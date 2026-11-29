@@ -24,7 +24,7 @@ import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign 
 import type { DoorMotion } from "./doors.ts";
 import { block } from "./vehicleParts.ts";
 import {
-  Car, DMU_CATALOG, DMU_PALETTE, cdSideLogo, endItems, enumParam, sideEmblem, sideItems, sideNumber, step, tankX, tractionNumber, underBoxes,
+  Car, DMU_CATALOG, DMU_PALETTE, cdSideLogo, endItems, enumParam, sideEmblem, sideNumber, step, tankX, tractionNumber, underBoxes,
   type CarFrame, type EndItem, type PxBox, type SideItem,
 } from "./dmuKit.ts";
 import { emblem } from "./cd163.ts";
@@ -62,8 +62,8 @@ const c = (color: string, roughness = 0.5): MaterialSpec => ({ color, roughness 
 
 /** The section: upright sides from the 0.88 m sill to 3.3 m, the roof rounding to the 3.87 m crown (842 014 head-on). */
 const SECTION: Pt[] = [
-  [-1.46, 0.88], [1.46, 0.88], [1.5, 0.96], [1.5, 3.3], [1.47, 3.48], [1.38, 3.64], [1.22, 3.76], [0.95, 3.84], [0.45, 3.87],
-  [-0.45, 3.87], [-0.95, 3.84], [-1.22, 3.76], [-1.38, 3.64], [-1.47, 3.48], [-1.5, 3.3], [-1.5, 0.96],
+  [-1.46, 0.88], [1.46, 0.88], [1.5, 0.96], [1.5, 3.3], [1.47, 3.5], [1.38, 3.65], [1.22, 3.77], [0.95, 3.845], [0.45, 3.87],
+  [-0.45, 3.87], [-0.95, 3.845], [-1.22, 3.77], [-1.38, 3.65], [-1.47, 3.5], [-1.5, 3.3], [-1.5, 0.96],
 ];
 /** The hood's section: the body's grown 2 mm all round (about its middle), so the hood stands proud of it. */
 const HOOD_K = 1 + 0.002 / 1.5;
@@ -109,10 +109,10 @@ const PAINTS: Record<Cd842Livery, Paint842> = {
     plateTop: 1.84, gangwayBox: false, topLamps: 2, faceInk: "lettering", faceEmblem: "lettering", screen: "frame",
   },
   // CD's blue (842 011, 014, 030): white to the navy line (1.75 to 1.89 m) under the windows, light
-  // blue above and over the face and hoods, navy passenger doors and apron
+  // blue above and over the face and hoods, navy passenger doors, the dark grey plough (842 014)
   cdBlue: {
     palette: { ...RED_PALETTE, navy: c("#1f3a7a"), skyBlue: c("#3c97de"), white: c("#eef0f2") },
-    low: "white", band: "white", line: "navy", high: "skyBlue", door: "navy", apron: "navy",
+    low: "white", band: "white", line: "navy", high: "skyBlue", door: "navy", apron: "apronGrey",
     plateTop: 1.77, gangwayBox: true, topLamps: 1, faceInk: "lettering", faceEmblem: "navy", screen: "rubber",
   },
 };
@@ -167,21 +167,21 @@ export const DOORS_842: readonly Door842[] = [
 ];
 
 /** A cab's side, in metres from its own end wall: the cab window, the cab door with its window. */
-const CAB_SIDE = { window: [0.27, 0.84, 2.25, 3.13], door: [1.07, 1.76, 0.92, 3.15], doorGlass: [1.2, 1.62, 2.22, 3.08] } as const;
+const CAB_SIDE = { window: [0.33, 0.84, 2.25, 3.13], door: [1.07, 1.76, 0.92, 3.15], doorGlass: [1.2, 1.62, 2.22, 3.08] } as const;
 
 /** The cab face (842 014 head-on at 60.5 px/m, 842 005 at 91 px/m), every item on both ends. */
 const faceItems = (p: Paint842): EndItem[] => [
   { kind: "window", box: fb(-1.15, -0.48, 2.35, 3.4), mat: p.screen, fw: 0.06, name: "windscreen" },
   { kind: "window", box: fb(0.48, 1.15, 2.35, 3.4), mat: p.screen, fw: 0.06, name: "windscreen" },
-  { kind: "panel", box: fb(-0.32, 0.32, 1.9, 3.46), mat: "rubber", name: "door outline", proud: 0.006 },
-  { kind: "panel", box: fb(-0.285, 0.285, 1.93, 3.43), mat: p.high, name: "door leaf", proud: 0.009 },
+  { kind: "panel", box: fb(-0.32, 0.32, 1.9, 3.43), mat: "rubber", name: "door outline", proud: 0.006 },
+  { kind: "panel", box: fb(-0.285, 0.285, 1.93, 3.41), mat: p.high, name: "door leaf", proud: 0.009 },
   { kind: "window", box: fb(-0.21, 0.21, 2.42, 3.22), mat: p.screen, fw: 0.05, name: "door window" },
 ];
 
-/** A cab's elevation over its last 0.45 m: the face upright to 3.5 m, the roof rounding back to the crown. */
-const HOOD_TOP: Array<[number, number]> = [[0.45, 3.95], [0.3, 3.85], [0.18, 3.76], [0.08, 3.64], [0, 3.5]];
-/** The plan's rounded corners: half width by distance from the end wall. */
-const HOOD_PLAN: Array<[number, number]> = [[0.16, 1.5], [0.08, 1.48], [0.03, 1.445], [0, 1.38]];
+/** A cab's elevation over its last 0.62 m: the face upright to 3.45 m, the roof rounding back to the crown in a generous curve (842 005, 842 014). */
+const HOOD_TOP: Array<[number, number]> = [[0.62, 3.95], [0.45, 3.88], [0.3, 3.81], [0.18, 3.72], [0.09, 3.62], [0.03, 3.52], [0, 3.45]];
+/** The plan's rounded corners (about 0.3 m): half width by distance from the end wall. */
+const HOOD_PLAN: Array<[number, number]> = [[0.3, 1.5], [0.18, 1.485], [0.09, 1.45], [0.03, 1.395], [0, 1.33]];
 
 /** A cab hood volume at end e (source x from the -X end wall). */
 function hoodVolume(p: Paint842, e: number): Volume {
@@ -219,11 +219,30 @@ export function cd842(params?: ParamValues): MeshBuilder {
     body = car.volume(middleVolume(p), openings);
     for (const s of [1, -1])
       m.scope(s > 0 ? "right side" : "left side", () => {
-        m.scope("windows", () => sideItems(car, body, s, WINDOWS_842));
+        m.scope("windows", () => {
+          // the side windows' corners are rounded (every photograph), 8 cm
+          const counts = new Map<string, number>();
+          for (const it of WINDOWS_842) {
+            const name = it.name ?? "window";
+            const n = (counts.get(name) ?? 0) + 1;
+            counts.set(name, n);
+            m.scope(`${name} ${n}`, () => car.c.window(body, s, car.side(it.box), {
+              fw: it.fw ?? 0.05, round: 0.08, ...(it.mat ? { frame: it.mat } : {}), ...(it.sash !== undefined ? { sash: 5 - it.sash / 10 } : {}),
+            }));
+          }
+        });
         m.scope("doors", () => {
           for (const d of DOORS_842)
             m.scope(d.name, () => {
-              car.openingDoor(body, s, d.door, d.glass, d.painted ? p.door : "bands", 0.03, d.opens, (j) => `glass ${j}`);
+              // Car.openingDoor with the door lights' corners rounded
+              car.c.door(body, s, car.side(d.door), d.painted ? p.door : "bands", {
+                seam: 0.03,
+                opens: d.opens,
+                leafWork: (clip) => d.glass.forEach((g, j) => {
+                  const w = clip(car.side(g));
+                  if (w) m.scope(`glass ${j + 1}`, () => car.c.window(body, s, w, { fw: 0.04, round: 0.05 }));
+                }),
+              });
               // a step under each low entrance; the luggage door stands over the bogie, ending at the sill
               if (d.door[3] > 10 * (5 - 0.6)) m.scope("step", () => step(car, s, [d.door[0] + 1, 0, d.door[2] - 1, 10 * (5 - 0.42)], 1.5));
             });
@@ -259,13 +278,17 @@ export function cd842(params?: ParamValues): MeshBuilder {
           m.scope("grille", () => hoodGrille(car, e, s, at(1.0), at(1.6)));
           // the rear-view mirror beside the cab window, folded against the side within the gauge (842 014, 842 005)
           m.scope("mirror", () => {
-            const [a, b] = [car.X(at(0.12)), car.X(at(0.2))].sort((q, r) => q - r) as [number, number];
+            const [a, b] = [car.X(at(0.36)), car.X(at(0.42))].sort((q, r) => q - r) as [number, number];
             block(m, "black", a, b, 2.62, 2.66, ...(s > 0 ? [1.5, 1.525] : [-1.525, -1.5]) as [number, number]);
             block(m, "black", a - 0.02, b + 0.02, 2.4, 2.78, ...(s > 0 ? [1.525, 1.548] : [-1.548, -1.525]) as [number, number]);
           });
         });
       m.scope("cab", () => {
-        endItems(car, hood, e, faceItems(p));
+        endItems(car, hood, e, faceItems(p).filter((i) => i.kind !== "window"));
+        m.scope("windscreens", () => {
+          for (const it of faceItems(p).filter((i) => i.kind === "window"))
+            m.scope(it.name!, () => faceWindow(car, e, car.X(tip), it, it.name === "door window" ? 0.06 : 0.09));
+        });
         face(car, e, car.X(tip), p, number);
       });
       m.scope("roof", () => roofEnd(car, e, car.X(tip), p));
@@ -299,6 +322,32 @@ export function cd842(params?: ParamValues): MeshBuilder {
   return m;
 }
 
+/** A rounded rectangle in (z, y), counter-clockwise, its corners `r` in `n` steps. */
+function roundRect(z0: number, z1: number, y0: number, y1: number, r: number, n = 2): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  const corners: Array<[number, number, number]> = [[z1 - r, y0 + r, -Math.PI / 2], [z1 - r, y1 - r, 0], [z0 + r, y1 - r, Math.PI / 2], [z0 + r, y0 + r, Math.PI]];
+  for (const [cz, cy, a0] of corners)
+    for (let k = 0; k <= n; k++) {
+      const a = a0 + (k / n) * (Math.PI / 2);
+      out.push([cz + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+  return out;
+}
+
+/**
+ * A window on the flat cab face at model x `x` (end e) with rounded corners: the frame (the
+ * item's `mat`) over the whole box, the glass `fw` inside it, as endItems lays them (frame 12 mm
+ * proud and 4.5 mm deep, glass 22 mm proud and 8 mm deep).
+ */
+function faceWindow(car: Car, e: number, x: number, it: EndItem, r: number): void {
+  const b = car.front(it.box, e);
+  const fw = it.fw ?? 0.05;
+  const slab = (mat: string, pts: Array<[number, number]>, proud: number, depth: number) =>
+    car.m.slab(mat, pts.map(([z, y]): Vec3 => [x + e * proud, y, z]), [-e * depth, 0, 0]);
+  car.m.scope("frame", () => slab(it.mat ?? "frame", roundRect(b.x0, b.x1, b.y0, b.y1, r), 0.012, 0.0045));
+  car.m.scope("glass", () => slab("glass", roundRect(b.x0 + fw, b.x1 - fw, b.y0 + fw, b.y1 - fw, Math.max(0.02, r - fw)), 0.022, 0.008));
+}
+
 /** A prism of section `ring` (z, y) along x over [a, b]. */
 function rodX(m: MeshBuilder, mat: string, ring: ReturnType<typeof ngon>, [a, b]: [number, number]): void {
   m.sweep(mat, "x", ring, a, ring, b);
@@ -310,8 +359,8 @@ function hoodGrille(car: Car, e: number, s: number, a: number, b: number): void 
   const m = car.m;
   const [x0, x1] = [car.X(Math.min(a, b)), car.X(Math.max(a, b))];
   // two points of the hood's section on the slope, 6 mm out
-  const p0: Pt = [1.47 * HOOD_K, 2.37 + (3.48 - 2.37) * HOOD_K];
-  const p1: Pt = [1.38 * HOOD_K, 2.37 + (3.64 - 2.37) * HOOD_K];
+  const p0: Pt = [1.47 * HOOD_K, 2.37 + (3.5 - 2.37) * HOOD_K];
+  const p1: Pt = [1.38 * HOOD_K, 2.37 + (3.65 - 2.37) * HOOD_K];
   const n = [p1[1] - p0[1], -(p1[0] - p0[0])];
   const l = Math.hypot(n[0]!, n[1]!);
   const off = (q: Pt, t: number): [number, number] => [q[0] + (0.006 + t) * n[0]! / l, q[1] + (0.006 + t) * n[1]! / l];
@@ -330,7 +379,7 @@ function face(car: Car, e: number, x: number, p: Paint842, number: string): void
   const span = (a: number, b: number): [number, number] => [Math.min(a, b), Math.max(a, b)];
   // the sills under the windscreens, standing 5 cm out
   m.scope("ledge", () => {
-    for (const s of [-1, 1]) block(m, p.high, ...span(x - e * 0.02, x + e * 0.05), 2.2, 2.32, ...span(s * 0.36, s * 1.42));
+    for (const s of [-1, 1]) block(m, p.high, ...span(x - e * 0.02, x + e * 0.05), 2.2, 2.32, ...span(s * 0.36, s * 1.26));
   });
   // the folded gangway plate under the door
   m.scope("gangway plate", () => block(m, p.band, ...span(x - e * 0.02, x + e * 0.07), 1.3, p.plateTop, -0.55, 0.55));
@@ -339,8 +388,8 @@ function face(car: Car, e: number, x: number, p: Paint842, number: string): void
   m.scope("lamps", () => {
     for (const z of [-1.02, 1.02])
       for (const [y, mat] of [[1.71, "lampWhite"], [1.45, "lampRed"]] as const) {
-        const ring = ngon(14, 0.115, 0, z, y);
-        const lens = ngon(14, 0.085, 0, z, y);
+        const ring = ngon(10, 0.115, 0, z, y);
+        const lens = ngon(10, 0.085, 0, z, y);
         rodX(m, "black", ring, span(x - e * 0.01, x + e * 0.03));
         rodX(m, mat, lens, span(x + e * 0.03, x + e * 0.04));
       }
@@ -383,7 +432,7 @@ function roofEnd(car: Car, e: number, x: number, p: Paint842): void {
   });
 }
 
-/** The apron under the face at end e: the livery's colour down to 0.36 m, the yellow edge to 0.14 m. */
+/** Under the face at end e: the buffer boxes and buffers, the beam and hoses, the plough with its yellow edge down to 0.14 m. */
 function apron(car: Car, e: number, x: number, p: Paint842): void {
   const m = car.m;
   const span = (a: number, b: number): [number, number] => [Math.min(a, b), Math.max(a, b)];
@@ -394,16 +443,15 @@ function apron(car: Car, e: number, x: number, p: Paint842): void {
       rodX(m, "coupler", ngon(12, 0.09, 0, s * 0.875, 1.06), span(x + e * 0.33, x + e * 0.47));
       rodX(m, "black", ngon(16, 0.17, 0, s * 0.875, 1.06), span(x + e * 0.47, x + e * (LOB_842 - L) / 2));
     });
-  // the beam under the face between the buffer boxes, the brake hoses hanging from it
-  block(m, p.low, ...span(x - e * 0.02, x + e * 0.1), 0.76, 0.9, -0.5, 0.5);
+  // the beam under the face, between and under the buffer boxes, the brake hoses hanging in front
+  block(m, p.low, ...span(x - e * 0.02, x + e * 0.1), 0.74, 0.9, -1.0, 1.0);
   m.scope("hoses", () => {
-    for (const z of [-0.42, -0.3, 0.3, 0.42]) m.prism("black", ngon(6, 0.03, 0, x + e * 0.16, z), 0.5, 0.78);
+    for (const z of [-0.42, -0.3, 0.3, 0.42]) m.prism("black", ngon(6, 0.03, 0, x + e * 0.25, z), 0.42, 0.8);
   });
-  // the snow plough on its mount: the livery's dark paint, the yellow edge
+  // the snow plough joined to the beam, between the rails (2.0 m wide): dark grey, the yellow edge
   m.scope("plough", () => {
-    block(m, "black", ...span(x - e * 0.3, x - e * 0.01), 0.55, 0.87, -0.3, 0.3);
-    block(m, p.apron, ...span(x - e * 0.35, x + e * 0.3), 0.27, 0.55, -1.1, 1.1);
-    block(m, "yellow", ...span(x - e * 0.33, x + e * 0.32), 0.14, 0.27, -1.08, 1.08);
+    block(m, p.apron, ...span(x - e * 0.3, x + e * 0.2), 0.27, 0.745, -1.0, 1.0);
+    block(m, "yellow", ...span(x - e * 0.28, x + e * 0.22), 0.14, 0.27, -0.98, 0.98);
   });
 }
 
@@ -429,8 +477,8 @@ export function cd842Lod(params?: ParamValues): MeshBuilder {
       underPart(X(5.4), X(18.7), 0.32, 0.88, 1.0),
       ...[1, -1].map((e) => ({ optional: 30, draw: (m: MeshBuilder) => m.scope("apron", () => {
         const x = X(e > 0 ? L : 0);
-        const [a, b] = [x - e * 0.35, x + e * 0.3].sort((q, r) => q - r) as [number, number];
-        lodSideBox(m, p.apron, [[a, 0.14], [b, 0.14], [b, 0.55], [a, 0.55]], -1.1, 1.1);
+        const [a, b] = [x - e * 0.3, x + e * 0.22].sort((q, r) => q - r) as [number, number];
+        lodSideBox(m, p.apron, [[a, 0.14], [b, 0.14], [b, 0.88], [a, 0.88]], -1.0, 1.0);
       }) })),
       ...[1, -1].map((e) => roofPart("roofGrey", X(e > 0 ? L - 0.4 : 0.4), X(e > 0 ? L - 1.55 : 1.55), 0.66, 0.6, 3.84, 4.04)),
     ],

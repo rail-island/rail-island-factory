@@ -36,7 +36,8 @@ describe("CD 842", () => {
       const m = cd842({ livery });
       const glb = m.toGlb(ID);
       const s = glbStats(glb);
-      expect(s.triangles).toBeLessThanOrEqual(15_000);
+      // about 15,000 a rail vehicle, the cap 16,000 (railroad-vehicle skill): the rounded windows cost about 3,000
+      expect(s.triangles).toBeLessThanOrEqual(16_000);
       expect(s.min[0]).toBeCloseTo(-LOB_842 / 2, 2);
       expect(s.max[0]).toBeCloseTo(LOB_842 / 2, 2);
       expect(s.min[1]).toBeCloseTo(0, 3);
