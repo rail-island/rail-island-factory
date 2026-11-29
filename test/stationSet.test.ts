@@ -523,3 +523,32 @@ describe("station walkways and exits", () => {
     expect(house.via!.length).toBe(1);
   });
 });
+
+describe("station benches", () => {
+  // The game seats waiting figures on the benches: every station of these types has at
+  // least one, its back away from the nearest track (a short shared station once had none
+  // once the stairwell took its strip).
+  const SEATED: Array<[string, number]> = [
+    ["platforms_only", 1], ["platforms_shared", 1], ["cantilever_wings", 1], ["village_depot", 1], ["heritage_canopy", 1], ["grand_terminus", 3],
+  ];
+  for (const [type, minTracks] of SEATED) {
+    it(`${type}: has a bench at every size, its back to the track`, () => {
+      for (let tracks = minTracks; tracks <= 6; tracks++) for (const length of [30, 80, 200]) {
+        const at = `${type} ${tracks}x${length}`;
+        const layout = buildLayout(type, tracks);
+        const width = layout.rows.reduce((t, r) => t + r.width, 0);
+        let x = -width / 2;
+        const rails = layout.rows.flatMap((r) => { const c = x + r.width / 2; x += r.width; return r.type === "rail" ? [c] : []; });
+        const boxes = furnished(type, tracks, length);
+        const seats = boxes.filter((b) => Math.abs(b.sy - 0.22) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 0.8)) < 1e-9);
+        expect(seats.length, at).toBeGreaterThan(0);
+        for (const s of seats) {
+          const back = boxes.find((b) => Math.abs(b.sy - 0.9) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 1.35)) < 1e-9 && b.cz === s.cz && b.sz === s.sz && Math.abs(b.cx - s.cx) < s.sx / 2);
+          expect(back, `${at}: the back of the bench at (${s.cx.toFixed(2)}, ${s.cz.toFixed(2)})`).toBeDefined();
+          const track = rails.reduce((a, t) => (Math.abs(t - s.cx) < Math.abs(a - s.cx) ? t : a));
+          expect(Math.abs(back!.cx - track), `${at}: the bench at (${s.cx.toFixed(2)}, ${s.cz.toFixed(2)}) turns its back to the track`).toBeGreaterThan(Math.abs(s.cx - track));
+        }
+      }
+    });
+  }
+});

@@ -1375,7 +1375,8 @@ function pushShelter(boxes: StationBox[], layout: StationLayout, cx: number, z: 
     for (const x of [back, front]) boxes.push({ cx: x, cy: (PLATFORM_HEIGHT + roofY) / 2, cz: z + e * (len / 2), sx: 0.16, sy: roofY - PLATFORM_HEIGHT, sz: 0.16, color: STEEL_DARK, material: "steel" });
   }
   boxes.push({ cx: cx + face * 0.15, cy: roofY + 0.08, cz: z, sx: 3.2, sy: 0.16, sz: len + 0.4, color: STEEL_DARK, material: "steel" });
-  pushBench(boxes, layout, back + face * 0.75, z, 1.1, len - 1.4, STEEL_DARK, "steel", face);
+  // the bench toward the open side, its back to the shelter's middle (away from the track it faces)
+  pushBench(boxes, layout, front - face * 0.75, z, 1.1, len - 1.4, STEEL_DARK, "steel", face);
 }
 
 /** A bench in a furniture strip with a litter bin beyond its +Z end. */
@@ -1521,6 +1522,18 @@ function buildIslandPlatforms(length: number, layout: StationLayout): StationBox
     if (halfW > 3) {
       const benches = freeSlots(mids.filter((z) => !shelterZs.some((s) => Math.abs(s - z) < 6)), 3.2, blocks, cols, 0.4);
       for (const z of benches) pushBenchWithBin(boxes, layout, colX, z - 0.45);
+      // a short station whose stairwell fills its one bay still gets a short bench
+      // beside the well, wherever the strip has room
+      if (benches.length === 0 && shelterZs.length === 0) {
+        const half = 1.6;
+        const room = [...blocks, ...cols.map((c) => [c - 0.4, c + 0.4] as const)];
+        for (let k = 0; k <= 8 * level; k++) {
+          const z = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.25;
+          if (Math.abs(z) + half > level - 0.5 || !clearOf(z, half, room)) continue;
+          pushBench(boxes, layout, colX, z, 1.6, 2 * half);
+          break;
+        }
+      }
     }
   });
   return boxes;
