@@ -13,6 +13,7 @@ import { CD_CARGO_7537_DESIGN } from "./cdCargo7537.ts";
 import { CD841_DESIGN } from "./cd841.ts";
 import { CD847_DESIGN } from "./cd847.ts";
 import { CD842_DESIGN } from "./cd842.ts";
+import { CD_CARGO_EANOS } from "./cdCargoEanos.ts";
 export { cd380, cd380Lod } from "./cd380.ts";
 export { cd841, cd841Lod } from "./cd841.ts";
 export { cd847, cd847Lod } from "./cd847.ts";
@@ -30,4 +31,5 @@ export const CZ_MODERN: ProceduralDesign[] = [
   CD841_DESIGN,
   CD847_DESIGN,
   CD842_DESIGN,
+  CD_CARGO_EANOS,
 ];
