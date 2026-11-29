@@ -1416,7 +1416,7 @@
         "size": 8
       },
       "proc-vehicle-cd-640?formation=2 cars 650": {
-        "id": 12096,
+        "id": 12106,
         "size": 16
       },
       "proc-vehicle-cd-640?formation=3 cars": {
@@ -1424,7 +1424,7 @@
         "size": 24
       },
       "proc-vehicle-cd-640?formation=5 cars 660": {
-        "id": 12112,
+        "id": 12122,
         "size": 32
       },
       "proc-vehicle-cd-640?unit=middleCar": {
@@ -1432,15 +1432,15 @@
         "size": 8
       },
       "proc-vehicle-cd-640?unit=middleCar&variant=cd660": {
-        "id": 12088,
+        "id": 12098,
         "size": 8
       },
       "proc-vehicle-cd-640?variant=cd650": {
-        "id": 12072,
+        "id": 12082,
         "size": 8
       },
       "proc-vehicle-cd-640?variant=cd660": {
-        "id": 12080,
+        "id": 12090,
         "size": 8
       },
       "proc-vehicle-cd-680?": {
@@ -1516,7 +1516,7 @@
         "size": 16
       },
       "proc-vehicle-cd-750?livery=cdCargo7537": {
-        "id": 12072,
+        "id": 12076,
         "size": 6
       },
       "proc-vehicle-cd-771?": {
