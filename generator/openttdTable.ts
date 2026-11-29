@@ -1197,6 +1197,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-westbahn-kiss": series(70, 90, ELRL, { cars: 6 }),
   "proc-vehicle-noevog-himmelstreppe": series(36, 44, ELRL, { cars: 3 }), // 116 seats in three cars (de.wikipedia; 760 mm gauge drawn on the game's one track)
   // the new Nightjet: the control car leading the multi-purpose car, three couchette and two sleeping cars (the locomotive couples at the rear)
+  "proc-vehicle-prague-metro-m1": series(282, 300, ELRL, { cars: 5 }),
   "proc-vehicle-obb-nightjet": pax(70, RAIL, {
     variants: [at({ unit: "middleCar" }, { capacity: 30 }), at({ unit: "couchette" }, { capacity: 40 }), at({ unit: "sleeper" }, { capacity: 20 })],
     presets: presets({ unit: "middleCar" }, { unit: "couchette" }, { unit: "sleeper" }),
