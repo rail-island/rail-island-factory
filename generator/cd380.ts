@@ -54,12 +54,12 @@ const CAP = 4.33;
 /** The face's centre line [y, |x|], bottom first: the headstock, the bumper, the ledge, the face, the windscreen, the cap. */
 const TIP: Table = [
   [Y0, 8.38], [BUMPER[0] - 0.01, 8.38], [BUMPER[0] + 0.01, 8.47], [BUMPER[1] - 0.01, 8.47], [BUMPER[1] + 0.01, 8.12],
-  [SCREEN_FOOT, 8.0], [SCREEN_HEAD, 7.62], [4.07, 7.4], [4.12, 7.22], [CROWN, 7.0],
+  [SCREEN_FOOT, 8.0], [SCREEN_HEAD, 7.42], [4.07, 7.2], [4.12, 7.0], [CROWN, 6.8],
 ];
 /** The half width [y, hw]: upright walls to the windscreen's foot, a slight tumblehome, the roof's slopes. */
-const HW: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [3.58, 1.46], [EAVES, 1.43], [3.93, 1.22], [4.07, 1.02], [CROWN, 0.8]];
+const HW: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [3.4, 1.44], [EAVES, 1.39], [3.93, 1.3], [4.07, 1.1], [CROWN, 0.85]];
 /** The corner radius of the end's plan, by height: square bumper corners, then ever rounder up to the cap. */
-const CORNER: Table = [[Y0, 0.15], [BUMPER[1] - 0.01, 0.15], [BUMPER[1] + 0.01, 0.42], [SCREEN_FOOT, 0.5], [SCREEN_HEAD, 0.75], [CROWN, 0.68]];
+const CORNER: Table = [[Y0, 0.15], [BUMPER[1] - 0.01, 0.15], [BUMPER[1] + 0.01, 0.42], [SCREEN_FOOT, 0.5], [SCREEN_HEAD, 0.9], [CROWN, 0.72]];
 const ARC = [0, 22.5, 45, 67.5, 90].map((a) => (a * Math.PI) / 180);
 
 /** The end's plan at height y and half width w: flat across the middle, a quarter circle at each corner. */
@@ -182,7 +182,7 @@ const ROOF_Y = [3.69, 3.92] as const;
 /** The lamp boxes on the face: z span (outer), y span; the two lenses' centres and radius. */
 const LAMPS = { z: [0.59, 1.17] as const, y: [1.69, 2.1] as const, lenses: [0.76, 0.99] as const, ly: 1.9, r: 0.085 };
 /** The windscreen's glass: foot and head, its half width there; the black rim around it. */
-const SCREEN = { y: [2.95, 3.89] as const, hw: [0.96, 1.05] as const, rim: 0.05 };
+const SCREEN = { y: [2.94, 3.88] as const, hw: [1.04, 1.22] as const, rim: 0.035 };
 
 /** A trapezoid (u, v) with rounded corners: half widths at its foot and head. */
 function roundedTrapezoid(v0: number, v1: number, h0: number, h1: number, r: number): Ring {
@@ -268,6 +268,9 @@ function spec(l: Cd380Livery, lod = false): LocoSpec {
       ...(lod ? [] : [
         // the hatch panel's seams, the grab rails over the lamps
         { kind: "paint", name: "hatch seam top", z: [-0.62, 0.62], y: [2.6, 2.625], mat: "groove", layer: 2 },
+        // the small upper hatch from the big one's top to the windscreen's foot, under the wiper's pivot
+        ...[-1, 1].map((s): EndItem => ({ kind: "paint", name: `upper hatch seam ${s > 0 ? "left" : "right"}`, z: (s > 0 ? [0.34, 0.36] : [-0.36, -0.34]) as [number, number], y: [2.625, 2.86], mat: "groove", layer: 2 })),
+        { kind: "paint", name: "upper hatch seam top", z: [-0.36, 0.36], y: [2.835, 2.86], mat: "groove", layer: 2 },
         { kind: "paint", name: "hatch seam bottom", z: [-0.55, 0.55], y: [1.62, 1.645], mat: "groove", layer: 2 },
         ...[-1, 1].map((s): EndItem => ({ kind: "paint", name: `hatch seam ${s > 0 ? "left" : "right"}`, z: [s > 0 ? 0.55 : -0.645, s > 0 ? 0.645 : -0.55], y: [1.62, 2.625], mat: "groove", layer: 2,
           poly: s > 0 ? [[0.55, 1.62], [0.575, 1.62], [0.645, 2.625], [0.62, 2.625]] : [[-0.575, 1.62], [-0.55, 1.62], [-0.62, 2.625], [-0.645, 2.625]] })),
@@ -293,9 +296,9 @@ function cabRoofs(m: MeshBuilder, sp: ShellSpec, l: Cd380Livery): void {
   const y0 = CROWN - 0.06;
   const levels = [
     { y: y0, w: lerpTable(HW, y0) + 0.015, front: lerpTable(TIP, y0) + 0.03, back: CAP_X },
-    { y: CROWN + 0.08, w: 0.7, front: 6.72, back: CAP_X + 0.02 },
-    { y: CROWN + 0.14, w: 0.6, front: 6.38, back: CAP_X + 0.06 },
-    { y: CAP, w: 0.45, front: 5.95, back: CAP_X + 0.12 },
+    { y: CROWN + 0.08, w: 0.74, front: 6.52, back: CAP_X + 0.02 },
+    { y: CROWN + 0.14, w: 0.62, front: 6.18, back: CAP_X + 0.06 },
+    { y: CAP, w: 0.47, front: 5.8, back: CAP_X + 0.12 },
   ];
   const planAt = (y: number) => {
     const w = lerpTable(HW, y);
