@@ -20,14 +20,19 @@ describe("Siemens Vectron", () => {
   it("is one design with the Czech operators' liveries, CD Eurocity first", () => {
     expect(VECTRON_DESIGNS.map((d) => d.id)).toEqual(["proc-vehicle-vectron"]);
     expect(VECTRON_PARAMS[0]!.default).toBe("cdEurocity");
-    expect(LIVERIES).toEqual(["cdEurocity", "regiojet", "cdWhite"]);
+    expect(LIVERIES).toEqual(["cdEurocity", "regiojet", "cdWhite", "cdCargo383", "metrans383"]);
     expect(VECTRON_DESIGNS[0]!.catalog).toMatchObject({ category: "Rail vehicles", group: "loco", traction: "electric" });
     expect(VECTRON_DESIGNS[0]!.game).toMatchObject({ weight: 89, power: 6400, maxspeed: 200 });
+    // the freight operators' own class 383 are the 160 km/h package of the same 6.4 MW locomotive
+    expect(VECTRON_DESIGNS[0]!.game!.variants).toEqual([
+      { params: { livery: "cdCargo383" }, maxspeed: 160 },
+      { params: { livery: "metrans383" }, maxspeed: 160 },
+    ]);
   });
 
   it("carries the photographed units' valid running numbers", () => {
     const numbers = Object.values(VECTRON_LIVERIES).map((l) => l.number);
-    expect(numbers).toEqual(["193 298-7", "193 205-2", "193 574-1"]);
+    expect(numbers).toEqual(["193 298-7", "193 205-2", "193 574-1", "383 004-9", "383 409-0"]);
     for (const n of numbers) expect(valid(n), n).toBe(true);
   });
 
@@ -46,7 +51,7 @@ describe("Siemens Vectron", () => {
       expect(Math.max(...z) - Math.min(...z)).toBeLessThanOrEqual(3.1);
       expect(Math.max(...z) + Math.min(...z)).toBeCloseTo(0, 5);
       // the body and its fixed roof equipment within 4.25 m (the published height, collectors down)
-      const fixed = nodes.filter((n) => !n.id.startsWith("roof-equipment/pantographs/"));
+      const fixed = nodes.filter((n) => !n.id.startsWith("roof-equipment/pantographs/") && !n.id.startsWith("dc-pantographs/"));
       expect(Math.max(...fixed.map((n) => n.max![1]))).toBeLessThanOrEqual(4.26);
       expect(Math.max(...nodes.map((n) => n.max![1]))).toBeLessThanOrEqual(6.5);
       // the wheel treads: 1.25 m wheels on the rail, 1.435 m gauge, pivots 9.5 m and wheelbase 3.0 m apart
@@ -123,6 +128,51 @@ describe("Siemens Vectron", () => {
       expect(sweep(`cab-white-${i}`).every((n) => n.material === "white"), `white ${i}`).toBe(true);
       expect(sweep(`cab-navy-${i}`).every((n) => n.material === "navy"), `navy ${i}`).toBe(true);
     }
+  });
+
+  it("draws the class 383 freight liveries: four pantographs, their bands, grille slots and marks", () => {
+    const ids = (livery: string) => leaves(vectron({ livery }).sourceTree("v", "v").root);
+    const cargo = ids("cdCargo383"), metrans = ids("metrans383"), ec = ids("cdEurocity");
+    for (const ns of [cargo, metrans]) {
+      // the inboard DC pair folded at |x| 1.9 m, its knees toward the middle, besides the AC pair
+      for (const [name, sign] of [["front", 1], ["rear", -1]] as const) {
+        const heads = ns.filter((n) => n.id.startsWith(`dc-pantographs/${name}/head/`) && n.material === "carbon");
+        expect(heads, name).toHaveLength(2);
+        for (const h of heads) {
+          expect(h.max![1]).toBeLessThan(4.7);
+          expect(sign * h.min![0]).toBeGreaterThan(0.5);
+          expect(sign * h.max![0]).toBeLessThan(3.6);
+        }
+      }
+      // black slots behind the grille's bars on both noses
+      for (const end of ["front", "rear"])
+        for (const sd of ["left", "right"]) expect(ns.some((n) => n.id.startsWith(`${end}-cab/grille-slots-${sd}/`) && n.material === "slot"), `${end} ${sd}`).toBe(true);
+    }
+    expect(ec.some((n) => n.id.startsWith("dc-pantographs/"))).toBe(false);
+    // CD Cargo: light blue to the cab door window's foot on the sides and to just under the windscreen's on the ends, dark blue above
+    for (const [part, edge] of [["side-left", 2.6], ["side-right", 2.6], ["front", 2.45], ["rear", 2.45]] as const) {
+      const bands = cargo.filter((n) => n.id.startsWith(`body/shell/${part}/band-`)).map((n) => [n.material, n.min![1], n.max![1]]);
+      expect(bands, part).toEqual([["frame", 1.3, 1.42], ["cargoLight", 1.42, edge], ["cargoBlue", edge, 4]]);
+    }
+    expect(new Set(cargo.filter((n) => n.id.startsWith("front-cab/grille-stripe-")).map((n) => n.material))).toEqual(new Set(["white"]));
+    for (const sd of ["right", "left"]) {
+      expect(cargo.some((n) => n.id.startsWith(`emblems/${sd}/`) && n.material === "white"), sd).toBe(true);
+      expect(cargo.some((n) => n.id.startsWith(`wordmark/${sd}/`) && n.material === "white"), sd).toBe(true);
+    }
+    // Metrans: silver, the name panel on both sides, "METRANS" in navy after the navy and red bars, HHLA on the noses, black digits
+    expect(new Set(metrans.filter((n) => n.id.startsWith("body/shell/side-right/band-")).map((n) => n.material))).toEqual(new Set(["frame", "silver"]));
+    for (const sd of ["right", "left"]) {
+      expect(metrans.some((n) => n.id.startsWith(`sides/${sd}-side/name-panel/`) && n.material === "panelGrey"), sd).toBe(true);
+      expect(new Set(metrans.filter((n) => n.id.startsWith(`wordmark/${sd}/`)).map((n) => n.material)), sd).toEqual(new Set(["mtNavy", "red"]));
+    }
+    for (const end of ["front", "rear"]) {
+      // the HHLA logo is the second wordmark (its scope numbered after the first)
+      expect(metrans.some((n) => n.id.startsWith(`wordmark-2/${end}/`) && n.material === "hhlaWhite"), end).toBe(true);
+      expect(metrans.some((n) => n.id.startsWith(`${end}-cab/hhla-plate/`) && n.material === "hhlaBlue"), end).toBe(true);
+    }
+    // the running numbers in black on the silver: the kit's digit material ("white") is dark in this livery only
+    expect(VECTRON_LIVERIES.metrans383.palette.white.color).toBe("#1e1f21");
+    expect(metrans.some((n) => n.id.startsWith("front-cab/number/") && n.material === "white")).toBe(true);
   });
 
   it("stays within the distant model's budget in every livery", () => {
