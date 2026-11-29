@@ -15,6 +15,7 @@ import { CD847_DESIGN } from "./cd847.ts";
 import { CD842_DESIGN } from "./cd842.ts";
 import { CD_CARGO_EANOS } from "./cdCargoEanos.ts";
 import { PRAGUE_M1_DESIGN } from "./pragueMetroM1.ts";
+import { PRAGUE_METRO_8171M_DESIGN } from "./pragueMetro8171m.ts";
 export { cd380, cd380Lod } from "./cd380.ts";
 export { cd841, cd841Lod } from "./cd841.ts";
 export { cd847, cd847Lod } from "./cd847.ts";
@@ -35,4 +36,5 @@ export const CZ_MODERN: ProceduralDesign[] = [
   CD842_DESIGN,
   CD_CARGO_EANOS,
   PRAGUE_M1_DESIGN,
+  PRAGUE_METRO_8171M_DESIGN,
 ];

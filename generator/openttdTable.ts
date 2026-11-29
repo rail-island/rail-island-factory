@@ -286,6 +286,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
       formation("5 cars Budapest", { livery: "budapest" }, ...[1, 2, 3].map(() => ({ unit: "middleCar", livery: "budapest" })), [{ livery: "budapest" }, "turned"]),
     ],
   }),
+  "proc-vehicle-prague-metro-81-71m": pax(250, ELRL, {
+    variants: [at({ unit: "middleCar" }, { capacity: 260 })],
+    presets: presets({ unit: "middleCar" }),
+    formations: [formation("5 cars", {}, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{}, "turned"])],
+  }),
   "proc-vehicle-cd-451": pax(80, ELRL, {
     variants: [at({ unit: "trailer" }, { capacity: 90 })],
     presets: presets({ unit: "trailer" }, { livery: "cdBlue" }),

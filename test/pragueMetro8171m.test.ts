@@ -1,0 +1,104 @@
+// The Prague Metro 81-71M (generator/pragueMetro8171m.ts). See docs/models/prague-metro-81-71m.md.
+import { describe, expect, it } from "vitest";
+import {
+  M8171_CARS, M8171_GAP, M8171_LENGTH, M8171_LOD, M8171_NUMBERS, M8171_PARAMS, M8171_REACH, PRAGUE_METRO_8171M_DESIGN,
+  kinkDrop, m8171Layout, m8171Train, pragueMetro8171m, pragueMetro8171mLod, type M8171Car,
+} from "../generator/pragueMetro8171m";
+import { METRO_PIVOTS } from "../generator/metro";
+import { findCoplanarOverlaps } from "../generator/coplanar";
+import { glbStats } from "../generator/glbStats";
+import { paramCombinations } from "../generator/design";
+import { createHash } from "node:crypto";
+
+const CARS: M8171Car[] = ["endCar", "middleCar"];
+const hash = (b: Uint8Array) => createHash("sha256").update(b).digest("hex").slice(0, 16);
+
+describe("the Prague Metro 81-71M", () => {
+  it("is one metro design: the end car by default, the middle car and the train of 3 to 5 cars", () => {
+    const d = PRAGUE_METRO_8171M_DESIGN;
+    expect(d.id).toBe("proc-vehicle-prague-metro-81-71m");
+    expect(d.references).toBe("prague-metro-81-71m");
+    expect(d.catalog).toMatchObject({ category: "Rail vehicles", group: "metro", traction: "electric" });
+    expect(M8171_PARAMS.map((p) => [p.name, p.default])).toEqual([["unit", "endCar"], ["cars", "4"]]);
+    expect(M8171_PARAMS[0]!.values.map((v) => v.value)).toEqual(["endCar", "middleCar", "train"]);
+    expect(M8171_PARAMS[1]!.values.map((v) => v.value)).toEqual(M8171_CARS.map(String));
+    expect(M8171_PARAMS[1]!.when).toEqual({ name: "unit", values: ["train"] });
+    for (const p of M8171_PARAMS) for (const v of p.values) expect(v.title.length, v.title).toBeLessThanOrEqual(16);
+    expect(paramCombinations(M8171_PARAMS)).toHaveLength(2 + M8171_CARS.length);
+    // every car motored: 4 x 110 kW; 32 t the end car, 31 t a middle car
+    expect(d.game).toMatchObject({ weight: 32, power: 440, maxspeed: 80, accel: null });
+    expect(d.game!.variants).toContainEqual({ params: { unit: "middleCar" }, weight: 31, power: 440 });
+    expect(d.game!.variants).toContainEqual({ params: { cars: "5", unit: "train" }, weight: 2 * 32 + 3 * 31, power: 5 * 440 });
+    expect(d.game!.variants).toContainEqual({ params: { unit: "train" }, weight: 2 * 32 + 2 * 31, power: 4 * 440 });
+  });
+
+  for (const car of CARS)
+    it(`${car}: its published length over the couplers, in budget and gauge, without coplanar faces`, () => {
+      const glb = pragueMetro8171m({ unit: car }).toGlb("m");
+      const s = glbStats(glb);
+      expect(s.max[0] - s.min[0]).toBeCloseTo(M8171_LENGTH[car], 3);
+      expect(s.min[0]).toBeCloseTo(-s.max[0], 5);
+      expect(s.min[1]).toBeCloseTo(0, 5);
+      expect(s.max[1]).toBeLessThan(3.7);
+      expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
+      expect(s.triangles).toBeLessThanOrEqual(15_000);
+      expect(findCoplanarOverlaps(glb)).toEqual([]);
+    });
+
+  it("keeps the 81-71's side: four doors 4.55 m apart, the outer ones 2.47 m from the inner wall, and its bogies 12.6 m apart", () => {
+    for (const car of CARS) {
+      const lay = m8171Layout(car);
+      const body = M8171_LENGTH[car] - M8171_GAP - (car === "endCar" ? M8171_REACH : M8171_GAP);
+      const centres = lay.doors.map(([a, b]) => (a + b) / 2);
+      expect(centres).toHaveLength(4);
+      for (let i = 1; i < 4; i++) expect(centres[i]! - centres[i - 1]!).toBeCloseTo(4.55, 1);
+      expect(body - centres[3]!).toBeCloseTo(2.47, 2);
+      expect(lay.bogies[1] - lay.bogies[0]).toBeCloseTo(METRO_PIVOTS, 6);
+      // no window or door overlaps another
+      const spans = [...lay.doors, ...lay.windows, ...(lay.cabDoor ? [lay.cabDoor] : [])].sort((p, q) => p[0] - q[0]);
+      for (let i = 1; i < spans.length; i++) expect(spans[i]![0]).toBeGreaterThan(spans[i - 1]![1]);
+    }
+    // the end car's cab door stands ahead of the kink, the first door behind it
+    const end = m8171Layout("endCar");
+    expect(end.cabDoor![1]).toBeLessThan(1.5);
+    expect(end.doors[0]![0]).toBeGreaterThan(1.85);
+  });
+
+  it("steps the lower red line down ahead of the end car's first door only", () => {
+    expect(kinkDrop("endCar", 0.5)).toBeCloseTo(-0.37, 6);
+    expect(kinkDrop("endCar", 1.0)).toBeCloseTo(-0.37, 6);
+    expect(kinkDrop("endCar", 1.9)).toBe(0);
+    expect(kinkDrop("middleCar", 0.5)).toBe(0);
+    const mid = kinkDrop("endCar", 1.675);
+    expect(mid).toBeCloseTo(-0.185, 3);
+  });
+
+  for (const n of M8171_CARS)
+    it(`the train of ${n} cars: end cars at both ends (the rear one turned), its length, sections and supports, no coplanar faces`, () => {
+      const slots = m8171Train(n);
+      expect(slots.map((s) => s.car)).toEqual(["endCar", ...Array(n - 2).fill("middleCar"), "endCar"]);
+      expect(slots.map((s) => s.turned)).toEqual([...Array(n - 1).fill(false), true]);
+      expect(slots[0]!.number).toBe(M8171_NUMBERS.endCar);
+      const m = pragueMetro8171m({ unit: "train", cars: String(n) });
+      const glb = m.toGlb("m");
+      const s = glbStats(glb);
+      expect(s.max[0] - s.min[0]).toBeCloseTo(2 * M8171_LENGTH.endCar + (n - 2) * M8171_LENGTH.middleCar, 3);
+      expect(m.rig!.sections).toHaveLength(n);
+      expect(m.rig!.joints).toHaveLength(n - 1);
+      expect(m.rig!.supports).toHaveLength(2 * n);
+      expect(s.triangles).toBeLessThanOrEqual(15_000 * n);
+      expect(findCoplanarOverlaps(glb)).toEqual([]);
+    });
+
+  it("draws a distant model within 100 triangles a car, 300 at most", () => {
+    for (const p of [{} as Record<string, string>, { unit: "middleCar" }, ...M8171_CARS.map((n) => ({ unit: "train", cars: String(n) }))]) {
+      const lod = pragueMetro8171mLod(p);
+      expect(lod.triangleCount()).toBeLessThanOrEqual(p.unit === "train" ? M8171_LOD : 100);
+      expect(findCoplanarOverlaps(lod.toGlb("m"))).toEqual([]);
+    }
+  });
+
+  it("is deterministic", () => {
+    expect(hash(pragueMetro8171m({}).toGlb("m"))).toBe(hash(pragueMetro8171m({}).toGlb("m")));
+  });
+});

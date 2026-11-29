@@ -211,6 +211,16 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train" }, seats: 72, tonnes: 5, commodities: ["mail"] },
     ],
   },
+  "proc-vehicle-prague-metro-81-71m": {
+    seats: 254,
+    source: "cs.wikipedia Souprava metra 81-71M: 2Mt end car 38 seats + 216 standing, 3Mt/4Mt middle car 48 + 218",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 266 },
+      { params: { unit: "train", cars: "3" }, seats: 774 },
+      { params: { unit: "train" }, seats: 1040 },
+      { params: { unit: "train", cars: "5" }, seats: 1306 },
+    ],
+  },
   "proc-vehicle-ratp-mi09": {
     seats: 250,
     source: "Wikipedia: MI 09 5-car about 1,300 passengers seated and standing; 2,600 per 10-car pair (Alstom)",
