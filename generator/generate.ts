@@ -53,6 +53,8 @@ import { PNG } from "pngjs";
 import { glbSideFrame, readTriangles, renderGlbSideThumb, renderGlbThumb, type SideFrame } from "./renderGlbThumb.ts";
 import { gameYaw, riderSeat } from "./riderSeat.ts";
 import { boardingDoor } from "./boardingDoor.ts";
+import { passengerDoors } from "./passengerDoors.ts";
+import { defaultValues as soundDefaultValues } from "./soundMapping.ts";
 import { loadCommodities, type Vec3 } from "./glbTriangles.ts";
 import { SKYSCRAPERS, SKYSCRAPER_CATALOG } from "./skyscrapers.ts";
 import { VEHICLES, VEHICLE_CATALOG } from "./vehicles.ts";
@@ -191,7 +193,7 @@ import { generateCards } from "./cards.ts";
 import { isDraft, unknownCatalogIds } from "./workshop.ts";
 import { linkTableProblems } from "./linkTable.ts";
 import { JS_DIR, bundleDesign, bundleFlags, gzipSize, writeIfChanged, type BundleFlags } from "./jsModel.ts";
-import { BOARDING_DOOR_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
+import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
 import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
 import {
   CATALOG_FILE, META_FILE, REFERENCE_EXTENSIONS, REFS_DIR, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, withTokenPrice,
@@ -487,6 +489,26 @@ export function aircraftDoor(design: ProceduralDesign, bytes: Uint8Array): Vec3 
   return boardingDoor(readTriangles(bytes), gameYaw(fields.category, fields.yaw));
 }
 
+/**
+ * A vehicle's passenger doors per side, measured on its built model (passengerDoors.ts;
+ * docs/models/passenger-doors.md): its default build's, or - when that opens none and the
+ * design has a `unit` parameter (a power car by default, its trailers carrying the
+ * passengers) - the most any one of its units has, side by side.
+ */
+export function vehiclePassengerDoors(design: ProceduralDesign, bytes: Uint8Array): { left: number; right: number } {
+  const own = passengerDoors(bytes);
+  if (own.left || own.right) return own;
+  const unit = design.params?.find((p) => p.name === "unit");
+  if (!unit) return own;
+  let best = own;
+  for (const v of unit.values) {
+    if (v.value === unit.default) continue;
+    const d = passengerDoors(design.build({ ...soundDefaultValues(design), unit: v.value }).toGlb(design.id));
+    if (d.left + d.right > best.left + best.right) best = d;
+  }
+  return best;
+}
+
 /** Whether the build draws a design's thumbnail in the side view (a road or rail vehicle). */
 export function designUsesSideView(id: string): boolean {
   const design = DESIGNS.get(id);
@@ -615,6 +637,8 @@ export interface GeneratedModel {
   seat: Vec3 | null;
   /** An aeroplane's boarding door (boardingDoor.ts) in the model's frame, metres; null for anything else or a model without one. */
   door: Vec3 | null;
+  /** A vehicle's passenger doors per side (passengerDoors.ts); null for anything else. */
+  passengerDoors: { left: number; right: number } | null;
   /** What the JS bundle needs of the built models (jsModel.ts). */
   bundle: BundleFlags;
   /** True when the design was built and checked afresh: its inputs changed (or its cache entry is missing). */
@@ -632,6 +656,8 @@ function keySettings(design: ProceduralDesign, graph: SourceGraph): unknown {
   return {
     // an aeroplane's facts carry its boarding door, so its key reads the measurement too
     ...(measuresDoor(design) ? { door: graph.hash([BOARDING_DOOR_SOURCE]) } : {}),
+    // a vehicle's facts carry its passenger doors, so its key reads that measurement too
+    ...(VEHICLE_IDS.has(design.id) ? { passengerDoors: graph.hash([PASSENGER_DOORS_SOURCE]) } : {}),
     fields,
     vehicle: VEHICLE_IDS.has(design.id),
     side: isSideViewCategory(fields.category),
@@ -707,6 +733,7 @@ export function generateModels(
         side: sideView ? glbSideFrame(b!.bytes) : null,
         seat: VEHICLE_IDS.has(design.id) ? vehicleSeat(design, b!.bytes) : null,
         door: measuresDoor(design) ? aircraftDoor(design, b!.bytes) : null,
+        passengerDoors: VEHICLE_IDS.has(design.id) ? vehiclePassengerDoors(design, b!.bytes) : null,
         bundle: bundleFlags(design, posable(b!.rig)),
         extents: {},
       };
@@ -728,7 +755,7 @@ export function generateModels(
       if (text !== undefined) writeIfChanged(tree, text);
       if (key !== null) treeKeys.set(design.id, key);
     }
-    out.push({ id: design.id, key, thumb, tree, triangles: facts.triangles, stats: facts.stats, rig: facts.rig, side: facts.side, seat: facts.seat, door: facts.door ?? null, bundle: facts.bundle, changed });
+    out.push({ id: design.id, key, thumb, tree, triangles: facts.triangles, stats: facts.stats, rig: facts.rig, side: facts.side, seat: facts.seat, door: facts.door ?? null, passengerDoors: facts.passengerDoors ?? null, bundle: facts.bundle, changed });
   }
   writeExportKeys(dir, "tree", treeKeys);
   cache.save(new Set(designs.map((d) => d.id)), withThumb);
@@ -877,8 +904,9 @@ export async function buildExport(
   const sides = new Map(models.flatMap((m) => (m.side ? [[m.id, m.side] as const] : [])));
   const seats = new Map(models.flatMap((m) => (m.seat ? [[m.id, m.seat] as const] : [])));
   const doors = new Map(models.flatMap((m) => (m.door ? [[m.id, m.door] as const] : [])));
+  const passengerDoorCounts = new Map(models.flatMap((m) => (m.passengerDoors ? [[m.id, m.passengerDoors] as const] : [])));
   const sizes = new Map(models.map((m) => [m.id, m.stats.max.map((v, i) => v - m.stats.min[i]!)] as const));
-  fs.writeFileSync(path.join(dir, VEHICLE_META_FILE), `${JSON.stringify(exportVehicleMeta(chosen(ALL_VEHICLES), rigs, sides, seats, doors, sizes), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, VEHICLE_META_FILE), `${JSON.stringify(exportVehicleMeta(chosen(ALL_VEHICLES), rigs, sides, seats, doors, sizes, passengerDoorCounts), null, 2)}\n`);
   const bounds = new Map(models.map((m) => [m.id, { min: m.stats.min, max: m.stats.max }] as const));
   fs.writeFileSync(path.join(dir, PROPS_META_FILE), `${JSON.stringify(exportPropMeta(chosen(PROP_DESIGNS), bounds, FAR_PROPS), null, 2)}\n`);
   fs.writeFileSync(path.join(dir, CHARACTERS_META_FILE), `${JSON.stringify(exportCharacterMeta(chosen(CHARACTER_DESIGNS), bounds), null, 2)}\n`);

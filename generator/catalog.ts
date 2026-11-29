@@ -133,6 +133,12 @@ export interface MetaEntry {
    */
   door?: [number, number, number];
   /**
+   * A vehicle's passenger doors on each side (passengerDoors.ts): the doors its `door`
+   * clips open, measured by the build on every vehicle; 0 on a side with none. The
+   * game times a stop's dwell by them (docs/models/passenger-doors.md).
+   */
+  passengerDoors?: { left: number; right: number };
+  /**
    * What the game needs of the model beyond its geometry (design.ts
    * GameProperties): a vehicle's running figures, a ship's draft, a landmark's
    * plaza rules. Always present for a vehicle.
@@ -595,6 +601,11 @@ export function exportCharacterMeta(
   };
 }
 
+/** A vehicle entry with its measured passenger doors (none when it was not measured). */
+function withPassengerDoors<T extends MetaEntry>(entry: T, doors: { left: number; right: number } | null): T {
+  return doors ? { ...entry, passengerDoors: { left: doors.left, right: doors.right } } : entry;
+}
+
 export function exportVehicleMeta(
   designs: readonly ProceduralDesign[],
   rigs: ReadonlyMap<string, VehicleRig> = new Map(),
@@ -602,6 +613,7 @@ export function exportVehicleMeta(
   seats: ReadonlyMap<string, readonly [number, number, number]> = new Map(),
   doors: ReadonlyMap<string, readonly [number, number, number]> = new Map(),
   sizes: ReadonlyMap<string, readonly number[]> = new Map(),
+  passengerDoors: ReadonlyMap<string, { left: number; right: number }> = new Map(),
 ): VehicleExportMeta {
   for (const d of designs) {
     checkGameProperties(withoutSounds(d), true);
@@ -612,7 +624,7 @@ export function exportVehicleMeta(
     note: NOTE,
     count: designs.length,
     vehicles: designs.map((d) =>
-      withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null),
+      withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null),
     ),
   };
 }

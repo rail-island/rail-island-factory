@@ -63,6 +63,8 @@ export interface DesignFacts {
   seat: Vec3 | null;
   /** An aeroplane's boarding door (boardingDoor.ts), else null; absent from facts written before doors were measured. */
   door?: Vec3 | null;
+  /** A vehicle's passenger doors per side (passengerDoors.ts), else null; absent from facts written before they were measured. */
+  passengerDoors?: { left: number; right: number } | null;
   /** The JS bundle's switches (jsModel.ts bundleFlags). */
   bundle: BundleFlags;
   /** The model's extents along x, y and z, by the parameter values measured (paramsKey). */
@@ -172,6 +174,8 @@ export function designKey(graph: SourceGraph, design: ProceduralDesign, source: 
 
 /** The boarding door's measurement: part of an aircraft's key only, so adding it re-keys no other design. */
 export const BOARDING_DOOR_SOURCE = path.join(GENERATOR_DIR, "boardingDoor.ts");
+/** The measure of a vehicle's passenger doors: part of every vehicle's cache key. */
+export const PASSENGER_DOORS_SOURCE = path.join(GENERATOR_DIR, "passengerDoors.ts");
 
 /** The folder of the per-design facts files. */
 const FACTS_DIR = "facts";
