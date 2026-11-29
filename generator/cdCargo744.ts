@@ -80,7 +80,8 @@ const PALETTE = {
   navy: c("#163a8a", 0.45),
   roofNavy: c("#13306f", 0.55),
   white: c("#eef1f3", 0.45),
-  frameGrey: c("#474f5b", 0.65),
+  frameGrey: c("#3f424a", 0.65),
+  paneBlue: c("#2b7fc4", 0.45),
   railWhite: c("#e2e6e8", 0.4),
   pod: c("#1c1d20", 0.6),
   acUnit: c("#d9dcdd", 0.5),
@@ -93,8 +94,14 @@ type Table = ReadonlyArray<readonly [number, number]>;
 const hoodHw: Table = [[DECK, HOOD_HW], [HOOD_CHAMFER, HOOD_HW], [HOOD_TOP, HOOD_HW - 0.2]];
 /** The hood ends' rake: upright at the deck, 0.19 m back at 2.96 m, rounded over to 0.46 m at the top. */
 const hoodInset: Table = [[DECK, 0], [2.96, 0.185], [HOOD_CHAMFER, 0.24], [3.18, 0.33], [HOOD_TOP, 0.46]];
+/** The cab's windows (drawing: 2.99 - 3.77 m, the side ones 4.41 - 5.0, 5.04 - 5.65, 5.74 - 6.36 m behind the front buffers, kept off the corners' chamfers). */
+const WINDOW_Y = [2.99, 3.77] as const;
+const CAB_SIDE_WINDOWS = [[3.2, 3.86], [2.54, 3.16], [1.93, 2.5]] as const;
 /** The long hood's white-framed panels: x ranges (drawing, photographs). */
 const PANELS = [[-1.98, 1.7], [-5.35, -2.31]] as const;
+/** The panels' white frame and their two rows of panes (744 113-2, about 138 px/m). */
+const PANEL_Y = [1.81, 2.58] as const;
+const PANES = [[1.88, 2.1], [2.27, 2.5]] as const;
 type Cols = ReadonlyArray<readonly [number, number, "slot" | "louvre"]>;
 /** The right side's panels: three light blue slots each (744 111-6). */
 const RIGHT_COLS: Cols = [[0, 1 / 3, "slot"], [1 / 3, 2 / 3, "slot"], [2 / 3, 1, "slot"]];
@@ -161,8 +168,8 @@ function cab(m: MeshBuilder, cb: ReturnType<typeof boxSpec>, br: number[]): void
     m.scope(s > 0 ? "right side" : "left side", () => {
       const at = onSide(cb, s), n: Vec3 = [0, 0, s];
       // three windows over the waist (drawing): the front one, the sliding pair's, the rear one
-      for (const [i, [a, b]] of ([[3.2, 3.86], [2.55, 3.15], [1.94, 2.47]] as const).entries())
-        m.scope(`window ${i + 1}`, () => pane(m, at, n, a, b, 3.04, 3.72, br, 0.05, "navy"));
+      for (const [i, [a, b]] of CAB_SIDE_WINDOWS.entries())
+        m.scope(`window ${i + 1}`, () => pane(m, at, n, a, b, ...WINDOW_Y, br, 0.04, "navy"));
       // the lower window pair ahead of the middle, framed in white (photographs)
       m.scope("lower windows", () => {
         plate(m, "white", at, n, 3.08, 3.84, 1.95, 2.9, 0.012);
@@ -190,7 +197,8 @@ function cab(m: MeshBuilder, cb: ReturnType<typeof boxSpec>, br: number[]): void
     m.scope(e > 0 ? "front end" : "rear end", () => {
       const at = onEnd(cb, e), n: Vec3 = [e, 0, 0];
       // the windscreen over the hood, leaning out with the end (drawing: 3.03 - 3.74 m)
-      m.scope("windscreen", () => pane(m, at, n, -1.02, 1.02, 3.04, 3.72, br, 0.06, "navy"));
+      for (const s of [-1, 1])
+        m.scope(s > 0 ? "right windscreen" : "left windscreen", () => pane(m, at, n, ...side(s, 0.03, 1.0), ...WINDOW_Y, br, 0.05, "navy"));
       // the doors from the walkways beside the hood
       for (const s of [-1, 1])
         m.scope(s > 0 ? "right door" : "left door", () => {
@@ -236,13 +244,13 @@ function hoods(m: MeshBuilder, short: BoxSpec, long: BoxSpec): void {
         // hood's end in the second
         for (const [i, [a, b]] of PANELS.entries())
           m.scope(`panel ${i + 1}`, () => {
-            plate(m, "white", at, n, a, b, 1.79, 2.53, 0.012);
+            plate(m, "white", at, n, a, b, PANEL_Y[0], PANEL_Y[1], 0.012);
             const cols = s > 0 ? RIGHT_COLS : LEFT_COLS[i]!;
             for (const [f0, f1, kind] of cols) {
-              const u0 = a + 0.06 + f0 * (b - a - 0.12) + 0.035, u1 = a + 0.06 + f1 * (b - a - 0.12) - 0.035;
-              for (const [v0, v1] of [[1.86, 2.13], [2.22, 2.46]] as const) {
+              const u0 = a + 0.04 + f0 * (b - a - 0.08) + 0.06, u1 = a + 0.04 + f1 * (b - a - 0.08) - 0.06;
+              for (const [v0, v1] of PANES) {
                 if (kind === "louvre") grille(m, "louvre", at, n, u0, u1, v0, v1, { pitch: 0.06, rim: "white" });
-                else surfacePanel(m, "lightBlue", at, n, roundRect(u0, u1, v0, v1, 0.06), -0.01, 0.02);
+                else surfacePanel(m, "paneBlue", at, n, roundRect(u0, u1, v0, v1, 0.05), -0.01, 0.024);
               }
             }
           });
@@ -435,8 +443,8 @@ export function cdCargo744(): MeshBuilder {
 export function cdCargo744Lod(_params?: unknown, budget = 100): MeshBuilder {
   const { shortHood, longHood, cab: cabSpec } = specs();
   const cb = boxLod(cabSpec, {
-    endWindows: screen(0.1, 1.02, 3.04, 3.72),
-    sideWindows: sideWindows([{ u: [1.94, 3.86] as const, y: [3.04, 3.72] as const }]),
+    endWindows: screen(0.03, 1.0, ...WINDOW_Y),
+    sideWindows: sideWindows([{ u: [1.93, 3.86] as const, y: WINDOW_Y }]),
   });
   return locoLod({
     palette: PALETTE,

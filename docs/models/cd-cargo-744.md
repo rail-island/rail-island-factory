@@ -60,13 +60,15 @@ The product sheet (the maker's copyright) is not stored; its figures and the mea
   scale matches the buffers, bogies, hood ends, cab, roof unit and exhaust): the deck 1.61 m, the hood tops
   3.25 m; the hood ends 0.715 m inside the buffers at the deck, 0.90 m at 2.96 m, 1.17 m at the top; the
   cab from 3.96 to 1.84 m ahead of the middle at its waist; the eave 3.81 m, the roof's top 3.95 m; the
-  windows 3.03 - 3.74 m, the side ones at 4.41 - 5.0, 5.04 - 5.65, 5.74 - 6.36 m behind the front buffers;
+  windows 2.99 - 3.77 m (the whole upper cab between the waist and the eave), the side ones at 4.41 - 5.0, 5.04 - 5.65, 5.74 - 6.36 m behind the front buffers;
   the lamp pods 0.2 - 0.57 m behind the buffers at 1.52 - 1.92 m; the fuel tank 0.26 - 0.93 m high.
 - **Type drawing, end** (about 192 px/m): the hood 1.84 m wide, its top 1.44 m after the chamfer; the cab
   2.90 m wide to the waist, 2.2 m at the eave; the lamp pods 0.62 - 1.32 m out; the hood end's door
   0.84 m wide, 1.73 - 2.59 m; the top lamp's housing 0.44 m wide, 2.6 - 3.0 m.
 - **744 113-2, left side** (about 140 px/m; a 1-D projective fit over the cab's back, the panels' joint and
-  the hood's end): the first panel from the cab to -2.0 m, its louvre field to 0.45 m; the second from
+  the hood's end): the hood side from the deck (1.61 m) to its top (3.25 m) 226 px; the panels' white
+  frames 1.81 - 2.58 m with bold bars (a 0.15 m crossbar), their panes 1.88 - 2.10 and 2.27 - 2.50 m;
+  the dark blue text band under them 1.61 - 1.79 m, the dark grey frame 1.20 - 1.61 m; the first panel from the cab to -2.0 m, its louvre field to 0.45 m; the second from
   -2.29 to -5.3 m, its louvre field from -3.95 m back; the ladder 1.2 - 1.9 m inside the long hood's end,
   treads at 1.29, 0.97, 0.65 and 0.30 m.
 - **744 120-7, left side** (a projective fit over the short hood's end and the cab's ends): the ladder
