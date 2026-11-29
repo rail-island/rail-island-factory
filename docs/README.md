@@ -60,6 +60,7 @@
 | [models/austria-trains.md](models/austria-trains.md) | the Austrian designs: Railjet, Talent, Cityjet, 4020, Transalpin, 5047, Desiro, WESTbahn KISS, Himmelstreppe, CityShuttle double-deck coach, Nightjet; the 1116, 1144, 1142, 1110, 1189, 2016, 2043, 1099 and BBO 214 |
 | [models/austria-units.md](models/austria-units.md) | the Austrian units and coaches: Railjet, Talent 4024, Cityjet 4744, 4020, Transalpin 4010, 5047, Desiro 5022, WESTbahn KISS, Himmelstreppe, CityShuttle double-deck coach, Nightjet |
 | [models/cd-844.md](models/cd-844.md) | the CD 844 RegioShark (PESA Link II): two cars on a Jacobs bogie, the shark nose and the Najbrt paint measured on photographs, figures and what still differs |
+| [models/cd-841.md](models/cd-841.md) | the CD 840 / 841 RegioSpider (Stadler RS1) on the DB 650's builder: the Czech face, buffers and beam, the Najbrt and ex-HzL liveries, measures and what differs |
 | [models/austria-locos.md](models/austria-locos.md) | the Austrian locomotives: 1116 Taurus, 1144, 1142, 1110, 1189 Krokodil, 2016 Hercules, 2043, 1099, BBO 214 |
 | [models/cd-comfortjet.md](models/cd-comfortjet.md) | the CD ComfortJet push-pull set: driving trailer, first-class, restaurant, second-class and bicycle coaches on the Nightjet control car's body, the CD paint, measures, figures and what still differs |
 | [models/cd-cargo-744.md](models/cd-cargo-744.md) | the CD Cargo 744.1, CZ LOKO's EffiShunter 1000 hood diesel: its figures, the type drawing and photo measurements, the LOD and what still differs |
