@@ -524,8 +524,12 @@ const SEATED = solveContact(pose({ arm: { left: { swing: 0.35, out: 0.04 }, righ
 /** The hips' height in the seated pose, metres: where the game puts the hip joints on a seat. */
 export const AVATAR_SEAT_HEIGHT = Math.round((AVATAR.hip + SEATED.lift) * 1e4) / 1e4;
 
-function addClips(m: MeshBuilder): void {
-  m.animate({
+/** Adds the clips to `m`; `only` keeps just the named ones (the crowd figure's idle and walk). */
+function addClips(m: MeshBuilder, only?: readonly string[]): void {
+  const animate = (clip: Parameters<MeshBuilder["animate"]>[0]): void => {
+    if (!only || only.includes(clip.name)) m.animate(clip);
+  };
+  animate({
     name: "idle", drive: { drive: "time" },
     ...loop(IDLE_SECONDS, 24, (ph) => {
       const b = Math.sin(TAU * ph);
@@ -533,17 +537,17 @@ function addClips(m: MeshBuilder): void {
     }),
   });
   const walkT = AVATAR.walkStride / AVATAR.walkSpeed;
-  m.animate({
+  animate({
     name: "walk", drive: { drive: "distance", speed: AVATAR.walkSpeed },
     // each foot is planted for about half the cycle and moves back half a stride: 2 * thigh * sin(swing) ~ stride / 2
     ...loop(walkT, 32, (ph) => gait(ph, { swing: 0.53, knee: 0.9, stanceKnee: 0.04, arm: 0.45, lean: -0.05, twist: 0.06, bounce: 0, elbowOut: 0.06 })),
   });
   const runT = AVATAR.runStride / AVATAR.runSpeed;
-  m.animate({
+  animate({
     name: "run", drive: { drive: "distance", speed: AVATAR.runSpeed },
     ...loop(runT, 32, (ph) => gait(ph, { swing: 0.75, knee: 1.7, stanceKnee: 0.25, arm: 1.0, lean: -0.2, twist: 0.1, bounce: 0.06, elbowOut: 0.1 })),
   });
-  m.animate({
+  animate({
     name: "jump", drive: { drive: "motion" },
     ...keyed([
       { t: 0, pose: REST, ground: true },
@@ -554,7 +558,7 @@ function addClips(m: MeshBuilder): void {
       { t: JUMP_SECONDS, pose: pose({ lean: -0.06, arm: { left: { swing: 0.15, out: 0.12 }, right: { swing: 0.15, out: 0.12 } }, leg: { left: { swing: 0.12, knee: -0.24 }, right: { swing: 0.12, knee: -0.24 } } }), ground: true },
     ]),
   });
-  m.animate({
+  animate({
     name: "fall", drive: { drive: "motion" },
     ...loop(FALL_SECONDS, 24, (ph) => {
       const a = TAU * ph;
@@ -566,7 +570,7 @@ function addClips(m: MeshBuilder): void {
       });
     }),
   });
-  m.animate({
+  animate({
     name: "sit", drive: { drive: "motion" },
     ...keyed([
       { t: 0, pose: REST, ground: true },
@@ -593,6 +597,70 @@ export function avatarLod(params?: ParamValues): MeshBuilder {
   return m;
 }
 
+// ------------------------------------------------------------------ the passenger
+
+/**
+ * The crowd figure (`proc-char-passenger`): the person the game draws by the hundred
+ * on its platforms and stops, waiting, walking in from an exit and boarding through
+ * the open doors. The avatar's skeleton and drawing in one of eight fixed looks (its
+ * only parameter), with just the two clips a crowd plays - `idle` and `walk` - and a
+ * far level of five boxes. The game bakes a few poses of each look into instanced
+ * meshes, so a look is a whole figure, not a colour.
+ */
+export const PASSENGER_LOOKS: Record<string, ParamValues> = {
+  commuter: { hair: "ponytail", bag: "shoulderBag", clothing: "jacket", body: "slim", shirtColour: "red", trousersColour: "black", hairColour: "red" },
+  business: { bag: "suitcase", clothing: "jacket", shirtColour: "black", trousersColour: "black", hairColour: "grey" },
+  student: { hair: "short", bag: "backpack", body: "slim", shirtColour: "yellow", trousersColour: "denim", hairColour: "black", skin: "dark" },
+  traveller: { hair: "long", bag: "suitcase", clothing: "dress", shirtColour: "purple", hairColour: "black", skin: "brown" },
+  tourist: { headwear: "cap", bag: "shoulderBag", shirtColour: "white", trousersColour: "beige", skin: "fair" },
+  pensioner: { hair: "bald", headwear: "hat", body: "broad", shirtColour: "green", trousersColour: "grey", hairColour: "grey" },
+  hiker: { hair: "short", headwear: "cap", bag: "backpack", shirtColour: "orange", trousersColour: "brown", hairColour: "blonde", skin: "tan" },
+  shopper: { hair: "short", clothing: "dress", bag: "shoulderBag", shirtColour: "navy", hairColour: "brown", skin: "tan" },
+};
+
+/** The passenger's one parameter: which of the eight looks. Values are stored nowhere but in the game's crowd seeds. */
+export const PASSENGER_PARAMS: readonly ParamSpec[] = [
+  {
+    name: "look", title: "Look", default: "commuter",
+    values: [
+      v("commuter", "Commuter"), v("business", "Business"), v("student", "Student"), v("traveller", "Traveller"),
+      v("tourist", "Tourist"), v("pensioner", "Pensioner"), v("hiker", "Hiker"), v("shopper", "Shopper"),
+    ],
+  },
+];
+
+function passengerLook(params?: ParamValues): ParamValues {
+  const p = resolveParams(PASSENGER_PARAMS, params);
+  return PASSENGER_LOOKS[p.look!] ?? {};
+}
+
+/** The crowd figure at full detail: the avatar in the look, with only `idle` and `walk`. */
+export function passenger(params?: ParamValues): MeshBuilder {
+  const { look, palette } = lookOf(passengerLook(params));
+  const m = new MeshBuilder(palette);
+  drawAvatar(m, look);
+  addClips(m, ["idle", "walk"]);
+  return m;
+}
+
+/**
+ * The crowd figure's far level: five plain boxes (60 triangles) - the head, the torso
+ * with the arms down its sides as one block, and the two legs - static, in the look's
+ * colours. A crowd far off is a field of dots; the boxes keep its colours.
+ */
+export function passengerLod(params?: ParamValues): MeshBuilder {
+  const { look, palette } = lookOf(passengerLook(params));
+  const m = new MeshBuilder(palette);
+  m.scope("head", () => cube(m, "skin", 0, 0, 0.38, 0.38, 1.4, 1.79, false));
+  m.scope("torso", () => cube(m, "shirt", 0, 0, look.tw, look.td, 0.76, 1.4, false));
+  m.scope("arms", () => cube(m, "shirt", 0, 0, 0.2 * look.limb, 2 * look.shoulderZ + 0.2 * look.limb, 0.82, 1.38, false));
+  for (const s of SIDES) {
+    const z = sideZ(s) * AVATAR.hipZ;
+    m.scope(`${s}Leg`, () => cube(m, legMat(look), 0.01, z, 0.23, 0.21, 0, 0.78, false));
+  }
+  return m;
+}
+
 /** The catalog fields of a character: a category of its own, in metres like a vehicle. */
 export const CHARACTER_CATALOG = { category: "Characters", group: "character", defaultScale: 1, license: "CC0", author: "Rail Island", source: "Rail Island" } as const;
 
@@ -602,5 +670,11 @@ export const CHARACTERS: ProceduralDesign[] = [
     params: AVATAR_PARAMS, finishParams: AVATAR_FINISH_PARAMS,
     catalog: { ...CHARACTER_CATALOG },
     character: { seat: AVATAR_SEAT_HEIGHT, facing: AVATAR_FACING, presets: AVATAR_PRESETS },
+  },
+  {
+    id: "proc-char-passenger", title: "Passenger figure", build: passenger, buildLod: passengerLod,
+    params: PASSENGER_PARAMS,
+    catalog: { ...CHARACTER_CATALOG },
+    character: { seat: AVATAR_SEAT_HEIGHT, facing: AVATAR_FACING },
   },
 ];

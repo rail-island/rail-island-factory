@@ -1,7 +1,8 @@
 # Station types
 
 **Covers** - the eight railway station types of the `station` set: the layout recipes, the deck
-every type stands on (platform end ramps, island underpasses), what each type builds, the train
+every type stands on (platform end ramps, island underpasses), what each type builds, the exits
+a passenger leaves a platform by, the train
 sheds' shared vault, the shapes beyond the box, the passenger detail every type carries, the
 loading-gauge rule, the no-flicker rule, the triangle budget the types are held to and the headless passenger view.
 **Code** - `generator/sets/station.ts`, `generator/previews/stations.ts`,
@@ -150,6 +151,30 @@ knee braces, a fretted valance, lamps and benches runs along the house and the w
 The house is drawn in station boxes, not placed as a prop: the game places props only for sets
 whose data names one (`cableCarStation`, `port`, `airport`; [props.md](props.md)), and a
 station type has no such field yet.
+
+## Exits
+
+`stationExits(type, length, layout)` lists every way off the platforms, for the game's crowds
+(its passengers walk in from an exit, wait, board, and walk out to an exit after they get off).
+Each `StationExit` is in the station frame: `row` (the layout row whose deck the passenger
+stands on), `kind`, `at` (the spot on that deck a passenger walks to, at `PLATFORM_HEIGHT`)
+and `to` (where they vanish beyond it).
+
+| kind | where | `at` / `to` |
+|---|---|---|
+| `stairs` | every underpass well (`islandWells`; the grand terminus' wells between its bench bays) | the head of the flight, 0.8 studs past the well's +Z end / the passage floor at its foot |
+| `tower` | each end of the concourse's stair tower on every band | 4.6 studs from the bridge's centreline / 1.6 studs inside the tower |
+| `door` | the village depot house's platform door | 1.2 studs out on the platform / just inside the door |
+| `end` | both ends of every platform and building deck, and of an island with no stair or tower | an open-ended type: half a stud before the ramp / 1.5 studs past its foot on the terrain; a shed: 1.5 studs before the deck's end / half a stud past it, at deck height |
+
+A band under 2.4 studs wide (the strips between a plain deck's tracks) has none. The list is
+sorted by row, then stairs, towers, doors and ends, then along the platform, so it is the same
+on every call. The builders record a tower or a door while they draw it (`recordExit`); the
+wells come from the list `pushUnderpasses` keeps; the ends follow from the deck bands. Adding
+exits redraws nothing: they are pinned as cases of their own (`<type>.exits.<tracks>x120`,
+[sets.md](sets.md) "Pins"). `test/stationSet.test.ts` ("station exits") checks that every
+standing deck of every type at 1 - 6 tracks and 40 - 240 studs has an exit on its own deck, an
+island only by its stairs or tower.
 
 ## Shapes
 

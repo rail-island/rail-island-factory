@@ -4,6 +4,7 @@
 // finite, non-degenerate boxes.
 import { describe, expect, it } from "vitest";
 import * as station from "../generator/sets/station.ts";
+import { PLATFORM_HEIGHT, TYPE_META, buildLayout, stationExits } from "../generator/sets/station.ts";
 import { findCoplanarTriangles } from "../generator/coplanar.ts";
 
 const TRACKS = [1, 2, 3, 4, 8];
@@ -327,4 +328,48 @@ describe("station set: flicker", () => {
       }
     });
   }
+});
+
+describe("station exits", () => {
+  it("leaves every standing deck by at least one exit, on its own deck, the islands by their stairs or towers", () => {
+    for (const type of Object.keys(TYPE_META)) {
+      for (const tracks of [1, 2, 3, 4, 6]) {
+        for (const length of [40, 120, 240]) {
+          const layout = buildLayout(type, tracks);
+          const exits = stationExits(type, length, layout);
+          // the row spans, centred on the station
+          const width = layout.rows.reduce((t, r) => t + r.width, 0);
+          let x = -width / 2;
+          const spans = layout.rows.map((r) => { const s = { ...r, minX: x, maxX: x + r.width }; x += r.width; return s; });
+          spans.forEach((row, i) => {
+            if (row.type === "rail" || row.type === "gap") return;
+            const own = exits.filter((e) => e.row === i);
+            expect(own.length, `${type} ${tracks}x${length} row ${i}`).toBeGreaterThan(0);
+            if (row.type === "island") expect(own.every((e) => e.kind === "stairs" || e.kind === "tower")).toBe(true);
+            for (const e of own) {
+              expect(e.at[1]).toBeCloseTo(PLATFORM_HEIGHT, 5);
+              // on the row's deck, with the shoulders it borrows from the tracks beside it
+              expect(e.at[0]).toBeGreaterThanOrEqual(row.minX - 1.5);
+              expect(e.at[0]).toBeLessThanOrEqual(row.maxX + 1.5);
+              expect(Math.abs(e.at[2])).toBeLessThanOrEqual(length / 2);
+            }
+          });
+          // a fixed order, and the same list every time
+          expect(stationExits(type, length, layout)).toEqual(exits);
+        }
+      }
+    }
+  });
+
+  it("sends a ramped platform down to the terrain, a well's passenger down its stair, a depot's into its house", () => {
+    const shared = stationExits("platforms_shared", 120, buildLayout("platforms_shared", 4));
+    expect(shared.find((e) => e.kind === "end")!.to[1]).toBe(0);
+    const stair = shared.find((e) => e.kind === "stairs")!;
+    expect(stair.to[1]).toBeLessThan(stair.at[1]);
+    expect(stair.to[2]).toBeLessThan(stair.at[2]);
+    const depot = stationExits("village_depot", 120, buildLayout("village_depot", 2));
+    expect(depot.filter((e) => e.kind === "door")).toHaveLength(1);
+    const shed = stationExits("arch_shed", 120, buildLayout("arch_shed", 2));
+    expect(shed.filter((e) => e.kind === "end").every((e) => e.to[1] === PLATFORM_HEIGHT)).toBe(true);
+  });
 });

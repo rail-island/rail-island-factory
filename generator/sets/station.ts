@@ -803,6 +803,28 @@ function islandWells(layout: StationLayout, zs: readonly number[]): Map<number, 
 /** The wells each box list was cut with (pushUnderpasses), for the passenger kit's lifts. */
 const WELLS = new WeakMap<StationBox[], DeckWell[]>();
 
+/**
+ * How a passenger leaves a platform (`stationExits`): off the end of the platform
+ * (down its ramp, or out under a shed's end screen), down an underpass stair, up a
+ * footbridge's stair tower, or through a station building's door.
+ */
+export type StationExitKind = "end" | "stairs" | "tower" | "door";
+/**
+ * One way off a platform, in the station frame: `row` is the layout row whose deck the
+ * passenger stands on, `at` the spot on that deck they walk to, and `to` where they
+ * vanish beyond it (the foot of a ramp, the bottom of a stair, inside a tower or a
+ * door). The game's crowds walk in and out through these (docs/models/station-types.md).
+ */
+export interface StationExit { row: number; kind: StationExitKind; at: [number, number, number]; to: [number, number, number] }
+
+/** The exits a builder records while it draws (a tower, a door), by the box list it fills. */
+const EXITS = new WeakMap<StationBox[], StationExit[]>();
+function recordExit(boxes: StationBox[], exit: StationExit): void {
+  const list = EXITS.get(boxes);
+  if (list) list.push(exit);
+  else EXITS.set(boxes, [exit]);
+}
+
 function pushUnderpasses(boxes: StationBox[], wells: ReadonlyMap<number, readonly DeckWell[]>): void {
   for (const list of wells.values()) {
     WELLS.set(boxes, [...(WELLS.get(boxes) ?? []), ...list]);
@@ -918,6 +940,42 @@ export function furnish(type: string, length: number, layout: StationLayout): St
   if (!boxes.some((b) => b.label)) pushFallbackNameBoards(boxes, length, layout, endInset(type));
   pushPassengerKit(boxes, FURNISH[type] ? type : "platforms_only", length, layout);
   return boxes;
+}
+
+const EXIT_KIND_ORDER: Record<StationExitKind, number> = { stairs: 0, tower: 1, door: 2, end: 3 };
+
+/**
+ * Every way off the platforms of a `type` station `length` studs long over `layout`
+ * (`StationExit`), in a fixed order: by row, then stairs, towers, doors and ends, then
+ * along the platform. Each underpass well is a `stairs` exit at the head of its flight;
+ * a footbridge's stair tower (the concourse) one `tower` exit at each of its ends; a
+ * station building's door (the village depot) a `door`. Every platform and building
+ * deck, and an island with no stair of its own, is also left by both its `end`s: down
+ * the ramp to the terrain on an open-ended type, out past the end of the deck under a
+ * shed. A band too narrow to stand on (under 2.4 studs) has no exit.
+ */
+export function stationExits(type: string, length: number, layout: StationLayout): StationExit[] {
+  const known = FURNISH[type] ? type : "platforms_only";
+  const boxes = FURNISH[known]!(length, layout);
+  const out: StationExit[] = [...(EXITS.get(boxes) ?? [])];
+  const bands = deckBands(layout, false);
+  for (const wl of WELLS.get(boxes) ?? []) {
+    const cx = (wl.x0 + wl.x1) / 2;
+    const band = bands.find((b) => cx >= b.minX && cx <= b.maxX);
+    if (!band) continue;
+    out.push({ row: band.row.index, kind: "stairs", at: [cx, PLATFORM_HEIGHT, wl.z1 + 0.8], to: [cx, 0.12, wl.z1 - 5.4] });
+  }
+  const ramped = RAMPED.has(known);
+  for (const band of bands) {
+    if (band.maxX - band.minX < 2.4) continue;
+    if (band.row.type === "island" && out.some((e) => e.row === band.row.index)) continue;
+    for (const s of [-1, 1]) {
+      out.push(ramped
+        ? { row: band.row.index, kind: "end", at: [band.centerX, PLATFORM_HEIGHT, s * (length / 2 - RAMP_LENGTH - 0.5)], to: [band.centerX, 0, s * (length / 2 + 1.5)] }
+        : { row: band.row.index, kind: "end", at: [band.centerX, PLATFORM_HEIGHT, s * (length / 2 - 1.5)], to: [band.centerX, PLATFORM_HEIGHT, s * (length / 2 + 0.5)] });
+    }
+  }
+  return out.sort((a, b) => a.row - b.row || EXIT_KIND_ORDER[a.kind] - EXIT_KIND_ORDER[b.kind] || a.at[2] - b.at[2] || a.at[0] - b.at[0]);
 }
 
 // Seats run along Z and face the nearest rail, with their backs away from it.
@@ -1774,6 +1832,8 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
       boxes.push({ cx: tx, cy: PLATFORM_HEIGHT + towerH * f, cz: 0, sx: tw + 0.2, sy: 0.35, sz: 7.4, color: STEEL_DARK, material: "steel" });
     }
     boxes.push({ lod: "shell", cx: tx, cy: PLATFORM_HEIGHT + towerH + 0.35, cz: 0, sx: tw + 0.8, sy: 0.5, sz: 8.0, color: STEEL_WHITE, material: "steel" });
+    // a passenger walks into the tower from either end of it
+    for (const s of [-1, 1]) recordExit(boxes, { row: band.row.index, kind: "tower", at: [tx, PLATFORM_HEIGHT, s * 4.6], to: [tx, PLATFORM_HEIGHT, s * 1.6] });
     const run = tw - 1.2;
     const flightRise = (deckY + 0.35 - PLATFORM_HEIGHT) / 4;
     for (let flight = 0; flight < 4; flight++) {
@@ -1931,6 +1991,8 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
           pushWallOpening(boxes, face, dir, base + DEPOT_GROUND + 0.9, 1.8, p.z + z, 1.2, false);
         }
       }
+      // the door off the platform
+      recordExit(boxes, { row: houseBand.row.index, kind: "door", at: [houseInner - 1.2, PLATFORM_HEIGHT, p.z + doorZ], to: [houseInner + 0.8, PLATFORM_HEIGHT, p.z + doorZ] });
       // the name over the door, under the awning's eaves
       boxes.push({ cx: houseInner - 0.32, cy: base + 3.45, cz: p.z + doorZ, sx: 0.22, sy: 0.75, sz: Math.min(6, p.length * 0.45), color: SIGN_COLOR, material: "sign", label: true });
       // an attic window in each gable
