@@ -31,17 +31,23 @@
   (`photo-480-001-cerhenice1.jpg`: raised at the joint of the third and fourth cars;
   `photo-480-003-...-vyhybna.jpg`: raised just ahead of the fourth car's rear joint).
 - **The face**, measured on `photo-480-001-cerhenice3.jpg` (side on, 176 px/m by the 2.70 m
-  wheelbase) and `photo-480-001-cerhenice2.jpg` (head on, about 165 px/m at the lamps): the black
-  bumper upright 0.65 - 1.45 m with the coupler recess and two square pads (0.32 x 0.36 m, 0.14 m
-  out); the white-outlined lamp band 1.6 - 2.08 m, 2.3 m wide, with the headlights at 0.72 m from the
-  centre and the small lamps outboard, "LEO" between them; the frame (gold or orange) round the
-  windscreen and up the pillars over the brow and the cab roof; the black surround 2.4 m wide, upright
-  down to 2.6 m and coming to a flat foot 1.16 m wide at 2.17 m; the glass 2.26 - 3.62 m; the brow
-  with the destination display (3.75 - 3.91 m) and the roof lamp; the plough's front plate under the
-  bumper; mirrors on arms at the windscreen's corners. The side photograph's outline over the
-  windscreen is the far corner (the camera stands a little ahead), so the centre line was drawn about
-  0.25 m further forward there: with the photograph's own outline the windscreen looked squat beside
-  the head-on photographs.
+  wheelbase, with a grid of heights and distances laid over it) and `photo-480-001-cerhenice2.jpg`
+  (head on, about 165 px/m at the lamps), checked against a close head-on press photograph the user
+  sent (259 px/m over the bumper; a hint, not stored): a rounded capsule - the bumper upright, then
+  the windscreen and frame raking back ever more steeply (0.12 m behind the tip at 2.4 m, 0.48 m at
+  3.0 m, 0.97 m at 3.4 m, 1.72 m at 3.8 m) into the roof 2.2 m behind the tip, the plan corners
+  widening upward (0.3 m at the bumper, 0.45 m at the windscreen's foot, 0.7 m at its head, 0.95 m
+  under the roof), so the face narrows toward the top. The black bumper 0.65 - 1.45 m with the
+  coupler recess and two light grey pads (0.32 x 0.29 m at 1.03 - 1.32 m, 0.9 m from the centre); a
+  thin yellow (orange) plough strip low under it (0.2 - 0.36 m). The lamp band a closed white lens
+  1.62 - 2.11 m, 2.46 m wide, its outline 5 - 6.5 cm thick, its ends pointed at the top edge, the
+  headlight and a small red lamp in each end and "LEO" between them. From 2.11 m up the frame (gold or
+  orange) over the whole face, round its corners onto the cab sides and over the cab roof, the
+  windscreen's black surround set into it - a trapezoid 1.28 m wide at its foot (2.18 m) and 2.08 m
+  at 3.4 m, narrowing to 1.48 m at its top (3.8 m) - with the dark glass nearly filling it (2.22 -
+  3.36 m, 1.22 m wide at its foot, 1.94 m at its head) and the destination display's dark grey box
+  above the glass (3.45 - 3.77 m, 1.44 m wide) with its amber line of text; the roof lamp's black
+  housing in the frame over it. Mirrors on arms at the windscreen's corners.
 - **The cab side**: the quarter light behind the frame's pillar (0.25 - 0.77 m behind the tip, its
   front edge raked), the cab side window (1.0 - 1.48 m, 2.02 - 2.98 m), the service hatch with its
   grille (3.09 - 4.16 m, 1.48 - 2.56 m).
@@ -59,15 +65,16 @@
   "EXPRESS" after it (read from the cab on the left side, toward it on the right), number 480 001-7;
   `orange` - black, the orange frame, cap, plough and doors, "leo" over "express" with the three dots
   and the bar ahead of them, number 480 003-3.
-- **Budget**: end car 15,195 triangles (gold) / 13,227 (orange), middle car 6,244; the five-car train
-  47,254; distant model 100 a car, 484 the five-car train (500 at most).
+- **Budget**: end car 15,769 triangles (gold) / 13,887 (orange), middle car 6,244; the five-car train
+  48,402; distant model about 100 a car, 492 the five-car train (500 at most). The quarter light is a
+  sweep on the cab side only (not across the face), which saves about 650 triangles of the face's grid.
 
 ### What still differs
 
 - The car lengths and the pantographs' places are measured, not published; the roof equipment is
   drawn as plain housings from oblique photographs.
-- The brow over the windscreen is painted on the face, not a housing standing out of it; the lamp
-  band's outline is a rounded rectangle where the real one tapers at its ends.
+- The display's box is painted on the face, not a hood standing out of it; the coupler is drawn bare,
+  not in its grey cover; the lamp band's name is "LEO" only.
 - The cab door in the cab side and the toilets' frosted windows are not drawn; both sides share one
   layout; the middle car's route map decal (orange livery) is left out.
 - The end car's distant model shows the gold band along the car but not the sweep.
