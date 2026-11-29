@@ -18,7 +18,7 @@ describe("the Prague Metro 81-71M", () => {
     const d = PRAGUE_METRO_8171M_DESIGN;
     expect(d.id).toBe("proc-vehicle-prague-metro-81-71m");
     expect(d.references).toBe("prague-metro-81-71m");
-    expect(d.catalog).toMatchObject({ category: "Rail vehicles", group: "metro", traction: "electric" });
+    expect(d.catalog).toMatchObject({ category: "Rail vehicles", group: "metro" });
     expect(M8171_PARAMS.map((p) => [p.name, p.default])).toEqual([["unit", "endCar"], ["cars", "4"]]);
     expect(M8171_PARAMS[0]!.values.map((v) => v.value)).toEqual(["endCar", "middleCar", "train"]);
     expect(M8171_PARAMS[1]!.values.map((v) => v.value)).toEqual(M8171_CARS.map(String));

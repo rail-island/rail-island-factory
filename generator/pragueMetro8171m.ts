@@ -32,11 +32,10 @@ import { bodyHalf, drawCabFace, type FacePaint, type SeriesCabFace } from "./ser
 import { openable, plugMove, LEAF_GAP } from "./doors.ts";
 import { METRO_PIVOTS, METRO_WHEEL_R, METRO_WHEELBASE } from "./metro.ts";
 
-/** The game-catalog fields: rail vehicles in the metro pool, like the 81-71; third rail. */
+/** The game-catalog fields: rail vehicles in the metro pool, like the 81-71 (a metro has no traction field; third rail). */
 export const PRAGUE_8171M_CATALOG: CatalogFields = {
   category: "Rail vehicles",
   group: "metro",
-  traction: "electric",
   defaultScale: 1,
   license: "CC0",
   author: "Rail Island",
