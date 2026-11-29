@@ -34,8 +34,6 @@ const COVERED = new Set([
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-55", "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ir-memu", "proc-vehicle-ns-plan-v",
   "proc-vehicle-cr-ss4",
-  // the CD Cargo 753.7's (the Brejlovec's) cab door ladders over the outer wheels
-  "proc-vehicle-cd-cargo-753-7",
   // the Renfe 354's cab door steps over its leading wheel
   "proc-vehicle-renfe-354",
   // a pilot ahead of the leading wheels
@@ -91,7 +89,6 @@ const LENGTHS: Record<string, number> = {
   "proc-vehicle-cd-comfortjet": 26.85,
   "proc-vehicle-cd-814": 14.22,
   // the recent Czech vehicles (generator/czModern.ts)
-  "proc-vehicle-cd-cargo-753-7": 16.66,
   // a car of the two-car set, tip to joint plane: 44.465 m over the couplers
   "proc-vehicle-cd-847": 22.23,
   "proc-vehicle-regiojet-astra-coach": 26.4,
@@ -107,7 +104,7 @@ export function worldTrainsSuite(index: number, count: number): void {
 describe("the eight countries' trains", () => {
   if (index === 0) it("are all filed under their country", () => {
     // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md), the twenty more Chinese designs added after it and the recent Czech designs (czModern.ts)
-    expect(FAMILIES.length).toBe(220);
+    expect(FAMILIES.length).toBe(219);
     for (const d of FAMILIES) {
       const prefix = d.id.replace("proc-vehicle-", "").split("-")[0]!;
       expect(countryOf(d.id), d.id).toBe(COUNTRY[prefix]);

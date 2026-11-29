@@ -1517,6 +1517,10 @@
         "id": 2448,
         "size": 16
       },
+      "proc-vehicle-cd-750?livery=cdCargo7537": {
+        "id": 12072,
+        "size": 6
+      },
       "proc-vehicle-cd-771?": {
         "id": 2560,
         "size": 16
@@ -1651,7 +1655,8 @@
       },
       "proc-vehicle-cd-cargo-753-7?": {
         "id": 11892,
-        "size": 6
+        "size": 6,
+        "retired": true
       },
       "proc-vehicle-cd-cargo-eanos?": {
         "id": 11956,

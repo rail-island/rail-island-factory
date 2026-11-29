@@ -24,6 +24,10 @@ import {
   type Band, type BogieSpec, type PlanBody, type Wall,
 } from "./dieselParts.ts";
 import { locoLod, overlay, planBodyLod, screen as lodScreen, sideWindows } from "./lodLocos.ts";
+import { BREJLOVEC, type T478Geometry } from "./t478Brejlovec.ts";
+import { cdCargo7537, cdCargo7537Lod } from "./cdCargo7537.ts";
+
+export { BREJLOVEC, type T478Geometry };
 
 export type Cd750Body = "brejlovec" | "bardotka";
 
@@ -179,52 +183,26 @@ export const CD750_LIVERIES = {
   },
 } as const satisfies Record<string, Cd750Livery>;
 
+/** The `livery` value of the CD Cargo 753.7, the rebuild drawn by cdCargo7537.ts rather than buildT478. */
+export const CD_CARGO_7537 = "cdCargo7537";
+
 export const CD750_PARAMS: readonly ParamSpec[] = [{
   name: "livery",
   title: "Livery",
   default: "cd750",
-  values: Object.entries(CD750_LIVERIES).map(([value, l]) => ({ value, title: l.title })),
+  values: [
+    ...Object.entries(CD750_LIVERIES).map(([value, l]) => ({ value, title: l.title })),
+    // the CZ LOKO rebuild for CD Cargo: the same body with its own roof, sides and paint (cdCargo7537.ts)
+    { value: CD_CARGO_7537, title: "CD Cargo 753.7" },
+  ],
 }];
+
 
 /** The default livery's running number. */
 export const CD750_NUMBER = CD750_LIVERIES.cd750.number;
 
 // ---------------------------------------------------------------------------
 // The two bodies (XML alongz / alongx / alongy, source metres from the left end)
-
-export interface T478Geometry {
-  /** Half the source canvas: Factory x = source x - centre. */
-  centre: number;
-  /** The source x of the left end's skin at height y (the right end mirrors). */
-  endX: (y: number) => number;
-  /** The plan's points from the centre line: z and the source x at that z for a height. */
-  plan: (y: number) => Array<[number, number]>;
-  half: (y: number) => number;
-  heights: number[];
-  /** The frame's ends (source x) and its plan chamfer. */
-  frameEnd: number;
-  frameChamfer: [number, number];
-  /** The cab sections: source x where the machine room begins. */
-  cabX: number;
-  /** Buffer heads' faces (Factory |x|). */
-  overBuffers: number;
-}
-
-/** The T 478.3 / 478.4 "Brejlovec": a square cab with a V windscreen, the roof sloping down to a headlight housing. */
-export const BREJLOVEC: T478Geometry = {
-  centre: 7.65,
-  // XML alongz: the lower body leans out from 0.2 at 1.6 m to the cab face at 2.6 m, the roof rolls down to the face
-  endX: (y) => lerpTable([[1.6, 0.2], [2.6, 0.1], [2.62, 0.0], [3.6, 0.0], [3.8, 0.3], [4.1, 1.1], [4.2, 2.1]], y),
-  // XML alongy: a chamfered lower body (0.4 by 0.2 corners), a 0.1 m V cab face above 2.6 m
-  plan: (y) => (y <= 2.6 + 1e-9 ? [[0, 0], [1.3, 0.087], [1.5, 0.4]] : [[0, 0], [1.3, 0.087], [1.5, 0.1]]),
-  // XML alongx: vertical sides to 3.6 m, the roof rounding in to 4.2 m
-  half: (y) => lerpTable([[1.6, 1.5], [3.6, 1.5], [3.8, 1.4], [4.0, 1.0], [4.2, 0.2]], y),
-  heights: [1.6, 2.6, 2.62, 3.6, 3.8, 4.0, 4.1, 4.2],
-  frameEnd: 0,
-  frameChamfer: [0.4, 0.2],
-  cabX: 1.95,
-  overBuffers: 8.27,
-};
 
 /** The T 478.1 "Bardotka": the V nose leaning out under the windscreen, the roof's brow overhanging it. */
 const BARDOTKA: T478Geometry = {
@@ -270,12 +248,14 @@ function planBodyOf(g: T478Geometry, l: Cd750Livery): PlanBody {
 /** The CD 750 / 753 / 754 in one of its liveries; the default is a CD 750 in green and grey. */
 export function cd750(params?: ParamValues): MeshBuilder {
   const { livery: key } = resolveParams(CD750_PARAMS, params);
+  if (key === CD_CARGO_7537) return cdCargo7537();
   return buildT478(CD750_LIVERIES[key as keyof typeof CD750_LIVERIES]);
 }
 
 /** The CD 750 / 753 / 754 for distant views (docs/models/lod.md). */
 export function cd750Lod(params?: ParamValues, budget = 100): MeshBuilder {
   const { livery: key } = resolveParams(CD750_PARAMS, params);
+  if (key === CD_CARGO_7537) return cdCargo7537Lod(params, budget);
   return t478Lod(CD750_LIVERIES[key as keyof typeof CD750_LIVERIES], budget);
 }
 

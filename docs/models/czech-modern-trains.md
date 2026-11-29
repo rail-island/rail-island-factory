@@ -1,6 +1,6 @@
 # Recent Czech trains
 
-**Covers** - the nineteen recent Czech railway designs (1993 on) built from photographs in one pass, and the two Vectron freight liveries added with them: what each is, where its document is, the registry and the shared tables they fill, and the corrections the sources made to the planned list.
+**Covers** - the eighteen recent Czech railway designs (1993 on) built from photographs in one pass, the CD Cargo 753.7 built with them and folded into the CD 750 as a livery value, and the two Vectron freight liveries added with them: what each is, where its document is, the registry and the shared tables they fill, and the corrections the sources made to the planned list.
 **Code** - `generator/czModern.ts` (`CZ_MODERN`), one module per design (listed below), `generator/vectron.ts` (the liveries), `test/worldTrainsSuite.ts`, `test/catalogCache.ts` (`KIT_FAMILY_MODULES`)
 **See also** - [austria-trains.md](austria-trains.md) (the same process for Austria), [cz-electrics.md](cz-electrics.md), [czech-dmus.md](czech-dmus.md), [czech-emus.md](czech-emus.md), [vectron.md](vectron.md)
 
@@ -26,7 +26,7 @@ from the registry module (test/designSourceExports.test.ts).
 | `proc-vehicle-cd-841` CD 840 / 841 Regio-Spider (Stadler RS1) | `cd841.ts` | [cd-841.md](cd-841.md) |
 | `proc-vehicle-cd-842` CD 842 | `cd842.ts` | [cd-842.md](cd-842.md) |
 | `proc-vehicle-cd-cargo-744` CD Cargo 744.1 EffiShunter | `cdCargo744.ts` | [cd-cargo-744.md](cd-cargo-744.md) |
-| `proc-vehicle-cd-cargo-753-7` CD Cargo 753.7 | `cdCargo7537.ts` | [cd-cargo-753-7.md](cd-cargo-753-7.md) |
+| CD Cargo 753.7: the value `cdCargo7537` of `proc-vehicle-cd-750`'s `livery`, not a design of its own | `cdCargo7537.ts` | [diesel-locos.md](diesel-locos.md) |
 | `proc-vehicle-regiojet-astra-coach` RegioJet Astra coach | `regiojetAstraCoach.ts` | [regiojet-astra-coach.md](regiojet-astra-coach.md) |
 | `proc-vehicle-prague-metro-m1` Prague Metro M1 | `pragueMetroM1.ts` | [prague-metro-m1.md](prague-metro-m1.md) |
 | `proc-vehicle-prague-metro-81-71m` Prague Metro 81-71M | `pragueMetro8171m.ts` | [prague-metro-81-71m.md](prague-metro-81-71m.md) |
@@ -44,7 +44,7 @@ The planned list was checked against the sources; the designs follow the sources
 - **Metrans' Vectrons are class 383** (383 401-440); Metrans' class 386 is the TRAXX. The livery
   value is `metrans383`.
 - **The CD 753.7 kept its cabs**: CZ Loko rebuilt the roof, cooling and engine; the "spectacles"
-  windscreen stays.
+  windscreen stays. It is therefore a `livery` value of the CD 750 (`cdCargo7537`), not a model of its own.
 - **The CD 847 is a two-car unit** (RegioFox, from 2022), not a single railcar.
 - **The CD 842**: 37 cars, two prototypes of 1988 and the series of 1993-94.
 - **The CD 840 / 841** were delivered 2011-2013; the second-hand ex-HzL units run as 841.2 (a livery).
@@ -61,7 +61,7 @@ The planned list was checked against the sources; the designs follow the sources
   changes). The ComfortJet and the Habbillns use the RegioPanter's `d`.
 - `generator/shinkansen.ts` gained `ShinkansenSeries.middleCarAt` (per-slot fields for intermediate
   cars, the LEO 480), `generator/liveryCoach.ts` an optional `bogie` (the Astra coach), and
-  `cd750.ts` / `deBr650.ts` export their geometry for the 753.7 and the 840 / 841; every other design
+  `t478Brejlovec.ts` (moved out of `cd750.ts`) / `deBr650.ts` give their geometry to the 753.7 and the 840 / 841; every other design
   is byte-identical.
 - `test/worldTrainsSuite.ts` files the prefixes `cd`, `prague`, `leo`, `regiojet` and `metrans`
   under Czechia and checks each design's length.
