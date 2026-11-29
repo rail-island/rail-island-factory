@@ -142,6 +142,7 @@
     "proc-vehicle-cd-781": 87,
     "proc-vehicle-cd-810": 100,
     "proc-vehicle-cd-812": 101,
+    "proc-vehicle-cd-814": 875,
     "proc-vehicle-cd-843": 102,
     "proc-vehicle-cd-green-white-coach": 18,
     "proc-vehicle-cd-y-coach": 115,
@@ -1505,6 +1506,30 @@
       "proc-vehicle-cd-812?unit=drivingTrailer": {
         "id": 2992,
         "size": 16
+      },
+      "proc-vehicle-cd-814?": {
+        "id": 11572,
+        "size": 4
+      },
+      "proc-vehicle-cd-814?formation=Regionova Trio, 3 cars": {
+        "id": 11596,
+        "size": 12
+      },
+      "proc-vehicle-cd-814?formation=Regionova, 2 cars": {
+        "id": 11588,
+        "size": 8
+      },
+      "proc-vehicle-cd-814?livery=cdBlue": {
+        "id": 11584,
+        "size": 4
+      },
+      "proc-vehicle-cd-814?unit=drivingTrailer": {
+        "id": 11576,
+        "size": 4
+      },
+      "proc-vehicle-cd-814?unit=trailer": {
+        "id": 11580,
+        "size": 4
       },
       "proc-vehicle-cd-843?": {
         "id": 3040,
