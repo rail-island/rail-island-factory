@@ -30,6 +30,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     variants: [{ params: { unit: "bsk" }, seats: 24, tonnes: 5, commodities: ["mail"] }],
   },
   "proc-vehicle-cd-cargo-eanos": { tonnes: 66, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"], source: "CD Cargo Eanos (5377): load limit 66 t at 22.5 t axle load, 82.7 m3 (Rail Cargo Group Eanos 5376/5377/5380 fact sheet); open high-sided wagon, so logs too" },
+  "proc-vehicle-cd-cargo-habbillns": { tonnes: 60, commodities: ["goods", "lumber", "cement"], source: "Habbillns 2780: payload 60 t, 161.4 m3, 60 Euro pallets (parostroj.net)" },
   "proc-vehicle-cd-green-white-coach": {
     seats: 80,
     source: "CD coach types: B 80, A 54, AB 66, Bee 66, Beel 60, BDs 40, Bdmeer 40, Bdmtee 48 seats; Ds baggage car (approx.; luggage size-judged)",

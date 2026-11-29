@@ -95,6 +95,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-metrans-sggmrss": wagon(105, "GOOD", ["piece", "express"], { presets: presets() }),
   "proc-vehicle-pao-flat-wagon": wagon(50, "STEL", ["piece"], { presets: presets() }), // approx.
   "proc-vehicle-habis-sliding-wall-wagon": wagon(60, "GOOD", ["piece", "covered", "express"], { presets: presets({ livery: "tw2" }) }),
+  "proc-vehicle-cd-cargo-habbillns": wagon(60, "GOOD", ["piece", "covered", "express"], { presets: presets({ livery: "cd" }) }),
   "proc-vehicle-hadgs-hopper-wagon": wagon(55, "GRAI", ["bulk", "covered"], { presets: presets() }), // approx.
   "proc-vehicle-faccs-hopper-wagon": wagon(55, "COAL", ["bulk"], { presets: presets({ livery: "viamont" }) }), // approx.
   "proc-vehicle-falls-hopper-wagon": wagon(60, "COAL", ["bulk"], { presets: presets(...each("livery", "sd", "viamont")) }), // approx.

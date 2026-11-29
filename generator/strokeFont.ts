@@ -95,6 +95,8 @@ const GLYPHS: Record<string, Glyph> = {
   // Czech Railways' "Ceske drahy" with its acutes (cdComfortJet.ts; its d is the one above)
   "\u00e9": [[[0.18, 0.35], [0.82, 0.35], [0.82, 0.5], [0.68, 0.65], [0.32, 0.65], [0.18, 0.5], [0.18, 0.15], [0.32, 0], [0.75, 0]], [[0.42, 0.78], [0.62, 0.95]]],
   "\u00e1": [[[0.2, 0.55], [0.35, 0.65], [0.7, 0.65], [0.82, 0.52], [0.82, 0]], [[0.82, 0.38], [0.35, 0.38], [0.18, 0.25], [0.18, 0.12], [0.32, 0], [0.65, 0], [0.82, 0.15]], [[0.42, 0.78], [0.62, 0.95]]],
+  // the b and d of the CD Cargo wagons' class lettering ("Habbillnss", cdCargoHabbillns.ts; its d is the one above)
+  b: [[[0.2, 1], [0.2, 0]], [[0.2, 0.5], [0.35, 0.65], [0.68, 0.65], [0.82, 0.51], [0.82, 0.14], [0.68, 0], [0.35, 0], [0.2, 0.15]]],
 };
 
 /** True when every character of `text` has a glyph. */

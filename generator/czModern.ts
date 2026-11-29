@@ -18,6 +18,8 @@ import { PRAGUE_M1_DESIGN } from "./pragueMetroM1.ts";
 import { PRAGUE_METRO_8171M_DESIGN } from "./pragueMetro8171m.ts";
 import { METRANS_SGGMRSS } from "./metransSggmrss.ts";
 export { metransSggmrss, metransSggmrssLod } from "./metransSggmrss.ts";
+import { CD_CARGO_HABBILLNS } from "./cdCargoHabbillns.ts";
+export { cdCargoHabbillns, cdCargoHabbillnsLod } from "./cdCargoHabbillns.ts";
 import { REGIOJET_ASTRA_COACH } from "./regiojetAstraCoach.ts";
 export { regiojetAstraCoach, regiojetAstraCoachLod } from "./regiojetAstraCoach.ts";
 export { cd380, cd380Lod } from "./cd380.ts";
@@ -52,4 +54,5 @@ export const CZ_MODERN: ProceduralDesign[] = [
   PRAGUE_METRO_8171M_DESIGN,
   REGIOJET_ASTRA_COACH,
   METRANS_SGGMRSS,
+  CD_CARGO_HABBILLNS,
 ];

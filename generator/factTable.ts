@@ -454,6 +454,8 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   },
   "proc-vehicle-cd-cargo-eanos": { country: "cz", maker: "Tatravagonka", year: 1999,
     blurb: "Eanos is the UIC lettering of a four-axle high-sided open wagon with fixed end walls and a load limit over 60 t (E: ordinary open wagon, a: four axles, n: over 60 t, o: not end-tipping, s: 100 km/h). CD Cargo runs Eanos wagons built by Tatravagonka Poprad and, since 2019, by Greenbrier's Wagony Swidnica for coal, timber and other bulk loads.",
+  "proc-vehicle-cd-cargo-habbillns": { country: "cz", year: 2007, yearVariants: [at({ livery: "cd" }, 2002)],
+    blurb: "A bogie covered wagon with two aluminium sliding walls a side, built for Ceske drahy by Ostravske opravny a strojirny with Tatravagonka Poprad from Bombardier DWA Niesky drawings: 100 wagons in 2002 and 200 more in 2006, 23.26 m over buffers and 161 cubic metres for palletised goods. They passed to CD Cargo when it was founded in 2007.",
   },
   "proc-vehicle-cd-green-white-coach": { country: "cz", year: 1995,
     blurb: "Czech Railways' express and regional coaches inherited from CSD, here in CD's green and white paint: the 24.5 m UIC-Y family of first, second and composite classes, luggage and guard's vans (A, B, AB, BDs, Ds and others) and the longer 26.4 m Bdmtee and BDmeer.",
