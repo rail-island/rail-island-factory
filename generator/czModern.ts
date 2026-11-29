@@ -9,7 +9,6 @@ import { LEO_EXPRESS_480_DESIGN } from "./leoExpress480.ts";
 import { CD814_DESIGN } from "./cd814.ts";
 import { CD844_DESIGN } from "./cd844.ts";
 import { CD_CARGO_744_DESIGN } from "./cdCargo744.ts";
-import { CD_CARGO_7537_DESIGN } from "./cdCargo7537.ts";
 import { CD841_DESIGN } from "./cd841.ts";
 import { CD847_DESIGN } from "./cd847.ts";
 import { CD842_DESIGN } from "./cd842.ts";
@@ -33,7 +32,6 @@ export { leoExpress480, leoExpress480Lod } from "./leoExpress480.ts";
 export { cd814, cd814Lod } from "./cd814.ts";
 export { cd844, cd844Lod } from "./cd844.ts";
 export { cdCargo744, cdCargo744Lod } from "./cdCargo744.ts";
-export { cdCargo7537, cdCargo7537Lod } from "./cdCargo7537.ts";
 export { cdCargoEanos, cdCargoEanosLod } from "./cdCargoEanos.ts";
 export { pragueMetro8171m, pragueMetro8171mLod } from "./pragueMetro8171m.ts";
 
@@ -45,7 +43,6 @@ export const CZ_MODERN: ProceduralDesign[] = [
   CD814_DESIGN,
   CD844_DESIGN,
   CD_CARGO_744_DESIGN,
-  CD_CARGO_7537_DESIGN,
   CD841_DESIGN,
   CD847_DESIGN,
   CD842_DESIGN,

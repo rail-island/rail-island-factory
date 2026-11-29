@@ -217,14 +217,13 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-db-212": loco(RAIL, { presets: presets(...each("livery", "oceanBlue", "trafficRed")) }),
   "proc-vehicle-muv-69": pax(6, RAIL, { presets: presets() }), // approx.
   "proc-vehicle-cd-750": loco(RAIL, {
-    presets: presets(...each("livery", "cd753", "cd754", "cd754Blue")),
+    presets: presets(...each("livery", "cd753", "cd754", "cd754Blue", "cdCargo7537")),
   }),
   "proc-vehicle-cd-749": loco(RAIL, { presets: presets({ livery: "cd749No121" }) }),
   "proc-vehicle-cd-781": loco(RAIL, { presets: presets({ livery: "cd781No462" }) }),
   "proc-vehicle-csd-t679-0": loco(RAIL, { presets: presets() }),
   "proc-vehicle-csd-t499": loco(RAIL, { presets: presets() }),
   "proc-vehicle-cd-771": loco(RAIL, { presets: presets(...each("livery", "cd771", "cd771No421")) }),
-  "proc-vehicle-cd-cargo-753-7": loco(RAIL, { presets: presets() }),
   "proc-vehicle-obb-2043": loco(RAIL, { presets: presets(...each("livery", "trafficRed")) }),
 
   // --- North American diesels ------------------------------------------------------

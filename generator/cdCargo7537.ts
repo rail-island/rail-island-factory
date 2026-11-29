@@ -2,9 +2,10 @@
 // (Ceska Trebova) with a Caterpillar 3512 B DI-TA engine, a Siemens alternator and
 // air-conditioned cabs; CD Cargo took thirty, 753 721 - 753 780, in 2008 - 2010. The
 // carbody, frame and bogies stayed the original's (the body was changed "only in the
-// roof"), so this design draws the 750's measured body (cd750.ts BREJLOVEC: the square
+// roof"), so this builder -- the `cdCargo7537` livery value of proc-vehicle-cd-750 (cd750.ts) --
+// draws the 750's measured body (t478Brejlovec.ts BREJLOVEC: the square
 // cab with the V windscreen and its "spectacles" surround, which the rebuild kept)
-// and adds what the rebuild changed, measured on photographs (assets/cd-cargo-753-7):
+// and adds what the rebuild changed, measured on photographs (assets/cd-750):
 // the raised cooling hood with its side louvres over the engine, two large roof fans,
 // the machine room's new sides (round portholes in the navy band, slanted grilles, the
 // cooler's louvre block by cab 2, horizontally ribbed panels), the frame's twin lamps,
@@ -20,9 +21,9 @@
 
 import { MeshBuilder, ngon, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import type { ParamValues, ProceduralDesign } from "./design.ts";
-import { DIESEL_LOCO_CATALOG, runningNumber } from "./cd163.ts";
-import { BREJLOVEC } from "./cd750.ts";
+import type { ParamValues } from "./design.ts";
+import { runningNumber } from "./cd163.ts";
+import { BREJLOVEC } from "./t478Brejlovec.ts";
 import { triangulate } from "./cdLogo.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
@@ -421,9 +422,3 @@ export function cdCargo7537Lod(_params?: ParamValues, budget = 100): MeshBuilder
     gear: [-1, 1].map((e) => ({ xc: e * 4.5, half: 1.2 + 0.5 + 0.2, top: 1.1 })),
   }, budget);
 }
-
-/** The registry entry (generator/czModern.ts): 72 t, 1,455 kW, 100 km/h (atlaslokomotiv.net). */
-export const CD_CARGO_7537_DESIGN: ProceduralDesign = {
-  id: "proc-vehicle-cd-cargo-753-7", title: "CD Cargo 753.7", build: cdCargo7537, buildLod: cdCargo7537Lod,
-  game: { weight: 72, power: 1455, maxspeed: 100, accel: null }, catalog: DIESEL_LOCO_CATALOG, references: "cd-cargo-753-7",
-};
