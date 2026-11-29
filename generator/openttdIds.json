@@ -4670,9 +4670,17 @@
         "id": 1968,
         "size": 16
       },
+      "proc-vehicle-vectron?livery=cdCargo383": {
+        "id": 11572,
+        "size": 6
+      },
       "proc-vehicle-vectron?livery=cdWhite": {
         "id": 2000,
         "size": 16
+      },
+      "proc-vehicle-vectron?livery=metrans383": {
+        "id": 11578,
+        "size": 6
       },
       "proc-vehicle-vectron?livery=regiojet": {
         "id": 1984,

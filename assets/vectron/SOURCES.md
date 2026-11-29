@@ -19,6 +19,11 @@ All downloaded from Wikimedia Commons (1600 px thumbnails, saved as JPEG quality
 | `photo-193-574-cd-white.jpg` | https://commons.wikimedia.org/wiki/File:%C4%8CD_193_574-1_in_Berlin_Hauptbahnhof,_2024_(01).jpg | Bahnfrend | CC BY-SA 4.0 | the white RSL unit 193 574-1 in CD service (Berlin Hbf, 4 August 2024): the plain white livery, the V lamp grille, the pantographs folded |
 | `photo-193-227-regiojet-cab-side.jpg` | https://commons.wikimedia.org/wiki/File:193_227_ELL_in_Regiojet_livery_Praha-Smichov_2017-05-17_1.jpg | PetrS. | CC BY-SA 4.0 | the cab side: the corner, the cab door, its window and handrails, the frame and steps |
 | `photo-193-227-regiojet-side.jpg` | https://commons.wikimedia.org/wiki/File:193_227_ELL_in_Regiojet_livery_Praha-Smichov_2017-05-17_4.jpg | PetrS. | CC BY-SA 4.0 | the machine room's side, the cant grille, the bogie; the data panel's 89 t and the "18.98 m" length marking |
+| `photo-383-004-cd-vectron.jpg` | https://commons.wikimedia.org/wiki/File:383_004_CD_Vectron.jpg | Zug Videos Bilder | CC BY-SA 4.0 | the CD Cargo 383 livery (383 004-9, the model's unit; its "10 let CD Cargo" lettering left out): dark blue down to just under the windscreen's foot, light blue below all round, white grille bars in black slots, the CD mark over the V and the number right of it, the CD mark and "Cargo" behind the cab door; the light blue's top measured at 2.45 - 2.6 m (111 px/m on the windscreen's 0.92 m) |
+| `photo-cd-383-019-dresden-hauptbahnhof-06-26-1.jpg` | https://commons.wikimedia.org/wiki/File:CD_383_019_Dresden_Hauptbahnhof_06_26_1.jpg | Rainerhaufe | CC0 | the 383's side and roof (383 019-7, Dresden Hbf; its lion and "Vojtech Kryspin" artwork left out): the band edge along the side (about 170 px/m on the 2.0 m cab door), the grey frame, the four single-arm pantographs (two folded at the front end, one raised and one folded at the rear) |
+| `photo-vectron-383-009-cd-cargo-tudc-hranice-na-morave-05-12-2019-4.jpg` | https://commons.wikimedia.org/wiki/File:Vectron_383.009,_CD_Cargo-TUDC,_Hranice_na_Morav%C4%9B,_05.12.2019_(49407076323).jpg | Miroslav Volek | CC BY 2.0 | the 383's nose head-on (383 009-8, the "1918-2018" artwork on the side left out): the band edge under the windscreen, the CD mark and the number on the nose |
+| `photo-metrans-383-409-dresden-neustadt.jpg` | https://commons.wikimedia.org/wiki/File:Metrans_383_409_Dresden_Neustadt.jpg | Rainerhaufe | CC BY-SA 4.0 | the Metrans 383 livery (383 409-0, the model's unit, Dresden-Neustadt): silver with the lighter grey frame, the grille's silver bars in black slots, the HHLA plate and the black number on the nose; the name panel measured by a projective fit along the side (the corners, both cab doors): x -4.6 .. 3.9 m, 1.8 .. 3.55 m high, the letters about 1.2 m high; four pantographs |
+| `photo-lokomotiva-383-405-8-metrans.jpg` | https://commons.wikimedia.org/wiki/File:Lokomotiva_383_405-8_Metrans.jpg | Maxikwikipedistes | CC BY-SA 4.0 | the Metrans 383's other side and front three-quarter (383 405-8): the panel and "METRANS" with the navy and red bars, the nose |
 
 ## Dimensions
 
@@ -41,6 +46,15 @@ are measured off the photographs above; the length marking on the 193 227
   2016 at Pardubice gives its check digit).
 - **CD white**: RSL's units in CD service in the plain white scheme with CD's
   markings (193 574-1, Berlin, 2024).
+
+- **CD Cargo 383**: CD Cargo's own Vectron MS, 383 001 - 022 (the first handed over in
+  June 2016, cs.wikipedia "Siemens Vectron"; railvolution.net, 1 June 2016), the 160 km/h
+  package; the model's unit is 383 004-9.
+- **Metrans 383**: the Vectron MS of METRANS (HHLA), 383 401 - 440, ordered in April 2019,
+  the first taken over on 11 November 2019, the last in early 2024 (railvolution.net,
+  12 November 2019; cs.wikipedia). Metrans' class **386 are Bombardier TRAXX** F140 MS
+  (386 001 - 040), not Vectrons, so the livery is named after the class 383; the model's
+  unit is 383 409-0.
 
 Every number is checked by the 1988 CSD/CD scheme in `test/vectron.test.ts`; the
 German UIC numbers (91 80 6193 nnn-c) end in the same check digit.

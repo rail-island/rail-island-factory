@@ -3,7 +3,8 @@
 // units are registered), in the liveries of its Czech operators as one
 // `livery` enum: the CD Eurocity scheme of the ELL lease units 193 289-298, the
 // RegioJet yellow of the ELL units 193 205-227, and the plain white of the RSL
-// units in CD service (193 574 and others). One body, built by the box-cab
+// units in CD service (193 574 and others), and the freight operators' own
+// four-pantograph class 383 of CD Cargo and Metrans. One body, built by the box-cab
 // kit (boxLocoKit.ts): the lower nose almost upright, the windscreen raked
 // back, the cab ends' wide rounded corners narrowing toward the roof, the sides
 // upright to the cant, one cab door a side at each end, the roof grilles, and
@@ -19,7 +20,7 @@ import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { ELECTRIC_LOCO_CATALOG, emblem, runningNumber, type Band } from "./cd163.ts";
-import { c, lerpTable, onEnd, onSide } from "./czElectricKit.ts";
+import { c, lerpTable, onEnd, onSide, singleArm } from "./czElectricKit.ts";
 import { boxLocoLod, buildBoxLoco, shellOf, type EndItem, type LocoSpec, type SideItem } from "./boxLocoKit.ts";
 import { runsWidth, wordmarkAt, type Wordmark } from "./letters.ts";
 
@@ -76,6 +77,23 @@ function cabSweep(name: string, mat: string, edge: ReadonlyArray<readonly [numbe
   return out;
 }
 
+/** The V's half width at height y: 0.1 m at the grille's foot (1.56 m), 0.25 m at its top. */
+const vInner = (y: number) => 0.1 + 0.15 * (y - 1.56) / 0.545;
+
+/**
+ * The grille's dark slots: a dark field behind each half's stripes, from the V's edge (less a
+ * rim) out to the lamps, so the stripes read as bars in a black-framed grille (the freight units).
+ */
+function grilleSlots(mat: string): EndItem[] {
+  const [y0, y1] = [1.52, 2.145];
+  return [1, -1].map((s): EndItem => {
+    const pts: Array<[number, number]> = [[vInner(y0) - 0.03, y0], [1.0, y0], [1.0, y1], [vInner(y1) - 0.03, y1]];
+    const poly: Ring = s > 0 ? pts : pts.map(([z, y]) => [-z, y] as [number, number]).reverse();
+    const zs = poly.map((p) => p[0]);
+    return { kind: "paint", name: `grille slots ${s > 0 ? "left" : "right"}`, z: [Math.min(...zs), Math.max(...zs)], y: [y0, y1], poly, mat };
+  });
+}
+
 /** The lamp grille: five stripes either side of the V in the middle of the lower nose. */
 function vGrille(mat: string): EndItem[] {
   const items: EndItem[] = [];
@@ -121,6 +139,10 @@ interface Livery {
   endNumberZ?: readonly [number, number];
   /** The operator's lettered wordmark (letters.ts). */
   wordmark?: Wordmark;
+  /** More wordmarks, drawn after `wordmark` (the Metrans side panel's name and the HHLA nose logo). */
+  moreWordmarks?: readonly Wordmark[];
+  /** The second pair of collectors (the 3 kV DC ones of the four-pantograph units), folded inboard of the first. */
+  dcPantographs?: boolean;
 }
 
 const FRAME: Band = [Y0, 1.42, "frame"];
@@ -128,6 +150,24 @@ const FRAME: Band = [Y0, 1.42, "frame"];
 /** The Eurocity's side emblem's width (0.34 m high) and the width of its "Ceske drahy" (0.17 m), for the lettering after it. */
 const EMBLEM_W_EC = 0.34 * ((us: number[]) => Math.max(...us) - Math.min(...us))(emblem(0, 0, 1, false).map((q) => q[0]));
 const EC_WORD_W = runsWidth([["\u010Cesk\u00E9 dr\u00E1hy", "navy"]], 0.17);
+
+/**
+ * CD Cargo: the light blue's top edge, on the sides level with the cab door window's foot (2.6 m, 383 004 and 019
+ * at 170 - 190 px/m on the door), on the ends just under the windscreen's foot (2.45 m, 111 px/m on the windscreen),
+ * stepping at the corners as on the 383 019.
+ */
+const CARGO_EDGE = 2.6;
+const CARGO_END_EDGE = 2.45;
+/** CD Cargo's side mark: the CD emblem 0.52 m high, then "Cargo" 0.32 m high ending 0.35 m behind the cab door. */
+const CARGO_EMBLEM_H = 0.52;
+const EMBLEM_W_CARGO = CARGO_EMBLEM_H * ((us: number[]) => Math.max(...us) - Math.min(...us))(emblem(0, 0, 1, false).map((q) => q[0]));
+const CARGO_WORD_H = 0.32;
+const CARGO_WORD_W = runsWidth([["Cargo", "white"]], CARGO_WORD_H);
+const CARGO_WORD_END = 5.95;
+
+/** Metrans: the name 1.15 m high across the side panel. */
+const METRANS_H = 1.15;
+const METRANS_STYLE = { width: 0.78, weight: 0.22, gap: 0.12 } as const;
 
 export const VECTRON_LIVERIES = {
   // 193 298 (photo-193-298-cd-eurocity.jpg; photo-193-289-cd-eurocity-side.jpg, photo-193-295-cd-eurocity-side.jpg, photo-193-293-cd-eurocity.jpg):
@@ -196,6 +236,64 @@ export const VECTRON_LIVERIES = {
     endPaint: [],
     grille: "black",
     emblem: { end: false, side: true, mat: "cdBlue" },
+  },
+  // 383 004-9 (photo-383-004-cd-vectron.jpg; photo-cd-383-019-...jpg, photo-vectron-383-009-...jpg): CD Cargo's own
+  // Vectron MS (383 001 - 022, 2016 on), four pantographs: dark blue from the roof down to just under the
+  // windscreen's foot, the light blue below it all round over the grey frame, white grille bars in
+  // black slots, the CD mark in white over the V and the number right of it; the CD mark and
+  // "Cargo" in white on the light blue behind each cab door (the units' anniversary and portrait
+  // artwork is left out)
+  cdCargo383: {
+    title: "CD Cargo 383",
+    numberSource: "photo-383-004-cd-vectron.jpg (383 004-9)",
+    number: runningNumber("383", "004"),
+    palette: { cargoBlue: c("#22418c"), cargoLight: c("#2e82cf"), white: c("#eef0f2"), plate: c("#2e82cf"), slot: c("#1b1d22", 0.7), frame: c("#4d5257", 0.7) },
+    side: [FRAME, [1.42, CARGO_EDGE, "cargoLight"], [CARGO_EDGE, ROOF, "cargoBlue"]],
+    end: [FRAME, [1.42, CARGO_END_EDGE, "cargoLight"], [CARGO_END_EDGE, ROOF, "cargoBlue"]],
+    sidePaint: [],
+    endPaint: grilleSlots("slot"),
+    grille: "white",
+    endNumberZ: [0.4, 1.12],
+    emblem: { end: true, side: true, mat: "white", endU: 0, sideAt: { u: CARGO_WORD_END - CARGO_WORD_W - 0.12 - EMBLEM_W_CARGO, v: 1.66, h: CARGO_EMBLEM_H } },
+    wordmark: { runs: [["Cargo", "white"]], side: { h: CARGO_WORD_H, v: 1.76, u: CARGO_WORD_END - CARGO_WORD_W / 2 } },
+    dcPantographs: true,
+  },
+  // 383 409-0 (photo-metrans-383-409-dresden-neustadt.jpg; photo-lokomotiva-383-405-8-metrans.jpg): the Vectron MS of
+  // METRANS, the HHLA's rail arm (383 401 - 440, 2019 on; its class 386 are TRAXX), four pantographs: silver all
+  // over with the lighter grey frame, silver grille bars in black slots, the blue HHLA plate over the
+  // reader's left half of the grille and the number in black right of the middle; on each side the
+  // white-edged grey-blue panel nearly the side's height with the navy and red bars and "METRANS" in navy
+  metrans383: {
+    title: "Metrans 383",
+    numberSource: "photo-metrans-383-409-dresden-neustadt.jpg (383 409-0)",
+    number: runningNumber("383", "409"),
+    palette: {
+      silver: { color: "#b6babe", metallic: 0.3, roughness: 0.45 }, frame: c("#8c9094", 0.6), plate: { color: "#b6babe", metallic: 0.3, roughness: 0.45 },
+      slot: c("#1b1d22", 0.7), panelWhite: c("#eceeef"), panelGrey: c("#aab5c4"),
+      mtNavy: c("#2f3f93"), red: c("#cc2230"), hhlaBlue: c("#1d4290"), hhlaWhite: c("#f2f3f4"),
+      // the kit letters the running numbers in its "white" (boxLocoKit.ts, numberOn): black on the silver here,
+      // nothing else of this livery is drawn in it (the kit is left untouched so no other design is re-keyed)
+      white: c("#1e1f21", 0.7),
+    },
+    side: [FRAME, [1.42, ROOF, "silver"]],
+    end: [FRAME, [1.42, ROOF, "silver"]],
+    sidePaint: [
+      // the grey-blue panel and its white edge side by side on one layer, the letters well clear of both
+      { kind: "paint", name: "name panel", x: [-4.18, 4.18], y: [1.88, 3.46], mat: "panelGrey" },
+      { kind: "paint", name: "name panel edge top", x: [-4.25, 4.25], y: [3.46, 3.52], mat: "panelWhite" },
+      { kind: "paint", name: "name panel edge bottom", x: [-4.25, 4.25], y: [1.82, 1.88], mat: "panelWhite" },
+      { kind: "paint", name: "name panel edge end", x: [4.18, 4.25], y: [1.88, 3.46], mat: "panelWhite", mirror: true },
+    ],
+    endPaint: [...grilleSlots("slot"), { kind: "paint", name: "hhla plate", z: [-1.1, -0.5], y: [2.18, 2.38], mat: "hhlaBlue", layer: 1 }],
+    grille: "silver",
+    endNumberZ: [0.4, 1.12],
+    wordmark: {
+      runs: [["|", "mtNavy"], ["|", "red"], [" METRANS", "mtNavy"]],
+      style: METRANS_STYLE,
+      side: { h: METRANS_H, v: 2.12, u: 0 },
+    },
+    moreWordmarks: [{ runs: [["HHLA", "hhlaWhite"]], style: { weight: 0.2 }, end: { h: 0.11, v: 2.225, u: -0.8 } }],
+    dcPantographs: true,
   },
 } as const satisfies Record<string, Livery>;
 
@@ -297,10 +395,13 @@ function emblems(m: MeshBuilder, s: LocoSpec, l: Livery): void {
   });
 }
 
-/** The operator's wordmark on both sides and both ends, read from outside (positions are the reader's). */
+/** The operator's wordmarks on both sides and both ends, read from outside (positions are the reader's). */
 function wordmarks(m: MeshBuilder, s: LocoSpec, l: Livery): void {
-  const wm = l.wordmark;
-  if (!wm) return;
+  for (const wm of [l.wordmark, ...(l.moreWordmarks ?? [])]) if (wm) wordmark(m, s, wm);
+}
+
+/** One wordmark on both sides and both ends. */
+function wordmark(m: MeshBuilder, s: LocoSpec, wm: Wordmark): void {
   const sp = shellOf(s);
   m.scope("wordmark", () => {
     if (wm.side?.u !== undefined) {
@@ -331,7 +432,20 @@ export function vectron(params?: ParamValues): MeshBuilder {
   const m = buildBoxLoco(s);
   emblems(m, s, l);
   wordmarks(m, s, l);
+  if (l.dcPantographs) dcPantographs(m, s);
   return m;
+}
+
+/** The inner DC collectors of the four-pantograph units: folded, inboard of the AC pair, their knees toward the middle. */
+const DC_PANTOGRAPH_X = 1.9;
+
+function dcPantographs(m: MeshBuilder, s: LocoSpec): void {
+  const p = s.pantograph!;
+  m.scope("dc pantographs", () => {
+    for (const e of [-1, 1])
+      m.scope(e > 0 ? "front" : "rear", () =>
+        singleArm(m, { xc: e * DC_PANTOGRAPH_X, roofY: p.roofY, baseY: p.baseY, h: e, raised: false, lower: 1.3, upper: 1.1 }));
+  });
 }
 
 /** The same locomotive for distant views (docs/models/lod.md). */
@@ -340,6 +454,10 @@ export function vectronLod(params?: ParamValues): MeshBuilder {
 }
 
 export const VECTRON_DESIGNS: ProceduralDesign[] = [
-  // the MS of the Czech operators' leases: 6.4 MW under AC, 200 km/h, 89 t (on the 193 227's data panel)
-  { id: "proc-vehicle-vectron", game: { weight: 89, power: 6400, maxspeed: 200, accel: null }, title: "Siemens Vectron", build: vectron, buildLod: vectronLod, params: VECTRON_PARAMS, catalog: ELECTRIC_LOCO_CATALOG, references: "vectron" },
+  // the MS of the Czech operators' leases: 6.4 MW under AC, 200 km/h, 89 t (on the 193 227's data panel);
+  // the freight operators' own units (CD Cargo and Metrans class 383) are the 160 km/h package, the same 6.4 MW
+  { id: "proc-vehicle-vectron", game: { weight: 89, power: 6400, maxspeed: 200, accel: null, variants: [
+    { params: { livery: "cdCargo383" }, maxspeed: 160 },
+    { params: { livery: "metrans383" }, maxspeed: 160 },
+  ] }, title: "Siemens Vectron", build: vectron, buildLod: vectronLod, params: VECTRON_PARAMS, catalog: ELECTRIC_LOCO_CATALOG, references: "vectron" },
 ];
