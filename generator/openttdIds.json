@@ -142,6 +142,7 @@
     "proc-vehicle-cd-781": 87,
     "proc-vehicle-cd-810": 100,
     "proc-vehicle-cd-812": 101,
+    "proc-vehicle-cd-841": 875,
     "proc-vehicle-cd-843": 102,
     "proc-vehicle-cd-green-white-coach": 18,
     "proc-vehicle-cd-y-coach": 115,
@@ -1505,6 +1506,18 @@
       "proc-vehicle-cd-812?unit=drivingTrailer": {
         "id": 2992,
         "size": 16
+      },
+      "proc-vehicle-cd-841?": {
+        "id": 11572,
+        "size": 8
+      },
+      "proc-vehicle-cd-841?livery=cd840": {
+        "id": 11580,
+        "size": 8
+      },
+      "proc-vehicle-cd-841?livery=hzl": {
+        "id": 11588,
+        "size": 8
       },
       "proc-vehicle-cd-843?": {
         "id": 3040,

@@ -701,6 +701,10 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "6" }, seats: 282 },
     ],
   },
+  "proc-vehicle-cd-841": {
+    seats: 70,
+    source: "Liberec region press release (2011) and CT24: 70 seats; seats only",
+  },
   "proc-vehicle-obb-5047": {
     seats: 62,
     source: "Wikipedia (de): OBB 5047 62 seats, 2nd class only",
