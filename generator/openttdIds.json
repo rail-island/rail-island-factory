@@ -127,7 +127,6 @@
     "proc-vehicle-cd-180": 44,
     "proc-vehicle-cd-230": 8,
     "proc-vehicle-cd-263": 9,
-    "proc-vehicle-cd-380": 875,
     "proc-vehicle-cd-451": 97,
     "proc-vehicle-cd-460": 98,
     "proc-vehicle-cd-470": 99,
@@ -1314,14 +1313,6 @@
       "proc-vehicle-cd-263?livery=db180": {
         "id": 624,
         "size": 16
-      },
-      "proc-vehicle-cd-380?": {
-        "id": 11572,
-        "size": 6
-      },
-      "proc-vehicle-cd-380?livery=zssk": {
-        "id": 11578,
-        "size": 6
       },
       "proc-vehicle-cd-451?": {
         "id": 2672,

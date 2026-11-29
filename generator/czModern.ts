@@ -3,8 +3,10 @@
 // See docs/models/czech-modern-trains.md.
 import type { ProceduralDesign } from "./design.ts";
 import { CD380 } from "./cd380.ts";
+import { CD640_DESIGN, CD650_DESIGN, CD660_DESIGN } from "./skoda7ev.ts";
 export { cd380, cd380Lod } from "./cd380.ts";
 
 export const CZ_MODERN: ProceduralDesign[] = [
   CD380,
+  CD640_DESIGN, CD650_DESIGN, CD660_DESIGN,
 ];
