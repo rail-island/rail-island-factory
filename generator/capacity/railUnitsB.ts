@@ -739,4 +739,11 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "7" }, seats: 260 },
     ],
   },
+  "proc-vehicle-cd-844": {
+    seats: 60,
+    source: "en.wikipedia CD Class 844: 9 first-class and 96 + 15 folding second-class seats in two cars (120), 250 places in all; 60 a car",
+    variants: [
+      { params: { unit: "train" }, seats: 120 },
+    ],
+  },
 };
