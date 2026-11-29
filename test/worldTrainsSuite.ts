@@ -79,6 +79,8 @@ const LENGTHS: Record<string, number> = {
   "proc-vehicle-obb-cityshuttle-dd": 27.1,
   "proc-vehicle-obb-2043": 15.76,
   "proc-vehicle-obb-1099": 11.02,
+  // the RegioPanter family's end car: half the 650's 52.9 m over the couplers (docs/models/skoda-7ev.md)
+  "proc-vehicle-cd-640": 26.45, "proc-vehicle-cd-650": 26.45, "proc-vehicle-cd-660": 26.45,
 };
 
 /** A design's country by the operator prefix of its id. */
@@ -89,8 +91,8 @@ const PASSENGER_GROUPS = new Set(["coach", "unit", "tram", "metro", "bus"]);
 export function worldTrainsSuite(index: number, count: number): void {
 describe("the eight countries' trains", () => {
   if (index === 0) it("are all filed under their country", () => {
-    // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md) and the twenty more Chinese designs added after it
-    expect(FAMILIES.length).toBe(201);
+    // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md), the twenty more Chinese designs added after it and the recent Czech ones (generator/czModern.ts: the RegioPanter family)
+    expect(FAMILIES.length).toBe(204);
     for (const d of FAMILIES) {
       const prefix = d.id.replace("proc-vehicle-", "").split("-")[0]!;
       expect(countryOf(d.id), d.id).toBe(COUNTRY[prefix]);

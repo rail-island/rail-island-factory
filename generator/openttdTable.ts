@@ -1163,6 +1163,10 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-cr-sy": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-cr-js": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-cr-25t-coach": pax(36, RAIL, { variants: [at({ unit: "hardSeat" }, { capacity: 118 })], presets: presets({ unit: "hardSeat" }, ...each("livery", "green25b")) }),
+  // Czechia, the Skoda RegioPanter family (docs/models/skoda-7ev.md): the pantograph car leading, the other end car turned
+  "proc-vehicle-cd-640": series(76, 82, ELRL, { cars: 3 }),
+  "proc-vehicle-cd-650": series(70, 70, ELRL, { cars: 2 }),
+  "proc-vehicle-cd-660": series(66, 70, ELRL, { cars: 5 }),
   // Austria (docs/models/austria-trains.md)
   "proc-vehicle-obb-4744": series(80, 94, ELRL, { cars: 3 }),
   "proc-vehicle-obb-4024": series(45, 55, ELRL, { cars: 4, liveries: ["cityjet"] }),

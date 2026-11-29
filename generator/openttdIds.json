@@ -131,6 +131,9 @@
     "proc-vehicle-cd-460": 98,
     "proc-vehicle-cd-470": 99,
     "proc-vehicle-cd-471": 83,
+    "proc-vehicle-cd-640": 875,
+    "proc-vehicle-cd-650": 876,
+    "proc-vehicle-cd-660": 877,
     "proc-vehicle-cd-680": 84,
     "proc-vehicle-cd-704": 51,
     "proc-vehicle-cd-710": 52,
@@ -1385,6 +1388,38 @@
       "proc-vehicle-cd-471?variant=cdBlue": {
         "id": 2256,
         "size": 16
+      },
+      "proc-vehicle-cd-640?": {
+        "id": 11572,
+        "size": 8
+      },
+      "proc-vehicle-cd-640?formation=3 cars": {
+        "id": 11588,
+        "size": 24
+      },
+      "proc-vehicle-cd-640?unit=middleCar": {
+        "id": 11580,
+        "size": 8
+      },
+      "proc-vehicle-cd-650?": {
+        "id": 11612,
+        "size": 8
+      },
+      "proc-vehicle-cd-650?formation=2 cars": {
+        "id": 11620,
+        "size": 16
+      },
+      "proc-vehicle-cd-660?": {
+        "id": 11636,
+        "size": 8
+      },
+      "proc-vehicle-cd-660?formation=5 cars": {
+        "id": 11652,
+        "size": 32
+      },
+      "proc-vehicle-cd-660?unit=middleCar": {
+        "id": 11644,
+        "size": 8
       },
       "proc-vehicle-cd-680?": {
         "id": 2304,
