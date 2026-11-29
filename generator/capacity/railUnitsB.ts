@@ -739,4 +739,14 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "7" }, seats: 260 },
     ],
   },
+  "proc-vehicle-leo-express-480": {
+    seats: 42,
+    source: "Railway Gazette / de.wikipedia: LEO Express FLIRT 237 seats in five cars (6 Premium, 19 Business, 212 Economy; reserved seats only); end ~42, middle ~51",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 51 },
+      { params: { unit: "train" }, seats: 186 },
+      { params: { unit: "train", cars: "3" }, seats: 135 },
+      { params: { unit: "train", cars: "5" }, seats: 237 },
+    ],
+  },
 };

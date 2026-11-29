@@ -1189,6 +1189,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "coach" }, { livery: "cityjet" }),
     formations: [formation("4 cars", {}, { unit: "coach" }, { unit: "coach" }, { unit: "coach" })],
   }),
+  "proc-vehicle-leo-express-480": series(42, 51, ELRL, { cars: 5, liveries: ["orange"] }), // 237 seats in five cars (railwaygazette.com, de.wikipedia)
 };
 
 // --- the world aircraft -------------------------------------------------------------

@@ -431,6 +431,7 @@
     "proc-vehicle-legacy-covered-wagon": 1,
     "proc-vehicle-legacy-heavy-wagon": 3,
     "proc-vehicle-legacy-open-wagon": 2,
+    "proc-vehicle-leo-express-480": 875,
     "proc-vehicle-let-l410": 588,
     "proc-vehicle-leyland-atlantean": 446,
     "proc-vehicle-leyland-national": 325,
@@ -3067,6 +3068,22 @@
       "proc-vehicle-legacy-open-wagon?": {
         "id": 304,
         "size": 16
+      },
+      "proc-vehicle-leo-express-480?": {
+        "id": 11572,
+        "size": 8
+      },
+      "proc-vehicle-leo-express-480?formation=5 cars": {
+        "id": 11594,
+        "size": 32
+      },
+      "proc-vehicle-leo-express-480?livery=orange": {
+        "id": 11586,
+        "size": 8
+      },
+      "proc-vehicle-leo-express-480?unit=middleCar": {
+        "id": 11580,
+        "size": 6
       },
       "proc-vehicle-lms-black-five?": {
         "id": 8566,

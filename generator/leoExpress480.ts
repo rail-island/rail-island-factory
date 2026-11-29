@@ -1,0 +1,331 @@
+// LEO Express class 480 (2012-): the Czech open-access operator's five Stadler FLIRT electric units
+// 480 001 - 005, the FLIRT's InterCity version for Praha - Ostrava (3 kV DC, 160 km/h, 2000 kW, 237
+// seats: 6 Premium, 19 Business, 212 Economy). Five cars on six bogies - the motor bogie under each
+// cab, Jacobs bogies (2.70 m wheelbase) under the four joints - about 107 m over the couplers: the end
+// cars 24.7 m from the coupler to the joint, the three intermediate cars 19.4 m. Drawn on the series
+// kit (shinkansen.ts) with its own cab face (seriesCab.ts), not on the shared `flirt()` base or the NS
+// FLIRT 3's face: the long-distance FLIRT's crash front with its raked windscreen in a black surround
+// whose foot comes to a flat point, the "eye" of lamps outlined in white across the face, the black
+// bumper with the coupler and the two square pads, the plough; the brow with the destination display
+// and the roof lamp. Single-leaf doors, four a side: one on each end car and on the second and fourth
+// cars, none on the middle car. Two single-arm pantographs, on the second and fourth cars near their
+// rear ends, the rear one raised.
+//
+// Liveries: the black and gold of 2012 (the gold frame round the windscreen over the cab's roof, the
+// gold sweep with a white line rising along the end car to the gold cantrail band, "LEO EXPRESS") and
+// the black and orange of the current brand (orange frame, plough and doors, "leo express" on the end
+// car's side). Matched to the photographs in assets/leo-express-480/ (SOURCES.md).
+// See docs/models/leo-express-480.md.
+//
+// Heights over the rail; d behind the face's tip on the face, in `endSweeps` and `sidePanels` of the
+// end car, else d behind the body's front end (the face's join on an end car, the coupling gap on an
+// intermediate car).
+
+import type { MeshBuilder } from "./meshBuilder.ts";
+import type { ParamValues } from "./design.ts";
+import type { Pt } from "./sliceLoft.ts";
+import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
+import type { SeriesCabFace } from "./seriesCab.ts";
+import { c, NO_NOSE } from "./seriesHelpers.ts";
+import { crownPane, sideDecal, sideLettering, type SliceBody } from "./sliceBody.ts";
+import { block } from "./vehicleParts.ts";
+
+/** The running numbers: 480 001-7 (the 2012 photographs at Cerhenice), 480 003-3 (Ostrava-Svinov, orange). */
+export const LEO_NUMBERS = { gold: "480 001-7", orange: "480 003-3" } as const;
+
+/** The coupling plane's reach ahead of the bumper (the Scharfenberg coupler's head, 0.47 m on photo-480-001-cerhenice3.jpg). */
+const REACH = 0.45;
+/** Where the face meets the body: the cab roof at full height (the cab module's seam 1.94 m behind the bumper). */
+const JOIN = 2.2;
+/** Half width (2.88 m), the side's shoulder and the crown. */
+const W = 1.44;
+const S = 3.55;
+const C = 4.02;
+/** The skirt's bottom and top, the belly. */
+const B = 0.45;
+const A = 0.63;
+const Y = 0.66;
+/** End car 24.7 m from the coupler to the joint, intermediate cars 19.4 m joint to joint (the projective fit on photo-480-001-sokolec.jpg). */
+const END_LENGTH = 24.7;
+const MID_LENGTH = 19.4;
+/** d behind the tip to d behind the body's front end (the join). */
+const body = (dt: number) => +(dt - JOIN).toFixed(3);
+
+/** The window rows (sill, head): Economy over the low floor, Business over the end car's motor bogie. */
+const ECONOMY: readonly [number, number] = [1.84, 2.88];
+const BUSINESS: readonly [number, number] = [1.98, 2.88];
+/** The gold livery's cantrail band and the white line under it. */
+const LINE: readonly [number, number] = [3.04, 3.1];
+const BAND: readonly [number, number] = [3.1, 3.35];
+
+/** A polygon mirrored across the centre line (its right half given from the top centre round to the bottom centre). */
+const both = (half: Pt[]): Pt[] => [...half, ...half.slice().reverse().map(([l, y]): Pt => [-l, y])];
+
+/**
+ * The face's centre line, measured on photo-480-001-cerhenice3.jpg (side on, 176 px/m by the motor
+ * bogie's 2.70 m wheelbase): the bumper upright from 0.65 to 1.45 m, the lamp band barely set back,
+ * then the windscreen raked back - the photograph's outline there is the far corner, 0.66 m behind the
+ * tip at 3.27 m; the centre line stands about 0.25 m further forward, as the head-on photographs show a
+ * tall windscreen - and the brow over it rounding into the roof 2.2 m behind the tip.
+ */
+const PROFILE: Pt[] = [
+  [B, 0.24], [0.52, 0.1], [0.6, 0.03], [0.7, 0], [1.42, 0], [1.5, 0.01], [1.62, 0.02], [1.96, 0.04], [2.2, 0.07], [2.36, 0.1],
+  [2.76, 0.2], [2.98, 0.27], [3.27, 0.42], [3.55, 0.66], [3.7, 0.85], [3.85, 1.2], [3.95, 1.65], [C, JOIN],
+];
+
+/**
+ * The FLIRT's long-distance front, head on (photo-480-001-cerhenice2.jpg, about 165 px/m at the lamps,
+ * 150 px/m at the windscreen; photo-praha-hlavni-nadrazi-leo-express-4.jpg): the black bumper with the
+ * coupler and two square pads, the white-outlined "eye" across the face (1.6 - 2.08 m, 2.3 m wide)
+ * with the two headlights and the small lamps outboard and the operator's name between them; over it
+ * the livery's frame round the windscreen - its black surround 2.3 m wide, upright down to 2.62 m and
+ * coming to a flat foot 1.1 m wide at 2.2 m - and up the pillars over the brow; the brow's black panel
+ * with the destination display (3.62 - 3.87 m) and the roof lamp over it.
+ */
+const SURROUND: Pt[] = both([[0, 3.68], [1.16, 3.68], [1.2, 3.2], [1.18, 2.6], [0.58, 2.17], [0, 2.17]]);
+const GLASS: Pt[] = both([[0, 3.62], [1.07, 3.62], [1.11, 3.2], [1.09, 2.66], [0.52, 2.26], [0, 2.26]]);
+const BROW: Pt[] = both([[0, 3.7], [0.76, 3.7], [0.72, 3.95], [0, 3.95]]);
+
+const leoFace = (frame: string): SeriesCabFace => ({
+  dJoin: JOIN, dSide: 1.2, reach: REACH, first: 9.35, roofFrom: 4.5, wrap: true, bulge: 0.06, cols: [6, 3, 1, 2], tolerance: 0.025,
+  profile: PROFILE,
+  // the bumper nearly as wide as the body, the corners rounding wider up the windscreen and over the brow
+  corner: [[B, 0.25], [1.45, 0.28], [2.08, 0.3], [2.6, 0.3], [3.3, 0.33], [3.6, 0.45], [3.85, 0.6], [C, 0.45]],
+  cornerDepth: [[B, 0.3], [1.45, 0.3], [2.0, 0.35], [2.6, 0.42], [3.3, 0.55], [3.8, 0.7], [C, 0.4]],
+  rows: [...new Set([...PROFILE.map(([y]) => y), 0.75, 1.35, 1.6, 1.84, 2.08, 2.26, 2.6, 3.0, 3.62, 3.7, 3.91])].sort((a, b) => a - b),
+  bands: () => [[0, 9, "black"]],
+  lodBands: [[0, 2.08, "black"], [2.08, 2.26, frame], [2.26, 3.68, "cabMask"], [3.68, 9, frame]],
+  // the frame's colour up the pillars and round the corners onto the cab sides (side on, cerhenice3)
+  paint: [{ mat: frame, front: [[2.08, -9], [4.5, -9]], back: [[2.08, 0.1], [2.4, 0.17], [3.0, 0.51], [3.4, 0.94], [3.7, 1.5], [4.0, 2.3], [4.5, 2.3]] }],
+  lodGlass: { hw: 1.08, y: [2.4, 3.6] },
+  fields: [
+    // the windscreen's black surround and its glass, the brow's black panel
+    { mat: "cabMask", pts: SURROUND },
+    { mat: "cabGlass", pts: GLASS },
+    { mat: "cabMask", pts: BROW },
+  ],
+  masks: [
+    // the white outline of the lamp band and the black inside it
+    { lat: [-1.15, 1.15], y: [1.6, 2.08], r: 0.22, mat: "white" },
+    { lat: [-1.11, 1.11], y: [1.635, 2.045], r: 0.19, mat: "black" },
+    // the coupler's recess in the bumper
+    { lat: [-0.36, 0.36], y: [0.75, 1.35], r: 0.06, mat: "recess" },
+  ],
+  panes: [{ lat: [-0.6, 0.6], y: [3.75, 3.91], r: 0.03, mat: "display" }],
+  lamps: [[0.72, 1.84, 0.085, "lampHead"], [-0.72, 1.84, 0.085, "lampHead"], [0.94, 1.84, 0.045, "lampRed"], [-0.94, 1.84, 0.045, "lampRed"]],
+  texts: [{ text: "LEO", lat: -0.12, y: 1.77, h: 0.12, mat: "white" }],
+  pods: [
+    // the square pads at the bumper's corners
+    ...[1, -1].map((sd) => ({ lat: sd * 1.02, y: 1.08, w: 0.32, h: 0.36, r: 0.03, proud: 0.14, depth: 0.05, mat: "pad" })),
+  ],
+  roofLamp: [0, 3.99, 0.06],
+  wipers: [[[0.62, 2.4], [0.12, 3.3]]],
+});
+
+/** The cab side window (cerhenice3: 1.0 - 1.48 m behind the bumper, 2.02 - 2.98 m); its dark frame is the body's black. */
+const cabWindow = (mat: string, k: number): NonNullable<ShinkansenLivery["endSweeps"]>[number] => ({
+  mat,
+  front: [[2.02 + k, 1.08 - k], [2.06 + k, 1.0 - k], [2.94 - k, 1.0 - k], [2.98 - k, 1.08 - k]],
+  back: [[2.02 + k, 1.4 + k], [2.06 + k, 1.48 + k], [2.94 - k, 1.48 + k], [2.98 - k, 1.4 + k]],
+});
+
+/** The quarter light behind the frame's pillar (cerhenice3: its front edge raked 0.23 - 0.48 m behind the tip, back to 0.77 m, 1.96 - 2.84 m). */
+const QUARTER: NonNullable<ShinkansenLivery["endSweeps"]>[number] = { mat: "cabSideGlass", face: true, front: [[1.96, 0.25], [2.84, 0.5]], back: [[1.96, 0.72], [2.02, 0.77], [2.78, 0.77], [2.84, 0.7]] };
+
+/**
+ * The gold sweep and its white line rising along the end car (cerhenice3, [y, d behind the tip]): from
+ * a point 0.9 m behind the tip at 1.52 m up past the cab window to the cantrail band at 6.4 m, the band
+ * gold 3.10 - 3.35 m over the white line from there to the car's end; black over the band ahead of it.
+ */
+const GOLD_UPPER: Pt[] = [[1.52, 0.88], [2.5, 1.96], [2.84, 3.1], [3.12, 4.23], [3.3, 5.37], [BAND[1], 6.6]];
+const GOLD_LOWER: Pt[] = [[1.52, 0.88], [2.21, 1.96], [2.6, 3.1], [2.92, 4.23], [3.07, 5.37], [LINE[1], 6.39]];
+const WHITE_LOWER: Pt[] = [[1.52, 0.88], [2.13, 1.96], [2.54, 3.1], [2.86, 4.23], [3.01, 5.37], [LINE[0], 6.39]];
+const SWEEPS_GOLD: ShinkansenLivery["endSweeps"] = [
+  { mat: "black", front: [[2.98, JOIN], [3.42, JOIN]], back: [[2.98, 6.7], [3.42, 6.7]] },
+  { mat: "white", front: GOLD_LOWER, back: [...WHITE_LOWER, [LINE[0] + 0.002, 6.75], [LINE[1], 6.75]] },
+  { mat: "gold", front: GOLD_UPPER, back: [...GOLD_LOWER, [LINE[1] + 0.002, 6.75], [BAND[1], 6.75]] },
+  cabWindow("cabSideGlass", 0), QUARTER,
+];
+const SWEEPS_PLAIN: ShinkansenLivery["endSweeps"] = [cabWindow("cabSideGlass", 0), QUARTER];
+
+const PALETTE = {
+  black: c("#141517", 0.25), white: c("#eeeeea"), roofB: c("#18191b", 0.5), skirtB: c("#1b1c1e", 0.7),
+  cabMask: c("#0e0f11", 0.3), display: c("#3a2a12", 0.35), recess: c("#0b0b0c", 0.6), pad: c("#2a2c2f", 0.6), grille: c("#2a2e33", 0.6),
+  cabSideGlass: { color: "#1b222b", metallic: 0.3, roughness: 0.08, glass: true },
+};
+
+/** The 2012 scheme: black, the gold frame and sweep, the gold cantrail band over a white line, gold door foot. */
+const LEO_GOLD: ShinkansenLivery = {
+  title: "Black and gold", number: LEO_NUMBERS.gold,
+  palette: { ...PALETTE, gold: c("#bf9f66", 0.3) },
+  bands: [[0, LINE[0], "black"], [LINE[0], LINE[1], "white"], [LINE[1], BAND[1], "gold"], [BAND[1], 9, "black"]],
+  doors: [[0, 0.95, "gold"], [0.95, 9, "black"]],
+  roof: "roofB", skirt: "skirtB",
+  endSweeps: SWEEPS_GOLD,
+  lodSides: [[0, LINE[1], "black"], [LINE[1], BAND[1], "gold"], [BAND[1], 9, "black"]],
+};
+/** The current brand: black, the orange frame, plough and doors, "leo express" in white on the end car. */
+const LEO_ORANGE: ShinkansenLivery = {
+  title: "Black and orange", number: LEO_NUMBERS.orange,
+  palette: { ...PALETTE, gold: c("#f39a1e", 0.35) },
+  bands: [[0, 9, "black"]],
+  doors: [[0, 9, "gold"]],
+  roof: "roofB", skirt: "skirtB",
+  endSweeps: SWEEPS_PLAIN,
+};
+
+/** A single-leaf door from d, w wide, sliding toward the car's rear (+1) or front (-1). */
+const door = (d: number, dir = 1, w = 1.2): Array<readonly [number, number, number]> => [[d, d + w, dir]];
+const span = (d0: number, d1: number) => [+d0.toFixed(3), +d1.toFixed(3)] as const;
+/** n windows w wide at a pitch from d. */
+const windows = (d: number, n: number, w = 1.85, pitch = 2.3) => Array.from({ length: n }, (_, i) => span(d + i * pitch, d + i * pitch + w));
+
+/**
+ * The end car (photo-480-001-cerhenice1.jpg and the Ostrava-Svinov photograph, projective fits over
+ * the cab window, the service hatch and the joint): two Business windows over the motor bogie, the door
+ * 9.35 m behind the tip, four Economy windows, the blank wall over the Jacobs bogie.
+ */
+const END_LAYOUT: SeriesLayout = {
+  doors: door(body(9.35), -1),
+  windows: [],
+  rows: [windows(body(11.0), 4), [span(body(4.7), body(6.2)), span(body(6.6), body(8.15))]],
+};
+/** The second car (cerhenice1 and the Ostrava-Svinov photograph): five windows, the door, two windows (d from its front joint). */
+const SECOND_LAYOUT: SeriesLayout = { doors: door(12.3), windows: [], rows: [[...windows(0.75, 5), ...windows(14.05, 2, 1.85, 2.2)], []] };
+/** The middle car: eight windows and no door. */
+const MIDDLE_LAYOUT: SeriesLayout = { doors: [], windows: [], rows: [windows(0.475, 8), []] };
+/** The fourth car: the second turned end for end (its door toward the middle car). */
+const BODY_MID = MID_LENGTH - 0.5;
+const flip = ([a, e]: readonly [number, number]) => span(BODY_MID - e, BODY_MID - a);
+const FOURTH_LAYOUT: SeriesLayout = {
+  doors: SECOND_LAYOUT.doors.map(([a, e, dir]): readonly [number, number, number] => [...flip([a, e]), -dir!]).reverse(),
+  windows: [],
+  rows: SECOND_LAYOUT.rows!.map((r) => r!.map(flip).reverse()),
+};
+
+/** Where the raised pantograph stands on its car: 2.5 m ahead of the rear joint (the Ostrava-Svinov photograph). */
+const PANTOGRAPH_AT = 16.4;
+
+type CarInfo = { end: boolean; length: number; trucks: readonly number[] };
+const at = (m: MeshBuilder, X: (d: number) => number, mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) =>
+  block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
+
+/** The roof's fittings and the front gear of the end car; the lettering. */
+function leoFittings(kind: "end" | "second" | "middle" | "fourth") {
+  return (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: CarInfo): void => {
+    const L = car.length, Cr = b.C(L / 2);
+    const k = car.end ? "end" : kind;
+    m.scope("roof equipment", () => {
+      if (k === "end") {
+        // the cab's air conditioning, the big housing of the passenger air conditioning and the converter over the floor
+        at(m, X, "roofB", body(2.7), body(4.4), Cr - 0.05, Cr + 0.12, -0.7, 0.7);
+        at(m, X, "grille", body(3.2), body(3.8), Cr + 0.12, Cr + 0.135, -0.5, 0.5);
+        at(m, X, "roofB", body(4.9), body(8.6), Cr - 0.05, Cr + 0.26, -0.85, 0.85);
+        at(m, X, "grille", body(5.2), body(8.3), Cr + 0.26, Cr + 0.275, -0.7, 0.7);
+        at(m, X, "roofB", body(12.4), body(17.2), Cr - 0.05, Cr + 0.24, -0.8, 0.8);
+      } else if (k === "middle") {
+        at(m, X, "roofB", 6.4, 11.2, Cr - 0.05, Cr + 0.24, -0.85, 0.85);
+        at(m, X, "grille", 6.7, 10.9, Cr + 0.24, Cr + 0.255, -0.7, 0.7);
+      } else {
+        // the air conditioning; the main switch and the insulators ahead of the pantograph
+        const f = (d: number) => (k === "fourth" ? L - d : d);
+        at(m, X, "roofB", f(3.0), f(7.6), Cr - 0.05, Cr + 0.24, -0.85, 0.85);
+        at(m, X, "grille", f(3.3), f(7.3), Cr + 0.24, Cr + 0.255, -0.7, 0.7);
+        at(m, X, "roofB", 12.6, 14.6, Cr - 0.05, Cr + 0.16, -0.6, 0.6);
+      }
+    });
+    if (!car.end) return;
+    m.scope("front gear", () => {
+      const t = (d: number) => d - JOIN;
+      // the Scharfenberg coupler standing out of its recess
+      at(m, X, "knuckle", t(-REACH), t(-0.25), 0.86, 1.14, -0.17, 0.17);
+      at(m, X, "knuckle", t(-0.27), t(0.06), 0.94, 1.06, -0.08, 0.08);
+      // the plough: its painted front plate and the dark deflector behind it
+      at(m, X, "gold", t(0.3), t(0.42), 0.16, B + 0.03, -1.16, 1.16);
+      at(m, X, "skirtB", t(0.42), t(1.1), 0.2, B + 0.02, -1.1, 1.1);
+      // the mirrors on their arms at the windscreen's corners
+      for (const sd of [1, -1]) {
+        at(m, X, "black", t(0.55), t(0.62), 2.86, 2.9, sd * 1.3, sd * 1.49);
+        at(m, X, "black", t(0.5), t(0.62), 2.7, 2.98, sd * 1.49, sd * 1.54);
+      }
+      // the frame's colour carried back over the cab roof
+      for (const sd of [1, -1]) crownPane(m, b, X, sd, "gold", [0, 0.45], [0, 1.0], 0.004);
+    });
+  };
+}
+
+/**
+ * The operator's name on the end car's sides, between the cab and the first window (d behind the tip,
+ * reading from the cab on the left side - cerhenice3 - and toward it on the right - the Praha photo):
+ * the 2012 "LEO" 0.62 m tall with "EXPRESS" small after it; the current "leo" over "express" with the
+ * three orange dots and the bar ahead of them (the Ostrava photographs).
+ */
+const sideMarks = (gold: boolean) => (m: MeshBuilder, b: SliceBody, X: (d: number) => number) => m.scope("markings", () => {
+  // the span 4.0 - 7.25 m behind the tip read from its start: on the right side (+Z) from its far end
+  for (const sd of [1, -1]) {
+    const at = (d: number) => body(sd < 0 ? d : 11.25 - d);
+    if (gold) {
+      sideLettering(m, b, X, sd, "LEO", at(4.95), 1.22, 0.62, "white", 0.004, 0.09);
+      sideLettering(m, b, X, sd, "EXPRESS", at(6.65), 1.22, 0.24, "white", 0.004, 0.035);
+    } else {
+      sideLettering(m, b, X, sd, "leo", at(5.12), 1.72, 0.48, "white", 0.004, 0.07);
+      sideLettering(m, b, X, sd, "express", at(5.89), 1.16, 0.48, "white", 0.004, 0.07);
+      const sq = (d: number, y: number, h: number): Pt[] => [[at(d - h / 2), y - h / 2], [at(d + h / 2), y - h / 2], [at(d + h / 2), y + h / 2], [at(d - h / 2), y - h / 2], [at(d + h / 2), y + h / 2], [at(d - h / 2), y + h / 2]];
+      const tris: Pt[] = [...sq(4.2, 2.08, 0.13), ...sq(4.34, 1.9, 0.13), ...sq(4.48, 1.72, 0.13)];
+      const bar: Pt[] = [[at(4.1), 1.1], [at(4.22), 1.1], [at(4.55), 1.5], [at(4.43), 1.5]];
+      tris.push(bar[0]!, bar[1]!, bar[2]!, bar[0]!, bar[2]!, bar[3]!);
+      // counter-clockwise seen from outside on either side
+      sideDecal(m, b, X, sd, "gold", sd * Math.sign(X(0) - X(1)) > 0 ? tris : tris.map((_, i, a) => a[i - (i % 3) + [0, 2, 1][i % 3]!]!), 0.004);
+    }
+  }
+});
+
+/** The class numeral beside each door. */
+const doorNumerals = (m: MeshBuilder, b: SliceBody, X: (d: number) => number, ds: readonly number[]) => {
+  for (const sd of [1, -1]) for (const d of ds) sideLettering(m, b, X, sd, "2", d, 2.62, 0.2, "white");
+};
+
+/** The series for a livery: its face and end-car fittings follow the livery's frame and lettering. */
+function leoSeries(key: "gold" | "orange"): ShinkansenSeries {
+  const gold = key === "gold";
+  const marks = sideMarks(gold);
+  const withMarks = (kind: "end" | "second" | "middle" | "fourth") => (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: CarInfo) => {
+    leoFittings(kind)(m, b, X, car);
+    if (car.end) marks(m, b, X);
+    const doors = car.end ? [body(10.8)] : kind === "second" ? [13.75] : kind === "fourth" ? [BODY_MID - 13.75] : [];
+    if (doors.length) m.scope("numerals", () => doorNumerals(m, b, X, doors));
+  };
+  return {
+    endLength: END_LENGTH, midLength: MID_LENGTH, W, Y, S, C, lean: 0.985, B, A,
+    nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: leoFace("gold"),
+    windows: [ECONOMY, BUSINESS], windowW: 1.85, pitch: 2.3, windowCornerR: 0.1,
+    // single-leaf plug doors 1.2 m wide (0.62 - 2.95 m), a narrow window in the leaf
+    door: [0.62, 2.95, 1.25, 2.7], doorW: 1.2, doorGlassW: 0.3, doorGlassR: 0.1,
+    layout: { end: END_LAYOUT, middle: SECOND_LAYOUT },
+    sidePanels: {
+      // the service hatch behind the cab (cerhenice3: 3.09 - 4.16 m behind the bumper, 1.48 - 2.56 m) and its grille
+      end: [{ d: [3.09, 4.16], y: [1.48, 2.56], kind: "seam" }, { d: [3.47, 3.78], y: [1.72, 1.86], kind: "louvres", louvres: 4 }],
+    },
+    // the motor bogie under the cab (4.12 m behind the tip, cerhenice3), Jacobs bogies under the joints
+    jacobs: true, endBogies: [body(4.12), 0], bogieCentres: 17.0, wheelR: 0.4, wheelbase: 2.7,
+    // the single-arm pantographs on the second and fourth cars near their rear ends, the rear one raised
+    pantographAt: PANTOGRAPH_AT,
+    pantographSlots: (n) => (n >= 5 ? [{ k: 1, lowered: true }, { k: 3 }] : n === 4 ? [{ k: 1, lowered: true }, { k: 2 }] : [{ k: 1 }]),
+    middleCarAt: (n, k) => (n >= 5 && k === 2 ? { layout: { end: END_LAYOUT, middle: MIDDLE_LAYOUT }, fittings: withMarks("middle") } : (n >= 4 && k === n - 2) ? { layout: { end: END_LAYOUT, middle: FOURTH_LAYOUT }, fittings: withMarks("fourth") } : undefined),
+    lodEndPatches: gold ? [{ d: [1.0, 6.4], hw: W + 0.012, y: [BAND[0] - 0.4, BAND[1]], mat: "black" }] : [],
+    fittings: withMarks("second"),
+    cars: [5], minCars: 3,
+    liveries: { gold: LEO_GOLD, orange: LEO_ORANGE },
+    weight: { end: 52, middle: 33 }, power: 1000, maxspeed: 160,
+  };
+}
+
+/** The liveries share one body; the series' fittings follow the livery chosen. */
+const SERIES = { gold: leoSeries("gold"), orange: leoSeries("orange") };
+const P = seriesParams(SERIES.gold);
+const seriesOf = (v?: ParamValues) => (v?.livery === "orange" ? SERIES.orange : SERIES.gold);
+
+export function leoExpress480(v?: ParamValues): MeshBuilder { return buildSeries(seriesOf(v), P, v); }
+export function leoExpress480Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(seriesOf(v), P, v); }
+
+export const LEO_EXPRESS_480_DESIGN = seriesDesign("proc-vehicle-leo-express-480", "LEO Express 480", SERIES.gold, P, leoExpress480, leoExpress480Lod, "leo-express-480", "uic");

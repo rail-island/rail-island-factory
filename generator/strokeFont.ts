@@ -82,6 +82,8 @@ const GLYPHS: Record<string, Glyph> = {
   f: [[[0.8, 0.92], [0.65, 1], [0.5, 1], [0.38, 0.88], [0.38, 0]], [[0.15, 0.62], [0.7, 0.62]]],
   l: [[[0.45, 1], [0.45, 0.12], [0.57, 0], [0.7, 0]]],
   v: [[[0.15, 0.65], [0.5, 0], [0.85, 0.65]]],
+  // the x of LEO Express's "leo express"
+  x: [[[0.18, 0], [0.82, 0.65]], [[0.18, 0.65], [0.82, 0]]],
   // the Mariazellerbahn's "Die Himmelstreppe" (atHimmelstreppe.ts)
   // the Nightjet's "nightjet", "couchette", "sleeping car" and "seat car" (atNightjet.ts)
   c: [[[0.8, 0.52], [0.66, 0.65], [0.32, 0.65], [0.18, 0.51], [0.18, 0.14], [0.32, 0], [0.66, 0], [0.8, 0.13]]],
