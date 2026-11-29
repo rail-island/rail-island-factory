@@ -765,4 +765,20 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "5" }, seats: 350 },
     ],
   },
+  "proc-vehicle-cd-comfortjet": {
+    seats: 44,
+    source: "CD ComfortJet presentation (2024) and cd.cz: 555 seats a nine-car set - driving trailer Afmpz 44 (first class), Ampz 55, restaurant car BRmpz 26 (and 18 restaurant seats), multi-purpose Bbmpz 50, Bmpz 80 (four a set), end coach Bdmpz 60 and 12 bicycles; the model's train: Afmpz, Ampz, BRmpz, Bmpz, Bdmpz",
+    variants: [
+      { params: { unit: "firstClass" }, seats: 55 },
+      { params: { unit: "restaurant" }, seats: 26 },
+      { params: { unit: "middleCar" }, seats: 80 },
+      { params: { unit: "bikeCar" }, seats: 60 },
+      { params: { unit: "train", cars: "3" }, seats: 130 },
+      { params: { unit: "train" }, seats: 185 },
+      { params: { unit: "train", cars: "5" }, seats: 265 },
+      { params: { unit: "train", cars: "6" }, seats: 345 },
+      { params: { unit: "train", cars: "7" }, seats: 425 },
+      { params: { unit: "train", cars: "8" }, seats: 505 },
+    ],
+  },
 };
