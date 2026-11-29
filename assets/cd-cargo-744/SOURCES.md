@@ -1,0 +1,33 @@
+# cd-cargo-744 references
+
+**Covers** - provenance of the `cd-cargo-744` model's references: photographs and published figures.
+**Code** - see the design that names `references: "cd-cargo-744"` (`generator/cdCargo744.ts`)
+**See also** - [docs/models/cd-cargo-744.md](../../docs/models/cd-cargo-744.md), [docs/models/world-fleet.md](../../docs/models/world-fleet.md)
+
+## Photographs
+
+Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-744-111-6-smrcna-3-cropped.jpg` | 744 111-6 Smrčná (3) (cropped).jpg | https://commons.wikimedia.org/wiki/File:744_111-6_Smr%C4%8Dn%C3%A1_(3)_(cropped).jpg | Michal Roh ml. | CC BY-SA 4.0 | front three-quarter view of the CD Cargo 744 111-6 (the modelled unit, its running number) from the right: livery colours, the cab and its roof, the short hood's end (logo, top lamp, number, horns), the lamp pods, buffer beam and plough, the right side's three-slot panels, the ladder ahead of the cab |
+| `photo-rail-business-days-2022-lokomotiva-744-1-cd-cargo.jpg` | Rail Business Days 2022, lokomotiva 744.1 ČD Cargo.jpg | https://commons.wikimedia.org/wiki/File:Rail_Business_Days_2022,_lokomotiva_744.1_%C4%8CD_Cargo.jpg | Michal Gregor | CC BY-SA 4.0 | front three-quarter view of 744 120-7 from the left: the cab side (lower window pair, logo and "Cargo"), the short hood's side, the ladder's position ahead of the cab (projective fit), the yellow plough |
+| `photo-cz-cargo-744-113-2-a-744-110-8-obr-01.jpg` | CZ Cargo 744 113 - 2 a 744 110 - 8 obr.01.jpg | https://commons.wikimedia.org/wiki/File:CZ_Cargo_744_113_-_2_a_744_110_-_8_obr.01.jpg | Pohled 111 | CC BY-SA 4.0 | the left side of 744 113-2 (about 140 px/m, a 1-D projective fit over the cab's back, the panels' joint and the hood's end): the panels' ends and their louvre fields, where the dark blue band stops, the ladder at the long hood's end and its tread heights |
+
+## Published figures and drawings (not stored)
+
+- CZ LOKO, "EffiShunter 1000" product sheet (https://www.czloko.cz/pool/czloko/files/effishunter-1000_cz.pdf,
+  linked from https://www.czloko.cz/produkty/lokomotivy/effishunter-1000.htm; the maker's copyright, so
+  only its figures are used and the file is not stored): the type drawing's side view (16,400 mm over
+  the buffers, 15,100 mm over the frame, bogie centres 8,500 mm, 2,400 mm wheelbase, 2,100 mm from the
+  frame's end to the first axle, 1,100 mm wheels, 4,280 mm high) and end view (3,060 mm wide), measured
+  at about 111 px/m (side) and 192 px/m (end) from a 400 dpi rendering: the hoods, the cab, its windows,
+  the lamp pods, the exhaust, the fuel tank. The table: 80 t, 895 kW (CAT C32B), 262 kN, 100 km/h,
+  4,200 l of fuel.
+- cs.wikipedia, "Lokomotiva 744.1" (https://cs.wikipedia.org/wiki/Lokomotiva_744.1): 16,400 mm,
+  3,060 mm wide, 4,173 mm high, 80 t, 895 kW, 100 km/h, 55 built; the prototype 744 101 of 2016.
+
+## Running number
+
+744 111-6, the unit photographed at Smrčná; the check digit by the 1988 scheme
+(744 111: 2 + 1 + 2 + 4 + 8 + 7 = 24, so 6), as painted on the photograph.

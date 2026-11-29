@@ -71,6 +71,7 @@ const LENGTHS: Record<string, number> = {
   "proc-vehicle-obb-1116": 19.28,
   "proc-vehicle-obb-1110": 17.86,
   "proc-vehicle-obb-2016": 19.275,
+  "proc-vehicle-cd-cargo-744": 16.4,
   "proc-vehicle-obb-railjet": 26.85,
   "proc-vehicle-obb-nightjet": 26.85,
   "proc-vehicle-obb-1189": 20.4,
@@ -82,15 +83,15 @@ const LENGTHS: Record<string, number> = {
 };
 
 /** A design's country by the operator prefix of its id. */
-const COUNTRY: Record<string, string> = { db: "de", dr: "de", drg: "de", kpev: "de", sncf: "fr", ratp: "fr", ciwl: "fr", ns: "nl", sbb: "ch", rhb: "ch", mgb: "ch", glacier: "ch", renfe: "es", talgo: "es", iryo: "es", br: "gb", lner: "gb", gwr: "gb", lms: "gb", lu: "gb", eurostar: "gb", rocket: "gb", ir: "in", eir: "in", dhr: "in", ncrtc: "in", dmrc: "in", cr: "cn", obb: "at", westbahn: "at", bbo: "at", noevog: "at" };
+const COUNTRY: Record<string, string> = { db: "de", dr: "de", drg: "de", kpev: "de", sncf: "fr", ratp: "fr", ciwl: "fr", ns: "nl", sbb: "ch", rhb: "ch", mgb: "ch", glacier: "ch", renfe: "es", talgo: "es", iryo: "es", br: "gb", lner: "gb", gwr: "gb", lms: "gb", lu: "gb", eurostar: "gb", rocket: "gb", ir: "in", eir: "in", dhr: "in", ncrtc: "in", dmrc: "in", cr: "cn", obb: "at", westbahn: "at", bbo: "at", noevog: "at", cd: "cz" };
 
 const PASSENGER_GROUPS = new Set(["coach", "unit", "tram", "metro", "bus"]);
 
 export function worldTrainsSuite(index: number, count: number): void {
 describe("the eight countries' trains", () => {
   if (index === 0) it("are all filed under their country", () => {
-    // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md) and the twenty more Chinese designs added after it
-    expect(FAMILIES.length).toBe(201);
+    // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md) and the twenty more Chinese designs added after it, and the recent Czech designs (czModern.ts)
+    expect(FAMILIES.length).toBe(202);
     for (const d of FAMILIES) {
       const prefix = d.id.replace("proc-vehicle-", "").split("-")[0]!;
       expect(countryOf(d.id), d.id).toBe(COUNTRY[prefix]);

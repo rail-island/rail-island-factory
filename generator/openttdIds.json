@@ -143,6 +143,7 @@
     "proc-vehicle-cd-810": 100,
     "proc-vehicle-cd-812": 101,
     "proc-vehicle-cd-843": 102,
+    "proc-vehicle-cd-cargo-744": 875,
     "proc-vehicle-cd-green-white-coach": 18,
     "proc-vehicle-cd-y-coach": 115,
     "proc-vehicle-cessna-172": 603,
@@ -1525,6 +1526,10 @@
       "proc-vehicle-cd-843?unit=trailer": {
         "id": 3056,
         "size": 16
+      },
+      "proc-vehicle-cd-cargo-744?": {
+        "id": 11572,
+        "size": 4
       },
       "proc-vehicle-cd-green-white-coach?": {
         "id": 832,
