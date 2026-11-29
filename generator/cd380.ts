@@ -38,7 +38,7 @@ type Table = ReadonlyArray<readonly [number, number]>;
 /** Half the length over the buffers (18.0 m). */
 export const CD380_HALF = 9.0;
 /** The shell's lowest edge: the bottom of the machine room's side wall. */
-const Y0 = 1.12;
+const Y0 = 0.98;
 /** The blue bumper band across the headstock (end) and the top of the lower blue band (cab sides). */
 const BUMPER = [1.22, 1.5] as const;
 /** The silver band's top: the windscreen's foot. */
@@ -46,20 +46,22 @@ const SCREEN_FOOT = 2.88;
 /** The windscreen's head on the centre line. */
 const SCREEN_HEAD = 3.98;
 /** The side wall's top: the roof's slopes begin. */
-const EAVES = 3.65;
-/** The machine room's roof; the cab roofs rise to CAP over it. */
-const CROWN = 4.15;
-const CAP = 4.33;
+const EAVES = 3.72;
+/** The roof's crest, level from end to end: the cab ends' caps round down from it to the windscreens. */
+const CROWN = 4.22;
 
 /** The face's centre line [y, |x|], bottom first: the headstock, the bumper, the ledge, the face, the windscreen, the cap. */
 const TIP: Table = [
-  [Y0, 8.38], [BUMPER[0] - 0.01, 8.38], [BUMPER[0] + 0.01, 8.47], [BUMPER[1] - 0.01, 8.47], [BUMPER[1] + 0.01, 8.12],
-  [SCREEN_FOOT, 8.0], [SCREEN_HEAD, 7.42], [4.07, 7.2], [4.12, 7.0], [CROWN, 6.8],
+  [Y0, 8.4], [BUMPER[0] - 0.01, 8.4], [BUMPER[0] + 0.01, 8.5], [BUMPER[1] - 0.01, 8.5], [BUMPER[1] + 0.01, 8.2],
+  [SCREEN_FOOT, 8.08], [SCREEN_HEAD, 7.44], [4.07, 7.2], [4.15, 6.92], [CROWN, 6.55],
 ];
 /** The half width [y, hw]: upright walls to the windscreen's foot, a slight tumblehome, the roof's slopes. */
-const HW: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [3.4, 1.44], [EAVES, 1.39], [3.93, 1.3], [4.07, 1.1], [CROWN, 0.85]];
+const HW: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [3.4, 1.45], [EAVES, 1.4], [3.95, 1.28], [4.12, 1.02], [CROWN, 0.72]];
 /** The corner radius of the end's plan, by height: square bumper corners, then ever rounder up to the cap. */
 const CORNER: Table = [[Y0, 0.15], [BUMPER[1] - 0.01, 0.15], [BUMPER[1] + 0.01, 0.42], [SCREEN_FOOT, 0.5], [SCREEN_HEAD, 0.9], [CROWN, 0.72]];
+/** The distant model's coarser profiles: the bumper, the windscreen's foot and head, the eave, the crest. */
+const TIP_LOD: Table = [[Y0, 8.5], [SCREEN_FOOT, 8.1], [SCREEN_HEAD, 7.44], [CROWN, 6.55]];
+const HW_LOD: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [EAVES, 1.4], [4.12, 1.02], [CROWN, 0.72]];
 const ARC = [0, 22.5, 45, 67.5, 90].map((a) => (a * Math.PI) / 180);
 
 /** The end's plan at height y and half width w: flat across the middle, a quarter circle at each corner. */
@@ -74,8 +76,9 @@ interface Cd380Livery {
   title: string;
   palette: Record<string, MaterialSpec>;
   side: readonly Band[];
-  /** The distant model's side bands, where they differ (the CD panel as a band). */
+  /** The distant model's side and end bands, where they differ (the CD panel as a band; fewer heights). */
   lodSide?: readonly Band[];
+  lodEnd?: readonly Band[];
   end: readonly Band[];
   /** The roof's and the cab caps' colour. */
   roof: string;
@@ -97,21 +100,21 @@ interface Cd380Livery {
   sideNumber: string;
 }
 
-/** The cab roofs reach back to |x| = CAP_X over the machine room. */
+/** The machine room between the cab ends: the roof top's walkway and the roof slopes' paint reach to |x| = CAP_X. */
 const CAP_X = 4.66;
 /** The corrugated panel: bottom, top, its ends' |x| at the bottom and the top (slanted, shorter at the top). */
-const RIBS = { y: [1.9, 3.55] as const, x: [4.62, 4.42] as const, pitch: 0.085 };
+const RIBS = { y: [1.8, 3.62] as const, x: [4.62, 4.42] as const, pitch: 0.085 };
 /** The smooth emblem plate in the panel: its half width at the bottom and the top, its y span. */
-const PLATE = { hw: [0.74, 0.82] as const, y: [2.1, 3.12] as const };
+const PLATE = { hw: [0.74, 0.82] as const, y: [2.0, 3.1] as const };
 const ribEnd = (y: number) => RIBS.x[0] + ((RIBS.x[1] - RIBS.x[0]) * (y - RIBS.y[0])) / (RIBS.y[1] - RIBS.y[0]);
 const plateHalf = (y: number) => PLATE.hw[0] + ((PLATE.hw[1] - PLATE.hw[0]) * (y - PLATE.y[0])) / (PLATE.y[1] - PLATE.y[0]);
 /** The skirt's colour change on the cab sides. */
-const SKIRT_SPLIT = 0.88;
+const SKIRT_SPLIT = 0.7;
 
 /** The corrugated panel's paint, its ends slanted. */
 const panelPaint = (mat: string): SideItem => ({ kind: "paint", name: "panel", x: [-RIBS.x[0], RIBS.x[0]], y: RIBS.y, mat, layer: 1,
   poly: [[-RIBS.x[0], RIBS.y[0]], [RIBS.x[0], RIBS.y[0]], [RIBS.x[1], RIBS.y[1]], [-RIBS.x[1], RIBS.y[1]]] });
-/** The roof's slopes over the machine room, between the cab roofs. */
+/** The roof's slopes over the machine room. */
 const slopePaint = (mat: string): SideItem => ({ kind: "paint", name: "roof slopes", x: [-CAP_X, CAP_X], y: [EAVES - 0.03, CROWN - 0.005], mat, layer: 1 });
 
 const CD_SIDE_PAINT: SideItem[] = [
@@ -128,6 +131,7 @@ const LIVERIES: Record<string, Cd380Livery> = {
     },
     side: [[Y0, BUMPER[1], "blue"], [BUMPER[1], SCREEN_FOOT, "silver"], [SCREEN_FOOT, 4.4, "blue"]],
     lodSide: [[Y0, RIBS.y[0], "blue"], [RIBS.y[0], RIBS.y[1], "silver"], [RIBS.y[1], 4.4, "blue"]],
+    lodEnd: [[Y0, BUMPER[1], "blue"], [BUMPER[1], SCREEN_FOOT, "silver"], [SCREEN_FOOT, 4.4, "blue"]],
     end: [[Y0, BUMPER[0], "skirtGrey"], [BUMPER[0], BUMPER[1], "blue"], [BUMPER[1], SCREEN_FOOT, "silver"], [SCREEN_FOOT, 4.4, "blue"]],
     roof: "blue",
     panel: "silver",
@@ -149,6 +153,7 @@ const LIVERIES: Record<string, Cd380Livery> = {
       skirtGrey: c("#3b3e42", 0.7), roofGrey: c("#9aa0a4", 0.5), black: c("#1e1f21", 0.7), roofTop: c("#5d6266", 0.75),
     },
     side: [[Y0, BUMPER[1], "zgrey"], [BUMPER[1], 2.08, "white"], [2.08, 4.4, "zred"]],
+    lodSide: [[Y0, BUMPER[1], "zgrey"], [BUMPER[1], 2.14, "white"], [2.14, 4.4, "zred"]],
     end: [[Y0, BUMPER[1], "zgrey"], [BUMPER[1], 2.14, "white"], [2.14, 4.4, "zred"]],
     roof: "zred",
     panel: "zred",
@@ -168,7 +173,7 @@ const liveryOf = (v?: ParamValues): Cd380Livery => LIVERIES[resolveParams(CD380_
 // --- the body ----------------------------------------------------------------------
 
 /** The single-arm pantographs: base centre |x|, base height. */
-const PANTO = { x: 3.3, base: CROWN + 0.22 } as const;
+const PANTO = { x: 4.0, base: CROWN + 0.22 } as const;
 /** The cab door: x span (front half, drawn at both ends), y span; its window. */
 const DOOR = { x: [4.92, 5.67] as const, y: [1.82, 3.7] as const, win: { hw: 0.17, y: [3.04, 3.6] as const } };
 /** The roof lights in the slopes on the -z side from the +x end (turned about on +z): x spans; the hatch. */
@@ -178,7 +183,7 @@ const ROOF_LIGHTS: ReadonlyArray<readonly [number, number]> = [
   [-2.05, -1.12], [-3.15, -2.15], [-4.3, -3.22],
 ];
 const HATCH = [2.08, 2.9] as const;
-const ROOF_Y = [3.69, 3.92] as const;
+const ROOF_Y = [3.97, 4.1] as const;
 /** The lamp boxes on the face: z span (outer), y span; the two lenses' centres and radius. */
 const LAMPS = { z: [0.59, 1.17] as const, y: [1.69, 2.1] as const, lenses: [0.76, 0.99] as const, ly: 1.9, r: 0.085 };
 /** The windscreen's glass: foot and head, its half width there; the black rim around it. */
@@ -222,32 +227,32 @@ function spec(l: Cd380Livery, lod = false): LocoSpec {
   });
   return {
     palette: {
-      groove: c("#4a4e52", 0.7), rim: c("#a7acae", 0.4), louvre: c("#1f2124", 0.8), rubber: c("#17181a", 0.8), hatch: c("#c3c7c9", 0.5), roofGlass: { color: "#23272c", metallic: 0.3, roughness: 0.15 },
+      groove: c("#4a4e52", 0.7), rim: c("#a7acae", 0.4), louvre: c("#1f2124", 0.8), rubber: c("#17181a", 0.8), hatch: c("#c3c7c9", 0.5), roofGlass: { color: "#3b4652", metallic: 0.3, roughness: 0.2 },
       tailLamp: { color: "#9e1b1b", roughness: 0.3, lamp: { role: "tail" } },
       bogie: c("#2c2d30", 0.8), steel: c("#4a4d51", 0.5), spring: c("#323436", 0.7), wheel: c("#36383b", 0.6), plough: c("#b9bdc0", 0.4),
       black: c("#1e1f21", 0.7), screen: { color: "#6f7f8c", metallic: 0.4, roughness: 0.08 },
       ...l.palette,
     },
     y0: Y0,
-    tip: TIP,
-    hw: HW,
+    tip: lod ? TIP_LOD : TIP,
+    hw: lod ? HW_LOD : HW,
     endPlan,
     corner: "end",
     side: lod && l.lodSide ? l.lodSide : l.side,
-    end: l.end,
+    end: lod && l.lodEnd ? l.lodEnd : l.end,
     roof: l.roof,
     buffers: CD380_HALF,
     beam: 8.38,
     bufferY: 1.06,
     bufferHead: "rect",
-    frame: { y0: 0.98, y1: Y0 - 0.005, half: 8.0, hw: 1.35, mat: "underframe" },
+    frame: { y0: 0.86, y1: Y0 - 0.005, half: 8.0, hw: 1.35, mat: "underframe" },
     bogies: [-4.35, 4.35].map((xc) => ({ xc, axles: [-1.25, 1.25], wheelR: 0.625, frameTop: 0.95 })),
     pantograph: { kind: "singleArm", x: PANTO.x, roofY: CROWN, baseY: PANTO.base },
-    hvLine: { x: 1.4, y: CROWN + 0.34, z: 0 },
+    hvLine: { x: 1.9, y: CROWN + 0.34, z: 0 },
     sideItems: [
       ...l.sidePaint,
       { kind: "door", name: "cab door", x: DOOR.x, y: DOOR.y, mirror: true },
-      { kind: "window", name: "door window", x: [(DOOR.x[0] + DOOR.x[1]) / 2 - DOOR.win.hw, (DOOR.x[0] + DOOR.x[1]) / 2 + DOOR.win.hw], y: DOOR.win.y, mat: "rubber", r: 0.08, mirror: true },
+      ...(lod ? [] : [{ kind: "window", name: "door window", x: [(DOOR.x[0] + DOOR.x[1]) / 2 - DOOR.win.hw, (DOOR.x[0] + DOOR.x[1]) / 2 + DOOR.win.hw], y: DOOR.win.y, mat: "rubber", r: 0.08, mirror: true } as SideItem]),
       ...(lod ? [] : [{ kind: "panel", name: "emblem plate", x: [-PLATE.hw[1], PLATE.hw[1]], y: PLATE.y, mat: l.plate,
         poly: [[-PLATE.hw[0], PLATE.y[0]], [PLATE.hw[0], PLATE.y[0]], [PLATE.hw[1], PLATE.y[1]], [-PLATE.hw[1], PLATE.y[1]]] } as SideItem]),
       ...ribs,
@@ -279,8 +284,8 @@ function spec(l: Cd380Livery, lod = false): LocoSpec {
         { kind: "paint", name: "wiper", z: [-0.42, 0.06], y: [2.96, 3.62], mat: "rubber", layer: 16, poly: [[0.06, 2.96], [0.02, 2.96], [-0.42, 3.6], [-0.38, 3.62]] },
       ] as EndItem[]),
     ],
-    roofItems: [
-      { name: "roof top", x: [-CAP_X + 0.02, CAP_X - 0.02], w: [0.95, 0.93], y: [CROWN, CROWN + 0.012], mat: "roofTop" },
+    roofItems: lod ? [] : [
+      { name: "roof top", x: [-CAP_X + 0.02, CAP_X - 0.02], w: [0.7, 0.68], y: [CROWN, CROWN + 0.012], mat: "roofTop" },
       { name: "main breaker", x: [-0.35, 0.35], w: [0.3, 0.24], y: [CROWN + 0.012, CROWN + 0.26], mat: "steel" },
     ],
     // the transformer and the boxes between the bogies
@@ -290,36 +295,6 @@ function spec(l: Cd380Livery, lod = false): LocoSpec {
 }
 
 // --- what the kit does not draw --------------------------------------------------------
-
-/** The cab roofs: each rises from the machine room's roof to CAP over the cab, its front following the nose's plan. */
-function cabRoofs(m: MeshBuilder, sp: ShellSpec, l: Cd380Livery): void {
-  const y0 = CROWN - 0.06;
-  const levels = [
-    { y: y0, w: lerpTable(HW, y0) + 0.015, front: lerpTable(TIP, y0) + 0.03, back: CAP_X },
-    { y: CROWN + 0.08, w: 0.74, front: 6.52, back: CAP_X + 0.02 },
-    { y: CROWN + 0.14, w: 0.62, front: 6.18, back: CAP_X + 0.06 },
-    { y: CAP, w: 0.47, front: 5.8, back: CAP_X + 0.12 },
-  ];
-  const planAt = (y: number) => {
-    const w = lerpTable(HW, y);
-    return sp.endPlan(y).map(([z, b]) => [Math.min(z, w) / w, b] as const);
-  };
-  const ring = (lv: (typeof levels)[number], e: number): Ring => {
-    const half = planAt(CROWN).map(([z, b]): [number, number] => [lv.front - b * (lv.w / lerpTable(HW, CROWN)), z * lv.w]);
-    const pts: Array<[number, number]> = [
-      [lv.back, -lv.w], [lv.back, lv.w],
-      ...[...half].reverse(),
-      ...half.slice(1).map(([x, z]): [number, number] => [x, -z]),
-    ];
-    return e > 0 ? pts : pts.map(([x, z]) => [-x, -z] as [number, number]);
-  };
-  m.scope("cab roofs", () => {
-    for (const e of [-1, 1])
-      m.scope(e > 0 ? "front" : "rear", () => {
-        for (let i = 1; i < levels.length; i++) m.loft(l.roof, ring(levels[i - 1]!, e), levels[i - 1]!.y, ring(levels[i]!, e), levels[i]!.y, i === levels.length - 1);
-      });
-  });
-}
 
 /** A rounded-front ring (x, z) for the front end, counter-clockwise from above: rear x0, front xf, half width w, corner radius r. */
 function noseRing(x0: number, xf: number, w: number, r: number): Ring {
@@ -337,14 +312,14 @@ function underCabs(m: MeshBuilder, l: Cd380Livery): void {
   m.scope("cab skirts", () => {
     for (const e of [-1, 1])
       m.scope(e > 0 ? "front" : "rear", () => {
-        // the skirt: from behind the leading wheel to the headstock, its sides flush with the walls
+        // the skirt: from just ahead of the leading wheel to the headstock, its sides flush with the walls
         m.scope("skirt", () => {
-          m.prism(l.skirt[0], turn(noseRing(5.88, 8.2, 1.5, 0.3), e), SKIRT_SPLIT, Y0, false);
-          m.prism(l.skirt[1], turn(noseRing(5.88, 8.2, 1.5, 0.3), e), 0.5, SKIRT_SPLIT, false);
-          m.cap("skirtGrey", turn(noseRing(5.88, 8.2, 1.5, 0.3), e), 0.5, false);
-          // the closing wall behind the leading wheel
-          const x = e * 5.88;
-          m.facets(l.skirt[1], [[x, 0.5, -1.5], [x, 0.5, 1.5], [x, SKIRT_SPLIT, 1.5], [x, 0.5, -1.5], [x, SKIRT_SPLIT, 1.5], [x, SKIRT_SPLIT, -1.5]], [-e, 0, 0]);
+          m.prism(l.skirt[0], turn(noseRing(6.15, 8.2, 1.5, 0.3), e), SKIRT_SPLIT, Y0, false);
+          m.prism(l.skirt[1], turn(noseRing(6.15, 8.2, 1.5, 0.3), e), 0.45, SKIRT_SPLIT, false);
+          m.cap("skirtGrey", turn(noseRing(6.15, 8.2, 1.5, 0.3), e), 0.45, false);
+          // the closing wall at its rear
+          const x = e * 6.15;
+          m.facets(l.skirt[1], [[x, 0.45, -1.5], [x, 0.45, 1.5], [x, SKIRT_SPLIT, 1.5], [x, 0.45, -1.5], [x, SKIRT_SPLIT, 1.5], [x, SKIRT_SPLIT, -1.5]], [-e, 0, 0]);
           m.facets(l.skirt[0], [[x, SKIRT_SPLIT, -1.5], [x, SKIRT_SPLIT, 1.5], [x, Y0, 1.5], [x, SKIRT_SPLIT, -1.5], [x, Y0, 1.5], [x, Y0, -1.5]], [-e, 0, 0]);
         });
         // the dark headstock between the skirt and the bumper, the buffers on it
@@ -358,7 +333,7 @@ function underCabs(m: MeshBuilder, l: Cd380Livery): void {
         // the steps under the door: dark recesses in the blue band and the skirt
         m.scope("steps", () => {
           for (const sd of [-1, 1])
-            for (const [y0, y1] of [[1.3, 1.42], [0.96, 1.06], [0.62, 0.72]] as const) {
+            for (const [y0, y1] of [[1.3, 1.42], [1.02, 1.12]] as const) {
               const [a, b] = [e * 5.02, e * 5.57].sort((p, q) => p - q) as [number, number];
               const z = sd * 1.503;
               const pts: Vec3[] = [[a, y0, z], [b, y0, z], [b, y1, z], [a, y0, z], [b, y1, z], [a, y1, z]];
@@ -440,7 +415,6 @@ export function cd380(v?: ParamValues): MeshBuilder {
   const m = buildBoxLoco(s);
   const sp = shellOf(s);
   m.scope("body", () => {
-    cabRoofs(m, sp, l);
     underCabs(m, l);
     lettering(m, sp, l);
   });
