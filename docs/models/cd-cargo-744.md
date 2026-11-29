@@ -96,3 +96,11 @@ the two bogies as blocks: 92 triangles (the budget is 100; one plough gives way 
 
 `test/worldTrains*.test.ts` (the kit families' sweep, `test/worldTrainsSuite.ts`: no z-fighting, gauge,
 budget, 16.4 m over the buffers, the LOD) and `test/openttdIds.test.ts`.
+
+`test/cdCargo744.test.ts` checks the hand-written prism rings: MeshCore's `prism` and `cap` want a
+ring wound counter-clockwise seen from above, and the frame's rings were wound the other way, so their
+walls faced inwards and the game (which culls back faces) showed a hole between the hoods and the
+bogies while the offline thumbnail, which does not cull, looked whole. The module now winds every such
+ring through `upward`, closes the frame underneath, and the test checks that the frame's sides face
+out along the whole length, that the frame is closed below and that the cab roof's edges face out.
+Look at the model with `renderGlbThumb(..., { cull: true })` to see it as the game does.
