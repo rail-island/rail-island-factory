@@ -428,6 +428,15 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets(...each("unit", "trailer", "drivingTrailer"), { livery: "cdBlue" }),
     formations: [formation("3 cars", {}, { unit: "trailer" }, [{ unit: "drivingTrailer" }, "turned"])],
   }),
+  // the Regionova: 814 + 914 (the 914 turned), the Trio 814.2 + 014 + 814.2 (cs.wikipedia CD rada 814)
+  "proc-vehicle-cd-814": pax(48, RAIL, {
+    variants: [at({ unit: "drivingTrailer" }, { capacity: 36 }), at({ unit: "trailer" }, { capacity: 39 })],
+    presets: presets(...each("unit", "drivingTrailer", "trailer"), { livery: "cdBlue" }),
+    formations: [
+      formation("Regionova, 2 cars", {}, [{ unit: "drivingTrailer" }, "turned"]),
+      formation("Regionova Trio, 3 cars", {}, { unit: "trailer" }, [{}, "turned"]),
+    ],
+  }),
   "proc-vehicle-csd-m131": pax(48, RAIL, {
     variants: [at({ unit: "trailer" }, { capacity: 50 })],
     presets: presets({ unit: "trailer" }),

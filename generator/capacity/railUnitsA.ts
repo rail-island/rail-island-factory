@@ -177,6 +177,21 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "trailer" }, seats: 120 },
     ],
   },
+  "proc-vehicle-cd-814": {
+    seats: 93,
+    source: "cs.wikipedia CD rada 814: the 814 48 seats; the two-car unit 84 seats + 105 standing (914 36 seats), the Trio 135 + 151 (014 39 seats); standing split between the cars by floor area (approx.)",
+    variants: [
+      ...["regionova", "cdBlue"].flatMap((livery) => {
+        const base: Record<string, string> = livery === "regionova" ? {} : { livery };
+        return [
+          { params: { ...base, unit: "drivingTrailer" }, seats: 96 },
+          { params: { ...base, unit: "trailer" }, seats: 100 },
+          { params: { ...base, unit: "train" }, seats: 189 },
+          { params: { ...base, unit: "train", cars: "3" }, seats: 286 },
+        ];
+      }),
+    ],
+  },
   "proc-vehicle-cr-china-star": {
     seats: 0,
     source: "Wikipedia (en, zh): 726 seats in 9 trailers (2 first class 2+2, 6 second class 2+3, a bar car), about 80 a trailer; the power cars carry nothing",
