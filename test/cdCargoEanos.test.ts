@@ -1,8 +1,9 @@
-// CD Cargo's Eanos open wagon (generator/cdCargoEanos.ts, docs/models/cd-cargo-eanos.md): its
-// published measures, the Y25 bogies at the 10.70 m pivots, the running number's check digit,
+// CD Cargo's Eanos open wagon, the Eas's `type` eanos (generator/cdCargoEanos.ts, wagons.ts;
+// docs/models/wagons.md "The Eanos"): its published measures, the Y25 bogies at the 10.70 m pivots, the running number's check digit,
 // the loads it can show, the budget with its largest load, no coplanar faces and its LOD.
 import { describe, expect, it } from "vitest";
 import { DESIGNS, designSource } from "../generator/generate";
+import { WAGON_DESIGNS } from "../generator/wagons";
 import { EANOS, EANOS_NUMBER, uicCheckDigitOk } from "../generator/cdCargoEanos";
 import { glbStats } from "../generator/glbStats";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -10,21 +11,25 @@ import { readTriangles } from "../generator/renderGlbThumb";
 import { loadCommodities } from "../generator/glbTriangles";
 import { lodBudget } from "../generator/lod";
 import { buildLodModel } from "../generator/lodModel";
-import { countryOf } from "../generator/factTable";
 
-const ID = "proc-vehicle-cd-cargo-eanos";
+const ID = "proc-vehicle-eas-open-wagon";
+const EANOS_TYPE = { type: "eanos" };
 
-describe("the CD Cargo Eanos", () => {
+describe("the Eas open wagon's type Eanos", () => {
   const d = DESIGNS.get(ID)!;
-  const m = d.build();
+  const m = d.build(EANOS_TYPE);
   const glb = m.toGlb(ID);
 
-  it("is a Czech wagon drawn in its own module, a draft", () => {
+  it("is the Eas's second type, the Eas staying its default", () => {
     expect(d).toBeDefined();
-    expect(designSource(ID)).toBe("czModern.ts");
+    expect(DESIGNS.has("proc-vehicle-cd-cargo-eanos")).toBe(false);
+    expect(designSource(ID)).toBe("vehicles.ts");
     expect(d.catalog?.group).toBe("wagon");
-    expect(countryOf(ID)).toBe("cz");
-    expect(d.references).toBe("cd-cargo-eanos");
+    expect(d.params?.map((p) => [p.name, p.default, p.values.map((v) => v.value)])).toEqual([["type", "eas", ["eas", "eanos"]]]);
+    expect(d.references).toEqual(["wagon-eas", "cd-cargo-eanos"]);
+    expect(WAGON_DESIGNS.find((w) => w.id === ID)!.build().toGlb(ID)).toEqual(d.build({ type: "eas" }).toGlb(ID));
+    // the game's figures of each type
+    expect(d.game?.variants?.find((v) => v.params.type === "eanos")).toMatchObject({ weight: 24, maxspeed: 100 });
   });
 
   it("spans 15.74 m over its buffers inside the UIC gauge, its top at 3.34 m", () => {
@@ -57,7 +62,7 @@ describe("the CD Cargo Eanos", () => {
   });
 
   it("has a distant model within its budget", () => {
-    const lod = buildLodModel(d);
+    const lod = buildLodModel(d, EANOS_TYPE);
     expect(findCoplanarOverlaps(lod.toGlb(ID))).toEqual([]);
     expect(lod.triangleCount()).toBeLessThanOrEqual(lodBudget(d));
   });

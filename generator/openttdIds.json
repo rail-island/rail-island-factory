@@ -1658,7 +1658,8 @@
       },
       "proc-vehicle-cd-cargo-eanos?": {
         "id": 11956,
-        "size": 4
+        "size": 4,
+        "retired": true
       },
       "proc-vehicle-cd-cargo-habbillns?": {
         "id": 12060,
@@ -2669,6 +2670,10 @@
       "proc-vehicle-eas-open-wagon?": {
         "id": 976,
         "size": 16
+      },
+      "proc-vehicle-eas-open-wagon?type=eanos": {
+        "id": 12072,
+        "size": 4
       },
       "proc-vehicle-eir-fairy-queen?": {
         "id": 9084,

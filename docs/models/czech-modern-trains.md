@@ -32,7 +32,6 @@ from the registry module (test/designSourceExports.test.ts).
 | `proc-vehicle-prague-metro-81-71m` Prague Metro 81-71M | `pragueMetro8171m.ts` | [prague-metro-81-71m.md](prague-metro-81-71m.md) |
 | `proc-vehicle-metrans-sggmrss` Metrans Sggmrss 90' | `metransSggmrss.ts` | [metrans-sggmrss.md](metrans-sggmrss.md) |
 | `proc-vehicle-cd-cargo-habbillns` CD Cargo Habbillns | `cdCargoHabbillns.ts` | [cd-cargo-habbillns.md](cd-cargo-habbillns.md) |
-| `proc-vehicle-cd-cargo-eanos` CD Cargo Eanos | `cdCargoEanos.ts` | [cd-cargo-eanos.md](cd-cargo-eanos.md) |
 
 The Vectron (`proc-vehicle-vectron`, not in this registry) gained the liveries `cdCargo383` and
 `metrans383` with four pantographs ([vectron.md](vectron.md)).
@@ -53,7 +52,8 @@ The planned list was checked against the sources; the designs follow the sources
 - **The 744.1 EffiShunter** has 895 kW (the "1000" is the product name).
 - **Astra built one RegioJet coach type** (the Bmpz 80-seater); RegioJet's first-class coaches are
   the ex-OBB cars of `proc-vehicle-uic-z-coach`.
-- **The open wagon is the Eanos**: the catalog already has the Eas (`proc-vehicle-eas-open-wagon`).
+- **The open wagon is the Eanos**, a `type` of the Eas (`proc-vehicle-eas-open-wagon`, `type: eanos`,
+  drawn in `cdCargoEanos.ts`; [wagons.md](wagons.md) "The Eanos"), not a model of its own.
 
 ## Shared changes
 
