@@ -1,7 +1,7 @@
 # RegioJet Astra coach
 
 **Covers** - the draft design `proc-vehicle-regiojet-astra-coach`: RegioJet's open second class coach Bmpz 61 81 20-90 built by Astra Vagoane Calatori (Arad), its sources, figures, photo measurements, layout, paint, the extras over the livery coach builder, its tests and what still differs.
-**Code** - `generator/regiojetAstraCoach.ts`, `generator/czModern.ts`, `test/regiojetAstraCoach.test.ts`, `assets/regiojet-astra-coach/`
+**Code** - `generator/regiojetAstraCoach.ts`, `generator/liveryCoach.ts` (its optional `bogie`), `generator/czModern.ts`, `test/regiojetAstraCoach.test.ts`, `assets/regiojet-astra-coach/`
 **See also** - [czsk-coaches.md](czsk-coaches.md) (the livery coach builder, RegioJet's ex-OBB UIC-Z coaches), [csd-coaches.md](csd-coaches.md) (the `Coach` kit), [loco-liveries.md](loco-liveries.md) (the RegioJet 162 and its yellow), [the detailed-vehicle skill](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 ## The prototype
@@ -46,6 +46,11 @@ parameter**: one body, one layout.
 - **The end** (head-on ...-02.jpg): anthracite, the side's yellow showing at the rounded
   corners, the yellow double end door with two tall windows, the UIC rubber gangway, round lamps
   at 1.95 m, 1.07 m off the centre.
+- **Overlay**: the photographed side rectified to true scale (a homography over the side plane
+  through the window band's foot and head at 0.59 m and 23.65 m along the car) with the
+  orthographic model laid over it: the band (1.99 - 3.21 m), the window heads (3.02 m), the eave
+  (3.72 m), the windows' and the display's positions agree within about 0.15 m (the
+  `sheet-overlay.png` of the review).
 - **Wordmark** (...-09.jpg at 480 px/m on the lower band): "|| REGIO" red and "JET" navy, cap
   height 0.22 m, foot at 1.56 m, about 1.7 m long.
 
@@ -54,8 +59,14 @@ parameter**: one body, one layout.
 The coach is a `LiveryCoachSpec` drawn by `buildLiveryCoach` (liveryCoach.ts) - side boxes in
 native pixels on a 4.2 m canvas, written in metres through `M(...)` - plus three extras in its
 own module: the two grooves along the yellow eave (decals), the light grey roof panel behind each
-end's dark hood (a thin shell 4 mm a metre over the roof), and the wordmark (letters.ts, the 162's
-style). Paint bands bottom up: anthracite 0.90 - 0.95 m, yellow `#f0b21c` (the RegioJet UIC-Z
+end's dark hood (a thin shell 4 mm a metre over the roof), the anthracite valance under each
+corner beyond the doors (0.6 - 0.915 m), the seam between the end door's leaves and the wordmark
+(letters.ts, the 162's style). The bogie is the coach's own, through the livery spec's optional
+`bogie` (liveryCoach.ts; omitted, the kit's coil-spring bogie as before - the other livery
+coaches hash identical): the Astra air-sprung bogie at the stencilled 2.56 m wheelbase on 920 mm
+wheels, its side frame's arms rising from the axle boxes to 0.84 m and dipping to the transom,
+the air spring's bellows up to the body, coil springs over the axle boxes, the yaw and vertical
+dampers, the brake discs. Paint bands bottom up: anthracite 0.90 - 0.95 m, yellow `#f0b21c` (the RegioJet UIC-Z
 coaches' yellow, between the 162's `#e9a81e` and the Vectron's `#f2b318`) to 1.99 m, anthracite
 to 3.21 m, yellow to 3.72 m, the dark roof. The doors are grey over the band and at the foot,
 yellow across the lower band; the corner beyond each door is anthracite under 1.45 m. The skirt
@@ -63,14 +74,13 @@ runs 5.5 - 20.9 m between the bogies. The right side (+Z) is the photographed on
 (x = 0) at the reader's left; the left side follows the sister coach at Brno-Zidenice (door, a
 narrow window right after it, the "2", the big windows); its far end, not on the photograph, is
 drawn as the photographed side's A end turned round (a blank toilet wall), then a narrow window
-and the display. 6,664 triangles, the distant model 98.
+and the display. 7,304 triangles, the distant model 98.
 
 ## What still differs
 
 - The left side's far end (the blank wall) is an assumption: no photograph shows it.
 - Width and height are not published; drawn at 2.88 m and 4.03 m.
-- The kit's bogie (a 2.5 m wheelbase, plain frame) stands for the Astra air-sprung bogie (2.56 m,
-  Y-shaped frame, yaw dampers).
+- The bogie's frame is a few flat-sided arms where the cast frame is curved and hollowed.
 - The end door's windows are rectangles where the real ones are tall ovals, and the kit draws
   the tail lamps red where the unlit lamps are clear.
 - The service pictograms, the "STUDENT AGENCY" line, the small stencils and the roof's antennas

@@ -15,7 +15,8 @@
 // (liveryCoach.ts); this module adds the eave grooves, the light roof panels, the displays'
 // frames and the wordmark. See docs/models/regiojet-astra-coach.md.
 
-import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
+import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
+import { block, side as zs } from "./vehicleParts.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { GameProperties, ProceduralDesign } from "./design.ts";
 import type { PxBox } from "./csdCoaches.ts";
@@ -182,6 +183,59 @@ function side(s: number): LiverySide {
   };
 }
 
+/** The Astra bogie's wheelbase (stencilled 2.56 m) and wheel radius (920 mm wheels), m. */
+export const RJ_ASTRA_BOGIE = { wb: 2.56, r: 0.46 } as const;
+
+/**
+ * The Astra air-sprung bogie (photos ...-04.jpg, ...-01.jpg): the side frame's arms rising from
+ * the axle boxes over the wheels and dipping to the transom, the air spring's bellows on the
+ * transom up to the body, coil springs over the axle boxes, the yaw damper along the frame,
+ * the vertical damper, the brake discs on the axles.
+ */
+function astraBogie(c: Coach, xc: number): void {
+  const m = c.m;
+  const { wb, r } = RJ_ASTRA_BOGIE;
+  const ay = r * Math.cos(Math.PI / 24);
+  const x = c.X(xc);
+  m.bogie(() => {
+    for (const dx of [-wb / 2, wb / 2]) m.scope("wheelset", () => c.wheelset(x + dx, r));
+    m.scope("frame", () => {
+      for (const s of [-1, 1]) {
+        // the arms: from beyond each axle box up over the wheel, down to the transom
+        for (const d of [-1, 1]) {
+          const arm: Pt[] = [[d * 0.3, 0.4], [d * 1.6, 0.52], [d * 1.6, 0.7], [d * 1.05, 0.84], [d * 0.3, 0.66]];
+          const poly = (d > 0 ? arm : [...arm].reverse()).map(([u, y]): [number, number] => [x + u, y]);
+          const [z0, z1] = zs(s, 0.94, 1.07);
+          m.sweep("bogie", "z", poly, z0, poly, z1);
+        }
+        for (const dx of [-wb / 2, wb / 2]) {
+          // the axle box, its cover and the coil springs over it
+          block(m, "bogie", x + dx - 0.17, x + dx + 0.17, ay - 0.14, ay + 0.14, ...zs(s, 0.88, 1.1));
+          const cover = ngon(10, 0.1, 0, x + dx, ay);
+          const [c0, c1] = zs(s, 1.1, 1.13);
+          m.sweep("steel", "z", cover, c0, cover, c1);
+          for (const q of [-0.24, 0.24]) m.prism("spring", ngon(8, 0.075, 0, x + dx + q, s * 1.0), ay + 0.14, ay + 0.3);
+          // the brake disc on the axle
+          const disc = ngon(16, 0.32, 0, x + dx, ay);
+          const [d0, d1] = zs(s, 0.36, 0.42);
+          m.sweep("steel", "z", disc, d0, disc, d1);
+        }
+        // the air spring's bellows on the transom, up to the body
+        m.prism("rubber", ngon(14, 0.24, 0, x, s * 0.98), 0.62, 0.89);
+        // the yaw damper along the frame, from the transom to the arm's end
+        const damper = ngon(8, 0.055, 0, s * 1.16, 0.62);
+        m.sweep("underframe", "x", damper, x + 0.25, damper, x + 1.45);
+        block(m, "underframe", x + 1.4, x + 1.5, 0.55, 0.8, ...zs(s, 1.08, 1.2));
+        // the vertical damper beside the air spring
+        block(m, "underframe", x - 0.42, x - 0.34, 0.45, 0.85, ...zs(s, 1.08, 1.16));
+      }
+      // the transom and the bolster
+      block(m, "bogie", x - 0.34, x + 0.34, 0.42, 0.62, -0.94, 0.94);
+      block(m, "bogie", x - 0.25, x + 0.25, 0.62, 0.86, -0.7, 0.7);
+    });
+  });
+}
+
 /** The coach as a livery-coach spec (liveryCoach.ts). */
 export function regiojetAstraSpec(): LiveryCoachSpec {
   return {
@@ -202,6 +256,7 @@ export function regiojetAstraSpec(): LiveryCoachSpec {
     steps: "plug",
     entrances: { rear: true, front: true },
     handrails: [],
+    bogie: astraBogie,
     right: side(1),
     left: side(-1),
   };
@@ -227,6 +282,12 @@ function extras(m: MeshBuilder, spec: LiveryCoachSpec): void {
           skinDecal(c, v, "rjGroove", s, poly, 0.0012);
         }
     });
+  });
+  // the anthracite valance under each corner beyond the doors, down to 0.6 m (photo ...-01.jpg)
+  m.scope("valances", () => {
+    const section: Pt[] = [[1.3, 0.6], [-1.3, 0.6], [-1.42, 0.7], [-1.42, 0.915], [1.42, 0.915], [1.42, 0.7]];
+    for (const [a, b, ha, hb] of [[0.24, 0.68, 1.3, 1.42], [L - 0.68, L - 0.24, 1.42, 1.3]] as const)
+      c.volume({ name: "valance", section, plan: [[a, ha], [b, hb]], bands: [[0.6, 0.915, "skirt"]] });
   });
   // the end door's two leaves: the seam between them (photo ...-02.jpg), over the leaf (1 cm proud)
   for (const e of [-1, 1])

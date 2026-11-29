@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { designGlb, DESIGNS } from "../generator/generate";
 import { glbStats } from "../generator/glbStats";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { LEFT_LAYOUT, RIGHT_LAYOUT, RJ_ASTRA_BANDS, RJ_ASTRA_LENGTH, RJ_ASTRA_NUMBER, regiojetAstraSpec } from "../generator/regiojetAstraCoach";
+import { LEFT_LAYOUT, RIGHT_LAYOUT, RJ_ASTRA_BANDS, RJ_ASTRA_BOGIE, RJ_ASTRA_LENGTH, RJ_ASTRA_NUMBER, regiojetAstraSpec } from "../generator/regiojetAstraCoach";
 
 const ID = "proc-vehicle-regiojet-astra-coach";
 
@@ -26,6 +26,12 @@ describe("RegioJet Astra coach", () => {
     const spec = regiojetAstraSpec();
     expect(spec.body.length).toBe(26.4);
     expect(spec.body.bogies[1] - spec.body.bogies[0]).toBeCloseTo(19.0, 6);
+    // the Astra bogie, not the kit's: the stencilled 2.56 m wheelbase on 920 mm wheels
+    expect(spec.bogie).toBeDefined();
+    expect(RJ_ASTRA_BOGIE.wb).toBe(2.56);
+    expect(2 * RJ_ASTRA_BOGIE.r).toBeCloseTo(0.92, 6);
+    const supports = DESIGNS.get(ID)!.build().rig?.supports ?? [];
+    expect(supports.map((x) => x.x)).toEqual([3.7 - 13.2, 22.7 - 13.2].map((x) => expect.closeTo(x, 3)));
     expect(DESIGNS.get(ID)!.game).toMatchObject({ weight: 46, power: 0, maxspeed: 200 });
     const s = glbStats(designGlb(ID));
     expect(s.max[0] - s.min[0]).toBeCloseTo(RJ_ASTRA_LENGTH, 1);

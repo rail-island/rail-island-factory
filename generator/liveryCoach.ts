@@ -112,6 +112,11 @@ export interface LiveryCoachSpec {
   entrances: { rear: boolean; front: boolean };
   /** Grab handrails: source x, y0, y1. */
   handrails: Array<[number, number, number]>;
+  /**
+   * A bogie of the coach's own type, drawn at source x `xc` (it calls `c.m.bogie` itself);
+   * omit for the kit's coil-spring bogie (`Coach.bogie`, 2.5 m wheelbase, 0.9 m wheels).
+   */
+  bogie?: (c: Coach, xc: number) => void;
   right: LiverySide;
   left: LiverySide;
 }
@@ -429,7 +434,7 @@ export function buildLiveryCoach(spec: LiveryCoachSpec): MeshBuilder {
     block(m, "underframe", c.X(1.0), c.X(geo.length - 1.0), 0.72, 0.9, -1.2, 1.2);
     for (const poly of spec.underframe) c.sideSweep("underframe", poly, -1.15, 1.15);
   });
-  m.scope("running gear", () => geo.bogies.forEach((x, i) => m.scope(`bogie ${i + 1}`, () => c.bogie(x, 2.5, 0.45, 0.9))));
+  m.scope("running gear", () => geo.bogies.forEach((x, i) => m.scope(`bogie ${i + 1}`, () => (spec.bogie ? spec.bogie(c, x) : c.bogie(x, 2.5, 0.45, 0.9)))));
   m.scope("roof equipment", () => {
     roofVents(c, spec.vents, roofTop - 0.1, roofTop + 0.07, 0.3, spec.ventMat);
     if (spec.roofBoxes?.length)
