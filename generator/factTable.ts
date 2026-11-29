@@ -1891,6 +1891,9 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
     blurb: "The Cobra is an articulated low-floor tram of the Zurich operator VBZ, designed by a consortium of ABB, Pininfarina, Schindler and SIG and built in series by Bombardier. It was the first low-floor tram on the Zurich network and now runs on most of its lines.",
   },
   "proc-vehicle-zurich-tram-2000": { country: "ch", year: 1976, approx: true },
+  "proc-vehicle-cd-847": { country: "cz", maker: "PESA", year: 2022,
+    blurb: "The RegioFox is Czech Railways' class 847, a two-car partly low-floor diesel multiple unit of the PESA Link family built in Bydgoszcz from 2022, with 106 units ordered. Articulated on a Jacobs bogie, it has a Rolls-Royce MTU engine of 375 kW under each car, 120 km/h and 115 seats, and since 2023 has replaced older railcars on regional lines across Bohemia and Moravia.",
+  },
 };
 
 /** A model's facts (empty for a model with none). */

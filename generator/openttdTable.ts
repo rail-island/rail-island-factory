@@ -1189,6 +1189,8 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "coach" }, { livery: "cityjet" }),
     formations: [formation("4 cars", {}, { unit: "coach" }, { unit: "coach" }, { unit: "coach" })],
   }),
+  // recent Czech vehicles (czModern.ts)
+  "proc-vehicle-cd-847": series(57, 57, RAIL, { cars: 2 }), // 115 seats in two cars (cs.wikipedia "Motorova jednotka 847")
 };
 
 // --- the world aircraft -------------------------------------------------------------
