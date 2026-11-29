@@ -74,52 +74,57 @@ const PROFILE: Pt[] = [
 ];
 
 /**
- * The FLIRT's long-distance front, head on (photo-480-001-cerhenice2.jpg, about 165 px/m at the lamps,
- * 150 px/m at the windscreen; photo-praha-hlavni-nadrazi-leo-express-4.jpg): the black bumper with the
- * coupler and two square pads, the white-outlined "eye" across the face (1.6 - 2.08 m, 2.3 m wide)
- * with the two headlights and the small lamps outboard and the operator's name between them; over it
- * the livery's frame round the windscreen - its black surround 2.3 m wide, upright down to 2.62 m and
- * coming to a flat foot 1.1 m wide at 2.2 m - and up the pillars over the brow; the brow's black panel
- * with the destination display (3.62 - 3.87 m) and the roof lamp over it.
+ * The FLIRT's long-distance front, head on (photo-480-001-cerhenice2.jpg, about 165 px/m at the lamps;
+ * photo-praha-hlavni-nadrazi-leo-express-4.jpg; a close head-on press photograph, 259 px/m over the
+ * 2.88 m bumper, as a hint): the black bumper with the coupler and two light grey pads; the
+ * white-outlined "eye" across the face (1.62 - 2.07 m, 2.3 m wide), its ends tapering to points that
+ * turn up, the headlight and a small lamp in each end and the operator's name between them; from
+ * 2.06 m up the livery's frame over the whole face, round its corners and over the cab roof, with the
+ * windscreen's black surround set into it: a trapezoid widening upward (1.24 m wide at its foot at
+ * 2.18 m, 2.0 m at 3.4 m) whose top carries the destination display (3.54 - 3.74 m), narrowing to
+ * 1.44 m at 3.8 m; the glass in it a tall rounded trapezoid (2.22 - 3.36 m, 1.2 m wide at its foot, 1.82
+ * m at its head); over the display, in the frame, the roof lamp in its small black housing.
  */
-const SURROUND: Pt[] = both([[0, 3.68], [1.16, 3.68], [1.2, 3.2], [1.18, 2.6], [0.58, 2.17], [0, 2.17]]);
-const GLASS: Pt[] = both([[0, 3.62], [1.07, 3.62], [1.11, 3.2], [1.09, 2.66], [0.52, 2.26], [0, 2.26]]);
-const BROW: Pt[] = both([[0, 3.7], [0.76, 3.7], [0.72, 3.95], [0, 3.95]]);
+const SURROUND: Pt[] = both([[0, 3.8], [0.72, 3.8], [0.9, 3.62], [0.99, 3.4], [0.68, 2.22], [0.62, 2.18], [0, 2.18]]);
+const GLASS: Pt[] = both([[0, 3.36], [0.88, 3.36], [0.91, 3.32], [0.64, 2.27], [0.6, 2.22], [0, 2.22]]);
+const LAMP_BOX: Pt[] = both([[0, 3.99], [0.34, 3.99], [0.38, 3.86], [0, 3.86]]);
+/** The lamp band's white outline and the black inside it: a lens whose ends taper to points turning up. */
+const EYE: Pt[] = both([[0, 2.07], [1.0, 2.07], [1.14, 2.065], [1.2, 2.05], [1.15, 2.0], [1.06, 1.88], [0.95, 1.76], [0.8, 1.67], [0.6, 1.62], [0, 1.62]]);
+const EYE_IN: Pt[] = both([[0, 2.035], [1.0, 2.035], [1.12, 2.03], [1.15, 2.02], [1.11, 1.985], [1.03, 1.885], [0.93, 1.785], [0.79, 1.7], [0.6, 1.655], [0, 1.655]]);
 
 const leoFace = (frame: string): SeriesCabFace => ({
-  dJoin: JOIN, dSide: 1.2, reach: REACH, first: 9.35, roofFrom: 4.5, wrap: true, bulge: 0.06, cols: [6, 3, 1, 2], tolerance: 0.025,
+  dJoin: JOIN, dSide: 1.2, reach: REACH, first: 9.35, roofFrom: 4.5, wrap: true, bulge: 0.08, cols: [6, 3, 1, 2], tolerance: 0.025,
   profile: PROFILE,
-  // the bumper nearly as wide as the body, the corners rounding wider up the windscreen and over the brow
-  corner: [[B, 0.25], [1.45, 0.28], [2.08, 0.3], [2.6, 0.3], [3.3, 0.33], [3.6, 0.45], [3.85, 0.6], [C, 0.45]],
-  cornerDepth: [[B, 0.3], [1.45, 0.3], [2.0, 0.35], [2.6, 0.42], [3.3, 0.55], [3.8, 0.7], [C, 0.4]],
-  rows: [...new Set([...PROFILE.map(([y]) => y), 0.75, 1.35, 1.6, 1.84, 2.08, 2.26, 2.6, 3.0, 3.62, 3.7, 3.91])].sort((a, b) => a - b),
+  // a rounded capsule: the bumper nearly as wide as the body, the corners rounding wider and deeper up the windscreen and over the roof
+  corner: [[B, 0.3], [1.45, 0.32], [2.06, 0.4], [2.6, 0.45], [3.0, 0.52], [3.5, 0.72], [3.85, 0.95], [C, 0.85]],
+  cornerDepth: [[B, 0.35], [1.45, 0.4], [2.0, 0.48], [2.6, 0.58], [3.0, 0.68], [3.5, 0.85], [3.85, 0.9], [C, 0.4]],
+  rows: [...new Set([...PROFILE.map(([y]) => y), 0.75, 1.03, 1.32, 1.62, 1.7, 1.84, 1.95, 2.06, 2.18, 2.22, 2.6, 3.0, 3.36, 3.54, 3.74, 3.8, 3.86])].sort((a, b) => a - b),
   bands: () => [[0, 9, "black"]],
-  lodBands: [[0, 2.08, "black"], [2.08, 2.26, frame], [2.26, 3.68, "cabMask"], [3.68, 9, frame]],
-  // the frame's colour up the pillars and round the corners onto the cab sides (side on, cerhenice3)
-  paint: [{ mat: frame, front: [[2.08, -9], [4.5, -9]], back: [[2.08, 0.1], [2.4, 0.17], [3.0, 0.51], [3.4, 0.94], [3.7, 1.5], [4.0, 2.3], [4.5, 2.3]] }],
-  lodGlass: { hw: 1.08, y: [2.4, 3.6] },
+  lodBands: [[0, 2.06, "black"], [2.06, 2.2, frame], [2.2, 3.8, "cabMask"], [3.8, 9, frame]],
+  // the frame over the face, round its corners onto the cab sides and over the roof (side on, cerhenice3)
+  paint: [{ mat: frame, front: [[2.06, -9], [4.5, -9]], back: [[2.06, 0.15], [2.4, 0.25], [3.0, 0.55], [3.4, 0.95], [3.7, 1.5], [4.0, 2.3], [4.5, 2.3]] }],
+  lodGlass: { hw: 0.78, y: [2.24, 3.34] },
   fields: [
-    // the windscreen's black surround and its glass, the brow's black panel
+    // the windscreen's black surround with the display's band, its glass, the roof lamp's housing; the lamp band's outline
     { mat: "cabMask", pts: SURROUND },
     { mat: "cabGlass", pts: GLASS },
-    { mat: "cabMask", pts: BROW },
+    { mat: "cabMask", pts: LAMP_BOX },
+    { mat: "white", pts: EYE },
+    { mat: "black", pts: EYE_IN },
   ],
   masks: [
-    // the white outline of the lamp band and the black inside it
-    { lat: [-1.15, 1.15], y: [1.6, 2.08], r: 0.22, mat: "white" },
-    { lat: [-1.11, 1.11], y: [1.635, 2.045], r: 0.19, mat: "black" },
     // the coupler's recess in the bumper
     { lat: [-0.36, 0.36], y: [0.75, 1.35], r: 0.06, mat: "recess" },
   ],
-  panes: [{ lat: [-0.6, 0.6], y: [3.75, 3.91], r: 0.03, mat: "display" }],
-  lamps: [[0.72, 1.84, 0.085, "lampHead"], [-0.72, 1.84, 0.085, "lampHead"], [0.94, 1.84, 0.045, "lampRed"], [-0.94, 1.84, 0.045, "lampRed"]],
-  texts: [{ text: "LEO", lat: -0.12, y: 1.77, h: 0.12, mat: "white" }],
+  panes: [{ lat: [-0.64, 0.64], y: [3.54, 3.74], r: 0.03, mat: "display" }],
+  lamps: [[0.7, 1.86, 0.085, "lampHead"], [-0.7, 1.86, 0.085, "lampHead"], [0.93, 1.93, 0.045, "lampRed"], [-0.93, 1.93, 0.045, "lampRed"]],
+  texts: [{ text: "LEO", lat: -0.12, y: 1.78, h: 0.12, mat: "white" }],
   pods: [
-    // the square pads at the bumper's corners
-    ...[1, -1].map((sd) => ({ lat: sd * 1.02, y: 1.08, w: 0.32, h: 0.36, r: 0.03, proud: 0.14, depth: 0.05, mat: "pad" })),
+    // the light grey pads either side of the coupler
+    ...[1, -1].map((sd) => ({ lat: sd * 0.9, y: 1.17, w: 0.32, h: 0.29, r: 0.02, proud: 0.05, depth: 0.04, mat: "pad" })),
   ],
-  roofLamp: [0, 3.99, 0.06],
-  wipers: [[[0.62, 2.4], [0.12, 3.3]]],
+  roofLamp: [0, 3.93, 0.05],
+  wipers: [[[0.5, 2.36], [0.08, 3.15]]],
 });
 
 /** The cab side window (cerhenice3: 1.0 - 1.48 m behind the bumper, 2.02 - 2.98 m); its dark frame is the body's black. */
@@ -150,7 +155,7 @@ const SWEEPS_PLAIN: ShinkansenLivery["endSweeps"] = [cabWindow("cabSideGlass", 0
 
 const PALETTE = {
   black: c("#141517", 0.25), white: c("#eeeeea"), roofB: c("#18191b", 0.5), skirtB: c("#1b1c1e", 0.7),
-  cabMask: c("#0e0f11", 0.3), display: c("#3a2a12", 0.35), recess: c("#0b0b0c", 0.6), pad: c("#2a2c2f", 0.6), grille: c("#2a2e33", 0.6),
+  cabMask: c("#0e0f11", 0.3), display: c("#241f19", 0.3), recess: c("#0b0b0c", 0.6), pad: c("#9fa2a5", 0.5), grille: c("#2a2e33", 0.6),
   cabSideGlass: { color: "#1b222b", metallic: 0.3, roughness: 0.08, glass: true },
 };
 
@@ -241,7 +246,7 @@ function leoFittings(kind: "end" | "second" | "middle" | "fourth") {
       at(m, X, "knuckle", t(-REACH), t(-0.25), 0.86, 1.14, -0.17, 0.17);
       at(m, X, "knuckle", t(-0.27), t(0.06), 0.94, 1.06, -0.08, 0.08);
       // the plough: its painted front plate and the dark deflector behind it
-      at(m, X, "gold", t(0.3), t(0.42), 0.16, B + 0.03, -1.16, 1.16);
+      at(m, X, "gold", t(0.3), t(0.42), 0.14, B + 0.03, -1.14, 1.14);
       at(m, X, "skirtB", t(0.42), t(1.1), 0.2, B + 0.02, -1.1, 1.1);
       // the mirrors on their arms at the windscreen's corners
       for (const sd of [1, -1]) {
