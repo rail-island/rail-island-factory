@@ -37,12 +37,12 @@ permitted. Seven Commons photographs (SOURCES.md) give the rest; scales noted th
 | body: bumper tip to rear wall / wall to wall | 18.778 m / 18.61 m | derived |
 | doors | four, 1.42 m outline, 4.55 m apart, outer ones 2.47 m from the inner wall | the 81-71 drawing (metro.ts) scaled 0.969 |
 | windows | 1.82 m between the doors (the drawing's 1.74 m widened: 1.27 door widths on the bridge and depot photos), 0.68 m at the inner ends; sill 2.07, head 3.06 m | drawing, photos |
-| cab door | 0.88 - 1.48 m behind the tip | depot photo, about 80 px/m |
-| paint edges | white to 1.43, red line 1.43 - 1.56, white rule to 1.62, grey to 3.19, red line 3.19 - 3.30, light band to the shoulder (3.33), roof | bridge photo pixel columns (about 19 px/m), close-up 3349, Zlicin |
-| the kink | ahead of the first door the lower red line and the grey's foot step down 0.37 m (smoothstep between 1.50 and 1.85 m behind the tip) | Zlicin (about 190 px/m), depot |
+| cab door | 0.42 - 1.02 m behind the face, a tall light with a cross bar | side drawing of the cab end (about 115 px/m), depot photo |
+| paint edges | white to 1.50, red line 1.50 - 1.63, white rule to 1.70, grey to 3.19, red line 3.19 - 3.30, light band to the shoulder (3.33), roof | side drawing, bridge photo pixel columns (about 19 px/m), close-up 3349 |
+| the kink | the lower red line and the grey's foot step down 0.19 m on a ramp from 1.25 to 1.60 m behind the face: just behind the cab door, ahead of the first door | side drawing |
 | face heights | bumper 0.96 - 1.47 (white), chin to 1.68 (hood), lamp panel 1.69 - 2.13, windscreen 2.19 - 3.12, display 3.17 - 3.41, hood crown from 3.47 | head-on 3101 (124 px/m across, 139 px/m up) |
 | face widths | windscreen +-1.08 m, lamps at +-0.74 (head) and +-0.92 m (tail), corners 0.26 - 0.33 m in plan | head-on 3189 (230 px/m) |
-| face profile | bumper the tip; lamp panel 0.15 - 0.19 m back; windscreen raked about 11 degrees (0.19 to 0.38 m back); crown meets the body 0.85 m back | Zlicin, depot (estimated) |
+| face profile | upright from the skirt's slight rounding (1.02 m) to 3.30 m - bumper, lamp panel, windscreen and display in one vertical plane - then a 0.36 m quarter circle into the roof, which the body meets 0.36 m back | side drawing; photographs 3101, 3189 |
 | bogies | 0.78 m wheels, 2.1 m wheelbase, 12.6 m pivots about the shell's middle | the 81-71 (metro.ts) |
 
 ## How it is built
@@ -51,18 +51,18 @@ permitted. Seven Commons photographs (SOURCES.md) give the rest; scales noted th
   shoulder at 3.33 m, a flattened roof arc (superellipse power 2.6) to the 3.662 m crown.
   The livery's five paint edges are the body's own `edges(d)`, so the kink is the
   shell's paint, with extra stations over its ramp. The end car's body starts at the
-  face's join, 0.85 m behind the tip.
+  face's join, 0.36 m behind the face.
 - **The cab face** is a `SeriesCabFace` (`M8171_FACE`) drawn by `drawCabFace`: the
   profile above, a slight bow, the black windscreen surround with the lamp panel
   over it, the windscreen and the display as panes, a lamp unit a side (head lamp
   inward, tail lamp outward), the M emblem's triangle, the number 3101 on the bumper
   and the one wiper. Its sides wrap the hood's silver back to the join.
 - **Fittings**: double doors in the doorways cut through the shell, their leaves red
-  above the grey's foot and white with the red line below, each with a tall narrow light,
+  above the grey's foot and white with the red line below, each with a tall light rounded at both ends (0.36 m of the 0.68 m leaf),
   stepping out and sliding apart (`openable`, `plugMove`); the cab door with its light and
   handrails; windows with a silver surround and a hopper bar; the kept shell's horizontal
   ribs (in the white, under the windows and in the piers); the red fleet number by the last
-  door's head; mirrors on arms at the cab's corners; the coupler's round cover; the roof's
+  door's head; mirrors on arms out of the hood's sides, their housings hanging ahead of the face; the coupler's round cover; the roof's
   ventilator hoods along both edges and its ribs, clear of the cab hood; inner ends with
   the end door and two windows; underfloor equipment; the 81-71's third-rail shoes.
 - The 81-71 itself (`metro.ts`) is not changed: this module imports its exported bogie
@@ -87,8 +87,8 @@ five-car formation, a middle-car preset.
 
 ## What still differs
 
-- The face's profile and the cab door's position are estimated from three-quarter views;
-  no works drawing of the 81-71M front was found.
+- The face's profile, the cab door and the kink follow a side drawing of the cab end the user
+  supplied (not stored: no licence); the face's colour fields are from the photographs.
 - The windows' corner radius, the door lights and the roof ventilators are simplified (the
   real roof has more, smaller louvred hoods).
 - The hood's crown and the roof are one colour; on the cars the cab hood's top is often a

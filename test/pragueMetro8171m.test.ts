@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import {
   M8171_CARS, M8171_GAP, M8171_LENGTH, M8171_LOD, M8171_NUMBERS, M8171_PARAMS, M8171_REACH, PRAGUE_METRO_8171M_DESIGN,
-  kinkDrop, m8171Layout, m8171Train, pragueMetro8171m, pragueMetro8171mLod, type M8171Car,
+  M8171_FACE_PROFILE, kinkDrop, m8171Layout, m8171Train, pragueMetro8171m, pragueMetro8171mLod, type M8171Car,
 } from "../generator/pragueMetro8171m";
 import { METRO_PIVOTS } from "../generator/metro";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -65,12 +65,22 @@ describe("the Prague Metro 81-71M", () => {
   });
 
   it("steps the lower red line down ahead of the end car's first door only", () => {
-    expect(kinkDrop("endCar", 0.5)).toBeCloseTo(-0.37, 6);
-    expect(kinkDrop("endCar", 1.0)).toBeCloseTo(-0.37, 6);
+    expect(kinkDrop("endCar", 0.5)).toBeCloseTo(-0.19, 6);
+    expect(kinkDrop("endCar", 1.0)).toBeCloseTo(-0.19, 6);
     expect(kinkDrop("endCar", 1.9)).toBe(0);
     expect(kinkDrop("middleCar", 0.5)).toBe(0);
-    const mid = kinkDrop("endCar", 1.675);
-    expect(mid).toBeCloseTo(-0.185, 3);
+    expect(kinkDrop("endCar", 1.425)).toBeCloseTo(-0.095, 3);
+    // the ramp lies between the cab door's rear edge and the first door (the side drawing)
+    const end = m8171Layout("endCar");
+    expect(kinkDrop("endCar", end.cabDoor![1])).toBeCloseTo(-0.19, 6);
+    expect(kinkDrop("endCar", end.doors[0]![0])).toBe(0);
+  });
+
+  it("stands its cab face upright from the skirt to 3.30 m, rounding into the roof on 0.36 m (the side drawing)", () => {
+    for (const [y, d] of M8171_FACE_PROFILE) if (y >= 1.02 && y <= 3.3) expect(d, `y ${y}`).toBe(0);
+    expect(M8171_FACE_PROFILE[M8171_FACE_PROFILE.length - 1]![1]).toBeCloseTo(0.36, 6);
+    // the rounding is a quarter circle: each of its points 0.362 m from the centre
+    for (const [y, d] of M8171_FACE_PROFILE.filter(([y]) => y > 3.3 && y < 3.66)) expect(Math.hypot(y - 3.3, d - 0.362)).toBeCloseTo(0.362, 6);
   });
 
   for (const n of M8171_CARS)
