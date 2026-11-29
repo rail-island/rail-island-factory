@@ -571,6 +571,7 @@
     "proc-vehicle-plaxton-panorama": 448,
     "proc-vehicle-praga-rv": 61,
     "proc-vehicle-praga-v3s": 376,
+    "proc-vehicle-prague-metro-81-71m": 875,
     "proc-vehicle-proterra-catalyst": 498,
     "proc-vehicle-prr-gg1": 127,
     "proc-vehicle-prr-k4s": 130,
@@ -3730,6 +3731,18 @@
       },
       "proc-vehicle-pioneer-zephyr?unit=observation": {
         "id": 4982,
+        "size": 6
+      },
+      "proc-vehicle-prague-metro-81-71m?": {
+        "id": 11572,
+        "size": 6
+      },
+      "proc-vehicle-prague-metro-81-71m?formation=5 cars": {
+        "id": 11584,
+        "size": 30
+      },
+      "proc-vehicle-prague-metro-81-71m?unit=middleCar": {
+        "id": 11578,
         "size": 6
       },
       "proc-vehicle-prr-gg1?": {
