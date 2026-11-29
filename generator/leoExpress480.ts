@@ -63,52 +63,55 @@ const both = (half: Pt[]): Pt[] => [...half, ...half.slice().reverse().map(([l, 
 
 /**
  * The face's centre line, measured on photo-480-001-cerhenice3.jpg (side on, 176 px/m by the motor
- * bogie's 2.70 m wheelbase): the bumper upright from 0.65 to 1.45 m, the lamp band barely set back,
- * then the windscreen raked back - the photograph's outline there is the far corner, 0.66 m behind the
- * tip at 3.27 m; the centre line stands about 0.25 m further forward, as the head-on photographs show a
- * tall windscreen - and the brow over it rounding into the roof 2.2 m behind the tip.
+ * bogie's 2.70 m wheelbase, a grid of heights and distances laid over it): the bumper upright from 0.65
+ * to 1.45 m, the lamp band barely set back, then the windscreen and the frame raking back ever more
+ * steeply - 0.12 m behind the tip at 2.4 m, 0.48 m at 3.0 m, 0.97 m at 3.4 m, 1.72 m at 3.8 m - into
+ * the roof 2.2 m behind the tip.
  */
 const PROFILE: Pt[] = [
-  [B, 0.24], [0.52, 0.1], [0.6, 0.03], [0.7, 0], [1.42, 0], [1.5, 0.01], [1.62, 0.02], [1.96, 0.04], [2.2, 0.07], [2.36, 0.1],
-  [2.76, 0.2], [2.98, 0.27], [3.27, 0.42], [3.55, 0.66], [3.7, 0.85], [3.85, 1.2], [3.95, 1.65], [C, JOIN],
+  [B, 0.24], [0.52, 0.1], [0.6, 0.03], [0.7, 0], [1.42, 0], [1.62, 0.005], [1.96, 0.02], [2.2, 0.06], [2.4, 0.12], [2.6, 0.2],
+  [2.8, 0.31], [3.0, 0.48], [3.2, 0.71], [3.4, 0.97], [3.6, 1.28], [3.8, 1.72], [3.92, 2.02], [C, JOIN],
 ];
 
 /**
  * The FLIRT's long-distance front, head on (photo-480-001-cerhenice2.jpg, about 165 px/m at the lamps;
  * photo-praha-hlavni-nadrazi-leo-express-4.jpg; a close head-on press photograph, 259 px/m over the
- * 2.88 m bumper, as a hint): the black bumper with the coupler and two light grey pads; the
- * white-outlined "eye" across the face (1.62 - 2.07 m, 2.3 m wide), its ends tapering to points that
- * turn up, the headlight and a small lamp in each end and the operator's name between them; from
- * 2.06 m up the livery's frame over the whole face, round its corners and over the cab roof, with the
- * windscreen's black surround set into it: a trapezoid widening upward (1.24 m wide at its foot at
- * 2.18 m, 2.0 m at 3.4 m) whose top carries the destination display (3.54 - 3.74 m), narrowing to
- * 1.44 m at 3.8 m; the glass in it a tall rounded trapezoid (2.22 - 3.36 m, 1.2 m wide at its foot, 1.82
- * m at its head); over the display, in the frame, the roof lamp in its small black housing.
+ * 2.88 m bumper, as a hint): the black bumper with the coupler and two light grey pads; the closed
+ * white lens across the face (1.62 - 2.11 m, 2.46 m wide), its ends pointed at its top edge, the
+ * headlight and a small lamp in each end and the operator's name between them; from 2.11 m up the
+ * livery's frame over the whole face, round its corners and over the cab roof, with the windscreen's
+ * black surround set into it: a trapezoid widening upward (1.28 m wide at its foot at 2.18 m, 2.08 m at
+ * 3.4 m), narrowing to 1.48 m at its top (3.8 m); the dark glass nearly filling it (2.22 - 3.36 m,
+ * 1.22 m wide at its foot, 1.94 m at its head), the destination display's dark grey box over the glass
+ * with its amber line; over the display, in the frame, the roof lamp in its small black housing.
  */
-const SURROUND: Pt[] = both([[0, 3.8], [0.72, 3.8], [0.9, 3.62], [0.99, 3.4], [0.68, 2.22], [0.62, 2.18], [0, 2.18]]);
-const GLASS: Pt[] = both([[0, 3.36], [0.88, 3.36], [0.91, 3.32], [0.64, 2.27], [0.6, 2.22], [0, 2.22]]);
+const SURROUND: Pt[] = both([[0, 3.8], [0.74, 3.8], [0.92, 3.62], [1.04, 3.4], [0.7, 2.22], [0.64, 2.18], [0, 2.18]]);
+const GLASS: Pt[] = both([[0, 3.36], [0.94, 3.36], [0.97, 3.32], [0.66, 2.26], [0.61, 2.22], [0, 2.22]]);
+/** The destination display's box at the surround's top, its amber line of text in it. */
+const DISPLAY_BOX: Pt[] = both([[0, 3.77], [0.7, 3.77], [0.72, 3.75], [0.72, 3.47], [0.7, 3.45], [0, 3.45]]);
 const LAMP_BOX: Pt[] = both([[0, 3.99], [0.34, 3.99], [0.38, 3.86], [0, 3.86]]);
 /** The lamp band's white outline and the black inside it: a lens whose ends taper to points turning up. */
-const EYE: Pt[] = both([[0, 2.07], [1.0, 2.07], [1.14, 2.065], [1.2, 2.05], [1.15, 2.0], [1.06, 1.88], [0.95, 1.76], [0.8, 1.67], [0.6, 1.62], [0, 1.62]]);
-const EYE_IN: Pt[] = both([[0, 2.035], [1.0, 2.035], [1.12, 2.03], [1.15, 2.02], [1.11, 1.985], [1.03, 1.885], [0.93, 1.785], [0.79, 1.7], [0.6, 1.655], [0, 1.655]]);
+const EYE: Pt[] = both([[0, 2.11], [1.0, 2.11], [1.15, 2.1], [1.23, 2.08], [1.17, 2.01], [1.07, 1.88], [0.96, 1.76], [0.8, 1.665], [0.6, 1.62], [0, 1.62]]);
+const EYE_IN: Pt[] = both([[0, 2.045], [1.0, 2.045], [1.11, 2.04], [1.14, 2.025], [1.09, 1.97], [1.01, 1.88], [0.91, 1.79], [0.77, 1.715], [0.6, 1.675], [0, 1.675]]);
 
 const leoFace = (frame: string): SeriesCabFace => ({
-  dJoin: JOIN, dSide: 1.2, reach: REACH, first: 9.35, roofFrom: 4.5, wrap: true, bulge: 0.08, cols: [6, 3, 1, 2], tolerance: 0.025,
+  dJoin: JOIN, dSide: 1.2, reach: REACH, first: 9.35, roofFrom: 4.5, wrap: true, bulge: 0.08, cols: [5, 3, 1, 1], tolerance: 0.025,
   profile: PROFILE,
   // a rounded capsule: the bumper nearly as wide as the body, the corners rounding wider and deeper up the windscreen and over the roof
   corner: [[B, 0.3], [1.45, 0.32], [2.06, 0.4], [2.6, 0.45], [3.0, 0.52], [3.5, 0.72], [3.85, 0.95], [C, 0.85]],
   cornerDepth: [[B, 0.35], [1.45, 0.4], [2.0, 0.48], [2.6, 0.58], [3.0, 0.68], [3.5, 0.85], [3.85, 0.9], [C, 0.4]],
-  rows: [...new Set([...PROFILE.map(([y]) => y), 0.75, 1.03, 1.32, 1.62, 1.7, 1.84, 1.95, 2.06, 2.18, 2.22, 2.6, 3.0, 3.36, 3.54, 3.74, 3.8, 3.86])].sort((a, b) => a - b),
+  rows: [...new Set([...PROFILE.map(([y]) => y), 0.75, 1.03, 1.32, 1.62, 1.84, 2.045, 2.11, 2.18, 2.22, 2.6, 3.0, 3.36, 3.45, 3.77, 3.8, 3.86])].sort((a, b) => a - b),
   bands: () => [[0, 9, "black"]],
-  lodBands: [[0, 2.06, "black"], [2.06, 2.2, frame], [2.2, 3.8, "cabMask"], [3.8, 9, frame]],
+  lodBands: [[0, 2.11, "black"], [2.11, 2.2, frame], [2.2, 3.8, "cabMask"], [3.8, 9, frame]],
   // the frame over the face, round its corners onto the cab sides and over the roof (side on, cerhenice3)
-  paint: [{ mat: frame, front: [[2.06, -9], [4.5, -9]], back: [[2.06, 0.15], [2.4, 0.25], [3.0, 0.55], [3.4, 0.95], [3.7, 1.5], [4.0, 2.3], [4.5, 2.3]] }],
-  lodGlass: { hw: 0.78, y: [2.24, 3.34] },
+  paint: [{ mat: frame, front: [[2.11, -9], [4.5, -9]], back: [[2.11, 0.13], [2.4, 0.24], [2.8, 0.5], [3.2, 0.95], [3.6, 1.6], [3.9, 2.1], [4.0, 2.17], [4.5, 2.17]] }],
+  lodGlass: { hw: 0.82, y: [2.24, 3.34] },
   fields: [
     // the windscreen's black surround with the display's band, its glass, the roof lamp's housing; the lamp band's outline
     { mat: "cabMask", pts: SURROUND },
     { mat: "cabGlass", pts: GLASS },
     { mat: "cabMask", pts: LAMP_BOX },
+    { mat: "displayBox", pts: DISPLAY_BOX },
     { mat: "white", pts: EYE },
     { mat: "black", pts: EYE_IN },
   ],
@@ -116,7 +119,7 @@ const leoFace = (frame: string): SeriesCabFace => ({
     // the coupler's recess in the bumper
     { lat: [-0.36, 0.36], y: [0.75, 1.35], r: 0.06, mat: "recess" },
   ],
-  panes: [{ lat: [-0.64, 0.64], y: [3.54, 3.74], r: 0.03, mat: "display" }],
+  panes: [{ lat: [-0.52, 0.52], y: [3.585, 3.645], r: 0.01, mat: "display" }],
   lamps: [[0.7, 1.86, 0.085, "lampHead"], [-0.7, 1.86, 0.085, "lampHead"], [0.93, 1.93, 0.045, "lampRed"], [-0.93, 1.93, 0.045, "lampRed"]],
   texts: [{ text: "LEO", lat: -0.12, y: 1.78, h: 0.12, mat: "white" }],
   pods: [
@@ -135,7 +138,7 @@ const cabWindow = (mat: string, k: number): NonNullable<ShinkansenLivery["endSwe
 });
 
 /** The quarter light behind the frame's pillar (cerhenice3: its front edge raked 0.23 - 0.48 m behind the tip, back to 0.77 m, 1.96 - 2.84 m). */
-const QUARTER: NonNullable<ShinkansenLivery["endSweeps"]>[number] = { mat: "cabSideGlass", face: true, front: [[1.96, 0.25], [2.84, 0.5]], back: [[1.96, 0.72], [2.02, 0.77], [2.78, 0.77], [2.84, 0.7]] };
+const QUARTER: NonNullable<ShinkansenLivery["endSweeps"]>[number] = { mat: "cabSideGlass", front: [[1.96, 0.25], [2.84, 0.5]], back: [[1.96, 0.72], [2.02, 0.77], [2.78, 0.77], [2.84, 0.7]] };
 
 /**
  * The gold sweep and its white line rising along the end car (cerhenice3, [y, d behind the tip]): from
@@ -155,7 +158,7 @@ const SWEEPS_PLAIN: ShinkansenLivery["endSweeps"] = [cabWindow("cabSideGlass", 0
 
 const PALETTE = {
   black: c("#141517", 0.25), white: c("#eeeeea"), roofB: c("#18191b", 0.5), skirtB: c("#1b1c1e", 0.7),
-  cabMask: c("#0e0f11", 0.3), display: c("#241f19", 0.3), recess: c("#0b0b0c", 0.6), pad: c("#9fa2a5", 0.5), grille: c("#2a2e33", 0.6),
+  cabMask: c("#0e0f11", 0.3), display: c("#e8962a", 0.4), displayBox: c("#2c3034", 0.35), plough: c("#f2c200", 0.4), recess: c("#0b0b0c", 0.6), pad: c("#9fa2a5", 0.5), grille: c("#2a2e33", 0.6),
   cabSideGlass: { color: "#1b222b", metallic: 0.3, roughness: 0.08, glass: true },
 };
 
@@ -172,7 +175,7 @@ const LEO_GOLD: ShinkansenLivery = {
 /** The current brand: black, the orange frame, plough and doors, "leo express" in white on the end car. */
 const LEO_ORANGE: ShinkansenLivery = {
   title: "Black and orange", number: LEO_NUMBERS.orange,
-  palette: { ...PALETTE, gold: c("#f39a1e", 0.35) },
+  palette: { ...PALETTE, gold: c("#f39a1e", 0.35), plough: c("#f39a1e", 0.4) },
   bands: [[0, 9, "black"]],
   doors: [[0, 9, "gold"]],
   roof: "roofB", skirt: "skirtB",
@@ -246,7 +249,7 @@ function leoFittings(kind: "end" | "second" | "middle" | "fourth") {
       at(m, X, "knuckle", t(-REACH), t(-0.25), 0.86, 1.14, -0.17, 0.17);
       at(m, X, "knuckle", t(-0.27), t(0.06), 0.94, 1.06, -0.08, 0.08);
       // the plough: its painted front plate and the dark deflector behind it
-      at(m, X, "gold", t(0.3), t(0.42), 0.14, B + 0.03, -1.14, 1.14);
+      at(m, X, "plough", t(0.3), t(0.4), 0.2, 0.36, -1.12, 1.12);
       at(m, X, "skirtB", t(0.42), t(1.1), 0.2, B + 0.02, -1.1, 1.1);
       // the mirrors on their arms at the windscreen's corners
       for (const sd of [1, -1]) {
@@ -254,7 +257,7 @@ function leoFittings(kind: "end" | "second" | "middle" | "fourth") {
         at(m, X, "black", t(0.5), t(0.62), 2.7, 2.98, sd * 1.49, sd * 1.54);
       }
       // the frame's colour carried back over the cab roof
-      for (const sd of [1, -1]) crownPane(m, b, X, sd, "gold", [0, 0.45], [0, 1.0], 0.004);
+      for (const sd of [1, -1]) crownPane(m, b, X, sd, "gold", [0.02, 0.45], [0, 1.0], 0.004);
     });
   };
 }
