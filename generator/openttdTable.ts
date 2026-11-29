@@ -206,6 +206,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-cd-704": loco(RAIL, { presets: presets({ livery: "t2380" }) }), // approx.
   "proc-vehicle-cd-710": loco(RAIL, { presets: presets() }),
   "proc-vehicle-cd-714": loco(RAIL, { presets: presets() }),
+  "proc-vehicle-cd-cargo-744": loco(RAIL, { presets: presets() }),
   "proc-vehicle-cd-742": loco(RAIL, {
     presets: presets(...each("variant", "viamont740", "cd743")),
   }),

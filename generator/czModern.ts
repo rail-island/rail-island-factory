@@ -8,6 +8,7 @@ import { COMFORTJET_DESIGN } from "./cdComfortJet.ts";
 import { LEO_EXPRESS_480_DESIGN } from "./leoExpress480.ts";
 import { CD814_DESIGN } from "./cd814.ts";
 import { CD844_DESIGN } from "./cd844.ts";
+import { CD_CARGO_744_DESIGN } from "./cdCargo744.ts";
 export { cd380, cd380Lod } from "./cd380.ts";
 
 export const CZ_MODERN: ProceduralDesign[] = [
@@ -17,4 +18,5 @@ export const CZ_MODERN: ProceduralDesign[] = [
   LEO_EXPRESS_480_DESIGN,
   CD814_DESIGN,
   CD844_DESIGN,
+  CD_CARGO_744_DESIGN,
 ];
