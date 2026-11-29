@@ -84,9 +84,9 @@ const PROFILE: Pt[] = [
  * curve over the sky blue panel, higher at the middle, its sides wrapping round the hood's corners, its
  * head rounding under the display at 3.55 m - nearly at the crown, 1.8 m behind the lip.
  */
-const SCREEN = closed([[0, 2.76], [0.45, 2.75], [0.75, 2.72], [0.9, 2.68], [0.94, 2.8], [0.95, 3.15], [0.9, 3.4], [0.74, 3.52], [0.4, 3.55], [0, 3.56]]);
+const SCREEN = closed([[0, 2.76], [0.45, 2.75], [0.7, 2.72], [0.8, 2.7], [0.82, 2.85], [0.8, 3.2], [0.72, 3.42], [0.55, 3.53], [0.3, 3.56], [0, 3.56]]);
 /** The sky blue panel under the windscreen: its top following the screen's foot, tapering to a narrow rounded foot over the lamps. */
-const PANEL = closed([[0, 2.1], [0.36, 2.1], [0.56, 2.14], [0.72, 2.25], [0.83, 2.42], [0.9, 2.6], [0.9, 2.68], [0.75, 2.72], [0.45, 2.75], [0, 2.76]]);
+const PANEL = closed([[0, 2.1], [0.36, 2.1], [0.56, 2.14], [0.72, 2.25], [0.8, 2.42], [0.84, 2.6], [0.84, 2.69], [0.7, 2.72], [0.45, 2.75], [0, 2.76]]);
 /** One of the vent's four slanted slats either side of the emblem. */
 const slat = (lat: number): Pt[] => [[lat, 2.36], [lat + 0.03, 2.36], [lat + 0.09, 2.52], [lat + 0.06, 2.52]];
 
@@ -155,7 +155,7 @@ const FACE: SeriesCabFace = {
 };
 
 /** The cab side window, a long raked trapezoid in the navy (d behind the tip): its front along the hood's edge, its head falling back. */
-const CAB_WINDOW = { front: [[2.6, 2.08], [3.45, 1.24]] as Pt[], back: [[2.6, 2.08], [2.76, 3.42], [3.45, 3.42]] as Pt[] };
+const CAB_WINDOW = { front: [[2.6, 1.9], [3.42, 1.95]] as Pt[], back: [[2.6, 1.9], [2.76, 3.42], [3.42, 3.42]] as Pt[] };
 
 /** The CD (Najbrt) delivery livery. */
 function najbrt(): ShinkansenLivery {
@@ -163,7 +163,7 @@ function najbrt(): ShinkansenLivery {
     title: "CD", number: CD844_NUMBER,
     palette: {
       navy: c("#1d2f6c", 0.3), sky: c("#2f8dd5", 0.3), grey: c("#e3e6e8", 0.35), chinG: c("#c9cdd0", 0.4), white: c("#f4f5f6", 0.35),
-      yellow: c("#f2bd00", 0.4), screen: c("#3b4752", 0.06), recess: c("#17191c", 0.7), display: c("#f0a238", 0.3), logoWhite: c("#f6f6f6", 0.35),
+      yellow: c("#f2bd00", 0.4), screen: c("#1b232b", 0.08), recess: c("#17191c", 0.7), display: c("#f0a238", 0.3), logoWhite: c("#f6f6f6", 0.35),
       lampHouse: c("#141618", 0.2), grille: c("#3a3f44", 0.6), seam: c("#26324f", 0.5), coolerG: c("#9aa1a6", 0.5), couplerRed: c("#c8202a", 0.45), roofGrille: c("#2b3550", 0.5),
     },
     bands: [[0, SKIRT_TOP, "navy"], [SKIRT_TOP, LINE[0], "grey"], [LINE[0], LINE[1], "navy"], [LINE[1], CANT[0], "sky"], [CANT[0], CANT[1], "white"], [CANT[1], 9, "navy"]],
