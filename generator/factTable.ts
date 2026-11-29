@@ -1924,6 +1924,9 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-cd-844": { country: "cz", maker: "PESA", year: 2012,
     blurb: "The RegioShark is Czech Railways' class 844, a two-car low-floor diesel multiple unit of the PESA Link family built in Bydgoszcz: 31 units delivered in 2012 and 2013, articulated on a Jacobs bogie with an MTU engine of 390 kW under each car, 120 km/h and 120 seats. Its long raked nose gave it the shark name; it runs regional lines in Bohemia and Moravia.",
   },
+  "proc-vehicle-cd-847": { country: "cz", maker: "PESA", year: 2022,
+    blurb: "The RegioFox is Czech Railways' class 847, a two-car partly low-floor diesel multiple unit of the PESA Link family built in Bydgoszcz from 2022, with 106 units ordered. Articulated on a Jacobs bogie, it has a Rolls-Royce MTU engine of 375 kW under each car, 120 km/h and 115 seats, and since 2023 has replaced older railcars on regional lines across Bohemia and Moravia.",
+  },
 };
 
 /** A model's facts (empty for a model with none). */

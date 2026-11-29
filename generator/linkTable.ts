@@ -451,6 +451,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Stanice Rumburk, motorovy vuz CD 844.JPG", url: "https://commons.wikimedia.org/wiki/File:Stanice_Rumburk,_motorovy_vuz_CD_844.JPG" },
     { title: "Wikimedia Commons: 844 001 CD Cerhenice2.jpg", url: "https://commons.wikimedia.org/wiki/File:844_001_%C4%8CD_Cerhenice2.jpg" },
   ],
+  "proc-vehicle-cd-847": [
+    { title: "Wikipedia (cs): Motorova jednotka 847", url: "https://cs.wikipedia.org/wiki/Motorov%C3%A1_jednotka_847" },
+    { title: "Wikimedia Commons: CZ Class 847 of CD in Najbrt livery", url: "https://commons.wikimedia.org/wiki/Category:CZ_Class_847_of_%C4%8CD_in_Najbrt_livery" },
+    { title: "Wikimedia Commons: Tabor, vlaky.jpg", url: "https://commons.wikimedia.org/wiki/File:T%C3%A1bor,_vlaky.jpg" },
+    { title: "Wikimedia Commons: 20250809 847 026 Znojmo.jpg", url: "https://commons.wikimedia.org/wiki/File:20250809_847_026_Znojmo.jpg" },
+    { title: "Wikimedia Commons: CD class 847 on approach.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CD_class_847_on_approach.jpg" },
+  ],
   // the world fleet: its articles and its photographs' Commons pages (docs/models/world-fleet.md)
   ...FLEET_LINKS,
 };

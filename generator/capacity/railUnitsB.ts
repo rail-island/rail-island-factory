@@ -802,4 +802,11 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train" }, seats: 120 },
     ],
   },
+  "proc-vehicle-cd-847": {
+    seats: 57,
+    source: "cs.wikipedia Motorova jednotka 847: 115 seats in two cars (9 first class, 9 folding), 96 standing; 57 a car",
+    variants: [
+      { params: { unit: "train" }, seats: 115 },
+    ],
+  },
 };

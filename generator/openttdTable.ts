@@ -1215,6 +1215,8 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-leo-express-480": series(42, 51, ELRL, { cars: 5, liveries: ["orange"] }), // 237 seats in five cars (railwaygazette.com, de.wikipedia)
   // recent Czech vehicles (docs/models/czech-modern-trains.md)
   "proc-vehicle-cd-844": series(60, 60, RAIL, { cars: 2 }), // 9 + 96 + 15 folding seats in two cars (en.wikipedia "CD Class 844")
+  // recent Czech vehicles (czModern.ts)
+  "proc-vehicle-cd-847": series(57, 57, RAIL, { cars: 2 }), // 115 seats in two cars (cs.wikipedia "Motorova jednotka 847")
 };
 
 // --- the world aircraft -------------------------------------------------------------
