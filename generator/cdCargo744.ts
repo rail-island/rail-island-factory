@@ -91,6 +91,20 @@ const PALETTE = {
 };
 
 type Table = ReadonlyArray<readonly [number, number]>;
+
+/**
+ * A ring wound counter-clockwise seen from above, as MeshCore's prism and cap expect: a ring
+ * wound the other way gives walls and caps that face inwards, which the game culls (the frame's
+ * sides went missing so: a hole between the hoods and the bogies).
+ */
+export function upward(ring: Ring): Ring {
+  let a = 0;
+  for (let i = 0; i < ring.length; i++) {
+    const [x0, z0] = ring[i]!, [x1, z1] = ring[(i + 1) % ring.length]!;
+    a += x0 * z1 - x1 * z0;
+  }
+  return a > 0 ? [...ring].reverse() : ring;
+}
 const hoodHw: Table = [[DECK, HOOD_HW], [HOOD_CHAMFER, HOOD_HW], [HOOD_TOP, HOOD_HW - 0.2]];
 /** The hood ends' rake: upright at the deck, 0.19 m back at 2.96 m, rounded over to 0.46 m at the top. */
 const hoodInset: Table = [[DECK, 0], [2.96, 0.185], [HOOD_CHAMFER, 0.24], [3.18, 0.33], [HOOD_TOP, 0.46]];
@@ -151,12 +165,13 @@ function cab(m: MeshBuilder, cb: ReturnType<typeof boxSpec>, br: number[]): void
   m.scope("roof", () => {
     // the overhanging roof: a slab with chamfered corners, the cab's own top inside it
     const slab: Ring = [[1.41, -1.08], [1.53, -1.2], [4.27, -1.2], [4.39, -1.08], [4.39, 1.08], [4.27, 1.2], [1.53, 1.2], [1.41, 1.08]];
-    m.prism("roofNavy", slab, EAVE - 0.04, ROOF_TOP);
+    m.prism("roofNavy", upward(slab), EAVE - 0.04, ROOF_TOP);
+    m.cap("roofNavy", upward(slab), EAVE - 0.04, false);
     m.scope("air conditioning", () => {
       const ac: Ring = [[2.78, -0.42], [2.86, -0.48], [3.49, -0.48], [3.57, -0.42], [3.57, 0.42], [3.49, 0.48], [2.86, 0.48], [2.78, 0.42]];
-      m.prism("acUnit", ac, ROOF_TOP - 0.02, 4.22);
+      m.prism("acUnit", upward(ac), ROOF_TOP - 0.02, 4.22);
       const top: Ring = [[2.84, -0.36], [3.51, -0.36], [3.51, 0.36], [2.84, 0.36]];
-      m.prism("acUnit", top, 4.22, 4.27);
+      m.prism("acUnit", upward(top), 4.22, 4.27);
       for (const s of [-1, 1]) block(m, "louvre", 2.9, 3.45, 4.0, 4.16, ...side(s, 0.47, 0.49));
     });
     m.scope("antennas", () => {
@@ -278,7 +293,7 @@ function hoods(m: MeshBuilder, short: BoxSpec, long: BoxSpec): void {
     m.scope("roof hatch", () => {
       // the engine room's hatch on the roof (drawing: a low cover 10.8 m behind the front buffers)
       const hatch: Ring = [[-3.05, -0.55], [-2.55, -0.55], [-2.55, 0.55], [-3.05, 0.55]];
-      m.prism("lightBlue", hatch, HOOD_TOP - 0.02, HOOD_TOP + 0.05);
+      m.prism("lightBlue", upward(hatch), HOOD_TOP - 0.02, HOOD_TOP + 0.05);
     });
     m.scope("rear end", () => endFace(m, lh, -1, br));
   });
@@ -341,10 +356,16 @@ function underframe(m: MeshBuilder): void {
     const cuts = [-FRAME, ...LADDERS.flatMap(([a, b]) => [a, b]), FRAME];
     for (let k = 0; k + 1 < cuts.length; k++) {
       const [a, b] = [cuts[k]!, cuts[k + 1]!];
-      if (k % 2 === 0) m.prism("frameGrey", [[b, -FRAME_HW], [b, FRAME_HW], [a, FRAME_HW], [a, -FRAME_HW]], FRAME_LOW, DECK);
-      else {
-        m.prism("frameGrey", [[b, -1.2], [b, 1.2], [a, 1.2], [a, -1.2]], FRAME_LOW, DECK - 0.06);
-        m.prism("frameGrey", [[b, -FRAME_HW], [b, FRAME_HW], [a, FRAME_HW], [a, -FRAME_HW]], DECK - 0.06, DECK);
+      const full = upward([[b, -FRAME_HW], [b, FRAME_HW], [a, FRAME_HW], [a, -FRAME_HW]]);
+      if (k % 2 === 0) {
+        m.prism("frameGrey", full, FRAME_LOW, DECK);
+        m.cap("underframe", full, FRAME_LOW, false);
+      } else {
+        const core = upward([[b, -1.2], [b, 1.2], [a, 1.2], [a, -1.2]]);
+        m.prism("frameGrey", core, FRAME_LOW, DECK - 0.06);
+        m.cap("underframe", core, FRAME_LOW, false);
+        m.prism("frameGrey", full, DECK - 0.06, DECK);
+        m.cap("frameGrey", full, DECK - 0.06, false);
       }
     }
     // the frame's ends slope up from the bogies to the platforms (drawing)
@@ -364,7 +385,7 @@ function underframe(m: MeshBuilder): void {
   for (const e of [-1, 1])
     m.scope(e > 0 ? "front end" : "rear end", () => {
       m.scope("buffer beam", () => {
-        const [a, b] = span(e * (FRAME - 0.3), e * FRAME);
+        const [a, b] = span(e * (FRAME - 0.3), e * (FRAME + 0.01));
         block(m, "pod", a, b, 0.82, FRAME_LOW + 0.005, -1.45, 1.45);
       });
       buffers(m, e, FRAME, BUFFERS, 1.07);
