@@ -131,6 +131,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     ],
     presets: presets(...each("variant", "a", "ab", "bh", "bdmeer", "wrrm", "apee")),
   }),
+  "proc-vehicle-regiojet-astra-coach": pax(80, RAIL),
   "proc-vehicle-uic-z-coach": pax(66, RAIL, {
     variants: [at({ variant: "firstClass" }, { capacity: 54 }), at({ variant: "restaurant" }, { capacity: 36 })],
     presets: presets(...each("variant", "firstClass", "restaurant"), ...each("operator", "db", "obb", "regiojet", "cdBlue")),

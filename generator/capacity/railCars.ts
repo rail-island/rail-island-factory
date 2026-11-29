@@ -167,6 +167,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
   },
   "proc-vehicle-pao-flat-wagon": { tonnes: 50, commodities: ["wood", "steel", "goods", "lumber", "cement"], source: "size: Pao flat wagon, about 50 t" },
   "proc-vehicle-pcc-streamliner": { seats: 100, source: "PCC car: about 100 seated and standing" },
+  "proc-vehicle-regiojet-astra-coach": { seats: 80, source: "RegioJet Bmpz 61 81 20-90: 80 seats, stencilled on the coach (80Pl, photo-regiojet-astra-bmpz-013-praha-smichov-07.jpg); cs.wikipedia RegioJet" },
   "proc-vehicle-rah-tank-wagon": { tonnes: 60, commodities: ["oil", "fuel"], source: "Rah tank wagon: about 60 t (approx.)" },
   "proc-vehicle-raj-hopper-wagon": { tonnes: 55, commodities: ["grain", "coal", "iron-ore", "cement"], source: "Raj hopper wagon: about 55 t (approx.); covered, so cement too" },
   "proc-vehicle-sbb-ew4-coach": {
