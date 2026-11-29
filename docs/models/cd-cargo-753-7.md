@@ -53,12 +53,12 @@ cab). Both sides put the hood, portholes, slanted grilles and cooler at the same
 | ING / CZ LOKO signs | about 4.3 | 2.12 .. 2.53 |
 | fuel tank, air reservoirs (across) | 6.2 .. 9.5; 5.72, 9.98 | 0.25 .. 1.1; 0.76 |
 
-Ends: the CD mark 0.5 m high (about 0.9 m wide) with its foot at 1.72 m, two sockets under the
+Ends: the white "spectacles" surround framing both panes (0.17 m outer sides, a 0.18 m centre post, 0.11 m above and below the panes at 2.71 .. 3.39 m, returning 0.12 m round the cab corners), the cab side windows in light frames, the CD mark 0.5 m high (about 0.9 m wide) with its foot at 1.72 m, two sockets under the
 surround, twin lamps at |z| 0.68 and 0.95 m beside the red plate (1.42 m), square buffer heads
 16.66 m over them, the plough white with thirteen black stripes and a yellow foot (head-on
 photo-cdc-753752-novybor.jpg). Colours were sampled on the photographs.
 
-Triangles: 11,646 full, 98 in the distant model (the 750's distant body in CD Cargo paint, the hood,
+Triangles: 11,630 full, 98 in the distant model (the 750's distant body in CD Cargo paint, the hood,
 headlight housings, frame, ploughs, tank and bogies).
 
 ## What still differs

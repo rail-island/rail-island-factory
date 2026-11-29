@@ -195,13 +195,14 @@ function mark(u0: number, v0: number, h: number, flipU: boolean): Array<{ mat: s
 }
 
 function face(m: MeshBuilder, pb: PlanBody, e: number): void {
-  // the windscreen and its white "spectacles" surround, as on the 750 (2.6 .. 3.5 m; glass 2.7 .. 3.4 m)
+  // the windscreen and its white "spectacles" surround (2.6 .. 3.5 m, as on the 750): on the head-on photograph a
+  // broad frame - 0.17 m outer sides, a 0.18 m centre post, 0.11 m above and below the panes (2.71 .. 3.39 m)
   m.scope("windscreen", () => {
     m.scope("surround", () => endPanel(m, pb, "surround", e, roundRect(-1.5, 1.5, 2.6, 3.5, 0.08), -0.02, 0.02));
-    for (const [name, a, b] of [["left pane", -1.4, -0.1], ["right pane", 0.1, 1.4]] as const)
+    for (const [name, a, b] of [["left pane", -1.33, -0.09], ["right pane", 0.09, 1.33]] as const)
       m.scope(name, () => {
-        m.scope("rubber", () => endPanel(m, pb, "rubber", e, roundRect(a, b, 2.7, 3.4, 0.06), -0.01, 0.028));
-        m.scope("glass", () => endPanel(m, pb, "glass", e, roundRect(a + 0.03, b - 0.03, 2.73, 3.37, 0.05), -0.005, 0.034));
+        m.scope("rubber", () => endPanel(m, pb, "rubber", e, roundRect(a, b, 2.71, 3.39, 0.06), -0.01, 0.028));
+        m.scope("glass", () => endPanel(m, pb, "glass", e, roundRect(a + 0.025, b - 0.025, 2.735, 3.365, 0.05), -0.005, 0.034));
       });
   });
   // the headlight over the windscreen: the 750's housing in navy, a round lamp in a bright ring, a horn each side
@@ -302,7 +303,13 @@ function sideOf(m: MeshBuilder, w: Wall, s: number): void {
     m.scope(end, () => {
       const sx = (x: number) => X(mirror ? 2 * G.centre - x : x);
       const span = (a: number, b: number): [number, number] => [Math.min(sx(a), sx(b)), Math.max(sx(a), sx(b))];
-      CAB_WINDOWS.forEach(([a, b, y0, y1], i) => m.scope(`window ${i + 1}`, () => sideWindow(m, w, s, ...span(a, b), y0, y1, "rubber", 0.04)));
+      // the windscreen surround wraps 0.12 m round the cab corner onto the side (photo-753-777, photo-753-762)
+      m.scope("surround return", () => {
+        const c = G.centre - 0.1;
+        sideDecal(m, w, "surround", s, [mirror ? rect(c - 0.12, 2.6, c, 3.5) : rect(-c, 2.6, -c + 0.12, 3.5)], 0.003);
+      });
+      // the cab side windows sit in light frames (photo-753-777, photo-753-762)
+      CAB_WINDOWS.forEach(([a, b, y0, y1], i) => m.scope(`window ${i + 1}`, () => sideWindow(m, w, s, ...span(a, b), y0, y1, "surround", 0.04)));
       const [d0, d1] = span(...DOOR);
       m.scope("door", () => sideDecal(m, w, "rubber", s, [rect(d0, 1.7, d1, 1.72), rect(d0, 3.47, d1, 3.49), rect(d0, 1.72, d0 + 0.02, 3.47), rect(d1 - 0.02, 1.72, d1, 3.47)], 0.004));
       m.scope("handrails", () => {
@@ -397,7 +404,7 @@ export function cdCargo7537Lod(_params?: ParamValues, budget = 100): MeshBuilder
   const pb = planBodyOf();
   const shell = planBodyLod(pb, {
     end: overlay(pb.face, 2.6, 3.5, "surround"),
-    endWindows: lodScreen(0.1, 1.4, 2.7, 3.4),
+    endWindows: lodScreen(0.09, 1.33, 2.71, 3.39),
     sideWindows: sideWindows(CAB_WINDOWS.slice(0, 2).map(([a, b, y0, y1]) => ({ u: [X(a), X(b)] as const, y: [y0, y1] as const })), 0.2, true),
   });
   const housing = (e: number) => ({ name: "headlight housing", mat: "navy", x: e > 0 ? [G.centre - 1.2, G.centre + 0.08] as const : [-G.centre - 0.08, -G.centre + 1.2] as const, y: [3.5, 4.1] as const, w: [0.5, 0.3] as const, optional: 20 });
