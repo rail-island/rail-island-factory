@@ -35,3 +35,10 @@ The door and window layout and the bogies (780 mm wheels, 2.1 m wheelbase, 12.6 
 
 End car **3101** (photographed, front and side) and middle car **3349** (photographed). In the train the
 rear end car carries 3102 and the middle cars 3349 on: illustrative numbers in the fleet's format.
+
+## Drawing (not stored)
+
+A side drawing of the 81-71M cab end that the user supplied (no licence, so not kept here) gave the upright
+face with its 0.36 m rounding into the roof, the cab door (0.42 - 1.02 m behind the face, a tall light with a cross
+bar), the door lights, the lower red line's height (1.50 - 1.63 m) and its 0.19 m step down just behind the cab
+door, and the mirror on its arm ahead of the face (measured at about 115 px/m).

@@ -70,7 +70,7 @@ export const M8171_REACH = 0.32;
 /** The body: the end car from its bumper's tip to its rear wall, the middle car between its end walls. */
 const BODY: Record<M8171Car, number> = { endCar: M8171_LENGTH.endCar - M8171_GAP - M8171_REACH, middleCar: M8171_LENGTH.middleCar - 2 * M8171_GAP };
 /** Where the cab face meets the body's section, behind the tip. */
-const DJOIN = 0.85;
+const DJOIN = 0.36;
 /** Half the published 2.712 m width; the crown 3.662 m over the rail. */
 const W = 1.356;
 export const M8171_HEIGHT = 3.662;
@@ -89,17 +89,17 @@ const DOOR_W = 1.42;
 
 /**
  * The livery's paint edges on the side, bottom up (assets/prague-metro-81-71m/SOURCES.md,
- * measured on the side photographs at about 19 and 70 px/m): white to the lower red
- * line, a white rule, the grey window band, the upper red line under the roof, a light
- * band over it.
+ * measured on the side photographs at about 19 and 70 px/m and on a side drawing of the
+ * cab end at about 115 px/m): white to the lower red line, a white rule, the grey window
+ * band, the upper red line under the roof, a light band over it.
  */
-const LOWER_RED: [number, number] = [1.43, 1.56];
-const GREY_FROM = 1.62;
+const LOWER_RED: [number, number] = [1.5, 1.63];
+const GREY_FROM = 1.7;
 const UPPER_RED: [number, number] = [3.19, 3.3];
-/** In front of the first door the lower red line and the grey band step down by this much (the cab's kink). */
-const KINK_DROP = 0.37;
-/** The kink's ramp: low ahead of t0, high behind t1 (metres behind the tip). */
-const KINK: [number, number] = [1.5, 1.85];
+/** In front of the first door the lower red line and the grey band step down by this much (the cab's kink; the drawing: about one line's width and a half). */
+const KINK_DROP = 0.19;
+/** The kink's ramp: low ahead of t0, high behind t1 (metres behind the face): just behind the cab door, ahead of the first door. */
+const KINK: [number, number] = [1.25, 1.6];
 
 /** The drop of the lower paint edges at t metres behind the end car's tip (0 on a middle car). */
 export function kinkDrop(car: M8171Car, t: number): number {
@@ -152,7 +152,7 @@ export function m8171Layout(car: M8171Car): M8171Layout {
   return {
     doors,
     windows: [win(12.94, 14.77), win(8.39, 10.21), win(3.84, 5.66), win(0.29, 0.97)],
-    cabDoor: [0.88, 1.48],
+    cabDoor: [0.42, 1.02],
     bogies: [mid - METRO_PIVOTS / 2, mid + METRO_PIVOTS / 2],
   };
 }
@@ -239,27 +239,40 @@ function roofY(z: number): number {
 
 // --- the cab face -------------------------------------------------------------------------------
 
+/** The face's centre line [y, d behind the face]: the skirt's slight rounding, upright to 3.30 m, a quarter circle of 0.36 m into the roof. */
+const FACE_R = M8171_HEIGHT - 3.3;
+export const M8171_FACE_PROFILE: Pt[] = [
+  [BOTTOM, 0.04], [1.02, 0.0], [3.3, 0.0],
+  ...[1, 2, 3, 4, 5].map((i): Pt => {
+    const a = (i / 6) * (Math.PI / 2);
+    return [3.3 + FACE_R * Math.sin(a), FACE_R * (1 - Math.cos(a))];
+  }),
+  [M8171_HEIGHT, DJOIN],
+];
+const FACE_PROFILE = M8171_FACE_PROFILE;
+
 /** The end car's running number; a middle car's (both photographed, SOURCES.md). */
 export const M8171_NUMBERS: Record<M8171Car, string> = { endCar: "3101", middleCar: "3349" };
 
 /**
- * The glass-fibre front (photographs 3101, 3189, 3315 and Zlicin; 124 to 230 px/m head-on):
- * the white bumper standing furthest forward, the grey chin over it, the dark lamp panel
- * with the M emblem and a head and tail lamp at each side, the windscreen raked back about
- * 11 degrees in its black surround with the destination display at its head, the hood's
- * crown curving back into the roof. Corners rounded 0.3 m in plan.
+ * The glass-fibre front (photographs 3101, 3189, 3315 and Zlicin, 124 to 230 px/m head-on;
+ * a side drawing of the cab end, about 115 px/m): the face upright from the skirt's slight
+ * rounding to 3.30 m - white bumper, grey chin, the dark lamp panel with the M emblem and a
+ * head and tail lamp at each side, the windscreen in its black surround with the
+ * destination display at its head, all in one vertical plane - then rounding into the roof
+ * on a 0.36 m radius. Corners rounded 0.3 m in plan, a slight bow across.
  */
 export const M8171_FACE: SeriesCabFace = {
   dJoin: DJOIN,
-  dSide: 0.75,
+  dSide: 0.3,
   reach: M8171_REACH,
   roofFrom: 3.47,
   cols: [8, 4, 1, 1],
   tolerance: 0.02,
-  profile: [[BOTTOM, 0.07], [1.02, 0.0], [1.38, 0.0], [1.47, 0.05], [1.6, 0.12], [1.72, 0.15], [2.14, 0.19], [3.12, 0.38], [3.47, 0.48], [3.57, 0.58], [3.63, 0.7], [M8171_HEIGHT, DJOIN]],
-  corner: [[BOTTOM, 0.26], [1.47, 0.28], [2.14, 0.3], [3.12, 0.33], [3.47, 0.33], [M8171_HEIGHT, 0.3]],
-  bulge: [[BOTTOM, 0.05], [1.47, 0.06], [2.14, 0.06], [3.47, 0.04], [M8171_HEIGHT, 0.02]],
-  rows: [BOTTOM, 1.02, 1.2, 1.38, 1.47, 1.6, 1.72, 1.93, 2.14, 2.6, 3.12, 3.3, 3.47, 3.57, 3.63, M8171_HEIGHT],
+  profile: FACE_PROFILE,
+  corner: [[BOTTOM, 0.26], [1.47, 0.28], [2.14, 0.3], [3.12, 0.32], [3.42, 0.3], [M8171_HEIGHT, 0.26]],
+  bulge: [[BOTTOM, 0.03], [1.47, 0.04], [3.3, 0.04], [M8171_HEIGHT, 0.0]],
+  rows: [BOTTOM, 1.02, 1.2, 1.47, 1.69, 1.93, 2.13, 2.6, 3.12, ...FACE_PROFILE.slice(2).map(([y]) => y)],
   bands: () => [[BOTTOM, 1.47, "white"], [1.47, 3.47, "hood"]],
   wrap: true,
   masks: [
@@ -270,9 +283,6 @@ export const M8171_FACE: SeriesCabFace = {
     { lat: [-1.08, 1.08], y: [2.19, 3.12], r: 0.07 },
     { lat: [-0.96, 0.96], y: [3.17, 3.41], r: 0.03, mat: "display" },
   ],
-  lodGlass: { hw: 1.1, y: [2.15, 3.42] },
-  // the distant model's face: the same profile on four rows, so the side windows keep their share of the budget
-  lod: { profile: [[BOTTOM, 0.03], [1.47, 0.05], [2.14, 0.19], [3.47, 0.48], [M8171_HEIGHT, DJOIN]], corner: [[BOTTOM, 0.27], [M8171_HEIGHT, 0.3]], rows: [BOTTOM, 1.47, 2.14, 3.47, M8171_HEIGHT], bulge: 0 },
   pods: [-1, 1].map((s) => ({ lat: s * 0.83, y: 1.86, w: 0.36, h: 0.12, r: 0.03, proud: 0.008, depth: 0.03, mat: "black", lamps: [[-s * 0.09, 0.042, "lampHead"], [s * 0.09, 0.042, "lampRed"]] as Array<[number, number, string]> })),
   // the M emblem's triangle under the windscreen
   decals: [{ mat: "logo", pts: [[-0.1, 2.09], [0.1, 2.09], [0, 1.95]], fine: 3 }],
@@ -379,8 +389,8 @@ function sideDoor(m: MeshBuilder, p: SliceBody, X: (d: number) => number, s: num
         });
         const mid = (la + lb) / 2;
         mm.scope("light", () => {
-          sideDecal(mm, p, X, s, "rubber", roundTris(mid - 0.14, mid + 0.14, 1.8, 2.96, 0.12), 0.011);
-          sideDecal(mm, p, X, s, "glass", roundTris(mid - 0.11, mid + 0.11, 1.83, 2.93, 0.1), 0.0135);
+          sideDecal(mm, p, X, s, "rubber", roundTris(mid - 0.21, mid + 0.21, 1.81, 2.95, 0.19), 0.011);
+          sideDecal(mm, p, X, s, "glass", roundTris(mid - 0.18, mid + 0.18, 1.84, 2.92, 0.16), 0.0135);
         });
         if (i === 0) mm.scope("edge", () => sidePanel(mm, p, X, s, "rubber", lb - 0.012, lb + LEAF_GAP + 0.006, y0 + 0.005, top, 0.0105, 0.004));
       }),
@@ -407,6 +417,8 @@ function cabDoor(m: MeshBuilder, p: SliceBody, X: (d: number) => number, s: numb
   m.scope("light", () => {
     sideDecal(m, p, X, s, "rubber", roundTris(d0 + 0.12, d1 - 0.12, 1.78, 2.95, 0.08), 0.010);
     sideDecal(m, p, X, s, "glass", roundTris(d0 + 0.15, d1 - 0.15, 1.81, 2.92, 0.06), 0.0125);
+    // the cross bar (the drawing)
+    sidePanel(m, p, X, s, "frameSilver", d0 + 0.15, d1 - 0.15, 2.4, 2.44, 0.015, 0.003);
   });
   m.scope("handrails", () => {
     for (const d of [d0 - 0.06, d1 + 0.06]) {
@@ -461,11 +473,15 @@ function roof(m: MeshBuilder, X: (d: number) => number, d0: number, d1: number):
   });
 }
 
-/** The rear-view mirror on its arm at the cab's top corner, side s. */
+/**
+ * The rear-view mirror at the cab's top corner, side s (the drawing, photograph 3189): its arm
+ * out of the hood's side and forward past the face, the housing hanging from its end.
+ */
 function mirror(m: MeshBuilder, X: (t: number) => number, s: number): void {
-  const x = X(0.5);
-  block(m, "black", x - 0.04, x + 0.04, 3.16, 3.22, ...side(s, W - 0.06, W + 0.12));
-  block(m, "black", x - 0.06, x + 0.06, 2.84, 3.24, ...side(s, W + 0.08, W + 0.15));
+  const [a, b] = [X(0.2), X(-0.27)].sort((p, q) => p - q) as [number, number];
+  block(m, "black", a, b, 3.1, 3.16, ...side(s, W - 0.05, W + 0.08));
+  const [c, d] = [X(-0.19), X(-0.27)].sort((p, q) => p - q) as [number, number];
+  block(m, "black", c, d, 2.66, 3.16, ...side(s, W + 0.02, W + 0.13));
 }
 
 // --- the cars -------------------------------------------------------------------------------
@@ -615,18 +631,18 @@ export function pragueMetro8171m(params?: ParamValues): MeshBuilder {
 export const M8171_LOD = 300;
 
 /**
- * The end car's front for distant views: the cab face's profile on four rows (the bumper,
- * the lamp panel's head, the windscreen's head, the crown), its corners rounded 0.3 m,
+ * The end car's front for distant views: the cab face's profile on four rows (the skirt,
+ * the upright face's head, the roof rounding's middle, the crown), its corners rounded 0.3 m,
  * the white bumper under the hood's silver, the windscreen as glass. Drawn by hand rather
  * than from the face (cabFaceLod), whose rows follow every edge of the body's section and
  * would leave the side windows no share of the 100 triangles.
  */
 function lodFront(X: (t: number) => number): UnitBody["front"] {
   return {
-    tip: [[BOTTOM, X(0.03)], [2.14, X(0.19)], [3.47, X(0.48)], [M8171_HEIGHT, X(DJOIN)]],
+    tip: [[BOTTOM, X(0.03)], [3.3, X(0)], [3.56, X(0.11)], [M8171_HEIGHT, X(DJOIN)]],
     setback: [[BOTTOM, 0.28], [M8171_HEIGHT, 0.3]],
     paint: [[BOTTOM, 1.47, "white"], [1.47, M8171_HEIGHT, "hood"]],
-    windows: [{ u: [-1.08, 1.08], y: [2.17, 3.42], mat: LOD_GLASS }],
+    windows: [{ u: [-1.08, 1.08], y: [2.17, 3.3], mat: LOD_GLASS }],
   };
 }
 
