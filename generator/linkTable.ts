@@ -45,13 +45,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia (de): CD-Baureihe 814", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_814" },
     { title: "Wikipedia: CD Class 814", url: "https://en.wikipedia.org/wiki/%C4%8CD_Class_814" },
   ],
-  "proc-vehicle-cd-cargo-eanos": [
+  "proc-vehicle-cta-5000": [
+    { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
+  ],
+  "proc-vehicle-eas-open-wagon": [
     { title: "Rail Cargo Group: Eanos 5376, 5377, 5380 fact sheet", url: "https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf" },
     { title: "Wikimedia Commons: Open railway wagons Eanos", url: "https://commons.wikimedia.org/wiki/Category:Open_railway_wagons_Eanos" },
     { title: "Zdopravy.cz: CD Cargo buys 700 wagons for coal and timber", url: "https://zdopravy.cz/cd-cargo-koupi-700-vagonu-na-uhli-a-drevo-pujde-o-kombinaci-ojetych-a-novych-vozu-7736/" },
-  ],
-  "proc-vehicle-cta-5000": [
-    { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
   ],
   "proc-vehicle-emd-f7": [
     { title: "Wikipedia: EMD F7", url: "https://en.wikipedia.org/wiki/EMD_F7" },

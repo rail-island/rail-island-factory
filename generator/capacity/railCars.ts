@@ -29,7 +29,6 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "Mk1 TSO 64 seats, BSK 24 seats plus a guard's and luggage van (Wikipedia; luggage size-judged)",
     variants: [{ params: { unit: "bsk" }, seats: 24, tonnes: 5, commodities: ["mail"] }],
   },
-  "proc-vehicle-cd-cargo-eanos": { tonnes: 66, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"], source: "CD Cargo Eanos (5377): load limit 66 t at 22.5 t axle load, 82.7 m3 (Rail Cargo Group Eanos 5376/5377/5380 fact sheet); open high-sided wagon, so logs too" },
   "proc-vehicle-cd-cargo-habbillns": { tonnes: 60, commodities: ["goods", "lumber", "cement"], source: "Habbillns 2780: payload 60 t, 161.4 m3, 60 Euro pallets (parostroj.net)" },
   "proc-vehicle-cd-green-white-coach": {
     seats: 80,
@@ -100,7 +99,11 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "DR double-deck coach: about 126 seats, driving trailer about 110 (approx.)",
     variants: [{ params: { variant: "drivingTrailer" }, seats: 110 }],
   },
-  "proc-vehicle-eas-open-wagon": { tonnes: 58, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"], source: "Eas: payload 58 t (Wikipedia); open high-sided wagon, so logs too" },
+  "proc-vehicle-eas-open-wagon": {
+    tonnes: 58, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"],
+    source: "Eas: payload 58 t (Wikipedia); Eanos (5377): load limit 66 t at 22.5 t axle load, 82.7 m3 (Rail Cargo Group Eanos 5376/5377/5380 fact sheet); open high-sided wagons, so logs too",
+    variants: [{ params: { type: "eanos" }, tonnes: 66, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"] }],
+  },
   "proc-vehicle-faccs-hopper-wagon": { tonnes: 57, commodities: ["grain", "coal", "iron-ore", "stone", "sand"], source: "Faccs: payload about 57 t (approx.)" },
   "proc-vehicle-falls-hopper-wagon": { tonnes: 64, commodities: ["grain", "coal", "iron-ore", "stone", "sand"], source: "Falls: payload about 64 t (approx.)" },
   "proc-vehicle-glacier-express": {

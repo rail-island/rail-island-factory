@@ -209,7 +209,7 @@ describe("the exported blocks", () => {
       processes: { outputs: FACTORY, rate: 360, stock: 3600 },
       variants: [{ params: { size: "extended" }, jobs: 300, processes: { outputs: FACTORY, rate: 540, stock: 5400 } }],
     });
-    expect(withTraffic(entry("proc-vehicle-eas-open-wagon", "Rail vehicles", "wagon")).game!.capacity).toEqual({ tonnes: 58, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"] });
+    expect(withTraffic(entry("proc-vehicle-eas-open-wagon", "Rail vehicles", "wagon")).game!.capacity).toEqual({ tonnes: 58, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"], variants: [{ params: { type: "eanos" }, tonnes: 66, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"] }] });
     expect(withTraffic(entry("proc-vehicle-airbus-a380", "Aircraft", "aircraft")).game!.capacity).toEqual({ seats: 525, tonnes: 17, commodities: ["goods", "mail"] });
   });
 

@@ -187,7 +187,6 @@ const TRAILERS = ["goods", "steel", "lumber", "cement"];
 const FREIGHT: Record<string, string[]> = {
   "proc-vehicle-eas-open-wagon": [...BULK, "wood"],
   "proc-vehicle-ua-open-wagon": [...BULK, "wood"],
-  "proc-vehicle-cd-cargo-eanos": [...BULK, "wood"],
   "proc-vehicle-nas-flat-wagon": ["wood", "steel", "goods", "lumber", "cement"],
   "proc-vehicle-sqns-container-wagon": CONTAINERS,
   "proc-vehicle-pao-flat-wagon": ["steel", "wood", "goods", "lumber", "cement"],

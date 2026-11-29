@@ -1,4 +1,5 @@
-// CD Cargo's Eanos high-sided open wagon (UIC 5377, Tatravagonka Poprad, 1999), the
+// CD Cargo's Eanos high-sided open wagon (UIC 5377, Tatravagonka Poprad, 1999): the Eas
+// open wagon's `type` value `eanos` (proc-vehicle-eas-open-wagon, wagons.ts), the
 // four-axle open wagon of today's CD Cargo coal and timber trains, measured from the
 // photographs in assets/cd-cargo-eanos/ (SOURCES.md) and the published figures: 15.74 m over
 // the buffers, bogie pivots 10.70 m apart (painted "10.70m" on the wagon), loading length
@@ -22,14 +23,13 @@
 // and sixteen bundles of logs laid across it, a bundle a step.
 //
 // Metres, +X forward, +Y up, +Z right; the wagon centred on x = 0 between its buffer heads.
-// See docs/models/cd-cargo-eanos.md.
+// See docs/models/wagons.md ("The Eanos").
 
 import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import type { GameProperties, ProceduralDesign } from "./design.ts";
+import type { GameProperties } from "./design.ts";
 import { block, side } from "./vehicleParts.ts";
 import { Wagon } from "./wagonParts.ts";
-import { WAGON_CATALOG } from "./wagons.ts";
 import { BULK_LOOKS, LOAD_PALETTE, bulkLoads, itemLoadPart, loadLodPart } from "./loadKit.ts";
 import type { LodBand, LodPart } from "./lodKit.ts";
 import { lodRoofBox } from "./lodKit.ts";
@@ -458,13 +458,3 @@ export function cdCargoEanosLod(): MeshBuilder {
   parts.push(loadLodPart(["wood"], E.floor, { draw: (m) => m.scope("logs", () => lodRoofBox(m, "loadBark", -E.inner, E.inner, E.hwIn - 0.05, E.hwIn - 0.2, E.top, E.top + 0.15)) }));
   return fitUnit({ palette: PALETTE, bodies: [body], parts }, 100);
 }
-
-export const CD_CARGO_EANOS: ProceduralDesign = {
-  id: "proc-vehicle-cd-cargo-eanos",
-  title: "CD Cargo Eanos",
-  build: cdCargoEanos,
-  buildLod: cdCargoEanosLod,
-  game: EANOS_GAME,
-  catalog: WAGON_CATALOG,
-  references: "cd-cargo-eanos",
-};
