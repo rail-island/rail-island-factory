@@ -694,11 +694,26 @@ const FLUSH = 0.02;
 /** How far (radians) a vault's arc springs above its springing line. */
 const ARC_SPRING_LIFT = 0.01;
 
-/** A stairwell cut into a deck band: the underpass a passenger takes to an island. */
-interface DeckWell { x0: number; x1: number; z0: number; z1: number }
-
-/** Deck options: ramps at both ends, and stairwells (by band index). */
+/** Deck options: ramps at both ends, and stairwells or edge notches (by band index). */
 interface DeckOptions { ramp?: boolean; wells?: ReadonlyMap<number, readonly DeckWell[]> }
+
+/** The runs of [a, b] outside every hole. */
+function splitRuns(a: number, b: number, holes: ReadonlyArray<readonly [number, number]>): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  let z = a;
+  for (const [h0, h1] of [...holes].sort((p, q) => p[0] - q[0])) {
+    if (h1 <= z || h0 >= b) continue;
+    if (h0 > z) out.push([z, h0]);
+    z = Math.max(z, h1);
+  }
+  if (b > z) out.push([z, b]);
+  return out.filter(([p, q]) => q - p > 0.05);
+}
+
+/** The z spans of the holes among `wells` that cut a band's edge on `side` (reaching within `reach` of it). */
+function edgeHoles(band: { minX: number; maxX: number }, wells: readonly DeckWell[], side: number, reach: number): Array<[number, number]> {
+  return wells.filter((wl) => (side < 0 ? wl.x0 < band.minX + reach : wl.x1 > band.maxX - reach)).map((wl) => [wl.z0 - FLUSH, wl.z1 + FLUSH]);
+}
 
 // Deck slabs + edge trim + yellow safety lines, from the layout's rows. Every type
 // starts from this.
@@ -722,8 +737,8 @@ function pushDeck(boxes: StationBox[], length: number, layout: StationLayout, fi
     if (wells.length === 0) slab(sx0, sx1, -deckLen / 2, deckLen / 2);
     else {
       // the band round its wells: full-length strips beside them, pieces between
-      const x0 = Math.min(...wells.map((wl) => wl.x0));
-      const x1 = Math.max(...wells.map((wl) => wl.x1));
+      const x0 = Math.max(sx0, Math.min(...wells.map((wl) => wl.x0)));
+      const x1 = Math.min(sx1, Math.max(...wells.map((wl) => wl.x1)));
       slab(sx0, x0, -deckLen / 2, deckLen / 2);
       slab(x1, sx1, -deckLen / 2, deckLen / 2);
       let z = -deckLen / 2;
@@ -755,14 +770,16 @@ function pushDeck(boxes: StationBox[], length: number, layout: StationLayout, fi
     }
     for (const side of [-1, 1]) {
       if (!(side < 0 ? band.edgeLeft : band.edgeRight)) continue;
-      boxes.push({ cx: side < 0 ? band.minX + 0.18 : band.maxX - 0.18, cy: PLATFORM_HEIGHT - 0.12, cz: 0, sx: 0.36, sy: 0.3, sz: deckLen + 2 * DECK_INSET, color: EDGE_COLOR, material: "edge" });
-    }
-    // safety line 0.5 studs back from every edge that faces a track
-    if (band.edgeLeft && w > 1.4) {
-      boxes.push({ cx: band.minX + 0.5, cy: PLATFORM_HEIGHT + 0.1, cz: 0, sx: 0.3, sy: 0.05, sz: deckLen - 2, color: SAFETY_COLOR, material: "safety" });
-    }
-    if (band.edgeRight && w > 1.4) {
-      boxes.push({ cx: band.maxX - 0.5, cy: PLATFORM_HEIGHT + 0.1, cz: 0, sx: 0.3, sy: 0.05, sz: deckLen - 2, color: SAFETY_COLOR, material: "safety" });
+      // the coping, and the safety line 0.5 studs back from every edge that faces a
+      // track, both broken where a notch cuts the edge (the depot's crossing)
+      const edge = side < 0 ? band.minX : band.maxX;
+      for (const [z0, z1] of splitRuns(-deckLen / 2 - DECK_INSET, deckLen / 2 + DECK_INSET, edgeHoles(band, wells, side, 0.4))) {
+        boxes.push({ cx: edge - side * 0.18, cy: PLATFORM_HEIGHT - 0.12, cz: (z0 + z1) / 2, sx: 0.36, sy: 0.3, sz: z1 - z0, color: EDGE_COLOR, material: "edge" });
+      }
+      if (w <= 1.4) continue;
+      for (const [z0, z1] of splitRuns(-deckLen / 2 + 1, deckLen / 2 - 1, edgeHoles(band, wells, side, 0.7))) {
+        boxes.push({ cx: edge - side * 0.5, cy: PLATFORM_HEIGHT + 0.1, cz: (z0 + z1) / 2, sx: 0.3, sy: 0.05, sz: z1 - z0, color: SAFETY_COLOR, material: "safety" });
+      }
     }
   });
   // cobblestone trim down the two outer edges
@@ -773,85 +790,272 @@ function pushDeck(boxes: StationBox[], length: number, layout: StationLayout, fi
   }
 }
 
-// --- island underpasses -----------------------------------------------------
-// An island between two track pairs is reached from below: a stairwell cut into the
-// deck beside the island's centreline (where the piers, masts and posts stand), a
-// flight running down to the passage at terrain level, a glass balustrade round the
-// well and a small canopy over its head.
+// --- the furniture strip -----------------------------------------------------
+// Everything that stands on a deck band stands inside ONE strip of it: along the back
+// of a side platform, along the centreline of an island. Between the strip and every
+// platform edge that faces a track runs a clear walking band, from the strip to the
+// tactile strip behind the safety line: the game's crowds walk there
+// (`stationWalkways`). A row of supports a type keeps where it is (a mast, a pier line)
+// sets the strip's width; every other support stands on the strip's `line`.
+
+/** How far in from a track edge the tactile strip ends: the walking band starts behind it. */
+const TACTILE_IN = 1.2;
+/** The narrowest walking band a strip leaves (the plain deck's 3-stud platforms leave about this). */
+const WALK_MIN = 1.0;
+/** Half the furniture strip of an island, and of the grand terminus' wide one. */
+const ISLAND_STRIP = 2.4;
+const GRAND_ISLAND_STRIP = 4.2;
+/** A side platform band narrower than this (the plain deck's) takes the narrow stairwell. */
+const NARROW_BAND = 6;
+
+/**
+ * A deck band's furniture strip, x0 to x1; `line` is where a row of supports stands in
+ * it, and `dir` points from the back of a side platform toward its track (0 on an
+ * island).
+ */
+interface Strip { x0: number; x1: number; line: number; dir: number }
+
+function stripOf(type: string, band: DeckBand): Strip | null {
+  if (band.row.type === "rail") return null;
+  const w = band.maxX - band.minX;
+  if (band.edgeLeft && band.edgeRight) {
+    const want = type === "grand_terminus" ? GRAND_ISLAND_STRIP : ISLAND_STRIP;
+    const half = Math.max(0.4, Math.min(want, w / 2 - TACTILE_IN - WALK_MIN));
+    return { x0: band.centerX - half, x1: band.centerX + half, line: band.centerX, dir: 0 };
+  }
+  if (!band.edgeLeft && !band.edgeRight) return { x0: band.minX + 0.5, x1: band.maxX - 0.5, line: band.centerX, dir: 0 };
+  const dir = band.edgeRight ? 1 : -1;
+  const back = dir > 0 ? band.minX : band.maxX;
+  // how far from the back the strip reaches, and where its supports stand
+  let d1 = w - TACTILE_IN - 2.2;
+  let dl = (0.5 + d1) / 2;
+  // the depot's house strip: the strip is the bench row along the house's wall
+  if (band.row.type === "building") { d1 = 0.3 + depotBuildingWidth(w) + 1.4; dl = d1 - 0.7; }
+  else if (w < NARROW_BAND) { d1 = 2.25; dl = 1.375; }
+  // the pier lines and masts stay on the band's middle (the grand terminus' a little
+  // toward the back): the strip reaches past their footings
+  else if (type === "arch_shed") { d1 = w / 2 + 0.9; dl = w / 2; }
+  else if (type === "cantilever_wings") { d1 = w / 2 + 0.7; dl = w / 2; }
+  else if (type === "grand_terminus") { d1 = w / 2 + 0.55; dl = w / 2 - 0.7; }
+  else if (type === "heritage_canopy") dl = w / 2 - 0.85;
+  d1 = Math.max(0.6, Math.min(d1, w - TACTILE_IN - WALK_MIN));
+  const a = back + dir * 0.5, b = back + dir * d1;
+  return { x0: Math.min(a, b), x1: Math.max(a, b), line: back + dir * dl, dir };
+}
+
+/** The level deck's half length: where the end ramps begin, or the shed's deck ends. */
+function levelHalf(type: string, length: number): number {
+  return length / 2 - endInset(type);
+}
+
+/** How far from the middle the walking lanes run along a deck. */
+function laneHalf(type: string, length: number): number {
+  return RAMPED.has(type) ? length / 2 - RAMP_LENGTH - 0.6 : length / 2 - 3;
+}
+
+/** Whether [z - half, z + half] stays 0.3 clear of every block. */
+function clearOf(z: number, half: number, blocks: ReadonlyArray<readonly [number, number]>): boolean {
+  return blocks.every(([a, b]) => z + half <= a - 0.3 || z - half >= b + 0.3);
+}
+
+/**
+ * Supports along a band moved off its blocks (stairwells, towers): each to the nearer
+ * side of a block it stands in, dropped when that lands in another block, outside
+ * [lo, hi] or on a support already kept.
+ */
+function dodge(zs: readonly number[], half: number, blocks: ReadonlyArray<readonly [number, number]>, lo = -Infinity, hi = Infinity): number[] {
+  const out: number[] = [];
+  for (const z0 of zs) {
+    let z = z0;
+    for (const [a, b] of blocks) {
+      if (z + half > a - 0.3 && z - half < b + 0.3) {
+        const down = a - 0.3 - half, up = b + 0.3 + half;
+        z = Math.abs(down - z0) <= Math.abs(up - z0) ? down : up;
+      }
+    }
+    if (!clearOf(z, half - 0.01, blocks) || z < lo - 1e-9 || z > hi + 1e-9) continue;
+    if (out.some((o) => Math.abs(o - z) < 2 * half + 1)) continue;
+    out.push(z);
+  }
+  return out.sort((a, b) => a - b);
+}
+
+/** The nearest of `zs` to `target`. */
+function nearestOf(zs: readonly number[], target: number): number {
+  return zs.reduce((best, z) => (Math.abs(z - target) < Math.abs(best - target) ? z : best));
+}
+
+// --- stairwells -----------------------------------------------------------------
+// Every platform and island deck is reached from below: a stairwell cut into its
+// furniture strip, one on a station shorter than 100 studs, two at the quarter points
+// otherwise, a flight running down from the +Z end below the terrain to a dark passage,
+// a glass balustrade round the well and a small canopy over its head. The plain deck's
+// 3-stud platforms take a narrow well: about 2 studs, one railing, no canopy.
 const WELL_WIDTH = 3;
+const NARROW_WELL_WIDTH = 1.55;
 const WELL_LENGTH = 9;
-const WELL_OFFSET = 1.8; // from the island's centreline to the well's near side
+/** The flight's run, and the passage floor's height (below the terrain). */
+const FLIGHT_RUN = 5.6;
+const FLIGHT_STEPS = 6;
+const PASSAGE_Y = -0.9;
+/** The glass lift beside a well: the gap to the well's closed end and its depth. */
+const LIFT_GAP = 0.45;
+const LIFT_DEPTH = 2.0;
+/** What a well keeps free beyond its two ends: the lift at its closed end, the way in at its head. */
+const LIFT_SPAN = LIFT_GAP + LIFT_DEPTH + 0.15;
+const WELL_ENTRY = 1.6;
+/** How far a well stands back from the middle of the bay it is centred in (its head's way in is longer than its back). */
+const WELL_SHIFT = 0.72;
 const UNDERPASS_DARK: [number, number, number] = [74, 72, 70];
 const PASSAGE_DARK: [number, number, number] = [28, 30, 34];
 
-/** The z centres of an island's underpasses: one on a short station, two on a long one. */
+/** A stairwell cut into a deck band, on layout row `row`; a narrow well's railing faces `dir`. */
+interface DeckWell { x0: number; x1: number; z0: number; z1: number; row: number; narrow: boolean; dir: number }
+
+/** The z centres of a deck's stairwells: one on a short station, two on a long one. */
 function underpassZs(length: number): number[] {
   return length < 100 ? [0] : [-length / 4, length / 4];
 }
 
-/** The wells of every island band (by deck band index), each at one of `zs`. */
-function islandWells(layout: StationLayout, zs: readonly number[]): Map<number, DeckWell[]> {
+/** The z span a well keeps clear of furniture and supports: its lift, the well and its way in. */
+function wellBlock(wl: DeckWell): [number, number] {
+  return [wl.z0 - (wl.narrow ? 0.3 : LIFT_SPAN), wl.z1 + WELL_ENTRY];
+}
+
+function wellBlocks(wells: readonly DeckWell[] | undefined): Array<[number, number]> {
+  return (wells ?? []).map(wellBlock);
+}
+
+/** Whether a support `hx` either side of x and `hz` either side of z would stand in a well or the way in at its head. */
+function wellOnLine(wells: readonly DeckWell[], x: number, hx: number, z: number, hz: number): boolean {
+  return wells.some((wl) => wl.x0 - 0.3 < x + hx && wl.x1 + 0.3 > x - hx && z + hz > wl.z0 - 0.3 && z - hz < wl.z1 + WELL_ENTRY);
+}
+
+/**
+ * The wells of every platform and island band (by deck band index), centred in the
+ * band's furniture strip; `grid` gives a band's support positions, and each well is
+ * centred in the bay nearest its quarter point.
+ */
+function deckWells(type: string, length: number, layout: StationLayout, grid?: (band: DeckBand) => readonly number[]): Map<number, DeckWell[]> {
   const wells = new Map<number, DeckWell[]>();
   deckBands(layout, false).forEach((band, i) => {
-    if (band.row.type !== "island" || band.maxX - band.centerX < WELL_OFFSET + WELL_WIDTH + 1.2) return;
-    const x0 = band.centerX + WELL_OFFSET;
-    wells.set(i, zs.map((z) => ({ x0, x1: x0 + WELL_WIDTH, z0: z - WELL_LENGTH / 2, z1: z + WELL_LENGTH / 2 })));
+    if (band.row.type !== "platform" && band.row.type !== "island") return;
+    if (!band.edgeLeft && !band.edgeRight) return;
+    const strip = stripOf(type, band);
+    if (!strip) return;
+    const sw = strip.x1 - strip.x0;
+    const narrow = sw < WELL_WIDTH + 0.55;
+    if (narrow && (strip.dir === 0 || sw < NARROW_WELL_WIDTH + 0.15)) return;
+    let x0: number, x1: number;
+    if (narrow) {
+      const back = strip.dir > 0 ? strip.x0 : strip.x1;
+      const a = back + strip.dir * 0.05, b = back + strip.dir * (0.05 + NARROW_WELL_WIDTH);
+      x0 = Math.min(a, b); x1 = Math.max(a, b);
+    } else {
+      const c = strip.dir === 0 ? strip.line : (strip.x0 + strip.x1) / 2;
+      x0 = c - WELL_WIDTH / 2; x1 = c + WELL_WIDTH / 2;
+    }
+    const g = grid?.(band) ?? [];
+    const mids = g.slice(1).map((z, k) => (z + g[k]!) / 2);
+    const zs = [...new Set(underpassZs(length).map((z) => (mids.length ? nearestOf(mids, z) - WELL_SHIFT : z)))];
+    // a well that would reach past the level deck stays out
+    const room = levelHalf(type, length);
+    const list = zs
+      .map((zc) => ({ x0, x1, z0: zc - WELL_LENGTH / 2, z1: zc + WELL_LENGTH / 2, row: band.row.index, narrow, dir: strip.dir }))
+      .filter((wl) => wl.z0 - 0.5 > -room && wl.z1 + WELL_ENTRY < room);
+    if (list.length) wells.set(i, list);
   });
   return wells;
 }
 
 /** The wells each box list was cut with (pushUnderpasses), for the passenger kit's lifts. */
 const WELLS = new WeakMap<StationBox[], DeckWell[]>();
+/** Notches cut into a deck's track edge (the village depot's crossing), by the box list. */
+const NOTCHES = new WeakMap<StationBox[], DeckWell[]>();
 
 /**
- * How a passenger leaves a platform (`stationExits`): off the end of the platform
- * (down its ramp, or out under a shed's end screen), down an underpass stair, up a
- * footbridge's stair tower, or through a station building's door.
+ * How a passenger leaves a platform (`stationExits`): down a stairwell to the underpass,
+ * up a footbridge's stair tower, or through a station building's door.
  */
-export type StationExitKind = "end" | "stairs" | "tower" | "door";
+export type StationExitKind = "stairs" | "tower" | "door";
 /**
  * One way off a platform, in the station frame: `row` is the layout row whose deck the
- * passenger stands on, `at` the spot on that deck they walk to, and `to` where they
- * vanish beyond it (the foot of a ramp, the bottom of a stair, inside a tower or a
- * door). The game's crowds walk in and out through these (docs/models/station-types.md).
+ * passenger stands on, `at` the spot on one of its walking lanes they walk to, `via`
+ * the points they then pass in turn, and `to` where they vanish (the passage at the
+ * foot of a stair, inside a tower or a door). The game's crowds walk in and out
+ * through these (docs/models/station-types.md, "Exits").
  */
-export interface StationExit { row: number; kind: StationExitKind; at: [number, number, number]; to: [number, number, number] }
+export interface StationExit { row: number; kind: StationExitKind; at: [number, number, number]; to: [number, number, number]; via?: [number, number, number][] }
 
-/** The exits a builder records while it draws (a tower, a door), by the box list it fills. */
-const EXITS = new WeakMap<StationBox[], StationExit[]>();
-function recordExit(boxes: StationBox[], exit: StationExit): void {
-  const list = EXITS.get(boxes);
-  if (list) list.push(exit);
-  else EXITS.set(boxes, [exit]);
+/** A clear straight walking line along a deck: x across (station frame), from z0 to z1, at PLATFORM_HEIGHT. */
+export interface StationWalkLane { row: number; x: number; z0: number; z1: number }
+/** A z where a figure can walk straight across a deck's furniture strip, from one lane of the row to the other. */
+export interface StationStripGap { row: number; z: number }
+/** A clear rectangle where waiting passengers can stand. */
+export interface StationWaitZone { row: number; minX: number; maxX: number; minZ: number; maxZ: number }
+export interface StationWalkways { lanes: StationWalkLane[]; gaps: StationStripGap[]; zones: StationWaitZone[] }
+
+/**
+ * A way off a deck a builder draws: `x`, `z` the spot in the furniture strip a
+ * passenger walks to from the lane (at deck height), then `via` and `to` as in a
+ * `StationExit`.
+ */
+interface Portal { row: number; kind: StationExitKind; x: number; z: number; via: V3[]; to: V3 }
+
+/** The ways off the decks a builder recorded while it drew (a well, a tower, a door), by the box list it fills. */
+const PORTALS = new WeakMap<StationBox[], Portal[]>();
+function recordPortal(boxes: StationBox[], portal: Portal): void {
+  const list = PORTALS.get(boxes);
+  if (list) list.push(portal);
+  else PORTALS.set(boxes, [portal]);
 }
 
-function pushUnderpasses(boxes: StationBox[], wells: ReadonlyMap<number, readonly DeckWell[]>): void {
+function pushUnderpasses(boxes: StationBox[], wells: ReadonlyMap<number, readonly DeckWell[]>, canopy = true): void {
   for (const list of wells.values()) {
     WELLS.set(boxes, [...(WELLS.get(boxes) ?? []), ...list]);
     for (const wl of list) {
       const cx = (wl.x0 + wl.x1) / 2;
       const w = wl.x1 - wl.x0;
-      // the passage floor at terrain level, and the flight down to it from the +Z end
-      boxes.push({ cx, cy: 0.06, cz: (wl.z0 + wl.z1) / 2, sx: w, sy: 0.12, sz: wl.z1 - wl.z0, color: UNDERPASS_DARK, material: "platform" });
-      const steps = 6;
-      const run = 5.4;
-      for (let i = 0; i < steps; i++) {
-        const h = PLATFORM_HEIGHT * (1 - (i + 1) / (steps + 1));
-        const zFar = wl.z1 - (run * (i + 1)) / steps;
-        boxes.push({ cx, cy: (0.12 + h) / 2, cz: (wl.z1 + zFar) / 2 - 0.01, sx: w - 0.04, sy: h - 0.12, sz: wl.z1 - zFar - 0.02, color: CONCRETE_LIGHT, material: "platform" });
+      // the passage floor below the terrain, and the flight down to it from the +Z end
+      const floorTop = PASSAGE_Y;
+      boxes.push({ cx, cy: floorTop - 0.06, cz: (wl.z0 + wl.z1) / 2, sx: w, sy: 0.12, sz: wl.z1 - wl.z0, color: UNDERPASS_DARK, material: "platform" });
+      for (let i = 0; i < FLIGHT_STEPS; i++) {
+        const h = floorTop + (PLATFORM_HEIGHT - floorTop) * (1 - (i + 1) / (FLIGHT_STEPS + 1));
+        const zFar = wl.z1 - (FLIGHT_RUN * (i + 1)) / FLIGHT_STEPS;
+        boxes.push({ cx, cy: (floorTop + h) / 2, cz: (wl.z1 + zFar) / 2 - 0.01, sx: w - 0.04, sy: h - floorTop, sz: wl.z1 - zFar - 0.02, color: CONCRETE_LIGHT, material: "platform" });
         // the tread's contrasting nosing
         boxes.push({ cx, cy: h + 0.01, cz: zFar + 0.05, sx: w - 0.1, sy: 0.05, sz: 0.12, color: SAFETY_COLOR, material: "safety" });
       }
       // the landing's nosing at the head of the flight
       boxes.push({ cx, cy: PLATFORM_HEIGHT + 0.01, cz: wl.z1 - 0.06, sx: w - 0.1, sy: 0.05, sz: 0.12, color: SAFETY_COLOR, material: "safety" });
-      // a round handrail down each side wall, and the lit mouth of the passage below
-      for (const x of [wl.x0 + 0.14, wl.x1 - 0.14]) {
-        boxes.push({ shape: "bar", sides: 6, from: [x, PLATFORM_HEIGHT + 0.9, wl.z1 + 0.1], to: [x, 0.12 + 0.9, wl.z1 - run - 0.4], cx: x, cy: 1.4, cz: wl.z1 - run / 2, sx: 0.1, sy: 0.1, sz: run, color: STEEL_WHITE, material: "steel" });
+      // the handrails down the side walls (one in a narrow well, on its back wall), and
+      // the lit mouth of the passage below
+      const railXs = wl.narrow ? [wl.dir > 0 ? wl.x0 + 0.12 : wl.x1 - 0.12] : [wl.x0 + 0.14, wl.x1 - 0.14];
+      for (const x of railXs) {
+        boxes.push({ shape: "bar", sides: 6, from: [x, PLATFORM_HEIGHT + 0.9, wl.z1 + 0.1], to: [x, floorTop + 0.9, wl.z1 - FLIGHT_RUN - 0.4], cx: x, cy: 1.0, cz: wl.z1 - FLIGHT_RUN / 2, sx: 0.1, sy: 0.1, sz: FLIGHT_RUN, color: STEEL_WHITE, material: "steel" });
       }
-      boxes.push({ cx, cy: 0.12 + 0.62, cz: wl.z0 + 0.03, sx: w - 0.4, sy: 1.24, sz: 0.04, color: PASSAGE_DARK, material: "steel" });
-      boxes.push({ cx, cy: 1.48, cz: wl.z0 + 0.06, sx: w - 0.7, sy: 0.1, sz: 0.06, color: LIGHT_COLOR, material: "light" });
-      // glass balustrade on the two long sides and the closed (-Z) end
+      boxes.push({ cx, cy: (floorTop + 1.36) / 2, cz: wl.z0 + 0.03, sx: w - 0.3, sy: 1.36 - floorTop, sz: 0.04, color: PASSAGE_DARK, material: "steel" });
+      boxes.push({ cx, cy: 1.48, cz: wl.z0 + 0.06, sx: Math.max(0.4, w - 0.7), sy: 0.1, sz: 0.06, color: LIGHT_COLOR, material: "light" });
+      // a passenger walks in at the head of the flight, down it and into the passage
+      recordPortal(boxes, {
+        row: wl.row, kind: "stairs", x: cx, z: wl.z1 + 0.8,
+        via: [[cx, PLATFORM_HEIGHT, wl.z1 - 0.2], [cx, floorTop, wl.z1 - FLIGHT_RUN - 0.2]],
+        to: [cx, floorTop, wl.z0 + 0.8],
+      });
       const railY = PLATFORM_HEIGHT + 0.55;
+      if (wl.narrow) {
+        // one railing on posts along the walking side and across the closed end
+        const rx = (wl.dir > 0 ? wl.x1 : wl.x0) + wl.dir * 0.07;
+        const bx = wl.dir > 0 ? wl.x0 : wl.x1;
+        for (const z of [wl.z0 - 0.07, (wl.z0 + wl.z1) / 2, wl.z1 - 0.1]) {
+          boxes.push({ cx: rx, cy: PLATFORM_HEIGHT + 0.48, cz: z, sx: 0.08, sy: 0.96, sz: 0.08, color: STEEL_DARK, material: "steel" });
+        }
+        boxes.push({ cx: bx - wl.dir * 0.03, cy: PLATFORM_HEIGHT + 0.48, cz: wl.z0 - 0.07, sx: 0.08, sy: 0.96, sz: 0.08, color: STEEL_DARK, material: "steel" });
+        boxes.push({ cx: rx, cy: PLATFORM_HEIGHT + 1.0, cz: (wl.z0 + wl.z1) / 2 - 0.085, sx: 0.1, sy: 0.08, sz: wl.z1 - wl.z0 + 0.03, color: STEEL_DARK, material: "steel" });
+        boxes.push({ cx: (rx + bx - wl.dir * 0.03) / 2, cy: PLATFORM_HEIGHT + 1.0, cz: wl.z0 - 0.07, sx: Math.abs(rx - bx) + 0.13, sy: 0.08, sz: 0.1, color: STEEL_DARK, material: "steel" });
+        continue;
+      }
+      // glass balustrade on the two long sides and the closed (-Z) end
       for (const x of [wl.x0 - 0.1, wl.x1 + 0.1]) {
         // (the pane a hair off the rail's centre: the stair canopy's posts end in its plane)
         boxes.push({ cx: x + Math.sign(x - (wl.x0 + wl.x1) / 2) * FLUSH, cy: railY, cz: (wl.z0 + wl.z1) / 2, sx: 0.12, sy: 1.1, sz: wl.z1 - wl.z0, color: GLASS_COLOR, material: "glass" });
@@ -859,7 +1063,9 @@ function pushUnderpasses(boxes: StationBox[], wells: ReadonlyMap<number, readonl
       }
       boxes.push({ cx, cy: railY, cz: wl.z0 - 0.1, sx: w, sy: 1.1, sz: 0.12, color: GLASS_COLOR, material: "glass" });
       boxes.push({ cx, cy: railY + 0.62, cz: wl.z0 - 0.1, sx: w + 0.2, sy: 0.14, sz: 0.2, color: STEEL_DARK, material: "steel" });
-      // canopy over the head of the stairs, on four posts, with its sign
+      // canopy over the head of the stairs, on four posts, with its sign (none under a
+      // train shed's roof)
+      if (!canopy) continue;
       const roofY = PLATFORM_HEIGHT + 3.3;
       const headZ = wl.z1 - 2.6;
       for (const x of [wl.x0 - 0.2, wl.x1 + 0.2]) {
@@ -876,6 +1082,96 @@ function pushUnderpasses(boxes: StationBox[], wells: ReadonlyMap<number, readonl
       boxes.push({ cx, cy: roofY - 0.5, cz: wl.z1 + 0.3, sx: w * 0.7, sy: 0.6, sz: 0.12, color: SIGN_COLOR, material: "sign" });
     }
   }
+}
+
+// --- walkways ---------------------------------------------------------------------
+
+/** A deck band's walking lanes, one per track edge: in the middle of the band between its strip and the tactile strip. */
+function bandLanes(type: string, length: number, band: DeckBand): StationWalkLane[] {
+  if (band.row.type !== "platform" && band.row.type !== "island" && band.row.type !== "building") return [];
+  const strip = stripOf(type, band);
+  if (!strip) return [];
+  const half = laneHalf(type, length);
+  const out: StationWalkLane[] = [];
+  for (const side of [-1, 1]) {
+    if (!(side < 0 ? band.edgeLeft : band.edgeRight)) continue;
+    const inner = side < 0 ? band.minX + TACTILE_IN : band.maxX - TACTILE_IN;
+    const xs = side < 0 ? strip.x0 : strip.x1;
+    if ((inner - xs) * side < 0.6) continue;
+    out.push({ row: band.row.index, x: (inner + xs) / 2, z0: -half, z1: half });
+  }
+  return out;
+}
+
+function stationLanes(type: string, length: number, layout: StationLayout): StationWalkLane[] {
+  return deckBands(layout, false).flatMap((band) => bandLanes(type, length, band));
+}
+
+/** A box that stands on the deck where a passenger walks: reaching above a kerb's height and below head height. */
+function standsOnDeck(min: readonly number[], max: readonly number[]): boolean {
+  return max[1]! > PLATFORM_HEIGHT + 0.25 && min[1]! < PLATFORM_HEIGHT + 2;
+}
+
+/**
+ * Where a station's crowds walk and wait, by layout row: a straight lane along every
+ * platform edge that faces a track (one on a side platform, one either side of an
+ * island's furniture strip), the z where a figure can cross an island's strip from one
+ * lane to the other, and the clear rectangles beside the lanes where waiting passengers
+ * stand. Lanes run in the middle of the walking band between the furniture strip and
+ * the tactile strip; nothing standing on the deck comes within 0.3 studs of a lane, a
+ * gap's crossing or a zone (docs/models/station-types.md, "Walkways").
+ */
+export function stationWalkways(type: string, length: number, layout: StationLayout): StationWalkways {
+  const known = FURNISH[type] ? type : "platforms_only";
+  const lanes = stationLanes(known, length, layout);
+  const bands = deckBands(layout, false);
+  const zones: StationWaitZone[] = [];
+  for (const lane of lanes) {
+    const band = bands.find((b) => b.row.index === lane.row)!;
+    const strip = stripOf(known, band)!;
+    const side = lane.x < band.centerX ? -1 : 1;
+    const outer = side < 0 ? band.minX + TACTILE_IN : band.maxX - TACTILE_IN;
+    const near = side < 0 ? Math.min(lane.x, strip.x0 - 0.35) : Math.max(lane.x, strip.x1 + 0.35);
+    const minX = Math.min(outer, near), maxX = Math.max(outer, near);
+    const n = Math.max(1, Math.round((lane.z1 - lane.z0) / 20));
+    for (let i = 0; i < n; i++) {
+      const z0 = lane.z0 + ((lane.z1 - lane.z0) * i) / n, z1 = lane.z0 + ((lane.z1 - lane.z0) * (i + 1)) / n;
+      zones.push({ row: lane.row, minX, maxX, minZ: z0 + (i > 0 ? 0.15 : 0), maxZ: z1 - (i < n - 1 ? 0.15 : 0) });
+    }
+  }
+  // the gaps: where nothing standing in an island's strip comes within 0.3 of a straight
+  // crossing between its two lanes
+  const gaps: StationStripGap[] = [];
+  const twoLaned = [...new Set(lanes.map((l) => l.row))].filter((row) => lanes.filter((l) => l.row === row).length === 2);
+  if (twoLaned.length) {
+    const boxes = furnish(known, length, layout);
+    const extents = boxes.map((b) => stationBoxBounds(b)).filter(([min, max]) => standsOnDeck(min, max));
+    const wells = (WELLS.get(boxes) ?? []).map((wl) => [[wl.x0, -Infinity, wl.z0], [wl.x1, Infinity, wl.z1]] as [V3, V3]);
+    for (const row of twoLaned) {
+      const [a, b] = lanes.filter((l) => l.row === row).sort((p, q) => p.x - q.x) as [StationWalkLane, StationWalkLane];
+      const blocked: Array<[number, number]> = [];
+      for (const [min, max] of [...extents, ...wells]) {
+        if (max[0]! + 0.3 < a.x || min[0]! - 0.3 > b.x) continue;
+        blocked.push([min[2]! - 0.3, max[2]! + 0.3]);
+      }
+      blocked.sort((p, q) => p[0] - q[0]);
+      let z = a.z0;
+      const free: Array<[number, number]> = [];
+      for (const [s, e] of blocked) {
+        if (s > z) free.push([z, Math.min(s, a.z1)]);
+        z = Math.max(z, e);
+        if (z >= a.z1) break;
+      }
+      if (z < a.z1) free.push([z, a.z1]);
+      for (const [s, e] of free) if (e - s >= 0.6) gaps.push({ row, z: (s + e) / 2 });
+    }
+  }
+  const order = (p: { row: number }, q: { row: number }) => p.row - q.row;
+  return {
+    lanes: lanes.sort((p, q) => order(p, q) || p.x - q.x),
+    gaps: gaps.sort((p, q) => order(p, q) || p.z - q.z),
+    zones: zones.sort((p, q) => order(p, q) || p.minX - q.minX || p.minZ - q.minZ),
+  };
 }
 
 // A free-standing name board on a single post directly beneath it. The post stops
@@ -942,47 +1238,36 @@ export function furnish(type: string, length: number, layout: StationLayout): St
   return boxes;
 }
 
-const EXIT_KIND_ORDER: Record<StationExitKind, number> = { stairs: 0, tower: 1, door: 2, end: 3 };
+const EXIT_KIND_ORDER: Record<StationExitKind, number> = { stairs: 0, tower: 1, door: 2 };
 
 /**
  * Every way off the platforms of a `type` station `length` studs long over `layout`
- * (`StationExit`), in a fixed order: by row, then stairs, towers, doors and ends, then
- * along the platform. Each underpass well is a `stairs` exit at the head of its flight;
- * a footbridge's stair tower (the concourse) one `tower` exit at each of its ends; a
- * station building's door (the village depot) a `door`. Every platform and building
- * deck, and an island with no stair of its own, is also left by both its `end`s: down
- * the ramp to the terrain on an open-ended type, out past the end of the deck under a
- * shed. A band too narrow to stand on (under 2.4 studs) has no exit.
+ * (`StationExit`), in a fixed order: by row, then stairs, towers and doors, then along
+ * the platform, then across it. Every stairwell is a `stairs` exit from each lane of its
+ * deck to the head of its flight and down into the passage; a footbridge's stair tower
+ * (the concourse) a `tower` exit at each of its ends from each lane; the village
+ * depot's house door a `door` from the house's own deck, and from the far platform over
+ * the barrow crossing (its `via`). No platform is left by its end.
  */
 export function stationExits(type: string, length: number, layout: StationLayout): StationExit[] {
   const known = FURNISH[type] ? type : "platforms_only";
   const boxes = FURNISH[known]!(length, layout);
-  const out: StationExit[] = [...(EXITS.get(boxes) ?? [])];
-  const bands = deckBands(layout, false);
-  for (const wl of WELLS.get(boxes) ?? []) {
-    const cx = (wl.x0 + wl.x1) / 2;
-    const band = bands.find((b) => cx >= b.minX && cx <= b.maxX);
-    if (!band) continue;
-    out.push({ row: band.row.index, kind: "stairs", at: [cx, PLATFORM_HEIGHT, wl.z1 + 0.8], to: [cx, 0.12, wl.z1 - 5.4] });
-  }
-  const ramped = RAMPED.has(known);
-  for (const band of bands) {
-    if (band.maxX - band.minX < 2.4) continue;
-    if (band.row.type === "island" && out.some((e) => e.row === band.row.index)) continue;
-    for (const s of [-1, 1]) {
-      out.push(ramped
-        ? { row: band.row.index, kind: "end", at: [band.centerX, PLATFORM_HEIGHT, s * (length / 2 - RAMP_LENGTH - 0.5)], to: [band.centerX, 0, s * (length / 2 + 1.5)] }
-        : { row: band.row.index, kind: "end", at: [band.centerX, PLATFORM_HEIGHT, s * (length / 2 - 1.5)], to: [band.centerX, PLATFORM_HEIGHT, s * (length / 2 + 0.5)] });
+  const lanes = stationLanes(known, length, layout);
+  const out: StationExit[] = [];
+  for (const p of PORTALS.get(boxes) ?? []) {
+    for (const lane of lanes) {
+      if (lane.row !== p.row || p.z < lane.z0 || p.z > lane.z1) continue;
+      out.push({ row: p.row, kind: p.kind, at: [lane.x, PLATFORM_HEIGHT, p.z], via: [[p.x, PLATFORM_HEIGHT, p.z], ...p.via.map((v) => [...v] as V3)], to: [...p.to] });
     }
   }
   return out.sort((a, b) => a.row - b.row || EXIT_KIND_ORDER[a.kind] - EXIT_KIND_ORDER[b.kind] || a.at[2] - b.at[2] || a.at[0] - b.at[0]);
 }
 
 // Seats run along Z and face the nearest rail, with their backs away from it.
-function pushBench(boxes: StationBox[], layout: StationLayout, x: number, z: number, width = 1.3, length = 4.5, color = WOOD_COLOR, material: StationBoxMaterial = "wood"): void {
+function pushBench(boxes: StationBox[], layout: StationLayout, x: number, z: number, width = 1.3, length = 4.5, color = WOOD_COLOR, material: StationBoxMaterial = "wood", face?: number): void {
   const tracks = railRowOffsets(layout);
   const nearestTrack = tracks.reduce((nearest, track) => Math.abs(track - x) < Math.abs(nearest - x) ? track : nearest, tracks[0] ?? x - 1);
-  const facing = nearestTrack > x ? 1 : -1;
+  const facing = face ?? (nearestTrack > x ? 1 : -1);
   boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.8, cz: z, sx: width, sy: 0.22, sz: length, color, material });
   boxes.push({ cx: x - facing * (width / 2 - 0.12), cy: PLATFORM_HEIGHT + 1.35, cz: z, sx: 0.2, sy: 0.9, sz: length, color, material });
   for (const end of [-1, 1]) {
@@ -1024,24 +1309,32 @@ function pushFallbackNameBoards(boxes: StationBox[], length: number, layout: Sta
 // produce. Nothing is built above the deck, so there is nothing to clash.
 function buildDefaultDeck(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
-  pushDeck(boxes, length, layout, true, { ramp: true });
-  // name signs on posts at both ends of the outermost deck bands. The post stops at
-  // the board's underside (a lollipop) so it never crosses the readable face.
+  // a narrow stairwell in every 3-stud platform (a full one in any wider deck)
+  const wells = deckWells("platforms_only", length, layout);
+  // (the fill between the tracks comes after the deck bands: their indices agree)
+  pushDeck(boxes, length, layout, true, { ramp: true, wells });
+  pushUnderpasses(boxes, wells);
+  // name signs on posts at both ends of the outermost deck bands, a lamp and benches,
+  // all in the furniture strip along the back. The post stops at the board's
+  // underside (a lollipop) so it never crosses the readable face.
   const bands = deckBands(layout, false);
-  if (bands.length > 0) {
-    const signZ = length / 2 - RAMP_LENGTH - 1.2;
-    for (const band of [bands[0], bands[bands.length - 1]]) {
-      if (band.maxX - band.minX < 2.5) continue;
+  const signZ = length / 2 - RAMP_LENGTH - 1.2;
+  for (const i of [...new Set([0, bands.length - 1])]) {
+    const band = bands[i];
+    const strip = band && stripOf("platforms_only", band);
+    if (!band || !strip) continue;
+    const blocks = wellBlocks(wells.get(i));
+    if (band.maxX - band.minX >= 2.5) {
       for (const sgn of [-1, 1]) {
-        pushNameBoard(boxes, { cx: band.centerX, cz: sgn * signZ, facing: "x", width: Math.min(8, length * 0.12) });
+        if (clearOf(sgn * signZ, 0.3, blocks)) pushNameBoard(boxes, { cx: strip.line, cz: sgn * signZ, facing: "x", width: Math.min(8, length * 0.12) });
       }
     }
-  }
-  for (const band of [bands[0], bands[bands.length - 1]]) {
-    if (!band || band.maxX - band.minX < 3.5) continue;
-    for (const z of [-length * 0.22, length * 0.22]) pushBench(boxes, layout, band.centerX, z, 1.1, 3.6);
-    boxes.push({ cx: band.centerX, cy: PLATFORM_HEIGHT + 3, cz: 0, sx: 0.22, sy: 6, sz: 0.22, color: COLUMN_COLOR, material: "column" });
-    boxes.push({ cx: band.centerX, cy: PLATFORM_HEIGHT + 6, cz: 0, sx: 0.9, sy: 0.22, sz: 1.8, color: LIGHT_COLOR, material: "light" });
+    if (band.maxX - band.minX < 3.5) continue;
+    for (const z of dodge([-length * 0.22, length * 0.22], 1.8, blocks)) pushBench(boxes, layout, strip.line, z, 1.1, 3.6);
+    for (const z of dodge([0], 0.9, blocks).slice(0, 1)) {
+      boxes.push({ cx: strip.line, cy: PLATFORM_HEIGHT + 3, cz: z, sx: 0.22, sy: 6, sz: 0.22, color: COLUMN_COLOR, material: "column" });
+      boxes.push({ cx: strip.line, cy: PLATFORM_HEIGHT + 6, cz: z, sx: 0.9, sy: 0.22, sz: 1.8, color: LIGHT_COLOR, material: "light" });
+    }
   }
   return boxes;
 }
@@ -1068,60 +1361,84 @@ function pushTwoFacedClock(boxes: StationBox[], cx: number, cy: number, z: numbe
 }
 
 /**
- * A glass waiting shelter on an island, 5.5 studs long, standing on the -X side of
- * the centreline (the underpass takes the +X side) and open to that side's track.
+ * A glass waiting shelter in an island's furniture strip, 5.5 studs long, centred on
+ * `cx` and open to the track on its `face` side (-1: -X).
  */
-function pushShelter(boxes: StationBox[], layout: StationLayout, cx: number, z: number): void {
-  const back = cx - 1.5;
-  const front = cx - 4.3;
+function pushShelter(boxes: StationBox[], layout: StationLayout, cx: number, z: number, face = -1): void {
+  const back = cx - face * 1.3;
+  const front = cx + face * 1.3;
   const len = 5.5;
   const roofY = PLATFORM_HEIGHT + 2.7;
   boxes.push({ cx: back, cy: (PLATFORM_HEIGHT + roofY) / 2, cz: z, sx: 0.12, sy: roofY - PLATFORM_HEIGHT - 0.1, sz: len, color: GLASS_COLOR, material: "glass" });
   for (const e of [-1, 1]) {
-    boxes.push({ cx: (back + front) / 2, cy: (PLATFORM_HEIGHT + roofY) / 2, cz: z + e * (len / 2), sx: back - front, sy: roofY - PLATFORM_HEIGHT - 0.1, sz: 0.12, color: GLASS_COLOR, material: "glass" });
+    boxes.push({ cx, cy: (PLATFORM_HEIGHT + roofY) / 2, cz: z + e * (len / 2), sx: 2.6, sy: roofY - PLATFORM_HEIGHT - 0.1, sz: 0.12, color: GLASS_COLOR, material: "glass" });
     for (const x of [back, front]) boxes.push({ cx: x, cy: (PLATFORM_HEIGHT + roofY) / 2, cz: z + e * (len / 2), sx: 0.16, sy: roofY - PLATFORM_HEIGHT, sz: 0.16, color: STEEL_DARK, material: "steel" });
   }
-  boxes.push({ cx: (back + front) / 2 - 0.15, cy: roofY + 0.08, cz: z, sx: back - front + 0.6, sy: 0.16, sz: len + 0.4, color: STEEL_DARK, material: "steel" });
-  pushBench(boxes, layout, cx - 2.6, z, 1.1, len - 1.4, STEEL_DARK, "steel");
+  boxes.push({ cx: cx + face * 0.15, cy: roofY + 0.08, cz: z, sx: 3.2, sy: 0.16, sz: len + 0.4, color: STEEL_DARK, material: "steel" });
+  pushBench(boxes, layout, back + face * 0.75, z, 1.1, len - 1.4, STEEL_DARK, "steel", face);
 }
 
-/** A bench at the band's centre with a litter bin beyond its +Z end. */
+/** A bench in a furniture strip with a litter bin beyond its +Z end. */
 function pushBenchWithBin(boxes: StationBox[], layout: StationLayout, cx: number, z: number, width = 1.6): void {
   pushBench(boxes, layout, cx, z, width);
   pushBin(boxes, cx, z + 2.9);
 }
 
-/** `zs` snapped to the nearest of `slots`, without repeats. */
-function snapZs(zs: readonly number[], slots: readonly number[]): number[] {
-  if (slots.length === 0) return [];
-  return [...new Set(zs.map((t) => slots.reduce((best, z) => (Math.abs(z - t) < Math.abs(best - t) ? z : best))))];
+/**
+ * The z slots (from `want`, nearest first) where something `half` long fits in a
+ * band's strip: clear of the blocks (wells, towers) and of the supports at `posts`
+ * (each `postHalf` either side), without two in one place.
+ */
+function freeSlots(want: readonly number[], half: number, blocks: ReadonlyArray<readonly [number, number]>, posts: readonly number[] = [], postHalf = 0): number[] {
+  const all = [...blocks, ...posts.map((z) => [z - postHalf, z + postHalf] as const)];
+  const out: number[] = [];
+  for (const z of want) {
+    if (!clearOf(z, half, all) || out.some((o) => Math.abs(o - z) < 2 * half + 0.6)) continue;
+    out.push(z);
+  }
+  return out;
+}
+
+/** For each target, the nearest of `slots` that `freeSlots` lets something `half` long stand in (none twice). */
+function pickSlots(targets: readonly number[], slots: readonly number[], half: number, blocks: ReadonlyArray<readonly [number, number]>, posts: readonly number[] = [], postHalf = 0): number[] {
+  const out: number[] = [];
+  for (const t of targets) {
+    const order = [...slots].sort((a, b) => Math.abs(a - t) - Math.abs(b - t) || a - b);
+    const z = order.find((s) => freeSlots([...out, s], half, blocks, posts, postHalf).length === out.length + 1);
+    if (z !== undefined) out.push(z);
+  }
+  return out.sort((a, b) => a - b);
 }
 
 // --- island platforms (free, redesigned) ----------------------------------
-// Tracks in pairs; every deck band carries a V-roof draining to its middle, on a
-// double row of columns with knee braces. Each slope has a glazed skylight band;
-// fascias close the eaves and the roof ends. The name board hangs at each roof end
-// on two rods from the roof's underside; departure boards and a clock hang from the
-// cross beams. The islands get glass waiting shelters across from their underpasses.
+// Tracks in pairs; every deck band carries a V-roof draining to its middle, on one
+// row of columns in its furniture strip, each with a cross beam and two struts up to
+// the eaves (a butterfly canopy). Each slope has a glazed skylight band; fascias
+// close the eaves and the roof ends. The name board hangs at each roof end on two rods
+// from the roof's underside; departure boards and a clock hang from the cross beams.
+// The islands get glass waiting shelters near their stairwells.
 const SHARED_FASCIA: [number, number, number] = [214, 206, 190];
 
 function buildIslandPlatforms(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
-  const wells = islandWells(layout, underpassZs(length));
-  pushDeck(boxes, length, layout, false, { ramp: true, wells });
-  pushUnderpasses(boxes, wells);
   const slopeRad = (SHARED_ROOF_SLOPE_DEG * Math.PI) / 180;
   const roofZ = length - 4;
   const bays = bayPositions(length, ROOF_COLUMN_SPACING);
-  const bayMids = bays.slice(1).map((z, i) => (z + bays[i]!) / 2);
-  const nearest = (zs: readonly number[], target: number) => zs.reduce((best, z) => (Math.abs(z - target) < Math.abs(best - target) ? z : best));
-  // the furniture stays on the level deck, clear of the ramps
-  const benchZs = bayPositions(length - 2 * RAMP_LENGTH - 6, 24);
+  const wells = deckWells("platforms_shared", length, layout, () => bays);
+  pushDeck(boxes, length, layout, false, { ramp: true, wells });
+  pushUnderpasses(boxes, wells);
+  const level = levelHalf("platforms_shared", length);
 
-  for (const band of deckBands(layout, false)) {
+  deckBands(layout, false).forEach((band, bandIndex) => {
     const halfW = (band.maxX - band.minX) / 2;
-    if (halfW < 1.6) continue;
+    if (halfW < 1.6) return;
     const cx = band.centerX;
+    const strip = stripOf("platforms_shared", band);
+    const colX = strip ? strip.line : cx;
+    const blocks = wellBlocks(wells.get(bandIndex));
+    // the columns stand in the strip, stepping aside for the stairwells
+    const cols = dodge(bays, 0.4, blocks, bays[0], bays[bays.length - 1]);
+    const colMids = cols.slice(1).map((z, i) => (z + cols[i]!) / 2);
     const edgeY = PLATFORM_HEIGHT + SHARED_ROOF_HEIGHT;
     const drop = halfW * Math.tan(slopeRad);
     const vertexY = edgeY - drop;
@@ -1144,26 +1461,24 @@ function buildIslandPlatforms(length: number, layout: StationLayout): StationBox
       // a light strip under each slope
       const lightX = cx + sgn * (halfW - 1.7);
       if (halfW > 2.6) boxes.push({ cx: lightX, cy: under(lightX) - 0.1, cz: 0, sx: 0.35, sy: 0.1, sz: Math.max(4, roofZ - 6), color: LIGHT_COLOR, material: "light" });
-      const colX = cx + sgn * (halfW - 0.5);
-      for (const z of bays) {
-        // a round column on a round base, under a capital
-        boxes.push({ lod: "support", shape: "cylinder", sides: 10, cx: colX, cy: PLATFORM_HEIGHT + SHARED_ROOF_HEIGHT / 2, cz: z, sx: 0.5, sy: SHARED_ROOF_HEIGHT, sz: 0.5, color: COLUMN_COLOR, material: "column" });
-        boxes.push({ shape: "cylinder", sides: 10, cx: colX, cy: PLATFORM_HEIGHT + 0.3, cz: z, sx: 0.8, sy: 0.6, sz: 0.8, color: STEEL_DARK, material: "steel" });
-        boxes.push({ shape: "cylinder", sides: 10, cx: colX, cy: edgeY - 1.05, cz: z, sx: 0.72, sy: 0.3, sz: 0.72, color: STEEL_DARK, material: "steel" });
-        // the knee brace from the column in to the roof
-        if (halfW > 2.6) {
-          const a = { x: colX - sgn * 0.25, y: edgeY - 1.9 };
-          const bx = colX - sgn * 1.7;
-          const b = { x: bx, y: under(bx) - 0.08 };
-          boxes.push({ cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, cz: z, sx: Math.hypot(b.x - a.x, b.y - a.y), sy: 0.2, sz: 0.2, rotZ: Math.atan2(b.y - a.y, b.x - a.x), color: COLUMN_COLOR, material: "column" });
-        }
-      }
     }
-    // the valley gutter and the cross beams
+    // the valley gutter; on every column a cross beam under the valley and two struts
+    // from the column's head up to the eaves
     boxes.push({ cx, cy: vertexY + 0.16, cz: 0, sx: 0.45, sy: 0.25, sz: roofZ - 2 * FLUSH, color: COLUMN_COLOR, material: "column" });
     const beamY = vertexY - 0.3;
-    for (const z of bays) {
+    for (const z of cols) {
+      const top = beamY - 0.125;
+      // a round column on a round base, under a capital
+      boxes.push({ lod: "support", shape: "cylinder", sides: 10, cx: colX, cy: (PLATFORM_HEIGHT + top) / 2, cz: z, sx: 0.5, sy: top - PLATFORM_HEIGHT, sz: 0.5, color: COLUMN_COLOR, material: "column" });
+      boxes.push({ shape: "cylinder", sides: 10, cx: colX, cy: PLATFORM_HEIGHT + 0.3, cz: z, sx: 0.8, sy: 0.6, sz: 0.8, color: STEEL_DARK, material: "steel" });
+      boxes.push({ shape: "cylinder", sides: 10, cx: colX, cy: top - 0.3, cz: z, sx: 0.72, sy: 0.3, sz: 0.72, color: STEEL_DARK, material: "steel" });
       boxes.push({ cx, cy: beamY, cz: z, sx: halfW * 2 - 0.7, sy: 0.25, sz: 0.3, color: COLUMN_COLOR, material: "column" });
+      if (halfW > 2.6) {
+        for (const sgn of [-1, 1]) {
+          const bx = cx + sgn * (halfW - 0.9);
+          boxes.push({ shape: "bar", from: [colX, beamY + 0.05, z], to: [bx, under(bx) - 0.08, z], cx: (colX + bx) / 2, cy: beamY, cz: z, sx: 0.2, sy: 0.2, sz: Math.abs(bx - colX), color: COLUMN_COLOR, material: "column" });
+        }
+      }
     }
 
     // the name board at both roof ends, under the valley, on two rods from the roof
@@ -1184,30 +1499,30 @@ function buildIslandPlatforms(length: number, layout: StationLayout): StationBox
       }
     }
     // a departure board and a clock hung from the cross beams
-    if (halfW >= 3.5 && bays.length >= 3) {
+    if (halfW >= 3.5 && cols.length >= 3) {
       const beamBottom = beamY - 0.125;
-      const boardZ = nearest(bays, length / 6);
+      const boardZ = nearestOf(cols, length / 6);
       pushHangers(boxes, cx, boardZ, beamBottom, 0.4, 0.9);
       pushDepartureBoard(boxes, cx, beamBottom - 0.4 - 0.45, boardZ);
-      const clockZ = nearest(bays, -length / 6);
+      const clockZ = nearestOf(cols, -length / 6);
       if (clockZ !== boardZ) {
         pushHangers(boxes, cx, clockZ, beamBottom, 0.4, 0.9);
         pushTwoFacedClock(boxes, cx, beamBottom - 0.4 - 0.55, clockZ, 1.1);
       }
     }
 
-    // a glass waiting shelter across from the underpass on an island, open to the
-    // track on its side; benches down the middle elsewhere, each with a bin
+    // in the strip, between the columns and on the level deck: a glass waiting shelter
+    // near each stairwell of an island, open to one track; benches with bins elsewhere
+    if (!strip) return;
+    const mids = colMids.filter((z) => Math.abs(z) <= level - 3.5);
     const island = band.row.type === "island" && halfW >= 5.5;
-    const shelterZs = island ? snapZs(length < 100 ? [0] : [-length / 4, length / 4], bayMids) : [];
-    for (const z of shelterZs) pushShelter(boxes, layout, cx, z);
+    const shelterZs = island ? pickSlots(underpassZs(length), mids, 2.95, blocks, cols, 0.4) : [];
+    for (const z of shelterZs) pushShelter(boxes, layout, colX, z);
     if (halfW > 3) {
-      for (const z of benchZs) {
-        if (shelterZs.some((sz) => Math.abs(sz - z) < 5)) continue;
-        pushBenchWithBin(boxes, layout, cx, z);
-      }
+      const benches = freeSlots(mids.filter((z) => !shelterZs.some((s) => Math.abs(s - z) < 6)), 3.2, blocks, cols, 0.4);
+      for (const z of benches) pushBenchWithBin(boxes, layout, colX, z - 0.45);
     }
-  }
+  });
   return boxes;
 }
 
@@ -1358,10 +1673,13 @@ const ARCH_RIB_SPACING = 15;
 
 function buildArchShed(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
-  const wells = islandWells(layout, underpassZs(length));
-  pushDeck(boxes, length, layout, false, { wells });
-  pushUnderpasses(boxes, wells);
   const zLen = length - 3;
+  const ribs = bayPositions(zLen + 7, ARCH_RIB_SPACING);
+  // the stairwells sit between the ribs' piers, in the pier line's strip
+  const wells = deckWells("arch_shed", length, layout, () => ribs);
+  pushDeck(boxes, length, layout, false, { wells });
+  pushUnderpasses(boxes, wells, false);
+  const wellList = [...wells.values()].flat();
   const springY = PLATFORM_HEIGHT + ARCH_SPRING_HEIGHT;
   const clearY = PLATFORM_HEIGHT + ROOF_HEIGHT;
   const overTrack = overTrackIn(layout);
@@ -1370,7 +1688,6 @@ function buildArchShed(length: number, layout: StationLayout): StationBox[] {
   const multi = vaults.length > 1;
   const girderBottom = clearY + 0.1;
   const girderTop = clearY + 1.6;
-  const ribs = bayPositions(zLen + 7, ARCH_RIB_SPACING);
   const midRibs = ribs.slice(1).map((z, i) => (z + ribs[i]!) / 2);
 
   for (const v of vaults) {
@@ -1469,8 +1786,18 @@ function buildArchShed(length: number, layout: StationLayout): StationBox[] {
   }
   for (const { x, shared } of lines.values()) {
     boxes.push({ lod: "shell", cx: x, cy: springY + 0.4, cz: 0, sx: shared ? 2.0 : 1.6, sy: 1.0, sz: zLen, color: STEEL_DARK, material: "steel" });
-    boxes.push({ lod: "shell", cx: x, cy: PLATFORM_HEIGHT + 0.6, cz: 0, sx: 1.1, sy: 1.2, sz: zLen, color: BRICK_COLOR, material: "brick" });
+    // the low brick wall along the line of a side platform, broken where a stairwell
+    // and the way into it cross it (an island's line keeps only its piers: its crowds
+    // cross the strip between them)
+    const onIsland = deckBands(layout, false).some((b) => b.edgeLeft && b.edgeRight && x > b.minX && x < b.maxX);
+    const holes = wellList.filter((wl) => wl.x0 - 0.3 < x + 0.55 && wl.x1 + 0.3 > x - 0.55).map((wl) => [wl.z0 - 0.5, wl.z1 + WELL_ENTRY + 0.3] as [number, number]);
+    for (const [z0, z1] of onIsland ? [] : splitRuns(-zLen / 2, zLen / 2, holes)) {
+      boxes.push({ lod: "shell", cx: x, cy: PLATFORM_HEIGHT + 0.6, cz: (z0 + z1) / 2, sx: 1.1, sy: 1.2, sz: z1 - z0, color: BRICK_COLOR, material: "brick" });
+    }
     for (const z of ribs) {
+      // (a pier that would stand in a stairwell or its way in is left out: the
+      // springing beam carries the rib over it)
+      if (wellOnLine(wellList, x, 0.9, z, 1.05)) continue;
       boxes.push({ lod: "support", cx: x, cy: (PLATFORM_HEIGHT + springY) / 2, cz: z, sx: 1.5, sy: springY - PLATFORM_HEIGHT, sz: 1.8, color: BRICK_COLOR, material: "brick" });
       // a stone plinth at its foot and an impost under the rib
       boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.35, cz: z, sx: 1.75, sy: 0.7, sz: 2.05, color: STONE_LIGHT, material: "brick" });
@@ -1479,6 +1806,7 @@ function buildArchShed(length: number, layout: StationLayout): StationBox[] {
     if (shared) {
       boxes.push({ cx: x, cy: springY + 1.1, cz: 0, sx: 1.1, sy: 0.4, sz: zLen + 0.4, color: STEEL_DARK, material: "steel" });
       for (let i = 0; i < ribs.length; i += 2) {
+        if (wellOnLine(wellList, x, 0.3, ribs[i]! + 1.07, 0.15)) continue;
         boxes.push({ shape: "cylinder", sides: 6, cx: x, cy: (PLATFORM_HEIGHT + springY + 1.1) / 2, cz: ribs[i]! + 1.07, sx: 0.24, sy: springY + 1.1 - PLATFORM_HEIGHT, sz: 0.24, color: STEEL_DARK, material: "steel" });
       }
     }
@@ -1522,26 +1850,29 @@ const WING_SLOT_HALF = 2.6; // half width of the daylight slot over a pair
 
 function buildCantileverWings(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
-  const wells = islandWells(layout, underpassZs(length));
-  pushDeck(boxes, length, layout, false, { ramp: true, wells });
-  pushUnderpasses(boxes, wells);
   const zLen = length - 4;
   const headY = PLATFORM_HEIGHT + WING_MAST_HEIGHT;
   const clearY = PLATFORM_HEIGHT + ROOF_HEIGHT;
   // the masts stand on the level deck, their footings clear of the end ramps
   const bays = bayPositions(length - 2, 12);
   const bands = deckBands(layout, false);
-
-  const nearest = (zs: readonly number[], target: number) => zs.reduce((best, z) => (Math.abs(z - target) < Math.abs(best - target) ? z : best));
-  const bayMids = bays.slice(1).map((z, i) => (z + bays[i]!) / 2);
-  const benchZs = bayMids.filter((z) => Math.abs(z) <= length / 2 - RAMP_LENGTH - 3);
+  // the stairwells sit on the mast line, the masts stepping aside for them
+  const wells = deckWells("cantilever_wings", length, layout, () => bays);
+  pushDeck(boxes, length, layout, false, { ramp: true, wells });
+  pushUnderpasses(boxes, wells);
+  const mastsAt = new Map<string, number[]>();
+  const level = levelHalf("cantilever_wings", length);
   const mastSplit = PLATFORM_HEIGHT + (headY - PLATFORM_HEIGHT) * 0.55;
 
-  for (const band of bands) {
+  bands.forEach((band, bandIndex) => {
     const mastX = band.centerX;
     const halfW = (band.maxX - band.minX) / 2;
+    const blocks = wellBlocks(wells.get(bandIndex));
+    const masts = dodge(bays, 0.7, blocks, bays[0], bays[bays.length - 1]);
+    mastsAt.set(mastX.toFixed(3), masts);
+    const mastMids = masts.slice(1).map((z, i) => (z + masts[i]!) / 2);
     // tapering masts: a footing, a stout lower shaft, a collar, a slimmer upper one
-    for (const z of bays) {
+    for (const z of masts) {
       boxes.push({ cx: mastX, cy: PLATFORM_HEIGHT + 0.25, cz: z, sx: 1.4, sy: 0.5, sz: 1.4, color: CONCRETE_LIGHT, material: "platform" });
       boxes.push({ lod: "support", shape: "cylinder", sides: 12, cx: mastX, cy: (PLATFORM_HEIGHT + mastSplit) / 2, cz: z, sx: 0.95, sy: mastSplit - PLATFORM_HEIGHT, sz: 0.95, color: STEEL_DARK, material: "steel" });
       boxes.push({ lod: "support", shape: "cylinder", sides: 12, cx: mastX, cy: (mastSplit + headY) / 2, cz: z, sx: 0.72, sy: headY - mastSplit, sz: 0.72, color: STEEL_DARK, material: "steel" });
@@ -1550,9 +1881,9 @@ function buildCantileverWings(length: number, layout: StationLayout): StationBox
     boxes.push({ lod: "shell", cx: mastX, cy: headY - 0.5, cz: 0, sx: 1.2, sy: 0.9, sz: zLen, color: STEEL_DARK, material: "steel" });
     // a departure board and a clock on brackets on two masts, at eye level, read
     // along the platform
-    if (halfW >= 3 && bays.length >= 3) {
-      const boardZ = nearest(bays, length / 6);
-      const clockZ = nearest(bays, -length / 6);
+    if (halfW >= 3 && masts.length >= 3) {
+      const boardZ = nearestOf(masts, length / 6);
+      const clockZ = nearestOf(masts, -length / 6);
       for (const f of [-1, 1]) {
         boxes.push({ cx: mastX, cy: PLATFORM_HEIGHT + 4.35, cz: boardZ + f * 0.55, sx: 0.4, sy: 0.3, sz: 0.2, color: STEEL_WHITE, material: "steel" });
         boxes.push({ cx: mastX, cy: PLATFORM_HEIGHT + 3.75, cz: boardZ + f * 0.75, sx: 2.0, sy: 0.9, sz: 0.2, color: STEEL_DARK, material: "steel" });
@@ -1565,15 +1896,35 @@ function buildCantileverWings(length: number, layout: StationLayout): StationBox
         }
       }
     }
-    // islands: a glass waiting shelter across from the underpass, benches with bins
-    // between the masts
+    // islands: a glass waiting shelter near each stairwell, benches with bins between
+    // the masts, all on the mast line
     const island = band.row.type === "island" && halfW >= 5.5;
-    const shelterZs = island ? snapZs(length < 100 ? [0] : [-length / 4, length / 4], bayMids) : [];
+    const mids = mastMids.filter((z) => Math.abs(z) <= level - 3);
+    const shelterZs = island ? pickSlots(underpassZs(length), mids, 2.95, blocks, masts, 0.7) : [];
     for (const z of shelterZs) pushShelter(boxes, layout, mastX, z);
     if (island) {
-      for (const z of benchZs) if (!shelterZs.some((sz) => Math.abs(sz - z) < 5)) pushBenchWithBin(boxes, layout, mastX, z, 1.3);
+      for (const z of freeSlots(mids.filter((m) => !shelterZs.some((s) => Math.abs(s - m) < 5)), 2.75, blocks, masts, 0.7)) pushBenchWithBin(boxes, layout, mastX, z - 0.45, 1.3);
     }
-  }
+    // the outer platforms: glass windbreaks along the back with a bench and a bin, in
+    // the strip behind the masts
+    const strip = stripOf("cantilever_wings", band);
+    if (strip && strip.dir !== 0 && band.row.type === "platform" && band.maxX - band.minX >= 3) {
+      const back = strip.dir > 0 ? band.minX : band.maxX;
+      const outerX = back + strip.dir * 0.9;
+      const seatX = back + strip.dir * 2.0;
+      // inset by the ramps, so a shelter stands on the level deck
+      for (const z of bayPositions(length - 2 * RAMP_LENGTH - 1, 24)) {
+        if (!clearOf(z, 3.7, blocks)) continue;
+        boxes.push({ cx: outerX, cy: PLATFORM_HEIGHT + 1.7, cz: z, sx: 0.2, sy: 3.4, sz: 7, color: GLASS_COLOR, material: "glass" });
+        pushBench(boxes, layout, seatX, z, 1.1, 4.5, STEEL_DARK, "steel");
+        boxes.push({ cx: seatX, cy: PLATFORM_HEIGHT + 0.45, cz: z + 3.0, sx: 0.5, sy: 0.9, sz: 0.5, color: STEEL_DARK, material: "steel" });
+        boxes.push({ cx: outerX, cy: PLATFORM_HEIGHT + 3.4, cz: z, sx: 0.25, sy: 0.16, sz: 7.2, color: STEEL_DARK, material: "steel" });
+        for (const end of [-1, 1]) {
+          boxes.push({ cx: outerX, cy: PLATFORM_HEIGHT + 1.7, cz: z + end * 3.4, sx: 0.25, sy: 3.4, sz: 0.2, color: STEEL_DARK, material: "steel" });
+        }
+      }
+    }
+  });
 
   // one wing per (mast, group) pairing, sloping down towards the slot
   for (const group of trackGroups(layout)) {
@@ -1625,13 +1976,15 @@ function buildCantileverWings(length: number, layout: StationLayout): StationBox
       // name board hung under the wing over the platform, at both ends: framed top
       // and bottom, on two rods from the wing
       const boardX = mastX + dir * 1.4;
+      const masts = mastsAt.get(mastX.toFixed(3)) ?? bays;
       // midway between two masts, so no tie from the masts crosses the board
-      const bayStep = bays.length > 1 ? bays[1]! - bays[0]! : length;
-      const boardLen = Math.min(10, length * 0.15, bayStep - 1.5);
+      const spans = masts.slice(1).map((z, i) => ({ mid: (z + masts[i]!) / 2, gap: z - masts[i]! }));
       for (const zs of [-1, 1]) {
         const target = zs * Math.max(2, zLen / 2 - 8);
-        const side = bayMids.filter((z) => z * zs > 0);
-        const bz = side.length ? nearest(side, target) : target;
+        const side = spans.filter((s) => s.mid * zs > 0);
+        const span = side.length ? side.reduce((best, s) => (Math.abs(s.mid - target) < Math.abs(best.mid - target) ? s : best)) : { mid: target, gap: length };
+        const bz = span.mid;
+        const boardLen = Math.min(10, length * 0.15, span.gap - 1.5);
         const top = under(boardX) - 1.5;
         boxes.push({ cx: boardX, cy: top - 0.9, cz: bz, sx: 0.35, sy: 1.8, sz: boardLen, color: SIGN_COLOR, material: "sign", label: true });
         for (const y of [top + 0.06, top - 1.86]) boxes.push({ cx: boardX, cy: y, cz: bz, sx: 0.42, sy: 0.12, sz: boardLen + 0.2, color: STEEL_DARK, material: "steel" });
@@ -1651,7 +2004,7 @@ function buildCantileverWings(length: number, layout: StationLayout): StationBox
       // the light strip along the platform edge, fixed to the wing's underside
       const lightX = mastX + dir * Math.max(1.0, Math.min(run - 0.5, toBallast - 0.2));
       boxes.push({ cx: lightX, cy: under(lightX) - 0.08, cz: 0, sx: 0.5, sy: 0.14, sz: Math.max(4, zLen - 6), color: LIGHT_COLOR, material: "light" });
-      for (const z of bays) {
+      for (const z of masts) {
         boxes.push({
           cx: mastX + dir * (tieRun / 2),
           cy: headY - 2.1,
@@ -1667,22 +2020,6 @@ function buildCantileverWings(length: number, layout: StationLayout): StationBox
     }
   }
 
-  // glass windbreaks + benches on the two outer platforms
-  for (const band of [bands[0], bands[bands.length - 1]]) {
-    if (!band || band.maxX - band.minX < 3) continue;
-    // sit them against the outer edge (the one that does not face a track)
-    const outerX = band.edgeLeft ? band.maxX - 0.9 : band.minX + 0.9;
-    // inset by the ramps, so a shelter stands on the level deck
-    for (const z of bayPositions(length - 2 * RAMP_LENGTH - 1, 24)) {
-      boxes.push({ cx: outerX, cy: PLATFORM_HEIGHT + 1.7, cz: z, sx: 0.2, sy: 3.4, sz: 7, color: GLASS_COLOR, material: "glass" });
-      pushBench(boxes, layout, band.centerX, z, 1.1, 4.5, STEEL_DARK, "steel");
-      boxes.push({ cx: band.centerX, cy: PLATFORM_HEIGHT + 0.45, cz: z + 3.0, sx: 0.5, sy: 0.9, sz: 0.5, color: STEEL_DARK, material: "steel" });
-      boxes.push({ cx: outerX, cy: PLATFORM_HEIGHT + 3.4, cz: z, sx: 0.25, sy: 0.16, sz: 7.2, color: STEEL_DARK, material: "steel" });
-      for (const end of [-1, 1]) {
-        boxes.push({ cx: outerX, cy: PLATFORM_HEIGHT + 1.7, cz: z + end * 3.4, sx: 0.25, sy: 3.4, sz: 0.2, color: STEEL_DARK, material: "steel" });
-      }
-    }
-  }
   return boxes;
 }
 
@@ -1696,6 +2033,8 @@ const CONCOURSE_CANOPY_HEIGHT = 7.4;
 // of a stud, since the bridge crosses over the tracks and the mast is the only
 // thing a paired station puts up there.
 const CONCOURSE_DECK_HEIGHT = 11.6;
+/** Half a stair tower's length along the platform. */
+const TOWER_HALF = 4.6;
 
 function buildConcourse(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
@@ -1704,9 +2043,13 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
   const half = layoutWidth(layout) / 2;
   const canopyY = PLATFORM_HEIGHT + CONCOURSE_CANOPY_HEIGHT;
   const bands = deckBands(layout, false);
+  const level = levelHalf("concourse", length);
+  // every band's stair tower stands in its strip, about the bridge; nothing else may
+  const towerBlock: Array<[number, number]> = [[-(TOWER_HALF + WELL_ENTRY), TOWER_HALF + WELL_ENTRY]];
+  const bays = bayPositions(length, 12);
+  // the canopies stop short of the towers
+  const gap = TOWER_HALF + 0.6;
 
-  const columnZs = bayPositions(length, 12).filter((z) => Math.abs(z) >= 4.5);
-  const nearest = (zs: readonly number[], target: number) => zs.reduce((best, z) => (Math.abs(z - target) < Math.abs(best - target) ? z : best));
   // the canopy's underside, the spine beam under it and the cross beams under that
   const soffit = canopyY - 0.2;
   const spineBottom = soffit - 0.45;
@@ -1714,9 +2057,12 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
     const w = band.maxX - band.minX;
     if (w < 1.6) continue;
     const cx = band.centerX;
+    const strip = stripOf("concourse", band);
+    const colX = strip ? strip.line : cx;
+    const columnZs = dodge(bays, 0.5, towerBlock, bays[0], bays[bays.length - 1]);
     for (const end of [-1, 1]) {
-      const canopyZ = end * (zLen + 8.4) / 4;
-      const canopyLength = (zLen - 8.4) / 2;
+      const canopyZ = end * (zLen / 2 + gap) / 2;
+      const canopyLength = zLen / 2 - gap;
       // the canopy: two solid strips either side of a glazed rooflight
       const glassW = w > 5 ? Math.min(2.4, w * 0.3) : 0;
       if (glassW > 0) {
@@ -1747,16 +2093,17 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
         pushHangers(boxes, cx, bz, soffit + 0.02, soffit + 0.02 - (top + 0.1), boardW / 2 - 0.5);
       }
     }
+    // the columns in the strip, with a cross beam under the canopy on each
     for (const z of columnZs) {
-      boxes.push({ cx, cy: PLATFORM_HEIGHT + 0.25, cz: z, sx: 1.0, sy: 0.5, sz: 1.0, color: CONCRETE_LIGHT, material: "platform" });
-      boxes.push({ lod: "support", shape: "cylinder", sides: 10, cx, cy: (PLATFORM_HEIGHT + spineBottom) / 2, cz: z, sx: 0.6, sy: spineBottom - PLATFORM_HEIGHT, sz: 0.6, color: STEEL_DARK, material: "steel" });
-      boxes.push({ shape: "cylinder", sides: 10, cx, cy: spineBottom - 0.5, cz: z, sx: 0.78, sy: 0.24, sz: 0.78, color: STEEL_WHITE, material: "steel" });
+      boxes.push({ cx: colX, cy: PLATFORM_HEIGHT + 0.25, cz: z, sx: 1.0, sy: 0.5, sz: 1.0, color: CONCRETE_LIGHT, material: "platform" });
+      boxes.push({ lod: "support", shape: "cylinder", sides: 10, cx: colX, cy: (PLATFORM_HEIGHT + spineBottom) / 2, cz: z, sx: 0.6, sy: spineBottom - PLATFORM_HEIGHT, sz: 0.6, color: STEEL_DARK, material: "steel" });
+      boxes.push({ shape: "cylinder", sides: 10, cx: colX, cy: spineBottom - 0.5, cz: z, sx: 0.78, sy: 0.24, sz: 0.78, color: STEEL_WHITE, material: "steel" });
       // the cross beam on the column's head, and a brace either side
       boxes.push({ cx, cy: spineBottom - 0.14, cz: z, sx: w - 0.7, sy: 0.3, sz: 0.3, color: STEEL_DARK, material: "steel" });
       if (w > 4) {
         for (const sgn of [-1, 1]) {
-          const a = { x: cx + sgn * 0.3, y: spineBottom - 1.7 };
-          const b = { x: cx + sgn * 1.6, y: spineBottom - 0.3 };
+          const a = { x: colX + sgn * 0.3, y: spineBottom - 1.7 };
+          const b = { x: colX + sgn * 1.6, y: spineBottom - 0.3 };
           boxes.push({ cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, cz: z, sx: Math.hypot(b.x - a.x, b.y - a.y), sy: 0.18, sz: 0.18, rotZ: Math.atan2(b.y - a.y, b.x - a.x), color: STEEL_DARK, material: "steel" });
         }
       }
@@ -1764,8 +2111,8 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
     // a departure board and a clock hung from cross beams, toward the stairs
     if (w >= 6 && columnZs.length >= 2) {
       const beamBottom = spineBottom - 0.27;
-      const boardZ = nearest(columnZs, length / 5);
-      const clockZ = nearest(columnZs, -length / 5);
+      const boardZ = nearestOf(columnZs, length / 5);
+      const clockZ = nearestOf(columnZs, -length / 5);
       pushHangers(boxes, cx, boardZ, beamBottom, 0.4, 0.9);
       pushDepartureBoard(boxes, cx, beamBottom - 0.4 - 0.45, boardZ);
       if (clockZ !== boardZ) {
@@ -1773,22 +2120,23 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
         pushTwoFacedClock(boxes, cx, beamBottom - 0.4 - 0.55, clockZ, 1.1);
       }
     }
-    // islands: a waiting shelter under each canopy; benches with bins between the
-    // columns, on the level deck and clear of the stair tower
-    const mids = columnZs.slice(1).map((z, i) => (z + columnZs[i]!) / 2).filter((z) => Math.abs(z) > 7 && Math.abs(z) <= length / 2 - RAMP_LENGTH - 3.5);
+    // in the strip: a waiting shelter under each canopy of an island; benches with bins
+    // between the columns, on the level deck and clear of the stair tower
+    if (!strip) continue;
+    const mids = columnZs.slice(1).map((z, i) => (z + columnZs[i]!) / 2).filter((z) => Math.abs(z) <= level - 3.5);
     const island = band.row.type === "island" && w >= 11;
-    const shelterZs = island ? snapZs([-length / 4, length / 4], mids) : [];
-    for (const z of shelterZs) pushShelter(boxes, layout, cx, z);
+    const shelterZs = island ? pickSlots([-length / 4, length / 4], mids, 2.95, towerBlock, columnZs, 0.5) : [];
+    for (const z of shelterZs) pushShelter(boxes, layout, colX, z);
     if (w > 6) {
-      for (const z of mids) if (!shelterZs.some((sz) => Math.abs(sz - z) < 5)) pushBenchWithBin(boxes, layout, cx, z, 1.3);
+      for (const z of freeSlots(mids.filter((m) => !shelterZs.some((s) => Math.abs(s - m) < 5)), 2.75, towerBlock, columnZs, 0.5)) pushBenchWithBin(boxes, layout, colX, z - 0.45, 1.3);
     }
   }
 
-  // the bridge
+  // the bridge, from the outermost tower to the other
   const deckY = PLATFORM_HEIGHT + CONCOURSE_DECK_HEIGHT;
-  const outerBand = bands[bands.length - 1];
-  const towerX = outerBand ? outerBand.centerX : half - 3.4;
-  const bridgeHalf = Math.max(towerX + 3.4, half);
+  const towers = bands.map((band) => ({ band, strip: stripOf("concourse", band) })).filter((t) => t.strip && t.band.maxX - t.band.minX >= 3);
+  const reach = Math.max(0, ...towers.map((t) => Math.abs(t.strip!.dir === 0 ? t.strip!.line : (t.strip!.x0 + t.strip!.x1) / 2) + 2.2));
+  const bridgeHalf = Math.max(reach, half);
   const bridgeZ = 6;
   boxes.push({ lod: "shell", cx: 0, cy: deckY, cz: 0, sx: bridgeHalf * 2, sy: 0.7, sz: bridgeZ, color: CONCRETE_LIGHT, material: "platform" });
   for (const sgn of [-1, 1]) {
@@ -1815,37 +2163,40 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
 
   // A stair tower on EVERY deck band, not just the outer two: an island between two
   // pairs is only reachable from the bridge, so without its own stairs a 4+ track
-  // station would have platforms nobody can get to.
-  for (const band of bands) {
-    if (band.maxX - band.minX < 3) continue;
-    const tx = band.centerX;
-    const tw = Math.min(6.2, Math.max(3, band.maxX - band.minX - 0.6));
+  // station would have platforms nobody can get to. It stands in the band's strip,
+  // narrow across and long along the platform, its flights running along it, and a
+  // passenger walks in at either end.
+  for (const { band, strip } of towers) {
+    const tx = strip!.dir === 0 ? strip!.line : (strip!.x0 + strip!.x1) / 2;
+    const tw = Math.max(2.2, Math.min(3.0, strip!.x1 - strip!.x0 - 0.6));
+    const T = TOWER_HALF;
     const towerH = deckY + 0.6 - PLATFORM_HEIGHT;
     const towerMid = PLATFORM_HEIGHT + towerH / 2;
-    boxes.push({ lod: "shell", cx: tx, cy: towerMid, cz: 0, sx: tw, sy: towerH, sz: 7.2, color: GLASS_COLOR, material: "glass" });
+    boxes.push({ lod: "shell", cx: tx, cy: towerMid, cz: 0, sx: tw, sy: towerH, sz: 2 * T, color: GLASS_COLOR, material: "glass" });
     for (const dx of [-1, 1]) {
       for (const dz of [-1, 1]) {
-        boxes.push({ cx: tx + (dx * tw) / 2, cy: towerMid + FLUSH, cz: dz * 3.5, sx: 0.55, sy: towerH + 2 * FLUSH, sz: 0.55, color: STEEL_DARK, material: "steel" });
+        boxes.push({ cx: tx + (dx * tw) / 2, cy: towerMid + FLUSH, cz: dz * T, sx: 0.55, sy: towerH + 2 * FLUSH, sz: 0.55, color: STEEL_DARK, material: "steel" });
       }
     }
     for (const f of [0.34, 0.67]) {
-      boxes.push({ cx: tx, cy: PLATFORM_HEIGHT + towerH * f, cz: 0, sx: tw + 0.2, sy: 0.35, sz: 7.4, color: STEEL_DARK, material: "steel" });
+      boxes.push({ cx: tx, cy: PLATFORM_HEIGHT + towerH * f, cz: 0, sx: tw + 0.2, sy: 0.35, sz: 2 * T + 0.2, color: STEEL_DARK, material: "steel" });
     }
-    boxes.push({ lod: "shell", cx: tx, cy: PLATFORM_HEIGHT + towerH + 0.35, cz: 0, sx: tw + 0.8, sy: 0.5, sz: 8.0, color: STEEL_WHITE, material: "steel" });
-    // a passenger walks into the tower from either end of it
-    for (const s of [-1, 1]) recordExit(boxes, { row: band.row.index, kind: "tower", at: [tx, PLATFORM_HEIGHT, s * 4.6], to: [tx, PLATFORM_HEIGHT, s * 1.6] });
-    const run = tw - 1.2;
+    boxes.push({ lod: "shell", cx: tx, cy: PLATFORM_HEIGHT + towerH + 0.35, cz: 0, sx: tw + 0.8, sy: 0.5, sz: 2 * T + 0.8, color: STEEL_WHITE, material: "steel" });
+    for (const s of [-1, 1]) recordPortal(boxes, { row: band.row.index, kind: "tower", x: tx, z: s * (T + 0.8), via: [], to: [tx, PLATFORM_HEIGHT, s * (T - 1.2)] });
+    // four flights along the tower, side by side in pairs, landings at both ends
+    const run = 2 * T - 2.6;
+    const flightW = tw / 2 - 0.2;
     const flightRise = (deckY + 0.35 - PLATFORM_HEIGHT) / 4;
     for (let flight = 0; flight < 4; flight++) {
       const dir = flight % 2 === 0 ? 1 : -1;
-      const flightZ = dir * 1.6;
+      const fx = tx + dir * (tw / 4);
       const bottom = PLATFORM_HEIGHT + flight * flightRise;
       const slope = Math.atan2(flightRise, run);
-      boxes.push({ cx: tx, cy: bottom + flightRise / 2, cz: flightZ, sx: Math.hypot(run, flightRise), sy: 0.22, sz: 2.7, rotZ: dir * slope, color: CONCRETE_LIGHT, material: "platform" });
+      boxes.push({ cx: fx, cy: bottom + flightRise / 2, cz: 0, sx: flightW, sy: 0.22, sz: Math.hypot(run, flightRise), rotX: -dir * slope, color: CONCRETE_LIGHT, material: "platform" });
       for (let step = 0; step < 6; step++) {
-        boxes.push({ cx: tx + dir * (run * ((step + 0.5) / 6 - 0.5)), cy: bottom + flightRise * ((step + 1) / 6), cz: flightZ, sx: run / 6, sy: 0.12, sz: 2.7, color: CONCRETE_LIGHT, material: "platform" });
+        boxes.push({ cx: fx, cy: bottom + flightRise * ((step + 1) / 6), cz: dir * (run * ((step + 0.5) / 6 - 0.5)), sx: flightW, sy: 0.12, sz: run / 6, color: CONCRETE_LIGHT, material: "platform" });
       }
-      if (flight < 3) boxes.push({ cx: tx + dir * (run / 2 + 0.2), cy: bottom + flightRise, cz: 0, sx: 0.6, sy: 0.22, sz: 6.1, color: CONCRETE_LIGHT, material: "platform" });
+      if (flight < 3) boxes.push({ cx: tx, cy: bottom + flightRise, cz: dir * (run / 2 + 0.55), sx: tw - 0.5, sy: 0.22, sz: 1.0, color: CONCRETE_LIGHT, material: "platform" });
     }
   }
   return boxes;
@@ -1941,20 +2292,64 @@ function pushGableRoof(boxes: StationBox[], cx: number, cz: number, w: number, l
   return rise;
 }
 
+/** The depot's buildings' depth across a house strip `bandW` wide. */
+function depotBuildingWidth(bandW: number): number {
+  return Math.max(3.5, Math.min(7, bandW * 0.6));
+}
+
+// The barrow crossing: timber planks over every track opposite the house door, laid
+// either side of each rail and between them (the flangeways left open), flush with
+// the rail heads; the paved strips between the tracks are cut down to them, and a
+// short ramp cut into each platform edge leads down to them.
+const CROSSING_HALF = 1.6;
+const CROSSING_RAMP = 1.3;
+/** The planks' top: the rail heads (the game's running surface, 1.528 studs above the station's terrain level). */
+const CROSSING_Y = 1.52;
+const PLANK_COLOR: [number, number, number] = [124, 96, 66];
+/** Half the distance between a track's two rail centres (the railType set's gauge). */
+const RAIL_HALF_GAUGE = 1.13;
+
+function pushBarrowCrossing(boxes: StationBox[], layout: StationLayout, cz: number, far: DeckBand, house: DeckBand, deckBandCount: number): void {
+  const len = 2 * CROSSING_HALF;
+  const plankY0 = 1.3;
+  for (const r of rowSpans(layout)) {
+    if (r.type !== "rail" || r.centerX < far.maxX || r.centerX > house.minX) continue;
+    const c = r.centerX, g = RAIL_HALF_GAUGE;
+    for (const [a, b] of [[c - BALLAST_WIDTH / 2 + 0.02, c - g - 0.12], [c - g + 0.14, c + g - 0.14], [c + g + 0.12, c + BALLAST_WIDTH / 2 - 0.02]] as const) {
+      boxes.push({ cx: (a + b) / 2, cy: (plankY0 + CROSSING_Y) / 2, cz, sx: b - a, sy: CROSSING_Y - plankY0, sz: len, color: PLANK_COLOR, material: "wood" });
+    }
+  }
+  // the cut through the paved strips between the tracks, filled with timber to the planks
+  deckBands(layout, true).slice(deckBandCount).forEach((band) => {
+    boxes.push({ cx: band.centerX, cy: CROSSING_Y / 2, cz, sx: band.maxX - band.minX - 2 * DECK_INSET, sy: CROSSING_Y, sz: len - 2 * DECK_INSET, color: PLANK_COLOR, material: "wood" });
+  });
+  // a ramp cut into each platform edge, from the deck down to the planks
+  const drop = PLATFORM_HEIGHT - CROSSING_Y;
+  const ang = Math.atan2(drop, CROSSING_RAMP);
+  const t = 0.2;
+  for (const [band, side] of [[far, 1], [house, -1]] as const) {
+    const edge = side > 0 ? band.maxX : band.minX;
+    const mx = edge - (side * CROSSING_RAMP) / 2;
+    const rz = -side * ang;
+    boxes.push({ cx: mx, cy: (CROSSING_Y - 0.1) / 2, cz, sx: CROSSING_RAMP - 2 * DECK_INSET, sy: CROSSING_Y - 0.1, sz: len - 2 * DECK_INSET, color: PLATFORM_COLOR, material: "platform" });
+    boxes.push({ cx: mx + (Math.sin(rz) * t) / 2, cy: (PLATFORM_HEIGHT + CROSSING_Y) / 2 - (Math.cos(rz) * t) / 2, cz, sx: Math.hypot(CROSSING_RAMP, drop) - 0.04, sy: t, sz: len - 2 * DECK_INSET, rotZ: rz, color: PLATFORM_COLOR, material: "platform" });
+  }
+}
+
 function buildVillageDepot(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
-  pushDeck(boxes, length, layout, true, { ramp: true });
   const spans = rowSpans(layout);
   const half = layoutWidth(layout) / 2;
   const buildingRow = spans.find((s) => s.type === "building") ?? spans[spans.length - 1]!;
   const bands = deckBands(layout, false);
-  const houseBand = bands.find((b) => b.row.index === buildingRow.index) ?? bands[bands.length - 1]!;
+  const houseIndex = Math.max(0, bands.findIndex((b) => b.row.index === buildingRow.index));
+  const houseBand = bands[houseIndex] ?? bands[bands.length - 1]!;
 
   // the buildings take the outer part of the band, the waiting area under the
   // awning keeps the part next to the track
   const houseOuter = houseBand.maxX - 0.3;
   const bandW = houseBand.maxX - houseBand.minX;
-  const buildingW = Math.max(3.5, Math.min(7, bandW * 0.6));
+  const buildingW = depotBuildingWidth(bandW);
   const houseInner = houseOuter - buildingW;
   const bcx = (houseInner + houseOuter) / 2;
   const base = PLATFORM_HEIGHT;
@@ -1963,6 +2358,34 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
     const n = Math.max(1, Math.floor(len / 3.4));
     return Array.from({ length: n }, (_, i) => -len / 2 + ((i + 0.5) * len) / n);
   };
+  // the house door, and the barrow crossing over every track opposite it
+  const house = pieces.find((p) => p.kind === "house");
+  const doorZ = house ? nearestOf(windows(house.length - 1), 0) : 0;
+  const crossZ = (house?.z ?? 0) + doorZ;
+  const farIndex = bands.findIndex((b) => b.row.type === "platform" && b.edgeRight && b.maxX <= houseBand.minX);
+  const farBand = farIndex >= 0 ? bands[farIndex]! : undefined;
+  const notches = new Map<number, DeckWell[]>();
+  const cut = (x0: number, x1: number, row: number): DeckWell => ({ x0, x1, z0: crossZ - CROSSING_HALF, z1: crossZ + CROSSING_HALF, row, narrow: false, dir: 0 });
+  if (farBand && houseBand.edgeLeft) {
+    notches.set(farIndex, [cut(farBand.maxX - CROSSING_RAMP, farBand.maxX, farBand.row.index)]);
+    notches.set(houseIndex, [cut(houseBand.minX, houseBand.minX + CROSSING_RAMP, houseBand.row.index)]);
+    // the paved strips between the tracks are cut through (they follow the deck bands)
+    deckBands(layout, true).forEach((band, i) => { if (i >= bands.length) notches.set(i, [cut(band.minX, band.maxX, band.row.index)]); });
+  }
+  pushDeck(boxes, length, layout, true, { ramp: true, wells: notches });
+  if (farBand && houseBand.edgeLeft) {
+    NOTCHES.set(boxes, [...notches.get(farIndex)!, ...notches.get(houseIndex)!]);
+    pushBarrowCrossing(boxes, layout, crossZ, farBand, houseBand, bands.length);
+    // far-platform passengers walk down the ramp at the crossing, over the tracks, up
+    // onto the house's deck and in at the door; the house's own walk straight in
+    const houseLane = bandLanes("village_depot", length, houseBand)[0];
+    const laneX = houseLane ? houseLane.x : houseBand.minX + 2;
+    recordPortal(boxes, {
+      row: farBand.row.index, kind: "door", x: farBand.maxX - CROSSING_RAMP - 0.3, z: crossZ,
+      via: [[farBand.maxX + 0.2, CROSSING_Y, crossZ], [houseBand.minX - 0.2, CROSSING_Y, crossZ], [houseBand.minX + CROSSING_RAMP + 0.3, PLATFORM_HEIGHT, crossZ], [laneX, PLATFORM_HEIGHT, crossZ], [houseInner - 0.3, PLATFORM_HEIGHT, crossZ]],
+      to: [houseInner + 0.8, PLATFORM_HEIGHT, crossZ],
+    });
+  }
 
   for (const p of pieces) {
     if (p.kind === "house") {
@@ -1983,7 +2406,6 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
       }
       // windows on both long walls, the door in the middle of the platform side
       const zs = windows(p.length - 1);
-      const doorZ = zs.reduce((best, z) => (Math.abs(z) < Math.abs(best) ? z : best));
       for (const [face, dir] of [[houseInner, -1], [houseOuter, 1]] as const) {
         for (const z of zs) {
           const door = dir < 0 && z === doorZ;
@@ -1992,7 +2414,7 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
         }
       }
       // the door off the platform
-      recordExit(boxes, { row: houseBand.row.index, kind: "door", at: [houseInner - 1.2, PLATFORM_HEIGHT, p.z + doorZ], to: [houseInner + 0.8, PLATFORM_HEIGHT, p.z + doorZ] });
+      recordPortal(boxes, { row: houseBand.row.index, kind: "door", x: houseInner - 0.3, z: p.z + doorZ, via: [], to: [houseInner + 0.8, PLATFORM_HEIGHT, p.z + doorZ] });
       // the name over the door, under the awning's eaves
       boxes.push({ cx: houseInner - 0.32, cy: base + 3.45, cz: p.z + doorZ, sx: 0.22, sy: 0.75, sz: Math.min(6, p.length * 0.45), color: SIGN_COLOR, material: "sign", label: true });
       // an attic window in each gable
@@ -2061,23 +2483,33 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
     for (let z = awnZ0 + 0.5; z <= awnZ1 - 0.4; z += 1) {
       boxes.push({ rotX: Math.PI / 4, cx: awnInner + 0.15, cy: awnTopY - 0.95, cz: z, sx: 0.1, sy: 0.35, sz: 0.35, color: WOOD_CREAM, material: "wood" });
     }
+    // no posts on the platform: the awning rides on brackets from the wall, over the
+    // passengers' heads
+    const awnUnder = (x: number) => awnTopY + (x - awnInner) * Math.tan(awnSlope) - 0.15 / Math.cos(awnSlope);
     for (const z of bayPositions(awnLen + 4, 4.5)) {
-      boxes.push({ lod: "support", cx: awnInner + 0.5, cy: (PLATFORM_HEIGHT + awnTopY) / 2, cz: awnCz + z, sx: 0.32, sy: awnTopY - PLATFORM_HEIGHT, sz: 0.32, color: WOOD_COLOR, material: "wood" });
-      boxes.push({ cx: awnInner + 1.0, cy: awnTopY - 0.45, cz: awnCz + z, sx: 1.3, sy: 0.18, sz: 0.18, rotZ: 0.6, color: WOOD_COLOR, material: "wood" });
+      // (none across the name board over the door)
+      if (Math.abs(awnCz + z - crossZ) < 3.4) continue;
+      const bx = houseInner - 2.2;
+      boxes.push({ lod: "support", shape: "bar", from: [houseInner - 0.02, PLATFORM_HEIGHT + 2.45, awnCz + z], to: [bx, awnUnder(bx) - 0.08, awnCz + z], cx: (houseInner + bx) / 2, cy: PLATFORM_HEIGHT + 3, cz: awnCz + z, sx: 0.2, sy: 0.2, sz: 2.2, color: WOOD_COLOR, material: "wood" });
     }
     for (const z of bayPositions(awnLen + 4, 9)) {
       // a lamp hung just under the awning
       const underside = awnTopY + 1.6 * Math.tan(awnSlope) - 0.15;
       boxes.push({ shape: "sphere", sides: 8, cx: awnInner + 1.6, cy: underside - 0.3, cz: awnCz + z, sx: 0.6, sy: 0.6, sz: 0.6, color: LIGHT_COLOR, material: "light" });
     }
-    for (const z of [awnZ0 + awnLen / 4, awnZ1 - awnLen / 4]) pushBench(boxes, layout, awnInner + 2.3, z);
+    // benches against the wall, in the strip, clear of the door
+    const seatX = houseInner - 0.85;
+    const seats = [awnZ0 + awnLen / 4, awnZ1 - awnLen / 4].flatMap((z) => [z, z - 3, z + 3, z - 6, z + 6]).filter((z) => z - 2.25 >= awnZ0 && z + 2.25 <= awnZ1);
+    for (const z of freeSlots(seats, 2.25, [[crossZ - 1.2, crossZ + 1.2]]).slice(0, 2)) pushBench(boxes, layout, seatX, z, 1.1);
   }
 
-  // name boards on posts at the ends of the outer platform, like the default deck
+  // name boards on posts at the ends of the outer platform, like the default deck, in
+  // its strip
   const outerBand = bands[0]!;
-  if (outerBand.maxX - outerBand.minX >= 2.5) {
+  const outerStrip = stripOf("village_depot", outerBand);
+  if (outerStrip && outerBand.maxX - outerBand.minX >= 2.5) {
     for (const sgn of [-1, 1]) {
-      pushNameBoard(boxes, { cx: outerBand.centerX, cz: sgn * (length / 2 - RAMP_LENGTH - 1.2), facing: "x", width: Math.min(8, length * 0.12) });
+      pushNameBoard(boxes, { cx: outerStrip.line, cz: sgn * (length / 2 - RAMP_LENGTH - 1.2), facing: "x", width: Math.min(8, length * 0.12) });
     }
   }
   // a post-and-rail fence along the far platform, and its lamps
@@ -2110,13 +2542,13 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
 // from their underpass, every platform benches with bins.
 const HERITAGE_EAVE_HEIGHT = 6.4;
 const HERITAGE_PITCH_DEG = 24;
-const HERITAGE_DAGGER_STEP = 1.25;
+const HERITAGE_DAGGER_STEP = 1.5;
 const HERITAGE_BRACKET = 0.5; // the spandrel brackets' slope
 
-/** A small timber waiting room on an island: on the -X side of the centreline, windows to its track. */
+/** A small timber waiting room in an island's furniture strip, centred on its post line, windows to the -X track. */
 function pushWaitingRoom(boxes: StationBox[], cx: number, z: number): void {
-  const x0 = cx - 4.4;
-  const x1 = cx - 1.5;
+  const x0 = cx - 1.45;
+  const x1 = cx + 1.45;
   const len = 6;
   const h = 3.1;
   const mx = (x0 + x1) / 2;
@@ -2137,21 +2569,23 @@ function pushWaitingRoom(boxes: StationBox[], cx: number, z: number): void {
 
 function buildHeritageCanopy(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
-  const wells = islandWells(layout, underpassZs(length));
-  pushDeck(boxes, length, layout, false, { ramp: true, wells });
-  pushUnderpasses(boxes, wells);
   const zLen = length - 3;
   const pitch = (HERITAGE_PITCH_DEG * Math.PI) / 180;
   const canopyBays = bayPositions(length, 10);
-  const bayMids = canopyBays.slice(1).map((z, i) => (z + canopyBays[i]!) / 2);
-  const nearest = (zs: readonly number[], target: number) => zs.reduce((best, z) => (Math.abs(z - target) < Math.abs(best - target) ? z : best));
+  // the stairwells sit on the post line, the posts stepping aside for them
+  const wells = deckWells("heritage_canopy", length, layout, () => canopyBays);
+  pushDeck(boxes, length, layout, false, { ramp: true, wells });
+  pushUnderpasses(boxes, wells);
+  const level = levelHalf("heritage_canopy", length);
 
-  for (const band of deckBands(layout, false)) {
+  deckBands(layout, false).forEach((band, bandIndex) => {
     const inner = band.minX + (band.edgeLeft ? 0.2 : -1.5);
     const outer = band.maxX - (band.edgeRight ? 0.2 : -1.5);
     const halfW = (outer - inner) / 2;
-    if (halfW < 1.4) continue;
+    if (halfW < 1.4) return;
     const centerX = (inner + outer) / 2;
+    const blocks = wellBlocks(wells.get(bandIndex));
+    const posts = dodge(canopyBays, 0.47, blocks, canopyBays[0], canopyBays[canopyBays.length - 1]);
     const eaveY = PLATFORM_HEIGHT + HERITAGE_EAVE_HEIGHT;
     const ridgeY = eaveY + halfW * Math.tan(pitch);
 
@@ -2184,7 +2618,7 @@ function buildHeritageCanopy(length: number, layout: StationLayout): StationBox[
     // the bracket arm's height at x on the +X side, where the lanterns hang
     const armY = (x: number) => eaveY - 0.6 + (x - (centerX + 1.1)) * Math.tan(HERITAGE_BRACKET);
     const lampX = centerX + Math.min(halfW * 0.25, 1.5);
-    for (const z of canopyBays) {
+    for (const z of posts) {
       boxes.push({ lod: "support", shape: "cylinder", sides: 8, cx: centerX, cy: (PLATFORM_HEIGHT + eaveY + 0.6) / 2, cz: z, sx: 0.6, sy: eaveY + 0.6 - PLATFORM_HEIGHT, sz: 0.6, color: IRON_GREEN, material: "column" });
       // the post's base and its capital under the brackets
       boxes.push({ cx: centerX, cy: PLATFORM_HEIGHT + 0.45, cz: z, sx: 0.93, sy: 0.9, sz: 0.93, color: IRON_GREEN, material: "column" });
@@ -2215,9 +2649,9 @@ function buildHeritageCanopy(length: number, layout: StationLayout): StationBox[
       }
     }
     // a clock and a train indicator fixed to two posts, reading along the platform
-    if (canopyBays.length >= 3 && halfW >= 2.5) {
-      const clockZ = nearest(canopyBays, -length / 6);
-      const boardZ = nearest(canopyBays, length / 6);
+    if (posts.length >= 3 && halfW >= 2.5) {
+      const clockZ = nearestOf(posts, -length / 6);
+      const boardZ = nearestOf(posts, length / 6);
       for (const f of [-1, 1]) {
         pushClock(boxes, centerX, PLATFORM_HEIGHT + 3.9, clockZ + f * 0.52, 1.1, f);
         if (boardZ !== clockZ) {
@@ -2226,16 +2660,15 @@ function buildHeritageCanopy(length: number, layout: StationLayout): StationBox[
         }
       }
     }
-    // the island's waiting room across from the underpass; benches with bins
+    // on the post line, between the posts: an island's waiting room near each
+    // stairwell, benches with bins in every other bay
+    const mids = posts.slice(1).map((z, i) => (z + posts[i]!) / 2).filter((z) => Math.abs(z) <= level - 3.5);
     const island = band.row.type === "island" && halfW >= 5.5;
-    const roomZs = island ? snapZs(length < 100 ? [0] : [-length / 4, length / 4], bayMids) : [];
+    const roomZs = island ? pickSlots(underpassZs(length), mids, 3.3, blocks, posts, 0.47) : [];
     for (const z of roomZs) pushWaitingRoom(boxes, centerX, z);
-    for (let i = 0; i + 1 < canopyBays.length; i += 2) {
-      const z = (canopyBays[i]! + canopyBays[i + 1]!) / 2;
-      if (roomZs.some((rz) => Math.abs(rz - z) < 5) || Math.abs(z) > length / 2 - RAMP_LENGTH - 3.5) continue;
-      pushBenchWithBin(boxes, layout, centerX, z, 1.3);
-    }
-  }
+    freeSlots(mids.filter((m) => !roomZs.some((r) => Math.abs(r - m) < 5)), 2.75, blocks, posts, 0.47)
+      .forEach((z, i) => { if (i % 2 === 0) pushBenchWithBin(boxes, layout, centerX, z - 0.45, 1.3); });
+  });
   return boxes;
 }
 
@@ -2261,20 +2694,27 @@ function grandVaults(layout: StationLayout): GrandVault[] {
   const bands = deckBands(layout, false);
   const groups = trackGroups(layout);
   const half = layoutWidth(layout) / 2;
+  // a side platform's pier line stands a little toward its back, on its strip's line,
+  // leaving the walking band beside the pilasters
+  const pier = (x: number): number => {
+    const band = bands.find((b) => Math.abs(b.centerX - x) < 1e-6);
+    const strip = band && stripOf("grand_terminus", band);
+    return strip && strip.dir !== 0 ? strip.line : x;
+  };
   const nave = (left: number, right: number): GrandVault =>
     ({ v: makeVault(left, right, PLATFORM_HEIGHT + GRAND_SPRING_HEIGHT, GRAND_RISE_RATIO, railsBetween(layout, left, right), 1.2), nave: true });
   if (groups.length <= 2) {
-    const left = bands.length > 0 ? bands[0]!.centerX : -half;
-    const right = bands.length > 0 ? bands[bands.length - 1]!.centerX : half;
+    const left = bands.length > 0 ? pier(bands[0]!.centerX) : -half;
+    const right = bands.length > 0 ? pier(bands[bands.length - 1]!.centerX) : half;
     return [nave(left, right)];
   }
   const first = Math.floor((groups.length - 1) / 2);
   const last = Math.ceil((groups.length - 1) / 2);
   const out: GrandVault[] = [];
   groups.forEach((g, i) => {
-    if (i === first) out.push(nave(g.outerLeftX, groups[last]!.outerRightX));
+    if (i === first) out.push(nave(pier(g.outerLeftX), pier(groups[last]!.outerRightX)));
     if (i >= first && i <= last) return;
-    out.push({ v: makeVault(g.outerLeftX, g.outerRightX, PLATFORM_HEIGHT + GRAND_AISLE_SPRING_HEIGHT, GRAND_AISLE_RISE_RATIO, g.rails, 1.2), nave: false });
+    out.push({ v: makeVault(pier(g.outerLeftX), pier(g.outerRightX), PLATFORM_HEIGHT + GRAND_AISLE_SPRING_HEIGHT, GRAND_AISLE_RISE_RATIO, g.rails, 1.2), nave: false });
   });
   return out;
 }
@@ -2290,12 +2730,14 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
   const midRibs = ribs.slice(1).map((z, i) => (z + ribs[i]!) / 2);
   const lampZs = bayPositions(length, GRAND_LAMP_SPACING);
 
-  // the underpasses sit between the island's bench bays
-  const mids = lampZs.slice(1).map((z, i) => (z + lampZs[i]!) / 2);
-  const wellZs = underpassZs(length).map((z) => (mids.length ? mids.reduce((best, m) => (Math.abs(m - z) < Math.abs(best - z) ? m : best)) : z));
-  const wells = islandWells(layout, [...new Set(wellZs)]);
+  // the stairwells sit between the pilasters on a pier line, else between the
+  // island's bench bays
+  const pierXs = vaults.flatMap(({ v }) => [v.midX - v.span, v.midX + v.span]);
+  const onPier = (band: DeckBand): boolean => pierXs.some((x) => x > band.minX && x < band.maxX);
+  const wells = deckWells("grand_terminus", length, layout, (band) => (onPier(band) ? ribs : lampZs));
   pushDeck(boxes, length, layout, false, { wells });
-  pushUnderpasses(boxes, wells);
+  pushUnderpasses(boxes, wells, false);
+  const wellList = [...wells.values()].flat();
 
   // the pier lines, each with the springing lines of the vaults that land on it
   const lines = new Map<string, { x: number; springs: number[] }>();
@@ -2393,12 +2835,22 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
   for (const { x, springs } of lines.values()) {
     const lo = Math.min(...springs);
     const hi = Math.max(...springs);
-    boxes.push({ lod: "shell", cx: x, cy: PLATFORM_HEIGHT + 0.9, cz: 0, sx: 1.6, sy: 1.8, sz: zLen, color: STONE_LIGHT, material: "brick" });
+    // the plinth wall along a side platform's line, broken where a stairwell and the way
+    // into it cross it (an island's arcade stands on its pilasters alone: its crowds
+    // cross the strip between them)
+    const onIsland = bands.some((b) => b.edgeLeft && b.edgeRight && x > b.minX && x < b.maxX);
+    const holes = wellList.filter((wl) => wl.x0 - 0.3 < x + 0.8 && wl.x1 + 0.3 > x - 0.8).map((wl) => [wl.z0 - 0.5, wl.z1 + WELL_ENTRY + 0.3] as [number, number]);
+    for (const [z0, z1] of onIsland ? [] : splitRuns(-zLen / 2, zLen / 2, holes)) {
+      boxes.push({ lod: "shell", cx: x, cy: PLATFORM_HEIGHT + 0.9, cz: (z0 + z1) / 2, sx: 1.6, sy: 1.8, sz: z1 - z0, color: STONE_LIGHT, material: "brick" });
+    }
     for (const s of new Set(springs)) {
       boxes.push({ lod: "shell", cx: x, cy: s + 0.5, cz: 0, sx: 2.8, sy: 1.0, sz: zLen, color: STONE_LIGHT, material: "brick" });
     }
     if (hi - lo > 1.2) boxes.push({ lod: "shell", cx: x, cy: (lo + 1.0 + hi) / 2 - FLUSH, cz: 0, sx: 1.4, sy: hi - lo - 1.0 - 2 * FLUSH, sz: zLen, color: STONE_DARK, material: "brick" });
     for (const z of ribs) {
+      // (a pilaster that would stand in a stairwell or its way in is left out: the
+      // cornice carries the rib over it)
+      if (wellOnLine(wellList, x, 1.25, z, 1.25)) continue;
       boxes.push({ lod: "support", cx: x, cy: (PLATFORM_HEIGHT + hi) / 2, cz: z, sx: 2.2, sy: hi - PLATFORM_HEIGHT, sz: 2.2, color: STONE_LIGHT, material: "brick" });
       // its moulded base and capital
       boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.3, cz: z, sx: 2.5, sy: 0.6, sz: 2.5, color: STONE_DARK, material: "brick" });
@@ -2412,13 +2864,15 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
   }
   const pierX = [...lines.values()].map((l) => l.x);
 
-  for (const band of bands) {
+  bands.forEach((band, bandIndex) => {
     const w = band.maxX - band.minX;
     const onPierLine = pierX.some((x) => Math.abs(x - band.centerX) < 0.5);
     // the islands are the concourse: lamp standards down the middle (where no pier
-    // line runs), benches beside
+    // line runs), benches beside, in the wide strip, clear of the stairwells
     if (w >= 9) {
+      const blocks = wellBlocks(wells.get(bandIndex));
       for (const z of lampZs) {
+        if (!clearOf(z, 2.3, blocks) || Math.abs(z) > length / 2 - 3.5) continue;
         if (!onPierLine) {
           // a round standard on a moulded base, crowned by a globe
           boxes.push({ shape: "cylinder", sides: 8, cx: band.centerX, cy: PLATFORM_HEIGHT + 0.4, cz: z, sx: 0.8, sy: 0.8, sz: 0.8, color: STEEL_DARK, material: "column" });
@@ -2461,7 +2915,7 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
         boxes.push({ cx: mx, cy: (lo + clearY + 0.1) / 2, cz: zOut(0.51), sx: 0.14, sy: clearY + 0.1 - lo, sz: 0.14, color: STEEL_DARK, material: "steel" });
       }
     }
-  }
+  });
   return boxes;
 }
 
@@ -2607,8 +3061,13 @@ function pushBin(boxes: StationBox[], x: number, z: number): void {
   boxes.push({ shape: "cylinder", sides: 8, cx: x, cy: PLATFORM_HEIGHT + 0.98, cz: z, sx: 0.62, sy: 0.08, sz: 0.62, color: LID_COLOR, material: "steel" });
 }
 
-/** A standing item: its footprint half sizes, its height, and what it draws at (x, z) facing `f` (+-1 in X). */
-interface Item { hx: number; hz: number; top: number; draw: (boxes: StationBox[], x: number, z: number, f: number) => void }
+/**
+ * A standing item: its footprint half sizes, its height, and what it draws at (x, z)
+ * facing `f` (+-1 in X); `base`, when smaller than `hx`, is the half width of what
+ * stands below head height (a sign's post under its wider panel), which must stay in
+ * the furniture strip.
+ */
+interface Item { hx: number; hz: number; top: number; base?: number; draw: (boxes: StationBox[], x: number, z: number, f: number) => void }
 
 const ITEMS: Record<string, Item> = {
   ticket: {
@@ -2688,7 +3147,7 @@ const CLUSTERS: string[][] = [["ticket", "validator", "bin"], ["pillar", "bin"],
 function signItem(text: string): Item {
   const w = Math.max(0.9, text.length * 0.55 + 0.35);
   return {
-    hx: w / 2, hz: 0.2, top: 3.75,
+    hx: w / 2, hz: 0.2, top: 3.75, base: 0.12,
     draw: (boxes, x, z) => {
       boxes.push({ shape: "cylinder", sides: 6, cx: x, cy: PLATFORM_HEIGHT + 1.45, cz: z, sx: 0.14, sy: 2.9, sz: 0.14, color: STEEL_DARK, material: "steel" });
       boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 3.3, cz: z, sx: w, sy: 0.9, sz: 0.12, color: SIGN_COLOR, material: "sign" });
@@ -2697,12 +3156,21 @@ function signItem(text: string): Item {
   };
 }
 
-/** A glass lift beside an underpass stair, at the well's closed end, its door away from the stair. */
-function pushLift(boxes: StationBox[], floor: Floor, wl: DeckWell): void {
-  const x0 = wl.x0, x1 = wl.x1, z1 = wl.z0 - 0.5, z0 = z1 - 2.6;
+/**
+ * A glass lift beside a stairwell: at the well's closed end, its door away from the
+ * stair, or - where a pier or a support stands there - the nearest free spot further
+ * along the strip, either way.
+ */
+function pushLift(boxes: StationBox[], floor: Floor, wl: DeckWell, zLim: number): void {
+  const x0 = wl.x0, x1 = wl.x1;
   const top = 3.4;
-  if (!floor.free({ x0, x1, z0, z1 }, top, 0.15)) return;
-  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
+  const d = LIFT_DEPTH;
+  const ends: number[] = [wl.z0 - LIFT_GAP];
+  for (let k = 1; k <= 8; k++) ends.push(wl.z0 - LIFT_GAP - k * 1.5, wl.z1 + WELL_ENTRY + 0.4 + d + (k - 1) * 1.5);
+  const z1 = ends.find((e) => Math.abs(e) <= zLim && Math.abs(e - d) <= zLim && floor.free({ x0, x1, z0: e - d, z1: e }, top, 0.15));
+  if (z1 === undefined) return;
+  const z0 = z1 - d;
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0;
   const y0 = PLATFORM_HEIGHT, y1 = PLATFORM_HEIGHT + top - 0.2, cy = (y0 + y1) / 2;
   for (const x of [x0, x1]) for (const z of [z0, z1]) boxes.push({ cx: x, cy, cz: z, sx: 0.14, sy: y1 - y0, sz: 0.14, color: STEEL_DARK, material: "steel" });
   for (const x of [x0, x1]) boxes.push({ cx: x, cy, cz, sx: 0.06, sy: y1 - y0 - 0.1, sz: d - 0.14, color: GLASS_COLOR, material: "glass" });
@@ -2713,8 +3181,8 @@ function pushLift(boxes: StationBox[], floor: Floor, wl: DeckWell): void {
   boxes.push({ cx: cx + 0.95, cy: y0 + 1.2, cz: z0 - 0.06, sx: 0.12, sy: 0.18, sz: 0.06, color: SCREEN_COLOR, material: "light" });
   // the roof and machine head, the cab inside with its ceiling light
   boxes.push({ cx, cy: y1 + 0.1, cz, sx: w + 0.2, sy: 0.2, sz: d + 0.2, color: STEEL_DARK, material: "steel" });
-  boxes.push({ cx, cy: y0 + 1.15, cz, sx: 1.7, sy: 2.3, sz: 1.5, color: CAB_COLOR, material: "steel" });
-  boxes.push({ cx, cy: y0 + 2.33, cz, sx: 1.2, sy: 0.06, sz: 1.0, color: LIGHT_COLOR, material: "light" });
+  boxes.push({ cx, cy: y0 + 1.15, cz, sx: Math.min(1.7, w - 0.6), sy: 2.3, sz: d - 0.5, color: CAB_COLOR, material: "steel" });
+  boxes.push({ cx, cy: y0 + 2.33, cz, sx: Math.min(1.2, w - 1.0), sy: 0.06, sz: d - 1.0, color: LIGHT_COLOR, material: "light" });
   floor.add({ cx, cy: y0 + top / 2, cz, sx: w + 0.2, sy: top, sz: d + 0.2, color: STEEL_DARK, material: "steel" });
 }
 
@@ -2724,18 +3192,36 @@ function pushPassengerKit(boxes: StationBox[], type: string, length: number, lay
   const deckHalf = length / 2 - ramp;
   const zLim = length / 2 - endInset(type) - 1.2;
   const wells = WELLS.get(boxes) ?? [];
+  const notches = NOTCHES.get(boxes) ?? [];
+  const holes = [...wells, ...notches];
   const inWell = (x0: number, x1: number, z0: number, z1: number): boolean =>
-    wells.some((w) => Math.min(w.x1 + 0.3, x1) > Math.max(w.x0 - 0.3, x0) && Math.min(w.z1 + 0.3, z1) > Math.max(w.z0 - 0.3, z0));
+    holes.some((w) => Math.min(w.x1 + 0.3, x1) > Math.max(w.x0 - 0.3, x0) && Math.min(w.z1 + 0.3, z1) > Math.max(w.z0 - 0.3, z0));
   const tracks = railRowOffsets(layout);
+  const bands = deckBands(layout, false);
   const kit: StationBox[] = [];
   const joints: Array<() => void> = [];
 
-  /** Places `item` near (x, z) in [lo, hi] x [-zLim, zLim], facing toward the nearer track edge. */
+  // a stairwell's opening and a crossing's notch are taken, the passage beyond a
+  // flight's foot too (nothing below the deck marks it)
+  for (const h of holes) floor.add({ cx: (h.x0 + h.x1) / 2, cy: PLATFORM_HEIGHT, cz: (h.z0 + h.z1) / 2, sx: h.x1 - h.x0, sy: 4, sz: h.z1 - h.z0, color: STEEL_DARK, material: "steel" });
+  // keep every way in free: across the strip at the head of a stairwell and at both
+  // ends of a stair tower, where a passenger walks in from the lane
+  for (const p of PORTALS.get(boxes) ?? []) {
+    if (p.kind === "door") continue;
+    const band = bands.find((b) => b.row.index === p.row);
+    const strip = band && stripOf(type, band);
+    if (!strip) continue;
+    floor.add({ cx: (strip.x0 + strip.x1) / 2, cy: PLATFORM_HEIGHT + 2, cz: p.z, sx: strip.x1 - strip.x0 + 0.4, sy: 4, sz: 1.3, color: STEEL_DARK, material: "steel" });
+  }
+
+  /** Places `item` near (x, z) in the strip [lo, hi] x [-zLim, zLim], facing toward the nearer track edge. */
   const place = (item: Item, x: number, z: number, lo: number, hi: number, faceTo: number): boolean => {
+    const base = Math.min(item.base ?? item.hx, item.hx);
+    if (hi - lo < 2 * base) return false;
     for (const dz of [0, 1.5, -1.5, 3, -3, 4.5, -4.5]) {
       for (const dx of [0, 1.2, -1.2, 2.4, -2.4]) {
-        const px = Math.max(lo + item.hx, Math.min(hi - item.hx, x + dx)), pz = z + dz;
-        if (hi - lo < 2 * item.hx || Math.abs(pz) + item.hz > zLim) continue;
+        const px = Math.max(lo + base, Math.min(hi - base, x + dx)), pz = z + dz;
+        if (Math.abs(pz) + item.hz > zLim) continue;
         const spot = { x0: px - item.hx, x1: px + item.hx, z0: pz - item.hz, z1: pz + item.hz };
         if (!floor.free(spot, PLATFORM_HEIGHT + item.top)) continue;
         const before = kit.length;
@@ -2749,9 +3235,9 @@ function pushPassengerKit(boxes: StationBox[], type: string, length: number, lay
   };
 
   // the lifts first: they belong beside their stairs
-  for (const wl of wells) pushLift(kit, floor, wl);
+  for (const wl of wells) if (!wl.narrow) pushLift(kit, floor, wl, zLim);
 
-  deckBands(layout, false).forEach((band, bandIndex) => {
+  bands.forEach((band, bandIndex) => {
     if (band.row.type !== "platform" && band.row.type !== "island") return;
     const w = band.maxX - band.minX;
     if (w < 2.4) return;
@@ -2760,9 +3246,14 @@ function pushPassengerKit(boxes: StationBox[], type: string, length: number, lay
       const track = side < 0 ? band.edgeLeft : band.edgeRight;
       const edge = side < 0 ? band.minX : band.maxX;
       if (track) {
-        kit.push({ cx: edge - side * 0.95, cy: PLATFORM_HEIGHT + MARK_TACTILE - 0.035, cz: 0, sx: 0.5, sy: 0.07, sz: 2 * deckHalf - 2, color: TACTILE_COLOR, material: "safety" });
+        const cuts = edgeHoles(band, notches.filter((n) => n.row === band.row.index), side, 1.5);
+        for (const [z0, z1] of splitRuns(-deckHalf + 1, deckHalf - 1, cuts)) {
+          kit.push({ cx: edge - side * 0.95, cy: PLATFORM_HEIGHT + MARK_TACTILE - 0.035, cz: (z0 + z1) / 2, sx: 0.5, sy: 0.07, sz: z1 - z0, color: TACTILE_COLOR, material: "safety" });
+        }
         // the raised coping along the edge (nothing may stand out over the ballast)
-        kit.push({ cx: edge - side * 0.21, cy: PLATFORM_HEIGHT + MARK_LIP - 0.05, cz: 0, sx: 0.42, sy: 0.1, sz: 2 * deckHalf + 2 * DECK_INSET, color: EDGE_COLOR, material: "edge" });
+        for (const [z0, z1] of splitRuns(-deckHalf - DECK_INSET, deckHalf + DECK_INSET, cuts)) {
+          kit.push({ cx: edge - side * 0.21, cy: PLATFORM_HEIGHT + MARK_LIP - 0.05, cz: (z0 + z1) / 2, sx: 0.42, sy: 0.1, sz: z1 - z0, color: EDGE_COLOR, material: "edge" });
+        }
       } else if (w > 3) {
         // drainage gratings along the back of an outer platform
         for (let z = -deckHalf + 6; z <= deckHalf - 6; z += 12) {
@@ -2787,10 +3278,12 @@ function pushPassengerKit(boxes: StationBox[], type: string, length: number, lay
         }
       }
     });
-    // --- standing items, between the tactile strips ---
-    const lo = band.minX + (band.edgeLeft ? 1.5 : 0.4), hi = band.maxX - (band.edgeRight ? 1.5 : 0.4);
+    // --- standing items, in the furniture strip ---
+    const strip = stripOf(type, band);
+    if (!strip) return;
+    const lo = strip.x0, hi = strip.x1;
     if (hi - lo < 0.8) return;
-    const mid = (lo + hi) / 2;
+    const mid = strip.dir === 0 ? strip.line : (lo + hi) / 2;
     const nearestTrack = (x: number): number => tracks.reduce((a, t) => (Math.abs(t - x) < Math.abs(a - x) ? t : a), tracks[0] ?? x + 1);
     // sector letters along the platform, and the track numbers at its middle
     // (a short platform has no sectors)
@@ -2800,7 +3293,7 @@ function pushPassengerKit(boxes: StationBox[], type: string, length: number, lay
       place(signItem("ABCD"[i]!), mid, z, lo, hi, nearestTrack(mid));
     }
     const served = tracks.map((t, i) => ({ t, n: i + 1 })).filter(({ t }) => Math.abs(t - band.centerX) < w / 2 + RAIL_ROW_WIDTH / 2 + 0.01);
-    if (served.length) place(signItem(served.map((s) => s.n).join(served.length > 1 ? "" : "")), mid, length < 80 ? length / 8 : length / 16, lo, hi, nearestTrack(mid));
+    if (served.length) place(signItem(served.map((s) => s.n).join("")), mid, length < 80 ? length / 8 : length / 16, lo, hi, nearestTrack(mid));
     // furniture clusters every 20 studs, offset per band so neighbours differ
     let slot = bandIndex;
     for (let z = -zLim + 7; z <= zLim - 4; z += 20) {

@@ -123,6 +123,7 @@ export function setPinCases(): Record<string, PinCase[]> {
       ...Object.keys(station.TYPE_META).flatMap((type) => [1, 2, 3, 4, 5, 6].map((tracks) => ({ name: `${type}.layout.${tracks}`, build: () => station.buildLayout(type, tracks) }))),
       ...Object.keys(station.TYPE_META).flatMap((type) => [1, 4].map((tracks) => ({ name: `${type}.${tracks}x120`, build: () => station.furnish(type, 120, station.buildLayout(type, tracks)) }))),
       ...Object.keys(station.TYPE_META).flatMap((type) => [1, 4].map((tracks) => ({ name: `${type}.exits.${tracks}x120`, build: () => station.stationExits(type, 120, station.buildLayout(type, tracks)) }))),
+      ...Object.keys(station.TYPE_META).flatMap((type) => [1, 4].map((tracks) => ({ name: `${type}.walkways.${tracks}x120`, build: () => station.stationWalkways(type, 120, station.buildLayout(type, tracks)) }))),
     ],
     roadStation: [
       { name: "types", build: () => roadStation.TYPE_META },
