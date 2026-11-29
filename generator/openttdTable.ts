@@ -1186,9 +1186,19 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-cr-js": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-cr-25t-coach": pax(36, RAIL, { variants: [at({ unit: "hardSeat" }, { capacity: 118 })], presets: presets({ unit: "hardSeat" }, ...each("livery", "green25b")) }),
   // Czechia, the Skoda RegioPanter family (docs/models/skoda-7ev.md): the pantograph car leading, the other end car turned
-  "proc-vehicle-cd-640": series(76, 82, ELRL, { cars: 3 }),
-  "proc-vehicle-cd-650": series(70, 70, ELRL, { cars: 2 }),
-  "proc-vehicle-cd-660": series(66, 70, ELRL, { cars: 5 }),
+  // one design, the class its `variant`: each class's end and middle car a preset, its own formation
+  "proc-vehicle-cd-640": pax(76, ELRL, {
+    variants: [
+      at({ unit: "middleCar" }, { capacity: 82 }), at({ variant: "cd650" }, { capacity: 70 }),
+      at({ variant: "cd660" }, { capacity: 66 }), at({ variant: "cd660", unit: "middleCar" }, { capacity: 70 }),
+    ],
+    presets: presets({ unit: "middleCar" }, { variant: "cd650" }, { variant: "cd660" }, { variant: "cd660", unit: "middleCar" }),
+    formations: [
+      formation("3 cars", {}, { unit: "middleCar" }, [{}, "turned"]),
+      formation("2 cars 650", { variant: "cd650" }, [{ variant: "cd650" }, "turned"]),
+      formation("5 cars 660", { variant: "cd660" }, ...Array.from({ length: 3 }, () => ({ variant: "cd660", unit: "middleCar" })), [{ variant: "cd660" }, "turned"]),
+    ],
+  }),
   // Austria (docs/models/austria-trains.md)
   "proc-vehicle-obb-4744": series(80, 94, ELRL, { cars: 3 }),
   "proc-vehicle-obb-4024": series(45, 55, ELRL, { cars: 4, liveries: ["cityjet"] }),
