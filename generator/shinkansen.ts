@@ -355,6 +355,13 @@ export interface ShinkansenSeries {
    * leading, the double-deck ABvk at the rear). The rear end car and the intermediate cars keep the series'.
    */
   leadEnd?: Partial<ShinkansenSeries>;
+  /**
+   * An intermediate car's own fields over the series' in an n-car train, by its index k from the front
+   * (undefined keeps the series'): a unit whose intermediate cars differ from one another - the LEO
+   * Express FLIRT's doorless middle car and its fourth car, the second turned end for end. A lone
+   * middle car keeps the series' own fields.
+   */
+  middleCarAt?: (n: number, k: number) => Partial<ShinkansenSeries> | undefined;
   /** Further bogies under the end car between its two, d behind the body's front end (a Bo'Bo'Bo' motor car's middle one). */
   endMiddleBogies?: readonly number[];
   /**
@@ -388,6 +395,11 @@ export interface ShinkansenSeries {
 
 /** The leading end car's series: the series with its `leadEnd` fields. */
 const leadSeries = (s: ShinkansenSeries): ShinkansenSeries => (s.leadEnd ? { ...s, ...s.leadEnd, leadEnd: undefined } as ShinkansenSeries : s);
+/** An intermediate car's series in an n-car train: the series with its `middleCarAt` fields for car k. */
+const middleSeries = (s: ShinkansenSeries, n: number, k: number): ShinkansenSeries => {
+  const own = s.middleCarAt?.(n, k);
+  return own ? { ...s, ...own, middleCarAt: undefined } as ShinkansenSeries : s;
+};
 
 /** A double-deck car's well as a front "nose" of the body's full plan whose belly, skirt top and bottom tables run the car's length (lowWell). */
 function wellNose(s: ShinkansenSeries, w: NonNullable<ShinkansenSeries["lowWell"]>, end: boolean, L: number): NoseShape {
@@ -1000,7 +1012,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
     const cx = (slot.lo + slot.hi) / 2;
     // the lead car of another series (leadCar): its own body, bogies and livery; else the leading end car with its own fields (leadEnd)
     const S = k === 0 && s.leadCar ? s.leadCar : s;
-    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : s, lc = sc === s ? l : liveryOf(sc, p);
+    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : S === s && !slot.end && !slot.power ? middleSeries(s, slots.length, k) : s, lc = sc === s ? l : liveryOf(sc, p);
     const len = slot.power ? s.powerCar!.length : slot.end ? (S === s ? sc : S).endLength : s.midLength;
     const X = (d: number) => cx + len / 2 - frontGap(S === s ? sc : S, slot.end) - d;
     // a power-car train's trailer: which of its ends stands over a joint's bogie shared with another trailer
@@ -1123,7 +1135,7 @@ export function buildSeriesLod(series: ShinkansenSeries, params: readonly ParamS
     const cx = (slot.lo + slot.hi) / 2;
     // the lead car of another series (leadCar); else the leading end car with its own fields (leadEnd)
     const S = k === 0 && s.leadCar ? s.leadCar : s;
-    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : s, lc = sc === s ? l : liveryOf(sc, p);
+    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : S === s && !slot.end && !slot.power ? middleSeries(s, slots.length, k) : s, lc = sc === s ? l : liveryOf(sc, p);
     const len = slot.power ? s.powerCar!.length : slot.end ? (S === s ? sc : S).endLength : s.midLength;
     const tj = s.jacobsTrailers !== undefined && !slot.end && !slot.power ? [k > 1, k < slots.length - 2] : undefined;
     const own = tj ? [!tj[0], !tj[1]] : s.jacobsInset === undefined ? [true, true] : slot.end ? [true, false] : [false, false];
