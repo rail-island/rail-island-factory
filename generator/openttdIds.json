@@ -490,6 +490,7 @@
     "proc-vehicle-melbourne-e-class": 813,
     "proc-vehicle-melbourne-w-class": 811,
     "proc-vehicle-mercedes-atego-1224": 62,
+    "proc-vehicle-metrans-sggmrss": 875,
     "proc-vehicle-metro-81-71": 96,
     "proc-vehicle-mgb-hge442": 240,
     "proc-vehicle-mil-mi8": 618,
@@ -3143,6 +3144,10 @@
       "proc-vehicle-mav-mdmot?unit=trailerBx": {
         "id": 3568,
         "size": 16
+      },
+      "proc-vehicle-metrans-sggmrss?": {
+        "id": 11572,
+        "size": 8
       },
       "proc-vehicle-metro-81-71?": {
         "id": 2608,
