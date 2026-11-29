@@ -47,6 +47,7 @@ const COVERED = new Set([
 
 /** The length (m) each default build spans over its buffers or couplers, where the design states one. */
 const LENGTHS: Record<string, number> = {
+  "proc-vehicle-cd-cargo-eanos": 15.74,
   "proc-vehicle-db-103": 20.2, "proc-vehicle-db-101": 19.1, "proc-vehicle-db-120": 19.2, "proc-vehicle-drg-e18": 16.92,
   "proc-vehicle-drg-e94": 18.6, "proc-vehicle-db-v200": 18.53, "proc-vehicle-db-218": 16.4, "proc-vehicle-db-ic-coach": 26.4,
   "proc-vehicle-db-vt98": 13.95, "proc-vehicle-db-650": 25.5, "proc-vehicle-obb-5047": 25.42,
@@ -82,15 +83,15 @@ const LENGTHS: Record<string, number> = {
 };
 
 /** A design's country by the operator prefix of its id. */
-const COUNTRY: Record<string, string> = { db: "de", dr: "de", drg: "de", kpev: "de", sncf: "fr", ratp: "fr", ciwl: "fr", ns: "nl", sbb: "ch", rhb: "ch", mgb: "ch", glacier: "ch", renfe: "es", talgo: "es", iryo: "es", br: "gb", lner: "gb", gwr: "gb", lms: "gb", lu: "gb", eurostar: "gb", rocket: "gb", ir: "in", eir: "in", dhr: "in", ncrtc: "in", dmrc: "in", cr: "cn", obb: "at", westbahn: "at", bbo: "at", noevog: "at" };
+const COUNTRY: Record<string, string> = { db: "de", dr: "de", drg: "de", kpev: "de", sncf: "fr", ratp: "fr", ciwl: "fr", ns: "nl", sbb: "ch", rhb: "ch", mgb: "ch", glacier: "ch", renfe: "es", talgo: "es", iryo: "es", br: "gb", lner: "gb", gwr: "gb", lms: "gb", lu: "gb", eurostar: "gb", rocket: "gb", ir: "in", eir: "in", dhr: "in", ncrtc: "in", dmrc: "in", cr: "cn", obb: "at", westbahn: "at", bbo: "at", noevog: "at", cd: "cz" };
 
 const PASSENGER_GROUPS = new Set(["coach", "unit", "tram", "metro", "bus"]);
 
 export function worldTrainsSuite(index: number, count: number): void {
 describe("the eight countries' trains", () => {
   if (index === 0) it("are all filed under their country", () => {
-    // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md) and the twenty more Chinese designs added after it
-    expect(FAMILIES.length).toBe(201);
+    // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md) and the twenty more Chinese designs added after it and the recent Czech designs (docs/models/cd-cargo-eanos.md)
+    expect(FAMILIES.length).toBe(202);
     for (const d of FAMILIES) {
       const prefix = d.id.replace("proc-vehicle-", "").split("-")[0]!;
       expect(countryOf(d.id), d.id).toBe(COUNTRY[prefix]);
