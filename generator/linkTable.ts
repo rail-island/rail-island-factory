@@ -190,6 +190,12 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-br-hst": [{ title: "Wikipedia: InterCity 125", url: "https://en.wikipedia.org/wiki/InterCity_125" }],
   "proc-vehicle-br-ic225": [{ title: "Wikipedia: InterCity 225", url: "https://en.wikipedia.org/wiki/InterCity_225" }],
   "proc-vehicle-br-mk1-coach": [{ title: "Wikipedia: British Rail Mark 1", url: "https://en.wikipedia.org/wiki/British_Rail_Mark_1" }, { title: "Wikimedia Commons: BR Mk1 coach 1st class interior.jpg", url: "https://commons.wikimedia.org/wiki/File:BR_Mk1_coach_1st_class_interior.jpg" }],
+  "proc-vehicle-cd-cargo-habbillns": [
+    { title: "parostroj.net: Habbillns data sheet", url: "https://www.parostroj.net/katalog/nv/formular.php3?ind=52" },
+    { title: "parostroj.net: Novy nakladni vuz CD rady Habbillnss", url: "https://www.parostroj.net/katalog/nv/clanky/Habbillnss/Habbillnss.php3" },
+    { title: "Wikimedia Commons: Cd Hbbillnss.jpg", url: "https://commons.wikimedia.org/wiki/File:Cd_Hbbillnss.jpg" },
+    { title: "Wikimedia Commons: W2780000-3154 stat CTrebova2006-11.jpg", url: "https://commons.wikimedia.org/wiki/File:W2780000-3154_stat_CTrebova2006-11.jpg" },
+  ],
   "proc-vehicle-ciwl-car": [{ title: "Wikipedia: Compagnie Internationale des Wagons-Lits", url: "https://en.wikipedia.org/wiki/Compagnie_Internationale_des_Wagons-Lits" }, { title: "Wikimedia Commons: CIWL-Logo-bleu.jpg", url: "https://commons.wikimedia.org/wiki/File:CIWL-Logo-bleu.jpg" }],
   "proc-vehicle-cr-china-star": [{ title: "Wikipedia: China Railway DJJ2", url: "https://en.wikipedia.org/wiki/China_Railway_DJJ2" }],
   "proc-vehicle-cr-blue-arrow": [{ title: "Wikipedia: China Railway DJJ1", url: "https://en.wikipedia.org/wiki/China_Railway_DJJ1" }],
