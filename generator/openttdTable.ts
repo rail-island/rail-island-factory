@@ -1183,6 +1183,12 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "middleCar" }, { unit: "couchette" }, { unit: "sleeper" }),
     formations: [formation("7 cars", {}, { unit: "middleCar" }, { unit: "couchette" }, { unit: "couchette" }, { unit: "couchette" }, { unit: "sleeper" }, { unit: "sleeper" })],
   }),
+  // Czechia, recent (docs/models/cd-comfortjet.md): the ComfortJet's driving trailer leading the first-class coach, the restaurant car, coaches and the bicycle coach (the Vectron couples at the rear)
+  "proc-vehicle-cd-comfortjet": pax(44, RAIL, {
+    variants: [at({ unit: "firstClass" }, { capacity: 55 }), at({ unit: "restaurant" }, { capacity: 26 }), at({ unit: "middleCar" }, { capacity: 80 }), at({ unit: "bikeCar" }, { capacity: 60 })],
+    presets: presets({ unit: "firstClass" }, { unit: "restaurant" }, { unit: "middleCar" }, { unit: "bikeCar" }),
+    formations: [formation("8 cars", {}, { unit: "firstClass" }, { unit: "restaurant" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "bikeCar" })],
+  }),
   // the CityShuttle double-deck set: the driving trailer leading three coaches (the locomotive couples at the rear)
   "proc-vehicle-obb-cityshuttle-dd": pax(86, RAIL, {
     variants: [at({ unit: "coach" }, { capacity: 114 })],

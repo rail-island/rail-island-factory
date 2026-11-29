@@ -393,6 +393,16 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Mini cabin coach of Siemens Viaggio Next Level ÖBB nightjet 2023-12 - 06.jpg", url: "https://commons.wikimedia.org/wiki/File:Mini_cabin_coach_of_Siemens_Viaggio_Next_Level_%C3%96BB_nightjet_2023-12_-_06.jpg" },
     { title: "Wikimedia Commons: NJ2 Schlafwagen WLAmz, Ende.jpg", url: "https://commons.wikimedia.org/wiki/File:NJ2_Schlafwagen_WLAmz,_Ende.jpg" },
   ],
+  "proc-vehicle-cd-comfortjet": [
+    { title: "Wikipedia: ComfortJet", url: "https://en.wikipedia.org/wiki/ComfortJet" },
+    { title: "Wikipedia (cs): ComfortJet", url: "https://cs.wikipedia.org/wiki/ComfortJet" },
+    { title: "Wikipedia (de): ComfortJet", url: "https://de.wikipedia.org/wiki/ComfortJet" },
+    { title: "Wikimedia Commons: Afmpz880 Sedlec.jpg", url: "https://commons.wikimedia.org/wiki/File:Afmpz880_Sedlec.jpg" },
+    { title: "Wikimedia Commons: CD ComfortJet control car, Decin hl.n.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CD_ComfortJet_control_car,_D%C4%9B%C4%8D%C3%ADn_hl.n.jpg" },
+    { title: "Wikimedia Commons: CD ComfortJet coach, Decin hl.n.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CD_ComfortJet_coach,_D%C4%9B%C4%8D%C3%ADn_hl.n.jpg" },
+    { title: "Wikimedia Commons: L04 873 Innotrans 2024, Steuerwagen 80-90 019.jpg", url: "https://commons.wikimedia.org/wiki/File:L04_873_Innotrans_2024,_Steuerwagen_80-90_019.jpg" },
+    { title: "Wikimedia Commons: InnoTrans 2024, Berlin (P1200424).jpg", url: "https://commons.wikimedia.org/wiki/File:InnoTrans_2024,_Berlin_(P1200424).jpg" },
+  ],
   "proc-vehicle-obb-1189": [{ title: "Wikipedia (de): BBÖ 1100", url: "https://de.wikipedia.org/wiki/BB%C3%96_1100" }, { title: "Wikimedia Commons: 1100102petrzalka1998a.jpg", url: "https://commons.wikimedia.org/wiki/File:1100102petrzalka1998a.jpg" }, { title: "Wikimedia Commons: 110002petrzalka1998b.jpg", url: "https://commons.wikimedia.org/wiki/File:110002petrzalka1998b.jpg" }, { title: "Wikimedia Commons: 1189 09 2012 Ampflwang.JPG", url: "https://commons.wikimedia.org/wiki/File:1189_09_2012_Ampflwang.JPG" }, { title: "Wikimedia Commons: 1189.09 Ampflwang 2013.jpg", url: "https://commons.wikimedia.org/wiki/File:1189.09_Ampflwang_2013.jpg" }, { title: "Wikimedia Commons: ÖBB Baureihe 1189.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_Baureihe_1189.jpg" }, { title: "Wikimedia Commons: SBB Historic - E 89 002 in Zurich (1947)", url: "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_108_01_03102_-_In_der_Werkstaette_Zuerich_revidierte_Krokodillokomotive_E_89_002_der_oesterreichischen_Bundesbahnen_oeBB.tif" }],
   "proc-vehicle-bbo-214": [
     { title: "Wikipedia (de): BBÖ 214", url: "https://de.wikipedia.org/wiki/BB%C3%96_214" },
