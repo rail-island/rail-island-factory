@@ -61,6 +61,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `cd-140` | CD 140 bobina | train ELRL | 1953 | 0 PASS | 95 / 51 | 1 | - |
 | `cd-169` | CD 169 | train ELRL | 1987 | 0 PASS | 152 / 90 | 1 | - |
 | `sqns-container-wagon` | Sqns Container Wagon | train RAIL | 2005 | 60 GOOD | 42 / 13 | 1 | - |
+| `metrans-sggmrss` | Metrans Sggmrss 90' | train RAIL | 2008* | 105 GOOD | 57 / 18 | 1 | - |
 | `pao-flat-wagon` | Pao Flat Wagon | train RAIL | 1950* | 50 STEL | 39 / 11 | 1 | - |
 | `habis-sliding-wall-wagon` | Habis Sliding-Wall Wagon | train RAIL | 1985 | 60 GOOD | 46 / 13 | 2 | - |
 | `hadgs-hopper-wagon` | Hadgs Covered Hopper Wagon | train RAIL | 1975* | 55 GRAI | 40 / 12 | 1 | - |

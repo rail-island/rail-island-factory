@@ -187,6 +187,12 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-us-caboose": [
     { title: "Wikipedia: Caboose", url: "https://en.wikipedia.org/wiki/Caboose" },
   ],
+  "proc-vehicle-metrans-sggmrss": [
+    { title: "Wikipedia (cs): Metrans", url: "https://cs.wikipedia.org/wiki/Metrans" },
+    { title: "Tatravagonka: Sggmrss 90' type sheet", url: "https://orlov.creanet.sk/wagons/sggmrss-90-3/?lang=en" },
+    { title: "Wikimedia Commons: Sggmrss Liben 2011 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Sggmrss_Libe%C5%88_2011_1.jpg" },
+    { title: "Wikimedia Commons: Sggmrss Liben 2011 3.jpg", url: "https://commons.wikimedia.org/wiki/File:Sggmrss_Libe%C5%88_2011_3.jpg" },
+  ],
   "proc-vehicle-us-well-car": [
     { title: "Wikipedia: Well car", url: "https://en.wikipedia.org/wiki/Well_car" },
   ],

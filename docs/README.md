@@ -106,6 +106,7 @@
 | [models/wagons.md](models/wagons.md) | the five freight wagons from vlakosimdb (Nas, Ua, Eas, Raj, Rah), three of them parametric by `cargo`: sources, the shared wagon parts, the native-raster comparison and tests |
 | [models/cd-cargo-eanos.md](models/cd-cargo-eanos.md) | CD Cargo's Eanos high-sided open wagon (Tatravagonka 5377): why the Eanos, figures and photo measurements, the Y25 bogie, markings, loads, LOD and tests |
 | [models/freight-wagons.md](models/freight-wagons.md) | the Sqns container, Pao flat, Habis sliding-wall, Hadgs covered hopper and Faccs, Falls and Wap hopper wagons from vlakosimdb, by `cargo` and `livery`: the JT7 clip solid, loads, deviations, the native comparison and tests |
+| [models/metrans-sggmrss.md](models/metrans-sggmrss.md) | the Metrans Sggmrss 90' articulated container wagon: two sections on three Y25 bogies, the frame, spigots and markings measured on photographs, its container loads, the distant model and tests |
 | [models/reproductions.md](models/reproductions.md) | the 25 reproductions of the webapp's hand-authored models: photos, ids, same-size rule, budgets, what a webapp import must change |
 | [models/churches.md](models/churches.md) | the baroque church, the Vrchlabi church and the twin-tower baroque church |
 | [models/cathedrals.md](models/cathedrals.md) | St Basil's Cathedral and St Nicholas Church |
