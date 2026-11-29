@@ -81,7 +81,7 @@ const PROFILE: Pt[] = [
 ];
 /**
  * The windscreen (head-on, Plasy photograph, 115 px/m from the chin's 0.72 - 0.79 m strip): its foot a
- * curve over the sky blue panel, higher at the middle, its sides wrapping round the hood's corners, its
+ * curve over the sky blue panel, higher at the middle, its sides inside the hood's navy pillars, its
  * head rounding under the display at 3.55 m - nearly at the crown, 1.8 m behind the lip.
  */
 const SCREEN = closed([[0, 2.76], [0.45, 2.75], [0.7, 2.72], [0.8, 2.7], [0.82, 2.85], [0.8, 3.2], [0.72, 3.42], [0.55, 3.53], [0.3, 3.56], [0, 3.56]]);
@@ -113,7 +113,7 @@ const FACE: SeriesCabFace = {
   // behind the lip - a nose about 4 m long
   profile: PROFILE,
   // in plan the chin rounded into the white cheeks, the hood one smooth helmet: head-on its outline at
-  // 3.0 m is +-1.23 m against the body's +-1.44 m and the windscreen (+-0.95 m) wraps round its corners,
+  // 3.0 m is +-1.23 m against the body's +-1.44 m and the windscreen (+-0.82 m) stands inside navy pillars,
   // so the corners take almost the whole half width there, swept far back
   corner: [[0.32, 0.42], [1.45, 0.45], [1.92, 0.55], [2.35, 0.75], [2.6, 0.9], [3.0, 1.05], [3.4, 1.15], [3.56, 1.1], [3.7, 0.95], [3.8, 0.7], [3.88, 0.4], [C, 0.15]],
   cornerDepth: [[0.32, 0.75], [1.45, 0.8], [1.92, 0.85], [2.35, 1.0], [2.6, 1.15], [3.0, 1.35], [3.4, 1.45], [3.56, 1.35], [3.7, 1.1], [3.8, 0.8], [3.88, 0.45], [C, 0.15]],
