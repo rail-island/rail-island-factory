@@ -53,17 +53,24 @@ Measured on the head-on 660 103 (Zajeci, 268 px/m from the white cap's foot to i
 - Profile: the navy apron and the coupler recess almost upright to the white cap's foot at 1.11 m (the tip),
   the lamp plates and the blue panel leaning back gently (0.14 m back at 1.61 m, 0.3 m at 2.05 m), the
   windscreen 0.42 - 0.6 m back, the hood 0.81 m back at 3.5 m, rounding over into the roof 2.0 m behind the tip.
-- Plan: the white wings round back into the sides (corner radius 0.45 - 0.6 m, 0.45 - 0.6 m deep).
+- Plan: the white wings wrap smoothly round into the sides with no hard edge: a large lateral corner radius
+  (0.7 - 0.8 m at the lamps and the windscreen) on a shallow corner (0.4 m deep, the side-on photograph
+  shows only 0.25 - 0.4 m of white behind the silhouette) and the face bowed 0.15 m at those heights.
 - Paint: the white cap with the navy column between the wings (+-0.84 m, from the windscreen's foot at
-  2.05 m over the hood with the top lamp, narrowing to +-0.52 m over the crown), the windscreen
-  (2.08 - 2.9 m, +-0.79 m) and the destination display over it, the light-blue panel (1.35 - 2.05 m, +-0.72 m)
+  2.05 m over the hood with the top lamp, narrowing to +-0.52 m over the crown), the windscreen filling the
+  column from 2.08 m to 3.28 m, just under the top lamp's housing (+-0.8 m, its upper corners rounded 0.2 m;
+  Innotrans 640 005 and the head-on 660 103), with the destination display behind its upper part
+  (2.96 - 3.16 m), the light-blue panel (1.35 - 2.05 m, +-0.72 m)
   with the CD letters and the number, the lamp plates in the wings (+-0.9 m, the LED head lamp at 1.85 m over
   the round lamp at 1.49 m), the red markers under them, the navy apron, the black anti-climbers (+-1.0 m,
   0.7 - 1.1 m) either side of the coupler recess, the Scharfenberg coupler 0.35 m ahead of the tip and the
   yellow plough under the apron.
 - Cab side: the white wing's back edge leaning from 0.4 m (at 1.08 m) to 1.05 m (at 3.09 m) behind the tip;
-  the cab window from its raked front edge (0.8 m at 2.14 m, 1.12 m at 3.07 m) to the cab module's seam at
-  2.12 m; the thin light-blue line rising across the cab side's blue to the window.
+  the cab window a large raked shape (Blansko close-up, 179 px/m): its head flat at 3.07 m from 1.05 to 2.1 m
+  behind the tip, the front edge raked with the nose down to 0.7 m at 2.21 m, the lower edge rising back to
+  2.75 m at the cab module's seam (2.1 m); the thin light-blue line rising across the cab side's blue from
+  0.4 m (1.26 m) to 1.3 m (2.05 m). The CD letters on the cab side at window-sill height (1.52 - 1.82 m)
+  just behind the seam, 2.58 m behind the tip.
 
 ## Sides
 
@@ -95,10 +102,10 @@ on the cab side 2.6 m behind the tip, the running number on the skirt.
 
 | Car | 640 | 650 | 660 |
 |---|---|---|---|
-| End car (full) | 15,951 | 15,885 | 15,367 |
+| End car (full) | 15,707 | 15,641 | 15,123 |
 | Intermediate car | 9,504 | - | 8,892 |
-| Full train | 40,398 (3 cars) | 30,946 (2 cars) | 38,626 (3) / 56,138 (5) |
-| Distant model, a car / the longest train | 92 - 96 / 296 | 96 / 200 | 92 - 96 / 482 |
+| Full train | 39,910 (3 cars) | 30,458 (2 cars) | 38,138 (3) / 55,650 (5) |
+| Distant model, a car / the longest train | 92 - 98 / 300 | 98 / 192 | 92 - 98 / 486 |
 
 The face is the main cost (about 5,000 triangles): the lamp plates are pods, not painted masks, and the cab
 side's black surround and the windscreen's black frame are drawn as glass to stay under the 16,000 cap.

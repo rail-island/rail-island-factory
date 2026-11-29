@@ -43,26 +43,27 @@ const PROFILE: Pt[] = [
   [3.02, 0.64], [3.51, 0.81], [3.68, 0.95], [3.8, 1.13], [3.88, 1.45], [C, JOIN],
 ];
 /** Face heights (the head-on photo-660-103-cz-cd-zajeci-rakvice.jpg, 268 px/m from the white cap's foot to its top). */
-const H = { capFoot: 1.11, panel: 1.35, mask: 2.05, glass: 2.23, glassTop: 2.9, display: [2.93, 3.13] as const, hood: 3.22, lamp: 3.47, cap: 3.71 };
+const H = { capFoot: 1.11, panel: 1.35, mask: 2.05, glass: 2.08, glassTop: 3.28, display: [2.96, 3.16] as const, hood: 3.33, lamp: 3.47, cap: 3.71 };
 
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), 0.62, 1.08, H.panel, H.mask, H.glass, H.glassTop, H.hood, H.cap, 3.09])].sort((a, b) => a - b);
+const ROWS = [...new Set([...PROFILE.map(([y]) => y), 0.62, 1.08, H.panel, H.mask, H.glassTop, H.cap, 3.09])].sort((a, b) => a - b);
 
 /** A rectangle [lat0, lat1] x [y0, y1]. */
 const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
 
 /** The RegioPanter / InterPanter face (identical on all three classes). */
 export const PANTER_FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 0.6, reach: REACH, first: 7.2, roofFrom: 9, bulge: 0.06, tolerance: 0.1, cols: [4, 3, 1, 1],
+  dJoin: JOIN, dSide: 0.45, reach: REACH, first: 7.2, roofFrom: 9, bulge: [[0.42, 0.06], [1.11, 0.1], [1.8, 0.15], [3.1, 0.15], [3.6, 0.1], [C, 0.05]], tolerance: 0.1, cols: [4, 2, 1, 1],
   profile: PROFILE,
-  // the white wings round back into the sides: the face's silhouette head-on about 2.3 m wide at the lamps
-  corner: [[0.42, 0.4], [1.11, 0.45], [2.05, 0.5], [3.0, 0.55], [3.6, 0.6], [C, 0.45]],
-  cornerDepth: PROFILE.map(([y, d]): Pt => [y, Math.max(0.05, Math.min(JOIN - d - 0.05, y < 1.2 ? 0.45 : 0.6))]),
+  // the white wings wrap smoothly round into the sides, no hard edge at the corner: a large plan radius at the
+  // windscreen and lamp heights (the face's silhouette head-on about 2.3 m wide at the lamps)
+  corner: [[0.42, 0.4], [1.11, 0.5], [1.6, 0.7], [2.05, 0.8], [3.0, 0.8], [3.5, 0.72], [C, 0.5]],
+  cornerDepth: PROFILE.map(([y, d]): Pt => [y, Math.max(0.05, Math.min(JOIN - d - 0.05, y < 1.2 ? 0.4 : 0.4))]),
   rows: ROWS,
   // the navy apron under the white cap; the cap white up to the roof
   bands: () => [[0, H.capFoot, "navy"], [H.capFoot, 9, "white"]],
   lodBands: [[0, H.capFoot, "navy"], [H.capFoot, 9, "white"]],
-  lodGlass: { hw: 0.74, y: [H.mask, H.hood] },
-  lodPaint: [{ lat: [-0.74, 0.74], y: [H.panel, H.mask], mat: "blueF" }, { lat: [-0.8, 0.8], y: [H.hood, 4.3], mat: "navy" }],
+  lodGlass: { hw: 0.78, y: [H.glass, H.glassTop] },
+  lodPaint: [{ lat: [-0.74, 0.74], y: [H.panel, H.mask], mat: "blueF" }, { lat: [-0.8, 0.8], y: [H.glassTop, 4.3], mat: "navy" }],
   wheelCut: { d: 1.05, y: 0.6 },
   fields: [
     // the coupler's recess between the anti-climbers
@@ -76,8 +77,10 @@ export const PANTER_FACE: SeriesCabFace = {
     // the light-blue panel under the windscreen with the CD logo and the number
     { lat: [-0.72, 0.72], y: [H.panel, H.mask + 0.02], r: 0.02, mat: "blueF" },
   ],
-  // the windscreen (its black foot drawn as glass: the black band under the panes reads as one with them) and the display over it
-  panes: [{ lat: [-0.79, 0.79], y: [H.mask + 0.03, H.glassTop], r: 0.05 }, { lat: [-0.79, 0.79], y: [H.display[0], H.hood - 0.03], r: 0.03, mat: "display" }],
+  // the windscreen filling the navy column from just over the blue panel to just under the top lamp's housing
+  // (640 005 at Innotrans, 660 103 head-on: 2.08 - 3.28 m, its upper corners rounded; its black foot drawn as
+  // glass), the destination display behind its upper part
+  panes: [{ lat: [-0.8, 0.8], y: [H.glass, H.glassTop], r: 0.2 }, { lat: [-0.6, 0.6], y: [H.display[0], H.display[1]], r: 0.02, mat: "display" }],
   // the red tail markers under the lamp plates
   lamps: [[0.94, 1.22, 0.035, "lampRed"], [-0.94, 1.22, 0.035, "lampRed"]],
   pods: [
@@ -101,9 +104,9 @@ const CAB_SWEEPS: NonNullable<ShinkansenLivery["endSweeps"]> = [
   // the white wings wrap back onto the cab side to an edge leaning back with the face (Blansko photograph)
   { mat: "white", front: [[1.08, -9], [3.09, -9]], back: [[1.08, 0.4], [3.09, 1.05]], face: true },
   // the thin light line rising across the cab side's blue to the cab window
-  { mat: "blueF", front: [[1.3, 0.42], [2.16, 1.42]], back: [[1.3, 0.49], [2.16, 1.49]], top: 2.16 },
+  { mat: "blueF", front: [[1.26, 0.4], [2.05, 1.26]], back: [[1.26, 0.47], [2.05, 1.33]], top: 2.05, face: true },
   // the cab side window: the front edge raked with the face, the rear edge upright at the cab module's seam
-  { mat: "cabGlass", front: [[2.14, 0.8], [3.07, 1.12]], back: [[2.14, 2.12], [3.07, 2.12]], top: 3.07 },
+  { mat: "cabGlass", front: [[2.21, 0.7], [3.07, 1.05]], back: [[2.21, 0.74], [2.75, 2.1], [3.07, 2.1]], top: 3.07, face: true },
 ];
 
 /** A thin field over the windows, between two d behind the body's front (a first-class line). */
@@ -128,7 +131,7 @@ function najbrt(number: string, o: { title: string; endFields?: Array<{ mat: str
     endSweeps: CAB_SWEEPS,
     ...(o.endFields || o.middleFields ? { sideFields: { ...(o.endFields ? { end: o.endFields } : {}), ...(o.middleFields ? { middle: o.middleFields } : {}) } } : {}),
     endLettering: [
-      { text: "CD", d: 2.36 - JOIN, y: 1.4, h: 0.26, mat: "white" },
+      { text: "CD", d: 2.58 - JOIN, y: 1.52, h: 0.3, mat: "white" },
     ],
   };
 }
