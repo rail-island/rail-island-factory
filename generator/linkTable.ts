@@ -139,7 +139,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-pioneer-zephyr": [
     { title: "Wikipedia: Pioneer Zephyr", url: "https://en.wikipedia.org/wiki/Pioneer_Zephyr" },
   ],
-  "proc-vehicle-prague-metro-m1": [{ title: "Wikipedia (cs): Souprava metra M1", url: "https://cs.wikipedia.org/wiki/Souprava_metra_M1" }, { title: "Metroweb.cz: Souprava M1", url: "http://metroweb.cz/metro/M1/M1.htm" }, { title: "Wikimedia Commons: Siemens M1 in Prague", url: "https://commons.wikimedia.org/wiki/Category:Siemens_M1_in_Prague" }],
+  "proc-vehicle-prague-metro-m1": [{ title: "Wikipedia (cs): Souprava metra M1", url: "https://cs.wikipedia.org/wiki/Souprava_metra_M1" }, { title: "Wikimedia Commons: Siemens M1 in Prague", url: "https://commons.wikimedia.org/wiki/Category:Siemens_M1_in_Prague" }],
   "proc-vehicle-prr-gg1": [
     { title: "Wikipedia: Pennsylvania Railroad class GG1", url: "https://en.wikipedia.org/wiki/Pennsylvania_Railroad_class_GG1" },
   ],
