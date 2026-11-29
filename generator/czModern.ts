@@ -2,6 +2,9 @@
 // photographs and drawings (the detailed-vehicle skill). This file is their registry.
 // See docs/models/czech-modern-trains.md.
 import type { ProceduralDesign } from "./design.ts";
+import { CD380 } from "./cd380.ts";
+export { cd380, cd380Lod } from "./cd380.ts";
 
 export const CZ_MODERN: ProceduralDesign[] = [
+  CD380,
 ];
