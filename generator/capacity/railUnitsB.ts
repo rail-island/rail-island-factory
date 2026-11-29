@@ -739,4 +739,15 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "7" }, seats: 260 },
     ],
   },
+  "proc-vehicle-prague-metro-m1": {
+    seats: 282,
+    source: "cs.wikipedia / metroweb.cz: M1.1 40 seats + 242 standing, M1.2 and M1.3 48 + 252 (8/m2); 224 seats + 1,240 standing a five-car unit",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 300 },
+      { params: { unit: "train" }, seats: 1164 },
+      { params: { unit: "train", cars: "2" }, seats: 564 },
+      { params: { unit: "train", cars: "3" }, seats: 864 },
+      { params: { unit: "train", cars: "5" }, seats: 1464 },
+    ],
+  },
 };
