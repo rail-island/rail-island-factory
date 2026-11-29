@@ -169,6 +169,10 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "drivingTrailer" }, seats: 92 },
     ],
   },
+  "proc-vehicle-cd-842": {
+    seats: 128,
+    source: "cs.wikipedia (Motorovy vuz 842): 64 seats and 64 standing places",
+  },
   "proc-vehicle-cd-843": {
     seats: 104,
     source: "size + Czech sources: 843 ~64 seats, 943 ~72, 043 ~80, each + ~40 standing",

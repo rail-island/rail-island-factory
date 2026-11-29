@@ -425,6 +425,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "drivingTrailer" }),
     formations: [formation("with driving trailer", {}, [{ unit: "drivingTrailer" }, "turned"])],
   }),
+  "proc-vehicle-cd-842": pax(64, RAIL, { presets: presets({ livery: "cdBlue" }) }),
   "proc-vehicle-cd-843": pax(64, RAIL, {
     variants: [at({ unit: "trailer" }, { capacity: 80 })],
     presets: presets(...each("unit", "trailer", "drivingTrailer"), { livery: "cdBlue" }),
