@@ -424,6 +424,6 @@ export function cdCargo7537Lod(_params?: ParamValues, budget = 100): MeshBuilder
 
 /** The registry entry (generator/czModern.ts): 72 t, 1,455 kW, 100 km/h (atlaslokomotiv.net). */
 export const CD_CARGO_7537_DESIGN: ProceduralDesign = {
-  id: "proc-vehicle-cd-cargo-753-7", title: "CD Cargo 753.7", build: () => cdCargo7537(), buildLod: cdCargo7537Lod,
+  id: "proc-vehicle-cd-cargo-753-7", title: "CD Cargo 753.7", build: cdCargo7537, buildLod: cdCargo7537Lod,
   game: { weight: 72, power: 1455, maxspeed: 100, accel: null }, catalog: DIESEL_LOCO_CATALOG, references: "cd-cargo-753-7",
 };

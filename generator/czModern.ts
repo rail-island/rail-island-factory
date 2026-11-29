@@ -21,6 +21,15 @@ export { cd841, cd841Lod } from "./cd841.ts";
 export { cd847, cd847Lod } from "./cd847.ts";
 export { cd842, cd842Lod } from "./cd842.ts";
 export { pragueMetroM1, pragueMetroM1Lod } from "./pragueMetroM1.ts";
+export { cd640, cd640Lod, cd650, cd650Lod, cd660, cd660Lod } from "./skoda7ev.ts";
+export { cdComfortJet, cdComfortJetLod } from "./cdComfortJet.ts";
+export { leoExpress480, leoExpress480Lod } from "./leoExpress480.ts";
+export { cd814, cd814Lod } from "./cd814.ts";
+export { cd844, cd844Lod } from "./cd844.ts";
+export { cdCargo744, cdCargo744Lod } from "./cdCargo744.ts";
+export { cdCargo7537, cdCargo7537Lod } from "./cdCargo7537.ts";
+export { cdCargoEanos, cdCargoEanosLod } from "./cdCargoEanos.ts";
+export { pragueMetro8171m, pragueMetro8171mLod } from "./pragueMetro8171m.ts";
 
 export const CZ_MODERN: ProceduralDesign[] = [
   CD380,
