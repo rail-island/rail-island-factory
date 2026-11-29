@@ -11,7 +11,7 @@
 // to the line. The roof carries the engine's cooler fairing behind the cab and the air conditioning
 // over the low floor. Registered in czModern.ts. See docs/models/cd-844.md and assets/cd-844/SOURCES.md.
 //
-// Heights over the rail; d behind the face's tip (the hood's lip over the lamps, 1.92 m up) on the
+// Heights over the rail; d behind the face's tip (the hood's lip over the lamps, 1.98 m up) on the
 // face, else d behind the body's front end (the face's join, DJOIN behind the tip).
 
 import type { MeshBuilder } from "./meshBuilder.ts";
@@ -76,60 +76,86 @@ const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0],
 
 /** The face's centre line [y, d behind the tip] (Cerhenice side photograph, 214 px/m at the nose). */
 const PROFILE: Pt[] = [
-  [0.32, 0.5], [0.43, 0.43], [0.75, 0.4], [1.45, 0.38], [1.6, 0.33], [1.68, 0.14], [1.75, 0.06], [1.98, 0], [2.1, 0.06],
-  [2.35, 0.27], [2.6, 0.48], [3.0, 0.86], [3.4, 1.42], [3.56, 1.8], [3.7, 2.3], [3.8, 2.8], [3.88, 3.4], [C, DJOIN],
+  [0.32, 0.5], [0.43, 0.43], [1.45, 0.38], [1.55, 0.33], [1.6, 0.12], [1.65, 0.05], [1.98, 0], [2.1, 0.06],
+  [2.35, 0.27], [2.6, 0.48], [3.0, 0.86], [3.4, 1.42], [3.56, 1.8], [3.7, 2.3], [3.88, 3.3], [C, DJOIN],
 ];
-/** The windscreen (head-on, Plasy photograph, 107 px/m): its foot over the sky blue panel, its head rounding under the display. */
-const SCREEN = closed([[0, 2.6], [0.95, 2.6], [0.97, 2.75], [0.95, 3.1], [0.88, 3.32], [0.7, 3.4], [0, 3.41]]);
-/** The sky blue panel under the windscreen, rounding in to its foot over the hood's lip. */
-const PANEL = closed([[0, 1.95], [0.5, 1.95], [0.7, 2.0], [0.84, 2.12], [0.92, 2.32], [0.95, 2.6], [0, 2.6]]);
+/**
+ * The windscreen (head-on, Plasy photograph, 115 px/m from the chin's 0.72 - 0.79 m strip): its foot a
+ * curve over the sky blue panel, higher at the middle, its sides wrapping round the hood's corners, its
+ * head rounding under the display at 3.55 m - nearly at the crown, 1.8 m behind the lip.
+ */
+const SCREEN = closed([[0, 2.76], [0.45, 2.75], [0.75, 2.72], [0.9, 2.68], [0.94, 2.8], [0.95, 3.15], [0.9, 3.4], [0.74, 3.52], [0.4, 3.55], [0, 3.56]]);
+/** The sky blue panel under the windscreen: its top following the screen's foot, tapering to a narrow rounded foot over the lamps. */
+const PANEL = closed([[0, 2.1], [0.36, 2.1], [0.56, 2.14], [0.72, 2.25], [0.83, 2.42], [0.9, 2.6], [0.9, 2.68], [0.75, 2.72], [0.45, 2.75], [0, 2.76]]);
 /** One of the vent's four slanted slats either side of the emblem. */
-const slat = (lat: number): Pt[] => [[lat, 2.16], [lat + 0.03, 2.16], [lat + 0.09, 2.3], [lat + 0.06, 2.3]];
+const slat = (lat: number): Pt[] => [[lat, 2.36], [lat + 0.03, 2.36], [lat + 0.09, 2.52], [lat + 0.06, 2.52]];
+
+/** A rounded-rectangle outline as convex decals (centre, half width, half height, corner radius, stroke): the CD emblem's frame. */
+function frameDecals(cl: number, cy: number, hw: number, hh: number, r: number, t: number): Pt[][] {
+  const out: Pt[][] = [
+    box(cl - hw + r, cl + hw - r, cy - hh, cy - hh + t), box(cl - hw + r, cl + hw - r, cy + hh - t, cy + hh),
+    box(cl - hw, cl - hw + t, cy - hh + r, cy + hh - r), box(cl + hw - t, cl + hw, cy - hh + r, cy + hh - r),
+  ];
+  const corners: Array<[number, number, number]> = [[cl + hw - r, cy + hh - r, 0], [cl - hw + r, cy + hh - r, Math.PI / 2], [cl - hw + r, cy - hh + r, Math.PI], [cl + hw - r, cy - hh + r, 1.5 * Math.PI]];
+  for (const [ox, oy, a0] of corners) for (let k = 0; k < 3; k++) {
+    const [a, e] = [a0 + (k / 3) * (Math.PI / 2), a0 + ((k + 1) / 3) * (Math.PI / 2)];
+    const p = (rr: number, q: number): Pt => [ox + rr * Math.cos(q), oy + rr * Math.sin(q)];
+    out.push([p(r - t, a), p(r, a), p(r, e), p(r - t, e)]);
+  }
+  return out;
+}
 
 const FACE: SeriesCabFace = {
-  dJoin: DJOIN, dSide: 2.6, reach: REACH, first: DOOR[0] + DJOIN, roofFrom: S, cols: [4, 2, 1, 1], tolerance: 0.05,
+  dJoin: DJOIN, dSide: 2.6, reach: REACH, first: DOOR[0] + DJOIN, roofFrom: S, cols: [2, 2, 1, 1], tolerance: 0.08,
   // the shark's profile: the navy skirt and the chin set back under the crash boxes, the hood's lip the
-  // foremost point over the lamps (1.92 m), then the hood leaning back ever more steeply over the
-  // windscreen (0.48 m back at its foot, 1.42 m at its head) and the display to the crown, reached 3.9 m
+  // foremost point over the lamps (1.98 m), then the hood leaning back ever more steeply over the
+  // windscreen (0.6 m back at its foot, 2.75 m up; 1.8 m at its head, 3.55 m) and the display to the crown, reached 3.9 m
   // behind the lip - a nose about 4 m long
   profile: PROFILE,
-  // in plan broad and squarish at the chin and the lamps, the hood rounding strongly over the windscreen
-  corner: [[0.32, 0.3], [1.45, 0.32], [1.92, 0.38], [2.35, 0.45], [2.6, 0.5], [3.0, 0.6], [3.4, 0.75], [3.56, 0.8], [3.7, 0.75], [3.8, 0.6], [3.88, 0.35], [C, 0.15]],
-  cornerDepth: [[0.32, 0.4], [1.45, 0.42], [1.92, 0.45], [2.35, 0.55], [2.6, 0.6], [3.0, 0.75], [3.4, 1.0], [3.56, 1.0], [3.7, 0.9], [3.8, 0.7], [3.88, 0.4], [C, 0.15]],
-  bulge: [[0.32, 0.06], [1.92, 0.14], [2.6, 0.22], [3.0, 0.2], [3.4, 0.12], [C, 0.03]],
-  rows: [...new Set([...PROFILE.map(([y]) => y), 0.43, 0.72, 0.79, 1.6, 1.75, 1.86, 1.95, 2.6, 2.76, 3.22, 3.41, 3.48])].sort((a, b) => a - b),
+  // in plan the chin rounded into the white cheeks, the hood one smooth helmet: head-on its outline at
+  // 3.0 m is +-1.23 m against the body's +-1.44 m and the windscreen (+-0.95 m) wraps round its corners,
+  // so the corners take almost the whole half width there, swept far back
+  corner: [[0.32, 0.42], [1.45, 0.45], [1.92, 0.55], [2.35, 0.75], [2.6, 0.9], [3.0, 1.05], [3.4, 1.15], [3.56, 1.1], [3.7, 0.95], [3.8, 0.7], [3.88, 0.4], [C, 0.15]],
+  cornerDepth: [[0.32, 0.75], [1.45, 0.8], [1.92, 0.85], [2.35, 1.0], [2.6, 1.15], [3.0, 1.35], [3.4, 1.45], [3.56, 1.35], [3.7, 1.1], [3.8, 0.8], [3.88, 0.45], [C, 0.15]],
+  bulge: [[0.32, 0.08], [1.92, 0.16], [2.6, 0.24], [3.0, 0.24], [3.4, 0.16], [C, 0.04]],
+  // the hood's rows close where it curves most (the screen and over it), the chin's few
+  rows: [...new Set([...PROFILE.map(([y]) => y), 0.43, 0.72, 0.79, 1.62, 1.78, 2.1, 2.76, 3.55])].sort((a, b) => a - b),
   // the face's bands: the yellow foot, the navy skirt, the white chin, the navy hood from its lip up
-  bands: () => [[0, 0.43, "yellow"], [0.43, 0.72, "navy"], [0.72, 0.79, "chinG"], [0.79, 1.86, "grey"], [1.86, 9, "navy"]],
-  lodBands: [[0, 0.43, "yellow"], [0.43, 0.72, "navy"], [0.72, 1.86, "grey"], [1.86, 2.6, "sky"], [2.6, 9, "navy"]],
+  bands: () => [[0, 0.43, "yellow"], [0.43, 0.72, "navy"], [0.72, 0.79, "chinG"], [0.79, 1.78, "grey"], [1.78, 9, "navy"]],
+  lodBands: [[0, 0.43, "yellow"], [0.43, 0.72, "navy"], [0.72, 1.78, "grey"], [1.78, 2.75, "sky"], [2.75, 9, "navy"]],
   fields: [
     // the open coupler recess between the crash boxes
     { mat: "recess", pts: box(-0.6, 0.6, 0.79, 1.6) },
     { mat: "sky", pts: PANEL },
     { mat: "screen", pts: SCREEN },
     // the destination display over the windscreen
-    { mat: "recess", pts: box(-0.68, 0.68, 3.43, 3.56) },
+    { mat: "recess", pts: box(-0.66, 0.66, 3.58, 3.72) },
   ],
-  decals: [0, 1, 2, 3].flatMap((k) => [{ mat: "navy", pts: slat(0.46 + k * 0.07) }, { mat: "navy", pts: mirror(slat(0.46 + k * 0.07)) }]),
+  decals: [
+    ...[0, 1, 2, 3].flatMap((k) => [{ mat: "navy", pts: slat(0.52 + k * 0.07), fine: 1 }, { mat: "navy", pts: mirror(slat(0.52 + k * 0.07)), fine: 1 }]),
+    // the CD emblem's rounded frame round its letters (0.56 by 0.3 m)
+    ...frameDecals(0, 2.53, 0.28, 0.15, 0.08, 0.035).map((pts, i) => ({ mat: "logoWhite", pts, fine: i < 4 ? 3 : 1 })),
+  ],
   panes: [],
-  lodGlass: { hw: 0.95, y: [2.6, 3.4] },
+  lodGlass: { hw: 0.95, y: [2.75, 3.55] },
   texts: [
-    { text: "CD", lat: 0, y: 2.22, h: 0.2, mat: "logoWhite" },
+    { text: "CD", lat: 0, y: 2.45, h: 0.16, mat: "logoWhite" },
   ],
-  number: { lat: -0.33, y: 2.02, h: 0.085, mat: "logoWhite" },
-  // the lamp housings under the hood's lip: the big headlight outside, two small lamps inside it
+  number: { lat: -0.33, y: 2.18, h: 0.085, mat: "logoWhite" },
+  // the lamp housings under the hood's lip (1.62 - 1.97 m): the big headlight outside, two small lamps inside it
   pods: [
-    { lat: 0.84, y: 1.85, w: 0.66, h: 0.24, r: 0.11, proud: 0.02, depth: 0.1, mat: "lampHouse", lamps: [[0.17, 0.09, "lampHead"], [-0.05, 0.065, "lampHead"], [-0.22, 0.04, "lampRed"]] },
-    { lat: -0.84, y: 1.85, w: 0.66, h: 0.24, r: 0.11, proud: 0.02, depth: 0.1, mat: "lampHouse", lamps: [[-0.17, 0.09, "lampHead"], [0.05, 0.065, "lampHead"], [0.22, 0.04, "lampRed"]] },
+    { lat: 0.84, y: 1.8, w: 0.66, h: 0.3, r: 0.13, proud: 0.02, depth: 0.1, mat: "lampHouse", lamps: [[0.17, 0.1, "lampHead"], [-0.05, 0.07, "lampHead"], [-0.22, 0.04, "lampRed"]] },
+    { lat: -0.84, y: 1.8, w: 0.66, h: 0.3, r: 0.13, proud: 0.02, depth: 0.1, mat: "lampHouse", lamps: [[-0.17, 0.1, "lampHead"], [0.05, 0.07, "lampHead"], [0.22, 0.04, "lampRed"]] },
   ],
-  roofLamp: [0, 3.66, 0.05],
+  roofLamp: [0, 3.82, 0.05],
   // the one big wiper, parked leaning left from its pivot right of the centre
-  wipers: [[[0.5, 2.63], [0.22, 3.3]]],
+  wipers: [[[0.5, 2.79], [0.22, 3.45]]],
   // the motor bogie's front wheels stand under the cab sides
   wheelCut: { d: 3.2, y: SKIRT_TOP },
 };
 
 /** The cab side window, a long raked trapezoid in the navy (d behind the tip): its front along the hood's edge, its head falling back. */
-const CAB_WINDOW = { front: [[2.6, 2.08], [3.5, 1.22]] as Pt[], back: [[2.6, 2.08], [2.76, 3.42], [3.22, 3.47], [3.36, 2.4], [3.5, 1.28]] as Pt[] };
+const CAB_WINDOW = { front: [[2.6, 2.08], [3.45, 1.24]] as Pt[], back: [[2.6, 2.08], [2.76, 3.42], [3.45, 3.42]] as Pt[] };
 
 /** The CD (Najbrt) delivery livery. */
 function najbrt(): ShinkansenLivery {
@@ -147,8 +173,10 @@ function najbrt(): ShinkansenLivery {
     endSweeps: [
       // the navy round the cab side window: from the face back to the sky blue's rounded front
       { mat: "navy", face: true, front: [[LINE[0], -9], [3.48, -9]], back: [[LINE[0], 3.9], [1.85, 3.9], [1.86, 4.75], [2.0, 4.3], [2.2, 3.85], [2.5, 3.55], [2.8, 3.47], [3.48, 3.45]], top: 3.5 },
-      // the white cheek: from the hood's edge back to the swoosh falling from the window's front to the navy line
-      { mat: "grey", face: true, front: [[SKIRT_TOP, -9], [1.84, -9], [1.86, 0.55], [2.0, 0.7], [2.35, 1.0], [2.85, 1.3], [3.4, 1.26]], back: [[SKIRT_TOP, 3.9], [LINE[0], 3.9], [1.76, 3.4], [1.9, 2.5], [2.14, 2.15], [2.45, 1.95], [2.73, 1.75], [3.4, 1.28]], top: 3.5 },
+      // the white chin and cheeks wrapping round the face's corners under the lamps, back to the swoosh
+      { mat: "grey", face: true, front: [[SKIRT_TOP, -9], [1.76, -9], [1.78, 0.75], [1.98, 0.93]], back: [[SKIRT_TOP, 3.9], [LINE[0], 3.9], [1.76, 3.4], [1.9, 2.5], [1.98, 2.35]] },
+      // above the lamps only on the cab sides under the hood (the face and its corners stay the hood's navy)
+      { mat: "grey", front: [[1.98, 0.93], [2.35, 1.2], [2.85, 1.45], [3.4, 1.3]], back: [[1.98, 2.35], [2.14, 2.15], [2.45, 1.95], [2.73, 1.75], [3.4, 1.28]], top: 3.5 },
       // the cab side window (its black frame merges with the navy round it)
       { mat: "screen", face: true, ...CAB_WINDOW, top: 3.55 },
     ],
@@ -207,8 +235,8 @@ function sharkFittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, c
     const [g0, g1] = span(9.3, 11.3);
     for (const sd of [1, -1]) {
       sidePanel(m, b, X, sd, "grille", g0, g1, 0.5, 0.92, 0.004, 0.02);
-      for (let k = 1; k < 7; k++) {
-        const y = 0.5 + (0.42 * k) / 7;
+      for (let k = 1; k < 4; k++) {
+        const y = 0.5 + (0.42 * k) / 4;
         sidePanel(m, b, X, sd, "recess", g0 + 0.05, g1 - 0.05, y - 0.008, y + 0.008, 0.008, 0.004);
       }
     }
