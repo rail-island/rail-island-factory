@@ -1,14 +1,14 @@
 # Skoda RegioPanter family (CD 640, 650, 660)
 
-**Covers** - the three Czech Railways classes of the Skoda RegioPanter family on the series kit: CD 640 RegioPanter (three cars), CD 650 RegioPanter (two cars) and CD 660 InterPanter (three or five cars); their shared face, body and paint, each class's layouts, figures with sources, photo measurements and what still differs.
-**Code** - `generator/skoda7ev.ts` (`CD640_DESIGN`, `CD650_DESIGN`, `CD660_DESIGN`, `PANTER_FACE`), registered in `generator/czModern.ts`; `generator/strokeFont.ts` (the `d` glyph); `assets/cd-640/`, `assets/cd-650/`, `assets/cd-660/`
+**Covers** - the Skoda RegioPanter family of Czech Railways as one design on the series kit, `proc-vehicle-cd-640` "CD RegioPanter / InterPanter", whose `variant` is the class: CD 640 RegioPanter (three cars), CD 650 RegioPanter (two cars) and CD 660 InterPanter (three or five cars); the parameters, the shared face, body and paint, each class's layouts, figures with sources, photo measurements and what still differs.
+**Code** - `generator/skoda7ev.ts` (`CD_PANTER_DESIGN`, `PANTER_PARAMS`, `cdPanter`, the classes `CD640`, `CD650`, `CD660`, `PANTER_FACE`), registered in `generator/czModern.ts`; `generator/strokeFont.ts` (the `d` glyph); `assets/cd-640/`, `assets/cd-650/`, `assets/cd-660/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [austria-units.md](austria-units.md) (the Cityjet 4744, built the same way), [czech-emus.md](czech-emus.md), [traffic.md](traffic.md), [../site/openttd-export.md](../site/openttd-export.md)
 
 ## The family
 
 | | CD 640 RegioPanter | CD 650 RegioPanter | CD 660 InterPanter |
 |---|---|---|---|
-| Id | `proc-vehicle-cd-640` | `proc-vehicle-cd-650` | `proc-vehicle-cd-660` |
+| `variant` | `cd640` (default) | `cd650` | `cd660` |
 | Factory type | Skoda 7Ev | Skoda 7Ev | Skoda 10Ev (the long-distance 7Ev) |
 | In service | 2012 | 2012 | 2015 |
 | Cars | 640 + 642 + 641 | 650 + 651 | 660.0 + 662.0 + 661.0; 660.1 + 662.1 + 064.1 + 662.2 + 661.1 |
@@ -18,7 +18,7 @@
 | Seats | 234 (+273 standing) | 140 (+50) | 200 / 350 |
 | Doors a side | two a car | two a car | one a car |
 | `unit` | endCar, middleCar, train | endCar, train | endCar, middleCar, train |
-| `cars` | 3 (no choice) | 2 (no choice) | 3, 4, 5 (default 3) |
+| `cars` | - (3) | - (2) | 3, 4, 5 with `train` (default 3) |
 | Running numbers | 640 006-3 / 641 006-2 | 650 005-2 / 651 005-1 | 660 002-7 / 661 002-6 |
 
 Figures: cs.wikipedia "RegioPanter" and "InterPanter" (infoboxes): width 2,820 mm, height 4,260 mm (over the
@@ -27,6 +27,23 @@ under its cab or front end, a trailer bogie under the other), doors 1,500 mm cle
 one pantograph on one end car (the others fed through a roof cable). The end cars are 26.45 m and the
 intermediate cars 26.5 m over the couplers (the 650's 52.9 m halved; 79.4 - 52.9; (132.4 - 79.4) / 3). The
 InterPanter's 064.1 middle car has no motor bogie; it is drawn as the 662 (the body is the same).
+
+## Parameters
+
+One design, `proc-vehicle-cd-640` (the three classes were designs of their own until the drafts were merged,
+2026-11; the 650's and 660's ids and OpenTTD entries were removed, not aliased, as no game file held them):
+
+- `variant` ("Variant"): `cd640` "640 RegioPanter" (default), `cd650` "650 RegioPanter", `cd660`
+  "660 InterPanter" (verbatim titles).
+- `unit` ("Car"): `endCar` (default; the pantograph car leading), `middleCar` (not on the 650), `train`.
+- `cars` ("Cars"), only on the 660: `3` (default), `4` and `5` with `unit` `train` (the 660.0 and the
+  660.1, four between them by the kit's rule). The 640's train is three cars, the 650's two.
+
+Each class is its own `ShinkansenSeries`; `cdPanter` hands the selection to the kit with the class's own
+`unit` and `cars`, so every variant builds byte-identically to the class's former design (hashes of every
+car and train, full and distant model, compared before and after the merge). The game figures, seats,
+OpenTTD presets (each class's end and middle car) and formations (`3 cars`, `2 cars 650`, `5 cars 660`) and
+the 660's year (2015, `yearVariants`) are keyed by the `variant`.
 
 ## Built on
 

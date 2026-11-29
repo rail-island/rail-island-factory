@@ -17,7 +17,7 @@ from the registry module (test/designSourceExports.test.ts).
 | Design | Module | Document |
 |---|---|---|
 | `proc-vehicle-cd-380` CD 380 (Skoda 109E, also ZSSK 381) | `cd380.ts` | [cd-380.md](cd-380.md) |
-| `proc-vehicle-cd-640`, `-650` RegioPanter, `-660` InterPanter (Skoda 7Ev) | `skoda7ev.ts` | [skoda-7ev.md](skoda-7ev.md) |
+| `proc-vehicle-cd-640` CD RegioPanter / InterPanter (Skoda 7Ev, 10Ev): one design, the class 640, 650 or 660 its `variant` | `skoda7ev.ts` | [skoda-7ev.md](skoda-7ev.md) |
 | `proc-vehicle-cd-comfortjet` CD ComfortJet (Siemens Viaggio Comfort) | `cdComfortJet.ts` | [cd-comfortjet.md](cd-comfortjet.md) |
 | `proc-vehicle-leo-express-480` LEO Express 480 (Stadler FLIRT) | `leoExpress480.ts` | [leo-express-480.md](leo-express-480.md) |
 | `proc-vehicle-cd-814` CD 814 / 914 / 014 Regionova | `cd814.ts` | [cd-814.md](cd-814.md) |

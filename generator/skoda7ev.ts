@@ -11,12 +11,14 @@
 // the navy skirt with its light-grey line, navy doors, the yellow first-class line. One single-arm
 // pantograph, on one end car over its inner bogie. Matched to the photographs in assets/cd-640/,
 // assets/cd-650/ and assets/cd-660/ (SOURCES.md). See docs/models/skoda-7ev.md.
+// One design (`proc-vehicle-cd-640`): the class is its `variant`, each class a series of its own.
 //
 // Heights over the rail; d behind the face's tip on the face, in the end car's sweeps and in the
 // comments, else d behind the body's front end (the face's join on an end car).
 
 import type { MeshBuilder } from "./meshBuilder.ts";
-import type { ParamValues, ProceduralDesign } from "./design.ts";
+import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
+import { enumParam } from "./emuParts.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
@@ -316,13 +318,75 @@ const P640 = seriesParams(CD640);
 const P650 = seriesParams(CD650);
 const P660 = seriesParams(CD660);
 
-export function cd640(v?: ParamValues): MeshBuilder { return buildSeries(CD640, P640, v); }
-export function cd640Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CD640, P640, v); }
-export function cd650(v?: ParamValues): MeshBuilder { return buildSeries(CD650, P650, v); }
-export function cd650Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CD650, P650, v); }
-export function cd660(v?: ParamValues): MeshBuilder { return buildSeries(CD660, P660, v); }
-export function cd660Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CD660, P660, v); }
+/** The classes as values of the one design's `variant`: each its series and the kit's own parameters. */
+const TYPES = {
+  cd640: { series: CD640, params: P640, title: "640 RegioPanter" },
+  cd650: { series: CD650, params: P650, title: "650 RegioPanter" },
+  cd660: { series: CD660, params: P660, title: "660 InterPanter" },
+} as const;
+type PanterType = keyof typeof TYPES;
 
-export const CD640_DESIGN: ProceduralDesign = seriesDesign("proc-vehicle-cd-640", "CD 640 RegioPanter", CD640, P640, cd640, cd640Lod, "cd-640", "uic");
-export const CD650_DESIGN: ProceduralDesign = seriesDesign("proc-vehicle-cd-650", "CD 650 RegioPanter", CD650, P650, cd650, cd650Lod, "cd-650", "uic");
-export const CD660_DESIGN: ProceduralDesign = seriesDesign("proc-vehicle-cd-660", "CD 660 InterPanter", CD660, P660, cd660, cd660Lod, "cd-660", "uic");
+/**
+ * The one design's parameters: the class (`variant`), then the car (`unit`; the 650 has no middle car),
+ * then the 660's train length (3 the 660.0, 5 the 660.1, 4 offered between them; the kit's rule) - only
+ * on the 660, whose end and middle cars are the same at every length, so only its full train offers more.
+ */
+export const PANTER_PARAMS: ParamSpec[] = [
+  enumParam("variant", "Variant", Object.fromEntries(Object.entries(TYPES).map(([k, t]) => [k, t.title]))),
+  {
+    name: "unit", title: "Car", default: "endCar",
+    values: [
+      { value: "endCar", title: "End car" },
+      { value: "middleCar", title: "Middle car", when: { name: "variant", values: ["cd640", "cd660"] } },
+      { value: "train", title: "Full train" },
+    ],
+  },
+  {
+    name: "cars", title: "Cars", default: "3", when: { name: "variant", values: ["cd660"] },
+    values: [
+      { value: "3", title: "3 cars" },
+      { value: "4", title: "4 cars", when: { name: "unit", values: ["train"] } },
+      { value: "5", title: "5 cars", when: { name: "unit", values: ["train"] } },
+    ],
+  },
+];
+
+/** The class's series and its own kit values for a selection of the one design. */
+function panterSelection(v?: ParamValues): { series: ShinkansenSeries; params: ParamSpec[]; values: ParamValues } {
+  const p = resolveParams(PANTER_PARAMS, v);
+  const t = TYPES[p.variant as PanterType];
+  return { series: t.series, params: t.params, values: { unit: p.unit!, ...(p.cars && p.unit === "train" ? { cars: p.cars } : {}) } };
+}
+
+export function cdPanter(v?: ParamValues): MeshBuilder { const s = panterSelection(v); return buildSeries(s.series, s.params, s.values); }
+export function cdPanterLod(v?: ParamValues): MeshBuilder { const s = panterSelection(v); return buildSeriesLod(s.series, s.params, s.values); }
+
+/**
+ * The game's figures of every selection: each class's own (the kit's per car and train), keyed by the one
+ * design's non-default values, matched exactly (docs/models/game-properties.md).
+ */
+function panterGame(): GameProperties {
+  const gameOf = (s: ShinkansenSeries, p: ParamSpec[]) => seriesDesign("x", "x", s, p, cdPanter, cdPanterLod, "cd-640", "uic").game!;
+  const base = gameOf(CD640, P640);
+  const variants: NonNullable<GameProperties["variants"]> = [];
+  for (const [key, t] of Object.entries(TYPES)) {
+    const g = gameOf(t.series, t.params);
+    for (const o of [{ params: {} as ParamValues }, ...(g.variants ?? [])] as NonNullable<GameProperties["variants"]>) {
+      const unit = o.params.unit ?? "endCar";
+      const cars = key === "cd660" && unit === "train" ? (o.params.cars ?? "3") : "3";
+      const sel: ParamValues = { ...(key !== "cd640" ? { variant: key } : {}), ...(unit !== "endCar" ? { unit } : {}), ...(cars !== "3" ? { cars } : {}) };
+      const fig = { weight: o.weight ?? g.weight, power: o.power ?? g.power, maxspeed: o.maxspeed ?? g.maxspeed };
+      const diff = Object.fromEntries(Object.entries(fig).filter(([k, val]) => val !== base[k as keyof typeof fig]));
+      if (Object.keys(sel).length && Object.keys(diff).length) variants.push({ params: sel, ...diff });
+    }
+  }
+  return { weight: base.weight, power: base.power, maxspeed: base.maxspeed, accel: base.accel, variants };
+}
+
+/** The RegioPanter family as one design: the class a parameter, its cars and trains the kit's. */
+export const CD_PANTER_DESIGN: ProceduralDesign = {
+  ...seriesDesign("proc-vehicle-cd-640", "CD RegioPanter / InterPanter", CD640, P640, cdPanter, cdPanterLod, "cd-640", "uic"),
+  params: PANTER_PARAMS,
+  game: panterGame(),
+  references: ["cd-640", "cd-650", "cd-660"],
+};

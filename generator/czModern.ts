@@ -3,7 +3,7 @@
 // See docs/models/czech-modern-trains.md.
 import type { ProceduralDesign } from "./design.ts";
 import { CD380 } from "./cd380.ts";
-import { CD640_DESIGN, CD650_DESIGN, CD660_DESIGN } from "./skoda7ev.ts";
+import { CD_PANTER_DESIGN } from "./skoda7ev.ts";
 import { COMFORTJET_DESIGN } from "./cdComfortJet.ts";
 import { LEO_EXPRESS_480_DESIGN } from "./leoExpress480.ts";
 import { CD814_DESIGN } from "./cd814.ts";
@@ -27,7 +27,7 @@ export { cd841, cd841Lod } from "./cd841.ts";
 export { cd847, cd847Lod } from "./cd847.ts";
 export { cd842, cd842Lod } from "./cd842.ts";
 export { pragueMetroM1, pragueMetroM1Lod } from "./pragueMetroM1.ts";
-export { cd640, cd640Lod, cd650, cd650Lod, cd660, cd660Lod } from "./skoda7ev.ts";
+export { cdPanter, cdPanterLod } from "./skoda7ev.ts";
 export { cdComfortJet, cdComfortJetLod } from "./cdComfortJet.ts";
 export { leoExpress480, leoExpress480Lod } from "./leoExpress480.ts";
 export { cd814, cd814Lod } from "./cd814.ts";
@@ -39,7 +39,7 @@ export { pragueMetro8171m, pragueMetro8171mLod } from "./pragueMetro8171m.ts";
 
 export const CZ_MODERN: ProceduralDesign[] = [
   CD380,
-  CD640_DESIGN, CD650_DESIGN, CD660_DESIGN,
+  CD_PANTER_DESIGN,
   COMFORTJET_DESIGN,
   LEO_EXPRESS_480_DESIGN,
   CD814_DESIGN,

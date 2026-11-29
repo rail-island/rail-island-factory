@@ -756,27 +756,17 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
   // Czechia, the Skoda RegioPanter family (docs/models/skoda-7ev.md)
   "proc-vehicle-cd-640": {
     seats: 76,
-    source: "cs.wikipedia RegioPanter: CD 640 234 seats and 273 standing places in three cars; about 76 an end car (9 first class in the pantograph car), 82 the middle car",
+    source: "cs.wikipedia RegioPanter: CD 640 234 seats and 273 standing places in three cars (about 76 an end car, 9 first class in the pantograph car, 82 the middle car); CD 650 140 seats and 50 standing in two cars (the later 650s up to 180); cs.wikipedia InterPanter: 200 seats in the three-car 660.0, 350 in the five-car 660.1 (about 66 an end car, 68 - 73 an intermediate car)",
     variants: [
       { params: { unit: "middleCar" }, seats: 82 },
       { params: { unit: "train" }, seats: 234 },
-    ],
-  },
-  "proc-vehicle-cd-650": {
-    seats: 70,
-    source: "cs.wikipedia RegioPanter: CD 650 140 seats and 50 standing places in two cars (the later 650s up to 180)",
-    variants: [
-      { params: { unit: "train" }, seats: 140 },
-    ],
-  },
-  "proc-vehicle-cd-660": {
-    seats: 66,
-    source: "cs.wikipedia InterPanter: 200 seats in the three-car 660.0, 350 in the five-car 660.1; about 66 an end car, 68 - 73 an intermediate car",
-    variants: [
-      { params: { unit: "middleCar" }, seats: 70 },
-      { params: { unit: "train" }, seats: 200 },
-      { params: { unit: "train", cars: "4" }, seats: 275 },
-      { params: { unit: "train", cars: "5" }, seats: 350 },
+      { params: { variant: "cd650" }, seats: 70 },
+      { params: { variant: "cd650", unit: "train" }, seats: 140 },
+      { params: { variant: "cd660" }, seats: 66 },
+      { params: { variant: "cd660", unit: "middleCar" }, seats: 70 },
+      { params: { variant: "cd660", unit: "train" }, seats: 200 },
+      { params: { variant: "cd660", unit: "train", cars: "4" }, seats: 275 },
+      { params: { variant: "cd660", unit: "train", cars: "5" }, seats: 350 },
     ],
   },
   "proc-vehicle-cd-comfortjet": {
