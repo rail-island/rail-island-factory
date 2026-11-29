@@ -578,6 +578,7 @@
     "proc-vehicle-raj-hopper-wagon": 22,
     "proc-vehicle-ratp-mi09": 190,
     "proc-vehicle-reefer-semi-truck": 59,
+    "proc-vehicle-regiojet-astra-coach": 875,
     "proc-vehicle-renault-magnum": 367,
     "proc-vehicle-renault-pr100": 460,
     "proc-vehicle-renault-t": 366,
@@ -3775,6 +3776,10 @@
       "proc-vehicle-ratp-mi09?unit=middleCar": {
         "id": 6602,
         "size": 6
+      },
+      "proc-vehicle-regiojet-astra-coach?": {
+        "id": 11572,
+        "size": 8
       },
       "proc-vehicle-renfe-141f?": {
         "id": 7866,

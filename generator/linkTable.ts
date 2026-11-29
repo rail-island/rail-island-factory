@@ -402,6 +402,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: 006b 12.10 TMW 09.12.20.jpg", url: "https://commons.wikimedia.org/wiki/File:006b_12.10_TMW_09.12.20.jpg" },
     { title: "Wikimedia Commons: CFR 142.050 Werkfoto.jpg", url: "https://commons.wikimedia.org/wiki/File:CFR_142.050_Werkfoto.jpg" },
   ],
+  "proc-vehicle-regiojet-astra-coach": [
+    { title: "Wikipedia (cs): RegioJet", url: "https://cs.wikipedia.org/wiki/RegioJet" },
+    { title: "Wikimedia Commons: Bmpz Astra Regiojet", url: "https://commons.wikimedia.org/wiki/Category:Bmpz_Astra_Regiojet" },
+    { title: "Railvolution: RegioJet's first ASTRA-built carriage on test in Faurei", url: "https://www.railvolution.net/news/regiojet-s-first-astra-built-carriage-on-test-in-faurei" },
+  ],
   "proc-vehicle-obb-cityshuttle-dd": [
     { title: "Wikipedia (de): OBB Nahverkehrs-Doppelstockwagen", url: "https://de.wikipedia.org/wiki/%C3%96BB_Nahverkehrs-Doppelstockwagen" },
     { title: "Wikimedia Commons: 2018-07-14 AT Wien 12 Meidling, Wien Meidling, OBB 86-33 102-3 (49104473828).jpg", url: "https://commons.wikimedia.org/wiki/File:2018-07-14_AT_Wien_12_Meidling,_Wien_Meidling,_%C3%96BB_86-33_102-3_(49104473828).jpg" },
