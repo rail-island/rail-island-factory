@@ -176,6 +176,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Well car", url: "https://en.wikipedia.org/wiki/Well_car" },
   ],
   "proc-vehicle-vectron": [{ title: "Wikipedia: Siemens Vectron", url: "https://en.wikipedia.org/wiki/Siemens_Vectron" }],
+  "proc-vehicle-cd-380": [
+    { title: "Wikipedia: CD-Baureihe 380 (German)", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_380" },
+    { title: "Wikimedia Commons: CZ Class 380", url: "https://commons.wikimedia.org/wiki/Category:CZ_Class_380" },
+    { title: "Wikimedia Commons: SK Class 381", url: "https://commons.wikimedia.org/wiki/Category:SK_Class_381" },
+  ],
   // the eight countries' trains (docs/specs/2026-11-05-trains-of-eight-countries.md): the class's article and the photographs' Commons pages
   "proc-vehicle-br-9f": [{ title: "Wikipedia: BR Standard Class 9F", url: "https://en.wikipedia.org/wiki/BR_Standard_Class_9F" }],
   "proc-vehicle-br-class-142": [{ title: "Wikipedia: British Rail Class 142", url: "https://en.wikipedia.org/wiki/British_Rail_Class_142" }],
