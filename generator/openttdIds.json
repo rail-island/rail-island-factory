@@ -127,10 +127,12 @@
     "proc-vehicle-cd-180": 44,
     "proc-vehicle-cd-230": 8,
     "proc-vehicle-cd-263": 9,
+    "proc-vehicle-cd-380": 875,
     "proc-vehicle-cd-451": 97,
     "proc-vehicle-cd-460": 98,
     "proc-vehicle-cd-470": 99,
     "proc-vehicle-cd-471": 83,
+    "proc-vehicle-cd-640": 876,
     "proc-vehicle-cd-680": 84,
     "proc-vehicle-cd-704": 51,
     "proc-vehicle-cd-710": 52,
@@ -142,7 +144,17 @@
     "proc-vehicle-cd-781": 87,
     "proc-vehicle-cd-810": 100,
     "proc-vehicle-cd-812": 101,
+    "proc-vehicle-cd-814": 881,
+    "proc-vehicle-cd-841": 885,
+    "proc-vehicle-cd-842": 887,
     "proc-vehicle-cd-843": 102,
+    "proc-vehicle-cd-844": 882,
+    "proc-vehicle-cd-847": 886,
+    "proc-vehicle-cd-cargo-744": 883,
+    "proc-vehicle-cd-cargo-753-7": 884,
+    "proc-vehicle-cd-cargo-eanos": 888,
+    "proc-vehicle-cd-cargo-habbillns": 893,
+    "proc-vehicle-cd-comfortjet": 879,
     "proc-vehicle-cd-green-white-coach": 18,
     "proc-vehicle-cd-y-coach": 115,
     "proc-vehicle-cessna-172": 603,
@@ -431,6 +443,7 @@
     "proc-vehicle-legacy-covered-wagon": 1,
     "proc-vehicle-legacy-heavy-wagon": 3,
     "proc-vehicle-legacy-open-wagon": 2,
+    "proc-vehicle-leo-express-480": 880,
     "proc-vehicle-let-l410": 588,
     "proc-vehicle-leyland-atlantean": 446,
     "proc-vehicle-leyland-national": 325,
@@ -490,6 +503,7 @@
     "proc-vehicle-melbourne-e-class": 813,
     "proc-vehicle-melbourne-w-class": 811,
     "proc-vehicle-mercedes-atego-1224": 62,
+    "proc-vehicle-metrans-sggmrss": 892,
     "proc-vehicle-metro-81-71": 96,
     "proc-vehicle-mgb-hge442": 240,
     "proc-vehicle-mil-mi8": 618,
@@ -571,6 +585,8 @@
     "proc-vehicle-plaxton-panorama": 448,
     "proc-vehicle-praga-rv": 61,
     "proc-vehicle-praga-v3s": 376,
+    "proc-vehicle-prague-metro-81-71m": 890,
+    "proc-vehicle-prague-metro-m1": 889,
     "proc-vehicle-proterra-catalyst": 498,
     "proc-vehicle-prr-gg1": 127,
     "proc-vehicle-prr-k4s": 130,
@@ -578,6 +594,7 @@
     "proc-vehicle-raj-hopper-wagon": 22,
     "proc-vehicle-ratp-mi09": 190,
     "proc-vehicle-reefer-semi-truck": 59,
+    "proc-vehicle-regiojet-astra-coach": 891,
     "proc-vehicle-renault-magnum": 367,
     "proc-vehicle-renault-pr100": 460,
     "proc-vehicle-renault-t": 366,
@@ -1314,6 +1331,14 @@
         "id": 624,
         "size": 16
       },
+      "proc-vehicle-cd-380?": {
+        "id": 11584,
+        "size": 6
+      },
+      "proc-vehicle-cd-380?livery=zssk": {
+        "id": 11590,
+        "size": 6
+      },
       "proc-vehicle-cd-451?": {
         "id": 2672,
         "size": 16
@@ -1385,6 +1410,38 @@
       "proc-vehicle-cd-471?variant=cdBlue": {
         "id": 2256,
         "size": 16
+      },
+      "proc-vehicle-cd-640?": {
+        "id": 11596,
+        "size": 8
+      },
+      "proc-vehicle-cd-640?formation=2 cars 650": {
+        "id": 12106,
+        "size": 16
+      },
+      "proc-vehicle-cd-640?formation=3 cars": {
+        "id": 11612,
+        "size": 24
+      },
+      "proc-vehicle-cd-640?formation=5 cars 660": {
+        "id": 12122,
+        "size": 32
+      },
+      "proc-vehicle-cd-640?unit=middleCar": {
+        "id": 11604,
+        "size": 8
+      },
+      "proc-vehicle-cd-640?unit=middleCar&variant=cd660": {
+        "id": 12098,
+        "size": 8
+      },
+      "proc-vehicle-cd-640?variant=cd650": {
+        "id": 12082,
+        "size": 8
+      },
+      "proc-vehicle-cd-640?variant=cd660": {
+        "id": 12090,
+        "size": 8
       },
       "proc-vehicle-cd-680?": {
         "id": 2304,
@@ -1458,6 +1515,10 @@
         "id": 2448,
         "size": 16
       },
+      "proc-vehicle-cd-750?livery=cdCargo7537": {
+        "id": 12076,
+        "size": 6
+      },
       "proc-vehicle-cd-771?": {
         "id": 2560,
         "size": 16
@@ -1506,6 +1567,50 @@
         "id": 2992,
         "size": 16
       },
+      "proc-vehicle-cd-814?": {
+        "id": 11834,
+        "size": 4
+      },
+      "proc-vehicle-cd-814?formation=Regionova Trio, 3 cars": {
+        "id": 11858,
+        "size": 12
+      },
+      "proc-vehicle-cd-814?formation=Regionova, 2 cars": {
+        "id": 11850,
+        "size": 8
+      },
+      "proc-vehicle-cd-814?livery=cdBlue": {
+        "id": 11846,
+        "size": 4
+      },
+      "proc-vehicle-cd-814?unit=drivingTrailer": {
+        "id": 11838,
+        "size": 4
+      },
+      "proc-vehicle-cd-814?unit=trailer": {
+        "id": 11842,
+        "size": 4
+      },
+      "proc-vehicle-cd-841?": {
+        "id": 11898,
+        "size": 8
+      },
+      "proc-vehicle-cd-841?livery=cd840": {
+        "id": 11906,
+        "size": 8
+      },
+      "proc-vehicle-cd-841?livery=hzl": {
+        "id": 11914,
+        "size": 8
+      },
+      "proc-vehicle-cd-842?": {
+        "id": 11940,
+        "size": 8
+      },
+      "proc-vehicle-cd-842?livery=cdBlue": {
+        "id": 11948,
+        "size": 8
+      },
       "proc-vehicle-cd-843?": {
         "id": 3040,
         "size": 16
@@ -1525,6 +1630,68 @@
       "proc-vehicle-cd-843?unit=trailer": {
         "id": 3056,
         "size": 16
+      },
+      "proc-vehicle-cd-844?": {
+        "id": 11870,
+        "size": 6
+      },
+      "proc-vehicle-cd-844?formation=2 cars": {
+        "id": 11876,
+        "size": 12
+      },
+      "proc-vehicle-cd-847?": {
+        "id": 11922,
+        "size": 6
+      },
+      "proc-vehicle-cd-847?formation=2 cars": {
+        "id": 11928,
+        "size": 12
+      },
+      "proc-vehicle-cd-cargo-744?": {
+        "id": 11888,
+        "size": 4
+      },
+      "proc-vehicle-cd-cargo-753-7?": {
+        "id": 11892,
+        "size": 6,
+        "retired": true
+      },
+      "proc-vehicle-cd-cargo-eanos?": {
+        "id": 11956,
+        "size": 4,
+        "retired": true
+      },
+      "proc-vehicle-cd-cargo-habbillns?": {
+        "id": 12060,
+        "size": 6
+      },
+      "proc-vehicle-cd-cargo-habbillns?livery=cd": {
+        "id": 12066,
+        "size": 6
+      },
+      "proc-vehicle-cd-comfortjet?": {
+        "id": 11708,
+        "size": 8
+      },
+      "proc-vehicle-cd-comfortjet?formation=8 cars": {
+        "id": 11748,
+        "size": 32
+      },
+      "proc-vehicle-cd-comfortjet?unit=bikeCar": {
+        "id": 11740,
+        "size": 8
+      },
+      "proc-vehicle-cd-comfortjet?unit=firstClass": {
+        "id": 11716,
+        "size": 8
+      },
+      "proc-vehicle-cd-comfortjet?unit=middleCar": {
+        "id": 11732,
+        "size": 8
+      },
+      "proc-vehicle-cd-comfortjet?unit=restaurant": {
+        "id": 11724,
+        "size": 8
       },
       "proc-vehicle-cd-green-white-coach?": {
         "id": 832,
@@ -2504,6 +2671,10 @@
         "id": 976,
         "size": 16
       },
+      "proc-vehicle-eas-open-wagon?type=eanos": {
+        "id": 12072,
+        "size": 4
+      },
       "proc-vehicle-eir-fairy-queen?": {
         "id": 9084,
         "size": 4
@@ -3068,6 +3239,22 @@
         "id": 304,
         "size": 16
       },
+      "proc-vehicle-leo-express-480?": {
+        "id": 11780,
+        "size": 8
+      },
+      "proc-vehicle-leo-express-480?formation=5 cars": {
+        "id": 11802,
+        "size": 32
+      },
+      "proc-vehicle-leo-express-480?livery=orange": {
+        "id": 11794,
+        "size": 8
+      },
+      "proc-vehicle-leo-express-480?unit=middleCar": {
+        "id": 11788,
+        "size": 6
+      },
       "proc-vehicle-lms-black-five?": {
         "id": 8566,
         "size": 4
@@ -3143,6 +3330,10 @@
       "proc-vehicle-mav-mdmot?unit=trailerBx": {
         "id": 3568,
         "size": 16
+      },
+      "proc-vehicle-metrans-sggmrss?": {
+        "id": 12052,
+        "size": 8
       },
       "proc-vehicle-metro-81-71?": {
         "id": 2608,
@@ -3732,6 +3923,30 @@
         "id": 4982,
         "size": 6
       },
+      "proc-vehicle-prague-metro-81-71m?": {
+        "id": 12002,
+        "size": 6
+      },
+      "proc-vehicle-prague-metro-81-71m?formation=5 cars": {
+        "id": 12014,
+        "size": 30
+      },
+      "proc-vehicle-prague-metro-81-71m?unit=middleCar": {
+        "id": 12008,
+        "size": 6
+      },
+      "proc-vehicle-prague-metro-m1?": {
+        "id": 11960,
+        "size": 6
+      },
+      "proc-vehicle-prague-metro-m1?formation=5 cars": {
+        "id": 11972,
+        "size": 30
+      },
+      "proc-vehicle-prague-metro-m1?unit=middleCar": {
+        "id": 11966,
+        "size": 6
+      },
       "proc-vehicle-prr-gg1?": {
         "id": 4770,
         "size": 6
@@ -3775,6 +3990,10 @@
       "proc-vehicle-ratp-mi09?unit=middleCar": {
         "id": 6602,
         "size": 6
+      },
+      "proc-vehicle-regiojet-astra-coach?": {
+        "id": 12044,
+        "size": 8
       },
       "proc-vehicle-renfe-141f?": {
         "id": 7866,
@@ -4670,9 +4889,17 @@
         "id": 1968,
         "size": 16
       },
+      "proc-vehicle-vectron?livery=cdCargo383": {
+        "id": 11572,
+        "size": 6
+      },
       "proc-vehicle-vectron?livery=cdWhite": {
         "id": 2000,
         "size": 16
+      },
+      "proc-vehicle-vectron?livery=metrans383": {
+        "id": 11578,
+        "size": 6
       },
       "proc-vehicle-vectron?livery=regiojet": {
         "id": 1984,

@@ -40,8 +40,18 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-budd-rdc": [
     { title: "Wikipedia: Budd Rail Diesel Car", url: "https://en.wikipedia.org/wiki/Budd_Rail_Diesel_Car" },
   ],
+  "proc-vehicle-cd-814": [
+    { title: "Wikipedia (cs): Motorova jednotka 814", url: "https://cs.wikipedia.org/wiki/%C4%8CD_%C5%99ada_814" },
+    { title: "Wikipedia (de): CD-Baureihe 814", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_814" },
+    { title: "Wikipedia: CD Class 814", url: "https://en.wikipedia.org/wiki/%C4%8CD_Class_814" },
+  ],
   "proc-vehicle-cta-5000": [
     { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
+  ],
+  "proc-vehicle-eas-open-wagon": [
+    { title: "Rail Cargo Group: Eanos 5376, 5377, 5380 fact sheet", url: "https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf" },
+    { title: "Wikimedia Commons: Open railway wagons Eanos", url: "https://commons.wikimedia.org/wiki/Category:Open_railway_wagons_Eanos" },
+    { title: "Zdopravy.cz: CD Cargo buys 700 wagons for coal and timber", url: "https://zdopravy.cz/cd-cargo-koupi-700-vagonu-na-uhli-a-drevo-pujde-o-kombinaci-ojetych-a-novych-vozu-7736/" },
   ],
   "proc-vehicle-emd-f7": [
     { title: "Wikipedia: EMD F7", url: "https://en.wikipedia.org/wiki/EMD_F7" },
@@ -129,8 +139,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-pioneer-zephyr": [
     { title: "Wikipedia: Pioneer Zephyr", url: "https://en.wikipedia.org/wiki/Pioneer_Zephyr" },
   ],
+  "proc-vehicle-prague-metro-m1": [{ title: "Wikipedia (cs): Souprava metra M1", url: "https://cs.wikipedia.org/wiki/Souprava_metra_M1" }, { title: "Wikimedia Commons: Siemens M1 in Prague", url: "https://commons.wikimedia.org/wiki/Category:Siemens_M1_in_Prague" }],
   "proc-vehicle-prr-gg1": [
     { title: "Wikipedia: Pennsylvania Railroad class GG1", url: "https://en.wikipedia.org/wiki/Pennsylvania_Railroad_class_GG1" },
+  ],
+  "proc-vehicle-prague-metro-81-71m": [
+    { title: "Wikipedia (cs): Souprava metra 81-71M", url: "https://cs.wikipedia.org/wiki/Souprava_metra_81-71M" },
+    { title: "Skoda Group: Modernized metro 81-71M", url: "https://www.skodagroup.com/reference/modernized-metro-81-71m" },
   ],
   "proc-vehicle-prr-k4s": [
     { title: "Wikipedia: Pennsylvania Railroad class K4", url: "https://en.wikipedia.org/wiki/Pennsylvania_Railroad_class_K4" },
@@ -172,10 +187,21 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-us-caboose": [
     { title: "Wikipedia: Caboose", url: "https://en.wikipedia.org/wiki/Caboose" },
   ],
+  "proc-vehicle-metrans-sggmrss": [
+    { title: "Wikipedia (cs): Metrans", url: "https://cs.wikipedia.org/wiki/Metrans" },
+    { title: "Tatravagonka: Sggmrss 90' type sheet", url: "https://orlov.creanet.sk/wagons/sggmrss-90-3/?lang=en" },
+    { title: "Wikimedia Commons: Sggmrss Liben 2011 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Sggmrss_Libe%C5%88_2011_1.jpg" },
+    { title: "Wikimedia Commons: Sggmrss Liben 2011 3.jpg", url: "https://commons.wikimedia.org/wiki/File:Sggmrss_Libe%C5%88_2011_3.jpg" },
+  ],
   "proc-vehicle-us-well-car": [
     { title: "Wikipedia: Well car", url: "https://en.wikipedia.org/wiki/Well_car" },
   ],
   "proc-vehicle-vectron": [{ title: "Wikipedia: Siemens Vectron", url: "https://en.wikipedia.org/wiki/Siemens_Vectron" }],
+  "proc-vehicle-cd-380": [
+    { title: "Wikipedia: CD-Baureihe 380 (German)", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_380" },
+    { title: "Wikimedia Commons: CZ Class 380", url: "https://commons.wikimedia.org/wiki/Category:CZ_Class_380" },
+    { title: "Wikimedia Commons: SK Class 381", url: "https://commons.wikimedia.org/wiki/Category:SK_Class_381" },
+  ],
   // the eight countries' trains (docs/specs/2026-11-05-trains-of-eight-countries.md): the class's article and the photographs' Commons pages
   "proc-vehicle-br-9f": [{ title: "Wikipedia: BR Standard Class 9F", url: "https://en.wikipedia.org/wiki/BR_Standard_Class_9F" }],
   "proc-vehicle-br-class-142": [{ title: "Wikipedia: British Rail Class 142", url: "https://en.wikipedia.org/wiki/British_Rail_Class_142" }],
@@ -190,6 +216,12 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-br-hst": [{ title: "Wikipedia: InterCity 125", url: "https://en.wikipedia.org/wiki/InterCity_125" }],
   "proc-vehicle-br-ic225": [{ title: "Wikipedia: InterCity 225", url: "https://en.wikipedia.org/wiki/InterCity_225" }],
   "proc-vehicle-br-mk1-coach": [{ title: "Wikipedia: British Rail Mark 1", url: "https://en.wikipedia.org/wiki/British_Rail_Mark_1" }, { title: "Wikimedia Commons: BR Mk1 coach 1st class interior.jpg", url: "https://commons.wikimedia.org/wiki/File:BR_Mk1_coach_1st_class_interior.jpg" }],
+  "proc-vehicle-cd-cargo-habbillns": [
+    { title: "parostroj.net: Habbillns data sheet", url: "https://www.parostroj.net/katalog/nv/formular.php3?ind=52" },
+    { title: "parostroj.net: Novy nakladni vuz CD rady Habbillnss", url: "https://www.parostroj.net/katalog/nv/clanky/Habbillnss/Habbillnss.php3" },
+    { title: "Wikimedia Commons: Cd Hbbillnss.jpg", url: "https://commons.wikimedia.org/wiki/File:Cd_Hbbillnss.jpg" },
+    { title: "Wikimedia Commons: W2780000-3154 stat CTrebova2006-11.jpg", url: "https://commons.wikimedia.org/wiki/File:W2780000-3154_stat_CTrebova2006-11.jpg" },
+  ],
   "proc-vehicle-ciwl-car": [{ title: "Wikipedia: Compagnie Internationale des Wagons-Lits", url: "https://en.wikipedia.org/wiki/Compagnie_Internationale_des_Wagons-Lits" }, { title: "Wikimedia Commons: CIWL-Logo-bleu.jpg", url: "https://commons.wikimedia.org/wiki/File:CIWL-Logo-bleu.jpg" }],
   "proc-vehicle-cr-china-star": [{ title: "Wikipedia: China Railway DJJ2", url: "https://en.wikipedia.org/wiki/China_Railway_DJJ2" }],
   "proc-vehicle-cr-blue-arrow": [{ title: "Wikipedia: China Railway DJJ1", url: "https://en.wikipedia.org/wiki/China_Railway_DJJ1" }],
@@ -225,6 +257,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cr-hxn5": [{ title: "Wikipedia: China Railways HXN5", url: "https://en.wikipedia.org/wiki/China_Railways_HXN5" }],
   "proc-vehicle-cr-js": [{ title: "Wikipedia: China Railways JS", url: "https://en.wikipedia.org/wiki/China_Railways_JS" }, { title: "Wikimedia Commons: JS-5151 (Xi'ang).jpg", url: "https://commons.wikimedia.org/wiki/File:JS-5151_(Xi%27ang).jpg" }],
   "proc-vehicle-cr-qj": [{ title: "Wikipedia: China Railways QJ", url: "https://en.wikipedia.org/wiki/China_Railways_QJ" }, { title: "Wikimedia Commons: China Railways QJ 6200(2).JPG", url: "https://commons.wikimedia.org/wiki/File:China_Railways_QJ_6200(2).JPG" }],
+  "proc-vehicle-cd-842": [
+    { title: "Wikipedia (cs): Motorovy vuz 842", url: "https://cs.wikipedia.org/wiki/Motorov%C3%BD_v%C5%AFz_842" },
+    { title: "loco-info.com: CD 842", url: "https://loco-info.com/view.aspx?id=10532" },
+    { title: "Wikimedia Commons: CZ Class 842", url: "https://commons.wikimedia.org/wiki/Category:CZ_Class_842" },
+  ],
   "proc-vehicle-cr-ss1": [{ title: "Wikipedia: China Railways SS1", url: "https://en.wikipedia.org/wiki/China_Railways_SS1" }],
   "proc-vehicle-cr-ss4": [{ title: "Wikipedia: China Railways SS4", url: "https://en.wikipedia.org/wiki/China_Railways_SS4" }],
   "proc-vehicle-cr-ss8": [{ title: "Wikipedia: China Railways SS8", url: "https://en.wikipedia.org/wiki/China_Railways_SS8" }],
@@ -355,6 +392,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-sncf-x73500": [{ title: "Wikipedia: A TER", url: "https://en.wikipedia.org/wiki/A_TER" }, { title: "Wikimedia Commons: Moreuil - X73595 en gare.jpg", url: "https://commons.wikimedia.org/wiki/File:Moreuil_-_X73595_en_gare.jpg" }],
   "proc-vehicle-sncf-z20500": [{ title: "Wikipedia: SNCF Class Z 20500", url: "https://en.wikipedia.org/wiki/SNCF_Class_Z_20500" }, { title: "Wikimedia Commons: Z 20500 IDF Mobilités Ligne P.jpg", url: "https://commons.wikimedia.org/wiki/File:Z_20500_IDF_Mobilit%C3%A9s_Ligne_P.jpg" }],
   "proc-vehicle-talgo-iii": [{ title: "Wikipedia: Talgo", url: "https://en.wikipedia.org/wiki/Talgo" }],
+  "proc-vehicle-cd-640": [{ title: "Wikipedia (cs): RegioPanter", url: "https://cs.wikipedia.org/wiki/RegioPanter" }, { title: "Wikimedia Commons: Blansko (DSC00283).jpg", url: "https://commons.wikimedia.org/wiki/File:Blansko_(DSC00283).jpg" }, { title: "Wikimedia Commons: Skoda 7Ev CD 640 005 Innotrans 2014.JPG", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_7Ev_CD_640_005_Innotrans_2014.JPG" }, { title: "Wikimedia Commons: 640.008 Hodonin.jpg", url: "https://commons.wikimedia.org/wiki/File:640.008_Hodon%C3%ADn.jpg" }, { title: "Wikipedia (cs): InterPanter", url: "https://cs.wikipedia.org/wiki/InterPanter" }, { title: "Wikimedia Commons: Brno - viadukt pres Svratku s Regiopanterem.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno_-_viadukt_p%C5%99es_Svratku_s_Regiopanterem.jpg" }, { title: "Wikimedia Commons: InterPanter 660 002-7 Brno.jpg", url: "https://commons.wikimedia.org/wiki/File:InterPanter_660_002-7_Brno.jpg" }],
   "proc-vehicle-obb-1144": [{ title: "Wikipedia (de): ÖBB 1044", url: "https://de.wikipedia.org/wiki/%C3%96BB_1044" }, { title: "Wikimedia Commons: ÖBB 1044.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1044.jpg" }, { title: "Wikimedia Commons: 2017-10-12 (288) ÖBB 1144 259-9 at Wiener Neustadt Hauptbahnhof.jpg", url: "https://commons.wikimedia.org/wiki/File:2017-10-12_(288)_%C3%96BB_1144_259-9_at_Wiener_Neustadt_Hauptbahnhof.jpg" }, { title: "Wikimedia Commons: ÖBB 1144 268 Wien Stadlau.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1144_268_Wien_Stadlau.jpg" }, { title: "Wikimedia Commons: ÖBB 1144 092 in Graz Hauptbahnhof.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1144_092_in_Graz_Hauptbahnhof.jpg" }, { title: "Wikimedia Commons: 30.07.85 Munchen Hbf ÖBB 1044.20", url: "https://commons.wikimedia.org/wiki/File:30.07.85_Munchen_Hbf_%C3%96BB_1044.20_(12488955244).jpg" }, { title: "Wikimedia Commons: ÖBB 1144 040 in Don Bosco.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1144_040_in_Don_Bosco.jpg" }],
   "proc-vehicle-obb-4744": [{ title: "Wikipedia (de): OBB 4744", url: "https://de.wikipedia.org/wiki/%C3%96BB_4744" }, { title: "Wikipedia: Siemens Desiro ML", url: "https://en.wikipedia.org/wiki/Siemens_Desiro_ML" }, { title: "Wikimedia Commons: Eisenbahn O BB 4744 065-5.jpg", url: "https://commons.wikimedia.org/wiki/File:Eisenbahn_%C3%96_BB_4744_065-5.jpg" }, { title: "Wikimedia Commons: OBB 4744 053.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_4744_053.jpg" }, { title: "Wikimedia Commons: Class 4744 Desiro EMU.jpg", url: "https://commons.wikimedia.org/wiki/File:Class_4744_Desiro_EMU.jpg" }],
   "proc-vehicle-obb-4024": [
@@ -377,9 +415,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: OBB 5022 045 in Graz Ostbahnhof-Messe.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_5022_045_in_Graz_Ostbahnhof-Messe.jpg" },
   ],
   "proc-vehicle-obb-4010": [{ title: "Wikipedia (de): ÖBB 4010", url: "https://de.wikipedia.org/wiki/%C3%96BB_4010" }, { title: "Wikimedia Commons: 4010027 wien west.jpg", url: "https://commons.wikimedia.org/wiki/File:4010027_wien_west.jpg" }, { title: "Wikimedia Commons: K00 001 Bf Salzburg Hbf, 4010 008.jpg", url: "https://commons.wikimedia.org/wiki/File:K00_001_Bf_Salzburg_Hbf,_4010_008.jpg" }, { title: "Wikimedia Commons: K00 002 Bf Salzburg Hbf, 6010 008.jpg", url: "https://commons.wikimedia.org/wiki/File:K00_002_Bf_Salzburg_Hbf,_6010_008.jpg" }, { title: "Wikimedia Commons: ÖBB 4010 021 selzthal 1993-02-20.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_4010_021_selzthal_1993-02-20.jpg" }, { title: "Wikimedia Commons: Leoben Hbf 4010 002.jpg", url: "https://commons.wikimedia.org/wiki/File:Leoben_Hbf_4010_002.jpg" }],
+  "proc-vehicle-cd-841": [{ title: "Wikipedia: CD Class 840 and 841", url: "https://en.wikipedia.org/wiki/%C4%8CD_Class_840_and_841" }, { title: "Wikimedia Commons: 840 010 Tanvald 1.jpg", url: "https://commons.wikimedia.org/wiki/File:840_010_Tanvald_1.jpg" }, { title: "Wikimedia Commons: Ceska Trebova, motorak 841 (05).jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%A1_T%C5%99ebov%C3%A1,_motor%C3%A1k_841_(05).jpg" }, { title: "Wikimedia Commons: 20240210 Ceske drahy 841005.jpg", url: "https://commons.wikimedia.org/wiki/File:20240210_%C4%8Cesk%C3%A9_dr%C3%A1hy_841005.jpg" }, { title: "Wikimedia Commons: RS1 841 216 31. 10. 2023.jpg", url: "https://commons.wikimedia.org/wiki/File:RS1_841_216_31._10._2023.jpg" }],
   "proc-vehicle-obb-5047": [{ title: "Wikipedia (de): OBB 5047", url: "https://de.wikipedia.org/wiki/%C3%96BB_5047" }, { title: "Wikimedia Commons: OBB 5047-011 Gross Schweinbarth 2016-11-04.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_5047-011_Gro%C3%9F_Schweinbarth_2016-11-04.jpg" }, { title: "Wikimedia Commons: OBB 5047001 Kienberg.jpg", url: "https://commons.wikimedia.org/wiki/File:OBB_5047001_Kienberg.jpg" }, { title: "Wikimedia Commons: Austria 5047 hermagor.jpg", url: "https://commons.wikimedia.org/wiki/File:Austria_5047_hermagor.jpg" }, { title: "Wikimedia Commons: OBB Class 5047 in Vienna Hauptbahnhof.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_Class_5047_in_Vienna_Hauptbahnhof.jpg" }],
   "proc-vehicle-westbahn-kiss": [{ title: "Wikipedia (de): Stadler KISS", url: "https://de.wikipedia.org/wiki/Stadler_KISS" }, { title: "Wikipedia: WESTbahn", url: "https://en.wikipedia.org/wiki/WESTbahn" }, { title: "Wikimedia Commons: WESTbahn 4010 008 Melk.jpg", url: "https://commons.wikimedia.org/wiki/File:WESTbahn_4010_008_Melk.jpg" }, { title: "Wikimedia Commons: LR24 KISS WESTBahn Stuttgart Hbf.jpg", url: "https://commons.wikimedia.org/wiki/File:LR24_KISS_WESTBahn_Stuttgart_Hbf.jpg" }, { title: "Wikimedia Commons: WESTbahn 4010 003-0, Wien Westbahnhof.jpg", url: "https://commons.wikimedia.org/wiki/File:WESTbahn_4010_003-0,_Wien_Westbahnhof.jpg" }, { title: "Wikimedia Commons: 20250519 Westbahn 4010023.jpg", url: "https://commons.wikimedia.org/wiki/File:20250519_Westbahn_4010023.jpg" }],
+  "proc-vehicle-leo-express-480": [{ title: "Wikipedia (cs): LEO Express", url: "https://cs.wikipedia.org/wiki/LEO_Express" }, { title: "Wikipedia (de): Stadler FLIRT", url: "https://de.wikipedia.org/wiki/Stadler_FLIRT" }, { title: "Railway Gazette: First Leo Express train handed over", url: "https://www.railwaygazette.com/passenger/first-leo-express-train-handed-over/36652.article" }, { title: "Wikimedia Commons: 480 001 Cerhenice1.jpg", url: "https://commons.wikimedia.org/wiki/File:480_001_Cerhenice1.jpg" }, { title: "Wikimedia Commons: 480 001 Cerhenice2.jpg", url: "https://commons.wikimedia.org/wiki/File:480_001_Cerhenice2.jpg" }, { title: "Wikimedia Commons: 480 001 Cerhenice3.jpg", url: "https://commons.wikimedia.org/wiki/File:480_001_Cerhenice3.jpg" }, { title: "Wikimedia Commons: Praha, hlavní nádraží, Leo Express (4).jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD,_Leo_Express_(4).jpg" }],
   "proc-vehicle-obb-1142": [{ title: "Wikipedia (de): ÖBB 1042", url: "https://de.wikipedia.org/wiki/%C3%96BB_1042" }, { title: "Wikimedia Commons: ÖBB 1142 668 in Graz Hauptbahnhof.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1142_668_in_Graz_Hauptbahnhof.jpg" }, { title: "Wikimedia Commons: ÖBB 1142.621-0, Hauptbahnhof Passau.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1142.621-0,_Hauptbahnhof_Passau.jpg" }, { title: "Wikimedia Commons: Tfz 1142 694 080502.jpg", url: "https://commons.wikimedia.org/wiki/File:Tfz_1142_694_080502.jpg" }, { title: "Wikimedia Commons: 1142602 selzthal.jpg", url: "https://commons.wikimedia.org/wiki/File:1142602_selzthal.jpg" }, { title: "Wikimedia Commons: ÖBB 1142 679 bei der Lagergasse.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1142_679_bei_der_Lagergasse.jpg" }, { title: "Wikimedia Commons: 14.02.92 Leoben Hbf 1042.517 (6755429947).jpg", url: "https://commons.wikimedia.org/wiki/File:14.02.92_Leoben_Hbf_1042.517_(6755429947).jpg" }, { title: "Wikimedia Commons: StB 1142.jpg", url: "https://commons.wikimedia.org/wiki/File:StB_1142.jpg" }, { title: "Wikimedia Commons: 1142 579 im September 2023 in Wien Westbahnhof.jpg", url: "https://commons.wikimedia.org/wiki/File:1142_579_im_September_2023_in_Wien_Westbahnhof.jpg" }],
+  "proc-vehicle-cd-cargo-744": [{ title: "Wikipedia (cs): Lokomotiva 744.1", url: "https://cs.wikipedia.org/wiki/Lokomotiva_744.1" }, { title: "CZ LOKO: EffiShunter 1000", url: "https://www.czloko.cz/produkty/lokomotivy/effishunter-1000.htm" }, { title: "Wikimedia Commons: 744 111-6 Smrčná (3) (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:744_111-6_Smr%C4%8Dn%C3%A1_(3)_(cropped).jpg" }, { title: "Wikimedia Commons: Rail Business Days 2022, lokomotiva 744.1 ČD Cargo.jpg", url: "https://commons.wikimedia.org/wiki/File:Rail_Business_Days_2022,_lokomotiva_744.1_%C4%8CD_Cargo.jpg" }, { title: "Wikimedia Commons: CZ Cargo 744 113 - 2 a 744 110 - 8 obr.01.jpg", url: "https://commons.wikimedia.org/wiki/File:CZ_Cargo_744_113_-_2_a_744_110_-_8_obr.01.jpg" }],
+  "proc-vehicle-cd-750": [{ title: "Wikipedia (cs): Lokomotiva 753.7", url: "https://cs.wikipedia.org/wiki/Lokomotiva_753.7" }, { title: "Atlas lokomotiv: 753.7", url: "https://www.atlaslokomotiv.net/loko-7537.html" }, { title: "Wikimedia Commons: 753 777 CZ-CDC Chalupki.jpg", url: "https://commons.wikimedia.org/wiki/File:753_777_CZ-CDC_Chalupki.jpg" }, { title: "Wikimedia Commons: CD 753 778 Liberec.jpg", url: "https://commons.wikimedia.org/wiki/File:CD_753_778_Liberec.jpg" }, { title: "Wikimedia Commons: Dieselová lokomotiva 753.762-4 - Liberec.JPG", url: "https://commons.wikimedia.org/wiki/File:Dieselov%C3%A1_lokomotiva_753.762-4_-_Liberec.JPG" }, { title: "Wikimedia Commons: Hostivice, lokomotiva 753-759 ČD Cargo.JPG", url: "https://commons.wikimedia.org/wiki/File:Hostivice%2C_lokomotiva_753-759_%C4%8CD_Cargo.JPG" }, { title: "Wikimedia Commons: ČDC 753752 NovyBor.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CDC_753752_NovyBor.jpg" }],
   "proc-vehicle-obb-2043": [{ title: "Wikipedia (de): ÖBB 2043", url: "https://de.wikipedia.org/wiki/%C3%96BB_2043" }, { title: "Wikimedia Commons: ÖBB 2043.54 Waldviertel.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_2043.54_Waldviertel.jpg" }, { title: "Wikimedia Commons: OBB 2043 70.JPG", url: "https://commons.wikimedia.org/wiki/File:OBB_2043_70.JPG" }, { title: "Wikimedia Commons: Diesel locomotive ÖBB 2043 at Eisenbahnmuseum Strasshof file 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Diesel_locomotive_%C3%96BB_2043_at_Eisenbahnmuseum_Strasshof_file_01.jpg" }, { title: "Wikimedia Commons: 2043 005 Kritzendorf.jpg", url: "https://commons.wikimedia.org/wiki/File:2043_005_Kritzendorf.jpg" }, { title: "Wikimedia Commons: Br 2043-Lokomotiven in Wels.jpg", url: "https://commons.wikimedia.org/wiki/File:Br_2043-Lokomotiven_in_Wels.jpg" }, { title: "Wikimedia Commons: ÖBB 2043 005 in Kötschach-Mauthen.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_2043_005_in_K%C3%B6tschach-Mauthen.jpg" }, { title: "Wikimedia Commons: Lok 2043-5.jpg", url: "https://commons.wikimedia.org/wiki/File:Lok_2043-5.jpg" }, { title: "Wikimedia Commons: Lok 2043-5-4.jpg", url: "https://commons.wikimedia.org/wiki/File:Lok_2043-5-4.jpg" }],
   "proc-vehicle-obb-nightjet": [
     { title: "Wikipedia (de): Nightjet", url: "https://de.wikipedia.org/wiki/Nightjet" },
@@ -393,6 +435,16 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Mini cabin coach of Siemens Viaggio Next Level ÖBB nightjet 2023-12 - 06.jpg", url: "https://commons.wikimedia.org/wiki/File:Mini_cabin_coach_of_Siemens_Viaggio_Next_Level_%C3%96BB_nightjet_2023-12_-_06.jpg" },
     { title: "Wikimedia Commons: NJ2 Schlafwagen WLAmz, Ende.jpg", url: "https://commons.wikimedia.org/wiki/File:NJ2_Schlafwagen_WLAmz,_Ende.jpg" },
   ],
+  "proc-vehicle-cd-comfortjet": [
+    { title: "Wikipedia: ComfortJet", url: "https://en.wikipedia.org/wiki/ComfortJet" },
+    { title: "Wikipedia (cs): ComfortJet", url: "https://cs.wikipedia.org/wiki/ComfortJet" },
+    { title: "Wikipedia (de): ComfortJet", url: "https://de.wikipedia.org/wiki/ComfortJet" },
+    { title: "Wikimedia Commons: Afmpz880 Sedlec.jpg", url: "https://commons.wikimedia.org/wiki/File:Afmpz880_Sedlec.jpg" },
+    { title: "Wikimedia Commons: CD ComfortJet control car, Decin hl.n.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CD_ComfortJet_control_car,_D%C4%9B%C4%8D%C3%ADn_hl.n.jpg" },
+    { title: "Wikimedia Commons: CD ComfortJet coach, Decin hl.n.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CD_ComfortJet_coach,_D%C4%9B%C4%8D%C3%ADn_hl.n.jpg" },
+    { title: "Wikimedia Commons: L04 873 Innotrans 2024, Steuerwagen 80-90 019.jpg", url: "https://commons.wikimedia.org/wiki/File:L04_873_Innotrans_2024,_Steuerwagen_80-90_019.jpg" },
+    { title: "Wikimedia Commons: InnoTrans 2024, Berlin (P1200424).jpg", url: "https://commons.wikimedia.org/wiki/File:InnoTrans_2024,_Berlin_(P1200424).jpg" },
+  ],
   "proc-vehicle-obb-1189": [{ title: "Wikipedia (de): BBÖ 1100", url: "https://de.wikipedia.org/wiki/BB%C3%96_1100" }, { title: "Wikimedia Commons: 1100102petrzalka1998a.jpg", url: "https://commons.wikimedia.org/wiki/File:1100102petrzalka1998a.jpg" }, { title: "Wikimedia Commons: 110002petrzalka1998b.jpg", url: "https://commons.wikimedia.org/wiki/File:110002petrzalka1998b.jpg" }, { title: "Wikimedia Commons: 1189 09 2012 Ampflwang.JPG", url: "https://commons.wikimedia.org/wiki/File:1189_09_2012_Ampflwang.JPG" }, { title: "Wikimedia Commons: 1189.09 Ampflwang 2013.jpg", url: "https://commons.wikimedia.org/wiki/File:1189.09_Ampflwang_2013.jpg" }, { title: "Wikimedia Commons: ÖBB Baureihe 1189.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_Baureihe_1189.jpg" }, { title: "Wikimedia Commons: SBB Historic - E 89 002 in Zurich (1947)", url: "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_108_01_03102_-_In_der_Werkstaette_Zuerich_revidierte_Krokodillokomotive_E_89_002_der_oesterreichischen_Bundesbahnen_oeBB.tif" }],
   "proc-vehicle-bbo-214": [
     { title: "Wikipedia (de): BBÖ 214", url: "https://de.wikipedia.org/wiki/BB%C3%96_214" },
@@ -401,6 +453,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: ÖBB 12.10 Wien 1980.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_12.10_Wien_1980.jpg" },
     { title: "Wikimedia Commons: 006b 12.10 TMW 09.12.20.jpg", url: "https://commons.wikimedia.org/wiki/File:006b_12.10_TMW_09.12.20.jpg" },
     { title: "Wikimedia Commons: CFR 142.050 Werkfoto.jpg", url: "https://commons.wikimedia.org/wiki/File:CFR_142.050_Werkfoto.jpg" },
+  ],
+  "proc-vehicle-regiojet-astra-coach": [
+    { title: "Wikipedia (cs): RegioJet", url: "https://cs.wikipedia.org/wiki/RegioJet" },
+    { title: "Wikimedia Commons: Bmpz Astra Regiojet", url: "https://commons.wikimedia.org/wiki/Category:Bmpz_Astra_Regiojet" },
+    { title: "Railvolution: RegioJet's first ASTRA-built carriage on test in Faurei", url: "https://www.railvolution.net/news/regiojet-s-first-astra-built-carriage-on-test-in-faurei" },
   ],
   "proc-vehicle-obb-cityshuttle-dd": [
     { title: "Wikipedia (de): OBB Nahverkehrs-Doppelstockwagen", url: "https://de.wikipedia.org/wiki/%C3%96BB_Nahverkehrs-Doppelstockwagen" },
@@ -417,6 +474,20 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-obb-2016": [{ title: "Wikipedia (de): ÖBB 2016", url: "https://de.wikipedia.org/wiki/%C3%96BB_2016" }, { title: "Wikimedia Commons: ÖBB 2016-061 in Puchberg am Schneeberg (Bild 1).jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_2016-061_in_Puchberg_am_Schneeberg_(Bild_1).jpg" }, { title: "Wikimedia Commons: 2017-06-03 AT Wien 02 Leopoldstadt & Wien 03 Landstraße & Wien 11 Simmering, Ostbahnbrücke, ÖBB 2016 100 (50645001198).jpg", url: "https://commons.wikimedia.org/wiki/File:2017-06-03_AT_Wien_02_Leopoldstadt_%26_Wien_03_Landstra%C3%9Fe_%26_Wien_11_Simmering,_Ostbahnbr%C3%BCcke,_%C3%96BB_2016_100_(50645001198).jpg" }, { title: "Wikimedia Commons: Austria 2016 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Austria_2016_01.jpg" }, { title: "Wikimedia Commons: ER20-1.jpg", url: "https://commons.wikimedia.org/wiki/File:ER20-1.jpg" }, { title: "Wikimedia Commons: Beacon Rail ER 20-014.jpg", url: "https://commons.wikimedia.org/wiki/File:Beacon_Rail_ER_20-014.jpg" }, { title: "Wikimedia Commons: RTS 2016 905 (Siemens ER20).jpg", url: "https://commons.wikimedia.org/wiki/File:RTS_2016_905_(Siemens_ER20).jpg" }, { title: "Wikimedia Commons: GKB 2016 922 im Graz Köflacherbahnhof.jpg", url: "https://commons.wikimedia.org/wiki/File:GKB_2016_922_im_Graz_K%C3%B6flacherbahnhof.jpg" }],
   "proc-vehicle-obb-1099": [{ title: "Wikipedia (de): NÖLB E", url: "https://de.wikipedia.org/wiki/N%C3%96LB_E" }, { title: "Wikimedia Commons: ÖBB 1099 011 Mariazell 2004-12-19.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_1099_011_Mariazell_2004-12-19.jpg" }, { title: "Wikimedia Commons: ÖBB 109902 Mariazell 2002-12-14.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%96BB_109902_Mariazell_2002-12-14.jpg" }, { title: "Wikimedia Commons: Mariazellerbahn 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Mariazellerbahn_01.jpg" }, { title: "Wikimedia Commons: 2018-05-21 (205) Front of 1099.06 at Bahnhof Kirchberg an der Pielach", url: "https://commons.wikimedia.org/wiki/File:2018-05-21_(205)_Front_of_1099.06_at_Bahnhof_Kirchberg_an_der_Pielach,_Austria.jpg" }, { title: "Wikimedia Commons: 2020-05-03 ÖBB109906 Kirchber an der Pielach railway-station.jpg", url: "https://commons.wikimedia.org/wiki/File:2020-05-03_%C3%96BB109906_Kirchber_an_der_Pielach_railway-station.jpg" }, { title: "Wikimedia Commons: NÖVOG E10 Neulack Gold-braun im Bahnhof Mariazell.jpg", url: "https://commons.wikimedia.org/wiki/File:N%C3%96VOG_E10_Neulack_Gold-braun_im_Bahnhof_Mariazell.jpg" }],
+  "proc-vehicle-cd-844": [
+    { title: "Wikipedia: CD Class 844", url: "https://en.wikipedia.org/wiki/%C4%8CD_Class_844" },
+    { title: "Wikipedia (de): Pesa Link", url: "https://de.wikipedia.org/wiki/Pesa_Link" },
+    { title: "Wikimedia Commons: CZ Class 844 of CD in Najbrt livery", url: "https://commons.wikimedia.org/wiki/Category:CZ_Class_844_of_%C4%8CD_in_Najbrt_livery" },
+    { title: "Wikimedia Commons: Stanice Rumburk, motorovy vuz CD 844.JPG", url: "https://commons.wikimedia.org/wiki/File:Stanice_Rumburk,_motorovy_vuz_CD_844.JPG" },
+    { title: "Wikimedia Commons: 844 001 CD Cerhenice2.jpg", url: "https://commons.wikimedia.org/wiki/File:844_001_%C4%8CD_Cerhenice2.jpg" },
+  ],
+  "proc-vehicle-cd-847": [
+    { title: "Wikipedia (cs): Motorova jednotka 847", url: "https://cs.wikipedia.org/wiki/Motorov%C3%A1_jednotka_847" },
+    { title: "Wikimedia Commons: CZ Class 847 of CD in Najbrt livery", url: "https://commons.wikimedia.org/wiki/Category:CZ_Class_847_of_%C4%8CD_in_Najbrt_livery" },
+    { title: "Wikimedia Commons: Tabor, vlaky.jpg", url: "https://commons.wikimedia.org/wiki/File:T%C3%A1bor,_vlaky.jpg" },
+    { title: "Wikimedia Commons: 20250809 847 026 Znojmo.jpg", url: "https://commons.wikimedia.org/wiki/File:20250809_847_026_Znojmo.jpg" },
+    { title: "Wikimedia Commons: CD class 847 on approach.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CD_class_847_on_approach.jpg" },
+  ],
   // the world fleet: its articles and its photographs' Commons pages (docs/models/world-fleet.md)
   ...FLEET_LINKS,
 };

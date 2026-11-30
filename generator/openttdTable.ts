@@ -87,12 +87,14 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-legacy-heavy-wagon": wagon(150, "GOOD", ["piece"], { presets: presets() }), // approx.
   "proc-vehicle-nas-flat-wagon": wagon(50, "WOOD", ["piece"], { presets: presets() }), // approx.
   "proc-vehicle-ua-open-wagon": wagon(50, "COAL", ["bulk", "piece"], { presets: presets() }), // approx.
-  "proc-vehicle-eas-open-wagon": wagon(55, "COAL", ["bulk", "piece"], { presets: presets() }),
+  "proc-vehicle-eas-open-wagon": wagon(55, "COAL", ["bulk", "piece"], { variants: [at({ type: "eanos" }, { capacity: 66 })], presets: presets({ type: "eanos" }) }),
   "proc-vehicle-raj-hopper-wagon": wagon(55, "COAL", ["bulk"], { presets: presets() }), // approx.
   "proc-vehicle-rah-tank-wagon": wagon(60, "OIL_", ["liquid"], { presets: presets() }), // approx.
   "proc-vehicle-sqns-container-wagon": wagon(60, "GOOD", ["piece", "express"], { presets: presets() }),
+  "proc-vehicle-metrans-sggmrss": wagon(105, "GOOD", ["piece", "express"], { presets: presets() }),
   "proc-vehicle-pao-flat-wagon": wagon(50, "STEL", ["piece"], { presets: presets() }), // approx.
   "proc-vehicle-habis-sliding-wall-wagon": wagon(60, "GOOD", ["piece", "covered", "express"], { presets: presets({ livery: "tw2" }) }),
+  "proc-vehicle-cd-cargo-habbillns": wagon(60, "GOOD", ["piece", "covered", "express"], { presets: presets({ livery: "cd" }) }),
   "proc-vehicle-hadgs-hopper-wagon": wagon(55, "GRAI", ["bulk", "covered"], { presets: presets() }), // approx.
   "proc-vehicle-faccs-hopper-wagon": wagon(55, "COAL", ["bulk"], { presets: presets({ livery: "viamont" }) }), // approx.
   "proc-vehicle-falls-hopper-wagon": wagon(60, "COAL", ["bulk"], { presets: presets(...each("livery", "sd", "viamont")) }), // approx.
@@ -130,6 +132,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     ],
     presets: presets(...each("variant", "a", "ab", "bh", "bdmeer", "wrrm", "apee")),
   }),
+  "proc-vehicle-regiojet-astra-coach": pax(80, RAIL, { presets: presets() }),
   "proc-vehicle-uic-z-coach": pax(66, RAIL, {
     variants: [at({ variant: "firstClass" }, { capacity: 54 }), at({ variant: "restaurant" }, { capacity: 36 })],
     presets: presets(...each("variant", "firstClass", "restaurant"), ...each("operator", "db", "obb", "regiojet", "cdBlue")),
@@ -199,19 +202,21 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-obb-2016": loco(RAIL, { presets: presets() }),
   "proc-vehicle-bbo-214": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-obb-1099": loco(ELRL, { presets: presets(...each("livery", "brown")) }), // 760 mm gauge drawn on the game's one track
-  "proc-vehicle-vectron": loco(ELRL, { presets: presets(...each("livery", "regiojet", "cdWhite")) }),
+  "proc-vehicle-vectron": loco(ELRL, { presets: presets(...each("livery", "regiojet", "cdWhite", "cdCargo383", "metrans383")) }),
+  "proc-vehicle-cd-380": loco(ELRL, { presets: presets(...each("livery", "zssk")) }),
 
   // --- diesel locomotives ----------------------------------------------------------
   "proc-vehicle-cd-704": loco(RAIL, { presets: presets({ livery: "t2380" }) }), // approx.
   "proc-vehicle-cd-710": loco(RAIL, { presets: presets() }),
   "proc-vehicle-cd-714": loco(RAIL, { presets: presets() }),
+  "proc-vehicle-cd-cargo-744": loco(RAIL, { presets: presets() }),
   "proc-vehicle-cd-742": loco(RAIL, {
     presets: presets(...each("variant", "viamont740", "cd743")),
   }),
   "proc-vehicle-db-212": loco(RAIL, { presets: presets(...each("livery", "oceanBlue", "trafficRed")) }),
   "proc-vehicle-muv-69": pax(6, RAIL, { presets: presets() }), // approx.
   "proc-vehicle-cd-750": loco(RAIL, {
-    presets: presets(...each("livery", "cd753", "cd754", "cd754Blue")),
+    presets: presets(...each("livery", "cd753", "cd754", "cd754Blue", "cdCargo7537")),
   }),
   "proc-vehicle-cd-749": loco(RAIL, { presets: presets({ livery: "cd749No121" }) }),
   "proc-vehicle-cd-781": loco(RAIL, { presets: presets({ livery: "cd781No462" }) }),
@@ -281,6 +286,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
       formation("5 cars", {}, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{}, "turned"]),
       formation("5 cars Budapest", { livery: "budapest" }, ...[1, 2, 3].map(() => ({ unit: "middleCar", livery: "budapest" })), [{ livery: "budapest" }, "turned"]),
     ],
+  }),
+  "proc-vehicle-prague-metro-81-71m": pax(250, ELRL, {
+    variants: [at({ unit: "middleCar" }, { capacity: 260 })],
+    presets: presets({ unit: "middleCar" }),
+    formations: [formation("5 cars", {}, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, [{}, "turned"])],
   }),
   "proc-vehicle-cd-451": pax(80, ELRL, {
     variants: [at({ unit: "trailer" }, { capacity: 90 })],
@@ -422,10 +432,20 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "drivingTrailer" }),
     formations: [formation("with driving trailer", {}, [{ unit: "drivingTrailer" }, "turned"])],
   }),
+  "proc-vehicle-cd-842": pax(64, RAIL, { presets: presets({ livery: "cdBlue" }) }),
   "proc-vehicle-cd-843": pax(64, RAIL, {
     variants: [at({ unit: "trailer" }, { capacity: 80 })],
     presets: presets(...each("unit", "trailer", "drivingTrailer"), { livery: "cdBlue" }),
     formations: [formation("3 cars", {}, { unit: "trailer" }, [{ unit: "drivingTrailer" }, "turned"])],
+  }),
+  // the Regionova: 814 + 914 (the 914 turned), the Trio 814.2 + 014 + 814.2 (cs.wikipedia CD rada 814)
+  "proc-vehicle-cd-814": pax(48, RAIL, {
+    variants: [at({ unit: "drivingTrailer" }, { capacity: 36 }), at({ unit: "trailer" }, { capacity: 39 })],
+    presets: presets(...each("unit", "drivingTrailer", "trailer"), { livery: "cdBlue" }),
+    formations: [
+      formation("Regionova, 2 cars", {}, [{ unit: "drivingTrailer" }, "turned"]),
+      formation("Regionova Trio, 3 cars", {}, { unit: "trailer" }, [{}, "turned"]),
+    ],
   }),
   "proc-vehicle-csd-m131": pax(48, RAIL, {
     variants: [at({ unit: "trailer" }, { capacity: 50 })],
@@ -1163,6 +1183,20 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-cr-sy": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-cr-js": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-cr-25t-coach": pax(36, RAIL, { variants: [at({ unit: "hardSeat" }, { capacity: 118 })], presets: presets({ unit: "hardSeat" }, ...each("livery", "green25b")) }),
+  // Czechia, the Skoda RegioPanter family (docs/models/skoda-7ev.md): the pantograph car leading, the other end car turned
+  // one design, the class its `variant`: each class's end and middle car a preset, its own formation
+  "proc-vehicle-cd-640": pax(76, ELRL, {
+    variants: [
+      at({ unit: "middleCar" }, { capacity: 82 }), at({ variant: "cd650" }, { capacity: 70 }),
+      at({ variant: "cd660" }, { capacity: 66 }), at({ variant: "cd660", unit: "middleCar" }, { capacity: 70 }),
+    ],
+    presets: presets({ unit: "middleCar" }, { variant: "cd650" }, { variant: "cd660" }, { variant: "cd660", unit: "middleCar" }),
+    formations: [
+      formation("3 cars", {}, { unit: "middleCar" }, [{}, "turned"]),
+      formation("2 cars 650", { variant: "cd650" }, [{ variant: "cd650" }, "turned"]),
+      formation("5 cars 660", { variant: "cd660" }, ...Array.from({ length: 3 }, () => ({ variant: "cd660", unit: "middleCar" })), [{ variant: "cd660" }, "turned"]),
+    ],
+  }),
   // Austria (docs/models/austria-trains.md)
   "proc-vehicle-obb-4744": series(80, 94, ELRL, { cars: 3 }),
   "proc-vehicle-obb-4024": series(45, 55, ELRL, { cars: 4, liveries: ["cityjet"] }),
@@ -1174,14 +1208,22 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   }),
   "proc-vehicle-obb-4020": series(56, 64, ELRL, { cars: 3, liveries: ["trafficRed"] }), // 56 / 64 / 64 seats, 184 in three cars (de.wikipedia)
   "proc-vehicle-obb-5022": series(58, 58, RAIL, { cars: 2, liveries: ["cityjet"] }),
+  "proc-vehicle-cd-841": series(70, 70, RAIL, { single: true, liveries: ["cd840", "hzl"] }), // 70 seats (Liberec region, 2011)
   "proc-vehicle-obb-5047": series(62, 62, RAIL, { single: true, liveries: ["valousek"] }),
   "proc-vehicle-westbahn-kiss": series(70, 90, ELRL, { cars: 6 }),
   "proc-vehicle-noevog-himmelstreppe": series(36, 44, ELRL, { cars: 3 }), // 116 seats in three cars (de.wikipedia; 760 mm gauge drawn on the game's one track)
   // the new Nightjet: the control car leading the multi-purpose car, three couchette and two sleeping cars (the locomotive couples at the rear)
+  "proc-vehicle-prague-metro-m1": series(282, 300, ELRL, { cars: 5 }),
   "proc-vehicle-obb-nightjet": pax(70, RAIL, {
     variants: [at({ unit: "middleCar" }, { capacity: 30 }), at({ unit: "couchette" }, { capacity: 40 }), at({ unit: "sleeper" }, { capacity: 20 })],
     presets: presets({ unit: "middleCar" }, { unit: "couchette" }, { unit: "sleeper" }),
     formations: [formation("7 cars", {}, { unit: "middleCar" }, { unit: "couchette" }, { unit: "couchette" }, { unit: "couchette" }, { unit: "sleeper" }, { unit: "sleeper" })],
+  }),
+  // Czechia, recent (docs/models/cd-comfortjet.md): the ComfortJet's driving trailer leading the first-class coach, the restaurant car, coaches and the bicycle coach (the Vectron couples at the rear)
+  "proc-vehicle-cd-comfortjet": pax(44, RAIL, {
+    variants: [at({ unit: "firstClass" }, { capacity: 55 }), at({ unit: "restaurant" }, { capacity: 26 }), at({ unit: "middleCar" }, { capacity: 80 }), at({ unit: "bikeCar" }, { capacity: 60 })],
+    presets: presets({ unit: "firstClass" }, { unit: "restaurant" }, { unit: "middleCar" }, { unit: "bikeCar" }),
+    formations: [formation("8 cars", {}, { unit: "firstClass" }, { unit: "restaurant" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "middleCar" }, { unit: "bikeCar" })],
   }),
   // the CityShuttle double-deck set: the driving trailer leading three coaches (the locomotive couples at the rear)
   "proc-vehicle-obb-cityshuttle-dd": pax(86, RAIL, {
@@ -1189,6 +1231,11 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ unit: "coach" }, { livery: "cityjet" }),
     formations: [formation("4 cars", {}, { unit: "coach" }, { unit: "coach" }, { unit: "coach" })],
   }),
+  "proc-vehicle-leo-express-480": series(42, 51, ELRL, { cars: 5, liveries: ["orange"] }), // 237 seats in five cars (railwaygazette.com, de.wikipedia)
+  // recent Czech vehicles (docs/models/czech-modern-trains.md)
+  "proc-vehicle-cd-844": series(60, 60, RAIL, { cars: 2 }), // 9 + 96 + 15 folding seats in two cars (en.wikipedia "CD Class 844")
+  // recent Czech vehicles (czModern.ts)
+  "proc-vehicle-cd-847": series(57, 57, RAIL, { cars: 2 }), // 115 seats in two cars (cs.wikipedia "Motorova jednotka 847")
 };
 
 // --- the world aircraft -------------------------------------------------------------

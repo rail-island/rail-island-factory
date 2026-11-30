@@ -24,6 +24,10 @@ import {
   type Band, type BogieSpec, type PlanBody, type Wall,
 } from "./dieselParts.ts";
 import { locoLod, overlay, planBodyLod, screen as lodScreen, sideWindows } from "./lodLocos.ts";
+import { BREJLOVEC, type T478Geometry } from "./t478Brejlovec.ts";
+import { cdCargo7537, cdCargo7537Lod } from "./cdCargo7537.ts";
+
+export { BREJLOVEC, type T478Geometry };
 
 export type Cd750Body = "brejlovec" | "bardotka";
 
@@ -179,12 +183,20 @@ export const CD750_LIVERIES = {
   },
 } as const satisfies Record<string, Cd750Livery>;
 
+/** The `livery` value of the CD Cargo 753.7, the rebuild drawn by cdCargo7537.ts rather than buildT478. */
+export const CD_CARGO_7537 = "cdCargo7537";
+
 export const CD750_PARAMS: readonly ParamSpec[] = [{
   name: "livery",
   title: "Livery",
   default: "cd750",
-  values: Object.entries(CD750_LIVERIES).map(([value, l]) => ({ value, title: l.title })),
+  values: [
+    ...Object.entries(CD750_LIVERIES).map(([value, l]) => ({ value, title: l.title })),
+    // the CZ LOKO rebuild for CD Cargo: the same body with its own roof, sides and paint (cdCargo7537.ts)
+    { value: CD_CARGO_7537, title: "CD Cargo 753.7" },
+  ],
 }];
+
 
 /** The default livery's running number. */
 export const CD750_NUMBER = CD750_LIVERIES.cd750.number;
@@ -192,42 +204,8 @@ export const CD750_NUMBER = CD750_LIVERIES.cd750.number;
 // ---------------------------------------------------------------------------
 // The two bodies (XML alongz / alongx / alongy, source metres from the left end)
 
-interface Geometry {
-  /** Half the source canvas: Factory x = source x - centre. */
-  centre: number;
-  /** The source x of the left end's skin at height y (the right end mirrors). */
-  endX: (y: number) => number;
-  /** The plan's points from the centre line: z and the source x at that z for a height. */
-  plan: (y: number) => Array<[number, number]>;
-  half: (y: number) => number;
-  heights: number[];
-  /** The frame's ends (source x) and its plan chamfer. */
-  frameEnd: number;
-  frameChamfer: [number, number];
-  /** The cab sections: source x where the machine room begins. */
-  cabX: number;
-  /** Buffer heads' faces (Factory |x|). */
-  overBuffers: number;
-}
-
-/** The T 478.3 / 478.4 "Brejlovec": a square cab with a V windscreen, the roof sloping down to a headlight housing. */
-const BREJLOVEC: Geometry = {
-  centre: 7.65,
-  // XML alongz: the lower body leans out from 0.2 at 1.6 m to the cab face at 2.6 m, the roof rolls down to the face
-  endX: (y) => lerpTable([[1.6, 0.2], [2.6, 0.1], [2.62, 0.0], [3.6, 0.0], [3.8, 0.3], [4.1, 1.1], [4.2, 2.1]], y),
-  // XML alongy: a chamfered lower body (0.4 by 0.2 corners), a 0.1 m V cab face above 2.6 m
-  plan: (y) => (y <= 2.6 + 1e-9 ? [[0, 0], [1.3, 0.087], [1.5, 0.4]] : [[0, 0], [1.3, 0.087], [1.5, 0.1]]),
-  // XML alongx: vertical sides to 3.6 m, the roof rounding in to 4.2 m
-  half: (y) => lerpTable([[1.6, 1.5], [3.6, 1.5], [3.8, 1.4], [4.0, 1.0], [4.2, 0.2]], y),
-  heights: [1.6, 2.6, 2.62, 3.6, 3.8, 4.0, 4.1, 4.2],
-  frameEnd: 0,
-  frameChamfer: [0.4, 0.2],
-  cabX: 1.95,
-  overBuffers: 8.27,
-};
-
 /** The T 478.1 "Bardotka": the V nose leaning out under the windscreen, the roof's brow overhanging it. */
-const BARDOTKA: Geometry = {
+const BARDOTKA: T478Geometry = {
   centre: 8.25,
   // XML alongz "front", "cab" and "light": the nose from 0.7 at 1.6 m out to 0.2 at 2.7 m, the
   // sill back to 0.6, the windscreen raked back to 0.8 at 3.7 m, the brow overhanging to 0.6
@@ -246,9 +224,9 @@ const BARDOTKA: Geometry = {
   overBuffers: 8.25,
 };
 
-const geometryOf = (l: Cd750Livery): Geometry => (l.body === "bardotka" ? BARDOTKA : BREJLOVEC);
+const geometryOf = (l: Cd750Livery): T478Geometry => (l.body === "bardotka" ? BARDOTKA : BREJLOVEC);
 
-function planBodyOf(g: Geometry, l: Cd750Livery): PlanBody {
+function planBodyOf(g: T478Geometry, l: Cd750Livery): PlanBody {
   return {
     tip: (y) => g.centre - g.endX(y),
     half: g.half,
@@ -270,12 +248,14 @@ function planBodyOf(g: Geometry, l: Cd750Livery): PlanBody {
 /** The CD 750 / 753 / 754 in one of its liveries; the default is a CD 750 in green and grey. */
 export function cd750(params?: ParamValues): MeshBuilder {
   const { livery: key } = resolveParams(CD750_PARAMS, params);
+  if (key === CD_CARGO_7537) return cdCargo7537();
   return buildT478(CD750_LIVERIES[key as keyof typeof CD750_LIVERIES]);
 }
 
 /** The CD 750 / 753 / 754 for distant views (docs/models/lod.md). */
 export function cd750Lod(params?: ParamValues, budget = 100): MeshBuilder {
   const { livery: key } = resolveParams(CD750_PARAMS, params);
+  if (key === CD_CARGO_7537) return cdCargo7537Lod(params, budget);
   return t478Lod(CD750_LIVERIES[key as keyof typeof CD750_LIVERIES], budget);
 }
 
@@ -350,7 +330,7 @@ export function buildT478(l: Cd750Livery): MeshBuilder {
   return m;
 }
 
-function frame(m: MeshBuilder, g: Geometry, l: Cd750Livery): void {
+function frame(m: MeshBuilder, g: T478Geometry, l: Cd750Livery): void {
   const t = g.centre - g.frameEnd;
   const [cx, cz] = g.frameChamfer;
   const r: Ring = [[t, -(1.5 - cz)], [t - cx, -1.5], [-(t - cx), -1.5], [-t, -(1.5 - cz)], [-t, 1.5 - cz], [-(t - cx), 1.5], [t - cx, 1.5], [t, 1.5 - cz]];
@@ -360,7 +340,7 @@ function frame(m: MeshBuilder, g: Geometry, l: Cd750Livery): void {
   m.cap(l.frame, r, 1.6, true);
 }
 
-function roof(m: MeshBuilder, g: Geometry, l: Cd750Livery): void {
+function roof(m: MeshBuilder, g: T478Geometry, l: Cd750Livery): void {
   const X = (sx: number) => sx - g.centre;
   if (g === BREJLOVEC) {
     // the raised hatch over the engine (XML roof clip, source x 5.0 .. 10.6)
@@ -484,7 +464,7 @@ function frameLamp(m: MeshBuilder, e: number, beam: number, u: number, y: number
 }
 const beamOf = (l: Cd750Livery): number => (l.body === "bardotka" ? BARDOTKA.centre - BARDOTKA.frameEnd : BREJLOVEC.centre - BREJLOVEC.frameEnd);
 
-function lowerEnd(m: MeshBuilder, g: Geometry, e: number, l: Cd750Livery): void {
+function lowerEnd(m: MeshBuilder, g: T478Geometry, e: number, l: Cd750Livery): void {
   const beam = g.centre - g.frameEnd; // the buffer beam's face
   // the buffer beam's lower part, 0.8 .. 1.1 m (XML base clip), and the plough under it (0.1 .. 0.8 m)
   m.scope("buffer beam", () => block(m, l.frame, ...along(e, beam - 0.9, beam), 0.8, 1.1, -1.45, 1.45));
@@ -510,7 +490,7 @@ function lowerEnd(m: MeshBuilder, g: Geometry, e: number, l: Cd750Livery): void 
 // ---------------------------------------------------------------------------
 // The sides (native z_both: column c is source x = c / 10, row r is y = 5 - r / 10)
 
-function sides(m: MeshBuilder, g: Geometry, w: Wall, l: Cd750Livery, X: (sx: number) => number): void {
+function sides(m: MeshBuilder, g: T478Geometry, w: Wall, l: Cd750Livery, X: (sx: number) => number): void {
   const brej = g === BREJLOVEC;
   for (const s of [1, -1])
     m.scope(s > 0 ? "right side" : "left side", () => {
@@ -593,7 +573,7 @@ function sides(m: MeshBuilder, g: Geometry, w: Wall, l: Cd750Livery, X: (sx: num
 }
 
 /** The roof's cant: the side wall rolled in above 3.6 m (for decals laid on it). */
-const cantWall = (g: Geometry): Wall => ({ half: g.half, breaks: g === BREJLOVEC ? [3.6, 3.8] : [3.7, 3.9] });
+const cantWall = (g: T478Geometry): Wall => ({ half: g.half, breaks: g === BREJLOVEC ? [3.6, 3.8] : [3.7, 3.9] });
 
 /** The ring counter-clockwise in (x, y). */
 function ccw(q: Ring): Ring {
@@ -606,7 +586,7 @@ function ccw(q: Ring): Ring {
   return a < 0 ? [...q].reverse() : q;
 }
 
-function underframe(m: MeshBuilder, g: Geometry, l: Cd750Livery, X: (sx: number) => number): void {
+function underframe(m: MeshBuilder, g: T478Geometry, l: Cd750Livery, X: (sx: number) => number): void {
   // the fuel tank between the bogies (Brejlovec XML base clip 5.4 .. 9.9, 0.2 .. 1.1 m; Bardotka "tank" 7.2 .. 10.5)
   const [a, b] = g === BREJLOVEC ? [5.4, 9.9] : [6.3 + 0.6, 10.5];
   m.scope("fuel tank", () => {

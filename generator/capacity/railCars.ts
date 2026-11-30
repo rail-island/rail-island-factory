@@ -29,6 +29,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "Mk1 TSO 64 seats, BSK 24 seats plus a guard's and luggage van (Wikipedia; luggage size-judged)",
     variants: [{ params: { unit: "bsk" }, seats: 24, tonnes: 5, commodities: ["mail"] }],
   },
+  "proc-vehicle-cd-cargo-habbillns": { tonnes: 60, commodities: ["goods", "lumber", "cement"], source: "Habbillns 2780: payload 60 t, 161.4 m3, 60 Euro pallets (parostroj.net)" },
   "proc-vehicle-cd-green-white-coach": {
     seats: 80,
     source: "CD coach types: B 80, A 54, AB 66, Bee 66, Beel 60, BDs 40, Bdmeer 40, Bdmtee 48 seats; Ds baggage car (approx.; luggage size-judged)",
@@ -98,7 +99,11 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     source: "DR double-deck coach: about 126 seats, driving trailer about 110 (approx.)",
     variants: [{ params: { variant: "drivingTrailer" }, seats: 110 }],
   },
-  "proc-vehicle-eas-open-wagon": { tonnes: 58, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"], source: "Eas: payload 58 t (Wikipedia); open high-sided wagon, so logs too" },
+  "proc-vehicle-eas-open-wagon": {
+    tonnes: 58, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"],
+    source: "Eas: payload 58 t (Wikipedia); Eanos (5377): load limit 66 t at 22.5 t axle load, 82.7 m3 (Rail Cargo Group Eanos 5376/5377/5380 fact sheet); open high-sided wagons, so logs too",
+    variants: [{ params: { type: "eanos" }, tonnes: 66, commodities: ["grain", "wood", "coal", "iron-ore", "stone", "sand"] }],
+  },
   "proc-vehicle-faccs-hopper-wagon": { tonnes: 57, commodities: ["grain", "coal", "iron-ore", "stone", "sand"], source: "Faccs: payload about 57 t (approx.)" },
   "proc-vehicle-falls-hopper-wagon": { tonnes: 64, commodities: ["grain", "coal", "iron-ore", "stone", "sand"], source: "Falls: payload about 64 t (approx.)" },
   "proc-vehicle-glacier-express": {
@@ -166,6 +171,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
   },
   "proc-vehicle-pao-flat-wagon": { tonnes: 50, commodities: ["wood", "steel", "goods", "lumber", "cement"], source: "size: Pao flat wagon, about 50 t" },
   "proc-vehicle-pcc-streamliner": { seats: 100, source: "PCC car: about 100 seated and standing" },
+  "proc-vehicle-regiojet-astra-coach": { seats: 80, source: "RegioJet Bmpz 61 81 20-90: 80 seats, stencilled on the coach (80Pl, photo-regiojet-astra-bmpz-013-praha-smichov-07.jpg); cs.wikipedia RegioJet" },
   "proc-vehicle-rah-tank-wagon": { tonnes: 60, commodities: ["oil", "fuel"], source: "Rah tank wagon: about 60 t (approx.)" },
   "proc-vehicle-raj-hopper-wagon": { tonnes: 55, commodities: ["grain", "coal", "iron-ore", "cement"], source: "Raj hopper wagon: about 55 t (approx.); covered, so cement too" },
   "proc-vehicle-sbb-ew4-coach": {
@@ -204,6 +210,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     variants: [{ params: { unit: "a7d" }, seats: 30 }],
   },
   "proc-vehicle-sqns-container-wagon": { tonnes: 69, commodities: ["goods", "steel", "lumber", "cement", "grain"], source: "Sqns 60 ft container wagon: payload about 69 t; containers carry anything boxed or bagged: goods, steel, lumber, cement, and grain in lined boxes" },
+  "proc-vehicle-metrans-sggmrss": { tonnes: 105.5, commodities: ["goods", "steel", "lumber", "cement", "grain"], source: "Sggmrss 90' articulated container wagon (Tatravagonka): payload 105.5 t at 22.5 t axle load; containers carry anything boxed or bagged: goods, steel, lumber, cement, and grain in lined boxes" },
   "proc-vehicle-strasbourg-eurotram": { seats: 210, source: "Eurotram (33 m): about 210 seated and standing" },
   "proc-vehicle-talgo-iii": {
     seats: 22,

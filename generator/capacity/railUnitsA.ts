@@ -169,12 +169,31 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "drivingTrailer" }, seats: 92 },
     ],
   },
+  "proc-vehicle-cd-842": {
+    seats: 128,
+    source: "cs.wikipedia (Motorovy vuz 842): 64 seats and 64 standing places",
+  },
   "proc-vehicle-cd-843": {
     seats: 104,
     source: "size + Czech sources: 843 ~64 seats, 943 ~72, 043 ~80, each + ~40 standing",
     variants: [
       { params: { unit: "drivingTrailer" }, seats: 112 },
       { params: { unit: "trailer" }, seats: 120 },
+    ],
+  },
+  "proc-vehicle-cd-814": {
+    seats: 93,
+    source: "cs.wikipedia CD rada 814: the 814 48 seats; the two-car unit 84 seats + 105 standing (914 36 seats), the Trio 135 + 151 (014 39 seats); standing split between the cars by floor area (approx.)",
+    variants: [
+      ...["regionova", "cdBlue"].flatMap((livery) => {
+        const base: Record<string, string> = livery === "regionova" ? {} : { livery };
+        return [
+          { params: { ...base, unit: "drivingTrailer" }, seats: 96 },
+          { params: { ...base, unit: "trailer" }, seats: 100 },
+          { params: { ...base, unit: "train" }, seats: 189 },
+          { params: { ...base, unit: "train", cars: "3" }, seats: 286 },
+        ];
+      }),
     ],
   },
   "proc-vehicle-cr-china-star": {

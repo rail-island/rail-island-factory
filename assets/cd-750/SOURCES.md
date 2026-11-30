@@ -19,6 +19,7 @@ All native files come from `janproch/vlakosimdb` revision
 | `veh-cd-749` `cd749` (default) | `cd_749` | Vojtech Vohlidka | `native/liveries/cd_749/` (BMPs, `vehicle.xml`, its own `index.xml`: the Bardotka body) |
 | `veh-cd-749` `cd749No264`, `cd749No121` | - | - | no native model: the bands are read from the photographs (`photo-749-264-*.jpg`, `photo-749-121-*.jpg`) on the `cd_749` body |
 | `cd754Blue` | - | - | no native model: CD's current blue read from the photograph `photo-754-045-cd-blue.jpg` (PHOTOS.md) on the `cd_750` body |
+| `cdCargo7537` | - | - | no native model: the CZ LOKO rebuild for CD Cargo, measured on five photographs (section "CD Cargo 753.7" below) on the `cd_750` body (`generator/t478Brejlovec.ts`), drawn by `generator/cdCargo7537.ts` |
 
 The original Windows-1250 spellings are kept in the XML files. The `cd_750`,
 `cd_750_308`, `cd_754` and `cd_754_013` models share one geometry (the `m753`
@@ -87,6 +88,7 @@ diagonals between) follows `z_both` columns 0 .. 36 and 116 .. 159.
 | `cd754` | 754 046-1 | photographed in this livery (`photo-754-046-three-quarter.jpg`) |
 | `cd754No013` | 754 013-1 | the vlakosimdb model's name |
 | `cd754Blue` | 754 045-3 | photographed in this livery (`photo-754-045-cd-blue.jpg`) |
+| `cdCargo7537` | 753 762-4 | legible on its front plate (`photo-dieselova-lokomotiva-753-762-4-liberec.jpg`); UIC 92 54 2 753 762-4 on the frame |
 | `cd749` (`veh-cd-749`) | 749 107-9 | in the grey and red (CT24, 2018, "Pul stoleti na kolejich ... Bardotka cislo 121"); the native plate does not resolve digits |
 | `cd749No264` (`veh-cd-749`) | 749 264-8 | photographed in this livery (`photo-749-264-side.jpg`, `photo-749-264-three-quarter.jpg`) |
 | `cd749No121` (`veh-cd-749`) | 749 121-0 | photographed in this livery (`photo-749-121-front.jpg`, `photo-749-121-three-quarter.jpg`) |
@@ -114,3 +116,26 @@ and cream", 749 264 is "cream and green with black details", 749 107 the
   and the 749's rib pattern below the windows (one flat band).
 - 749 264's plough is red with a yellow foot, and 749 121's frame carries red
   lining; both are drawn in one colour.
+
+## CD Cargo 753.7 (`cdCargo7537`)
+
+The `cdCargo7537` value of `livery` (docs/models/diesel-locos.md, "CD Cargo 753.7"). Downloaded from
+Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-753-777-cz-cdc-chalupki.jpg` | 753 777 CZ-CDC Chalupki.jpg | https://commons.wikimedia.org/wiki/File:753_777_CZ-CDC_Chalupki.jpg | Petr Štefek | CC BY-SA 3.0 cz | cab 2 three-quarter and the left side: face, headlight and horns, frame lamps, plough, colour samples, check sheets |
+| `photo-cdc-753752-novybor.jpg` | ČDC 753752 NovyBor.jpg | https://commons.wikimedia.org/wiki/File:%C4%8CDC_753752_NovyBor.jpg | Matijak | CC BY-SA 4.0 | near head-on face: the CD mark's size (0.5 m high), the twin lamps' spacing, the plough stripes |
+| `photo-cd-753-778-liberec.jpg` | CD 753 778 Liberec.jpg | https://commons.wikimedia.org/wiki/File:CD_753_778_Liberec.jpg | Rainerhaufe | CC BY-SA 4.0 | left side by cab 2 (projective fit, ~80 px/m): cab windows and door unchanged from the 750, paint edge at 2.75 m, cooler block, slanted grilles, portholes, hood 4.95 .. 10.65 m, the louvre and slot by cab 1 |
+| `photo-dieselova-lokomotiva-753-762-4-liberec.jpg` | Dieselová lokomotiva 753.762-4 - Liberec.JPG | https://commons.wikimedia.org/wiki/File:Dieselov%C3%A1_lokomotiva_753.762-4_-_Liberec.JPG | Miroslav Tomeš | CC BY 3.0 | cab 1 three-quarter: the running number 753 762-4 (the model's), red plate, twin lamps, square buffers, emblem, sockets |
+| `photo-hostivice-lokomotiva-753-759-cd-cargo.jpg` | Hostivice, lokomotiva 753-759 ČD Cargo.JPG | https://commons.wikimedia.org/wiki/File:Hostivice,_lokomotiva_753-759_%C4%8CD_Cargo.JPG | Sefjo | CC BY-SA 3.0 | the right side square on (projective fit, 70 - 76 px/m, the 2.4 m wheelbase and 15.3 m body): every s position (portholes 2.71 .. 10.04 at a 1.465 m pitch, grilles, logo, signs, hood, fans, exhaust), heights (paint edge 2.76, cab windows 2.84 .. 3.5, porthole centre 3.06, hood top 4.41), the fuel tank and reservoirs |
+
+From atlaslokomotiv.net ("Lokomotivni rada 753.7", technical data) and cs.wikipedia ("Lokomotiva 753.7"):
+16,660 mm over the buffers (deformation elements), 15,260 mm body, 2,950 mm wide, 4,170 mm high,
+9,000 mm between the pivots, 2,400 mm bogie wheelbase, 1,000 mm wheels, 72 t, 1,455 kW
+(Caterpillar 3512 B DI-TA), 100 km/h, 2,500 l of fuel; the body, frame and bogies are the T 478.3's,
+altered only in the roof. CD Cargo's thirty units were delivered 2008 - 2010.
+
+The running number 753 762-4 is legible on photo-dieselova-lokomotiva-753-762-4-liberec.jpg
+(its UIC number 92 54 2 753 762-4 on the frame). The body geometry is the CD 750's
+(generator/t478Brejlovec.ts).

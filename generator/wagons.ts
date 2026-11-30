@@ -20,6 +20,8 @@ import { BULK_LOOKS, LOAD_PALETTE, bulkLoads, cementLoadPart, itemLoadPart, lumb
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
 import { wagonLod, type WagonLodItem } from "./lodClassic.ts";
 import { strokeText } from "./strokeFont.ts";
+import { resolveParams } from "./design.ts";
+import { EANOS_GAME, cdCargoEanos, cdCargoEanosLod } from "./cdCargoEanos.ts";
 
 /** The game-catalog fields of the wagons: rail vehicles in their own `wagon` group. */
 export const WAGON_CATALOG: CatalogFields = {
@@ -82,8 +84,20 @@ const EAS_POSTS = [0.3, 1.4, 2.5, 3.6, 4.7, 5.8, 6.9, 8.0, 9.1, 10.2, 11.3, 12.4
 /** The two-leaf doors: the posts that frame them (x of the left, middle and right posts). */
 const EAS_DOORS = [[2.5, 3.6, 4.7], [9.1, 10.2, 11.3]];
 
-/** The Eas high-sided open wagon (vlakosimdb n_eas, n_eas-drevo, n_eas-uhlo). */
-export function easOpenWagon(): MeshBuilder {
+/**
+ * The Eas's `type`: the Eas of the vlakosimdb transfer (default) or CD Cargo's Eanos, the
+ * longer bogie open wagon with fixed end walls measured on photographs (cdCargoEanos.ts).
+ */
+export const EAS_PARAMS: readonly ParamSpec[] = [
+  { name: "type", title: "Type", default: "eas", values: [{ value: "eas", title: "Eas" }, { value: "eanos", title: "Eanos" }] },
+];
+
+/** The Eas's type; a saved map's old `cargo` value (docs/models/loads.md) is ignored, as before `type` existed. */
+const easType = (params?: ParamValues): string | undefined => resolveParams(EAS_PARAMS, params?.type === undefined ? {} : { type: params.type }).type;
+
+/** The Eas high-sided open wagon (vlakosimdb n_eas, n_eas-drevo, n_eas-uhlo), or its `type` Eanos (cdCargoEanos.ts). */
+export function easOpenWagon(params?: ParamValues): MeshBuilder {
+  if (easType(params) === "eanos") return cdCargoEanos();
   const c = new Wagon({ ...EAS_PALETTE, ...LOAD_PALETTE }, 6.95);
   const m = c.m;
   m.scope("body", () => {
@@ -653,8 +667,9 @@ export function rahTankWagon(): MeshBuilder {
 // Each wagon's distant model (lodClassic.ts wagonLod): its body masses and load
 // from the same source dimensions as above, a dark block per bogie.
 
-/** The Eas from afar: the open body with its inside, its doors, the stanchions and underframe (optional) and the load. */
-export function easOpenWagonLod(): MeshBuilder {
+/** The Eas from afar: the open body with its inside, its doors, the stanchions and underframe (optional) and the load; the Eanos its own. */
+export function easOpenWagonLod(params?: ParamValues): MeshBuilder {
+  if (easType(params) === "eanos") return cdCargoEanosLod();
   const items: WagonLodItem[] = [
     { name: "body", kind: "tub", x: [0.2, 13.7], y: [0.8, 3.3], hz: 1.45, t: 0.15, floor: 1.1, outer: "body", inner: "inside" },
     { name: "underframe", optional: 10, kind: "block", x: [3.8, 10.0], y: [0.5, 0.8], z: 0.6, side: "underframe", top: null },
@@ -732,6 +747,8 @@ export interface WagonDesign {
   /** Its low level of detail (wagonLod). */
   buildLod: (params?: ParamValues) => MeshBuilder;
   params?: readonly ParamSpec[];
+  /** More reference folders after `folder` (the Eanos's assets/cd-cargo-eanos/). */
+  moreFolders?: readonly string[];
   /** What the game needs of it beyond its geometry (design.ts GameProperties). */
   game: GameProperties;
 }
@@ -743,13 +760,13 @@ const NAS_FLAT_WAGON_GAME: GameProperties = { weight: 25, power: 0, maxspeed: 12
 const UA_OPEN_WAGON_GAME: GameProperties = { weight: 30, power: 0, maxspeed: 120, accel: null };
 
 /** What the game needs of it beyond its geometry (design.ts GameProperties). */
-const EAS_OPEN_WAGON_GAME: GameProperties = { weight: 23.5, power: 0, maxspeed: 90, accel: null };
+const EAS_OPEN_WAGON_GAME: GameProperties = { weight: 23.5, power: 0, maxspeed: 90, accel: null, variants: [{ params: { type: "eanos" }, weight: EANOS_GAME.weight, maxspeed: EANOS_GAME.maxspeed }] };
 
 /** Every wagon design, in catalog order. The ids are stored in saved maps. */
 export const WAGON_DESIGNS: readonly WagonDesign[] = [
   { id: "proc-vehicle-nas-flat-wagon", game: NAS_FLAT_WAGON_GAME, title: "Nas Flat Wagon", folder: "wagon-nas", build: nasFlatWagon, buildLod: nasFlatWagonLod },
   { id: "proc-vehicle-ua-open-wagon", game: UA_OPEN_WAGON_GAME, title: "Ua Open Wagon", folder: "wagon-ua", build: uaOpenWagon, buildLod: uaOpenWagonLod },
-  { id: "proc-vehicle-eas-open-wagon", game: EAS_OPEN_WAGON_GAME, title: "Eas Open Wagon", folder: "wagon-eas", build: easOpenWagon, buildLod: easOpenWagonLod },
+  { id: "proc-vehicle-eas-open-wagon", game: EAS_OPEN_WAGON_GAME, title: "Eas Open Wagon", folder: "wagon-eas", moreFolders: ["cd-cargo-eanos"], build: easOpenWagon, buildLod: easOpenWagonLod, params: EAS_PARAMS },
   { id: "proc-vehicle-raj-hopper-wagon", game: { weight: 50, power: 0, maxspeed: 90, accel: null }, title: "Raj Hopper Wagon", folder: "wagon-raj", build: rajHopperWagon, buildLod: rajHopperWagonLod },
   { id: "proc-vehicle-rah-tank-wagon", game: { weight: 40, power: 0, maxspeed: 100, accel: null }, title: "Rah Tank Wagon", folder: "wagon-rah", build: rahTankWagon, buildLod: rahTankWagonLod },
 ];
