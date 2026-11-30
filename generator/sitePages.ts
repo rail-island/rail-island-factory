@@ -30,7 +30,9 @@ import {
   homeMeta,
   imageAlt,
   kindNoun,
+  listIntro,
   makerMeta,
+  makerName,
   modelFacts,
   modelMeta,
   modelSummary,
@@ -221,12 +223,13 @@ function modelBody(
   card: string | null = null,
 ): string {
   const id = shownId(r);
-  // the real-world facts first, linked where their page exists, then the model's own figures
+  // the real-world facts as a labelled specifications table, linked where their page exists
   const real = modelFacts(r)
-    .map((f) => fact(f.label, f.path && listed(f.path) ? link(f.path, f.value) : escapeHtml(f.value)))
+    .map((f) => `<tr><th scope="row">${escapeHtml(f.label)}</th><td>${f.path && listed(f.path) ? link(f.path, f.value) : escapeHtml(f.value)}</td></tr>`)
     .join("");
+  const specs = real ? `<h2>${escapeHtml(r.title)} specifications</h2><table class="factory-static__specs"><tbody>${real}</tbody></table>` : "";
+  // then the model's own figures
   const facts = [
-    real,
     id ? fact("Id", `<code>${escapeHtml(id)}</code>`) : "",
     fact("Category", crumbs.slice(1).map((c) => link(c.path, c.label)).join(" &rsaquo; ")),
     fact("Size (width x depth x height)", escapeHtml(sizeText(r))),
@@ -244,7 +247,7 @@ function modelBody(
   const size = thumb ? ` width="${thumb.width}" height="${thumb.height}"` : "";
   const last = crumbs[crumbs.length - 1]!;
   const more = siblings.length ? `<h2>More in ${link(last.path, last.label)}</h2>${modelList(siblings)}` : "";
-  const maker = r.maker && byMaker.length && listed(makerPath(r.maker)) ? `<h2>More by ${link(makerPath(r.maker), r.maker)}</h2>${modelList(byMaker)}` : "";
+  const maker = r.maker && byMaker.length && listed(makerPath(r.maker)) ? `<h2>More by ${link(makerPath(r.maker), makerName(r)!)}</h2>${modelList(byMaker)}` : "";
   const openttd = isOpenttdVehicle(r) && !r.draft ? `<p>Play it in OpenTTD: ${link(OPENTTD_PATH, "free OpenTTD vehicles")}.</p>` : "";
   return (
     `<div class="factory-static">${crumbsHtml([...crumbs, { label: r.title, path: meta.path }])}` +
@@ -256,8 +259,10 @@ function modelBody(
       : card?.startsWith("cards/")
         ? `<img class="factory-static__thumb" src="/${escapeHtml(card)}" alt="${escapeHtml(imageAlt(r))}" width="${OG_SIZE.width}" height="${OG_SIZE.height}" />`
         : `<img class="factory-static__thumb" src="/${escapeHtml(r.thumbUrl)}" alt="${escapeHtml(imageAlt(r))}"${size} />`) +
+    // what it is and its figures first, as a search result's snippet would want them, then the blurb
+    `<p>${escapeHtml(modelSummary(r))}</p>` +
     (r.blurb ? `<p>${escapeHtml(r.blurb)}</p>` : "") +
-    `<p>${escapeHtml(modelSummary(r))}</p>${openttd}<dl>${facts}</dl>${params}${links}${maker}${more}</div>`
+    `${openttd}${specs}<h2>The 3D model</h2><dl>${facts}</dl>${params}${links}${maker}${more}</div>`
   );
 }
 
@@ -273,7 +278,7 @@ function categoryBody(page: CategoryPage, meta: PageMeta, crumbs: readonly Crumb
     ? `<h2>Categories</h2><ul>${children.map((c) => `<li>${link(c.path, c.label)} (${c.count})</li>`).join("")}</ul>`
     : "";
   return (
-    `<div class="factory-static">${crumbsHtml(crumbs)}<h1>${escapeHtml(meta.heading)}</h1><p>${escapeHtml(meta.description)}</p>` +
+    `<div class="factory-static">${crumbsHtml(crumbs)}<h1>${escapeHtml(meta.heading)}</h1>${listIntro(meta).map((p) => `<p>${escapeHtml(p)}</p>`).join("")}` +
     `${subs}<h2>Models</h2>${modelList(page.records)}</div>`
   );
 }
@@ -320,7 +325,7 @@ function modelLd(r: CatalogRecord, meta: PageMeta, images: readonly string[]): R
     ...(images.length === 1 ? { image: images[0] } : images.length > 1 ? { image: [...images] } : {}),
     isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/` },
     isAccessibleForFree: true,
-    keywords: [kindNoun(r), r.maker, r.country, isOpenttdVehicle(r) ? "OpenTTD" : undefined, "3D model", r.license].filter(Boolean).join(", "),
+    keywords: [kindNoun(r), makerName(r), r.country, isOpenttdVehicle(r) ? "OpenTTD" : undefined, "3D model", r.license].filter(Boolean).join(", "),
   };
   // the factory's own models name it as an organisation; a contributor stays a person
   if (r.author) model.author = r.author.startsWith("Rail Island") ? { "@type": "Organization", name: "Rail Island", url: "https://www.railisland.com" } : { "@type": "Person", name: r.author };
@@ -331,11 +336,13 @@ function modelLd(r: CatalogRecord, meta: PageMeta, images: readonly string[]): R
   model.about = {
     "@type": "Thing",
     name: r.title,
+    // its native spelling and the codes it is searched by (nativeNames.ts)
+    ...(r.names?.length ? { alternateName: [...r.names] } : {}),
     ...(r.blurb ? { description: r.blurb } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };
   if (r.year !== undefined) (model.about as Record<string, unknown>).temporalCoverage = String(r.year);
-  if (r.maker) (model.about as Record<string, unknown>).manufacturer = { "@type": "Organization", name: r.maker };
+  if (r.maker) (model.about as Record<string, unknown>).manufacturer = { "@type": "Organization", name: makerName(r) };
   return model;
 }
 
@@ -366,7 +373,10 @@ export function sitePages(shell: string, records: readonly CatalogRecord[], thum
   const openttd = published.filter(isOpenttdVehicle).sort(byTitle);
   const listed = new Set<string>([...countries.map(([n]) => countryPath(n)), ...makers.map(([n]) => makerPath(n)), ...(openttd.length ? [OPENTTD_PATH] : [])]);
   const isListed = (path: string) => listed.has(path);
-  const named = (list: Array<[string, CatalogRecord[]]>, pathOf: (n: string) => string) => list.map(([n, rs]) => ({ path: pathOf(n), label: n, count: rs.length }));
+  const named = (list: Array<[string, CatalogRecord[]]>, pathOf: (n: string) => string, labelOf: (n: string, rs: CatalogRecord[]) => string = (n) => n) =>
+    list.map(([n, rs]) => ({ path: pathOf(n), label: labelOf(n, rs), count: rs.length }));
+  // a maker by its own spelling where its records give one (nativeNames.ts)
+  const makerLabel = (n: string, rs: CatalogRecord[]) => rs.find((r) => r.makerNative)?.makerNative ?? n;
 
   // the home page
   const home = homeMeta();
@@ -374,7 +384,7 @@ export function sitePages(shell: string, records: readonly CatalogRecord[], thum
     .filter((c) => c.chips.l2 === null)
     .map((c) => ({ path: categoryCrumbs(c.chips, tree)[1]!.path, label: groupLabel(c.chips.group!), records: c.records }));
   const website = { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: `${SITE_URL}/`, description: home.description };
-  files.set("index.html", withBody(withHead(shell, { meta: home, ld: [website] }), homeBody(home, groups, named(countries, countryPath), named(makers, makerPath), openttd.length)));
+  files.set("index.html", withBody(withHead(shell, { meta: home, ld: [website] }), homeBody(home, groups, named(countries, countryPath), named(makers, makerPath, makerLabel), openttd.length)));
   urls.push("/");
 
   // the category pages
@@ -409,12 +419,12 @@ export function sitePages(shell: string, records: readonly CatalogRecord[], thum
   for (const [name, rs] of countries) {
     const meta = countryMeta(name, rs);
     const makersHere = byName(rs, (r) => r.maker, 1).filter(([m]) => isListed(makerPath(m)));
-    listPage(meta, [meta.description], rs, makersHere.length ? `<h2>Makers</h2>${namedList(named(makersHere, makerPath))}` : "");
+    listPage(meta, listIntro(meta), rs, makersHere.length ? `<h2>Makers</h2>${namedList(named(makersHere, makerPath, makerLabel))}` : "");
   }
   for (const [name, rs] of makers) {
     const meta = makerMeta(name, rs);
     const countriesHere = byName(rs, (r) => r.country, 1).filter(([c]) => isListed(countryPath(c)));
-    listPage(meta, [meta.description], rs, countriesHere.length ? `<h2>Countries</h2>${namedList(named(countriesHere, countryPath))}` : "");
+    listPage(meta, listIntro(meta), rs, countriesHere.length ? `<h2>Countries</h2>${namedList(named(countriesHere, countryPath))}` : "");
   }
   if (openttd.length) {
     const ottdCountries = byName(openttd, (r) => r.country, 1).filter(([c]) => isListed(countryPath(c)));

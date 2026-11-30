@@ -1,7 +1,7 @@
 # Prerendered pages (search engines and link previews)
 
-**Covers** - the site's page URLs (`/`, `/model/<id>/`, `/category/...`, `/country/<slug>/`, `/maker/<slug>/`, `/openttd/`), the static page the build writes for each (head, content, JSON-LD, link-preview card), the model's real-world facts (year, maker, country, blurb) on the page and in the app, `sitemap.xml`, `robots.txt`, `404.html`, the in-app links and the document head the app keeps in step.
-**Code** - `generator/sitePages.ts`, `generator/ogImages.ts`, `generator/renderCard.ts`, `generator/cards.ts`, `generator/factTable.ts`, `src/pageMeta.ts`, `src/Link.tsx`, `src/catalogQuery.ts` (`parseView`, `viewUrl`, `chipSlug`), `src/App.tsx`, `src/ModelDetail.tsx` (the About block), `vite.config.ts` (`site-pages`), `wrangler.jsonc`, `test/sitePages.test.ts`, `test/catalogQuery.test.ts`, `test/siteMeta.test.ts`, `test/siteFacts.test.ts`, `test/factTable.test.ts`
+**Covers** - the site's page URLs (`/`, `/model/<id>/`, `/category/...`, `/country/<slug>/`, `/maker/<slug>/`, `/openttd/`), the static page the build writes for each (head, content, JSON-LD, link-preview card), the model's real-world facts (year, maker, country, blurb, other names) as its specifications on the page and in the app, the list pages' generated introductions, one URL per page (the list state after the `#`), `sitemap.xml`, `robots.txt`, `404.html`, the in-app links and the document head the app keeps in step.
+**Code** - `generator/sitePages.ts`, `generator/ogImages.ts`, `generator/renderCard.ts`, `generator/cards.ts`, `generator/factTable.ts`, `generator/nativeNames.ts`, `generator/nativeNames.json`, `src/pageMeta.ts`, `src/Link.tsx`, `src/catalogQuery.ts` (`parseView`, `viewUrl`, `listIndexable`, `chipSlug`), `src/App.tsx`, `src/ModelDetail.tsx` (the About block), `vite.config.ts` (`site-pages`), `wrangler.jsonc`, `test/sitePages.test.ts`, `test/catalogQuery.test.ts`, `test/siteMeta.test.ts`, `test/siteFacts.test.ts`, `test/factTable.test.ts`
 **See also** - [workshop.md](workshop.md) (drafts: own page, `noindex`, not listed), [catalog-site.md](catalog-site.md), [../guide/deploy.md](../guide/deploy.md), [../models/export.md](../models/export.md), spec [../specs/2026-11-04-seo-prerendered-pages.md](../specs/2026-11-04-seo-prerendered-pages.md)
 
 The site is a client-rendered Solid app. A crawler, or a link preview that does not run
@@ -32,15 +32,31 @@ level with the same slug fail the build.
 A country or maker slug is `chipSlug` of its name ("United Kingdom" is
 `united-kingdom`, "Sharp, Stewart" is `sharp-stewart`). The path names the page in
 this order: a model, else a chip pick, else a maker, else a country, else the
-OpenTTD filter; a filter that is not the page stays in the query (`?country=`,
-`?maker=`, `?openttd=1`), so picking a chip on a country page keeps the country.
+OpenTTD filter; a filter that is not the page stays in the fragment (`#country=`,
+`#maker=`, `#openttd=1`), so picking a chip on a country page keeps the country.
 
-The rest of the view stays in the query string: search, layout, sort, tab, node and
-`p.<name>`. A model page also keeps the list's chips there (`?cat=&sub=&sub2=`), so the
-previous and next steps and Back stay within the same list. The canonical URL drops
-the query.
+### One URL per page
 
-That full URL is what the address bar shows after a click, never what a link names.
+Only what changes the page itself goes in the query: a model's variant (`?p.<name>=`)
+and its viewer's load (`?load=`). The rest of the view - search, layout, sort, section,
+a model's tab, node and stage, and on a model page the list's chips
+(`#cat=&sub=&sub2=`, so the previous and next steps and Back stay within the same list)
+- goes after the `#` (`viewUrl`). A search engine drops the fragment, so an address
+copied from the bar and pasted anywhere names the canonical page. When the list state
+was in the query, Google indexed hundreds of copies of the model pages
+(`/model/<id>/?openttd=1`, `?cat=...&country=...`) in place of the canonical ones: two
+thirds of the factory's search impressions in the three months to November 2026 went to
+such URLs. The canonical URL drops the query.
+
+`parseView` reads the state from both: the fragment first, then an older link's query.
+On load the app rewrites an older link to the path-and-fragment form with
+`replaceState`, and it follows `hashchange` as well as `popstate`.
+
+The Workshop's and the Chains tab's lists are not search results: the app adds a
+`<meta name="robots" content="noindex">` while one of them is shown (`listIndexable`),
+as a draft's own prerendered page already carries.
+
+The full URL is what the address bar shows after a click, never what a link names.
 Every in-site link's `href` is the page alone (`linkUrl`, `src/catalogQuery.ts`): a
 model card, row or step link is `/model/<id>/`, a chip is its category, country or
 maker page, and only a variant thumbnail adds its `p.<name>` parameters. Otherwise
@@ -48,8 +64,8 @@ Googlebot, which runs the app, followed thousands of `/model/<id>/?cat=...&count
 links and indexed them in place of the canonical pages. A plain click still opens the
 whole view (`viewUrl`); a middle click opens the page without the list's filters. The
 Catalog/Workshop/Chains switch and the Chains tab's nodes are the links that keep their
-query (`?section=workshop`, `?section=chains&chain=<node>`), since neither tab has a page
-of its own ([chains.md](chains.md)).
+state (`#section=workshop`, `#section=chains&chain=<node>`), since neither tab has a page
+of its own ([chains.md](chains.md)); it is in the fragment, so a crawler sees the page alone.
 
 The old all-query form (`/?model=<id>`, `/?cat=...&sub=...`, the webapp Creator's form)
 is still read. On load the app rewrites it to the path form with `replaceState`.
@@ -131,15 +147,26 @@ thumbnail rule below.
   - the home page: a `WebSite`
 - **Content.** The content goes inside `#root`, after the loading line, which
   `src/boot.ts` still needs. Each page has a breadcrumb, an `<h1>` and the description.
-  - A model page adds its thumbnail, its blurb, its summary (`modelSummary`), a link to
-    the OpenTTD page for a vehicle OpenTTD can hold, a fact list, its parameters with
-    every value's title, its web links, and links to the other models of its maker
-    (when the maker has a page) and of its deepest category. The fact list holds the
+  - A model page adds its thumbnail, its summary (`modelSummary`) and then its blurb -
+    the facts first, as a search result's snippet wants them - a link to the OpenTTD
+    page for a vehicle OpenTTD can hold, "<title> specifications": a table of the
     real-world facts (`modelFacts`, below; a maker or country linked when it has a
-    page), then the id, the category links, the size, the triangle, vertex and material
-    counts, the author, the licence (linked) and the source.
+    page), "The 3D model": a fact list of the id, the category links, the size, the
+    triangle, vertex and material counts, the author, the licence (linked) and the
+    source, then its parameters with every value's title, its web links, and links to
+    the other models of its maker (when the maker has a page) and of its deepest
+    category. The app's model page lists the same `modelFacts`.
   - The home page adds the OpenTTD page and the country and maker pages.
   - A category page adds its subcategories and its models.
+  - A category, country or maker page opens with its introduction (`listIntro`): one
+    sentence of what it holds, then a paragraph generated from its models
+    (`listOverview`): what they are ("They are 11 diesel locomotives, 11 passenger
+    coaches ... and 32 other models."), who built them and where they come from
+    (whichever the page is not about, the five largest with their counts), the years
+    they span, how many OpenTTD can hold, and what a visitor can do - about 100 to 150
+    words in all. A page with only its one-line description ranked poorly: the Siemens
+    page, 80 words, at position 16.6; the category pages one click from 143 impressions
+    in three months.
 
   The classes are `factory-static*` in `src/factory.css`.
 
@@ -154,11 +181,13 @@ examples:
 
 - model title: "CD 163 / 363 electric locomotive - free 3D model | Rail Island
   Factory"; the site name is dropped when the whole would pass 70 characters
-- model description, at most 160 characters (a shorter offer when the full one does
-  not fit): "Free CC0 3D model of the CD 163 / 363, an electric locomotive from
-  Czechia by Skoda (1984). View it in 3D and download it as GLB or as an OpenTTD GRF."
+- model description, at most 160 characters: the top speed and power first dropped,
+  then the year, the maker and the country, then a shorter offer, until it fits:
+  "Free CC0 3D model of the DB 111, an electric locomotive from Germany (1974): 120
+  km/h, 3,060 kW. View it in 3D and download it as GLB or as an OpenTTD GRF."
 - model summary, on the page: "The CD 163 / 363 is an electric locomotive from
-  Czechia built by Skoda, in service from 1984. This procedural 3D model measures
+  Czechia built by Skoda, in service from 1984. It weighs 85 t, has 3,480 kW (4,670 hp)
+  and reaches 120 km/h. This procedural 3D model measures
   16.8 x 3.1 x 5.9 m and has 15,436 triangles, in 13 liveries. It is free under CC0.
   View it in 3D and download it as GLB or as an OpenTTD GRF."
 - category title: the trail reversed, for example "Electric - Locomotive - Trains: free
@@ -181,10 +210,30 @@ part of the game's meta. The catalog record carries them:
 | `year`, `approx`, `yearVariants` | `year`, `yearApprox`, `yearVariants` | the year the type entered service, whether it is an estimate, and each variant's that differs; the OpenTTD export's introduction year too ([openttd-export.md](openttd-export.md)) |
 | `blurb` | `blurb` | one to three English sentences about the real thing: its history and what it is known for, researched against Wikipedia (the model's own links first) and stating only what the source confirms. Site-only text, so not translated ([../models/text.md](../models/text.md) covers the game's) |
 
-`modelFacts` lists, in order, the facts a record states: In service from (the year,
-"c. 1950" for an estimate), Maker and Country (with their page's path), Top speed,
-Power and Weight (from the game properties, when above zero), and OpenTTD (the
-OpenTTD page) for a confirmed vehicle OpenTTD can hold. `test/factTable.test.ts`
+The other names live apart, in `generator/nativeNames.json` (read by
+`generator/nativeNames.ts`), since the facts table and all code stay ASCII:
+
+| Key | Record field | What |
+|---|---|---|
+| `models.<id>` | `names` | the other names the real type is known by: its native spelling where the title is ASCII ("CD 163" is also "ČD 163" and "ČD 363", "Karosa SM 11" is "Karosa ŠM 11"), an older class number ("ČSD T 334.0"), a nickname not in the title ("Rosnička", "Kocour", "Šlechtična"), the code it is searched by ("S92", "J3a", "ALC42"). Only names a source confirms, and none the title already holds |
+| `makers.<maker>` | `makerNative` | a maker's own spelling where the facts table's ASCII drops it ("Škoda", "ČKD", "Büssing"); the maker's page keeps the ASCII slug (`/maker/skoda/`) |
+
+The names show under "Also known as" in the specifications, in the summary ("It is
+also known as ČD 163 and ČD 363.") and as the real type's JSON-LD `alternateName`. The
+maker's own spelling replaces the ASCII one in the Maker fact, the summary, the
+description, the JSON-LD, "More by", the home and country pages' lists of makers and the maker page's title and heading. Google ranked the
+model pages 33rd to 57th for searches written with the diacritics ("čd 163", "čsd
+475.1") while the page spelled them without; `test/factTable.test.ts` holds the table to
+existing designs and makers, and every name to one the title does not already hold.
+
+`modelFacts` lists, in order, the facts a record states: Type (`kindNoun`, for a
+vehicle or a model with any other fact), Also known as (`names`), In service from (the year, "c. 1950" for an
+estimate), Maker and Country (with their page's path), a vehicle's Length (its box),
+Top speed, Power (in kW and hp) and Weight (from the game properties, when above
+zero), a railway vehicle's Axles from its rig ("4 axles on 2 bogies"), Passengers and
+Cargo (the default build's `game.capacity`, the cargo's commodities named), and
+OpenTTD (the OpenTTD page) for a confirmed vehicle OpenTTD can hold. A search for a
+type's specs ("db111 specs") finds them in the page's specifications table. `test/factTable.test.ts`
 holds the table to existing designs and known country codes, every rail vehicle and
 tram but the generic wagons to a country, every vehicle in openttdTable.ts to a year,
 and every confirmed vehicle to a blurb; `test/siteFacts.test.ts` checks the text built
@@ -208,9 +257,9 @@ keeps the two in step.
   itself: the model page's side panel opens with an About block (`ModelDetail.tsx`) -
   the blurb, the facts with the maker, country and OpenTTD links, and the summary - and
   a country, maker or OpenTTD page opens its list with the page's heading, its
-  introduction (`listIntro`: the description, or the OpenTTD page's own paragraphs)
+  introduction (`listIntro`: the generated introduction, or the OpenTTD page's own paragraphs)
   and a link back to every model. The footer links the OpenTTD page on every page
-  ("Vehicles for OpenTTD").
+  ("OpenTTD NewGRF vehicles").
 
 ## Hosting
 

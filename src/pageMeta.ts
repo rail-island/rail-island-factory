@@ -21,6 +21,8 @@ export interface PageMeta {
   description: string;
   /** The page's own heading. */
   heading: string;
+  /** A list page's introduction, paragraph by paragraph (listIntro); absent for a model page. */
+  intro?: readonly string[];
 }
 
 /** One step of a page's breadcrumb: its label and its path. */
@@ -211,28 +213,111 @@ export interface ModelFact {
   path?: string;
 }
 
+/** Whether a model is a vehicle, whose box is the real vehicle's length, width and height. */
+function isVehicle(r: CatalogRecord): boolean {
+  return ["Rail vehicles", "Road vehicles", "Ships", "Aircraft", "Cable car"].includes(r.category);
+}
+
+/** A positive number from a loosely typed record field, else null. */
+function positive(v: unknown): number | null {
+  return typeof v === "number" && v > 0 ? v : null;
+}
+
+/** One metre figure, one decimal: "16.8 m". */
+function metres(n: number): string {
+  return `${(Math.round(n * 10) / 10).toFixed(1)} m`;
+}
+
+/** Mechanical horsepower of a power in kW, rounded to 10 above 1,000 hp. */
+function horsepower(kw: number): number {
+  const hp = kw / 0.7457;
+  return hp >= 1000 ? Math.round(hp / 10) * 10 : Math.round(hp);
+}
+
+/** A railway vehicle's running gear from its rig: "4 axles on 2 bogies", "3 axles"; null when the rig does not say. */
+function axlesText(r: CatalogRecord): string | null {
+  const supports = r.rig?.supports;
+  if (groupOf(r) !== "train" || !supports?.length) return null;
+  const counts = supports.map((s) => (s as { axles?: number }).axles);
+  if (!counts.every((n): n is number => typeof n === "number" && n > 0)) return null;
+  const axles = counts.reduce((a, b) => a + b, 0);
+  const bogies = counts.filter((n) => n >= 2).length === counts.length && counts.length >= 2 ? ` on ${counts.length} bogies` : "";
+  return `${axles} axle${axles === 1 ? "" : "s"}${bogies}`;
+}
+
+/** What a vehicle carries in its default build: its passengers, its tonnes and commodities. */
+function capacityFacts(r: CatalogRecord): ModelFact[] {
+  const c = (r.game as { capacity?: { seats?: unknown; tonnes?: unknown; commodities?: unknown } } | undefined)?.capacity;
+  if (!c) return [];
+  const facts: ModelFact[] = [];
+  const seats = positive(c.seats);
+  const tonnes = positive(c.tonnes);
+  if (seats) facts.push({ label: "Passengers", value: formatNumber(seats) });
+  if (tonnes) {
+    const what = Array.isArray(c.commodities) && c.commodities.length ? ` (${c.commodities.map((x) => String(x).replace(/-/g, " ")).join(", ")})` : "";
+    facts.push({ label: "Cargo", value: `${formatNumber(tonnes)} t${what}` });
+  }
+  return facts;
+}
+
 /**
- * The real-world facts a model page lists (docs/site/seo-pages.md, "Facts"): the year
- * it entered service, its maker and country (linked to their pages), its running
- * figures from the game properties, and the OpenTTD page for a vehicle OpenTTD can
- * hold. Only the facts the model states; none for a model with none.
+ * The real-world facts a model page lists as its specifications (docs/site/seo-pages.md,
+ * "Facts"): what it is, the year it entered service, its maker and country (linked to
+ * their pages), a vehicle's length, its running figures from the game properties, a
+ * railway vehicle's axles, what it carries, and the OpenTTD page for a vehicle OpenTTD
+ * can hold. Only the facts the model states; none for a model with none.
  */
 export function modelFacts(r: CatalogRecord): ModelFact[] {
   const facts: ModelFact[] = [];
   const year = yearText(r);
+  const vehicle = isVehicle(r);
+  if (vehicle || year || r.maker || r.country) facts.push({ label: "Type", value: capitalize(kindNoun(r)) });
+  if (r.names?.length) facts.push({ label: "Also known as", value: r.names.join(", ") });
   if (year) facts.push({ label: "In service from", value: year });
-  if (r.maker) facts.push({ label: "Maker", value: r.maker, path: makerPath(r.maker) });
+  if (r.maker) facts.push({ label: "Maker", value: makerName(r)!, path: makerPath(r.maker) });
   if (r.country) facts.push({ label: "Country", value: r.country, path: countryPath(r.country) });
+  if (vehicle && r.sizeX > 0) facts.push({ label: "Length", value: metres(r.sizeX) });
   const game = r.game ?? {};
-  const num = (v: unknown): number | null => (typeof v === "number" && v > 0 ? v : null);
-  const speed = num(game.maxspeed);
-  const power = num(game.power);
-  const weight = num(game.weight);
+  const speed = positive(game.maxspeed);
+  const power = positive(game.power);
+  const weight = positive(game.weight);
   if (speed) facts.push({ label: "Top speed", value: `${formatNumber(speed)} km/h` });
-  if (power) facts.push({ label: "Power", value: `${formatNumber(power)} kW` });
+  if (power) facts.push({ label: "Power", value: `${formatNumber(power)} kW (${formatNumber(horsepower(power))} hp)` });
   if (weight) facts.push({ label: "Weight", value: `${formatNumber(weight)} t` });
+  const axles = axlesText(r);
+  if (axles) facts.push({ label: "Axles", value: axles });
+  facts.push(...capacityFacts(r));
   if (isOpenttdVehicle(r) && !r.draft) facts.push({ label: "OpenTTD", value: "GRF download", path: OPENTTD_PATH });
   return facts;
+}
+
+/** A model's maker as the site shows it: its own spelling (with its diacritics) where the record gives one, else the ASCII name. */
+export function makerName(r: Pick<CatalogRecord, "maker" | "makerNative">): string | undefined {
+  return r.makerNative ?? r.maker;
+}
+
+/** "A", "A and B", "A, B and C". */
+function andList(items: readonly string[]): string {
+  return items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
+function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** A vehicle's running figures as a sentence: "It weighs 86 t, has 3,060 kW (4,100 hp) and reaches 120 km/h."; empty when it states none. */
+function performanceSentence(r: CatalogRecord): string {
+  const game = r.game ?? {};
+  const speed = positive(game.maxspeed);
+  const power = positive(game.power);
+  const weight = positive(game.weight);
+  const parts = [
+    weight ? `weighs ${formatNumber(weight)} t` : "",
+    power ? `has ${formatNumber(power)} kW (${formatNumber(horsepower(power))} hp)` : "",
+    speed ? `reaches ${formatNumber(speed)} km/h` : "",
+  ].filter(Boolean);
+  if (!parts.length) return "";
+  return ` It ${andList(parts)}.`;
 }
 
 /** How many variants a parametric model has, as a phrase: "13 liveries", "4 variants"; null for a fixed model. */
@@ -257,12 +342,12 @@ function offer(r: CatalogRecord): string {
 export function modelSummary(r: CatalogRecord): string {
   const noun = kindNoun(r);
   const from = r.country ? ` from ${r.country}` : "";
-  const by = r.maker ? ` built by ${r.maker}` : "";
+  const by = r.maker ? ` built by ${makerName(r)}` : "";
   const year = r.year !== undefined ? `, in service from ${r.yearApprox ? "about " : ""}${r.year}` : "";
   const variants = variantPhrase(r);
   const license = r.license ? ` It is free under ${r.license}.` : "";
   return (
-    `The ${r.title} is ${article(noun)} ${noun}${from}${by}${year}. ` +
+    `The ${r.title} is ${article(noun)} ${noun}${from}${by}${year}.${r.names?.length ? ` It is also known as ${andList(r.names)}.` : ""}${performanceSentence(r)} ` +
     `This procedural 3D model measures ${sizeText(r)} and has ${formatNumber(r.triangles)} triangles${variants ? `, in ${variants}` : ""}.${license} ${offer(r)}`
   );
 }
@@ -275,20 +360,25 @@ export function modelMeta(r: CatalogRecord, _tree?: CategoryTree): PageMeta {
   const noun = kindNoun(r);
   const free = r.license ? `Free ${r.license} 3D model` : "Free 3D model";
   const shortOffer = isOpenttdVehicle(r) ? "View in 3D, download as GLB or OpenTTD GRF." : "View in 3D, download as GLB.";
-  // the fullest description that fits: drop the year, then the maker, then the country, then shorten the offer
+  // the running figures a "specs" search asks for: "120 km/h, 3,060 kW"
+  const game = r.game ?? {};
+  const figures = [positive(game.maxspeed) ? `${formatNumber(positive(game.maxspeed)!)} km/h` : "", positive(game.power) ? `${formatNumber(positive(game.power)!)} kW` : ""].filter(Boolean).join(", ");
+  // the fullest description that fits: drop the figures, then the year, then the maker, then the country, then shorten the offer
   const leads = [
-    { country: true, maker: true, year: true },
-    { country: true, maker: true, year: false },
-    { country: true, maker: false, year: false },
-    { country: false, maker: false, year: false },
+    { country: true, maker: true, year: true, figures: true },
+    { country: true, maker: true, year: true, figures: false },
+    { country: true, maker: true, year: false, figures: false },
+    { country: true, maker: false, year: false, figures: false },
+    { country: false, maker: false, year: false, figures: false },
   ].map((k) => {
     const from = k.country && r.country ? ` from ${r.country}` : "";
-    const by = k.maker && r.maker ? ` by ${r.maker}` : "";
+    const by = k.maker && r.maker ? ` by ${makerName(r)}` : "";
     const year = k.year && r.year !== undefined ? ` (${r.yearApprox ? "c. " : ""}${r.year})` : "";
+    const specs = k.figures && figures ? `: ${figures}` : "";
     // "the Eiffel Tower, a tower" says nothing: the kind only where the title does not name it
     const kind = namedKind(r) === r.title ? "" : `, ${article(noun)} ${noun}`;
     const rest = `${from}${by}${year}`;
-    return `${free} of the ${r.title}${kind}${kind ? rest : rest ? `,${rest}` : ""}.`;
+    return `${free} of the ${r.title}${kind}${kind ? rest : rest ? `,${rest}` : ""}${specs}.`;
   });
   const candidates = [...leads.map((l) => `${l} ${offer(r)}`), ...leads.map((l) => `${l} ${shortOffer}`), leads.at(-1)!];
   const fitting = candidates.find((c) => c.length <= DESCRIPTION_MAX);
@@ -314,6 +404,64 @@ function sampleTitles(records: readonly CatalogRecord[], n = 4): string {
     .join(", ");
 }
 
+/** A kind noun in the plural: "electric locomotives", "buses", "passenger coaches". */
+export function pluralNoun(noun: string): string {
+  if (/(s|x|ch|sh)$/.test(noun)) return `${noun}es`;
+  if (/[^aeiou]y$/.test(noun)) return `${noun.slice(0, -1)}ies`;
+  return `${noun}s`;
+}
+
+/** Names with their counts, most first then by name: "Skoda (20), CKD (15) and 3 more". */
+function countedNames(counts: ReadonlyMap<string, number>, most: number, more: (n: number) => string): string {
+  const sorted = [...counts].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0]));
+  const shown = sorted.slice(0, most).map(([name, n]) => `${name} (${n})`);
+  const rest = sorted.length - shown.length;
+  return andList(rest > 0 ? [...shown, more(rest)] : shown);
+}
+
+function countBy(records: readonly CatalogRecord[], key: (r: CatalogRecord) => string | undefined): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const r of records) {
+    const k = key(r);
+    if (k) counts.set(k, (counts.get(k) ?? 0) + 1);
+  }
+  return counts;
+}
+
+/**
+ * A list page's introduction after its first sentence, generated from the models it
+ * lists (docs/site/seo-pages.md, "Each page"): what they are, who built them or where
+ * they come from (whichever the page is not about), the years they span, how many
+ * OpenTTD can hold, and what a visitor can do. A list of one says less.
+ */
+export function listOverview(records: readonly CatalogRecord[], about: "country" | "maker" | "category"): string[] {
+  const n = records.length;
+  if (!n) return [];
+  const out: string[] = [];
+  const kinds = countBy(records, kindNoun);
+  if (kinds.size === 1) {
+    const [noun] = [...kinds.keys()];
+    out.push(n === 1 ? `It is ${article(noun!)} ${noun}.` : `All ${n} are ${pluralNoun(noun!)}.`);
+  } else {
+    const sorted = [...kinds].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0]));
+    const shown = sorted.slice(0, 4).map(([noun, k]) => `${k} ${k === 1 ? noun : pluralNoun(noun)}`);
+    const rest = sorted.slice(4).reduce((a, [, k]) => a + k, 0);
+    out.push(`They are ${andList(rest ? [...shown, `${rest} other ${rest === 1 ? "model" : "models"}`] : shown)}.`);
+  }
+  const makers = countBy(records, (r) => makerName(r));
+  const countries = countBy(records, (r) => r.country);
+  if (about !== "maker" && makers.size) out.push(`${n === 1 ? "It was" : "They were"} built by ${countedNames(makers, 5, (k) => `${k} more ${k === 1 ? "maker" : "makers"}`)}.`);
+  if (about !== "country" && countries.size) out.push(`${n === 1 ? "It comes" : "They come"} from ${countedNames(countries, 5, (k) => `${k} more ${k === 1 ? "country" : "countries"}`)}.`);
+  const dated = records.filter((r) => r.year !== undefined).sort((a, b) => a.year! - b.year! || collator.compare(a.title, b.title));
+  const first = dated[0], last = dated.at(-1);
+  const when = (r: CatalogRecord) => `${r.yearApprox ? "about " : ""}${r.year}`;
+  if (first && last && first.year !== last.year) out.push(`The oldest entered service in ${when(first)} (${first.title}), the newest in ${when(last)} (${last.title}).`);
+  const ottd = records.filter((r) => isOpenttdVehicle(r) && !r.draft).length;
+  if (ottd) out.push(`${ottd === n ? (n === 1 ? "It" : `All ${n}`) : `${ottd} of them`} can be downloaded for OpenTTD as a NewGRF, one at a time or as a set of your own.`);
+  out.push(`Every model is generated from code and free to use: open one to view it in 3D, see its specifications and variants, and download it as GLB.`);
+  return [out.join(" ")];
+}
+
 /** The country page (`/country/<slug>/`): every confirmed model from one country. */
 export function countryMeta(country: string, records: readonly CatalogRecord[]): PageMeta {
   const n = records.length;
@@ -323,29 +471,39 @@ export function countryMeta(country: string, records: readonly CatalogRecord[]):
     title: `${country}: ${n} free 3D models of ${kinds} | ${SITE_NAME}`,
     description: `${n} free 3D ${n === 1 ? "model" : "models"} from ${country}: ${kinds}, such as ${sampleTitles(records)}. View them in 3D and download them as GLB or for OpenTTD.`,
     heading: `3D models from ${country}`,
+    intro: [`${n} free 3D ${n === 1 ? "model" : "models"} from ${country}, such as ${sampleTitles(records)}.`, ...listOverview(records, "country")],
   };
 }
 
 /** The maker page (`/maker/<slug>/`): every confirmed model of one maker. */
 export function makerMeta(maker: string, records: readonly CatalogRecord[]): PageMeta {
+  // its own spelling where a record gives one (Skoda with its caron); the path keeps the ASCII slug
+  const shown = records.find((r) => r.makerNative)?.makerNative ?? maker;
   const n = records.length;
   const kinds = kindsPhrase(records);
   return {
     path: makerPath(maker),
-    title: `${maker}: ${n} free 3D models of ${kinds} | ${SITE_NAME}`,
-    description: `${n} free 3D ${n === 1 ? "model" : "models"} of ${kinds} built by ${maker}, such as ${sampleTitles(records)}. View them in 3D and download them as GLB or for OpenTTD.`,
-    heading: `3D models by ${maker}`,
+    title: `${shown}: ${n} free 3D models of ${kinds} | ${SITE_NAME}`,
+    description: `${n} free 3D ${n === 1 ? "model" : "models"} of ${kinds} built by ${shown}, such as ${sampleTitles(records)}. View them in 3D and download them as GLB or for OpenTTD.`,
+    heading: `3D models by ${shown}`,
+    intro: [`${n} free 3D ${n === 1 ? "model" : "models"} built by ${shown}, such as ${sampleTitles(records)}.`, ...listOverview(records, "maker")],
   };
 }
 
-/** The OpenTTD page (`/openttd/`): every vehicle OpenTTD can hold. */
+/**
+ * The OpenTTD page (`/openttd/`): every vehicle OpenTTD can hold. Named for what OpenTTD
+ * players search: "openttd newgrf", "newgrf", "openttd newgrf download" and "openttd
+ * newgrf list" were most of the OpenTTD searches that reached the site in 2026, and
+ * all of them went to the game's own site rather than to this page.
+ */
 export function openttdMeta(records: readonly CatalogRecord[]): PageMeta {
   const n = records.length;
+  const name = `Free OpenTTD NewGRF vehicles - ${n} real trains, trams and buses`;
   return {
     path: OPENTTD_PATH,
-    title: `Free OpenTTD vehicles - download a GRF or build your own set | ${SITE_NAME}`,
-    description: `${n} real-world trains, trams, buses, ships and aircraft for OpenTTD. Download any of them as a NewGRF in one click, or put your own vehicle set together - free.`,
-    heading: "Vehicles for OpenTTD",
+    title: name.length + SITE_NAME.length + 3 <= 70 ? `${name} | ${SITE_NAME}` : name,
+    description: `Download free OpenTTD NewGRFs: ${n} real-world trains, trams, buses, ships and aircraft, each as a GRF in one click, or build your own NewGRF set.`,
+    heading: "OpenTTD NewGRF vehicles",
   };
 }
 
@@ -354,14 +512,14 @@ export function openttdMeta(records: readonly CatalogRecord[]): PageMeta {
  * OpenTTD player and how to install what it downloads (docs/site/openttd-export.md).
  */
 export const OPENTTD_INTRO: readonly string[] = [
-  "Every vehicle here is a real-world type - a locomotive, a multiple unit, a coach or wagon, a tram, a bus, a truck, a ship or an aircraft - drawn from code for the game Rail Island and rendered into OpenTTD sprites in your browser.",
+  "A free list of OpenTTD NewGRF vehicles to download. Every vehicle here is a real-world type - a locomotive, a multiple unit, a coach or wagon, a tram, a bus, a truck, a ship or an aircraft - drawn from code for the game Rail Island and rendered into OpenTTD sprites in your browser.",
   "On a vehicle's page, \"Download for OpenTTD\" gives a NewGRF with its liveries and its fixed formations, and the OpenTTD view shows how it looks in the game. To build a set of your own, add vehicles to the export list and export it as one GRF, with a set name and a GRF id of your choice.",
   "The figures are the real vehicle's: the year it entered service, its capacity, top speed, power and weight. Put the downloaded .grf file in OpenTTD's newgrf folder and enable it in the NewGRF settings before you start a game.",
 ];
 
-/** A list page's introduction: the meta description, or the OpenTTD page's own text. */
+/** A list page's introduction: the OpenTTD page's own text, else its generated one, else the meta description. */
 export function listIntro(meta: PageMeta): readonly string[] {
-  return meta.path === OPENTTD_PATH ? OPENTTD_INTRO : [meta.description];
+  return meta.path === OPENTTD_PATH ? OPENTTD_INTRO : (meta.intro ?? [meta.description]);
 }
 
 /** The license's page, for the structured data, by the catalog's license name. */
@@ -391,5 +549,5 @@ export function categoryMeta(c: ChipPath, tree: CategoryTree, records: readonly 
     .map((x) => x.label)
     .reverse()
     .join(" - ")}: free 3D models | ${SITE_NAME}`;
-  return { path: categoryPath(c), title, description, heading: name };
+  return { path: categoryPath(c), title, description, heading: name, intro: [description, ...listOverview(records, "category")] };
 }

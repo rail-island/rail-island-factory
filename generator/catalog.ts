@@ -48,6 +48,7 @@ import { RAIL_COLLECTOR_TOP, TRAM_COLLECTOR_TOP } from "./collector.ts";
 import { checkDesignSounds, declaredSounds, defaultValues, shipHullStuds, withSounds } from "./soundMapping.ts";
 import type { SoundMapping, SoundOverride } from "./soundTable.ts";
 import { blurbOf, countryName, countryOf, makerOf, yearOf } from "./factTable.ts";
+import { makerNativeOf, namesOf } from "./nativeNames.ts";
 import { isDraft } from "./workshop.ts";
 import { ANIMAL_TOKEN_PRICES, PRICED_VEHICLE_CATEGORIES, STRUCTURE_TOKEN_PRICES, statedTokenPrice, vehicleTokenPrice } from "./tokenPrices.ts";
 import { linksOf, type ModelLink } from "./linkTable.ts";
@@ -334,6 +335,13 @@ export interface CatalogRecord extends MetaEntry {
   maker?: string;
   /** A short English text about the real thing the model shows (factTable.ts), for the site only. */
   blurb?: string;
+  /**
+   * The other names the real type is known by (nativeNames.ts): its native spelling,
+   * the codes and nicknames it is searched by. For the site only; absent when none.
+   */
+  names?: string[];
+  /** The maker's own spelling where it differs from `maker`'s ASCII (nativeNames.ts), with its diacritics. For the site only. */
+  makerNative?: string;
   /**
    * Set by `pnpm dev` (devExport.ts) on a record whose figures - the counts, the
    * box, the JS sizes and hash, the rig and the side frame - are not measured
@@ -711,6 +719,8 @@ export function catalogRecord(entry: MetaEntry, facts: BuiltFacts, references: R
     ...(countryOf(entry.id) ? { country: countryName(countryOf(entry.id)!) } : {}),
     ...yearFields(entry.id),
     ...(makerOf(entry.id) ? { maker: makerOf(entry.id)! } : {}),
+    ...(makerOf(entry.id) && makerNativeOf(makerOf(entry.id)!) ? { makerNative: makerNativeOf(makerOf(entry.id)!)! } : {}),
+    ...(namesOf(entry.id).length ? { names: [...namesOf(entry.id)] } : {}),
     ...(blurbOf(entry.id) ? { blurb: blurbOf(entry.id)! } : {}),
     ...(linksOf(entry.id).length ? { links: linksOf(entry.id).map((l) => ({ ...l })) } : {}),
     ...(isDraft(entry.id) ? { draft: true as const } : {}),

@@ -10,9 +10,10 @@ import {
 } from "../src/catalogQuery";
 
 /** The view a site-relative URL shows, as the app reads location.pathname and location.search. */
+/** The view of a site-relative URL: its path, its `?` query and its `#` fragment. */
 function parseUrl(url: string) {
-  const at = url.indexOf("?");
-  return at < 0 ? parseView("", url) : parseView(url.slice(at), url.slice(0, at));
+  const u = new URL(url, "https://factory.railisland.com");
+  return parseView(u.search, u.pathname, u.hash);
 }
 
 function rec(id: string, title: string, triangles: number, extra: Partial<CatalogRecord> = {}): CatalogRecord {
@@ -244,27 +245,49 @@ describe("the filter chips", () => {
 describe("the URL state", () => {
   it("carries the Chains tab and its picked node, the node only on that tab", () => {
     expect(parseView("?section=chains&chain=process-steel")).toMatchObject({ section: "chains", chain: "process-steel" });
-    expect(viewUrl(parseView("?section=chains&chain=process-steel"))).toBe("/?section=chains&chain=process-steel");
-    expect(viewUrl(parseView("?section=chains"))).toBe("/?section=chains");
+    expect(viewUrl(parseView("?section=chains&chain=process-steel"))).toBe("/#section=chains&chain=process-steel");
+    expect(viewUrl(parseView("?section=chains"))).toBe("/#section=chains");
     expect(parseView("?chain=steel").chain).toBeNull();
     expect(parseView("?section=chains&chain=%3Cb%3E").chain).toBeNull();
     // a model opened from the tab keeps it, so closing returns to the node
-    expect(viewUrl({ ...parseView("?section=chains&chain=steel"), model: "proc-vehicle-x" })).toBe("/model/proc-vehicle-x/?section=chains&chain=steel");
+    expect(viewUrl({ ...parseView("?section=chains&chain=steel"), model: "proc-vehicle-x" })).toBe("/model/proc-vehicle-x/#section=chains&chain=steel");
     expect(sectionHeading("chains")).toBe("Rail Island Supply Chains");
   });
 
   it("round-trips, leaving defaults out", () => {
     expect(viewUrl(parseView(""))).toBe("/");
     const v = { q: "tower", layout: "table" as const, ...NO_CHIPS, sort: "triangles", dir: "asc" as const, model: "proc-building-sky-pagoda", tab: "specs" as const, node: null, stage: "3d" as const, params: {}, country: null, maker: null, openttd: false, section: "catalog" as const, chain: null };
-    expect(viewUrl(v)).toBe("/model/proc-building-sky-pagoda/?q=tower&sort=triangles&dir=asc");
+    expect(viewUrl(v)).toBe("/model/proc-building-sky-pagoda/#q=tower&sort=triangles&dir=asc");
     expect(parseUrl(viewUrl(v))).toEqual(v);
   });
 
   it("puts an open model in the path and keeps the list's chips in the query", () => {
     const v = { ...parseView(""), group: "train", l2: "loco", l3: "electric", model: "proc-vehicle-cd-163" };
     expect(viewPath(v)).toBe("/model/proc-vehicle-cd-163/");
-    expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-163/?cat=train&sub=loco&sub2=electric");
+    expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-163/#cat=train&sub=loco&sub2=electric");
     expect(parseUrl(viewUrl(v))).toEqual(v);
+  });
+
+  // Regression: the address bar carried the list state in the query (`/model/x/?openttd=1`,
+  // `/category/tram/?section=workshop`), so links copied from it put hundreds of query
+  // duplicates of the canonical pages into Google's index (docs/site/seo-pages.md).
+  it("writes the list state after the #, never in the query", () => {
+    const v = { ...parseView("?q=re&sort=triangles&view=thumbs&section=workshop&openttd=1&stage=openttd&tab=references"), group: "train", l2: "loco", l3: null, country: "switzerland", model: "proc-vehicle-rhb-ge66", params: { livery: "red" }, load: "coal" };
+    const url = viewUrl(v);
+    const u = new URL(url, "https://factory.railisland.com");
+    expect([...u.searchParams.keys()].sort()).toEqual(["load", "p.livery"]);
+    expect(u.hash).toContain("openttd=1");
+    expect(u.hash).toContain("section=workshop");
+    expect(parseUrl(url)).toEqual(v);
+    expect(viewUrl(parseView("?openttd=1", "/model/proc-vehicle-db-111/"))).toBe("/model/proc-vehicle-db-111/#openttd=1");
+    expect(viewUrl(parseView("?section=workshop", "/category/tram/"))).toBe("/category/tram/#section=workshop");
+  });
+
+  it("reads the state from the fragment, which wins over an older link's query", () => {
+    expect(parseView("", "/category/train/", "#country=germany&sort=year").country).toBe("germany");
+    expect(parseView("?country=poland", "/category/train/", "#country=germany").country).toBe("germany");
+    expect(parseView("?country=poland", "/category/train/", "").country).toBe("poland");
+    expect(parseView("", "/model/proc-vehicle-cd-163/", "#stage=openttd").stage).toBe("openttd");
   });
 
   // Regression: the list's model links carried the chips (`?cat=&sub=&sub2=&country=`),
@@ -272,7 +295,7 @@ describe("the URL state", () => {
   it("links to the canonical page, leaving the list state to the click", () => {
     const list = { ...parseView("?q=re&sort=triangles&view=thumbs&section=workshop"), group: "train", l2: "loco", l3: "electric", country: "switzerland" };
     const model = { ...list, model: "proc-vehicle-rhb-ge66" };
-    expect(viewUrl(model)).toContain("?");
+    expect(viewUrl(model)).toContain("#");
     expect(linkUrl(model)).toBe("/model/proc-vehicle-rhb-ge66/");
     expect(linkUrl(list)).toBe("/category/train/loco/electric/");
     expect(linkUrl({ ...parseView(""), country: "switzerland" })).toBe("/country/switzerland/");
@@ -285,7 +308,7 @@ describe("the URL state", () => {
   it("reads the old all-query form, which the app rewrites to the path form", () => {
     const old = parseView("?model=proc-vehicle-cd-150&tab=references&cat=train");
     expect(old).toMatchObject({ model: "proc-vehicle-cd-150", tab: "references", group: "train" });
-    expect(viewUrl(old)).toBe("/model/proc-vehicle-cd-150/?cat=train&tab=references");
+    expect(viewUrl(old)).toBe("/model/proc-vehicle-cd-150/#cat=train&tab=references");
   });
 
   it("treats any other path as the list", () => {
@@ -297,7 +320,7 @@ describe("the URL state", () => {
 
   it("carries the source tab and the selected node of an open model", () => {
     const v = { q: "", layout: "table" as const, ...NO_CHIPS, sort: DEFAULT_SORT, dir: "asc" as const, model: "proc-building-sky-art-deco", tab: "source" as const, node: "tier-3/piers", stage: "3d" as const, params: {}, country: null, maker: null, openttd: false, section: "catalog" as const, chain: null };
-    expect(viewUrl(v)).toBe("/model/proc-building-sky-art-deco/?tab=source&node=tier-3%2Fpiers");
+    expect(viewUrl(v)).toBe("/model/proc-building-sky-art-deco/#tab=source&node=tier-3%2Fpiers");
     expect(parseUrl(viewUrl(v))).toEqual(v);
     // the root scope's id is the empty string, and still a selection
     expect(parseView("?model=proc-building-sky-pagoda&tab=source&node=").node).toBe("");
@@ -306,10 +329,10 @@ describe("the URL state", () => {
 
   it("carries the references tab of an open model, without a node", () => {
     const v = { q: "", layout: "table" as const, ...NO_CHIPS, sort: DEFAULT_SORT, dir: "asc" as const, model: "proc-vehicle-cd-150", tab: "references" as const, node: null, stage: "3d" as const, params: {}, country: null, maker: null, openttd: false, section: "catalog" as const, chain: null };
-    expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-150/?tab=references");
+    expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-150/#tab=references");
     expect(parseUrl(viewUrl(v))).toEqual(v);
     expect(parseView("?model=proc-vehicle-cd-150&tab=references&node=crown")).toMatchObject({ tab: "references", node: null });
-    expect(viewUrl({ ...v, node: "crown" })).toBe("/model/proc-vehicle-cd-150/?tab=references");
+    expect(viewUrl({ ...v, node: "crown" })).toBe("/model/proc-vehicle-cd-150/#tab=references");
   });
   it("drops a tab or node that has no model or no source tab to belong to", () => {
     expect(parseView("?tab=source&node=crown")).toMatchObject({ model: null, tab: "specs", node: null, stage: "3d" as const, params: {}, country: null, maker: null, openttd: false, section: "catalog" as const, chain: null });
@@ -328,7 +351,7 @@ describe("the URL state", () => {
 
   it("carries the OpenTTD stage of an open model, so a link opens that view", () => {
     const v = { q: "", layout: "table" as const, ...NO_CHIPS, sort: DEFAULT_SORT, dir: "asc" as const, model: "proc-vehicle-cd-163", tab: "specs" as const, node: null, stage: "openttd" as const, params: {}, country: null, maker: null, openttd: false, section: "catalog" as const, chain: null };
-    expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-163/?stage=openttd");
+    expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-163/#stage=openttd");
     expect(parseUrl(viewUrl(v))).toEqual(v);
     expect(viewUrl({ ...v, stage: "3d" })).toBe("/model/proc-vehicle-cd-163/");
     expect(parseView("?stage=openttd").stage).toBe("3d");
@@ -562,7 +585,7 @@ describe("the country row", () => {
     const v = parseUrl("/category/train/?country=united-kingdom");
     expect(v.country).toBe("united-kingdom");
     expect(v.group).toBe("train");
-    expect(viewUrl(v)).toBe("/category/train/?country=united-kingdom");
+    expect(viewUrl(v)).toBe("/category/train/#country=united-kingdom");
     expect(parseUrl("/?country=").country).toBeNull();
   });
 
@@ -572,7 +595,7 @@ describe("the country row", () => {
     expect(viewUrl(v)).toBe("/country/united-kingdom/");
     expect(viewUrl(parseUrl("/?country=germany"))).toBe("/country/germany/");
     // a model opened from it keeps the list's filter in the query
-    expect(viewUrl({ ...v, model: "proc-vehicle-b" })).toBe("/model/proc-vehicle-b/?country=united-kingdom");
+    expect(viewUrl({ ...v, model: "proc-vehicle-b" })).toBe("/model/proc-vehicle-b/#country=united-kingdom");
   });
 
   it("finds a model by its country in the search", () => {
@@ -599,8 +622,8 @@ describe("the maker and OpenTTD pages", () => {
     expect(parseUrl("/openttd/")).toMatchObject({ openttd: true, maker: null });
     expect(viewUrl(parseUrl("/openttd/"))).toBe("/openttd/");
     // a chip picked on the OpenTTD page is a category page that keeps the filter
-    expect(viewUrl({ ...parseUrl("/openttd/"), group: "train" })).toBe("/category/train/?openttd=1");
-    expect(viewUrl(parseUrl("/category/train/?openttd=1&maker=skoda"))).toBe("/category/train/?maker=skoda&openttd=1");
+    expect(viewUrl({ ...parseUrl("/openttd/"), group: "train" })).toBe("/category/train/#openttd=1");
+    expect(viewUrl(parseUrl("/category/train/?openttd=1&maker=skoda"))).toBe("/category/train/#maker=skoda&openttd=1");
   });
 
 });

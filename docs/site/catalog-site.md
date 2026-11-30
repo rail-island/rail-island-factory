@@ -283,7 +283,7 @@ changes its JS bytes; the catalog record carries the country's English name
 (`country`), which the model page lists as its Country (a link to the country's
 page, [seo-pages.md](seo-pages.md)), and it is not part of the game's meta. A
 country of its own, with no chips picked, is a page of its own: `/country/<slug>/`
-(an old `/?country=` link moves there); under a chip it stays `?country=<slug>`. `test/factTable.test.ts` holds every rail vehicle and tram
+(an old `/?country=` link moves there); under a chip it stays `#country=<slug>`. `test/factTable.test.ts` holds every rail vehicle and tram
 but the generic wagons to a country.
 
 **Search** matches every whitespace-separated word, case-insensitively, against
@@ -549,12 +549,13 @@ block ships no tree (its record carries `noSourceTree`), so its page has no Sour
 All state is in the URL (`parseView`/`viewUrl` in `catalogQuery.ts`). The path is the
 page ([seo-pages.md](seo-pages.md)): `/model/<id>/` the open model,
 `/category/<group>/[<l2>/[<l3>/]]` the three chip rows (a lower one only under the one
-above), `/` the plain list. The query string carries the rest: `?q=` search,
-`?section=workshop` the workshop's drafts ([workshop.md](workshop.md)), `?section=chains` the Chains tab and `&chain=<node id>` its picked node ([chains.md](chains.md); kept on a model page opened from it, so closing it returns to the tab), `?view=thumbs` the thumbnail layout, `?country=` the country chip (its name's slug, `united-kingdom`), `?sort=` and `?dir=` ordering, on a model page the
-list's chips as `?cat=`, `?sub=` and `?sub2=` (the Creator's names), `?tab=source` or `?tab=references` its Source or Sources tab and `?node=` the selected tree node (kept
-only with the Source tab; a node id no longer in the tree selects nothing), `?stage=openttd`
-the OpenTTD view of a vehicle OpenTTD can hold (a model without one drops it), and
-`?p.<name>=<value>` a parametric model's non-default values (an unknown name or value falls back to the default). Defaults are left out, so the plain list is the bare URL. The old all-query form (`?model=`, `?cat=`) is still read and rewritten to the path form. Opening and
+above), `/` the plain list. The query carries only what changes the page itself:
+`?p.<name>=<value>` a parametric model's non-default values (an unknown name or value falls back to the default) and `?load=` the viewer's load. The fragment after the `#` carries the rest
+([seo-pages.md](seo-pages.md), "One URL per page"): `#q=` search,
+`#section=workshop` the workshop's drafts ([workshop.md](workshop.md)), `#section=chains` the Chains tab and `&chain=<node id>` its picked node ([chains.md](chains.md); kept on a model page opened from it, so closing it returns to the tab), `#view=thumbs` the thumbnail layout, `#country=` the country chip (its name's slug, `united-kingdom`), `#sort=` and `#dir=` ordering, on a model page the
+list's chips as `#cat=`, `#sub=` and `#sub2=` (the Creator's names), `#tab=source` or `#tab=references` its Source or Sources tab and `#node=` the selected tree node (kept
+only with the Source tab; a node id no longer in the tree selects nothing), and `#stage=openttd`
+the OpenTTD view of a vehicle OpenTTD can hold (a model without one drops it). Defaults are left out, so the plain list is the bare URL. Every one of them is still read from the query too (an older link, the fragment winning), and the old all-query form (`?model=`, `?cat=`) is rewritten to the path-and-fragment form. Opening and
 closing a model and picking a chip push a history entry; opening and closing reset the tab, node and stage; typing,
 sorting, stepping (which drops the node and keeps the stage), switching tabs or the stage and selecting replace
 the current one, so Back does not replay keystrokes. An unknown model shows

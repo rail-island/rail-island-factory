@@ -75,10 +75,10 @@ draft: OpenTTD is not the game.
 
 The listing opens on the **catalog**: only confirmed models, with the app bar reading
 "Rail Island Catalog". A **Catalog | Workshop** switch above the search box (each with
-its count) moves to the **workshop**, `?section=workshop` in the URL, which lists only
+its count) moves to the **workshop**, `#section=workshop` in the URL (its list `noindex`, [seo-pages.md](seo-pages.md)), which lists only
 the drafts and reads "Rail Island Workshop", with a note that drafts are not exported
 to the game. The chips, the country row, the search and the totals all work within the
-section. A third tab, **Chains** (`?section=chains`), draws the supply chain of both
+section. A third tab, **Chains** (`#section=chains`), draws the supply chain of both
 lists, its draft designs marked ([chains.md](chains.md)).
 
 A model page belongs to its model's section, whatever the URL says: a draft linked to

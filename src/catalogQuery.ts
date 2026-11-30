@@ -480,6 +480,16 @@ export function sectionRows<T extends Pick<CatalogRecord, "draft">>(rows: readon
   return rows.filter((r) => sectionOf(r) === section);
 }
 
+/**
+ * Whether a list view may be indexed by a search engine: only the catalog's. The
+ * Workshop lists drafts, whose own pages are noindex, and the Chains tab lists no
+ * model of its own (docs/site/seo-pages.md). A model page follows its prerendered
+ * head instead.
+ */
+export function listIndexable(section: Section): boolean {
+  return section === "catalog";
+}
+
 /** The app bar's heading of a section's list. */
 export function sectionHeading(section: Section): string {
   return section === "workshop" ? "Rail Island Workshop" : section === "chains" ? "Rail Island Supply Chains" : "Rail Island Catalog";
@@ -534,9 +544,15 @@ export function chipMatches(value: string, picked: string | null): boolean {
   return picked !== null && chipSlug(value) === chipSlug(picked);
 }
 
-/** The view a URL shows. `search` is `location.search`, `pathname` is `location.pathname`. */
-export function parseView(search: string, pathname = "/"): ViewState {
+/**
+ * The view a URL shows. `search` is `location.search`, `pathname` is `location.pathname`
+ * and `hash` is `location.hash`. The list state is written after the `#` (viewUrl), and
+ * an older link's query form is still read: a key in the fragment wins over the same
+ * key in the query.
+ */
+export function parseView(search: string, pathname = "/", hash = ""): ViewState {
   const p = new URLSearchParams(search);
+  for (const [k, v] of new URLSearchParams(hash.replace(/^#/, ""))) p.set(k, v);
   const sort = column(p.get("sort") ?? "") ? p.get("sort")! : DEFAULT_SORT;
   const rawDir = p.get("dir");
   const dir: SortDir = rawDir === "asc" || rawDir === "desc" ? rawDir : column(sort)!.dir;
@@ -647,8 +663,10 @@ export function viewPath(v: ViewState): string {
 }
 
 /**
- * The query string of a view, beside its path (viewPath); defaults are left out, so
- * the bare list is a bare `?`-less URL. A model page carries the list's chips here.
+ * All of a view's state beside its path (viewPath), as a `?` query string; defaults
+ * are left out, so the bare list is a bare `?`-less URL. A model page carries the
+ * list's chips here. viewUrl splits it: the page's own parameters in the query, the
+ * rest in the fragment.
  */
 export function serializeView(v: ViewState): string {
   const p = new URLSearchParams();
@@ -680,9 +698,24 @@ export function serializeView(v: ViewState): string {
   return s ? `?${s}` : "";
 }
 
-/** The whole site-relative URL of a view: its path and its query. The inverse of parseView. */
+/** The query keys that change what a page itself shows: a model's variant and its viewer's load (linkUrl). */
+function isPageKey(key: string): boolean {
+  return key.startsWith("p.") || key === "load";
+}
+
+/**
+ * The whole site-relative URL of a view, the inverse of parseView: its page (linkUrl:
+ * the path, a model's variant and load) and, after a `#`, the list state - chips kept
+ * on a model page, a country, maker or OpenTTD filter that is not the page, search,
+ * sort, layout, section, a model's tab and stage. A search engine drops the fragment,
+ * so an address copied from the bar names the canonical page, not a query duplicate
+ * of it (docs/site/seo-pages.md, "One URL per page").
+ */
 export function viewUrl(v: ViewState): string {
-  return `${viewPath(v)}${serializeView(v)}`;
+  const state = new URLSearchParams(serializeView(v));
+  for (const k of [...state.keys()]) if (isPageKey(k)) state.delete(k);
+  const s = state.toString();
+  return `${linkUrl(v)}${s ? `#${s}` : ""}`;
 }
 
 /**

@@ -1654,6 +1654,23 @@ a.factory-variants__tile {
   overflow-wrap: anywhere;
 }
 
+.factory-static__specs {
+  border-collapse: collapse;
+}
+
+.factory-static__specs th,
+.factory-static__specs td {
+  padding: 2px 16px 2px 0;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.factory-static__specs th {
+  font-weight: 500;
+  color: var(--m-on-surface-variant);
+}
+
 .factory-static__list {
   columns: 16rem;
   padding-left: 18px;

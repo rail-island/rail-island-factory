@@ -13,7 +13,8 @@
 //   (test/factTable.test.ts). The world fleet's take its list's origin column (the
 //   first country where a type has two; Airbus's multinational types none).
 // - maker: the manufacturer the type is known by, ASCII ("Skoda", "CKD"); none for a
-//   type several works built in turn, a generic model, or anything uncertain.
+//   type several works built in turn, a generic model, or anything uncertain. Its own
+//   spelling with diacritics, and a type's other names, are in nativeNames.json.
 // - year: the year the type entered service; approx marks an estimate; yearVariants
 //   a variant that entered service in another year (a later livery, a sister
 //   class). Every vehicle OpenTTD can hold states one (generate.ts checkOpenttdDesign).

@@ -1,0 +1,250 @@
+{
+  "note": "Other names of the real types and makers, for the site only (generator/nativeNames.ts, docs/site/seo-pages.md 'Facts'). Never part of the game's meta.",
+  "makers": {
+    "Bussing": "Büssing",
+    "CKD": "ČKD",
+    "CKD Tatra": "ČKD Tatra",
+    "MAVAG": "MÁVAG",
+    "Skoda": "Škoda",
+    "Vagonka Studenka": "Vagónka Studénka",
+    "Waggonbau Goerlitz": "Waggonbau Görlitz"
+  },
+  "models": {
+    "proc-vehicle-bmo-double-deck-coach": [
+      "ČD Bmo"
+    ],
+    "proc-vehicle-br-class-55": [
+      "BR Class 55"
+    ],
+    "proc-vehicle-br-class-86": [
+      "BR Class 86"
+    ],
+    "proc-vehicle-bussing-d2u": [
+      "Büssing D2U"
+    ],
+    "proc-vehicle-cd-110": [
+      "ČD 110",
+      "ČD 111",
+      "ČD 210"
+    ],
+    "proc-vehicle-cd-130": [
+      "ČD 123",
+      "ČD 130"
+    ],
+    "proc-vehicle-cd-140": [
+      "ČD 140",
+      "ČSD E 499.0"
+    ],
+    "proc-vehicle-cd-150": [
+      "ČD 150",
+      "ČD 151",
+      "ŽSR 350",
+      "Gorila"
+    ],
+    "proc-vehicle-cd-163": [
+      "ČD 163",
+      "ČD 363"
+    ],
+    "proc-vehicle-cd-169": [
+      "ČD 169"
+    ],
+    "proc-vehicle-cd-180": [
+      "ČD 180",
+      "ČD 181",
+      "ČD 182"
+    ],
+    "proc-vehicle-cd-230": [
+      "ČD 230",
+      "ČD 240",
+      "ČD 340",
+      "Laminátka"
+    ],
+    "proc-vehicle-cd-263": [
+      "ČD 263",
+      "ČD 371",
+      "ČD 372"
+    ],
+    "proc-vehicle-cd-451": [
+      "ČD 451",
+      "Žabotlam"
+    ],
+    "proc-vehicle-cd-460": [
+      "ČD 460"
+    ],
+    "proc-vehicle-cd-470": [
+      "ČD 470"
+    ],
+    "proc-vehicle-cd-471": [
+      "ČD 471"
+    ],
+    "proc-vehicle-cd-680": [
+      "ČD 680"
+    ],
+    "proc-vehicle-cd-704": [
+      "ČD 704",
+      "ČSD T 234.0"
+    ],
+    "proc-vehicle-cd-710": [
+      "ČD 710",
+      "ČSD T 334.0",
+      "Rosnička"
+    ],
+    "proc-vehicle-cd-714": [
+      "ČD 714"
+    ],
+    "proc-vehicle-cd-742": [
+      "ČD 740",
+      "ČD 742",
+      "ČD 743",
+      "Kocour"
+    ],
+    "proc-vehicle-cd-749": [
+      "ČD 749"
+    ],
+    "proc-vehicle-cd-750": [
+      "ČD 750",
+      "ČD 753",
+      "ČD 754"
+    ],
+    "proc-vehicle-cd-771": [
+      "ČD 770",
+      "ČD 771",
+      "Čmelák"
+    ],
+    "proc-vehicle-cd-781": [
+      "ČD 781"
+    ],
+    "proc-vehicle-cd-810": [
+      "ČD 810"
+    ],
+    "proc-vehicle-cd-812": [
+      "ČD 812",
+      "ČD 912"
+    ],
+    "proc-vehicle-cd-843": [
+      "ČD 843",
+      "ČD 943",
+      "ČD 043"
+    ],
+    "proc-vehicle-csd-386": [
+      "ČSD 386.0"
+    ],
+    "proc-vehicle-csd-433-0": [
+      "ČSD 433.0"
+    ],
+    "proc-vehicle-csd-456-0": [
+      "ČSD 456.0"
+    ],
+    "proc-vehicle-csd-475-1": [
+      "ČSD 475.1",
+      "Šlechtična"
+    ],
+    "proc-vehicle-csd-477-0": [
+      "ČSD 477.0",
+      "Papoušek"
+    ],
+    "proc-vehicle-csd-498-1": [
+      "ČSD 498.1",
+      "Albatros"
+    ],
+    "proc-vehicle-csd-556-0": [
+      "ČSD 556.0",
+      "Štokr"
+    ],
+    "proc-vehicle-csd-636": [
+      "ČSD 636"
+    ],
+    "proc-vehicle-csd-balm": [
+      "ČSD Balm"
+    ],
+    "proc-vehicle-csd-bam": [
+      "ČSD Bam"
+    ],
+    "proc-vehicle-csd-bdmtee": [
+      "ČSD Bdmtee"
+    ],
+    "proc-vehicle-csd-be31": [
+      "ČSD Be31"
+    ],
+    "proc-vehicle-csd-bi20": [
+      "ČSD Bi20"
+    ],
+    "proc-vehicle-csd-dsk": [
+      "ČSD Dsk"
+    ],
+    "proc-vehicle-csd-m112": [
+      "ČSD M 112.0"
+    ],
+    "proc-vehicle-csd-m131": [
+      "ČSD M 131.1",
+      "Hurvínek"
+    ],
+    "proc-vehicle-csd-m240": [
+      "ČSD M 240.0",
+      "Šingrovka"
+    ],
+    "proc-vehicle-csd-m296": [
+      "ČSD M 296.1",
+      "ČD 853",
+      "ČD 854"
+    ],
+    "proc-vehicle-csd-t499": [
+      "ČSD T 499.0",
+      "ČD 759"
+    ],
+    "proc-vehicle-csd-t679-0": [
+      "ČSD T 679.0",
+      "Pomeranč"
+    ],
+    "proc-vehicle-db-111": [
+      "DB Class 111",
+      "Baureihe 111",
+      "BR 111"
+    ],
+    "proc-vehicle-ge-p42dc": [
+      "Genesis P42DC"
+    ],
+    "proc-vehicle-karosa-sm11": [
+      "Karosa ŠM 11"
+    ],
+    "proc-vehicle-mav-mdmot": [
+      "MÁV MDmot"
+    ],
+    "proc-vehicle-mil-mi8": [
+      "Mi8"
+    ],
+    "proc-vehicle-nyc-hudson": [
+      "J3a",
+      "NYC Hudson"
+    ],
+    "proc-vehicle-obb-1012": [
+      "ÖBB 1012"
+    ],
+    "proc-vehicle-obb-1040": [
+      "ÖBB 1040"
+    ],
+    "proc-vehicle-siemens-alc42": [
+      "ALC42",
+      "Amtrak Charger"
+    ],
+    "proc-vehicle-sikorsky-s92": [
+      "S92"
+    ],
+    "proc-vehicle-skoda-14tr": [
+      "Škoda 14Tr"
+    ],
+    "proc-vehicle-skoda-15t": [
+      "Škoda 15T ForCity Alfa"
+    ],
+    "proc-vehicle-skoda-15tr": [
+      "Škoda 15Tr"
+    ],
+    "proc-vehicle-skoda-706-rto": [
+      "Škoda 706 RTO"
+    ],
+    "proc-vehicle-zurich-cobra": [
+      "Zürich Cobra",
+      "VBZ Be 5/6 Cobra"
+    ]
+  }
+}

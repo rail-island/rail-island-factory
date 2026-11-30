@@ -8,6 +8,7 @@ import { DESIGNS } from "../generator/generate";
 import { COUNTRY_NAMES, FACTS, countryOf, yearOf } from "../generator/factTable";
 import { OPENTTD_TABLE } from "../generator/openttdTable";
 import { isDraft } from "../generator/workshop";
+import { makerNativeOf, namedMakers, namedModelIds, namesOf } from "../generator/nativeNames";
 
 /** Rail vehicles drawn for no country's railway. */
 const GENERIC_RAIL = new Set([
@@ -56,5 +57,30 @@ describe("the facts table", () => {
     const vehicles = ["Rail vehicles", "Road vehicles", "Aircraft", "Ships", "Cable car"];
     const missing = [...DESIGNS.values()].filter((d) => vehicles.includes(d.catalog?.category ?? "") && !isDraft(d.id) && !FACTS[d.id]?.blurb).map((d) => d.id);
     expect(missing).toEqual([]);
+  });
+
+  // The other names (generator/nativeNames.json): a model page lists them so a search in
+  // the type's own spelling ("cd 163" with its caron, 33rd in Google) or by its code
+  // ("s92", "j3a") finds the page.
+  it("names other names only of designs that exist, each new beside the title", () => {
+    for (const id of namedModelIds()) {
+      expect(DESIGNS.has(id), id).toBe(true);
+      const title = DESIGNS.get(id)!.title.toLowerCase();
+      const names = namesOf(id);
+      expect(names.length, id).toBeGreaterThan(0);
+      expect(new Set(names).size, `${id}: a name twice`).toBe(names.length);
+      for (const n of names) {
+        expect(n.trim(), id).toBe(n);
+        expect(title.includes(n.toLowerCase()), `${id}: "${n}" is already in the title`).toBe(false);
+      }
+    }
+  });
+
+  it("spells only makers the facts table names, each differently from its ASCII", () => {
+    const makers = new Set(Object.values(FACTS).map((f) => f.maker).filter(Boolean));
+    for (const m of namedMakers()) {
+      expect(makers.has(m), m).toBe(true);
+      expect(makerNativeOf(m), m).not.toBe(m);
+    }
   });
 });
