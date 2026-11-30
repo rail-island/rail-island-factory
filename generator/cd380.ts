@@ -5,18 +5,19 @@
 // (boxLocoKit.ts) with its own profile, measured on the reference photographs
 // (assets/cd-380/SOURCES.md; docs/models/cd-380.md):
 //
-// - the cab end (the Porsche Design nose): a blue bumper band across the
-//   headstock with the big rectangular buffers under it, a nearly upright lower
-//   face set back over a ledge, the lamp boxes with two round lenses each in its
-//   lower corners, the hatch panel in the middle carrying the emblem and the red
-//   number plate, the one-piece panoramic windscreen leaning back about 40
-//   degrees and wrapping round the rounded corners, wider at its head than at its
-//   foot, the blue cap rolling back into the cab roof with the top headlight;
-// - the deep skirt under each cab, blue over dark grey, down to 0.5 m over the
-//   leading wheels, the silver plough under the headstock;
+// - the cab end (the Porsche Design nose): a tilted cylinder - seen from the
+//   side one straight line leaning back 13 degrees from the body's foot through
+//   the blue bumper band (the big rectangular buffers under it), the face and the
+//   one-piece panoramic windscreen to its head, the cap rolling into the roof only
+//   above it; flat across the middle with corners rounding ever wider upward; the
+//   lamp boxes with two round lenses each, the hatch panel in the middle carrying
+//   the emblem and the red number plate, the windscreen wider at its head than at
+//   its foot and wrapping round the corners, the top headlight on the cap;
+// - the deep skirt under each cab, blue over dark grey, down to 0.45 m ahead of
+//   the leading wheels, the silver plough under the headstock;
 // - the side: the cab door right behind each nose (its small rounded window,
-//   the long handrails), the corrugated machine-room panel between the doors
-//   with its slanted ends and the smooth emblem plate, blue under it;
+//   the long handrails), the corrugated machine-room panel between the doors with
+//   its ends slanted parallel to the nose and the smooth emblem plate, blue under it;
 // - the roof: the dark roof lights in the slopes (2, a hatch, 5, 1, 2 from one
 //   end; turned about on the other side), two single-arm pantographs, their
 //   knees toward the cabs, the rear one raised;
@@ -50,17 +51,23 @@ const EAVES = 3.72;
 /** The roof's crest, level from end to end: the cab ends' caps round down from it to the windscreens. */
 const CROWN = 4.22;
 
-/** The face's centre line [y, |x|], bottom first: the headstock, the bumper, the ledge, the face, the windscreen, the cap. */
-const TIP: Table = [
-  [Y0, 8.4], [BUMPER[0] - 0.01, 8.4], [BUMPER[0] + 0.01, 8.5], [BUMPER[1] - 0.01, 8.5], [BUMPER[1] + 0.01, 8.2],
-  [SCREEN_FOOT, 8.08], [SCREEN_HEAD, 7.44], [4.07, 7.2], [4.15, 6.92], [CROWN, 6.55],
-];
+/**
+ * The nose's rake: seen from the side the whole front, from the body's foot through the bumper band, the face and the
+ * windscreen to the windscreen's head, is one straight line leaning back 13 degrees (0.235 m a metre; the user's side
+ * view, the nose's edge 0.244 and the rib panel's end 0.2): a tilted cylinder, no kink between the face and the screen.
+ */
+export const CD380_RAKE = 0.235;
+/** The front's centre line at the bumper band's top. */
+const FACE_AT_BUMPER = 8.2;
+const raked = (y: number): number => FACE_AT_BUMPER - CD380_RAKE * (y - BUMPER[1]);
+/** The face's centre line [y, |x|], bottom first: one raked line to the windscreen's head, then the cap rolling into the roof. */
+const TIP: Table = [[Y0, raked(Y0)], [SCREEN_HEAD, raked(SCREEN_HEAD)], [4.07, 7.5], [4.15, 7.3], [CROWN, 6.95]];
 /** The half width [y, hw]: upright walls to the windscreen's foot, a slight tumblehome, the roof's slopes. */
 const HW: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [3.4, 1.45], [EAVES, 1.4], [3.95, 1.28], [4.12, 1.02], [CROWN, 0.72]];
-/** The corner radius of the end's plan, by height: square bumper corners, then ever rounder up to the cap. */
-const CORNER: Table = [[Y0, 0.15], [BUMPER[1] - 0.01, 0.15], [BUMPER[1] + 0.01, 0.42], [SCREEN_FOOT, 0.5], [SCREEN_HEAD, 0.9], [CROWN, 0.72]];
+/** The corner radius of the end's plan, by height: growing evenly from the foot to the windscreen's head, then the cap's. */
+const CORNER: Table = [[Y0, 0.3], [SCREEN_HEAD, 0.88], [CROWN, 0.68]];
 /** The distant model's coarser profiles: the bumper, the windscreen's foot and head, the eave, the crest. */
-const TIP_LOD: Table = [[Y0, 8.5], [SCREEN_FOOT, 8.1], [SCREEN_HEAD, 7.44], [CROWN, 6.55]];
+const TIP_LOD: Table = [[Y0, raked(Y0)], [SCREEN_HEAD, raked(SCREEN_HEAD)], [CROWN, 6.95]];
 const HW_LOD: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [EAVES, 1.4], [4.12, 1.02], [CROWN, 0.72]];
 const ARC = [0, 22.5, 45, 67.5, 90].map((a) => (a * Math.PI) / 180);
 
@@ -101,11 +108,11 @@ interface Cd380Livery {
 }
 
 /** The machine room between the cab ends: the roof top's walkway and the roof slopes' paint reach to |x| = CAP_X. */
-const CAP_X = 4.66;
+const CAP_X = 5.8;
 /** The corrugated panel: bottom, top, its ends' |x| at the bottom and the top (slanted, shorter at the top). */
-const RIBS = { y: [1.8, 3.62] as const, x: [4.62, 4.42] as const, pitch: 0.085 };
+const RIBS = { y: [1.8, 3.62] as const, x: [5.77, 5.77 - CD380_RAKE * (3.62 - 1.8)] as const, pitch: 0.085 };
 /** The smooth emblem plate in the panel: its half width at the bottom and the top, its y span. */
-const PLATE = { hw: [0.74, 0.82] as const, y: [2.0, 3.1] as const };
+const PLATE = { hw: [0.86, 0.98] as const, y: [2.0, 3.2] as const };
 const ribEnd = (y: number) => RIBS.x[0] + ((RIBS.x[1] - RIBS.x[0]) * (y - RIBS.y[0])) / (RIBS.y[1] - RIBS.y[0]);
 const plateHalf = (y: number) => PLATE.hw[0] + ((PLATE.hw[1] - PLATE.hw[0]) * (y - PLATE.y[0])) / (PLATE.y[1] - PLATE.y[0]);
 /** The skirt's colour change on the cab sides. */
@@ -119,7 +126,9 @@ const slopePaint = (mat: string): SideItem => ({ kind: "paint", name: "roof slop
 
 const CD_SIDE_PAINT: SideItem[] = [
   panelPaint("silver"),
-  { kind: "paint", name: "lower band", x: [-RIBS.x[0], RIBS.x[0]], y: [BUMPER[1], RIBS.y[0]], mat: "blue", layer: 1 },
+  // the blue lower band under the panel, its ends slanted on with the panel's (parallel to the nose)
+  { kind: "paint", name: "lower band", x: [-ribEnd(BUMPER[1]), ribEnd(BUMPER[1])], y: [BUMPER[1], RIBS.y[0]], mat: "blue", layer: 1,
+    poly: [[-ribEnd(BUMPER[1]), BUMPER[1]], [ribEnd(BUMPER[1]), BUMPER[1]], [RIBS.x[0], RIBS.y[0]], [-RIBS.x[0], RIBS.y[0]]] },
 ];
 
 const LIVERIES: Record<string, Cd380Livery> = {
@@ -173,16 +182,16 @@ const liveryOf = (v?: ParamValues): Cd380Livery => LIVERIES[resolveParams(CD380_
 // --- the body ----------------------------------------------------------------------
 
 /** The single-arm pantographs: base centre |x|, base height. */
-const PANTO = { x: 4.0, base: CROWN + 0.22 } as const;
+const PANTO = { x: 4.5, base: CROWN + 0.22 } as const;
 /** The cab door: x span (front half, drawn at both ends), y span; its window. */
-const DOOR = { x: [4.92, 5.67] as const, y: [1.82, 3.7] as const, win: { hw: 0.17, y: [3.04, 3.6] as const } };
+const DOOR = { x: [6.08, 6.78] as const, y: [1.82, 3.7] as const, win: { hw: 0.175, y: [3.04, 3.6] as const } };
 /** The roof lights in the slopes on the -z side from the +x end (turned about on +z): x spans; the hatch. */
 const ROOF_LIGHTS: ReadonlyArray<readonly [number, number]> = [
-  [3.7, 4.32], [3.05, 3.65],
-  ...[0, 1, 2, 3, 4].map((i) => [1.9 - (i + 1) * 0.57 + 0.04, 1.9 - i * 0.57] as const),
-  [-2.05, -1.12], [-3.15, -2.15], [-4.3, -3.22],
+  [4.6, 5.38], [3.8, 4.54],
+  ...[0, 1, 2, 3, 4].map((i) => [2.35 - (i + 1) * 0.71 + 0.05, 2.35 - i * 0.71] as const),
+  [-2.55, -1.4], [-3.92, -2.68], [-5.35, -4.0],
 ];
-const HATCH = [2.08, 2.9] as const;
+const HATCH = [2.58, 3.6] as const;
 const ROOF_Y = [3.97, 4.1] as const;
 /** The lamp boxes on the face: z span (outer), y span; the two lenses' centres and radius. */
 const LAMPS = { z: [0.59, 1.17] as const, y: [1.69, 2.1] as const, lenses: [0.76, 0.99] as const, ly: 1.9, r: 0.085 };
@@ -248,7 +257,7 @@ function spec(l: Cd380Livery, lod = false): LocoSpec {
     frame: { y0: 0.86, y1: Y0 - 0.005, half: 8.0, hw: 1.35, mat: "underframe" },
     bogies: [-4.35, 4.35].map((xc) => ({ xc, axles: [-1.25, 1.25], wheelR: 0.625, frameTop: 0.95 })),
     pantograph: { kind: "singleArm", x: PANTO.x, roofY: CROWN, baseY: PANTO.base },
-    hvLine: { x: 1.9, y: CROWN + 0.34, z: 0 },
+    hvLine: { x: 2.4, y: CROWN + 0.34, z: 0 },
     sideItems: [
       ...l.sidePaint,
       { kind: "door", name: "cab door", x: DOOR.x, y: DOOR.y, mirror: true },
@@ -334,7 +343,7 @@ function underCabs(m: MeshBuilder, l: Cd380Livery): void {
         m.scope("steps", () => {
           for (const sd of [-1, 1])
             for (const [y0, y1] of [[1.3, 1.42], [1.02, 1.12]] as const) {
-              const [a, b] = [e * 5.02, e * 5.57].sort((p, q) => p - q) as [number, number];
+              const [a, b] = [e * (DOOR.x[0] + 0.1), e * (DOOR.x[1] - 0.1)].sort((p, q) => p - q) as [number, number];
               const z = sd * 1.503;
               const pts: Vec3[] = [[a, y0, z], [b, y0, z], [b, y1, z], [a, y0, z], [b, y1, z], [a, y1, z]];
               m.facets("black", pts, [0, 0, sd]);
