@@ -41,6 +41,29 @@ describe("passengerDoors", () => {
     expect(doors.right).toBe(doors.left);
   });
 
+  it("counts every car's doors on a whole consist (an 8-car Talgo III is not one door)", () => {
+    const doors = doorsOf("proc-vehicle-talgo-iii");
+    expect(doors.left).toBe(1);
+    const resolve = (values: Record<string, string>) => {
+      let out: { left: number; right: number } = doors;
+      for (const v of doors.variants ?? []) if (Object.entries(v.params).every(([k, x]) => values[k] === x)) out = v;
+      return out;
+    };
+    const four = resolve({ unit: "train", cars: "4" });
+    const eight = resolve({ unit: "train", cars: "8" });
+    expect(four.left).toBeGreaterThanOrEqual(4);
+    expect(eight.left).toBeGreaterThanOrEqual(8);
+    expect(eight.left).toBeGreaterThan(four.left);
+    expect(resolve({ unit: "endCar" })).toEqual({ left: doors.left, right: doors.right, ...(doors.variants ? { variants: doors.variants } : {}) });
+  });
+
+  it("exports the door variants on the meta entry", () => {
+    const d = DESIGNS.get("proc-vehicle-talgo-iii")!;
+    const variants = [{ params: { unit: "train" }, left: 4, right: 4 }];
+    const meta = exportVehicleMeta([d], new Map(), new Map(), new Map(), new Map(), new Map(), new Map([[d.id, { left: 1, right: 1, variants }]]));
+    expect(meta.vehicles[0]!.passengerDoors).toEqual({ left: 1, right: 1, variants });
+  });
+
   it("finds none on a vehicle without opening doors", () => {
     expect(doorsOf("proc-vehicle-animal-tram-closed")).toEqual({ left: 0, right: 0 });
   });

@@ -53,7 +53,7 @@ import { PNG } from "pngjs";
 import { glbSideFrame, readTriangles, renderGlbSideThumb, renderGlbThumb, type SideFrame } from "./renderGlbThumb.ts";
 import { gameYaw, riderSeat } from "./riderSeat.ts";
 import { boardingDoor } from "./boardingDoor.ts";
-import { passengerDoors } from "./passengerDoors.ts";
+import { passengerDoors, type PassengerDoors, type PassengerDoorsVariant } from "./passengerDoors.ts";
 import { defaultValues as soundDefaultValues } from "./soundMapping.ts";
 import { loadCommodities, type Vec3 } from "./glbTriangles.ts";
 import { SKYSCRAPERS, SKYSCRAPER_CATALOG } from "./skyscrapers.ts";
@@ -182,7 +182,7 @@ import { FAR_PROPS } from "./props/propKit.ts";
 import { generateSets } from "./sets/setsExport.ts";
 import { generateText } from "./text.ts";
 import { generateSurfaces } from "./surfacesExport.ts";
-import { checkOpenttdProperties, OPENTTD_MAX_PARTS, type CatalogFields, type ParamValues, type ProceduralDesign } from "./design.ts";
+import { checkOpenttdProperties, OPENTTD_MAX_PARTS, resolveParams, type CatalogFields, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { buildLodModel } from "./lodModel.ts";
 import { lodBudget } from "./lod.ts";
 import { glbStats, type GlbStats } from "./glbStats.ts";
@@ -495,20 +495,36 @@ export function aircraftDoor(design: ProceduralDesign, bytes: Uint8Array): Vec3 
  * A vehicle's passenger doors per side, measured on its built model (passengerDoors.ts;
  * docs/models/passenger-doors.md): its default build's, or - when that opens none and the
  * design has a `unit` parameter (a power car by default, its trailers carrying the
- * passengers) - the most any one of its units has, side by side.
+ * passengers) - the most any one of its units has, side by side. Then every variant its
+ * capacity entry lists (capacityTable.ts: the parameters that change its seats - a unit,
+ * a car count) is measured too, and kept as a door variant where its count differs from
+ * what the variants before it resolve to, so a whole consist counts every car's doors.
  */
-export function vehiclePassengerDoors(design: ProceduralDesign, bytes: Uint8Array): { left: number; right: number } {
+export function vehiclePassengerDoors(design: ProceduralDesign, bytes: Uint8Array): PassengerDoors {
   const own = passengerDoors(bytes);
-  if (own.left || own.right) return own;
+  let base = own;
   const unit = design.params?.find((p) => p.name === "unit");
-  if (!unit) return own;
-  let best = own;
-  for (const v of unit.values) {
-    if (v.value === unit.default) continue;
-    const d = passengerDoors(design.build({ ...soundDefaultValues(design), unit: v.value }).toGlb(design.id));
-    if (d.left + d.right > best.left + best.right) best = d;
+  if (!own.left && !own.right && unit) {
+    for (const v of unit.values) {
+      if (v.value === unit.default) continue;
+      const d = passengerDoors(design.build({ ...soundDefaultValues(design), unit: v.value }).toGlb(design.id));
+      if (d.left + d.right > base.left + base.right) base = d;
+    }
   }
-  return best;
+  const variants: PassengerDoorsVariant[] = [];
+  const seen = new Set<string>();
+  for (const v of VEHICLE_CAPACITY[proceduralId(design.id)]?.variants ?? []) {
+    const key = JSON.stringify(Object.entries(v.params).sort());
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const values = resolveParams(design.params ?? [], { ...v.params });
+    // what the game resolves for these values from the base and the variants kept so far
+    let before: { left: number; right: number } = base;
+    for (const k of variants) if (Object.entries(k.params).every(([n, x]) => values[n] === x)) before = k;
+    const d = passengerDoors(design.build(values).toGlb(design.id));
+    if (d.left !== before.left || d.right !== before.right) variants.push({ params: { ...v.params }, left: d.left, right: d.right });
+  }
+  return variants.length ? { left: base.left, right: base.right, variants } : { left: base.left, right: base.right };
 }
 
 /** Whether the build draws a design's thumbnail in the side view (a road or rail vehicle). */
@@ -639,8 +655,8 @@ export interface GeneratedModel {
   seat: Vec3 | null;
   /** An aeroplane's boarding door (boardingDoor.ts) in the model's frame, metres; null for anything else or a model without one. */
   door: Vec3 | null;
-  /** A vehicle's passenger doors per side (passengerDoors.ts); null for anything else. */
-  passengerDoors: { left: number; right: number } | null;
+  /** A vehicle's passenger doors per side, with its variants (passengerDoors.ts); null for anything else. */
+  passengerDoors: PassengerDoors | null;
   /** What the JS bundle needs of the built models (jsModel.ts). */
   bundle: BundleFlags;
   /** True when the design was built and checked afresh: its inputs changed (or its cache entry is missing). */
@@ -659,7 +675,8 @@ function keySettings(design: ProceduralDesign, graph: SourceGraph): unknown {
     // an aeroplane's facts carry its boarding door, so its key reads the measurement too
     ...(measuresDoor(design) ? { door: graph.hash([BOARDING_DOOR_SOURCE]) } : {}),
     // a vehicle's facts carry its passenger doors, so its key reads that measurement too
-    ...(VEHICLE_IDS.has(design.id) ? { passengerDoors: graph.hash([PASSENGER_DOORS_SOURCE]) } : {}),
+    // and the variants it measures them on: the ones its capacity entry lists
+    ...(VEHICLE_IDS.has(design.id) ? { passengerDoors: graph.hash([PASSENGER_DOORS_SOURCE]), passengerDoorVariants: (VEHICLE_CAPACITY[proceduralId(design.id)]?.variants ?? []).map((v) => v.params) } : {}),
     fields,
     vehicle: VEHICLE_IDS.has(design.id),
     side: isSideViewCategory(fields.category),

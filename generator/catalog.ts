@@ -53,6 +53,7 @@ import { isDraft } from "./workshop.ts";
 import { ANIMAL_TOKEN_PRICES, PRICED_VEHICLE_CATEGORIES, STRUCTURE_TOKEN_PRICES, statedTokenPrice, vehicleTokenPrice } from "./tokenPrices.ts";
 import { linksOf, type ModelLink } from "./linkTable.ts";
 import { LINE_COUNTS, LINE_PREVIEW_ID, LINE_STATIONS, lineCabinValue, lineStationValue } from "./cableCarLineIds.ts";
+import type { PassengerDoors } from "./passengerDoors.ts";
 
 /** What a side-view thumbnail spans, in metres (renderGlbThumb.ts SideFrame). */
 export interface ThumbSide {
@@ -136,9 +137,11 @@ export interface MetaEntry {
   /**
    * A vehicle's passenger doors on each side (passengerDoors.ts): the doors its `door`
    * clips open, measured by the build on every vehicle; 0 on a side with none. The
-   * game times a stop's dwell by them (docs/models/passenger-doors.md).
+   * game times a stop's dwell by them (docs/models/passenger-doors.md). `variants`
+   * lists the consist variants (a unit, a car count) whose count differs, resolved by
+   * the game like `game.capacity`'s.
    */
-  passengerDoors?: { left: number; right: number };
+  passengerDoors?: PassengerDoors;
   /**
    * What the game needs of the model beyond its geometry (design.ts
    * GameProperties): a vehicle's running figures, a ship's draft, a landmark's
@@ -610,8 +613,10 @@ export function exportCharacterMeta(
 }
 
 /** A vehicle entry with its measured passenger doors (none when it was not measured). */
-function withPassengerDoors<T extends MetaEntry>(entry: T, doors: { left: number; right: number } | null): T {
-  return doors ? { ...entry, passengerDoors: { left: doors.left, right: doors.right } } : entry;
+function withPassengerDoors<T extends MetaEntry>(entry: T, doors: PassengerDoors | null): T {
+  if (!doors) return entry;
+  const variants = doors.variants?.map((v) => ({ params: { ...v.params }, left: v.left, right: v.right }));
+  return { ...entry, passengerDoors: { left: doors.left, right: doors.right, ...(variants?.length ? { variants } : {}) } };
 }
 
 export function exportVehicleMeta(
@@ -621,7 +626,7 @@ export function exportVehicleMeta(
   seats: ReadonlyMap<string, readonly [number, number, number]> = new Map(),
   doors: ReadonlyMap<string, readonly [number, number, number]> = new Map(),
   sizes: ReadonlyMap<string, readonly number[]> = new Map(),
-  passengerDoors: ReadonlyMap<string, { left: number; right: number }> = new Map(),
+  passengerDoors: ReadonlyMap<string, PassengerDoors> = new Map(),
 ): VehicleExportMeta {
   for (const d of designs) {
     checkGameProperties(withoutSounds(d), true);

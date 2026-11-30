@@ -100,3 +100,17 @@ export function passengerDoors(glb: Uint8Array): { left: number; right: number }
   }
   return { left: countDoors(xs.left), right: countDoors(xs.right) };
 }
+
+/** A variant's doors: the parameters it matches (the game resolves them in listed order, later winning) and its count. */
+export interface PassengerDoorsVariant {
+  params: Record<string, string>;
+  left: number;
+  right: number;
+}
+
+/** A vehicle's exported doors: its default's count per side, and the variants whose count differs. */
+export interface PassengerDoors {
+  left: number;
+  right: number;
+  variants?: PassengerDoorsVariant[];
+}

@@ -29,6 +29,7 @@ import type { Vec3 } from "./glbTriangles.ts";
 import type { BundleFlags } from "./jsModel.ts";
 import type { SideFrame } from "./renderGlbThumb.ts";
 import type { VehicleRig } from "./rig.ts";
+import type { PassengerDoors } from "./passengerDoors.ts";
 
 const GENERATOR_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(GENERATOR_DIR, "..");
@@ -64,7 +65,7 @@ export interface DesignFacts {
   /** An aeroplane's boarding door (boardingDoor.ts), else null; absent from facts written before doors were measured. */
   door?: Vec3 | null;
   /** A vehicle's passenger doors per side (passengerDoors.ts), else null; absent from facts written before they were measured. */
-  passengerDoors?: { left: number; right: number } | null;
+  passengerDoors?: PassengerDoors | null;
   /** The JS bundle's switches (jsModel.ts bundleFlags). */
   bundle: BundleFlags;
   /** The model's extents along x, y and z, by the parameter values measured (paramsKey). */

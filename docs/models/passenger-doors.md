@@ -24,19 +24,29 @@ sorted and grouped: a leaf closer than `DOOR_GAP` (1.5 m) to the one before is t
 `vehiclePassengerDoors` measures the design's default build. A design whose default build
 opens no door but which has a `unit` parameter (the ICE 1, the TGVs: a power car by default,
 the trailers carrying the passengers) is measured once per unit and keeps the unit with the
-most doors. Any other parameter is not varied: a variant with more or fewer doors than the
-default shares the default's count.
+most doors.
+
+Then the consist variants are measured: every variant the vehicle's capacity entry lists
+(`generator/capacityTable.ts` - the parameters that change its seats, a unit or a car
+count) is built with those parameters (the rest resolved to their defaults) and counted.
+A variant is kept where its count differs from what the base and the variants kept before
+it resolve to for its values - the order the game resolves them in, later winning - so a
+whole Talgo III of 8 cars counts every car's doors instead of the end car's one. A
+parameter no capacity variant lists (a livery) is not varied. The variants' parameters
+are part of the vehicle's cache key.
 
 ## The export
 
 Measured on every vehicle and cached with its build facts (`DesignFacts.passengerDoors`; the
 measuring source is part of every vehicle's cache key), it is exported on every vehicle
 entry of `vehicles.meta.json` as `passengerDoors: { left, right }`, 0 on a side without
-doors. A vehicle without opening doors (a locomotive, a wagon, an animal-drawn coach, a ship)
+doors, with `variants: [{ params, left, right }]` when a consist variant's count differs
+(resolved by the game like `game.capacity`'s variants). A vehicle without opening doors (a locomotive, a wagon, an animal-drawn coach, a ship)
 has `{ left: 0, right: 0 }`; the game counts at least one door.
 
 ## Tests
 
 `test/passengerDoors.test.ts`: the grouping; a coach's two doors a side; a bus's doors on its
-kerb side only; the ICE 1 measured on its trailer; none on an animal-drawn tram; the field on
+kerb side only; the ICE 1 measured on its trailer; a whole Talgo III counting every car's doors, more for 8 cars than for 4;
+the door variants on the meta entry; none on an animal-drawn tram; the field on
 the meta entry and absent when unmeasured.
