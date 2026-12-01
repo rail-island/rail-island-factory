@@ -154,7 +154,11 @@ acceleration, and where they apply its size factor, draft, rope and sill heights
 airport class and per-variant figures ([game-properties.md](game-properties.md)).
 A vehicle design without them fails the build. Every vehicle entry also carries `tokenPrice`, its
 rail-token price, and so do the landmarks' entries in `skyscrapers.meta.json`
-([token-prices.md](token-prices.md)).
+([token-prices.md](token-prices.md)). A vehicle whose fact table names a country
+carries **`country`**, its lower-case ISO 3166-1 code (or `su` / `dd`,
+`generator/factTable.ts`): the game's vehicle pickers filter by it and name it in the
+player's language (the two historical codes through the `country.<code>` text,
+[text.md](text.md)). A generic model carries none.
 
 A **locomotive** (group `loco`) or a **unit** (group `unit`: powered and carrying
 passengers - the electric and diesel multiple units, the railcars, the ICE 1 and

@@ -200,8 +200,9 @@ examples:
 
 The real-world facts live in one table, `generator/factTable.ts`: one entry per
 model, keyed by its id, every field optional. It is kept apart from the designs, so
-stating a fact never changes a model's JS bytes or its build-cache key, and none is
-part of the game's meta. The catalog record carries them:
+stating a fact never changes a model's JS bytes or its build-cache key. Only the
+country reaches the game's meta, as a vehicle entry's `country` code
+([../models/export.md](../models/export.md)). The catalog record carries them:
 
 | Table field | Record field | What |
 |---|---|---|

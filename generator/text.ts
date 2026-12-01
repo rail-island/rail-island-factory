@@ -101,6 +101,15 @@ export const TRACTION_LABELS: Readonly<Record<string, string>> = {
   steam: "Steam",
 };
 
+/**
+ * The countries a model may name (factTable.ts) that a browser cannot name: the game's
+ * vehicle pickers name every other country code with Intl.DisplayNames.
+ */
+export const HISTORIC_COUNTRY_LABELS: Readonly<Record<string, string>> = {
+  dd: "East Germany",
+  su: "Soviet Union",
+};
+
 /** The supply chain's commodities (traffic.ts COMMODITIES): the game's cargo names. */
 export const COMMODITY_LABELS: Readonly<Record<Commodity, string>> = {
   grain: "Grain",
@@ -163,6 +172,7 @@ export function exportedText(): Map<string, string> {
   for (const [c, label] of Object.entries(CATEGORY_LABELS)) out.set(`category.${c}`, label);
   for (const [c, label] of Object.entries(TRACTION_LABELS)) out.set(`traction.${c}`, label);
   for (const c of COMMODITIES) out.set(`commodity.${c}`, COMMODITY_LABELS[c]);
+  for (const [c, label] of Object.entries(HISTORIC_COUNTRY_LABELS)) out.set(`country.${c}`, label);
   return out;
 }
 

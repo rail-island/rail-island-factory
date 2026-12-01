@@ -3,8 +3,9 @@
 // Keyed by the exported model id (`proc-...`), one entry per model, every field
 // optional. The catalog record carries them (catalog.ts); the site shows them on
 // the model page and lists the country and maker pages; the OpenTTD export takes
-// the year as the vehicle's introduction date (src/openttd/properties.ts). None is
-// part of the game's meta.
+// the year as the vehicle's introduction date (src/openttd/properties.ts). Only the
+// country reaches the game's meta: a vehicle entry's `country` code (catalog.ts
+// withCountry), the vehicle pickers' country filter.
 //
 // - country: lower-case ISO 3166-1 alpha-2 (COUNTRY_NAMES; su the Soviet Union, dd
 //   East Germany): the railway or operator a rail vehicle is drawn for, the maker of

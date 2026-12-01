@@ -281,7 +281,8 @@ path, sorted by name, appears only when that path holds more than one country
 lives apart from the designs, like the sound table, so tagging a model never
 changes its JS bytes; the catalog record carries the country's English name
 (`country`), which the model page lists as its Country (a link to the country's
-page, [seo-pages.md](seo-pages.md)), and it is not part of the game's meta. A
+page, [seo-pages.md](seo-pages.md)); the game's vehicle meta carries the code instead
+([../models/export.md](../models/export.md)). A
 country of its own, with no chips picked, is a page of its own: `/country/<slug>/`
 (an old `/?country=` link moves there); under a chip it stays `#country=<slug>`. `test/factTable.test.ts` holds every rail vehicle and tram
 but the generic wagons to a country.

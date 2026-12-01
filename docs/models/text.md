@@ -25,6 +25,7 @@ Every string the game shows from the factory, with its English where it is autho
 | `category.<name>` | `CATEGORY_LABELS`, the building picker's tabs |
 | `traction.<name>` | `TRACTION_LABELS` |
 | `commodity.<id>` | `COMMODITY_LABELS`, the supply chain's commodities ([traffic.md](traffic.md)) |
+| `country.<code>` | `HISTORIC_COUNTRY_LABELS`: the countries a vehicle's `country` may name that a browser cannot (`su` Soviet Union, `dd` East Germany); the game names every other code itself ([export.md](export.md)) |
 
 The site UI itself stays English, as do OpenTTD names and the GLB ZIP.
 

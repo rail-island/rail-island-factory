@@ -154,6 +154,12 @@ export interface MetaEntry {
    * every landmark and every draught animal. Absent on what is never sold.
    */
   tokenPrice?: number;
+  /**
+   * The country a vehicle comes from (factTable.ts): its lower-case ISO 3166-1 code,
+   * or `su` / `dd` (named by the `country.<code>` text). The game's vehicle pickers
+   * filter by it. Vehicles only; absent on a generic model that names none.
+   */
+  country?: string;
 }
 
 export interface ExportMeta {
@@ -268,7 +274,7 @@ export function sceneryOf(entry: Pick<MetaEntry, "category" | "group" | "tractio
 /** What drives an aircraft: the site's second row of Aircraft chips. */
 export type AirframeKind = "helicopter" | "jet" | "propeller" | "airship";
 
-export interface CatalogRecord extends MetaEntry {
+export interface CatalogRecord extends Omit<MetaEntry, "country"> {
   /** Site-relative URLs, e.g. "thumbs/sky-pagoda.png". */
   thumbUrl: string;
   /** The standalone JS model (js/<id>.js, see jsModel.ts). */
@@ -321,7 +327,7 @@ export interface CatalogRecord extends MetaEntry {
   openttd?: OpenttdProperties;
   /**
    * The English name of the country the model comes from (factTable.ts), for
-   * the site's country chips only -- not part of the game's meta.
+   * the site's country chips (the game's meta carries the code instead, MetaEntry.country).
    * Absent for a model that names none.
    */
   country?: string;
@@ -612,6 +618,12 @@ export function exportCharacterMeta(
   };
 }
 
+/** A vehicle entry with the code of the country it comes from (none for a generic model). */
+export function withCountry<T extends MetaEntry>(entry: T): T {
+  const code = countryOf(entry.id);
+  return code ? { ...entry, country: code } : entry;
+}
+
 /** A vehicle entry with its measured passenger doors (none when it was not measured). */
 function withPassengerDoors<T extends MetaEntry>(entry: T, doors: PassengerDoors | null): T {
   if (!doors) return entry;
@@ -637,7 +649,7 @@ export function exportVehicleMeta(
     note: NOTE,
     count: designs.length,
     vehicles: designs.map((d) =>
-      withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null),
+      withCountry(withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null)),
     ),
   };
 }
