@@ -75,6 +75,50 @@ Tatra T4 and T3 Coupe, and service cars.
   no stickers or web addresses; Prague runs no 12M Urbanway (the 12M carries the same livery);
   door 2 and 3 positions read off three-quarter photos (approx.).
 
+### SOR NS 18 / TNS 18 (`veh-sor-ns18`)
+
+`generator/prague/sorNs18.ts`, references `assets/sor-ns18/` (TNS 18 105, 106, 107, 112 in
+Prague; the NS 18 demonstrator 5998). A refined world bus (`detail: true`) on the NS body: SOR's
+articulated city bus since 2018 (the NB 18's successor) and its trolleybus.
+
+- **Variants** `variant`: `tns18` ("TNS 18", default: the battery-assisted trolleybus, DPP 101-115,
+  delivered 2023-2024, line 58 Palmovka - Miskovice since February 2024, PID livery) and `ns18`
+  ("NS 18": SOR's 2021 diesel demonstrator 5998, leased to DPP and taken into its fleet in January
+  2026, in DPP's red, white and black; no poles, an air conditioner over the rear body and the
+  engine tower's intake at the rear left).
+- **Size** (cs.wikipedia): 18.75 m long, 2.55 m wide, overhangs 2.7 / 3.4 m, wheelbases 5.9 + 6.75 m
+  (axles at 2.7, 8.6, 15.35 m, the rear one driven). The shell's crown 2.85 m, the window band
+  1.06-2.72 m, the front body's full-width roof fairing (batteries, traction gear, air
+  conditioning) to 3.15 m, the rear body's fairing round the poles' base to 3.02 m.
+- **Bodies**: front 0-10.25 m, rear 11.8-18.75 m (both side photos, projective fits through the
+  published axles and the tail: the bellows read 1.55 m).
+- **Doors**: four double doors on the right (2-2-2-2): 0.5-1.82, 4.85-6.17 (front body), 12.8-14.1,
+  16.35-17.65 m (rear body, either side of the rear axle).
+- **The face** (photo of 112 head-on): black from the roof cap down to a silver "smile" dipping
+  from 1.02 m at the pods to 0.8 m in the middle; silver pods round the corners with two round
+  lamps each (`finish.lampBezel`) and a row of LEDs over them; the windscreen from 1.28 m to the
+  cap with the display at 2.34-2.6 m; a light pillar up each corner turning into an arc over the
+  cab's black roof cap; the fleet number and the pictograms on the black, the SOR badge; PID's red
+  wedge under the smile on the left (the right as seen from ahead) and "pid" on the silver, the
+  black bumper with a trapezoid round the plate. The NS 18: red under the smile across, red pillars
+  and arc.
+- **Livery** (TNS 18, PID): silver grey (#c3c6c9) with red blocks low on the sides at 1.85-3.66,
+  6.2-7.8 and 14.2-16.3 m and on the front fairing at 1.55-3.45 and 5.75-7.5 m, a red stripe on the
+  rear body's cant rail, the black window band; the cab's side black under its window. The tail
+  black above 1.4 m (rear window, number, route display), the red left half below, black lower
+  corners, lamp columns from 0.68 m, the plate at 0.7 m, red marker lamps at the roof's corners.
+- **Trolley gear**: the poles' base on the rear body just behind the joint (12.4 m), the poles
+  trailing back to the hooks near the tail (17.75 m); vents low on the left behind the rear arch.
+- **Game**: TNS 18 about 19.5 t empty (29 t gross published; approx.), 240 kW, 65 km/h; NS 18 about
+  16.5 t (approx.), 243 kW, 80 km/h. OpenTTD 136 passengers (41 seats, 95 standing), the NS 18 150
+  (approx.); engine sound the inverter's, the NS 18 the bus diesel.
+- **Triangles**: 12,514 (TNS 18) and 11,620 (NS 18) exterior (budget 15,000, one joint).
+- **Deviations**: the roof cap and fairings are drawn as straight lofts (the real cap sweeps
+  round in plan); the smile and the red wedge are straight-edged; the pods' lamps are the kit's
+  pair of lenses with its amber indicator; the side windows are a regular 1.45 m pitch; the tail's
+  lamp columns are the kit's rectangles (the real ones three round lamps); the NS 18's tail, roof
+  units and engine intake are not photographed and follow the NB 18 (approx.).
+
 ### SOR NB 18 (`veh-sor-nb18`)
 
 `generator/prague/sorNb18.ts`, references `assets/sor-nb18/` (five DPP cars: 6630, 5096, 6772,

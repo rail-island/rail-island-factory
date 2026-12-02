@@ -26,6 +26,8 @@ plain slabs:
   flap's seam, louvres and latches, the lamp columns in housings, the maker's name
   (`finish.name`), the bumper with the plate, its lamp and two red reflectors; with
   `finish.rearPlateOnLid` (a height) the plate and its lamp sit on the engine lid instead (the SOR NB 18).
+  `finish.lampBezel` names the material of the nose's corner clusters' and the tail lamp
+  columns' housings (`frame` by default; the SOR NS 18's silver pods).
 
 A design's own fittings are its `extras` (`worldBusRefined.ts`), drawn after the kit's,
 with a small toolkit: roof hatches, rain gutters, louvres, hinged flaps with handles, side

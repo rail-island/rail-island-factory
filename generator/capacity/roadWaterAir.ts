@@ -100,6 +100,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-small-airplane": { seats: 3, source: "size: judged from a Cessna-type four-seat light aircraft (pilot + 3)" },
   "proc-vehicle-solaris-urbino-15": { seats: 130, source: "Solaris Urbino 15: about 130 passengers (Solaris)" },
   "proc-vehicle-sor-nb18": { seats: 150, source: "SOR NB 18 City: 41-57 seats and 84-110 standing (cs.wikipedia); Prague's about 150 (approx.)" },
+  "proc-vehicle-sor-ns18": { seats: 136, source: "SOR TNS 18: 41 seats and 95 standing (cs.wikipedia); the NS 18 diesel about 150 (approx.)", variants: [{ params: { variant: "ns18" }, seats: 150 }] },
   "proc-vehicle-stanserhorn-cabrio": { seats: 60, source: "CabriO: 60 passengers, 30 on the open deck (Stanserhorn-Bahn)" },
   "proc-vehicle-sugarloaf-bondinho": { seats: 65, source: "Bondinho Pao de Acucar: 65 passengers per car (approx.)" },
   "proc-vehicle-tatra-500-hb": { seats: 45, source: "Tatra 500 HB: about 45 passengers (approx.)" },
