@@ -44,6 +44,7 @@ Tatra T4 and T3 Coupe, and service cars.
 `generator/prague/sorNb18.ts`, references `assets/sor-nb18/` (five DPP cars: 6630, 5096, 6772,
 6802, 6609). A refined world bus (`detail: true`), no parameters: DPP Prague's livery only.
 
+- **Nose**: the plan's corners rounded 0.55 m back along the side and 0.35 m across (`front.chamfer`).
 - **Size** (cs.wikipedia infobox): 18.75 m long, 2.55 m wide, 2.9 m high (the roof units to 3.14 m);
   axles at 2.47, 8.65 and 15.22 m from the nose (wheelbases 6.18 + 6.57 m, overhangs 2.47 / 3.53 m),
   the rear axle driven (a pusher; the upright engine in the left rear corner).
@@ -54,17 +55,19 @@ Tatra T4 and T3 Coupe, and service cars.
   measured with a projective fit through the published axles on the right-side photo.
 - **Livery** (the head-on photo at 335 px/m): red skirt to 0.77 m, a white strip to 1.0 m round the
   sides and the nose's corners, the windows in a black band to 2.55 m; the nose black from the
-  windscreen (1.27-2.70 m, the destination display at its top) down to 0.68 m in a mask between the
-  white corners, the head lamps at the top of the red bumper, the plate and fog lamps in it, the DPP
+  windscreen (1.27-2.70 m, its lower part lit glass, the 0.25 m destination display across its top with
+  the route number, the destination and the metro symbol) down to 0.68 m in a mask narrowing between
+  the white corners, the head lamps at the top of the red bumper, the plate and fog lamps in it, the DPP
   badge and the fleet number on the black. The tail white: the glazing band 1.83-2.6 m (the engine
   tower's louvred panel on its left, the rear window with the route number on its right), the louvre
-  band, lamp columns from 0.77 m, the red bumper, two red marker lamps at the roof's corners.
+  band of five slats, the maker's name, the plate on the engine lid at 1.15 m
+  (`finish.rearPlateOnLid`), lamp columns from 0.77 m, the red bumper, two red marker lamps at the roof's corners.
 - **Fittings**: the compact air conditioner over the cab, a saloon unit over each body, the engine
   tower's tall intake in the last bay on the left and a low louvre behind the rear arch, two hatches,
   ear mirrors.
 - **Game**: 16 t (14.5-17.9 t published), 243 kW (Iveco Cursor F2B), 80 km/h; 150 passengers.
-- **Triangles**: 11,254 exterior (budget 15,000, one joint).
-- **Deviations**: the rear plate sits in the bumper (the real one on the engine lid); the nose's
-  corners are the kit's chamfer, not SOR's rounded wrap; the lamp columns are the kit's (reversing,
+- **Triangles**: 11,939 exterior (budget 15,000, one joint).
+- **Deviations**: the nose's corners are a plan chamfer (the elevation's top corners stay square);
+  the windscreen is flat; the lamp columns are the kit's (reversing,
   red, red, amber bottom up; the real ones white-red-white-red); the windows are a regular 1.45 m
   pitch; the doors' leaves are the kit's glazed leaves.

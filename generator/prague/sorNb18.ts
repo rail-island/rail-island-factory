@@ -39,6 +39,8 @@ const RED_TOP = 0.77;
 /** The window band, over the white strip (0.77-1.0) round the sides and the nose's corners. */
 const BLACK_FOOT = 1.0;
 const BLACK_TOP = 2.55;
+/** The destination display across the windscreen's top (photo 6802: 0.25 m, amber on black). */
+const SIGN: [number, number] = [2.42, 2.67];
 
 export function nb18Spec(): WorldBusSpec {
   const s = lowFloor({
@@ -61,22 +63,25 @@ export function nb18Spec(): WorldBusSpec {
   const eave = s.eave;
   return {
     ...s,
+    // the face's plan: rounded corners 0.55 m back along the side and 0.35 m across (photo 6802)
+    front: { ...s.front, chamfer: [0.55, 0.35] },
     // the floor 0.36 m inside, the body's underside 0.27 m
     pane: { glass: [1.05, BLACK_TOP - 0.06], inset: 0.02, glassMat: "glassDark" },
     // the front body's glazing from behind the cab to the joint, the rear's to the engine tower's bay
     windows: [[0.5, BODIES[0]![1] - 0.2], [BODIES[1]![0] + 0.2, 17.85]],
     pitch: 1.45,
-    screen: { y0: 1.27, y1: eave - 0.08, half: 1.275 - 0.09, sign: [2.4, eave - 0.12] },
+    screen: { y0: 1.27, y1: eave - 0.08, half: 1.275 - 0.12, sign: SIGN },
     lamps: { kind: "corner", y0: 0.59, y1: 0.76, w: 0.46 },
     grille: [0.8, 0.92, 0.46],
-    back: { window: [1.83, 2.6, 1.275 - 0.08], lamps: 0.77, grille: [1.58, 1.75] },
+    back: { window: [1.83, 2.6, 1.275 - 0.08], lamps: 0.77 },
     detail: true,
     finish: {
       badge: { y: 1.13, r: 0.065 },
       bumper: [0.3, 0.54],
       bumperMat: "bumper",
       fog: true,
-      name: { y: 1.32, half: 0.3 },
+      name: { y: 1.42, half: 0.3 },
+      rearPlateOnLid: 1.15,
     },
     extras: nb18Extras,
   };
@@ -88,7 +93,16 @@ function nb18Extras(c: CityCtx, s: WorldBusSpec): void {
   // the nose: the black mask between the white corners, down to the head lamps' level
   c.d.fit("nose mask", c.nose, () => {
     const m = c.m();
-    endSlab(m, "frame", c.frame, 1, -hw + 0.52, hw - 0.52, 0.68, BLACK_FOOT + 0.02, 0.005);
+    // its sides lean in towards the foot, the white corners 0.6 m wide at the top, 0.68 m at the foot
+    endSlab(m, "frame", c.frame, 1, -hw + 0.6, hw - 0.6, 0.86, BLACK_FOOT + 0.02, 0.005);
+    endSlab(m, "frame", c.frame, 1, -hw + 0.68, hw - 0.68, 0.68, 0.87, 0.005);
+    // the windscreen's lower part shows the lit saloon behind it (lighter than the display band)
+    const half = 1.275 - 0.12;
+    endSlab(m, "glassLight", c.frame, 1, -half + 0.03, half - 0.03, 1.3, SIGN[0] - 0.05, 0.024);
+    // the destination display's text: the route number left, the destination, the metro symbol
+    endLettering(m, c.frame, 1, -half + 0.18, -half + 0.5, SIGN[0] + 0.065, 0.12, 0.036, "signText");
+    endLettering(m, c.frame, 1, -0.35, 0.45, SIGN[0] + 0.065, 0.12, 0.036, "signText");
+    endSlab(m, "signText", c.frame, 1, half - 0.42, half - 0.32, SIGN[0] + 0.06, SIGN[1] - 0.06, 0.036);
     // the fleet number in white on the black, left of the badge (the bus's left)
     endLettering(m, c.frame, 1, -0.88, -0.55, 1.03, 0.07, 0.012, "chrome");
   });
@@ -100,6 +114,12 @@ function nb18Extras(c: CityCtx, s: WorldBusSpec): void {
     for (let i = 0; i < 9; i++) {
       const y = 1.98 + i * 0.05;
       endSlab(m, "rubber", c.frame, -1, z0 + 0.22, z1 - 0.3, y, y + 0.025, 0.034);
+    }
+    // the louvre band under the glazing, across between the lamp columns: five slats in a surround
+    endSlab(m, "frame", c.frame, -1, -hw + 0.3, hw - 0.3, 1.55, 1.79, 0.008);
+    for (let i = 0; i < 5; i++) {
+      const y = 1.575 + i * 0.042;
+      endSlab(m, "rubber", c.frame, -1, -hw + 0.34, hw - 0.34, y, y + 0.022, 0.014);
     }
     // the red marker lamps at the roof's corners
     for (const sd of [-1, 1]) endLamp(m, "lampRed", c.frame, -1, sd * (hw - 0.2), 2.69, 0.045, 0.02, "frame", 10);

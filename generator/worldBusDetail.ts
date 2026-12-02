@@ -31,6 +31,11 @@ export interface EndFinish {
   fog?: boolean;
   /** The maker's name on the tail: its height and half width; null for none. */
   name?: { y: number; half: number } | null;
+  /**
+   * The rear plate's centre height on the engine lid (the SOR NB 18's), in place of the
+   * plate and its lamp in the rear bumper; the bumper keeps its reflectors.
+   */
+  rearPlateOnLid?: number;
 }
 
 /** The bumper's height range of `s`: from just above its underside up to below its lamps, at most 22 cm. */
@@ -168,11 +173,20 @@ export function detailedRear(c: CityCtx, s: WorldBusSpec): void {
     endSlab(m, fin.bumperMat ?? "bumper", f, -1, -hw + 0.03, hw - 0.03, b0, b1, 0.03);
     endSlab(m, "rubber", f, -1, -hw + 0.05, hw - 0.05, b1 - 0.04, b1 - 0.01, 0.038);
     const pm = (b0 + b1 - 0.04) / 2;
-    endSlab(m, "plate", f, -1, -0.26, 0.26, pm - 0.055, pm + 0.055, 0.045);
-    endSlab(m, "chrome", f, -1, -0.08, 0.08, pm + 0.06, pm + 0.085, 0.045);
+    if (fin.rearPlateOnLid === undefined) {
+      endSlab(m, "plate", f, -1, -0.26, 0.26, pm - 0.055, pm + 0.055, 0.045);
+      endSlab(m, "chrome", f, -1, -0.08, 0.08, pm + 0.06, pm + 0.085, 0.045);
+    }
     for (const sd of [-1, 1]) endLamp(m, "reflector", f, -1, sd * (hw - 0.2), pm, 0.04, 0.042, undefined, 8);
-  } else {
+  } else if (fin.rearPlateOnLid === undefined) {
     const py = Math.max(s.floor + 0.12, 0.38);
     endSlab(m, "plate", f, -1, -0.26, 0.26, py, py + 0.12, 0.016);
+  }
+  if (fin.rearPlateOnLid !== undefined) {
+    // the plate in its recess on the engine lid, its lamp over it
+    const py = fin.rearPlateOnLid;
+    endSlab(m, "frame", f, -1, -0.29, 0.29, py - 0.075, py + 0.075, 0.008);
+    endSlab(m, "plate", f, -1, -0.26, 0.26, py - 0.055, py + 0.055, 0.016);
+    endSlab(m, "chrome", f, -1, -0.08, 0.08, py + 0.085, py + 0.105, 0.016);
   }
 }
