@@ -80,6 +80,12 @@ export interface NoseDress {
   /** The windscreen's pillars and frame bars: z of each bar (mirrored), its paint. */
   pillars?: readonly number[];
   pillarPaint?: string;
+  /**
+   * The pillars carried on below the screen to a foot at [y, z] (z mirrored; the 13T's red line
+   * rising from the bumper's corner), and up to `pillarHead` (default the screen's head under the sign).
+   */
+  pillarFoot?: readonly [y: number, z: number];
+  pillarHead?: number;
   /** A horizontal frame bar across the screen at each height (a split screen, a sash). */
   bars?: readonly number[];
   /** The wipers' pivots: z of each (as listed, not mirrored), their length. */
@@ -246,6 +252,8 @@ export interface WorldTramSpec {
    * section's windows, the Prague T3R.PLF's). Default none.
    */
   lowSills?: ReadonlyArray<readonly [number, number, number]>;
+  /** The side windows' pitch section by section, front first, where it differs from `pitch` (the 13T's short middle panes). */
+  sectionPitch?: readonly number[];
   upper?: readonly [number, number];
   /** The windscreen's band and the destination display's depth at its top. */
   screen: readonly [number, number];
@@ -269,6 +277,12 @@ export interface WorldTramSpec {
   /** Colours by material name; the paint stack from the skirt up to the eave (the roof above is `roof`). */
   colors: Record<string, string>;
   paint: Stack;
+  /**
+   * A strip in its own paint at each section end that meets a joint (the Brno 13T's red
+   * section ends): `width` metres of the side, painted in `stack` from the skirt to the eave.
+   * Keep it narrower than the gap to the nearest door and window (0.2 m clears the windows).
+   */
+  jointEndPaint?: { width: number; stack: Stack };
   /** The head lamps' height. */
   lamps?: number;
   /** A double-decker: an open top deck (a railing and garden seats) instead of a covered one. */
@@ -513,6 +527,18 @@ function volumes(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number,
   const fCab = sec.front ? Math.max(sec.x1 - cabLength(endShape(s, 1)), firstDoor + 0.06) : sec.x1;
   const rCab = sec.rear ? Math.min(sec.x0 + cabLength(endShape(s, -1)), lastDoor - 0.06) : sec.x0;
   const openings = [1, -1].flatMap((sd) => doorX(sd).map(([a, b]) => t.doorOpening(sd, doorBox(s, a, b))));
+  const je = s.jointEndPaint;
+  if (je) {
+    // the saloon stops short of each joint end; a strip in the ends' own paint takes its place
+    const [sa, sb] = [sec.rear ? rCab : sec.x0 + je.width, sec.front ? fCab : sec.x1 - je.width];
+    const saloon = vol("saloon", sa, sb, main, openings);
+    const ends = bands(s, je.stack);
+    const vols: Volume[] = [];
+    vols.push(sec.rear ? vol(s.doubleEnded ? "rear cab" : "rear end", sec.x0, rCab, cab) : vol("joint end rear", sec.x0, sa, ends));
+    vols.push(saloon);
+    vols.push(sec.front ? vol("front cab", fCab, sec.x1, cab) : vol("joint end front", sb, sec.x1, ends));
+    return { vols, saloon };
+  }
   const saloon = vol("saloon", rCab, fCab, main, openings);
   const vols: Volume[] = [];
   if (sec.rear) vols.push(vol(s.doubleEnded ? "rear cab" : "rear end", sec.x0, rCab, cab));
@@ -795,7 +821,13 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: 
   const steps = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
   const frame = d.pillarPaint ?? "seam";
   if (d.pillars?.length) m.scope("screen pillars", () => {
-    for (const p of d.pillars!) for (const z of mirrored(p)) onNose(m, v, e, frame, steps(g0 + 0.02, g1 - 0.02, 6).map((y) => [y, z] as const), 0.035, 0.004);
+    for (const p of d.pillars!) for (const z of mirrored(p)) {
+      const line = steps(g0 + 0.02, d.pillarHead ?? g1 - 0.02, 6).map((y) => [y, z] as const);
+      // a pillar carried down below the screen to a foot (the 13T's red line from the bumper's corner)
+      const f = d.pillarFoot;
+      const foot = f ? steps(0, 1, 3).slice(0, -1).map((q) => [f[0] + (line[0]![0] - f[0]) * q, Math.sign(z) * (f[1] + (Math.abs(z) - f[1]) * q)] as const) : [];
+      onNose(m, v, e, frame, [...foot, ...line], 0.035, 0.004);
+    }
   });
   if (d.bars?.length) m.scope("screen bars", () => {
     for (const y of d.bars!) {
@@ -978,7 +1010,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
   const [xa, xb] = straight(s, sec);
   for (const sd of [1, -1]) m.scope(sd > 0 ? "right side" : "left side", () => {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
-    const lower = panes(xa, xb, doors, s.pitch);
+    const lower = panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch);
     m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: sillAt(s, X, (a + b) / 2), y1: s.windows[1] }, { fw: 0.05 }))));
     if (s.upper) {
       const up = panes(xa, xb, [], s.pitch);
@@ -1429,7 +1461,7 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     const rects = (sd: number): LodRect[] => {
       if (s.open) return [];
       const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
-      const list = panes(xa, xb, doors, s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : s.windows }));
+      const list = panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : s.windows }));
       const up = s.upper && s.deck !== "open" ? panes(xa, xb, [], s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.upper! })) : [];
       return [...windowBands(list, 0.35), ...windowBands(up, 0.35)].map((w) => ({ ...w, sides: [sd] }));
     };

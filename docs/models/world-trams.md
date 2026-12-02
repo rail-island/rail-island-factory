@@ -26,7 +26,7 @@ standing room); exterior triangles at the defaults.
 | `veh-tatra-t5c5` | Tatra T5C5 | 1 | 14.7 x 2.5 x 3.15 | angular | BB | diamond | 1435 | 1979 / 116 | 5,152 | - |
 | `veh-skoda-14t` | Skoda 14T | 5 | 31.36 x 2.46 x 3.46 | bulb (own) | BBB | arm | 1435 | 2005 / 202 | 11,130 | livery: modern, original |
 | `veh-skoda-15t` | Skoda 15T ForCity | 4 | 31.6 x 2.46 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 210 | 15,620 | livery: prague, riga |
-| `veh-skoda-13t` | Skoda 13T | 5 | 32.4 x 2.46 x 3.47 | modern, 2 cabs | BBB | arm | 1435 | 2008 / 210 | 8,014 | - |
+| `veh-skoda-13t` | Skoda 13T | 5 | 31.36 x 2.46 x 3.46 | bulb (own, the 14T's) | BBB | arm | 1435 | 2008 / 210 | 11,424 | livery: modern, original |
 | `veh-skoda-29t` | Skoda 29T | 5 | 31.6 x 2.46 x 3.55 | pointed | BBB | arm | 1435 | 2015 / 200 | 7,434 | - |
 | `veh-skoda-10t` | Skoda 10T | 3 | 20 x 2.46 x 3.5 | modern, 2 cabs | BB | arm | 1435 | 2001 / 157 | 6,366 | livery: portland, tacoma |
 | `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.15 | duewag | BB | arm | 1435 | 2004 / 120 | 5,384 | - |
@@ -152,7 +152,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   csdCoachParts `Volume.upper`: the screen's corners leaning in under a hood). `cabPaint` gives
   the cab its own stack (a lamp band, a screen frame, a cap over the display). `nose`
   (`NoseDress`) lays on the end's surface, found by searching back from the end at each point
-  (`noseAt`): `heads` and `tails` lamps (replacing the default pair), screen `pillars` and
+  (`noseAt`): `heads` and `tails` lamps (replacing the default pair), screen `pillars` (carried
+  down to a `pillarFoot` below the screen and up to a `pillarHead` where given) and
   `bars`, parked `wipers`, `mirrors` on arms or camera arms at the cab's top corners, a `bumper`
   across the nose, and `panes` - framed windows and display boxes laid on the end in place of
   the screen band (an old car's three front windows, a double-decker's rows; `screenBand` keeps
@@ -181,6 +182,20 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     and `original` (2005-2016: red sides, silver ends, roof and doors; the cant stripe is red to
     2.9 m where the real red stops near 2.78 m). The distant model paints the original's silver
     ends red (the kit's distant model drops the cab stack);
+  - `veh-skoda-13t`: Brno's 13T is the 14T's body (the same ends, sections, doors on the right
+    only, bogies under sections 1, 3 and 5, the arm over section 1), its first door leading into
+    the saloon; the panes per section (`sectionPitch`: two long ones in the end sections, three
+    short ones in sections 2 and 4, two in section 3 where no door stands). The livery is a shape
+    parameter (the layouts differ): `modern`, the "drak" scheme of the cars overhauled from 2021
+    (car 1902): white, the red skirt, the red cant and red section ends (`jointEndPaint`), the
+    face white over a deep red bumper, the red line from the bumper's corner up the A-pillars to
+    the roof (`pillarFoot`, `pillarHead`), the number on the left; `original` (2008-, car 1928):
+    silver, the white panel under the windows with the red band through it, silver doors and
+    section-end strips, the face silver with the red stripe under the screen and the red bumper
+    band, black A-pillars, the Skoda badge with the number right of it. Not drawn: the original's
+    red stripe sweeping down the cab side (painted level back to the first door), the drak
+    scheme's red sweeps rising at the section ends' feet and its red along the cab's roof edge,
+    the left side's blank panel opposite the first door;
   - `veh-skoda-15t`: the ForCity's near-upright screen with leaning corners under a rounded hood,
     the silver lamp band with paired head lamps, the red bumper with its black strip, the
     Prague livery corrected to the photographed red, silver and black, one wiper, mirrors;
@@ -229,7 +244,9 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
 - **Ends.** `doubleEnded` gives both ends a cab and head lamps; a single-ended car's rear end has
   a rear window and tail lamps. `trailer` marks a unit's trailer: no head lamps, no collector.
 - **Windows and doors.** The side windows (`windows`, `pitch`, a double-decker's `upper`) fill
-  each section's straight side between the doors and the tapered ends. The doors (`doors`, metres
+  each section's straight side between the doors and the tapered ends; `sectionPitch` sets the
+  lower panes' pitch section by section. `jointEndPaint` paints a strip at each section end that
+  meets a joint in its own stack (the 13T's red section ends). The doors (`doors`, metres
   from the nose; on the right only for a single-ended car, on both sides for a double-ended one)
   are `plug`, `fold` or `swing` doors (doors.ts), their lights on the leaves, each opening onto
   the generic cabin behind its doorway (coachCabin.ts). A car whose passengers board over open
