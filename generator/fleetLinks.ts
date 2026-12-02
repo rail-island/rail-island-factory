@@ -2062,8 +2062,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Vanoise Express 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Vanoise_Express_2.jpg" },
   ],
   "proc-vehicle-vario-lf": [
-    { title: "Wikimedia Commons: Vario LF2+.JPG", url: "https://commons.wikimedia.org/wiki/File:Vario_LF2%2B.JPG" },
-    { title: "Wikimedia Commons: Vario LF2.E 1401.jpg", url: "https://commons.wikimedia.org/wiki/File:Vario_LF2.E_1401.jpg" },
+    { title: "Wikipedia (cs): Vario LF", url: "https://cs.wikipedia.org/wiki/Vario_LF" },
+    { title: "Wikimedia Commons: Vario LF v Brne.jpeg", url: "https://commons.wikimedia.org/wiki/File:Vario_LF_v_Brn%C4%9B.jpeg" },
+    { title: "Wikimedia Commons: Tram Vario LF Brno.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_Vario_LF_Brno.jpg" },
+    { title: "Wikimedia Commons: Brno, Nadrazni, VarioLFR.E c. 1551 (2013-04-27; 01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_N%C3%A1dra%C5%BEn%C3%AD,_VarioLFR.E_%C4%8D._1551_(2013-04-27;_01).jpg" },
+    { title: "Wikimedia Commons: Tram Vario (rear view) in Olomouc.JPG", url: "https://commons.wikimedia.org/wiki/File:Tram_Vario_(rear_view)_in_Olomouc.JPG" },
   ],
   "proc-vehicle-vdl-citea": [
     { title: "Wikipedia: VDL Citea", url: "https://en.wikipedia.org/wiki/VDL_Citea" },

@@ -494,7 +494,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-skoda-13t": pax(210, null, { presets: presets() }), // approx.
   "proc-vehicle-skoda-29t": pax(200, null, { presets: presets() }), // approx.
   "proc-vehicle-skoda-10t": pax(157, null, { presets: presets(...each("livery", "tacoma")) }),
-  "proc-vehicle-vario-lf": pax(120, null, { presets: presets() }), // approx.
+  "proc-vehicle-vario-lf": pax(116, null, { presets: presets() }), // 32 seats + 84 standing (cs Wikipedia)
   "proc-vehicle-ganz-csmg": pax(170, null, { presets: presets() }), // approx.
   "proc-vehicle-siemens-combino": pax(180, null, { variants: [at({ length: "3" }, { capacity: 100 }), at({ length: "7" }, { capacity: 250 })], presets: presets(...each("length", "3", "7"), ...each("livery", "amsterdam", "freiburg")) }), // approx.
   "proc-vehicle-siemens-combino-supra": pax(350, null, { presets: presets() }),
