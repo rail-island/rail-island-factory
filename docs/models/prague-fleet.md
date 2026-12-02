@@ -108,6 +108,50 @@ Tatra T4 and T3 Coupe, and service cars.
   red, red, amber bottom up; the real ones white-red-white-red); the windows are a regular 1.45 m
   pitch; the doors' leaves are the kit's glazed leaves.
 
+### SOR BN 12 (`veh-sor-bn12`)
+
+`generator/prague/sorBn12.ts`, references `assets/sor-bn12/` (DPP 4511 and 4539 of the 2018 batch;
+Brno and Liberec cars for the shape only). SOR's low-entry 12 m bus of 2003-2022 on its B-series
+body, which DPP runs on lower-demand and suburban lines. A refined world bus (`detail: true`), no
+parameters: the PID livery the 2018-2019 cars wear.
+
+- **Size** (cs/pl.wikipedia): 11.79 m long, 2.525 m wide, 2.95 m high over the raised rear; axles at
+  2.35 and 8.53 m from the nose (wheelbase 6.18 m, overhangs 2.35 / 3.26 m), the rear axle driven,
+  the engine under the rear floor.
+- **The raised rear** (the "hump", hrb): the floor 0.36 m up to the centre door, 0.8 m over the rear
+  axle, and the rear's roof 0.15 m over the low front's (2.8 m): a shell of its own (`hump()`) from
+  over the centre door (6.3 m) to the tail, 1 cm proud of the low body's sides from 2.5 m up, with a
+  rounded cap at its front whose slope carries the black band's climb, and its tail carrying the
+  rear window's upper part and the red marker lamps. On the left a slanted pane (6.3-7.65 m) climbs
+  from the front's sill (1.66 m) to the rear's (1.8 m), as on the Brno and Liberec photographs.
+- **Doors**: two on the right (the DPP cars' layout): the 810 mm single-leaf glazed front door
+  (0.3-1.2 m) and the 1,210 mm double door with white leaves glazed above 1.22 m (6.35-7.62 m),
+  ahead of the rear axle (`perDoorStyle`), measured with a projective fit through the published axles
+  on the right-side photo of 4539.
+- **Windows**: the front's 1.66-2.54 m with pillars at 2.02, 3.46 and 4.86 m (the Brno left side),
+  the raised rear's 1.8 m up behind the black of its side to 2.74 m, pillars at 9.02 and 10.32 m,
+  top-hung vents.
+- **Livery** (PID): white; the red skirt to 1.08 m with a dark line to 1.12 m; the windows in a black
+  band from 1.62 m to 2.6 m (the raised rear's to 2.74 m), ending 0.3 m before the tail so the rear
+  corner pillars stay white; the roof and the sides over the band blue (#2b63b9), the air
+  conditioning blue. The nose (the head-on photo of 4511 at about 190 px/m): the windscreen from
+  1.3 m with the dark display and its amber text behind its top; the white face over the red, square
+  across at 1.1 m and dipping between the head lamps (0.55-0.73 m) to 0.74 m, the service flap's seam,
+  the DPP emblem, "pid" and the fleet number on it, the plate between the lamps
+  (`finish.frontPlateAt`), the SOR badge, low indicators; ear mirrors; wipers parked rising to the
+  left. The tail: the rear window 2.0-2.74 m with the route number on its right, the louvre band with
+  the SOR badge, the engine lid's seam with "SOR BN12" on its right, the lamp columns from 1.06 m,
+  the red bumper with the plate on a dark recess (`finish.rearPlateOnLid`), reflectors; the engine's
+  louvres behind the rear axle on both sides; the DPP emblem and "pid" on the white band.
+- **Game**: 8.8 t empty, 194 kW (Iveco Tector), 80 km/h (approx.); 100 passengers (26-40 seats and
+  75 standing published).
+- **Triangles**: 9,224 exterior (budget 10,000, rigid).
+- **Deviations**: the raised rear's front is a straight slope, not the real cap's curve; its sides'
+  foot (2.5 m) shows as a 1 cm step in the black band; the rear window is two panes (the low body's
+  and the raised rear's) 1 cm apart in depth; the side window pillars are the kit's thin gaps; the
+  door leaves are the kit's sliding plug leaves (the real front door swings out); no second livery
+  (the hired four-door cars of 2008 are gone); the side slogans and stickers are left out.
+
 ### `veh-skoda-52t` - Skoda 52T ForCity Plus
 
 `generator/prague/skoda52t.ts` (`SKODA_52T`), references `assets/skoda-52t/` (car 9503 on line 12,

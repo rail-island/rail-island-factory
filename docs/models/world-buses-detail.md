@@ -21,11 +21,16 @@ plain slabs:
   rings and the indicator outside, or round lamps in chrome rings on a dark bezel; the grille
   as slats in a surround; the badge (`finish.badge`); the bumper (`finish.bumper`,
   `finish.bumperMat`) with its rubber strip, the plate, the tow eye's cover and fog lamps
-  (`finish.fog`). A bonneted bus keeps its bonnet's lamps and grille.
+  (`finish.fog`); with no bumper the plate stands low on the nose, or at `finish.frontPlateAt`
+  (its centre's height; the SOR BN 12's, between its head lamps). A bonneted bus keeps its
+  bonnet's lamps and grille.
 - **the tail** (`detailedRear`): the rear window with a third brake lamp over it, the engine
   flap's seam, louvres and latches, the lamp columns in housings, the maker's name
   (`finish.name`), the bumper with the plate, its lamp and two red reflectors; with
   `finish.rearPlateOnLid` (a height) the plate and its lamp sit on the engine lid instead (the SOR NB 18).
+- **the doors**: every door takes the spec's `door` style unless `perDoorStyle` (by the door's
+  index in `doors`) gives it its own - the SOR BN 12's glazed single-leaf front door and its
+  white centre door (cityBuses.ts `CitySpec.perDoorStyle`).
 
 A design's own fittings are its `extras` (`worldBusRefined.ts`), drawn after the kit's,
 with a small toolkit: roof hatches, rain gutters, louvres, hinged flaps with handles, side

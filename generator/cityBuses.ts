@@ -56,6 +56,8 @@ export interface CitySpec {
   door: DoorStyle;
   /** Right-side doors, source u. */
   doors: Array<[number, number]>;
+  /** A door's own style, by its index in `doors`, where it differs from `door` (the SOR BN 12's glazed front door and half-white centre door). */
+  perDoorStyle?: Array<DoorStyle | undefined>;
   /** Where the side windows run, source u, per side; doors are cut out of the right's. */
   windows: Array<[number, number]>;
   arch: { half: number; side: number; top: number };
@@ -124,7 +126,7 @@ function cityDraft(sp: CitySpec): { d: BusDraft; spec: Omit<BusSpec, "fittings">
     if (w1 - at > 0.5) d.run(1, x(w1), x(at), sp.pane, sp.pitch);
     d.run(-1, x(w1), x(w0), sp.pane, sp.pitch);
   }
-  for (const [d0, d1] of sp.doors) d.door(x(d1), x(d0), sp.door);
+  sp.doors.forEach(([d0, d1], i) => d.door(x(d1), x(d0), sp.perDoorStyle?.[i] ?? sp.door));
   sp.details({ d, m: () => d.m, frame: d.frame, x, nose, tail, hw });
 
   return { d, spec: {

@@ -95,6 +95,8 @@ export interface WorldBusSpec {
   door: DoorStyle;
   /** The doors on the right, metres from the nose. */
   doors: ReadonlyArray<readonly [number, number]>;
+  /** A door's own style, by its index in `doors`, where it differs from `door` (cityBuses.ts CitySpec.perDoorStyle). */
+  perDoorStyle?: ReadonlyArray<DoorStyle | undefined>;
   /** The nose's glazing: the windscreen (and an upper deck's front windows) and the destination display. */
   screen: { y0: number; y1: number; half: number; sign?: [number, number]; upper?: [number, number] };
   /** The head lamps: rectangles in the lower corners, or round pairs. */
@@ -154,6 +156,7 @@ export function worldCitySpec(s: WorldBusSpec): CitySpec {
     paint: s.paint.map(([u0, u1, y0, y1, mat]) => ({ u0, u1, y0, y1, mat })),
     pane: s.pane, pitch: s.pitch, door: s.door,
     doors: s.doors.map(([a, b]) => [a, b]),
+    ...(s.perDoorStyle ? { perDoorStyle: [...s.perDoorStyle] } : {}),
     windows: s.windows.map(([a, b]) => [a, b]),
     arch: { half: r + 0.12, side: Math.max(r * 1.25, s.floor + 0.05), top: Math.max(r * 2.17, s.floor + 0.35) },
     tyres: tyres(hw),

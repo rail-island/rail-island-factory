@@ -36,6 +36,11 @@ export interface EndFinish {
    * plate and its lamp in the rear bumper; the bumper keeps its reflectors.
    */
   rearPlateOnLid?: number;
+  /**
+   * The front plate's centre height where the nose has no bumper (the SOR BN 12's, between
+   * its head lamps); the kit's low plate otherwise.
+   */
+  frontPlateAt?: number;
 }
 
 /** The bumper's height range of `s`: from just above its underside up to below its lamps, at most 22 cm. */
@@ -123,7 +128,7 @@ export function detailedNose(c: CityCtx, s: WorldBusSpec): void {
     endSlab(m, "frame", f, 1, -0.5, -0.38, pm - 0.04, pm + 0.04, 0.042);
     if (fin.fog ?? true) for (const sd of [-1, 1]) endLamp(m, "lampHead", f, 1, sd * (hw - 0.3), pm, 0.04, 0.042, "frame", 10);
   } else {
-    const py = Math.max(s.floor + 0.12, 0.38);
+    const py = fin.frontPlateAt !== undefined ? fin.frontPlateAt - 0.06 : Math.max(s.floor + 0.12, 0.38);
     endSlab(m, "plate", f, 1, -0.26, 0.26, py, py + 0.12, 0.016);
   }
 }
