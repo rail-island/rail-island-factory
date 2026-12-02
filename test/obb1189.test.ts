@@ -8,11 +8,25 @@ import { DESIGNS } from "../generator/generate";
 import { poseGlb } from "../generator/glbPose";
 import { glbStats } from "../generator/glbStats";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { parseGlb } from "../generator/glbTriangles";
+import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { RUNNING_CLIP } from "../generator/steamGear";
 import { ROLLING_SAMPLES, ROLLING_SPEED } from "../generator/rolling";
 
 const design = DESIGNS.get("proc-vehicle-obb-1189")!;
+
+describe("the OBB 1189's lights", () => {
+  it("lights its headlights and the top light at both ends (regression: its lamp lens was untagged)", () => {
+    const m = design.build();
+    const lamps = m.lamps()!;
+    expect(lamps).not.toBeNull();
+    expect(lamps.materials.lampHead?.role).toBe("head");
+    // both hoods' lenses and both cabs' top lights: lamp triangles at either end of the model
+    const { json, bin } = parseGlb(m.toGlb("t", "vehicle"));
+    const xs = collectTriangles(json, bin).filter((t) => t.material === "lampHead").map((t) => (t.p[0][0] + t.p[1][0] + t.p[2][0]) / 3);
+    expect(xs.some((x) => x > lamps.midX + 8)).toBe(true);
+    expect(xs.some((x) => x < lamps.midX - 8)).toBe(true);
+  });
+});
 
 describe("the OBB 1189's running gear", () => {
   it("turns its wheelsets and jackshafts and moves its rods by distance, one driver turn a cycle", () => {
