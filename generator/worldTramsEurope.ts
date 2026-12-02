@@ -7,6 +7,8 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import { worldTram, worldTramLod, tramLodBudget, type EndShape, type TramCtx, type WorldTramSpec } from "./worldTramKit.ts";
+import type { Ring } from "./meshBuilder.ts";
+import { block, side } from "./vehicleParts.ts";
 import {
   arm, bogies, classic, diamond, doorsAt, g, jacobs, lay, liveryParam, lowFloor, lrv, NO_COLLECTOR, pole, portals, pusherPlate, secDoors, tramDesign, guided, truck, vintage, doubleDeck,
   type WorldTram,
@@ -130,15 +132,89 @@ export function tatraT1Spec(p?: ParamValues): WorldTramSpec {
   });
 }
 
+/**
+ * The Tatra T2's front (Frantisek Kardaus's PCC-derived end): a broad face whose corners round
+ * back to the sides over 1.2 m, the screen leaning back from 1.68 m to the cream dome that
+ * carries the destination box and rounds over to the roof; the head of the screen a little
+ * narrower than its foot. Measured on Prague's T2R 6003 head-on (129 px/m) and the Plzen and
+ * Brno cars from the side (assets/tatra-t2/).
+ */
+const TATRA_T2_NOSE: EndShape = {
+  plan: [[0, 0.56], [0.12, 0.74], [0.3, 0.87], [0.55, 0.95], [0.85, 0.99], [1.2, 1]],
+  upper: [[0, 0.52], [0.15, 0.72], [0.35, 0.86], [0.6, 0.94], [0.9, 0.985], [1.2, 1]],
+  top: [[0, 0.03], [0.17, 0.5], [0.3, 0.75], [0.5, 0.9], [0.85, 1]],
+  apron: [[0, 0.46], [0.16, -1]],
+};
+
+/** The T2's rear: a rounder, shorter end under the same dome, the rear door close behind its corner. */
+const TATRA_T2_TAIL: EndShape = {
+  plan: [[0, 0.7], [0.12, 0.86], [0.27, 0.95], [0.45, 1]],
+  top: [[0, 0.03], [0.12, 0.45], [0.25, 0.75], [0.45, 0.93], [0.8, 1]],
+  apron: [[0, 0.46], [0.14, -1]],
+};
+
+/** The T2's head lamp wing (the chrome arrow either side of the single lamp) and the rear's tail lamps. */
+function tatraT2Wing(k: TramCtx): void {
+  const { m, L, X } = k;
+  const x = L / 2;
+  // the chrome strip along the foot of the red, on the straight sides, broken by the right's doors
+  m.scope("chrome strip", () => {
+    const runs: Record<number, Array<readonly [number, number]>> = { [-1]: [[1.3, 13.45]], [1]: [[2.55, 7.9], [8.95, 12.45]] };
+    for (const sd of [1, -1]) for (const [u0, u1] of runs[sd]!) block(m, "steel", X(u1), X(u0), 0.775, 0.81, ...side(sd, 1.246, 1.258));
+  });
+  m.scope("lamp wing", () => {
+    for (const sd of [1, -1]) {
+      const ring = (d: number): Ring => [[sd * 0.1, 1.118 + d], [sd * 0.66, 1.142], [sd * 0.66, 1.152], [sd * 0.1, 1.19 - d]];
+      m.sweep("steel", "x", ring(0), x - 0.01, ring(0.008), x + 0.022);
+    }
+  });
+  // on the flat of the rear face, either side of the rear window's foot
+  m.scope("tail lamps", () => {
+    for (const sd of [1, -1]) {
+      m.rod("underframe", [-x + 0.01, 1.1, sd * 0.74], [-x - 0.025, 1.1, sd * 0.74], 0.07, 12);
+      m.rod("lampRed", [-x - 0.02, 1.1, sd * 0.74], [-x - 0.035, 1.1, sd * 0.74], 0.055, 12);
+    }
+  });
+}
+
 export function tatraT2Spec(): WorldTramSpec {
+  // Prague's T2R 6003 on the retro line 23: red with a cream window band, dome and skirt, a chrome
+  // strip along the foot of the red, the dark bumper rail at the front
   return classic({
-    sections: [15.2], width: 2.5, height: 3.06, front: "pcc",
-    doors: doorsAt(1.1, 1.4, 7.2, 12.6),
-    trucks: bogies(1.9, 4.1, 11.1),
-    collector: diamond(4.8),
-    colors: { skirt: "#c8202a", body: "#c8202a", upper: "#ece4cc" },
-    paint: [[0.9, "skirt"], [1.05, "upper"], [1.55, "body"], [3.5, "upper"]],
-    roofBoxes: [[10.4, 12.4, 0.5, 0.3, "roofBox"]],
+    sections: [14.0], width: 2.5, height: 3.05, front: "pcc",
+    // the folding doors on the right: the four-leaf front door behind the cab, the two-leaf middle
+    // and rear doors (the rear one close behind the rear corner)
+    doors: [[1.3, 2.5], [7.95, 8.9], [12.5, 13.45]],
+    trucks: bogies(1.9, 3.97, 10.37),
+    collector: diamond(3.1),
+    colors: { skirt: "#ece3c6", body: "#cf1f26", upper: "#ece3c6", bumper: "#2e2422", roof: "#8d9193", pantograph: "#d4432e" },
+    paint: [[0.79, "skirt"], [1.6, "body"], [3.5, "upper"]],
+    roofBoxes: [[2.35, 3.85, 0.42, 0.1, "roofBox"]],
+    over: {
+      frontShape: TATRA_T2_NOSE, rearShape: TATRA_T2_TAIL,
+      eave: 2.62, windows: [1.65, 2.5], pitch: 1.6, screen: [1.68, 2.38], sign: 0,
+      doorTop: 2.52, doorPaint: "upper",
+      // the left side: seven windows from the cab back, and a short one before the rear corner
+      paneBreaks: [[12.66, 12.66]],
+      cabPaint: [[0.7, "skirt"], [0.8, "bumper"], [1.6, "body"], [3.5, "upper"]],
+      cabCap: [2.9, "upper"],
+      nose: {
+        heads: [[1.15, 0, 0.1]], housing: "steel",
+        // the two centre panes (the corner panes are the screen band wrapping round), the
+        // destination box in the dome, the dark recess between the skirt's corner pods
+        panes: [
+          { y: [1.71, 2.34], z: [0.06, 0.64] }, { y: [1.71, 2.34], z: [-0.64, -0.06] },
+          { y: [2.5, 2.77], z: [-0.58, 0.58], mat: "display" },
+          { y: [0.38, 0.66], z: [-0.55, 0.55], mat: "underframe" },
+        ],
+        screenBand: true, noGasket: true, pillars: [0.7], pillarPaint: "upper",
+        wipers: [0.32, -0.32], wiperLength: 0.5, mirrors: "arm", mirrorY: 2.3,
+        bumper: [0.7, 0.8, "bumper", 0.05],
+        route: "23", display: 2, ledPaint: "lettering",
+        number: ["6003", 0, 0.91, 0.13, "upper"],
+      },
+      extra: tatraT2Wing, extraFeatures: ["lamp-wing"],
+    },
   });
 }
 
@@ -1454,7 +1530,17 @@ export function turin2800Spec(): WorldTramSpec {
 export function tatraT1(p?: ParamValues): MeshBuilder { return worldTram(tatraT1Spec(p)); }
 export function tatraT1Lod(p?: ParamValues): MeshBuilder { return lod(tatraT1Spec(p)); }
 export function tatraT2(): MeshBuilder { return worldTram(tatraT2Spec()); }
-export function tatraT2Lod(): MeshBuilder { return lod(tatraT2Spec()); }
+/**
+ * The T2 from afar: its ends on fewer stations (the same outline), so the distant budget keeps
+ * the cream window band and skirt over the red.
+ */
+export function tatraT2Lod(): MeshBuilder {
+  return lod({
+    ...tatraT2Spec(),
+    frontShape: { plan: [[0, 0.6], [0.35, 0.9], [1.2, 1]], top: [[0, 0.03], [0.3, 0.75], [0.85, 1]] },
+    rearShape: { plan: [[0, 0.72], [0.45, 1]], top: [[0, 0.03], [0.25, 0.75], [0.8, 1]] },
+  });
+}
 export function tatraT4(p?: ParamValues): MeshBuilder { return worldTram(tatraT4Spec(p)); }
 export function tatraT4Lod(p?: ParamValues): MeshBuilder { return lod(tatraT4Spec(p)); }
 export function tatraK2(p?: ParamValues): MeshBuilder { return worldTram(tatraK2Spec(p)); }
@@ -1596,7 +1682,7 @@ const T = (id: string, title: string, spec: WorldTram["spec"], build: WorldTram[
 
 export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("tatra-t1", "Tatra T1", tatraT1Spec, tatraT1, tatraT1Lod, g(16.6, 160, 60), { params: T1_PARAMS }),
-  T("tatra-t2", "Tatra T2", tatraT2Spec, tatraT2, tatraT2Lod, g(16.5, 160, 55)),
+  T("tatra-t2", "Tatra T2", tatraT2Spec, tatraT2, tatraT2Lod, g(18.1, 160, 65)),
   T("tatra-t4", "Tatra T4D", tatraT4Spec, tatraT4, tatraT4Lod, g(16.0, 176, 55, [{ params: { unit: "trailer" }, weight: 10.5, power: 0 }]), { params: T4_PARAMS }),
   T("tatra-k2", "Tatra K2", tatraK2Spec, tatraK2, tatraK2Lod, g(22.0, 160, 65), { params: K2_PARAMS, finishParams: ["livery"] }),
   T("tatra-t5c5", "Tatra T5C5", tatraT5c5Spec, tatraT5c5, tatraT5c5Lod, g(18.0, 176, 65)),

@@ -20,7 +20,7 @@ standing room); exterior triangles at the defaults.
 | id | title | sections | size (m) | front | gear | collector | gauge | OpenTTD year / capacity | triangles | parameters |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `veh-tatra-t1` | Tatra T1 | 1 | 13.3 x 2.4 x 3.05 | own (pcc) | BB | diamond, pole | 1435 | 1952 / 95 | 7,810 / 7,470 | collector: pantograph, pole |
-| `veh-tatra-t2` | Tatra T2 | 1 | 15.2 x 2.5 x 3.06 | pcc | BB | diamond | 1435 | 1955 / 100 | 5,862 | - |
+| `veh-tatra-t2` | Tatra T2 | 1 | 14.0 x 2.5 x 3.05 | pcc | BB | diamond | 1435 | 1955 / 100 | 7,176 | - |
 | `veh-tatra-t4` | Tatra T4D | 1 | 14 x 2.2 x 3.06 | tatra | BB | diamond | 1435 | 1968 / 105 | 7,898 | unit: motorCar, trailer |
 | `veh-tatra-k2` | Tatra K2 | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1966 / 157 | 9,602 | livery: classic, modern |
 | `veh-tatra-t5c5` | Tatra T5C5 | 1 | 14.7 x 2.5 x 3.15 | angular | BB | diamond | 1435 | 1979 / 116 | 5,152 | - |
@@ -150,7 +150,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   library's shape with one drawn from the design's photographs; an `EndShape` may add an `upper`
   plan, the plan at the eave, which the cab narrows to from the screen's foot up (the
   csdCoachParts `Volume.upper`: the screen's corners leaning in under a hood). `cabPaint` gives
-  the cab its own stack (a lamp band, a screen frame, a cap over the display). `nose`
+  the cab its own stack (a lamp band, a screen frame, a cap over the display); `cabCap` carries
+  the cab's paint over the eave up to a height (a dome painted like the band under it). `nose`
   (`NoseDress`) lays on the end's surface, found by searching back from the end at each point
   (`noseAt`): `heads` and `tails` lamps (replacing the default pair), screen `pillars` (carried
   down to a `pillarFoot` below the screen and up to a `pillarHead` where given) and
@@ -223,6 +224,13 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     ends the rear window and a small route box (`endPanes`); 7,898 triangles, the trailer 5,956;
   - `veh-tatra-k2`: the round front, the wide screen and its corner panes in a cream frame, the
     big head lamps in the red apron, the bumper rail over the cream skirt, the route number box;
+  - `veh-tatra-t2`: Prague's T2R 6003 (retro line 23): the broad face rounding back over 1.2 m,
+    the screen leaning back to the cream dome (`cabCap`) with the destination box, two centre
+    panes in cream posts and the corner panes wrapping round on the screen band, the single head
+    lamp in its chrome wing and the rear's tail lamps (an `extra`), the dark bumper rail over the
+    cream skirt pods and the recess between them, fleet number 6003 in cream, route "23"; a
+    rounder, shorter rear end; the chrome strip along the foot of the red drawn on the sides so
+    the distant model (its own ends on fewer stations) keeps the cream band and skirt;
   - `veh-pcc-streamliner`: the rounded vee, the screen in three lights round the corners under the
     sign, one head lamp in the dash, the anticlimber;
   - `veh-blackpool-balloon`: the driver's screen in three lights, the indicator box between the
@@ -246,7 +254,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
 - **Windows and doors.** The side windows (`windows`, `pitch`, a double-decker's `upper`) fill
   each section's straight side between the doors and the tapered ends; `sectionPitch` sets the
   lower panes' pitch section by section. `jointEndPaint` paints a strip at each section end that
-  meets a joint in its own stack (the 13T's red section ends). The doors (`doors`, metres
+  meets a joint in its own stack (the 13T's red section ends); `paneBreaks` adds blank posts
+  where a row breaks as at a door. The doors (`doors`, metres
   from the nose; on the right only for a single-ended car, on both sides for a double-ended one)
   are `plug`, `fold` or `swing` doors (doors.ts), their lights on the leaves, each opening onto
   the generic cabin behind its doorway (coachCabin.ts). A car whose passengers board over open
