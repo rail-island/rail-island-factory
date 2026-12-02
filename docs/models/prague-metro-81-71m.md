@@ -59,7 +59,9 @@ permitted. Seven Commons photographs (SOURCES.md) give the rest; scales noted th
   and the one wiper. Its sides wrap the hood's silver back to the join.
 - **Fittings**: double doors in the doorways cut through the shell, their leaves red
   above the grey's foot and white with the red line below, each with a tall light rounded at both ends (0.36 m of the 0.68 m leaf),
-  stepping out and sliding apart (`openable`, `plugMove`); the cab door with its light and
+  sliding apart into pockets in the wall as the 81-71's (`openable`, `plugMove` with
+  `-DOOR_POCKET_IN`: 32 mm in behind the skin, then along inside the wall by the leaf's width and
+  6 mm, so the open free edge stands clear of the jamb's outline); the cab door with its light and
   handrails; windows with a silver surround and a hopper bar; the kept shell's horizontal
   ribs (in the white, under the windows and in the piers); the red fleet number by the last
   door's head; mirrors on arms out of the hood's sides, their housings hanging ahead of the face; the coupler's round cover; the roof's
@@ -93,13 +95,13 @@ five-car formation, a middle-car preset.
   real roof has more, smaller louvred hoods).
 - The hood's crown and the roof are one colour; on the cars the cab hood's top is often a
   darker, warmer grey.
-- The doors slide outward a little (`plugMove`) where the real ones slide into pockets in the wall.
 - The train's numbers besides 3101 and 3349 are illustrative.
 
 ## Tests
 
 `test/pragueMetro8171m.test.ts`: the parameters and game figures, each car's length over
 the couplers, budget, gauge and no coplanar faces, the kept 81-71 layout, the kink, each
-train's formation, length, sections, joints and supports, the distant model's budget and
+train's formation, length, sections, joints and supports, the door leaves sliding into the
+wall (never out over the side) with no coplanar faces open, the distant model's budget and
 determinism. `test/worldTrainsSuite.ts` checks it with the other kit families (country cz,
 length 19.398 m).
