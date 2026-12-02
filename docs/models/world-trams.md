@@ -28,7 +28,7 @@ standing room); exterior triangles at the defaults.
 | `veh-skoda-15t` | Skoda 15T ForCity | 4 | 31.6 x 2.46 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 210 | 15,620 | livery: prague, riga |
 | `veh-skoda-13t` | Skoda 13T | 5 | 31.36 x 2.46 x 3.46 | bulb (own, the 14T's) | BBB | arm | 1435 | 2008 / 210 | 11,424 | livery: modern, original |
 | `veh-skoda-29t` | Skoda 29T | 5 | 31.6 x 2.46 x 3.55 | pointed | BBB | arm | 1435 | 2015 / 200 | 7,434 | - |
-| `veh-skoda-10t` | Skoda 10T | 3 | 20 x 2.46 x 3.5 | modern, 2 cabs | BB | arm | 1435 | 2001 / 157 | 6,366 | livery: portland, tacoma |
+| `veh-skoda-10t` | Skoda 10T | 3 | 20.13 x 2.46 x 3.5 | own, 2 cabs | BB | arm | 1435 | 2001 / 157 | 11,464 | livery: portland, tacoma |
 | `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.15 | duewag | BB | arm | 1435 | 2004 / 120 | 5,384 | - |
 | `veh-ganz-csmg` | Ganz CSMG | 2 | 26.9 x 2.35 x 3.2 | angular | BBJ | diamond | 1435 | 1967 / 170 | 7,604 | - |
 | `veh-siemens-combino` | Siemens Combino | 5 | 31.5 x 2.3 x 3.4 | flat, 2 cabs | BBB | arm | 1435 | 1996 / 180 | 13,088 | length: 3, 5, 7; livery: basel, amsterdam, freiburg |
@@ -200,6 +200,21 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   - `veh-skoda-15t`: the ForCity's near-upright screen with leaning corners under a rounded hood,
     the silver lamp band with paired head lamps, the red bumper with its black strip, the
     Prague livery corrected to the photographed red, silver and black, one wiper, mirrors;
+  - `veh-skoda-10t`: the Skoda/Inekon 10T of Portland and Tacoma (20.13 m, sections 5.9 / 6.93 /
+    5.9 m on 0.7 m joints, measured on the Portland 004 and Tacoma 1003 photographs with a 1-D
+    projective fit): the broad, nearly flat face with rounded corners, the big screen from 1.2 to
+    3.08 m with the display inside its head, raked back under a domed cap with the fleet number,
+    body-coloured A-pillars, the dark lamp pods at the corners under the screen (head lamp inboard,
+    tail outboard), two badges between them, the bumper at 0.52-0.76 m wrapped back to the cab
+    door, one wiper, mirrors; the cab side glass back to 1.15 m. The car is the same seen from
+    either cab (`doorsTurned`): on the right a single door behind the cab (1.42-2.27 m) and the
+    middle section's double doors at both its ends, on the left the same turned end for end. The
+    end sections (on the two motor bogies, 4.1 m from each end) are high-floor with their windows at
+    1.55-2.78 m, the suspended middle's at 1.25-2.6 m (`windowsBySection`); the single arm over
+    the first end section's bogie, Thermo King air conditioning over each cab. The livery is a
+    finish parameter on one layout: `portland` (car 004's red with the white bumper and the light
+    blue stripe; each Portland car has its own colour) and `tacoma` (Tacoma Link white over navy,
+    teal and aqua - the real waves drawn as straight bands; no fleet number on the cap);
   - `veh-siemens-combino`: the flat upright front, the screen from 1.25 m under the display's
     black band, the big round lamps in silver bezels, the black coupler cover;
   - `veh-alstom-citadis` (and `veh-dubai-citadis`, the same 402): the rounded bumper bulging
@@ -262,9 +277,11 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   each section's straight side between the doors and the tapered ends; `sectionPitch` sets the
   lower panes' pitch section by section. `jointEndPaint` paints a strip at each section end that
   meets a joint in its own stack (the 13T's red section ends); `paneBreaks` adds blank posts
-  where a row breaks as at a door. The doors (`doors`, metres
-  from the nose; on the right only for a single-ended car, on both sides for a double-ended one;
-  a single-ended car's own left doors in `leftSideDoors`, the T5C5's) are `plug`, `fold` or
+  where a row breaks as at a door; `windowsBySection` sets a section's band apart (the 10T's
+  high-floor end sections). The doors (`doors`, metres
+  from the nose; on the right only for a single-ended car, on both sides for a double-ended one,
+  the left side's turned end for end with `doorsTurned` (the 10T's); a single-ended car's own left
+  doors in `leftSideDoors`, the T5C5's) are `plug`, `fold` or
   `swing` doors (doors.ts), their lights on the leaves (one tall light each, or the bands
   `doorLeafLights` lists), each opening onto
   the generic cabin behind its doorway (coachCabin.ts). A car whose passengers board over open

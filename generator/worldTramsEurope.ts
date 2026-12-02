@@ -581,17 +581,80 @@ export function skoda29tSpec(): WorldTramSpec {
 
 export const SKODA_10T_PARAMS: readonly ParamSpec[] = [liveryParam(["portland", "Portland"], ["tacoma", "Tacoma"])];
 
+/**
+ * The 10T's nose (Skoda/Inekon, 2001): a broad, nearly flat face with rounded corners,
+ * the big windscreen raked a little back from its foot at 1.2 m, a domed cap over it
+ * (the fleet number, the marker lamps), the corners leaning in slightly toward the roof;
+ * the cab's side glass carried back to the single door.
+ */
+const SKODA_10T_NOSE: EndShape = {
+  plan: [[0, 0.84], [0.1, 0.93], [0.25, 0.98], [0.45, 1], [1.0, 1]],
+  upper: [[0.12, 0.8], [0.3, 0.9], [0.55, 0.97], [0.85, 1]],
+  top: [[0, 0.58], [0.14, 0.84], [0.32, 0.95], [0.6, 1]],
+  apron: [[0, 0.3], [0.1, -1]],
+};
+
+/**
+ * The two liveries: Portland's (the photographed red car 004: red all over, a white bumper
+ * wrapped round the corners to the cab door, the light blue stripe along the sides, the black
+ * screen surround) and Tacoma Link's (white over Sound Transit's navy, teal and aqua; the navy
+ * face to the lamps).
+ */
+const SKODA_10T_COLORS: Record<string, Record<string, string>> = {
+  portland: {
+    skirt: "#c9232b", body: "#c9232b", stripe: "#58b4e4", teal: "#c9232b", aqua: "#c9232b", bumper: "#eeeeea", face: "#c9232b",
+    badge: "#f2f2ef", numberInk: "#f2f2ef", roof: "#c9232b", doorLeaf: "#c9232b", frame2: "#16181a", pod: "#25282b", equip: "#9ea2a6", frame: "#232527", bellows: "#a9adb0",
+  },
+  tacoma: {
+    skirt: "#1f2f7a", body: "#f3f4f2", stripe: "#1f2f7a", teal: "#1f8f8c", aqua: "#3cc3d6", bumper: "#1f2f7a", face: "#1f2f7a",
+    badge: "#1f2f7a", numberInk: "#f3f4f2", roof: "#f3f4f2", doorLeaf: "#f3f4f2", frame2: "#16181a", pod: "#25282b", equip: "#c9ccce", frame: "#232527", bellows: "#a9adb0",
+  },
+};
+
+/** The 10T's sections between 0.7 m joints: 20.13 m over the bodies. */
+const SKODA_10T_SECTIONS = [5.9, 6.93, 5.9];
+
 export function skoda10tSpec(p?: ParamValues): WorldTramSpec {
-  const tacoma = resolveParams(SKODA_10T_PARAMS, p).livery === "tacoma";
-  const l = lay([7.8, 3.6, 7.8], 0.4);
+  // a finish parameter: the liveries differ in their colours alone (one paint layout)
+  const colors = SKODA_10T_COLORS[resolveParams(SKODA_10T_PARAMS, p).livery!]!;
+  const l = lay(SKODA_10T_SECTIONS, 0.7);
   return lowFloor({
-    sections: [7.8, 3.6, 7.8], width: 2.46, height: 3.5, front: "modern",
-    doors: [[5.2, 6.5], ...secDoors(l, 1.3, [1, 1.15]), [l.at(2, 1.3), l.at(2, 2.6)]],
-    trucks: bogies(1.8, 3.6, l.at(2, 4.2)),
-    collector: arm(l.mid(1)),
-    colors: tacoma ? { skirt: "#1d4f9c", body: "#f2f2ee", band: "#1d4f9c" } : { skirt: "#5c6064", body: "#a6192e", band: "#d9dcde" },
-    paint: [[0.62, "skirt"], [0.85, "band"], [3.6, "body"]],
-    roofBoxes: [[0.6, 3.0, 0.95, 0.4, "body"], [l.at(2, 4.8), l.at(2, 7.2), 0.95, 0.4, "body"]],
+    sections: SKODA_10T_SECTIONS, gap: 0.7, width: 2.46, height: 3.5,
+    // the right side: the single door behind the cab, the middle section's two double doors
+    // at its ends; the left side the same turned end for end (doorsTurned)
+    doors: [[1.42, 2.27], [l.at(1, 0.3), l.at(1, 1.6)], [l.at(1, 5.33), l.at(1, 6.63)]],
+    // the two motor bogies under the end sections; the middle section hangs between them
+    trucks: bogies(1.8, 4.1, l.L - 4.1),
+    // the single arm over the first end section's bogie, behind its converter box
+    collector: arm(4.3),
+    pitch: 1.55,
+    colors,
+    // Portland's light blue stripe at the bumper's height; Tacoma's navy to it, then the teal and aqua waves
+    // (drawn as straight bands)
+    paint: [[0.52, "skirt"], [0.76, "stripe"], [0.98, "teal"], [1.1, "aqua"], [3.6, "body"]],
+    // the air conditioning over each cab (Thermo King), a low converter box behind it
+    roofBoxes: [
+      [0.75, 2.05, 0.75, 0.3, "equip", 0.25], [l.L - 2.05, l.L - 0.75, 0.75, 0.3, "equip", 0.25],
+      [2.3, 3.4, 0.5, 0.2, "equip", 0.12], [l.L - 3.4, l.L - 2.3, 0.5, 0.2, "equip", 0.12],
+    ],
+    over: {
+      // the high-floor end sections over the bogies have their windows set higher than the middle
+      windows: [1.25, 2.6], windowsBySection: [[1.55, 2.78], undefined, [1.55, 2.78]],
+      doorTop: 2.86, doorsTurned: true,
+      frontShape: SKODA_10T_NOSE, screen: [1.2, 3.08], sign: 0.36,
+      cabPaint: [[0.52, "skirt"], [0.76, "bumper"], [1.18, "face"], [3.6, "body"]],
+      nose: {
+        // the lamp pods at the corners: the head lamp inboard, the tail and indicator outboard
+        panes: [{ y: [0.9, 1.13], z: [-1.0, -0.6], mat: "pod" }, { y: [0.9, 1.13], z: [0.6, 1.0], mat: "pod" }],
+        screenBand: true, pillarPaint: "face", pillars: [1.0],
+        heads: [[1.015, 0.71, 0.06]], tails: [[1.015, 0.9, 0.04]], housing: "pod",
+        bumper: [0.52, 0.76, "bumper", 0.05],
+        wipers: [-0.1], wiperLength: 1.15, mirrors: "arm", mirrorY: 2.55,
+        // the fleet number on the cab's roof cap (Portland's; white on Tacoma's white cap)
+        route: "", number: ["004", 0, 3.17, 0.1, "numberInk"],
+        badges: [[1.0, -0.38, 0.065, "badge"], [1.0, 0.3, 0.065, "badge"]],
+      },
+    },
   });
 }
 

@@ -265,6 +265,12 @@ export interface WorldTramSpec {
    */
   paneBreaks?: ReadonlyArray<readonly [number, number]>;
   upper?: readonly [number, number];
+  /**
+   * The side windows' band per section (index as `sections`; a missing entry keeps
+   * `windows`): high-floor end sections over the bogies with their windows set higher
+   * than the low-floor middle (the Skoda 10T).
+   */
+  windowsBySection?: ReadonlyArray<readonly [number, number] | undefined>;
   /** The windscreen's band and the destination display's depth at its top. */
   screen: readonly [number, number];
   sign?: number;
@@ -275,6 +281,12 @@ export interface WorldTramSpec {
    * Tatra T5C5's, run back to back); omit for a single-ended car opening on the right only.
    */
   leftSideDoors?: ReadonlyArray<readonly [number, number]>;
+  /**
+   * A double-ended car whose left side's doors are the right side's turned end for end
+   * (the car the same seen from either cab: the Skoda 10T's single door behind each
+   * cab on the right only); default the left side's doors at the right side's places.
+   */
+  doorsTurned?: boolean;
   doorKind: "plug" | "fold" | "swing";
   /** The sill and head of the doors; the leaves' paint. */
   doorSill?: number;
@@ -501,6 +513,10 @@ const motionOf = (s: WorldTramSpec, w: number): DoorMotion =>
 function doorsOn(s: WorldTramSpec, side: number): ReadonlyArray<readonly [number, number]> {
   if (s.open) return [];
   if (side < 0 && !s.doubleEnded && s.leftSideDoors) return s.leftSideDoors;
+  if (side < 0 && s.doubleEnded && s.doorsTurned) {
+    const L = tramLength(s);
+    return s.doors.map(([u0, u1]) => [L - u1, L - u0] as const).sort((p, q) => p[0] - q[0]);
+  }
   return side > 0 || s.doubleEnded ? s.doors : [];
 }
 
@@ -1034,7 +1050,8 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
     const breaks = (s.paneBreaks ?? []).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
     const lower = panes(xa, xb, breaks.length ? [...doors, ...breaks] : doors, s.sectionPitch?.[sec.i] ?? s.pitch);
-    m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: sillAt(s, X, (a + b) / 2), y1: s.windows[1] }, { fw: 0.05 }))));
+    const wy = s.windowsBySection?.[sec.i] ?? s.windows;
+    m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.lowSills ? sillAt(s, X, (a + b) / 2) : wy[0], y1: wy[1] }, { fw: 0.05 }))));
     if (s.upper) {
       const up = panes(xa, xb, [], s.pitch);
       if (s.deck !== "open") m.scope("upper windows", () => up.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.upper![0], y1: s.upper![1] }, { fw: 0.05 }))));
@@ -1487,7 +1504,8 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     const rects = (sd: number): LodRect[] => {
       if (s.open) return [];
       const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
-      const list = panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : s.windows }));
+      const wy = s.windowsBySection?.[sec.i] ?? s.windows;
+      const list = panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : wy }));
       const up = s.upper && s.deck !== "open" ? panes(xa, xb, [], s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.upper! })) : [];
       return [...windowBands(list, 0.35), ...windowBands(up, 0.35)].map((w) => ({ ...w, sides: [sd] }));
     };

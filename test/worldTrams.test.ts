@@ -18,6 +18,7 @@ import { coverageCombinations, paramCombinations } from "../generator/design";
 import { TRAM_COLLECTOR_TOP } from "../generator/collector";
 import { LOD_GLASS } from "../generator/lodKit";
 import { sample } from "./catalogCache";
+import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
 
 const span = (ts: readonly Tri[], axis: number): [number, number] => {
   let lo = Infinity;
@@ -55,6 +56,25 @@ describe("the world trams", () => {
     expect([...WORLD_TRAMS_WITHOUT_DOORS].sort()).toEqual(["cable-car-dunedin", "christchurch-boon", "rio-bonde", "steam-tram"].map((n) => `proc-vehicle-${n}`));
     expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-tatra-t1")).toBe(true);
     expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-siemens-combino")).toBe(false);
+  });
+
+  it("turns a car's left-side doors end for end (doorsTurned) and sets a section's windows apart (windowsBySection): the Skoda 10T", () => {
+    const t = WORLD_TRAM_SPECS.find((x) => x.id === "veh-skoda-10t")!;
+    const s = t.spec();
+    expect(s.doorsTurned).toBe(true);
+    const leaves = (n: TreeNode): LeafNode[] => (isLeaf(n) ? [n] : n.children.flatMap(leaves));
+    const ls = leaves(t.build().sourceTree(t.id, t.id).root);
+    const xs = (re: RegExp) => ls.filter((n) => re.test(n.id)).map((n) => (n.min![0] + n.max![0]) / 2);
+    const L = tramLength(s);
+    // the single door behind the cab: at the front end on the right, at the rear end on the left
+    expect(xs(/^section0\/right-side\/doors\/door-1\/leaf\//).every((x) => x > L / 2 - 2.5)).toBe(true);
+    expect(xs(/^section0\/left-side\/doors\//)).toEqual([]);
+    expect(xs(/^section2\/left-side\/doors\/door-1\/leaf\//).every((x) => x < -L / 2 + 2.5)).toBe(true);
+    expect(xs(/^section2\/right-side\/doors\//)).toEqual([]);
+    // the end sections' windows sit higher than the middle section's
+    const sill = (sec: number) => Math.min(...ls.filter((n) => n.id.startsWith(`section${sec}/right-side/windows/`)).map((n) => n.min![1]));
+    expect(sill(0)).toBeGreaterThan(sill(1) + 0.2);
+    expect(sill(2)).toBeCloseTo(sill(0), 3);
   });
 
   for (const t of WORLD_TRAM_SPECS) {
