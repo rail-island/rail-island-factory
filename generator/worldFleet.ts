@@ -13,6 +13,7 @@ import { CAMELLO_SIZE, HAVANA_CAMELLO, WORLD_BUS_SPECS_4 } from "./worldBuses4.t
 import { busFeatures } from "./worldBusKit.ts";
 // the world trams
 import { WORLD_TRAM_SPECS } from "./worldTrams.ts";
+import { PRAGUE_BUS_SPECS } from "./pragueFleet.ts";
 import { tramFeatures, tramLength } from "./worldTramKit.ts";
 import { proceduralId } from "./modelId.ts";
 // the world ships
@@ -65,7 +66,7 @@ export const WORLD_FLEET: readonly FleetEntry[] = [
     const s = c.spec();
     return { id: proceduralId(c.id), family: "cabins", features: cabinFeatures(s, (c.params ?? []).map((p) => p.name)), size: 8 * s.hx * s.hz * cabinDatums(s).y1 + roofOf(s) };
   }),
-  ...[...WORLD_BUS_SPECS, ...WORLD_BUS_SPECS_2, ...WORLD_BUS_SPECS_3, ...WORLD_BUS_SPECS_4].map((b) => {
+  ...[...WORLD_BUS_SPECS, ...WORLD_BUS_SPECS_2, ...WORLD_BUS_SPECS_3, ...WORLD_BUS_SPECS_4, ...PRAGUE_BUS_SPECS].map((b) => {
     // the largest: the longest of its parameter combinations (an articulated length)
     const lengths = (b.params ?? []).flatMap((p) => p.values.map((v) => b.spec({ [p.name]: v.value }).length));
     const s = b.spec();

@@ -7,7 +7,8 @@
 // (checkSpec), and every tram has its OpenTTD entry.
 
 import { describe, expect, it } from "vitest";
-import { WORLD_TRAM_SPECS, WORLD_TRAMS_RIGHT_ONLY, WORLD_TRAMS_WITHOUT_DOORS } from "../generator/worldTrams";
+import { PRAGUE_TRAM_SPECS } from "../generator/pragueFleet";
+import { LISTED_TRAM_SPECS, WORLD_TRAM_SPECS, WORLD_TRAMS_RIGHT_ONLY, WORLD_TRAMS_WITHOUT_DOORS } from "../generator/worldTrams";
 import { checkSpec, tramLength, tramLodBudget, tramTriangleBudget } from "../generator/worldTramKit";
 import { DESIGNS } from "../generator/generate";
 import { OPENTTD_TABLE } from "../generator/openttdTable";
@@ -26,8 +27,9 @@ const span = (ts: readonly Tri[], axis: number): [number, number] => {
 };
 
 describe("the world trams", () => {
-  it("are the list's 99 designs (the horse tram moved to the animal-drawn trams) in the catalog's trams, each with its OpenTTD entry", () => {
-    expect(WORLD_TRAM_SPECS).toHaveLength(99);
+  it("are the list's 99 designs (the horse tram moved to the animal-drawn trams) and the Prague fleet's in the catalog's trams, each with its OpenTTD entry", () => {
+    expect(LISTED_TRAM_SPECS).toHaveLength(99);
+    expect(WORLD_TRAM_SPECS).toHaveLength(99 + PRAGUE_TRAM_SPECS.length);
     for (const t of WORLD_TRAM_SPECS) {
       const id = proceduralId(t.id);
       const d = DESIGNS.get(id);

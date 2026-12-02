@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import { WORLD_BUS_SPECS_2 } from "../generator/worldBuses2";
 import { WORLD_BUS_SPECS_3 } from "../generator/worldBuses3";
 import { WORLD_BUS_SPECS_4 } from "../generator/worldBuses4";
+import { PRAGUE_BUS_SPECS } from "../generator/pragueFleet";
 import { fenderRadius } from "../generator/worldBusKit";
 import { DESIGNS } from "../generator/generate";
 import { OPENTTD_TABLE } from "../generator/openttdTable";
@@ -18,7 +19,7 @@ import { coverageCombinations } from "../generator/design";
 import { sample } from "./catalogCache";
 import { poseGlb, sampleCount } from "../generator/glbPose";
 
-const LATER = [...WORLD_BUS_SPECS_2, ...WORLD_BUS_SPECS_3, ...WORLD_BUS_SPECS_4];
+const LATER = [...WORLD_BUS_SPECS_2, ...WORLD_BUS_SPECS_3, ...WORLD_BUS_SPECS_4, ...PRAGUE_BUS_SPECS];
 
 const span = (ts: readonly Tri[], axis: number): [number, number] => {
   let lo = Infinity;
@@ -28,9 +29,9 @@ const span = (ts: readonly Tri[], axis: number): [number, number] => {
 };
 
 describe("the later world buses", () => {
-  it("are 74 designs in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
-    expect(LATER).toHaveLength(74);
-    expect(new Set(LATER.map((b) => b.id)).size).toBe(74);
+  it("are 74 designs and the Prague fleet's in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
+    expect(LATER).toHaveLength(74 + PRAGUE_BUS_SPECS.length);
+    expect(new Set(LATER.map((b) => b.id)).size).toBe(74 + PRAGUE_BUS_SPECS.length);
     for (const b of LATER) {
       const id = proceduralId(b.id);
       expect(DESIGNS.has(id), id).toBe(true);

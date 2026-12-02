@@ -69,6 +69,7 @@ import { GOTHIC_CATHEDRALS } from "./gothicCathedrals.ts";
 import { TOWERS } from "./towers.ts";
 import { LANDMARKS } from "./landmarks.ts";
 import { PLAZA_FAMILIES } from "./plazaLandmarks.ts";
+import { PRAGUE_FAMILIES } from "./pragueFleet.ts";
 import { INDUSTRY_MIGRATION } from "./industryMigration.ts";
 import { INDUSTRY } from "./industry.ts";
 import { PRIMARY_INDUSTRY } from "./primaryIndustry.ts";
@@ -321,6 +322,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: CZ_MODERN, source: "czModern.ts", meta: "vehicles" },
   { designs: TRAM_DESIGNS, source: "trams.ts", meta: "vehicles" },
   { designs: EUROPE_TRAMS, source: "worldTramsEurope.ts", meta: "vehicles" }, // the world trams
+  ...PRAGUE_FAMILIES.map((f) => ({ ...f, meta: "vehicles" as const })), // the Prague fleet (pragueFleet.ts)
   { designs: WORLD_REGION_TRAMS, source: "worldTramsWorld.ts", meta: "vehicles" }, // the world trams
   // the animal-drawn trams, trains and buses (docs/models/animal-drawn-vehicles.md)
   { designs: ANIMAL_TRAMS, source: "animalTrams.ts", meta: "vehicles" },

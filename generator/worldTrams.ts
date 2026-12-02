@@ -6,6 +6,7 @@
 
 import { EUROPE_TRAM_SPECS } from "./worldTramsEurope.ts";
 import { WORLD_REGION_TRAM_SPECS } from "./worldTramsWorld.ts";
+import { PRAGUE_TRAM_SPECS } from "./pragueFleet.ts";
 import type { WorldTram } from "./worldTramShapes.ts";
 import { proceduralId } from "./modelId.ts";
 
@@ -24,10 +25,13 @@ const LIST_ORDER = [
   "istanbul-nostalgic", "trieste-opicina", "budapest-ganz-uv", "wroclaw-skoda-16t", "strasbourg-eurotram", "montpellier-citadis", "gmunden-vario", "sarajevo-k2yu", "turin-2800", "dubai-citadis",
 ].map((n) => `veh-${n}`);
 
-/** Every world tram, in the list's order (docs/specs/2026-11-05-world-vehicle-fleet-list.md). */
-export const WORLD_TRAM_SPECS: readonly WorldTram[] = [...EUROPE_TRAM_SPECS, ...WORLD_REGION_TRAM_SPECS]
+/** The world trams of the list, in its order (docs/specs/2026-11-05-world-vehicle-fleet-list.md). */
+export const LISTED_TRAM_SPECS: readonly WorldTram[] = [...EUROPE_TRAM_SPECS, ...WORLD_REGION_TRAM_SPECS]
   .filter((t) => LIST_ORDER.includes(t.id))
   .sort((a, b) => LIST_ORDER.indexOf(a.id) - LIST_ORDER.indexOf(b.id));
+
+/** Every tram on the world tram kit: the list's, then the Prague fleet's (pragueFleet.ts). */
+export const WORLD_TRAM_SPECS: readonly WorldTram[] = [...LISTED_TRAM_SPECS, ...PRAGUE_TRAM_SPECS];
 
 /** Whether a tram opens doors in any of its units, and on which sides. */
 function doorSides(t: WorldTram): "none" | "right" | "both" {
