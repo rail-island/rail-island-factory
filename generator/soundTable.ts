@@ -90,6 +90,7 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   "proc-vehicle-solaris-trollino": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-skoda-14tr": { sounds: { engine: { id: "electric-engine-resistor" } } },
   "proc-vehicle-skoda-15tr": { sounds: { engine: { id: "electric-engine-resistor" } } },
+  "proc-vehicle-sor-ns12": { sounds: { engine: { id: "electric-engine-converter" } } },
   // The world ships whose horn is a steam whistle (worldShips*.ts): the steamships, the
   // deeper the bigger. The sailing ships and rowed craft keep the derived ship's horn (a
   // foghorn): rail-island-music has no ship's bell yet.

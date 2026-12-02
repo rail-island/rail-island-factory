@@ -1850,6 +1850,18 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: SOR NB 18, Praha, linka 125.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NB_18,_Praha,_linka_125.jpg" },
     { title: "Wikimedia Commons: Sorcity NB 18, Skalka, lev\u00e1 zadn\u00ed.jpg", url: "https://commons.wikimedia.org/wiki/File:Sorcity_NB_18,_Skalka,_lev%C3%A1_zadn%C3%AD.jpg" },
   ],
+  "proc-vehicle-sor-ns12": [
+    { title: "Wikipedia (cs): SOR NS 12", url: "https://cs.wikipedia.org/wiki/SOR_NS_12" },
+    { title: "Wikimedia Commons: SOR ENS 12 bus - Prague.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_ENS_12_bus_-_Prague.jpg" },
+    { title: "Wikimedia Commons: SOR ENS 12 bus - Prague II.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_ENS_12_bus_-_Prague_II.jpg" },
+    { title: "Wikimedia Commons: SOR ENS 12 bus - Prague III.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_ENS_12_bus_-_Prague_III.jpg" },
+    { title: "Wikimedia Commons: SOR ENS 12.png", url: "https://commons.wikimedia.org/wiki/File:SOR_ENS_12.png" },
+    { title: "Wikimedia Commons: Hrdlořezy, SOR NS 12 Electric.jpg", url: "https://commons.wikimedia.org/wiki/File:Hrdlo%C5%99ezy,_SOR_NS_12_Electric.jpg" },
+    { title: "Wikimedia Commons: SOR TNS 12 (Praha).png", url: "https://commons.wikimedia.org/wiki/File:SOR_TNS_12_(Praha).png" },
+    { title: "Wikimedia Commons: SOR TNS 12 (511, Praha).png", url: "https://commons.wikimedia.org/wiki/File:SOR_TNS_12_(511,_Praha).png" },
+    { title: "Wikimedia Commons: Brno, \u017dabov\u0159esky, Korejsk\u00e1, SOR TNS 12 \u010d. 3068 (2025-01-24; 01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%BDabov%C5%99esky,_Korejsk%C3%A1,_SOR_TNS_12_%C4%8D._3068_(2025-01-24;_01).jpg" },
+    { title: "SOR: NS 12 electric brochure (dimensions, floor plan)", url: "https://www.sor.cz/wp-content/uploads/2019/11/NS_12_electric_ANG_NEW_LoRes_23.10.2019.pdf" },
+  ],
   "proc-vehicle-stadler-tango": [
     { title: "Wikipedia: Stadler Tango", url: "https://en.wikipedia.org/wiki/Stadler_Tango" },
     { title: "Wikimedia Commons: AB ABe 8-12 Tango auf dem Bahnhofplatz in St. Gallen (2026).jpg", url: "https://commons.wikimedia.org/wiki/File:AB_ABe_8-12_Tango_auf_dem_Bahnhofplatz_in_St._Gallen_(2026).jpg" },
