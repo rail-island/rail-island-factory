@@ -87,20 +87,22 @@ tram: Tatra T3 cars rebuilt by CKD Tatra and Pragoimex from 1999 (the T3R.PV loo
   to 2025 shows a diamond, none a single arm).
 - **Sides**: three four-leaf folding doors on the right at 1.05-2.33, 7.42-8.72 and 11.68-12.92 m,
   three windows between the first two and two behind the middle one; eight windows on the left
-  (the Bulovka and Kobylisy photographs). Cream skirt to 0.83 m, the red belt to the sill at 1.69,
-  windows 1.77-2.65, the cream band and the cream dome over each end (`cabRoof`), a dark grey roof
-  with the equipment box over the rear half.
-- **Front** (`frontShape`, `nose`): the T3's round plan, the screen leaning back 0.2 m to the
-  display, one large screen round the corners with two silver posts at 0.74 m, the LED display
-  box on the dome (route 18 / 2), two round head lamps at 1.1 m, 0.68 m out, the fleet number in
+  (the Bulovka and Kobylisy photographs). Heights measured on 8446 from the rail: a thin cream
+  skirt from 0.3 to 0.62 m, the red belt to 1.57, windows 1.63-2.52, the cream band to the eave at
+  2.7 and the cream dome over each end (`cabRoof`), the light grey roof most cars carry with a darker
+  equipment box over the rear half.
+- **Front** (`frontShape`, `nose`): the T3's round plan (half the body's width at the tip, full
+  width 0.9 m back) narrowing further toward the eave so the dome's corners round off, the screen
+  leaning back 0.2 m to the display, one large screen round the corners with two silver posts at 0.74 m, the LED display
+  box on the dome (route 18 / 2), two round head lamps at 1.05 m, 0.66 m out, the fleet number in
   yellow between them (8218 / 8754), indicators on the corners, wipers and arm mirrors; the dark
   bumper strip (T3R.P) or a chrome one (T3R.PLF). The rear end has the rear window and tail lamps
   over the bumper, no display box.
 - **T3R.PLF**: the current red and cream (8754, 2025) with the cream vee coming down the red apron
   to above the lamps (`faceFields`), the chrome bumper strip, the driver's air-conditioning box on
-  the cab roof, and the windows either side of the middle door running down to 1.2 m (`lowSills`).
+  the cab roof, and the windows either side of the middle door running down to 1.15 m (`lowSills`).
 - **Game**: 16.9 t, 180 kW, 65 km/h (the T3R.PLF 18 t); OpenTTD 110 passengers (106), approx.
-- **Triangles**: 8,558 (T3R.P) and 8,710 (T3R.PLF) of the 10,000 of a rigid tram.
+- **Triangles**: 8,842 (T3R.P) and 8,974 (T3R.PLF) of the 10,000 of a rigid tram.
 - **Deviations**: the PLF's first silver and dark red livery (8263, 8270) is not a value; the
   doors' leaves carry one light each instead of an upper and a lower one; the wipers park toward
   the middle (the real ones both lean left); the side fleet number and DPP emblem are left out.

@@ -23,30 +23,30 @@ export const T3RP_PARAMS: readonly ParamSpec[] = [{
  * box, the cream skirt set back under the bumper.
  */
 const T3RP_NOSE: EndShape = {
-  plan: [[0, 0.72], [0.15, 0.84], [0.35, 0.93], [0.65, 0.98], [0.9, 1]],
-  upper: [[0, 0.66], [0.2, 0.8], [0.45, 0.91], [0.75, 0.98], [0.9, 1]],
+  plan: [[0, 0.52], [0.06, 0.66], [0.18, 0.8], [0.38, 0.9], [0.62, 0.96], [0.9, 1]],
+  upper: [[0, 0.58], [0.08, 0.7], [0.22, 0.81], [0.42, 0.9], [0.66, 0.96], [0.9, 1]],
   top: [[0, 0.02], [0.08, 0.55], [0.2, 0.9], [0.4, 0.975], [0.75, 1]],
   apron: [[0, 0.74], [0.16, -1]],
 };
 
 /** Prague's red and cream (the photographed 8218 and 8754): the cream skirt, the red belt, cream window band and dome. */
-const COLORS = { skirt: "#ece4cc", body: "#d01f26", upper: "#ece4cc", bumper: "#3a2a24", gold: "#f0b81c", bumperChrome: "#b9bcbf", postSilver: "#c9c8c2", roof: "#5e6164", roofBox: "#45484b" };
+const COLORS = { skirt: "#ece4cc", body: "#d01f26", upper: "#ece4cc", bumper: "#3a2a24", gold: "#f0b81c", bumperChrome: "#b9bcbf", postSilver: "#c9c8c2", roofBox: "#55585b" };
 
 /** The face's dress both variants share: lamps, the screen's corner posts, wipers, mirrors, the display box. */
 function dress(plf: boolean): NoseDress {
   return {
-    heads: [[1.1, 0.68, 0.095]], tails: [[1.04, 0.5, 0.045], [1.04, 0.9, 0.045]], housing: "body", tailsRearOnly: true,
+    heads: [[1.05, 0.66, 0.095]], tails: [[0.98, 0.5, 0.045], [0.98, 0.86, 0.045]], housing: "body", tailsRearOnly: true,
     pillars: [0.74], pillarPaint: "postSilver",
-    wipers: [0.36, -0.34], wiperLength: 0.68, mirrors: "arm", mirrorY: 2.2,
+    wipers: [0.36, -0.34], wiperLength: 0.68, mirrors: "arm", mirrorY: 2.15,
     // the LED destination display in its black box on the dome over the screen
-    panes: [{ y: [2.67, 2.92], z: [-0.76, 0.76], mat: "display" }], screenBand: true, display: 0, panesCabOnly: true,
+    panes: [{ y: [2.58, 2.78], z: [-0.64, 0.64], mat: "display" }], screenBand: true, display: 0, panesCabOnly: true,
     route: plf ? "2" : "18",
-    number: plf ? ["8754", -0.0, 1.1, 0.15, "gold"] : ["8218", 0, 1.1, 0.15, "gold"],
-    indicators: [[1.27, 1.06]],
+    number: plf ? ["8754", 0, 1.05, 0.15, "gold"] : ["8218", 0, 1.05, 0.15, "gold"],
+    indicators: [[1.2, 1.02]],
     // T3R.P: the dark bumper strip; T3R.PLF: a chrome strip
-    bumper: plf ? [0.8, 0.88, "bumperChrome", 0.06] : [0.76, 0.88, "bumper", 0.06],
+    bumper: plf ? [0.76, 0.84, "bumperChrome", 0.06] : [0.72, 0.84, "bumper", 0.06],
     // T3R.PLF: the cream vee coming down over the red apron to the middle, above the lamps
-    ...(plf ? { faceFields: [{ mat: "upper", lo: [[0, 1.2], [0.25, 1.24], [0.5, 1.33], [0.8, 1.45], [1.1, 1.53], [1.3, 1.55]], hi: [[0, 1.66], [1.3, 1.66]] }] } : {}),
+    ...(plf ? { faceFields: [{ mat: "upper", lo: [[0, 1.16], [0.25, 1.2], [0.5, 1.29], [0.8, 1.4], [1.1, 1.48], [1.3, 1.5]], hi: [[0, 1.61], [1.3, 1.61]] }] } : {}),
   };
 }
 
@@ -60,20 +60,21 @@ export function tatraT3rpSpec(p?: ParamValues): WorldTramSpec {
     trucks: bogies(1.9, 3.8, 10.2),
     collector: diamond(4.0),
     colors: COLORS,
-    // cream skirt, red belt to the windows' sill, cream above
-    paint: [[0.83, "skirt"], [1.69, "body"], [3.5, "upper"]],
+    // a thin cream skirt, the red belt to the windows' sill, cream above (8446: rail 0, skirt
+    // 0.27, red 0.62-1.57, windows 1.6-2.5, the cream up to the roof's shoulder)
+    paint: [[0.62, "skirt"], [1.57, "body"], [3.5, "upper"]],
     // T3R.PLF: the driver's air conditioning on the cab roof (cream over a red foot)
     roofBoxes: [
       [8.4, 12.6, 0.72, 0.28, "roofBox", 0.35], [2.3, 2.9, 0.35, 0.12, "roofBox"],
       ...(plf ? [[0.3, 1.55, 0.62, 0.32, "upper", 0.12] as const, [0.28, 1.57, 0.64, 0.1, "body"] as const] : []),
     ],
     over: {
-      frontShape: T3RP_NOSE, cabRoof: "upper", doorPaint: "upper", screen: [1.71, 2.6], sign: 0, windows: [1.77, 2.65],
+      frontShape: T3RP_NOSE, cabRoof: "upper", doorPaint: "upper", screen: [1.66, 2.56], sign: 0, windows: [1.63, 2.52], eave: 2.7, floor: 0.3,
       // the face: red apron from the bumper to a cream band under the screen
-      cabPaint: [[0.76, "skirt"], [plf ? 1.55 : 1.5, "body"], [3.5, "upper"]],
+      cabPaint: [[0.72, "skirt"], [plf ? 1.5 : 1.46, "body"], [3.5, "upper"]],
       nose: dress(plf),
       // T3R.PLF: the low-floor middle section's windows either side of the middle door run down lower
-      ...(plf ? { lowSills: [[5.9, 7.4, 1.2], [9.0, 10.6, 1.2]] as const } : {}),
+      ...(plf ? { lowSills: [[5.9, 7.4, 1.15], [9.0, 10.6, 1.15]] as const } : {}),
     },
   });
 }
