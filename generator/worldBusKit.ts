@@ -102,7 +102,11 @@ export interface WorldBusSpec {
   /** A grille across the nose: its height range and half width. */
   grille?: [number, number, number];
   /** The rear: its window (height range, half width), the tail lamps' foot, the engine grille's height range. */
-  back: { window?: [number, number, number]; lamps: number; grille?: [number, number] };
+  back: {
+    window?: [number, number, number]; lamps: number; grille?: [number, number];
+    /** A refined bus whose tail lamps sit in a row low on its corners (drawn in its `extras`): no lamp columns. */
+    rowLamps?: boolean;
+  };
   /** Roof pods: metres from the nose, half width, top, material. */
   roof?: ReadonlyArray<readonly [number, number, number, number, string]>;
   mirrors: "ear" | "arm";
