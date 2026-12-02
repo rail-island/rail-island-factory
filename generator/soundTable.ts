@@ -88,6 +88,7 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   "proc-vehicle-van-hool-exquicity": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-byd-k9": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-solaris-trollino": { sounds: { engine: { id: "electric-engine-converter" } } },
+  "proc-vehicle-solaris-trollino-24": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-skoda-14tr": { sounds: { engine: { id: "electric-engine-resistor" } } },
   "proc-vehicle-skoda-15tr": { sounds: { engine: { id: "electric-engine-resistor" } } },
   // The world ships whose horn is a steam whistle (worldShips*.ts): the steamships, the

@@ -97,6 +97,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-sikorsky-s92": { seats: 19, source: "S-92: 19 passengers (Sikorsky)" },
   "proc-vehicle-skoda-14tr": { seats: 90, source: "Skoda 14Tr: about 90 passengers (approx.)" },
   "proc-vehicle-skoda-15tr": { seats: 160, source: "Skoda 15Tr articulated: about 160 passengers (approx.)" },
+  "proc-vehicle-solaris-trollino-24": { seats: 180, source: "Skoda-Solaris 24m: 52-60 seats and 100-127 standing (cs.wikipedia); DPP: about 180 passengers" },
   "proc-vehicle-ship-cable-layer": { nothing: true, source: "a cable-laying vessel: crew and its own cable only" },
   "proc-vehicle-ship-crane-vessel": { nothing: true, source: "a crane vessel: lifts at sea, carries no cargo or passengers" },
   "proc-vehicle-ship-harbour-tug": { nothing: true, source: "a harbour tug: tows, carries nothing" },

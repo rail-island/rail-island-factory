@@ -1840,6 +1840,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Solaris Trollino 18AC - Gdynia03.jpg", url: "https://commons.wikimedia.org/wiki/File:Solaris_Trollino_18AC_-_Gdynia03.jpg" },
     { title: "Wikimedia Commons: SolarisT18InTallinn.jpg", url: "https://commons.wikimedia.org/wiki/File:SolarisT18InTallinn.jpg" },
   ],
+  "proc-vehicle-solaris-trollino-24": [
+    { title: "Wikipedia (cs): Škoda-Solaris 24m", url: "https://cs.wikipedia.org/wiki/%C5%A0koda-Solaris_24m" },
+    { title: "Wikimedia Commons: Škoda-Solaris 24m (Škoda 38Tr) č. 407.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda-Solaris_24m_(%C5%A0koda_38Tr)_%C4%8D._407.jpg" },
+    { title: "Wikimedia Commons: Škoda-Solaris 24m (Škoda 38Tr) pohled zepředu zleva.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda-Solaris_24m_(%C5%A0koda_38Tr)_pohled_zep%C5%99edu_zleva.jpg" },
+    { title: "Wikimedia Commons: 59-es trolibusz, Prága (416, 20240711).jpg", url: "https://commons.wikimedia.org/wiki/File:59-es_trolibusz,_Pr%C3%A1ga_(416,_20240711).jpg" },
+    { title: "Wikimedia Commons: Škoda-Solaris 24m (Škoda 38Tr) back view.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda-Solaris_24m_(%C5%A0koda_38Tr)_back_view.jpg" },
+    { title: "Wikimedia Commons: Škoda Solaris 24M (Praha).png", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Solaris_24M_(Praha).png" },
+    { title: "Wikimedia Commons: Praha Škoda-Solaris 24m trolleyus 414 making U-turn on Evropská at Nádraží Veleslavín.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha_%C5%A0koda-Solaris_24m_trolleyus_414_making_U-turn_on_Evropsk%C3%A1_at_N%C3%A1dra%C5%BE%C3%AD_Veleslav%C3%ADn.jpg" },
+    { title: "Wikimedia Commons: DPP Škoda-Solaris 24m.jpg", url: "https://commons.wikimedia.org/wiki/File:DPP_%C5%A0koda-Solaris_24m.jpg" },
+  ],
   "proc-vehicle-solaris-urbino-12e": [
     { title: "Wikimedia Commons: Solaris Urbino 12 electric (2), Warszawa, 2015-08-06.jpg", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_12_electric_(2),_Warszawa,_2015-08-06.jpg" },
   ],
