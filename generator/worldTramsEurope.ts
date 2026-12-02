@@ -246,17 +246,67 @@ export function skoda13tSpec(): WorldTramSpec {
   });
 }
 
+/**
+ * The ForCity Plus face of the Bratislava 29T (and 30T), the same at both ends: a bulky
+ * bumper standing half a metre proud of the screen's foot, a silver strip with the Skoda
+ * badge along its top edge, a silver lamp pod at each corner, the wide screen raked back
+ * 0.85 m to a black visor, its corners leaning in toward the roof (measured on 7409 side-on
+ * and on 7404 and 7405 head-on).
+ */
+const SKODA_29T_NOSE: EndShape = {
+  plan: [[0, 0.8], [0.08, 0.89], [0.2, 0.95], [0.4, 0.99], [0.6, 1]],
+  upper: [[0, 0.7], [0.8, 0.76], [1.25, 0.8], [1.6, 0.9], [2.0, 0.98], [2.2, 1]],
+  top: [[0, -0.18], [0.06, -0.157], [0.25, -0.111], [0.42, -0.014], [0.5, 0.032], [0.62, 0.217], [0.76, 0.452], [0.94, 0.691], [1.12, 0.843], [1.25, 0.926], [1.42, 0.986], [1.65, 1]],
+  apron: [[0, 0.36], [0.12, -1]],
+};
+
+/** The 29T's sections (metres) between 0.6 m joints: 32.495 m over the ends (measured on 7409). */
+const SKODA_29T_SECTIONS = [10.28, 4.03, 4.24, 3.72, 7.82];
+
 export function skoda29tSpec(): WorldTramSpec {
-  const l = lay([7.4, 4.4, 6.4, 4.4, 7.4], 0.4);
+  const l = lay(SKODA_29T_SECTIONS, 0.6);
   return lowFloor({
-    sections: [7.4, 4.4, 6.4, 4.4, 7.4], width: 2.46, height: 3.55, front: "pointed", doubleEnded: false,
-    doors: [[1.95, 3.25], ...secDoors(l, 1.3, [1, 1.55], [2, 0.25], [3, 1.55]), [l.at(4, 4.3), l.at(4, 5.5)]],
-    trucks: bogies(1.8, l.at(0, 4.8), l.mid(2), l.at(4, 2.5)),
-    collector: arm(l.mid(2) + 0.8),
-    // Bratislava's red over white
-    colors: { skirt: "#d3242c", body: "#f3f3f1", band: "#d3242c" },
-    paint: [[0.95, "skirt"], [3.0, "body"], [3.6, "band"]],
-    roofBoxes: [[0.8, 6.8, 0.95, 0.36, "body"], [25.4, 31.4, 0.95, 0.36, "body"]],
+    sections: SKODA_29T_SECTIONS, gap: 0.6, width: 2.48, height: 3.56, front: "pointed", doubleEnded: false,
+    // one-way, five double doors on the right only: two in each end section between its bogie and
+    // the joint, one in the suspended middle section toward section 2 (Stadtverkehr 1-2/2021)
+    doors: [[6.0, 7.45], [8.6, 10.05], ...secDoors(l, 1.45, [2, 0.3], [4, 0.3], [4, 3.03])],
+    // Bo'2'Bo'Bo': a turning motor bogie under each end section (the front one 2.35 m behind the
+    // nose, the rear one 1.5 m before the tail), the carrying and motor running gear of sections 2
+    // and 4; section 3 hangs between them
+    trucks: bogies(1.8, 2.35, l.mid(1), l.mid(3), l.at(4, 6.32)),
+    // the single arm over section 2, its knee pointing forward
+    collector: { kind: "single", at: 13.8, kneeAhead: true },
+    gauge: 1000, wheelRadius: 0.31, pitch: 1.9,
+    // DPB red all over (the roof's fairings too), the black window band flush with the glass, the
+    // dark roof equipment in the well between the fairings
+    colors: {
+      body: "#d42a26", band: "#17181a", frame: "#17181a", doorLeaf: "#1e1f21", roof: "#d42a26", equip: "#4a4d51",
+      bellows: "#9a9da1", visor: "#141517", ledGreen: "#c8e63c", frame2: "#1d1e21", lens: "#dfe2e4",
+    },
+    paint: [[1.38, "body"], [3.02, "band"], [3.6, "body"]],
+    roofBoxes: [
+      [1.9, 6.0, 0.85, 0.08, "equip", 0.25], [6.3, 10.0, 0.85, 0.04, "equip", 0.2], [l.at(1, 0.2), l.at(1, 3.8), 0.85, 0.03, "equip", 0.15],
+      [l.at(2, 0.2), l.at(2, 4.0), 0.85, 0.04, "equip", 0.2], [l.at(3, 0.2), l.at(3, 3.5), 0.85, 0.05, "equip", 0.2], [l.at(4, 0.3), l.at(4, 5.9), 0.85, 0.05, "equip", 0.25],
+    ],
+    over: {
+      eave: 3.46, windows: [1.42, 2.98], doorTop: 3.0, skirted: true,
+      frontShape: SKODA_29T_NOSE, screen: [1.44, 3.22], sign: 0.33, cabPaint: [[3.6, "body"]],
+      nose: {
+        // two lamps in each silver pod: white at the front; at the rear the inner one is the red tail
+        heads: [[1.27, 0.74, 0.055], [1.3, 0.92, 0.04], [0.5, 1.0, 0.03]], tails: [], housing: "steel",
+        rearFace: [[1.27, 0.74, 0.055, "lampRed"], [1.3, 0.92, 0.04, "lens"], [0.5, 1.0, 0.03, "lens"]],
+        // the silver lamp pods under the screen's corners and the black visor over it, each framed
+        // red; the red A-pillars
+        panes: [
+          { y: [1.19, 1.38], z: [0.56, 1.1], mat: "steel" }, { y: [1.19, 1.38], z: [-1.1, -0.56], mat: "steel" },
+          { y: [3.25, 3.45], z: [-1.0, 1.0], mat: "visor" },
+        ],
+        screenBand: true, pillars: [0.98, 1.03], pillarPaint: "body", route: "9", ledPaint: "ledGreen",
+        wipers: [-0.3], wiperLength: 1.1, mirrors: "arm", mirrorY: 2.65,
+        number: ["7418", 0, 1.335, 0.1], badges: [[1.16, 0, 0.065, "frame2"]],
+        grille: [1.12, 1.2, 0.6, 4, "steel"],
+      },
+    },
   });
 }
 
@@ -1415,7 +1465,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("skoda-14t", "Skoda 14T", skoda14tSpec, skoda14t, skoda14tLod, g(39.0, 540, 60), { params: SKODA_14T_PARAMS, finishParams: ["livery"] }),
   T("skoda-15t", "Skoda 15T ForCity", skoda15tSpec, skoda15t, skoda15tLod, g(41.0, 600, 60), { params: SKODA_15T_PARAMS, finishParams: ["livery"] }),
   T("skoda-13t", "Skoda 13T", skoda13tSpec, skoda13t, skoda13tLod, g(39.0, 540, 70)),
-  T("skoda-29t", "Skoda 29T", skoda29tSpec, skoda29t, skoda29tLod, g(40.0, 600, 70)),
+  T("skoda-29t", "Skoda 29T", skoda29tSpec, skoda29t, skoda29tLod, g(47.4, 600, 65)),
   T("skoda-10t", "Skoda 10T", skoda10tSpec, skoda10t, skoda10tLod, g(28.8, 360, 70), { params: SKODA_10T_PARAMS, finishParams: ["livery"] }),
   T("vario-lf", "Vario LF", varioLfSpec, varioLf, varioLfLod, g(19.0, 320, 60)),
   T("ganz-csmg", "Ganz CSMG", ganzCsmgSpec, ganzCsmg, ganzCsmgLod, g(29.0, 260, 60)),

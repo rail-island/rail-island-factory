@@ -1716,7 +1716,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-skoda-15tr": { country: "cz", maker: "Skoda", year: 1988, approx: true,
     blurb: "The Skoda 15Tr is an articulated trolleybus, a 17.4-metre four-door version of the Skoda 14Tr, built for up to 145 passengers. 469 went to cities in the Czech Republic, Estonia, Hungary, Iran, Latvia, Lithuania, Slovakia and Ukraine, followed by the modernised 15TrM.",
   },
-  "proc-vehicle-skoda-29t": { country: "cz", maker: "Skoda", year: 2015, approx: true },
+  "proc-vehicle-skoda-29t": { country: "cz", maker: "Skoda", year: 2015 },
   "proc-vehicle-skoda-706-rt": { country: "cz", maker: "Skoda", year: 1957 },
   "proc-vehicle-skoda-706-rto": { country: "cz", maker: "Skoda", year: 1958, approx: true,
     blurb: "The Skoda 706 RTO is a Czechoslovak bus built by Karosa and Skoda on the frame of the Skoda 706 truck, with the engine at the front beside the driver. It was exported to China and North Korea, and the Polish licence version by Jelcz was nicknamed the cucumber.",

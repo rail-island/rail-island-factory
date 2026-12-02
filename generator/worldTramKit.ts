@@ -116,6 +116,13 @@ export interface NoseDress {
   grille?: readonly [y0: number, y1: number, half: number, n: number, mat: string];
   /** No rubber gasket along the screen's foot and head (an end with panes has none either). */
   noGasket?: boolean;
+  /**
+   * A single-ended car whose rear end repeats the front's face (the Skoda 29T): the lamps
+   * there [y, z, radius, lens paint] (mirrored) in place of `tails`, and the face's display
+   * text, fleet number, badges, indicators, grille and screen gasket drawn there as well
+   * (no wipers or mirrors).
+   */
+  rearFace?: ReadonlyArray<readonly [number, number, number, string]>;
 }
 
 /** The front library: one shape per kind of end. */
@@ -160,7 +167,7 @@ const underJoint = (t: TruckSpec): boolean => t.kind === "jacobs" || t.kind === 
 
 export type Collector =
   | { kind: "diamond"; at: number; reach?: number; low?: boolean }
-  | { kind: "single"; at: number; low?: boolean }
+  | { kind: "single"; at: number; low?: boolean; kneeAhead?: boolean }
   | { kind: "pole"; at: number; length?: number }
   | { kind: "none" };
 
@@ -606,23 +613,27 @@ const poleReach = (xb: number, rear: number): number => xb - rear - 0.15;
  * until both arms lie along the roof, the knee beyond the hinge (the arms' 1.45
  * and 1.6 m lengths fixed, the knee found by intersecting circles at every lift).
  * A `liftable` mechanism. A double-decker's (`low`) stands on short insulators,
- * its arms 0.7 and 0.76 m.
+ * its arms 0.7 and 0.76 m. `kneeAhead` draws it mirrored about the collector: the
+ * hinge half a metre ahead of it, the knee toward +x (the Skoda 29T's).
  */
-function armPantograph(m: MeshBuilder, x: number, roof: number, low: boolean): void {
+function armPantograph(m: MeshBuilder, x: number, roof: number, low: boolean, kneeAhead = false): void {
   // a double-decker's short lift takes short arms, or the knee would stand above the wire
   const [lower, upper] = low ? [0.7, 0.76] : [1.45, 1.6];
-  const xh = x - 0.5;
+  const xh = kneeAhead ? x + 0.5 : x - 0.5;
   const base = roof + (low ? 0.06 : 0.2);
   const hinge: [number, number] = [xh, base + 0.08];
   const raised: [number, number] = [x, TRAM_COLLECTOR_TOP - 0.11];
   // folded: the collector just ahead of the hinge, the arms (nearly) in line
-  const folded: [number, number] = [xh + upper - lower + 0.002, base + 0.1];
+  const folded: [number, number] = [kneeAhead ? xh - (upper - lower + 0.002) : xh + upper - lower + 0.002, base + 0.1];
+  // the base frame and its insulators from the hinge's end to the collector's
+  const [b0, b1] = kneeAhead ? [x - 0.35, xh + 0.35] : [xh - 0.35, x + 0.35];
+  const feet = kneeAhead ? [x - 0.25, xh + 0.25] : [xh - 0.25, x + 0.25];
   liftable(m, "pantograph", (mm, lift) => {
     const c: [number, number] = [folded[0] + (raised[0] - folded[0]) * lift, folded[1] + (raised[1] - folded[1]) * lift];
-    const k = knee(hinge, lower, c, upper, 1);
+    const k = knee(hinge, lower, c, upper, kneeAhead ? -1 : 1);
     mm.scope("base", () => {
-      for (const sd of [-1, 1]) block(mm, "pantograph", xh - 0.35, x + 0.35, base - 0.04, base, sd * 0.32 - 0.03, sd * 0.32 + 0.03);
-      for (const dx of [xh - 0.25, x + 0.25]) for (const sd of [-1, 1]) mm.prism("insulator", ngon(8, 0.045, 0, dx, sd * 0.32), roof - 0.01, base - 0.04);
+      for (const sd of [-1, 1]) block(mm, "pantograph", b0, b1, base - 0.04, base, sd * 0.32 - 0.03, sd * 0.32 + 0.03);
+      for (const dx of feet) for (const sd of [-1, 1]) mm.prism("insulator", ngon(8, 0.045, 0, dx, sd * 0.32), roof - 0.01, base - 0.04);
       const shaft = ngon(8, 0.035, 0, hinge[0], hinge[1]);
       mm.sweep("pantograph", "z", shaft, -0.34, shaft, 0.34);
     });
@@ -684,13 +695,13 @@ function noseAt(v: Volume, e: number, y: number, z: number): { x: number; n: Vec
 }
 
 /** A round lamp on the end surface of v at (y, z): its housing and lens along the surface's normal. */
-function noseLamp(m: MeshBuilder, v: Volume, e: number, y: number, z: number, r: number, lens: string, housing: string): void {
+function noseLamp(m: MeshBuilder, v: Volume, e: number, y: number, z: number, r: number, lens: string, housing: string, up = 0): void {
   const { x, n } = noseAt(v, e, y, z);
   const at = (d: number): Vec3 => [x + n[0] * d, y + n[1] * d, z + n[2] * d];
-  m.rod(housing, at(-0.02), at(0.025), r * 1.35, 16);
+  m.rod(housing, at(-0.02 + up), at(0.025 + up), r * 1.35, 16);
   // the reflector's chrome ring round the lens
-  m.rod("steel", at(0.02), at(0.03), r * 1.14, 16);
-  m.rod(lens, at(0.025), at(0.04), r, 16);
+  m.rod("steel", at(0.02 + up), at(0.03 + up), r * 1.14, 16);
+  m.rod(lens, at(0.025 + up), at(0.04 + up), r, 16);
 }
 
 /**
@@ -727,8 +738,13 @@ function onNose(m: MeshBuilder, v: Volume, e: number, mat: string, pts: Readonly
 }
 
 /** What a cab end carries: the screen's pillars and bars, the wipers, the mirrors, the bumper (NoseDress). */
-function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: boolean): void {
-  const d = cab ? s.nose! : { ...(s.nose!.panes ? { panes: s.nose!.panes } : {}), ...(s.nose!.bumper ? { bumper: s.nose!.bumper } : {}), ...(s.nose!.pillarPaint ? { pillarPaint: s.nose!.pillarPaint } : {}) };
+function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cabEnd: boolean): void {
+  // a rear end repeating the front's face (`rearFace`) carries its dress but the wipers and mirrors
+  const face = !cabEnd && e < 0 && !s.trailer && !!s.nose!.rearFace;
+  const cab = cabEnd || face;
+  // lifted a little more off a repeated rear face, whose mesh splits its quads the other way
+  const up = face ? 0.012 : 0;
+  const d: NoseDress = cabEnd ? s.nose! : face ? { ...s.nose!, wipers: [] } : { ...(s.nose!.panes ? { panes: s.nose!.panes } : {}), ...(s.nose!.bumper ? { bumper: s.nose!.bumper } : {}), ...(s.nose!.pillarPaint ? { pillarPaint: s.nose!.pillarPaint } : {}) };
   const hw = s.width / 2;
   const [g0, g1] = [s.screen[0], s.screen[1] - (s.sign ?? 0.22)];
   const steps = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
@@ -773,7 +789,7 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: 
     const h = Math.min(0.2, (y1 - y0) * 0.62);
     const yb = (y0 + y1) / 2 - h / 2;
     const led = d.ledPaint ?? "displayLed";
-    const lift = pane ? 0.02 : 0.01;
+    const lift = (pane ? 0.02 : 0.01) + up;
     const tris: Array<[number, number]> = d.route ? letters(d.route, -half + 0.08 + strokeWidth(d.route, h * 0.6, h * 0.18) / 2, yb, h) : [];
     // the destination: a row of lit characters after the number (words of five and six)
     const start = -half + 0.2 + (d.route ? strokeWidth(d.route, h * 0.6, h * 0.18) : 0);
@@ -787,13 +803,13 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: 
   });
   if (cab && d.number) m.scope("fleet number", () => {
     const [text, z, y, h, mat] = d.number!;
-    onNoseFlat(m, v, e, mat ?? "lettering", letters(text, -e * z, y - h / 2, h), 0.006);
+    onNoseFlat(m, v, e, mat ?? "lettering", letters(text, -e * z, y - h / 2, h), 0.006 + up);
   });
   if (cab && d.badges) m.scope("badges", () => d.badges!.forEach(([y, z, r, mat]) => {
     const { x, n } = noseAt(v, e, y, z);
     const at = (k: number): Vec3 => [x + n[0] * k, y + n[1] * k, z + n[2] * k];
-    m.rod("steel", at(-0.01), at(0.008), r * 1.15, 16);
-    m.rod(mat, at(0.006), at(0.014), r, 16);
+    m.rod("steel", at(-0.01 + up), at(0.008 + up), r * 1.15, 16);
+    m.rod(mat, at(0.006 + up), at(0.014 + up), r, 16);
   }));
   if (d.indicators) m.scope("indicators", () => {
     for (const [y, z0] of d.indicators!) for (const z of mirrored(z0)) noseLamp(m, v, e, y, z, 0.03, "lampAmber", d.housing ?? "underframe");
@@ -805,7 +821,7 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: 
       onNose(m, v, e, mat, steps(-half, half, 6).map((z) => [y, z] as const), 0.012, 0.008);
     }
   });
-  if (d.mirrors) m.scope("mirrors", () => {
+  if (d.mirrors && !face) m.scope("mirrors", () => {
     const y = d.mirrorY ?? g1 - 0.1;
     for (const sd of [-1, 1]) {
       const { x } = noseAt(v, e, y, sd * (sectionHalf(v.section, y) * planK(v, v.plan[e > 0 ? v.plan.length - 1 : 0]![0], y) - 0.02));
@@ -903,7 +919,9 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
       if (dress?.heads || dress?.tails) m.scope("lamps", () => {
         const housing = dress.housing ?? "underframe";
         if (head) for (const [ly, lz, r] of dress.heads ?? []) for (const z of mirrored(lz)) noseLamp(m, v, e, ly, z, r, "lampHead", housing);
-        for (const [ly, lz, r] of dress.tails ?? []) for (const z of mirrored(lz)) noseLamp(m, v, e, ly, z, r, "lampRed", housing);
+        // a rear end repeating the front's face: its own lamps in place of the tails
+        if (e < 0 && !head && !s.trailer && dress.rearFace) for (const [ly, lz, r, lens] of dress.rearFace) for (const z of mirrored(lz)) noseLamp(m, v, e, ly, z, r, lens, housing, 0.012);
+        else for (const [ly, lz, r] of dress.tails ?? []) for (const z of mirrored(lz)) noseLamp(m, v, e, ly, z, r, "lampRed", housing);
       });
       else m.scope("lamps", () => {
         for (const sd of [-1, 1]) {
@@ -933,7 +951,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
         const roof = crownAt(s, top, x);
         // a double-decker's diamond stands low on its insulators, so it folds half a metre below the wire
         if (c.kind === "diamond") m.scope("pantographs", () => m.scope("pantograph", () => t.diamond(x, roof - (c.low ? LOW_SINK : 0), TRAM_COLLECTOR_TOP, c.reach ? { reach: c.reach } : {})));
-        else if (c.kind === "single") m.scope("pantographs", () => m.scope("pantograph", () => armPantograph(m, x, roof, c.low ?? false)));
+        else if (c.kind === "single") m.scope("pantographs", () => m.scope("pantograph", () => armPantograph(m, x, roof, c.low ?? false, c.kneeAhead ?? false)));
         else m.scope("trolley pole", () => trolleyPole(m, s, x, c.length ?? 5.0, sec.x0));
       }
     }
@@ -1241,7 +1259,7 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
       section: k,
       draw: (m) => m.scope("raised collector", () => {
         if (c.kind === "diamond") lodDiamond(m, { x, roof: roof - (c.low ? LOW_SINK : 0), head: TRAM_COLLECTOR_TOP, ...(c.reach ? { reach: c.reach } : {}) });
-        else if (c.kind === "single") lodPantograph(m, { x: x - 0.5, roofY: roof, baseY: roof + (c.low ? 0.06 : 0.2), h: 1, raised: true, raisedTop: TRAM_COLLECTOR_TOP, lower: c.low ? 0.7 : 1.45, upper: c.low ? 0.76 : 1.6, halfHead: 0.8 });
+        else if (c.kind === "single") lodPantograph(m, { x: c.kneeAhead ? x + 0.5 : x - 0.5, roofY: roof, baseY: roof + (c.low ? 0.06 : 0.2), h: c.kneeAhead ? -1 : 1, raised: true, raisedTop: TRAM_COLLECTOR_TOP, lower: c.low ? 0.7 : 1.45, upper: c.low ? 0.76 : 1.6, halfHead: 0.8 });
         else {
           const yb = s.height + 0.32;
           const len = Math.min(c.length ?? 5.0, poleReach(x, secs[k]!.x0));

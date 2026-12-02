@@ -1785,8 +1785,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-skoda-29t": [
     { title: "Wikipedia: \u0160koda 29 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_29_T" },
+    { title: "Wikipedia (de): \u0160koda ForCity Plus Bratislava", url: "https://de.wikipedia.org/wiki/%C5%A0koda_ForCity_Plus_Bratislava" },
     { title: "Wikimedia Commons: \u0160koda-29-T.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda-29-T.jpg" },
     { title: "Wikimedia Commons: \u0160koda 29 T 7404 at Kr\u00ed\u017ena.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_29_T_7404_at_Kr%C3%AD%C5%BEna.jpg" },
+    { title: "Wikimedia Commons: 2017-06-15 SK Bratislava II, Z\u00e1hradnicka @ Ru\u017eov\u00e1 dolina, \u0160koda 29 T 7418 linka 9 (50126960762).jpg", url: "https://commons.wikimedia.org/wiki/File:2017-06-15_SK_Bratislava_II,_Z%C3%A1hradnicka_@_Ru%C5%BEov%C3%A1_dolina,_%C5%A0koda_29_T_7418_linka_9_(50126960762).jpg" },
+    { title: "Wikimedia Commons: \u0160koda 29T - 7439.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_29T_-_7439.jpg" },
+    { title: "Wikimedia Commons: Bratislava, \u0160koda 29T ForCity Plus \u010d. 7426.jpg", url: "https://commons.wikimedia.org/wiki/File:Bratislava,_%C5%A0koda_29T_ForCity_Plus_%C4%8D._7426.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 29T - 7405.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_29T_-_7405.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 29 T (7409).JPG", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_29_T_(7409).JPG" },
+    { title: "Wikimedia Commons: \u0160koda 29 T 7404 at Kamenn\u00e9 n\u00e1mestie.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_29_T_7404_at_Kamenn%C3%A9_n%C3%A1mestie.jpg" },
+    { title: "Wikimedia Commons: 2018-06-24 \u0160koda 29T (7401) at Bratislava.jpg", url: "https://commons.wikimedia.org/wiki/File:2018-06-24_%C5%A0koda_29T_(7401)_at_Bratislava.jpg" },
   ],
   "proc-vehicle-skoda-706-rt": [
     { title: "Wikimedia Commons: \u0160koda 706 RT file 02.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_706_RT_file_02.jpg" },
