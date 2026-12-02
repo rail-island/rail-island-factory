@@ -27,7 +27,7 @@ standing room); exterior triangles at the defaults.
 | `veh-skoda-14t` | Skoda 14T | 5 | 31.36 x 2.46 x 3.46 | bulb (own) | BBB | arm | 1435 | 2005 / 202 | 11,130 | livery: modern, original |
 | `veh-skoda-15t` | Skoda 15T ForCity | 4 | 31.6 x 2.46 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 210 | 15,620 | livery: prague, riga |
 | `veh-skoda-13t` | Skoda 13T | 5 | 31.36 x 2.46 x 3.46 | bulb (own, the 14T's) | BBB | arm | 1435 | 2008 / 210 | 11,424 | livery: modern, original |
-| `veh-skoda-29t` | Skoda 29T | 5 | 31.6 x 2.46 x 3.55 | pointed | BBB | arm | 1435 | 2015 / 200 | 7,434 | - |
+| `veh-skoda-29t` | Skoda 29T | 5 | 32.5 x 2.48 x 3.56 | pointed (own, both ends) | BBBB | arm | 1000 | 2015 / 207 | 14,490 | - |
 | `veh-skoda-10t` | Skoda 10T | 3 | 20.13 x 2.46 x 3.5 | own, 2 cabs | BB | arm | 1435 | 2001 / 157 | 11,464 | livery: portland, tacoma |
 | `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.15 | duewag | BB | arm | 1435 | 2004 / 120 | 5,384 | - |
 | `veh-ganz-csmg` | Ganz CSMG | 2 | 26.9 x 2.35 x 3.2 | angular | BBJ | diamond | 1435 | 1967 / 170 | 7,604 | - |
@@ -163,7 +163,12 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   on the band's sign or the pane `display`), the `number` painted on the nose, `badges` (a disc
   in a steel ring), amber `indicators`, a `grille` of slats; a rubber gasket runs along the
   screen band's foot and head (`noGasket` leaves it out), the wipers have arm and blade, the
-  lamps a chrome reflector ring. A cab roof box takes a sixth figure, its `rake`: a fairing sloping down to
+  lamps a chrome reflector ring. `rearFace` is for a single-ended car whose rear end repeats the
+  front's face: its own lamps there (each with its lens paint, in place of `tails`), and the
+  display text, number, badges, indicators, grille and gasket drawn at the rear too (lifted 12 mm
+  more, since the rear end's mesh splits its quads the other way), without wipers or mirrors.
+  A single-arm collector's `kneeAhead` mirrors the pantograph about its head: the hinge half a
+  metre ahead of it and the knee pointing forward (the full and the distant model). A cab roof box takes a sixth figure, its `rake`: a fairing sloping down to
   the roof in two steps. Options for one design each, default off: `faceFields` (paint fields
   between a lower and an upper [z, y] edge laid on the cab face, mirrored: a vee on the apron),
   `tailsRearOnly` (no tail lamps on the leading end), `panesCabOnly` (the panes on the cab ends
@@ -215,6 +220,22 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     finish parameter on one layout: `portland` (car 004's red with the white bumper and the light
     blue stripe; each Portland car has its own colour) and `tacoma` (Tacoma Link white over navy,
     teal and aqua - the real waves drawn as straight bands; no fleet number on the cap);
+  - `veh-skoda-29t`: the ForCity Plus face of the one-way Bratislava car (29T1/29T2, 2015-2016,
+    unit 7418), the same at the rear (`rearFace`: the red tail lamp in the inner place of each
+    pod, the display, number and badge repeated, as the photographed rear ends of 7404 and 7405
+    show): the bulky bumper half a metre ahead of the screen's foot at 1.44 m, the silver strip
+    with the Skoda badge along its top, a silver lamp pod with two lamps at each corner, the screen
+    raked 0.85 m to the black visor (corners leaning in to 0.8 of the width), red A-pillars, one
+    wiper, mirrors; DPB red all over with the black window band 1.38-3.02 m, the roof's fairings
+    red round the dark equipment well. Sections 10.28 / 4.03 / 4.24 / 3.72 / 7.82 m on 0.6 m joints
+    (measured on the side-on photo of 7409, 32.495 m over all); Bo'2'Bo'Bo': turning motor bogies
+    2.35 m behind the nose and 1.5 m before the tail, the running gear of sections 2 and 4 under
+    their middles, section 3 hanging between; five double doors on the right only, two in each end
+    section between its bogie and the joint and one in section 3 toward section 2 (Stadtverkehr
+    1-2/2021); the single arm over section 2, its knee forward (`kneeAhead`). Deviations: the cab
+    side glass runs from the face back to 2.35 m (the real cab window is 0.76-1.78 m with a red
+    pillar behind it); the lamp pods are rectangles where the real ones are slanted eyes; the
+    lower bumper's diagonal crease is not drawn; the metre gauge rides on the factory's wheelsets;
   - `veh-siemens-combino`: the flat upright front, the screen from 1.25 m under the display's
     black band, the big round lamps in silver bezels, the black coupler cover;
   - `veh-alstom-citadis` (and `veh-dubai-citadis`, the same 402): the rounded bumper bulging

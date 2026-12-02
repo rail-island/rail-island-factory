@@ -1716,7 +1716,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-skoda-15tr": { country: "cz", maker: "Skoda", year: 1988, approx: true,
     blurb: "The Skoda 15Tr is an articulated trolleybus, a 17.4-metre four-door version of the Skoda 14Tr, built for up to 145 passengers. 469 went to cities in the Czech Republic, Estonia, Hungary, Iran, Latvia, Lithuania, Slovakia and Ukraine, followed by the modernised 15TrM.",
   },
-  "proc-vehicle-skoda-29t": { country: "cz", maker: "Skoda", year: 2015, approx: true },
+  "proc-vehicle-skoda-29t": { country: "cz", maker: "Skoda", year: 2015 },
   "proc-vehicle-skoda-52t": { country: "cz", maker: "Skoda", year: 2025,
     blurb: "The Skoda 52T ForCity Plus is Prague's newest tram, a single-ended, fully low-floor car of five sections built by Skoda Group in Pilsen, ordered in 2023 for up to 200 cars and in passenger service since November 2025.",
   },
