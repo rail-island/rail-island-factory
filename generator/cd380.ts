@@ -11,8 +11,8 @@
 //   one-piece panoramic windscreen to its head, the cap rolling into the roof only
 //   above it; flat across the middle with corners rounding ever wider upward; the
 //   lamp boxes with two round lenses each, the hatch panel in the middle carrying
-//   the emblem and the red number plate, the windscreen wider at its head than at
-//   its foot and wrapping round the corners, the top headlight on the cap;
+//   the emblem and the red number plate, the windscreen a little wider at its head than
+//   at its foot, in a broad blue frame, ending where the corners turn, the top headlight on the cap;
 // - the deep skirt under each cab, blue over dark grey, down to 0.45 m ahead of
 //   the leading wheels, the silver plough under the headstock;
 // - the side: the cab door right behind each nose (its small rounded window,
@@ -65,7 +65,7 @@ const TIP: Table = [[Y0, raked(Y0)], [SCREEN_HEAD, raked(SCREEN_HEAD)], [4.07, 7
 /** The half width [y, hw]: upright walls to the windscreen's foot, a slight tumblehome, the roof's slopes. */
 const HW: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [3.4, 1.45], [EAVES, 1.4], [3.95, 1.28], [4.12, 1.02], [CROWN, 0.72]];
 /** The corner radius of the end's plan, by height: growing evenly from the foot to the windscreen's head, then the cap's. */
-const CORNER: Table = [[Y0, 0.3], [SCREEN_HEAD, 0.88], [CROWN, 0.68]];
+const CORNER: Table = [[Y0, 0.3], [SCREEN_HEAD, 0.6], [CROWN, 0.6]];
 /** The distant model's coarser profiles: the bumper, the windscreen's foot and head, the eave, the crest. */
 const TIP_LOD: Table = [[Y0, raked(Y0)], [SCREEN_HEAD, raked(SCREEN_HEAD)], [CROWN, 6.95]];
 const HW_LOD: Table = [[Y0, 1.5], [SCREEN_FOOT, 1.5], [EAVES, 1.4], [4.12, 1.02], [CROWN, 0.72]];
@@ -196,15 +196,17 @@ const ROOF_Y = [3.97, 4.1] as const;
 /** The lamp boxes on the face: z span (outer), y span; the two lenses' centres and radius. */
 const LAMPS = { z: [0.59, 1.17] as const, y: [1.69, 2.1] as const, lenses: [0.76, 0.99] as const, ly: 1.9, r: 0.085 };
 /** The windscreen's glass: foot and head, its half width there; the black rim around it. */
-const SCREEN = { y: [2.94, 3.88] as const, hw: [1.04, 1.22] as const, rim: 0.035 };
+const SCREEN = { y: [2.94, 3.86] as const, hw: [0.985, 1.025] as const, rim: 0.035 };
 
-/** A trapezoid (u, v) with rounded corners: half widths at its foot and head. */
-function roundedTrapezoid(v0: number, v1: number, h0: number, h1: number, r: number): Ring {
-  const corners: Array<[number, number, number]> = [[h0 - r, v0 + r, -90], [h1 - r, v1 - r, 0], [-h1 + r, v1 - r, 90], [-h0 + r, v0 + r, 180]];
+/** A trapezoid (u, v) with rounded corners: half widths at its foot and head, the foot's and the head's corner radii. */
+function roundedTrapezoid(v0: number, v1: number, h0: number, h1: number, rb: number, rt: number): Ring {
+  const corners: Array<[number, number, number, number, number]> = [
+    [h0 - rb, v0 + rb, -90, rb, 3], [h1 - rt, v1 - rt, 0, rt, 2], [-h1 + rt, v1 - rt, 90, rt, 2], [-h0 + rb, v0 + rb, 180, rb, 3],
+  ];
   const out: Ring = [];
-  for (const [cu, cv, a0] of corners)
-    for (const k of [0, 1]) {
-      const a = ((a0 + k * 90) * Math.PI) / 180;
+  for (const [cu, cv, a0, r, n] of corners)
+    for (let k = 0; k < n; k++) {
+      const a = ((a0 + (k * 90) / (n - 1)) * Math.PI) / 180;
       out.push([cu + r * Math.cos(a), cv + r * Math.sin(a)]);
     }
   return out;
@@ -271,9 +273,9 @@ function spec(l: Cd380Livery, lod = false): LocoSpec {
     endItems: [
       // the windscreen: a black rim and the glass, wider at its head, its corners rounded
       { kind: "paint", name: "windscreen rim", z: [-SCREEN.hw[1] - SCREEN.rim, SCREEN.hw[1] + SCREEN.rim], y: [SCREEN.y[0] - SCREEN.rim, SCREEN.y[1] + SCREEN.rim], mat: "black", layer: 12,
-        poly: roundedTrapezoid(SCREEN.y[0] - SCREEN.rim, SCREEN.y[1] + SCREEN.rim, SCREEN.hw[0] + SCREEN.rim, SCREEN.hw[1] + SCREEN.rim, 0.14) },
+        poly: roundedTrapezoid(SCREEN.y[0] - SCREEN.rim, SCREEN.y[1] + SCREEN.rim, SCREEN.hw[0] + SCREEN.rim, SCREEN.hw[1] + SCREEN.rim, 0.16, 0.08) },
       { kind: "paint", name: "windscreen", z: [-SCREEN.hw[1], SCREEN.hw[1]], y: SCREEN.y, mat: "screen", layer: 15,
-        poly: roundedTrapezoid(SCREEN.y[0], SCREEN.y[1], SCREEN.hw[0], SCREEN.hw[1], 0.1) },
+        poly: roundedTrapezoid(SCREEN.y[0], SCREEN.y[1], SCREEN.hw[0], SCREEN.hw[1], 0.13, 0.05) },
       // the top headlight in its black box on the cap
       { kind: "paint", name: "top light box", z: [-0.2, 0.2], y: [4.04, 4.13], mat: "black", layer: 3 },
       { kind: "lamp", name: "top headlight", z: [-0.13, 0.13], y: [4.06, 4.11], rect: true },
