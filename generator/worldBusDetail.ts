@@ -36,6 +36,11 @@ export interface EndFinish {
    * plate and its lamp in the rear bumper; the bumper keeps its reflectors.
    */
   rearPlateOnLid?: number;
+  /**
+   * The material of the corner clusters' housings on the nose and the tail lamp columns'
+   * ("frame" by default): the SOR NS 18's lamps sit in silver pods.
+   */
+  lampBezel?: string;
 }
 
 /** The bumper's height range of `s`: from just above its underside up to below its lamps, at most 22 cm. */
@@ -88,7 +93,7 @@ export function detailedNose(c: CityCtx, s: WorldBusSpec): void {
       const zo = sd * (hw - 0.07);
       const zi = zo - sd * w;
       const [za, zb] = [Math.min(zi, zo), Math.max(zi, zo)];
-      endSlab(m, "frame", f, 1, za - 0.02, zb + 0.02, l.y0 - 0.02, l.y1 + 0.02, 0.008);
+      endSlab(m, fin.lampBezel ?? "frame", f, 1, za - 0.02, zb + 0.02, l.y0 - 0.02, l.y1 + 0.02, 0.008);
       // kept clear of the indicator: the lenses' rings end inside 72 % of the cluster
       const rr = Math.min((l.y1 - l.y0) * 0.38, (0.72 * w - 0.065) / 4.3);
       for (const k of [0, 1]) endLamp(m, "lampHead", f, 1, zi + sd * (rr + 0.03 + k * rr * 2.3), yc, rr, 0.03, "chrome", 10);
@@ -158,7 +163,7 @@ export function detailedRear(c: CityCtx, s: WorldBusSpec): void {
     const zc = sd * (hw - 0.13);
     const rows: Array<[string, number]> = [["lampHead", 0.1], ["lampRed", 0.14], ["lampRed", 0.14], ["lampAmber", 0.12]];
     const top = b.lamps + rows.reduce((t, [, h]) => t + h, 0);
-    endSlab(m, "frame", f, -1, zc - 0.085, zc + 0.085, b.lamps - 0.02, top + 0.01, 0.008);
+    endSlab(m, fin.lampBezel ?? "frame", f, -1, zc - 0.085, zc + 0.085, b.lamps - 0.02, top + 0.01, 0.008);
     let y = b.lamps;
     for (const [mat, h] of rows) {
       endSlab(m, mat, f, -1, zc - 0.07, zc + 0.07, y + 0.005, y + h - 0.01, 0.018);
