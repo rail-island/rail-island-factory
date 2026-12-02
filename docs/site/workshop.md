@@ -46,6 +46,10 @@ lives in the workshop until somebody confirms it.
   Wagons-Lits coaches (docs/models/france-trains.md).
   The three primary industries of the supply chain (2026-11): the farm, the mine and the
   logging camp (docs/models/industry.md, docs/models/traffic.md).
+  The Czech, Austrian and remaining Chinese draft trains (2026-12, 55 models): every rail
+  vehicle filed under Czechia, Austria or China that was still a draft - locomotives, units,
+  coaches, wagons and the Prague metro (docs/models/czech-modern-trains.md,
+  docs/models/austria-trains.md, docs/models/china-trains.md). Their trams stay drafts.
 - **A new model starts as a draft**: nothing to do when adding one. It reaches the
   game only once confirmed.
 - **Confirming** a model is adding its id to `ids` in `catalogModels.json` (sorted). Do it

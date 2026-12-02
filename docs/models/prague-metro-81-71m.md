@@ -21,7 +21,7 @@
   the railroad-vehicle skill asks. The cars are coupled without a gangway, so each joint
   is a small cover round the couplers (`COUPLER_COVER`), not a bellows.
 
-The design is a draft (not in `catalogModels.json`). Catalog: rail vehicles, group
+The design is confirmed (listed in `catalogModels.json`, 2026-12). Catalog: rail vehicles, group
 `metro`, traction electric (third rail, no pantograph: shoes on the bogies, as the 81-71).
 
 ## Figures and sources

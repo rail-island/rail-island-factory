@@ -4,8 +4,8 @@
 **Code** - `generator/czModern.ts` (`CZ_MODERN`), one module per design (listed below), `generator/vectron.ts` (the liveries), `test/worldTrainsSuite.ts`, `test/catalogCache.ts` (`KIT_FAMILY_MODULES`)
 **See also** - [austria-trains.md](austria-trains.md) (the same process for Austria), [cz-electrics.md](cz-electrics.md), [czech-dmus.md](czech-dmus.md), [czech-emus.md](czech-emus.md), [vectron.md](vectron.md)
 
-Every design is filed under Czechia (`generator/factTable.ts`) and starts as a draft
-(docs/site/workshop.md). Each was built from Commons photographs in `assets/<name>/`
+Every design is filed under Czechia (`generator/factTable.ts`) and started as a draft
+(docs/site/workshop.md); all were confirmed into the catalog in 2026-12. Each was built from Commons photographs in `assets/<name>/`
 (three or more where the class has them; the documents say where fewer exist), measured in px/m
 against published figures, and checked against them in at least three render-and-compare
 rounds (the detailed-vehicle skill). `generator/czModern.ts` is their registry; it also

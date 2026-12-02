@@ -117,7 +117,7 @@ E2-1000 nose; not the CRH2E "NG" (2461 - 2465) with the CRH2G's nose. Heights ov
 
 ## The CRH2G's body
 
-`generator/cnCrh2g.ts` (`proc-vehicle-cr-crh2g`, a draft): the 8-car, 250 km/h cold-, wind- and
+`generator/cnCrh2g.ts` (`proc-vehicle-cr-crh2g`): the 8-car, 250 km/h cold-, wind- and
 sand-resistant CRH2 of 2015 (CRRC Sifang, also CRRC Puzhen), with the CRH2E "NG" sets' long nose in
 place of the CRH2A's E2-1000 face. The series kit with the CRH2A's body section (`...CRH2A`) and its own
 cab face, measured on `assets/cr-crh2g/` (the square side photograph of 0001 at 83 px/m from the 2.5 m

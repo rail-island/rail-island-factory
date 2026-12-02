@@ -5,8 +5,8 @@
 **See also** - [austria-units.md](austria-units.md), [austria-locos.md](austria-locos.md), [germany-trains.md](germany-trains.md) (the same pass for Germany), [switzerland-trains.md](switzerland-trains.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 The catalog already had the OBB 1012 and 1040 and the Vectron; none is repeated here.
-Every design is filed under Austria (`generator/factTable.ts`) and starts as a draft
-(docs/site/workshop.md). Each was built from at least three Commons photographs in
+Every design is filed under Austria (`generator/factTable.ts`) and started as a draft
+(docs/site/workshop.md); all were confirmed into the catalog in 2026-12. Each was built from at least three Commons photographs in
 `assets/<name>/`, measured in px/m against published figures, and checked against them
 in at least three render-and-compare rounds (the detailed-vehicle skill).
 

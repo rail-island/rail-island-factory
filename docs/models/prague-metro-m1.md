@@ -1,6 +1,6 @@
 # Prague Metro M1
 
-**Covers** - the Prague Metro M1 five-car unit (`proc-vehicle-prague-metro-m1`, a draft): what it is built on, its parameters, the published figures and the photo measurements behind it, and what still differs from the real train.
+**Covers** - the Prague Metro M1 five-car unit (`proc-vehicle-prague-metro-m1`): what it is built on, its parameters, the published figures and the photo measurements behind it, and what still differs from the real train.
 **Code** - `generator/pragueMetroM1.ts` (`PRAGUE_M1`, `M1_FACE`, `PRAGUE_M1_DESIGN`), registered in `generator/czModern.ts` (`CZ_MODERN`); `generator/factTable.ts`, `generator/linkTable.ts`, `generator/capacity/railUnitsB.ts`, `generator/openttdTable.ts`; `test/worldTrainsSuite.ts`; `assets/prague-metro-m1/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [india-trains.md](india-trains.md) (the Delhi Metro RS1, the closest kit metro), [france-trains.md](france-trains.md) (the MI 09, a raked cab face), [vehicles.md](vehicles.md) (the Soviet 81-71 that ran in Prague before it), [loading-gauge.md](loading-gauge.md)
 
