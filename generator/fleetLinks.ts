@@ -789,6 +789,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-iveco-turbostar": [
     { title: "Wikimedia Commons: Iveco TurboStar 190-38 1994 (9630433709).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_TurboStar_190-38_1994_(9630433709).jpg" },
   ],
+  "proc-vehicle-iveco-streetway": [
+    { title: "Wikipedia (cs): Iveco Streetway 12M", url: "https://cs.wikipedia.org/wiki/Iveco_Streetway_12M" },
+    { title: "Wikipedia (cs): Iveco Streetway 18M", url: "https://cs.wikipedia.org/wiki/Iveco_Streetway_18M" },
+    { title: "Wikimedia Commons: Iveco Streetway 18M nový.png", url: "https://commons.wikimedia.org/wiki/File:Iveco_Streetway_18M_nov%C3%BD.png" },
+    { title: "Wikimedia Commons: Iveco Streetway 18M v zastavká Nové Butovice.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Streetway_18M_v_zastavk%C3%A1_Nov%C3%A9_Butovice.jpg" },
+    { title: "Wikimedia Commons: Iveco Streetway 12M nový.png", url: "https://commons.wikimedia.org/wiki/File:Iveco_Streetway_12M_nov%C3%BD.png" },
+    { title: "Wikimedia Commons: Iveco Streetway 12M.png", url: "https://commons.wikimedia.org/wiki/File:Iveco_Streetway_12M.png" },
+    { title: "Wikimedia Commons: Iveco Streetway 18.png", url: "https://commons.wikimedia.org/wiki/File:Iveco_Streetway_18.png" },
+    { title: "Wikimedia Commons: 5127linka167.jpg", url: "https://commons.wikimedia.org/wiki/File:5127linka167.jpg" },
+  ],
   "proc-vehicle-iveco-urbanway": [
     { title: "Wikipedia (fr): Iveco Urbanway", url: "https://fr.wikipedia.org/wiki/Iveco_Urbanway" },
     { title: "Wikimedia Commons: Iveco Urbanway 18M Hybrid bus, Praha.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Urbanway_18M_Hybrid_bus,_Praha.jpg" },

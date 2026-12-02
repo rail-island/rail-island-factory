@@ -75,6 +75,43 @@ Tatra T4 and T3 Coupe, and service cars.
   no stickers or web addresses; Prague runs no 12M Urbanway (the 12M carries the same livery);
   door 2 and 3 positions read off three-quarter photos (approx.).
 
+### Iveco Streetway (`veh-iveco-streetway`)
+
+- **Module** `generator/prague/ivecoStreetway.ts`, a refined world bus (`detail: true`, own `extras`),
+  references `assets/iveco-streetway/` (DPP 12M 4157 and 4184; 18M 5106, 5126, 5127 and 5164).
+  Built by Otokar in Sakarya (Turkey) on its Kent C for Iveco Bus; country `fr` with maker Iveco,
+  as the Iveco Bus Urbanway and Crossway (the factory's rule: the maker the type is known by).
+- **Variants** `length`: `12m` ("12M", default; 12.0 m, axles at 2.7 / 8.6 m, three doors at
+  0.3-1.6, 5.0-6.27 and 9.88-11.15 m, the last behind the rear axle) and `18m` ("18M"; Prague's
+  18.75 m version, bodies 0-9.9 and 11.1-18.75 m, axles at 2.7 / 8.6 / 15.34 m, four doors at 0.3-1.6,
+  6.15-7.42, 12.8-14.1 and 16.35-17.62 m: the second ahead of the middle axle, the rear body's two
+  either side of its axle). Published (cs.wikipedia): wheelbases 5.9 m and 5.9 + 6.74 m, overhangs
+  2.7 / 3.4 (3.41) m, 2.54 m wide, 3.245 m high over the air conditioning (the body's crown 3.05 m).
+- **The face** (the original one: 12M 4101-4183 and the first 18Ms; later cars have a new mask with a
+  red sweep, not modelled): the tall windscreen from 1.36 m with the display behind its top, the black
+  mask from 1.0 m with the pictograms and the fleet number, PID's red block on the left half (the right
+  as seen from ahead) from the mask to the bumper's foot, the thin dark lamp band low across the middle
+  (0.53-0.63 m) rising to the corner lamps (0.6-0.76 m, the band's top 0.86 m at the edge), "IVECO",
+  "pid" in red and the DPP emblem over it; the rest of the lower face light grey (the sides' black band
+  starts 0.5 m behind the nose, clear of the rounded corners).
+- **The sides**: the glazing and the cant panel over it in a black band from the sill at 1.42 m to the
+  eave, light grey under it, red blocks from the skirt to the sill round the wheels (1.8-3.42, and on
+  the 18M 7.55-9.9 and 14.25-16.3 m; the 12M's second 7.85-9.8 m; the left's first runs on to 3.9 m),
+  red stripes on the roof's edge over them; measured with 1-D projective fits of the side photographs
+  of 4157, 5106 and 5127 over the published axles.
+- **The tail**: the black upper panel from 1.5 m with its foot's corners cut, the engine's louvre on its
+  left half, the route display right of the middle, the name at its foot; PID's red left half under it
+  with the fleet number, lamp columns on the corners, marker lamps at the roof's corners; the louvred
+  engine flap low on the right behind the last door.
+- **Roof**: an air-conditioning unit over each body (to 3.245 m), the engine's cooling low over the
+  tail, hatches.
+- **Game** 11.5 t (approx.), 228 kW (18M 17.8 t, 265 kW), 80 km/h; OpenTTD 90 passengers (18M 150).
+- **Triangles** 7,867 (12M), 11,265 (18M); budget 10,000 rigid, 15,000 jointed.
+- **Deviations**: the face's lamp band is drawn in straight pieces; the tail lamps are the kit's
+  columns, not the real crescents; the panes are the kit's pitch, not photo by photo; the distant
+  model shows the sides' dominant colours only (no red blocks, a limit of the bus LOD); no stickers or
+  web addresses.
+
 ### SOR NB 18 (`veh-sor-nb18`)
 
 `generator/prague/sorNb18.ts`, references `assets/sor-nb18/` (five DPP cars: 6630, 5096, 6772,

@@ -657,6 +657,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-renault-pr100": pax(100, null, { presets: presets(...each("livery", "tcl")) }), // approx.
   "proc-vehicle-iveco-crossway": pax(60, null, { presets: presets(...each("livery", "postbus")) }), // approx.
   "proc-vehicle-iveco-urbanway": pax(130, null, { variants: [at({ length: "12m" }, { capacity: 100 })], presets: presets(...each("length", "12m"), ...each("livery", "dpmb")) }), // Iveco: 18M up to 130, 12M up to 102
+  "proc-vehicle-iveco-streetway": pax(90, null, { variants: [at({ length: "18m" }, { capacity: 150 })], presets: presets(...each("length", "18m")) }), // cs.wikipedia: 12M 24-34 seated + 46-56 standing, 18M 31-49 + 96-114
   "proc-vehicle-irizar-i8": pax(55, null, { presets: presets(...each("livery", "alsa")) }), // approx.
   "proc-vehicle-solaris-urbino-12e": pax(90, null, { presets: presets(...each("livery", "bvg")) }), // approx.
   "proc-vehicle-karosa-sm11": pax(100, null, { presets: presets(...each("livery", "csad")) }), // approx.
