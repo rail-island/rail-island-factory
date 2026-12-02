@@ -39,6 +39,10 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-hydrofoil-ferry": { seats: 120, source: "size: judged from a Meteor-type hydrofoil (Meteor: 123 passengers)" },
   "proc-vehicle-ikarus-260": { seats: 100, source: "Ikarus 260: about 100 passengers (Wikipedia)" },
   "proc-vehicle-ikarus-280": { seats: 160, source: "Ikarus 280: about 160 passengers (Wikipedia)" },
+  "proc-vehicle-iveco-streetway": {
+    seats: 90, source: "Iveco Streetway 12M: 24-34 seats and 46-56 standing; 18M (18.75 m): 31-49 seats and 96-114 standing (cs.wikipedia)",
+    variants: [{ params: { length: "18m" }, seats: 150 }],
+  },
   "proc-vehicle-karosa-long": {
     seats: 140,
     source: "Karosa B 741 / B 941 articulated city buses: about 140 passengers; B 961: about 150 (Wikipedia)",
