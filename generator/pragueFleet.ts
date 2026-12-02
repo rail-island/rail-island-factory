@@ -14,6 +14,7 @@ import { IVECO_URBANWAY } from "./prague/ivecoUrbanway.ts";
 import { IVECO_STREETWAY } from "./prague/ivecoStreetway.ts";
 import { SOR_NB18 } from "./prague/sorNb18.ts";
 import { SOR_NS18 } from "./prague/sorNs18.ts";
+import { SOR_BN12 } from "./prague/sorBn12.ts";
 import { SKODA_52T } from "./prague/skoda52t.ts";
 import { TATRA_T3RP } from "./prague/tatraT3rp.ts";
 
@@ -29,6 +30,7 @@ export const PRAGUE_BUS_SPECS: readonly WorldBus[] = [
   IVECO_STREETWAY,
   SOR_NB18,
   SOR_NS18,
+  SOR_BN12,
 ];
 
 /** Each vehicle's designs with the module that defines it (the build cache's key, generate.ts). */
@@ -37,6 +39,7 @@ export const PRAGUE_FAMILIES: ReadonlyArray<{ designs: ProceduralDesign[]; sourc
   { designs: [worldBusDesign(IVECO_STREETWAY)], source: "prague/ivecoStreetway.ts" },
   { designs: [worldBusDesign(SOR_NB18)], source: "prague/sorNb18.ts" },
   { designs: [worldBusDesign(SOR_NS18)], source: "prague/sorNs18.ts" },
+  { designs: [worldBusDesign(SOR_BN12)], source: "prague/sorBn12.ts" },
   { designs: [tramDesign(SKODA_52T)], source: "prague/skoda52t.ts" },
   { designs: [tramDesign(TATRA_T3RP)], source: "prague/tatraT3rp.ts" },
 ];

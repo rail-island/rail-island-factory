@@ -1856,6 +1856,15 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: SOR NB12, -1025, DP Bratislava (27928997277).jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NB12,_-1025,_DP_Bratislava_(27928997277).jpg" },
     { title: "SOR: NB 12 / NB 18 brochure (dimensions, three-door plan)", url: "https://www.sor.cz/wp-content/uploads/2017/09/NB_12-18_ANG_LoRes.pdf" },
   ],
+  "proc-vehicle-sor-bn12": [
+    { title: "Wikipedia: SOR BN 12", url: "https://cs.wikipedia.org/wiki/SOR_BN_12" },
+    { title: "Wikimedia Commons: SOR BN 12 of Dopravn\u00ed podnik hl. m. Prahy", url: "https://commons.wikimedia.org/wiki/Category:SOR_BN_12_of_Dopravn%C3%AD_podnik_hl._m._Prahy" },
+    { title: "Wikimedia Commons: SOR BN 12.png", url: "https://commons.wikimedia.org/wiki/File:SOR_BN_12.png" },
+    { title: "Wikimedia Commons: SOR BN12, -4539, DP Praha (41982018125).jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_BN12,_-4539,_DP_Praha_(41982018125).jpg" },
+    { title: "Wikimedia Commons: SOR BN12, -4539, DP Praha (42834003652).jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_BN12,_-4539,_DP_Praha_(42834003652).jpg" },
+    { title: "Wikimedia Commons: SOR BN 12, Liberec.JPG", url: "https://commons.wikimedia.org/wiki/File:SOR_BN_12,_Liberec.JPG" },
+    { title: "Wikimedia Commons: Brno, Kr\u00e1lovo Pole, Kosmova, SOR BN 12.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Kr%C3%A1lovo_Pole,_Kosmova,_SOR_BN_12.jpg" },
+  ],
   "proc-vehicle-sor-nb18": [
     { title: "Wikipedia: SOR NB 18", url: "https://cs.wikipedia.org/wiki/SOR_NB_18" },
     { title: "Wikimedia Commons: Praha, Libe\u0148, n\u00e1m\u011bst\u00ed Bohumila Hrabala, SOR NB 18 \u010d. 6630.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Libe%C5%88,_n%C3%A1m%C4%9Bst%C3%AD_Bohumila_Hrabala,_SOR_NB_18_%C4%8D._6630.jpg" },
