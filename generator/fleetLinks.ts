@@ -263,8 +263,8 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: MBTA Green Line Type 8 in poor condition behind Riverside Carhouse June 2025.jpg", url: "https://commons.wikimedia.org/wiki/File:MBTA_Green_Line_Type_8_in_poor_condition_behind_Riverside_Carhouse_June_2025.jpg" },
   ],
   "proc-vehicle-bozankaya-sng12t": [
-    { title: "DPP: Test drives of the Bozankaya SNG 12T trolleybus", url: "https://www.dpp.cz/en/company/news/detail/342_3067-test-drives-of-the-bozankaya-sng-12t-trolleybus" },
     { title: "Wikipedia: Trolejbusov\u00e1 doprava v Praze", url: "https://cs.wikipedia.org/wiki/Trolejbusov%C3%A1_doprava_v_Praze" },
+    { title: "DPP: Test drives of the Bozankaya SNG 12T trolleybus", url: "https://www.dpp.cz/en/company/news/detail/342_3067-test-drives-of-the-bozankaya-sng-12t-trolleybus" },
     { title: "Wikimedia Commons: Bozankaya SNG 12T (515, Praha).png", url: "https://commons.wikimedia.org/wiki/File:Bozankaya_SNG_12T_(515,_Praha).png" },
     { title: "Wikimedia Commons: Prague trolleybuses on line 52.jpg", url: "https://commons.wikimedia.org/wiki/File:Prague_trolleybuses_on_line_52.jpg" },
     { title: "Wikimedia Commons: Bozankaya SNG 12T (Praha).png", url: "https://commons.wikimedia.org/wiki/File:Bozankaya_SNG_12T_(Praha).png" },
@@ -1928,7 +1928,7 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-sor-ns18": [
     { title: "Wikipedia: SOR TNS 18", url: "https://cs.wikipedia.org/wiki/SOR_TNS_18" },
-    { title: "Wikipedia: SOR NS 18", url: "https://cs.wikipedia.org/wiki/SOR_NS_18" },
+    { title: "Wikipedia (cs): SOR NS 18", url: "https://cs.wikipedia.org/wiki/SOR_NS_18" },
     { title: "Wikimedia Commons: SOR TNS 18 ev. \u010d. 107.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_TNS_18_ev._%C4%8D._107.jpg" },
     { title: "Wikimedia Commons: Praha (Prague) SOR TNS 18 trolleybus 112 in 2026.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha_(Prague)_SOR_TNS_18_trolleybus_112_in_2026.jpg" },
     { title: "Wikimedia Commons: SOR TNS 18 (Praha).png", url: "https://commons.wikimedia.org/wiki/File:SOR_TNS_18_(Praha).png" },
