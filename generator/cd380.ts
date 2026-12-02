@@ -11,7 +11,7 @@
 //   one-piece panoramic windscreen to its head, the cap rolling into the roof only
 //   above it; flat across the middle with corners rounding ever wider upward; the
 //   lamp boxes with two round lenses each, the hatch panel in the middle carrying
-//   the emblem and the red number plate, the windscreen a little wider at its head than
+//   the emblem and the red number plate, the windscreen wider at its head than
 //   at its foot, in a broad blue frame, ending where the corners turn, the top headlight on the cap;
 // - the deep skirt under each cab, blue over dark grey, down to 0.45 m ahead of
 //   the leading wheels, the silver plough under the headstock;
@@ -196,7 +196,7 @@ const ROOF_Y = [3.97, 4.1] as const;
 /** The lamp boxes on the face: z span (outer), y span; the two lenses' centres and radius. */
 const LAMPS = { z: [0.59, 1.17] as const, y: [1.69, 2.1] as const, lenses: [0.76, 0.99] as const, ly: 1.9, r: 0.085 };
 /** The windscreen's glass: foot and head, its half width there; the black rim around it. */
-const SCREEN = { y: [2.94, 3.86] as const, hw: [0.985, 1.025] as const, rim: 0.035 };
+const SCREEN = { y: [2.94, 3.86] as const, hw: [0.89, 1.085] as const, rim: 0.035 };
 
 /** A trapezoid (u, v) with rounded corners: half widths at its foot and head, the foot's and the head's corner radii. */
 function roundedTrapezoid(v0: number, v1: number, h0: number, h1: number, rb: number, rt: number): Ring {
