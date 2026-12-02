@@ -1898,8 +1898,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-tatra-t3r-p": [
     { title: "Wikipedia: Tatra T3R.P", url: "https://cs.wikipedia.org/wiki/Tatra_T3R.P" },
+    { title: "Wikimedia Commons: Praha, Kobylisy,Tramvaj T3P.JPG", url: "https://commons.wikimedia.org/wiki/File:Praha,_Kobylisy,Tramvaj_T3P.JPG" },
     { title: "Wikimedia Commons: Jir\u00e1skovo n\u00e1m\u011bst\u00ed, Tatra T3R.P a Tan\u010d\u00edc\u00ed d\u016fm.jpg", url: "https://commons.wikimedia.org/wiki/File:Jir%C3%A1skovo_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_T3R.P_a_Tan%C4%8D%C3%ADc%C3%AD_d%C5%AFm.jpg" },
+    { title: "Wikimedia Commons: M\u00e1nes\u016fv most, Tatra T3R.PLF.jpg", url: "https://commons.wikimedia.org/wiki/File:M%C3%A1nes%C5%AFv_most,_Tatra_T3R.PLF.jpg" },
+    { title: "Wikimedia Commons: TT Kotl\u00e1\u0159ka - S\u00eddli\u0161t\u011b \u0158epy, Krematorium Motol, Tatra T3R.PLF.jpg", url: "https://commons.wikimedia.org/wiki/File:TT_Kotl%C3%A1%C5%99ka_-_S%C3%ADdli%C5%A1t%C4%9B_%C5%98epy,_Krematorium_Motol,_Tatra_T3R.PLF.jpg" },
+    { title: "Wikimedia Commons: Praha, Libe\u0148, k\u0159i\u017eovatka Sokolovsk\u00e1-Zenklova, Tatra T3R.P \u010d. 8418+?.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Libe%C5%88,_k%C5%99i%C5%BEovatka_Sokolovsk%C3%A1-Zenklova,_Tatra_T3R.P_%C4%8D._8418%2B%3F.jpg" },
     { title: "Wikimedia Commons: 2025-02-02 Tram 8754.jpg", url: "https://commons.wikimedia.org/wiki/File:2025-02-02_Tram_8754.jpg" },
+    { title: "Wikimedia Commons: Tramvaj mezi zast\u00e1vkami Bulovka a Vosm\u00edkov\u00fdch.jpg", url: "https://commons.wikimedia.org/wiki/File:Tramvaj_mezi_zast%C3%A1vkami_Bulovka_a_Vosm%C3%ADkov%C3%BDch.jpg" },
+    { title: "Wikimedia Commons: Vodi\u010dkova, 8543.jpg", url: "https://commons.wikimedia.org/wiki/File:Vodi%C4%8Dkova,_8543.jpg" },
   ],
   "proc-vehicle-tatra-t4": [
     { title: "Wikipedia: Tatra T4", url: "https://en.wikipedia.org/wiki/Tatra_T4" },
