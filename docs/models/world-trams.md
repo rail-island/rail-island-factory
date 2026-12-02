@@ -115,7 +115,7 @@ standing room); exterior triangles at the defaults.
 | `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 36.5 x 2.4 x 3.4 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 13,534 | - |
 | `veh-montpellier-citadis` | Montpellier Citadis 302 | 5 | 32.6 x 2.65 x 3.3 | modern, 2 cabs | BBB | arm | 1435 | 2000 / 220 | 8,176 | livery: line1, line2 |
 | `veh-gmunden-vario` | Gmunden Traunseetram | 3 | 31.9 x 2.4 x 3.4 | flat, 2 cabs | BBB | arm | 1000 | 2014 / 170 | 8,196 | - |
-| `veh-sarajevo-k2yu` | Tatra K2YU | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1973 / 157 | 7,208 | - |
+| `veh-sarajevo-k2yu` | Tatra K2YU | 2 | 20.4 x 2.5 x 3.05 | tatra (own) | BBJ | diamond | 1435 | 1973 / 157 | 9,900 | - |
 | `veh-turin-2800` | Turin Series 2800 | 2 | 20.45 x 2.3 x 3.3 | duewag | BBJ | diamond | 1435 | 1958 / 150 | 6,700 | - |
 | `veh-dubai-citadis` | Dubai Tram | 7 | 44 x 2.65 x 3.3 | modern, 2 cabs | BBBB | none | 1435 | 2014 / 300 | 15,502 | - |
 
@@ -260,6 +260,18 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     ends the rear window and a small route box (`endPanes`); 7,898 triangles, the trailer 5,956;
   - `veh-tatra-k2`: the round front, the wide screen and its corner panes in a cream frame, the
     big head lamps in the red apron, the bumper rail over the cream skirt, the route number box;
+  - `veh-sarajevo-k2yu`: the Sarajevo K2 (GRAS 201-290, 1973-1983) in the yellow and blue GRAS
+    livery of 289 and 231: the K2's front with the face carried upright over the screen to the
+    route display set in the yellow dome (`K2YU_NOSE`; the rear keeps the K2's), the screen round
+    the corners on the band with dark corner posts, the blue belt under the sills (1.42-1.55 m)
+    dipping into a vee under the screen (`faceFields`), the blue bumper, fleet number 289, the
+    K2's ribbed lower panels as darker lines (`sideFields`), a grey roof; 3.05 m high (published);
+    three four-leaf doors on the right (behind the cab, a window short of the joint on either
+    side; both photographed K2YU, Sarajevo 289 and Brno 1123, show three, not the four the generic
+    K2 layout draws), each leaf with two long lights; the windows measured per side (`paneSpans`):
+    on the left six a section, the one opposite each door wide; the pantograph over the front
+    section at 3.5 m (the first deliveries carried it on the rear). Not drawn: the louvres in the
+    lower panels, the bumper's blue wrapping round the cab's corners, the right-hand mirror only;
   - `veh-tatra-t2`: Prague's T2R 6003 (retro line 23): the broad face rounding back over 1.2 m,
     the screen leaning back to the cream dome (`cabCap`) with the destination box, two centre
     panes in cream posts and the corner panes wrapping round on the screen band, the single head
@@ -298,7 +310,9 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   each section's straight side between the doors and the tapered ends; `sectionPitch` sets the
   lower panes' pitch section by section. `jointEndPaint` paints a strip at each section end that
   meets a joint in its own stack (the 13T's red section ends); `paneBreaks` adds blank posts
-  where a row breaks as at a door; `windowsBySection` sets a section's band apart (the 10T's
+  where a row breaks as at a door; `paneSpans` lists the panes side by side as measured, in place
+  of the laid-out row on that side (the Tatra K2YU's wide pane opposite each door on the left);
+  `windowsBySection` sets a section's band apart (the 10T's
   high-floor end sections). The doors (`doors`, metres
   from the nose; on the right only for a single-ended car, on both sides for a double-ended one,
   the left side's turned end for end with `doorsTurned` (the 10T's); a single-ended car's own left

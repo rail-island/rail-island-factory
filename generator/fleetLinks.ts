@@ -1259,6 +1259,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-sarajevo-k2yu": [
     { title: "Wikipedia: Trams in Sarajevo", url: "https://en.wikipedia.org/wiki/Trams_in_Sarajevo" },
     { title: "Wikimedia Commons: Tram K2YU Sarajevo BiH.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_K2YU_Sarajevo_BiH.jpg" },
+    { title: "Wikipedia (cs): Tatra K2", url: "https://cs.wikipedia.org/wiki/Tatra_K2" },
+    { title: "Wikimedia Commons: Sarajevo, Tatra K2 (1).jpg", url: "https://commons.wikimedia.org/wiki/File:Sarajevo,_Tatra_K2_(1).jpg" },
+    { title: "Wikimedia Commons: Sarajevo Tram-231 Line-1 2011-09-24.JPG", url: "https://commons.wikimedia.org/wiki/File:Sarajevo_Tram-231_Line-1_2011-09-24.JPG" },
+    { title: "Wikimedia Commons: Sarajevo Tram-209 Line-3 2012-03-16.JPG", url: "https://commons.wikimedia.org/wiki/File:Sarajevo_Tram-209_Line-3_2012-03-16.JPG" },
   ],
   "proc-vehicle-saurer-postbus": [
     { title: "Wikipedia: Saurer", url: "https://en.wikipedia.org/wiki/Saurer" },

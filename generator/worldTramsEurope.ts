@@ -1669,14 +1669,62 @@ export function gmundenVarioSpec(): WorldTramSpec {
   });
 }
 
+/**
+ * The K2's round front (TATRA_K_NOSE) with the face carried up upright over the screen to the
+ * route display (2.68-2.87 m, 1.05 m wide in 289's face), the dome rounding back to the roof only above it.
+ */
+const K2YU_NOSE: EndShape = { ...TATRA_K_NOSE, top: [[0, 0.9], [0.1, 0.96], [0.3, 1]] };
+
+/**
+ * The Tatra K2YU (assets/sarajevo-k2yu/): the K2 built for Sarajevo, 1973-1983 (GRAS 201-290), the
+ * K2's body on the K2's round T3 front. Sarajevo's GRAS livery as photographed on 231 and 289
+ * (2005-2011): yellow, a blue belt under the window sills that dips into a vee under the screen,
+ * a blue bumper, a yellow dome over the cab with the route display set in it, a grey roof; the
+ * K2's ribbed lower panels kept. Three four-leaf doors on the right (the windows on the left are
+ * wide opposite them); the pantograph on the front section (the first deliveries had it on the rear).
+ */
 export function tatraK2yuSpec(): WorldTramSpec {
+  // the ribs of the lower panels: a darker line every 9 cm from under the belt to over the skirt
+  const ribs = Array.from({ length: 9 }, (_, i) => ({ u: [0, 20.4] as const, y: [0.6 + i * 0.09, 0.625 + i * 0.09] as const, mat: "rib" }));
   return classic({
-    sections: [9.95, 9.95], gap: 0.5, width: 2.5, height: 3.15,
-    doors: [[1.05, 2.2], [6.0, 7.4], [12.9, 14.3], [18.2, 19.35]],
+    sections: [9.95, 9.95], gap: 0.5, width: 2.5, height: 3.05,
+    // the right side as measured on 289 (a projective fit between the cab, the joint and the
+    // rear end): a door behind the cab, one a window short of the joint either side of it
+    doors: [[1.0, 2.33], [6.42, 7.84], [12.5, 13.9]],
     trucks: [...bogies(1.9, 3.7, 16.7), ...jacobs(1.9, 10.2)],
-    collector: diamond(4.3),
-    colors: { skirt: "#e8641e", body: "#e8641e", upper: "#efe6cf" },
-    paint: [[1.55, "body"], [3.5, "upper"]],
+    collector: diamond(3.5),
+    colors: { skirt: "#efc21a", body: "#efc21a", stripe: "#1f47a6", rib: "#d8a90f", roof: "#a3a6a5", numeral: "#3a3324" },
+    paint: [[1.42, "body"], [1.55, "stripe"], [3.5, "body"]],
+    over: {
+      floor: 0.37, windows: [1.62, 2.63], doorSill: 0.4, doorTop: 2.6, doorPaint: "body",
+      // each leaf's long upper and lower light
+      doorLeafLights: [[0.74, 1.58], [1.7, 2.5]],
+      paneSpans: {
+        // the right: three panes between the doors, one before and one after the joint, three behind the last door
+        right: [[2.48, 3.68], [3.8, 5.0], [5.12, 6.28], [7.98, 9.34], [11.08, 12.36], [14.04, 15.8], [15.92, 17.7], [17.82, 19.62]],
+        // the left (the 2005 side photograph): six panes a section, the fifth and the eighth wide opposite the doors
+        left: [[1.34, 2.4], [2.52, 3.6], [3.72, 4.82], [4.94, 6.1], [6.22, 7.86], [7.98, 9.32], [11.08, 12.28], [12.4, 13.98], [14.1, 15.38], [15.5, 16.78], [16.9, 18.2], [18.32, 19.62]],
+      },
+      sideFields: ribs,
+      frontShape: K2YU_NOSE, rearShape: TATRA_K_NOSE, screen: [1.66, 2.6], sign: 0, cabRoofPaint: "body",
+      // the blue belt across the face under the screen, the bumper below it
+      cabPaint: [[1.42, "body"], [1.55, "stripe"], [3.5, "body"]],
+      nose: {
+        heads: [[0.95, 0.74, 0.11]], tails: [[1.0, 0.9, 0.05]], tailsRearOnly: true, housing: "body",
+        // the screen round the corners (a post each side), the route display set in the dome over it
+        pillars: [0.8], pillarPaint: "rubber",
+        panes: [{ y: [2.68, 2.87], z: [-0.52, 0.52], mat: "display" }],
+        screenBand: true, noGasket: true, display: 0, route: "3", panesCabOnly: true,
+        wipers: [0.45, -0.55], wiperLength: 0.7, mirrors: "arm", mirrorY: 2.0,
+        bumper: [0.52, 0.68, "stripe", 0.07],
+        number: ["289", 0, 1.08, 0.11, "numeral"], indicators: [[1.33, 1.1]],
+        // the vee: the belt's upper edge dips to a point under the middle of the screen
+        faceFields: [
+          { mat: "body", lo: [[0, 1.35], [0.08, 1.39], [0.18, 1.43], [0.32, 1.485], [0.46, 1.53], [0.6, 1.551]], hi: [[0, 1.552], [0.6, 1.552]] },
+          { mat: "stripe", lo: [[0, 1.31], [0.2, 1.42]], hi: [[0, 1.345], [0.08, 1.385], [0.18, 1.425], [0.2, 1.425]] },
+        ],
+      },
+    },
   });
 }
 
@@ -1915,7 +1963,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("strasbourg-eurotram", "Strasbourg Eurotram", strasbourgEurotramSpec, strasbourgEurotram, strasbourgEurotramLod, g(40.0, 600, 70)),
   T("montpellier-citadis", "Montpellier Citadis 302", montpellierCitadisSpec, montpellierCitadis, montpellierCitadisLod, g(40.0, 520, 70), { params: MONTPELLIER_PARAMS, finishParams: ["livery"] }),
   T("gmunden-vario", "Gmunden Traunseetram", gmundenVarioSpec, gmundenVario, gmundenVarioLod, g(42.0, 480, 70)),
-  T("sarajevo-k2yu", "Tatra K2YU", tatraK2yuSpec, tatraK2yu, tatraK2yuLod, g(22.0, 160, 65)),
+  T("sarajevo-k2yu", "Tatra K2YU", tatraK2yuSpec, tatraK2yu, tatraK2yuLod, g(21.9, 160, 60)),
   T("turin-2800", "Turin Series 2800", turin2800Spec, turin2800, turin2800Lod, g(25.0, 200, 60)),
 ];
 
