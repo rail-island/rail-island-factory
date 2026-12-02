@@ -162,7 +162,12 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   in a steel ring), amber `indicators`, a `grille` of slats; a rubber gasket runs along the
   screen band's foot and head (`noGasket` leaves it out), the wipers have arm and blade, the
   lamps a chrome reflector ring. A cab roof box takes a sixth figure, its `rake`: a fairing sloping down to
-  the roof in two steps. The distant model keeps the shape but paints the cab in the body's
+  the roof in two steps. Options for one design each, default off: `faceFields` (paint fields
+  between a lower and an upper [z, y] edge laid on the cab face, mirrored: a vee on the apron),
+  `tailsRearOnly` (no tail lamps on the leading end), `panesCabOnly` (the panes on the cab ends
+  only), the spec's `cabRoof` (the ends' roof dome in a body paint; also the Skoda 52T's black cap) and `lowSills` (side windows
+  between two places down to a lower sill: a low-floor middle section's) - the Prague T3R.P
+  ([prague-fleet.md](prague-fleet.md)). The distant model keeps the shape but paints the cab in the body's
   stack. These designs have their own noses (the reference photos in `assets/<name>/`):
   - `veh-skoda-14t`: the Porsche Design front of the one-way Prague car, the same shape at the
     rear: a wide bowed face upright to the screen's foot at 1.45 m, the screen raked 0.6 m to
