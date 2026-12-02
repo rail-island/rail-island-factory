@@ -111,7 +111,7 @@ standing room); exterior triangles at the defaults.
 | `veh-istanbul-nostalgic` | Istanbul Nostalgic Tram | 1 | 8.8 x 2.2 x 3.3 | retro, 2 cabs | T | pole | 1435 | 1914 / 50 | 3,624 | - |
 | `veh-trieste-opicina` | Trieste Opicina Tram | 1 | 11 x 2.2 x 3.3 | retro, 2 cabs | BB | diamond | 1000 | 1935 / 90 | 5,116 | - |
 | `veh-budapest-ganz-uv` | Ganz UV | 1 | 14.4 x 2.3 x 3.15 | duewag | BB | diamond | 1435 | 1956 / 105 | 5,092 | - |
-| `veh-wroclaw-skoda-16t` | Skoda 16T | 5 | 31.2 x 2.4 x 3.46 | bulb | BBB | arm | 1435 | 2006 / 200 | 7,780 | - |
+| `veh-wroclaw-skoda-16t` | Skoda 16T | 5 | 30.25 x 2.46 x 3.4 | bulb (own, the 14T's) | BBB | arm | 1435 | 2006 / 243 | 11,320 / 11,764 | livery: modern, original |
 | `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 36.5 x 2.4 x 3.4 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 13,534 | - |
 | `veh-montpellier-citadis` | Montpellier Citadis 302 | 5 | 32.6 x 2.65 x 3.3 | modern, 2 cabs | BBB | arm | 1435 | 2000 / 220 | 8,176 | livery: line1, line2 |
 | `veh-gmunden-vario` | Gmunden Traunseetram | 3 | 31.9 x 2.4 x 3.4 | flat, 2 cabs | BBB | arm | 1000 | 2014 / 170 | 8,196 | - |
@@ -168,7 +168,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   between a lower and an upper [z, y] edge laid on the cab face, mirrored: a vee on the apron),
   `tailsRearOnly` (no tail lamps on the leading end), `panesCabOnly` (the panes on the cab ends
   only), the spec's `cabRoof` (the ends' roof dome in a body paint; also the Skoda 52T's black cap) and `lowSills` (side windows
-  between two places down to a lower sill: a low-floor middle section's) - the Prague T3R.P
+  between two places down to a lower sill: a low-floor middle section's; a fourth value sets their own
+  head too, the Wroclaw 16T's low sections) - the Prague T3R.P
   ([prague-fleet.md](prague-fleet.md)). The distant model keeps the shape but paints the cab in the body's
   stack. These designs have their own noses (the reference photos in `assets/<name>/`):
   - `veh-skoda-14t`: the Porsche Design front of the one-way Prague car, the same shape at the
@@ -197,6 +198,21 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     red stripe sweeping down the cab side (painted level back to the first door), the drak
     scheme's red sweeps rising at the section ends' feet and its red along the cab's roof edge,
     the left side's blank panel opposite the first door;
+  - `veh-wroclaw-skoda-16t`: Wroclaw's 16T has the 14T's Porsche Design face (SKODA_14T_REAR, the
+    cab carried back to 1.62 m) on its own, shorter body (Skoda: 30.25 x 2.46 x 3.4 m): sections
+    6.15 / 5.75 / 3.65 / 5.75 / 6.15 m on 0.7 m joints, measured on a side-on photo (74 px/m);
+    the single doors 1.72-2.52 m from either end, two double doors in sections 2 and 4 (right only),
+    bogies 4.35 m from the ends and mid-section 3, the arm over section 1; the end sections'
+    windows over the raised floor (1.62-2.72 m), the low sections' 0.28 m lower (`lowSills` with
+    a head), a blank panel opposite the single doors on the left (`paneBreaks`); the screen from
+    1.58 m. The livery is a shape parameter: `modern`, the SAATZ rebuild of 2021-2022 (3009,
+    3014): blue, the black window band under a white cant line, the face black over the blue
+    bumper and white line, the line rising back across the cab side (`taper` fields with
+    `taperLean`, cut along their leaning edge), two lamps per housing; `original` (2006-, 3002):
+    blue to 2.91 m with a white stripe at the floor, silver roof and cant, the face silver with
+    a blue bumper and a blue band under the screen, the blue swoosh down the cab side, three
+    lamps stacked at each corner. Not drawn: the swoosh as a band with the silver panel under it
+    (a blue wedge), the cant line rising over the cab, the MPK lettering;
   - `veh-skoda-15t`: the ForCity's near-upright screen with leaning corners under a rounded hood,
     the silver lamp band with paired head lamps, the red bumper with its black strip, the
     Prague livery corrected to the photographed red, silver and black, one wiper, mirrors;
@@ -252,7 +268,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   and head - over each section's straight side, stopping at the doors and the underside and following
   the roof's shoulder up to the crown's edge (4.5 mm off the skin; the distant model keeps them up
   to the eave); a `taper` field also lies on a cab end's tapered side (a pillar framing a wrapped
-  windscreen). `sideLabels` paint lettering on both sides. `cabRoof` paints the cab ends' roof (a
+  windscreen); with `taperLean` it is cut there along its leaning edges as a straight line, not
+  in 0.25 m steps (the 16T's line across the cab side). `sideLabels` paint lettering on both sides. `cabRoof` paints the cab ends' roof (a
   black cap over the front); the nose's `paintPanels` (fields laid on the end, at every end) and
   `noseLabels` (lettering on a cab end) and `wiperAngle` (the parked wipers' angle, default 70
   degrees) dress the face. A design without them is drawn as before.

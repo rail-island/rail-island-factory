@@ -166,6 +166,12 @@ export interface SideField {
    * laid there on the cab's own surface below the eave; the distant model leaves that part out.
    */
   taper?: boolean;
+  /**
+   * On the tapered side, cut each cell along the field's leaning edges at its foot and head
+   * (a straight diagonal line) instead of at its middle (steps 0.25 m high): the Wroclaw 16T's
+   * line rising across the cab side. Default off.
+   */
+  taperLean?: boolean;
 }
 
 /** The front library: one shape per kind of end. */
@@ -254,9 +260,10 @@ export interface WorldTramSpec {
   /**
    * Side windows with a lower sill: [u0, u1, sill], metres from the nose - a window
    * whose middle lies between u0 and u1 runs down to `sill` (a low-floor middle
-   * section's windows, the Prague T3R.PLF's). Default none.
+   * section's windows, the Prague T3R.PLF's), and up to its own head when a fourth value
+   * gives one (the Wroclaw 16T's low-floor sections, their windows set lower). Default none.
    */
-  lowSills?: ReadonlyArray<readonly [number, number, number]>;
+  lowSills?: ReadonlyArray<readonly [number, number, number, number?]>;
   /** The side windows' pitch section by section, front first, where it differs from `pitch` (the 13T's short middle panes). */
   sectionPitch?: readonly number[];
   /**
@@ -989,6 +996,12 @@ function sillAt(s: WorldTramSpec, X: (u: number) => number, x: number): number {
   return s.windows[0];
 }
 
+/** A side window's head at Factory x: the band's, or a `lowSills` range's own head (its fourth value) where it has one. */
+function headAt(s: WorldTramSpec, X: (u: number) => number, x: number): number {
+  for (const [u0, u1, , h] of s.lowSills ?? []) if (x <= X(u0) && x >= X(u1)) return h ?? s.windows[1];
+  return s.windows[1];
+}
+
 /**
  * Paint fields on a cab end's face (NoseDress.faceFields): each a grid of patches between
  * its lower and upper edge, laid on the surface along its normal, mirrored about the middle.
@@ -1034,7 +1047,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
     const breaks = (s.paneBreaks ?? []).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
     const lower = panes(xa, xb, breaks.length ? [...doors, ...breaks] : doors, s.sectionPitch?.[sec.i] ?? s.pitch);
-    m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: sillAt(s, X, (a + b) / 2), y1: s.windows[1] }, { fw: 0.05 }))));
+    m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: sillAt(s, X, (a + b) / 2), y1: headAt(s, X, (a + b) / 2) }, { fw: 0.05 }))));
     if (s.upper) {
       const up = panes(xa, xb, [], s.pitch);
       if (s.deck !== "open") m.scope("upper windows", () => up.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.upper![0], y1: s.upper![1] }, { fw: 0.05 }))));
@@ -1223,11 +1236,32 @@ function taperQuads(s: WorldTramSpec, X: (u: number) => number, sd: number, f: S
     const n: Vec3 = [-fx / len, -fy / len, sd / len];
     return { p: [x + n[0] * lift, y + n[1] * lift, sd * z + n[2] * lift], n };
   };
+  const edges = (y: number) => [X(f.u[1] + (top[1] - f.u[1]) * t(y)), X(f.u[0] + (top[0] - f.u[0]) * t(y))] as const;
+  const quad = (c: Array<{ p: Vec3; n: Vec3 } | null>) => {
+    if (c.some((k) => k === null)) return;
+    const [c0, c1, c2, c3] = c as Array<{ p: Vec3; n: Vec3 }>;
+    const n: Vec3 = [(c0!.n[0] + c2!.n[0]) / 2, (c0!.n[1] + c2!.n[1]) / 2, (c0!.n[2] + c2!.n[2]) / 2];
+    out.push({ pts: [c0!.p, c1!.p, c2!.p, c0!.p, c2!.p, c3!.p], n });
+  };
+  if (f.taperLean) {
+    // each row the field's own trapezoid between its leaning edges at the row's foot and head, in columns
+    for (let j = 0; j < ny; j++) {
+      const [ya, yb] = [y0 + ((y1 - y0) * j) / ny, y0 + ((y1 - y0) * (j + 1)) / ny];
+      const cl = (x: number) => Math.min(q, Math.max(p, x));
+      const [[la, ha], [lb, hb]] = [edges(ya), edges(yb)];
+      const [a0, b0, a1, b1] = [cl(la), cl(ha), cl(lb), cl(hb)];
+      if (b0 - a0 < 0.005 && b1 - a1 < 0.005) continue;
+      const cols = Math.max(1, Math.ceil(Math.max(b0 - a0, b1 - a1) / 0.1));
+      const xs = (x0: number, x1: number, k: number) => x0 + (Math.max(x0, x1) - x0) * (k / cols);
+      for (let k = 0; k < cols; k++) quad([at(xs(a0, b0, k), ya), at(xs(a0, b0, k + 1), ya), at(xs(a1, b1, k + 1), yb), at(xs(a1, b1, k), yb)]);
+    }
+    return out;
+  }
   for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
     const [xa, xb, ya, yb] = [p + ((q - p) * i) / nx, p + ((q - p) * (i + 1)) / nx, y0 + ((y1 - y0) * j) / ny, y0 + ((y1 - y0) * (j + 1)) / ny];
     // the field's own edges (a leaning end) cut the cell to its middle's span
     const ym = (ya + yb) / 2;
-    const [fl, fh] = [X(f.u[1] + (top[1] - f.u[1]) * t(ym)), X(f.u[0] + (top[0] - f.u[0]) * t(ym))];
+    const [fl, fh] = edges(ym);
     const [ca, cb] = [Math.max(xa, fl), Math.min(xb, fh)];
     if (cb - ca < 0.005) continue;
     const c = [at(ca, ya), at(cb, ya), at(cb, yb), at(ca, yb)];
@@ -1487,7 +1521,7 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     const rects = (sd: number): LodRect[] => {
       if (s.open) return [];
       const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
-      const list = panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : s.windows }));
+      const list = panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), headAt(s, X, (a + b) / 2)] as const : s.windows }));
       const up = s.upper && s.deck !== "open" ? panes(xa, xb, [], s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.upper! })) : [];
       return [...windowBands(list, 0.35), ...windowBands(up, 0.35)].map((w) => ({ ...w, sides: [sd] }));
     };
