@@ -163,7 +163,7 @@ export function detailedRear(c: CityCtx, s: WorldBusSpec): void {
     for (let i = 0; i < n; i++) endSlab(m, "grille", f, -1, -z + 0.08, z - 0.08, g0 + i * p + p * 0.18, g0 + (i + 1) * p - p * 0.18, 0.012);
     for (const sd of [-1, 1]) endSlab(m, "chrome", f, -1, sd * (z - 0.2) - 0.06, sd * (z - 0.2) + 0.06, y0 + 0.02, y0 + 0.05, 0.02);
   }
-  for (const sd of [-1, 1]) {
+  for (const sd of b.rowLamps ? [] : [-1, 1]) {
     // the lamp column in its housing: reversing, red, brake, indicator (bottom up)
     const zc = sd * (hw - 0.13);
     const rows: Array<[string, number]> = [["lampHead", 0.1], ["lampRed", 0.14], ["lampRed", 0.14], ["lampAmber", 0.12]];

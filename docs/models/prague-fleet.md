@@ -25,7 +25,7 @@ fleet's checks (test/worldFleet.test.ts) take the ids in this table as on the fl
 | Iveco Streetway 12M, 18M | 100, 52 | `veh-iveco-streetway` (this page) |
 | Iveco Urbanway 18M Hybrid | 71 | `veh-iveco-urbanway` (this page) |
 | SOR BN 12 | 51 | `veh-sor-bn12` (this page) |
-| Solaris Urbino 10.5, 8.9 LE | 40, 39 | `veh-solaris-urbino-10` (this page) |
+| Solaris Urbino 10.5 (IV), Urbino 8.9 LE (III) | 40, 39 | `veh-solaris-urbino-10` (this page) |
 | SOR ICN 9,5 | 20 | `veh-sor-icn95` (this page) |
 | SOR ENS 12, SOR TNS 12 (trolleybus) | 18, 4 | `veh-sor-ns12` (this page) |
 | SOR TNS 18 (trolleybus), SOR NS 18 | 15, 1 | `veh-sor-ns18` (this page) |
@@ -116,6 +116,55 @@ Tatra T4 and T3 Coupe, and service cars.
   piece, not one swept slit; the windows are the kit's regular 1.3 m pitch; no rear photograph of a
   PID-liveried car was found, so the tail has no red; the 36Tr's trolley gear under its covers is not
   drawn; the distant model shows no red blocks and no poles (the bus LOD's limits).
+
+### Solaris Urbino 10.5 and 8.9 LE (`veh-solaris-urbino-10`)
+
+- **Module** `generator/prague/solarisUrbino10.ts`, a refined world bus (`detail: true`, own `extras`),
+  references `assets/solaris-urbino-10/` (DPP 2302, 2308, 2314 and 2326 for the 10.5; 2035, 2039, 2044
+  and 2048 for the 8.9 LE; an Urbino IV 10.5 in Goetzis for the door positions and an Alpino 8.9 LE
+  at a fair for the tail, both sisters). Country `pl` like the other Solaris entries.
+- **Variants** `variant`: `urbino105` ("Urbino 10.5", default: the 4th-generation Urbino 10,5 of the
+  2020 batch, 2301-2320, in DPP's red, white and black), `urbino105pid` ("Urbino 10.5 PID": the
+  September 2021 batch, 2321-2340, in the PID livery) and `urbino89le` ("Urbino 8.9 LE": the
+  3rd-generation low-entry midibus, 40 bought 2012-2015, 2031-2070).
+- **Size** (cs.wikipedia infoboxes): the 10.5 10.55 x 2.55 m, 3.04 m over the roof shroud (the body's
+  crown 2.9 m), wheelbase 4.45 m, overhangs 2.70 / 3.40 m, 22.5" wheels; the 8.9 LE 8.95 x 2.40 m,
+  2.85 m (3.05 m over the air conditioning), wheelbase 4.07 m, overhangs 2.08 / 2.80 m, 17.5" wheels
+  (0.8 m, `test/rolling.test.ts` takes the diameter per variant).
+- **Doors** on the right, from projective fits of side photographs over the published axles: the 10.5
+  three double doors at 0.36-1.71, 4.82-6.26 (ahead of the rear axle) and 8.26-9.65 m (behind it);
+  the 8.9 LE two at 0.12-1.18 and 3.5-4.9 m.
+- **The faces**, measured head-on (2308 and 2326 at 300-325 px/m, 2044 at 300 px/m): the light lower
+  face's top is lower on the door side, where the windscreen reaches deeper for the kerb - 0.9 m
+  rising straight to 1.12 m on the 10.5, 1.03 m curving up to 1.27 m on the 8.9 LE - drawn as strips
+  over the black face, the windscreen's deeper part as glass strips under the kit's screen. Above it
+  the face is black: the windscreen (to 2.55 / 2.42 m), the display (2.6-2.84 / 2.48-2.76 m) and its
+  cap. The 10.5 (Urbino IV): the red bumper to 0.6 m (PID: light grey with PID's red block on the
+  driver's half from 0.44 m up to the light face's top, the fleet number and the DPP emblem in white on
+  it, "pid" and the pictograms on the grey), dark lamp pods at the corners running down into the
+  bumper with three slats and a fog lamp, the Solaris badge, pictograms and the fleet number. The 8.9 LE
+  (Urbino III): the red bumper to 0.58 m, the chrome strip with the maker's name between the lamp
+  clusters (three lenses and the indicator each), the panel seams, the DPP emblem high in the middle.
+  Only the face's flat part is black down to the light face's lowest point; the rounded corners are
+  black only above its highest, so the side ahead of the front door stays light as photographed.
+- **The sides**: DPP's red skirt to 0.8 m, the white belt, the glazing band from 1.22 m (10.5) or
+  1.35 m (8.9 LE) in black (2314, 2035, 2048); PID's red blocks round the wheels (1.75-3.6 and
+  6.3-8.2 m) with stripes on the roof's edge, approx.: no side photograph of the 2021 batch. The 10.5's
+  engine louvre in the last bay on the left, the 8.9 LE's low on the right behind the rear axle (7.78-8.49 m).
+- **The tails**: the Urbino IV's light lower panel under the black upper tail from 1.58 m (2302), the
+  8.9 LE white with the big rear window and the louvred engine flap on the right of the lower panel
+  (the sister); both with the red bumper and the lamps in a row low on each corner (`back.rowLamps`,
+  the kit's lamp columns left out), red marker lamps high on the corners.
+- **Roof**: the Urbino IV's shroud over the saloon (1.25-10.1 m, to 3.04 m); the 8.9 LE's air
+  conditioning (2.95-4.75 m), the cooling over the tail and a hatch.
+- **Game** 10.6 t, 220 kW (Cummins B6.7), 80 km/h; the 8.9 LE 9.0 t, 160 kW (approx.); OpenTTD 80
+  passengers (8.9 LE 65), introduced 2016 (8.9 LE 2008).
+- **Triangles** 8,297 (10.5), 8,759 (10.5 PID), 8,048 (8.9 LE) exterior of 10,000; distant model 80,
+  72, 92.
+- **Deviations**: the light face's top edge steps in 16 strips; the 10.5's white arch surrounds over the
+  wheels (DPP livery) are not drawn; the roof shroud is a flat box, without the real one's grooves and
+  dark visor; the side panes are the kit's pitch; the PID batch's sides follow PID's usual scheme, not
+  a photograph; the distant model shows no PID blocks (a limit of the bus LOD); no stickers.
 
 ### Iveco Streetway (`veh-iveco-streetway`)
 

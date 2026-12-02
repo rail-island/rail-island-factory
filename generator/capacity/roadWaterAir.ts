@@ -110,6 +110,10 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-small-airplane": { seats: 3, source: "size: judged from a Cessna-type four-seat light aircraft (pilot + 3)" },
   "proc-vehicle-solaris-urbino-15": { seats: 130, source: "Solaris Urbino 15: about 130 passengers (Solaris)" },
   "proc-vehicle-sor-bn12": { seats: 100, source: "SOR BN 12: 26-40 seats and 75 standing (cs.wikipedia), 106-111 in all (pl.wikipedia); the two-door car about 100 (approx.)" },
+  "proc-vehicle-solaris-urbino-10": {
+    seats: 80, source: "Solaris Urbino 10,5: 23-32 seats (cs.wikipedia), about 80 in all (approx.); Urbino 8,9 LE: 21-29 seats and 35-43 standing (cs.wikipedia)",
+    variants: [{ params: { variant: "urbino89le" }, seats: 65 }],
+  },
   "proc-vehicle-sor-nb18": { seats: 150, source: "SOR NB 18 City: 41-57 seats and 84-110 standing (cs.wikipedia); Prague's about 150 (approx.)" },
   "proc-vehicle-sor-ns18": { seats: 136, source: "SOR TNS 18: 41 seats and 95 standing (cs.wikipedia); the NS 18 diesel about 150 (approx.)", variants: [{ params: { variant: "ns18" }, seats: 150 }] },
   "proc-vehicle-sor-ns12": { seats: 85, source: "SOR NS 12 electric: 29-35 seats (SOR brochure) and standing room; about 85 (approx.), the TNS 12 trolleybus alike" },

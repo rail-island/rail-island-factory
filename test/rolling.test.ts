@@ -82,6 +82,7 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     ["proc-vehicle-skoda-36bb", 0.96, 1, false],
     ["proc-vehicle-sor-icn95", 0.894, 1, false],
     ["proc-vehicle-solaris-trollino-24", 0.96, 3, true],
+    ["proc-vehicle-solaris-urbino-10", 0.96, 1, false],
   ] as const).map(([id, d, rear, articulated]) => {
     const pair = (k: number): string[] => [`wheel-rear-${k}-left`, `wheel-rear-${k}-right`];
     const front = ["wheel-front-left-spin", "wheel-front-right-spin"];
@@ -92,9 +93,15 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
   }),
 ];
 
+/** The vehicles whose wheel diameter depends on a parameter: the diameter of each parameter set. */
+const ROLLING_D: Record<string, (p: Record<string, string>) => number> = {
+  // the Urbino 8.9 LE runs on 17.5" wheels, the 10.5 on 22.5"
+  "proc-vehicle-solaris-urbino-10": (p) => (p.variant === "urbino89le" ? 0.8 : 0.96),
+};
+
 const COMBOS = ROLLING.flatMap((r) => {
   const d = DESIGNS.get(r.id)!;
-  return sample(paramCombinations(d.params)).map((p) => ({ ...r, p, label: `${r.id} ${JSON.stringify(p)}` }));
+  return sample(paramCombinations(d.params)).map((p) => ({ ...r, d: ROLLING_D[r.id]?.(p as Record<string, string>) ?? r.d, p, label: `${r.id} ${JSON.stringify(p)}` }));
 });
 
 const PALETTE = { a: { color: "#ff0000" }, b: { color: "#00ff00" } };

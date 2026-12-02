@@ -29,7 +29,9 @@ plain slabs:
   (`finish.name`), the bumper with the plate, its lamp and two red reflectors; with
   `finish.rearPlateOnLid` (a height) the plate and its lamp sit on the engine lid instead (the SOR NB 18).
   `finish.lampBezel` names the material of the nose's corner clusters' and the tail lamp
-  columns' housings (`frame` by default; the SOR NS 18's silver pods).
+  columns' housings (`frame` by default; the SOR NS 18's silver pods). With `back.rowLamps` the
+  lamp columns are left out for the design's own row of lamps low on the corners (the Solaris
+  Urbino 10.5 and 8.9 LE).
 - **the doors**: every door takes the spec's `door` style unless `perDoorStyle` (by the door's
   index in `doors`) gives it its own - the SOR BN 12's glazed single-leaf front door and its
   white centre door (cityBuses.ts `CitySpec.perDoorStyle`).
