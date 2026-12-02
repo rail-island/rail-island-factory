@@ -233,6 +233,50 @@ parameters: the PID livery the 2018-2019 cars wear.
   door leaves are the kit's sliding plug leaves (the real front door swings out); no second livery
   (the hired four-door cars of 2008 are gone); the side slogans and stickers are left out.
 
+### SOR NS 12 (`veh-sor-ns12`)
+
+`generator/prague/sorNs12.ts` (`SOR_NS12`), references `assets/sor-ns12/` (DPP ENS 12s 3017, 3021,
+3023, 3024; DPP TNS 12s 511 and 514; Brno's TNS 12 3068 side-on and DPP's earlier NS 12 electric
+4002 for the body only). SOR Libchavy's low-floor city bus of 2016 on (designed by Patrik Kotas, the
+NB 12's successor). A refined world bus (`detail: true`, own `extras`).
+
+- **Variants** `variant`: `ens12` ("ENS 12", default: the battery-electric bus, the NS 12 electric
+  renamed in 2025; DPP's 18 of 2025, Skoda Electric gear) and `tns12` ("TNS 12": the trolleybus on the
+  same body, DPP's four of 2023 taken from December 2025, 511-514): the trolley poles (bases 5.0 m
+  behind the nose, the lowered tips at 11 m) and their hooks at 10.3 m. Both in the current PID livery.
+- **Size** (SOR's NS 12 electric brochure): 12.0 m long, 2.55 m wide, 3.2 m over the roof's battery
+  fairing (the eave at 2.92 m, the fairing's edge rounding over above it); wheelbase 5.9 m with the
+  front axle 2.55 m behind the nose (a projective fit of the side photo of 3068 through the doors' centres
+  and the tail gave 2.48 m and a 5.99 m wheelbase), the rear axle driven; wheels 0.96 m.
+- **Doors**: three double doors 1.2 m wide on the right at 0.40-1.62, 4.71-5.95 and 9.61-10.81 m
+  (the brochure's floor plan at 74 px/m): ahead of the front axle, between the axles, behind the rear one.
+- **Face** (3017 head-on at about 240 px/m): black from the road to the dark roof cap; the deep
+  windscreen from 1.0 m to 2.84 m with the amber display at 2.42-2.66 m; light grey pillars (the kit's
+  `chrome` made matt by the livery) up both corners into grey lamp pods (the LED arc of seven dots,
+  two round head lamps, the fog lamp, the indicator); the grey smile across the face between the pods,
+  dipping to 0.55-0.75 m in the middle, its left half red with the dpp emblem, "pid" in red on the right
+  half; the SOR badge, the fleet number and the blue accessibility pictograms at the glass's foot; the
+  plate low in the black; ear mirrors.
+- **Sides** (PID): silver grey, the windows in a black band 1.08-2.52 m (glass 1.15-2.45 m), red blocks
+  low round the wheels (1.62-3.75 and 7.7-9.45 m), the fairing's red panels over them (2.56-2.89 m, their
+  edges leaning forward 0.15 m), the dark cap over the front 1.1 m with the silver swoosh at its edge,
+  the dark lower front behind the pillars on both sides, "pid" on the silver behind the front block.
+- **Tail** (3021): black above the lid (1.57 m) with the rear window, the fleet number and the SOR
+  badge; the grey lid and bumper with PID's red left half, black bumper corners, the plate on the lid;
+  grey lamp columns with three round red lamps; the amber (left) and red (right) roof-corner lamps; the
+  low dark box at the rear of the roof; a roof hatch at 6.6 m.
+- **Game**: ENS 12 13.5 t (approx.; 20 t gross published), 160 kW (the brochure's motor), 80 km/h;
+  TNS 12 13.0 t (approx.). OpenTTD 85 passengers (29-35 seated, approx.), introduced 2017 (TNS 12
+  2023). Sound: the converter's electric engine (soundTable.ts), both variants.
+- **Triangles**: 9,325 (ENS 12) and 9,483 (TNS 12) with the cabin, of the rigid bus's 10,000.
+- **Deviations**: the roof cap's dome is the kit's short raked cap with the cap painted dark (the
+  real one rounds down over the windscreen in a large curve); the windscreen is flat, not wrapped; the
+  pillars and the smile are flat panels, not the swept mouldings; the kit's lamp clusters and lamp
+  columns sit hidden under the pods and grey columns; door leaves are the kit's; the distant model loses
+  the short red blocks (the kit's LOD paints the colour over most of a side); the ENS 12's charging
+  collector (cs.wikipedia: charged from the trolleybus wire) is not seen on any photograph and not drawn;
+  the TNS 12's roof equipment beyond the poles is under the fairing and not drawn; weights estimated.
+
 ### `veh-skoda-52t` - Skoda 52T ForCity Plus
 
 `generator/prague/skoda52t.ts` (`SKODA_52T`), references `assets/skoda-52t/` (car 9503 on line 12,

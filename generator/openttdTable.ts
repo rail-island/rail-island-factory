@@ -665,6 +665,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-sor-nb18": pax(150, null, { presets: presets() }), // approx.
   "proc-vehicle-sor-ns18": pax(136, null, { variants: [at({ variant: "ns18" }, { capacity: 150 })], presets: presets(...each("variant", "ns18")) }), // TNS 18: 41 seats, 95 standing; NS 18 approx.
   "proc-vehicle-sor-bn12": pax(100, null, { presets: presets() }), // SOR: 26-40 seats and 75 standing; the two-door car about 100
+  "proc-vehicle-sor-ns12": pax(85, null, { presets: presets(...each("variant", "tns12")) }), // approx.
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
   "proc-vehicle-laz-695": pax(67, null, { presets: presets() }), // approx.
   "proc-vehicle-liaz-677": pax(110, null, { presets: presets() }),
