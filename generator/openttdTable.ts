@@ -663,6 +663,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-karosa-sm11": pax(100, null, { presets: presets(...each("livery", "csad")) }), // approx.
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-sor-nb18": pax(150, null, { presets: presets() }), // approx.
+  "proc-vehicle-skoda-36bb": pax(80, null, { variants: [at({ variant: "trolleybus" }, { capacity: 110 })], presets: presets(...each("variant", "trolleybus")) }), // cs.wikipedia: 36BB 28-33 seated + 49-52 standing, 36Tr 27 + 85
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
   "proc-vehicle-laz-695": pax(67, null, { presets: presets() }), // approx.
   "proc-vehicle-liaz-677": pax(110, null, { presets: presets() }),

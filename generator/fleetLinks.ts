@@ -1816,6 +1816,17 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: \u0160koda 29 T 7404 at Kamenn\u00e9 n\u00e1mestie.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_29_T_7404_at_Kamenn%C3%A9_n%C3%A1mestie.jpg" },
     { title: "Wikimedia Commons: 2018-06-24 \u0160koda 29T (7401) at Bratislava.jpg", url: "https://commons.wikimedia.org/wiki/File:2018-06-24_%C5%A0koda_29T_(7401)_at_Bratislava.jpg" },
   ],
+  "proc-vehicle-skoda-36bb": [
+    { title: "Wikipedia: \u0160koda 36BB", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_36BB" },
+    { title: "Wikipedia (trolleybus): \u0160koda 36Tr", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_36Tr" },
+    { title: "Wikimedia Commons: \u0160koda E'City 12.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_E%27City_12.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 36BB E City.png", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_36BB_E_City.png" },
+    { title: "Wikimedia Commons: \u0160koda 36Tr (509, Praha).png", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_36Tr_(509,_Praha).png" },
+    { title: "Wikimedia Commons: Praha, Palmovka, trolejbus \u0160koda 36Tr (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Palmovka,_trolejbus_%C5%A0koda_36Tr_(2).jpg" },
+    { title: "Wikimedia Commons: Praha, Palmovka, trolejbus \u0160koda 36Tr (5).jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Palmovka,_trolejbus_%C5%A0koda_36Tr_(5).jpg" },
+    { title: "Wikimedia Commons: Praha, Palmovka, trolejbus \u0160koda 36Tr (6).jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Palmovka,_trolejbus_%C5%A0koda_36Tr_(6).jpg" },
+    { title: "Wikimedia Commons: \u0160koda 36Tr, DPO 3758.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_36Tr,_DPO_3758.jpg" },
+  ],
   "proc-vehicle-skoda-52t": [
     { title: "Wikipedia: \u0160koda 52T", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_52T" },
     { title: "Wikimedia Commons: \u0160koda 52T, Hlubo\u010depy.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_52T,_Hlubo%C4%8Depy.jpg" },
