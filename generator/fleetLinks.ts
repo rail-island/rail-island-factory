@@ -1757,6 +1757,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: \u0160koda 14 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_14_T" },
     { title: "Wikimedia Commons: Praha, Ko\u0161\u00ed\u0159e, Tram \u0160koda 14T.JPG", url: "https://commons.wikimedia.org/wiki/File:Praha,_Ko%C5%A1%C3%AD%C5%99e,_Tram_%C5%A0koda_14T.JPG" },
     { title: "Wikimedia Commons: Skoda 14T 9149.JPG", url: "https://commons.wikimedia.org/wiki/File:Skoda_14T_9149.JPG" },
+    { title: "Wikimedia Commons: Přístaviště - Dvorce, Škoda 14T.jpg", url: "https://commons.wikimedia.org/wiki/File:P%C5%99%C3%ADstavi%C5%A1t%C4%9B_-_Dvorce,_%C5%A0koda_14T.jpg" },
+    { title: "Wikimedia Commons: Škoda 14T - 9132, 5.6.2023,Vojta Jelínek.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_14T_-_9132,_5.6.2023,Vojta_Jel%C3%ADnek.jpg" },
+    { title: "Wikimedia Commons: Škoda 14T 9150 s nátěrem PID.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_14T_9150_s_n%C3%A1t%C4%9Brem_PID.jpg" },
+    { title: "Wikimedia Commons: Roof Skoda 14T 9144 Branik.jpg", url: "https://commons.wikimedia.org/wiki/File:Roof_Skoda_14T_9144_Branik.jpg" },
   ],
   "proc-vehicle-skoda-14tr": [
     { title: "Wikipedia: \u0160koda 14Tr", url: "https://en.wikipedia.org/wiki/%C5%A0koda_14Tr" },

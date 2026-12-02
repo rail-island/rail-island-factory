@@ -24,7 +24,7 @@ standing room); exterior triangles at the defaults.
 | `veh-tatra-t4` | Tatra T4D | 1 | 14 x 2.2 x 3.06 | tatra | BB | diamond | 1435 | 1968 / 105 | 5,558 | unit: motorCar, trailer |
 | `veh-tatra-k2` | Tatra K2 | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1966 / 157 | 9,602 | livery: classic, modern |
 | `veh-tatra-t5c5` | Tatra T5C5 | 1 | 14.7 x 2.5 x 3.15 | angular | BB | diamond | 1435 | 1979 / 116 | 5,152 | - |
-| `veh-skoda-14t` | Skoda 14T | 5 | 31.2 x 2.46 x 3.46 | bulb, 2 cabs | BBB | arm | 1435 | 2005 / 202 | 8,534 | - |
+| `veh-skoda-14t` | Skoda 14T | 5 | 31.36 x 2.46 x 3.46 | bulb (own) | BBB | arm | 1435 | 2005 / 202 | 11,130 | livery: modern, original |
 | `veh-skoda-15t` | Skoda 15T ForCity | 4 | 31.6 x 2.46 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 210 | 15,620 | livery: prague, riga |
 | `veh-skoda-13t` | Skoda 13T | 5 | 32.4 x 2.46 x 3.47 | modern, 2 cabs | BBB | arm | 1435 | 2008 / 210 | 8,014 | - |
 | `veh-skoda-29t` | Skoda 29T | 5 | 31.6 x 2.46 x 3.55 | pointed | BBB | arm | 1435 | 2015 / 200 | 7,434 | - |
@@ -163,7 +163,19 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   screen band's foot and head (`noGasket` leaves it out), the wipers have arm and blade, the
   lamps a chrome reflector ring. A cab roof box takes a sixth figure, its `rake`: a fairing sloping down to
   the roof in two steps. The distant model keeps the shape but paints the cab in the body's
-  stack. These ten designs have their own noses (the reference photos in `assets/<name>/`):
+  stack. These designs have their own noses (the reference photos in `assets/<name>/`):
+  - `veh-skoda-14t`: the Porsche Design front of the one-way Prague car, the same shape at the
+    rear: a wide bowed face upright to the screen's foot at 1.45 m, the screen raked 0.6 m to
+    2.86 m under a rounded roof end, three lamps stacked at each corner, the strip over the
+    bumper, the A-pillars, the cab carried back to the driver's door (2.5-3.35 m); sections
+    8.23 / 4.7 / 3.1 / 4.7 / 8.23 m on 0.6 m joints, bogies under sections 1, 3 and 5 behind
+    the skirts, the single arm over section 1 behind the cab, doors on the right only (the
+    driver's door, two double doors in sections 2 and 4, a single door at the end of section 5).
+    The livery is a finish parameter on one layout: `modern` (from 2016: red skirt, silver, the
+    black window band, the red cant stripe and A-pillars, the black strip over the red bumper)
+    and `original` (2005-2016: red sides, silver ends, roof and doors; the cant stripe is red to
+    2.9 m where the real red stops near 2.78 m). The distant model paints the original's silver
+    ends red (the kit's distant model drops the cab stack);
   - `veh-skoda-15t`: the ForCity's near-upright screen with leaning corners under a rounded hood,
     the silver lamp band with paired head lamps, the red bumper with its black strip, the
     Prague livery corrected to the photographed red, silver and black, one wiper, mirrors;
