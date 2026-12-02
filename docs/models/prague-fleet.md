@@ -31,6 +31,8 @@ fleet's checks (test/worldFleet.test.ts) take the ids in this table as on the fl
 | SOR TNS 18 (trolleybus), SOR NS 18 | 15, 1 | `veh-sor-ns18` (this page) |
 | Skoda 36BB E'City 12, Skoda 36Tr T'City 12 (trolleybus) | 14, 1 | `veh-skoda-36bb` (this page) |
 | Skoda-Solaris 24 m trolleybus | 20 | `veh-solaris-trollino-24` (this page) |
+| Skoda 36BB E'City, Skoda 36Tr (trolleybus) | 15, 1 | `veh-skoda-36bb` (this page) |
+| Skoda-Solaris 24m (trolleybus, the Solaris Trollino 24 body) | 20 | `veh-solaris-trollino-24` (this page) |
 | Bozankaya SNG 12T (trolleybus) | 30 | `veh-bozankaya-sng12t` (this page) |
 | Iveco Crossway LE City 12M-14.5M | 14 | `veh-iveco-crossway` ([world-buses-2.md](world-buses-2.md)) |
 
@@ -362,6 +364,48 @@ bus (`detail: true`), no parameters: the PID livery only.
   stepped; the rear louvre is the kit's flat slats (the real one is a chevron); no stickers, web
   addresses or the cant panel's slogans; the distant model shows the black band but not the red blocks
   (the LOD paints whole-length bands only).
+
+### Skoda-Solaris 24m (`veh-solaris-trollino-24`)
+
+`generator/prague/solarisTrollino24.ts` (`SOLARIS_TROLLINO_24`), references `assets/solaris-trollino-24/`
+(DPP 401, 405, 407, 413, 414, 416, 420). The double-articulated battery trolleybus of line 59 to the
+airport (in service since 6 March 2024; 20 cars, 401-420, delivered 2023-2024; Bratislava has 16).
+The type is "Skoda-Solaris 24m" (cs.wikipedia; "Skoda-Solaris Trollino 24" in Bratislava, unofficially
+"Skoda 38Tr"): Solaris builds the Trollino 24 body (an Urbino IV with a third body), Skoda Electric
+in Plzen fits the BlueDrive traction gear and the batteries and completes the cars, so the fact table
+gives Skoda and `cz`. A refined world bus (`detail: true`), no parameters: DPP's PID livery only.
+The id keeps its draft name.
+
+- **Size** (cs.wikipedia): 24.7 m long, 2.55 m wide, 3.5 m over the lowered poles (the body's crown
+  3.0 m, the shoes at 3.5 m), floor 0.32 m; axles at 2.7, 8.6, 14.6 and 21.95 m (wheelbases 5.9 + 6.0
+  + 7.35 m, overhangs 2.7 / 2.75 m), the second and third driven (2 x 160 kW).
+- **Bodies**: three, the joints' middles at 10.3 and 17.2 m (1-D projective fits over the nose, the
+  axles and the tail on the left-rear photographs of 401 and 413): 0-9.9, 10.7-16.8, 17.6-24.7 m.
+- **Doors**: five double doors on the right, from a projective fit on the right-side photo of 407:
+  0.3-1.55, 5.25-6.5 (front body), 12.0-13.25 (middle body, ahead of its axle), 19.6-20.85 and
+  23.0-24.25 m (rear body, either side of the last axle). None on the left.
+- **Livery** (head-on photos of 416 and 420, 161-171 px/m): the Urbino IV face black from 0.97 m to
+  the roof (the windscreen 1.08-2.83 m, the display behind its top), the lower 25 % light grey with
+  PID's red block on the left half (0.14 m left of the middle to 0.25 m from the corner), lamp
+  clusters at 0.56-0.68 m with dark sweeps down and in to the foot, "pid", the pictograms, the
+  Solaris oval and the Skoda name on the grey, the fleet number on the red; the face's black runs round
+  the corners to the front door. The sides light grey, the glazing in a black band from 1.18 m to the
+  eave, red blocks round the four arches from the skirt to the band (1.72-3.62, 7.82-9.42,
+  13.82-15.4, 21.18-22.75 m, both sides), silver bellows. The tail black from 1.72 m with the rear
+  window and the warnings, PID's red left half under it with the long-vehicle plate.
+- **Roof**: the louvred air-conditioning unit behind the face; white fairings over the batteries and
+  the traction gear on the front body (2.05-9.75 m) and the middle body (10.85-16.65 m), with
+  "Prazska integrovana doprava" and leaning red stripes (3.3-4.2 and 8.6-9.45 m; 13.7-15.0 m); the
+  rear body's short fairing (17.75-18.2 m), then the poles' base at 18.95 m (the kit's `trolley`; the
+  photographs show the poles on the rear body, not the front one), the retrievers' drums ahead of it,
+  the converter's low box under the lowered poles and the rack with the hooks over the tail.
+- **Game**: 38 t empty, 320 kW, 70 km/h; 180 passengers (52-60 seated + 100-127 standing).
+- **Triangles**: 14,397 exterior (budget 20,000, two joints), 948 interior, 254 distant (300).
+- **Deviations**: the first and fourth axles both steer on the real car, the kit steers the first
+  only; the windscreen is flat and the face's lower edge straight (the real one waves slightly); the
+  fairings are boxes inset 0.13 m from the side (the real ones run up from the side in a curve); the
+  door leaves are the kit's; the tail's lamp columns are the kit's (the real lamps are a row of round
+  lenses at 0.62 m); the ropes from the retrievers are not drawn (world-buses-detail.md, `trolleyGear`).
 
 ### `veh-skoda-52t` - Skoda 52T ForCity Plus
 

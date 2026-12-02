@@ -634,6 +634,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-ikarus-260": pax(100, null, { presets: presets(...each("livery", "bkv")) }), // approx.
   "proc-vehicle-ikarus-280": pax(160, null, { presets: presets(...each("livery", "bkv")) }), // approx.
   "proc-vehicle-solaris-trollino": pax(150, null, { presets: presets() }), // approx.
+  "proc-vehicle-solaris-trollino-24": pax(180, null, { presets: presets() }), // cs.wikipedia: 52-60 seated + 100-127 standing; DPP: about 180
   "proc-vehicle-gillig-low-floor": pax(75, null, { presets: presets() }), // approx.
   "proc-vehicle-new-flyer-xcelsior": pax(80, null, { variants: [at({ length: "60" }, { capacity: 120 })], presets: presets(...each("length", "60")) }), // approx.
   "proc-vehicle-mci-d4505": pax(57, null, { presets: presets() }),
