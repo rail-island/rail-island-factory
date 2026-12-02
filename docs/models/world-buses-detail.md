@@ -25,7 +25,9 @@ plain slabs:
 - **the tail** (`detailedRear`): the rear window with a third brake lamp over it, the engine
   flap's seam, louvres and latches, the lamp columns in housings, the maker's name
   (`finish.name`), the bumper with the plate, its lamp and two red reflectors; with
-  `finish.rearPlateOnLid` (a height) the plate and its lamp sit on the engine lid instead (the SOR NB 18).
+  `finish.rearPlateOnLid` (a height) the plate and its lamp sit on the engine lid instead (the SOR NB 18);
+  with `back.rowLamps` the lamp columns are left out for the design's own row of lamps low on the
+  corners (the Solaris Urbino 10.5 and 8.9 LE).
 
 A design's own fittings are its `extras` (`worldBusRefined.ts`), drawn after the kit's,
 with a small toolkit: roof hatches, rain gutters, louvres, hinged flaps with handles, side
