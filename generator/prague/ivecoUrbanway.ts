@@ -23,8 +23,8 @@ export const URBANWAY_PARAMS: readonly ParamSpec[] = [
   { name: "livery", title: "Livery", default: "dpp", values: [{ value: "dpp", title: "Prague DPP" }, { value: "dpmb", title: "Brno DPMB" }] },
 ];
 
-/** PID white, PID red, the lip's silver. */
-const URBANWAY_WHITE = "#eceded";
+/** PID white (a light grey in daylight), PID red, the lip's silver. */
+const URBANWAY_WHITE = "#dfe1e3";
 const URBANWAY_RED = "#e2141c";
 const URBANWAY_LIP = "#9fa4aa";
 
@@ -41,7 +41,8 @@ const pidBlocks = (long: boolean): Array<[number, number]> =>
 
 /** The side paint of a livery: PID's red blocks with the white line through them and the cant rail's stripes, or Brno's red skirt. */
 function urbanwayPaint(long: boolean, length: number, dpp: boolean): Band[] {
-  const glass: Band = [-1, length - 0.2, URBANWAY_SILL - 0.04, URBANWAY_HEAD + 0.04, "band"];
+  // the dark band along the sides only: the face below the windscreen keeps the body colour
+  const glass: Band = [0.3, length - 0.2, URBANWAY_SILL - 0.04, URBANWAY_HEAD + 0.04, "band"];
   if (!dpp) return [[-1, length + 1, 0.2, 0.78, "red"], glass];
   const out: Band[] = [];
   for (const [u0, u1] of pidBlocks(long)) {
@@ -65,8 +66,8 @@ export function urbanwaySpec(p?: ParamValues): WorldBusSpec {
     length, height: URBANWAY_ROOF, axles, doors, rake: 0.16,
     ...(long ? { bodies: twoBodies(length, 9.8) } : {}),
     livery: dpp
-      ? { body: URBANWAY_WHITE, red: URBANWAY_RED, skirt: URBANWAY_WHITE, band: "#15181c", pod: URBANWAY_WHITE, lip: URBANWAY_LIP, mesh: "#b4b8bc", bumper: "#26282b" }
-      : { body: "#f1f1ef", red: "#d71e28", skirt: "#d71e28", band: "#15181c", pod: "#f1f1ef", lip: URBANWAY_LIP, mesh: "#b4b8bc", bumper: "#26282b" },
+      ? { body: URBANWAY_WHITE, red: URBANWAY_RED, skirt: URBANWAY_WHITE, band: "#2e3238", pod: URBANWAY_WHITE, lip: URBANWAY_LIP, mesh: "#b4b8bc", bumper: "#26282b" }
+      : { body: "#f1f1ef", red: "#d71e28", skirt: "#d71e28", band: "#2e3238", pod: "#f1f1ef", lip: URBANWAY_LIP, mesh: "#b4b8bc", bumper: "#26282b" },
     // the hybrid: air conditioning over the front section, the batteries and the
     // cooling over the rear one; the CNG buses' tanks over both sections
     roof: dpp
@@ -82,8 +83,8 @@ export function urbanwaySpec(p?: ParamValues): WorldBusSpec {
     pitch: 1.55,
     paint: urbanwayPaint(long, length, dpp),
     // the tall windscreen, the display behind its top
-    screen: { y0: 1.1, y1: eave - 0.04, half: 1.275 - 0.1, sign: [eave - 0.3, eave - 0.08] },
-    lamps: { kind: "corner", y0: 0.52, y1: 0.76, w: 0.4 },
+    screen: { y0: 1.25, y1: eave - 0.04, half: 1.275 - 0.1, sign: [eave - 0.3, eave - 0.08] },
+    lamps: { kind: "corner", y0: 0.62, y1: 0.88, w: 0.42 },
     // no grille: the silver lip carries the name (extras)
     grille: undefined,
     // the dark upper tail with the route display, the lamp columns' foot; the engine's mesh is drawn on the right half (extras)
@@ -101,20 +102,20 @@ function urbanwayExtras(c: CityCtx, s: WorldBusSpec, long: boolean, dpp: boolean
     const m = c.m();
     const f = c.frame;
     // the silver lip across the nose under the windscreen, the maker's name on it
-    endSlab(m, "lip", f, 1, -0.92, 0.92, 0.86, 1.02, 0.012);
-    endSlab(m, "lip", f, 1, -0.7, 0.7, 0.82, 0.86, 0.012);
-    endLettering(m, f, 1, -0.3, 0.3, 0.9, 0.07, 0.02, "frame");
+    endSlab(m, "lip", f, 1, -0.92, 0.92, 1.04, 1.19, 0.012);
+    endSlab(m, "lip", f, 1, -0.7, 0.7, 1.0, 1.04, 0.012);
+    endLettering(m, f, 1, -0.3, 0.3, 1.08, 0.07, 0.02, "frame");
     // the daytime lamps' strips over the clusters
-    for (const sd of [-1, 1]) endSlab(m, "lampHead", f, 1, sd > 0 ? hw - 0.5 : -hw + 0.12, sd > 0 ? hw - 0.12 : -hw + 0.5, 0.8, 0.83, 0.018);
+    for (const sd of [-1, 1]) endSlab(m, "lampHead", f, 1, sd > 0 ? hw - 0.5 : -hw + 0.12, sd > 0 ? hw - 0.12 : -hw + 0.5, 0.9, 0.93, 0.018);
     // the dark recess low in the bumper round the plate, the fog lamps either side
     endSlab(m, "bumper", f, 1, -0.62, 0.62, 0.33, 0.49, 0.008);
     for (const sd of [-1, 1]) endLamp(m, "lampHead", f, 1, sd * (hw - 0.28), 0.4, 0.04, 0.02, "frame", 10);
     if (dpp) {
       // PID's red half on the left, from under the lip to the bumper, the fleet number on it; the operator's name on the white
-      endSlab(m, "red", f, 1, -hw + 0.5, -0.18, 0.5, 1.07, 0.004);
+      endSlab(m, "red", f, 1, -hw + 0.5, -0.18, 0.5, 1.22, 0.004);
       endSlab(m, "red", f, 1, -hw + 0.5, -0.18, 0.345, 0.5, 0.004);
-      endLettering(m, f, 1, -0.7, -0.32, 0.62, 0.07, 0.01, "body");
-      endLettering(m, f, 1, 0.42, 0.68, 0.62, 0.07, 0.01, "red");
+      endLettering(m, f, 1, -0.7, -0.32, 0.7, 0.07, 0.01, "body");
+      endLettering(m, f, 1, 0.42, 0.68, 0.7, 0.07, 0.01, "red");
     } else {
       endSlab(m, "red", f, 1, -hw + 0.05, hw - 0.05, 0.345, 0.52, 0.004);
     }

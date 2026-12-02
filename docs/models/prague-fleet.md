@@ -53,11 +53,11 @@ Tatra T4 and T3 Coupe, and service cars.
 - **Size** 2.55 m wide, body crown 2.92 m, the hybrid's rear roof pod to 3.39 m (published
   3.393 m); the published 17.91 m, wheelbases 5.355 + 6.675 m and overhangs 2.71 / 3.17 m
   (fr.wikipedia's technical table), plus about 6 cm for the 2024 face.
-- **The face** (2024 facelift): the tall windscreen with the display behind its top, the silver
-  lip with the maker's name under it, corner clusters of two round lenses with the daytime strip
-  over them, the dark recess round the plate, fog lamps; PID's red half on the left from the lip
+- **The face** (2024 facelift): the windscreen from 1.25 m (its frame from 1.21 m, about the lower 35 % of the face below it) with the display behind its top, the silver
+  lip with the maker's name under it (1.0-1.19 m), corner clusters of two round lenses at 0.62-0.88 m with the daytime strip
+  over them, the dark recess round the plate, fog lamps; PID's red half on the left (the right as seen from ahead) from the screen
   to the bottom with the fleet number, "pid" on the white half.
-- **The sides**: glazing 1.2-2.56 m in a dark band, red blocks round the wheels (1.95-4.64,
+- **The sides**: glazing 1.2-2.56 m in a dark band along the sides only (the face keeps the body colour under the windscreen), white a light grey (#dfe1e3) as in daylight, red blocks round the wheels (1.95-4.64,
   6.9-9.35 and 13.19-15.67 m from the nose on the 18M) with a white line through them at 0.66-0.71 m,
   red stripes on the white cant rail over each block (2.64-2.77 m), measured on a 1-D projective
   fit of the side photo of 5518 (axles and tail).
@@ -66,9 +66,9 @@ Tatra T4 and T3 Coupe, and service cars.
   corners; roof hatches and the exhaust stack at the rear left.
 - **Game** 16.7 t (12M 11.5 t), 210 kW, 80 km/h; OpenTTD 130 passengers (12M 100); country `fr`
   like the Iveco Crossway.
-- **Triangles** 10,776 (18M DPP), 9,874 (18M Brno), 7,538 (12M DPP), 6,798 (12M Brno); budget
+- **Triangles** 10,708 (18M DPP), 9,806 (18M Brno), 7,470 (12M DPP), 6,730 (12M Brno); budget
   15,000 jointed, 10,000 rigid.
-- **Deviations**: the window pillars are hidden in the dark band as on the other world buses; the
+- **Deviations**: the dark band (a lighter grey than the panes) shows the panes but no light frames; the
   lamp clusters are the kit's rectangles, not the facelift's swept shape; the rear plate under the
   dark panel is flat, not a V; the rear roof pod is centred where the real one sits to the right;
   no stickers or web addresses; Prague runs no 12M Urbanway (the 12M carries the same livery);
