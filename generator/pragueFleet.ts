@@ -16,6 +16,7 @@ import { SOR_NB18 } from "./prague/sorNb18.ts";
 import { SOR_NS18 } from "./prague/sorNs18.ts";
 import { SOR_BN12 } from "./prague/sorBn12.ts";
 import { SOR_NS12 } from "./prague/sorNs12.ts";
+import { SOR_ICN95 } from "./prague/sorIcn95.ts";
 import { SKODA_52T } from "./prague/skoda52t.ts";
 import { TATRA_T3RP } from "./prague/tatraT3rp.ts";
 import { SKODA_36BB } from "./prague/skoda36bb.ts";
@@ -35,6 +36,7 @@ export const PRAGUE_BUS_SPECS: readonly WorldBus[] = [
   SOR_BN12,
   SOR_NS12,
   SKODA_36BB,
+  SOR_ICN95,
 ];
 
 /** Each vehicle's designs with the module that defines it (the build cache's key, generate.ts). */
@@ -46,6 +48,7 @@ export const PRAGUE_FAMILIES: ReadonlyArray<{ designs: ProceduralDesign[]; sourc
   { designs: [worldBusDesign(SOR_BN12)], source: "prague/sorBn12.ts" },
   { designs: [worldBusDesign(SOR_NS12)], source: "prague/sorNs12.ts" },
   { designs: [worldBusDesign(SKODA_36BB)], source: "prague/skoda36bb.ts" },
+  { designs: [worldBusDesign(SOR_ICN95)], source: "prague/sorIcn95.ts" },
   { designs: [tramDesign(SKODA_52T)], source: "prague/skoda52t.ts" },
   { designs: [tramDesign(TATRA_T3RP)], source: "prague/tatraT3rp.ts" },
 ];

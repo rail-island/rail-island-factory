@@ -112,6 +112,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-sor-nb18": { seats: 150, source: "SOR NB 18 City: 41-57 seats and 84-110 standing (cs.wikipedia); Prague's about 150 (approx.)" },
   "proc-vehicle-sor-ns18": { seats: 136, source: "SOR TNS 18: 41 seats and 95 standing (cs.wikipedia); the NS 18 diesel about 150 (approx.)", variants: [{ params: { variant: "ns18" }, seats: 150 }] },
   "proc-vehicle-sor-ns12": { seats: 85, source: "SOR NS 12 electric: 29-35 seats (SOR brochure) and standing room; about 85 (approx.), the TNS 12 trolleybus alike" },
+  "proc-vehicle-sor-icn95": { seats: 60, source: "SOR ICN 9,5: 25-29 seats (SOR data sheet); with standing about 60 (approx.)" },
   "proc-vehicle-stanserhorn-cabrio": { seats: 60, source: "CabriO: 60 passengers, 30 on the open deck (Stanserhorn-Bahn)" },
   "proc-vehicle-sugarloaf-bondinho": { seats: 65, source: "Bondinho Pao de Acucar: 65 passengers per car (approx.)" },
   "proc-vehicle-tatra-500-hb": { seats: 45, source: "Tatra 500 HB: about 45 passengers (approx.)" },

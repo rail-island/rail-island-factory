@@ -26,7 +26,7 @@ fleet's checks (test/worldFleet.test.ts) take the ids in this table as on the fl
 | Iveco Urbanway 18M Hybrid | 71 | `veh-iveco-urbanway` (this page) |
 | SOR BN 12 | 51 | `veh-sor-bn12` (this page) |
 | Solaris Urbino 10.5, 8.9 LE | 40, 39 | `veh-solaris-urbino-10` (this page) |
-| SOR ICN 9.5 | 20 | `veh-sor-icn95` (this page) |
+| SOR ICN 9,5 | 20 | `veh-sor-icn95` (this page) |
 | SOR ENS 12, SOR TNS 12 (trolleybus) | 18, 4 | `veh-sor-ns12` (this page) |
 | SOR TNS 18 (trolleybus), SOR NS 18 | 15, 1 | `veh-sor-ns18` (this page) |
 | Skoda 36BB E'City 12, Skoda 36Tr T'City 12 (trolleybus) | 14, 1 | `veh-skoda-36bb` (this page) |
@@ -316,6 +316,52 @@ NB 12's successor). A refined world bus (`detail: true`, own `extras`).
   the short red blocks (the kit's LOD paints the colour over most of a side); the ENS 12's charging
   collector (cs.wikipedia: charged from the trolleybus wire) is not seen on any photograph and not drawn;
   the TNS 12's roof equipment beyond the poles is under the fairing and not drawn; weights estimated.
+
+### SOR ICN 9.5 (`veh-sor-icn95`)
+
+`generator/prague/sorIcn95.ts`, references `assets/sor-icn95/` (DPP 2087 from the right and from the
+front left; the Brno sister car DPMB 7531 square-on from the left). The real type is the "SOR ICN 9,5":
+SOR's low-entry midibus on its ICN intercity body (prototype 2022, series from 2023), which Prague runs
+as a city bus - 20 cars from 2023 (2081-2100) that replaced the SOR BN 8,5 midibuses. A refined world
+bus (`detail: true`), no parameters: the PID livery only.
+
+- **Size** (SOR's data sheet): 9.55 m long, 2.525 m wide (not 2.55), 3.12 m high over the air
+  conditioning (body crown 2.93 m, eave 2.86 m), 285/70 R 19.5 tyres (0.447 m radius); the front axle
+  steered, the rear driven (FPT NEF 6.7 at the rear). The data sheet gives a 4.30 m wheelbase, but both
+  near-orthographic side photos (2087 by a projective fit, 7531 at 100 px/m, its height check agreeing
+  with the published 3.12 m) put the hubs 4.46 m apart over the 9.55 m body: axles at 2.42 and 6.88 m
+  from the nose (overhangs 2.42 / 2.67 m), as photographed.
+- **Doors** (right): the single-leaf front door ahead of the front axle (0.26-1.25 m; 800 mm published)
+  and the double middle door between the axles (3.74-5.13 m; 1,200 mm), the low floor between them.
+- **Windows**: the panes between the left side's pillars (1.5, 3.05, 4.0, 5.25, 6.82, 8.37 m), the
+  glazing 1.40-2.60 m in a black band 1.36-2.64 m whose rear end follows the last window's raked edge
+  in four steps (9.03 m at the foot to 9.46 m at the head).
+- **Livery**: PID light grey; red blocks from the skirt to the glazing round the wheels with red stripes
+  on the cant panel over them - right side 1.25-2.9 and 5.14-7.0 m, left side 1.5-3.13 and 5.4-7.21 m
+  (each side measured; the shared parts are paint, each side's own ends `sideSlab` patches); a dark
+  rubbing strip at 0.985-1.025 m along both sides.
+- **The face** (front three-quarter of 2087): the windscreen from 1.40 m nearly to the eave with the
+  amber display behind its top; black from the windscreen's foot down to the lip at 1.12 m (the dark
+  band behind the nose's rounded corners), the fleet number and PID's blue pictograms on it; the light
+  lip 0.92-1.12 m stepping up over the lamp pods to the corners; the grey lamp pods round the kit's
+  clusters (0.64-1.04 m); PID's red on the left half of the lower face (z -0.86 to +0.15 m) with the DPP
+  emblem, "pid" in red on the grey, SOR's badge, the plate and fog lamps. Heights as shares of the face
+  (0.3-2.93 m): lower face 23 %, lip 8 %, black mask 11 %, glass 55 %.
+- **The tail**: the rear window 1.95-2.66 m with the route number, the louvre band 1.56-1.84 m, PID's red
+  on the left half to 1.45 m with the fleet number, the plate on the engine lid at 1.0 m, lamp columns
+  up the corners from 0.9 m, marker lamps at the roof's corners.
+- **Fittings**: the air conditioning over 5.4-8.0 m, a hatch ahead of it, the engine louvre low on the
+  right behind the rear arch with a service flap, the left's cooling louvre and the vents at the rear
+  corner, ear mirrors.
+- **Game**: 9.2 t (kerb, cs.wikipedia), 184 kW, 100 km/h (design speed); 60 passengers (25-29 seats,
+  the standing places taken, approx.).
+- **Triangles**: 8,937 exterior (budget 10,000), interior 404; distant model 82.
+- **Deviations**: the face is the kit's upright face with a plan chamfer, not the real bulging lower face
+  and wrapped windscreen; the lip and the pods are stepped slabs, not the real swept curves; the lamp
+  clusters are the kit's rectangles with an amber indicator outside; the rear window's raked edge is
+  stepped; the rear louvre is the kit's flat slats (the real one is a chevron); no stickers, web
+  addresses or the cant panel's slogans; the distant model shows the black band but not the red blocks
+  (the LOD paints whole-length bands only).
 
 ### `veh-skoda-52t` - Skoda 52T ForCity Plus
 
