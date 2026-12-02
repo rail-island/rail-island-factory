@@ -232,17 +232,83 @@ export function skoda15tSpec(p?: ParamValues): WorldTramSpec {
   });
 }
 
-export function skoda13tSpec(): WorldTramSpec {
-  const l = lay([7.6, 4.6, 6.4, 4.6, 7.6], 0.4);
+export const SKODA_13T_PARAMS: readonly ParamSpec[] = [liveryParam(["modern", "Modern"], ["original", "Original"])];
+
+/**
+ * The 13T's two Brno liveries (a shape parameter: their paint layouts differ). `modern`, the "drak" scheme
+ * the cars get at their overhaul from 2021 (car 1902): white, the red skirt, the red cant over
+ * the windows and the red section ends, the face white over a deep red bumper with the red
+ * A-pillars. `original` (2008-): silver, the white panel under the windows with the red band
+ * through it, silver doors; the face silver with the red stripe under the screen and the red
+ * bumper band, the A-pillars black.
+ */
+const SKODA_13T_LIVERIES: Record<string, { colors: Record<string, string>; paint: WorldTramSpec["paint"]; ends: WorldTramSpec["paint"]; cab: WorldTramSpec["paint"] }> = {
+  modern: {
+    colors: {
+      skirt: "#d5222b", body: "#f4f4f2", top: "#d5222b", face: "#f4f4f2", cabSkirt: "#d5222b", strip: "#d5222b",
+      pillar: "#d5222b", frame2: "#d5222b", lamp: "#e4e5e6", doorLeaf: "#eeeeec", roof: "#dfe1e2",
+    },
+    paint: [[0.6, "skirt"], [2.72, "body"], [3.6, "top"]],
+    ends: [[3.6, "top"]],
+    cab: [[0.8, "cabSkirt"], [3.6, "face"]],
+  },
+  original: {
+    colors: {
+      skirt: "#b5b8bb", white: "#f2f2f0", red: "#d3222b", body: "#b9bcbf", face: "#bcbfc2", cabSkirt: "#d3222b", strip: "#d3222b",
+      pillar: "#1d1e21", frame2: "#d3222b", lamp: "#b9bcbf", doorLeaf: "#a9acaf", roof: "#b2b5b8",
+    },
+    paint: [[0.45, "skirt"], [0.62, "white"], [1.12, "red"], [1.26, "white"], [3.6, "body"]],
+    ends: [[3.6, "body"]],
+    cab: [[0.6, "face"], [0.76, "cabSkirt"], [1.31, "face"], [1.42, "strip"], [3.6, "face"]],
+  },
+};
+
+/**
+ * The Skoda 13T, Brno's "Elektra" (Czech Wikipedia "Skoda 13T"): the 14T's body for Brno, the same
+ * Porsche Design ends, sections, doors and running gear (SKODA_14T_NOSE and SKODA_14T_REAR); only the
+ * first door leads into the saloon instead of the cab, and the liveries are Brno's.
+ */
+export function skoda13tSpec(p?: ParamValues): WorldTramSpec {
+  const v = SKODA_13T_LIVERIES[resolveParams(SKODA_13T_PARAMS, p).livery!]!;
+  const modern = v === SKODA_13T_LIVERIES.modern;
+  const l = lay(SKODA_14T_SECTIONS, 0.6);
   return lowFloor({
-    sections: [7.6, 4.6, 6.4, 4.6, 7.6], width: 2.46, height: 3.47, front: "modern",
-    doors: [[2.15, 3.45], ...secDoors(l, 1.3, [1, 1.65], [2, 0.25], [3, 1.65]), [l.at(4, 4.2), l.at(4, 5.5)]],
-    trucks: bogies(1.8, l.at(0, 5.1), l.mid(2), l.at(4, 2.5)),
-    collector: arm(l.mid(2) + 0.8),
-    // Brno's red and white
-    colors: { skirt: "#d3242c", body: "#f3f3f1" },
-    paint: [[0.95, "skirt"], [3.6, "body"]],
-    roofBoxes: [[0.8, 7.0, 0.95, 0.36, "body"], [25.8, 32.0, 0.95, 0.36, "body"]],
+    sections: SKODA_14T_SECTIONS, gap: 0.6, width: 2.46, height: 3.46, front: "bulb", doubleEnded: false,
+    // one-way, six doors on the right only (photo of 1928): a single door behind the cab, two double
+    // doors in each suspended section (2 and 4), a single door at the end of section 5
+    doors: [[2.5, 3.35], ...secDoors(l, 1.3, [1, 0.3], [1, 3.1], [3, 0.3], [3, 3.1]), [l.at(4, 5.4), l.at(4, 6.35)]],
+    // fixed powered bogies under the odd sections (1, 3, 5), behind the skirts
+    trucks: bogies(1.8, l.at(0, 5.6), l.mid(2), l.at(4, 2.6)),
+    // the single arm over section 1 just behind the cab (photos of 1901, 1913, 1928)
+    collector: arm(3.8),
+    // two long panes a side in the end sections (the left side's blank panel opposite the first door not drawn),
+    // three short ones in sections 2 and 4 and two in section 3 on the left (photos of 1902 and 1913)
+    pitch: 2.1,
+    colors: { ...v.colors, equip: "#5b5f63", bellows: "#8d9094" },
+    paint: v.paint,
+    roofBoxes: [
+      [1.2, 2.5, 0.55, 0.3, "equip", 0.35], [5.0, 7.9, 0.62, 0.22, "equip", 0.2],
+      [l.at(1, 0.4), l.at(1, 4.3), 0.6, 0.2, "equip", 0.2], [l.at(2, 0.3), l.at(2, 2.8), 0.6, 0.24, "equip", 0.2],
+      [l.at(3, 0.4), l.at(3, 4.3), 0.6, 0.2, "equip", 0.2], [l.at(4, 0.4), l.at(4, 4.4), 0.62, 0.24, "equip", 0.2],
+    ],
+    over: {
+      skirted: true, windows: [1.28, 2.62], sectionPitch: [2.1, 1.45, 1.45, 1.45, 2.1],
+      // the section ends at the joints: red in the drak scheme, the silver strip behind the white panel in the original
+      jointEndPaint: { width: modern ? 0.2 : 0.12, stack: v.ends },
+      frontShape: SKODA_14T_NOSE, rearShape: SKODA_14T_REAR, screen: [1.45, 2.86], sign: 0.3,
+      cabPaint: v.cab,
+      nose: {
+        // three lamps stacked in a housing at each corner, the bumper rail, the A-pillars
+        heads: [[1.2, 0.84, 0.055], [1.06, 0.84, 0.055]], tails: [[0.92, 0.84, 0.05]], housing: "lamp",
+        bumper: modern ? [0.62, 0.8, "strip", 0.03] : [0.6, 0.76, "strip", 0.03], pillars: [1.0], pillarPaint: "pillar",
+        // the drak scheme's red line from the bumper's corner up the A-pillar to the roof
+        ...(modern ? { pillarFoot: [0.82, 0.93] as const, pillarHead: 2.84 } : {}),
+        wipers: [0.2], wiperLength: 1.05, mirrors: "arm", mirrorY: 2.4,
+        route: modern ? "9" : "2",
+        number: modern ? ["1902", 0.45, 1.05, 0.12, "frame2"] : ["1928", -0.32, 0.95, 0.12, "frame2"],
+        ...(modern ? {} : { badges: [[1.17, 0, 0.07, "pillar"]] as const }),
+      },
+    },
   });
 }
 
@@ -1277,8 +1343,8 @@ export function skoda14t(p?: ParamValues): MeshBuilder { return worldTram(skoda1
 export function skoda14tLod(p?: ParamValues): MeshBuilder { return lod(skoda14tSpec(p)); }
 export function skoda15t(p?: ParamValues): MeshBuilder { return worldTram(skoda15tSpec(p)); }
 export function skoda15tLod(p?: ParamValues): MeshBuilder { return lod(skoda15tSpec(p)); }
-export function skoda13t(): MeshBuilder { return worldTram(skoda13tSpec()); }
-export function skoda13tLod(): MeshBuilder { return lod(skoda13tSpec()); }
+export function skoda13t(p?: ParamValues): MeshBuilder { return worldTram(skoda13tSpec(p)); }
+export function skoda13tLod(p?: ParamValues): MeshBuilder { return lod(skoda13tSpec(p)); }
 export function skoda29t(): MeshBuilder { return worldTram(skoda29tSpec()); }
 export function skoda29tLod(): MeshBuilder { return lod(skoda29tSpec()); }
 export function skoda10t(p?: ParamValues): MeshBuilder { return worldTram(skoda10tSpec(p)); }
@@ -1414,7 +1480,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("tatra-t5c5", "Tatra T5C5", tatraT5c5Spec, tatraT5c5, tatraT5c5Lod, g(18.0, 176, 65)),
   T("skoda-14t", "Skoda 14T", skoda14tSpec, skoda14t, skoda14tLod, g(39.0, 540, 60), { params: SKODA_14T_PARAMS, finishParams: ["livery"] }),
   T("skoda-15t", "Skoda 15T ForCity", skoda15tSpec, skoda15t, skoda15tLod, g(41.0, 600, 60), { params: SKODA_15T_PARAMS, finishParams: ["livery"] }),
-  T("skoda-13t", "Skoda 13T", skoda13tSpec, skoda13t, skoda13tLod, g(39.0, 540, 70)),
+  T("skoda-13t", "Skoda 13T", skoda13tSpec, skoda13t, skoda13tLod, g(39.0, 540, 70), { params: SKODA_13T_PARAMS }),
   T("skoda-29t", "Skoda 29T", skoda29tSpec, skoda29t, skoda29tLod, g(40.0, 600, 70)),
   T("skoda-10t", "Skoda 10T", skoda10tSpec, skoda10t, skoda10tLod, g(28.8, 360, 70), { params: SKODA_10T_PARAMS, finishParams: ["livery"] }),
   T("vario-lf", "Vario LF", varioLfSpec, varioLf, varioLfLod, g(19.0, 320, 60)),

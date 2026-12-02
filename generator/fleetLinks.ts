@@ -1760,6 +1760,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-skoda-13t": [
     { title: "Wikipedia: \u0160koda 13 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_13_T" },
     { title: "Wikimedia Commons: Tram 13T Brno(1).jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_13T_Brno(1).jpg" },
+    { title: "Wikimedia Commons: Brno, Mendlovo náměstí, Škoda 13T č. 1913.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Mendlovo_n%C3%A1m%C4%9Bst%C3%AD,_%C5%A0koda_13T_%C4%8D._1913.jpg" },
+    { title: "Wikimedia Commons: Brno, Škoda 13T č. 1902.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0koda_13T_%C4%8D._1902.jpg" },
+    { title: "Wikimedia Commons: 2017-08-15 CZ Brno-střed, Nádražní, Škoda 13T 1928 linka 2 (48481959041).jpg", url: "https://commons.wikimedia.org/wiki/File:2017-08-15_CZ_Brno-st%C5%99ed,_N%C3%A1dra%C5%BEn%C3%AD,_%C5%A0koda_13T_1928_linka_2_(48481959041).jpg" },
   ],
   "proc-vehicle-skoda-14t": [
     { title: "Wikipedia: \u0160koda 14 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_14_T" },
