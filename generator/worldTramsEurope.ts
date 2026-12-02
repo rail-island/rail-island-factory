@@ -1658,17 +1658,117 @@ export function budapestGanzUvSpec(): WorldTramSpec {
   });
 }
 
-export function skoda16tSpec(): WorldTramSpec {
-  const l = lay([7.4, 4.4, 6.0, 4.4, 7.4], 0.4);
+export const SKODA_16T_PARAMS: readonly ParamSpec[] = [liveryParam(["modern", "Modern"], ["original", "Original"])];
+
+/**
+ * The 16T's sections (metres) between 0.7 m joints: 30.25 m over the bodies (Skoda's published length).
+ * Not the 14T's: short end sections on the bogies and long suspended sections 2 and 4 carry more low
+ * floor (65 %), measured on the side-on photo of 3011 (Szewska, 74 px/m) and the left side of 3001.
+ */
+const SKODA_16T_SECTIONS = [6.15, 5.75, 3.65, 5.75, 6.15];
+
+/** The 16T's ends: the 14T's Porsche Design face (SKODA_14T_REAR), its cab carried back to the first door at 1.62 m. */
+const SKODA_16T_NOSE: EndShape = { ...SKODA_14T_REAR, plan: [...SKODA_14T_REAR.plan, [1.62, 1]] };
+
+/**
+ * Wroclaw's two liveries (a shape parameter: their paint layouts differ). `modern`, the SAATZ rebuild
+ * of 2021-2022 (3009, 3014): all blue, a black window band under a white cant line, the face black from
+ * the bumper to the roof cap over a white line that rises back across the cab side. `original` (2006-):
+ * blue to over the window heads, a white stripe at the floor, silver above; the face silver with a blue
+ * bumper and a blue band under the screen, the cab side silver forward of a blue swoosh (3001, 3002).
+ */
+const SKODA_16T_LIVERIES: Record<string, {
+  colors: Record<string, string>; paint: WorldTramSpec["paint"]; cab: WorldTramSpec["paint"]; fields: NonNullable<WorldTramSpec["sideFields"]>;
+}> = {
+  modern: {
+    colors: {
+      skirt: "#1f5fc4", body: "#1f5fc4", band: "#15171a", line: "#eef0f0", face: "#15171a", roof: "#1f5fc4",
+      lamp: "#15171a", doorLeaf: "#1b1d20", digits: "#f0c43a", arms: "#c8202f", equip: "#5d6166", bellows: "#b4b7ba",
+    },
+    paint: [[1.33, "skirt"], [2.74, "band"], [2.8, "line"], [3.6, "body"]],
+    cab: [[0.62, "skirt"], [0.7, "line"], [3.08, "face"], [3.6, "body"]],
+    fields: [
+      // the blue under the end sections' higher windows (sill 1.62)
+      { u: [1.62, 6.15], y: [1.33, 1.62], mat: "skirt" },
+      { u: [24.1, 28.63], y: [1.33, 1.62], mat: "skirt" },
+      // the blue wedge behind the white line rising from the bumper's corner to the cab window's foot
+      { u: [0.35, 1.75], uTop: [1.45, 1.75], y: [0.7, 1.42], mat: "skirt", taper: true, taperLean: true },
+      { u: [0.23, 0.35], uTop: [1.33, 1.45], y: [0.7, 1.42], mat: "line", taper: true, taperLean: true },
+      { u: [28.5, 29.9], uTop: [28.5, 28.8], y: [0.7, 1.42], mat: "skirt", taper: true, taperLean: true },
+      { u: [29.9, 30.02], uTop: [28.8, 28.92], y: [0.7, 1.42], mat: "line", taper: true, taperLean: true },
+    ],
+  },
+  original: {
+    colors: {
+      skirt: "#2b6fc6", body: "#2b6fc6", white: "#f1f2ef", top: "#b9bcbf", face: "#c3c6c9", roof: "#b2b5b8",
+      lamp: "#c3c6c9", doorLeaf: "#a9acaf", digits: "#e7c02c", arms: "#c8202f", led: "#b6e05a", equip: "#8c9094", bellows: "#3e4145",
+    },
+    paint: [[0.68, "skirt"], [0.91, "white"], [2.91, "body"], [3.6, "top"]],
+    cab: [[0.62, "skirt"], [1.44, "face"], [1.56, "skirt"], [3.6, "face"]],
+    fields: [
+      // the swoosh: blue behind a line from under the screen's corner down to the bumper behind the corner
+      { u: [1.5, 1.75], uTop: [0.55, 1.75], y: [0.62, 1.56], mat: "skirt", taper: true, taperLean: true },
+      { u: [28.5, 28.75], uTop: [28.5, 29.7], y: [0.62, 1.56], mat: "skirt", taper: true, taperLean: true },
+    ],
+  },
+};
+
+/**
+ * The Skoda 16T "Elektra" for Wroclaw (17 cars, 3001-3017, 2006-2007; Skoda's reference sheet, Polish and
+ * Czech Wikipedia): the 14T's Porsche Design ends on its own, shorter body. One-way, six doors on the
+ * right only - a single door behind the cab and before the rear end, two double doors in each suspended
+ * section (2 and 4) - three rigid bogies under sections 1, 3 and 5, one single arm over section 1.
+ */
+export function skoda16tSpec(p?: ParamValues): WorldTramSpec {
+  const v = SKODA_16T_LIVERIES[resolveParams(SKODA_16T_PARAMS, p).livery!]!;
+  const modern = v === SKODA_16T_LIVERIES.modern;
+  const l = lay(SKODA_16T_SECTIONS, 0.7);
   return lowFloor({
-    sections: [7.4, 4.4, 6.0, 4.4, 7.4], width: 2.4, height: 3.46, front: "bulb", doubleEnded: false,
-    doors: [[2.25, 3.55], ...secDoors(l, 1.3, [1, 1.55], [2, 0.25], [3, 1.55]), [27.6, 28.9]],
-    trucks: bogies(1.8, l.at(0, 5.0), l.mid(2), l.at(4, 2.4)),
-    collector: arm(l.mid(2) + 0.6),
-    // Wroclaw's white with blue and red
-    colors: { skirt: "#1d4f9c", body: "#f3f3f1", band: "#c8102e" },
-    paint: [[0.62, "skirt"], [0.85, "band"], [3.6, "body"]],
-    roofBoxes: [[0.6, 6.8, 0.95, 0.35, "body"], [24.4, 30.6, 0.95, 0.35, "body"]],
+    sections: SKODA_16T_SECTIONS, gap: 0.7, width: 2.46, height: 3.4, front: "bulb", doubleEnded: false,
+    // the single doors 1.72-2.52 m from either end (measured 1.68-2.5, kept clear of the cab's taper), the double doors 0.5 m in from the ends of sections 2 and 4
+    doors: [
+      [1.72, 2.52], ...secDoors(l, 1.3, [1, 0.5], [1, 3.95], [3, 0.5], [3, 3.95]), [l.at(4, 3.63), l.at(4, 4.43)],
+    ],
+    // the bogies under sections 1 and 5 4.35 m from the ends (the photo's wheels), the trailing one mid-section 3
+    trucks: bogies(1.8, 4.35, l.mid(2), l.at(4, 6.15 - 4.35)),
+    // the single arm over section 1, its foot 3.2 m behind the nose
+    collector: arm(3.6),
+    pitch: 1.42,
+    colors: v.colors,
+    paint: v.paint,
+    roofBoxes: [
+      [0.9, 2.4, 0.55, 0.3, "equip", 0.35], [4.4, 5.9, 0.62, 0.24, "equip", 0.2],
+      [l.at(1, 0.5), l.at(1, 3.2), 0.6, 0.24, "equip", 0.2], [l.at(2, 0.4), l.at(2, 3.2), 0.6, 0.26, "equip", 0.2],
+      [l.at(3, 2.5), l.at(3, 5.2), 0.6, 0.24, "equip", 0.2], [l.at(4, 0.3), l.at(4, 2.6), 0.62, 0.24, "equip", 0.2],
+    ],
+    over: {
+      skirted: true, doorTop: 2.66,
+      // the end sections' windows over the raised floor on the bogies; the low sections' (2-4) 0.28 m lower
+      windows: [1.62, 2.72], lowSills: [[l.at(1, 0), l.at(3, 5.75), 1.33, 2.48]],
+      sectionPitch: [1.42, 1.62, 1.5, 1.62, 1.42],
+      // the blank panel opposite the single doors on the left, the end sections' two panes clear of it
+      paneBreaks: [[1.55, 2.75], [27.5, 28.7]],
+      sideFields: v.fields,
+      // the screen from 1.58 m (the lamp panel under it) to the display under the roof cap (3001's side, 3014 head-on)
+      frontShape: SKODA_16T_NOSE, rearShape: SKODA_16T_NOSE, screen: [1.58, 2.94], sign: 0.3,
+      cabPaint: v.cab,
+      nose: modern
+        ? {
+          // the rebuild's two lamps in a black housing at each corner, the white line over the blue bumper
+          heads: [[1.2, 0.8, 0.07], [1.02, 0.8, 0.07]], tails: [[0.88, 0.8, 0.04]], housing: "lamp",
+          bumper: [0.62, 0.7, "line", 0.03],
+          wipers: [0.2], wiperLength: 1.05, mirrors: "arm", mirrorY: 2.6,
+          route: "33", number: ["3009", 0.38, 0.98, 0.13, "digits"], badges: [[1.4, 0.38, 0.075, "arms"]],
+        }
+        : {
+          // three lamps stacked in the silver at each corner, the Skoda badge and Wroclaw's arms in the middle
+          heads: [[1.28, 0.82, 0.055], [1.14, 0.82, 0.055]], tails: [[1.0, 0.82, 0.05]], housing: "lamp",
+          bumper: [0.6, 0.66, "face", 0.03], pillars: [1.0], pillarPaint: "face",
+          wipers: [0.2], wiperLength: 1.05, mirrors: "arm", mirrorY: 2.6,
+          route: "7", ledPaint: "led", number: ["3002", 0.5, 0.42, 0.13, "digits"],
+          badges: [[1.3, 0, 0.055, "skirt"], [1.1, 0, 0.07, "arms"]],
+        },
+    },
   });
 }
 
@@ -1945,8 +2045,8 @@ export function triesteOpicina(): MeshBuilder { return worldTram(triesteOpicinaS
 export function triesteOpicinaLod(): MeshBuilder { return lod(triesteOpicinaSpec()); }
 export function budapestGanzUv(): MeshBuilder { return worldTram(budapestGanzUvSpec()); }
 export function budapestGanzUvLod(): MeshBuilder { return lod(budapestGanzUvSpec()); }
-export function skoda16t(): MeshBuilder { return worldTram(skoda16tSpec()); }
-export function skoda16tLod(): MeshBuilder { return lod(skoda16tSpec()); }
+export function skoda16t(p?: ParamValues): MeshBuilder { return worldTram(skoda16tSpec(p)); }
+export function skoda16tLod(p?: ParamValues): MeshBuilder { return lod(skoda16tSpec(p)); }
 export function strasbourgEurotram(): MeshBuilder { return worldTram(strasbourgEurotramSpec()); }
 export function strasbourgEurotramLod(): MeshBuilder { return lod(strasbourgEurotramSpec()); }
 export function montpellierCitadis(p?: ParamValues): MeshBuilder { return worldTram(montpellierCitadisSpec(p)); }
@@ -2027,7 +2127,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("istanbul-nostalgic", "Istanbul Nostalgic Tram", istanbulNostalgicSpec, istanbulNostalgic, istanbulNostalgicLod, g(10.0, 60, 30)),
   T("trieste-opicina", "Trieste Opicina Tram", triesteOpicinaSpec, triesteOpicina, triesteOpicinaLod, g(16.0, 160, 40)),
   T("budapest-ganz-uv", "Ganz UV", budapestGanzUvSpec, budapestGanzUv, budapestGanzUvLod, g(18.0, 200, 55)),
-  T("wroclaw-skoda-16t", "Skoda 16T", skoda16tSpec, skoda16t, skoda16tLod, g(39.0, 540, 70)),
+  T("wroclaw-skoda-16t", "Skoda 16T", skoda16tSpec, skoda16t, skoda16tLod, g(37.4, 380, 70), { params: SKODA_16T_PARAMS }),
   T("strasbourg-eurotram", "Strasbourg Eurotram", strasbourgEurotramSpec, strasbourgEurotram, strasbourgEurotramLod, g(40.0, 600, 70)),
   T("montpellier-citadis", "Montpellier Citadis 302", montpellierCitadisSpec, montpellierCitadis, montpellierCitadisLod, g(40.0, 520, 70), { params: MONTPELLIER_PARAMS, finishParams: ["livery"] }),
   T("gmunden-vario", "Gmunden Traunseetram", gmundenVarioSpec, gmundenVario, gmundenVarioLod, g(42.0, 480, 70)),

@@ -581,7 +581,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-istanbul-nostalgic": pax(50, null, { presets: presets() }), // approx.
   "proc-vehicle-trieste-opicina": pax(90, null, { presets: presets() }), // approx.
   "proc-vehicle-budapest-ganz-uv": pax(105, null, { presets: presets() }), // approx.
-  "proc-vehicle-wroclaw-skoda-16t": pax(200, null, { presets: presets() }), // approx.
+  "proc-vehicle-wroclaw-skoda-16t": pax(243, null, { presets: presets() }),
   "proc-vehicle-strasbourg-eurotram": pax(210, null, { presets: presets() }), // approx.
   "proc-vehicle-montpellier-citadis": pax(220, null, { presets: presets(...each("livery", "line2")) }), // approx.
   "proc-vehicle-gmunden-vario": pax(170, null, { presets: presets() }), // approx.

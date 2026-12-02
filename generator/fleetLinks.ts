@@ -2165,6 +2165,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-wroclaw-skoda-16t": [
     { title: "Wikipedia: \u0160koda 16 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_16_T" },
     { title: "Wikimedia Commons: 16T Wroclaw 3002.jpg", url: "https://commons.wikimedia.org/wiki/File:16T_Wroclaw_3002.jpg" },
+    { title: "Wikimedia Commons: Škoda 16T 3009, tram line 33, Wrocław, September 2022.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_16T_3009,_tram_line_33,_Wroc%C5%82aw,_September_2022.jpg" },
+    { title: "Wikimedia Commons: Wroclaw Škoda 16T after reconstruction 2021 P01.jpg", url: "https://commons.wikimedia.org/wiki/File:Wroclaw_%C5%A0koda_16T_after_reconstruction_2021_P01.jpg" },
+    { title: "Wikimedia Commons: Tram-Skoda-16T-Powstancow-Sl-Wroclaw.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram-Skoda-16T-Powstancow-Sl-Wroclaw.jpg" },
+    { title: "Wikimedia Commons: Skoda-16T-Wr-Szewska.jpg", url: "https://commons.wikimedia.org/wiki/File:Skoda-16T-Wr-Szewska.jpg" },
+    { title: "Wikimedia Commons: Škoda 16 T we Wrocławiu, 2014.JPG", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_16_T_we_Wroc%C5%82awiu,_2014.JPG" },
+    { title: "Skoda Group: Tramvaj Elektra Wroclaw - jednosmerna", url: "https://www.skodagroup.com/cs/reference/tramvaj-elektra-wroclaw-jednosmerna" },
   ],
   "proc-vehicle-xian-ma60": [
     { title: "Wikipedia: Xi'an MA60", url: "https://en.wikipedia.org/wiki/Xi'an_MA60" },
