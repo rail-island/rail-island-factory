@@ -39,7 +39,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-irizar-i8` | Irizar i8 | coach | 13 x 2.55 x 3.7 | 2.75 / 9.3 | 2 | 2014 / 55 | 2,684 |
 | `veh-solaris-urbino-12e` | Solaris Urbino 12 Electric | city | 12 x 2.55 x 2.9 | 2.7 / 8.6 | 3 | 2013 / 90 | 2,968 |
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 7,184 |
-| `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
+| `veh-sor-nb12` | SOR NB 12 | city | 12.18 x 2.55 x 2.9 (3.11 over the air conditioning) | 2.47 / 8.65 | 3 | 2010 / 100 | 7,186 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
 | `veh-liaz-677` | LiAZ-677 | city | 10.53 x 2.5 x 3 | 2.5 / 7.65 | 2 | 1967 / 110 | 7,552 |

@@ -10,7 +10,7 @@
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { endBadge, endBar, endLamp, endLettering, endPoint, endSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
+import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -633,6 +633,59 @@ export const liaz677: Extras = (c, s) => {
   c.d.fit("nose bar", c.nose, () => endSlab(c.m(), "chrome", c.frame, 1, -c.hw + 0.62, c.hw - 0.62, s.lamps.y0 - 0.02, s.lamps.y0 + 0.015, 0.02));
   hatches(c, s, [3.0, 7.0], "white");
   louvres(c, -1, 8.6, 9.9, 0.48, 0.78);
+  serviceFlaps(c, s);
+};
+
+/**
+ * SOR NB 12 City (Prague's DPP, Brno's DPMB): the SOR front mask - the black field
+ * under the windscreen dipping through the white band to a trapezoid chin round the
+ * grille slot, its chrome strip and the SOR badge, the operator's emblem and the
+ * fleet number on it, the daytime lamps and fog lamps low on the red front; the
+ * air-conditioning unit's grilles on the roof, hatches, gutters, the engine tower's
+ * air intake at the rear left corner and its low grille, service flaps.
+ */
+export const sorNb12: Extras = (c, s) => {
+  const hw = c.hw;
+  c.d.fit("sor front mask", c.nose, () => {
+    const m = c.m();
+    const f = c.frame;
+    // the mask's chin (4 mm on the shell; the head lamps' housings 8 mm meet its sides)
+    endShape(m, "band", f, 1, [[-0.95, 1.0], [0.95, 1.0], [0.87, 0.78], [0.66, 0.63], [-0.66, 0.63], [-0.87, 0.78]], 0.004);
+    // the grille slot, the chrome strip over it and the badge on the strip
+    endShape(m, "grille", f, 1, [[-0.56, 0.84], [0.56, 0.84], [0.5, 0.69], [-0.5, 0.69]], 0.012);
+    endSlab(m, "chrome", f, 1, -0.6, 0.6, 0.86, 0.88, 0.014);
+    endBadge(m, f, 1, 0, 0.78, 0.055, 0.026);
+    // the operator's emblem under the windscreen, the fleet number right of the badge
+    endBadge(m, f, 1, 0, 1.13, 0.065, 0.012);
+    endLettering(m, f, 1, -0.78, -0.48, 0.9, 0.07, 0.012, "body");
+    // low on the red: the daytime lamp strip and the round fog lamp each side
+    for (const sd of [-1, 1]) {
+      endSlab(m, "frame", f, 1, sd > 0 ? 0.7 : -0.9, sd > 0 ? 0.9 : -0.7, 0.42, 0.48, 0.008);
+      endSlab(m, "lampHead", f, 1, sd > 0 ? 0.72 : -0.88, sd > 0 ? 0.88 : -0.72, 0.43, 0.47, 0.016);
+      endLamp(m, "lampHead", f, 1, sd * (hw - 0.27), 0.45, 0.03, 0.02, "frame", 8);
+    }
+  });
+  // the air-conditioning unit: its ends faired down to the roof, the grilles both sides of its top
+  for (const [u0, u1, half, top, mat] of s.roof ?? []) {
+    const [x0, x1] = [c.x(u1), c.x(u0)];
+    for (const [xe, dir] of [[x1, 1], [x0, -1]] as const) {
+      const xr = xe + dir * 0.35;
+      c.d.roofItem(Math.min(xe, xr), Math.max(xe, xr), -half, half, s.height - 0.08, top - 0.04, mat);
+      c.d.fit("air conditioning", xe, () => {
+        const y0 = s.height - 0.08;
+        const prof: Ring = dir > 0 ? [[xe - 0.02, y0], [xr, y0], [xe - 0.02, top - 0.03]] : [[xr, y0], [xe + 0.02, y0], [xe + 0.02, top - 0.03]];
+        c.m().sweep(mat, "z", prof, -half + 0.08, prof, half - 0.08);
+      });
+    }
+    c.d.fit("air conditioning", (x0 + x1) / 2, () => {
+      for (const sd of [-1, 1]) block(c.m(), "grille", x0 + 0.3, x1 - 0.3, top - 0.004, top + 0.012, sd > 0 ? half * 0.25 : -half * 0.85, sd > 0 ? half * 0.85 : -half * 0.25);
+    });
+  }
+  hatches(c, s, [5.6, 8.4], "pod", 0.4, 0.7);
+  gutters(c, s, s.eave - 0.08);
+  // the engine tower at the rear left: its air intake at window height, a low grille
+  louvres(c, -1, 11.55, 11.95, 1.25, 2.4);
+  louvres(c, -1, 11.2, 11.5, 0.55, 0.8);
   serviceFlaps(c, s);
 };
 

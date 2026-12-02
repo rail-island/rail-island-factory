@@ -1,6 +1,6 @@
 # Refined world buses
 
-**Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, roof racks, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
+**Covers** - the world buses refined to the confirmed buses' level of detail (two batches of ten, then the Czech pass: the SOR NB 12): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, roof racks, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
 **Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
 **See also** - [world-buses.md](world-buses.md) (the kit), [world-buses-2.md](world-buses-2.md), [buses.md](buses.md) (the detail layer of the confirmed buses: `busDetail.ts`, the end kit in `busKit.ts`), [doors.md](doors.md), [interiors.md](interiors.md), [animation.md](animation.md#rolling-wheels), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md)
 
@@ -76,13 +76,14 @@ with two; [buses.md](buses.md)).
 | `veh-bristol-lodekka` | 3,030 | 7,104 | the radiator in a chrome surround with the badge, the open rear platform with its pole, the rear route box, hatches, gutters |
 | `veh-bussing-d2u` | 3,246 | 7,350 | the staircase window behind the driver, the engine's louvres, the rear route box, hatches, gutters |
 | `veh-tatra-500-hb` | 2,736 | 7,476 | chrome strips at the skirt, the rear engine's air intakes both sides, the roof rack and ladder, chrome bars across the nose, a hatch, service flaps |
+| `veh-sor-nb12` | 2,956 | 7,186 | SOR's front mask (the black field under the windscreen dipping through the white band to a trapezoid chin round the grille slot, its chrome strip and badge, the operator's emblem and fleet number), wide head lamps at the red/white edge, daytime and fog lamps low on the red, no separate bumper; the air-conditioning unit at the roof's front faired at its ends with its grilles, hatches, gutters, the engine tower's intake at the rear left, service flaps. Sized from SOR's brochure (12.18 m, wheelbase 6.18 m) and its three-door plan: doors ahead of the front axle, ahead of the rear axle and behind it; DPP's red, white and black livery (DPMB the same with a silver unit) |
 
 The school bus's warning lamps are their own colours (`warnAmber`, `warnRed`) with no lamp
 role, so the game never blinks them as indicators.
 
 ## Tests
 
-`test/rolling.test.ts` lists the twenty with their rolling nodes; the door suite lists the two open-platform buses with the jeepney among those with no doors to open; the world bus suites check the
+`test/rolling.test.ts` lists the refined buses with their rolling nodes; the door suite lists the two open-platform buses with the jeepney among those with no doors to open; the world bus suites check the
 budget, the size (a refined bus's bumpers, plates, displays and badges stand proud of its
 ends, so they are left out of the length) and the rest as for every world bus; the shared
 flicker, rig and catalog suites cover the rest.
