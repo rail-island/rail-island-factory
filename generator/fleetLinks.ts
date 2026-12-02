@@ -1756,6 +1756,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: \u0160koda 10 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_10_T" },
     { title: "Wikimedia Commons: DCstreetcar test.JPG", url: "https://commons.wikimedia.org/wiki/File:DCstreetcar_test.JPG" },
     { title: "Wikimedia Commons: PortlandStreetcar5.jpg", url: "https://commons.wikimedia.org/wiki/File:PortlandStreetcar5.jpg" },
+    { title: "Wikimedia Commons: Portland Streetcar Škoda-Inekon 10T car 006 at 5th & Montgomery stop in 2015.jpg", url: "https://commons.wikimedia.org/wiki/File:Portland_Streetcar_%C5%A0koda-Inekon_10T_car_006_at_5th_%26_Montgomery_stop_in_2015.jpg" },
+    { title: "Wikimedia Commons: Skoda 10T car 1003 of Tacoma Link on Pacific Ave (2008).jpg", url: "https://commons.wikimedia.org/wiki/File:Skoda_10T_car_1003_of_Tacoma_Link_on_Pacific_Ave_(2008).jpg" },
+    { title: "Wikimedia Commons: Portland Škoda tram 002 westbound on Northrup St at 19th Ave in 2019.jpg", url: "https://commons.wikimedia.org/wiki/File:Portland_%C5%A0koda_tram_002_westbound_on_Northrup_St_at_19th_Ave_in_2019.jpg" },
   ],
   "proc-vehicle-skoda-13t": [
     { title: "Wikipedia: \u0160koda 13 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_13_T" },
