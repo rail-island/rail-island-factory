@@ -719,9 +719,9 @@ const VARIO_LF_NOSE: EndShape = {
   top: [[0, 0.03], [0.2, 0.86], [0.35, 0.94], [0.6, 1]],
   apron: [[0, 0.3], [0.05, -1]],
 };
-/** Its rear: the same round corners, the rear window upright under the cap. */
+/** Its rear: tighter round corners (the rear door close behind them), the rear window upright under the cap. */
 const VARIO_LF_REAR: EndShape = {
-  plan: [[0, 0.86], [0.08, 0.93], [0.2, 0.975], [0.4, 1]],
+  plan: [[0, 0.88], [0.06, 0.95], [0.15, 1]],
   top: [[0, 0.03], [0.1, 0.88], [0.3, 0.96], [0.5, 1]],
   apron: [[0, 0.3], [0.05, -1]],
 };
@@ -738,8 +738,8 @@ const VARIO_LF_REAR: EndShape = {
 export function varioLfSpec(): WorldTramSpec {
   return classic({
     sections: [15.1], width: 2.48, height: 3.06,
-    doors: [[1.85, 3.2], [9.0, 10.35], [13.95, 14.8]],
-    trucks: bogies(1.9, 4.8, 12.8),
+    doors: [[1.85, 3.2], [9.0, 10.35], [14.0, 14.8]],
+    trucks: bogies(1.9, 4.8, 12.5),
     collector: arm(3.4),
     colors: {
       skirt: "#f3f3f1", band: "#d5161f", body: "#f3f3f1", frame: "#1f2124", roof: "#b7bbbe",

@@ -37,9 +37,10 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
   rear end, 15.1 m, the local scale taken from the body height at each end): cab window to 1.72 m, windows
   1.88-3.95, 4.05-5.75, 5.85-7.35 m, low windows 7.55-8.75, 8.85-10.4, 10.5-11.55 m, rear windows
   11.75-12.95, 13.05-14.2, 14.3-14.85 m; the right side's doors 1.85-3.2 m (four leaves), 9.0-10.35 m
-  (four leaves) and 13.95-14.8 m (two leaves). The two photographs' fits disagree by about 0.4 m at the
-  low section; the figures are their mean. Bogie centres 4.8 and 12.8 m are read off the wheels and the
-  skirt's panels (no published figure found).
+  (four leaves) and 14.0-14.8 m (two leaves). The two photographs' fits disagree by about 0.4 m at the
+  low section; the figures are their mean. Bogie centres 4.8 and 12.5 m are read off the wheels and the
+  skirt's panels (no published figure found); the rear bogie sits 0.3 m ahead of the photographs'
+  estimate (12.8 m) so the kit keeps the rear door clear of it.
 - The face: the white lamp panel 1.04-1.23 m across +-1.0 m, the lamps 1.15 m high at +-0.52 and +-0.72 m,
   the screen's glass 1.45 m to the display's head at 2.86 m, raked about 0.2 m back, the dark recess in the
   bumper 0.4-0.6 m across +-0.85 m; one wiper pivoting at the middle, parked toward the right.

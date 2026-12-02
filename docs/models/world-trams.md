@@ -29,7 +29,7 @@ standing room); exterior triangles at the defaults.
 | `veh-skoda-13t` | Skoda 13T | 5 | 31.36 x 2.46 x 3.46 | bulb (own, the 14T's) | BBB | arm | 1435 | 2008 / 210 | 11,424 | livery: modern, original |
 | `veh-skoda-29t` | Skoda 29T | 5 | 32.5 x 2.48 x 3.56 | pointed (own, both ends) | BBBB | arm | 1000 | 2015 / 207 | 14,490 | - |
 | `veh-skoda-10t` | Skoda 10T | 3 | 20.13 x 2.46 x 3.5 | own, 2 cabs | BB | arm | 1435 | 2001 / 157 | 11,464 | livery: portland, tacoma |
-| `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.06 | own (Pragoimex) | BB | arm | 1435 | 2004 / 116 | 8,188 | - |
+| `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.06 | own (Pragoimex) | BB | arm | 1435 | 2004 / 116 | 8,038 | - |
 | `veh-ganz-csmg` | Ganz CSMG | 2 | 26.9 x 2.35 x 3.2 | angular | BBJ | diamond | 1435 | 1967 / 170 | 7,604 | - |
 | `veh-siemens-combino` | Siemens Combino | 5 | 31.5 x 2.3 x 3.4 | flat, 2 cabs | BBB | arm | 1435 | 1996 / 180 | 13,088 | length: 3, 5, 7; livery: basel, amsterdam, freiburg |
 | `veh-siemens-combino-supra` | Siemens Combino Supra | 9 | 54.5 x 2.4 x 3.5 | flat, 2 cabs | BBBBB | arm | 1435 | 2006 / 350 | 12,388 | - |
