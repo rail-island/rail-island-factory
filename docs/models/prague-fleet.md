@@ -29,7 +29,7 @@ fleet's checks (test/worldFleet.test.ts) take the ids in this table as on the fl
 | SOR ICN 9.5 | 20 | `veh-sor-icn95` (this page) |
 | SOR ENS 12, SOR TNS 12 (trolleybus) | 18, 4 | `veh-sor-ns12` (this page) |
 | SOR TNS 18 (trolleybus), SOR NS 18 | 15, 1 | `veh-sor-ns18` (this page) |
-| Skoda 36BB E'City, Skoda 36Tr (trolleybus) | 15, 1 | `veh-skoda-36bb` (this page) |
+| Skoda 36BB E'City 12, Skoda 36Tr T'City 12 (trolleybus) | 14, 1 | `veh-skoda-36bb` (this page) |
 | Skoda-Solaris 24 m trolleybus | 20 | `veh-solaris-trollino-24` (this page) |
 | Bozankaya SNG 12T (trolleybus) | 30 | `veh-bozankaya-sng12t` (this page) |
 | Iveco Crossway LE City 12M-14.5M | 14 | `veh-iveco-crossway` ([world-buses-2.md](world-buses-2.md)) |
@@ -74,6 +74,46 @@ Tatra T4 and T3 Coupe, and service cars.
   dark panel is flat, not a V; the rear roof pod is centred where the real one sits to the right;
   no stickers or web addresses; Prague runs no 12M Urbanway (the 12M carries the same livery);
   door 2 and 3 positions read off three-quarter photos (approx.).
+
+### Skoda 36BB E'City (`veh-skoda-36bb`)
+
+- **Module** `generator/prague/skoda36bb.ts`, a refined world bus (`detail: true`, own `extras`),
+  references `assets/skoda-36bb/` (DPP 3005 and 3008; the trolleybus 509 in Prague, in the PID livery
+  and side-on and from the rear in Skoda's 2023 white livery; Ostrava 3758's face). Skoda Electric
+  builds it on the body of the Turkish **Temsa Avenue Electron** (not a Solaris Urbino, as first
+  assumed), with Temsa's face; country `cz`, maker Skoda.
+- **Variants** `variant`: `bus` ("36BB", default: the E'City 12 battery bus, 14 at DPP since
+  2021-2022) and `trolleybus` ("36Tr": the T'City 12 on the same body, DPP's 509 bought in 2024): two
+  trolley poles hinged at 6.15 m in a gap between the roof covers, the lowered poles' rack over the
+  tail, the covers 3.1 m high instead of the battery cover's 3.3 m.
+- **Size** (cs.wikipedia infoboxes): 12.02 x 2.55 m, wheelbase 5.805 m, overhangs 2.757 / 3.433 m (axles
+  at 2.757 and 8.562 m), 3.30 m over the battery cover (36Tr 3.42 m over the poles' base); the body's
+  crown 2.98 m over the front dome.
+- **Doors**: three double doors on the right at 0.3-1.55, 5.25-6.6 and 9.95-11.2 m (the last behind the
+  rear axle), from a 1-D projective fit of photo 3005 over the axles; none on the left.
+- **The face** (photo 3005 head-on, heights scaled between the windscreen's foot and the dome): the deep
+  windscreen from 1.12 m with the clear glass to 2.28 m, black over it round the display (2.44-2.7 m)
+  up to the black dome; under it the black V (0.93 m at the corners, down to the Skoda badge at
+  0.77 m) with the pictograms and the fleet number; the slit lamps from the corners sloping down
+  toward the middle; PID's red on the left half (the right seen from ahead) from the badge to 0.24 m
+  short of the corner, the PID emblem on it, "pid" in red on the silver; the plate, fog lamps low in
+  the corners. The face's paint is cut along the plan's rounded corners so it lies on the shell.
+- **The sides**: silver (#d3d6d9) to the sill, the glazing in a black band from 1.13 m to the eave
+  (photo 509 side-on at 93 px/m), starting behind the nose's rounded corners and ending 0.28 m before
+  the tail (the tail's corner silver, the last bay a blank black panel); red blocks from the skirt to
+  the band round the wheels at 1.62-3.9 and 8.0-9.9 m (projective fits of 3005 and 3008, both sides
+  alike), red stripes on the roof covers' sides over them; the black dome over the cab to 1.5 m.
+- **The tail** (photo 6 of 509): the black upper part from 1.6 m round the rear window, black edges
+  down the corners, slim red lamp bars low in the corners (with the kit's lamp columns), the service
+  flap in the lower middle.
+- **Game** 36BB 13 t (approx.), 160 kW, 80 km/h; 36Tr 12.5 t (approx.), 65 km/h; OpenTTD 80
+  passengers (36Tr 110); engine sound `electric-engine-converter`.
+- **Triangles** 8,073 (36BB) and 8,303 (36Tr) of 10,000; distant model 72 and 92.
+- **Deviations**: the black dome is the flat roof painted black, not the real bulging cap; the roof
+  covers are straight sweeps; the slit lamps are the kit's horizontal cluster with a sloping inner
+  piece, not one swept slit; the windows are the kit's regular 1.3 m pitch; no rear photograph of a
+  PID-liveried car was found, so the tail has no red; the 36Tr's trolley gear under its covers is not
+  drawn; the distant model shows no red blocks and no poles (the bus LOD's limits).
 
 ### Iveco Streetway (`veh-iveco-streetway`)
 

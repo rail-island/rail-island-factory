@@ -93,6 +93,7 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   // the SOR TNS 18 (pragueFleet.ts) on Cegelec's inverters; its NS 18 diesel variant the bus's diesel
   "proc-vehicle-sor-ns18": { sounds: { engine: { id: "electric-engine-converter" } }, variants: [{ params: { variant: "ns18" }, sounds: { engine: { id: "diesel-engine-bus" } } }] },
   "proc-vehicle-sor-ns12": { sounds: { engine: { id: "electric-engine-converter" } } },
+  "proc-vehicle-skoda-36bb": { sounds: { engine: { id: "electric-engine-converter" } } },
   // The world ships whose horn is a steam whistle (worldShips*.ts): the steamships, the
   // deeper the bigger. The sailing ships and rowed craft keep the derived ship's horn (a
   // foghorn): rail-island-music has no ship's bell yet.
