@@ -640,9 +640,10 @@ export const liaz677: Extras = (c, s) => {
  * SOR NB 12 City (Prague's DPP, Brno's DPMB): the SOR front mask - the black field
  * under the windscreen dipping through the white band to a trapezoid chin round the
  * grille slot, its chrome strip and the SOR badge, the operator's emblem and the
- * fleet number on it, the daytime lamps and fog lamps low on the red front; the
- * air-conditioning unit's grilles on the roof, hatches, gutters, the engine tower's
- * air intake at the rear left corner and its low grille, service flaps.
+ * fleet number on it, the dark destination display with its amber text, the daytime
+ * lamps and fog lamps low on the red front; the air-conditioning unit's faired ends
+ * and grilles on the roof, hatches, gutters, the engine tower's air intake at the
+ * rear left corner and its low grille, service flaps.
  */
 export const sorNb12: Extras = (c, s) => {
   const hw = c.hw;
@@ -650,7 +651,12 @@ export const sorNb12: Extras = (c, s) => {
     const m = c.m();
     const f = c.frame;
     // the mask's chin (4 mm on the shell; the head lamps' housings 8 mm meet its sides)
-    endShape(m, "band", f, 1, [[-0.95, 1.0], [0.95, 1.0], [0.87, 0.78], [0.66, 0.63], [-0.66, 0.63], [-0.87, 0.78]], 0.004);
+    endShape(m, "band", f, 1, [[-0.82, 1.0], [0.82, 1.0], [0.77, 0.76], [0.64, 0.63], [-0.64, 0.63], [-0.77, 0.76]], 0.004);
+    // the destination display behind the windscreen's top: dark, the route number and
+    // the destination in amber dots (strokes read as dot-matrix letters from afar)
+    endSlab(m, "sign", f, 1, -1.1, 1.1, 2.43, 2.68, 0.026);
+    endLettering(m, f, 1, -1.0, -0.74, 2.49, 0.13, 0.03, "signText");
+    endLettering(m, f, 1, -0.55, 0.8, 2.5, 0.11, 0.03, "signText");
     // the grille slot, the chrome strip over it and the badge on the strip
     endShape(m, "grille", f, 1, [[-0.56, 0.84], [0.56, 0.84], [0.5, 0.69], [-0.5, 0.69]], 0.012);
     endSlab(m, "chrome", f, 1, -0.6, 0.6, 0.86, 0.88, 0.014);
