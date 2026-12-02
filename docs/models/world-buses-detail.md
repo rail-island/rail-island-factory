@@ -24,7 +24,8 @@ plain slabs:
   (`finish.fog`). A bonneted bus keeps its bonnet's lamps and grille.
 - **the tail** (`detailedRear`): the rear window with a third brake lamp over it, the engine
   flap's seam, louvres and latches, the lamp columns in housings, the maker's name
-  (`finish.name`), the bumper with the plate, its lamp and two red reflectors.
+  (`finish.name`), the bumper with the plate, its lamp and two red reflectors; with
+  `finish.rearPlateOnLid` (a height) the plate and its lamp sit on the engine lid instead (the SOR NB 18).
 
 A design's own fittings are its `extras` (`worldBusRefined.ts`), drawn after the kit's,
 with a small toolkit: roof hatches, rain gutters, louvres, hinged flaps with handles, side
