@@ -39,3 +39,32 @@ Tatra T4 and T3 Coupe, and service cars.
 
 ## The vehicles
 
+### SOR NB 18 (`veh-sor-nb18`)
+
+`generator/prague/sorNb18.ts`, references `assets/sor-nb18/` (five DPP cars: 6630, 5096, 6772,
+6802, 6609). A refined world bus (`detail: true`), no parameters: DPP Prague's livery only.
+
+- **Size** (cs.wikipedia infobox): 18.75 m long, 2.55 m wide, 2.9 m high (the roof units to 3.14 m);
+  axles at 2.47, 8.65 and 15.22 m from the nose (wheelbases 6.18 + 6.57 m, overhangs 2.47 / 3.53 m),
+  the rear axle driven (a pusher; the upright engine in the left rear corner).
+- **Bodies**: front 0-10.0 m, rear 11.2-18.75 m, the joint's hinge at 10.6 m (the side photos put the
+  front body's end 1.35 m behind the middle axle and the bellows about 1.2 m long).
+- **Doors**: five double doors on the right, as every Prague car has (the three-door version was
+  built for others): 0.2-1.45, 3.3-4.6, 6.15-7.45 (front body), 12.0-13.3, 16.3-17.55 m (rear body),
+  measured with a projective fit through the published axles on the right-side photo.
+- **Livery** (the head-on photo at 335 px/m): red skirt to 0.77 m, a white strip to 1.0 m round the
+  sides and the nose's corners, the windows in a black band to 2.55 m; the nose black from the
+  windscreen (1.27-2.70 m, the destination display at its top) down to 0.68 m in a mask between the
+  white corners, the head lamps at the top of the red bumper, the plate and fog lamps in it, the DPP
+  badge and the fleet number on the black. The tail white: the glazing band 1.83-2.6 m (the engine
+  tower's louvred panel on its left, the rear window with the route number on its right), the louvre
+  band, lamp columns from 0.77 m, the red bumper, two red marker lamps at the roof's corners.
+- **Fittings**: the compact air conditioner over the cab, a saloon unit over each body, the engine
+  tower's tall intake in the last bay on the left and a low louvre behind the rear arch, two hatches,
+  ear mirrors.
+- **Game**: 16 t (14.5-17.9 t published), 243 kW (Iveco Cursor F2B), 80 km/h; 150 passengers.
+- **Triangles**: 11,254 exterior (budget 15,000, one joint).
+- **Deviations**: the rear plate sits in the bumper (the real one on the engine lid); the nose's
+  corners are the kit's chamfer, not SOR's rounded wrap; the lamp columns are the kit's (reversing,
+  red, red, amber bottom up; the real ones white-red-white-red); the windows are a regular 1.45 m
+  pitch; the doors' leaves are the kit's glazed leaves.

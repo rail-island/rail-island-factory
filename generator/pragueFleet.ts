@@ -10,6 +10,7 @@
 import type { ProceduralDesign } from "./design.ts";
 import { tramDesign, type WorldTram } from "./worldTramShapes.ts";
 import { worldBusDesign, type WorldBus } from "./worldBuses.ts";
+import { SOR_NB18 } from "./prague/sorNb18.ts";
 
 /** The Prague trams, in the order the site lists them. */
 export const PRAGUE_TRAM_SPECS: readonly WorldTram[] = [
@@ -17,10 +18,12 @@ export const PRAGUE_TRAM_SPECS: readonly WorldTram[] = [
 
 /** The Prague buses and trolleybuses, in the order the site lists them. */
 export const PRAGUE_BUS_SPECS: readonly WorldBus[] = [
+  SOR_NB18,
 ];
 
 /** Each vehicle's designs with the module that defines it (the build cache's key, generate.ts). */
 export const PRAGUE_FAMILIES: ReadonlyArray<{ designs: ProceduralDesign[]; source: string }> = [
+  { designs: [worldBusDesign(SOR_NB18)], source: "prague/sorNb18.ts" },
 ];
 
 void tramDesign; void worldBusDesign;
