@@ -1,7 +1,7 @@
 # Austria's locomotives
 
 **Covers** - the nine Austrian electric, diesel and steam locomotives: what each is built on, its liveries, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `generator/atObb1116.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
+**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `generator/atObb1116.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-units.md](austria-units.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 ## OBB 1116 Taurus (`proc-vehicle-obb-1116`)
@@ -262,8 +262,11 @@
 ## OBB 1099 (`proc-vehicle-obb-1099`)
 
 - **Built on**: the box locomotive kit (`generator/boxLocoKit.ts`) for the body, with its own headlight
-  housings, lettering, one diamond pantograph and its own 760 mm rod running gear,
-  `generator/atObb1099.ts`; no kit change, no shared gauge type (the game lays one track).
+  housings, lettering, one diamond pantograph and its own rod running gear,
+  `generator/atObb1099.ts`; no kit change, no shared gauge type. The prototype runs on 760 mm, but
+  the game lays one standard-gauge track, so the tyres sit on 1435 mm with both rail heads under
+  them and the outside frame, cranks, rods and brace move out with them, still inside the 2.4 m body
+  (`test/obb1099.test.ts`).
 - **Parameters**: `livery` - `bloodOrange` (default; 1099.011 in OBB blood orange and ivory, 2004: the
   orange eave line, the ivory line and orange pinstripe under the windows, the ivory foot line, the OBB
   emblem and number on the face, the Puchenstuben arms on the side), `brown` (E 10 in the NOVOG gold and

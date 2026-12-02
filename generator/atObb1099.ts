@@ -13,7 +13,7 @@
 //   0.58 m wide, 0.77 m from each end, their window from 2.18 m to 2.89 m; from cab 1 the dark
 //   louvre (1.15 m), the long and the short ribbed louvre, one window (1.15 m), the low grille
 //   under the first louvre and the low hatch under the window; the other side point-symmetric;
-// - the running gear (no shared gauge type: the narrow-gauge parts live here): two bogies with
+// - the running gear (its own parts, on the game's standard gauge, below): two bogies with
 //   outside frames, three coupled axles of 800 mm at 1.2 m, their centres 6.1 m apart (the
 //   pivots; 8.5 m total wheelbase), each with its motor driving a jackshaft between the inner and
 //   middle axle through the Hall cranks and the slotted coupling rod, and the long brace from the
@@ -88,12 +88,17 @@ const BOGIE_X = 3.05;
 const AXLES = [-1.2, 0, 1.2] as const;
 const WHEEL_R = 0.4;
 const SPOKES = 10;
-/** The wheels' tyres on the 760 mm gauge, the outside frame, the cranks, the rods and the brace (|z|). */
-const TYRE_Z = [0.34, 0.45] as const;
-const FRAME_Z = [0.62, 0.68] as const;
-const CRANK_Z = [0.7, 0.76] as const;
-const ROD_Z = [0.78, 0.83] as const;
-const BRACE_Z = [0.86, 0.91] as const;
+/**
+ * The wheels' tyres, the outside frame, the cranks, the rods and the brace (|z|). The
+ * prototype runs on 760 mm, but the game lays one standard-gauge track: the tyres sit on
+ * 1435 mm so both rail heads lie under them, and the outside gear moves out with them,
+ * still inside the 2.4 m body.
+ */
+const TYRE_Z = [0.7, 0.81] as const;
+const FRAME_Z = [0.84, 0.9] as const;
+const CRANK_Z = [0.92, 0.97] as const;
+const ROD_Z = [0.99, 1.03] as const;
+const BRACE_Z = [1.05, 1.1] as const;
 /** The jackshaft between the inner and the middle axle (from the middle of the locomotive), its height. */
 const JACK = { x: 2.45, y: 0.66, r: 0.36 };
 const CRANK = 0.17;
