@@ -526,3 +526,42 @@ tram: Tatra T3 cars rebuilt by CKD Tatra and Pragoimex from 1999 (the T3R.PV loo
 - **Deviations**: the PLF's first silver and dark red livery (8263, 8270) is not a value; the
   doors' leaves carry one light each instead of an upper and a lower one; the wipers park toward
   the middle (the real ones both lean left); the side fleet number and DPP emblem are left out.
+
+### Bozankaya SNG 12T (`veh-bozankaya-sng12t`)
+
+`generator/prague/bozankayaSng12t.ts`, references `assets/bozankaya-sng12t/` (DPP 515 on test in
+February and June 2026, 527, 530 on line 52). Prague's newest trolleybus: a 12 m low-floor battery
+trolleybus from Bozankaya (Ankara) with Medcom's traction gear; DPP's framework contract of January
+2025 covers up to 70, 30 ordered (the type-approval car 510 of June 2025, the series from 511); line
+52 opened with them on 21 September 2026, lines 51 and 53 that autumn (fully from 2 November). A
+refined world bus (`detail: true`) with trolley poles, no parameters: the PID livery only.
+
+- **Size** (Bozankaya's brochure): 12.15 x 2.55 m, 3.4 m high over the roof fairings; the body's
+  crown 3.2 m (the face's top in the head-on photo of 527), the sides upright to 3.14 m.
+- **Axles** at 2.45 and 8.9 m from the nose (wheelbase 6.45 m, overhangs 2.45 / 3.25 m), the rear one
+  driven; from 1-D projective fits of the two three-quarter photos of 515 (2.35 / 2.55 and 8.76 / 9.1
+  m), scaled by the tyres (275/70 R22.5) and the body's height at each end: no side-on photograph
+  exists yet.
+- **Doors**: three double doors on the right: 0.28-1.55 (behind the face), 6.45-7.75 (ahead of the
+  rear arch) and 9.65-10.95 m (behind it).
+- **Livery**: light grey; the glazing in a dark band from 0.96 to 2.9 m along the sides only (the face
+  keeps the body colour under the windscreen), red blocks round the wheels (1.65-4.1 and 7.95-9.9 m)
+  from the skirt to the band, red on the cant panel over them (1.7-4.2 and 8.05-10.0 m), PID's "pid"
+  behind the front block and the slogan on the cant.
+- **The face** (head-on photo of 527, 314 px/m): the windscreen from 1.05 m nearly the face's width,
+  its dark surround with the display to 2.92 m under the light roof cap; PID's red block on the left
+  half (the right as seen from ahead; 0.23-1.09 m from the middle) from the windscreen's foot to the
+  bottom, crossed by the dark lamp band (0.5-0.66 m) with the corner clusters; "dpp" and the fleet
+  number on the red, the pictograms and "pid" on the grey, the maker's badge, the plate, ear mirrors.
+- **Roof**: the cab's cap, the long fairing over the converter and the batteries with the poles' base
+  at 3.2 m, the lower fairing over the rear axle with the hooks the lowered poles rest in.
+- **The tail** follows the maker's render (no photograph of a Prague car's rear): the large rear
+  window with the route display, tall red lamps up its corners, lamp columns from 0.55 m and PID's
+  red left half under it as on DPP's other new buses.
+- **Game**: about 12 t empty (19 t allowed), 160 kW (Bozankaya: 160 or 240 kW; approx.), 80 km/h;
+  OpenTTD 82 passengers, 32 seated (the Prague order); introduced 2025, country `tr`.
+- **Triangles**: 7,508 exterior (budget 10,000), cabin 428; distant model 98.
+- **Deviations**: the axle and door positions are measured on three-quarter photographs only (about
+  +-0.2 m); the tail is unverified; the lamp clusters are the kit's (two round lenses) where the real
+  ones are slim LED strips; the roof fairings are plain boxes; the poles' base stands at 3.5 m, 0.1 m
+  over the published height; the driver's door on the left is not drawn.

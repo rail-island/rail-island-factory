@@ -22,6 +22,7 @@ import { SKODA_52T } from "./prague/skoda52t.ts";
 import { TATRA_T3RP } from "./prague/tatraT3rp.ts";
 import { SKODA_36BB } from "./prague/skoda36bb.ts";
 import { SOLARIS_TROLLINO_24 } from "./prague/solarisTrollino24.ts";
+import { BOZANKAYA_SNG12T } from "./prague/bozankayaSng12t.ts";
 
 /** The Prague trams, in the order the site lists them. */
 export const PRAGUE_TRAM_SPECS: readonly WorldTram[] = [
@@ -41,6 +42,7 @@ export const PRAGUE_BUS_SPECS: readonly WorldBus[] = [
   SOR_ICN95,
   SOLARIS_TROLLINO_24,
   SOLARIS_URBINO_10,
+  BOZANKAYA_SNG12T,
 ];
 
 /** Each vehicle's designs with the module that defines it (the build cache's key, generate.ts). */
@@ -57,6 +59,7 @@ export const PRAGUE_FAMILIES: ReadonlyArray<{ designs: ProceduralDesign[]; sourc
   { designs: [worldBusDesign(SOLARIS_URBINO_10)], source: "prague/solarisUrbino10.ts" },
   { designs: [tramDesign(SKODA_52T)], source: "prague/skoda52t.ts" },
   { designs: [tramDesign(TATRA_T3RP)], source: "prague/tatraT3rp.ts" },
+  { designs: [worldBusDesign(BOZANKAYA_SNG12T)], source: "prague/bozankayaSng12t.ts" },
 ];
 
 void tramDesign; void worldBusDesign;

@@ -83,6 +83,7 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     ["proc-vehicle-sor-icn95", 0.894, 1, false],
     ["proc-vehicle-solaris-trollino-24", 0.96, 3, true],
     ["proc-vehicle-solaris-urbino-10", 0.96, 1, false],
+    ["proc-vehicle-bozankaya-sng12t", 0.96, 1, false],
   ] as const).map(([id, d, rear, articulated]) => {
     const pair = (k: number): string[] => [`wheel-rear-${k}-left`, `wheel-rear-${k}-right`];
     const front = ["wheel-front-left-spin", "wheel-front-right-spin"];

@@ -89,6 +89,7 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   "proc-vehicle-byd-k9": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-solaris-trollino": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-solaris-trollino-24": { sounds: { engine: { id: "electric-engine-converter" } } },
+  "proc-vehicle-bozankaya-sng12t": { sounds: { engine: { id: "electric-engine-converter" } } },
   "proc-vehicle-skoda-14tr": { sounds: { engine: { id: "electric-engine-resistor" } } },
   "proc-vehicle-skoda-15tr": { sounds: { engine: { id: "electric-engine-resistor" } } },
   // the SOR TNS 18 (pragueFleet.ts) on Cegelec's inverters; its NS 18 diesel variant the bus's diesel
