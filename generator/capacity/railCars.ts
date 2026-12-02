@@ -199,6 +199,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     variants: [{ params: { length: "b" }, seats: 207 }],
   },
   "proc-vehicle-skoda-15t": { seats: 210, source: "Skoda 15T: about 210 seated and standing (Skoda)" },
+  "proc-vehicle-skoda-52t": { seats: 243, source: "Skoda 52T: 70 seated and 173 standing at 5 per m2 (Skoda)" },
   "proc-vehicle-sncf-corail-coach": {
     seats: 58,
     source: "Corail A10tu 58, B11tu 88 seats (Wikipedia)",

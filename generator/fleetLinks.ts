@@ -1776,6 +1776,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: \u0160koda-29-T.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda-29-T.jpg" },
     { title: "Wikimedia Commons: \u0160koda 29 T 7404 at Kr\u00ed\u017ena.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_29_T_7404_at_Kr%C3%AD%C5%BEna.jpg" },
   ],
+  "proc-vehicle-skoda-52t": [
+    { title: "Wikipedia: \u0160koda 52T", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_52T" },
+    { title: "Wikimedia Commons: \u0160koda 52T, Hlubo\u010depy.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_52T,_Hlubo%C4%8Depy.jpg" },
+    { title: "Wikimedia Commons: 52T Barrandov.jpg", url: "https://commons.wikimedia.org/wiki/File:52T_Barrandov.jpg" },
+    { title: "Wikimedia Commons: Praha, Sm\u00edchov, Dvoreck\u00fd most, tramvaj \u0160koda 52T.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Sm%C3%ADchov,_Dvoreck%C3%BD_most,_tramvaj_%C5%A0koda_52T.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 52T - Narodn\u00ed T\u0159ida.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_52T_-_Narodn%C3%AD_T%C5%99ida.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 52T.png", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_52T.png" },
+  ],
   "proc-vehicle-skoda-706-rt": [
     { title: "Wikimedia Commons: \u0160koda 706 RT file 02.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_706_RT_file_02.jpg" },
   ],

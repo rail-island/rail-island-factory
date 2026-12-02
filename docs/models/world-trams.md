@@ -188,6 +188,15 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   Each carries its route and fleet number as photographed where the font allows (15T "18" and
   9203, Combino "8" and 326, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
   3002, K2 1123 in gold, PCC 3318, Balloon 726, Hong Kong "1" and 103).
+- **Paint beyond the stack** (the Skoda 52T's, [prague-fleet.md](prague-fleet.md)): `sideFields` lay
+  fields of paint on both sides - a span in metres from the nose (`uTop` when its ends lean), a foot
+  and head - over each section's straight side, stopping at the doors and the underside and following
+  the roof's shoulder up to the crown's edge (4.5 mm off the skin; the distant model keeps them up
+  to the eave); a `taper` field also lies on a cab end's tapered side (a pillar framing a wrapped
+  windscreen). `sideLabels` paint lettering on both sides. `cabRoof` paints the cab ends' roof (a
+  black cap over the front); the nose's `paintPanels` (fields laid on the end, at every end) and
+  `noseLabels` (lettering on a cab end) and `wiperAngle` (the parked wipers' angle, default 70
+  degrees) dress the face. A design without them is drawn as before.
 - **Ends.** `doubleEnded` gives both ends a cab and head lamps; a single-ended car's rear end has
   a rear window and tail lamps. `trailer` marks a unit's trailer: no head lamps, no collector.
 - **Windows and doors.** The side windows (`windows`, `pitch`, a double-decker's `upper`) fill

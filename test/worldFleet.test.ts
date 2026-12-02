@@ -17,7 +17,8 @@ import { linksOf } from "../generator/linkTable";
 
 const OPENTTD_IDS = JSON.parse(readFileSync("generator/openttdIds.json", "utf8")) as { grf: Record<string, number> };
 
-const LIST = readFileSync("docs/specs/2026-11-05-world-vehicle-fleet-list.md", "utf8");
+// the list, and the Prague fleet's page for the vehicles added after it (pragueFleet.ts)
+const LIST = readFileSync("docs/specs/2026-11-05-world-vehicle-fleet-list.md", "utf8") + readFileSync("docs/models/prague-fleet.md", "utf8");
 const LISTED = new Set([...LIST.matchAll(/`(veh-[a-z0-9-]+)`/g)].map((m) => proceduralId(m[1]!)));
 
 /** The rows of a SOURCES.md table whose first cell names a file: [file, ...cells]. */
