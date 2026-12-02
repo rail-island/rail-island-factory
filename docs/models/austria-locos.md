@@ -153,6 +153,9 @@
   drivers, jackshaft, inner frame and rods are one turning unit; the pony (an Adams axle) is its own.
   The coupling rod runs on the drivers' crank pins (0.3 m cranks, the left side 90 degrees ahead); the
   jackshaft's crank drives it through a vertical link, as photographed.
+- **Lights**: the two headlights on each hood's front top corners and the top light on each cab's
+  roof edge are `lampHead`, a `head` lamp the game switches on (docs/models/lamps.md); the 1189 has
+  no separate red tail lamps.
 - **Running animation**: the steam locomotives' `running` clip (drive `distance` at `ROLLING_SPEED`,
   one driver turn a cycle, 16 samples): the six drivers (`driver-<front, rear>-<1..3>`, cranks,
   counterweights and pins with them) and both jackshafts (`jackshaft-<front, rear>`) turn on their

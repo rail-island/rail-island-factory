@@ -127,7 +127,8 @@ const RUNNING: Record<string, MaterialSpec> = {
   black: c("#1d1e20", 0.75), wheel: c("#1d1e20", 0.7), tyre: c("#4d5052", 0.45), rod: c("#a3302a", 0.55),
   roof: c("#8a8e8d", 0.75), pantograph: { color: "#a1282a", metallic: 0.2, roughness: 0.6 },
   plate: c("#1c1d1f", 0.5), rubber: c("#1a1b1d", 0.8), underframe: c("#1d1e20", 0.75), bogie: c("#1d1e20", 0.75),
-  silver: c("#d6d6cf", 0.45), lampHead: { color: "#f4f1e4", metallic: 0.3, roughness: 0.2 },
+  silver: c("#d6d6cf", 0.45), // the hoods' two headlights and the cab's top light: head lamps the game switches on (docs/models/lamps.md)
+  lampHead: { color: "#f4f1e4", metallic: 0.3, roughness: 0.2, lamp: { role: "head" } },
 };
 
 const LIVERIES: Record<string, Livery> = {
