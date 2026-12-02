@@ -50,8 +50,9 @@ const pidBlocks = (long: boolean): Array<[number, number]> =>
 function streetwayPaint(long: boolean, length: number, eave: number): Band[] {
   const out: Band[] = [];
   for (const [u0, u1] of pidBlocks(long)) out.push([u0, u1, 0.2, STREETWAY_SILL, "red"], [u0 + 0.1, u1 + 0.1, eave - 0.1, eave + 0.005, "red"]);
-  // the glazing and the cant panel over it, along the sides only (the face and the tail have their own)
-  out.push([0.3, length - 0.25, STREETWAY_SILL, eave - 0.12, "band"]);
+  // the glazing and the cant panel over it, along the sides only, behind the nose's rounded corners
+  // (the face under the windscreen keeps the body colour, as on the Urbanway; the tail has its own)
+  out.push([0.5, length - 0.25, STREETWAY_SILL, eave - 0.12, "band"]);
   return out;
 }
 
@@ -87,7 +88,7 @@ export function streetwaySpec(p?: ParamValues): WorldBusSpec {
     paint: streetwayPaint(long, length, eave),
     // the tall windscreen nearly as wide as the face, the display behind its top
     screen: { y0: STREETWAY_SCREEN, y1: eave - 0.03, half: 1.27 - 0.1, sign: [eave - 0.3, eave - 0.06] },
-    lamps: { kind: "corner", y0: 0.6, y1: 0.8, w: 0.44 },
+    lamps: { kind: "corner", y0: 0.6, y1: 0.76, w: 0.4 },
     grille: undefined,
     // the tail's black panel is drawn in extras; the lamp clusters on the corners from 0.72 m
     back: { lamps: 0.72 },
@@ -111,15 +112,14 @@ function streetwayExtras(c: CityCtx, s: WorldBusSpec, long: boolean): void {
     endLettering(m, f, 1, -0.9, -0.6, 1.1, 0.08, 0.012, "body");
     // PID's red block on the left half, from the mask to the bumper's foot
     endSlab(m, "red", f, 1, -hw + 0.17, -0.25, 0.35, STREETWAY_MASK + 0.01, 0.003);
-    // the dark lamp band: low across the middle, rising to the lamps in the corners
-    endSlab(m, "frame", f, 1, -0.72, 0.72, 0.5, 0.61, 0.006);
+    // the dark lamp band: a thin strip low across the middle (0.53-0.63 m), its top sloping
+    // up from 0.6 m out to the lamps in the corners (0.86 m at the outer edge); the face
+    // round it keeps the body colour
+    const zc = hw - 0.3; // inside the plan's rounded corner, where the face is flat
+    endSlab(m, "frame", f, 1, -zc, zc, 0.53, 0.63, 0.006);
     for (const sd of [-1, 1]) {
-      const [za, zb] = sd > 0 ? [0.72, hw - 0.02] : [-hw + 0.02, -0.72];
-      endSlab(m, "frame", f, 1, za, zb, 0.52, 0.85, 0.006);
-      // the band's sloping top from the middle up to the lamps
-      const zi = sd * 0.72;
-      const zo = sd * 0.42;
-      endShape(m, "frame", f, 1, sd > 0 ? [[zo, 0.6], [zi, 0.6], [zi, 0.85]] : [[zi, 0.6], [zo, 0.6], [zi, 0.85]], 0.006);
+      endSlab(m, "frame", f, 1, sd > 0 ? zc : -hw + 0.02, sd > 0 ? hw - 0.02 : -zc, 0.55, 0.86, 0.006);
+      endShape(m, "frame", f, 1, sd > 0 ? [[0.6, 0.63], [zc, 0.63], [zc, 0.86]] : [[-zc, 0.63], [-0.6, 0.63], [-zc, 0.86]], 0.006);
     }
     // the maker's name over the band, PID's name in red beside it, the DPP emblem on the red
     endLettering(m, f, 1, -0.57, 0.04, 0.77, 0.1, 0.012, "chrome");
