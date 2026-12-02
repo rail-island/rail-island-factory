@@ -162,7 +162,12 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   in a steel ring), amber `indicators`, a `grille` of slats; a rubber gasket runs along the
   screen band's foot and head (`noGasket` leaves it out), the wipers have arm and blade, the
   lamps a chrome reflector ring. A cab roof box takes a sixth figure, its `rake`: a fairing sloping down to
-  the roof in two steps. The distant model keeps the shape but paints the cab in the body's
+  the roof in two steps. Options for one design each, default off: `faceFields` (paint fields
+  between a lower and an upper [z, y] edge laid on the cab face, mirrored: a vee on the apron),
+  `tailsRearOnly` (no tail lamps on the leading end), `panesCabOnly` (the panes on the cab ends
+  only), the spec's `cabRoof` (the ends' roof dome in a body paint) and `lowSills` (side windows
+  between two places down to a lower sill: a low-floor middle section's) - the Prague T3R.P
+  ([prague-fleet.md](prague-fleet.md)). The distant model keeps the shape but paints the cab in the body's
   stack. These ten designs have their own noses (the reference photos in `assets/<name>/`):
   - `veh-skoda-15t`: the ForCity's near-upright screen with leaning corners under a rounded hood,
     the silver lamp band with paired head lamps, the red bumper with its black strip, the

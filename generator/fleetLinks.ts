@@ -1896,6 +1896,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Historical Tatra T2 tram in Prague.jpg", url: "https://commons.wikimedia.org/wiki/File:Historical_Tatra_T2_tram_in_Prague.jpg" },
     { title: "Wikimedia Commons: Plze\u0148, N\u00e1m\u011bst\u00ed Republiky, Tatra T2 cropped.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_N%C3%A1m%C4%9Bst%C3%AD_Republiky,_Tatra_T2_cropped.jpg" },
   ],
+  "proc-vehicle-tatra-t3r-p": [
+    { title: "Wikipedia: Tatra T3R.P", url: "https://cs.wikipedia.org/wiki/Tatra_T3R.P" },
+    { title: "Wikimedia Commons: Jir\u00e1skovo n\u00e1m\u011bst\u00ed, Tatra T3R.P a Tan\u010d\u00edc\u00ed d\u016fm.jpg", url: "https://commons.wikimedia.org/wiki/File:Jir%C3%A1skovo_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_T3R.P_a_Tan%C4%8D%C3%ADc%C3%AD_d%C5%AFm.jpg" },
+    { title: "Wikimedia Commons: 2025-02-02 Tram 8754.jpg", url: "https://commons.wikimedia.org/wiki/File:2025-02-02_Tram_8754.jpg" },
+  ],
   "proc-vehicle-tatra-t4": [
     { title: "Wikipedia: Tatra T4", url: "https://en.wikipedia.org/wiki/Tatra_T4" },
     { title: "Wikimedia Commons: 20180714 Leipzig 2107.jpg", url: "https://commons.wikimedia.org/wiki/File:20180714_Leipzig_2107.jpg" },

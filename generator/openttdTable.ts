@@ -487,6 +487,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-tatra-t4": pax(105, null, { variants: [at({ unit: "trailer" }, { capacity: 110 })], presets: presets(...each("unit", "trailer")) }),
   "proc-vehicle-tatra-k2": pax(157, null, { presets: presets(...each("livery", "modern")) }),
   "proc-vehicle-tatra-t5c5": pax(116, null, { presets: presets() }),
+  "proc-vehicle-tatra-t3r-p": pax(110, null, { variants: [at({ variant: "t3rplf" }, { capacity: 106 })], presets: presets(...each("variant", "t3rplf")) }), // approx.
   "proc-vehicle-skoda-14t": pax(202, null, { presets: presets() }),
   "proc-vehicle-skoda-15t": pax(210, null, { presets: presets(...each("livery", "riga")) }),
   "proc-vehicle-skoda-13t": pax(210, null, { presets: presets() }), // approx.
