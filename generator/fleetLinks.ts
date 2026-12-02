@@ -789,6 +789,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-iveco-turbostar": [
     { title: "Wikimedia Commons: Iveco TurboStar 190-38 1994 (9630433709).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_TurboStar_190-38_1994_(9630433709).jpg" },
   ],
+  "proc-vehicle-iveco-urbanway": [
+    { title: "Wikipedia (fr): Iveco Urbanway", url: "https://fr.wikipedia.org/wiki/Iveco_Urbanway" },
+    { title: "Wikimedia Commons: Iveco Urbanway 18M Hybrid bus, Praha.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Urbanway_18M_Hybrid_bus,_Praha.jpg" },
+    { title: "Wikimedia Commons: Iveco Urbanway 18M Hybrid bus, back side, Praha.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Urbanway_18M_Hybrid_bus,_back_side,_Praha.jpg" },
+    { title: "Wikimedia Commons: Iveco Urbanway 18M Hybrid nov\u00fd.png", url: "https://commons.wikimedia.org/wiki/File:Iveco_Urbanway_18M_Hybrid_nov%C3%BD.png" },
+    { title: "Wikimedia Commons: Iveco Urbanway 18M Hybrid spole\u010dn\u011b Iveco Crossway LE CITY 12M v Letnan\u011bch.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Urbanway_18M_Hybrid_spole%C4%8Dn%C4%9B_Iveco_Crossway_LE_CITY_12M_v_Letnan%C4%9Bch.jpg" },
+    { title: "Wikimedia Commons: Iveco Urbanway 18M CNG 2038, Brno, Star\u00e1 osada.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Urbanway_18M_CNG_2038,_Brno,_Star%C3%A1_osada.jpg" },
+  ],
   "proc-vehicle-jeepney": [
     { title: "Wikipedia: Jeepney", url: "https://en.wikipedia.org/wiki/Jeepney" },
     { title: "Wikimedia Commons: 202403 A jeepney in Makati, Manila.jpg", url: "https://commons.wikimedia.org/wiki/File:202403_A_jeepney_in_Makati,_Manila.jpg" },

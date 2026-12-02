@@ -654,6 +654,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-heuliez-gx337": pax(100, null, { presets: presets(...each("livery", "tcl")) }), // approx.
   "proc-vehicle-renault-pr100": pax(100, null, { presets: presets(...each("livery", "tcl")) }), // approx.
   "proc-vehicle-iveco-crossway": pax(60, null, { presets: presets(...each("livery", "postbus")) }), // approx.
+  "proc-vehicle-iveco-urbanway": pax(130, null, { variants: [at({ length: "12m" }, { capacity: 100 })], presets: presets(...each("length", "12m"), ...each("livery", "dpmb")) }), // Iveco: 18M up to 130, 12M up to 102
   "proc-vehicle-irizar-i8": pax(55, null, { presets: presets(...each("livery", "alsa")) }), // approx.
   "proc-vehicle-solaris-urbino-12e": pax(90, null, { presets: presets(...each("livery", "bvg")) }), // approx.
   "proc-vehicle-karosa-sm11": pax(100, null, { presets: presets(...each("livery", "csad")) }), // approx.
