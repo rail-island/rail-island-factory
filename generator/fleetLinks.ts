@@ -1856,6 +1856,15 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: SOR NB12, -1025, DP Bratislava (27928997277).jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NB12,_-1025,_DP_Bratislava_(27928997277).jpg" },
     { title: "SOR: NB 12 / NB 18 brochure (dimensions, three-door plan)", url: "https://www.sor.cz/wp-content/uploads/2017/09/NB_12-18_ANG_LoRes.pdf" },
   ],
+  "proc-vehicle-sor-icn95": [
+    { title: "Wikipedia (cs): SOR ICN 9,5", url: "https://cs.wikipedia.org/wiki/SOR_ICN_9,5" },
+    { title: "SOR: ICN 9,5 / ICN 10,5 data sheet (dimensions, doors)", url: "https://www.sor.cz/wp-content/uploads/2021/11/ICN_95_ICN_105_CZ_02.pdf" },
+    { title: "Wikimedia Commons: Zli\u010d\u00edn, SOR ICN 9,5.jpg", url: "https://commons.wikimedia.org/wiki/File:Zli%C4%8D%C3%ADn,_SOR_ICN_9,5.jpg" },
+    { title: "Wikimedia Commons: SOR ICN 9.5.png", url: "https://commons.wikimedia.org/wiki/File:SOR_ICN_9.5.png" },
+    { title: "Wikimedia Commons: Zli\u010d\u00edn, odstaven\u00e9 autobusy.jpg", url: "https://commons.wikimedia.org/wiki/File:Zli%C4%8D%C3%ADn,_odstaven%C3%A9_autobusy.jpg" },
+    { title: "Wikimedia Commons: Brno, Str\u00e1nice, n\u00e1m. M\u00edru, SOR ICN 9,5 \u010d. 7531 (2025-01-24; 01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Str%C3%A1nice,_n%C3%A1m._M%C3%ADru,_SOR_ICN_9,5_%C4%8D._7531_(2025-01-24;_01).jpg" },
+    { title: "Wikimedia Commons: Brno, Str\u00e1nice, n\u00e1m. M\u00edru, SOR ICN 9,5 \u010d. 7531 (2025-01-24; 02).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Str%C3%A1nice,_n%C3%A1m._M%C3%ADru,_SOR_ICN_9,5_%C4%8D._7531_(2025-01-24;_02).jpg" },
+  ],
   "proc-vehicle-sor-nb18": [
     { title: "Wikipedia: SOR NB 18", url: "https://cs.wikipedia.org/wiki/SOR_NB_18" },
     { title: "Wikimedia Commons: Praha, Libe\u0148, n\u00e1m\u011bst\u00ed Bohumila Hrabala, SOR NB 18 \u010d. 6630.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Libe%C5%88,_n%C3%A1m%C4%9Bst%C3%AD_Bohumila_Hrabala,_SOR_NB_18_%C4%8D._6630.jpg" },
