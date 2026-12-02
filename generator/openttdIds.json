@@ -87,6 +87,7 @@
     "proc-vehicle-bombardier-crj900": 568,
     "proc-vehicle-bombardier-global": 572,
     "proc-vehicle-boston-type-8": 794,
+    "proc-vehicle-bozankaya-sng12t": 906,
     "proc-vehicle-br-9f": 265,
     "proc-vehicle-br-class-142": 274,
     "proc-vehicle-br-class-158": 273,
@@ -400,7 +401,9 @@
     "proc-vehicle-iveco-crossway": 461,
     "proc-vehicle-iveco-daily": 364,
     "proc-vehicle-iveco-s-way": 362,
+    "proc-vehicle-iveco-streetway": 895,
     "proc-vehicle-iveco-turbostar": 363,
+    "proc-vehicle-iveco-urbanway": 894,
     "proc-vehicle-jeepney": 487,
     "proc-vehicle-jelcz-043": 476,
     "proc-vehicle-jingle-bus": 489,
@@ -776,6 +779,8 @@
     "proc-vehicle-skoda-15t": 727,
     "proc-vehicle-skoda-15tr": 337,
     "proc-vehicle-skoda-29t": 729,
+    "proc-vehicle-skoda-36bb": 900,
+    "proc-vehicle-skoda-52t": 904,
     "proc-vehicle-skoda-706-rt": 377,
     "proc-vehicle-skoda-706-rto": 477,
     "proc-vehicle-small-airplane": 79,
@@ -799,10 +804,17 @@
     "proc-vehicle-sncf-z20500": 189,
     "proc-vehicle-solaris-tramino": 768,
     "proc-vehicle-solaris-trollino": 340,
+    "proc-vehicle-solaris-trollino-24": 902,
+    "proc-vehicle-solaris-urbino-10": 903,
     "proc-vehicle-solaris-urbino-12e": 463,
     "proc-vehicle-solaris-urbino-15": 70,
     "proc-vehicle-songthaew": 488,
+    "proc-vehicle-sor-bn12": 898,
+    "proc-vehicle-sor-icn95": 901,
     "proc-vehicle-sor-nb12": 465,
+    "proc-vehicle-sor-nb18": 896,
+    "proc-vehicle-sor-ns12": 899,
+    "proc-vehicle-sor-ns18": 897,
     "proc-vehicle-sqns-container-wagon": 37,
     "proc-vehicle-stadler-tango": 745,
     "proc-vehicle-stadler-variobahn": 744,
@@ -827,6 +839,7 @@
     "proc-vehicle-tatra-t1": 721,
     "proc-vehicle-tatra-t2": 722,
     "proc-vehicle-tatra-t3": 91,
+    "proc-vehicle-tatra-t3r-p": 905,
     "proc-vehicle-tatra-t4": 723,
     "proc-vehicle-tatra-t5c5": 725,
     "proc-vehicle-tatra-t6": 92,
@@ -5187,6 +5200,10 @@
         "id": 3134,
         "size": 6
       },
+      "proc-vehicle-bozankaya-sng12t?": {
+        "id": 3552,
+        "size": 4
+      },
       "proc-vehicle-bristol-lodekka?": {
         "id": 1818,
         "size": 4
@@ -5800,12 +5817,32 @@
         "id": 1074,
         "size": 6
       },
+      "proc-vehicle-iveco-streetway?": {
+        "id": 3464,
+        "size": 4
+      },
+      "proc-vehicle-iveco-streetway?length=18m": {
+        "id": 3468,
+        "size": 6
+      },
       "proc-vehicle-iveco-turbostar?": {
         "id": 1080,
         "size": 6
       },
       "proc-vehicle-iveco-turbostar?body=curtain": {
         "id": 1086,
+        "size": 6
+      },
+      "proc-vehicle-iveco-urbanway?": {
+        "id": 3448,
+        "size": 6
+      },
+      "proc-vehicle-iveco-urbanway?length=12m": {
+        "id": 3454,
+        "size": 4
+      },
+      "proc-vehicle-iveco-urbanway?livery=dpmb": {
+        "id": 3458,
         "size": 6
       },
       "proc-vehicle-jeepney?": {
@@ -6661,6 +6698,18 @@
         "id": 2396,
         "size": 8
       },
+      "proc-vehicle-skoda-36bb?": {
+        "id": 3504,
+        "size": 4
+      },
+      "proc-vehicle-skoda-36bb?variant=trolleybus": {
+        "id": 3508,
+        "size": 4
+      },
+      "proc-vehicle-skoda-52t?": {
+        "id": 3536,
+        "size": 8
+      },
       "proc-vehicle-skoda-706-rt?": {
         "id": 1204,
         "size": 6
@@ -6685,9 +6734,25 @@
         "id": 2946,
         "size": 10
       },
+      "proc-vehicle-solaris-trollino-24?": {
+        "id": 3516,
+        "size": 8
+      },
       "proc-vehicle-solaris-trollino?": {
         "id": 888,
         "size": 6
+      },
+      "proc-vehicle-solaris-urbino-10?": {
+        "id": 3524,
+        "size": 4
+      },
+      "proc-vehicle-solaris-urbino-10?variant=urbino105pid": {
+        "id": 3528,
+        "size": 4
+      },
+      "proc-vehicle-solaris-urbino-10?variant=urbino89le": {
+        "id": 3532,
+        "size": 4
       },
       "proc-vehicle-solaris-urbino-12e?": {
         "id": 1938,
@@ -6713,6 +6778,14 @@
         "id": 2098,
         "size": 4
       },
+      "proc-vehicle-sor-bn12?": {
+        "id": 3492,
+        "size": 4
+      },
+      "proc-vehicle-sor-icn95?": {
+        "id": 3512,
+        "size": 4
+      },
       "proc-vehicle-sor-nb12?": {
         "id": 1954,
         "size": 4
@@ -6720,6 +6793,26 @@
       "proc-vehicle-sor-nb12?livery=dpmb": {
         "id": 1958,
         "size": 4
+      },
+      "proc-vehicle-sor-nb18?": {
+        "id": 3474,
+        "size": 6
+      },
+      "proc-vehicle-sor-ns12?": {
+        "id": 3496,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns12?variant=tns12": {
+        "id": 3500,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns18?": {
+        "id": 3480,
+        "size": 6
+      },
+      "proc-vehicle-sor-ns18?variant=ns18": {
+        "id": 3486,
+        "size": 6
       },
       "proc-vehicle-stadler-tango?": {
         "id": 2628,
@@ -6849,6 +6942,10 @@
         "id": 2330,
         "size": 4
       },
+      "proc-vehicle-tatra-t1?collector=pole": {
+        "id": 3444,
+        "size": 4
+      },
       "proc-vehicle-tatra-t2?": {
         "id": 2334,
         "size": 4
@@ -6864,6 +6961,14 @@
       "proc-vehicle-tatra-t3?variant=t3prototype": {
         "id": 656,
         "size": 16
+      },
+      "proc-vehicle-tatra-t3r-p?": {
+        "id": 3544,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3r-p?variant=t3rplf": {
+        "id": 3548,
+        "size": 4
       },
       "proc-vehicle-tatra-t4?": {
         "id": 2338,
