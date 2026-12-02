@@ -85,6 +85,8 @@ export interface NoseDress {
   /** The wipers' pivots: z of each (as listed, not mirrored), their length. */
   wipers?: readonly number[];
   wiperLength?: number;
+  /** The parked wipers' angle over the horizontal, degrees (default 70). */
+  wiperAngle?: number;
   /** Rear-view mirrors on arms, or camera arms, at the cab's top corners; their height. */
   mirrors?: "arm" | "camera";
   mirrorY?: number;
@@ -116,6 +118,32 @@ export interface NoseDress {
   grille?: readonly [y0: number, y1: number, half: number, n: number, mat: string];
   /** No rubber gasket along the screen's foot and head (an end with panes has none either). */
   noGasket?: boolean;
+  /**
+   * Painted fields laid flat on the end (a coloured panel on the bumper), at every end:
+   * u across as the viewer ahead of the end sees it (left negative), y up.
+   */
+  paintPanels?: ReadonlyArray<{ u: readonly [number, number]; y: readonly [number, number]; mat: string }>;
+  /** Lettering painted on a cab end: its text, centre (u as `paintPanels`) and height, the letters' height and paint. */
+  noseLabels?: ReadonlyArray<readonly [text: string, u: number, y: number, h: number, mat: string]>;
+}
+
+/**
+ * A field of paint on the body's sides (`WorldTramSpec.sideFields`): metres from the
+ * nose at its foot and, when its ends lean, at its head; its foot and head. It is
+ * laid on both sides over the straight side of each section it reaches, stops at
+ * the doors and the body's underside, and follows the roof's shoulder above the
+ * eave up to the crown's edge.
+ */
+export interface SideField {
+  u: readonly [number, number];
+  uTop?: readonly [number, number];
+  y: readonly [number, number];
+  mat: string;
+  /**
+   * The field may reach onto a cab end's tapered side (a stripe framing the windscreen),
+   * laid there on the cab's own surface below the eave; the distant model leaves that part out.
+   */
+  taper?: boolean;
 }
 
 /** The front library: one shape per kind of end. */
@@ -238,6 +266,12 @@ export interface WorldTramSpec {
   extraSection?: Vec3;
   /** Kit options to report beyond those the spec shows (worldFleet.ts), for an `extra`. */
   extraFeatures?: readonly string[];
+  /** Paint fields on the sides beyond the horizontal stack (a colour block by the doors, a section's roof cover). */
+  sideFields?: readonly SideField[];
+  /** The cab ends' roof (above the eave) in this paint instead of the roof's: a cap over the front. */
+  cabRoof?: string;
+  /** Lettering painted on both sides (a fleet number, an operator's mark): its text, centre (metres from the nose), foot, height and paint. */
+  sideLabels?: ReadonlyArray<readonly [text: string, u: number, y: number, h: number, mat: string]>;
 }
 
 // ---------------------------------------------------------------------------
@@ -370,6 +404,7 @@ function overlay(st: Array<[number, number, string]>, y0: number, y1: number, ma
 /** The cab's bands: the windscreen in glass, the display at its top (and a double-decker's upper front windows). */
 function cabBands(s: WorldTramSpec): Array<[number, number, string]> {
   let b = bands(s, s.cabPaint ?? s.paint);
+  if (s.cabRoof) b = b.map(([y0, y1, mat]): [number, number, string] => [y0, y1, mat === "roof" ? s.cabRoof! : mat]);
   // windows laid on the end as panes: no glass band across it
   if (s.nose?.panes && !s.nose.screenBand) return b;
   const sign = s.sign ?? 0.22;
@@ -728,7 +763,7 @@ function onNose(m: MeshBuilder, v: Volume, e: number, mat: string, pts: Readonly
 
 /** What a cab end carries: the screen's pillars and bars, the wipers, the mirrors, the bumper (NoseDress). */
 function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: boolean): void {
-  const d = cab ? s.nose! : { ...(s.nose!.panes ? { panes: s.nose!.panes } : {}), ...(s.nose!.bumper ? { bumper: s.nose!.bumper } : {}), ...(s.nose!.pillarPaint ? { pillarPaint: s.nose!.pillarPaint } : {}) };
+  const d = cab ? s.nose! : { ...(s.nose!.panes ? { panes: s.nose!.panes } : {}), ...(s.nose!.bumper ? { bumper: s.nose!.bumper } : {}), ...(s.nose!.pillarPaint ? { pillarPaint: s.nose!.pillarPaint } : {}), ...(s.nose!.paintPanels ? { paintPanels: s.nose!.paintPanels } : {}) };
   const hw = s.width / 2;
   const [g0, g1] = [s.screen[0], s.screen[1] - (s.sign ?? 0.22)];
   const steps = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
@@ -744,10 +779,11 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: 
   });
   if (d.wipers?.length) m.scope("wipers", () => {
     const len = d.wiperLength ?? 0.8;
+    const ang = d.wiperAngle !== undefined ? (d.wiperAngle * Math.PI) / 180 : 1.22;
     for (const z0 of d.wipers!) {
       // parked, leaning toward the middle at 70 degrees
       const sgn = z0 > 0 ? -1 : 1;
-      const [y0, y1, z1] = [g0 + 0.08, g0 + 0.08 + len * Math.sin(1.22), z0 + sgn * len * Math.cos(1.22)];
+      const [y0, y1, z1] = [g0 + 0.08, g0 + 0.08 + len * Math.sin(ang), z0 + sgn * len * Math.cos(ang)];
       // the arm, and the blade beside it along its outer four fifths
       onNose(m, v, e, "seam", steps(0, 1, 4).map((t) => [y0 + (y1 - y0) * t, z0 + (z1 - z0) * t] as const), 0.012, 0.03);
       const [oy, oz] = [-(z1 - z0) / len * 0.035, (y1 - y0) / len * 0.035];
@@ -789,6 +825,17 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: 
     const [text, z, y, h, mat] = d.number!;
     onNoseFlat(m, v, e, mat ?? "lettering", letters(text, -e * z, y - h / 2, h), 0.006);
   });
+  // painted panels on a grid, so they follow a curved end, under the lettering (6 mm off)
+  if (d.paintPanels) m.scope("paint panels", () => d.paintPanels!.forEach((p, i) => m.scope(`panel ${i + 1}`, () => {
+    // columns 8 cm apart, so a panel round the end's corners keeps off the surface's chords
+    const [us, ys] = [steps(p.u[0], p.u[1], Math.max(4, Math.ceil((p.u[1] - p.u[0]) / 0.08))), steps(p.y[0], p.y[1], 2)];
+    const tris: Array<[number, number]> = [];
+    for (let a = 0; a + 1 < ys.length; a++) for (let b = 0; b + 1 < us.length; b++) tris.push(...rectUV(us[b]!, ys[a]!, us[b + 1]!, ys[a + 1]!));
+    onNoseFlat(m, v, e, p.mat, tris, 0.0045);
+  })));
+  if (cab && d.noseLabels) m.scope("nose labels", () => d.noseLabels!.forEach(([text, u, y, h, mat], i) => m.scope(`label ${i + 1}`, () => {
+    onNoseFlat(m, v, e, mat, letters(text, u, y - h / 2, h), 0.006);
+  })));
   if (cab && d.badges) m.scope("badges", () => d.badges!.forEach(([y, z, r, mat]) => {
     const { x, n } = noseAt(v, e, y, z);
     const at = (k: number): Vec3 => [x + n[0] * k, y + n[1] * k, z + n[2] * k];
@@ -889,6 +936,12 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
         },
       });
     })));
+    if (s.sideFields?.length) m.scope("paint fields", () => paintFields(m, s, sec, X, sd, doors, vols));
+    // lettering on this section's straight side, 6 mm off (over the fields)
+    if (s.sideLabels?.length) m.scope("lettering", () => s.sideLabels!.forEach(([text, u, y, h, mat], i) => {
+      const x = X(u);
+      if (x >= xa && x <= xb) m.scope(`label ${i + 1}`, () => t.inscription(saloonAt(vols, x) ?? saloon, sd, x, [{ text, y, h }], 0.006, mat));
+    }));
   });
   // the ends: lamps and couplers
   for (const e of [1, -1]) {
@@ -950,6 +1003,127 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
   }));
   if (s.deck === "open") m.scope("top deck", () => openDeck(m, s, sec));
   if (sec.front) m.scope("extra", () => s.extra?.(k));
+}
+
+/** How far a side field lies off the skin (an odd figure, off the faces of the frames, seams and lettering). */
+const FIELD_LIFT = 0.0045;
+
+/**
+ * A field's quads on side sd of a section (WorldTramSpec.sideFields): for each of
+ * its spans clear of the doors, along each piece of the section's outline between
+ * its foot and head, `lift` off the skin; the foot raised to the body's underside.
+ */
+function fieldQuads(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number, sd: number, doors: ReadonlyArray<readonly [number, number]>, f: SideField, lift: number, vols?: Volume[]): Array<{ pts: Vec3[]; n: Vec3 }> {
+  const [st0, st1] = straight(s, sec);
+  const [lo, hi] = [sec.rear ? st0 : sec.x0, sec.front ? st1 : sec.x1];
+  if (f.taper && vols) {
+    // the parts on the cab ends' tapered sides, then the straight side as any field's
+    const ends: Array<[number, number]> = [...(sec.rear ? [[sec.x0 + 0.02, st0] as [number, number]] : []), ...(sec.front ? [[st1, sec.x1 - 0.02] as [number, number]] : [])];
+    const tapered = ends.flatMap(([a, b]) => taperQuads(s, X, sd, f, lift, vols, a, b));
+    return [...tapered, ...fieldQuads(s, sec, X, sd, doors, { ...f, taper: false }, lift)];
+  }
+  const top = f.uTop ?? f.u;
+  const [y0, y1] = f.y;
+  const tAt = (y: number) => (y1 > y0 ? (y - y0) / (y1 - y0) : 0);
+  // the field's front (high x) and back edges at height y
+  const xHi = (y: number) => X(f.u[0] + (top[0] - f.u[0]) * tAt(y));
+  const xLo = (y: number) => X(f.u[1] + (top[1] - f.u[1]) * tAt(y));
+  // the spans along the side clear of the doors the field reaches
+  const cuts = doors.filter(() => y0 < (s.doorTop ?? s.eave) && y1 > (s.doorSill ?? s.floor)).map(([a, b]) => [a - 0.005, b + 0.005] as const).sort((p, q) => p[0] - q[0]);
+  const spans: Array<[number, number]> = [];
+  let a = lo;
+  for (const [c0, c1] of cuts) {
+    if (c1 <= a || c0 >= hi) continue;
+    if (c0 > a) spans.push([a, c0]);
+    a = Math.max(a, c1);
+  }
+  if (hi > a) spans.push([a, hi]);
+  // the right half of the outline, foot to crown edge, its outward normals
+  const half = sectionRing(s).filter(([z]) => z > 0);
+  const { bottom } = profiles(s, sec, X);
+  const out: Array<{ pts: Vec3[]; n: Vec3 }> = [];
+  const [fLo, fHi] = [Math.min(xLo(y0), xLo(y1)), Math.max(xHi(y0), xHi(y1))];
+  for (const [p0, q0] of spans) {
+    const [p, q] = [Math.max(p0, fLo), Math.min(q0, fHi)];
+    if (q - p < 0.005) continue;
+    // the foot: above the underside where the field reaches (the skirt rises over the trucks)
+    const under = Math.max(...[p, q, ...bottom.map((b) => b[0]).filter((x) => x > p && x < q)].map((x) => lerp(bottom, x))) + 0.01;
+    const ya = Math.max(y0, under);
+    if (y1 - ya < 0.01) continue;
+    const ring: Pt[] = [];
+    for (let i = 0; i < half.length; i++) {
+      const [z, y] = half[i]!;
+      if (i > 0) {
+        const [zp, yp] = half[i - 1]!;
+        for (const yc of [ya, y1]) if (yc > yp + 1e-9 && yc < y - 1e-9) ring.push([zp + ((z - zp) * (yc - yp)) / (y - yp), yc]);
+      }
+      if (y >= ya - 1e-9 && y <= y1 + 1e-9) ring.push([z, y]);
+    }
+    for (let i = 1; i < ring.length; i++) {
+      const [[za, ya2], [zb, yb]] = [ring[i - 1]!, ring[i]!];
+      const len = Math.hypot(zb - za, yb - ya2);
+      if (len < 1e-6) continue;
+      const [nz, ny] = [(yb - ya2) / len, -(zb - za) / len];
+      const [a0, a1, b0, b1] = [Math.max(p, xLo(ya2)), Math.min(q, xHi(ya2)), Math.max(p, xLo(yb)), Math.min(q, xHi(yb))];
+      if (a1 - a0 < 0.005 || b1 - b0 < 0.005) continue;
+      const P = (x: number, z: number, y: number): Vec3 => [x, y + ny * lift, sd * (z + nz * lift)];
+      out.push({ pts: [P(a0, za, ya2), P(a1, za, ya2), P(b1, zb, yb), P(a0, za, ya2), P(b1, zb, yb), P(b0, zb, yb)], n: [0, ny, sd * nz] });
+    }
+  }
+  return out;
+}
+
+/**
+ * A field's quads on a cab end's tapered side between Factory x a and b, below the
+ * eave: a grid 10 cm along and 25 cm up laid on the volume's surface there, each
+ * corner `lift` off it along the surface's normal.
+ */
+function taperQuads(s: WorldTramSpec, X: (u: number) => number, sd: number, f: SideField, lift: number, vols: Volume[], a: number, b: number): Array<{ pts: Vec3[]; n: Vec3 }> {
+  const top = f.uTop ?? f.u;
+  const [y0, y1] = [f.y[0], Math.min(f.y[1], s.eave)];
+  const t = (y: number) => (f.y[1] > f.y[0] ? (y - f.y[0]) / (f.y[1] - f.y[0]) : 0);
+  const [p, q] = [Math.max(a, Math.min(X(f.u[1]), X(top[1]))), Math.min(b, Math.max(X(f.u[0]), X(top[0])))];
+  if (q - p < 0.01 || y1 - y0 < 0.01) return [];
+  const halfAt = (x: number, y: number): number | null => {
+    const v = saloonAt(vols, x);
+    if (!v || y > hiAt(v, x) - 0.01 || y < loAt(v, x) + 0.01) return null;
+    return sectionHalf(v.section, y) * planK(v, x, y);
+  };
+  const nx = Math.max(1, Math.ceil((q - p) / 0.1));
+  const ny = Math.max(1, Math.ceil((y1 - y0) / 0.25));
+  const out: Array<{ pts: Vec3[]; n: Vec3 }> = [];
+  const at = (x: number, y: number): { p: Vec3; n: Vec3 } | null => {
+    const z = halfAt(x, y);
+    if (z === null) return null;
+    const d = 0.01;
+    const fx = ((halfAt(x + d, y) ?? z) - (halfAt(x - d, y) ?? z)) / (2 * d);
+    const fy = ((halfAt(x, y + d) ?? z) - (halfAt(x, y - d) ?? z)) / (2 * d);
+    const len = Math.hypot(fx, fy, 1);
+    const n: Vec3 = [-fx / len, -fy / len, sd / len];
+    return { p: [x + n[0] * lift, y + n[1] * lift, sd * z + n[2] * lift], n };
+  };
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    const [xa, xb, ya, yb] = [p + ((q - p) * i) / nx, p + ((q - p) * (i + 1)) / nx, y0 + ((y1 - y0) * j) / ny, y0 + ((y1 - y0) * (j + 1)) / ny];
+    // the field's own edges (a leaning end) cut the cell to its middle's span
+    const ym = (ya + yb) / 2;
+    const [fl, fh] = [X(f.u[1] + (top[1] - f.u[1]) * t(ym)), X(f.u[0] + (top[0] - f.u[0]) * t(ym))];
+    const [ca, cb] = [Math.max(xa, fl), Math.min(xb, fh)];
+    if (cb - ca < 0.005) continue;
+    const c = [at(ca, ya), at(cb, ya), at(cb, yb), at(ca, yb)];
+    if (c.some((k) => k === null)) continue;
+    const [c0, c1, c2, c3] = c as Array<{ p: Vec3; n: Vec3 }>;
+    const n: Vec3 = [(c0!.n[0] + c2!.n[0]) / 2, (c0!.n[1] + c2!.n[1]) / 2, (c0!.n[2] + c2!.n[2]) / 2];
+    out.push({ pts: [c0!.p, c1!.p, c2!.p, c0!.p, c2!.p, c3!.p], n });
+  }
+  return out;
+}
+
+/** The side fields on side sd of a section, clear of its doors (Factory x spans). */
+function paintFields(m: MeshBuilder, s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number, sd: number, doors: ReadonlyArray<readonly [number, number]>, vols: Volume[]): void {
+  s.sideFields!.forEach((f, i) => {
+    const quads = fieldQuads(s, sec, X, sd, doors, f, FIELD_LIFT, vols);
+    if (quads.length) m.scope(`field ${i + 1}`, () => quads.forEach((q) => m.facets(f.mat, q.pts, q.n)));
+  });
 }
 
 /**
@@ -1231,6 +1405,12 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     const [a, b] = [X(u1), X(u0)];
     const k = sectionOf((a + b) / 2);
     parts.push({ section: k, optional: 10 + (b - a), draw: (m) => m.scope("roof equipment", () => lodRoofBox(m, mat, a, b, half, half - 0.05, crowns[k]! - 0.02, s.height + h)) });
+  });
+  // the side fields up to the eave, clear of nothing (the distant sides have no doors), 12 mm off
+  if (s.sideFields?.length) secs.forEach((sec, k) => {
+    const quads = [1, -1].flatMap((sd) => s.sideFields!.flatMap((f) =>
+      fieldQuads(s, sec, X, sd, [], { ...f, y: [f.y[0], Math.min(f.y[1], s.eave)] }, 0.012).map((q) => ({ ...q, mat: f.mat }))));
+    if (quads.length) parts.push({ section: k, draw: (m) => m.scope("paint fields", () => quads.forEach((q) => m.facets(q.mat, q.pts, q.n))) });
   });
   const c = s.collector;
   if (c.kind !== "none") {

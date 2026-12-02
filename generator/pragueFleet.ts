@@ -12,9 +12,11 @@ import { tramDesign, type WorldTram } from "./worldTramShapes.ts";
 import { worldBusDesign, type WorldBus } from "./worldBuses.ts";
 import { IVECO_URBANWAY } from "./prague/ivecoUrbanway.ts";
 import { SOR_NB18 } from "./prague/sorNb18.ts";
+import { SKODA_52T } from "./prague/skoda52t.ts";
 
 /** The Prague trams, in the order the site lists them. */
 export const PRAGUE_TRAM_SPECS: readonly WorldTram[] = [
+  SKODA_52T,
 ];
 
 /** The Prague buses and trolleybuses, in the order the site lists them. */
@@ -27,6 +29,7 @@ export const PRAGUE_BUS_SPECS: readonly WorldBus[] = [
 export const PRAGUE_FAMILIES: ReadonlyArray<{ designs: ProceduralDesign[]; source: string }> = [
   { designs: [worldBusDesign(IVECO_URBANWAY)], source: "prague/ivecoUrbanway.ts" },
   { designs: [worldBusDesign(SOR_NB18)], source: "prague/sorNb18.ts" },
+  { designs: [tramDesign(SKODA_52T)], source: "prague/skoda52t.ts" },
 ];
 
 void tramDesign; void worldBusDesign;
