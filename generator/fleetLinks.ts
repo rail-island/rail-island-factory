@@ -1940,6 +1940,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Tatra T4", url: "https://en.wikipedia.org/wiki/Tatra_T4" },
     { title: "Wikimedia Commons: 20180714 Leipzig 2107.jpg", url: "https://commons.wikimedia.org/wiki/File:20180714_Leipzig_2107.jpg" },
     { title: "Wikimedia Commons: 3321+3427(2017.07.06)-25- Tatra T4R (35623743411).jpg", url: "https://commons.wikimedia.org/wiki/File:3321%2B3427(2017.07.06)-25-_Tatra_T4R_(35623743411).jpg" },
+    { title: "Wikimedia Commons: T4D-M LVB.jpg", url: "https://commons.wikimedia.org/wiki/File:T4D-M_LVB.jpg" },
+    { title: "Wikimedia Commons: Ein modernisierte Tatra T4 m aus Leipzig.jpg", url: "https://commons.wikimedia.org/wiki/File:Ein_modernisierte_Tatra_T4_m_aus_Leipzig.jpg" },
+    { title: "Wikimedia Commons: Leipzig T4D-M 2176 Wahren.jpg", url: "https://commons.wikimedia.org/wiki/File:Leipzig_T4D-M_2176_Wahren.jpg" },
+    { title: "Wikimedia Commons: Leipzig T4D-M 2103 Rosa-Luxemburg-Strasse.jpg", url: "https://commons.wikimedia.org/wiki/File:Leipzig_T4D-M_2103_Rosa-Luxemburg-Strasse.jpg" },
+    { title: "Wikimedia Commons: Leipzig Tatra B4D-M 734 Wahren.jpg", url: "https://commons.wikimedia.org/wiki/File:Leipzig_Tatra_B4D-M_734_Wahren.jpg" },
   ],
   "proc-vehicle-tatra-t5c5": [
     { title: "Wikipedia: Tatra T5C5", url: "https://en.wikipedia.org/wiki/Tatra_T5C5" },

@@ -144,16 +144,46 @@ export function tatraT2Spec(): WorldTramSpec {
 
 export const T4_PARAMS: readonly ParamSpec[] = [unitParam("Trailer B4D")];
 
+/**
+ * The T4D's front, scaled to its 2.2 m body (the T3's rounded plan and upright screen): the
+ * corners round back over 0.7 m, the face rises upright past the screen to the display under
+ * the cap and rounds over into the roof.
+ */
+const TATRA_T4_NOSE: EndShape = {
+  plan: [[0, 0.7], [0.1, 0.82], [0.25, 0.91], [0.45, 0.97], [0.7, 1]],
+  top: [[0, 0.93], [0.07, 0.975], [0.22, 1]],
+};
+
 export function tatraT4Spec(p?: ParamValues): WorldTramSpec {
   const s = classic({
     sections: [14.0], width: 2.2, height: 3.06,
-    doors: [[1.05, 2.25], [6.25, 7.65], [11.75, 12.95]],
-    trucks: bogies(1.9, 3.75, 10.25),
-    collector: diamond(4.4),
-    // Dresden's ivory and red (the photographed Leipzig cars are yellow and white)
-    colors: { skirt: "#f2c41a", body: "#f2c41a", upper: "#f4f1e6" },
-    paint: [[1.55, "skirt"], [3.5, "upper"]],
-    roofBoxes: [[9.5, 11.4, 0.5, 0.3, "roofBox"]],
+    // the right side: a four-leaf door behind the cab, three windows, the middle door, two windows, the
+    // rear door at the end (the photographed 2103; the T3's layout); the left side's eight windows
+    doors: [[1.0, 2.3], [6.85, 8.2], [11.7, 13.0]],
+    trucks: bogies(1.9, 3.8, 10.2),
+    collector: diamond(4.5),
+    // Leipzig (LVB, the modernised T4D-M and B4D-M, as photographed): yellow, a blue skirt, blue
+    // window surrounds and doors, a grey roof, the yellow cap over the screen
+    colors: { skirt: "#1f55a8", body: "#f4bc0a", band: "#1f55a8", box: "#4a4e53" },
+    paint: [[0.58, "skirt"], [1.57, "body"], [3.5, "band"]],
+    // the converter box behind the pantograph
+    roofBoxes: [[7.4, 10.9, 0.55, 0.34, "box", 0.25]],
+    over: {
+      // the blue skirt hangs lower than the classic car's
+      floor: 0.28,
+      frontShape: TATRA_T4_NOSE, screen: [1.6, 2.56], sign: 0, doorPaint: "band",
+      cabPaint: [[0.56, "skirt"], [1.57, "body"], [2.6, "band"], [3.5, "body"]], cabRoofPaint: "body",
+      nose: {
+        heads: [[0.95, 0.6, 0.115]], tails: [[1.1, 0.84, 0.04]], housing: "steel",
+        screenBand: true, pillarPaint: "rubber",
+        // the cab's wide display under the cap; a rear end's small route box over its window
+        panes: [{ y: [2.68, 2.93], z: [-0.6, 0.6], mat: "display" }], display: 0, route: "8", ledPaint: "lettering",
+        endPanes: [{ y: [2.68, 2.92], z: [-0.17, 0.17], mat: "display" }],
+        wipers: [0.6, 0.02], wiperLength: 0.75, mirrors: "arm", mirrorY: 2.35,
+        bumper: [0.56, 0.74, "body", 0.07],
+        number: ["2103", 0, 1.0, 0.12, "band"],
+      },
+    },
   });
   return resolveParams(T4_PARAMS, p).unit === "trailer" ? trailerOf(s) : s;
 }
