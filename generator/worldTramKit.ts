@@ -187,11 +187,21 @@ export interface WorldTramSpec {
   nose?: NoseDress;
   /** The cab ends' own paint stack (a nose's lamp band, a screen's surround); default `paint`. */
   cabPaint?: Stack;
+  /**
+   * The cab ends' paint carried over the eave up to height y, the roof's paint above it: a
+   * domed end painted like the band under the eave (the Tatra T2's cream dome round its display).
+   */
+  cabCap?: readonly [y: number, mat: string];
   rear?: FrontKind;
   doubleEnded: boolean;
   /** The side windows' band, the panes' pitch; a double-decker's upper band. */
   windows: readonly [number, number];
   pitch: number;
+  /**
+   * Blank posts in the side window rows, metres from the nose, on both sides: a row breaks there
+   * as at a door (a window short of the end set apart from the saloon's row).
+   */
+  paneBreaks?: ReadonlyArray<readonly [number, number]>;
   upper?: readonly [number, number];
   /** The windscreen's band and the destination display's depth at its top. */
   screen: readonly [number, number];
@@ -370,6 +380,7 @@ function overlay(st: Array<[number, number, string]>, y0: number, y1: number, ma
 /** The cab's bands: the windscreen in glass, the display at its top (and a double-decker's upper front windows). */
 function cabBands(s: WorldTramSpec): Array<[number, number, string]> {
   let b = bands(s, s.cabPaint ?? s.paint);
+  if (s.cabCap && s.cabCap[0] > s.eave) b = overlay(b, s.eave, s.cabCap[0], s.cabCap[1]);
   // windows laid on the end as panes: no glass band across it
   if (s.nose?.panes && !s.nose.screenBand) return b;
   const sign = s.sign ?? 0.22;
@@ -868,7 +879,8 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
   const [xa, xb] = straight(s, sec);
   for (const sd of [1, -1]) m.scope(sd > 0 ? "right side" : "left side", () => {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
-    const lower = panes(xa, xb, doors, s.pitch);
+    const breaks = (s.paneBreaks ?? []).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
+    const lower = panes(xa, xb, breaks.length ? [...doors, ...breaks] : doors, s.pitch);
     m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.windows[0], y1: s.windows[1] }, { fw: 0.05 }))));
     if (s.upper) {
       const up = panes(xa, xb, [], s.pitch);

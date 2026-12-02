@@ -1887,6 +1887,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Tatra T2", url: "https://en.wikipedia.org/wiki/Tatra_T2" },
     { title: "Wikimedia Commons: Historical Tatra T2 tram in Prague.jpg", url: "https://commons.wikimedia.org/wiki/File:Historical_Tatra_T2_tram_in_Prague.jpg" },
     { title: "Wikimedia Commons: Plze\u0148, N\u00e1m\u011bst\u00ed Republiky, Tatra T2 cropped.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_N%C3%A1m%C4%9Bst%C3%AD_Republiky,_Tatra_T2_cropped.jpg" },
+    { title: "Wikipedia (cs): Tatra T2R", url: "https://cs.wikipedia.org/wiki/Tatra_T2R" },
+    { title: "Wikimedia Commons: Praha, Tatra T2R č. 6003.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Tatra_T2R_%C4%8D._6003.jpg" },
+    { title: "Wikimedia Commons: Praha, Tatra T2R 6003 front.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Tatra_T2R_6003_front.jpg" },
+    { title: "Wikimedia Commons: Tatra T2R.jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T2R.jpg" },
+    { title: "Wikimedia Commons: Brno, Tatra T2 č. 1435.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Tatra_T2_%C4%8D._1435.jpg" },
+    { title: "Wikimedia Commons: Ostrava - Flickr - Infodad (24).jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava_-_Flickr_-_Infodad_(24).jpg" },
   ],
   "proc-vehicle-tatra-t4": [
     { title: "Wikipedia: Tatra T4", url: "https://en.wikipedia.org/wiki/Tatra_T4" },
