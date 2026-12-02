@@ -98,7 +98,7 @@ describe("the world trams", () => {
         expect(rig.joints?.length ?? 0).toBe(s.sections.length - 1);
         // the doors: on the sides the spec says
         const sides = new Set(m.animations().filter((c) => c.drive.drive === "door").map((c) => (c.drive as { side: string }).side));
-        const want = s.open || !s.doors.length ? [] : s.doubleEnded ? ["left", "right"] : ["right"];
+        const want = s.open || !s.doors.length ? [] : s.doubleEnded || s.leftSideDoors?.length ? ["left", "right"] : ["right"];
         expect([...sides].sort()).toEqual(want);
         // the distant model: in budget, glazed, on the rail, with the full rig's sections
         const low = t.buildLod(params);

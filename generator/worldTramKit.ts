@@ -198,11 +198,18 @@ export interface WorldTramSpec {
   sign?: number;
   /** The doors, metres from the nose; on the right only (single-ended) or both sides. */
   doors: ReadonlyArray<readonly [number, number]>;
+  /**
+   * A single-ended car's doors on its left side as well, metres from the nose (the
+   * Tatra T5C5's, run back to back); omit for a single-ended car opening on the right only.
+   */
+  leftSideDoors?: ReadonlyArray<readonly [number, number]>;
   doorKind: "plug" | "fold" | "swing";
   /** The sill and head of the doors; the leaves' paint. */
   doorSill?: number;
   doorTop?: number;
   doorPaint?: string;
+  /** Each door leaf's lights, [y0, y1] each (the Tatra leaves' upper and lower light); default one tall light. */
+  doorLeafLights?: ReadonlyArray<readonly [number, number]>;
   trucks: readonly TruckSpec[];
   wheelRadius: number;
   /** The real track gauge, mm (the model rides on standard-gauge wheelsets). */
@@ -402,9 +409,13 @@ export interface TramCtx {
 const motionOf = (s: WorldTramSpec, w: number): DoorMotion =>
   s.doorKind === "plug" ? { kind: "plug", leaves: w > 1.0 ? 2 : 1 } : s.doorKind === "fold" ? { kind: "fold", leaves: w > 1.0 ? 4 : 2 } : { kind: "swing", leaves: w > 1.0 ? 2 : 1 };
 
-/** The doors on side s (metres from the nose): the right side's, and on a double-ended car the left side's at the same places. */
+/**
+ * The doors on side s (metres from the nose): the right side's, and on a double-ended car the left
+ * side's at the same places; a single-ended car's own `leftSideDoors`.
+ */
 function doorsOn(s: WorldTramSpec, side: number): ReadonlyArray<readonly [number, number]> {
   if (s.open) return [];
+  if (side < 0 && !s.doubleEnded && s.leftSideDoors) return s.leftSideDoors;
   return side > 0 || s.doubleEnded ? s.doors : [];
 }
 
@@ -882,9 +893,12 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
       t.door(saloon, sd, box, s.doorPaint ?? "doorGrey", {
         opens: motion,
         leafWork: (clip) => {
+          const lights = s.doorLeafLights ?? [[Math.max(box.y0 + 0.45, s.windows[0] - 0.4), box.y1 - 0.12] as const];
           for (let q = 0; q < leaves; q++) {
-            const lb = clip({ x0: a + q * lw + 0.06, x1: a + (q + 1) * lw - 0.06, y0: Math.max(box.y0 + 0.45, s.windows[0] - 0.4), y1: box.y1 - 0.12 });
-            if (lb) m.scope(`light ${q + 1}`, () => t.window(saloon, sd, lb, { fw: 0.035 }));
+            lights.forEach(([y0, y1], j) => {
+              const lb = clip({ x0: a + q * lw + 0.06, x1: a + (q + 1) * lw - 0.06, y0, y1 });
+              if (lb) m.scope(j ? `light ${q + 1}.${j + 1}` : `light ${q + 1}`, () => t.window(saloon, sd, lb, { fw: 0.035 }));
+            });
           }
         },
       });
@@ -1004,7 +1018,7 @@ export function checkSpec(s: WorldTramSpec): string[] {
     const [a, b] = straight(s, sec);
     if (b - a < 0.5) out.push(`section ${sec.i}: too short for its ends`);
   }
-  for (const [u0, u1] of s.open ? [] : s.doors) {
+  for (const [u0, u1] of s.open ? [] : [...s.doors, ...(s.leftSideDoors ?? [])]) {
     const [x0, x1] = [X(u1), X(u0)];
     const sec = secOf((x0 + x1) / 2);
     if (!sec) { out.push(`door ${u0}: in a joint`); continue; }

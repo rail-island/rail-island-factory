@@ -23,7 +23,7 @@ standing room); exterior triangles at the defaults.
 | `veh-tatra-t2` | Tatra T2 | 1 | 15.2 x 2.5 x 3.06 | pcc | BB | diamond | 1435 | 1955 / 100 | 5,862 | - |
 | `veh-tatra-t4` | Tatra T4D | 1 | 14 x 2.2 x 3.06 | tatra | BB | diamond | 1435 | 1968 / 105 | 5,558 | unit: motorCar, trailer |
 | `veh-tatra-k2` | Tatra K2 | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1966 / 157 | 9,602 | livery: classic, modern |
-| `veh-tatra-t5c5` | Tatra T5C5 | 1 | 14.7 x 2.5 x 3.15 | angular | BB | diamond | 1435 | 1979 / 116 | 5,152 | - |
+| `veh-tatra-t5c5` | Tatra T5C5 | 1 | 14.7 x 2.5 x 3.15 | own (angular) | BB | diamond | 1435 | 1979 / 116 | 7,978 | - |
 | `veh-skoda-14t` | Skoda 14T | 5 | 31.2 x 2.46 x 3.46 | bulb, 2 cabs | BBB | arm | 1435 | 2005 / 202 | 8,534 | - |
 | `veh-skoda-15t` | Skoda 15T ForCity | 4 | 31.6 x 2.46 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 210 | 15,620 | livery: prague, riga |
 | `veh-skoda-13t` | Skoda 13T | 5 | 32.4 x 2.46 x 3.47 | modern, 2 cabs | BBB | arm | 1435 | 2008 / 210 | 8,014 | - |
@@ -179,6 +179,13 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     under the blue display cap, VBZ blue below and over the windows;
   - `veh-tatra-k2`: the round front, the wide screen and its corner panes in a cream frame, the
     big head lamps in the red apron, the bumper rail over the cream skirt, the route number box;
+  - `veh-tatra-t5c5`: Budapest car 4000 in the classic BKV yellow and white with the red-brown belt
+    line: the flat face 1.85 m wide, its sides tapering back 1.5 m to the full width with the cab
+    side window on them and the yellow route boxes over it, the screen raked 0.2 m under the black
+    route blind ("47" in white), the red lamps over the head lamps, the bumper and the black
+    coupler cover (an `extra`), the BKV coats of arms on the corners; three doors on the right (two
+    four-leaf, a two-leaf one at the rear) and two on the left (`leftSideDoors`), each leaf with an
+    upper and a lower light (`doorLeafLights`), measured on a side photograph;
   - `veh-pcc-streamliner`: the rounded vee, the screen in three lights round the corners under the
     sign, one head lamp in the dash, the anticlimber;
   - `veh-blackpool-balloon`: the driver's screen in three lights, the indicator box between the
@@ -192,8 +199,10 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   a rear window and tail lamps. `trailer` marks a unit's trailer: no head lamps, no collector.
 - **Windows and doors.** The side windows (`windows`, `pitch`, a double-decker's `upper`) fill
   each section's straight side between the doors and the tapered ends. The doors (`doors`, metres
-  from the nose; on the right only for a single-ended car, on both sides for a double-ended one)
-  are `plug`, `fold` or `swing` doors (doors.ts), their lights on the leaves, each opening onto
+  from the nose; on the right only for a single-ended car, on both sides for a double-ended one;
+  a single-ended car's own left doors in `leftSideDoors`, the T5C5's) are `plug`, `fold` or
+  `swing` doors (doors.ts), their lights on the leaves (one tall light each, or the bands
+  `doorLeafLights` lists), each opening onto
   the generic cabin behind its doorway (coachCabin.ts). A car whose passengers board over open
   end platforms, and an open car, opens none.
 - **Running gear** (`trucks`): `bogie` (an `m.bogie` node), `jacobs` (a bogie under a joint
@@ -277,7 +286,8 @@ animal-drawn trams ([animal-drawn-vehicles.md](animal-drawn-vehicles.md)).
   pattern (a cab module and alternate carried and floating modules), which suits the Combino,
   Citadis and Urbos better than the Avenio or Tango, whose every module has a bogie.
 - **Doors on the game's kerb side.** A single-ended car opens on the right (+z) only, whatever
-  side the real car opens on (Hong Kong's, Japan's and Australia's open on the left).
+  side the real car opens on (Hong Kong's, Japan's and Australia's open on the left). The Tatra
+  T5C5, run back to back in Budapest, opens on both sides as the real car does.
 - **Gauge.** The real gauge is recorded; every tram rides on standard-gauge wheelsets.
 - **Collectors at the game's wire.** Every collector reaches the 5.5 m trolley wire. The double-
   deckers' low diamonds stand sunk into the roof; the Blackpool Balloon keeps its historic pole.

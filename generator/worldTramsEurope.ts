@@ -7,6 +7,7 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import { worldTram, worldTramLod, tramLodBudget, type EndShape, type WorldTramSpec } from "./worldTramKit.ts";
+import { block } from "./vehicleParts.ts";
 import {
   arm, bogies, classic, diamond, doorsAt, g, jacobs, lay, liveryParam, lowFloor, lrv, NO_COLLECTOR, pole, portals, pusherPlate, secDoors, tramDesign, guided, truck, vintage, doubleDeck,
   type WorldTram,
@@ -105,15 +106,70 @@ export function tatraK2Spec(p?: ParamValues): WorldTramSpec {
   });
 }
 
+/**
+ * The T5C5's angular cab (assets/tatra-t5c5/): a flat face 1.85 m wide whose sides
+ * run back in a long taper (the cab side window on it) to the full width 1.5 m behind it, the
+ * screen raked 0.2 m back up to the white roof cap.
+ */
+const T5C5_NOSE: EndShape = {
+  plan: [[0, 0.74], [0.05, 0.78], [1.5, 1]],
+  // one straight rake from the screen's foot (1.74 m) to its head (2.98 m); the stations at the
+  // display's foot and head (2.66, 2.95) keep each paint band on the rake
+  top: [[0, 0.03], [0.1492, 0.6644], [0.1959, 0.863], [0.2, 0.88], [0.3, 0.97], [0.42, 1]],
+  apron: [[0, 0.42], [0.1, -1]],
+};
+/** Its rear end: flat, the corners just rounded, the rear door close to it. */
+const T5C5_REAR: EndShape = {
+  plan: [[0, 0.9], [0.12, 1]],
+  top: [[0, 0.93], [0.1, 1]],
+  apron: [[0, 0.42], [0.08, -1]],
+};
+
 export function tatraT5c5Spec(): WorldTramSpec {
   return classic({
     sections: [14.7], width: 2.5, height: 3.15, front: "angular",
-    doors: doorsAt(1.4, 0.55, 6.6, 12.5),
-    trucks: bogies(1.9, 3.85, 10.85),
-    collector: diamond(4.6),
-    colors: { skirt: "#f3c000", body: "#f3c000", upper: "#f3c000" },
-    paint: [[3.5, "body"]],
-    roofBoxes: [[9.6, 12.2, 0.6, 0.32, "roofBox"]],
+    // measured on the side photograph of 4240 (a projective fit over the 1.7 m windows):
+    // a four-leaf door behind the cab, a four-leaf door mid car, a two-leaf door at the rear
+    doors: [[2.1, 3.65], [7.85, 9.35], [13.4, 14.45]],
+    trucks: bogies(1.9, 5.2, 11.35),
+    collector: diamond(4.3),
+    // Budapest's classic BKV livery (car 4000): yellow below the red-brown belt line, white above
+    colors: {
+      skirt: "#f0a30a", body: "#f0a30a", stripe: "#a9503a", upper: "#f1f1ec", roof: "#cfd1ce",
+      bumper: "#a9503a", signBox: "#ecc52a", doorWhite: "#ecece7", resistor: "#a7aaa8",
+    },
+    paint: [[1.41, "body"], [1.47, "stripe"], [3.5, "upper"]],
+    // the box behind the cab, the resistor grids along the roof behind the pantograph
+    roofBoxes: [[2.0, 3.1, 0.35, 0.16, "roofBox"], [5.7, 12.9, 0.85, 0.2, "resistor"]],
+    pitch: 2.4,
+    over: {
+      eave: 2.95, roof: "flat", floor: 0.33, windows: [1.65, 2.8], doorSill: 0.36, doorTop: 2.55, doorPaint: "doorWhite",
+      // each leaf's upper and lower light
+      doorLeafLights: [[0.66, 1.48], [1.6, 2.43]],
+      // the black cover over the coupler, in every Budapest photograph
+      extra: ({ m, X }) => m.scope("coupler cover", () => block(m, "rubber", X(0) - 0.06, X(0) + 0.17, 0.37, 0.71, -0.25, 0.25)),
+      // doors on both sides (the cars run back to back): on the left a four-leaf door behind the cab
+      // and a two-leaf door mid car
+      leftSideDoors: [[2.1, 3.65], [8.1, 9.1]],
+      frontShape: T5C5_NOSE, rearShape: T5C5_REAR, screen: [1.74, 2.66], sign: 0,
+      // white under the screen, the yellow route boxes over the cab's side panes
+      cabPaint: [[1.41, "body"], [1.47, "stripe"], [2.66, "upper"], [3.5, "signBox"]],
+      nose: {
+        heads: [[1.05, 0.65, 0.105]], housing: "body",
+        pillars: [0.9], pillarPaint: "rubber",
+        wipers: [0.42, -0.36], wiperLength: 0.75, mirrors: "arm", mirrorY: 2.35,
+        bumper: [0.72, 0.84, "bumper", 0.07],
+        // the black display over the screen (a route blind), the red lamps over the head lamps
+        panes: [
+          { y: [2.7, 2.95], z: [-0.84, 0.84], mat: "display" },
+          { y: [1.24, 1.33], z: [0.44, 0.8], mat: "lampRed" },
+          { y: [1.24, 1.33], z: [-0.8, -0.44], mat: "lampRed" },
+        ],
+        screenBand: true, display: 0, route: "47", ledPaint: "lettering",
+        number: ["4000", 0, 1.12, 0.11, "stripe"],
+        badges: [[1.15, 1.03, 0.065, "upper"], [1.15, -1.03, 0.065, "upper"]],
+      },
+    },
   });
 }
 

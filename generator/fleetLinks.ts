@@ -1905,6 +1905,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Tatra T5C5", url: "https://en.wikipedia.org/wiki/Tatra_T5C5" },
     { title: "Wikimedia Commons: 47-es villamos (4281) 2.jpg", url: "https://commons.wikimedia.org/wiki/File:47-es_villamos_(4281)_2.jpg" },
     { title: "Wikimedia Commons: Budapest Tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Budapest_Tram.jpg" },
+    { title: "Wikimedia Commons: Tatra T5C5 tram under 4000 number in Budapest.jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T5C5_tram_under_4000_number_in_Budapest.jpg" },
+    { title: "Wikimedia Commons: Budapest, Tatra T5C5 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Budape%C5%A1%C5%A5,_Tatra_T5C5_(2).jpg" },
+    { title: "Wikimedia Commons: 14-es villamos (4147).jpg", url: "https://commons.wikimedia.org/wiki/File:14-es_villamos_(4147).jpg" },
+    { title: "Wikimedia Commons: 61B villamos (4333).jpg", url: "https://commons.wikimedia.org/wiki/File:61B_villamos_(4333).jpg" },
+    { title: "Wikimedia Commons: 1-es villamos (4240).jpg", url: "https://commons.wikimedia.org/wiki/File:1-es_villamos_(4240).jpg" },
   ],
   "proc-vehicle-tesla-semi": [
     { title: "Wikipedia: Tesla Semi", url: "https://en.wikipedia.org/wiki/Tesla_Semi" },
