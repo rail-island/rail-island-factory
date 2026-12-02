@@ -19,7 +19,7 @@ standing room); exterior triangles at the defaults.
 
 | id | title | sections | size (m) | front | gear | collector | gauge | OpenTTD year / capacity | triangles | parameters |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `veh-tatra-t1` | Tatra T1 | 1 | 14.5 x 2.4 x 3.06 | pcc | BB | diamond | 1435 | 1952 / 95 | 5,086 | - |
+| `veh-tatra-t1` | Tatra T1 | 1 | 13.3 x 2.4 x 3.05 | own (pcc) | BB | diamond, pole | 1435 | 1952 / 95 | 7,810 / 7,470 | collector: pantograph, pole |
 | `veh-tatra-t2` | Tatra T2 | 1 | 15.2 x 2.5 x 3.06 | pcc | BB | diamond | 1435 | 1955 / 100 | 5,862 | - |
 | `veh-tatra-t4` | Tatra T4D | 1 | 14 x 2.2 x 3.06 | tatra | BB | diamond | 1435 | 1968 / 105 | 5,558 | unit: motorCar, trailer |
 | `veh-tatra-k2` | Tatra K2 | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1966 / 157 | 9,602 | livery: classic, modern |
@@ -177,6 +177,13 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     the white panel, Wiener Linien grey, red and white;
   - `veh-zurich-cobra`: the pointed blue jaw, the black lamp band, the screen leaning far back
     under the blue display cap, VBZ blue below and over the windows;
+  - `veh-tatra-t1`: the "flat iron" PCC front of Prague's preserved 5002 (yellow diamond
+    pantograph, silver mouldings) and 5001 (`collector: pole`, as built in 1951, brown
+    mouldings): the round plan with the screen's corners leaning in under the domed roof end,
+    the screen round the corners with cream pillars, the route box laid on over it, one head
+    lamp and the brass number in the red dash, the moulding as a bumper; its `extra` hangs the
+    two wipers from the screen's head and puts the round mirrors ahead of the top corners; the
+    door pair behind the cab and the rear door on the right, the skirt straight over the wheels;
   - `veh-tatra-k2`: the round front, the wide screen and its corner panes in a cream frame, the
     big head lamps in the red apron, the bumper rail over the cream skirt, the route number box;
   - `veh-pcc-streamliner`: the rounded vee, the screen in three lights round the corners under the
