@@ -264,6 +264,12 @@ export interface WorldTramSpec {
    * as at a door (a window short of the end set apart from the saloon's row).
    */
   paneBreaks?: ReadonlyArray<readonly [number, number]>;
+  /**
+   * The side windows as measured, side by side: [u0, u1] each, metres from the nose, in place of the
+   * row the kit lays out by `pitch` on that side (the Tatra K2YU's wide pane opposite each door on
+   * the left, its three panes behind the last door on the right). Default the kit's row.
+   */
+  paneSpans?: { right?: ReadonlyArray<readonly [number, number]>; left?: ReadonlyArray<readonly [number, number]> };
   upper?: readonly [number, number];
   /** The windscreen's band and the destination display's depth at its top. */
   screen: readonly [number, number];
@@ -523,6 +529,13 @@ function panes(x0: number, x1: number, doors: Array<[number, number]>, pitch: nu
     for (let k = 0; k < n; k++) out.push([p + k * w + 0.04, p + (k + 1) * w - 0.04]);
   }
   return out;
+}
+
+/** A side's measured windows (`paneSpans`) within Factory x0..x1, or none when the side has no list. */
+function paneSpansOn(s: WorldTramSpec, sd: number, x0: number, x1: number, X: (u: number) => number): Array<[number, number]> | undefined {
+  const list = sd > 0 ? s.paneSpans?.right : s.paneSpans?.left;
+  if (!list) return undefined;
+  return list.map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= x0 - 1e-6 && b <= x1 + 1e-6).sort((p, q) => p[0] - q[0]);
 }
 
 /** The Factory x span where a section's side is straight and full width (clear of the tapered ends). */
@@ -1033,7 +1046,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
   for (const sd of [1, -1]) m.scope(sd > 0 ? "right side" : "left side", () => {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
     const breaks = (s.paneBreaks ?? []).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
-    const lower = panes(xa, xb, breaks.length ? [...doors, ...breaks] : doors, s.sectionPitch?.[sec.i] ?? s.pitch);
+    const lower = paneSpansOn(s, sd, sec.x0, sec.x1, X) ?? panes(xa, xb, breaks.length ? [...doors, ...breaks] : doors, s.sectionPitch?.[sec.i] ?? s.pitch);
     m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: sillAt(s, X, (a + b) / 2), y1: s.windows[1] }, { fw: 0.05 }))));
     if (s.upper) {
       const up = panes(xa, xb, [], s.pitch);
@@ -1487,7 +1500,7 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     const rects = (sd: number): LodRect[] => {
       if (s.open) return [];
       const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
-      const list = panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : s.windows }));
+      const list = (paneSpansOn(s, sd, sec.x0, sec.x1, X) ?? panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch)).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : s.windows }));
       const up = s.upper && s.deck !== "open" ? panes(xa, xb, [], s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.upper! })) : [];
       return [...windowBands(list, 0.35), ...windowBands(up, 0.35)].map((w) => ({ ...w, sides: [sd] }));
     };
