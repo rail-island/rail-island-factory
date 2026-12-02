@@ -29,7 +29,7 @@ import { bogieParts, fitUnit, sideGlass, turnBody, type UnitBody } from "./lodUn
 import { type Pt } from "./sliceLoft.ts";
 import { drawShell, sideDecal, sideLettering, sidePanel, sliceCabin, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
 import { bodyHalf, drawCabFace, type FacePaint, type SeriesCabFace } from "./seriesCab.ts";
-import { openable, plugMove, LEAF_GAP } from "./doors.ts";
+import { openable, plugMove, DOOR_POCKET_IN, LEAF_GAP } from "./doors.ts";
 import { METRO_PIVOTS, METRO_WHEEL_R, METRO_WHEELBASE } from "./metro.ts";
 
 /** The game-catalog fields: rail vehicles in the metro pool, like the 81-71 (a metro has no traction field; third rail). */
@@ -361,8 +361,11 @@ function sideWindow(m: MeshBuilder, p: SliceBody, X: (d: number) => number, s: n
 /**
  * A double sliding door: the dark outline round the doorway cut through the shell, and two
  * leaves painted as the photographs show them - red from the grey band's foot to the head,
- * white below with the red line across - each with its tall narrow light, stepping out a
- * little and sliding apart along the side (doors.ts).
+ * white below with the red line across - each with its tall light - sliding apart into
+ * pockets in the body wall as the 81-71's: each leaf steps 32 mm in behind the skin, its
+ * outer face and its light's glass with it (proud at most 13.5 mm shut), then slides along
+ * inside the wall, clear of the cabin wall 47 mm in, behind the panel beside the doorway
+ * (doors.ts `pocket`, docs/models/doors.md).
  */
 function sideDoor(m: MeshBuilder, p: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number): void {
   const [y0, y1] = DOOR_Y;
@@ -373,14 +376,17 @@ function sideDoor(m: MeshBuilder, p: SliceBody, X: (d: number) => number, s: num
   });
   const [a, b] = [d0 + SEAM, d1 - SEAM];
   const half = (b - a - LEAF_GAP) / 2;
+  // each leaf slides its width and 6 mm more, so that open its free edge stands inside the pocket,
+  // clear of the jamb's outline (their end faces would otherwise meet in one plane)
   const leaves: Array<[number, number, number]> = [
-    [a, a + half, X(a) - X(a + half)],
-    [b - half, b, X(b) - X(b - half)],
+    [a, a + half, X(a - 0.006) - X(a + half)],
+    [b - half, b, X(b + 0.006) - X(b - half)],
   ];
   const top = y1 - SEAM - 0.005;
   openable(m, (mm, o) =>
     leaves.forEach(([la, lb, slide], i) =>
-      mm.moved(plugMove(o, s, slide, 0.03), () => {
+      // a pocket leaf (doors.ts `pocket`): in behind the skin, then along inside the wall into its pocket
+      mm.moved(plugMove(o, s, slide, -DOOR_POCKET_IN), () => {
         mm.scope("leaf", () => {
           sidePanel(mm, p, X, s, "white", la, lb, y0 + 0.005, LOWER_RED[0], 0.008, 0.004);
           sidePanel(mm, p, X, s, "red", la, lb, LOWER_RED[0], LOWER_RED[1], 0.008, 0.004);

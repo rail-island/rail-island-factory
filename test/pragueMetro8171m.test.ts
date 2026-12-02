@@ -9,6 +9,10 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { glbStats } from "../generator/glbStats";
 import { paramCombinations } from "../generator/design";
 import { createHash } from "node:crypto";
+import { parseGlb } from "../generator/glbParse";
+import { poseGlb } from "../generator/glbPose";
+import { collectTriangles } from "../generator/glbTriangles";
+import { DOOR_POCKET_IN, DOOR_SAMPLES } from "../generator/doors";
 
 const CARS: M8171Car[] = ["endCar", "middleCar"];
 const hash = (b: Uint8Array) => createHash("sha256").update(b).digest("hex").slice(0, 16);
@@ -105,6 +109,30 @@ describe("the Prague Metro 81-71M", () => {
       const lod = pragueMetro8171mLod(p);
       expect(lod.triangleCount()).toBeLessThanOrEqual(p.unit === "train" ? M8171_LOD : 100);
       expect(findCoplanarOverlaps(lod.toGlb("m"))).toEqual([]);
+    }
+  });
+
+  it("slides its door leaves into pockets in the wall, never out over the side, without z-fighting", () => {
+    // regression: the leaves stepped out and slid over the body like plug doors (the real ones vanish into the wall)
+    for (const unit of CARS) {
+      const glb = pragueMetro8171m({ unit }).toGlb("m");
+      const clips = (parseGlb(glb).json as unknown as { animations: Array<{ name: string }> }).animations;
+      const clip = clips.findIndex((a) => a.name === "doors-right");
+      expect(clip).toBeGreaterThanOrEqual(0);
+      // the leaves' red above the grey's foot: the only red between 1.72 and 2.84 m (the red fleet number stands from 2.86 m)
+      const leafZ = (k: number) => {
+        const posed = poseGlb(glb, k, clip);
+        const { json, bin } = parseGlb(posed);
+        const zs = collectTriangles(json, bin).filter((t) => t.material === "red" && t.p.every((q) => q[1] > 1.72 && q[1] < 2.84)).flatMap((t) => t.p.map((q) => q[2])).filter((z) => z > 0);
+        return Math.max(...zs);
+      };
+      const shut = leafZ(0);
+      for (let k = 1; k <= DOOR_SAMPLES; k++) expect(leafZ(k)).toBeLessThanOrEqual(shut + 1e-6);
+      expect(leafZ(DOOR_SAMPLES)).toBeCloseTo(shut - DOOR_POCKET_IN, 3);
+      // open on both sides, the cabin shown: still no coplanar faces (a leaf's end face once met the jamb's)
+      let open = glb;
+      clips.forEach((a, i) => { if (/^doors/.test(a.name)) open = poseGlb(open, DOOR_SAMPLES, i); });
+      expect(findCoplanarOverlaps(open, undefined, { interiors: true })).toEqual([]);
     }
   });
 
