@@ -33,6 +33,9 @@ import { enumParam } from "./emuParts.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { block, side } from "./vehicleParts.ts";
 import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell } from "./lodKit.ts";
+import { RUNNING_CLIP } from "./steamGear.ts";
+import { ROLLING_SAMPLES, ROLLING_SPEED } from "./rolling.ts";
+import type { AnimationTrack } from "./meshCore.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
 
@@ -362,14 +365,16 @@ function spokedWheel(m: MeshBuilder, s: number, x: number, ay: number, R: number
   });
 }
 
-/** A wheelset: the axle and its two wheels. */
-function wheelset(m: MeshBuilder, x: number, R: number, spokes: number): void {
+/** A wheelset: the axle and its two wheels, turning as its own part `name` on its axle (`extra` draws what turns with it). */
+function wheelset(m: MeshBuilder, name: string, x: number, R: number, spokes: number, extra?: () => void): void {
   const ay = axleY(R, spokes * 2);
-  m.scope("wheelset", () => {
-    const axle = ngon(8, 0.08, 0, x, ay);
-    m.sweep("steel", "z", axle, -0.7, axle, 0.7);
-    for (const s of [-1, 1]) spokedWheel(m, s, x, ay, R, spokes, "wheel");
-  });
+  m.scope("wheelset", () =>
+    m.spin(name, [x, ay, 0], () => {
+      const axle = ngon(8, 0.08, 0, x, ay);
+      m.sweep("steel", "z", axle, -0.7, axle, 0.7);
+      for (const s of [-1, 1]) spokedWheel(m, s, x, ay, R, spokes, "wheel");
+      extra?.();
+    }));
 }
 
 /** A crank pin's position: about (x, y) at angle phi. */
@@ -385,32 +390,37 @@ function bar(m: MeshBuilder, mat: string, s: number, A: readonly [number, number
   for (const p of [A, B]) sweepZ(m, mat, ngon(8, w * 1.35, 0, p[0], p[1]), side(s, z0 - 0.004, z1 + 0.004));
 }
 
-/** One half's coupled drivers, jackshaft, rods and frame (e = +1 front half): one turning unit. */
-function driveUnit(m: MeshBuilder, e: number): void {
+// --- the running animation --------------------------------------------------------------
+//
+// The "running" clip of the steam locomotives (steamGear.ts RUNNING_CLIP), played by distance
+// at ROLLING_SPEED: one cycle is one turn of the drivers. Every wheelset and the jackshaft turn
+// about their axles (the pony wheels faster, by the drivers' diameter over theirs); the cranks,
+// pins and counterweights turn with their wheels. The coupling rods and the jackshaft's vertical
+// link of a side are one rigid part in parallel motion: every pin they hang on has the same
+// radius and phase, so they move round the crank circle without turning.
+
+/** The clip's sample times: one revolution of the drivers. */
+const RUN_TIMES = Array.from({ length: ROLLING_SAMPLES + 1 }, (_, k) => Math.round(((k * Math.PI * 2 * DRIVER_R) / ROLLING_SPEED / ROLLING_SAMPLES) * 1e6) / 1e6);
+/** The wheels' turn at sample k (radians, negative: clockwise seen from the right, rolling toward +X). */
+const turnAt = (k: number): number => (-2 * Math.PI * k) / ROLLING_SAMPLES;
+const quatZ = (a: number): number[] => [0, 0, Math.sin(a / 2), Math.cos(a / 2)];
+const r3 = (v: number) => Math.round(v * 1000) / 1000;
+
+/** One half's coupled drivers, jackshaft, rods and frame (e = +1 front half): one turning unit; its tracks into `tracks`. */
+function driveUnit(m: MeshBuilder, e: number, tracks: AnimationTrack[]): void {
   const ay = axleY(DRIVER_R, SPOKES * 2);
+  const half = e > 0 ? "front" : "rear";
+  // the bogie's pivot as MeshCore.bogie sets it (its axles' mean, to the millimetre): the rods' translations are relative to it
+  const pivot: [number, number] = [r3(DRIVERS.reduce((t, d) => t + e * d, 0) / DRIVERS.length), r3(ay)];
+  const phiOf = (s: number) => (s > 0 ? PHI : PHI + Math.PI / 2);
   m.bogie(() => {
-    for (const d of DRIVERS) wheelset(m, e * d, DRIVER_R, SPOKES);
-    m.scope("frame", () => {
-      const [x0, x1] = e > 0 ? [0.45, 8.1] : [-8.1, -0.45];
-      for (const s of [-1, 1]) block(m, "black", x0, x1, ay + 0.05, 1.24, ...side(s, 0.5, 0.56));
-      for (const x of [0.5, 5.3, 8.05]) block(m, "black", e * x - 0.06, e * x + 0.06, 0.9, 1.2, -0.52, 0.52);
-    });
-    m.scope("jackshaft", () => {
-      const jx = e * JACK.x;
-      const shaft = ngon(10, 0.13, 0, jx, JACK.y);
-      m.sweep("black", "z", shaft, -0.82, shaft, 0.82);
-      // the gear case of the jackshaft's wheel and the motor's pinion, between the frame and the wheels
-      for (const s of [-1, 1]) {
-        sweepZ(m, "black", ngon(12, 0.4, 0, jx, JACK.y), side(s, 0.57, 0.63));
-        sweepZ(m, "black", ngon(10, 0.3, 0, e * (JACK.x + 1.28), 1.12), side(s, 0.57, 0.63));
-      }
-    });
-    m.scope("rods", () => {
-      for (const s of [-1, 1]) {
-        const phi = s > 0 ? PHI : PHI + Math.PI / 2;
-        const pins = DRIVERS.map((d) => pinAt(e * d, ay, phi));
-        for (const [i, d] of DRIVERS.entries())
-          m.scope(`crank ${i + 1}`, () => {
+    for (const [i, d] of DRIVERS.entries()) {
+      const name = `driver-${half}-${i + 1}`;
+      wheelset(m, name, e * d, DRIVER_R, SPOKES, () => {
+        for (const s of [-1, 1]) {
+          const phi = phiOf(s);
+          const pin = pinAt(e * d, ay, phi);
+          m.scope(s > 0 ? "right crank" : "left crank", () => {
             // the counterweight opposite the pin, the boss and the pin
             const cw: Ring = [];
             for (let k = 0; k <= 6; k++) {
@@ -419,31 +429,71 @@ function driveUnit(m: MeshBuilder, e: number): void {
             }
             cw.push([e * d, ay]);
             m.slab("wheel", cw.map(([x, y]): Vec3 => [x, y, s * 0.81]), [0, 0, -s * 0.05]);
-            sweepZ(m, "wheel", ngon(8, 0.12, 0, pins[i]![0], pins[i]![1]), side(s, 0.76, 0.86));
-            sweepZ(m, "steel", ngon(6, 0.05, 0, pins[i]![0], pins[i]![1]), side(s, 0.85, 0.99));
+            sweepZ(m, "wheel", ngon(8, 0.12, 0, pin[0], pin[1]), side(s, 0.76, 0.86));
+            sweepZ(m, "steel", ngon(6, 0.05, 0, pin[0], pin[1]), side(s, 0.85, 0.99));
           });
-        m.scope("jackshaft crank", () => {
-          sweepZ(m, "wheel", ngon(16, 0.3, 0, e * JACK.x, JACK.y), side(s, 0.8, 0.86));
-          const q = pinAt(e * JACK.x, JACK.y, phi);
-          sweepZ(m, "steel", ngon(6, 0.05, 0, q[0], q[1]), side(s, 0.85, 0.99));
-          // the vertical link from the jackshaft's crank down to the coupling rod (parallel motion)
-          bar(m, "rod", s, q, [q[0], ay + CRANK * Math.sin(phi) - 0.12], 0.055, 0.88, 0.93);
-        });
+        }
+      });
+      tracks.push({ node: name, path: "rotation", values: RUN_TIMES.flatMap((_, k) => quatZ(turnAt(k))) });
+    }
+    m.scope("frame", () => {
+      const [x0, x1] = e > 0 ? [0.45, 8.1] : [-8.1, -0.45];
+      for (const s of [-1, 1]) block(m, "black", x0, x1, ay + 0.05, 1.24, ...side(s, 0.5, 0.56));
+      for (const x of [0.5, 5.3, 8.05]) block(m, "black", e * x - 0.06, e * x + 0.06, 0.9, 1.2, -0.52, 0.52);
+    });
+    m.scope("jackshaft", () => {
+      const jx = e * JACK.x;
+      // the gear case of the jackshaft's wheel and the motor's pinion, between the frame and the wheels: fixed to the frame
+      for (const s of [-1, 1]) {
+        sweepZ(m, "black", ngon(12, 0.4, 0, jx, JACK.y), side(s, 0.57, 0.63));
+        sweepZ(m, "black", ngon(10, 0.3, 0, e * (JACK.x + 1.28), 1.12), side(s, 0.57, 0.63));
+      }
+      const name = `jackshaft-${half}`;
+      m.spin(name, [jx, JACK.y, 0], () => {
+        const shaft = ngon(10, 0.13, 0, jx, JACK.y);
+        m.sweep("black", "z", shaft, -0.82, shaft, 0.82);
+        for (const s of [-1, 1])
+          m.scope(s > 0 ? "right crank" : "left crank", () => {
+            sweepZ(m, "wheel", ngon(16, 0.3, 0, jx, JACK.y), side(s, 0.8, 0.86));
+            const q = pinAt(jx, JACK.y, phiOf(s));
+            sweepZ(m, "steel", ngon(6, 0.05, 0, q[0], q[1]), side(s, 0.85, 0.99));
+          });
+      });
+      tracks.push({ node: name, path: "rotation", values: RUN_TIMES.flatMap((_, k) => quatZ(turnAt(k))) });
+    });
+    for (const s of [-1, 1]) {
+      const phi = phiOf(s);
+      const pins = DRIVERS.map((d) => pinAt(e * d, ay, phi));
+      const q = pinAt(e * JACK.x, JACK.y, phi);
+      const name = `rods-${half}-${s > 0 ? "right" : "left"}`;
+      // the part's pivot: the outer driver's crank pin at rest, which the whole rod follows
+      m.spin(name, [pins[0]![0], pins[0]![1], 0], () => {
+        // the vertical link from the jackshaft's crank down to the coupling rod (parallel motion)
+        m.scope("vertical link", () => bar(m, "rod", s, q, [q[0], ay + CRANK * Math.sin(phi) - 0.12], 0.055, 0.88, 0.93));
         m.scope("coupling rod", () => {
           // outer driver to the middle one, middle to the inner one
           bar(m, "rod", s, pins[0]!, pins[1]!, 0.05, 0.93, 0.97);
           bar(m, "rod", s, pins[1]!, pins[2]!, 0.045, 0.88, 0.92);
         });
-      }
-    });
+      });
+      const d0 = e * DRIVERS[0];
+      tracks.push({
+        node: name, path: "translation",
+        values: RUN_TIMES.flatMap((_, k) => {
+          const p = pinAt(d0, ay, phi + turnAt(k));
+          return [p[0] - pivot[0], p[1] - pivot[1], 0];
+        }),
+      });
+    }
   });
 }
 
-/** The leading pony axle: an Adams axle in its own yoke, its own turning unit. */
-function ponyUnit(m: MeshBuilder, e: number): void {
+/** The leading pony axle: an Adams axle in its own yoke, its own turning unit; its track into `tracks`. */
+function ponyUnit(m: MeshBuilder, e: number, tracks: AnimationTrack[]): void {
   const ay = axleY(PONY_R, 16);
+  const name = `pony-${e > 0 ? "front" : "rear"}`;
   m.bogie(() => {
-    wheelset(m, e * PONY, PONY_R, 8);
+    wheelset(m, name, e * PONY, PONY_R, 8);
     m.scope("yoke", () => {
       for (const s of [-1, 1]) {
         block(m, "black", e * PONY - 0.42, e * PONY + 0.42, ay + 0.12, ay + 0.24, ...side(s, 0.5, 0.58));
@@ -451,6 +501,8 @@ function ponyUnit(m: MeshBuilder, e: number): void {
       }
     });
   });
+  // the smaller wheel turns faster: the drivers' diameter over its own per cycle
+  tracks.push({ node: name, path: "rotation", values: RUN_TIMES.flatMap((_, k) => quatZ(turnAt(k) * (DRIVER_R / PONY_R))) });
 }
 
 /** The OBB 1189 in a livery. */
@@ -461,13 +513,15 @@ export function obb1189(v?: ParamValues): MeshBuilder {
     for (const e of [-1, 1]) m.scope(e > 0 ? "front hood" : "rear hood", () => hood(m, e, l));
     bodyExtras(m, l);
   });
+  const tracks: AnimationTrack[] = [];
   m.scope("running gear", () => {
     for (const e of [-1, 1])
       m.scope(e > 0 ? "front half" : "rear half", () => {
-        ponyUnit(m, e);
-        driveUnit(m, e);
+        ponyUnit(m, e, tracks);
+        driveUnit(m, e, tracks);
       });
   });
+  m.animate({ name: RUNNING_CLIP, times: RUN_TIMES, tracks, drive: { drive: "distance", speed: ROLLING_SPEED } });
   return m;
 }
 
