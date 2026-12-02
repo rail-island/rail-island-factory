@@ -1914,6 +1914,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-tatra-t1": [
     { title: "Wikipedia: Tatra T1", url: "https://en.wikipedia.org/wiki/Tatra_T1" },
     { title: "Wikimedia Commons: Ostrava, Tatra T1 (4) cropped.jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Tatra_T1_(4)_cropped.jpg" },
+    { title: "Wikimedia Commons: T1 5001 cropped.jpg", url: "https://commons.wikimedia.org/wiki/File:T1_5001_cropped.jpg" },
+    { title: "Wikimedia Commons: T1front.jpg", url: "https://commons.wikimedia.org/wiki/File:T1front.jpg" },
+    { title: "Wikimedia Commons: T1 praha1.JPG", url: "https://commons.wikimedia.org/wiki/File:T1_praha1.JPG" },
+    { title: "Wikimedia Commons: Tatra T1 v Praze.jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T1_v_Praze.jpg" },
+    { title: "Wikimedia Commons: Pr\u016fvod tramvaj\u00ed 2015, 16a - tramvaj 5001 a 6006 (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Pr%C5%AFvod_tramvaj%C3%AD_2015,_16a_-_tramvaj_5001_a_6006_(cropped).jpg" },
   ],
   "proc-vehicle-tatra-t2": [
     { title: "Wikipedia: Tatra T2", url: "https://en.wikipedia.org/wiki/Tatra_T2" },

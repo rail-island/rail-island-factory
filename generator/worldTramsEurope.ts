@@ -6,7 +6,7 @@
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
-import { worldTram, worldTramLod, tramLodBudget, type EndShape, type WorldTramSpec } from "./worldTramKit.ts";
+import { worldTram, worldTramLod, tramLodBudget, type EndShape, type TramCtx, type WorldTramSpec } from "./worldTramKit.ts";
 import {
   arm, bogies, classic, diamond, doorsAt, g, jacobs, lay, liveryParam, lowFloor, lrv, NO_COLLECTOR, pole, portals, pusherPlate, secDoors, tramDesign, guided, truck, vintage, doubleDeck,
   type WorldTram,
@@ -25,16 +25,108 @@ const trailerOf = (s: WorldTramSpec): WorldTramSpec => ({ ...s, collector: NO_CO
 // ---------------------------------------------------------------------------
 // Czech and Slovak
 
-export function tatraT1Spec(): WorldTramSpec {
+export const T1_PARAMS: readonly ParamSpec[] = [{
+  name: "collector", title: "Current collector", default: "pantograph",
+  values: [{ value: "pantograph", title: "Pantograph" }, { value: "pole", title: "Trolley pole" }],
+}];
+
+/**
+ * The Tatra T1's front ("the flat iron"): a round plan tapering to a face a little
+ * narrower than the body, the upright screen's corners leaning in under the domed
+ * roof end, the route box over the screen, the apron upright to the skirt.
+ */
+const T1_NOSE: EndShape = {
+  plan: [[0, 0.56], [0.15, 0.76], [0.35, 0.89], [0.65, 0.97], [1.0, 1]],
+  upper: [[0, 0.48], [0.18, 0.7], [0.45, 0.87], [0.8, 0.97], [1.15, 1]],
+  top: [[0, 0.78], [0.1, 0.88], [0.3, 0.96], [0.7, 1]],
+  apron: [[0, 0.4], [0.15, -1]],
+};
+
+/** A polyline's value at x (clamped to its ends). */
+const t1Lerp = (pts: ReadonlyArray<readonly [number, number]>, x: number): number => {
+  if (x <= pts[0]![0]) return pts[0]![1];
+  for (let i = 1; i < pts.length; i++) {
+    const [a, b] = [pts[i - 1]!, pts[i]!];
+    if (x <= b[0]) return a[1] + ((x - a[0]) / (b[0] - a[0])) * (b[1] - a[1]);
+  }
+  return pts[pts.length - 1]![1];
+};
+
+/**
+ * The T1's screen fittings the kit's dress cannot say: the two wipers hanging from
+ * the screen's head (their arms leaning toward the kerb side, the blades on their
+ * lower half) and the round mirrors on short brackets ahead of the cab's top corners.
+ */
+function t1ScreenFittings(k: TramCtx): void {
+  const { m, s, L } = k;
+  const hw = s.width / 2;
+  const [foot, eave] = [s.screen[0], s.eave];
+  // the end surface's x at height y, |z| (the plan narrowing to `upper` from the screen's foot up)
+  const surf = (y: number, z: number): number => {
+    const t = Math.min(1, Math.max(0, (y - foot) / (eave - foot)));
+    for (let b = 0; b < 1.2; b += 0.0025) {
+      const f = t1Lerp(T1_NOSE.plan, b) + (t1Lerp(T1_NOSE.upper!, b) - t1Lerp(T1_NOSE.plan, b)) * t;
+      if (f * hw >= Math.abs(z)) return L / 2 - b;
+    }
+    return L / 2 - 1.2;
+  };
+  m.scope("wipers", () => {
+    for (const z of [0.5, -0.25]) {
+      const top: [number, number, number] = [surf(2.52, z) + 0.03, 2.52, z];
+      const bot: [number, number, number] = [surf(1.98, z - 0.28) + 0.03, 1.98, z - 0.28];
+      m.rod("pole", top, bot, 0.011, 5);
+      const mid: [number, number, number] = [top[0] + (bot[0] - top[0]) * 0.4, top[1] + (bot[1] - top[1]) * 0.4, top[2] + (bot[2] - top[2]) * 0.4];
+      m.rod("pole", [mid[0] - 0.012, mid[1], mid[2]], [bot[0] - 0.012, bot[1], bot[2]], 0.016, 5);
+    }
+  });
+  m.scope("mirrors", () => {
+    for (const sd of [-1, 1]) {
+      // within the body's width: the disc stands ahead of the corner pane
+      const xb = surf(2.46, hw - 0.1);
+      m.rod("frame", [xb - 0.01, 2.46, sd * (hw - 0.1)], [xb + 0.17, 2.5, sd * (hw - 0.1)], 0.015, 5);
+      m.rod("upper", [xb + 0.17, 2.5, sd * (hw - 0.1)], [xb + 0.2, 2.5, sd * (hw - 0.1)], 0.09, 12);
+    }
+  });
+}
+
+/**
+ * The Tatra T1 (1951-1958), as Prague's preserved cars: 5002 with its later diamond
+ * pantograph and silver mouldings (the default), 5001 restored to 1951 with the
+ * trolley pole and brown mouldings. 13.3 m over the body; on the right the
+ * entrance and exit pair behind the cab and the rear door over the rear bogie
+ * (here just ahead of it: the kit keeps doors off the trucks).
+ */
+export function tatraT1Spec(p?: ParamValues): WorldTramSpec {
+  const pole1951 = resolveParams(T1_PARAMS, p).collector === "pole";
   return classic({
-    sections: [14.5], width: 2.4, height: 3.06, front: "pcc",
-    doors: doorsAt(1.0, 1.4, 7.0, 12.1),
-    trucks: bogies(1.9, 3.9, 10.6),
-    collector: diamond(4.6),
-    colors: { skirt: "#c8202a", body: "#c8202a", upper: "#ece4cc" },
-    // cream below the red belt and over it (the photographed Ostrava car)
-    paint: [[0.78, "upper"], [1.55, "body"], [3.5, "upper"]],
-    roofBoxes: [[9.8, 11.8, 0.5, 0.3, "roofBox"]],
+    sections: [13.3], width: 2.4, height: 3.05, pitch: 1.4,
+    doors: [[2.45, 3.45], [3.55, 4.55], [9.3, 10.25]],
+    trucks: bogies(1.9, 6.05, 11.75),
+    collector: pole1951 ? pole(9.2, 4.6) : diamond(4.8),
+    colors: {
+      skirt: "#efe6c6", body: "#d0242a", upper: "#efe6c6", trim: pole1951 ? "#5a2c1e" : "#b9bcbf",
+      gold: "#c9a23a", roof: "#d3d3cd", ...(pole1951 ? {} : { pantograph: "#d8b524" }),
+    },
+    // cream skirt, the moulding, red to the sills, the cream window band (the photographed 5001, 5002, 528)
+    paint: [[0.8, "skirt"], [0.86, "trim"], [1.72, "body"], [3.5, "upper"]],
+    roofBoxes: [[11.7, 12.3, 0.3, 0.12, "roof", 0.2]],
+    over: {
+      // the skirt straight over the bogies, the wheels showing under it
+      windows: [1.83, 2.68], skirted: true,
+      // the screen round the corners, the route box laid on the cream over it
+      frontShape: T1_NOSE, screen: [1.88, 2.55], sign: 0, doorPaint: "upper", extra: t1ScreenFittings,
+      cabPaint: [[0.8, "skirt"], [0.86, "trim"], [1.72, "body"], [3.5, "upper"]],
+      nose: {
+        // one head lamp in the red dash, the fleet number in brass under it
+        heads: [[1.27, 0, 0.115]], tails: [[1.42, 0.9, 0.035]], housing: "steel",
+        // the screen's corner pillars in the cream frame
+        pillars: [0.8], pillarPaint: "upper",
+        bumper: [0.78, 0.86, "trim", 0.05],
+        screenBand: true, panes: [{ y: [2.59, 2.73], z: [-0.62, 0.62], mat: "display" }],
+        route: pole1951 ? "17" : "41", display: 0, ledPaint: "lettering",
+        number: [pole1951 ? "5001" : "5002", 0, 1.03, 0.11, "gold"],
+      },
+    },
   });
 }
 
@@ -1263,8 +1355,8 @@ export function turin2800Spec(): WorldTramSpec {
 // the build functions, exported under their own names: the JS model imports a
 // design's builders by name from this module (jsModel.ts)
 
-export function tatraT1(): MeshBuilder { return worldTram(tatraT1Spec()); }
-export function tatraT1Lod(): MeshBuilder { return lod(tatraT1Spec()); }
+export function tatraT1(p?: ParamValues): MeshBuilder { return worldTram(tatraT1Spec(p)); }
+export function tatraT1Lod(p?: ParamValues): MeshBuilder { return lod(tatraT1Spec(p)); }
 export function tatraT2(): MeshBuilder { return worldTram(tatraT2Spec()); }
 export function tatraT2Lod(): MeshBuilder { return lod(tatraT2Spec()); }
 export function tatraT4(p?: ParamValues): MeshBuilder { return worldTram(tatraT4Spec(p)); }
@@ -1407,7 +1499,7 @@ const T = (id: string, title: string, spec: WorldTram["spec"], build: WorldTram[
   ({ id: `veh-${id}`, title, spec, build, buildLod, game, references: id, ...extra });
 
 export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
-  T("tatra-t1", "Tatra T1", tatraT1Spec, tatraT1, tatraT1Lod, g(15.8, 160, 60)),
+  T("tatra-t1", "Tatra T1", tatraT1Spec, tatraT1, tatraT1Lod, g(16.6, 160, 60), { params: T1_PARAMS }),
   T("tatra-t2", "Tatra T2", tatraT2Spec, tatraT2, tatraT2Lod, g(16.5, 160, 55)),
   T("tatra-t4", "Tatra T4D", tatraT4Spec, tatraT4, tatraT4Lod, g(16.0, 176, 55, [{ params: { unit: "trailer" }, weight: 10.5, power: 0 }]), { params: T4_PARAMS }),
   T("tatra-k2", "Tatra K2", tatraK2Spec, tatraK2, tatraK2Lod, g(22.0, 160, 65), { params: K2_PARAMS, finishParams: ["livery"] }),
