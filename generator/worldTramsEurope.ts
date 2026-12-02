@@ -708,16 +708,84 @@ export function skoda10tSpec(p?: ParamValues): WorldTramSpec {
   });
 }
 
+/**
+ * The Vario LF's Pragoimex front (assets/vario-lf/, Brno's VarioLFR.E 1551): a flat face with
+ * round corners, upright from the white bumper to the screen's foot, the big screen raked 0.2 m
+ * back to its head under the grey roof cap, its corners leaning in a little.
+ */
+const VARIO_LF_NOSE: EndShape = {
+  plan: [[0, 0.86], [0.08, 0.93], [0.2, 0.975], [0.4, 1]],
+  upper: [[0, 0.8], [0.12, 0.89], [0.3, 0.96], [0.55, 1]],
+  top: [[0, 0.03], [0.2, 0.86], [0.35, 0.94], [0.6, 1]],
+  apron: [[0, 0.3], [0.05, -1]],
+};
+/** Its rear: the same round corners, the rear window upright under the cap. */
+const VARIO_LF_REAR: EndShape = {
+  plan: [[0, 0.86], [0.08, 0.93], [0.2, 0.975], [0.4, 1]],
+  top: [[0, 0.03], [0.1, 0.88], [0.3, 0.96], [0.5, 1]],
+  apron: [[0, 0.3], [0.05, -1]],
+};
+
+/**
+ * The Vario LF (Pragoimex / KOS Krnov / VKV Praha, 2004-2020): a single-ended T3 successor with a
+ * low-floor middle between its bogies, as Brno's VarioLFR.E 1551 (DPMB): white, the red belt
+ * dropping round the low-floor middle with the window band, a dark window band, a grey roof.
+ * 15.1 m x 2.48 m, 3.06 m to the roof. Measured on the side photographs of 1551 (a projective fit
+ * over the car's length, SOURCES.md): on the right a four-leaf door behind the cab, two windows,
+ * the low middle (a low window, the four-leaf middle door, a low window), two windows and the
+ * two-leaf rear door; on the left three long windows, three low ones, three short ones.
+ */
 export function varioLfSpec(): WorldTramSpec {
   return classic({
-    sections: [15.1], width: 2.48, height: 3.15, front: "duewag",
-    doors: doorsAt(1.2, 0.95, 6.9, 12.95),
-    trucks: bogies(1.8, 3.6, 11.5),
-    collector: arm(5.6),
-    colors: { skirt: "#d3242c", body: "#f3f3f1", upper: "#f3f3f1", band: "#5c6064" },
-    paint: [[0.9, "skirt"], [1.55, "body"], [2.75, "band"], [3.5, "upper"]],
-    roofBoxes: [[8.6, 11.0, 0.7, 0.3, "roofBox"]],
-    over: { floor: 0.3, doorSill: 0.34, windows: [1.4, 2.66], screen: [1.35, 2.78], pitch: 1.6 },
+    sections: [15.1], width: 2.48, height: 3.06,
+    doors: [[1.85, 3.2], [9.0, 10.35], [13.95, 14.8]],
+    trucks: bogies(1.9, 4.8, 12.8),
+    collector: arm(3.4),
+    colors: {
+      skirt: "#f3f3f1", band: "#d5161f", body: "#f3f3f1", frame: "#1f2124", roof: "#b7bbbe",
+      doorGrey: "#c4c7ca", equip: "#9ea2a5", acWhite: "#ecedeb", pantograph: "#e7b21c", led: "#d4e83a",
+    },
+    // white skirt, the red belt, a white stripe under the dark window band
+    paint: [[0.74, "skirt"], [1.16, "band"], [1.38, "body"], [3.5, "frame"]],
+    // the driver's air conditioning on the cab roof, the equipment boxes behind the pantograph
+    roofBoxes: [[0.35, 1.35, 0.42, 0.2, "acWhite", 0.12], [5.6, 7.1, 0.65, 0.22, "equip", 0.1], [7.3, 10.1, 0.75, 0.32, "equip", 0.12]],
+    over: {
+      eave: 2.64, floor: 0.28, skirted: true, windows: [1.45, 2.56], doorSill: 0.32, doorTop: 2.58, doorPaint: "doorGrey",
+      // each leaf's upper and lower light
+      doorLeafLights: [[0.72, 1.6], [1.69, 2.46]],
+      sidePaneSpans: {
+        right: [[0.3, 1.72], [3.35, 5.35], [5.45, 7.35], [7.55, 8.85], [10.5, 11.55], [11.75, 12.8], [12.9, 13.8]],
+        left: [[0.3, 1.72], [1.88, 3.95], [4.05, 5.75], [5.85, 7.35], [7.55, 8.75], [8.85, 10.4], [10.5, 11.55], [11.75, 12.95], [13.05, 14.2], [14.3, 14.85]],
+      },
+      // the low-floor middle: its windows run down to 1.1 m, the window band, the white stripe and
+      // the red belt drop with them on parallel slants
+      lowSills: [[7.45, 11.6, 1.1]], farNoSidePanes: true,
+      sideFields: [
+        { u: [7.564, 11.476], uTop: [7.42, 11.62], y: [1.06, 1.38], mat: "frame" },
+        { u: [7.543, 11.497], uTop: [7.435, 11.605], y: [0.82, 1.06], mat: "body", farSkip: true },
+        { u: [7.435, 7.564], uTop: [7.39, 7.519], y: [1.06, 1.16], mat: "body", farSkip: true },
+        { u: [11.476, 11.605], uTop: [11.521, 11.65], y: [1.06, 1.16], mat: "body", farSkip: true },
+        { u: [7.15, 11.9], uTop: [6.9, 12.15], y: [0.43, 0.77], mat: "band" },
+      ],
+      sideLabels: [["1551", 6.1, 1.22, 0.13, "band"]],
+      frontShape: VARIO_LF_NOSE, rearShape: VARIO_LF_REAR, screen: [1.45, 2.86], sign: 0.42,
+      // the face: the white bumper, the red belt, the white lamp band, the dark frame round the screen up to the cap
+      cabPaint: [[0.76, "skirt"], [1.16, "band"], [1.38, "body"], [3.5, "frame"]],
+      cabCap: [2.9, "frame"],
+      nose: {
+        // two round lamps either side in the white lamp panel, the amber indicators over the outer ones
+        heads: [[1.15, 0.52, 0.058], [1.15, 0.72, 0.05]], tails: [[1.15, 0.72, 0.055]], housing: "body", tailsRearOnly: true,
+        indicators: [[1.28, 0.82]],
+        // the white lamp panel let down into the red, its lower corners rounded
+        faceFields: [{ mat: "body", lo: [[0, 1.04], [0.86, 1.04], [0.94, 1.07], [0.99, 1.13]], hi: [[0, 1.23], [0.99, 1.23]] }],
+        // the dark recess in the white bumper round the coupler
+        panes: [{ y: [0.4, 0.6], z: [-0.85, 0.85], mat: "underframe" }], screenBand: true, panesCabOnly: true,
+        pillarPaint: "frame",
+        wipers: [-0.05], wiperLength: 1.05, wiperAngle: 55, mirrors: "arm", mirrorY: 2.3,
+        route: "4", ledPaint: "led",
+        number: ["1551", 0, 1.13, 0.12, "band"], numberLift: 0.018,
+      },
+    },
   });
 }
 
@@ -1907,7 +1975,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("skoda-13t", "Skoda 13T", skoda13tSpec, skoda13t, skoda13tLod, g(39.0, 540, 70), { params: SKODA_13T_PARAMS }),
   T("skoda-29t", "Skoda 29T", skoda29tSpec, skoda29t, skoda29tLod, g(47.4, 600, 65)),
   T("skoda-10t", "Skoda 10T", skoda10tSpec, skoda10t, skoda10tLod, g(28.8, 360, 70), { params: SKODA_10T_PARAMS, finishParams: ["livery"] }),
-  T("vario-lf", "Vario LF", varioLfSpec, varioLf, varioLfLod, g(19.0, 320, 60)),
+  T("vario-lf", "Vario LF", varioLfSpec, varioLf, varioLfLod, g(21.2, 360, 65)),
   T("ganz-csmg", "Ganz CSMG", ganzCsmgSpec, ganzCsmg, ganzCsmgLod, g(29.0, 260, 60)),
   T("siemens-combino", "Siemens Combino", siemensCombinoSpec, siemensCombino, siemensCombinoLod, g(32.0, 400, 70, [{ params: { length: "3" }, weight: 20.0, power: 200 }, { params: { length: "7" }, weight: 45.0, power: 600 }]), { params: COMBINO_PARAMS, finishParams: ["livery"] }),
   T("siemens-combino-supra", "Siemens Combino Supra", combinoSupraSpec, combinoSupra, combinoSupraLod, g(64.0, 800, 70)),

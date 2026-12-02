@@ -121,6 +121,8 @@ export interface NoseDress {
   ledPaint?: string;
   /** The fleet number painted on the nose: its text, the centre's z and height, the figures' height and paint. */
   number?: readonly [text: string, z: number, y: number, h: number, mat?: string];
+  /** How far the fleet number stands off the face (default 6 mm): over a `faceFields` field (12 mm off), the Vario LF's lamp panel. */
+  numberLift?: number;
   /** Emblems on the nose: [y, z, radius, paint] each, a disc in a steel ring. */
   badges?: ReadonlyArray<readonly [number, number, number, string]>;
   /** Direction indicators [y, z] (mirrored): small amber lamps. */
@@ -173,6 +175,8 @@ export interface SideField {
    * laid there on the cab's own surface below the eave; the distant model leaves that part out.
    */
   taper?: boolean;
+  /** Left out of the distant model (a thin strip it has no triangles for: the Vario LF's white slants). */
+  farSkip?: boolean;
 }
 
 /** The front library: one shape per kind of end. */
@@ -277,6 +281,14 @@ export interface WorldTramSpec {
    * the left, its three panes behind the last door on the right). Default the kit's row.
    */
   paneSpans?: { right?: ReadonlyArray<readonly [number, number]>; left?: ReadonlyArray<readonly [number, number]> };
+  /**
+   * The side windows laid out by hand in place of `pitch`: [u0, u1] metres from the nose on the
+   * right and the left side, clipped to the section's straight side (the Vario LF's long front
+   * panes, its shorter low-floor and rear panes, the two sides' different rows). Default none.
+   */
+  sidePaneSpans?: { right: ReadonlyArray<readonly [number, number]>; left: ReadonlyArray<readonly [number, number]> };
+  /** The distant model draws no side windows: a dark window band the glass would not show against (the Vario LF). */
+  farNoSidePanes?: boolean;
   upper?: readonly [number, number];
   /**
    * The side windows' band per section (index as `sections`; a missing entry keeps
@@ -559,6 +571,13 @@ function paneSpansOn(s: WorldTramSpec, sd: number, x0: number, x1: number, X: (u
   const list = sd > 0 ? s.paneSpans?.right : s.paneSpans?.left;
   if (!list) return undefined;
   return list.map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= x0 - 1e-6 && b <= x1 + 1e-6).sort((p, q) => p[0] - q[0]);
+}
+
+/** A side's hand-laid windows (WorldTramSpec.sidePaneSpans) on the straight side xa..xb, ascending Factory x; null for none. */
+function spanPanes(s: WorldTramSpec, X: (u: number) => number, sd: number, xa: number, xb: number): Array<[number, number]> | null {
+  const list = s.sidePaneSpans?.[sd > 0 ? "right" : "left"];
+  if (!list) return null;
+  return list.map(([u0, u1]): [number, number] => [Math.max(xa, X(u1)), Math.min(xb, X(u0))]).filter(([a, b]) => b - a > 0.2).sort((p, q) => p[0] - q[0]);
 }
 
 /** The Factory x span where a section's side is straight and full width (clear of the tapered ends). */
@@ -949,7 +968,7 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cabEn
   if (cab && d.faceFields?.length) m.scope("face paint", () => faceFields(m, v, e, d));
   if (cab && d.number) m.scope("fleet number", () => {
     const [text, z, y, h, mat] = d.number!;
-    onNoseFlat(m, v, e, mat ?? "lettering", letters(text, -e * z, y - h / 2, h), 0.006 + up);
+    onNoseFlat(m, v, e, mat ?? "lettering", letters(text, -e * z, y - h / 2, h), d.numberLift ?? 0.006 + up);
   });
   // painted panels on a grid, so they follow a curved end, under the lettering (6 mm off)
   if (d.paintPanels) m.scope("paint panels", () => d.paintPanels!.forEach((p, i) => m.scope(`panel ${i + 1}`, () => {
@@ -1078,7 +1097,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
   for (const sd of [1, -1]) m.scope(sd > 0 ? "right side" : "left side", () => {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
     const breaks = (s.paneBreaks ?? []).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
-    const lower = paneSpansOn(s, sd, sec.x0, sec.x1, X) ?? panes(xa, xb, breaks.length ? [...doors, ...breaks] : doors, s.sectionPitch?.[sec.i] ?? s.pitch);
+    const lower = paneSpansOn(s, sd, sec.x0, sec.x1, X) ?? spanPanes(s, X, sd, xa, xb) ?? panes(xa, xb, breaks.length ? [...doors, ...breaks] : doors, s.sectionPitch?.[sec.i] ?? s.pitch);
     const wy = s.windowsBySection?.[sec.i] ?? s.windows;
     m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.lowSills ? sillAt(s, X, (a + b) / 2) : wy[0], y1: wy[1] }, { fw: 0.05 }))));
     if (s.upper) {
@@ -1533,10 +1552,10 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     crowns.push(tab.top);
     const [xa, xb] = straight(s, sec);
     const rects = (sd: number): LodRect[] => {
-      if (s.open) return [];
+      if (s.open || s.farNoSidePanes) return [];
       const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
       const wy = s.windowsBySection?.[sec.i] ?? s.windows;
-      const list = (paneSpansOn(s, sd, sec.x0, sec.x1, X) ?? panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch)).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : wy }));
+      const list = (paneSpansOn(s, sd, sec.x0, sec.x1, X) ?? spanPanes(s, X, sd, xa, xb) ?? panes(xa, xb, doors, s.sectionPitch?.[sec.i] ?? s.pitch)).map(([a, b]) => ({ u: [a, b] as const, y: s.lowSills ? [sillAt(s, X, (a + b) / 2), s.windows[1]] as const : wy }));
       const up = s.upper && s.deck !== "open" ? panes(xa, xb, [], s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.upper! })) : [];
       return [...windowBands(list, 0.35), ...windowBands(up, 0.35)].map((w) => ({ ...w, sides: [sd] }));
     };
@@ -1578,7 +1597,7 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
   });
   // the side fields up to the eave, clear of nothing (the distant sides have no doors), 12 mm off
   if (s.sideFields?.length) secs.forEach((sec, k) => {
-    const quads = [1, -1].flatMap((sd) => s.sideFields!.flatMap((f) =>
+    const quads = [1, -1].flatMap((sd) => s.sideFields!.filter((f) => !f.farSkip).flatMap((f) =>
       fieldQuads(s, sec, X, sd, [], { ...f, y: [f.y[0], Math.min(f.y[1], s.eave)] }, 0.012).map((q) => ({ ...q, mat: f.mat }))));
     if (quads.length) parts.push({ section: k, draw: (m) => m.scope("paint fields", () => quads.forEach((q) => m.facets(q.mat, q.pts, q.n))) });
   });

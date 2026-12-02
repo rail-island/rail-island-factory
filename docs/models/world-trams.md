@@ -29,7 +29,7 @@ standing room); exterior triangles at the defaults.
 | `veh-skoda-13t` | Skoda 13T | 5 | 31.36 x 2.46 x 3.46 | bulb (own, the 14T's) | BBB | arm | 1435 | 2008 / 210 | 11,424 | livery: modern, original |
 | `veh-skoda-29t` | Skoda 29T | 5 | 32.5 x 2.48 x 3.56 | pointed (own, both ends) | BBBB | arm | 1000 | 2015 / 207 | 14,490 | - |
 | `veh-skoda-10t` | Skoda 10T | 3 | 20.13 x 2.46 x 3.5 | own, 2 cabs | BB | arm | 1435 | 2001 / 157 | 11,464 | livery: portland, tacoma |
-| `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.15 | duewag | BB | arm | 1435 | 2004 / 120 | 5,384 | - |
+| `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.06 | own (Pragoimex) | BB | arm | 1435 | 2004 / 116 | 8,188 | - |
 | `veh-ganz-csmg` | Ganz CSMG | 2 | 26.9 x 2.35 x 3.2 | angular | BBJ | diamond | 1435 | 1967 / 170 | 7,604 | - |
 | `veh-siemens-combino` | Siemens Combino | 5 | 31.5 x 2.3 x 3.4 | flat, 2 cabs | BBB | arm | 1435 | 1996 / 180 | 13,088 | length: 3, 5, 7; livery: basel, amsterdam, freiburg |
 | `veh-siemens-combino-supra` | Siemens Combino Supra | 9 | 54.5 x 2.4 x 3.5 | flat, 2 cabs | BBBBB | arm | 1435 | 2006 / 350 | 12,388 | - |
@@ -286,6 +286,17 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     coupler cover (an `extra`), the BKV coats of arms on the corners; three doors on the right (two
     four-leaf, a two-leaf one at the rear) and two on the left (`leftSideDoors`), each leaf with an
     upper and a lower light (`doorLeafLights`), measured on a side photograph;
+  - `veh-vario-lf`: Brno's VarioLFR.E 1551 (DPMB) in white with the red belt, a white stripe and
+    the dark window band, all three dropping on parallel slants round the low-floor middle (side
+    fields; its windows' sills at 1.1 m, `lowSills`); the Pragoimex face: flat with round corners,
+    the screen raked 0.2 m under the grey cap with the yellow-green display inside the glass, the
+    white lamp panel let down into the red (a `faceFields` field, the red fleet number over it with
+    `numberLift`) with two round lamps each side and the amber indicators, one wiper parked toward
+    the right, the dark recess in the white bumper; on the right a four-leaf door behind the cab, the
+    four-leaf middle door and a two-leaf rear door, the windows of both sides laid out by hand as
+    measured (`sidePaneSpans`); the white air conditioning on the cab roof, the single arm behind it.
+    Its distant model draws no side windows (`farNoSidePanes`) and leaves the thin white slants out
+    (`farSkip` on those fields), so its bands fit the 100 triangles;
   - `veh-pcc-streamliner`: the rounded vee, the screen in three lights round the corners under the
     sign, one head lamp in the dash, the anticlimber;
   - `veh-blackpool-balloon`: the driver's screen in three lights, the indicator box between the
@@ -312,7 +323,10 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   meets a joint in its own stack (the 13T's red section ends); `paneBreaks` adds blank posts
   where a row breaks as at a door; `paneSpans` lists the panes side by side as measured, in place
   of the laid-out row on that side (the Tatra K2YU's wide pane opposite each door on the left);
-  `windowsBySection` sets a section's band apart (the 10T's
+  `sidePaneSpans` lays each side's windows by hand, clipped to the straight side (the Vario LF's),
+  and `farNoSidePanes` leaves them out of the distant model; a side field's `farSkip` leaves it out
+  of the distant model too, and the nose's `numberLift` stands the fleet number off a `faceFields`
+  field; `windowsBySection` sets a section's band apart (the 10T's
   high-floor end sections). The doors (`doors`, metres
   from the nose; on the right only for a single-ended car, on both sides for a double-ended one,
   the left side's turned end for end with `doorsTurned` (the 10T's); a single-ended car's own left
