@@ -39,3 +39,37 @@ Tatra T4 and T3 Coupe, and service cars.
 
 ## The vehicles
 
+
+### Iveco Urbanway (`veh-iveco-urbanway`)
+
+- **Module** `generator/prague/ivecoUrbanway.ts`, a refined world bus (`detail: true`, own `extras`),
+  references `assets/iveco-urbanway/` (DPP 5508, 5515, 5518 in Prague; DPMB 2038 in Brno).
+- **Variants** `length`: `18m` ("18M", default; 17.97 m, two bodies jointed at 9.8 m, axles at
+  2.77 / 8.125 / 14.8 m, doors at 0.35-1.65, 5.5-6.75, 10.45-11.7 and 15.55-16.8 m, the last behind
+  the rear axle) and `12m` ("12M"; 12.06 m, axles at 2.77 / 8.89 m, three doors, the rear one
+  behind the rear axle). `livery`: `dpp` ("Prague DPP", default: the PID livery of the 71 Urbanway
+  18M Hybrids of 2024) and `dpmb` ("Brno DPMB": white with a red skirt, the CNG tanks' long
+  roof pods).
+- **Size** 2.55 m wide, body crown 2.92 m, the hybrid's rear roof pod to 3.39 m (published
+  3.393 m); the published 17.91 m, wheelbases 5.355 + 6.675 m and overhangs 2.71 / 3.17 m
+  (fr.wikipedia's technical table), plus about 6 cm for the 2024 face.
+- **The face** (2024 facelift): the windscreen from 1.25 m (its frame from 1.21 m, about the lower 35 % of the face below it) with the display behind its top, the silver
+  lip with the maker's name under it (1.0-1.19 m), corner clusters of two round lenses at 0.62-0.88 m with the daytime strip
+  over them, the dark recess round the plate, fog lamps; PID's red half on the left (the right as seen from ahead) from the screen
+  to the bottom with the fleet number, "pid" on the white half.
+- **The sides**: glazing 1.2-2.56 m in a dark band along the sides only (the face keeps the body colour under the windscreen), white a light grey (#dfe1e3) as in daylight, red blocks round the wheels (1.95-4.64,
+  6.9-9.35 and 13.19-15.67 m from the nose on the 18M) with a white line through them at 0.66-0.71 m,
+  red stripes on the white cant rail over each block (2.64-2.77 m), measured on a 1-D projective
+  fit of the side photo of 5518 (axles and tail).
+- **The tail**: the dark upper panel with the route display, the grey plate with the name, the
+  red left half with the number, the engine's mesh panel on the right, tall lamp clusters up the
+  corners; roof hatches and the exhaust stack at the rear left.
+- **Game** 16.7 t (12M 11.5 t), 210 kW, 80 km/h; OpenTTD 130 passengers (12M 100); country `fr`
+  like the Iveco Crossway.
+- **Triangles** 10,708 (18M DPP), 9,806 (18M Brno), 7,470 (12M DPP), 6,730 (12M Brno); budget
+  15,000 jointed, 10,000 rigid.
+- **Deviations**: the dark band (a lighter grey than the panes) shows the panes but no light frames; the
+  lamp clusters are the kit's rectangles, not the facelift's swept shape; the rear plate under the
+  dark panel is flat, not a V; the rear roof pod is centred where the real one sits to the right;
+  no stickers or web addresses; Prague runs no 12M Urbanway (the 12M carries the same livery);
+  door 2 and 3 positions read off three-quarter photos (approx.).
