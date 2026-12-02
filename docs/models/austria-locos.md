@@ -1,7 +1,7 @@
 # Austria's locomotives
 
 **Covers** - the nine Austrian electric, diesel and steam locomotives: what each is built on, its liveries, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `generator/atObb1116.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
+**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `generator/atObb1116.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-units.md](austria-units.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 ## OBB 1116 Taurus (`proc-vehicle-obb-1116`)
@@ -152,7 +152,15 @@
   the gear cases of its wheel and a motor pinion between the frame and the wheels. Each half's three
   drivers, jackshaft, inner frame and rods are one turning unit; the pony (an Adams axle) is its own.
   The coupling rod runs on the drivers' crank pins (0.3 m cranks, the left side 90 degrees ahead); the
-  jackshaft's crank drives it through a vertical link, as photographed. Static: no running animation.
+  jackshaft's crank drives it through a vertical link, as photographed.
+- **Running animation**: the steam locomotives' `running` clip (drive `distance` at `ROLLING_SPEED`,
+  one driver turn a cycle, 16 samples): the six drivers (`driver-<front, rear>-<1..3>`, cranks,
+  counterweights and pins with them) and both jackshafts (`jackshaft-<front, rear>`) turn on their
+  axles, the ponies (`pony-<front, rear>`) by 1.35 / 0.87 turns a cycle; each side's coupling rods
+  and vertical link are one part (`rods-<front, rear>-<left, right>`) moving round the 0.3 m crank
+  circle without turning (parallel motion: every pin it hangs on has the same radius and phase). All
+  are children of their half's bogie, the rods' translations relative to its pivot
+  (`test/obb1189.test.ts`).
 - **Shape facts**: the centre body 6.84 m long and 3.0 m wide, eave 3.62 m, roof 3.85 m, the roof
   running out 0.4 m over each end as a visor; the cab ends' corners chamfered 0.45 m with a narrow
   window on each chamfer, two front windows 0.62 m wide (2.88-3.55 m) and the headlight between them.
@@ -286,7 +294,7 @@
   7.9 m does not fit its own 6.1 m + 2.4 m, and the side photo puts the outer axle 0.8 m inside the end
   wall); only the right side was photographed side-on, the left side is drawn point-symmetric; the OBB
   emblem is simplified; brake rigging, sandboxes, the step ladders' detail and the roof horn are not
-  modelled; the rods are static.
+  modelled.
 - **Budget**: 11,785 triangles (blood orange), 11,404 (gold and brown); distant model 94.
 
 ## BBO 214 (`proc-vehicle-bbo-214`)
