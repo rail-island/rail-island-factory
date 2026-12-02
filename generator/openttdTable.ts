@@ -663,6 +663,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-karosa-sm11": pax(100, null, { presets: presets(...each("livery", "csad")) }), // approx.
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-sor-nb18": pax(150, null, { presets: presets() }), // approx.
+  "proc-vehicle-bozankaya-sng12t": pax(82, null, { presets: presets() }), // Prague: 82 passengers, 32 seated
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
   "proc-vehicle-laz-695": pax(67, null, { presets: presets() }), // approx.
   "proc-vehicle-liaz-677": pax(110, null, { presets: presets() }),

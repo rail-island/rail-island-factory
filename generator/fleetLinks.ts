@@ -262,6 +262,15 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-boston-type-8": [
     { title: "Wikimedia Commons: MBTA Green Line Type 8 in poor condition behind Riverside Carhouse June 2025.jpg", url: "https://commons.wikimedia.org/wiki/File:MBTA_Green_Line_Type_8_in_poor_condition_behind_Riverside_Carhouse_June_2025.jpg" },
   ],
+  "proc-vehicle-bozankaya-sng12t": [
+    { title: "DPP: Test drives of the Bozankaya SNG 12T trolleybus", url: "https://www.dpp.cz/en/company/news/detail/342_3067-test-drives-of-the-bozankaya-sng-12t-trolleybus" },
+    { title: "Wikipedia: Trolejbusov\u00e1 doprava v Praze", url: "https://cs.wikipedia.org/wiki/Trolejbusov%C3%A1_doprava_v_Praze" },
+    { title: "Wikimedia Commons: Bozankaya SNG 12T (515, Praha).png", url: "https://commons.wikimedia.org/wiki/File:Bozankaya_SNG_12T_(515,_Praha).png" },
+    { title: "Wikimedia Commons: Prague trolleybuses on line 52.jpg", url: "https://commons.wikimedia.org/wiki/File:Prague_trolleybuses_on_line_52.jpg" },
+    { title: "Wikimedia Commons: Bozankaya SNG 12T (Praha).png", url: "https://commons.wikimedia.org/wiki/File:Bozankaya_SNG_12T_(Praha).png" },
+    { title: "Wikimedia Commons: Praha Bozankaya trolleybus 527 next to SOR NB 12 bus 3711 (2026).jpg", url: "https://commons.wikimedia.org/wiki/File:Praha_Bozankaya_trolleybus_527_next_to_SOR_NB_12_bus_3711_(2026).jpg" },
+    { title: "Bozankaya: trolleybus brochure (12 m: 12,150 x 2,555 x 3,400 mm)", url: "https://www.bozankaya.com.tr/assets/uploads/kataloglar/troleybus-EN-dijital-osbsrv1.pdf" },
+  ],
   "proc-vehicle-bristol-lodekka": [
     { title: "Wikipedia: Bristol Lodekka", url: "https://en.wikipedia.org/wiki/Bristol_Lodekka" },
     { title: "Wikimedia Commons: Lodekka Double Decker Dress Shop.jpg", url: "https://commons.wikimedia.org/wiki/File:Lodekka_Double_Decker_Dress_Shop.jpg" },

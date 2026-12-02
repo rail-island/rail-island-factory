@@ -17,6 +17,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-blue-bird-vision": { seats: 72, source: "Blue Bird Vision: up to 72-77 pupils (Blue Bird)" },
   "proc-vehicle-boeing-737": { seats: 162, tonnes: 3, commodities: ["goods", "mail"], source: "737-800: 162 seats in 2 classes, 189 max (Boeing); belly cargo judged" },
   "proc-vehicle-boeing-747": { seats: 416, tonnes: 22, commodities: ["goods", "mail"], source: "747-400: 416 seats in 3 classes (Boeing); belly cargo judged" },
+  "proc-vehicle-bozankaya-sng12t": { seats: 82, source: "Bozankaya SNG 12T for Prague: three doors, 82 passengers of whom 32 seated (Diario do Transporte, 2025); Bozankaya: up to 100" },
   "proc-vehicle-bristol-lodekka": { seats: 60, source: "Bristol Lodekka LD6G: 58-60 seats (Wikipedia)" },
   "proc-vehicle-bus-1": { seats: 85, source: "size: judged from a generic 12 m city bus" },
   "proc-vehicle-bussing-d2u": { seats: 95, source: "Bussing D2U double-decker: about 60 seated + standing (approx.)" },
