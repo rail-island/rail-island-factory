@@ -1857,9 +1857,11 @@ export function tatraK2yuSpec(): WorldTramSpec {
   return classic({
     sections: [9.95, 9.95], gap: 0.5, width: 2.5, height: 3.05,
     // the right side as measured on 289 (a projective fit between the cab, the joint and the
-    // rear end): a door behind the cab, one a window short of the joint either side of it
-    doors: [[1.0, 2.33], [6.42, 7.84], [12.5, 13.9]],
-    trucks: [...bogies(1.9, 3.7, 16.7), ...jacobs(1.9, 10.2)],
+    // rear end): a door behind the cab, one a window short of the joint either side of it; the
+    // first door and the front bogie each 5 cm apart from the fit, to keep the door clear of the
+    // bogie's wheels (checkSpec)
+    doors: [[1.0, 2.28], [6.42, 7.84], [12.5, 13.9]],
+    trucks: [...bogies(1.9, 3.75, 16.7), ...jacobs(1.9, 10.2)],
     collector: diamond(3.5),
     colors: { skirt: "#efc21a", body: "#efc21a", stripe: "#1f47a6", rib: "#d8a90f", roof: "#a3a6a5", numeral: "#3a3324" },
     paint: [[1.42, "body"], [1.55, "stripe"], [3.5, "body"]],
