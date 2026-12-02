@@ -96,6 +96,11 @@ export interface NoseDress {
    * the whole end: an old car's three front windows, a double-decker's two rows.
    */
   panes?: ReadonlyArray<{ y: readonly [number, number]; z: readonly [number, number]; mat?: string }>;
+  /**
+   * The panes of an end that is not a driving cab (a single-ended car's rear end, a trailer's ends) in
+   * place of `panes` there: the T4D's small route box over its rear window, where the cab carries the wide display.
+   */
+  endPanes?: ReadonlyArray<{ y: readonly [number, number]; z: readonly [number, number]; mat?: string }>;
   /** Keep the screen band (`screen`, `sign`) as well as the panes: a screen round the corners, a sign or upper windows laid on. */
   screenBand?: boolean;
   /**
@@ -187,6 +192,8 @@ export interface WorldTramSpec {
   nose?: NoseDress;
   /** The cab ends' own paint stack (a nose's lamp band, a screen's surround); default `paint`. */
   cabPaint?: Stack;
+  /** The paint of the end volumes above the eave (the cab's and the rear end's dome; default `roof`): the T4D's yellow cap. */
+  cabRoofPaint?: string;
   rear?: FrontKind;
   doubleEnded: boolean;
   /** The side windows' band, the panes' pitch; a double-decker's upper band. */
@@ -370,6 +377,7 @@ function overlay(st: Array<[number, number, string]>, y0: number, y1: number, ma
 /** The cab's bands: the windscreen in glass, the display at its top (and a double-decker's upper front windows). */
 function cabBands(s: WorldTramSpec): Array<[number, number, string]> {
   let b = bands(s, s.cabPaint ?? s.paint);
+  if (s.cabRoofPaint) b = overlay(b, s.eave, s.height + 0.5, s.cabRoofPaint);
   // windows laid on the end as panes: no glass band across it
   if (s.nose?.panes && !s.nose.screenBand) return b;
   const sign = s.sign ?? 0.22;
@@ -728,7 +736,8 @@ function onNose(m: MeshBuilder, v: Volume, e: number, mat: string, pts: Readonly
 
 /** What a cab end carries: the screen's pillars and bars, the wipers, the mirrors, the bumper (NoseDress). */
 function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: boolean): void {
-  const d = cab ? s.nose! : { ...(s.nose!.panes ? { panes: s.nose!.panes } : {}), ...(s.nose!.bumper ? { bumper: s.nose!.bumper } : {}), ...(s.nose!.pillarPaint ? { pillarPaint: s.nose!.pillarPaint } : {}) };
+  const endPanes = s.nose!.endPanes ?? s.nose!.panes;
+  const d = cab ? s.nose! : { ...(endPanes ? { panes: endPanes } : {}), ...(s.nose!.bumper ? { bumper: s.nose!.bumper } : {}), ...(s.nose!.pillarPaint ? { pillarPaint: s.nose!.pillarPaint } : {}) };
   const hw = s.width / 2;
   const [g0, g1] = [s.screen[0], s.screen[1] - (s.sign ?? 0.22)];
   const steps = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
