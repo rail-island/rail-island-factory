@@ -332,17 +332,35 @@ export function sm11Spec(p?: ParamValues): WorldBusSpec {
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);
 
 export function nb12Spec(p?: ParamValues): WorldBusSpec {
+  // Prague's DPP (and Brno's DPMB) colours: red skirt, a white belt band, the black
+  // window band and front mask, a white roof (DPMB: its unit in silver)
   const l = pick(NB12_PARAMS, {
-    dpp: { body: "#f4f4f1", skirt: "#c42a26", band: "#15181c", pod: "#f4f4f1" },
+    dpp: { body: "#f4f4f1", skirt: "#cf1d22", band: "#15181c", pod: "#eceae4" },
     dpmb: { body: "#f4f4f1", skirt: "#d3252b", band: "#15181c", pod: "#d9dde0" },
   }, p);
-  return lowFloor({
-    length: 12.0, height: 3.0,
-    axles: [{ at: 2.8 }, { at: 8.7, drive: true }],
-    doors: [[0.4, 1.7], [5.1, 6.4], [9.8, 11.1]],
-    livery: l, rake: 0.1,
-    roof: [[2.6, 4.6, 0.85, 3.25, "pod"]],
+  // SOR's figures: 12.18 m long, 2.55 m wide, 2.90 m high (3.11 m over the air
+  // conditioning), wheelbase 6.18 m, front overhang 2.47 m; the three-door plan's
+  // doors (860 mm front, 1,200 mm the others): ahead of the front axle, ahead of the
+  // rear axle and behind it
+  const s = lowFloor({
+    length: 12.18, height: 2.9,
+    axles: [{ at: 2.47 }, { at: 8.65, drive: true }],
+    doors: [[0.38, 1.42], [6.2, 7.52], [9.64, 10.96]],
+    livery: l, rake: 0.14, mirrors: "ear",
+    paint: [[-1, 13.2, 0.27, 0.75, "skirt"], [-1, 13.2, 1.0, 2.71, "band"]],
+    roof: [[0.65, 2.95, 0.8, 3.11, "pod"]],
   });
+  return { ...s,
+    windows: [[0.45, 11.45]],
+    front: { ...s.front, from: 1.0, chamfer: [0.32, 0.14] },
+    // the display (dark, amber dot-matrix text) is drawn by the extras across the screen's top
+    screen: { y0: 1.27, y1: 2.72, half: 1.2 },
+    lamps: { kind: "corner", y0: 0.55, y1: 0.73, w: 0.4 },
+    grille: undefined,
+    back: { window: [1.95, 2.5, 0.95], lamps: 0.58, grille: [1.6, 1.82] },
+    detail: true,
+    finish: { badge: null, bumper: null, name: { y: 1.3, half: 0.42 } },
+    extras: refined.sorNb12 };
 }
 
 export function ikarus55Spec(): WorldBusSpec {

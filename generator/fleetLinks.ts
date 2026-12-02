@@ -1815,6 +1815,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: SOR NB 12", url: "https://en.wikipedia.org/wiki/SOR_NB_12" },
     { title: "Wikimedia Commons: SOR NB 12 n\u00b03613 in Prague.JPG", url: "https://commons.wikimedia.org/wiki/File:SOR_NB_12_n%C2%B03613_in_Prague.JPG" },
     { title: "Wikimedia Commons: SOR TNB 12 3703, Brno, Srbsk\u00e1 02.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_TNB_12_3703,_Brno,_Srbsk%C3%A1_02.jpg" },
+    { title: "Wikimedia Commons: Sor nb 12.jpg", url: "https://commons.wikimedia.org/wiki/File:Sor_nb_12.jpg" },
+    { title: "Wikimedia Commons: SOR NB 12 City Ko\u0161ice.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NB_12_City_Ko%C5%A1ice.jpg" },
+    { title: "Wikimedia Commons: SOR NB12, -1025, DP Bratislava (27928997277).jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NB12,_-1025,_DP_Bratislava_(27928997277).jpg" },
+    { title: "SOR: NB 12 / NB 18 brochure (dimensions, three-door plan)", url: "https://www.sor.cz/wp-content/uploads/2017/09/NB_12-18_ANG_LoRes.pdf" },
   ],
   "proc-vehicle-sor-nb18": [
     { title: "Wikipedia: SOR NB 18", url: "https://cs.wikipedia.org/wiki/SOR_NB_18" },
