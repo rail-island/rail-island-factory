@@ -1,6 +1,6 @@
 // The world vehicle fleet's data checks (docs/models/world-fleet.md): every fleet
 // design, built or not, is in the catalog with its game properties and its own
-// LOD, is on the spec's list under its id, and has committed, freely licensed
+// LOD, is on the spec's list (or the Prague fleet's) under its id, and has committed, freely licensed
 // references listed file by file in SOURCES.md. The covering sample the catalog
 // sweep checks in full covers every kit option of every family.
 
@@ -17,7 +17,8 @@ import { linksOf } from "../generator/linkTable";
 
 const OPENTTD_IDS = JSON.parse(readFileSync("generator/openttdIds.json", "utf8")) as { grf: Record<string, number> };
 
-const LIST = readFileSync("docs/specs/2026-11-05-world-vehicle-fleet-list.md", "utf8");
+// the spec's list and the Prague fleet's (docs/models/prague-fleet.md)
+const LIST = readFileSync("docs/specs/2026-11-05-world-vehicle-fleet-list.md", "utf8") + readFileSync("docs/models/prague-fleet.md", "utf8");
 const LISTED = new Set([...LIST.matchAll(/`(veh-[a-z0-9-]+)`/g)].map((m) => proceduralId(m[1]!)));
 
 /** The rows of a SOURCES.md table whose first cell names a file: [file, ...cells]. */
@@ -26,7 +27,7 @@ function sourceRows(md: string): string[][] {
 }
 
 describe("the world fleet", () => {
-  it("lists only catalog designs, each once, each on the spec's list", () => {
+  it("lists only catalog designs, each once, each on the spec's list or the Prague fleet's", () => {
     const ids = WORLD_FLEET.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.filter((id) => !DESIGNS.has(id))).toEqual([]);
