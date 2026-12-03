@@ -47,6 +47,8 @@ import fs from "node:fs";
 import { buildLegacyMapping, measureModel } from "./legacyMapping.ts";
 import { build as bundleRuntime } from "esbuild";
 import { proceduralId } from "./modelId.ts";
+import { lodParamsOf } from "./lodParams.ts";
+import { superlodSet } from "./superlod.ts";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
@@ -198,7 +200,7 @@ import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCac
 import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
 import {
   CATALOG_FILE, META_FILE, REFERENCE_EXTENSIONS, REFS_DIR, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, withTokenPrice,
-  exportPropMeta, exportCharacterMeta, CHARACTERS_META_FILE, exportVehicleMeta, isSideViewCategory, listedEntry, metaEntry, PROPS_META_FILE, supplyChainProblems, type ModelCatalog, type ReferenceImage,
+  exportPropMeta, exportCharacterMeta, CHARACTERS_META_FILE, exportVehicleMeta, isSideViewCategory, listedEntry, metaEntry, PROPS_META_FILE, supplyChainProblems, type MetaEntry, type ModelCatalog, type ReferenceImage,
 } from "./catalog.ts";
 import { TREE_DIR, TREE_MAX_BYTES, type SourceTree } from "./sourceTree.ts";
 import { tokenPriceProblems } from "./tokenPrices.ts";
@@ -901,6 +903,26 @@ export function generateReferences(
 }
 
 /**
+ * A meta file with the LOD facts on each entry (docs/models/lod.md): every
+ * model's `lodParams` (lodParams.ts, stated in lodParams.json) and every
+ * building's `superlod` (superlod.ts), measured on its defaults' LOD and on the
+ * LOD of each city size preset the entry lists.
+ */
+export function withLodFacts<K extends "buildings" | "vehicles" | "props", M extends { [k in K]: MetaEntry[] }>(meta: M, key: K): M {
+  const entries = meta[key].map((entry) => {
+    const design = [...DESIGNS.values()].find((d) => proceduralId(d.id) === entry.id);
+    if (!design) throw new Error(`${entry.id}: no design for its meta entry`);
+    const out: MetaEntry = { ...entry, lodParams: lodParamsOf(design) };
+    if (key === "buildings") {
+      const presets = (entry.game?.city?.variants ?? []).flatMap((v) => (v.params ? [v.params as ParamValues] : []));
+      out.superlod = superlodSet(design, presets);
+    }
+    return out;
+  });
+  return { ...meta, [key]: entries };
+}
+
+/**
  * The whole export: the models, then the meta.json files and the site's
  * catalog.json. `designs` narrows it to some designs, every file listing only
  * those and legacy-models.json (which maps onto the whole catalog) left out --
@@ -917,17 +939,17 @@ export async function buildExport(
   const refs = generateReferences(dir, designs);
   // the game's meta files list only the catalog's models: a draft stays in the workshop (workshop.ts)
   const chosen = (list: readonly ProceduralDesign[]) => list.filter((d) => designs.includes(d) && !isDraft(d.id));
-  fs.writeFileSync(path.join(dir, META_FILE), `${JSON.stringify(exportMeta(chosen(BUILDINGS)), null, 2)}\n`);
-  fs.writeFileSync(path.join(dir, VILLAGE_META_FILE), `${JSON.stringify(exportMeta(chosen(VILLAGE_DESIGNS)), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, META_FILE), `${JSON.stringify(withLodFacts(exportMeta(chosen(BUILDINGS)), "buildings"), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, VILLAGE_META_FILE), `${JSON.stringify(withLodFacts(exportMeta(chosen(VILLAGE_DESIGNS)), "buildings"), null, 2)}\n`);
   const rigs = new Map(models.flatMap((m) => (m.rig ? [[m.id, m.rig] as const] : [])));
   const sides = new Map(models.flatMap((m) => (m.side ? [[m.id, m.side] as const] : [])));
   const seats = new Map(models.flatMap((m) => (m.seat ? [[m.id, m.seat] as const] : [])));
   const doors = new Map(models.flatMap((m) => (m.door ? [[m.id, m.door] as const] : [])));
   const passengerDoorCounts = new Map(models.flatMap((m) => (m.passengerDoors ? [[m.id, m.passengerDoors] as const] : [])));
   const sizes = new Map(models.map((m) => [m.id, m.stats.max.map((v, i) => v - m.stats.min[i]!)] as const));
-  fs.writeFileSync(path.join(dir, VEHICLE_META_FILE), `${JSON.stringify(exportVehicleMeta(chosen(ALL_VEHICLES), rigs, sides, seats, doors, sizes, passengerDoorCounts), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, VEHICLE_META_FILE), `${JSON.stringify(withLodFacts(exportVehicleMeta(chosen(ALL_VEHICLES), rigs, sides, seats, doors, sizes, passengerDoorCounts), "vehicles"), null, 2)}\n`);
   const bounds = new Map(models.map((m) => [m.id, { min: m.stats.min, max: m.stats.max }] as const));
-  fs.writeFileSync(path.join(dir, PROPS_META_FILE), `${JSON.stringify(exportPropMeta(chosen(PROP_DESIGNS), bounds, FAR_PROPS), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, PROPS_META_FILE), `${JSON.stringify(withLodFacts(exportPropMeta(chosen(PROP_DESIGNS), bounds, FAR_PROPS), "props"), null, 2)}\n`);
   fs.writeFileSync(path.join(dir, CHARACTERS_META_FILE), `${JSON.stringify(exportCharacterMeta(chosen(CHARACTER_DESIGNS), bounds), null, 2)}\n`);
   // the woods types and the tree species they draw from (woodsExport.ts); only a whole export has them
   if (designs.length === DESIGNS.size) await generateWoods(dir);

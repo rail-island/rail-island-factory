@@ -1,7 +1,7 @@
 # Low level of detail
 
 **Covers** - distant geometry for every standalone JS export, triangle budgets and the factory preview switch.
-**Code** - `generator/lod.ts`, `generator/lodKit.ts`, `generator/lodLocos.ts`, `generator/lodClassic.ts`, `generator/lodUnits.ts`, `generator/lodTrams.ts`, `generator/lodSteam.ts`, `generator/lodRoad.ts`, `generator/lodAir.ts`, `generator/lodBuildings.ts`, `generator/lodCommercial.ts`, `generator/lodStreets.ts`, `generator/lodVillage.ts`, `generator/lodStations.ts`, `generator/lodFountains.ts`, `generator/lodLandmarks.ts`, `generator/cd163.ts` (`cd163LodBody`), `generator/boxLocoKit.ts` (`boxLocoLod`), `generator/rig.ts`, `generator/lodModel.ts`, `generator/lodPrimitives.ts`, `generator/meshCore.ts`, `generator/jsModel.ts`, `generator/towers.ts`, `src/ModelDetail.tsx`, `src/ModelViewer.tsx`, `test/lod.test.ts`, `test/lodKit.test.ts`, `test/lod-*.test.ts`.
+**Code** - `generator/lod.ts`, `generator/lodKit.ts`, `generator/lodLocos.ts`, `generator/lodClassic.ts`, `generator/lodUnits.ts`, `generator/lodTrams.ts`, `generator/lodSteam.ts`, `generator/lodRoad.ts`, `generator/lodAir.ts`, `generator/lodBuildings.ts`, `generator/lodCommercial.ts`, `generator/lodStreets.ts`, `generator/lodVillage.ts`, `generator/lodStations.ts`, `generator/lodFountains.ts`, `generator/lodLandmarks.ts`, `generator/cd163.ts` (`cd163LodBody`), `generator/boxLocoKit.ts` (`boxLocoLod`), `generator/rig.ts`, `generator/lodModel.ts`, `generator/lodParams.ts`, `generator/lodParams.json`, `generator/writeLodParams.ts`, `generator/superlod.ts`, `generator/lodPrimitives.ts`, `generator/meshCore.ts`, `generator/jsModel.ts`, `generator/towers.ts`, `src/ModelDetail.tsx`, `src/ModelViewer.tsx`, `test/lod.test.ts`, `test/lodKit.test.ts`, `test/lod-*.test.ts`, `test/lodParams.test.ts`, `test/lodParamsSweep.test.ts`, `test/superlod.test.ts`.
 **See also** - [js-format.md](js-format.md), [parameters.md](parameters.md), [vehicle-rig.md](vehicle-rig.md), [../site/catalog-site.md](../site/catalog-site.md).
 
 ## Consumer API
@@ -177,6 +177,63 @@ carries `userData.rig` with its `sections`, `joints` and `maxBendDeg` only, and
 `pose` / `renderJoint` bend it as the full model. Rebuild at full resolution to
 animate a vehicle or turn its bogies and wheels. Full-detail geometry, source
 trees and the existing API are unchanged.
+
+## Shared LODs
+
+Many variants of a design draw the same distant model: a commercial house's party
+walls and entrance, a castle's window style, change nothing its LOD shows. Each
+design states the parameters its LOD **depends on**, and the game builds the LOD
+with every other parameter back at its default, so those variants share one build
+and one far-band pool.
+
+The lists live in `generator/lodParams.json` (design id -> parameter names, in
+`params` order), never on the design: `design.ts` is bundled into every model's JS
+module, so a field there would rewrite them all (the traffic and sound tables
+follow the same rule). The export writes each list into the entry's `lodParams` in
+the buildings', village, vehicles' and props' meta files ([export.md](export.md)),
+`[]` for a fixed design. A parametric design the file does not list fails the
+export (`lodParamsOf`), so every new design states its own.
+
+`pnpm lod:params` works the lists out (`deriveLodParams`) and writes the file;
+`pnpm lod:params <id> ...` redoes only the named designs. It starts from every
+parameter and leaves each one out in turn while, over the design's sample
+(`lodSample`: the defaults, each value of each parameter alone, and an even
+sample of at most 48 of its coverage combinations), the LOD of every combination
+is byte for byte the LOD of its reduced selection (`lodFingerprint`, the hash of
+the LOD's in-memory GLB). The finish (colour) parameters always stay: the far
+band's whole reading of a building or a train is its colour, so a livery or a
+wall colour is never shared away. Over the catalog this takes the buildings from
+124,682 parameter combinations to 31,093 distinct LODs; the vehicles' parameters
+are mostly liveries and lengths, which their LODs show.
+
+Run it after a change to a design's parameters or to what its LOD reads.
+`test/lodParams.test.ts` checks the file is complete and a fixed sample of designs
+against their LODs; `test/lodParamsSweep.test.ts` (full-only) checks every design.
+
+## Superlod
+
+A building's **superlod** is the simplest stand-in the game draws for it: a convex
+ground polygon extruded to the height of its main mass, in one colour. The game
+stands a building on it from the moment it is placed until the building's LOD has
+been built, in place of a plain grey box. `superlod.ts` measures it on the design's
+own LOD (`superlodOf`):
+
+- **polygon**: the convex hull of the LOD's vertices in plan, cut to at most 12
+  points (the point whose removal loses the least area goes first), wound
+  counter-clockwise seen from above as a `Ring` is, centred in plan on the LOD's
+  bounding box - the game anchors a building on its plot the same way;
+- **height**: the main mass above the LOD's floor - the highest point of the LOD
+  over each cell of a 32-cell grid on its footprint, at the 85th percentile of the
+  covered cells, so a spire, a mast or a chimney does not turn a church into a
+  tall block (St Vitus: 48 m of 88);
+- **color**: the palette colour of the material with the most wall area (faces
+  within 60 degrees of upright), sRGB hex.
+
+Every building's entry in the buildings' and village meta files carries
+`superlod`: `default` for its defaults and `variants` - each with its `params` -
+for every city size preset (`game.city.variants` with params). A building placed
+in a colour other than its default stands in its default's colour until its LOD
+lands.
 
 ## Factory GUI
 

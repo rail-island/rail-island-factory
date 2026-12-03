@@ -1,0 +1,2315 @@
+{
+  "proc-building-castle": [
+    "layout",
+    "roof",
+    "towers"
+  ],
+  "proc-building-chemical-factory": [
+    "type"
+  ],
+  "proc-building-comm-balcony-house": [
+    "storeys",
+    "width",
+    "balconies",
+    "roof",
+    "walls",
+    "accent"
+  ],
+  "proc-building-comm-corner-shop": [
+    "storeys",
+    "width",
+    "frontage",
+    "roof",
+    "walls",
+    "accent"
+  ],
+  "proc-building-comm-market-block": [
+    "storeys",
+    "bays",
+    "frontage",
+    "roof",
+    "walls",
+    "accent"
+  ],
+  "proc-building-comm-office-house": [
+    "storeys",
+    "width",
+    "roof",
+    "walls",
+    "accent"
+  ],
+  "proc-building-comm-terrace-house": [
+    "storeys",
+    "setback",
+    "frontage",
+    "roof",
+    "walls",
+    "accent"
+  ],
+  "proc-building-commercial-annex": [
+    "storeys",
+    "width",
+    "finish"
+  ],
+  "proc-building-commercial-balcony": [
+    "storeys",
+    "width",
+    "finish"
+  ],
+  "proc-building-commercial-baroque": [
+    "storeys",
+    "width",
+    "finish"
+  ],
+  "proc-building-commercial-barrel": [
+    "storeys",
+    "width",
+    "finish"
+  ],
+  "proc-building-commercial-brick": [
+    "storeys",
+    "width",
+    "finish",
+    "sign",
+    "roof"
+  ],
+  "proc-building-commercial-classical": [
+    "storeys",
+    "width",
+    "finish"
+  ],
+  "proc-building-commercial-gable": [
+    "storeys",
+    "width",
+    "finish"
+  ],
+  "proc-building-commercial-modern": [
+    "storeys",
+    "width",
+    "finish",
+    "awning"
+  ],
+  "proc-building-commercial-shop": [
+    "storeys",
+    "width",
+    "finish",
+    "sign",
+    "roof",
+    "awning"
+  ],
+  "proc-building-commercial-tenement": [
+    "storeys",
+    "width",
+    "finish",
+    "roof"
+  ],
+  "proc-building-commercial-terrace": [
+    "storeys",
+    "width",
+    "finish"
+  ],
+  "proc-building-hist-palace": [
+    "roof",
+    "towers"
+  ],
+  "proc-building-ind-building-a": [
+    "size",
+    "finish"
+  ],
+  "proc-building-ind-building-h": [
+    "size",
+    "finish"
+  ],
+  "proc-building-ind-building-k": [
+    "size",
+    "finish"
+  ],
+  "proc-building-ind-building-s": [
+    "size",
+    "finish"
+  ],
+  "proc-building-ind-chimney-basic": [
+    "height",
+    "style"
+  ],
+  "proc-building-ind-detail-tank": [
+    "layout"
+  ],
+  "proc-building-industry-factory-a": [
+    "size",
+    "finish"
+  ],
+  "proc-building-industry-farm": [
+    "size"
+  ],
+  "proc-building-industry-oil-pump": [
+    "size"
+  ],
+  "proc-building-industry-power-plant": [
+    "type"
+  ],
+  "proc-building-industry-wind-turbine": [
+    "size"
+  ],
+  "proc-building-panel-slab": [
+    "sections",
+    "storeys",
+    "roofShape",
+    "facade",
+    "balconies",
+    "walls",
+    "accent",
+    "roof"
+  ],
+  "proc-building-panel-tower": [
+    "storeys",
+    "roofShape",
+    "facade",
+    "balconies",
+    "walls",
+    "accent",
+    "roof"
+  ],
+  "proc-building-sky-art-deco": [
+    "size",
+    "glazing",
+    "structure"
+  ],
+  "proc-building-sky-brick-residential": [
+    "size",
+    "glazing",
+    "structure"
+  ],
+  "proc-building-sky-bullet": [
+    "size",
+    "glazing",
+    "structure"
+  ],
+  "proc-building-sky-dark-slab": [
+    "size",
+    "glazing",
+    "structure"
+  ],
+  "proc-building-sky-glass-office": [
+    "size",
+    "glazing",
+    "structure",
+    "helipad"
+  ],
+  "proc-building-sky-pagoda": [
+    "size",
+    "glazing",
+    "structure"
+  ],
+  "proc-building-sky-pyramid": [
+    "size",
+    "glazing",
+    "structure"
+  ],
+  "proc-building-sky-terraced": [
+    "size",
+    "glazing",
+    "structure",
+    "terraces",
+    "terraceUse"
+  ],
+  "proc-building-sky-twin-towers": [
+    "size",
+    "glazing",
+    "structure"
+  ],
+  "proc-building-sky-twisted": [
+    "size",
+    "glazing",
+    "structure",
+    "twist"
+  ],
+  "proc-building-tower-bell": [
+    "storeys",
+    "roof"
+  ],
+  "proc-building-tower-bigben": [],
+  "proc-building-tower-kenney": [
+    "storeys",
+    "battlements"
+  ],
+  "proc-building-tower-radio": [
+    "bays",
+    "dishes"
+  ],
+  "proc-building-tower-stone": [
+    "storeys",
+    "banners"
+  ],
+  "proc-building-tower-transmission": [
+    "arms",
+    "bays"
+  ],
+  "proc-building-tower-watch": [
+    "storeys",
+    "banners"
+  ],
+  "proc-building-village-alpine-hut": [
+    "storeys",
+    "balcony",
+    "entrance",
+    "chimney",
+    "season",
+    "roof",
+    "walls",
+    "timber",
+    "accent"
+  ],
+  "proc-building-village-cottage": [
+    "storeys",
+    "roofShape",
+    "entrance",
+    "chimney",
+    "dormers",
+    "roof",
+    "walls"
+  ],
+  "proc-building-village-family-house": [
+    "roofShape",
+    "annex",
+    "side",
+    "chimney",
+    "roof",
+    "walls"
+  ],
+  "proc-building-village-l-house": [
+    "storeys",
+    "roofShape",
+    "side",
+    "extras",
+    "roof",
+    "walls"
+  ],
+  "proc-building-village-modern-house": [
+    "storeys",
+    "annex",
+    "solar",
+    "cladding",
+    "walls"
+  ],
+  "proc-building-village-narrow-house": [
+    "storeys",
+    "entrance",
+    "balcony",
+    "shutters",
+    "roof",
+    "walls"
+  ],
+  "proc-building-village-timber-cottage": [
+    "pitch",
+    "framing",
+    "entrance",
+    "chimney",
+    "roof",
+    "walls",
+    "timber"
+  ],
+  "proc-building-village-timber-house": [
+    "pitch",
+    "framing",
+    "entrance",
+    "chimney",
+    "roof",
+    "walls",
+    "timber"
+  ],
+  "proc-prop-airport-tower": [
+    "kind"
+  ],
+  "proc-prop-port-container": [
+    "livery",
+    "stack"
+  ],
+  "proc-prop-port-crane": [
+    "deck"
+  ],
+  "proc-vehicle-adl-enviro400": [
+    "livery"
+  ],
+  "proc-vehicle-adl-enviro500": [
+    "livery"
+  ],
+  "proc-vehicle-aec-mammoth-major": [
+    "body"
+  ],
+  "proc-vehicle-aec-routemaster": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a220": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a300": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a310": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a320": [
+    "length",
+    "livery"
+  ],
+  "proc-vehicle-airbus-a320neo": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a330": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a340": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a350": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-a380": [
+    "livery"
+  ],
+  "proc-vehicle-airbus-h145": [
+    "livery"
+  ],
+  "proc-vehicle-alstom-citadis": [
+    "livery"
+  ],
+  "proc-vehicle-alstom-citadis-x05": [
+    "livery"
+  ],
+  "proc-vehicle-american-440": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-amtrak-acela": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-amtrak-superliner": [
+    "unit"
+  ],
+  "proc-vehicle-animal-bus-knifeboard-omnibus": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-bus-paris-omnibus": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-bus-stagecoach": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-bus-wagonette": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-rail-budweis-coach": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-rail-budweis-wagon": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-rail-mine-tub": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-rail-trolley": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-tram-bobtail": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-tram-closed": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-tram-double-deck": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-animal-tram-toastrack": [
+    "animal",
+    "team"
+  ],
+  "proc-vehicle-antonov-an124": [
+    "livery"
+  ],
+  "proc-vehicle-antonov-an148": [
+    "livery"
+  ],
+  "proc-vehicle-antonov-an2": [
+    "gear"
+  ],
+  "proc-vehicle-antonov-an24": [
+    "livery"
+  ],
+  "proc-vehicle-ashok-leyland-captain": [
+    "body"
+  ],
+  "proc-vehicle-ashok-leyland-viking": [
+    "livery"
+  ],
+  "proc-vehicle-atr-72": [
+    "length",
+    "livery"
+  ],
+  "proc-vehicle-avia-a31": [
+    "body"
+  ],
+  "proc-vehicle-bac-111": [
+    "livery"
+  ],
+  "proc-vehicle-bae-146": [
+    "livery"
+  ],
+  "proc-vehicle-bbo-214": [
+    "unit"
+  ],
+  "proc-vehicle-bedford-tk": [
+    "body"
+  ],
+  "proc-vehicle-beech-king-air": [
+    "colour"
+  ],
+  "proc-vehicle-bell-206": [
+    "colour"
+  ],
+  "proc-vehicle-berlin-flexity": [
+    "length"
+  ],
+  "proc-vehicle-blue-train-24": [
+    "unit"
+  ],
+  "proc-vehicle-bmo-double-deck-coach": [
+    "livery"
+  ],
+  "proc-vehicle-bn-islander": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-377": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-707": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-727": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-737": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-737-200": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-737-max": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-747": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-747-8": [
+    "variant"
+  ],
+  "proc-vehicle-boeing-757": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-767": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-777": [
+    "livery"
+  ],
+  "proc-vehicle-boeing-787": [
+    "livery"
+  ],
+  "proc-vehicle-bombardier-crj200": [
+    "livery"
+  ],
+  "proc-vehicle-bombardier-crj900": [
+    "livery"
+  ],
+  "proc-vehicle-bombardier-global": [
+    "colour"
+  ],
+  "proc-vehicle-br-9f": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-br-class-142": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-br-class-158": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-br-class-37": [
+    "livery"
+  ],
+  "proc-vehicle-br-class-378": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-br-class-390": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-br-class-47": [
+    "livery"
+  ],
+  "proc-vehicle-br-class-55": [
+    "livery"
+  ],
+  "proc-vehicle-br-class-66": [
+    "livery"
+  ],
+  "proc-vehicle-br-class-800": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-br-class-86": [
+    "livery"
+  ],
+  "proc-vehicle-br-hst": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-br-ic225": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-br-mk1-coach": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-bristol-lodekka": [
+    "livery"
+  ],
+  "proc-vehicle-brookville-liberty": [
+    "livery"
+  ],
+  "proc-vehicle-budd-rdc": [
+    "variant"
+  ],
+  "proc-vehicle-buenos-aires-colectivo": [
+    "colour"
+  ],
+  "proc-vehicle-caf-urbos": [
+    "livery"
+  ],
+  "proc-vehicle-canadair-cl415": [
+    "livery"
+  ],
+  "proc-vehicle-caravelle": [
+    "livery"
+  ],
+  "proc-vehicle-cd-110": [
+    "livery"
+  ],
+  "proc-vehicle-cd-130": [
+    "livery"
+  ],
+  "proc-vehicle-cd-150": [
+    "livery"
+  ],
+  "proc-vehicle-cd-163": [
+    "livery"
+  ],
+  "proc-vehicle-cd-180": [
+    "livery"
+  ],
+  "proc-vehicle-cd-230": [
+    "livery"
+  ],
+  "proc-vehicle-cd-263": [
+    "livery"
+  ],
+  "proc-vehicle-cd-380": [
+    "livery"
+  ],
+  "proc-vehicle-cd-451": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-cd-460": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-cd-470": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cd-471": [
+    "unit",
+    "cars",
+    "variant"
+  ],
+  "proc-vehicle-cd-640": [
+    "variant",
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cd-680": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cd-704": [],
+  "proc-vehicle-cd-742": [
+    "variant"
+  ],
+  "proc-vehicle-cd-749": [
+    "livery"
+  ],
+  "proc-vehicle-cd-750": [
+    "livery"
+  ],
+  "proc-vehicle-cd-771": [
+    "livery"
+  ],
+  "proc-vehicle-cd-781": [
+    "livery"
+  ],
+  "proc-vehicle-cd-810": [
+    "livery"
+  ],
+  "proc-vehicle-cd-812": [
+    "unit"
+  ],
+  "proc-vehicle-cd-814": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-cd-841": [
+    "livery"
+  ],
+  "proc-vehicle-cd-842": [
+    "livery"
+  ],
+  "proc-vehicle-cd-843": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-cd-844": [
+    "unit"
+  ],
+  "proc-vehicle-cd-847": [
+    "unit"
+  ],
+  "proc-vehicle-cd-cargo-habbillns": [],
+  "proc-vehicle-cd-comfortjet": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cd-green-white-coach": [
+    "variant",
+    "livery"
+  ],
+  "proc-vehicle-cd-y-coach": [
+    "variant"
+  ],
+  "proc-vehicle-cessna-172": [
+    "colour"
+  ],
+  "proc-vehicle-cessna-caravan": [
+    "gear"
+  ],
+  "proc-vehicle-chairlift-chair": [
+    "seats",
+    "cover",
+    "color"
+  ],
+  "proc-vehicle-chicken-bus": [
+    "colour"
+  ],
+  "proc-vehicle-citroen-h-van": [
+    "colour"
+  ],
+  "proc-vehicle-ciwl-car": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-cobus-3000": [
+    "livery"
+  ],
+  "proc-vehicle-comac-arj21": [
+    "livery"
+  ],
+  "proc-vehicle-comac-c919": [
+    "livery"
+  ],
+  "proc-vehicle-concorde": [
+    "livery"
+  ],
+  "proc-vehicle-convair-880": [
+    "livery"
+  ],
+  "proc-vehicle-cr-25t-coach": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-cr-blue-arrow": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-c70-wagon": [
+    "unit"
+  ],
+  "proc-vehicle-cr-china-star": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-cr200j": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-cr-cr300af": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-cr300bf": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-cr400af": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-cr-cr400bf": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-cr-cr450af": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-cr450bf": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh1a": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh1e": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh2a": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh2e": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh2g": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh380a": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh380b": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh380cl": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh380d": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh3a": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh3c": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh5a": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh5g": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh6a": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-crh6f": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-cr-df4": [
+    "livery"
+  ],
+  "proc-vehicle-cr-js": [
+    "unit"
+  ],
+  "proc-vehicle-cr-qj": [
+    "unit"
+  ],
+  "proc-vehicle-cr-sy": [
+    "unit"
+  ],
+  "proc-vehicle-csd-386": [
+    "unit"
+  ],
+  "proc-vehicle-csd-433-0": [],
+  "proc-vehicle-csd-475-1": [
+    "unit"
+  ],
+  "proc-vehicle-csd-498-1": [
+    "unit"
+  ],
+  "proc-vehicle-csd-556-0": [
+    "unit"
+  ],
+  "proc-vehicle-csd-636": [
+    "unit"
+  ],
+  "proc-vehicle-csd-classic-green-coach": [],
+  "proc-vehicle-csd-m131": [
+    "unit"
+  ],
+  "proc-vehicle-csd-m296": [
+    "variant"
+  ],
+  "proc-vehicle-csepel-d450": [
+    "body"
+  ],
+  "proc-vehicle-daewoo-bs106": [
+    "colour"
+  ],
+  "proc-vehicle-daf-2600": [
+    "body"
+  ],
+  "proc-vehicle-daf-cf-refuse": [
+    "livery"
+  ],
+  "proc-vehicle-daf-xf": [
+    "body"
+  ],
+  "proc-vehicle-dassault-falcon-7x": [
+    "colour"
+  ],
+  "proc-vehicle-db-101": [
+    "livery"
+  ],
+  "proc-vehicle-db-103": [
+    "livery"
+  ],
+  "proc-vehicle-db-111": [
+    "livery"
+  ],
+  "proc-vehicle-db-120": [
+    "livery"
+  ],
+  "proc-vehicle-db-212": [
+    "livery"
+  ],
+  "proc-vehicle-db-218": [
+    "livery"
+  ],
+  "proc-vehicle-db-423": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-db-628": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-db-642": [
+    "unit"
+  ],
+  "proc-vehicle-db-650": [
+    "livery"
+  ],
+  "proc-vehicle-db-dosto": [
+    "variant"
+  ],
+  "proc-vehicle-db-ic-coach": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-db-ice-t": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-db-ice2": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-db-ice3": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-db-ice4": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-db-v200": [
+    "livery"
+  ],
+  "proc-vehicle-db-vt98": [
+    "livery"
+  ],
+  "proc-vehicle-dekotora": [
+    "colour"
+  ],
+  "proc-vehicle-dennis-trident-hk": [
+    "livery"
+  ],
+  "proc-vehicle-designline-olymbus": [
+    "livery"
+  ],
+  "proc-vehicle-dh-comet": [
+    "livery"
+  ],
+  "proc-vehicle-dhc-beaver": [
+    "gear"
+  ],
+  "proc-vehicle-dhc-dash8": [
+    "livery"
+  ],
+  "proc-vehicle-dhc-twin-otter": [
+    "gear"
+  ],
+  "proc-vehicle-dhr-b-class": [],
+  "proc-vehicle-dmrc-rs1": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-dnt-184-5": [
+    "livery"
+  ],
+  "proc-vehicle-dongfeng-eq140": [
+    "body"
+  ],
+  "proc-vehicle-doppelmayr-omega": [
+    "color"
+  ],
+  "proc-vehicle-douglas-dc10": [
+    "livery"
+  ],
+  "proc-vehicle-douglas-dc3": [
+    "livery"
+  ],
+  "proc-vehicle-douglas-dc6": [
+    "livery"
+  ],
+  "proc-vehicle-douglas-dc8": [
+    "livery"
+  ],
+  "proc-vehicle-douglas-dc9": [
+    "livery"
+  ],
+  "proc-vehicle-dr-243": [
+    "livery"
+  ],
+  "proc-vehicle-dr-52": [
+    "unit"
+  ],
+  "proc-vehicle-dr-sbahn-berlin": [
+    "variant"
+  ],
+  "proc-vehicle-dr-vt1816": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-drg-01": [
+    "unit"
+  ],
+  "proc-vehicle-drg-svt877": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-duewag-gt8": [
+    "livery"
+  ],
+  "proc-vehicle-duewag-u2": [
+    "livery"
+  ],
+  "proc-vehicle-eas-open-wagon": [
+    "type"
+  ],
+  "proc-vehicle-eir-fairy-queen": [
+    "unit"
+  ],
+  "proc-vehicle-embraer-bandeirante": [
+    "livery"
+  ],
+  "proc-vehicle-embraer-brasilia": [
+    "livery"
+  ],
+  "proc-vehicle-embraer-e190": [
+    "livery"
+  ],
+  "proc-vehicle-embraer-e195-e2": [
+    "livery"
+  ],
+  "proc-vehicle-embraer-erj145": [
+    "livery"
+  ],
+  "proc-vehicle-embraer-phenom-300": [
+    "colour"
+  ],
+  "proc-vehicle-emd-f40ph": [
+    "livery"
+  ],
+  "proc-vehicle-emd-f7": [
+    "livery",
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-emd-gp9": [
+    "livery"
+  ],
+  "proc-vehicle-emd-sd40-2": [
+    "livery"
+  ],
+  "proc-vehicle-emd-sd70ace": [
+    "livery"
+  ],
+  "proc-vehicle-eurostar-373": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-faccs-hopper-wagon": [
+    "livery"
+  ],
+  "proc-vehicle-falls-hopper-wagon": [
+    "livery"
+  ],
+  "proc-vehicle-faw-j7": [
+    "body"
+  ],
+  "proc-vehicle-faw-jiefang-ca10": [
+    "body"
+  ],
+  "proc-vehicle-fiat-682": [
+    "body"
+  ],
+  "proc-vehicle-flexity-outlook": [
+    "livery"
+  ],
+  "proc-vehicle-florence-sirio": [
+    "livery"
+  ],
+  "proc-vehicle-fokker-100": [
+    "livery"
+  ],
+  "proc-vehicle-fokker-50": [
+    "livery"
+  ],
+  "proc-vehicle-fokker-f27": [
+    "livery"
+  ],
+  "proc-vehicle-fokker-f28": [
+    "livery"
+  ],
+  "proc-vehicle-ford-cargo": [
+    "body"
+  ],
+  "proc-vehicle-ford-model-tt": [
+    "body"
+  ],
+  "proc-vehicle-ford-transit-mk1": [
+    "colour"
+  ],
+  "proc-vehicle-freightliner-cascadia": [
+    "body"
+  ],
+  "proc-vehicle-fuso-aero-queen": [
+    "livery"
+  ],
+  "proc-vehicle-fuso-canter": [
+    "body"
+  ],
+  "proc-vehicle-fuso-super-great": [
+    "body"
+  ],
+  "proc-vehicle-gaz-66": [
+    "body"
+  ],
+  "proc-vehicle-ge-es44ac": [
+    "livery"
+  ],
+  "proc-vehicle-ge-p42dc": [
+    "livery"
+  ],
+  "proc-vehicle-glacier-express": [],
+  "proc-vehicle-gm-new-look": [
+    "livery"
+  ],
+  "proc-vehicle-gotha-t2-62": [
+    "unit"
+  ],
+  "proc-vehicle-gulfstream-g650": [
+    "colour"
+  ],
+  "proc-vehicle-gwr-castle": [
+    "unit"
+  ],
+  "proc-vehicle-habis-sliding-wall-wagon": [
+    "livery"
+  ],
+  "proc-vehicle-hankyu-9000": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-heuliez-gx337": [
+    "livery"
+  ],
+  "proc-vehicle-hino-300": [
+    "body"
+  ],
+  "proc-vehicle-hino-blue-ribbon": [
+    "livery"
+  ],
+  "proc-vehicle-hino-profia": [
+    "body"
+  ],
+  "proc-vehicle-hondajet": [
+    "colour"
+  ],
+  "proc-vehicle-hong-kong-tram": [
+    "livery"
+  ],
+  "proc-vehicle-hs-trident": [
+    "livery"
+  ],
+  "proc-vehicle-hyundai-elec-city": [
+    "colour"
+  ],
+  "proc-vehicle-hyundai-xcient": [
+    "variant"
+  ],
+  "proc-vehicle-ice-1": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-ikarus-260": [
+    "livery"
+  ],
+  "proc-vehicle-ikarus-280": [
+    "livery"
+  ],
+  "proc-vehicle-ilyushin-il18": [
+    "livery"
+  ],
+  "proc-vehicle-ilyushin-il62": [
+    "livery"
+  ],
+  "proc-vehicle-ilyushin-il86": [
+    "livery"
+  ],
+  "proc-vehicle-ilyushin-il96": [
+    "livery"
+  ],
+  "proc-vehicle-international-acco": [
+    "body"
+  ],
+  "proc-vehicle-international-transtar": [
+    "body"
+  ],
+  "proc-vehicle-ir-boxn-wagon": [
+    "unit"
+  ],
+  "proc-vehicle-ir-icf-coach": [
+    "livery"
+  ],
+  "proc-vehicle-ir-lhb-coach": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-ir-memu": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ir-mumbai-emu": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ir-vande-bharat": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ir-wam4": [
+    "livery"
+  ],
+  "proc-vehicle-ir-wap4": [
+    "livery"
+  ],
+  "proc-vehicle-ir-wap5": [
+    "livery"
+  ],
+  "proc-vehicle-ir-wap7": [
+    "livery"
+  ],
+  "proc-vehicle-ir-wdm2": [
+    "livery"
+  ],
+  "proc-vehicle-ir-wg": [
+    "unit"
+  ],
+  "proc-vehicle-ir-wp": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-irisbus-citelis": [
+    "livery"
+  ],
+  "proc-vehicle-irizar-i8": [
+    "livery"
+  ],
+  "proc-vehicle-iryo-s109": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-isuzu-elf": [
+    "body"
+  ],
+  "proc-vehicle-isuzu-erga": [
+    "livery"
+  ],
+  "proc-vehicle-isuzu-giga": [
+    "body"
+  ],
+  "proc-vehicle-iveco-crossway": [
+    "livery"
+  ],
+  "proc-vehicle-iveco-daily": [
+    "body"
+  ],
+  "proc-vehicle-iveco-s-way": [
+    "body"
+  ],
+  "proc-vehicle-iveco-turbostar": [
+    "body"
+  ],
+  "proc-vehicle-jeepney": [
+    "colour"
+  ],
+  "proc-vehicle-jingle-bus": [
+    "colour"
+  ],
+  "proc-vehicle-jnr-103": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-jnr-485": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-jnr-c62": [
+    "unit"
+  ],
+  "proc-vehicle-jnr-d51": [
+    "unit",
+    "variant"
+  ],
+  "proc-vehicle-jnr-dd51": [
+    "livery"
+  ],
+  "proc-vehicle-jnr-ef66": [
+    "livery"
+  ],
+  "proc-vehicle-jr-e235": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-jr-e259": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-jr-kiha40": [
+    "livery"
+  ],
+  "proc-vehicle-junkers-ju52": [
+    "livery"
+  ],
+  "proc-vehicle-kamaz-5320": [
+    "body"
+  ],
+  "proc-vehicle-kamaz-54901": [
+    "body"
+  ],
+  "proc-vehicle-karosa-long": [
+    "variant"
+  ],
+  "proc-vehicle-karosa-short": [
+    "variant"
+  ],
+  "proc-vehicle-karosa-sm11": [
+    "livery"
+  ],
+  "proc-vehicle-kei-truck": [
+    "colour"
+  ],
+  "proc-vehicle-kenworth-k100": [
+    "body"
+  ],
+  "proc-vehicle-kenworth-t680": [
+    "body"
+  ],
+  "proc-vehicle-kenworth-t909-road-train": [
+    "load"
+  ],
+  "proc-vehicle-kenworth-w900": [
+    "body"
+  ],
+  "proc-vehicle-king-long-coach": [
+    "colour"
+  ],
+  "proc-vehicle-kinki-sharyo-lrv": [
+    "livery"
+  ],
+  "proc-vehicle-kintetsu-hinotori": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-kpev-p8": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-kraz-255": [
+    "body"
+  ],
+  "proc-vehicle-learjet-35": [
+    "colour"
+  ],
+  "proc-vehicle-legacy-covered-wagon": [
+    "body"
+  ],
+  "proc-vehicle-leo-express-480": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-let-l410": [
+    "livery"
+  ],
+  "proc-vehicle-leyland-atlantean": [
+    "livery"
+  ],
+  "proc-vehicle-liaz-100": [
+    "body"
+  ],
+  "proc-vehicle-lms-black-five": [
+    "unit"
+  ],
+  "proc-vehicle-lner-a3": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-lner-a4": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-lockheed-constellation": [
+    "livery"
+  ],
+  "proc-vehicle-lockheed-electra": [
+    "livery"
+  ],
+  "proc-vehicle-lockheed-l100": [
+    "livery"
+  ],
+  "proc-vehicle-lockheed-tristar": [
+    "livery"
+  ],
+  "proc-vehicle-lu-1938-stock": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-mack-anthem": [
+    "body"
+  ],
+  "proc-vehicle-mack-b61": [
+    "body"
+  ],
+  "proc-vehicle-man-cla": [
+    "body"
+  ],
+  "proc-vehicle-man-f8": [
+    "body"
+  ],
+  "proc-vehicle-man-lions-city": [
+    "length"
+  ],
+  "proc-vehicle-man-sl200": [
+    "livery"
+  ],
+  "proc-vehicle-man-tgl": [
+    "body"
+  ],
+  "proc-vehicle-marcopolo-paradiso-dd": [
+    "livery"
+  ],
+  "proc-vehicle-marcopolo-torino": [
+    "livery"
+  ],
+  "proc-vehicle-matatu": [
+    "colour"
+  ],
+  "proc-vehicle-mav-mdmot": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-maz-500": [
+    "body"
+  ],
+  "proc-vehicle-mb-actros": [
+    "body"
+  ],
+  "proc-vehicle-mb-econic": [
+    "body"
+  ],
+  "proc-vehicle-mb-kurzhauber": [
+    "body"
+  ],
+  "proc-vehicle-mb-l1113": [
+    "body"
+  ],
+  "proc-vehicle-mb-ng": [
+    "body"
+  ],
+  "proc-vehicle-mb-o302": [
+    "livery"
+  ],
+  "proc-vehicle-mb-o405": [
+    "length"
+  ],
+  "proc-vehicle-mb-sprinter-minibus": [
+    "colour"
+  ],
+  "proc-vehicle-mb-unimog": [
+    "body"
+  ],
+  "proc-vehicle-mb-zetros": [
+    "body"
+  ],
+  "proc-vehicle-mcdonnell-douglas-md11": [
+    "livery"
+  ],
+  "proc-vehicle-md-80": [
+    "livery"
+  ],
+  "proc-vehicle-melbourne-w-class": [
+    "livery"
+  ],
+  "proc-vehicle-metro-81-71": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-mil-mi8": [
+    "livery"
+  ],
+  "proc-vehicle-montpellier-citadis": [
+    "livery"
+  ],
+  "proc-vehicle-mtr-m-train": [
+    "unit",
+    "livery",
+    "cars"
+  ],
+  "proc-vehicle-namc-ys11": [
+    "livery"
+  ],
+  "proc-vehicle-ncrtc-namo-bharat": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-new-flyer-xcelsior": [
+    "length"
+  ],
+  "proc-vehicle-ngong-ping-crystal": [
+    "variant"
+  ],
+  "proc-vehicle-noevog-himmelstreppe": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-nova-lfs": [
+    "livery"
+  ],
+  "proc-vehicle-ns-1100": [
+    "livery"
+  ],
+  "proc-vehicle-ns-1200": [
+    "livery"
+  ],
+  "proc-vehicle-ns-1300": [
+    "livery"
+  ],
+  "proc-vehicle-ns-1700": [
+    "livery"
+  ],
+  "proc-vehicle-ns-2200": [
+    "livery"
+  ],
+  "proc-vehicle-ns-3700": [
+    "unit"
+  ],
+  "proc-vehicle-ns-ddz": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ns-flirt": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-ns-icm": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ns-icng": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-ns-icr-coach": [
+    "livery"
+  ],
+  "proc-vehicle-ns-mat46": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-ns-mat54": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ns-plan-v": [
+    "unit"
+  ],
+  "proc-vehicle-ns-sgm": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ns-slt": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-ns-sng": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-ns-v250": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-ns-virm": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-nyc-hudson": [
+    "unit"
+  ],
+  "proc-vehicle-nyc-r160": [
+    "unit"
+  ],
+  "proc-vehicle-obb-1099": [
+    "livery"
+  ],
+  "proc-vehicle-obb-1110": [
+    "livery"
+  ],
+  "proc-vehicle-obb-1116": [
+    "livery"
+  ],
+  "proc-vehicle-obb-1142": [
+    "livery"
+  ],
+  "proc-vehicle-obb-1144": [
+    "livery"
+  ],
+  "proc-vehicle-obb-1189": [
+    "livery"
+  ],
+  "proc-vehicle-obb-2043": [
+    "livery"
+  ],
+  "proc-vehicle-obb-4010": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-obb-4020": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-obb-4024": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-obb-4744": [
+    "unit"
+  ],
+  "proc-vehicle-obb-5022": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-obb-5047": [
+    "livery"
+  ],
+  "proc-vehicle-obb-cityshuttle-dd": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-obb-nightjet": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-obb-railjet": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-odakyu-gse": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-otokar-kent": [
+    "livery"
+  ],
+  "proc-vehicle-pakistani-truck-art": [
+    "colour"
+  ],
+  "proc-vehicle-pcc-streamliner": [
+    "livery"
+  ],
+  "proc-vehicle-peak-2-peak": [
+    "variant"
+  ],
+  "proc-vehicle-pegaso-comet": [
+    "body"
+  ],
+  "proc-vehicle-pesa-swing": [
+    "livery"
+  ],
+  "proc-vehicle-peterbilt-379": [
+    "body"
+  ],
+  "proc-vehicle-peterbilt-579": [
+    "body"
+  ],
+  "proc-vehicle-pilatus-pc12": [
+    "livery"
+  ],
+  "proc-vehicle-pioneer-zephyr": [
+    "unit"
+  ],
+  "proc-vehicle-piper-cherokee": [
+    "colour"
+  ],
+  "proc-vehicle-plaxton-panorama": [
+    "livery"
+  ],
+  "proc-vehicle-praga-v3s": [
+    "body"
+  ],
+  "proc-vehicle-prague-metro-81-71m": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-prague-metro-m1": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-proterra-catalyst": [
+    "livery"
+  ],
+  "proc-vehicle-prr-gg1": [
+    "livery"
+  ],
+  "proc-vehicle-prr-k4s": [
+    "unit"
+  ],
+  "proc-vehicle-ratp-mi09": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-renault-magnum": [
+    "body"
+  ],
+  "proc-vehicle-renault-pr100": [
+    "livery"
+  ],
+  "proc-vehicle-renault-t": [
+    "body"
+  ],
+  "proc-vehicle-renfe-141f": [
+    "unit"
+  ],
+  "proc-vehicle-renfe-242f": [
+    "unit"
+  ],
+  "proc-vehicle-renfe-252": [
+    "livery"
+  ],
+  "proc-vehicle-renfe-269": [
+    "livery"
+  ],
+  "proc-vehicle-renfe-277": [
+    "livery"
+  ],
+  "proc-vehicle-renfe-319": [
+    "livery"
+  ],
+  "proc-vehicle-renfe-333": [
+    "livery"
+  ],
+  "proc-vehicle-renfe-440": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-renfe-446": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-renfe-592": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-renfe-civia": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-renfe-s100": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-renfe-s102": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-renfe-s103": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-renfe-s106": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-renfe-s120": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-renfe-s130": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-rhb-allegra": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-rhb-ge66": [
+    "livery"
+  ],
+  "proc-vehicle-rocket": [
+    "unit",
+    "version"
+  ],
+  "proc-vehicle-saab-2000": [
+    "livery"
+  ],
+  "proc-vehicle-saab-340": [
+    "livery"
+  ],
+  "proc-vehicle-sbb-ae66": [
+    "livery"
+  ],
+  "proc-vehicle-sbb-ce68": [
+    "livery"
+  ],
+  "proc-vehicle-sbb-ew4-coach": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-sbb-flirt": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-sbb-fv-dosto": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-sbb-giruno": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-sbb-ic2000": [],
+  "proc-vehicle-sbb-icn": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-sbb-kiss": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-sbb-rae-tee": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-sbb-re420": [
+    "livery"
+  ],
+  "proc-vehicle-sbb-re620": [
+    "livery"
+  ],
+  "proc-vehicle-scania-111": [
+    "body"
+  ],
+  "proc-vehicle-scania-lb141": [
+    "body"
+  ],
+  "proc-vehicle-scania-r": [
+    "body"
+  ],
+  "proc-vehicle-scania-s-v8": [
+    "body"
+  ],
+  "proc-vehicle-sf-cable-car": [
+    "livery"
+  ],
+  "proc-vehicle-shacman-x3000": [
+    "body"
+  ],
+  "proc-vehicle-shinkansen-0": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-shinkansen-100": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-shinkansen-500": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-shinkansen-700": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-shinkansen-e4": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-shinkansen-e5": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-shinkansen-e6": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-shinkansen-n700s": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-ship-aframax": [
+    "livery"
+  ],
+  "proc-vehicle-ship-amazon-riverboat": [
+    "colour"
+  ],
+  "proc-vehicle-ship-capesize": [
+    "livery"
+  ],
+  "proc-vehicle-ship-channel-ropax": [
+    "livery"
+  ],
+  "proc-vehicle-ship-chemical-tanker": [
+    "livery"
+  ],
+  "proc-vehicle-ship-fishing-cutter": [
+    "colour"
+  ],
+  "proc-vehicle-ship-handysize": [
+    "livery"
+  ],
+  "proc-vehicle-ship-harbour-tug": [
+    "livery"
+  ],
+  "proc-vehicle-ship-incat": [
+    "livery"
+  ],
+  "proc-vehicle-ship-jetfoil": [
+    "livery"
+  ],
+  "proc-vehicle-ship-laker": [
+    "livery"
+  ],
+  "proc-vehicle-ship-lobster-boat": [
+    "colour"
+  ],
+  "proc-vehicle-ship-narrowboat": [
+    "colour"
+  ],
+  "proc-vehicle-ship-ocean-tug": [
+    "livery"
+  ],
+  "proc-vehicle-ship-panamax-container": [
+    "livery"
+  ],
+  "proc-vehicle-ship-pctc": [
+    "livery"
+  ],
+  "proc-vehicle-ship-product-tanker": [
+    "livery"
+  ],
+  "proc-vehicle-ship-reefer": [
+    "livery"
+  ],
+  "proc-vehicle-ship-river-cruise": [
+    "livery"
+  ],
+  "proc-vehicle-ship-roro": [
+    "livery"
+  ],
+  "proc-vehicle-ship-sailing-yacht": [
+    "colour"
+  ],
+  "proc-vehicle-ship-stern-trawler": [
+    "livery"
+  ],
+  "proc-vehicle-ship-superyacht": [
+    "colour"
+  ],
+  "proc-vehicle-ship-supply-vessel": [
+    "livery"
+  ],
+  "proc-vehicle-ship-vlcc": [
+    "livery"
+  ],
+  "proc-vehicle-siemens-alc42": [
+    "livery"
+  ],
+  "proc-vehicle-siemens-avenio": [
+    "livery"
+  ],
+  "proc-vehicle-siemens-combino": [
+    "length",
+    "livery"
+  ],
+  "proc-vehicle-siemens-s70": [
+    "livery"
+  ],
+  "proc-vehicle-siemens-ulf": [
+    "length"
+  ],
+  "proc-vehicle-sikorsky-s92": [
+    "livery"
+  ],
+  "proc-vehicle-sinotruk-howo": [
+    "body"
+  ],
+  "proc-vehicle-skoda-10t": [
+    "livery"
+  ],
+  "proc-vehicle-skoda-15t": [
+    "livery"
+  ],
+  "proc-vehicle-skoda-706-rt": [
+    "body"
+  ],
+  "proc-vehicle-skoda-706-rto": [
+    "livery"
+  ],
+  "proc-vehicle-small-airplane": [
+    "color"
+  ],
+  "proc-vehicle-sncf-141r": [
+    "unit"
+  ],
+  "proc-vehicle-sncf-241p": [
+    "unit"
+  ],
+  "proc-vehicle-sncf-bb22200": [
+    "livery"
+  ],
+  "proc-vehicle-sncf-bb67400": [
+    "livery"
+  ],
+  "proc-vehicle-sncf-bb9200": [
+    "livery"
+  ],
+  "proc-vehicle-sncf-cc6500": [
+    "livery"
+  ],
+  "proc-vehicle-sncf-cc7100": [
+    "livery"
+  ],
+  "proc-vehicle-sncf-cc72000": [
+    "livery"
+  ],
+  "proc-vehicle-sncf-corail-coach": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-sncf-grand-confort": [
+    "unit",
+    "livery"
+  ],
+  "proc-vehicle-sncf-regio2n": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-sncf-regiolis": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-sncf-tgv-m": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-sncf-x73500": [],
+  "proc-vehicle-sncf-z20500": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-solaris-tramino": [
+    "livery"
+  ],
+  "proc-vehicle-solaris-urbino-12e": [
+    "livery"
+  ],
+  "proc-vehicle-songthaew": [
+    "colour"
+  ],
+  "proc-vehicle-sor-nb12": [
+    "livery"
+  ],
+  "proc-vehicle-stadler-tango": [
+    "livery"
+  ],
+  "proc-vehicle-stadler-variobahn": [
+    "livery"
+  ],
+  "proc-vehicle-star-266": [
+    "body"
+  ],
+  "proc-vehicle-steam-tram": [
+    "unit"
+  ],
+  "proc-vehicle-sukhoi-superjet": [
+    "livery"
+  ],
+  "proc-vehicle-talgo-iii": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-tata-lpt": [
+    "colour"
+  ],
+  "proc-vehicle-tata-starbus": [
+    "livery"
+  ],
+  "proc-vehicle-tatra-148": [
+    "body"
+  ],
+  "proc-vehicle-tatra-815": [
+    "body"
+  ],
+  "proc-vehicle-tatra-k2": [
+    "livery"
+  ],
+  "proc-vehicle-tatra-kt8": [
+    "livery"
+  ],
+  "proc-vehicle-tatra-phoenix": [
+    "body"
+  ],
+  "proc-vehicle-tatra-t3": [
+    "variant"
+  ],
+  "proc-vehicle-tatra-t4": [
+    "unit"
+  ],
+  "proc-vehicle-tesla-semi": [
+    "body"
+  ],
+  "proc-vehicle-tgv": [
+    "unit",
+    "cars",
+    "trainCars",
+    "livery"
+  ],
+  "proc-vehicle-tgv-duplex": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-tokyu-300": [
+    "livery"
+  ],
+  "proc-vehicle-toyama-portram": [
+    "livery"
+  ],
+  "proc-vehicle-toyota-coaster": [
+    "colour"
+  ],
+  "proc-vehicle-tupolev-tu104": [
+    "livery"
+  ],
+  "proc-vehicle-tupolev-tu134": [
+    "livery"
+  ],
+  "proc-vehicle-tupolev-tu144": [
+    "livery"
+  ],
+  "proc-vehicle-tupolev-tu154": [
+    "livery"
+  ],
+  "proc-vehicle-ud-quon": [
+    "body"
+  ],
+  "proc-vehicle-uic-z-coach": [
+    "variant",
+    "operator"
+  ],
+  "proc-vehicle-up-big-boy": [
+    "unit"
+  ],
+  "proc-vehicle-ural-4320": [
+    "body"
+  ],
+  "proc-vehicle-us-boxcar": [
+    "livery"
+  ],
+  "proc-vehicle-us-caboose": [
+    "livery"
+  ],
+  "proc-vehicle-van-hool-a330": [
+    "livery"
+  ],
+  "proc-vehicle-van-hool-astromega": [
+    "livery"
+  ],
+  "proc-vehicle-vdl-citea": [
+    "livery"
+  ],
+  "proc-vehicle-vectron": [
+    "livery"
+  ],
+  "proc-vehicle-vickers-vc10": [
+    "livery"
+  ],
+  "proc-vehicle-vickers-viscount": [
+    "livery"
+  ],
+  "proc-vehicle-vienna-e1": [
+    "unit"
+  ],
+  "proc-vehicle-volgren-optimus": [
+    "livery"
+  ],
+  "proc-vehicle-volvo-9700": [
+    "livery"
+  ],
+  "proc-vehicle-volvo-f88": [
+    "body"
+  ],
+  "proc-vehicle-volvo-fh16": [
+    "body"
+  ],
+  "proc-vehicle-volvo-vnl": [
+    "body"
+  ],
+  "proc-vehicle-vw-constellation": [
+    "body"
+  ],
+  "proc-vehicle-vw-t1-samba": [
+    "colour"
+  ],
+  "proc-vehicle-westbahn-kiss": [
+    "unit",
+    "cars"
+  ],
+  "proc-vehicle-western-star-4900": [
+    "body"
+  ],
+  "proc-vehicle-white-3000": [
+    "body"
+  ],
+  "proc-vehicle-xian-ma60": [
+    "livery"
+  ],
+  "proc-vehicle-yakovlev-yak40": [
+    "livery"
+  ],
+  "proc-vehicle-yakovlev-yak42": [
+    "livery"
+  ],
+  "proc-vehicle-yutong-e12": [
+    "colour"
+  ],
+  "proc-vehicle-zeppelin-nt": [
+    "livery"
+  ],
+  "proc-vehicle-zil-130": [
+    "body"
+  ],
+  "proc-vehicle-zsr-coach": [
+    "variant"
+  ]
+}

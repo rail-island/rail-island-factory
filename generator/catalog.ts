@@ -20,6 +20,7 @@
 //
 // Neither carries a timestamp: the build is deterministic and so are these.
 
+import type { SuperlodSet } from "./superlod.ts";
 import { proceduralId } from "./modelId.ts";
 import { SKYSCRAPER_CATALOG } from "./skyscrapers.ts";
 import { VEHICLE_CATALOG } from "./vehicles.ts";
@@ -93,6 +94,14 @@ export interface MetaEntry {
   gameId?: string;
   /** File name within the export's js/ folder: the model (jsModel.ts). */
   js: string;
+  /**
+   * The parameters the model's LOD depends on, in `params` order (lodParams.ts,
+   * docs/models/lod.md "Shared LODs"); the game builds the LOD with every other
+   * parameter at its default. Written by the export into the game's meta files.
+   */
+  lodParams?: string[];
+  /** A building's superlods (superlod.ts, docs/models/lod.md "Superlod"). */
+  superlod?: SuperlodSet;
   /** File name within the export's thumbs/ folder. */
   thumb: string;
   /**

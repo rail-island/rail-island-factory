@@ -176,6 +176,13 @@ A **parametric** model's entry also carries `params`: its enum parameters as
 source tree are the default build; the JS model builds the other combinations
 ([parameters.md](parameters.md)). A fixed model's entry has no `params` key.
 
+Every entry of the buildings', village, vehicles' and props' meta files carries
+`lodParams`: the parameters its LOD depends on, in `params` order (`[]` for a
+fixed model); the game builds the LOD with every other parameter at its default.
+Every building's entry also carries `superlod`, the stand-in the game draws before
+its LOD is built. Both are described in [lod.md](lod.md) ("Shared LODs",
+"Superlod").
+
 A **road or rail vehicle** (category `Road vehicles` or `Rail vehicles`,
 `SIDE_VIEW_CATEGORIES` in `catalog.ts`) also carries `thumbSide`: its thumbnail
 is a side view, and this is what it spans - `widthM` (the length and both
