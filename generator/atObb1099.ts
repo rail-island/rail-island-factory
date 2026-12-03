@@ -32,7 +32,7 @@ import { ELECTRIC_LOCO_CATALOG, tubeX, type Band } from "./cd163.ts";
 import { enumParam } from "./emuParts.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { block, side } from "./vehicleParts.ts";
-import { fitLod, lodBogie, lodPantograph, windowBands, type LodPart, type LodShell } from "./lodKit.ts";
+import { fitLod, lodBogie, windowBands, type LodPart, type LodShell } from "./lodKit.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
 type Span = readonly [number, number];
@@ -404,7 +404,7 @@ export function obb1099(v?: ParamValues): MeshBuilder {
 
 // --- low level of detail ------------------------------------------------------------
 
-/** The distant model: the body with its windows, the frame, the two bogies and the raised pantograph. */
+/** The distant model: the body with its windows, the frame and the two bogies (no pantograph). */
 export function obb1099Lod(v?: ParamValues): MeshBuilder {
   const l = liveryOf(v);
   const s = spec(l);
@@ -421,7 +421,6 @@ export function obb1099Lod(v?: ParamValues): MeshBuilder {
     { draw: (m) => m.scope("running gear", () => {
       for (const e of [-1, 1]) lodBogie(m, e * BOGIE_X, 1.75, 0.95, 0.85);
     }) },
-    { draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { x: PANTO_X, roofY: CROWN, baseY: PANTO_BASE, h: 1, raised: true })) },
   ];
   return fitLod({ palette: { ...KIT_PALETTE, ...s.palette }, shells: [shell], parts }, 100);
 }

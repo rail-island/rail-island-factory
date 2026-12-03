@@ -99,7 +99,7 @@ train has 4 + 2 + 5 supports. Bellows skin every gap.
 
 `tgvDuplexLod` builds `UnitBody`s for `fitUnit`: the power car's beak, bonnet and
 windscreen as the end's centre line and setback, its livery as bands with the
-cab painted without the panel, its raised pantograph and bogies; a trailer's two
+cab painted without the panel, and its bogies (no pantograph); a trailer's two
 window rows and its own bogies; in the train every inner end hidden under the
 bellows and the Jacobs bogies as optional parts. 100 triangles a vehicle, 500 at
 most (`lodTriangles: 500`).

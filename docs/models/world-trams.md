@@ -245,7 +245,8 @@ to the Citadis 402's 15,914 (of its 40,000).
 `worldTramLod` reads the same spec: each section one `fitLod` shell from the same volumes
 (`volumeShell`), its cab ends shaped and painted in the cab bands (the windscreen in LOD glass),
 its joint ends flat; the windows as bands; the trucks as dark side boxes (a long car's Jacobs
-bogies optional); roof boxes optional; the raised collector; the extra's distant part. An
+bogies optional); roof boxes optional; a trolley pole, but never a pantograph (diamond or
+single-arm, [lod.md](lod.md)); the extra's distant part. An
 articulated tram keeps the full rig's sections and pivots, with four-sided bellows. The budget
 (`tramLodBudget`, the design's `lodTriangles`) is 100 a section up to three sections and 500 for
 four or more (a design with a length parameter takes its longest).

@@ -1165,9 +1165,7 @@
   "proc-vehicle-gm-new-look": [
     "livery"
   ],
-  "proc-vehicle-gotha-t2-62": [
-    "unit"
-  ],
+  "proc-vehicle-gotha-t2-62": [],
   "proc-vehicle-gulfstream-g650": [
     "colour"
   ],
@@ -2182,9 +2180,7 @@
   "proc-vehicle-tatra-t3": [
     "variant"
   ],
-  "proc-vehicle-tatra-t4": [
-    "unit"
-  ],
+  "proc-vehicle-tatra-t4": [],
   "proc-vehicle-tesla-semi": [
     "body"
   ],

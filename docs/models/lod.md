@@ -57,7 +57,12 @@ hoods, boilers, wings, roofs, towers, spires, tiers), its colours as bands, then
 - vehicles only - its windows. Buildings show no windows. Lettering, logos,
 lamps, rails, rods and small fittings are left out. Rail vehicles stand on their
 running gear as dark blocks reaching the rail, road vehicles on hexagonal
-wheels, electric stock carries its raised rear pantograph.
+wheels. **No vehicle LOD draws a pantograph**, raised or folded, on a locomotive,
+a unit, a tram or a metro car alike: from afar the collector is a few thin rods
+that cost triangles and read as noise, so the electric stock's distant model ends
+at its roof and roof boxes (a tram's trolley pole, a single rod, stays).
+`test/lod.test.ts` checks that no vehicle LOD carries a material or node named
+like a pantograph.
 
 ### The shared vehicle kit
 
@@ -83,14 +88,13 @@ wheels, electric stock carries its raised rear pantograph.
   0.2 m of the corners spans the whole end. Small windows (a cab's side
   windows) are optional parts.
 - **Parts**: `lodBogie` (a dark block narrowing toward the rail), `lodSideBox`
-  (frame, equipment), `lodRoofBox` (roof covers, cooler boxes), `lodPantograph`
-  (raised: two arms as rods without their downward face and the collector as a
-  ridged bar; folded: a low ridge). One pantograph is raised, the rear one, as in
-  full detail.
+  (frame, equipment), `lodRoofBox` (roof covers, cooler boxes). There is no
+  pantograph part: the kit, the unit kit (`lodUnits.ts`), the locomotive and tram
+  adapters (`lodLocos.ts`, `lodTrams.ts`, `worldTramKit.ts`) and the family files
+  draw none.
 - **Fitting** (`fitLod`): the family states what is optional; the kit builds
   the LOD and, while it is over its budget, gives up in this order: the optional
-  parts and small windows (lowest rank first: the folded pantograph, small
-  windows, short roof boxes, the frame strip, the underframe equipment; those
+  parts and small windows (lowest rank first: small windows, short roof boxes, the frame strip, the underframe equipment; those
   ranked `LATE` or higher, a second window row, only after the profile), the
   profile's detail (its tables simplified within 0.03 to 0.4 m - to 1.0 m for a
   `coarse` spec, a unit's long cars - a vee nose flattened halfway back), the
@@ -118,7 +122,7 @@ wheels, electric stock carries its raised rear pantograph.
   adapter per kit - `czShellLod` for czElectricKit's ShellSpec, `boxLod` for the
   shunters' BoxSpec (a hood through the cab split either side of it, `cutBox`),
   `planBodyLod` for dieselParts - and one assembly, `locoLod`, for frames or
-  walkway decks, running gear, roof boxes, ploughs, tanks and pantographs.
+  walkway decks, running gear, roof boxes, ploughs and tanks (no pantograph).
   Painted surrounds and sweeps become bands (`overlay`).
 - **CD 150, CD 230, CSD coaches, Bmo, CD green-white coach, the vehicles.ts
   wagons and the American truck** (`lodClassic.ts`): `coachLod` runs a coach's own
@@ -171,7 +175,8 @@ geometry. Consumers should cache built variants.
 LOD has no lamps, animation clips, steering or rail supports: no head, tail or
 indicator lens is drawn and no palette entry with a `lamp` role is used, so the
 model carries no `userData.lamps` (no GLB `extras.lamps`) and nothing in the far
-band can light, blink or move a pantograph ([lamps.md](lamps.md)). A rigid model's LOD has no
+band can light or blink ([lamps.md](lamps.md)); no pantograph is drawn there to
+raise or lower. A rigid model's LOD has no
 rig, and `pose` and `renderJoint` leave it unchanged. An articulated vehicle's LOD
 carries `userData.rig` with its `sections`, `joints` and `maxBendDeg` only, and
 `pose` / `renderJoint` bend it as the full model. Rebuild at full resolution to

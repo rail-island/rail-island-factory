@@ -27,7 +27,7 @@ import { openable, plugMove } from "./doors.ts";
 import { lerp, type Pt } from "./sliceLoft.ts";
 import { crownPane, drawShell, edgeRole, sideDecal, sideLettering, sidePane, sidePanel, sliceCabin, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, fitUnit, pantographParts, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, fitUnit, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 
 /** What the design builds: one car, or the whole train. */
 export type DuplexUnit = "powerCar" | "endTrailer" | "trailer" | "bar" | "train";
@@ -624,7 +624,6 @@ function powerLod(L: Livery, X: (d: number) => number, cx: number, turned: boole
   const T = (x: number) => (turned ? 2 * cx - x : x);
   const parts: LodPart[] = [
     ...bogieParts(DUPLEX_POWER_BOGIES.map((d) => [T(X(d)), DUPLEX_WHEELBASE / 2 + WHEEL_R + 0.25, ...(section !== undefined ? [section] : [])] as const) as unknown as ReadonlyArray<readonly [number, number, number?]>, 1.0),
-    ...pantographParts([T(X(DUPLEX_PANTOGRAPHS[1]))], DUPLEX_POWER_HEIGHT - 0.03, DUPLEX_POWER_HEIGHT + 0.17, section !== undefined ? { section } : {}),
   ];
   return { body, parts };
 }
@@ -656,8 +655,8 @@ export const DUPLEX_LOD = 500;
 
 /**
  * The TGV Duplex for distant views (lodUnits.ts): the power car's beak and
- * windscreen, its livery as bands (the swoosh given up for the panel's band) and
- * the raised pantograph; a trailer's two decks of windows; the train's sections
+ * windscreen and its livery as bands (the swoosh given up for the panel's band),
+ * no pantograph; a trailer's two decks of windows; the train's sections
  * and joints as in the full model, the Jacobs bogies as parts, 100 triangles a
  * vehicle and 500 at most.
  */

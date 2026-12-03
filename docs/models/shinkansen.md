@@ -36,8 +36,8 @@ series into a `CarDef` for the shared car builder (`drawCar`, [us-transit.md](us
 the lofted body, windows, plug doors onto the cabin (behind the cab on the end car), the
 skirts cut over the bogies, centre couplers inside the train (the end car's covered by its
 nose), the pantograph on its base, the underfloor equipment. The distant model is the body
-section with its nose's centre line, the window band, the bogies and the pantograph, 100
-triangles a car, 500 at most.
+section with its nose's centre line, the window band and the bogies - no pantograph
+([lod.md](lod.md)) - 100 triangles a car, 500 at most.
 
 ### Cab face build time
 

@@ -332,7 +332,7 @@ parked, maintenance or other operating state overrides this default.
 Every design needs its own `buildLod` (docs/models/lod.md); a design without one
 does not compile. Extend the family's LOD adapter (`generator/lod*.ts`) or build on
 the shared kit (`generator/lodKit.ts`): silhouette first, colours as bands, then
-windscreens and window bands in `LOD_GLASS`, running gear reaching the rail and the raised rear pantograph; keep every parameter combination within its budget, and review a full/LOD
+windscreens and window bands in `LOD_GLASS` and running gear reaching the rail - never a pantograph, raised or folded; keep every parameter combination within its budget, and review a full/LOD
 contact sheet.
 
 ## Translations

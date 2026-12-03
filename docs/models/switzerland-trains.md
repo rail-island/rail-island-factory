@@ -126,7 +126,8 @@ on the Commons photograph of FO 105 and a side view of the LGB model
   window, as on the drawing; the lengthened RAe 2/4 1001 of the photographs has a second and
   is 25.2 m long. The roof carries the three resistor grids of the electric brake and the two
   fairings beside the diamond pantograph over cab I. The distant model keeps the bonnet's
-  step in its profile (the face's `lod`) and gives up the cab's glass for the pantograph.
+  step in its profile (the face's `lod`) and gives up the cab's glass; like every distant
+  model it draws no pantograph ([lod.md](lod.md)).
 - **FLIRT.** A RABe 523 (assets/sbb-flirt/SOURCES.md) on its own spec, not the shared
   `flirt()` base (the NS Flirt has its own too, `nlFlirt.ts`): a cab face (`FLIRT_FACE`) with the upright bumper, the
   red lamp panel and pods, the windscreen raked about 43 degrees under a black dome, the

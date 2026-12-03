@@ -26,7 +26,7 @@ import { diamond } from "./czElectricKit.ts";
 import { articulateTrain, classicTrain, lodBudget, sectionSpans, TRAIN_PALETTE, type ClassicSlot } from "./emuClassicTrain.ts";
 import { centreCoupler, EMU_CATALOG, enumParam, slopePanel, tractionNumber } from "./emuParts.ts";
 import { block, side } from "./vehicleParts.ts";
-import { bogieParts, coachBody, fitUnit, pantographParts, roofPart, shiftBody, sideGlass, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, roofPart, shiftBody, sideGlass, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
 import type { LodPart, LodSections } from "./lodKit.ts";
 import { bOf, CLASSIC_PALETTE, emuBogie, frontEmblem, frontNumber, gangwayEnd, lens, louvre, polyB, sb, sideNumber, toB, type CarFrame, type PxBox } from "./emuClassicKit.ts";
 
@@ -423,7 +423,7 @@ function trailer(livery: Livery451, train?: MeshBuilder): MeshBuilder {
  * A car of the 451 set for distant views (lodUnits.ts): the motor car's
  * raked, rounded nose over the lamp pods with its wrapped windscreen band and
  * paint, the bodies' sections and bands, the side window bands, the bogies,
- * the apron, the ventilator housing and the raised pantograph.
+ * the apron and the ventilator housing (no pantograph).
  */
 export function cd451Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD451_PARAMS, params);
@@ -479,7 +479,6 @@ function carLod(unit: Unit451, paint: Paint451, cx: number, turned: boolean, sec
       ...bogieParts([[X(4.4), 1.95, section], [X(22.6), 1.95, section]], 0.8),
       underPart(X(2.6), X(0.6), 0.5, 0.8, 1.25, 30, section, "apron"),
       roofPart("roofTop", X(18.1), X(9.3), 0.8, 0.6, 3.78, 4.2, section),
-      ...pantographParts([X(22.64)], 3.8, 4.1, section !== undefined ? { section } : {}),
     ],
   };
 }

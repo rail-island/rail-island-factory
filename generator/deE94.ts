@@ -29,7 +29,7 @@ import type { Band } from "./cd163.ts";
 import { enumParam } from "./emuParts.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { block } from "./vehicleParts.ts";
-import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell } from "./lodKit.ts";
+import { fitLod, lodBogie, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell } from "./lodKit.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
 
@@ -316,7 +316,7 @@ export function drgE94(v?: ParamValues): MeshBuilder {
 
 // --- low level of detail ------------------------------------------------------------
 
-/** The distant model: the centre body, both hoods, the frame, the bogies, the ventilator and the pantographs. */
+/** The distant model: the centre body, both hoods, the frame, the bogies and the ventilator (no pantograph). */
 export function drgE94Lod(v?: ParamValues): MeshBuilder {
   const l = liveryOf(v);
   const s = spec(l);
@@ -333,15 +333,12 @@ export function drgE94Lod(v?: ParamValues): MeshBuilder {
     y0: HOOD_Y0, tip: [[HOOD_Y0, HOOD_HALF], [2.66, HOOD_HALF], [HOOD_TOP, HOOD_HALF - 0.2]], hw: [[HOOD_Y0, HOOD_W], [2.7, HOOD_W], [HOOD_TOP, HOOD_W - 0.35]],
     xc: e * HOOD_XC, ends: [e], side: HOOD_BANDS, end: HOOD_BANDS, roof: "green",
   }));
-  const p = s.pantograph!;
   const parts: LodPart[] = [
     { optional: 40, draw: (m) => m.scope("frame", () => lodSideBox(m, "black", [[-BEAM, 0.85], [BEAM, 0.85], [BEAM, HOOD_Y0], [-BEAM, HOOD_Y0]], -1.42, 1.42)) },
     { draw: (m) => m.scope("running gear", () => {
       for (const e of [-1, 1]) lodBogie(m, e * (PIVOT - 0.45), 3.4, 1.12);
     }) },
     { draw: (m) => m.scope("ventilator", () => lodRoofBox(m, "roof", VENT.x[0], VENT.x[1], VENT.w[0], VENT.w[1], VENT.y[0], VENT.y[1])) },
-    { draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { x: -p.x, roofY: p.roofY, baseY: p.baseY, h: 1, raised: true })) },
-    { optional: 0, draw: (m) => m.scope("folded pantograph", () => lodPantograph(m, { x: p.x, roofY: p.roofY, baseY: p.baseY, h: -1, raised: false })) },
   ];
   return fitLod({ palette: { ...KIT_PALETTE, ...s.palette }, shells: [centre, ...hoods], parts }, 100);
 }

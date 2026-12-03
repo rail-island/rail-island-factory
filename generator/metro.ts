@@ -206,9 +206,7 @@ export function metro8171Lod(params?: ParamValues): MeshBuilder {
     glass: ["glass"],
     windows: { right: car.windows, left: car.windows },
     roofBoxes: [4.5, 10, 15.5].map((x) => ({ x: [x - 0.4, x + 0.4] as [number, number], y: [3.66, 3.76] as [number, number], half: 0.25, optional: true })),
-    pantographs: [],
     bogies: car.bogies.map((x) => ({ x, wb: METRO_WHEELBASE, r: METRO_WHEEL_R, top: 1.0 })),
-    wire: 5.5,
   }, 100);
 }
 

@@ -206,9 +206,7 @@ export function tatraT3Lod(params?: ParamValues): MeshBuilder {
     bodies: [[0.5, 15.3]], cabs: [1.2, 14.45], ...t3Bands(L), glass: [L.glass],
     windows: { right: T3_RIGHT_WINDOWS, left: T3_LEFT_WINDOWS },
     roofBoxes: [{ x: [10.9, 12.6], y: [3.38, 3.8], half: 0.55 }, ...([[2, 3], [8.1, 9.1], [12.9, 13.8]] as const).map(([a, b]) => ({ x: [a, b] as [number, number], y: [3.38, 3.5] as [number, number], half: 0.35, optional: true }))],
-    pantographs: [{ kind: "diamond", x: 4.75, raised: true }],
     bogies: [4.45, 11.25].map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7 })),
-    wire: TRAM_WIRE,
   }, 100);
 }
 
@@ -296,9 +294,7 @@ export function tatraT6Lod(): MeshBuilder {
     bodies: [[0.4, 15.6]], cabs: [1.3, 14.7], main: T6_MAIN, cab: T6_CAB, glass: ["glass"],
     windows: { right: T6_RIGHT_WINDOWS, left: T6_LEFT_WINDOWS },
     roofBoxes: [{ x: [8.9, 12.4], y: [3.48, 3.8], half: 0.7 }, ...([[2.7, 3.7], [7.4, 8.4], [12.6, 13.6]] as const).map(([a, b]) => ({ x: [a, b] as [number, number], y: [3.48, 3.6] as [number, number], half: 0.4, optional: true }))],
-    pantographs: [{ kind: "single", x: 4.9, head: 4.4, raised: true }],
     bogies: [4.5, 11.2].map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7 })),
-    wire: TRAM_WIRE,
   }, 100);
 }
 
@@ -467,11 +463,9 @@ export function tatraKt8Lod(params?: ParamValues): MeshBuilder {
       { x: [18, livery === "modern" ? 25.2 : 22.5], y: [3.38, 3.7], half: 0.7 },
       ...([[1.1, 1.6], [26.7, 27.2]] as const).map(([a, b]) => ({ x: [a, b] as [number, number], y: [3.38, 3.8] as [number, number], half: 0.3, optional: true })),
     ],
-    pantographs: [{ kind: "diamond", x: 3.75, raised: true }, { kind: "diamond", x: 24.55, raised: false }],
     // the two bogies under the joints ride with the middle section, as in full detail
     bogies: KT8_BOGIES.map((x, k) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7, section: k === 0 ? 0 : k === 3 ? 2 : 1 })),
     joint: kt8Joint(new Tram({}, KT8_MAP)),
-    wire: TRAM_WIRE,
   }, 300);
 }
 
@@ -581,10 +575,8 @@ export function tatraKt4Lod(): MeshBuilder {
       { x: [16.3, 17.7], y: [3.18, 3.6], half: 0.5 },
       ...([[2.5, 3.0], [8.6, 9.3], [12.8, 13.5], [19.2, 19.7]] as const).map(([a, b]) => ({ x: [a, b] as [number, number], y: [3.18, 3.3] as [number, number], half: 0.3, optional: true })),
     ],
-    pantographs: [{ kind: "diamond", x: 5.75, reach: 1.1, raised: true }],
     bogies: KT4_BOGIES.map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.8 })),
     joint: kt4Joint(new Tram({}, KT4_MAP)),
-    wire: TRAM_WIRE,
   }, 200);
 }
 
@@ -689,10 +681,8 @@ export function gt4TramLod(): MeshBuilder {
     bodies: GT4_BODIES, cabs: [0.8, 14.0], main: GT4_MAIN, cab: GT4_CAB, glass: ["glass"],
     windows: { right: GT4_RIGHT_WINDOWS, left: GT4_LEFT_WINDOWS },
     roofBoxes: [{ x: [2.0, 6.9], y: [3.3, 3.6], half: 0.45 }, { x: [7.7, 9.4], y: [3.3, 3.6], half: 0.45 }],
-    pantographs: [{ kind: "diamond", x: 4.0, reach: 1.05, raised: true }],
     bogies: GT4_BOGIES.map((x) => ({ x, wb: 1.7, r: TRAM_WHEEL_R, top: 0.65 })),
     joint: gt4Joint(new Tram({}, GT4_MAP)),
-    wire: TRAM_WIRE,
   }, 200);
 }
 

@@ -30,7 +30,7 @@ import { knuckleCoupler } from "./usHoodKit.ts";
 import { articulate } from "./tramKit.ts";
 import { HEXIE, glyphTris } from "./cnHxd1.ts";
 import { KIT_PALETTE, bogie, c, insulator, kinks, lerpTable, rect, roundRect, singleArm, surfaceDecal, surfacePanel, type Place } from "./czElectricKit.ts";
-import { LOD_GLASS, lodBogie, lodPantograph, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
+import { LOD_GLASS, lodBogie, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { fitUnit, roofPart, shiftBody, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
@@ -526,7 +526,7 @@ function sectionLod(): UnitBody {
 }
 
 /** The section's parts besides its body, placed by `X` (local x to model x). */
-function sectionParts(section: number, X: (x: number) => number, raised: boolean): LodPart[] {
+function sectionParts(section: number, X: (x: number) => number): LodPart[] {
   const sec = { section };
   return [
     ...BOGIES.map((xc): LodPart => ({ ...sec, draw: (m) => m.scope("running gear", () => lodBogie(m, X(xc), 1.3 + WHEEL_R + 0.2, 0.86)) })),
@@ -535,10 +535,6 @@ function sectionParts(section: number, X: (x: number) => number, raised: boolean
     // the cab hood, then the cooler hood
     roofPart("hood", X(HOOD_BACK[1]), X(N - 0.75), 1.08, 0.86, ROOF - 0.01, CROWN, section),
     roofPart("roofBox", X(COOLER[0]), X(COOLER[1]), 0.95, 0.82, ROOF - 0.01, 4.33, section),
-    {
-      ...sec, ...(raised ? {} : { optional: 0 }),
-      draw: (m) => m.scope(raised ? "raised pantograph" : "folded pantograph", () => lodPantograph(m, { x: X(PANTO_X), roofY: ROOF, baseY: PANTO_BASE, h: X(1) > X(0) ? 1 : -1, raised })),
-    },
   ];
 }
 
@@ -553,7 +549,7 @@ export function crHxd2Lod(): MeshBuilder {
   return fitUnit({
     palette: { ...PALETTE },
     bodies: [{ ...body, section: 0 }, { ...turnBody(body, 0), section: 1 }],
-    parts: [...sectionParts(0, (x) => x + h, false), ...sectionParts(1, (x) => -(x + h), true)],
+    parts: [...sectionParts(0, (x) => x + h), ...sectionParts(1, (x) => -(x + h))],
     sections,
   }, 200);
 }

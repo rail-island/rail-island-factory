@@ -348,7 +348,7 @@ function drawTrain(n: number): MeshBuilder {
 
 function trainLod(n: number): MeshBuilder {
   const slots = comfortJetTrain(n);
-  const built = slots.map((slot, k) => seriesCarLod(SERIES[slot.kind], KEY, { end: slot.kind === "drivingTrailer", pantograph: false, cx: (slot.lo + slot.hi) / 2, turned: false, section: k }));
+  const built = slots.map((slot, k) => seriesCarLod(SERIES[slot.kind], KEY, { end: slot.kind === "drivingTrailer", cx: (slot.lo + slot.hi) / 2, turned: false, section: k }));
   const sections: LodSections = {
     pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, COMFORTJET.couplerY!, 0])),
     joints: slots.slice(0, -1).map((slot, i) => ({ sections: [i, i + 1] as [number, number], front: slot.lo + SERIES_GAP, rear: slots[i + 1]!.hi - SERIES_GAP, profile: BELLOWS })),

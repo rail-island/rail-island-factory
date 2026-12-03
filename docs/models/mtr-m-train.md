@@ -131,7 +131,7 @@ per car and train length in each livery (`mtrGame`).
 
 `mtrMTrainLod` builds on `lodUnits.ts`: the body section, the silver sides and the roof,
 the window band; the A car's flat face with its rounded corners, the mask and the
-windscreens; the bogies and the C car's pantograph as a block. 100 triangles a car, 300
+windscreens; the bogies (no pantograph, [lod.md](lod.md)). 100 triangles a car, 300
 at most for a train.
 
 ## Tests

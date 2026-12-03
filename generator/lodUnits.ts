@@ -17,7 +17,7 @@
 
 import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import {
-  fitLod, LATE, LOD_GLASS, lerp, lodBandAt, lodBands, lodBogie, lodPantograph, lodRoofBox, lodSideBox, sameBands,
+  fitLod, LATE, LOD_GLASS, lerp, lodBandAt, lodBands, lodBogie, lodRoofBox, lodSideBox, sameBands,
   windowBands, type LodBand, type LodPart, type LodRect, type LodSections, type LodShell, type Table,
 } from "./lodKit.ts";
 import { sectionHalf, type Pt, type Volume } from "./csdCoachParts.ts";
@@ -28,7 +28,6 @@ import { frameMaps, scaleVolume, type CarFrame, type EndItem, type PxBox, type S
 export const UNIT_LOD_PALETTE: Record<string, MaterialSpec> = {
   bogie: { color: "#353739", roughness: 0.8 },
   underframe: { color: "#26282a", roughness: 0.85 },
-  pantograph: { color: "#4b4f55", metallic: 0.2, roughness: 0.6 },
   bellows: { color: "#2a2b2d", roughness: 0.9 },
 };
 
@@ -379,18 +378,6 @@ export function roofPart(mat: string, xa: number, xb: number, w0: number, w1: nu
     ...(x1 - x0 < 2 ? { optional: 10 + (x1 - x0) } : {}), ...(section !== undefined ? { section } : {}),
     draw: (m) => m.scope("roof equipment", () => lodRoofBox(m, mat, x0, x1, w0, w1, y0, y1)),
   };
-}
-
-/** A unit's pantographs: the one at the lowest x raised (the rear), any other folded and optional. */
-export function pantographParts(xs: readonly number[], roofY: number, baseY: number, opts: { lower?: number; upper?: number; halfHead?: number; section?: number } = {}): LodPart[] {
-  const sorted = [...xs].sort((a, b) => a - b);
-  return sorted.map((x, i) => ({
-    ...(i > 0 ? { optional: 0 } : {}), ...(opts.section !== undefined ? { section: opts.section } : {}),
-    draw: (m: MeshBuilder) => m.scope(i === 0 ? "raised pantograph" : "folded pantograph", () => lodPantograph(m, {
-      x, roofY, baseY, h: i === 0 ? 1 : -1, raised: i === 0,
-      ...(opts.lower ? { lower: opts.lower } : {}), ...(opts.upper ? { upper: opts.upper } : {}), ...(opts.halfHead ? { halfHead: opts.halfHead } : {}),
-    })),
-  }));
 }
 
 /** `base` painted over by the bands `over`, in order. */

@@ -262,6 +262,5 @@ export function cd140Lod(_params?: ParamValues, budget = 100): MeshBuilder {
       { name: "upper box", mat: "roofBox", x: [UPPER[0], UPPER[1]], y: [4.1, 4.2], w: [0.8, 0.8], optional: 20 },
     ],
     gear: [-1, 1].map((e) => ({ xc: e * 4.085, half: 1.665 + 0.625 + 0.2, top: Y_FRAME })),
-    pantographs: { x: PANTO_X, pair: true, roofY: 4.1, baseY: 4.34 },
   }, budget);
 }

@@ -194,7 +194,7 @@
   compartment cars (7110, corridor and compartment sides differ) and the dining car (7310) are drawn as
   7010s: no photograph of their sides was found. Both sides of each car are the same. The corner windows
   stay glazed in both liveries (the rebuilt units had them closed). The distant model's 100-triangle
-  budget drops the pantograph and the resistor housing.
+  budget drops the resistor housing; like every distant model it draws no pantograph.
 - **Budget**: power car 15,498 (blueIvory) / 12,267 (trafficRed), driving trailer 15,662 / 12,179,
   intermediate car 9,412 / 9,120; six cars 66,164; distant model 100 a car, 496 for six.
 

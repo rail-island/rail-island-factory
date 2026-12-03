@@ -451,7 +451,7 @@ function drawTrain(key: LiveryKey, n: number): MeshBuilder {
 
 function trainLod(key: LiveryKey, n: number): MeshBuilder {
   const slots = wieselTrain(n);
-  const built = slots.map((slot, k) => seriesCarLod(SERIES[key][slot.kind], key, { end: slot.kind === "drivingTrailer", pantograph: false, cx: (slot.lo + slot.hi) / 2, turned: slot.turned, section: k }));
+  const built = slots.map((slot, k) => seriesCarLod(SERIES[key][slot.kind], key, { end: slot.kind === "drivingTrailer", cx: (slot.lo + slot.hi) / 2, turned: slot.turned, section: k }));
   const sections: LodSections = {
     pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, 1.06, 0])),
     joints: slots.slice(0, -1).map((slot, i) => ({ sections: [i, i + 1] as [number, number], front: slot.lo + SERIES_GAP, rear: slots[i + 1]!.hi - SERIES_GAP, profile: BELLOWS })),

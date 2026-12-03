@@ -5,7 +5,7 @@ import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.t
 import type { Vec3 } from "./meshCore.ts";
 import { block, plate, side } from "./vehicleParts.ts";
 import {
-  LOD_GLASS, fitLod, lodBands, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands,
+  LOD_GLASS, fitLod, lodBands, lodBogie, lodRoofBox, lodSideBox, windowBands,
   type LodBand, type LodPart, type LodRect, type LodShell,
 } from "./lodKit.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
@@ -936,8 +936,7 @@ export function cd150(params?: ParamValues): MeshBuilder {
  * bands and cab paint, the windscreens as one band per end, the machine room's
  * windows and the cab doors' windows (optional, the smallest first), the right
  * side's grilles and cooler skirt (optional), the frame and skirt, a block per
- * bogie, the cooler on the roof, the raised rear pantograph and the folded
- * front one (optional). Within `budget` triangles for every livery.
+ * bogie and the cooler on the roof; no pantograph. Within `budget` triangles for every livery.
  */
 export function cd150Lod(params?: ParamValues, budget = 100): MeshBuilder {
   const { livery: key } = resolveParams(CD150_PARAMS, params);
@@ -961,15 +960,11 @@ export function cd150Lod(params?: ParamValues, budget = 100): MeshBuilder {
       { u: [-2.21, 2.21], y: [2.7, 3.7], mat: "cooler", sides: [1], optional: 25 },
     ],
   };
-  const pantograph = (m: MeshBuilder, x: number, h: number, raised: boolean) =>
-    lodPantograph(m, { x, roofY: 4.2, baseY: 4.35, h, raised, lower: 1.66, upper: 1.66, halfHead: 0.9 });
   const parts: LodPart[] = [
     { draw: (m) => m.scope("frame", () => lodSideBox(m, livery.skirt, [[-7.8, 0.9], [7.8, 0.9], [7.8, 1.2], [-7.8, 1.2]], -1.36, 1.36)) },
     { draw: (m) => m.scope("running gear", () => { for (const x of [-4.25, 4.15]) lodBogie(m, x, 2.3, 0.9, 1.1); }) },
     { optional: 30, draw: (m) => m.scope("transformer", () => lodSideBox(m, "bogie", [[-1, 0.35], [1, 0.35], [1, 0.9], [-1, 0.9]], -1.25, 1.25)) },
     { draw: (m) => m.scope("cooler", () => lodRoofBox(m, "cooler", -2.21, 2.21, 1.43, 0.6, 3.9, 4.6)) },
-    { draw: (m) => m.scope("raised pantograph", () => pantograph(m, -4.25, 1, true)) },
-    { optional: 0, draw: (m) => m.scope("folded pantograph", () => pantograph(m, 4.25, -1, false)) },
   ];
   return fitLod({ palette: { ...PALETTE, ...livery.palette }, shells: [shell], parts }, budget);
 }

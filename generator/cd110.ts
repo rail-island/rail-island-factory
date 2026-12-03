@@ -410,6 +410,5 @@ export function cd110Lod(params?: ParamValues, budget = 100): MeshBuilder {
     optionalShells: [-1, 1].map((e) => ({ shell: czShellLod(cabinetSpec(e, l)), optional: 30 + e })),
     boxes: [{ name: "frame", mat: l.frame, x: [-FRAME, FRAME], y: [Y_FRAME, Y_DECK], w: 1.5, top: "roof" }],
     gear: [-1, 1].map((e) => ({ xc: e * 3.15, half: 1.4 + 0.525 + 0.2, top: Y_FRAME })),
-    pantographs: { x: 0, pair: false, roofY: CAB_TOP, baseY: CAB_TOP + 0.2, lower: 1.25, upper: 1.1 },
   }, budget);
 }

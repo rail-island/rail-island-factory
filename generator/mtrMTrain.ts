@@ -30,7 +30,7 @@ import { centreCoupler, EMU_CATALOG, enumParam } from "./emuParts.ts";
 import { unitBogie } from "./unitParts.ts";
 import { diamond } from "./czElectricKit.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, fitUnit, roofPart, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, fitUnit, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 import { articulate } from "./tramKit.ts";
 import { lerp, type Pt } from "./sliceLoft.ts";
 import { drawShell, sideDecal, sideLettering, sidePane, sidePanel, sliceCabin, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
@@ -804,7 +804,6 @@ function carLod(car: MtrCar, front: MtrFront, X: (d: number) => number, cx: numb
   const bogies = mtrBogies(car).map((d) => [T(X(d)), MTR_WHEELBASE / 2 + WHEEL_R + 0.2, ...(section !== undefined ? [section] : [])] as const);
   const parts: LodPart[] = [
     ...bogieParts(bogies as unknown as ReadonlyArray<readonly [number, number, number?]>, BOTTOM).map((part) => (!cab && section !== undefined ? { ...part, optional: 5 } : part)),
-    ...(hasPantograph(car) ? [{ ...roofPart("pantograph", T(X(PANTOGRAPH_D)) - 0.8, T(X(PANTOGRAPH_D)) + 0.8, 0.5, 0.5, MTR_HEIGHT, MTR_WIRE, section), optional: 8 }] : []),
   ];
   return { body, parts };
 }
@@ -812,8 +811,7 @@ function carLod(car: MtrCar, front: MtrFront, X: (d: number) => number, cx: numb
 /**
  * The M-Train for distant views (lodUnits.ts): the body's section, the sides and
  * the roof, the windows; a cab car's flat face with its rounded corners, its
- * front's paint and the windscreens; the bogies, a pantograph car's pantograph as
- * a block. A train keeps the full model's sections, 100 triangles a car, 300 at most.
+ * front's paint and the windscreens; the bogies (no pantograph). A train keeps the full model's sections, 100 triangles a car, 300 at most.
  */
 export function mtrMTrainLod(params?: ParamValues): MeshBuilder {
   const p = resolveOfferedParams(MTR_PARAMS, params);

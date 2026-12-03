@@ -32,7 +32,7 @@ import { ELECTRIC_LOCO_CATALOG, type Band } from "./cd163.ts";
 import { enumParam } from "./emuParts.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { block, side } from "./vehicleParts.ts";
-import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell } from "./lodKit.ts";
+import { fitLod, lodBogie, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell } from "./lodKit.ts";
 import { RUNNING_CLIP } from "./steamGear.ts";
 import { ROLLING_SAMPLES, ROLLING_SPEED } from "./rolling.ts";
 import type { AnimationTrack } from "./meshCore.ts";
@@ -528,7 +528,7 @@ export function obb1189(v?: ParamValues): MeshBuilder {
 
 // --- low level of detail ------------------------------------------------------------
 
-/** The distant model: the centre body, both hoods, the frame, the running gear and the pantographs. */
+/** The distant model: the centre body, both hoods, the frame and the running gear (no pantograph). */
 export function obb1189Lod(v?: ParamValues): MeshBuilder {
   const l = liveryOf(v);
   const s = spec(l);
@@ -543,14 +543,11 @@ export function obb1189Lod(v?: ParamValues): MeshBuilder {
     y0: HOOD_Y0, tip: [[HOOD_Y0, HOOD_HALF], [2.42, HOOD_HALF - 0.04], [2.6, HOOD_HALF - 0.32], [HOOD_TOP, HOOD_HALF - 1.4]], hw: [[HOOD_Y0, HOOD_W], [2.6, HOOD_W], [HOOD_TOP, HOOD_W - 0.25]],
     xc: e * HOOD_XC, ends: [e], side: HOOD_BANDS, end: HOOD_BANDS, roof: "paint",
   }));
-  const p = s.pantograph!;
   const parts: LodPart[] = [
     { optional: 40, draw: (m) => m.scope("frame", () => lodSideBox(m, "black", [[-BEAM, 0.8], [BEAM, 0.8], [BEAM, 1.3], [-BEAM, 1.3]], -1.3, 1.3)) },
     { draw: (m) => m.scope("running gear", () => {
       for (const e of [-1, 1]) lodBogie(m, e * 4.6, 4.7, 1.3);
     }) },
-    { draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { x: -p.x, roofY: p.roofY, baseY: p.baseY, h: 1, raised: true })) },
-    { optional: 0, draw: (m) => m.scope("folded pantograph", () => lodPantograph(m, { x: p.x, roofY: p.roofY, baseY: p.baseY, h: -1, raised: false })) },
     { optional: 5, draw: (m) => m.scope("main switch", () => lodRoofBox(m, "roof", -0.45, 0.45, 0.32, 0.28, CROWN - 0.02, CROWN + 0.18)) },
   ];
   return fitLod({ palette: { ...KIT_PALETTE, ...s.palette }, shells: [centre, ...hoods], parts }, 100);

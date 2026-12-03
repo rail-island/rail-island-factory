@@ -246,8 +246,6 @@ function spec(l: Br101Livery, lod = false): LocoSpec {
     // hidden in the body: the skirt hangs below the underframe's sides
     frame: { y0: 0.95, y1: 1.05, half: 8.45, hw: 1.3, mat: "underframe" },
     bogies: [-5.4, 5.4].map((xc) => ({ xc, axles: [-1.325, 1.325], wheelR: 0.625, frameTop: 1.0 })),
-    // the full model draws its pantographs itself (their hinges toward the cabs); the distant model takes the kit's
-    ...(lod ? { pantograph: { kind: "singleArm" as const, x: PANTO.x, roofY: CROWN, baseY: PANTO.base, lower: PANTO.lower, upper: PANTO.upper } } : {}),
     sideItems: [
       { kind: "door", name: "cab door", x: DOOR.x, y: DOOR.y, rails: true, mirror: true },
       // the grey roof slopes over the machine room, their joints, the filter windows

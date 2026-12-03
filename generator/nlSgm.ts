@@ -252,7 +252,7 @@ export const SGM: ShinkansenSeries = {
   liveries: { yellowGrey: SGM_YELLOW, sprinter: SGM_SPRINTER },
 };
 
-/** The modernised SGMm (the `sprinter` scheme): the air conditioning behind the cab (left out of the distant model, which keeps the pantograph), the middle car's third door, the number on the front. */
+/** The modernised SGMm (the `sprinter` scheme): the air conditioning behind the cab (left out of the distant model), the middle car's third door, the number on the front. */
 export const SGM_M: ShinkansenSeries = {
   ...SGM, cabFace: SGM_M_FACE,
   layout: { end: END, middle: MID_M },

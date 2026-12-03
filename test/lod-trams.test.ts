@@ -32,7 +32,7 @@ describe('tram and coach LODs', () => {
         // the running gear reaches the rail
         expect(Math.min(...fs.flatMap((f) => f.p.map((p) => p[1])))).toBeLessThan(0.1);
         // the livery: three colours or more besides glass and the dark gear
-        const mats = new Set(fs.map((f) => f.material).filter((x) => !/lodGlass|bogie|underframe|bellows|pantograph/.test(x)));
+        const mats = new Set(fs.map((f) => f.material).filter((x) => !/lodGlass|bogie|underframe|bellows/.test(x)));
         expect(mats.size).toBeGreaterThanOrEqual(2);
       }
     });
@@ -49,10 +49,11 @@ describe('tram and coach LODs', () => {
     });
   }
 
-  it('trams draw one raised pantograph reaching the wire', () => {
+  it('trams draw no pantograph: nothing reaches up toward the wire', () => {
     for (const name of TRAMS) {
-      const top = Math.max(...faces(`proc-vehicle-${name}`).filter((f) => f.material === 'pantograph').flatMap((f) => f.p.map((p) => p[1])));
-      expect(top).toBeGreaterThan(5.3);
+      const fs = faces(`proc-vehicle-${name}`);
+      expect(fs.some((f) => /pantograph/.test(f.material)), name).toBe(false);
+      expect(Math.max(...fs.flatMap((f) => f.p.map((p) => p[1]))), name).toBeLessThan(4.5);
     }
   });
 

@@ -22,7 +22,7 @@ import { coil, tubeX, type Band } from "./cd163.ts";
 import { exhaust } from "./dieselParts.ts";
 import { centreCoupler } from "./emuParts.ts";
 import { knuckleCoupler } from "./usHoodKit.ts";
-import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell, type Table as LodTable } from "./lodKit.ts";
+import { fitLod, lodBogie, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell, type Table as LodTable } from "./lodKit.ts";
 import {
   KIT_PALETTE, bogie, buffers, diamond, insulator, kinks, lerpTable, numberOn, onEnd, onSide, rect, roundRect, shell, singleArm,
   surfacePanel, sweepZ, type Place, type ShellSpec,
@@ -459,8 +459,8 @@ export function buildBoxLoco(s: LocoSpec): MeshBuilder {
  * from the same profile tables and paint, a vee nose where the end's plan sets
  * its corners back, the windscreens as one band per end, the cab side windows
  * (optional, the smallest first), the frame, a block per bogie, the equipment
- * between them, the roof boxes (short ones optional) and the pantographs, the
- * rear raised and the front folded (optional). Within `budget` triangles.
+ * between them and the roof boxes (short ones optional); no pantograph. Within
+ * `budget` triangles.
  */
 export function boxLocoLod(s: LocoSpec, budget = 100): MeshBuilder {
   const hw = (y: number) => lerpTable(s.hw, y);
@@ -475,7 +475,6 @@ export function boxLocoLod(s: LocoSpec, budget = 100): MeshBuilder {
     side: s.side, end: s.end, roof: s.roof,
     sideWindows: sides, endWindows: ends,
   };
-  const p = s.pantograph;
   const parts: LodPart[] = [
     { optional: 40, draw: (m) => m.scope("frame", () => {
       const f = s.frame;
@@ -497,10 +496,6 @@ export function boxLocoLod(s: LocoSpec, budget = 100): MeshBuilder {
       ...(r.x[1] - r.x[0] < 2 ? { optional: 10 + (r.x[1] - r.x[0]) } : {}),
       draw: (m) => m.scope(r.name, () => lodRoofBox(m, r.mat, r.x[0], r.x[1], r.w[0], r.w[1], r.y[0], r.y[1])),
     })),
-    ...(p ? [
-      { draw: (m: MeshBuilder) => m.scope("raised pantograph", () => lodPantograph(m, { x: -p.x, roofY: p.roofY, baseY: p.baseY, h: p.kneeIn ? -1 : 1, raised: true, lower: p.lower, upper: p.upper })) },
-      { optional: 0, draw: (m: MeshBuilder) => m.scope("folded pantograph", () => lodPantograph(m, { x: p.x, roofY: p.roofY, baseY: p.baseY, h: p.kneeIn ? 1 : -1, raised: false })) },
-    ] : []),
   ];
   return fitLod({ palette: { ...KIT_PALETTE, ...s.palette }, shells: [shell], parts }, budget);
 }

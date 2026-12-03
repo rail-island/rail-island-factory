@@ -33,7 +33,7 @@ import { centreCoupler, EMU_CATALOG, enumParam, pantograph, slopePanel } from ".
 import { bOf, sideBox, spacedLetters, toBody, unitBogie, type PxBox, type SideMap } from "./unitParts.ts";
 import { articulate } from "./tramKit.ts";
 import { LOD_GLASS, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, coachBody, fitUnit, pantographParts, shiftBody, sideGlass, skirtParts, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, shiftBody, sideGlass, skirtParts, turnBody, type UnitBody } from "./lodUnits.ts";
 
 /** A car of the TGV: the power car, or one of the trailer set's (the end coach couples to a power car). */
 export type TgvCar = "powerCar" | "endCoach" | "coach";
@@ -346,7 +346,7 @@ const TRAILERS: Record<"endCoach" | "coach", TrailerLayout> = {
  */
 /**
  * The TGV for distant views (lodUnits.ts): the power car's cone nose, cab and
- * raised roof with its windscreen, livery bands and raised pantograph within
+ * raised roof with its windscreen and livery bands (no pantograph) within
  * 100 triangles; a trailer set as the full model's articulated sections (each
  * car a section, pivoted on its Jacobs bogie, a plain bellows across each
  * joint) within 100 triangles a car, 300 at most, its cars' inner ends left
@@ -402,12 +402,10 @@ function powerLod(L: Livery, slot: TgvSlot, section?: number): { body: UnitBody;
   const place = (v: Volume) => ({ v, X });
   let shell = coachBody([place(body), place(cab), place(nose)], { y0: 0.95, main: 0, frontWindows: [{ u: [-1.18, 1.18], y: [2.7, 3.32], mat: LOD_GLASS }], ...(section !== undefined ? { section } : {}) });
   if (section !== undefined) shell = { ...shell, rear: { ...shell.rear, hidden: true } };
-  const [px, roof] = L.pantograph;
   const s = section !== undefined ? [section] : [];
   const parts: LodPart[] = [
     ...bogieParts(TGV_POWER_BOGIES.map((x) => [at(X(bOf(map, x))), 1.5 + 0.46 + 0.3, ...s] as unknown as readonly [number, number, number?]), 0.95),
     ...skirtParts((body.bottom ?? []).map(([b, y]): Pt => [at(X(b)), y]), 0.95, 1.5 * K_Z_POWER - 0.02, L.body[0]![2]).map((part) => (section !== undefined ? { ...part, section } : part)),
-    ...pantographParts([at(X(bOf(map, px)))], roof, roof + 0.2, section !== undefined ? { section } : {}),
   ];
   const wall = [at(X(bOf(map, 21.9))), at(X(bOf(map, 0.1)))].sort((u, v) => u - v) as [number, number];
   return { body: slot.turned ? turnBody(shell, cx) : shell, parts, wall };

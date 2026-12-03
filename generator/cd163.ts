@@ -21,7 +21,7 @@ import type { Vec3 } from "./meshCore.ts";
 import type { CatalogFields } from "./design.ts";
 import { block, side } from "./vehicleParts.ts";
 import { CD_EMBLEM, triangulate } from "./cdLogo.ts";
-import { fitLod, LOD_GLASS, lodBands, lodBogie, lodPantograph, lodRoofBox, lodSideBox, type LodBand, type LodPart, type LodShell } from "./lodKit.ts";
+import { fitLod, LOD_GLASS, lodBands, lodBogie, lodRoofBox, lodSideBox, type LodBand, type LodPart, type LodShell } from "./lodKit.ts";
 import { liftable } from "./liftable.ts";
 import { RAIL_COLLECTOR_TOP } from "./collector.ts";
 import { wordmarkAt, type Wordmark } from "./letters.ts";
@@ -1132,7 +1132,7 @@ export const CD163_LOD_TRIANGLES = 100;
  * raked ends without the 17 cm upright apron, the roof as one hip, sides and
  * ends painted in the livery's bands and cab paint, the grey side apron, the
  * windscreens, the cooler box, a block per bogie and one for the equipment
- * between them, the raised rear pantograph and the folded front one. Every
+ * between them (no pantograph). Every
  * machine-room layout looks the same from afar.
  */
 export function cd163LodBody(livery: Cd163Livery, budget = CD163_LOD_TRIANGLES): MeshBuilder {
@@ -1154,8 +1154,6 @@ export function cd163LodBody(livery: Cd163Livery, budget = CD163_LOD_TRIANGLES):
       for (const xb of [-BOGIE_X, BOGIE_X]) lodBogie(m, xb, 2.1, Y_BOTTOM);
       lodSideBox(m, "underframe", [[-1.45, 0.5], [1.45, 0.5], [1.45, Y_BOTTOM], [-1.45, Y_BOTTOM]], -1.38, 1.38);
     }) },
-    { draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { x: -PANTO_X, roofY: Y_ROOF, baseY: PANTO_Y, h: 1, raised: true, lower: Math.hypot(1.6, 0.11), upper: Math.hypot(1.2, 0.09) })) },
-    { optional: 0, draw: (m) => m.scope("folded pantograph", () => lodPantograph(m, { x: PANTO_X, roofY: Y_ROOF, baseY: PANTO_Y, h: -1, raised: false })) },
   ];
   return fitLod({ palette: { ...CD163_PALETTE, ...livery.palette }, shells: [shell], parts }, budget);
 }

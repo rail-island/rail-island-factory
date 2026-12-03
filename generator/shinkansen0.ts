@@ -24,7 +24,7 @@ import { block, side } from "./vehicleParts.ts";
 import { centreCoupler, EMU_CATALOG, enumParam } from "./emuParts.ts";
 import { unitBogie } from "./unitParts.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, fitUnit, roofPart, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, fitUnit, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 import { articulate, knee as linkKnee } from "./tramKit.ts";
 import { lerp, type Pt } from "./sliceLoft.ts";
 import { crownPane, drawShell, sideDecal, sideLettering, sidePanel, sliceCabin, surfaceDisc, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
@@ -629,7 +629,7 @@ export function shinkansen0(params?: ParamValues): MeshBuilder {
 /** The distant model's budget: 100 triangles a car, 500 for the eight-car train. */
 export const SHINKANSEN0_LOD = 500;
 
-function carLod(L: Livery, car: Shinkansen0Car, X: (d: number) => number, cx: number, turned: boolean, section: number | undefined, inside: { front: boolean; rear: boolean }, pantograph = car === "pantographCar"): { body: UnitBody; parts: LodPart[] } {
+function carLod(L: Livery, car: Shinkansen0Car, X: (d: number) => number, cx: number, turned: boolean, section: number | undefined, inside: { front: boolean; rear: boolean }): { body: UnitBody; parts: LodPart[] } {
   const end = isEnd(car);
   const T = (x: number) => (turned ? 2 * cx - x : x);
   const p = end ? endProfile(L) : middleProfile(L, car);
@@ -661,7 +661,6 @@ function carLod(L: Livery, car: Shinkansen0Car, X: (d: number) => number, cx: nu
   const bogies = shinkansen0Bogies(car).map((d) => [T(X(d)), SHINKANSEN0_WHEELBASE / 2 + WHEEL_R + 0.2, ...(section !== undefined ? [section] : [])] as const);
   const parts: LodPart[] = [
     ...bogieParts(bogies as unknown as ReadonlyArray<readonly [number, number, number?]>, 1.0).map((part) => (!end && section !== undefined ? { ...part, optional: 5 } : part)),
-    ...(pantograph ? [{ ...roofPart("pantograph", T(X(PANTOGRAPH_D)) - 0.9, T(X(PANTOGRAPH_D)) + 0.9, 0.5, 0.5, SHINKANSEN0_HEIGHT, SHINKANSEN0_WIRE, section), optional: 8 }] : []),
   ];
   return { body, parts };
 }
@@ -670,8 +669,7 @@ function carLod(L: Livery, car: Shinkansen0Car, X: (d: number) => number, cx: nu
  * The 0 series for distant views (lodUnits.ts): the body's section with the
  * apron or skirt, the body colour and the window band; the end car's nose as the
  * centre line rising from the plough over the dome and the bonnet into the
- * windscreen; the window band and the bogies, a pantograph car's collector as a
- * block. The train keeps the full model's sections, 100 triangles a car, 300 at
+ * windscreen; the window band and the bogies (no pantograph). The train keeps the full model's sections, 100 triangles a car, 300 at
  * most.
  */
 export function shinkansen0Lod(params?: ParamValues): MeshBuilder {
@@ -691,7 +689,7 @@ export function shinkansen0Lod(params?: ParamValues): MeshBuilder {
     const cx = (slot.lo + slot.hi) / 2;
     const len = shinkansen0Length(slot.car);
     const front = isEnd(slot.car) ? 0 : SHINKANSEN0_GAP;
-    return carLod(L, slot.car, (d) => cx + len / 2 - front - d, cx, slot.turned, k, slot.turned ? { front: false, rear: k > 0 } : { front: k > 0, rear: k < n - 1 }, slot.pantograph);
+    return carLod(L, slot.car, (d) => cx + len / 2 - front - d, cx, slot.turned, k, slot.turned ? { front: false, rear: k > 0 } : { front: k > 0, rear: k < n - 1 });
   });
   const sections: LodSections = {
     pivots: cars.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [cars[i - 1]!.lo, COUPLER_Y, 0])),

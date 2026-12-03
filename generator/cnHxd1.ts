@@ -30,7 +30,7 @@ import { strokeText } from "./strokeFont.ts";
 import { knuckleCoupler } from "./usHoodKit.ts";
 import { articulate } from "./tramKit.ts";
 import { KIT_PALETTE, bogie, c, insulator, kinks, lerpTable, rect, roundRect, singleArm, surfacePanel, type Place } from "./czElectricKit.ts";
-import { LOD_GLASS, lodBogie, lodPantograph, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
+import { LOD_GLASS, lodBogie, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { fitUnit, roofPart, shiftBody, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
@@ -454,17 +454,13 @@ function sectionLod(): UnitBody {
 }
 
 /** The section's parts besides its body, placed by `X` (local x to model x). */
-function sectionParts(section: number, X: (x: number) => number, raised: boolean): LodPart[] {
+function sectionParts(section: number, X: (x: number) => number): LodPart[] {
   const sec = { section };
   return [
     ...BOGIES.map((xc): LodPart => ({ ...sec, draw: (m) => m.scope("running gear", () => lodBogie(m, X(xc), 1.4 + WHEEL_R + 0.2, 0.9)) })),
     underPart(X(N - 0.02), X(-XI + 0.02), 0.9, Y0, 1.44, 40, section, "frame"),
     underPart(X(-2.2), X(2.2), 0.42, 0.905, 1.2, 50, section, "frame"),
     roofPart("roofBox", X(COOLER[0]), X(COOLER[1]), 0.86, 0.76, CROWN - 0.01, 4.46, section),
-    {
-      ...sec, ...(raised ? {} : { optional: 0 }),
-      draw: (m) => m.scope(raised ? "raised pantograph" : "folded pantograph", () => lodPantograph(m, { x: X(PANTO_X), roofY: CROWN, baseY: PANTO_BASE, h: X(1) > X(0) ? 1 : -1, raised })),
-    },
   ];
 }
 
@@ -479,7 +475,7 @@ export function crHxd1Lod(): MeshBuilder {
   return fitUnit({
     palette: PALETTE,
     bodies: [{ ...body, section: 0 }, { ...turnBody(body, 0), section: 1 }],
-    parts: [...sectionParts(0, (x) => x + h, false), ...sectionParts(1, (x) => -(x + h), true)],
+    parts: [...sectionParts(0, (x) => x + h), ...sectionParts(1, (x) => -(x + h))],
     sections,
   }, 200);
 }

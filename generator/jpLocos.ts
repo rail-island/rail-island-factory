@@ -26,7 +26,7 @@ import { drawCar, type CarDef } from "./usTransit.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
 import { enumParam } from "./emuParts.ts";
 import { LOD_GLASS, type LodBand } from "./lodKit.ts";
-import { bogieParts, fitUnit, pantographParts, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, fitUnit, type UnitBody } from "./lodUnits.ts";
 import { sideDecal, type SliceBody } from "./sliceBody.ts";
 import { decalX, decalZ } from "./usHoodKit.ts";
 import { ngon, type Ring } from "./meshCore.ts";
@@ -724,7 +724,7 @@ export function jnrEf66Lod(v?: ParamValues): MeshBuilder {
     rear: cabFaceLod(face, -1, EF66_TIP, half, fp, EF66_ROOF),
     windows: [{ u: [-(EF66_TIP - EF66_WIN0), EF66_TIP - EF66_WIN0], y: [2.98, 3.32], mat: LOD_GLASS }],
   };
-  const parts = [...bogieParts(EF66_TRUCKS.map((x) => [x, 2.05] as const), 1.02), ...pantographParts([-EF66_PAN, EF66_PAN], EF66_ROOF, 3.95)];
+  const parts = bogieParts(EF66_TRUCKS.map((x) => [x, 2.05] as const), 1.02);
   return fitUnit({ palette: { ...CARBODY_PALETTE, ...l.palette }, bodies: [body], parts }, 100);
 }
 

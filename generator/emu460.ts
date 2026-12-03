@@ -23,7 +23,7 @@ import { Coach, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { diamond } from "./czElectricKit.ts";
 import { LOD_GLASS, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, coachBody, fitUnit, pantographParts, roofPart, shiftBody, shifted, sideGlass, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, roofPart, shiftBody, shifted, sideGlass, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
 import { articulateTrain, classicTrain, lodBudget, sectionSpans, TRAIN_PALETTE, type ClassicSlot } from "./emuClassicTrain.ts";
 import { EMU_CATALOG, enumParam, slopePanel, tractionNumber, blockX } from "./emuParts.ts";
 import { wordmarkAt, type Wordmark } from "./letters.ts";
@@ -438,7 +438,7 @@ function cab(c: Coach, upper: Volume, lower: Volume, number: string, paint: Pain
  * A car of the 460 set for distant views (lodUnits.ts): the motor car's
  * leaning cab with its windscreen and cab paint, the bodies' sections and the
  * livery's bands, the side window band, the bogies, the motor car's equipment
- * skirt, resistor box and two pantographs, the rear one raised.
+ * skirt and resistor box (no pantograph).
  */
 export function cd460Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD460_PARAMS, params);
@@ -464,8 +464,7 @@ export function cd460Lod(params?: ParamValues): MeshBuilder {
 
 /**
  * One car's distant model, its centre at model x `cx`, turned about it when
- * `turned`; in a train (`section` given) its gangway ends hidden and only the
- * raised (inner) pantograph drawn.
+ * `turned`; in a train (`section` given) its gangway ends hidden.
  */
 function carLod(unit: Unit460, paint: Paint, cx: number, turned: boolean, section?: number): { body: UnitBody; parts: LodPart[] } {
   const motor = unit === "motorCar";
@@ -491,8 +490,6 @@ function carLod(unit: Unit460, paint: Paint, cx: number, turned: boolean, sectio
       ...(motor ? [
         underPart(X(18.9), X(5.9), 0.2, 0.9, 1.45, 50, section, "skirt"),
         roofPart("roofBox", X(12.8), X(8.7), 0.5, 0.4, 3.9, 4.5, section),
-        // the lone car's raised pantograph is the one at the lowest x, the inner one; a train's car draws that one alone
-        ...(section === undefined ? pantographParts([X(21.1), X(3.7)], 4.0, 4.25) : pantographParts([X(21.1)], 4.0, 4.25, { section })),
       ] : []),
     ],
   };

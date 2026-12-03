@@ -22,7 +22,7 @@ import {
   KIT_PALETTE, bogie, buffers, c, insulator, kinks, lerpTable, numberOn, onEnd, onSide, rect, roundRect, singleArm, surfacePanel,
   type Place, type ShellSpec,
 } from "./czElectricKit.ts";
-import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands, type LodPart, type Table as LodTable } from "./lodKit.ts";
+import { fitLod, lodBogie, lodRoofBox, lodSideBox, windowBands, type LodPart, type Table as LodTable } from "./lodKit.ts";
 import { liveryParams } from "./frLocos.ts";
 import type { WorldLoco } from "./worldLocoKit.ts";
 
@@ -415,7 +415,7 @@ export function irWap5(v?: ParamValues): MeshBuilder {
 /** The distant model's paint: the two stripes and their white line as one band. */
 const LOD_BANDS: readonly Band[] = [[0, STRIPES.skirt, "wDark"], [STRIPES.skirt, STRIPES.low0, "wBody"], [STRIPES.low0, STRIPES.up1, "wStripe"], [STRIPES.up1, EAVE, "wBody"], [EAVE, 9, "wRoof"]];
 
-/** The distant model: the same asymmetric shell and stripes, both windscreen bands, the cab windows, gear, pods and pantographs. */
+/** The distant model: the same asymmetric shell and stripes, both windscreen bands, the cab windows, gear and pods (no pantograph). */
 export function irWap5Lod(v?: ParamValues, budget = 100): MeshBuilder {
   const l = livery(v);
   const endOf = (end: EndSpec) => {
@@ -440,8 +440,6 @@ export function irWap5Lod(v?: ParamValues, budget = 100): MeshBuilder {
     { optional: 50, draw: (m) => m.scope("transformer", () => lodSideBox(m, "underframe", [[-2.4, Y0 - 1.0], [2.4, Y0 - 1.0], [2.4, Y0 - 0.35], [-2.4, Y0 - 0.35]], -1.2, 1.2)) },
     { optional: 12, draw: (m) => m.scope("front pod", () => lodRoofBox(m, "pod", N - 2.6, lerpTable(AERO_TIP, 3.62) - 0.06, 0.2, 0.2, 3.62, 4.14)) },
     { optional: 11, draw: (m) => m.scope("rear pod", () => lodRoofBox(m, "pod", -(lerpTable(FLAT_TIP, EAVE + 0.06) - 0.06), -(N - 1.4), 0.2, 0.2, EAVE + 0.06, 4.14)) },
-    { draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { x: -PANTO_X, roofY: ROOF, baseY: ROOF + 0.12, h: 1, raised: true })) },
-    { optional: 0, draw: (m) => m.scope("folded pantograph", () => lodPantograph(m, { x: PANTO_X, roofY: ROOF, baseY: ROOF + 0.12, h: -1, raised: false })) },
   ];
   return fitLod({
     palette: palette(l),

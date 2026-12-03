@@ -52,15 +52,16 @@ describe('classic LODs', () => {
     });
   }
 
-  it('keeps the electric locomotives\' liveries, windscreens and raised pantograph', () => {
+  it('keeps the electric locomotives\' liveries and windscreens, and draws no pantograph', () => {
     const cd150 = materials(design('proc-vehicle-cd-150').buildLod());
-    for (const mat of ['green', 'cream', 'roof', 'cooler', 'pantograph', LOD_GLASS]) expect(cd150.get(mat)).toBeGreaterThan(0);
+    for (const mat of ['green', 'cream', 'roof', 'cooler', LOD_GLASS]) expect(cd150.get(mat)).toBeGreaterThan(0);
     const cd230 = materials(design('proc-vehicle-cd-230').buildLod());
-    for (const mat of ['red', 'yellow', 'pantograph', LOD_GLASS]) expect(cd230.get(mat)).toBeGreaterThan(0);
+    for (const mat of ['red', 'yellow', LOD_GLASS]) expect(cd230.get(mat)).toBeGreaterThan(0);
     const cd340 = materials(design('proc-vehicle-cd-230').buildLod({ livery: 'cd340' }));
     expect(cd340.get('blue')).toBeGreaterThan(0);
-    // the raised pantograph stands well above the roof
-    expect(glbStats(design('proc-vehicle-cd-150').buildLod().toGlb('x')).max[1]).toBeGreaterThan(5.5);
+    // no pantograph, raised or folded: nothing stands far above the roof
+    for (const mats of [cd150, cd230, cd340]) expect(mats.has('pantograph')).toBe(false);
+    for (const id of ['proc-vehicle-cd-150', 'proc-vehicle-cd-230']) expect(glbStats(design(id).buildLod().toGlb('x')).max[1]).toBeLessThan(5);
   });
 
   it('paints the coaches in their bands, with a continuous window band and a roof', () => {

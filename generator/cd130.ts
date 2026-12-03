@@ -324,6 +324,5 @@ export function cd130Lod(params?: ParamValues, budget = 100): MeshBuilder {
       { name: "roof hump", mat: "roof", x: [-HUMP, HUMP], y: [3.85, 4.4], w: [1.25, 0.85] },
     ],
     gear: [-1, 1].map((e) => ({ xc: e * 4.085, half: l.halfBase + 0.625 + 0.2, top: Y_FRAME })),
-    pantographs: { x: PANTO_X, pair: true, roofY: CROWN, baseY: l.pantograph === "diamond" ? 4.36 : 4.22 },
   }, budget);
 }

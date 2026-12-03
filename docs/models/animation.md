@@ -297,8 +297,8 @@ cylinder and its piston rod, two rods that slide over each other. Each linkage
 finds its knee by intersecting circles about the hinge and the head at every lift,
 so its arms keep their lengths; the folded pose is the same equations at lift 0.
 
-Each pantograph is 3 to 7 parts. The low-detail build draws its own static
-pantographs and carries no clip. `test/pantographs.test.ts` checks every electric
+Each pantograph is 3 to 7 parts. The low-detail build draws no pantograph and
+carries no clip ([lod.md](lod.md)). `test/pantographs.test.ts` checks every electric
 design: the clips, the rest pose as the last sample, the train at least 0.5 m
 lower with every collector folded, no z-fighting folded, nothing at low detail.
 
@@ -314,12 +314,13 @@ two heights over the railhead (`collector.ts`), whatever the prototype's own lin
 
 The carbon strips' top stands exactly there - every railway locomotive and unit, the
 Shinkansen 0 (no longer at its own 5.0 m line) and the TGVs included, every tram at
-the tram height - and the builders take no height of their own: `singleArm`,
-`diamond` and `lodPantograph` default to the railway one, `emuParts.pantograph`,
-`cd150.ts`, `cd163.ts` and `cd230.ts` raise to it, and the trams pass
+the tram height - and the builders take no height of their own: `singleArm` and
+`diamond` default to the railway one, `emuParts.pantograph`, `cd150.ts`, `cd163.ts`
+and `cd230.ts` raise to it, and the trams pass
 `TRAM_WIRE`. Each builder keeps its arm lengths and its folded pose, so only how far
 it lifts changes. `test/pantographs.test.ts` checks every rail vehicle: the carbon's
-top, and the model's, at its wire, and the low detail no higher.
+top, and the model's, at its wire, and the low detail no higher (it draws no
+pantograph at all, [lod.md](lod.md)).
 
 ## Timing contract
 

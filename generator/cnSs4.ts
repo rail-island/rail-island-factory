@@ -28,7 +28,7 @@ import { strokeText } from "./strokeFont.ts";
 import { knuckleCoupler } from "./usHoodKit.ts";
 import { articulate } from "./tramKit.ts";
 import { KIT_PALETTE, bogie, c, insulator, kinks, lerpTable, rect, roundRect, singleArm, surfacePanel, type Place } from "./czElectricKit.ts";
-import { LOD_GLASS, lodBogie, lodPantograph, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
+import { LOD_GLASS, lodBogie, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { fitUnit, roofPart, shiftBody, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
@@ -532,17 +532,13 @@ function sectionLod(): UnitBody {
 }
 
 /** The section's parts besides its body, placed by `P` (local x to model x). */
-function sectionParts(section: number, P: (x: number) => number, raised: boolean): LodPart[] {
+function sectionParts(section: number, P: (x: number) => number): LodPart[] {
   const sec = { section };
   return [
     ...BOGIES.map((xc): LodPart => ({ ...sec, draw: (m) => m.scope("running gear", () => lodBogie(m, P(xc), HALF_BASE + WHEEL_R + 0.2, 0.9)) })),
     underPart(P(X(1.1)), P(-XI + 0.02), 0.9, Y0, 1.44, 40, section, "frame"),
     underPart(P(N), P(X(1.1)), SKIRT, Y0, 1.49, 30, section, "ssBlue"),
     roofPart("roofBox", P(X(BIG_BOX[1])), P(X(BIG_BOX[0])), 0.72, 0.72, CROWN - 0.01, CROWN + 0.55, section),
-    {
-      ...sec, ...(raised ? {} : { optional: 0 }),
-      draw: (m) => m.scope(raised ? "raised pantograph" : "folded pantograph", () => lodPantograph(m, { x: P(X(PANTO_D)), roofY: CROWN, baseY: PANTO_BASE, h: P(1) > P(0) ? -1 : 1, raised })),
-    },
   ];
 }
 
@@ -557,7 +553,7 @@ export function crSs4Lod(): MeshBuilder {
   return fitUnit({
     palette: PALETTE,
     bodies: [{ ...body, section: 0 }, { ...turnBody(body, 0), section: 1 }],
-    parts: [...sectionParts(0, (x) => x + h, false), ...sectionParts(1, (x) => -(x + h), true)],
+    parts: [...sectionParts(0, (x) => x + h), ...sectionParts(1, (x) => -(x + h))],
     sections,
   }, 200);
 }

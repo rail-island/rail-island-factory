@@ -4,8 +4,8 @@
 // a czElectricKit ShellSpec, a dieselParts PlanBody or a smallDieselKit BoxSpec
 // sampled at its own profile heights into the shared kit's LodShell, with the
 // kit's own bands, cab bands and roof -- and one assembly, `locoLod`, that adds
-// the frame, the running gear as dark blocks reaching the rail, roof boxes,
-// underframe boxes and the pantographs, and fits it all with `fitLod`.
+// the frame, the running gear as dark blocks reaching the rail, roof boxes and
+// underframe boxes (no pantograph), and fits it all with `fitLod`.
 //
 // A hood unit is several shells (hoods and cab), each hood's end against the
 // cab hidden (LodShell `ends`). Metres, +X forward, +Y up, +Z right, rail top
@@ -13,7 +13,7 @@
 
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import {
-  fitLod, lodBands, lodBlock, lodBogie, lodPantograph, lodRoofBox, lodShell, lodSideBox, windowBands,
+  fitLod, lodBands, lodBlock, lodBogie, lodRoofBox, lodShell, lodSideBox, windowBands,
   type LodBand, type LodPart, type LodRect, type LodShell, type Table,
 } from "./lodKit.ts";
 import type { ShellSpec } from "./czElectricKit.ts";
@@ -124,16 +124,6 @@ export interface LocoGear {
   hz?: number;
 }
 
-/** The pantographs: one raised at x, or a pair at +-x, the rear raised and the front folded (optional). */
-export interface LocoPantographs {
-  x: number;
-  pair: boolean;
-  roofY: number;
-  baseY: number;
-  lower?: number;
-  upper?: number;
-}
-
 export interface LocoLodSpec {
   palette: Record<string, MaterialSpec>;
   shells: LodShell[];
@@ -141,7 +131,6 @@ export interface LocoLodSpec {
   optionalShells?: ReadonlyArray<{ shell: LodShell; optional: number }>;
   boxes?: readonly LocoBox[];
   gear: readonly LocoGear[];
-  pantographs?: LocoPantographs;
 }
 
 /** A locomotive of the three kits for distant views, fitted to `budget` triangles. */
@@ -159,11 +148,5 @@ export function locoLod(s: LocoLodSpec, budget = 100): MeshBuilder {
     })),
     ...(s.optionalShells ?? []).map(({ shell, optional }): LodPart => ({ optional, draw: (m) => m.scope("cabinet", () => lodShell(m, shell)) })),
   ];
-  const p = s.pantographs;
-  if (p) {
-    const common = { roofY: p.roofY, baseY: p.baseY, ...(p.lower ? { lower: p.lower } : {}), ...(p.upper ? { upper: p.upper } : {}) };
-    parts.push({ draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { ...common, x: p.pair ? -p.x : p.x, h: 1, raised: true })) });
-    if (p.pair) parts.push({ optional: 0, draw: (m) => m.scope("folded pantograph", () => lodPantograph(m, { ...common, x: p.x, h: -1, raised: false })) });
-  }
   return fitLod({ palette: s.palette, shells: s.shells, parts }, budget);
 }
