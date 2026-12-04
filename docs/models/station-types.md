@@ -61,6 +61,13 @@ and broken where a notch cuts a track edge (the depot's crossing). Two options:
   take a narrow stairwell: a 1.55-stud opening along the back of the platform, one steel
   railing on posts along the walking side and across the closed end, one handrail down the
   back wall, no canopy and no lift. Nothing about the layout's widths changes.
+- **The well between two tracks.** The plain deck's narrow platforms between two adjacent
+  tracks (the 3 studs its continuous slab paves between two ballast beds) take a narrower well
+  down their middle (`stripWells`): a 1-stud opening at the same points along the station as
+  the side platforms' wells, so one underpass reads across the tracks, a steel railing on posts
+  along both sides and across the closed end, a round handrail down each side wall, no canopy
+  and no lift. Nothing else stands on these platforms; the game's crowds walk past the well
+  either side of it (Walkways). Its row is the `-X` track's (the row the strip is paved on).
 - **The barrow crossing.** The village depot's passengers cross the rails: timber planks over
   every track opposite the house door, 3.2 studs along the track, laid either side of each rail
   and between them with the flangeways open, their tops at 1.52 (flush with the rail heads);
@@ -216,14 +223,19 @@ layout row (`StationWalkways`):
   `PLATFORM_HEIGHT`, one along every edge that faces a track: one on a side platform (and on the
   depot's house strip), one either side of an island's furniture strip. It runs in the middle of
   the walking band, between the strip and the tactile strip, along the level deck (to 0.6 studs
-  short of the ramps on an open-ended type, 3 studs short of the deck's end under a shed).
+  short of the ramps on an open-ended type, 3 studs short of the deck's end under a shed). A
+  plain deck's narrow platform between two tracks has two, 0.94 studs either side of its middle,
+  past its well (on the `-X` track's row; `stripLanes`).
 - **`gaps`** (`StationStripGap`: `row`, `z`) - the z where a figure can walk straight across an
   island's strip from one lane to the other: the middle of every stretch where nothing standing
   in the strip comes within 0.3 studs of the crossing (between columns, benches and shelters,
-  and at the head of every stairwell, whose way in is kept free). Only islands have them.
+  and at the head of every stairwell, whose way in is kept free). Only islands and the plain
+  deck's narrow platforms between two tracks (across their wells' heads and ends) have them.
 - **`zones`** (`StationWaitZone`: `row`, `minX`, `maxX`, `minZ`, `maxZ`) - the walking band
   beside each lane, from 0.35 studs off the strip to the tactile strip, in stretches of about 20
-  studs, where waiting passengers stand; each contains its lane.
+  studs, where waiting passengers stand; each contains its lane. On a plain deck's narrow
+  platform between two tracks the zones lie down its middle, between its two lanes, broken
+  round each well and the way in at its head.
 
 Nothing standing on the deck (a box reaching above a kerb's height, 0.25 studs, and below head
 height, 2 studs) and no stairwell opening comes within 0.3 studs of a lane, a gap's crossing or
@@ -249,7 +261,8 @@ exits, one from either lane, with the same `via` and `to`.
 | `door` | the village depot's house door | from the house strip: its lane opposite the door / 0.3 studs out from the wall / just inside the door; from the far platform: its lane opposite the door / the top of the edge ramp, both ends of the crossing at the planks' level (1.52), the top of the house deck's ramp, the house lane, 0.3 studs out from the wall / just inside the door |
 
 No platform is left by its end: every platform and island deck has its stairwells (the
-concourse's its towers, the depot's the door). The list is sorted by row, then stairs, towers
+concourse's its towers, the depot's the door), and so has every plain deck's narrow platform
+between two tracks (two `stairs` exits per well, one from either lane, on the `-X` track's row). The list is sorted by row, then stairs, towers
 and doors, then along the platform, then across it, so it is the same on every call. The
 builders record each way off a deck while they draw it (`recordPortal`: a well's head in
 `pushUnderpasses`, a tower's ends, the door) and the exits join them to the lanes. Exits and

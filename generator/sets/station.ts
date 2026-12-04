@@ -890,9 +890,15 @@ function nearestOf(zs: readonly number[], target: number): number {
 // furniture strip, one on a station shorter than 100 studs, two at the quarter points
 // otherwise, a flight running down from the +Z end below the terrain to a dark passage,
 // a glass balustrade round the well and a small canopy over its head. The plain deck's
-// 3-stud platforms take a narrow well: about 2 studs, one railing, no canopy.
+// 3-stud platforms take a narrow well: about 2 studs, one railing, no canopy. Its narrow
+// platforms between two tracks take a narrower one down their middle, railed on both
+// sides, with a lane past it either side.
 const WELL_WIDTH = 3;
 const NARROW_WELL_WIDTH = 1.55;
+/** The well down the middle of a plain deck's narrow platform between two tracks. */
+const STRIP_WELL_WIDTH = 1.0;
+/** How far either side of a narrow platform's middle its two lanes run past its well. */
+const STRIP_LANE = 0.94;
 const WELL_LENGTH = 9;
 /** The flight's run, and the passage floor's height (below the terrain). */
 const FLIGHT_RUN = 5.6;
@@ -909,7 +915,10 @@ const WELL_SHIFT = 0.72;
 const UNDERPASS_DARK: [number, number, number] = [74, 72, 70];
 const PASSAGE_DARK: [number, number, number] = [28, 30, 34];
 
-/** A stairwell cut into a deck band, on layout row `row`; a narrow well's railing faces `dir`. */
+/**
+ * A stairwell cut into a deck band, on layout row `row`; a narrow well's railing faces
+ * `dir` (0: the well down a narrow platform between two tracks, railed on both sides).
+ */
 interface DeckWell { x0: number; x1: number; z0: number; z1: number; row: number; narrow: boolean; dir: number }
 
 /** The z centres of a deck's stairwells: one on a short station, two on a long one. */
@@ -966,6 +975,37 @@ function deckWells(type: string, length: number, layout: StationLayout, grid?: (
     if (list.length) wells.set(i, list);
   });
   return wells;
+}
+
+/**
+ * The plain deck's narrow platforms between two tracks (`deckBands(layout, true)` past the
+ * platform and island bands), each with the narrow wells down its middle at the same
+ * points along the station as the side platforms' wells; by deck band index (with the
+ * fill), and the band itself.
+ */
+function stripBands(layout: StationLayout): { index: number; band: DeckBand }[] {
+  const base = deckBands(layout, false).length;
+  return deckBands(layout, true).slice(base).map((band, k) => ({ index: base + k, band }));
+}
+
+function stripWells(length: number, layout: StationLayout): Map<number, DeckWell[]> {
+  const wells = new Map<number, DeckWell[]>();
+  const room = levelHalf("platforms_only", length);
+  for (const { index, band } of stripBands(layout)) {
+    const x0 = band.centerX - STRIP_WELL_WIDTH / 2, x1 = band.centerX + STRIP_WELL_WIDTH / 2;
+    const list = underpassZs(length)
+      .map((zc) => ({ x0, x1, z0: zc - WELL_LENGTH / 2, z1: zc + WELL_LENGTH / 2, row: band.row.index, narrow: true, dir: 0 }))
+      .filter((wl) => wl.z0 - 0.5 > -room && wl.z1 + WELL_ENTRY < room);
+    if (list.length) wells.set(index, list);
+  }
+  return wells;
+}
+
+/** The two lanes past a plain deck's narrow platform's well, from end to end of its level deck. */
+function stripLanes(type: string, length: number, layout: StationLayout): StationWalkLane[] {
+  if (type !== "platforms_only") return [];
+  const half = laneHalf(type, length);
+  return stripBands(layout).flatMap(({ band }) => [-1, 1].map((side) => ({ row: band.row.index, x: band.centerX + side * STRIP_LANE, z0: -half, z1: half })));
 }
 
 /** The wells each box list was cut with (pushUnderpasses), for the passenger kit's lifts. */
@@ -1030,7 +1070,7 @@ function pushUnderpasses(boxes: StationBox[], wells: ReadonlyMap<number, readonl
       boxes.push({ cx, cy: PLATFORM_HEIGHT + 0.01, cz: wl.z1 - 0.06, sx: w - 0.1, sy: 0.05, sz: 0.12, color: SAFETY_COLOR, material: "safety" });
       // the handrails down the side walls (one in a narrow well, on its back wall), and
       // the lit mouth of the passage below
-      const railXs = wl.narrow ? [wl.dir > 0 ? wl.x0 + 0.12 : wl.x1 - 0.12] : [wl.x0 + 0.14, wl.x1 - 0.14];
+      const railXs = wl.narrow && wl.dir !== 0 ? [wl.dir > 0 ? wl.x0 + 0.12 : wl.x1 - 0.12] : [wl.x0 + 0.14, wl.x1 - 0.14];
       for (const x of railXs) {
         boxes.push({ shape: "bar", sides: 6, from: [x, PLATFORM_HEIGHT + 0.9, wl.z1 + 0.1], to: [x, floorTop + 0.9, wl.z1 - FLIGHT_RUN - 0.4], cx: x, cy: 1.0, cz: wl.z1 - FLIGHT_RUN / 2, sx: 0.1, sy: 0.1, sz: FLIGHT_RUN, color: STEEL_WHITE, material: "steel" });
       }
@@ -1043,6 +1083,18 @@ function pushUnderpasses(boxes: StationBox[], wells: ReadonlyMap<number, readonl
         to: [cx, floorTop, wl.z0 + 0.8],
       });
       const railY = PLATFORM_HEIGHT + 0.55;
+      if (wl.narrow && wl.dir === 0) {
+        // a railing on posts along both walking sides and one across the closed end
+        const xs = [wl.x0 - 0.07, wl.x1 + 0.07];
+        for (const rx of xs) {
+          for (const z of [wl.z0 - 0.07, (wl.z0 + wl.z1) / 2, wl.z1 - 0.1]) {
+            boxes.push({ cx: rx, cy: PLATFORM_HEIGHT + 0.48, cz: z, sx: 0.08, sy: 0.96, sz: 0.08, color: STEEL_DARK, material: "steel" });
+          }
+          boxes.push({ cx: rx, cy: PLATFORM_HEIGHT + 1.0, cz: (wl.z0 + wl.z1) / 2 - 0.085, sx: 0.1, sy: 0.08, sz: wl.z1 - wl.z0 + 0.03, color: STEEL_DARK, material: "steel" });
+        }
+        boxes.push({ cx, cy: PLATFORM_HEIGHT + 1.0, cz: wl.z0 - 0.07, sx: xs[1]! - xs[0]! + 0.13, sy: 0.08, sz: 0.1, color: STEEL_DARK, material: "steel" });
+        continue;
+      }
       if (wl.narrow) {
         // one railing on posts along the walking side and across the closed end
         const rx = (wl.dir > 0 ? wl.x1 : wl.x0) + wl.dir * 0.07;
@@ -1104,7 +1156,7 @@ function bandLanes(type: string, length: number, band: DeckBand): StationWalkLan
 }
 
 function stationLanes(type: string, length: number, layout: StationLayout): StationWalkLane[] {
-  return deckBands(layout, false).flatMap((band) => bandLanes(type, length, band));
+  return [...deckBands(layout, false).flatMap((band) => bandLanes(type, length, band)), ...stripLanes(type, length, layout)];
 }
 
 /** A box that stands on the deck where a passenger walks: reaching above a kerb's height and below head height. */
@@ -1127,7 +1179,9 @@ export function stationWalkways(type: string, length: number, layout: StationLay
   const bands = deckBands(layout, false);
   const zones: StationWaitZone[] = [];
   for (const lane of lanes) {
-    const band = bands.find((b) => b.row.index === lane.row)!;
+    const band = bands.find((b) => b.row.index === lane.row);
+    // a narrow platform between two tracks: its zones come below, between its lanes
+    if (!band) continue;
     const strip = stripOf(known, band)!;
     const side = lane.x < band.centerX ? -1 : 1;
     const outer = side < 0 ? band.minX + TACTILE_IN : band.maxX - TACTILE_IN;
@@ -1137,6 +1191,25 @@ export function stationWalkways(type: string, length: number, layout: StationLay
     for (let i = 0; i < n; i++) {
       const z0 = lane.z0 + ((lane.z1 - lane.z0) * i) / n, z1 = lane.z0 + ((lane.z1 - lane.z0) * (i + 1)) / n;
       zones.push({ row: lane.row, minX, maxX, minZ: z0 + (i > 0 ? 0.15 : 0), maxZ: z1 - (i < n - 1 ? 0.15 : 0) });
+    }
+  }
+  // a plain deck's narrow platform between two tracks: wait down its middle, between its
+  // two lanes, clear of its wells and the way in at their heads
+  if (known === "platforms_only") {
+    const wells = stripWells(length, layout);
+    for (const { index, band } of stripBands(layout)) {
+      const own = stripLanes(known, length, layout).filter((l) => l.row === band.row.index);
+      if (own.length !== 2) continue;
+      const { z0: lz0, z1: lz1 } = own[0]!;
+      const blocks = (wells.get(index) ?? []).map((wl) => [wl.z0 - 0.12 - 0.3, wl.z1 + WELL_ENTRY] as [number, number]);
+      const minX = band.centerX - STRIP_LANE + 0.3, maxX = band.centerX + STRIP_LANE - 0.3;
+      for (const [a, b] of splitRuns(lz0, lz1, blocks)) {
+        const n = Math.max(1, Math.round((b - a) / 20));
+        for (let i = 0; i < n; i++) {
+          const z0 = a + ((b - a) * i) / n, z1 = a + ((b - a) * (i + 1)) / n;
+          zones.push({ row: band.row.index, minX, maxX, minZ: z0 + (i > 0 ? 0.15 : 0), maxZ: z1 - (i < n - 1 ? 0.15 : 0) });
+        }
+      }
     }
   }
   // the gaps: where nothing standing in an island's strip comes within 0.3 of a straight
@@ -1247,7 +1320,8 @@ const EXIT_KIND_ORDER: Record<StationExitKind, number> = { stairs: 0, tower: 1, 
  * deck to the head of its flight and down into the passage; a footbridge's stair tower
  * (the concourse) a `tower` exit at each of its ends from each lane; the village
  * depot's house door a `door` from the house's own deck, and from the far platform over
- * the barrow crossing (its `via`). No platform is left by its end.
+ * the barrow crossing (its `via`). The plain deck's narrow platforms between two tracks
+ * are left down their own wells, from either lane past them. No platform is left by its end.
  */
 export function stationExits(type: string, length: number, layout: StationLayout): StationExit[] {
   const known = FURNISH[type] ? type : "platforms_only";
@@ -1309,8 +1383,9 @@ function pushFallbackNameBoards(boxes: StationBox[], length: number, layout: Sta
 // produce. Nothing is built above the deck, so there is nothing to clash.
 function buildDefaultDeck(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
-  // a narrow stairwell in every 3-stud platform (a full one in any wider deck)
-  const wells = deckWells("platforms_only", length, layout);
+  // a narrow stairwell in every 3-stud platform (a full one in any wider deck), and one
+  // down the middle of every narrow platform between two tracks
+  const wells = new Map([...deckWells("platforms_only", length, layout), ...stripWells(length, layout)]);
   // (the fill between the tracks comes after the deck bands: their indices agree)
   pushDeck(boxes, length, layout, true, { ramp: true, wells });
   pushUnderpasses(boxes, wells);

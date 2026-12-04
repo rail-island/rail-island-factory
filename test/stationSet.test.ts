@@ -492,6 +492,65 @@ describe("station walkways and exits", () => {
     });
   }
 
+  // The plain deck's narrow platforms between two tracks had no stairwell, so the game's
+  // passengers for a middle track could not wait by it: each now has its own narrow wells.
+  it("platforms_only: every narrow platform between two tracks has its wells, two clear lanes past them, zones, gaps and exits", () => {
+    for (const tracks of [2, 3, 4, 6]) for (const length of LENGTHS) {
+      const at = `platforms_only ${tracks}x${length}`;
+      const layout = buildLayout("platforms_only", tracks);
+      const walk = stationWalkways("platforms_only", length, layout);
+      const exits = stationExits("platforms_only", length, layout);
+      const { rects, wells } = obstacles("platforms_only", tracks, length);
+      const all = [...rects, ...wells];
+      const width = layout.rows.reduce((t, r) => t + r.width, 0);
+      let x = -width / 2;
+      const spans = layout.rows.map((r) => { const sp = { ...r, minX: x, maxX: x + r.width }; x += r.width; return sp; });
+      let strips = 0;
+      spans.forEach((sp, i) => {
+        if (sp.type !== "rail" || spans[i + 1]?.type !== "rail") return;
+        strips++;
+        // the 3 studs between the two ballast beds, the strip on the -X track's row
+        const minX = sp.maxX - 1.5, maxX = sp.maxX + 1.5, mid = sp.maxX;
+        const own = wells.filter((w) => w.x0 > minX && w.x1 < maxX);
+        expect(own.length, `${at} row ${i}`).toBe(length < 100 ? 1 : 2);
+        const lanes = walk.lanes.filter((l) => l.row === i);
+        expect(lanes.length, `${at} row ${i}`).toBe(2);
+        expect(lanes[0]!.x).toBeLessThan(mid);
+        expect(lanes[1]!.x).toBeGreaterThan(mid);
+        for (const lane of lanes) {
+          // behind the coping, and clear of the wells' railings
+          expect(Math.abs(lane.x - mid)).toBeLessThan(1.1);
+          expect(lane.z1 - lane.z0).toBeGreaterThan(length / 2);
+          const o = hit({ x0: lane.x, x1: lane.x, z0: lane.z0, z1: lane.z1 }, all);
+          if (o) throw new Error(`${at}: the lane at x=${lane.x.toFixed(2)} on row ${i} runs into ${describeHit(o)}`);
+        }
+        const zones = walk.zones.filter((z) => z.row === i);
+        expect(zones.length, `${at} row ${i}`).toBeGreaterThan(0);
+        for (const z of zones) {
+          expect(z.minX).toBeGreaterThan(lanes[0]!.x);
+          expect(z.maxX).toBeLessThan(lanes[1]!.x);
+          const o = hit({ x0: z.minX, x1: z.maxX, z0: z.minZ, z1: z.maxZ }, all);
+          if (o) throw new Error(`${at}: a zone on row ${i} meets ${describeHit(o)}`);
+        }
+        const gaps = walk.gaps.filter((g) => g.row === i);
+        expect(gaps.length, `${at} row ${i}`).toBeGreaterThanOrEqual(2);
+        for (const g of gaps) {
+          const o = hit({ x0: lanes[0]!.x, x1: lanes[1]!.x, z0: g.z, z1: g.z }, all);
+          if (o) throw new Error(`${at}: the gap at z=${g.z.toFixed(2)} on row ${i} runs into ${describeHit(o)}`);
+        }
+        // down every well, from either lane
+        const off = exits.filter((e) => e.row === i);
+        expect(off.length, `${at} row ${i}`).toBe(2 * own.length);
+        for (const e of off) {
+          expect(e.kind).toBe("stairs");
+          expect(e.to[1]).toBeLessThan(0);
+          expect(lanes.some((l) => Math.abs(l.x - e.at[0]) < 1e-6)).toBe(true);
+        }
+      });
+      expect(strips).toBe(tracks - 1);
+    }
+  });
+
   it("takes a stair down below the terrain, a tower up, and the far platform of the village depot over its crossing", () => {
     const shared = stationExits("platforms_shared", 120, buildLayout("platforms_shared", 4));
     const stair = shared.find((e) => e.kind === "stairs")!;
@@ -504,7 +563,8 @@ describe("station walkways and exits", () => {
     }
     const plain = station.furnish("platforms_only", 120, buildLayout("platforms_only", 2));
     const floors = plain.filter((b) => b.material === "platform" && b.color.join() === "74,72,70");
-    expect(floors.length).toBe(4);
+    // two on each side platform, two down the narrow platform between the tracks
+    expect(floors.length).toBe(6);
     for (const f of floors) expect(f.sx).toBeLessThan(2.1);
     const towers = stationExits("concourse", 120, buildLayout("concourse", 4)).filter((e) => e.kind === "tower");
     // two ends of a tower on each of three decks, from one lane on a side platform, two on the island
