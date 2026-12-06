@@ -12,6 +12,8 @@
   --m-outline: rgba(255, 255, 255, 0.16);
   --m-outline-variant: rgba(255, 255, 255, 0.08);
   --m-primary: #8fb6f2;
+  --m-primary-hover: #a9c7f5;
+  --m-on-primary: #0b2547;
   --m-secondary-container: #2f4a44;
   --m-on-secondary-container: #cfe7de;
   --m-error: #bf5b58;
@@ -122,25 +124,28 @@ body {
   text-overflow: ellipsis;
 }
 
-.factory-bar__add {
+/* the call to play: the bar's only filled button */
+.factory-bar__play {
   margin-left: auto;
   flex-shrink: 0;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: 1px solid var(--m-primary);
   border-radius: 999px;
-  color: var(--m-primary);
+  background: var(--m-primary);
+  color: var(--m-on-primary);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.factory-bar__add:hover {
-  background: var(--m-state-hover);
+.factory-bar__play:hover {
+  background: var(--m-primary-hover);
+  border-color: var(--m-primary-hover);
 }
 
-/* the add and export buttons: an icon and a label, the icon alone on a phone */
-.factory-bar__add,
+/* the play and export buttons: an icon and a label, the icon alone on a phone */
+.factory-bar__play,
 .factory-bar__export {
   display: inline-flex;
   align-items: center;
@@ -169,7 +174,7 @@ body {
     display: none;
   }
 
-  .factory-bar__add,
+  .factory-bar__play,
   .factory-bar__export {
     justify-content: center;
     min-width: 40px;
@@ -1994,4 +1999,156 @@ a.factory-variants__tile {
 
 .factory-chains__arrow--on {
   fill: var(--m-primary);
+}
+
+/* -------------------------------------------------------------- comments */
+
+/* the model page's last section (CommentsPanel.tsx): the list, then the form */
+.factory-comments {
+  margin: 24px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--m-outline-variant);
+}
+
+.factory-comments__title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.factory-comments__list,
+.factory-comment__replies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.factory-comment {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--m-outline-variant);
+}
+
+.factory-comment__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 13px;
+}
+
+.factory-comment__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.factory-comment__text {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+/* the agent's reply: indented under the comment it answers */
+.factory-comment__replies {
+  margin: 8px 0 0 16px;
+  padding-left: 12px;
+  border-left: 2px solid var(--m-secondary-container);
+}
+
+.factory-comment--reply {
+  padding: 6px 0;
+  border-bottom: none;
+}
+
+.factory-comment__badge {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--m-secondary-container);
+  color: var(--m-on-secondary-container);
+  font-size: 11px;
+}
+
+.factory-comments__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.factory-comments__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.factory-comments__row > .factory-comments__field {
+  flex: 1 1 220px;
+}
+
+.factory-comments__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.factory-comments__field input,
+.factory-comments__field textarea {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--m-radius-sm);
+  border: 1px solid var(--m-outline);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.factory-comments__field textarea {
+  resize: vertical;
+}
+
+.factory-comments__field input:focus,
+.factory-comments__field textarea:focus {
+  outline: none;
+  border-color: var(--m-primary);
+  box-shadow: inset 0 0 0 1px var(--m-primary);
+}
+
+.factory-comments__counter {
+  align-self: flex-end;
+  font-size: 12px;
+}
+
+.factory-comments__check:empty {
+  display: none;
+}
+
+.factory-comments__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+}
+
+.factory-comments__send {
+  padding: 8px 18px;
+  border: 1px solid var(--m-primary);
+  border-radius: 999px;
+  background: var(--m-primary);
+  color: var(--m-on-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.factory-comments__send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.factory-comments__done {
+  color: var(--m-on-secondary-container);
 }

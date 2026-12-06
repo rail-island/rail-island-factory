@@ -37,17 +37,21 @@ white page. So `index.html` carries, without waiting for anything else:
 ## The app bar
 
 The bar at the top opens with the Rail Island logo (`src/rail-island-logo.webp`,
-the game's logo from www.railisland.com at 96 px), a link to the game at
-`play.railisland.com` (`PLAY_URL`), then shows "Rail Island Catalog" or, in the workshop,
+the game's logo from www.railisland.com at 96 px), a link to the game's home page
+www.railisland.com (`HOME_URL`), then shows "Rail Island Catalog" or, in the workshop,
 "Rail Island Workshop" ([workshop.md](workshop.md); on a model page, the model's title,
-its id and a back arrow) and, on the right, an **Add your model** link to the
-repository's README on GitHub - the landing page for someone who wants to make a
-model (`ADD_MODEL_URL` in `App.tsx`) - and an **Export (n)** button, the number
-of model variants on the export list, which opens the export panel: a GRF for
-OpenTTD or a ZIP of GLBs, built in the browser ([openttd-export.md](openttd-export.md)).
-Both carry an icon (a plus, an arrow into a tray) before their label; on a phone
-(under 600 px) they shrink to round icon buttons, the export keeping its count as a
-bare number, so the title has the room.
+its id and a back arrow) and, on the right, a **Play now** button to the game at
+`play.railisland.com` (`PLAY_URL`) - the bar's only filled button, in the primary
+colour - and an **Export (n)** button, the number of model variants on the export
+list, which opens the export panel: a GRF for OpenTTD or a ZIP of GLBs, built in the
+browser ([openttd-export.md](openttd-export.md)). Every link in the bar opens a new
+tab. Both buttons carry an icon (a play triangle, an arrow into a tray) before their
+label; on a phone (under 600 px) they shrink to round icon buttons, the export keeping
+its count as a bare number, so the title has the room. The way to the repository, for
+someone who wants to make a model, is the footer's GitHub link.
+
+Every model page ends with its **Comments**, kept by the game's API:
+[comments.md](comments.md).
 
 The favicon (`src/favicon.svg`) is a sawtooth-roofed factory with a chimney on a
 rail, in the site's colours; `src/apple-touch-icon.png` is the same drawing at

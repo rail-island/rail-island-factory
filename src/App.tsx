@@ -24,12 +24,11 @@ import { chainGraph, nodeCards, sameChainInput } from "./chains";
 import { EMPTY_EXPORT, addEntry, entryFor, hasEntry, loadExport, saveExport, type ExportState } from "./exportList";
 import logoUrl from "./rail-island-logo.webp";
 
-/** Where the "Add your model" link goes: the repository's README, written for a first-time contributor. */
-const ADD_MODEL_URL = "https://github.com/rail-island/rail-island-factory#readme";
-/** Where the Rail Island logo in the app bar goes: the game itself. */
+/** Where the app bar's "Play now" button goes: the game itself. */
 const PLAY_URL = "https://play.railisland.com";
-/** The footer's links: the game's home page and this repository. */
+/** Where the Rail Island logo in the app bar and the footer's home link go: the game's home page. */
 const HOME_URL = "https://www.railisland.com";
+/** The footer's link to this repository. */
 const REPO_URL = "https://github.com/rail-island/rail-island-factory";
 
 async function loadCatalog(): Promise<Row[]> {
@@ -272,7 +271,7 @@ export function App() {
   return (
     <div class="factory" classList={{ "factory--detail": !!open() }}>
       <header class="factory-bar">
-        <a class="factory-bar__logo" href={PLAY_URL} target="_blank" rel="noopener" title="Play Rail Island">
+        <a class="factory-bar__logo" href={HOME_URL} target="_blank" rel="noopener" title="Rail Island">
           <img src={logoUrl} alt="Rail Island" width="40" height="40" />
         </a>
         {open() ? (
@@ -283,9 +282,9 @@ export function App() {
         <h1 class="factory-bar__title">{open()?.title ?? sectionHeading(section())}</h1>
         <Show when={open() && shownId(open()!)}>{(id) => <span class="factory-muted factory-bar__sub">{id()}</span>}</Show>
         {/* on a phone both buttons shrink to their icons (factory.css), the export keeping its count */}
-        <a class="factory-bar__add" href={ADD_MODEL_URL} target="_blank" rel="noopener" aria-label="Add your model" title="Add your model">
-          <PlusIcon />
-          <span class="factory-bar__label">Add your model</span>
+        <a class="factory-bar__play" href={PLAY_URL} target="_blank" rel="noopener" aria-label="Play now" title="Play Rail Island">
+          <PlayIcon />
+          <span class="factory-bar__label">Play now</span>
         </a>
         <button
           type="button"
@@ -494,11 +493,11 @@ export function App() {
   );
 }
 
-/** The app bar's "Add your model" icon: a plus. */
-function PlusIcon() {
+/** The app bar's "Play now" icon: a play triangle. */
+function PlayIcon() {
   return (
     <svg class="factory-bar__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
     </svg>
   );
 }

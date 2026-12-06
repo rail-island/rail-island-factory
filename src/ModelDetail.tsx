@@ -27,6 +27,7 @@
 // (ModelViewer); the source tree describes the default build, so its highlight
 // and picking pause while another value is chosen.
 
+import { CommentsPanel } from "./CommentsPanel";
 import { For, Match, Show, Suspense, Switch, createEffect, createMemo, createResource, createSignal, lazy, on, onCleanup } from "solid-js";
 import { Link } from "./Link";
 import {
@@ -441,6 +442,7 @@ export function ModelDetail(props: {
             <p class="factory-muted">Loading the source tree...</p>
           </Match>
         </Switch>
+        <CommentsPanel modelId={props.record.id} />
       </div>
     </section>
   );
