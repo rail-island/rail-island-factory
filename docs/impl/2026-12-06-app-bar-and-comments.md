@@ -3,7 +3,7 @@
 Spec: docs/specs/2026-12-06-app-bar-and-comments.md
 Date: 2026-12-06
 Status: implemented
-Area: rail-island-factory (app bar, model page, deploy workflow); rail-island-webapp (Worker API, D1 migration 0050, /admin, admin MCP, process-feedback skill)
+Area: rail-island-factory (app bar, model page, deploy workflow); rail-island-webapp (Worker API, D1 migration 0051, /admin, admin MCP, process-feedback skill)
 
 ## What was done
 
@@ -28,7 +28,7 @@ Two repositories, one branch name in each: `claude/app-bar-and-comments-f8432a`.
   form's checks, each refusal's wording, and the app bar's links.
 
 **Game (rail-island-webapp).**
-- Migration `0050_model_comments.sql` adds the `model_comments` table and its three
+- Migration `0051_model_comments.sql` (renumbered from 0050 when the game's master took 0050 for videos) adds the `model_comments` table and its three
   indexes, as the spec's storage section describes. Its hash is pinned in
   `test/fixtures/migrations.json`.
 - `worker/modelComments.ts` provides the routes:
