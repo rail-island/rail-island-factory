@@ -26,7 +26,7 @@ import logoUrl from "./rail-island-logo.webp";
 
 /** Where the app bar's "Play now" button goes: the game itself. */
 const PLAY_URL = "https://play.railisland.com";
-/** Where the Rail Island logo in the app bar and the footer's home link go: the game's home page. */
+/** Where the footer's home link goes: the game's home page. (The app bar's logo opens the factory's own home.) */
 const HOME_URL = "https://www.railisland.com";
 /** The footer's link to this repository. */
 const REPO_URL = "https://github.com/rail-island/rail-island-factory";
@@ -49,6 +49,8 @@ export function App() {
   const [exportLoaded, setExportLoaded] = createSignal(false);
   const [exportDropped, setExportDropped] = createSignal(0);
   const [exportOpen, setExportOpen] = createSignal(false);
+  /** The app bar's Export button: only once the list holds something, or while its panel is open. */
+  const exportShown = () => exportLoaded() && (exportState().entries.length > 0 || exportOpen());
   createEffect(() => {
     const list = rows();
     if (!list || exportLoaded()) return;
@@ -271,9 +273,9 @@ export function App() {
   return (
     <div class="factory" classList={{ "factory--detail": !!open() }}>
       <header class="factory-bar">
-        <a class="factory-bar__logo" href={HOME_URL} target="_blank" rel="noopener" title="Rail Island">
-          <img src={logoUrl} alt="Rail Island" width="40" height="40" />
-        </a>
+        <Link class="factory-bar__logo" href="/" onNavigate={() => goPath("/")} title="Rail Island Factory home">
+          <img src={logoUrl} alt="Rail Island Factory home" width="40" height="40" />
+        </Link>
         {open() ? (
           <Link class="factory-btn factory-bar__back" href={hrefOf(closePatch())} onNavigate={onClose} aria-label="Back to the list">
             &larr;
@@ -281,25 +283,36 @@ export function App() {
         ) : null}
         <h1 class="factory-bar__title">{open()?.title ?? sectionHeading(section())}</h1>
         <Show when={open() && shownId(open()!)}>{(id) => <span class="factory-muted factory-bar__sub">{id()}</span>}</Show>
-        {/* on a phone both buttons shrink to their icons (factory.css), the export keeping its count */}
-        <a class="factory-bar__play" href={PLAY_URL} target="_blank" rel="noopener" aria-label="Play now" title="Play Rail Island">
+        {/* The Export button shows only while the export list holds something (or its panel is open).
+            Without it, Play now is the bar's one large call with its label even on a phone; beside it,
+            Play now turns compact and on a phone both shrink to their icons (factory.css). */}
+        <a
+          class="factory-bar__play"
+          classList={{ "factory-bar__play--compact": exportShown() }}
+          href={PLAY_URL}
+          target="_blank"
+          rel="noopener"
+          aria-label="Play now"
+          title="Play Rail Island"
+        >
           <PlayIcon />
           <span class="factory-bar__label">Play now</span>
         </a>
-        <button
-          type="button"
-          class="factory-bar__export"
-          classList={{ "factory-bar__export--on": exportOpen() }}
-          aria-pressed={exportOpen()}
-          aria-label={`Export (${exportState().entries.length})`}
-          title="Export"
-          disabled={!exportLoaded()}
-          onClick={() => setExportOpen(!exportOpen())}
-        >
-          <ExportIcon />
-          <span class="factory-bar__label">Export</span>
-          <span class="factory-bar__count">{exportState().entries.length}</span>
-        </button>
+        <Show when={exportShown()}>
+          <button
+            type="button"
+            class="factory-bar__export"
+            classList={{ "factory-bar__export--on": exportOpen() }}
+            aria-pressed={exportOpen()}
+            aria-label={`Export (${exportState().entries.length})`}
+            title="Export"
+            onClick={() => setExportOpen(!exportOpen())}
+          >
+            <ExportIcon />
+            <span class="factory-bar__label">Export</span>
+            <span class="factory-bar__count">{exportState().entries.length}</span>
+          </button>
+        </Show>
       </header>
       <main class="factory-main">
         <Switch>

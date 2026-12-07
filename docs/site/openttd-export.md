@@ -12,8 +12,8 @@ list; once that variant is listed the button reads "In the export". A model can
 be listed several times, once per variant (a CD 163 in two liveries is two
 entries). The button is on every model; the GRF takes only vehicles (below).
 
-The app bar's **Export (n)** button opens the export panel over the listing or
-the model page:
+The app bar's **Export (n)** button - shown only while the list holds something -
+opens the export panel over the listing or the model page:
 
 - the entries, each with the thumbnail of that variant (rendered in the browser
   and cached, as the thumbnail view's are: [catalog-site.md](catalog-site.md)), title and variant ("Livery: CD 162", or

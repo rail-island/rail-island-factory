@@ -121,11 +121,17 @@ describe("posting", () => {
 describe("the app bar (src/App.tsx)", () => {
   const app = readFileSync("src/App.tsx", "utf8");
 
-  it("sends the logo to www.railisland.com and Play now to the game, both in a new tab", () => {
+  it("sends the logo to the factory's home in the page and Play now to the game in a new tab", () => {
     expect(app).toMatch(/const HOME_URL = "https:\/\/www\.railisland\.com";/);
     expect(app).toMatch(/const PLAY_URL = "https:\/\/play\.railisland\.com";/);
-    expect(app).toMatch(/<a class="factory-bar__logo" href=\{HOME_URL\} target="_blank"/);
-    expect(app).toMatch(/<a class="factory-bar__play" href=\{PLAY_URL\} target="_blank"[^>]*>\s*<PlayIcon \/>\s*<span class="factory-bar__label">Play now<\/span>/);
+    expect(app).toMatch(/<Link class="factory-bar__logo" href="\/" onNavigate=\{\(\) => goPath\("\/"\)\}/);
+    expect(app).not.toMatch(/factory-bar__logo"[^>]*HOME_URL/);
+    expect(app).toMatch(/class="factory-bar__play"\s+classList=\{\{ "factory-bar__play--compact": exportShown\(\) \}\}\s+href=\{PLAY_URL\}\s+target="_blank"[^>]*>\s*<PlayIcon \/>\s*<span class="factory-bar__label">Play now<\/span>/);
+  });
+
+  it("shows the Export button only while the export list holds something, Play now turning compact beside it", () => {
+    expect(app).toContain("const exportShown = () => exportLoaded() && (exportState().entries.length > 0 || exportOpen());");
+    expect(app).toMatch(/<Show when=\{exportShown\(\)\}>\s*<button\s+type="button"\s+class="factory-bar__export"/);
   });
 
   it("has no Add your model button: the footer's GitHub link is the way to the repository", () => {

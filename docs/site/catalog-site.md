@@ -37,17 +37,20 @@ white page. So `index.html` carries, without waiting for anything else:
 ## The app bar
 
 The bar at the top opens with the Rail Island logo (`src/rail-island-logo.webp`,
-the game's logo from www.railisland.com at 96 px), a link to the game's home page
-www.railisland.com (`HOME_URL`), then shows "Rail Island Catalog" or, in the workshop,
+the game's logo from www.railisland.com at 96 px), a link to the factory's own home
+(`/`, the catalog listing, opened in the page), then shows "Rail Island Catalog" or, in the workshop,
 "Rail Island Workshop" ([workshop.md](workshop.md); on a model page, the model's title,
 its id and a back arrow) and, on the right, a **Play now** button to the game at
-`play.railisland.com` (`PLAY_URL`) - the bar's only filled button, in the primary
-colour - and an **Export (n)** button, the number of model variants on the export
-list, which opens the export panel: a GRF for OpenTTD or a ZIP of GLBs, built in the
-browser ([openttd-export.md](openttd-export.md)). Every link in the bar opens a new
-tab. Both buttons carry an icon (a play triangle, an arrow into a tray) before their
-label; on a phone (under 600 px) they shrink to round icon buttons, the export keeping
-its count as a bare number, so the title has the room. The way to the repository, for
+`play.railisland.com` (`PLAY_URL`, in a new tab) - the bar's only filled button, in the
+primary colour - and, only while the export list holds something (or its panel is
+open), an **Export (n)** button, the number of model variants on the export list,
+which opens the export panel: a GRF for OpenTTD or a ZIP of GLBs, built in the
+browser ([openttd-export.md](openttd-export.md)). Both buttons carry an icon (a play
+triangle, an arrow into a tray) before their label. Alone on the right, Play now is
+the large version (bigger, bolder, a shadow) and keeps its label even on a phone;
+beside the Export button it turns compact (`factory-bar__play--compact`), and on a
+phone (under 600 px) both shrink to round icon buttons, the export keeping its count
+as a bare number, so the title has the room. The way to the repository, for
 someone who wants to make a model, is the footer's GitHub link.
 
 Every model page ends with its **Comments**, kept by the game's API:

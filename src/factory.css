@@ -124,24 +124,38 @@ body {
   text-overflow: ellipsis;
 }
 
-/* the call to play: the bar's only filled button */
+/* the call to play: the bar's only filled button - large while it is alone on the
+   right, compact beside the Export button (shown only while the export list holds something) */
 .factory-bar__play {
   margin-left: auto;
   flex-shrink: 0;
-  padding: 8px 16px;
+  padding: 10px 22px;
   border: 1px solid var(--m-primary);
   border-radius: 999px;
   background: var(--m-primary);
   color: var(--m-on-primary);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .factory-bar__play:hover {
   background: var(--m-primary-hover);
   border-color: var(--m-primary-hover);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 30%);
+  transform: translateY(-1px);
+}
+
+.factory-bar__play--compact {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  box-shadow: none;
 }
 
 /* the play and export buttons: an icon and a label, the icon alone on a phone */
@@ -170,11 +184,19 @@ body {
     padding: 0 12px;
   }
 
-  .factory-bar__label {
+  /* the large Play now keeps its label; beside the Export button both are icons */
+  .factory-bar__play--compact .factory-bar__label,
+  .factory-bar__export .factory-bar__label {
     display: none;
   }
 
-  .factory-bar__play,
+  .factory-bar__play {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .factory-bar__play--compact,
   .factory-bar__export {
     justify-content: center;
     min-width: 40px;
