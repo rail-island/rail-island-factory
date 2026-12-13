@@ -5736,8 +5736,20 @@
         "id": 1898,
         "size": 4
       },
+      "proc-vehicle-irisbus-citelis?fuel=diesel": {
+        "id": 3450,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-citelis?length=18": {
+        "id": 3444,
+        "size": 6
+      },
       "proc-vehicle-irisbus-citelis?livery=atm": {
         "id": 1902,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-citelis?livery=ratp": {
+        "id": 3454,
         "size": 4
       },
       "proc-vehicle-irizar-i8?": {

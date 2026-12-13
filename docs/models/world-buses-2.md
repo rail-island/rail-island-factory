@@ -32,7 +32,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-van-hool-a330` | Van Hool A330 | city | 11.97 x 2.5 x 3.05 | 2.65 / 8.55 | 3 | 1995 / 100 | 2,968 |
 | `veh-van-hool-astromega` | Van Hool TX Astromega | double | 13.88 x 2.55 x 4 | 2.85 / 9.4 / 10.75 | 2 | 2010 / 80 | 3,699 |
 | `veh-vdl-citea` | VDL Citea | city | 12 x 2.55 x 3 | 2.7 / 8.65 | 3 | 2009 / 95 | 2,956 |
-| `veh-irisbus-citelis` | Irisbus Citelis | city | 12 x 2.55 x 3 | 2.75 / 8.65 | 3 | 2005 / 100 | 2,944 |
+| `veh-irisbus-citelis` | Irisbus Citelis (draft) | city; 18M articulated | 11.99 x 2.5 x 3 (CNG 3.32); 17.83 | 2.71 / 8.83; 2.71 / 8.065 / 14.64 | 3; 4 | 2005 / 100; 150 | 6,400-6,950; 9,800-10,300 |
 | `veh-heuliez-gx337` | Heuliez GX 337 | city | 12.06 x 2.55 x 3.1 | 2.7 / 8.7 | 3 | 2013 / 100 | 2,944 |
 | `veh-renault-pr100` | Renault PR100 | city | 11.4 x 2.5 x 2.92 | 2.5 / 8.2 | 3 | 1971 / 100 | 3,048 |
 | `veh-iveco-crossway` | Iveco Crossway | city | 12.1 x 2.55 x 3.18 | 2.7 / 8.75 | 2 | 2006 / 60 | 2,676 |
@@ -109,7 +109,19 @@ Fourth batch, `worldBuses4.ts`:
 ### Parameters
 
 Every parameter of the batches is a finish (`finishParams`): it changes colours only, never
-the geometry, and each non-default value is an OpenTTD preset.
+the geometry, and each non-default value is an OpenTTD preset - except the Irisbus Citelis's
+`length` and `fuel` (below).
+
+- **Irisbus Citelis** (a workshop draft): `length` (title "Length") `12` ("12M", 11.99 m, three
+  doors) or `18` ("18M", 17.83 m, articulated with one joint behind the middle axle, four
+  doors, `lodTriangles: 200`); `fuel` (title "Fuel") `cng` (default: the gas tanks under a long
+  rounded fairing on the roof from behind the air conditioner to the rear axle, on the 18M to
+  the joint, and the green CNG label on the tail) or `diesel` (the air conditioner's fairing
+  alone); `livery` `dpo` ("DPO Ostrava", default: white, a blue skirt dipping under the head
+  lamps, the yellow stripe, the black window band and a blue roof edge, from the photographs of
+  Ostrava's CNG fleet), `ratp`, `atm`. The 18M's game variant weighs 16.5 t at 228 kW. It is
+  refined (`detail`, `extras: citelis` in `worldBusRefined.ts`): silver lamp housings, gutters,
+  the fairings drawn as rounded sections ramped down at their ends.
 
 - `livery` (title "Livery"): two operators' colours, the default first, each value's title
   the operator's name, kept verbatim in every language (`text/verbatim.json`): Ribble /

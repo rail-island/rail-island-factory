@@ -650,7 +650,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-van-hool-a330": pax(100, null, { presets: presets(...each("livery", "stib")) }), // approx.
   "proc-vehicle-van-hool-astromega": pax(80, null, { presets: presets(...each("livery", "megabus")) }), // approx.
   "proc-vehicle-vdl-citea": pax(95, null, { presets: presets(...each("livery", "connexxion")) }), // approx.
-  "proc-vehicle-irisbus-citelis": pax(100, null, { presets: presets(...each("livery", "atm")) }), // approx.
+  "proc-vehicle-irisbus-citelis": pax(100, null, { variants: [at({ length: "18" }, { capacity: 150 })], presets: presets(...each("length", "18"), ...each("fuel", "diesel"), ...each("livery", "ratp", "atm")) }), // approx.
   "proc-vehicle-heuliez-gx337": pax(100, null, { presets: presets(...each("livery", "tcl")) }), // approx.
   "proc-vehicle-renault-pr100": pax(100, null, { presets: presets(...each("livery", "tcl")) }), // approx.
   "proc-vehicle-iveco-crossway": pax(60, null, { presets: presets(...each("livery", "postbus")) }), // approx.

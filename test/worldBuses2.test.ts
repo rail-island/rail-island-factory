@@ -14,7 +14,7 @@ import { DESIGNS } from "../generator/generate";
 import { OPENTTD_TABLE } from "../generator/openttdTable";
 import { proceduralId } from "../generator/modelId";
 import { collectTriangles, parseGlb, type Tri } from "../generator/glbTriangles";
-import { coverageCombinations } from "../generator/design";
+import { coverageCombinations, resolveParams } from "../generator/design";
 import { sample } from "./catalogCache";
 import { poseGlb, sampleCount } from "../generator/glbPose";
 
@@ -171,10 +171,16 @@ describe("the later world buses", () => {
   });
 
   it("changes only the colours with a finish parameter", () => {
-    // the specs differ in their colours alone (no build needed: the kit draws from the spec)
+    // the specs differ in their colours alone (no build needed: the kit draws from the spec);
+    // a shape parameter beside them (the Citelis's length and fuel) is held fixed
     for (const b of LATER.filter((x) => x.finishParams?.length)) {
-      const shapes = coverageCombinations(b.params).map((p) => JSON.stringify({ ...b.spec(p), livery: null }));
-      expect(new Set(shapes).size, b.id).toBe(1);
+      const groups = new Map<string, Set<string>>();
+      for (const p of coverageCombinations(b.params)) {
+        const key = JSON.stringify(Object.entries(resolveParams(b.params!, p)).filter(([n]) => !b.finishParams!.includes(n)));
+        if (!groups.has(key)) groups.set(key, new Set());
+        groups.get(key)!.add(JSON.stringify({ ...b.spec(p), livery: null }));
+      }
+      for (const [key, shapes] of groups) expect(shapes.size, `${b.id} ${key}`).toBe(1);
     }
   });
 });
