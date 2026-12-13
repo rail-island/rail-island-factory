@@ -29,6 +29,20 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 158 },
     ],
   },
+  "proc-vehicle-mtr-airport-express": {
+    seats: 60,
+    source: "Wikipedia (MTR Adtranz-CAF EMU): Airport Express E car 60 seats, F/G/H/J cars 64 seats (seats only; the luggage space not counted)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 64 },
+      { params: { unit: "train", cars: "2" }, seats: 120 },
+      { params: { unit: "train", cars: "3" }, seats: 184 },
+      { params: { unit: "train" }, seats: 248 },
+      { params: { unit: "train", cars: "5" }, seats: 312 },
+      { params: { unit: "train", cars: "6" }, seats: 376 },
+      { params: { unit: "train", cars: "7" }, seats: 440 },
+      { params: { unit: "train", cars: "8" }, seats: 504 },
+    ],
+  },
   "proc-vehicle-mtr-m-train": {
     seats: 290,
     source: "MTR: about 2,500 passengers per 8-car train (seats + standing at 6/m2); cab car A ~290, B/C/D ~315",

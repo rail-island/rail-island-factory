@@ -1540,6 +1540,10 @@
   "proc-vehicle-montpellier-citadis": [
     "livery"
   ],
+  "proc-vehicle-mtr-airport-express": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-mtr-m-train": [
     "unit",
     "livery",
