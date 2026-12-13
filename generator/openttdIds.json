@@ -510,6 +510,7 @@
     "proc-vehicle-milan-ventotto": 753,
     "proc-vehicle-mixer-truck": 58,
     "proc-vehicle-montpellier-citadis": 785,
+    "proc-vehicle-mtr-airport-express": 894,
     "proc-vehicle-mtr-m-train": 113,
     "proc-vehicle-muv-69": 56,
     "proc-vehicle-namc-ys11": 577,
@@ -3362,6 +3363,18 @@
       "proc-vehicle-mgb-hge442?": {
         "id": 7862,
         "size": 4
+      },
+      "proc-vehicle-mtr-airport-express?": {
+        "id": 12154,
+        "size": 6
+      },
+      "proc-vehicle-mtr-airport-express?formation=8 cars": {
+        "id": 12166,
+        "size": 32
+      },
+      "proc-vehicle-mtr-airport-express?unit=middleCar": {
+        "id": 12160,
+        "size": 6
       },
       "proc-vehicle-mtr-m-train?": {
         "id": 3952,
