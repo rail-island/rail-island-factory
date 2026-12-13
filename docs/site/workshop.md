@@ -50,6 +50,8 @@ lives in the workshop until somebody confirms it.
   vehicle filed under Czechia, Austria or China that was still a draft - locomotives, units,
   coaches, wagons and the Prague metro (docs/models/czech-modern-trains.md,
   docs/models/austria-trains.md, docs/models/china-trains.md). Their trams stay drafts.
+  The Irisbus Citelis (12M / 18M) and the MTR Airport Express (2026-12,
+  docs/models/mtr-airport-express.md).
 - **A new model starts as a draft**: nothing to do when adding one. It reaches the
   game only once confirmed.
 - **Confirming** a model is adding its id to `ids` in `catalogModels.json` (sorted). Do it
