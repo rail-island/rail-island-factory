@@ -21,6 +21,27 @@ describe("the MTR Airport Express", () => {
     expect(MTR_AIRPORT_EXPRESS.cabFace).toBeDefined();
   });
 
+  it("has light blue glass, a wiper upright on each side pane and the white board halfway up the centre pane", () => {
+    const face = MTR_AIRPORT_EXPRESS.cabFace!;
+    const pal = MTR_AIRPORT_EXPRESS.liveries.airportExpress!.palette;
+    // the glass is light: its colour's lightness well above the dark mask's
+    const light = (hex: string) => parseInt(hex.slice(1, 3), 16) + parseInt(hex.slice(3, 5), 16) + parseInt(hex.slice(5, 7), 16);
+    for (const k of ["screen", "glass"]) expect(light(pal[k]!.color!)).toBeGreaterThan(3 * 0x70);
+    // two wipers, each a narrow upright strip over most of its side pane's height (0.66 .. 1.28 across)
+    const wipers = face.decals!.filter((x) => x.mat === "wiper");
+    expect(wipers).toHaveLength(2);
+    for (const w of wipers) {
+      const lats = w.pts.map(([l]) => Math.abs(l)), ys = w.pts.map(([, y]) => y);
+      expect(Math.min(...lats)).toBeGreaterThan(0.66);
+      expect(Math.max(...lats) - Math.min(...lats)).toBeLessThan(0.1);
+      expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThan(1.0);
+    }
+    // the destination board centred on the centre pane (1.62 .. 3.02 high)
+    const board = face.decals!.find((x) => x.mat === "display")!;
+    const ys = board.pts.map(([, y]) => y);
+    expect((Math.min(...ys) + Math.max(...ys)) / 2).toBeCloseTo((1.62 + 3.02) / 2, 1);
+  });
+
   it("draws every car 3.1 m wide, in budget, without z-fighting", () => {
     for (const unit of ["endCar", "middleCar"]) {
       const glb = d.build({ unit }).toGlb(unit);

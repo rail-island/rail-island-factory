@@ -17,6 +17,7 @@
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
+import type { MaterialSpec } from "./meshBuilder.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
@@ -89,15 +90,20 @@ export const AEL_FACE: SeriesCabFace = {
     { mat: "white", pts: disc(0, 1.29, 0.15), fine: 2 },
     { mat: "red", pts: rect(-0.02, 0.02, 1.18, 1.4), fine: 2 },
     { mat: "red", pts: rect(-0.1, 0.1, 1.27, 1.31), fine: 2 },
-    // the destination blind across the foot of the centre pane
-    { mat: "display", pts: rect(-0.42, 0.42, 1.68, 1.84), fine: 2 },
+    // the white destination board halfway up the centre pane (photo-e101)
+    { mat: "display", pts: rect(-0.4, 0.4, 2.2, 2.44), fine: 2 },
+    // a wiper on each side pane, parked upright along its inner edge by the pillar: the blade and
+    // its arm as one dark strip over most of the pane's height (photo-e101)
+    { mat: "wiper", pts: rect(0.72, 0.76, 1.7, 2.92), fine: 2 },
+    { mat: "wiper", pts: rect(-0.76, -0.72, 1.7, 2.92), fine: 2 },
   ],
   panes: [],
   lodGlass: { hw: 1.2, y: [SCREEN[0], SCREEN[1]] },
   lamps: [[0.9, 1.29, 0.1, "lampHead"], [-0.9, 1.29, 0.1, "lampHead"], [1.2, 1.29, 0.08, "lampRed"], [-1.2, 1.29, 0.08, "lampRed"]],
-  // a wiper on each side pane, parked upright
-  wipers: [[[0.95, 1.7], [1.05, 2.55]], [[-0.95, 1.7], [-1.05, 2.55]]],
 };
+
+/** The light blue glass of every window, the windscreens included. */
+const AEL_GLASS: MaterialSpec = { color: "#86aac4", metallic: 0.3, roughness: 0.08, glass: true };
 
 /** Where the cab's blue ends on the E car's side, behind the tip, and the chevrons there. */
 const BLUE_END = 6.2;
@@ -105,8 +111,10 @@ const AEL_LIVERY: ShinkansenLivery = {
   title: "Airport Express", number: "E101",
   palette: {
     blue: c("#1f63c4", 0.3), silver: c("#d7dbdc", 0.35), teal: c("#11a39a", 0.35), white: c("#f2f3f1", 0.35), red: c("#b5172b", 0.35),
-    roofG: c("#3b3f45", 0.6), skirtG: c("#3a3d41", 0.7), cabMask: c("#15181c", 0.25), screen: { color: "#1f2a35", metallic: 0.3, roughness: 0.08, glass: true },
-    lampBox: c("#202328", 0.3), display: c("#d9dcd8", 0.4),
+    roofG: c("#3b3f45", 0.6), skirtG: c("#3a3d41", 0.7), cabMask: c("#15181c", 0.25),
+    // light blue glass in the windscreens and the side windows (photo-e101)
+    screen: AEL_GLASS, glass: AEL_GLASS,
+    lampBox: c("#202328", 0.3), display: c("#e8ebe8", 0.4), wiper: c("#0d0f11", 0.5),
   },
   bands: [[0, SILVER_TOP, "silver"], [SILVER_TOP, TEAL_TOP, "teal"], [TEAL_TOP, WHITE_TOP, "white"], [WHITE_TOP, 9, "blue"]],
   roof: "roofG", skirt: "skirtG",

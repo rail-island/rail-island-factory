@@ -34,7 +34,9 @@ The glass-fibre bonnet is a cab face (seriesCab.ts) 2.2 m deep from its tip to t
 blue bumper standing out at the bottom with its front 0.85 m up, the red band with the MTR emblem
 between the lamp clusters (head lamp inboard, red tail lamp outboard), and above it the black mask
 holding three windscreen panes - the centre pane and two side panes wrapping round the corners -
-raked about 25 degrees back to the dark roof cap. The crew door with its tall window stands right
+raked about 25 degrees back to the dark roof cap. A wiper stands upright on each side pane along its
+inner edge by the pillar, and the white destination board sits halfway up the centre pane. The glass,
+the windscreens and the side windows alike, is light blue (the second draft, photo-e101). The crew door with its tall window stands right
 behind the bonnet.
 
 The livery is the current one: the deep blue upper body with the windows in it, a white line and a
@@ -52,7 +54,8 @@ the stripe.
 
 ## Tests
 
-`test/mtrAirportExpress.test.ts`: the default unit, the train lengths and the published lengths
+`test/mtrAirportExpress.test.ts`: the default unit, the light glass with its wipers and the board's
+place on the centre pane, the train lengths and the published lengths
 (184.2 m for eight), the width in the UIC gauge, the triangle budget, no coplanar faces on every car,
 the train's length over the couplers and the distant model's budget. `test/pantographs.test.ts`
 checks the pantograph folded and raised at the game's wire.
