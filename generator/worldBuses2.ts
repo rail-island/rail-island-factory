@@ -9,7 +9,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
-import { coach, doubleDeck, highFloor, lowFloor, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
+import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
 /** A livery parameter: its values (the default first), each an operator's name, a proper noun. */
 export const liveryParam = (...values: Array<[string, string]>): readonly ParamSpec[] => [{
@@ -216,20 +216,59 @@ export function citeaSpec(p?: ParamValues): WorldBusSpec {
   });
 }
 
-export const CITELIS_PARAMS = liveryParam(["ratp", "RATP"], ["atm", "ATM Milano"]);
+/**
+ * The Irisbus Citelis (assets/irisbus-citelis/): the 12M and the articulated 18M, each
+ * with the diesel engine or on CNG, its gas tanks under a long fairing on the roof
+ * (a CNG label on the tail). DPO Ostrava's white, blue and yellow (the photographs of
+ * its CNG fleet), RATP's and ATM Milano's.
+ */
+export const CITELIS_PARAMS: readonly ParamSpec[] = [
+  { name: "length", title: "Length", default: "12", values: [{ value: "12", title: "12M" }, { value: "18", title: "18M" }] },
+  { name: "fuel", title: "Fuel", default: "cng", values: [{ value: "cng", title: "CNG" }, { value: "diesel", title: "Diesel" }] },
+  ...liveryParam(["dpo", "DPO Ostrava"], ["ratp", "RATP"], ["atm", "ATM Milano"]),
+];
 
 export function citelisSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(CITELIS_PARAMS, p);
+  const long = v.length === "18";
+  const cng = v.fuel === "cng";
   const l = pick(CITELIS_PARAMS, {
-    ratp: { body: "#e9ecea", skirt: "#00a88f", band: "#15181c", pod: "#e9ecea" },
-    atm: { body: "#f2a900", skirt: "#3c3c3c", band: "#15181c", pod: "#f2a900" },
+    dpo: { body: "#f3f4f1", skirt: "#1f6cc4", stripe: "#f2b21b", band: "#15181c", pod: "#eef0ee", edge: "#1f6cc4" },
+    // (no stripe: the skirt's colour fills it, so every livery paints the same bands)
+    ratp: { body: "#e9ecea", skirt: "#00a88f", stripe: "#00a88f", band: "#15181c", pod: "#e9ecea", edge: "#e9ecea" },
+    atm: { body: "#f2a900", skirt: "#3c3c3c", stripe: "#3c3c3c", band: "#15181c", pod: "#f2a900", edge: "#f2a900" },
   }, p);
-  return lowFloor({
-    length: 12.0, height: 3.0,
-    axles: [{ at: 2.75 }, { at: 8.65, drive: true }],
-    doors: [[0.3, 1.6], [5.1, 6.4], [9.9, 11.2]],
-    livery: l, rake: 0.2,
-    roof: [[2.6, 4.8, 0.85, 3.25, "pod"]],
+  // 11.99 m, 2.71 + 6.12 m; the 18M 17.83 m, 2.71 + 5.355 + 6.575 m (the City Bus's figures, approx.)
+  const length = long ? 17.83 : 11.99;
+  const L = length + 1;
+  const base = lowFloor({
+    length, width: 2.5, height: 3.0,
+    axles: long ? [{ at: 2.71 }, { at: 8.065 }, { at: 14.64, drive: true }] : [{ at: 2.71 }, { at: 8.83, drive: true }],
+    doors: long ? [[0.25, 1.55], [5.2, 6.5], [10.25, 11.55], [15.65, 16.95]] : [[0.25, 1.55], [5.25, 6.55], [9.85, 11.15]],
+    ...(long ? { bodies: twoBodies(length, 9.55) } : {}),
+    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2", housing: "#b9bec4" }, rake: 0.2,
+    // (photographs) the skirt up to 0.84 m on the sides, the stripe over it, white up to
+    // the windows' sills at 1.3 m; across the nose the skirt dips to 0.62 m under the lamps
+    paint: [
+      [-1, L, 0.27, 0.62, "skirt"],
+      [0.3, L, 0.62, 0.84, "skirt"],
+      [0.3, L, 0.84, 0.9, "stripe"],
+      [-1, 0.3, 0.62, 0.68, "stripe"],
+      [0.3, length - 0.2, 1.24, 2.81, "band"],
+      [-1, 0.3, 1.06, 2.81, "band"],
+      [-1, length - 0.2, 2.81, 2.9, "edge"],
+    ],
   });
+  return {
+    ...base,
+    pane: { ...base.pane, glass: [1.3, base.eave - 0.12] },
+    screen: { ...base.screen, y0: 1.12 },
+    lamps: { kind: "corner", y0: 0.56, y1: 0.96, w: 0.5 },
+    grille: [0.99, 1.03, 0.42],
+    finish: { bumper: null, badge: { y: 0.6, r: 0.07 }, wipers: [[-1.0, 1.02, 6], [0.04, 1.02, 6]] },
+    detail: true,
+    extras: (c, s) => refined.citelis(c, s, { long, cng }),
+  };
 }
 
 export const GX337_PARAMS = liveryParam(["ratp", "RATP"], ["tcl", "TCL Lyon"]);
@@ -479,7 +518,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-van-hool-a330", title: "Van Hool A330", spec: a330Spec, build: vanHoolA330, buildLod: vanHoolA330Lod, params: A330_PARAMS, finishParams: ["livery"], game: g(11.0, 191, 80), references: "van-hool-a330" },
   { id: "veh-van-hool-astromega", title: "Van Hool TX Astromega", spec: astromegaSpec, build: vanHoolAstromega, buildLod: vanHoolAstromegaLod, params: ASTROMEGA_PARAMS, finishParams: ["livery"], game: g(19.0, 375, 100), references: "van-hool-astromega" },
   { id: "veh-vdl-citea", title: "VDL Citea", spec: citeaSpec, build: vdlCitea, buildLod: vdlCiteaLod, params: CITEA_PARAMS, finishParams: ["livery"], game: g(10.5, 210, 80), references: "vdl-citea" },
-  { id: "veh-irisbus-citelis", title: "Irisbus Citelis", spec: citelisSpec, build: irisbusCitelis, buildLod: irisbusCitelisLod, params: CITELIS_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "irisbus-citelis" },
+  { id: "veh-irisbus-citelis", title: "Irisbus Citelis", spec: citelisSpec, build: irisbusCitelis, buildLod: irisbusCitelisLod, params: CITELIS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 213, 80, [{ params: { length: "18" }, weight: 16.5, power: 228 }]), references: "irisbus-citelis" },
   { id: "veh-heuliez-gx337", title: "Heuliez GX 337", spec: gx337Spec, build: heuliezGx337, buildLod: heuliezGx337Lod, params: GX337_PARAMS, finishParams: ["livery"], game: g(11.5, 213, 80), references: "heuliez-gx337" },
   { id: "veh-renault-pr100", title: "Renault PR100", spec: pr100Spec, build: renaultPr100, buildLod: renaultPr100Lod, params: PR100_PARAMS, finishParams: ["livery"], game: g(10.0, 154, 75), references: "renault-pr100" },
   { id: "veh-iveco-crossway", title: "Iveco Crossway", spec: crosswaySpec, build: ivecoCrossway, buildLod: ivecoCrosswayLod, params: CROSSWAY_PARAMS, finishParams: ["livery"], game: g(11.5, 265, 100), references: "iveco-crossway" },

@@ -10,7 +10,7 @@
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { endBadge, endBar, endLamp, endLettering, endPoint, endSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
+import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -677,4 +677,69 @@ export const tatra500: Extras = (c, s) => {
     for (let i = 0; i < 3; i++) endSlab(m, "chrome", c.frame, 1, -0.62 + i * 0.06, 0.62 - i * 0.06, 0.56 + i * 0.09, 0.585 + i * 0.09, 0.024);
   });
   serviceFlaps(c, s);
+};
+
+/** A rounded roof fairing's cross-section (z, y): `half` wide each way from `y0` up to `top`, its upper edges rounded by `r`. */
+function fairingSection(half: number, y0: number, top: number, r: number): Ring {
+  const out: Ring = [[-half, y0], [half, y0]];
+  for (let i = 0; i <= 3; i++) {
+    const a = (i / 3) * (Math.PI / 2);
+    out.push([half - r + r * Math.cos(a), top - r + r * Math.sin(a)]);
+  }
+  for (let i = 0; i <= 3; i++) {
+    const a = Math.PI / 2 + (i / 3) * (Math.PI / 2);
+    out.push([-half + r + r * Math.cos(a), top - r + r * Math.sin(a)]);
+  }
+  return out;
+}
+
+/**
+ * A roof fairing over u0..u1 (metres from the nose): a rounded section `half` wide each
+ * way up to `top`, sunk into the roof, sloping down over `ramp` at both ends to a low
+ * lip. Noted for the distant model as a box.
+ */
+function roofFairing(c: CityCtx, s: WorldBusSpec, group: string, u0: number, u1: number, half: number, top: number, ramp: number, mat: string): void {
+  const [xa, xb] = [c.x(u1), c.x(u0)];
+  const y0 = s.height - 0.08;
+  c.d.roofItem(xa, xb, -half, half, y0, top, mat);
+  c.d.fit(group, (xa + xb) / 2, () => {
+    const m = c.m();
+    const full = fairingSection(half, y0, top, 0.14);
+    const lip = fairingSection(half - 0.12, y0, s.height + 0.05, 0.04);
+    m.sweep(mat, "x", full, xa + ramp, full, xb - ramp, false);
+    m.sweep(mat, "x", lip, xa, full, xa + ramp);
+    m.sweep(mat, "x", full, xb - ramp, lip, xb);
+  });
+}
+
+/**
+ * Irisbus Citelis: the air conditioner's fairing over the driver and the front doors, on
+ * CNG the long fairing over the gas tanks behind it (to the joint on the 18M), the
+ * 18M's rear section's conditioner, the CNG label on the tail, gutters.
+ */
+export const citelis = (c: CityCtx, s: WorldBusSpec, o: { long: boolean; cng: boolean }): void => {
+  roofFairing(c, s, "air conditioning", 0.9, 2.6, 0.82, s.height + 0.2, 0.35, "pod");
+  if (o.cng) roofFairing(c, s, "gas tanks", 3.1, o.long ? 9.0 : 9.7, 1.1, s.height + 0.32, 0.5, "pod");
+  if (o.long) roofFairing(c, s, "air conditioning", 10.6, 12.4, 0.82, s.height + 0.2, 0.35, "pod");
+  gutters(c, s, s.eave - 0.14);
+  // (photographs) the head lamps' housings are silver, not dark: laid over the cluster's
+  // dark back, under its lenses and indicator
+  const l = s.lamps;
+  const w = l.w ?? 0.36;
+  c.d.fit("lamp housings", c.nose, () => {
+    for (const sd of [-1, 1]) {
+      const zo = sd * (c.hw - 0.07);
+      const zi = zo - sd * w;
+      endSlab(c.m(), "housing", c.frame, 1, Math.min(zi, zo) - 0.015, Math.max(zi, zo) + 0.015, l.y0 - 0.015, l.y1 + 0.015, 0.012);
+    }
+  });
+  if (o.cng) {
+    // the CNG label: a green diamond with its white lettering, right of the plate
+    c.d.fit("cng label", c.tail, () => {
+      const m = c.m();
+      const [zc, yc] = [0.6, 0.86];
+      endShape(m, "cngGreen", c.frame, -1, [[zc, yc - 0.1], [zc + 0.13, yc], [zc, yc + 0.1], [zc - 0.13, yc]], 0.016);
+      endLettering(m, c.frame, -1, zc - 0.07, zc + 0.07, yc - 0.018, 0.036, 0.022, "white");
+    });
+  }
 };

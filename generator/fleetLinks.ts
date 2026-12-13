@@ -753,6 +753,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-irisbus-citelis": [
     { title: "Wikipedia: Irisbus Citelis", url: "https://en.wikipedia.org/wiki/Irisbus_Citelis" },
     { title: "Wikimedia Commons: VER Ennepetal Irisbus Citelis 100 8033.jpg", url: "https://commons.wikimedia.org/wiki/File:VER_Ennepetal_Irisbus_Citelis_100_8033.jpg" },
+    { title: "Wikimedia Commons: Svinov mosty dolní zastávka, městský autobus.jpg", url: "https://commons.wikimedia.org/wiki/File:Svinov_mosty_doln%C3%AD_zast%C3%A1vka,_m%C4%9Bstsk%C3%BD_autobus.jpg" },
+    { title: "Wikimedia Commons: Irisbus Citelis 12M CNG 219, Pardubice, nábřeží Závodu míru.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_12M_CNG_219,_Pardubice,_n%C3%A1b%C5%99e%C5%BE%C3%AD_Z%C3%A1vodu_m%C3%ADru.jpg" },
+    { title: "Wikimedia Commons: Irisbus Citelis 18 CNG in Strasbourg.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_18_CNG_in_Strasbourg.jpg" },
+    { title: "Wikimedia Commons: Irisbus Citelis 18 of Arriva in Prague.JPG", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_18_of_Arriva_in_Prague.JPG" },
   ],
   "proc-vehicle-irizar-i8": [
     { title: "Wikimedia Commons: Irizar i4.jpg", url: "https://commons.wikimedia.org/wiki/File:Irizar_i4.jpg" },
