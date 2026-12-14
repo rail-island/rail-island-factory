@@ -65,8 +65,6 @@ export interface PlatformTypeData {
   railDistance: number;
   /** The deck's top above the track's base level. */
   deckHeight: number;
-  /** The steepest track grade (percent) the platform may follow. */
-  maxGrade: number;
 }
 
 /** The deck's top above the rail bed, the same as a station's platforms. */
@@ -78,16 +76,16 @@ export const MIN_LENGTH = 30;
 /** Nothing over a track may come lower: the station's loading gauge (PLATFORM_HEIGHT + ROOF_HEIGHT). */
 export const GAUGE_HEIGHT = 12.5;
 
-function meta(sideWidth: number, islandWidth: number, maxGrade: number): PlatformTypeData {
-  return { sideWidth, islandWidth, edgeOffset: EDGE_OFFSET, railDistance: islandWidth + 2 * EDGE_OFFSET, deckHeight: DECK_HEIGHT, maxGrade };
+function meta(sideWidth: number, islandWidth: number): PlatformTypeData {
+  return { sideWidth, islandWidth, edgeOffset: EDGE_OFFSET, railDistance: islandWidth + 2 * EDGE_OFFSET, deckHeight: DECK_HEIGHT };
 }
 
 /** In picker order: the plain concrete platform and the steel canopy are a FREE account's. */
 export const TYPE_META: Record<string, PlatformTypeData> = {
-  concrete: meta(4, 6, 3),
-  canopy: meta(5, 8, 3),
-  heritage: meta(6, 10, 2),
-  glass_shelters: meta(5, 8, 3),
+  concrete: meta(4, 6),
+  canopy: meta(5, 8),
+  heritage: meta(6, 10),
+  glass_shelters: meta(5, 8),
 };
 
 /** The types, in picker order. */

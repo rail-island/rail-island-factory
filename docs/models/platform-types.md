@@ -2,8 +2,8 @@
 
 **Covers** - the `platform` set: the rail platforms the game lays along existing track as
 station parts, the path frame they are drawn in, side platforms and islands, the
-measurements the game builds with (widths, edge offset, rail distance, deck height, max
-grade), the four types, the gauge rule, walkways, the budget, the pins and the site preview.
+measurements the game builds with (widths, edge offset, rail distance, deck
+height), the four types, the gauge rule, walkways, the budget, the pins and the site preview.
 **Code** - `generator/sets/platform.ts`, `generator/previews/platforms.ts`,
 `generator/sets/registry.ts` (the `platform` entry), `generator/tokenPrices.ts`,
 `generator/sets/pinCases.ts`, `test/sets.test.ts`, `test/setPins.test.ts`, `test/previews.test.ts`
@@ -48,18 +48,19 @@ A `detail` flag marks near-only pieces the far level drops.
 | `edgeOffset` | a track's centre to the platform edge: 4, half a station's rail row, so trains clear it as in a station |
 | `railDistance` | the two tracks' centres apart on a two-rail platform: `islandWidth + 2 * edgeOffset` |
 | `deckHeight` | the deck's top above the track's base (1.75) |
-| `maxGrade` | the steepest grade (percent) of track the platform may follow |
+
+There is no steepest grade: a platform follows its track at any grade a rail may have.
 
 `MIN_LENGTH` (30) is the shortest platform the game builds; there is no longest.
 
 ## The types
 
-| Type | Side / island | Grade | What it is |
-|---|---|---|---|
-| `concrete` | 4 / 6 | 3% | bare concrete deck, coping, safety line, tactile strip, lamps, benches, bins, name signs (FREE) |
-| `canopy` | 5 / 8 | 3% | the concrete deck with a flat steel canopy over its middle on a row of columns (FREE) |
-| `heritage` | 6 / 10 | 2% | brick paving under a timber canopy on cast-iron posts, dagger-board valance, hanging lamps |
-| `glass_shelters` | 5 / 8 | 3% | glazed waiting shelters with white roofs along the furniture strip, tall lamps |
+| Type | Side / island | What it is |
+|---|---|---|
+| `concrete` | 4 / 6 | bare concrete deck, coping, safety line, tactile strip, lamps, benches, bins, name signs (FREE) |
+| `canopy` | 5 / 8 | the concrete deck with a flat steel canopy over its middle on a row of columns (FREE) |
+| `heritage` | 6 / 10 | brick paving under a timber canopy on cast-iron posts, dagger-board valance, hanging lamps |
+| `glass_shelters` | 5 / 8 | glazed waiting shelters with white roofs along the furniture strip, tall lamps |
 
 The game's FREE accounts have the first two; the others are collected like station types and
 priced in `generator/tokenPrices.ts`.
