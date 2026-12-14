@@ -1902,6 +1902,15 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: 47-es villamos (4281) 2.jpg", url: "https://commons.wikimedia.org/wiki/File:47-es_villamos_(4281)_2.jpg" },
     { title: "Wikimedia Commons: Budapest Tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Budapest_Tram.jpg" },
   ],
+  "proc-vehicle-tedom-c12": [
+    { title: "Wikipedia (cs): TEDOM C 12", url: "https://cs.wikipedia.org/wiki/TEDOM_C_12" },
+    { title: "Wikimedia Commons: Tedom bus, Liberec - n\u00b0612 CNG.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_bus,_Liberec_-_n%C2%B0612_CNG.JPG" },
+    { title: "Wikimedia Commons: Liberec, autobus Tedom u n\u00e1dra\u017e\u00ed.jpg", url: "https://commons.wikimedia.org/wiki/File:Liberec,_autobus_Tedom_u_n%C3%A1dra%C5%BE%C3%AD.jpg" },
+    { title: "Wikimedia Commons: Jablonec nad Nisou, Pra\u017esk\u00e1, autobus v zast\u00e1vce Pra\u017esk\u00e1.jpg", url: "https://commons.wikimedia.org/wiki/File:Jablonec_nad_Nisou,_Pra%C5%BEsk%C3%A1,_autobus_v_zast%C3%A1vce_Pra%C5%BEsk%C3%A1.jpg" },
+    { title: "Wikimedia Commons: Tedom C 12 G Bratislava, Nov\u00fd most.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_C_12_G_Bratislava,_Nov%C3%BD_most.JPG" },
+    { title: "Wikimedia Commons: Tedom C 12 G Bratislava, Nov\u00fd most - 2012.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_C_12_G_Bratislava,_Nov%C3%BD_most_-_2012.JPG" },
+    { title: "Wikimedia Commons: Back of a Tedom bus, Liberec - n\u00b0613.JPG", url: "https://commons.wikimedia.org/wiki/File:Back_of_a_Tedom_bus,_Liberec_-_n%C2%B0613.JPG" },
+  ],
   "proc-vehicle-tesla-semi": [
     { title: "Wikipedia: Tesla Semi", url: "https://en.wikipedia.org/wiki/Tesla_Semi" },
     { title: "Wikimedia Commons: Tesla Semi 5.jpg", url: "https://commons.wikimedia.org/wiki/File:Tesla_Semi_5.jpg" },

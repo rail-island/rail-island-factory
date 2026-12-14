@@ -368,6 +368,69 @@ export function sm11Spec(p?: ParamValues): WorldBusSpec {
   }), detail: true, extras: refined.sm11 };
 }
 
+/**
+ * The TEDOM C 12 (assets/tedom-c12/): TEDOM's low-floor city bus of 2007-2012, built in
+ * Trebic on the Kronos 123: low floor the whole length, three double doors, the engine in
+ * a tower in the right rear corner. The C 12 G (default) carries its CNG bottles on the
+ * roof under one long fairing behind the air conditioner; the diesel C 12 D has the
+ * conditioner alone. DPMLJ Liberec's cream with the green roof and the yellow and green
+ * lines along the skirt, Jablonec's plain white and DPB Bratislava's red with the white
+ * roof and the coloured squares over the wheels (the photographs).
+ */
+export const C12_PARAMS: readonly ParamSpec[] = [
+  { name: "livery", title: "Livery", default: "liberec", values: [{ value: "liberec", title: "DPMLJ Liberec" }, { value: "jablonec", title: "DPMLJ Jablonec" }, { value: "bratislava", title: "DPB Bratislava" }] },
+  { name: "fuel", title: "Fuel", default: "cng", values: [{ value: "cng", title: "CNG" }, { value: "diesel", title: "Diesel" }] },
+];
+
+export function c12Spec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(C12_PARAMS, p);
+  const cng = v.fuel === "cng";
+  const l = pick(C12_PARAMS, {
+    liberec: { body: "#eeece2", skirt: "#14725c", stripe: "#f2c21b", nose: "#5c6166", band: "#15181c", pod: "#14725c", cool: "#eeece2", sqA: "#eeece2", sqB: "#eeece2", sqC: "#eeece2" },
+    jablonec: { body: "#f3f4f2", skirt: "#f3f4f2", stripe: "#f3f4f2", nose: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", cool: "#f3f4f2", sqA: "#f3f4f2", sqB: "#f3f4f2", sqC: "#f3f4f2" },
+    bratislava: { body: "#d8262b", skirt: "#d8262b", stripe: "#d8262b", nose: "#d8262b", band: "#15181c", pod: "#ecebe6", cool: "#d8262b", sqA: "#3d8fd6", sqB: "#f4f4f2", sqC: "#e9b21c" },
+  }, p);
+  // 12.03 x 2.55 m, wheelbase 6.02 m, front overhang 2.61 m, 3.35 m high over the CNG
+  // fairing (Czech Wikipedia); the body about 3.0 m. Doors (side views): ahead of the front
+  // axle, in the middle and behind the rear axle, the engine tower behind the last.
+  const length = 12.03;
+  const L = length + 1;
+  const height = 3.0;
+  const eave = height - 0.13;
+  const base = lowFloor({
+    length, width: 2.55, height,
+    axles: [{ at: 2.61 }, { at: 8.63, drive: true }],
+    doors: [[0.25, 1.5], [4.75, 6.0], [9.25, 10.45]],
+    // the windscreen nearly upright, a little raked under the display's cap
+    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2" }, rake: 0.15,
+    // (photographs) Liberec: a green skirt with a yellow line over it, the nose dark grey
+    // under the lamps; every livery: the black window band, the windscreen's surround
+    // black up to the cap. Bratislava: coloured squares over the rear wheels' arches.
+    paint: [
+      [-1, 0.3, 0.27, 0.74, "nose"],
+      [0.3, L, 0.27, 0.46, "skirt"],
+      [0.3, L, 0.46, 0.56, "stripe"],
+      [0.3, length - 0.25, 1.08, eave - 0.06, "band"],
+      [-1, 0.3, 1.1, eave - 0.06, "band"],
+      // (body-coloured on the other liveries, so every livery paints the same bands)
+      [7.45, 7.7, 0.7, 0.95, "sqA"], [7.75, 7.95, 0.95, 1.15, "sqB"], [7.15, 7.4, 0.95, 1.15, "sqC"],
+      [9.95, 10.2, 0.6, 0.85, "sqB"], [10.6, 10.85, 0.75, 1.0, "sqA"], [10.9, 11.15, 0.5, 0.75, "sqC"],
+      [11.25, 11.5, 0.85, 1.05, "sqB"], [11.55, 11.8, 0.6, 0.85, "sqA"],
+    ],
+  });
+  return {
+    ...base,
+    pane: { ...base.pane, glass: [1.12, base.eave - 0.12] },
+    screen: { ...base.screen, y0: 1.0 },
+    lamps: { kind: "corner", y0: 0.58, y1: 0.78, w: 0.42 },
+    grille: [0.84, 0.92, 0.42],
+    back: { ...base.back, window: [1.95, base.eave - 0.35, 0.9] },
+    finish: { bumper: null, badge: { y: 0.66, r: 0.06 }, wipers: [[-1.0, 1.04, 6], [0.04, 1.04, 6]] },
+    detail: true,
+    extras: (c, s) => refined.tedomC12(c, s, { cng }),
+  };
+}
+
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);
 
 export function nb12Spec(p?: ParamValues): WorldBusSpec {
@@ -488,6 +551,8 @@ export function solarisUrbino12e(p?: ParamValues): MeshBuilder { return worldBus
 export function solarisUrbino12eLod(p?: ParamValues): MeshBuilder { return worldBusLod(urbino12eSpec(p)); }
 export function karosaSm11(p?: ParamValues): MeshBuilder { return worldBus(sm11Spec(p)); }
 export function karosaSm11Lod(p?: ParamValues): MeshBuilder { return worldBusLod(sm11Spec(p)); }
+export function tedomC12(p?: ParamValues): MeshBuilder { return worldBus(c12Spec(p)); }
+export function tedomC12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(c12Spec(p)); }
 export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec(p)); }
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
 export function ikarus55(): MeshBuilder { return worldBus(ikarus55Spec()); }
@@ -525,6 +590,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-irizar-i8", title: "Irizar i8", spec: i8Spec, build: irizarI8, buildLod: irizarI8Lod, params: I8_PARAMS, finishParams: ["livery"], game: g(14.5, 375, 100), references: "irizar-i8" },
   { id: "veh-solaris-urbino-12e", title: "Solaris Urbino 12 Electric", spec: urbino12eSpec, build: solarisUrbino12e, buildLod: solarisUrbino12eLod, params: URBINO12E_PARAMS, finishParams: ["livery"], game: g(13.0, 160, 70), references: "solaris-urbino-12e" },
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
+  { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },
   { id: "veh-laz-695", title: "LAZ-695", spec: laz695Spec, build: laz695, buildLod: laz695Lod, game: g(7.4, 110, 70), references: "laz-695" },

@@ -831,6 +831,7 @@
     "proc-vehicle-tatra-t4": 723,
     "proc-vehicle-tatra-t5c5": 725,
     "proc-vehicle-tatra-t6": 92,
+    "proc-vehicle-tedom-c12": 895,
     "proc-vehicle-tesla-semi": 413,
     "proc-vehicle-tgv": 111,
     "proc-vehicle-tgv-duplex": 114,
@@ -6905,6 +6906,22 @@
       "proc-vehicle-tatra-t6?": {
         "id": 672,
         "size": 16
+      },
+      "proc-vehicle-tedom-c12?": {
+        "id": 3458,
+        "size": 4
+      },
+      "proc-vehicle-tedom-c12?fuel=diesel": {
+        "id": 3470,
+        "size": 4
+      },
+      "proc-vehicle-tedom-c12?livery=bratislava": {
+        "id": 3466,
+        "size": 4
+      },
+      "proc-vehicle-tedom-c12?livery=jablonec": {
+        "id": 3462,
+        "size": 4
       },
       "proc-vehicle-tesla-semi?": {
         "id": 1528,
