@@ -755,6 +755,11 @@
   "proc-vehicle-convair-880": [
     "livery"
   ],
+  "proc-vehicle-cp-2300": [
+    "unit",
+    "cars",
+    "livery"
+  ],
   "proc-vehicle-cr-25t-coach": [
     "unit",
     "livery"

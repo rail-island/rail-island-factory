@@ -29,6 +29,16 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 158 },
     ],
   },
+  "proc-vehicle-cp-2300": {
+    seats: 205,
+    source: "CP (Série CP 2300 / 2400): 862 places a four-car unit, 308 seated and 554 standing; split here as 205 a motor car and 226 a trailer",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 226 },
+      { params: { unit: "train", cars: "2" }, seats: 410 },
+      { params: { unit: "train", cars: "3" }, seats: 636 },
+      { params: { unit: "train" }, seats: 862 },
+    ],
+  },
   "proc-vehicle-mtr-airport-express": {
     seats: 60,
     source: "Wikipedia (MTR Adtranz-CAF EMU): Airport Express E car 60 seats, F/G/H/J cars 64 seats (seats only; the luggage space not counted)",
