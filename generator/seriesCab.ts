@@ -110,6 +110,8 @@ export interface SeriesCabFace {
   texts?: ReadonlyArray<{ text: string; lat: number; y: number; h: number; mat: string }>;
   /** The face's depth reshaped across it (cabNose.ts `reshape`; the distant model keeps the plain slices): a canopy, grooves and wing edges. */
   reshape?: (lat: number, y: number, d: number) => number;
+  /** The face's and corners' lateral position reshaped (cabNose.ts `relat`): a recess in the cab's side. */
+  relat?: (lat: number, y: number, d: number, hw: number) => number;
 }
 
 /** The body's half widths by height ([y, half width], ascending, crown last), from its own section at d. */
@@ -271,7 +273,7 @@ export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: n
   const n = new CabNose(m, {
     ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
     base: p.face[0]?.[2] ?? p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), capTop: p.roof, capBottom: p.skirt,
-    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
+    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.relat ? { relat: f.relat } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
   });
   const id = faceId(f);
   const skin = cached(SKINS, `${id}|${skinKey([e, xTip, half, p])}`, () => {

@@ -514,6 +514,7 @@
     "proc-vehicle-mtr-m-train": 113,
     "proc-vehicle-muv-69": 56,
     "proc-vehicle-namc-ys11": 577,
+    "proc-vehicle-nankai-50000": 895,
     "proc-vehicle-nas-flat-wagon": 19,
     "proc-vehicle-ncrtc-namo-bharat": 288,
     "proc-vehicle-neoplan-cityliner": 451,
@@ -3407,6 +3408,18 @@
       "proc-vehicle-muv-69?": {
         "id": 2176,
         "size": 16
+      },
+      "proc-vehicle-nankai-50000?": {
+        "id": 12198,
+        "size": 6
+      },
+      "proc-vehicle-nankai-50000?formation=6 cars": {
+        "id": 12210,
+        "size": 32
+      },
+      "proc-vehicle-nankai-50000?unit=middleCar": {
+        "id": 12204,
+        "size": 6
       },
       "proc-vehicle-nas-flat-wagon?": {
         "id": 944,

@@ -314,6 +314,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-lu-1938-stock": [{ title: "Wikipedia: London Underground 1938 Stock", url: "https://en.wikipedia.org/wiki/London_Underground_1938_Stock" }],
   "proc-vehicle-mgb-hge442": [{ title: "Wikipedia: HGe 4/4 II", url: "https://en.wikipedia.org/wiki/HGe_4/4_II" }],
   "proc-vehicle-mtr-airport-express": [{ title: "Wikipedia: MTR Adtranz-CAF EMU", url: "https://en.wikipedia.org/wiki/MTR_Adtranz-CAF_EMU" }],
+  "proc-vehicle-nankai-50000": [{ title: "Wikipedia: Nankai 50000 series", url: "https://en.wikipedia.org/wiki/Nankai_50000_series" }],
   "proc-vehicle-ncrtc-namo-bharat": [{ title: "Wikipedia: Namo Bharat", url: "https://en.wikipedia.org/wiki/Namo_Bharat" }],
   "proc-vehicle-ns-1100": [{ title: "Wikipedia: NS Class 1100", url: "https://en.wikipedia.org/wiki/NS_Class_1100" }, { title: "Wikimedia Commons: NS locomotive 1147 at Eindhoven in 1985, hauling an InterCity train.jpg", url: "https://commons.wikimedia.org/wiki/File:NS_locomotive_1147_at_Eindhoven_in_1985,_hauling_an_InterCity_train.jpg" }],
   "proc-vehicle-ns-1200": [{ title: "Wikipedia: NS Class 1200", url: "https://en.wikipedia.org/wiki/NS_Class_1200" }],

@@ -1109,6 +1109,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-br-mk1-coach": pax(64, RAIL, { variants: [at({ unit: "bsk" }, { capacity: 24 })], presets: presets({ unit: "bsk" }, ...each("livery", "maroon", "southernGreen")) }),
   // India (docs/models/india-trains.md)
   "proc-vehicle-ir-vande-bharat": series(44, 78, ELRL, { cars: 8, liveries: ["saffron"] }),
+  "proc-vehicle-nankai-50000": series(44, 48, ELRL, { cars: 6 }),
   "proc-vehicle-ncrtc-namo-bharat": series(60, 72, ELRL, { cars: 6 }),
   "proc-vehicle-ir-mumbai-emu": series(100, 110, ELRL, { cars: 6, liveries: ["alt"] }),
   "proc-vehicle-ir-memu": series(90, 100, ELRL, { cars: 8, liveries: ["alt"] }),

@@ -58,6 +58,18 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 2470 },
     ],
   },
+  "proc-vehicle-nankai-50000": {
+    seats: 44,
+    source: "Wikipedia (Nankai 50000 series): 252 seats a six-car set - car 1 44, car 2 60, car 3 46, car 4 48, car 5 31 and car 6 23 (Super Seat); the lone intermediate car as car 4",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 48 },
+      { params: { unit: "train", cars: "2" }, seats: 67 },
+      { params: { unit: "train", cars: "3" }, seats: 127 },
+      { params: { unit: "train" }, seats: 158 },
+      { params: { unit: "train", cars: "5" }, seats: 204 },
+      { params: { unit: "train", cars: "6" }, seats: 252 },
+    ],
+  },
   "proc-vehicle-ncrtc-namo-bharat": {
     seats: 240,
     source: "NCRTC: about 1,500 passengers per 6-car train (seats + standing); end ~240, middle ~260",

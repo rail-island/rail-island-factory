@@ -112,6 +112,13 @@ export interface NoseSpec {
    * The straight run starts at the corner's reshaped depth; the depth stays clamped to `dJoin`.
    */
   reshape?: (lat: number, y: number, d: number) => number;
+  /**
+   * The face's and corners' lateral position reshaped (default unchanged): given a point's lateral
+   * position (unsigned), height, its drawn depth and the half width there, the lateral position
+   * drawn - a recess in the cab's side that no slice holds (the rapi:t's channel along its pod's
+   * side, nankai50000.ts). Not applied to the straight run or the cab side behind it.
+   */
+  relat?: (lat: number, y: number, d: number, hw: number) => number;
 }
 
 const lerp = (pts: Pt[], y: number): number => {
@@ -201,6 +208,7 @@ export class CabNose {
       d = au <= 3 ? dA + (au - 2) * (dS - dA) : dS + (au - 3) * (s.dJoin - dS);
     }
     d = Math.min(d, s.dJoin);
+    if (s.relat && au <= 2) lat = s.relat(lat, y, d, hw);
     const e = s.e;
     // the scan's queries skip the model point (no layer reads it): the same numbers, far fewer allocations
     if (!withP) return { u, y, d, lat: sg * lat, hw: hwBody, side: au >= 2 } as NoseQuery & { p: Vec3 };

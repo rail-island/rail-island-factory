@@ -1552,6 +1552,10 @@
   "proc-vehicle-namc-ys11": [
     "livery"
   ],
+  "proc-vehicle-nankai-50000": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-ncrtc-namo-bharat": [
     "unit",
     "cars"

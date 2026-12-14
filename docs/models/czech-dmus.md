@@ -111,6 +111,9 @@ sides back to a join, where the body volume takes over with the same section.
   `reshape(lat, y, d)` returns the depth drawn in place of the slice's on the face
   and corners (the run starts at the corner's reshaped depth): a relief no rounded
   slice holds, the N700S's canopy, valleys and wing crests (shinkansen.md).
+  An optional `relat(lat, y, d, hw)` likewise returns the lateral position drawn in place of
+  the slice's on the face and corners: a pocket or channel set into the corner's side, the
+  Nankai 50000's scoops round its cab pod (nankai-50000.md).
 - **Paint.** A base material and layers on top of it, each a predicate on a
   surface point (height, distance back, lateral position, side or face) that
   holds on one height interval at each u (found by testing the predicate every

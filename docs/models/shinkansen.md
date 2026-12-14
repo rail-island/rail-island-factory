@@ -205,6 +205,8 @@ combinations hashed before and after):
 - a cab face's `reshape` - its depth reshaped across the face (`cabNose.ts`; the distant model keeps the
   plain slices): the N700S's canopy, valleys and wing crests, the E6's canopy cab; a livery sweep's `face` paints it on the face's
   front and corners too, not only its cab sides (the N700S's black canopy for JR Kyushu);
+  a cab face's `relat` - its lateral position reshaped on the face and corners (`cabNose.ts`): the
+  Nankai 50000's scoops running round its cab pod into a channel on the side ([nankai-50000.md](nankai-50000.md));
   `pantographCover` - a streamlined cover round the pantograph's base, the arm standing on its top;
 - `jacobsInset` - the set rides on Jacobs bogies: in the train one bogie under each joint carries both
   cars (its rig support names both sections) and the cars' skirts are cut open at their inner
