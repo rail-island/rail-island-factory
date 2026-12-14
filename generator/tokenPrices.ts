@@ -122,6 +122,7 @@ export const STRUCTURE_TOKEN_PRICES: Readonly<Record<string, Readonly<Record<str
     wooden_jetty: 100, river_jetty: 100, concrete_quay: 250, river_quay: 250, passenger_terminal: 400, river_terminal: 400,
   },
   dam: { concrete: 200, "concrete-lock": 300, weir: 100, "weir-lock": 200, stone: 400 },
+  platform: { concrete: 100, canopy: 150, glass_shelters: 250, heritage: 300 },
 };
 
 /** What a vehicle's price is worked out from. `length` and `height` are its default build's extents, metres. */
