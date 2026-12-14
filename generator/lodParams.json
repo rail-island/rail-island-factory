@@ -2140,6 +2140,11 @@
   "proc-vehicle-songthaew": [
     "colour"
   ],
+  "proc-vehicle-sor-cn12": [
+    "length",
+    "fuel",
+    "livery"
+  ],
   "proc-vehicle-sor-nb12": [
     "livery"
   ],

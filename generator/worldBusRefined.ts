@@ -743,3 +743,14 @@ export const citelis = (c: CityCtx, s: WorldBusSpec, o: { long: boolean; cng: bo
     });
   }
 };
+
+/**
+ * SOR CN 12 / CNG 12: the CNG version's gas tanks under one long, squared fairing that
+ * starts behind the front door's air conditioner and runs to over the rear axle
+ * (photographs), the diesel's flat roof with the conditioner alone; gutters.
+ */
+export const sorCn12 = (c: CityCtx, s: WorldBusSpec, o: { cng: boolean; length: number }): void => {
+  roofFairing(c, s, "air conditioning", 1.1, 2.7, 0.8, s.height + (o.cng ? 0.24 : 0.2), 0.3, "pod");
+  if (o.cng) roofFairing(c, s, "gas tanks", 2.9, o.length - 2.3, 1.12, s.height + 0.36, 0.45, "pod");
+  gutters(c, s, s.eave - 0.14);
+};

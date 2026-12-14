@@ -1787,6 +1787,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
     blurb: "The Solaris Urbino 15 is a 15-metre, three-axle low-floor city bus of the Polish Urbino family. It succeeded the Neoplan N4020, was first built by Neoplan Polska and has been produced since 2001 by Solaris Bus & Coach in Bolechowo near Poznan, including a CNG version.",
   },
   "proc-vehicle-songthaew": { country: "th", year: 1980, approx: true },
+  "proc-vehicle-sor-cn12": { country: "cz", maker: "SOR", year: 2004, approx: true },
   "proc-vehicle-sor-nb12": { country: "cz", maker: "SOR", year: 2010, approx: true },
   "proc-vehicle-sqns-container-wagon": { year: 2005,
     blurb: "A bogie container flat wagon of the UIC class S, special flat wagons with bogies, built to carry intermodal containers such as a 40 ft box; the s marks approval for 100 km/h.",

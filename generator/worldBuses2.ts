@@ -384,6 +384,62 @@ export function nb12Spec(p?: ParamValues): WorldBusSpec {
   });
 }
 
+/**
+ * The SOR CN 12 (assets/sor-cn12/): SOR's suburban low-entry bus, low floor from the nose
+ * to the rear axle, a single front door ahead of the front axle and a double one in the
+ * middle. The CN 12,3 is the longer body; the CNG 12 carries its gas tanks under a long
+ * fairing on the roof. Arriva's cream and turquoise (with the yellow line), Arriva
+ * Morava's red over grey and Transdev's white (the photographs).
+ */
+export const CN12_PARAMS: readonly ParamSpec[] = [
+  { name: "length", title: "Length", default: "12", values: [{ value: "12", title: "CN 12" }, { value: "123", title: "CN 12,3" }] },
+  { name: "fuel", title: "Fuel", default: "diesel", values: [{ value: "diesel", title: "Diesel" }, { value: "cng", title: "CNG" }] },
+  ...liveryParam(["arriva", "Arriva"], ["arrivaMorava", "Arriva Morava"], ["transdev", "Transdev"]),
+];
+
+export function cn12Spec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(CN12_PARAMS, p);
+  const cng = v.fuel === "cng";
+  const long = v.length === "123";
+  const l = pick(CN12_PARAMS, {
+    arriva: { body: "#ece5c8", skirt: "#00a3a8", stripe: "#f2c418", band: "#15181c", pod: "#ece5c8", nose: "#00a3a8", cove: "#00a3a8" },
+    arrivaMorava: { body: "#d42a32", skirt: "#8c9196", stripe: "#3a3d40", band: "#15181c", pod: "#d42a32", nose: "#8c9196", cove: "#d42a32" },
+    transdev: { body: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", band: "#15181c", pod: "#f3f4f1", nose: "#9aa0a6", cove: "#f3f4f1" },
+  }, p);
+  // 11.97 x 2.55 x 3.18 m, axles at 2.72 and 8.62 m; the 12,3 0.3 m longer between the axles (approx.)
+  const length = long ? 12.27 : 11.97;
+  const L = length + 1;
+  const rear = long ? 8.92 : 8.62;
+  const base = lowFloor({
+    length, width: 2.55, height: 3.18,
+    axles: [{ at: 2.72 }, { at: rear, drive: true }],
+    doors: [[0.3, 1.25], [4.7, 5.95]],
+    livery: l, rake: 0.18,
+    // (photographs) Arriva: turquoise up to the sills behind the front door, the yellow
+    // line through it, and over the windows; across the nose turquoise under the head lamps only
+    paint: [
+      [-1, 0.32, 0.27, 0.64, "nose"],
+      [0.32, L, 0.27, 1.12, "skirt"],
+      [0.32, L, 0.8, 0.85, "stripe"],
+      [0.3, length - 0.2, 1.22, 2.97, "band"],
+      [-1, 0.3, 1.08, 2.97, "band"],
+      // Arriva's turquoise cove over the side windows, behind the front door
+      [1.3, L, 2.97, 3.06, "cove"],
+    ],
+  });
+  return {
+    ...base,
+    floor: 0.36, belt: 1.2,
+    pane: { ...base.pane, glass: [1.25, base.eave - 0.1] },
+    screen: { ...base.screen, y0: 1.08 },
+    lamps: { kind: "corner", y0: 0.6, y1: 0.82, w: 0.42 },
+    grille: [0.84, 0.9, 0.5],
+    door: { ...base.door, leaves: 2 },
+    detail: true,
+    extras: (c, s) => refined.sorCn12(c, s, { cng, length }),
+  };
+}
+
 export function ikarus55Spec(): WorldBusSpec {
   const s = coach({
     length: 9.5, width: 2.5, height: 3.0,
@@ -490,6 +546,8 @@ export function karosaSm11(p?: ParamValues): MeshBuilder { return worldBus(sm11S
 export function karosaSm11Lod(p?: ParamValues): MeshBuilder { return worldBusLod(sm11Spec(p)); }
 export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec(p)); }
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
+export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec(p)); }
+export function sorCn12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(cn12Spec(p)); }
 export function ikarus55(): MeshBuilder { return worldBus(ikarus55Spec()); }
 export function ikarus55Lod(): MeshBuilder { return worldBusLod(ikarus55Spec()); }
 export function laz695(): MeshBuilder { return worldBus(laz695Spec()); }
@@ -526,6 +584,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-solaris-urbino-12e", title: "Solaris Urbino 12 Electric", spec: urbino12eSpec, build: solarisUrbino12e, buildLod: solarisUrbino12eLod, params: URBINO12E_PARAMS, finishParams: ["livery"], game: g(13.0, 160, 70), references: "solaris-urbino-12e" },
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
+  { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(10.6, 213, 90, [{ params: { fuel: "cng" }, weight: 11.2, power: 200 }]), references: "sor-cn12" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },
   { id: "veh-laz-695", title: "LAZ-695", spec: laz695Spec, build: laz695, buildLod: laz695Lod, game: g(7.4, 110, 70), references: "laz-695" },
   { id: "veh-liaz-677", title: "LiAZ-677", spec: liaz677Spec, build: liaz677, buildLod: liaz677Lod, game: g(8.4, 132, 70), references: "liaz-677" },
