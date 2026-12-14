@@ -1,5 +1,6 @@
 [
  "12 m",
+ "12.3 m",
  "12M",
  "18 m",
  "18M",
@@ -97,6 +98,7 @@
  "BEA",
  "BEST",
  "BMTC",
+ "BN 12",
  "BN Cascade",
  "BNSF",
  "BOAC",
@@ -192,7 +194,6 @@
  "CD ComfortJet",
  "CD RegioPanter / InterPanter",
  "CN 12",
- "CN 12,3",
  "CNG",
  "COMAC",
  "COMAC ARJ21",
@@ -980,6 +981,7 @@
  "easyJet",
  "ÖBB Postbus",
  "ČSAD",
+ "ČSAD Semily",
  "Čedok",
  "İETT"
 ]

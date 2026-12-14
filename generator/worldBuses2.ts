@@ -385,58 +385,85 @@ export function nb12Spec(p?: ParamValues): WorldBusSpec {
 }
 
 /**
- * The SOR CN 12 (assets/sor-cn12/): SOR's suburban low-entry bus, low floor from the nose
- * to the rear axle, a single front door ahead of the front axle and a double one in the
- * middle. The CN 12,3 is the longer body; the CNG 12 carries its gas tanks under a long
- * fairing on the roof. Arriva's cream and turquoise (with the yellow line), Arriva
- * Morava's red over grey and Transdev's white (the photographs).
+ * The SOR CN 12 (assets/sor-cn12/): SOR's low-entry bus, low floor from the nose to the
+ * rear axle and a raised rear over the engine. The suburban CN 12 has a single front door
+ * ahead of the front axle and a double one in the middle; the city BN 12 a third behind the
+ * rear axle. The CN 12,3 is the longer body; on CNG (the CNG 12, the BNC 12 "Metan") the gas
+ * tanks ride under one big rounded fairing on the roof. Arriva's cream and turquoise (with
+ * the yellow line), Arriva Morava's red over grey, Transdev's white and CSAD Semily's white
+ * with its green and blue lines (the photographs).
  */
 export const CN12_PARAMS: readonly ParamSpec[] = [
-  { name: "length", title: "Length", default: "12", values: [{ value: "12", title: "CN 12" }, { value: "123", title: "CN 12,3" }] },
+  { name: "version", title: "Version", default: "cn", values: [{ value: "cn", title: "CN 12" }, { value: "bn", title: "BN 12" }] },
+  { name: "length", title: "Length", default: "12", values: [{ value: "12", title: "12 m" }, { value: "123", title: "12.3 m" }] },
   { name: "fuel", title: "Fuel", default: "diesel", values: [{ value: "diesel", title: "Diesel" }, { value: "cng", title: "CNG" }] },
-  ...liveryParam(["arriva", "Arriva"], ["arrivaMorava", "Arriva Morava"], ["transdev", "Transdev"]),
+  ...liveryParam(["arriva", "Arriva"], ["arrivaMorava", "Arriva Morava"], ["transdev", "Transdev"], ["csadSemily", "\u010cSAD Semily"]),
 ];
 
 export function cn12Spec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(CN12_PARAMS, p);
   const cng = v.fuel === "cng";
-  const long = v.length === "123";
+  const city = v.version === "bn";
+  const x = v.length === "123" ? 0.3 : 0;
   const l = pick(CN12_PARAMS, {
-    arriva: { body: "#ece5c8", skirt: "#00a3a8", stripe: "#f2c418", band: "#15181c", pod: "#ece5c8", nose: "#00a3a8", cove: "#00a3a8" },
-    arrivaMorava: { body: "#d42a32", skirt: "#8c9196", stripe: "#3a3d40", band: "#15181c", pod: "#d42a32", nose: "#8c9196", cove: "#d42a32" },
-    transdev: { body: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", band: "#15181c", pod: "#f3f4f1", nose: "#9aa0a6", cove: "#f3f4f1" },
+    arriva: { body: "#ece5c8", skirt: "#00a3a8", stripe: "#f2c418", line: "#00a3a8", upper: "#ece5c8", band: "#15181c", pod: "#ece5c8", nose: "#00a3a8", cove: "#00a3a8" },
+    arrivaMorava: { body: "#d42a32", skirt: "#8c9196", stripe: "#3a3d40", line: "#8c9196", upper: "#d42a32", band: "#15181c", pod: "#d42a32", nose: "#8c9196", cove: "#d42a32" },
+    transdev: { body: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", line: "#f3f4f1", upper: "#f3f4f1", band: "#15181c", pod: "#f3f4f1", nose: "#9aa0a6", cove: "#f3f4f1" },
+    csadSemily: { body: "#eff0ee", skirt: "#d3d6d8", stripe: "#d3d6d8", line: "#2a4f9c", upper: "#1f8a4c", band: "#15181c", pod: "#f3f4f2", nose: "#d3d6d8", cove: "#eff0ee" },
   }, p);
-  // 11.97 x 2.55 x 3.18 m, axles at 2.72 and 8.62 m; the 12,3 0.3 m longer between the axles (approx.)
-  const length = long ? 12.27 : 11.97;
+  // 11.97 x 2.55 m (the 12,3 0.3 m longer between the axles; approx., read off side views).
+  // Low entry: the low front saloon 2.9 m high, the raised rear over the engine 3.12 m, its
+  // roof stepping up in one slope over the middle door (a deck on the roof) and its windows
+  // reaching higher; the windows stop 0.4 m short of the tail. The CN 12: axles at 2.3 and
+  // 8.8 m, doors at the nose and in the middle; the BN 12: axles at 2.6 and 9.0 m, its front
+  // door wider of the nose, the middle one further back, a third behind the rear axle.
+  const length = 11.97 + x;
   const L = length + 1;
-  const rear = long ? 8.92 : 8.62;
+  const height = 2.9;
+  const top = 3.12;
+  const eave = height - 0.13;
+  const axles = city ? [2.6, 9.0 + x] : [2.3, 8.8 + x];
+  const doors: Array<[number, number]> = city
+    ? [[0.6, 1.5], [6.65, 8.05], [9.65 + x, 10.9 + x]]
+    : [[0.55, 1.45], [6.2, 7.6]];
+  const step = doors[1]![0] + 0.05;
+  const crown = step + 1.4;
   const base = lowFloor({
-    length, width: 2.55, height: 3.18,
-    axles: [{ at: 2.72 }, { at: rear, drive: true }],
-    doors: [[0.3, 1.25], [4.7, 5.95]],
-    livery: l, rake: 0.18,
+    length, width: 2.55, height,
+    axles: [{ at: axles[0]! }, { at: axles[1]!, drive: true }],
+    doors,
+    // the windscreen leans back about 20 degrees: 0.55 m over its height (side views), the front door behind its pillar
+    livery: l, rake: 0.55,
     // (photographs) Arriva: turquoise up to the sills behind the front door, the yellow
-    // line through it, and over the windows; across the nose turquoise under the head lamps only
+    // line through it, and over the windows; across the nose turquoise under the head lamps
+    // only. CSAD Semily: a green line over a blue one under the windows. Behind the step's
+    // slope the window band runs up the raised rear's side, the cove over it.
     paint: [
       [-1, 0.32, 0.27, 0.64, "nose"],
       [0.32, L, 0.27, 1.12, "skirt"],
       [0.32, L, 0.8, 0.85, "stripe"],
-      [0.3, length - 0.2, 1.22, 2.97, "band"],
-      [-1, 0.3, 1.08, 2.97, "band"],
-      // Arriva's turquoise cove over the side windows, behind the front door
-      [1.3, L, 2.97, 3.06, "cove"],
+      [0.32, L, 1.06, 1.12, "line"],
+      [0.32, L, 1.12, 1.18, "upper"],
+      [0.3, crown, 1.22, eave - 0.06, "band"],
+      [crown, length - 0.4, 1.22, top - 0.18, "band"],
+      [-1, 0.3, 1.08, eave - 0.06, "band"],
+      [1.3, crown, eave - 0.06, eave + 0.04, "cove"],
+      [crown, L, top - 0.18, top - 0.1, "cove"],
     ],
   });
   return {
     ...base,
     floor: 0.36, belt: 1.2,
+    front: { ...base.front, from: 1.05 },
     pane: { ...base.pane, glass: [1.25, base.eave - 0.1] },
+    windows: [[0.5, length - 0.4]],
     screen: { ...base.screen, y0: 1.08 },
     lamps: { kind: "corner", y0: 0.6, y1: 0.82, w: 0.42 },
     grille: [0.84, 0.9, 0.5],
-    door: { ...base.door, leaves: 2 },
+    back: { ...base.back, window: [1.9, top - 0.4, 0.9] },
+    deck: { from: step, to: length, height: top, windows: [], pitch: 1.4, ramp: 1.4 },
     detail: true,
-    extras: (c, s) => refined.sorCn12(c, s, { cng, length }),
+    extras: (c, s) => refined.sorCn12(c, s, { cng, crown }),
   };
 }
 
@@ -584,7 +611,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-solaris-urbino-12e", title: "Solaris Urbino 12 Electric", spec: urbino12eSpec, build: solarisUrbino12e, buildLod: solarisUrbino12eLod, params: URBINO12E_PARAMS, finishParams: ["livery"], game: g(13.0, 160, 70), references: "solaris-urbino-12e" },
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
-  { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(10.6, 213, 90, [{ params: { fuel: "cng" }, weight: 11.2, power: 200 }]), references: "sor-cn12" },
+  { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(10.6, 213, 90, [{ params: { fuel: "cng" }, weight: 11.4, power: 200 }]), references: "sor-cn12" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },
   { id: "veh-laz-695", title: "LAZ-695", spec: laz695Spec, build: laz695, buildLod: laz695Lod, game: g(7.4, 110, 70), references: "laz-695" },
   { id: "veh-liaz-677", title: "LiAZ-677", spec: liaz677Spec, build: liaz677, buildLod: liaz677Lod, game: g(8.4, 132, 70), references: "liaz-677" },

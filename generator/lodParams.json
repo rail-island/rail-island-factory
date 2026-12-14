@@ -2141,6 +2141,7 @@
     "colour"
   ],
   "proc-vehicle-sor-cn12": [
+    "version",
     "length",
     "fuel",
     "livery"

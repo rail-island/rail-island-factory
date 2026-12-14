@@ -6755,8 +6755,16 @@
         "id": 3470,
         "size": 4
       },
+      "proc-vehicle-sor-cn12?livery=csadSemily": {
+        "id": 3482,
+        "size": 4
+      },
       "proc-vehicle-sor-cn12?livery=transdev": {
         "id": 3474,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?version=bn": {
+        "id": 3478,
         "size": 4
       },
       "proc-vehicle-sor-nb12?": {
