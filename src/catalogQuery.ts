@@ -365,6 +365,7 @@ const CHIP_LABELS: Readonly<Record<string, string>> = {
   airport: "Airports",
   dam: "Dams",
   tunnelPortal: "Tunnel portals",
+  cityWall: "City walls",
   railType: "Rail types",
   roadType: "Road types",
   decoration: "Line decorations",

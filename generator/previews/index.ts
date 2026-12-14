@@ -12,6 +12,7 @@ import { TEXTURE_NAMES } from "../surfaces.ts";
 import * as blockType from "../sets/blockType.ts";
 import { idPart, previewCatalog, type PreviewCategory } from "./sketch.ts";
 import { bridgeParams, bridgePreview, bridgePreviewLod } from "./bridges.ts";
+import { cityWallParams, cityWallPreview, cityWallPreviewLod } from "./cityWalls.ts";
 import { ROAD_STATION_PARAMS, STATION_PARAMS, roadStationPreview, roadStationPreviewLod, stationPreview, stationPreviewLod } from "./stations.ts";
 import {
   AIRPORT_PARAMS, DAM_PARAMS, PORTAL_PARAMS, PORT_PARAMS, airportPreview, airportPreviewLod, busStopPreview, busStopPreviewLod,
@@ -76,6 +77,9 @@ export const PREVIEW_FAMILIES: readonly PreviewFamily[] = [
   // a bridge's distant level is the set module's (bridge.lowDetailBoxes, what the game
   // draws far away): 500 + 1,500 per 100 studs, 3,000 on the 160-stud fixture
   { source: "previews/bridges.ts", designs: designs({ category: "Structures", group: "bridge", prefix: "bridge", build: bridgePreview, buildLod: bridgePreviewLod, params: bridgeParams, lodTriangles: 3000 }, typesOf("bridge")) },
+  // a city wall's L-shaped run with its towers and a gate; its distant level is the set
+  // module's (detail "low"), a slab per stretch and a box or prism per tower
+  { source: "previews/cityWalls.ts", designs: designs({ category: "Structures", group: "cityWall", prefix: "city-wall", build: cityWallPreview, buildLod: cityWallPreviewLod, params: cityWallParams, lodTriangles: 3000 }, typesOf("cityWall")) },
   {
     source: "previews/stations.ts",
     designs: [
