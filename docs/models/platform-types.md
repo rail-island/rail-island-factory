@@ -3,10 +3,11 @@
 **Covers** - the `platform` set: the rail platforms the game lays along existing track as
 station parts, the path frame they are drawn in, side platforms and islands, the
 measurements the game builds with (widths, edge offset, rail distance, deck
-height), the four types, the gauge rule, walkways, the budget, the pins and the site preview.
+height), the four types, the end ramps, the gauge rule, walkways, the budget, the pins and the site preview.
 **Code** - `generator/sets/platform.ts`, `generator/previews/platforms.ts`,
 `generator/sets/registry.ts` (the `platform` entry), `generator/tokenPrices.ts`,
-`generator/sets/pinCases.ts`, `test/sets.test.ts`, `test/setPins.test.ts`, `test/previews.test.ts`
+`generator/sets/pinCases.ts`, `test/sets.test.ts`, `test/setPins.test.ts`, `test/previews.test.ts`,
+`test/platformSet.test.ts`
 **See also** - [sets.md](sets.md), [station-types.md](station-types.md), [previews.md](previews.md),
 [text.md](text.md), the game's `docs/gameplay/rail-platforms.md`
 
@@ -31,7 +32,9 @@ widens bridges and tunnels and makes the platform a part of a station.
 
 - **strips** - a rectangle `u0..u1 x y0..y1` swept along the path from `s0` to `s1`: the deck,
   its paving, the coping, the safety line and tactile strip, a canopy's roof and fascia, the
-  heritage valance. The game sweeps them along the track's exact curve and grade.
+  heritage valance. The game sweeps them along the track's exact curve and grade. A strip with
+  `slope` is a ramp: its top climbs from `y0` at `s0` to `y1` at `s1` (`1`) or falls from `y1`
+  to `y0` (`-1`) while its bottom stays at `y0`, a wedge.
 - **items** - a short box or cylinder centred at one `(s, u, y)`, `ss` along by `sy` up by `su`
   across, turned to the path's heading at `s`: lamps, benches, bins, columns, signs, shelters.
 
@@ -69,6 +72,12 @@ priced in `generator/tokenPrices.ts`.
 
 - **The gauge.** Nothing leaves the platform's own span (`u0..u1`): `furnish` clips every strip
   and drops every item that would hang over a track, so the loading gauge holds on any curve.
+- **End ramps.** Every type's deck runs down to the track's base over its last `END_RAMP`
+  (3.5) studs at each end, a concrete wedge across the whole width (two `slope` strips), as an
+  open-ended station platform does (`station.ts`, `RAMP_LENGTH`). The paving, coping, safety
+  line and tactile strip stop where the ramps begin; no item stands on a ramp (`furnish` drops
+  any that would), a canopy's covered run keeps 1.5 studs clear of them, and the walkway lanes
+  end half a stud past them.
 - **One furniture strip.** Benches, lamps, columns and shelters stand along the back of a side
   platform or down the middle of an island, leaving a clear lane by every edge.
 - **Walkways.** `walkways(type, kind, length, width)` gives the crowds a lane along every edge,

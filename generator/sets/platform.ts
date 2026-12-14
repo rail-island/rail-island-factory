@@ -31,6 +31,11 @@ export interface PlatformStrip {
   material: PlatformMaterial;
   /** Near-only detail the far level drops. */
   detail?: boolean;
+  /**
+   * A ramp: the top climbs from y0 at s0 to y1 at s1 (1) or falls from y1 at s0 to y0 at
+   * s1 (-1); the bottom stays at y0, so the section is a wedge. Absent, the top is level.
+   */
+  slope?: 1 | -1;
 }
 
 /** A short piece stood at (s, u), centred at height y, turned to the path's heading. */
@@ -71,6 +76,11 @@ export interface PlatformTypeData {
 export const DECK_HEIGHT = 1.75;
 /** A track's centre to the platform edge: half a station's rail row, so trains clear it as in a station. */
 export const EDGE_OFFSET = 4;
+/**
+ * Each end of a platform runs down to the track's base over its last END_RAMP studs, as
+ * an open-ended station platform does (station.ts, RAMP_LENGTH).
+ */
+export const END_RAMP = 3.5;
 /** The shortest platform the game builds (studs along the track). */
 export const MIN_LENGTH = 30;
 /** Nothing over a track may come lower: the station's loading gauge (PLATFORM_HEIGHT + ROOF_HEIGHT). */
@@ -148,15 +158,19 @@ function along(length: number, spacing: number, inset: number): number[] {
 /** The deck, coping, safety line and tactile strip every type shares. */
 function deck(kind: PlatformKind, length: number, width: number, surface: Rgb, out: PlatformBuild): void {
   const [u0, u1] = span(kind, width);
-  out.strips.push({ s0: 0, s1: length, u0, u1, y0: 0, y1: DECK_HEIGHT - 0.05, color: CONCRETE, material: "platform" });
-  out.strips.push({ s0: 0, s1: length, u0: u0 + 0.35, u1: u1 - 0.35, y0: DECK_HEIGHT - 0.06, y1: DECK_HEIGHT, color: surface, material: "platform" });
+  // the level deck between the end ramps, and a concrete ramp down to the track's base at each end
+  const d0 = END_RAMP, d1 = length - END_RAMP;
+  out.strips.push({ s0: d0, s1: d1, u0, u1, y0: 0, y1: DECK_HEIGHT - 0.05, color: CONCRETE, material: "platform" });
+  out.strips.push({ s0: d0, s1: d1, u0: u0 + 0.35, u1: u1 - 0.35, y0: DECK_HEIGHT - 0.06, y1: DECK_HEIGHT, color: surface, material: "platform" });
+  out.strips.push({ s0: 0, s1: d0, u0, u1, y0: 0, y1: DECK_HEIGHT - 0.05, color: CONCRETE, material: "platform", slope: 1 });
+  out.strips.push({ s0: d1, s1: length, u0, u1, y0: 0, y1: DECK_HEIGHT - 0.05, color: CONCRETE, material: "platform", slope: -1 });
   for (const e of edges(kind, width)) {
     const a = e.u, b = e.u + e.inward * 0.35;
-    out.strips.push({ s0: 0, s1: length, u0: Math.min(a, b), u1: Math.max(a, b), y0: DECK_HEIGHT - 0.25, y1: DECK_HEIGHT + 0.02, color: COPING, material: "edge" });
+    out.strips.push({ s0: d0, s1: d1, u0: Math.min(a, b), u1: Math.max(a, b), y0: DECK_HEIGHT - 0.25, y1: DECK_HEIGHT + 0.02, color: COPING, material: "edge" });
     const sa = e.u + e.inward * 0.55, sb = e.u + e.inward * 0.75;
-    out.strips.push({ s0: 0.5, s1: length - 0.5, u0: Math.min(sa, sb), u1: Math.max(sa, sb), y0: DECK_HEIGHT, y1: DECK_HEIGHT + 0.03, color: SAFETY, material: "safety", detail: true });
+    out.strips.push({ s0: d0 + 0.5, s1: d1 - 0.5, u0: Math.min(sa, sb), u1: Math.max(sa, sb), y0: DECK_HEIGHT, y1: DECK_HEIGHT + 0.03, color: SAFETY, material: "safety", detail: true });
     const ta = e.u + e.inward * 0.9, tb = e.u + e.inward * 1.3;
-    out.strips.push({ s0: 0.5, s1: length - 0.5, u0: Math.min(ta, tb), u1: Math.max(ta, tb), y0: DECK_HEIGHT, y1: DECK_HEIGHT + 0.03, color: TACTILE, material: "tactile", detail: true });
+    out.strips.push({ s0: d0 + 0.5, s1: d1 - 0.5, u0: Math.min(ta, tb), u1: Math.max(ta, tb), y0: DECK_HEIGHT, y1: DECK_HEIGHT + 0.03, color: TACTILE, material: "tactile", detail: true });
   }
 }
 
@@ -191,9 +205,9 @@ function canopy(s0: number, s1: number, u0: number, u1: number, height: number, 
   }
 }
 
-/** The covered middle of a platform: its central share, at least 24 studs, at most the whole. */
+/** The covered middle of a platform: its central share, at least 24 studs, never over the end ramps. */
 function coveredRun(length: number, share: number): [number, number] {
-  const run = Math.min(length - 4, Math.max(24, length * share));
+  const run = Math.min(length - 2 * (END_RAMP + 1.5), Math.max(24, length * share));
   if (run <= 0) return [0, 0];
   return [(length - run) / 2, (length + run) / 2];
 }
@@ -250,11 +264,15 @@ export function furnish(type: string, kind: PlatformKind, length: number, width:
     }
     for (const s of along(length, 15, 4)) lamp(s + 7.5 <= length - 2 ? s + 7.5 : s, fu, 4.8, out);
   }
-  // keep every piece inside the platform's own span: nothing hangs over a track
+  // keep every piece inside the platform's own span: nothing hangs over a track,
   for (const st of out.strips) { st.u0 = Math.max(u0, st.u0); st.u1 = Math.min(u1, st.u1); }
-  out.items = out.items.filter((it) => it.s >= 0 && it.s <= length && it.u - it.su / 2 >= u0 - 1e-6 && it.u + it.su / 2 <= u1 + 1e-6);
+  // and nothing stands on an end ramp
+  out.items = out.items.filter((it) => it.s - it.ss / 2 >= END_RAMP && it.s + it.ss / 2 <= length - END_RAMP && it.u - it.su / 2 >= u0 - 1e-6 && it.u + it.su / 2 <= u1 + 1e-6);
   return out;
 }
+
+/** Where a lane ends: on the level deck, past the end ramp. */
+const LANE_END = END_RAMP + 0.5;
 
 /**
  * Where the crowds walk and wait on a platform: a lane along every edge, in the clear
@@ -271,10 +289,10 @@ export function walkways(type: string, kind: PlatformKind, length: number, width
     const far = kind === "side" ? furniture - 0.8 : furniture - e.inward * 0.9;
     const a = Math.min(near, far), b = Math.max(near, far);
     if (b - a < 0.4) {
-      out.lanes.push({ u: near, s0: 2, s1: Math.max(2, length - 2) });
+      out.lanes.push({ u: near, s0: LANE_END, s1: Math.max(LANE_END, length - LANE_END) });
       continue;
     }
-    out.lanes.push({ u: (a + b) / 2, s0: 2, s1: Math.max(2, length - 2) });
+    out.lanes.push({ u: (a + b) / 2, s0: LANE_END, s1: Math.max(LANE_END, length - LANE_END) });
     out.zones.push({ s0: Math.min(length / 2, 4), s1: Math.max(length / 2, length - 4), u0: a, u1: b });
   }
   return out;

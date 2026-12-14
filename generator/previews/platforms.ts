@@ -42,6 +42,16 @@ function draw(s: Sketch, build: platform.PlatformBuild, toLateral: (u: number) =
     if (lod && st.detail) continue;
     const a = toLateral(st.u0), b = toLateral(st.u1);
     const mid = (a + b) / 2, half = Math.abs(b - a) / 2;
+    if (st.slope) {
+      // an end ramp: a wedge whose top runs between y0 and y1 along it
+      const pts = path(mid, st.s0, st.s1);
+      const tops = pts.map((_, i) => {
+        const k = i / (pts.length - 1);
+        return st.y0 + 0.05 + (st.y1 - st.y0 - 0.05) * (st.slope === 1 ? k : 1 - k);
+      });
+      s.wall(s.mat(st.material, st.color), pts, -half, half, pts.map(() => st.y0), tops);
+      continue;
+    }
     s.sweep(s.mat(st.material, st.color), path(mid, st.s0, st.s1), [[-half, st.y0], [half, st.y0], [half, st.y1], [-half, st.y1]]);
   }
   for (const it of build.items) {
