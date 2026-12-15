@@ -137,7 +137,7 @@ const KIND_NOUN: Readonly<Record<string, string>> = {
   Skyscrapers: "skyscraper", Commercial: "town house", "Panel houses": "panel house", Historical: "historic building", Decor: "decoration",
   Towers: "tower", Industry: "industrial building", Station: "station building", Village: "village house",
   bridge: "bridge", station: "railway station", roadStation: "road station", busStop: "bus stop", cableCarStation: "cable car station",
-  port: "port", airport: "airport", dam: "dam", tunnelPortal: "tunnel portal", railType: "railway track", roadType: "road",
+  port: "port", airport: "airport", dam: "dam", tunnelPortal: "tunnel portal", cityWall: "city wall", railType: "railway track", roadType: "road",
   decoration: "roadside decoration", animal: "draft animal",
 };
 
