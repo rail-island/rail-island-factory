@@ -32,6 +32,7 @@ import { BUILDINGS, VILLAGE_DESIGNS, ALL_VEHICLES, CHARACTER_DESIGNS } from "./g
 import { BLOCK_PARAM_TEXT, SETS } from "./sets/registry.ts";
 import { WOODS } from "./woods.ts";
 import * as bridgeSet from "./sets/bridge.ts";
+import * as cityWallSet from "./sets/cityWall.ts";
 import { SPECIES } from "./trees.ts";
 import { COMMODITIES, type Commodity } from "./traffic.ts";
 import { writeIfChanged } from "./jsModel.ts";
@@ -154,6 +155,8 @@ export function exportedText(): Map<string, string> {
     }
     // a bridge type's parameters, as the player picks them (sets/bridge.ts TYPE_PARAMS)
     if (s.set === "bridge") for (const t of s.types) paramText(out, `set.bridge.${t.id}`, bridgeSet.TYPE_PARAMS[t.id]);
+    // a city wall type's parameters (sets/cityWall.ts TYPE_PARAMS)
+    if (s.set === "cityWall") for (const t of s.types) paramText(out, `set.cityWall.${t.id}`, cityWallSet.TYPE_PARAMS[t.id]);
     for (const g of s.groups ?? []) {
       out.set(`set.${s.set}.group.${g.id}`, g.label);
       if (g.description) out.set(`set.${s.set}.group.${g.id}.desc`, g.description);

@@ -123,6 +123,7 @@ export const STRUCTURE_TOKEN_PRICES: Readonly<Record<string, Readonly<Record<str
   },
   dam: { concrete: 200, "concrete-lock": 300, weir: 100, "weir-lock": 200, stone: 400 },
   platform: { concrete: 100, canopy: 150, glass_shelters: 250, heritage: 300 },
+  cityWall: { garden_wall: 100, palisade: 150, brick_town: 300, stone_medieval: 400 },
 };
 
 /** What a vehicle's price is worked out from. `length` and `height` are its default build's extents, metres. */

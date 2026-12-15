@@ -9,7 +9,7 @@ import { TEXTURE_NAMES } from "../generator/surfaces";
 
 const CATEGORY: Partial<Record<SetName, string>> = {
   bridge: "Structures", busStop: "Structures", station: "Structures", roadStation: "Structures", cableCarStation: "Structures",
-  port: "Structures", airport: "Structures", dam: "Structures", tunnelPortal: "Structures", platform: "Structures",
+  port: "Structures", airport: "Structures", dam: "Structures", tunnelPortal: "Structures", platform: "Structures", cityWall: "Structures",
   railType: "Rails and roads", roadType: "Rails and roads", decoration: "Rails and roads",
   blockType: "City blocks", catenaryStyle: "Props",
 };

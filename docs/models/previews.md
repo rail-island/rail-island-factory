@@ -4,7 +4,7 @@
 decoration, catenary style, city block type and texture, drawn from the set modules and the
 props on a representative fixture; their categories, bound build functions, preview parameters,
 surfaces, the passenger-view hints, the drawing kit, the block composer, and the checks they pass.
-**Code** - `generator/previews/` (`index.ts`, `sketch.ts`, `wayKit.ts`, `bridges.ts`, `stations.ts`, `platforms.ts`,
+**Code** - `generator/previews/` (`index.ts`, `sketch.ts`, `wayKit.ts`, `bridges.ts`, `cityWalls.ts`, `stations.ts`, `platforms.ts`,
 `structures.ts`, `cableCarLine.ts`, `ways.ts`, `props.ts`, `textures.ts`, `blockKit.ts`, `blocks*.ts`),
 `generator/cableCarLine.ts`,
 `generator/design.ts` (`bound`, `boundDesign`, `ParamSpec.preview`), `generator/jsModel.ts`,
@@ -31,7 +31,7 @@ cable-car pylon draw no set type and show no id.
 
 | Category (first chip) | Second chip | Pages |
 |---|---|---|
-| Structures | the set: bridges, bus stops, railway stations, rail platforms (a `rails` parameter: one or two), bus and truck stations, cable car stations (a `platform` parameter: rectangular or curved), ports, airports, dams, tunnel portals | one per type of the set, and the **Cable Car Line** (`proc-preview-cablecar-line`, with the cable car stations, bound to no type) |
+| Structures | the set: bridges, bus stops, railway stations, rail platforms (a `rails` parameter: one or two), bus and truck stations, cable car stations (a `platform` parameter: rectangular or curved), ports, airports, dams, tunnel portals, city walls (a `crossing` preview parameter: the road or railway its gate serves; [city-walls.md](city-walls.md)) | one per type of the set, and the **Cable Car Line** (`proc-preview-cablecar-line`, with the cable car stations, bound to no type) |
 | Rails and roads | rail types, road types, line decorations | one per type |
 | City blocks | the block's district (residential, commercial, industrial, historic, high-rise) | one per block type |
 | Props | - | the cable-car pylon and each catenary style's support, beside the fixed props |
@@ -159,7 +159,7 @@ A texture page is a slab and a block faced with the photo at four studs a repeat
 
 The previews pass every design's checks (`test/catalogSweep.ts`): JS as in the generator, no
 coplanar faces of two materials, the lowest point on the ground, a LOD within its budget (500
-triangles; 3,000 for bridges, whose distant level is the set module's silhouette; 12,000 for
+triangles; 3,000 for bridges and city walls, whose distant level is the set module's; 12,000 for
 dams, decorations and blocks, whose distant level is still a drawing of several parts). A preview's JS, which carries its set module and is never exported to the game,
 is held to 80 KB or its GLBs. `test/previews.test.ts` holds every set type, block type and photo
 set to exactly one page, in its category and bound to it, and the preview parameters to the
