@@ -20,6 +20,7 @@
 //
 // Neither carries a timestamp: the build is deterministic and so are these.
 
+import type { SuperlodSet } from "./superlod.ts";
 import { proceduralId } from "./modelId.ts";
 import { SKYSCRAPER_CATALOG } from "./skyscrapers.ts";
 import { VEHICLE_CATALOG } from "./vehicles.ts";
@@ -48,10 +49,12 @@ import { RAIL_COLLECTOR_TOP, TRAM_COLLECTOR_TOP } from "./collector.ts";
 import { checkDesignSounds, declaredSounds, defaultValues, shipHullStuds, withSounds } from "./soundMapping.ts";
 import type { SoundMapping, SoundOverride } from "./soundTable.ts";
 import { blurbOf, countryName, countryOf, makerOf, yearOf } from "./factTable.ts";
+import { makerNativeOf, namesOf } from "./nativeNames.ts";
 import { isDraft } from "./workshop.ts";
 import { ANIMAL_TOKEN_PRICES, PRICED_VEHICLE_CATEGORIES, STRUCTURE_TOKEN_PRICES, statedTokenPrice, vehicleTokenPrice } from "./tokenPrices.ts";
 import { linksOf, type ModelLink } from "./linkTable.ts";
 import { LINE_COUNTS, LINE_PREVIEW_ID, LINE_STATIONS, lineCabinValue, lineStationValue } from "./cableCarLineIds.ts";
+import type { PassengerDoors } from "./passengerDoors.ts";
 
 /** What a side-view thumbnail spans, in metres (renderGlbThumb.ts SideFrame). */
 export interface ThumbSide {
@@ -91,6 +94,14 @@ export interface MetaEntry {
   gameId?: string;
   /** File name within the export's js/ folder: the model (jsModel.ts). */
   js: string;
+  /**
+   * The parameters the model's LOD depends on, in `params` order (lodParams.ts,
+   * docs/models/lod.md "Shared LODs"); the game builds the LOD with every other
+   * parameter at its default. Written by the export into the game's meta files.
+   */
+  lodParams?: string[];
+  /** A building's superlods (superlod.ts, docs/models/lod.md "Superlod"). */
+  superlod?: SuperlodSet;
   /** File name within the export's thumbs/ folder. */
   thumb: string;
   /**
@@ -133,6 +144,14 @@ export interface MetaEntry {
    */
   door?: [number, number, number];
   /**
+   * A vehicle's passenger doors on each side (passengerDoors.ts): the doors its `door`
+   * clips open, measured by the build on every vehicle; 0 on a side with none. The
+   * game times a stop's dwell by them (docs/models/passenger-doors.md). `variants`
+   * lists the consist variants (a unit, a car count) whose count differs, resolved by
+   * the game like `game.capacity`'s.
+   */
+  passengerDoors?: PassengerDoors;
+  /**
    * What the game needs of the model beyond its geometry (design.ts
    * GameProperties): a vehicle's running figures, a ship's draft, a landmark's
    * plaza rules. Always present for a vehicle.
@@ -144,6 +163,12 @@ export interface MetaEntry {
    * every landmark and every draught animal. Absent on what is never sold.
    */
   tokenPrice?: number;
+  /**
+   * The country a vehicle comes from (factTable.ts): its lower-case ISO 3166-1 code,
+   * or `su` / `dd` (named by the `country.<code>` text). The game's vehicle pickers
+   * filter by it. Vehicles only; absent on a generic model that names none.
+   */
+  country?: string;
 }
 
 export interface ExportMeta {
@@ -258,7 +283,7 @@ export function sceneryOf(entry: Pick<MetaEntry, "category" | "group" | "tractio
 /** What drives an aircraft: the site's second row of Aircraft chips. */
 export type AirframeKind = "helicopter" | "jet" | "propeller" | "airship";
 
-export interface CatalogRecord extends MetaEntry {
+export interface CatalogRecord extends Omit<MetaEntry, "country"> {
   /** Site-relative URLs, e.g. "thumbs/sky-pagoda.png". */
   thumbUrl: string;
   /** The standalone JS model (js/<id>.js, see jsModel.ts). */
@@ -311,7 +336,7 @@ export interface CatalogRecord extends MetaEntry {
   openttd?: OpenttdProperties;
   /**
    * The English name of the country the model comes from (factTable.ts), for
-   * the site's country chips only -- not part of the game's meta.
+   * the site's country chips (the game's meta carries the code instead, MetaEntry.country).
    * Absent for a model that names none.
    */
   country?: string;
@@ -328,6 +353,13 @@ export interface CatalogRecord extends MetaEntry {
   maker?: string;
   /** A short English text about the real thing the model shows (factTable.ts), for the site only. */
   blurb?: string;
+  /**
+   * The other names the real type is known by (nativeNames.ts): its native spelling,
+   * the codes and nicknames it is searched by. For the site only; absent when none.
+   */
+  names?: string[];
+  /** The maker's own spelling where it differs from `maker`'s ASCII (nativeNames.ts), with its diacritics. For the site only. */
+  makerNative?: string;
   /**
    * Set by `pnpm dev` (devExport.ts) on a record whose figures - the counts, the
    * box, the JS sizes and hash, the rig and the side frame - are not measured
@@ -595,6 +627,19 @@ export function exportCharacterMeta(
   };
 }
 
+/** A vehicle entry with the code of the country it comes from (none for a generic model). */
+export function withCountry<T extends MetaEntry>(entry: T): T {
+  const code = countryOf(entry.id);
+  return code ? { ...entry, country: code } : entry;
+}
+
+/** A vehicle entry with its measured passenger doors (none when it was not measured). */
+function withPassengerDoors<T extends MetaEntry>(entry: T, doors: PassengerDoors | null): T {
+  if (!doors) return entry;
+  const variants = doors.variants?.map((v) => ({ params: { ...v.params }, left: v.left, right: v.right }));
+  return { ...entry, passengerDoors: { left: doors.left, right: doors.right, ...(variants?.length ? { variants } : {}) } };
+}
+
 export function exportVehicleMeta(
   designs: readonly ProceduralDesign[],
   rigs: ReadonlyMap<string, VehicleRig> = new Map(),
@@ -602,6 +647,7 @@ export function exportVehicleMeta(
   seats: ReadonlyMap<string, readonly [number, number, number]> = new Map(),
   doors: ReadonlyMap<string, readonly [number, number, number]> = new Map(),
   sizes: ReadonlyMap<string, readonly number[]> = new Map(),
+  passengerDoors: ReadonlyMap<string, PassengerDoors> = new Map(),
 ): VehicleExportMeta {
   for (const d of designs) {
     checkGameProperties(withoutSounds(d), true);
@@ -612,7 +658,7 @@ export function exportVehicleMeta(
     note: NOTE,
     count: designs.length,
     vehicles: designs.map((d) =>
-      withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null),
+      withCountry(withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null)),
     ),
   };
 }
@@ -699,6 +745,8 @@ export function catalogRecord(entry: MetaEntry, facts: BuiltFacts, references: R
     ...(countryOf(entry.id) ? { country: countryName(countryOf(entry.id)!) } : {}),
     ...yearFields(entry.id),
     ...(makerOf(entry.id) ? { maker: makerOf(entry.id)! } : {}),
+    ...(makerOf(entry.id) && makerNativeOf(makerOf(entry.id)!) ? { makerNative: makerNativeOf(makerOf(entry.id)!)! } : {}),
+    ...(namesOf(entry.id).length ? { names: [...namesOf(entry.id)] } : {}),
     ...(blurbOf(entry.id) ? { blurb: blurbOf(entry.id)! } : {}),
     ...(linksOf(entry.id).length ? { links: linksOf(entry.id).map((l) => ({ ...l })) } : {}),
     ...(isDraft(entry.id) ? { draft: true as const } : {}),

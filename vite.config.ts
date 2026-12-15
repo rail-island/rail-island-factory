@@ -124,6 +124,7 @@ export const FULL_ONLY_TESTS: readonly string[] = [
   "test/interiors.test.ts",
   "test/loads.test.ts",
   "test/lod.test.ts",
+  "test/lodParamsSweep.test.ts",
   "test/models.test.ts",
   "test/mtrMTrain.test.ts",
   "test/openttdOneClick.test.ts",

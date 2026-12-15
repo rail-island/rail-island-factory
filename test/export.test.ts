@@ -16,6 +16,8 @@ import { materialPositions } from "../generator/meshAudit";
 import { VEHICLES } from "../generator/vehicles";
 import { ALL_VEHICLES, BUILDINGS, DESIGNS, buildExport, generateReferences, vehicleSeat } from "../generator/generate";
 import { VILLAGE_HOUSES } from "../generator/village";
+import { COUNTRY_NAMES, countryOf } from "../generator/factTable";
+import { HISTORIC_COUNTRY_LABELS, exportedText } from "../generator/text";
 import {
   CATALOG_FILE, META_FILE, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, exportVehicleMeta, isSideViewCategory, metaEntry,
   type ExportMeta, type ModelCatalog, type VehicleExportMeta,
@@ -129,8 +131,35 @@ describe("exportVehicleMeta", () => {
         // a parametric vehicle lists its enum parameters; a fixed one has no key
         ...(VEHICLES.find((d) => d.id === v.id)!.params ? { params: VEHICLES.find((d) => d.id === v.id)!.params } : {}),
         game: VEHICLES.find((d) => d.id === v.id)!.game,
+        ...(countryOf(v.id) ? { country: countryOf(v.id) } : {}),
       });
     }
+  });
+
+  // The game's vehicle pickers filter by country: the fact table's code, never its name.
+  it("carries the fact table's country code, and none for a generic model", () => {
+    const meta = exportVehicleMeta(ALL_VEHICLES);
+    const withCountry = meta.vehicles.filter((v) => v.country);
+    expect(withCountry.length).toBeGreaterThan(100);
+    for (const v of meta.vehicles) {
+      expect(v.country).toBe(countryOf(v.id));
+      if (v.country) {
+        expect(v.country).toMatch(/^[a-z]{2}$/);
+        expect(COUNTRY_NAMES[v.country]).toBeDefined();
+      }
+    }
+    // the site's record still names the country in English
+    const entry = withCountry[0]!;
+    const record = catalogRecord(entry, { jsBytes: 1, jsGzipBytes: 1, thumbBytes: 1, triangles: 1, vertices: 1, primitives: 1, materials: 1, min: [0, 0, 0], max: [1, 1, 1] });
+    expect(record.country).toBe(COUNTRY_NAMES[entry.country!]);
+  });
+
+  // A browser names every ISO code; the two historical ones need the factory's text.
+  it("exports a name for every country code a browser cannot name", () => {
+    const codes = new Set(Object.values(exportVehicleMeta(ALL_VEHICLES).vehicles).map((v) => v.country).filter(Boolean));
+    const text = exportedText();
+    for (const code of Object.keys(HISTORIC_COUNTRY_LABELS)) expect(text.get(`country.${code}`)).toBe(COUNTRY_NAMES[code]);
+    for (const code of codes) if (!/^[a-z]{2}$/.test(code!) || code === "su" || code === "dd") expect(HISTORIC_COUNTRY_LABELS[code!]).toBeDefined();
   });
 
   it("lists a rigged vehicle's rig, and no rig key for the others", () => {

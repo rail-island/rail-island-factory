@@ -76,7 +76,7 @@ function face(vee: ReadonlyArray<{ mat: string; pts: Pt[] }>, lowerTop: number):
     corner: [[FOOT, 0.12], [3.5, 0.12], [3.9, 0.1], [C, 0.05]],
     rows: ROWS,
     bands: () => [[0, lowerTop, "lower"], [lowerTop, 9, "cream"]],
-    // the distant model's face: cream above the windscreens' foot on both faces (the V's average), keeping the pantograph within its budget
+    // the distant model's face: cream above the windscreens' foot on both faces (the V's average), keeping it within its budget
     lodBands: [[0, FRONT_TOP, "lower"], [FRONT_TOP, 9, "cream"]],
     fields: vee,
     masks: [

@@ -1,7 +1,7 @@
 # Animation
 
 **Covers** - animated models: the mesh builder's animation clips and how they reach the GLB and the JS model, what plays each clip (`clipDrives`: a time loop, the distance travelled, a state, a door or a chosen motion), the wind turbine's `wind` clip, the oil pumpjack's `pumping` mechanism, the mine head's `winding` clip, the steam locomotives' `running` clip (wheelsets, rods, Walschaerts valve gear), the `rolling` clip of the wheels with spokes or wheel nuts (`spin` parts), the animal-drawn vehicles' team `gait`, the pantographs as `liftable` mechanisms (`state` clips) and the `rod` primitive they are drawn with, the collector heights they reach (`collector.ts`), the timing contract for consumers, the aircraft's `flaps` and `droop` clips, the site's Start/Stop, Up/Down, gear, flaps and nose buttons and a character's motion buttons, and the tests.
-**Code** - `generator/meshCore.ts` (`animate`, `AnimationClipSpec`, `ClipDrive`, `clipDrives`, `tube`, `rod`, `sampleDraw`, `movingPart`, `drawRouted`), `generator/liftable.ts`, `generator/collector.ts`, `generator/cd163.ts` (`pushRod`), the pantograph builders (`czElectricKit.ts` `singleArm`/`diamond`, `cd150.ts`, `cd163.ts`, `cd230.ts`, `emuParts.ts`, `shinkansen0.ts`, `tramKit.ts`), `test/liftable.test.ts`, `test/pantographs.test.ts`, `generator/industry.ts` (`industrialWind`), `generator/oilWell.ts` (`industrialOilPump`), `generator/pumpjack.ts`, `generator/primaryIndustry.ts` (`windingGear`, `windingRun`), `generator/meshBuilder.ts` (`toGlb`), `generator/threeBuilder.ts` (`toGroup`), `generator/steamGear.ts` (`RunningGear`, `N_SAMPLES`, `RUNNING_SPEED`, `RUNNING_CLIP`), `generator/rolling.ts` (`rollWheels`, `ROLLING_CLIP`, `ROLLING_SPEED`, `ROLLING_SAMPLES`), `MeshCore.spin`, `generator/hullKit.ts` (the `paddle` item, `worldShip`), `generator/cd150.ts`, `generator/photoTrucks.ts`, `generator/busDetail.ts` and `generator/busAssembly.ts` (their rolling wheels), `generator/draftAnimals.ts` (`GAIT_CLIP`, `gaitPose`, `addGait`), `generator/animalTrams.ts` (its wheels), `generator/glbPose.ts`, `generator/propellers.ts`, `src/ModelViewer.tsx`, `src/viewerMotions.ts`, `test/animation.test.ts`, `test/steam.test.ts`, `test/rolling.test.ts`, `test/animalDrawn.test.ts`, `test/pumpjack.test.ts`, `test/jsModel.test.ts`
+**Code** - `generator/meshCore.ts` (`animate`, `AnimationClipSpec`, `ClipDrive`, `clipDrives`, `tube`, `rod`, `sampleDraw`, `movingPart`, `drawRouted`), `generator/liftable.ts`, `generator/collector.ts`, `generator/cd163.ts` (`pushRod`), the pantograph builders (`czElectricKit.ts` `singleArm`/`diamond`, `cd150.ts`, `cd163.ts`, `cd230.ts`, `emuParts.ts`, `shinkansen0.ts`, `tramKit.ts`), `test/liftable.test.ts`, `test/pantographs.test.ts`, `generator/industry.ts` (`industrialWind`), `generator/oilWell.ts` (`industrialOilPump`), `generator/pumpjack.ts`, `generator/primaryIndustry.ts` (`windingGear`, `windingRun`), `generator/meshBuilder.ts` (`toGlb`), `generator/threeBuilder.ts` (`toGroup`), `generator/steamGear.ts` (`RunningGear`, `N_SAMPLES`, `RUNNING_SPEED`, `RUNNING_CLIP`), `generator/rolling.ts` (`rollWheels`, `ROLLING_CLIP`, `ROLLING_SPEED`, `ROLLING_SAMPLES`), `MeshCore.spin`, `generator/hullKit.ts` (the `paddle` item, `worldShip`), `generator/cd150.ts`, `generator/photoTrucks.ts`, `generator/busDetail.ts` and `generator/busAssembly.ts` (their rolling wheels), `generator/draftAnimals.ts` (`GAIT_CLIP`, `gaitPose`, `addGait`), `generator/animalTrams.ts` (its wheels), `generator/glbPose.ts`, `generator/propellers.ts`, `src/ModelViewer.tsx`, `src/viewerMotions.ts`, `test/animation.test.ts`, `test/steam.test.ts`, `test/rolling.test.ts`, `test/obb1189.test.ts`, `test/animalDrawn.test.ts`, `test/pumpjack.test.ts`, `test/jsModel.test.ts`
 **See also** - [../site/train-parade.md](../site/train-parade.md) (the distance clips drawn as sprites for railisland.com), [steam-locomotives.md](steam-locomotives.md), [doors.md](doors.md) (the `door` clips), [characters.md](characters.md) (the `motion` clips), [lamps.md](lamps.md), [vehicles.md](vehicles.md) (parts), [export.md](export.md), [js-format.md](js-format.md), [industry.md](industry.md), [../site/catalog-site.md](../site/catalog-site.md)
 
 ## Clips in the mesh builder
@@ -207,6 +207,15 @@ revolution of the reference wheel (the main driver; a tender's first axle) in
   unit on the track and the motion turns with it. The poses are the same as on a
   rigid frame (tested in `test/usSteam.test.ts`).
 
+## The OBB 1189's rod drive
+
+The rod-driven electric crocodile `proc-vehicle-obb-1189` ([austria-locos.md](austria-locos.md))
+plays the steam locomotives' clip name, `running`, by distance at `ROLLING_SPEED`: its wheelsets
+and jackshafts turn on their axles, and each side's coupling rods with the jackshaft's vertical
+link move as one part round the crank circle without turning, since every pin they hang on has
+the same radius and phase (parallel motion). It is drawn in its own module, not by `RunningGear`
+(tested in `test/obb1189.test.ts`).
+
 ## Rolling wheels
 
 A wheel that is only rings about its axle - a tyre, a disc, a centred hub -
@@ -288,8 +297,8 @@ cylinder and its piston rod, two rods that slide over each other. Each linkage
 finds its knee by intersecting circles about the hinge and the head at every lift,
 so its arms keep their lengths; the folded pose is the same equations at lift 0.
 
-Each pantograph is 3 to 7 parts. The low-detail build draws its own static
-pantographs and carries no clip. `test/pantographs.test.ts` checks every electric
+Each pantograph is 3 to 7 parts. The low-detail build draws no pantograph and
+carries no clip ([lod.md](lod.md)). `test/pantographs.test.ts` checks every electric
 design: the clips, the rest pose as the last sample, the train at least 0.5 m
 lower with every collector folded, no z-fighting folded, nothing at low detail.
 
@@ -305,12 +314,13 @@ two heights over the railhead (`collector.ts`), whatever the prototype's own lin
 
 The carbon strips' top stands exactly there - every railway locomotive and unit, the
 Shinkansen 0 (no longer at its own 5.0 m line) and the TGVs included, every tram at
-the tram height - and the builders take no height of their own: `singleArm`,
-`diamond` and `lodPantograph` default to the railway one, `emuParts.pantograph`,
-`cd150.ts`, `cd163.ts` and `cd230.ts` raise to it, and the trams pass
+the tram height - and the builders take no height of their own: `singleArm` and
+`diamond` default to the railway one, `emuParts.pantograph`, `cd150.ts`, `cd163.ts`
+and `cd230.ts` raise to it, and the trams pass
 `TRAM_WIRE`. Each builder keeps its arm lengths and its folded pose, so only how far
 it lifts changes. `test/pantographs.test.ts` checks every rail vehicle: the carbon's
-top, and the model's, at its wire, and the low detail no higher.
+top, and the model's, at its wire, and the low detail no higher (it draws no
+pantograph at all, [lod.md](lod.md)).
 
 ## Timing contract
 

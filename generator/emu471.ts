@@ -21,7 +21,7 @@ import type { GameProperties } from "./design.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { Coach, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { LOD_GLASS, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, coachBody, fitUnit, pantographParts, shiftBody, shifted, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, shiftBody, shifted, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 import { articulate } from "./tramKit.ts";
 import { emblem } from "./cd163.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
@@ -424,8 +424,7 @@ function elefantCar(unit: ElefantUnit, variant: ElefantVariant, into?: MeshBuild
 /**
  * A car of the CityElefant for distant views (lodUnits.ts): the double-deck
  * section, the cab cars' raked nose with its windscreen, the livery's band
- * between the decks, both window rows, the bogies and the motor car's raised
- * pantograph.
+ * between the decks, both window rows and the bogies (no pantograph).
  */
 export function cd471Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD471_PARAMS, params);
@@ -451,7 +450,6 @@ function elefantLodCar(unit: ElefantUnit, paint: Paint, train?: { T: (x: number)
     body,
     parts: [
       ...bogieParts(BOGIES.map((b) => [T(b - centre), half, ...sec] as const), 0.9 * K_Y),
-      ...(unit === "motorCar" ? pantographParts([T(3.25 - centre)], 4.2 * K_Y, 4.2 * K_Y + 0.25, train ? { section: train.section } : {}) : []),
     ],
   };
 }

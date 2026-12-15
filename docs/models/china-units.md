@@ -1,8 +1,8 @@
 # China's units: bodies
 
-**Covers** - how each of China's eight multiple units is drawn, measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
-**See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
+**Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/crh5aNose.test.ts`, `assets/cr-*/`
+**See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
 
@@ -45,14 +45,17 @@ published figures; heights over the rail, d behind the nose's tip.
   published), eight cars 208.9 m (209.06 m). 17.5 m bogie centres, 920 mm wheels; the leading bogie
   7.05 m behind the tip, the others 3.85 m in from the body ends. Body 0.5 - 4.05 m, 3.24 m wide in the
   gauge (3.36 m real); white skirts down to 0.5 m, no underfloor box below them.
-- **The nose** is a cab face joined to the body 9.4 m behind the tip. The coupler hatch is a fat bulb
-  standing out at the tip (`hatchBulb`): half a blunt ellipsoid of rounded-rectangle sections, 1.8 m
-  wide from 0.49 to 1.53 m, its front bowed 1.25 m ahead of its rim, which sinks into the face; the rim
-  and the leaves' joint down its middle are dark seams. The face behind it stands 0.55 m back and rises
-  over the bulb's top in a convex curve (2.0 m at 1.04 m back, 2.6 m at 1.72 m, 3.6 m at 4.55 m, the
-  crown 9.4 m back); its plan is round at every height (elliptic corners 2.0 - 2.7 m deep) - the
-  rounder, fuller "phoenix" head, not the CR400AF's. The distant model's end reaches forward over the
-  hatch to the tip.
+- **The nose** is a cab face joined to the body 9.4 m behind the tip: one smooth, continuous "phoenix"
+  head from the skirt to the canopy, measured on the B-5155 side view (22.4 px/m along the car). Its
+  centre line is a single convex curve with the tip 1.0 m up at the coupler hatch: 0.3 m back at the
+  skirt (0.5 m), 0.18 m at the hatch's top (1.45 m), 0.49 m at the canopy's chin (1.75 m), 1.1 m at
+  2.2 m, 1.75 m at 2.6 m, 4.55 m at 3.6 m, the crown 9.4 m back. Its plan is round at every height,
+  blunt at the hatch (elliptic corners 1.5 - 1.6 m deep below 1.0 m, the G-5167 from above) and longer
+  above (2.5 m at 1.8 m). The coupler hatch is no separate part: only its seam, a thin dark outline
+  flush in the surface (a rounded box 1.8 m wide from 0.56 to 1.57 m, its top arched) with the leaves'
+  joint down its middle. The distant model's end has the same profile and plan on fewer rows.
+  `test/cnCr400bfNose.test.ts` holds the centre line to one convex curve (an earlier model drew the
+  hatch as a bulb standing 1.25 m out of a face 0.55 m behind the tip, a lump the train does not have).
 - **The canopy.** Black from a rounded point on the chin (1.7 m) widening as a shield to the lamps
   (1.0 m half width at 2.1 m, 1.44 m at 2.6 m), then running back on the sides over the cab window to
   the crown 9.0 m behind the tip; outlined by a narrow border in the livery's colour (0.11 m wider head-on, 0.1 m on the sides), the face below it white. The windscreen glass
@@ -79,10 +82,13 @@ leading bogie 5.35 m behind the tip.
 
 - **The nose** is a cab face (seriesCab.ts) whose depth is a solid of the module's own (`a380Depth`):
   each section a superellipse round its widest height, its half width, top, bottom and powers smooth
-  (monotone cubic) tables of d, drawn into the body's own section over the last 4 m. The tip is one
-  blunt bullet - the silver coupler cover, as wide and high as the nose there (1.9 m wide at 1.4 m
-  back) and flowing into it, a thin dark seam 1 m behind the tip; the nose then rises in a long line
-  (2.0 m 3 m back, 2.5 m at 6 m, the roof's 3.7 m at the join). The lower flank is narrow below 0.95 m
+  (monotone cubic) tables of d, drawn into the body's own section over the last 4 m. The tip is a
+  rounded bullet, white like the nose and one surface with it (1.9 m wide at 1.4 m back): its top
+  and bottom a quarter ellipse over the first 3 m (centre 1.08 m, the top plus a steady 0.18 m/m
+  rise), so the top, bottom and width only flatten going back, no neck or knob behind the tip. The
+  coupler cover is only a thin grey seam 1 m behind the tip, flush with the surface. The nose then
+  rises in a long line (2.0 m 3 m back, 2.5 m at 6 m, the roof's 3.7 m at the join).
+  test/cnCrh380aNose.test.ts holds the tip to this (it was once a grey ball on a tube). The lower flank is narrow below 0.95 m
   over the leading bogie and flares to the skirt behind it, so the bogie shows under the nose.
 - **The canopy** stands out of the nose's top from 4.2 m behind the tip, 1.7 - 1.9 m wide, its crown
   3.26 m at 7.3 m and merging into the roof at the join. Its glazing is one dark wrap-around outline
@@ -100,7 +106,8 @@ leading bogie 5.35 m behind the tip.
 - **Pantographs**: single arms on cars 4 and 6 of eight (in shorter trains the third car from the end
   and the one two ahead of it), only the rear one raised; each stands between four raked side shields
   on the roof's edges.
-- **Distant model**: the nose from five rows (dome, rising top, canopy) with the windscreen as glass.
+- **Distant model**: the nose from five rows (the rounded tip, rising top, canopy) with the windscreen
+  as glass; its tip reaches the skirt 1.05 m back, as the full model's does.
 
 ## The CRH2A's body
 
@@ -173,13 +180,17 @@ the Shinkansen gauge as it is), the crown 4.05 m and the roof hoods 4.27 m up.
 - **Section.** The Pendolino's wide body: widest 1.55 m up, the sides leaning in to 0.9 of the half width
   at the 3.2 m shoulder, the white skirt panels (faint light-grey slats between the bogies) tucked in below
   1.15 m down to 0.4 m; the nose's flanks white to the bottom edge.
-- **Snout** (a cab face, `CRH5A_FACE`, 7.0 m long): upright from the spoiler to 1.5 m, 0.5 m behind the
-  tip, rounding over to the canopy's foot (2.1 m up, 1.3 m back), the glass leaning back at about 25
-  degrees to the crown 6.4 m back; in plan one elliptic corner over the whole half width, reaching full
-  width 2.6 m back low down and further back over the canopy. The **coupler cover** is half an ellipsoid
-  (1.52 m wide, 1.04 m tall, centred 0.93 m up: its foot at the body's bottom, its top at the lamps') standing
-  0.48 m forward of the face, its joint a thin grey seam,
-  a slot for the coupler on its foot (`coverDome`, drawn with the end car's fittings).
+- **Snout** (a cab face, `CRH5A_FACE`, 7.0 m long): one smooth convex profile, no step or ledge. The
+  tip is the coupler cover's round front 1.0 m up; below it the underside tucks back to the spoiler 0.72 m
+  behind the tip at the body's foot; above it the face leans back ever more steeply (0.38 m back at the
+  cover's top 1.45 m up, 1.2 m back 2.0 m up) to the canopy's foot (2.1 m up, 1.3 - 1.4 m back), the glass
+  leaning back at about 25 degrees to the crown 6.4 m back; in plan one elliptic corner over the whole half
+  width, reaching full width 2.6 m back low down and further back over the canopy. The **coupler cover** is
+  the snout's own lower part, as on the photographs: only its seam is drawn, a thin dark line flush with
+  the face (seen head-on an ellipse 1.6 m wide, 0.5 - 1.5 m up, its top at the lamps' inner ends), with
+  the coupler's slot low on it. (It was once a separate half ellipsoid standing 0.48 m forward of the face,
+  a snout under a step; `test/crh5aNose.test.ts` keeps the side profile convex.) The distant model
+  follows the same profile.
 - **Paint on the face**: one dark glass canopy from its foot over the cab roof (its lower edge nearly
   level across the face, then rising along the sides to the crown 6.5 m back), a black rim round it, the
   windscreen proper a lighter pane in its front (2.26 - 2.78 m) with two wipers; the

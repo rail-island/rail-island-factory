@@ -30,7 +30,7 @@ import { tubeX, type Band } from "./cd163.ts";
 import { centreCoupler, enumParam } from "./emuParts.ts";
 import { articulate } from "./tramKit.ts";
 import { letters, wordWidth } from "./letters.ts";
-import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, type LodPart, type LodShell } from "./lodKit.ts";
+import { fitLod, lodBogie, lodRoofBox, lodSideBox, type LodPart, type LodShell } from "./lodKit.ts";
 
 // --- measures (m), section 0: the front section, its cab at +x -------------------------
 
@@ -436,7 +436,7 @@ export function irWag12b(v?: ParamValues): MeshBuilder {
 
 // --- low level of detail ---------------------------------------------------------------------
 
-/** The two sections for distant views: each body with its cab end and flat inner end, the bogies, the roof boxes, the pantographs. */
+/** The two sections for distant views: each body with its cab end and flat inner end, the bogies and the roof boxes (no pantograph). */
 export function irWag12bLod(v?: ParamValues): MeshBuilder {
   const l = livery(v);
   const ys = kinks(TIP, HW);
@@ -464,10 +464,6 @@ export function irWag12bLod(v?: ParamValues): MeshBuilder {
       { section: k, optional: 40, draw: (mm) => mm.scope("frame", () => { const [a, b] = sorted(X(XI), X(N)); lodSideBox(mm, "frame", [[a, 1.05], [b, 1.05], [b, Y0], [a, Y0]], -W + 0.03, W - 0.03); }) },
       { section: k, optional: 20, draw: (mm) => mm.scope("plough", () => { const [a, b] = sorted(X(N - 0.1), X(N + 0.3)); lodSideBox(mm, "face", [[a, 0.14], [b, 0.14], [b, 0.98], [a, 0.98]], -1.45, 1.45); }) },
       { section: k, optional: 15, draw: (mm) => mm.scope("air conditioning", () => { const [a, b] = sorted(X(N - 2.05), X(N - 1.0)); lodRoofBox(mm, "ac", a, b, 0.74, 0.7, ROOF - 0.01, ROOF + 0.34); }) },
-      {
-        section: k, ...(k === 0 ? { optional: 0 } : {}),
-        draw: (mm) => mm.scope(k === 1 ? "raised pantograph" : "folded pantograph", () => lodPantograph(mm, { x: X(PANTO_X), roofY: ROOF + 0.05, baseY: ROOF + 0.22, h: -e, raised: k === 1 })),
-      },
     );
   }
   return fitLod({

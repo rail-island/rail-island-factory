@@ -94,7 +94,7 @@ with a **Show all N** button. An empty group says so ("No producer yet: nothing
 makes coal.", "No vehicle carries mail yet."). The panel shows one column of cards;
 a phone's opened step shows two columns and more, one below 600 px.
 
-Opening a model from a card is a history entry; its page keeps `?section=chains&chain=`
+Opening a model from a card is a history entry; its page keeps `#section=chains&chain=`
 in the URL, so closing it (the app bar's back arrow) returns to the tab with the node
 still picked.
 
@@ -168,8 +168,8 @@ the same graph.
 
 ## URL
 
-The tab is `?section=chains` (the plain `/` page with a query, like the workshop's
-`?section=workshop`: neither has a page of its own, so the build prerenders nothing
+The tab is `#section=chains` (the plain `/` page with a fragment, like the workshop's
+`#section=workshop`: neither has a page of its own, its list is `noindex`, so the build prerenders nothing
 for it, [seo-pages.md](seo-pages.md)), and the picked node `&chain=<id>`, kept only
 with that section. Node ids: the commodity's own id (`steel`), `make-<raw commodity>`
 (a producer), `process-<outputs>` (a processor, its outputs joined: `process-goods-steel-lumber-cement`; `-2`, `-3` for further recipe tables of

@@ -29,6 +29,20 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 158 },
     ],
   },
+  "proc-vehicle-mtr-airport-express": {
+    seats: 60,
+    source: "Wikipedia (MTR Adtranz-CAF EMU): Airport Express E car 60 seats, F/G/H/J cars 64 seats (seats only; the luggage space not counted)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 64 },
+      { params: { unit: "train", cars: "2" }, seats: 120 },
+      { params: { unit: "train", cars: "3" }, seats: 184 },
+      { params: { unit: "train" }, seats: 248 },
+      { params: { unit: "train", cars: "5" }, seats: 312 },
+      { params: { unit: "train", cars: "6" }, seats: 376 },
+      { params: { unit: "train", cars: "7" }, seats: 440 },
+      { params: { unit: "train", cars: "8" }, seats: 504 },
+    ],
+  },
   "proc-vehicle-mtr-m-train": {
     seats: 290,
     source: "MTR: about 2,500 passengers per 8-car train (seats + standing at 6/m2); cab car A ~290, B/C/D ~315",
@@ -211,6 +225,16 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train" }, seats: 72, tonnes: 5, commodities: ["mail"] },
     ],
   },
+  "proc-vehicle-prague-metro-81-71m": {
+    seats: 254,
+    source: "cs.wikipedia Souprava metra 81-71M: 2Mt end car 38 seats + 216 standing, 3Mt/4Mt middle car 48 + 218",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 266 },
+      { params: { unit: "train", cars: "3" }, seats: 774 },
+      { params: { unit: "train" }, seats: 1040 },
+      { params: { unit: "train", cars: "5" }, seats: 1306 },
+    ],
+  },
   "proc-vehicle-ratp-mi09": {
     seats: 250,
     source: "Wikipedia: MI 09 5-car about 1,300 passengers seated and standing; 2,600 per 10-car pair (Alstom)",
@@ -229,6 +253,15 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "middleCar" }, seats: 150 },
       { params: { unit: "train" }, seats: 400 },
       { params: { unit: "train", cars: "2" }, seats: 250 },
+    ],
+  },
+  "proc-vehicle-obb-4020": {
+    seats: 195,
+    source: "de.wikipedia: 56 / 64 / 64 seats and 416 standing places in a three-car unit (600 in all)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 205 },
+      { params: { unit: "train" }, seats: 600 },
+      { params: { unit: "train", cars: "2" }, seats: 395 },
     ],
   },
   "proc-vehicle-renfe-446": {
@@ -631,6 +664,174 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "6" }, seats: 260 },
       { params: { unit: "train", cars: "7" }, seats: 330 },
       { params: { unit: "train", cars: "8" }, seats: 360 },
+    ],
+  },
+  "proc-vehicle-obb-4744": {
+    seats: 145,
+    source: "Wikipedia (de): OBB 4744 254 seats in 3 cars; standing room approx. 200",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 165 },
+      { params: { unit: "train" }, seats: 455 },
+    ],
+  },
+  "proc-vehicle-obb-4024": {
+    seats: 105,
+    source: "Wikipedia (de): 4-car OBB 4024 199 seats + 252 standing; the 3-car 4023 151 + 160",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 120 },
+      { params: { unit: "train" }, seats: 450 },
+      { params: { unit: "train", cars: "3" }, seats: 330 },
+    ],
+  },
+  "proc-vehicle-obb-railjet": {
+    seats: 27,
+    source: "de.wikipedia Railjet 1. Generation (sets 01-51): 404 seats - driving trailer Afmpz 27 (business 16), first-class Ampz 55, restaurant car ARbmpz 10 (and 14 restaurant seats), economy Bmpz 80, coupling car Bmpvz 72; a train's second car the Ampz, its last the Bmpvz",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 80 },
+      { params: { unit: "restaurant" }, seats: 10 },
+      { params: { unit: "train" }, seats: 164 },
+      { params: { unit: "train", cars: "3" }, seats: 109 },
+      { params: { unit: "train", cars: "5" }, seats: 244 },
+      { params: { unit: "train", cars: "6" }, seats: 324 },
+      { params: { unit: "train", cars: "7" }, seats: 404 },
+    ],
+  },
+  "proc-vehicle-obb-cityshuttle-dd": {
+    seats: 86,
+    source: "de.wikipedia OBB Nahverkehrs-Doppelstockwagen: driving trailer 86 seats, coach 114 seats; usually a driving trailer and up to four coaches",
+    variants: [
+      { params: { unit: "coach" }, seats: 114 },
+      { params: { unit: "train" }, seats: 428 },
+      { params: { unit: "train", cars: "3" }, seats: 314 },
+      { params: { unit: "train", cars: "5" }, seats: 542 },
+    ],
+  },
+  "proc-vehicle-obb-5022": {
+    seats: 108,
+    source: "Wikipedia (de): OBB 5022 117 seats (10 tip-up) in 2 cars; standing room as the DB 642 (approx. 99)",
+    variants: [
+      { params: { unit: "train" }, seats: 216 },
+    ],
+  },
+  "proc-vehicle-obb-4010": {
+    seats: 0,
+    source: "de.wikipedia: OBB 4010 six-car set 66 first + 174 second + 34 dining seats; the 4010 power car has no seats (luggage and guard's compartments), the 7010 open second ~60 (10 bays of 6), the 6010 driving trailer 42 first (7 bays of 6)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 60 },
+      { params: { unit: "endCar" }, seats: 42 },
+      { params: { unit: "train" }, seats: 162 },
+      { params: { unit: "train", cars: "3" }, seats: 102 },
+      { params: { unit: "train", cars: "5" }, seats: 222 },
+      { params: { unit: "train", cars: "6" }, seats: 282 },
+    ],
+  },
+  "proc-vehicle-cd-841": {
+    seats: 70,
+    source: "Liberec region press release (2011) and CT24: 70 seats; seats only",
+  },
+  "proc-vehicle-obb-5047": {
+    seats: 62,
+    source: "Wikipedia (de): OBB 5047 62 seats, 2nd class only",
+  },
+  "proc-vehicle-westbahn-kiss": {
+    seats: 70,
+    source: "Wikipedia (de): Stadler KISS, WESTbahn 4010 six-car 501 seats (KISS 2 523), four-car 4110 337 seats",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 90 },
+      { params: { unit: "train" }, seats: 320 },
+      { params: { unit: "train", cars: "2" }, seats: 140 },
+      { params: { unit: "train", cars: "3" }, seats: 230 },
+      { params: { unit: "train", cars: "5" }, seats: 410 },
+      { params: { unit: "train", cars: "6" }, seats: 500 },
+    ],
+  },
+  "proc-vehicle-noevog-himmelstreppe": {
+    seats: 36,
+    source: "de.wikipedia NOVOG ET1-ET9: 116 (+11 folding) seats and 113 standing places in three cars; about 36 a high-floor end car, 44 the low-floor middle car",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 44 },
+      { params: { unit: "train" }, seats: 116 },
+    ],
+  },
+  "proc-vehicle-obb-nightjet": {
+    seats: 70,
+    source: "de.wikipedia Nightjet (new generation): 260 places a set - control car Bfmpz 70 seats, multi-purpose car ABbmpvz 26 seats + 2 barrier-free berths + 2 companions' places, couchette cars Bcmz 40 berths (28 mini cabins, 3 four-berth compartments), sleeping cars WLAmz 20 beds (10 compartments)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 30 },
+      { params: { unit: "couchette" }, seats: 40 },
+      { params: { unit: "sleeper" }, seats: 20 },
+      { params: { unit: "train", cars: "3" }, seats: 130 },
+      { params: { unit: "train" }, seats: 160 },
+      { params: { unit: "train", cars: "5" }, seats: 200 },
+      { params: { unit: "train", cars: "6" }, seats: 240 },
+      { params: { unit: "train", cars: "7" }, seats: 260 },
+    ],
+  },
+  // Czechia, the Skoda RegioPanter family (docs/models/skoda-7ev.md)
+  "proc-vehicle-cd-640": {
+    seats: 76,
+    source: "cs.wikipedia RegioPanter: CD 640 234 seats and 273 standing places in three cars (about 76 an end car, 9 first class in the pantograph car, 82 the middle car); CD 650 140 seats and 50 standing in two cars (the later 650s up to 180); cs.wikipedia InterPanter: 200 seats in the three-car 660.0, 350 in the five-car 660.1 (about 66 an end car, 68 - 73 an intermediate car)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 82 },
+      { params: { unit: "train" }, seats: 234 },
+      { params: { variant: "cd650" }, seats: 70 },
+      { params: { variant: "cd650", unit: "train" }, seats: 140 },
+      { params: { variant: "cd660" }, seats: 66 },
+      { params: { variant: "cd660", unit: "middleCar" }, seats: 70 },
+      { params: { variant: "cd660", unit: "train" }, seats: 200 },
+      { params: { variant: "cd660", unit: "train", cars: "4" }, seats: 275 },
+      { params: { variant: "cd660", unit: "train", cars: "5" }, seats: 350 },
+    ],
+  },
+  "proc-vehicle-cd-comfortjet": {
+    seats: 44,
+    source: "CD ComfortJet presentation (2024) and cd.cz: 555 seats a nine-car set - driving trailer Afmpz 44 (first class), Ampz 55, restaurant car BRmpz 26 (and 18 restaurant seats), multi-purpose Bbmpz 50, Bmpz 80 (four a set), end coach Bdmpz 60 and 12 bicycles; the model's train: Afmpz, Ampz, BRmpz, Bmpz, Bdmpz",
+    variants: [
+      { params: { unit: "firstClass" }, seats: 55 },
+      { params: { unit: "restaurant" }, seats: 26 },
+      { params: { unit: "middleCar" }, seats: 80 },
+      { params: { unit: "bikeCar" }, seats: 60 },
+      { params: { unit: "train", cars: "3" }, seats: 130 },
+      { params: { unit: "train" }, seats: 185 },
+      { params: { unit: "train", cars: "5" }, seats: 265 },
+      { params: { unit: "train", cars: "6" }, seats: 345 },
+      { params: { unit: "train", cars: "7" }, seats: 425 },
+      { params: { unit: "train", cars: "8" }, seats: 505 },
+    ],
+  },
+  "proc-vehicle-leo-express-480": {
+    seats: 42,
+    source: "Railway Gazette / de.wikipedia: LEO Express FLIRT 237 seats in five cars (6 Premium, 19 Business, 212 Economy; reserved seats only); end ~42, middle ~51",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 51 },
+      { params: { unit: "train" }, seats: 186 },
+      { params: { unit: "train", cars: "3" }, seats: 135 },
+      { params: { unit: "train", cars: "5" }, seats: 237 },
+    ],
+  },
+  "proc-vehicle-cd-844": {
+    seats: 60,
+    source: "en.wikipedia CD Class 844: 9 first-class and 96 + 15 folding second-class seats in two cars (120), 250 places in all; 60 a car",
+    variants: [
+      { params: { unit: "train" }, seats: 120 },
+    ],
+  },
+  "proc-vehicle-cd-847": {
+    seats: 57,
+    source: "cs.wikipedia Motorova jednotka 847: 115 seats in two cars (9 first class, 9 folding), 96 standing; 57 a car",
+    variants: [
+      { params: { unit: "train" }, seats: 115 },
+    ],
+  },
+  "proc-vehicle-prague-metro-m1": {
+    seats: 282,
+    source: "cs.wikipedia / metroweb.cz: M1.1 40 seats + 242 standing, M1.2 and M1.3 48 + 252 (8/m2); 224 seats + 1,240 standing a five-car unit",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 300 },
+      { params: { unit: "train" }, seats: 1164 },
+      { params: { unit: "train", cars: "2" }, seats: 564 },
+      { params: { unit: "train", cars: "3" }, seats: 864 },
+      { params: { unit: "train", cars: "5" }, seats: 1464 },
     ],
   },
 };

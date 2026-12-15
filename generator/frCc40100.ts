@@ -207,9 +207,8 @@ function spec(l: Cc40100Livery, lod = false): LocoSpec {
     bufferY: 1.05,
     bufferHead: "rect",
     frame: { y0: 0.95, y1: Y0, half: 10.0, hw: 1.38, mat: "underframe" },
+    // the full model draws its bogies itself; the distant model takes the kit's
     bogies: lod ? [-BOGIE_X, BOGIE_X].map((xc) => ({ xc, axles: AXLES, wheelR: WHEEL_R, frameTop: FRAME_TOP })) : [],
-    // the full model draws its pantographs and bogies itself; the distant model takes the kit's (the outer pair)
-    ...(lod ? { pantograph: { kind: "singleArm" as const, x: PANTO.outer, roofY: CROWN, baseY: PANTO.base, lower: PANTO.lower, upper: PANTO.upper } } : {}),
     sideItems: lod
       ? [
           { kind: "window", name: "door window a", x: [DOOR_A[0] + 0.1, DOOR_A[1] - 0.1], y: DOOR_WIN },

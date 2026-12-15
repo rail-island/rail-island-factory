@@ -18,7 +18,7 @@ import type { GameProperties } from "./design.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { Coach, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { LOD_GLASS, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, coachBody, fitUnit, pantographParts, roofPart, skirtParts, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, roofPart, skirtParts, turnBody, type UnitBody } from "./lodUnits.ts";
 import { articulate } from "./tramKit.ts";
 import { emblem } from "./cd163.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
@@ -215,22 +215,21 @@ function cabVolumes(L: CarLayout): { nose: Volume; cabBody: Volume } {
  * A car of the Pendolino for distant views (lodUnits.ts): the tapered tilting
  * section, the end car's long sloped nose with its windscreen and paint, the
  * livery's bands, the window band, the skirts between and beyond the bogies,
- * the bogies, the roof covers and the raised pantograph.
+ * the bogies and the roof covers (no pantograph).
  */
 export function cd680Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD680_PARAMS, params);
   if (p.unit === "train") return train680Lod(Number(p.cars));
   const unit = p.unit as PendolinoUnit;
-  const { body, parts } = carLod(unit, lengthOf(LAYOUTS[unit]) / 2, (x) => x, undefined, true);
+  const { body, parts } = carLod(unit, lengthOf(LAYOUTS[unit]) / 2, (x) => x, undefined);
   return fitUnit({ palette: PALETTE, bodies: [body], parts }, 100);
 }
 
 /**
  * A car's distant body and parts, its body metres b at model x `b - off`, its
- * parts' x through `T` (a turned car's mirror), in `section` of a train; the
- * pantograph drawn only when `panto` (the train shows the raised one alone).
+ * parts' x through `T` (a turned car's mirror), in `section` of a train.
  */
-function carLod(unit: PendolinoUnit, off: number, T: (x: number) => number, section: number | undefined, panto: boolean): { body: UnitBody; parts: LodPart[] } {
+function carLod(unit: PendolinoUnit, off: number, T: (x: number) => number, section: number | undefined): { body: UnitBody; parts: LodPart[] } {
   const L = LAYOUTS[unit];
   const place = (v: Volume) => ({ v, X: (b: number) => b - off });
   const X = (x: number) => T(bOf(L, x) - off);
@@ -247,7 +246,6 @@ function carLod(unit: PendolinoUnit, off: number, T: (x: number) => number, sect
     ...bogieParts(L.bogies.map((x) => [X(x), 2.0, ...(section !== undefined ? [section] : [])] as unknown as readonly [number, number, number?]), 0.8),
     ...skirtParts((body.bottom ?? []).map(([b, y]): Pt => [T(b - off), y]).sort((q, r) => q[0] - r[0]), 0.8, HALF - 0.02, "teal").map(inSection),
     ...L.boxes.map(([x0, x1]) => roofPart("roofBox", X(x1), X(x0), 1.0 * K_Z, 0.8 * K_Z, 3.5, 4.0, section)),
-    ...(L.pantograph && panto ? pantographParts([X(21.8)], 3.6, 3.85, section !== undefined ? { section } : {}) : []),
   ];
   return { body: shell, parts };
 }
@@ -257,8 +255,8 @@ export const CD680_LOD = 500;
 
 /**
  * The full train for distant views: each car's body, skirts, bogies and roof
- * covers as a section, its joints' bellows as in the full model, the 685's
- * raised pantograph; 100 triangles a car, 500 at most.
+ * covers as a section, its joints' bellows as in the full model (no
+ * pantograph); 100 triangles a car, 500 at most.
  */
 function train680Lod(n: number): MeshBuilder {
   const slots = pendolinoTrain(n);
@@ -267,7 +265,7 @@ function train680Lod(n: number): MeshBuilder {
     const cx = (slot.lo + slot.hi) / 2;
     const T = (x: number) => (slot.turned ? 2 * cx - x : x);
     // drawn facing +X about cx, then turned; the gangway ends stay under the bellows
-    const { body, parts } = carLod(slot.car, lengthOf(L) / 2 - cx, T, k, slot.car === "car685");
+    const { body, parts } = carLod(slot.car, lengthOf(L) / 2 - cx, T, k);
     const hidden: UnitBody = { ...body, rear: { ...body.rear, hidden: true }, ...(L.cab ? {} : { front: { ...body.front, hidden: true } }), section: k };
     return { body: slot.turned ? turnBody(hidden, cx) : hidden, parts };
   });

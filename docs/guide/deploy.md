@@ -56,3 +56,12 @@ account):
 
 They are added by hand in the repository's *Settings > Secrets and variables >
 Actions*.
+
+One repository **variable** (not a secret - it is public), in the same place:
+
+- `TURNSTILE_SITE_KEY` - the comments' Turnstile site key, passed to `pnpm build` as
+  `VITE_TURNSTILE_SITE_KEY` ([../site/comments.md](../site/comments.md)). Unset, the
+  model pages show the comments without the form.
+
+The comments themselves are not the factory's: the model pages read and post them
+through the game's Worker at play.railisland.com, so this Worker stays assets-only.

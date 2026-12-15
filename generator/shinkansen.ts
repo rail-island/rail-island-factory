@@ -52,6 +52,8 @@ export interface ShinkansenLivery {
   doors?: readonly Band[];
   /** The end car's own door leaves' bands, over `doors` (a power car whose cab door keeps the body's paint while the trailers' doors are coloured: the TGV M's). */
   endCarDoors?: readonly Band[];
+  /** The end car's door leaves' bands by door index (front first, on the car's own layout), over `endCarDoors` (undefined keeps it): the WESTbahn KISS's blue first and lime second door. */
+  endCarDoorsEach?: ReadonlyArray<readonly Band[] | undefined>;
   /** The cab front's bands, over the nose (default the side's). */
   front?: readonly Band[];
   /** How far behind the tip the front's bands reach (default the nose's length and 5 cm): a cab roof painted with the nose. */
@@ -353,6 +355,13 @@ export interface ShinkansenSeries {
    * leading, the double-deck ABvk at the rear). The rear end car and the intermediate cars keep the series'.
    */
   leadEnd?: Partial<ShinkansenSeries>;
+  /**
+   * An intermediate car's own fields over the series' in an n-car train, by its index k from the front
+   * (undefined keeps the series'): a unit whose intermediate cars differ from one another - the LEO
+   * Express FLIRT's doorless middle car and its fourth car, the second turned end for end. A lone
+   * middle car keeps the series' own fields.
+   */
+  middleCarAt?: (n: number, k: number) => Partial<ShinkansenSeries> | undefined;
   /** Further bogies under the end car between its two, d behind the body's front end (a Bo'Bo'Bo' motor car's middle one). */
   endMiddleBogies?: readonly number[];
   /**
@@ -386,6 +395,11 @@ export interface ShinkansenSeries {
 
 /** The leading end car's series: the series with its `leadEnd` fields. */
 const leadSeries = (s: ShinkansenSeries): ShinkansenSeries => (s.leadEnd ? { ...s, ...s.leadEnd, leadEnd: undefined } as ShinkansenSeries : s);
+/** An intermediate car's series in an n-car train: the series with its `middleCarAt` fields for car k. */
+const middleSeries = (s: ShinkansenSeries, n: number, k: number): ShinkansenSeries => {
+  const own = s.middleCarAt?.(n, k);
+  return own ? { ...s, ...own, middleCarAt: undefined } as ShinkansenSeries : s;
+};
 
 /** A double-deck car's well as a front "nose" of the body's full plan whose belly, skirt top and bottom tables run the car's length (lowWell). */
 function wellNose(s: ShinkansenSeries, w: NonNullable<ShinkansenSeries["lowWell"]>, end: boolean, L: number): NoseShape {
@@ -588,7 +602,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     ...(s.fluting ? { fluting: s.fluting } : {}),
     doors: { spans: doors, y: [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
-    ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
+    ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
     // a cab face draws its own panes and lamps: an empty cab keeps the gangway frame off its end
     ...(s.flatCab ? { cab: s.flatCab } : end && s.noseCab ? { cab: s.noseCab } : end && s.cabFace ? { cab: { panes: [], lamps: [] } } : {}), cabEnds: end && (s.flatCab || s.noseCab || s.cabFace) ? (twoCabs(s) ? [1, -1] : [1]) : [], diaphragm: [s.door[0], s.door[1] + 0.3],
     trucks: tr, truck: {
@@ -998,7 +1012,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
     const cx = (slot.lo + slot.hi) / 2;
     // the lead car of another series (leadCar): its own body, bogies and livery; else the leading end car with its own fields (leadEnd)
     const S = k === 0 && s.leadCar ? s.leadCar : s;
-    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : s, lc = sc === s ? l : liveryOf(sc, p);
+    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : S === s && !slot.end && !slot.power ? middleSeries(s, slots.length, k) : s, lc = sc === s ? l : liveryOf(sc, p);
     const len = slot.power ? s.powerCar!.length : slot.end ? (S === s ? sc : S).endLength : s.midLength;
     const X = (d: number) => cx + len / 2 - frontGap(S === s ? sc : S, slot.end) - d;
     // a power-car train's trailer: which of its ends stands over a joint's bogie shared with another trailer
@@ -1044,14 +1058,15 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
   return m;
 }
 
-function carLod(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantograph: boolean, X: (d: number) => number, cx: number, turned: boolean, section?: number, trucks: readonly boolean[] = [true, true], power?: SeriesPowerCar): { body: UnitBody; parts: LodPart[] } {
+function carLod(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, X: (d: number) => number, cx: number, turned: boolean, section?: number, trucks: readonly boolean[] = [true, true], power?: SeriesPowerCar): { body: UnitBody; parts: LodPart[] } {
   // the intermediate cars' own, lower section
   if (!end && !power && s.trailerSection) s = { ...s, S: s.trailerSection.S, C: s.trailerSection.C };
   // the end cars' own running gear (endCarBogie)
   if (end && !power && s.endCarBogie) s = { ...s, wheelbase: s.endCarBogie.wheelbase, wheelR: s.endCarBogie.wheelR };
   // the end cars' own bogies
   if (end && !power && s.endCarRunningGear) s = { ...s, ...s.endCarRunningGear };
-  const def = carDef(s, l, end, pantograph, l.number, false, power);
+  // the distant model draws no pantograph: the car's shape and windows alone
+  const def = carDef(s, l, end, false, l.number, false, power);
   const b = carbody({ ...def.spec, edges: [] });
   const roof = l.roofStripe?.mat ?? l.roof;
   const side: LodBand[] = [...(l.lodSides ?? ((end && l.endBands) || l.bands)).map(([a, e, mt]): [number, number, string] => [Math.max(a, s.B), Math.min(e, s.S), mt]).filter(([a, e]) => e > a + 1e-6), [s.S, s.C, roof]];
@@ -1084,8 +1099,6 @@ function carLod(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
   const all: readonly number[] = s.endMiddleBogies && end && !power ? [...bogies(s, end, power), ...s.endMiddleBogies] : bogies(s, end, power), tr = all.filter((_, i) => !(s.jacobs && section !== undefined) || (i === 0 ? end : !turned));
   // a lone car of a Jacobs set: its own axle at each inner end, under its body
   const lone = section === undefined && !power ? loneJointAxles(s, end) : [];
-  // the power car's raised pantograph, else the kit's place
-  const panD = power ? (power.pantographs.find((p) => p.raised) ?? power.pantographs[0]!).d : pantographAt(s, end, all);
   const parts: LodPart[] = [
     ...bogieParts(tr.filter((_, i) => trucks[i] !== false).map((d, i) => { const a = lone.find((q) => q.i === i); return [T(X(a ? a.d : d)), a ? s.wheelR + 0.2 : power ? Math.max(...power.axles.map(Math.abs)) + power.wheelR + 0.2 : s.wheelbase / 2 + s.wheelR + 0.2, ...(section !== undefined ? [section] : [])] as const; }) as unknown as ReadonlyArray<readonly [number, number, number?]>, s.B),
     // a double-deck car's well below the body (lowWell)
@@ -1097,7 +1110,6 @@ function carLod(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     }) }))(s.lodRoof, roofPart(s.lodRoof.mat, T(X(s.lodRoof.d[0] - (s.cabFace?.dJoin ?? 0))), T(X(s.lodRoof.d[1] - (s.cabFace?.dJoin ?? 0))), s.lodRoof.hw, s.lodRoof.hw, s.lodRoof.y[0], s.lodRoof.y[1], section))] : []),
     ...(end && s.lodEndPatches ? s.lodEndPatches.map((q): LodPart => { const { optional: _short, ...part } = roofPart(q.mat, T(X(q.d[0] - (s.cabFace?.dJoin ?? 0))), T(X(q.d[1] - (s.cabFace?.dJoin ?? 0))), q.hw, q.hw, q.y[0], q.y[1], section); return part; }) : []),
     ...(!end && !power && s.lodMiddleRoofBlocks ? s.lodMiddleRoofBlocks.map((q) => roofPart(q.mat, T(X(q.d[0])), T(X(q.d[1])), q.hw, q.hw, q.y[0], q.y[1], section)) : []),
-    ...(pantograph ? [{ ...roofPart("pantograph", T(X(panD)) - 0.8, T(X(panD)) + 0.8, 0.45, 0.45, s.C, RAIL_COLLECTOR_TOP, section), optional: 8 }] : []),
   ];
   return { body, parts };
 }
@@ -1113,7 +1125,7 @@ export function buildSeriesLod(series: ShinkansenSeries, params: readonly ParamS
     const end = unit === "endCar";
     const power = unit === "powerCar" ? s.powerCar : undefined;
     const len = power ? power.length : end ? s.endLength : s.midLength;
-    const { body, parts } = carLod(s, l, end, !unwired(s) && (s.powerCar ? !!power : s.endPantograph ? end : !end), (d) => len / 2 - frontGap(s, end) - d, 0, false, undefined, undefined, power);
+    const { body, parts } = carLod(s, l, end, (d) => len / 2 - frontGap(s, end) - d, 0, false, undefined, undefined, power);
     return fitUnit({ palette, bodies: [body], parts }, 100);
   }
   const slots = shinkansenTrain(s, carsIn(s, p));
@@ -1121,13 +1133,13 @@ export function buildSeriesLod(series: ShinkansenSeries, params: readonly ParamS
     const cx = (slot.lo + slot.hi) / 2;
     // the lead car of another series (leadCar); else the leading end car with its own fields (leadEnd)
     const S = k === 0 && s.leadCar ? s.leadCar : s;
-    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : s, lc = sc === s ? l : liveryOf(sc, p);
+    const sc = S === s && k === 0 && slot.end ? leadSeries(s) : S === s && !slot.end && !slot.power ? middleSeries(s, slots.length, k) : s, lc = sc === s ? l : liveryOf(sc, p);
     const len = slot.power ? s.powerCar!.length : slot.end ? (S === s ? sc : S).endLength : s.midLength;
     const tj = s.jacobsTrailers !== undefined && !slot.end && !slot.power ? [k > 1, k < slots.length - 2] : undefined;
     const own = tj ? [!tj[0], !tj[1]] : s.jacobsInset === undefined ? [true, true] : slot.end ? [true, false] : [false, false];
     const car = S === s
-      ? carLod(sc, lc, slot.end, slot.pantograph && !slot.lowered && !(s.trailingLowered && s.endPantograph === true && slot.turned), (d) => cx + len / 2 - frontGap(sc, slot.end) - d, cx, slot.turned, k, own, slot.power ? s.powerCar : undefined)
-      : carLod(S, liveryOf(S, p), true, slot.pantograph, (d) => cx + len / 2 - frontGap(S, true) - d, cx, false, k, own);
+      ? carLod(sc, lc, slot.end, (d) => cx + len / 2 - frontGap(sc, slot.end) - d, cx, slot.turned, k, own, slot.power ? s.powerCar : undefined)
+      : carLod(S, liveryOf(S, p), true, (d) => cx + len / 2 - frontGap(S, true) - d, cx, false, k, own);
     // a Jacobs set's bogie under the joint behind this car
     if (s.jacobsInset !== undefined && k + 1 < slots.length) car.parts.push(...bogieParts([[slot.lo, s.wheelbase / 2 + s.wheelR + 0.2, k]], s.B));
     if (tj?.[1]) car.parts.push(...bogieParts([[slot.lo, s.wheelbase / 2 + s.wheelR + 0.2, k]], s.B));
@@ -2237,7 +2249,7 @@ export function drawSeriesEndCar(m: MeshBuilder, series: ShinkansenSeries, param
 export function seriesEndCarLod(series: ShinkansenSeries, params: readonly ParamSpec[], v: ParamValues | undefined, cx: number, turned: boolean, section: number): { body: UnitBody; parts: LodPart[] } {
   const s = leadSeries(series);
   const l = liveryOf(s, resolveParams(params, v));
-  return carLod(s, l, true, loneEndPantograph(s), (d) => cx + s.endLength / 2 - frontGap(s, true) - d, cx, turned, section);
+  return carLod(s, l, true, (d) => cx + s.endLength / 2 - frontGap(s, true) - d, cx, turned, section);
 }
 
 // --- any series car in another design's train ----------------------------------------------------
@@ -2275,7 +2287,7 @@ export function drawSeriesJointBogie(m: MeshBuilder, series: ShinkansenSeries, k
  * (turned about it when `turned`), its inner ends hidden in `section`; `trucks` as in drawSeriesCar
  * (a Jacobs series in a section keeps an end car's leading bogie and each car's rear one).
  */
-export function seriesCarLod(series: ShinkansenSeries, key: string, o: { end: boolean; pantograph: boolean; cx: number; turned: boolean; section: number; trucks?: readonly boolean[] }): { body: UnitBody; parts: LodPart[] } {
+export function seriesCarLod(series: ShinkansenSeries, key: string, o: { end: boolean; cx: number; turned: boolean; section: number; trucks?: readonly boolean[] }): { body: UnitBody; parts: LodPart[] } {
   const len = o.end ? series.endLength : series.midLength;
-  return carLod(series, series.liveries[key]!, o.end, o.pantograph, (d) => o.cx + len / 2 - frontGap(series, o.end) - d, o.cx, o.turned, o.section, o.trucks ?? [true, true]);
+  return carLod(series, series.liveries[key]!, o.end, (d) => o.cx + len / 2 - frontGap(series, o.end) - d, o.cx, o.turned, o.section, o.trucks ?? [true, true]);
 }

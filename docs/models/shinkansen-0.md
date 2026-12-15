@@ -109,8 +109,8 @@ cars leave out their gangway frames and keep their end doors and couplers.
 `shinkansen0Lod` builds a `UnitBody` for `fitUnit` (lodUnits.ts): the section,
 the skirt, body colour and window band; the end car's nose as the centre line
 rising from the plough over the dome and the bonnet into the windscreen, its
-cab painted without the band; the windows and the bogies; a pantograph car's
-collector as a block. A single car has 100 triangles; the train keeps the full
+cab painted without the band; the windows and the bogies (no pantograph,
+[lod.md](lod.md)). A single car has 100 triangles; the train keeps the full
 model's sections and joints within 100 triangles a car and 500 at most
 (`lodTriangles: 500`, so the eight-car train keeps 500), the intermediate cars'
 bogies given up first.

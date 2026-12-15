@@ -254,14 +254,18 @@ describe("CD 163 family low level of detail", () => {
     return best.mat;
   }
 
-  it("fits every livery into 100 triangles, standing on its bogies with the rear collector raised", () => {
+  it("fits every livery into 100 triangles, standing on its bogies, with no pantograph", () => {
     for (const [livery, m] of lods) {
       const s = glbStats(m.toGlb("t"));
       expect(s.triangles, livery).toBeLessThanOrEqual(100);
-      expect(s.triangles, livery).toBeGreaterThan(80);
+      // most of the budget used (the pantographs' 12 triangles are no longer drawn)
+      expect(s.triangles, livery).toBeGreaterThanOrEqual(75);
       // the running gear reaches down to the rail instead of the body floating 1 m above it
       expect(s.min[1], livery).toBeLessThan(0.1);
-      expect(s.max[1], livery).toBeCloseTo(RAIL_COLLECTOR_TOP, 1);
+      // no pantograph from afar (docs/models/lod.md): the roof's cooler box is the top, far under the wire
+      expect(s.max[1], livery).toBeLessThan(RAIL_COLLECTOR_TOP - 1);
+      const { json, bin } = parseGlb(m.toGlb("t"));
+      expect(collectTriangles(json, bin).some((f) => /pantograph/.test(f.material)), livery).toBe(false);
       expect(s.max[2], livery).toBeCloseTo(1.51, 2);
       expect(s.max[0], livery).toBeLessThanOrEqual(7.9 + 1e-6);
       expect(findCoplanarOverlaps(m.toGlb("t")), livery).toEqual([]);

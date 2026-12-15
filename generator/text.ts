@@ -32,6 +32,7 @@ import { BUILDINGS, VILLAGE_DESIGNS, ALL_VEHICLES, CHARACTER_DESIGNS } from "./g
 import { BLOCK_PARAM_TEXT, SETS } from "./sets/registry.ts";
 import { WOODS } from "./woods.ts";
 import * as bridgeSet from "./sets/bridge.ts";
+import * as cityWallSet from "./sets/cityWall.ts";
 import { SPECIES } from "./trees.ts";
 import { COMMODITIES, type Commodity } from "./traffic.ts";
 import { writeIfChanged } from "./jsModel.ts";
@@ -101,6 +102,15 @@ export const TRACTION_LABELS: Readonly<Record<string, string>> = {
   steam: "Steam",
 };
 
+/**
+ * The countries a model may name (factTable.ts) that a browser cannot name: the game's
+ * vehicle pickers name every other country code with Intl.DisplayNames.
+ */
+export const HISTORIC_COUNTRY_LABELS: Readonly<Record<string, string>> = {
+  dd: "East Germany",
+  su: "Soviet Union",
+};
+
 /** The supply chain's commodities (traffic.ts COMMODITIES): the game's cargo names. */
 export const COMMODITY_LABELS: Readonly<Record<Commodity, string>> = {
   grain: "Grain",
@@ -145,6 +155,8 @@ export function exportedText(): Map<string, string> {
     }
     // a bridge type's parameters, as the player picks them (sets/bridge.ts TYPE_PARAMS)
     if (s.set === "bridge") for (const t of s.types) paramText(out, `set.bridge.${t.id}`, bridgeSet.TYPE_PARAMS[t.id]);
+    // a city wall type's parameters (sets/cityWall.ts TYPE_PARAMS)
+    if (s.set === "cityWall") for (const t of s.types) paramText(out, `set.cityWall.${t.id}`, cityWallSet.TYPE_PARAMS[t.id]);
     for (const g of s.groups ?? []) {
       out.set(`set.${s.set}.group.${g.id}`, g.label);
       if (g.description) out.set(`set.${s.set}.group.${g.id}.desc`, g.description);
@@ -163,6 +175,7 @@ export function exportedText(): Map<string, string> {
   for (const [c, label] of Object.entries(CATEGORY_LABELS)) out.set(`category.${c}`, label);
   for (const [c, label] of Object.entries(TRACTION_LABELS)) out.set(`traction.${c}`, label);
   for (const c of COMMODITIES) out.set(`commodity.${c}`, COMMODITY_LABELS[c]);
+  for (const [c, label] of Object.entries(HISTORIC_COUNTRY_LABELS)) out.set(`country.${c}`, label);
   return out;
 }
 

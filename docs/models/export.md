@@ -154,7 +154,11 @@ acceleration, and where they apply its size factor, draft, rope and sill heights
 airport class and per-variant figures ([game-properties.md](game-properties.md)).
 A vehicle design without them fails the build. Every vehicle entry also carries `tokenPrice`, its
 rail-token price, and so do the landmarks' entries in `skyscrapers.meta.json`
-([token-prices.md](token-prices.md)).
+([token-prices.md](token-prices.md)). A vehicle whose fact table names a country
+carries **`country`**, its lower-case ISO 3166-1 code (or `su` / `dd`,
+`generator/factTable.ts`): the game's vehicle pickers filter by it and name it in the
+player's language (the two historical codes through the `country.<code>` text,
+[text.md](text.md)). A generic model carries none.
 
 A **locomotive** (group `loco`) or a **unit** (group `unit`: powered and carrying
 passengers - the electric and diesel multiple units, the railcars, the ICE 1 and
@@ -171,6 +175,13 @@ A **parametric** model's entry also carries `params`: its enum parameters as
 `{ name, title, values: [{ value, title }], default }`. Its thumbnail and
 source tree are the default build; the JS model builds the other combinations
 ([parameters.md](parameters.md)). A fixed model's entry has no `params` key.
+
+Every entry of the buildings', village, vehicles' and props' meta files carries
+`lodParams`: the parameters its LOD depends on, in `params` order (`[]` for a
+fixed model); the game builds the LOD with every other parameter at its default.
+Every building's entry also carries `superlod`, the stand-in the game draws before
+its LOD is built. Both are described in [lod.md](lod.md) ("Shared LODs",
+"Superlod").
 
 A **road or rail vehicle** (category `Road vehicles` or `Rail vehicles`,
 `SIDE_VIEW_CATEGORIES` in `catalog.ts`) also carries `thumbSide`: its thumbnail

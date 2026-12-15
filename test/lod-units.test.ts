@@ -39,7 +39,7 @@ describe('unit LODs', () => {
         // the running gear stands on the rail
         expect(Math.min(...f.filter((t) => /bogie/.test(t.material)).flatMap((t) => t.p.map((p) => p[1])))).toBeLessThan(0.1);
         // at least two colours of the livery besides the glass and the running gear
-        const paint = new Set(f.map((t) => t.material).filter((mat) => !/^(lodGlass|bogie|underframe|pantograph|bellows)$/.test(mat)));
+        const paint = new Set(f.map((t) => t.material).filter((mat) => !/^(lodGlass|bogie|underframe|bellows)$/.test(mat)));
         expect(paint.size).toBeGreaterThanOrEqual(2);
       }
     });
@@ -52,14 +52,11 @@ describe('unit LODs', () => {
     }
   });
 
-  it('raises the rear pantograph of an electric unit', () => {
+  it('draws no pantograph on an electric unit: nothing stands far over the roof', () => {
     for (const id of ['cd-451', 'cd-460', 'cd-470', 'cd-471', 'ice-1', 'tgv', 'tgv-duplex']) {
-      const f = faces(buildLodModel(DESIGNS.get(`proc-vehicle-${id}`)!)).filter((t) => t.material === 'pantograph');
-      const top = Math.max(...f.flatMap((t) => t.p.map((p) => p[1])));
-      expect(top).toBeGreaterThan(4.9);
-      // the raised head stands behind the middle of the car
-      const head = f.flatMap((t) => t.p).filter((p) => p[1] > top - 0.2);
-      expect(Math.max(...head.map((p) => p[0]))).toBeLessThan(0);
+      const f = faces(buildLodModel(DESIGNS.get(`proc-vehicle-${id}`)!));
+      expect(f.some((t) => /pantograph/.test(t.material)), id).toBe(false);
+      expect(Math.max(...f.flatMap((t) => t.p.map((p) => p[1]))), id).toBeLessThan(4.9);
     }
   });
 

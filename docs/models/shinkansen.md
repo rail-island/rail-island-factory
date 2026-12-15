@@ -36,8 +36,8 @@ series into a `CarDef` for the shared car builder (`drawCar`, [us-transit.md](us
 the lofted body, windows, plug doors onto the cabin (behind the cab on the end car), the
 skirts cut over the bogies, centre couplers inside the train (the end car's covered by its
 nose), the pantograph on its base, the underfloor equipment. The distant model is the body
-section with its nose's centre line, the window band, the bogies and the pantograph, 100
-triangles a car, 500 at most.
+section with its nose's centre line, the window band and the bogies - no pantograph
+([lod.md](lod.md)) - 100 triangles a car, 500 at most.
 
 ### Cab face build time
 
@@ -149,6 +149,11 @@ combinations hashed before and after):
   the cab's dome) instead of over each car's middle.
 - `rearEnd.rearPantographD` - the rear end car's pantograph, d behind its tip, in place of
   `pantographD` (the Mat '54's Bk carries its own over its inner end, `generator/nlMat54.ts`).
+- `middleCarAt(n, k)` - an intermediate car's own fields over the series' in an n-car train, by its
+  index k from the front (undefined keeps the series'): intermediate cars that differ from one another
+  (the LEO Express FLIRT's doorless middle car and its fourth car, the second turned end for end, each
+  with its own layout and fittings; `generator/leoExpress480.ts`). Not its length (every intermediate
+  car keeps `midLength`); a lone middle car keeps the series' own fields.
 - `leadEnd` - the leading end car's own fields over the series' (its length, bogies, windows,
   layout, fittings, liveries; a lone end car is the leading one), the rear end car and the
   intermediate cars keeping the series'; `endMiddleBogies` - further bogies under an end car between

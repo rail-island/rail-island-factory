@@ -38,7 +38,7 @@ import { lettering, letteringWidth, tubeX, type Band } from "./cd163.ts";
 import { block } from "./vehicleParts.ts";
 import { enumParam } from "./emuParts.ts";
 import { letters, wordWidth } from "./letters.ts";
-import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands, type LodBand, type LodPart, type LodShell } from "./lodKit.ts";
+import { fitLod, lodBogie, lodRoofBox, lodSideBox, windowBands, type LodBand, type LodPart, type LodShell } from "./lodKit.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
 type Pt = readonly [number, number];
@@ -499,8 +499,7 @@ export function renfe269(v?: ParamValues): MeshBuilder {
 /**
  * The distant model on the shared kit (lodKit.ts), as boxLocoLod draws a box locomotive but with
  * the 269's own paint: the cab ends in their own side bands (the taxi's yellow ends, the Estrella's
- * band stopping short of the cabs), the windows and grilles as dark panes, the pantographs' knees
- * toward the middle.
+ * band stopping short of the cabs), the windows and grilles as dark panes; no pantograph.
  */
 export function renfe269Lod(v?: ParamValues): MeshBuilder {
   const l = liveryOf(v);
@@ -520,8 +519,6 @@ export function renfe269Lod(v?: ParamValues): MeshBuilder {
     { draw: (m) => m.scope("running gear", () => { for (const xc of [-BOGIE_X, BOGIE_X]) lodBogie(m, xc, HALF_BASE + WHEEL_R + 0.2, 1.0); }) },
     { optional: 50, draw: (m) => m.scope("equipment", () => lodSideBox(m, "underframe", [[-3.7, 0.45], [3.7, 0.45], [3.7, 1.0], [-3.7, 1.0]], -1.2, 1.2)) },
     { draw: (m) => m.scope("roof hatch", () => lodRoofBox(m, "hatch", -4.75, 4.75, 0.8, 0.72, CROWN - 0.01, CROWN + 0.1)) },
-    { draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { x: -PANTO.x, roofY: CROWN, baseY: PANTO.base, h: -1, raised: true, lower: PANTO.lower, upper: PANTO.upper })) },
-    { optional: 0, draw: (m) => m.scope("folded pantograph", () => lodPantograph(m, { x: PANTO.x, roofY: CROWN, baseY: PANTO.base, h: 1, raised: false })) },
   ];
   return fitLod({ palette: { ...KIT_PALETTE, ...s.palette }, shells: [shell], parts }, 100);
 }

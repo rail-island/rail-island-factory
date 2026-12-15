@@ -61,8 +61,13 @@ jobs:
           key: export-${{ github.sha }}
           restore-keys: export-
 
+      # The comments' Turnstile site key (docs/site/comments.md): public, so a
+      # repository VARIABLE, not a secret. Unset, the model pages list comments
+      # without the form.
       - name: Build
         run: pnpm build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
 
       - name: Deploy
         run: pnpm exec wrangler deploy

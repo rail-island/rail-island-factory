@@ -562,5 +562,5 @@ export const VEHICLES: ProceduralDesign[] = /* @__PURE__ */ (() => [
   { id: "proc-vehicle-cd-230", game: CD_230_GAME, title: "CD 230 / 240 / 340", build: cd230, buildLod: cd230Lod, params: CD230_PARAMS, catalog: ELECTRIC_LOCO_CATALOG, references: "cd-230" },
   { id: "proc-vehicle-cd-263", game: CD_263_GAME, title: "CD 263 / 371 / 372", build: cd263, buildLod: cd263Lod, params: CD263_PARAMS, catalog: ELECTRIC_LOCO_CATALOG, references: "cd-263" },
   ...COACH_DESIGNS.map((c): ProceduralDesign => ({ id: c.id, title: c.title, build: c.build, buildLod: COACH_LODS[c.id], game: c.game, catalog: COACH_CATALOG, references: c.folder, ...(c.params ? { params: c.params } : {}) })),
-  ...WAGON_DESIGNS.map((w): ProceduralDesign => ({ id: w.id, title: w.title, build: w.build, buildLod: w.buildLod, game: w.game, catalog: WAGON_CATALOG, references: w.folder, ...(w.params ? { params: w.params } : {}) })),
+  ...WAGON_DESIGNS.map((w): ProceduralDesign => ({ id: w.id, title: w.title, build: w.build, buildLod: w.buildLod, game: w.game, catalog: WAGON_CATALOG, references: w.moreFolders ? [w.folder, ...w.moreFolders] : w.folder, ...(w.params ? { params: w.params } : {}) })),
 ])();

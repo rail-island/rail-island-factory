@@ -1,6 +1,6 @@
 // The dedicated LODs of the Czech electrics, the mainline diesels and the small
 // diesels (generator/lodLocos.ts): every variant within its budget and using it,
-// the running gear reaching the rail, the livery's colours and the pantographs.
+// the running gear reaching the rail, the livery's colours and no pantograph.
 import { describe, expect, it } from 'vitest';
 import { DESIGNS } from '../generator/generate';
 import { coverageCombinations } from '../generator/design';
@@ -47,16 +47,13 @@ describe('dedicated locomotive LODs', () => {
     expect(mats('proc-vehicle-csd-t679-0').has(LOD_GLASS)).toBe(true);
   });
 
-  it('raises a pantograph over the roof of the electrics and none on the diesels', () => {
+  it('draws no pantograph on the electrics or the diesels: nothing stands far over the roof', () => {
     for (const short of ELECTRICS) {
-      const { m } = faces(`proc-vehicle-${short}`);
-      expect(glbStats(m.toGlb(short)).max[1]).toBeGreaterThan(5.5);
-      // the raised one at the rear (or the CD 110's single one over its centre cab)
-      const top = faces(`proc-vehicle-${short}`).faces.filter((f) => f.material === 'pantograph' && f.p.some((p) => p[1] > 5.5));
-      expect(top.length).toBeGreaterThan(0);
-      expect(Math.max(...top.flatMap((f) => f.p.map((p) => p[0])))).toBeLessThan(0.8);
+      const { m, faces: fs } = faces(`proc-vehicle-${short}`);
+      expect(glbStats(m.toGlb(short)).max[1], short).toBeLessThan(5);
+      expect(fs.some((f) => /pantograph/.test(f.material)), short).toBe(false);
     }
-    for (const short of DIESELS) expect(faces(`proc-vehicle-${short}`).faces.some((f) => f.material === 'pantograph')).toBe(false);
+    for (const short of DIESELS) expect(faces(`proc-vehicle-${short}`).faces.some((f) => /pantograph/.test(f.material))).toBe(false);
   });
 
   it('keeps the hood units\' cabs standing over their hoods', () => {

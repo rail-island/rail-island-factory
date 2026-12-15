@@ -124,21 +124,48 @@ describe("sitePages", () => {
     expect(html).toMatch(/<div id="root"><p class="factory-boot" id="factory-boot">[^<]*<\/p><div class="factory-static">/);
   });
 
-  it("shows the blurb, the summary and the real-world facts, linked to their pages", () => {
+  it("shows the summary, the blurb and the specifications table, linked to their pages", () => {
     const html = page("model/proc-vehicle-cd-163/index.html");
+    // the facts first: the summary comes before the blurb, the table under its own heading
+    expect(html.indexOf("The CD 163 is an electric locomotive")).toBeLessThan(html.indexOf("<p>A Czech electric locomotive.</p>"));
+    expect(html).toContain("<h2>CD 163 specifications</h2>");
+    expect(html).toContain('<tr><th scope="row">Type</th><td>Electric locomotive</td></tr>');
+    expect(html).toContain("<h2>The 3D model</h2>");
     expect(html).toContain("<p>A Czech electric locomotive.</p>");
     expect(html).toContain("The CD 163 is an electric locomotive from Czechia built by Skoda, in service from 1984.");
-    expect(html).toContain("<dt>In service from</dt><dd>1984</dd>");
-    expect(html).toContain('<dt>Maker</dt><dd><a href="/maker/skoda/">Skoda</a></dd>');
-    expect(html).toContain('<dt>Country</dt><dd><a href="/country/czechia/">Czechia</a></dd>');
-    expect(html).toContain("<dt>Top speed</dt><dd>120 km/h</dd>");
+    expect(html).toContain('<tr><th scope="row">In service from</th><td>1984</td></tr>');
+    expect(html).toContain('<tr><th scope="row">Maker</th><td><a href="/maker/skoda/">Skoda</a></td></tr>');
+    expect(html).toContain('<tr><th scope="row">Country</th><td><a href="/country/czechia/">Czechia</a></td></tr>');
+    expect(html).toContain('<tr><th scope="row">Top speed</th><td>120 km/h</td></tr>');
     expect(html).toContain('<a href="/openttd/">');
     expect(html).toContain('<h2>More by <a href="/maker/skoda/">Skoda</a></h2>');
     // an estimated year, and a maker or country with one model only: no page, so no link
-    expect(page("model/proc-vehicle-cd-150/index.html")).toContain("<dt>In service from</dt><dd>c. 1978</dd>");
+    expect(page("model/proc-vehicle-cd-150/index.html")).toContain('<tr><th scope="row">In service from</th><td>c. 1978</td></tr>');
     const a380 = page("model/proc-vehicle-a380/index.html");
-    expect(a380).toContain("<dt>Maker</dt><dd>Airbus</dd>");
+    expect(a380).toContain('<tr><th scope="row">Maker</th><td>Airbus</td></tr>');
     expect(hrefs(a380)).not.toContain("/maker/airbus/");
+  });
+
+  // Searches written with the diacritics ("cd 163" with its caron) ranked the pages 33rd to
+  // 57th: the page now names the type's native spelling and the maker's own.
+  it("names a type's other names and the maker's own spelling wherever it shows them", () => {
+    const S = "\u0160koda", CD = "\u010cD";
+    const native = { maker: "Skoda", makerNative: S, country: "Czechia" };
+    const files = sitePages(SHELL, [
+      rec("proc-vehicle-cd-163", "CD 163", { ...native, year: 1984, names: [`${CD} 163`, `${CD} 363`] }),
+      rec("proc-vehicle-cd-150", "CD 150", { ...native, year: 1978 }),
+    ], () => ({ width: 288, height: 120 }));
+    const html = files.get("model/proc-vehicle-cd-163/index.html")!;
+    expect(html).toContain(`<tr><th scope="row">Also known as</th><td>${CD} 163, ${CD} 363</td></tr>`);
+    expect(html).toContain(`It is also known as ${CD} 163 and ${CD} 363.`);
+    expect(html).toContain(`<tr><th scope="row">Maker</th><td><a href="/maker/skoda/">${S}</a></td></tr>`);
+    expect(html).toContain(`<h2>More by <a href="/maker/skoda/">${S}</a></h2>`);
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]!)).find((d) => d["@type"] === "3DModel");
+    expect(ld.about.alternateName).toEqual([`${CD} 163`, `${CD} 363`]);
+    expect(ld.about.manufacturer.name).toBe(S);
+    // the maker's page keeps its ASCII path, and the country page lists the maker by its spelling
+    expect(files.get("maker/skoda/index.html")).toContain(`<h1>3D models by ${S}</h1>`);
+    expect(files.get("country/czechia/index.html")).toContain(`<li><a href="/maker/skoda/">${S}</a> (2)</li>`);
   });
 
   it("writes a page per country and maker with two models or more, and the OpenTTD page", () => {
@@ -149,7 +176,11 @@ describe("sitePages", () => {
     expect(page("maker/skoda/index.html")).toContain("<h1>3D models by Skoda</h1>");
     expect(FILES.has("country/france/index.html")).toBe(false);
     const ottd = page("openttd/index.html");
-    expect(ottd).toContain("<h1>Vehicles for OpenTTD</h1>");
+    expect(ottd).toContain("<h1>OpenTTD NewGRF vehicles</h1>");
+    // named for the searches OpenTTD players make ("openttd newgrf", "newgrf")
+    expect(attr(ottd, /<title>([^<]*)<\/title>/)).toMatch(/^Free OpenTTD NewGRF vehicles - \d+ real trains, trams and buses/);
+    expect(attr(ottd, /<title>([^<]*)<\/title>/)!.length).toBeLessThanOrEqual(70);
+    expect(attr(ottd, /<meta name="description" content="([^"]*)"/)).toContain("OpenTTD NewGRFs");
     // the vehicles OpenTTD can hold, and nothing else
     expect(hrefs(ottd)).toEqual(expect.arrayContaining(["/model/proc-vehicle-a380/", "/model/proc-vehicle-t478/"]));
     expect(hrefs(ottd)).not.toContain("/model/proc-building-pagoda/");

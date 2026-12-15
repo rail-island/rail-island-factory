@@ -27,6 +27,7 @@
 // (ModelViewer); the source tree describes the default build, so its highlight
 // and picking pause while another value is chosen.
 
+import { CommentsPanel } from "./CommentsPanel";
 import { For, Match, Show, Suspense, Switch, createEffect, createMemo, createResource, createSignal, lazy, on, onCleanup } from "solid-js";
 import { Link } from "./Link";
 import {
@@ -72,7 +73,7 @@ export function ModelDetail(props: {
   node: string | null;
   onTab: (tab: DetailTab) => void;
   onNode: (id: string | null) => void;
-  /** The stage on screen (from the URL, `?stage=openttd`), and the setter. Kept while stepping. */
+  /** The stage on screen (from the URL, `#stage=openttd`), and the setter. Kept while stepping. */
   stage: Stage;
   onStage: (stage: Stage) => void;
   /** The chosen parameter values (from the URL), and the setter, which keeps only non-defaults. */
@@ -104,7 +105,7 @@ export function ModelDetail(props: {
   const posed = createMemo(() => (controls().length ? poseOf(props.record, pose()) : null));
   // the stage: the 3D viewer or the OpenTTD view (OpenttdPreview), for a vehicle OpenTTD can hold
   const exportable = createMemo(() => openttdFeature(props.record) !== null);
-  // a model without an OpenTTD view drops a `?stage=openttd` it was linked or stepped to
+  // a model without an OpenTTD view drops a `#stage=openttd` it was linked or stepped to
   const stage = createMemo<Stage>(() => (exportable() ? props.stage : "3d"));
   createEffect(() => !exportable() && props.stage !== "3d" && props.onStage("3d"));
   // the one-click download (exportRun.ts exportModelGrf): the model's presets and formations
@@ -441,6 +442,7 @@ export function ModelDetail(props: {
             <p class="factory-muted">Loading the source tree...</p>
           </Match>
         </Switch>
+        <CommentsPanel modelId={props.record.id} />
       </div>
     </section>
   );

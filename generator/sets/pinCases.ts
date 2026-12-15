@@ -19,6 +19,8 @@ import * as station from "./station.ts";
 import * as roadStation from "./roadStation.ts";
 import * as bridge from "./bridge.ts";
 import * as catenaryStyle from "./catenaryStyle.ts";
+import * as platform from "./platform.ts";
+import * as cityWall from "./cityWall.ts";
 import { pinHash } from "./pinHash.ts";
 
 /** A fixed solved road station: three islands either side of two stands, two mount points. */
@@ -75,6 +77,14 @@ function recordFill(spacing: string): unknown {
   }, (at) => (at > 40 && at < 44 ? { skipTo: 46, party: true } : at < 70 || at > 80)).map((p) => ({ at: p.at, key: p.key }));
 }
 
+/** A fixed curtain stretch: 60 studs bending gently over rolling ground, sampled every 2 studs. */
+const WALL_RUN: cityWall.WallStation[] = Array.from({ length: 31 }, (_, i) => {
+  const h = 0.3 + i * 0.015, d = i * 2;
+  const g = 6 + 1.8 * Math.sin(d / 9) + 0.04 * d;
+  return { x: 10 + 30 * Math.sin(h), z: -5 + d * Math.cos(h * 0.5), ground: g, low: g - 0.35 };
+});
+const WALL_SITE: cityWall.WallSite = { x: 14, z: -6, ground: 7, low: 6.2, yaw: 0.9 };
+
 export type PinCase = { name: string; build: () => unknown };
 
 export function setPinCases(): Record<string, PinCase[]> {
@@ -122,6 +132,8 @@ export function setPinCases(): Record<string, PinCase[]> {
       // stores no layout, and a stored one renders only while its signature matches
       ...Object.keys(station.TYPE_META).flatMap((type) => [1, 2, 3, 4, 5, 6].map((tracks) => ({ name: `${type}.layout.${tracks}`, build: () => station.buildLayout(type, tracks) }))),
       ...Object.keys(station.TYPE_META).flatMap((type) => [1, 4].map((tracks) => ({ name: `${type}.${tracks}x120`, build: () => station.furnish(type, 120, station.buildLayout(type, tracks)) }))),
+      ...Object.keys(station.TYPE_META).flatMap((type) => [1, 4].map((tracks) => ({ name: `${type}.exits.${tracks}x120`, build: () => station.stationExits(type, 120, station.buildLayout(type, tracks)) }))),
+      ...Object.keys(station.TYPE_META).flatMap((type) => [1, 4].map((tracks) => ({ name: `${type}.walkways.${tracks}x120`, build: () => station.stationWalkways(type, 120, station.buildLayout(type, tracks)) }))),
     ],
     roadStation: [
       { name: "types", build: () => roadStation.TYPE_META },
@@ -149,6 +161,25 @@ export function setPinCases(): Record<string, PinCase[]> {
         build: () => catenaryStyle.pole("tram_pole", { offset, offsets: [...offsets], groundY: 10, trackYs: offsets.map((o) => 10.2 + o * 0.01), wireLift: 7.7, deck, deckRise: 0.67, wire: 0.08 }),
       })),
     ],
+    cityWall: [
+      { name: "types", build: () => cityWall.TYPE_META },
+      // what a player picks per type: stored per wall segment in saved maps
+      { name: "params", build: () => cityWall.TYPE_PARAMS },
+      { name: "rules", build: () => Object.keys(cityWall.TYPE_META).map((t) => ["dense", "normal", "sparse", "none"].flatMap((towerSpacing) => ["yes", "no"].map((endTowers) => cityWall.towerRules(t, { towerSpacing, endTowers })))) },
+      ...Object.keys(cityWall.TYPE_META).flatMap((t) => (["high", "low"] as const).flatMap((detail) => [
+        { name: `${t}.curtain.${detail}`, build: () => cityWall.buildCurtain(t, {}, WALL_RUN, { start: true, end: false }, detail) },
+        { name: `${t}.tower.${detail}`, build: () => ["end", "junction"].map((role) => cityWall.buildTower(t, {}, WALL_SITE, role as cityWall.TowerRole, detail)) },
+        { name: `${t}.gate.${detail}`, build: () => [[10, 9], [18, 15]].map(([width, clearance]) => cityWall.buildGate(t, {}, WALL_SITE, { width: width!, clearance: clearance! }, detail)) },
+      ])),
+      // every look parameter's other values
+      { name: "looks", build: () => [
+        cityWall.buildTower("stone_medieval", { towerShape: "round", stone: "granite" }, WALL_SITE, "corner", "high"),
+        cityWall.buildGate("stone_medieval", { towerShape: "round", stone: "limestone" }, WALL_SITE, { width: 34, clearance: 15 }, "high"),
+        cityWall.buildCurtain("brick_town", { brick: "yellow" }, WALL_RUN, { start: false, end: true }, "high"),
+        cityWall.buildCurtain("palisade", { timber: "dark" }, WALL_RUN, { start: true, end: true }, "high"),
+        cityWall.buildCurtain("garden_wall", { finish: "plaster" }, WALL_RUN, { start: true, end: true }, "high"),
+      ] },
+    ],
     railType: [{ name: "types", build: () => railType.TYPE_META }],
     roadType: [{ name: "types", build: () => roadType.TYPE_META }],
     dam: [
@@ -172,6 +203,16 @@ export function setPinCases(): Record<string, PinCase[]> {
           return { ...field, low: airport.airfieldLowDetail(field.boxes, field.bridges) };
         },
       })),
+    ],
+    platform: [
+      { name: "types", build: () => platform.TYPE_META },
+      ...platform.TYPES.flatMap((type) => (["side", "island"] as const).flatMap((kind) => [40, 120].map((length) => ({
+        name: `${type}.${kind}.${length}`,
+        build: () => {
+          const width = platform.platformWidth(type, kind);
+          return { build: platform.furnish(type, kind, length, width), walkways: platform.walkways(type, kind, length, width) };
+        },
+      })))),
     ],
   };
 }

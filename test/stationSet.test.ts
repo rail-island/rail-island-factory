@@ -4,10 +4,13 @@
 // finite, non-degenerate boxes.
 import { describe, expect, it } from "vitest";
 import * as station from "../generator/sets/station.ts";
+import { PLATFORM_HEIGHT, TYPE_META, buildLayout, stationExits, stationWalkways } from "../generator/sets/station.ts";
 import { findCoplanarTriangles } from "../generator/coplanar.ts";
 
 const TRACKS = [1, 2, 3, 4, 8];
 const LENGTHS = [40, 60, 120, 240];
+/** The rail heads' top above the station's terrain level (the game's running surface). */
+const RAIL_TOP = 1.528;
 
 /**
  * The triangle budget of every station type (docs/models/station-types.md, "Triangle
@@ -123,6 +126,9 @@ describe("station set: geometry", () => {
             continue;
           }
           const { min, max } = bounds(b);
+          // the village depot's barrow crossing: planks beside and between the rails,
+          // flush with their heads (the game's running surface, 1.528 up), under the wheels
+          if (b.material === "wood" && max[1]! <= RAIL_TOP && !b.rotZ && !b.rotX) continue;
           // 0.2: the lower corner of a tilted slab ending at the platform edge (the
           // shared V-roof's eave) reaches a fifth of a stud past it, outside the
           // gauge; an upright box may not reach over the ballast at all (the
@@ -324,6 +330,284 @@ describe("station set: flicker", () => {
         const fights = findCoplanarTriangles(gameTriangles(furnished(type, tracks, length)), 0.01)
           .filter((f) => !(f.normal[1] < -0.99 && f.offset > -station.PLATFORM_HEIGHT - 0.01));
         expect(fights.map((f) => `${f.materials.join(" / ")} at ${f.normal.map((v) => v.toFixed(2))} ${f.offset.toFixed(3)} (${f.area.toFixed(2)})`), `${type} ${tracks}x${length}`).toEqual([]);
+      }
+    });
+  }
+});
+
+describe("station walkways and exits", () => {
+  // The game's crowds walk along a deck's lanes, cross an island's furniture strip at
+  // its gaps, wait in its zones and leave by its exits (docs/models/station-types.md,
+  // "Walkways", "Exits"); everything standing on the deck stands in one furniture
+  // strip, so none of those paths runs through a bench, a shelter or a lift.
+  const WALK_TRACKS = [1, 2, 3, 4, 6];
+  const PH = PLATFORM_HEIGHT;
+  const SLACK = 1e-6;
+  type Rect = { x0: number; x1: number; z0: number; z1: number };
+  type Band = { row: number; type: string; minX: number; maxX: number; left: boolean; right: boolean };
+
+  /** The standing decks of a layout: each row with the shoulders it borrows from the tracks beside it. */
+  function decks(layout: station.StationLayout): Band[] {
+    const width = layout.rows.reduce((t, r) => t + r.width, 0);
+    let x = -width / 2;
+    const spans = layout.rows.map((r) => { const s = { ...r, minX: x, maxX: x + r.width }; x += r.width; return s; });
+    return spans.flatMap((s, i) => {
+      if (s.type === "rail" || s.type === "gap") return [];
+      const left = spans[i - 1]?.type === "rail", right = spans[i + 1]?.type === "rail";
+      return [{ row: i, type: s.type, minX: s.minX - (left ? 1.5 : 0), maxX: s.maxX + (right ? 1.5 : 0), left, right }];
+    });
+  }
+
+  /**
+   * What a passenger may not walk through: every box standing on the deck between a
+   * kerb's height and head height (a marking, a kerb or a step is walked over), and
+   * every stairwell's opening (found by its passage floor), each grown by 0.3 studs.
+   */
+  const obstacleCache = new Map<string, { rects: Rect[]; wells: Rect[] }>();
+  function obstacles(type: string, tracks: number, length: number): { rects: Rect[]; wells: Rect[] } {
+    const key = `${type}|${tracks}|${length}`;
+    let o = obstacleCache.get(key);
+    if (o) return o;
+    const rects: Rect[] = [];
+    const wells: Rect[] = [];
+    for (const b of furnished(type, tracks, length)) {
+      const { min, max } = bounds(b);
+      if (b.material === "platform" && b.color.join() === "74,72,70" && max[1]! < 0.5) {
+        wells.push({ x0: min[0]! - 0.3, x1: max[0]! + 0.3, z0: min[2]! - 0.3, z1: max[2]! + 0.3 });
+        continue;
+      }
+      if (!(max[1]! > PH + 0.25 && min[1]! < PH + 2)) continue;
+      rects.push({ x0: min[0]! - 0.3, x1: max[0]! + 0.3, z0: min[2]! - 0.3, z1: max[2]! + 0.3 });
+    }
+    o = { rects, wells };
+    obstacleCache.set(key, o);
+    return o;
+  }
+  /** The first obstacle a rectangle (a segment when flat) overlaps. */
+  const hit = (r: Rect, obs: readonly Rect[]): Rect | undefined =>
+    obs.find((o) => Math.min(o.x1, r.x1) - Math.max(o.x0, r.x0) > SLACK && Math.min(o.z1, r.z1) - Math.max(o.z0, r.z0) > SLACK
+      || (r.x0 === r.x1 && r.x0 > o.x0 && r.x0 < o.x1 && Math.min(o.z1, r.z1) > Math.max(o.z0, r.z0))
+      || (r.z0 === r.z1 && r.z0 > o.z0 && r.z0 < o.z1 && Math.min(o.x1, r.x1) > Math.max(o.x0, r.x0)));
+  const describeHit = (o: Rect | undefined) => (o ? `x ${o.x0.toFixed(2)}..${o.x1.toFixed(2)} z ${o.z0.toFixed(2)}..${o.z1.toFixed(2)}` : "");
+
+  for (const type of Object.keys(TYPE_META)) {
+    it(`${type}: clear lanes along every edge that faces a track, waiting zones beside them, gaps across every island`, () => {
+      for (const tracks of WALK_TRACKS) for (const length of LENGTHS) {
+        const at = `${type} ${tracks}x${length}`;
+        const layout = buildLayout(type, tracks);
+        const walk = stationWalkways(type, length, layout);
+        const { rects, wells } = obstacles(type, tracks, length);
+        const all = [...rects, ...wells];
+        for (const deck of decks(layout)) {
+          if (deck.type !== "platform" && deck.type !== "island" && deck.type !== "building") continue;
+          const lanes = walk.lanes.filter((l) => l.row === deck.row);
+          const mid = (deck.minX + deck.maxX) / 2;
+          if (deck.left && deck.right) {
+            // an island: a lane either side of its strip
+            expect(lanes.length, `${at} row ${deck.row}`).toBe(2);
+            expect(lanes[0]!.x).toBeLessThan(mid);
+            expect(lanes[1]!.x).toBeGreaterThan(mid);
+          } else {
+            // a side platform (or the depot's house strip): one lane, on its track side
+            expect(lanes.length, `${at} row ${deck.row}`).toBe(1);
+            const edge = deck.right ? deck.maxX : deck.minX, back = deck.right ? deck.minX : deck.maxX;
+            expect(Math.abs(lanes[0]!.x - edge), `${at} row ${deck.row}`).toBeLessThan(Math.abs(lanes[0]!.x - back));
+          }
+          for (const lane of lanes) {
+            if (deck.left) expect(lane.x, `${at} row ${deck.row}`).toBeGreaterThanOrEqual(deck.minX + 0.9);
+            if (deck.right) expect(lane.x, `${at} row ${deck.row}`).toBeLessThanOrEqual(deck.maxX - 0.9);
+            expect(lane.z1 - lane.z0).toBeGreaterThan(length / 2);
+            expect(Math.max(-lane.z0, lane.z1)).toBeLessThanOrEqual(length / 2);
+            const o = hit({ x0: lane.x, x1: lane.x, z0: lane.z0, z1: lane.z1 }, all);
+            if (o) throw new Error(`${at}: the lane at x=${lane.x.toFixed(2)} on row ${deck.row} runs into ${describeHit(o)}`);
+          }
+          // zones: on the deck, clear, beside (or round) a lane of their row
+          const zones = walk.zones.filter((z) => z.row === deck.row);
+          expect(zones.length, `${at} row ${deck.row}`).toBeGreaterThan(0);
+          for (const z of zones) {
+            expect(z.minX).toBeGreaterThanOrEqual(deck.minX);
+            expect(z.maxX).toBeLessThanOrEqual(deck.maxX);
+            expect(z.maxX).toBeGreaterThan(z.minX);
+            expect(Math.max(-z.minZ, z.maxZ)).toBeLessThanOrEqual(length / 2);
+            const o = hit({ x0: z.minX, x1: z.maxX, z0: z.minZ, z1: z.maxZ }, all);
+            if (o) throw new Error(`${at}: a zone on row ${deck.row} at x ${z.minX.toFixed(2)}..${z.maxX.toFixed(2)} meets ${describeHit(o)}`);
+            expect(lanes.some((l) => l.x >= z.minX - SLACK && l.x <= z.maxX + SLACK && Math.min(l.z1, z.maxZ) > Math.max(l.z0, z.minZ)), `${at} row ${deck.row}`).toBe(true);
+          }
+          // gaps: an island's strip can be crossed at least at every stairwell, and twice
+          if (deck.left && deck.right) {
+            const gaps = walk.gaps.filter((g) => g.row === deck.row);
+            const own = wells.filter((w) => w.x0 > deck.minX && w.x1 < deck.maxX).length;
+            expect(gaps.length, `${at} row ${deck.row}`).toBeGreaterThanOrEqual(Math.max(2, own));
+            for (const g of gaps) {
+              const o = hit({ x0: lanes[0]!.x, x1: lanes[1]!.x, z0: g.z, z1: g.z }, all);
+              if (o) throw new Error(`${at}: the gap at z=${g.z.toFixed(2)} on row ${deck.row} runs into ${describeHit(o)}`);
+            }
+          } else {
+            expect(walk.gaps.filter((g) => g.row === deck.row)).toEqual([]);
+          }
+        }
+        // the same every time, in a fixed order
+        expect(stationWalkways(type, length, layout)).toEqual(walk);
+        const sorted = (xs: number[]) => xs.every((v, i) => i === 0 || v >= xs[i - 1]!);
+        expect(sorted(walk.lanes.map((l) => l.row * 1e4 + l.x))).toBe(true);
+        expect(sorted(walk.gaps.map((g) => g.row * 1e4 + g.z))).toBe(true);
+      }
+    });
+
+    it(`${type}: every deck is left from its lanes by stairs, a tower or a door, never by its end`, () => {
+      for (const tracks of WALK_TRACKS) for (const length of LENGTHS) {
+        const at = `${type} ${tracks}x${length}`;
+        const layout = buildLayout(type, tracks);
+        const exits = stationExits(type, length, layout);
+        const { lanes } = stationWalkways(type, length, layout);
+        const { rects } = obstacles(type, tracks, length);
+        for (const deck of decks(layout)) {
+          if (deck.type !== "platform" && deck.type !== "island" && deck.type !== "building") continue;
+          expect(exits.filter((e) => e.row === deck.row).length, `${at} row ${deck.row}`).toBeGreaterThan(0);
+        }
+        for (const e of exits) {
+          expect(["stairs", "tower", "door"]).toContain(e.kind);
+          expect(e.at[1]).toBeCloseTo(PH, 6);
+          // on a lane of its own row
+          const lane = lanes.find((l) => l.row === e.row && Math.abs(l.x - e.at[0]) < 1e-6 && e.at[2] >= l.z0 - SLACK && e.at[2] <= l.z1 + SLACK);
+          expect(lane, `${at}: a ${e.kind} exit at (${e.at[0].toFixed(2)}, ${e.at[2].toFixed(2)}) on row ${e.row}`).toBeDefined();
+          // the first step off the lane, across the strip to the stair head or the tower, is clear
+          const first = e.via?.[0] ?? e.to;
+          if (e.kind !== "door") {
+            const o = hit({ x0: Math.min(e.at[0], first[0]), x1: Math.max(e.at[0], first[0]), z0: e.at[2], z1: e.at[2] }, rects);
+            if (o) throw new Error(`${at}: the way from the lane to a ${e.kind} at z=${e.at[2].toFixed(2)} runs into ${describeHit(o)}`);
+          }
+          if (e.kind === "stairs") expect(e.to[1]).toBeLessThan(e.at[1]);
+        }
+        // the same every time, in a fixed order: by row, stairs before towers before doors, along the platform
+        expect(stationExits(type, length, layout)).toEqual(exits);
+        const rank = { stairs: 0, tower: 1, door: 2 } as const;
+        const key = (e: station.StationExit) => [e.row, rank[e.kind], e.at[2], e.at[0]];
+        for (let i = 1; i < exits.length; i++) {
+          const a = key(exits[i - 1]!), b = key(exits[i]!);
+          const cmp = a.map((v, k) => Math.sign(v! - b[k]!)).find((s) => s !== 0) ?? 0;
+          expect(cmp, `${at}: exits out of order`).toBeLessThanOrEqual(0);
+        }
+      }
+    });
+  }
+
+  // The plain deck's narrow platforms between two tracks had no stairwell, so the game's
+  // passengers for a middle track could not wait by it: each now has its own narrow wells.
+  it("platforms_only: every narrow platform between two tracks has its wells, two clear lanes past them, zones, gaps and exits", () => {
+    for (const tracks of [2, 3, 4, 6]) for (const length of LENGTHS) {
+      const at = `platforms_only ${tracks}x${length}`;
+      const layout = buildLayout("platforms_only", tracks);
+      const walk = stationWalkways("platforms_only", length, layout);
+      const exits = stationExits("platforms_only", length, layout);
+      const { rects, wells } = obstacles("platforms_only", tracks, length);
+      const all = [...rects, ...wells];
+      const width = layout.rows.reduce((t, r) => t + r.width, 0);
+      let x = -width / 2;
+      const spans = layout.rows.map((r) => { const sp = { ...r, minX: x, maxX: x + r.width }; x += r.width; return sp; });
+      let strips = 0;
+      spans.forEach((sp, i) => {
+        if (sp.type !== "rail" || spans[i + 1]?.type !== "rail") return;
+        strips++;
+        // the 3 studs between the two ballast beds, the strip on the -X track's row
+        const minX = sp.maxX - 1.5, maxX = sp.maxX + 1.5, mid = sp.maxX;
+        const own = wells.filter((w) => w.x0 > minX && w.x1 < maxX);
+        expect(own.length, `${at} row ${i}`).toBe(length < 100 ? 1 : 2);
+        const lanes = walk.lanes.filter((l) => l.row === i);
+        expect(lanes.length, `${at} row ${i}`).toBe(2);
+        expect(lanes[0]!.x).toBeLessThan(mid);
+        expect(lanes[1]!.x).toBeGreaterThan(mid);
+        for (const lane of lanes) {
+          // behind the coping, and clear of the wells' railings
+          expect(Math.abs(lane.x - mid)).toBeLessThan(1.1);
+          expect(lane.z1 - lane.z0).toBeGreaterThan(length / 2);
+          const o = hit({ x0: lane.x, x1: lane.x, z0: lane.z0, z1: lane.z1 }, all);
+          if (o) throw new Error(`${at}: the lane at x=${lane.x.toFixed(2)} on row ${i} runs into ${describeHit(o)}`);
+        }
+        const zones = walk.zones.filter((z) => z.row === i);
+        expect(zones.length, `${at} row ${i}`).toBeGreaterThan(0);
+        for (const z of zones) {
+          expect(z.minX).toBeGreaterThan(lanes[0]!.x);
+          expect(z.maxX).toBeLessThan(lanes[1]!.x);
+          const o = hit({ x0: z.minX, x1: z.maxX, z0: z.minZ, z1: z.maxZ }, all);
+          if (o) throw new Error(`${at}: a zone on row ${i} meets ${describeHit(o)}`);
+        }
+        const gaps = walk.gaps.filter((g) => g.row === i);
+        expect(gaps.length, `${at} row ${i}`).toBeGreaterThanOrEqual(2);
+        for (const g of gaps) {
+          const o = hit({ x0: lanes[0]!.x, x1: lanes[1]!.x, z0: g.z, z1: g.z }, all);
+          if (o) throw new Error(`${at}: the gap at z=${g.z.toFixed(2)} on row ${i} runs into ${describeHit(o)}`);
+        }
+        // down every well, from either lane
+        const off = exits.filter((e) => e.row === i);
+        expect(off.length, `${at} row ${i}`).toBe(2 * own.length);
+        for (const e of off) {
+          expect(e.kind).toBe("stairs");
+          expect(e.to[1]).toBeLessThan(0);
+          expect(lanes.some((l) => Math.abs(l.x - e.at[0]) < 1e-6)).toBe(true);
+        }
+      });
+      expect(strips).toBe(tracks - 1);
+    }
+  });
+
+  it("takes a stair down below the terrain, a tower up, and the far platform of the village depot over its crossing", () => {
+    const shared = stationExits("platforms_shared", 120, buildLayout("platforms_shared", 4));
+    const stair = shared.find((e) => e.kind === "stairs")!;
+    expect(stair.to[1]).toBeLessThan(0);
+    expect(stair.via![0]![0]).not.toBeCloseTo(stair.at[0], 3);
+    // a side platform of every type has its own stairwell, the plain deck's narrow ones too
+    for (const type of ["platforms_only", "platforms_shared", "arch_shed", "cantilever_wings", "heritage_canopy", "grand_terminus"]) {
+      const exits = stationExits(type, 120, buildLayout(type, 2));
+      expect(exits.filter((e) => e.row === 0 && e.kind === "stairs").length, type).toBe(2);
+    }
+    const plain = station.furnish("platforms_only", 120, buildLayout("platforms_only", 2));
+    const floors = plain.filter((b) => b.material === "platform" && b.color.join() === "74,72,70");
+    // two on each side platform, two down the narrow platform between the tracks
+    expect(floors.length).toBe(6);
+    for (const f of floors) expect(f.sx).toBeLessThan(2.1);
+    const towers = stationExits("concourse", 120, buildLayout("concourse", 4)).filter((e) => e.kind === "tower");
+    // two ends of a tower on each of three decks, from one lane on a side platform, two on the island
+    expect(towers.length).toBe(8);
+    const depotLayout = buildLayout("village_depot", 3);
+    const depot = stationExits("village_depot", 120, depotLayout);
+    expect(depot.every((e) => e.kind === "door")).toBe(true);
+    const far = depot.find((e) => e.row === 0)!;
+    const house = depot.find((e) => e.row === depotLayout.rows.length - 1)!;
+    expect(far.to).toEqual(house.to);
+    // over the crossing: down at the far platform's edge, at rail level across all three tracks
+    const low = far.via!.filter((p) => p[1] < PH);
+    expect(low.length).toBe(2);
+    expect(low[0]![2]).toBeCloseTo(far.at[2], 6);
+    expect(Math.abs(low[1]![0] - low[0]![0])).toBeGreaterThan(20);
+    expect(house.via!.length).toBe(1);
+  });
+});
+
+describe("station benches", () => {
+  // The game seats waiting figures on the benches: every station of these types has at
+  // least one, its back away from the nearest track (a short shared station once had none
+  // once the stairwell took its strip).
+  const SEATED: Array<[string, number]> = [
+    ["platforms_only", 1], ["platforms_shared", 1], ["cantilever_wings", 1], ["village_depot", 1], ["heritage_canopy", 1], ["grand_terminus", 3],
+  ];
+  for (const [type, minTracks] of SEATED) {
+    it(`${type}: has a bench at every size, its back to the track`, () => {
+      for (let tracks = minTracks; tracks <= 6; tracks++) for (const length of [30, 80, 200]) {
+        const at = `${type} ${tracks}x${length}`;
+        const layout = buildLayout(type, tracks);
+        const width = layout.rows.reduce((t, r) => t + r.width, 0);
+        let x = -width / 2;
+        const rails = layout.rows.flatMap((r) => { const c = x + r.width / 2; x += r.width; return r.type === "rail" ? [c] : []; });
+        const boxes = furnished(type, tracks, length);
+        const seats = boxes.filter((b) => Math.abs(b.sy - 0.22) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 0.8)) < 1e-9);
+        expect(seats.length, at).toBeGreaterThan(0);
+        for (const s of seats) {
+          const back = boxes.find((b) => Math.abs(b.sy - 0.9) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 1.35)) < 1e-9 && b.cz === s.cz && b.sz === s.sz && Math.abs(b.cx - s.cx) < s.sx / 2);
+          expect(back, `${at}: the back of the bench at (${s.cx.toFixed(2)}, ${s.cz.toFixed(2)})`).toBeDefined();
+          const track = rails.reduce((a, t) => (Math.abs(t - s.cx) < Math.abs(a - s.cx) ? t : a));
+          expect(Math.abs(back!.cx - track), `${at}: the bench at (${s.cx.toFixed(2)}, ${s.cz.toFixed(2)}) turns its back to the track`).toBeGreaterThan(Math.abs(s.cx - track));
+        }
       }
     });
   }

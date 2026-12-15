@@ -40,10 +40,9 @@ import { TRAM_COLLECTOR_TOP } from "./collector.ts";
 import type { DoorMotion } from "./doors.ts";
 import { volumeShell } from "./lodTrams.ts";
 import {
-  fitLod, lodBands, lodPantograph, lodRod, lodRoofBox, lodSideBox, windowBands, LOD_GLASS,
+  fitLod, lodBands, lodRod, lodRoofBox, lodSideBox, windowBands, LOD_GLASS,
   type LodBand, type LodPart, type LodRect, type LodSections, type LodShell,
 } from "./lodKit.ts";
-import { lodDiamond } from "./lodTrams.ts";
 
 // ---------------------------------------------------------------------------
 // the spec
@@ -1170,7 +1169,7 @@ const glazed = (bs: ReadonlyArray<readonly [number, number, string]>, y0: number
  * A world tram from afar: each section one shell from the same volumes, its cab
  * ends shaped and painted in the cab bands (the windscreen in LOD glass), its
  * joint ends flat under the bellows; the side windows as bands; the trucks as
- * dark blocks; the raised collector; roof boxes as optional parts. An articulated
+ * dark blocks; a trolley pole (never a pantograph); roof boxes as optional parts. An articulated
  * tram keeps the full rig's sections and joints.
  */
 export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
@@ -1232,22 +1231,20 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     const k = sectionOf((a + b) / 2);
     parts.push({ section: k, optional: 10 + (b - a), draw: (m) => m.scope("roof equipment", () => lodRoofBox(m, mat, a, b, half, half - 0.05, crowns[k]! - 0.02, s.height + h)) });
   });
+  // a trolley pole stays (a long rod to the wire, no pantograph); a pantograph,
+  // diamond or single-arm, is never drawn from afar (docs/models/lod.md)
   const c = s.collector;
-  if (c.kind !== "none") {
+  if (c.kind === "pole") {
     const x = X(c.at);
     const k = sectionOf(x);
     const roof = Math.min(crowns[k]!, s.height);
     parts.push({
       section: k,
-      draw: (m) => m.scope("raised collector", () => {
-        if (c.kind === "diamond") lodDiamond(m, { x, roof: roof - (c.low ? LOW_SINK : 0), head: TRAM_COLLECTOR_TOP, ...(c.reach ? { reach: c.reach } : {}) });
-        else if (c.kind === "single") lodPantograph(m, { x: x - 0.5, roofY: roof, baseY: roof + (c.low ? 0.06 : 0.2), h: 1, raised: true, raisedTop: TRAM_COLLECTOR_TOP, lower: c.low ? 0.7 : 1.45, upper: c.low ? 0.76 : 1.6, halfHead: 0.8 });
-        else {
-          const yb = s.height + 0.32;
-          const len = Math.min(c.length ?? 5.0, poleReach(x, secs[k]!.x0));
-          const a = Math.asin((TRAM_COLLECTOR_TOP - 0.06 - 0.035 * Math.cos(Math.PI / 6) - yb) / len);
-          lodRod(m, "pole", [x, roof - 0.02, 0], [x - len * Math.cos(a), yb + len * Math.sin(a), 0], 0.06);
-        }
+      draw: (m) => m.scope("trolley pole", () => {
+        const yb = s.height + 0.32;
+        const len = Math.min(c.length ?? 5.0, poleReach(x, secs[k]!.x0));
+        const a = Math.asin((TRAM_COLLECTOR_TOP - 0.06 - 0.035 * Math.cos(Math.PI / 6) - yb) / len);
+        lodRod(m, "pole", [x, roof - 0.02, 0], [x - len * Math.cos(a), yb + len * Math.sin(a), 0], 0.06);
       }),
     });
   }

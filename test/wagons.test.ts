@@ -51,10 +51,10 @@ describe("freight wagons transferred from vlakosimdb", () => {
       const d = VEHICLES.find((v) => v.id === w.id)!;
       expect(d.catalog).toEqual(WAGON_CATALOG);
       expect(d.catalog).toMatchObject({ category: "Rail vehicles", group: "wagon" });
-      expect(d.references).toBe(w.folder);
+      expect(d.references).toEqual(w.moreFolders ? [w.folder, ...w.moreFolders] : w.folder);
     }
-    // no cargo parameter: the loads are hidden load parts (docs/models/loads.md)
-    for (const w of WAGON_DESIGNS) expect(w.params).toBeUndefined();
+    // no cargo parameter: the loads are hidden load parts (docs/models/loads.md); the Eas's only one is its `type`
+    for (const w of WAGON_DESIGNS) expect(w.params?.map((p) => p.name)).toEqual(w.id === "proc-vehicle-eas-open-wagon" ? ["type"] : undefined);
     const loads = (id: string) => WAGON_DESIGNS.find((w) => w.id === id)!.build().loads()!.map((l) => l.commodities.join("+"));
     expect(loads("proc-vehicle-nas-flat-wagon")).toEqual(["wood", "steel", "goods", "lumber", "cement"]);
     expect(loads("proc-vehicle-ua-open-wagon")).toEqual(["coal", "iron-ore", "grain", "stone", "sand", "wood"]);
@@ -114,7 +114,15 @@ describe("freight wagons transferred from vlakosimdb", () => {
       expect(collectTriangles(json, bin).some((t) => t.load)).toBe(false);
       // a saved map's old `cargo` value builds the same wagon
       expect(Buffer.from(d.build().toGlb(id)).equals(Buffer.from(d.build({ cargo: "coal" } as never).toGlb(id)))).toBe(true);
+      expect(Buffer.from(d.buildLod().toGlb(id)).equals(Buffer.from(d.buildLod({ cargo: "coal" } as never).toGlb(id)))).toBe(true);
     }
+  });
+
+  it("build the Eas's type Eanos with a stored cargo value too, and refuse an unknown type", () => {
+    const d = WAGON_DESIGNS.find((w) => w.id === "proc-vehicle-eas-open-wagon")!;
+    const id = d.id;
+    expect(Buffer.from(d.build({ type: "eanos", cargo: "coal" } as never).toGlb(id)).equals(Buffer.from(d.build({ type: "eanos" }).toGlb(id)))).toBe(true);
+    expect(() => d.build({ type: "eanoz" })).toThrow();
   });
 
   it("carry valid UIC running numbers the stroke font can paint", () => {

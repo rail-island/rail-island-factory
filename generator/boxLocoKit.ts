@@ -21,7 +21,8 @@ import { block, plate, side } from "./vehicleParts.ts";
 import { coil, tubeX, type Band } from "./cd163.ts";
 import { exhaust } from "./dieselParts.ts";
 import { centreCoupler } from "./emuParts.ts";
-import { fitLod, lodBogie, lodPantograph, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell, type Table as LodTable } from "./lodKit.ts";
+import { knuckleCoupler } from "./usHoodKit.ts";
+import { fitLod, lodBogie, lodRoofBox, lodSideBox, windowBands, type LodPart, type LodShell, type Table as LodTable } from "./lodKit.ts";
 import {
   KIT_PALETTE, bogie, buffers, diamond, insulator, kinks, lerpTable, numberOn, onEnd, onSide, rect, roundRect, shell, singleArm,
   surfacePanel, sweepZ, type Place, type ShellSpec,
@@ -115,11 +116,16 @@ export interface LocoSpec {
   bufferHead?: "round" | "rect";
   /** A centre coupler at this height in place of the side buffers and the screw coupling (metre-gauge stock). */
   centreCoupler?: number;
+  /** With `centreCoupler`: an AAR-type knuckle coupler (usHoodKit.ts) in place of the plain centre coupler head. */
+  knuckle?: boolean;
   /** The underframe under the shell: from y0 to y1, `half` long, `hw` wide. */
   frame: { y0: number; y1: number; half: number; hw: number; mat: string };
   bogies: readonly BogieSpec[];
-  /** The pantographs at +-x (the rear raised, the front folded); none on a diesel. */
-  pantograph?: { kind: "singleArm" | "diamond"; x: number; roofY: number; baseY: number; lower?: number; upper?: number };
+  /**
+   * The pantographs at +-x (the rear raised, the front folded); none on a diesel. A single arm's
+   * knee points toward its cab end; `kneeIn` turns both so the knee points toward the middle.
+   */
+  pantograph?: { kind: "singleArm" | "diamond"; x: number; roofY: number; baseY: number; lower?: number; upper?: number; kneeIn?: boolean };
   /** A diesel's exhaust stacks on the roof: x, z, the roof's height there. */
   exhausts?: ReadonlyArray<readonly [number, number, number]>;
   /** A roof cable from an insulator at |x| to each pantograph, at height y. */
@@ -321,7 +327,8 @@ function cabEnd(m: MeshBuilder, s: LocoSpec, sp: ShellSpec, e: number, vB: reado
       }
     });
   m.scope("lower end", () => {
-    if (s.centreCoupler !== undefined) m.scope("coupler", () => centreCoupler(m, e, e * s.beam, e * s.buffers, s.centreCoupler!, "underframe"));
+    if (s.centreCoupler !== undefined && s.knuckle) m.scope("coupler", () => knuckleCoupler(m, e, s.beam, s.buffers, s.centreCoupler!));
+    else if (s.centreCoupler !== undefined) m.scope("coupler", () => centreCoupler(m, e, e * s.beam, e * s.buffers, s.centreCoupler!, "underframe"));
     else buffers(m, e, s.beam, s.buffers, s.bufferY ?? 1.03, s.bufferHead ?? "round");
     if (s.plough) {
       const pl = s.plough;
@@ -429,7 +436,7 @@ export function buildBoxLoco(s: LocoSpec): MeshBuilder {
       for (const e of [-1, 1])
         m.scope(e > 0 ? "front pantograph" : "rear pantograph", () => {
           if (p.kind === "diamond") diamond(m, { xc: e * p.x, roofY: p.roofY, baseY: p.baseY, raised: e < 0 });
-          else singleArm(m, { xc: e * p.x, roofY: p.roofY, baseY: p.baseY, h: -e, raised: e < 0, lower: p.lower, upper: p.upper });
+          else singleArm(m, { xc: e * p.x, roofY: p.roofY, baseY: p.baseY, h: p.kneeIn ? e : -e, raised: e < 0, lower: p.lower, upper: p.upper });
         });
     });
     if (s.hvLine && p) {
@@ -452,8 +459,8 @@ export function buildBoxLoco(s: LocoSpec): MeshBuilder {
  * from the same profile tables and paint, a vee nose where the end's plan sets
  * its corners back, the windscreens as one band per end, the cab side windows
  * (optional, the smallest first), the frame, a block per bogie, the equipment
- * between them, the roof boxes (short ones optional) and the pantographs, the
- * rear raised and the front folded (optional). Within `budget` triangles.
+ * between them and the roof boxes (short ones optional); no pantograph. Within
+ * `budget` triangles.
  */
 export function boxLocoLod(s: LocoSpec, budget = 100): MeshBuilder {
   const hw = (y: number) => lerpTable(s.hw, y);
@@ -468,7 +475,6 @@ export function boxLocoLod(s: LocoSpec, budget = 100): MeshBuilder {
     side: s.side, end: s.end, roof: s.roof,
     sideWindows: sides, endWindows: ends,
   };
-  const p = s.pantograph;
   const parts: LodPart[] = [
     { optional: 40, draw: (m) => m.scope("frame", () => {
       const f = s.frame;
@@ -490,10 +496,6 @@ export function boxLocoLod(s: LocoSpec, budget = 100): MeshBuilder {
       ...(r.x[1] - r.x[0] < 2 ? { optional: 10 + (r.x[1] - r.x[0]) } : {}),
       draw: (m) => m.scope(r.name, () => lodRoofBox(m, r.mat, r.x[0], r.x[1], r.w[0], r.w[1], r.y[0], r.y[1])),
     })),
-    ...(p ? [
-      { draw: (m: MeshBuilder) => m.scope("raised pantograph", () => lodPantograph(m, { x: -p.x, roofY: p.roofY, baseY: p.baseY, h: 1, raised: true, lower: p.lower, upper: p.upper })) },
-      { optional: 0, draw: (m: MeshBuilder) => m.scope("folded pantograph", () => lodPantograph(m, { x: p.x, roofY: p.roofY, baseY: p.baseY, h: -1, raised: false })) },
-    ] : []),
   ];
   return fitLod({ palette: { ...KIT_PALETTE, ...s.palette }, shells: [shell], parts }, budget);
 }

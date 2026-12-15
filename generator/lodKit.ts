@@ -1,9 +1,10 @@
 // The shared kit of the dedicated low level of detail (docs/models/lod.md): a
 // vehicle's distant body as a stack of plan rings painted in its livery's
 // colour bands, its windscreens and window bands in one dark glass, and coarse
-// blocks for running gear, roof equipment and pantographs. A family's adapter
-// fills a LodSpec from the family kit's own dimensions and livery; `fitLod`
-// builds it and gives up detail in a fixed order until the budget holds:
+// blocks for running gear and roof equipment - never a pantograph, raised or
+// folded. A family's adapter fills a LodSpec from the family kit's own
+// dimensions and livery; `fitLod` builds it and gives up detail in a fixed
+// order until the budget holds:
 // optional parts, then profile detail, then the least visible colour band, then
 // windows.
 //
@@ -14,7 +15,6 @@
 import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { drawJoint, type JointRig, type SectionRig } from "./rig.ts";
-import { RAIL_COLLECTOR_TOP } from "./collector.ts";
 
 // --- bands ----------------------------------------------------------------------------
 
@@ -137,7 +137,7 @@ export function lodRoofBox(m: MeshBuilder, mat: string, x0: number, x1: number, 
   lodPolygon(m, mat, [r[2]!, f[2]!, f[3]!, r[3]!], [0, 1, 0]);
 }
 
-/** A three-sided rod from p to q, r thick, open-ended, standing in an x-y plane: a pantograph arm from afar. */
+/** A three-sided rod from p to q, r thick, open-ended, standing in an x-y plane: a mast or trolley pole from afar. */
 export function lodRod(m: MeshBuilder, mat: string, p: Vec3, q: Vec3, r: number): void {
   const d = sub(q, p);
   const l = Math.hypot(...d);
@@ -156,71 +156,6 @@ export function lodRod(m: MeshBuilder, mat: string, p: Vec3, q: Vec3, r: number)
   const down = faces.reduce((a, f) => (f.n[1] < a.n[1] - 1e-9 ? f : a));
   const at = (c: Vec3, o: Vec3): Vec3 => [c[0] + o[0], c[1] + o[1], c[2] + o[2]];
   for (const f of faces) if (f !== down) lodPolygon(m, mat, [at(p, f.o0), at(p, f.o1), at(q, f.o1), at(q, f.o0)], f.n);
-}
-
-/** The wall across z (-hz..hz) on the edge i-j of the convex outline `poly` (x, y), facing away from its centre. */
-function lodWall(m: MeshBuilder, mat: string, poly: ReadonlyArray<readonly [number, number]>, i: number, j: number, hz: number): void {
-  const [p, q] = [poly[i]!, poly[j]!];
-  const cx = poly.reduce((s, v) => s + v[0], 0) / poly.length;
-  const cy = poly.reduce((s, v) => s + v[1], 0) / poly.length;
-  const n: Vec3 = [(p[0] + q[0]) / 2 - cx, (p[1] + q[1]) / 2 - cy, 0];
-  lodPolygon(m, mat, [[p[0], p[1], -hz], [q[0], q[1], -hz], [q[0], q[1], hz], [p[0], p[1], hz]], n);
-}
-
-export interface LodPantograph {
-  /** The base frame's centre along x. */
-  x: number;
-  /** The roof it stands on and its base frame's top. */
-  roofY: number;
-  baseY: number;
-  /** +1: the hinge stands toward +x of the centre and the knee points to -x. */
-  h: number;
-  raised: boolean;
-  /** The collector's top when raised (the game's contact wire unless given). */
-  raisedTop?: number;
-  lower?: number;
-  upper?: number;
-  /** Half the collector's width. */
-  halfHead?: number;
-  mat?: string;
-}
-
-/**
- * A single-arm pantograph from afar: the lower and upper arm as thin rods (the
- * knee found as the full kits find it, intersecting circles about the hinge and
- * the head) and the collector as a ridged bar (6 triangles in all, its flat
- * underside left out); folded, one low ridge over the base frame (6 triangles).
- * A diamond pantograph is drawn the same way from afar.
- */
-export function lodPantograph(m: MeshBuilder, p: LodPantograph): void {
-  const mat = p.mat ?? "pantograph";
-  const { x: xc, baseY: y, h } = p;
-  const L1 = p.lower ?? 1.55, L2 = p.upper ?? 1.3;
-  const half = p.halfHead ?? 0.92;
-  if (!p.raised) {
-    const ridge: Array<[number, number]> = [[xc - h * 0.75, p.roofY - 0.02], [xc + h * 1.05, p.roofY - 0.02], [xc + h * 0.2, y + 0.24]];
-    lodPolygon(m, mat, ridge.map(([u, v]): Vec3 => [u, v, -0.62]), [0, 0, -1]);
-    lodPolygon(m, mat, ridge.map(([u, v]): Vec3 => [u, v, 0.62]), [0, 0, 1]);
-    lodWall(m, mat, ridge, 0, 2, 0.62);
-    lodWall(m, mat, ridge, 2, 1, 0.62);
-    return;
-  }
-  const xh = xc + h * 0.5;
-  const hingeY = y + 0.11;
-  const f1 = Math.sqrt(L1 * L1 - 0.11 * 0.11), f2 = Math.sqrt(L2 * L2 - 0.09 * 0.09);
-  const hx = xh - h * f1 + h * f2;
-  const headY = (p.raisedTop ?? RAIL_COLLECTOR_TOP) - 0.07;
-  const dx = hx - xh, dy = headY - 0.02 - hingeY;
-  const dist = Math.hypot(dx, dy);
-  const along = (L1 * L1 - L2 * L2 + dist * dist) / (2 * dist);
-  const across = Math.sqrt(Math.max(0, L1 * L1 - along * along));
-  const cands = [1, -1].map((k) => [xh + (along * dx - k * across * dy) / dist, hingeY + (along * dy + k * across * dx) / dist] as const);
-  const [kx, ky] = cands.reduce((p0, p1) => (h * (p1[0] - xh) < h * (p0[0] - xh) ? p1 : p0));
-  lodRod(m, mat, [xh, p.roofY - 0.02, 0], [kx, ky, 0], 0.08);
-  lodRod(m, mat, [kx, ky, 0], [hx, headY, 0], 0.06);
-  const bar: Array<[number, number]> = [[hx - 0.15, headY - 0.02], [hx + 0.15, headY - 0.02], [hx, headY + 0.07]];
-  lodWall(m, mat, bar, 1, 2, half);
-  lodWall(m, mat, bar, 2, 0, half);
 }
 
 // --- the shell ----------------------------------------------------------------------------

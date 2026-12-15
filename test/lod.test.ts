@@ -37,8 +37,8 @@ describe('dedicated silhouette regressions', () => {
   });
 });
 
-describe('vehicle LODs carry no lamps and no motion', () => {
-  // docs/models/lod.md: a distant vehicle is never lit, blinks no indicator and moves
+describe('vehicle LODs carry no lamps, no motion and no pantograph', () => {
+  // docs/models/lod.md: a distant vehicle is never lit, blinks no indicator and draws
   // no pantograph -- the game applies lamps and clips to the full detail only. Every
   // vehicle design, its defaults and each value of each of its parameters.
   const selections = (d: (typeof ALL_VEHICLES)[number]) => [
@@ -51,14 +51,34 @@ describe('vehicle LODs carry no lamps and no motion', () => {
   const checked = (d: (typeof ALL_VEHICLES)[number]) => (checkedBySuites(d.id) ? selections(d) : [undefined, ...variantsUnderTest(d).slice(1)]);
   // a world fleet design outside the covering sample: its family suite checks its LOD (docs/models/world-fleet.md)
   for (const d of ALL_VEHICLES.filter((v) => !outsideFleetSample(v.id)))
-    it(`${d.id} draws its low detail without a lamp material, lamps table or clip`, () => {
+    it(`${d.id} draws its low detail without a lamp material, lamps table, clip or pantograph`, () => {
       for (const values of checked(d)) {
         const low = buildLodModel(d, values);
         expect(low.lamps(), JSON.stringify(values)).toBeNull();
         expect(low.animations(), JSON.stringify(values)).toEqual([]);
-        const { json } = parseGlb(low.toGlb(d.id));
+        const { json, bin } = parseGlb(low.toGlb(d.id));
         expect((json.scenes![0] as { extras?: { lamps?: unknown } }).extras?.lamps).toBeUndefined();
         expect((json as { animations?: unknown[] }).animations ?? []).toEqual([]);
+        expect(pantographsOf(json, bin), JSON.stringify(values)).toEqual([]);
       }
     });
+});
+
+/** Every material or node of a LOD named like a pantograph (docs/models/lod.md: no vehicle LOD draws one). */
+function pantographsOf(json: ReturnType<typeof parseGlb>['json'], bin: Uint8Array): string[] {
+  const nodes = (json.nodes ?? []).map((n) => n.name ?? '').filter((n) => /pantograph/i.test(n));
+  const mats = [...new Set(collectTriangles(json, bin).map((t) => t.material))].filter((m) => /pantograph/i.test(m));
+  return [...nodes.map((n) => `node ${n}`), ...mats.map((m) => `material ${m}`)];
+}
+
+describe('vehicle LODs draw no pantograph', () => {
+  // docs/models/lod.md: no vehicle's low detail draws a pantograph, raised or folded --
+  // every vehicle design's default LOD, the world fleet's too.
+  it('leaves every pantograph out of every vehicle design\'s default low detail', () => {
+    const found = ALL_VEHICLES.flatMap((d) => {
+      const { json, bin } = parseGlb(buildLodModel(d).toGlb(d.id));
+      return pantographsOf(json, bin).map((p) => `${d.id}: ${p}`);
+    });
+    expect(found).toEqual([]);
+  });
 });

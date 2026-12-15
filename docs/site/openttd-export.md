@@ -12,8 +12,8 @@ list; once that variant is listed the button reads "In the export". A model can
 be listed several times, once per variant (a CD 163 in two liveries is two
 entries). The button is on every model; the GRF takes only vehicles (below).
 
-The app bar's **Export (n)** button opens the export panel over the listing or
-the model page:
+The app bar's **Export (n)** button - shown only while the list holds something -
+opens the export panel over the listing or the model page:
 
 - the entries, each with the thumbnail of that variant (rendered in the browser
   and cached, as the thumbnail view's are: [catalog-site.md](catalog-site.md)), title and variant ("Livery: CD 162", or
@@ -56,7 +56,7 @@ OpenTTD** switch (a segmented control on a solid surface, the view on screen
 filled; the OpenTTD view, below) and **Download for OpenTTD**, a solid button
 that becomes the filled primary action while the OpenTTD view is on screen
 (on a phone, under 600 px, it shortens to its icon and "OpenTTD"). The switch is in the
-URL (`?stage=openttd`, [catalog-site.md](catalog-site.md)), so a link opens the
+URL (`#stage=openttd`, [catalog-site.md](catalog-site.md)), so a link opens the
 OpenTTD view directly. The
 button builds, in the browser and at once, a GRF of that one model
 (`exportModelGrf`): every preset of its `openttd` block, the default first, then

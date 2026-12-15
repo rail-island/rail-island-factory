@@ -65,7 +65,12 @@ validator, info pillar, timetable case, vending machine, bins), speaker and came
 open-platform lamps, stair nosings and handrails, the lit passage and the glass lift.
 Items find a free spot themselves (`Floor`), so a type change rarely needs to touch the
 kit; check that a new structure does not crowd the platforms so much that the kit's items
-all drop out. A type's own structure should read at eye level: round columns and masts,
+all drop out. **Everything that stands on a deck stands in its furniture strip** (`stripOf`:
+the back of a side platform, an island's centreline) - a new bench, post or shelter too - so
+the walking lanes the game's crowds use stay clear (`stationWalkways`, "Walkways" in
+`docs/models/station-types.md`); every platform has its stairwell (`deckWells`), and supports
+step aside for it (`dodge`). The walkway tests in `test/stationSet.test.ts` catch a part in
+the way. A type's own structure should read at eye level: round columns and masts,
 bases and capitals, lamps with shades or globes, gutters and downpipes, bench armrests.
 
 **No flicker in the game.** The game draws the boxes exactly: two faces of two colours in

@@ -235,6 +235,5 @@ export function cd169Lod(_params?: ParamValues, budget = 100): MeshBuilder {
       { name: "equipment", mat: "underframe", x: [px(96), px(78)], y: [0.3, Y_SHELL], w: 1.1, top: false, optional: 50 },
     ],
     gear: [-1, 1].map((e) => ({ xc: e * 4.35, half: 1.25 + 0.625 + 0.2, top: Y_SHELL })),
-    pantographs: { x: PANTO_X, pair: true, roofY: 3.9, baseY: 4.05 },
   }, budget);
 }

@@ -128,7 +128,7 @@ bogies; a bellows joint covers each gap between the end walls round the end door
 and inside the train the cars leave out their gangway frames (`GangwayOpts.frame`)
 but keep their buffers and screw couplings. The train is centred on x = 0. The
 distant model is the cars' (`lodCar`) placed and turned the same way, the inner ends
-hidden under the bellows, one raised pantograph a motor car, 100 triangles a car and
+hidden under the bellows, no pantograph ([lod.md](lod.md)), 100 triangles a car and
 500 at most (`lodTriangles: 500`). The game's figures add the cars up: 70 t and
 1,000 kW a motor car, 55 t a trailer (the four-car train 250 t, 2,000 kW). The
 OpenTTD presets stay single cars.
@@ -151,7 +151,7 @@ the cars leave out their gangway frames (`GangwayOpts.frame`) and keep their
 couplers and buffers; the lone cars are unchanged. The train is centred on x = 0
 (the 451's four cars 95.29 m, the 460's 98 m). The distant model is each car's
 (`carLod`) placed and turned the same way, its gangway ends hidden under the
-bellows, a 460 motor car with its inner (raised) pantograph alone, the trailers'
+bellows, no pantograph ([lod.md](lod.md)), the trailers'
 bogies given up first: 100 triangles a car, 300 at most (`lodTriangles: 300`). The game's figures add the cars up: the
 451 59 t and 660 kW a motor car, 40 t a trailer (the four-car train 198 t, 1,320 kW);
 the 460 40 t a car and 1,000 kW a motor car, every train length repeated per

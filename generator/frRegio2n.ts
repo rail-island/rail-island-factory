@@ -495,7 +495,7 @@ function trainLod(key: string, n: number): MeshBuilder {
   const slots = regio2nTrain(n);
   const built = slots.map((slot, k) => {
     const { s, end } = seriesOf(slot.kind);
-    return seriesCarLod(s, key, { end, pantograph: slot.pantograph === "raised", cx: (slot.lo + slot.hi) / 2, turned: slot.turned, section: k });
+    return seriesCarLod(s, key, { end, cx: (slot.lo + slot.hi) / 2, turned: slot.turned, section: k });
   });
   const palette = Object.assign({}, ...(["dEnd", "dMid", "sMid", "sEnd"] as const).map((kd) => seriesCarPalette(seriesOf(kd).s, key)));
   const sections: LodSections = {

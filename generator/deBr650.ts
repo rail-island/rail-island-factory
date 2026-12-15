@@ -146,7 +146,7 @@ function odeg(title: string, number: string): ShinkansenLivery {
 
 /** Body spans of a double door's two 0.8 m leaves parting at d. */
 const door = (d: number): Array<readonly [number, number, number]> => [[d - 0.8, d, -1], [d, d + 0.8, 1]];
-const DOOR_1 = at(6.27);
+export const DOOR_1 = at(6.27);
 const DOOR_2 = L - DOOR_1;
 /** The window bands: the end sections' (a black blank panel next to the cab) and the middle's, symmetric about the car's middle. */
 const END_WIN: readonly [number, number] = [0.04, at(4.95)];
@@ -169,7 +169,8 @@ const PILLARS: ReadonlyArray<readonly [number, number]> = (() => {
 })();
 
 /** The roof units, the exhausts, the window pillars and the underfloor of the railcar. */
-function br650Fittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number): void {
+/** `coolingTo`: where the front cooling unit ends (default 5.3 m; the CD units' stops at the first door bay, cd841.ts). */
+export function br650Fittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, coolingTo = 5.3): void {
   const blk = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
   m.scope("window pillars", () => {
     const w = 0.06, [y0, y1] = [WIN_Y[0] + 0.04, WIN_Y[1] - 0.04];
@@ -210,7 +211,7 @@ function br650Fittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number): 
       }
     });
     // the cooling unit over the front end section and the air conditioning over the rear of the middle
-    unit("cooling unit", 0.1, 5.3);
+    unit("cooling unit", 0.1, coolingTo);
     unit("air conditioning", L / 2 - 0.4, DOOR_2 + 0.5);
     // an exhaust behind each cab on the cab's left, the rear one on the other side (the photographs' black stacks)
     for (const [d, z] of [[0.25, -0.55], [L - 0.25, 0.55]] as const)

@@ -26,7 +26,7 @@ import { EMU_CATALOG, enumParam } from "./emuParts.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
 import { articulate } from "./tramKit.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, fitUnit, pantographParts, roofPart, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, fitUnit, roofPart, turnBody, type UnitBody } from "./lodUnits.ts";
 import { bodyHalf as faceHalf, cabFaceLod, drawCabFace, type FacePaint, type FaceRect, type SeriesCabFace } from "./seriesCab.ts";
 
 const ft = (feet: number, inches = 0) => Math.round((feet * 0.3048 + inches * 0.0254) * 1000) / 1000;
@@ -3245,15 +3245,12 @@ const lodBandsOf = (l: CarbodyLivery, y0: number, top: number): LodBand[] => {
   return out;
 };
 
-function locoCarbodyLod(spec: CarbodySpec, l: CarbodyLivery, tip: number, trucks: number[], truckHalf: number, opts: { rearNose?: boolean; pantographs?: number[]; roofY?: number } = {}): MeshBuilder {
+function locoCarbodyLod(spec: CarbodySpec, l: CarbodyLivery, tip: number, trucks: number[], truckHalf: number, opts: { rearNose?: boolean } = {}): MeshBuilder {
   const b = carbody({ ...spec, edges: [] });
   const X = (d: number) => tip - d;
   const top = spec.C;
   const body = carbodyLodBody(b, X, [...lodBandsOf(l, spec.B, spec.S), [spec.S, top, l.roof]], l.roof, true, !!opts.rearNose, []);
-  const parts: LodPart[] = [
-    ...bogieParts(trucks.map((x) => [x, truckHalf] as const), spec.B),
-    ...(opts.pantographs ? pantographParts(opts.pantographs, opts.roofY ?? top, (opts.roofY ?? top) + 0.25) : []),
-  ];
+  const parts: LodPart[] = bogieParts(trucks.map((x) => [x, truckHalf] as const), spec.B);
   return fitUnit({ palette: { ...CARBODY_PALETTE, ...l.palette }, bodies: [body], parts }, 100);
 }
 
@@ -3372,7 +3369,7 @@ const pickAlcLivery = (v?: ParamValues): AlcLivery => ALC_LIVERIES[resolveParams
 export function siemensAlc42(params?: ParamValues): MeshBuilder { return buildAlc42(pickAlcLivery(params)); }
 export function siemensAlc42Lod(params?: ParamValues): MeshBuilder { return alcLod(pickAlcLivery(params)); }
 export function prrGg1(params?: ParamValues): MeshBuilder { return buildGg1(GG1_LIVERIES[resolveParams(GG1_PARAMS, params).livery!]!); }
-/** The GG1 from afar: the hoods' section with their rounded ends, the raised cab over it, the four running gears and the pantographs. */
+/** The GG1 from afar: the hoods' section with their rounded ends, the raised cab over it and the four running gears (no pantograph). */
 export function prrGg1Lod(params?: ParamValues): MeshBuilder {
   const l = GG1_LIVERIES[resolveParams(GG1_PARAMS, params).livery!]!;
   const X = (d: number) => GG1_TIP - d;
@@ -3385,11 +3382,9 @@ export function prrGg1Lod(params?: ParamValues): MeshBuilder {
     front: { tip: tip(false), setback }, rear: { tip: tip(true), setback },
   };
   const cab = GG1_TIP - GG1_CAB_D;
-  const pan = GG1_TIP - GG1_PAN_D;
   const parts: LodPart[] = [
     roofPart(l.body, -cab, cab, GG1_W, GG1_W * GG1_LEAN, GG1_SHELF, GG1_CAB.C),
     ...bogieParts([[GG1_DRIVERS[1]!, 2.9], [-GG1_DRIVERS[1]!, 2.9], [9.28, 1.6], [-9.28, 1.6]], GG1_FOOT),
-    ...pantographParts([pan, -pan], GG1_HOOD, 4.26),
   ];
   return fitUnit({ palette: { ...CARBODY_PALETTE, ...l.palette }, bodies: [body], parts }, 100);
 }
@@ -3409,7 +3404,6 @@ const acelaLodCar = (c: AcelaCar, X: (d: number) => number, cx: number, turned: 
   const T = (x: number) => (turned ? 2 * cx - x : x);
   const parts: LodPart[] = [
     ...bogieParts(acelaTrucks(c).map((d) => [T(X(d)), 2.0, ...(section !== undefined ? [section] : [])] as const) as unknown as ReadonlyArray<readonly [number, number, number?]>, spec.B),
-    ...(isPower(c) ? [{ ...roofPart("pantograph", T(X(17.9)) - 0.8, T(X(17.9)) + 0.8, 0.45, 0.45, spec.C, 5.88, section), optional: 8 }] : []),
   ];
   return { body, parts };
 };

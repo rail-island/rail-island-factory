@@ -147,7 +147,7 @@ over each gap between the end walls, every car on its own two tilting bogies
 train their rubber gangways are left to the bellows and only the 685's
 pantograph is raised (the end cars' fold down). The distant model has the same
 sections and joints, 100 triangles a car and 500 at most (`lodTriangles`), and
-shows the 685's raised pantograph alone. Game properties: 40 t a car, 1,500 kW
+draws no pantograph ([lod.md](lod.md)). Game properties: 40 t a car, 1,500 kW
 for each end car and the 685, so every train has 4,500 kW; 230 km/h. OpenTTD
 presets never include the train.
 

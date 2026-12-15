@@ -23,7 +23,7 @@ import type { GameProperties } from "./design.ts";
 import { Coach, type Box, type Opening, type Pt, type Volume } from "./csdCoachParts.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { LOD_GLASS } from "./lodKit.ts";
-import { bogieParts, coachBody, fitUnit, pantographParts, roofPart, shifted, sideGlass } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, roofPart, shifted, sideGlass } from "./lodUnits.ts";
 import { blockX, EMU_CATALOG, enumParam, pantograph, slopePanel, tractionNumber } from "./emuParts.ts";
 import { bOf, CLASSIC_PALETTE, emuBogie, endBuffers, frontNumber, gangwayEnd, lens, louvre, sb, toB, type CarFrame, type PxBox } from "./emuClassicKit.ts";
 
@@ -308,8 +308,8 @@ function trailer(into?: MeshBuilder): MeshBuilder {
 /**
  * A car of the 470 for distant views (lodUnits.ts): the motor car's raked cab
  * with its windscreen and paint, the trailer's double-deck section with both
- * window rows, the bands, the bogies, the motor car's raised roof over its
- * inner end and its raised rear pantograph.
+ * window rows, the bands, the bogies and the motor car's raised roof over its
+ * inner end (no pantograph).
  */
 export function cd470Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD470_PARAMS, params);
@@ -321,7 +321,7 @@ export function cd470Lod(params?: ParamValues): MeshBuilder {
 /**
  * A car's distant body (lone-car coordinates) and its parts; in the train
  * (`slot`, `section`) the parts are placed by `T` from lone-car x to the
- * train's, only the raised pantograph is kept and the inner ends are hidden.
+ * train's and the inner ends are hidden. No pantograph is drawn from afar.
  */
 function lodCar(unit: Unit470, train?: { T: (x: number) => number; section: number }): { body: UnitBody; parts: LodPart[] } {
   const car = CARS[unit];
@@ -347,8 +347,6 @@ function lodCar(unit: Unit470, train?: { T: (x: number) => number; section: numb
       // the raised roof over the inner end: given up before a colour band
       { ...roofPart("roofGrey", T(X(24.27)), T(X(21.7)), 1.17, 0.6, 4.1, 4.7, train?.section), optional: 45 },
       roofPart("roofGrey", T(X(7.6)), T(X(5.8)), 0.4, 0.4, 4.1, 4.4, train?.section),
-      // the train keeps each motor car's raised pantograph alone (the first of the list is drawn raised)
-      ...(train ? pantographParts([T(X(20.4))], 4.1, 4.3, { section: train.section }) : pantographParts([X(20.4), X(2.8)], 4.1, 4.3)),
     ],
   };
 }

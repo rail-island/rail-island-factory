@@ -33,7 +33,10 @@ lives in the workshop until somebody confirms it.
   The 20 Dutch trains (2026-11): the Mat '46, Mat '54, Plan V, DE-I, ICM, VIRM, DDZ, SGM,
   SLT, SNG, ICNG, Flirt and Fyra V250, the 1100, 1200, 1300, 1600 / 1700, 2200 and 3700
   and the ICR coach (docs/models/netherlands-trains.md). The Chinese and Dutch trams stay
-  drafts.
+  drafts, and so do the 20 further Chinese trains (2026-11): the Fuxing CR300AF, CR300BF,
+  CR450AF and CR450BF, the CRH380B, CRH380CL and CRH380D, the CRH1A, CRH1E, CRH2E, CRH2G,
+  CRH3A, CRH5G and CRH6F, the DJJ1 Blue Arrow and DJJ2 China Star, the HXD2, HXD3C, SS4
+  and DF8B (docs/models/china-trains.md).
   The 20 Spanish trains of the detail pass (2026-11): the AVE S-100, S-102, S-103 and S-106,
   the Alvia S-130 and S-120, the Talgo III, the Civia, 446, 440 and 592, Iryo's S-109, the
   354, 252, 269, 277, 319 and 333, and the 141F and 242F (docs/models/spain-trains.md).
@@ -43,6 +46,12 @@ lives in the workshop until somebody confirms it.
   Wagons-Lits coaches (docs/models/france-trains.md).
   The three primary industries of the supply chain (2026-11): the farm, the mine and the
   logging camp (docs/models/industry.md, docs/models/traffic.md).
+  The Czech, Austrian and remaining Chinese draft trains (2026-12, 55 models): every rail
+  vehicle filed under Czechia, Austria or China that was still a draft - locomotives, units,
+  coaches, wagons and the Prague metro (docs/models/czech-modern-trains.md,
+  docs/models/austria-trains.md, docs/models/china-trains.md). Their trams stay drafts.
+  The Irisbus Citelis (12M / 18M) and the MTR Airport Express (2026-12,
+  docs/models/mtr-airport-express.md).
 - **A new model starts as a draft**: nothing to do when adding one. It reaches the
   game only once confirmed.
 - **Confirming** a model is adding its id to `ids` in `catalogModels.json` (sorted). Do it
@@ -72,10 +81,10 @@ draft: OpenTTD is not the game.
 
 The listing opens on the **catalog**: only confirmed models, with the app bar reading
 "Rail Island Catalog". A **Catalog | Workshop** switch above the search box (each with
-its count) moves to the **workshop**, `?section=workshop` in the URL, which lists only
+its count) moves to the **workshop**, `#section=workshop` in the URL (its list `noindex`, [seo-pages.md](seo-pages.md)), which lists only
 the drafts and reads "Rail Island Workshop", with a note that drafts are not exported
 to the game. The chips, the country row, the search and the totals all work within the
-section. A third tab, **Chains** (`?section=chains`), draws the supply chain of both
+section. A third tab, **Chains** (`#section=chains`), draws the supply chain of both
 lists, its draft designs marked ([chains.md](chains.md)).
 
 A model page belongs to its model's section, whatever the URL says: a draft linked to

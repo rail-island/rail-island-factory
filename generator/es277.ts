@@ -44,7 +44,7 @@ import { lettering, letteringWidth, tubeX, type Band } from "./cd163.ts";
 import { block, side } from "./vehicleParts.ts";
 import { enumParam } from "./emuParts.ts";
 import { letters, wordWidth } from "./letters.ts";
-import { LOD_GLASS, fitLod, lodBogie, lodPantograph, lodSideBox, type LodPart, type LodShell } from "./lodKit.ts";
+import { LOD_GLASS, fitLod, lodBogie, lodSideBox, type LodPart, type LodShell } from "./lodKit.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
 type Pt = readonly [number, number];
@@ -638,7 +638,7 @@ export function renfe277(v?: ParamValues): MeshBuilder {
 
 // --- the distant model ----------------------------------------------------------------------
 
-/** The distant model: the body and the two noses as shells, the noses' skirts, the bogies and the raised pantograph. */
+/** The distant model: the body and the two noses as shells, the noses' skirts and the bogies (no pantograph). */
 export function renfe277Lod(v?: ParamValues): MeshBuilder {
   const l = liveryOf(v);
   const body: LodShell = {
@@ -658,7 +658,6 @@ export function renfe277Lod(v?: ParamValues): MeshBuilder {
   });
   const parts: LodPart[] = [
     { draw: (m) => m.scope("running gear", () => { for (const xc of BOGIE_X) lodBogie(m, xc, 2.2 + WHEEL_R + 0.2, YB); }) },
-    { draw: (m) => m.scope("raised pantograph", () => lodPantograph(m, { x: PANTO_X[0], roofY: CROWN, baseY: PANTO_BASE, h: 1, raised: true })) },
     { optional: 20, draw: (m) => m.scope("beams", () => {
       lodSideBox(m, l.beam, [[NF, 1.0], [9.82, 1.0], [9.82, 1.38], [NF, 1.38]], -1.42, 1.42);
       lodSideBox(m, l.beam, [[-9.82, 1.0], [-NF, 1.0], [-NF, 1.38], [-9.82, 1.38]], -1.42, 1.42);

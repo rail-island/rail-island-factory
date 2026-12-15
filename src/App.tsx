@@ -3,14 +3,14 @@
 // a narrow one, or a row of variant thumbnails per model; a search box, and a
 // model page with an interactive 3D preview.
 //
-// All of its state is the URL - the page in its path, the rest in its query string
-// (catalogQuery.ts parseView) - so the browser's back button walks it and a model or
+// All of its state is the URL - the page in its path (with a model's variant in the
+// query), the list state after the `#` (catalogQuery.ts parseView, viewUrl) - so the browser's back button walks it and a model or
 // a category can be linked to. Every model, category and chip is a real link
 // (Link.tsx), and the document head follows the view (pageMeta.ts,
 // docs/site/seo-pages.md).
 
 import { For, Match, Show, Switch, createEffect, createMemo, createResource, createSignal, onCleanup, onMount } from "solid-js";
-import { COLUMNS, GROUPS, NO_CHIPS, OPENTTD_PATH, SECTIONS, chipLabel, chipMatches, chipRows, chipSlug, countryChips, linkUrl, parseView, prepareRows, queryRows, sectionHeading, sectionLabel, sectionOf, sectionRows, shownId, viewUrl, type Column, type Row, type Section, type ViewState } from "./catalogQuery";
+import { COLUMNS, GROUPS, NO_CHIPS, OPENTTD_PATH, SECTIONS, chipLabel, chipMatches, chipRows, chipSlug, countryChips, linkUrl, listIndexable, parseView, prepareRows, queryRows, sectionHeading, sectionLabel, sectionOf, sectionRows, shownId, viewUrl, type Column, type Row, type Section, type ViewState } from "./catalogQuery";
 import { SITE_URL, categoryMeta, categoryTree, countryMeta, homeMeta, listIntro, makerMeta, modelMeta, openttdMeta, type PageMeta } from "./pageMeta";
 import { Link } from "./Link";
 import type { ModelCatalog } from "../generator/catalog.ts";
@@ -24,12 +24,11 @@ import { chainGraph, nodeCards, sameChainInput } from "./chains";
 import { EMPTY_EXPORT, addEntry, entryFor, hasEntry, loadExport, saveExport, type ExportState } from "./exportList";
 import logoUrl from "./rail-island-logo.webp";
 
-/** Where the "Add your model" link goes: the repository's README, written for a first-time contributor. */
-const ADD_MODEL_URL = "https://github.com/rail-island/rail-island-factory#readme";
-/** Where the Rail Island logo in the app bar goes: the game itself. */
+/** Where the app bar's "Play now" button goes: the game itself. */
 const PLAY_URL = "https://play.railisland.com";
-/** The footer's links: the game's home page and this repository. */
+/** Where the footer's home link goes: the game's home page. (The app bar's logo opens the factory's own home.) */
 const HOME_URL = "https://www.railisland.com";
+/** The footer's link to this repository. */
 const REPO_URL = "https://github.com/rail-island/rail-island-factory";
 
 async function loadCatalog(): Promise<Row[]> {
@@ -43,13 +42,15 @@ async function loadCatalog(): Promise<Row[]> {
 
 export function App() {
   const [rows, { mutate }] = createResource(loadCatalog);
-  const [view, setView] = createSignal<ViewState>(parseView(location.search, location.pathname));
+  const [view, setView] = createSignal<ViewState>(parseView(location.search, location.pathname, location.hash));
   const [wide, setWide] = createSignal(true);
   // The export list (exportList.ts): read from storage once the catalog lands, written back on every change.
   const [exportState, setExportState] = createSignal<ExportState>(EMPTY_EXPORT);
   const [exportLoaded, setExportLoaded] = createSignal(false);
   const [exportDropped, setExportDropped] = createSignal(0);
   const [exportOpen, setExportOpen] = createSignal(false);
+  /** The app bar's Export button: only once the list holds something, or while its panel is open. */
+  const exportShown = () => exportLoaded() && (exportState().entries.length > 0 || exportOpen());
   createEffect(() => {
     const list = rows();
     if (!list || exportLoaded()) return;
@@ -67,14 +68,17 @@ export function App() {
     const sync = () => setWide(mq.matches);
     sync();
     mq.addEventListener("change", sync);
-    // An old all-query link (`/?model=...`, `/?cat=...`) becomes its path form in place.
-    const here = `${location.pathname}${location.search}`;
+    // An old link (`/?model=...`, `/?cat=...`, `/model/x/?openttd=1`) becomes its path and fragment form in place.
+    const here = `${location.pathname}${location.search}${location.hash}`;
     if (viewUrl(view()) !== here) history.replaceState(null, "", viewUrl(view()));
-    const onPop = () => show(parseView(location.search, location.pathname));
+    // Back and Forward, and a fragment edited by hand
+    const onPop = () => show(parseView(location.search, location.pathname, location.hash));
     window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onPop);
     onCleanup(() => {
       mq.removeEventListener("change", sync);
       window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onPop);
     });
   });
 
@@ -207,6 +211,9 @@ export function App() {
     return listPage() ?? homeMeta();
   });
   createEffect(() => applyMeta(meta()));
+  // The Workshop's drafts and the Chains tab are not search results: their lists ask
+  // not to be indexed, as a draft's own page does (docs/site/seo-pages.md).
+  createEffect(() => setNoindex(!open() && !listIndexable(section())));
   /** Open the page at a site path (a fact's link: a maker's, a country's or the OpenTTD page), as a new history entry. */
   const goPath = (path: string) => {
     const next = parseView("", path);
@@ -266,9 +273,9 @@ export function App() {
   return (
     <div class="factory" classList={{ "factory--detail": !!open() }}>
       <header class="factory-bar">
-        <a class="factory-bar__logo" href={PLAY_URL} target="_blank" rel="noopener" title="Play Rail Island">
-          <img src={logoUrl} alt="Rail Island" width="40" height="40" />
-        </a>
+        <Link class="factory-bar__logo" href="/" onNavigate={() => goPath("/")} title="Rail Island Factory home">
+          <img src={logoUrl} alt="Rail Island Factory home" width="40" height="40" />
+        </Link>
         {open() ? (
           <Link class="factory-btn factory-bar__back" href={hrefOf(closePatch())} onNavigate={onClose} aria-label="Back to the list">
             &larr;
@@ -276,25 +283,36 @@ export function App() {
         ) : null}
         <h1 class="factory-bar__title">{open()?.title ?? sectionHeading(section())}</h1>
         <Show when={open() && shownId(open()!)}>{(id) => <span class="factory-muted factory-bar__sub">{id()}</span>}</Show>
-        {/* on a phone both buttons shrink to their icons (factory.css), the export keeping its count */}
-        <a class="factory-bar__add" href={ADD_MODEL_URL} target="_blank" rel="noopener" aria-label="Add your model" title="Add your model">
-          <PlusIcon />
-          <span class="factory-bar__label">Add your model</span>
-        </a>
-        <button
-          type="button"
-          class="factory-bar__export"
-          classList={{ "factory-bar__export--on": exportOpen() }}
-          aria-pressed={exportOpen()}
-          aria-label={`Export (${exportState().entries.length})`}
-          title="Export"
-          disabled={!exportLoaded()}
-          onClick={() => setExportOpen(!exportOpen())}
+        {/* The Export button shows only while the export list holds something (or its panel is open).
+            Without it, Play now is the bar's one large call with its label even on a phone; beside it,
+            Play now turns compact and on a phone both shrink to their icons (factory.css). */}
+        <a
+          class="factory-bar__play"
+          classList={{ "factory-bar__play--compact": exportShown() }}
+          href={PLAY_URL}
+          target="_blank"
+          rel="noopener"
+          aria-label="Play now"
+          title="Play Rail Island"
         >
-          <ExportIcon />
-          <span class="factory-bar__label">Export</span>
-          <span class="factory-bar__count">{exportState().entries.length}</span>
-        </button>
+          <PlayIcon />
+          <span class="factory-bar__label">Play now</span>
+        </a>
+        <Show when={exportShown()}>
+          <button
+            type="button"
+            class="factory-bar__export"
+            classList={{ "factory-bar__export--on": exportOpen() }}
+            aria-pressed={exportOpen()}
+            aria-label={`Export (${exportState().entries.length})`}
+            title="Export"
+            onClick={() => setExportOpen(!exportOpen())}
+          >
+            <ExportIcon />
+            <span class="factory-bar__label">Export</span>
+            <span class="factory-bar__count">{exportState().entries.length}</span>
+          </button>
+        </Show>
       </header>
       <main class="factory-main">
         <Switch>
@@ -463,7 +481,7 @@ export function App() {
       <footer class="factory-footer">
         {/* the site's own OpenTTD page (docs/site/seo-pages.md): every vehicle a GRF can hold */}
         <Link href={OPENTTD_PATH} onNavigate={() => goPath(OPENTTD_PATH)}>
-          Vehicles for OpenTTD
+          OpenTTD NewGRF vehicles
         </Link>
         <span aria-hidden="true">&middot;</span>
         <a href={HOME_URL} target="_blank" rel="noopener">
@@ -488,11 +506,11 @@ export function App() {
   );
 }
 
-/** The app bar's "Add your model" icon: a plus. */
-function PlusIcon() {
+/** The app bar's "Play now" icon: a play triangle. */
+function PlayIcon() {
   return (
     <svg class="factory-bar__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
     </svg>
   );
 }
@@ -513,6 +531,21 @@ function Chip(props: { label: string; on: boolean; href: string; onPick: () => v
       {props.label}
     </Link>
   );
+}
+
+/** The robots tag the app adds (setNoindex); a prerendered page's own tag is never touched. */
+const APP_ROBOTS = "meta[name=\"robots\"][data-app]";
+
+/** Ask search engines not to index the view, or withdraw that request. */
+function setNoindex(on: boolean) {
+  const tag = document.querySelector(APP_ROBOTS);
+  if (on && !tag) {
+    const m = document.createElement("meta");
+    m.name = "robots";
+    m.content = "noindex";
+    m.setAttribute("data-app", "");
+    document.head.appendChild(m);
+  } else if (!on) tag?.remove();
 }
 
 /** Write a page's title, description and canonical URL into the document head. */

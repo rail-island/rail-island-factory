@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { DIESEL_LOCOS } from "../generator/dieselLocos.ts";
 import { CD750_LIVERIES, CD750_NUMBER } from "../generator/cd750.ts";
+import { CD_CARGO_7537_NUMBER } from "../generator/cdCargo7537.ts";
+import { findCoplanarOverlaps } from "../generator/coplanar.ts";
 import { CD749_LIVERIES, CD749_NUMBER } from "../generator/cd749.ts";
 import { CD781_LIVERIES, CD781_NUMBER } from "../generator/cd781.ts";
 import { CD771_LIVERIES, CD771_NUMBER } from "../generator/cd771.ts";
@@ -50,7 +52,7 @@ describe("Czech mainline diesel locomotives", () => {
     expect(DIESEL_LOCOS.map((d) => d.id)).toEqual(["proc-vehicle-cd-750", "proc-vehicle-cd-749", "proc-vehicle-cd-781", "proc-vehicle-csd-t679-0", "proc-vehicle-csd-t499", "proc-vehicle-cd-771"]);
     expect(DIESEL_LOCOS.map((d) => d.title)).toEqual(["CD 750 / 753 / 754 Brejlovec", "CD 749 Bardotka", "CD 781 Sergej", "CSD T 679.0 Pomeranc", "CSD T 499.0 / CD 759 Kyklop", "CD 770 / 771 Cmelak"]);
     expect(design("proc-vehicle-cd-750").params![0]).toMatchObject({ name: "livery", default: "cd750" });
-    expect(design("proc-vehicle-cd-750").params![0]!.values.map((v) => v.value)).toEqual(["cd750", "cd750No308", "cd753", "cd754", "cd754No013", "cd754Blue"]);
+    expect(design("proc-vehicle-cd-750").params![0]!.values.map((v) => v.value)).toEqual(["cd750", "cd750No308", "cd753", "cd754", "cd754No013", "cd754Blue", "cdCargo7537"]);
     expect(design("proc-vehicle-cd-749").params![0]).toMatchObject({ name: "livery", default: "cd749" });
     expect(design("proc-vehicle-cd-749").params![0]!.values.map((v) => v.value)).toEqual(["cd749", "cd749No264", "cd749No121"]);
     expect(design("proc-vehicle-cd-781").params![0]!.values.map((v) => v.value)).toEqual(["cd781", "cd781No462"]);
@@ -115,6 +117,25 @@ describe("Czech mainline diesel locomotives", () => {
       expect(Math.max(...lx) - Math.min(...lx), livery).toBeCloseTo(16.54, 2);
       expect(CD750_LIVERIES[livery as keyof typeof CD750_LIVERIES].body, livery).toBe("brejlovec");
     }
+  }, 120_000);
+
+  it("builds the CD Cargo 753.7 value: 16.66 m over its square buffers, in the envelope and budget, the 750's bogies, CD Cargo paint", () => {
+    const { mesh, tris } = built("proc-vehicle-cd-750", { livery: "cdCargo7537" });
+    const xs = tris.flatMap((t) => t.p.map((p) => p[0])), ys = tris.flatMap((t) => t.p.map((p) => p[1])), zs = tris.flatMap((t) => t.p.map((p) => p[2]));
+    expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(16.66, 2);
+    expect(Math.min(...ys)).toBeCloseTo(0, 5);
+    expect(Math.max(...ys)).toBeLessThanOrEqual(4.7);
+    expect(Math.max(...zs) - Math.min(...zs)).toBeLessThanOrEqual(3.1);
+    expect(tris.length).toBeLessThanOrEqual(16_000);
+    expect(findCoplanarOverlaps(mesh.toGlb("test"))).toEqual([]);
+    expect(mesh.rig?.supports?.map((s) => s.x)).toEqual([-4.5, 4.5]);
+    const mats = new Set(tris.map((t) => t.material));
+    for (const m of ["cargoBlue", "navy", "surround", "frameGrey"]) expect(mats, m).toContain(m);
+    expect(validNumber(CD_CARGO_7537_NUMBER)).toBe(true);
+    expect(CD_CARGO_7537_NUMBER).toBe("753 762-4");
+    const lod = design("proc-vehicle-cd-750").buildLod({ livery: "cdCargo7537" });
+    expect(lod.triangleCount()).toBeLessThanOrEqual(100);
+    expect(findCoplanarOverlaps(lod.toGlb("test"))).toEqual([]);
   }, 120_000);
 
   it("paints the Bardotka liveries in their photographed colours", () => {

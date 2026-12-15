@@ -26,6 +26,8 @@ const CD_750_GAME: GameProperties = {
     { params: { livery: "cd754No013" }, power: 1470 },
     { params: { livery: "cd754" }, power: 1470 },
     { params: { livery: "cd754Blue" }, power: 1470 },
+    // the CZ LOKO rebuild: a 1,455 kW Caterpillar 3512, 72 t (atlaslokomotiv.net)
+    { params: { livery: "cdCargo7537" }, weight: 72, power: 1455 },
   ],
 };
 

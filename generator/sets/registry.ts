@@ -13,11 +13,11 @@
 // No node: imports: the site may import types from here.
 
 /** The collection kinds of the game (its Rewards.ts StructureKind). */
-export type StructureKind = "station" | "bridge" | "busStop" | "roadStation" | "cableCarStation" | "airport" | "port" | "dam";
+export type StructureKind = "station" | "bridge" | "busStop" | "roadStation" | "cableCarStation" | "airport" | "port" | "dam" | "platform" | "cityWall";
 
 export type SetName =
   | "blockType" | "busStop" | "cableCarStation" | "port" | "airport" | "decoration" | "tunnelPortal"
-  | "railType" | "roadType" | "dam" | "station" | "roadStation" | "bridge" | "catenaryStyle";
+  | "railType" | "roadType" | "dam" | "station" | "roadStation" | "bridge" | "catenaryStyle" | "platform" | "cityWall";
 
 /** One type of a set: the id saved maps store, its English name and description. */
 export interface SetType {
@@ -342,6 +342,42 @@ export const SETS: readonly SetDef[] = [
         description: "Lattice masts with cantilever arms, and portals over several tracks." },
       { id: "tram_pole", label: "Tram poles",
         description: "Slim poles with bracket arms and span wires over the street." },
+    ],
+  },
+  {
+    set: "platform",
+    collectible: "platform",
+    phase: 8,
+    landed: true,
+    defaultId: "concrete",
+    retired: {},
+    types: [
+      { id: "concrete", label: "Concrete platform",
+        description: "A bare concrete platform with a coping, safety line, lamps and benches, laid along any track." },
+      { id: "canopy", label: "Steel canopy platform",
+        description: "A concrete platform with a flat steel canopy over its middle on a row of columns." },
+      { id: "heritage", label: "Heritage platform",
+        description: "A brick-paved platform under a timber canopy on cast-iron posts, with a dagger-board valance and hanging lamps." },
+      { id: "glass_shelters", label: "Glass shelter platform",
+        description: "A modern platform with glazed waiting shelters and tall lamps along its middle." },
+    ],
+  },
+  {
+    set: "cityWall",
+    collectible: "cityWall",
+    phase: 8,
+    landed: true,
+    defaultId: "stone_medieval",
+    retired: {},
+    types: [
+      { id: "stone_medieval", label: "Medieval Stone Wall",
+        description: "A crenellated stone curtain with a wall-walk, square or round towers and an arched gatehouse." },
+      { id: "brick_town", label: "Brick Town Wall",
+        description: "A gothic brick wall with white blind niches, brick towers under tall roofs and a gate tower." },
+      { id: "palisade", label: "Wooden Palisade",
+        description: "A stockade of sharpened logs with timber watchtowers and a timber gate under a lintel." },
+      { id: "garden_wall", label: "Garden Wall",
+        description: "A low stone or plastered wall with piers and a coping, and a gateway between two taller piers." },
     ],
   },
 ];

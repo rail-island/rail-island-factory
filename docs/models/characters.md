@@ -1,13 +1,14 @@
 # Characters
 
-**Covers** - the characters the game's walk mode moves: the avatar `proc-char-avatar`, its
-looks (parameters and the ten presets), the four animals (`proc-char-dog`, `-cat`, `-pig`,
+**Covers** - the characters the game moves itself: the avatar `proc-char-avatar`, its
+looks (parameters and the ten presets), the crowd figure `proc-char-passenger` and its eight
+looks, the four animals (`proc-char-dog`, `-cat`, `-pig`,
 `-elephant`), their frame and measures, the posable parts and their pivots, the six clips (`idle`, `walk`, `run`,
 `jump`, `fall`, `sit`) with their drives, durations and paces, the foot contact the clips are
 solved for, the seat height, the low detail, `characters.meta.json`, the site's motion buttons
 and the tests.
 **Code** - `generator/characters.ts` (`avatar`, `avatarLod`, `AVATAR`, `AVATAR_SEAT_HEIGHT`,
-`AVATAR_PARAMS`, `AVATAR_PRESETS`, `CHARACTERS`), `generator/animals.ts` (`ANIMALS`,
+`AVATAR_PARAMS`, `AVATAR_PRESETS`, `passenger`, `passengerLod`, `PASSENGER_PARAMS`, `PASSENGER_LOOKS`, `CHARACTERS`), `generator/animals.ts` (`ANIMALS`,
 `ANIMAL_PARTS`, `dog` ... `elephantLod`), `generator/characterKit.ts`, `generator/design.ts`
 (`CharacterPreset`), `generator/design.ts` (`CharacterProperties`), `generator/catalog.ts`
 (`exportCharacterMeta`, `CHARACTERS_META_FILE`, `sceneryOf`), `generator/generate.ts`
@@ -24,7 +25,7 @@ places on a map or offers in a picker: its walk mode shows it and moves it. Ids 
 `proc-char-<name>` and permanent like every model id. A character's title is exported game
 text in all 14 languages (`model.<id>`, [text.md](text.md)). It is listed only in
 `characters.meta.json`, never in the building, village, vehicle or prop metas. The avatar is
-listed first, then the four animals.
+listed first, then the crowd figure, then the four animals.
 
 ## The avatar
 
@@ -124,6 +125,27 @@ shins - in the rest pose, 92 triangles, under the 100-triangle budget of an ordi
 ([lod.md](lod.md)). Like every low detail it is one static mesh: no parts and no clips, so a
 distant avatar stands still; a consumer animates the full model.
 
+## The crowd figure
+
+`proc-char-passenger`, title "Passenger figure": the person the game draws by the hundred on
+its platforms and stops - waiting, walking in from an exit, boarding through the open doors
+and walking out after getting off (the game's `docs/rendering/passenger-crowds.md`). It is the
+avatar's skeleton and drawing - the same frame, measures, parts and pivots - in one of eight
+fixed looks, so it stands beside an avatar as one of the crowd.
+
+- **One parameter**, `look` (`PASSENGER_PARAMS`): `commuter` (the default), `business`,
+  `student`, `traveller`, `tourist`, `pensioner`, `hiker`, `shopper`. Each is a set of the
+  avatar's parameter values (`PASSENGER_LOOKS`): hair, headwear, bag, body, clothing and
+  colours, so every look is a different figure, not only a different colour. The game picks a
+  figure's look from its crowd seed; nothing stores it.
+- **Two clips**, the avatar's `idle` and `walk` with their drives and paces (`addClips` with a
+  filter): a crowd stands and walks; it never runs, jumps, falls or sits.
+- **Budget**: 354 - 442 triangles a look (at most 450, `test/characters.test.ts`), the
+  avatar's own drawing; the hat of the pensioner reaches 1.95 m.
+- **Far level** (`passengerLod`): five plain boxes - the head, the torso, the arms down its
+  sides as one block and the two legs - 50 triangles, static, in the look's colours.
+- **Seat**: the avatar's, so the meta entry is complete; the game seats nobody in v1.
+
 ## The animals
 
 `generator/animals.ts`: a dog, a cat, a pig and an elephant, each its own design
@@ -172,6 +194,7 @@ like a vehicle; `params` when the design has any) - plus `character`:
 }
 ```
 
+The crowd figure's entry carries its `look` parameter and `clips: ["idle", "walk"]`, no presets.
 A character with presets (the avatar) also carries `character.presets`:
 `[{ id, title, nameGender, params }]`, each preset's `params` with every parameter resolved,
 so the game can store a full look. Its `params` (the enum parameters) are in the entry like any
@@ -194,6 +217,8 @@ and puts one button per clip over the preview - Idle, Walk, Run, Jump, Fall, Sit
 ## Tests
 
 `test/characters.test.ts`: every character in no other family or meta and its title exported;
+the crowd figure's eight exported looks, each a different figure with only idle and walk, inside
+its budgets, its feet on the ground through the walk, and its meta entry;
 the presets resolving with their exported titles and name genders; every preset and every
 shape value on the default look keeping the skeleton, the budgets, no z-fighting and its feet
 on the ground through every clip; each animal in every coat in the height class and its

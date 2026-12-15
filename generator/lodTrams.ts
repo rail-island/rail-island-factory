@@ -13,12 +13,12 @@
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import {
-  fitLod, lerp, lodBands, lodBogie, lodPantograph, lodPolygon, lodRod, lodRoofBox, lodSideBox, simplifyTable, windowBands, LOD_GLASS,
+  fitLod, lerp, lodBands, lodBogie, lodRoofBox, lodSideBox, simplifyTable, windowBands, LOD_GLASS,
   type LodBand, type LodEnd, type LodPart, type LodRect, type LodSections, type LodShell, type Table,
 } from "./lodKit.ts";
 import { COACH_PALETTE, px, sectionHalf, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { fpx, mirror, type PxBox } from "./csdCoaches.ts";
-import { knee, Tram, TRAM_PALETTE, type SourceVolume, type TramMap } from "./tramKit.ts";
+import { Tram, TRAM_PALETTE, type SourceVolume, type TramMap } from "./tramKit.ts";
 import type { LiveryCoachSpec } from "./liveryCoach.ts";
 
 // --- reading a volume ---------------------------------------------------------------------
@@ -103,30 +103,6 @@ export function volumeShell(v: Volume, opts: { X?: (x: number) => number; y0?: n
 const glazed = (bands: ReadonlyArray<readonly [number, number, string]>, glass: readonly string[], y0: number, y1: number): LodBand[] =>
   lodBands(bands.map(([a, b, mat]): LodBand => [a, b, glass.includes(mat) ? LOD_GLASS : mat]), y0, y1);
 
-/** The bar of a pantograph's collector at height y over x: two sloped walls across z (4 triangles). */
-function collector(m: MeshBuilder, mat: string, x: number, y: number, half: number): void {
-  const [a, b, c]: Array<[number, number]> = [[x - 0.15, y - 0.02], [x + 0.15, y - 0.02], [x, y + 0.07]];
-  for (const [p, q, nx] of [[b, c, 1], [c, a, -1]] as const) lodPolygon(m, mat, [[p[0], p[1], -half], [q[0], q[1], -half], [q[0], q[1], half], [p[0], p[1], half]], [nx, 1, 0]);
-}
-
-/**
- * A raised diamond pantograph from afar: both frames' lower and upper arms as
- * rods to the knees the full model finds (tramKit.ts `diamond`), and the
- * collector bar; 20 triangles.
- */
-export function lodDiamond(m: MeshBuilder, p: { x: number; roof: number; head: number; reach?: number; bow?: number; mat?: string }): void {
-  const mat = p.mat ?? "pantograph";
-  const base = p.roof + 0.22, bx = 0.5, hx = 0.14, reach = p.reach ?? 1.2;
-  const lower = Math.hypot(reach - bx, 1.1), upper = Math.hypot(reach - hx, 1.1);
-  const lift = p.head - base - 0.1;
-  const k = knee([bx, 0], lower, [hx, lift], upper, -1);
-  for (const d of [-1, 1]) {
-    lodRod(m, mat, [p.x + d * bx, p.roof - 0.02, 0], [p.x + d * k[0], base + k[1], 0], 0.07);
-    lodRod(m, mat, [p.x + d * k[0], base + k[1], 0], [p.x + d * hx, base + lift, 0], 0.05);
-  }
-  collector(m, mat, p.x, base + lift + 0.03, p.bow ?? 0.85); // its ridge at head, as the full collector's carbon
-}
-
 // --- the trams ------------------------------------------------------------------------------
 
 type Band = [number, number, string];
@@ -151,14 +127,10 @@ export interface TramLodSpec {
   windows: { right: PxBox[]; left: PxBox[] };
   /** Roof boxes: source x and y ranges, half width; `optional` ones give way first. */
   roofBoxes: Array<{ x: [number, number]; y: [number, number]; half: number; optional?: boolean }>;
-  /** Pantographs at source x: a diamond (its knees `reach` out), or a single arm hinged at `x` with its head over `head`. */
-  pantographs: Array<{ kind: "diamond"; x: number; reach?: number; raised: boolean } | { kind: "single"; x: number; head: number; raised: boolean }>;
   /** Bogies: source x, wheelbase (m), wheel radius, top (source y) and the section that carries them. */
   bogies: Array<{ x: number; wb: number; r: number; top: number; section?: number }>;
   /** An articulated tram's joints, as trams.ts hands them to `articulate`: hinge height (source), bellows profile (Factory), bend limit. */
   joint?: { hingeY: number; profile: Array<[number, number]>; maxBendDeg: number };
-  /** The raised collector's height (TRAM_WIRE). */
-  wire: number;
 }
 
 /** The LOD sections of an articulated tram: the pivots and bellows `articulate` (tramKit.ts) gives the full model. */
@@ -176,9 +148,8 @@ export function tramSections(t: Tram, bodies: Array<[number, number]>, joint: No
  * A tram from afar: every body (section) one shell, its cab ends rounded from
  * the XML plan and elevation and painted in the cab bands (the windscreen in
  * LOD glass), its joint ends flat and hidden by the bellows; the side windows
- * as bands; roof boxes, the raised pantograph (a second one folded, optional)
- * and the bogies as dark blocks; an articulated tram keeps its sections and
- * bellows as the full rig's nodes.
+ * as bands; roof boxes and the bogies as dark blocks (no pantograph); an
+ * articulated tram keeps its sections and bellows as the full rig's nodes.
  */
 export function tramLod(spec: TramLodSpec, budget: number): MeshBuilder {
   const t = new Tram(spec.palette, spec.map);
@@ -226,18 +197,6 @@ export function tramLod(spec: TramLodSpec, budget: number): MeshBuilder {
       section: sectionOf((r.x[0] + r.x[1]) / 2),
       ...(r.optional ? { optional: 10 + (r.x[1] - r.x[0]) } : {}),
       draw: (m) => m.scope("roof equipment", () => lodRoofBox(m, "roofBox", t.fx(r.x[1]), t.fx(r.x[0]), r.half, r.half - 0.05, crown - 0.01, t.fy(r.y[1]))),
-    })),
-    ...spec.pantographs.map((p): LodPart => ({
-      section: sectionOf(p.x),
-      ...(p.raised ? {} : { optional: 0 }),
-      draw: (m) => m.scope(p.raised ? "raised pantograph" : "folded pantograph", () => {
-        if (!p.raised) lodPantograph(m, { x: t.fx(p.x), roofY: crown, baseY: crown + 0.2, h: 1, raised: false, raisedTop: spec.wire });
-        else if (p.kind === "diamond") lodDiamond(m, { x: t.fx(p.x), roof: crown, head: spec.wire, ...(p.reach ? { reach: p.reach } : {}) });
-        else {
-          // the single arm: its hinge half a metre toward +x of the base's centre, the knee toward -x
-          lodPantograph(m, { x: t.fx(p.x) - 0.5, roofY: crown, baseY: crown + 0.2, h: 1, raised: true, raisedTop: spec.wire, lower: 1.45, upper: 1.6, halfHead: 0.8 });
-        }
-      }),
     })),
   ];
   return fitLod({

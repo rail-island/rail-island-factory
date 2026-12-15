@@ -24,7 +24,7 @@ import { block, side } from "./vehicleParts.ts";
 import { centreCoupler, EMU_CATALOG, enumParam, pantograph, slopePanel } from "./emuParts.ts";
 import { bOf, roofBox, sideBox, spacedLetters, unitBogie, type PxBox, type SideMap } from "./unitParts.ts";
 import { LOD_GLASS } from "./lodKit.ts";
-import { bogieParts, coachBody, fitUnit, pantographParts, roofPart, shiftBody, skirtParts, turnBody, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, roofPart, shiftBody, skirtParts, turnBody, type UnitBody } from "./lodUnits.ts";
 import { articulate } from "./tramKit.ts";
 import type { LodPart, LodSections } from "./lodKit.ts";
 
@@ -168,8 +168,8 @@ export function ice1Lod(params?: ParamValues, variant: Ice1Variant = {}): MeshBu
  * A car of the ICE 1 for distant views: the power car's long sloping nose with
  * its windscreen, the bodies' sections and the red and pink band, the coaches'
  * dark window band and the restaurant's raised roof, the skirts between and
- * beyond the bogies, the bogies, the power car's roof hatches and its raised
- * pantograph. Centred on x = 0 facing +X; in a train (`place`) moved to its
+ * beyond the bogies, the bogies and the power car's roof hatches (no
+ * pantograph). Centred on x = 0 facing +X; in a train (`place`) moved to its
  * centre cx, turned there when `turned`, in its section with its inner ends
  * hidden under the bellows and an intermediate car's bogies the first to give way.
  */
@@ -190,10 +190,7 @@ export function ice1CarLod(unit: Ice1Unit, ice2 = false, place?: { cx: number; t
   const parts: LodPart[] = [
     ...(place && !power ? running.map((q) => ({ ...q, optional: 5 })) : running),
     ...skirtParts((v.bottom ?? []).map(([b, y]): Pt => [T(b - centre), y]), 0.5, 1.5 * L.kZ - 0.02, "skirt"),
-    ...(power ? [
-      roofPart("roofGrey", T(X(14.5)), T(X(3.6)), 0.7, 0.65, 3.78, 3.84),
-      ...pantographParts([T(X(17.4))], 3.83, 4.05),
-    ] : []),
+    ...(power ? [roofPart("roofGrey", T(X(14.5)), T(X(3.6)), 0.7, 0.65, 3.78, 3.84)] : []),
   ];
   if (!place) return { body, parts };
   const inner: UnitBody = { ...body, rear: { ...body.rear, hidden: true }, ...(power ? {} : { front: { ...body.front, hidden: true } }), section: place.section };

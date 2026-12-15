@@ -13,7 +13,7 @@ import { DESIGNS, buildExport } from "../generator/generate";
 import { CATALOG_IDS, isDraft, unknownCatalogIds } from "../generator/workshop";
 import { MODEL_LINKS, linkTableProblems, linksOf } from "../generator/linkTable";
 import { sitePages } from "../generator/sitePages";
-import { parseView, prepareRows, sectionHeading, sectionRows, viewUrl } from "../src/catalogQuery";
+import { listIndexable, parseView, prepareRows, sectionHeading, sectionRows, viewUrl } from "../src/catalogQuery";
 import { readStoredFacts } from "../generator/buildCache";
 
 const CONFIRMED = "proc-vehicle-cd-150";
@@ -92,9 +92,17 @@ describe("the site's sections", () => {
   });
 
   it("round-trips the workshop in the URL, the catalog being the bare one", () => {
-    expect(viewUrl(parseView("?section=workshop"))).toBe("/?section=workshop");
-    expect(viewUrl(parseView("?section=workshop", "/category/train/"))).toBe("/category/train/?section=workshop");
+    expect(viewUrl(parseView("?section=workshop"))).toBe("/#section=workshop");
+    expect(viewUrl(parseView("?section=workshop", "/category/train/"))).toBe("/category/train/#section=workshop");
     expect(viewUrl(parseView(""))).toBe("/");
+  });
+
+  // Regression: `/category/tram/?section=workshop` ranked in Google (34 impressions in three
+  // months) because the Workshop's list was indexable while its drafts' own pages were not.
+  it("keeps the Workshop's and the Chains tab's lists out of the index", () => {
+    expect(listIndexable("catalog")).toBe(true);
+    expect(listIndexable("workshop")).toBe(false);
+    expect(listIndexable("chains")).toBe(false);
   });
 
   it("prerenders a draft's page out of the index, the sitemap and the catalog's lists", () => {

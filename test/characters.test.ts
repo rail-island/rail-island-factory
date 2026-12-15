@@ -7,7 +7,7 @@ import * as THREE from "three";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { AVATAR, AVATAR_FINISH_PARAMS, AVATAR_PARAMS, AVATAR_PRESETS, AVATAR_SEAT_HEIGHT, CHARACTERS, avatar, avatarLod } from "../generator/characters";
+import { AVATAR, AVATAR_FINISH_PARAMS, AVATAR_PARAMS, AVATAR_PRESETS, AVATAR_SEAT_HEIGHT, CHARACTERS, PASSENGER_LOOKS, PASSENGER_PARAMS, avatar, avatarLod, passenger, passengerLod } from "../generator/characters";
 import { ANIMALS, ANIMAL_PARTS, ANIMAL_RUN_SPEED, ANIMAL_WALK_SPEED } from "../generator/animals";
 import { resolveParams, type ParamValues, type ProceduralDesign } from "../generator/design";
 import {
@@ -40,8 +40,9 @@ describe("the avatar", () => {
   it("is a character of its own, in no other family or meta", () => {
     const d = DESIGNS.get(ID)!;
     expect(d).toBe(CHARACTERS[0]);
-    expect(CHARACTERS).toEqual([d]);
-    expect(CHARACTER_DESIGNS).toEqual([d, ...ANIMALS]);
+    const crowd = DESIGNS.get("proc-char-passenger")!;
+    expect(CHARACTERS).toEqual([d, crowd]);
+    expect(CHARACTER_DESIGNS).toEqual([d, crowd, ...ANIMALS]);
     for (const c of CHARACTER_DESIGNS) {
       for (const list of [BUILDINGS, VILLAGE_DESIGNS, ALL_VEHICLES, PROP_DESIGNS, PREVIEW_DESIGNS]) expect(list).not.toContain(c);
       expect(c.catalog?.category).toBe("Characters");
@@ -325,11 +326,65 @@ describe("the animals", () => {
     }));
     const meta = exportCharacterMeta(CHARACTER_DESIGNS, bounds);
     expect(meta.characters.map((c) => c.id)).toEqual(CHARACTER_DESIGNS.map((d) => d.id));
-    for (const e of meta.characters.slice(1)) {
+    for (const e of meta.characters.filter((c) => ANIMALS.some((a) => a.id === c.id))) {
       expect(e.params!.map((p) => p.name)).toEqual(["coat"]);
       expect(e.character.presets).toBeUndefined();
       expect(e.character.clips).toEqual(Object.keys(CLIPS));
       expect(e.character.seat).toBeGreaterThan(0.3);
     }
+  });
+});
+
+describe("the passenger figure", () => {
+  const PID = "proc-char-passenger";
+  const looks = PASSENGER_PARAMS[0]!.values.map((x) => x.value);
+
+  it("is a character with eight looks, each exported with its title, no presets", () => {
+    const d = DESIGNS.get(PID)!;
+    expect(d.title).toBe("Passenger figure");
+    expect(exportedText().get(`model.${PID}`)).toBe("Passenger figure");
+    expect(looks).toEqual(Object.keys(PASSENGER_LOOKS));
+    expect(looks).toHaveLength(8);
+    for (const look of looks) expect(exportedText().get(`model.${PID}.param.look.${look}`)).toBeTruthy();
+    expect(d.character?.presets).toBeUndefined();
+  });
+
+  it("draws every look as the avatar's skeleton with only idle and walk, inside the crowd budgets", () => {
+    for (const look of looks) {
+      const m = passenger({ look });
+      expect(m.animations().map((c) => c.name)).toEqual(["idle", "walk"]);
+      expect(m.triangleCount()).toBeLessThanOrEqual(450);
+      expect(passengerLod({ look }).triangleCount()).toBeLessThanOrEqual(60);
+      const s = glbStats(m.toGlb(PID));
+      expect(s.min[1]).toBeCloseTo(0, 5);
+      expect(s.max[1]).toBeGreaterThan(1.75);
+      expect(s.max[1]).toBeLessThan(2.0);
+      expect(findCoplanarOverlaps(m.toGlb(PID))).toEqual([]);
+    }
+  });
+
+  it("gives every look its own figure: no two looks build the same model", () => {
+    const sigs = new Set(looks.map((look) => Buffer.from(passenger({ look }).toGlb(PID)).toString("base64")));
+    expect(sigs.size).toBe(looks.length);
+  });
+
+  it("keeps its feet on the ground through the walk", () => {
+    const m = passenger({ look: "business" });
+    const g = m.toGlb(PID);
+    const walk = m.animations().findIndex((c) => c.name === "walk");
+    const lows = Array.from({ length: sampleCount(g, walk) }, (_, k) => glbStats(poseGlb(g, k, walk)).min[1]);
+    for (const y of lows) expect(y).toBeGreaterThan(-0.02);
+    expect(Math.min(...lows)).toBeLessThan(0.02);
+  });
+
+  it("is listed in characters.meta.json after the avatar with its look parameter and two clips", () => {
+    const bounds = new Map(CHARACTER_DESIGNS.map((d) => {
+      const s = glbStats(d.build().toGlb(d.id));
+      return [d.id, { min: s.min, max: s.max }] as const;
+    }));
+    const meta = exportCharacterMeta(CHARACTER_DESIGNS, bounds);
+    expect(meta.characters[1]!.id).toBe(PID);
+    expect(meta.characters[1]!.params!.map((p) => p.name)).toEqual(["look"]);
+    expect(meta.characters[1]!.character.clips).toEqual(["idle", "walk"]);
   });
 });

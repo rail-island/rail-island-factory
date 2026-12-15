@@ -47,12 +47,16 @@ import fs from "node:fs";
 import { buildLegacyMapping, measureModel } from "./legacyMapping.ts";
 import { build as bundleRuntime } from "esbuild";
 import { proceduralId } from "./modelId.ts";
+import { lodParamsOf } from "./lodParams.ts";
+import { superlodSet } from "./superlod.ts";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
 import { glbSideFrame, readTriangles, renderGlbSideThumb, renderGlbThumb, type SideFrame } from "./renderGlbThumb.ts";
 import { gameYaw, riderSeat } from "./riderSeat.ts";
 import { boardingDoor } from "./boardingDoor.ts";
+import { passengerDoors, type PassengerDoors, type PassengerDoorsVariant } from "./passengerDoors.ts";
+import { defaultValues as soundDefaultValues } from "./soundMapping.ts";
 import { loadCommodities, type Vec3 } from "./glbTriangles.ts";
 import { SKYSCRAPERS, SKYSCRAPER_CATALOG } from "./skyscrapers.ts";
 import { VEHICLES, VEHICLE_CATALOG } from "./vehicles.ts";
@@ -87,6 +91,7 @@ import { KIHA40_DESIGNS } from "./jrKiha40.ts";
 import { VT1816_DESIGNS } from "./drVt1816.ts";
 import { SHINKANSEN0_DESIGNS } from "./shinkansen0.ts";
 import { MTR_M_TRAIN_DESIGNS } from "./mtrMTrain.ts";
+import { MTR_AIRPORT_EXPRESS_DESIGNS } from "./mtrAirportExpress.ts";
 import { DUPLEX_DESIGNS } from "./tgvDuplex.ts";
 import { MDMOT_DESIGNS } from "./mavMdmot.ts";
 import { ICE1_DESIGNS } from "./ice1.ts";
@@ -138,6 +143,9 @@ import { IN_LOCOS } from "./inLocos.ts";
 import { WORLD_WAGONS } from "./worldWagons.ts";
 import { CN_UNITS } from "./cnUnits.ts";
 import { CN_LOCOS } from "./cnLocos.ts";
+import { AT_UNITS } from "./atUnits.ts";
+import { AT_LOCOS } from "./atLocos.ts";
+import { CZ_MODERN } from "./czModern.ts";
 import { TRUCKS } from "./trucks.ts";
 import { PHOTO_TRUCKS } from "./photoTrucks.ts";
 import { TRAM_DESIGNS } from "./trams.ts";
@@ -177,7 +185,7 @@ import { FAR_PROPS } from "./props/propKit.ts";
 import { generateSets } from "./sets/setsExport.ts";
 import { generateText } from "./text.ts";
 import { generateSurfaces } from "./surfacesExport.ts";
-import { checkOpenttdProperties, OPENTTD_MAX_PARTS, type CatalogFields, type ParamValues, type ProceduralDesign } from "./design.ts";
+import { checkOpenttdProperties, OPENTTD_MAX_PARTS, resolveParams, type CatalogFields, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { buildLodModel } from "./lodModel.ts";
 import { lodBudget } from "./lod.ts";
 import { glbStats, type GlbStats } from "./glbStats.ts";
@@ -189,11 +197,11 @@ import { generateCards } from "./cards.ts";
 import { isDraft, unknownCatalogIds } from "./workshop.ts";
 import { linkTableProblems } from "./linkTable.ts";
 import { JS_DIR, bundleDesign, bundleFlags, gzipSize, writeIfChanged, type BundleFlags } from "./jsModel.ts";
-import { BOARDING_DOOR_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
+import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
 import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
 import {
   CATALOG_FILE, META_FILE, REFERENCE_EXTENSIONS, REFS_DIR, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, withTokenPrice,
-  exportPropMeta, exportCharacterMeta, CHARACTERS_META_FILE, exportVehicleMeta, isSideViewCategory, listedEntry, metaEntry, PROPS_META_FILE, supplyChainProblems, type ModelCatalog, type ReferenceImage,
+  exportPropMeta, exportCharacterMeta, CHARACTERS_META_FILE, exportVehicleMeta, isSideViewCategory, listedEntry, metaEntry, PROPS_META_FILE, supplyChainProblems, type MetaEntry, type ModelCatalog, type ReferenceImage,
 } from "./catalog.ts";
 import { TREE_DIR, TREE_MAX_BYTES, type SourceTree } from "./sourceTree.ts";
 import { tokenPriceProblems } from "./tokenPrices.ts";
@@ -311,6 +319,9 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: WORLD_WAGONS, source: "worldWagons.ts", meta: "vehicles" },
   { designs: CN_UNITS, source: "cnUnits.ts", meta: "vehicles" },
   { designs: CN_LOCOS, source: "cnLocos.ts", meta: "vehicles" },
+  { designs: AT_UNITS, source: "atUnits.ts", meta: "vehicles" },
+  { designs: AT_LOCOS, source: "atLocos.ts", meta: "vehicles" },
+  { designs: CZ_MODERN, source: "czModern.ts", meta: "vehicles" },
   { designs: TRAM_DESIGNS, source: "trams.ts", meta: "vehicles" },
   { designs: EUROPE_TRAMS, source: "worldTramsEurope.ts", meta: "vehicles" }, // the world trams
   { designs: WORLD_REGION_TRAMS, source: "worldTramsWorld.ts", meta: "vehicles" }, // the world trams
@@ -331,6 +342,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: TGV_DESIGNS, source: "tgv.ts", meta: "vehicles" },
   { designs: SHINKANSEN0_DESIGNS, source: "shinkansen0.ts", meta: "vehicles" },
   { designs: MTR_M_TRAIN_DESIGNS, source: "mtrMTrain.ts", meta: "vehicles" },
+  { designs: MTR_AIRPORT_EXPRESS_DESIGNS, source: "mtrAirportExpress.ts", meta: "vehicles" },
   { designs: DUPLEX_DESIGNS, source: "tgvDuplex.ts", meta: "vehicles" },
   { designs: CZSK_COACHES, source: "czskCoaches.ts", meta: "vehicles" },
   { designs: GERMAN_COACHES, source: "germanCoaches.ts", meta: "vehicles" },
@@ -483,6 +495,42 @@ export function aircraftDoor(design: ProceduralDesign, bytes: Uint8Array): Vec3 
   return boardingDoor(readTriangles(bytes), gameYaw(fields.category, fields.yaw));
 }
 
+/**
+ * A vehicle's passenger doors per side, measured on its built model (passengerDoors.ts;
+ * docs/models/passenger-doors.md): its default build's, or - when that opens none and the
+ * design has a `unit` parameter (a power car by default, its trailers carrying the
+ * passengers) - the most any one of its units has, side by side. Then every variant its
+ * capacity entry lists (capacityTable.ts: the parameters that change its seats - a unit,
+ * a car count) is measured too, and kept as a door variant where its count differs from
+ * what the variants before it resolve to, so a whole consist counts every car's doors.
+ */
+export function vehiclePassengerDoors(design: ProceduralDesign, bytes: Uint8Array): PassengerDoors {
+  const own = passengerDoors(bytes);
+  let base = own;
+  const unit = design.params?.find((p) => p.name === "unit");
+  if (!own.left && !own.right && unit) {
+    for (const v of unit.values) {
+      if (v.value === unit.default) continue;
+      const d = passengerDoors(design.build({ ...soundDefaultValues(design), unit: v.value }).toGlb(design.id));
+      if (d.left + d.right > base.left + base.right) base = d;
+    }
+  }
+  const variants: PassengerDoorsVariant[] = [];
+  const seen = new Set<string>();
+  for (const v of VEHICLE_CAPACITY[proceduralId(design.id)]?.variants ?? []) {
+    const key = JSON.stringify(Object.entries(v.params).sort());
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const values = resolveParams(design.params ?? [], { ...v.params });
+    // what the game resolves for these values from the base and the variants kept so far
+    let before: { left: number; right: number } = base;
+    for (const k of variants) if (Object.entries(k.params).every(([n, x]) => values[n] === x)) before = k;
+    const d = passengerDoors(design.build(values).toGlb(design.id));
+    if (d.left !== before.left || d.right !== before.right) variants.push({ params: { ...v.params }, left: d.left, right: d.right });
+  }
+  return variants.length ? { left: base.left, right: base.right, variants } : { left: base.left, right: base.right };
+}
+
 /** Whether the build draws a design's thumbnail in the side view (a road or rail vehicle). */
 export function designUsesSideView(id: string): boolean {
   const design = DESIGNS.get(id);
@@ -611,6 +659,8 @@ export interface GeneratedModel {
   seat: Vec3 | null;
   /** An aeroplane's boarding door (boardingDoor.ts) in the model's frame, metres; null for anything else or a model without one. */
   door: Vec3 | null;
+  /** A vehicle's passenger doors per side, with its variants (passengerDoors.ts); null for anything else. */
+  passengerDoors: PassengerDoors | null;
   /** What the JS bundle needs of the built models (jsModel.ts). */
   bundle: BundleFlags;
   /** True when the design was built and checked afresh: its inputs changed (or its cache entry is missing). */
@@ -628,6 +678,9 @@ function keySettings(design: ProceduralDesign, graph: SourceGraph): unknown {
   return {
     // an aeroplane's facts carry its boarding door, so its key reads the measurement too
     ...(measuresDoor(design) ? { door: graph.hash([BOARDING_DOOR_SOURCE]) } : {}),
+    // a vehicle's facts carry its passenger doors, so its key reads that measurement too
+    // and the variants it measures them on: the ones its capacity entry lists
+    ...(VEHICLE_IDS.has(design.id) ? { passengerDoors: graph.hash([PASSENGER_DOORS_SOURCE]), passengerDoorVariants: (VEHICLE_CAPACITY[proceduralId(design.id)]?.variants ?? []).map((v) => v.params) } : {}),
     fields,
     vehicle: VEHICLE_IDS.has(design.id),
     side: isSideViewCategory(fields.category),
@@ -703,6 +756,7 @@ export function generateModels(
         side: sideView ? glbSideFrame(b!.bytes) : null,
         seat: VEHICLE_IDS.has(design.id) ? vehicleSeat(design, b!.bytes) : null,
         door: measuresDoor(design) ? aircraftDoor(design, b!.bytes) : null,
+        passengerDoors: VEHICLE_IDS.has(design.id) ? vehiclePassengerDoors(design, b!.bytes) : null,
         bundle: bundleFlags(design, posable(b!.rig)),
         extents: {},
       };
@@ -724,7 +778,7 @@ export function generateModels(
       if (text !== undefined) writeIfChanged(tree, text);
       if (key !== null) treeKeys.set(design.id, key);
     }
-    out.push({ id: design.id, key, thumb, tree, triangles: facts.triangles, stats: facts.stats, rig: facts.rig, side: facts.side, seat: facts.seat, door: facts.door ?? null, bundle: facts.bundle, changed });
+    out.push({ id: design.id, key, thumb, tree, triangles: facts.triangles, stats: facts.stats, rig: facts.rig, side: facts.side, seat: facts.seat, door: facts.door ?? null, passengerDoors: facts.passengerDoors ?? null, bundle: facts.bundle, changed });
   }
   writeExportKeys(dir, "tree", treeKeys);
   cache.save(new Set(designs.map((d) => d.id)), withThumb);
@@ -851,6 +905,26 @@ export function generateReferences(
 }
 
 /**
+ * A meta file with the LOD facts on each entry (docs/models/lod.md): every
+ * model's `lodParams` (lodParams.ts, stated in lodParams.json) and every
+ * building's `superlod` (superlod.ts), measured on its defaults' LOD and on the
+ * LOD of each city size preset the entry lists.
+ */
+export function withLodFacts<K extends "buildings" | "vehicles" | "props", M extends { [k in K]: MetaEntry[] }>(meta: M, key: K): M {
+  const entries = meta[key].map((entry) => {
+    const design = [...DESIGNS.values()].find((d) => proceduralId(d.id) === entry.id);
+    if (!design) throw new Error(`${entry.id}: no design for its meta entry`);
+    const out: MetaEntry = { ...entry, lodParams: lodParamsOf(design) };
+    if (key === "buildings") {
+      const presets = (entry.game?.city?.variants ?? []).flatMap((v) => (v.params ? [v.params as ParamValues] : []));
+      out.superlod = superlodSet(design, presets);
+    }
+    return out;
+  });
+  return { ...meta, [key]: entries };
+}
+
+/**
  * The whole export: the models, then the meta.json files and the site's
  * catalog.json. `designs` narrows it to some designs, every file listing only
  * those and legacy-models.json (which maps onto the whole catalog) left out --
@@ -867,16 +941,17 @@ export async function buildExport(
   const refs = generateReferences(dir, designs);
   // the game's meta files list only the catalog's models: a draft stays in the workshop (workshop.ts)
   const chosen = (list: readonly ProceduralDesign[]) => list.filter((d) => designs.includes(d) && !isDraft(d.id));
-  fs.writeFileSync(path.join(dir, META_FILE), `${JSON.stringify(exportMeta(chosen(BUILDINGS)), null, 2)}\n`);
-  fs.writeFileSync(path.join(dir, VILLAGE_META_FILE), `${JSON.stringify(exportMeta(chosen(VILLAGE_DESIGNS)), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, META_FILE), `${JSON.stringify(withLodFacts(exportMeta(chosen(BUILDINGS)), "buildings"), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, VILLAGE_META_FILE), `${JSON.stringify(withLodFacts(exportMeta(chosen(VILLAGE_DESIGNS)), "buildings"), null, 2)}\n`);
   const rigs = new Map(models.flatMap((m) => (m.rig ? [[m.id, m.rig] as const] : [])));
   const sides = new Map(models.flatMap((m) => (m.side ? [[m.id, m.side] as const] : [])));
   const seats = new Map(models.flatMap((m) => (m.seat ? [[m.id, m.seat] as const] : [])));
   const doors = new Map(models.flatMap((m) => (m.door ? [[m.id, m.door] as const] : [])));
+  const passengerDoorCounts = new Map(models.flatMap((m) => (m.passengerDoors ? [[m.id, m.passengerDoors] as const] : [])));
   const sizes = new Map(models.map((m) => [m.id, m.stats.max.map((v, i) => v - m.stats.min[i]!)] as const));
-  fs.writeFileSync(path.join(dir, VEHICLE_META_FILE), `${JSON.stringify(exportVehicleMeta(chosen(ALL_VEHICLES), rigs, sides, seats, doors, sizes), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, VEHICLE_META_FILE), `${JSON.stringify(withLodFacts(exportVehicleMeta(chosen(ALL_VEHICLES), rigs, sides, seats, doors, sizes, passengerDoorCounts), "vehicles"), null, 2)}\n`);
   const bounds = new Map(models.map((m) => [m.id, { min: m.stats.min, max: m.stats.max }] as const));
-  fs.writeFileSync(path.join(dir, PROPS_META_FILE), `${JSON.stringify(exportPropMeta(chosen(PROP_DESIGNS), bounds, FAR_PROPS), null, 2)}\n`);
+  fs.writeFileSync(path.join(dir, PROPS_META_FILE), `${JSON.stringify(withLodFacts(exportPropMeta(chosen(PROP_DESIGNS), bounds, FAR_PROPS), "props"), null, 2)}\n`);
   fs.writeFileSync(path.join(dir, CHARACTERS_META_FILE), `${JSON.stringify(exportCharacterMeta(chosen(CHARACTER_DESIGNS), bounds), null, 2)}\n`);
   // the woods types and the tree species they draw from (woodsExport.ts); only a whole export has them
   if (designs.length === DESIGNS.size) await generateWoods(dir);
