@@ -352,6 +352,7 @@
     "proc-vehicle-helsinki-valmet": 777,
     "proc-vehicle-hess-lightram": 496,
     "proc-vehicle-heuliez-gx337": 459,
+    "proc-vehicle-hha-dt4": 895,
     "proc-vehicle-hino-300": 424,
     "proc-vehicle-hino-blue-ribbon": 503,
     "proc-vehicle-hino-profia": 425,
@@ -2863,6 +2864,22 @@
       "proc-vehicle-hankyu-9000?unit=middleCar": {
         "id": 5746,
         "size": 6
+      },
+      "proc-vehicle-hha-dt4?": {
+        "id": 12198,
+        "size": 4
+      },
+      "proc-vehicle-hha-dt4?formation=4 cars": {
+        "id": 12210,
+        "size": 16
+      },
+      "proc-vehicle-hha-dt4?livery=dt45": {
+        "id": 12206,
+        "size": 4
+      },
+      "proc-vehicle-hha-dt4?unit=middleCar": {
+        "id": 12202,
+        "size": 4
       },
       "proc-vehicle-ice-1?": {
         "id": 3632,

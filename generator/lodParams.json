@@ -1183,6 +1183,11 @@
   "proc-vehicle-heuliez-gx337": [
     "livery"
   ],
+  "proc-vehicle-hha-dt4": [
+    "unit",
+    "cars",
+    "livery"
+  ],
   "proc-vehicle-hino-300": [
     "body"
   ],
