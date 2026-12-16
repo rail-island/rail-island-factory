@@ -949,6 +949,9 @@
   "proc-vehicle-db-dosto": [
     "variant"
   ],
+  "proc-vehicle-db-e10": [
+    "livery"
+  ],
   "proc-vehicle-db-ic-coach": [
     "unit",
     "livery"

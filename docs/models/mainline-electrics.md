@@ -1,14 +1,14 @@
 # Mainline electric locomotives from vlakosimdb
 
-**Covers** - `veh-cd-180` (CD 180 / 181 / 182), `veh-dnt-184-5` (DNT 184.5), `veh-db-111` (DB 111), `veh-dr-243` (DR 243 / DB 143 / 112), `veh-obb-1012` and `veh-obb-1040`: what each design covers, the data-driven box-cab builder they share, the native comparison, deviations, what was left out and the tests. The DB 180 is a livery of `veh-cd-263` ([loco-liveries.md](loco-liveries.md)).
-**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/dnt184.ts`, `generator/db111.ts`, `generator/dr243.ts`, `generator/obb1012.ts`, `generator/obb1040.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
+**Covers** - `veh-cd-180` (CD 180 / 181 / 182), `veh-dnt-184-5` (DNT 184.5), `veh-db-111` (DB 111), `proc-vehicle-db-e10` (DB E 10 / 110, built from photographs), `veh-dr-243` (DR 243 / DB 143 / 112), `veh-obb-1012` and `veh-obb-1040`: what each design covers, the data-driven box-cab builder they share, the native comparison, deviations, what was left out and the tests. The DB 180 is a livery of `veh-cd-263` ([loco-liveries.md](loco-liveries.md)).
+**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/dnt184.ts`, `generator/db111.ts`, `generator/dbE10.ts`, `generator/dr243.ts`, `generator/obb1012.ts`, `generator/obb1040.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/db-e10/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the kit this builds on), [loco-liveries.md](loco-liveries.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
 
-All six are rigid rail vehicles in `ELECTRIC_LOCO_CATALOG` (group `loco`, traction `electric`), registered as
+All seven are rigid rail vehicles in `ELECTRIC_LOCO_CATALOG` (group `loco`, traction `electric`), registered as
 one family in `generate.ts` (`mainlineElectrics.ts`, which also exports their
-build functions for the JS models). A `livery` value names its vlakosimdb model.
+build functions for the JS models). A `livery` value names its vlakosimdb model; the DB E 10 has no vlakosimdb model and is measured on photographs (`assets/db-e10/SOURCES.md`).
 
 | id | `livery` | vlakosimdb model | number | look |
 |---|---|---|---|---|
@@ -22,6 +22,9 @@ build functions for the JS models). A `livery` value names its vlakosimdb model.
 | `veh-db-111` | `db111` (default) | `db_111` | 111 024-6 | verkehrsrot, the white band across the ends |
 | | `db111Bb` | `db_111_bb` | 111 174-9 | ozeanblau-beige |
 | | `db111S` | `db_111_s` | 111 143-4 | S-Bahn orange and white |
+| `proc-vehicle-db-e10` | `stahlblau` (default) | - (photographs) | 110 145-0 | steel blue (RAL 5011) over black, the aluminium waist strip |
+| | `orientrot` | - | 110 228-4 | orient red (1987), the white bib under the windscreens |
+| | `verkehrsrot` | - | 110 166-6 | traffic red (1997), grey below 1.6 m, the white band and emblem across the lamps |
 | `veh-dr-243` | `dr243` (default) | `dr_243` | 243 864-6 | DR red with the white line |
 | | `db143` | `db_143` | 143 617-9 | S-Bahn orange, white and yellow |
 | | `db143vr` | `db_143vr` | 143 837-3 | verkehrsrot, grey frame, the white band across the ends |
@@ -39,6 +42,7 @@ whose bogie pivots stand 8.4 m apart instead of 8.5 m.
 | `veh-cd-180` | 18.80 m | 17.6 m | 8.2 m | 2 x 2.4 m (Co'Co') | 1.25 m | diamond | 13,200 to 13,500 |
 | `veh-dnt-184-5` | 20.346 m | 19.3 m | 2 x 5.5 m (Bo'Bo'Bo') | 3.1 m | 1.25 m | single-arm | 12,300 to 12,400 |
 | `veh-db-111` | 16.75 m | 15.5 m | 7.9 m | 3.4 m | 1.25 m | single-arm | 11,700 to 12,100 |
+| `proc-vehicle-db-e10` | 16.49 m | 15.2 m | 7.9 m | 3.4 m | 1.25 m | diamond (SBS 54) | 12,200 to 12,800 |
 | `veh-dr-243` | 16.64 m | 15.4 m | 8.5 / 8.4 m | 3.3 m | 1.25 m | single-arm | 12,900 to 13,100 |
 | `veh-obb-1012` | 19.30 m | 18.3 m | 9.9 m | 2.8 m | 1.15 m | single-arm | 11,900 |
 | `veh-obb-1040` | 12.92 m | 11.8 m | 7.6 m | 2.4 m | 1.30 m | diamond | 10,200 |
@@ -95,6 +99,13 @@ the native mapping.
 - **DB 111**: the pointed ends (0.88 m back at the sides), the sides leaning in
   above the waist, two grille banks with three windows between them, the
   emblem, the roof cover.
+- **DB E 10 / 110**: the series E 10.1 "Kasten" body (110 101-287): the flat
+  front with corners rounded 0.35 m back, upright to the waist strip and leaning
+  0.26 m back to the windscreens' head, two large windscreens over a moulding,
+  the top headlight and paired tail and head lamps; seven windows on the right
+  (+z) and louvres with one middle window on the left, a cab door behind each
+  end, the raised roof between the two diamond collectors. The later creased
+  ("Bugelfalte") front is not drawn.
 - **DR 243 / DB 143 / 112**: the LEW body with rounded corners, the ribbed
   machine room, three grilles along each roof edge, cab doors and windows.
 - **OBB 1012**: the long rake to a narrow roof fairing, one wide windscreen, the
