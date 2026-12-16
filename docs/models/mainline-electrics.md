@@ -23,7 +23,7 @@ build functions for the JS models). A `livery` value names its vlakosimdb model;
 | | `db111Bb` | `db_111_bb` | 111 174-9 | ozeanblau-beige |
 | | `db111S` | `db_111_s` | 111 143-4 | S-Bahn orange and white |
 | `proc-vehicle-db-e10` | `stahlblau` (default) | - (photographs) | 110 145-0 | steel blue (RAL 5011) over black, the aluminium waist strip |
-| | `orientrot` | - | 110 228-4 | orient red (1987), the white bib under the windscreens |
+| | `orientrot` | - | 110 228-4 | orient red (1987), the white bib from the windscreens down round the lamps |
 | | `verkehrsrot` | - | 110 166-6 | traffic red (1997), grey below 1.6 m, the white band and emblem across the lamps |
 | `veh-dr-243` | `dr243` (default) | `dr_243` | 243 864-6 | DR red with the white line |
 | | `db143` | `db_143` | 143 617-9 | S-Bahn orange, white and yellow |

@@ -50,8 +50,9 @@ export const DBE10_LIVERIES = {
     palette: { red: c("#b3302a", 0.45), white: c("#eeeeea", 0.45), grey: c("#55585b", 0.6) },
     side: [[1.0, 1.15, "grey"], [1.15, 4.2, "red"]],
     end: [[1.0, 1.15, "grey"], [1.15, 4.2, "red"]],
-    // photo-110-459: the white bib between the windscreens' foot and the lamps
-    endPaint: [{ kind: "paint", name: "bib", z: [-1.3, 1.3], y: [2.5, 3.02], mat: "white" }],
+    // photo-110-459: the white bib from the windscreens' foot down round the
+    // lamps, to just above the number plate (made larger after a player's review)
+    endPaint: [{ kind: "paint", name: "bib", z: [-1.3, 1.3], y: [1.82, 3.02], mat: "white" }],
   },
   verkehrsrot: {
     title: "Traffic red",
