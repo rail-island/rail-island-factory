@@ -40,5 +40,8 @@ From de/en.wikipedia (`assets/hha-dt3/SOURCES.md`): 39.52 m over the couplers, 2
   its own two bogies (the end car's pivots 8.2 m apart, the middle car's 6.68 m).
 - Motor bogies of 2.1 m and 2.55 m wheelbase share one wheelbase (2.3 m).
 - The kit draws bellows at each joint; the real unit has no gangways.
-- Window and door positions are measured from two photographs, not a drawing. The DT3-LZB's square
+- Window and door positions are measured from two photographs, not a drawing. The original
+  front's windows were re-measured on the Landungsbruecken photo for the second draft: both panes
+  from 1.86 m to 2.86 m over the rail, the driver's pane 0.62 m wide, the big pane 1.14 m, the
+  destination display (2.94 - 3.13 m) in its own rubber frame over the big pane. The DT3-LZB's square
   lamps, the DT3-DAT's one-piece windscreen and the DT3-N (outwardly a DT3-E) are not drawn apart.

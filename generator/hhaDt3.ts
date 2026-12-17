@@ -56,8 +56,9 @@ const RIBS: readonly [number, number] = [A + 0.08, 1.76];
 const JOIN_OLD = 0.32;
 /** The face's centre line [y, d behind the tip]: upright, leaning back a little up to the roof's roll. */
 const PROFILE_OLD: Pt[] = [[B, 0.03], [A, 0], [1.6, 0], [2.4, 0.015], [3.0, 0.05], [3.16, 0.1], [3.27, 0.18], [C, JOIN_OLD]];
-const DISPLAY_OLD: readonly [number, number] = [2.84, 3.02];
-const PANES_OLD: readonly [number, number] = [1.7, 2.74];
+/** Measured on the reference photo: the panes from about 1.86 m to 2.86 m over the rail, the destination display above them. */
+const DISPLAY_OLD: readonly [number, number] = [2.94, 3.13];
+const PANES_OLD: readonly [number, number] = [1.86, 2.86];
 const ROWS_OLD = [...new Set([...PROFILE_OLD.map(([y]) => y), 1.0, 1.2, PANES_OLD[0], PANES_OLD[1], DISPLAY_OLD[0], DISPLAY_OLD[1]])].sort((a, b) => a - b);
 const LAMP_OLD = 1.08;
 
@@ -74,21 +75,21 @@ export function dt3OldFace(): SeriesCabFace {
     lodGlass: { hw: 1.0, y: PANES_OLD },
     masks: [
       // the black rubber frames of the two windows and of the display
-      { lat: [-1.06, -0.58], y: [PANES_OLD[0] - 0.04, PANES_OLD[1] + 0.06], r: 0.08, mat: "rubber" },
-      { lat: [-0.5, 1.0], y: [PANES_OLD[0] - 0.04, PANES_OLD[1] + 0.04], r: 0.08, mat: "rubber" },
-      { lat: [-0.42, 0.56], y: [DISPLAY_OLD[0] - 0.03, DISPLAY_OLD[1] + 0.03], r: 0.04, mat: "rubber" },
+      { lat: [-1.06, -0.32], y: [PANES_OLD[0] - 0.05, PANES_OLD[1] + 0.05], r: 0.1, mat: "rubber" },
+      { lat: [-0.24, 1.02], y: [PANES_OLD[0] - 0.05, PANES_OLD[1] + 0.05], r: 0.1, mat: "rubber" },
+      { lat: [-0.14, 0.92], y: [DISPLAY_OLD[0] - 0.04, DISPLAY_OLD[1] + 0.03], r: 0.06, mat: "rubber" },
     ],
     panes: [
       // the narrow window over the driver's side, the wide one beside it, the display over the wide one
-      { lat: [-1.02, -0.62], y: [PANES_OLD[0], PANES_OLD[1] + 0.02], r: 0.06 },
-      { lat: [-0.46, 0.96], y: [PANES_OLD[0], PANES_OLD[1]], r: 0.06 },
-      { lat: [-0.38, 0.52], y: DISPLAY_OLD, r: 0.02, mat: "display" },
+      { lat: [-1.0, -0.38], y: PANES_OLD, r: 0.07 },
+      { lat: [-0.18, 0.96], y: PANES_OLD, r: 0.07 },
+      { lat: [-0.08, 0.86], y: DISPLAY_OLD, r: 0.03, mat: "display" },
     ],
     // the HHA emblem in white under the windows
-    texts: [{ text: "HHA", lat: 0.25, y: 1.4, h: 0.15, mat: "white" }],
+    texts: [{ text: "HHA", lat: 0.45, y: 1.55, h: 0.15, mat: "white" }],
     // the round head lamps and the red tail lamps beside them, low on the face
     lamps: [[-0.8, LAMP_OLD, 0.07, "lampHead"], [0.8, LAMP_OLD, 0.07, "lampHead"], [-0.6, LAMP_OLD, 0.05, "lampRed"], [0.6, LAMP_OLD, 0.05, "lampRed"]],
-    wipers: [[[0.2, 1.76], [-0.3, 2.45]]],
+    wipers: [[[0.5, 1.92], [0.1, 2.6]]],
   };
 }
 

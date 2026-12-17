@@ -1,6 +1,6 @@
 // Hamburger Hochbahn type DT3 (generator/hhaDt3.ts): its cars, versions, budget, gauge and paint. See docs/models/hha-dt3.md.
 import { describe, expect, it } from "vitest";
-import { DT3, DT3_DESIGNS, DT3_END_DOORS, DT3_END_LENGTH, DT3_LENGTH, DT3_MID_DOORS, DT3_MID_LENGTH } from "../generator/hhaDt3";
+import { DT3, DT3_DESIGNS, dt3OldFace, DT3_END_DOORS, DT3_END_LENGTH, DT3_LENGTH, DT3_MID_DOORS, DT3_MID_LENGTH } from "../generator/hhaDt3";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { glbStats } from "../generator/glbStats";
 import { buildLodModel } from "../generator/lodModel";
@@ -46,5 +46,17 @@ describe("the HHA DT3 unit", () => {
       expect(st.max[0] - st.min[0]).toBeCloseTo(DT3_LENGTH, 0);
       expect(buildLodModel(d, { unit: "train", livery }).triangleCount()).toBeLessThanOrEqual(lodBudget(d));
     }
+  });
+
+  it("sets the original front's windows as the photo shows them: high, a wide driver's pane, the display over the big one", () => {
+    const [driver, big, display] = dt3OldFace().panes!;
+    for (const p of [driver!, big!]) {
+      expect(p.y[0]).toBeGreaterThanOrEqual(1.8);
+      expect(p.y[1]).toBeGreaterThanOrEqual(2.8);
+    }
+    expect(driver!.lat[1] - driver!.lat[0]).toBeGreaterThanOrEqual(0.55);
+    expect(big!.lat[1] - big!.lat[0]).toBeGreaterThan(driver!.lat[1] - driver!.lat[0]);
+    expect(display!.y[0]).toBeGreaterThan(big!.y[1]);
+    expect(display!.y[1] - display!.y[0]).toBeGreaterThanOrEqual(0.15);
   });
 });
