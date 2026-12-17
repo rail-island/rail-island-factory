@@ -250,6 +250,7 @@
     "proc-vehicle-db-212": 55,
     "proc-vehicle-db-218": 175,
     "proc-vehicle-db-423": 164,
+    "proc-vehicle-db-474": 895,
     "proc-vehicle-db-628": 106,
     "proc-vehicle-db-642": 165,
     "proc-vehicle-db-650": 166,
@@ -2384,6 +2385,18 @@
       },
       "proc-vehicle-db-423?unit=middleCar": {
         "id": 6040,
+        "size": 6
+      },
+      "proc-vehicle-db-474?": {
+        "id": 12198,
+        "size": 6
+      },
+      "proc-vehicle-db-474?formation=3 cars": {
+        "id": 12210,
+        "size": 18
+      },
+      "proc-vehicle-db-474?unit=middleCar": {
+        "id": 12204,
         "size": 6
       },
       "proc-vehicle-db-628?": {

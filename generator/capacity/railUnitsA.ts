@@ -563,6 +563,14 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 402 },
     ],
   },
+  "proc-vehicle-db-474": {
+    seats: 184,
+    source: "Wikipedia (de: DB-Baureihe 474): a three-car unit 208 seats + 306 standing = 514 places; split by length as 184 an end car (23.44 m) and 146 the middle car (18.68 m)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 146 },
+      { params: { unit: "train" }, seats: 514 },
+    ],
+  },
   "proc-vehicle-db-628": {
     seats: 94,
     source: "Wikipedia: 628.4 2-car ~128 seats (~64 a car) + ~30 standing a car; n-Wagen Bn 96 seats, ABn 24+56, BDnrf ~56 + luggage room, each + ~30-40 standing",
