@@ -49,4 +49,15 @@ describe("the DB 472 / 473 unit", () => {
       expect(buildLodModel(d, { unit: "train", cars: String(n) }).triangleCount()).toBeLessThanOrEqual(lodBudget(d));
     }
   });
+  it("puts one window on each door leaf, inside the leaf (the doors are drawn leaf by leaf)", () => {
+    // a window pair per span would put two windows on each 0.65 m leaf and spill them past its edges
+    expect(DB472.doorGlassPair).toBeUndefined();
+    const leaves = DB472.layout!.end.doors.concat(DB472.layout!.middle.doors);
+    for (const [a, e] of leaves) {
+      expect(e - a).toBeCloseTo(DB472.doorW / 2, 6);
+      expect(DB472.doorGlassW!).toBeLessThan(e - a - 0.2);
+    }
+    expect(DB472.door[2]).toBeGreaterThan(DB472.door[0] + 0.8);
+    expect(DB472.door[3]).toBeLessThan(DB472.door[1] - 0.2);
+  });
 });

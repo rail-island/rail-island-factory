@@ -212,8 +212,9 @@ function db472Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, 
 export const DB472: ShinkansenSeries = {
   endLength: DB472_END_LENGTH, midLength: DB472_MID_LENGTH, W: DB472_W, Y, S, C, lean: 1.0, B, A,
   nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: db472Face(false),
-  // the windows in their rubber frames; the plug doors' two leaves each with a tall narrow window
-  windows: [DB472_WINDOWS], windowW: 1.2, pitch: 1.4, windowCornerR: 0.08, door: [1.02, 3.02, 1.7, 2.85], doorW: 1.3, doorGlassW: 0.34, doorGlassPair: 0.66, doorGlassR: 0.08,
+  // the windows in their rubber frames; the plug doors drawn leaf by leaf (layout), each leaf with one
+  // window centred on it, rounded at its corners (photo-2022-03-04-472-014: 0.4 m wide, 1.93 - 2.75 m)
+  windows: [DB472_WINDOWS], windowW: 1.2, pitch: 1.4, windowCornerR: 0.08, door: [1.02, 3.02, 1.93, 2.75], doorW: 1.3, doorGlassW: 0.4, doorGlassR: 0.1,
   layout: { end: END, middle: MIDDLE },
   // Bo'Bo' under every car, 850 mm wheels; the end car's bogies 16.19 m apart
   bogieCentres: 16.19, wheelR: 0.425, wheelbase: 2.5, endBogies: [3.4 - JOIN, 19.59 - JOIN], midBogies: [2.9, MID_BODY - 2.9],
