@@ -50,6 +50,18 @@ describe("the HHA DT4 unit", () => {
     }
   });
 
+  it("keeps every window clear of the door leaves and the roof white, one window per leaf", () => {
+    for (const lay of [DT4.layout!.end!, DT4.layout!.middle!]) {
+      for (const [w0, w1] of lay.windows) {
+        for (const [a, e] of lay.doors) expect(w1 <= Math.min(a, e) + 1e-9 || w0 >= Math.max(a, e) - 1e-9).toBe(true);
+      }
+    }
+    // each leaf has its own centred window, not a pair straddling the leaves' edges
+    expect(DT4.doorGlassPair).toBeUndefined();
+    expect(DT4.doorGlassW!).toBeLessThan(0.65);
+    for (const l of Object.values(DT4.liveries)) expect((l.palette.roofG as { color: string }).color).toBe((l.palette.body as { color: string }).color);
+  });
+
   it("lays the unit out over its couplers and keeps the distant model in its budget", () => {
     for (const n of [2, 4]) {
       const st = glbStats(d.build({ unit: "train", cars: String(n) }).toGlb("t"));

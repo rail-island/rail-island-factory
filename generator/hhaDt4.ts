@@ -87,16 +87,18 @@ export function dt4Face(dt45: boolean): SeriesCabFace {
     lodGlass: { hw: 1.05, y: WINDOW },
     lodPaint: [{ lat: [-1.18, 1.18], y: [PANEL_TOP, C - 0.2], mat: "rubber" }],
     masks: [
-      // the black surround of the windscreen and the lamps, notched down at the sides for the lamps
-      { lat: [-1.18, 1.18], y: [PANEL_TOP, 3.12], r: 0.12, mat: "rubber" },
-      { lat: [-1.18, -0.62], y: [LAMP_Y - 0.2, 2.0], r: 0.06, mat: "rubber" },
-      { lat: [0.62, 1.18], y: [LAMP_Y - 0.2, 2.0], r: 0.06, mat: "rubber" },
+      // the black surround of the windscreen, carried down at the sides round the lamps; between the
+      // lamp pods the white panel rises to the driver's desk (photo-clp-20060902)
+      { lat: [-1.18, 1.18], y: [1.86, 3.12], r: 0.12, mat: "rubber" },
+      { lat: [-1.18, -0.5], y: [PANEL_TOP, 2.0], r: 0.1, mat: "rubber" },
+      { lat: [0.5, 1.18], y: [PANEL_TOP, 2.0], r: 0.1, mat: "rubber" },
     ],
     panes: [
-      // the one big windscreen over the lamps
-      { lat: [-1.08, 1.08], y: [1.92, WINDOW[1]], r: 0.08 },
-      // its lower part between the lamps, the driver's desk behind it
-      { lat: [-0.55, 0.55], y: [WINDOW[0], 1.96], r: 0.04 },
+      // the one big windscreen, its glass running on down at the sides over the lamps: the lamps sit
+      // behind the same glass, so windscreen and lamps read as one dark band
+      { lat: [-1.08, 1.08], y: [1.94, WINDOW[1]], r: 0.08 },
+      { lat: [-1.08, -0.58], y: [WINDOW[0], 2.1], r: 0.07 },
+      { lat: [0.58, 1.08], y: [WINDOW[0], 2.1], r: 0.07 },
       // the destination display inside the glass at its top
       { lat: [-0.72, 0.72], y: DISPLAY, r: 0.02, mat: "display" },
     ],
@@ -127,10 +129,10 @@ export const DT4_MID_DOORS = [3.75, 10.79];
 const CREW: readonly [number, number] = [0.7, 1.4];
 
 const ed = DT4_END_DOORS.map((d) => d - JOIN);
-/** The cab body (d behind the face's join): one window ahead of the first door, four between the doors, three behind. */
+/** The cab body (d behind the face's join): one window ahead of the first door, four between the doors, two behind. */
 const END: SeriesLayout = {
   doors: ed.flatMap(door),
-  windows: [...group(CREW[1] - JOIN + 0.15, ed[0]! - 0.8, 1), ...group(ed[0]! + 0.8, ed[1]! - 0.8, 4), ...group(ed[1]! + 0.8, END_BODY - 0.2, 3)],
+  windows: [...group(CREW[1] - JOIN + 0.15, ed[0]! - 0.8, 1), ...group(ed[0]! + 0.8, ed[1]! - 0.8, 4), ...group(ed[1]! + 0.8, END_BODY - 0.2, 2)],
 };
 const md = DT4_MID_DOORS;
 /** The inner body (d behind its +X end): two windows at each end, four between the doors. */
@@ -151,18 +153,19 @@ const END_BOGIES: readonly [number, number] = [MOTOR_IN - REACH - JOIN, END_BODY
 const MID_TOWARD_FRONT: readonly [number, number] = [TRAILER_IN - GAP, MID_BODY + GAP - MOTOR_IN];
 const MID_TOWARD_BACK: readonly [number, number] = [MOTOR_IN - GAP, MID_BODY + GAP - TRAILER_IN];
 
-/** White, the grey window band, the red stripe over it and the cab sides' sweep, with the face's grey shade. */
-function livery(title: string, number: string, grey: string, roof: string): ShinkansenLivery {
+/** White, the grey window band, the red stripe over it and the cab sides' sweep, with the face's grey shade; a white roof. */
+function livery(title: string, number: string, grey: string): ShinkansenLivery {
   const bands = [[0, A, "skirtG"], [A, GREY_BAND[0], "body"], [GREY_BAND[0], GREY_BAND[1], "grey"], [RED_BAND[0], RED_BAND[1], "red"], [RED_BAND[1], 9, "body"]] as const;
   return {
     title, number,
     palette: {
-      body: c("#f7f7f4", 0.35), grey: c(grey, 0.4), red: c("#d3202a", 0.4), skirtG: c("#55595c", 0.6), roofG: c(roof, 0.55),
-      rubber: c("#141516", 0.6), ink: c("#3a3d40", 0.5), numInk: c("#2a2b2c", 0.5), vent: c("#4a4e51", 0.6), buffer: c("#d0262c", 0.6),
+      body: c("#f7f7f4", 0.35), grey: c(grey, 0.4), red: c("#d3202a", 0.4), skirtG: c("#55595c", 0.6), roofG: c("#f7f7f4", 0.45),
+      rubber: c("#141516", 0.6), ink: c("#3a3d40", 0.5), numInk: c("#2a2b2c", 0.5), buffer: c("#d0262c", 0.6),
       display: { color: "#16181a", metallic: 0.2, roughness: 0.15, glass: true },
     },
     bands,
-    doors: [[0, A, "skirtG"], [A, 9, "body"]],
+    // the door leaves white, the red stripe carried across their heads (photo-dt4-u-bahn-u4)
+    doors: [[0, A, "skirtG"], [A, RED_BAND[0], "body"], [RED_BAND[0], 9, "red"]],
     roof: "roofG", skirt: "skirtG",
     // the cab sides: a grey sweep from the window band down to the face's foot, edged in red at its front
     endSweeps: [
@@ -174,9 +177,9 @@ function livery(title: string, number: string, grey: string, roof: string): Shin
 }
 
 /** As delivered from 1988: the light grey band. */
-const ORIGINAL: ShinkansenLivery = livery("Original", "9101", "#93989b", "#c9cbcb");
+const ORIGINAL: ShinkansenLivery = livery("Original", "9101", "#93989b");
 /** The DT4.5's darker grey (2000), later on the whole class. */
-const DT45: ShinkansenLivery = livery("DT4.5", "9187", "#62676a", "#c9cbcb");
+const DT45: ShinkansenLivery = livery("DT4.5", "9187", "#62676a");
 
 /** The crew door, the coupler and the red buffers, the roof vents and the underfloor cases. */
 function dt4Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
@@ -206,9 +209,9 @@ function dt4Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, ca
     });
   }
   m.scope("roof equipment", () => {
-    // the air conditioning's low hoods along the crown
+    // the air conditioning's low hoods along the crown, white like the roof
     const L = car.end ? END_BODY : MID_BODY;
-    for (const d of [L * 0.3, L * 0.7]) blk("vent", d - 0.8, d + 0.8, C - 0.04, C + 0.08, -0.45, 0.45);
+    for (const d of [L * 0.3, L * 0.7]) blk("body", d - 0.8, d + 0.8, C - 0.04, C + 0.06, -0.45, 0.45);
   });
   m.scope("underfloor", () => {
     // the converter and resistor cases between the bogies; the collector shoes' beams by the motor bogie
@@ -220,8 +223,9 @@ function dt4Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, ca
 export const DT4: ShinkansenSeries = {
   endLength: DT4_END_LENGTH, midLength: DT4_MID_LENGTH, W: DT4_W, Y, S, C, lean: 1.0, B, A,
   nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: dt4Face(false),
-  // the windows in their black frames; the sliding plug doors' two leaves each with a tall window
-  windows: [DT4_WINDOWS], windowW: 1.1, pitch: 1.3, windowCornerR: 0.07, door: [0.98, 2.98, 1.62, 2.78], doorW: 1.3, doorGlassW: 0.4, doorGlassPair: 0.66, doorGlassR: 0.07,
+  // the windows in their black frames; the sliding plug doors' two leaves each with a tall window from
+  // hip height up to the window heads
+  windows: [DT4_WINDOWS], windowW: 1.1, pitch: 1.3, windowCornerR: 0.07, door: [0.98, 2.98, 1.2, 2.76], doorW: 1.3, doorGlassW: 0.46, doorGlassR: 0.07,
   layout: { end: END, middle: MIDDLE },
   // motor bogies of 2.1 m and trailer bogies of 2.55 m; drawn with one wheelbase
   bogieCentres: 8.9, wheelR: 0.36, wheelbase: 2.3, endBogies: END_BOGIES, midBogies: MID_TOWARD_FRONT,

@@ -15,10 +15,14 @@
 | `train` | the unit of `cars` 2 .. 4 bodies (default 4, 60.28 m) |
 
 It is fed from a side conductor rail (`metro: true`): no pantograph. Each body has two double
-sliding plug doors a side; the cab body has a crew door behind the face. The face is drawn by the
-cab face kit (`dt4Face`): upright from the skirt to the white panel, the big windscreen leaning back
-about 0.2 m into the roof's roll, a black surround notched down at the sides for the head and tail
-lamps, the destination display inside the glass at its top, the red buffer blocks on the grey skirt.
+sliding plug doors a side, each leaf white with one tall window from hip height to the window
+heads and the red stripe carried across its head; the cab body has a crew door behind the face.
+The roof is white, its air conditioning hoods too. The face is drawn by the cab face kit
+(`dt4Face`): upright from the skirt to the white panel, the big windscreen leaning back about 0.2 m
+into the roof's roll, its glass and black surround running on down at the sides over the head and
+tail lamps (the lamps sit behind the windscreen's glass, one dark band), the white panel rising
+between the lamp pods to the driver's desk, the destination display inside the glass at its top,
+the red buffer blocks on the grey skirt.
 
 ## Liveries
 
