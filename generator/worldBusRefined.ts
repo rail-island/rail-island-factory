@@ -743,3 +743,14 @@ export const citelis = (c: CityCtx, s: WorldBusSpec, o: { long: boolean; cng: bo
     });
   }
 };
+
+/**
+ * SOR CN 12 / BN 12: the air conditioner over the front door; on CNG (the CNG 12, the BNC 12
+ * "Metan") the gas tanks under one big rounded fairing 0.6 m over the low saloon's roof, from
+ * behind the conditioner to over the raised rear's step (photographs); gutters.
+ */
+export const sorCn12 = (c: CityCtx, s: WorldBusSpec, o: { cng: boolean; crown: number }): void => {
+  roofFairing(c, s, "air conditioning", 1.1, 2.1, 0.8, s.height + 0.2, 0.3, "pod");
+  if (o.cng) roofFairing(c, s, "gas tanks", 2.3, o.crown - 0.25, 1.15, s.height + 0.6, 0.6, "pod");
+  gutters(c, s, s.eave - 0.14);
+};

@@ -39,6 +39,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-irizar-i8` | Irizar i8 | coach | 13 x 2.55 x 3.7 | 2.75 / 9.3 | 2 | 2014 / 55 | 2,684 |
 | `veh-solaris-urbino-12e` | Solaris Urbino 12 Electric | city | 12 x 2.55 x 2.9 | 2.7 / 8.6 | 3 | 2013 / 90 | 2,968 |
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 7,184 |
+| `veh-sor-cn12` | SOR CN 12 (draft) | city, low entry; BN 12 | 11.97 x 2.55 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | CN 2.3 / 8.8; BN 2.6 / 9.0 (12.3 m: rear +0.3) | CN 2; BN 3 | 2004 / 90 | about 7,700 |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -110,7 +111,7 @@ Fourth batch, `worldBuses4.ts`:
 
 Every parameter of the batches is a finish (`finishParams`): it changes colours only, never
 the geometry, and each non-default value is an OpenTTD preset - except the Irisbus Citelis's
-`length` and `fuel` (below).
+and the SOR CN 12's `length` and `fuel` (below).
 
 - **Irisbus Citelis** (a workshop draft): `length` (title "Length") `12` ("12M", 11.99 m, three
   doors) or `18` ("18M", 17.83 m, articulated with one joint behind the middle axle, four
@@ -122,6 +123,25 @@ the geometry, and each non-default value is an OpenTTD preset - except the Irisb
   Ostrava's CNG fleet), `ratp`, `atm`. The 18M's game variant weighs 16.5 t at 228 kW. It is
   refined (`detail`, `extras: citelis` in `worldBusRefined.ts`): silver lamp housings, gutters,
   the fairings drawn as rounded sections ramped down at their ends.
+
+- **SOR CN 12** (a workshop draft): SOR's low-entry bus: the low front saloon (floor 0.36 m,
+  2.9 m high) and the raised rear over the engine (3.12 m), its roof stepping up in one
+  straight slope over the middle door (a `deck` with `ramp: 1.4` and no windows of its own; the
+  window band painted up its side behind the slope), the windscreen leaning back 0.55 m (about
+  20 degrees), the windows to 0.4 m short of the tail (side views of the bus). `version` (title
+  "Version") `cn` ("CN 12", default: the suburban bus, axles at 2.3 / 8.8 m, a single front
+  door behind the windscreen's pillar and a double middle door) or `bn` ("BN 12": the city bus,
+  axles at 2.6 / 9.0 m, a third door behind the rear axle); `length` (title "Length") `12`
+  ("12 m", 11.97 m) or `123` ("12.3 m", 12.27 m, 0.3 m more between the axles); `fuel` (title
+  "Fuel") `diesel` (default: the air conditioner's fairing alone) or `cng` (the CNG 12 and the
+  BNC 12 "Metan": the gas tanks under one big rounded fairing 0.6 m over the low saloon's roof,
+  from behind the conditioner over the step); `livery` `arriva` ("Arriva", default: cream,
+  turquoise up to the sills behind the front door with the yellow line and over the side
+  windows, turquoise under the head lamps), `arrivaMorava` (red over grey), `transdev` (white),
+  `csadSemily` (white over light grey, a green line over a blue one under the windows). The CNG
+  game variant weighs 11.4 t at 200 kW. Refined (`detail`, `extras: sorCn12` in
+  `worldBusRefined.ts`): the fairings and gutters. The kit's `Deck.ramp` (a low step's one
+  straight slope instead of the split-level coach's raked front) is this design's.
 
 - `livery` (title "Livery"): two operators' colours, the default first, each value's title
   the operator's name, kept verbatim in every language (`text/verbatim.json`): Ribble /

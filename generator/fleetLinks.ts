@@ -1803,6 +1803,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Songthaew", url: "https://en.wikipedia.org/wiki/Songthaew" },
     { title: "Wikimedia Commons: Isuzu N-Series songthaew 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Isuzu_N-Series_songthaew_01.jpg" },
   ],
+  "proc-vehicle-sor-cn12": [
+    { title: "Wikipedia (cs): SOR CN 12", url: "https://cs.wikipedia.org/wiki/SOR_CN_12" },
+    { title: "Wikimedia Commons: SOR CN 12 Arriva St\u0159edn\u00ed \u010cechy.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_12_Arriva_St%C5%99edn%C3%AD_%C4%8Cechy.jpg" },
+    { title: "Wikimedia Commons: Olomouc, AN, odstavn\u00e9 parkovi\u0161t\u011b, SOR CNG 12, Arriva Morava.jpg", url: "https://commons.wikimedia.org/wiki/File:Olomouc,_AN,_odstavn%C3%A9_parkovi%C5%A1t%C4%9B,_SOR_CNG_12,_Arriva_Morava.jpg" },
+    { title: "Wikimedia Commons: Ostrava, SOR CNG12 \u010d. 24-1111.jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_SOR_CNG12_%C4%8D._24-1111.jpg" },
+    { title: "Wikimedia Commons: Opava, SOR CNG 12 \u010d. 22-1038.jpg", url: "https://commons.wikimedia.org/wiki/File:Opava,_SOR_CNG_12_%C4%8D._22-1038.jpg" },
+    { title: "Wikimedia Commons: SOR CN 12.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_12.jpg" },
+  ],
   "proc-vehicle-sor-nb12": [
     { title: "Wikipedia: SOR NB 12", url: "https://en.wikipedia.org/wiki/SOR_NB_12" },
     { title: "Wikimedia Commons: SOR NB 12 n\u00b03613 in Prague.JPG", url: "https://commons.wikimedia.org/wiki/File:SOR_NB_12_n%C2%B03613_in_Prague.JPG" },

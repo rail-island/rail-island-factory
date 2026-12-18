@@ -804,6 +804,7 @@
     "proc-vehicle-solaris-urbino-12e": 463,
     "proc-vehicle-solaris-urbino-15": 70,
     "proc-vehicle-songthaew": 488,
+    "proc-vehicle-sor-cn12": 895,
     "proc-vehicle-sor-nb12": 465,
     "proc-vehicle-sqns-container-wagon": 37,
     "proc-vehicle-stadler-tango": 745,
@@ -6753,6 +6754,34 @@
       },
       "proc-vehicle-songthaew?colour=yellow": {
         "id": 2098,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?": {
+        "id": 3458,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?fuel=cng": {
+        "id": 3466,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?length=123": {
+        "id": 3462,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?livery=arrivaMorava": {
+        "id": 3470,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?livery=csadSemily": {
+        "id": 3482,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?livery=transdev": {
+        "id": 3474,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn12?version=bn": {
+        "id": 3478,
         "size": 4
       },
       "proc-vehicle-sor-nb12?": {
