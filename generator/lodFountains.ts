@@ -44,7 +44,7 @@ export function obeliskFountainLod(): MeshBuilder {
     lodBasin(m, lodNgon(8, 3.3, 0, 0, Math.PI / 8), lodNgon(8, 2.98, 0, 0, Math.PI / 8), 0.5);
     lodBox(m, "granite", 0, 0, 1.3, 1.3, 0.4, 1.35);
     lodBox(m, "granite", 0, 0, 1.6, 1.6, 1.35, 1.53);
-    lodFrustum(m, "granite", bounds(0, 0, 0.96, 0.96), 1.53, bounds(0, 0, 0.65, 0.65), 5.02, null);
+    lodFrustum(m, "granite", bounds(0, 0, 0.96, 0.96), 1.53, bounds(0, 0, 0.65, 0.65), 5.02, false);
     lodSpire(m, "bronze", lodRect(0, 0, 0.65, 0.65), 5.02, 5.48);
     for (const [dx, dz] of [[1, 0], [0, -1], [-1, 0], [0, 1]] as const) {
       const n: Vec3 = [dx, 0, dz];

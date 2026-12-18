@@ -21,22 +21,22 @@ import type { WorldBusSpec } from "./worldBusKit.ts";
 export interface EndFinish {
   /** The wipers at the windscreen's foot: each its pivot's z, length and angle (busKit.ts wiper). */
   wipers?: Array<[number, number, number]>;
-  /** The badge on the nose: its centre's height and radius, a three-pointed star; null for none. */
-  badge?: { y: number; r: number; star?: boolean } | null;
-  /** The front and rear bumpers' height range; null for none (a design drawing its own). */
-  bumper?: readonly [number, number] | null;
+  /** The badge on the nose: its centre's height and radius, a three-pointed star; false for none. */
+  badge?: { y: number; r: number; star?: boolean } | false;
+  /** The front and rear bumpers' height range; false for none (a design drawing its own). */
+  bumper?: readonly [number, number] | false;
   /** The bumper's colour ("bumper" by default). */
   bumperMat?: string;
   /** Fog lamps in the front bumper. */
   fog?: boolean;
-  /** The maker's name on the tail: its height and half width; null for none. */
-  name?: { y: number; half: number } | null;
+  /** The maker's name on the tail: its height and half width; false for none. */
+  name?: { y: number; half: number } | false;
 }
 
 /** The bumper's height range of `s`: from just above its underside up to below its lamps, at most 22 cm. */
 function bumperOf(s: WorldBusSpec, lampsFoot: number): readonly [number, number] | null {
   const fin = s.finish ?? {};
-  if (fin.bumper === null) return null;
+  if (fin.bumper === false) return null;
   if (fin.bumper) return fin.bumper;
   const y0 = s.floor + 0.015;
   const y1 = Math.min(lampsFoot - 0.05, y0 + 0.22);

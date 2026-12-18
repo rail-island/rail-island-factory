@@ -50,6 +50,7 @@ int main() {
     else if (op == "replace") out = rif::reReplace(re, s, str(f[4]), global).str();
     else if (op == "upcase") out = rif::toUpperCase(s).str();
     else if (op == "downcase") out = rif::toLowerCase(s).str();
+    else if (op == "chars") out = list(rif::chars(s));
     else if (op == "upper") {
       // the models' camel-casing callback: the first group upper-cased
       out = rif::reReplaceFn(re, s, global, rif::Fn<rif::Str(rif::Arr<rif::Str>*)>([](rif::Arr<rif::Str>* m) {

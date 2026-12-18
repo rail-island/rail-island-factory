@@ -24,6 +24,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <functional>
 #include <initializer_list>
 #include <limits>
 #include <new>
@@ -31,6 +32,7 @@
 #include <string>
 #include <string_view>
 #include <type_traits>
+#include <unordered_map>
 #include <utility>
 
 #include "rif/jsmath.h"
@@ -70,6 +72,14 @@ class Arena {
 
   /** Bytes taken from the system so far. */
   size_t bytes() const { return bytes_; }
+
+  /** Whether `p` lies in one of this arena's blocks. */
+  bool owns(const void* p) const {
+    auto a = uintptr_t(p);
+    for (const Block* b = head_; b; b = b->next)
+      if (a >= uintptr_t(b) && a < uintptr_t(b) + b->size) return true;
+    return false;
+  }
 
  private:
   struct Block {
@@ -133,6 +143,37 @@ class BuildScope {
   Arena arena_;
   ArenaScope scope_;
 };
+
+/** Whether module initialization (not a build) is running on this thread. */
+inline bool initializing() { return tlArena == &permanentArena(); }
+
+/**
+ * A container module initialization made, written during a build: a cache a closure made at
+ * load time keeps (`const memo = new Map()` inside a function the module runs). JavaScript
+ * keeps it across builds; here the build's objects would die with its arena under it, and
+ * builds on other threads would write it at once. Keep such a cache in a module variable, which
+ * the transpiler makes per thread and resets at every build.
+ */
+[[noreturn]] inline void frozenWrite() {
+  throw std::logic_error("rif: a container made at module load written during a build (keep the cache in a module variable)");
+}
+
+/**
+ * The objects a struct conversion made this build, by source and conversion. JavaScript
+ * converts nothing: `{ front: hood, rear: hood }` holds one object twice, and `n === s.rear`
+ * tells the ends apart by it. A conversion here copies, so it hands back the copy it made of
+ * the same source before, and identity holds. Cleared at the start of every build.
+ */
+struct ConvKey {
+  const void* src;
+  const void* conv;
+  bool operator==(const ConvKey& o) const { return src == o.src && conv == o.conv; }
+};
+struct ConvKeyHash {
+  size_t operator()(const ConvKey& k) const { return std::hash<const void*>()(k.src) * 31u ^ std::hash<const void*>()(k.conv); }
+};
+inline thread_local std::unordered_map<ConvKey, void*, ConvKeyHash> tlConvMemo;
+inline void clearConvMemo() { tlConvMemo.clear(); }
 
 [[noreturn]] inline void noArena() { throw std::logic_error("rif: no arena (build outside a BuildScope)"); }
 
@@ -429,6 +470,7 @@ struct Arr {
 
   void reserve(uint32_t want) {
     if (want <= cap) return;
+    if (!initializing() && permanentArena().owns(this)) [[unlikely]] frozenWrite();
     uint32_t c = cap ? cap : 4;
     while (c < want) c *= 2;
     T* nd = static_cast<T*>(allocRaw(sizeof(T) * c, alignof(T)));
@@ -838,10 +880,15 @@ struct Table {
   uint32_t n = 0;     // entries used, live or not
   uint32_t cap = 0;
   uint32_t live = 0;
+  bool perm = false;  // made by module initialization: frozen while a build runs
   int32_t* index = nullptr;  // open addressing over entry indices, when large
   uint32_t indexCap = 0;
 
-  static Table* make() { return rif::make<Table>(); }
+  static Table* make() {
+    auto* t = rif::make<Table>();
+    t->perm = initializing();
+    return t;
+  }
 
   int32_t findSlot(const K& k) const {
     if (!index) {
@@ -874,6 +921,7 @@ struct Table {
   }
   bool has(const K& k) const { return findSlot(k) >= 0; }
   V& set(const K& k, const V& v) {
+    if (perm && !initializing()) [[unlikely]] frozenWrite();
     int32_t i = findSlot(k);
     if (i >= 0) {
       e[i].value = v;
@@ -886,7 +934,9 @@ struct Table {
       e = ne;
       cap = c;
     }
-    e[n] = Entry{k, v, true};
+    // a Map or Set stores a -0 key as +0 (SameValueZero), so `[...new Set(zs)]` holds +0
+    if constexpr (std::is_same_v<K, double>) e[n] = Entry{k == 0 ? 0.0 : k, v, true};
+    else e[n] = Entry{k, v, true};
     n++;
     live++;
     if (n > 8 && (!index || n * 2 + 2 > indexCap)) rebuildIndex();
@@ -899,6 +949,7 @@ struct Table {
     return e[n - 1].value;
   }
   bool remove(const K& k) {
+    if (perm && !initializing()) [[unlikely]] frozenWrite();
     int32_t i = findSlot(k);
     if (i < 0) return false;
     e[i].live = false;
@@ -1309,6 +1360,7 @@ inline V& refMap(Map<K, V>* m, const std::type_identity_t<K>& k) {
 /** `map.clear()` */
 template <class K, class V>
 inline void clear(Table<K, V>* t) {
+  if (t->perm && !initializing()) [[unlikely]] frozenWrite();
   t->n = t->live = 0;
   t->index = nullptr;
   t->indexCap = 0;
@@ -1352,6 +1404,9 @@ inline void assignRec(Rec<V>* dst, Rec<V>* src) {
 /** `opt === x`: false while undefined. */
 template <class T, class U>
 inline bool optEq(Opt<T> o, U x) { return o.has && o.v == x; }
+/** `a === b` of two optional values: both absent, or both present and equal. */
+template <class T, class U>
+inline bool optEq(Opt<T> a, Opt<U> b) { return a.has == b.has && (!a.has || a.v == b.v); }
 
 /** The falsy value of `a && b` as the expression's type. */
 template <class R, class L>
@@ -1414,15 +1469,18 @@ inline Str trim(Str s) {
   while (b > a && isJsSpace(s.p[b - 1])) b--;
   return Str(s.p + a, b - a);
 }
+/** The bytes of the code point starting at byte i of `s` (its UTF-8 sequence). */
+inline uint32_t charLen(Str s, uint32_t i) {
+  uint32_t k = 1;
+  while (i + k < s.n && (uint8_t(s.p[i + k]) & 0xC0) == 0x80) k++;
+  return k;
+}
+/** The code point starting at byte i of `s`: what `for (const ch of s)` reads there. */
+inline Str codePointAt(Str s, uint32_t i) { return Str(s.p + i, charLen(s, i)); }
 /** `[...s]`: the characters of `s`, one code point each (UTF-8 sequences kept whole). */
 inline Arr<Str>* chars(Str s) {
   auto* r = Arr<Str>::make();
-  for (uint32_t i = 0; i < s.n;) {
-    uint32_t k = 1;
-    while (i + k < s.n && (uint8_t(s.p[i + k]) & 0xC0) == 0x80) k++;
-    r->push1(Str(s.p + i, k));
-    i += k;
-  }
+  for (uint32_t i = 0; i < s.n; i += charLen(s, i)) r->push1(codePointAt(s, i));
   return r;
 }
 /** `s.split(sep)` with a string separator. */

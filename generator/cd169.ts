@@ -21,6 +21,7 @@ import {
   surfaceDecal, surfacePanel, type ShellSpec,
 } from "./czElectricKit.ts";
 import { czShellLod, locoLod, screen, sideWindows } from "./lodLocos.ts";
+import type { LodShell } from "./lodKit.ts";
 
 /** 169 001-4, the only unit. */
 export const CD169_NUMBER = runningNumber("169", "001");
@@ -216,9 +217,9 @@ export function cd169(): MeshBuilder {
 export function cd169Lod(_params?: ParamValues, budget = 100): MeshBuilder {
   const [d0, d1] = [Math.min(DOOR[0], DOOR[1]), Math.max(DOOR[0], DOOR[1])];
   const [w0, w1] = [Math.min(px(160), px(156)), Math.max(px(160), px(156))];
-  // the corners' 0.2 m chamfers drawn as a flat face
-  const shell = czShellLod(SPEC, {
-    setback: undefined,
+  // the corners' 0.2 m chamfers drawn as a flat face (the setback cleared after the spread: C++ drops a
+  // key set to undefined in an object that is spread later)
+  const shell: LodShell = { ...czShellLod(SPEC, {
     side: [[0.8, 1.5, "red"], [1.5, 1.6, "stripeWhite"], [1.6, 1.8, "stripeBlue"], [1.8, 1.9, "stripeWhite"], [1.9, 4.0, "red"]],
     endWindows: screen(0.06, 1.27, 2.55, 3.45),
     // the door at one end and a cab window at the other, diagonally across
@@ -226,7 +227,7 @@ export function cd169Lod(_params?: ParamValues, budget = 100): MeshBuilder {
       { u: s > 0 ? [d0 + 0.1, d1 - 0.1] : [-d1 + 0.1, -d0 - 0.1], y: [2.55, 3.18] },
       { u: s > 0 ? [w0, w1] : [-w1, -w0], y: [2.65, 3.25] },
     ], 0, false, [s])),
-  });
+  }), setback: undefined };
   return locoLod({
     palette: PALETTE,
     shells: [shell],

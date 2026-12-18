@@ -179,6 +179,14 @@ function smoothstep(a: number, b: number, x: number): number {
  */
 const DENSITY_FACTOR: Record<string, number> = { sparse: 0.5, normal: 1, dense: 2.5 };
 
+/**
+ * Every woods type's compiled planters, one per type and choice of its values. A module
+ * variable, not one per type closed over by `variant`: the C++ edition keeps a module
+ * variable a build writes per thread and empties it at every build, where a map a closure
+ * made at load time would outlive the planters a build stores in it.
+ */
+const PLANTERS = new Map<string, WoodsPlanter>();
+
 /** A three-value parameter: its name, title, values as [token, title], and default. */
 function param(name: string, title: string, values: Array<[string, string]>, def: string): WoodsParam {
   return { name, title, values: values.map(([value, t]) => ({ value, title: t })), default: def };
@@ -209,11 +217,10 @@ function woodsType(
   specFor: (v: WoodsParamValues) => ForestSpec,
 ): WoodsDesign {
   const params = [DENSITY_PARAM, ...own];
-  const planters = new Map<string, WoodsPlanter>();
   const variant = (values: WoodsParamValues = {}): WoodsPlanter => {
     const v = resolveWoodsParams(params, values);
-    const key = params.map((p) => v[p.name]).join("|");
-    let planter = planters.get(key);
+    const key = [look.name, ...params.map((p) => v[p.name])].join("|");
+    let planter = PLANTERS.get(key);
     if (!planter) {
       const spec = specFor(v);
       const k = (DENSITY_FACTOR[v.density!] ?? 1) * scale;
@@ -221,7 +228,7 @@ function woodsType(
         ? { ...spec, trees: Math.min(1, spec.trees * k) }
         : { ...spec, trees: Math.min(MAX_TREES_PER_CELL, spec.trees * k), edgeTrees: Math.min(MAX_TREES_PER_CELL, (spec.edgeTrees ?? spec.trees * 0.6) * k) });
       if (spec.swatch !== look.swatch) planter = { ...planter, swatch: spec.swatch, floor: spec.floor ?? floorOf(spec.swatch) };
-      planters.set(key, planter);
+      PLANTERS.set(key, planter);
     }
     return planter;
   };

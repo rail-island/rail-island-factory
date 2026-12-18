@@ -1764,8 +1764,8 @@ const makeTiedArch = (network: boolean): Builder => (out, g, opts, heightAt) => 
   struts.forEach((t, i) => {
     const distance = g.length * t;
     pushStrut(out, pathWorldPoint(g, distance, -sideX, archTopY(t)), pathWorldPoint(g, distance, sideX, archTopY(t)), ARCH_THICKNESS, "steel", "frame");
-    const next = struts[i + 1];
-    if (next === undefined) return;
+    if (i + 1 >= struts.length) return;
+    const next = struts[i + 1]!;
     // both ends stand above the wires, so the whole diagonal does
     pushStrut(out, pathWorldPoint(g, distance, -sideX, archTopY(t)), pathWorldPoint(g, g.length * next, sideX, archTopY(next)), 0.25, "steel");
     pushStrut(out, pathWorldPoint(g, distance, sideX, archTopY(t)), pathWorldPoint(g, g.length * next, -sideX, archTopY(next)), 0.25, "steel");

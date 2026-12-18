@@ -82,8 +82,8 @@ export function distinct(pts: readonly Vec3[]): Vec3[] {
   return pts.filter((p, i) => pts.findIndex((q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1e-6) === i);
 }
 
-/** A loft from the rectangle `lo` at y0 to `hi` at y1: four sides (a side whose top edge shrinks to a point is a triangle) and, unless `top` is null, the top. */
-export function lodFrustum(m: MeshBuilder, mat: string, lo: Rect, y0: number, hi: Rect, y1: number, top: string | null = mat): void {
+/** A loft from the rectangle `lo` at y0 to `hi` at y1: four sides (a side whose top edge shrinks to a point is a triangle) and, unless `top` is false, the top. */
+export function lodFrustum(m: MeshBuilder, mat: string, lo: Rect, y0: number, hi: Rect, y1: number, top: string | false = mat): void {
   const ring = (r: Rect, y: number): Vec3[] => [[r[0], y, r[2]], [r[1], y, r[2]], [r[1], y, r[3]], [r[0], y, r[3]]];
   const [L, H] = [ring(lo, y0), ring(hi, y1)];
   const cx = (lo[0] + lo[1]) / 2, cz = (lo[2] + lo[3]) / 2;

@@ -672,7 +672,7 @@ export function easOpenWagonLod(params?: ParamValues): MeshBuilder {
   if (easType(params) === "eanos") return cdCargoEanosLod();
   const items: WagonLodItem[] = [
     { name: "body", kind: "tub", x: [0.2, 13.7], y: [0.8, 3.3], hz: 1.45, t: 0.15, floor: 1.1, outer: "body", inner: "inside" },
-    { name: "underframe", optional: 10, kind: "block", x: [3.8, 10.0], y: [0.5, 0.8], z: 0.6, side: "underframe", top: null },
+    { name: "underframe", optional: 10, kind: "block", x: [3.8, 10.0], y: [0.5, 0.8], z: 0.6, side: "underframe", top: false },
     { name: "doors", kind: "panels", rects: EAS_DOORS.map(([a, , b]) => [a! + 0.1, b!, 1.2, 3.2] as const), z: 1.46, mat: "bodyLight" },
     { name: "stanchions", optional: 15, kind: "panels", rects: EAS_POSTS.filter((x) => !EAS_DOORS.some((d) => d.includes(x))).map((x) => [x, x + 0.1, 0.9, 3.2] as const), z: 1.5, mat: "bodyDark" },
   ];
@@ -686,7 +686,7 @@ export function easOpenWagonLod(params?: ParamValues): MeshBuilder {
 export function uaOpenWagonLod(): MeshBuilder {
   const items: WagonLodItem[] = [
     { name: "body", kind: "tub", x: [0.5, 13.2], y: [0.8, 3.3], hz: 1.5, t: 0.2, floor: 1.1, outer: "body", inner: "inside" },
-    { name: "underframe", optional: 10, kind: "block", x: [3.6, 10.1], y: [0.5, 0.8], z: 0.9, side: "underframe", top: null },
+    { name: "underframe", optional: 10, kind: "block", x: [3.6, 10.1], y: [0.5, 0.8], z: 0.9, side: "underframe", top: false },
     { name: "stanchions", optional: 15, kind: "panels", rects: UA_POSTS.map(([x, w]) => [x, x + w, 0.9, 3.2] as const), z: 1.53, mat: "bodyLight" },
   ];
   for (const look of BULK_LOOKS) items.push({ name: "heap", load: { commodities: look.commodities, floor: 1.1 }, kind: "heap", x: [0.8, 12.9], y: [3.0, 3.65], hz: 1.28, inset: 1.2, ridge: 0.4, mat: look.mat });
@@ -700,9 +700,9 @@ export function nasFlatWagonLod(): MeshBuilder {
   const items: WagonLodItem[] = [
     { name: "frame", kind: "block", x: [0.6, 20.3], y: [0.8, 1.2], z: 1.44, side: "frame", top: "deck" },
     { name: "fishbelly", kind: "profile", sec: [[6.1, 0.4], [15.0, 0.4], [16.4, 0.8], [4.8, 0.8]], hz: 1.42, mat: "frame" },
-    ...[-1, 1].map((s): WagonLodItem => ({ name: s > 0 ? "right drop side" : "left drop side", optional: 20, kind: "block", x: [0.6, 20.3], y: [1.2, 1.7], z: (s > 0 ? [1.36, 1.44] : [-1.44, -1.36]) as [number, number], side: "side", end: null, top: null })),
+    ...[-1, 1].map((s): WagonLodItem => ({ name: s > 0 ? "right drop side" : "left drop side", optional: 20, kind: "block", x: [0.6, 20.3], y: [1.2, 1.7], z: (s > 0 ? [1.36, 1.44] : [-1.44, -1.36]) as [number, number], side: "side", end: false, top: false })),
     { name: "stakes", optional: 15, kind: "panels", rects: NAS_STAKES.map((x) => [x, x + 0.1, 0.7, 2.9] as const), z: 1.53, mat: "side" },
-    ...[[0.5, 0.6], [20.3, 20.4]].map(([a, b], i): WagonLodItem => ({ name: i ? "front end wall" : "rear end wall", optional: 25, kind: "block", x: [a!, b!], y: [1.2, 2.0], z: 1.4, side: null, end: "side", top: null })),
+    ...[[0.5, 0.6], [20.3, 20.4]].map(([a, b], i): WagonLodItem => ({ name: i ? "front end wall" : "rear end wall", optional: 25, kind: "block", x: [a!, b!], y: [1.2, 2.0], z: 1.4, side: false, end: "side", top: false })),
   ];
   items.push({ name: "logs", load: { commodities: ["wood"], floor: 1.2 }, kind: "sweep", axis: "x", sec: [[-1.4, 1.2], [1.4, 1.2], [0.6, 2.9], [-0.6, 2.9]], a: [2.82, 18.18], wall: "loadBark", caps: "loadLogEnd" });
   items.push({ name: "tubes", load: { commodities: ["steel"], floor: 1.2 }, kind: "sweep", axis: "x", sec: [[-1.4, 1.2], [1.4, 1.2], [1.4, 2.1], [0.95, 2.87], [-0.95, 2.87], [-1.4, 2.1]], a: [2.8, 18.3], wall: "loadSteel", caps: "loadDark" });
@@ -716,7 +716,7 @@ export function nasFlatWagonLod(): MeshBuilder {
 /** The Raj from afar: the frame, the red body, the centre sill (optional) and the four hoppers as pointed diamonds. */
 export function rajHopperWagonLod(): MeshBuilder {
   const items: WagonLodItem[] = [
-    { name: "underframe", kind: "block", x: [1.2, 13.9], y: [0.8, 1.2], z: 1.5, side: "frame", top: null },
+    { name: "underframe", kind: "block", x: [1.2, 13.9], y: [0.8, 1.2], z: 1.5, side: "frame", top: false },
     { name: "body", kind: "sweep", axis: "z", sec: [[1.3, 1.2], [13.8, 1.2], [13.1, 2.0], [1.9, 2.0]], a: [-1.4, 1.4], wall: "red", caps: "red" },
     { name: "centre sill", optional: 10, kind: "profile", sec: [[5.4, 0.4], [9.8, 0.4], [12.7, 0.8], [2.5, 0.8]], hz: 0.45, mat: "frame" },
     ...RAJ_HOPPERS.map((x, i): WagonLodItem => ({ name: `hopper ${i + 1}`, kind: "turned", x, rings: [[1.45, 2.0], [1.45, RAJ_PROFILE[2]![1]], [0, RAJ_PROFILE[4]![1]]], n: 4, mat: "hopper" })),
@@ -733,7 +733,7 @@ export function rahTankWagonLod(): MeshBuilder {
     { name: "tank", kind: "sweep", axis: "x", sec: tank, a: [RAH_PROFILE[0]![0] + 0.1, RAH_PROFILE[3]![0] - 0.1], wall: [[1, RAH_BAND[0], "tank"], [RAH_BAND[0], RAH_BAND[1], "band"], [RAH_BAND[1], 4, "tank"]], caps: "tank" },
     { name: "dome", kind: "sweep", axis: "x", sec: [[-0.4, 3.2], [0.4, 3.2], [0.3, 4.0], [-0.3, 4.0]], a: [6.0, 6.9], wall: "tank", caps: "tank" },
     { name: "boards", kind: "panels", rects: [[1.6, 4.1, 1.2, 2.0], [8.2, 10.7, 1.2, 2.0]], z: 0.9, mat: "ink" },
-    { name: "walkway", optional: 10, kind: "block", x: [5.2, 7.7], y: [3.38, 3.42], z: 0.42, side: null, end: null, top: "grating" },
+    { name: "walkway", optional: 10, kind: "block", x: [5.2, 7.7], y: [3.38, 3.42], z: 0.42, side: false, end: false, top: "grating" },
   ];
   return wagonLod({ palette: { ...WAGON_PALETTE, ...RAH_PALETTE }, centre: 6.35, bogies: [[2.675, 1.95], [9.6, 1.9]], items });
 }

@@ -490,6 +490,6 @@ export function blockPart(name: string, mat: string, x: readonly [number, number
   return {
     ...(o.section !== undefined ? { section: o.section } : {}),
     ...(o.optional !== undefined ? { optional: o.optional } : {}),
-    draw: (m) => m.scope(name, () => lodBlock(m, x[0], x[1], y[0], y[1], z[0], z[1], { side: mat, end: o.ends ?? true ? mat : null, top: o.top ?? true ? mat : null })),
+    draw: (m) => m.scope(name, () => lodBlock(m, x[0], x[1], y[0], y[1], z[0], z[1], { side: mat, end: o.ends ?? true ? mat : false, top: o.top ?? true ? mat : false })),
   };
 }

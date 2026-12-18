@@ -408,12 +408,13 @@ export function airLod(spec: AirLodSpec, budget = 200): MeshBuilder {
     return st.sec.map((p) => Math.hypot(p[0] - c[0]!, p[1] - c[1]!));
   }));
   type Opt = { rank: number; key: object };
+  // each piece's key typed `object` where it is made: the C++ build keeps identity only so
   const optional: Opt[] = [
-    ...spec.wings.filter((w) => w.optional !== undefined).map((w) => ({ rank: w.optional!, key: w })),
-    ...spec.fins.filter((f) => f.optional !== undefined).map((f) => ({ rank: f.optional!, key: f })),
-    ...spec.engines.filter((e) => e.optional !== undefined).map((e) => ({ rank: e.optional!, key: e })),
-    ...(spec.pods ?? []).filter((p) => p.optional !== undefined).map((p) => ({ rank: p.optional!, key: p })),
-    ...(spec.parts ?? []).filter((p) => p.optional !== undefined).map((p) => ({ rank: p.optional!, key: p })),
+    ...spec.wings.filter((w) => w.optional !== undefined).map((w): Opt => ({ rank: w.optional!, key: w })),
+    ...spec.fins.filter((f) => f.optional !== undefined).map((f): Opt => ({ rank: f.optional!, key: f })),
+    ...spec.engines.filter((e) => e.optional !== undefined).map((e): Opt => ({ rank: e.optional!, key: e })),
+    ...(spec.pods ?? []).filter((p) => p.optional !== undefined).map((p): Opt => ({ rank: p.optional!, key: p })),
+    ...(spec.parts ?? []).filter((p) => p.optional !== undefined).map((p): Opt => ({ rank: p.optional!, key: p })),
   ].sort((a, b) => a.rank - b.rank);
   const finBands = new Map<AirFin, ReadonlyArray<readonly [number, string]>>(spec.fins.map((f) => [f, f.bands]));
   const build = (level: readonly [number, number, number], gone: Set<object>): MeshBuilder => {
@@ -459,7 +460,7 @@ export function airLod(spec: AirLodSpec, budget = 200): MeshBuilder {
       if (b.length < 2) continue;
       const top = f.rings[f.rings.length - 1]![0];
       b.forEach(([y], i) => {
-        const t = (b[i + 1]?.[0] ?? top) - Math.max(y, f.rings[0]![0]);
+        const t = (i + 1 < b.length ? b[i + 1]![0] : top) - Math.max(y, f.rings[0]![0]);
         if (!best || t < best.t) best = { f, i, t };
       });
     }
@@ -467,7 +468,7 @@ export function airLod(spec: AirLodSpec, budget = 200): MeshBuilder {
     const { f, i } = best as { f: AirFin; i: number };
     const b = finBands.get(f)!;
     const top = f.rings[f.rings.length - 1]![0];
-    const asBands: LodBand[] = b.map(([y, mat], k) => [Math.max(y, f.rings[0]![0]), b[k + 1]?.[0] ?? top, mat]);
+    const asBands: LodBand[] = b.map(([y, mat], k) => [Math.max(y, f.rings[0]![0]), k + 1 < b.length ? b[k + 1]![0] : top, mat]);
     finBands.set(f, mergeBand(asBands, i).map(([y, , mat]) => [y, mat] as const));
   }
 }

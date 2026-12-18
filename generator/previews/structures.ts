@@ -173,7 +173,7 @@ function airportSketch(values: ParamValues | undefined, type: string, lod: boole
     // the deck, and a grass strip's mown edges, carry the pavement photo the game binds
     const deck = b.depthLayer === 1;
     const mown = type === "grass_field" && b.material === "wood" && b.depthLayer === 2;
-    const apron = APRON[type] ?? APRON.regional!;
+    const apron = type in APRON ? APRON[type]! : APRON.regional!;
     // the game darkens a mown edge to 0.72 of the deck's tint
     const color: Rgb = deck ? apron : mown ? [Math.round(apron[0] * 0.72), Math.round(apron[1] * 0.72), Math.round(apron[2] * 0.72)] : b.color;
     // a shape (a helipad's ring, a fillet, a hangar's vault) through the station set's mesh, as the game draws it

@@ -132,7 +132,7 @@ export function towerRules(type: string, params?: WallParams): TowerRules {
   const known = knownType(type);
   if (!TYPE_META[known]!.towers) return { spacing: null, endTowers: false, junctionTowers: false };
   const v = resolveValues(known, params);
-  const spacing = SPACINGS[known]?.[v.towerSpacing ?? ""] ?? null;
+  const spacing: number | null = SPACINGS[known]?.[v.towerSpacing ?? ""] ?? null;
   const endTowers = v.endTowers !== "no";
   return { spacing, endTowers, junctionTowers: !(spacing === null && !endTowers) };
 }

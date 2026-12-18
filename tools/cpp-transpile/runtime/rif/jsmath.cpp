@@ -1,6 +1,6 @@
 // V8's Math functions (jsmath.h): fdlibm 5.3 as V8 carries it in
-// src/base/ieee754.cc (V8 12.4, Node 22) - atan, pow, the sin and cos kernels
-// with e_rem_pio2's argument reduction, atan2 from FreeBSD's msun as V8 has it -
+// src/base/ieee754.cc (V8 12.4, Node 22) - atan, pow, asin, acos, exp, the sin
+// and cos kernels with e_rem_pio2's argument reduction, atan2 from FreeBSD's msun as V8 has it -
 // and V8's Math.hypot. atan, pow and the kernels are the port rail-island-bgfx
 // checked against Node (its src/core/Fdlibm.cpp). The original notice follows.
 //
@@ -621,6 +621,178 @@ double hypotN(const double* v, uint32_t n) {
     sum = preliminary;
   }
   return std::sqrt(sum) * max;
+}
+
+// ---------------------------------------------------------------------------
+// asin, acos (e_asin.c, e_acos.c) and exp (FreeBSD's e_exp.c, with V8's exact exp(1))
+
+namespace {
+
+const double pio2Hi = 1.57079632679489655800e+00;  // 0x3FF921FB, 0x54442D18
+const double pio2Lo = 6.12323399573676603587e-17;  // 0x3C91A626, 0x33145C07
+const double pio4Hi = 7.85398163397448278999e-01;  // 0x3FE921FB, 0x54442D18
+const double pS0 = 1.66666666666666657415e-01;     // 0x3FC55555, 0x55555555
+const double pS1 = -3.25565818622400915405e-01;    // 0xBFD4D612, 0x03EB6F7D
+const double pS2 = 2.01212532134862925881e-01;     // 0x3FC9C155, 0x0E884455
+const double pS3 = -4.00555345006794114027e-02;    // 0xBFA48228, 0xB5688F3B
+const double pS4 = 7.91534994289814532176e-04;     // 0x3F49EFE0, 0x7501B288
+const double pS5 = 3.47933107596021167570e-05;     // 0x3F023DE1, 0x0DFDF709
+const double qS1 = -2.40339491173441421878e+00;    // 0xC0033A27, 0x1C8A2D4B
+const double qS2 = 2.02094576023350569471e+00;     // 0x40002AE5, 0x9C598AC8
+const double qS3 = -6.88283971605453293030e-01;    // 0xBFE6066C, 0x1B8D0159
+const double qS4 = 7.70381505559019352791e-02;     // 0x3FB3B8C5, 0xB12E9282
+
+inline double asinP(double t) { return t * (pS0 + t * (pS1 + t * (pS2 + t * (pS3 + t * (pS4 + t * pS5))))); }
+inline double asinQ(double t) { return 1.0 + t * (qS1 + t * (qS2 + t * (qS3 + t * qS4))); }
+
+}  // namespace
+
+double asin(double x) {
+  const double huge = 1.000e+300;
+  double t = 0.0, w, p, q, c, r, s;
+  int32_t hx = highWord(x);
+  int32_t ix = hx & 0x7fffffff;
+  if (ix >= 0x3ff00000) {  // |x| >= 1
+    if (((ix - 0x3ff00000) | int32_t(lowWord(x))) == 0) return x * pio2Hi + x * pio2Lo;  // asin(+-1) = +-pi/2
+    return (x - x) / (x - x);  // asin(|x| > 1) is NaN
+  } else if (ix < 0x3fe00000) {  // |x| < 0.5
+    if (ix < 0x3e400000) {       // |x| < 2**-27
+      if (huge + x > 1.0) return x;
+    } else {
+      t = x * x;
+    }
+    p = asinP(t);
+    q = asinQ(t);
+    w = p / q;
+    return x + x * w;
+  }
+  // 1 > |x| >= 0.5
+  w = 1.0 - std::fabs(x);
+  t = w * 0.5;
+  p = asinP(t);
+  q = asinQ(t);
+  s = std::sqrt(t);
+  if (ix >= 0x3FEF3333) {  // |x| > 0.975
+    w = p / q;
+    t = pio2Hi - (2.0 * (s + s * w) - pio2Lo);
+  } else {
+    w = s;
+    setLowWord(w, 0);
+    c = (t - w * w) / (s + w);
+    r = p / q;
+    p = 2.0 * s * r - (pio2Lo - 2.0 * c);
+    q = pio4Hi - 2.0 * w;
+    t = pio4Hi - (p - q);
+  }
+  return hx > 0 ? t : -t;
+}
+
+double acos(double x) {
+  const double pi = 3.14159265358979311600e+00;  // 0x400921FB, 0x54442D18
+  double z, p, q, r, w, s, c, df;
+  int32_t hx = highWord(x);
+  int32_t ix = hx & 0x7fffffff;
+  if (ix >= 0x3ff00000) {  // |x| >= 1
+    if (((ix - 0x3ff00000) | int32_t(lowWord(x))) == 0) {  // |x| == 1
+      if (hx > 0) return 0.0;               // acos(1) = 0
+      return pi + 2.0 * pio2Lo;             // acos(-1) = pi
+    }
+    return (x - x) / (x - x);  // acos(|x| > 1) is NaN
+  }
+  if (ix < 0x3fe00000) {                                // |x| < 0.5
+    if (ix <= 0x3c600000) return pio2Hi + pio2Lo;      // |x| < 2**-57
+    z = x * x;
+    p = asinP(z);
+    q = asinQ(z);
+    r = p / q;
+    return pio2Hi - (x - (pio2Lo - x * r));
+  } else if (hx < 0) {  // x < -0.5
+    z = (1.0 + x) * 0.5;
+    p = asinP(z);
+    q = asinQ(z);
+    s = std::sqrt(z);
+    r = p / q;
+    w = r * s - pio2Lo;
+    return pi - 2.0 * (s + w);
+  } else {  // x > 0.5
+    z = (1.0 - x) * 0.5;
+    s = std::sqrt(z);
+    df = s;
+    setLowWord(df, 0);
+    c = (z - df * df) / (s + df);
+    p = asinP(z);
+    q = asinQ(z);
+    r = p / q;
+    w = r * s + c;
+    return 2.0 * (df + w);
+  }
+}
+
+double exp(double x) {
+  const double halF[2] = {0.5, -0.5};
+  const double oThreshold = 7.09782712893383973096e+02;   // 0x40862E42, 0xFEFA39EF
+  const double uThreshold = -7.45133219101941108420e+02;  // 0xc0874910, 0xD52D3051
+  const double ln2HI[2] = {6.93147180369123816490e-01, -6.93147180369123816490e-01};  // 0x3fe62e42, 0xfee00000
+  const double ln2LO[2] = {1.90821492927058770002e-10, -1.90821492927058770002e-10};  // 0x3dea39ef, 0x35793c76
+  const double invln2 = 1.44269504088896338700e+00;  // 0x3ff71547, 0x652b82fe
+  const double P1 = 1.66666666666666019037e-01;      // 0x3FC55555, 0x5555553E
+  const double P2 = -2.77777777770155933842e-03;     // 0xBF66C16C, 0x16BEBD93
+  const double P3 = 6.61375632143793436117e-05;      // 0x3F11566A, 0xAF25DE2C
+  const double P4 = -1.65339022054652515390e-06;     // 0xBEBBBD41, 0xC5D26BF1
+  const double P5 = 4.13813679705723846039e-08;      // 0x3E663769, 0x72BEA4D0
+  const double E = 2.718281828459045;                // 0x4005bf0a, 0x8b145769
+  const double huge = 1.0e+300;
+  const double twom1000 = 9.33263618503218878990e-302;  // 2**-1000
+  const double two1023 = 8.988465674311579539e307;      // 2**1023
+
+  double y, hi = 0.0, lo = 0.0, c, t, twopk;
+  int32_t k = 0;
+  uint32_t hx = uint32_t(highWord(x));
+  int32_t xsb = int32_t((hx >> 31) & 1);  // sign bit of x
+  hx &= 0x7fffffff;                        // high word of |x|
+
+  // non-finite argument, overflow, underflow
+  if (hx >= 0x40862E42) {  // |x| >= 709.78...
+    if (hx >= 0x7ff00000) {
+      if (((hx & 0xfffff) | lowWord(x)) != 0) return x + x;  // NaN
+      return xsb == 0 ? x : 0.0;                            // exp(+-inf) = {inf, 0}
+    }
+    if (x > oThreshold) return huge * huge;
+    if (x < uThreshold) return twom1000 * twom1000;
+  }
+
+  // argument reduction
+  if (hx > 0x3fd62e42) {    // |x| > 0.5 ln2
+    if (hx < 0x3FF0A2B2) {  // and |x| < 1.5 ln2
+      if (x == 1.0) return E;  // V8 special-cases exp(1)
+      hi = x - ln2HI[xsb];
+      lo = ln2LO[xsb];
+      k = 1 - xsb - xsb;
+    } else {
+      k = static_cast<int32_t>(invln2 * x + halF[xsb]);
+      t = k;
+      hi = x - t * ln2HI[0];  // t * ln2HI is exact here
+      lo = t * ln2LO[0];
+    }
+    x = hi - lo;
+  } else if (hx < 0x3e300000) {  // |x| < 2**-28
+    if (huge + x > 1.0) return 1.0 + x;
+  } else {
+    k = 0;
+  }
+
+  // x is now in primary range
+  t = x * x;
+  if (k >= -1021) twopk = fromWords(0x3ff00000 + (k << 20), 0);
+  else twopk = fromWords(0x3ff00000 + ((k + 1000) << 20), 0);
+  c = x - t * (P1 + t * (P2 + t * (P3 + t * (P4 + t * P5))));
+  if (k == 0) return 1.0 - ((x * c) / (c - 2.0) - x);
+  y = 1.0 - ((lo - (x * c) / (2.0 - c)) - hi);
+  if (k >= -1021) {
+    if (k == 1024) return y * 2.0 * two1023;
+    return y * twopk;
+  }
+  return y * twopk * twom1000;
 }
 
 }  // namespace rif::jsmath

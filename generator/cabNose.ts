@@ -238,8 +238,7 @@ export class CabNose {
   /** The y-interval where a layer holds at u, or null. */
   private interval(li: number, u: number): [number, number] | null {
     const key = `${li}:${u.toFixed(7)}`;
-    const hit = this.memo.get(key);
-    if (hit !== undefined) return hit;
+    if (this.memo.has(key)) return this.memo.get(key) ?? null;
     const L = this.s.layers[li]!;
     const s = this.s;
     const test = (y: number) => L.inside(this.atSlice(u, y, lerp(s.half, y), lerp(s.corner, y), lerp(s.profile, y), s.cornerDepth ? lerp(s.cornerDepth, y) : -1, false));

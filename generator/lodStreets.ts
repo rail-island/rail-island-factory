@@ -42,7 +42,7 @@ function streetLod(s: Style, given?: ParamValues): MeshBuilder {
         for (const x of [-w * 0.26, w * 0.26]) {
           const z = d * 0.24;
           lodWalls(m, lodRect(x, z, 1.5, 1.4), [[h + 1.2, h + 2.25, "wall"]], [0]);
-          lodFrustum(m, "roof", bounds(x, z, 1.8, 1.65), h + 2.26, bounds(x, z, 0.08, 1.65), h + 2.9, null);
+          lodFrustum(m, "roof", bounds(x, z, 1.8, 1.65), h + 2.26, bounds(x, z, 0.08, 1.65), h + 2.9, false);
         }
       }, 3));
     }

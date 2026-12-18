@@ -265,7 +265,7 @@ export function citelisSpec(p?: ParamValues): WorldBusSpec {
     screen: { ...base.screen, y0: 1.12 },
     lamps: { kind: "corner", y0: 0.56, y1: 0.96, w: 0.5 },
     grille: [0.99, 1.03, 0.42],
-    finish: { bumper: null, badge: { y: 0.6, r: 0.07 }, wipers: [[-1.0, 1.02, 6], [0.04, 1.02, 6]] },
+    finish: { bumper: false, badge: { y: 0.6, r: 0.07 }, wipers: [[-1.0, 1.02, 6], [0.04, 1.02, 6]] },
     detail: true,
     extras: (c, s) => refined.citelis(c, s, { long, cng }),
   };
@@ -425,7 +425,7 @@ export function c12Spec(p?: ParamValues): WorldBusSpec {
     lamps: { kind: "corner", y0: 0.58, y1: 0.78, w: 0.42 },
     grille: [0.84, 0.92, 0.42],
     back: { ...base.back, window: [1.95, base.eave - 0.35, 0.9] },
-    finish: { bumper: null, badge: { y: 0.66, r: 0.06 }, wipers: [[-1.0, 1.04, 6], [0.04, 1.04, 6]] },
+    finish: { bumper: false, badge: { y: 0.66, r: 0.06 }, wipers: [[-1.0, 1.04, 6], [0.04, 1.04, 6]] },
     detail: true,
     extras: (c, s) => refined.tedomC12(c, s, { cng }),
   };

@@ -299,7 +299,7 @@ function drawCachedSkin(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: numbe
 export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: number, half: Pt[], p: FacePaint): void {
   const n = new CabNose(m, {
     ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
-    base: p.face[0]?.[2] ?? p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), capTop: p.roof, capBottom: p.skirt,
+    base: p.face.length ? p.face[0]![2] : p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), capTop: p.roof, capBottom: p.skirt,
     ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
   });
   if (NATIVE) m.scope("skin", () => new CabNose(m, { ...n.s, shared: { memo: new Map(), scanCols: new Map() } }).draw());

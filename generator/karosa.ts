@@ -206,7 +206,7 @@ function karosaDraft(variant: KarosaVariant, long: boolean): { draft: BusDraft; 
   for (const [b0, b1] of bodyRanges) {
     // right side: the windows between the doors
     const doors = variant.doors.filter(([d0]) => d0 >= b0 && d0 <= b1).sort((a, b) => a[0] - b[0]);
-    let at = b0 === K.f.nose ? doors[0]?.[1] ?? b0 + 0.5 : b0 + 0.3;
+    let at = b0 === K.f.nose ? (doors.length ? doors[0]![1] : b0 + 0.5) : b0 + 0.3;
     for (const [d0, d1] of doors) {
       if (d0 - at > 0.6) windowRun(1, at + 0.1, d0 - 0.1);
       at = Math.max(at, d1);

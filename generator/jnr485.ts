@@ -53,7 +53,7 @@ const BONNET: SeriesCabFace = {
   bulge: [[0.91, 0.03], [2.43, 0.05], [2.55, 0.15], [2.65, 0.4], [2.75, 0.7], [2.85, 0.85], [2.95, 0.8], [3.05, 0.45], [3.13, 0.25], [C485, 0.25]],
   rows: [0.91, 1.01, 1.17, 1.27, 1.97, 2.24, 2.43, 2.55, 2.65, 2.75, 2.85, 2.95, 3.05, 3.13, 3.3, C485],
   // the red bumper band (the side's lower band), the face cream (or red) above it
-  bands: (l) => [[0, l.bands[0]![1], l.bands[0]![2]], [l.bands[0]![1], 9, (l.bands[1] ?? l.bands[0]!)[2]]],
+  bands: (l) => [[0, l.bands[0]![1], l.bands[0]![2]], [l.bands[0]![1], 9, (l.bands.length > 1 ? l.bands[1]! : l.bands[0]!)[2]]],
   // the headboard in its frame
   masks: [{ lat: [-0.6, 0.6], y: [1.58, 2.18], r: 0.13, mat: "boardFrame" }, { lat: [-0.55, 0.55], y: [1.62, 2.14], r: 0.1, mat: "board" }],
   panes: [],

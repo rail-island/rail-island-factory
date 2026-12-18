@@ -792,7 +792,7 @@ const PARIS: AnimalVehicleSpec = {
     const k = PO;
     lodSideBox(m, "body", [[k.rear, k.floor], [0.95, k.floor], [1.45, k.waist], [k.rear, k.waist]], -k.low, k.low);
     lodBlock(m, k.rear, k.front, k.waist, k.deck, -k.half, k.half, { side: "body", top: "roof" });
-    lodBlock(m, -1.55, 1.25, k.deck, 3.3, -0.03, 0.03, { side: "boards", top: null });
+    lodBlock(m, -1.55, 1.25, k.deck, 3.3, -0.03, 0.03, { side: "boards", top: false });
     lodSideBox(m, "roof", [[k.rear, k.deck], [k.front, k.deck], [k.front, 3.4], [k.rear, 3.4]], -0.97, 0.97, false);
     lodSideBox(m, "body", [[k.front, 2.05], [2.55, 2.05], [2.55, 2.6], [k.front, 2.6]], -0.82, 0.82);
     lodSideBox(m, "boards", [[k.plat, 0.68], [k.rear, 0.68], [k.rear, 0.78], [k.plat, 0.78]], -0.9, 0.9);

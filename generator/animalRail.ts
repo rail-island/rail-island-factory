@@ -350,7 +350,7 @@ function budweisCoachLod(m: MeshBuilder): void {
   for (const e of [-1, 1]) {
     const [x0, x1] = e > 0 ? [CO_HALF, 2.12] : [-2.12, -CO_HALF];
     lodBlock(m, x0, x1, 1.95, 3.15, -0.95, 0.95, { side: "hoodLeather" });
-    lodBlock(m, x0, x1, 1.3, 1.95, -0.72, 0.72, { side: "coachBlack", top: null });
+    lodBlock(m, x0, x1, 1.3, 1.95, -0.72, 0.72, { side: "coachBlack", top: false });
   }
   lodBlock(m, -CO_FRAME, CO_FRAME, 0.6, 0.84, -0.74, 0.74, { side: "frameWood" });
   for (const x of [-BW_AXLE_X, BW_AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, BW_WHEEL.r, ...side(s, 0.5, 0.62), 8);
@@ -524,7 +524,7 @@ const MT_HEAP_TOP: Ring = MT_HEAP_FOOT.map(([x, z]) => [x * 0.45, z * 0.4]);
 
 function mineTubLod(m: MeshBuilder): void {
   lodSideBox(m, "tubSteel", [[-0.73, MT_BOTTOM], [0.73, MT_BOTTOM], [0.8, MT_TOP], [-0.8, MT_TOP]], -0.43, 0.43);
-  lodBlock(m, -0.8, 0.8, MT_TOP - 0.001, MT_TOP, -0.43, 0.43, { side: null, top: "tubInside" });
+  lodBlock(m, -0.8, 0.8, MT_TOP - 0.001, MT_TOP, -0.43, 0.43, { side: false, top: "tubInside" });
   lodBlock(m, -MT_FRAME - 0.12, MT_FRAME + 0.12, 0.2, MT_BOTTOM, -0.22, 0.22, { side: "iron", end: "buffer" });
   for (const x of [-MT_AXLE_X, MT_AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, MT_WHEEL.r, ...side(s, 0.27, 0.35), 6);
   // the heaps over the rim, hidden load parts (docs/models/loads.md)
@@ -634,7 +634,7 @@ function trolleyBody(m: MeshBuilder): void {
 
 function trolleyLod(m: MeshBuilder): void {
   lodBlock(m, -TR_HALF, TR_HALF, 0.4, TR_DECK, -TR_HW, TR_HW, { side: "deckWood" });
-  lodBlock(m, -0.45, 0.45, TR_DECK, TR_DECK + 0.42, -0.76, 0.76, { side: null, end: "oxide", top: "seatWood" });
+  lodBlock(m, -0.45, 0.45, TR_DECK, TR_DECK + 0.42, -0.76, 0.76, { side: false, end: "oxide", top: "seatWood" });
   lodBlock(m, -0.03, 0.03, TR_DECK + 0.42, TR_DECK + 0.92, -0.76, 0.76, { side: "seatWood" });
   for (const x of [-TR_AXLE_X, TR_AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, TR_WHEEL.r, ...side(s, 0.67, 0.8), 8);
 }

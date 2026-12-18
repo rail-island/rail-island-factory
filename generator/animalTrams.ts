@@ -828,11 +828,11 @@ function closedRoof(m: MeshBuilder): void {
 function closedLod(m: MeshBuilder): void {
   const top = C.eave + C.rise;
   lodBlock(m, -C.half, C.half, 0.8, 1.9, -C.hw, C.hw, { side: "claret", top: "timber" });
-  lodBlock(m, -C.sal, C.sal, 1.9, C.eave, -C.hw, C.hw, { side: "cream", top: null });
+  lodBlock(m, -C.sal, C.sal, 1.9, C.eave, -C.hw, C.hw, { side: "cream", top: false });
   lodRoofBox(m, "canvas", -C.half, C.half, C.hw + 0.05, 0.6, C.eave, top);
   lodPolygon(m, "canvas", [[-C.half, C.eave, -C.hw], [C.half, C.eave, -C.hw], [C.half, C.eave, C.hw], [-C.half, C.eave, C.hw]], [0, -1, 0]);
   lodRoofBox(m, "claret", -C.sal + 0.1, C.sal - 0.1, 0.42, 0.42, top - 0.02, top + 0.22);
-  lodBlock(m, -1.2, 1.2, 0.0, 0.8, -0.8, 0.8, { side: "bogie", top: null });
+  lodBlock(m, -1.2, 1.2, 0.0, 0.8, -0.8, 0.8, { side: "bogie", top: false });
 }
 
 const CLOSED: AnimalVehicleSpec = {
@@ -1018,7 +1018,7 @@ function toastrackLod(m: MeshBuilder): void {
   lodRoofBox(m, "white", -half - 0.06, half + 0.06, hw + 0.1, 0.55, eave + 0.04, eave + T.rise);
   lodRoofBox(m, "white", -half + 0.7, half - 0.7, 0.5, 0.5, eave + T.rise, eave + T.rise + 0.18);
   lodBlock(m, -body, body, 0.4, 0.46, -hw - 0.3, hw + 0.3, { side: "board" });
-  lodBlock(m, -1.3, 1.3, 0.0, 0.6, -0.8, 0.8, { side: "bogie", top: null });
+  lodBlock(m, -1.3, 1.3, 0.0, 0.6, -0.8, 0.8, { side: "bogie", top: false });
 }
 
 const TOASTRACK: AnimalVehicleSpec = {
@@ -1236,14 +1236,14 @@ function bobtailRoof(m: MeshBuilder): void {
 
 function bobtailLod(m: MeshBuilder): void {
   const top = B.eave + B.rise;
-  lodBlock(m, B.rear, B.front, 0.74, B.waist, -B.hw, B.hw, { side: "vermilion", top: null });
-  lodBlock(m, B.rear, B.front, B.waist, B.eave, -B.hw, B.hw, { side: "yellow", top: null });
+  lodBlock(m, B.rear, B.front, 0.74, B.waist, -B.hw, B.hw, { side: "vermilion", top: false });
+  lodBlock(m, B.rear, B.front, B.waist, B.eave, -B.hw, B.hw, { side: "yellow", top: false });
   lodBlock(m, B.front, B.dash, 0.78, 1.75, -B.hw, B.hw, { side: "vermilion", top: "timber" });
   lodBlock(m, B.tail, B.rear, 0.74, 0.84, -0.62, 0.62, { side: "timber" });
   lodRoofBox(m, "canvas", B.tail, B.dash, B.hw + 0.05, 0.6, B.eave, top);
   lodPolygon(m, "canvas", [[B.tail, B.eave, -B.hw], [B.dash, B.eave, -B.hw], [B.dash, B.eave, B.hw], [B.tail, B.eave, B.hw]], [0, -1, 0]);
   lodRoofBox(m, "yellow", B.rear + 0.15, B.front - 0.1, 0.4, 0.4, top - 0.02, top + 0.18);
-  lodBlock(m, -1.1, 1.0, 0.0, 0.74, -0.8, 0.8, { side: "bogie", top: null });
+  lodBlock(m, -1.1, 1.0, 0.0, 0.74, -0.8, 0.8, { side: "bogie", top: false });
 }
 
 const BOBTAIL: AnimalVehicleSpec = {

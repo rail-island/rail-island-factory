@@ -10,9 +10,13 @@
 import type { MeshCore, Vec3 } from "./meshCore.ts";
 import { NATIVE } from "./nativeTarget.ts";
 
-/** What a builder keeps that this module reads and writes (MeshCore's protected fields). */
+/**
+ * What a builder keeps that this module reads and writes (MeshCore's protected fields),
+ * typed as MeshCore types them: the C++ build converts a differently typed array into a
+ * copy, and the steps pushed into it would be lost.
+ */
 type Inside = {
-  parts: Array<{ name: string; pivot: Vec3; parent: number; moving?: boolean }>;
+  parts: Array<{ name: string; pivot: Vec3; parent: number; bogie?: boolean; moving?: boolean }>;
   groups: Map<string, { part: number[] }>;
   currentPart: number;
   drawing: boolean;

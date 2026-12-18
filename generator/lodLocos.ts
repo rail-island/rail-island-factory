@@ -141,7 +141,7 @@ export function locoLod(s: LocoLodSpec, budget = 100): MeshBuilder {
       ...(b.optional !== undefined ? { optional: b.optional } : {}),
       draw: (m) => m.scope(b.name, () => {
         const zc = b.zc ?? 0;
-        if (typeof b.w === "number") lodBlock(m, b.x[0], b.x[1], b.y[0], b.y[1], zc - b.w, zc + b.w, { side: b.mat, top: b.top === false ? null : b.top ?? b.mat });
+        if (typeof b.w === "number") lodBlock(m, b.x[0], b.x[1], b.y[0], b.y[1], zc - b.w, zc + b.w, { side: b.mat, top: b.top ?? b.mat });
         else if (b.top === false) lodSideBox(m, b.mat, [[b.x[0], b.y[0]], [b.x[1], b.y[0]], [b.x[1], b.y[1]], [b.x[0], b.y[1]]], -b.w[0], b.w[0]);
         else lodRoofBox(m, b.mat, b.x[0], b.x[1], b.w[0], b.w[1], b.y[0], b.y[1]);
       }),

@@ -44,7 +44,7 @@ compiler's object files stay valid for the unchanged parts.
 | `models_NN.cpp` | the function bodies in parts of about 20,000 lines (13 for the whole catalog), so a build compiles them in parallel and no compiler holds the whole; part 00 also defines the module constants and their initialiser |
 | `models_api.cpp` | the design table and the design API (`rif::models`) |
 | `rif/runtime.h`, `rif/runtime.cpp` | the runtime the generated code is written against |
-| `rif/jsmath.h`, `rif/jsmath.cpp` | V8's fdlibm `sin`, `cos`, `tan`, `atan`, `atan2`, `pow`, `hypot`, bit-exact with Node |
+| `rif/jsmath.h`, `rif/jsmath.cpp` | V8's fdlibm `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `exp`, `pow`, `hypot`, bit-exact with Node |
 | `rif/mesh_builder.h` | the native `MeshBuilder` (the seam) and its `toModel()` |
 | `rif/model.h` | the API: `ModelOut`, `Design` (id, title, the game picker's category, parameters, levels), `designs()`, `findDesign(id)`, `build(design, level, params)` |
 | `MANIFEST.txt` | the designs and the modules they reached |
@@ -119,19 +119,59 @@ A tuple value is never undefined. The factory compiles without `noUncheckedIndex
 ### What differs from JavaScript
 
 - **Identity of converted objects.** A value of one struct passed where another shape is expected is
-  converted: a new object with the target's fields (null stays null). An interface that `extends`
+  converted: a new object with the target's fields (null stays null). A build converts an object to
+  the same struct once: a second conversion hands back the first copy (`rif::tlConvMemo`, cleared at
+  every build), so one object given twice (`{ front: hood, rear: hood }`, `frCiwl.ts`) is still one
+  object and `n === s.rear` tells the ends apart as in JavaScript. An interface that `extends`
   another is its own struct too. So a downcast (`c as Variant`, where `c` came in as the base
   `FillCandidate`) finds only the base's fields, and a write through the converted copy does not reach
   the original. The generator avoids both: it looks the full object up by a key
   (`previews/blockKit.ts`), or keeps one array of the objects it means (`hullKit.ts` `lodGroups`).
   `this` cast to a structural type (`this as { m: MeshBuilder }`, to write a readonly field) would
   be such a copy, and is refused: write the field itself (`csdCoachParts.ts` `drawingInto`).
+  A union of object types (`LodPart | LodRect`) is one merged struct, so a value stored as one is a
+  copy too: a Set or Map keyed by such a union is refused (keep one per type, `lodKit.ts` `fitLod`).
+  An optional chain (`a?.[0]?.body.kind`) stops at its first nullish link, the links after it
+  included. A local read from an array of another element type (`const parts = inside.parts`, typed
+  apart from the core's parts) is a converted copy as well, so a mutating call on it (`push`,
+  `splice`, `sort`, ...) is refused: type the two alike (`loadPart.ts` `Inside`).
+- **A union converts arm by arm.** A union passed as another union (a callback returning
+  `{ skipTo, party } | boolean` where `{ skipTo, party? } | boolean` is expected, `blockKit.ts`)
+  converts the arm it holds, so a `true` stays `true`.
+- **A pair of objects keeps the fields of each.** TypeScript types `a ?? b` by the wider of the two
+  types, which has fewer fields (`UnitEnd ?? { tip, setback }` is `{ tip, setback }`). A spread of such
+  a pair (`{ ...(o.front ?? volumeEnd(...)) }`, `lodUnits.ts` `coachBody`) is copied arm by arm, so
+  the given end's windscreens and paint come along as in JavaScript; a pair assigned where its type is
+  stated takes that type.
+- **Null and undefined are one state.** A `rif::Str`, a pointer or a `rif::Opt` has a single nullish
+  value, so code that tells `null` from `undefined` would differ. Two forms are refused: a default
+  (`{ top = side } = mats`, `(top: string | null = mat) =>`) for a value whose type includes `null`,
+  since JavaScript keeps the null and C++ would take the default (a default of `null` itself is
+  accepted); and a strict test (`=== null`, `!== undefined`) of a value that may be either. The
+  generator says "none" with `false` instead (`lodKit.ts` `lodBlock`, `worldBusDetail.ts`
+  `EndFinish`), or asks a map `has` before `get`.
+- **A number or a boolean is never undefined.** TypeScript types a record's value and an array's
+  element as present (`EMBED[mat]` is a `number`), so C++ holds it as a plain `double` and a missing
+  key would read as NaN. Where such a read is tested - `EMBED[mat] ?? 0`, `t[k] === undefined` - it is
+  made a nullable read (`rif::get`, `rif::atOpt`), which tells absent from present. Any other null
+  test of a value C++ holds as a plain number or boolean is refused, since it would be constant: the
+  value's type hid a null (`bounds[i]!` of a `(number | null)[]`, `lodKit.ts` `cells`; a `?? null`
+  whose result is typed `number`). Keep the null in the type, or test the length or the key first.
+  An array pattern's element whose type takes undefined, or that has a default (`[d0, d1, side]`
+  over 2- and 3-tuples, `shinkansen.ts` cab windows), is read the same way, so it is undefined past
+  the end. Two optional values compare with their presence (`rif::optEq`): an absent door is not
+  door 0 (`busBody.ts`). An array element under `===` or `!==` is read with its presence too, so one
+  past the end equals nothing (`trucks[i] !== false` holds for a third bogie, `shinkansen.ts` `carLod`).
+- **Map and Set keys.** A `-0` key is stored as `+0`, as JavaScript's SameValueZero does.
 - **A literal that spreads a record** (`{ ...TOWER_PALETTE, plaster }`) is a `rif::Rec`, though
   TypeScript types it by its named members alone.
 - **A spread copies the fields an object has.** `{ livery, cab, ...o }` with `o: Partial<TruckSpec>`
-  copies only o's present fields: a null pointer, an undefined string or an empty `rif::Opt` is taken
-  as absent, so a field set explicitly to `undefined` does not clear the literal's value as it would
-  in JavaScript.
+  copies only o's present fields: a null pointer, an undefined string, an empty `rif::Opt` or an empty
+  union is taken as absent, so a field set explicitly to `undefined` does not clear the literal's value
+  as it would in JavaScript. A later property does (`{ ...s, setback: undefined }`); a key set to
+  `undefined` in a literal with nothing spread before it - an override meant to clear the key where the
+  object is spread (`leadEnd: { lowWell: undefined }`) - is refused. Say none with `false` there
+  (`nlDdz.ts`, `ShinkansenSeries.lowWell`), or set the key after the spread (`cd169.ts`).
 - **Strings are UTF-8 bytes.** `length`, indexing and `charCodeAt` count bytes, which is JavaScript's
   count for the ASCII the generator indexes; `[...s]` splits whole code points. `toUpperCase` and
   `toLowerCase` map Latin-1, Latin Extended-A, Greek and Cyrillic as JavaScript does (`ß` to `SS`), so
@@ -143,7 +183,12 @@ A tuple value is never undefined. The factory compiles without `noUncheckedIndex
   (`rif::gen::resetBuildState`, called by `rif::models::build`). JavaScript keeps such state from one
   build to the next; here the previous build's objects are freed with its arena and another thread may
   be building, so a cache starts empty and a `WeakMap` never meets a dead key's address. A design's
-  model must not depend on what an earlier build left behind - in TypeScript neither.
+  model must not depend on what an earlier build left behind - in TypeScript neither. A container
+  made at load time and reached only through a closure (`const planters = new Map()` inside the
+  function that makes each woods type) is not a module variable, so it is not reset: the runtime
+  freezes every container module initialization made, and a build that writes one (`set`, `delete`,
+  `clear`, growing an array) throws `std::logic_error`. Keep such a cache in a module variable
+  (`woods.ts` `PLANTERS`).
 - **Tuples are values** (above): element writes are checked; comparing tuples compares elements.
 
 ### JS-only code
@@ -165,7 +210,8 @@ TypeScript. `toModel()` reads the groups and palette into a `ModelOut`. A genera
 
 The C++ is compiled without contraction or fast-math (`-ffp-contract=off -fno-fast-math`, MSVC
 `/fp:precise`); doubles everywhere; `Math` functions with no exact IEEE result go through the fdlibm
-port V8 uses (`jsmath`). `Math.pow` is fdlibm too; a squared value is `x * x` exactly as V8 does it, and
+port V8 uses (`jsmath`: `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2`, `exp`, `hypot`; the C
+library's differ in the last bit). `Math.pow` is fdlibm too; a squared value is `x * x` exactly as V8 does it, and
 a small per-thread memo serves repeats. The result is the same mesh as the TypeScript build to the last
 bit of every `Float32` the GLB would hold.
 
@@ -194,6 +240,10 @@ one language must throw in the other. It compares the
 `Float32` bits of positions, normals and colours per material, with the materials in order by name. The run
 fails on any difference. `CPP_ROUNDS` (default 5; 0 skips timing) sets the timed rounds.
 
+The whole catalog: 1,171 designs from 514 modules, 4,902 builds at three combinations each
+(`CPP_COMBOS=3`), all identical. One timed round over the defaults (2,368 builds, 9.4 million
+triangles) takes 31 s in C++ against 95 s for TypeScript under Node, about three times as fast.
+
 At phase one: 13 tree designs, 580 builds, all identical. The transpiled code builds them about four
 times as fast as TypeScript under Node (5.6 s against 21.7 s over three rounds on the cloud container;
 a single tree builds in about 1 ms). About a third of the C++ time is `pow` in the per-vertex sRGB
@@ -204,13 +254,24 @@ conversion, kept for exactness.
 - `test/cppTranspile.test.ts` (quick suite): the tuple fixtures (`test/fixtures/cpp/tuples.ts`) - the
   accepted ones transpile, the refused ones fail with their reasons - the module rules
   (`test/fixtures/cpp/modules.ts`: module state a build writes is per thread and reset per build,
-  read-only tables are shared, a record spread stays a record, an absent array converts to null, a
-  `this` cast to a structural type is refused), every tree design transpiles
+  read-only tables are shared, a record spread stays a record, an absent array converts to null, an
+  optional chain stops at its first nullish link, a module's top-level statements run in its init,
+  and the refusals: a `this` cast to a structural type, a Set or Map keyed by a union of object
+  types, an identity taken from a merged union, a tuple tested for truthiness, a write into a
+  converted array, a default for a value that may be null, a strict test of a value that may be null
+  or undefined, a null test of a value typed never null; and the rules: a record's key or an array's
+  index tested for absence is read as possibly absent, as is an array pattern's element past a shorter
+  tuple's end, two optional numbers compare with their presence, as does an array element under `!==`,
+  one object converts once a build, a union converts arm by arm, a spread of `a ?? b` copies each arm's
+  fields, a spread skips an empty union, and a key set to undefined with nothing spread before it is
+  refused), every tree design transpiles
   at every level, `rif::toNumber` gives the same double as `Number()` for a set of edge cases
   (`test/fixtures/cpp/toNumber_main.cpp`), and the regular expressions and case mapping give
   JavaScript's results on the generator's own patterns and the engine's corners
-  (`test/fixtures/cpp/strings_main.cpp`); the compiled ones are skipped where no C++ compiler is
-  installed.
+  (`test/fixtures/cpp/strings_main.cpp`), and a container made at load time throws when a build
+  writes it and a `-0` key is `+0` (`test/fixtures/cpp/frozen_main.cpp`), and `rif::jsmath` gives
+  Node's `Math` results bit for bit on random and edge inputs (`test/fixtures/cpp/jsmath_main.cpp`);
+  the compiled ones are skipped where no C++ compiler is installed.
 - `test/cppCompare.test.ts` (full suite only): the `--compare` run over the tree designs, and over
   the designs that once built differently in C++ (`REGRESSIONS`, three combinations each), skipped
   where no C++ compiler is installed.

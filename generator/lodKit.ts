@@ -261,7 +261,7 @@ function cells(base: string, regions: ReadonlyArray<readonly [number, number, st
   const bounds: Array<number | null> = [null, ...cuts, null];
   const out: Cell[] = [];
   for (let i = 1; i < bounds.length; i++) {
-    const [a, b] = [bounds[i - 1]!, bounds[i]!];
+    const [a, b] = [bounds[i - 1] ?? null, bounds[i] ?? null];
     const mid = a === null ? (b ?? 0) - 1e3 : b === null ? a + 1e3 : (a + b) / 2;
     let mat = base;
     for (const [r0, r1, rm] of regions) if (mid > r0 && mid < r1) mat = rm;
@@ -471,12 +471,15 @@ export function fitLod(spec: LodSpec, budget: number): MeshBuilder {
   const lastStep = (spec.coarse ? PROFILE.length : FINE_STEPS) - 1;
   const build = (): MeshBuilder => {
     const m = new MeshBuilder({ ...LOD_PALETTE, ...spec.palette });
-    const gone = new Set(optional.slice(0, dropped).filter((o) => !back.has(o)).flatMap((o) => [o.part, o.win]));
-    const keep = (ws?: readonly LodRect[]) => ws?.filter((w) => !gone.has(w));
+    // a set per kind: the C++ build keeps identity only in a collection of one object type
+    const given = optional.slice(0, dropped).filter((o) => !back.has(o));
+    const goneParts = new Set(given.flatMap((o) => (o.part ? [o.part] : [])));
+    const goneWins = new Set(given.flatMap((o) => (o.win ? [o.win] : [])));
+    const keep = (ws?: readonly LodRect[]) => ws?.filter((w) => !goneWins.has(w));
     const draw = (section: number | null) => {
       const mine = (x: { section?: number }) => section === null || (x.section ?? 0) === section;
       m.scope("body", () => { for (const sh of shells) if (mine(sh)) drawShell(m, { ...sh, sideWindows: keep(sh.sideWindows), endWindows: keep(sh.endWindows) }, ...PROFILE[tol]!); });
-      m.scope("parts", () => { for (const p of spec.parts) if (mine(p) && !gone.has(p)) p.draw(m); });
+      m.scope("parts", () => { for (const p of spec.parts) if (mine(p) && !goneParts.has(p)) p.draw(m); });
     };
     if (spec.sections) drawSections(m, spec.sections, draw);
     else draw(null);
@@ -677,15 +680,16 @@ export function lodWheel(m: MeshBuilder, mat: string, x: number, r: number, z0: 
 /**
  * A box x0..x1, y0..y1, z0..z1: its long sides (the z faces), its ends (the x
  * faces), its top and its bottom, each in its own material; a face whose
- * material is null is left out. The ends and top default to the sides'
+ * material is false is left out (false, not null: the C++ build cannot tell a null
+ * from an absent value, which takes the default). The ends and top default to the sides'
  * material, the bottom to none (it stands on something).
  */
 export function lodBlock(
   m: MeshBuilder,
   x0: number, x1: number, y0: number, y1: number, z0: number, z1: number,
-  mats: { side?: string | null; end?: string | null; top?: string | null; bottom?: string | null },
+  mats: { side?: string | false; end?: string | false; top?: string | false; bottom?: string | false },
 ): void {
-  const { side = null, end = side, top = side, bottom = null } = mats;
+  const { side = false, end = side, top = side, bottom = false } = mats;
   if (side) for (const [z, s] of [[z0, -1], [z1, 1]] as const) lodPolygon(m, side, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], [0, 0, s]);
   if (end) for (const [x, s] of [[x0, -1], [x1, 1]] as const) lodPolygon(m, end, [[x, y0, z0], [x, y0, z1], [x, y1, z1], [x, y1, z0]], [s, 0, 0]);
   if (top) lodPolygon(m, top, [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [0, 1, 0]);

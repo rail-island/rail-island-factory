@@ -426,9 +426,9 @@ export function americanTruckLod(_params?: ParamValues, budget = 200): MeshBuild
   const fender: Ring = [[5.3, 0.8], [6.35, 1.16], [7.55, 1.16], [7.72, 0.82]];
   const R = 0.56;
   const tractor: LodPart[] = [
-    { draw: (m) => m.scope("frame rails", () => lodBlock(m, 0, 8.13, 0.72, FRAME_TOP, -0.48, 0.48, { side: "darkMetal", end: null, top: null })) },
+    { draw: (m) => m.scope("frame rails", () => lodBlock(m, 0, 8.13, 0.72, FRAME_TOP, -0.48, 0.48, { side: "darkMetal", end: false, top: false })) },
     { draw: (m) => m.scope("hood", () => lodSweep(m, "x", hood, 5.35, HOOD_X1, "paint", null, true)) },
-    { draw: (m) => m.scope("grille", () => lodBlock(m, 7.95, 8.16, 0.8, 2.06, -0.63, 0.63, { side: null, end: "chrome", top: "chrome" })) },
+    { draw: (m) => m.scope("grille", () => lodBlock(m, 7.95, 8.16, 0.8, 2.06, -0.63, 0.63, { side: false, end: "chrome", top: "chrome" })) },
     { draw: (m) => m.scope("bumper", () => lodBlock(m, 8.13, 8.45, 0.42, 0.78, -1.22, 1.22, { side: "chrome" })) },
     { draw: (m) => m.scope("front fenders", () => { for (const s of [-1, 1]) lodSweep(m, "z", fender, ...side(s, 0.5, 1.22), "paint", s > 0 ? [null, "paint"] : ["paint", null], true); }) },
     { draw: (m) => m.scope("cab", () => {
@@ -460,7 +460,7 @@ export function americanTruckLod(_params?: ParamValues, budget = 200): MeshBuild
     { draw: (m) => m.scope("van", () => lodSweep(m, "x", [[-1.3, PIVOT[1] + 0.01], [1.3, PIVOT[1] + 0.01], [1.3, TRAILER_TOP], [-1.3, TRAILER_TOP]], TRAILER_REAR, TRAILER_FRONT,
       [[0, 1.32, "darkMetal"], [1.32, TRAILER_TOP, "aluminum"]], "aluminum", true)) },
     { draw: (m) => m.scope("wheels", () => { for (const s of [-1, 1]) for (const x of TRAILER_AXLES) lodWheel(m, "tread", x, R, ...side(s, 0.56, 1.15), 6, "lower"); }) },
-    { optional: 8, draw: (m) => m.scope("landing gear", () => lodBlock(m, -0.66, -0.54, 0.25, TRAILER_FLOOR, -1.07, 1.07, { side: "darkMetal", top: null })) },
+    { optional: 8, draw: (m) => m.scope("landing gear", () => lodBlock(m, -0.66, -0.54, 0.25, TRAILER_FLOOR, -1.07, 1.07, { side: "darkMetal", top: false })) },
   ];
   return fitLod({
     palette: LOD_TRUCK_PALETTE,

@@ -58,6 +58,8 @@ interface Shape {
   key: string;
   canonical: number;
   hint: string;
+  /** Merged from a union of object types: each value stored as one is a copy. */
+  merged?: boolean;
 }
 
 export interface TranspileResult {
@@ -78,8 +80,8 @@ const CPP_KEYWORDS = new Set(
 const MATH_FN: Record<string, string> = {
   sin: "rif::jsmath::sin", cos: "rif::jsmath::cos", tan: "rif::jsmath::tan", atan: "rif::jsmath::atan", atan2: "rif::jsmath::atan2",
   pow: "rif::powJs", sqrt: "std::sqrt", abs: "std::fabs", floor: "std::floor", ceil: "std::ceil", trunc: "std::trunc",
-  round: "rif::jsRound", sign: "rif::jsSign", imul: "rif::imul", exp: "std::exp", log: "std::log", log2: "std::log2", log10: "std::log10",
-  asin: "std::asin", acos: "std::acos", cbrt: "std::cbrt", fround: "rif::fround",
+  round: "rif::jsRound", sign: "rif::jsSign", imul: "rif::imul", exp: "rif::jsmath::exp", log: "std::log", log2: "std::log2", log10: "std::log10",
+  asin: "rif::jsmath::asin", acos: "rif::jsmath::acos", cbrt: "std::cbrt", fround: "rif::fround",
 };
 const MATH_CONST: Record<string, string> = {
   PI: "3.141592653589793", E: "2.718281828459045", SQRT2: "1.4142135623730951", SQRT1_2: "0.7071067811865476",
@@ -87,6 +89,8 @@ const MATH_CONST: Record<string, string> = {
 };
 const PURE_GLOBALS = new Set(["Math", "Number", "isFinite", "isNaN", "parseInt", "parseFloat", "String"]);
 
+/** The array methods that change the array they are called on. */
+const ARRAY_MUTATORS = new Set(["push", "pop", "shift", "unshift", "splice", "sort", "reverse", "fill", "copyWithin"]);
 const UNDEF = "@undefined";
 
 export class CppTranspiler {
@@ -100,6 +104,10 @@ export class CppTranspiler {
   private queue: ts.Node[] = [];
   private seen = new Set<ts.Node>();
   private reachedTop = new Set<ts.Statement>();
+  /** The modules some statement of which is reached: their top-level statements run when they load. */
+  private reachedFiles = new Set<ts.SourceFile>();
+  /** The element or property read whose nullishness is being tested (presenceRead). */
+  private presenceNode: ts.Node | undefined;
   private reachedMembers = new Set<ts.Node>();
   private reachedClasses = new Set<ts.ClassDeclaration>();
 
@@ -258,6 +266,22 @@ export class CppTranspiler {
     if (live) f(live);
   }
 
+  /**
+   * A module loads whole: its top-level statements that are no declaration
+   * (`PARAMS["proc-vehicle-rocket"] = [...]`, a loop filling a table) run then, so they
+   * are reached with it, and init() runs them in order among the variables.
+   */
+  private reachModule(sf: ts.SourceFile): void {
+    if (this.reachedFiles.has(sf)) return;
+    this.reachedFiles.add(sf);
+    for (const st of sf.statements) {
+      if (!(ts.isVariableStatement(st) || ts.isFunctionDeclaration(st) || ts.isClassDeclaration(st) || ts.isInterfaceDeclaration(st) || ts.isTypeAliasDeclaration(st) || ts.isImportDeclaration(st) || ts.isExportDeclaration(st) || ts.isEnumDeclaration(st) || ts.isModuleDeclaration(st) || ts.isEmptyStatement(st))) {
+        this.reachedTop.add(st);
+        this.walkReach(st);
+      }
+    }
+  }
+
   private classOf(n: ts.Node): ts.ClassDeclaration {
     return (ts.isParameter(n) ? n.parent.parent : n.parent) as ts.ClassDeclaration;
   }
@@ -273,6 +297,7 @@ export class CppTranspiler {
     if (ts.isVariableStatement(n) || ts.isFunctionDeclaration(n)) {
       this.reachedTop.add(n);
       this.walkReach(n);
+      this.reachModule(n.getSourceFile());
       return;
     }
     // a class member
@@ -570,16 +595,11 @@ export class CppTranspiler {
         return "rif::Arr<double>*";
       }
       const lib = this.libName(t);
-      if (lib === "Map" || lib === "ReadonlyMap") {
+      if (lib === "Map" || lib === "ReadonlyMap" || lib === "WeakMap") {
         const [k, v] = this.typeArgs(t);
-        return `rif::Map<${this.cpp(k!, node)}, ${this.elementCpp(v!, node)}>*`;
+        return `rif::Map<${this.keyCpp(k!, node)}, ${this.elementCpp(v!, node)}>*`;
       }
-      if (lib === "Set" || lib === "ReadonlySet") return `rif::Set<${this.cpp(this.typeArgs(t)[0]!, node)}>*`;
-      if (lib === "WeakMap") {
-        const [k, v] = this.typeArgs(t);
-        return `rif::Map<${this.cpp(k!, node)}, ${this.elementCpp(v!, node)}>*`;
-      }
-      if (lib === "WeakSet") return `rif::Set<${this.cpp(this.typeArgs(t)[0]!, node)}>*`;
+      if (lib === "Set" || lib === "ReadonlySet" || lib === "WeakSet") return `rif::Set<${this.keyCpp(this.typeArgs(t)[0]!, node)}>*`;
       if (lib === "Float64Array") return "rif::Arr<double>*";
       if (lib === "ArrayLike" || lib === "ReadonlyArray") {
         const a = t.aliasTypeArguments?.[0] ?? this.typeArgs(t)[0];
@@ -633,6 +653,19 @@ export class CppTranspiler {
   }
 
   private typeErrors = new Set<string>();
+  /**
+   * A Set's element or a Map's key. A union of object types (`LodPart | LodRect`) is one
+   * merged struct in C++, and every value stored as one is a copy: identity, which is
+   * what such a collection is for, would be lost. Refused: keep a collection per type.
+   */
+  private keyCpp(k: ts.Type, node: ts.Node | undefined): string {
+    const c = this.cpp(k, node);
+    const nn = this.checker.getNonNullableType(k);
+    const objects = nn.isUnion() ? nn.types.filter((x) => (x.flags & ts.TypeFlags.Object) !== 0 && !this.checker.isArrayType(x) && !this.checker.isTupleType(x)) : [];
+    if (objects.length > 1 && /^@S\d+@\*$|^S_\w+\*$/.test(c)) this.typeFail(node, `a Set or Map keyed by a union of object types (${this.checker.typeToString(nn)}): C++ copies each key into one merged struct, losing identity; keep one collection per type`);
+    return c;
+  }
+
   private typeFail(node: ts.Node | undefined, what: string): void {
     const at = node ? this.where(node) : "?";
     const key = `${at}: unsupported type ${what}${node ? `: ${node.getText().slice(0, 60).replace(/\s+/g, " ")}` : ""}`;
@@ -668,7 +701,7 @@ export class CppTranspiler {
     const known = this.shapeOfType.get(t);
     if (known !== undefined) return `@S${known}@*`;
     const id = this.shapes.length;
-    const shape: Shape = { id, fields: [], names: new Set(), key: "", canonical: id, hint: "" };
+    const shape: Shape = { id, fields: [], names: new Set(), key: "", canonical: id, hint: "", merged: !!parts && parts.length > 1 };
     this.shapes.push(shape);
     this.shapeOfType.set(t, id);
     const name = this.namedTypeName(t);
@@ -693,6 +726,7 @@ export class CppTranspiler {
     if (same) {
       shape.canonical = same.id;
       for (const n of shape.names) same.names.add(n);
+      if (shape.merged) same.merged = true;
     }
     shape.hint = shape.fields.map((f) => f.name).join("_") || "empty";
     return `@S${id}@*`;
@@ -770,8 +804,15 @@ export class CppTranspiler {
     // unions
     const fu = this.unionParts(from);
     if (fu) {
-      if (this.sameCpp(fu[0], to)) return `(${code}).a`;
-      if (this.sameCpp(fu[1], to)) return `(${code}).b`;
+      // one member is the target: when the other converts to it too (`Band | [y0, y1, mat]` to
+      // Band), the value may be either, and the tag decides; otherwise the checker narrowed it
+      const same = this.sameCpp(fu[0], to) ? 0 : this.sameCpp(fu[1], to) ? 1 : -1;
+      if (same >= 0) {
+        const v = this.tmp("u");
+        const other = this.tryCoerce(`${v}.${same ? "a" : "b"}`, fu[1 - same]!, to);
+        if (other !== null) return `[&](const auto& ${v}) { return ${v}.is${same ? "B" : "A"}() ? ${v}.${same ? "b" : "a"} : ${other}; }(${code})`;
+        return `(${code}).${same ? "b" : "a"}`;
+      }
     }
     const tu = this.unionParts(to);
     if (tu) {
@@ -814,11 +855,18 @@ export class CppTranspiler {
       });
       return `[&](${from} ${v}) { if (!${v}) return (${to})nullptr; auto* ${v}o = rif::make<${to.slice(0, -1)}>(); ${sets.join(" ")} return ${v}o; }(${code})`;
     }
-    // a literal's struct as a record (a table written as an object literal)
+    // a literal's struct as a record (a table written as an object literal): the keys it has. A
+    // struct merged from several literals (one livery's palette among others') holds the others'
+    // keys absent - null or an empty Opt - and a record must not gain them
     if (fs !== null && tr) {
       const v = this.tmp("r");
-      const sets = this.canon(fs).fields.map((f) => `${v}->set(${this.str(f.name)}, ${this.coerce(`_s->${f.cname}`, f.cpp, tr[1]!, node)});`);
-      return `[&](auto* _s) { auto* ${v} = ${to.replace(/\*$/, "")}::make(); ${sets.join(" ")} return ${v}; }(${code})`;
+      const sets = this.canon(fs).fields.map((f) => {
+        const set = (val: string, c: string) => `${v}->set(${this.str(f.name)}, ${this.coerce(val, c, tr[1]!, node)});`;
+        if (f.cpp.startsWith("rif::Opt<")) return `if (_s->${f.cname}.has) ${set(`_s->${f.cname}.v`, this.nonNull(f.cpp))}`;
+        if (f.cpp === "rif::Str" || f.cpp.endsWith("*") || f.cpp.startsWith("rif::Fn<")) return `if (!rif::isNullish(_s->${f.cname})) ${set(`_s->${f.cname}`, f.cpp)}`;
+        return set(`_s->${f.cname}`, f.cpp);
+      });
+      return `[&](auto* _s) { if (!_s) return (${to})nullptr; auto* ${v} = ${to.replace(/\*$/, "")}::make(); ${sets.join(" ")} return ${v}; }(${code})`;
     }
     // value tuples and arrays
     const ft = this.tup(from), tt = this.tup(to);
@@ -865,7 +913,13 @@ export class CppTranspiler {
     // a class pointer to its base class
     if (from.endsWith("*") && to.endsWith("*") && this.isBaseClass(to.slice(0, -1), from.slice(0, -1))) return code;
     // `object`: identity only
-    if (to === "rif::Obj" && from.endsWith("*")) return `static_cast<rif::Obj>(${code})`;
+    if (to === "rif::Obj" && from.endsWith("*")) {
+      // an identity (a Set's or Map's key typed `object`) taken from a merged union's copy
+      const sid = this.shapeId(from);
+      if (sid !== null && this.canon(sid).merged)
+        this.typeFail(node, "an object identity taken from a union of object types: C++ copied the object into one merged struct (type each piece on its own, e.g. annotate a map's result)");
+      return `static_cast<rif::Obj>(${code})`;
+    }
     // a class instance as a structural type (`Pick<MeshBuilder, "quad">`): its methods bound, its fields read
     if (tsId !== null && /^[A-Za-z_]\w*\*$/.test(from)) {
       const cls = this.classDecl(from.slice(0, -1));
@@ -891,8 +945,17 @@ export class CppTranspiler {
         return `[&](${from} ${v}) { if (!${v}) return (${to})nullptr; auto* ${v}o = rif::make<${to.slice(0, -1)}>(); ${sets.join(" ")} return ${v}o; }(${code})`;
       }
     }
-    // a union taking the value through a member it converts to
+    // a union to a union: arm by arm, so neither arm is dropped (`S | boolean` to `T | boolean`
+    // keeps the boolean; taking it through the member S converts to would read `.a` of a bool)
+    if (fu && tu) {
+      const v = this.tmp("u");
+      const a = this.tryCoerce(`${v}.a`, fu[0], to), b = this.tryCoerce(`${v}.b`, fu[1], to);
+      if (a !== null && b !== null) return `[&](const auto& ${v}) { return ${v}.isA() ? ${to}(${a}) : ${v}.isB() ? ${to}(${b}) : ${to}(); }(${code})`;
+    }
+    // a union taking the value through a member it converts to: the same type first
     if (tu) {
+      const same = [tu[0], tu[1]].indexOf(from);
+      if (same >= 0) return same === 1 && from.startsWith("rif::Fn<") ? `${to}(${from}(${code}))` : `${to}(${code})`;
       for (const [i, m] of [tu[0], tu[1]].entries()) {
         const c = this.tryCoerce(code, from, m);
         if (c !== null) return i === 1 && m.startsWith("rif::Fn<") ? `${to}(${m}(${c}))` : `${to}(${c})`;
@@ -995,7 +1058,8 @@ export class CppTranspiler {
         }).filter(Boolean);
         this.convCtx = "";
         protos.push(`inline @S${to.id}@* ${c.name}(@S${from.id}@* s);`);
-        out.push(`inline @S${to.id}@* ${c.name}(@S${from.id}@* s) {\n  if (!s) return nullptr;\n  auto* o = rif::make<@S${to.id}@>();\n${lines.join("\n")}\n  return o;\n}`);
+        // the copy made of the same object before, this build: identity holds as in JavaScript
+        out.push(`inline @S${to.id}@* ${c.name}(@S${from.id}@* s) {\n  if (!s) return nullptr;\n  static const char tag = 0;\n  void*& slot = rif::tlConvMemo[rif::ConvKey{s, &tag}];\n  if (slot) return static_cast<@S${to.id}@*>(slot);\n  auto* o = rif::make<@S${to.id}@>();\n  slot = o;\n${lines.join("\n")}\n  return o;\n}`);
         this.stats.conversions++;
       }
     }
@@ -1422,6 +1486,10 @@ export class CppTranspiler {
       const modReset: string[] = [];
       for (const st of sf.statements) {
         if (!this.reachedTop.has(st)) continue;
+        if (!ts.isVariableStatement(st) && !ts.isFunctionDeclaration(st)) {
+          modInit.push(this.stmt(st, "  ").replace(/\n$/, ""));
+          continue;
+        }
         if (ts.isFunctionDeclaration(st)) {
           if (!st.body) continue;
           const name = CppTranspiler.escape(st.name!.text);
@@ -1582,6 +1650,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
 ${resets.join("\n\n")}
 
 void resetBuildState() {
+  rif::clearConvMemo();
 ${resetModules.map((ns) => `  ${ns}::resetState();`).join("\n")}
 }`;
     // definitions in order, cut into parts of about PART_LINES lines, a namespace reopened where a part starts
@@ -1784,6 +1853,7 @@ ${c.join("\n\n")}
         const local = this.nonNull(c);
         let init = arg;
         if (p.initializer) {
+          this.nullDefault(p);
           const v = this.exprTo(p.initializer, local);
           init = pc.startsWith("rif::Opt<") ? `(${arg}.has ? ${arg}.v : ${v})` : `(rif::isNullish(${arg}) ? ${v} : ${arg})`;
         }
@@ -1794,6 +1864,7 @@ ${c.join("\n\n")}
         list.push(`${pc} ${arg}${dflt}`);
         let src = arg;
         if (p.initializer) {
+          this.nullDefault(p);
           const v = this.exprTo(p.initializer, this.nonNull(c));
           src = this.tmp("d");
           prologue.push(pc.startsWith("rif::Opt<") ? `${this.nonNull(c)} ${src} = ${arg}.has ? ${arg}.v : ${v};` : `${this.nonNull(c)} ${src} = rif::isNullish(${arg}) ? ${v} : ${arg};`);
@@ -2114,7 +2185,8 @@ ${c.join("\n\n")}
       const st = `rif::HTup<${k}, ${v}>`;
       return { storage: st, loop: (a, i) => `for (uint32_t ${i} = 0; ${i} < ${a}->n; ${i}++) if (${a}->e[${i}].live)`, read: (a, i) => `${st}::of(${a}->e[${i}].key, ${a}->e[${i}].value)` };
     }
-    if (cpp === "rif::Str") return { storage: "rif::Str", loop: (a, i) => `for (uint32_t ${i} = 0; ${i} < ${a}.n; ${i}++)`, read: (a, i) => `rif::charAt(${a}, ${i})` };
+    // a string: its code points, as JavaScript's string iterator (`[...s]` too), not its bytes
+    if (cpp === "rif::Str") return { storage: "rif::Str", loop: (a, i) => `for (uint32_t ${i} = 0; ${i} < ${a}.n; ${i} += rif::charLen(${a}, ${i}))`, read: (a, i) => `rif::codePointAt(${a}, ${i})` };
     void node;
     return null;
   }
@@ -2198,6 +2270,28 @@ ${c.join("\n\n")}
     return found;
   }
 
+  /**
+   * A default (`{ top = side } = mats`, `(x = 1) =>`) for a value that may be null: JavaScript
+   * keeps a null and takes the default only for undefined, but C++ keeps one nullish state for
+   * both, so the default would replace the null too.
+   */
+  private nullDefault(d: ts.BindingElement | ts.ParameterDeclaration): void {
+    // `= null`: null and undefined both end as null, as in JavaScript
+    if (d.initializer && this.skipParens(d.initializer).kind === ts.SyntaxKind.NullKeyword) return;
+    let t: ts.Type | undefined;
+    if (ts.isParameter(d)) t = d.type ? this.checker.getTypeFromTypeNode(d.type) : undefined;
+    else if (ts.isObjectBindingPattern(d.parent)) {
+      const key = d.propertyName ?? d.name;
+      const name = ts.isIdentifier(key) || ts.isStringLiteral(key) ? key.text : undefined;
+      const prop = name !== undefined ? this.checker.getTypeAtLocation(d.parent).getProperty(name) : undefined;
+      t = prop ? this.checker.getTypeOfSymbol(prop) : undefined;
+    }
+    if (!t) return;
+    const parts = t.isUnion() ? t.types : [t];
+    if (parts.some((x) => x.flags & ts.TypeFlags.Null))
+      this.fail(d, "a default for a value that may be null: JavaScript keeps a null and defaults only undefined, C++ cannot tell them apart (test `=== undefined` explicitly)");
+  }
+
   /** Declarations binding a pattern from `src` (a C++ expression of type `srcCpp`). */
   private destructure(pattern: ts.BindingName, src: string, srcCpp: string): string[] {
     const out: string[] = [];
@@ -2216,6 +2310,7 @@ ${c.join("\n\n")}
       const c = this.storageOfSymbol(sym, el.name);
       let v = this.coerce(read, readCpp, c, el);
       if (el.initializer) {
+        this.nullDefault(el);
         const dv = this.exprTo(el.initializer, c);
         v = readCpp.startsWith("rif::Opt<") ? `(${read}.has ? ${this.coerce(`${read}.v`, this.nonNull(readCpp), c, el)} : ${dv})` : `(rif::isNullish(${read}) ? ${dv} : ${this.coerce(read, readCpp, c, el)})`;
       }
@@ -2241,6 +2336,7 @@ ${c.join("\n\n")}
       pattern.elements.forEach((el, i) => {
         if (ts.isOmittedExpression(el)) return;
         if (tu) bind(el, i < tu.n ? `${src}.d[${i}]` : `rif::undef<${tu.el}>()`, tu.el);
+        else if (this.mayBeAbsent(el)) bind(el, `rif::atOpt(${src}, ${i})`, this.nullable(m![1]!));
         else bind(el, `rif::at(${src}, ${i})`, m![1]!);
       });
     } else if (ts.isObjectBindingPattern(pattern)) {
@@ -2250,7 +2346,14 @@ ${c.join("\n\n")}
           const sym = this.checker.getSymbolAtLocation(el.name)!;
           const c = this.storageOfSymbol(sym, el.name);
           const name = CppTranspiler.escape(el.name.text);
-          const v = this.coerce(src, srcCpp, c, el);
+          let v = this.coerce(src, srcCpp, c, el);
+          // of a record: a copy without the keys the pattern names (`{ system: _s, ...rest } = params`)
+          const rec = c.match(/^rif::Rec<(.+)>\*$/);
+          if (rec) {
+            const named = pattern.elements.filter((x) => x !== el).map((x) => x.propertyName ?? x.name).filter(ts.isIdentifier).map((k) => `_k != ${this.str(k.text)}`);
+            const t = this.tmp("rest");
+            v = `[&]() { auto* ${t} = rif::Rec<${rec[1]}>::make(); auto* _from = ${v}; if (_from) _from->each([&](const rif::Str& _k, ${rec[1]}& _v) { if (${named.length ? named.join(" && ") : "true"}) ${t}->set(_k, _v); }); return ${t}; }()`;
+          }
           out.push(this.boxed.has(sym) ? `auto* ${name} = rif::box<${c}>(${v});` : `${c} ${name} = ${v};`);
           continue;
         }
@@ -2409,7 +2512,7 @@ ${c.join("\n\n")}
    * array's length, or type the read `T | undefined`.
    */
   private tupleTest(e: ts.Expression): string {
-    return this.fail(e, "a tuple tested for truthiness: a C++ tuple is never undefined (test the array's length, or type the read `| undefined`)").code;
+    return this.fail(e, "a tuple tested for truthiness or nullishness: a C++ tuple is never undefined (test the array's length, or type the read `| undefined`)").code;
   }
 
   expr(e: ts.Expression): Out {
@@ -2737,7 +2840,7 @@ ${c.join("\n\n")}
       const rec = objCpp.match(/^rif::Rec<(.+)>\*$/);
       if (rec) {
         const t = this.checker.getTypeAtLocation(e);
-        const nullableRead = !!(t.isUnion() && t.types.some((x) => this.isUndefinedLike(x)));
+        const nullableRead = this.presenceNode === e || !!(t.isUnion() && t.types.some((x) => this.isUndefinedLike(x)));
         return nullableRead ? { code: `rif::get(${obj}, rif::Str(${JSON.stringify(name)}))`, cpp: this.nullable(rec[1]!) } : { code: `rif::getOr(${obj}, rif::Str(${JSON.stringify(name)}))`, cpp: rec[1]! };
       }
       const sym = this.checker.getSymbolAtLocation(e.name);
@@ -2810,10 +2913,11 @@ ${c.join("\n\n")}
     const objCpp = this.nonNull(o.cpp);
     const idx = e.argumentExpression;
     const t = this.checker.getTypeAtLocation(e);
-    const nullableRead = !!(t.isUnion() && t.types.some((x) => this.isUndefinedLike(x)));
+    const nullableRead = this.presenceNode === e || !!(t.isUnion() && t.types.some((x) => this.isUndefinedLike(x)));
     // a link of an optional chain after the `?.` (`a?.b.c`): the chain stops at the first
     // nullish link, so this one is guarded too, though it has no `?.` of its own
     const optional = !!e.questionDotToken || ts.isOptionalChain(e);
+    if (e.questionDotToken && (this.tup(o.cpp) || this.htup(o.cpp))) return { code: this.tupleTest(e.expression), cpp: "double" };
     const outerCpp = objCpp;
     const read = (obj: string, objCpp: string = outerCpp): Out | null => {
       const ht = this.htup(objCpp);
@@ -3409,7 +3513,7 @@ ${c.join("\n\n")}
         const x = this.expr(args[0]!);
         const u = this.unionParts(x.cpp);
         const isArr = (c: string) => /^rif::Arr<.+>\*$/.test(c) || !!this.tup(c) || !!this.htup(c);
-        if (u) return { code: isArr(u[0]) ? `(${x.code}).isA()` : isArr(u[1]) ? `(${x.code}).isB()` : "false", cpp: "bool" };
+        if (u) return { code: this.unionTest(x.code, x.cpp, isArr), cpp: "bool" };
         if (isArr(this.nonNull(x.cpp))) return { code: /^rif::Arr/.test(x.cpp) ? `(${x.code} != nullptr)` : "true", cpp: "bool" };
         return { code: `((void)(${x.code}), false)`, cpp: "bool" };
       }
@@ -3569,7 +3673,7 @@ ${c.join("\n\n")}
     if (drec && ssid !== null) {
       return `if (${src}) { ${this.canon(ssid).fields.map((f) => {
         const read = `${src}->${f.cname}`;
-        const opt = f.cpp.startsWith("rif::Opt<") || f.cpp === "rif::Str" || f.cpp.endsWith("*") || f.cpp.startsWith("rif::Fn<");
+        const opt = f.cpp.startsWith("rif::Opt<") || f.cpp === "rif::Str" || f.cpp.endsWith("*") || f.cpp.startsWith("rif::Fn<") || !!this.unionParts(f.cpp);
         return `${opt ? `if (!rif::isNullish(${read})) ` : ""}${dst}->set(${this.str(f.name)}, ${this.coerce(f.cpp.startsWith("rif::Opt<") ? `${read}.v` : read, this.nonNull(f.cpp), drec[1]!, node)});`;
       }).join(" ")} }`;
     }
@@ -3588,6 +3692,21 @@ ${c.join("\n\n")}
   private arrayCall(obj: string, objCpp: string, name: string, e: ts.CallExpression): Out {
     const el = objCpp.match(/^rif::Arr<(.+)>\*$/)![1]!;
     const args = e.arguments;
+    // a write into a local that holds an array converted from another element type
+    // (`const parts = inside.parts`, typed apart from MeshCore's): C++ made it a copy
+    if (ARRAY_MUTATORS.has(name) && ts.isPropertyAccessExpression(e.expression)) {
+      const recv = this.skipParens(e.expression.expression);
+      const d = ts.isIdentifier(recv) ? this.checker.getSymbolAtLocation(recv)?.valueDeclaration : undefined;
+      let init = d && ts.isVariableDeclaration(d) ? d.initializer : undefined;
+      while (init && (ts.isParenthesizedExpression(init) || ts.isNonNullExpression(init))) init = init.expression;
+      // only a read of an existing array is converted; a literal or a call makes a new one
+      const read = init && (ts.isIdentifier(init) || ts.isPropertyAccessExpression(init) || ts.isElementAccessExpression(init));
+      if (d && ts.isVariableDeclaration(d) && init && read && ts.isIdentifier(d.name)) {
+        const from = this.nonNull(this.cpp(this.checker.getTypeAtLocation(init), init));
+        if (/^rif::Arr<.+>\*$/.test(from) && !this.sameCpp(from, objCpp))
+          return this.fail(e, `${name}() into ${d.name.text}, an array converted from ${init.getText().slice(0, 40)}: C++ made it a copy, and the write would not reach the original (type them alike)`);
+      }
+    }
     const cb = (i: number, params: string[], ret?: string): string => {
       const a = args[i]!;
       const n = this.skipParens(a);
@@ -4105,7 +4224,9 @@ ${c.join("\n\n")}
 
   private nullish(e: ts.BinaryExpression, want?: string): Out {
     const rt = this.orType(e, want);
-    const l = this.expr(e.left);
+    const l = this.presenceRead(e.left);
+    if (this.tup(l.cpp) || this.htup(l.cpp)) return { code: this.tupleTest(e.left), cpp: rt };
+    if (l.cpp === "double" || l.cpp === "bool") return this.neverNullish(e);
     const t = this.tmp("n");
     const inner = l.cpp.startsWith("rif::Opt<") ? `${t}.v` : t;
     const innerCpp = this.nonNull(l.cpp);
@@ -4115,6 +4236,43 @@ ${c.join("\n\n")}
       if (l.cpp.startsWith("rif::Opt<") && this.sameCpp(innerCpp, rt)) return { code: `rif::orElse(${l.code}, ${rv})`, cpp: rt };
     }
     return { code: `[&]() -> ${rt} { auto ${t} = ${l.code}; if (!rif::isNullish(${t})) return ${lv}; return ${rv}; }()`, cpp: rt };
+  }
+
+  /**
+   * Whether an array pattern's element may lie past the array's end: its type takes undefined
+   * (`[d0, d1, y0, y1, side]` over a union of 4- and 5-tuples), or it has a default. Read with
+   * `rif::atOpt`: `rif::at` past the end reads a NaN, present, where JavaScript reads undefined.
+   */
+  private mayBeAbsent(el: ts.BindingElement): boolean {
+    if (el.initializer) return true;
+    const t = this.checker.getTypeAtLocation(el.name);
+    return t.isUnion() ? t.types.some((x) => this.isUndefinedLike(x)) : this.isUndefinedLike(t);
+  }
+
+  /**
+   * The read whose nullishness is tested (`EMBED[mat] ?? 0`, `t[k] === undefined`). TypeScript
+   * types a record's or an array's element as present (`number`), but a missing key or an index
+   * past the end is undefined; a C++ double or bool has no undefined, so such a read is made a
+   * nullable one (`rif::get`, `rif::atOpt`), which tells absent from present.
+   */
+  private presenceRead(e: ts.Expression): Out {
+    const x = this.skipParens(e);
+    const prev = this.presenceNode;
+    if (ts.isElementAccessExpression(x) || ts.isPropertyAccessExpression(x)) this.presenceNode = x;
+    try {
+      return this.expr(e);
+    } finally {
+      this.presenceNode = prev;
+    }
+  }
+
+  /**
+   * A null test of a value C++ holds as a plain number or boolean: its type says it is never
+   * nullish, so in C++ the test is constant. In JavaScript it may not be: a `!` or a cast
+   * (`bounds[i]!` of a `(number | null)[]`) dropped a null the value still carries.
+   */
+  private neverNullish(e: ts.Node): Out {
+    return this.fail(e, "a null test of a value typed as never null or undefined: C++ holds it as a plain number or boolean, so the test is constant (a `!` or a cast hid the null: keep it in the type)");
   }
 
   private isUndefinedExpr(e: ts.Expression): boolean {
@@ -4130,14 +4288,31 @@ ${c.join("\n\n")}
     if (ts.isTypeOfExpression(l) && ts.isStringLiteral(r)) return this.typeofTest(l, r.text, neg);
     if (ts.isTypeOfExpression(r) && ts.isStringLiteral(l)) return this.typeofTest(r, l.text, neg);
     if (this.isUndefinedExpr(r) || this.isUndefinedExpr(l)) {
-      const x = this.expr(this.isUndefinedExpr(r) ? l : r);
+      const other = this.isUndefinedExpr(r) ? l : r;
+      const strict = e.operatorToken.kind === K.EqualsEqualsEqualsToken || e.operatorToken.kind === K.ExclamationEqualsEqualsToken;
+      if (strict && !this.isUndefinedExpr(other)) {
+        const t = this.checker.getTypeAtLocation(other);
+        const parts = t.isUnion() ? t.types : [t];
+        const has = (f: ts.TypeFlags) => parts.some((x) => x.flags & f);
+        if (has(ts.TypeFlags.Null) && has(ts.TypeFlags.Undefined | ts.TypeFlags.Void))
+          return this.fail(e, "a strict test against null or undefined of a value that may be either: C++ keeps one nullish state for both (use `== null`, or keep one of them out of the type)");
+      }
+      const x = this.presenceRead(other);
       if (x.cpp === UNDEF) return { code: neg ? "false" : "true", cpp: "bool" };
+      if (x.cpp === "double" || x.cpp === "bool") return this.neverNullish(e);
       return { code: `${neg ? "!" : ""}rif::isNullish(${x.code})`, cpp: "bool" };
     }
-    const a = this.expr(l), b = this.expr(r);
+    // an element read past the end is undefined, never equal to a value (`trucks[i] !== false`)
+    const read = (x: ts.Expression): Out => (ts.isElementAccessExpression(x) ? this.presenceRead(x) : this.expr(x));
+    const a = read(l), b = read(r);
     const at = this.nonNull(a.cpp), bt = this.nonNull(b.cpp);
     const op = neg ? "!=" : "==";
     const both = this.effectful(l) && this.effectful(r);
+    // two optional values: absent equals absent only (`last.door === door`, an index or none)
+    if (a.cpp.startsWith("rif::Opt<") && b.cpp.startsWith("rif::Opt<")) {
+      const code = both ? `[&]() { auto _l = ${a.code}; auto _r = ${b.code}; return rif::optEq(_l, _r); }()` : `rif::optEq(${a.code}, ${b.code})`;
+      return { code: neg ? `!${code}` : code, cpp: "bool" };
+    }
     if (a.cpp.startsWith("rif::Opt<") && !b.cpp.startsWith("rif::Opt<")) return { code: `${neg ? "!" : ""}rif::optEq(${a.code}, ${this.exprTo(r, bt)})`, cpp: "bool" };
     if (b.cpp.startsWith("rif::Opt<") && !a.cpp.startsWith("rif::Opt<")) return { code: `${neg ? "!" : ""}rif::optEq(${b.code}, ${this.exprTo(l, at)})`, cpp: "bool" };
     // a union against a value (`b.top === false` of a string | false): equal when it holds that value
@@ -4160,13 +4335,25 @@ ${c.join("\n\n")}
     return { code: `(${a.code} ${op} ${b.code})`, cpp: "bool" };
   }
 
+  /**
+   * Whether a union value holds a member `leaf` accepts. A member may be a union itself
+   * (`string | LodBand[] | fn` is Union<Str, Union<Arr, Fn>>): the test goes down into it.
+   */
+  private unionTest(code: string, c: string, leaf: (c: string) => boolean): string {
+    const up = this.unionParts(c);
+    if (!up) return leaf(c) ? "true" : "false";
+    const arm = (is: string, inner: string) => (inner === "true" ? is : inner === "false" ? "false" : `(${is} && ${inner})`);
+    const a = arm(`(${code}).isA()`, this.unionTest(`(${code}).a`, up[0], leaf));
+    const b = arm(`(${code}).isB()`, this.unionTest(`(${code}).b`, up[1], leaf));
+    return a === "false" ? b : b === "false" ? a : `(${a} || ${b})`;
+  }
+
   private typeofTest(t: ts.TypeOfExpression, kind: string, neg: boolean): Out {
     const x = this.expr(t.expression);
     const u = this.unionParts(x.cpp);
     const kindOf = (c: string) => (c === "double" ? "number" : c === "bool" ? "boolean" : c === "rif::Str" ? "string" : c.startsWith("rif::Fn<") ? "function" : c === UNDEF ? "undefined" : "object");
     if (u) {
-      const ka = kindOf(u[0]), kb = kindOf(u[1]);
-      const test = ka === kind ? `(${x.code}).isA()` : kb === kind ? `(${x.code}).isB()` : "false";
+      const test = this.unionTest(x.code, x.cpp, (c) => kindOf(c) === kind);
       return { code: neg ? `!${test}` : test, cpp: "bool" };
     }
     const k = kindOf(this.nonNull(x.cpp));
@@ -4368,18 +4555,27 @@ ${c.join("\n\n")}
       if (!f) this.fail(node, `no field ${name} in the literal's struct`);
       return f;
     };
-    const assignSpread = (x: ts.Expression): string => {
+    const assignSpread = (x: ts.Expression, top: ts.Expression = x): string => {
       const inner = this.skipParens(x);
       if (ts.isConditionalExpression(inner)) {
         const branch = (b: ts.Expression): string => {
           const bb = this.skipParens(b);
           if (ts.isObjectLiteralExpression(bb)) return bb.properties.map((p) => assignProp(p)).join(" ");
-          return assignSpread(b);
+          return assignSpread(b, top);
         };
         return `if (${this.cond(inner.condition)}) { ${branch(inner.whenTrue)} } else { ${branch(inner.whenFalse)} }`;
       }
       if (ts.isObjectLiteralExpression(inner)) return inner.properties.map((p) => assignProp(p)).join(" ");
-      const s = this.expr(x);
+      // `...(a ?? b)`: each arm with its own fields. The pair's type is the narrower of the two
+      // (`UnitEnd ?? { tip, setback }` is `{ tip, setback }`), and JavaScript copies every key a has
+      if (ts.isBinaryExpression(inner) && inner.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) {
+        const l = this.expr(inner.left);
+        const lt = this.tmp("n");
+        return `{ auto ${lt} = ${l.code}; if (!rif::isNullish(${lt})) { ${spreadValue({ code: l.cpp.startsWith("rif::Opt<") ? `${lt}.v` : lt, cpp: l.cpp }, inner.left, top)} } else { ${assignSpread(inner.right, top)} } }`;
+      }
+      return spreadValue(this.expr(x), x, top);
+    };
+    const spreadValue = (s: Out, x: ts.Expression, top: ts.Expression): string => {
       const sc = this.nonNull(s.cpp);
       const ssid = this.shapeId(sc);
       const srec = sc.match(/^rif::Rec<(.+)>\*$/);
@@ -4395,13 +4591,14 @@ ${c.join("\n\n")}
       // null or an empty Opt) is not copied, as JavaScript copies only the keys an object has
       const src = this.canon(ssid);
       // a field a later property of the literal sets again is not copied (`{ ...opts, sash: opts.sash?.(box) }`)
-      const at = e.properties.indexOf(x.parent as ts.ObjectLiteralElementLike);
+      const at = e.properties.indexOf(top.parent as ts.ObjectLiteralElementLike);
       const later = new Set(at < 0 ? [] : e.properties.slice(at + 1).flatMap((q) => (!ts.isSpreadAssignment(q) && q.name && (ts.isIdentifier(q.name) || ts.isStringLiteral(q.name)) ? [q.name.text] : [])));
       const copies = src.fields.map((sf) => {
         const f = shape.fields.find((y) => y.name === sf.name);
         if (!f || later.has(sf.name)) return "";
         if (sf.cpp.startsWith("rif::Opt<")) return `if (${t}->${sf.cname}.has) ${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}.v`, this.nonNull(sf.cpp), f.cpp, x)};`;
-        if (sf.cpp === "rif::Str" || sf.cpp.endsWith("*") || sf.cpp.startsWith("rif::Fn<")) return `if (!rif::isNullish(${t}->${sf.cname})) ${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}`, sf.cpp, f.cpp, x)};`;
+        // an empty union (`endPantograph` a Partial leaves out) is absent too
+        if (sf.cpp === "rif::Str" || sf.cpp.endsWith("*") || sf.cpp.startsWith("rif::Fn<") || this.unionParts(sf.cpp)) return `if (!rif::isNullish(${t}->${sf.cname})) ${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}`, sf.cpp, f.cpp, x)};`;
         return `${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}`, sf.cpp, f.cpp, x)};`;
       }).filter(Boolean);
       return `{ auto* ${t} = ${s.code}; if (${t}) { ${copies.join(" ")} } }`;
@@ -4410,6 +4607,12 @@ ${c.join("\n\n")}
       if (ts.isSpreadAssignment(p)) return assignSpread(p.expression);
       const name = p.name && (ts.isIdentifier(p.name) || ts.isStringLiteral(p.name)) ? p.name.text : null;
       if (!name) return this.fail(p, "computed key").code + ";";
+      // `{ lowWell: undefined }` with nothing spread before it: an override meant to clear the key
+      // where this object is spread, which C++ cannot tell from an absent key
+      const bare = ts.isPropertyAssignment(p) ? this.skipParens(p.initializer) : null;
+      if (bare && ts.isIdentifier(bare) && bare.text === "undefined" && ts.isObjectLiteralExpression(p.parent)
+          && !p.parent.properties.slice(0, p.parent.properties.indexOf(p)).some((q) => ts.isSpreadAssignment(q)))
+        return this.fail(p, "a key set to undefined in a literal with nothing spread before it: C++ holds it as absent, so a spread of the object would not clear the key (spread the base first, or say none with false)").code + ";";
       const f = field(name, p);
       if (!f) return "";
       return `${o}->${f.cname} = ${this.propValue(p, f.cpp)};`;

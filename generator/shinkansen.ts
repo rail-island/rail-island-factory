@@ -330,8 +330,9 @@ export interface ShinkansenSeries {
   /**
    * A block on the end car's roof in the distant model (d span behind the tip, half width, heights, paint): a cab turret's silhouette.
    * `centreZ` stands it off the centre line, its middle at that z (the X 3800's turret to the right of the crown; default on the centre line).
+   * False for none where a `leadEnd` takes the series' away (false, not undefined: the C++ build cannot tell a key set to undefined from an absent one).
    */
-  lodRoof?: { d: readonly [number, number]; hw: number; y: readonly [number, number]; mat: string; centreZ?: number };
+  lodRoof?: { d: readonly [number, number]; hw: number; y: readonly [number, number]; mat: string; centreZ?: number } | false;
   /** More blocks on the end car in the distant model, like `lodRoof` (d span behind the tip, half width, heights, paint): a livery's colour over the side bands near the nose (the ICM's yellow ahead of its band's end); never given up for the budget, however short. */
   lodEndPatches?: ReadonlyArray<{ d: readonly [number, number]; hw: number; y: readonly [number, number]; mat: string }>;
   /** Blocks on every intermediate car's roof in the distant model (d span behind its +X end, half width, heights, paint), like `lodRoof` on the end car: the Renfe 592's air-conditioning humps. */
@@ -368,8 +369,9 @@ export interface ShinkansenSeries {
    * A double-deck car's well: between d0 and d1 (behind the body's front end; the end car's `end`, an
    * intermediate car's `middle`) the body drops to belly Y, skirt top A and bottom B (0.3 m ramps at each
    * end), lower than the series' own over the bogies and the ends; the distant model a block of `lodMat` there.
+   * False for none where a `leadEnd` takes the series' away (as `lodRoof`).
    */
-  lowWell?: { end: readonly [number, number]; middle: readonly [number, number]; Y: number; A: number; B: number; lodMat: string };
+  lowWell?: { end: readonly [number, number]; middle: readonly [number, number]; Y: number; A: number; B: number; lodMat: string } | false;
   /**
    * A train led by another series' end car (a power car ahead of this series' coaches and its own end
    * car, the driving trailer, at the rear): in a train the front car is that series' end car, with its
@@ -402,7 +404,7 @@ const middleSeries = (s: ShinkansenSeries, n: number, k: number): ShinkansenSeri
 };
 
 /** A double-deck car's well as a front "nose" of the body's full plan whose belly, skirt top and bottom tables run the car's length (lowWell). */
-function wellNose(s: ShinkansenSeries, w: NonNullable<ShinkansenSeries["lowWell"]>, end: boolean, L: number): NoseShape {
+function wellNose(s: ShinkansenSeries, w: Exclude<ShinkansenSeries["lowWell"], false | undefined>, end: boolean, L: number): NoseShape {
   const [d0, d1] = end ? w.end : w.middle, r = 0.3;
   const tab = (hi: number, lo: number): Pt[] => [[0, hi], [d0, hi], [d0 + r, lo], [d1 - r, lo], [d1, hi], [L, hi]];
   return { len: 1e-3, tip: 1, power: 2, C: [[0, s.C]], S: [[0, s.S]], Y: tab(s.Y, w.Y), A: tab(s.A, w.A), B: tab(s.B, w.B) };

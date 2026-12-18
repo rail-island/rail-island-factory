@@ -194,7 +194,7 @@ export async function compareDesigns(ids: string[], dir: string): Promise<boolea
     designs: ids.length,
     jobs: jobs.length,
     identical: jobs.length - failed,
-    failures: failures.slice(0, 50),
+    failures,
     timing: rounds > 0 ? { rounds, tsMs: Math.round(tsMs), cppMs: Math.round(timing.ms), speedup: Math.round((tsMs / timing.ms) * 10) / 10, triangles: timing.triangles / rounds } : null,
   };
   fs.writeFileSync(path.join(dir, "report.json"), JSON.stringify(report, null, 2) + "\n");

@@ -36,6 +36,19 @@ const REGRESSIONS = [
   "proc-vehicle-vectron",
   "proc-vehicle-addis-ababa-lrt",
   "proc-vehicle-aec-mammoth-major",
+  "proc-vehicle-aero-a10",
+  "proc-vehicle-american-truck",
+  "proc-vehicle-praga-rv",
+  "proc-vehicle-us-well-car",
+  "proc-woods-hazel-woodland-edge",
+  "proc-vehicle-ciwl-car",
+  "proc-preview-block-highrise",
+  "proc-vehicle-db-642",
+  "proc-vehicle-cd-812",
+  "proc-vehicle-cd-640",
+  "proc-vehicle-cd-169",
+  "proc-vehicle-ns-ddz",
+  "proc-vehicle-irisbus-citelis",
 ];
 
 it.skipIf(!hasCompiler)("builds the designs that once differed in C++ exactly as in TypeScript", async () => {

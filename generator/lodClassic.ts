@@ -98,7 +98,7 @@ export function lodSweep(
  * walls `t` thick; the rim between them left out (2 cm from afar).
  */
 export function lodTub(m: MeshBuilder, x0: number, x1: number, y0: number, y1: number, hz: number, t: number, floor: number, outer: string, inner: string): void {
-  lodBlock(m, x0, x1, y0, y1, -hz, hz, { side: outer, top: null });
+  lodBlock(m, x0, x1, y0, y1, -hz, hz, { side: outer, top: false });
   const [a, b, w] = [x0 + t, x1 - t, hz - t];
   for (const [z, s] of [[-w, 1], [w, -1]] as const) lodPolygon(m, inner, [[a, floor, z], [b, floor, z], [b, y1, z], [a, y1, z]], [0, 0, s]);
   for (const [x, s] of [[a, 1], [b, -1]] as const) lodPolygon(m, inner, [[x, floor, -w], [x, floor, w], [x, y1, w], [x, y1, -w]], [s, 0, 0]);
@@ -132,7 +132,7 @@ export type WagonLodItem = {
   load?: { commodities: readonly string[]; floor: number };
 } & (
   /** A box without its bottom: z either a half width or a range; each face group in its own material (null: left out). */
-  | { kind: "block"; x: readonly [number, number]; y: readonly [number, number]; z: number | readonly [number, number]; side?: string | null; end?: string | null; top?: string | null }
+  | { kind: "block"; x: readonly [number, number]; y: readonly [number, number]; z: number | readonly [number, number]; side?: string | false; end?: string | false; top?: string | false }
   /** An open-topped body: outer walls, inner walls and floor (lodTub). */
   | { kind: "tub"; x: readonly [number, number]; y: readonly [number, number]; hz: number; t: number; floor: number; outer: string; inner: string }
   /** A bulk load's mound (lodHeap). */
@@ -410,11 +410,11 @@ export function coachLod(build: () => MeshBuilder, budget = 100): MeshBuilder {
     { draw: (m) => m.scope("running gear", () => { for (const g of gear) lodBogie(m, g.x, g.half, g.top, 1.08); }) },
   ];
   if (floor > gearTop + 0.04)
-    parts.push({ draw: (m) => m.scope("solebar", () => lodBlock(m, bx0 + 0.1, bx1 - 0.1, gearTop - 0.06, floor, -1.2, 1.2, { side: "underframe", top: null })) });
+    parts.push({ draw: (m) => m.scope("solebar", () => lodBlock(m, bx0 + 0.1, bx1 - 0.1, gearTop - 0.06, floor, -1.2, 1.2, { side: "underframe", top: false })) });
   const inner = [gear[0]!.x + gear[0]!.half, gear[gear.length - 1]!.x - gear[gear.length - 1]!.half];
   const well = shells.some((s) => s.y[0] < gearTop - 0.1);
   if (gear.length >= 2 && inner[1]! - inner[0]! > 2 && !well)
-    parts.push({ optional: 5, draw: (m) => m.scope("underframe", () => lodBlock(m, inner[0]! + 0.2, inner[1]! - 0.2, 0.45, Math.min(floor, gearTop) - 0.02, -1.1, 1.1, { side: "underframe", top: null })) });
+    parts.push({ optional: 5, draw: (m) => m.scope("underframe", () => lodBlock(m, inner[0]! + 0.2, inner[1]! - 0.2, 0.45, Math.min(floor, gearTop) - 0.02, -1.1, 1.1, { side: "underframe", top: false })) });
   // thin volumes (a vestibule's platform, a van's floor) as slabs
   for (const v of c.volumes.filter(thin)) {
     const [y0, y1] = yRange(v);

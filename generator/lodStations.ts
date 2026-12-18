@@ -207,7 +207,7 @@ export function pragueMainStationLod(): MeshBuilder {
       lodWalls(m, lodRect(cx, -1.5, 12, 17), [[0, 2.8, "trim"], [2.8, 16, "stone"], [16, 16.9, "trim"]]);
       lodCap(m, "trim", lodRect(cx, -1.5, 12, 17), 16.9);
       lodWalls(m, lodRect(cx, -1.5, 11, 16), [[16.9, 19.05, "stone"]]);
-      lodFrustum(m, "slate", bounds(cx, -1.5, 11.2, 16.2), 19.05, bounds(cx, -1.5, 9.18, 13.28), 20.95, null);
+      lodFrustum(m, "slate", bounds(cx, -1.5, 11.2, 16.2), 19.05, bounds(cx, -1.5, 9.18, 13.28), 20.95, false);
       lodHipRoof(m, "slate", cx - 4.59, cx + 4.59, -8.14, 5.14, 20.95, 21.9, 4.59);
     }));
     parts.push(part((m) => lodWalls(m, lodRect(s * 25.5, -1.5, 12.16, 17.16), [[8.0, 8.35, "trim"]]), 2));
@@ -215,7 +215,7 @@ export function pragueMainStationLod(): MeshBuilder {
       for (const k of [-1, 0, 1]) {
         const x = s * 25.5 + k * 3.4;
         lodWalls(m, lodRect(x, 5.7, 1.5, 1.2), [[19.45, 20.95, "trim"]], [0]);
-        lodFrustum(m, "slate", bounds(x, 5.725, 1.8, 1.45), 20.85, bounds(x, 5.725, 0.08, 1.45), 21.55, null);
+        lodFrustum(m, "slate", bounds(x, 5.725, 1.8, 1.45), 20.85, bounds(x, 5.725, 0.08, 1.45), 21.55, false);
       }
     }, 3));
     parts.push(part((m) => {

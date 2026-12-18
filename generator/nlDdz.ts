@@ -346,14 +346,14 @@ function ddzSeries(blue: boolean): ShinkansenSeries {
           ...[5.3, 7.0, 8.7, 10.4, 12.1, 13.8, 15.5].map((d) => ({ d: [d, d + 1.6] as const, y: [1.32, 2.42] as const, kind: "seam" as const })),
         ],
       },
-      lowWell: undefined,
+      lowWell: false,
       // Bo'Bo'Bo': three bogies 7.25 m apart, centred on the car; 920 mm wheels, 2.75 m wheelbase
       endBogies: [MBK_LENGTH / 2 - 0.35 - JOIN - 7.25, MBK_LENGTH / 2 - 0.35 - JOIN + 7.25], endMiddleBogies: [MBK_LENGTH / 2 - 0.35 - JOIN], wheelbase: 2.75,
       // the single-arm pantograph behind the middle bogie
       pantographAt: 12.6,
       fittings: mbkFittings(blue),
       liveries: liveries(blue ? MBK_LOD_SIDES : undefined),
-      lodRoof: undefined,
+      lodRoof: false,
     },
     weight: { end: 64, middle: 50 }, power: 400, maxspeed: 140,
   };
