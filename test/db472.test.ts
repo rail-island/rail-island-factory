@@ -1,0 +1,63 @@
+// DB class 472 / 473 (generator/db472.ts): its cars, liveries, budget, gauge and paint. See docs/models/db-472.md.
+import { describe, expect, it } from "vitest";
+import { DB472, DB472_DESIGNS, DB472_END_DOORS, DB472_END_LENGTH, DB472_MID_DOORS, DB472_MID_LENGTH } from "../generator/db472";
+import { findCoplanarOverlaps } from "../generator/coplanar";
+import { glbStats } from "../generator/glbStats";
+import { buildLodModel } from "../generator/lodModel";
+import { lodBudget } from "../generator/lod";
+
+const d = DB472_DESIGNS[0]!;
+
+describe("the DB 472 / 473 unit", () => {
+  it("is the end car by default, three cars of 65.82 m, with the published figures", () => {
+    expect(d.id).toBe("proc-vehicle-db-472");
+    expect(d.references).toBe("db-472");
+    expect(d.params!.find((p) => p.name === "unit")!.default).toBe("endCar");
+    expect(d.params!.find((p) => p.name === "livery")!.values.map((v) => v.value)).toEqual(["original", "red"]);
+    const cars = d.params!.find((p) => p.name === "cars")!;
+    expect(cars.default).toBe("3");
+    expect(Math.max(...cars.values.map((v) => Number(v.value)))).toBe(3);
+    expect(2 * DB472_END_LENGTH + DB472_MID_LENGTH).toBeCloseTo(65.82, 6);
+    expect(d.game).toMatchObject({ maxspeed: 100 });
+    // conductor rail: no pantograph; every car powered, 1,500 kW for the unit
+    expect(DB472.metro).toBe(true);
+    const v = d.game!.variants!;
+    expect(v.find((x) => x.params.unit === "train" && !x.params.cars && !x.params.livery)!.power).toBe(1500);
+    // four doors a side on the end car, three on the middle car
+    expect(DB472_END_DOORS).toHaveLength(4);
+    expect(DB472_MID_DOORS).toHaveLength(3);
+  });
+
+  it("draws every car in both liveries within the gauge, in budget, without z-fighting", () => {
+    for (const livery of ["original", "red"]) {
+      for (const unit of ["endCar", "middleCar"]) {
+        const glb = d.build({ unit, livery }).toGlb(unit);
+        const st = glbStats(glb);
+        expect(st.triangles).toBeLessThanOrEqual(16000);
+        expect(st.max[2] - st.min[2]).toBeLessThanOrEqual(3.1 + 1e-6);
+        expect(st.max[2] - st.min[2]).toBeGreaterThan(3.0);
+        expect(st.max[1]).toBeLessThanOrEqual(3.9);
+        expect(findCoplanarOverlaps(glb)).toEqual([]);
+      }
+    }
+  });
+
+  it("lays the unit out over its couplers and keeps the distant model in its budget", () => {
+    for (const n of [2, 3]) {
+      const st = glbStats(d.build({ unit: "train", cars: String(n) }).toGlb("t"));
+      expect(st.max[0] - st.min[0]).toBeCloseTo(2 * DB472_END_LENGTH + (n - 2) * DB472_MID_LENGTH, 0);
+      expect(buildLodModel(d, { unit: "train", cars: String(n) }).triangleCount()).toBeLessThanOrEqual(lodBudget(d));
+    }
+  });
+  it("puts one window on each door leaf, inside the leaf (the doors are drawn leaf by leaf)", () => {
+    // a window pair per span would put two windows on each 0.65 m leaf and spill them past its edges
+    expect(DB472.doorGlassPair).toBeUndefined();
+    const leaves = DB472.layout!.end.doors.concat(DB472.layout!.middle.doors);
+    for (const [a, e] of leaves) {
+      expect(e - a).toBeCloseTo(DB472.doorW / 2, 6);
+      expect(DB472.doorGlassW!).toBeLessThan(e - a - 0.2);
+    }
+    expect(DB472.door[2]).toBeGreaterThan(DB472.door[0] + 0.8);
+    expect(DB472.door[3]).toBeLessThan(DB472.door[1] - 0.2);
+  });
+});

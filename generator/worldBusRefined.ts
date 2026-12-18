@@ -743,3 +743,33 @@ export const citelis = (c: CityCtx, s: WorldBusSpec, o: { long: boolean; cng: bo
     });
   }
 };
+
+/**
+ * SOR CN 12 / BN 12: the air conditioner over the front door; on CNG (the CNG 12, the BNC 12
+ * "Metan") the gas tanks under one big rounded fairing 0.6 m over the low saloon's roof, from
+ * behind the conditioner to over the raised rear's step (photographs); gutters.
+ */
+export const sorCn12 = (c: CityCtx, s: WorldBusSpec, o: { cng: boolean; crown: number }): void => {
+  roofFairing(c, s, "air conditioning", 1.1, 2.1, 0.8, s.height + 0.2, 0.3, "pod");
+  if (o.cng) roofFairing(c, s, "gas tanks", 2.3, o.crown - 0.25, 1.15, s.height + 0.6, 0.6, "pod");
+  gutters(c, s, s.eave - 0.14);
+};
+
+/**
+ * TEDOM C 12: the air conditioner's fairing over the front door (its own colour), on the C 12 G the CNG
+ * bottles under one long fairing behind it to over the rear door (photographs), the CNG
+ * label on the tail, gutters.
+ */
+export const tedomC12 = (c: CityCtx, s: WorldBusSpec, o: { cng: boolean }): void => {
+  roofFairing(c, s, "air conditioning", 0.8, 2.7, 0.85, s.height + 0.2, 0.35, "cool");
+  if (o.cng) roofFairing(c, s, "gas tanks", 3.0, 9.9, 1.12, s.height + 0.35, 0.6, "pod");
+  gutters(c, s, s.eave - 0.14);
+  if (o.cng) {
+    c.d.fit("cng label", c.tail, () => {
+      const m = c.m();
+      const [zc, yc] = [0.6, 0.9];
+      endShape(m, "cngGreen", c.frame, -1, [[zc, yc - 0.1], [zc + 0.13, yc], [zc, yc + 0.1], [zc - 0.13, yc]], 0.016);
+      endLettering(m, c.frame, -1, zc - 0.07, zc + 0.07, yc - 0.018, 0.036, 0.022, "white");
+    });
+  }
+};

@@ -572,6 +572,33 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "2" }, seats: 262 },
     ],
   },
+  "proc-vehicle-db-472": {
+    seats: 178,
+    source: "Wikipedia (de: DB-Baureihe 472): a three-car unit 196 seats + 304 standing = 500 places; split by length as 178 an end car (23.39 m) and 144 the middle car (19.04 m)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 144 },
+      { params: { unit: "train" }, seats: 500 },
+      { params: { unit: "train", cars: "2" }, seats: 356 },
+    ],
+  },
+  "proc-vehicle-hha-dt4": {
+    seats: 102,
+    source: "Wikipedia (de: HHA-Typ DT4): a four-car unit 182 seats + 223 standing = 405 places; split by length as 102 a cab body (15.3 m) and 100 an inner body (14.84 m)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 100 },
+      { params: { unit: "train" }, seats: 405 },
+      { params: { unit: "train", cars: "3" }, seats: 304 },
+      { params: { unit: "train", cars: "2" }, seats: 204 },
+    ],
+  },
+  "proc-vehicle-db-474": {
+    seats: 184,
+    source: "Wikipedia (de: DB-Baureihe 474): a three-car unit 208 seats + 306 standing = 514 places; split by length as 184 an end car (23.44 m) and 146 the middle car (18.68 m)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 146 },
+      { params: { unit: "train" }, seats: 514 },
+    ],
+  },
   "proc-vehicle-db-628": {
     seats: 94,
     source: "Wikipedia: 628.4 2-car ~128 seats (~64 a car) + ~30 standing a car; n-Wagen Bn 96 seats, ABn 24+56, BDnrf ~56 + luggage room, each + ~30-40 standing",
