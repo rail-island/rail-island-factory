@@ -1,6 +1,6 @@
 # HHA DT4 (Hamburg U-Bahn)
 
-**Covers** - the Hamburger Hochbahn type DT4 four-car metro unit (1988), a draft on the series kit: the cab body, the inner body and the unit (`cars` 2 .. 4), its cab face, the original and DT4.5 liveries, the published figures and what still differs.
+**Covers** - the Hamburger Hochbahn type DT4 four-car metro unit (1988), a confirmed model on the series kit: the cab body, the inner body and the unit (`cars` 2 .. 4), its cab face, the original and DT4.5 liveries, the published figures and what still differs.
 **Code** - `generator/hhaDt4.ts`, `test/hhaDt4.test.ts`
 **See also** - [shinkansen-0.md](shinkansen-0.md) (the series kit), [db-472.md](db-472.md), [prague-metro-81-71m.md](prague-metro-81-71m.md), `assets/hha-dt4/SOURCES.md`
 
