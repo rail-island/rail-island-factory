@@ -302,7 +302,7 @@ their local ids, so both stay fixed:
 
 | Local id, per vehicle type | Whose | Assigned by |
 |---|---|---|
-| 0100..2FFF | every preset's and formation's block of part ids, unique across all models | the id table |
+| 0100..2FFF | every preset's and formation's block of part ids, unique across all models on its id page | the id table |
 | 3000..3FFF | an export-list entry that is no preset (any other selection) | the hash of its model id, sorted values and part index (`partKey`), placed in sorted key order with linear probing (`assignIds`) |
 
 Above OpenTTD's original vehicles, below the 14 bits an articulated part's id
@@ -311,10 +311,11 @@ already several parts (a 26.8 m coach is 4), so each preset and formation
 reserves a **block** of consecutive ids, its parts taking them in order, the head
 first:
 
-- a block's size is fixed when its ids are first assigned: **twice the parts** its
-  built cars measure, at least 4 (`MIN_BLOCK`), at most 32 (`blockSizeFor`) - a
-  locomotive of 3 parts reserves 6, a coach of 4 parts 8, an 8-car formation 32 -
-  so a model may grow a little without its ids moving;
+- a block's size is fixed when its ids are first assigned: **the parts** its built
+  cars measure, at least 4 (`MIN_BLOCK`), at most 32 (`blockSizeFor`) - a
+  locomotive of 3 parts reserves 4, a coach of 6 parts 6, an 8-car formation of 24
+  parts 24; blocks assigned before 18 December 2026 reserved twice the parts and
+  keep that size;
 - the 314 blocks assigned on 4 November 2026, before vehicles were measured, keep
   the sizes they were given then: 16 for a preset, 32 for a formation;
 - a vehicle that outgrows its block refuses to export (a formation fails the
@@ -338,6 +339,24 @@ ids are only ever appended:
 - the build fails while an exported model, preset or formation has no id
   (`checkOpenttdDesign`), and `test/openttdIds.test.ts` while the table is not up
   to date.
+
+**Id pages.** The table's range (0100..2FFF, below the 14 bits of an articulated
+part's id and the hashed range) filled for trains in December 2026, so the table has
+**pages** (`LAST_ID_PAGE`, 9): every page reuses 0100..2FFF, and a block on page 2 or
+later names it (`"page": 2`). `pnpm openttd:ids` appends a new block on the last page
+in use and opens the next page when it does not fit; all blocks so far are page 1, and
+none ever moves.
+
+- A **one-click GRF** holds one model, whatever pages its blocks lie on: a block never
+  overlaps a block of its own model on another page (the allocator steps past them;
+  `test/openttdIds.test.ts`), so its ids are distinct.
+- A **user's set** is one GRF per page its presets lie on: page 1 is the GRF id the
+  user chose ("RI" and its 16 bits), page n "R" and the digit n before the same 16
+  bits (`pageGrfIdBytes`: set 8A3F's page 2 is `52328A3F`), named `<set> (n)`. An
+  entry that is no preset is hashed into page 1's GRF as before. A set on page 1
+  alone is the one `.grf` it always was; a set on several pages downloads as one
+  `.tar` of its GRFs (`src/tar.ts`), which OpenTTD reads from its `newgrf` folder as
+  it is - activate every GRF in it.
 
 The catalog record's block carries a model's ids (`ids`: its GRF number and each
 preset's and formation's block, `{ id, size }`, in their order). In November 2026

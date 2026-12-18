@@ -255,6 +255,8 @@ export interface OpenttdIds {
 export interface OpenttdIdBlock {
   id: number;
   size: number;
+  /** Its id page, from 2 (absent: page 1; docs/site/openttd-export.md, "Id pages"). */
+  page?: number;
 }
 
 /** The facts every vehicle the GRF can hold states (OpenttdRequired); the balance figures are derived. */
