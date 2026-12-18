@@ -453,8 +453,9 @@ describe("the native comparison", () => {
     // the 81-71's cab front follows the photographs, not its drawing: two windscreens in the
     // dark mask, the lamps raised onto its foot (assets/metro-81-71/COMPARISON.md)
     // the T3: its nose follows the type drawing's plan (assets/tatra-t3/drawing-t3r-type-plan.png), so the cab is narrower than
-    // the end BMP's canvas-wide windscreen and belt, whose widths the drawing does not measure
-    const limits: Record<string, number> = { tram_ckd_t3: 1.75, tram_ckd_t6: 1.7, tram_ckd_kt8: 1.35, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
+    // the end BMP's canvas-wide windscreen and belt, whose widths the drawing does not measure;
+    // its rear window curves as the drawing's side view shows, not in the XML's straight rake
+    const limits: Record<string, number> = { tram_ckd_t3: 1.8, tram_ckd_t6: 1.7, tram_ckd_kt8: 1.35, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
     for (const t of TRAM_TRANSFERS) expect(meanAbsoluteError(tramComparison(t.key)), t.key).toBeLessThanOrEqual(limits[t.key]!);
   });
 

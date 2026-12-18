@@ -101,16 +101,17 @@ const T3X_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3], [1.1, 3.2], [1, 3.3], 
  * a corner into sides reaching their full 2.5 m about 3 m back. The rear end mirrors it.
  */
 const T3_NOSE: Pt[] = [
-  [0.5, 0.24], [0.518, 0.384], [0.542, 0.509], [0.57, 0.605], [0.616, 0.682], [0.69, 0.758], [0.796, 0.826],
-  [0.944, 0.874], [1.134, 0.922], [1.398, 0.97], [1.768, 1.018], [2.297, 1.075], [3.037, 1.152], [3.565, 1.2],
+  [0.5, 0.24], [0.542, 0.509], [0.57, 0.605], [0.69, 0.758], [0.796, 0.826],
+  [0.944, 0.874], [1.398, 0.97], [1.768, 1.018], [2.297, 1.075], [3.037, 1.152], [3.565, 1.2],
 ];
 
 /** Plan, roof line and underside (with the skirts between the bogies) from the XML. */
 const T3_BODY: SourceVolume = {
   plan: [...T3_NOSE, ...[...T3_NOSE].reverse().map(([x, h]): Pt => [15.8 - x, h])],
-  // the front's rake curves back from the belt to the roof as in the type drawing's side view
-  // (0.07 m back at 2.1 m, 0.18 at 2.54, 0.34 at 2.9, 0.45 at the roof); the rear keeps the XML's
-  top: [[0.5, 1.7], [0.532, 2.06], [0.574, 2.34], [0.632, 2.62], [0.69, 2.83], [0.764, 3.03], [0.86, 3.23], [0.98, 3.35], [2.1, 3.4], [13.8, 3.4], [14.7, 3.32], [14.86, 3.15], [14.92, 2.8], [15.3, 1.7]],
+  // both ends alike, as the type drawing's side view traces them (37.5 px/m, scaled to the
+  // 3.05 m roof): upright to 1.73 m, then curving back, 0.04 m at 1.97 m, 0.22 at 2.58,
+  // 0.34 at 2.88 and 0.46 at the roof; the XML's rear was a straight rake, which the drawing does not show
+  top: [[0.5, 1.916], [0.542, 2.182], [0.627, 2.525], [0.733, 2.857], [0.859, 3.19], [0.933, 3.356], [0.986, 3.4], [14.814, 3.4], [14.867, 3.356], [14.941, 3.19], [15.067, 2.857], [15.173, 2.525], [15.258, 2.182], [15.3, 1.916]],
   bottom: [[0.5, 0.9], [0.7, 0.7], [0.9, 0.7], [1.2, 0.4], [3.1, 0.4], [3.4, 0.7], [5.6, 0.7], [5.9, 0.4], [9.8, 0.4], [10.1, 0.7], [12.4, 0.7], [12.6, 0.4], [14.5, 0.4], [14.8, 0.7], [15.0, 0.7], [15.3, 0.9]],
 };
 const T3X_BODY: SourceVolume = {
@@ -358,7 +359,8 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
       } else {
         // T3M.04 and T3R.PV: a framed LED panel across most of the front, standing out
         // over the windscreen to the roof line, in the window band's colour (Liberec 70 and 20)
-        t.endBlock(e, L.upper, [6.5, 6, 23.5, 10], 0.8, 0.26, 0.08);
+        // (0.24 deep: its top ends just short of where the roof is flat, so it never lies on it)
+        t.endBlock(e, L.upper, [6.5, 6, 23.5, 10], 0.8, 0.24, 0.08);
         t.endBlock(e, "display", [7.2, 6.6, 22.8, 9.5], 0.8, 0.05, 0.088);
         t.endBlock(e, "led", [9, 7.5, 21, 8.6], 0.8, 0.02, 0.092);
       }
@@ -428,22 +430,26 @@ const VARIO_REAR: Pt[] = [[0, 0.3], [0.017, 0.417], [0.051, 0.604], [0.085, 0.68
 const half = (h: number) => Math.round((h / 1.233) * 1.2 * 1000) / 1000;
 
 /**
- * Plan, roof line and underside. The front: the lower face upright to the belt (1.66 m), the
- * windscreen raked 0.36 m back to 2.2 m, upright to the cap with the display, the roof rising
- * to 3.085 m 2.1 m back. The middle module over the low floor has its roof 65 mm lower (3.02 m)
- * and carries the equipment. The rear: upright to the belt, raked 0.26 m to the roof edge. The
+ * Plan, roof line and underside. The front: the lower face leaning 0.05 m back from the belt
+ * (1.66 m) to the bumper (0.83 m) over an apron to 0.35 m, the windscreen one straight rake
+ * 0.8 m back a metre up, from the belt past the mirror to its top at 2.54 m 0.635 m back (the
+ * end view's glass); over it the visor with the display juts forward to 0.44 m (drawn as a
+ * block in varioLf, since one roof line cannot overhang), the roof rising to 3.085 m 2.1 m back. The middle
+ * module over the low floor has its roof 65 mm lower (3.02 m) and carries the equipment. The
+ * rear: the lower face leaning 0.07 m back to the bumper, the rear window one straight rake
+ * 0.255 m back from the belt to the roof edge at 2.85 m. The
  * underside: the cabs 0.35 m up, the high-floor doors 0.25, the bogie cut-outs 0.76, the low
  * floor between the bogies 0.215 (floor 350 mm, a third of the car).
  */
 const VARIO_BODY: SourceVolume = {
   plan: [...VARIO_FRONT.map(([d, h]): Pt => [vx(d), half(h)]), ...[...VARIO_REAR].reverse().map(([d, h]): Pt => [vx(15.1 - d), half(h)])],
   top: ([
-    [0, 1.66], [0.119, 1.93], [0.255, 2.09], [0.37, 2.2], [0.42, 2.74], [0.48, 2.93], [0.56, 2.98], [1.07, 3.02], [2.1, 3.085], [5.5, 3.085], [5.56, 3.02], [9.5, 3.02], [9.56, 3.085],
-    [12.8, 3.085], [14.0, 3.0], [14.5, 2.97], [14.76, 2.93], [14.845, 2.85], [14.913, 2.35], [14.981, 1.97], [15.1, 1.67],
+    [0, 1.66], [0.051, 1.81], [0.357, 2.19], [0.635, 2.54], [0.7, 2.75], [0.78, 2.9], [0.9, 2.98], [1.07, 3.02], [2.1, 3.085], [5.5, 3.085], [5.56, 3.02], [9.5, 3.02], [9.56, 3.085],
+    [12.8, 3.085], [14.0, 3.0], [14.5, 2.97], [14.76, 2.93], [14.845, 2.85], [15.1, 1.66],
   ] as Pt[]).map(([d, h]): Pt => [vx(d), vy(h)]),
   bottom: ([
-    [0, 0.52], [0.2, 0.45], [0.33, 0.35], [0.93, 0.35], [0.95, 0.25], [2.53, 0.25], [2.55, 0.76], [5.03, 0.76], [5.26, 0.215],
-    [9.84, 0.215], [10.08, 0.76], [12.47, 0.76], [12.49, 0.25], [14.2, 0.25], [14.22, 0.35], [14.8, 0.35], [14.9, 0.44], [15.1, 0.52],
+    [0, 1.55], [0.05, 0.83], [0.15, 0.72], [0.31, 0.35], [0.93, 0.35], [0.95, 0.25], [2.53, 0.25], [2.55, 0.76], [5.03, 0.76], [5.26, 0.215],
+    [9.84, 0.215], [10.08, 0.76], [12.47, 0.76], [12.49, 0.25], [14.2, 0.25], [14.22, 0.35], [14.81, 0.35], [14.913, 0.52], [15.032, 0.83], [15.1, 1.55],
   ] as Pt[]).map(([d, h]): Pt => [vx(d), vy(h)]),
 };
 
@@ -453,7 +459,7 @@ const VARIO_BODY: SourceVolume = {
  */
 const VARIO_LOD_BODY: SourceVolume = {
   ...VARIO_BODY,
-  bottom: ([[0, 0.52], [0.2, 0.45], [0.33, 0.25], [14.77, 0.25], [14.9, 0.44], [15.1, 0.52]] as Pt[]).map(([d, h]): Pt => [vx(d), vy(h)]),
+  bottom: ([[0, 1.55], [0.05, 0.83], [0.31, 0.3], [0.33, 0.25], [14.77, 0.25], [14.81, 0.3], [15.032, 0.83], [15.1, 1.55]] as Pt[]).map(([d, h]): Pt => [vx(d), vy(h)]),
 };
 
 /** Doors on the right: front and rear at the high floor (0.35 m step), the middle one at the low floor. */
@@ -473,7 +479,7 @@ const VARIO_BOGIES = [vx(3.8), vx(11.3)];
 
 /** The roof boxes (source x, y, half width): the cab's air conditioner and the middle module's equipment. */
 const VARIO_ROOF: Array<{ name: string; x: [number, number]; y: [number, number]; half: number; chamfer: number; optional?: boolean }> = [
-  { name: "cab air conditioner", x: [vx(0.56), vx(1.31)], y: [vy(2.96), vy(3.23)], half: 0.27, chamfer: 0.05 },
+  { name: "cab air conditioner", x: [vx(0.56), vx(1.31)], y: [vy(2.94), vy(3.23)], half: 0.27, chamfer: 0.05 },
   { name: "equipment box 1", x: [vx(5.92), vx(6.94)], y: [vy(3.0), vy(3.19)], half: 0.55, chamfer: 0.04 },
   { name: "equipment box 2", x: [vx(7.39), vx(7.93)], y: [vy(3.0), vy(3.19)], half: 0.3, chamfer: 0.04, optional: true },
   { name: "equipment box 3", x: [vx(8.49), vx(9.51)], y: [vy(3.0), vy(3.19)], half: 0.55, chamfer: 0.04 },
@@ -520,13 +526,18 @@ function varioLf(L: T3Livery, palette: Record<string, MaterialSpec>, number: str
         m.scope(sideName(s), () => (e > 0 ? t.sideLamp(v, s, t3Indicator(t)) : t.cornerLamp(v, e, s * 0.8, t.fy(4 - 2.85), 0.045, "lampAmber")));
     });
     if (e > 0) m.scope("destination", () => {
-      // the display in the upright face over the windscreen, 1.1 m wide at 2.65..2.83 m,
-      // in a frame of the window band's colour standing proud of the face (d 0.42)
+      // the visor over the raked windscreen: 2.6..2.97 m, jutting forward to 0.44 m behind the
+      // tip from inside the roof (0.95 m), in the window band's colour; the display, 1.1 m wide
+      // at 2.65..2.83 m, on its upright face (the drawing's side and end views)
       const across = (zm: number) => (zm / VARIO_MAP.kz + 1.5) * 10;
       const down = (h: number) => (4 - vy(h)) * 10;
-      t.endBlock(e, L.upper, [across(-0.6), down(2.87), across(0.6), down(2.6)], vx(0.47), 0.1, 0.07);
-      t.endBlock(e, "display", [across(-0.55), down(2.83), across(0.55), down(2.65)], vx(0.47), 0.05, 0.078);
-      t.endBlock(e, "led", [across(-0.48), down(2.79), across(0.48), down(2.69)], vx(0.47), 0.02, 0.082);
+      // its side profile rounded as the drawing's cap: the top edge curving down into the upright
+      // face, the lower front edge eased (d, h in metres; a convex section swept across)
+      const visor = ([[0.95, 2.6], [0.49, 2.6], [0.455, 2.615], [0.44, 2.65], [0.44, 2.78], [0.45, 2.85], [0.475, 2.91], [0.52, 2.95], [0.58, 2.97], [0.95, 2.97]] as const)
+        .map(([d, h]): [number, number] => [t.fx(vx(d)), h]);
+      m.sweep(L.upper, "z", visor, -0.82, visor, 0.82);
+      t.endBlock(e, "display", [across(-0.55), down(2.83), across(0.55), down(2.65)], vx(0.85), 0.05, 0.418);
+      t.endBlock(e, "led", [across(-0.48), down(2.79), across(0.48), down(2.69)], vx(0.85), 0.02, 0.422);
     });
   });
 

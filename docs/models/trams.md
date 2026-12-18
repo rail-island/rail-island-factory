@@ -50,9 +50,12 @@ cross-section and its paint (`livery`), nothing of its side:
 - a 15.1 m body (16.2 m over the couplers), 2.48 m wide, 3.085 m high; bogie centres 7.5 m apart
   with 3.8 m overhangs, wheelbase 1.9 m, wheels 700 mm;
 - the plan of each end and the roof line traced on the drawing (`VARIO_FRONT`, `VARIO_REAR`,
-  `VARIO_BODY`): the front's lower face upright to the belt, the windscreen raked back to 2.2 m,
-  an upright face with the destination display and the cab's air conditioner over it; the rear
-  upright to the belt and raked to the roof;
+  `VARIO_BODY`): at each end the lower face leans a few centimetres back from the belt to the
+  bumper over an apron; the windscreen is one straight rake, 0.8 m back a metre up, from the belt
+  past the mirror to its top at 2.54 m, 0.635 m behind the tip; over it the visor with the
+  destination display juts forward to 0.44 m (a block in front of the glass, as one roof line
+  cannot overhang), the cab's air conditioner on top; the rear window is one straight rake
+  0.255 m back to the roof edge;
 - the low floor (350 mm, a third of the car) between the bogies: the skirt down to 0.215 m, the
   middle module's roof 65 mm lower carrying three equipment boxes; the bogie cut-outs 0.76 m up;
 - three four-leaf folding doors on the right, two lights a leaf (`VARIO_DOORS`): front and rear at
@@ -228,8 +231,9 @@ Pose block shows a slider per joint and no steering.
 - **T3 body.** The XML's section has a square roof edge and its plan a straight
   chamfer at each end; the real car is much rounder. The section's roof edge is a
   quarter ellipse (`T3_SECTION`), the ends taper along the works type drawing's plan
-  (`T3_NOSE`, both ends) and the front roof line curves down to the windscreen
-  (`T3_BODY.top`), all from `drawing-t3r-type-plan.png`. The distant model draws the
+  (`T3_NOSE`, both ends), and both ends stand upright to 1.73 m and then curve back to the roof,
+  0.46 m behind the tip (`T3_BODY.top`, traced on the side view: the XML's rear was a straight
+  rake), all from `drawing-t3r-type-plan.png`. The distant model draws the
   roof edge in three facets (`T3_LOD_SECTION`). The headlights and the red tail lamps
   stand on the curved end along its normal (`cornerLamp()`), and the route-number box
   stands 50 mm proud of the bow, so neither is half buried in the slope.
@@ -252,7 +256,7 @@ the current boxes as `baseline.json`.
 
 | transfer | boxes | MAE first geometry | MAE now |
 |---|---:|---:|---:|
-| tram_ckd_t3 | 20 | 1.574 pp | 1.737 pp |
+| tram_ckd_t3 | 20 | 1.574 pp | 1.756 pp |
 | tram_ckd_t6 | 18 | 1.669 pp | 1.669 pp |
 | tram_ckd_kt8 | 23 | 1.310 pp | 1.312 pp |
 | tram_ckd_kt4 | 17 | 2.628 pp | 2.628 pp |
@@ -261,7 +265,8 @@ the current boxes as `baseline.json`.
 
 The T3 rose when its ends were rounded from the works type drawing
 (`drawing-t3r-type-plan.png`): the cab now tapers as the drawing does, narrower than the
-end BMP's windscreen and belt.
+end BMP's windscreen and belt, and its rear window curves as the drawing shows instead of the
+XML's straight rake.
 The KT8D5 and 81-71 rose slightly when the published length (the XML's 0.5 m body
 end) and bogie pivot distance replaced the first mapping; the 81-71 rose again when
 its cab front was drawn from the photographs (its windscreens and lamps, moved
