@@ -57,6 +57,8 @@ lives in the workshop until somebody confirms it.
   110 (docs/models/mainline-electrics.md), the Hamburg S-Bahn 472/473 and 474/874
   (docs/models/db-472.md, docs/models/db-474.md) and the Hamburg U-Bahn DT3 and DT4
   (docs/models/hha-dt3.md, docs/models/hha-dt4.md).
+  The four city wall types' pages (docs/models/city-walls.md) and the four platform types'
+  pages (docs/models/platform-types.md), 2026-12.
 - **A new model starts as a draft**: nothing to do when adding one. It reaches the
   game only once confirmed.
 - **Confirming** a model is adding its id to `ids` in `catalogModels.json` (sorted). Do it

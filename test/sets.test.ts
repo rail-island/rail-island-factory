@@ -22,6 +22,7 @@ const SHIPPED: Record<SetName, readonly string[]> = {
   roadStation: ["open_bays", "sawtooth_canopy", "terminal_hall", "gravel_yard", "loading_docks", "logistics_hub"],
   bridge: ["beam", "truss", "cantilever", "arch", "stone_arch", "brick_arch", "tied_arch", "suspension", "cable_stayed", "plate_girder", "timber_trestle", "box_girder", "deck_truss", "network_arch"],
   catenaryStyle: ["rail_mast", "tram_pole"],
+  platform: ["concrete", "canopy", "heritage", "glass_shelters"],
   cityWall: ["stone_medieval", "brick_town", "palisade", "garden_wall"],
 };
 
@@ -75,7 +76,7 @@ describe("set registry", () => {
     const kinds = SETS.flatMap((s) => (s.collectible ? [[s.set, s.collectible]] : []));
     expect(Object.fromEntries(kinds)).toEqual({
       busStop: "busStop", cableCarStation: "cableCarStation", port: "port", airport: "airport",
-      dam: "dam", station: "station", roadStation: "roadStation", bridge: "bridge", cityWall: "cityWall",
+      dam: "dam", station: "station", roadStation: "roadStation", bridge: "bridge", platform: "platform", cityWall: "cityWall",
     });
     expect(setDef("bridge").defaultId).toBe("beam");
   });

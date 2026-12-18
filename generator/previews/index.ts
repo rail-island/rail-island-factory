@@ -23,6 +23,7 @@ import { LINE_PARAMS, cableCarLinePreview, cableCarLinePreviewLod } from "./cabl
 import { LINE_PREVIEW_ID } from "../cableCarLineIds.ts";
 import { MAST_PARAMS, PYLON_PARAMS, catenaryPreview, catenaryPreviewLod, pylonPreview, pylonPreviewLod } from "./props.ts";
 import { texturePreview, texturePreviewLod } from "./textures.ts";
+import { PLATFORM_PARAMS, platformPreview, platformPreviewLod } from "./platforms.ts";
 import { BLOCK_PARAMS } from "./blockKit.ts";
 import { blockPreviewVillage, blockPreviewVillageLod } from "./blocksVillage.ts";
 import { blockPreviewCommercial, blockPreviewCommercialLod } from "./blocksCommercial.ts";
@@ -87,6 +88,8 @@ export const PREVIEW_FAMILIES: readonly PreviewFamily[] = [
       ...structures("roadStation", "road-station", roadStationPreview, roadStationPreviewLod, ROAD_STATION_PARAMS),
     ],
   },
+  // a platform's distant level keeps its deck and roofs swept along the curve, and both tracks
+  { source: "previews/platforms.ts", designs: designs({ category: "Structures", group: "platform", prefix: "platform", build: platformPreview, buildLod: platformPreviewLod, params: PLATFORM_PARAMS, lodTriangles: 3000 }, typesOf("platform")) },
   {
     source: "previews/structures.ts",
     designs: [

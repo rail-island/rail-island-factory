@@ -19,6 +19,7 @@ import * as station from "./station.ts";
 import * as roadStation from "./roadStation.ts";
 import * as bridge from "./bridge.ts";
 import * as catenaryStyle from "./catenaryStyle.ts";
+import * as platform from "./platform.ts";
 import * as cityWall from "./cityWall.ts";
 import { pinHash } from "./pinHash.ts";
 
@@ -202,6 +203,16 @@ export function setPinCases(): Record<string, PinCase[]> {
           return { ...field, low: airport.airfieldLowDetail(field.boxes, field.bridges) };
         },
       })),
+    ],
+    platform: [
+      { name: "types", build: () => platform.TYPE_META },
+      ...platform.TYPES.flatMap((type) => (["side", "island"] as const).flatMap((kind) => [40, 120].map((length) => ({
+        name: `${type}.${kind}.${length}`,
+        build: () => {
+          const width = platform.platformWidth(type, kind);
+          return { build: platform.furnish(type, kind, length, width), walkways: platform.walkways(type, kind, length, width) };
+        },
+      })))),
     ],
   };
 }

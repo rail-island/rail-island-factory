@@ -4,7 +4,7 @@
 decoration, catenary style, city block type and texture, drawn from the set modules and the
 props on a representative fixture; their categories, bound build functions, preview parameters,
 surfaces, the passenger-view hints, the drawing kit, the block composer, and the checks they pass.
-**Code** - `generator/previews/` (`index.ts`, `sketch.ts`, `wayKit.ts`, `bridges.ts`, `cityWalls.ts`, `stations.ts`,
+**Code** - `generator/previews/` (`index.ts`, `sketch.ts`, `wayKit.ts`, `bridges.ts`, `cityWalls.ts`, `stations.ts`, `platforms.ts`,
 `structures.ts`, `cableCarLine.ts`, `ways.ts`, `props.ts`, `textures.ts`, `blockKit.ts`, `blocks*.ts`),
 `generator/cableCarLine.ts`,
 `generator/design.ts` (`bound`, `boundDesign`, `ParamSpec.preview`), `generator/jsModel.ts`,
@@ -31,7 +31,7 @@ cable-car pylon draw no set type and show no id.
 
 | Category (first chip) | Second chip | Pages |
 |---|---|---|
-| Structures | the set: bridges, bus stops, railway stations, bus and truck stations, cable car stations (a `platform` parameter: rectangular or curved), ports, airports, dams, tunnel portals, city walls (a `crossing` preview parameter: the road or railway its gate serves; [city-walls.md](city-walls.md)) | one per type of the set, and the **Cable Car Line** (`proc-preview-cablecar-line`, with the cable car stations, bound to no type) |
+| Structures | the set: bridges, bus stops, railway stations, rail platforms (a `rails` parameter: one or two), bus and truck stations, cable car stations (a `platform` parameter: rectangular or curved), ports, airports, dams, tunnel portals, city walls (a `crossing` preview parameter: the road or railway its gate serves; [city-walls.md](city-walls.md)) | one per type of the set, and the **Cable Car Line** (`proc-preview-cablecar-line`, with the cable car stations, bound to no type) |
 | Rails and roads | rail types, road types, line decorations | one per type |
 | City blocks | the block's district (residential, commercial, industrial, historic, high-rise) | one per block type |
 | Props | - | the cable-car pylon and each catenary style's support, beside the fixed props |
