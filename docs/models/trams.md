@@ -8,7 +8,7 @@
 
 | id | title | params (vlakosimdb) | build | triangles |
 |---|---|---|---|---|
-| `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3su`, `t3sucs`, `t3m` (tram_ckd_t3m), `t3g`, `t3m04`, `t3rpv`, `t3prototype` (tram_ckd_t3x); `livery`: `standard` (default), `prague`, `liberec`, `brno`, `ostrava` | rigid, one node | 6,800 to 7,300 |
+| `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3su`, `t3sucs`, `t3m` (tram_ckd_t3m), `t3g`, `t3m04`, `t3rpv`, `t3prototype` (tram_ckd_t3x); `livery`: `standard` (default), `prague`, `liberec`, `brno`, `ostrava` | rigid, one node | 7,800 to 10,400 |
 | `veh-tatra-t6` | Tatra T6A5 | - (tram_ckd_t6) | rigid | 6,600 |
 | `veh-tatra-kt8` | Tatra KT8D5 | `livery`: `redWhite` (tram_ckd_kt8, default), `red` (tram_ckd_kt8#2), `modern` (tram_ckd_kt8m) | three sections, two joints | 12,000 |
 | `veh-tatra-kt4` | Tatra KT4 | - (tram_ckd_kt4) | two sections, one joint | 7,900 |
@@ -198,6 +198,14 @@ Pose block shows a slider per joint and no steering.
   Both share the body; only the palette and the door band differ.
 - **T3 / KT8D5 / T6A5.** The XML plan's ends (15.3 / 27.8 m) are kept where the BMP
   draws the body 0.2 m shorter.
+- **T3 body.** The XML's section has a square roof edge and its plan a straight
+  chamfer at each end; the real car is much rounder. The section's roof edge is a
+  quarter ellipse (`T3_SECTION`), the ends taper along the works type drawing's plan
+  (`T3_NOSE`, both ends) and the front roof line curves down to the windscreen
+  (`T3_BODY.top`), all from `drawing-t3r-type-plan.png`. The distant model draws the
+  roof edge in three facets (`T3_LOD_SECTION`). The headlights and the red tail lamps
+  stand on the curved end along its normal (`cornerLamp()`), and the route-number box
+  stands 50 mm proud of the bow, so neither is half buried in the slope.
 - The KT8D5's `modern` drawing is not the KT8D5R.N2 low-floor rebuild (its middle
   section is the original), so it is a `livery`; it also carries the longer roof
   covers the drawing shows.
@@ -217,13 +225,16 @@ the current boxes as `baseline.json`.
 
 | transfer | boxes | MAE first geometry | MAE now |
 |---|---:|---:|---:|
-| tram_ckd_t3 | 20 | 1.574 pp | 1.574 pp |
+| tram_ckd_t3 | 20 | 1.574 pp | 1.737 pp |
 | tram_ckd_t6 | 18 | 1.669 pp | 1.669 pp |
 | tram_ckd_kt8 | 23 | 1.310 pp | 1.312 pp |
 | tram_ckd_kt4 | 17 | 2.628 pp | 2.628 pp |
 | tram_kvag_gt4 | 15 | 4.102 pp | 4.102 pp |
 | m_mmz_81-71l | 15 | 1.195 pp | 1.726 pp |
 
+The T3 rose when its ends were rounded from the works type drawing
+(`drawing-t3r-type-plan.png`): the cab now tapers as the drawing does, narrower than the
+end BMP's windscreen and belt.
 The KT8D5 and 81-71 rose slightly when the published length (the XML's 0.5 m body
 end) and bogie pivot distance replaced the first mapping; the 81-71 rose again when
 its cab front was drawn from the photographs (its windscreens and lamps, moved

@@ -76,13 +76,39 @@ export const T3_PARAMS: readonly ParamSpec[] = [{
  */
 export const T3_MAP: TramMap = { c: 7.85, kx: 14.0 / 14.8, ky: 3.05 / 3.4, kz: 2.5 / 2.4, side: 6, end: 4 };
 
-const T3_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3], [1.1, 3.2], [0.9, 3.3], [0, 3.4], [-0.9, 3.3], [-1.1, 3.2], [-1.2, 3]];
+/**
+ * The T3's cross-section: vertical sides to the cant rail (3.0), then an elliptic
+ * roof corner 0.47 across and 0.4 high in source units (0.49 by 0.36 m, the type
+ * drawing's front view, assets/tatra-t3/drawing-t3r-type-plan.png) to a flat top.
+ */
+const t3Section = (degrees: readonly number[]): Pt[] => {
+  const corner: Pt[] = degrees.map((deg): Pt => {
+    const a = (deg * Math.PI) / 180;
+    return [Math.round((0.73 + 0.47 * Math.cos(a)) * 1000) / 1000, Math.round((3.0 + 0.4 * Math.sin(a)) * 1000) / 1000];
+  });
+  return [[-1.2, 0], [1.2, 0], ...corner, ...[...corner].reverse().map(([z, y]): Pt => [-z, y])];
+};
+const T3_SECTION = t3Section([0, 15, 30, 45, 60, 75, 90]);
+/** The same roof edge in three facets for the far view, which has 100 triangles for everything. */
+const T3_LOD_SECTION = t3Section([0, 45, 90]);
 const T3X_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3], [1.1, 3.2], [1, 3.3], [0.8, 3.4], [-0.8, 3.4], [-1, 3.3], [-1.1, 3.2], [-1.2, 3]];
+
+/**
+ * The T3's nose in plan (source x from the tip at 0.5, half width), measured on the type
+ * drawing's plan view (about 300 px/m): a gently bowed face 1.26 m wide that curves without
+ * a corner into sides reaching their full 2.5 m about 3 m back. The rear end mirrors it.
+ */
+const T3_NOSE: Pt[] = [
+  [0.5, 0.24], [0.518, 0.384], [0.542, 0.509], [0.57, 0.605], [0.616, 0.682], [0.69, 0.758], [0.796, 0.826],
+  [0.944, 0.874], [1.134, 0.922], [1.398, 0.97], [1.768, 1.018], [2.297, 1.075], [3.037, 1.152], [3.565, 1.2],
+];
 
 /** Plan, roof line and underside (with the skirts between the bogies) from the XML. */
 const T3_BODY: SourceVolume = {
-  plan: [[0.5, 0.6], [0.6, 0.8], [0.8, 0.9], [1.2, 1.0], [3.2, 1.2], [12.6, 1.2], [14.5, 1.0], [15.0, 0.9], [15.2, 0.8], [15.3, 0.6]],
-  top: [[0.5, 1.7], [0.75, 2.75], [0.78, 3.15], [0.9, 3.32], [2.1, 3.4], [13.8, 3.4], [14.7, 3.32], [14.86, 3.15], [14.92, 2.8], [15.3, 1.7]],
+  plan: [...T3_NOSE, ...[...T3_NOSE].reverse().map(([x, h]): Pt => [15.8 - x, h])],
+  // the front's rake curves back from the belt to the roof as in the type drawing's side view
+  // (0.07 m back at 2.1 m, 0.18 at 2.54, 0.34 at 2.9, 0.45 at the roof); the rear keeps the XML's
+  top: [[0.5, 1.7], [0.532, 2.06], [0.574, 2.34], [0.632, 2.62], [0.69, 2.83], [0.764, 3.03], [0.86, 3.23], [0.98, 3.35], [2.1, 3.4], [13.8, 3.4], [14.7, 3.32], [14.86, 3.15], [14.92, 2.8], [15.3, 1.7]],
   bottom: [[0.5, 0.9], [0.7, 0.7], [0.9, 0.7], [1.2, 0.4], [3.1, 0.4], [3.4, 0.7], [5.6, 0.7], [5.9, 0.4], [9.8, 0.4], [10.1, 0.7], [12.4, 0.7], [12.6, 0.4], [14.5, 0.4], [14.8, 0.7], [15.0, 0.7], [15.3, 0.9]],
 };
 const T3X_BODY: SourceVolume = {
@@ -234,7 +260,8 @@ function t3RoofBoxes(F: T3Fittings): Array<{ name: string; mat: string; x: [numb
     // T3G: the TV8 thyristor container and its small dark box just ahead of the pantograph (Brno 1607)
     ...(F.roofUnit === "tv8" ? [
       { name: "thyristor container", mat: "roofBox", x: [1.3, 3.2] as [number, number], y: [3.3, 3.56] as [number, number], half: 0.6, chamfer: 0.05 },
-      { name: "control box", mat: "display", x: [3.4, 3.95] as [number, number], y: [3.36, 3.74] as [number, number], half: 0.3, chamfer: 0.04 },
+      // the far view drops the small box first (optional)
+      { name: "control box", mat: "display", x: [3.4, 3.95] as [number, number], y: [3.36, 3.74] as [number, number], half: 0.3, chamfer: 0.04, optional: true },
     ] : []),
   ];
 }
@@ -296,10 +323,13 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
   for (const e of [1, -1]) m.scope(endName(e), () => {
     const v = e > 0 ? front : rear;
     m.scope("lamps", () => {
-      if (e > 0) for (const u of [8.5, 21.5]) t.lamp(v, e, u, 27.5, 0.08, "lampHead");
+      // round lamps set in the curved face, each facing out along the surface's normal
+      // there, so none sinks into the bow (cornerLamp)
+      const at = (u: number, vv: number, r: number, lens: string) => t.cornerLamp(v, e, t.fz(u / 10 - 1.5), t.fy(T3_MAP.end - vv / 10), r, lens);
+      if (e > 0) for (const u of [8.5, 21.5]) at(u, 27.5, 0.08, "lampHead");
       else {
-        for (const u of [9, 21]) t.lamp(v, e, u, 28.5, 0.055, "lampRed");
-        t.lamp(v, e, 15, 28.5, 0.045, "lampRed");
+        for (const u of [9, 21]) at(u, 28.5, 0.055, "lampRed");
+        at(15, 28.5, 0.045, "lampRed");
       }
     });
     // the direction indicators: on the front the amber top of the lamp cluster on each
@@ -312,8 +342,9 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
     if (e > 0) m.scope("destination", () => {
       if (F.front === "routeBox") {
         // T3, T3SU, T3SUCS, T3G: the route-number box over the windscreen
-        t.endBlock(e, L.routeBox ?? "blue", [12, 6, 18, 10], 0.79, 0.12, 0.02);
-        t.endBlock(e, "lampHead", [13, 7, 17, 9.5], 0.79, 0.05, 0.045);
+        // standing clear of the raked face at its foot (source x 0.76 at 3.0), so all of it shows
+        t.endBlock(e, L.routeBox ?? "blue", [12, 6, 18, 10], 0.76, 0.22, 0.05);
+        t.endBlock(e, "lampHead", [13, 7, 17, 9.5], 0.76, 0.05, 0.07);
       } else if (F.front === "display") {
         // T3M and the prototype: a destination display
         t.endBlock(e, "display", [8, 7, 22, 9.5], 0.79, 0.12, 0.02);
@@ -354,7 +385,7 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
 export function tatraT3Lod(params?: ParamValues): MeshBuilder {
   const { L, F, palette, proto } = t3Spec(params);
   return tramLod({
-    map: T3_MAP, palette, section: proto ? T3X_SECTION : T3_SECTION, body: proto ? T3X_BODY : T3_BODY,
+    map: T3_MAP, palette, section: proto ? T3X_SECTION : T3_LOD_SECTION, body: proto ? T3X_BODY : T3_BODY,
     bodies: [[0.5, 15.3]], cabs: [1.2, 14.45], ...(({ main, cab }) => ({ main, cab }))(t3Bands(L)), glass: [L.glass],
     windows: { right: F.right, left: T3_LEFT_WINDOWS },
     roofBoxes: t3RoofBoxes(F).map((b) => ({ x: b.x, y: b.y, half: b.half, ...(b.optional ? { optional: true } : {}) })),
