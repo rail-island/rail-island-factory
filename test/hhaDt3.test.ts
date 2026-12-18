@@ -1,0 +1,62 @@
+// Hamburger Hochbahn type DT3 (generator/hhaDt3.ts): its cars, versions, budget, gauge and paint. See docs/models/hha-dt3.md.
+import { describe, expect, it } from "vitest";
+import { DT3, DT3_DESIGNS, dt3OldFace, DT3_END_DOORS, DT3_END_LENGTH, DT3_LENGTH, DT3_MID_DOORS, DT3_MID_LENGTH } from "../generator/hhaDt3";
+import { findCoplanarOverlaps } from "../generator/coplanar";
+import { glbStats } from "../generator/glbStats";
+import { buildLodModel } from "../generator/lodModel";
+import { lodBudget } from "../generator/lod";
+
+const d = DT3_DESIGNS[0]!;
+
+describe("the HHA DT3 unit", () => {
+  it("is the end car by default, three cars of 39.52 m, with the published figures", () => {
+    expect(d.id).toBe("proc-vehicle-hha-dt3");
+    expect(d.references).toBe("hha-dt3");
+    expect(d.params!.find((p) => p.name === "unit")!.default).toBe("endCar");
+    expect(d.params!.find((p) => p.name === "livery")!.values.map((v) => v.value)).toEqual(["dt3", "dt3e"]);
+    expect(2 * DT3_END_LENGTH + DT3_MID_LENGTH).toBeCloseTo(DT3_LENGTH, 6);
+    expect(d.game).toMatchObject({ maxspeed: 80 });
+    // conductor rail: no pantograph; every axle powered, about 640 kW for the unit
+    expect(DT3.metro).toBe(true);
+    const train = d.game!.variants!.find((x) => x.params.unit === "train" && !x.params.cars && !x.params.livery)!;
+    expect(train.power).toBeGreaterThanOrEqual(635);
+    expect(train.power).toBeLessThanOrEqual(645);
+    // two double doors a side on every car
+    expect(DT3_END_DOORS).toHaveLength(2);
+    expect(DT3_MID_DOORS).toHaveLength(2);
+  });
+
+  it("draws every car in both versions within the gauge, in budget, without z-fighting", () => {
+    for (const livery of ["dt3", "dt3e"]) {
+      for (const unit of ["endCar", "middleCar"]) {
+        const glb = d.build({ unit, livery }).toGlb(unit);
+        const st = glbStats(glb);
+        expect(st.triangles).toBeLessThanOrEqual(16000);
+        expect(st.max[2] - st.min[2]).toBeLessThanOrEqual(2.58);
+        expect(st.max[2] - st.min[2]).toBeGreaterThan(2.45);
+        expect(st.max[1]).toBeLessThanOrEqual(3.5);
+        expect(findCoplanarOverlaps(glb)).toEqual([]);
+      }
+    }
+  });
+
+  it("lays the unit out over its couplers and keeps the distant model in its budget", () => {
+    for (const livery of ["dt3", "dt3e"]) {
+      const st = glbStats(d.build({ unit: "train", livery }).toGlb("t"));
+      expect(st.max[0] - st.min[0]).toBeCloseTo(DT3_LENGTH, 0);
+      expect(buildLodModel(d, { unit: "train", livery }).triangleCount()).toBeLessThanOrEqual(lodBudget(d));
+    }
+  });
+
+  it("sets the original front's windows as the photo shows them: high, a wide driver's pane, the display over the big one", () => {
+    const [driver, big, display] = dt3OldFace().panes!;
+    for (const p of [driver!, big!]) {
+      expect(p.y[0]).toBeGreaterThanOrEqual(1.8);
+      expect(p.y[1]).toBeGreaterThanOrEqual(2.8);
+    }
+    expect(driver!.lat[1] - driver!.lat[0]).toBeGreaterThanOrEqual(0.55);
+    expect(big!.lat[1] - big!.lat[0]).toBeGreaterThan(driver!.lat[1] - driver!.lat[0]);
+    expect(display!.y[0]).toBeGreaterThan(big!.y[1]);
+    expect(display!.y[1] - display!.y[0]).toBeGreaterThanOrEqual(0.15);
+  });
+});
