@@ -19,7 +19,7 @@ import { poseGlb } from "../generator/glbPose.ts";
 import { DOOR_POCKET_IN, DOOR_SAMPLES } from "../generator/doors.ts";
 import { Tram } from "../generator/tramKit.ts";
 import { tramTriangleBudget } from "../generator/worldTramKit.ts";
-import { collectTriangles } from "../generator/glbTriangles.ts";
+import { collectTriangles, type Tri } from "../generator/glbTriangles.ts";
 import { isLeaf, type TreeNode } from "../generator/sourceTree.ts";
 import type { ParamValues } from "../generator/design.ts";
 import { sample } from "./catalogCache";
@@ -54,7 +54,7 @@ describe("the tram and metro designs", () => {
     }
     const params = (id: string) => resolveParams(DESIGNS.get(proceduralId(id))!.params ?? []);
     expect(params("proc-vehicle-tatra-t3")).toEqual({ variant: "t3", livery: "standard" });
-    expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-t3"))!.params![0]!.values.map((v) => v.value)).toEqual(["t3", "t3su", "t3sucs", "t3m", "t3g", "t3m04", "t3rpv", "t3prototype"]);
+    expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-t3"))!.params![0]!.values.map((v) => v.value)).toEqual(["t3", "t3su", "t3sucs", "t3m", "t3g", "t3m04", "t3rpv", "t3prototype", "variolf"]);
     expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-t3"))!.params![1]!.values.map((v) => v.value)).toEqual(["standard", "prague", "liberec", "brno", "ostrava"]);
     expect(params("proc-vehicle-tatra-kt8")).toEqual({ livery: "redWhite" });
     expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-kt8"))!.params![0]!.values.map((v) => v.value)).toEqual(["redWhite", "red", "modern"]);
@@ -85,8 +85,8 @@ describe("the tram and metro designs", () => {
 
 describe("the published dimensions", () => {
   const body = (id: string, params?: ParamValues) => extent(id, (n) => /^(section\d\/)?body$/.test(n), params);
-  const bogies = (id: string) => {
-    const tree = DESIGNS.get(proceduralId(id))!.build().sourceTree(id, id);
+  const bogies = (id: string, params?: ParamValues) => {
+    const tree = DESIGNS.get(proceduralId(id))!.build(params).sourceTree(id, id);
     return walk(tree.root).filter((n) => /running-gear\/bogie(-\d)?$/.test(n.id)).map((n) => centreX(n as Box)).sort((a, b) => b - a);
   };
 
@@ -98,6 +98,21 @@ describe("the published dimensions", () => {
     const [f, r] = bogies("proc-vehicle-tatra-t3");
     expect(f! - r!).toBeCloseTo(6.4, 1);
     expect(T3_MAP.kx).toBeCloseTo(14.0 / 14.8, 9);
+  });
+
+  it("maps the Vario LF onto its type drawing: 15.1 m by 2.48 m, 3.085 m high, bogie centres 7.5 m apart, 16.2 m over the couplers", () => {
+    const p = { variant: "variolf" };
+    const b = body("proc-vehicle-tatra-t3", p);
+    expect(b.max[0]! - b.min[0]!).toBeCloseTo(15.1, 1);
+    expect(b.max[2]! - b.min[2]!).toBeCloseTo(2.48, 2);
+    expect(b.max[1]!).toBeCloseTo(3.085, 2);
+    const [f, r] = bogies("proc-vehicle-tatra-t3", p);
+    expect(f! - r!).toBeCloseTo(7.5, 2);
+    // 3.8 m overhang at each end
+    expect(b.max[0]! - f!).toBeCloseTo(3.8, 1);
+    expect(r! - b.min[0]!).toBeCloseTo(3.8, 1);
+    const all = extent("proc-vehicle-tatra-t3", () => true, p);
+    expect(all.max[0]! - all.min[0]!).toBeCloseTo(16.2, 1);
   });
 
   it("keeps the T3 variants on one body, the prototype's ends blunter", () => {
@@ -218,14 +233,59 @@ describe("the T3 variants and liveries", () => {
   const T3 = "proc-vehicle-tatra-t3";
   const glb = (p: ParamValues) => Buffer.from(DESIGNS.get(proceduralId(T3))!.build(p).toGlb(T3)).toString("base64");
   const ids = (p: ParamValues) => walk(DESIGNS.get(proceduralId(T3))!.build(p).sourceTree(T3, T3).root).map((n) => n.id);
+  const T3_ROUTE_BOX = ["t3", "t3su", "t3sucs", "t3g"];
 
   it("paints the shipped T3 and T3M in Prague's livery as their standard paint", () => {
     expect(glb({ variant: "t3", livery: "prague" })).toBe(glb({ variant: "t3" }));
     expect(glb({ variant: "t3m", livery: "prague" })).toBe(glb({ variant: "t3m" }));
   });
 
+  // Regression: the headlights and the route-number plate sat half inside the sloped
+  // bow, so the game showed half a lamp and half a number. Seen straight from ahead,
+  // every point of each lens and of the plate is the first thing a ray meets.
+  it.each(["t3", "t3su", "t3sucs", "t3m", "t3g", "t3m04", "t3rpv", "t3prototype", "variolf"])("shows the whole of %s's headlights and route number", (variant) => {
+    const m = DESIGNS.get(proceduralId(T3))!.build({ variant });
+    const { json, bin } = parseGlb(m.toGlb(T3));
+    const tris = collectTriangles(json, bin);
+    const midX = m.lamps()!.midX;
+    // the nearest triangle a ray along -x from far ahead meets at (y, z)
+    const firstHit = (y: number, z: number): string | undefined => {
+      let best = -Infinity;
+      let hit: string | undefined;
+      for (const t of tris) {
+        const [a, b, c] = t.p;
+        // the triangle's projection on the y-z plane, barycentric
+        const d = (b[1] - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (b[2] - a[2]);
+        if (Math.abs(d) < 1e-12) continue;
+        const u = ((y - a[1]) * (c[2] - a[2]) - (c[1] - a[1]) * (z - a[2])) / d;
+        const w = ((b[1] - a[1]) * (z - a[2]) - (y - a[1]) * (b[2] - a[2])) / d;
+        if (u < 0 || w < 0 || u + w > 1) continue;
+        const x = a[0] + u * (b[0] - a[0]) + w * (c[0] - a[0]);
+        if (x > best) [best, hit] = [x, t.material];
+      }
+      return hit;
+    };
+    const front = tris.filter((t) => t.material === "lampHead" && t.p.every((q) => q[0] > midX));
+    const groups = new Map<string, Tri[]>();
+    for (const t of front) {
+      const cz = (t.p[0][2] + t.p[1][2] + t.p[2][2]) / 3;
+      const key = Math.abs(cz) < 0.35 ? "plate" : cz < 0 ? "left" : "right";
+      groups.set(key, [...(groups.get(key) ?? []), t]);
+    }
+    expect([...groups.keys()].sort()).toEqual(["left", "right", ...(T3_ROUTE_BOX.includes(variant) ? ["plate"] : [])].sort());
+    for (const [key, g] of groups) {
+      const ps = g.flatMap((t) => t.p);
+      const [y0, y1] = [Math.min(...ps.map((q) => q[1])), Math.max(...ps.map((q) => q[1]))];
+      const [z0, z1] = [Math.min(...ps.map((q) => q[2])), Math.max(...ps.map((q) => q[2]))];
+      const [cy, cz, hy, hz] = [(y0 + y1) / 2, (z0 + z1) / 2, (y1 - y0) / 2, (z1 - z0) / 2];
+      // the centre and points 60 % of the way to the rim, above, below and to each side
+      for (const [dy, dz] of [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]] as const)
+        expect(firstHit(cy + dy * hy, cz + dz * hz), `${key} at ${dy},${dz}`).toBe("lampHead");
+    }
+  });
+
   it("gives every variant its own paint in each operator's livery", () => {
-    for (const variant of ["t3", "t3su", "t3sucs", "t3g", "t3m04", "t3rpv"]) {
+    for (const variant of ["t3", "t3su", "t3sucs", "t3g", "t3m04", "t3rpv", "variolf"]) {
       const all = ["prague", "liberec", "brno", "ostrava"].map((livery) => glb({ variant, livery }));
       expect(new Set(all).size).toBe(4);
     }
@@ -234,7 +294,17 @@ describe("the T3 variants and liveries", () => {
   it("gives the two-door T3SU no middle door and the others three", () => {
     const doors = (variant: string) => ids({ variant }).filter((n) => /^right-side\/doors\/door-\d+$/.test(n)).length;
     expect(doors("t3su")).toBe(2);
-    for (const variant of ["t3", "t3sucs", "t3g", "t3m04", "t3rpv"]) expect(doors(variant)).toBe(3);
+    for (const variant of ["t3", "t3sucs", "t3g", "t3m04", "t3rpv", "variolf"]) expect(doors(variant)).toBe(3);
+  });
+
+  it("sets the Vario LF's middle door at the low floor, lower than its end doors", () => {
+    const door = (i: number) => extent(T3, (n) => n === `right-side/doors/door-${i}`, { variant: "variolf" });
+    const [front, middle, rear] = [door(1), door(2), door(3)];
+    expect(middle.min[1]!).toBeLessThan(front.min[1]! - 0.03);
+    expect(middle.min[1]!).toBeLessThan(rear.min[1]! - 0.03);
+    // the middle door stands between the bogies, on the low floor's underside (0.215 m)
+    const body = extent(T3, (n) => n === "body/saloon", { variant: "variolf" });
+    expect(body.min[1]!).toBeCloseTo(0.215, 2);
   });
 
   it("carries the rebuilds' roof equipment: the T3G's thyristor boxes, the T3M.04's and T3R.PV's container ahead of a single arm", () => {
@@ -382,7 +452,10 @@ describe("the native comparison", () => {
   it("holds the recorded mean absolute errors", () => {
     // the 81-71's cab front follows the photographs, not its drawing: two windscreens in the
     // dark mask, the lamps raised onto its foot (assets/metro-81-71/COMPARISON.md)
-    const limits: Record<string, number> = { tram_ckd_t3: 1.6, tram_ckd_t6: 1.7, tram_ckd_kt8: 1.35, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
+    // the T3: its nose follows the type drawing's plan (assets/tatra-t3/drawing-t3r-type-plan.png), so the cab is narrower than
+    // the end BMP's canvas-wide windscreen and belt, whose widths the drawing does not measure;
+    // its rear window curves as the drawing's side view shows, not in the XML's straight rake
+    const limits: Record<string, number> = { tram_ckd_t3: 1.8, tram_ckd_t6: 1.7, tram_ckd_kt8: 1.35, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
     for (const t of TRAM_TRANSFERS) expect(meanAbsoluteError(tramComparison(t.key)), t.key).toBeLessThanOrEqual(limits[t.key]!);
   });
 

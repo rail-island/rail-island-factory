@@ -9,6 +9,7 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type CatalogFields, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { Volume } from "./csdCoachParts.ts";
+import type { MaterialSpec } from "./meshBuilder.ts";
 import { Tram, articulate, type Pt, type PxBox, type SourceVolume, type TramMap } from "./tramKit.ts";
 import { tramLod } from "./lodTrams.ts";
 import { TRAM_COLLECTOR_TOP } from "./collector.ts";
@@ -39,7 +40,7 @@ const endName = (e: number) => (e > 0 ? "front end" : "rear end");
 // Tatra T3
 // ---------------------------------------------------------------------------
 
-export type T3Variant = "t3" | "t3su" | "t3sucs" | "t3m" | "t3g" | "t3m04" | "t3rpv" | "t3prototype";
+export type T3Variant = "t3" | "t3su" | "t3sucs" | "t3m" | "t3g" | "t3m04" | "t3rpv" | "t3prototype" | "variolf";
 export type T3LiveryName = "standard" | "prague" | "liberec" | "brno" | "ostrava";
 
 export const T3_PARAMS: readonly ParamSpec[] = [{
@@ -54,6 +55,7 @@ export const T3_PARAMS: readonly ParamSpec[] = [{
     { value: "t3m04", title: "T3M.04" },
     { value: "t3rpv", title: "T3R.PV" },
     { value: "t3prototype", title: "Prototype" },
+    { value: "variolf", title: "Vario LF" },
   ],
   default: "t3",
 }, {
@@ -76,13 +78,40 @@ export const T3_PARAMS: readonly ParamSpec[] = [{
  */
 export const T3_MAP: TramMap = { c: 7.85, kx: 14.0 / 14.8, ky: 3.05 / 3.4, kz: 2.5 / 2.4, side: 6, end: 4 };
 
-const T3_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3], [1.1, 3.2], [0.9, 3.3], [0, 3.4], [-0.9, 3.3], [-1.1, 3.2], [-1.2, 3]];
+/**
+ * The T3's cross-section: vertical sides to the cant rail (3.0), then an elliptic
+ * roof corner 0.47 across and 0.4 high in source units (0.49 by 0.36 m, the type
+ * drawing's front view, assets/tatra-t3/drawing-t3r-type-plan.png) to a flat top.
+ */
+const t3Section = (degrees: readonly number[]): Pt[] => {
+  const corner: Pt[] = degrees.map((deg): Pt => {
+    const a = (deg * Math.PI) / 180;
+    return [Math.round((0.73 + 0.47 * Math.cos(a)) * 1000) / 1000, Math.round((3.0 + 0.4 * Math.sin(a)) * 1000) / 1000];
+  });
+  return [[-1.2, 0], [1.2, 0], ...corner, ...[...corner].reverse().map(([z, y]): Pt => [-z, y])];
+};
+const T3_SECTION = t3Section([0, 15, 30, 45, 60, 75, 90]);
+/** The same roof edge in three facets for the far view, which has 100 triangles for everything. */
+const T3_LOD_SECTION = t3Section([0, 45, 90]);
 const T3X_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3], [1.1, 3.2], [1, 3.3], [0.8, 3.4], [-0.8, 3.4], [-1, 3.3], [-1.1, 3.2], [-1.2, 3]];
+
+/**
+ * The T3's nose in plan (source x from the tip at 0.5, half width), measured on the type
+ * drawing's plan view (about 300 px/m): a gently bowed face 1.26 m wide that curves without
+ * a corner into sides reaching their full 2.5 m about 3 m back. The rear end mirrors it.
+ */
+const T3_NOSE: Pt[] = [
+  [0.5, 0.24], [0.542, 0.509], [0.57, 0.605], [0.69, 0.758], [0.796, 0.826],
+  [0.944, 0.874], [1.398, 0.97], [1.768, 1.018], [2.297, 1.075], [3.037, 1.152], [3.565, 1.2],
+];
 
 /** Plan, roof line and underside (with the skirts between the bogies) from the XML. */
 const T3_BODY: SourceVolume = {
-  plan: [[0.5, 0.6], [0.6, 0.8], [0.8, 0.9], [1.2, 1.0], [3.2, 1.2], [12.6, 1.2], [14.5, 1.0], [15.0, 0.9], [15.2, 0.8], [15.3, 0.6]],
-  top: [[0.5, 1.7], [0.75, 2.75], [0.78, 3.15], [0.9, 3.32], [2.1, 3.4], [13.8, 3.4], [14.7, 3.32], [14.86, 3.15], [14.92, 2.8], [15.3, 1.7]],
+  plan: [...T3_NOSE, ...[...T3_NOSE].reverse().map(([x, h]): Pt => [15.8 - x, h])],
+  // both ends alike, as the type drawing's side view traces them (37.5 px/m, scaled to the
+  // 3.05 m roof): upright to 1.73 m, then curving back, 0.04 m at 1.97 m, 0.22 at 2.58,
+  // 0.34 at 2.88 and 0.46 at the roof; the XML's rear was a straight rake, which the drawing does not show
+  top: [[0.5, 1.916], [0.542, 2.182], [0.627, 2.525], [0.733, 2.857], [0.859, 3.19], [0.933, 3.356], [0.986, 3.4], [14.814, 3.4], [14.867, 3.356], [14.941, 3.19], [15.067, 2.857], [15.173, 2.525], [15.258, 2.182], [15.3, 1.916]],
   bottom: [[0.5, 0.9], [0.7, 0.7], [0.9, 0.7], [1.2, 0.4], [3.1, 0.4], [3.4, 0.7], [5.6, 0.7], [5.9, 0.4], [9.8, 0.4], [10.1, 0.7], [12.4, 0.7], [12.6, 0.4], [14.5, 0.4], [14.8, 0.7], [15.0, 0.7], [15.3, 0.9]],
 };
 const T3X_BODY: SourceVolume = {
@@ -151,6 +180,7 @@ const T3_STANDARD: Record<T3Variant, T3Livery | Exclude<T3LiveryName, "standard"
   t3m04: "liberec",
   t3rpv: "liberec",
   // tram_ckd_t3x: dark blue skirt and doors, a yellow belt, a blue window band, a light grey roof
+  variolf: "liberec",
   t3prototype: { skirt: "navy", belt: "yellow", upper: "blue", roof: "lightRoof", door: "navy", frame: "doorFrame", glass: "tinted", colors: { navy: "#0f1a6e", yellow: "#f2cf1c", blue: "#1748b8", lightRoof: "#b4b6b8", doorFrame: "#7a7a7c", tinted: "#2e3134" } },
 };
 
@@ -166,10 +196,10 @@ function t3Livery(variant: T3Variant, livery: T3LiveryName): T3Livery {
  * otherwise an illustrative number in the operator's series (assets/tatra-t3/SOURCES.md).
  */
 const T3_FLEET: Record<Exclude<T3LiveryName, "standard">, Record<T3Variant, string>> = {
-  prague: { t3: "7290", t3su: "7001", t3sucs: "7202", t3m: "8029", t3g: "8200", t3m04: "8071", t3rpv: "8151", t3prototype: "6340" },
-  liberec: { t3: "36", t3su: "52", t3sucs: "67", t3m: "45", t3g: "54", t3m04: "70", t3rpv: "20", t3prototype: "47" },
-  brno: { t3: "1520", t3su: "1560", t3sucs: "1680", t3m: "1574", t3g: "1607", t3m04: "1610", t3rpv: "1653", t3prototype: "1600" },
-  ostrava: { t3: "780", t3su: "901", t3sucs: "990", t3m: "830", t3g: "1028", t3m04: "1001", t3rpv: "1050", t3prototype: "940" },
+  prague: { t3: "7290", t3su: "7001", t3sucs: "7202", t3m: "8029", t3g: "8200", t3m04: "8071", t3rpv: "8151", t3prototype: "6340", variolf: "8502" },
+  liberec: { t3: "36", t3su: "52", t3sucs: "67", t3m: "45", t3g: "54", t3m04: "70", t3rpv: "20", t3prototype: "47", variolf: "33" },
+  brno: { t3: "1520", t3su: "1560", t3sucs: "1680", t3m: "1574", t3g: "1607", t3m04: "1610", t3rpv: "1653", t3prototype: "1600", variolf: "1701" },
+  ostrava: { t3: "780", t3su: "901", t3sucs: "990", t3m: "830", t3g: "1028", t3m04: "1001", t3rpv: "1050", t3prototype: "940", variolf: "1242" },
 };
 
 /** The fleet numbers of the variants whose own paint is not an operator's livery: two photographed cars and an illustrative one. */
@@ -215,6 +245,8 @@ const T3_FITTINGS: Record<T3Variant, T3Fittings> = {
   t3m04: { ...T3_BASE, front: "panel", pantograph: "singleArm", roofUnit: "container" },
   t3rpv: { ...T3_BASE, front: "panel", pantograph: "singleArm", roofUnit: "container", glued: true },
   t3prototype: { ...T3_BASE, front: "display" },
+  // its own body and layout (VARIO_*); the fittings say only what it shares with the rebuilt cars
+  variolf: { ...T3_BASE, front: "panel", pantograph: "singleArm" },
 };
 
 /** The folding doors of a variant: four leaves, a glazed light per leaf. */
@@ -234,7 +266,8 @@ function t3RoofBoxes(F: T3Fittings): Array<{ name: string; mat: string; x: [numb
     // T3G: the TV8 thyristor container and its small dark box just ahead of the pantograph (Brno 1607)
     ...(F.roofUnit === "tv8" ? [
       { name: "thyristor container", mat: "roofBox", x: [1.3, 3.2] as [number, number], y: [3.3, 3.56] as [number, number], half: 0.6, chamfer: 0.05 },
-      { name: "control box", mat: "display", x: [3.4, 3.95] as [number, number], y: [3.36, 3.74] as [number, number], half: 0.3, chamfer: 0.04 },
+      // the far view drops the small box first (optional)
+      { name: "control box", mat: "display", x: [3.4, 3.95] as [number, number], y: [3.36, 3.74] as [number, number], half: 0.3, chamfer: 0.04, optional: true },
     ] : []),
   ];
 }
@@ -267,7 +300,8 @@ function t3Spec(params?: ParamValues) {
 }
 
 export function tatraT3(params?: ParamValues): MeshBuilder {
-  const { L, F, palette, number, proto } = t3Spec(params);
+  const { variant, L, F, palette, number, proto } = t3Spec(params);
+  if (variant === "variolf") return varioLf(L, palette, number);
   const t = new Tram(palette, T3_MAP);
   const m = t.m;
   const section = proto ? T3X_SECTION : T3_SECTION;
@@ -296,10 +330,13 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
   for (const e of [1, -1]) m.scope(endName(e), () => {
     const v = e > 0 ? front : rear;
     m.scope("lamps", () => {
-      if (e > 0) for (const u of [8.5, 21.5]) t.lamp(v, e, u, 27.5, 0.08, "lampHead");
+      // round lamps set in the curved face, each facing out along the surface's normal
+      // there, so none sinks into the bow (cornerLamp)
+      const at = (u: number, vv: number, r: number, lens: string) => t.cornerLamp(v, e, t.fz(u / 10 - 1.5), t.fy(T3_MAP.end - vv / 10), r, lens);
+      if (e > 0) for (const u of [8.5, 21.5]) at(u, 27.5, 0.08, "lampHead");
       else {
-        for (const u of [9, 21]) t.lamp(v, e, u, 28.5, 0.055, "lampRed");
-        t.lamp(v, e, 15, 28.5, 0.045, "lampRed");
+        for (const u of [9, 21]) at(u, 28.5, 0.055, "lampRed");
+        at(15, 28.5, 0.045, "lampRed");
       }
     });
     // the direction indicators: on the front the amber top of the lamp cluster on each
@@ -312,8 +349,9 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
     if (e > 0) m.scope("destination", () => {
       if (F.front === "routeBox") {
         // T3, T3SU, T3SUCS, T3G: the route-number box over the windscreen
-        t.endBlock(e, L.routeBox ?? "blue", [12, 6, 18, 10], 0.79, 0.12, 0.02);
-        t.endBlock(e, "lampHead", [13, 7, 17, 9.5], 0.79, 0.05, 0.045);
+        // standing clear of the raked face at its foot (source x 0.76 at 3.0), so all of it shows
+        t.endBlock(e, L.routeBox ?? "blue", [12, 6, 18, 10], 0.76, 0.22, 0.05);
+        t.endBlock(e, "lampHead", [13, 7, 17, 9.5], 0.76, 0.05, 0.07);
       } else if (F.front === "display") {
         // T3M and the prototype: a destination display
         t.endBlock(e, "display", [8, 7, 22, 9.5], 0.79, 0.12, 0.02);
@@ -321,7 +359,8 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
       } else {
         // T3M.04 and T3R.PV: a framed LED panel across most of the front, standing out
         // over the windscreen to the roof line, in the window band's colour (Liberec 70 and 20)
-        t.endBlock(e, L.upper, [6.5, 6, 23.5, 10], 0.8, 0.26, 0.08);
+        // (0.24 deep: its top ends just short of where the roof is flat, so it never lies on it)
+        t.endBlock(e, L.upper, [6.5, 6, 23.5, 10], 0.8, 0.24, 0.08);
         t.endBlock(e, "display", [7.2, 6.6, 22.8, 9.5], 0.8, 0.05, 0.088);
         t.endBlock(e, "led", [9, 7.5, 21, 8.6], 0.8, 0.02, 0.092);
       }
@@ -352,13 +391,181 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
 
 /** The T3 from afar (docs/models/lod.md): the tram adapter of lodTrams.ts fed with the full build's data. */
 export function tatraT3Lod(params?: ParamValues): MeshBuilder {
-  const { L, F, palette, proto } = t3Spec(params);
+  const { variant, L, F, palette, proto } = t3Spec(params);
+  if (variant === "variolf") return varioLfLod(L, palette);
   return tramLod({
-    map: T3_MAP, palette, section: proto ? T3X_SECTION : T3_SECTION, body: proto ? T3X_BODY : T3_BODY,
+    map: T3_MAP, palette, section: proto ? T3X_SECTION : T3_LOD_SECTION, body: proto ? T3X_BODY : T3_BODY,
     bodies: [[0.5, 15.3]], cabs: [1.2, 14.45], ...(({ main, cab }) => ({ main, cab }))(t3Bands(L)), glass: [L.glass],
     windows: { right: F.right, left: T3_LEFT_WINDOWS },
     roofBoxes: t3RoofBoxes(F).map((b) => ({ x: b.x, y: b.y, half: b.half, ...(b.optional ? { optional: true } : {}) })),
     bogies: [4.45, 11.25].map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7 })),
+  }, 100);
+}
+
+// ---------------------------------------------------------------------------
+// Vario LF (the T3's low-floor successor by VKV Praha and Pragoimex)
+// ---------------------------------------------------------------------------
+
+/**
+ * The Vario LF onto its type drawing (assets/tatra-t3/drawing-vario-lf-liberec.png, VKV Praha):
+ * a 15.1 m body 2.48 m wide and 3.085 m high, bogie centres 7.5 m apart, in the T3's source
+ * units (x 0.5 at the front tip, the T3's x scale) so the T3's lamps, displays and pantograph
+ * keep their sizes. The drawing is measured in metres from the front tip (d) and above the rail
+ * (h), 58.8 px/m along and 58.5 px/m up; vx, vy and vbox turn them into source units.
+ */
+export const VARIO_MAP: TramMap = { c: 0.5 + 15.1 / 2 / (14.0 / 14.8), kx: 14.0 / 14.8, ky: 3.085 / 3.4, kz: 2.48 / 2.4, side: 6, end: 4 };
+const vx = (d: number) => Math.round((0.5 + d / VARIO_MAP.kx) * 1000) / 1000;
+const vy = (h: number) => Math.round((h / VARIO_MAP.ky) * 1000) / 1000;
+/** A side box from d0..d1 (metres from the front tip) and h0..h1 (metres above the rail). */
+const vbox = (d0: number, d1: number, h0: number, h1: number): PxBox => [vx(d0) * 10, (6 - vy(h1)) * 10, vx(d1) * 10, (6 - vy(h0)) * 10];
+const VARIO_END = vx(15.1);
+
+/**
+ * The plan of each end (d, half width in metres), traced on the drawing's plan view: the front's
+ * bowed face, the rear's blunter one, both reaching the full 2.48 m about 2.45 m back. The
+ * measured half widths are scaled to the drawing's 1.233 m full half width (the section's 1.2).
+ */
+const VARIO_FRONT: Pt[] = [[0, 0.2], [0.051, 0.39], [0.085, 0.587], [0.119, 0.672], [0.187, 0.74], [0.289, 0.808], [0.561, 0.91], [0.901, 0.995], [1.412, 1.08], [1.752, 1.131], [2.432, 1.233]];
+const VARIO_REAR: Pt[] = [[0, 0.3], [0.017, 0.417], [0.051, 0.604], [0.085, 0.689], [0.153, 0.765], [0.255, 0.808], [0.595, 0.944], [0.935, 1.012], [1.446, 1.097], [1.786, 1.148], [2.466, 1.233]];
+const half = (h: number) => Math.round((h / 1.233) * 1.2 * 1000) / 1000;
+
+/**
+ * Plan, roof line and underside. The front: the lower face leaning 0.05 m back from the belt
+ * (1.66 m) to the bumper (0.83 m) over an apron to 0.35 m, the windscreen one straight rake
+ * 0.8 m back a metre up, from the belt past the mirror to its top at 2.54 m 0.635 m back (the
+ * end view's glass); over it the visor with the display juts forward to 0.44 m (drawn as a
+ * block in varioLf, since one roof line cannot overhang), the roof rising to 3.085 m 2.1 m back. The middle
+ * module over the low floor has its roof 65 mm lower (3.02 m) and carries the equipment. The
+ * rear: the lower face leaning 0.07 m back to the bumper, the rear window one straight rake
+ * 0.255 m back from the belt to the roof edge at 2.85 m. The
+ * underside: the cabs 0.35 m up, the high-floor doors 0.25, the bogie cut-outs 0.76, the low
+ * floor between the bogies 0.215 (floor 350 mm, a third of the car).
+ */
+const VARIO_BODY: SourceVolume = {
+  plan: [...VARIO_FRONT.map(([d, h]): Pt => [vx(d), half(h)]), ...[...VARIO_REAR].reverse().map(([d, h]): Pt => [vx(15.1 - d), half(h)])],
+  top: ([
+    [0, 1.66], [0.051, 1.81], [0.357, 2.19], [0.635, 2.54], [0.7, 2.75], [0.78, 2.9], [0.9, 2.98], [1.07, 3.02], [2.1, 3.085], [5.5, 3.085], [5.56, 3.02], [9.5, 3.02], [9.56, 3.085],
+    [12.8, 3.085], [14.0, 3.0], [14.5, 2.97], [14.76, 2.93], [14.845, 2.85], [15.1, 1.66],
+  ] as Pt[]).map(([d, h]): Pt => [vx(d), vy(h)]),
+  bottom: ([
+    [0, 1.55], [0.05, 0.83], [0.15, 0.72], [0.31, 0.35], [0.93, 0.35], [0.95, 0.25], [2.53, 0.25], [2.55, 0.76], [5.03, 0.76], [5.26, 0.215],
+    [9.84, 0.215], [10.08, 0.76], [12.47, 0.76], [12.49, 0.25], [14.2, 0.25], [14.22, 0.35], [14.81, 0.35], [14.913, 0.52], [15.032, 0.83], [15.1, 1.55],
+  ] as Pt[]).map(([d, h]): Pt => [vx(d), vy(h)]),
+};
+
+/**
+ * The far view's body: the shell stands on its lowest point all along (lodTrams.ts), so the
+ * underside is one level, the high floor's, met by the ends' lower faces.
+ */
+const VARIO_LOD_BODY: SourceVolume = {
+  ...VARIO_BODY,
+  bottom: ([[0, 1.55], [0.05, 0.83], [0.31, 0.3], [0.33, 0.25], [14.77, 0.25], [14.81, 0.3], [15.032, 0.83], [15.1, 1.55]] as Pt[]).map(([d, h]): Pt => [vx(d), vy(h)]),
+};
+
+/** Doors on the right: front and rear at the high floor (0.35 m step), the middle one at the low floor. */
+const VARIO_DOORS: Array<{ box: PxBox; lights: PxBox[] }> = ([[0.96, 2.39, 0.27], [6.86, 8.3, 0.23], [12.76, 14.19, 0.27]] as const).map(([d0, d1, h0]) => {
+  const w = (d1 - d0) / 4;
+  return {
+    box: vbox(d0, d1, h0, 2.54),
+    // four leaves, each with an upper and a lower light (the drawing)
+    lights: [0, 1, 2, 3].flatMap((i) => [vbox(d0 + i * w + 0.06, d0 + (i + 1) * w - 0.06, 1.72, 2.47), vbox(d0 + i * w + 0.06, d0 + (i + 1) * w - 0.06, 0.62, 1.58)]),
+  };
+});
+/** The windows: 1.69..2.54 m, the low-floor ones down to 1.14 m, a hopper over the top 0.21 m. */
+const varioWindows = (list: Array<readonly [number, number, boolean?]>): PxBox[] => list.map(([d0, d1, tall]) => vbox(d0, d1, tall ? 1.14 : 1.69, 2.54));
+const VARIO_RIGHT = varioWindows([[2.57, 3.89], [4.01, 5.34], [5.48, 6.7, true], [8.45, 9.68, true], [9.81, 11.14], [11.29, 12.63]]);
+const VARIO_LEFT = varioWindows([[1.12, 2.33], [2.51, 3.84], [3.96, 5.29], [5.43, 6.65, true], [6.79, 8.27, true], [8.4, 9.63, true], [9.76, 11.09], [11.21, 12.53], [12.72, 14.03]]);
+const VARIO_BOGIES = [vx(3.8), vx(11.3)];
+
+/** The roof boxes (source x, y, half width): the cab's air conditioner and the middle module's equipment. */
+const VARIO_ROOF: Array<{ name: string; x: [number, number]; y: [number, number]; half: number; chamfer: number; optional?: boolean }> = [
+  { name: "cab air conditioner", x: [vx(0.56), vx(1.31)], y: [vy(2.94), vy(3.23)], half: 0.27, chamfer: 0.05 },
+  { name: "equipment box 1", x: [vx(5.92), vx(6.94)], y: [vy(3.0), vy(3.19)], half: 0.55, chamfer: 0.04 },
+  { name: "equipment box 2", x: [vx(7.39), vx(7.93)], y: [vy(3.0), vy(3.19)], half: 0.3, chamfer: 0.04, optional: true },
+  { name: "equipment box 3", x: [vx(8.49), vx(9.51)], y: [vy(3.0), vy(3.19)], half: 0.55, chamfer: 0.04 },
+];
+
+/** The Vario LF's paint bands in source heights: the T3's, with the cab glass on the windscreen's 1.69..2.54 m. */
+function varioBands(L: T3Livery): { main: Band[]; cab: Band[]; rearCab: Band[] } {
+  const { main } = t3Bands(L);
+  const cab = (top: string): Band[] => [[0, 0.85, L.skirt], [0.85, 1.0, L.bumper ?? "bumper"], [1.0, 1.8, L.belt], [1.8, vy(1.69), L.sill ?? L.upper], [vy(1.69), vy(2.54), L.glass], [vy(2.54), 3.25, top], [3.25, 3.6, L.roof]];
+  return { main, cab: cab(L.upper), rearCab: cab(L.rearTop ?? L.upper) };
+}
+
+function varioLf(L: T3Livery, palette: Record<string, MaterialSpec>, number: string): MeshBuilder {
+  const t = new Tram(palette, VARIO_MAP);
+  const m = t.m;
+  const { main, cab, rearCab } = varioBands(L);
+  const front = t.vol("front cab", T3_SECTION, VARIO_BODY, 0.5, vx(0.93), cab);
+  const mid = { ...t.vol("saloon", T3_SECTION, VARIO_BODY, vx(0.93), vx(14.22), main), openings: t.doorOpenings(1, VARIO_DOORS) };
+  const rear = t.vol("rear cab", T3_SECTION, VARIO_BODY, vx(14.22), VARIO_END, rearCab);
+  const glazing = { frame: L.frame, glass: L.glass, sash: vy(2.33) };
+
+  m.scope("body", () => {
+    m.scope("front cab", () => t.volume(front));
+    m.scope("saloon", () => t.volume(mid));
+    m.scope("rear cab", () => t.volume(rear));
+  });
+  for (const s of sides) m.scope(sideName(s), () => {
+    m.scope("windows", () => t.windows(mid, s, s > 0 ? VARIO_RIGHT : VARIO_LEFT, glazing));
+    if (s > 0) m.scope("doors", () => t.doors(mid, s, VARIO_DOORS, L.door, { frame: L.frame, glass: L.glass, opens: { kind: "fold", leaves: 4 } }));
+    m.scope("fleet number", () => t.inscription(mid, s, t.fx(vx(s > 0 ? 3.2 : 1.7)), [{ text: number, y: 1.04, h: 0.16 }], 0.006, L.marking ?? "marking"));
+  });
+  for (const e of [1, -1]) m.scope(endName(e), () => {
+    const v = e > 0 ? front : rear;
+    m.scope("lamps", () => {
+      // the drawing's end view: round headlights 1.07 m apart at 1.1 m; at the rear the T3's red lamps
+      if (e > 0) for (const s of sides) t.cornerLamp(v, e, s * 0.537, 1.1, 0.08, "lampHead");
+      else {
+        for (const z of [-0.62, 0.62]) t.cornerLamp(v, e, z, 1.04, 0.055, "lampRed");
+        t.cornerLamp(v, e, 0, 1.04, 0.045, "lampRed");
+      }
+    });
+    m.scope("indicators", () => {
+      for (const s of sides)
+        m.scope(sideName(s), () => (e > 0 ? t.sideLamp(v, s, t3Indicator(t)) : t.cornerLamp(v, e, s * 0.8, t.fy(4 - 2.85), 0.045, "lampAmber")));
+    });
+    if (e > 0) m.scope("destination", () => {
+      // the visor over the raked windscreen: 2.6..2.97 m, jutting forward to 0.44 m behind the
+      // tip from inside the roof (0.95 m), in the window band's colour; the display, 1.1 m wide
+      // at 2.65..2.83 m, on its upright face (the drawing's side and end views)
+      const across = (zm: number) => (zm / VARIO_MAP.kz + 1.5) * 10;
+      const down = (h: number) => (4 - vy(h)) * 10;
+      // its side profile rounded as the drawing's cap: the top edge curving down into the upright
+      // face, the lower front edge eased (d, h in metres; a convex section swept across)
+      const visor = ([[0.95, 2.6], [0.49, 2.6], [0.455, 2.615], [0.44, 2.65], [0.44, 2.78], [0.45, 2.85], [0.475, 2.91], [0.52, 2.95], [0.58, 2.97], [0.95, 2.97]] as const)
+        .map(([d, h]): [number, number] => [t.fx(vx(d)), h]);
+      m.sweep(L.upper, "z", visor, -0.82, visor, 0.82);
+      t.endBlock(e, "display", [across(-0.55), down(2.83), across(0.55), down(2.65)], vx(0.85), 0.05, 0.418);
+      t.endBlock(e, "led", [across(-0.48), down(2.79), across(0.48), down(2.69)], vx(0.85), 0.02, 0.422);
+    });
+  });
+
+  m.scope("roof equipment", () => {
+    // the half-pantograph over the front bogie, its knee forward (the drawing)
+    m.scope("pantographs", () => m.scope("pantograph", () => t.singleArm(t.fx(vx(3.3)), t.fx(vx(3.82)), 1, t.fy(vy(3.085)), TRAM_WIRE)));
+    for (const b of VARIO_ROOF) m.scope(b.name, () => t.roofBox("roofBox", b.x[0], b.x[1], b.y[0], b.y[1], b.half, b.chamfer));
+  });
+
+  m.scope("running gear", () => {
+    for (const [i, x] of VARIO_BOGIES.entries()) m.scope(`bogie ${i + 1}`, () => t.tramBogie(x, 1.9, TRAM_WHEEL_R, t.fy(0.7)));
+    m.scope("couplers", () => {
+      t.coupler(1, t.fx(vx(0.4)), t.fx(vx(-0.55)), 0.55);
+      t.coupler(-1, t.fx(vx(14.7)), t.fx(vx(15.65)), 0.55);
+    });
+  });
+  return m;
+}
+
+/** The Vario LF from afar: the tram adapter fed with the full build's data. */
+function varioLfLod(L: T3Livery, palette: Record<string, MaterialSpec>): MeshBuilder {
+  const { main, cab } = varioBands(L);
+  return tramLod({
+    map: VARIO_MAP, palette, section: T3_LOD_SECTION, body: VARIO_LOD_BODY,
+    bodies: [[0.5, VARIO_END]], cabs: [vx(0.93), vx(14.22)], main, cab, glass: [L.glass],
+    windows: { right: VARIO_RIGHT, left: VARIO_LEFT },
+    roofBoxes: VARIO_ROOF.map((b) => ({ x: b.x, y: b.y, half: b.half, ...(b.optional ? { optional: true } : {}) })),
+    bogies: VARIO_BOGIES.map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7 })),
   }, 100);
 }
 

@@ -478,8 +478,10 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
 
   // --- trams (OpenTTD road vehicles on tram tracks) --------------------------------
   "proc-vehicle-tatra-t3": pax(110, null, {
+    // the Vario LF: 20 + 3 seats and 79 standing at 4 a square metre (the type drawing)
+    variants: [at({ variant: "variolf" }, { capacity: 102 })],
     presets: presets(
-      ...each("variant", "t3m", "t3prototype", "t3su", "t3sucs", "t3g", "t3m04", "t3rpv"),
+      ...each("variant", "t3m", "t3prototype", "t3su", "t3sucs", "t3g", "t3m04", "t3rpv", "variolf"),
       // the operators' liveries (docs/models/trams.md): Liberec on the variants it ran, Brno and Ostrava on the SUCS
       { livery: "liberec" }, ...["t3su", "t3sucs", "t3g"].map((variant) => ({ variant, livery: "liberec" })),
       { variant: "t3sucs", livery: "brno" }, { variant: "t3sucs", livery: "ostrava" },

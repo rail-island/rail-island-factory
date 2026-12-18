@@ -1,6 +1,6 @@
 # Trams and metro
 
-**Covers** - the trams and the metro car transferred from vlakosimdb: the Tatra T3 (eight variants, five liveries), T6A5, KT8D5 (three liveries) and KT4, the GT4, and the 81-71 metro car (head and middle car, Prague and Budapest liveries); the shared tram builder and its source-to-Factory map, the articulated trams' sections and joints, pantographs, lamps and direction indicators, sources, deviations, the native comparison and tests.
+**Covers** - the trams and the metro car transferred from vlakosimdb: the Tatra T3 (eight variants and the Vario LF, five liveries), T6A5, KT8D5 (three liveries) and KT4, the GT4, and the 81-71 metro car (head and middle car, Prague and Budapest liveries); the shared tram builder and its source-to-Factory map, the articulated trams' sections and joints, pantographs, lamps and direction indicators, sources, deviations, the native comparison and tests.
 **Code** - `generator/trams.ts`, `generator/metro.ts`, `generator/tramKit.ts`, `generator/tramComparison.ts`, `generator/tramReport.ts`, `generator/orthoViews.ts`, `generator/treeIds.ts`, `test/trams.test.ts`, `test/rig.test.ts`
 **See also** - [world-trams.md](world-trams.md) (the world trams on the dimension-driven kit), [vehicles.md](vehicles.md), [vehicle-rig.md](vehicle-rig.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder underneath), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
@@ -8,7 +8,7 @@
 
 | id | title | params (vlakosimdb) | build | triangles |
 |---|---|---|---|---|
-| `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3su`, `t3sucs`, `t3m` (tram_ckd_t3m), `t3g`, `t3m04`, `t3rpv`, `t3prototype` (tram_ckd_t3x); `livery`: `standard` (default), `prague`, `liberec`, `brno`, `ostrava` | rigid, one node | 6,800 to 7,300 |
+| `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3su`, `t3sucs`, `t3m` (tram_ckd_t3m), `t3g`, `t3m04`, `t3rpv`, `t3prototype` (tram_ckd_t3x), `variolf` (VKV Praha type drawing); `livery`: `standard` (default), `prague`, `liberec`, `brno`, `ostrava` | rigid, one node | 7,800 to 10,400 (the Vario LF 9,700 to 9,900 outside, 516 inside) |
 | `veh-tatra-t6` | Tatra T6A5 | - (tram_ckd_t6) | rigid | 6,600 |
 | `veh-tatra-kt8` | Tatra KT8D5 | `livery`: `redWhite` (tram_ckd_kt8, default), `red` (tram_ckd_kt8#2), `modern` (tram_ckd_kt8m) | three sections, two joints | 12,000 |
 | `veh-tatra-kt4` | Tatra KT4 | - (tram_ckd_kt4) | two sections, one joint | 7,900 |
@@ -36,6 +36,36 @@ comes from a photograph in `assets/tatra-t3/` (SOURCES.md, PHOTOS.md):
 | `t3g` | T3G, TV8 GTO thyristor rebuild | 1991 | the thyristor container and a dark control box on the roof ahead of the pantograph (Brno 1607) | Brno |
 | `t3m04` | T3M.04 = Skoda 02T, IGBT rebuild, Liberec only | 1996 | a framed LED panel over the windscreen, a single-arm pantograph, a white equipment container over the front cab (Liberec 70, 67) | Liberec |
 | `t3rpv` | T3R.PV, new VarCB3 body with TV Progress | 2003 | as the T3M.04, plus glued windows in black rubber with a top hopper (Liberec 20, 24); the classic T3 mask is kept, as on every Czech and Slovak car | Liberec |
+| `variolf` | Vario LF (VKV Praha, Pragoimex), the T3's low-floor successor | 2004 | its own body (below) | Liberec |
+
+### Vario LF
+
+The `variolf` variant is not a T3 body: it is drawn from the VKV Praha type drawing the user
+supplied (`assets/tatra-t3/drawing-vario-lf-liberec.png`, "Tramvaj Vario LF - Liberec, sedadla
+1+1"), measured at 58.8 px/m along and 58.5 px/m up, in the T3's source units so the T3's lamps,
+display, indicators and pantograph keep their sizes (`VARIO_MAP`; `vx`, `vy` and `vbox` turn the
+drawing's metres from the front tip and above the rail into source units). It shares the T3's
+cross-section and its paint (`livery`), nothing of its side:
+
+- a 15.1 m body (16.2 m over the couplers), 2.48 m wide, 3.085 m high; bogie centres 7.5 m apart
+  with 3.8 m overhangs, wheelbase 1.9 m, wheels 700 mm;
+- the plan of each end and the roof line traced on the drawing (`VARIO_FRONT`, `VARIO_REAR`,
+  `VARIO_BODY`): at each end the lower face leans a few centimetres back from the belt to the
+  bumper over an apron; the windscreen is one straight rake, 0.8 m back a metre up, from the belt
+  past the mirror to its top at 2.54 m, 0.635 m behind the tip; over it the visor with the
+  destination display juts forward to 0.44 m (a block in front of the glass, as one roof line
+  cannot overhang), the cab's air conditioner on top; the rear window is one straight rake
+  0.255 m back to the roof edge;
+- the low floor (350 mm, a third of the car) between the bogies: the skirt down to 0.215 m, the
+  middle module's roof 65 mm lower carrying three equipment boxes; the bogie cut-outs 0.76 m up;
+- three four-leaf folding doors on the right, two lights a leaf (`VARIO_DOORS`): front and rear at
+  the high floor, the middle one at the low floor; windows 1.69 to 2.54 m with a hopper over the
+  top, the low-floor ones down to 1.14 m (`VARIO_RIGHT`, `VARIO_LEFT`: nine on the left);
+- a single-arm pantograph over the front bogie, its knee forward; round headlights 1.07 m apart.
+
+The distant model stands on the high floor's level all along (`VARIO_LOD_BODY`): the LOD shell
+starts at the body's lowest point, and the low floor's would set its ends back to the middle.
+Capacity 102 (20 + 3 seats, 79 standing at 4 a square metre); the fleet numbers are illustrative.
 
 The `livery` parameter paints any variant in an operator's colours (`T3_CITY_LIVERIES`).
 `standard`, the default, is the variant's own paint, so the shipped `t3`, `t3m` and
@@ -198,6 +228,15 @@ Pose block shows a slider per joint and no steering.
   Both share the body; only the palette and the door band differ.
 - **T3 / KT8D5 / T6A5.** The XML plan's ends (15.3 / 27.8 m) are kept where the BMP
   draws the body 0.2 m shorter.
+- **T3 body.** The XML's section has a square roof edge and its plan a straight
+  chamfer at each end; the real car is much rounder. The section's roof edge is a
+  quarter ellipse (`T3_SECTION`), the ends taper along the works type drawing's plan
+  (`T3_NOSE`, both ends), and both ends stand upright to 1.73 m and then curve back to the roof,
+  0.46 m behind the tip (`T3_BODY.top`, traced on the side view: the XML's rear was a straight
+  rake), all from `drawing-t3r-type-plan.png`. The distant model draws the
+  roof edge in three facets (`T3_LOD_SECTION`). The headlights and the red tail lamps
+  stand on the curved end along its normal (`cornerLamp()`), and the route-number box
+  stands 50 mm proud of the bow, so neither is half buried in the slope.
 - The KT8D5's `modern` drawing is not the KT8D5R.N2 low-floor rebuild (its middle
   section is the original), so it is a `livery`; it also carries the longer roof
   covers the drawing shows.
@@ -217,13 +256,17 @@ the current boxes as `baseline.json`.
 
 | transfer | boxes | MAE first geometry | MAE now |
 |---|---:|---:|---:|
-| tram_ckd_t3 | 20 | 1.574 pp | 1.574 pp |
+| tram_ckd_t3 | 20 | 1.574 pp | 1.756 pp |
 | tram_ckd_t6 | 18 | 1.669 pp | 1.669 pp |
 | tram_ckd_kt8 | 23 | 1.310 pp | 1.312 pp |
 | tram_ckd_kt4 | 17 | 2.628 pp | 2.628 pp |
 | tram_kvag_gt4 | 15 | 4.102 pp | 4.102 pp |
 | m_mmz_81-71l | 15 | 1.195 pp | 1.726 pp |
 
+The T3 rose when its ends were rounded from the works type drawing
+(`drawing-t3r-type-plan.png`): the cab now tapers as the drawing does, narrower than the
+end BMP's windscreen and belt, and its rear window curves as the drawing shows instead of the
+XML's straight rake.
 The KT8D5 and 81-71 rose slightly when the published length (the XML's 0.5 m body
 end) and bogie pivot distance replaced the first mapping; the 81-71 rose again when
 its cab front was drawn from the photographs (its windscreens and lamps, moved

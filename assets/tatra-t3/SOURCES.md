@@ -91,3 +91,13 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-tatra-t3sucs-990-dpo-01.jpg` | Tatra T3SUCS 990 DPO 01.jpg | https://commons.wikimedia.org/wiki/File:Tatra_T3SUCS_990_DPO_01.jpg | Oleksandr Dede | CC BY-SA 4.0 | Ostrava (DPO) blue/white livery on a T3SUCS |
 | `photo-tatra-t3su-v-praze.jpg` | Tatra T3SU v Praze.jpg | https://commons.wikimedia.org/wiki/File:Tatra_T3SU_v_Praze.jpg | Dezidor | CC BY 3.0 | Prague T3SU 7001 door side: the three-door SU of 1982 matches the SUCS layout |
 | `photo-moscow-tram-tatra-t3su-3646-32371725970.jpg` | Moscow tram Tatra T3SU 3646 (32371725970).jpg | https://commons.wikimedia.org/wiki/File:Moscow_tram_Tatra_T3SU_3646_(32371725970).jpg | Artem Svetlov from Moscow, Russia | CC BY 2.0 | Moscow T3SU: closed cab, door side of an SU |
+
+## Drawings supplied by the user
+
+Sent by the user in the chat as references; their licences are unknown, so they serve as
+measurement references only and are not reproduced in the catalog.
+
+| file | origin | author | licence | use |
+|---|---|---|---|---|
+| `drawing-t3r-type-plan.png` | user upload: works type drawing of a T3R-type car (14000 x 2500, max 3080) | unknown | unknown | the rounded roof edge of the cross-section, the plan taper of the ends and the curved front roof line (`T3_SECTION`, `T3_NOSE`, `T3_BODY.top`) |
+| `drawing-vario-lf-liberec.png` | user upload: "Tramvaj Vario LF - Liberec, sedadla 1+1", VKV Praha type drawing (converted from WebP) | VKV Praha | copyright VKV Praha, reference only | the Vario LF variant: 15100 body, bogie centres 7500, low floor 350, four doors, seats, masses |
