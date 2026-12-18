@@ -111,6 +111,16 @@ describe("cpp transpiler: module rules", () => {
     expect(at("rif::push(m_modules::STEPS, i * 0.5);")).toBeGreaterThan(at("STEPS = "));
     expect(at('m_modules::NAMED->set(rif::Str("b"), 2.0);')).toBeGreaterThan(at("NAMED = "));
   });
+  it("discards a bare value used as a statement through (void), never as `Type(&name);`", () => {
+    // worldTramsEurope's `void lrv;` wrote `rif::Fn<...>(&m_worldTramShapes::lrv);`, which
+    // C++ reads as the declaration of a reference (the most vexing parse): Clang refuses it
+    const src = transpileFixtures(["keptAlive"], "modules.ts");
+    expect(src).not.toMatch(/[{;]\s*rif::Fn<[^;]*>\(&[\w:]+\);/);
+    expect(src).toMatch(/\(void\)\(rif::Fn<rif::Arr<double>\*\(double\)>\(&m_modules::keptShape\)\);/);
+    expect(src).toMatch(/\(void\)\(rif::Fn<double\(double, double\)>\(/);
+    // `undefined` is written `{}`: as a statement it is `(void)0`, not a GNU `({})`
+    expect(src).toContain("  (void)(x);\n  (void)0;\n");
+  });
   it("refuses a write into an array converted from another element type, which C++ copied", () => {
     // loadPart.ts pushed its steps into `inside.parts` read as the core's part type: lost
     expect(() => transpileFixtures(["pushesIntoCopy"], "modules.ts")).toThrow(/unsupported constructs \(1\):\n.*push\(\) into parts, an array converted from inside\.parts: C\+\+ made it a copy/);

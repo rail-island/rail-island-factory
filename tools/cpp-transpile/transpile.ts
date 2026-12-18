@@ -4685,7 +4685,30 @@ ${c.join("\n\n")}
         }
       }
     }
+    // `void x;` as a statement: evaluate x for its effects, discard its value
+    if (ts.isVoidExpression(e)) return this.exprStatement(e.expression);
     const x = this.expr(e);
-    return x.code;
+    // A statement whose value is all it has (a name, a member, a cast, a literal) is
+    // discarded through `(void)(...)`: its C++ may start with a type and a `(`, and
+    // `T(&ns::name);` is a declaration (the most vexing parse) that Clang refuses.
+    if (this.hasStatementEffect(e)) return x.code;
+    // `undefined` is written `{}`, which is no expression: there is nothing to evaluate
+    if (x.code === "{}") return "(void)0";
+    return x.code.startsWith("(void)") ? x.code : `(void)(${x.code})`;
+  }
+
+  // An expression a C++ statement keeps as it is: a call, a `new`, an assignment,
+  // an increment or decrement, a `delete`, a comma (whose parts are statements too).
+  private hasStatementEffect(e: ts.Expression): boolean {
+    e = this.skipParens(e);
+    if (ts.isCallExpression(e) || ts.isNewExpression(e) || ts.isDeleteExpression(e)) return true;
+    if (ts.isPostfixUnaryExpression(e)) return true;
+    if (ts.isPrefixUnaryExpression(e)) return e.operator === ts.SyntaxKind.PlusPlusToken || e.operator === ts.SyntaxKind.MinusMinusToken;
+    if (ts.isBinaryExpression(e)) {
+      const k = e.operatorToken.kind;
+      return (k >= ts.SyntaxKind.FirstAssignment && k <= ts.SyntaxKind.LastAssignment) || k === ts.SyntaxKind.CommaToken
+        || k === ts.SyntaxKind.AmpersandAmpersandToken || k === ts.SyntaxKind.BarBarToken || k === ts.SyntaxKind.QuestionQuestionToken;
+    }
+    return false;
   }
 }

@@ -256,3 +256,17 @@ export function leadOf(s: Series, lead?: Partial<Series>): Series {
 export function keptTrucks(all: number[], trucks: readonly boolean[]): number[] {
   return all.filter((_, i) => trucks[i] !== false);
 }
+
+/** Kept alive by a bare `void` at module level, as worldTramsEurope.ts does with its imports. */
+function keptShape(w: number): number[] {
+  return [w];
+}
+function keptPole(a: number, b: number): number {
+  return a + b;
+}
+void keptShape; void keptPole;
+export function keptAlive(x: number): number {
+  void x;
+  void undefined;
+  return keptPole(x, 1);
+}

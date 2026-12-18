@@ -225,8 +225,15 @@ applies, and a consumer that sets another numeric locale would break it.
 
 The runtime is plain C++20 with the standard library. It avoids floating-point `std::from_chars`,
 which Apple's libc++ ships only from macOS 26; it uses floating-point `std::to_chars` (shortest
-round-trip digits for number-to-string), which Apple ships from macOS 13.3. Only g++ on Linux is
-checked here.
+round-trip digits for number-to-string), which Apple ships from macOS 13.3. The harness compiles with
+g++ on Linux; the output also has to pass Clang (macOS, the game's iOS build), which is stricter:
+check it with `clang++ -std=c++20 -fsyntax-only -I <out> <out>/models_*.cpp`.
+
+An expression statement whose value is all it has - a bare name, a member, a cast, `void x;`,
+`undefined` - is written `(void)(...)` (`(void)0` for `undefined`). Its C++ may begin with a type and
+a `(`, and `rif::Fn<T>(&m_mod::name);` is the declaration of a reference (the most vexing parse): g++
+let it through, Clang refuses it. Calls, `new`, assignments, increments, `delete` and the comma and
+logical operators stay plain statements.
 
 ## Comparing and timing
 
@@ -256,6 +263,7 @@ conversion, kept for exactness.
   (`test/fixtures/cpp/modules.ts`: module state a build writes is per thread and reset per build,
   read-only tables are shared, a record spread stays a record, an absent array converts to null, an
   optional chain stops at its first nullish link, a module's top-level statements run in its init,
+  a bare value used as a statement is discarded through `(void)`,
   and the refusals: a `this` cast to a structural type, a Set or Map keyed by a union of object
   types, an identity taken from a merged union, a tuple tested for truthiness, a write into a
   converted array, a default for a value that may be null, a strict test of a value that may be null
