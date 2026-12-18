@@ -3,6 +3,7 @@ import { MAINLINE_ELECTRICS } from "../generator/mainlineElectrics.ts";
 import { CD181_LIVERIES } from "../generator/cd181.ts";
 import { DNT184_LIVERIES } from "../generator/dnt184.ts";
 import { DB111_LIVERIES } from "../generator/db111.ts";
+import { DBE10_LIVERIES } from "../generator/dbE10.ts";
 import { DR243_LIVERIES } from "../generator/dr243.ts";
 import { OBB1012_NUMBER } from "../generator/obb1012.ts";
 import { OBB1040_NUMBER } from "../generator/obb1040.ts";
@@ -35,14 +36,15 @@ const SPECS: Record<string, { lob: number; axles: (p: ParamValues) => number[]; 
   "proc-vehicle-cd-180": { lob: 18.8, axles: () => axlesAt(4.1, 2.4, [-2.4, 0, 2.4]), r: 0.625, diamond: true },
   "proc-vehicle-dnt-184-5": { lob: 20.346, axles: () => [...axlesAt(5.5, 1.55), -1.55, 1.55].sort((a, b) => a - b), r: 0.625, diamond: false },
   "proc-vehicle-db-111": { lob: 16.75, axles: () => axlesAt(3.95, 1.7), r: 0.625, diamond: false },
+  "proc-vehicle-db-e10": { lob: 16.49, axles: () => axlesAt(3.95, 1.7), r: 0.625, diamond: true },
   "proc-vehicle-dr-243": { lob: 16.64, axles: (p) => axlesAt(p.livery === "db112" ? 4.2 : 4.25, 1.65), r: 0.625, diamond: false },
   "proc-vehicle-obb-1012": { lob: 19.3, axles: () => axlesAt(4.95, 1.4), r: 0.575, diamond: false },
   "proc-vehicle-obb-1040": { lob: 12.92, axles: () => axlesAt(3.8, 1.2), r: 0.65, diamond: true },
 };
 
 describe("mainline electric locomotives from vlakosimdb", () => {
-  it("registers the six designs with their parameters and defaults", () => {
-    expect(MAINLINE_ELECTRICS.map((d) => d.id)).toEqual(["proc-vehicle-cd-180", "proc-vehicle-dnt-184-5", "proc-vehicle-db-111", "proc-vehicle-dr-243", "proc-vehicle-obb-1012", "proc-vehicle-obb-1040"]);
+  it("registers the seven designs with their parameters and defaults", () => {
+    expect(MAINLINE_ELECTRICS.map((d) => d.id)).toEqual(["proc-vehicle-cd-180", "proc-vehicle-dnt-184-5", "proc-vehicle-db-111", "proc-vehicle-db-e10", "proc-vehicle-dr-243", "proc-vehicle-obb-1012", "proc-vehicle-obb-1040"]);
     const values = (i: number) => MAINLINE_ELECTRICS[i]!.params![0]!.values.map((v) => v.value);
     expect(values(0)).toEqual(["cd180", "cd181", "cd181Okd", "cd182"]);
     expect(MAINLINE_ELECTRICS[0]!.params![0]!.default).toBe("cd181");
@@ -50,10 +52,12 @@ describe("mainline electric locomotives from vlakosimdb", () => {
     expect(MAINLINE_ELECTRICS[1]!.params![0]!.default).toBe("dnt1845");
     expect(values(2)).toEqual(["db111", "db111Bb", "db111S"]);
     expect(MAINLINE_ELECTRICS[2]!.params![0]!.default).toBe("db111");
-    expect(values(3)).toEqual(["dr243", "db143", "db143vr", "db112"]);
-    expect(MAINLINE_ELECTRICS[3]!.params![0]!.default).toBe("dr243");
-    expect(MAINLINE_ELECTRICS[4]!.params).toBeUndefined();
+    expect(values(3)).toEqual(["stahlblau", "orientrot", "verkehrsrot"]);
+    expect(MAINLINE_ELECTRICS[3]!.params![0]!.default).toBe("stahlblau");
+    expect(values(4)).toEqual(["dr243", "db143", "db143vr", "db112"]);
+    expect(MAINLINE_ELECTRICS[4]!.params![0]!.default).toBe("dr243");
     expect(MAINLINE_ELECTRICS[5]!.params).toBeUndefined();
+    expect(MAINLINE_ELECTRICS[6]!.params).toBeUndefined();
     for (const d of MAINLINE_ELECTRICS) expect(d.catalog).toMatchObject({ category: "Rail vehicles", group: "loco", traction: "electric" });
   });
 
@@ -110,7 +114,7 @@ describe("mainline electric locomotives from vlakosimdb", () => {
   });
 
   it("carries valid running numbers", () => {
-    const all = [CD181_LIVERIES, DNT184_LIVERIES, DB111_LIVERIES, DR243_LIVERIES].flatMap((ls) => Object.values(ls).map((l) => l.number));
+    const all = [CD181_LIVERIES, DNT184_LIVERIES, DB111_LIVERIES, DBE10_LIVERIES, DR243_LIVERIES].flatMap((ls) => Object.values(ls).map((l) => l.number));
     for (const n of all) expect(valid(n), n).toBe(true);
     expect(new Set(all).size).toBe(all.length);
     expect(CD181_LIVERIES.cd181.number).toBe("181 105-8");

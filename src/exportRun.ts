@@ -14,10 +14,11 @@ import { encodeGrf, GRF_ZOOM, type GrfImage, type GrfPart, type GrfVehicle } fro
 import { zoomImages } from "./openttd/pixels";
 import { spriteViews, type ModelBox } from "./openttd/projection";
 import {
-  assignIds, grfIdBytes, MAX_PARTS, oneClickItems, openttdFeature, partKey, partLengths, presetBlock, resolveItem, shares,
+  assignIds, blockFields, grfIdBytes, MAX_PARTS, oneClickItems, itemPages, openttdFeature, pageGrfIdBytes, partKey, partLengths, presetBlock, resolveItem, shares,
   type ExportCar, type ExportItem, type OpenttdFeature,
 } from "./openttd/properties";
 import { SpriteRenderer } from "./openttd/spriteRenderer";
+import { tarStore } from "./tar";
 import { zipStore } from "./zip";
 
 export type ExportFormat = "grf" | "zip";
@@ -115,7 +116,11 @@ async function carModel(r: CatalogRecord, car: ExportCar): Promise<{ object: Obj
 /**
  * An OpenTTD GRF of every vehicle entry; buildings and cable cars are skipped.
  * `grfid` is the low 16 bits of its GRF id, the user's (0x8000..0xFFFF). An entry
- * that is one of its model's presets keeps that preset's ids from the table.
+ * that is one of its model's presets keeps that preset's ids from the table. The
+ * table's blocks lie on id pages (docs/site/openttd-export.md, "Id pages"): a set
+ * whose presets lie on more than one page is one GRF per page (pageGrfIdBytes),
+ * downloaded together as a TAR that OpenTTD reads as it is; any other entry goes
+ * into the page 1 GRF, its ids hashed.
  */
 export async function exportGrf(
   entries: readonly ExportEntry[], records: ReadonlyMap<string, CatalogRecord>, name: string, grfid: number,
@@ -134,15 +139,26 @@ export async function exportGrf(
       continue;
     }
     const block = presetBlock(r, e.params);
-    items.push({ record: r, key: { ...e.params }, cars: [{ params: { ...e.params } }], ...(block ? { baseId: block.id, blockSize: block.size } : {}) });
+    items.push({ record: r, key: { ...e.params }, cars: [{ params: { ...e.params } }], ...(block ? blockFields(block) : {}) });
   }
   if (items.length === 0) throw new Error("The export list holds no vehicle OpenTTD can take.");
-  const bytes = await buildGrf(items, {
-    grfid: grfIdBytes(grfid),
-    name,
-    description: (n) => `Rail Island Factory models (factory.railisland.com): ${n} vehicle${n === 1 ? "" : "s"}.`,
-  }, onProgress, signal);
-  return { fileName: `${safeName(name)}.grf`, blob: new Blob([bytes], { type: "application/octet-stream" }), skipped };
+  const pages = itemPages(items);
+  const description = (n: number) => `Rail Island Factory models (factory.railisland.com): ${n} vehicle${n === 1 ? "" : "s"}.`;
+  if (pages.length === 1 && pages[0]!.page === 1) {
+    const bytes = await buildGrf(items, { grfid: grfIdBytes(grfid), name, description }, onProgress, signal);
+    return { fileName: `${safeName(name)}.grf`, blob: new Blob([bytes], { type: "application/octet-stream" }), skipped };
+  }
+  const files: Array<{ name: string; data: Uint8Array }> = [];
+  const stem = safeName(name).slice(0, 40); // a tar path holds 100 bytes
+  let done = 0;
+  for (const { page, items: pageItems } of pages) {
+    const pageName = page === 1 ? name : `${name} (${page})`;
+    const base = done;
+    const bytes = await buildGrf(pageItems, { grfid: pageGrfIdBytes(grfid, page), name: pageName, description }, (p) => onProgress({ ...p, done: base + p.done, total: items.length }), signal);
+    done += pageItems.length;
+    files.push({ name: `${stem}/${stem}${page === 1 ? "" : `-${page}`}.grf`, data: bytes });
+  }
+  return { fileName: `${safeName(name)}.tar`, blob: new Blob([tarStore(files)], { type: "application/x-tar" }), skipped };
 }
 
 /**

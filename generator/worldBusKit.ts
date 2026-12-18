@@ -59,6 +59,11 @@ export interface Deck {
   height: number;
   windows: ReadonlyArray<readonly [number, number]>;
   pitch: number;
+  /**
+   * A low step (a low-entry bus's raised rear) instead of a split level: its front one straight
+   * slope `ramp` metres long from the body's eave to the deck's crown.
+   */
+  ramp?: number;
 }
 
 /** A band of paint along the sides and ends: from metre u0 to u1 off the nose, y0 to y1 above the road. */
@@ -397,7 +402,9 @@ function deck(c: CityCtx, s: WorldBusSpec): void {
   const y0 = s.eave - 0.04;
   const eave = d.height - 0.12;
   const section = sectionOf(hw, y0, y0 + 0.05, eave, d.height);
-  const side: Ring = [[xr, y0], [x1, y0], [x1, y0 + 0.1], [x1 - 0.4, eave], [x1 - 0.55, d.height], [xr + 0.12, d.height], [xr, eave]];
+  const side: Ring = d.ramp !== undefined
+    ? [[xr, y0], [x1, y0], [x1 - d.ramp, d.height], [xr + 0.12, d.height], [xr, eave]]
+    : [[xr, y0], [x1, y0], [x1, y0 + 0.1], [x1 - 0.4, eave], [x1 - 0.55, d.height], [xr + 0.12, d.height], [xr, eave]];
   const plan: Ring = [[xr, -hw], [x1, -hw], [x1, hw], [xr, hw]];
   const f: BusFrame = { section, side };
   c.d.roofItem(xr, x1, -hw, hw, y0, d.height, "body");

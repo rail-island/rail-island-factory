@@ -755,6 +755,11 @@
   "proc-vehicle-convair-880": [
     "livery"
   ],
+  "proc-vehicle-cp-2300": [
+    "unit",
+    "cars",
+    "livery"
+  ],
   "proc-vehicle-cr-25t-coach": [
     "unit",
     "livery"
@@ -936,6 +941,15 @@
     "unit",
     "cars"
   ],
+  "proc-vehicle-db-472": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-db-474": [
+    "unit",
+    "system"
+  ],
   "proc-vehicle-db-628": [
     "unit",
     "livery"
@@ -948,6 +962,9 @@
   ],
   "proc-vehicle-db-dosto": [
     "variant"
+  ],
+  "proc-vehicle-db-e10": [
+    "livery"
   ],
   "proc-vehicle-db-ic-coach": [
     "unit",
@@ -1184,6 +1201,11 @@
     "livery"
   ],
   "proc-vehicle-hha-dt3": [
+    "unit",
+    "cars",
+    "livery"
+  ],
+  "proc-vehicle-hha-dt4": [
     "unit",
     "cars",
     "livery"
@@ -2145,6 +2167,12 @@
   "proc-vehicle-songthaew": [
     "colour"
   ],
+  "proc-vehicle-sor-cn12": [
+    "version",
+    "length",
+    "fuel",
+    "livery"
+  ],
   "proc-vehicle-sor-nb12": [
     "livery"
   ],
@@ -2192,6 +2220,10 @@
     "variant"
   ],
   "proc-vehicle-tatra-t4": [],
+  "proc-vehicle-tedom-c12": [
+    "livery",
+    "fuel"
+  ],
   "proc-vehicle-tesla-semi": [
     "body"
   ],

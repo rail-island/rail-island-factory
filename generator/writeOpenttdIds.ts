@@ -1,6 +1,6 @@
 // `pnpm openttd:ids`: give every new model, preset and formation its OpenTTD ids in
 // generator/openttdIds.json (openttdIds.ts), appending only - a new item's block
-// sized to twice the parts its built cars measure; mark the ones no longer
+// sized to the parts its built cars measure, on the last id page with room; mark the ones no longer
 // exported retired. Commit the file with the change that needs it.
 
 import fs from "node:fs";

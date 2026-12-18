@@ -206,17 +206,24 @@ export const FIRST_LOCAL_ID = 0x0100;
 export const LAST_TABLE_ID = 0x2fff;
 export const HASHED_FIRST_ID = 0x3000;
 export const LAST_LOCAL_ID = 0x3fff;
+/**
+ * The id table's pages: each page reuses FIRST_LOCAL_ID..LAST_TABLE_ID, a page's
+ * blocks going into a GRF of their own in a user's set (pageGrfIdBytes). Page 1 is
+ * every block assigned before the table filled; a block names its page only from 2.
+ */
+export const LAST_ID_PAGE = 9;
 
 /**
- * The part ids the table reserves for a new preset or formation: twice the parts
- * it is measured at when its ids are first assigned, at least MIN_BLOCK, at most
- * OpenTTD's MAX_PARTS - room to grow without its ids moving. A block keeps its
- * size for ever; the first blocks, assigned before vehicles were measured, hold
- * 16 (a preset) or 32 (a formation).
+ * The part ids the table reserves for a new preset or formation: the parts it is
+ * measured at when its ids are first assigned, at least MIN_BLOCK, at most
+ * OpenTTD's MAX_PARTS. A block keeps its size for ever; a vehicle that outgrows it
+ * needs a new key. Blocks assigned before 18 December 2026 reserved twice their
+ * parts, and the first ones, assigned before vehicles were measured, 16 (a preset)
+ * or 32 (a formation); they keep those sizes.
  */
 export const MIN_BLOCK = 4;
 export function blockSizeFor(parts: number): number {
-  return Math.min(MAX_PARTS, Math.max(MIN_BLOCK, 2 * parts));
+  return Math.min(MAX_PARTS, Math.max(MIN_BLOCK, parts));
 }
 
 /**
@@ -272,6 +279,19 @@ export function grfIdBytes(low: number): Uint8Array {
   return new Uint8Array([0x52, 0x49, (low >>> 8) & 0xff, low & 0xff]);
 }
 
+/**
+ * The four bytes of a user's set's GRF id on an id page (docs/site/openttd-export.md,
+ * "Id pages"): page 1 "RI" and the set's low 16 bits (grfIdBytes), page n of 2..9
+ * "R" and the digit n before the same 16 bits - one GRF per page the set uses.
+ */
+export function pageGrfIdBytes(low: number, page: number): Uint8Array {
+  const b = grfIdBytes(low);
+  if (page === 1) return b;
+  if (!Number.isInteger(page) || page < 2 || page > LAST_ID_PAGE) throw new Error(`an id page runs 1..${LAST_ID_PAGE}: ${page}`);
+  b[1] = 0x30 + page;
+  return b;
+}
+
 /** A GRF id as OpenTTD's NewGRF window shows it: "52490001". */
 export function grfIdText(low: number): string {
   return [...grfIdBytes(low)].map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
@@ -320,6 +340,13 @@ export interface ExportItem {
    */
   baseId?: number;
   blockSize?: number;
+  /** The id page of the block (absent: page 1); a user's set puts each page in its own GRF. */
+  page?: number;
+}
+
+/** An item's fields from its table block. */
+export function blockFields(b: { id: number; size: number; page?: number }): Pick<ExportItem, "baseId" | "blockSize" | "page"> {
+  return { baseId: b.id, blockSize: b.size, ...(b.page && b.page > 1 ? { page: b.page } : {}) };
 }
 
 /**
@@ -332,7 +359,7 @@ export function oneClickItems(r: CatalogRecord): ExportItem[] {
   const items: ExportItem[] = presets.map((p, i) => ({
     record: r, key: { ...p }, cars: [{ params: { ...p } }],
     ...(i ? { variantOf: 0 } : {}),
-    ...(ids?.presets[i] ? { baseId: ids.presets[i]!.id, blockSize: ids.presets[i]!.size } : {}),
+    ...(ids?.presets[i] ? blockFields(ids.presets[i]!) : {}),
   }));
   for (const [i, f] of (r.openttd?.formations ?? []).entries()) {
     items.push({
@@ -341,17 +368,27 @@ export function oneClickItems(r: CatalogRecord): ExportItem[] {
       cars: f.cars.map((c) => ({ params: { ...c.params }, ...(c.turned ? { turned: true } : {}) })),
       formation: f.name,
       variantOf: 0,
-      ...(ids?.formations[i] ? { baseId: ids.formations[i]!.id, blockSize: ids.formations[i]!.size } : {}),
+      ...(ids?.formations[i] ? blockFields(ids.formations[i]!) : {}),
     });
   }
   return items;
+}
+
+/** The items of a set grouped by their block's id page, in page order; an item without a block goes on page 1. */
+export function itemPages(items: readonly ExportItem[]): Array<{ page: number; items: ExportItem[] }> {
+  const by = new Map<number, ExportItem[]>();
+  for (const item of items) {
+    const page = item.baseId !== undefined ? (item.page ?? 1) : 1;
+    by.set(page, [...(by.get(page) ?? []), item]);
+  }
+  return [...by.entries()].sort(([a], [b]) => a - b).map(([page, list]) => ({ page, items: list }));
 }
 
 /**
  * The table's first part id of the preset with exactly these non-default values
  * (an export-list entry that is a preset keeps its one-click ids), or undefined.
  */
-export function presetBlock(r: CatalogRecord, params: Record<string, string>): { id: number; size: number } | undefined {
+export function presetBlock(r: CatalogRecord, params: Record<string, string>): { id: number; size: number; page?: number } | undefined {
   const presets = r.openttd?.presets ?? [];
   const i = presets.findIndex((p) => sameSelection(p, params));
   return i >= 0 ? r.openttd?.ids?.presets[i] : undefined;

@@ -1,12 +1,12 @@
 // The committed OpenTTD id table (generator/openttdIds.json; docs/site/openttd-export.md,
 // "Ids"): the GRF id of every model's one-click download and the block of part ids
 // of every preset and formation, unique across all models per OpenTTD vehicle
-// type, so a saved game keeps its vehicles whatever else changes. Ids are only
+// type and id page, so a saved game keeps its vehicles whatever else changes. Ids are only
 // ever appended (`pnpm openttd:ids`), never reused: a key no longer exported stays,
 // retired, and a renamed one takes its old block through an alias.
 
 import {
-  blockSizeFor, FIRST_LOCAL_ID, LAST_TABLE_ID, MODEL_GRF_FIRST, MODEL_GRF_LAST, type OpenttdFeature,
+  blockSizeFor, FIRST_LOCAL_ID, LAST_ID_PAGE, LAST_TABLE_ID, MODEL_GRF_FIRST, MODEL_GRF_LAST, type OpenttdFeature,
 } from "../src/openttd/properties.ts";
 import type { OpenttdFormationCar, OpenttdIds, ParamValues, ProceduralDesign } from "./design.ts";
 import TABLE_JSON from "./openttdIds.json";
@@ -15,9 +15,15 @@ import TABLE_JSON from "./openttdIds.json";
 export interface IdBlock {
   id: number;
   size: number;
+  /** Its id page, from 2 (absent: page 1): every page reuses FIRST_LOCAL_ID..LAST_TABLE_ID. */
+  page?: number;
   /** Set on a key no longer exported: its ids stay taken. */
   retired?: true;
 }
+
+const pageOf = (b: IdBlock): number => b.page ?? 1;
+/** The model a block's key belongs to ("proc-vehicle-cd-163?livery=cd362" -> "proc-vehicle-cd-163"). */
+const modelOfKey = (key: string): string => key.slice(0, key.indexOf("?"));
 
 export interface IdTable {
   version: 1;
@@ -70,10 +76,15 @@ export type MeasureParts = (wanted: WantedIds, item: WantedItem) => number;
 
 /**
  * The table with every wanted key given an id: a new model the next GRF id, a
- * new item the next free block, sized to twice its measured parts (blockSizeFor;
+ * new item the next free block, sized to its measured parts (blockSizeFor;
  * `measure` is asked only for new items), or the block of the old key an alias
  * names; keys no longer wanted are marked retired, never removed. Returns the
  * table unchanged (deep-equal) when nothing is missing.
+ *
+ * Blocks are appended on the last page in use; one that does not fit there opens
+ * the next page. A block on a page never overlaps a block of its own model on
+ * another page, so a model's one-click GRF, which holds all its pages, has
+ * distinct ids (docs/site/openttd-export.md, "Id pages").
  */
 export function updateIds(table: IdTable, wanted: readonly WantedIds[], measure: MeasureParts): IdTable {
   const out: IdTable = JSON.parse(JSON.stringify(table)) as IdTable;
@@ -87,7 +98,18 @@ export function updateIds(table: IdTable, wanted: readonly WantedIds[], measure:
       out.grf[w.model] = nextGrf++;
     }
     const blocks = out.vehicles[w.feature];
-    let next = Math.max(FIRST_LOCAL_ID, ...Object.values(blocks).map((b) => b.id + b.size));
+    const place = (size: number): IdBlock => {
+      const all = Object.entries(blocks);
+      let page = Math.max(1, ...all.map(([, b]) => pageOf(b)));
+      for (; page <= LAST_ID_PAGE; page++) {
+        let next = Math.max(FIRST_LOCAL_ID, ...all.filter(([, b]) => pageOf(b) === page).map(([, b]) => b.id + b.size));
+        // the model's own blocks on other pages share its one-click GRF: step past them
+        const own = all.filter(([k, b]) => pageOf(b) !== page && modelOfKey(k) === w.model).map(([, b]) => b).sort((a, b) => a.id - b.id);
+        for (const b of own) if (next < b.id + b.size && b.id < next + size) next = b.id + b.size;
+        if (next + size - 1 <= LAST_TABLE_ID) return { id: next, size, ...(page > 1 ? { page } : {}) };
+      }
+      throw new Error(`the ${w.feature} table ids are used up on every page`);
+    };
     const add = (item: WantedItem) => {
       const key = item.key;
       live.add(`${w.feature}:${key}`);
@@ -98,12 +120,11 @@ export function updateIds(table: IdTable, wanted: readonly WantedIds[], measure:
       const size = blockSizeFor(measure(w, item));
       const old = out.aliases[key];
       if (old && blocks[old] && blocks[old]!.size >= size) {
-        blocks[key] = { id: blocks[old]!.id, size: blocks[old]!.size };
+        const b = blocks[old]!;
+        blocks[key] = { id: b.id, size: b.size, ...(b.page ? { page: b.page } : {}) };
         return;
       }
-      if (next + size - 1 > LAST_TABLE_ID) throw new Error(`the ${w.feature} table ids are used up`);
-      blocks[key] = { id: next, size };
-      next += size;
+      blocks[key] = place(size);
     };
     for (const item of w.presets) add(item);
     for (const item of w.formations) add(item);
@@ -136,6 +157,6 @@ export function idsOf(design: ProceduralDesign, feature: OpenttdFeature, table: 
   const presets = w.presets.map((i) => blocks[i.key]);
   const formations = w.formations.map((i) => blocks[i.key]);
   if (grf === undefined || presets.some((b) => !b || b.retired) || formations.some((b) => !b || b.retired)) return null;
-  const ref = (b: IdBlock | undefined) => ({ id: b!.id, size: b!.size });
+  const ref = (b: IdBlock | undefined) => ({ id: b!.id, size: b!.size, ...(b!.page ? { page: b!.page } : {}) });
   return { grf, presets: presets.map(ref), formations: formations.map(ref) };
 }

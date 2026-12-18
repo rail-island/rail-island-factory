@@ -7,10 +7,11 @@ import type { CatalogRecord } from "../src/catalogQuery";
 import { catalogRecord, metaEntry } from "../generator/catalog";
 import { checkOpenttdProperties, type ProceduralDesign } from "../generator/design";
 import { ALL_VEHICLES, DESIGNS } from "../generator/generate";
+import { tarStore } from "../src/tar";
 import { downsamplePremultiplied, flipRows, unpremultiply, zoomImages } from "../src/openttd/pixels";
 import { HEADINGS, RENDER_ZOOM, TRAM_LANE_SHIFT, applyMatrix, spriteAnchor, spriteViews, vehicleScale, type ModelBox } from "../src/openttd/projection";
 import {
-  HASHED_FIRST_ID, LAST_LOCAL_ID, assignIds, defaultOpenttdFields, defaultSetGrfId, fnv1a, grfIdBytes, grfIdText, parseSetGrfId, openttdFeature, partKey, partLengths, resolveVehicle, variantName,
+  HASHED_FIRST_ID, LAST_LOCAL_ID, assignIds, blockFields, defaultOpenttdFields, itemPages, pageGrfIdBytes, defaultSetGrfId, fnv1a, grfIdBytes, grfIdText, parseSetGrfId, openttdFeature, partKey, partLengths, resolveVehicle, variantName,
 } from "../src/openttd/properties";
 
 function rec(extra: Partial<CatalogRecord> = {}): CatalogRecord {
@@ -105,6 +106,37 @@ describe("ids", () => {
     for (let i = 0; !other; i++) if (fnv1a(`k${i}`) % span === fnv1a("x?#0") % span) other = `k${i}`;
     const both = assignIds(["x?#0", other]);
     expect(new Set(both.values()).size).toBe(2);
+  });
+
+  it("gives a set's id page 2..9 its own GRF id, R and the page's digit before the same 16 bits", () => {
+    expect([...pageGrfIdBytes(0x8a3f, 1)]).toEqual([0x52, 0x49, 0x8a, 0x3f]);
+    expect([...pageGrfIdBytes(0x8a3f, 2)]).toEqual([0x52, 0x32, 0x8a, 0x3f]);
+    expect(() => pageGrfIdBytes(0x8a3f, 10)).toThrow(/1..9/);
+  });
+
+  it("groups a set's items by their block's id page, an item without a block on page 1", () => {
+    const r = rec();
+    const a = { record: r, key: {}, cars: [], ...blockFields({ id: 0x100, size: 4 }) };
+    const b = { record: r, key: { livery: "red" }, cars: [], ...blockFields({ id: 0x100, size: 4, page: 2 }) };
+    const c = { record: r, key: { livery: "x" }, cars: [] };
+    expect(a.page).toBeUndefined();
+    expect(itemPages([b, c]).map((p) => [p.page, p.items.length])).toEqual([[1, 1], [2, 1]]);
+    expect(itemPages([a, c]).map((p) => p.page)).toEqual([1]);
+    expect(itemPages([b]).map((p) => p.page)).toEqual([2]);
+  });
+
+  it("writes a set on several id pages as a deterministic ustar archive", () => {
+    const data = new Uint8Array([1, 2, 3]);
+    const t = tarStore([{ name: "set/set.grf", data }, { name: "set/set-2.grf", data: new Uint8Array(600) }]);
+    expect(t.length).toBe(512 + 512 + 512 + 1024 + 1024);
+    expect(new TextDecoder().decode(t.subarray(0, 11))).toBe("set/set.grf");
+    expect(new TextDecoder().decode(t.subarray(257, 262))).toBe("ustar");
+    expect(new TextDecoder().decode(t.subarray(124, 135))).toBe("00000000003");
+    expect([...t.subarray(512, 515)]).toEqual([1, 2, 3]);
+    const sum = t.subarray(0, 512).reduce((n, v, i) => n + (i >= 148 && i < 156 ? 32 : v), 0);
+    expect(parseInt(new TextDecoder().decode(t.subarray(148, 154)), 8)).toBe(sum);
+    expect(tarStore([{ name: "a", data }])).toEqual(tarStore([{ name: "a", data }]));
+    expect(() => tarStore([{ name: "x".repeat(101), data }])).toThrow(/100/);
   });
 
   it("keys parts by model, sorted values and index; writes GRF ids as RI and 16 bits, a set's in the users' half", () => {
