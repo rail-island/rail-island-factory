@@ -279,6 +279,7 @@ and 18M, Mercedes-Benz Citaro, O 345 G, Solaris Urbino 15, Bus 1. Trolleybuses (
 | 42 | `veh-karosa-sm11` | Karosa SM 11 | CZ | 1964 | city bus | livery |
 | 43 | `veh-sor-nb12` | SOR NB 12 | CZ | 2010 | low floor | livery |
 | 43a | `veh-sor-cn12` | SOR CN 12 | CZ | 2004 | low entry, suburban; a player's request | version: CN 12, BN 12; length: 12 m, 12.3 m; fuel: diesel, CNG; livery |
+| 43b | `veh-tedom-c12` | TEDOM C 12 | CZ | 2007 | low floor, CNG; a player's request | livery; fuel: CNG, diesel |
 | 44 | `veh-skoda-14tr` | Skoda 14Tr | CZ | 1982 | trolley | livery |
 | 45 | `veh-skoda-15tr` | Skoda 15Tr | CZ | 1988 | articulated, trolley | livery |
 | 46 | `veh-ikarus-55` | Ikarus 55 | HU | 1953 | coach, rear engine | - |

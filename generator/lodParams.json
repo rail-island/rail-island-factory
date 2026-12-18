@@ -2198,6 +2198,10 @@
     "variant"
   ],
   "proc-vehicle-tatra-t4": [],
+  "proc-vehicle-tedom-c12": [
+    "livery",
+    "fuel"
+  ],
   "proc-vehicle-tesla-semi": [
     "body"
   ],
