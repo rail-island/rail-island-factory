@@ -114,6 +114,19 @@ port V8 uses (`jsmath`). `Math.pow` is fdlibm too; a squared value is `x * x` ex
 a small per-thread memo serves repeats. The result is the same mesh as the TypeScript build to the last
 bit of every `Float32` the GLB would hold.
 
+Strings convert to numbers (`Number(s)`, `+s`, `rif::toNumber`) through `std::strtod`, which is
+correctly rounded, behind a filter that admits only JavaScript's decimal syntax and one leading sign.
+A partial parse is NaN; overflow gives +-Infinity and underflow 0 or a denormal, as in JavaScript.
+`strtod` reads the locale's decimal point: the runtime never calls `setlocale`, so the "C" locale
+applies, and a consumer that sets another numeric locale would break it.
+
+### Platforms
+
+The runtime is plain C++20 with the standard library. It avoids floating-point `std::from_chars`,
+which Apple's libc++ ships only from macOS 26; it uses floating-point `std::to_chars` (shortest
+round-trip digits for number-to-string), which Apple ships from macOS 13.3. Only g++ on Linux is
+checked here.
+
 ## Comparing and timing
 
 `--compare` (`compare.ts`) compiles `models.cpp` with `harness/compare_main.cpp` (`g++` or `$CXX`,
@@ -130,8 +143,9 @@ conversion, kept for exactness.
 ## Tests
 
 - `test/cppTranspile.test.ts` (quick suite): the tuple fixtures (`test/fixtures/cpp/tuples.ts`) - the
-  accepted ones transpile, the refused ones fail with their reasons - and every tree design transpiles
-  at every level.
+  accepted ones transpile, the refused ones fail with their reasons - every tree design transpiles
+  at every level, and `rif::toNumber` gives the same double as `Number()` for a set of edge cases
+  (compiled from `test/fixtures/cpp/toNumber_main.cpp`; skipped where no C++ compiler is installed).
 - `test/cppCompare.test.ts` (full suite only): the `--compare` run over the tree designs, skipped where
   no C++ compiler is installed.
 

@@ -1,6 +1,6 @@
 # Trams and metro
 
-**Covers** - the trams and the metro car transferred from vlakosimdb: the Tatra T3 (three variants), T6A5, KT8D5 (three liveries) and KT4, the GT4, and the 81-71 metro car (head and middle car, Prague and Budapest liveries); the shared tram builder and its source-to-Factory map, the articulated trams' sections and joints, pantographs, lamps and direction indicators, sources, deviations, the native comparison and tests.
+**Covers** - the trams and the metro car transferred from vlakosimdb: the Tatra T3 (eight variants, five liveries), T6A5, KT8D5 (three liveries) and KT4, the GT4, and the 81-71 metro car (head and middle car, Prague and Budapest liveries); the shared tram builder and its source-to-Factory map, the articulated trams' sections and joints, pantographs, lamps and direction indicators, sources, deviations, the native comparison and tests.
 **Code** - `generator/trams.ts`, `generator/metro.ts`, `generator/tramKit.ts`, `generator/tramComparison.ts`, `generator/tramReport.ts`, `generator/orthoViews.ts`, `generator/treeIds.ts`, `test/trams.test.ts`, `test/rig.test.ts`
 **See also** - [world-trams.md](world-trams.md) (the world trams on the dimension-driven kit), [vehicles.md](vehicles.md), [vehicle-rig.md](vehicle-rig.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder underneath), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
@@ -8,7 +8,7 @@
 
 | id | title | params (vlakosimdb) | build | triangles |
 |---|---|---|---|---|
-| `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3m` (tram_ckd_t3m), `t3prototype` (tram_ckd_t3x) | rigid, one node | 6,800 to 6,900 |
+| `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3su`, `t3sucs`, `t3m` (tram_ckd_t3m), `t3g`, `t3m04`, `t3rpv`, `t3prototype` (tram_ckd_t3x); `livery`: `standard` (default), `prague`, `liberec`, `brno`, `ostrava` | rigid, one node | 6,800 to 7,300 |
 | `veh-tatra-t6` | Tatra T6A5 | - (tram_ckd_t6) | rigid | 6,600 |
 | `veh-tatra-kt8` | Tatra KT8D5 | `livery`: `redWhite` (tram_ckd_kt8, default), `red` (tram_ckd_kt8#2), `modern` (tram_ckd_kt8m) | three sections, two joints | 12,000 |
 | `veh-tatra-kt4` | Tatra KT4 | - (tram_ckd_kt4) | two sections, one joint | 7,900 |
@@ -22,6 +22,37 @@ the native files, `SOURCES.md`, `PHOTOS.md` and `COMPARISON.md`.
 
 `db/train/tram/rtram_t6` is archived in the game (`rail-island-webapp/db/archived.json`)
 and was not transferred; the T6A5 is tram_ckd_t6 alone.
+
+## Tatra T3 variants and liveries
+
+Only the T3, T3M and prototype have vlakosimdb drawings. The five rebuilt and export
+variants share the T3 body (tram_ckd_t3) and differ in fittings (`T3_FITTINGS`). Each fitting
+comes from a photograph in `assets/tatra-t3/` (SOURCES.md, PHOTOS.md):
+
+| `variant` | type | in service | fittings beyond the T3 | `standard` livery |
+|---|---|---|---|---|
+| `t3su` | T3SU, the Soviet export car | 1963 | two doors, no middle door: six windows at the left side's 1.6 m pitch between the end doors (the Soviet cars until 1978) | Prague |
+| `t3sucs` | T3SUCS, the SU built for Czechoslovakia | 1983 | none: the body the T3 drawing gives, which the photographs of Prague's 7290 match (the closed cab does not show) | Prague |
+| `t3g` | T3G, TV8 GTO thyristor rebuild | 1991 | the thyristor container and a dark control box on the roof ahead of the pantograph (Brno 1607) | Brno |
+| `t3m04` | T3M.04 = Skoda 02T, IGBT rebuild, Liberec only | 1996 | a framed LED panel over the windscreen, a single-arm pantograph, a white equipment container over the front cab (Liberec 70, 67) | Liberec |
+| `t3rpv` | T3R.PV, new VarCB3 body with TV Progress | 2003 | as the T3M.04, plus glued windows in black rubber with a top hopper (Liberec 20, 24); the classic T3 mask is kept, as on every Czech and Slovak car | Liberec |
+
+The `livery` parameter paints any variant in an operator's colours (`T3_CITY_LIVERIES`).
+`standard`, the default, is the variant's own paint, so the shipped `t3`, `t3m` and
+`t3prototype` stay byte-identical:
+
+- `prague`: a cream skirt and window band, a red belt and a brown bumper strip. Liberec ran the
+  same paint until the 1990s (`photo-liberec-tatra-t3sucs-rok-1994-4.jpg`).
+- `liberec` (DPMLJ today): a green skirt under an orange line, a white belt, a green window band,
+  a white roof, and a white band over the rear window.
+- `brno` (DPMB): a white skirt, a red belt under a white sill line, a light grey window band and
+  roof, and grey doors.
+- `ostrava` (DPO): a blue skirt, window band and roof round a white belt.
+
+The route-number box takes the livery's colour; it is blue only in Prague. The fleet number
+follows the operator (`T3_FLEET`). These numbers were photographed: Prague 7290 and 7001,
+Liberec 70 and 20, Brno 1607, Ostrava 990. The rest are illustrative numbers in each
+operator's series.
 
 ## The map: drawings onto published dimensions
 
@@ -69,7 +100,8 @@ windscreen wraps onto the cab sides as the BMPs draw it. On the bodies:
 - `tramBogie()`: the coach bogie with traction motors.
 - `diamond()`: the period double-arm pantograph (T3, KT8D5, KT4, GT4), two rhombic
   frames whose knees come from fixed arm lengths (`knee()`, two circles'
-  intersection), so a folded collector keeps its arms. `singleArm()`: the T6A5's.
+  intersection), so a folded collector keeps its arms. `singleArm()`: the T6A5's, and the
+  half-pantograph of the T3M.04 and T3R.PV.
 
 ## Pantographs
 

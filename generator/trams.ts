@@ -39,17 +39,35 @@ const endName = (e: number) => (e > 0 ? "front end" : "rear end");
 // Tatra T3
 // ---------------------------------------------------------------------------
 
-export type T3Variant = "t3" | "t3m" | "t3prototype";
+export type T3Variant = "t3" | "t3su" | "t3sucs" | "t3m" | "t3g" | "t3m04" | "t3rpv" | "t3prototype";
+export type T3LiveryName = "standard" | "prague" | "liberec" | "brno" | "ostrava";
 
 export const T3_PARAMS: readonly ParamSpec[] = [{
   name: "variant",
   title: "Variant",
   values: [
     { value: "t3", title: "T3" },
+    { value: "t3su", title: "T3SU" },
+    { value: "t3sucs", title: "T3SUCS" },
     { value: "t3m", title: "T3M" },
+    { value: "t3g", title: "T3G" },
+    { value: "t3m04", title: "T3M.04" },
+    { value: "t3rpv", title: "T3R.PV" },
     { value: "t3prototype", title: "Prototype" },
   ],
   default: "t3",
+}, {
+  // the operator's paint; "standard" is the variant's own (assets/tatra-t3/SOURCES.md, "Liveries")
+  name: "livery",
+  title: "Livery",
+  values: [
+    { value: "standard", title: "Standard" },
+    { value: "prague", title: "Prague" },
+    { value: "liberec", title: "Liberec" },
+    { value: "brno", title: "Brno" },
+    { value: "ostrava", title: "Ostrava" },
+  ],
+  default: "standard",
 }];
 
 /**
@@ -86,35 +104,148 @@ interface T3Livery {
   colors: Record<string, string>;
   /** The fleet number on the sides and the front, or none. */
   number?: string;
+  /** A stripe at the foot of the belt (source 0.88..0.96): Liberec's orange line over the green skirt. */
+  stripe?: string;
+  /** A sill line 1.8..1.88 between the belt and the window band: Brno's white line. */
+  sill?: string;
+  /** The cabs' bumper strip 0.85..1.0 (brown on the Prague cars). */
+  bumper?: string;
+  /** The fleet number's paint. */
+  marking?: string;
+  /** The route-number box over the windscreen (Prague's blue). */
+  routeBox?: string;
+  /** The rear cab's band over the window, where it differs from the front's (Liberec: white, carrying the number). */
+  rearTop?: string;
 }
 
-const T3_LIVERIES: Record<T3Variant, T3Livery> = {
-  // Prague's red and cream (the native BMP's white is the cream of the photographs)
-  t3: { skirt: "cream", belt: "red", upper: "cream", roof: "roof", door: "cream", frame: "frame", glass: "glass", colors: { cream: "#ece6d2", red: "#d2232a" } },
-  t3m: { skirt: "cream", belt: "red", upper: "cream", roof: "roof", door: "cream", frame: "frame", glass: "glass", colors: { cream: "#ece6d2", red: "#d2232a" } },
+/** Prague's red and cream (the native BMP's white is the cream of the photographs); Liberec's until the 1990s too. */
+const PRAGUE: T3Livery = { skirt: "cream", belt: "red", upper: "cream", roof: "roof", door: "cream", frame: "frame", glass: "glass", colors: { cream: "#ece6d2", red: "#d2232a" } };
+
+/** The operators' liveries the `livery` parameter paints, measured on the photographs (assets/tatra-t3/PHOTOS.md). */
+const T3_CITY_LIVERIES: Record<Exclude<T3LiveryName, "standard">, T3Livery> = {
+  prague: PRAGUE,
+  // DPMLJ: a white belt over a green skirt with an orange line, a green window band, a white roof
+  liberec: {
+    skirt: "lbGreen", stripe: "lbOrange", belt: "lbWhite", upper: "lbGreen", roof: "lbWhite", door: "lbWhite", frame: "frame", glass: "glass", bumper: "rubber", routeBox: "lbWhite", rearTop: "lbWhite",
+    colors: { lbGreen: "#127356", lbOrange: "#efa21b", lbWhite: "#f1f2ee" },
+  },
+  // DPMB: a white skirt, a red belt under a white sill line, a light grey window band and roof, grey doors
+  brno: {
+    skirt: "brWhite", belt: "brRed", sill: "brWhite", upper: "brGrey", roof: "brGrey", door: "doorGrey", frame: "frame", glass: "glass", bumper: "rubber", marking: "brWhite", routeBox: "brGrey",
+    colors: { brWhite: "#f1f2ee", brRed: "#d8202a", brGrey: "#b9bcbd" },
+  },
+  // DPO: a blue skirt, window band and roof round a white belt
+  ostrava: {
+    skirt: "dpoBlue", belt: "dpoWhite", upper: "dpoBlue", roof: "dpoBlue", door: "dpoWhite", frame: "frame", glass: "glass", bumper: "rubber", routeBox: "dpoWhite",
+    colors: { dpoBlue: "#1a5fd0", dpoWhite: "#f1f2ee" },
+  },
+};
+
+/** Each variant's own paint (`livery` "standard"): where the type ran first or most. */
+const T3_STANDARD: Record<T3Variant, T3Livery | Exclude<T3LiveryName, "standard">> = {
+  t3: PRAGUE,
+  t3su: "prague",
+  t3sucs: "prague",
+  t3m: PRAGUE,
+  t3g: "brno",
+  t3m04: "liberec",
+  t3rpv: "liberec",
   // tram_ckd_t3x: dark blue skirt and doors, a yellow belt, a blue window band, a light grey roof
   t3prototype: { skirt: "navy", belt: "yellow", upper: "blue", roof: "lightRoof", door: "navy", frame: "doorFrame", glass: "tinted", colors: { navy: "#0f1a6e", yellow: "#f2cf1c", blue: "#1748b8", lightRoof: "#b4b6b8", doorFrame: "#7a7a7c", tinted: "#2e3134" } },
 };
 
-/** The fleet numbers the models carry: two photographed cars and an illustrative one (assets/tatra-t3/SOURCES.md). */
-export const T3_NUMBERS: Record<T3Variant, string> = { t3: "7290", t3m: "8029", t3prototype: "6340" };
+/** The paint a variant wears in a livery. */
+function t3Livery(variant: T3Variant, livery: T3LiveryName): T3Livery {
+  const own = T3_STANDARD[variant];
+  const name = livery === "standard" ? own : livery;
+  return typeof name === "string" ? T3_CITY_LIVERIES[name] : name;
+}
+
+/**
+ * The fleet numbers the models carry, by operator: photographed cars where one was found,
+ * otherwise an illustrative number in the operator's series (assets/tatra-t3/SOURCES.md).
+ */
+const T3_FLEET: Record<Exclude<T3LiveryName, "standard">, Record<T3Variant, string>> = {
+  prague: { t3: "7290", t3su: "7001", t3sucs: "7202", t3m: "8029", t3g: "8200", t3m04: "8071", t3rpv: "8151", t3prototype: "6340" },
+  liberec: { t3: "36", t3su: "52", t3sucs: "67", t3m: "45", t3g: "54", t3m04: "70", t3rpv: "20", t3prototype: "47" },
+  brno: { t3: "1520", t3su: "1560", t3sucs: "1680", t3m: "1574", t3g: "1607", t3m04: "1610", t3rpv: "1653", t3prototype: "1600" },
+  ostrava: { t3: "780", t3su: "901", t3sucs: "990", t3m: "830", t3g: "1028", t3m04: "1001", t3rpv: "1050", t3prototype: "940" },
+};
+
+/** The fleet numbers of the variants whose own paint is not an operator's livery: two photographed cars and an illustrative one. */
+export const T3_NUMBERS: Partial<Record<T3Variant, string>> = { t3: "7290", t3m: "8029", t3prototype: "6340" };
+
+/** The fleet number of a variant in a livery; the standard paint keeps the variant's own number. */
+export function t3Number(variant: T3Variant, livery: T3LiveryName): string {
+  if (livery !== "standard") return T3_FLEET[livery][variant];
+  const own = T3_STANDARD[variant];
+  return typeof own === "string" ? T3_FLEET[own][variant] : T3_NUMBERS[variant]!;
+}
 
 /** Right (door) side windows: three behind the first door, two behind the second; rows 30..41 of z_inc. */
 const T3_RIGHT_WINDOWS: PxBox[] = [[32, 30, 46, 41], [47, 30, 61, 41], [62, 30, 77, 41], [96, 30, 110, 41], [111, 30, 125, 41]];
 /** Left side: eight windows at a 1.6 m pitch (z_dec). */
 const T3_LEFT_WINDOWS: PxBox[] = [[14, 30, 29, 41], [31, 30, 45, 41], [47, 30, 61, 41], [63, 30, 77, 41], [79, 30, 93, 41], [95, 30, 109, 41], [111, 30, 125, 41], [127, 30, 141, 41]];
-/** The three four-leaf folding doors (z_inc), a glazed light per leaf. */
-const T3_DOORS: Array<{ box: PxBox; lights: PxBox[] }> = [14, 78, 126].map((u) => ({
+
+/** The two-door T3SU (the Soviet cars until 1978): no middle door, six windows at the left side's 1.6 m pitch between the end doors. */
+const T3SU_RIGHT_WINDOWS: PxBox[] = T3_LEFT_WINDOWS.slice(1, 7);
+
+/** What the variants carry beyond the body and the paint (docs/models/trams.md, "Tatra T3 variants"). */
+interface T3Fittings {
+  /** The door columns of the right side (z_inc), and its windows. */
+  doors: number[];
+  right: PxBox[];
+  /** Over the windscreen: the route-number box, the T3M's flush display, or a framed LED panel. */
+  front: "routeBox" | "display" | "panel";
+  pantograph: "diamond" | "singleArm";
+  /** A white equipment container over the front cab (T3M.04, T3R.PV), or the TV8 thyristor boxes ahead of the pantograph (T3G). */
+  roofUnit?: "container" | "tv8";
+  /** Glued windows in black rubber with a hopper at the top (T3R.PV), not framed sliding lights. */
+  glued?: boolean;
+}
+
+const T3_BASE: T3Fittings = { doors: [14, 78, 126], right: T3_RIGHT_WINDOWS, front: "routeBox", pantograph: "diamond" };
+
+const T3_FITTINGS: Record<T3Variant, T3Fittings> = {
+  t3: T3_BASE,
+  t3su: { ...T3_BASE, doors: [14, 126], right: T3SU_RIGHT_WINDOWS },
+  t3sucs: T3_BASE,
+  t3m: { ...T3_BASE, front: "display" },
+  t3g: { ...T3_BASE, roofUnit: "tv8" },
+  t3m04: { ...T3_BASE, front: "panel", pantograph: "singleArm", roofUnit: "container" },
+  t3rpv: { ...T3_BASE, front: "panel", pantograph: "singleArm", roofUnit: "container", glued: true },
+  t3prototype: { ...T3_BASE, front: "display" },
+};
+
+/** The folding doors of a variant: four leaves, a glazed light per leaf. */
+const t3Doors = (cols: number[]): Array<{ box: PxBox; lights: PxBox[] }> => cols.map((u) => ({
   box: [u, 30, u + 17, 56],
   lights: [0, 4, 8, 12].map((d): PxBox => [u + 1 + d, 31, u + 4 + d, 50]),
 }));
 
+/** The roof boxes in source x, y and half-width: the resistor box, the vents (the first one gives way to a roof unit) and the unit. */
+function t3RoofBoxes(F: T3Fittings): Array<{ name: string; mat: string; x: [number, number]; y: [number, number]; half: number; chamfer?: number; optional?: boolean }> {
+  const vents = ([[2, 3], [8.1, 9.1], [12.9, 13.8]] as const).filter(([a]) => !(F.roofUnit && a < 3));
+  return [
+    { name: "resistor box", mat: "roofBox", x: [10.9, 12.6], y: [3.38, 3.8], half: 0.55 },
+    ...vents.map(([a, b]) => ({ name: "vent", mat: "roofBox", x: [a, b] as [number, number], y: [3.38, 3.5] as [number, number], half: 0.35, chamfer: 0.03, optional: true })),
+    // T3M.04 and T3R.PV: the white container over the front cab and the first door (photographs 70 and 20)
+    ...(F.roofUnit === "container" ? [{ name: "equipment container", mat: "roofUnit", x: [0.95, 2.9] as [number, number], y: [3.28, 3.64] as [number, number], half: 0.62, chamfer: 0.08 }] : []),
+    // T3G: the TV8 thyristor container and its small dark box just ahead of the pantograph (Brno 1607)
+    ...(F.roofUnit === "tv8" ? [
+      { name: "thyristor container", mat: "roofBox", x: [1.3, 3.2] as [number, number], y: [3.3, 3.56] as [number, number], half: 0.6, chamfer: 0.05 },
+      { name: "control box", mat: "display", x: [3.4, 3.95] as [number, number], y: [3.36, 3.74] as [number, number], half: 0.3, chamfer: 0.04 },
+    ] : []),
+  ];
+}
+
 /** The T3's paint bands in source heights: the saloon's and the cabs'. */
-function t3Bands(L: T3Livery): { main: Band[]; cab: Band[] } {
-  return {
-    main: [[0, 0.95, L.skirt], [0.95, 1.8, L.belt], [1.8, 3.25, L.upper], [3.25, 3.6, L.roof]],
-    cab: [[0, 0.85, L.skirt], [0.85, 1.0, "bumper"], [1.0, 1.8, L.belt], [1.8, 1.9, L.upper], [1.9, 2.95, L.glass], [2.95, 3.25, L.upper], [3.25, 3.6, L.roof]],
-  };
+function t3Bands(L: T3Livery): { main: Band[]; cab: Band[]; rearCab: Band[] } {
+  // the stripe and the sill line split the belt only where a livery has them, so the Prague cars keep their bands
+  const belt: Band[] = L.stripe ? [[0, 0.88, L.skirt], [0.88, 0.96, L.stripe], [0.96, 1.8, L.belt]] : [[0, 0.95, L.skirt], [0.95, 1.8, L.belt]];
+  const upper: Band[] = L.sill ? [[1.8, 1.88, L.sill], [1.88, 3.25, L.upper]] : [[1.8, 3.25, L.upper]];
+  const cab = (top: string): Band[] => [[0, 0.85, L.skirt], [0.85, 1.0, L.bumper ?? "bumper"], [1.0, 1.8, L.belt], [1.8, 1.9, L.sill ?? L.upper], [1.9, 2.95, L.glass], [2.95, 3.25, top], [3.25, 3.6, L.roof]];
+  return { main: [...belt, ...upper, [3.25, 3.6, L.roof]], cab: cab(L.upper), rearCab: cab(L.rearTop ?? L.upper) };
 }
 
 /** A T3 front indicator (Factory box): just behind the curved front, its foot above the headlights. */
@@ -124,21 +255,33 @@ function t3Indicator(t: Tram) {
 
 const colors = (c: Record<string, string>) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, { color: v, roughness: 0.5 }]));
 
+/** A T3's variant, its paint, its fittings and its fleet number. */
+function t3Spec(params?: ParamValues) {
+  const p = resolveParams(T3_PARAMS, params);
+  const variant = p.variant as T3Variant;
+  const livery = p.livery as T3LiveryName;
+  const L = t3Livery(variant, livery);
+  const F = T3_FITTINGS[variant];
+  const palette = colors({ ...L.colors, ...(F.roofUnit === "container" ? { roofUnit: "#e3e5e2" } : {}) });
+  return { variant, L, F, palette, number: t3Number(variant, livery), proto: variant === "t3prototype" };
+}
+
 export function tatraT3(params?: ParamValues): MeshBuilder {
-  const variant = resolveParams(T3_PARAMS, params).variant as T3Variant;
-  const L = T3_LIVERIES[variant];
-  const proto = variant === "t3prototype";
-  const t = new Tram(colors(L.colors), T3_MAP);
+  const { L, F, palette, number, proto } = t3Spec(params);
+  const t = new Tram(palette, T3_MAP);
   const m = t.m;
   const section = proto ? T3X_SECTION : T3_SECTION;
   const body = proto ? T3X_BODY : T3_BODY;
+  const doors = t3Doors(F.doors);
   // paint bands in source heights: the belt 0.95..1.8, the cab glass 1.9..2.95
   // (the cabs carry the bumper strip, 0.85..1.0, round the end and back to the first door)
-  const { main, cab } = t3Bands(L);
+  const { main, cab, rearCab } = t3Bands(L);
   const front = t.vol("front cab", section, body, 0.5, 1.2, cab);
   // the saloon's doorways, so the folding leaves show as they open (doors.ts)
-  const mid = { ...t.vol("saloon", section, body, 1.2, 14.45, main), openings: t.doorOpenings(1, T3_DOORS) };
-  const rear = t.vol("rear cab", section, body, 14.45, 15.3, cab);
+  const mid = { ...t.vol("saloon", section, body, 1.2, 14.45, main), openings: t.doorOpenings(1, doors) };
+  const rear = t.vol("rear cab", section, body, 14.45, 15.3, rearCab);
+  // T3R.PV: glued windows in black rubber, a hopper over the top quarter
+  const glazing = F.glued ? { frame: "rubber", glass: L.glass, sash: 2.75 } : { frame: L.frame, glass: L.glass, sash: 2.4 };
 
   m.scope("body", () => {
     m.scope("front cab", () => t.volume(front));
@@ -146,9 +289,9 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
     m.scope("rear cab", () => t.volume(rear));
   });
   for (const s of sides) m.scope(sideName(s), () => {
-    m.scope("windows", () => t.windows(mid, s, s > 0 ? T3_RIGHT_WINDOWS : T3_LEFT_WINDOWS, { frame: L.frame, glass: L.glass, sash: 2.4 }));
-    if (s > 0) m.scope("doors", () => t.doors(mid, s, T3_DOORS, L.door, { frame: L.frame, glass: L.glass, sash: 1.88, opens: { kind: "fold", leaves: 4 } }));
-    m.scope("fleet number", () => t.inscription(mid, s, t.fx(s > 0 ? 7.0 : 2.6), [{ text: T3_NUMBERS[variant], y: t.fy(1.15), h: 0.16 }], 0.006, "marking"));
+    m.scope("windows", () => t.windows(mid, s, s > 0 ? F.right : T3_LEFT_WINDOWS, glazing));
+    if (s > 0) m.scope("doors", () => t.doors(mid, s, doors, L.door, { frame: L.frame, glass: L.glass, sash: 1.88, opens: { kind: "fold", leaves: 4 } }));
+    m.scope("fleet number", () => t.inscription(mid, s, t.fx(s > 0 ? 7.0 : 2.6), [{ text: number, y: t.fy(1.15), h: 0.16 }], 0.006, L.marking ?? "marking"));
   });
   for (const e of [1, -1]) m.scope(endName(e), () => {
     const v = e > 0 ? front : rear;
@@ -167,23 +310,34 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
         m.scope(sideName(s), () => (e > 0 ? t.sideLamp(v, s, t3Indicator(t)) : t.cornerLamp(v, e, s * 0.8, t.fy(4 - 2.85), 0.045, "lampAmber")));
     });
     if (e > 0) m.scope("destination", () => {
-      // T3: the route-number box over the windscreen; T3M and the prototype: a destination display
-      if (variant === "t3") {
-        t.endBlock(e, "blue", [12, 6, 18, 10], 0.79, 0.12, 0.02);
+      if (F.front === "routeBox") {
+        // T3, T3SU, T3SUCS, T3G: the route-number box over the windscreen
+        t.endBlock(e, L.routeBox ?? "blue", [12, 6, 18, 10], 0.79, 0.12, 0.02);
         t.endBlock(e, "lampHead", [13, 7, 17, 9.5], 0.79, 0.05, 0.045);
-      } else {
+      } else if (F.front === "display") {
+        // T3M and the prototype: a destination display
         t.endBlock(e, "display", [8, 7, 22, 9.5], 0.79, 0.12, 0.02);
         t.endBlock(e, "led", [9, 7.6, 21, 9], 0.79, 0.05, 0.045);
+      } else {
+        // T3M.04 and T3R.PV: a framed LED panel across most of the front, standing out
+        // over the windscreen to the roof line, in the window band's colour (Liberec 70 and 20)
+        t.endBlock(e, L.upper, [6.5, 6, 23.5, 10], 0.8, 0.26, 0.08);
+        t.endBlock(e, "display", [7.2, 6.6, 22.8, 9.5], 0.8, 0.05, 0.088);
+        t.endBlock(e, "led", [9, 7.5, 21, 8.6], 0.8, 0.02, 0.092);
       }
     });
   });
 
   m.scope("roof equipment", () => {
-    m.scope("pantographs", () => m.scope("pantograph", () => t.diamond(t.fx(4.75), t.fy(3.4), TRAM_WIRE)));
-    m.scope("resistor box", () => t.roofBox("roofBox", 10.9, 12.6, 3.38, 3.8, 0.55));
-    m.scope("vents", () => {
-      for (const [a, b] of [[2, 3], [8.1, 9.1], [12.9, 13.8]] as const) t.roofBox("roofBox", a, b, 3.38, 3.5, 0.35, 0.03);
-    });
+    m.scope("pantographs", () => m.scope("pantograph", () => {
+      if (F.pantograph === "diamond") t.diamond(t.fx(4.75), t.fy(3.4), TRAM_WIRE);
+      // the half-pantograph of the rebuilt cars: hinged ahead, the knee forward, the collector over the diamond's place
+      else t.singleArm(t.fx(4.3), t.fx(4.85), 1, t.fy(3.4), TRAM_WIRE);
+    }));
+    const boxes = t3RoofBoxes(F);
+    const one = (b: (typeof boxes)[number]) => t.roofBox(b.mat, b.x[0], b.x[1], b.y[0], b.y[1], b.half, ...(b.chamfer === undefined ? [] : [b.chamfer]));
+    for (const b of boxes.filter((b) => b.name !== "vent")) m.scope(b.name, () => one(b));
+    m.scope("vents", () => boxes.filter((b) => b.name === "vent").forEach(one));
   });
 
   m.scope("running gear", () => {
@@ -198,14 +352,12 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
 
 /** The T3 from afar (docs/models/lod.md): the tram adapter of lodTrams.ts fed with the full build's data. */
 export function tatraT3Lod(params?: ParamValues): MeshBuilder {
-  const variant = resolveParams(T3_PARAMS, params).variant as T3Variant;
-  const L = T3_LIVERIES[variant];
-  const proto = variant === "t3prototype";
+  const { L, F, palette, proto } = t3Spec(params);
   return tramLod({
-    map: T3_MAP, palette: colors(L.colors), section: proto ? T3X_SECTION : T3_SECTION, body: proto ? T3X_BODY : T3_BODY,
-    bodies: [[0.5, 15.3]], cabs: [1.2, 14.45], ...t3Bands(L), glass: [L.glass],
-    windows: { right: T3_RIGHT_WINDOWS, left: T3_LEFT_WINDOWS },
-    roofBoxes: [{ x: [10.9, 12.6], y: [3.38, 3.8], half: 0.55 }, ...([[2, 3], [8.1, 9.1], [12.9, 13.8]] as const).map(([a, b]) => ({ x: [a, b] as [number, number], y: [3.38, 3.5] as [number, number], half: 0.35, optional: true }))],
+    map: T3_MAP, palette, section: proto ? T3X_SECTION : T3_SECTION, body: proto ? T3X_BODY : T3_BODY,
+    bodies: [[0.5, 15.3]], cabs: [1.2, 14.45], ...(({ main, cab }) => ({ main, cab }))(t3Bands(L)), glass: [L.glass],
+    windows: { right: F.right, left: T3_LEFT_WINDOWS },
+    roofBoxes: t3RoofBoxes(F).map((b) => ({ x: b.x, y: b.y, half: b.half, ...(b.optional ? { optional: true } : {}) })),
     bogies: [4.45, 11.25].map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7 })),
   }, 100);
 }

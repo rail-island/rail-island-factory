@@ -1,6 +1,6 @@
 # Tatra T3 - reference photos
 
-One parametric model, `variant` t3 (vlakosimdb tram_ckd_t3), t3m (tram_ckd_t3m) and t3prototype (tram_ckd_t3x).
+One parametric model, `variant` t3 (vlakosimdb tram_ckd_t3), t3m (tram_ckd_t3m) and t3prototype (tram_ckd_t3x). The photographs of the T3SU, T3SUCS, T3G, T3M.04 and T3R.PV and of the operators' liveries are listed with their measurements in [SOURCES.md](SOURCES.md) ("Variants and liveries", "Photographs").
 
 All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px on the long side and saved as JPEG (quality 85). The page URL is the exact percent-encoded title. All licences require attribution (BY) and, for BY-SA, share-alike.
 
