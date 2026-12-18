@@ -356,6 +356,7 @@
     "proc-vehicle-hess-lightram": 496,
     "proc-vehicle-heuliez-gx337": 459,
     "proc-vehicle-hha-dt3": 895,
+    "proc-vehicle-hha-dt4": 895,
     "proc-vehicle-hino-300": 424,
     "proc-vehicle-hino-blue-ribbon": 503,
     "proc-vehicle-hino-profia": 425,
@@ -2927,6 +2928,19 @@
         "size": 4
       },
       "proc-vehicle-hha-dt3?unit=middleCar": {
+      "proc-vehicle-hha-dt4?": {
+        "id": 12198,
+        "size": 4
+      },
+      "proc-vehicle-hha-dt4?formation=4 cars": {
+        "id": 12210,
+        "size": 16
+      },
+      "proc-vehicle-hha-dt4?livery=dt45": {
+        "id": 12206,
+        "size": 4
+      },
+      "proc-vehicle-hha-dt4?unit=middleCar": {
         "id": 12202,
         "size": 4
       },
