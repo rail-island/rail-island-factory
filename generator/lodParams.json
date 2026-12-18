@@ -945,6 +945,7 @@
     "unit",
     "cars",
     "livery"
+  ],
   "proc-vehicle-db-474": [
     "unit",
     "system"
@@ -1200,6 +1201,10 @@
     "livery"
   ],
   "proc-vehicle-hha-dt3": [
+    "unit",
+    "cars",
+    "livery"
+  ],
   "proc-vehicle-hha-dt4": [
     "unit",
     "cars",

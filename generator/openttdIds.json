@@ -170,7 +170,6 @@
     "proc-vehicle-comac-c919": 569,
     "proc-vehicle-concorde": 544,
     "proc-vehicle-convair-880": 535,
-    "proc-vehicle-cp-2300": 895,
     "proc-vehicle-cr-25t-coach": 305,
     "proc-vehicle-cr-blue-arrow": 867,
     "proc-vehicle-cr-c70-wagon": 301,
@@ -251,13 +250,10 @@
     "proc-vehicle-db-212": 55,
     "proc-vehicle-db-218": 175,
     "proc-vehicle-db-423": 164,
-    "proc-vehicle-db-472": 895,
-    "proc-vehicle-db-474": 895,
     "proc-vehicle-db-628": 106,
     "proc-vehicle-db-642": 165,
     "proc-vehicle-db-650": 166,
     "proc-vehicle-db-dosto": 118,
-    "proc-vehicle-db-e10": 895,
     "proc-vehicle-db-ic-coach": 180,
     "proc-vehicle-db-ice-t": 163,
     "proc-vehicle-db-ice2": 176,
@@ -357,7 +353,6 @@
     "proc-vehicle-hess-lightram": 496,
     "proc-vehicle-heuliez-gx337": 459,
     "proc-vehicle-hha-dt3": 895,
-    "proc-vehicle-hha-dt4": 895,
     "proc-vehicle-hino-300": 424,
     "proc-vehicle-hino-blue-ribbon": 503,
     "proc-vehicle-hino-profia": 425,
@@ -809,7 +804,6 @@
     "proc-vehicle-solaris-urbino-12e": 463,
     "proc-vehicle-solaris-urbino-15": 70,
     "proc-vehicle-songthaew": 488,
-    "proc-vehicle-sor-cn12": 895,
     "proc-vehicle-sor-nb12": 465,
     "proc-vehicle-sqns-container-wagon": 37,
     "proc-vehicle-stadler-tango": 745,
@@ -838,7 +832,6 @@
     "proc-vehicle-tatra-t4": 723,
     "proc-vehicle-tatra-t5c5": 725,
     "proc-vehicle-tatra-t6": 92,
-    "proc-vehicle-tedom-c12": 895,
     "proc-vehicle-tesla-semi": 413,
     "proc-vehicle-tgv": 111,
     "proc-vehicle-tgv-duplex": 114,
@@ -1758,22 +1751,6 @@
         "id": 6484,
         "size": 6
       },
-      "proc-vehicle-cp-2300?": {
-        "id": 12198,
-        "size": 6
-      },
-      "proc-vehicle-cp-2300?formation=4 cars": {
-        "id": 12216,
-        "size": 24
-      },
-      "proc-vehicle-cp-2300?livery=usgl": {
-        "id": 12210,
-        "size": 6
-      },
-      "proc-vehicle-cp-2300?unit=middleCar": {
-        "id": 12204,
-        "size": 6
-      },
       "proc-vehicle-cr-25t-coach?": {
         "id": 9548,
         "size": 8
@@ -2410,31 +2387,6 @@
         "id": 6040,
         "size": 6
       },
-      "proc-vehicle-db-472?": {
-        "id": 12198,
-        "size": 6
-      },
-      "proc-vehicle-db-472?formation=3 cars": {
-        "id": 12216,
-        "size": 18
-      },
-      "proc-vehicle-db-472?livery=red": {
-        "id": 12210,
-        "size": 6
-      },
-      "proc-vehicle-db-472?unit=middleCar": {
-      "proc-vehicle-db-474?": {
-        "id": 12198,
-        "size": 6
-      },
-      "proc-vehicle-db-474?formation=3 cars": {
-        "id": 12210,
-        "size": 18
-      },
-      "proc-vehicle-db-474?unit=middleCar": {
-        "id": 12204,
-        "size": 6
-      },
       "proc-vehicle-db-628?": {
         "id": 3280,
         "size": 16
@@ -2494,18 +2446,6 @@
       "proc-vehicle-db-dosto?variant=firstClass": {
         "id": 4528,
         "size": 16
-      },
-      "proc-vehicle-db-e10?": {
-        "id": 12198,
-        "size": 4
-      },
-      "proc-vehicle-db-e10?livery=orientrot": {
-        "id": 12202,
-        "size": 4
-      },
-      "proc-vehicle-db-e10?livery=verkehrsrot": {
-        "id": 12206,
-        "size": 4
       },
       "proc-vehicle-db-ic-coach?": {
         "id": 6324,
@@ -2938,19 +2878,6 @@
         "size": 4
       },
       "proc-vehicle-hha-dt3?unit=middleCar": {
-      "proc-vehicle-hha-dt4?": {
-        "id": 12198,
-        "size": 4
-      },
-      "proc-vehicle-hha-dt4?formation=4 cars": {
-        "id": 12210,
-        "size": 16
-      },
-      "proc-vehicle-hha-dt4?livery=dt45": {
-        "id": 12206,
-        "size": 4
-      },
-      "proc-vehicle-hha-dt4?unit=middleCar": {
         "id": 12202,
         "size": 4
       },
@@ -6828,34 +6755,6 @@
         "id": 2098,
         "size": 4
       },
-      "proc-vehicle-sor-cn12?": {
-        "id": 3458,
-        "size": 4
-      },
-      "proc-vehicle-sor-cn12?fuel=cng": {
-        "id": 3466,
-        "size": 4
-      },
-      "proc-vehicle-sor-cn12?length=123": {
-        "id": 3462,
-        "size": 4
-      },
-      "proc-vehicle-sor-cn12?livery=arrivaMorava": {
-        "id": 3470,
-        "size": 4
-      },
-      "proc-vehicle-sor-cn12?livery=csadSemily": {
-        "id": 3482,
-        "size": 4
-      },
-      "proc-vehicle-sor-cn12?livery=transdev": {
-        "id": 3474,
-        "size": 4
-      },
-      "proc-vehicle-sor-cn12?version=bn": {
-        "id": 3478,
-        "size": 4
-      },
       "proc-vehicle-sor-nb12?": {
         "id": 1954,
         "size": 4
@@ -7023,22 +6922,6 @@
       "proc-vehicle-tatra-t6?": {
         "id": 672,
         "size": 16
-      },
-      "proc-vehicle-tedom-c12?": {
-        "id": 3458,
-        "size": 4
-      },
-      "proc-vehicle-tedom-c12?fuel=diesel": {
-        "id": 3470,
-        "size": 4
-      },
-      "proc-vehicle-tedom-c12?livery=bratislava": {
-        "id": 3466,
-        "size": 4
-      },
-      "proc-vehicle-tedom-c12?livery=jablonec": {
-        "id": 3462,
-        "size": 4
       },
       "proc-vehicle-tesla-semi?": {
         "id": 1528,
