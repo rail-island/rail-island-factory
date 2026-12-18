@@ -170,6 +170,7 @@
     "proc-vehicle-comac-c919": 569,
     "proc-vehicle-concorde": 544,
     "proc-vehicle-convair-880": 535,
+    "proc-vehicle-cp-2300": 895,
     "proc-vehicle-cr-25t-coach": 305,
     "proc-vehicle-cr-blue-arrow": 867,
     "proc-vehicle-cr-c70-wagon": 301,
@@ -1751,6 +1752,22 @@
       },
       "proc-vehicle-ciwl-car?unit=sleeping": {
         "id": 6484,
+        "size": 6
+      },
+      "proc-vehicle-cp-2300?": {
+        "id": 12198,
+        "size": 6
+      },
+      "proc-vehicle-cp-2300?formation=4 cars": {
+        "id": 12216,
+        "size": 24
+      },
+      "proc-vehicle-cp-2300?livery=usgl": {
+        "id": 12210,
+        "size": 6
+      },
+      "proc-vehicle-cp-2300?unit=middleCar": {
+        "id": 12204,
         "size": 6
       },
       "proc-vehicle-cr-25t-coach?": {

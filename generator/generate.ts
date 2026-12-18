@@ -93,6 +93,7 @@ import { SHINKANSEN0_DESIGNS } from "./shinkansen0.ts";
 import { MTR_M_TRAIN_DESIGNS } from "./mtrMTrain.ts";
 import { MTR_AIRPORT_EXPRESS_DESIGNS } from "./mtrAirportExpress.ts";
 import { DT3_DESIGNS } from "./hhaDt3.ts";
+import { CP2300_DESIGNS } from "./cp2300.ts";
 import { DUPLEX_DESIGNS } from "./tgvDuplex.ts";
 import { MDMOT_DESIGNS } from "./mavMdmot.ts";
 import { ICE1_DESIGNS } from "./ice1.ts";
@@ -345,6 +346,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: MTR_M_TRAIN_DESIGNS, source: "mtrMTrain.ts", meta: "vehicles" },
   { designs: MTR_AIRPORT_EXPRESS_DESIGNS, source: "mtrAirportExpress.ts", meta: "vehicles" },
   { designs: DT3_DESIGNS, source: "hhaDt3.ts", meta: "vehicles" },
+  { designs: CP2300_DESIGNS, source: "cp2300.ts", meta: "vehicles" },
   { designs: DUPLEX_DESIGNS, source: "tgvDuplex.ts", meta: "vehicles" },
   { designs: CZSK_COACHES, source: "czskCoaches.ts", meta: "vehicles" },
   { designs: GERMAN_COACHES, source: "germanCoaches.ts", meta: "vehicles" },
