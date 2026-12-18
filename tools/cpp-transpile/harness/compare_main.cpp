@@ -3,6 +3,7 @@
 // them, then times the whole list.
 //
 //   compare_main <jobs.txt> <out.bin> [rounds]
+// With CPP_TRACE set, each job's line goes to stderr before it builds (to find a crash).
 // jobs.txt: one job a line, "<id>\t<level 0-3>\t<name>=<value>;..."
 // out.bin, per job: u32 status (0 built, 1 threw), then u32 mesh count and per mesh
 // u32 name length, the name, u32 float count, positions, normals, u32 colour float
@@ -10,6 +11,7 @@
 #include <chrono>
 #include <cstdio>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -62,7 +64,10 @@ int main(int argc, char** argv) {
     jobs.push_back(std::move(job));
   }
   std::ofstream out(argv[2], std::ios::binary);
-  for (const auto& job : jobs) {
+  const bool trace = std::getenv("CPP_TRACE") != nullptr;
+  for (size_t j = 0; j < jobs.size(); j++) {
+    const Job& job = jobs[j];
+    if (trace) std::cerr << "job " << j << ": " << job.design->id << " level " << int(job.level) << "\n";
     try {
       const auto model = rif::models::build(*job.design, job.level, job.params);
       put32(out, 0);

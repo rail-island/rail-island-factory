@@ -124,6 +124,8 @@ function cellPoint(c: Vec3): Vec3 {
 const CORNERS: Vec3[] = [];
 for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) CORNERS.push([i, j, k]);
 const CENTRE: Vec3 = [0.5, 0.5, 0.5];
+/** Whether `c` is the centre cell (no corner has a coordinate 0.5). */
+const isCentre = (c: Vec3): boolean => c[0] === 0.5 && c[1] === 0.5 && c[2] === 0.5;
 /** Sphere names by layer: 0 lowest, 1 the three lower, 2 the three upper, 3 the top. */
 const layerOf = (c: Vec3): number => c[0] + c[1] + c[2];
 
@@ -362,8 +364,8 @@ export function atomium(): MeshBuilder {
     });
     m.scope("spheres", () => {
       for (const c of [...CORNERS, CENTRE]) {
-        const layer = c === CENTRE ? -1 : layerOf(c);
-        const name = c === CENTRE ? "centre" : `${["lowest", "lower", "upper", "top"][layer]} ${c.join("")}`;
+        const layer = isCentre(c) ? -1 : layerOf(c);
+        const name = isCentre(c) ? "centre" : `${["lowest", "lower", "upper", "top"][layer]} ${c.join("")}`;
         const dress: SphereDress =
           layer === 3 ? { glassBands: [3] }
           : layer === 2 ? {}
@@ -373,8 +375,8 @@ export function atomium(): MeshBuilder {
     });
     m.scope("tubes", () => {
       for (const [a, b] of tubes()) {
-        const windows = layerOf(a) + layerOf(b) < 5 || b === CENTRE;
-        m.scope(`tube ${a.join("")}-${b === CENTRE ? "c" : b.join("")}`, () => tube(m, cellPoint(a), cellPoint(b), windows));
+        const windows = layerOf(a) + layerOf(b) < 5 || isCentre(b);
+        m.scope(`tube ${a.join("")}-${isCentre(b) ? "c" : b.join("")}`, () => tube(m, cellPoint(a), cellPoint(b), windows));
       }
     });
   });

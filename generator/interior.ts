@@ -136,8 +136,8 @@ export function clearZones(c: Cabin): Array<[number, number]> {
   const zones = c.doors.map((d): [number, number] => [Math.min(d.x0, d.x1) - DOOR_CLEARANCE, Math.max(d.x0, d.x1) + DOOR_CLEARANCE]).sort((a, b) => a[0] - b[0]);
   const out: Array<[number, number]> = [];
   for (const z of zones) {
-    const last = out[out.length - 1];
-    if (last && z[0] <= last[1]) last[1] = Math.max(last[1], z[1]);
+    const last = out.length ? out[out.length - 1] : undefined;
+    if (last && z[0] <= last[1]) out[out.length - 1] = [last[0], Math.max(last[1], z[1])];
     else out.push([...z]);
   }
   return out;
@@ -197,7 +197,8 @@ export function windowPanes(m: MeshCore, c: Pick<Cabin, "x0" | "x1" | "floor" | 
 }
 
 /** The cabins drawn into each model, by the interior part they went into, with their car, for `laterWindows`. */
-const cabins = new WeakMap<MeshCore, Map<string, Pick<Cabin, "x0" | "x1" | "floor" | "ceiling" | "half"> & { car: string | null }>>();
+type CabinEntry = Pick<Cabin, "x0" | "x1" | "floor" | "ceiling" | "half"> & { car: string | null };
+const cabins = new WeakMap<MeshCore, Map<string, CabinEntry>>();
 
 /**
  * Lays windows drawn after the cabin (the coach kit's) on its walls: each into
@@ -207,7 +208,7 @@ const cabins = new WeakMap<MeshCore, Map<string, Pick<Cabin, "x0" | "x1" | "floo
  */
 export function laterWindows(m: MeshCore, windows: readonly CabinWindow[]): void {
   const car = m.currentPartName();
-  for (const [name, c] of cabins.get(m) ?? []) {
+  for (const [name, c] of cabins.get(m) ?? new Map<string, CabinEntry>()) {
     const mine = windows.filter((w) => c.car === car && (w.x0 + w.x1) / 2 > c.x0 && (w.x0 + w.x1) / 2 < c.x1);
     if (!mine.length) continue;
     const index = (m as unknown as { parts: Array<{ name: string }> }).parts.findIndex((p) => p.name === name);

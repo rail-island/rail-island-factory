@@ -230,7 +230,7 @@ function hood(m: MeshBuilder, e: number, l: Livery): void {
       const X = (x: number) => e * x;
       const span = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
       m.scope("skirt", () => m.slab("paint", SKIRT.map(([x, y]): Vec3 => [X(x), y, sd * HOOD_W]), [0, 0, -sd * 0.03]));
-      for (const [i, lv] of HOOD_LOUVRES.entries()) m.scope(`louvre ${i + 1}`, () => louvre(m, at, n, span(lv.x[0], lv.x[1]), lv.y, vB));
+      HOOD_LOUVRES.forEach((lv, i) => m.scope(`louvre ${i + 1}`, () => louvre(m, at, n, span(lv.x[0], lv.x[1]), lv.y, vB)));
       m.scope("round cover", () => {
         // its dark rim, then the cover standing proud of it
         const rim = ngon(12, COVER.r + 0.03, 0, X(COVER.x), COVER.y);

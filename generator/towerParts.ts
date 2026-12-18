@@ -15,8 +15,9 @@ export function beam(m: MeshBuilder, mat: string, a: Vec3, b: Vec3, width: numbe
   const length = Math.hypot(...d);
   const n = d.map(v=>v/length) as Vec3;
   const up: Vec3 = Math.abs(n[1])>.9 ? [1,0,0] : [0,1,0];
-  const u: Vec3 = [n[1]*up[2]-n[2]*up[1], n[2]*up[0]-n[0]*up[2], n[0]*up[1]-n[1]*up[0]];
-  const ul = Math.hypot(...u); for(let i=0;i<3;i++) u[i]=u[i]!/ul;
+  const u0: Vec3 = [n[1]*up[2]-n[2]*up[1], n[2]*up[0]-n[0]*up[2], n[0]*up[1]-n[1]*up[0]];
+  const ul = Math.hypot(...u0);
+  const u: Vec3 = [u0[0]/ul, u0[1]/ul, u0[2]/ul];
   const v: Vec3 = [n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
   m.slab(mat, [[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>a.map((x,i)=>x+width/2*(s!*u[i]!+t!*v[i]!)) as Vec3),d);
 }

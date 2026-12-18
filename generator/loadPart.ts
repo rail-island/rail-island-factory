@@ -8,6 +8,7 @@
 // is not, and the game scales it in y with the fill.
 
 import type { MeshCore, Vec3 } from "./meshCore.ts";
+import { NATIVE } from "./nativeTarget.ts";
 
 /** What a builder keeps that this module reads and writes (MeshCore's protected fields). */
 type Inside = {
@@ -70,10 +71,12 @@ export function loadPart<T>(m: MeshCore, commodities: readonly string[], floor: 
   // the LOD fitting counts a model with loads as its budget does (lodKit.ts fitLod)
   m.loadBudget ??= () => budgetTriangles(m);
   // the JS model's half (threeBuilder.ts toGroup): its load Groups hidden, the list on its userData
-  m.hideLoads ??= (root) => {
-    for (const l of m.loadParts!) root.getObjectByName(l.part)!.visible = false;
-    root.userData.loads = JSON.parse(JSON.stringify(m.loadParts)) as unknown;
-  };
+  if (!NATIVE) {
+    m.hideLoads ??= (root) => {
+      for (const l of m.loadParts!) root.getObjectByName(l.part)!.visible = false;
+      root.userData.loads = JSON.parse(JSON.stringify(m.loadParts)) as unknown;
+    };
+  }
   return m.spin(name, floor, () => {
     const load = inside.currentPart;
     if (!steps) return fn(() => { throw new Error(`${name}: step() in a load drawn without steps`); });

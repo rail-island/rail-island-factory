@@ -42,3 +42,25 @@ export function escapesThenWrites(out: V3[]): void {
   out.push(v);
   v[2] = 1;
 }
+
+// a read past the end tested for truthiness: a C++ tuple is never undefined, so refused
+export function mergesRuns(runs: V3[]): V3[] {
+  const out: V3[] = [];
+  for (const r of runs) {
+    const last = out[out.length - 1];
+    if (last && r[0] <= last[1]) out[out.length - 1] = [last[0], Math.max(last[1], r[1]), 0];
+    else out.push([r[0], r[1], 0]);
+  }
+  return out;
+}
+
+// the same with the length tested: accepted
+export function mergesRunsByLength(runs: V3[]): V3[] {
+  const out: V3[] = [];
+  for (const r of runs) {
+    const last = out.length ? out[out.length - 1] : undefined;
+    if (last && r[0] <= last[1]) out[out.length - 1] = [last[0], Math.max(last[1], r[1]), 0];
+    else out.push([r[0], r[1], 0]);
+  }
+  return out;
+}

@@ -255,7 +255,7 @@ export interface ShinkansenSeries {
   /** A grille on the nose's front face between the face lamps: its half width, bottom and top, and its slats. */
   faceGrille?: { z: number; y: readonly [number, number]; slats: number };
   /** A locomotive end car's side grilles (d0, d1, y0, y1, vertical slats): a power car's radiator and air intakes. */
-  endGrilles?: ReadonlyArray<readonly [number, number, number, number, number] | readonly [number, number, number, number, number, "h"]>;
+  endGrilles?: ReadonlyArray<readonly [number, number, number, number, number, "h"?]>;
   /** Ribs on every car's sides (the kit car's fluting), skipping the windows and doors: a stainless body. */
   fluting?: readonly Flutes[];
   /** Ribs along the roof: either side of the crown out to |z| = zMax, one every `pitch`. */
@@ -441,11 +441,11 @@ export interface SeriesLayout {
 
 /** A car's layout turned end for end over its body of length L (the doors sliding the other way). */
 function mirrorLayout(l: SeriesLayout, L: number): SeriesLayout {
-  const flip = <T extends readonly number[]>(sp: T): [number, number] => [L - sp[1]!, L - sp[0]!];
+  const flip = (a: number, b: number): [number, number] => [L - b, L - a];
   return {
-    doors: l.doors.map((d): readonly [number, number, number] => [...flip(d), -d[2]!]).reverse(),
-    windows: l.windows.map(flip).reverse(),
-    ...(l.rows ? { rows: l.rows.map((r) => r?.map(flip).reverse()) } : {}),
+    doors: l.doors.map((d): readonly [number, number, number] => [...flip(d[0], d[1]), -d[2]!]).reverse(),
+    windows: l.windows.map((w) => flip(w[0], w[1])).reverse(),
+    ...(l.rows ? { rows: l.rows.map((r) => r?.map((w) => flip(w[0], w[1])).reverse()) } : {}),
   };
 }
 
@@ -564,7 +564,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
   // a train's rear end car with a layout of its own (rearEnd)
   const rearOwn = end && rear && s.rearEnd !== undefined;
   // a power-car train's end trailer beside a power car (jacobsTrailers): its own layout, mirrored when the power car is behind it
-  const et = !end && !power && s.jacobsEndTrailerLayout && Array.isArray(joint) ? (!joint[0] ? 1 : !joint[1] ? -1 : 0) : 0;
+  const et = !end && !power && s.jacobsEndTrailerLayout && typeof joint !== "boolean" ? (!joint[0] ? 1 : !joint[1] ? -1 : 0) : 0;
   const etl = et === 1 ? s.jacobsEndTrailerLayout : et === -1 ? mirrorLayout(s.jacobsEndTrailerLayout!, L) : undefined;
   const own = power ? power.layout : rearOwn ? s.rearEnd!.layout : etl ?? s.layout?.[end ? "end" : "middle"];
   const cabWindows = rearOwn ? s.rearEnd!.cabWindows : s.cabWindows;
@@ -2257,6 +2257,13 @@ export function seriesEndCarLod(series: ShinkansenSeries, params: readonly Param
 // one train; each kind is a car of one of its series, laid out and hinged by that design itself)
 
 /** The materials a series' cars in the livery `key` are drawn with: for another design's builder that draws them (drawSeriesCar). */
+/** Palettes merged in order, a later one's material winning (Object.assign onto a fresh record). */
+export function mergePalettes(palettes: ReadonlyArray<Record<string, MaterialSpec>>): Record<string, MaterialSpec> {
+  const out: Record<string, MaterialSpec> = {};
+  for (const p of palettes) Object.assign(out, p);
+  return out;
+}
+
 export function seriesCarPalette(series: ShinkansenSeries, key: string): Record<string, MaterialSpec> {
   return { ...PALETTE, ...series.liveries[key]!.palette, ...panelPaint(series) };
 }

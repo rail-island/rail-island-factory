@@ -169,7 +169,9 @@ const CARGO_WORD_END = 5.95;
 const METRANS_H = 1.15;
 const METRANS_STYLE = { width: 0.78, weight: 0.22, gap: 0.12 } as const;
 
-export const VECTRON_LIVERIES = {
+export type VectronLivery = "cdEurocity" | "regiojet" | "cdWhite" | "cdCargo383" | "metrans383";
+
+export const VECTRON_LIVERIES: Readonly<Record<VectronLivery, Livery>> = {
   // 193 298 (photo-193-298-cd-eurocity.jpg; photo-193-289-cd-eurocity-side.jpg, photo-193-295-cd-eurocity-side.jpg, photo-193-293-cd-eurocity.jpg):
   // three bands the whole length over the dark grey frame - light blue below, the white strip, navy
   // along the cant - the white strip turning down forward over each cab side, of an even width, and
@@ -295,9 +297,7 @@ export const VECTRON_LIVERIES = {
     moreWordmarks: [{ runs: [["HHLA", "hhlaWhite"]], style: { weight: 0.2 }, end: { h: 0.11, v: 2.225, u: -0.8 } }],
     dcPantographs: true,
   },
-} as const satisfies Record<string, Livery>;
-
-export type VectronLivery = keyof typeof VECTRON_LIVERIES;
+};
 
 export const VECTRON_PARAMS: readonly ParamSpec[] = [{
   name: "livery",

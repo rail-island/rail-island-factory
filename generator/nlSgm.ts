@@ -165,8 +165,8 @@ const WIN: readonly [number, number] = [2.05, 2.98];
 function groups(spans: ReadonlyArray<readonly [number, number]>): Array<[number, number]> {
   const out: Array<[number, number]> = [];
   for (const [a, e] of spans) {
-    const last = out[out.length - 1];
-    if (last && a - last[1] < 0.5) last[1] = e;
+    const last = out.length ? out[out.length - 1] : undefined;
+    if (last && a - last[1] < 0.5) out[out.length - 1] = [last[0], e];
     else out.push([a, e]);
   }
   return out;

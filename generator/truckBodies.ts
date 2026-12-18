@@ -168,7 +168,7 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
   let tankStart = 1e9;
   if (c.tanks !== "none") {
     const free = freeOf(lastAxle, cab.steps - 0.04, zones).filter(([a, b]) => b - a > 0.6).sort((a, b) => b[1] - a[1]);
-    const run = free[0];
+    const run = free.length ? free[0] : undefined;
     if (run) {
       const [a, b] = [Math.max(run[0] + 0.05, run[1] - 1.65), run[1] - 0.05];
       tankStart = a;

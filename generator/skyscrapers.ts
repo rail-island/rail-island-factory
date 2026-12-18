@@ -146,7 +146,9 @@ class TowerMesh extends MeshBuilder {
       }
     }
     super(pal);
-    [this.height, this.plan] = SIZES[p.size!]!;
+    const size = SIZES[p.size!]!;
+    this.height = size[0];
+    this.plan = size[1];
     this.choices = p;
   }
 
@@ -803,7 +805,7 @@ function terracedLayout(m: TowerMesh) {
   const setback = 3 + k;
   const width = 12 * k + (count - 1) * setback;
   const mastHeight = m.height * 0.12;
-  const storeys = split(m.floors(3.6, 5 + count + 1.2 + mastHeight, count), count === 5 ? [8, 7, 7, 6, 4] : Array(count).fill(1));
+  const storeys = split(m.floors(3.6, 5 + count + 1.2 + mastHeight, count), count === 5 ? [8, 7, 7, 6, 4] : new Array<number>(count).fill(1));
   let level = 5;
   const steps: Array<[number, number, number, number, number]> = storeys.map((floors, i) => {
     const top = level + floors * 3.6 + 0.2;

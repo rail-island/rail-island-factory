@@ -335,7 +335,7 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
       else t.singleArm(t.fx(4.3), t.fx(4.85), 1, t.fy(3.4), TRAM_WIRE);
     }));
     const boxes = t3RoofBoxes(F);
-    const one = (b: (typeof boxes)[number]) => t.roofBox(b.mat, b.x[0], b.x[1], b.y[0], b.y[1], b.half, ...(b.chamfer === undefined ? [] : [b.chamfer]));
+    const one = (b: (typeof boxes)[number]) => t.roofBox(b.mat, b.x[0], b.x[1], b.y[0], b.y[1], b.half, b.chamfer);
     for (const b of boxes.filter((b) => b.name !== "vent")) m.scope(b.name, () => one(b));
     m.scope("vents", () => boxes.filter((b) => b.name === "vent").forEach(one));
   });

@@ -241,7 +241,7 @@ function carLod(unit: PendolinoUnit, off: number, T: (x: number) => number, sect
     y0: 0.8, main: 0,
     ...(L.cab ? { frontWindows: [{ u: [fz(28), fz(2)], y: [H - 2.9, H - 1.9], mat: LOD_GLASS }] } : {}),
   });
-  const inSection = <P extends LodPart>(q: P): P => (section === undefined ? q : { ...q, section });
+  const inSection = (q: LodPart): LodPart => (section === undefined ? q : { ...q, section });
   const parts: LodPart[] = [
     ...bogieParts(L.bogies.map((x) => [X(x), 2.0, ...(section !== undefined ? [section] : [])] as unknown as readonly [number, number, number?]), 0.8),
     ...skirtParts((body.bottom ?? []).map(([b, y]): Pt => [T(b - off), y]).sort((q, r) => q[0] - r[0]), 0.8, HALF - 0.02, "teal").map(inSection),

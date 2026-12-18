@@ -306,11 +306,18 @@ export class MeshCore {
    * rotation (a cyclic permutation of the axes), so winding stays outward.
    */
   protected frame: (p: Vec3) => Vec3 = (p) => p;
+  /** Inside mirroredX: triangles wound the other way. */
+  private flipWinding = false;
 
   private readonly lodScopes: Array<{ path: string[]; ids: number[] }> = [{ path: [], ids: [] }];
   private lodScope = 0;
 
   constructor(protected readonly palette: Record<string, MaterialSpec>) {}
+
+  /** The palette the builder draws with. */
+  materials(): Record<string, MaterialSpec> {
+    return this.palette;
+  }
 
   /**
    * What of the model the game may move (rig.ts): its steered wheels, sections
@@ -400,6 +407,22 @@ export class MeshCore {
       return fn();
     } finally {
       this.frame = outer;
+    }
+  }
+
+  /**
+   * Draws `fn` mirrored in x (a design's `side` parameter): every point's x negated
+   * and every triangle wound the other way, so its faces still turn outward.
+   */
+  mirroredX<T>(fn: () => T): T {
+    const outer = this.frame;
+    this.frame = ([x, y, z]) => outer([-x, y, z]);
+    this.flipWinding = !this.flipWinding;
+    try {
+      return fn();
+    } finally {
+      this.frame = outer;
+      this.flipWinding = !this.flipWinding;
     }
   }
 
@@ -740,6 +763,7 @@ export class MeshCore {
 
   tri(mat: string, a: Vec3, b: Vec3, c: Vec3): void {
     if (!this.palette[mat]) throw new Error(`unknown material "${mat}"`);
+    if (this.flipWinding) [b, c] = [c, b];
     [a, b, c] = [this.frame(a), this.frame(b), this.frame(c)];
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
     const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];

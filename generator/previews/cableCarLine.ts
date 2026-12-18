@@ -87,7 +87,7 @@ type Pose = { d: number; strand: 1 | -1; turn: { end: "A" | "B"; t: number } | n
 function posesAt(clock: number, length: number, speed: number, count: number, stop: number): Pose[] {
   if (count >= 3) {
     const loop = 2 * length + 2 * TURN_ARC;
-    return Array.from({ length: count }, (_, i) => {
+    return Array.from({ length: count }, (_, i): Pose => {
       const u = mod(clock * speed + (i * loop) / count, loop);
       if (u < length) return { d: u, strand: 1, turn: null };
       if (u < length + TURN_ARC) return { d: length, strand: 1, turn: { end: "B", t: (u - length) / TURN_ARC } };
@@ -98,7 +98,7 @@ function posesAt(clock: number, length: number, speed: number, count: number, st
   const leg = length - 2 * stop;
   const travel = leg / speed;
   const period = 2 * (travel + DWELL);
-  return Array.from({ length: count }, (_, i) => {
+  return Array.from({ length: count }, (_, i): Pose => {
     const strand: 1 | -1 = i === 0 ? 1 : -1;
     const p = mod(clock + (i * period) / count, period);
     let f: number;

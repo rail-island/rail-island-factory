@@ -14,6 +14,7 @@ import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { noseEnd, type UnitEnd } from "./lodUnits.ts";
 import { LOD_GLASS, type LodBand } from "./lodKit.ts";
 import { buildCache } from "./buildCaches.ts";
+import { NATIVE } from "./nativeTarget.ts";
 
 /** A rounded rectangle on the face: lateral span (viewer's right positive, seen from ahead), heights, corner radius. */
 export interface FaceRect {
@@ -266,13 +267,8 @@ function cached<T>(cache: Map<string, T>, key: string, make: () => T): T {
   return v;
 }
 
-/** Draws a cab face on end e (+1 the +X end), its tip at model x e * xTip, joined to the body's section `half`. */
-export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: number, half: Pt[], p: FacePaint): void {
-  const n = new CabNose(m, {
-    ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
-    base: p.face[0]?.[2] ?? p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), capTop: p.roof, capBottom: p.skirt,
-    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
-  });
+/** drawCabFace's skin in JS: drawn once per face and paint into a recorder, then replayed (the C++ draws it directly). */
+function drawCachedSkin(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: number, half: Pt[], p: FacePaint, n: CabNose): void {
   const id = faceId(f);
   const skin = cached(SKINS, `${id}|${skinKey([e, xTip, half, p])}`, () => {
     const shared = cached(SCANS, `${id}|${skinKey([half, p])}`, (): NoseScan => ({ memo: new Map(), scanCols: new Map() }));
@@ -297,6 +293,17 @@ export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: n
     return rec;
   });
   m.scope("skin", () => { for (const [name, list] of skin) m.scope(name, () => { for (const [mat, pts, normal] of list) m.facets(mat, pts, normal); }); });
+}
+
+/** Draws a cab face on end e (+1 the +X end), its tip at model x e * xTip, joined to the body's section `half`. */
+export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: number, half: Pt[], p: FacePaint): void {
+  const n = new CabNose(m, {
+    ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
+    base: p.face[0]?.[2] ?? p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), capTop: p.roof, capBottom: p.skirt,
+    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
+  });
+  if (NATIVE) m.scope("skin", () => new CabNose(m, { ...n.s, shared: { memo: new Map(), scanCols: new Map() } }).draw());
+  else drawCachedSkin(m, f, e, xTip, half, p, n);
   const g = f.gangway;
   if (g)
     m.scope("gangway door", () => {

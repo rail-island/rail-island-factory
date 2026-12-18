@@ -23,7 +23,7 @@ import { MeshBuilder } from "./meshBuilder.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { sideDecal, sideLettering, sidePanel, type SliceBody } from "./sliceBody.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import { buildSeries, buildSeriesLod, drawSeriesCar, SERIES_GAP, seriesCarLod, seriesCarPalette, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
+import { buildSeries, buildSeriesLod, drawSeriesCar, SERIES_GAP, seriesCarLod, seriesCarPalette, mergePalettes, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import { c } from "./seriesHelpers.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
@@ -328,7 +328,7 @@ const BELLOWS: Array<[number, number]> = [[-0.8, 0.6], [0.8, 0.6], [0.8, 3.2], [
 const MAX_BEND = 10;
 const KEY = "cd";
 
-const trainPalette = () => Object.assign({}, ...Object.values(SERIES).map((s) => seriesCarPalette(s, KEY)));
+const trainPalette = () => mergePalettes(Object.values(SERIES).map((s) => seriesCarPalette(s, KEY)));
 
 function drawTrain(n: number): MeshBuilder {
   const m = new MeshBuilder(trainPalette());

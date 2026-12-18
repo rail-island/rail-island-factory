@@ -430,7 +430,8 @@ function grilles(m: MeshBuilder, sp: ShellSpec): void {
         const at = onSide(sp, sd);
         const n: Vec3 = [0, 0, sd];
         const turn = (q: Ring): Ring => (sd > 0 ? q : [...q].reverse());
-        for (const [name, g, pitch] of [["radiator grille", GRILLE, 0.075], ["louvre", LOUVRE, 0.065]] as const)
+        const panels: ReadonlyArray<readonly [string, typeof GRILLE, number]> = [["radiator grille", GRILLE, 0.075], ["louvre", LOUVRE, 0.065]];
+        for (const [name, g, pitch] of panels)
           m.scope(name, () => {
             surfacePanel(m, "louvre", at, n, roundRect(g.x[0], g.x[1], g.y[0], g.y[1], 0.02), -0.004, 0.012, [], [SILL]);
             const slats: Ring[] = [];

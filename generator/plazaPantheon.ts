@@ -176,7 +176,8 @@ function rotunda(m: MeshBuilder): void {
         y = ys;
         p.push([r, y, "stucco"]);
       }
-      p[p.length - 1]![2] = "lead";
+      const eave = p[p.length - 1]!;
+      p[p.length - 1] = [eave[0], eave[1], "lead"];
       // the dome
       const rows = 14;
       for (let i = 1; i <= rows; i++) {

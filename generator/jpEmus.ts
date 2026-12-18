@@ -744,9 +744,11 @@ function hkFittings(m: MeshBuilder, b: HkBody, X: (d: number) => number, car: { 
   const [w0, w1] = HANKYU9000.windows[0]!;
   m.scope("window frames", () => {
     // the bright aluminium frames round every window
-    for (const sd of [1, -1]) for (const [a, e] of rows)
-      for (const [p, q, y0, y1] of [[a, e, w0, w0 + 0.05], [a, e, w1 - 0.05, w1], [a, a + 0.05, w0 + 0.05, w1 - 0.05], [e - 0.05, e, w0 + 0.05, w1 - 0.05], ...(e - a > 2 ? [[(a + e) / 2 - 0.025, (a + e) / 2 + 0.025, w0 + 0.05, w1 - 0.05]] : [])] as const)
-        hkPanel(m, b, X, sd, "frameW", p, q, y0, y1, 0.016, 0.006);
+    for (const sd of [1, -1]) for (const [a, e] of rows) {
+      const bars: Array<readonly [number, number, number, number]> = [[a, e, w0, w0 + 0.05], [a, e, w1 - 0.05, w1], [a, a + 0.05, w0 + 0.05, w1 - 0.05], [e - 0.05, e, w0 + 0.05, w1 - 0.05]];
+      if (e - a > 2) bars.push([(a + e) / 2 - 0.025, (a + e) / 2 + 0.025, w0 + 0.05, w1 - 0.05]);
+      for (const [p, q, y0, y1] of bars) hkPanel(m, b, X, sd, "frameW", p, q, y0, y1, 0.016, 0.006);
+    }
   });
   m.scope("destination boards", () => {
     // the small LED boards under the eaves over the window behind the middle door

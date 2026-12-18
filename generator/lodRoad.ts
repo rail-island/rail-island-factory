@@ -61,8 +61,8 @@ function layers(breaks: number[], kinks: Set<number>, at: (ym: number) => string
   for (let i = 1; i < breaks.length; i++) {
     const [ya, yb] = [breaks[i - 1]!, breaks[i]!];
     const mat = at((ya + yb) / 2);
-    const last = out[out.length - 1];
-    if (last && last[2] === mat && !kinks.has(ya)) last[1] = yb;
+    const last = out.length ? out[out.length - 1] : undefined;
+    if (last && last[2] === mat && !kinks.has(ya)) out[out.length - 1] = [last[0], yb, mat];
     else out.push([ya, yb, mat]);
   }
   return out;
@@ -376,11 +376,10 @@ export function busLod(spec: Omit<BusSpec, "fittings">, notes: BusLodNotes): Mes
     const rects: RoadRect[] = [];
     for (const s of [-1, 1]) {
       // the window band: the side glass and the doors at its height joined into stretches, less what hides it
-      const mine = <T extends { s: number; x: [number, number] }>(r: T) => r.s === s && r.x[1] > lo && r.x[0] < hi;
-      const glass = notes.glass.filter(mine);
+      const glass = notes.glass.filter((r) => r.s === s && r.x[1] > lo && r.x[0] < hi);
       if (!glass.length) continue;
       const gy = glass.reduce((a, g) => (g.x[1] - g.x[0] > a.x[1] - a.x[0] ? g : a)).y;
-      const doors = notes.doors.filter(mine);
+      const doors = notes.doors.filter((r) => r.s === s && r.x[1] > lo && r.x[0] < hi);
       let runs: Array<[number, number]> = windowBands([...glass, ...doors].map((g) => ({ u: g.x, y: gy })), 0.8).map((w) => [Math.max(w.u[0], lo + 0.1), Math.min(w.u[1], hi - 0.1)]);
       for (const c of notes.covers.filter((c) => c.s === s)) runs = runs.flatMap((r) => subtract([r], c.x));
       // on a dark band the glass does not show from afar

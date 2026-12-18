@@ -149,9 +149,33 @@ const stations = (v: Volume): number[] =>
     .filter((x) => x >= v.plan[0]![0] - 1e-9 && x <= v.plan[v.plan.length - 1]![0] + 1e-9)
     .sort((a, b) => a - b);
 
+/** Where lodClassic.ts's coach LOD takes a builder's kit calls instead of their drawing (recordingCoachCalls). */
+export interface CoachRecorder {
+  volume: (c: Coach, v: Volume) => void;
+  window: (c: Coach, v: Volume, s: number, b: Box, end: boolean) => void;
+  door: (c: Coach, v: Volume, s: number, b: Box, paint: string, end: boolean) => void;
+  bogie: (c: Coach, xc: number, wb: number, r: number, top: number) => void;
+  axle: (c: Coach, xa: number, r: number, sole: number) => void;
+}
+let recorder: CoachRecorder | null = null;
+
+/** Runs `fn` (synchronously) with every coach's volume, window, door, bogie and axle call going to `r`, not drawn. */
+export function recordingCoachCalls(r: CoachRecorder, fn: () => void): void {
+  const saved = recorder;
+  recorder = r;
+  try {
+    fn();
+  } finally {
+    recorder = saved;
+  }
+}
+
 export class Coach {
-  readonly m: MeshBuilder;
-  /** A coach drawing into its own builder, or into `m` (another car of the same articulated set). */
+  /**
+   * A coach drawing into its own builder, or into `m` (another car of the same
+   * articulated set); `drawingInto` alone swaps it, for a mechanism's sample.
+   */
+  m: MeshBuilder;
   /** True while a door's leaves are drawn: their lights are no cabin windows. */
   private onLeaf = false;
   /** True while `window` lays its glass, which it shows on the cabin's wall itself. */
@@ -163,13 +187,12 @@ export class Coach {
 
   /** Runs `fn` with this coach drawing into `mm` (a mechanism's scratch builder). */
   private drawingInto<T>(mm: MeshBuilder, fn: () => T): T {
-    const self = this as { m: MeshBuilder };
-    const old = self.m;
-    self.m = mm;
+    const old = this.m;
+    this.m = mm;
     try {
       return fn();
     } finally {
-      self.m = old;
+      this.m = old;
     }
   }
 
@@ -189,6 +212,7 @@ export class Coach {
    * with the panels laid over those stations).
    */
   volume(v: Volume): void {
+    if (recorder) return recorder.volume(this, v);
     const m = this.m;
     const hw0 = halfWidth(v);
     const opens = v.openings ?? [];
@@ -440,6 +464,7 @@ export class Coach {
 
   /** A framed window: the frame over the whole box, the glass inset by `fw`. */
   window(v: Volume, s: number, b: Box, opts: { frame?: string; glass?: string; fw?: number; end?: boolean; sash?: number; depth?: number; round?: number } = {}): void {
+    if (recorder) return recorder.window(this, v, s, b, !!opts.end);
     const fw = opts.fw ?? 0.06;
     // `round`: the frame's corner radius on a side window (the glass's follows it, fw in)
     const r = opts.end ? undefined : opts.round;
@@ -490,6 +515,7 @@ export class Coach {
     paint: string,
     opts: { end?: boolean; seam?: number; opens?: DoorMotion; leafWork?: (clip: (bb: Box) => Box | null) => void; leafPaint?: (bb: Box) => void; fromHigh?: boolean } = {},
   ): void {
+    if (recorder) return recorder.door(this, v, s, b, paint, !!opts.end);
     const sw = opts.seam ?? 0.025;
     const draw = (mat: string, bb: Box, proud: number, depth = 0.04) =>
       opts.end ? this.endPanel(v, mat, s, bb, proud, depth) : this.sidePanel(v, mat, s, bb, proud, depth);
@@ -608,6 +634,7 @@ export class Coach {
    * frames with coil springs, and a bolster up to `top`.
    */
   bogie(xc: number, wb: number, r: number, top: number): void {
+    if (recorder) return recorder.bogie(this, xc, wb, r, top);
     this.m.bogie(() => this.bogieGeometry(xc, wb, r, top));
   }
 
@@ -653,6 +680,7 @@ export class Coach {
    * in W-irons (axle guards) under the solebar at `sole`, and a leaf spring.
    */
   axle(xa: number, r: number, sole: number): void {
+    if (recorder) return recorder.axle(this, xa, r, sole);
     const m = this.m;
     const ay = r * Math.cos(Math.PI / 24);
     const x = this.X(xa);

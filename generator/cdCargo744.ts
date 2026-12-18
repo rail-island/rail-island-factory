@@ -33,7 +33,7 @@
 
 import { MeshBuilder, ngon, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import type { ProceduralDesign } from "./design.ts";
+import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { block, side } from "./vehicleParts.ts";
 import { DIESEL_LOCO_CATALOG, runningNumber, type Band } from "./cd163.ts";
 import { bogie, buffers, onEnd, onSide, rect, roundRect, shell, surfaceDecal, surfacePanel } from "./czElectricKit.ts";
@@ -461,7 +461,7 @@ export function cdCargo744(): MeshBuilder {
 }
 
 /** The distant model (docs/models/lod.md, lodLocos.ts): the hoods, the cab with its windows, the frame and the gear. */
-export function cdCargo744Lod(_params?: unknown, budget = 100): MeshBuilder {
+export function cdCargo744Lod(_params?: ParamValues, budget = 100): MeshBuilder {
   const { shortHood, longHood, cab: cabSpec } = specs();
   const cb = boxLod(cabSpec, {
     endWindows: screen(0.03, 1.0, ...WINDOW_Y),

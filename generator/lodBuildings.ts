@@ -247,13 +247,6 @@ export function lodHip(m: MeshBuilder, g: Omit<LodPitched, "axis" | "gable" | "g
 /** A part: `rank` undefined for what the building is made of, else optional (lowest rank gives way first). */
 export const part = (draw: (m: MeshBuilder) => void, rank?: number): LodPart => (rank === undefined ? { draw } : { draw, optional: rank });
 
-/** Draws into `m` mirrored in x when mx is -1 (a design's `side` parameter). */
-export function mirror(m: MeshBuilder, mx: 1 | -1): MeshBuilder {
-  if (mx === 1) return m;
-  const f = (p: Vec3): Vec3 => [-p[0], p[1], p[2]];
-  return { tri: (mat: string, a: Vec3, b: Vec3, c: Vec3) => m.tri(mat, f(a), f(c), f(b)) } as unknown as MeshBuilder;
-}
-
 export function fit(palette: Record<string, MaterialSpec>, parts: LodPart[], budget = BUDGET, mx: 1 | -1 = 1): MeshBuilder {
-  return fitParts(palette, parts.map((p) => ({ ...p, draw: (m: MeshBuilder) => p.draw(mirror(m, mx)) })), budget);
+  return fitParts(palette, parts.map((p) => ({ ...p, draw: (m: MeshBuilder) => (mx === 1 ? p.draw(m) : m.mirroredX(() => p.draw(m))) })), budget);
 }

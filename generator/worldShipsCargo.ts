@@ -21,7 +21,7 @@ const rod = (a: [number, number, number], b: [number, number, number], r: number
  * step each.
  */
 function cargo(floor: number, items: Item[], commodities: readonly string[] = CONTAINER_COMMODITIES, stepOf?: readonly number[]): Item {
-  const us = items.flatMap((it) => ("u" in it && Array.isArray(it.u) ? [it.u[0] as number, it.u[1] as number] : []));
+  const us = items.flatMap((it) => ("u" in it && typeof it.u !== "number" ? [it.u[0], it.u[1]] : []));
   return { k: "load", commodities, u: (Math.min(...us) + Math.max(...us)) / 2, floor, items, ...(stepOf ? { stepOf } : {}) };
 }
 

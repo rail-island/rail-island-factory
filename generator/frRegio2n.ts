@@ -37,7 +37,7 @@ import { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
 import {
-  buildSeries, buildSeriesLod, drawSeriesCar, drawSeriesJointBogie, SERIES_GAP, seriesCarLod, seriesCarPalette,
+  buildSeries, buildSeriesLod, drawSeriesCar, drawSeriesJointBogie, SERIES_GAP, seriesCarLod, seriesCarPalette, mergePalettes,
   type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries,
 } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
@@ -497,7 +497,7 @@ function trainLod(key: string, n: number): MeshBuilder {
     const { s, end } = seriesOf(slot.kind);
     return seriesCarLod(s, key, { end, cx: (slot.lo + slot.hi) / 2, turned: slot.turned, section: k });
   });
-  const palette = Object.assign({}, ...(["dEnd", "dMid", "sMid", "sEnd"] as const).map((kd) => seriesCarPalette(seriesOf(kd).s, key)));
+  const palette = mergePalettes((["dEnd", "dMid", "sMid", "sEnd"] as const).map((kd) => seriesCarPalette(seriesOf(kd).s, key)));
   const sections: LodSections = {
     pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, HINGE_Y, 0])),
     joints: slots.slice(0, -1).map((slot, i) => ({ sections: [i, i + 1] as [number, number], front: slot.lo + SERIES_GAP, rear: slots[i + 1]!.hi - SERIES_GAP, profile: BELLOWS })),
@@ -530,7 +530,7 @@ export function sncfRegio2n(v?: ParamValues): MeshBuilder {
     const kind = LONE[p.unit!]!;
     return buildSeries(seriesOf(kind).s, KIT_PARAMS, loneValues(kind, key));
   }
-  const palette = Object.assign({}, ...(["dEnd", "dMid", "sMid", "sEnd"] as const).map((kd) => seriesCarPalette(seriesOf(kd).s, key)));
+  const palette = mergePalettes((["dEnd", "dMid", "sMid", "sEnd"] as const).map((kd) => seriesCarPalette(seriesOf(kd).s, key)));
   return drawTrain(new MeshBuilder(palette), key, Number(p.cars));
 }
 

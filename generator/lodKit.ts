@@ -37,18 +37,19 @@ export function lodBands(bands: readonly LodBand[], y0: number, y1: number): Lod
     const lo = Math.max(a, y0);
     const hi = Math.min(b, y1);
     if (hi <= lo + 1e-9) continue;
-    const last = out[out.length - 1];
-    if (last && last[2] === mat) last[1] = hi;
+    const last = out.length ? out[out.length - 1] : undefined;
+    if (last && last[2] === mat) out[out.length - 1] = [last[0], hi, mat];
     else out.push([last ? last[1] : y0, hi, mat]);
   }
   if (!out.length) throw new Error("no band between the heights");
-  out[out.length - 1]![1] = y1;
+  const top = out[out.length - 1]!;
+  out[out.length - 1] = [top[0], y1, top[2]];
   return out;
 }
 
 /** `bands` with band i painted over by its thicker neighbour. */
 export function mergeBand(bands: readonly LodBand[], i: number): LodBand[] {
-  const t = (k: number) => (bands[k] ? bands[k]![1] - bands[k]![0] : -1);
+  const t = (k: number) => (k >= 0 && k < bands.length ? bands[k]![1] - bands[k]![0] : -1);
   const into = t(i - 1) >= t(i + 1) ? i - 1 : i + 1;
   const out = bands.map((b, k): LodBand => (k === i ? [b[0], b[1], bands[into]![2]] : b));
   return lodBands(out, out[0]![0], out[out.length - 1]![1]);
@@ -264,8 +265,8 @@ function cells(base: string, regions: ReadonlyArray<readonly [number, number, st
     const mid = a === null ? (b ?? 0) - 1e3 : b === null ? a + 1e3 : (a + b) / 2;
     let mat = base;
     for (const [r0, r1, rm] of regions) if (mid > r0 && mid < r1) mat = rm;
-    const last = out[out.length - 1];
-    if (last && last[2] === mat) last[1] = b;
+    const last = out.length ? out[out.length - 1] : undefined;
+    if (last && last[2] === mat) out[out.length - 1] = [last[0], b, mat];
     else out.push([a, b, mat]);
   }
   return out;
@@ -279,8 +280,8 @@ function layers(hs: number[], kinks: Set<number>, at: (y0: number, y1: number) =
   for (let i = 1; i < hs.length; i++) {
     const [y0, y1] = [hs[i - 1]!, hs[i]!];
     const c = at(y0, y1);
-    const last = out[out.length - 1];
-    if (last && !kinks.has(y0) && sameCells(last[2], c)) last[1] = y1;
+    const last = out.length ? out[out.length - 1] : undefined;
+    if (last && !kinks.has(y0) && sameCells(last[2], c)) out[out.length - 1] = [last[0], y1, last[2]];
     else out.push([y0, y1, c]);
   }
   return out;
@@ -538,7 +539,7 @@ function leastVisibleBand(shells: readonly GeneralShell[]): (() => GeneralShell[
     const eave = Math.max(...sh.hw.filter(([, w]) => w >= wmax - 0.02).map(([y]) => y));
     const roofBand = (bands: readonly LodBand[], i: number) => bands.length > 1 && i === bands.length - 1 && bands[i]![1] >= crown - 1e-6 && bands[i]![0] >= eave - 0.15;
     const intoRoof = (bands: readonly LodBand[], i: number) => {
-      const t = (k: number) => (bands[k] ? bands[k]![1] - bands[k]![0] : -1);
+      const t = (k: number) => (k >= 0 && k < bands.length ? bands[k]![1] - bands[k]![0] : -1);
       return roofBand(bands, t(i - 1) >= t(i + 1) ? i - 1 : i + 1);
     };
     const visible = (bands: readonly LodBand[], i: number) => bands.length > 1 && !roofBand(bands, i) && !intoRoof(bands, i);

@@ -1073,8 +1073,8 @@ export function buildP42(l: P42Livery): MeshBuilder {
           if (y1 - y0 < 1e-6) continue;
           const ym = (y0 + y1) / 2;
           const mt = ym < P42_A ? l.skirt : ym < P42_CREASE ? sideMat(ym) : l.band;
-          const last = out[out.length - 1];
-          if (last && last[2] === mt) last[1] = y1;
+          const last = out.length ? out[out.length - 1] : undefined;
+          if (last && last[2] === mt) out[out.length - 1] = [last[0], y1, mt];
           else out.push([y0, y1, mt]);
         }
         return out;

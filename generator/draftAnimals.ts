@@ -361,12 +361,13 @@ const Z: Vec3 = [0, 0, 1];
 const Y: Vec3 = [0, 1, 0];
 const X: Vec3 = [1, 0, 0];
 
-function triOut(out: Vec3[], sum: Vec3, a: Vec3, b: Vec3, c: Vec3, inside: Vec3): void {
+/** Pushes the triangle turned out from `inside` and returns `sum` with its normal added. */
+function triOut(out: Vec3[], sum: Vec3, a: Vec3, b: Vec3, c: Vec3, inside: Vec3): Vec3 {
   const n = cross(sub(b, a), sub(c, a));
   const outward = dot(n, sub(mean([a, b, c]), inside)) >= 0;
   out.push(...(outward ? [a, b, c] : [a, c, b]));
   const k = outward ? 1 : -1;
-  for (let i = 0; i < 3; i++) sum[i] += k * n[i]!;
+  return [sum[0] + k * n[0], sum[1] + k * n[1], sum[2] + k * n[2]];
 }
 
 /** A skin through closed rings of equal size, every face turned out from the rings' axis; the end rings capped unless asked not to. */
@@ -376,20 +377,20 @@ function skin(m: MeshBuilder, mat: string, rings: readonly Vec3[][], caps: { sta
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n;
     const pts: Vec3[] = [];
-    const sum: Vec3 = [0, 0, 0];
+    let sum: Vec3 = [0, 0, 0];
     for (let r = 0; r + 1 < rings.length; r++) {
       const [a, b] = [rings[r]!, rings[r + 1]!];
       const inside = mean([centres[r]!, centres[r + 1]!]);
-      triOut(pts, sum, a[i]!, a[j]!, b[j]!, inside);
-      triOut(pts, sum, a[i]!, b[j]!, b[i]!, inside);
+      sum = triOut(pts, sum, a[i]!, a[j]!, b[j]!, inside);
+      sum = triOut(pts, sum, a[i]!, b[j]!, b[i]!, inside);
     }
     m.facets(mat, pts, sum);
   }
   const capOf = (ring: Vec3[], c: Vec3, toward: Vec3) => {
     const inside = add(c, mul(sub(toward, c), 0.5));
     const pts: Vec3[] = [];
-    const sum: Vec3 = [0, 0, 0];
-    for (let i = 0; i < ring.length; i++) triOut(pts, sum, c, ring[i]!, ring[(i + 1) % ring.length]!, inside);
+    let sum: Vec3 = [0, 0, 0];
+    for (let i = 0; i < ring.length; i++) sum = triOut(pts, sum, c, ring[i]!, ring[(i + 1) % ring.length]!, inside);
     m.facets(mat, pts, sub(c, toward));
   };
   if (caps.start !== false && rings.length > 1) capOf(rings[0]!, centres[0]!, centres[1]!);
@@ -611,8 +612,8 @@ function blob(m: MeshBuilder, mat: string, c: Vec3, ax: readonly [Vec3, Vec3, Ve
   for (const [k, rr] of [[-1, rings[0]!], [1, rings[rings.length - 1]!]] as const) {
     const pole = add(c, mul(ax[0], k * r[0]));
     const pts: Vec3[] = [];
-    const sum: Vec3 = [0, 0, 0];
-    for (let i = 0; i < n; i++) triOut(pts, sum, pole, rr[i]!, rr[(i + 1) % n]!, c);
+    let sum: Vec3 = [0, 0, 0];
+    for (let i = 0; i < n; i++) sum = triOut(pts, sum, pole, rr[i]!, rr[(i + 1) % n]!, c);
     m.facets(mat, pts, mul(ax[0], k));
   }
 }

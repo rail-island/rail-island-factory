@@ -33,7 +33,7 @@ export interface LocoSpec {
   /** Source x of the front and rear buffer heads; the model is centred between them. */
   heads: [number, number];
   /** `n`: facets round the boiler (20 by default). */
-  boiler?: { x0: number; x1: number; y: number; r: number; smokebox: number; bands?: number[]; band?: string; n?: number };
+  boiler?: { x0: number; x1: number; y: number; r: number; smokebox: number; bands?: number[]; band?: string; paint?: string; n?: number };
   /** The chimney; `base` is where it starts when there is no boiler (a streamlined casing); `mat` its paint in the low level of detail (the smokebox's by default). */
   chimney?: { x: number; top: number; r: number; base?: number; mat?: string };
   domes?: Array<{ x: number; top: number; r: number; len?: number; mat?: string }>;
@@ -154,7 +154,11 @@ export function turningUnits(spec: LocoSpec): LocoUnit[] {
     for (let k = 1; k < engines.length; k++) {
       const a = engines[k - 1]!.frame!;
       const b = engines[k]!.frame!;
-      if (a[1] > b[0]) a[1] = b[0] = (a[1] + b[0]) / 2;
+      if (a[1] > b[0]) {
+        const mid = (a[1] + b[0]) / 2;
+        engines[k - 1]!.frame = [a[0], mid];
+        engines[k]!.frame = [mid, b[1]];
+      }
     }
     for (const u of engines) if (u.frame![1] - u.frame![0] < 0.1) delete u.frame;
   }

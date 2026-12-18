@@ -134,7 +134,7 @@ function cornerSkin(m: MeshBuilder, mat: string, x0: number, lo: Level, hi: Leve
   const b = planRing(x0, hi);
   for (const s of [-1, 1]) {
     // the corner's points from the flat front to the flat side, and its centre
-    const idx = s < 0 ? [...Array(n).keys()] : [...Array(n).keys()].map((i) => a.length - 1 - i);
+    const idx = s < 0 ? Array.from({ length: n }, (_, i) => i) : Array.from({ length: n }, (_, i) => a.length - 1 - i);
     const out = (l: Level, p: [number, number]): [number, number] => {
       const cx = l.xf - l.rf;
       const cz = s * (l.hw - l.rf);

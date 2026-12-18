@@ -218,6 +218,9 @@ export function layout(designs: readonly ProceduralDesign[], type: string, value
   if (!t) return { stood, params, block, ground: null };
   const groups = [...t.pools.map((x) => x.group), ...(t.centerpiece ? [t.centerpiece] : []), ...(t.ringPools ? [t.ringPools.center] : [])];
   const pools = candidates(designs, groups);
+  // the fill walk hands back the base candidate: its variant by its key (unique per design and shape)
+  const variantOf = new Map<string, Variant>();
+  for (const list of pools.values()) for (const v of list) variantOf.set(v.key, v);
   const fits = (f: blockType.Footprint): boolean => corners(f).every((c) => block.inside(c)) && !stood.some((s) => overlap(corners(s.print), corners(f)));
   const stand = (v: Variant, colours: Record<string, string>, print: blockType.Footprint): void => {
     stood.push({ v, values: { ...v.shape, ...colours }, print });
@@ -258,7 +261,7 @@ export function layout(designs: readonly ProceduralDesign[], type: string, value
           return far > at ? { skipTo: far, party: !!hit.v.party?.length } : false;
         }
         mine.push(stood.length);
-        stand(c as Variant, {}, print);
+        stand(variantOf.get(c.key)!, {}, print);
         return true;
       });
       placed.forEach((pl, i) => Object.assign(stood[mine[i]!]!.values, pl.colours));

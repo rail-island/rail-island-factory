@@ -308,7 +308,9 @@ function drawCar(c: Coach, unit: MdmotUnit, covered: readonly number[]): void {
   const L = LAYOUTS[unit];
   const m = c.m;
   const B = (x: number) => bOf(L.map, x);
-  const [body, ...noses] = volumesMdmot(L);
+  const vols = volumesMdmot(L);
+  const body = vols[0]!;
+  const noses = vols.slice(1);
   // the passenger doors open through doorways, so an open one shows the interior (doors.ts)
   body.openings = [1, -1].flatMap((s) => L.doors.filter((d) => !passengerDoorShut(d)).map((d) => c.doorOpening(s, sideBox(L.map, d.box), 0.025)));
   m.scope("body", () => {

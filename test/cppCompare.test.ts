@@ -1,6 +1,7 @@
-// The transpiled C++ trees against the TypeScript builds (tools/cpp-transpile/compare.ts):
-// every parameter combination at every level, positions, normals and colours compared
-// as Float32 bits. Needs a C++20 compiler (g++ or $CXX); skipped without one.
+// The transpiled C++ against the TypeScript builds (tools/cpp-transpile/compare.ts): the
+// trees at every parameter combination and level, and designs that once differed at their
+// defaults and two other combinations; positions, normals and colours compared as Float32
+// bits. Needs a C++20 compiler (g++ or $CXX); skipped without one.
 // Full suite only (vite.config.ts). Docs: docs/guide/cpp-transpiler.md.
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -23,3 +24,28 @@ it.skipIf(!hasCompiler)("builds every tree in C++ exactly as in TypeScript", asy
   process.env.CPP_ROUNDS = "0";
   expect(await compareDesigns(TREE_IDS, dir)).toBe(true);
 }, 600_000);
+
+// each found a difference between the languages once (docs/guide/cpp-transpiler.md, "What differs
+// from JavaScript"): a downcast that lost its fields, a WeakMap that outlived its build's arena,
+// a literal spreading a record, an absent optional array converted, an accented capital
+const REGRESSIONS = [
+  "proc-preview-block-houses",
+  "proc-preview-station-arch-shed",
+  "proc-building-hist-colosseum",
+  "proc-preview-airport-grass-field",
+  "proc-vehicle-vectron",
+  "proc-vehicle-addis-ababa-lrt",
+  "proc-vehicle-aec-mammoth-major",
+];
+
+it.skipIf(!hasCompiler)("builds the designs that once differed in C++ exactly as in TypeScript", async () => {
+  const dir = path.resolve(__dirname, "..", "export", "cpp-compare-regressions");
+  transpileDesigns(REGRESSIONS, dir);
+  process.env.CPP_ROUNDS = "0";
+  process.env.CPP_COMBOS = "3";
+  try {
+    expect(await compareDesigns(REGRESSIONS, dir)).toBe(true);
+  } finally {
+    delete process.env.CPP_COMBOS;
+  }
+}, 1_200_000);

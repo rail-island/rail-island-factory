@@ -320,7 +320,7 @@ export function coachBody(vols: readonly PlacedVolume[], o: CoachBodyOpts = {}):
  * much plan.
  */
 export function noseEnd(s: Pick<NoseSpec, "e" | "xTip" | "profile" | "half" | "corner" | "cornerDepth" | "cornerRatio" | "bulge" | "rows">, paint?: readonly LodBand[], windows?: readonly LodRect[]): UnitEnd {
-  const ys = [...new Set([...s.profile.map((p) => p[0]), ...s.half.map((p) => p[0]), ...s.corner.map((p) => p[0]), ...(s.cornerDepth ?? []).map((p) => p[0]), ...(Array.isArray(s.bulge) ? s.bulge.map((p) => p[0]) : [])])].filter((y) => y >= s.rows[0]! - 1e-9 && y <= s.rows[s.rows.length - 1]! + 1e-9).sort((a, b) => a - b);
+  const ys = [...new Set([...s.profile.map((p) => p[0]), ...s.half.map((p) => p[0]), ...s.corner.map((p) => p[0]), ...(s.cornerDepth ?? []).map((p) => p[0]), ...(s.bulge !== undefined && typeof s.bulge !== "number" ? s.bulge.map((p) => p[0]) : [])])].filter((y) => y >= s.rows[0]! - 1e-9 && y <= s.rows[s.rows.length - 1]! + 1e-9).sort((a, b) => a - b);
   const tip: Table = ys.map((y) => [y, Math.round(s.e * (s.xTip - lerp(s.profile, y)) * 1e4) / 1e4] as const);
   const setback: Table = ys.map((y) => {
     const hw = lerp(s.half, y), r = Math.min(lerp(s.corner, y), hw * 0.98), a = hw - r, b = bulgeAt(s.bulge, y);

@@ -162,9 +162,10 @@ function triangulate(poly: readonly Pt[]): Pt[] {
   let guard = 0;
   while (pts.length > 3 && guard++ < 500) {
     for (let i = 0; i < pts.length; i++) {
-      const a = pts[(i + pts.length - 1) % pts.length]!, b = pts[i]!, q = pts[(i + 1) % pts.length]!;
+      const ia = (i + pts.length - 1) % pts.length, iq = (i + 1) % pts.length;
+      const a = pts[ia]!, b = pts[i]!, q = pts[iq]!;
       if (cross(a, b, q) <= 1e-9) continue;
-      if (pts.some((p) => p !== a && p !== b && p !== q && cross(a, b, p) > 0 && cross(b, q, p) > 0 && cross(q, a, p) > 0)) continue;
+      if (pts.some((p, j) => j !== ia && j !== i && j !== iq && cross(a, b, p) > 0 && cross(b, q, p) > 0 && cross(q, a, p) > 0)) continue;
       out.push(a, b, q);
       pts.splice(i, 1);
       break;

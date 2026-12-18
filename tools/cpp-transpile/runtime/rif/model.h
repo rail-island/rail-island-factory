@@ -68,6 +68,8 @@ struct Design {
   /** The factory model id, e.g. "proc-tree-pine" (stored in the game's maps). */
   const char* id;
   const char* title;
+  /** The game picker's category ("Rail vehicles", "Ships", "Trees"), or "" for none. */
+  const char* category;
   const Param* params;
   uint32_t paramCount;
   /** Whether the design has a builder at each level (High and Low always do). */

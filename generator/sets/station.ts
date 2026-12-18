@@ -3116,8 +3116,8 @@ function glyphRects(ch: string): Array<[number, number, number, number]> {
       if (row[c] !== "#") { c++; continue; }
       let e = c;
       while (e + 1 < 3 && row[e + 1] === "#") e++;
-      const above = runs.find((q) => q[0] === c && q[2] === e - c + 1 && q[1] + q[3] === r);
-      if (above) above[3]++;
+      const ai = runs.findIndex((q) => q[0] === c && q[2] === e - c + 1 && q[1] + q[3] === r);
+      if (ai >= 0) { const q = runs[ai]!; runs[ai] = [q[0], q[1], q[2], q[3] + 1]; }
       else runs.push([c, r, e - c + 1, 1]);
       c = e + 1;
     }

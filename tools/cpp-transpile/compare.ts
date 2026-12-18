@@ -8,7 +8,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import os from "node:os";
+import { execFileSync, spawn } from "node:child_process";
 import { DESIGNS } from "../../generator/generate.ts";
 import { coverageCombinations, resolveParams } from "../../generator/design.ts";
 import type { MeshCore } from "../../generator/meshCore.ts";
@@ -31,7 +32,11 @@ interface Mesh {
 export function combinations(id: string): Array<Record<string, string>> {
   const d = DESIGNS.get(id)!;
   if (!d.params?.length) return [{}];
-  return coverageCombinations(d.params, d.finishParams ?? []).map((c) => resolveParams(d.params!, c));
+  const all = coverageCombinations(d.params, d.finishParams ?? []);
+  // CPP_COMBOS=n: the defaults (the first) and n - 1 others spread evenly, the same every run
+  const n = Number(process.env.CPP_COMBOS ?? 0);
+  const picked = n > 0 && all.length > n ? Array.from({ length: n }, (_, i) => all[Math.floor((i * all.length) / n)]!) : all;
+  return picked.map((c) => resolveParams(d.params!, c));
 }
 
 function jobsOf(ids: string[]): Job[] {
@@ -99,18 +104,53 @@ function diff(a: Mesh[], b: Mesh[]): string | null {
   return null;
 }
 
-/** Compiles the transpiled unit with the harness (g++ or $CXX), optimised as the game builds it. */
-export function compileHarness(dir: string): string {
+/**
+ * Compiles the transpiled parts with the harness (g++ or $CXX), optimised as the game
+ * builds it, a part per job in parallel; a part whose object is newer than it and than
+ * the headers is not compiled again.
+ */
+export async function compileHarness(dir: string): Promise<string> {
   const exe = path.join(dir, "compare_main");
   const cxx = process.env.CXX ?? "g++";
-  const flags = ["-std=c++20", "-O2", "-ffp-contract=off", "-fno-fast-math", "-Wall", "-Wextra", "-I", dir];
-  execFileSync(cxx, [...flags, "-o", exe, path.join(HERE, "harness", "compare_main.cpp"), path.join(dir, "models.cpp"), path.join(dir, "rif", "runtime.cpp"), path.join(dir, "rif", "jsmath.cpp")], { stdio: "inherit" });
+  const flags = ["-std=c++20", "-O2", "-ffp-contract=off", "-fno-fast-math", "-Wall", "-Wextra", "-Wno-misleading-indentation", "-I", dir];
+  const objDir = path.join(dir, "obj");
+  fs.mkdirSync(objDir, { recursive: true });
+  const mtime = (f: string) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0);
+  const headers = Math.max(mtime(path.join(dir, "models.h")), ...fs.readdirSync(path.join(dir, "rif")).filter((f) => f.endsWith(".h")).map((f) => mtime(path.join(dir, "rif", f))));
+  const sources = [
+    path.join(HERE, "harness", "compare_main.cpp"),
+    ...fs.readdirSync(dir).filter((f) => /^models.*\.cpp$/.test(f)).sort().map((f) => path.join(dir, f)),
+    path.join(dir, "rif", "runtime.cpp"),
+    path.join(dir, "rif", "jsmath.cpp"),
+  ];
+  const objects = sources.map((f) => path.join(objDir, `${path.basename(f, ".cpp")}.o`));
+  const todo = sources.map((_, i) => i).filter((i) => mtime(objects[i]!) <= Math.max(mtime(sources[i]!), headers));
+  const failed: string[] = [];
+  const jobs = Number(process.env.CPP_JOBS ?? os.availableParallelism());
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(jobs, todo.length) }, async () => {
+    while (next < todo.length) {
+      const i = todo[next++]!;
+      await new Promise<void>((done) => {
+        const p = spawn(cxx, [...flags, "-c", "-o", objects[i]!, sources[i]!], { stdio: "inherit" });
+        p.on("close", (code) => {
+          if (code !== 0) {
+            failed.push(path.basename(sources[i]!));
+            fs.rmSync(objects[i]!, { force: true });
+          }
+          done();
+        });
+      });
+    }
+  }));
+  if (failed.length) throw new Error(`C++ compilation failed: ${failed.join(", ")}`);
+  execFileSync(cxx, ["-o", exe, ...objects], { stdio: "inherit" });
   return exe;
 }
 
 export async function compareDesigns(ids: string[], dir: string): Promise<boolean> {
   const jobs = jobsOf(ids);
-  const exe = compileHarness(dir);
+  const exe = await compileHarness(dir);
   const jobsFile = path.join(dir, "jobs.txt");
   fs.writeFileSync(jobsFile, jobs.map((j) => `${j.id}\t${j.level}\t${Object.entries(j.values).map(([k, v]) => `${k}=${v}`).join(";")}`).join("\n") + "\n");
   const rounds = Number(process.env.CPP_ROUNDS ?? 5);

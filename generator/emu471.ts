@@ -694,7 +694,7 @@ function innerEnd(c: Coach, v: Volume, L: CarLayout, e: number, frame: boolean):
   const m = c.m;
   const wall = e > 0 ? L.length : 0;
   const face = wall + e * BELLOWS;
-  const X = c.X.bind(c);
+  const X = (x: number) => c.X(x);
   if (frame) m.scope("gangway", () => {
     const [a, b] = [X(wall) - e * 0.02, X(face)].sort((p, q) => p - q) as [number, number];
     // the bellows frame, x_dec columns 9..21 (z +-0.6 m before the width scale), rows 19..48

@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <cstddef>
 #include <cstdint>
@@ -183,6 +184,9 @@ inline bool operator==(Str a, Str b) {
 }
 inline bool operator!=(Str a, Str b) { return !(a == b); }
 inline bool operator<(Str a, Str b) { return a.view() < b.view(); }
+inline bool operator>(Str a, Str b) { return b.view() < a.view(); }
+inline bool operator<=(Str a, Str b) { return !(b.view() < a.view()); }
+inline bool operator>=(Str a, Str b) { return !(a.view() < b.view()); }
 
 /** A copy of `s` in the arena. */
 inline Str strOf(std::string_view s) {
@@ -297,6 +301,12 @@ inline bool truthy(Opt<T> o) { return o.has && truthy(o.v); }
 template <class S>
 struct Fn;
 
+/** Whether a parameter of type A passes for one of type B: the same, or a base class pointer cast down. */
+template <class A, class B>
+inline constexpr bool castsTo =
+    std::is_same_v<A, B> || (std::is_pointer_v<A> && std::is_pointer_v<B> &&
+                             std::is_base_of_v<std::remove_pointer_t<A>, std::remove_pointer_t<B>>);
+
 template <class R, class... A>
 struct Fn<R(A...)> {
   void* env = nullptr;
@@ -316,13 +326,40 @@ struct Fn<R(A...)> {
       if constexpr (std::is_empty_v<D> && std::is_default_constructible_v<D>) {
         (void)e;
         D d{};
-        return static_cast<R>(d(std::forward<A>(a)...));
+        return run(d, std::forward<A>(a)...);
       } else {
-        return static_cast<R>((*static_cast<D*>(e))(std::forward<A>(a)...));
+        return run(*static_cast<D*>(e), std::forward<A>(a)...);
       }
     };
   }
+  /**
+   * A function of other parameter types whose arguments these cast to: a generic
+   * callback of `MeshBuilder*` where `(m: this) => void` gives a `MeshCore*` (every
+   * MeshCore is built as a MeshBuilder).
+   */
+  template <class R2, class... B>
+    requires(sizeof...(B) == sizeof...(A) && !std::is_invocable_v<Fn<R2(B...)>&, A...> && (castsTo<A, B> && ...))
+  Fn(Fn<R2(B...)> f)
+      : Fn([f](A... a) -> R {
+          if constexpr (std::is_void_v<R>) f(static_cast<B>(a)...);
+          else return static_cast<R>(f(static_cast<B>(a)...));
+        }) {}
+
   R operator()(A... a) const { return call(env, std::forward<A>(a)...); }
+
+ private:
+  template <class D>
+  static R run(D& d, A... a) {
+    // a callback that returns nothing as a function of a value type (rif::Unit): that type's default
+    if constexpr (std::is_void_v<std::invoke_result_t<D&, A...>> && !std::is_void_v<R>) {
+      d(std::forward<A>(a)...);
+      return R{};
+    } else {
+      return static_cast<R>(d(std::forward<A>(a)...));
+    }
+  }
+
+ public:
   explicit operator bool() const { return call != nullptr; }
   bool operator==(const Fn& o) const { return env == o.env && call == o.call; }
 };
@@ -514,37 +551,74 @@ inline Arr<T>* splice(Arr<T>* a, double start, double count) {
   return r;
 }
 
-/** Calls `f(x, i)` or `f(x)`, whichever it takes (a JavaScript callback ignores what it does not name). */
-template <class F, class T>
-inline decltype(auto) callback(F& f, T& x, uint32_t i) {
-  if constexpr (std::is_invocable_v<F&, T&, double>) return f(x, double(i));
-  else return f(x);
+/** `a.splice(start, count, ...items)`: the removed elements; `items` go in their place. */
+template <class T>
+inline Arr<T>* spliceIns(Arr<T>* a, double start, double count, Arr<T>* items) {
+  uint32_t s = uint32_t(relIndex(a, start, 0));
+  auto* r = splice(a, start, count);
+  uint32_t n0 = a->n, m = items->n;
+  for (uint32_t i = 0; i < m; i++) a->push1(items->d[i]);  // room for the items
+  std::memmove(static_cast<void*>(a->d + s + m), a->d + s, sizeof(T) * (n0 - s));
+  if (m) std::memcpy(static_cast<void*>(a->d + s), items->d, sizeof(T) * m);
+  return r;
 }
-template <class F, class A, class T>
-inline decltype(auto) callback2(F& f, A& acc, T& x, uint32_t i) {
-  if constexpr (std::is_invocable_v<F&, A&, T&, double>) return f(acc, x, double(i));
-  else return f(acc, x);
+
+/**
+ * Calls `f(x, i, self)`, `f(x, i)` or `f(x)`, whichever it takes (a JavaScript
+ * callback ignores what it does not name; `self` is the array iterated, if any).
+ */
+template <class F, class T, class O = std::nullptr_t>
+inline decltype(auto) callback(F& f, T& x, uint32_t i, O self = nullptr) {
+  if constexpr (!std::is_same_v<O, std::nullptr_t> && std::is_invocable_v<F&, T&, double, O>) return f(x, double(i), self);
+  else if constexpr (std::is_invocable_v<F&, T&, double>) return f(x, double(i));
+  else if constexpr (std::is_invocable_v<F&, T&>) return f(x);
+  else return f();
+}
+template <class F, class A, class T, class O = std::nullptr_t>
+inline decltype(auto) callback2(F& f, A& acc, T& x, uint32_t i, O self = nullptr) {
+  if constexpr (!std::is_same_v<O, std::nullptr_t> && std::is_invocable_v<F&, A&, T&, double, O>) return f(acc, x, double(i), self);
+  else if constexpr (std::is_invocable_v<F&, A&, T&, double>) return f(acc, x, double(i));
+  else if constexpr (std::is_invocable_v<F&, A&, T&>) return f(acc, x);
+  else if constexpr (std::is_invocable_v<F&, A&>) return f(acc);
+  else return f();
+}
+
+/** A temporary as an lvalue, for `callback` (which takes its element by reference). */
+template <class T>
+inline T& lv(T&& x) { return x; }
+
+/** Calls `f(a, b)` or `f(a)`, whichever it takes. */
+template <class F, class A, class B>
+inline decltype(auto) callOpt(F& f, const A& a, const B& b) {
+  if constexpr (std::is_invocable_v<F&, const A&, const B&>) return f(a, b);
+  else return f(a);
 }
 
 template <class T, class F>
 inline auto map(Arr<T>* a, F f) {
-  using R = std::decay_t<decltype(callback(f, a->d[0], 0))>;
+  using R = std::decay_t<decltype(callback(f, a->d[0], 0, a))>;
   uint32_t n = a->n;
   auto* r = Arr<R>::make(n);
-  for (uint32_t i = 0; i < n && i < a->n; i++) r->d[r->n++] = callback(f, a->d[i], i);
+  for (uint32_t i = 0; i < n && i < a->n; i++) r->d[r->n++] = callback(f, a->d[i], i, a);
   return r;
 }
 template <class R, class T, class F>
 inline Arr<R>* mapTo(Arr<T>* a, F f) {
   uint32_t n = a->n;
   auto* r = Arr<R>::make(n);
-  for (uint32_t i = 0; i < n && i < a->n; i++) r->d[r->n++] = R(callback(f, a->d[i], i));
+  for (uint32_t i = 0; i < n && i < a->n; i++) r->d[r->n++] = R(callback(f, a->d[i], i, a));
   return r;
+}
+/** An array converted element by element to another storage type: null stays null,
+ * as the JavaScript value it stands for is the same array. */
+template <class R, class T, class F>
+inline Arr<R>* convArr(Arr<T>* a, F f) {
+  return a ? mapTo<R>(a, f) : nullptr;
 }
 template <class T, class F>
 inline void forEach(Arr<T>* a, F f) {
   uint32_t n = a->n;
-  for (uint32_t i = 0; i < n && i < a->n; i++) callback(f, a->d[i], i);
+  for (uint32_t i = 0; i < n && i < a->n; i++) callback(f, a->d[i], i, a);
 }
 template <class T, class F>
 inline Arr<T>* filter(Arr<T>* a, F f) {
@@ -552,7 +626,7 @@ inline Arr<T>* filter(Arr<T>* a, F f) {
   uint32_t n = a->n;
   for (uint32_t i = 0; i < n && i < a->n; i++) {
     T x = a->d[i];
-    if (truthy(callback(f, x, i))) r->push1(x);
+    if (truthy(callback(f, x, i, a))) r->push1(x);
   }
   return r;
 }
@@ -560,14 +634,14 @@ template <class T, class F>
 inline bool some(Arr<T>* a, F f) {
   uint32_t n = a->n;
   for (uint32_t i = 0; i < n && i < a->n; i++)
-    if (truthy(callback(f, a->d[i], i))) return true;
+    if (truthy(callback(f, a->d[i], i, a))) return true;
   return false;
 }
 template <class T, class F>
 inline bool every(Arr<T>* a, F f) {
   uint32_t n = a->n;
   for (uint32_t i = 0; i < n && i < a->n; i++)
-    if (!truthy(callback(f, a->d[i], i))) return false;
+    if (!truthy(callback(f, a->d[i], i, a))) return false;
   return true;
 }
 template <class T, class F>
@@ -575,7 +649,7 @@ inline double findIndex(Arr<T>* a, F f) {
   uint32_t n = a->n;
   for (uint32_t i = 0; i < n; i++) {
     T x = i < a->n ? a->d[i] : undefinedOf<T>();
-    if (truthy(callback(f, x, i))) return double(i);
+    if (truthy(callback(f, x, i, a))) return double(i);
   }
   return -1;
 }
@@ -584,7 +658,7 @@ inline typename Nullable<T>::type find(Arr<T>* a, F f) {
   uint32_t n = a->n;
   for (uint32_t i = 0; i < n; i++) {
     T x = i < a->n ? a->d[i] : undefinedOf<T>();
-    if (truthy(callback(f, x, i))) return x;
+    if (truthy(callback(f, x, i, a))) return x;
   }
   return typename Nullable<T>::type{};
 }
@@ -592,7 +666,7 @@ template <class T, class F, class A>
 inline A reduce(Arr<T>* a, F f, A init) {
   A acc = init;
   uint32_t n = a->n;
-  for (uint32_t i = 0; i < n && i < a->n; i++) acc = A(callback2(f, acc, a->d[i], i));
+  for (uint32_t i = 0; i < n && i < a->n; i++) acc = A(callback2(f, acc, a->d[i], i, a));
   return acc;
 }
 template <class T, class F>
@@ -600,17 +674,25 @@ inline T reduce1(Arr<T>* a, F f) {
   if (!a->n) throw Error("Reduce of empty array with no initial value");
   T acc = a->d[0];
   uint32_t n = a->n;
-  for (uint32_t i = 1; i < n && i < a->n; i++) acc = T(callback2(f, acc, a->d[i], i));
+  for (uint32_t i = 1; i < n && i < a->n; i++) acc = T(callback2(f, acc, a->d[i], i, a));
   return acc;
 }
 template <class T, class F>
 inline auto flatMap(Arr<T>* a, F f) {
-  using RA = std::decay_t<decltype(callback(f, a->d[0], 0))>;
+  using RA = std::decay_t<decltype(callback(f, a->d[0], 0, a))>;
   using R = std::remove_pointer_t<RA>;
   using E = std::decay_t<decltype(std::declval<R>().d[0])>;
   auto* r = Arr<E>::make();
   uint32_t n = a->n;
-  for (uint32_t i = 0; i < n && i < a->n; i++) pushAll(r, static_cast<const Arr<E>*>(callback(f, a->d[i], i)));
+  for (uint32_t i = 0; i < n && i < a->n; i++) {
+    if constexpr (std::is_pointer_v<RA>) {
+      pushAll(r, static_cast<const Arr<E>*>(callback(f, a->d[i], i, a)));
+    } else {
+      // a callback that returns a tuple (`cut.flatMap(hole)` of [number, number]): its elements
+      RA t = callback(f, a->d[i], i, a);
+      for (const auto& x : t.d) r->push1(x);
+    }
+  }
   return r;
 }
 
@@ -834,6 +916,9 @@ struct Table {
 
 struct Unit {};
 
+/** TypeScript's `object`: a reference compared by identity (a Map or Set key). */
+using Obj = const void*;
+
 // ---------------------------------------------------------------------------
 // Tuples
 
@@ -849,6 +934,12 @@ struct Tup {
   T& operator[](uint32_t i) { return d[i]; }
   const T& operator[](uint32_t i) const { return d[i]; }
   static constexpr double length() { return double(N); }
+  /** `a === b` of a tuple the code compares with one of its own (`bands.indexOf(band)`, `plinth === STONE`): element-wise. */
+  friend bool operator==(const Tup& a, const Tup& b) {
+    for (uint32_t i = 0; i < N; i++)
+      if (!(a.d[i] == b.d[i])) return false;
+    return true;
+  }
 };
 
 template <class T, uint32_t N>
@@ -908,6 +999,53 @@ inline void pushAll(Arr<T>* a, const Tup<T, N>& t) {
   for (uint32_t i = 0; i < N; i++) a->d[a->n++] = t.d[i];
 }
 
+/**
+ * A tuple of mixed element types (`[number, number, string]`) as a value, like Tup:
+ * element i is `hget<i>(t)`. Trivially copyable, so it lives in arrays as Tup does.
+ */
+template <size_t I, class T>
+struct HLeaf {
+  T v{};
+};
+template <class S, class... T>
+struct HBase;
+template <size_t... I, class... T>
+struct HBase<std::index_sequence<I...>, T...> : HLeaf<I, T>... {};
+template <class... T>
+struct HTup : HBase<std::index_sequence_for<T...>, T...> {
+  static constexpr double length() { return double(sizeof...(T)); }
+  friend bool operator==(const HTup& a, const HTup& b) { return eq(a, b, std::index_sequence_for<T...>{}); }
+  template <class... A>
+  static HTup of(A... x) {
+    HTup r{};
+    fill(r, std::index_sequence_for<T...>{}, x...);
+    return r;
+  }
+
+ private:
+  template <size_t... I>
+  static bool eq(const HTup& a, const HTup& b, std::index_sequence<I...>) {
+    return ((static_cast<const HLeaf<I, T>&>(a).v == static_cast<const HLeaf<I, T>&>(b).v) && ...);
+  }
+  template <size_t... I, class... A>
+  static void fill(HTup& r, std::index_sequence<I...>, A... x) {
+    ((static_cast<HLeaf<I, T>&>(r).v = T(x)), ...);
+  }
+};
+template <size_t I, class T>
+inline T& hget(HLeaf<I, T>& l) { return l.v; }
+template <size_t I, class T>
+inline const T& hget(const HLeaf<I, T>& l) { return l.v; }
+
+template <class... T>
+struct Nullable<HTup<T...>> {
+  using type = Opt<HTup<T...>>;
+};
+template <class... T>
+inline bool truthy(const HTup<T...>&) { return true; }
+template <class... T>
+inline bool isNullish(const HTup<T...>&) { return false; }
+
 /** `Record<string, V>` and `Map<K, V>`. */
 template <class K, class V>
 using Map = Table<K, V>;
@@ -919,14 +1057,14 @@ using Set = Table<T, Unit>;
 
 /** `rec[k]` as a read: undefined when absent. */
 template <class K, class V>
-inline typename Nullable<V>::type get(Table<K, V>* t, const K& k) {
+inline typename Nullable<V>::type get(Table<K, V>* t, const std::type_identity_t<K>& k) {
   V* v = t->get(k);
   if (!v) return typename Nullable<V>::type{};
   return *v;
 }
 /** `rec[k]` where the type promises the key (a record over a closed key set). */
 template <class K, class V>
-inline V getOr(Table<K, V>* t, const K& k) {
+inline V getOr(Table<K, V>* t, const std::type_identity_t<K>& k) {
   V* v = t->get(k);
   return v ? *v : undefinedOf<V>();
 }
@@ -941,6 +1079,13 @@ template <class K, class V>
 inline Arr<V>* values(Table<K, V>* t) {
   auto* r = Arr<V>::make(t->live);
   t->each([&](const K&, V& v) { r->push1(v); });
+  return r;
+}
+/** `Object.entries(rec)`: [key, value] pairs in insertion order. */
+template <class V>
+inline Arr<HTup<Str, V>>* entries(Rec<V>* t) {
+  auto* r = Arr<HTup<Str, V>>::make(t->live);
+  t->each([&](const Str& k, V& v) { r->push1(HTup<Str, V>::of(k, v)); });
   return r;
 }
 template <class T>
@@ -1103,6 +1248,32 @@ struct Union {
 };
 template <class A, class B>
 inline bool isNullish(const Union<A, B>& u) { return u.tag == 0; }
+template <class T>
+struct IsUnion : std::false_type {};
+template <class A, class B>
+struct IsUnion<Union<A, B>> : std::true_type {};
+/** `u === x`: the union holds a value of x's own type, equal to it (`1 === true` is false, as in JavaScript). */
+template <class A, class B, class X>
+inline bool unionEq(const Union<A, B>& u, const X& x) {
+  if constexpr (IsUnion<X>::value) {
+    if (u.tag != x.tag) return false;
+    return u.tag == 0 || (u.tag == 1 ? unionEq(u, x.a) : unionEq(u, x.b));
+  } else {
+    if (u.tag == 1) {
+      if constexpr (std::is_same_v<std::decay_t<X>, A>) return u.a == x;
+      else if constexpr (IsUnion<A>::value) return unionEq(u.a, x);
+      else return false;
+    }
+    if (u.tag == 2) {
+      if constexpr (std::is_same_v<std::decay_t<X>, B>) return u.b == x;
+      else if constexpr (IsUnion<B>::value) return unionEq(u.b, x);
+      else return false;
+    }
+    return false;
+  }
+}
+template <class A, class B>
+inline bool truthy(const Union<A, B>& u) { return u.tag == 1 ? truthy(u.a) : u.tag == 2 ? truthy(u.b) : false; }
 
 // ---------------------------------------------------------------------------
 // Helpers the generated code names
@@ -1127,6 +1298,48 @@ template <class V>
 inline V& refRec(Rec<V>* r, Str k) {
   V* v = r->get(k);
   return v ? *v : r->set(k, undef<V>());
+}
+
+/** `map[k]` as an assignment target (a number-keyed record): the slot, made when absent. */
+template <class K, class V>
+inline V& refMap(Map<K, V>* m, const std::type_identity_t<K>& k) {
+  V* v = m->get(k);
+  return v ? *v : m->set(k, undef<V>());
+}
+/** `map.clear()` */
+template <class K, class V>
+inline void clear(Table<K, V>* t) {
+  t->n = t->live = 0;
+  t->index = nullptr;
+  t->indexCap = 0;
+}
+/** `map.entries()` as an array of [key, value]. */
+template <class K, class V>
+inline Arr<HTup<K, V>>* tableEntries(Table<K, V>* t) {
+  auto* r = Arr<HTup<K, V>>::make(t->live);
+  t->each([&](const K& k, V& v) { r->push1(HTup<K, V>::of(k, v)); });
+  return r;
+}
+/** `a.keys()` of an array as an array of its indices. */
+template <class T>
+inline Arr<double>* indices(const Arr<T>* a) {
+  auto* r = Arr<double>::make(a->n);
+  for (uint32_t i = 0; i < a->n; i++) r->d[r->n++] = double(i);
+  return r;
+}
+/** `a.localeCompare(b)` for ASCII words: case folded first, then lower before upper, as ICU orders them. */
+inline double localeCompare(Str a, Str b) {
+  auto fold = [](char c) { return c >= 'A' && c <= 'Z' ? char(c + 32) : c; };
+  auto va = a.view(), vb = b.view();
+  size_t n = std::min(va.size(), vb.size());
+  for (size_t i = 0; i < n; i++) {
+    char x = fold(va[i]), y = fold(vb[i]);
+    if (x != y) return x < y ? -1.0 : 1.0;
+  }
+  if (va.size() != vb.size()) return va.size() < vb.size() ? -1.0 : 1.0;
+  for (size_t i = 0; i < n; i++)
+    if (va[i] != vb[i]) return va[i] > vb[i] ? -1.0 : 1.0;  // lower case first
+  return 0;
 }
 
 /** `{...a}` into a record. */
@@ -1154,6 +1367,228 @@ inline Str toStrOpt(Opt<T> o) { return o.has ? toStr(o.v) : Str("undefined"); }
 inline bool startsWith(Str s, Str p) { return p.n == 0 || (s.n >= p.n && std::memcmp(s.p, p.p, p.n) == 0); }
 inline bool endsWith(Str s, Str p) { return p.n == 0 || (s.n >= p.n && std::memcmp(s.p + s.n - p.n, p.p, p.n) == 0); }
 inline bool strIncludes(Str s, Str p) { return s.view().find(p.view()) != std::string_view::npos; }
+/** `s[i]` and `s.charAt(i)`: one character (a byte: the strings the generator indexes are ASCII). */
+inline Str charAt(Str s, double i) {
+  if (!(i >= 0 && i < double(s.n))) return Str("");
+  return Str(s.p + uint32_t(i), 1);
+}
+inline double charCodeAt(Str s, double i) {
+  if (!(i >= 0 && i < double(s.n))) return std::numeric_limits<double>::quiet_NaN();
+  return double(uint8_t(s.p[uint32_t(i)]));
+}
+/** `s.toUpperCase()` / `s.toLowerCase()`: ASCII, Latin-1, Latin Extended-A, Greek and
+ * Cyrillic as JavaScript maps them (the titles and lettering the models draw). */
+Str toUpperCase(Str s);
+Str toLowerCase(Str s);
+inline Str repeat(Str s, double n) {
+  std::string r;
+  for (double i = 0; i < n; i++) r += s.view();
+  return strOf(r);
+}
+inline Str padStart(Str s, double len, Str fill = Str(" ")) {
+  if (double(s.n) >= len || fill.n == 0) return s;
+  std::string pad;
+  while (double(pad.size() + s.n) < len) pad += fill.view();
+  pad.resize(size_t(len) - s.n);
+  return strOf(pad + std::string(s.view()));
+}
+inline Str padEnd(Str s, double len, Str fill = Str(" ")) {
+  if (double(s.n) >= len || fill.n == 0) return s;
+  std::string r(s.view());
+  while (double(r.size()) < len) r += fill.view();
+  r.resize(size_t(len));
+  return strOf(r);
+}
+inline double strIndexOf(Str s, Str p) {
+  auto k = s.view().find(p.view());
+  return k == std::string_view::npos ? -1.0 : double(k);
+}
+inline double strLastIndexOf(Str s, Str p) {
+  auto k = s.view().rfind(p.view());
+  return k == std::string_view::npos ? -1.0 : double(k);
+}
+inline bool isJsSpace(char c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\v' || c == '\f'; }
+inline Str trim(Str s) {
+  uint32_t a = 0, b = s.n;
+  while (a < b && isJsSpace(s.p[a])) a++;
+  while (b > a && isJsSpace(s.p[b - 1])) b--;
+  return Str(s.p + a, b - a);
+}
+/** `[...s]`: the characters of `s`, one code point each (UTF-8 sequences kept whole). */
+inline Arr<Str>* chars(Str s) {
+  auto* r = Arr<Str>::make();
+  for (uint32_t i = 0; i < s.n;) {
+    uint32_t k = 1;
+    while (i + k < s.n && (uint8_t(s.p[i + k]) & 0xC0) == 0x80) k++;
+    r->push1(Str(s.p + i, k));
+    i += k;
+  }
+  return r;
+}
+/** `s.split(sep)` with a string separator. */
+inline Arr<Str>* split(Str s, Str sep) {
+  auto* r = Arr<Str>::make();
+  if (sep.n == 0) {
+    for (uint32_t i = 0; i < s.n; i++) r->push1(Str(s.p + i, 1));
+    return r;
+  }
+  auto v = s.view();
+  size_t from = 0;
+  for (;;) {
+    size_t k = v.find(sep.view(), from);
+    if (k == std::string_view::npos) {
+      r->push1(Str(s.p + from, uint32_t(v.size() - from)));
+      return r;
+    }
+    r->push1(Str(s.p + from, uint32_t(k - from)));
+    from = k + sep.n;
+  }
+}
+/** `s.replace(a, b)` with a string pattern: the first occurrence; `replaceAll` every one. */
+inline Str replaceStr(Str s, Str a, Str b, bool all) {
+  auto v = s.view();
+  std::string r;
+  size_t from = 0;
+  for (;;) {
+    size_t k = v.find(a.view(), from);
+    if (k == std::string_view::npos) break;
+    r += v.substr(from, k - from);
+    r += b.view();
+    from = k + a.n;
+    if (!all) break;
+    if (a.n == 0) {
+      if (from < v.size()) r += v[from];
+      from++;
+      if (from > v.size()) break;
+    }
+  }
+  if (from <= v.size()) r += v.substr(from);
+  return strOf(r);
+}
+
+// ---------------------------------------------------------------------------
+// Regular expressions: a backtracking engine for the ECMAScript subset the
+// generator writes (classes, groups, alternation, greedy and lazy quantifiers,
+// anchors, \b; flags i and g), on ASCII text.
+
+struct RegexProgram;
+/** A compiled regular expression literal (made once per literal, kept for the process). */
+struct Regex {
+  const RegexProgram* prog = nullptr;
+  bool global = false;
+};
+/** The literal `/body/flags`, compiled on first use and cached by its text. */
+Regex regexOf(Str body, bool icase, bool global);
+bool reTest(Regex re, Str s);
+/** `s.search(re)` */
+double reSearch(Regex re, Str s);
+/** `s.match(re)` / `re.exec(s)`: the match and its groups, every match with g, or null. */
+Arr<Str>* reMatch(Regex re, Str s);
+/** `s.replace(re, by)`: `$&`, `$1`..`$9` and `$$` in `by`; every match with g. */
+Str reReplace(Regex re, Str s, Str by, bool all);
+/** `s.replace(re, fn)`: fn gets the match and its groups (as an array) and gives the replacement. */
+Str reReplaceFn(Regex re, Str s, bool all, Fn<Str(Arr<Str>*)> fn);
+/** `s.split(re)`, captured groups spliced in as JavaScript does. */
+Arr<Str>* reSplit(Regex re, Str s);
+inline bool truthy(Regex r) { return r.prog != nullptr; }
+inline bool isNullish(Regex r) { return r.prog == nullptr; }
+
+/** `n.toString(radix)` for an integer radix 2..36 (integers only: the generator prints colours and ids). */
+inline Str toStrRadix(double v, double radix) {
+  int r = int(radix);
+  if (r == 10 || !std::isfinite(v) || v != std::trunc(v)) return toStr(v);
+  bool neg = v < 0;
+  double a = std::fabs(v);
+  std::string s;
+  do {
+    int d = int(std::fmod(a, r));
+    s += char(d < 10 ? '0' + d : 'a' + d - 10);
+    a = std::floor(a / r);
+  } while (a > 0);
+  if (neg) s += '-';
+  std::reverse(s.begin(), s.end());
+  return strOf(s);
+}
+template <class T, class V>
+inline double lastIndexOf(const Arr<T>* a, V v) {
+  for (uint32_t i = a->n; i-- > 0;)
+    if (a->d[i] == T(v)) return double(i);
+  return -1;
+}
+template <class T, class F>
+inline typename Nullable<T>::type findLast(Arr<T>* a, F f) {
+  for (uint32_t i = a->n; i-- > 0;) {
+    T x = a->d[i];
+    if (truthy(callback(f, x, i))) return x;
+  }
+  return typename Nullable<T>::type{};
+}
+template <class T, class F>
+inline double findLastIndex(Arr<T>* a, F f) {
+  for (uint32_t i = a->n; i-- > 0;) {
+    T x = a->d[i];
+    if (truthy(callback(f, x, i))) return double(i);
+  }
+  return -1;
+}
+/** `a.at(i)`: a negative index counts from the end. */
+template <class T>
+inline typename Nullable<T>::type atRel(const Arr<T>* a, double i) {
+  double k = toInteger(i);
+  if (k < 0) k += a->n;
+  if (k >= 0 && k < double(a->n)) return a->d[uint32_t(k)];
+  return typename Nullable<T>::type{};
+}
+
+/** JSON.stringify of a number and of a string. */
+inline std::string jsonNum(double v) { return std::isfinite(v) ? numberToString(v) : std::string("null"); }
+inline std::string jsonStr(Str s) {
+  if (s.isNull()) return "null";
+  std::string r = "\"";
+  for (char c : s.view()) {
+    switch (c) {
+      case '"': r += "\\\""; break;
+      case '\\': r += "\\\\"; break;
+      case '\n': r += "\\n"; break;
+      case '\r': r += "\\r"; break;
+      case '\t': r += "\\t"; break;
+      case '\b': r += "\\b"; break;
+      case '\f': r += "\\f"; break;
+      default:
+        if ((unsigned char)c < 0x20) {
+          char buf[8];
+          std::snprintf(buf, sizeof buf, "\\u%04x", unsigned(c));
+          r += buf;
+        } else r += c;
+    }
+  }
+  return r + "\"";
+}
+
+/** `a.unshift(...v)` */
+template <class T, class... V>
+inline double unshift(Arr<T>* a, V... v) {
+  constexpr uint32_t k = uint32_t(sizeof...(V));
+  a->reserve(a->n + k);
+  std::memmove(static_cast<void*>(a->d + k), a->d, sizeof(T) * a->n);
+  uint32_t i = 0;
+  ((a->d[i++] = T(v)), ...);
+  a->n += k;
+  return double(a->n);
+}
+/** `a.flat()` of an array of arrays. */
+template <class T>
+inline Arr<T>* flat(Arr<Arr<T>*>* a) {
+  auto* r = Arr<T>::make();
+  for (uint32_t i = 0; i < a->n; i++) pushAll(r, a->d[i]);
+  return r;
+}
+template <class T, uint32_t N>
+inline Arr<T>* flat(Arr<Tup<T, N>>* a) {
+  auto* r = Arr<T>::make(a->n * N);
+  for (uint32_t i = 0; i < a->n; i++) pushAll(r, a->d[i]);
+  return r;
+}
 inline double fround(double v) { return double(float(v)); }
 Str toFixed(double v, double digits);
 

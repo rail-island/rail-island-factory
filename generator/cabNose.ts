@@ -391,7 +391,8 @@ export class CabNose {
       const corners = rows.map((y) => [P(ua, y), P(ub, y)] as const);
       const cuts = [ua, ...all.filter((u) => u > ua + 1e-6 && u < ub - 1e-6), ub];
       // per row, the sub-columns' pieces; a cell painted all one colour is kept whole
-      const perRow: Array<Array<{ sa: number; sb: number; uniform?: number; pieces: Array<[number, Pt[]]> }>> = rows.slice(1).map(() => []);
+      type SubCell = { sa: number; sb: number; uniform?: number; pieces: Array<[number, Pt[]]> };
+      const perRow: SubCell[][] = rows.slice(1).map((): SubCell[] => []);
       const emit = (sa: number, sb: number, depth: number): void => {
         const um = (sa + sb) / 2;
         const mid = new Map<number, [number, number]>();

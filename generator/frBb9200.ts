@@ -46,7 +46,7 @@ import { c, insulator, kinks, onSide, rect, surfacePanel, type Place, type Shell
 import { tubeX, type Band } from "./cd163.ts";
 import { block } from "./vehicleParts.ts";
 import { enumParam } from "./emuParts.ts";
-import { letters, wordWidth } from "./letters.ts";
+import { letters, wordWidth, type LetterStyle } from "./letters.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
 type Pt = [number, number];
@@ -471,7 +471,7 @@ function sideLettering(m: MeshBuilder, sp: ShellSpec, l: Livery): void {
         const at = onSide(sp, sd);
         const n: Vec3 = [0, 0, sd];
         // the reader's right is +x on the right side, -x on the left; the number toward this side's +sd end
-        const put = (text: string, cx: number, w: number, st: object) => {
+        const put = (text: string, cx: number, w: number, st: LetterStyle) => {
           const tris = letters(text, sd > 0 ? cx - w / 2 : cx + w / 2, y, h, sd < 0, st);
           m.facets(l.lettering, tris.map(([u, v]) => at(u, v, 0.006)), n);
         };

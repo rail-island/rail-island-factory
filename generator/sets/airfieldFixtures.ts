@@ -13,13 +13,25 @@
 //
 // and paste the JSON below. Not part of the exported set module.
 
-import type { AirfieldLayout } from "./airport.ts";
+import type { AirfieldEdge, AirfieldLayout, AirfieldNode, AirfieldPad, AirfieldRunway, AirfieldStand, AirfieldRect, TerminalPad } from "./airport.ts";
+
+/** A layout as the game saves it: the fields the airport reads, and a few it does not. */
+interface FixtureLayout {
+  version: number;
+  nodes: readonly AirfieldNode[];
+  edges: ReadonlyArray<AirfieldEdge & { crosses: readonly number[] }>;
+  runways: ReadonlyArray<AirfieldRunway & { endNodes: readonly number[] }>;
+  stands: ReadonlyArray<AirfieldStand & { headingDeg: number; nodeId: number }>;
+  pads?: ReadonlyArray<AirfieldPad & { headingDeg: number }>;
+  building: TerminalPad;
+  footprint: AirfieldRect;
+}
 
 /** The preview's airport sizes, smallest first. */
 export const AIRFIELD_SIZES = ["small", "medium", "big"] as const;
 export type AirfieldSize = typeof AIRFIELD_SIZES[number];
 
-const LAYOUTS = {
+const LAYOUTS: Readonly<Record<string, FixtureLayout>> = {
   "grass_field.small": {
     version: 1,
     nodes: [
@@ -429,7 +441,7 @@ const LAYOUTS = {
     building: {"cx": 112.5, "cz": 0, "w": 38, "d": 302},
     footprint: {"cx": -60, "cz": 3, "w": 383, "d": 406},
   },
-} as const;
+};
 
 /** Every fixture by name: `<type>.<size>` for the runway types, `heliport`, `regional.tworunways`. */
 export const AIRFIELD_FIXTURES: Readonly<Record<string, AirfieldLayout>> = LAYOUTS;

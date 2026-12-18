@@ -618,7 +618,7 @@ function facesOf(f: Footprint): Face[] {
  */
 export function touchingSides(prints: readonly Footprint[]): (typeof PARTY_SIDES)[number][][] {
   const faces = prints.map(facesOf);
-  const out: (typeof PARTY_SIDES)[number][][] = prints.map(() => []);
+  const out: (typeof PARTY_SIDES)[number][][] = prints.map((): (typeof PARTY_SIDES)[number][] => []);
   for (let i = 0; i < prints.length; i++) {
     for (let j = 0; j < prints.length; j++) {
       if (i === j) continue;

@@ -2132,6 +2132,8 @@ function lodItem(c: ShipCtx, it: Item): LodPrim[] {
 function lodGroups(c: ShipCtx, items: readonly Item[]): Item[] {
   const out: Item[] = [];
   const stacks: Tier[][] = [];
+  // the item each stack starts with, as `out` holds it (found by identity below)
+  const heads: Item[] = [];
   for (const it of items) {
     if (it.k === "hatches" && items.some((o) => o.k === "containers" && o.u[0] < it.u[1] && o.u[1] > it.u[0])) continue;
     if (it.k !== "tier") { out.push(it); continue; }
@@ -2141,10 +2143,11 @@ function lodGroups(c: ShipCtx, items: readonly Item[]): Item[] {
       return Math.abs(top.y[1] - it.y[0]) < 0.6 && overlap > 0.5 * (it.u[1] - it.u[0]) && (top.mat ?? "house") === (it.mat ?? "house");
     });
     if (st) st.push(it);
-    else { const g = [it]; stacks.push(g); out.push(it); }
+    else { const g = [it]; stacks.push(g); heads.push(it); out.push(it); }
   }
   return out.map((it) => {
-    const g = it.k === "tier" ? stacks.find((q) => q[0] === it) : undefined;
+    const k = heads.indexOf(it);
+    const g = it.k === "tier" && k >= 0 ? stacks[k] : undefined;
     if (!g || g.length === 1) return it;
     const midTier = g[Math.floor((g.length - 1) / 3)]!;
     const w = tierWidth(c, midTier);

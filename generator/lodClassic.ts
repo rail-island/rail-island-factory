@@ -15,7 +15,7 @@
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { ParamValues } from "./design.ts";
-import { Coach, sectionHalf, type Box, type Volume } from "./csdCoachParts.ts";
+import { Coach, recordingCoachCalls, sectionHalf, type Box, type Volume } from "./csdCoachParts.ts";
 import {
   lodBlock, fitLod,
   lerp,
@@ -234,23 +234,18 @@ interface CoachCalls {
  */
 function recordCoach(build: () => MeshBuilder): CoachCalls {
   const rec: CoachCalls = { centre: NaN, palette: {}, volumes: [], windows: [], doors: [], bogies: [], axles: [] };
-  const proto = Coach.prototype;
-  const saved = { volume: proto.volume, window: proto.window, door: proto.door, bogie: proto.bogie, axle: proto.axle };
   const seen = (c: Coach) => {
     if (!Number.isNaN(rec.centre) && rec.centre !== c.centre) throw new Error("a coach LOD records one coach");
     rec.centre = c.centre;
-    rec.palette = c.m["palette"];
+    rec.palette = c.m.materials();
   };
-  proto.volume = function (this: Coach, v) { seen(this); rec.volumes.push(v); };
-  proto.window = function (this: Coach, v, s, b, opts = {}) { seen(this); rec.windows.push({ v, s, b, end: !!opts.end }); };
-  proto.door = function (this: Coach, v, s, b, paint, opts = {}) { seen(this); rec.doors.push({ v, s, b, paint, end: !!opts.end }); };
-  proto.bogie = function (this: Coach, xc, wb, r, top) { seen(this); rec.bogies.push({ xc, wb, r, top }); };
-  proto.axle = function (this: Coach, xa, r, sole) { seen(this); rec.axles.push({ xa, r, sole }); };
-  try {
-    build();
-  } finally {
-    Object.assign(proto, saved);
-  }
+  recordingCoachCalls({
+    volume: (c, v) => { seen(c); rec.volumes.push(v); },
+    window: (c, v, s, b, end) => { seen(c); rec.windows.push({ v, s, b, end }); },
+    door: (c, v, s, b, paint, end) => { seen(c); rec.doors.push({ v, s, b, paint, end }); },
+    bogie: (c, xc, wb, r, top) => { seen(c); rec.bogies.push({ xc, wb, r, top }); },
+    axle: (c, xa, r, sole) => { seen(c); rec.axles.push({ xa, r, sole }); },
+  }, () => { build(); });
   if (Number.isNaN(rec.centre)) throw new Error("the builder drew no coach");
   return rec;
 }

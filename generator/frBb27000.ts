@@ -54,7 +54,7 @@ import { c, insulator, lerpTable, onEnd, onSide, roundRect, surfaceDecal, surfac
 import { tubeX } from "./cd163.ts";
 import { block } from "./vehicleParts.ts";
 import { enumParam } from "./emuParts.ts";
-import { letters, wordWidth } from "./letters.ts";
+import { letters, wordWidth, type LetterStyle } from "./letters.ts";
 
 type Table = ReadonlyArray<readonly [number, number]>;
 type Span = readonly [number, number];
@@ -349,7 +349,7 @@ function sideLettering(m: MeshBuilder, sp: ShellSpec, l: Bb27000Livery): void {
     const n: Vec3 = [0, 0, sd];
     // the reader's u runs +x on the right side, -x on the left: letters() flips for the left
     const place = (tris: ReadonlyArray<readonly [number, number]>, mat: string, d: number) => m.facets(mat, tris.map(([u, v]) => at(u, v, d)), n);
-    const word = (text: string, xc: number, v: number, h: number, style: object, mat: string, d: number) => {
+    const word = (text: string, xc: number, v: number, h: number, style: LetterStyle, mat: string, d: number) => {
       const w = wordWidth(text, h, style);
       place(letters(text, sd > 0 ? xc - w / 2 : xc + w / 2, v, h, sd < 0, style), mat, d);
     };

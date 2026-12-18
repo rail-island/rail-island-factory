@@ -3,11 +3,11 @@
 **Covers** - `pnpm cpp:transpile`: the transpiler that turns the TypeScript a design's builders reach
 into native C++ for rail-island-bgfx (no JavaScript engine), the C++ object model it targets (doubles,
 the per-build arena, tuples as values), the rules it enforces, the `rif` runtime and the `MeshBuilder`
-seam, the design API the game calls, the bit-exact comparison with the TypeScript build, timing, and
-how a later phase adds designs.
+seam, the design API the game calls, JS-only code, what differs from JavaScript, the bit-exact
+comparison with the TypeScript build, timing, and how a new design is taken in.
 **Code** - `tools/cpp-transpile/` (`main.ts`, `transpile.ts`, `compare.ts`, `common.ts`,
-`runtime/rif/*`, `harness/compare_main.cpp`, `tsconfig.json`), `test/cppTranspile.test.ts`,
-`test/cppCompare.test.ts`, `test/fixtures/cpp/`
+`runtime/rif/*`, `harness/compare_main.cpp`, `tsconfig.json`), `generator/nativeTarget.ts`,
+`test/cppTranspile.test.ts`, `test/cppCompare.test.ts`, `test/fixtures/cpp/`
 **See also** - [cs-transpiler.md](cs-transpiler.md), [../models/trees.md](../models/trees.md),
 [../models/lod.md](../models/lod.md), [setup-and-build.md](setup-and-build.md), rail-island-bgfx
 `docs/tooling/model-import.md`
@@ -19,28 +19,34 @@ speed: no embedded JavaScript engine, no baked mesh files. The transpiler reads 
 with the compiler API and writes C++ that builds the same meshes, bit for bit. It is the C# pilot's
 approach ([cs-transpiler.md](cs-transpiler.md)) aimed at C++ and at performance.
 
-Phase one is the tree designs (`proc-tree-*`, every level). Later phases add more designs; each widens
-the subset of TypeScript the transpiler supports only as far as the new designs reach.
+It takes in every design of the catalog - buildings, structures, vehicles, props, animals, trees and
+the previews, about 1,170 designs from some 500 modules, every level each has. The trees came first;
+the rest widened the supported subset of TypeScript as far as they reach.
 
 ```bash
-pnpm cpp:transpile                          # the tree designs into export/cpp/
+pnpm cpp:transpile                          # every design into export/cpp/
+pnpm cpp:transpile --trees                  # the tree designs only
 pnpm cpp:transpile --ids=proc-tree-oak,...  # chosen designs
 pnpm cpp:transpile --out=DIR                # somewhere else (the bgfx import uses a temporary folder)
 pnpm cpp:transpile --compare                # and compile, compare with TypeScript and time both
 ```
 
 It writes only to the gitignored `export/cpp/` (or `--out`); nothing the game or the site imports
-changes. The bgfx repository copies the output with its `tools/models/import-models.sh`.
+changes. The bgfx repository copies the output with its `tools/models/import-models.sh`. A run
+rewrites only the files whose content changed and removes parts left over from a larger run, so a
+compiler's object files stay valid for the unchanged parts.
 
 ## What it writes
 
 | Path | What |
 |---|---|
-| `models.cpp` | one translation unit: the reached modules as namespaces (`rif::gen::m_trees`), their structs, classes and conversions, the module constants' initialiser, and the design API (`rif::models`) |
+| `models.h` | what every part shares: the structs and classes, the reached modules' declarations as namespaces (`rif::gen::m_trees`), the module constants' `extern`s, the conversions between shapes and the templates |
+| `models_NN.cpp` | the function bodies in parts of about 20,000 lines (13 for the whole catalog), so a build compiles them in parallel and no compiler holds the whole; part 00 also defines the module constants and their initialiser |
+| `models_api.cpp` | the design table and the design API (`rif::models`) |
 | `rif/runtime.h`, `rif/runtime.cpp` | the runtime the generated code is written against |
 | `rif/jsmath.h`, `rif/jsmath.cpp` | V8's fdlibm `sin`, `cos`, `tan`, `atan`, `atan2`, `pow`, `hypot`, bit-exact with Node |
 | `rif/mesh_builder.h` | the native `MeshBuilder` (the seam) and its `toModel()` |
-| `rif/model.h` | the API: `ModelOut`, `Design`, `designs()`, `findDesign(id)`, `build(design, level, params)` |
+| `rif/model.h` | the API: `ModelOut`, `Design` (id, title, the game picker's category, parameters, levels), `designs()`, `findDesign(id)`, `build(design, level, params)` |
 | `MANIFEST.txt` | the designs and the modules they reached |
 | `report.json` | with `--compare`: every comparison and the timing |
 
@@ -70,15 +76,19 @@ every unsupported construct with its file, line and column in one `TranspileErro
 | an optional field or `T \| undefined` of a value type | `rif::Opt<T>` |
 | `Record<string, V>`, `Map`, `Set` | `rif::Rec<V>*`, `rif::Map<K, V>*`, `rif::Set<T>*` (insertion-ordered) |
 | a function type, a closure | `rif::Fn<R(A...)>`; closures capture by value, a captured local that is reassigned is boxed |
-| a two-member union | `rif::Union<A, B>` |
+| a union of two or three members | `rif::Union<A, B>` (three nest: `Union<A, Union<B, C>>`); `==` and truthiness look at the live member |
+| a type parameter constrained to string, number or boolean literals | erased to `rif::Str`, `double`, `bool` |
 | a class | a struct with `__ctor`; a method is virtual only where a subclass overrides it |
 | a generic function | a template, its type arguments inferred at the call |
+| a function value passed where a function type with more parameters or other types is expected | an adapter lambda that drops or converts them |
+| a regular expression literal | `rif::Regex`: a backtracking matcher for the subset the generator uses (classes, groups, alternation, greedy and lazy repeats, anchors, word boundaries, backreferences, `i` and `g`) |
 | `unknown` | `rif::Unit`; `any` is refused |
 
 Every object lives in a **per-build bump arena** (`rif::BuildScope`, thread-local): a build allocates
 by moving a pointer and frees everything at once when it returns, so no destructor runs and nothing is
-reference-counted. Module constants are built once, in a permanent arena (`initModules()`). Builds on
-different threads do not share state.
+reference-counted. Module constants are built once, in a permanent arena (`initModules()`); the module
+variables builds write are per thread and reset by every build (below). Builds on different threads do
+not share state.
 
 Each expression is emitted at the type it is stored as, then coerced to the checker's narrowed type at
 the use, then to the target's type. Evaluation order follows JavaScript: an argument whose evaluation
@@ -100,11 +110,56 @@ An element write (`v[0] = ...`) is accepted only:
 Anything else is refused with the reason, as is comparing tuples by identity. Rewriting such code to
 build a new tuple (`v = [x, v[1], v[2]]`) is always accepted.
 
+A tuple value is never undefined. The factory compiles without `noUncheckedIndexedAccess`, so
+`const last = out[out.length - 1]` is typed as the tuple even when `out` is empty, and a guard
+`if (last && ...)` would always pass in C++ (an empty tuple of zeros). A tuple tested for truthiness
+(`if`, `&&`, `||`, `!`, `?:`) is refused; test the length instead -
+`const last = out.length ? out[out.length - 1] : undefined` is a `rif::Opt` of the tuple.
+
+### What differs from JavaScript
+
+- **Identity of converted objects.** A value of one struct passed where another shape is expected is
+  converted: a new object with the target's fields (null stays null). An interface that `extends`
+  another is its own struct too. So a downcast (`c as Variant`, where `c` came in as the base
+  `FillCandidate`) finds only the base's fields, and a write through the converted copy does not reach
+  the original. The generator avoids both: it looks the full object up by a key
+  (`previews/blockKit.ts`), or keeps one array of the objects it means (`hullKit.ts` `lodGroups`).
+  `this` cast to a structural type (`this as { m: MeshBuilder }`, to write a readonly field) would
+  be such a copy, and is refused: write the field itself (`csdCoachParts.ts` `drawingInto`).
+- **A literal that spreads a record** (`{ ...TOWER_PALETTE, plaster }`) is a `rif::Rec`, though
+  TypeScript types it by its named members alone.
+- **A spread copies the fields an object has.** `{ livery, cab, ...o }` with `o: Partial<TruckSpec>`
+  copies only o's present fields: a null pointer, an undefined string or an empty `rif::Opt` is taken
+  as absent, so a field set explicitly to `undefined` does not clear the literal's value as it would
+  in JavaScript.
+- **Strings are UTF-8 bytes.** `length`, indexing and `charCodeAt` count bytes, which is JavaScript's
+  count for the ASCII the generator indexes; `[...s]` splits whole code points. `toUpperCase` and
+  `toLowerCase` map Latin-1, Latin Extended-A, Greek and Cyrillic as JavaScript does (`ß` to `SS`), so
+  the lettering's accented titles (`Ceske drahy` with its hacek and acutes) find their glyphs. Strings
+  order by bytes, which is JavaScript's UTF-16 order below U+E000.
+- **Module state a build writes.** A module variable that a function reassigns (`let style`), or a
+  container it mutates (a memo `Map`, a `WeakMap` keyed by a builder or an array, `CACHE.get(k)!.push`),
+  is per thread in C++ and reset to its initial value at the start of every build
+  (`rif::gen::resetBuildState`, called by `rif::models::build`). JavaScript keeps such state from one
+  build to the next; here the previous build's objects are freed with its arena and another thread may
+  be building, so a cache starts empty and a `WeakMap` never meets a dead key's address. A design's
+  model must not depend on what an earlier build left behind - in TypeScript neither.
+- **Tuples are values** (above): element writes are checked; comparing tuples compares elements.
+
+### JS-only code
+
+A few devices exist for Node alone: a memo cache keyed by object identity, a recorder that replays
+calls, a patch on a prototype. They sit behind `NATIVE` (`generator/nativeTarget.ts`, `false` in
+TypeScript): the transpiler keeps only the live branch of `if (NATIVE)` / `if (!NATIVE)` and treats
+`NATIVE` as `true`, so the C++ follows the plain path. Both branches must give the same model; the
+comparison checks it.
+
 ### The seam
 
 `generator/meshBuilder.ts` and `threeBuilder.ts` are not transpiled. `MeshCore` (`generator/meshCore.ts`)
 is, and the native `rif::MeshBuilder` derives from it, so a design calls the same members it calls in
-TypeScript. `toModel()` reads the groups and palette into a `ModelOut`.
+TypeScript. `toModel()` reads the groups and palette into a `ModelOut`. A generator class that extends
+`MeshBuilder` is emitted after the seam's header and constructed through `MeshCore`'s constructor.
 
 ### Bit-exactness
 
@@ -129,9 +184,13 @@ checked here.
 
 ## Comparing and timing
 
-`--compare` (`compare.ts`) compiles `models.cpp` with `harness/compare_main.cpp` (`g++` or `$CXX`,
-`-O2` with the flags above), then builds every design at every coverage combination of its parameters
-([../models/lod.md](../models/lod.md)) at every level it has, in both languages. It compares the
+`--compare` (`compare.ts`) compiles the parts, the API and the runtime with `harness/compare_main.cpp`
+(`g++` or `$CXX`, `-O2` with the flags above), each source to its own object in parallel (`CPP_JOBS`,
+default the CPU count; an object newer than its source and the headers is kept), then builds every
+design at every coverage combination of its parameters ([../models/lod.md](../models/lod.md)) at every
+level it has, in both languages. `CPP_COMBOS=n` takes the defaults and n - 1 other combinations spread
+through the list instead: the whole catalog's coverage is about 97,000 builds. A build that throws in
+one language must throw in the other. It compares the
 `Float32` bits of positions, normals and colours per material, with the materials in order by name. The run
 fails on any difference. `CPP_ROUNDS` (default 5; 0 skips timing) sets the timed rounds.
 
@@ -143,21 +202,30 @@ conversion, kept for exactness.
 ## Tests
 
 - `test/cppTranspile.test.ts` (quick suite): the tuple fixtures (`test/fixtures/cpp/tuples.ts`) - the
-  accepted ones transpile, the refused ones fail with their reasons - every tree design transpiles
-  at every level, and `rif::toNumber` gives the same double as `Number()` for a set of edge cases
-  (compiled from `test/fixtures/cpp/toNumber_main.cpp`; skipped where no C++ compiler is installed).
-- `test/cppCompare.test.ts` (full suite only): the `--compare` run over the tree designs, skipped where
-  no C++ compiler is installed.
+  accepted ones transpile, the refused ones fail with their reasons - the module rules
+  (`test/fixtures/cpp/modules.ts`: module state a build writes is per thread and reset per build,
+  read-only tables are shared, a record spread stays a record, an absent array converts to null, a
+  `this` cast to a structural type is refused), every tree design transpiles
+  at every level, `rif::toNumber` gives the same double as `Number()` for a set of edge cases
+  (`test/fixtures/cpp/toNumber_main.cpp`), and the regular expressions and case mapping give
+  JavaScript's results on the generator's own patterns and the engine's corners
+  (`test/fixtures/cpp/strings_main.cpp`); the compiled ones are skipped where no C++ compiler is
+  installed.
+- `test/cppCompare.test.ts` (full suite only): the `--compare` run over the tree designs, and over
+  the designs that once built differently in C++ (`REGRESSIONS`, three combinations each), skipped
+  where no C++ compiler is installed.
 
 `pnpm exec tsc --noEmit -p tools/cpp-transpile/tsconfig.json` type-checks the tool.
 
-## Adding designs (later phases)
+## A new design
 
-1. Add the ids to the selection in `main.ts` (or pass `--ids`) and run `pnpm cpp:transpile`.
-2. Each unsupported construct is listed with its location. Support it in `transpile.ts` (and the
-   runtime) when it is general; rewrite the design's code when a cheaper equivalent exists (a tuple
-   built whole instead of written element by element).
-3. Run `--compare` until every build is identical, add the designs to the tests, and re-import in
-   rail-island-bgfx.
+Every design is taken in, so a new one is transpiled with the rest:
+
+1. Run `pnpm cpp:transpile --ids=<id>`. Each unsupported construct is listed with its location.
+   Support it in `transpile.ts` (and the runtime) when it is general; rewrite the design's code when a
+   cheaper equivalent exists (a tuple built whole instead of written element by element, a lookup by
+   key instead of a downcast), keeping the TypeScript's model as it was.
+2. Run `pnpm cpp:transpile --ids=<id> --compare` until every build is identical.
+3. Re-import in rail-island-bgfx when the game should have it.
 
 Generated C++ is never edited by hand; neither is the copy in the bgfx repository.

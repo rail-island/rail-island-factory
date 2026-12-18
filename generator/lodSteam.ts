@@ -30,7 +30,7 @@ import type { Clip } from "./freightWagonParts.ts";
 export function halfTable(half: readonly Pt[]): Table {
   const out: Array<[number, number]> = [];
   for (const [z, y] of half) {
-    const last = out[out.length - 1];
+    const last = out.length ? out[out.length - 1] : undefined;
     if (last && y <= last[0] + 1e-6) {
       if (Math.abs(z - last[1]) < 1e-6) continue;
       out.push([last[0] + 0.03, z]);
@@ -61,7 +61,7 @@ export function joinSameColour(bands: readonly LodBand[], palette: Record<string
   const colour = (m: string) => palette[m]?.color ?? m;
   const out: LodBand[] = [];
   for (const b of bands) {
-    const last = out[out.length - 1];
+    const last = out.length ? out[out.length - 1] : undefined;
     if (last && colour(last[2]) === colour(b[2])) out[out.length - 1] = [last[0], b[1], last[2]];
     else out.push([b[0], b[1], b[2]]);
   }
@@ -268,7 +268,7 @@ function volumeShells(vols: readonly Volume[], X: (x: number) => number): LodShe
 function joinBands(bands: readonly LodBand[]): LodBand[] {
   const out: LodBand[] = [];
   for (const [a, b, m] of [...bands].sort((p, q) => p[0] - q[0])) {
-    const last = out[out.length - 1];
+    const last = out.length ? out[out.length - 1] : undefined;
     if (last && last[2] === m) out[out.length - 1] = [last[0], Math.max(last[1], b), m];
     else out.push([last ? Math.max(a, last[1]) : a, b, m]);
   }

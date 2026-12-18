@@ -308,19 +308,18 @@ export function industrialWind(given?: ParamValues): MeshBuilder {
   m.animate({ name: 'wind', times: [0, 2, 4, 6], tracks: [{ node: 'rotor', path: 'rotation', values: [0,0,0,1, 0,0,-Math.sin(Math.PI/3),Math.cos(Math.PI/3), 0,0,-Math.sin(2*Math.PI/3),Math.cos(2*Math.PI/3), 0,0,0,-1] }], drive: { drive: 'time' } });
   return m;
 }
-const lowBuilders: Record<string, ProceduralDesign['build']> = {industrialMill:industrialMillLod,industrialHall:industrialHallLod,industrialSaw:industrialSawLod,industrialWarehouse:industrialWarehouseLod,industrialChimney:industrialChimneyLod,industrialTank:industrialTankLod,industrialFoundry:industrialFoundryLod,industrialPower:industrialPowerLod,industrialProcess:industrialProcessLod,industrialWind:industrialWindLod};
-const design = (id: string, title: string, build: ProceduralDesign['build'], params: ParamSpec[]): ProceduralDesign => ({ id, title, build, buildLod:lowBuilders[build.name], lodTriangles: /power-plant|chemical-factory/.test(id) ? 500 : 100, params, catalog: INDUSTRY_CATALOG, ...(params.includes(FINISH) ? { finishParams: ['finish'] } : {}) });
+const design = (id: string, title: string, build: ProceduralDesign['build'], buildLod: ProceduralDesign['build'], params: ParamSpec[]): ProceduralDesign => ({ id, title, build, buildLod, lodTriangles: /power-plant|chemical-factory/.test(id) ? 500 : 100, params, catalog: INDUSTRY_CATALOG, ...(params.includes(FINISH) ? { finishParams: ['finish'] } : {}) });
 export const INDUSTRY: readonly ProceduralDesign[] = [
-  design('ind-building-a', 'Brick manufacturing mill', industrialMill, BUILDING_PARAMS),
-  design('ind-building-h', 'Ventilated assembly hall', industrialHall, BUILDING_PARAMS),
-  design('ind-building-k', 'Daylight sawtooth works', industrialSaw, BUILDING_PARAMS),
-  design('ind-building-s', 'Loading warehouse', industrialWarehouse, BUILDING_PARAMS),
-  design('ind-chimney-basic', 'Industrial chimney', industrialChimney, CHIMNEY_PARAMS),
-  design('ind-detail-tank', 'Industrial storage tanks', industrialTank, TANK_PARAMS),
-  design('industry-factory-a', 'Heavy industrial works', industrialFoundry, BUILDING_PARAMS),
-  design('industry-power-plant', 'Power generation plant', industrialPower, POWER_PARAMS),
-  design('chemical-factory', 'Chemical and refining plant', industrialProcess, PROCESS_PARAMS),
-  { ...design('industry-wind-turbine', 'Wind turbine', industrialWind, MACHINE_PARAMS), game: { block: { rects: [{ x: 0, z: 0, w: 0.2, d: 0.59 }] } } },
+  design('ind-building-a', 'Brick manufacturing mill', industrialMill, industrialMillLod, BUILDING_PARAMS),
+  design('ind-building-h', 'Ventilated assembly hall', industrialHall, industrialHallLod, BUILDING_PARAMS),
+  design('ind-building-k', 'Daylight sawtooth works', industrialSaw, industrialSawLod, BUILDING_PARAMS),
+  design('ind-building-s', 'Loading warehouse', industrialWarehouse, industrialWarehouseLod, BUILDING_PARAMS),
+  design('ind-chimney-basic', 'Industrial chimney', industrialChimney, industrialChimneyLod, CHIMNEY_PARAMS),
+  design('ind-detail-tank', 'Industrial storage tanks', industrialTank, industrialTankLod, TANK_PARAMS),
+  design('industry-factory-a', 'Heavy industrial works', industrialFoundry, industrialFoundryLod, BUILDING_PARAMS),
+  design('industry-power-plant', 'Power generation plant', industrialPower, industrialPowerLod, POWER_PARAMS),
+  design('chemical-factory', 'Chemical and refining plant', industrialProcess, industrialProcessLod, PROCESS_PARAMS),
+  { ...design('industry-wind-turbine', 'Wind turbine', industrialWind, industrialWindLod, MACHINE_PARAMS), game: { block: { rects: [{ x: 0, z: 0, w: 0.2, d: 0.59 }] } } },
   // at sea, with a helideck (docs/models/industry.md, "Offshore platform"); no city builds it (cityVariants.ts)
   {
     id: 'industry-offshore-platform', title: 'Offshore oil platform', build: offshorePlatform, buildLod: offshorePlatformLod, lodTriangles: 500,

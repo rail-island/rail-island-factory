@@ -233,7 +233,7 @@ export function drawCar(m: MeshBuilder, c: CarDef, X: (d: number) => number, o: 
     m.scope("shell", () => carbodyShell(m, b, X, painter, cut));
     for (const s of [1, -1])
       m.scope(s > 0 ? "right side" : "left side", () => {
-        c.windows.forEach((w, r) => rowOn(w, s) &&
+        c.windows.forEach((w, r) => { if (rowOn(w, s))
           m.scope(`windows ${r + 1}`, () => w.spans.forEach(([a, e], i) => m.scope(`window ${i + 1}`, () => {
             if (w.cornerR) {
               roundedSidePanel(m, b, X, s, w.frame, a, e, w.y[0], w.y[1], w.cornerR, 0.006, 0.03);
@@ -242,8 +242,8 @@ export function drawCar(m: MeshBuilder, c: CarDef, X: (d: number) => number, o: 
             }
             sidePanel(m, b, X, s, w.frame, a, e, w.y[0], w.y[1], 0.006, 0.03);
             sidePanel(m, b, X, s, w.glass ?? "glass", a + 0.04, e - 0.04, w.y[0] + 0.04, w.y[1] - 0.04, 0.012, 0.004);
-          }))));
-        m.scope("doors", () => c.doors.spans.forEach(([a, e], i) => doorOn(c, i, s) && m.scope(`door ${i + 1}`, () => door(m, c, b, X, s, a, e, i))));
+          }))); });
+        m.scope("doors", () => c.doors.spans.forEach(([a, e], i) => { if (doorOn(c, i, s)) m.scope(`door ${i + 1}`, () => door(m, c, b, X, s, a, e, i)); }));
         if (c.fluting) m.scope("fluting", () => fluting(m, c, b, X, s));
         for (const l of c.lettering ?? []) m.scope("lettering", () => sideLettering(m, b, X, s, l.text, l.d, l.y, l.h, l.mat, 0.012, l.letterStroke === undefined ? undefined : l.h * l.letterStroke));
       });

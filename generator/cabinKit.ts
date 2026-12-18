@@ -304,7 +304,7 @@ function lodBands(s: CabinSpec): LodBand[] {
     if (y1 - y0 < 1e-6) continue;
     // detail materials never reach a LOD: the glazing is the LOD glass, the rubber bumper dark frame
     const m = GLASSY.has(mat) ? LOD_GLASS : mat === "rubber" ? "frame" : mat;
-    const last = out[out.length - 1];
+    const last = out.length ? out[out.length - 1] : undefined;
     if (last && last[2] === m) out[out.length - 1] = [last[0], y1, m];
     else out.push([y0, y1, m]);
   }

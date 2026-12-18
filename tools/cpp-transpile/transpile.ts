@@ -61,8 +61,10 @@ interface Shape {
 }
 
 export interface TranspileResult {
-  /** The generated translation unit (one file: every module's code in its namespace). */
-  source: string;
+  /** The declarations every part includes (models.h): types, prototypes, module variables, conversions, templates. */
+  header: string;
+  /** The definitions, split into translation units of about PART_LINES lines; the first also defines the module variables and initModules. */
+  parts: string[];
   modules: string[];
   stats: Record<string, number>;
   /** C++ name of an entry function, by `source:name`. */
@@ -106,6 +108,11 @@ export class CppTranspiler {
   private shapeOfType = new Map<ts.Type, number>();
   private shapeNames = new Map<number, string>();
   private conversions = new Map<string, { from: number; to: number; name: string }>();
+  private convCtx = "";
+
+  private shapeWhere(sh: Shape): string {
+    return `${sh.hint || "struct"}{${sh.fields.map((f) => f.name).slice(0, 6).join(",")}}`;
+  }
 
   // per-function state
   private boxed = new Set<ts.Symbol>();
@@ -116,7 +123,7 @@ export class CppTranspiler {
   private tmpCount = 0;
   private localNames = new Map<ts.Symbol, string>();
   private pureFns = new Map<ts.Node, boolean>();
-  private stats = { functions: 0, classes: 0, structs: 0, conversions: 0, lines: 0 };
+  private stats = { functions: 0, classes: 0, structs: 0, conversions: 0, lines: 0, parts: 0 };
 
   constructor(generatorDir: string, tsconfig: string) {
     this.genDir = path.resolve(generatorDir);
@@ -170,6 +177,12 @@ export class CppTranspiler {
     if (!this.inGenerator(decl)) return null;
     if (ts.isFunctionDeclaration(decl) && ts.isSourceFile(decl.parent)) return decl;
     if (ts.isClassDeclaration(decl) && ts.isSourceFile(decl.parent)) return decl;
+    // a name a module-level destructuring binds (`const { W, A } = RAILJET;`): its statement
+    if (ts.isBindingElement(decl)) {
+      let d: ts.Node = decl;
+      while (ts.isBindingElement(d) || ts.isObjectBindingPattern(d) || ts.isArrayBindingPattern(d)) d = d.parent;
+      return ts.isVariableDeclaration(d) ? this.unitOf(d) : null;
+    }
     if (ts.isVariableDeclaration(decl) && ts.isVariableDeclarationList(decl.parent) && ts.isVariableStatement(decl.parent.parent) && ts.isSourceFile(decl.parent.parent.parent)) return decl.parent.parent;
     if ((ts.isMethodDeclaration(decl) || ts.isPropertyDeclaration(decl) || ts.isGetAccessor(decl) || ts.isSetAccessor(decl) || ts.isConstructorDeclaration(decl)) && ts.isClassDeclaration(decl.parent)) return decl;
     if (ts.isParameter(decl) && ts.isConstructorDeclaration(decl.parent) && ts.getModifiers(decl)?.length) return decl;
@@ -183,7 +196,9 @@ export class CppTranspiler {
   }
 
   private reachIdentifier(id: ts.Identifier): void {
-    const sym = this.resolve(this.checker.getSymbolAtLocation(id));
+    // `{ hw, endPlan }` reaches the values its shorthand properties name
+    const short = ts.isShorthandPropertyAssignment(id.parent) && id.parent.name === id;
+    const sym = this.resolve(short ? this.checker.getShorthandAssignmentValueSymbol(id.parent) : this.checker.getSymbolAtLocation(id));
     for (const d of sym?.declarations ?? []) {
       const u = this.unitOf(d);
       if (u) this.enqueue(u);
@@ -209,7 +224,38 @@ export class CppTranspiler {
       this.reachIdentifier(node);
       return;
     }
-    ts.forEachChild(node, (c) => this.walkReach(c));
+    this.eachLive(node, (c) => this.walkReach(c));
+  }
+
+  /**
+   * The branch of `if (NATIVE)` / `if (!NATIVE)` the C++ keeps (generator/nativeTarget.ts):
+   * true the then-branch, false the else-branch, null for any other statement.
+   */
+  nativeIf(n: ts.Node): boolean | null {
+    if (!ts.isIfStatement(n)) return null;
+    let c = n.expression;
+    let neg = false;
+    while (ts.isParenthesizedExpression(c)) c = c.expression;
+    if (ts.isPrefixUnaryExpression(c) && c.operator === ts.SyntaxKind.ExclamationToken) {
+      neg = true;
+      c = c.operand;
+    }
+    if (!ts.isIdentifier(c) || c.text !== "NATIVE") return null;
+    const d = this.resolve(this.checker.getSymbolAtLocation(c))?.declarations?.[0];
+    if (!d || !d.getSourceFile().fileName.endsWith("/nativeTarget.ts")) return null;
+    return !neg;
+  }
+
+  /** ts.forEachChild without the branch of an `if (NATIVE)` the C++ drops. */
+  eachLive(n: ts.Node, f: (c: ts.Node) => void): void {
+    const keep = this.nativeIf(n);
+    if (keep === null) {
+      ts.forEachChild(n, f);
+      return;
+    }
+    const s = n as ts.IfStatement;
+    const live = keep ? s.thenStatement : s.elseStatement;
+    if (live) f(live);
   }
 
   private classOf(n: ts.Node): ts.ClassDeclaration {
@@ -273,6 +319,12 @@ export class CppTranspiler {
     }
   }
 
+  /** About how many lines of definitions go in one part (translation unit) of the output. */
+  static readonly PART_LINES = 20000;
+
+  /** Entry `source:name` -> its declaration's `source:name`, where it was re-exported. */
+  private readonly entryAliases = new Map<string, string>();
+
   reach(entries: Entry[], members: MemberEntry[] = []): void {
     for (const e of entries) {
       const sf = this.sourceFile(e.source);
@@ -282,6 +334,8 @@ export class CppTranspiler {
         const d = sym?.declarations?.[0];
         const u = d && this.unitOf(d);
         if (!u) throw new TranspileError(`no top-level export ${name} in ${e.source}`);
+        const own = d && (d as ts.NamedDeclaration).name;
+        if (own && ts.isIdentifier(own)) this.entryAliases.set(`${e.source}:${name}`, `${path.relative(this.genDir, d.getSourceFile().fileName)}:${own.text}`);
         this.enqueue(u);
       }
     }
@@ -311,8 +365,29 @@ export class CppTranspiler {
     return `m_${path.relative(this.genDir, file).replace(/\.ts$/, "").replace(/[^A-Za-z0-9]/g, "_")}`;
   }
 
-  private className(c: ts.ClassDeclaration): string {
-    return CppTranspiler.escape(c.name!.text);
+  private anonClasses = new Map<ts.Node, string>();
+  private readonly classNames = new Map<ts.ClassLikeDeclaration, string>();
+
+  private className(c: ts.ClassLikeDeclaration): string {
+    if (c.name) {
+      // two modules may each have a class of the same name (ships.ts and hullKit.ts TriBatch)
+      let n = this.classNames.get(c);
+      if (!n) {
+        const taken = new Set(this.classNames.values());
+        const base = CppTranspiler.escape(c.name.text);
+        n = base;
+        for (let i = 2; taken.has(n); i++) n = `${base}_${i}`;
+        this.classNames.set(c, n);
+      }
+      return n;
+    }
+    let n = this.anonClasses.get(c);
+    if (!n) {
+      n = `AnonClass${this.anonClasses.size + 1}`;
+      this.anonClasses.set(c, n);
+      this.fail(c, "an unnamed class");
+    }
+    return n;
   }
 
   private tmp(prefix = "t"): string {
@@ -331,13 +406,27 @@ export class CppTranspiler {
   }
 
   private nullable(cpp: string): string {
-    if (cpp === "double" || cpp === "bool" || this.tup(cpp)) return `rif::Opt<${cpp}>`;
+    if (cpp === "double" || cpp === "bool" || this.tup(cpp) || this.htup(cpp)) return `rif::Opt<${cpp}>`;
     return cpp;
   }
 
   private nonNull(cpp: string): string {
     const m = cpp.match(/^rif::Opt<(.+)>$/);
     return m ? m[1]! : cpp;
+  }
+
+  /** A mixed tuple's element types, or null. */
+  private htup(cpp: string): string[] | null {
+    const m = cpp.match(/^rif::HTup<(.+)>$/);
+    return m ? this.splitTop(m[1]!) : null;
+  }
+
+  /** A two-member union's members, split at the top-level comma. */
+  private unionParts(cpp: string): [string, string] | null {
+    const m = cpp.match(/^rif::Union<(.+)>$/);
+    if (!m) return null;
+    const p = this.splitTop(m[1]!);
+    return p.length === 2 ? [p[0]!, p[1]!] : null;
   }
 
   /** A value tuple's element type and length, or null. */
@@ -348,6 +437,19 @@ export class CppTranspiler {
 
   private typeArgs(t: ts.Type): readonly ts.Type[] {
     return this.checker.getTypeArguments(t as ts.TypeReference);
+  }
+
+  /** An object type that is a struct: not an array, tuple, function, class instance or library type. */
+  private isPlainObject(t: ts.Type): boolean {
+    if (t.isIntersection()) return t.types.every((x) => this.isPlainObject(x));
+    if (!(t.flags & ts.TypeFlags.Object)) return false;
+    if (this.checker.isArrayType(t) || this.checker.isTupleType(t) || this.isFunctionType(t)) return false;
+    const sym = t.getSymbol();
+    if (sym?.declarations?.some(ts.isClassDeclaration)) return false;
+    const lib = this.libName(t);
+    if (lib && lib !== "__object" && lib !== "__type") return false;
+    if (this.checker.getIndexInfoOfType(t, ts.IndexKind.String)) return false;
+    return true;
   }
 
   private isFunctionType(t: ts.Type): boolean {
@@ -366,7 +468,7 @@ export class CppTranspiler {
     if (t.flags & ts.TypeFlags.TypeParameter) {
       const c = this.checker.getBaseConstraintOfType(t);
       if ((t as ts.TypeParameter & { isThisType?: boolean }).isThisType) return this.cpp(c ?? t, node);
-      return `T_${t.symbol.name}`;
+      return this.erasedParam(t) ?? `T_${t.symbol.name}`;
     }
     if (t.flags & (ts.TypeFlags.Number | ts.TypeFlags.NumberLiteral)) return "double";
     if (t.flags & (ts.TypeFlags.Boolean | ts.TypeFlags.BooleanLiteral)) return "bool";
@@ -378,13 +480,49 @@ export class CppTranspiler {
       const rest = t.types.filter((x) => !this.isUndefinedLike(x));
       const opt = rest.length < t.types.length;
       if (!rest.length) return UNDEF;
-      const parts = [...new Set(rest.map((x) => this.cpp(x, node)))];
+      // plain object members (and intersections of them) merge into one struct
+      const objs = rest.filter((x) => this.isPlainObject(x));
+      const others = rest.filter((x) => !objs.includes(x));
+      const merged = objs.length >= 2 ? this.shapeCpp(objs.length === rest.length ? t : (this.checker as unknown as { getUnionType(types: ts.Type[]): ts.Type }).getUnionType(objs), node, objs) : null;
+      let parts = [...new Set([...(merged ? [merged] : objs.map((x) => this.cpp(x, node))), ...others.map((x) => this.cpp(x, node))])];
+      // arrays and tuples of one element type: one array
+      if (parts.length > 1 && rest.every((x) => this.checker.isArrayType(x) || this.checker.isTupleType(x))) {
+        const elOf = (p: string): string | null => {
+          const a = p.match(/^rif::Arr<(.+)>\*$/)?.[1];
+          if (a) return a;
+          const tu = this.tup(p);
+          if (tu) return tu.el;
+          const ht = this.htup(p);
+          if (ht && ht.every((x) => this.sameCpp(x, ht[0]!))) return ht[0]!;
+          return null;
+        };
+        const els = parts.map(elOf);
+        if (els.every((x) => x !== null && this.sameCpp(x, els[0]!))) parts = [`rif::Arr<${els[0]}>*`];
+        else if (rest.every((x) => this.checker.isTupleType(x) || this.checker.isArrayType(x))) {
+          // tuples of different element shapes: an array of the merged element
+          const elTypes = rest.flatMap((x) => [...this.typeArgs(x)]);
+          const objsEl = elTypes.filter((x) => !this.isUndefinedLike(x));
+          if (objsEl.every((x) => this.isPlainObject(x))) parts = [`rif::Arr<${this.shapeCpp((this.checker as unknown as { getUnionType(types: ts.Type[]): ts.Type }).getUnionType(objsEl), node, objsEl)}>*`];
+          else if (objsEl.every((x) => this.checker.isTupleType(x) || this.checker.isArrayType(x))) {
+            const inner = this.cpp((this.checker as unknown as { getUnionType(types: ts.Type[]): ts.Type }).getUnionType(objsEl), node);
+            parts = [`rif::Arr<${inner}>*`];
+          }
+        }
+      }
+      // a tuple beside an array of its element type: the array holds both
+      parts = parts.filter((p) => {
+        const tu = this.tup(p);
+        return !tu || !parts.some((q) => this.sameCpp(q, `rif::Arr<${tu.el}>*`));
+      });
       let base: string;
       if (parts.length === 1) base = parts[0]!;
       else if (parts.every((p) => p === "bool")) base = "bool";
       else if (parts.length === 2) {
         const [a, b] = parts.includes("double") ? ["double", parts.find((p) => p !== "double")!] : (parts as [string, string]);
         base = `rif::Union<${a}, ${b}>`;
+      } else if (parts.length === 3 && !parts.some((p) => p.startsWith("@S") || p.startsWith("rif::Union<"))) {
+        // three kinds (`string | LodBand[] | (u, y) => string`): the first, or a union of the other two
+        base = `rif::Union<${parts[0]}, rif::Union<${parts[1]}, ${parts[2]}>>`;
       } else if (rest.every((x) => x.flags & ts.TypeFlags.Object && !this.checker.isArrayType(x) && !this.checker.isTupleType(x) && !this.isFunctionType(x))) {
         base = this.shapeCpp(t, node, rest);
       } else {
@@ -393,16 +531,41 @@ export class CppTranspiler {
       }
       return opt ? this.nullable(base) : base;
     }
-    if (t.isIntersection()) return this.shapeCpp(t, node);
+    if (t.isIntersection()) {
+      // `Array.isArray(x)` narrows a readonly array to `readonly T[] & any[]`: the any[] adds nothing
+      const anyArr = (x: ts.Type) => this.checker.isArrayType(x) && !!(this.checker.getTypeArguments(x as ts.TypeReference)[0]!.flags & ts.TypeFlags.Any);
+      const rest = t.types.filter((x) => !anyArr(x));
+      if (rest.length === 1 && rest.length < t.types.length) return this.cpp(rest[0]!, node);
+      return this.shapeCpp(t, node);
+    }
     if (t.flags & ts.TypeFlags.Object) {
       if (this.checker.isArrayType(t)) return `rif::Arr<${this.elementCpp(this.typeArgs(t)[0]!, node)}>*`;
       if (this.checker.isTupleType(t)) {
-        const els = [...new Set(this.typeArgs(t).map((x) => this.elementCpp(x, node)))];
-        const target = (t as ts.TupleTypeReference).target;
-        const n = this.typeArgs(t).length;
+        const target0 = (t as ts.TupleTypeReference).target;
+        const all = this.typeArgs(t);
+        const restUnknown = target0.hasRestElement && target0.elementFlags[all.length - 1]! & ts.ElementFlags.Rest && all[all.length - 1]!.flags & (ts.TypeFlags.Unknown | ts.TypeFlags.Any);
+        const args = restUnknown ? all.slice(0, -1) : all;
+        const els = [...new Set(args.map((x) => this.elementCpp(x, node)))];
+        const target = restUnknown ? { hasRestElement: false, minLength: Math.min(target0.minLength, args.length), elementFlags: target0.elementFlags.slice(0, -1) } : target0;
+        const n = args.length;
         if (els.length === 1 && !target.hasRestElement && target.minLength === n && n >= 1 && n <= 16) return `rif::Tup<${els[0]}, ${n}>`;
         if (els.length === 1) return `rif::Arr<${els[0]}>*`;
         if (els.length === 0) return "rif::Arr<double>*";
+        if (!target.hasRestElement && n >= 1 && n <= 16) {
+          // a mixed tuple: one C++ type per element, an optional element nullable
+          const parts = args.map((x, i) => {
+            let c = this.elementCpp(x, node);
+            if (c === UNDEF) c = "rif::Opt<double>";
+            return target.elementFlags[i]! & ts.ElementFlags.Optional ? this.nullable(c) : c;
+          });
+          return `rif::HTup<${parts.join(", ")}>`;
+        }
+        const flat = args.flatMap((x) => (x.isUnion() ? x.types : [x]));
+        if (target.hasRestElement && flat.every((x) => this.isPlainObject(x))) {
+          // `[...EndItem[], { kind: "paint", ... }]`: an array of the elements' merged struct
+          const u = (this.checker as unknown as { getUnionType(types: ts.Type[]): ts.Type }).getUnionType(flat);
+          return `rif::Arr<${this.shapeCpp(u, node, flat)}>*`;
+        }
         this.typeFail(node, `heterogeneous tuple ${this.checker.typeToString(t)}`);
         return "rif::Arr<double>*";
       }
@@ -412,14 +575,30 @@ export class CppTranspiler {
         return `rif::Map<${this.cpp(k!, node)}, ${this.elementCpp(v!, node)}>*`;
       }
       if (lib === "Set" || lib === "ReadonlySet") return `rif::Set<${this.cpp(this.typeArgs(t)[0]!, node)}>*`;
+      if (lib === "WeakMap") {
+        const [k, v] = this.typeArgs(t);
+        return `rif::Map<${this.cpp(k!, node)}, ${this.elementCpp(v!, node)}>*`;
+      }
+      if (lib === "WeakSet") return `rif::Set<${this.cpp(this.typeArgs(t)[0]!, node)}>*`;
+      if (lib === "Float64Array") return "rif::Arr<double>*";
+      if (lib === "ArrayLike" || lib === "ReadonlyArray") {
+        const a = t.aliasTypeArguments?.[0] ?? this.typeArgs(t)[0];
+        if (a) return `rif::Arr<${this.elementCpp(a, node)}>*`;
+      }
+      if (lib === "RegExp") return "rif::Regex";
+      if (lib === "RegExpMatchArray" || lib === "RegExpExecArray") return "rif::Arr<rif::Str>*";
       if (t.aliasSymbol?.name === "Record" || (t.aliasSymbol?.name === "Readonly" && t.aliasTypeArguments?.[0]?.aliasSymbol?.name === "Record")) {
         const r = t.aliasSymbol.name === "Record" ? t : t.aliasTypeArguments![0]!;
         const [k, v] = r.aliasTypeArguments!;
+        const numeric = (x: ts.Type) => !!(x.flags & ts.TypeFlags.NumberLike);
+        if (numeric(k!) || (k!.isUnion() && k!.types.every(numeric))) return `rif::Map<double, ${this.elementCpp(v!, node)}>*`;
         if (!(k!.flags & (ts.TypeFlags.StringLike | ts.TypeFlags.Union))) this.typeFail(node, `record key ${this.checker.typeToString(k!)}`);
         return `rif::Rec<${this.elementCpp(v!, node)}>*`;
       }
       const sidx = this.checker.getIndexInfoOfType(t, ts.IndexKind.String);
       if (sidx && t.getProperties().length === 0) return `rif::Rec<${this.elementCpp(sidx.type, node)}>*`;
+      const nidx = this.checker.getIndexInfoOfType(t, ts.IndexKind.Number);
+      if (nidx && t.getProperties().length === 0 && !this.checker.isArrayType(t) && !this.checker.isTupleType(t)) return `rif::Map<double, ${this.elementCpp(nidx.type, node)}>*`;
       if (this.isFunctionType(t)) return this.fnCpp(t.getCallSignatures()[0]!, node);
       const sym = t.getSymbol();
       const cd = sym?.declarations?.find(ts.isClassDeclaration);
@@ -431,9 +610,20 @@ export class CppTranspiler {
         this.typeFail(node, `library type ${lib}`);
         return "double";
       }
+      // { ...record, a, b }: TypeScript types it by the named members alone and drops the
+      // record's index signature, but the value holds every key of the record
+      const lit = sym?.declarations?.find(ts.isObjectLiteralExpression);
+      if (lit) {
+        for (const p of lit.properties) {
+          if (!ts.isSpreadAssignment(p)) continue;
+          const from = this.cpp(this.checker.getTypeAtLocation(p.expression), p.expression);
+          if (/^rif::Rec<.+>\*$/.test(this.nonNull(from))) return this.nonNull(from);
+        }
+      }
       return this.shapeCpp(t, node);
     }
     if (t.flags & ts.TypeFlags.Unknown) return "rif::Unit";
+    if (t.flags & ts.TypeFlags.NonPrimitive) return "rif::Obj";
     if (t.flags & ts.TypeFlags.Any) {
       this.typeFail(node, "any");
       return "double";
@@ -454,6 +644,8 @@ export class CppTranspiler {
 
   /** An element's type: undefined in an array element is the element's nullable form. */
   private elementCpp(t: ts.Type, node?: ts.Node): string {
+    // `[]` typed never[]: an array that holds nothing (any array type takes it)
+    if (t.flags & ts.TypeFlags.Never) return "rif::Unit";
     return this.cpp(t, node);
   }
 
@@ -483,7 +675,7 @@ export class CppTranspiler {
     if (name) shape.names.add(name);
     const props: Array<{ name: string; sym?: ts.Symbol; types?: ts.Type[]; optional: boolean }> = parts ? this.mergedProps(parts) : this.checker.getPropertiesOfType(t).map((p) => ({ name: p.name, sym: p, optional: !!(p.flags & ts.SymbolFlags.Optional) }));
     for (const p of props) {
-      if (!/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(p.name)) {
+      if (p.name.startsWith("__@") || /^\d/.test(p.name)) {
         this.typeFail(node, `property name ${p.name}`);
         continue;
       }
@@ -492,7 +684,9 @@ export class CppTranspiler {
       let c = this.cpp(pt, node);
       if (c === UNDEF) c = "rif::Opt<double>";
       if (p.optional) c = this.nullable(c);
-      shape.fields.push({ name: p.name, cname: CppTranspiler.escape(p.name), cpp: c });
+      let cname = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(p.name) ? CppTranspiler.escape(p.name) : `p_${p.name.replace(/[^A-Za-z0-9_]/g, "_")}`;
+      while (shape.fields.some((f) => f.cname === cname)) cname += "_";
+      shape.fields.push({ name: p.name, cname, cpp: c });
     }
     shape.key = shape.fields.map((f) => `${f.name}:${f.cpp}`).sort().join(";");
     const same = this.shapes.find((s) => s.id !== id && s.canonical === s.id && s.key === shape.key && s.key !== "");
@@ -574,21 +768,53 @@ export class CppTranspiler {
     if (from === `rif::Opt<${to}>`) return `rif::val(${code})`;
     if (from === "rif::Opt<double>" && to === "rif::Opt<bool>") return code;
     // unions
-    const fu = from.match(/^rif::Union<(.+), (.+)>$/);
+    const fu = this.unionParts(from);
     if (fu) {
-      if (this.sameCpp(fu[1]!, to)) return `(${code}).a`;
-      if (this.sameCpp(fu[2]!, to)) return `(${code}).b`;
+      if (this.sameCpp(fu[0], to)) return `(${code}).a`;
+      if (this.sameCpp(fu[1], to)) return `(${code}).b`;
     }
-    const tu = to.match(/^rif::Union<(.+), (.+)>$/);
+    const tu = this.unionParts(to);
     if (tu) {
-      if (this.sameCpp(tu[1]!, from) || this.sameCpp(tu[2]!, from)) return `${to}(${code})`;
-      if (from.startsWith("rif::Fn<") && tu[2]!.startsWith("rif::Fn<")) return `${to}(${tu[2]}(${code}))`;
+      if (this.sameCpp(tu[0], from) || this.sameCpp(tu[1], from)) return `${to}(${code})`;
+      if (from.startsWith("rif::Fn<") && tu[1].startsWith("rif::Fn<")) return `${to}(${tu[1]}(${code}))`;
+    }
+    // mixed tuples of convertible elements
+    const fh = this.htup(from), th = this.htup(to);
+    if (fh && th) {
+      const v = this.tmp("h");
+      const els = th.map((tc, i) => (i < fh.length ? this.coerce(`rif::hget<${i}>(${v})`, fh[i]!, tc, node) : `rif::undef<${tc}>()`));
+      return `[&](const auto& ${v}) { return ${to}::of(${els.join(", ")}); }(${code})`;
     }
     // shapes
     const fs = this.shapeId(from), tsId = this.shapeId(to);
     if (fs !== null && tsId !== null) return `${this.conversion(fs, tsId)}(${code})`;
-    // a literal's struct as a record (a table written as an object literal)
+    // a record of other values (a palette of one material struct as another's): a copy
+    const fr = from.match(/^rif::Rec<(.+)>\*$/);
     const tr = to.match(/^rif::Rec<(.+)>\*$/);
+    if (fr && tr) {
+      const v = this.tmp("r");
+      return `[&](${from} ${v}) { if (!${v}) return (${to})nullptr; auto* ${v}o = rif::Rec<${tr[1]}>::make(); ${v}->each([&](const rif::Str& _k, ${fr[1]}& _v) { ${v}o->set(_k, ${this.coerce("_v", fr[1]!, tr[1]!, node)}); }); return ${v}o; }(${code})`;
+    }
+    // a map of other values: a copy
+    const fm = from.match(/^rif::Map<(.+)>\*$/), tm = to.match(/^rif::Map<(.+)>\*$/);
+    if (fm && tm) {
+      const [fk, fv] = this.splitTop(fm[1]!), [tk, tv] = this.splitTop(tm[1]!);
+      if (this.sameCpp(fk!, tk!)) {
+        const v = this.tmp("m");
+        return `[&](${from} ${v}) { if (!${v}) return (${to})nullptr; auto* ${v}o = ${to.slice(0, -1)}::make(); ${v}->each([&](const ${fk}& _k, ${fv}& _v) { ${v}o->set(_k, ${this.coerce("_v", fv!, tv!, node)}); }); return ${v}o; }(${code})`;
+      }
+    }
+    // a record as a struct (`Object.fromEntries` of known keys): the fields present
+    if (fr && tsId !== null) {
+      const v = this.tmp("r");
+      const sets = this.canon(tsId).fields.map((f) => {
+        const target = f.cpp.startsWith("rif::Opt<") ? this.nonNull(f.cpp) : f.cpp;
+        const val = this.coerce(`rif::getOr(${v}, ${this.str(f.name)})`, fr[1]!, target, node);
+        return `if (${v}->has(${this.str(f.name)})) ${v}o->${f.cname} = ${target === f.cpp ? val : `${f.cpp}(${val})`};`;
+      });
+      return `[&](${from} ${v}) { if (!${v}) return (${to})nullptr; auto* ${v}o = rif::make<${to.slice(0, -1)}>(); ${sets.join(" ")} return ${v}o; }(${code})`;
+    }
+    // a literal's struct as a record (a table written as an object literal)
     if (fs !== null && tr) {
       const v = this.tmp("r");
       const sets = this.canon(fs).fields.map((f) => `${v}->set(${this.str(f.name)}, ${this.coerce(`_s->${f.cname}`, f.cpp, tr[1]!, node)});`);
@@ -604,20 +830,131 @@ export class CppTranspiler {
       const el = from.match(/^rif::Arr<(.+)>\*$/)![1]!;
       if (this.sameCpp(el, tt.el)) return `rif::toTup<${tt.n}>(${code})`;
     }
+    // an empty literal's never[] as any array
+    if (from === "rif::Arr<rif::Unit>*" && /^rif::Arr<.+>\*$/.test(to)) return `[&](auto*) { return ${to.slice(0, -1)}::make(); }(${code})`;
     // arrays of convertible elements
     const fa = from.match(/^rif::Arr<(.+)>\*$/), ta = to.match(/^rif::Arr<(.+)>\*$/);
     if (fa && ta) {
       const v = this.tmp("v");
-      return `rif::mapTo<${ta[1]}>(${code}, [](${fa[1]} ${v}) { return ${this.coerce(v, fa[1]!, ta[1]!, node)}; })`;
+      return `rif::convArr<${ta[1]}>(${code}, [](${fa[1]} ${v}) { return ${this.coerce(v, fa[1]!, ta[1]!, node)}; })`;
     }
-    if (from.startsWith("rif::Fn<") && to.startsWith("rif::Fn<")) return `${to}(${code})`;
+    // tuples and arrays of convertible elements, element by element
+    const elsOf = (c: string, n: number): string[] | null => {
+      const tu = this.tup(c);
+      if (tu) return Array.from({ length: tu.n }, () => tu.el);
+      const ht = this.htup(c);
+      if (ht) return ht;
+      const a = c.match(/^rif::Arr<(.+)>\*$/);
+      if (a) return Array.from({ length: n }, () => a[1]!);
+      return null;
+    };
+    const readOf = (c: string, v: string, i: number): string => (this.tup(c) ? `${v}.d[${i}]` : this.htup(c) ? `rif::hget<${i}>(${v})` : `rif::at(${v}, ${i})`);
+    if ((ft || fh || fa) && (tt || th) && !(fa && !(tt || th))) {
+      const n = tt ? tt.n : th!.length;
+      const fe = elsOf(from, n)!;
+      const te = elsOf(to, n)!;
+      const v = this.tmp("t");
+      const items = te.map((c, i) => (i < fe.length ? this.coerce(readOf(from, v, i), fe[i]!, c, node) : `rif::undef<${c}>()`));
+      return tt ? `[&](const auto& ${v}) { return ${to}{{${items.join(", ")}}}; }(${code})` : `[&](const auto& ${v}) { return ${to}::of(${items.join(", ")}); }(${code})`;
+    }
+    if ((ft || fh) && ta) {
+      const fe = elsOf(from, 0)!;
+      const v = this.tmp("t");
+      return `[&](const auto& ${v}) { return rif::Arr<${ta[1]}>::of({${fe.map((c, i) => this.coerce(readOf(from, v, i), c, ta[1]!, node)).join(", ")}}); }(${code})`;
+    }
+    // a class pointer to its base class
+    if (from.endsWith("*") && to.endsWith("*") && this.isBaseClass(to.slice(0, -1), from.slice(0, -1))) return code;
+    // `object`: identity only
+    if (to === "rif::Obj" && from.endsWith("*")) return `static_cast<rif::Obj>(${code})`;
+    // a class instance as a structural type (`Pick<MeshBuilder, "quad">`): its methods bound, its fields read
+    if (tsId !== null && /^[A-Za-z_]\w*\*$/.test(from)) {
+      const cls = this.classDecl(from.slice(0, -1));
+      if (cls) {
+        const v = this.tmp("c");
+        const clsType = this.checker.getTypeAtLocation(cls);
+        const sets: string[] = [];
+        for (const f of this.canon(tsId).fields) {
+          const prop = this.checker.getPropertyOfType(clsType, f.name);
+          const decl = prop?.declarations?.[0];
+          if (!prop || !decl) {
+            if (f.cpp.startsWith("rif::Opt<")) continue;
+            return this.fail(node ?? cls, `field ${f.name} of ${from}`).code;
+          }
+          if (ts.isMethodDeclaration(decl) || ts.isMethodSignature(decl)) {
+            const fn = f.cpp.startsWith("rif::Opt<") ? this.nonNull(f.cpp) : f.cpp;
+            sets.push(`${v}o->${f.cname} = ${fn}([${v}](auto... a) { return ${v}->${CppTranspiler.escape(f.name)}(a...); });`);
+          } else {
+            const pc = this.cpp(this.checker.getTypeOfSymbolAtLocation(prop, cls), cls);
+            sets.push(`${v}o->${f.cname} = ${this.coerce(`${v}->${CppTranspiler.escape(f.name)}`, pc, f.cpp, node)};`);
+          }
+        }
+        return `[&](${from} ${v}) { if (!${v}) return (${to})nullptr; auto* ${v}o = rif::make<${to.slice(0, -1)}>(); ${sets.join(" ")} return ${v}o; }(${code})`;
+      }
+    }
+    // a union taking the value through a member it converts to
+    if (tu) {
+      for (const [i, m] of [tu[0], tu[1]].entries()) {
+        const c = this.tryCoerce(code, from, m);
+        if (c !== null) return i === 1 && m.startsWith("rif::Fn<") ? `${to}(${m}(${c}))` : `${to}(${c})`;
+      }
+    }
+    if (fu) {
+      const v = this.tmp("u");
+      const a = this.tryCoerce(`${v}.a`, fu[0], to), b = this.tryCoerce(`${v}.b`, fu[1], to);
+      if (a !== null && b !== null) return `[&](const auto& ${v}) { return ${v}.isA() ? ${a} : ${b}; }(${code})`;
+      if (a !== null) return this.coerce(`(${code}).a`, fu[0], to, node);
+      if (b !== null) return this.coerce(`(${code}).b`, fu[1], to, node);
+    }
+    if (from.startsWith("rif::Fn<") && to.startsWith("rif::Fn<")) return this.fnAdapter(code, from, to);
+    // an optional value as a pointer type (an optional tuple field as another struct's array): null while undefined
+    if (from.startsWith("rif::Opt<") && (to.endsWith("*"))) {
+      const inner = this.nonNull(from);
+      const c = this.tryCoerce("_o.v", inner, to);
+      if (c !== null) return `[&](const auto& _o) -> ${to} { if (!_o.has) return nullptr; return ${c}; }(${code})`;
+    }
+    // a JS-only value (`unknown`, a three.js option bag): evaluated, then dropped
+    if (to === "rif::Unit") return `((void)(${code}), rif::Unit{})`;
     if (from === "double" && to === "bool") return `rif::truthy(${code})`;
     if (from === "bool" && to === "double") return `double(${code})`;
     if (from === "rif::Opt<double>" && to === "bool") return `rif::truthy(${code})`;
     if (to.startsWith("T_") || from.startsWith("T_")) return code;
     if (node) this.fail(node, `conversion ${this.normalize(from)} -> ${this.normalize(to)}`);
-    else this.errors.push(`?: conversion ${this.normalize(from)} -> ${this.normalize(to)}`);
+    else this.errors.push(`?: conversion ${this.normalize(from)} -> ${this.normalize(to)}${this.convCtx}`);
     return code;
+  }
+
+  /** `coerce`, or null (and no error) where the conversion is not supported. */
+  private tryCoerce(code: string, from: string, to: string): string | null {
+    const n = this.errors.length;
+    const c = this.coerce(code, from, to);
+    if (this.errors.length > n) {
+      this.errors.length = n;
+      return null;
+    }
+    return c;
+  }
+
+  /** The reached class (or seam class) of a C++ class name. */
+  private classDecl(name: string): ts.ClassDeclaration | undefined {
+    for (const c of this.reachedClasses) if (this.className(c) === name) return c;
+    for (const f of this.seamFiles) {
+      const sf = this.program.getSourceFile(f);
+      const c = sf?.statements.find((st): st is ts.ClassDeclaration => ts.isClassDeclaration(st) && st.name?.text === name);
+      if (c) return c;
+    }
+    return undefined;
+  }
+
+  /** Whether the class (or seam class) named `base` is a base of the one named `derived`. */
+  private isBaseClass(base: string, derived: string): boolean {
+    const decl = (name: string): ts.ClassDeclaration | undefined => this.classDecl(name);
+    for (let c = decl(derived); c; c = this.baseOf(c) ?? undefined) {
+      const b = this.baseOf(c);
+      if (!b) return false;
+      const bn = this.inGenerator(b) ? this.className(b) : b.name?.text;
+      if (bn === base) return true;
+    }
+    return false;
   }
 
   private conversion(from: number, to: number): string {
@@ -630,7 +967,9 @@ export class CppTranspiler {
       const fFields = this.canon(from).fields;
       for (const f of this.canon(to).fields) {
         const src = fFields.find((x) => x.name === f.name);
+        this.convCtx = ` (field ${f.name} of ${this.shapeWhere(this.canon(from))} -> ${this.shapeWhere(this.canon(to))})`;
         if (src) this.coerce("x", src.cpp, f.cpp);
+        this.convCtx = "";
       }
     }
     return c.name;
@@ -638,6 +977,7 @@ export class CppTranspiler {
 
   private emitConversions(): string {
     const out: string[] = [];
+    const protos: string[] = [];
     const done = new Set<string>();
     for (;;) {
       const todo = [...this.conversions.values()].filter((c) => !done.has(c.name));
@@ -648,15 +988,19 @@ export class CppTranspiler {
         const lines = to.fields.map((f) => {
           const src = from.fields.find((x) => x.name === f.name);
           if (!src) return null;
+          this.convCtx = ` (field ${f.name} of ${this.shapeWhere(from)} -> ${this.shapeWhere(to)})`;
           const read = `s->${src.cname}`;
           if (src.cpp.startsWith("rif::Opt<") && !f.cpp.startsWith("rif::Opt<")) return `  if (${read}.has) o->${f.cname} = ${this.coerce(`${read}.v`, this.nonNull(src.cpp), f.cpp)};`;
           return `  o->${f.cname} = ${this.coerce(read, src.cpp, f.cpp)};`;
         }).filter(Boolean);
+        this.convCtx = "";
+        protos.push(`inline @S${to.id}@* ${c.name}(@S${from.id}@* s);`);
         out.push(`inline @S${to.id}@* ${c.name}(@S${from.id}@* s) {\n  if (!s) return nullptr;\n  auto* o = rif::make<@S${to.id}@>();\n${lines.join("\n")}\n  return o;\n}`);
         this.stats.conversions++;
       }
     }
-    return out.join("\n");
+    // declared first: one conversion calls another for a field
+    return [...protos, ...out].join("\n");
   }
 
   // ---------------------------------------------------------------------------
@@ -686,7 +1030,7 @@ export class CppTranspiler {
         found = true;
         return;
       }
-      ts.forEachChild(n, visit);
+      this.eachLive(n, visit);
     };
     visit(e);
     return found;
@@ -736,7 +1080,7 @@ export class CppTranspiler {
         // pushing onto a local array is local
         const callee = n.expression;
         if (ts.isPropertyAccessExpression(callee) && ts.isIdentifier(callee.expression) && this.isLocalTo(callee.expression, fn) && ["push", "map", "filter", "slice"].includes(callee.name.text) && n.arguments.every((a) => !this.effectful(a))) {
-          ts.forEachChild(n, visit);
+          this.eachLive(n, visit);
           return;
         }
         pure = false;
@@ -759,7 +1103,7 @@ export class CppTranspiler {
         pure = false;
         return;
       }
-      ts.forEachChild(n, visit);
+      this.eachLive(n, visit);
     };
     if (fn.body) visit(fn.body);
     this.pureFns.set(fn, pure);
@@ -777,6 +1121,48 @@ export class CppTranspiler {
 
   // ---------------------------------------------------------------------------
   // Closures: which locals are boxed
+
+  /**
+   * The module variables a build writes: reassigned inside a function, or a container mutated
+   * through them there (`CACHE.set`, `WELLS.get(k)!.push`, `TABLE[k] = v`). JavaScript keeps them
+   * across builds; here a build's objects die with its arena, and builds run on several threads. So
+   * they are per thread and reset to their initial value at the start of every build
+   * (`resetBuildState`): a cache starts empty, a WeakMap never meets a dead key's address again.
+   */
+  private buildStateSymbols(): Set<ts.Symbol> {
+    const out = new Set<ts.Symbol>();
+    const MUTATORS = new Set(["set", "add", "delete", "clear", "push", "pop", "shift", "unshift", "splice", "sort", "reverse", "fill", "copyWithin"]);
+    // calls that hand back a new value, so what is done to it does not reach the receiver
+    const COPIES = new Set(["slice", "map", "filter", "concat", "flatMap", "flat", "keys", "values", "entries", "toSorted", "toReversed", "join", "split"]);
+    const rootOf = (e: ts.Expression): ts.Symbol | undefined => {
+      let x: ts.Expression = e;
+      for (;;) {
+        if (ts.isPropertyAccessExpression(x) || ts.isElementAccessExpression(x) || ts.isNonNullExpression(x) || ts.isParenthesizedExpression(x) || ts.isAsExpression(x)) x = x.expression;
+        else if (ts.isCallExpression(x)) {
+          if (ts.isPropertyAccessExpression(x.expression) && COPIES.has(x.expression.name.text)) return undefined;
+          x = x.expression;
+        } else break;
+      }
+      if (!ts.isIdentifier(x)) return undefined;
+      const sym = this.checker.getSymbolAtLocation(x);
+      const d = sym?.valueDeclaration;
+      if (!d || !ts.isVariableDeclaration(d) || !ts.isIdentifier(d.name)) return undefined;
+      const st = d.parent?.parent;
+      return st && ts.isVariableStatement(st) && ts.isSourceFile(st.parent) ? sym : undefined;
+    };
+    const mark = (s: ts.Symbol | undefined) => { if (s) out.add(s); };
+    const visit = (n: ts.Node, inFn: boolean): void => {
+      const fn = inFn || ts.isFunctionLike(n);
+      if (fn) {
+        if (ts.isBinaryExpression(n) && n.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && n.operatorToken.kind <= ts.SyntaxKind.LastAssignment) mark(rootOf(n.left));
+        else if ((ts.isPrefixUnaryExpression(n) || ts.isPostfixUnaryExpression(n)) && (n.operator === ts.SyntaxKind.PlusPlusToken || n.operator === ts.SyntaxKind.MinusMinusToken)) mark(rootOf(n.operand));
+        else if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && MUTATORS.has(n.expression.name.text)) mark(rootOf(n.expression.expression));
+      }
+      ts.forEachChild(n, (c) => visit(c, fn));
+    };
+    for (const n of [...this.reachedTop, ...this.reachedMembers, ...this.reachedClasses]) visit(n, false);
+    return out;
+  }
 
   private analyzeCaptures(root: ts.Node): void {
     const assigned = new Map<ts.Symbol, ts.Node[]>();
@@ -799,6 +1185,9 @@ export class CppTranspiler {
         for (const el of target.elements) markAssign(el, at);
       } else if (ts.isObjectLiteralExpression(target)) {
         for (const p of target.properties) if (ts.isShorthandPropertyAssignment(p)) markAssign(p.name, at);
+      } else if (ts.isElementAccessExpression(target) && this.isTupleCpp(target.expression)) {
+        // `nv[0] += ...` of a tuple, a value in C++: a write of the variable that holds it
+        markAssign(this.skipParens(target.expression), at);
       }
     };
     const visit = (n: ts.Node): void => {
@@ -812,7 +1201,7 @@ export class CppTranspiler {
           if (df && uf && df !== uf && this.isInside(uf, df)) captured.add(sym);
         }
       }
-      ts.forEachChild(n, visit);
+      this.eachLive(n, visit);
     };
     visit(root);
     for (const sym of captured) {
@@ -880,7 +1269,7 @@ export class CppTranspiler {
       const visit = (n: ts.Node): void => {
         if (!ok || (n !== fn.body && ts.isFunctionLike(n))) return;
         if (ts.isReturnStatement(n)) ok = !!n.expression && this.fresh(n.expression, seen);
-        ts.forEachChild(n, visit);
+        this.eachLive(n, visit);
       };
       visit(fn.body);
       return ok;
@@ -928,7 +1317,7 @@ export class CppTranspiler {
           if (init) propStores.set(cp, [...(propStores.get(cp) ?? []), init]);
         }
       }
-      ts.forEachChild(n, visit);
+      this.eachLive(n, visit);
     };
     for (const r of roots) visit(r);
 
@@ -983,7 +1372,7 @@ export class CppTranspiler {
           else if (outer(n).some((l) => writeLoops.has(l))) this.fail(n, `tuple ${sym.name} is used whole in a loop that writes its elements (C++ would copy it)`);
         }
       }
-      ts.forEachChild(n, visit);
+      this.eachLive(n, visit);
     };
     visit(fn);
   }
@@ -1001,20 +1390,27 @@ export class CppTranspiler {
     for (const m of this.reachedMembers) this.analyzeCaptures(m);
     this.checkTupleWrites();
 
+    const buildState = this.buildStateSymbols();
     const classes = this.classOrder();
     const classDefs: string[] = [];
+    // a class extending the seam's MeshBuilder (skyscrapers.ts TowerMesh) follows rif/mesh_builder.h
+    const builderDefs: string[] = [];
     const methodDefs: string[] = [];
     for (const c of classes) {
       const { def, methods } = this.emitClass(c);
-      classDefs.push(def);
-      methodDefs.push(methods);
+      (this.extendsSeam(c) ? builderDefs : classDefs).push(def);
+      methodDefs.push(...methods);
       this.stats.classes++;
     }
 
     const protos: string[] = [];
-    const defs: string[] = [];
+    const defs: Array<{ ns: string | null; def: string }> = [];
     const vars: string[] = [];
+    const externs: string[] = [];
+    const templates: string[] = [];
     const inits: string[] = [];
+    const resets: string[] = [];
+    const resetModules: string[] = [];
     const entryNames = new Map<string, string>();
     for (const file of modules) {
       const ns = this.moduleNs(file);
@@ -1023,6 +1419,7 @@ export class CppTranspiler {
       const modDefs: string[] = [];
       const modVars: string[] = [];
       const modInit: string[] = [];
+      const modReset: string[] = [];
       for (const st of sf.statements) {
         if (!this.reachedTop.has(st)) continue;
         if (ts.isFunctionDeclaration(st)) {
@@ -1036,7 +1433,25 @@ export class CppTranspiler {
         } else if (ts.isVariableStatement(st)) {
           for (const d of st.declarationList.declarations) {
             if (!ts.isIdentifier(d.name)) {
-              this.fail(d, "module-level destructuring");
+              if (st.declarationList.declarations.length !== 1) {
+                this.fail(d, "module-level destructuring beside other declarations");
+                continue;
+              }
+              // bound as locals in init() (they shadow the module's names), then stored
+              const ids: ts.Identifier[] = [];
+              const collect = (b: ts.BindingName): void => {
+                if (ts.isIdentifier(b)) ids.push(b);
+                else for (const el of b.elements) if (!ts.isOmittedExpression(el)) collect(el.name);
+              };
+              collect(d.name);
+              const stores: string[] = [];
+              for (const id of ids) {
+                const name = CppTranspiler.escape(id.text);
+                modVars.push(`${this.storageOfSymbol(this.checker.getSymbolAtLocation(id)!, id)} ${name}`);
+                stores.push(`  ${ns}::${name} = ${name};`);
+                entryNames.set(`${path.relative(this.genDir, file)}:${id.text}`, `${ns}::${name}`);
+              }
+              modInit.push(`  {\n${this.varDecls(st.declarationList, "  ")}${stores.join("\n")}\n  }`);
               continue;
             }
             const name = CppTranspiler.escape(d.name.text);
@@ -1051,16 +1466,27 @@ export class CppTranspiler {
             }
             const sym = this.checker.getSymbolAtLocation(d.name)!;
             const c = this.storageOfSymbol(sym, d.name);
-            modVars.push(`${c} ${name}{};`);
+            const state = buildState.has(sym);
+            modVars.push(`${state ? "thread_local " : ""}${c} ${name}`);
             if (d.initializer) modInit.push(`  ${name} = ${this.exprTo(d.initializer, c)};`);
+            if (state) modReset.push(`  ${name} = ${d.initializer ? this.exprTo(d.initializer, c) : `${c}{}`};`);
             entryNames.set(`${path.relative(this.genDir, file)}:${d.name.text}`, `${ns}::${name}`);
           }
         }
       }
       if (modProtos.length) protos.push(`namespace ${ns} {\n${modProtos.join("\n")}\n}  // namespace ${ns}`);
-      if (modVars.length) vars.push(`namespace ${ns} {\n${modVars.join("\n")}\n}  // namespace ${ns}`);
-      if (modDefs.length) defs.push(`namespace ${ns} {\n\n${modDefs.join("\n\n")}\n\n}  // namespace ${ns}`);
+      if (modVars.length) {
+        externs.push(`namespace ${ns} {\n${modVars.map((v) => `extern ${v};`).join("\n")}\n}  // namespace ${ns}`);
+        vars.push(`namespace ${ns} {\n${modVars.map((v) => `${v}{};`).join("\n")}\n}  // namespace ${ns}`);
+      }
+      const templ = modDefs.filter((d) => d.startsWith("template"));
+      if (templ.length) templates.push(`namespace ${ns} {\n\n${templ.join("\n\n")}\n\n}  // namespace ${ns}`);
+      for (const d of modDefs) if (!d.startsWith("template")) defs.push({ ns, def: d });
       inits.push(`namespace ${ns} {\nvoid init() {\n${modInit.join("\n")}\n}\n}  // namespace ${ns}`);
+      if (modReset.length) {
+        resets.push(`namespace ${ns} {\nvoid resetState() {\n${modReset.join("\n")}\n}\n}  // namespace ${ns}`);
+        resetModules.push(ns);
+      }
     }
 
     const conversions = this.emitConversions();
@@ -1075,25 +1501,35 @@ export class CppTranspiler {
     });
     const classDecls = classes.map((c) => `struct ${this.className(c)};`);
 
-    let src = `// Generated by tools/cpp-transpile from rail-island-factory's generator/ (docs/guide/cpp-transpiler.md).
-// Do not edit: regenerate it. Modules: ${modules.map((f) => path.relative(this.genDir, f)).join(", ")}.
-#include "rif/runtime.h"
-#include "rif/model.h"
-
-#if defined(__GNUC__) && !defined(__clang__)
+    const lead = `// Generated by tools/cpp-transpile from rail-island-factory's generator/ (docs/guide/cpp-transpiler.md).
+// Do not edit: regenerate it.`;
+    const warnings = `#if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC diagnostic ignored "-Wunused-variable"
 #pragma GCC diagnostic ignored "-Wunused-parameter"
 #pragma GCC diagnostic ignored "-Wunused-but-set-variable"
 #pragma GCC diagnostic ignored "-Wshadow"
+#pragma GCC diagnostic ignored "-Wunused-value"
+#pragma GCC diagnostic ignored "-Wunused-label"
+#pragma GCC diagnostic ignored "-Wparentheses"
+#pragma GCC diagnostic ignored "-Wmisleading-indentation"
 #elif defined(__clang__)
 #pragma clang diagnostic ignored "-Wunused-variable"
 #pragma clang diagnostic ignored "-Wunused-parameter"
 #pragma clang diagnostic ignored "-Wunused-but-set-variable"
 #pragma clang diagnostic ignored "-Wshadow"
 #pragma clang diagnostic ignored "-Wunused-lambda-capture"
+#pragma clang diagnostic ignored "-Wunused-value"
+#pragma clang diagnostic ignored "-Wunused-label"
+#pragma clang diagnostic ignored "-Wparentheses"
 #elif defined(_MSC_VER)
 #pragma warning(disable : 4100 4189 4456 4457 4458 4459)
-#endif
+#endif`;
+    let header = `${lead} Modules: ${modules.map((f) => path.relative(this.genDir, f)).join(", ")}.
+#pragma once
+#include "rif/runtime.h"
+#include "rif/model.h"
+
+${warnings}
 
 namespace rif::gen {
 
@@ -1111,15 +1547,25 @@ ${classDefs.join("\n\n")}
 
 namespace rif::gen {
 
+${builderDefs.join("\n\n")}
+
 ${protos.join("\n\n")}
 
-${vars.join("\n\n")}
+${externs.join("\n\n")}
+
+void initModules();
+/** The module variables builds write, back to their initial values: at the start of every build. */
+void resetBuildState();
 
 ${conversions}
 
-${methodDefs.join("\n\n")}
+${methodDefs.filter((d) => d.startsWith("template")).join("\n\n")}
 
-${defs.join("\n\n")}
+${templates.join("\n\n")}
+
+}  // namespace rif::gen
+`;
+    const first = `${vars.join("\n\n")}
 
 ${inits.join("\n\n")}
 
@@ -1133,11 +1579,52 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   (void)done;
 }
 
+${resets.join("\n\n")}
+
+void resetBuildState() {
+${resetModules.map((ns) => `  ${ns}::resetState();`).join("\n")}
+}`;
+    // definitions in order, cut into parts of about PART_LINES lines, a namespace reopened where a part starts
+    const all = [...methodDefs.filter((d) => !d.startsWith("template")).map((def) => ({ ns: null as string | null, def })), ...defs];
+    const chunks: string[][] = [[first]];
+    let size = first.split("\n").length;
+    let open: string | null = null;
+    const close = (c: string[]) => { if (open) c.push(`}  // namespace ${open}`); open = null; };
+    for (const d of all) {
+      let c = chunks[chunks.length - 1]!;
+      if (size > CppTranspiler.PART_LINES) {
+        close(c);
+        c = [];
+        chunks.push(c);
+        size = 0;
+      }
+      if (d.ns !== open) {
+        close(c);
+        if (d.ns) c.push(`namespace ${d.ns} {`);
+        open = d.ns;
+      }
+      c.push(d.def);
+      size += d.def.split("\n").length + 1;
+    }
+    close(chunks[chunks.length - 1]!);
+    const shapes = (x: string) => x.replace(/@S(\d+)@/g, (_, id) => this.shapeNames.get(this.canon(Number(id)).id)!);
+    header = shapes(header);
+    const parts = chunks.map((c, i) => shapes(`${lead} Part ${i + 1} of ${chunks.length}.
+#include "models.h"
+
+${warnings}
+
+namespace rif::gen {
+
+${c.join("\n\n")}
+
 }  // namespace rif::gen
-`;
-    src = src.replace(/@S(\d+)@/g, (_, id) => this.shapeNames.get(this.canon(Number(id)).id)!);
-    this.stats.lines = src.split("\n").length;
-    return { source: src, modules: modules.map((f) => path.relative(this.genDir, f)), stats: { ...this.stats }, entryNames };
+`));
+    this.stats.lines = [header, ...parts].reduce((n, x) => n + x.split("\n").length, 0);
+    this.stats.parts = parts.length;
+    // an entry re-exported from another module (`export { castle } from "./historicalLandmarks.ts"`) names its declaration
+    for (const [alias, own] of this.entryAliases) { const n = entryNames.get(own); if (n && !entryNames.has(alias)) entryNames.set(alias, n); }
+    return { header, parts, modules: modules.map((f) => path.relative(this.genDir, f)), stats: { ...this.stats }, entryNames };
   }
 
   /** Modules in JavaScript's evaluation order: imports first, depth first, from the entries. */
@@ -1181,13 +1668,80 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   private storageOfSymbol(sym: ts.Symbol, node: ts.Node): string {
     const t = this.checker.getTypeOfSymbolAtLocation(sym, node);
     const d = sym.valueDeclaration;
-    let c = this.cpp(d ? this.checker.getTypeOfSymbol(sym) : t, node);
+    // `const memo = a ?? new Map()`: the checker says Map<any, any>; the left operand knows
+    if (d && ts.isVariableDeclaration(d) && d.initializer && !d.type) {
+      const init = this.skipParens(d.initializer);
+      if (ts.isBinaryExpression(init) && (init.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken || init.operatorToken.kind === ts.SyntaxKind.BarBarToken) && this.quietCpp(this.checker.getTypeOfSymbol(sym), node) === null) {
+        return this.orType(init);
+      }
+      const through = this.classThroughUnknown(init);
+      if (through) return this.cpp(this.checker.getTypeAtLocation(through), through);
+      // `const out = []`: an evolving array, whose type its last use knows
+      if (ts.isArrayLiteralExpression(init) && !init.elements.length && this.quietCpp(this.checker.getTypeOfSymbol(sym), node) === null) {
+        const evolved = this.evolvedArray(sym, d);
+        if (evolved) return evolved;
+      }
+    }
+    let c = this.cpp(d ?this.checker.getTypeOfSymbol(sym) : t, node);
     if (c === UNDEF) c = "rif::Opt<double>";
     return c;
   }
 
+  /** The value tuple `[a, b] = ...` binds, from its bindings' own types (plain identifiers only). */
+  private patternCpp(p: ts.BindingName): string | null {
+    if (!ts.isArrayBindingPattern(p) || !p.elements.length) return null;
+    const els: string[] = [];
+    for (const el of p.elements) {
+      if (ts.isOmittedExpression(el) || el.dotDotDotToken || !ts.isIdentifier(el.name) || el.initializer) return null;
+      els.push(this.storageOfSymbol(this.checker.getSymbolAtLocation(el.name)!, el.name));
+    }
+    return els.every((c) => c === els[0]) ? `rif::Tup<${els[0]}, ${els.length}>` : `rif::HTup<${els.join(", ")}>`;
+  }
+
+  private evolvedCache = new Map<ts.Symbol, string | null>();
+
+  private evolvedArray(sym: ts.Symbol, d: ts.VariableDeclaration): string | null {
+    if (this.evolvedCache.has(sym)) return this.evolvedCache.get(sym)!;
+    this.evolvedCache.set(sym, null);
+    let scope: ts.Node = d;
+    while (scope.parent && !ts.isBlock(scope) && !ts.isSourceFile(scope)) scope = scope.parent;
+    let found: string | null = null;
+    const visit = (n: ts.Node): void => {
+      const own = ts.isIdentifier(n) && ts.isShorthandPropertyAssignment(n.parent) ? this.checker.getShorthandAssignmentValueSymbol(n.parent) : ts.isIdentifier(n) ? this.checker.getSymbolAtLocation(n) : undefined;
+      if (ts.isIdentifier(n) && n !== d.name && n.text === sym.name && own === sym) {
+        const t = this.checker.getTypeAtLocation(n);
+        if (this.checker.isArrayType(t) && !(this.checker.getTypeArguments(t as ts.TypeReference)[0]!.flags & ts.TypeFlags.Never)) {
+          const c = this.quietCpp(t, n);
+          if (c !== null) found = c;
+        }
+      }
+      this.eachLive(n, visit);
+    };
+    visit(scope);
+    this.evolvedCache.set(sym, found);
+    return found;
+  }
+
+  /**
+   * A type parameter a primitive constraint pins down (`C extends string`, `K extends keyof T`)
+   * is not a template parameter: it is stored as the constraint (rif::Str, double, bool).
+   */
+  private erasedParam(t: ts.Type): string | null {
+    const c = this.checker.getBaseConstraintOfType(t);
+    if (!c || c === t || c.flags & (ts.TypeFlags.Unknown | ts.TypeFlags.Any)) return null;
+    const parts = c.isUnion() ? c.types : [c];
+    const prim = ts.TypeFlags.String | ts.TypeFlags.StringLiteral | ts.TypeFlags.TemplateLiteral | ts.TypeFlags.Number | ts.TypeFlags.NumberLiteral | ts.TypeFlags.Boolean | ts.TypeFlags.BooleanLiteral;
+    if (!parts.every((p) => p.flags & prim)) return null;
+    const cpp = this.quietCpp(c);
+    return cpp === "rif::Str" || cpp === "double" || cpp === "bool" ? cpp : null;
+  }
+
+  private templateParams(decl: ts.SignatureDeclaration): ts.TypeParameterDeclaration[] {
+    return (decl.typeParameters ?? []).filter((tp) => !this.erasedParam(this.checker.getTypeAtLocation(tp)));
+  }
+
   private typeParamsOf(decl: ts.SignatureDeclaration): string {
-    const tps = decl.typeParameters ?? [];
+    const tps = this.templateParams(decl);
     return tps.length ? `template <${tps.map((tp) => `class T_${tp.name.text}`).join(", ")}>\n` : "";
   }
 
@@ -1202,8 +1756,8 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     const list: string[] = [];
     const prologue: string[] = [];
     decl.parameters.forEach((p, i) => {
-      if (p.dotDotDotToken) {
-        this.fail(p, "rest parameter");
+      if (p.dotDotDotToken && fixed) {
+        this.fail(p, "rest parameter of a callback");
         return;
       }
       const fx = fixed?.[i];
@@ -1242,7 +1796,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         if (p.initializer) {
           const v = this.exprTo(p.initializer, this.nonNull(c));
           src = this.tmp("d");
-          prologue.push(`auto ${src} = rif::isNullish(${arg}) ? ${v} : ${arg};`);
+          prologue.push(pc.startsWith("rif::Opt<") ? `${this.nonNull(c)} ${src} = ${arg}.has ? ${arg}.v : ${v};` : `${this.nonNull(c)} ${src} = rif::isNullish(${arg}) ? ${v} : ${arg};`);
         }
         prologue.push(...this.destructure(p.name, src, this.nonNull(c)));
       }
@@ -1267,7 +1821,10 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     this.retStack.push(ret);
     let out: string;
     if (ts.isBlock(body)) {
-      const inner = body.statements.map((s) => this.stmt(s, `${ind}  `)).join("");
+      let inner = body.statements.map((s) => this.stmt(s, `${ind}  `)).join("");
+      // an exhaustive switch the checker knows returns: C++ does not, and falling off a value function is undefined there
+      const last = body.statements[body.statements.length - 1];
+      if (ret !== "void" && !(last && (ts.isReturnStatement(last) || ts.isThrowStatement(last)))) inner += `${ind}  return rif::undef<${ret}>();\n`;
       out = `{\n${prologue.map((l) => `${ind}  ${l}\n`).join("")}${inner}${ind}}`;
     } else {
       const e = ret === "void" ? `${ind}  ${this.exprStatement(body)};\n` : `${ind}  return ${this.exprTo(body, ret)};\n`;
@@ -1290,7 +1847,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     return false;
   }
 
-  private emitClass(c: ts.ClassDeclaration): { def: string; methods: string } {
+  private emitClass(c: ts.ClassDeclaration): { def: string; methods: string[] } {
     const name = this.className(c);
     const base = this.baseOf(c);
     this.classStack.push(c);
@@ -1374,18 +1931,26 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       }
     }
     this.classStack.pop();
-    const baseDecl = base ? (this.reachedClasses.has(base) ? ` : ${this.className(base)}` : "") : "";
+    const baseDecl = base ? (this.reachedClasses.has(base) || this.isSeam(base) ? ` : ${this.className(base)}` : "") : "";
     return {
       def: `struct ${name}${baseDecl} {\n${fields.join("\n")}\n${decls.join("\n")}\n};`,
-      methods: defs.join("\n\n"),
+      methods: defs,
     };
+  }
+
+  /** Whether `c` extends the seam's MeshBuilder, directly or through other classes. */
+  private extendsSeam(c: ts.ClassDeclaration): boolean {
+    for (let b = this.baseOf(c); b; b = this.baseOf(b)) if (this.isSeam(b)) return true;
+    return false;
   }
 
   private superCall(call: ts.CallExpression): string {
     const c = this.classStack[this.classStack.length - 1]!;
     const base = this.baseOf(c);
     if (!base) return this.fail(call, "super without a base").code;
-    const ctor = base.members.find(ts.isConstructorDeclaration);
+    // the nearest constructor up the chain (MeshBuilder has none of its own: MeshCore's)
+    let ctor: ts.ConstructorDeclaration | undefined;
+    for (let b: ts.ClassDeclaration | null = base; b && !ctor; b = this.baseOf(b)) ctor = b.members.find(ts.isConstructorDeclaration);
     const args = ctor ? this.argsFor(call, ctor) : [];
     return this.ordered(call.arguments, args, (a) => `${this.className(base)}::__ctor(${a.join(", ")})`, "void").code;
   }
@@ -1403,6 +1968,11 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       return `${ind}return ${this.exprTo(s.expression, ret)};\n`;
     }
     if (ts.isIfStatement(s)) {
+      const keep = this.nativeIf(s);
+      if (keep !== null) {
+        const live = keep ? s.thenStatement : s.elseStatement;
+        return live ? `${ind}${this.block(live, ind)}\n` : "";
+      }
       let out = `${ind}if (${this.cond(s.expression)}) ${this.block(s.thenStatement, ind)}`;
       if (s.elseStatement) out += ` else ${ts.isIfStatement(s.elseStatement) ? this.stmt(s.elseStatement, ind).trimStart().replace(/\n$/, "") : this.block(s.elseStatement, ind)}`;
       return `${out}\n`;
@@ -1416,7 +1986,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (ts.isContinueStatement(s)) return s.label ? `${ind}${this.fail(s, "labelled continue").code};\n` : `${ind}continue;\n`;
     if (ts.isThrowStatement(s)) return `${ind}${this.throwStmt(s)};\n`;
     if (ts.isTryStatement(s)) return this.tryStmt(s, ind);
-    if (ts.isEmptyStatement(s)) return "";
+    if (ts.isEmptyStatement(s) || ts.isTypeAliasDeclaration(s) || ts.isInterfaceDeclaration(s)) return "";
     if (ts.isFunctionDeclaration(s)) {
       const sym = this.checker.getSymbolAtLocation(s.name!)!;
       this.lambdaLocals.add(sym);
@@ -1499,11 +2069,26 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     const init = s.initializer;
     if (!ts.isVariableDeclarationList(init) || init.declarations.length !== 1) return `${ind}${this.fail(s, "for-of target").code};\n`;
     const decl = init.declarations[0]!;
-    const src = this.skipParens(s.expression);
+    let src = this.skipParens(s.expression);
     const iterT = this.checker.getTypeAtLocation(src);
-    // a literal list: a braced list in C++
+    // `a.entries()` of an array or a tuple: index and element
+    let entries = false;
+    if (ts.isCallExpression(src) && ts.isPropertyAccessExpression(src.expression) && src.expression.name.text === "entries" && !src.arguments.length) {
+      const rt = this.checker.getTypeAtLocation(src.expression.expression);
+      const nn = this.checker.getNonNullableType(rt);
+      if (this.checker.isArrayType(nn) || this.checker.isTupleType(nn)) {
+        entries = true;
+        src = src.expression.expression;
+      } else if (this.libName(nn) === "Map" || this.libName(nn) === "ReadonlyMap") {
+        src = src.expression.expression;
+      }
+    }
     const x = this.narrowed(src);
-    const elemCpp = this.iterElement(x.cpp, s.expression);
+    let elemCpp = this.iterElement(x.cpp, s.expression);
+    if (entries && elemCpp) {
+      const inner = elemCpp;
+      elemCpp = { storage: `rif::HTup<double, ${inner.storage}>`, loop: inner.loop, read: (a, i) => `rif::HTup<double, ${inner.storage}>::of(double(${i}), ${inner.read(a, i)})` };
+    }
     if (!elemCpp) return `${ind}${this.fail(s.expression, `for-of over ${this.checker.typeToString(iterT)}`).code};\n`;
     const a = this.tmp("it");
     const i = this.tmp("i");
@@ -1523,6 +2108,13 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (tu) return { storage: tu.el, loop: (_a, i) => `for (uint32_t ${i} = 0; ${i} < ${tu.n}; ${i}++)`, read: (a, i) => `${a}.d[${i}]` };
     const set = cpp.match(/^rif::Set<(.+)>\*$/);
     if (set) return { storage: set[1]!, loop: (a, i) => `for (uint32_t ${i} = 0; ${i} < ${a}->n; ${i}++) if (${a}->e[${i}].live)`, read: (a, i) => `${a}->e[${i}].key` };
+    const map = cpp.match(/^rif::Map<(.+)>\*$/);
+    if (map) {
+      const [k, v] = this.splitTop(map[1]!);
+      const st = `rif::HTup<${k}, ${v}>`;
+      return { storage: st, loop: (a, i) => `for (uint32_t ${i} = 0; ${i} < ${a}->n; ${i}++) if (${a}->e[${i}].live)`, read: (a, i) => `${st}::of(${a}->e[${i}].key, ${a}->e[${i}].value)` };
+    }
+    if (cpp === "rif::Str") return { storage: "rif::Str", loop: (a, i) => `for (uint32_t ${i} = 0; ${i} < ${a}.n; ${i}++)`, read: (a, i) => `rif::charAt(${a}, ${i})` };
     void node;
     return null;
   }
@@ -1555,7 +2147,38 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
           this.fail(d, "destructuring without initializer");
           continue;
         }
-        const x = this.narrowed(d.initializer);
+        const lit = this.skipParens(d.initializer);
+        if (ts.isArrayBindingPattern(d.name) && ts.isArrayLiteralExpression(lit) && !lit.elements.some(ts.isSpreadElement) && lit.elements.length >= d.name.elements.length && d.name.elements.every((el) => ts.isOmittedExpression(el) || (!el.dotDotDotToken && ts.isIdentifier(el.name) && !el.initializer))) {
+          // `const [a, b] = [x, y]`: every value first (in order), then the bindings
+          const temps: string[] = [];
+          lit.elements.forEach((x, i) => {
+            const el = (d.name as ts.ArrayBindingPattern).elements[i] as ts.BindingElement | ts.OmittedExpression | undefined;
+            const t = this.tmp("d");
+            temps.push(t);
+            if (!el || ts.isOmittedExpression(el)) {
+              out += `${ind}${this.exprStatement(x)};\n`;
+              return;
+            }
+            const sym = this.checker.getSymbolAtLocation(el.name)!;
+            out += `${ind}auto ${t} = ${this.exprTo(x, this.storageOfSymbol(sym, el.name))};\n`;
+          });
+          d.name.elements.forEach((el, i) => {
+            if (ts.isOmittedExpression(el)) return;
+            const sym = this.checker.getSymbolAtLocation(el.name)!;
+            const name = CppTranspiler.escape((el.name as ts.Identifier).text);
+            const c = this.storageOfSymbol(sym, el.name);
+            out += this.boxed.has(sym) ? `${ind}auto* ${name} = rif::box<${c}>(${temps[i]});\n` : `${ind}${c} ${name} = ${temps[i]};\n`;
+          });
+          continue;
+        }
+        let x: Out;
+        if (ts.isConditionalExpression(lit) && this.quietCpp(this.checker.getTypeAtLocation(lit), lit) === null) {
+          // `const [a, b] = c ? f() : [x, y]`: the checker types the literal by the
+          // pattern (any); the branch that is not a literal gives the storage
+          const branch = [lit.whenTrue, lit.whenFalse].map((b) => this.quietCpp(this.checker.getTypeAtLocation(b), b)).find((c) => c !== null);
+          const want = branch ?? this.patternCpp(d.name);
+          x = want ? { code: this.exprTo(lit, want), cpp: want } : this.narrowed(d.initializer);
+        } else x = this.narrowed(d.initializer);
         const t = this.tmp("d");
         out += `${ind}auto ${t} = ${x.code};\n`;
         for (const l of this.destructure(d.name, t, x.cpp)) out += `${ind}${l}\n`;
@@ -1569,7 +2192,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     const visit = (x: ts.Node): void => {
       if (found) return;
       if (ts.isIdentifier(x) && this.checker.getSymbolAtLocation(x) === sym) found = true;
-      else ts.forEachChild(x, visit);
+      else this.eachLive(x, visit);
     };
     visit(n);
     return found;
@@ -1602,6 +2225,15 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (ts.isArrayBindingPattern(pattern)) {
       const m = srcCpp.match(/^rif::Arr<(.+)>\*$/);
       const tu = this.tup(srcCpp);
+      const ht = this.htup(srcCpp);
+      if (ht) {
+        pattern.elements.forEach((el, i) => {
+          if (ts.isOmittedExpression(el)) return;
+          if (i < ht.length) bind(el, `rif::hget<${i}>(${src})`, ht[i]!);
+          else this.fail(el, "element past a mixed tuple's end");
+        });
+        return out;
+      }
       if (!m && !tu) {
         this.fail(pattern, `array pattern over ${srcCpp}`);
         return out;
@@ -1613,6 +2245,15 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       });
     } else if (ts.isObjectBindingPattern(pattern)) {
       for (const el of pattern.elements) {
+        if (el.dotDotDotToken && ts.isIdentifier(el.name)) {
+          // `...rest`: the other fields, as the rest's own struct
+          const sym = this.checker.getSymbolAtLocation(el.name)!;
+          const c = this.storageOfSymbol(sym, el.name);
+          const name = CppTranspiler.escape(el.name.text);
+          const v = this.coerce(src, srcCpp, c, el);
+          out.push(this.boxed.has(sym) ? `auto* ${name} = rif::box<${c}>(${v});` : `${c} ${name} = ${v};`);
+          continue;
+        }
         const key = el.propertyName ?? el.name;
         if (!ts.isIdentifier(key)) {
           this.fail(el, "computed binding key");
@@ -1624,6 +2265,20 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       }
     }
     return out;
+  }
+
+  /**
+   * `m as unknown as { frame: ... }` of a class instance: the instance itself, so the
+   * structural view reads and writes its members live (the C++ class has them all).
+   */
+  private classThroughUnknown(e: ts.Expression): ts.Expression | null {
+    e = this.skipParens(e);
+    if (!ts.isAsExpression(e)) return null;
+    const mid = this.skipParens(e.expression);
+    if (!ts.isAsExpression(mid) || mid.type.kind !== ts.SyntaxKind.UnknownKeyword) return null;
+    const src = mid.expression;
+    const c = this.quietCpp(this.checker.getTypeAtLocation(src), src);
+    return c !== null && /^[A-Za-z_]\w*\*$/.test(c) && this.classDecl(c.slice(0, -1)) ? src : null;
   }
 
   /** A field read of a struct or class pointer: code and storage type. */
@@ -1640,6 +2295,13 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     }
     const rec = objCpp.match(/^rif::Rec<(.+)>\*$/);
     if (rec) return { code: `rif::getOr(${obj}, rif::Str(${JSON.stringify(name)}))`, cpp: rec[1]! };
+    const cls = /^[A-Za-z_]\w*\*$/.test(objCpp) ? this.classDecl(objCpp.slice(0, -1)) : undefined;
+    const prop = cls && this.checker.getPropertyOfType(this.checker.getTypeAtLocation(cls), name);
+    if (cls && prop) {
+      let c = this.cpp(this.checker.getTypeOfSymbolAtLocation(prop, cls), cls);
+      if (c === UNDEF) c = "rif::Opt<double>";
+      return { code: `${read}${CppTranspiler.escape(name)}`, cpp: c };
+    }
     this.fail(node, `field ${name} of ${objCpp}`);
     return null;
   }
@@ -1670,8 +2332,34 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
 
   exprTo(e: ts.Expression, to: string): string {
     const lit = this.skipParens(e);
-    if (ts.isArrayLiteralExpression(lit) && /^rif::Arr<.+>\*$/.test(this.nonNull(to))) return this.arrayLiteral(lit, this.nonNull(to)).code;
-    if (ts.isObjectLiteralExpression(lit) && (this.shapeId(this.nonNull(to)) !== null || /^rif::Rec<.+>\*$/.test(this.nonNull(to)))) return this.objectLiteral(lit, this.nonNull(to)).code;
+    if (ts.isArrayLiteralExpression(lit) && (/^rif::Arr<.+>\*$/.test(this.nonNull(to)) || this.htup(this.nonNull(to)))) {
+      const x = this.arrayLiteral(lit, this.nonNull(to));
+      return this.coerce(x.code, x.cpp, to, e);
+    }
+    const un = ts.isArrayLiteralExpression(lit) ? this.unionParts(this.nonNull(to)) : null;
+    if (un && ts.isArrayLiteralExpression(lit)) {
+      // `["paint", null]` for `string | [string | null, string | null]`: the union's list member the literal fits
+      for (const part of un.filter((p) => /^rif::Arr<.+>\*$/.test(p) || this.htup(p) || this.tup(p))) {
+        const n = this.errors.length;
+        const x = this.arrayLiteral(lit, part);
+        if (this.errors.length > n) {
+          this.errors.length = n;
+          continue;
+        }
+        return this.coerce(`${this.nonNull(to)}(${x.code})`, this.nonNull(to), to, e);
+      }
+    }
+    if (ts.isObjectLiteralExpression(lit) && (this.shapeId(this.nonNull(to)) !== null || /^rif::(Rec<.+>|Map<double, .+>)\*$/.test(this.nonNull(to)))) return this.objectLiteral(lit, this.nonNull(to)).code;
+    if (ts.isNewExpression(lit) && !lit.typeArguments && !lit.arguments?.length && ts.isIdentifier(lit.expression) && ["Map", "Set", "WeakMap", "WeakSet"].includes(lit.expression.text) && /^rif::(Map|Set)<.+>\*$/.test(this.nonNull(to))) {
+      return `${this.nonNull(to).replace(/\*$/, "")}::make()`;
+    }
+    if (ts.isNewExpression(lit) && !lit.typeArguments && lit.arguments?.length === 1 && ts.isIdentifier(lit.expression) && lit.expression.text === "Array" && /^rif::Arr<.+>\*$/.test(this.nonNull(to))) {
+      return `[&]() { auto* _a = ${this.nonNull(to).replace(/\*$/, "")}::make(); _a->setLength(${this.exprTo(lit.arguments[0]!, "double")}); return _a; }()`;
+    }
+    if (ts.isBinaryExpression(lit) && to !== "void" && to !== "auto" && to !== UNDEF && (lit.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken || lit.operatorToken.kind === ts.SyntaxKind.BarBarToken) && this.quietCpp(this.checker.getTypeAtLocation(lit), lit) === null) {
+      const x = lit.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken ? this.nullish(lit, to) : this.logical(lit, to);
+      return this.coerce(x.code, x.cpp, to, e);
+    }
     if (ts.isConditionalExpression(lit) && to !== "void" && to !== "auto" && to !== UNDEF) {
       return `(${this.cond(lit.condition)} ? ${this.exprTo(lit.whenTrue, to)} : ${this.exprTo(lit.whenFalse, to)})`;
     }
@@ -1691,10 +2379,11 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         from = n;
       }
     }
-    if (x.lambda && to.startsWith("rif::Fn<")) return `${to}(${code})`;
+    if (x.lambda && to.startsWith("rif::Fn<")) return this.lambdaAs(x, to);
     if (x.lambda && to.startsWith("rif::Union<")) {
-      const tu = to.match(/^rif::Union<(.+), (.+)>$/)!;
-      return `${to}(${tu[2]}(${code}))`;
+      const tu = this.unionParts(to)!;
+      const fnPart = tu.find((p) => p.startsWith("rif::Fn<")) ?? tu[1];
+      return `${to}(${fnPart.startsWith("rif::Fn<") ? this.lambdaAs({ ...x, code }, fnPart) : `${fnPart}(${code})`})`;
     }
     return this.coerce(code, from, to, e);
   }
@@ -1709,7 +2398,18 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (x.cpp === "bool") return x.code;
     if (x.cpp === UNDEF) return "false";
     if (x.lambda) return "true";
+    if (this.tup(x.cpp) || this.htup(x.cpp)) return this.tupleTest(e);
     return `rif::truthy(${x.code})`;
+  }
+
+  /**
+   * A tuple's truthiness: a C++ tuple is a value, never undefined, so a test that
+   * guards against a read past an array's end (`const last = a[a.length - 1]; if
+   * (last) ...`, typed without the undefined) would always pass. Refused: test the
+   * array's length, or type the read `T | undefined`.
+   */
+  private tupleTest(e: ts.Expression): string {
+    return this.fail(e, "a tuple tested for truthiness: a C++ tuple is never undefined (test the array's length, or type the read `| undefined`)").code;
   }
 
   expr(e: ts.Expression): Out {
@@ -1725,8 +2425,14 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         return { code: "false", cpp: "bool" };
       case ts.SyntaxKind.NullKeyword:
         return { code: "{}", cpp: UNDEF };
-      case ts.SyntaxKind.ThisKeyword:
-        return { code: "this", cpp: `${this.className(this.classStack[this.classStack.length - 1]!)}*` };
+      case ts.SyntaxKind.ThisKeyword: {
+        const cls = this.classStack[this.classStack.length - 1];
+        if (!cls) {
+          this.fail(e, "`this` outside a class method");
+          return { code: "this", cpp: "double" };
+        }
+        return { code: "this", cpp: `${this.className(cls)}*` };
+      }
       case ts.SyntaxKind.Identifier:
         return this.identifier(e as ts.Identifier);
       case ts.SyntaxKind.ParenthesizedExpression: {
@@ -1738,9 +2444,23 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       case ts.SyntaxKind.SatisfiesExpression: {
         const inner = (e as ts.AsExpression).expression;
         if (ts.isAsExpression(e) && ts.isTypeReferenceNode(e.type) && e.type.typeName.getText() === "const") return this.expr(inner);
+        const through = this.classThroughUnknown(e);
+        if (through) return this.expr(through);
+        // `x as never` (an argument the checker should not look at): x as it is, converted where it lands
+        if (ts.isAsExpression(e) && (e as ts.AsExpression).type.kind === ts.SyntaxKind.NeverKeyword) return this.expr(inner);
+        const mid = this.skipParens(inner);
+        if (ts.isAsExpression(mid) && mid.type.kind === ts.SyntaxKind.UnknownKeyword) {
+          // `x as unknown as T`: from x's own storage
+          const to = this.narrowedCpp(e);
+          return { code: this.exprTo(mid.expression, to), cpp: to };
+        }
         const to = this.narrowedCpp(e);
         const x = this.expr(inner);
         if (to === UNDEF) return x;
+        // `this as { m: T }` converts the instance to a struct: a copy, so a write through
+        // it never reaches the object (write the field itself, not through a cast)
+        if (mid.kind === ts.SyntaxKind.ThisKeyword && to !== x.cpp && x.cpp.endsWith("*") && to.endsWith("*") && !this.isBaseClass(to.slice(0, -1), x.cpp.slice(0, -1)))
+          return { code: this.fail(e, "`this` cast to a structural type: C++ copies the object, and writes through the copy are lost").code, cpp: to };
         return { code: this.exprTo(inner, to), cpp: to };
       }
       case ts.SyntaxKind.NonNullExpression: {
@@ -1778,6 +2498,29 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         return this.objectLiteral(e as ts.ObjectLiteralExpression);
       case ts.SyntaxKind.TypeOfExpression:
         return this.fail(e, "typeof outside a comparison");
+      case ts.SyntaxKind.RegularExpressionLiteral: {
+        const re = this.regex(e);
+        return re ? { code: re, cpp: "rif::Regex" } : this.fail(e, "regular expression");
+      }
+      case ts.SyntaxKind.DeleteExpression: {
+        const t = this.skipParens((e as ts.DeleteExpression).expression);
+        if (ts.isElementAccessExpression(t) || ts.isPropertyAccessExpression(t)) {
+          const o = this.narrowed(t.expression);
+          const oc = this.nonNull(o.cpp);
+          if (/^rif::(Rec|Map)<.+>\*$/.test(oc)) {
+            const k = ts.isElementAccessExpression(t) ? this.exprTo(t.argumentExpression, oc.startsWith("rif::Rec") ? "rif::Str" : this.splitTop(oc.match(/^rif::Map<(.+)>\*$/)![1]!)[0]!) : this.str(t.name.text);
+            return { code: `((void)${o.code}->remove(${k}), true)`, cpp: "bool" };
+          }
+          // an optional field of a struct or class: back to undefined (its readers only test it)
+          if (ts.isPropertyAccessExpression(t)) {
+            const lv = this.lvalue(t);
+            if (lv.cpp.startsWith("rif::Opt<") || lv.cpp.endsWith("*") || lv.cpp === "rif::Str") return { code: `((void)(${lv.code} = rif::undef<${lv.cpp}>()), true)`, cpp: "bool" };
+          }
+        }
+        return this.fail(e, "delete");
+      }
+      case ts.SyntaxKind.VoidExpression:
+        return { code: `[&]() { ${this.exprStatement((e as ts.VoidExpression).expression)}; }()`, cpp: "void" };
       default:
         return this.fail(e, `expression ${ts.SyntaxKind[e.kind]}`);
     }
@@ -1822,13 +2565,16 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (text === "undefined") return { code: "{}", cpp: UNDEF };
     if (text === "NaN") return { code: "rif::undefinedOf<double>()", cpp: "double" };
     if (text === "Infinity") return { code: "std::numeric_limits<double>::infinity()", cpp: "double" };
-    const sym0 = this.checker.getSymbolAtLocation(id);
+    // `{ lo, hi }`: the variable a shorthand property names, not the property
+    const sym0 = ts.isShorthandPropertyAssignment(id.parent) && id.parent.name === id ? this.checker.getShorthandAssignmentValueSymbol(id.parent) : this.checker.getSymbolAtLocation(id);
     const sym = this.resolve(sym0);
     if (!sym) return this.fail(id, "unresolved identifier");
     const decl = sym.valueDeclaration ?? sym.declarations?.[0];
     if (!decl) return this.fail(id, "identifier without declaration");
     if (!this.inGenerator(decl)) {
       if (this.isSeam(decl)) return this.fail(id, "seam symbol as a value");
+      // `.map(Number)`: a string's number
+      if (text === "Number") return { code: "rif::Fn<double(rif::Str)>([](rif::Str s) -> double { return rif::toNumber(s); })", cpp: "rif::Fn<double(rif::Str)>" };
       return this.fail(id, `global ${text}`);
     }
     const unit = this.unitOf(decl);
@@ -1838,8 +2584,8 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       const fn = ts.isFunctionDeclaration(decl) ? decl : this.functionNode(decl);
       if (fn) {
         // a module function as a value
-        const t = this.checker.getTypeOfSymbol(sym);
-        const fnT = this.fnCpp(t.getCallSignatures()[0]!, id);
+        // the function as emitted: its own parameters (`const f: Builder = (out, g) => ...` takes two of Builder's four)
+        const fnT = this.fnCpp(this.checker.getSignatureFromDeclaration(fn as ts.SignatureDeclaration)!, id);
         if ((fn as ts.SignatureDeclaration).typeParameters?.length) return this.fail(id, "generic function as a value");
         if (this.hasDefaultedParams(fn as ts.SignatureDeclaration)) return { code: `${fnT}([](${this.fnParamsDecl(fnT)}) { return ${name}(${this.fnParamNames(fnT)}); })`, cpp: fnT };
         return { code: `${fnT}(&${name})`, cpp: fnT };
@@ -1858,13 +2604,70 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     return fn.parameters.some((p) => p.initializer || p.questionToken);
   }
 
+  /** `rif::Fn<R(A...)>` split into R and the parameter list (R may itself be a function type). */
+  private fnSplit(fnT: string): { ret: string; params: string } | null {
+    if (!fnT.startsWith("rif::Fn<") || !fnT.endsWith(")>")) return null;
+    const body = fnT.slice("rif::Fn<".length, -1);
+    let depth = 0;
+    for (let i = 0; i < body.length; i++) {
+      const ch = body[i];
+      if (ch === "(" && depth === 0) return { ret: body.slice(0, i), params: body.slice(i + 1, -1) };
+      if (ch === "<" || ch === "(") depth++;
+      if (ch === ">" || ch === ")") depth--;
+    }
+    return null;
+  }
+
+  /**
+   * A function value as another function type: JavaScript passes a callback more
+   * arguments than it takes (`(x) => ...` where `(x, y) => number` is wanted), and
+   * the arguments and the result convert as values do. A null function stays null.
+   */
+  private fnAdapter(code: string, from: string, to: string): string {
+    const fs_ = this.fnParts(from), ts_ = this.fnParts(to);
+    if (fs_.length > ts_.length || this.fnSame(from, to)) return `${to}(${code})`;
+    const fr = this.fnSplit(from)!.ret.trim(), tr = this.fnSplit(to)!.ret.trim();
+    const args: string[] = [];
+    for (let i = 0; i < fs_.length; i++) {
+      const a = this.tryCoerce(`a${i}`, ts_[i]!, fs_[i]!);
+      if (a === null) return `${to}(${code})`;
+      args.push(a);
+    }
+    const f = this.tmp("f");
+    const call = `${f}(${args.join(", ")})`;
+    let body: string;
+    if (tr === "void") body = `${call};`;
+    else if (fr === "void") body = `${call}; return rif::undef<${tr}>();`; // `() => null` as a function of a nullable result
+    else {
+      const r = this.tryCoerce(call, fr, tr);
+      if (r === null) return `${to}(${code})`;
+      body = `return ${r};`;
+    }
+    const params = ts_.map((p, i) => `${p} a${i}`).join(", ");
+    return `[&](${from} ${f}) { return ${f} ? ${to}([${f}](${params}) -> ${tr} { ${body} }) : ${to}(); }(${code})`;
+  }
+
+  /** A lambda as a function type, which may pass it more arguments than it declares. */
+  private lambdaAs(x: Out, to: string): string {
+    if (this.fnSame(x.cpp, to)) return `${to}(${x.code})`;
+    return this.fnAdapter(`${x.cpp}(${x.code})`, x.cpp, to);
+  }
+
+  /** Whether a function of type `from` serves as `to` as it is (same parameters, a result `to` takes). */
+  private fnSame(from: string, to: string): boolean {
+    const fs_ = this.fnParts(from), ts_ = this.fnParts(to);
+    const fr = this.fnSplit(from)?.ret.trim(), tr = this.fnSplit(to)?.ret.trim();
+    if (fr === undefined || tr === undefined) return true;
+    return fs_.length === ts_.length && fs_.every((p, i) => this.sameCpp(p, ts_[i]!)) && (this.sameCpp(fr, tr) || tr === "void");
+  }
+
   private fnParts(fnT: string): string[] {
-    const m = fnT.match(/^rif::Fn<.+?\((.*)\)>$/);
-    if (!m || !m[1]) return [];
+    const m = this.fnSplit(fnT);
+    if (!m || !m.params) return [];
     // split on top-level commas
     const out: string[] = [];
     let depth = 0, cur = "";
-    for (const ch of m[1]) {
+    for (const ch of m.params) {
       if (ch === "<" || ch === "(") depth++;
       if (ch === ">" || ch === ")") depth--;
       if (ch === "," && depth === 0) {
@@ -1885,8 +2688,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   }
 
   private fnReturn(fnT: string): string {
-    const m = fnT.match(/^rif::Fn<(.+?)\(/);
-    return m ? m[1]! : "void";
+    return this.fnSplit(fnT)?.ret ?? "void";
   }
 
   // property access
@@ -1894,25 +2696,42 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   private propertyAccess(e: ts.PropertyAccessExpression): Out {
     const name = e.name.text;
     const recv = e.expression;
+    if (this.isNamespaceRef(recv)) return this.identifier(e.name as ts.Identifier);
     if (ts.isIdentifier(recv) && recv.text === "Math" && this.isGlobalId(recv)) {
       const c = MATH_CONST[name];
-      return c ? { code: c, cpp: "double" } : this.fail(e, `Math.${name}`);
+      if (c) return { code: c, cpp: "double" };
+      const f = MATH_FN[name];
+      if (f) {
+        const fnT = this.cpp(this.checker.getTypeAtLocation(e), e);
+        const n = this.fnParts(fnT).length;
+        if (n === 1) return { code: `rif::Fn<double(double)>([](double x) { return ${f}(x); })`, cpp: "rif::Fn<double(double)>" };
+        if (n === 2) return { code: `rif::Fn<double(double, double)>([](double x, double y) { return ${f}(x, y); })`, cpp: "rif::Fn<double(double, double)>" };
+      }
+      return this.fail(e, `Math.${name}`);
     }
     if (ts.isIdentifier(recv) && recv.text === "Number" && this.isGlobalId(recv)) {
       const c: Record<string, string> = { EPSILON: "rif::kEpsilon", MAX_VALUE: "std::numeric_limits<double>::max()", MIN_VALUE: "4.9406564584124654e-324", POSITIVE_INFINITY: "std::numeric_limits<double>::infinity()", NEGATIVE_INFINITY: "(-std::numeric_limits<double>::infinity())", MAX_SAFE_INTEGER: "9007199254740991.0", MIN_SAFE_INTEGER: "(-9007199254740991.0)" };
-      return c[name] ? { code: c[name]!, cpp: "double" } : this.fail(e, `Number.${name}`);
+      if (c[name]) return { code: c[name]!, cpp: "double" };
+      const fns: Record<string, string> = { isFinite: "rif::isFinite", isInteger: "rif::isInteger", isNaN: "std::isnan" };
+      if (fns[name]) return { code: `rif::Fn<bool(double)>([](double x) -> bool { return ${fns[name]}(x); })`, cpp: "rif::Fn<bool(double)>" };
+      return this.fail(e, `Number.${name}`);
     }
     if (e.expression.kind === ts.SyntaxKind.SuperKeyword) return this.fail(e, "super property");
     const o = this.narrowed(recv);
     const objCpp = this.nonNull(o.cpp);
-    const optional = !!e.questionDotToken;
-    const access = (obj: string): Out | null => {
+    const outerCpp = objCpp;
+    // a link of an optional chain after the `?.` (`a?.b.c`): the chain stops at the first
+    // nullish link, so this one is guarded too, though it has no `?.` of its own
+    const optional = !!e.questionDotToken || ts.isOptionalChain(e);
+    const access = (obj: string, objCpp: string = outerCpp): Out | null => {
       if (/^rif::Arr<.+>\*$/.test(objCpp)) {
         if (name === "length") return { code: `${obj}->length()`, cpp: "double" };
         return null;
       }
       const tu = this.tup(objCpp);
       if (tu) return name === "length" ? { code: this.num(tu.n), cpp: "double" } : null;
+      const ht = this.htup(objCpp);
+      if (ht) return name === "length" ? { code: this.num(ht.length), cpp: "double" } : null;
       if (objCpp === "rif::Str") return name === "length" ? { code: `${obj}.length()`, cpp: "double" } : null;
       if (/^rif::(Map|Set)<.+>\*$/.test(objCpp)) return name === "size" ? { code: `${obj}->size()`, cpp: "double" } : null;
       const rec = objCpp.match(/^rif::Rec<(.+)>\*$/);
@@ -1929,6 +2748,8 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       }
       if (decl && ts.isMethodDeclaration(decl)) return null;
       if (objCpp.endsWith("*") && !objCpp.startsWith("rif::") && !objCpp.startsWith("@S")) {
+        // a class instance read through a structural type (`m as unknown as Inside`): the class's own field
+        if (!decl || !ts.isClassLike(decl.parent)) return this.fieldOf(objCpp, name, e, obj);
         // a class field
         const c = this.storageOfSymbol(sym!, e);
         return { code: `${obj}->${CppTranspiler.escape(name)}`, cpp: decl && ts.isPropertyDeclaration(decl) && decl.questionToken ? this.nullable(c) : c };
@@ -1936,6 +2757,8 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       const f = this.fieldOf(objCpp, name, e, obj);
       return f;
     };
+    const viaUnion = this.throughUnion(e, o, objCpp, optional, access);
+    if (viaUnion) return viaUnion;
     if (optional || (o.cpp !== objCpp)) {
       if (!optional) {
         // a narrowed read through an optional value: the checker knows it is there
@@ -1953,10 +2776,33 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     return r ?? this.fail(e, `property ${name} of ${objCpp}`);
   }
 
+  /** A read through a two-member union: each member's read, by its tag, as the checker types the result. */
+  private throughUnion(e: ts.Expression, o: Out, objCpp: string, optional: boolean, read: (obj: string, cpp: string) => Out | null): Out | null {
+    const up = this.unionParts(objCpp);
+    if (!up) return null;
+    let rc = this.cpp(this.checker.getTypeAtLocation(e), e);
+    if (rc === UNDEF) rc = "rif::Opt<double>";
+    const t = this.tmp("u");
+    const ra = read(`${t}.a`, up[0]);
+    const rb = read(`${t}.b`, up[1]);
+    if (!ra && !rb) return null;
+    const arm = (r: Out | null) => (r ? this.coerce(r.code, r.cpp, rc, e) : `rif::undef<${rc}>()`);
+    const none = optional ? `if (rif::isNullish(${t})) return rif::undef<${rc}>(); ` : "";
+    return { code: `[&]() -> ${rc} { auto ${t} = ${o.code}; ${none}return ${t}.isA() ? ${arm(ra)} : ${arm(rb)}; }()`, cpp: rc };
+  }
+
   private isGlobalId(id: ts.Identifier): boolean {
     const sym = this.checker.getSymbolAtLocation(id);
     const d = sym?.declarations?.[0];
     return !d || !this.inGenerator(d);
+  }
+
+  /** The names a key of string literal type can take (`c: "cx" | "cy"`), or null. */
+  private keyNames(idx: ts.Expression): string[] | null {
+    const t = this.checker.getTypeAtLocation(idx);
+    const parts = t.isUnion() ? t.types : [t];
+    if (!parts.every((x) => x.isStringLiteral())) return null;
+    return parts.map((x) => (x as ts.StringLiteralType).value);
   }
 
   private elementAccess(e: ts.ElementAccessExpression): Out {
@@ -1965,8 +2811,17 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     const idx = e.argumentExpression;
     const t = this.checker.getTypeAtLocation(e);
     const nullableRead = !!(t.isUnion() && t.types.some((x) => this.isUndefinedLike(x)));
-    const optional = !!e.questionDotToken;
-    const read = (obj: string): Out | null => {
+    // a link of an optional chain after the `?.` (`a?.b.c`): the chain stops at the first
+    // nullish link, so this one is guarded too, though it has no `?.` of its own
+    const optional = !!e.questionDotToken || ts.isOptionalChain(e);
+    const outerCpp = objCpp;
+    const read = (obj: string, objCpp: string = outerCpp): Out | null => {
+      const ht = this.htup(objCpp);
+      if (ht) {
+        const lit = ts.isNumericLiteral(idx) ? Number(idx.text) : null;
+        if (lit !== null && Number.isInteger(lit) && lit < ht.length) return { code: `rif::hget<${lit}>(${obj})`, cpp: ht[lit]! };
+        return null;
+      }
       const tu = this.tup(objCpp);
       if (tu) {
         const lit = ts.isNumericLiteral(idx) ? Number(idx.text) : null;
@@ -1990,11 +2845,32 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         if (nullableRead) return { code: `rif::get(${obj}, ${k})`, cpp: this.nullable(rec[1]!) };
         return { code: `rif::getOr(${obj}, ${k})`, cpp: rec[1]! };
       }
+      const map = objCpp.match(/^rif::Map<(.+)>\*$/);
+      if (map) {
+        const [k, v] = this.splitTop(map[1]!);
+        if (nullableRead) return { code: `rif::get(${obj}, ${this.exprTo(idx, k!)})`, cpp: this.nullable(v!) };
+        return { code: `rif::getOr(${obj}, ${this.exprTo(idx, k!)})`, cpp: v! };
+      }
+      if (objCpp === "rif::Str") return { code: `rif::charAt(${obj}, ${this.exprTo(idx, "double")})`, cpp: "rif::Str" };
+      // a struct read by a computed key: the field of that name
+      const sid = this.shapeId(objCpp);
+      if (sid !== null) {
+        let rc = this.cpp(t, e);
+        if (rc === UNDEF) rc = "rif::Opt<double>";
+        const names = this.keyNames(idx);
+        const fields = this.canon(sid).fields.filter((f) => !names || names.includes(f.name));
+        const k = this.tmp("k");
+        const cases = fields.map((f) => `if (${k} == ${this.str(f.name)}) return ${this.coerce(`${obj}->${f.cname}`, f.cpp, rc, e)};`);
+        return { code: `[&](rif::Str ${k}) -> ${rc} { ${cases.join(" ")} return rif::undef<${rc}>(); }(${this.exprTo(idx, "rif::Str")})`, cpp: rc };
+      }
       return null;
     };
+    const viaUnion = this.throughUnion(e, o, objCpp, optional, read);
+    if (viaUnion) return viaUnion;
     if (optional) {
       const tt = this.tmp("o");
-      const r = read(tt);
+      // `length?.[0]` of an optional tuple: its value once it is there
+      const r = read(o.cpp.startsWith("rif::Opt<") ? `${tt}.v` : tt);
       if (!r) return this.fail(e, `element of ${objCpp}`);
       const rc = this.nullable(this.nonNull(r.cpp));
       return { code: `[&]() -> ${rc} { auto ${tt} = ${o.code}; if (rif::isNullish(${tt})) return {}; return ${this.coerce(r.code, r.cpp, rc, e)}; }()`, cpp: rc };
@@ -2005,6 +2881,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   /** An assignable expression: code that names the place. */
   private lvalue(e: ts.Expression): Out {
     e = this.skipParens(e);
+    while (ts.isNonNullExpression(e)) e = this.skipParens(e.expression);
     if (ts.isIdentifier(e)) {
       const x = this.identifier(e);
       return x;
@@ -2032,6 +2909,12 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       const objCpp = this.nonNull(o.cpp);
       const arr = objCpp.match(/^rif::Arr<(.+)>\*$/);
       if (arr) return { code: `rif::ref(${o.code}, ${this.exprTo(e.argumentExpression, "double")})`, cpp: arr[1]! };
+      const ht = this.htup(objCpp);
+      if (ht) {
+        const lit = ts.isNumericLiteral(e.argumentExpression) ? Number(e.argumentExpression.text) : null;
+        if (lit !== null && Number.isInteger(lit) && lit < ht.length) return { code: `rif::hget<${lit}>(${o.code})`, cpp: ht[lit]! };
+        return this.fail(e, "computed element of a mixed tuple as a target");
+      }
       const tu = this.tup(objCpp);
       if (tu) {
         const lit = ts.isNumericLiteral(e.argumentExpression) ? Number(e.argumentExpression.text) : null;
@@ -2040,6 +2923,24 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       }
       const rec = objCpp.match(/^rif::Rec<(.+)>\*$/);
       if (rec) return { code: `rif::refRec(${o.code}, ${this.exprTo(e.argumentExpression, "rif::Str")})`, cpp: rec[1]! };
+      const map = objCpp.match(/^rif::Map<(.+)>\*$/);
+      if (map) {
+        const [k, v] = this.splitTop(map[1]!);
+        return { code: `rif::refMap(${o.code}, ${this.exprTo(e.argumentExpression, k!)})`, cpp: v! };
+      }
+      const sid = this.shapeId(objCpp);
+      if (sid !== null) {
+        const names = this.keyNames(e.argumentExpression);
+        const fields = this.canon(sid).fields.filter((f) => !names || names.includes(f.name));
+        const want = this.cpp(this.checker.getTypeAtLocation(e), e);
+        if (fields.length && fields.every((f) => this.sameCpp(f.cpp, fields[0]!.cpp))) {
+          const k = this.tmp("k");
+          const t = this.tmp("o");
+          const fc = fields[0]!.cpp;
+          void want;
+          return { code: `(*[&](auto* ${t}, rif::Str ${k}) -> ${fc}* { ${fields.map((f) => `if (${k} == ${this.str(f.name)}) return &${t}->${f.cname};`).join(" ")} throw rif::Error("no such field"); }(${o.code}, ${this.exprTo(e.argumentExpression, "rif::Str")}))`, cpp: fc };
+        }
+      }
       return this.fail(e, `element of ${objCpp} as a target`);
     }
     return this.fail(e, "assignment target");
@@ -2081,6 +2982,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       return { code: `${l.code}()`, cpp: this.fnReturn(`rif::Fn<${to}()>`) === to ? to : this.fnReturn(l.cpp) };
     }
     if (callee.kind === ts.SyntaxKind.SuperKeyword) return { code: this.superCall(e), cpp: "void" };
+    if (ts.isPropertyAccessExpression(callee) && this.isNamespaceRef(callee.expression)) return this.identifierCall(callee.name as ts.Identifier, e);
     if (ts.isPropertyAccessExpression(callee)) {
       const recv = callee.expression;
       const name = callee.name.text;
@@ -2097,58 +2999,105 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       }
       const o = this.narrowed(recv);
       const objCpp = this.nonNull(o.cpp);
-      const optional = !!callee.questionDotToken;
-      if (optional) return this.fail(e, "optional method call");
-      if (/^rif::Arr<.+>\*$/.test(objCpp)) return this.arrayCall(o.code, objCpp, name, e);
-      const tu = this.tup(objCpp);
-      if (tu) {
-        if (["push", "pop", "shift", "splice", "sort", "reverse", "fill"].includes(name)) return this.fail(e, `tuple method ${name} (it changes the tuple)`);
-        if (name === "map" && e.arguments.length === 1) {
-          const rel = this.cpp(this.checker.getTypeAtLocation(e), e).match(/^rif::Arr<(.+)>\*$/)?.[1];
-          const fnNode = this.skipParens(e.arguments[0]!);
-          if (rel && (ts.isArrowFunction(fnNode) || ts.isFunctionExpression(fnNode))) {
-            return { code: `rif::mapTup<${rel}>(${o.code}, ${this.lambda(fnNode, "", { fixedParams: [tu.el, "double"], ret: rel }).code})`, cpp: `rif::Tup<${rel}, ${tu.n}>` };
+      const optional = !!callee.questionDotToken || ts.isOptionalChain(callee);
+      const dispatch = (obj: string): Out | null => {
+        if (/^rif::Arr<.+>\*$/.test(objCpp)) return this.arrayCall(obj, objCpp, name, e);
+        const tu = this.tup(objCpp);
+        if (tu) {
+          if (["push", "pop", "shift", "splice", "sort", "reverse", "fill"].includes(name)) return this.fail(e, `tuple method ${name} (it changes the tuple)`);
+          if (name === "map" && e.arguments.length === 1) {
+            const rel = this.cpp(this.checker.getTypeAtLocation(e), e).match(/^rif::Arr<(.+)>\*$/)?.[1];
+            const fnNode = this.skipParens(e.arguments[0]!);
+            if (rel && (ts.isArrowFunction(fnNode) || ts.isFunctionExpression(fnNode))) {
+              return { code: `rif::mapTup<${rel}>(${obj}, ${this.lambda(fnNode, "", { fixedParams: [tu.el, "double"], ret: rel }).code})`, cpp: `rif::Tup<${rel}, ${tu.n}>` };
+            }
           }
+          return this.arrayCall(`rif::toArr(${obj})`, `rif::Arr<${tu.el}>*`, name, e);
         }
-        return this.arrayCall(`rif::toArr(${o.code})`, `rif::Arr<${tu.el}>*`, name, e);
+        const hh = this.htup(objCpp);
+        if (hh && (name === "forEach" || name === "map") && e.arguments.length === 1) {
+          // a callback over a mixed tuple: one call per element, the element converted to the parameter's type
+          const fnNode = this.skipParens(e.arguments[0]!);
+          if (!ts.isArrowFunction(fnNode) && !ts.isFunctionExpression(fnNode)) return this.fail(e, `${name} of a mixed tuple with a function value`);
+          const p0 = fnNode.parameters[0];
+          const pc = p0 ? this.paramCpp(p0) : "rif::Unit";
+          const rel = name === "map" ? this.cpp(this.checker.getTypeAtLocation(e), e).match(/^rif::Arr<(.+)>\*$/)?.[1] : "void";
+          if (!rel) return this.fail(e, "map of a mixed tuple");
+          const lam = this.lambda(fnNode, "", { fixedParams: [pc, "double"], ret: rel });
+          const t = this.tmp("ht");
+          const calls = hh.map((c, i) => `rif::callback(_f, ${p0 ? `rif::lv(${this.coerce(`rif::hget<${i}>(${t})`, c, pc, e)})` : "rif::lv(rif::Unit{})"}, ${i}u)`);
+          if (name === "forEach") return { code: `[&]() { auto ${t} = ${obj}; auto _f = ${lam.code}; ${calls.map((c) => `${c};`).join(" ")} }()`, cpp: "void" };
+          return { code: `[&]() { auto ${t} = ${obj}; auto _f = ${lam.code}; return rif::Arr<${rel}>::of({${calls.map((c) => `${rel}(${c})`).join(", ")}}); }()`, cpp: `rif::Arr<${rel}>*` };
+        }
+        if (objCpp === "rif::Str") return this.stringCall(obj, name, e);
+        if (objCpp === "rif::Regex") {
+          if (name === "test") return { code: `rif::reTest(${obj}, ${this.exprTo(e.arguments[0]!, "rif::Str")})`, cpp: "bool" };
+          if (name === "exec") return { code: `rif::reMatch(${obj}, ${this.exprTo(e.arguments[0]!, "rif::Str")})`, cpp: this.cpp(this.checker.getTypeAtLocation(e), e) };
+          return this.fail(e, `RegExp method ${name}`);
+        }
+        if (/^rif::(Map|Set|Rec)<.+>\*$/.test(objCpp)) return this.tableCall(obj, objCpp, name, e);
+        if (objCpp === "double") {
+          if (name === "toFixed") return { code: `rif::toFixed(${obj}, ${e.arguments[0] ? this.exprTo(e.arguments[0], "double") : "0.0"})`, cpp: "rif::Str" };
+          if (name === "toString") return { code: e.arguments[0] ? `rif::toStrRadix(${obj}, ${this.exprTo(e.arguments[0], "double")})` : `rif::toStr(${obj})`, cpp: "rif::Str" };
+          return this.fail(e, `number method ${name}`);
+        }
+        const sym = this.checker.getSymbolAtLocation(callee.name);
+        const decl = sym?.declarations?.[0];
+        if (decl && ts.isMethodDeclaration(decl)) {
+          const sig = this.checker.getResolvedSignature(e)!;
+          const sdecl = sig.getDeclaration() as ts.SignatureDeclaration;
+          if (!this.inGenerator(sdecl) && !this.isSeam(sdecl)) return this.fail(e, `library method ${name}`);
+          const targs = this.typeArgsOf(e, sdecl);
+          const args = this.argsFor(e, sdecl);
+          return this.ordered(e.arguments, args, (a) => `${obj}->${CppTranspiler.escape(name)}${targs}(${a.join(", ")})`, this.callResult(e));
+        }
+        return null;
+      };
+      if (optional) {
+        const t = this.tmp("o");
+        let r = dispatch(t);
+        if (!r) {
+          // `ctx.reuse?.note(key)`: a function-valued field of the optional struct
+          const f = this.fieldOf(objCpp, name, e, t);
+          if (f) r = this.callValue(f, e);
+        }
+        if (!r) return this.fail(e, "optional call of a function-valued field");
+        if (r.cpp === "void") return { code: `[&]() { auto ${t} = ${o.code}; if (!rif::isNullish(${t})) ${r.code}; }()`, cpp: "void" };
+        const rc = this.nullable(this.nonNull(r.cpp));
+        return { code: `[&]() -> ${rc} { auto ${t} = ${o.code}; if (rif::isNullish(${t})) return {}; return ${this.coerce(r.code, r.cpp, rc, e)}; }()`, cpp: rc };
       }
-      if (objCpp === "rif::Str") return this.stringCall(o.code, name, e);
-      if (/^rif::(Map|Set|Rec)<.+>\*$/.test(objCpp)) return this.tableCall(o.code, objCpp, name, e);
-      if (objCpp === "double") {
-        if (name === "toFixed") return { code: `rif::toFixed(${o.code}, ${e.arguments[0] ? this.exprTo(e.arguments[0], "double") : "0.0"})`, cpp: "rif::Str" };
-        if (name === "toString") return { code: `rif::toStr(${o.code})`, cpp: "rif::Str" };
-        return this.fail(e, `number method ${name}`);
-      }
-      const sym = this.checker.getSymbolAtLocation(callee.name);
-      const decl = sym?.declarations?.[0];
-      if (decl && ts.isMethodDeclaration(decl)) {
-        const sig = this.checker.getResolvedSignature(e)!;
-        const sdecl = sig.getDeclaration() as ts.SignatureDeclaration;
-        if (!this.inGenerator(sdecl) && !this.isSeam(sdecl)) return this.fail(e, `library method ${name}`);
-        const targs = this.typeArgsOf(e, sdecl);
-        const args = this.argsFor(e, sdecl);
-        return this.ordered(e.arguments, args, (a) => `${o.code}->${CppTranspiler.escape(name)}${targs}(${a.join(", ")})`, this.callResult(e));
-      }
+      const r = dispatch(o.code);
+      if (r) return r;
       // a function-valued field
       return this.callValue(this.narrowed(callee), e);
     }
-    if (ts.isIdentifier(callee)) {
-      const sym = this.resolve(this.checker.getSymbolAtLocation(callee));
-      const decl = sym?.valueDeclaration ?? sym?.declarations?.[0];
-      if (!decl || !this.inGenerator(decl)) {
-        const g = this.globalFunction(callee.text, e);
-        if (g) return g;
-        return this.fail(e, `global function ${callee.text}`);
-      }
-      const unit = this.unitOf(decl);
-      const fn = ts.isFunctionDeclaration(decl) ? decl : this.functionNode(decl);
-      if (unit && fn) {
-        const ns = this.moduleNs(decl.getSourceFile().fileName);
-        const targs = this.typeArgsOf(e, fn as ts.SignatureDeclaration);
-        const args = this.argsFor(e, fn as ts.SignatureDeclaration);
-        return this.ordered(e.arguments, args, (a) => `${ns}::${CppTranspiler.escape(sym!.name)}${targs}(${a.join(", ")})`, this.callResult(e));
-      }
-      return this.callValue(this.narrowed(callee), e);
+    if (ts.isIdentifier(callee)) return this.identifierCall(callee, e);
+    return this.callValue(this.narrowed(callee), e);
+  }
+
+  /** `import * as railType from "./sets/railType.ts"`: the module, whose members are its namespace's names. */
+  private isNamespaceRef(x: ts.Expression): x is ts.Identifier {
+    if (!ts.isIdentifier(x)) return false;
+    const sym = this.resolve(this.checker.getSymbolAtLocation(x));
+    return !!sym?.declarations?.some((d) => ts.isSourceFile(d));
+  }
+
+  /** A call of a function named by an identifier (or a namespace import's member). */
+  private identifierCall(callee: ts.Identifier, e: ts.CallExpression): Out {
+    const sym = this.resolve(this.checker.getSymbolAtLocation(callee));
+    const decl = sym?.valueDeclaration ?? sym?.declarations?.[0];
+    if (!decl || !this.inGenerator(decl)) {
+      const g = this.globalFunction(callee.text, e);
+      if (g) return g;
+      return this.fail(e, `global function ${callee.text}`);
+    }
+    const unit = this.unitOf(decl);
+    const fn = ts.isFunctionDeclaration(decl) ? decl : this.functionNode(decl);
+    if (unit && fn) {
+      const ns = this.moduleNs(decl.getSourceFile().fileName);
+      const targs = this.typeArgsOf(e, fn as ts.SignatureDeclaration);
+      const args = this.argsFor(e, fn as ts.SignatureDeclaration);
+      return this.ordered(e.arguments, args, (a) => `${ns}::${CppTranspiler.escape(sym!.name)}${targs}(${a.join(", ")})`, this.callResult(e));
     }
     return this.callValue(this.narrowed(callee), e);
   }
@@ -2159,14 +3108,33 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (!fnT.startsWith("rif::Fn<")) return this.fail(e, `call of ${f.cpp}`);
     const params = this.fnParts(fnT);
     const args: string[] = [];
-    e.arguments.forEach((a, i) => {
+    const pre: string[] = [];
+    // a function value with a rest parameter (`const line = (w, ...xy) => ...`): its array packed here
+    const sigDecl = this.checker.getResolvedSignature(e)?.getDeclaration();
+    const restAt = sigDecl && ts.isFunctionLike(sigDecl) ? sigDecl.parameters.findIndex((p) => p.dotDotDotToken) : -1;
+    const restEl = restAt >= 0 && restAt === params.length - 1 ? params[restAt]!.match(/^rif::Arr<(.+)>\*$/)?.[1] : undefined;
+    for (const a of restEl ? e.arguments.slice(0, restAt) : e.arguments) {
       if (ts.isSpreadElement(a)) {
-        args.push(this.fail(a, "spread into a function value").code);
-        return;
+        const sx = this.narrowed(a.expression);
+        const st = this.tup(sx.cpp), sh = this.htup(sx.cpp);
+        if (!st && !sh) {
+          args.push(this.fail(a, "spread into a function value").code);
+          continue;
+        }
+        const t = this.tmp("sp");
+        pre.push(`auto ${t} = ${sx.code};`);
+        const n = st ? st.n : sh!.length;
+        for (let k = 0; k < n; k++) args.push(this.coerce(st ? `${t}.d[${k}]` : `rif::hget<${k}>(${t})`, st ? st.el : sh![k]!, params[args.length] ?? "auto", a));
+        continue;
       }
-      args.push(this.exprTo(a, params[i] ?? "auto"));
-    });
-    for (let i = e.arguments.length; i < params.length; i++) args.push(`rif::undef<${params[i]}>()`);
+      args.push(this.exprTo(a, params[args.length] ?? "auto"));
+    }
+    if (restEl) {
+      while (args.length < restAt) args.push(`rif::undef<${params[args.length]}>()`);
+      args.push(this.listOf(e.arguments.slice(restAt), restEl));
+    }
+    for (let i = args.length; i < params.length; i++) args.push(`rif::undef<${params[i]}>()`);
+    if (pre.length) this.pendingPre = pre;
     const ret = this.fnReturn(fnT);
     if (e.questionDotToken || (f.cpp !== fnT)) {
       const t = this.tmp("f");
@@ -2185,7 +3153,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     const effects = nodes.filter((n) => this.effectful(n)).length;
     if (effects < 2 || args.length < 2) return { code: make(args), cpp };
     const temps = args.map(() => this.tmp("a"));
-    const decls = args.map((a, i) => `auto&& ${temps[i]} = ${a};`).join(" ");
+    const decls = args.map((a, i) => `auto ${temps[i]} = ${a};`).join(" ");
     return { code: `[&]() -> decltype(auto) { ${decls} return ${make(temps)}; }()`, cpp };
   }
 
@@ -2195,8 +3163,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     const decl = sig?.getDeclaration();
     if (decl && ts.isFunctionLike(decl) && (this.inGenerator(decl) || this.isSeam(decl))) {
       const declared = this.checker.getSignatureFromDeclaration(decl as ts.SignatureDeclaration);
-      const tps = (decl as ts.SignatureDeclaration).typeParameters ?? [];
-      if (declared && !tps.length) {
+      if (declared && !this.templateParams(decl as ts.SignatureDeclaration).length) {
         const r = this.cpp(declared.getReturnType(), e);
         return r === UNDEF ? "void" : r;
       }
@@ -2214,6 +3181,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     let pi = 0;
     const pre: string[] = [];
     for (const a of args) {
+      if (decl.parameters[pi]?.dotDotDotToken) break;
       if (ts.isSpreadElement(a)) {
         // a tuple spread over the following parameters
         const t = this.checker.getTypeAtLocation(a.expression);
@@ -2225,11 +3193,13 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         const x = this.narrowed(a.expression);
         const tv = this.tmp("sp");
         const xt = this.tup(x.cpp);
+        const xh = this.htup(x.cpp);
         const el = xt?.el ?? x.cpp.match(/^rif::Arr<(.+)>\*$/)?.[1] ?? "double";
         pre.push(`auto ${tv} = ${x.code};`);
         for (let k = 0; k < n; k++) {
           const p = decl.parameters[pi];
-          out.push(this.coerce(xt ? `${tv}.d[${k}]` : `${tv}->d[${k}]`, el, p ? this.paramCpp(p, instParams[pi]) : el, a));
+          const ek = xh ? xh[k]! : el;
+          out.push(this.coerce(xh ? `rif::hget<${k}>(${tv})` : xt ? `${tv}.d[${k}]` : `${tv}->d[${k}]`, ek, p ? this.paramCpp(p, instParams[pi]) : ek, a));
           pi++;
         }
         continue;
@@ -2240,8 +3210,20 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         pi++;
         continue;
       }
+      if (p.dotDotDotToken) break;
       out.push(this.exprTo(a, this.paramCpp(p, instParams[pi])));
       pi++;
+    }
+    // a rest parameter: the remaining arguments as one array
+    const restAt = decl.parameters.findIndex((p) => p.dotDotDotToken);
+    if (restAt >= 0) {
+      const p = decl.parameters[restAt]!;
+      const ac = this.paramCpp(p, instParams[restAt]);
+      const el = ac.match(/^rif::Arr<(.+)>\*$/)?.[1];
+      const rest = args.slice(restAt);
+      if (!el) out.push(this.fail(p, `rest parameter of ${ac}`).code);
+      else if (rest.length === 1 && ts.isSpreadElement(rest[0]!) && !this.checker.isTupleType(this.checker.getTypeAtLocation(rest[0].expression))) out.push(`rif::slice(${this.exprTo(rest[0].expression, ac)})`);
+      else out.push(this.listOf(rest, el));
     }
     // a spread tuple is taken into a temporary first; `ordered` puts it in front of the call
     if (pre.length && args.some((a) => !ts.isSpreadElement(a) && this.effectful(a)) && args.some((a) => ts.isSpreadElement(a) && this.effectful(a.expression))) this.fail(e, "a spread with effects beside other arguments with effects");
@@ -2261,8 +3243,15 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   }
 
   private typeArgsOf(e: ts.CallExpression | ts.NewExpression, decl: ts.SignatureDeclaration): string {
-    const tps = decl.typeParameters ?? [];
+    const all = decl.typeParameters ?? [];
+    const tps = this.templateParams(decl);
     if (!tps.length) return "";
+    if (e.typeArguments?.length === all.length) {
+      return `<${e.typeArguments.filter((_, i) => tps.includes(all[i]!)).map((ta) => {
+        const c = this.cpp(this.checker.getTypeFromTypeNode(ta), e);
+        return c === UNDEF || c === "void" ? "rif::Unit" : c;
+      }).join(", ")}>`;
+    }
     const bound = new Map<string, ts.Type>();
     const unify = (d: ts.Type, a: ts.Type, depth = 0): void => {
       if (depth > 6) return;
@@ -2278,6 +3267,17 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       if ((this.checker.isArrayType(d) || this.checker.isTupleType(d)) && (this.checker.isArrayType(a) || this.checker.isTupleType(a))) {
         const da = this.typeArgs(d), aa = this.typeArgs(a);
         if (da.length && aa.length) unify(da[0]!, aa[0]!, depth + 1);
+        return;
+      }
+      // a generic interface or alias (`IceSlot<C>` against `IceSlot<"powerCar" | "coach">`): its arguments
+      const dr = d as ts.TypeReference, ar = a as ts.TypeReference;
+      if (dr.target && dr.target === ar.target) {
+        const da = this.checker.getTypeArguments(dr), aa = this.checker.getTypeArguments(ar);
+        da.forEach((x, i) => aa[i] && unify(x, aa[i]!, depth + 1));
+        return;
+      }
+      if (d.aliasSymbol && d.aliasSymbol === a.aliasSymbol && d.aliasTypeArguments && a.aliasTypeArguments) {
+        d.aliasTypeArguments.forEach((x, i) => a.aliasTypeArguments![i] && unify(x, a.aliasTypeArguments![i]!, depth + 1));
         return;
       }
       const ds = d.getCallSignatures()[0], as = a.getCallSignatures()[0];
@@ -2296,13 +3296,20 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     });
     const declRet = this.checker.getSignatureFromDeclaration(decl)?.getReturnType();
     if (declRet && ts.isCallExpression(e)) unify(declRet, this.checker.getTypeAtLocation(e));
+    // a parameter only a primitive constraint pins down (`C extends string`): the constraint
+    for (const tp of tps) {
+      if (bound.has(tp.name.text) || !tp.constraint) continue;
+      const ct = this.checker.getTypeFromTypeNode(tp.constraint);
+      if (ct.flags & (ts.TypeFlags.String | ts.TypeFlags.Number | ts.TypeFlags.Boolean)) bound.set(tp.name.text, ct);
+    }
     if (!tps.every((tp) => bound.has(tp.name.text))) {
       this.fail(e, "type arguments not inferred");
       return "";
     }
     return `<${tps.map((tp) => {
+      // a template argument is a value type: `void` (a callback that returns nothing) is rif::Unit
       const c = this.cpp(bound.get(tp.name.text)!, e);
-      return c === UNDEF ? "void" : c;
+      return c === UNDEF || c === "void" ? "rif::Unit" : c;
     }).join(", ")}>`;
   }
 
@@ -2313,8 +3320,23 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   private globalFunction(name: string, e: ts.CallExpression): Out | null {
     const a0 = e.arguments[0];
     switch (name) {
-      case "Number":
-        return a0 ? { code: `rif::toNumber(${this.expr(a0).code})`, cpp: "double" } : { code: "0.0", cpp: "double" };
+      case "Array": {
+        const rc = this.cpp(this.checker.getTypeAtLocation(e), e);
+        const el = rc.match(/^rif::Arr<(.+)>\*$/)?.[1] ?? "double";
+        if (e.arguments.length !== 1) return this.fail(e, "Array()");
+        return { code: `[&]() { auto* _a = rif::Arr<${el}>::make(); _a->setLength(${this.exprTo(a0!, "double")}); return _a; }()`, cpp: `rif::Arr<${el}>*` };
+      }
+      case "Number": {
+        if (!a0) return { code: "0.0", cpp: "double" };
+        const b = this.skipParens(a0);
+        if (ts.isBinaryExpression(b) && b.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) {
+          // `Number(p.cars ?? 4)`: each side its own number
+          const l = this.narrowed(b.left);
+          const t = this.tmp("n");
+          return { code: `[&]() -> double { auto ${t} = ${l.code}; return rif::isNullish(${t}) ? rif::toNumber(${this.expr(b.right).code}) : rif::toNumber(${this.coerce(t, l.cpp, this.nonNull(l.cpp), b)}); }()`, cpp: "double" };
+        }
+        return { code: `rif::toNumber(${this.expr(a0).code})`, cpp: "double" };
+      }
       case "parseInt":
         return { code: `rif::parseInt(${this.exprTo(a0!, "rif::Str")}${e.arguments[1] ? `, ${this.exprTo(e.arguments[1], "double")}` : ""})`, cpp: "double" };
       case "parseFloat":
@@ -2337,7 +3359,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       if (name === "min" || name === "max") {
         const fn = name === "min" ? "rif::jsMin" : "rif::jsMax";
         if (args.length === 1 && ts.isSpreadElement(args[0]!)) return { code: `rif::${name}Of(${this.spreadSource(args[0].expression)})`, cpp: "double" };
-        if (args.some(ts.isSpreadElement)) return this.fail(e, "Math.min/max with spreads");
+        if (args.some(ts.isSpreadElement)) return { code: `rif::${name}Of(${this.listOf(args, "double")})`, cpp: "double" };
         return this.ordered(args, this.args(e, ["double"]), (a) => `${fn}(${a.join(", ")})`, "double");
       }
       if (name === "hypot") {
@@ -2357,35 +3379,202 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       if (name === "isNaN") return { code: `std::isnan(${this.exprTo(args[0]!, "double")})`, cpp: "bool" };
       return this.fail(e, `Number.${name}`);
     }
-    if (ns === "Object") {
-      const x = this.expr(args[0]!);
-      const rec = this.nonNull(x.cpp).match(/^rif::Rec<(.+)>\*$/);
-      if (name === "keys" && rec) return { code: `rif::keys(${x.code})`, cpp: "rif::Arr<rif::Str>*" };
-      if (name === "values" && rec) return { code: `rif::values(${x.code})`, cpp: `rif::Arr<${rec[1]}>*` };
-      return this.fail(e, `Object.${name}`);
-    }
+    if (ns === "Object") return this.objectCall(name, e);
     if (ns === "Array") {
       if (name === "from") {
         const a0 = args[0]!;
         if (ts.isObjectLiteralExpression(a0) && a0.properties.length === 1 && a0.properties[0]!.name?.getText() === "length" && args[1]) {
           const len = this.exprTo((a0.properties[0] as ts.PropertyAssignment).initializer, "double");
           const fnNode = this.skipParens(args[1]);
-          if (!ts.isArrowFunction(fnNode)) return this.fail(e, "Array.from with a non-arrow");
+          if (!ts.isArrowFunction(fnNode)) {
+            const f = this.narrowed(args[1]);
+            const rc = this.cpp(this.checker.getTypeAtLocation(e), e);
+            const n = this.fnParts(f.cpp).length;
+            if (!f.cpp.startsWith("rif::Fn<") || n > 2) return this.fail(e, "Array.from with this function");
+            const call = n === 0 ? "_f()" : n === 1 ? `_f(rif::undef<${this.fnParts(f.cpp)[0]}>())` : `_f(rif::undef<${this.fnParts(f.cpp)[0]}>(), _i)`;
+            return { code: `[&]() { auto _f = ${f.code}; return rif::arrayFrom(${len}, [&](double _i) { (void)_i; return ${call}; }); }()`, cpp: rc };
+          }
           const rc = this.cpp(this.checker.getTypeAtLocation(e), e);
           const el = rc.match(/^rif::Arr<(.+)>\*$/)?.[1] ?? "double";
           // (_, i) => ...: the element is undefined, the index is what the code reads
           const lam = this.lambda(fnNode, "", { fixedParams: [UNDEF, "double"], ret: el });
-          return { code: `rif::arrayFrom(${len}, [&](double _i) { return ${lam.code}(rif::Unit{}, _i); })`, cpp: rc };
+          return { code: `rif::arrayFrom(${len}, [&, _f = ${lam.code}](double _i) mutable { rif::Unit _u{}; return rif::callback(_f, _u, uint32_t(_i)); })`, cpp: rc };
         }
         const x = this.expr(a0);
         if (/^rif::Set<.+>\*$/.test(x.cpp)) return { code: `rif::setValues(${x.code})`, cpp: x.cpp.replace("rif::Set<", "rif::Arr<") };
         if (/^rif::Arr<.+>\*$/.test(x.cpp) && !args[1]) return { code: `rif::slice(${x.code})`, cpp: x.cpp };
         return this.fail(e, "Array.from");
       }
-      if (name === "isArray") return this.fail(e, "Array.isArray");
+      if (name === "isArray") {
+        const x = this.expr(args[0]!);
+        const u = this.unionParts(x.cpp);
+        const isArr = (c: string) => /^rif::Arr<.+>\*$/.test(c) || !!this.tup(c) || !!this.htup(c);
+        if (u) return { code: isArr(u[0]) ? `(${x.code}).isA()` : isArr(u[1]) ? `(${x.code}).isB()` : "false", cpp: "bool" };
+        if (isArr(this.nonNull(x.cpp))) return { code: /^rif::Arr/.test(x.cpp) ? `(${x.code} != nullptr)` : "true", cpp: "bool" };
+        return { code: `((void)(${x.code}), false)`, cpp: "bool" };
+      }
+    }
+    if (ns === "JSON" && name === "stringify" && args.length === 1) {
+      const x = this.narrowed(args[0]!);
+      const j = this.json(x.code, x.cpp, args[0]!);
+      return j ? { code: `rif::strOf(${j})`, cpp: "rif::Str" } : this.fail(e, `JSON.stringify of ${x.cpp}`);
     }
     if (ns === "JSON" || ns === "console") return this.fail(e, `${ns}.${name}`);
     return null;
+  }
+
+  /** C++ building the JSON text of `code` (a std::string expression), or null where the type has none. */
+  private json(code: string, cpp: string, node: ts.Node, depth = 0): string | null {
+    if (depth > 8) return null;
+    const v = `_j${depth}`;
+    if (cpp === "double") return `rif::jsonNum(${code})`;
+    if (cpp === "bool") return `std::string((${code}) ? "true" : "false")`;
+    if (cpp === "rif::Str") return `rif::jsonStr(${code})`;
+    const opt = cpp.match(/^rif::Opt<(.+)>$/);
+    if (opt) {
+      const inner = this.json(`${v}.v`, opt[1]!, node, depth + 1);
+      return inner && `[&](auto ${v}) -> std::string { return ${v}.has ? ${inner} : std::string("null"); }(${code})`;
+    }
+    const arr = cpp.match(/^rif::Arr<(.+)>\*$/);
+    const tu = this.tup(cpp);
+    if (arr || tu) {
+      const el = arr ? arr[1]! : tu!.el;
+      const inner = this.json(`${v}e`, el, node, depth + 1);
+      if (!inner) return null;
+      const n = arr ? `${v}->n` : `${tu!.n}u`;
+      const at = arr ? `${v}->d[_i${depth}]` : `${v}.d[_i${depth}]`;
+      return `[&](auto ${v}) -> std::string { std::string _s = "["; for (uint32_t _i${depth} = 0; _i${depth} < ${n}; _i${depth}++) { if (_i${depth}) _s += ","; auto ${v}e = ${at}; _s += ${inner}; } return _s + "]"; }(${code})`;
+    }
+    const rec = cpp.match(/^rif::Rec<(.+)>\*$/);
+    if (rec) {
+      // keys in insertion order (the generator's records have no integer-like keys, which JS would sort first)
+      const inner = this.json(`_v${depth}`, rec[1]!, node, depth + 1);
+      if (!inner) return null;
+      return `[&](auto ${v}) -> std::string { std::string _s = "{"; bool _first = true; ${v}->each([&](const rif::Str& _k${depth}, ${rec[1]}& _v${depth}) { if (!_first) _s += ","; _first = false; _s += rif::jsonStr(_k${depth}) + ":" + ${inner}; }); return _s + "}"; }(${code})`;
+    }
+    const ht = this.htup(cpp);
+    if (ht) {
+      const parts = ht.map((c, i) => this.json(`rif::hget<${i}>(${v})`, c, node, depth + 1));
+      if (parts.some((x) => !x)) return null;
+      return `[&](const auto& ${v}) -> std::string { return "[" + ${parts.join(` + "," + `)} + "]"; }(${code})`;
+    }
+    const sid = this.shapeId(cpp);
+    if (sid !== null) {
+      const fields = this.canon(sid).fields;
+      const lines: string[] = [];
+      for (const f of fields) {
+        const nullable = f.cpp.startsWith("rif::Opt<") || f.cpp === "rif::Str" || f.cpp.endsWith("*");
+        const read = f.cpp.startsWith("rif::Opt<") ? `${v}->${f.cname}.v` : `${v}->${f.cname}`;
+        const inner = this.json(read, this.nonNull(f.cpp), node, depth + 1);
+        if (!inner) return null;
+        const put = `{ if (!_first) _s += ","; _first = false; _s += ${JSON.stringify(JSON.stringify(f.name) + ":")}; _s += ${inner}; }`;
+        lines.push(nullable ? `if (!rif::isNullish(${v}->${f.cname})) ${put}` : put);
+      }
+      return `[&](auto* ${v}) -> std::string { if (!${v}) return "null"; std::string _s = "{"; bool _first = true; ${lines.join(" ")} return _s + "}"; }(${code})`;
+    }
+    void node;
+    return null;
+  }
+
+  /** Arguments with spreads as one array of `el`, built in order. */
+  private listOf(args: readonly ts.Expression[], el: string): string {
+    const a = this.tmp("arr");
+    const arrCpp = `rif::Arr<${el}>*`;
+    const parts = args.map((x) => (ts.isSpreadElement(x) ? this.spreadInto(a, arrCpp, x.expression) : `rif::push(${a}, ${this.exprTo(x, el)});`));
+    return `[&]() { auto* ${a} = rif::Arr<${el}>::make(); ${parts.join(" ")} return ${a}; }()`;
+  }
+
+  /** Object.keys / values / entries / fromEntries / assign over records and structs. */
+  private objectCall(name: string, e: ts.CallExpression): Out {
+    const args = e.arguments;
+    const rc = this.cpp(this.checker.getTypeAtLocation(e), e);
+    if (name === "fromEntries") {
+      const rec = rc.match(/^rif::Rec<(.+)>\*$/);
+      if (!rec) return this.fail(e, `Object.fromEntries as ${rc}`);
+      let x = this.narrowed(args[0]!);
+      const xt = this.tup(x.cpp);
+      if (xt) x = { code: `rif::toArr(${x.code})`, cpp: `rif::Arr<${xt.el}>*` };
+      const el = x.cpp.match(/^rif::Arr<(.+)>\*$/)?.[1];
+      const ht = el ? this.htup(el) : null;
+      const tu = el ? this.tup(el) : null;
+      if (!ht && !tu) return this.fail(e, `Object.fromEntries of ${x.cpp}`);
+      const k = ht ? ht[0]! : tu!.el;
+      const v = ht ? ht[1]! : tu!.el;
+      const read = (i: number) => (ht ? `rif::hget<${i}>(_e)` : `_e.d[${i}]`);
+      return { code: `[&]() { auto* _r = ${rc.replace(/\*$/, "")}::make(); auto* _a = ${x.code}; for (uint32_t _i = 0; _i < _a->n; _i++) { const auto& _e = _a->d[_i]; _r->set(${this.coerce(read(0), k, "rif::Str", e)}, ${this.coerce(read(1), v, rec[1]!, e)}); } return _r; }()`, cpp: rc };
+    }
+    if (name === "assign") {
+      const target = args[0]!;
+      const t = this.tmp("as");
+      const tl = this.skipParens(target);
+      const x = ts.isObjectLiteralExpression(tl) && !tl.properties.length ? { code: /^rif::Rec<.+>\*$/.test(rc) ? `${rc.replace(/\*$/, "")}::make()` : `rif::make<${rc.replace(/\*$/, "")}>()`, cpp: rc } : this.expr(target);
+      const xc = this.nonNull(x.cpp);
+      const lines: string[] = [];
+      for (const a of args.slice(1)) {
+        if (ts.isSpreadElement(a)) {
+          let sx = this.narrowed(a.expression);
+          const st = this.tup(sx.cpp);
+          if (st) sx = { code: `rif::toArr(${sx.code})`, cpp: `rif::Arr<${st.el}>*` };
+          const el = sx.cpp.match(/^rif::Arr<(.+)>\*$/)?.[1];
+          if (!el) return this.fail(a, `Object.assign spread of ${sx.cpp}`);
+          lines.push(`{ auto* _sa = ${sx.code}; for (uint32_t _i = 0; _i < _sa->n; _i++) { ${this.assignInto(t, xc, "_sa->d[_i]", el, a)} } }`);
+        } else {
+          const sx = this.narrowed(a);
+          lines.push(`{ auto _sv = ${sx.code}; ${this.assignInto(t, xc, "_sv", this.nonNull(sx.cpp), a)} }`);
+        }
+      }
+      return { code: `[&]() { auto* ${t} = ${x.code}; ${lines.join(" ")} return ${t}; }()`, cpp: xc };
+    }
+    const x = this.narrowed(args[0]!);
+    const xc = this.nonNull(x.cpp);
+    const rec = xc.match(/^rif::Rec<(.+)>\*$/);
+    if (rec) {
+      if (name === "keys") return { code: `rif::keys(${x.code})`, cpp: "rif::Arr<rif::Str>*" };
+      if (name === "values") return { code: this.coerce(`rif::values(${x.code})`, `rif::Arr<${rec[1]}>*`, rc, e), cpp: rc };
+      if (name === "entries") return { code: this.coerce(`rif::entries(${x.code})`, `rif::Arr<rif::HTup<rif::Str, ${rec[1]}>>*`, rc, e), cpp: rc };
+      return this.fail(e, `Object.${name}`);
+    }
+    const sid = this.shapeId(xc);
+    if (sid !== null) {
+      const fields = this.canon(sid).fields;
+      const t = this.tmp("o");
+      if (name === "keys") return { code: `rif::Arr<rif::Str>::of({${fields.map((f) => this.str(f.name)).join(", ")}})`, cpp: "rif::Arr<rif::Str>*" };
+      const el = rc.match(/^rif::Arr<(.+)>\*$/)?.[1];
+      if (!el) return this.fail(e, `Object.${name} as ${rc}`);
+      const vc = name === "entries" ? this.htup(el)?.[1] : el;
+      if (!vc) return this.fail(e, `Object.${name} as ${rc}`);
+      // an optional field that is absent is not listed
+      const items = fields.map((f) => {
+        const val = this.coerce(f.cpp.startsWith("rif::Opt<") ? `${t}->${f.cname}.v` : `${t}->${f.cname}`, this.nonNull(f.cpp), vc, e);
+        const item = name === "entries" ? `${el}::of(${this.str(f.name)}, ${val})` : name === "values" ? val : null;
+        if (!item) return null;
+        const absent = f.cpp.startsWith("rif::Opt<") || f.cpp === "rif::Str" || f.cpp.endsWith("*") || f.cpp.startsWith("rif::Fn<") ? `if (!rif::isNullish(${t}->${f.cname})) ` : "";
+        return `${absent}rif::push(_r, ${item});`;
+      });
+      if (items.some((i) => i === null)) return this.fail(e, `Object.${name}`);
+      return { code: `[&]() { auto* ${t} = ${x.code}; auto* _r = ${rc.replace(/\*$/, "")}::make(); ${items.join(" ")} return _r; }()`, cpp: rc };
+    }
+    return this.fail(e, `Object.${name} of ${xc}`);
+  }
+
+  /** Statements copying the own fields of `src` (of `srcCpp`) into the object `dst` (of `dstCpp`). */
+  private assignInto(dst: string, dstCpp: string, src: string, srcCpp: string, node: ts.Node): string {
+    const drec = dstCpp.match(/^rif::Rec<(.+)>\*$/);
+    const srec = srcCpp.match(/^rif::Rec<(.+)>\*$/);
+    if (drec && srec) {
+      if (this.sameCpp(drec[1]!, srec[1]!)) return `rif::assignRec(${dst}, ${src});`;
+      return `if (${src}) ${src}->each([&](const rif::Str& _k, ${srec[1]}& _v) { ${dst}->set(_k, ${this.coerce("_v", srec[1]!, drec[1]!, node)}); });`;
+    }
+    const ssid = this.shapeId(srcCpp);
+    if (drec && ssid !== null) {
+      return `if (${src}) { ${this.canon(ssid).fields.map((f) => {
+        const read = `${src}->${f.cname}`;
+        const opt = f.cpp.startsWith("rif::Opt<") || f.cpp === "rif::Str" || f.cpp.endsWith("*") || f.cpp.startsWith("rif::Fn<");
+        return `${opt ? `if (!rif::isNullish(${read})) ` : ""}${dst}->set(${this.str(f.name)}, ${this.coerce(f.cpp.startsWith("rif::Opt<") ? `${read}.v` : read, this.nonNull(f.cpp), drec[1]!, node)});`;
+      }).join(" ")} }`;
+    }
+    this.fail(node, `Object.assign of ${srcCpp} into ${dstCpp}`);
+    return "";
   }
 
   /** A spread's source for Math.min/max/hypot: a number tuple as it is, anything else as a number array. */
@@ -2408,6 +3597,11 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     };
     const resultCpp = () => {
       const r = this.cpp(this.checker.getTypeAtLocation(e), e);
+      // `units.map(() => null)`: an array of nothing, typed where it goes
+      if (r === `rif::Arr<${UNDEF}>*`) {
+        const t = this.targetCpp(e);
+        if (/^rif::Arr<.+>\*$/.test(t) && t !== r) return t;
+      }
       return r;
     };
     switch (name) {
@@ -2457,6 +3651,8 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       case "slice":
         return { code: `rif::slice(${obj}${args.map((a) => `, ${this.exprTo(a, "double")}`).join("")})`, cpp: objCpp };
       case "splice":
+        if (args.length === 1) return { code: `rif::splice(${obj}, ${this.exprTo(args[0]!, "double")}, std::numeric_limits<double>::infinity())`, cpp: objCpp };
+        if (args.length > 2) return { code: `rif::spliceIns(${obj}, ${this.exprTo(args[0]!, "double")}, ${this.exprTo(args[1]!, "double")}, ${this.listOf(args.slice(2), el)})`, cpp: objCpp };
         if (args.length !== 2) return this.fail(e, "splice with insertions");
         return { code: `rif::splice(${obj}, ${this.exprTo(args[0]!, "double")}, ${this.exprTo(args[1]!, "double")})`, cpp: objCpp };
       case "sort":
@@ -2465,16 +3661,39 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       case "reverse":
         return { code: `rif::reverse(${obj})`, cpp: objCpp };
       case "concat":
-        if (args.length !== 1) return this.fail(e, "concat of several");
+        if (!args.length) return { code: `rif::slice(${obj})`, cpp: objCpp };
+        if (args.length !== 1 || ts.isSpreadElement(args[0]!)) {
+          const a = this.tmp("cc");
+          const parts = args.map((x) => (ts.isSpreadElement(x) ? this.fail(x, "spread into concat").code + ";" : this.spreadInto(a, objCpp, x)));
+          return { code: `[&]() { auto* ${a} = rif::slice(${obj}); ${parts.join(" ")} return ${a}; }()`, cpp: objCpp };
+        }
         return { code: `rif::concat(${obj}, ${this.exprTo(args[0]!, objCpp)})`, cpp: objCpp };
       case "join":
         return { code: `rif::join(${obj}${args[0] ? `, ${this.exprTo(args[0], "rif::Str")}` : ""})`, cpp: "rif::Str" };
       case "fill":
         return { code: `rif::fill(${obj}, ${this.exprTo(args[0]!, el)})`, cpp: objCpp };
-      case "entries":
+      case "unshift": {
+        if (args.some(ts.isSpreadElement)) return this.fail(e, "unshift with a spread");
+        const vals = args.map((a) => this.exprTo(a, el));
+        return this.ordered(args, vals, (a) => `rif::unshift(${obj}${a.map((x) => `, ${x}`).join("")})`, "double");
+      }
+      case "flat":
+        if (args.length) return this.fail(e, "flat with a depth");
+        return { code: `rif::flat(${obj})`, cpp: resultCpp() };
+      case "lastIndexOf":
+        return { code: `rif::lastIndexOf(${obj}, ${this.exprTo(args[0]!, el)})`, cpp: "double" };
+      case "findLast":
+        return { code: `rif::findLast(${obj}, ${cb(0, [el, "double"])})`, cpp: this.nullable(el) };
+      case "findLastIndex":
+        return { code: `rif::findLastIndex(${obj}, ${cb(0, [el, "double"])})`, cpp: "double" };
+      case "at":
+        return { code: `rif::atRel(${obj}, ${this.exprTo(args[0]!, "double")})`, cpp: this.nullable(el) };
       case "keys":
+        return { code: `rif::indices(${obj})`, cpp: "rif::Arr<double>*" };
       case "values":
-        return this.fail(e, `array ${name}`);
+        return { code: `rif::slice(${obj})`, cpp: objCpp };
+      case "entries":
+        return { code: `rif::mapTo<rif::HTup<double, ${el}>>(${obj}, [](${el} _x, double _i) { return rif::HTup<double, ${el}>::of(_i, _x); })`, cpp: `rif::Arr<rif::HTup<double, ${el}>>*` };
     }
     return this.fail(e, `array method ${name}`);
   }
@@ -2492,8 +3711,90 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         return { code: `rif::endsWith(${obj}, ${this.exprTo(a[0]!, "rif::Str")})`, cpp: "bool" };
       case "includes":
         return { code: `rif::strIncludes(${obj}, ${this.exprTo(a[0]!, "rif::Str")})`, cpp: "bool" };
+      case "toUpperCase":
+      case "toLowerCase":
+      case "trim":
+        return { code: `rif::${name}(${obj})`, cpp: "rif::Str" };
+      case "charAt":
+        return { code: `rif::charAt(${obj}, ${a[0] ? this.exprTo(a[0], "double") : "0.0"})`, cpp: "rif::Str" };
+      case "charCodeAt":
+        return { code: `rif::charCodeAt(${obj}, ${a[0] ? this.exprTo(a[0], "double") : "0.0"})`, cpp: "double" };
+      case "repeat":
+        return { code: `rif::repeat(${obj}, ${this.exprTo(a[0]!, "double")})`, cpp: "rif::Str" };
+      case "padStart":
+      case "padEnd":
+        return { code: `rif::${name}(${obj}, ${this.exprTo(a[0]!, "double")}${a[1] ? `, ${this.exprTo(a[1], "rif::Str")}` : ""})`, cpp: "rif::Str" };
+      case "indexOf":
+        if (a.length !== 1) return this.fail(e, "indexOf with a start");
+        return { code: `rif::strIndexOf(${obj}, ${this.exprTo(a[0]!, "rif::Str")})`, cpp: "double" };
+      case "lastIndexOf":
+        if (a.length !== 1) return this.fail(e, "lastIndexOf with a start");
+        return { code: `rif::strLastIndexOf(${obj}, ${this.exprTo(a[0]!, "rif::Str")})`, cpp: "double" };
+      case "toString":
+        return { code: obj, cpp: "rif::Str" };
+      case "localeCompare":
+        return { code: `rif::localeCompare(${obj}, ${this.exprTo(a[0]!, "rif::Str")})`, cpp: "double" };
+      case "split":
+        if (a.length !== 1 || ts.isRegularExpressionLiteral(this.skipParens(a[0]!))) return this.regexCall(obj, name, e);
+        return { code: `rif::split(${obj}, ${this.exprTo(a[0]!, "rif::Str")})`, cpp: "rif::Arr<rif::Str>*" };
+      case "replace":
+      case "replaceAll":
+        if (ts.isRegularExpressionLiteral(this.skipParens(a[0]!))) return this.regexCall(obj, name, e);
+        if (!this.isStringType(a[1]!)) return this.fail(e, `${name} with a function`);
+        return { code: `rif::replaceStr(${obj}, ${this.exprTo(a[0]!, "rif::Str")}, ${this.exprTo(a[1]!, "rif::Str")}, ${name === "replaceAll"})`, cpp: "rif::Str" };
+      case "match":
+      case "search":
+        return this.regexCall(obj, name, e);
     }
     return this.fail(e, `string method ${name}`);
+  }
+
+  private isStringType(e: ts.Expression): boolean {
+    return !!(this.checker.getTypeAtLocation(e).flags & ts.TypeFlags.StringLike);
+  }
+
+  /** A string method with a regular expression: the patterns the runtime's engine takes (rif/regex). */
+  private regexCall(obj: string, name: string, e: ts.CallExpression): Out {
+    const a = e.arguments;
+    const re = this.regex(a[0]!);
+    if (!re) return this.fail(e, `${name} with a computed pattern`);
+    switch (name) {
+      case "split":
+        return { code: `rif::reSplit(${re}, ${obj})`, cpp: "rif::Arr<rif::Str>*" };
+      case "replace":
+      case "replaceAll":
+        if (!this.isStringType(a[1]!)) {
+          const fnNode = this.skipParens(a[1]!);
+          if (!ts.isArrowFunction(fnNode) && !ts.isFunctionExpression(fnNode)) return this.fail(e, `${name} with a function value`);
+          const n = fnNode.parameters.length;
+          const lam = this.lambda(fnNode, "", { fixedParams: fnNode.parameters.map(() => "rif::Str"), ret: "rif::Str" });
+          const args = Array.from({ length: n }, (_, i) => `rif::at(_m, ${i})`);
+          return { code: `rif::reReplaceFn(${re}, ${obj}, ${name === "replaceAll"}, rif::Fn<rif::Str(rif::Arr<rif::Str>*)>([=](rif::Arr<rif::Str>* _m) { auto _f = ${lam.code}; return _f(${args.join(", ")}); }))`, cpp: "rif::Str" };
+        }
+        return { code: `rif::reReplace(${re}, ${obj}, ${this.exprTo(a[1]!, "rif::Str")}, ${name === "replaceAll"})`, cpp: "rif::Str" };
+      case "search":
+        return { code: `rif::reSearch(${re}, ${obj})`, cpp: "double" };
+      case "match": {
+        const rc = this.cpp(this.checker.getTypeAtLocation(e), e);
+        return { code: `rif::reMatch(${re}, ${obj})`, cpp: rc };
+      }
+    }
+    return this.fail(e, `regex ${name}`);
+  }
+
+  /** A regular expression literal as the runtime's compiled pattern, made once. */
+  private regex(e: ts.Expression): string | null {
+    const x = this.skipParens(e);
+    if (!ts.isRegularExpressionLiteral(x)) return null;
+    const text = x.text;
+    const slash = text.lastIndexOf("/");
+    const body = text.slice(1, slash);
+    const flags = text.slice(slash + 1);
+    if (/[^gi]/.test(flags)) {
+      this.fail(e, `regex flags ${flags}`);
+      return null;
+    }
+    return `rif::regexOf(${this.str(body)}, ${flags.includes("i")}, ${flags.includes("g")})`;
   }
 
   private tableCall(obj: string, objCpp: string, name: string, e: ts.CallExpression): Out {
@@ -2516,6 +3817,16 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         return { code: `${obj}->remove(${this.exprTo(a[0]!, k)})`, cpp: "bool" };
       case "keys":
         return { code: `rif::keys(${obj})`, cpp: `rif::Arr<${k}>*` };
+      case "entries":
+        return { code: `rif::tableEntries(${obj})`, cpp: `rif::Arr<rif::HTup<${k}, ${v}>>*` };
+      case "clear":
+        return { code: `rif::clear(${obj})`, cpp: "void" };
+      case "forEach": {
+        const fnNode = this.skipParens(a[0]!);
+        if (!ts.isArrowFunction(fnNode) && !ts.isFunctionExpression(fnNode)) return this.fail(e, `${kind} forEach with a function value`);
+        const lam = this.lambda(fnNode, "", { fixedParams: kind === "Set" ? [k, k] : [v, k], ret: "void" });
+        return { code: kind === "Set" ? `${obj}->each([&, _f = ${lam.code}](const ${k}& _k, rif::Unit&) mutable { rif::callOpt(_f, _k, _k); })` : `${obj}->each([&, _f = ${lam.code}](const ${k}& _k, ${v}& _v) mutable { rif::callOpt(_f, _v, _k); })`, cpp: "void" };
+      }
       case "values":
         return { code: kind === "Set" ? `rif::keys(${obj})` : `rif::values(${obj})`, cpp: `rif::Arr<${kind === "Set" ? k : v}>*` };
     }
@@ -2553,8 +3864,26 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       const args = e.arguments ?? [];
       switch (callee.text) {
         case "Map":
-          if (args.length) return this.fail(e, "new Map with entries");
-          return { code: `${t.replace(/\*$/, "")}::make()`, cpp: t };
+        case "WeakMap": {
+          if (!args.length) return { code: `${t.replace(/\*$/, "")}::make()`, cpp: t };
+          const m = t.match(/^rif::Map<(.+)>\*$/);
+          if (!m) return this.fail(e, `new Map as ${t}`);
+          const [k, v] = this.splitTop(m[1]!);
+          const x = this.narrowed(args[0]!);
+          const el = x.cpp.match(/^rif::Arr<(.+)>\*$/)?.[1];
+          const ht = el ? this.htup(el) : null;
+          const tu = el ? this.tup(el) : null;
+          if (!ht && !tu) return this.fail(e, `new Map of ${x.cpp}`);
+          const read = (i: number) => (ht ? `rif::hget<${i}>(_e)` : `_e.d[${i}]`);
+          const ek = ht ? ht[0]! : tu!.el, ev = ht ? ht[1]! : tu!.el;
+          return { code: `[&]() { auto* _r = ${t.replace(/\*$/, "")}::make(); auto* _a = ${x.code}; for (uint32_t _i = 0; _i < _a->n; _i++) { const auto& _e = _a->d[_i]; _r->set(${this.coerce(read(0), ek, k!, e)}, ${this.coerce(read(1), ev, v!, e)}); } return _r; }()`, cpp: t };
+        }
+        case "Float64Array": {
+          if (args.length !== 1) return this.fail(e, "new Float64Array");
+          const x = this.narrowed(args[0]!);
+          if (this.nonNull(x.cpp) === "double") return { code: `rif::Arr<double>::filled(rif::ix(${x.code}), 0.0)`, cpp: "rif::Arr<double>*" };
+          return { code: `rif::slice(${this.exprTo(args[0]!, "rif::Arr<double>*")})`, cpp: "rif::Arr<double>*" };
+        }
         case "Set": {
           if (!args.length) return { code: `${t.replace(/\*$/, "")}::make()`, cpp: t };
           const el = t.match(/^rif::Set<(.+)>\*$/)![1];
@@ -2566,6 +3895,14 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
           return { code: `[&]() { auto* _a = rif::Arr<${el}>::make(); _a->setLength(${this.exprTo(args[0]!, "double")}); return _a; }()`, cpp: `rif::Arr<${el}>*` };
         }
       }
+    }
+    // `new (this.constructor as ...)(palette)` in MeshCore: every builder in C++ is the seam's MeshBuilder
+    let inner: ts.Expression = callee;
+    while (ts.isParenthesizedExpression(inner) || ts.isAsExpression(inner)) inner = inner.expression;
+    const cls = this.classStack[this.classStack.length - 1];
+    if (ts.isPropertyAccessExpression(inner) && inner.expression.kind === ts.SyntaxKind.ThisKeyword && inner.name.text === "constructor" && cls && this.className(cls) === "MeshCore") {
+      const args = (e.arguments ?? []).map((a) => this.expr(a).code);
+      return { code: `static_cast<MeshCore*>(rif::construct<MeshBuilder>(${args.join(", ")}))`, cpp: "MeshCore*" };
     }
     return this.fail(e, "new of this");
   }
@@ -2603,8 +3940,12 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (op === K.AmpersandAmpersandToken || op === K.BarBarToken) return this.logical(e);
     if (op === K.QuestionQuestionToken) return this.nullish(e);
     if (op === K.EqualsEqualsEqualsToken || op === K.ExclamationEqualsEqualsToken || op === K.EqualsEqualsToken || op === K.ExclamationEqualsToken) return this.equality(e);
-    if (op === K.CommaToken) return this.fail(e, "comma operator");
-    if (op === K.InstanceOfKeyword || op === K.InKeyword) return this.fail(e, "instanceof / in");
+    if (op === K.CommaToken) {
+      const r = this.expr(e.right);
+      return { ...r, code: `((void)(${this.exprStatement(e.left)}), ${r.code})` };
+    }
+    if (op === K.InKeyword) return this.inTest(e);
+    if (op === K.InstanceOfKeyword) return this.fail(e, "instanceof");
     const l = this.expr(e.left);
     const r = this.expr(e.right);
     const both = this.effectful(e.left) && this.effectful(e.right);
@@ -2654,10 +3995,42 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     return this.fail(e, `operator ${e.operatorToken.getText()}`);
   }
 
+  /** `"k" in o`: a record's key; a struct's field, there when the type has it and it is set. */
+  private inTest(e: ts.BinaryExpression): Out {
+    const o = this.narrowed(e.right);
+    const oc = this.nonNull(o.cpp);
+    if (/^rif::(Rec|Map|Set)<.+>\*$/.test(oc)) return { code: `${o.code}->has(${this.exprTo(e.left, "rif::Str")})`, cpp: "bool" };
+    const key = this.skipParens(e.left);
+    const up = this.unionParts(oc);
+    if (up && ts.isStringLiteral(key)) {
+      const side = (c: string) => {
+        const id = this.shapeId(c);
+        if (id === null) return "false";
+        const f = this.canon(id).fields.find((x) => x.name === key.text);
+        return f ? "true" : "false";
+      };
+      return { code: `[&]() { auto _u = ${o.code}; return _u.isA() ? ${side(up[0])} : _u.isB() ? ${side(up[1])} : false; }()`, cpp: "bool" };
+    }
+    const sid = this.shapeId(oc);
+    if (sid === null || !ts.isStringLiteral(key)) return this.fail(e, `in over ${oc}`);
+    const f = this.canon(sid).fields.find((x) => x.name === key.text);
+    if (!f) return { code: `((void)(${o.code}), false)`, cpp: "bool" };
+    return { code: `!rif::isNullish(${o.code}->${f.cname})`, cpp: "bool" };
+  }
+
   private compound(e: ts.BinaryExpression): Out {
     const K = ts.SyntaxKind;
     const op = e.operatorToken.kind;
     const lv = this.lvalue(e.left);
+    if (op === K.QuestionQuestionEqualsToken || op === K.BarBarEqualsToken || op === K.AmpersandAmpersandEqualsToken) {
+      if (lv.code.startsWith("@setter:") || lv.lambda) return this.fail(e, "logical assignment to this target");
+      const nn = this.nonNull(lv.cpp);
+      const v = this.exprTo(e.right, lv.cpp);
+      const test = op === K.QuestionQuestionEqualsToken ? "rif::isNullish(_r)" : op === K.BarBarEqualsToken ? "!rif::truthy(_r)" : "rif::truthy(_r)";
+      const rt = op === K.QuestionQuestionEqualsToken ? nn : lv.cpp;
+      const back = rt === lv.cpp ? "_r" : this.coerce("_r", lv.cpp, rt, e);
+      return { code: `[&]() -> ${rt} { auto& _r = ${lv.code}; if (${test}) _r = ${v}; return ${back}; }()`, cpp: rt };
+    }
     if (lv.cpp === "rif::Str") {
       if (op !== K.PlusEqualsToken) return this.fail(e, "string compound assignment");
       return { code: `${lv.code} = rif::cat(${lv.code}, ${this.expr(e.right).code})`, cpp: "rif::Str" };
@@ -2691,24 +4064,47 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     return this.fail(e, "compound assignment");
   }
 
-  private logical(e: ts.BinaryExpression): Out {
+  private logical(e: ts.BinaryExpression, want?: string): Out {
     const and = e.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken;
-    const rt = this.cpp(this.checker.getTypeAtLocation(e), e);
+    const rt = want ? this.orType(e, want) : this.orType(e);
     if (rt === "bool") return { code: `(${this.cond(e.left)} ${and ? "&&" : "||"} ${this.cond(e.right)})`, cpp: "bool" };
     // a value: `a || b` is a when truthy, else b; `a && b` is b when a is truthy, else a
     const l = this.expr(e.left);
+    if (this.tup(l.cpp) || this.htup(l.cpp)) return { code: this.tupleTest(e.left), cpp: rt };
     const t = this.tmp("l");
-    const lv = this.coerce(t, l.cpp, rt, e.left);
     const rv = this.exprTo(e.right, rt);
     if (and) {
       // the falsy left value converted to the result's type is only defined for nullable results
       return { code: `[&]() -> ${rt} { auto ${t} = ${l.code}; if (!rif::truthy(${t})) return rif::falsyAs<${rt}>(${t}); return ${rv}; }()`, cpp: rt };
     }
+    const lv = this.coerce(t, l.cpp, rt, e.left);
     return { code: `[&]() -> ${rt} { auto ${t} = ${l.code}; if (rif::truthy(${t})) return ${lv}; return ${rv}; }()`, cpp: rt };
   }
 
-  private nullish(e: ts.BinaryExpression): Out {
-    const rt = this.cpp(this.checker.getTypeAtLocation(e), e);
+  /** `cpp`, or null (and no error) where the type has no C++ form (an `any` inside). */
+  private quietCpp(t: ts.Type, node?: ts.Node): string | null {
+    const n = this.errors.length;
+    const c = this.cpp(t, node);
+    if (this.errors.length > n) {
+      this.errors.length = n;
+      for (const k of [...this.typeErrors]) if (!this.errors.includes(k)) this.typeErrors.delete(k);
+      return null;
+    }
+    return c;
+  }
+
+  /** The type of `a ?? b` / `a || b`: the checker's, else (an `any` from `new Map()`) the left operand's. */
+  private orType(e: ts.BinaryExpression, want?: string): string {
+    if (want && want !== "auto" && want !== "void" && want !== UNDEF) return want;
+    const own = this.quietCpp(this.checker.getTypeAtLocation(e), e);
+    if (own !== null) return own;
+    const l = this.quietCpp(this.checker.getNonNullableType(this.checker.getTypeAtLocation(e.left)), e.left);
+    if (l !== null) return l;
+    return this.cpp(this.checker.getTypeAtLocation(e), e);
+  }
+
+  private nullish(e: ts.BinaryExpression, want?: string): Out {
+    const rt = this.orType(e, want);
     const l = this.expr(e.left);
     const t = this.tmp("n");
     const inner = l.cpp.startsWith("rif::Opt<") ? `${t}.v` : t;
@@ -2744,6 +4140,12 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     const both = this.effectful(l) && this.effectful(r);
     if (a.cpp.startsWith("rif::Opt<") && !b.cpp.startsWith("rif::Opt<")) return { code: `${neg ? "!" : ""}rif::optEq(${a.code}, ${this.exprTo(r, bt)})`, cpp: "bool" };
     if (b.cpp.startsWith("rif::Opt<") && !a.cpp.startsWith("rif::Opt<")) return { code: `${neg ? "!" : ""}rif::optEq(${b.code}, ${this.exprTo(l, at)})`, cpp: "bool" };
+    // a union against a value (`b.top === false` of a string | false): equal when it holds that value
+    if (this.unionParts(at) || this.unionParts(bt)) {
+      const [u, x] = this.unionParts(at) ? [a.code, b.code] : [b.code, a.code];
+      const code = both ? `[&]() { auto _l = ${a.code}; auto _r = ${b.code}; return rif::unionEq(${this.unionParts(at) ? "_l, _r" : "_r, _l"}); }()` : `rif::unionEq(${u}, ${x})`;
+      return { code: neg ? `!${code}` : code, cpp: "bool" };
+    }
     if (at === "rif::Str" || bt === "rif::Str") {
       if (at !== bt) return { code: neg ? "true" : "false", cpp: "bool" };
       return { code: `(${a.code} ${op} ${b.code})`, cpp: "bool" };
@@ -2753,17 +4155,17 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       if (both) return { code: `[&]() { auto _l = ${lc}; auto _r = ${rc}; return _l ${op} _r; }()`, cpp: "bool" };
       return { code: `(${lc} ${op} ${rc})`, cpp: "bool" };
     }
-    if (this.tup(at) || this.tup(bt)) return this.fail(e, "identity comparison of tuples (they are values in C++)");
+    if (this.tup(at) || this.tup(bt) || this.htup(at) || this.htup(bt)) return this.fail(e, "identity comparison of tuples (they are values in C++)");
     // pointers: identity
     return { code: `(${a.code} ${op} ${b.code})`, cpp: "bool" };
   }
 
   private typeofTest(t: ts.TypeOfExpression, kind: string, neg: boolean): Out {
     const x = this.expr(t.expression);
-    const u = x.cpp.match(/^rif::Union<(.+), (.+)>$/);
+    const u = this.unionParts(x.cpp);
     const kindOf = (c: string) => (c === "double" ? "number" : c === "bool" ? "boolean" : c === "rif::Str" ? "string" : c.startsWith("rif::Fn<") ? "function" : c === UNDEF ? "undefined" : "object");
     if (u) {
-      const ka = kindOf(u[1]!), kb = kindOf(u[2]!);
+      const ka = kindOf(u[0]), kb = kindOf(u[1]);
       const test = ka === kind ? `(${x.code}).isA()` : kb === kind ? `(${x.code}).isB()` : "false";
       return { code: neg ? `!${test}` : test, cpp: "bool" };
     }
@@ -2808,7 +4210,7 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (rt === UNDEF) rt = "rif::Opt<double>";
     const wrap = (x: ts.Expression) => {
       const o = this.expr(x);
-      if (o.lambda && rt.startsWith("rif::Fn<")) return `${rt}(${o.code})`;
+      if (o.lambda && rt.startsWith("rif::Fn<")) return this.lambdaAs(o, rt);
       return this.exprTo(x, rt);
     };
     return { code: `(${this.cond(e.condition)} ? ${wrap(e.whenTrue)} : ${wrap(e.whenFalse)})`, cpp: rt };
@@ -2822,8 +4224,9 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
     if (ctx) {
       const nn = this.checker.getNonNullableType(ctx);
       if (!(nn.flags & (ts.TypeFlags.Any | ts.TypeFlags.Unknown | ts.TypeFlags.TypeParameter))) {
-        const c = this.cpp(nn, e);
-        if (c.startsWith("rif::Union<")) return own();
+        // a binding pattern's implied type ([any, any]) gives no storage: the literal's own type does
+        const c = this.quietCpp(nn, e);
+        if (c === null || c.startsWith("rif::Union<")) return own();
         if (c !== UNDEF && c !== "void") return this.nonNull(c);
       }
     }
@@ -2832,6 +4235,44 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
 
   private arrayLiteral(e: ts.ArrayLiteralExpression, target?: string): Out {
     const c = target ?? this.targetCpp(e);
+    const ht = this.htup(c);
+    if (ht) {
+      if (e.elements.some(ts.isSpreadElement)) {
+        // spreads of tuples: their elements in place, known by position
+        const vals: string[] = [];
+        const pre: string[] = [];
+        for (const x of e.elements) {
+          if (!ts.isSpreadElement(x)) {
+            vals.push(this.exprTo(x, ht[vals.length] ?? "auto"));
+            continue;
+          }
+          const sx = this.narrowed(x.expression);
+          const st = this.tup(sx.cpp), sh = this.htup(sx.cpp);
+          const sa = sx.cpp.match(/^rif::Arr<(.+)>\*$/);
+          if (sa && x === e.elements[e.elements.length - 1] && ht.slice(vals.length).every((h) => h.startsWith("rif::Opt<"))) {
+            // a trailing array spread into the optional tail (`[x, y, ...(s !== undefined ? [s] : [])]`)
+            const t = this.tmp("sp");
+            pre.push(`auto ${t} = ${sx.code};`);
+            for (let k = 0; vals.length < ht.length; k++) {
+              const h = ht[vals.length]!;
+              vals.push(`(${t}->n > ${k} ? ${h}(${this.coerce(`${t}->d[${k}]`, sa[1]!, this.nonNull(h), x)}) : rif::undef<${h}>())`);
+            }
+            continue;
+          }
+          if (!st && !sh) return this.fail(x, `spread of ${sx.cpp} into a mixed tuple`);
+          const t = this.tmp("sp");
+          pre.push(`auto ${t} = ${sx.code};`);
+          const n = st ? st.n : sh!.length;
+          for (let k = 0; k < n; k++) vals.push(this.coerce(st ? `${t}.d[${k}]` : `rif::hget<${k}>(${t})`, st ? st.el : sh![k]!, ht[vals.length] ?? "auto", x));
+        }
+        if (vals.length > ht.length) return this.fail(e, `array literal as ${c}`);
+        while (vals.length < ht.length) vals.push(`rif::undef<${ht[vals.length]}>()`);
+        return { code: `[&]() { ${pre.join(" ")} return ${c}::of(${vals.join(", ")}); }()`, cpp: c };
+      }
+      if (e.elements.length > ht.length || e.elements.some((x) => x.kind === ts.SyntaxKind.OmittedExpression)) return this.fail(e, `array literal as ${c}`);
+      const items = ht.map((tc, i) => (i < e.elements.length ? this.exprTo(e.elements[i]!, tc) : `rif::undef<${tc}>()`));
+      return this.ordered(e.elements, items, (a) => `${c}::of(${a.join(", ")})`, c);
+    }
     const tu = this.tup(c);
     if (tu) {
       if (e.elements.length !== tu.n || e.elements.some((x) => ts.isSpreadElement(x) || x.kind === ts.SyntaxKind.OmittedExpression)) {
@@ -2859,7 +4300,16 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   private spreadInto(a: string, arrCpp: string, x: ts.Expression): string {
     const o = this.narrowed(x);
     if (/^rif::Set<.+>\*$/.test(o.cpp)) return `rif::pushAll(${a}, rif::setValues(${o.code}));`;
-    if (this.tup(o.cpp)) return `rif::pushAll(${a}, ${o.code});`;
+    if (/^rif::Map<.+>\*$/.test(o.cpp)) return `rif::pushAll(${a}, ${this.coerce(`rif::tableEntries(${o.code})`, `rif::Arr<rif::HTup<${o.cpp.match(/^rif::Map<(.+)>\*$/)![1]}>>*`, arrCpp, x)});`;
+    const tu = this.tup(o.cpp);
+    const el = arrCpp.match(/^rif::Arr<(.+)>\*$/)?.[1];
+    if (tu && el && !this.sameCpp(tu.el, el)) {
+      // a tuple of other element types: each element converted
+      const t = this.tmp("t");
+      return `{ auto ${t} = ${o.code}; ${Array.from({ length: tu.n }, (_, k) => `rif::push(${a}, ${this.coerce(`${t}.d[${k}]`, tu.el, el, x)});`).join(" ")} }`;
+    }
+    if (tu) return `rif::pushAll(${a}, ${o.code});`;
+    if (o.cpp === "rif::Str") return `rif::pushAll(${a}, rif::chars(${o.code}));`;
     return `rif::pushAll(${a}, ${this.exprTo(x, arrCpp)});`;
   }
 
@@ -2872,12 +4322,19 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       const lines: string[] = [];
       for (const p of e.properties) {
         if (ts.isSpreadAssignment(p)) {
-          const x = this.expr(p.expression);
-          if (!/^rif::Rec<.+>\*$/.test(this.nonNull(x.cpp))) {
-            lines.push(this.fail(p, `spread of ${x.cpp} into a record`).code + ";");
+          const inner = this.skipParens(p.expression);
+          if (ts.isConditionalExpression(inner)) {
+            const branch = (b: ts.Expression): string => {
+              const bx = this.narrowed(b);
+              const bb = this.skipParens(b);
+              if (ts.isObjectLiteralExpression(bb) && !bb.properties.length) return "";
+              return `{ auto _sv = ${bx.code}; ${this.assignInto(o, c, "_sv", this.nonNull(bx.cpp), b)} }`;
+            };
+            lines.push(`if (${this.cond(inner.condition)}) { ${branch(inner.whenTrue)} } else { ${branch(inner.whenFalse)} }`);
             continue;
           }
-          lines.push(`rif::assignRec(${o}, ${x.code});`);
+          const x = this.narrowed(p.expression);
+          lines.push(`{ auto _sv = ${x.code}; ${this.assignInto(o, c, "_sv", this.nonNull(x.cpp), p)} }`);
           continue;
         }
         const key = this.propKey(p);
@@ -2887,6 +4344,19 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
         }
         lines.push(`${o}->set(${key}, ${this.propValue(p, v)});`);
       }
+      return { code: `[&]() { auto* ${o} = ${c.replace(/\*$/, "")}::make(); ${lines.join(" ")} return ${o}; }()`, cpp: c };
+    }
+    const nmap = c.match(/^rif::Map<double, (.+)>\*$/);
+    if (nmap) {
+      const lines = e.properties.map((p) => {
+        const n = p.name;
+        if (n && ts.isComputedPropertyName(n) && ts.isPropertyAssignment(p)) {
+          // `[-1]: ...`, `[k]: ...`
+          return `${o}->set(${this.exprTo(n.expression, "double")}, ${this.propValue(p, nmap[1]!)});`;
+        }
+        if (!n || !(ts.isNumericLiteral(n) || ts.isStringLiteral(n) || ts.isIdentifier(n)) || !(ts.isPropertyAssignment(p) || ts.isShorthandPropertyAssignment(p))) return this.fail(p, "number-keyed record member").code + ";";
+        return `${o}->set(${this.num(Number(n.text))}, ${this.propValue(p, nmap[1]!)});`;
+      });
       return { code: `[&]() { auto* ${o} = ${c.replace(/\*$/, "")}::make(); ${lines.join(" ")} return ${o}; }()`, cpp: c };
     }
     const sid = this.shapeId(c);
@@ -2912,16 +4382,27 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
       const s = this.expr(x);
       const sc = this.nonNull(s.cpp);
       const ssid = this.shapeId(sc);
+      const srec = sc.match(/^rif::Rec<(.+)>\*$/);
+      if (srec) {
+        // a record's keys that name fields of the struct
+        const t = this.tmp("s");
+        const copies = shape.fields.map((f) => `if (auto* _v = ${t}->get(${this.str(f.name)})) ${o}->${f.cname} = ${this.coerce("*_v", srec[1]!, f.cpp, x)};`);
+        return `{ auto* ${t} = ${s.code}; if (${t}) { ${copies.join(" ")} } }`;
+      }
       if (ssid === null) return this.fail(x, `spread of ${sc}`).code + ";";
       const t = this.tmp("s");
-      if (ssid === shape.id) return `{ auto* ${t} = ${s.code}; if (${t}) *${o} = *${t}; }`;
+      // field by field even from the same struct: an absent optional field (a `Partial`'s,
+      // null or an empty Opt) is not copied, as JavaScript copies only the keys an object has
       const src = this.canon(ssid);
+      // a field a later property of the literal sets again is not copied (`{ ...opts, sash: opts.sash?.(box) }`)
+      const at = e.properties.indexOf(x.parent as ts.ObjectLiteralElementLike);
+      const later = new Set(at < 0 ? [] : e.properties.slice(at + 1).flatMap((q) => (!ts.isSpreadAssignment(q) && q.name && (ts.isIdentifier(q.name) || ts.isStringLiteral(q.name)) ? [q.name.text] : [])));
       const copies = src.fields.map((sf) => {
         const f = shape.fields.find((y) => y.name === sf.name);
-        if (!f) return "";
-        if (sf.cpp.startsWith("rif::Opt<")) return `if (${t}->${sf.cname}.has) ${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}.v`, this.nonNull(sf.cpp), f.cpp)};`;
-        if (sf.cpp === "rif::Str" || sf.cpp.endsWith("*") || sf.cpp.startsWith("rif::Fn<")) return `if (!rif::isNullish(${t}->${sf.cname})) ${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}`, sf.cpp, f.cpp)};`;
-        return `${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}`, sf.cpp, f.cpp)};`;
+        if (!f || later.has(sf.name)) return "";
+        if (sf.cpp.startsWith("rif::Opt<")) return `if (${t}->${sf.cname}.has) ${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}.v`, this.nonNull(sf.cpp), f.cpp, x)};`;
+        if (sf.cpp === "rif::Str" || sf.cpp.endsWith("*") || sf.cpp.startsWith("rif::Fn<")) return `if (!rif::isNullish(${t}->${sf.cname})) ${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}`, sf.cpp, f.cpp, x)};`;
+        return `${o}->${f.cname} = ${this.coerce(`${t}->${sf.cname}`, sf.cpp, f.cpp, x)};`;
       }).filter(Boolean);
       return `{ auto* ${t} = ${s.code}; if (${t}) { ${copies.join(" ")} } }`;
     };
@@ -2948,12 +4429,15 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
   private propValue(p: ts.ObjectLiteralElementLike, cpp: string): string {
     if (ts.isPropertyAssignment(p)) {
       const x = this.skipParens(p.initializer);
-      if ((ts.isArrowFunction(x) || ts.isFunctionExpression(x)) && cpp.startsWith("rif::Fn<")) return `${cpp}(${this.lambda(x, "").code})`;
+      if ((ts.isArrowFunction(x) || ts.isFunctionExpression(x)) && cpp.startsWith("rif::Fn<")) return this.lambdaAs(this.lambda(x, ""), cpp);
       if ((ts.isArrowFunction(x) || ts.isFunctionExpression(x)) && cpp.startsWith("rif::Union<")) return this.exprTo(p.initializer, cpp);
       return this.exprTo(p.initializer, cpp);
     }
     if (ts.isShorthandPropertyAssignment(p)) return this.exprTo(p.name, cpp);
-    if (ts.isMethodDeclaration(p)) return `${cpp}(${this.lambda(p as unknown as ts.FunctionExpression, "").code})`;
+    if (ts.isMethodDeclaration(p)) {
+      const l = this.lambda(p as unknown as ts.FunctionExpression, "");
+      return cpp.startsWith("rif::Fn<") ? this.lambdaAs(l, cpp) : `${cpp}(${l.code})`;
+    }
     return this.fail(p, "object member").code;
   }
 
@@ -2961,6 +4445,8 @@ ${modules.map((f) => `    ${this.moduleNs(f)}::init();`).join("\n")}
 
   private exprStatement(e: ts.Expression): string {
     e = this.skipParens(e);
+    // `c ? f() : g()` as a statement: either call, whatever each returns
+    if (ts.isConditionalExpression(e)) return `(${this.cond(e.condition)} ? (void)(${this.exprStatement(e.whenTrue)}) : (void)(${this.exprStatement(e.whenFalse)}))`;
     // destructuring assignment: [a, b] = [x, y]
     if (ts.isBinaryExpression(e) && e.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isArrayLiteralExpression(this.skipParens(e.left))) {
       const targets = (this.skipParens(e.left) as ts.ArrayLiteralExpression).elements;
