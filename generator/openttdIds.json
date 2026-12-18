@@ -7011,13 +7011,57 @@
         "id": 624,
         "size": 16
       },
+      "proc-vehicle-tatra-t3?livery=brno&variant=t3sucs": {
+        "id": 3538,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?livery=liberec": {
+        "id": 3522,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?livery=liberec&variant=t3g": {
+        "id": 3534,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?livery=liberec&variant=t3su": {
+        "id": 3526,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?livery=liberec&variant=t3sucs": {
+        "id": 3530,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?livery=ostrava&variant=t3sucs": {
+        "id": 3542,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?variant=t3g": {
+        "id": 3510,
+        "size": 4
+      },
       "proc-vehicle-tatra-t3?variant=t3m": {
         "id": 640,
         "size": 16
       },
+      "proc-vehicle-tatra-t3?variant=t3m04": {
+        "id": 3514,
+        "size": 4
+      },
       "proc-vehicle-tatra-t3?variant=t3prototype": {
         "id": 656,
         "size": 16
+      },
+      "proc-vehicle-tatra-t3?variant=t3rpv": {
+        "id": 3518,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?variant=t3su": {
+        "id": 3502,
+        "size": 4
+      },
+      "proc-vehicle-tatra-t3?variant=t3sucs": {
+        "id": 3506,
+        "size": 4
       },
       "proc-vehicle-tatra-t4?": {
         "id": 2338,

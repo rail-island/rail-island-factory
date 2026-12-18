@@ -1852,7 +1852,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-tatra-phoenix": { country: "cz", maker: "Tatra", year: 2011 },
   "proc-vehicle-tatra-t1": { country: "cz", maker: "CKD Tatra", year: 1952 },
   "proc-vehicle-tatra-t2": { country: "cz", maker: "CKD Tatra", year: 1955 },
-  "proc-vehicle-tatra-t3": { country: "cz", maker: "CKD Tatra", year: 1962, yearVariants: [at({ variant: "t3m" }, 1973), at({ variant: "t3prototype" }, 1960)],
+  "proc-vehicle-tatra-t3": { country: "cz", maker: "CKD Tatra", year: 1962, yearVariants: [at({ variant: "t3su" }, 1963), at({ variant: "t3sucs" }, 1983), at({ variant: "t3m" }, 1973), at({ variant: "t3g" }, 1991), at({ variant: "t3m04" }, 1996), at({ variant: "t3rpv" }, 2003), at({ variant: "t3prototype" }, 1960)],
     blurb: "The Tatra T3 is a four-axle tram built by CKD Tatra in Prague. With about 14,000 cars built it is one of the most numerous tram types in the world, and it still runs in Prague, Brno, Ostrava and many cities of the former Eastern Bloc.",
   },
   "proc-vehicle-tatra-t4": { country: "cz", maker: "CKD Tatra", year: 1968 },

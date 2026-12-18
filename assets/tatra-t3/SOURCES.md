@@ -53,3 +53,41 @@ The vlakosimdb drawings show no indicators; their places come from photographs (
 | `photo-t3-6102-rear.jpg` | https://commons.wikimedia.org/wiki/File:Tram_Tatra_T3_Praha_6102-zezadu.jpg | SJu | CC BY-SA 3.0 | rear: the amber outer half of each oval tail-lamp cluster, outboard of the red lamp (downloaded for this) |
 
 The model draws the amber lenses only (`indicators` scopes); see [trams.md](../../docs/models/trams.md).
+
+## Variants and liveries
+
+The T3SU, T3SUCS, T3G, T3M.04 and T3R.PV have no vlakosimdb drawing. They are the T3 body with
+the fittings these photographs show (docs/models/trams.md, "Tatra T3 variants and liveries"). The
+`livery` parameter's operator colours are measured on them too:
+
+- Liberec (DPMLJ): cars 70 (T3M.04) and 20 and 24 (T3R.PV).
+- Prague, and Liberec in 1994: red and cream.
+- Brno: 1607 (T3G).
+- Ostrava: 990 (T3SUCS).
+
+The fleet numbers 7290, 7001, 70, 20, 1607 and 990 are photographed. The others in `T3_FLEET`
+are illustrative numbers in each operator's series: Liberec T3 29-48, T3SU 49-58, T3SUCS 59-81
+(cs.wikipedia "Tatra T3"); Prague SUCS 7021-7292, T3R.PV 8151-8185; Brno T3R.PV 1653-1658;
+Ostrava's new T3G 1028-1047 (cs.wikipedia "Tatra T3G", "Tatra T3R.PV").
+
+The two-door T3SU follows cs.wikipedia ("Do roku 1978 byly do Sovetskeho svazu dodavany vozy T3SU
+ve dvoudverovem provedeni (bez strednich dveri)"). No door-side photograph of a two-door car was
+found: the Prague (7001) and Moscow (3646) photographs show the later three-door SU, whose layout
+is the `t3sucs` variant.
+
+## Photographs
+
+Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-tatra-t3-n20-liberec-1000-mm-line-11.jpg` | Tatra T3 n°20, Liberec - 1000 mm, Line 11.JPG | https://commons.wikimedia.org/wiki/File:Tatra_T3_n%C2%B020,_Liberec_-_1000_mm,_Line_11.JPG | Kevin.B | CC BY-SA 3.0 | T3R.PV front three-quarter, Liberec white/green livery: mask, LED display box, single-arm pantograph, roof container |
+| `photo-back-of-tatra-t3-n20-liberec-1000-mm-line-11.jpg` | Back of Tatra T3 n°20, Liberec - 1000 mm, Line 11.JPG | https://commons.wikimedia.org/wiki/File:Back_of_Tatra_T3_n%C2%B020,_Liberec_-_1000_mm,_Line_11.JPG | Kevin.B | CC BY-SA 3.0 | T3R.PV rear: rear window, number, rear display, Liberec livery at the rear |
+| `photo-lidove-sady-vuz-24-v-nastupni-zastavce.jpg` | Lidové sady, vůz 24 v nástupní zastávce.jpg | https://commons.wikimedia.org/wiki/File:Lidov%C3%A9_sady,_v%C5%AFz_24_v_n%C3%A1stupn%C3%AD_zast%C3%A1vce.jpg | cs:ŠJů | CC BY-SA 3.0 | T3R.PV door side: glued windows, folding doors, roof equipment |
+| `photo-tatra-t3-fugnerova-station-liberec-1435-mm-line-3-n70.jpg` | Tatra T3, Fügnerova Station Liberec - 1435 mm, Line 3, n°70.JPG | https://commons.wikimedia.org/wiki/File:Tatra_T3,_F%C3%BCgnerova_Station_Liberec_-_1435_mm,_Line_3,_n%C2%B070.JPG | Kevin.B | CC BY-SA 3.0 | T3M.04 (Skoda 02T) three-quarter, Liberec livery: original body, display box, single-arm pantograph |
+| `photo-tatra-t3-fugnerova-station-liberec-front-of-the-tram-1435-mm.jpg` | Tatra T3, Fügnerova Station Liberec front of the tram - 1435 mm.JPG | https://commons.wikimedia.org/wiki/File:Tatra_T3,_F%C3%BCgnerova_Station_Liberec_front_of_the_tram_-_1435_mm.JPG | Kevin.B | CC BY-SA 3.0 | T3M.04 front: display box over the windscreen, headlights, Liberec livery on the face |
+| `photo-liberec-tatra-t3sucs-rok-1994-4.jpg` | Liberec, Tatra T3SUCS, rok 1994 (4).jpg | https://commons.wikimedia.org/wiki/File:Liberec,_Tatra_T3SUCS,_rok_1994_(4).jpg | Felix O | CC BY-SA 2.0 | Liberec 1990s red/cream livery on a T3SUCS (front three-quarter) |
+| `photo-tatra-t3g-na-novych-sadech.jpg` | Tatra T3G na Nových sadech.jpg | https://commons.wikimedia.org/wiki/File:Tatra_T3G_na_Nov%C3%BDch_sadech.jpg | Dezidor | CC BY 3.0 | T3G in Brno: Brno red/white livery, roof equipment container |
+| `photo-tatra-t3sucs-990-dpo-01.jpg` | Tatra T3SUCS 990 DPO 01.jpg | https://commons.wikimedia.org/wiki/File:Tatra_T3SUCS_990_DPO_01.jpg | Oleksandr Dede | CC BY-SA 4.0 | Ostrava (DPO) blue/white livery on a T3SUCS |
+| `photo-tatra-t3su-v-praze.jpg` | Tatra T3SU v Praze.jpg | https://commons.wikimedia.org/wiki/File:Tatra_T3SU_v_Praze.jpg | Dezidor | CC BY 3.0 | Prague T3SU 7001 door side: the three-door SU of 1982 matches the SUCS layout |
+| `photo-moscow-tram-tatra-t3su-3646-32371725970.jpg` | Moscow tram Tatra T3SU 3646 (32371725970).jpg | https://commons.wikimedia.org/wiki/File:Moscow_tram_Tatra_T3SU_3646_(32371725970).jpg | Artem Svetlov from Moscow, Russia | CC BY 2.0 | Moscow T3SU: closed cab, door side of an SU |

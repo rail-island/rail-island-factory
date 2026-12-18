@@ -478,7 +478,12 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
 
   // --- trams (OpenTTD road vehicles on tram tracks) --------------------------------
   "proc-vehicle-tatra-t3": pax(110, null, {
-    presets: presets(...each("variant", "t3m", "t3prototype")),
+    presets: presets(
+      ...each("variant", "t3m", "t3prototype", "t3su", "t3sucs", "t3g", "t3m04", "t3rpv"),
+      // the operators' liveries (docs/models/trams.md): Liberec on the variants it ran, Brno and Ostrava on the SUCS
+      { livery: "liberec" }, ...["t3su", "t3sucs", "t3g"].map((variant) => ({ variant, livery: "liberec" })),
+      { variant: "t3sucs", livery: "brno" }, { variant: "t3sucs", livery: "ostrava" },
+    ),
   }),
   "proc-vehicle-tatra-t6": pax(130, null, { presets: presets() }),
   "proc-vehicle-tatra-kt8": pax(230, null, { presets: presets(...each("livery", "red", "modern")) }),

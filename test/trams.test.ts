@@ -53,8 +53,9 @@ describe("the tram and metro designs", () => {
       expect(d.references).toBeTruthy();
     }
     const params = (id: string) => resolveParams(DESIGNS.get(proceduralId(id))!.params ?? []);
-    expect(params("proc-vehicle-tatra-t3")).toEqual({ variant: "t3" });
-    expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-t3"))!.params![0]!.values.map((v) => v.value)).toEqual(["t3", "t3m", "t3prototype"]);
+    expect(params("proc-vehicle-tatra-t3")).toEqual({ variant: "t3", livery: "standard" });
+    expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-t3"))!.params![0]!.values.map((v) => v.value)).toEqual(["t3", "t3su", "t3sucs", "t3m", "t3g", "t3m04", "t3rpv", "t3prototype"]);
+    expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-t3"))!.params![1]!.values.map((v) => v.value)).toEqual(["standard", "prague", "liberec", "brno", "ostrava"]);
     expect(params("proc-vehicle-tatra-kt8")).toEqual({ livery: "redWhite" });
     expect(DESIGNS.get(proceduralId("proc-vehicle-tatra-kt8"))!.params![0]!.values.map((v) => v.value)).toEqual(["redWhite", "red", "modern"]);
     expect(params("proc-vehicle-metro-81-71")).toEqual({ unit: "headCar", livery: "prague" });
@@ -105,6 +106,11 @@ describe("the published dimensions", () => {
     expect(t3m).toEqual(t3);
     const front = (variant: string) => extent("proc-vehicle-tatra-t3", (n) => n === "body/front-cab", { variant });
     expect(front("t3prototype").max[2]!).toBeGreaterThan(front("t3").max[2]!);
+  });
+
+  it("keeps the rebuilt and export T3 variants on the T3 body", () => {
+    const t3 = body("proc-vehicle-tatra-t3", { variant: "t3" });
+    for (const variant of ["t3su", "t3sucs", "t3g", "t3m04", "t3rpv"]) expect(body("proc-vehicle-tatra-t3", { variant })).toEqual(t3);
   });
 
   it("maps the T6A5 onto 14.7 m by 2.5 m and 3.165 m", () => {
@@ -205,6 +211,44 @@ describe("the published dimensions", () => {
         expect(w.min![1]).toBeCloseTo(0, 6);
       }
     }
+  });
+});
+
+describe("the T3 variants and liveries", () => {
+  const T3 = "proc-vehicle-tatra-t3";
+  const glb = (p: ParamValues) => Buffer.from(DESIGNS.get(proceduralId(T3))!.build(p).toGlb(T3)).toString("base64");
+  const ids = (p: ParamValues) => walk(DESIGNS.get(proceduralId(T3))!.build(p).sourceTree(T3, T3).root).map((n) => n.id);
+
+  it("paints the shipped T3 and T3M in Prague's livery as their standard paint", () => {
+    expect(glb({ variant: "t3", livery: "prague" })).toBe(glb({ variant: "t3" }));
+    expect(glb({ variant: "t3m", livery: "prague" })).toBe(glb({ variant: "t3m" }));
+  });
+
+  it("gives every variant its own paint in each operator's livery", () => {
+    for (const variant of ["t3", "t3su", "t3sucs", "t3g", "t3m04", "t3rpv"]) {
+      const all = ["prague", "liberec", "brno", "ostrava"].map((livery) => glb({ variant, livery }));
+      expect(new Set(all).size).toBe(4);
+    }
+  });
+
+  it("gives the two-door T3SU no middle door and the others three", () => {
+    const doors = (variant: string) => ids({ variant }).filter((n) => /^right-side\/doors\/door-\d+$/.test(n)).length;
+    expect(doors("t3su")).toBe(2);
+    for (const variant of ["t3", "t3sucs", "t3g", "t3m04", "t3rpv"]) expect(doors(variant)).toBe(3);
+  });
+
+  it("carries the rebuilds' roof equipment: the T3G's thyristor boxes, the T3M.04's and T3R.PV's container ahead of a single arm", () => {
+    expect(ids({ variant: "t3g" })).toEqual(expect.arrayContaining(["roof-equipment/thyristor-container", "roof-equipment/control-box"]));
+    for (const variant of ["t3m04", "t3rpv"]) {
+      expect(ids({ variant })).toContain("roof-equipment/equipment-container");
+      const container = extent(T3, (n) => n === "roof-equipment/equipment-container", { variant });
+      const pantograph = extent(T3, (n) => n === "roof-equipment/pantographs/pantograph", { variant });
+      expect(container.min[0]!).toBeGreaterThan(pantograph.max[0]!);
+      // a single arm stands to one side of its collector; a diamond is symmetric about it
+      const collector = extent(T3, (n) => n === "roof-equipment/pantographs/pantograph/collector", { variant });
+      expect(Math.abs(centreX(pantograph) - centreX(collector))).toBeGreaterThan(0.3);
+    }
+    for (const variant of ["t3", "t3su", "t3sucs"]) expect(ids({ variant }).some((n) => /container/.test(n))).toBe(false);
   });
 });
 
