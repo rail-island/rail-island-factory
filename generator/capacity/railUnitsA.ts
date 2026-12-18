@@ -570,6 +570,13 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "middleCar" }, seats: 102 },
       { params: { unit: "train" }, seats: 364 },
       { params: { unit: "train", cars: "2" }, seats: 262 },
+  "proc-vehicle-db-472": {
+    seats: 178,
+    source: "Wikipedia (de: DB-Baureihe 472): a three-car unit 196 seats + 304 standing = 500 places; split by length as 178 an end car (23.39 m) and 144 the middle car (19.04 m)",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 144 },
+      { params: { unit: "train" }, seats: 500 },
+      { params: { unit: "train", cars: "2" }, seats: 356 },
     ],
   },
   "proc-vehicle-db-628": {
