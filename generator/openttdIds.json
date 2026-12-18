@@ -255,6 +255,7 @@
     "proc-vehicle-db-642": 165,
     "proc-vehicle-db-650": 166,
     "proc-vehicle-db-dosto": 118,
+    "proc-vehicle-db-e10": 895,
     "proc-vehicle-db-ic-coach": 180,
     "proc-vehicle-db-ice-t": 163,
     "proc-vehicle-db-ice2": 176,
@@ -2465,6 +2466,18 @@
       "proc-vehicle-db-dosto?variant=firstClass": {
         "id": 4528,
         "size": 16
+      },
+      "proc-vehicle-db-e10?": {
+        "id": 12198,
+        "size": 4
+      },
+      "proc-vehicle-db-e10?livery=orientrot": {
+        "id": 12202,
+        "size": 4
+      },
+      "proc-vehicle-db-e10?livery=verkehrsrot": {
+        "id": 12206,
+        "size": 4
       },
       "proc-vehicle-db-ic-coach?": {
         "id": 6324,

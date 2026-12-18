@@ -189,6 +189,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   }),
   "proc-vehicle-dnt-184-5": loco(ELRL, { presets: presets({ livery: "dnt1845No1" }) }), // approx.
   "proc-vehicle-db-111": loco(ELRL, { presets: presets(...each("livery", "db111Bb", "db111S")) }),
+  "proc-vehicle-db-e10": loco(ELRL, { presets: presets(...each("livery", "orientrot", "verkehrsrot")) }),
   "proc-vehicle-dr-243": loco(ELRL, {
     presets: presets(...each("livery", "db143", "db143vr", "db112")),
   }),
