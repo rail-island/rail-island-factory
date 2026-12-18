@@ -22,6 +22,7 @@
     "openttd:ids": "tsx generator/writeOpenttdIds.ts",
     "refs:fetch": "tsx generator/fetchRefs.ts",
     "cs:pilot": "tsx tools/cs-transpile/main.ts",
+    "cpp:transpile": "tsx tools/cpp-transpile/main.ts",
     "lod:params": "tsx generator/writeLodParams.ts"
   },
   "dependencies": {

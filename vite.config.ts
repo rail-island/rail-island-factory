@@ -113,6 +113,7 @@ export const FULL_ONLY_TESTS: readonly string[] = [
   "test/catalog-*.test.ts",
   "test/cd230.test.ts",
   "test/characters.test.ts",
+  "test/cppCompare.test.ts",
   "test/csdCoaches.test.ts",
   "test/czechEmus.test.ts",
   "test/czechEmusClassic.test.ts",
