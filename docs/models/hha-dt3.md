@@ -1,6 +1,6 @@
 # HHA DT3 (Hamburg U-Bahn)
 
-**Covers** - the Hamburger Hochbahn type DT3 three-car metro unit (1968), a draft on the series kit: the end car, the middle car and the unit, its two versions (the original front and the DT3-E's), the published figures and what still differs.
+**Covers** - the Hamburger Hochbahn type DT3 three-car metro unit (1968), a confirmed model on the series kit: the end car, the middle car and the unit, its two versions (the original front and the DT3-E's), the published figures and what still differs.
 **Code** - `generator/hhaDt3.ts`, `test/hhaDt3.test.ts`
 **See also** - [hha-dt4.md](hha-dt4.md), [shinkansen-0.md](shinkansen-0.md) (the series kit), `assets/hha-dt3/SOURCES.md`
 

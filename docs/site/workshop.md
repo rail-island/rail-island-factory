@@ -52,6 +52,11 @@ lives in the workshop until somebody confirms it.
   docs/models/austria-trains.md, docs/models/china-trains.md). Their trams stay drafts.
   The Irisbus Citelis (12M / 18M) and the MTR Airport Express (2026-12,
   docs/models/mtr-airport-express.md).
+  The eight player-requested vehicles of 2026-12: the SOR CN 12 and TEDOM C 12 buses
+  (docs/models/world-buses-2.md), the CP 2300/2400 (docs/models/cp-2300.md), the DB E 10 /
+  110 (docs/models/mainline-electrics.md), the Hamburg S-Bahn 472/473 and 474/874
+  (docs/models/db-472.md, docs/models/db-474.md) and the Hamburg U-Bahn DT3 and DT4
+  (docs/models/hha-dt3.md, docs/models/hha-dt4.md).
 - **A new model starts as a draft**: nothing to do when adding one. It reaches the
   game only once confirmed.
 - **Confirming** a model is adding its id to `ids` in `catalogModels.json` (sorted). Do it
