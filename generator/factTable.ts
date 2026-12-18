@@ -710,6 +710,8 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
     blurb: "The class 472/473 three-car electric units were built for the Hamburg S-Bahn, fed at 1,200 V DC from a side-contact conductor rail, with every axle driven for the steep City S-Bahn tunnel. 62 units entered service in two batches, 1974 - 1976 and 1982 - 1984, in ocean blue and beige; from 1997 they were redesigned in traffic red, and the last ran in 2022.",
   "proc-vehicle-hha-dt4": { country: "de", maker: "LHB, ABB, Adtranz and Bombardier", year: 1988,
     blurb: "The DT4 is the four-car electric unit of the Hamburg U-Bahn, two permanently coupled halves of a cab body and an inner body each, fed at 750 V DC from a side conductor rail. 126 units were built in six series from 1988 to 2005 in white with a grey window band and a red stripe; from the fifth series the grey turned darker, a shade the older units took on later.",
+  "proc-vehicle-db-474": { country: "de", maker: "LHB and ABB Henschel (Adtranz)", year: 1996,
+    blurb: "The class 474/874 three-car electric units are the fourth generation of the Hamburg S-Bahn, fed at 1,200 V DC from a side-contact conductor rail, with three-phase motors on the two end cars and an unpowered middle car. Ordered in 1994, 112 units entered service from 1996 to 2001; from 2006 the dual-system 474.3 added a pantograph on the middle car for the 15 kV line to Stade.",
   },
   "proc-vehicle-db-628": { country: "de", year: 1986,
     blurb: "The class 628 is a two-car diesel multiple unit of a power car and a driving trailer, built in large numbers for the Deutsche Bundesbahn as successor to the Uerdingen railbuses. It ran local trains on branch and secondary main lines across Germany; few remain in Deutsche Bahn service.",
