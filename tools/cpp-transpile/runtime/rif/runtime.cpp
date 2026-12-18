@@ -100,13 +100,26 @@ double toNumber(Str s) {
     }
     return r;
   }
-  double r = 0;
   std::string_view body = v;
-  if (!body.empty() && body[0] == '+') body.remove_prefix(1);
+  if (!body.empty() && body[0] == '+') {
+    body.remove_prefix(1);
+    // one sign only: "++1" and "+-1" are NaN (strtod would read the second sign)
+    if (!body.empty() && (body[0] == '+' || body[0] == '-')) return std::numeric_limits<double>::quiet_NaN();
+  }
   for (char c : body)
     if (!((c >= '0' && c <= '9') || c == '.' || c == 'e' || c == 'E' || c == '-' || c == '+')) return std::numeric_limits<double>::quiet_NaN();
-  auto res = std::from_chars(body.data(), body.data() + body.size(), r);
-  if (res.ec != std::errc() || res.ptr != body.data() + body.size()) return std::numeric_limits<double>::quiet_NaN();
+  // A StrDecimalLiteral: digits, a point and an exponent only (the filter above), so
+  // strtod sees no "inf", "nan" or hex form. strtod rather than std::from_chars:
+  // Apple's libc++ has floating-point from_chars only from macOS 26. strtod reads the
+  // locale's decimal point; the runtime never calls setlocale, so the "C" locale
+  // (a '.') applies. Its errno is ignored on purpose: past the range it returns
+  // +-HUGE_VAL (Infinity) and below it 0 or a denormal, as Number("1e400") and
+  // Number("1e-400") do. Anything strtod leaves unread ("1e", "1-2", "--1") is NaN.
+  std::string text(body);
+  const char* begin = text.c_str();
+  char* end = nullptr;
+  const double r = std::strtod(begin, &end);
+  if (text.empty() || end != begin + text.size()) return std::numeric_limits<double>::quiet_NaN();
   return r;
 }
 
