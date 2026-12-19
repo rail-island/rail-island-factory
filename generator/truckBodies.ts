@@ -448,16 +448,21 @@ function logsBody(k: Kit, b: BodySpec, p: BodyPlace, bunks: readonly number[]): 
   // stepped: a log a step, the bottom row first (more than 16 share steps)
   k.itemLoad(["wood"], (x0 + x1) / 2, b.floor, logRows(b, hw).reduce((a, n) => a + n, 0), (item) => k.m.scope("logs", () => logs(k, b, x0, x1, hw, item)));
   for (const x of bunks) {
-    k.blk("chassis", x - 0.12, x + 0.12, b.floor - 0.2, b.floor - 0.004, -hw - 0.05, hw + 0.05);
-    k.pair("steel", x - 0.06, x + 0.06, b.floor - 0.2, b.top + 0.1, hw + 0.06, hw + 0.14);
+    // the bunk's beam, its stakes standing over the load and their chain hooks
+    k.blk("chassis", x - 0.13, x + 0.13, b.floor - 0.22, b.floor - 0.004, -hw - 0.16, hw + 0.16);
+    k.pair("steel", x - 0.065, x + 0.065, b.floor - 0.21, b.top + 0.3, hw + 0.02, hw + 0.13);
+    k.pair("chassis", x - 0.08, x + 0.08, b.floor - 0.21, b.floor + 0.25, hw + 0.13, hw + 0.17);
+    k.keep("steel", x - 0.065, x + 0.065, b.floor - 0.21, b.top + 0.3, hw + 0.02, hw + 0.13, 16);
+    k.keep("steel", x - 0.065, x + 0.065, b.floor - 0.21, b.top + 0.3, -hw - 0.13, -hw - 0.02, 16);
   }
 }
 
-/** How many logs each row on the bunks holds, the bottom row first. */
+/** How many logs each row on the bunks holds, the bottom row first: each upper row nested in the grooves of the one below. */
 function logRows(b: BodySpec, hw: number): number[] {
   const r = 0.2;
   const rows = Math.max(1, Math.round((b.top - b.floor) / (2 * r * 0.9)));
-  return Array.from({ length: rows }, (_, row) => Math.max(2, Math.floor((2 * hw - (row % 2) * r) / (2 * r)) - (row % 2)));
+  const n = Math.max(2, Math.floor((2 * hw) / (2 * r)));
+  return Array.from({ length: rows }, (_, row) => n - (row % 2));
 }
 
 /** The rows of logs, their pale cut ends; each log an item of the stepped load (`item`), the bottom row first. */
@@ -468,7 +473,8 @@ function logs(k: Kit, b: BodySpec, x0: number, x1: number, hw: number, item: Ste
     const w = n * 2 * r;
     for (let i = 0; i < n; i++) item(count++, () => {
       const z = -w / 2 + r + i * 2 * r;
-      const y = b.floor + r + row * 2 * r * 0.88;
+      // close-packed: a row's logs lie in the grooves of the row below
+      const y = b.floor + r + row * 2 * r * 0.87;
       const xa = x0 + ((i + row) % 3) * 0.12;
       const xb = x1 - ((i * 2 + row) % 3) * 0.1;
       k.cylX((i + row) % 2 ? "loadBark" : "loadBarkDark", xa, xb, y, z, r * 0.97, 8);
@@ -477,6 +483,26 @@ function logs(k: Kit, b: BodySpec, x0: number, x1: number, hw: number, item: Ste
     });
   });
   k.keep("loadBark", x0, x1, b.floor, b.top, -hw, hw);
+}
+
+/**
+ * A log truck's headache rack behind the cab: two posts, a top beam and rails,
+ * the bars between them; x its rear face, from the frame's top to `top`, `hw` wide.
+ */
+function headacheRack(k: Kit, x: number, frame: number, top: number, hw: number): void {
+  k.m.scope("headache rack", () => {
+    k.pair("steel", x, x + 0.14, frame - 0.02, top, hw - 0.14, hw);
+    k.blk("steel", x, x + 0.14, top - 0.14, top, -hw + 0.13, hw - 0.13);
+    for (const y of [frame + 0.75, top - 0.75]) k.blk("steel", x + 0.02, x + 0.12, y - 0.05, y + 0.05, -hw + 0.13, hw - 0.13);
+    const n = 7;
+    for (let i = 0; i < n; i++) {
+      const z = -hw + 0.14 + ((i + 1) * (2 * hw - 0.28)) / (n + 1);
+      k.blk("steel", x + 0.045, x + 0.095, frame + 0.8, top - 0.13, z - 0.025, z + 0.025);
+    }
+    // the base across the frame
+    k.blk("chassis", x - 0.05, x + 0.19, frame - 0.12, frame + 0.06, -hw + 0.05, hw - 0.05);
+    k.keep("steel", x, x + 0.14, frame, top, -hw, hw, 18);
+  });
 }
 
 /** A double cone about the axis from a to b: rings of radii `prof` (t along the axis, r). */
@@ -864,7 +890,16 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
     const yb = b.floor - 0.45;
     k.blk("chassis", u.pivot[0] - 0.85, u.pivot[0] - 0.65, yb, b.floor - 0.004, -0.1, 0.1);
     k.rod("chassis", [u.pivot[0] - 0.75, yb, 0], [u.ox - bunk + 0.3, yb, 0], 0.08, 8);
-    k.blk("chassis", u.ox - bunk - 0.4, u.ox - bunk + 0.4, axleY(r) + 0.1, b.floor - 0.2, -0.45, 0.45);
+    k.blk("chassis", u.ox - bunk - 0.4, u.ox - bunk + 0.4, axleY(r) + 0.1, b.floor - 0.21, -0.45, 0.45);
+    // the trailer's frame back past the tandem, its lamp bar and mud flaps behind the last axle
+    const xl = u.ox - t.axles[t.axles.length - 1]!.at - r - 0.25;
+    k.blk("chassis", xl, u.ox - bunk - 0.39, axleY(r) + 0.15, axleY(r) + 0.35, -0.45, 0.45);
+    k.mass("chassis", xl - 0.12, xl + 0.02, axleY(r) + 0.1, axleY(r) + 0.4, -1.22, 1.22, 30);
+    for (const sd of [-1, 1]) {
+      k.endPanel("lampTail", -1, xl - 0.12, ...ord(sd * 0.95, sd * 1.15), axleY(r) + 0.18, axleY(r) + 0.32);
+      k.endPanel("lampAmber", -1, xl - 0.12, ...ord(sd * 0.75, sd * 0.9), axleY(r) + 0.2, axleY(r) + 0.3, 0.016);
+      k.blk("rubber", xl - 0.06, xl - 0.02, 0.22, axleY(r) + 0.12, ...ord(sd * 0.7, sd * 1.2));
+    }
   } else if (t.trailerOwnBody) {
     t.trailerOwnBody(k, b, { ox: u.ox, rear: u.rear, frame: frameTop, wheel: r, tyre: g.w, axles: t.axles.map((a) => u.ox - a.at) });
   } else {
@@ -975,8 +1010,8 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
       // the log truck's bolster under the swivel bunk and the headache rack behind the cab
       const t = s.trailers[0];
       const xb = ox - t.pin;
-      k.blk("chassis", xb - 0.3, xb + 0.3, c.frame - 0.02, t.body.floor - 0.2 - 0.01, -0.55, 0.55);
-      k.blk("steel", cab.back - 0.2, cab.back - 0.1, c.frame, Math.min(cab.top + 0.1, t.body.top + 0.2), -1.15, 1.15);
+      k.blk("chassis", xb - 0.3, xb + 0.3, c.frame - 0.02, t.body.floor - 0.22 - 0.01, -0.55, 0.55);
+      headacheRack(k, cab.back - 0.12, c.frame, Math.min(3.95, Math.max(cab.top, t.body.top) + 0.6), 1.2);
     }
     decorate(k, s, cab);
     if (s.ownFittings?.truck) s.ownFittings.truck(k, { ox, rear: truck.rear, pivot: truck.pivot, cab, r, zo: g.zo });

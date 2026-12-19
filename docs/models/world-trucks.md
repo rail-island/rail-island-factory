@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -74,7 +74,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-kenworth-w900` | Kenworth W900 | hood/square, 6x4, semi | body: dryVan, tank | 23.08 x 3.16 x 4.10 | 1961 / 20 GOOD | 3,708 |
 | `veh-kenworth-t680` | Kenworth T680 | hood/aero, 6x4, semi | body: dryVan, flatbed | 22.33 x 3.16 x 4.10 | 2013 / 20 GOOD | 3,432 |
 | `veh-kenworth-k100` | Kenworth K100 | cabover, 6x4, semi | body: dryVan, tank | 17.91 x 3.16 x 4.10 | 1960 / 20 GOOD | 3,284 |
-| `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square, 6x4, drawbar | - | 22.55 x 3.27 x 3.60 | 1970 / 30 WOOD | 5,072 |
+| `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square (its own cab), 6x4, drawbar | - | 22.66 x 3.27 x 4.00 | 1970 / 30 WOOD | 6,840 |
 | `veh-kenworth-t909-road-train` | Kenworth T909 Road Train | hood/square, 6x4, semi, drawbar+dolly | load: 2, 3 | 33.51 x 3.22 x 3.80 | 2009 / 75 COAL | 5,594 |
 | `veh-freightliner-cascadia` | Freightliner Cascadia | hood/sloped, 6x4, semi | body: dryVan, reefer | 22.38 x 3.16 x 4.10 | 2007 / 20 GOOD | 3,432 |
 | `veh-mack-b61` | Mack B-61 | bonnet/round, 6x4, semi | body: box, tank | 15.37 x 2.84 x 3.80 | 1953 / 15 GOOD | 3,448 |
@@ -224,8 +224,9 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
 - **mining**: the deck across the front over the radiator, its handrails and the diagonal
   stair, the cab on the deck's left, the bumper; the dump body's canopy reaches over it.
 - **a design's own drawer**: a cab whose face the kind cannot express names its own
-  `CabSpec.cabDrawer` and its trailers an optional `TrailerSpec.trailerExtras` (the Peterbilt
-  379; see "A design's own drawing" below).
+  `CabSpec.cabDrawer`, drawn in place of its kind's (the kind still names it for the fleet's
+  features), and its trailers an optional `TrailerSpec.trailerExtras` (the Peterbilt 379; the
+  Kenworth C500's cab, below; see "A design's own drawing" below).
 
 #### The Ford Transit Mk1
 
@@ -271,6 +272,43 @@ seams on the left; the arches' lips. The rear: the tailgate over the two ribbed 
 Front-wheel drive (the front axle driven), 0.70 m tyres, the floor-low sill at 0.28 m.
 The kit's van tail lamps and rear bumper are kept (the real lamps are round, on the
 corner pillars).
+
+### The Kenworth C500's cab
+
+`veh-kenworth-c500-log` draws its own cab (`kenworthC500Cab` on `CabSpec.cabDrawer`, `generator/kenworthC500.ts`),
+modelled on the photographs in `assets/kenworth-c500-log/`: a C500 mixer of the 1970s in a
+maker's photograph (front three-quarter: the hood, grille, fenders, lamps, bumper and air
+cleaner), a C500 dump truck abandoned in British Columbia (the fenders, the air cleaner on the
+cowl, the cab), an oilfield C500 side-on (hood to cab proportions, the stacks behind the cab)
+and an Oregon log truck with its pole trailer (a T800, the trade's equipment: the headache rack,
+bunks and stakes, the load's height). Measured in the side photo at about 27 px/m (1,280 px wide; the cab's
+3.2 m roof and the bumper's 0.55 m bottom): the hood's top level with the windscreen's foot,
+bumper to back of cab 3.75 m. The parts:
+
+- the **square hood**, 1.32 m wide, flat-topped at 2.12 m, from the grille's face 0.28 m behind
+  the bumper's to the cab; below it the radiator's face ahead of the front wheels and a narrow
+  core between them (inside the steered tyres' sweep);
+- the **grille** over the whole face, a dark field with eleven vertical bars and a cross bar,
+  the emblem on the surround, the badge and the hinge seam on the hood's sides;
+- the **square fenders**: flat steel tops at 1.46 m from the aprons to the cab, the aprons
+  down to the bumper ahead of the wheels' sweep with the **twin round lamps** in a dark
+  housing, the indicators and clearance lamps, a deep outer lip over the tyre, the side
+  skirt ahead of the wheel and the splash plate behind it;
+- the **deep box bumper** (0.37 m deep, 0.47 m tall), its tow pin and hooks;
+- the **air cleaners**: drums 0.46 m across standing on the fenders at the cowl, to 2.66 m,
+  with their bands, caps and elbows into the hood;
+- the square upright **day cab** (1.6 m, roof 3.2 m) with its split windscreen, door, back
+  window, handles and grab rails, the two-tread steps, the West Coast mirrors, the roof's
+  clearance lamps;
+- the **twin exhaust stacks** behind the cab to 4.0 m, in their shields and sleeves; the
+  headache rack (posts, top beam, two rails and seven bars, to 3.95 m) stands behind them.
+
+The kit draws the log truck's bunks (a beam, two stakes standing 0.3 m over the load and
+their chain hooks), the swivel bunk's bolster on the truck, the pole and the pole trailer's
+frame, its lamp bar and mud flaps behind the tandem. The logs lie close-packed, each upper row
+in the grooves of the one below (6, 5, 6, 5, 6: 28 logs, two a step) to 3.54 m. Deviations:
+the cab and hood are boxes with small radii, not the real panels' curves; the grille's bars
+and the lamps are painted on; the wheels are discs where many C500 loggers run spoke wheels.
 
 ### Chassis
 
@@ -320,7 +358,8 @@ builds as before. Each hook is one design's, with that design's meaning:
   over the rear axles (the Mack Granite, below). `CabSpec.cabDrawer(k, cab, place)` is a
   design's own cab drawer, used in the truck's part instead of the kind's (returning the same
   `CabResult`), and `TrailerSpec.trailerExtras(k, trailer, { ox, rear, frameTop })` adds a
-  design's own trailer detail, drawn last in the trailer's part (both the Peterbilt 379).
+  design's own trailer detail, drawn last in the trailer's part (the Peterbilt 379; the Kenworth
+  C500 draws its cab on `cabDrawer` too).
 - **Van shells** (a `van` cab), each in place of the kit's `vanCab`: `CabSpec.dailyShell` (the
   Iveco Daily's; it draws its tail too, so the chassis adds no van tail), `CabSpec.transitShell`
   (the Ford Transit Mk1's; it sets `drewOwnBody` on its `CabResult` as it draws its wheel

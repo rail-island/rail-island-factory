@@ -188,7 +188,7 @@ model.
 | Uaaikk (legacy heavy wagon) | a power transformer on bearers (goods, 2), five tubes (steel, 5), 18 logs (wood, 9), lumber (2 x 2, 3 high: 12), cement (8 x 2 pallets: 16) | well deck 0.6 m |
 | animal-rail mine tub | coal, iron-ore, stone, sand heaps (a mine or quarry sends no grain) | the tub's floor |
 | Tatra 815 tipper, world-truck tippers, the T909's trailers, the truck kit's dump bodies with `load: gravel` | coal, iron-ore, grain, stone, sand heaps | the bin's floor |
-| Kenworth C500 log truck (truck kit `logs`) | logs (wood, 10: two logs a step, the bottom row first) | the bunks |
+| Kenworth C500 log truck (truck kit `logs`) | 28 close-packed logs (wood, 14: two logs a step, the bottom row first) | the bunks |
 | the truck kit's flatbeds (the Unimog, the Peterbilt 379, T680 and Western Star 4900 `body=flatbed`) | lumber, cement, logs (wood), tubes (steel), crates (goods); a bundle, pallet, log, tube or crate an item | the deck |
 | the truck kit's low loader with `load: flat` (the Volvo FH16 `body=lowLoader`) | the excavator (goods, 2), lumber, cement, logs (wood), tubes (steel) | the well deck |
 | Lohr car transporter (truck kit `carCarrier`) | the cars on both decks (goods, 4: a car a step, the lower deck first) | lower deck |
