@@ -2065,6 +2065,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Volvo FH", url: "https://en.wikipedia.org/wiki/Volvo_FH" },
     { title: "Wikimedia Commons: Volvo FH16 750 mit Saugbaggeraufbau.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_750_mit_Saugbaggeraufbau.jpg" },
     { title: "Wikimedia Commons: Volvo FH16 tow truck, Nufam 2023, Rheinstetten (P1130808).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_tow_truck,_Nufam_2023,_Rheinstetten_(P1130808).jpg" },
+    { title: "Wikimedia Commons: Volvo FH16 (2024).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_(2024).jpg" },
+    { title: "Wikimedia Commons: Volvo FH16 780 Euro6 IAA Transportation 2024 (DSC03967).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_780_Euro6_IAA_Transportation_2024_(DSC03967).jpg" },
+    { title: "Wikimedia Commons: Sattel-Tieflader.jpg", url: "https://commons.wikimedia.org/wiki/File:Sattel-Tieflader.jpg" },
+    { title: "Wikimedia Commons: Volvo FH 460 Euro 6 Globetrotter Biotta.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH_460_Euro_6_Globetrotter_Biotta.jpg" },
+    { title: "Wikimedia Commons: Volvo FH12 Modell 1993 Volumen-Gardinenplsattelzug rot Plane hellgrau.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH12_Modell_1993_Volumen-Gardinenplsattelzug_rot_Plane_hellgrau.jpg" },
   ],
   "proc-vehicle-volvo-fmx-tipper": [
     { title: "Wikimedia Commons: Volvo FMX 420 Tipper.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_420_Tipper.jpg" },
