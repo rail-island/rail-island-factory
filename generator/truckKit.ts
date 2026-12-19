@@ -93,6 +93,12 @@ export interface CabSpec {
   deck?: { y: number; to: number };
   /** A van's corrugated sides: the ribs' pitch. */
   ribs?: number;
+  /**
+   * A design's own cab drawer, used instead of the kind's (caboverCab, hoodCab, ...):
+   * a design whose face the kind cannot express (the Peterbilt 379's grille shell,
+   * fenders and lamp housings, peterbilt379.ts). Unset for every other design.
+   */
+  cabDrawer?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
 }
 
 export interface AxleSpec {
@@ -173,6 +179,11 @@ export interface TrailerSpec {
   /** The landing gear, metres back of the front (a semi). */
   legs?: number;
   wheels?: ChassisSpec["wheels"];
+  /**
+   * A design's own extra trailer detail, drawn last in the trailer's part (a US
+   * flatbed's tapered main beams, a dry van's posts; peterbilt379.ts). Unset for every other design.
+   */
+  trailerExtras?: (k: Kit, t: TrailerSpec, at: { ox: number; rear: number; frameTop: number }) => void;
 }
 
 export interface TruckSpec {
@@ -537,7 +548,7 @@ function grille(k: Kit, style: CabSpec["grille"], levels: readonly Level[], half
 }
 
 /** Mirrors at the A-pillars, x their arm's foot, y their head's centre. */
-function mirrors(k: Kit, style: CabSpec["mirrors"], x: number, y: number, hw: number, zc = 0): void {
+export function mirrors(k: Kit, style: CabSpec["mirrors"], x: number, y: number, hw: number, zc = 0): void {
   for (const s of [-1, 1]) {
     const z0 = zc + s * hw;
     if (style === "camera") {
@@ -577,7 +588,7 @@ function rearAngle(p: CabPlace, r: number, a1: number): number {
 export const ord = (a: number, b: number): [number, number] => (a < b ? [a, b] : [b, a]);
 
 /** The levels of a cab box: an upright lower front, the raked windscreen, a roof edge rounded in. */
-function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.03): Level[] {
+export function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.03): Level[] {
   const hw = c.width / 2;
   const rf = c.corner ?? 0.16;
   const [s0, s1] = c.screen;

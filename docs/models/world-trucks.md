@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/peterbilt379.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -69,7 +69,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-rosenbauer-panther` | Rosenbauer Panther | cabover, 6x6 | - | 12.00 x 3.72 x 3.97 | 2005 / 0 GOOD | 2,386 |
 | `veh-liebherr-ltm` | Liebherr LTM 1100 Mobile Crane | cabover, 10x4 | - | 13.80 x 3.34 x 4.00 | 2010 / 0 GOOD | 2,788 |
 | `veh-lohr-car-transporter` | Car Transporter | cabover, 4x2, semi | - (the cars a hidden load part) | 16.20 x 3.21 x 4.09 | 2010 / 12 GOOD | 3,382 |
-| `veh-peterbilt-379` | Peterbilt 379 | hood/square, 6x4, semi | body: dryVan, flatbed | 22.58 x 3.16 x 4.10 | 1987 / 20 GOOD | 3,708 |
+| `veh-peterbilt-379` | Peterbilt 379 | hood/square (own drawer), 6x4, semi | body: dryVan, flatbed | 22.11 x 2.87 x 4.10 | 1987 / 20 GOOD | 4,968 |
 | `veh-peterbilt-579` | Peterbilt 579 | hood/aero, 6x4, semi | body: dryVan, reefer | 22.48 x 3.16 x 4.10 | 2012 / 20 GOOD | 3,444 |
 | `veh-kenworth-w900` | Kenworth W900 | hood/square, 6x4, semi | body: dryVan, tank | 23.08 x 3.16 x 4.10 | 1961 / 20 GOOD | 3,708 |
 | `veh-kenworth-t680` | Kenworth T680 | hood/aero, 6x4, semi | body: dryVan, flatbed | 22.33 x 3.16 x 4.10 | 2013 / 20 GOOD | 3,432 |
@@ -118,6 +118,30 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-man-cla` | MAN CLA | cabover, 6x4 | body: tipper, dropside | 8.60 x 3.17 x 3.09 | 2006 / 18 COAL | 2,282 |
 | `veh-mb-econic` | Mercedes-Benz Econic | cabover, 6x2 | body: refuse, sweeper | 9.00 x 3.22 x 3.52 | 1998 / 10 GOOD | 1,958 |
 
+### The Peterbilt 379 in detail
+
+`generator/peterbilt379.ts` draws the 379 from four photographs and a flatbed's
+(`assets/peterbilt-379/SOURCES.md`) and the published 127 in (3.23 m) bumper to back of cab
+of the extended hood: the deep chrome bumper 0.42-0.84 m standing 0.28 m ahead of the
+radiator shell; the tall chrome shell (1.14 m wide, 0.74-1.99 m) with its dark mesh, six
+vertical bars and a cross bar, the red oval emblem on its top band (and on the hood's
+sides); the square hood as tall as the shell, rising to 2.05 m at the cowl 2.03 m back of
+the bumper, where the fender ends under the door; the fenders sweeping out of the hood's
+sides over the set-forward axle (1.28 m back), a flat front face under the lamp housings,
+2.54 m over them; the rectangular twin head lamps the 379 made standard, the turn signals
+at the housings' outer ends (the earlier round lamps on brackets are not drawn); the
+narrow cab (2.15 m) with the split flat windscreen 2.1-2.58 m under a chrome drop visor,
+the five clearance lamps, the West Coast mirrors, the air cleaners and the amber lamp
+strip on the cowl; the 63 in sleeper raised to 3.45 m with its rounded front over the cab's
+roof, its window, baggage door and markers; the chrome stacks to 4.10 m between the cab
+and the sleeper, with heat shields; the step box and the round chrome tanks. The hood's
+sides carry no louvres: none of the photographs shows them. Its trailers add a dry van's
+posts and red and white tape, and a flatbed's two tapered main beams under the deck
+(0.5 m deep between the landing gear and the axles); the flatbed's deck is the kit's:
+1.44 m, 2.50 m wide, its whole 16.15 m length. 4,968 triangles with the dry van, 4,584
+with the flatbed and its loads hidden (the cement, its largest load, 3,840 more); its low
+detail keeps 188 triangles so the flatbed's second load mass fits the 200.
+
 No list row was replaced; the titles and years are the list's. Two hold an approximation
 the list does not state: `veh-lohr-car-transporter` is a generic Lohr-style car carrier
 semi-trailer behind a European day-cab tractor, and `veh-magirus-ladder` is a Magirus
@@ -156,6 +180,10 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
   Daily, Ford Transit, the corrugated Citroen H).
 - **mining**: the deck across the front over the radiator, its handrails and the diagonal
   stair, the cab on the deck's left, the bumper; the dump body's canopy reaches over it.
+- **a design's own drawer**: a cab whose face the kind cannot express names its own
+  `CabSpec.cabDrawer` (drawn in the truck's part instead of the kind's, returning the same
+  `CabResult`), and its trailers an optional `TrailerSpec.trailerExtras`, drawn last in the
+  trailer's part. Both are unset on every other design. The Peterbilt 379 uses them (below).
 
 ### Chassis
 
