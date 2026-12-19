@@ -2176,6 +2176,10 @@
   "proc-vehicle-sor-nb12": [
     "livery"
   ],
+  "proc-vehicle-sor-ns": [
+    "length",
+    "livery"
+  ],
   "proc-vehicle-stadler-tango": [
     "livery"
   ],

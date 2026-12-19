@@ -1811,6 +1811,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Opava, SOR CNG 12 \u010d. 22-1038.jpg", url: "https://commons.wikimedia.org/wiki/File:Opava,_SOR_CNG_12_%C4%8D._22-1038.jpg" },
     { title: "Wikimedia Commons: SOR CN 12.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_12.jpg" },
   ],
+  "proc-vehicle-sor-ns": [
+    { title: "Wikipedia (cs): SOR NS 12", url: "https://cs.wikipedia.org/wiki/SOR_NS_12" },
+    { title: "Wikimedia Commons: SOR NS 12, Libchavy 01.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS_12,_Libchavy_01.jpg" },
+    { title: "Wikimedia Commons: Plze\u0148sk\u00fd autobus SOR NS12.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88sk%C3%BD_autobus_SOR_NS12.jpg" },
+    { title: "Wikimedia Commons: SOR NS 18 Bratislava.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS_18_Bratislava.jpg" },
+    { title: "Wikimedia Commons: SOR NS 12, Libchavy 02.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS_12,_Libchavy_02.jpg" },
+    { title: "Wikimedia Commons: SOR NS12 back.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS12_back.jpg" },
+    { title: "Wikimedia Commons: SORNSG18 BA37.jpg", url: "https://commons.wikimedia.org/wiki/File:SORNSG18_BA37.jpg" },
+    { title: "Wikimedia Commons: Plze\u0148sk\u00fd autobus SOR NS 18.png", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88sk%C3%BD_autobus_SOR_NS_18.png" },
+  ],
   "proc-vehicle-sor-nb12": [
     { title: "Wikipedia: SOR NB 12", url: "https://en.wikipedia.org/wiki/SOR_NB_12" },
     { title: "Wikimedia Commons: SOR NB 12 n\u00b03613 in Prague.JPG", url: "https://commons.wikimedia.org/wiki/File:SOR_NB_12_n%C2%B03613_in_Prague.JPG" },
