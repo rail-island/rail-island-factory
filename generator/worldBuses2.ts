@@ -530,6 +530,72 @@ export function cn12Spec(p?: ParamValues): WorldBusSpec {
   };
 }
 
+/**
+ * The SOR NS (assets/sor-ns/): SOR's low-floor city bus of 2017 on, the NS 12 and the
+ * articulated NS 18, with the diesel engine or on CNG (the NSG), its gas tanks under a
+ * fairing over the front of the roof. Its face (the photographs): the tall windscreen over
+ * a black face, a "smile" in the livery's colour curving across the nose under it, and a
+ * lamp pod at each lower corner. Liveries: DPMLJ Liberec, DPB Bratislava, DPMK Kosice and
+ * PMDP Plzen - Plzen's and Bratislava's from the photographs, Liberec's and Kosice's
+ * approximate (no photograph yet).
+ */
+export const NS_PARAMS: readonly ParamSpec[] = [
+  { name: "length", title: "Length", default: "12", values: [{ value: "12", title: "NS 12" }, { value: "18", title: "NS 18" }] },
+  { name: "fuel", title: "Fuel", default: "diesel", values: [{ value: "diesel", title: "Diesel" }, { value: "cng", title: "CNG" }] },
+  ...liveryParam(["dpmlj", "DPMLJ Liberec"], ["dpb", "DPB Bratislava"], ["dpmk", "DPMK Ko\u0161ice"], ["pmdp", "PMDP Plze\u0148"]),
+];
+
+export function nsSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(NS_PARAMS, p);
+  const long = v.length === "18";
+  const cng = v.fuel === "cng";
+  // body: the sides; skirt: the lower sides; line: the stripe over the skirt; smile: the
+  // band across the nose; housing: the lamp pods; roofEdge: the cove over the windows
+  const l = pick(NS_PARAMS, {
+    dpmlj: { body: "#f3f4f2", skirt: "#1d4f9e", line: "#f2c312", smile: "#1d4f9e", housing: "#c9cdd1", roofEdge: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    dpb: { body: "#d8261f", skirt: "#d8261f", line: "#d8261f", smile: "#c9cdd1", housing: "#c9cdd1", roofEdge: "#d8261f", band: "#15181c", pod: "#d8261f", face: "#15181c" },
+    dpmk: { body: "#f3f4f2", skirt: "#0a6cb4", line: "#0a6cb4", smile: "#0a6cb4", housing: "#c9cdd1", roofEdge: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    pmdp: { body: "#f3f4f2", skirt: "#d6202b", line: "#d6202b", smile: "#d6202b", housing: "#c9cdd1", roofEdge: "#d6202b", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+  }, p);
+  // 12.0 x 2.55 x 3.05 m (CNG 3.35), axles 2.75 / 8.65; the NS 18 18.75 m, axles 2.75 /
+  // 7.9 / 15.1 with the joint at 10.3 (approx., read off the photographs' side views).
+  const length = long ? 18.75 : 12.0;
+  const L = length + 1;
+  const height = 3.05;
+  const eave = height - 0.13;
+  const base = lowFloor({
+    length, width: 2.55, height,
+    axles: long ? [{ at: 2.75 }, { at: 7.9 }, { at: 15.1, drive: true }] : [{ at: 2.75 }, { at: 8.65, drive: true }],
+    doors: long ? [[0.3, 1.6], [5.1, 6.4], [11.4, 12.7], [16.4, 17.7]] : [[0.3, 1.6], [5.0, 6.3], [9.75, 11.05]],
+    ...(long ? { bodies: twoBodies(length, 10.3) } : {}),
+    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2" },
+    rake: 0.3,
+    paint: [
+      // the black face: under the smile and over it round the windscreen
+      [-1, 0.3, 0.27, 0.44, "face"],
+      [-1, 0.3, 0.44, 0.78, "smile"],
+      [-1, 0.3, 0.78, eave - 0.06, "band"],
+      // the sides: the skirt, the line over it, the window band, the cove
+      [0.3, L, 0.27, 0.55, "skirt"],
+      [0.3, L, 0.93, 0.99, "line"],
+      [0.3, length - 0.2, 1.06, eave - 0.06, "band"],
+      [0.3, L, eave - 0.06, eave + 0.04, "roofEdge"],
+    ],
+  });
+  return {
+    ...base,
+    pane: { ...base.pane, glass: [1.1, base.eave - 0.1] },
+    // the tall windscreen reaching down to the smile
+    screen: { ...base.screen, y0: 0.86 },
+    lamps: { kind: "corner", y0: 0.5, y1: 0.8, w: 0.46 },
+    grille: [0.8, 0.84, 0.4],
+    back: { ...base.back, window: [1.75, eave - 0.3, 1.0] },
+    finish: { bumper: false, badge: { y: 0.82, r: 0.06 }, wipers: [[-1.0, 0.9, 6], [0.04, 0.9, 6]] },
+    detail: true,
+    extras: (c, s) => refined.sorNs(c, s, { long, cng }),
+  };
+}
+
 export function ikarus55Spec(): WorldBusSpec {
   const s = coach({
     length: 9.5, width: 2.5, height: 3.0,
@@ -640,6 +706,8 @@ export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
 export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec(p)); }
 export function sorCn12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(cn12Spec(p)); }
+export function sorNs(p?: ParamValues): MeshBuilder { return worldBus(nsSpec(p)); }
+export function sorNsLod(p?: ParamValues): MeshBuilder { return worldBusLod(nsSpec(p)); }
 export function ikarus55(): MeshBuilder { return worldBus(ikarus55Spec()); }
 export function ikarus55Lod(): MeshBuilder { return worldBusLod(ikarus55Spec()); }
 export function laz695(): MeshBuilder { return worldBus(laz695Spec()); }
@@ -678,6 +746,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(10.6, 213, 90, [{ params: { fuel: "cng" }, weight: 11.4, power: 200 }]), references: "sor-cn12" },
+  { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 240, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 235 }, { params: { length: "18" }, weight: 16.9, power: 265 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },
   { id: "veh-laz-695", title: "LAZ-695", spec: laz695Spec, build: laz695, buildLod: laz695Lod, game: g(7.4, 110, 70), references: "laz-695" },
   { id: "veh-liaz-677", title: "LiAZ-677", spec: liaz677Spec, build: liaz677, buildLod: liaz677Lod, game: g(8.4, 132, 70), references: "liaz-677" },

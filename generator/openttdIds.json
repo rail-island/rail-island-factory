@@ -811,6 +811,7 @@
     "proc-vehicle-songthaew": 488,
     "proc-vehicle-sor-cn12": 898,
     "proc-vehicle-sor-nb12": 465,
+    "proc-vehicle-sor-ns": 903,
     "proc-vehicle-sqns-container-wagon": 37,
     "proc-vehicle-stadler-tango": 745,
     "proc-vehicle-stadler-variobahn": 744,
@@ -6873,6 +6874,30 @@
       },
       "proc-vehicle-sor-nb12?livery=dpmb": {
         "id": 1958,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns?": {
+        "id": 3550,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns?fuel=cng": {
+        "id": 3558,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns?length=18": {
+        "id": 3554,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns?livery=dpb": {
+        "id": 3562,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns?livery=dpmk": {
+        "id": 3566,
+        "size": 4
+      },
+      "proc-vehicle-sor-ns?livery=pmdp": {
+        "id": 3570,
         "size": 4
       },
       "proc-vehicle-stadler-tango?": {
