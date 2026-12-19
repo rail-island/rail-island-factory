@@ -953,6 +953,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-mack-granite-dump": [
     { title: "Wikimedia Commons: Mack CV 713 Granite 2007 (9193953079) (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Mack_CV_713_Granite_2007_(9193953079)_(cropped).jpg" },
+    { title: "Wikimedia Commons: Dump truck full of debris.jpg", url: "https://commons.wikimedia.org/wiki/File:Dump_truck_full_of_debris.jpg" },
+    { title: "Wikimedia Commons: NCDOT-Mack-dump-truck-20110706-5957557063.jpg", url: "https://commons.wikimedia.org/wiki/File:NCDOT-Mack-dump-truck-20110706-5957557063.jpg" },
+    { title: "Wikimedia Commons: MackDumpTruck.jpg", url: "https://commons.wikimedia.org/wiki/File:MackDumpTruck.jpg" },
+    { title: "Wikimedia Commons: Mack Granite.JPG", url: "https://commons.wikimedia.org/wiki/File:Mack_Granite.JPG" },
+    { title: "Wikimedia Commons: 2011 Mack GU813 Dump in Mack White, Front Left, 04-03-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:2011_Mack_GU813_Dump_in_Mack_White,_Front_Left,_04-03-2022.jpg" },
   ],
   "proc-vehicle-magirus-ladder": [
     { title: "Wikimedia Commons: DSC06050 DL, Iveco Magirus 160E30, Feuerwehr der Stadt Wien, Front Right, 2023-10.jpg", url: "https://commons.wikimedia.org/wiki/File:DSC06050_DL,_Iveco_Magirus_160E30,_Feuerwehr_der_Stadt_Wien,_Front_Right,_2023-10.jpg" },

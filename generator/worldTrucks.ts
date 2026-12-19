@@ -695,9 +695,17 @@ export function mackAnthem(p?: ParamValues): MeshBuilder { return buildTruck(mac
 export function mackAnthemLod(p?: ParamValues): MeshBuilder { return lodOf(mackAnthemSpec(p)); }
 
 export function mackGraniteDumpSpec(): TruckSpec {
-  const cab = usHood("square", { sleeperLen: 0, hood: { length: 1.8, top: 2.0, hw: 0.95 }, top: 3.1, floor: 1.35, screen: [2.1, 2.85], grille: "chrome", mirrors: "post", stacks: false });
-  const ch = frame(8.5, 0.53, [steer(1.0), drive(5.4), drive(6.75)], { frame: 1.12, tanks: "round" });
-  return rigid(cab, ch, behindCab("tipper", cab, ch, 2.75, { floor: 1.4, load: "gravel" }), { cab: "#d22b24", body: "#b6babf", rim: "#d8dbe0", load: "#9b8f7d" });
+  // measured on assets/mack-granite-dump (the side photograph at about 170 px/m): the set-forward
+  // front axle 1.05 m behind the bumper, the cowl 2.11 m and the cab's back 3.45 m back, the tandem
+  // 5.80 and 7.13 m back (5.46 m wheelbase), the dump body from 3.71 to 7.93 m, its rim 2.53 m and
+  // its cab protector 3.27 m above the road (truckGranite.ts draws the cab and the body)
+  const cab = usHood("square", {
+    sleeperLen: 0, length: 1.34, width: 2.44, hood: { length: 1.81, top: 2.22, hw: 1.13 }, top: 2.93, floor: 1.34, screen: [2.25, 2.8], rake: 0.17, corner: 0.1,
+    grille: "chrome", lamps: "rect", mirrors: "post", stacks: false, granite: true,
+  });
+  const ch = frame(7.95, 0.53, [steer(1.05), drive(5.8), drive(7.13)], { frame: 1.12, tanks: "none", track: 1.25, noRearBlades: true });
+  const bin = body("tipper", 3.71, 7.93, 1.37, 2.53, { load: "gravel", hw: 1.22, usDumpBin: { shieldTop: 3.27, shieldReach: 0.62, tarp: true } });
+  return rigid(cab, ch, bin, { cab: "#ecece8", cab2: "#2b2d31", body: "#1f2124", body2: "#2c2f33", rim: "#e2e0d6", load: "#9b8f7d" });
 }
 export function mackGraniteDump(): MeshBuilder { return buildTruck(mackGraniteDumpSpec()); }
 export function mackGraniteDumpLod(): MeshBuilder { return lodOf(mackGraniteDumpSpec()); }

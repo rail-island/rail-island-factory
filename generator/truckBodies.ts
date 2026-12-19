@@ -23,6 +23,7 @@ import {
 import { loadPart, type Step } from "./loadPart.ts";
 import { flatCrates, flatLogs, flatTubes } from "./truckLoads.ts";
 import { typeHVanCab } from "./typeHVan.ts";
+import { graniteCab, usDumpBin } from "./truckGranite.ts";
 
 // ---------------------------------------------------------------------------
 // the layout: where every unit of the chain stands
@@ -157,7 +158,7 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
     const x = ox - a.at;
     if (!a.steer) {
       if (cab.drewOwnBody) continue;
-      if (guardY + 0.05 < Math.min(over, fifthY) - 0.01) mudguards(k, x, g, !!a.dual, guardY);
+      if (guardY + 0.05 < Math.min(over, fifthY) - 0.01 && !c.noRearBlades) mudguards(k, x, g, !!a.dual, guardY);
     } else if (a !== c.axles[0] && x < cab.back) {
       // a second steered axle behind the cab: its own arched mudguards, clear of its tyres' sweep and the wheels' ahead
       const ahead = c.axles[c.axles.indexOf(a) - 1]!;
@@ -293,6 +294,7 @@ function tankBody(k: Kit, b: BodySpec, p: BodyPlace): void {
 /** An open bin: the floor, the side walls, the headboard, the tailgate, ribs; gravel if loaded. */
 function tipperBody(k: Kit, b: BodySpec, p: BodyPlace): void {
   const [x0, x1] = bx(b, p);
+  if (b.usDumpBin) return usDumpBin(k, b, x0, x1, p.frame);
   const hw = b.hw ?? 1.25;
   subframe(k, x0, x1, p.frame, b.floor);
   k.blk("body", x0, x1, b.floor, b.floor + 0.08, -hw + 0.05, hw - 0.05);
@@ -959,7 +961,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
       : s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
       : s.cab.kind === "van" ? (s.cab.typeHShell ? typeHVanCab : s.cab.dailyShell ?? s.cab.transitShell ?? vanCab)(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)
-          : hoodCab(k, s.cab, place);
+          : s.cab.granite ? graniteCab(k, s.cab, place) : hoodCab(k, s.cab, place);
     const hasTrailer = (s.trailers?.length ?? 0) > 0;
     chassis(k, s, ox, cab, g, hasTrailer && s.trailers![0]!.kind === "semi" ? -1 : 0);
     const p: BodyPlace = { ox, frame: c.frame, cabBack: cab.back, cabTop: cab.top, nose: ox, g };
