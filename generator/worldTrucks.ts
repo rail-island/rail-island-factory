@@ -10,6 +10,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
+import { dailyShell } from "./ivecoDaily.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
@@ -224,9 +225,15 @@ export function ivecoTurbostarLod(p?: ParamValues): MeshBuilder { return lodOf(i
 export const IVECO_DAILY_PARAMS = bodyParam(["van", "Van"], DROPSIDE);
 export function ivecoDailySpec(p?: ParamValues): TruckSpec {
   const van = pick(IVECO_DAILY_PARAMS, p) === "van";
-  const cab: CabSpec = { kind: "van", length: van ? 5.6 : 1.85, width: 2.0, floor: 0.42, top: van ? 2.7 : 2.3, screen: [1.25, 1.95], rake: 0.4, corner: 0.15, bonnet: { length: 0.55, y: 1.2 }, grille: "slots", lamps: "rect", mirrors: "small" };
-  const ch = frame(van ? 5.68 : 5.9, 0.36, [steer(0.85), drive(4.45)], { frame: 0.75, tanks: "none" });
-  return rigid(cab, ch, van ? body("none", 0, 0, 0, 0) : behindCab("dropside", cab, ch, 1.4, { floor: 0.92, hw: 1.0, gap: 0.08 }), { cab: "#f1f2f0", body: "#c4c7ca" });
+  // the sixth generation (2014) 35S13 MWB: 3.52 m wheelbase van with the H2 high roof, 5.99 m long;
+  // the 35S chassis cab with a 3.45 m wheelbase; single rear tyres 225/65 R16 (assets/iveco-daily)
+  const cab: CabSpec = {
+    kind: "van", length: van ? 5.99 : 2.4, width: 2.0, floor: 0.38, top: van ? 2.65 : 2.3, screen: [1.52, 2.06], rake: 0.55, corner: 0.3,
+    bonnet: { length: 0.92, y: 1.52 }, grille: "slots", lamps: "rect", mirrors: "small", vanShell: dailyShell,
+  };
+  const ch = frame(van ? 5.99 : 6.25, 0.355, [steer(0.99), drive(van ? 4.51 : 4.44, false)], { frame: 0.75, tanks: "none" });
+  return rigid(cab, ch, van ? body("none", 0, 0, 0, 0) : behindCab("dropside", cab, ch, 2.25, { floor: 0.92, hw: 1.0, gap: 0.08 }),
+    { cab: "#f1f2f0", cab2: "#26272b", bumper: "#26272b", grille: "#141518", body: "#c4c7ca" });
 }
 export function ivecoDaily(p?: ParamValues): MeshBuilder { return buildTruck(ivecoDailySpec(p)); }
 export function ivecoDailyLod(p?: ParamValues): MeshBuilder { return lodOf(ivecoDailySpec(p)); }

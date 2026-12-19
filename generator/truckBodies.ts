@@ -195,6 +195,8 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
     k.blk("chassis", xr - 0.2, xr + 0.05, c.hitch - 0.12, c.hitch + 0.12, -0.18, 0.18);
   }
   if (rear < 0) return;
+  // a van drawn by its own shell (vanShell) has drawn its tail too
+  if (van && s.cab.vanShell && cab.back <= xr + 0.3) return;
   if (van && cab.back <= xr + 0.3) {
     // a van's tail: the lamps on its rear wall, the bumper under them
     const hw = cab.hw;
@@ -928,7 +930,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   k.m.part("truck", [0, 0, 0], () => {
     k.sec = 0;
     cab = s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
-      : s.cab.kind === "van" ? vanCab(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
+      : s.cab.kind === "van" ? (s.cab.vanShell ?? vanCab)(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)
           : hoodCab(k, s.cab, place);
     const hasTrailer = (s.trailers?.length ?? 0) > 0;
