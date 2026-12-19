@@ -115,6 +115,14 @@ export interface CabSpec {
   ownFace?: (k: Kit, at: OwnFaceAt) => void;
   /** The Mack Granite's own hood, face, flares, day cab and under-cab fittings (truckGranite.ts graniteCab) instead of the kit's hood cab. */
   granite?: boolean;
+  /**
+   * A cab-over whose face the design draws itself (a maker's grille, lamps and
+   * bumper): the kit then draws no grille, head lamps, bumper or sun visor and
+   * calls this last, inside the truck's part, with the cab's shell and place.
+   */
+  caboverFace?: (k: Kit, f: CaboverFace) => void;
+  /** false: a long cab-over without the sleeper's rear quarter window (the kit draws one by default). */
+  quarterWindow?: boolean;
 }
 
 /** What a cab-over's own face (CabSpec.ownFace) is drawn on: the shell's levels and where it stands. */
@@ -142,6 +150,22 @@ export interface OwnFittingsAt {
   r: number;
   zo: number;
   trailer?: TrailerSpec;
+}
+
+/** What a design's own cab-over face (`CabSpec.caboverFace`) is drawn against. */
+export interface CaboverFace {
+  /** The shell's levels, bottom to top. */
+  L: Level[];
+  /** The shell's front at its bottom, its back wall, its half width, its bottom, its centre line. */
+  xF: number;
+  x0: number;
+  hw: number;
+  bottom: number;
+  zc: number;
+  /** The front axle and the wheels. */
+  place: CabPlace;
+  /** The radius the steered front tyre sweeps (sweepR). */
+  R: number;
 }
 
 export interface AxleSpec {
@@ -233,6 +257,25 @@ export interface TrailerSpec {
   /** The landing gear, metres back of the front (a semi). */
   legs?: number;
   wheels?: ChassisSpec["wheels"];
+  /**
+   * A body the design draws itself in place of the kit's `body.kind` (a maker's
+   * tank or curtainsider); the kit still draws the trailer's underframe, landing
+   * gear, axles, mudguards, guards and rear end.
+   */
+  trailerOwnBody?: (k: Kit, b: BodySpec, p: TrailerBodyPlace) => void;
+}
+
+/** Where a trailer's own body (`TrailerSpec.trailerOwnBody`) stands. */
+export interface TrailerBodyPlace {
+  /** x of the trailer's front (u 0) and of its rear. */
+  ox: number;
+  rear: number;
+  /** The underframe's top (a semi's: 1 cm above the fifth wheel). */
+  frame: number;
+  /** The tyres' radius and width, the axles' x. */
+  wheel: number;
+  tyre: number;
+  axles: number[];
 }
 
 export interface TruckSpec {
@@ -715,7 +758,7 @@ function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: numbe
       // the door's rear seam, down to the cab's bottom
       sidePanelOn(k, "seam", L, s, [[xb - 0.06, L[0]!.y + 0.08], [xb - 0.045, L[0]!.y + 0.08], [xb - 0.045, wy1], [xb - 0.06, wy1]], zc, 0.006, 0.02);
     }
-    if (c.sleeper === undefined && len > 1.9 && !c.crew) {
+    if (c.sleeper === undefined && len > 1.9 && !c.crew && c.quarterWindow !== false) {
       // a sleeper cab's rear quarter window
       sidePanelOn(k, "glass", L, s, [[x0 + 0.15, wy0 + 0.1], [x0 + 0.45, wy0 + 0.1], [x0 + 0.45, wy1 - 0.05], [x0 + 0.15, wy1 - 0.05]], zc);
     }
@@ -803,11 +846,11 @@ export function caboverCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
     windscreen(k, c, L, half, zc);
     cabSides(k, c, L, x0, zc);
   }
-  // the grille and the head lamps in the lower front
+  // the grille and the head lamps in the lower front (unless the design draws its own face)
   const gy0 = bottom + 0.12;
   const gy1 = c.screen[0] - 0.1;
   if (c.ownFace) c.ownFace(k, { levels: L, xF, x0, bottom, hw, zc, place: p });
-  else {
+  else if (!c.caboverFace) {
     if (gy1 > gy0 + 0.08) grille(k, c.grille, L, Math.min(0.75, hw * 0.6), gy0, gy1, zc);
     const ly0 = low ? c.floor + 0.25 : Math.max(bottom - 0.55, 0.45);
     // the bumper below (or on) the shell's bottom, its lamps
@@ -831,6 +874,7 @@ export function caboverCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
   }
   if (!c.ownFace) mirrors(k, c.mirrors, at(L, c.screen[1], (l) => l.xf) - 0.2, (c.screen[0] + c.screen[1]) / 2, hw, zc);
   roofKit(k, c, L, zc);
+  if (c.caboverFace) c.caboverFace(k, { L, xF, x0, hw, bottom, zc, place: p, R });
   return { back: x0, top: L[L.length - 1]!.y, hw, front: xF, steps, roof: L[L.length - 1]!.xf };
 }
 

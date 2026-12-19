@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/truckGranite.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -33,7 +33,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-daf-xf` | DAF XF | cabover, 4x2, semi | body: container, curtain | 15.50 x 3.21 x 3.99 | 2017 / 25 GOOD | 3,306 |
 | `veh-daf-2600` | DAF 2600 | cabover, 4x2, semi | body: box, tank | 13.19 x 2.84 x 4.00 | 1962 / 15 GOOD | 2,730 |
 | `veh-daf-cf-refuse` | DAF CF Refuse Truck | cabover, 6x2 | livery: white, green | 9.10 x 3.21 x 3.52 | 2001 / 10 GOOD | 1,946 |
-| `veh-iveco-s-way` | Iveco S-Way | cabover, 4x2, semi | body: curtain, tank | 16.60 x 3.21 x 4.00 | 2019 / 25 GOOD | 3,018 |
+| `veh-iveco-s-way` | Iveco S-Way | cabover (own face), 4x2, semi | body: curtain, tank | 16.59 x 3.21 x 4.00 | 2019 / 25 GOOD | 4,766 |
 | `veh-iveco-turbostar` | Iveco TurboStar | cabover, 6x2, semi | body: box, curtain | 16.50 x 3.12 x 4.00 | 1984 / 24 GOOD | 3,126 |
 | `veh-iveco-daily` | Iveco Daily | van (own shell), 4x2 | body: van, dropside | 6.13 x 2.48 x 2.68 | 1978 / 1 GOOD | 3,938 |
 | `veh-fiat-682` | Fiat 682 | bonnet/round, 4x2 | body: dropside, tank | 9.00 x 2.84 x 2.64 | 1952 / 9 GOOD | 1,874 |
@@ -276,32 +276,47 @@ excavator as `load: machine`, part of the model: no commodity), `artBox` (painte
 
 ### A design's own drawing
 
-A spec may draw its own cab or truck body with the kit's primitives: `ownCab(k, cab, place)`
-replaces the kit's cab of `cab.kind` (returning the same `CabResult`), `ownBody(k, body, place)`
-the body of `body.kind`, whose kind still names the cargo. Every other truck leaves them unset
-and builds as before.
+A design drawn from its photographs (a detail pass, "Detailed designs" below) draws what the
+kit's generic parts cannot in its own module, through optional hooks on the spec; the kit still
+lays out the truck, its parts, rig and low detail, and every design that leaves a hook unset
+builds as before. Each hook is one design's, with that design's meaning:
 
-- **Volvo FMX Tipper** (`worldTruckVolvoFmx.ts`, detail pass): the current FMX (2013 on) day cab
-  measured on `assets/volvo-fmx-tipper/` - the face (from the head-on photo, scaled on the 2.49 m
-  cab): the shell from 1.30 m (over the front wheels' sweep) leaning 5 cm back to the windscreen's
-  foot at 2.17 m, the screen raked 0.25 m to its head at 2.93 m, roof 3.15 m, plan corners 0.25 m;
-  the black upper panel (1.74 m to the screen) with its chrome strip, the diagonal iron mark and the
-  logo, the VOLVO grille band (1.40-1.66 m) with lettering and the FMX badge; the lower front of
-  cab-coloured lamp corners (0.84-1.34 m) with the tall head lamps behind four-bar guards and the
-  black lower grille, the three-piece steel bumper (0.53-0.88 m) with tow eye, fog lamps and the
-  silver skid plate; the steps ahead of the front wheel under a cab-coloured door corner (the 2.Gen
-  side photo), the thick black arch flares, the door and window outline (cab back 0.35 m behind
-  the front axle), the black sun visor with its orange stripe, the main and wide-angle mirrors and
-  the kerb mirror, two beacons. The chassis: two steered axles 1.9 m apart, the bogie 1.37 m (the
-  460 8x4 photo), the fuel and AdBlue tanks on the left, the battery box on the right, the stack
-  behind the cab's right corner; rims in the cab's blue (the 20200507 photo). The half-pipe bin
-(the 420, 460 and gravel photos): a U section swept along the truck, 2.45 m over the top rails and
-1.15 m deep (floor 1.45 m, rails 2.60 m), its 1.2 m flat bottom curving up into the sides, the rear
-end raked 0.35 m; the straight top rail with a reflective strip, the headboard rising 0.5 m into a
-cab protector, the tailgate following the U, the ram; its five bulk heaps are the kit tipper's load
-parts (`heap`, coal, iron ore, grain, stone, sand) with a section fitted 3 cm inside the U. The
-door window reaches back to the B-pillar, 0.12 m short of the cab's back. 4,098 triangles with the
-largest heap (2,746 before); the low detail 98 (100).
+- **Whole cab or body** - `TruckSpec.ownCab(k, cab, place)` replaces the kit's cab of
+  `cab.kind` (returning the same `CabResult`) and `TruckSpec.ownBody(k, body, place)` the truck
+  body of `body.kind`, whose kind still names the cargo (`OwnBodyPlace`; the Volvo FMX Tipper).
+  `TruckSpec.photoDraw.cab(k, cab, place)` likewise replaces the cab, and
+  `photoDraw.trailer(k, trailer, { ox, rear, frameTop, pivot })` adds to each trailer's part
+  after the kit has drawn it (`PhotoTrailerPlace`); the cab spec still states the cab's sizes
+  (hood, cab and sleeper lengths), which the layout uses to place the fifth wheel (the Western
+  Star 4900). `CabSpec.granite` draws the Mack Granite's hood cab (`truckGranite.ts`
+  `graniteCab`) in place of the kit's hood cab, `BodySpec.usDumpBin` its US dump body in place
+  of the kit's tipper bin, and `ChassisSpec.noRearBlades` leaves out the flat mudguard blades
+  over the rear axles (the Mack Granite, below).
+- **Van shells** (a `van` cab), each in place of the kit's `vanCab`: `CabSpec.dailyShell` (the
+  Iveco Daily's; it draws its tail too, so the chassis adds no van tail), `CabSpec.transitShell`
+  (the Ford Transit Mk1's; it sets `drewOwnBody` on its `CabResult` as it draws its wheel
+  arches and tail, so the chassis adds no rear mudguards and no tail) and `CabSpec.typeHShell`
+  (the Citroen H Van's `typeHVanCab`).
+- **Cab-over faces** - `CabSpec.ownFace(k, at)` is called in place of the kit's grille, head
+  lamps, bumper, sun visor and mirrors, with the shell's levels, front, back, bottom, half width
+  and the cab's placement (`OwnFaceAt`); the kit still draws the shell, windscreen, side glass,
+  steps, fenders and roof equipment (the Volvo FH16). `CabSpec.caboverFace(k, face)`: the kit
+  draws no grille, head lamps, bumper or sun visor (it keeps the mirrors) and calls the hook
+  last in `caboverCab`, inside the truck's part, with the shell's levels, front, back, half
+  width and bottom and the front axle's place and sweep (`CaboverFace`); the hook may draw
+  anything else on the cab too (deflectors, fairings, skirts) and keeps its own masses for the
+  low detail. `CabSpec.quarterWindow: false` leaves out the rear quarter window the kit draws on
+  a long cab-over without a sleeper box (both the Iveco S-Way).
+- **Fittings and trailer bodies** - `TruckSpec.ownFittings.truck(k, at)` and `.trailer(k, at)`
+  are called in the truck's part after its chassis and body, and in each trailer's part after
+  the trailer (`OwnFittingsAt`: the unit's x frame, hinge, the drawn cab, tyre radius and track,
+  the trailer's spec; the Volvo FH16). `TrailerSpec.trailerOwnBody(k, body, place)` draws the
+  trailer's body in place of the kit's body kind; the kit still draws the underframe, landing
+  gear, axles, mudguards, side guards and rear end (`TrailerBodyPlace`: the trailer's front and
+  rear, the underframe's top, the tyres and the axles' x), and the body kind stays what the
+  parameters and OpenTTD read (the Iveco S-Way).
+
+Masses drawn with `Kit.mass`/`keep` in a hook join the low detail like the kit's own.
 
 ### Trailers: a chain of sections
 
@@ -333,14 +348,6 @@ truck 40, drawbar trailers 55). The game's truck import names its nodes `truck` 
 `trailer`; a road train's `trailer2` and `trailer3` need the game to follow the chain (it
 moves an articulated bus's sections the same way).
 
-### A design's own drawing
-
-`TruckSpec.photoDraw` lets a design drawn from its photographs replace the kit's cab
-(`cab(k, cabSpec, place)`, returning the kit's `CabResult`) and add to each trailer's part
-(`trailer(k, trailerSpec, { ox, rear, frameTop, pivot })`); the kit lays out, rigs and draws the
-rest. The cab spec still states the cab's sizes (hood, cab and sleeper lengths), which the layout
-uses to place the fifth wheel. Used by the Western Star 4900.
-
 ### The low detail
 
 `buildTruckLod` draws the masses the full model keeps (`Kit.keep`/`mass`: the shells' bounds,
@@ -351,7 +358,7 @@ first). The sections are the full rig's.
 
 ### The Mack Granite
 
-`veh-mack-granite-dump` is the one truck drawn from its photographs rather than from the kit's
+`veh-mack-granite-dump` is drawn from its photographs rather than from the kit's
 generic shapes (`truckGranite.ts`, switched on by `CabSpec.granite` and `BodySpec.usDumpBin`;
 every other design builds byte-identical). It is a Granite GU 6x4 dump truck with the 2008
 face, measured on the left-side photograph in `assets/mack-granite-dump/` at about 170 px/m
@@ -411,22 +418,55 @@ Caterpillar 797F 15.1 x 10.1 x 8.2 m, the Berliet T100 13.6 m long; the road tra
 each truck to its spec instead (`test/worldTrucks.test.ts`). The game needs a size class for
 them (the spec's open risk).
 
-### A design's own drawing
-
-Two optional hooks let a design draw what the kit's generic parts cannot, in its own module, while
-the kit still lays out the truck, its parts, rig and low detail (every other design is unchanged):
-
-- `CabSpec.ownFace(k, at)` (a cab-over only): called in place of the kit's grille, head lamps,
-  bumper, sun visor and mirrors, with the shell's levels, its front, back, bottom, half width and the
-  cab's placement (`OwnFaceAt`); the kit still draws the shell, windscreen, side glass, steps,
-  fenders and roof equipment.
-- `TruckSpec.ownFittings.truck(k, at)` and `.trailer(k, at)`: called in the truck's part after its
-  chassis and body, and in each trailer's part after the trailer (`OwnFittingsAt`: the unit's x
-  frame, hinge, the drawn cab, tyre radius and track, the trailer's spec).
-
-Masses drawn with `Kit.mass`/`keep` there join the low detail like the kit's own.
-
 ## Detailed designs
+
+- **Volvo FMX Tipper** (`worldTruckVolvoFmx.ts`, detail pass): the current FMX (2013 on) day cab
+  measured on `assets/volvo-fmx-tipper/` - the face (from the head-on photo, scaled on the 2.49 m
+  cab): the shell from 1.30 m (over the front wheels' sweep) leaning 5 cm back to the windscreen's
+  foot at 2.17 m, the screen raked 0.25 m to its head at 2.93 m, roof 3.15 m, plan corners 0.25 m;
+  the black upper panel (1.74 m to the screen) with its chrome strip, the diagonal iron mark and the
+  logo, the VOLVO grille band (1.40-1.66 m) with lettering and the FMX badge; the lower front of
+  cab-coloured lamp corners (0.84-1.34 m) with the tall head lamps behind four-bar guards and the
+  black lower grille, the three-piece steel bumper (0.53-0.88 m) with tow eye, fog lamps and the
+  silver skid plate; the steps ahead of the front wheel under a cab-coloured door corner (the 2.Gen
+  side photo), the thick black arch flares, the door and window outline (cab back 0.35 m behind
+  the front axle), the black sun visor with its orange stripe, the main and wide-angle mirrors and
+  the kerb mirror, two beacons. The chassis: two steered axles 1.9 m apart, the bogie 1.37 m (the
+  460 8x4 photo), the fuel and AdBlue tanks on the left, the battery box on the right, the stack
+  behind the cab's right corner; rims in the cab's blue (the 20200507 photo). The half-pipe bin
+(the 420, 460 and gravel photos): a U section swept along the truck, 2.45 m over the top rails and
+1.15 m deep (floor 1.45 m, rails 2.60 m), its 1.2 m flat bottom curving up into the sides, the rear
+end raked 0.35 m; the straight top rail with a reflective strip, the headboard rising 0.5 m into a
+cab protector, the tailgate following the U, the ram; its five bulk heaps are the kit tipper's load
+parts (`heap`, coal, iron ore, grain, stone, sand) with a section fitted 3 cm inside the U. The
+door window reaches back to the B-pillar, 0.12 m short of the cab's back. 4,098 triangles with the
+largest heap (2,746 before); the low detail 98 (100).
+
+- **`veh-iveco-s-way`** (`generator/ivecoSWay.ts`, `assets/iveco-s-way/`). The AS high-roof
+  cab (2.30 m, roof 3.95 m) on a 3.80 m wheelbase, the fifth wheel 4.55 m back of the nose, so
+  the curtainsider combination is 16.55 m (16.59 m over the grille and the rear door bars). Its
+  face, measured on the Edeka head-on photo (107 px/m on the 2.49 m cab): the black inverted
+  trapezoid grille from 0.44 m (1.20 m wide) up to 1.66 m (1.76 m wide) with five silver chevron
+  bars rising to its sides (the Madrid, prototype and cropped head-on photos), the slim LED head
+  lamps rising outward from beside the fourth bar round the lower corners with the indicators at
+  their outer ends, the body-coloured bumper band and the black lip with the plate, the black
+  band under the windscreen (2.00-2.72 m) and up its sides, and the black visor wedge over it
+  (to 2.98 m) leaning out ahead of the roof cap (the IMG 2022 and Nufam three-quarters). The
+  sides: the door window dipping toward the mirror, no rear quarter window, the cab-coloured
+  step fairing with its two step recesses over the kit's steps, the side deflectors from the
+  fairing up to the roof standing 0.30 m back of the cab (Nufam, Vilanova), and cab-coloured
+  skirts with a black foot between the fairing and the drive wheels. Bodies: `curtain` a
+  European curtainsider 13.6 m (white roof and front wall with its corner posts and clearance
+  lamps, the blue curtains with 23 tensioning straps a side on their buckles, the rails, the
+  marker lamps, the rear portal, two doors and four locking bars); `tank` a European
+  multi-compartment aluminium fuel tank semi-trailer 12.4 m (Stokota, Pforzheim and Polizei
+  photos: a flattened elliptical section 2.47 m wide from 1.27 to 3.20 m, raised to 1.52 m over
+  the fifth wheel for its first 3.0 m and stepping down by 3.5 m, the front 0.25 m back of the
+  trailer's front, five compartments with four bulkhead bands and a manhole dome each, the
+  walkway and the folded rails on six posts, the loading cabinets ahead of the axles and two
+  hose tubes a side over them, the rear valve box with the orange ADR plate and the outlets,
+  the ladder up the rear head); 15.36 m over everything. Triangles: 4,766 with the curtain,
+  4,940 with the tank (LOD 176 and 186; before the pass 3,018 and 3,302, LOD 166 and 176).
 
 - **Volvo FH16** (`veh-volvo-fh16`, `generator/volvoFh16.ts`): the current FH (2021 on), FH16
   Globetrotter XL cab (2.49 x 2.3 m, roof 3.98 m, windscreen 2.22-3.12 m) on a 6x4 tractor

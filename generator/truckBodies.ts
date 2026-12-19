@@ -865,6 +865,8 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
     k.blk("chassis", u.pivot[0] - 0.85, u.pivot[0] - 0.65, yb, b.floor - 0.004, -0.1, 0.1);
     k.rod("chassis", [u.pivot[0] - 0.75, yb, 0], [u.ox - bunk + 0.3, yb, 0], 0.08, 8);
     k.blk("chassis", u.ox - bunk - 0.4, u.ox - bunk + 0.4, axleY(r) + 0.1, b.floor - 0.2, -0.45, 0.45);
+  } else if (t.trailerOwnBody) {
+    t.trailerOwnBody(k, b, { ox: u.ox, rear: u.rear, frame: frameTop, wheel: r, tyre: g.w, axles: t.axles.map((a) => u.ox - a.at) });
   } else {
     const d = drawBody(k, b, p, t);
     if (d) d.draw();
