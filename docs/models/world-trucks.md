@@ -35,7 +35,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-daf-cf-refuse` | DAF CF Refuse Truck | cabover, 6x2 | livery: white, green | 9.10 x 3.21 x 3.52 | 2001 / 10 GOOD | 1,946 |
 | `veh-iveco-s-way` | Iveco S-Way | cabover, 4x2, semi | body: curtain, tank | 16.60 x 3.21 x 4.00 | 2019 / 25 GOOD | 3,018 |
 | `veh-iveco-turbostar` | Iveco TurboStar | cabover, 6x2, semi | body: box, curtain | 16.50 x 3.12 x 4.00 | 1984 / 24 GOOD | 3,126 |
-| `veh-iveco-daily` | Iveco Daily | van, 4x2 | body: van, dropside | 5.68 x 2.36 x 2.70 | 1978 / 1 GOOD | 1,614 |
+| `veh-iveco-daily` | Iveco Daily | van (own shell), 4x2 | body: van, dropside | 6.13 x 2.48 x 2.68 | 1978 / 1 GOOD | 3,938 |
 | `veh-fiat-682` | Fiat 682 | bonnet/round, 4x2 | body: dropside, tank | 9.00 x 2.84 x 2.64 | 1952 / 9 GOOD | 1,874 |
 | `veh-renault-t` | Renault Trucks T | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.21 x 4.00 | 2013 / 25 GOOD | 3,018 |
 | `veh-renault-magnum` | Renault Magnum | cabover, 4x2, semi | body: curtain, reefer | 16.60 x 3.21 x 4.04 | 1990 / 24 GOOD | 3,030 |
@@ -123,6 +123,28 @@ the list does not state: `veh-lohr-car-transporter` is a generic Lohr-style car 
 semi-trailer behind a European day-cab tractor, and `veh-magirus-ladder` is a Magirus
 M32-class ladder on a generic crew cab.
 
+**The Iveco Daily** (`generator/ivecoDaily.ts`) is the sixth generation (2014) 35S13 MWB and
+is drawn by its own shell on the van cab's `dailyShell` hook, not the generic `vanCab`. The
+`van` (default, the parcel and post van: 5.99 m, 3.52 m wheelbase, the H2 high roof at
+2.65 m, single 225/65 R16 rear tyres) is lofted between levels of a plan with big rounded
+front corners: the upright face, the bonnet's front edge at 1.32 m, its slope to the
+windscreen's foot (1.52 m, 0.92 m behind the nose), the windscreen raked 0.55 m to 2.06 m and
+the high roof's cap rising another 0.6 m behind it. Laid on that surface a centimetre proud
+(`skin`): the black upper grille with its smile and its ends under the lamps, the swept head
+lamps (chrome reflectors, two lamp units, the indicator at the tip running back along the
+wing), the badge, the windscreen wrapping into the corners in its black surround. Below: the
+white panel under the grille and the black bumper wrapping round to the arches with its
+lower grille, fog lamp pods and day-running strips. The sides carry the black lower band to
+0.86 m, wide black arch flares, the cab door's window with its black frame and front
+quarter, the tall black mirrors on two arms, the sliding door (to 3.5 m) and its rail cover,
+the pressed panels' beads; the rear the two doors with their pressings, the tall pillar lamp
+clusters, the third brake lamp and the stepped bumper. The `dropside` is the single-cab
+chassis cab (back wall 2.40 m behind the nose, roof 2.30 m, a small rear window), 3.45 m
+wheelbase, the frame rails behind the cab and an aluminium dropside body 3.7 m long with a
+headboard to 2.02 m (3,354 triangles). Modelled from the four photographs in
+`assets/iveco-daily/` (the 35S13 side three-quarter and the Mk6 front for the face and sides,
+a facelift van's rear for the doors and lamps, the 35-150 chassis cab for the dropside's cab).
+
 ## The kit
 
 A truck is a `TruckSpec` (`truckKit.ts`): its `livery` (colours by role: cab, cab2, body,
@@ -152,8 +174,9 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
   and lamps on it, fenders arched over the wheels, the bumper; the cab box behind, a US
   sleeper (raised and faired in when taller), chrome stacks and air cleaners. A `bonnet`
   (historic) has round fenders with the lamps on them and running boards.
-- **van**: bonnet, windscreen and box in one shell, cut round both axles' arches (Iveco
-  Daily, Ford Transit, the corrugated Citroen H).
+- **van**: bonnet, windscreen and box in one shell, cut round both axles' arches (Ford
+  Transit, the corrugated Citroen H). A van may draw its own shell instead (`dailyShell`: the
+  Iveco Daily's, which draws its tail too, so the chassis adds no van tail).
 - **mining**: the deck across the front over the radiator, its handrails and the diagonal
   stair, the cab on the deck's left, the bumper; the dump body's canopy reaches over it.
 

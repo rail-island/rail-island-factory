@@ -785,6 +785,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-iveco-daily": [
     { title: "Wikipedia: Iveco Daily", url: "https://en.wikipedia.org/wiki/Iveco_Daily" },
     { title: "Wikimedia Commons: 2014 Iveco Daily 35 S13 MWB 2.3.jpg", url: "https://commons.wikimedia.org/wiki/File:2014_Iveco_Daily_35_S13_MWB_2.3.jpg" },
+    { title: "Wikimedia Commons: Iveco Daily Mk6.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Daily_Mk6.jpg" },
+    { title: "Wikimedia Commons: 2020 Iveco Daily Hi-Matic 2.3 Rear.jpg", url: "https://commons.wikimedia.org/wiki/File:2020_Iveco_Daily_Hi-Matic_2.3_Rear.jpg" },
+    { title: "Wikimedia Commons: Iveco Daily 35-150, Gliwice 2017.06.25.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Daily_35-150,_Gliwice_2017.06.25.jpg" },
   ],
   "proc-vehicle-iveco-s-way": [
     { title: "Wikipedia: Iveco S-Way", url: "https://en.wikipedia.org/wiki/Iveco_S-Way" },

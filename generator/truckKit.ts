@@ -93,6 +93,12 @@ export interface CabSpec {
   deck?: { y: number; to: number };
   /** A van's corrugated sides: the ribs' pitch. */
   ribs?: number;
+  /**
+   * A van's own shell, drawn in place of the kit's `vanCab` (the Iveco Daily's,
+   * ivecoDaily.ts): it draws the whole cab or van body, its face and its tail;
+   * the chassis then draws no van tail of its own.
+   */
+  dailyShell?: (k: Kit, c: CabSpec, p: CabPlace, rearAxle: number | null) => CabResult;
 }
 
 export interface AxleSpec {
