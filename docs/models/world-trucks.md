@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/typeHVan.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -40,7 +40,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-renault-t` | Renault Trucks T | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.21 x 4.00 | 2013 / 25 GOOD | 3,018 |
 | `veh-renault-magnum` | Renault Magnum | cabover, 4x2, semi | body: curtain, reefer | 16.60 x 3.21 x 4.04 | 1990 / 24 GOOD | 3,030 |
 | `veh-berliet-t100` | Berliet T100 | hood/square, 6x6 | - | 13.40 x 5.04 x 5.10 | 1957 / 50 COAL | 2,396 |
-| `veh-citroen-h-van` | Citroen H Van | van, 4x2 | colour: grey, red, blue | 4.20 x 2.35 x 2.35 | 1947 / 1 GOOD | 2,082 |
+| `veh-citroen-h-van` | Citroen H Van | van (Type H shell), 4x2 | colour: grey, red, blue | 4.26 x 2.53 x 2.22 | 1947 / 1 GOOD | 4,071 |
 | `veh-pegaso-comet` | Pegaso Comet | cabover, 4x2 | body: dropside, box | 7.30 x 2.84 x 2.79 | 1964 / 8 GOOD | 1,698 |
 | `veh-tatra-148` | Tatra 148 | hood/round, 6x6 | body: tipper, dropside | 8.30 x 2.94 x 2.89 | 1969 / 14 COAL | 2,540 |
 | `veh-tatra-815` | Tatra 815 | cabover, 8x8 | body: tipper, crane | 9.60 x 3.22 x 3.24 | 1983 / 20 COAL | 2,794 |
@@ -153,7 +153,26 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
   sleeper (raised and faired in when taller), chrome stacks and air cleaners. A `bonnet`
   (historic) has round fenders with the lamps on them and running boards.
 - **van**: bonnet, windscreen and box in one shell, cut round both axles' arches (Iveco
-  Daily, Ford Transit, the corrugated Citroen H).
+  Daily, Ford Transit). A van may name a shell of its own instead (`vanShell`):
+  - `typeH` (`typeHVan.ts`, the Citroen H Van): measured on the side-on photograph
+    (247 px/m from the 2.53 m wheelbase) and checked against the front three-quarter, right
+    side and rear photographs in `assets/citroen-h-van/`. A loft of levels whose plan has a
+    flat face and corners that run from straight (the bonnet's raked cheeks, 0.24-0.40 m deep
+    from the 0.72 m wide grille shell to the full 1.99 m) to quarter ellipses (the cab's
+    corners, the roof's dome reaching back from the brow over the windscreen to full height at
+    the B-pillar). The face: the upright grille shell (u 0.13, 0.44-1.35 m) with its slats,
+    centre bar and double chevron, two vents and the plate; the cheeks' horizontal ribs, their
+    two top vents and the round head lamps standing forward of them; the wings flaring 3 cm
+    out of the side round the front wheels with a stone guard and the indicators; a tube
+    bumper on brackets at 0.36 m. The one-piece windscreen (1.36-1.88 m, 0.14 m rake) in its
+    rubber, wipers, chrome mirrors on arms. The sides: the rear-hinged cab doors with their
+    raked front edge, rounded windows, ribs, handle and hinges; the belt crease at 1.30-1.36 m
+    over two rows of horizontal ribs (0.066 m pitch) split by the seam at 0.91 m, the smooth
+    upper panel, the gutter; the sliding door on the right, ribbed full height; the lockers'
+    seams on the left; the arches' lips. The rear: the tailgate over the two ribbed doors.
+    Front-wheel drive (the front axle driven), 0.70 m tyres, the floor-low sill at 0.28 m.
+    The kit's van tail lamps and rear bumper are kept (the real lamps are round, on the
+    corner pillars).
 - **mining**: the deck across the front over the radiator, its handrails and the diagonal
   stair, the cab on the deck's left, the bumper; the dump body's canopy reaches over it.
 

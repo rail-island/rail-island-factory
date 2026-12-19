@@ -21,6 +21,7 @@ import {
   type AxleSpec, type BodySpec, type CabPlace, type CabResult, type ChassisSpec, type TrailerSpec, type TruckSpec,
 } from "./truckKit.ts";
 import { loadPart, type Step } from "./loadPart.ts";
+import { typeHVanCab } from "./typeHVan.ts";
 
 // ---------------------------------------------------------------------------
 // the layout: where every unit of the chain stands
@@ -928,7 +929,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   k.m.part("truck", [0, 0, 0], () => {
     k.sec = 0;
     cab = s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
-      : s.cab.kind === "van" ? vanCab(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
+      : s.cab.kind === "van" ? (s.cab.vanShell === "typeH" ? typeHVanCab : vanCab)(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)
           : hoodCab(k, s.cab, place);
     const hasTrailer = (s.trailers?.length ?? 0) > 0;

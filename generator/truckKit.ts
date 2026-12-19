@@ -93,6 +93,8 @@ export interface CabSpec {
   deck?: { y: number; to: number };
   /** A van's corrugated sides: the ribs' pitch. */
   ribs?: number;
+  /** A van drawn by its own shell instead of the kit's generic van (typeHVan.ts: the Citroen Type H). */
+  vanShell?: "typeH";
 }
 
 export interface AxleSpec {
