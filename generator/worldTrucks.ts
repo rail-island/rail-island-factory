@@ -11,6 +11,7 @@ import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, t
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
 import { dailyShell } from "./ivecoDaily.ts";
+import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
 import { transitMk1Shell } from "./fordTransitMk1.ts";
 import { fh16Face, fh16Tractor, fh16Trailer } from "./volvoFh16.ts";
@@ -615,11 +616,20 @@ export function lohrCarTransporterLod(): MeshBuilder { return lodOf(lohrCarTrans
 
 export const PETERBILT_379_PARAMS = bodyParam(DRY_VAN, FLATBED);
 export function peterbilt379Spec(p?: ParamValues): TruckSpec {
-  return tractor(usHood("square", { hood: { length: 2.25 }, sleeperLen: 1.6, sleeperTop: 3.2, cleaners: true }), usTrailer(pick(PETERBILT_379_PARAMS, p)),
-    { cab: "#7a1420", body: "#e9eaec", rim: "#d8dbe0" }, { axles: "6x4", front: 0.95, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  // the extended hood's 127 in (3.23 m) bumper to back of cab: the cowl 2.03 m back (where the fender ends), a 1.2 m cab, the 63 in sleeper;
+  // the narrow cab, the split windscreen, the set-forward axle 1.28 m back; drawn by peterbilt379.ts
+  const cab = usHood("square", {
+    hood: { length: 1.85, top: 2.05, hw: 0.555 }, length: 1.2, width: 2.15, floor: 1.22, top: 2.92, screen: [2.1, 2.58], rake: 0.08, corner: 0.1,
+    sleeperLen: 1.6, sleeperTop: 3.45, cleaners: true, visor: true, split: true, lamps: "rect", cabDrawer: peterbilt379Cab,
+  });
+  const trailer = usTrailer(pick(PETERBILT_379_PARAMS, p));
+  trailer.trailerExtras = peterbilt379Trailer;
+  return tractor(cab, trailer, { cab: "#7a1420", body: "#e9eaec", rim: "#d8dbe0" },
+    { axles: "6x4", front: 1.28, wheel: 0.52, frameY: 1.05, tanks: "round", chassis: { track: 1.22 } });
 }
 export function peterbilt379(p?: ParamValues): MeshBuilder { return buildTruck(peterbilt379Spec(p)); }
-export function peterbilt379Lod(p?: ParamValues): MeshBuilder { return lodOf(peterbilt379Spec(p)); }
+// its many kept masses fill the low detail's 200 triangles: leave room for the flatbed's second load's mass, counted with the first
+export function peterbilt379Lod(p?: ParamValues): MeshBuilder { return buildTruckLod(peterbilt379Spec(p), 188); }
 
 export const PETERBILT_579_PARAMS = bodyParam(DRY_VAN, REEFER);
 export function peterbilt579Spec(p?: ParamValues): TruckSpec {

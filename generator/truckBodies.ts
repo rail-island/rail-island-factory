@@ -900,6 +900,7 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
   if (t.hitch !== undefined) k.blk("chassis", x0 - 0.2, x0 + 0.1, t.hitch - 0.12, t.hitch + 0.12, -0.18, 0.18);
   if (!pole) rearEnd(k, x0, 1.25, Math.max(0.45, Math.min(0.6, (t.frame ?? frameTop) - 0.45)));
   s.photoDraw?.trailer?.(k, t, { ox: u.ox, rear: u.rear, frameTop, pivot: u.pivot });
+  t.trailerExtras?.(k, t, { ox: u.ox, rear: x0, frameTop });
   void last;
   void s;
 }
@@ -960,6 +961,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   k.m.part("truck", [0, 0, 0], () => {
     k.sec = 0;
     cab = s.ownCab ? s.ownCab(k, s.cab, place) : s.photoDraw?.cab ? s.photoDraw.cab(k, s.cab, place)
+      : s.cab.cabDrawer ? s.cab.cabDrawer(k, s.cab, place)
       : s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
       : s.cab.kind === "van" ? (s.cab.typeHShell ? typeHVanCab : s.cab.dailyShell ?? s.cab.transitShell ?? vanCab)(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)

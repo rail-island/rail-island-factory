@@ -1191,6 +1191,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-peterbilt-379": [
     { title: "Wikipedia: Peterbilt 379", url: "https://en.wikipedia.org/wiki/Peterbilt_379" },
     { title: "Wikimedia Commons: 2003 Peterbilt 379.jpeg", url: "https://commons.wikimedia.org/wiki/File:2003_Peterbilt_379.jpeg" },
+    { title: "Wikimedia Commons: 2000 Peterbilt 379.jpg", url: "https://commons.wikimedia.org/wiki/File:2000_Peterbilt_379.jpg" },
+    { title: "Wikimedia Commons: Green Peterbilt 379.jpg", url: "https://commons.wikimedia.org/wiki/File:Green_Peterbilt_379.jpg" },
+    { title: "Wikimedia Commons: 1993 Peterbilt 379 sleeper cab, 08-07-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:1993_Peterbilt_379_sleeper_cab,_08-07-2022.jpg" },
+    { title: "Wikimedia Commons: Flat bed trailer.jpg", url: "https://commons.wikimedia.org/wiki/File:Flat_bed_trailer.jpg" },
   ],
   "proc-vehicle-peterbilt-579": [
     { title: "Wikimedia Commons: U.S. NNSA Armored Peterbilt 579 hauling Safeguards Transporter.jpg", url: "https://commons.wikimedia.org/wiki/File:U.S._NNSA_Armored_Peterbilt_579_hauling_Safeguards_Transporter.jpg" },
