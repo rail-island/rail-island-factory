@@ -188,6 +188,7 @@
     "proc-vehicle-cr-crh2e": 857,
     "proc-vehicle-cr-crh2g": 869,
     "proc-vehicle-cr-crh380a": 308,
+    "proc-vehicle-cr-crh380am": 903,
     "proc-vehicle-cr-crh380b": 855,
     "proc-vehicle-cr-crh380cl": 866,
     "proc-vehicle-cr-crh380d": 856,
@@ -1985,6 +1986,21 @@
       "proc-vehicle-cr-crh380a?unit=middleCar": {
         "id": 9692,
         "size": 8
+      },
+      "proc-vehicle-cr-crh380am?": {
+        "id": 285,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cr-crh380am?formation=6 cars": {
+        "id": 293,
+        "size": 24,
+        "page": 2
+      },
+      "proc-vehicle-cr-crh380am?unit=middleCar": {
+        "id": 289,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-cr-crh380b?": {
         "id": 10776,

@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
-**Covers** - how nine more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, and the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star" - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -348,3 +348,31 @@ trailers and the power car turned. Unit values `endCar` "Power car" (the default
   (estimated); a train its cars added up, 9,600 kW. Seats: 80 a trailer (726 in nine).
 - **Not drawn.** The Chinese characters of the logo, the trailers' own numbers (the kit's number would fall
   on the window row), the bar car's and the first-class cars' differences.
+
+## The CRH380AM
+
+`generator/cnCrh380am.ts` (`proc-vehicle-cr-crh380am`), from the photographs in `assets/cr-crh380am/`
+(SOURCES.md): the CRH380AM-0204, built in Qingdao in December 2011 as the CIT500 "higher speed test
+train" for research into 500 km/h, now a high-speed inspection train. It is drawn on the CRH380A's body
+([china-units.md](china-units.md), "The CRH380A's body") - the same cars, doors, windows, bogies and cab
+face kit - with its own lead nose and livery:
+
+- **Nose.** The depth is a solid of its own (`a380mDepth`), the CRH380A's construction with other tables:
+  a wide, blunt duck bill at the tip (a rounded oblong seen head on, boxy superellipse powers, its face
+  near upright over the first metre, 0.36 - 1.5 m high), its crease the coupler cover's seam 1 m behind the
+  tip; a long, low hood behind it rising in a concave line to the crown at the 12 m join; the canopy with
+  its dark oval and windscreen set 1.8 m further back than the CRH380A's. `test/cnCrh380amNose.test.ts`
+  holds the bill blunt (wider than tall, at least 0.65 m half width and 0.6 m high 0.25 m behind the tip),
+  with no neck behind it, and silver to the tip.
+- **Livery.** Silver (metallic), the dark grey window band and the blue stripe of today's photographs
+  (2020 - 2026). On the nose the band runs down the flank as a wedge to a point at the bill's upper
+  corner, 2 m behind the tip, and the blue stripe follows 0.12 m under it to its own point at the bill.
+  The material names stay the CRH380A's (`white` is the silver).
+- **Train.** Six cars, every one motored (6M0T, 22,800 kW: 3,800 kW a car), 500 km/h; two pantographs,
+  on the second and fourth cars, only the rear one raised; no pantograph shields.
+- **Seats.** A test and inspection train carries no passengers; the capacity table seats it as the
+  CRH380A body it is built on, so it can run in service in the game.
+- **Not drawn yet.** The real train's rear end car wears a second, different nose (a long, pointed
+  "sword" nose with no bill): the series kit draws one cab face at both ends, so both ends carry the lead
+  nose.
+
