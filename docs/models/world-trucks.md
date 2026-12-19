@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -71,7 +71,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-lohr-car-transporter` | Car Transporter | cabover, 4x2, semi | - (the cars a hidden load part) | 16.20 x 3.21 x 4.09 | 2010 / 12 GOOD | 3,382 |
 | `veh-peterbilt-379` | Peterbilt 379 | hood/square, 6x4, semi | body: dryVan, flatbed | 22.58 x 3.16 x 4.10 | 1987 / 20 GOOD | 3,708 |
 | `veh-peterbilt-579` | Peterbilt 579 | hood/aero, 6x4, semi | body: dryVan, reefer | 22.48 x 3.16 x 4.10 | 2012 / 20 GOOD | 3,444 |
-| `veh-kenworth-w900` | Kenworth W900 | hood/square, 6x4, semi | body: dryVan, tank | 23.08 x 3.16 x 4.10 | 1961 / 20 GOOD | 3,708 |
+| `veh-kenworth-w900` | Kenworth W900 | hood/square (own: W900L), 6x4, semi | body: dryVan, tank | 22.44 x 2.72 x 4.10 | 1961 / 20 GOOD | 6,508 |
 | `veh-kenworth-t680` | Kenworth T680 | hood/aero, 6x4, semi | body: dryVan, flatbed | 22.33 x 3.16 x 4.10 | 2013 / 20 GOOD | 3,432 |
 | `veh-kenworth-k100` | Kenworth K100 | cabover, 6x4, semi | body: dryVan, tank | 17.91 x 3.16 x 4.10 | 1960 / 20 GOOD | 3,284 |
 | `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square, 6x4, drawbar | - | 22.55 x 3.27 x 3.60 | 1970 / 30 WOOD | 5,072 |
@@ -214,6 +214,44 @@ truck 40, drawbar trailers 55). The game's truck import names its nodes `truck` 
 `trailer`; a road train's `trailer2` and `trailer3` need the game to follow the chain (it
 moves an articulated bus's sections the same way).
 
+### A design's own cab or body
+
+A design that has had a detail pass from its photographs may draw its cab or a body itself,
+in place of the kit's of its kind: `CabSpec.bespokeCab(k, c, place)` returns the kit's
+`CabResult` (the back wall, the steps' end for the fuel tanks, the width the tanks reach), and
+`BodySpec.bespokeBody(k, b, place)` draws a body while its `kind` still tells the rest of the
+kit what it is (the trailer's swing radius, its cargo). `TrailerSpec.sideGuards: false` leaves a
+semi-trailer's side guards out (a US trailer has none; a skirt or hose tubes stand there). The
+low detail keeps what the design's drawing keeps (`Kit.keep`, `mass`, `pane`). Unset, every
+design draws as before.
+
+**Kenworth W900** (`kenworthW900.ts`): the long-hood W900L with a 72 in raised-roof sleeper,
+from the six photographs in `assets/kenworth-w900/` (its `SOURCES.md` gives each one's use, the
+scales and the figures). Bumper to back of cab 3.31 m (130 in), the front axle 0.85 m behind the
+bumper, wheelbase 6.6 m (260 in), the fifth wheel 7.15 m back. Modelled: the chrome bumper with
+its ends wrapped back, indicators, fog lamps and tow slots; the narrow grille (1.24 x 1.2 m) in
+its chrome surround with 13 vertical bars and the emblem rising over the crown (front photos);
+the flat-sided hood with a crowned top and its nameplate; the swept fenders round the steered
+wheels from the hood's sides out to 2.44 m, a rolled outer edge, their tails dropping behind
+the wheels (the black W900L), the twin rectangular lamps in chrome pods on their fronts and an
+amber marker on top; the tall chrome air cleaners on the cowl with their bands and intakes; the
+cab 2.08 m wide with its split flat windscreen, drop visor with five cab lamps, air horns, door
+seams, window and handle, chrome sill strip; the West Coast mirrors on two arms with a spot
+mirror; chrome step boxes with two treads; the sleeper rising 0.5 m over the cab's roof, its
+tall window with cut corners and luggage door; the twin stacks at the cab's back corners with
+perforated heat shields, their tops cut back. The kit's chassis adds the frame, the round
+chrome fuel tanks under the sleeper and the drive tandem. The **dry van** (default) is a 53 ft
+sheet-and-post van: 25 logistic posts a side, top and bottom rails with DOT tape, side markers,
+aero skirts in place of the side guards, the front wall's caps, two rear doors with hinges,
+four locking bars and the ICC guard's posts. The **tank** is a 42 ft DOT 406 petroleum trailer
+(the Loves and Haycock photographs): an elliptical barrel 2.44 x 1.9 m with dished heads and
+four compartments, the walkway with a manhole a compartment, low rollover rails and the
+fold-down hand rail, the rear ladder, side rails along the barrel's lower edge with their red and
+white tape, hose tubes either side, the valve cabinet on the left, the belly's product
+manifold, saddles front and rear. Triangles: dry van 6,508, tank 6,984 (the draft's 3,708 and
+4,290); the low detail 196 each, the tank as three stacked masses. The livery stays the draft's
+black; makers' lettering is left out.
+
 ### The low detail
 
 `buildTruckLod` draws the masses the full model keeps (`Kit.keep`/`mass`: the shells' bounds,
@@ -250,7 +288,7 @@ them (the spec's open risk).
 ## Deviations
 
 - Cab shapes are generic per kind: a design is its sizes, axles, colours and kit options, not a
-  surface traced from photographs; makers' badges, lettering and liveries' logos are left out.
+  surface traced from photographs (the designs with their own cab, above, aside); makers' badges, lettering and liveries' logos are left out.
 - Doors open nowhere; cabs have no interiors.
 - Drawbar trailers and road train dollies have one hinge each, not two (above).
 - The mobile crane's boom and the turntable ladder are parts (`boom`, `ladder`) the game may

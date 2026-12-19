@@ -11,6 +11,7 @@ import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, t
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
+import { w900Cab, w900DryVan, w900Tank } from "./kenworthW900.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
@@ -590,9 +591,19 @@ export function peterbilt579(p?: ParamValues): MeshBuilder { return buildTruck(p
 export function peterbilt579Lod(p?: ParamValues): MeshBuilder { return lodOf(peterbilt579Spec(p)); }
 
 export const W900_PARAMS = bodyParam(DRY_VAN, TANK);
+/**
+ * The long-hood W900L with a 72 in raised-roof sleeper (kenworthW900.ts draws its cab and
+ * both trailers): 130 in bumper to back of cab, 260 in wheelbase; a 53 ft dry van or a
+ * 42 ft petroleum tank on a tandem.
+ */
 export function kenworthW900Spec(p?: ParamValues): TruckSpec {
-  return tractor(usHood("square", { hood: { length: 2.35, top: 1.85, hw: 0.58 }, sleeperLen: 2.0, sleeperTop: 3.6, cleaners: true }), usTrailer(pick(W900_PARAMS, p)),
-    { cab: "#151719", cab2: "#c2a14a", body: "#d7dade", rim: "#d8dbe0" }, { axles: "6x4", front: 1.0, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  const cab = usHood("square", { width: 2.44, length: 1.15, floor: 1.24, top: 2.96, screen: [2.04, 2.62], hood: { length: 2.0, top: 2.03, hw: 0.6 }, sleeperLen: 1.82, sleeperTop: 3.45, cleaners: true, bespokeCab: w900Cab });
+  const kind = pick(W900_PARAMS, p);
+  const trailer: TrailerSpec = kind === "tank"
+    ? { ...usSemi("tank", { length: 12.8 }), sideGuards: false, body: body("tank", 0.3, 12.65, 1.3, 3.2, { hw: 1.22, round: false, bespokeBody: w900Tank }) }
+    : { ...usSemi("box"), sideGuards: false, body: body("box", 0, 16.15, 1.36, 4.1, { hw: 1.29, bespokeBody: w900DryVan }) };
+  return tractor(cab, trailer, { cab: "#151719", cab2: "#c2a14a", body: "#e4e6e9", body2: "#b9bec5", rim: "#e2e5e9" },
+    { axles: "6x4", front: 0.85, wheel: 0.52, frameY: 1.05, tanks: "round" });
 }
 export function kenworthW900(p?: ParamValues): MeshBuilder { return buildTruck(kenworthW900Spec(p)); }
 export function kenworthW900Lod(p?: ParamValues): MeshBuilder { return lodOf(kenworthW900Spec(p)); }

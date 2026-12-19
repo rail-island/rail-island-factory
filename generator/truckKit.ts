@@ -17,6 +17,7 @@ import type { Vec3 } from "./meshCore.ts";
 import { arc, block, plate } from "./vehicleParts.ts";
 import { LOAD_PALETTE } from "./loadKit.ts";
 import { itemLoadPart, loadPart, type Step } from "./loadPart.ts";
+import type { BodyPlace } from "./truckBodies.ts";
 
 // ---------------------------------------------------------------------------
 // the spec
@@ -93,6 +94,12 @@ export interface CabSpec {
   deck?: { y: number; to: number };
   /** A van's corrugated sides: the ribs' pitch. */
   ribs?: number;
+  /**
+   * A design's own cab drawing in place of the kit's cab of `kind` (the Kenworth W900's
+   * long hood, kenworthW900.ts): drawn in the truck's part with the kit's place, it
+   * returns what the kit's cab would. Unset, the kit draws the cab of `kind`.
+   */
+  bespokeCab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
 }
 
 export interface AxleSpec {
@@ -146,6 +153,12 @@ export interface BodySpec {
   load?: "cars" | "machine" | "gravel" | "none";
   /** A tank's cross-section: round, or elliptical (wider than tall). */
   round?: boolean;
+  /**
+   * A design's own body drawing in place of the kit's body of `kind` (the Kenworth W900's
+   * US dry van and petroleum tank, kenworthW900.ts); `kind` still says what it is to the
+   * rest of the kit (the trailer's swing, its cargo). Unset, the kit draws the body of `kind`.
+   */
+  bespokeBody?: (k: Kit, b: BodySpec, p: BodyPlace) => void;
 }
 
 /**
@@ -173,6 +186,8 @@ export interface TrailerSpec {
   /** The landing gear, metres back of the front (a semi). */
   legs?: number;
   wheels?: ChassisSpec["wheels"];
+  /** A semi-trailer without the kit's side guards between its landing gear and axles (false); drawn by default. */
+  sideGuards?: boolean;
 }
 
 export interface TruckSpec {
