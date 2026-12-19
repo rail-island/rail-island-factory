@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -63,7 +63,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-bedford-tk` | Bedford TK | cabover, 4x2 | body: dropside, box | 7.00 x 2.74 x 2.49 | 1960 / 5 GOOD | 1,698 |
 | `veh-aec-mammoth-major` | AEC Mammoth Major | bonnet/square, 8x4 | body: dropside, tanker | 9.10 x 2.79 x 2.64 | 1948 / 15 GOOD | 2,568 |
 | `veh-scammell-contractor` | Scammell Contractor | hood/square, 6x4, semi | - | 18.80 x 3.32 x 3.77 | 1964 / 100 STEL | 4,052 |
-| `veh-ford-transit-mk1` | Ford Transit Mk1 | van, 4x2 | colour: white, red, blue | 4.40 x 2.33 x 2.00 | 1965 / 1 GOOD | 1,506 |
+| `veh-ford-transit-mk1` | Ford Transit Mk1 | van (own shell), 4x2 | colour: white, red, blue | 4.43 x 2.24 x 1.99 | 1965 / 1 GOOD | 3,930 |
 | `veh-dennis-fire-engine` | Dennis Sabre Fire Engine | cabover, 4x2 | - | 8.40 x 3.17 x 3.15 | 1995 / 0 GOOD | 2,094 |
 | `veh-magirus-ladder` | Magirus Turntable Ladder | cabover, 6x2 | - | 10.00 x 3.22 x 3.60 | 2010 / 0 GOOD | 2,200 |
 | `veh-rosenbauer-panther` | Rosenbauer Panther | cabover, 6x6 | - | 12.00 x 3.72 x 3.97 | 2005 / 0 GOOD | 2,386 |
@@ -175,8 +175,34 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
   sleeper (raised and faired in when taller), chrome stacks and air cleaners. A `bonnet`
   (historic) has round fenders with the lamps on them and running boards.
 - **van**: bonnet, windscreen and box in one shell, cut round both axles' arches (Ford
-  Transit, the corrugated Citroen H). A van may draw its own shell instead (`dailyShell`: the
-  Iveco Daily's, which draws its tail too, so the chassis adds no van tail).
+  Transit, the corrugated Citroen H). A van may draw its own shell instead (see "A design's
+  own drawing" below): `dailyShell` (the Iveco Daily's, which draws its tail too, so the
+  chassis adds no van tail) or `transitShell` (the Ford Transit Mk1's, given the same place
+  and returning the same result; it sets `drewOwnBody` on the result as it draws its arches
+  and tail itself, so the chassis adds no mudguards and no tail).
+
+#### The Ford Transit Mk1
+
+The short-wheelbase panel van at its published size - 4.43 m over the bumpers, 2.69 m
+wheelbase, 1.97 m wide (2.24 m over the wing mirrors), 1.99 m high, 0.63 m tyres - measured
+on the four photographs in `assets/ford-transit-mk1/` (the side photo at about 241 px/m from
+its 4.43 m length; the arch radius, belt, bonnet, windscreen and door from it). Its own shell:
+the upright face from the sill to the bonnet's edge at 1.03 m, the short bonnet rising 0.67 m
+back to the windscreen's foot at 1.33 m, the windscreen raked 0.44 m back to 1.86 m and
+wrapped round its corners, the roof rounded in front and behind; the lower body cut round
+round wheel arches (a 9-piece crown and a lip each). The face from the 1966 camper's front
+photo: the head lamps in body-coloured pods at the very corners (chrome rings), the dark band
+under the bonnet's edge with the chrome FORD letters drawn in strokes, the silver grille with
+five dark slots and its uprights wrapping round the corners under the lamps, the round
+indicators in it, the chrome bumper round the corners with the plate. The sides: the cab
+doors with their windows and quarter-light posts, the door seams (the front edge rising from
+the arch), the belt crease the whole length, the swage between the arches, the drip rails;
+blank panel sides with the nearside (left) load door. The rear from the 1966 camper's rear
+photo: the twin doors with their windows, the tall tail lamps on the corners (indicator over
+the tail lamp, in a housing) with the reflectors, the split chrome bumper round the corners
+with the plate between, the tail pipe. Wing mirrors on stalks. The colour changes only the
+paint; the low detail keeps the lower body round the arches, the body to the belt, the
+bonnet, the cab and van box with its windscreen, the grille and both bumpers.
 - **mining**: the deck across the front over the radiator, its handrails and the diagonal
   stair, the cab on the deck's left, the bumper; the dump body's canopy reaches over it.
 
@@ -207,7 +233,7 @@ cars a hidden `goods` load part on the lower deck, stepped a car a step, the low
 is a part), `sweeper`, `plough` (front blade), `lowLoader` (gooseneck, well deck, an
 excavator as `load: machine`, part of the model: no commodity), `artBox` (painted panels and lamps), `van`/`none`.
 
-### A design's own cab or body
+### A design's own drawing
 
 A spec may draw its own cab or truck body with the kit's primitives: `ownCab(k, cab, place)`
 replaces the kit's cab of `cab.kind` (returning the same `CabResult`), `ownBody(k, body, place)`
@@ -302,7 +328,8 @@ them (the spec's open risk).
 ## Deviations
 
 - Cab shapes are generic per kind: a design is its sizes, axles, colours and kit options, not a
-  surface traced from photographs; makers' badges, lettering and liveries' logos are left out.
+  surface traced from photographs (the Ford Transit Mk1's own shell aside); makers' badges,
+  lettering and liveries' logos are left out (but the Transit's FORD letters).
 - Doors open nowhere; cabs have no interiors.
 - Drawbar trailers and road train dollies have one hinge each, not two (above).
 - The mobile crane's boom and the turntable ladder are parts (`boom`, `ladder`) the game may

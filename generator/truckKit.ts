@@ -99,6 +99,12 @@ export interface CabSpec {
    * the chassis then draws no van tail of its own.
    */
   dailyShell?: (k: Kit, c: CabSpec, p: CabPlace, rearAxle: number | null) => CabResult;
+  /**
+   * A van drawn by its own shell builder instead of the kit's `vanCab` (the Ford
+   * Transit Mk1, fordTransitMk1.ts): it gets the same place and returns the same
+   * result; set `drewOwnBody` on the result when it draws its arches and tail itself.
+   */
+  transitShell?: (k: Kit, c: CabSpec, p: CabPlace, rearAxle: number | null) => CabResult;
 }
 
 export interface AxleSpec {
@@ -511,6 +517,8 @@ export interface CabResult {
   steps: number;
   /** The x of the roof's front edge (a painted truck's crown stands there). */
   roof: number;
+  /** A van's own shell (`CabSpec.transitShell`) drew its wheel arches and its tail: the chassis adds no mudguards and no tail. */
+  drewOwnBody?: boolean;
 }
 
 /** The bumper: its depth and the lamps' height range on its face. */
