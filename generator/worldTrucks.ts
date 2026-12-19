@@ -295,8 +295,9 @@ export const CITROEN_H_PARAMS = colourParam(["grey", "Grey"], ["red", "Red"], ["
 const CITROEN_H_COLOURS: Record<string, string> = { grey: "#9a9e9f", red: "#a4282b", blue: "#2c4c7a" };
 export function citroenHVanSpec(p?: ParamValues): TruckSpec {
   const c = CITROEN_H_COLOURS[pick(CITROEN_H_PARAMS, p)]!;
-  return rigid({ kind: "van", length: 4.26, width: 1.99, floor: 0.32, top: 2.35, screen: [1.25, 1.75], rake: 0.12, corner: 0.2, bonnet: { length: 0.45, y: 1.15 }, grille: "bars", lamps: "round", mirrors: "small", ribs: 0.11 },
-    frame(4.2, 0.34, [steer(0.62), drive(3.15, false)], { frame: 0.55, tanks: "none" }), body("none", 0, 0, 0, 0), { cab: c, rim: "#c9ccce" });
+  // the corrugated shell of its own (typeHVan.ts); front-wheel drive, the low floor between 16-inch wheels
+  return rigid({ kind: "van", typeHShell: true, length: 4.18, width: 1.99, floor: 0.32, top: 2.22, screen: [1.36, 1.88], rake: 0.14, corner: 0.06, bonnet: { length: 0.4, y: 1.34 }, grille: "bars", lamps: "round", mirrors: "small" },
+    frame(4.26, 0.35, [steerDrive(1.1), { at: 3.63 }], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }), body("none", 0, 0, 0, 0), { cab: c, rim: "#c9ccce" });
 }
 export function citroenHVan(p?: ParamValues): MeshBuilder { return buildTruck(citroenHVanSpec(p)); }
 export function citroenHVanLod(p?: ParamValues): MeshBuilder { return lodOf(citroenHVanSpec(p)); }

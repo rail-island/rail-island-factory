@@ -105,6 +105,8 @@ export interface CabSpec {
    * result; set `drewOwnBody` on the result when it draws its arches and tail itself.
    */
   transitShell?: (k: Kit, c: CabSpec, p: CabPlace, rearAxle: number | null) => CabResult;
+  /** A van drawn by its own shell instead of the kit's generic van (typeHVan.ts: the Citroen Type H). */
+  typeHShell?: boolean;
 }
 
 export interface AxleSpec {
