@@ -232,6 +232,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cr-cr400bf": [{ title: "Wikipedia: China Railway CR400BF", url: "https://en.wikipedia.org/wiki/China_Railway_CR400BF" }],
   "proc-vehicle-cr-crh2a": [{ title: "Wikipedia: China Railway CRH2", url: "https://en.wikipedia.org/wiki/China_Railway_CRH2" }],
   "proc-vehicle-cr-crh380a": [{ title: "Wikipedia: China Railway CRH380A", url: "https://en.wikipedia.org/wiki/China_Railway_CRH380A" }],
+  "proc-vehicle-cr-crh380am": [{ title: "Wikipedia (zh): CRH380AM-0204", url: "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E9%93%81%E8%B7%AF%E9%AB%98%E9%80%9F%E7%BB%BC%E5%90%88%E6%A3%80%E6%B5%8B%E5%88%97%E8%BD%A6" }],
   "proc-vehicle-cr-crh380b": [{ title: "Wikipedia: China Railway CRH3 (CRH380B/BL)", url: "https://en.wikipedia.org/wiki/China_Railway_CRH3#CRH380B/BL" }],
   "proc-vehicle-cr-crh380cl": [{ title: "Wikipedia: China Railway CRH3 (CRH380CL)", url: "https://en.wikipedia.org/wiki/China_Railway_CRH3#CRH380CL" }],
   "proc-vehicle-cr-crh380d": [{ title: "Wikipedia: Bombardier Zefiro (CRH380D)", url: "https://en.wikipedia.org/wiki/Bombardier_Zefiro" }],
