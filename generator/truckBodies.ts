@@ -868,6 +868,7 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
   if (t.kind === "semi" && b.kind !== "lowLoader") sideGuards(k, u.ox - (t.axles[0]?.at ?? 0) + 0.7, u.ox - (t.legs ?? t.pin + 2.3) - 0.3, 1.22, wheelZones(t.axles, u.ox, g));
   if (t.hitch !== undefined) k.blk("chassis", x0 - 0.2, x0 + 0.1, t.hitch - 0.12, t.hitch + 0.12, -0.18, 0.18);
   if (!pole) rearEnd(k, x0, 1.25, Math.max(0.45, Math.min(0.6, (t.frame ?? frameTop) - 0.45)));
+  s.photoDraw?.trailer?.(k, t, { ox: u.ox, rear: u.rear, frameTop, pivot: u.pivot });
   void last;
   void s;
 }
@@ -927,7 +928,8 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   if (second) place.avoid = ox - second.at + sweepR(r, g.w) + 0.02;
   k.m.part("truck", [0, 0, 0], () => {
     k.sec = 0;
-    cab = s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
+    cab = s.photoDraw?.cab ? s.photoDraw.cab(k, s.cab, place)
+      : s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
       : s.cab.kind === "van" ? vanCab(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)
           : hoodCab(k, s.cab, place);

@@ -186,7 +186,19 @@ export interface TruckSpec {
   bendDeg?: number;
   /** Decoration: a dekotora's lights and chrome, a painted truck's panels and crown. */
   art?: "dekotora" | "jingle" | "painted";
+  /**
+   * A design's own drawing from its photographs (a detail pass): `cab` draws the
+   * cab instead of the kit's cab of its kind; `trailer` adds to each trailer's
+   * part after the kit has drawn it. Unset, the kit draws everything.
+   */
+  photoDraw?: {
+    cab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
+    trailer?: (k: Kit, t: TrailerSpec, at: PhotoTrailerPlace) => void;
+  };
 }
+
+/** Where a trailer stands, for a design's own trailer drawing: its front's and rear's x, its frame's top, its hinge. */
+export interface PhotoTrailerPlace { ox: number; rear: number; frameTop: number; pivot: Vec3 }
 
 // ---------------------------------------------------------------------------
 // the palette
