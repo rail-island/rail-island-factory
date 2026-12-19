@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -22,7 +22,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-scania-lb141` | Scania LB 141 | cabover, 4x2, semi | body: box, tank | 14.70 x 2.84 x 4.00 | 1976 / 22 GOOD | 2,730 |
 | `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 16.70 x 3.21 x 4.12 | 1993 / 45 STEL | 3,060 |
 | `veh-volvo-f88` | Volvo F88 | cabover, 4x2, semi | body: box, tank | 13.60 x 2.84 x 4.00 | 1965 / 18 GOOD | 2,730 |
-| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover, 8x4 | - | 9.30 x 3.21 x 3.29 | 2010 / 18 COAL | 2,746 |
+| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.40 x 3.13 x 3.50 | 2010 / 18 COAL | 3,978 |
 | `veh-mb-actros` | Mercedes-Benz Actros | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.17 x 4.00 | 2018 / 25 GOOD | 2,994 |
 | `veh-mb-arocs` | Mercedes-Benz Arocs Tipper | cabover, 6x4 | - | 7.90 x 3.21 x 3.24 | 2013 / 15 COAL | 2,302 |
 | `veh-mb-unimog` | Mercedes-Benz Unimog U 5023 | cabover, 4x4 | body: flatbed, plough | 5.55 x 3.02 x 3.09 | 2013 / 5 STEL | 1,608 |
@@ -183,6 +183,33 @@ cars a hidden `goods` load part on the lower deck, stepped a car a step, the low
 `fire` (roller-shutter lockers, roof ladder or monitor), `ladder` (turntable; the ladder set
 is a part), `sweeper`, `plough` (front blade), `lowLoader` (gooseneck, well deck, an
 excavator as `load: machine`, part of the model: no commodity), `artBox` (painted panels and lamps), `van`/`none`.
+
+### A design's own cab or body
+
+A spec may draw its own cab or truck body with the kit's primitives: `ownCab(k, cab, place)`
+replaces the kit's cab of `cab.kind` (returning the same `CabResult`), `ownBody(k, body, place)`
+the body of `body.kind`, whose kind still names the cargo. Every other truck leaves them unset
+and builds as before.
+
+- **Volvo FMX Tipper** (`worldTruckVolvoFmx.ts`, detail pass): the current FMX (2013 on) day cab
+  measured on `assets/volvo-fmx-tipper/` - the face (from the head-on photo, scaled on the 2.49 m
+  cab): the shell from 1.30 m (over the front wheels' sweep) leaning 5 cm back to the windscreen's
+  foot at 2.17 m, the screen raked 0.25 m to its head at 2.93 m, roof 3.15 m, plan corners 0.25 m;
+  the black upper panel (1.74 m to the screen) with its chrome strip, the diagonal iron mark and the
+  logo, the VOLVO grille band (1.40-1.66 m) with lettering and the FMX badge; the lower front of
+  cab-coloured lamp corners (0.84-1.34 m) with the tall head lamps behind four-bar guards and the
+  black lower grille, the three-piece steel bumper (0.53-0.88 m) with tow eye, fog lamps and the
+  silver skid plate; the steps ahead of the front wheel under a cab-coloured door corner (the 2.Gen
+  side photo), the thick black arch flares, the door and window outline (cab back 0.35 m behind
+  the front axle), the black sun visor with its orange stripe, the main and wide-angle mirrors and
+  the kerb mirror, two beacons. The chassis: two steered axles 1.9 m apart, the bogie 1.37 m (the
+  460 8x4 photo), the fuel and AdBlue tanks on the left, the battery box on the right, the stack
+  behind the cab's right corner. The box bin (the blue 420 8x4 and the gravel truck from above):
+  floor 1.45 m, sides to 2.60 m with bevelled lower edges, the top, middle and bevel rails and a
+  reflective strip, the headboard rising 0.5 m into a cab protector, the tailgate with its hinges,
+  the ram; its five bulk heaps are the kit tipper's load parts (`heap`, coal, iron ore, grain,
+  stone, sand) shaped to the bin's inside. 3,978 triangles with the largest heap (2,746 before);
+  the low detail 98 (100).
 
 ### Trailers: a chain of sections
 

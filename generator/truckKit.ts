@@ -186,7 +186,20 @@ export interface TruckSpec {
   bendDeg?: number;
   /** Decoration: a dekotora's lights and chrome, a painted truck's panels and crown. */
   art?: "dekotora" | "jingle" | "painted";
+  /**
+   * A design that draws its own cab with the kit's primitives (the Volvo FMX's face): used in
+   * place of the kit's cab of `cab.kind`, in the truck's part, before the chassis.
+   */
+  ownCab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
+  /**
+   * A design that draws its own truck body (the Volvo FMX's bin, its tank and battery box): used in
+   * place of the kit's body of `body.kind`, which still names what it carries.
+   */
+  ownBody?: (k: Kit, b: BodySpec, p: OwnBodyPlace) => void;
 }
+
+/** Where a design's own body sits: its unit's x frame, the frame's top, the cab's back and top. */
+export interface OwnBodyPlace { ox: number; frame: number; cabBack: number; cabTop: number; nose: number }
 
 // ---------------------------------------------------------------------------
 // the palette
