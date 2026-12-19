@@ -17,6 +17,7 @@ import type { Vec3 } from "./meshCore.ts";
 import { arc, block, plate } from "./vehicleParts.ts";
 import { LOAD_PALETTE } from "./loadKit.ts";
 import { itemLoadPart, loadPart, type Step } from "./loadPart.ts";
+import type { BodyPlace } from "./truckBodies.ts";
 
 // ---------------------------------------------------------------------------
 // the spec
@@ -127,7 +128,8 @@ export interface CabSpec {
    * A design's own cab drawer, used instead of the kind's (caboverCab, hoodCab, ...):
    * a design whose face the kind cannot express (the Peterbilt 379's grille shell,
    * fenders and lamp housings, peterbilt379.ts; the Kenworth C500's square hood and
-   * fenders, kenworthC500.ts); the kind still names it for the fleet's features.
+   * fenders, kenworthC500.ts; the Kenworth W900's long hood, kenworthW900.ts); it returns
+   * what the kit's cab would, and the kind still names it for the fleet's features.
    * Unset for every other design.
    */
   cabDrawer?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
@@ -238,6 +240,12 @@ export interface BodySpec {
    * edge, the cab protector's top and how far it reaches forward of the headboard, tarp arms and roll.
    */
   usDumpBin?: { shieldTop: number; shieldReach: number; tarp?: boolean };
+  /**
+   * A design's own body drawing in place of the kit's body of `kind` (the Kenworth W900's
+   * US dry van and petroleum tank, kenworthW900.ts); `kind` still says what it is to the
+   * rest of the kit (the trailer's swing, its cargo). Unset, the kit draws the body of `kind`.
+   */
+  bespokeBody?: (k: Kit, b: BodySpec, p: BodyPlace) => void;
 }
 
 /**
@@ -276,6 +284,8 @@ export interface TrailerSpec {
    * flatbed's tapered main beams, a dry van's posts; peterbilt379.ts). Unset for every other design.
    */
   trailerExtras?: (k: Kit, t: TrailerSpec, at: { ox: number; rear: number; frameTop: number }) => void;
+  /** A semi-trailer without the kit's side guards between its landing gear and axles (false); drawn by default. */
+  sideGuards?: boolean;
 }
 
 /** Where a trailer's own body (`TrailerSpec.trailerOwnBody`) stands. */

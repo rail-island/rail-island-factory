@@ -220,7 +220,7 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
 // the bodies
 
 /** A body's place: its unit's x frame, the frame's top under it, what lies ahead of it. */
-interface BodyPlace {
+export interface BodyPlace {
   ox: number;
   frame: number;
   cabBack: number;
@@ -798,6 +798,10 @@ function artBox(k: Kit, b: BodySpec, p: BodyPlace): void {
 
 /** Draws a body; returns a part to draw after the steered wheels, if it has one. */
 function drawBody(k: Kit, b: BodySpec, p: BodyPlace, t?: TrailerSpec): Deferred | null {
+  if (b.bespokeBody) {
+    b.bespokeBody(k, b, p);
+    return null;
+  }
   switch (b.kind) {
     case "box": boxBody(k, b, p, "body", 0); break;
     case "curtain": boxBody(k, b, p, "canvas", 1.35); break;
@@ -931,7 +935,7 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
   for (const a of t.axles) axleSet(k, a, u.ox - a.at, g, false);
   const guardY = axleY(r) + r + 0.05;
   if (guardY + 0.06 < b.floor && b.kind !== "lowLoader" && !pole) for (const a of t.axles) mudguards(k, u.ox - a.at, g, !!a.dual, guardY);
-  if (t.kind === "semi" && b.kind !== "lowLoader") sideGuards(k, u.ox - (t.axles[0]?.at ?? 0) + 0.7, u.ox - (t.legs ?? t.pin + 2.3) - 0.3, 1.22, wheelZones(t.axles, u.ox, g));
+  if (t.kind === "semi" && b.kind !== "lowLoader" && t.sideGuards !== false) sideGuards(k, u.ox - (t.axles[0]?.at ?? 0) + 0.7, u.ox - (t.legs ?? t.pin + 2.3) - 0.3, 1.22, wheelZones(t.axles, u.ox, g));
   if (t.hitch !== undefined) k.blk("chassis", x0 - 0.2, x0 + 0.1, t.hitch - 0.12, t.hitch + 0.12, -0.18, 0.18);
   if (!pole) rearEnd(k, x0, 1.25, Math.max(0.45, Math.min(0.6, (t.frame ?? frameTop) - 0.45)));
   s.photoDraw?.trailer?.(k, t, { ox: u.ox, rear: u.rear, frameTop, pivot: u.pivot });

@@ -858,6 +858,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-kenworth-w900": [
     { title: "Wikipedia: Kenworth W900", url: "https://en.wikipedia.org/wiki/Kenworth_W900" },
     { title: "Wikimedia Commons: Haycock Petroleum Kenworth W900L tanker (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Haycock_Petroleum_Kenworth_W900L_tanker_(2).jpg" },
+    { title: "Wikimedia Commons: Kenworth W900 semi in red.jpg", url: "https://commons.wikimedia.org/wiki/File:Kenworth_W900_semi_in_red.jpg" },
+    { title: "Wikimedia Commons: Bakersfield, (CA) Truck Kenworth at Flying J Travel Plaza (4).jpg", url: "https://commons.wikimedia.org/wiki/File:Bakersfield,_(CA)_Truck_Kenworth_at_Flying_J_Travel_Plaza_(4).jpg" },
+    { title: "Wikimedia Commons: Kenworth W900 in pink and white (Garten Trucking, CT).jpg", url: "https://commons.wikimedia.org/wiki/File:Kenworth_W900_in_pink_and_white_(Garten_Trucking,_CT).jpg" },
+    { title: "Wikimedia Commons: Loves Freightliner tanker truck, southern Oklahoma.jpg", url: "https://commons.wikimedia.org/wiki/File:Loves_Freightliner_tanker_truck,_southern_Oklahoma.jpg" },
+    { title: "Wikimedia Commons: KenworthTruckRed.jpg", url: "https://commons.wikimedia.org/wiki/File:KenworthTruckRed.jpg" },
   ],
   "proc-vehicle-king-long-coach": [
     { title: "Wikipedia: King Long", url: "https://en.wikipedia.org/wiki/King_Long" },
