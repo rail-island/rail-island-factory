@@ -21,6 +21,7 @@ import {
   type AxleSpec, type BodySpec, type CabPlace, type CabResult, type ChassisSpec, type TrailerSpec, type TruckSpec,
 } from "./truckKit.ts";
 import { loadPart, type Step } from "./loadPart.ts";
+import { flatCrates, flatLogs, flatTubes } from "./truckLoads.ts";
 
 // ---------------------------------------------------------------------------
 // the layout: where every unit of the chain stands
@@ -388,7 +389,7 @@ function deckBody(k: Kit, b: BodySpec, p: BodyPlace, sides: number, tilt: boolea
  * bundles of sawn lumber on bearers and pallets of cement bags six tiers high, as
  * many as the deck holds; the low detail keeps each load as one mass.
  */
-function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number): void {
+function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number, more = true): void {
   const len = x1 - x0;
   const high = len > 5 ? 2 : 1;
   const top = floor + high * 0.8;
@@ -403,22 +404,33 @@ function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number)
     const y = cementLoad(k.m, x0, x1, -hw, hw, floor, { ...cement, item });
     k.keep("loadCement", x0, x1, floor, y, -hw, hw);
   }));
+  if (!more) return;
+  // logs, steel tubes and crates of goods: a flatbed carries what a flat wagon does
+  flatLogs(k, x0, x1, hw, floor);
+  flatTubes(k, x0, x1, hw, floor);
+  flatCrates(k, x0, x1, hw, floor);
 }
 
 /** A tracked excavator as a load: tracks, the upper body, the cab, the boom folded forward. */
-function machine(k: Kit, x0: number, x1: number, y: number, hw: number): void {
+function machine(k: Kit, x0: number, x1: number, y: number, hw: number, step?: Step): void {
   const len = Math.min(5.2, x1 - x0);
   const a = (x0 + x1) / 2 - len / 2;
   const w = Math.min(hw, 1.35);
+  // as a load (step given), a single unit stepped in two: the machine, then its boom
+  const at = (i: number, draw: () => void): void => (step ? step(i, draw) : draw());
+  at(0, () => {
   k.pair("trim", a, a + len, y, y + 0.75, w - 0.55, w);
   k.blk("trim", a + 0.4, a + len - 0.4, y + 0.25, y + 0.7, -w + 0.55, w - 0.55);
   k.mass("load", a + 0.3, a + len - 0.8, y + 0.75, y + 1.75, -w + 0.05, w - 0.05, 18);
   k.blk("load", a + len - 2.1, a + len - 0.9, y + 1.75, y + 2.75, -w + 0.1, -0.1);
   k.blk("glass", a + len - 0.91, a + len - 0.89, y + 1.95, y + 2.6, -w + 0.18, -0.18);
+  });
   // the boom raised and folded forward over the tracks
+  at(1, () => {
   k.slab("load", [[a + len - 1.0, y + 1.6, 0.05], [a + len - 0.6, y + 1.5, 0.05], [a + len + 0.2, y + 2.7, 0.05], [a + len - 0.2, y + 2.85, 0.05]], [0, 0, 0.4]);
   k.slab("load", [[a + len - 0.2, y + 2.85, 0.08], [a + len + 0.2, y + 2.7, 0.08], [a + len + 0.5, y + 0.9, 0.08], [a + len + 0.2, y + 0.9, 0.08]], [0, 0, 0.34]);
   k.blk("chassis", a + len + 0.05, a + len + 0.75, y + 0.02, y + 0.7, -0.5, 0.5);
+  });
 }
 
 /** Logs on bunks: rows of logs with their pale cut ends, the stakes. */
@@ -721,6 +733,16 @@ function lowLoaderBody(k: Kit, b: BodySpec, p: BodyPlace, t: TrailerSpec): void 
   k.slab("body", [[well0, wy, -1.2], [well0 + 0.5, wy, -1.2], [well0 + 0.1, axleY(t.wheel ?? 0.4) + (t.wheel ?? 0.4) + 0.38, -1.2], [well0 - 0.2, axleY(t.wheel ?? 0.4) + (t.wheel ?? 0.4) + 0.38, -1.2]], [0, 0, 2.4]);
   for (const s of [-1, 1]) k.sidePanel("art", s, hw, well0 + 0.03, well1 - 0.03, wy + 0.08, wy + 0.22, 0.01);
   if (b.load === "machine") machine(k, well0 + 0.3, well1 - 0.2, wy + 0.3, hw - 0.1);
+  else if (b.load === "flat") {
+    // the flat loads on the well deck (docs/models/loads.md): the excavator stands for goods
+    const dx0 = well0 + 0.1;
+    const dx1 = well1 - 0.1;
+    const deck = wy + 0.3;
+    k.load(["goods"], (dx0 + dx1) / 2, deck, (step) => k.m.scope("machine", () => machine(k, well0 + 0.3, well1 - 0.2, deck, hw - 0.1, step)), { steps: 2 });
+    flatbedLoads(k, dx0, dx1, hw - 0.04, deck, false);
+    flatLogs(k, dx0, dx1, hw - 0.04, deck);
+    flatTubes(k, dx0, dx1, hw - 0.04, deck);
+  }
 }
 
 /** Decoration of a painted truck's box: panels in the art colours and a row of lamps. */

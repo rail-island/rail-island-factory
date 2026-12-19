@@ -1,7 +1,7 @@
 # Freight loads
 
 **Covers** - what a freight vehicle carries, drawn as hidden load parts instead of a loaded/empty parameter: the `load-` parts and their pivot on the bed, heaps scaled with the fill and stepped loads of discrete items shown item by item (the `step-<i>` contract), `userData.loads` and the GLB's marks, the model at rest without them, the shared palette and looks, the budget's count, the distant models, the thumbnails, the site's Load select, OpenTTD, saved maps, the designs that carry loads and the tests.
-**Code** - `generator/loadKit.ts` (`LOAD_PALETTE`, `LOAD_COMMODITIES`, `BULK_LOOKS`, `bulkLoads`, `CONTAINER_COMMODITIES`, `TRAILER_COMMODITIES`, `lumberBundle`, `lumberLoad`, `lumberItems`, `lumberLoadPart`, `bearers`, `cementPallet`, `cementLoad`, `cementItems`, `cementLoadPart`, `orientedFace`, `isLoadName`, `loadLodPart`), `generator/loadPart.ts` (`loadPart`, `itemLoadPart`, `itemSteps`, `Step`, `MAX_LOAD_STEPS`, `stepName`, `loadTriangleCounts`, `budgetTriangles`), `generator/meshCore.ts` (`loadParts`, `loadBudget`), `generator/meshBuilder.ts` (`loads`, `loadTriangleCounts`, `exteriorTriangleCount`, `budgetTriangleCount`, `toGlb`, `sourceTree`), `generator/jsModel.ts` (`bundleDesign`), `generator/glbTriangles.ts` (`collectTriangles`, `CollectOptions` with `fill`, `firstLoad`, `loadEntries`, `shownSteps`, `loadCommodities`, `Tri.load`), `generator/glbStats.ts`, `generator/coplanar.ts`, `generator/renderGlbThumb.ts` (`ThumbOptions.loads`, `ThumbOptions.fill`), `generator/generate.ts`, `generator/lodKit.ts` (`fitLod`, `fitParts`), `generator/lodClassic.ts` (`WagonLodItem.load`), `generator/hullKit.ts` (the `load` item, `containerLoad`), `generator/truckKit.ts` (`Kit.load`, `Kit.itemLoad`), `generator/truckBodies.ts` (`flatbedLoads`), `generator/openttdScenes/previewSheet.ts`, `src/viewerLoads.ts` (`loadsOf`, `applyLoads`, `shownSteps`, `initialLoad`), `src/ModelViewer.tsx`, `src/viewerHighlight.ts`, `src/exportRun.ts`, `src/thumbRender.ts`, `test/loads.test.ts`
+**Code** - `generator/loadKit.ts` (`LOAD_PALETTE`, `LOAD_COMMODITIES`, `BULK_LOOKS`, `bulkLoads`, `CONTAINER_COMMODITIES`, `TRAILER_COMMODITIES`, `lumberBundle`, `lumberLoad`, `lumberItems`, `lumberLoadPart`, `bearers`, `cementPallet`, `cementLoad`, `cementItems`, `cementLoadPart`, `orientedFace`, `isLoadName`, `loadLodPart`), `generator/loadPart.ts` (`loadPart`, `itemLoadPart`, `itemSteps`, `Step`, `MAX_LOAD_STEPS`, `stepName`, `loadTriangleCounts`, `budgetTriangles`), `generator/meshCore.ts` (`loadParts`, `loadBudget`), `generator/meshBuilder.ts` (`loads`, `loadTriangleCounts`, `exteriorTriangleCount`, `budgetTriangleCount`, `toGlb`, `sourceTree`), `generator/jsModel.ts` (`bundleDesign`), `generator/glbTriangles.ts` (`collectTriangles`, `CollectOptions` with `fill`, `firstLoad`, `loadEntries`, `shownSteps`, `loadCommodities`, `Tri.load`), `generator/glbStats.ts`, `generator/coplanar.ts`, `generator/renderGlbThumb.ts` (`ThumbOptions.loads`, `ThumbOptions.fill`), `generator/generate.ts`, `generator/lodKit.ts` (`fitLod`, `fitParts`), `generator/lodClassic.ts` (`WagonLodItem.load`), `generator/hullKit.ts` (the `load` item, `containerLoad`), `generator/truckKit.ts` (`Kit.load`, `Kit.itemLoad`), `generator/truckBodies.ts` (`flatbedLoads`, `lowLoaderBody`, `machine`), `generator/truckLoads.ts` (`flatLogs`, `flatTubes`, `flatCrates`), `generator/openttdScenes/previewSheet.ts`, `src/viewerLoads.ts` (`loadsOf`, `applyLoads`, `shownSteps`, `initialLoad`), `src/ModelViewer.tsx`, `src/viewerHighlight.ts`, `src/exportRun.ts`, `src/thumbRender.ts`, `test/loads.test.ts`
 **See also** - [interiors.md](interiors.md), [js-format.md](js-format.md), [traffic.md](traffic.md), [wagons.md](wagons.md), [freight-wagons.md](freight-wagons.md), [us-freight.md](us-freight.md), [world-trucks.md](world-trucks.md), [world-ships-cargo.md](world-ships-cargo.md), [../site/openttd-export.md](../site/openttd-export.md)
 
 ## The idea
@@ -153,8 +153,25 @@ A flat bed draws two more looks, built from the kit so they match on every vehic
 
 The truck kit's flatbed (`flatbedLoads`, a `flatbed` body with no `load`) draws both,
 as many bundles and pallets as its deck holds: lumber two high on a deck over 5 m,
-cement six tiers high (a truck counts all its triangles against its 10,000). Both are
-stepped, a bundle or a pallet an item.
+cement six tiers high. It carries what a flat wagon does, so it draws three more
+loads from `truckLoads.ts`, each in the shared palette:
+
+- **Logs** (`flatLogs`, wood): rows of 0.2 m logs along the deck, about 1.1 m high,
+  their pale cut ends, a pair of stakes across the deck every 3 m or so (they come
+  with the first log); a deck over 9 m carries two bunches of shorter logs, the front
+  bunch first.
+- **Steel tubes** (`flatTubes`, steel): 0.54 m tubes at most 12.2 m long on bearers,
+  a row across the deck and a nested row on it, dark bores at both ends.
+- **Crates** (`flatCrates`, goods): crates two across, 1.5 m apart along the deck, in
+  the box colours (`LOAD_BOXES`), their heights stepped a little, a strap over each.
+
+All are stepped, a bundle, pallet, log, tube or crate an item. A truck's budget counts
+the model at rest and its largest load (`budgetTriangleCount`, test/worldTrucks.test.ts),
+as every vehicle's does. A low loader with `load: "flat"` (the Volvo FH16's) draws the
+same loads on its well deck - lumber, cement, logs and tubes - and its excavator as
+the goods load, a single unit stepped in two (the machine, then its boom); a low loader
+with `load: "machine"` (the Scammell Contractor's) keeps the excavator as part of the
+model.
 
 ## The designs
 
@@ -172,7 +189,8 @@ stepped, a bundle or a pallet an item.
 | animal-rail mine tub | coal, iron-ore, stone, sand heaps (a mine or quarry sends no grain) | the tub's floor |
 | Tatra 815 tipper, world-truck tippers, the T909's trailers, the truck kit's dump bodies with `load: gravel` | coal, iron-ore, grain, stone, sand heaps | the bin's floor |
 | Kenworth C500 log truck (truck kit `logs`) | logs (wood, 10: two logs a step, the bottom row first) | the bunks |
-| the truck kit's flatbeds (the Unimog, the Peterbilt 379, T680 and Western Star 4900 `body=flatbed`) | lumber, cement (a bundle or pallet an item) | the deck |
+| the truck kit's flatbeds (the Unimog, the Peterbilt 379, T680 and Western Star 4900 `body=flatbed`) | lumber, cement, logs (wood), tubes (steel), crates (goods); a bundle, pallet, log, tube or crate an item | the deck |
+| the truck kit's low loader with `load: flat` (the Volvo FH16 `body=lowLoader`) | the excavator (goods, 2), lumber, cement, logs (wood), tubes (steel) | the well deck |
 | Lohr car transporter (truck kit `carCarrier`) | the cars on both decks (goods, 4: a car a step, the lower deck first) | lower deck |
 | container ships (Triple E, Emma Maersk, Gulsun, Panamax, Feeder), Europaschiff, Yangtze | container stacks (containers: 15 steps, the Europaschiff 10: three bands of tiers, bottom first, each from the stern in groups of bays) | hatch covers or hold |
 | Ro-Ro | trailers (goods, steel, lumber, cement: 9, a bay a step) | deck |

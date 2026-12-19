@@ -31,7 +31,7 @@ const pick = (params: readonly ParamSpec[], p?: ParamValues): string => resolveP
 
 /** A European semi-trailer for a body value: curtain, box, reefer, tank, container, tipper, flatbed, low loader. */
 function euTrailer(kind: string, o: SemiOpts = {}): TrailerSpec {
-  if (kind === "lowLoader") return euSemi("lowLoader", { load: "machine", ...o });
+  if (kind === "lowLoader") return euSemi("lowLoader", { load: "flat", ...o });
   if (kind === "tipper") return euSemi("tipper", { load: "gravel", ...o });
   if (kind === "container") return euSemi("container", { top: 3.95, ...o });
   return euSemi(kind as BodyKind, o);

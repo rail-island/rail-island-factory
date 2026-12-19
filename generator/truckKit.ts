@@ -142,8 +142,12 @@ export interface BodySpec {
   floor: number;
   top: number;
   hw?: number;
-  /** What it carries: cars on a car carrier, an excavator on a low loader, gravel (the bulk heaps) in a tipper, nothing; unset, a flatbed carries lumber and cement (docs/models/loads.md). */
-  load?: "cars" | "machine" | "gravel" | "none";
+  /**
+   * What it carries: cars on a car carrier, an excavator on a low loader, gravel (the bulk heaps) in a tipper,
+   * the flat loads on a low loader (`flat`: the excavator as goods, logs, steel tubes, lumber and cement, each a
+   * hidden load part), nothing; unset, a flatbed carries lumber, cement, logs, steel tubes and crates (docs/models/loads.md).
+   */
+  load?: "cars" | "machine" | "gravel" | "flat" | "none";
   /** A tank's cross-section: round, or elliptical (wider than tall). */
   round?: boolean;
 }
