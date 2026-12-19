@@ -15,6 +15,7 @@ import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
 } from "./worldTruckPresets.ts";
+import { volvoFmxBin, volvoFmxCab, volvoFmxTanks } from "./worldTruckVolvoFmx.ts";
 
 /** The low detail's budget of a spec: 100 triangles a section, at most 300 (lod.ts lodBudget). */
 const lodOf = (s: TruckSpec): MeshBuilder => buildTruckLod(s, Math.min(300, 100 * (1 + (s.trailers?.length ?? 0))));
@@ -99,10 +100,23 @@ export function volvoF88Spec(p?: ParamValues): TruckSpec {
 export function volvoF88(p?: ParamValues): MeshBuilder { return buildTruck(volvoF88Spec(p)); }
 export function volvoF88Lod(p?: ParamValues): MeshBuilder { return lodOf(volvoF88Spec(p)); }
 
+/**
+ * The Volvo FMX 8x4 tipper: the current FMX day cab (its own face, volvoFmxCab) on a high
+ * chassis, two steered axles 1.9 m apart, the bogie 1.37 m, and a half-pipe bin (volvoFmxBin)
+ * whose heaps are the kit tipper's load parts; the livery of photo-20200507-volvo-fmx-420-8x4.
+ */
 export function volvoFmxTipperSpec(): TruckSpec {
-  const cab = euCab("day", { top: 3.15, floor: 1.38, screen: [2.12, 2.98], visor: false, band: 1.8, beacon: "amber" });
-  const ch = frame(9.3, 0.55, [steer(1.5), steer(3.4), drive(6.4), drive(7.77)], { frame: 1.15 });
-  return rigid(cab, ch, behindCab("tipper", cab, ch, 2.75, { floor: 1.45, load: "gravel" }), { cab: "#2b4f8e", cab2: "#3a3c40", body: "#6f7378", load: "#8d8273" });
+  const cab = euCab("day", { length: 1.75, top: 3.15, floor: 1.3, screen: [2.17, 2.93], visor: false, beacon: "amber" });
+  const ch = frame(9.3, 0.55, [steer(1.5), steer(3.4), drive(6.4), drive(7.77)], { frame: 1.15, tanks: "none" });
+  return rigid(cab, ch, behindCab("tipper", cab, ch, 2.6, { gap: 0.43, floor: 1.45, load: "gravel" }),
+    { cab: "#2063b0", cab2: "#1c1d20", body: "#1f5ea8", body2: "#174782", bumper: "#2a2c30", grille: "#18191b", chassis: "#1e1f22", rim: "#2063b0", art: "#f08a1c", load: "#8d8273" },
+    {
+      ownCab: volvoFmxCab,
+      ownBody: (k, b, p) => {
+        volvoFmxBin(k, b, p);
+        volvoFmxTanks(k, p.ox, 4.08, 5.74, p.frame, 1.225);
+      },
+    });
 }
 export function volvoFmxTipper(): MeshBuilder { return buildTruck(volvoFmxTipperSpec()); }
 export function volvoFmxTipperLod(): MeshBuilder { return lodOf(volvoFmxTipperSpec()); }

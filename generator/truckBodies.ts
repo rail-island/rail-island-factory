@@ -949,14 +949,15 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   if (second) place.avoid = ox - second.at + sweepR(r, g.w) + 0.02;
   k.m.part("truck", [0, 0, 0], () => {
     k.sec = 0;
-    cab = s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
+    cab = s.ownCab ? s.ownCab(k, s.cab, place) : s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
       : s.cab.kind === "van" ? vanCab(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)
           : hoodCab(k, s.cab, place);
     const hasTrailer = (s.trailers?.length ?? 0) > 0;
     chassis(k, s, ox, cab, g, hasTrailer && s.trailers![0]!.kind === "semi" ? -1 : 0);
     const p: BodyPlace = { ox, frame: c.frame, cabBack: cab.back, cabTop: cab.top, nose: ox, g };
-    deferred = drawBody(k, s.body, p);
+    if (s.ownBody) s.ownBody(k, s.body, p);
+    else deferred = drawBody(k, s.body, p);
     if (s.trailers?.[0]?.body.kind === "logs" && s.trailers[0].kind === "drawbar") {
       // the log truck's bolster under the swivel bunk and the headache rack behind the cab
       const t = s.trailers[0];
