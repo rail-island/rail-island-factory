@@ -82,6 +82,8 @@ export const SETS: readonly SetDef[] = [
         description: "A tower in the middle of the block, ringed by shop fronts." },
       { id: "panel_estate", label: "Housing estate",
         description: "Prefabricated panel houses and tower blocks standing apart in open greenery." },
+      { id: "old_town", label: "Historic centre",
+        description: "Narrow burgher houses wall to wall round a town square: tall street gables over arcades and shop fronts." },
       { id: "landmark", label: "Landmark",
         description: "One historical building filling the whole block: a church, a castle, a palace." },
     ],

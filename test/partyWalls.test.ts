@@ -13,8 +13,9 @@ import { PARTY_BLANK, partyParam } from "../generator/partyWalls.ts";
 import { partySidesOf as citySides } from "../generator/cityVariants.ts";
 import { VILLAGE_HOUSES } from "../generator/village.ts";
 import { SKYSCRAPERS } from "../generator/skyscrapers.ts";
+import { OLD_TOWN_HOUSES } from "../generator/oldTownHouses.ts";
 
-const designs = [...COMMERCIAL, ...COMMERCIAL_BUILDINGS, ...VILLAGE_HOUSES, ...SKYSCRAPERS].filter((d) => citySides(d.params).length);
+const designs = [...COMMERCIAL, ...COMMERCIAL_BUILDINGS, ...VILLAGE_HOUSES, ...SKYSCRAPERS, ...OLD_TOWN_HOUSES].filter((d) => citySides(d.params).length);
 /** The materials a design glazes its windows with. */
 const GLASS = ["glass", "window", "glassDark"];
 /** The parameter a design's tallest shape takes. */
@@ -33,8 +34,8 @@ describe("party walls", () => {
   });
 
   it("are drawn by every building whose plan can stand against a neighbour", () => {
-    // the commercial kit, the classic upright and terraced houses, the village's row house, two towers
-    expect(designs.length).toBeGreaterThanOrEqual(18);
+    // the commercial kit, the classic upright and terraced houses, the village's row house, two towers, the old-town houses
+    expect(designs.length).toBeGreaterThanOrEqual(24);
     expect(designs.every((d) => (d.params ?? []).some((p) => p.name === "partyLeft"))).toBe(true);
     for (const id of ["comm-terrace-house", "village-narrow-house", "sky-brick-residential", "sky-glass-office"]) {
       expect(designs.some((d) => proceduralId(d.id) === proceduralId(id)), id).toBe(true);

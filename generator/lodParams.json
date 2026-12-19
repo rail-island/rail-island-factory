@@ -151,6 +151,56 @@
   "proc-building-industry-wind-turbine": [
     "size"
   ],
+  "proc-building-oldtown-attic": [
+    "storeys",
+    "width",
+    "ground",
+    "crest",
+    "walls",
+    "roof"
+  ],
+  "proc-building-oldtown-baroque": [
+    "storeys",
+    "width",
+    "ground",
+    "gable",
+    "walls",
+    "roof"
+  ],
+  "proc-building-oldtown-gothic": [
+    "storeys",
+    "width",
+    "ground",
+    "gable",
+    "walls",
+    "roof"
+  ],
+  "proc-building-oldtown-mannerist": [
+    "storeys",
+    "width",
+    "ground",
+    "tiers",
+    "top",
+    "walls",
+    "roof"
+  ],
+  "proc-building-oldtown-oriel": [
+    "storeys",
+    "width",
+    "ground",
+    "turret",
+    "walls",
+    "roof"
+  ],
+  "proc-building-oldtown-renaissance": [
+    "storeys",
+    "width",
+    "ground",
+    "tiers",
+    "top",
+    "walls",
+    "roof"
+  ],
   "proc-building-panel-slab": [
     "sections",
     "storeys",

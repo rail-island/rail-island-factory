@@ -127,6 +127,9 @@ One default thumbnail represents each family; the JS model builds the 600 varian
 per family on demand. These are original models rather than replacements of
 the webapp's `comm-building-a` through `-n` ids.
 
+The six old-town houses ([old-town-houses.md](old-town-houses.md)) are in `BUILDINGS` too, with
+`OLDTOWN_CATALOG`: category `Old town`, group `oldtown`, scale 1.
+
 The two panel houses ([panel-houses.md](panel-houses.md)) are in `BUILDINGS` too, with
 `PANEL_CATALOG`: category `Panel houses`, group `panel`, scale 1.
 

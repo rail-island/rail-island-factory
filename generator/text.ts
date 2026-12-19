@@ -86,6 +86,7 @@ export const CATEGORY_LABELS: Readonly<Record<string, string>> = {
   decor: "Decorations",
   historical: "Historical",
   industry: "Industry",
+  "old town": "Old town",
   "panel houses": "Panel houses",
   skyscrapers: "Skyscrapers",
   station: "Station",

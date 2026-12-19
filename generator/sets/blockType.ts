@@ -1,5 +1,5 @@
 // The block types of the game's city generator (docs/models/sets.md, "Block types"):
-// what a block of a settlement is filled with, and HOW. There are seven archetypes,
+// what a block of a settlement is filled with, and HOW. There are eight archetypes,
 // each with a fixed pool mix (the factory's building groups) and a parameter space
 // a city samples per block: the spacing (how far apart its buildings stand, down to
 // wall to wall), a colour scheme (one of the named PALETTES the buildings' colour
@@ -177,6 +177,14 @@ export const TYPE_META: Readonly<Record<string, BlockTypeData>> = {
     "params": { "spacing": { "open": 3, "wide": 2, "touching": 1 }, "height": { "mixed": 3, "low": 1, "mid": 2, "tall": 2 } },
     "cities": { "town": { "outer": 2 }, "city": { "center": 1, "outer": 5 } },
     "district": "residential", "overlay": "residential",
+  },
+  "old_town": {
+    "placement": "perimeter", "ground": "pavement",
+    "pools": [{ "group": "oldtown", "weight": 1 }],
+    "params": { "spacing": { "touching": 4, "tight": 1 }, "height": { "mixed": 3, "low": 1, "mid": 2 } },
+    "cities": { "town": { "center": 4 }, "city": { "center": 3 } },
+    "limits": { "town": 3, "city": 6 },
+    "district": "historic", "overlay": "historic", "profileFactors": { "historic": 2 },
   },
   "landmark": {
     "placement": "single", "ground": null,

@@ -61,6 +61,9 @@ export const FAMILY_VARY: Readonly<Record<string, readonly string[]>> = {
   industry: ["size"],
   towers: ["storeys"],
   panel: ["sections", "storeys", "roofShape", "facade", "balconies"],
+  // the old-town houses vary their shape but not the ground floor: a block keeps each
+  // house's own arcade or shop fronts, and the gable kinds stay with their house
+  oldtown: ["storeys", "width", "gable", "tiers", "top", "crest", "turret"],
   hist_center: [],
   decor: [],
 };
@@ -117,7 +120,8 @@ export const COLOUR_TAGS: Readonly<Record<string, Readonly<Record<string, readon
   walls: {
     white: ["stone", "pastel", "cool"], cream: ["warm", "pastel"], ochre: ["warm", "earth"], rose: ["pastel", "warm"],
     sage: ["pastel", "cool", "earth"], ivory: ["pastel", "stone"], chalk: ["stone", "pastel"], charcoal: ["stone", "cool"],
-    grey: ["stone", "cool"],
+    grey: ["stone", "cool"], yellow: ["warm", "pastel"], red: ["brick", "warm"], orange: ["warm", "brick"],
+    green: ["earth", "cool"], blue: ["cool", "pastel"],
   },
   cladding: { anthracite: ["stone", "cool"], timber: ["earth", "warm"], sand: ["earth", "warm"], teal: ["cool"] },
   timber: { oak: ["warm", "earth"], walnut: ["earth", "brick"], weathered: ["stone", "earth"] },

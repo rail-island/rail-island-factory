@@ -506,6 +506,53 @@ export const BUILDING_TRAFFIC: Readonly<Record<string, BuildingTrafficEntry>> = 
     visitors: { capacity: 2000, stayMin: 15 },
     source: "cathedral: clergy, sacristans, musicians, guides and guards",
   },
+  "proc-building-oldtown-attic": {
+    residents: 8, jobs: 5, produces: { mail: 0.0088 }, accepts: TOWN,
+    source: "old-town burgher house: 3 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 3 storeys of flats above (0.85 people a bay and storey)",
+    variants: [
+      { params: { storeys: "2" }, residents: 5, produces: { mail: 0.0062 } },
+      { params: { storeys: "4" }, residents: 10, produces: { mail: 0.0105 } },
+    ],
+  },
+  "proc-building-oldtown-baroque": {
+    residents: 5, jobs: 5, produces: { mail: 0.0062 }, accepts: TOWN,
+    source: "old-town burgher house: 3 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 2 storeys of flats above (0.85 people a bay and storey)",
+    variants: [
+      { params: { storeys: "3" }, residents: 8, produces: { mail: 0.0088 } },
+      { params: { storeys: "4" }, residents: 10, produces: { mail: 0.0105 } },
+    ],
+  },
+  "proc-building-oldtown-gothic": {
+    residents: 8, jobs: 5, produces: { mail: 0.0088 }, accepts: TOWN,
+    source: "old-town burgher house: 3 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 3 storeys of flats above (0.85 people a bay and storey)",
+    variants: [
+      { params: { storeys: "2" }, residents: 5, produces: { mail: 0.0062 } },
+      { params: { storeys: "4" }, residents: 10, produces: { mail: 0.0105 } },
+    ],
+  },
+  "proc-building-oldtown-mannerist": {
+    residents: 10, jobs: 5, produces: { mail: 0.0105 }, accepts: TOWN,
+    source: "old-town burgher house: 3 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 4 storeys of flats above (0.85 people a bay and storey)",
+    variants: [
+      { params: { storeys: "3" }, residents: 8, produces: { mail: 0.0088 } },
+      { params: { storeys: "5" }, residents: 13, produces: { mail: 0.013 } },
+    ],
+  },
+  "proc-building-oldtown-oriel": {
+    residents: 10, jobs: 6, produces: { mail: 0.0109 }, accepts: TOWN,
+    source: "old-town burgher house: 4 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 3 storeys of flats above (0.85 people a bay and storey)",
+    variants: [
+      { params: { storeys: "2" }, residents: 7, produces: { mail: 0.0083 } },
+      { params: { storeys: "4" }, residents: 14, produces: { mail: 0.0143 } },
+    ],
+  },
+  "proc-building-oldtown-renaissance": {
+    residents: 7, jobs: 6, produces: { mail: 0.0083 }, accepts: TOWN,
+    source: "old-town burgher house: 4 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 2 storeys of flats above (0.85 people a bay and storey)",
+    variants: [
+      { params: { storeys: "3" }, residents: 10, produces: { mail: 0.0109 } },
+    ],
+  },
   "proc-building-panel-slab": {
     residents: 120, produces: { mail: 0.06 }, accepts: TOWN,
     source: "size: 34 x 12.5 m, 3 sections x 8 storeys x 2 flats x 2.5 people",
