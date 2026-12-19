@@ -789,6 +789,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-iveco-s-way": [
     { title: "Wikipedia: Iveco S-Way", url: "https://en.wikipedia.org/wiki/Iveco_S-Way" },
     { title: "Wikimedia Commons: 2019 Iveco S-Way in Madrid.jpg", url: "https://commons.wikimedia.org/wiki/File:2019_Iveco_S-Way_in_Madrid.jpg" },
+    { title: "Wikimedia Commons: IVECO S-WAY zugeschnitten.jpg", url: "https://commons.wikimedia.org/wiki/File:IVECO_S-WAY_zugeschnitten.jpg" },
+    { title: "Wikimedia Commons: IVECO S-Way NP Lastwagen bei Edeka (2024).jpg", url: "https://commons.wikimedia.org/wiki/File:IVECO_S-Way_NP_Lastwagen_bei_Edeka_(2024).jpg" },
+    { title: "Wikimedia Commons: Iveco S-Way en Vilanova de Arousa.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_S-Way_en_Vilanova_de_Arousa.jpg" },
+    { title: "Wikimedia Commons: EDEKA IVECO S-Way LNG 450 (2026).jpg", url: "https://commons.wikimedia.org/wiki/File:EDEKA_IVECO_S-Way_LNG_450_(2026).jpg" },
+    { title: "Wikimedia Commons: Iveco S-Way (IMG 20220721 161155).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_S-Way_(IMG_20220721_161155).jpg" },
+    { title: "Wikimedia Commons: Nufam 2023, Rheinstetten (P1130498).jpg", url: "https://commons.wikimedia.org/wiki/File:Nufam_2023,_Rheinstetten_(P1130498).jpg" },
+    { title: "Wikimedia Commons: Iveco S-Way Prototype 2019 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_S-Way_Prototype_2019_2.jpg" },
+    { title: "Wikimedia Commons: Gefahrguttransport Düsenkraftstoff 30 1863, 1.jpeg", url: "https://commons.wikimedia.org/wiki/File:Gefahrguttransport_D%C3%BCsenkraftstoff_30_1863,_1.jpeg" },
+    { title: "Wikimedia Commons: Camion citerne à Pforzheim.jpg", url: "https://commons.wikimedia.org/wiki/File:Camion_citerne_%C3%A0_Pforzheim.jpg" },
+    { title: "Wikimedia Commons: Stokota ППЦ для светлых нефтепродуктов.JPG", url: "https://commons.wikimedia.org/wiki/File:Stokota_%D0%9F%D0%9F%D0%A6_%D0%B4%D0%BB%D1%8F_%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D1%8B%D1%85_%D0%BD%D0%B5%D1%84%D1%82%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.JPG" },
   ],
   "proc-vehicle-iveco-turbostar": [
     { title: "Wikimedia Commons: Iveco TurboStar 190-38 1994 (9630433709).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_TurboStar_190-38_1994_(9630433709).jpg" },

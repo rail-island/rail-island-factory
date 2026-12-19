@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/ivecoSWay.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -33,7 +33,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-daf-xf` | DAF XF | cabover, 4x2, semi | body: container, curtain | 15.50 x 3.21 x 3.99 | 2017 / 25 GOOD | 3,306 |
 | `veh-daf-2600` | DAF 2600 | cabover, 4x2, semi | body: box, tank | 13.19 x 2.84 x 4.00 | 1962 / 15 GOOD | 2,730 |
 | `veh-daf-cf-refuse` | DAF CF Refuse Truck | cabover, 6x2 | livery: white, green | 9.10 x 3.21 x 3.52 | 2001 / 10 GOOD | 1,946 |
-| `veh-iveco-s-way` | Iveco S-Way | cabover, 4x2, semi | body: curtain, tank | 16.60 x 3.21 x 4.00 | 2019 / 25 GOOD | 3,018 |
+| `veh-iveco-s-way` | Iveco S-Way | cabover (own face), 4x2, semi | body: curtain, tank | 16.59 x 3.21 x 4.00 | 2019 / 25 GOOD | 4,766 |
 | `veh-iveco-turbostar` | Iveco TurboStar | cabover, 6x2, semi | body: box, curtain | 16.50 x 3.12 x 4.00 | 1984 / 24 GOOD | 3,126 |
 | `veh-iveco-daily` | Iveco Daily | van, 4x2 | body: van, dropside | 5.68 x 2.36 x 2.70 | 1978 / 1 GOOD | 1,614 |
 | `veh-fiat-682` | Fiat 682 | bonnet/round, 4x2 | body: dropside, tank | 9.00 x 2.84 x 2.64 | 1952 / 9 GOOD | 1,874 |
@@ -122,6 +122,37 @@ No list row was replaced; the titles and years are the list's. Two hold an appro
 the list does not state: `veh-lohr-car-transporter` is a generic Lohr-style car carrier
 semi-trailer behind a European day-cab tractor, and `veh-magirus-ladder` is a Magirus
 M32-class ladder on a generic crew cab.
+
+### Detailed designs
+
+Some designs draw part of themselves through the kit's design hooks (below, "Design hooks")
+and were shaped on their photographs with the detailed-vehicle check loop:
+
+- **`veh-iveco-s-way`** (`generator/ivecoSWay.ts`, `assets/iveco-s-way/`). The AS high-roof
+  cab (2.30 m, roof 3.95 m) on a 3.80 m wheelbase, the fifth wheel 4.55 m back of the nose, so
+  the curtainsider combination is 16.55 m (16.59 m over the grille and the rear door bars). Its
+  face, measured on the Edeka head-on photo (107 px/m on the 2.49 m cab): the black inverted
+  trapezoid grille from 0.44 m (1.20 m wide) up to 1.66 m (1.76 m wide) with five silver chevron
+  bars rising to its sides (the Madrid, prototype and cropped head-on photos), the slim LED head
+  lamps rising outward from beside the fourth bar round the lower corners with the indicators at
+  their outer ends, the body-coloured bumper band and the black lip with the plate, the black
+  band under the windscreen (2.00-2.72 m) and up its sides, and the black visor wedge over it
+  (to 2.98 m) leaning out ahead of the roof cap (the IMG 2022 and Nufam three-quarters). The
+  sides: the door window dipping toward the mirror, no rear quarter window, the cab-coloured
+  step fairing with its two step recesses over the kit's steps, the side deflectors from the
+  fairing up to the roof standing 0.30 m back of the cab (Nufam, Vilanova), and cab-coloured
+  skirts with a black foot between the fairing and the drive wheels. Bodies: `curtain` a
+  European curtainsider 13.6 m (white roof and front wall with its corner posts and clearance
+  lamps, the blue curtains with 23 tensioning straps a side on their buckles, the rails, the
+  marker lamps, the rear portal, two doors and four locking bars); `tank` a European
+  multi-compartment aluminium fuel tank semi-trailer 12.4 m (Stokota, Pforzheim and Polizei
+  photos: a flattened elliptical section 2.47 m wide from 1.27 to 3.20 m, raised to 1.52 m over
+  the fifth wheel for its first 3.0 m and stepping down by 3.5 m, the front 0.25 m back of the
+  trailer's front, five compartments with four bulkhead bands and a manhole dome each, the
+  walkway and the folded rails on six posts, the loading cabinets ahead of the axles and two
+  hose tubes a side over them, the rear valve box with the orange ADR plate and the outlets,
+  the ladder up the rear head); 15.36 m over everything. Triangles: 4,766 with the curtain,
+  4,940 with the tank (LOD 176 and 186; before the pass 3,018 and 3,302, LOD 166 and 176).
 
 ## The kit
 
@@ -214,6 +245,24 @@ truck 40, drawbar trailers 55). The game's truck import names its nodes `truck` 
 `trailer`; a road train's `trailer2` and `trailer3` need the game to follow the chain (it
 moves an articulated bus's sections the same way).
 
+### Design hooks
+
+A design that needs a shape the kit has no option for draws it itself, through two optional
+hooks that leave every other design as it was:
+
+- `CabSpec.caboverFace(k, face)`: a cab-over whose face the design draws. The kit then draws
+  no grille, head lamps, bumper or sun visor and calls the hook last in `caboverCab`, inside the
+  truck's part, with the shell's levels, its front, back, half width and bottom and the front
+  axle's place and sweep (`CaboverFace`). The hook may draw anything else on the cab too
+  (deflectors, fairings, skirts) and keeps its own masses for the low detail.
+- `TrailerSpec.trailerOwnBody(k, body, place)`: the trailer's body drawn by the design in
+  place of the kit's body kind; the kit still draws the underframe, landing gear, axles,
+  mudguards, side guards and rear end (`TrailerBodyPlace`: the trailer's front and rear, the
+  underframe's top, the tyres and the axles' x). The body kind stays what the parameters and
+  OpenTTD read.
+- `CabSpec.quarterWindow: false` leaves out the rear quarter window the kit draws on a long
+  cab-over without a sleeper box.
+
 ### The low detail
 
 `buildTruckLod` draws the masses the full model keeps (`Kit.keep`/`mass`: the shells' bounds,
@@ -250,7 +299,8 @@ them (the spec's open risk).
 ## Deviations
 
 - Cab shapes are generic per kind: a design is its sizes, axles, colours and kit options, not a
-  surface traced from photographs; makers' badges, lettering and liveries' logos are left out.
+  surface traced from photographs (the detailed designs above draw their faces themselves);
+  makers' badges, lettering and liveries' logos are left out.
 - Doors open nowhere; cabs have no interiors.
 - Drawbar trailers and road train dollies have one hinge each, not two (above).
 - The mobile crane's boom and the turntable ladder are parts (`boom`, `ladder`) the game may

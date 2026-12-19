@@ -15,6 +15,7 @@ import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
 } from "./worldTruckPresets.ts";
+import { sWayCurtain, sWayFace, sWayTank } from "./ivecoSWay.ts";
 
 /** The low detail's budget of a spec: 100 triangles a section, at most 300 (lod.ts lodBudget). */
 const lodOf = (s: TruckSpec): MeshBuilder => buildTruckLod(s, Math.min(300, 100 * (1 + (s.trailers?.length ?? 0))));
@@ -207,8 +208,15 @@ export function dafCfRefuseLod(p?: ParamValues): MeshBuilder { return lodOf(dafC
 
 export const IVECO_S_WAY_PARAMS = bodyParam(CURTAIN, TANK);
 export function ivecoSWaySpec(p?: ParamValues): TruckSpec {
-  return tractor(euCab("high", { top: 3.95, screen: [2.0, 2.98], lamps: "slim", grille: "bars" }), euTrailer(pick(IVECO_S_WAY_PARAMS, p)),
-    { cab: "#1a4fa0", cab2: "#2b2d31", body: "#eef0f2", canvas: "#1a4fa0" }, { fifth: 4.6 });
+  // the AS high-roof cab: its face, visor, deflectors and skirts drawn by ivecoSWay.ts; a 3.80 m wheelbase
+  const cab = euCab("high", { top: 3.95, screen: [2.0, 2.72], lamps: "slim", grille: "bars", quarterWindow: false, caboverFace: sWayFace });
+  const tank = pick(IVECO_S_WAY_PARAMS, p) === "tank";
+  const semi = tank ? euSemi("tank", { length: 12.4, floor: 1.27, top: 3.2 }) : euSemi("curtain");
+  const trailer: TrailerSpec = tank
+    ? { ...semi, body: { ...semi.body, from: 0.25, to: 12.15, hw: 1.235 }, trailerOwnBody: sWayTank }
+    : { ...semi, trailerOwnBody: sWayCurtain };
+  return tractor(cab, trailer, { cab: "#1a4fa0", cab2: "#2b2d31", body: "#eef0f2", canvas: "#1a4fa0", grille: "#18191c", art: "#f0821e" },
+    { fifth: 4.55, chassis: { axles: [steer(1.45), drive(5.25)], length: 6.2 } });
 }
 export function ivecoSWay(p?: ParamValues): MeshBuilder { return buildTruck(ivecoSWaySpec(p)); }
 export function ivecoSWayLod(p?: ParamValues): MeshBuilder { return lodOf(ivecoSWaySpec(p)); }
