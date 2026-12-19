@@ -973,6 +973,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
       k.blk("steel", cab.back - 0.2, cab.back - 0.1, c.frame, Math.min(cab.top + 0.1, t.body.top + 0.2), -1.15, 1.15);
     }
     decorate(k, s, cab);
+    if (s.ownFittings?.truck) s.ownFittings.truck(k, { ox, rear: truck.rear, pivot: truck.pivot, cab, r, zo: g.zo });
   });
   // the steered wheels, axle by axle, as parts of the truck's
   const steered = c.axles.filter((a) => a.steer);
@@ -989,6 +990,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
     k.m.part(u.node, u.pivot, () => {
       k.sec = i + 1;
       drawTrailer(k, s, u, i + 2 === units.length);
+      if (s.ownFittings?.trailer) s.ownFittings.trailer(k, { ox: u.ox, rear: u.rear, pivot: u.pivot, cab, r: u.trailer!.wheel ?? 0.5, zo: 1.25, trailer: u.trailer! });
     });
   });
   const rig: VehicleRig = {

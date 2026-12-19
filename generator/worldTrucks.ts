@@ -13,6 +13,7 @@ import { buildTruck, buildTruckLod } from "./truckBodies.ts";
 import { dailyShell } from "./ivecoDaily.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
 import { transitMk1Shell } from "./fordTransitMk1.ts";
+import { fh16Face, fh16Tractor, fh16Trailer } from "./volvoFh16.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
@@ -89,8 +90,13 @@ export function scaniaLb141Lod(p?: ParamValues): MeshBuilder { return lodOf(scan
 
 export const VOLVO_FH16_PARAMS = bodyParam(["lowLoader", "Low loader"], CURTAIN);
 export function volvoFh16Spec(p?: ParamValues): TruckSpec {
-  return tractor(euCab("high", { top: 3.98, floor: 1.32, screen: [2.05, 3.0], lamps: "slim", beacon: "amber" }), euTrailer(pick(VOLVO_FH16_PARAMS, p), { axles: 3 }),
-    { cab: "#1f4e9c", cab2: "#c8cdd3", body: "#e8eaec", canvas: "#1f4e9c", load: "#e9b11c" }, { axles: "6x4", wheel: 0.55, fifth: 4.7 });
+  const kind = pick(VOLVO_FH16_PARAMS, p);
+  const low = kind === "lowLoader";
+  // the Globetrotter XL cab with the FH's own face (volvoFh16.ts); a 3-axle semi-low-loader with a 6 m well, or a curtainsider
+  const cab = euCab("high", { top: 3.98, floor: 1.32, screen: [2.22, 3.12], rake: 0.24, corner: 0.2, grille: "none", lamps: "slim", beacon: "amber", ownFace: fh16Face });
+  return tractor(cab, euTrailer(kind, low ? { axles: 3, length: 15.5, rear: 1.3, floor: 1.21 } : { axles: 3 }),
+    { cab: "#1f4e9c", cab2: "#c8cdd3", body: low ? "#33373d" : "#e8eaec", canvas: "#c3c7cc", load: "#e9b11c", art: "#e0b02a" },
+    { axles: "6x4", wheel: 0.55, fifth: 4.85, extra: { ownFittings: { truck: fh16Tractor, trailer: fh16Trailer } } });
 }
 export function volvoFh16(p?: ParamValues): MeshBuilder { return buildTruck(volvoFh16Spec(p)); }
 export function volvoFh16Lod(p?: ParamValues): MeshBuilder { return lodOf(volvoFh16Spec(p)); }

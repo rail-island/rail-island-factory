@@ -107,6 +107,39 @@ export interface CabSpec {
   transitShell?: (k: Kit, c: CabSpec, p: CabPlace, rearAxle: number | null) => CabResult;
   /** A van drawn by its own shell instead of the kit's generic van (typeHVan.ts: the Citroen Type H). */
   typeHShell?: boolean;
+  /**
+   * A design's own cab face (a cab-over only): when set, the kit draws the shell, the
+   * windscreen, the sides, steps, fenders and the roof equipment, and calls this in place
+   * of its grille, head lamps, bumper, sun visor and mirrors (the Volvo FH16's face).
+   */
+  ownFace?: (k: Kit, at: OwnFaceAt) => void;
+}
+
+/** What a cab-over's own face (CabSpec.ownFace) is drawn on: the shell's levels and where it stands. */
+export interface OwnFaceAt {
+  levels: readonly Level[];
+  /** The shell's front at its bottom, its back wall, its bottom, its half width and centre line. */
+  xF: number;
+  x0: number;
+  bottom: number;
+  hw: number;
+  zc: number;
+  /** The front axle and the wheels' sweep (the kit's cab placement). */
+  place: CabPlace;
+}
+
+/** Where a design's own fittings (TruckSpec.ownFittings) go: a unit of the chain, the truck's cab, its gear. */
+export interface OwnFittingsAt {
+  /** x of the unit's u = 0, its rear end's x, its hinge. */
+  ox: number;
+  rear: number;
+  pivot: Vec3;
+  /** The truck's cab as drawn (on a trailer: the same, for reference). */
+  cab: CabResult;
+  /** The unit's tyre radius and the outer tyre faces' half track. */
+  r: number;
+  zo: number;
+  trailer?: TrailerSpec;
 }
 
 export interface AxleSpec {
@@ -223,6 +256,11 @@ export interface TruckSpec {
     cab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
     trailer?: (k: Kit, t: TrailerSpec, at: PhotoTrailerPlace) => void;
   };
+  /**
+   * A design's own fittings, drawn after the kit's in the unit's part: on the truck
+   * (`truck`, after its chassis and body) and on each trailer (`trailer`, after it).
+   */
+  ownFittings?: { truck?: (k: Kit, at: OwnFittingsAt) => void; trailer?: (k: Kit, at: OwnFittingsAt) => void };
 }
 
 /** Where a trailer stands, for a design's own trailer drawing: its front's and rear's x, its frame's top, its hinge. */
@@ -759,13 +797,16 @@ export function caboverCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
   // the grille and the head lamps in the lower front
   const gy0 = bottom + 0.12;
   const gy1 = c.screen[0] - 0.1;
-  if (gy1 > gy0 + 0.08) grille(k, c.grille, L, Math.min(0.75, hw * 0.6), gy0, gy1, zc);
-  const ly0 = low ? c.floor + 0.25 : Math.max(bottom - 0.55, 0.45);
-  // the bumper below (or on) the shell's bottom, its lamps
-  const by1 = low ? c.floor + 0.42 : bottom + 0.02;
-  bumper(k, xF + 0.05, hw - 0.03, Math.max(0.3, by1 - 0.5), by1, 0.3, true, "bumper", p.wheelX + R + 0.02);
-  headLamps(k, c.lamps, xF + 0.05, hw - 0.32, ly0, ly0 + 0.2, 0.36, zc);
-  if (c.visor && L.length > 3) frontPanel(k, "cab", L, span(half + 0.02, c.screen[1] + 0.02, Math.min(c.screen[1] + 0.2, L[3]!.y - 0.01), zc), 0.06, 0.06);
+  if (c.ownFace) c.ownFace(k, { levels: L, xF, x0, bottom, hw, zc, place: p });
+  else {
+    if (gy1 > gy0 + 0.08) grille(k, c.grille, L, Math.min(0.75, hw * 0.6), gy0, gy1, zc);
+    const ly0 = low ? c.floor + 0.25 : Math.max(bottom - 0.55, 0.45);
+    // the bumper below (or on) the shell's bottom, its lamps
+    const by1 = low ? c.floor + 0.42 : bottom + 0.02;
+    bumper(k, xF + 0.05, hw - 0.03, Math.max(0.3, by1 - 0.5), by1, 0.3, true, "bumper", p.wheelX + R + 0.02);
+    headLamps(k, c.lamps, xF + 0.05, hw - 0.32, ly0, ly0 + 0.2, 0.36, zc);
+    if (c.visor && L.length > 3) frontPanel(k, "cab", L, span(half + 0.02, c.screen[1] + 0.02, Math.min(c.screen[1] + 0.2, L[3]!.y - 0.01), zc), 0.06, 0.06);
+  }
   // the steps behind the front wheel, under the door, and the mudguard round the wheel below the cab
   let steps = x0;
   if (!low) {
@@ -779,7 +820,7 @@ export function caboverCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
       if (Math.min(a1, rearAngle(p, R + 0.04, a1)) - a0 > 8) fender(k, "trim", p.wheelX, ay, R, R + 0.04, a0, Math.min(a1, rearAngle(p, R + 0.04, a1)), ...ord(zc + s * (hw - 0.4), zc + s * (hw - 0.06)));
     }
   }
-  mirrors(k, c.mirrors, at(L, c.screen[1], (l) => l.xf) - 0.2, (c.screen[0] + c.screen[1]) / 2, hw, zc);
+  if (!c.ownFace) mirrors(k, c.mirrors, at(L, c.screen[1], (l) => l.xf) - 0.2, (c.screen[0] + c.screen[1]) / 2, hw, zc);
   roofKit(k, c, L, zc);
   return { back: x0, top: L[L.length - 1]!.y, hw, front: xF, steps, roof: L[L.length - 1]!.xf };
 }

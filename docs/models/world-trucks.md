@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -20,7 +20,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-scania-r` | Scania R 500 | cabover, 4x2, semi | body: curtain, box, tank | 16.55 x 3.21 x 4.00 | 2004 / 25 GOOD | 3,054 |
 | `veh-scania-s-v8` | Scania S 730 V8 | cabover, 6x2, semi | body: curtain, reefer | 16.70 x 3.21 x 4.14 | 2016 / 25 GOOD | 3,314 |
 | `veh-scania-lb141` | Scania LB 141 | cabover, 4x2, semi | body: box, tank | 14.70 x 2.84 x 4.00 | 1976 / 22 GOOD | 2,730 |
-| `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 16.70 x 3.21 x 4.12 | 1993 / 45 STEL | 3,060 |
+| `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 18.76 x 3.21 x 4.12 | 1993 / 45 STEL | 4,920 |
 | `veh-volvo-f88` | Volvo F88 | cabover, 4x2, semi | body: box, tank | 13.60 x 2.84 x 4.00 | 1965 / 18 GOOD | 2,730 |
 | `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.40 x 3.13 x 3.50 | 2010 / 18 COAL | 4,098 |
 | `veh-mb-actros` | Mercedes-Benz Actros | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.17 x 4.00 | 2018 / 25 GOOD | 2,994 |
@@ -371,11 +371,56 @@ Caterpillar 797F 15.1 x 10.1 x 8.2 m, the Berliet T100 13.6 m long; the road tra
 each truck to its spec instead (`test/worldTrucks.test.ts`). The game needs a size class for
 them (the spec's open risk).
 
+### A design's own drawing
+
+Two optional hooks let a design draw what the kit's generic parts cannot, in its own module, while
+the kit still lays out the truck, its parts, rig and low detail (every other design is unchanged):
+
+- `CabSpec.ownFace(k, at)` (a cab-over only): called in place of the kit's grille, head lamps,
+  bumper, sun visor and mirrors, with the shell's levels, its front, back, bottom, half width and the
+  cab's placement (`OwnFaceAt`); the kit still draws the shell, windscreen, side glass, steps,
+  fenders and roof equipment.
+- `TruckSpec.ownFittings.truck(k, at)` and `.trailer(k, at)`: called in the truck's part after its
+  chassis and body, and in each trailer's part after the trailer (`OwnFittingsAt`: the unit's x
+  frame, hinge, the drawn cab, tyre radius and track, the trailer's spec).
+
+Masses drawn with `Kit.mass`/`keep` there join the low detail like the kit's own.
+
+## Detailed designs
+
+- **Volvo FH16** (`veh-volvo-fh16`, `generator/volvoFh16.ts`): the current FH (2021 on), FH16
+  Globetrotter XL cab (2.49 x 2.3 m, roof 3.98 m, windscreen 2.22-3.12 m) on a 6x4 tractor
+  (front axle 1.45 m back of the nose, drive axles at 4.5 and 5.82 m: 3.7 m to the bogie's centre,
+  tyres 1.1 m, fifth wheel 1.2 m high at 4.85 m). Its face (`fh16Face`), from the IAA 2024 FH16 780
+  and the 2024 FH16 photographs (heights scaled to the published roof): the lower front with the dark
+  air dam (0.3-0.5 m) and the plate, the lower grille's chrome frame (1.6 m wide, 0.5-1.14 m)
+  narrowing at its foot round two dark insets with their bars and its comb, the upper grille's
+  vertical slats (1.2-1.52 m) in a dark surround, the tall V-shaped head lamps at the corners (lens,
+  the running light down the inner edge and along the foot, fog lamp, the housing wrapping onto the
+  side with its indicator), the iron mark (ring, dark centre, arrow) with its diagonal across the panel
+  under the wiper cowl (1.98-2.2 m, two vents), the windscreen's black frame and wipers, the dark sign
+  band with its light and the sun visor's lip over the windscreen, and the big mirrors (main and
+  wide-angle glass) on arms from the door's top. Its fittings (`fh16Tractor`): the step casings behind
+  the front wheels, the side deflectors back of the cab's rear corners, and side skirts over the tanks
+  from the steps to the drive axles (the Globetrotter and the tow truck photographs). The
+  `lowLoader` trailer (`fh16Trailer`; the Langendorf semi-low-loader photographed behind an FH) is a
+  3-axle semi-low-loader of 15.5 m: the gooseneck rests on the fifth wheel (floor 1.21 m, top 1.66 m)
+  with a wooden deck, the **well deck flat at 0.92 m**, 2.54 m wide, from 4.5 to 10.65 m back of the
+  trailer's front (6.15 m, where the loads stand), the deck over the axles (1.43 m) with its wooden
+  deck, lashing points, side marker lamps and cross-members along the well, and the red-and-white
+  warning boards on the rear corners; the `curtain` trailer (the FH12 curtainsider photograph) has a
+  light grey curtain with its straps and buckles along the foot. The low loader carries the flat
+  loads (`load: "flat"`, [loads.md](loads.md)): the excavator as goods, logs, steel tubes, lumber
+  and cement. 4,920 triangles (low loader with the excavator, counted before the flat loads) and
+  5,856 (curtain), the low detail 144 and 114.
+
 ## Deviations
 
 - Cab shapes are generic per kind: a design is its sizes, axles, colours and kit options, not a
-  surface traced from photographs (the Ford Transit Mk1's own shell aside); makers' badges,
-  lettering and liveries' logos are left out (but the Transit's FORD letters).
+  surface traced from photographs; makers' badges, lettering and liveries' logos are left out. The
+  designs drawn from their photographs (the detail passes: "A design's own drawing", "Detailed
+  designs") add their own shells, faces, bodies and fittings, the Ford Transit Mk1's FORD letters
+  among them.
 - Doors open nowhere; cabs have no interiors.
 - Drawbar trailers and road train dollies have one hinge each, not two (above).
 - The mobile crane's boom and the turntable ladder are parts (`boom`, `ladder`) the game may
