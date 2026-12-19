@@ -154,6 +154,7 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
   for (const a of c.axles) {
     const x = ox - a.at;
     if (!a.steer) {
+      if (cab.ownBody) continue;
       if (guardY + 0.05 < Math.min(over, fifthY) - 0.01) mudguards(k, x, g, !!a.dual, guardY);
     } else if (a !== c.axles[0] && x < cab.back) {
       // a second steered axle behind the cab: its own arched mudguards, clear of its tyres' sweep and the wheels' ahead
@@ -195,6 +196,7 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
     k.blk("chassis", xr - 0.2, xr + 0.05, c.hitch - 0.12, c.hitch + 0.12, -0.18, 0.18);
   }
   if (rear < 0) return;
+  if (van && cab.ownBody) return;
   if (van && cab.back <= xr + 0.3) {
     // a van's tail: the lamps on its rear wall, the bumper under them
     const hw = cab.hw;
@@ -928,7 +930,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   k.m.part("truck", [0, 0, 0], () => {
     k.sec = 0;
     cab = s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
-      : s.cab.kind === "van" ? vanCab(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
+      : s.cab.kind === "van" ? (s.cab.vanShell ?? vanCab)(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)
           : hoodCab(k, s.cab, place);
     const hasTrailer = (s.trailers?.length ?? 0) > 0;

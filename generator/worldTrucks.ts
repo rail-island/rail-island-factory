@@ -11,6 +11,7 @@ import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, t
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
+import { transitMk1Shell } from "./fordTransitMk1.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
@@ -512,10 +513,12 @@ export function scammellContractorLod(): MeshBuilder { return lodOf(scammellCont
 export const TRANSIT_PARAMS = colourParam(["white", "White"], ["red", "Red"], ["blue", "Blue"]);
 const TRANSIT_COLOURS: Record<string, string> = { white: "#ecebe4", red: "#b02a25", blue: "#2b4f86" };
 export function fordTransitMk1Spec(p?: ParamValues): TruckSpec {
+  // the short-wheelbase panel van: 4.43 m over the bumpers, 2.69 m wheelbase, 1.97 m wide, 1.99 m high
+  // (assets/ford-transit-mk1/SOURCES.md); its own shell (fordTransitMk1.ts) in the kit's van slot
   return rigid(
-    { kind: "van", length: 4.42, width: 1.97, floor: 0.32, top: 2.0, screen: [1.0, 1.55], rake: 0.35, corner: 0.18, bonnet: { length: 0.75, y: 0.98 }, grille: "bars", lamps: "round", mirrors: "small" },
-    frame(4.4, 0.33, [steer(0.85), drive(3.6, false)], { frame: 0.55, tanks: "none" }),
-    body("none", 0, 0, 0, 0), { cab: TRANSIT_COLOURS[pick(TRANSIT_PARAMS, p)]!, rim: "#c6c9ce" },
+    { kind: "van", length: 4.32, width: 1.97, floor: 0.35, top: 1.99, screen: [1.33, 1.86], rake: 0.44, corner: 0.2, bonnet: { length: 0.67, y: 1.33 }, grille: "bars", lamps: "round", mirrors: "small", vanShell: transitMk1Shell },
+    frame(4.43, 0.315, [steer(0.7), drive(3.39, false)], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }),
+    body("none", 0, 0, 0, 0), { cab: TRANSIT_COLOURS[pick(TRANSIT_PARAMS, p)]!, rim: "#c6c9ce", chassis: "#2a2b2d" },
   );
 }
 export function fordTransitMk1(p?: ParamValues): MeshBuilder { return buildTruck(fordTransitMk1Spec(p)); }
