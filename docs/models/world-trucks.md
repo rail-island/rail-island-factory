@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/truckGranite.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -79,7 +79,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-freightliner-cascadia` | Freightliner Cascadia | hood/sloped, 6x4, semi | body: dryVan, reefer | 22.38 x 3.16 x 4.10 | 2007 / 20 GOOD | 3,432 |
 | `veh-mack-b61` | Mack B-61 | bonnet/round, 6x4, semi | body: box, tank | 15.37 x 2.84 x 3.80 | 1953 / 15 GOOD | 3,448 |
 | `veh-mack-anthem` | Mack Anthem | hood/aero, 6x4, semi | body: dryVan, tank | 22.23 x 3.16 x 4.10 | 2018 / 20 GOOD | 3,444 |
-| `veh-mack-granite-dump` | Mack Granite Dump Truck | hood/square, 6x4 | - | 8.50 x 3.16 x 3.14 | 2002 / 14 COAL | 2,594 |
+| `veh-mack-granite-dump` | Mack Granite Dump Truck | hood/square (granite), 6x4 | - | 8.17 x 3.04 x 3.53 | 2002 / 14 COAL | 3,604 |
 | `veh-international-transtar` | International Transtar Cabover | cabover, 6x4, semi | body: dryVan, tank | 16.86 x 3.16 x 4.10 | 1968 / 20 GOOD | 3,172 |
 | `veh-international-acco` | International ACCO | cabover, 6x4 | body: dropside, tipper | 7.60 x 2.89 x 2.89 | 1965 / 10 GOOD | 2,164 |
 | `veh-western-star-4900` | Western Star 4900 | hood/square, 6x4, semi | body: dryVan, flatbed | 22.93 x 3.16 x 4.10 | 1990 / 20 GOOD | 3,720 |
@@ -152,6 +152,8 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
   and lamps on it, fenders arched over the wheels, the bumper; the cab box behind, a US
   sleeper (raised and faired in when taller), chrome stacks and air cleaners. A `bonnet`
   (historic) has round fenders with the lamps on them and running boards.
+- **granite** (`CabSpec.granite`, `truckGranite.ts` `graniteCab`): the Mack Granite's own
+  hood cab, drawn instead of the kit's (below, "The Mack Granite").
 - **van**: bonnet, windscreen and box in one shell, cut round both axles' arches (Iveco
   Daily, Ford Transit, the corrugated Citroen H).
 - **mining**: the deck across the front over the radiator, its handrails and the diagonal
@@ -161,7 +163,8 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
 
 Frame rails (inside the steered tyres' sweep), the engine block, axles with differentials,
 single or dual tyres (16-gons with a flat side on the road; `lite` 12-gons for a road
-train's trailers; spoked for the Model TT), mudguards below whatever rides over them, box or
+train's trailers; spoked for the Model TT), mudguards below whatever rides over them
+(none with `noRearBlades`: a US dump truck's bare tandem), box or
 round fuel tanks and side guards fitted into the gaps between the wheels' sweeps, the fifth
 wheel, a hitch. Any number of axles may steer (8x4 tippers, the AEC Mammoth Major, the
 BelAZ, the crane carrier): each steered axle is a pair of parts in the truck's node
@@ -173,7 +176,7 @@ axles, so the rig's Ackermann angles turn the second axle less.
 `box`, `curtain`, `reefer` (unit on the front wall), `container`, `tank` (round or
 elliptical, bands, walkway, manholes, saddles), `tipper` (bin, headboard, ribs, ram; with
 `load: gravel` a coal, an iron ore, a grain, a stone and a sand heap, each a hidden load part on the bin's floor,
-[loads.md](loads.md)), `dump` (a mining body with its canopy), `flatbed` (with no `load`, bundles of
+[loads.md](loads.md)), a `tipper` with `usDumpBin` is the US dump body (`truckGranite.ts` `usDumpBin`: below, "The Mack Granite"), `dump` (a mining body with its canopy), `flatbed` (with no `load`, bundles of
 lumber and pallets of cement, each a hidden stepped load part on the deck: a bundle or a pallet a step,
 the bottom layer first), `dropside`, `canvas` (dropside and
 tilt), `logs` (the logs a hidden `wood` load part on the bunks, stepped a log or two at a time, the bottom row first), `mixer` (the tilted drum, its stripe, water tank, hopper and chute), `refuse`
@@ -221,6 +224,43 @@ the bodies, bumpers, tanks, fenders), each a box in its colour in its section, t
 windscreens and side windows in the LOD glass on their shells' boxes, the wheels as hexagonal
 discs, within 100 triangles a section (at most 300; `fitLod` drops the ranked details
 first). The sections are the full rig's.
+
+### The Mack Granite
+
+`veh-mack-granite-dump` is the one truck drawn from its photographs rather than from the kit's
+generic shapes (`truckGranite.ts`, switched on by `CabSpec.granite` and `BodySpec.usDumpBin`;
+every other design builds byte-identical). It is a Granite GU 6x4 dump truck with the 2008
+face, measured on the left-side photograph in `assets/mack-granite-dump/` at about 170 px/m
+(tyres 1.07 m, tandem spread 1.33 m), the face and fittings from the head-on and three-quarter
+photographs:
+
+- the **set-forward front axle** 1.05 m behind the bumper; the cowl 2.11 m and the cab's back
+  3.45 m back; the tandem 5.80 and 7.13 m back (5.46 m to its centre);
+- the **square hood** 2.12-2.22 m high, its face narrower than the hood with chamfered cheeks,
+  a crest along its top, the bulldog on the nose, three vents on each side ahead of the cowl;
+- the **tall grille**: a chrome surround with its dipped top on a dark shadow line, the black
+  insert with six chrome bars and the MACK band; the head lamps (two lenses) in dark housings on
+  the fascia's corners, the indicators on the cheeks;
+- the black **fender flares** round the front arches (clear of the tyres' sweep at lock) down to
+  a mud flap; the polished **steel bumper** with the plate and tow eyes;
+- the **day cab**: floor 1.34 m, roof 2.93 m, a raked split windscreen (2.25-2.80 m), the door
+  window and seams, the grab handle, the back window, five roof lamps, air horns, West Coast
+  mirrors on two chrome arms, spot mirrors on stalks on the hood;
+- under the cab the **step box** with chrome treads and a hanging step, behind it the fuel tank
+  and the DPF on the right, the battery box and a round tank on the left; the **exhaust stack**
+  behind the cab's left corner; mud flaps behind the tandem and no blades over it;
+- the **US dump body** (3.71-7.93 m, floor 1.37 m, rim 2.53 m): a smooth bin whose lower edge
+  is rounded in, boxed top rails and a rub rail, the headboard and the **cab protector** reaching
+  0.62 m forward over the roof to 3.27 m, the tailgate between tall posts (2.73 m) with the tail
+  lamps, its apron, the hoist ahead of the bin, the **tarp arms** from pivots on the sides to the
+  tarp roll on the protector. The bulk heaps are the kit's five load parts (`load-coal-truck`, ...),
+  shaped to the bin's section and heaped 8 cm over the rim.
+
+It counts 3,604 triangles with a heap shown (3,972 with all five); the low detail keeps the
+cab, the hood from the bumper's top, the flares as one black band, the bumper, the body and the
+protector within its 100 triangles (no heap: the body's box stands to the rim). The front axle,
+cab and body positions differ from the earlier draft (which put the axle 1.0 m back and the body
+higher and longer); the face is the GU's, not the 2002 CV713's body-coloured grille surround.
 
 ## Parameters, game properties, OpenTTD and sounds
 

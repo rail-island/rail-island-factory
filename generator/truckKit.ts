@@ -93,6 +93,8 @@ export interface CabSpec {
   deck?: { y: number; to: number };
   /** A van's corrugated sides: the ribs' pitch. */
   ribs?: number;
+  /** The Mack Granite's own hood, face, flares, day cab and under-cab fittings (truckGranite.ts graniteCab) instead of the kit's hood cab. */
+  granite?: boolean;
 }
 
 export interface AxleSpec {
@@ -126,6 +128,8 @@ export interface ChassisSpec {
   hitch?: number;
   /** Wheel discs' style: plain steel, spoked (an early truck), lite (no hub, fewer sides: a road train's trailers). */
   wheels?: "disc" | "spoke" | "lite";
+  /** No flat mudguard blades over the rear axles (a US dump truck's bare tandem; its mud flaps hang behind). */
+  noRearBlades?: boolean;
 }
 
 export type BodyKind =
@@ -146,6 +150,11 @@ export interface BodySpec {
   load?: "cars" | "machine" | "gravel" | "none";
   /** A tank's cross-section: round, or elliptical (wider than tall). */
   round?: boolean;
+  /**
+   * A tipper drawn as a US dump body (truckGranite.ts usDumpBin): a smooth bin with a rounded lower
+   * edge, the cab protector's top and how far it reaches forward of the headboard, tarp arms and roll.
+   */
+  usDumpBin?: { shieldTop: number; shieldReach: number; tarp?: boolean };
 }
 
 /**
