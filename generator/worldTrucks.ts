@@ -597,7 +597,7 @@ export const W900_PARAMS = bodyParam(DRY_VAN, TANK);
  * 42 ft petroleum tank on a tandem.
  */
 export function kenworthW900Spec(p?: ParamValues): TruckSpec {
-  const cab = usHood("square", { width: 2.44, length: 1.15, floor: 1.24, top: 2.96, screen: [2.04, 2.62], hood: { length: 2.0, top: 2.03, hw: 0.6 }, sleeperLen: 1.82, sleeperTop: 3.45, cleaners: true, bespokeCab: w900Cab });
+  const cab = usHood("square", { width: 2.44, length: 0.95, floor: 1.24, top: 2.96, screen: [2.04, 2.62], hood: { length: 2.2, top: 2.03, hw: 0.72 }, sleeperLen: 1.82, sleeperTop: 3.45, cleaners: true, bespokeCab: w900Cab });
   const kind = pick(W900_PARAMS, p);
   const trailer: TrailerSpec = kind === "tank"
     ? { ...usSemi("tank", { length: 12.8 }), sideGuards: false, body: body("tank", 0.3, 12.65, 1.3, 3.2, { hw: 1.22, round: false, bespokeBody: w900Tank }) }

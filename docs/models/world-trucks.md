@@ -71,7 +71,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-lohr-car-transporter` | Car Transporter | cabover, 4x2, semi | - (the cars a hidden load part) | 16.20 x 3.21 x 4.09 | 2010 / 12 GOOD | 3,382 |
 | `veh-peterbilt-379` | Peterbilt 379 | hood/square, 6x4, semi | body: dryVan, flatbed | 22.58 x 3.16 x 4.10 | 1987 / 20 GOOD | 3,708 |
 | `veh-peterbilt-579` | Peterbilt 579 | hood/aero, 6x4, semi | body: dryVan, reefer | 22.48 x 3.16 x 4.10 | 2012 / 20 GOOD | 3,444 |
-| `veh-kenworth-w900` | Kenworth W900 | hood/square (own: W900L), 6x4, semi | body: dryVan, tank | 22.44 x 2.72 x 4.10 | 1961 / 20 GOOD | 6,508 |
+| `veh-kenworth-w900` | Kenworth W900 | hood/square (own: W900L), 6x4, semi | body: dryVan, tank | 22.44 x 2.72 x 4.10 | 1961 / 20 GOOD | 6,584 |
 | `veh-kenworth-t680` | Kenworth T680 | hood/aero, 6x4, semi | body: dryVan, flatbed | 22.33 x 3.16 x 4.10 | 2013 / 20 GOOD | 3,432 |
 | `veh-kenworth-k100` | Kenworth K100 | cabover, 6x4, semi | body: dryVan, tank | 17.91 x 3.16 x 4.10 | 1960 / 20 GOOD | 3,284 |
 | `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square, 6x4, drawbar | - | 22.55 x 3.27 x 3.60 | 1970 / 30 WOOD | 5,072 |
@@ -228,13 +228,18 @@ design draws as before.
 **Kenworth W900** (`kenworthW900.ts`): the long-hood W900L with a 72 in raised-roof sleeper,
 from the six photographs in `assets/kenworth-w900/` (its `SOURCES.md` gives each one's use, the
 scales and the figures). Bumper to back of cab 3.31 m (130 in), the front axle 0.85 m behind the
-bumper, wheelbase 6.6 m (260 in), the fifth wheel 7.15 m back. Modelled: the chrome bumper with
+bumper, wheelbase 6.6 m (260 in), the fifth wheel 7.15 m back. Of the 130 in, the hood takes
+2.1 m from the grille face to the windscreen foot and the cab 0.95 m to the sleeper (the two
+W900L photographs give a hood about 2.2 times the cab). Modelled: the chrome bumper with
 its ends wrapped back, indicators, fog lamps and tow slots; the narrow grille (1.24 x 1.2 m) in
 its chrome surround with 13 vertical bars and the emblem rising over the crown (front photos);
-the flat-sided hood with a crowned top and its nameplate; the swept fenders round the steered
-wheels from the hood's sides out to 2.44 m, a rolled outer edge, their tails dropping behind
-the wheels (the black W900L), the twin rectangular lamps in chrome pods on their fronts and an
-amber marker on top; the tall chrome air cleaners on the cowl with their bands and intakes; the
+the flat-sided hood with a crowned top and its nameplate, widening back from 1.14 m at the
+grille to 1.44 m at the cowl, so the grille stands narrower than the hood and over its crown;
+the full swept fenders round the steered wheels from the hood's sides out to 2.44 m, starting
+at the bumper's top, wrapping forward of the wheel and running back in a long tail to the step
+box, a rolled outer edge, their inner arch widened rather than lifted for the clearance at full
+lock, the twin rectangular lamps in chrome pods on their fronts and an amber marker on top; the
+tall chrome air cleaners at the cab's front corners with their bands and intakes; the
 cab 2.08 m wide with its split flat windscreen, drop visor with five cab lamps, air horns, door
 seams, window and handle, chrome sill strip; the West Coast mirrors on two arms with a spot
 mirror; chrome step boxes with two treads; the sleeper rising 0.5 m over the cab's roof, its
@@ -248,7 +253,7 @@ four locking bars and the ICC guard's posts. The **tank** is a 42 ft DOT 406 pet
 four compartments, the walkway with a manhole a compartment, low rollover rails and the
 fold-down hand rail, the rear ladder, side rails along the barrel's lower edge with their red and
 white tape, hose tubes either side, the valve cabinet on the left, the belly's product
-manifold, saddles front and rear. Triangles: dry van 6,508, tank 6,984 (the draft's 3,708 and
+manifold, saddles front and rear. Triangles: dry van 6,584, tank 7,060 (the draft's 3,708 and
 4,290); the low detail 196 each, the tank as three stacked masses. The livery stays the draft's
 black; makers' lettering is left out.
 

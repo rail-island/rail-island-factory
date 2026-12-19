@@ -23,12 +23,16 @@ import type { BodyPlace } from "./truckBodies.ts";
 
 /** The bumper's face, depth, bottom and top. */
 const BUMPER = { u: 0.02, d: 0.21, y0: 0.38, y1: 0.92, hw: 1.22 };
-/** The hood: its front (the grille's plane) and rear (the cowl), its half width, its top at the front and at the cowl, its sides' foot. */
-const HOOD = { u0: 0.3, u1: 2.2, hw: 0.6, top0: 1.95, top1: 2.03, foot: 1.12 };
-/** The grille: outer half width, bottom and top of the chrome surround. */
-const GRILLE = { hw: 0.62, y0: 0.8, y1: 1.99, frame: 0.065, bars: 13 };
+/**
+ * The hood: its front (the grille's plane) and rear (the cowl, the windscreen's foot), its half
+ * width at the grille and at the cowl (it widens back from the grille), its top at the front and
+ * at the cowl, its sides' foot. 2.1 m of hood to 0.95 m of cab inside the 130 in BBC.
+ */
+const HOOD = { u0: 0.28, u1: 2.38, hw0: 0.57, hw1: 0.72, top0: 1.9, top1: 2.03, foot: 1.12 };
+/** The grille: outer half width, bottom and top of the chrome surround (standing over the hood's crown). */
+const GRILLE = { hw: 0.6, y0: 0.8, y1: 2.04, frame: 0.065, bars: 13 };
 /** The cab: its front and back, half width, bottom and roof; the windscreen's foot, head and rake. */
-const CAB = { u0: 2.2, u1: 3.33, hw: 1.04, y0: 1.24, top: 2.96, s0: 2.04, s1: 2.62, rake: 0.2 };
+const CAB = { u0: 2.38, u1: 3.33, hw: 1.04, y0: 1.24, top: 2.96, s0: 2.04, s1: 2.62, rake: 0.2 };
 /** The raised-roof sleeper: its back and its roof, where the roof's slope from the cab ends. */
 const SLEEPER = { u1: 5.15, top: 3.45, slope: 0.4 };
 
@@ -72,27 +76,33 @@ export function w900Cab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
     k.pair("chassis", xr - 0.25, xr + 0.01, 0.62, 0.78, 0.3, 0.42);
   }
 
-  // --- the hood: a crowned top over straight sides, the cowl at its rear
-  const hood = (top: number): Ring => {
-    const { hw, foot } = HOOD;
+  // --- the hood: a crowned top over straight sides, widening back from the grille to the cowl
+  const hoodHw = (u: number): number => HOOD.hw0 + ((HOOD.hw1 - HOOD.hw0) * (u - HOOD.u0)) / (HOOD.u1 - HOOD.u0);
+  const hood = (hw: number, top: number): Ring => {
+    const { foot } = HOOD;
     return [[-hw, foot], [hw, foot], [hw, top - 0.13], [hw - 0.03, top - 0.05], [hw - 0.1, top - 0.01], [hw - 0.2, top], [-hw + 0.2, top], [-hw + 0.1, top - 0.01], [-hw + 0.03, top - 0.05], [-hw, top - 0.13]];
   };
-  k.m.sweep("cab", "x", hood(HOOD.top1), X(HOOD.u1), hood(HOOD.top0), X(HOOD.u0));
-  k.keep("cab", X(HOOD.u1), X(HOOD.u0), HOOD.foot, HOOD.top1, -HOOD.hw, HOOD.hw, 40);
+  k.m.sweep("cab", "x", hood(HOOD.hw1, HOOD.top1), X(HOOD.u1), hood(HOOD.hw0, HOOD.top0), X(HOOD.u0));
+  k.keep("cab", X(HOOD.u1), X(HOOD.u0), HOOD.foot, HOOD.top1, -(HOOD.hw0 + HOOD.hw1) / 2, (HOOD.hw0 + HOOD.hw1) / 2, 40);
   // the radiator and the engine's sides below the hood, inside the steered tyres' sweep
   const core = Math.min(0.44, p.zo - p.w / 2 - R - 0.02);
   k.blk("grille", X(HOOD.u1 - 0.4), X(HOOD.u0 + 0.035), 0.66, HOOD.foot + 0.02, -core, core);
-  // the hood's chrome nameplate on its sides
-  for (const s of [-1, 1]) sidePanelOn(k, "chrome", [{ y: 0, xf: 0, xr: 0, hw: HOOD.hw, rf: 0, rr: 0 }, { y: 9, xf: 0, xr: 0, hw: HOOD.hw, rf: 0, rr: 0 }], s, [[X(1.45), 1.66], [X(0.95), 1.66], [X(0.95), 1.71], [X(1.45), 1.71]], 0, 0.006, 0.02);
+  // the hood's chrome nameplate on its sides, following their taper
+  for (const s of [-1, 1]) {
+    const z = (u: number): number => s * (hoodHw(u) + 0.006);
+    k.slab("chrome", [[X(1.5), 1.66, z(1.5)], [X(0.95), 1.66, z(0.95)], [X(0.95), 1.71, z(0.95)], [X(1.5), 1.71, z(1.5)]], [0, 0, -s * 0.02]);
+  }
 
-  // --- the grille: the chrome surround, the dark core, the vertical bars, the emblem on the crown
+  // --- the grille: the chrome surround over the hood's crown, the dark core, the vertical bars, the emblem on top
   {
     const xg = X(HOOD.u0);
     const { hw, y0, y1, frame } = GRILLE;
-    k.endPanel("chrome", 1, xg, -hw, -hw + frame, y0, y1, 0.035, 0.05);
-    k.endPanel("chrome", 1, xg, hw - frame, hw, y0, y1, 0.035, 0.05);
-    k.endPanel("chrome", 1, xg, -hw + frame, hw - frame, y1 - 0.07, y1, 0.035, 0.05);
-    k.endPanel("chrome", 1, xg, -hw + frame, hw - frame, y0, y0 + 0.05, 0.035, 0.05);
+    k.endPanel("chrome", 1, xg, -hw, -hw + frame, y0, y1, 0.035, 0.07);
+    k.endPanel("chrome", 1, xg, hw - frame, hw, y0, y1, 0.035, 0.07);
+    k.endPanel("chrome", 1, xg, -hw + frame, hw - frame, y1 - 0.07, y1, 0.035, 0.07);
+    k.endPanel("chrome", 1, xg, -hw + frame, hw - frame, y0, y0 + 0.05, 0.035, 0.07);
+    // the surround's top standing over the hood's crown, a chrome cap running back onto it
+    k.blk("chrome", xg - 0.16, xg - 0.02, HOOD.top0 - 0.03, y1 - 0.01, -hw + 0.04, hw - 0.04);
     k.endPanel("grille", 1, xg, -hw + frame, hw - frame, y0 + 0.05, y1 - 0.07, 0.012, 0.03);
     k.keep("chrome", xg, xg + 0.035, y0, y1, -hw, hw, 50);
     for (let i = 0; i < GRILLE.bars; i++) {
@@ -104,49 +114,48 @@ export function w900Cab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
     k.endPanel("reflector", 1, xg + 0.03, -0.04, 0.04, y1 + 0.0, y1 + 0.09, 0.01, 0.02);
   }
 
-  // --- the fenders: swept arches over the steered wheels from the hood's sides out, the lamp pods on their fronts
-  const fz0 = HOOD.hw - 0.02;
+  // --- the fenders: full swept shells round the steered wheels, from the bumper's top well ahead
+  // of the wheel over it and back in a long tail to the step box; their inner arch stays outside
+  // the tyre's sweep at full lock (rIn), so they come down low without touching it
+  const fz0 = HOOD.hw0 - 0.02;
   const fz1 = BUMPER.hw;
-  const rIn = R + 0.03;
-  const af = X(0.4) - ax;
-  const n = 9;
-  const a0 = (Math.acos(Math.min(1, af / (rIn + 0.05))) * 180) / Math.PI + 4;
-  const a1 = 168;
+  const rIn = R + 0.05;
+  const n = 12;
+  const a0 = 40;
+  const a1 = 172;
   const angles = Array.from({ length: n + 1 }, (_, i) => ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180);
-  const inner: Ring = angles.map((a) => [ax + rIn * Math.cos(a), ay + rIn * Math.sin(a)]);
+  // over the top the tyre's sweep at lock is only its tread's half width: the arch closes down there
+  const rAt = (a: number): number => R + 0.005 + (rIn - R - 0.005) * Math.abs(Math.cos(a));
+  const inner: Ring = angles.map((a) => [ax + rAt(a) * Math.cos(a), ay + rAt(a) * Math.sin(a)]);
   const outer: Ring = angles.map((a) => {
-    const r = Math.max(rIn + 0.05, superR(a, af + 0.02, 0.88, 1.38 - ay, 3));
+    const r = Math.max(rAt(a) + 0.07, superR(a, 0.57, 1.15, 0.8, 3));
     return [ax + r * Math.cos(a), ay + r * Math.sin(a)];
   });
   const lip: Ring = angles.map((a) => {
-    const r = Math.max(rIn + 0.04, superR(a, af, 0.85, 1.34 - ay, 3));
+    const r = Math.max(rAt(a) + 0.05, superR(a, 0.55, 1.1, 0.76, 3));
     return [ax + r * Math.cos(a), ay + r * Math.sin(a)];
   });
   for (const s of [-1, 1]) {
-    plate(k.m, "cab", outer, inner, ...ord(s * fz0, s * (fz1 - 0.05)));
+    plate(k.m, "cab", outer, inner, ...ord(s * fz0, s * (fz1 - 0.06)));
     // the rolled outer edge, a little lower and shorter
-    plate(k.m, "cab", lip, inner, ...ord(s * (fz1 - 0.05), s * fz1));
-    k.keep("cab", ax - 0.7, X(0.38), ay + R * 0.75, 1.37, ...ord(s * fz0, s * fz1), 26);
-    // the fender's front below the arch's end, down to the bumper
-    const [fx, fy] = outer[0]!;
-    if (fy > 1.0) k.blk("cab", fx - 0.06, fx, 0.96, fy + 0.02, ...ord(s * fz0, s * (fz1 - 0.02)));
+    plate(k.m, "cab", lip, inner, ...ord(s * (fz1 - 0.06), s * fz1));
+    k.keep("cab", ax - 1.0, ax + 0.55, ay + R * 0.55, ay + 0.8, ...ord(s * fz0, s * fz1), 26);
     // the twin rectangular head lamps in a chrome pod on the fender's front, an amber marker on top
-    const xp = X(0.37);
+    const xp = X(0.32);
     const zc = s * 0.9;
-    k.blk("chrome", xp - 0.16, xp, 1.06, 1.27, zc - 0.22, zc + 0.22);
-    for (const dz of [-0.1, 0.1]) k.endPanel("lampHead", 1, xp, zc + dz - 0.085, zc + dz + 0.085, 1.1, 1.23, 0.01, 0.02);
-    k.endPanel("lampAmber", 1, xp, zc - 0.2, zc + 0.2, 1.01, 1.05, 0.006, 0.02);
-    k.blk("marker", X(0.62), X(0.52), 1.355, 1.41, zc - 0.04, zc + 0.04);
-    // the air cleaner on the cowl: a tall chrome canister, its cap and the pipe into the hood
-    const zf = s * (HOOD.hw + 0.24);
-    const xc = X(1.98);
-    k.cylY("chrome", xc, zf, 1.3, 2.02, 0.2, 12);
-    k.cylY("steel", xc, zf, 2.02, 2.08, 0.17, 12);
-    k.cylY("trim", xc, zf, 1.24, 1.3, 0.16, 10);
-    for (const y of [1.48, 1.86]) k.cylY("steel", xc, zf, y, y + 0.035, 0.205, 12);
-    k.rod("chrome", [xc, 1.72, s * (HOOD.hw + 0.06)], [xc, 1.72, s * (HOOD.hw - 0.02)], 0.09, 8);
-    k.rod("chrome", [xc, 1.72, s * (HOOD.hw + 0.08)], [xc, 1.72, zf - s * 0.15], 0.09, 8);
-    k.keep("chrome", xc - 0.2, xc + 0.2, 1.3, 2.05, ...ord(zf - 0.2, zf + 0.2), 18);
+    k.blk("chrome", xp - 0.14, xp, 1.01, 1.22, zc - 0.22, zc + 0.22);
+    for (const dz of [-0.1, 0.1]) k.endPanel("lampHead", 1, xp, zc + dz - 0.085, zc + dz + 0.085, 1.05, 1.18, 0.01, 0.02);
+    k.endPanel("lampAmber", 1, xp, zc - 0.2, zc + 0.2, 0.97, 1.0, 0.006, 0.02);
+    k.blk("marker", X(0.66), X(0.56), 1.26, 1.33, zc - 0.04, zc + 0.04);
+    // the air cleaner at the cab's front corner, by the cowl: a tall chrome canister, its cap and the pipe into the hood
+    const zf = s * 1.12;
+    const xc = X(2.3);
+    k.cylY("chrome", xc, zf, 1.3, 2.05, 0.19, 12);
+    k.cylY("steel", xc, zf, 2.05, 2.11, 0.16, 12);
+    k.cylY("trim", xc, zf, 1.22, 1.3, 0.15, 10);
+    for (const y of [1.5, 1.88]) k.cylY("steel", xc, zf, y, y + 0.035, 0.195, 12);
+    k.rod("chrome", [X(2.2), 1.75, s * (hoodHw(2.2) - 0.02)], [X(2.2), 1.75, zf - s * 0.15], 0.08, 8);
+    k.keep("chrome", xc - 0.19, xc + 0.19, 1.3, 2.08, ...ord(zf - 0.19, zf + 0.19), 18);
   }
 
   // --- the cab: upright sides, the split flat windscreen raked a little, the roof's edge rounded in
@@ -186,20 +195,20 @@ export function w900Cab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
     const xd = X(3.2);
     sidePanelOn(k, "seam", L, s, [[xd - 0.015, CAB.y0 + 0.08], [xd, CAB.y0 + 0.08], [xd, wy1 + 0.03], [xd - 0.015, wy1 + 0.03]], 0, 0.006, 0.02);
     sidePanelOn(k, "seam", L, s, [[xd, wy1 + 0.02], [pil(wy1 + 0.03), wy1 + 0.02], [pil(wy1 + 0.03), wy1 + 0.035], [xd, wy1 + 0.035]], 0, 0.006, 0.02);
-    sidePanelOn(k, "seam", L, s, [[X(2.33), CAB.y0 + 0.08], [X(2.315), CAB.y0 + 0.08], [X(2.315), wy0 - 0.02], [X(2.33), wy0 - 0.02]], 0, 0.006, 0.02);
+    sidePanelOn(k, "seam", L, s, [[X(2.56), CAB.y0 + 0.08], [X(2.545), CAB.y0 + 0.08], [X(2.545), wy0 - 0.02], [X(2.56), wy0 - 0.02]], 0, 0.006, 0.02);
     sidePanelOn(k, "chrome", L, s, [[xd + 0.06, 1.86], [xd + 0.24, 1.86], [xd + 0.24, 1.9], [xd + 0.06, 1.9]], 0, 0.012, 0.02);
     // the chrome strip along the cab's bottom
     sidePanelOn(k, "chrome", L, s, [[x0 + 0.03, CAB.y0 + 0.02], [xF - 0.08, CAB.y0 + 0.02], [xF - 0.08, CAB.y0 + 0.07], [x0 + 0.03, CAB.y0 + 0.07]], 0, 0.008, 0.02);
     // the step box: chrome tread plate, two steps, under the door
     const [z0, z1] = ord(s * 0.72, s * 1.16);
     const sx0 = X(3.3);
-    const sx1 = Math.min(X(2.25), ax - R - 0.05);
+    const sx1 = Math.min(X(2.04), ax - R - 0.05);
     k.mass("alloy", sx0, sx1, 0.62, CAB.y0 - 0.01, z0, z1, 24);
     k.blk("alloy", sx0 + 0.05, sx1 - 0.05, 0.4, 0.45, ...ord(s * 0.86, s * 1.2));
     k.blk("trim", sx0 + 0.08, sx1 - 0.08, 0.45, 0.62, ...ord(s * 0.86, s * 0.9));
     k.blk("trim", sx0 + 0.1, sx1 - 0.1, 0.86, 0.9, ...ord(s * 1.16, s * 1.17));
     // the West Coast mirror: its arms from the door and its tall head, the spot mirror below
-    const xm = X(2.42);
+    const xm = X(2.62);
     const zm = s * (hw + 0.27);
     k.rod("chrome", [xm, 1.95, s * (hw - 0.01)], [xm, 1.95, zm], 0.015, 6);
     k.rod("chrome", [xm, 2.5, s * (hw - 0.01)], [xm, 2.5, zm], 0.015, 6);
