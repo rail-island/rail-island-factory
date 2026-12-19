@@ -52,6 +52,10 @@ export const DB472_WINDOWS: readonly [number, number] = [1.92, 2.88];
 const BLUE_BAND: readonly [number, number] = [1.78, 3.02];
 /** The red livery's bottom: a white stripe over a grey band, from the skirt's bottom. */
 const WHITE_STRIPE: readonly [number, number] = [1.0, 1.1];
+/** The red livery's white stripe along the top of the side, between the windows' head and the roof. */
+const TOP_STRIPE: readonly [number, number] = [3.12, 3.24];
+/** The red livery's end-wall window on every inner end (d span across the wall, sill and head). */
+const END_WINDOW: readonly [number, number, number] = [0.42, 1.95, 2.85];
 
 /** Face heights: the coupler's recess top, the face panel, the window, the destination blind. */
 const RECESS_TOP = 1.32;
@@ -68,7 +72,7 @@ const PROFILE: Pt[] = [
   [B, 0.03], [A, 0.01], [RECESS_TOP, 0], [PANEL[0], 0], [WINDOW[0], 0.02], [WINDOW[1], 0.04], [PANEL[1], 0.06], [3.66, 0.11],
   [3.73, 0.18], [3.77, 0.26], [C, JOIN],
 ];
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), WHITE_STRIPE[0], WHITE_STRIPE[1], 1.74, BLIND[0], BLIND[1]])].sort((a, b) => a - b);
+const ROWS = [...new Set([...PROFILE.map(([y]) => y), WHITE_STRIPE[0], WHITE_STRIPE[1], TOP_STRIPE[0], TOP_STRIPE[1], 1.74, BLIND[0], BLIND[1]])].sort((a, b) => a - b);
 
 /** The DB emblem's frame on the face, its centre's height: a rounded frame with the panel's colour inside, the letters over it. */
 const EMBLEM_Y = 1.93;
@@ -82,7 +86,7 @@ export function db472Face(red: boolean): SeriesCabFace {
     rows: ROWS,
     // the body's own colour from the skirt up; the panel, the recess and the bottom bands painted over it
     bands: () => red
-      ? [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], 9, "body"]]
+      ? [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], TOP_STRIPE[0], "body"], [TOP_STRIPE[0], TOP_STRIPE[1], "stripe"], [TOP_STRIPE[1], 9, "body"]]
       : [[0, A, "skirtG"], [A, 9, "body"]],
     wrap: true,
     lodGlass: { hw: 0.85, y: WINDOW },
@@ -163,14 +167,17 @@ const ORIGINAL: ShinkansenLivery = {
 const RED: ShinkansenLivery = {
   title: "Traffic red", number: "472 028",
   palette: { ...common, body: c("#c8161d", 0.4), panel: c("#d9dad5", 0.4), stripe: c("#e9e9e4", 0.4), skirtG: c("#6b6e70", 0.6), roofG: c("#c4c6c6", 0.6), doorG: c("#dcddd8", 0.4), numInk: c("#2a2b2c", 0.5), dbRed: c("#d0141c", 0.4) },
-  bands: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], 9, "body"]],
+  bands: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], TOP_STRIPE[0], "body"], [TOP_STRIPE[0], TOP_STRIPE[1], "stripe"], [TOP_STRIPE[1], 9, "body"]],
   doors: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], 9, "doorG"]],
   roof: "roofG", skirt: "skirtG",
-  lodSides: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], 9, "body"]],
+  lodSides: [[0, WHITE_STRIPE[0], "skirtG"], [WHITE_STRIPE[0], WHITE_STRIPE[1], "stripe"], [WHITE_STRIPE[1], TOP_STRIPE[0], "body"], [TOP_STRIPE[0], TOP_STRIPE[1], "stripe"], [TOP_STRIPE[1], 9, "body"]],
 };
 
-/** The crew door, the coupler, the roof vents, the collector shoes' beams and the underfloor cases. */
-function db472Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
+/**
+ * The crew door, the coupler, the roof vents, the collector shoes' beams and the underfloor cases; on
+ * the red cars also the window in every inner end wall (no gangways: the cars look into each other).
+ */
+const db472Fittings = (red: boolean) => (m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void => {
   const blk = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
   const vents = (ds: readonly number[]) => {
     // low ventilation hoods along the crown
@@ -207,7 +214,15 @@ function db472Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, 
     const [t0, t1] = [car.trucks[0]!, car.trucks[1]!];
     blk("under", t0 + 2.0, t1 - 2.0, B - 0.42, B, -1.2, 1.2);
   });
-}
+  if (red) m.scope("end windows", () => {
+    // one window in the middle of every inner end wall, in its black rubber frame, standing just proud of the wall
+    const [hw, y0, y1] = END_WINDOW;
+    for (const [wall, out] of car.end ? [[car.length, 1]] : [[0, -1], [car.length, 1]]) {
+      blk("rubber", wall - out * 0.02, wall + out * 0.01, y0 - 0.05, y1 + 0.05, -hw - 0.05, hw + 0.05);
+      blk("glass", wall - out * 0.015, wall + out * 0.016, y0, y1, -hw, hw);
+    }
+  });
+};
 
 export const DB472: ShinkansenSeries = {
   endLength: DB472_END_LENGTH, midLength: DB472_MID_LENGTH, W: DB472_W, Y, S, C, lean: 1.0, B, A,
@@ -218,9 +233,9 @@ export const DB472: ShinkansenSeries = {
   layout: { end: END, middle: MIDDLE },
   // Bo'Bo' under every car, 850 mm wheels; the end car's bogies 16.19 m apart
   bogieCentres: 16.19, wheelR: 0.425, wheelbase: 2.5, endBogies: [3.4 - JOIN, 19.59 - JOIN], midBogies: [2.9, MID_BODY - 2.9],
-  // fed from the conductor rail: no pantograph
-  metro: true,
-  fittings: db472Fittings,
+  // fed from the conductor rail: no pantograph; no gangways between the cars
+  metro: true, noGangways: true,
+  fittings: db472Fittings(false),
   cars: [3],
   liveries: { original: ORIGINAL, red: RED },
   // 114.4 t empty for the unit (39 t an end car, 36.4 t the middle car); every car 500 kW
@@ -230,7 +245,7 @@ export const DB472: ShinkansenSeries = {
 const P = seriesParams(DB472);
 
 // the red livery's own face: its panel light grey in a red frame, the emblem red
-const RED_SERIES: ShinkansenSeries = { ...DB472, cabFace: db472Face(true) };
+const RED_SERIES: ShinkansenSeries = { ...DB472, cabFace: db472Face(true), fittings: db472Fittings(true) };
 const series = (v?: ParamValues): ShinkansenSeries => ((v?.livery ?? "original") === "red" ? RED_SERIES : DB472);
 
 // the bundle of a design imports its build functions from the module that lists it (jsModel.ts)
