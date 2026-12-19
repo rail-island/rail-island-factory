@@ -824,6 +824,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Suzuki Carry 405.JPG", url: "https://commons.wikimedia.org/wiki/File:Suzuki_Carry_405.JPG" },
   ],
   "proc-vehicle-kenworth-c500-log": [
+    { title: "Wikimedia Commons: Kenworth C500 Cement Mixer Truck.jpg", url: "https://commons.wikimedia.org/wiki/File:Kenworth_C500_Cement_Mixer_Truck.jpg" },
+    { title: "Wikimedia Commons: Oil truck 006 - Arnegard North Dakota - 2013-07-07 (9309110699).jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_truck_006_-_Arnegard_North_Dakota_-_2013-07-07_(9309110699).jpg" },
+    { title: "Wikimedia Commons: Abandoned truck shows a hard life 2010 - panoramio.jpg", url: "https://commons.wikimedia.org/wiki/File:Abandoned_truck_shows_a_hard_life_2010_-_panoramio.jpg" },
+    { title: "Wikimedia Commons: Logging truck on the new bridge (52113403039).jpg", url: "https://commons.wikimedia.org/wiki/File:Logging_truck_on_the_new_bridge_(52113403039).jpg" },
     { title: "Wikimedia Commons: B double logging truck in Australia.jpg", url: "https://commons.wikimedia.org/wiki/File:B_double_logging_truck_in_Australia.jpg" },
   ],
   "proc-vehicle-kenworth-k100": [

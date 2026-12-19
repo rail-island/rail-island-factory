@@ -93,6 +93,12 @@ export interface CabSpec {
   deck?: { y: number; to: number };
   /** A van's corrugated sides: the ribs' pitch. */
   ribs?: number;
+  /**
+   * A design's own cab, drawn in place of its kind's (the Kenworth C500's square
+   * hood and fenders, kenworthC500.ts); the kind still names it for the fleet's
+   * features. Unset: the kind's cab.
+   */
+  ownCab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
 }
 
 export interface AxleSpec {
@@ -491,7 +497,7 @@ export interface CabResult {
 }
 
 /** The bumper: its depth and the lamps' height range on its face. */
-function bumper(k: Kit, x: number, hw: number, y0: number, y1: number, depth = 0.22, lamps = true, mat = "bumper", clear = -1e9): void {
+export function bumper(k: Kit, x: number, hw: number, y0: number, y1: number, depth = 0.22, lamps = true, mat = "bumper", clear = -1e9): void {
   // never back into the front wheel's sweep: a short front overhang gets a thinner bumper
   const d = Math.min(depth, x - clear);
   if (d < 0.04) return;
@@ -504,7 +510,7 @@ function bumper(k: Kit, x: number, hw: number, y0: number, y1: number, depth = 0
 }
 
 /** Head lamps on a plane facing +x at xs: rectangles or round pairs either side at height y0..y1, centred |z| = zc. */
-function headLamps(k: Kit, kind: CabSpec["lamps"], xs: number, zc: number, y0: number, y1: number, w = 0.3, zoff = 0): void {
+export function headLamps(k: Kit, kind: CabSpec["lamps"], xs: number, zc: number, y0: number, y1: number, w = 0.3, zoff = 0): void {
   for (const s of [-1, 1]) {
     const z = zoff + s * zc;
     if (kind === "round") {
@@ -518,7 +524,7 @@ function headLamps(k: Kit, kind: CabSpec["lamps"], xs: number, zc: number, y0: n
 }
 
 /** A grille on a shell's front band: the panel and its slats. */
-function grille(k: Kit, style: CabSpec["grille"], levels: readonly Level[], half: number, y0: number, y1: number, zc = 0): void {
+export function grille(k: Kit, style: CabSpec["grille"], levels: readonly Level[], half: number, y0: number, y1: number, zc = 0): void {
   if (style === "none") return;
   const mat = style === "chrome" ? "chrome" : "grille";
   frontPanel(k, mat, levels, span(half, y0, y1, zc), 0.012);
@@ -537,7 +543,7 @@ function grille(k: Kit, style: CabSpec["grille"], levels: readonly Level[], half
 }
 
 /** Mirrors at the A-pillars, x their arm's foot, y their head's centre. */
-function mirrors(k: Kit, style: CabSpec["mirrors"], x: number, y: number, hw: number, zc = 0): void {
+export function mirrors(k: Kit, style: CabSpec["mirrors"], x: number, y: number, hw: number, zc = 0): void {
   for (const s of [-1, 1]) {
     const z0 = zc + s * hw;
     if (style === "camera") {
@@ -577,7 +583,7 @@ function rearAngle(p: CabPlace, r: number, a1: number): number {
 export const ord = (a: number, b: number): [number, number] => (a < b ? [a, b] : [b, a]);
 
 /** The levels of a cab box: an upright lower front, the raked windscreen, a roof edge rounded in. */
-function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.03): Level[] {
+export function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.03): Level[] {
   const hw = c.width / 2;
   const rf = c.corner ?? 0.16;
   const [s0, s1] = c.screen;
@@ -603,7 +609,7 @@ function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.
 }
 
 /** The glazing and doors of a cab's sides: the side windows and door seams between x0 and the A-pillar. */
-function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: number): void {
+export function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: number): void {
   const [s0, s1] = c.screen;
   const wy0 = s0 + 0.02;
   const wy1 = s1 - 0.05;
@@ -631,7 +637,7 @@ function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: numbe
 }
 
 /** The windscreen and, split or whole, its frame. */
-function windscreen(k: Kit, c: CabSpec, L: readonly Level[], half: number, zc: number): void {
+export function windscreen(k: Kit, c: CabSpec, L: readonly Level[], half: number, zc: number): void {
   const [s0, s1] = c.screen;
   const y0 = s0 + 0.03;
   const y1 = s1 - 0.03;
@@ -643,7 +649,7 @@ function windscreen(k: Kit, c: CabSpec, L: readonly Level[], half: number, zc: n
 }
 
 /** Roof equipment: a deflector, a beacon or light bar, clearance lamps. */
-function roofKit(k: Kit, c: CabSpec, L: readonly Level[], zc: number): void {
+export function roofKit(k: Kit, c: CabSpec, L: readonly Level[], zc: number): void {
   const top = L[L.length - 1]!;
   const hw = top.hw;
   if (c.deflector && c.deflector > top.y + 0.1) {
