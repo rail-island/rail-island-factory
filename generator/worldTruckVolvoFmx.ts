@@ -89,15 +89,15 @@ export function volvoFmxCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
   k.pane("front", [at(L, SCREEN[0] + 0.03, (l) => l.xf), at(L, SCREEN[1] - 0.03, (l) => l.xf)], [SCREEN[0] + 0.03, SCREEN[1] - 0.03], [-half, half]);
   for (const z of [0.62, -0.28]) face("trim", [[z, SCREEN[0] + 0.05], [z + 0.03, SCREEN[0] + 0.05], [z - 0.52, SCREEN[0] + 0.2], [z - 0.55, SCREEN[0] + 0.2]], 0.026, 0.02);
   const pillar = (y: number): number => at(L, y, (l) => l.xf) - CORNER - 0.03;
-  const wy: [number, number] = [SCREEN[0] + 0.03, SCREEN[1] - 0.06];
+  const wy: [number, number] = [SCREEN[0] - 0.12, SCREEN[1] - 0.04];
   for (const s of [-1, 1]) {
-    const xb = x0 + 0.42;
+    const xb = x0 + 0.12;
     sidePanelOn(k, "glass", L, s, [[xb, wy[0]], [pillar(wy[0]), wy[0]], [pillar(wy[1]), wy[1]], [xb, wy[1]]]);
     if (s > 0) k.pane("side", [xb, pillar(wy[0])], wy, [-hw, hw], 20);
     // the door's seams (its rear edge, its bottom) and the handle
-    sidePanelOn(k, "seam", L, s, [[x0 + 0.3, BOTTOM + 0.12], [x0 + 0.315, BOTTOM + 0.12], [x0 + 0.315, wy[1]], [x0 + 0.3, wy[1]]], 0, 0.006, 0.02);
+    sidePanelOn(k, "seam", L, s, [[x0 + 0.06, BOTTOM + 0.12], [x0 + 0.075, BOTTOM + 0.12], [x0 + 0.075, wy[1]], [x0 + 0.06, wy[1]]], 0, 0.006, 0.02);
     sidePanelOn(k, "seam", L, s, [[pillar(SCREEN[0]) - 0.02, BOTTOM + 0.12], [pillar(SCREEN[0]), BOTTOM + 0.12], [pillar(wy[0]), wy[0] - 0.02], [pillar(wy[0]) - 0.02, wy[0] - 0.02]], 0, 0.006, 0.02);
-    sidePanelOn(k, "trim", L, s, [[x0 + 0.36, 1.84], [x0 + 0.5, 1.84], [x0 + 0.5, 1.89], [x0 + 0.36, 1.89]], 0, 0.014, 0.02);
+    sidePanelOn(k, "trim", L, s, [[x0 + 0.14, 1.8], [x0 + 0.28, 1.8], [x0 + 0.28, 1.85], [x0 + 0.14, 1.85]], 0, 0.014, 0.02);
     sidePanelOn(k, "alloy", L, s, [[x0 + 0.08, BOTTOM + 0.06], [pillar(BOTTOM + 0.06) + 0.08, BOTTOM + 0.06], [pillar(BOTTOM + 0.1) + 0.08, BOTTOM + 0.1], [x0 + 0.08, BOTTOM + 0.1]], 0, 0.008, 0.02);
   }
 
@@ -186,62 +186,80 @@ export function volvoFmxCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
 }
 
 /**
- * The FMX's bin: a box with bevelled lower edges on its subframe, the rails along
- * its top, middle and bevel (a reflective strip on the bevel), the headboard
- * rising into a cab protector, the tailgate hinged at the top, the bulk heaps (the
- * kit tipper's load parts) fitted to the bin, the ram; and on the chassis the
- * fuel and AdBlue tanks (left) and the battery box (right), the exhaust stack.
+ * The FMX's half-pipe bin: a U section swept along the truck (the sides curving
+ * into a flat bottom), its rear end raked, on its subframe; the straight top rail
+ * with a reflective strip under it, the headboard rising into a cab protector, the
+ * tailgate following the U, the bulk heaps (the kit tipper's load parts) fitted to
+ * the U; the ram, the exhaust stack.
  */
 export function volvoFmxBin(k: Kit, b: BodySpec, p: OwnBodyPlace): void {
   const x0 = p.ox - b.to;
   const x1 = p.ox - b.from;
-  const hw = b.hw ?? 1.27;
+  const hw = b.hw ?? 1.225;
   const F = b.floor;
   const T = b.top;
-  const bev = 0.3;
-  const hwb = hw - 0.18;
+  const depth = T - F;
+  const flat = 0.6;
+  const wall = 0.05;
+  const rake = 0.35;
+  const N = 6;
+  // the U from the left top rail down over the bottom to the right one, `inset` inside the outer face
+  const u = (inset: number, y0 = F): Array<[number, number]> => {
+    const right: Array<[number, number]> = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (i / N) * (Math.PI / 2);
+      right.push([flat + (hw - inset - flat) * Math.sin(t), y0 + inset + (T - y0 - inset) * (1 - Math.cos(t))]);
+    }
+    return [...right.slice().reverse().map(([z, y]) => [-z, y] as [number, number]), ...right];
+  };
+  // the rear end's x at height y: the bottom stands `rake` ahead of the top
+  const xr = (y: number): number => x0 + (rake * (T - y)) / depth;
   // the subframe and its rear hinge
-  k.blk("chassis", x0 + 0.05, x1 - 0.05, p.frame - 0.02, F - 0.004, -0.46, 0.46);
-  k.blk("steel", x0 + 0.1, x0 + 0.3, p.frame - 0.06, F - 0.002, -0.52, 0.52);
-  // the floor, the walls (the bevel and the upright wall), headboard and tailgate
-  k.blk("body", x0, x1, F, F + 0.08, -hwb + 0.02, hwb - 0.02);
-  for (const s of [-1, 1]) {
-    const bevel: Ring = [[s * hwb, F], [s * hw, F + bev], [s * (hw - 0.06), F + bev], [s * (hwb - 0.06), F]];
-    k.m.sweep("body", "x", bevel, x0, bevel, x1);
-    k.blk("body", x0, x1, F + bev, T, ...ord(s * (hw - 0.06), s * hw));
+  k.blk("chassis", xr(F) + 0.05, x1 - 0.05, p.frame - 0.02, F - 0.004, -0.46, 0.46);
+  k.blk("steel", xr(F) + 0.08, xr(F) + 0.28, p.frame - 0.06, F - 0.002, -0.52, 0.52);
+  // the shell: a plate per segment of the U, its rear edge on the raked end
+  const out = u(0);
+  const inn = u(wall);
+  for (let i = 0; i + 1 < out.length; i++) {
+    const [za, ya] = out[i]!;
+    const [zb, yb] = out[i + 1]!;
+    const [zc, yc] = inn[i]!;
+    const len = Math.hypot(yc - ya, zc - za);
+    k.slab("body", [[xr(ya), ya, za], [xr(yb), yb, zb], [x1, yb, zb], [x1, ya, za]], [0, ((yc - ya) / len) * wall, ((zc - za) / len) * wall]);
   }
-  const end = (top: number): Ring => [[-hwb, F], [hwb, F], [hw, F + bev], [hw, top], [-hw, top], [-hw, F + bev]];
-  k.m.sweep("body", "x", end(T + 0.5), x1 - 0.08, end(T + 0.5), x1);
-  k.m.sweep("body", "x", end(T - 0.02), x0, end(T - 0.02), x0 + 0.08);
   k.keep("body", x0, x1, F, T, -hw, hw);
-  // the cab protector: the headboard's top bent forward
+  // the headboard: the U closed by its top, rising 0.5 m, and its lip bent forward over the cab's back
+  const head: Ring = [...out.slice(0, N), [-hw, T + 0.5], [hw, T + 0.5], ...out.slice(N + 1)];
+  k.m.sweep("body", "x", head, x1 - 0.08, head, x1);
   k.slab("body", [[x1 - 0.06, T + 0.46, -hw + 0.04], [x1 - 0.06, T + 0.46, hw - 0.04], [x1 + 0.14, T + 0.56, hw - 0.04], [x1 + 0.14, T + 0.56, -hw + 0.04]], [0, -0.05, 0]);
-  // the rails: the top rail, a middle stiffener, the bevel rail with its reflective strip, the corner posts
-  for (const s of [-1, 1]) {
-    k.sidePanel("body2", s, hw, x0 + 0.005, x1 - 0.005, T - 0.12, T - 0.005, 0.035, 0.04);
-    k.sidePanel("body2", s, hw, x0 + 0.02, x1 - 0.02, F + 0.72, F + 0.78, 0.02, 0.03);
-    k.sidePanel("body2", s, hw, x0 + 0.02, x1 - 0.02, F + bev - 0.02, F + bev + 0.07, 0.025, 0.03);
-    k.sidePanel("plate", s, hw, x0 + 0.1, x1 - 0.1, F + bev + 0.005, F + bev + 0.045, 0.035, 0.02);
-    for (const [a, c] of [[x0 + 0.005, x0 + 0.1], [x1 - 0.1, x1 - 0.005]] as const) k.sidePanel("body2", s, hw, a, c, F + bev + 0.07, T - 0.12, 0.02, 0.03);
-  }
-  // the tailgate: its frame, two stiffeners, the hinges over it, the lamps' bar under the bin is the chassis'
-  k.endPanel("body2", -1, x0, -hw + 0.02, hw - 0.02, T - 0.14, T - 0.03, 0.02, 0.03);
-  for (const z of [-0.55, 0.55]) k.endPanel("body2", -1, x0, z - 0.04, z + 0.04, F + 0.1, T - 0.14, 0.02, 0.03);
-  for (const s of [-1, 1]) k.blk("steel", x0 - 0.06, x0 + 0.04, T - 0.06, T + 0.04, ...ord(s * (hw - 0.3), s * (hw - 0.08)));
-  // the headboard's front: two uprights and a cross member
   for (const z of [-0.7, 0.7]) k.endPanel("body2", 1, x1, z - 0.05, z + 0.05, F + 0.1, T + 0.46, 0.02, 0.03);
-  k.endPanel("body2", 1, x1, -hw + 0.04, hw - 0.04, F + 0.7, F + 0.8, 0.02, 0.03);
-  // the bulk heaps, one per bulk look, on the bin's floor and inside its bevels (docs/models/loads.md)
-  const fl = F + 0.08;
+  k.endPanel("body2", 1, x1, -hw + 0.08, hw - 0.08, F + 0.7, F + 0.8, 0.02, 0.03);
+  // the tailgate: the U closed by its top, leaning with the raked end; its hinges over it
+  const gate: Vec3[] = [...out.slice(0, N), ...out.slice(N + 1)].map(([z, y]): Vec3 => [xr(y), y, z]);
+  k.slab("body", gate, [0.07, 0, 0]);
+  k.slab("body2", [[x0 - 0.015, T - 0.03, -hw + 0.05], [x0 - 0.015, T - 0.03, hw - 0.05], [x0 - 0.015 + (rake * 0.12) / depth, T - 0.15, hw - 0.05], [x0 - 0.015 + (rake * 0.12) / depth, T - 0.15, -hw + 0.05]], [0.03, 0, 0]);
+  for (const s of [-1, 1]) k.blk("steel", x0 - 0.06, x0 + 0.04, T - 0.04, T + 0.05, ...ord(s * (hw - 0.3), s * (hw - 0.08)));
+  // the top rail along each side, the reflective strip under it, the rails' front and rear posts
+  for (const s of [-1, 1]) {
+    k.blk("body2", x0 + 0.005, x1 - 0.005, T - 0.1, T + 0.012, ...ord(s * (hw - 0.03), s * (hw + 0.03)));
+    k.sidePanel("plate", s, hw + 0.03, x0 + 0.1, x1 - 0.1, T - 0.085, T - 0.05, 0.006, 0.02);
+  }
+  // the bulk heaps, one per bulk look, on the bin's flat bottom and inside its U (docs/models/loads.md)
+  const fl = F + wall;
   if (b.load === "gravel") {
-    const sec = (crown: number): Ring => [
-      [-(hw - 0.23), fl + 0.005], [hw - 0.23, fl + 0.005], [hw - 0.085, F + bev + 0.02], [hw - 0.085, T - 0.16],
-      [0.45, crown], [-0.45, crown], [-(hw - 0.085), T - 0.16], [-(hw - 0.085), F + bev + 0.02],
-    ];
+    const sec = (crown: number): Ring => {
+      const ring = u(wall + 0.03, F).map(([z, y]) => [z, Math.max(fl + 0.005, y)] as [number, number]);
+      const top = T - 0.16;
+      const inside = ring.filter(([, y]) => y <= top);
+      const zt = flat + (hw - wall - 0.03 - flat) * Math.sin(Math.acos(1 - (top - F - wall - 0.03) / (T - F - wall - 0.03)));
+      const half = inside.length / 2;
+      return [[-zt, top], ...inside.slice(0, half), ...inside.slice(half), [zt, top], [0.45, crown], [-0.45, crown]];
+    };
     for (const look of BULK_LOOKS)
       k.load(look.commodities, (x0 + x1) / 2, fl, () => k.m.scope("heap", () => {
-        k.m.sweep(look.mat, "x", sec(T - 0.12), x0 + 0.1, sec(T - 0.03), x0 + 0.7);
-        k.m.sweep(look.mat, "x", sec(T - 0.03), x0 + 0.7, sec(T - 0.03), x1 - 0.7, false);
+        const xa = xr(F) + 0.1;
+        k.m.sweep(look.mat, "x", sec(T - 0.12), xa, sec(T - 0.03), xa + 0.6);
+        k.m.sweep(look.mat, "x", sec(T - 0.03), xa + 0.6, sec(T - 0.03), x1 - 0.7, false);
         k.m.sweep(look.mat, "x", sec(T - 0.03), x1 - 0.7, sec(T - 0.12), x1 - 0.1);
       }));
   }

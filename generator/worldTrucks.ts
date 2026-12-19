@@ -102,14 +102,14 @@ export function volvoF88Lod(p?: ParamValues): MeshBuilder { return lodOf(volvoF8
 
 /**
  * The Volvo FMX 8x4 tipper: the current FMX day cab (its own face, volvoFmxCab) on a high
- * chassis, two steered axles 1.9 m apart, the bogie 1.37 m, and a box bin (volvoFmxBin)
+ * chassis, two steered axles 1.9 m apart, the bogie 1.37 m, and a half-pipe bin (volvoFmxBin)
  * whose heaps are the kit tipper's load parts; the livery of photo-20200507-volvo-fmx-420-8x4.
  */
 export function volvoFmxTipperSpec(): TruckSpec {
   const cab = euCab("day", { length: 1.75, top: 3.15, floor: 1.3, screen: [2.17, 2.93], visor: false, beacon: "amber" });
   const ch = frame(9.3, 0.55, [steer(1.5), steer(3.4), drive(6.4), drive(7.77)], { frame: 1.15, tanks: "none" });
   return rigid(cab, ch, behindCab("tipper", cab, ch, 2.6, { gap: 0.43, floor: 1.45, load: "gravel" }),
-    { cab: "#2063b0", cab2: "#1c1d20", body: "#1f5ea8", body2: "#174782", bumper: "#2a2c30", grille: "#18191b", chassis: "#1e1f22", art: "#f08a1c", load: "#8d8273" },
+    { cab: "#2063b0", cab2: "#1c1d20", body: "#1f5ea8", body2: "#174782", bumper: "#2a2c30", grille: "#18191b", chassis: "#1e1f22", rim: "#2063b0", art: "#f08a1c", load: "#8d8273" },
     {
       ownCab: volvoFmxCab,
       ownBody: (k, b, p) => {

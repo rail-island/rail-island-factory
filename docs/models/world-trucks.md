@@ -22,7 +22,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-scania-lb141` | Scania LB 141 | cabover, 4x2, semi | body: box, tank | 14.70 x 2.84 x 4.00 | 1976 / 22 GOOD | 2,730 |
 | `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 16.70 x 3.21 x 4.12 | 1993 / 45 STEL | 3,060 |
 | `veh-volvo-f88` | Volvo F88 | cabover, 4x2, semi | body: box, tank | 13.60 x 2.84 x 4.00 | 1965 / 18 GOOD | 2,730 |
-| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.40 x 3.13 x 3.50 | 2010 / 18 COAL | 3,978 |
+| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.40 x 3.13 x 3.50 | 2010 / 18 COAL | 4,098 |
 | `veh-mb-actros` | Mercedes-Benz Actros | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.17 x 4.00 | 2018 / 25 GOOD | 2,994 |
 | `veh-mb-arocs` | Mercedes-Benz Arocs Tipper | cabover, 6x4 | - | 7.90 x 3.21 x 3.24 | 2013 / 15 COAL | 2,302 |
 | `veh-mb-unimog` | Mercedes-Benz Unimog U 5023 | cabover, 4x4 | body: flatbed, plough | 5.55 x 3.02 x 3.09 | 2013 / 5 STEL | 1,608 |
@@ -204,12 +204,14 @@ and builds as before.
   the front axle), the black sun visor with its orange stripe, the main and wide-angle mirrors and
   the kerb mirror, two beacons. The chassis: two steered axles 1.9 m apart, the bogie 1.37 m (the
   460 8x4 photo), the fuel and AdBlue tanks on the left, the battery box on the right, the stack
-  behind the cab's right corner. The box bin (the blue 420 8x4 and the gravel truck from above):
-  floor 1.45 m, sides to 2.60 m with bevelled lower edges, the top, middle and bevel rails and a
-  reflective strip, the headboard rising 0.5 m into a cab protector, the tailgate with its hinges,
-  the ram; its five bulk heaps are the kit tipper's load parts (`heap`, coal, iron ore, grain,
-  stone, sand) shaped to the bin's inside. 3,978 triangles with the largest heap (2,746 before);
-  the low detail 98 (100).
+  behind the cab's right corner; rims in the cab's blue (the 20200507 photo). The half-pipe bin
+(the 420, 460 and gravel photos): a U section swept along the truck, 2.45 m over the top rails and
+1.15 m deep (floor 1.45 m, rails 2.60 m), its 1.2 m flat bottom curving up into the sides, the rear
+end raked 0.35 m; the straight top rail with a reflective strip, the headboard rising 0.5 m into a
+cab protector, the tailgate following the U, the ram; its five bulk heaps are the kit tipper's load
+parts (`heap`, coal, iron ore, grain, stone, sand) with a section fitted 3 cm inside the U. The
+door window reaches back to the B-pillar, 0.12 m short of the cab's back. 4,098 triangles with the
+largest heap (2,746 before); the low detail 98 (100).
 
 ### Trailers: a chain of sections
 
