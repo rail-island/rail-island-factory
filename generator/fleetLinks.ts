@@ -344,6 +344,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-citroen-h-van": [
     { title: "Wikipedia: Citro\u00ebn H Van", url: "https://en.wikipedia.org/wiki/Citro%C3%ABn_H_Van" },
     { title: "Wikimedia Commons: CitroenHYInt.jpg", url: "https://commons.wikimedia.org/wiki/File:CitroenHYInt.jpg" },
+    { title: "Wikimedia Commons: Citro\u00ebn Typ H 1981 grey vl TCE.jpg", url: "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Typ_H_1981_grey_vl_TCE.jpg" },
+    { title: "Wikimedia Commons: Citro\u00ebn HY72 (1973) - Flickr - FaceMePLS.jpg", url: "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_HY72_(1973)_-_Flickr_-_FaceMePLS.jpg" },
+    { title: "Wikimedia Commons: Citroen H Van 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_H_Van_2.jpg" },
+    { title: "Wikimedia Commons: Citroen H Van 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_H_Van_1.jpg" },
+    { title: "Wikimedia Commons: 20120701 Citro\u00ebn HY trasera.jpg", url: "https://commons.wikimedia.org/wiki/File:20120701_Citro%C3%ABn_HY_trasera.jpg" },
   ],
   "proc-vehicle-cobus-3000": [
     { title: "Wikipedia: Cobus Industries", url: "https://en.wikipedia.org/wiki/Cobus_Industries" },
@@ -2128,6 +2133,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-western-star-4900": [
     { title: "Wikimedia Commons: Western Star 4900 dumpster truck.jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900_dumpster_truck.jpg" },
+    { title: "Wikimedia Commons: Western Star 4900EX with Stratosphere sleeper, front left.jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900EX_with_Stratosphere_sleeper,_front_left.jpg" },
+    { title: "Wikimedia Commons: 2016 Western Star 4900SA conventional, Belmont.jpg", url: "https://commons.wikimedia.org/wiki/File:2016_Western_Star_4900SA_conventional,_Belmont.jpg" },
+    { title: "Wikimedia Commons: Western Star 4900SF tractor, front right (Bethel, PA).jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900SF_tractor,_front_right_(Bethel,_PA).jpg" },
+    { title: "Wikimedia Commons: Western Star 4900 (15066296554).jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900_(15066296554).jpg" },
+    { title: "Wikimedia Commons: Flat bed trailer.jpg", url: "https://commons.wikimedia.org/wiki/File:Flat_bed_trailer.jpg" },
   ],
   "proc-vehicle-white-3000": [
     { title: "Wikimedia Commons: White 3000 - Delivery Truck.jpg", url: "https://commons.wikimedia.org/wiki/File:White_3000_-_Delivery_Truck.jpg" },
