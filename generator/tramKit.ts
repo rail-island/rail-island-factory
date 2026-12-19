@@ -506,9 +506,10 @@ export interface TramSection {
  * Draws an articulated tram: every section a part ("section0" front first, its
  * pivot the hinge with the section ahead, at `hingeY` in the middle of the gap
  * unless `hinges` gives each hinge's x -- a Jacobs bogie's centre),
- * then every bellows a part of its own, and sets the rig. See vehicle-rig.md.
+ * then every bellows a part of its own (none when `bellows` is null: cars with no
+ * gangway between them), and sets the rig. See vehicle-rig.md.
  */
-export function articulate(t: { m: MeshBuilder }, sections: TramSection[], hingeY: number, bellows: { profile: Array<[number, number]>; folds: number; depth: number }, maxBendDeg: number, hinges?: number[]): VehicleRig {
+export function articulate(t: { m: MeshBuilder }, sections: TramSection[], hingeY: number, bellows: { profile: Array<[number, number]>; folds: number; depth: number } | null, maxBendDeg: number, hinges?: number[]): VehicleRig {
   const m = t.m;
   const rigSections: SectionRig[] = sections.map((s, i) => ({
     node: `section${i}`,
@@ -516,7 +517,8 @@ export function articulate(t: { m: MeshBuilder }, sections: TramSection[], hinge
   }));
   sections.forEach((s, i) => m.part(rigSections[i]!.node, rigSections[i]!.pivot as Vec3, s.draw));
   const joints: JointRig[] = [];
-  for (let i = 0; i + 1 < sections.length; i++) {
+  // no bellows: the sections hinge on their own, with no joint drawn between them
+  for (let i = 0; bellows && i + 1 < sections.length; i++) {
     const j: JointRig = {
       node: `joint${i}`,
       sections: [i, i + 1],

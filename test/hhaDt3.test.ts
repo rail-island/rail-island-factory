@@ -48,15 +48,34 @@ describe("the HHA DT3 unit", () => {
     }
   });
 
-  it("sets the original front's windows as the photo shows them: high, a wide driver's pane, the display over the big one", () => {
-    const [driver, big, display] = dt3OldFace().panes!;
-    for (const p of [driver!, big!]) {
+  it("sets the original front's three windows as the photo shows them: high, the wide one centred under the display", () => {
+    const panes = dt3OldFace().panes!;
+    const glass = panes.filter((p) => p.mat !== "display");
+    const display = panes.find((p) => p.mat === "display")!;
+    // a narrow window each side of the wide middle one (the player's note on the second draft)
+    expect(glass).toHaveLength(3);
+    const [left, big, right] = [...glass].sort((a, b) => a.lat[0] - b.lat[0]);
+    for (const p of [left!, big!, right!]) {
       expect(p.y[0]).toBeGreaterThanOrEqual(1.8);
       expect(p.y[1]).toBeGreaterThanOrEqual(2.8);
     }
-    expect(driver!.lat[1] - driver!.lat[0]).toBeGreaterThanOrEqual(0.55);
-    expect(big!.lat[1] - big!.lat[0]).toBeGreaterThan(driver!.lat[1] - driver!.lat[0]);
-    expect(display!.y[0]).toBeGreaterThan(big!.y[1]);
-    expect(display!.y[1] - display!.y[0]).toBeGreaterThanOrEqual(0.15);
+    expect(big!.lat[0] + big!.lat[1]).toBeCloseTo(0, 6);
+    expect(left!.lat[0] + right!.lat[1]).toBeCloseTo(0, 6);
+    expect(big!.lat[1] - big!.lat[0]).toBeGreaterThan(2 * (left!.lat[1] - left!.lat[0]));
+    expect(display.lat[0] + display.lat[1]).toBeCloseTo(0, 6);
+    expect(display.y[0]).toBeGreaterThan(big!.y[1]);
+    expect(display.y[1] - display.y[0]).toBeGreaterThanOrEqual(0.15);
+  });
+
+  it("has nothing on the roof and no gangways between its cars, in both versions", () => {
+    expect(DT3.noGangways).toBe(true);
+    for (const livery of ["dt3", "dt3e"]) {
+      // the plain roof: nothing stands over the crown (3.35 m)
+      for (const unit of ["endCar", "middleCar"]) expect(glbStats(d.build({ unit, livery }).toGlb(unit)).max[1]).toBeLessThanOrEqual(3.36);
+      // the unit hinges car to car with no bellows joint between them
+      const rig = d.build({ unit: "train", livery }).rig!;
+      expect(rig.sections).toHaveLength(3);
+      expect(rig.joints ?? []).toEqual([]);
+    }
   });
 });

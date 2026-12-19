@@ -208,6 +208,8 @@ export interface ShinkansenSeries {
    * train each joint keeps its own axle, the skirt open over it as without this field.
    */
   loneJointAxleInset?: number;
+  /** No gangways between the cars: no bellows at the joints and no diaphragm on the inner end walls (the HHA DT3's); the train's rig keeps its sections, with no joints. */
+  noGangways?: boolean;
   /** The joints' bellows outline, [z, y] (default the door-sized one): the Talgo's rubber shroud closing the whole section between its cars. */
   jointShroudProfile?: ReadonlyArray<readonly [number, number]>;
   /** A flat cab front in place of the nose: its windscreen panes (z0, z1, y0, y1), lamps (z, y, r, lens) and the front's mask. */
@@ -606,7 +608,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
     ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
     // a cab face draws its own panes and lamps: an empty cab keeps the gangway frame off its end
-    ...(s.flatCab ? { cab: s.flatCab } : end && s.noseCab ? { cab: s.noseCab } : end && s.cabFace ? { cab: { panes: [], lamps: [] } } : {}), cabEnds: end && (s.flatCab || s.noseCab || s.cabFace) ? (twoCabs(s) ? [1, -1] : [1]) : [], diaphragm: [s.door[0], s.door[1] + 0.3],
+    ...(s.flatCab ? { cab: s.flatCab } : end && s.noseCab ? { cab: s.noseCab } : end && s.cabFace ? { cab: { panes: [], lamps: [] } } : {}), cabEnds: end && (s.flatCab || s.noseCab || s.cabFace) ? (twoCabs(s) ? [1, -1] : [1]) : [], diaphragm: s.noGangways ? null : [s.door[0], s.door[1] + 0.3],
     trucks: tr, truck: {
       axles, wheelR, frameHalf: power ? reach - 0.1 : s.wheelbase > 0 ? s.wheelbase / 2 + s.wheelR + 0.15 : s.wheelR + 0.45,
       // a single axle's horn guides reach up into the body over the skirt's cut (no gap under it), on leaf springs
@@ -1056,7 +1058,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
     };
   });
   const bellows: Array<[number, number]> = s.jointShroudProfile ? s.jointShroudProfile.map(([z, y]): [number, number] => [z, y]) : [[-0.78, s.door[0]], [0.78, s.door[0]], [0.78, s.door[1] + 0.25], [-0.78, s.door[1] + 0.25]];
-  articulate({ m }, sections, couplerOf(s), { profile: bellows, folds: 4, depth: 0.03 }, 10, slots.slice(0, -1).map((x) => x.lo));
+  articulate({ m }, sections, couplerOf(s), s.noGangways ? null : { profile: bellows, folds: 4, depth: 0.03 }, 10, slots.slice(0, -1).map((x) => x.lo));
   return m;
 }
 
@@ -1149,7 +1151,7 @@ export function buildSeriesLod(series: ShinkansenSeries, params: readonly ParamS
   });
   const sections: LodSections = {
     pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, couplerOf(s), 0])),
-    joints: slots.slice(0, -1).map((slot, i) => ({
+    joints: s.noGangways ? [] : slots.slice(0, -1).map((slot, i) => ({
       sections: [i, i + 1] as [number, number], front: slot.lo + GAP, rear: slots[i + 1]!.hi - GAP,
       profile: (s.jointShroudProfile ? s.jointShroudProfile.map(([z, y]): [number, number] => [z, y]) : [[-0.78, s.door[0]], [0.78, s.door[0]], [0.78, s.door[1] + 0.25], [-0.78, s.door[1] + 0.25]]) as Array<[number, number]>,
     })),

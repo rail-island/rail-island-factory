@@ -5,14 +5,14 @@
 // smooth above - with red double doors, and a red cab end.
 //
 // The unit is an end car, a shorter middle car and a second end car, every axle powered
-// (Bo'Bo'Bo'Bo'), with no gangways between the cars. The kit gives every car its own two bogies (a car
+// (Bo'Bo'Bo'Bo'), with no gangways between the cars (`noGangways`) and nothing on the plain roof. The kit gives every car its own two bogies (a car
 // stands alone in the game). Two double doors a side on every car.
 //
 // One design `proc-vehicle-hha-dt3`: the end car (the default), the middle car, or the whole unit;
 // two versions as liveries, each with its own face:
-// - `dt3`: the original front - upright and flat with rounded corners, painted red, the narrow
-//   window over the driver's side and the wide one beside it, the destination display over the wide
-//   one, the lamps low on the face and the black grille along its foot (photo-hamburg-u-bahn-station-
+// - `dt3`: the original front - upright and flat with rounded corners, painted red, three windows
+//   (the wide one in the middle under the destination display, a narrow one each side of it), the
+//   lamps low on the face and the black grille along its foot (photo-hamburg-u-bahn-station-
 //   landungsbrucke).
 // - `dt3e`: the DT3-E, modernised 1994 - 2000 with a glass-fibre front like the DT4's - a white face
 //   framed in red, the big black windscreen surround notched up by the white panel, the lamps in the
@@ -60,6 +60,8 @@ const PROFILE_OLD: Pt[] = [[B, 0.03], [A, 0], [1.6, 0], [2.4, 0.015], [3.0, 0.05
 const DISPLAY_OLD: readonly [number, number] = [2.94, 3.13];
 const PANES_OLD: readonly [number, number] = [1.86, 2.86];
 const ROWS_OLD = [...new Set([...PROFILE_OLD.map(([y]) => y), 1.0, 1.2, PANES_OLD[0], PANES_OLD[1], DISPLAY_OLD[0], DISPLAY_OLD[1]])].sort((a, b) => a - b);
+/** The three front windows' lateral spans: the wide one centred under the display, a narrow one each side. */
+export const DT3_FRONT_PANES: ReadonlyArray<readonly [number, number]> = [[-1.12, -0.68], [-0.56, 0.56], [0.68, 1.12]];
 const LAMP_OLD = 1.08;
 
 export function dt3OldFace(): SeriesCabFace {
@@ -74,19 +76,17 @@ export function dt3OldFace(): SeriesCabFace {
     wrap: true,
     lodGlass: { hw: 1.0, y: PANES_OLD },
     masks: [
-      // the black rubber frames of the two windows and of the display
-      { lat: [-1.06, -0.32], y: [PANES_OLD[0] - 0.05, PANES_OLD[1] + 0.05], r: 0.1, mat: "rubber" },
-      { lat: [-0.24, 1.02], y: [PANES_OLD[0] - 0.05, PANES_OLD[1] + 0.05], r: 0.1, mat: "rubber" },
-      { lat: [-0.14, 0.92], y: [DISPLAY_OLD[0] - 0.04, DISPLAY_OLD[1] + 0.03], r: 0.06, mat: "rubber" },
+      // the black rubber frames of the three windows and of the display
+      ...DT3_FRONT_PANES.map(([a, e]) => ({ lat: [a - 0.06, e + 0.06] as [number, number], y: [PANES_OLD[0] - 0.05, PANES_OLD[1] + 0.05] as [number, number], r: 0.1, mat: "rubber" })),
+      { lat: [-0.5, 0.5], y: [DISPLAY_OLD[0] - 0.04, DISPLAY_OLD[1] + 0.03], r: 0.06, mat: "rubber" },
     ],
     panes: [
-      // the narrow window over the driver's side, the wide one beside it, the display over the wide one
-      { lat: [-1.0, -0.38], y: PANES_OLD, r: 0.07 },
-      { lat: [-0.18, 0.96], y: PANES_OLD, r: 0.07 },
-      { lat: [-0.08, 0.86], y: DISPLAY_OLD, r: 0.03, mat: "display" },
+      // the wide window in the middle and a narrow one each side of it, the display over the wide one
+      ...DT3_FRONT_PANES.map(([a, e]) => ({ lat: [a, e] as [number, number], y: PANES_OLD, r: 0.07 })),
+      { lat: [-0.44, 0.44], y: DISPLAY_OLD, r: 0.03, mat: "display" },
     ],
-    // the HHA emblem in white under the windows
-    texts: [{ text: "HHA", lat: 0.45, y: 1.55, h: 0.15, mat: "white" }],
+    // the HHA emblem in white under the middle window
+    texts: [{ text: "HHA", lat: 0, y: 1.55, h: 0.15, mat: "white" }],
     // the round head lamps and the red tail lamps beside them, low on the face
     lamps: [[-0.8, LAMP_OLD, 0.07, "lampHead"], [0.8, LAMP_OLD, 0.07, "lampHead"], [-0.6, LAMP_OLD, 0.05, "lampRed"], [0.6, LAMP_OLD, 0.05, "lampRed"]],
     wipers: [[[0.5, 1.92], [0.1, 2.6]]],
@@ -198,9 +198,8 @@ function livery(title: string, number: string): ShinkansenLivery {
 const DT3_LIVERY: ShinkansenLivery = livery("DT3", "9603");
 const DT3E_LIVERY: ShinkansenLivery = livery("DT3-E", "873");
 
-/** The cab door, the coupler, the roof's fans and the underfloor cases. */
+/** The cab door, the coupler and the underfloor cases; the roof is plain (no fans or hoods on it). */
 function fittings(join: number) {
-  const body = endBody(join);
   return (m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void => {
     const blk = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
     if (car.end) {
@@ -224,11 +223,6 @@ function fittings(join: number) {
         out("under", REACH - 0.08, REACH, 0.6, 0.82, -0.17, 0.17);
       });
     }
-    m.scope("roof equipment", () => {
-      // the ventilation hoods along the crown
-      const L = car.end ? body : MID_BODY;
-      for (const d of [L * 0.3, L * 0.7]) blk("vent", d - 0.5, d + 0.5, C - 0.04, C + 0.07, -0.35, 0.35);
-    });
     m.scope("underfloor", () => {
       // the resistor and control cases between the bogies
       const [t0, t1] = [Math.min(car.trucks[0]!, car.trucks[1]!), Math.max(car.trucks[0]!, car.trucks[1]!)];
@@ -248,6 +242,8 @@ function series(face: SeriesCabFace, join: number, liveries: Record<string, Shin
     bogieCentres: 8.2, wheelR: 0.41, wheelbase: 2.3, endBogies: endBogies(join), midBogies: MID_BOGIES,
     // fed from the conductor rail: no pantograph
     metro: true,
+    // no gangways between the cars: every car a closed box, its inner end plain
+    noGangways: true,
     couplerY: 0.75,
     fittings: fittings(join),
     cars: [3],

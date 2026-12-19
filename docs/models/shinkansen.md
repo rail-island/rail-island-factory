@@ -281,6 +281,9 @@ combinations hashed before and after):
   crown and shoulder tables (the Regio 2N's single-deck end car with its tall cab); `railcarUnderside` - a
   single railcar's belly and skirt lines by d, low under its cabs and between its bogies, high over them
   (the X 73500).
+- `noGangways` (off by default): no gangways between the cars - no bellows at the joints and no
+  diaphragm on the inner end walls; the train's rig keeps its sections and lists no joints
+  (`articulate` in `tramKit.ts` takes a null bellows). The HHA DT3's ([hha-dt3.md](hha-dt3.md)).
 
 A nose end never carries a gangway frame, buffered or not. A short car's leading bogie comes in so that its wheels stay under the body. The kit
 refuses a wheelbase under 2.05 m (the bogie's brake cylinders would lie on its
