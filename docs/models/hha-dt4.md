@@ -24,11 +24,16 @@ tail lamps (the lamps sit behind the windscreen's glass, one dark band), the whi
 between the lamp pods to the driver's desk, the destination display inside the glass at its top,
 the red buffer blocks on the grey skirt.
 
+There are no gangways between the bodies: every inner end wall has a window (`endWindows`, the
+series kit's option drawn in place of the diaphragm, on a lone body and inside the unit alike), and
+the unit's joints are only a cover round the coupling bar below the floor (`jointShroudProfile`) -
+the rig still poses them, but no bellows stands between the bodies.
+
 ## Liveries
 
 | value | what |
 |---|---|
-| `original` | 1988: white, a light grey band at window height, a red stripe over it, a grey sweep edged in red on the cab sides; red HHA letters on the face |
+| `original` | 1988: white, a light grey band at window height, a red stripe over it, a grey sweep edged in red on the cab sides (the sweep stops at the stripe's foot, so the stripe runs on unbroken into the red edge); red HHA letters on the face |
 | `dt45` | the DT4.5's darker grey (from 2000, later on the older units too) and the HOCHBAHN emblem on the smooth face panel |
 
 ## Figures
@@ -47,5 +52,5 @@ an inner body), 182 seats and 223 standing (102 places a cab body, 100 an inner 
 - The motor and trailer bogies share one wheelbase (2.3 m, between the real 2.1 m and 2.55 m).
 - Door and window positions, the sweep's edges and the face's heights are measured from three
   photographs, not a drawing; the cab body's length against the inner body's is an estimate.
-- The real unit has no gangways between its bodies; the kit still draws its bellows at each
-  joint.
+- The window in each inner end wall is one pane at the side windows' height, its width an
+  estimate.

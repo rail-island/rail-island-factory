@@ -8,8 +8,8 @@
 // the cab body's motor bogie under its cab end, the inner body's under the coupling between the two
 // halves, and one trailer bogie under each half's joint carrying both bodies. The kit gives every car
 // its own two bogies (a car stands alone in the game), so each body here keeps its own trailer bogie
-// close to the joint - two bogies there in place of the one shared one. No gangways; two double doors
-// a side on every body.
+// close to the joint - two bogies there in place of the one shared one. No gangways: a window in
+// each inner end wall; two double doors a side on every body.
 //
 // One design `proc-vehicle-hha-dt4`: the cab body (the default), the inner body, or the whole unit
 // (`cars` 2 .. 4); two liveries:
@@ -53,6 +53,8 @@ const GAP = 0.15;
 export const DT4_WINDOWS: readonly [number, number] = [1.92, 2.78];
 const GREY_BAND: readonly [number, number] = [1.84, 2.84];
 const RED_BAND: readonly [number, number] = [2.84, 3.02];
+/** The inner end walls' window (z0, z1, y0, y1): no gangway between the bodies. */
+export const DT4_END_WINDOWS: ReadonlyArray<readonly [number, number, number, number]> = [[-0.55, 0.55, DT4_WINDOWS[0], DT4_WINDOWS[1]]];
 
 /** Face heights: the grey skirt's top, the red stripe, the white panel's top, the windscreen. */
 const SKIRT_TOP = 0.86;
@@ -169,7 +171,8 @@ function livery(title: string, number: string, grey: string): ShinkansenLivery {
     roof: "roofG", skirt: "skirtG",
     // the cab sides: a grey sweep from the window band down to the face's foot, edged in red at its front
     endSweeps: [
-      { mat: "grey", front: [[A, 0.12], [GREY_BAND[1], 1.15], [S, 1.45]], back: [[A, 0.9], [GREY_BAND[0], 2.6], [S, 2.6]], top: RED_BAND[0] },
+      // the grey ends at the red stripe's foot: the stripe runs on unbroken over it to the red edge
+      { mat: "grey", front: [[A, 0.12], [RED_BAND[0], 1.15]], back: [[A, 0.9], [GREY_BAND[0], 2.6], [RED_BAND[0], 2.6]], top: RED_BAND[0] },
       { mat: "red", front: [[A, 0.0], [S, 1.25]], back: [[A, 0.12], [S, 1.45]] },
     ],
     lodSides: [[0, A, "skirtG"], [A, GREY_BAND[0], "body"], [GREY_BAND[0], GREY_BAND[1], "grey"], [RED_BAND[0], RED_BAND[1], "red"], [RED_BAND[1], 9, "body"]],
@@ -233,6 +236,10 @@ export const DT4: ShinkansenSeries = {
   middleCarAt: (n, k) => (n === 4 && k === 2 ? { midBogies: MID_TOWARD_BACK } : undefined),
   // fed from the conductor rail: no pantograph
   metro: true,
+  // no gangways between the bodies: a window in each inner end wall, at the side windows' height
+  endWindows: DT4_END_WINDOWS,
+  // the joint's rig part shrunk to a cover round the coupling bar: no gangway bellows between the bodies
+  jointShroudProfile: [[-0.22, 0.66], [0.22, 0.66], [0.22, 0.84], [-0.22, 0.84]],
   couplerY: 0.75,
   fittings: dt4Fittings,
   cars: [4],
