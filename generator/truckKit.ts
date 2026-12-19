@@ -214,7 +214,19 @@ export interface TruckSpec {
    * place of the kit's body of `body.kind`, which still names what it carries.
    */
   ownBody?: (k: Kit, b: BodySpec, p: OwnBodyPlace) => void;
+  /**
+   * A design's own drawing from its photographs (a detail pass): `cab` draws the
+   * cab instead of the kit's cab of its kind; `trailer` adds to each trailer's
+   * part after the kit has drawn it. Unset, the kit draws everything.
+   */
+  photoDraw?: {
+    cab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
+    trailer?: (k: Kit, t: TrailerSpec, at: PhotoTrailerPlace) => void;
+  };
 }
+
+/** Where a trailer stands, for a design's own trailer drawing: its front's and rear's x, its frame's top, its hinge. */
+export interface PhotoTrailerPlace { ox: number; rear: number; frameTop: number; pivot: Vec3 }
 
 /** Where a design's own body sits: its unit's x frame, the frame's top, the cab's back and top. */
 export interface OwnBodyPlace { ox: number; frame: number; cabBack: number; cabTop: number; nose: number }

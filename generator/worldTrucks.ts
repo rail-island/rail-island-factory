@@ -18,6 +18,7 @@ import {
   type SemiOpts,
 } from "./worldTruckPresets.ts";
 import { volvoFmxBin, volvoFmxCab, volvoFmxTanks } from "./worldTruckVolvoFmx.ts";
+import { ws4900Cab, ws4900CabSpec, ws4900Trailer } from "./westernStar4900.ts";
 
 /** The low detail's budget of a spec: 100 triangles a section, at most 300 (lod.ts lodBudget). */
 const lodOf = (s: TruckSpec): MeshBuilder => buildTruckLod(s, Math.min(300, 100 * (1 + (s.trailers?.length ?? 0))));
@@ -716,8 +717,10 @@ export function internationalAccoLod(p?: ParamValues): MeshBuilder { return lodO
 
 export const WS4900_PARAMS = bodyParam(DRY_VAN, FLATBED);
 export function westernStar4900Spec(p?: ParamValues): TruckSpec {
-  return tractor(usHood("square", { hood: { length: 2.3, top: 1.95, hw: 0.62 }, sleeperLen: 1.9, sleeperTop: 3.5, cleaners: true }), usTrailer(pick(WS4900_PARAMS, p)),
-    { cab: "#22427a", cab2: "#c9ccd0", body: "#e2e4e7", rim: "#d8dbe0" }, { axles: "6x4", front: 1.0, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  // its own cab and trailer detail from the photographs (westernStar4900.ts)
+  return tractor(ws4900CabSpec(), usTrailer(pick(WS4900_PARAMS, p)),
+    { cab: "#22427a", cab2: "#c9ccd0", body: "#e2e4e7", rim: "#d8dbe0" },
+    { axles: "6x4", front: 1.05, wheel: 0.52, frameY: 1.05, tanks: "round", chassis: { track: 1.24 }, extra: { photoDraw: { cab: ws4900Cab, trailer: ws4900Trailer } } });
 }
 export function westernStar4900(p?: ParamValues): MeshBuilder { return buildTruck(westernStar4900Spec(p)); }
 export function westernStar4900Lod(p?: ParamValues): MeshBuilder { return lodOf(westernStar4900Spec(p)); }
