@@ -1,6 +1,6 @@
 # China's locomotives, coach and wagons: bodies
 
-**Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11 and DF8B, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
+**Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
 **Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd2.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
@@ -384,6 +384,29 @@ heights from the eye-level three-quarter of 5458, the face layout from 5620, who
   reservoirs at its ends.
 - **Distant model.** The kit's box locomotive LOD from the same tables and paint (100 triangles).
   The full model: 14,648 triangles.
+
+## The CR DF12 Dongfeng's body
+
+`proc-vehicle-cr-df12` (`generator/cnDf12.ts`, a draft) is the Ziyang heavy shunting and transfer
+hood unit, drawn on its own like the CD 771 (`cd771.ts`) and measured from the photographs in
+`assets/cr-df12/` (SOURCES.md: DF12 0050 for the side and the short hood's face, 0059 for the long
+hood's face and the blue livery, 0004 for the far side) and the published figures: 19.9 m over the
+knuckle couplers, an 18.7 m frame, 4.58 m high, Co-Co on 9.2 m bogie centres with 2 x 1.8 m axles
+and 1.05 m wheels.
+
+- The frame with walkways all round (deck at 1.6 m, its side edged cream), the buffer beams'
+  yellow plates with black stripes leaning out from the middle, the red coupler pocket, the two
+  lamp boxes (white and red) and "12 <number>" between them; steps at the corners, handrails
+  along both sides and across both ends.
+- The long hood (-X, 11.2 m) and the short hood (+X, 3.3 m), 2.2 m wide with chamfered roofs to
+  4.1 m; each end the cream top band and "V" with "12" over it and the round headlight standing
+  on the roof's edge. Louvred doors along the sides, the radiator's tall grilles at the long
+  hood's end with its two roof fans, the exhaust, a small engine-room window. The long hood's
+  cream stripe runs high at both ends and low along the middle; the short hood's high.
+- The cab (2.7 m long, 3.0 m wide, its roof rounded to 4.35 m): per side a sliding window with a
+  sun visor and the door's narrow window, a window either side of each hood in its end walls,
+  two horns on the roof.
+- `livery`: `orange` (DF12 0050, cream stripes; the default) or `blue` (DF12 0059, white).
 
 ## The QJ's body
 
