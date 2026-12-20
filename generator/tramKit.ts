@@ -506,7 +506,8 @@ export interface TramSection {
  * Draws an articulated tram: every section a part ("section0" front first, its
  * pivot the hinge with the section ahead, at `hingeY` in the middle of the gap
  * unless `hinges` gives each hinge's x -- a Jacobs bogie's centre),
- * then every bellows a part of its own, and sets the rig. See vehicle-rig.md.
+ * then every bellows a part of its own (none when `bellows` is null: cars with no
+ * gangway between them), and sets the rig. See vehicle-rig.md.
  */
 export function articulate(t: { m: MeshBuilder }, sections: TramSection[], hingeY: number, bellows: { profile: Array<[number, number]>; folds: number; depth: number } | null, maxBendDeg: number, hinges?: number[]): VehicleRig {
   const m = t.m;

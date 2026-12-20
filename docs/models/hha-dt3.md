@@ -17,7 +17,9 @@
 It is fed from a side conductor rail (`metro: true`): no pantograph. The body is unpainted
 stainless steel, ribbed (`fluting`) from the belly up to under the windows, with two red double
 sliding doors a side on every car, a narrow window in each leaf; the end car has the cab's side door
-behind the face.
+behind the face. The roof is plain - no fans or hoods on it - and there are no gangways between the
+cars (`noGangways` on the series kit): every car's inner end is a closed wall with no diaphragm, and
+the unit's rig hinges the cars with no bellows joint between them.
 
 ## Versions (the `livery` parameter)
 
@@ -25,7 +27,7 @@ Each version has its own cab face (`dt3OldFace`, `dt3eFace`) on the same sides:
 
 | value | what |
 |---|---|
-| `dt3` | the original front: upright and flat with rounded corners, all red over a black grille, the narrow window over the driver's side and the wide one beside it, the destination display over the wide one, round head lamps and red tail lamps low on the face, the white HHA letters |
+| `dt3` | the original front: upright and flat with rounded corners, all red over a black grille, three windows - the wide one in the middle under the destination display and a narrow one each side of it - round head lamps and red tail lamps low on the face, the white HHA letters |
 | `dt3e` | the DT3-E (modernised 1994 - 2000): the glass-fibre front like the DT4's, a white face framed in red, the big black windscreen surround notched up by the white panel, the lamps in black housings, the red bumper and the HOCHBAHN lettering |
 
 ## Figures
@@ -39,9 +41,9 @@ From de/en.wikipedia (`assets/hha-dt3/SOURCES.md`): 39.52 m over the couplers, 2
 - The real unit has four bogies (Bo'Bo'Bo'Bo'); the game couples single cars, so every car keeps
   its own two bogies (the end car's pivots 8.2 m apart, the middle car's 6.68 m).
 - Motor bogies of 2.1 m and 2.55 m wheelbase share one wheelbase (2.3 m).
-- The kit draws bellows at each joint; the real unit has no gangways.
 - Window and door positions are measured from two photographs, not a drawing. The original
-  front's windows were re-measured on the Landungsbruecken photo for the second draft: both panes
-  from 1.86 m to 2.86 m over the rail, the driver's pane 0.62 m wide, the big pane 1.14 m, the
-  destination display (2.94 - 3.13 m) in its own rubber frame over the big pane. The DT3-LZB's square
+  front's windows were re-measured on the Landungsbruecken photo: all three panes from 1.86 m to
+  2.86 m over the rail, the middle one 1.12 m wide and centred, the narrow ones 0.44 m wide each side
+  of it (`DT3_FRONT_PANES`), the destination display (2.94 - 3.13 m) in its own rubber frame over the
+  middle pane, the HHA emblem centred under it. The DT3-LZB's square
   lamps, the DT3-DAT's one-piece windscreen and the DT3-N (outwardly a DT3-E) are not drawn apart.

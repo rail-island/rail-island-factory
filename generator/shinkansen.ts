@@ -1153,7 +1153,7 @@ export function buildSeriesLod(series: ShinkansenSeries, params: readonly ParamS
   });
   const sections: LodSections = {
     pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, couplerOf(s), 0])),
-    joints: slots.slice(0, -1).map((slot, i) => ({
+    joints: s.noGangways ? [] : slots.slice(0, -1).map((slot, i) => ({
       sections: [i, i + 1] as [number, number], front: slot.lo + GAP, rear: slots[i + 1]!.hi - GAP,
       profile: (s.jointShroudProfile ? s.jointShroudProfile.map(([z, y]): [number, number] => [z, y]) : [[-0.78, s.door[0]], [0.78, s.door[0]], [0.78, s.door[1] + 0.25], [-0.78, s.door[1] + 0.25]]) as Array<[number, number]>,
     })),
