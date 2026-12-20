@@ -833,6 +833,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-cp-3500": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-cr-25t-coach": [
     "unit",
     "livery"
@@ -903,6 +907,10 @@
     "unit",
     "cars"
   ],
+  "proc-vehicle-cr-crh380am": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-cr-crh380b": [
     "unit",
     "cars"
@@ -938,6 +946,9 @@
   "proc-vehicle-cr-crh6f": [
     "unit",
     "cars"
+  ],
+  "proc-vehicle-cr-df12": [
+    "livery"
   ],
   "proc-vehicle-cr-df4": [
     "livery"
@@ -1020,8 +1031,7 @@
     "livery"
   ],
   "proc-vehicle-db-474": [
-    "unit",
-    "system"
+    "unit"
   ],
   "proc-vehicle-db-628": [
     "unit",
@@ -1526,6 +1536,10 @@
   ],
   "proc-vehicle-liaz-100": [
     "body"
+  ],
+  "proc-vehicle-lisbon-metro-ml95": [
+    "unit",
+    "cars"
   ],
   "proc-vehicle-lms-black-five": [
     "unit"
@@ -2249,6 +2263,10 @@
   "proc-vehicle-sor-nb12": [
     "livery"
   ],
+  "proc-vehicle-sor-ns": [
+    "length",
+    "livery"
+  ],
   "proc-vehicle-stadler-tango": [
     "livery"
   ],
@@ -2290,7 +2308,8 @@
     "body"
   ],
   "proc-vehicle-tatra-t3": [
-    "variant"
+    "variant",
+    "livery"
   ],
   "proc-vehicle-tatra-t4": [],
   "proc-vehicle-tedom-c12": [

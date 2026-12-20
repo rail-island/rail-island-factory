@@ -76,6 +76,7 @@ import { INDUSTRY } from "./industry.ts";
 import { PRIMARY_INDUSTRY } from "./primaryIndustry.ts";
 import { OIL_WELL } from "./oilWell.ts";
 import { HOSPITALS } from "./hospital.ts";
+import { STADIUMS } from "./nationalStadium.ts";
 import { STATIONS } from "./stations.ts";
 import { AIRCRAFT } from "./aircraft.ts";
 import { SHIPS } from "./ships.ts";
@@ -94,6 +95,8 @@ import { MTR_M_TRAIN_DESIGNS } from "./mtrMTrain.ts";
 import { MTR_AIRPORT_EXPRESS_DESIGNS } from "./mtrAirportExpress.ts";
 import { DT3_DESIGNS } from "./hhaDt3.ts";
 import { CP2300_DESIGNS } from "./cp2300.ts";
+import { CP3500_DESIGNS } from "./cp3500.ts";
+import { ML95_DESIGNS } from "./lisbonMetroMl95.ts";
 import { DB472_DESIGNS } from "./db472.ts";
 import { DT4_DESIGNS } from "./hhaDt4.ts";
 import { DB474_DESIGNS } from "./db474.ts";
@@ -262,6 +265,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: PRIMARY_INDUSTRY, source: "primaryIndustry.ts", meta: "buildings" },
   { designs: OIL_WELL, source: "oilWell.ts", meta: "buildings" },
   { designs: HOSPITALS, source: "hospital.ts", meta: "buildings" },
+  { designs: STADIUMS, source: "nationalStadium.ts", meta: "buildings" },
   { designs: STATIONS, source: "stations.ts", meta: "buildings" },
   { designs: VILLAGE_HOUSES, source: "village.ts", meta: "village" },
   { designs: VEHICLES, source: "vehicles.ts", meta: "vehicles" },
@@ -352,6 +356,8 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: MTR_AIRPORT_EXPRESS_DESIGNS, source: "mtrAirportExpress.ts", meta: "vehicles" },
   { designs: DT3_DESIGNS, source: "hhaDt3.ts", meta: "vehicles" },
   { designs: CP2300_DESIGNS, source: "cp2300.ts", meta: "vehicles" },
+  { designs: CP3500_DESIGNS, source: "cp3500.ts", meta: "vehicles" },
+  { designs: ML95_DESIGNS, source: "lisbonMetroMl95.ts", meta: "vehicles" },
   { designs: DB472_DESIGNS, source: "db472.ts", meta: "vehicles" },
   { designs: DT4_DESIGNS, source: "hhaDt4.ts", meta: "vehicles" },
   { designs: DB474_DESIGNS, source: "db474.ts", meta: "vehicles" },

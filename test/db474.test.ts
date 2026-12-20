@@ -1,6 +1,6 @@
 // DB class 474 / 874 (generator/db474.ts): its cars, power supply, budget, gauge and paint. See docs/models/db-474.md.
 import { describe, expect, it } from "vitest";
-import { DB474, DB474_DESIGNS, DB474_DUAL, DB474_END_DOORS, DB474_END_LENGTH, DB474_MID_DOORS, DB474_MID_LENGTH } from "../generator/db474";
+import { DB474, DB474_DESIGNS, DB474_DUAL, DB474_END_DOORS, DB474_END_LENGTH, DB474_MID_DOORS, DB474_MID_LENGTH, DB474_WHITE_STRIPE, DB474_WINDOWS } from "../generator/db474";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { glbStats } from "../generator/glbStats";
 import { buildLodModel } from "../generator/lodModel";
@@ -50,5 +50,19 @@ describe("the DB 474 / 874 unit", () => {
       expect(st.max[0] - st.min[0]).toBeCloseTo(2 * DB474_END_LENGTH + DB474_MID_LENGTH, 0);
       expect(buildLodModel(d, { unit: "train", system }).triangleCount()).toBeLessThanOrEqual(lodBudget(d));
     }
+  });
+
+  it("paints the white stripe over the windows and ribs the grey roof", () => {
+    const red = DB474.liveries.red!;
+    for (const sides of [red.bands, red.lodSides!]) {
+      const white = sides.find((b) => b[2] === "white");
+      expect(white).toBeDefined();
+      // just over the windows' heads, red again above it
+      expect(white![0]).toBeGreaterThanOrEqual(DB474_WINDOWS[1]);
+      expect(white![0]).toBeCloseTo(DB474_WHITE_STRIPE[0], 6);
+      expect(sides.find((b) => b[0] === DB474_WHITE_STRIPE[1])![2]).toBe("body");
+    }
+    expect(DB474.roofRibs).toMatchObject({ mat: "roofRib" });
+    expect(red.palette.roofRib).toBeDefined();
   });
 });

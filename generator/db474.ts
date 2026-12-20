@@ -13,7 +13,8 @@
 // - `single`: the 474.0 / 474.1 / 474.2 of the conductor rail alone;
 // - `dual`: the 474.3 (2006 - 2007, nine new and 33 rebuilt units) for the line to Stade, its middle
 //   car carrying a single-arm pantograph and the 15 kV equipment as well (photo-neukloster-...).
-// One livery: traffic red with light grey doors, roof and bottom band, as delivered and as refurbished
+// One livery: traffic red with light grey doors, a ribbed grey roof, a white stripe over the windows and a
+// light grey bottom band, as delivered and as refurbished
 // ("474 Plus"; photo-type-474-hh-diebsteich, photo-clp-20070316-474-bf-hamburg-blankenese).
 //
 // Published figures (assets/db-474/SOURCES.md): 65.56 m over the couplers for the unit, 3,008 mm
@@ -50,6 +51,8 @@ const REACH = 0.3;
 export const DB474_WINDOWS: readonly [number, number] = [1.88, 2.95];
 /** The light grey band round the bottom of the body and the face, over the grey (side) or silver (face) skirt. */
 const GREY_BAND: readonly [number, number] = [1.22, 1.44];
+/** The narrow white stripe along the sides just over the windows' heads, red again above it up to the roof (photo-neukloster-...). */
+export const DB474_WHITE_STRIPE: readonly [number, number] = [3.0, 3.12];
 
 /** Face heights: the coupler's recess, the windscreen's black surround, the windscreen, the display. */
 const RECESS: readonly [number, number] = [0.92, 1.4];
@@ -138,18 +141,24 @@ const MIDDLE: SeriesLayout = {
   windows: [...group(0.2, md[0]! - 0.8, 1), ...group(md[0]! + 0.8, md[1]! - 0.8, 3), ...group(md[1]! + 0.8, md[2]! - 0.8, 3), ...group(md[2]! + 0.8, MID_BODY - 0.2, 1)],
 };
 
-/** Traffic red with light grey doors, roof and bottom band (photo-type-474-hh-diebsteich, photo-neukloster-...). */
+/** The sides: grey skirt, light grey band, red, the white stripe over the windows, red up to the roof. */
+const SIDES: Array<readonly [number, number, string]> = [
+  [0, GREY_BAND[0], "skirtG"], [GREY_BAND[0], GREY_BAND[1], "stripe"], [GREY_BAND[1], DB474_WHITE_STRIPE[0], "body"],
+  [DB474_WHITE_STRIPE[0], DB474_WHITE_STRIPE[1], "white"], [DB474_WHITE_STRIPE[1], 9, "body"],
+];
+
+/** Traffic red with light grey doors, a ribbed grey roof, a white stripe over the windows and a light grey bottom band (photo-type-474-hh-diebsteich, photo-neukloster-...). */
 const RED: ShinkansenLivery = {
   title: "Traffic red", number: "474 014",
   palette: {
     body: c("#c8161d", 0.4), stripe: c("#d6d8d6", 0.4), silver: c("#b4b8bb", 0.35), skirtG: c("#6b6e70", 0.6), roofG: c("#c9cbcb", 0.6),
-    doorG: c("#d9dad6", 0.4), recess: c("#1d1f21", 0.8), rubber: c("#141516", 0.6), white: c("#f1f0ea", 0.4), vent: c("#8d9194", 0.6),
+    doorG: c("#d9dad6", 0.4), recess: c("#1d1f21", 0.8), rubber: c("#141516", 0.6), white: c("#f1f0ea", 0.4), vent: c("#8d9194", 0.6), roofRib: c("#a2a5a6", 0.55),
     display: { color: "#16181a", metallic: 0.2, roughness: 0.15, glass: true }, numInk: c("#2a2b2c", 0.5),
   },
-  bands: [[0, GREY_BAND[0], "skirtG"], [GREY_BAND[0], GREY_BAND[1], "stripe"], [GREY_BAND[1], 9, "body"]],
+  bands: SIDES,
   doors: [[0, GREY_BAND[0], "skirtG"], [GREY_BAND[0], 9, "doorG"]],
   roof: "roofG", skirt: "skirtG",
-  lodSides: [[0, GREY_BAND[0], "skirtG"], [GREY_BAND[0], GREY_BAND[1], "stripe"], [GREY_BAND[1], 9, "body"]],
+  lodSides: SIDES,
 };
 
 /** The cab's side window, the coupler, the roof's air-conditioning and resistor hoods and the underfloor cases. */
@@ -198,6 +207,8 @@ export const DB474: ShinkansenSeries = {
   bogieCentres: 16.19, wheelR: 0.427, wheelbase: 2.3, endBogies: [3.4 - JOIN, 19.59 - JOIN], midBogies: [(MID_BODY - 13.28) / 2, (MID_BODY + 13.28) / 2],
   // fed from the conductor rail: no pantograph (the dual-system 474.3 is DB474_DUAL)
   metro: true,
+  // the grey roof's corrugation: ribs along the car either side of the crown
+  roofRibs: { pitch: 0.16, zMax: 1.15, mat: "roofRib" },
   fittings: db474Fittings,
   // always run as one three-car unit (two units coupled are two trains in the game)
   cars: [3], minCars: 3,

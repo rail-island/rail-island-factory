@@ -65,6 +65,8 @@ export interface CarDef {
   diaphragm: readonly [number, number] | null;
   /** The diaphragm's half width inside its frame (default 0.5). */
   diaphragmW?: number;
+  /** Windows in the end walls (z0, z1, y0, y1) in place of the diaphragm: a unit without gangways between its cars. */
+  endWindows?: ReadonlyArray<readonly [number, number, number, number]>;
   /** Trucks at d, their spec; the coupler kind and height. */
   trucks: readonly number[];
   truck: BogieSpec;
@@ -264,6 +266,14 @@ export function drawCar(m: MeshBuilder, c: CarDef, X: (d: number) => number, o: 
             decalX(m, "cabGlass", x + e * 0.009, e, e * z0 + 0.03 * Math.sign(z1 - z0) * e, e * z1 - 0.03 * Math.sign(z1 - z0) * e, y0 + 0.03, y1 - 0.03);
           }
           faceLamps(m, e, e * x, c.cab!.lamps);
+        });
+      } else if (c.endWindows && !(e > 0 ? c.spec.front : c.spec.rear)) {
+        // also inside a unit: no bellows covers them there
+        m.scope("end windows", () => {
+          for (const [z0, z1, y0, y1] of c.endWindows!) {
+            decalX(m, "rubber", x + e * 0.006, e, e * z0, e * z1, y0, y1);
+            decalX(m, "glass", x + e * 0.009, e, e * z0 + 0.04 * Math.sign(z1 - z0) * e, e * z1 - 0.04 * Math.sign(z1 - z0) * e, y0 + 0.04, y1 - 0.04);
+          }
         });
       } else if (c.diaphragm && !inside && !(e > 0 ? c.spec.front : c.spec.rear)) endDiaphragm(m, e, x, c.diaphragm[0], c.diaphragm[1], c.diaphragmW ?? 0.5);
       if (!inside)

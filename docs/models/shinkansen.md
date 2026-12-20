@@ -173,6 +173,9 @@ combinations hashed before and after):
 - `noseCab` - an upright cab on the nose's flat front face: its panes and lamps drawn there
   as a flat cab's are, in place of the crown's windscreen and headlights, and a gangway
   door's outline (the Class 378);
+- `endWindows` - no gangways between the cars: windows in every inner end wall in place of the
+  diaphragm, on a lone car and inside the train alike (the HHA DT4, with a `jointShroudProfile`
+  that is only a cover round the coupling bar);
 - `cabFace` - the end drawn as one painted cab surface (`seriesCab.ts` on `cabNose.ts`) in place
   of the lofted nose: its centre-line profile (upright, raked or domed), the plan's corner radius
   and bow, the face's bands (the livery's `front`, else its sides), black surrounds and glass
@@ -273,7 +276,9 @@ combinations hashed before and after):
   `windowFrameMat` - a lone Talgo car's axle inside its end, the rubber shroud closing a whole joint, flat
   rectangular buffer plates and their distance ahead of the tip, bright window frames (the Talgo III);
   `pantographKneeForward` - a single arm's knee toward the car's +X end (the 440's inward-facing pair) and
-  the `fittings` callback's `rearEndCar`; `lodMiddleRoofBlocks` - roof blocks on every intermediate car in
+  the `fittings` callback's `rearEndCar`; `noGangways` - no bellows over the joints and no diaphragm
+  frame on a lone car's inner end, the cars hinged without a joint part (`articulate` with no bellows; the
+  DB 472's); `lodMiddleRoofBlocks` - roof blocks on every intermediate car in
   the distant model (the 592's humps); a livery's `endLettering` item's `letterStroke` (bold lettering:
   Iryo); `roofWells.endCarOnly` - the well on the end car only (the Z 20500's pantograph end);
   `leafEdgeStripe` - paint down each door leaf's meeting edge (the MI 09's jade); `lodRoof.centreZ` - the
@@ -281,6 +286,9 @@ combinations hashed before and after):
   crown and shoulder tables (the Regio 2N's single-deck end car with its tall cab); `railcarUnderside` - a
   single railcar's belly and skirt lines by d, low under its cabs and between its bogies, high over them
   (the X 73500).
+- `noGangways` (off by default): no gangways between the cars - no bellows at the joints and no
+  diaphragm on the inner end walls; the train's rig keeps its sections and lists no joints
+  (`articulate` in `tramKit.ts` takes a null bellows). The HHA DT3's ([hha-dt3.md](hha-dt3.md)).
 
 A nose end never carries a gangway frame, buffered or not. A short car's leading bogie comes in so that its wheels stay under the body. The kit
 refuses a wheelbase under 2.05 m (the bogie's brake cylinders would lie on its

@@ -409,7 +409,9 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-jnr-ef66": loco(ELRL, { presets: presets({ livery: "jrFreight" }) }),
   "proc-vehicle-jnr-dd51": loco(RAIL, { presets: presets({ livery: "hokutosei" }) }),
   "proc-vehicle-blue-train-24": pax(34, RAIL, { variants: [at({ unit: "dining" }, { capacity: 24 })], presets: presets({ unit: "dining" }) }),
+  "proc-vehicle-lisbon-metro-ml95": series(162, 178, ELRL, { cars: 3 }),
   "proc-vehicle-cp-2300": series(70, 84, ELRL, { cars: 4, liveries: ["usgl"] }),
+  "proc-vehicle-cp-3500": series(88, 150, ELRL, { cars: 4 }),
   "proc-vehicle-mtr-airport-express": series(60, 64, ELRL, { cars: 8 }),
   "proc-vehicle-mtr-m-train": pax(230, ELRL, {
     variants: [at({ unit: "bCar" }, { capacity: 250 }), at({ unit: "cCar" }, { capacity: 250 }), at({ unit: "dCar" }, { capacity: 250 })],
@@ -669,6 +671,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-karosa-sm11": pax(100, null, { presets: presets(...each("livery", "csad")) }), // approx.
   "proc-vehicle-sor-cn12": pax(90, null, { presets: presets(...each("version", "bn"), ...each("length", "123"), ...each("fuel", "cng"), ...each("livery", "arrivaMorava", "transdev", "csadSemily")) }), // approx.
   "proc-vehicle-tedom-c12": pax(100, null, { presets: presets(...each("livery", "jablonec", "bratislava"), ...each("fuel", "diesel")) }), // approx.
+  "proc-vehicle-sor-ns": pax(95, null, { variants: [at({ length: "18" }, { capacity: 150 })], presets: presets(...each("length", "18"), ...each("fuel", "cng"), ...each("livery", "dpb", "dpmk", "pmdp")) }), // approx.
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
   "proc-vehicle-laz-695": pax(67, null, { presets: presets() }), // approx.
@@ -1149,6 +1152,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-cr-cr400af": series(40, 90, ELRL, { cars: 8, liveries: ["smart"] }),
   "proc-vehicle-cr-cr400bf": series(40, 90, ELRL, { cars: 8, liveries: ["red"] }),
   "proc-vehicle-cr-crh380a": series(40, 90, ELRL, { cars: 8 }),
+  "proc-vehicle-cr-crh380am": series(40, 90, ELRL, { cars: 6 }),
   "proc-vehicle-cr-crh2a": series(50, 100, ELRL, { cars: 8 }),
   "proc-vehicle-cr-crh3c": series(40, 80, ELRL, { cars: 8 }),
   "proc-vehicle-cr-crh380b": series(36, 80, ELRL, { cars: 8 }),
@@ -1195,6 +1199,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-cr-df4": loco(RAIL, { presets: presets(...each("livery", "green")) }),
   "proc-vehicle-cr-df11": loco(RAIL, { presets: presets() }),
   "proc-vehicle-cr-df8b": loco(RAIL, { presets: presets() }),
+  "proc-vehicle-cr-df12": loco(RAIL, { presets: presets() }),
   "proc-vehicle-cr-qj": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-cr-sy": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-cr-js": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
