@@ -501,6 +501,11 @@ export const BUILDING_TRAFFIC: Readonly<Record<string, BuildingTrafficEntry>> = 
     visitors: { capacity: 300, stayMin: 5 },
     source: "column monument: a caretaker",
   },
+  "proc-building-national-stadium-warsaw": {
+    jobs: 400, produces: { mail: 0.0333 }, accepts: TOWN,
+    visitors: { capacity: 20000, stayMin: 150 },
+    source: "58,000-seat stadium with offices, conference halls and restaurants: about 400 staff; a match day's crowd capped at the visitor limit, staying a match",
+  },
   "proc-building-notre-dame": {
     jobs: 60, produces: { mail: 0.0083 }, accepts: TOWN,
     visitors: { capacity: 2000, stayMin: 15 },
