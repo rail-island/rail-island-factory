@@ -86,4 +86,17 @@ describe("the DB 472 / 473 unit", () => {
       } else expect(ends).toEqual([]);
     }
   });
+  it("runs the original livery's ocean blue band over the doors, as on the real unit", () => {
+    // the doors kept the beige body colour, breaking the blue window band at every door
+    const { json, bin } = parseGlb(d.build({ unit: "middleCar", livery: "original" }).toGlb("m"));
+    const tris = collectTriangles(json, bin);
+    for (const dc of DB472_MID_DOORS) {
+      const x = DB472_MID_LENGTH / 2 - dc;
+      // the door leaves' outer face stands proud of the body side
+      const onDoor = (t: (typeof tris)[number]) => t.p.every((p) => Math.abs(p[0] - x) < 0.66 && Math.abs(p[2]) > 1.515);
+      const ys = (t: (typeof tris)[number]) => t.p.map((p) => p[1]);
+      expect(tris.some((t) => onDoor(t) && t.material === "blue" && Math.min(...ys(t)) < 2.4 && Math.max(...ys(t)) > 2.4)).toBe(true);
+      expect(tris.some((t) => onDoor(t) && t.material === "body" && Math.min(...ys(t)) < 2.4 && Math.max(...ys(t)) > 2.4)).toBe(false);
+    }
+  });
 });

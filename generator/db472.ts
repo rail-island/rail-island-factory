@@ -156,7 +156,8 @@ const ORIGINAL: ShinkansenLivery = {
   title: "Original", number: "472 062",
   palette: { ...common, body: c("#ddd3b2", 0.4), blue: c("#24477a", 0.35), panel: c("#24477a", 0.35), skirtG: c("#2a2b2c", 0.75), roofG: c("#b9b39f", 0.6), yellow: c("#e2b52a", 0.4), blind: { color: "#e8e6dc", metallic: 0, roughness: 0.2, glass: true }, numInk: c("#2a2b2c", 0.5), dbRed: c("#f1f0ea", 0.4) },
   bands: [[0, A, "skirtG"], [A, BLUE_BAND[0], "body"], [BLUE_BAND[0], BLUE_BAND[1], "blue"], [BLUE_BAND[1], 9, "body"]],
-  doors: [[0, A, "skirtG"], [A, 9, "body"]],
+  // the ocean blue window band runs on over the door leaves (photo-db-472-062)
+  doors: [[0, A, "skirtG"], [A, BLUE_BAND[0], "body"], [BLUE_BAND[0], BLUE_BAND[1], "blue"], [BLUE_BAND[1], 9, "body"]],
   roof: "roofG", skirt: "skirtG",
   // the first-class stripe under the middle car's roof
   sideFields: { middle: [{ mat: "yellow", pts: [[0.1, 3.1], [MID_BODY - 0.1, 3.1], [MID_BODY - 0.1, 3.2], [0.1, 3.2]] }] },
