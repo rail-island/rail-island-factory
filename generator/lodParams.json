@@ -184,11 +184,26 @@
     "walls",
     "roof"
   ],
+  "proc-building-oldtown-mansard": [
+    "storeys",
+    "width",
+    "ground",
+    "form",
+    "walls",
+    "roof"
+  ],
   "proc-building-oldtown-oriel": [
     "storeys",
     "width",
     "ground",
     "turret",
+    "walls",
+    "roof"
+  ],
+  "proc-building-oldtown-palace": [
+    "storeys",
+    "width",
+    "pediment",
     "walls",
     "roof"
   ],
@@ -198,6 +213,14 @@
     "ground",
     "tiers",
     "top",
+    "walls",
+    "roof"
+  ],
+  "proc-building-oldtown-tower": [
+    "storeys",
+    "width",
+    "ground",
+    "crown",
     "walls",
     "roof"
   ],

@@ -18,7 +18,7 @@ const cityDesigns = all.filter((d) => inCities(d.id, catalogFields(d).group));
 const ADDED_SINCE_BASELINE = [
   "proc-building-panel-slab", "proc-building-panel-tower",
   // the old-town houses (docs/models/old-town-houses.md)
-  ...["gothic", "renaissance", "baroque", "attic", "mannerist", "oriel"].map((k) => `proc-building-oldtown-${k}`),
+  ...["gothic", "renaissance", "baroque", "attic", "mannerist", "oriel", "mansard", "tower", "palace"].map((k) => `proc-building-oldtown-${k}`),
   // the plaza landmarks (docs/models/plaza-landmarks.md)
   "proc-building-plague-column", "proc-building-bandstand", "proc-building-arc-de-triomphe",
   "proc-building-prague-old-town-hall", "proc-building-parthenon", "proc-building-temple-of-heaven",

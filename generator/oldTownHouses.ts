@@ -5,11 +5,13 @@
 // fronts, and they draw party walls on both flanks so a historic-centre block
 // (sets/blockType.ts, `old_town`) stands them wall to wall.
 //
-// Six designs share one kit: a gothic house with a steep, stepped or half-hipped
+// Nine designs share one kit: a gothic house with a steep, stepped or half-hipped
 // gable, a Renaissance house with a tiered gable and sgraffito, a baroque house with a
 // curved volute gable, a Renaissance attic house whose crenellated attic hides its
-// roof, a tall mannerist gable house and an eaves house with a corner oriel and its
-// turret. References in assets/old-town-houses/.
+// roof, a tall mannerist gable house, an eaves house with a corner oriel and its
+// turret, a mansard house with its eaves to the street, and the rarer two of a square
+// (group `oldtown_grand`): a gothic stone tower house with its bell and a wide
+// baroque town palace under a pediment. References in assets/old-town-houses/.
 //
 // Metres, base at y = 0, street front +z, right +x. A gable or attic is a plate in
 // the facade plane whose outline (its skyline) is any function of x; the roof behind
@@ -88,10 +90,28 @@ export const ORIEL_PARAMS: ParamSpec[] = [
   ...finish("green", "red"), ...PARTY,
 ];
 
+export const MANSARD_PARAMS: ParamSpec[] = [
+  storeys(["3", "2", "4"]), width(["4", "3"]), ground("arcade"),
+  param("form", "Roof shape", [["mansard", "Mansard"], ["pitched", "Pitched"]]),
+  ...finish("blue", "red"), ...PARTY,
+];
+export const TOWER_PARAMS: ParamSpec[] = [
+  storeys(["3", "2", "4"]), width(["3", "4"]), ground("shops"),
+  param("crown", "Crown", [["battlement", "Battlements"], ["hipped", "Hipped roof"]]),
+  ...finish("grey", "brown"), ...PARTY,
+];
+export const PALACE_PARAMS: ParamSpec[] = [
+  storeys(["2", "3"]), param("width", "Width", [["7", "Seven bays"], ["5", "Five bays"], ["9", "Nine bays"]]),
+  param("pediment", "Pediment", [["triangle", "Triangle"], ["segment", "Segmental"]]),
+  ...finish("rose", "slate"), ...PARTY,
+];
+
 export const OLDTOWN_CATALOG: CatalogFields = {
   category: "Old town", group: "oldtown", defaultScale: 1,
   license: "CC0", author: "Rail Island", source: "Rail Island",
 };
+/** The tower house and the palace: their own group, so a historic-centre block draws them rarely. */
+export const OLDTOWN_GRAND_CATALOG: CatalogFields = { ...OLDTOWN_CATALOG, group: "oldtown_grand" };
 
 // ---- dimensions ----
 
@@ -111,7 +131,12 @@ const ROOF_T = 0.2;
 const VERGE = 0.06;
 const F = DEPTH / 2;
 
-export type Kind = "gothic" | "renaissance" | "baroque" | "attic" | "mannerist" | "oriel";
+export type Kind = "gothic" | "renaissance" | "baroque" | "attic" | "mannerist" | "oriel" | "mansard" | "tower" | "palace";
+
+/** The mansard's section: the steep lower slope's run and rise, the low upper slope's rise to the ridge. */
+const MANSARD_RUN = 1.3;
+const MANSARD_LOW = 2.7;
+const MANSARD_UP = 1.4;
 
 export function palette(p: ParamValues): Record<string, MaterialSpec> {
   return {
@@ -410,6 +435,32 @@ function atticGable(w: number, y0: number, crest: string): Gable {
   return g;
 }
 
+/** The tower house's parapet: square merlons over a corbelled band. */
+function battlementGable(w: number, y0: number): Gable {
+  const h = w / 2, n = Math.max(2, Math.round(w / 1.6)), mw = w / (2 * n - 1);
+  const sky: Array<[number, number]> = [];
+  for (let i = 0; i < 2 * n - 1; i++) {
+    const x0 = -h + i * mw, x1 = x0 + mw, y = y0 + (i % 2 ? 0.9 : 1.7);
+    sky.push([x0, y], [x1, y]);
+  }
+  const g = emptyGable(sky.map(([x, y]) => [x, y]));
+  g.sky = [[-h, y0], ...g.sky, [h, y0]];
+  g.ledges.push([-h, h, y0 + 0.3]);
+  return g;
+}
+
+/** The palace's pediment over its three middle bays: a triangle or a segment with an oculus. */
+function pedimentGable(y0: number, kind: string): Gable {
+  const xr = 1.5 * BAY + 0.4, rise = 2.1;
+  const sky: Array<[number, number]> = kind === "segment"
+    ? [[-xr, y0], ...bez2([-xr, y0 + 0.5], [0, y0 + 0.5 + 2 * (rise - 0.5)], [xr, y0 + 0.5], 12), [xr, y0]]
+    : [[-xr, y0], [0, y0 + rise], [xr, y0]];
+  const g = emptyGable(sky);
+  g.ledges.push([-xr + 0.1, xr - 0.1, y0 + 0.3]);
+  g.oculus = [0, y0 + 1.05, 0.4];
+  return g;
+}
+
 /**
  * The rise of a pitched roof behind a gable: the steepest whose cross-section stays
  * under the skyline everywhere (a little under, so the two never share a plane),
@@ -438,6 +489,7 @@ export function plan(p: ParamValues): Plan {
 /** The window each kind draws on its upper storeys. */
 const KIND_WINDOW: Record<Kind, WindowKind> = {
   gothic: "pointed", renaissance: "hood", baroque: "segment", attic: "plain", mannerist: "hood", oriel: "pediment",
+  mansard: "hood", tower: "pointed", palace: "pediment",
 };
 
 class House {
@@ -734,6 +786,124 @@ class House {
     });
   }
 
+  /** A mansard with its eaves to the street and the back: steep lower slopes, low upper ones, dormers on the street's. */
+  mansardRoof(dormers: readonly number[]): void {
+    const { m, pl } = this;
+    const h = pl.w / 2, y0 = pl.top, zb = F - MANSARD_RUN, yb = y0 + MANSARD_LOW, yR = yb + MANSARD_UP;
+    m.scope("roof", () => {
+      for (const s of [-1, 1]) {
+        for (const [za, ya, zc, yc] of [[F, y0, zb, yb], [zb, yb, 0, yR]] as const) {
+          const L = Math.hypot(za - zc, yc - ya);
+          const off: Vec3 = [0, ROOF_T * (za - zc) / L, s * ROOF_T * (yc - ya) / L];
+          const P = (x: number, y: number, z: number): Vec3 => [x + off[0], y + off[1], z + off[2]];
+          m.slab("roof", [P(-h, ya, s * za), P(h, ya, s * za), P(h, yc, s * zc), P(-h, yc, s * zc)], [0, -off[1], -off[2]]);
+        }
+      }
+      for (const s of [-1, 1]) polyN(m, "wall", [[s * h, y0, -F], [s * h, y0, F], [s * h, yb, zb], [s * h, yR, 0], [s * h, yb, -zb]], [s, 0, 0]);
+      const zf = F - 0.35;
+      for (const x of dormers) {
+        m.scope("dormer", () => {
+          m.box("wall", x, zf - 0.75, 1.5, 1.5, y0 + 0.4, y0 + 2.35, 0, false);
+          windowOn(m, FRONT(zf), x, y0 + 1.15, 0.8, 1.0, "plain");
+          m.box("trim", x, zf - 0.74, 1.7, 1.72, y0 + 2.35, y0 + 2.5);
+        });
+      }
+      this.chimney(-h * 0.35, -1.8, yb, yR + 0.9);
+    });
+  }
+
+  /** A hipped roof over the whole house: its ridge front to back, slopes of one pitch all round. */
+  hipRoof(): void {
+    const { m, pl } = this;
+    const h = pl.w / 2, y0 = pl.top, rise = h * 0.9, yR = y0 + rise, zr = Math.max(0.3, F - h);
+    m.scope("roof", () => {
+      const Ls = Math.hypot(rise, h), Lf = Math.hypot(rise, F - zr);
+      for (const s of [-1, 1]) {
+        const os: Vec3 = [s * ROOF_T * rise / Ls, ROOF_T * h / Ls, 0];
+        const Ps = (x: number, y: number, z: number): Vec3 => [x + os[0], y + os[1], z];
+        m.slab("roof", [Ps(s * h, y0, -F), Ps(s * h, y0, F), Ps(0, yR, zr), Ps(0, yR, -zr)], [-os[0], -os[1], 0]);
+        const of: Vec3 = [0, ROOF_T * (F - zr) / Lf, s * ROOF_T * rise / Lf];
+        const Pf = (x: number, y: number, z: number): Vec3 => [x, y + of[1], z + of[2]];
+        m.slab("roof", [Pf(-h, y0, s * F), Pf(h, y0, s * F), Pf(0, yR, s * zr)], [0, -of[1], -of[2]]);
+      }
+      this.chimney(-h * 0.4, -1.2, y0 + rise * 0.4, yR + 0.7);
+    });
+  }
+
+  /** The tower house's stone dress: quoins up both front corners and the gilded bell on its bracket. */
+  towerDress(): void {
+    const { m, pl } = this;
+    const h = pl.w / 2, front = FRONT(F);
+    m.scope("quoins", () => {
+      let k = 0;
+      for (let y = GF + 0.05; y + 0.5 <= pl.top - 0.35; y += 0.6, k++) {
+        const len = k % 2 ? 0.35 : 0.6;
+        for (const s of [-1, 1]) {
+          const u0 = s < 0 ? -h + 0.03 : h - 0.03 - len, u1 = s < 0 ? -h + 0.03 + len : h - 0.03;
+          faceBox(m, "stone", front, u0, u1, y, y + 0.5, 0.06, -0.04);
+        }
+      }
+    });
+    m.scope("bell", () => {
+      const x = -h + 0.42, yb = GF + ST * 0.5 + 2.3, cz = F + 0.45;
+      m.rod("stone", [x, yb, F - 0.02], [x, yb, cz + 0.05], 0.06, 6);
+      lodRevolve(m, "gold", 10, x, cz, [[0.25, yb - 0.85], [0.21, yb - 0.55], [0.12, yb - 0.2], [0.05, yb - 0.04], [0, yb - 0.02]]);
+      m.cap("gold", Array.from({ length: 10 }, (_, k2) => [x + 0.25 * Math.cos((k2 / 10) * 2 * Math.PI), cz - 0.25 * Math.sin((k2 / 10) * 2 * Math.PI)] as [number, number]), yb - 0.85, false);
+    });
+  }
+
+  /** The palace's rusticated ground floor: two portals under balconies, windows between, the band over it. */
+  palaceGround(): void {
+    const { m, pl } = this;
+    const f = FRONT(F);
+    const portals = new Set([1, pl.bays - 2]);
+    m.scope("ground floor", () => {
+      for (let y = 0.9; y < GF - 0.5; y += 0.6) faceQuad(m, "shade", f, -pl.w / 2 + 0.02, pl.w / 2 - 0.02, y, y + 0.05, 0.012);
+      this.bayCentres().forEach((u, i) => {
+        if (!portals.has(i)) {
+          windowOn(m, f, u, 1.2, 1.0, 1.9, "plain");
+          return;
+        }
+        m.scope("portal", () => {
+          faceQuad(m, "door", f, u - 0.85, u + 0.85, 0, 2.7, 0.03);
+          faceQuad(m, "glass", f, u - 0.85, u + 0.85, 2.78, 3.3, 0.03);
+          for (const s of [-1, 1]) faceBox(m, "stone", f, u + s * 1.0 - 0.15, u + s * 1.0 + 0.15, 0, 3.45, 0.14, -0.04);
+          faceBox(m, "stone", f, u - 1.3, u + 1.3, 3.45, 3.8, 0.2, -0.04);
+        });
+        m.scope("balcony", () => {
+          for (const s of [-1, 1]) m.box("stone", u + s * 0.95, F + 0.325, 0.3, 0.75, GF - 0.7, GF + 0.0);
+          m.box("stone", u, F + 0.45, 2.8, 0.9, GF - 0.02, GF + 0.2);
+          for (let k = 0; k <= 8; k++) m.box("stone", u - 1.3 + k * (2.6 / 8), F + 0.82, 0.1, 0.1, GF + 0.17, GF + 0.95, 0, false);
+          for (const s of [-1, 1]) for (let k = 1; k <= 3; k++) m.box("stone", u + s * 1.3, F + 0.82 - k * 0.2, 0.1, 0.1, GF + 0.17, GF + 0.95, 0, false);
+          m.box("stone", u, F + 0.84, 2.76, 0.16, GF + 0.92, GF + 1.04);
+          for (const s of [-1, 1]) m.box("stone", u + s * 1.3, F + 0.4, 0.16, 0.8, GF + 0.92, GF + 1.035);
+        });
+      });
+      faceBox(m, "trim", f, -pl.w / 2 + 0.01, pl.w / 2 - 0.01, GF - 0.3, GF - 0.05, 0.14);
+    });
+  }
+
+  /** The palace's giant pilasters: at the corners and either side of its three middle bays. */
+  palacePilasters(): void {
+    const { m, pl } = this;
+    const xr = 1.5 * BAY;
+    m.scope("pilasters", () => {
+      for (const u of [-pl.w / 2 + 0.3, -xr, xr, pl.w / 2 - 0.3]) faceBox(m, "trim", FRONT(F), u - 0.26, u + 0.26, GF, pl.top - 0.3, 0.1);
+    });
+  }
+
+  /** Urns on pedestals on the palace's pediment: its ends and its apex. */
+  urns(spots: ReadonlyArray<readonly [number, number]>): void {
+    const { m } = this;
+    m.scope("urns", () => {
+      for (const [x, y] of spots) {
+        const cz = F - PLATE / 2;
+        m.box("trim", x, cz, 0.36, 0.36, y - 0.05, y + 0.3);
+        lodRevolve(m, "trim", 8, x, cz, [[0.1, y + 0.3], [0.2, y + 0.45], [0.18, y + 0.75], [0.08, y + 0.9], [0.12, y + 0.98], [0, y + 1.1]]);
+      }
+    });
+  }
+
   /** The party walls of the blank flanks: slabs out to the windowed extent, clear of the arcade's passage. */
   party(ref: ArrayLike<number>): void {
     const { m, pl } = this;
@@ -774,7 +944,9 @@ function gableOf(kind: Kind, p: ParamValues, pl: Plan): Gable | null {
     case "mannerist": return tieredGable(w, y0, Number(p.tiers), 2.5, p.top!, false);
     case "baroque": return baroqueGable(w, y0, p.gable!);
     case "attic": return atticGable(w, y0, p.crest!);
-    case "oriel": return null;
+    case "tower": return p.crown === "battlement" ? battlementGable(w, y0) : null;
+    case "palace": return pedimentGable(y0, p.pediment!);
+    case "oriel": case "mansard": return null;
   }
 }
 
@@ -784,10 +956,23 @@ function build(kind: Kind, specs: readonly ParamSpec[], given?: ParamValues): Me
   const g = gableOf(kind, p, c.pl);
   c.body();
   if (c.pl.arcade) c.arcade();
-  c.shops();
+  if (kind === "palace") c.palaceGround();
+  else c.shops();
   c.storeys(p.sgraffito === "yes", kind === "baroque" || kind === "mannerist");
   if (g) c.gable(g);
-  if (kind === "oriel") {
+  if (kind === "tower") c.towerDress();
+  if (kind === "palace") {
+    c.palacePilasters();
+    const xr = 1.5 * BAY + 0.4;
+    c.urns([[-xr + 0.25, c.pl.top], [xr - 0.25, c.pl.top]]);
+    c.mansardRoof(c.bayCentres().filter((u) => Math.abs(u) > xr));
+  } else if (kind === "mansard") {
+    if (p.form === "pitched") c.eavesRoof();
+    else c.mansardRoof(c.bayCentres());
+  } else if (kind === "tower") {
+    if (p.crown === "battlement") c.flatRoof();
+    else c.hipRoof();
+  } else if (kind === "oriel") {
     c.eavesRoof();
     c.oriel(p.turret!);
   } else if (kind === "attic") {
@@ -808,6 +993,9 @@ export const oldTownBaroque = (p?: ParamValues): MeshBuilder => build("baroque",
 export const oldTownAttic = (p?: ParamValues): MeshBuilder => build("attic", ATTIC_PARAMS, p);
 export const oldTownMannerist = (p?: ParamValues): MeshBuilder => build("mannerist", MANNERIST_PARAMS, p);
 export const oldTownOriel = (p?: ParamValues): MeshBuilder => build("oriel", ORIEL_PARAMS, p);
+export const oldTownMansard = (p?: ParamValues): MeshBuilder => build("mansard", MANSARD_PARAMS, p);
+export const oldTownTower = (p?: ParamValues): MeshBuilder => build("tower", TOWER_PARAMS, p);
+export const oldTownPalace = (p?: ParamValues): MeshBuilder => build("palace", PALACE_PARAMS, p);
 
 // ---- the low level of detail (docs/models/lod.md): the mass with its arcade cut in,
 // the gable's outline as one convex plate, the roof, the oriel and its turret; no windows
@@ -831,11 +1019,25 @@ function lod(kind: Kind, specs: readonly ParamSpec[], given?: ParamValues): Mesh
       if (pl.arcade) lodCap(m, "shade", lodRect(0, F - ARCADE / 2, pl.w, ARCADE), GF, false);
     }),
     part((m) => {
-      if (kind === "oriel") {
+      const mansard = kind === "palace" || (kind === "mansard" && p.form !== "pitched");
+      if (mansard) {
+        const zb = F - MANSARD_RUN, yb = pl.top + MANSARD_LOW, yR = yb + MANSARD_UP;
+        for (const s of [-1, 1]) {
+          lodPolygon(m, "roof", [[-h, pl.top, s * F], [h, pl.top, s * F], [h, yb, s * zb], [-h, yb, s * zb]], [0, MANSARD_RUN, s * MANSARD_LOW]);
+          lodPolygon(m, "roof", [[-h, yb, s * zb], [h, yb, s * zb], [h, yR, 0], [-h, yR, 0]], [0, zb, s * MANSARD_UP]);
+          lodPolygon(m, "wall", [[s * h, pl.top, -F], [s * h, pl.top, F], [s * h, yb, zb], [s * h, yR, 0], [s * h, yb, -zb]], [s, 0, 0]);
+        }
+      } else if (kind === "tower" && p.crown !== "battlement") {
+        const rise = h * 0.9, yR = pl.top + rise, zr = Math.max(0.3, F - h);
+        for (const s of [-1, 1]) {
+          lodPolygon(m, "roof", [[s * h, pl.top, -F], [s * h, pl.top, F], [0, yR, zr], [0, yR, -zr]], [s * rise, h, 0]);
+          lodPolygon(m, "roof", [[-h, pl.top, s * F], [h, pl.top, s * F], [0, yR, s * zr]], [0, F - zr, s * rise]);
+        }
+      } else if (kind === "oriel" || kind === "mansard") {
         const rise = F * 0.85, yR = pl.top + rise;
         for (const s of [-1, 1]) lodPolygon(m, "roof", [[-h, pl.top, s * F], [h, pl.top, s * F], [h, yR, 0], [-h, yR, 0]], [0, F, s * rise]);
         for (const s of [-1, 1]) lodPolygon(m, "wall", [[s * h, pl.top, -F], [s * h, pl.top, F], [s * h, yR, 0]], [s, 0, 0]);
-      } else if (kind === "attic") {
+      } else if (kind === "attic" || kind === "tower") {
         lodCap(m, "flat", lodRect(0, -PLATE / 2, pl.w, DEPTH - PLATE), pl.top);
       } else {
         const rise = hiddenRise(g!.sky, pl.w, pl.top, h * 1.7), yR = pl.top + rise;
@@ -865,6 +1067,9 @@ export const oldTownBaroqueLod = (p?: ParamValues): MeshBuilder => lod("baroque"
 export const oldTownAtticLod = (p?: ParamValues): MeshBuilder => lod("attic", ATTIC_PARAMS, p);
 export const oldTownManneristLod = (p?: ParamValues): MeshBuilder => lod("mannerist", MANNERIST_PARAMS, p);
 export const oldTownOrielLod = (p?: ParamValues): MeshBuilder => lod("oriel", ORIEL_PARAMS, p);
+export const oldTownMansardLod = (p?: ParamValues): MeshBuilder => lod("mansard", MANSARD_PARAMS, p);
+export const oldTownTowerLod = (p?: ParamValues): MeshBuilder => lod("tower", TOWER_PARAMS, p);
+export const oldTownPalaceLod = (p?: ParamValues): MeshBuilder => lod("palace", PALACE_PARAMS, p);
 
 export const OLD_TOWN_HOUSES: readonly ProceduralDesign[] = [
   { id: "oldtown-gothic", title: "Gothic Arcaded House", build: oldTownGothic, buildLod: oldTownGothicLod, params: GOTHIC_PARAMS },
@@ -873,4 +1078,7 @@ export const OLD_TOWN_HOUSES: readonly ProceduralDesign[] = [
   { id: "oldtown-attic", title: "Renaissance Attic House", build: oldTownAttic, buildLod: oldTownAtticLod, params: ATTIC_PARAMS },
   { id: "oldtown-mannerist", title: "Mannerist Gable House", build: oldTownMannerist, buildLod: oldTownManneristLod, params: MANNERIST_PARAMS },
   { id: "oldtown-oriel", title: "Oriel House", build: oldTownOriel, buildLod: oldTownOrielLod, params: ORIEL_PARAMS },
-].map((d) => ({ ...d, catalog: OLDTOWN_CATALOG, finishParams: OLDTOWN_FINISH_PARAMS, references: "old-town-houses" }));
+  { id: "oldtown-mansard", title: "Mansard House", build: oldTownMansard, buildLod: oldTownMansardLod, params: MANSARD_PARAMS },
+  { id: "oldtown-tower", title: "Gothic Tower House", build: oldTownTower, buildLod: oldTownTowerLod, params: TOWER_PARAMS, catalog: OLDTOWN_GRAND_CATALOG },
+  { id: "oldtown-palace", title: "Baroque Town Palace", build: oldTownPalace, buildLod: oldTownPalaceLod, params: PALACE_PARAMS, catalog: OLDTOWN_GRAND_CATALOG },
+].map((d) => ({ catalog: OLDTOWN_CATALOG, ...d, finishParams: OLDTOWN_FINISH_PARAMS, references: "old-town-houses" }));

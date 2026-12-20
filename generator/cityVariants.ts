@@ -63,7 +63,8 @@ export const FAMILY_VARY: Readonly<Record<string, readonly string[]>> = {
   panel: ["sections", "storeys", "roofShape", "facade", "balconies"],
   // the old-town houses vary their shape but not the ground floor: a block keeps each
   // house's own arcade or shop fronts, and the gable kinds stay with their house
-  oldtown: ["storeys", "width", "gable", "tiers", "top", "crest", "turret"],
+  oldtown: ["storeys", "width", "gable", "tiers", "top", "crest", "turret", "form"],
+  oldtown_grand: ["storeys", "width", "crown", "pediment"],
   hist_center: [],
   decor: [],
 };

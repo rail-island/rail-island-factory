@@ -538,6 +538,14 @@ export const BUILDING_TRAFFIC: Readonly<Record<string, BuildingTrafficEntry>> = 
       { params: { storeys: "5" }, residents: 13, produces: { mail: 0.013 } },
     ],
   },
+  "proc-building-oldtown-mansard": {
+    residents: 10, jobs: 6, produces: { mail: 0.0109 }, accepts: TOWN,
+    source: "old-town burgher house: 4 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 3 storeys of flats above (0.85 people a bay and storey)",
+    variants: [
+      { params: { storeys: "2" }, residents: 7, produces: { mail: 0.0083 } },
+      { params: { storeys: "4" }, residents: 14, produces: { mail: 0.0143 } },
+    ],
+  },
   "proc-building-oldtown-oriel": {
     residents: 10, jobs: 6, produces: { mail: 0.0109 }, accepts: TOWN,
     source: "old-town burgher house: 4 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 3 storeys of flats above (0.85 people a bay and storey)",
@@ -546,11 +554,26 @@ export const BUILDING_TRAFFIC: Readonly<Record<string, BuildingTrafficEntry>> = 
       { params: { storeys: "4" }, residents: 14, produces: { mail: 0.0143 } },
     ],
   },
+  "proc-building-oldtown-palace": {
+    residents: 6, jobs: 40, produces: { mail: 0.0211 }, accepts: TOWN,
+    source: "baroque town palace: 7 bays x 12 m, offices, a gallery and a few flats (about 2 jobs a bay and storey, the ground floor's portals and halls, 6 residents)",
+    variants: [
+      { params: { storeys: "3" }, residents: 8, produces: { mail: 0.0284 }, jobs: 54 },
+    ],
+  },
   "proc-building-oldtown-renaissance": {
     residents: 7, jobs: 6, produces: { mail: 0.0083 }, accepts: TOWN,
     source: "old-town burgher house: 4 bays x 12 m, a shop or workshop to every bay on the ground floor (1.5 jobs a bay), 2 storeys of flats above (0.85 people a bay and storey)",
     variants: [
       { params: { storeys: "3" }, residents: 10, produces: { mail: 0.0109 } },
+    ],
+  },
+  "proc-building-oldtown-tower": {
+    residents: 6, jobs: 6, produces: { mail: 0.0075 }, accepts: TOWN,
+    source: "gothic tower house: 3 bays x 12 m, a gallery or shop on the ground floor (2 jobs a bay), 3 storeys of flats above (0.7 people a bay and storey)",
+    variants: [
+      { params: { storeys: "2" }, residents: 4, produces: { mail: 0.0058 } },
+      { params: { storeys: "4" }, residents: 8, produces: { mail: 0.0092 } },
     ],
   },
   "proc-building-panel-slab": {

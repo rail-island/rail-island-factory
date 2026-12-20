@@ -180,7 +180,7 @@ export const TYPE_META: Readonly<Record<string, BlockTypeData>> = {
   },
   "old_town": {
     "placement": "perimeter", "ground": "pavement",
-    "pools": [{ "group": "oldtown", "weight": 1 }],
+    "pools": [{ "group": "oldtown", "weight": 6 }, { "group": "oldtown_grand", "weight": 1 }],
     "params": { "spacing": { "touching": 4, "tight": 1 }, "height": { "mixed": 3, "low": 1, "mid": 2 } },
     "cities": { "town": { "center": 4 }, "city": { "center": 3 } },
     "limits": { "town": 3, "city": 6 },

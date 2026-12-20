@@ -1,10 +1,10 @@
-// The old-town houses (generator/oldTownHouses.ts, docs/models/old-town-houses.md): six
-// burgher houses of a historic town square, their gables, arcades and party walls, their
+// The old-town houses (generator/oldTownHouses.ts, docs/models/old-town-houses.md): nine
+// houses of a historic town square, their gables, arcades and party walls, their
 // city use and the old_town block they fill.
 import { describe, expect, it } from "vitest";
 import { proceduralId } from "../generator/modelId.ts";
 import {
-  ARCADE, BAY, DEPTH, GF, OLD_TOWN_HOUSES, OLDTOWN_CATALOG, ST, hiddenRise, profilePlate, type Pt,
+  ARCADE, BAY, DEPTH, GF, OLD_TOWN_HOUSES, OLDTOWN_CATALOG, OLDTOWN_GRAND_CATALOG, ST, hiddenRise, profilePlate, type Pt,
 } from "../generator/oldTownHouses.ts";
 import { coverageCombinations, type ParamValues, type ProceduralDesign } from "../generator/design.ts";
 import { BUILDINGS, DESIGNS, designSource } from "../generator/generate.ts";
@@ -28,15 +28,18 @@ function shape(d: ProceduralDesign, values: ParamValues): string {
 const stats = (d: ProceduralDesign, values: ParamValues) => glbStats(d.build(values).toGlb(d.id));
 
 describe("the old-town houses", () => {
-  it("are a building category of their own, in the oldtown pool, with references", () => {
-    expect(OLD_TOWN_HOUSES.map((d) => d.id)).toEqual(["gothic", "renaissance", "baroque", "attic", "mannerist", "oriel"].map((k) => `proc-building-oldtown-${k}`));
+  it("are a building category of their own, in the oldtown pools, with references", () => {
+    expect(OLD_TOWN_HOUSES.map((d) => d.id)).toEqual(["gothic", "renaissance", "baroque", "attic", "mannerist", "oriel", "mansard", "tower", "palace"].map((k) => `proc-building-oldtown-${k}`));
     expect(OLDTOWN_CATALOG).toMatchObject({ category: "Old town", group: "oldtown", defaultScale: 1 });
+    expect(OLDTOWN_GRAND_CATALOG).toMatchObject({ category: "Old town", group: "oldtown_grand", defaultScale: 1 });
+    // the tower house and the palace are the rare picks of a square
+    expect(OLD_TOWN_HOUSES.filter((d) => d.catalog === OLDTOWN_GRAND_CATALOG).map((d) => d.id)).toEqual(["proc-building-oldtown-tower", "proc-building-oldtown-palace"]);
     for (const d of OLD_TOWN_HOUSES) {
       expect(DESIGNS.get(proceduralId(d.id))).toBe(d);
       expect(BUILDINGS).toContain(d);
       expect(designSource(d.id)).toBe("oldTownHouses.ts");
       expect(d.references).toBe("old-town-houses");
-      expect(metaEntry(d, OLDTOWN_CATALOG)).toMatchObject({ ...OLDTOWN_CATALOG, params: d.params });
+      expect(metaEntry(d, d.catalog!)).toMatchObject({ ...d.catalog, params: d.params });
       // both flanks can stand against a neighbour
       expect(d.params!.filter((p) => p.name.startsWith("party")).map((p) => p.name)).toEqual(["partyLeft", "partyRight"]);
     }
@@ -93,6 +96,18 @@ describe("the old-town houses", () => {
     const oriel = stats(byId("oriel"), {});
     expect(oriel.max[2]).toBeGreaterThan(DEPTH / 2 + 1);
     expect(stats(gothic, { ground: "shops" }).max[2]).toBeLessThan(DEPTH / 2 + 0.5);
+    // the palace is five to nine bays wide; its balconies stand out of the front
+    const palace = byId("palace");
+    for (const n of [5, 7, 9]) {
+      const s = stats(palace, { width: String(n), partyLeft: "yes", partyRight: "yes" });
+      expect(s.max[0] - s.min[0]).toBeGreaterThanOrEqual(n * BAY);
+      expect(s.max[0] - s.min[0]).toBeLessThan(n * BAY + 0.6);
+      expect(s.max[2]).toBeGreaterThan(DEPTH / 2 + 0.8);
+    }
+    // the mansard's ridge: the lower and upper slopes over the cornice
+    const mansard = byId("mansard");
+    expect(stats(mansard, {}).max[1]).toBeGreaterThan(GF + 3 * ST + 4);
+    expect(stats(mansard, { form: "pitched" }).max[1]).toBeGreaterThan(stats(mansard, {}).max[1]);
   });
 
   it("open an arcade under the upper storeys", () => {
@@ -127,11 +142,14 @@ describe("the old-town houses", () => {
     expect(heightBand(byId("baroque"), "oldtown", { storeys: "2" })).toBe("low");
     expect(heightBand(byId("mannerist"), "oldtown", {})).toBe("mid");
     expect(heightBand(byId("mannerist"), "oldtown", { storeys: "5" })).toBe("tall");
+    expect(cityShapes(byId("mansard"), "oldtown")).toHaveLength(3 * 2 * 2);
+    expect(cityShapes(byId("tower"), "oldtown_grand")).toHaveLength(3 * 2 * 2);
+    expect(cityShapes(byId("palace"), "oldtown_grand")).toHaveLength(2 * 3 * 2);
   });
 
   it("fill the historic-centre block", () => {
     const t = TYPE_META.old_town!;
-    expect(t.pools).toEqual([{ group: "oldtown", weight: 1 }]);
+    expect(t.pools).toEqual([{ group: "oldtown", weight: 6 }, { group: "oldtown_grand", weight: 1 }]);
     expect(t).toMatchObject({ placement: "perimeter", ground: "pavement", district: "historic", overlay: "historic" });
     expect(Object.keys(t.cities)).toEqual(["town", "city"]);
     expect(Object.keys(t.params.spacing)).toEqual(["touching", "tight"]);
