@@ -50,7 +50,7 @@ import { checkDesignSounds, declaredSounds, defaultValues, shipHullStuds, withSo
 import type { SoundMapping, SoundOverride } from "./soundTable.ts";
 import { blurbOf, countryName, countryOf, makerOf, yearOf } from "./factTable.ts";
 import { makerNativeOf, namesOf } from "./nativeNames.ts";
-import { isDraft } from "./workshop.ts";
+import { isDraft, isInbox } from "./workshop.ts";
 import { ANIMAL_TOKEN_PRICES, PRICED_VEHICLE_CATEGORIES, STRUCTURE_TOKEN_PRICES, statedTokenPrice, vehicleTokenPrice } from "./tokenPrices.ts";
 import { linksOf, type ModelLink } from "./linkTable.ts";
 import { LINE_COUNTS, LINE_PREVIEW_ID, LINE_STATIONS, lineCabinValue, lineStationValue } from "./cableCarLineIds.ts";
@@ -313,11 +313,17 @@ export interface CatalogRecord extends Omit<MetaEntry, "country"> {
    */
   links?: ModelLink[];
   /**
-   * Set on a draft (workshop.ts): a model not yet confirmed into the catalog. The
-   * site lists it under Workshop, and no game meta file carries it
-   * (docs/site/workshop.md). Absent for a confirmed model.
+   * Set on a model not yet confirmed into the catalog (workshop.ts): a draft or an
+   * inbox model. No game meta file carries it (docs/site/workshop.md). Absent for a
+   * confirmed model.
    */
   draft?: true;
+  /**
+   * Set (beside `draft`) on an inbox model: on neither catalogModels.json nor
+   * draftModels.json, not triaged yet. The site lists it under Inbox; a `draft`
+   * without `inbox` is listed under Drafts. Absent otherwise.
+   */
+  inbox?: true;
   /** What the viewer draws under (and over) a road or rail vehicle; absent for anything else. */
   scenery?: Scenery;
   /** An aircraft's kind, for the site's Aircraft chips (generator/airframeKinds.ts); absent for anything else. */
@@ -757,5 +763,6 @@ export function catalogRecord(entry: MetaEntry, facts: BuiltFacts, references: R
     ...(blurbOf(entry.id) ? { blurb: blurbOf(entry.id)! } : {}),
     ...(linksOf(entry.id).length ? { links: linksOf(entry.id).map((l) => ({ ...l })) } : {}),
     ...(isDraft(entry.id) ? { draft: true as const } : {}),
+    ...(isInbox(entry.id) ? { inbox: true as const } : {}),
   };
 }

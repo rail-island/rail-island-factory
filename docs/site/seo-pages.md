@@ -64,7 +64,7 @@ Googlebot, which runs the app, followed thousands of `/model/<id>/?cat=...&count
 links and indexed them in place of the canonical pages. A plain click still opens the
 whole view (`viewUrl`); a middle click opens the page without the list's filters. The
 Catalog/Workshop/Chains switch and the Chains tab's nodes are the links that keep their
-state (`#section=workshop`, `#section=chains&chain=<node>`), since neither tab has a page
+state (`#section=inbox`, `#section=drafts`, `#section=chains&chain=<node>`), since neither tab has a page
 of its own ([chains.md](chains.md)); it is in the fragment, so a crawler sees the page alone.
 
 The old all-query form (`/?model=<id>`, `/?cat=...&sub=...`, the webapp Creator's form)
@@ -89,7 +89,7 @@ then writes:
 | `sitemap.xml` | every page above, home first, no `lastmod` |
 | `robots.txt` | allows everything and names the sitemap |
 
-The home and category pages list the confirmed catalog only. A workshop draft (a
+The home and category pages list the confirmed catalog only. A draft or an inbox model (a
 record with `draft: true`, [workshop.md](workshop.md)) still gets its model page, so
 a link to it works, but with `noindex`, no thumbnail (none is rendered), a breadcrumb that stops at its group, no
 siblings, and no entry in `sitemap.xml`.

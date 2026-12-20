@@ -1,19 +1,22 @@
 // The catalog and the workshop (generator/workshop.ts, docs/site/workshop.md): a
-// model not listed in generator/catalogModels.json is a draft. The site lists it
-// under Workshop, the game's meta files leave it out, its prerendered page stays out
-// of the index. And the web links a model page shows (generator/linkTable.ts).
+// model listed in generator/catalogModels.json is confirmed, one listed in
+// generator/draftModels.json is a draft, one on neither list is in the inbox. The
+// site lists each in its own section; the game's meta files leave the drafts and the
+// inbox out, their prerendered pages stay out of the index. And the web links a model
+// page shows (generator/linkTable.ts).
 
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import CATALOG_JSON from "../generator/catalogModels.json";
+import DRAFT_JSON from "../generator/draftModels.json";
 import { CATALOG_FILE, VEHICLE_META_FILE, catalogRecord, metaEntry, type CatalogRecord, type ModelCatalog, type VehicleExportMeta } from "../generator/catalog";
 import { DESIGNS, buildExport } from "../generator/generate";
-import { CATALOG_IDS, isDraft, unknownCatalogIds } from "../generator/workshop";
+import { CATALOG_IDS, DRAFT_IDS, doublyListedIds, isDraft, isInbox, modelState, unknownCatalogIds, unknownDraftIds } from "../generator/workshop";
 import { MODEL_LINKS, linkTableProblems, linksOf } from "../generator/linkTable";
 import { sitePages } from "../generator/sitePages";
-import { listIndexable, parseView, prepareRows, sectionHeading, sectionRows, viewUrl } from "../src/catalogQuery";
+import { SECTIONS, listIndexable, parseView, prepareRows, sectionHeading, sectionLabel, sectionRows, viewUrl } from "../src/catalogQuery";
 import { readStoredFacts } from "../generator/buildCache";
 
 const CONFIRMED = "proc-vehicle-cd-150";
@@ -37,6 +40,38 @@ describe("catalogModels.json", () => {
     expect(isDraft("proc-vehicle-brand-new")).toBe(true);
     expect(unknownCatalogIds(["a"], new Set(["a", "b"]))).toEqual(["b"]);
     expect(CATALOG_IDS.size).toBe(CATALOG_JSON.ids.length);
+  });
+});
+
+describe("draftModels.json", () => {
+  it("is sorted, without duplicates, names only existing models and no confirmed one", () => {
+    const ids = DRAFT_JSON.ids;
+    expect([...ids].sort()).toEqual(ids);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(unknownDraftIds(DESIGNS.keys())).toEqual([]);
+    expect(doublyListedIds()).toEqual([]);
+    expect(DRAFT_IDS.size).toBe(ids.length);
+  });
+
+  it("tells the three states apart: confirmed, draft, inbox", () => {
+    expect(modelState(CONFIRMED)).toBe("catalog");
+    expect(modelState(DRAFT)).toBe("draft");
+    // a model on neither list (one merged from a pull request) arrives in the inbox
+    expect(modelState("proc-vehicle-brand-new")).toBe("inbox");
+    expect(isInbox("proc-vehicle-brand-new")).toBe(true);
+    expect(isInbox(DRAFT)).toBe(false);
+    expect(isInbox(CONFIRMED)).toBe(false);
+    // the catalog wins over a stray draft entry; the build refuses the overlap
+    expect(modelState("x", new Set(["x"]), new Set(["x"]))).toBe("catalog");
+    expect(doublyListedIds(new Set(["a", "b"]), new Set(["b", "c"]))).toEqual(["b"]);
+    expect(unknownDraftIds(["a"], new Set(["a", "gone"]))).toEqual(["gone"]);
+  });
+
+  it("flags an inbox model's record with both draft and inbox", () => {
+    const facts = { jsBytes: 1, jsGzipBytes: 1, thumbBytes: 1, triangles: 1, vertices: 1, primitives: 1, materials: 1, min: [0, 0, 0] as [number, number, number], max: [1, 1, 1] as [number, number, number] };
+    const fresh = catalogRecord(metaEntry({ ...DESIGNS.get(DRAFT)!, id: "proc-vehicle-brand-new" }), facts);
+    expect(fresh.draft).toBe(true);
+    expect(fresh.inbox).toBe(true);
   });
 });
 
@@ -79,29 +114,44 @@ function rec(id: string, extra: Partial<CatalogRecord> = {}): CatalogRecord {
 }
 
 describe("the site's sections", () => {
-  const rows = prepareRows([rec("proc-vehicle-a"), rec("proc-vehicle-b", { draft: true })]);
+  const rows = prepareRows([rec("proc-vehicle-a"), rec("proc-vehicle-b", { draft: true }), rec("proc-vehicle-c", { draft: true, inbox: true })]);
 
-  it("lists the catalog by default and the drafts under Workshop", () => {
+  it("lists the catalog by default, the drafts under Drafts and the untriaged under Inbox", () => {
+    expect(SECTIONS).toEqual(["catalog", "inbox", "drafts", "chains"]);
     expect(parseView("").section).toBe("catalog");
-    expect(parseView("?section=workshop").section).toBe("workshop");
+    expect(parseView("?section=drafts").section).toBe("drafts");
+    expect(parseView("?section=inbox").section).toBe("inbox");
     expect(parseView("?section=bogus").section).toBe("catalog");
     expect(sectionRows(rows, "catalog").map((r) => r.id)).toEqual(["proc-vehicle-a"]);
-    expect(sectionRows(rows, "workshop").map((r) => r.id)).toEqual(["proc-vehicle-b"]);
+    expect(sectionRows(rows, "drafts").map((r) => r.id)).toEqual(["proc-vehicle-b"]);
+    expect(sectionRows(rows, "inbox").map((r) => r.id)).toEqual(["proc-vehicle-c"]);
     expect(sectionHeading("catalog")).toBe("Rail Island Catalog");
-    expect(sectionHeading("workshop")).toBe("Rail Island Workshop");
+    expect(sectionHeading("drafts")).toBe("Rail Island Drafts");
+    expect(sectionHeading("inbox")).toBe("Rail Island Inbox");
+    expect(sectionLabel("inbox")).toBe("Inbox");
+    expect(sectionLabel("drafts")).toBe("Drafts");
   });
 
-  it("round-trips the workshop in the URL, the catalog being the bare one", () => {
-    expect(viewUrl(parseView("?section=workshop"))).toBe("/#section=workshop");
-    expect(viewUrl(parseView("?section=workshop", "/category/train/"))).toBe("/category/train/#section=workshop");
+  it("round-trips the sections in the URL, the catalog being the bare one", () => {
+    expect(viewUrl(parseView("?section=drafts"))).toBe("/#section=drafts");
+    expect(viewUrl(parseView("?section=inbox", "/category/train/"))).toBe("/category/train/#section=inbox");
     expect(viewUrl(parseView(""))).toBe("/");
+  });
+
+  // The Workshop tab was split into Inbox and Drafts (docs/site/workshop.md): its old
+  // links, bookmarked or indexed, open the Drafts, which hold every model it listed.
+  it("redirects an old Workshop link to the Drafts", () => {
+    expect(parseView("?section=workshop").section).toBe("drafts");
+    expect(parseView("", "/", "#section=workshop").section).toBe("drafts");
+    expect(viewUrl(parseView("?section=workshop", "/category/tram/"))).toBe("/category/tram/#section=drafts");
   });
 
   // Regression: `/category/tram/?section=workshop` ranked in Google (34 impressions in three
   // months) because the Workshop's list was indexable while its drafts' own pages were not.
   it("keeps the Workshop's and the Chains tab's lists out of the index", () => {
     expect(listIndexable("catalog")).toBe(true);
-    expect(listIndexable("workshop")).toBe(false);
+    expect(listIndexable("inbox")).toBe(false);
+    expect(listIndexable("drafts")).toBe(false);
     expect(listIndexable("chains")).toBe(false);
   });
 
@@ -116,6 +166,12 @@ describe("the site's sections", () => {
     // no thumbnail file to point at: neither an <img> nor a link preview image
     expect(draftPage).not.toContain("thumbs/proc-vehicle-b.png");
     expect(files.get("model/proc-vehicle-a/index.html")!).toContain("thumbs/proc-vehicle-a.png");
+  });
+
+  it("prerenders an inbox model's page out of the index like a draft's", () => {
+    const files = sitePages(fs.readFileSync("index.html", "utf8"), [rec("proc-vehicle-a"), rec("proc-vehicle-c", { draft: true, inbox: true })]);
+    expect(files.get("model/proc-vehicle-c/index.html")!).toContain(`<meta name="robots" content="noindex" />`);
+    expect(files.get("sitemap.xml")!).not.toContain("proc-vehicle-c");
   });
 });
 
@@ -145,6 +201,7 @@ describe("web links", () => {
     const draft = catalogRecord(metaEntry(DESIGNS.get(DRAFT)!), facts);
     expect(draft.links).toEqual(MODEL_LINKS[DRAFT]);
     expect(draft.draft).toBe(true);
+    expect("inbox" in draft).toBe(false);
     // a model without links carries no links field
     const cd150 = catalogRecord(metaEntry(DESIGNS.get(CONFIRMED)!), facts);
     expect(MODEL_LINKS[CONFIRMED]).toBeUndefined();

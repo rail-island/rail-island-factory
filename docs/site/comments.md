@@ -22,7 +22,7 @@ and a local dev server. Hiding and deleting happen in the game's `/admin` consol
 (Model comments); the game's hourly feedback agent reads new comments and may reply.
 
 A comment belongs to the model id, so all its variants and parameter values share one
-list; a Workshop draft has its own list, kept when the draft is confirmed (the id does
+list; a draft or an inbox model has its own list, kept when it is confirmed (the id does
 not change).
 
 ## The section
