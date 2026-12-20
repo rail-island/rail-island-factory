@@ -13,10 +13,10 @@ segments round.
 
 | part | size and character |
 |---|---|
-| embankment | the old stadium's earth bank: a 7 m grass berm (304 x 267 m at its foot), eight broad stair flights (14 steps, concrete cheek walls) and an apron of lawns and paving round the building |
+| plinth | the bare base the building stands on: a vertical 7 m concrete wall just outside the masts (239 x 210 m), a pilaster under each mast and a paved deck round the ground storey. The ground round it - the old stadium's earth berm, its lawns and stair flights - is not drawn: the player models it in the game |
 | ground storey | dark glazing set back under the facade, 7-13 m, with a concrete mullion at every mast and the soffit over it |
 | facade | 232 x 204 m at its foot, leaning out to 251 x 220 m at the roof edge (45 m); ten rows of mesh panels over a dark backing, staggered by half a panel row to row; red panels stand 0.45 m proud, silver ones 0.22 m, red most of the lower rows and thinning towards the top - the "woven basket" in the national colours |
-| masts | 72 steel masts on every second vertex, leaning out with the facade from the apron to 66 m, past the roof edge, each tied back to the roof by a cable |
+| masts | 72 steel masts on every second vertex, leaning out with the facade from the plinth's deck to 66 m, past the roof edge, each tied back to the roof by a cable |
 | fixed roof | a white fascia over the facade, then the quilted membrane: six rows of low cushions rising to the steel compression ring at 52 m (156 x 120 m) |
 | inner roof | the retractable roof drawn closed: a grey pleated membrane gathered to the central hub |
 | spire | a tapering needle from the hub to 100 m with a platform at 75 m and a red and white banded tip, stayed to the ring by 24 cables |
@@ -24,7 +24,7 @@ segments round.
 Departures: the stands and the pitch are under the closed roof and are not drawn; the
 panels are a deterministic pattern, not the real layout; the masts are round rods; the
 spire stands 100 m over the ground (published as 124 m over the river's level); the
-car park, the fan zone and the access ramps under the berm are left out; sizes beyond
+berm, the car park, the fan zone and the access ramps are left out; sizes beyond
 the published ones are estimated from the photographs (about +-5 m).
 
 ## Catalog and game
@@ -40,9 +40,9 @@ stay: a match).
 
 ## Budget and low detail
 
-21,190 triangles, within the 20,000-30,000 of a large landmark (the building skill),
-eleven materials. The low detail (`nationalStadiumLod`, 312 triangles of the 500) is the
-berm, the facade as a red and a silver band, the fascia, the roof sloping to the ring,
+20,166 triangles, within the 20,000-30,000 of a large landmark (the building skill),
+ten materials. The low detail (`nationalStadiumLod`, 312 triangles of the 500) is the
+plinth, the facade as a red and a silver band, the fascia, the roof sloping to the ring,
 the inner roof and the spire to its full height.
 
 ## References

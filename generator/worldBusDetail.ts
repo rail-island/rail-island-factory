@@ -31,6 +31,10 @@ export interface EndFinish {
   fog?: boolean;
   /** The maker's name on the tail: its height and half width; false for none. */
   name?: { y: number; half: number } | false;
+  /** False: the kit draws no lamps, grille, badge or bumper on the nose (the design's extras draw its own face). */
+  nose?: false;
+  /** False: the kit draws nothing on the tail (the design's extras draw its own). */
+  tail?: false;
 }
 
 /** The bumper's height range of `s`: from just above its underside up to below its lamps, at most 22 cm. */

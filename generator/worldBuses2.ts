@@ -568,13 +568,11 @@ export function nsSpec(p?: ParamValues): WorldBusSpec {
     axles: long ? [{ at: 2.75 }, { at: 7.9 }, { at: 15.1, drive: true }] : [{ at: 2.75 }, { at: 8.65, drive: true }],
     doors: long ? [[0.3, 1.6], [5.1, 6.4], [11.4, 12.7], [16.4, 17.7]] : [[0.3, 1.6], [5.0, 6.3], [9.75, 11.05]],
     ...(long ? { bodies: twoBodies(length, 10.3) } : {}),
-    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2" },
+    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2", marker: "#ff9a2e", panel: "#dfe1e0" },
     rake: 0.3,
     paint: [
-      // the black face: under the smile and over it round the windscreen
-      [-1, 0.3, 0.27, 0.44, "face"],
-      [-1, 0.3, 0.44, 0.78, "smile"],
-      [-1, 0.3, 0.78, eave - 0.06, "band"],
+      // the black face (the chevron, the pods and the bowl stand on it: refined.sorNs)
+      [-1, 0.3, 0.27, eave - 0.06, "face"],
       // the sides: the skirt, the line over it, the window band, the cove
       [0.3, L, 0.27, 0.55, "skirt"],
       [0.3, L, 0.93, 0.99, "line"],
@@ -585,12 +583,12 @@ export function nsSpec(p?: ParamValues): WorldBusSpec {
   return {
     ...base,
     pane: { ...base.pane, glass: [1.1, base.eave - 0.1] },
-    // the tall windscreen reaching down to the smile
-    screen: { ...base.screen, y0: 0.86 },
+    // the tall windscreen over the black face, the route display inside its top
+    screen: { ...base.screen, y0: 1.0, y1: eave - 0.1, sign: [eave - 0.42, eave - 0.16] },
     lamps: { kind: "corner", y0: 0.5, y1: 0.8, w: 0.46 },
-    grille: [0.8, 0.84, 0.4],
-    back: { ...base.back, window: [1.75, eave - 0.3, 1.0] },
-    finish: { bumper: false, badge: { y: 0.82, r: 0.06 }, wipers: [[-1.0, 0.9, 6], [0.04, 0.9, 6]] },
+    // the window and the louvre are drawn with the tail (refined.sorNs)
+    back: { lamps: 1.0 },
+    finish: { nose: false, tail: false, wipers: [[-1.0, 0.9, 6], [0.04, 0.9, 6]] },
     detail: true,
     extras: (c, s) => refined.sorNs(c, s, { long, cng }),
   };

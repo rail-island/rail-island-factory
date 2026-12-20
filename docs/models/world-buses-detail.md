@@ -25,6 +25,9 @@ plain slabs:
 - **the tail** (`detailedRear`): the rear window with a third brake lamp over it, the engine
   flap's seam, louvres and latches, the lamp columns in housings, the maker's name
   (`finish.name`), the bumper with the plate, its lamp and two red reflectors.
+- **a design's own ends**: `finish.nose: false` leaves the nose to the design's `extras` (the
+  kit keeps the windscreen, its display and wipers), `finish.tail: false` the whole tail (the
+  SOR NS, whose face and tail are drawn from the photographs).
 
 A design's own fittings are its `extras` (`worldBusRefined.ts`), drawn after the kit's,
 with a small toolkit: roof hatches, rain gutters, louvres, hinged flaps with handles, side

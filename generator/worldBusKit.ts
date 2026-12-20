@@ -188,7 +188,7 @@ function details(c: CityCtx, s: WorldBusSpec): void {
     const m = c.m();
     if (s.detail) {
       if (!halfCab) detailedGlazing(m, c.frame, s);
-      if (!s.bonnet) detailedNose(c, s);
+      if (!s.bonnet && s.finish?.nose !== false) detailedNose(c, s);
       return;
     }
     if (!halfCab) noseGlazing(m, c.frame, s);
@@ -223,7 +223,10 @@ function details(c: CityCtx, s: WorldBusSpec): void {
   if (b.window) c.d.glaze(-1, -b.window[2], b.window[2], b.window[0], b.window[1]);
   c.d.fit("rear", c.tail, () => {
     const m = c.m();
-    if (s.detail) return detailedRear(c, s);
+    if (s.detail) {
+      if (s.finish?.tail !== false) detailedRear(c, s);
+      return;
+    }
     if (b.window) {
       endSlab(m, "frame", c.frame, -1, -b.window[2] - 0.05, b.window[2] + 0.05, b.window[0] - 0.04, b.window[1] + 0.04, 0.01);
       endSlab(m, "glassDark", c.frame, -1, -b.window[2], b.window[2], b.window[0], b.window[1], 0.02);

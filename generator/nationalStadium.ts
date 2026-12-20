@@ -4,8 +4,9 @@
 //
 // Modelled in metres, +Y up, base at y = 0, centred on the origin, the long axis
 // along X. The plan is a superellipse (a rounded rectangle) like the real bowl. It
-// stands on the old stadium's embankment: a 7 m grass berm with eight broad stair
-// flights and a paved and lawned apron round the building. Over the apron the dark
+// stands on a bare 7 m concrete plinth (the bowl's lower storey, which the old
+// stadium's earth berm covers; the player models that ground in the game). Over the
+// plinth's paved deck the dark
 // glazed ground storey; above it the facade, leaning out as it rises, of red and
 // silver mesh panels in a staggered "woven" pattern (red below, silver above, the
 // national colours); 72 steel masts lean out with it and rise past the roof edge,
@@ -30,7 +31,6 @@ import type { CatalogFields, ProceduralDesign } from "./design.ts";
 import { lodLoft } from "./lodPrimitives.ts";
 
 const PALETTE: Record<string, MaterialSpec> = {
-  grass: { color: "#5f8a3e", roughness: 0.95 },
   paving: { color: "#b9b4aa", roughness: 0.9 },
   concrete: { color: "#9c9891", roughness: 0.9 },
   stadiumGlass: { color: "#2c3640", metallic: 0.3, roughness: 0.2 },
@@ -53,12 +53,9 @@ const N = 144;
 const FA = 116;
 const FB = 102;
 const LEAN = 0.0025;
-/** The berm: bottom (y = 0) and top edge (y = Y_PODIUM) scales of the facade foot. */
+/** The plinth: its deck height (the old berm's top) and its edge's scale of the facade foot, just outside the masts. */
 const Y_PODIUM = 7;
-const BERM_FOOT = 1.31;
-const BERM_EDGE = 1.19;
-/** Where the apron's lawn ring gives way to the paved walk round the building. */
-const APRON_SPLIT = 1.09;
+const PLINTH = 1.03;
 /** The glazed ground storey, set back under the facade. */
 const GLASS = 0.95;
 const Y_FOOT = 13;
@@ -77,10 +74,6 @@ const Y_MAST = 66;
 /** The spire. */
 const HUB_R = 7.3;
 const Y_SPIRE = 100;
-/** The stair flights: their centre vertices round the plan. */
-const STAIRS = [9, 27, 45, 63, 81, 99, 117, 135];
-const STAIR_STEPS = 14;
-const STAIR_WIDTH = 14;
 
 // --- helpers ----------------------------------------------------------------------------
 
@@ -161,53 +154,19 @@ function hash(i: number, j: number): number {
 
 // --- the parts --------------------------------------------------------------------------
 
-/** The embankment: the grass berm, the apron of lawns and walks, and the stair flights. */
-function podium(m: MeshBuilder): void {
-  const foot = scaled(BERM_FOOT);
-  const edge = scaled(BERM_EDGE);
-  const split = scaled(APRON_SPLIT);
-  const glass = scaled(GLASS);
-  // the berm's slope, facing out and up
-  for (let i = 0; i < N; i++) {
-    const j = (i + 1) % N;
-    const a: Vec3 = [foot[i]![0], 0, foot[i]![1]];
-    const b: Vec3 = [foot[j]![0], 0, foot[j]![1]];
-    const c: Vec3 = [edge[j]![0], Y_PODIUM, edge[j]![1]];
-    const d: Vec3 = [edge[i]![0], Y_PODIUM, edge[i]![1]];
-    const o = outward(i);
-    oquad(m, "grass", a, b, c, d, [o[0], 1, o[2]]);
-  }
-  // the apron: lawns between the flights, paving where a flight comes up; the walk
-  const nearStair = (i: number): boolean => STAIRS.some((k) => Math.min(Math.abs(i - k), N - Math.abs(i - k)) <= 2 || Math.min(Math.abs(i + 1 - k), N - Math.abs(i + 1 - k)) <= 2);
-  for (let i = 0; i < N; i++) band(m, nearStair(i) ? "paving" : "grass", edge, Y_PODIUM, split, Y_PODIUM, true, 1, i, i + 1);
-  band(m, "paving", split, Y_PODIUM, glass, Y_PODIUM, true);
-  // the stair flights down the berm
-  for (const k of STAIRS) {
-    const [ex, ez] = edge[k]!;
-    const [fx, fz] = foot[k]!;
-    const dx = fx - ex;
-    const dz = fz - ez;
-    const len = Math.hypot(dx, dz);
-    const ry = Math.atan2(dx / len, dz / len);
-    const run = len / STAIR_STEPS;
-    const rise = Y_PODIUM / STAIR_STEPS;
-    for (let s = 0; s < STAIR_STEPS; s++) {
-      const u = (s + 0.5) / STAIR_STEPS;
-      const top = Y_PODIUM - s * rise;
-      m.box("paving", ex + dx * u, ez + dz * u, STAIR_WIDTH, run, Math.max(0, top - 2 * rise), top, ry);
-    }
-    // the cheek walls either side
-    const t: Vec3 = [dz / len, 0, -dx / len];
-    for (const side of [-1, 1]) {
-      const o = mul(t, side * (STAIR_WIDTH / 2 + 0.4));
-      const sec: Vec3[] = [
-        [ex + o[0], Y_PODIUM + 0.6, ez + o[2]],
-        [fx + o[0], 0.6, fz + o[2]],
-        [fx + o[0], 0, fz + o[2]],
-        [ex + o[0], Y_PODIUM - 1.4, ez + o[2]],
-      ];
-      m.slab("concrete", sec, mul(t, side * 0.8));
-    }
+/** The plinth: the bare base the building stands on (the bowl's lower storey, under the
+ * old berm), a vertical concrete wall just outside the masts and a paved deck round the
+ * glazed storey. The earth round it - the berm, its lawns and stair flights - is the
+ * player's to build in the game. */
+function plinth(m: MeshBuilder): void {
+  const edge = scaled(PLINTH);
+  m.loft("concrete", edge, 0, edge, Y_PODIUM, false);
+  band(m, "paving", edge, Y_PODIUM, scaled(GLASS), Y_PODIUM, true);
+  // the wall's pilasters, one under each mast, stopping short of the deck's edge
+  for (let k = 0; k < N; k += 2) {
+    const [x, z] = edge[k]!;
+    const o = outward(k);
+    m.box("concrete", x + o[0] * 0.2, z + o[2] * 0.2, 1.2, 0.6, 0, Y_PODIUM - 0.4, Math.atan2(o[0], o[2]), false);
   }
 }
 
@@ -372,7 +331,7 @@ function innerRoof(m: MeshBuilder, ring: Ring): void {
 
 export function nationalStadium(): MeshBuilder {
   const m = new MeshBuilder(PALETTE);
-  podium(m);
+  plinth(m);
   groundStorey(m);
   facade(m);
   const { rings, ys } = fixedRoof(m);
@@ -381,12 +340,12 @@ export function nationalStadium(): MeshBuilder {
   return m;
 }
 
-/** The distant silhouette: the berm, the leaning facade, the roof, the mast crown and the spire. */
+/** The distant silhouette: the plinth, the leaning facade, the roof, the mast crown and the spire. */
 export function nationalStadiumLod(): MeshBuilder {
   const m = new MeshBuilder(PALETTE);
   const n = 20;
   const p = (s: number): Ring => plan(FA * s, FB * s, n);
-  lodLoft(m, "grass", p(BERM_FOOT), 0, p(BERM_EDGE), Y_PODIUM);
+  lodLoft(m, "concrete", p(PLINTH), 0, p(PLINTH), Y_PODIUM);
   m.loft("meshRed", p(lean(Y_PODIUM)), Y_PODIUM, p(lean(29)), 29, false);
   m.loft("meshSilver", p(lean(29)), 29, p(lean(Y_TOP)), Y_TOP, false);
   m.loft("membrane", p(lean(Y_TOP)), Y_TOP, p(lean(Y_TOP)), Y_ROOF, false);

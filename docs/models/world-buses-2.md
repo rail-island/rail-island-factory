@@ -41,7 +41,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 7,184 |
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.97 x 2.55 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | CN 2.3 / 8.8; BN 2.6 / 9.0 (12.3 m: rear +0.3) | CN 2; BN 3 | 2004 / 90 | about 7,700 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | about 6,600 |
-| `veh-sor-ns` | SOR NS (draft) | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.37); 18.75 | 2.75 / 8.65; 2.75 / 7.9 / 15.1 | 3; 4 | 2017 / 95; 150 | 6,868 (NS 12 diesel) |
+| `veh-sor-ns` | SOR NS (draft) | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.37); 18.75 | 2.75 / 8.65; 2.75 / 7.9 / 15.1 | 3; 4 | 2017 / 95; 150 | 7,744 (NS 12 diesel) |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -147,9 +147,19 @@ the SOR CN 12's and the SOR NS's `length` and `fuel` and the TEDOM C 12's `fuel`
 
 - **SOR NS** (a workshop draft, a player's request): SOR's low-floor city bus of 2017 on
   (approx. figures read off the photographs: 12.0 x 2.55 x 3.05 m, axles at 2.75 / 8.65 m, three
-  double doors). Its face: the tall windscreen down to 0.86 m over a black face, the "smile" -
-  a band in the livery's colour across the nose from 0.44 to 0.78 m - and a lamp pod at each
-  lower corner in its own colour (`housing`). `length` (title "Length") `12` ("NS 12", default)
+  double doors). Its own face and tail (`finish.nose: false`, `finish.tail: false`;
+  `sorNsNose`, `sorNsTail` in `worldBusRefined.ts`), measured on head-on photographs: the
+  tall windscreen down to 1.0 m over a black face that dips in a V to 0.72 m; under it a
+  silver chevron (`housing`) rising to the lamp pods in the lower corners (0.53 m wide, 0.48
+  to 0.99 m), each with six LED day lamps along its top, a head lamp and the indicator; the
+  bowl in the livery's colour (`smile`) under the chevron, its legs running down beside the
+  black centre round the plate; black corner blocks under the pods; the body's pillars beside
+  the windscreen. The tail: a black base, the bumper band in the skirt's colour, a light
+  panel (`panel`) whose top dips from 1.72 m at the corners to 1.61 m in the middle with a
+  column of three round lamps at each corner, the black band over it holding the engine's
+  louvre on the left and the rear window off-centre to the right, the body's pillars and cap
+  with a marker lamp in each upper corner. Every shape is cut where the end bends, so it
+  lies on the rounded shell. `length` (title "Length") `12` ("NS 12", default)
   or `18` ("NS 18", 18.75 m, articulated at 10.3 m with the axles at 2.75 / 7.9 / 15.1 m, four
   doors, `lodTriangles: 200`); `fuel` (title "Fuel") `diesel` (default: the air conditioner's
   fairing) or `cng` (the NSG: the gas tanks under a fairing over the front saloon, to the joint
