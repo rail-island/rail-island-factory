@@ -195,13 +195,14 @@ function line(centre: Tab, thick: Tab, up: boolean): { front: Pt[]; back: Pt[] }
 }
 
 /**
- * The dark window band's front (photo-crh380am-0204-at-haikou-railway-station-20250814.jpg,
- * -near-longmen-, -at-lianyuqiao-): a wedge running down the nose's flank from the body's band to a
- * point at the duck bill's upper corner, 2 m behind the tip, its top edge under the canopy's dark oval.
+ * The dark window band's front, its edges measured on the side view (photo-crh380am-0204-in-bengbu-
+ * 20250713.jpg) and checked on -at-haikou-, -near-longmen-, -at-lianyuqiao- and the player's photographs:
+ * full height (to 2.95 m) from the join forward to 11 m behind the tip - the "CRH" mark sits on it there -
+ * then a wedge running down the nose's flank under the canopy's dark oval to a point 1.1 m behind the tip.
  */
-const BAND = line([[2.0, 1.2], [4.0, 1.36], [6.0, 1.55], [8.0, 1.76], [10.0, 1.97], [11.5, 2.12], [12.6, 2.35], [13.6, 2.46]], [[2.0, 0.0], [4.0, 0.12], [6.0, 0.22], [8.0, 0.3], [10.0, 0.38], [11.5, 0.5], [12.6, 0.8], [13.6, 0.98]], true);
-/** The blue stripe: 0.12 m under the band all along it, level 1.72 - 1.85 m on the cars, down the nose to its point at the duck bill's corner. */
-const STRIPE = line([[1.4, 0.97], [2.0, 1.02], [4.0, 1.115], [6.0, 1.255], [8.0, 1.425], [10.0, 1.595], [11.5, 1.685], [12.6, 1.765], [13.6, 1.785]], [[1.4, 0.0], [2.0, 0.05], [4.0, 0.1], [6.0, 0.13], [13.6, 0.13]], true);
+const BAND = line([[1.1, 0.95], [1.8, 1.2], [3.0, 1.4], [4.2, 1.565], [5.4, 1.695], [6.5, 1.815], [7.7, 1.975], [8.9, 2.14], [10.1, 2.3], [11.0, 2.395], [13.6, 2.46]], [[1.1, 0.0], [1.8, 0.2], [3.0, 0.3], [4.2, 0.37], [5.4, 0.45], [6.5, 0.53], [7.7, 0.65], [8.9, 0.82], [10.1, 1.0], [11.0, 1.11], [13.6, 0.98]], true);
+/** The blue stripe: 0.12 m under the band all along it, level 1.72 - 1.85 m on the cars, down the nose to its point 0.9 m behind the tip. */
+const STRIPE = line([[0.9, 0.7], [1.1, 0.765], [1.8, 0.915], [3.0, 1.065], [4.2, 1.195], [5.4, 1.285], [6.5, 1.365], [7.7, 1.465], [8.9, 1.545], [10.1, 1.615], [13.6, 1.785]], [[0.9, 0.0], [1.1, 0.07], [1.8, 0.1], [3.0, 0.13], [4.2, 0.13], [5.4, 0.13], [6.5, 0.13], [7.7, 0.13], [8.9, 0.13], [10.1, 0.13], [13.6, 0.13]], true);
 
 const A380M_FACE: SeriesCabFace = {
   dJoin: JOIN, dSide: 11.0, first: JOIN + 2.0, reach: 0, roofFrom: 9, cols: [6, 9, 1, 2], tolerance: 0.07,
@@ -239,8 +240,10 @@ export const CRH380AM_LIVERY: ShinkansenLivery = {
   palette: {
     white: { color: SILVER, metallic: 0.55, roughness: 0.3 }, blue: c("#1e4fc2", 0.4), dark: c("#3a3f45", 0.3), roofG: { color: "#b9bdc1", metallic: 0.5, roughness: 0.4 }, skirtG: c("#8f969c", 0.6),
     cabMask: { color: "#16191c", metallic: 0.3, roughness: 0.15, glass: true }, seam: c("#6b7177", 0.5), lampCover: { color: "#d3d8dc", metallic: 0.3, roughness: 0.12, glass: true }, lampRim: c("#5d646a", 0.35),
-    screenGlass: { color: "#34444f", metallic: 0.4, roughness: 0.08, glass: true },
+    screenGlass: { color: "#34444f", metallic: 0.4, roughness: 0.08, glass: true }, mark: c("#f4f6f7", 0.5),
   },
+  // the white "CRH" mark on the band just ahead of the crew door (photo-...-in-bengbu-..., -at-lianyuqiao-)
+  endLettering: [{ text: "CRH", d: -0.95, y: 2.3, h: 0.38, mat: "mark" }],
   // silver, the blue stripe, a silver gap and the dark window band up to the shoulder
   bands: [[0, 1.72, "white"], [1.72, 1.85, "blue"], [1.85, 1.97, "white"], [1.97, 2.95, "dark"], [2.95, 9, "white"]],
   doors: [[0, 1.72, "white"], [1.72, 1.85, "blue"], [1.85, 9, "white"]],
@@ -259,9 +262,17 @@ const panSlots = (n: number): Array<{ k: number; lowered?: boolean }> => {
   return front >= 1 ? [{ k: front, lowered: true }, { k: rear }] : [{ k: rear }];
 };
 
-/** The end car's layout as the CRH380A's (d behind the body's front at the join): the front door 2 m behind the nose, ten windows to the inner end. */
-const END_DOOR: readonly [number, number, number] = [2.0, 2.95, -1];
+/**
+ * The end car's layout (d behind the body's front at the join), measured on the side view
+ * photo-crh380am-0204-in-bengbu-20250713.jpg (42 px/m) and the player's own photographs: an inspection
+ * car's few windows - the crew door just behind the nose's join, the "CRH" mark ahead of it on the band,
+ * then four small windows 1.6 m apart and a blank band to the inner end.
+ */
+const END_DOOR: readonly [number, number, number] = [0.3, 1.25, -1];
+const END_WINDOWS = Array.from({ length: 4 }, (_, i): [number, number] => [4.1 + 1.58 * i, 4.7 + 1.58 * i]);
+/** The intermediate cars: one door at the inner end, a group of six small windows mid car (photo-...-near-longmen-...). */
 const MID_DOOR: readonly [number, number, number] = [23.1, 24.05, 1];
+const MID_WINDOWS = Array.from({ length: 6 }, (_, i): [number, number] => [8.2 + 1.58 * i, 8.8 + 1.58 * i]);
 
 export const CRH380AM: ShinkansenSeries = {
   // the CRH380A's cars: 26.5 m end car (12.0 m of nose), 25.0 m intermediate car, 3.7 m high; six cars
@@ -269,8 +280,8 @@ export const CRH380AM: ShinkansenSeries = {
   nose: nose(0.1, 1, 2, [[0, C]], [[0, S]], [[0, 1.3]], [[0, 1.1]], [[0, 1.0]]), windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: A380M_FACE,
   windows: [[2.12, 2.78]], windowW: 0.8, pitch: 1.04, door: [1.3, 3.1, 2.3, 2.85], doorW: 0.95, doorGlassW: 0.26,
   layout: {
-    end: { doors: [END_DOOR], windows: Array.from({ length: 10 }, (_, i): [number, number] => [3.45 + 1.04 * i, 4.25 + 1.04 * i]) },
-    middle: { doors: [MID_DOOR], windows: Array.from({ length: 21 }, (_, i): [number, number] => [0.6 + 1.04 * i, 1.4 + 1.04 * i]) },
+    end: { doors: [END_DOOR], windows: END_WINDOWS },
+    middle: { doors: [MID_DOOR], windows: MID_WINDOWS },
   },
   numberAt: [-6.75, 1.42, 0.11],
   endBogies: [5.35 - JOIN, 22.85 - JOIN], bogieCentres: 17.5, wheelR: 0.43, wheelbase: 2.5,

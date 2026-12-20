@@ -354,8 +354,8 @@ trailers and the power car turned. Unit values `endCar` "Power car" (the default
 `generator/cnCrh380am.ts` (`proc-vehicle-cr-crh380am`), from the photographs in `assets/cr-crh380am/`
 (SOURCES.md): the CRH380AM-0204, built in Qingdao in December 2011 as the CIT500 "higher speed test
 train" for research into 500 km/h, now a high-speed inspection train. It is drawn on the CRH380A's body
-([china-units.md](china-units.md), "The CRH380A's body") - the same cars, doors, windows, bogies and cab
-face kit - with its own lead nose and livery:
+([china-units.md](china-units.md), "The CRH380A's body") - the same cars, bogies and cab face kit -
+with its own lead nose, livery and window layout:
 
 - **Nose.** The depth is a solid of its own (`a380mDepth`), the CRH380A's construction with other tables:
   a wide, blunt duck bill at the tip (a rounded oblong seen head on, boxy superellipse powers, its face
@@ -365,9 +365,16 @@ face kit - with its own lead nose and livery:
   holds the bill blunt (wider than tall, at least 0.65 m half width and 0.6 m high 0.25 m behind the tip),
   with no neck behind it, and silver to the tip.
 - **Livery.** Silver (metallic), the dark grey window band and the blue stripe of today's photographs
-  (2020 - 2026). On the nose the band runs down the flank as a wedge to a point at the bill's upper
-  corner, 2 m behind the tip, and the blue stripe follows 0.12 m under it to its own point at the bill.
-  The material names stay the CRH380A's (`white` is the silver).
+  (2020 - 2026), the band's edges measured on the side view `photo-crh380am-0204-in-bengbu-20250713.jpg`
+  (42 px/m). The band keeps its full height (to 2.95 m) from the join forward to 11 m behind the tip,
+  then runs down the nose's flank under the canopy's dark oval as a wedge to a point 1.1 m behind the
+  tip; the blue stripe follows 0.12 m under it to its own point 0.9 m behind the tip. The white "CRH"
+  mark (`endLettering`, paint `mark`) sits on the band just ahead of the crew door. The material names
+  stay the CRH380A's (`white` is the silver).
+- **Windows and doors.** An inspection train's few windows, not the CRH380A's rows: on the end car the
+  crew door just behind the join (0.3 - 1.25 m), then four small windows 1.58 m apart from 4.1 m and a
+  blank band to the inner end; on the intermediate cars a group of six small windows mid car and the
+  one door at the inner end. The two small windows on the nose's flank ahead of the mark are not drawn.
 - **Train.** Six cars, every one motored (6M0T, 22,800 kW: 3,800 kW a car), 500 km/h; two pantographs,
   on the second and fourth cars, only the rear one raised; no pantograph shields.
 - **Seats.** A test and inspection train carries no passengers; the capacity table seats it as the
