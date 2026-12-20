@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { DB472, DB472_DESIGNS, DB472_END_DOORS, DB472_END_LENGTH, DB472_MID_DOORS, DB472_MID_LENGTH } from "../generator/db472";
 import { findCoplanarOverlaps } from "../generator/coplanar";
+import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { glbStats } from "../generator/glbStats";
 import { buildLodModel } from "../generator/lodModel";
 import { lodBudget } from "../generator/lod";
@@ -59,5 +60,43 @@ describe("the DB 472 / 473 unit", () => {
     }
     expect(DB472.door[2]).toBeGreaterThan(DB472.door[0] + 0.8);
     expect(DB472.door[3]).toBeLessThan(DB472.door[1] - 0.2);
+  });
+
+  it("has no gangways between the cars; the red cars have end-wall windows and a white top stripe", () => {
+    // the unit has no gangways: no bellows over the joints, no diaphragm frame on a lone car's end
+    expect(DB472.noGangways).toBe(true);
+    for (const livery of ["original", "red"]) {
+      const t = d.build({ unit: "train", livery });
+      expect(t.rig?.joints ?? []).toEqual([]);
+      const mats = (unit: string) => {
+        const { json, bin } = parseGlb(d.build({ unit, livery }).toGlb(unit));
+        return collectTriangles(json, bin);
+      };
+      const train = mats("train");
+      expect(train.some((x) => x.material === "bellows")).toBe(false);
+      const middle = mats("middleCar");
+      expect(middle.some((x) => x.material === "diaphragm")).toBe(false);
+      // the red middle car: a window in both end walls (glass at both ends of the car), the stripe under the roof
+      const ends = middle.filter((x) => x.material === "glass" && x.p.every((p) => p[1] > 1.9 && p[1] < 2.9 && Math.abs(p[2]) < 0.5));
+      const xs = ends.flatMap((x) => x.p.map((p) => p[0]));
+      if (livery === "red") {
+        expect(Math.min(...xs)).toBeLessThan(-9);
+        expect(Math.max(...xs)).toBeGreaterThan(9);
+        expect(middle.some((x) => x.material === "stripe" && x.p.every((p) => p[1] > 3.0))).toBe(true);
+      } else expect(ends).toEqual([]);
+    }
+  });
+  it("runs the original livery's ocean blue band over the doors, as on the real unit", () => {
+    // the doors kept the beige body colour, breaking the blue window band at every door
+    const { json, bin } = parseGlb(d.build({ unit: "middleCar", livery: "original" }).toGlb("m"));
+    const tris = collectTriangles(json, bin);
+    for (const dc of DB472_MID_DOORS) {
+      const x = DB472_MID_LENGTH / 2 - dc;
+      // the door leaves' outer face stands proud of the body side
+      const onDoor = (t: (typeof tris)[number]) => t.p.every((p) => Math.abs(p[0] - x) < 0.66 && Math.abs(p[2]) > 1.515);
+      const ys = (t: (typeof tris)[number]) => t.p.map((p) => p[1]);
+      expect(tris.some((t) => onDoor(t) && t.material === "blue" && Math.min(...ys(t)) < 2.4 && Math.max(...ys(t)) > 2.4)).toBe(true);
+      expect(tris.some((t) => onDoor(t) && t.material === "body" && Math.min(...ys(t)) < 2.4 && Math.max(...ys(t)) > 2.4)).toBe(false);
+    }
   });
 });

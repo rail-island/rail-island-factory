@@ -273,7 +273,9 @@ combinations hashed before and after):
   `windowFrameMat` - a lone Talgo car's axle inside its end, the rubber shroud closing a whole joint, flat
   rectangular buffer plates and their distance ahead of the tip, bright window frames (the Talgo III);
   `pantographKneeForward` - a single arm's knee toward the car's +X end (the 440's inward-facing pair) and
-  the `fittings` callback's `rearEndCar`; `lodMiddleRoofBlocks` - roof blocks on every intermediate car in
+  the `fittings` callback's `rearEndCar`; `noGangways` - no bellows over the joints and no diaphragm
+  frame on a lone car's inner end, the cars hinged without a joint part (`articulate` with no bellows; the
+  DB 472's); `lodMiddleRoofBlocks` - roof blocks on every intermediate car in
   the distant model (the 592's humps); a livery's `endLettering` item's `letterStroke` (bold lettering:
   Iryo); `roofWells.endCarOnly` - the well on the end car only (the Z 20500's pantograph end);
   `leafEdgeStripe` - paint down each door leaf's meeting edge (the MI 09's jade); `lodRoof.centreZ` - the
