@@ -29,6 +29,15 @@ export const RAIL_UNITS_B: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "3" }, seats: 158 },
     ],
   },
+  "proc-vehicle-lisbon-metro-ml95": {
+    seats: 162,
+    source: "pt.wikipedia (Material circulante do Metropolitano de Lisboa, ML95): 162 places a motor car and 178 a trailer, seated and standing; 502 a three-car unit",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 178 },
+      { params: { unit: "train" }, seats: 502 },
+      { params: { unit: "train", cars: "2" }, seats: 324 },
+    ],
+  },
   "proc-vehicle-cp-2300": {
     seats: 205,
     source: "CP (Série CP 2300 / 2400): 862 places a four-car unit, 308 seated and 554 standing; split here as 205 a motor car and 226 a trailer",

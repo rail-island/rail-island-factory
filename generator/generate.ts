@@ -94,6 +94,7 @@ import { MTR_M_TRAIN_DESIGNS } from "./mtrMTrain.ts";
 import { MTR_AIRPORT_EXPRESS_DESIGNS } from "./mtrAirportExpress.ts";
 import { DT3_DESIGNS } from "./hhaDt3.ts";
 import { CP2300_DESIGNS } from "./cp2300.ts";
+import { ML95_DESIGNS } from "./lisbonMetroMl95.ts";
 import { DB472_DESIGNS } from "./db472.ts";
 import { DT4_DESIGNS } from "./hhaDt4.ts";
 import { DB474_DESIGNS } from "./db474.ts";
@@ -352,6 +353,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: MTR_AIRPORT_EXPRESS_DESIGNS, source: "mtrAirportExpress.ts", meta: "vehicles" },
   { designs: DT3_DESIGNS, source: "hhaDt3.ts", meta: "vehicles" },
   { designs: CP2300_DESIGNS, source: "cp2300.ts", meta: "vehicles" },
+  { designs: ML95_DESIGNS, source: "lisbonMetroMl95.ts", meta: "vehicles" },
   { designs: DB472_DESIGNS, source: "db472.ts", meta: "vehicles" },
   { designs: DT4_DESIGNS, source: "hhaDt4.ts", meta: "vehicles" },
   { designs: DB474_DESIGNS, source: "db474.ts", meta: "vehicles" },
