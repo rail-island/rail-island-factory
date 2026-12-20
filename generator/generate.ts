@@ -76,6 +76,7 @@ import { INDUSTRY } from "./industry.ts";
 import { PRIMARY_INDUSTRY } from "./primaryIndustry.ts";
 import { OIL_WELL } from "./oilWell.ts";
 import { HOSPITALS } from "./hospital.ts";
+import { STADIUMS } from "./nationalStadium.ts";
 import { STATIONS } from "./stations.ts";
 import { AIRCRAFT } from "./aircraft.ts";
 import { SHIPS } from "./ships.ts";
@@ -263,6 +264,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: PRIMARY_INDUSTRY, source: "primaryIndustry.ts", meta: "buildings" },
   { designs: OIL_WELL, source: "oilWell.ts", meta: "buildings" },
   { designs: HOSPITALS, source: "hospital.ts", meta: "buildings" },
+  { designs: STADIUMS, source: "nationalStadium.ts", meta: "buildings" },
   { designs: STATIONS, source: "stations.ts", meta: "buildings" },
   { designs: VILLAGE_HOUSES, source: "village.ts", meta: "village" },
   { designs: VEHICLES, source: "vehicles.ts", meta: "vehicles" },

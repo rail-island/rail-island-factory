@@ -27,6 +27,7 @@
 | [models/commercial.md](models/commercial.md) | five Kenney-style commercial families with 3,000 architectural and finish variants, a 10,000-triangle ceiling, catalog and export |
 | [models/industry.md](models/industry.md) | Industry audit, eighteen procedural families (the offshore platform with its helideck among them, and the primary industries: farm, coal and iron ore mines, quarry, sand pit, logging camp), budgets and future migration mapping |
 | [models/hospital.md](models/hospital.md) | the general hospital (a draft): ward block, treatment wing, emergency department and ambulance bay, the rooftop helipad it exports, budget and checks |
+| [models/national-stadium.md](models/national-stadium.md) | the National Stadium in Warsaw (a draft): the berm and stair flights, the leaning red and silver mesh facade, the 72 masts, the quilted roof, the closed inner roof and the spire, budget and checks |
 | [models/vehicles.md](models/vehicles.md) | the procedural road and rail vehicles, budgets, articulation, pantograph operating poses, native-reference calibration and adding a vehicle |
 | [models/buses.md](models/buses.md) | the buses from vlakosimdb: the Karosa short and long families, the single models, the shared bus builder, sources and tests |
 | [models/rider-seat.md](models/rider-seat.md) | where the game's avatar sits riding a vehicle: the seat measured on every vehicle's roof (head section first, clear of pantographs), the `rider` meta field |
