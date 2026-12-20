@@ -360,11 +360,27 @@ export function nationalStadiumLod(): MeshBuilder {
 export const NATIONAL_STADIUM_CATALOG: CatalogFields = {
   category: "Commercial",
   group: "civic",
-  defaultScale: 1,
+  // the 266 m bowl at half size: at full size it dwarfed the towns around it
+  defaultScale: 0.5,
   license: "CC0",
   author: "Rail Island",
   source: "Rail Island",
 };
+
+/**
+ * The stadium blocks rails and roads only under its oval plinth, not in the four
+ * corners of its bounding box (the masts lean out over air): five overlapping
+ * rects, each with its corners on the plinth's superellipse, as fractions of the
+ * bounding box (the plinth fills 0.9 of it each way). Every side is at least 36
+ * studs at the default scale, well past the game's minimum block side.
+ */
+export const STADIUM_BLOCK_RECTS: { x: number; z: number; w: number; d: number }[] = [
+  { x: 0, z: 0, w: 0.867, d: 0.332 },
+  { x: 0, z: 0, w: 0.805, d: 0.515 },
+  { x: 0, z: 0, w: 0.698, d: 0.671 },
+  { x: 0, z: 0, w: 0.537, d: 0.793 },
+  { x: 0, z: 0, w: 0.313, d: 0.87 },
+];
 
 /** The stadiums, by catalog id. The ids are stored in saved maps. */
 export const STADIUMS: readonly ProceduralDesign[] = [
@@ -377,5 +393,6 @@ export const STADIUMS: readonly ProceduralDesign[] = [
     catalog: NATIONAL_STADIUM_CATALOG,
     // a large landmark: the landmarks' 500-triangle LOD tier (the building skill)
     lodTriangles: 500,
+    game: { block: { rects: STADIUM_BLOCK_RECTS } },
   },
 ];

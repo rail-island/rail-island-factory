@@ -50,6 +50,7 @@ export const LANDMARK_TOKEN_PRICES: Readonly<Record<string, number>> = {
   "proc-building-notre-dame": 2500,
   "proc-building-hist-colosseum": 2500,
   "proc-building-tower-eiffel": 2500,
+  "proc-building-national-stadium-warsaw": 2500,
   "proc-building-st-basils-cathedral": 2000,
   "proc-building-hist-palace": 2000,
   "proc-building-white-house": 1500,

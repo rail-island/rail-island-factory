@@ -68,9 +68,10 @@ describe('legacy references and procedural IDs',()=>{
   expect(resolveModelReference(table,models,proceduralId('bld-fountain-classical'))!.scale).toBe(1);
   expect(resolveModelReference(table,models,proceduralId('tower-eiffel'))!.scale).toBe(.55);
  });
- it('uses unit defaultScale for buildings, ships and aircraft except Eiffel',()=>{
+ it('uses unit defaultScale for buildings, ships and aircraft except Eiffel and the National Stadium',()=>{
+  const exceptional: Record<string, number> = { 'proc-building-tower-eiffel': .55, 'proc-building-national-stadium-warsaw': .5 };
   for (const model of models.values()) {
-   if (model.defaultScale !== undefined) expect(model.defaultScale, model.id).toBe(model.id === 'proc-building-tower-eiffel' ? .55 : 1);
+   if (model.defaultScale !== undefined) expect(model.defaultScale, model.id).toBe(exceptional[model.id] ?? 1);
   }
  });
  it('leaves ground vehicle scaling to the game, preserving an explicit instance scale',()=>{

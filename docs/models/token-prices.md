@@ -26,7 +26,7 @@ non-collectible set types carry no price.
 | What | Where the price is | Exported as |
 |---|---|---|
 | every vehicle | worked out (below) | `tokenPrice` on its `vehicles.meta.json` entry and its `catalog.json` record |
-| landmarks (the plaza landmarks, Big Ben, the Eiffel Tower, Prague Main Station) | `LANDMARK_TOKEN_PRICES` | `tokenPrice` on its `skyscrapers.meta.json` entry and record |
+| landmarks (the plaza landmarks, Big Ben, the Eiffel Tower, the National Stadium, Prague Main Station) | `LANDMARK_TOKEN_PRICES` | `tokenPrice` on its `skyscrapers.meta.json` entry and record |
 | draught animals | `ANIMAL_TOKEN_PRICES` | `tokenPrice` on its `catalog.json` record, and on every animal-drawn vehicle's `animal` parameter value (`vehicles.meta.json` and the records), which is where the game reads it |
 | every type of a collectible set | `STRUCTURE_TOKEN_PRICES` | `tokenPrice` on the type in `export/sets/<set>.meta.json`, and on its site preview's record |
 

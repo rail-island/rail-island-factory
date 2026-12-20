@@ -30,7 +30,12 @@ the published ones are estimated from the photographs (about +-5 m).
 ## Catalog and game
 
 `NATIONAL_STADIUM_CATALOG`: category `Commercial`, group `civic`, which is no city pool:
-cities never stand it, it is placed by hand (like the hospital). Default scale 1. The
+cities never stand it, it is placed by hand (like the hospital). Default scale 0.5 (the 266 x 234 m bowl
+at full size dwarfed the towns round it). It is a sold landmark: 2500 RT in
+`LANDMARK_TOKEN_PRICES` ([token-prices.md](token-prices.md)), like the Eiffel Tower.
+Its `game.block` shape (`STADIUM_BLOCK_RECTS`, [game-properties.md](game-properties.md))
+is five overlapping rects inscribed in the plinth's superellipse, so rails and roads are
+blocked only by the oval and may pass the bounding box's corners. The
 id is in `generator/catalogModels.json`: it is **confirmed** and its meta reaches the game.
 
 Traffic (`trafficTable.ts`): 400 jobs with the stadium's offices, conference halls and

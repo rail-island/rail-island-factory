@@ -13,6 +13,7 @@ import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { buildLodModel } from "../generator/lodModel";
 import { proceduralId } from "../generator/modelId";
 import { BUILDING_TRAFFIC } from "../generator/trafficTable";
+import { LANDMARK_TOKEN_PRICES } from "../generator/tokenPrices";
 
 describe("national stadium", () => {
   const d = DESIGNS.get("proc-building-national-stadium-warsaw")!;
@@ -59,5 +60,25 @@ describe("national stadium", () => {
       expect(lod.max[k]! - lod.min[k]!).toBeGreaterThan((full.max[k]! - full.min[k]!) * 0.8);
       expect(lod.max[k]! - lod.min[k]!).toBeLessThanOrEqual(full.max[k]! - full.min[k]! + 0.01);
     }
+  });
+
+  it("is a sold landmark at half scale that blocks only its oval plinth", () => {
+    expect(d.catalog?.defaultScale).toBe(0.5);
+    expect(LANDMARK_TOKEN_PRICES[proceduralId(d.id)]).toBe(2500);
+    const rects = d.game?.block?.rects ?? [];
+    expect(rects.length).toBeGreaterThanOrEqual(4);
+    const stats = glbStats(d.build().toGlb("stadium"));
+    const halfW = (stats.max[0]! - stats.min[0]!) / 2, halfD = (stats.max[2]! - stats.min[2]!) / 2;
+    // the plinth's superellipse (exponent 2.6, semi-axes 1.03 x the facade foot's 116 x 102 m)
+    const inPlinth = (x: number, z: number) => Math.abs(x / 119.48) ** 2.6 + Math.abs(z / 105.06) ** 2.6 <= 1;
+    for (const r of rects) {
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+        expect(inPlinth((r.x + (sx * r.w) / 2) * 2 * halfW, (r.z + (sz * r.d) / 2) * 2 * halfD), JSON.stringify(r)).toBe(true);
+      }
+      // each side at least the game's minimum block side (about 11.3 studs) at the default scale
+      expect(Math.min(r.w * 2 * halfW, r.d * 2 * halfD) * 0.5).toBeGreaterThan(12);
+    }
+    // the bounding box's corners stay free
+    expect(rects.some((r) => r.w > 0.95 && r.d > 0.95)).toBe(false);
   });
 });
