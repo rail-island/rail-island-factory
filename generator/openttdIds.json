@@ -461,6 +461,7 @@
     "proc-vehicle-liaz-677": 468,
     "proc-vehicle-liebherr-ltm": 396,
     "proc-vehicle-light-jet": 78,
+    "proc-vehicle-lisbon-metro-ml95": 903,
     "proc-vehicle-lisbon-remodelado": 752,
     "proc-vehicle-lm-68": 770,
     "proc-vehicle-lms-black-five": 264,
@@ -3395,6 +3396,21 @@
       "proc-vehicle-leo-express-480?unit=middleCar": {
         "id": 11788,
         "size": 6
+      },
+      "proc-vehicle-lisbon-metro-ml95?": {
+        "id": 285,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lisbon-metro-ml95?formation=3 cars": {
+        "id": 293,
+        "size": 6,
+        "page": 2
+      },
+      "proc-vehicle-lisbon-metro-ml95?unit=middleCar": {
+        "id": 289,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-lms-black-five?": {
         "id": 8566,

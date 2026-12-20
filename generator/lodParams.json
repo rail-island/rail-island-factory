@@ -1537,6 +1537,10 @@
   "proc-vehicle-liaz-100": [
     "body"
   ],
+  "proc-vehicle-lisbon-metro-ml95": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-lms-black-five": [
     "unit"
   ],
