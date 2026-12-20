@@ -113,7 +113,8 @@ as blank party walls - no windows, shutters or drainpipe - closed by a slab that
 the roof's overhang and gutter, out to where the windowed house ends, so its extent never moves
 and two neighbours meet slab to slab under touching eaves (`House.party`, `House.partyWalls`;
 [game-properties.md](game-properties.md), "Party walls"). They are not variants of their own: the
-count above leaves them out.
+count above leaves them out. A `houses` block of spacing `touching` (Wall to wall, weight 1 of 6;
+[sets.md](sets.md)) stands narrow houses in a terrace, the other village houses `MIN_GAP` apart.
 
 The finish values: `roof` green (Kenney's), red, brown, slate, blue; `walls`
 white, cream, ochre, rose, sage; `cladding` anthracite, timber, sand, teal.

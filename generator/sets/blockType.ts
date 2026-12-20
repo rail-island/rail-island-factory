@@ -188,7 +188,7 @@ export const TYPE_META: Readonly<Record<string, BlockTypeData>> = {
     "hosts": [
       { "match": { "use": "house", "style": ["rural"] }, "weight": 1 },
     ],
-    "layout": { "spacing": { "open": 3, "wide": 1, "tight": 1 }, "height": [3, 10], "presets": { "mixed": 3, "low": 1, "mid": 1 }, "lead": 0.3 },
+    "layout": { "spacing": { "open": 3, "wide": 1, "tight": 1, "touching": 1 }, "height": [3, 10], "presets": { "mixed": 3, "low": 1, "mid": 1 }, "lead": 0.3 },
     "interior": "garden",
     "fits": { "centre": [[0, 0.35], [0.5, 1], [1, 1.25]], "water": [[0, 1], [1, 1.3]], "slope": [[0, 1], [1, 0.9]] },
     "decoration": { "kind": "fence_village" },

@@ -387,7 +387,7 @@ heights from the eye-level three-quarter of 5458, the face layout from 5620, who
 
 ## The CR DF12 Dongfeng's body
 
-`proc-vehicle-cr-df12` (`generator/cnDf12.ts`, a draft) is the Ziyang heavy shunting and transfer
+`proc-vehicle-cr-df12` (`generator/cnDf12.ts`, confirmed) is the Ziyang heavy shunting and transfer
 hood unit, drawn on its own like the CD 771 (`cd771.ts`) and measured from the photographs in
 `assets/cr-df12/` (SOURCES.md: DF12 0050 for the side and the short hood's face, 0059 for the long
 hood's face and the blue livery, 0004 for the far side) and the published figures: 19.9 m over the

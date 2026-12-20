@@ -1,6 +1,6 @@
 # National Stadium, Warsaw
 
-**Covers** - the National Stadium in Warsaw `proc-building-national-stadium-warsaw` (a draft): what it reproduces and where it departs from the real one, its catalog fields, traffic, budget, low detail, references and checks.
+**Covers** - the National Stadium in Warsaw `proc-building-national-stadium-warsaw` (confirmed): what it reproduces and where it departs from the real one, its catalog fields, traffic, budget, low detail, references and checks.
 **Code** - `generator/nationalStadium.ts`, `generator/generate.ts` (its family), `generator/trafficTable.ts`, `test/nationalStadium.test.ts`, `assets/national-stadium-warsaw/`
 **See also** - [plaza-landmarks.md](plaza-landmarks.md) (the other large landmarks), [hospital.md](hospital.md) (the other building placed by hand), [traffic.md](traffic.md), [lod.md](lod.md), [../site/workshop.md](../site/workshop.md)
 
@@ -31,8 +31,7 @@ the published ones are estimated from the photographs (about +-5 m).
 
 `NATIONAL_STADIUM_CATALOG`: category `Commercial`, group `civic`, which is no city pool:
 cities never stand it, it is placed by hand (like the hospital). Default scale 1. The
-id is not in `generator/catalogModels.json`: it is a **draft**, listed under Workshop
-until it is confirmed.
+id is in `generator/catalogModels.json`: it is **confirmed** and its meta reaches the game.
 
 Traffic (`trafficTable.ts`): 400 jobs with the stadium's offices, conference halls and
 restaurants, mail, and a visitor site at the table's cap (20,000 at once, a 150-minute

@@ -1,6 +1,6 @@
 # Lisbon Metro ML95
 
-**Covers** - the Metropolitano de Lisboa series ML95 three-car metro unit (Sorefame-Siemens, 1997), a draft on the series kit: the motor car, the trailer and the unit (`cars` 2 .. 3), its cab face, the published figures, the photo measurements and what still differs.
+**Covers** - the Metropolitano de Lisboa series ML95 three-car metro unit (Sorefame-Siemens, 1997), on the series kit: the motor car, the trailer and the unit (`cars` 2 .. 3), its cab face, the published figures, the photo measurements and what still differs.
 **Code** - `generator/lisbonMetroMl95.ts` (`ML95`, `ML95_FACE`, `ML95_DESIGNS`), registered in `generator/generate.ts`; `generator/factTable.ts`, `generator/linkTable.ts`, `generator/capacity/railUnitsB.ts`, `generator/openttdTable.ts`, `generator/lodParams.json`; `test/lisbonMetroMl95.test.ts`; `assets/lisbon-metro-ml95/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [cp-2300.md](cp-2300.md) (the Lisbon suburban unit of the same makers), [hha-dt3.md](hha-dt3.md) (another three-car metro on the kit), [prague-metro-m1.md](prague-metro-m1.md), [loading-gauge.md](loading-gauge.md)
 
@@ -15,7 +15,7 @@ from a third rail: no pantograph.
 ## The design
 
 `proc-vehicle-lisbon-metro-ml95` is one series design (`seriesDesign`) with one livery (no `livery`
-parameter). It is a **draft**: it is not in `generator/catalogModels.json`.
+parameter). It is **confirmed**: it is in `generator/catalogModels.json`.
 
 | parameter | values | default |
 |---|---|---|
