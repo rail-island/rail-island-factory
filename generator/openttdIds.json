@@ -171,7 +171,7 @@
     "proc-vehicle-concorde": 544,
     "proc-vehicle-convair-880": 535,
     "proc-vehicle-cp-2300": 899,
-    "proc-vehicle-cp-3500": 903,
+    "proc-vehicle-cp-3500": 906,
     "proc-vehicle-cr-25t-coach": 305,
     "proc-vehicle-cr-blue-arrow": 867,
     "proc-vehicle-cr-c70-wagon": 301,
@@ -200,7 +200,7 @@
     "proc-vehicle-cr-crh6a": 313,
     "proc-vehicle-cr-crh6f": 865,
     "proc-vehicle-cr-df11": 320,
-    "proc-vehicle-cr-df12": 903,
+    "proc-vehicle-cr-df12": 905,
     "proc-vehicle-cr-df4": 319,
     "proc-vehicle-cr-df8b": 871,
     "proc-vehicle-cr-hxd1": 315,
@@ -461,7 +461,7 @@
     "proc-vehicle-liaz-677": 468,
     "proc-vehicle-liebherr-ltm": 396,
     "proc-vehicle-light-jet": 78,
-    "proc-vehicle-lisbon-metro-ml95": 903,
+    "proc-vehicle-lisbon-metro-ml95": 907,
     "proc-vehicle-lisbon-remodelado": 752,
     "proc-vehicle-lm-68": 770,
     "proc-vehicle-lms-black-five": 264,
@@ -815,7 +815,7 @@
     "proc-vehicle-songthaew": 488,
     "proc-vehicle-sor-cn12": 898,
     "proc-vehicle-sor-nb12": 465,
-    "proc-vehicle-sor-ns": 903,
+    "proc-vehicle-sor-ns": 904,
     "proc-vehicle-sqns-container-wagon": 37,
     "proc-vehicle-stadler-tango": 745,
     "proc-vehicle-stadler-variobahn": 744,
@@ -1780,17 +1780,17 @@
         "size": 4
       },
       "proc-vehicle-cp-3500?": {
-        "id": 285,
+        "id": 321,
         "size": 4,
         "page": 2
       },
       "proc-vehicle-cp-3500?formation=4 cars": {
-        "id": 293,
+        "id": 329,
         "size": 16,
         "page": 2
       },
       "proc-vehicle-cp-3500?unit=middleCar": {
-        "id": 289,
+        "id": 325,
         "size": 4,
         "page": 2
       },
@@ -2134,7 +2134,7 @@
         "size": 6
       },
       "proc-vehicle-cr-df12?": {
-        "id": 285,
+        "id": 317,
         "size": 4,
         "page": 2
       },
@@ -3398,17 +3398,17 @@
         "size": 6
       },
       "proc-vehicle-lisbon-metro-ml95?": {
-        "id": 285,
+        "id": 345,
         "size": 4,
         "page": 2
       },
       "proc-vehicle-lisbon-metro-ml95?formation=3 cars": {
-        "id": 293,
+        "id": 353,
         "size": 6,
         "page": 2
       },
       "proc-vehicle-lisbon-metro-ml95?unit=middleCar": {
-        "id": 289,
+        "id": 349,
         "size": 4,
         "page": 2
       },
