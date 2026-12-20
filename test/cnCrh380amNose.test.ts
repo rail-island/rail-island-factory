@@ -1,6 +1,6 @@
 // The CRH380AM's lead nose (generator/cnCrh380am.ts, docs/models/china-units-3.md "The CRH380AM"):
-// a wide, blunt duck bill (the CIT500's lead nose), not the CRH380A's round bullet, growing smoothly
-// into the long nose with no neck behind it, painted the body's silver to the tip.
+// a wide, blunt duck bill (the CIT500's lead nose), not the CRH380A's round bullet, growing into the
+// long nose with no neck behind it, its skin flat sheet panels (draft 3), painted the body's silver to the tip.
 import { describe, expect, it } from "vitest";
 import { designGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
@@ -63,5 +63,28 @@ describe("the CRH380AM's nose tip", () => {
     const tip = tris.filter((t) => t.p.some((p) => p[0] > tipX - 0.3) && !t.interior);
     expect(tip.length).toBeGreaterThan(0);
     for (const t of tip) expect(t.material, "tip material").toBe("white");
+  });
+
+  it("is flat sheet panels, not a smooth round: most of the skin lies in a few planes", () => {
+    // the silver skin from 0.5 m to 6 m behind the tip, grouped by the triangles' normals (within ~1 degree):
+    // the smooth draft 2 needed 40 groups for 58% of the area, the panelled nose fits 70% in them
+    const sub = (a: number[], b: number[]) => a.map((v, i) => v - b[i]!);
+    const cross = (a: number[], b: number[]) => [a[1]! * b[2]! - a[2]! * b[1]!, a[2]! * b[0]! - a[0]! * b[2]!, a[0]! * b[1]! - a[1]! * b[0]!];
+    const skin = tris.filter((t) => !t.interior && t.material === "white" && t.p.every((p) => p[0] < tipX - 0.5 && p[0] > tipX - 6 && p[1] > 0.6));
+    const items = skin.map((t) => {
+      const n = cross(sub(t.p[1]!, t.p[0]!), sub(t.p[2]!, t.p[0]!));
+      const a = Math.hypot(...n);
+      return { n: n.map((v) => v / (a || 1)), a: a / 2 };
+    }).filter((x) => x.a > 1e-6);
+    const groups: Array<{ n: number[]; a: number }> = [];
+    for (const it of items) {
+      const g = groups.find((q) => q.n[0]! * it.n[0]! + q.n[1]! * it.n[1]! + q.n[2]! * it.n[2]! > 0.99985);
+      if (g) g.a += it.a;
+      else groups.push({ ...it });
+    }
+    groups.sort((x, y) => y.a - x.a);
+    const total = items.reduce((s, x) => s + x.a, 0);
+    const top = groups.slice(0, 40).reduce((s, x) => s + x.a, 0);
+    expect(top / total, "share of the skin in its 40 largest planes").toBeGreaterThan(0.7);
   });
 });

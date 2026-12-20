@@ -1,8 +1,8 @@
 // The CRH380AM-0204 (the CIT500 "higher speed test train", CSR Sifang, Qingdao, December 2011;
 // assets/cr-crh380am/SOURCES.md): a six-car test train on the CRH380A's body, every car motored, for
 // 500 km/h. Drawn like the CRH380A (cnCrh380a.ts) - its nose a cab face whose depth is a solid of its
-// own (`a380mDepth`) - with its own lead nose: a wide, flat duck-bill tip (a rounded oblong seen head
-// on, not the CRH380A's bullet), a long low hood rising in a concave line to a canopy set further
+// own (`a380mDepth`) - with its own lead nose: a wide, flat duck-bill tip (an oblong seen head on, not
+// the CRH380A's bullet), its skin flat sheet panels, a long low hood rising in a concave line to a canopy set further
 // back, and the livery it carries today: silver, a dark grey window band that runs down the nose's
 // flank to a point at the tip's corner with the blue stripe under it. Heights above the rail, d behind
 // the tip, lat from the centre line. See docs/models/china-units-3.md, "The CRH380AM".
@@ -92,8 +92,8 @@ function superHalf(d: number, y: number): number {
   return u >= 1 ? 0 : a * Math.pow(1 - Math.pow(u, n), 1 / n);
 }
 
-/** The nose's half width at d and height y: its section (drawn into the body's toward the join) or the canopy's, whichever is wider. */
-function halfAt(d: number, y: number): number {
+/** The nose's own half width at d and height y, without the canopy: its section, drawn into the body's toward the join. */
+function noseHalf(d: number, y: number): number {
   let w = superHalf(d, y);
   if (w > 0 && d > 8) {
     const t = Math.min(1, (d - 8) / 4), s = t * t * (3 - 2 * t);
@@ -103,21 +103,45 @@ function halfAt(d: number, y: number): number {
     const cut = Math.max(BOGIE_HW, superHalf(BOGIE_START, y));
     w = Math.min(w, d <= BOGIE_END ? cut : cut + (w - cut) * ((d - BOGIE_END) / (FLARE_END - BOGIE_END)));
   }
-  if (d >= CANOPY_D) {
-    const [hb, wb, dr] = [HB(d), WB(d), DROP(d)];
-    const y0 = hb - dr;
-    const cw = y <= y0 ? wb : y < hb ? wb * Math.sqrt(1 - ((y - y0) / dr) ** 2) : 0;
-    w = Math.max(w, cw);
-  }
   return w;
 }
 
-/** The first d at which the nose reaches lat at height y (bisection; the half width only grows toward the join). */
-function sectionDepth(lat: number, y: number): number {
-  if (halfAt(JOIN, y) <= lat) return JOIN;
+/** The canopy's half width at d and height y (0 off it). */
+function canopyHalf(d: number, y: number): number {
+  if (d < CANOPY_D) return 0;
+  const [hb, wb, dr] = [HB(d), WB(d), DROP(d)];
+  const y0 = hb - dr;
+  return y <= y0 ? wb : y < hb ? wb * Math.sqrt(1 - ((y - y0) / dr) ** 2) : 0;
+}
+
+/** The first d at which the half width `half` reaches lat at height y (bisection; the half width only grows toward the join). */
+function sectionDepth(half: (d: number, y: number) => number, lat: number, y: number): number {
+  if (half(JOIN, y) <= lat) return JOIN;
   let [a, b] = [0, JOIN];
-  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (halfAt(m, y) > lat) b = m; else a = m; }
+  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (half(m, y) > lat) b = m; else a = m; }
   return b;
+}
+
+/**
+ * The nose's skin is flat sheet panels, not a smooth round (the player's reply to draft 2: "not round,
+ * many straight panels of sheet metal"): its depth is sampled on a coarse lattice of these half widths
+ * and heights and each lattice cell is two flat triangles, so the nose reads as facets meeting in
+ * straight creases. The canopy stays round: it is glass and its black frame, set into the panels.
+ */
+const PANEL_LAT = [0, 0.4, 0.76, 1.05, 1.35, W];
+const PANEL_Y = [0.5, 0.72, 0.98, 1.24, 1.52, 1.85, 2.2, 2.6, 3.0, 3.35, C];
+const PANEL_D = PANEL_Y.map((y) => PANEL_LAT.map((lat) => sectionDepth(noseHalf, lat, y)));
+
+/** The panelled nose's depth at (lat, y): the lattice cell's flat triangle through it (the diagonal from its lower outer to its upper inner corner). */
+function panelDepth(lat: number, y: number): number {
+  const l = Math.min(Math.abs(lat), W), yy = Math.min(C, Math.max(PANEL_Y[0]!, y));
+  let i = 0, j = 0;
+  while (i < PANEL_LAT.length - 2 && l > PANEL_LAT[i + 1]!) i++;
+  while (j < PANEL_Y.length - 2 && yy > PANEL_Y[j + 1]!) j++;
+  const u = (l - PANEL_LAT[i]!) / (PANEL_LAT[i + 1]! - PANEL_LAT[i]!), v = (yy - PANEL_Y[j]!) / (PANEL_Y[j + 1]! - PANEL_Y[j]!);
+  const [d00, d10, d01, d11] = [PANEL_D[j]![i]!, PANEL_D[j]![i + 1]!, PANEL_D[j + 1]![i]!, PANEL_D[j + 1]![i + 1]!];
+  // u + v <= 1: the lower inner triangle, else the upper outer one
+  return u + v <= 1 ? d00 + (d10 - d00) * u + (d01 - d00) * v : d11 + (d01 - d11) * (1 - u) + (d10 - d11) * (1 - v);
 }
 
 /** The surface's depth at (lat, y); cached (the grid asks each point many times). */
@@ -126,12 +150,12 @@ export function a380mDepth(lat: number, y: number): number {
   let row = DEPTH.get(y);
   if (!row) DEPTH.set(y, (row = new Map()));
   let v = row.get(lat);
-  if (v === undefined) { v = Math.round(sectionDepth(lat, y) * 1e5) / 1e5; row.set(lat, v); }
+  if (v === undefined) { v = Math.round(Math.min(panelDepth(lat, y), sectionDepth(canopyHalf, lat, y)) * 1e5) / 1e5; row.set(lat, v); }
   return v;
 }
 
-/** The grid's rows (the shape's and the paint's heights): dense over the tip, the bogie's fender and the canopy. */
-const ROWS = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 1.06, 1.18, 1.3, 1.4, 1.52, 1.64, 1.76, 1.88, 2.0, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.66, 3.7];
+/** The grid's rows (the shape's and the paint's heights): dense over the tip, the bogie's fender and the canopy, a row on every panel crease (PANEL_Y). */
+const ROWS = [0.5, 0.6, 0.72, 0.8, 0.9, 0.95, 0.98, 1.06, 1.18, 1.24, 1.3, 1.4, 1.52, 1.64, 1.76, 1.85, 2.0, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.35, 3.4, 3.5, 3.6, 3.66, 3.7];
 const PROFILE: Pt[] = ROWS.map((y): Pt => [y, a380mDepth(0, y)]);
 
 /** The nose's own top (without the canopy) at d and lat: where the canopy's wall stands out of it. */
@@ -157,14 +181,22 @@ function onCanopy(back: Pt[], gap: number): Pt[] {
   });
 }
 
-/** The coupler cover's seam seen head on: a thin dark line round the nose's section SEAM_D behind the tip, short bars [lat, y]. */
+/** The coupler cover's seam seen head on: a thin dark line round the panelled nose SEAM_D behind the tip, short bars [lat, y]. */
 function seam(): Array<{ mat: string; pts: Pt[]; fine: number }> {
-  const [a, top, bot, yc, nt, nb] = [NA(SEAM_D), NT(SEAM_D), NB(SEAM_D), YC(SEAM_D), NTE(SEAM_D), NBE(SEAM_D)];
+  const [a, top, bot, yc] = [NA(SEAM_D), NT(SEAM_D), NB(SEAM_D), YC(SEAM_D)];
   const [t, n] = [0.004, 40];
+  // along the ray from the section's centre at angle th, the point where the panels stand SEAM_D behind the tip (or the face's bottom row)
+  const reach = (th: number): number => {
+    const [c, s] = [Math.cos(th), Math.sin(th)];
+    const p = (r: number): Pt => [r * a * c, yc + r * (s >= 0 ? top - yc : yc - bot) * s];
+    let [lo, hi] = [0, 1.5];
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2, [l, y] = p(m); if (y >= PANEL_Y[0]! && panelDepth(l, y) < SEAM_D) lo = m; else hi = m; }
+    return lo;
+  };
   const o = (th: number, e: number): Pt => {
-    const c = Math.cos(th), s = Math.sin(th), up = s >= 0, pw = up ? nt : nb, h = up ? top - yc : yc - bot;
-    const k = (v: number) => Math.sign(v) * Math.pow(Math.abs(v), 2 / pw);
-    return [Math.round((a + e) * k(c) * 1e4) / 1e4, Math.round((yc + (h + e) * k(s)) * 1e4) / 1e4];
+    const [c, s] = [Math.cos(th), Math.sin(th)], r = reach(th), h = s >= 0 ? top - yc : yc - bot;
+    const len = Math.hypot(a * c, h * s) || 1;
+    return [Math.round((r * a + (e * a) / len) * c * 1e4) / 1e4, Math.round((yc + (r * h + (e * h) / len) * s) * 1e4) / 1e4];
   };
   return Array.from({ length: n }, (_, i) => {
     const [p, q] = [(2 * Math.PI * i) / n, (2 * Math.PI * (i + 1)) / n];

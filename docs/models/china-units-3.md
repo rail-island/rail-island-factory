@@ -361,9 +361,14 @@ with its own lead nose, livery and window layout:
   a wide, blunt duck bill at the tip (a rounded oblong seen head on, boxy superellipse powers, its face
   near upright over the first metre, 0.36 - 1.5 m high), its crease the coupler cover's seam 1 m behind the
   tip; a long, low hood behind it rising in a concave line to the crown at the 12 m join; the canopy with
-  its dark oval and windscreen set 1.8 m further back than the CRH380A's. `test/cnCrh380amNose.test.ts`
+  its dark oval and windscreen set 1.8 m further back than the CRH380A's. The skin is **flat sheet
+  panels**, not a smooth round: the nose's own depth (without the canopy) is sampled on a coarse lattice
+  (`PANEL_LAT` half widths by `PANEL_Y` heights, a grid row on every panel crease) and each lattice cell
+  is two flat triangles (`panelDepth`), so the nose reads as facets meeting in straight creases; the
+  canopy stays round and is set into them, and the seam follows the panels. `test/cnCrh380amNose.test.ts`
   holds the bill blunt (wider than tall, at least 0.65 m half width and 0.6 m high 0.25 m behind the tip),
-  with no neck behind it, and silver to the tip.
+  with no neck behind it, silver to the tip, and panelled (at least 70% of the skin from 0.5 to 6 m behind
+  the tip in its 40 largest planes; the smooth nose had 58%).
 - **Livery.** Silver (metallic), the dark grey window band and the blue stripe of today's photographs
   (2020 - 2026), the band's edges measured on the side view `photo-crh380am-0204-in-bengbu-20250713.jpg`
   (42 px/m). The band keeps its full height (to 2.95 m) from the join forward to 11 m behind the tip,
