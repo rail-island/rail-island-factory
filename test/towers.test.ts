@@ -26,8 +26,10 @@ describe('Towers imported into the factory',()=>{
     });
     for(const p of sample(paramCombinations(d.params)))it(`${d.id} ${JSON.stringify(p)} is deterministic, grounded, finite and within budget`,()=>{
       const m=d.build(p),bytes=m.toGlb('test'),stats=glbStats(bytes);
-      expect(stats.triangles).toBeLessThanOrEqual(10000);
-      expect(stats.triangles).toBeGreaterThan(100);
+      // the Eiffel Tower is a large landmark (20,000-30,000); the others stay within 10,000
+      const landmark=d.id.endsWith('tower-eiffel');
+      expect(stats.triangles).toBeLessThanOrEqual(landmark?30000:10000);
+      expect(stats.triangles).toBeGreaterThan(landmark?20000:100);
       expect(stats.min[1]).toBeCloseTo(0,4);
       expect([...stats.min,...stats.max].every(Number.isFinite)).toBe(true);
       expect(Buffer.from(bytes).equals(Buffer.from(d.build(p).toGlb('test')))).toBe(true);
