@@ -943,6 +943,9 @@
     "unit",
     "cars"
   ],
+  "proc-vehicle-cr-df12": [
+    "livery"
+  ],
   "proc-vehicle-cr-df4": [
     "livery"
   ],
@@ -1024,8 +1027,7 @@
     "livery"
   ],
   "proc-vehicle-db-474": [
-    "unit",
-    "system"
+    "unit"
   ],
   "proc-vehicle-db-628": [
     "unit",
@@ -2298,7 +2300,8 @@
     "body"
   ],
   "proc-vehicle-tatra-t3": [
-    "variant"
+    "variant",
+    "livery"
   ],
   "proc-vehicle-tatra-t4": [],
   "proc-vehicle-tedom-c12": [

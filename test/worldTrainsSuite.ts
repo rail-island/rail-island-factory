@@ -66,6 +66,7 @@ const LENGTHS: Record<string, number> = {
   "proc-vehicle-ir-lhb-coach": 24.0, "proc-vehicle-ir-icf-coach": 22.3, "proc-vehicle-ir-boxn-wagon": 10.71, "proc-vehicle-cr-c70-wagon": 13.98,
   "proc-vehicle-cr-hxd1": 35.2, "proc-vehicle-cr-hxd2": 38.05, "proc-vehicle-cr-hxd3d": 22.99, "proc-vehicle-cr-hxd3c": 20.85, "proc-vehicle-cr-ss1": 20.4, "proc-vehicle-cr-ss8": 17.5, "proc-vehicle-cr-ss4": 32.83, "proc-vehicle-cr-df4": 21.1, "proc-vehicle-cr-df11": 21.25,
   "proc-vehicle-cr-df8b": 22.0,
+  "proc-vehicle-cr-df12": 19.9,
   "proc-vehicle-cr-25t-coach": 26.6, "proc-vehicle-cr-cr450af": 28.725,
   "proc-vehicle-sbb-ew4-coach": 26.4, "proc-vehicle-sbb-ic2000": 26.8, "proc-vehicle-glacier-express": 18.4,
   "proc-vehicle-obb-1144": 16.1,
@@ -103,7 +104,7 @@ export function worldTrainsSuite(index: number, count: number): void {
 describe("the eight countries' trains", () => {
   if (index === 0) it("are all filed under their country", () => {
     // the plan's 160 designs, the Class 378, the Austrian designs (docs/models/austria-trains.md), the twenty more Chinese designs added after it and the recent Czech designs (czModern.ts; the RegioPanter family one design)
-    expect(FAMILIES.length).toBe(216);
+    expect(FAMILIES.length).toBe(217);
     for (const d of FAMILIES) {
       const prefix = d.id.replace("proc-vehicle-", "").split("-")[0]!;
       expect(countryOf(d.id), d.id).toBe(COUNTRY[prefix]);
