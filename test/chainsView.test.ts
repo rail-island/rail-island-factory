@@ -64,7 +64,7 @@ describe("the Chains tab", () => {
     expect(panel).not.toContain('href="/model/proc-building-refinery/"');
     expect(html).toContain('href="/model/proc-vehicle-tank/"');
     expect(html).toContain("60 t - oil, fuel");
-    expect(html).toContain("Workshop draft");
+    expect(html).toContain("Not confirmed");
     // picking the picked node again clears it
     expect(html).toContain('href="/?section=chains"');
   });

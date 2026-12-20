@@ -454,36 +454,37 @@ export interface ViewState extends ChipPath {
   maker: string | null;
   /** Whether the list holds only the vehicles OpenTTD can hold (`/openttd/`). */
   openttd: boolean;
-  /** Which models the list shows: the confirmed catalog, or the workshop's drafts (`?section=workshop`); or the supply chains (`?section=chains`). */
+  /** Which models the list shows: the confirmed catalog, the untriaged inbox (`?section=inbox`), the drafts (`?section=drafts`; the old `?section=workshop` reads as it); or the supply chains (`?section=chains`). */
   section: Section;
   /** The Chains tab's selected node (`?chain=<node id>`, src/chains.ts), or null. Kept only on that tab. */
   chain: string | null;
 }
 
 /**
- * The site's two lists (docs/site/workshop.md): the catalog of confirmed models, the
- * default, and the workshop of drafts not yet confirmed (a record's `draft`); and the
- * Chains tab beside them, the supply chain of both (docs/site/chains.md), which lists
- * no model of its own.
+ * The site's three lists (docs/site/workshop.md): the catalog of confirmed models, the
+ * default; the inbox of models nobody has triaged yet (a record's `inbox`); and the
+ * drafts kept as works in progress (a `draft` without `inbox`). And the Chains tab
+ * beside them, the supply chain of all of them (docs/site/chains.md), which lists no
+ * model of its own.
  */
-export type Section = "catalog" | "workshop" | "chains";
+export type Section = "catalog" | "inbox" | "drafts" | "chains";
 
 /** The tabs above the list, in order. */
-export const SECTIONS: readonly Section[] = ["catalog", "workshop", "chains"];
+export const SECTIONS: readonly Section[] = ["catalog", "inbox", "drafts", "chains"];
 
 /** The section a record is listed in (never the Chains tab). */
-export function sectionOf(r: Pick<CatalogRecord, "draft">): "catalog" | "workshop" {
-  return r.draft ? "workshop" : "catalog";
+export function sectionOf(r: Pick<CatalogRecord, "draft" | "inbox">): "catalog" | "inbox" | "drafts" {
+  return r.inbox ? "inbox" : r.draft ? "drafts" : "catalog";
 }
 
 /** The records one section lists. */
-export function sectionRows<T extends Pick<CatalogRecord, "draft">>(rows: readonly T[], section: Section): T[] {
+export function sectionRows<T extends Pick<CatalogRecord, "draft" | "inbox">>(rows: readonly T[], section: Section): T[] {
   return rows.filter((r) => sectionOf(r) === section);
 }
 
 /**
  * Whether a list view may be indexed by a search engine: only the catalog's. The
- * Workshop lists drafts, whose own pages are noindex, and the Chains tab lists no
+ * Inbox and the Drafts list models whose own pages are noindex, and the Chains tab lists no
  * model of its own (docs/site/seo-pages.md). A model page follows its prerendered
  * head instead.
  */
@@ -493,12 +494,12 @@ export function listIndexable(section: Section): boolean {
 
 /** The app bar's heading of a section's list. */
 export function sectionHeading(section: Section): string {
-  return section === "workshop" ? "Rail Island Workshop" : section === "chains" ? "Rail Island Supply Chains" : "Rail Island Catalog";
+  return section === "inbox" ? "Rail Island Inbox" : section === "drafts" ? "Rail Island Drafts" : section === "chains" ? "Rail Island Supply Chains" : "Rail Island Catalog";
 }
 
 /** A section's tab label. */
 export function sectionLabel(section: Section): string {
-  return section === "workshop" ? "Workshop" : section === "chains" ? "Chains" : "Catalog";
+  return section === "inbox" ? "Inbox" : section === "drafts" ? "Drafts" : section === "chains" ? "Chains" : "Catalog";
 }
 
 export type DetailTab = "specs" | "source" | "references";
@@ -577,7 +578,9 @@ export function parseView(search: string, pathname = "/", hash = ""): ViewState 
   const maker = route.maker ?? readChip(p.get("maker"));
   const openttd = route.openttd ?? p.get("openttd") === "1";
   const rawSection = p.get("section");
-  const section: Section = rawSection === "workshop" || rawSection === "chains" ? rawSection : "catalog";
+  // the Workshop tab of old was split into Inbox and Drafts: its links open the Drafts
+  const section: Section =
+    rawSection === "inbox" || rawSection === "drafts" || rawSection === "chains" ? rawSection : rawSection === "workshop" ? "drafts" : "catalog";
   return {
     q: p.get("q") ?? "",
     layout: p.get("view") === "thumbs" ? "thumbs" : "table",

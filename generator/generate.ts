@@ -200,7 +200,7 @@ import { idsOf } from "./openttdIds.ts";
 import { OPENTTD_TABLE } from "./openttdTable.ts";
 import { yearOf } from "./factTable.ts";
 import { generateCards } from "./cards.ts";
-import { isDraft, unknownCatalogIds } from "./workshop.ts";
+import { doublyListedIds, isDraft, unknownCatalogIds, unknownDraftIds } from "./workshop.ts";
 import { linkTableProblems } from "./linkTable.ts";
 import { JS_DIR, bundleDesign, bundleFlags, gzipSize, writeIfChanged, type BundleFlags } from "./jsModel.ts";
 import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
@@ -988,12 +988,17 @@ export async function buildExport(
     return stats.max.map((v, i) => v - stats.min[i]!);
   };
   for (const design of designs) checkOpenttdDesign(design, (params) => extents(design, params, () => measured(design, params))[0]!);
+  // a model is confirmed or a draft, never both (docs/site/workshop.md)
+  const doubly = doublyListedIds();
+  if (doubly.length) throw new Error(`generator/catalogModels.json and generator/draftModels.json both list: ${doubly.join(", ")}`);
   // every model soundTable.ts gives a sound must exist (docs/models/sounds.md)
   if (designs.length === DESIGNS.size) {
     const unknown = unknownTableIds(designs);
     if (unknown.length) throw new Error(`generator/soundTable.ts names no such model: ${unknown.join(", ")}`);
     const unconfirmed = unknownCatalogIds(DESIGNS.keys());
     if (unconfirmed.length) throw new Error(`generator/catalogModels.json names no such model: ${unconfirmed.join(", ")}`);
+    const strayDrafts = unknownDraftIds(DESIGNS.keys());
+    if (strayDrafts.length) throw new Error(`generator/draftModels.json names no such model (remove its id): ${strayDrafts.join(", ")}`);
     // every model the passengers-and-cargo tables name must exist (docs/models/traffic.md)
     const ids = [...DESIGNS.keys()].map(proceduralId);
     for (const [file, table] of [["trafficTable.ts", BUILDING_TRAFFIC], ["capacityTable.ts", VEHICLE_CAPACITY]] as const) {

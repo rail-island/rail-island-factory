@@ -36,8 +36,8 @@ curve back from Mail to Towns; it is outside the industry chain.
 iron ore until the farm, mine and logging camp land - gets a dashed "No producer
 yet" box ("nothing makes grain"); a processed commodity no recipe makes is a dashed
 pill reading "no recipe yet"; a commodity no vehicle carries reads "no vehicle
-carries it". A node whose every design is a workshop draft has a dashed outline in
-the accent colour.
+carries it". A node whose every design is not confirmed (a draft or an inbox model) has a dashed
+outline in the accent colour, and such a design's card reads "Not confirmed".
 
 **The side panel.** The graph and the mail loop fill the left column; a panel on the
 right (28 % of the window, 300-420 px) holds the picked node's cards, so a click never
@@ -87,7 +87,7 @@ lit edges show it in the graph, and a click on the maker opens its designs.
 
 A building card is a link to the model page: its thumbnail (`Thumb`, so a draft's is
 rendered in the browser, [workshop.md](workshop.md)), its title, its line and, on a
-draft, the **Workshop draft** badge the model page uses. A vehicle card is the same
+draft or an inbox model, a **Not confirmed** badge styled like the model page's. A vehicle card is the same
 with "60 t - oil, fuel": the most tonnes it carries over its variants and every
 commodity it may take. Vehicles are listed biggest first; a group shows the first 12
 with a **Show all N** button. An empty group says so ("No producer yet: nothing
@@ -168,8 +168,8 @@ the same graph.
 
 ## URL
 
-The tab is `#section=chains` (the plain `/` page with a fragment, like the workshop's
-`#section=workshop`: neither has a page of its own, its list is `noindex`, so the build prerenders nothing
+The tab is `#section=chains` (the plain `/` page with a fragment, like the inbox's and the drafts'
+`#section=inbox` / `#section=drafts`: neither has a page of its own, its list is `noindex`, so the build prerenders nothing
 for it, [seo-pages.md](seo-pages.md)), and the picked node `&chain=<id>`, kept only
 with that section. Node ids: the commodity's own id (`steel`), `make-<raw commodity>`
 (a producer), `process-<outputs>` (a processor, its outputs joined: `process-goods-steel-lumber-cement`; `-2`, `-3` for further recipe tables of

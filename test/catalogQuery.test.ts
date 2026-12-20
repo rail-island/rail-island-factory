@@ -272,15 +272,15 @@ describe("the URL state", () => {
   // `/category/tram/?section=workshop`), so links copied from it put hundreds of query
   // duplicates of the canonical pages into Google's index (docs/site/seo-pages.md).
   it("writes the list state after the #, never in the query", () => {
-    const v = { ...parseView("?q=re&sort=triangles&view=thumbs&section=workshop&openttd=1&stage=openttd&tab=references"), group: "train", l2: "loco", l3: null, country: "switzerland", model: "proc-vehicle-rhb-ge66", params: { livery: "red" }, load: "coal" };
+    const v = { ...parseView("?q=re&sort=triangles&view=thumbs&section=drafts&openttd=1&stage=openttd&tab=references"), group: "train", l2: "loco", l3: null, country: "switzerland", model: "proc-vehicle-rhb-ge66", params: { livery: "red" }, load: "coal" };
     const url = viewUrl(v);
     const u = new URL(url, "https://factory.railisland.com");
     expect([...u.searchParams.keys()].sort()).toEqual(["load", "p.livery"]);
     expect(u.hash).toContain("openttd=1");
-    expect(u.hash).toContain("section=workshop");
+    expect(u.hash).toContain("section=drafts");
     expect(parseUrl(url)).toEqual(v);
     expect(viewUrl(parseView("?openttd=1", "/model/proc-vehicle-db-111/"))).toBe("/model/proc-vehicle-db-111/#openttd=1");
-    expect(viewUrl(parseView("?section=workshop", "/category/tram/"))).toBe("/category/tram/#section=workshop");
+    expect(viewUrl(parseView("?section=inbox", "/category/tram/"))).toBe("/category/tram/#section=inbox");
   });
 
   it("reads the state from the fragment, which wins over an older link's query", () => {

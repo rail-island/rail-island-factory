@@ -1,14 +1,37 @@
-# The catalog and the workshop
+# The catalog, the drafts and the inbox
 
-**Covers** - the two lists of the site: the confirmed **catalog** and the **workshop** of drafts; what a draft is, what the export does with it, how a model is confirmed; a model's web links on its Sources tab.
-**Code** - `generator/workshop.ts`, `generator/catalogModels.json`, `generator/linkTable.ts`, `generator/catalog.ts` (`catalogRecord`: `draft`, `links`), `generator/generate.ts` (`buildExport`), `generator/sitePages.ts`, `src/catalogQuery.ts` (`Section`, `sectionRows`, `sectionHeading`), `src/App.tsx`, `src/ModelDetail.tsx`, `test/workshop.test.ts`
+**Covers** - the three model states and the site's lists: the confirmed **catalog**, the **drafts** kept as works in progress and the **inbox** of untriaged models; what the export does with an unconfirmed model, how a model is triaged and confirmed; a model's web links on its Sources tab.
+**Code** - `generator/workshop.ts`, `generator/catalogModels.json`, `generator/draftModels.json`, `generator/linkTable.ts`, `generator/catalog.ts` (`catalogRecord`: `draft`, `inbox`, `links`), `generator/generate.ts` (`buildExport`), `generator/sitePages.ts`, `src/catalogQuery.ts` (`Section`, `sectionRows`, `sectionHeading`), `src/App.tsx`, `src/ModelDetail.tsx`, `test/workshop.test.ts`
 **See also** - [catalog-site.md](catalog-site.md), [chains.md](chains.md) (the third tab of the switch), [seo-pages.md](seo-pages.md), [../models/export.md](../models/export.md)
 
-## Drafts
+## Three states
 
-A model is **confirmed** when its id is listed in `generator/catalogModels.json`. Any
-other model is a **draft**: it is built, checked and shown like every model, but it
-lives in the workshop until somebody confirms it.
+| State | Listed in | Site section | Game |
+|---|---|---|---|
+| **confirmed** | `generator/catalogModels.json` | Catalog | exported |
+| **draft** | `generator/draftModels.json` | Drafts | not exported |
+| **inbox** | neither list | Inbox | not exported |
+
+A draft and an inbox model are both "not confirmed": they are built, checked and shown
+like every model, but the game gets neither. A draft is a model somebody has looked at
+and kept as a work in progress; an inbox model has just arrived (merged from a pull
+request, say) and nobody has triaged it yet. The workshop of old, one list of every
+unconfirmed model, was split in two on 2026-12-20: its 445 models became the drafts
+(`draftModels.json` was seeded with them), leaving the inbox empty
+(docs/specs/2026-12-20-workshop-inbox-and-drafts.md).
+
+- **A new model starts in the inbox**: nothing to do when adding one, even one built
+  in a session with the user. It reaches the game only once confirmed.
+- **Drafting** a model is adding its id to `ids` in `draftModels.json` (sorted). Do it
+  only when the user says so. A draft id may be removed freely - back to the inbox, or
+  with its design: drafts never shipped.
+- **Confirming** a model is adding its id to `ids` in `catalogModels.json` (sorted), and
+  removing it from `draftModels.json` if it was a draft. Do it only when the user confirms
+  the model. A shipped (confirmed) id is never removed: the game's saved maps hold it.
+- **The build fails** when an id is on both lists, or when either list names a model that
+  does not exist (a deleted design's draft id must go with it).
+
+The history below speaks of drafts in the old sense: models not confirmed.
 
 - The list was started with every model up to the Siemens Vectron (335 ids). Everything
   added since - the world fleet (aircraft, ships, buses, trucks, trams, cable car
@@ -59,22 +82,18 @@ lives in the workshop until somebody confirms it.
   (docs/models/hha-dt3.md, docs/models/hha-dt4.md).
   The four city wall types' pages (docs/models/city-walls.md) and the four platform types'
   pages (docs/models/platform-types.md), 2026-12.
-- **A new model starts as a draft**: nothing to do when adding one. It reaches the
-  game only once confirmed.
-- **Confirming** a model is adding its id to `ids` in `catalogModels.json` (sorted). Do it
-  only when the user confirms the model. A shipped (confirmed) id is never removed: the
-  game's saved maps hold it.
-
-The list is kept apart from the designs, like `factTable.ts`: a design module is
+The lists are kept apart from the designs, like `factTable.ts`: a design module is
 bundled into each of its models' JS files, so a flag stated there would rewrite them.
-The build fails when the list names a model that does not exist.
 
-## What the export does with a draft
+## What the export does with an unconfirmed model
 
-| Output | A draft |
+A draft and an inbox model are treated alike; only the site section and the badge
+differ.
+
+| Output | A draft or an inbox model |
 |---|---|
 | `skyscrapers.meta.json`, `village.meta.json`, `vehicles.meta.json`, `props.meta.json`, `characters.meta.json` | **left out**: the game imports no draft |
-| `catalog.json` | listed, with `draft: true` and `thumbBytes: 0` (its `thumbUrl` names no file); a road or rail vehicle keeps its `thumbSide` frame |
+| `catalog.json` | listed, with `draft: true` (an inbox model also `inbox: true`) and `thumbBytes: 0` (its `thumbUrl` names no file); a road or rail vehicle keeps its `thumbSide` frame |
 | `thumbs/<id>.png` | **not rendered** - the slow part of the build; the site renders a draft's thumbnail in the browser when it is shown, below. `build-cache/thumbs/` keeps none, so a confirmed model's first build renders it ([../guide/build-cache.md](../guide/build-cache.md)) |
 | `js/<id>.js`, `tree/`, `refs/` | written, so the site can show it |
 | `text/<code>.json` | its texts stay, so confirming it needs no translation work |
@@ -87,16 +106,20 @@ draft: OpenTTD is not the game.
 ## The site
 
 The listing opens on the **catalog**: only confirmed models, with the app bar reading
-"Rail Island Catalog". A **Catalog | Workshop** switch above the search box (each with
-its count) moves to the **workshop**, `#section=workshop` in the URL (its list `noindex`, [seo-pages.md](seo-pages.md)), which lists only
-the drafts and reads "Rail Island Workshop", with a note that drafts are not exported
-to the game. The chips, the country row, the search and the totals all work within the
-section. A third tab, **Chains** (`#section=chains`), draws the supply chain of both
-lists, its draft designs marked ([chains.md](chains.md)).
+"Rail Island Catalog". A **Catalog | Inbox | Drafts | Chains** switch above the search box
+(each list tab with its count) moves to the **inbox** (`#section=inbox`, "Rail Island
+Inbox", with a note that its new models are not exported to the game) or the **drafts**
+(`#section=drafts`, "Rail Island Drafts", with a note that drafts are not exported). Both
+lists are `noindex` ([seo-pages.md](seo-pages.md)). An old `#section=workshop` link opens
+the drafts, and the address bar is rewritten to `#section=drafts`. The chips, the country
+row, the search and the totals all work within the section. The **Chains** tab
+(`#section=chains`) draws the supply chain of every list, its unconfirmed designs marked
+alike ([chains.md](chains.md)).
 
 A model page belongs to its model's section, whatever the URL says: a draft linked to
-directly steps (previous / next) through the workshop, and closing it returns to the
-workshop. A draft's page shows a **Workshop draft** badge above its export button.
+directly steps (previous / next) through the drafts, an inbox model through the inbox,
+and closing it returns to that list. The page shows an **Inbox** or a **Draft** badge
+above its export button.
 
 **Thumbnails on the fly.** A draft has no thumbnail file, so wherever the site shows
 one (the table's and cards' thumbnail, the model page's Specs tab) it renders the

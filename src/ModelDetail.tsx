@@ -239,7 +239,7 @@ export function ModelDetail(props: {
         </div>
         <Show when={props.record.draft}>
           <span class="factory-draft" title="Not yet confirmed into the catalog: not exported to the game">
-            Workshop draft
+            {props.record.inbox ? "Inbox" : "Draft"}
           </span>
         </Show>
         {/* what the model shows: the blurb, the real-world facts (linked to their pages) and the generated summary; the prerendered page carries the same */}

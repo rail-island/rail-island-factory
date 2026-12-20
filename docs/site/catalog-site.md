@@ -38,8 +38,8 @@ white page. So `index.html` carries, without waiting for anything else:
 
 The bar at the top opens with the Rail Island logo (`src/rail-island-logo.webp`,
 the game's logo from www.railisland.com at 96 px), a link to the factory's own home
-(`/`, the catalog listing, opened in the page), then shows "Rail Island Catalog" or, in the workshop,
-"Rail Island Workshop" ([workshop.md](workshop.md); on a model page, the model's title,
+(`/`, the catalog listing, opened in the page), then shows "Rail Island Catalog" or, in the inbox or the drafts,
+"Rail Island Inbox" / "Rail Island Drafts" ([workshop.md](workshop.md); on a model page, the model's title,
 its id and a back arrow) and, on the right, a **Play now** button to the game at
 `play.railisland.com` (`PLAY_URL`, in a new tab) - the bar's only filled button, in the
 primary colour - and, only while the export list holds something (or its panel is
@@ -147,9 +147,9 @@ To see what deploys - the build's thumbnails and figures - run `pnpm build` and
 
 ## The listing
 
-Above the toolbar a **Catalog | Workshop | Chains** switch picks the list: the
-confirmed models, the drafts ([workshop.md](workshop.md)), or the **Chains** tab, the
-supply chain of both drawn as a graph (a list of chains on a phone) instead of a
+Above the toolbar a **Catalog | Inbox | Drafts | Chains** switch picks the list: the
+confirmed models, the untriaged inbox, the drafts ([workshop.md](workshop.md)), or the
+**Chains** tab, the supply chain of all of them drawn as a graph (a list of chains on a phone) instead of a
 listing ([chains.md](chains.md)). On the Chains tab the toolbar holds the switch alone.
 
 - **Thumbnails** (`src/Thumb.tsx`) are the build's (under `pnpm dev`, the browser's - "Local dev" above): a road or rail vehicle's is a
@@ -560,7 +560,7 @@ page ([seo-pages.md](seo-pages.md)): `/model/<id>/` the open model,
 above), `/` the plain list. The query carries only what changes the page itself:
 `?p.<name>=<value>` a parametric model's non-default values (an unknown name or value falls back to the default) and `?load=` the viewer's load. The fragment after the `#` carries the rest
 ([seo-pages.md](seo-pages.md), "One URL per page"): `#q=` search,
-`#section=workshop` the workshop's drafts ([workshop.md](workshop.md)), `#section=chains` the Chains tab and `&chain=<node id>` its picked node ([chains.md](chains.md); kept on a model page opened from it, so closing it returns to the tab), `#view=thumbs` the thumbnail layout, `#country=` the country chip (its name's slug, `united-kingdom`), `#sort=` and `#dir=` ordering, on a model page the
+`#section=inbox` the untriaged models and `#section=drafts` the drafts ([workshop.md](workshop.md); an old `#section=workshop` opens the drafts), `#section=chains` the Chains tab and `&chain=<node id>` its picked node ([chains.md](chains.md); kept on a model page opened from it, so closing it returns to the tab), `#view=thumbs` the thumbnail layout, `#country=` the country chip (its name's slug, `united-kingdom`), `#sort=` and `#dir=` ordering, on a model page the
 list's chips as `#cat=`, `#sub=` and `#sub2=` (the Creator's names), `#tab=source` or `#tab=references` its Source or Sources tab and `#node=` the selected tree node (kept
 only with the Source tab; a node id no longer in the tree selects nothing), and `#stage=openttd`
 the OpenTTD view of a vehicle OpenTTD can hold (a model without one drops it). Defaults are left out, so the plain list is the bare URL. Every one of them is still read from the query too (an older link, the fragment winning), and the old all-query form (`?model=`, `?cat=`) is rewritten to the path-and-fragment form. Opening and

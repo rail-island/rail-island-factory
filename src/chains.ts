@@ -225,7 +225,7 @@ export interface ChainNode {
   recipe?: string;
   /** Nothing plays the role yet: a raw commodity's producer, or a processed commodity no recipe makes. */
   empty: boolean;
-  /** Every design in it is a workshop draft. */
+  /** Every design in it is not confirmed (a draft or an inbox model). */
   draft: boolean;
   /** Its column (0 = the producers) and box, px. */
   col: number;

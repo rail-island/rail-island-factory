@@ -272,7 +272,7 @@ function CardGroupView(props: { group: CardGroup; byId: Map<string, Row>; onOpen
                           <span class="factory-muted factory-chaincard__line">{c.line}</span>
                           <Show when={c.draft}>
                             <span class="factory-draft factory-chaincard__draft" title="Not yet confirmed into the catalog: not exported to the game">
-                              Workshop draft
+                              Not confirmed
                             </span>
                           </Show>
                         </span>

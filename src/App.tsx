@@ -109,14 +109,14 @@ export function App() {
 
   const open = createMemo(() => (view().model ? (rows() ?? []).find((r) => r.id === view().model) : undefined));
   // The list the page belongs to (docs/site/workshop.md): the catalog of confirmed
-  // models, or the workshop of drafts. A model page is in its own model's section,
-  // so a draft linked to directly steps through the workshop.
+  // models, the inbox or the drafts. A model page is in its own model's section,
+  // so a draft linked to directly steps through the drafts.
   const section = createMemo<Section>(() => {
     const record = open();
     return record ? sectionOf(record) : view().section;
   });
   const inSection = createMemo(() => sectionRows(rows() ?? [], section()));
-  const counts = createMemo((): Partial<Record<Section, number>> => ({ catalog: sectionRows(rows() ?? [], "catalog").length, workshop: sectionRows(rows() ?? [], "workshop").length }));
+  const counts = createMemo((): Partial<Record<Section, number>> => ({ catalog: sectionRows(rows() ?? [], "catalog").length, inbox: sectionRows(rows() ?? [], "inbox").length, drafts: sectionRows(rows() ?? [], "drafts").length }));
   // The Chains tab's graph (chains.ts, docs/site/chains.md): built from the records once the tab is first shown.
   const onChains = createMemo(() => section() === "chains");
   // A dev measurement replaces records without touching what the graph reads: keep the graph (and its cards) then.
@@ -211,7 +211,7 @@ export function App() {
     return listPage() ?? homeMeta();
   });
   createEffect(() => applyMeta(meta()));
-  // The Workshop's drafts and the Chains tab are not search results: their lists ask
+  // The Inbox, the Drafts and the Chains tab are not search results: their lists ask
   // not to be indexed, as a draft's own page does (docs/site/seo-pages.md).
   createEffect(() => setNoindex(!open() && !listIndexable(section())));
   /** Open the page at a site path (a fact's link: a maker's, a country's or the OpenTTD page), as a new history entry. */
@@ -247,7 +247,7 @@ export function App() {
 
   const totalTris = () => listed().reduce((s, r) => s + r.triangles, 0);
 
-  /** The Catalog | Workshop | Chains switch above the list; each keeps the rest of the view. */
+  /** The Catalog | Inbox | Drafts | Chains switch above the list; each keeps the rest of the view. */
   const sectionTabs = () => (
     <div class="factory-sections" role="group" aria-label="Section">
       <For each={SECTIONS}>
@@ -386,7 +386,10 @@ export function App() {
             </Show>
             <div class="factory-toolbar">
               {sectionTabs()}
-              <Show when={section() === "workshop"}>
+              <Show when={section() === "inbox"}>
+                <p class="factory-muted factory-sections__note">New models nobody has looked at yet: they are not exported to the game.</p>
+              </Show>
+              <Show when={section() === "drafts"}>
                 <p class="factory-muted factory-sections__note">Drafts not yet confirmed: they are not exported to the game.</p>
               </Show>
               <input
