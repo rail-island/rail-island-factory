@@ -173,6 +173,9 @@ combinations hashed before and after):
 - `noseCab` - an upright cab on the nose's flat front face: its panes and lamps drawn there
   as a flat cab's are, in place of the crown's windscreen and headlights, and a gangway
   door's outline (the Class 378);
+- `endWindows` - no gangways between the cars: windows in every inner end wall in place of the
+  diaphragm, on a lone car and inside the train alike (the HHA DT4, with a `jointShroudProfile`
+  that is only a cover round the coupling bar);
 - `cabFace` - the end drawn as one painted cab surface (`seriesCab.ts` on `cabNose.ts`) in place
   of the lofted nose: its centre-line profile (upright, raked or domed), the plan's corner radius
   and bow, the face's bands (the livery's `front`, else its sides), black surrounds and glass

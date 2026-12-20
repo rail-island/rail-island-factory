@@ -5,8 +5,17 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { glbStats } from "../generator/glbStats";
 import { buildLodModel } from "../generator/lodModel";
 import { lodBudget } from "../generator/lod";
+import { isLeaf, type TreeNode } from "../generator/sourceTree";
 
 const d = DT4_DESIGNS[0]!;
+
+/** Every node under the scopes whose id ends in `name`. */
+function under(n: TreeNode, name: string, out: TreeNode[] = [], inside = false): TreeNode[] {
+  const hit = inside || n.id.split("/").pop() === name;
+  if (hit) out.push(n);
+  if (!isLeaf(n)) for (const c of n.children) under(c, name, out, hit);
+  return out;
+}
 
 describe("the HHA DT4 unit", () => {
   it("is the cab body by default, four bodies of 60.28 m, with the published figures", () => {
@@ -60,6 +69,31 @@ describe("the HHA DT4 unit", () => {
     expect(DT4.doorGlassPair).toBeUndefined();
     expect(DT4.doorGlassW!).toBeLessThan(0.65);
     for (const l of Object.values(DT4.liveries)) expect((l.palette.roofG as { color: string }).color).toBe((l.palette.body as { color: string }).color);
+  });
+
+  it("keeps the cab sides' grey sweep under the red stripe, so the stripe runs on unbroken (feedback)", () => {
+    for (const livery of ["original", "dt45"]) {
+      const root = d.build({ livery }).sourceTree(d.id, d.title).root;
+      const grey = under(root, "sweep-1").filter((n) => isLeaf(n) && n.material === "grey" && n.max);
+      expect(grey.length).toBeGreaterThan(0);
+      // the red stripe's foot is 2.84 m over the rail
+      for (const n of grey) expect(n.max![1]).toBeLessThanOrEqual(2.84 + 0.01);
+    }
+  });
+
+  it("has no gangways: a window in every inner end wall and no bellows at the joints (feedback)", () => {
+    const mid = d.build({ unit: "middleCar" }).sourceTree(d.id, d.title).root;
+    const ends = under(mid, "end-windows").filter((n) => isLeaf(n) && n.material === "glass");
+    expect(ends).toHaveLength(2);
+    expect(under(mid, "diaphragm").filter(isLeaf)).toEqual([]);
+    const cab = d.build({}).sourceTree(d.id, d.title).root;
+    expect(under(cab, "end-windows").filter((n) => isLeaf(n) && n.material === "glass")).toHaveLength(1);
+    // in the unit every joint's rig part is only a cover round the coupling bar, below the floor
+    const train = d.build({ unit: "train" }).sourceTree(d.id, d.title).root;
+    const bellows = under(train, "bellows").filter((n) => isLeaf(n) && n.max);
+    expect(bellows.length).toBeGreaterThan(0);
+    for (const n of bellows) expect(n.max![1]).toBeLessThan(0.9);
+    expect(under(train, "end-windows").filter((n) => isLeaf(n) && n.material === "glass")).toHaveLength(6);
   });
 
   it("lays the unit out over its couplers and keeps the distant model in its budget", () => {
