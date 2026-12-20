@@ -756,6 +756,36 @@ export const sorCn12 = (c: CityCtx, s: WorldBusSpec, o: { cng: boolean; crown: n
 };
 
 /**
+ * SOR NS 12 / NS 18: the air conditioner's fairing over the driver and the front doors, on
+ * CNG (the NSG) the gas tanks under a fairing behind it over the front saloon, the NS 18's
+ * rear section's conditioner, the lamp pods at the nose's lower corners in their own colour
+ * (photographs), the CNG label on the tail, gutters.
+ */
+export const sorNs = (c: CityCtx, s: WorldBusSpec, o: { long: boolean; cng: boolean }): void => {
+  roofFairing(c, s, "air conditioning", 0.9, 2.7, 0.85, s.height + 0.22, 0.35, "pod");
+  if (o.cng) roofFairing(c, s, "gas tanks", 3.0, o.long ? 9.3 : 7.6, 1.1, s.height + 0.32, 0.5, "pod");
+  if (o.long) roofFairing(c, s, "air conditioning", 11.2, 13.0, 0.82, s.height + 0.2, 0.35, "pod");
+  gutters(c, s, s.eave - 0.14);
+  const l = s.lamps;
+  const w = l.w ?? 0.36;
+  c.d.fit("lamp pods", c.nose, () => {
+    for (const sd of [-1, 1]) {
+      const zo = sd * (c.hw - 0.07);
+      const zi = zo - sd * w;
+      endSlab(c.m(), "housing", c.frame, 1, Math.min(zi, zo) - 0.035, Math.max(zi, zo) + 0.035, l.y0 - 0.035, l.y1 + 0.035, 0.012);
+    }
+  });
+  if (o.cng) {
+    c.d.fit("cng label", c.tail, () => {
+      const m = c.m();
+      const [zc, yc] = [0.6, 0.9];
+      endShape(m, "cngGreen", c.frame, -1, [[zc, yc - 0.1], [zc + 0.13, yc], [zc, yc + 0.1], [zc - 0.13, yc]], 0.016);
+      endLettering(m, c.frame, -1, zc - 0.07, zc + 0.07, yc - 0.018, 0.036, 0.022, "white");
+    });
+  }
+};
+
+/**
  * TEDOM C 12: the air conditioner's fairing over the front door (its own colour), on the C 12 G the CNG
  * bottles under one long fairing behind it to over the rear door (photographs), the CNG
  * label on the tail, gutters.

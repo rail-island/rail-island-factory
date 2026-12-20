@@ -1827,6 +1827,8 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-sor-cn12": { country: "cz", maker: "SOR", year: 2004, approx: true,
     blurb: "The SOR CN 12 is a Czech 12-metre low-entry suburban bus built by SOR Libchavy from 2004 to 2022: low-floor from the nose to the rear axle, with the rear raised over the engine. The CNG 12 carries its gas tanks under a big roof fairing, the CN 12,3 is a longer body, and the city BN 12 adds a third door; Arriva, Transdev and other Czech operators ran it.",
   },
+  "proc-vehicle-sor-ns": { country: "cz", maker: "SOR", year: 2017, approx: true,
+    blurb: "The SOR NS is a Czech low-floor city bus built by SOR Libchavy from 2017: the 12-metre NS 12 and the articulated 18-metre NS 18, with a diesel engine or on compressed natural gas (the NSG), the gas tanks on the roof. Its face is a tall windscreen over a black front with a coloured band across the nose; Plzen, Bratislava, Liberec, Kosice and many other cities run it." },
   "proc-vehicle-sor-nb12": { country: "cz", maker: "SOR", year: 2010, approx: true },
   "proc-vehicle-sqns-container-wagon": { year: 2005,
     blurb: "A bogie container flat wagon of the UIC class S, special flat wagons with bogies, built to carry intermodal containers such as a 40 ft box; the s marks approval for 100 km/h.",
