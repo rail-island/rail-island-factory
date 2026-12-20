@@ -5,8 +5,8 @@ import { proceduralId } from "../generator/modelId.ts";
 import { BAY, PANEL_CATALOG, PANEL_HOUSES, PL, SLAB_DEPTH, ST } from "../generator/panelHouses.ts";
 import { coverageCombinations, type ParamValues, type ProceduralDesign } from "../generator/design.ts";
 import { BUILDINGS, DESIGNS, designSource } from "../generator/generate.ts";
-import { metaEntry } from "../generator/catalog.ts";
-import { cityShapes, heightBand } from "../generator/cityVariants.ts";
+import { measuredExtent, metaEntry } from "../generator/catalog.ts";
+import { cityShapes, cityUseOf, heightMetres } from "../generator/cityVariants.ts";
 import { glbStats } from "../generator/glbStats.ts";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles.ts";
 import { TYPE_META } from "../generator/sets/blockType.ts";
@@ -95,19 +95,21 @@ describe("the panel houses", () => {
     expect(tower.params!.some((p) => p.name.startsWith("party"))).toBe(false);
   });
 
-  it("stand in cities by sections, storeys, roof, facade and balconies, banded by the estate's own heights", () => {
+  it("stand in cities by sections, storeys, roof, facade and balconies, taller by storeys within the estate's heights", () => {
     expect(cityShapes(slab, "panel")).toHaveLength(3 * 4 * 2 * 2 * 3);
     expect(cityShapes(tower, "panel")).toHaveLength(3 * 2 * 2 * 3);
-    expect(heightBand(slab, "panel", { storeys: "4" })).toBe("low");
-    expect(heightBand(slab, "panel", { storeys: "8" })).toBe("mid");
-    expect(heightBand(slab, "panel", { storeys: "12" })).toBe("tall");
-    expect(heightBand(tower, "panel", {})).toBe("tall");
+    const [s4, s8, s12] = ["4", "8", "12"].map((n) => heightMetres(measuredExtent(slab, { storeys: n })));
+    expect(s4).toBeLessThan(s8!);
+    expect(s8).toBeLessThan(s12!);
+    const [min, max] = TYPE_META.panel_estate!.layout.height;
+    expect(s4).toBeGreaterThanOrEqual(min - 1);
+    expect(heightMetres(measuredExtent(tower, {}))).toBeLessThanOrEqual(max + 1);
   });
 
   it("fill the housing estate block", () => {
     const t = TYPE_META.panel_estate!;
-    expect(t.pools).toEqual([{ group: "panel", weight: 1 }]);
-    expect(t).toMatchObject({ placement: "perimeter", ground: null, district: "residential", overlay: "residential" });
-    expect(Object.keys(t.cities)).toEqual(["town", "city"]);
+    expect(t.hosts).toEqual([{ match: { use: "house", tags: ["panel"] }, weight: 1 }]);
+    expect(t).toMatchObject({ placement: "perimeter", interior: "garden", zone: "residential", minSize: "town" });
+    expect(cityUseOf(slab.id, "panel")).toMatchObject({ use: "house", style: "socialist", tags: ["panel"] });
   });
 });

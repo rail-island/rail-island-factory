@@ -1,11 +1,11 @@
 {
   "blockType": {
-    "types": "776c8702d0db3296",
-    "params": "8aadf79167ad905b",
-    "fill.touching": "68292229f1587e14",
-    "fill.tight": "0eda5f1b7b8c0cc7",
-    "fill.open": "6f047483817d77a7",
-    "fill.wide": "95dd924688707c00",
+    "types": "ecc581e8081af9dd",
+    "params": "bb51b796dc5f1345",
+    "fill.touching": "487a3b4c8452388c",
+    "fill.tight": "891469b441a83161",
+    "fill.open": "318ae09e382a5826",
+    "fill.wide": "1db9d9eb3b3e441c",
     "party": "2896660bccbfd3cf"
   },
   "busStop": {
@@ -220,6 +220,10 @@
     "tram_pole.single": "6e9df696ee80d71c",
     "tram_pole.double": "312c57824c96d456",
     "tram_pole.deck": "c3bb6c83b46961a8"
+  },
+  "cityStyle": {
+    "types": "a6749f9b20b84f84",
+    "scales": "a59e2ed42147c7d1"
   },
   "cityWall": {
     "types": "0668c0bb3f7383f5",

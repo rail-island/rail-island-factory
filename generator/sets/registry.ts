@@ -17,7 +17,8 @@ export type StructureKind = "station" | "bridge" | "busStop" | "roadStation" | "
 
 export type SetName =
   | "blockType" | "busStop" | "cableCarStation" | "port" | "airport" | "decoration" | "tunnelPortal"
-  | "railType" | "roadType" | "dam" | "station" | "roadStation" | "bridge" | "catenaryStyle" | "platform" | "cityWall";
+  | "railType" | "roadType" | "dam" | "station" | "roadStation" | "bridge" | "catenaryStyle" | "platform" | "cityWall"
+  | "cityStyle";
 
 /** One type of a set: the id saved maps store, its English name and description. */
 export interface SetType {
@@ -86,6 +87,25 @@ export const SETS: readonly SetDef[] = [
         description: "Narrow burgher houses wall to wall round a town square: tall street gables over arcades and shop fronts." },
       { id: "landmark", label: "Landmark",
         description: "One historical building filling the whole block: a church, a castle, a palace." },
+    ],
+  },
+  {
+    set: "cityStyle",
+    phase: 2,
+    landed: true,
+    defaultId: "historic",
+    retired: {},
+    types: [
+      { id: "rural", label: "Rural",
+        description: "Houses in their gardens round a church, a few shops on the main street and old buildings." },
+      { id: "garden", label: "Garden city",
+        description: "Open, green and low: houses and estates in greenery, shops along the streets." },
+      { id: "historic", label: "Historic",
+        description: "A historic centre of burgher houses round the square, shop streets and landmarks." },
+      { id: "modern", label: "Modern",
+        description: "Office towers by the centre, long shop streets and housing estates, built new and tall." },
+      { id: "industrial", label: "Industrial",
+        description: "Factories and yards at the edge of town, workers' estates and busy shop streets." },
     ],
   },
   {
@@ -403,6 +423,14 @@ export const BLOCK_PARAM_TEXT: Readonly<Record<string, { label: string; values: 
     label: "Building height",
     values: { mixed: "Mixed heights", low: "Low buildings", mid: "Medium height", tall: "Tall buildings" },
   },
+};
+
+/**
+ * The English names of the block types' zones (blockType.ts ZONES), exported as
+ * `set.blockType.zone.<id>`: the game's block editor offers them.
+ */
+export const BLOCK_ZONE_TEXT: Readonly<Record<string, string>> = {
+  residential: "Residential", commercial: "Commercial", industrial: "Industrial", historic: "Historic", civic: "Civic",
 };
 
 /** The set named `name`. */

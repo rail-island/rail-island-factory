@@ -26,7 +26,7 @@ import { SKYSCRAPER_CATALOG } from "./skyscrapers.ts";
 import { VEHICLE_CATALOG } from "./vehicles.ts";
 import { checkGameProperties, resolveParams, type CatalogFields, type GameProperties, type OpenttdProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { VehicleRig } from "./rig.ts";
-import { cityExport, extentOf, type CityExport } from "./cityVariants.ts";
+import { cityExport, extentOf, landmarkStyle, type CityExport } from "./cityVariants.ts";
 import { measureHelipad, type ExportedHelipad } from "./helipad.ts";
 import { chainProblems, exportedBlock, exportedTraffic, isVehicleCategory, trafficProblems, type ChainDesign, type ExportedCapacity, type ExportedTraffic } from "./traffic.ts";
 import { BUILDING_TRAFFIC } from "./trafficTable.ts";
@@ -480,7 +480,12 @@ export function exportMeta(designs: readonly ProceduralDesign[]): ExportMeta {
     checkDesignSounds(d, false);
   }
   checkTraffic(designs, SKYSCRAPER_CATALOG);
-  return { note: NOTE, count: designs.length, buildings: designs.map((d) => withTokenPrice(withTraffic(withCityUse(metaEntry(d, d.catalog ?? SKYSCRAPER_CATALOG), d)), null)) };
+  // a building's catalog family is the factory's: the game reads its city facts (`game.city`), never a pool
+  const forGame = (e: MetaEntry): MetaEntry => {
+    const { group: _family, ...rest } = e;
+    return rest as MetaEntry;
+  };
+  return { note: NOTE, count: designs.length, buildings: designs.map((d) => forGame(withTokenPrice(withTraffic(withCityUse(metaEntry(d, d.catalog ?? SKYSCRAPER_CATALOG), d)), null))) };
 }
 
 /** A design's passengers-and-cargo table entry (trafficTable.ts or capacityTable.ts), by its exported id. */
@@ -561,7 +566,9 @@ export function withCityUse(entry: MetaEntry, design: ProceduralDesign): MetaEnt
   const { city: _declared, helipad: _pad, ...rest } = entry.game ?? {};
   // a declared helipad, measured on the model (docs/models/game-properties.md, "Helipads")
   const helipad = design.game?.helipad ? measureHelipad(design, design.game.helipad) : null;
-  const game: ExportedGame = { ...rest, ...(city ? { city } : {}), ...(helipad ? { helipad } : {}) };
+  // a landmark's suggested city style (cityVariants.ts LANDMARK_STYLES)
+  const plaza = rest.plaza ? { ...rest.plaza, style: landmarkStyle(design.id, rest.plaza) } : undefined;
+  const game: ExportedGame = { ...rest, ...(plaza ? { plaza } : {}), ...(city ? { city } : {}), ...(helipad ? { helipad } : {}) };
   const { game: _old, ...base } = entry;
   return Object.keys(game).length ? { ...base, game } : base;
 }

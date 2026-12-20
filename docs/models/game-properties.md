@@ -84,7 +84,7 @@ variants: [
 
 A building sets `game` only for its placement rules, in the webapp's shapes:
 
-- **`plaza`** (`PlazaUse`): which city types' main square it may stand on, which layouts, and how the square fits it.
+- **`plaza`** (`PlazaUse`): which city types' main square it may stand on, which layouts, and how the square fits it. The export adds `style`: the city style ([sets.md](sets.md), "City styles") a city founded round it suggests - `LANDMARK_STYLES` names the modern and garden ones, a village-only landmark suggests `rural`, the rest `historic`.
 - **`block`** (`BlockShape`): the rectangles of its plan that block rails and roads, as fractions of the plan. Examples are the Eiffel Tower's four legs and the wind turbine's mast.
 - **`sounds`** (exported): its `bell`, for the churches, cathedrals and bell towers, from `generator/soundTable.ts` ([sounds.md](sounds.md#bells)).
 - **`helipad`** (`HelipadDecl`): the pad a helicopter can stop at, declared by the design and measured by the export ([below](#helipads)).
@@ -131,24 +131,26 @@ refusals.
 What the game's cities may stand of a building is the factory's
 (`generator/cityVariants.ts`), exported on every building a city builds as `game.city`:
 
+- its **city facts**, which a block type's hosts select it by ([sets.md](sets.md), "Block
+  types"): `use` (`USES`: house, shop, office, industry, civic, landmark, decor), `style`
+  (`STYLES`: rural, historic, classic, modern, socialist), free `tags` (`cottage`, `burgher`,
+  `grand`, `panel`, `tower`, ...) and `corner: true` on a building made for a block's corner;
 - `variants`: its **shape** variants, every combination of the parameters a city may vary
-  (its pool family's `FAMILY_VARY` - storeys and width for the commercial streets, size for
-  a skyscraper - or the design's own `DESIGN_VARY`, limited by `FAMILY_VALUES`), each with its
-  non-default `params`, its measured `size` (x, y, z at scale 1: the game sizes a lot from it
-  without building anything) and its height `band` (`HEIGHT_TAGS`: storeys 1-2 low, 3-4 mid,
-  5 and up tall; a skyscraper's size);
+  (limited to the values allowed), each with its non-default `params`, its measured `size` (x, y,
+  z at scale 1: the game sizes a lot from it without building anything) and its `height` in
+  metres (the size's y over `STUDS_PER_METRE`, 1.5);
 - `colours`: its **colour** parameters (the design's `finishParams`, which change no extent),
   every value with the named palettes it belongs to (`COLOUR_TAGS`: a red roof is warm and
   brick); a value tagged with none (an `original` finish) is neutral in every palette;
 - `party`: the sides it can draw as a blank **party wall** (below).
 
-A city samples the colours freely under its block's colour scheme and picks shapes under its
-height band (sets.md, "Block types"). A building in a city pool (its catalog `group`) gets its
-family's defaults, so a new design in a pool family appears in cities with no further line; one
-too wide for any city lot at its placed scale opts out in `NOT_IN_CITIES` (it stays placeable by
-hand). `test/cityVariants.test.ts` holds every variant the old fixed presets built
-(`test/fixtures/city-presets-baseline.json`) reachable as a shape and a colour, the sizes to the
-build, and every colour value tagged.
+`CITY_FAMILIES` holds the facts and varied parameters per catalog family, so a new design in a
+family appears in cities with no further line; `DESIGN_CITY` gives a design its own. The catalog
+family (`group`) is the factory's authoring shorthand and the site's: the game's building meta
+does not carry it. A design too wide for any city lot at its placed scale opts out in
+`NOT_IN_CITIES` (it stays placeable by hand). `test/cityVariants.test.ts` holds every variant
+the old fixed presets built (`test/fixtures/city-presets-baseline.json`) reachable as a shape
+and a colour, the facts known, the sizes and heights to the build, and every colour value tagged.
 
 ### Party walls
 

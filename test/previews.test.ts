@@ -14,9 +14,17 @@ const CATEGORY: Partial<Record<SetName, string>> = {
   blockType: "City blocks", catenaryStyle: "Props",
 };
 
+// Sets that draw nothing of their own, so no page: a city style only weights the
+// block types and buildings a city stands (generator/sets/cityStyle.ts).
+const NO_PAGE: ReadonlySet<SetName> = new Set(["cityStyle"]);
+
 describe("the preview designs", () => {
   it("give every type of every set one page in its category, bound to the type", () => {
     for (const def of SETS) {
+      if (NO_PAGE.has(def.set)) {
+        expect(PREVIEW_DESIGNS.filter((d) => def.types.some((t) => d.bound === t.id && d.catalog?.group === def.set)), def.set).toEqual([]);
+        continue;
+      }
       const category = CATEGORY[def.set];
       expect(category, def.set).toBeDefined();
       for (const t of def.types) {

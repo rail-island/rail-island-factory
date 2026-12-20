@@ -5,6 +5,7 @@
 // change redraws. Node-only; never bundled.
 
 import * as blockType from "./blockType.ts";
+import * as cityStyle from "./cityStyle.ts";
 import * as busStop from "./busStop.ts";
 import * as cableCarStation from "./cableCarStation.ts";
 import * as port from "./port.ts";
@@ -66,13 +67,13 @@ function pinRandom(seed: number): () => number {
 function recordFill(spacing: string): unknown {
   const colours = [{ name: "walls", values: [{ value: "rose", palettes: ["pastel", "warm"] }, { value: "charcoal", palettes: ["stone"] }, { value: "plain", palettes: [] }] }];
   const list: blockType.FillCandidate[] = [
-    { key: "narrow", group: "commercial", w: 8.1, d: 8, band: "low", party: ["left", "right", "back"], colours },
-    { key: "wide", group: "commercial", w: 13.5, d: 9, band: "mid", party: ["left", "right"], colours },
-    { key: "tall", group: "comm_classic", w: 10.55, d: 9.6, band: "tall", colours },
+    { key: "narrow", model: "shop-a", use: "shop", style: "modern", w: 8.1, d: 8, height: 6, party: ["left", "right", "back"], colours },
+    { key: "narrow-3", model: "shop-a", use: "shop", style: "modern", w: 8.1, d: 8, height: 9, party: ["left", "right", "back"], colours },
+    { key: "wide", model: "shop-b", use: "shop", style: "modern", w: 13.5, d: 9, height: 11, party: ["left", "right"], colours },
+    { key: "tall", model: "town-c", use: "shop", style: "classic", w: 10.55, d: 9.6, height: 15, colours },
   ];
-  const pools = new Map([["commercial", list.slice(0, 2)], ["comm_classic", list.slice(2)]]);
   return blockType.fillRun({ length: 96, depthLimit: 24 }, {
-    typeId: "street", params: { spacing, colour: "pastel", height: "mixed" }, pools, density: 0.8, random: pinRandom(11), retryStep: 4,
+    typeId: "street", params: { spacing, palette: "pastel", heightMin: 5, heightMax: 16 }, candidates: list, density: 0.8, random: pinRandom(11), retryStep: 4,
     keyOf: (c, v) => `${c.key}|${v.walls ?? ""}`,
   }, (at) => (at > 40 && at < 44 ? { skipTo: 46, party: true } : at < 70 || at > 80)).map((p) => ({ at: p.at, key: p.key }));
 }
@@ -160,6 +161,10 @@ export function setPinCases(): Record<string, PinCase[]> {
         name: `tram_pole.${name}`,
         build: () => catenaryStyle.pole("tram_pole", { offset, offsets: [...offsets], groundY: 10, trackYs: offsets.map((o) => 10.2 + o * 0.01), wireLift: 7.7, deck, deckRise: 0.67, wire: 0.08 }),
       })),
+    ],
+    cityStyle: [
+      { name: "types", build: () => cityStyle.TYPE_META },
+      { name: "scales", build: () => Object.keys(cityStyle.TYPE_META).map((id) => ["village", "town", "city"].map((size) => [cityStyle.heightScale(id, size, 0.5), cityStyle.densityOffset(id, size, -0.5), cityStyle.eraOf(id, 0.3)])) },
     ],
     cityWall: [
       { name: "types", build: () => cityWall.TYPE_META },
