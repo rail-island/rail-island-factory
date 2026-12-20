@@ -17,6 +17,7 @@ import type { Vec3 } from "./meshCore.ts";
 import { arc, block, plate } from "./vehicleParts.ts";
 import { LOAD_PALETTE } from "./loadKit.ts";
 import { itemLoadPart, loadPart, type Step } from "./loadPart.ts";
+import type { BodyPlace } from "./truckBodies.ts";
 
 // ---------------------------------------------------------------------------
 // the spec
@@ -93,6 +94,88 @@ export interface CabSpec {
   deck?: { y: number; to: number };
   /** A van's corrugated sides: the ribs' pitch. */
   ribs?: number;
+  /**
+   * A van's own shell, drawn in place of the kit's `vanCab` (the Iveco Daily's,
+   * ivecoDaily.ts): it draws the whole cab or van body, its face and its tail;
+   * the chassis then draws no van tail of its own.
+   */
+  dailyShell?: (k: Kit, c: CabSpec, p: CabPlace, rearAxle: number | null) => CabResult;
+  /**
+   * A van drawn by its own shell builder instead of the kit's `vanCab` (the Ford
+   * Transit Mk1, fordTransitMk1.ts): it gets the same place and returns the same
+   * result; set `drewOwnBody` on the result when it draws its arches and tail itself.
+   */
+  transitShell?: (k: Kit, c: CabSpec, p: CabPlace, rearAxle: number | null) => CabResult;
+  /** A van drawn by its own shell instead of the kit's generic van (typeHVan.ts: the Citroen Type H). */
+  typeHShell?: boolean;
+  /**
+   * A design's own cab face (a cab-over only): when set, the kit draws the shell, the
+   * windscreen, the sides, steps, fenders and the roof equipment, and calls this in place
+   * of its grille, head lamps, bumper, sun visor and mirrors (the Volvo FH16's face).
+   */
+  ownFace?: (k: Kit, at: OwnFaceAt) => void;
+  /** The Mack Granite's own hood, face, flares, day cab and under-cab fittings (truckGranite.ts graniteCab) instead of the kit's hood cab. */
+  granite?: boolean;
+  /**
+   * A cab-over whose face the design draws itself (a maker's grille, lamps and
+   * bumper): the kit then draws no grille, head lamps, bumper or sun visor and
+   * calls this last, inside the truck's part, with the cab's shell and place.
+   */
+  caboverFace?: (k: Kit, f: CaboverFace) => void;
+  /** false: a long cab-over without the sleeper's rear quarter window (the kit draws one by default). */
+  quarterWindow?: boolean;
+  /**
+   * A design's own cab drawer, used instead of the kind's (caboverCab, hoodCab, ...):
+   * a design whose face the kind cannot express (the Peterbilt 379's grille shell,
+   * fenders and lamp housings, peterbilt379.ts; the Kenworth C500's square hood and
+   * fenders, kenworthC500.ts; the Kenworth W900's long hood, kenworthW900.ts); it returns
+   * what the kit's cab would, and the kind still names it for the fleet's features.
+   * Unset for every other design.
+   */
+  cabDrawer?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
+}
+
+/** What a cab-over's own face (CabSpec.ownFace) is drawn on: the shell's levels and where it stands. */
+export interface OwnFaceAt {
+  levels: readonly Level[];
+  /** The shell's front at its bottom, its back wall, its bottom, its half width and centre line. */
+  xF: number;
+  x0: number;
+  bottom: number;
+  hw: number;
+  zc: number;
+  /** The front axle and the wheels' sweep (the kit's cab placement). */
+  place: CabPlace;
+}
+
+/** Where a design's own fittings (TruckSpec.ownFittings) go: a unit of the chain, the truck's cab, its gear. */
+export interface OwnFittingsAt {
+  /** x of the unit's u = 0, its rear end's x, its hinge. */
+  ox: number;
+  rear: number;
+  pivot: Vec3;
+  /** The truck's cab as drawn (on a trailer: the same, for reference). */
+  cab: CabResult;
+  /** The unit's tyre radius and the outer tyre faces' half track. */
+  r: number;
+  zo: number;
+  trailer?: TrailerSpec;
+}
+
+/** What a design's own cab-over face (`CabSpec.caboverFace`) is drawn against. */
+export interface CaboverFace {
+  /** The shell's levels, bottom to top. */
+  L: Level[];
+  /** The shell's front at its bottom, its back wall, its half width, its bottom, its centre line. */
+  xF: number;
+  x0: number;
+  hw: number;
+  bottom: number;
+  zc: number;
+  /** The front axle and the wheels. */
+  place: CabPlace;
+  /** The radius the steered front tyre sweeps (sweepR). */
+  R: number;
 }
 
 export interface AxleSpec {
@@ -126,6 +209,8 @@ export interface ChassisSpec {
   hitch?: number;
   /** Wheel discs' style: plain steel, spoked (an early truck), lite (no hub, fewer sides: a road train's trailers). */
   wheels?: "disc" | "spoke" | "lite";
+  /** No flat mudguard blades over the rear axles (a US dump truck's bare tandem; its mud flaps hang behind). */
+  noRearBlades?: boolean;
 }
 
 export type BodyKind =
@@ -142,10 +227,25 @@ export interface BodySpec {
   floor: number;
   top: number;
   hw?: number;
-  /** What it carries: cars on a car carrier, an excavator on a low loader, gravel (the bulk heaps) in a tipper, nothing; unset, a flatbed carries lumber and cement (docs/models/loads.md). */
-  load?: "cars" | "machine" | "gravel" | "none";
+  /**
+   * What it carries: cars on a car carrier, an excavator on a low loader, gravel (the bulk heaps) in a tipper,
+   * the flat loads on a low loader (`flat`: the excavator as goods, logs, steel tubes, lumber and cement, each a
+   * hidden load part), nothing; unset, a flatbed carries lumber, cement, logs, steel tubes and crates (docs/models/loads.md).
+   */
+  load?: "cars" | "machine" | "gravel" | "flat" | "none";
   /** A tank's cross-section: round, or elliptical (wider than tall). */
   round?: boolean;
+  /**
+   * A tipper drawn as a US dump body (truckGranite.ts usDumpBin): a smooth bin with a rounded lower
+   * edge, the cab protector's top and how far it reaches forward of the headboard, tarp arms and roll.
+   */
+  usDumpBin?: { shieldTop: number; shieldReach: number; tarp?: boolean };
+  /**
+   * A design's own body drawing in place of the kit's body of `kind` (the Kenworth W900's
+   * US dry van and petroleum tank, kenworthW900.ts); `kind` still says what it is to the
+   * rest of the kit (the trailer's swing, its cargo). Unset, the kit draws the body of `kind`.
+   */
+  bespokeBody?: (k: Kit, b: BodySpec, p: BodyPlace) => void;
 }
 
 /**
@@ -173,6 +273,32 @@ export interface TrailerSpec {
   /** The landing gear, metres back of the front (a semi). */
   legs?: number;
   wheels?: ChassisSpec["wheels"];
+  /**
+   * A body the design draws itself in place of the kit's `body.kind` (a maker's
+   * tank or curtainsider); the kit still draws the trailer's underframe, landing
+   * gear, axles, mudguards, guards and rear end.
+   */
+  trailerOwnBody?: (k: Kit, b: BodySpec, p: TrailerBodyPlace) => void;
+  /**
+   * A design's own extra trailer detail, drawn last in the trailer's part (a US
+   * flatbed's tapered main beams, a dry van's posts; peterbilt379.ts). Unset for every other design.
+   */
+  trailerExtras?: (k: Kit, t: TrailerSpec, at: { ox: number; rear: number; frameTop: number }) => void;
+  /** A semi-trailer without the kit's side guards between its landing gear and axles (false); drawn by default. */
+  sideGuards?: boolean;
+}
+
+/** Where a trailer's own body (`TrailerSpec.trailerOwnBody`) stands. */
+export interface TrailerBodyPlace {
+  /** x of the trailer's front (u 0) and of its rear. */
+  ox: number;
+  rear: number;
+  /** The underframe's top (a semi's: 1 cm above the fifth wheel). */
+  frame: number;
+  /** The tyres' radius and width, the axles' x. */
+  wheel: number;
+  tyre: number;
+  axles: number[];
 }
 
 export interface TruckSpec {
@@ -186,7 +312,37 @@ export interface TruckSpec {
   bendDeg?: number;
   /** Decoration: a dekotora's lights and chrome, a painted truck's panels and crown. */
   art?: "dekotora" | "jingle" | "painted";
+  /**
+   * A design that draws its own cab with the kit's primitives (the Volvo FMX's face): used in
+   * place of the kit's cab of `cab.kind`, in the truck's part, before the chassis.
+   */
+  ownCab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
+  /**
+   * A design that draws its own truck body (the Volvo FMX's bin, its tank and battery box): used in
+   * place of the kit's body of `body.kind`, which still names what it carries.
+   */
+  ownBody?: (k: Kit, b: BodySpec, p: OwnBodyPlace) => void;
+  /**
+   * A design's own drawing from its photographs (a detail pass): `cab` draws the
+   * cab instead of the kit's cab of its kind; `trailer` adds to each trailer's
+   * part after the kit has drawn it. Unset, the kit draws everything.
+   */
+  photoDraw?: {
+    cab?: (k: Kit, c: CabSpec, p: CabPlace) => CabResult;
+    trailer?: (k: Kit, t: TrailerSpec, at: PhotoTrailerPlace) => void;
+  };
+  /**
+   * A design's own fittings, drawn after the kit's in the unit's part: on the truck
+   * (`truck`, after its chassis and body) and on each trailer (`trailer`, after it).
+   */
+  ownFittings?: { truck?: (k: Kit, at: OwnFittingsAt) => void; trailer?: (k: Kit, at: OwnFittingsAt) => void };
 }
+
+/** Where a trailer stands, for a design's own trailer drawing: its front's and rear's x, its frame's top, its hinge. */
+export interface PhotoTrailerPlace { ox: number; rear: number; frameTop: number; pivot: Vec3 }
+
+/** Where a design's own body sits: its unit's x frame, the frame's top, the cab's back and top. */
+export interface OwnBodyPlace { ox: number; frame: number; cabBack: number; cabTop: number; nose: number }
 
 // ---------------------------------------------------------------------------
 // the palette
@@ -488,10 +644,12 @@ export interface CabResult {
   steps: number;
   /** The x of the roof's front edge (a painted truck's crown stands there). */
   roof: number;
+  /** A van's own shell (`CabSpec.transitShell`) drew its wheel arches and its tail: the chassis adds no mudguards and no tail. */
+  drewOwnBody?: boolean;
 }
 
 /** The bumper: its depth and the lamps' height range on its face. */
-function bumper(k: Kit, x: number, hw: number, y0: number, y1: number, depth = 0.22, lamps = true, mat = "bumper", clear = -1e9): void {
+export function bumper(k: Kit, x: number, hw: number, y0: number, y1: number, depth = 0.22, lamps = true, mat = "bumper", clear = -1e9): void {
   // never back into the front wheel's sweep: a short front overhang gets a thinner bumper
   const d = Math.min(depth, x - clear);
   if (d < 0.04) return;
@@ -504,7 +662,7 @@ function bumper(k: Kit, x: number, hw: number, y0: number, y1: number, depth = 0
 }
 
 /** Head lamps on a plane facing +x at xs: rectangles or round pairs either side at height y0..y1, centred |z| = zc. */
-function headLamps(k: Kit, kind: CabSpec["lamps"], xs: number, zc: number, y0: number, y1: number, w = 0.3, zoff = 0): void {
+export function headLamps(k: Kit, kind: CabSpec["lamps"], xs: number, zc: number, y0: number, y1: number, w = 0.3, zoff = 0): void {
   for (const s of [-1, 1]) {
     const z = zoff + s * zc;
     if (kind === "round") {
@@ -518,7 +676,7 @@ function headLamps(k: Kit, kind: CabSpec["lamps"], xs: number, zc: number, y0: n
 }
 
 /** A grille on a shell's front band: the panel and its slats. */
-function grille(k: Kit, style: CabSpec["grille"], levels: readonly Level[], half: number, y0: number, y1: number, zc = 0): void {
+export function grille(k: Kit, style: CabSpec["grille"], levels: readonly Level[], half: number, y0: number, y1: number, zc = 0): void {
   if (style === "none") return;
   const mat = style === "chrome" ? "chrome" : "grille";
   frontPanel(k, mat, levels, span(half, y0, y1, zc), 0.012);
@@ -537,7 +695,7 @@ function grille(k: Kit, style: CabSpec["grille"], levels: readonly Level[], half
 }
 
 /** Mirrors at the A-pillars, x their arm's foot, y their head's centre. */
-function mirrors(k: Kit, style: CabSpec["mirrors"], x: number, y: number, hw: number, zc = 0): void {
+export function mirrors(k: Kit, style: CabSpec["mirrors"], x: number, y: number, hw: number, zc = 0): void {
   for (const s of [-1, 1]) {
     const z0 = zc + s * hw;
     if (style === "camera") {
@@ -577,7 +735,7 @@ function rearAngle(p: CabPlace, r: number, a1: number): number {
 export const ord = (a: number, b: number): [number, number] => (a < b ? [a, b] : [b, a]);
 
 /** The levels of a cab box: an upright lower front, the raked windscreen, a roof edge rounded in. */
-function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.03): Level[] {
+export function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.03): Level[] {
   const hw = c.width / 2;
   const rf = c.corner ?? 0.16;
   const [s0, s1] = c.screen;
@@ -603,7 +761,7 @@ function cabLevels(c: CabSpec, xF: number, x0: number, bottom: number, lean = 0.
 }
 
 /** The glazing and doors of a cab's sides: the side windows and door seams between x0 and the A-pillar. */
-function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: number): void {
+export function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: number): void {
   const [s0, s1] = c.screen;
   const wy0 = s0 + 0.02;
   const wy1 = s1 - 0.05;
@@ -623,7 +781,7 @@ function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: numbe
       // the door's rear seam, down to the cab's bottom
       sidePanelOn(k, "seam", L, s, [[xb - 0.06, L[0]!.y + 0.08], [xb - 0.045, L[0]!.y + 0.08], [xb - 0.045, wy1], [xb - 0.06, wy1]], zc, 0.006, 0.02);
     }
-    if (c.sleeper === undefined && len > 1.9 && !c.crew) {
+    if (c.sleeper === undefined && len > 1.9 && !c.crew && c.quarterWindow !== false) {
       // a sleeper cab's rear quarter window
       sidePanelOn(k, "glass", L, s, [[x0 + 0.15, wy0 + 0.1], [x0 + 0.45, wy0 + 0.1], [x0 + 0.45, wy1 - 0.05], [x0 + 0.15, wy1 - 0.05]], zc);
     }
@@ -631,7 +789,7 @@ function cabSides(k: Kit, c: CabSpec, L: readonly Level[], x0: number, zc: numbe
 }
 
 /** The windscreen and, split or whole, its frame. */
-function windscreen(k: Kit, c: CabSpec, L: readonly Level[], half: number, zc: number): void {
+export function windscreen(k: Kit, c: CabSpec, L: readonly Level[], half: number, zc: number): void {
   const [s0, s1] = c.screen;
   const y0 = s0 + 0.03;
   const y1 = s1 - 0.03;
@@ -643,7 +801,7 @@ function windscreen(k: Kit, c: CabSpec, L: readonly Level[], half: number, zc: n
 }
 
 /** Roof equipment: a deflector, a beacon or light bar, clearance lamps. */
-function roofKit(k: Kit, c: CabSpec, L: readonly Level[], zc: number): void {
+export function roofKit(k: Kit, c: CabSpec, L: readonly Level[], zc: number): void {
   const top = L[L.length - 1]!;
   const hw = top.hw;
   if (c.deflector && c.deflector > top.y + 0.1) {
@@ -711,16 +869,19 @@ export function caboverCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
     windscreen(k, c, L, half, zc);
     cabSides(k, c, L, x0, zc);
   }
-  // the grille and the head lamps in the lower front
+  // the grille and the head lamps in the lower front (unless the design draws its own face)
   const gy0 = bottom + 0.12;
   const gy1 = c.screen[0] - 0.1;
-  if (gy1 > gy0 + 0.08) grille(k, c.grille, L, Math.min(0.75, hw * 0.6), gy0, gy1, zc);
-  const ly0 = low ? c.floor + 0.25 : Math.max(bottom - 0.55, 0.45);
-  // the bumper below (or on) the shell's bottom, its lamps
-  const by1 = low ? c.floor + 0.42 : bottom + 0.02;
-  bumper(k, xF + 0.05, hw - 0.03, Math.max(0.3, by1 - 0.5), by1, 0.3, true, "bumper", p.wheelX + R + 0.02);
-  headLamps(k, c.lamps, xF + 0.05, hw - 0.32, ly0, ly0 + 0.2, 0.36, zc);
-  if (c.visor && L.length > 3) frontPanel(k, "cab", L, span(half + 0.02, c.screen[1] + 0.02, Math.min(c.screen[1] + 0.2, L[3]!.y - 0.01), zc), 0.06, 0.06);
+  if (c.ownFace) c.ownFace(k, { levels: L, xF, x0, bottom, hw, zc, place: p });
+  else if (!c.caboverFace) {
+    if (gy1 > gy0 + 0.08) grille(k, c.grille, L, Math.min(0.75, hw * 0.6), gy0, gy1, zc);
+    const ly0 = low ? c.floor + 0.25 : Math.max(bottom - 0.55, 0.45);
+    // the bumper below (or on) the shell's bottom, its lamps
+    const by1 = low ? c.floor + 0.42 : bottom + 0.02;
+    bumper(k, xF + 0.05, hw - 0.03, Math.max(0.3, by1 - 0.5), by1, 0.3, true, "bumper", p.wheelX + R + 0.02);
+    headLamps(k, c.lamps, xF + 0.05, hw - 0.32, ly0, ly0 + 0.2, 0.36, zc);
+    if (c.visor && L.length > 3) frontPanel(k, "cab", L, span(half + 0.02, c.screen[1] + 0.02, Math.min(c.screen[1] + 0.2, L[3]!.y - 0.01), zc), 0.06, 0.06);
+  }
   // the steps behind the front wheel, under the door, and the mudguard round the wheel below the cab
   let steps = x0;
   if (!low) {
@@ -734,8 +895,9 @@ export function caboverCab(k: Kit, c: CabSpec, p: CabPlace): CabResult {
       if (Math.min(a1, rearAngle(p, R + 0.04, a1)) - a0 > 8) fender(k, "trim", p.wheelX, ay, R, R + 0.04, a0, Math.min(a1, rearAngle(p, R + 0.04, a1)), ...ord(zc + s * (hw - 0.4), zc + s * (hw - 0.06)));
     }
   }
-  mirrors(k, c.mirrors, at(L, c.screen[1], (l) => l.xf) - 0.2, (c.screen[0] + c.screen[1]) / 2, hw, zc);
+  if (!c.ownFace) mirrors(k, c.mirrors, at(L, c.screen[1], (l) => l.xf) - 0.2, (c.screen[0] + c.screen[1]) / 2, hw, zc);
   roofKit(k, c, L, zc);
+  if (c.caboverFace) c.caboverFace(k, { L, xF, x0, hw, bottom, zc, place: p, R });
   return { back: x0, top: L[L.length - 1]!.y, hw, front: xF, steps, roof: L[L.length - 1]!.xf };
 }
 

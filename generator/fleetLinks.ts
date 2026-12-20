@@ -344,6 +344,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-citroen-h-van": [
     { title: "Wikipedia: Citro\u00ebn H Van", url: "https://en.wikipedia.org/wiki/Citro%C3%ABn_H_Van" },
     { title: "Wikimedia Commons: CitroenHYInt.jpg", url: "https://commons.wikimedia.org/wiki/File:CitroenHYInt.jpg" },
+    { title: "Wikimedia Commons: Citro\u00ebn Typ H 1981 grey vl TCE.jpg", url: "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Typ_H_1981_grey_vl_TCE.jpg" },
+    { title: "Wikimedia Commons: Citro\u00ebn HY72 (1973) - Flickr - FaceMePLS.jpg", url: "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_HY72_(1973)_-_Flickr_-_FaceMePLS.jpg" },
+    { title: "Wikimedia Commons: Citroen H Van 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_H_Van_2.jpg" },
+    { title: "Wikimedia Commons: Citroen H Van 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_H_Van_1.jpg" },
+    { title: "Wikimedia Commons: 20120701 Citro\u00ebn HY trasera.jpg", url: "https://commons.wikimedia.org/wiki/File:20120701_Citro%C3%ABn_HY_trasera.jpg" },
   ],
   "proc-vehicle-cobus-3000": [
     { title: "Wikipedia: Cobus Industries", url: "https://en.wikipedia.org/wiki/Cobus_Industries" },
@@ -574,6 +579,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-ford-transit-mk1": [
     { title: "Wikimedia Commons: Ford Transit (Mk1) (24670303502).jpg", url: "https://commons.wikimedia.org/wiki/File:Ford_Transit_(Mk1)_(24670303502).jpg" },
+    { title: "Wikimedia Commons: Ford Transit 1973.JPG", url: "https://commons.wikimedia.org/wiki/File:Ford_Transit_1973.JPG" },
+    { title: "Wikimedia Commons: 1966 Ford Transit Camper 1.7 Front.jpg", url: "https://commons.wikimedia.org/wiki/File:1966_Ford_Transit_Camper_1.7_Front.jpg" },
+    { title: "Wikimedia Commons: 1966 Ford Transit Camper 1.7 Rear.jpg", url: "https://commons.wikimedia.org/wiki/File:1966_Ford_Transit_Camper_1.7_Rear.jpg" },
   ],
   "proc-vehicle-ford-trimotor": [
     { title: "Wikipedia: Ford Trimotor", url: "https://en.wikipedia.org/wiki/Ford_Trimotor" },
@@ -785,10 +793,23 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-iveco-daily": [
     { title: "Wikipedia: Iveco Daily", url: "https://en.wikipedia.org/wiki/Iveco_Daily" },
     { title: "Wikimedia Commons: 2014 Iveco Daily 35 S13 MWB 2.3.jpg", url: "https://commons.wikimedia.org/wiki/File:2014_Iveco_Daily_35_S13_MWB_2.3.jpg" },
+    { title: "Wikimedia Commons: Iveco Daily Mk6.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Daily_Mk6.jpg" },
+    { title: "Wikimedia Commons: 2020 Iveco Daily Hi-Matic 2.3 Rear.jpg", url: "https://commons.wikimedia.org/wiki/File:2020_Iveco_Daily_Hi-Matic_2.3_Rear.jpg" },
+    { title: "Wikimedia Commons: Iveco Daily 35-150, Gliwice 2017.06.25.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Daily_35-150,_Gliwice_2017.06.25.jpg" },
   ],
   "proc-vehicle-iveco-s-way": [
     { title: "Wikipedia: Iveco S-Way", url: "https://en.wikipedia.org/wiki/Iveco_S-Way" },
     { title: "Wikimedia Commons: 2019 Iveco S-Way in Madrid.jpg", url: "https://commons.wikimedia.org/wiki/File:2019_Iveco_S-Way_in_Madrid.jpg" },
+    { title: "Wikimedia Commons: IVECO S-WAY zugeschnitten.jpg", url: "https://commons.wikimedia.org/wiki/File:IVECO_S-WAY_zugeschnitten.jpg" },
+    { title: "Wikimedia Commons: IVECO S-Way NP Lastwagen bei Edeka (2024).jpg", url: "https://commons.wikimedia.org/wiki/File:IVECO_S-Way_NP_Lastwagen_bei_Edeka_(2024).jpg" },
+    { title: "Wikimedia Commons: Iveco S-Way en Vilanova de Arousa.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_S-Way_en_Vilanova_de_Arousa.jpg" },
+    { title: "Wikimedia Commons: EDEKA IVECO S-Way LNG 450 (2026).jpg", url: "https://commons.wikimedia.org/wiki/File:EDEKA_IVECO_S-Way_LNG_450_(2026).jpg" },
+    { title: "Wikimedia Commons: Iveco S-Way (IMG 20220721 161155).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_S-Way_(IMG_20220721_161155).jpg" },
+    { title: "Wikimedia Commons: Nufam 2023, Rheinstetten (P1130498).jpg", url: "https://commons.wikimedia.org/wiki/File:Nufam_2023,_Rheinstetten_(P1130498).jpg" },
+    { title: "Wikimedia Commons: Iveco S-Way Prototype 2019 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_S-Way_Prototype_2019_2.jpg" },
+    { title: "Wikimedia Commons: Gefahrguttransport Düsenkraftstoff 30 1863, 1.jpeg", url: "https://commons.wikimedia.org/wiki/File:Gefahrguttransport_D%C3%BCsenkraftstoff_30_1863,_1.jpeg" },
+    { title: "Wikimedia Commons: Camion citerne à Pforzheim.jpg", url: "https://commons.wikimedia.org/wiki/File:Camion_citerne_%C3%A0_Pforzheim.jpg" },
+    { title: "Wikimedia Commons: Stokota ППЦ для светлых нефтепродуктов.JPG", url: "https://commons.wikimedia.org/wiki/File:Stokota_%D0%9F%D0%9F%D0%A6_%D0%B4%D0%BB%D1%8F_%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D1%8B%D1%85_%D0%BD%D0%B5%D1%84%D1%82%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.JPG" },
   ],
   "proc-vehicle-iveco-turbostar": [
     { title: "Wikimedia Commons: Iveco TurboStar 190-38 1994 (9630433709).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_TurboStar_190-38_1994_(9630433709).jpg" },
@@ -824,6 +845,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Suzuki Carry 405.JPG", url: "https://commons.wikimedia.org/wiki/File:Suzuki_Carry_405.JPG" },
   ],
   "proc-vehicle-kenworth-c500-log": [
+    { title: "Wikimedia Commons: Kenworth C500 Cement Mixer Truck.jpg", url: "https://commons.wikimedia.org/wiki/File:Kenworth_C500_Cement_Mixer_Truck.jpg" },
+    { title: "Wikimedia Commons: Oil truck 006 - Arnegard North Dakota - 2013-07-07 (9309110699).jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_truck_006_-_Arnegard_North_Dakota_-_2013-07-07_(9309110699).jpg" },
+    { title: "Wikimedia Commons: Abandoned truck shows a hard life 2010 - panoramio.jpg", url: "https://commons.wikimedia.org/wiki/File:Abandoned_truck_shows_a_hard_life_2010_-_panoramio.jpg" },
+    { title: "Wikimedia Commons: Logging truck on the new bridge (52113403039).jpg", url: "https://commons.wikimedia.org/wiki/File:Logging_truck_on_the_new_bridge_(52113403039).jpg" },
     { title: "Wikimedia Commons: B double logging truck in Australia.jpg", url: "https://commons.wikimedia.org/wiki/File:B_double_logging_truck_in_Australia.jpg" },
   ],
   "proc-vehicle-kenworth-k100": [
@@ -838,6 +863,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-kenworth-w900": [
     { title: "Wikipedia: Kenworth W900", url: "https://en.wikipedia.org/wiki/Kenworth_W900" },
     { title: "Wikimedia Commons: Haycock Petroleum Kenworth W900L tanker (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Haycock_Petroleum_Kenworth_W900L_tanker_(2).jpg" },
+    { title: "Wikimedia Commons: Kenworth W900 semi in red.jpg", url: "https://commons.wikimedia.org/wiki/File:Kenworth_W900_semi_in_red.jpg" },
+    { title: "Wikimedia Commons: Bakersfield, (CA) Truck Kenworth at Flying J Travel Plaza (4).jpg", url: "https://commons.wikimedia.org/wiki/File:Bakersfield,_(CA)_Truck_Kenworth_at_Flying_J_Travel_Plaza_(4).jpg" },
+    { title: "Wikimedia Commons: Kenworth W900 in pink and white (Garten Trucking, CT).jpg", url: "https://commons.wikimedia.org/wiki/File:Kenworth_W900_in_pink_and_white_(Garten_Trucking,_CT).jpg" },
+    { title: "Wikimedia Commons: Loves Freightliner tanker truck, southern Oklahoma.jpg", url: "https://commons.wikimedia.org/wiki/File:Loves_Freightliner_tanker_truck,_southern_Oklahoma.jpg" },
+    { title: "Wikimedia Commons: KenworthTruckRed.jpg", url: "https://commons.wikimedia.org/wiki/File:KenworthTruckRed.jpg" },
   ],
   "proc-vehicle-king-long-coach": [
     { title: "Wikipedia: King Long", url: "https://en.wikipedia.org/wiki/King_Long" },
@@ -947,6 +977,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-mack-granite-dump": [
     { title: "Wikimedia Commons: Mack CV 713 Granite 2007 (9193953079) (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Mack_CV_713_Granite_2007_(9193953079)_(cropped).jpg" },
+    { title: "Wikimedia Commons: Dump truck full of debris.jpg", url: "https://commons.wikimedia.org/wiki/File:Dump_truck_full_of_debris.jpg" },
+    { title: "Wikimedia Commons: NCDOT-Mack-dump-truck-20110706-5957557063.jpg", url: "https://commons.wikimedia.org/wiki/File:NCDOT-Mack-dump-truck-20110706-5957557063.jpg" },
+    { title: "Wikimedia Commons: MackDumpTruck.jpg", url: "https://commons.wikimedia.org/wiki/File:MackDumpTruck.jpg" },
+    { title: "Wikimedia Commons: Mack Granite.JPG", url: "https://commons.wikimedia.org/wiki/File:Mack_Granite.JPG" },
+    { title: "Wikimedia Commons: 2011 Mack GU813 Dump in Mack White, Front Left, 04-03-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:2011_Mack_GU813_Dump_in_Mack_White,_Front_Left,_04-03-2022.jpg" },
   ],
   "proc-vehicle-magirus-ladder": [
     { title: "Wikimedia Commons: DSC06050 DL, Iveco Magirus 160E30, Feuerwehr der Stadt Wien, Front Right, 2023-10.jpg", url: "https://commons.wikimedia.org/wiki/File:DSC06050_DL,_Iveco_Magirus_160E30,_Feuerwehr_der_Stadt_Wien,_Front_Right,_2023-10.jpg" },
@@ -1170,6 +1205,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-peterbilt-379": [
     { title: "Wikipedia: Peterbilt 379", url: "https://en.wikipedia.org/wiki/Peterbilt_379" },
     { title: "Wikimedia Commons: 2003 Peterbilt 379.jpeg", url: "https://commons.wikimedia.org/wiki/File:2003_Peterbilt_379.jpeg" },
+    { title: "Wikimedia Commons: 2000 Peterbilt 379.jpg", url: "https://commons.wikimedia.org/wiki/File:2000_Peterbilt_379.jpg" },
+    { title: "Wikimedia Commons: Green Peterbilt 379.jpg", url: "https://commons.wikimedia.org/wiki/File:Green_Peterbilt_379.jpg" },
+    { title: "Wikimedia Commons: 1993 Peterbilt 379 sleeper cab, 08-07-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:1993_Peterbilt_379_sleeper_cab,_08-07-2022.jpg" },
+    { title: "Wikimedia Commons: Flat bed trailer.jpg", url: "https://commons.wikimedia.org/wiki/File:Flat_bed_trailer.jpg" },
   ],
   "proc-vehicle-peterbilt-579": [
     { title: "Wikimedia Commons: U.S. NNSA Armored Peterbilt 579 hauling Safeguards Transporter.jpg", url: "https://commons.wikimedia.org/wiki/File:U.S._NNSA_Armored_Peterbilt_579_hauling_Safeguards_Transporter.jpg" },
@@ -2065,10 +2104,20 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Volvo FH", url: "https://en.wikipedia.org/wiki/Volvo_FH" },
     { title: "Wikimedia Commons: Volvo FH16 750 mit Saugbaggeraufbau.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_750_mit_Saugbaggeraufbau.jpg" },
     { title: "Wikimedia Commons: Volvo FH16 tow truck, Nufam 2023, Rheinstetten (P1130808).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_tow_truck,_Nufam_2023,_Rheinstetten_(P1130808).jpg" },
+    { title: "Wikimedia Commons: Volvo FH16 (2024).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_(2024).jpg" },
+    { title: "Wikimedia Commons: Volvo FH16 780 Euro6 IAA Transportation 2024 (DSC03967).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_780_Euro6_IAA_Transportation_2024_(DSC03967).jpg" },
+    { title: "Wikimedia Commons: Sattel-Tieflader.jpg", url: "https://commons.wikimedia.org/wiki/File:Sattel-Tieflader.jpg" },
+    { title: "Wikimedia Commons: Volvo FH 460 Euro 6 Globetrotter Biotta.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH_460_Euro_6_Globetrotter_Biotta.jpg" },
+    { title: "Wikimedia Commons: Volvo FH12 Modell 1993 Volumen-Gardinenplsattelzug rot Plane hellgrau.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH12_Modell_1993_Volumen-Gardinenplsattelzug_rot_Plane_hellgrau.jpg" },
   ],
   "proc-vehicle-volvo-fmx-tipper": [
     { title: "Wikimedia Commons: Volvo FMX 420 Tipper.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_420_Tipper.jpg" },
     { title: "Wikimedia Commons: Mittlere Baureihe, Volvo FM und FMX Kipper.jpg", url: "https://commons.wikimedia.org/wiki/File:Mittlere_Baureihe,_Volvo_FM_und_FMX_Kipper.jpg" },
+    { title: "Wikimedia Commons: Volvo FMX 460 Hinterkipper 8x4. Spielvogel.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_460_Hinterkipper_8x4._Spielvogel.jpg" },
+    { title: "Wikimedia Commons: 20200507 Volvo FMX 420 8x4.jpg", url: "https://commons.wikimedia.org/wiki/File:20200507_Volvo_FMX_420_8x4.jpg" },
+    { title: "Wikimedia Commons: Volvo FMX (2. Gen.) Kipper.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_(2._Gen.)_Kipper.jpg" },
+    { title: "Wikimedia Commons: Blue Volvo FMX truck for gravel transport.jpg", url: "https://commons.wikimedia.org/wiki/File:Blue_Volvo_FMX_truck_for_gravel_transport.jpg" },
+    { title: "Wikimedia Commons: Volvo FMX 10x4 dump truck 2014. Spielvogel 2.JPG", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_10x4_dump_truck_2014._Spielvogel_2.JPG" },
   ],
   "proc-vehicle-volvo-vnl": [
     { title: "Wikimedia Commons: Volvo VNL 860 transporting a Chevrolet Silverado, Essex, Ontario, 2025-08-30 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_VNL_860_transporting_a_Chevrolet_Silverado,_Essex,_Ontario,_2025-08-30_01.jpg" },
@@ -2084,6 +2133,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-western-star-4900": [
     { title: "Wikimedia Commons: Western Star 4900 dumpster truck.jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900_dumpster_truck.jpg" },
+    { title: "Wikimedia Commons: Western Star 4900EX with Stratosphere sleeper, front left.jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900EX_with_Stratosphere_sleeper,_front_left.jpg" },
+    { title: "Wikimedia Commons: 2016 Western Star 4900SA conventional, Belmont.jpg", url: "https://commons.wikimedia.org/wiki/File:2016_Western_Star_4900SA_conventional,_Belmont.jpg" },
+    { title: "Wikimedia Commons: Western Star 4900SF tractor, front right (Bethel, PA).jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900SF_tractor,_front_right_(Bethel,_PA).jpg" },
+    { title: "Wikimedia Commons: Western Star 4900 (15066296554).jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900_(15066296554).jpg" },
+    { title: "Wikimedia Commons: Flat bed trailer.jpg", url: "https://commons.wikimedia.org/wiki/File:Flat_bed_trailer.jpg" },
   ],
   "proc-vehicle-white-3000": [
     { title: "Wikimedia Commons: White 3000 - Delivery Truck.jpg", url: "https://commons.wikimedia.org/wiki/File:White_3000_-_Delivery_Truck.jpg" },

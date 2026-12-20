@@ -10,11 +10,20 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
+import { dailyShell } from "./ivecoDaily.ts";
+import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
+import { kenworthC500Cab } from "./kenworthC500.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
+import { transitMk1Shell } from "./fordTransitMk1.ts";
+import { fh16Face, fh16Tractor, fh16Trailer } from "./volvoFh16.ts";
+import { w900Cab, w900DryVan, w900Tank } from "./kenworthW900.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
 } from "./worldTruckPresets.ts";
+import { volvoFmxBin, volvoFmxCab, volvoFmxTanks } from "./worldTruckVolvoFmx.ts";
+import { ws4900Cab, ws4900CabSpec, ws4900Trailer } from "./westernStar4900.ts";
+import { sWayCurtain, sWayFace, sWayTank } from "./ivecoSWay.ts";
 
 /** The low detail's budget of a spec: 100 triangles a section, at most 300 (lod.ts lodBudget). */
 const lodOf = (s: TruckSpec): MeshBuilder => buildTruckLod(s, Math.min(300, 100 * (1 + (s.trailers?.length ?? 0))));
@@ -31,7 +40,7 @@ const pick = (params: readonly ParamSpec[], p?: ParamValues): string => resolveP
 
 /** A European semi-trailer for a body value: curtain, box, reefer, tank, container, tipper, flatbed, low loader. */
 function euTrailer(kind: string, o: SemiOpts = {}): TrailerSpec {
-  if (kind === "lowLoader") return euSemi("lowLoader", { load: "machine", ...o });
+  if (kind === "lowLoader") return euSemi("lowLoader", { load: "flat", ...o });
   if (kind === "tipper") return euSemi("tipper", { load: "gravel", ...o });
   if (kind === "container") return euSemi("container", { top: 3.95, ...o });
   return euSemi(kind as BodyKind, o);
@@ -85,8 +94,13 @@ export function scaniaLb141Lod(p?: ParamValues): MeshBuilder { return lodOf(scan
 
 export const VOLVO_FH16_PARAMS = bodyParam(["lowLoader", "Low loader"], CURTAIN);
 export function volvoFh16Spec(p?: ParamValues): TruckSpec {
-  return tractor(euCab("high", { top: 3.98, floor: 1.32, screen: [2.05, 3.0], lamps: "slim", beacon: "amber" }), euTrailer(pick(VOLVO_FH16_PARAMS, p), { axles: 3 }),
-    { cab: "#1f4e9c", cab2: "#c8cdd3", body: "#e8eaec", canvas: "#1f4e9c", load: "#e9b11c" }, { axles: "6x4", wheel: 0.55, fifth: 4.7 });
+  const kind = pick(VOLVO_FH16_PARAMS, p);
+  const low = kind === "lowLoader";
+  // the Globetrotter XL cab with the FH's own face (volvoFh16.ts); a 3-axle semi-low-loader with a 6 m well, or a curtainsider
+  const cab = euCab("high", { top: 3.98, floor: 1.32, screen: [2.22, 3.12], rake: 0.24, corner: 0.2, grille: "none", lamps: "slim", beacon: "amber", ownFace: fh16Face });
+  return tractor(cab, euTrailer(kind, low ? { axles: 3, length: 15.5, rear: 1.3, floor: 1.21 } : { axles: 3 }),
+    { cab: "#1f4e9c", cab2: "#c8cdd3", body: low ? "#33373d" : "#e8eaec", canvas: "#c3c7cc", load: "#e9b11c", art: "#e0b02a" },
+    { axles: "6x4", wheel: 0.55, fifth: 4.85, extra: { ownFittings: { truck: fh16Tractor, trailer: fh16Trailer } } });
 }
 export function volvoFh16(p?: ParamValues): MeshBuilder { return buildTruck(volvoFh16Spec(p)); }
 export function volvoFh16Lod(p?: ParamValues): MeshBuilder { return lodOf(volvoFh16Spec(p)); }
@@ -99,10 +113,23 @@ export function volvoF88Spec(p?: ParamValues): TruckSpec {
 export function volvoF88(p?: ParamValues): MeshBuilder { return buildTruck(volvoF88Spec(p)); }
 export function volvoF88Lod(p?: ParamValues): MeshBuilder { return lodOf(volvoF88Spec(p)); }
 
+/**
+ * The Volvo FMX 8x4 tipper: the current FMX day cab (its own face, volvoFmxCab) on a high
+ * chassis, two steered axles 1.9 m apart, the bogie 1.37 m, and a half-pipe bin (volvoFmxBin)
+ * whose heaps are the kit tipper's load parts; the livery of photo-20200507-volvo-fmx-420-8x4.
+ */
 export function volvoFmxTipperSpec(): TruckSpec {
-  const cab = euCab("day", { top: 3.15, floor: 1.38, screen: [2.12, 2.98], visor: false, band: 1.8, beacon: "amber" });
-  const ch = frame(9.3, 0.55, [steer(1.5), steer(3.4), drive(6.4), drive(7.77)], { frame: 1.15 });
-  return rigid(cab, ch, behindCab("tipper", cab, ch, 2.75, { floor: 1.45, load: "gravel" }), { cab: "#2b4f8e", cab2: "#3a3c40", body: "#6f7378", load: "#8d8273" });
+  const cab = euCab("day", { length: 1.75, top: 3.15, floor: 1.3, screen: [2.17, 2.93], visor: false, beacon: "amber" });
+  const ch = frame(9.3, 0.55, [steer(1.5), steer(3.4), drive(6.4), drive(7.77)], { frame: 1.15, tanks: "none" });
+  return rigid(cab, ch, behindCab("tipper", cab, ch, 2.6, { gap: 0.43, floor: 1.45, load: "gravel" }),
+    { cab: "#2063b0", cab2: "#1c1d20", body: "#1f5ea8", body2: "#174782", bumper: "#2a2c30", grille: "#18191b", chassis: "#1e1f22", rim: "#2063b0", art: "#f08a1c", load: "#8d8273" },
+    {
+      ownCab: volvoFmxCab,
+      ownBody: (k, b, p) => {
+        volvoFmxBin(k, b, p);
+        volvoFmxTanks(k, p.ox, 4.08, 5.74, p.frame, 1.225);
+      },
+    });
 }
 export function volvoFmxTipper(): MeshBuilder { return buildTruck(volvoFmxTipperSpec()); }
 export function volvoFmxTipperLod(): MeshBuilder { return lodOf(volvoFmxTipperSpec()); }
@@ -207,8 +234,15 @@ export function dafCfRefuseLod(p?: ParamValues): MeshBuilder { return lodOf(dafC
 
 export const IVECO_S_WAY_PARAMS = bodyParam(CURTAIN, TANK);
 export function ivecoSWaySpec(p?: ParamValues): TruckSpec {
-  return tractor(euCab("high", { top: 3.95, screen: [2.0, 2.98], lamps: "slim", grille: "bars" }), euTrailer(pick(IVECO_S_WAY_PARAMS, p)),
-    { cab: "#1a4fa0", cab2: "#2b2d31", body: "#eef0f2", canvas: "#1a4fa0" }, { fifth: 4.6 });
+  // the AS high-roof cab: its face, visor, deflectors and skirts drawn by ivecoSWay.ts; a 3.80 m wheelbase
+  const cab = euCab("high", { top: 3.95, screen: [2.0, 2.72], lamps: "slim", grille: "bars", quarterWindow: false, caboverFace: sWayFace });
+  const tank = pick(IVECO_S_WAY_PARAMS, p) === "tank";
+  const semi = tank ? euSemi("tank", { length: 12.4, floor: 1.27, top: 3.2 }) : euSemi("curtain");
+  const trailer: TrailerSpec = tank
+    ? { ...semi, body: { ...semi.body, from: 0.25, to: 12.15, hw: 1.235 }, trailerOwnBody: sWayTank }
+    : { ...semi, trailerOwnBody: sWayCurtain };
+  return tractor(cab, trailer, { cab: "#1a4fa0", cab2: "#2b2d31", body: "#eef0f2", canvas: "#1a4fa0", grille: "#18191c", art: "#f0821e" },
+    { fifth: 4.55, chassis: { axles: [steer(1.45), drive(5.25)], length: 6.2 } });
 }
 export function ivecoSWay(p?: ParamValues): MeshBuilder { return buildTruck(ivecoSWaySpec(p)); }
 export function ivecoSWayLod(p?: ParamValues): MeshBuilder { return lodOf(ivecoSWaySpec(p)); }
@@ -224,9 +258,15 @@ export function ivecoTurbostarLod(p?: ParamValues): MeshBuilder { return lodOf(i
 export const IVECO_DAILY_PARAMS = bodyParam(["van", "Van"], DROPSIDE);
 export function ivecoDailySpec(p?: ParamValues): TruckSpec {
   const van = pick(IVECO_DAILY_PARAMS, p) === "van";
-  const cab: CabSpec = { kind: "van", length: van ? 5.6 : 1.85, width: 2.0, floor: 0.42, top: van ? 2.7 : 2.3, screen: [1.25, 1.95], rake: 0.4, corner: 0.15, bonnet: { length: 0.55, y: 1.2 }, grille: "slots", lamps: "rect", mirrors: "small" };
-  const ch = frame(van ? 5.68 : 5.9, 0.36, [steer(0.85), drive(4.45)], { frame: 0.75, tanks: "none" });
-  return rigid(cab, ch, van ? body("none", 0, 0, 0, 0) : behindCab("dropside", cab, ch, 1.4, { floor: 0.92, hw: 1.0, gap: 0.08 }), { cab: "#f1f2f0", body: "#c4c7ca" });
+  // the sixth generation (2014) 35S13 MWB: 3.52 m wheelbase van with the H2 high roof, 5.99 m long;
+  // the 35S chassis cab with a 3.45 m wheelbase; single rear tyres 225/65 R16 (assets/iveco-daily)
+  const cab: CabSpec = {
+    kind: "van", length: van ? 5.99 : 2.4, width: 2.0, floor: 0.38, top: van ? 2.65 : 2.3, screen: [1.52, 2.06], rake: 0.55, corner: 0.3,
+    bonnet: { length: 0.92, y: 1.52 }, grille: "slots", lamps: "rect", mirrors: "small", dailyShell,
+  };
+  const ch = frame(van ? 5.99 : 6.25, 0.355, [steer(0.99), drive(van ? 4.51 : 4.44, false)], { frame: 0.75, tanks: "none" });
+  return rigid(cab, ch, van ? body("none", 0, 0, 0, 0) : behindCab("dropside", cab, ch, 2.25, { floor: 0.92, hw: 1.0, gap: 0.08 }),
+    { cab: "#f1f2f0", cab2: "#26272b", bumper: "#26272b", grille: "#141518", body: "#c4c7ca" });
 }
 export function ivecoDaily(p?: ParamValues): MeshBuilder { return buildTruck(ivecoDailySpec(p)); }
 export function ivecoDailyLod(p?: ParamValues): MeshBuilder { return lodOf(ivecoDailySpec(p)); }
@@ -273,8 +313,9 @@ export const CITROEN_H_PARAMS = colourParam(["grey", "Grey"], ["red", "Red"], ["
 const CITROEN_H_COLOURS: Record<string, string> = { grey: "#9a9e9f", red: "#a4282b", blue: "#2c4c7a" };
 export function citroenHVanSpec(p?: ParamValues): TruckSpec {
   const c = CITROEN_H_COLOURS[pick(CITROEN_H_PARAMS, p)]!;
-  return rigid({ kind: "van", length: 4.26, width: 1.99, floor: 0.32, top: 2.35, screen: [1.25, 1.75], rake: 0.12, corner: 0.2, bonnet: { length: 0.45, y: 1.15 }, grille: "bars", lamps: "round", mirrors: "small", ribs: 0.11 },
-    frame(4.2, 0.34, [steer(0.62), drive(3.15, false)], { frame: 0.55, tanks: "none" }), body("none", 0, 0, 0, 0), { cab: c, rim: "#c9ccce" });
+  // the corrugated shell of its own (typeHVan.ts); front-wheel drive, the low floor between 16-inch wheels
+  return rigid({ kind: "van", typeHShell: true, length: 4.18, width: 1.99, floor: 0.32, top: 2.22, screen: [1.36, 1.88], rake: 0.14, corner: 0.06, bonnet: { length: 0.4, y: 1.34 }, grille: "bars", lamps: "round", mirrors: "small" },
+    frame(4.26, 0.35, [steerDrive(1.1), { at: 3.63 }], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }), body("none", 0, 0, 0, 0), { cab: c, rim: "#c9ccce" });
 }
 export function citroenHVan(p?: ParamValues): MeshBuilder { return buildTruck(citroenHVanSpec(p)); }
 export function citroenHVanLod(p?: ParamValues): MeshBuilder { return lodOf(citroenHVanSpec(p)); }
@@ -512,10 +553,12 @@ export function scammellContractorLod(): MeshBuilder { return lodOf(scammellCont
 export const TRANSIT_PARAMS = colourParam(["white", "White"], ["red", "Red"], ["blue", "Blue"]);
 const TRANSIT_COLOURS: Record<string, string> = { white: "#ecebe4", red: "#b02a25", blue: "#2b4f86" };
 export function fordTransitMk1Spec(p?: ParamValues): TruckSpec {
+  // the short-wheelbase panel van: 4.43 m over the bumpers, 2.69 m wheelbase, 1.97 m wide, 1.99 m high
+  // (assets/ford-transit-mk1/SOURCES.md); its own shell (fordTransitMk1.ts) in the kit's van slot
   return rigid(
-    { kind: "van", length: 4.42, width: 1.97, floor: 0.32, top: 2.0, screen: [1.0, 1.55], rake: 0.35, corner: 0.18, bonnet: { length: 0.75, y: 0.98 }, grille: "bars", lamps: "round", mirrors: "small" },
-    frame(4.4, 0.33, [steer(0.85), drive(3.6, false)], { frame: 0.55, tanks: "none" }),
-    body("none", 0, 0, 0, 0), { cab: TRANSIT_COLOURS[pick(TRANSIT_PARAMS, p)]!, rim: "#c6c9ce" },
+    { kind: "van", length: 4.32, width: 1.97, floor: 0.35, top: 1.99, screen: [1.33, 1.86], rake: 0.44, corner: 0.2, bonnet: { length: 0.67, y: 1.33 }, grille: "bars", lamps: "round", mirrors: "small", transitShell: transitMk1Shell },
+    frame(4.43, 0.315, [steer(0.7), drive(3.39, false)], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }),
+    body("none", 0, 0, 0, 0), { cab: TRANSIT_COLOURS[pick(TRANSIT_PARAMS, p)]!, rim: "#c6c9ce", chassis: "#2a2b2d" },
   );
 }
 export function fordTransitMk1(p?: ParamValues): MeshBuilder { return buildTruck(fordTransitMk1Spec(p)); }
@@ -575,11 +618,20 @@ export function lohrCarTransporterLod(): MeshBuilder { return lodOf(lohrCarTrans
 
 export const PETERBILT_379_PARAMS = bodyParam(DRY_VAN, FLATBED);
 export function peterbilt379Spec(p?: ParamValues): TruckSpec {
-  return tractor(usHood("square", { hood: { length: 2.25 }, sleeperLen: 1.6, sleeperTop: 3.2, cleaners: true }), usTrailer(pick(PETERBILT_379_PARAMS, p)),
-    { cab: "#7a1420", body: "#e9eaec", rim: "#d8dbe0" }, { axles: "6x4", front: 0.95, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  // the extended hood's 127 in (3.23 m) bumper to back of cab: the cowl 2.03 m back (where the fender ends), a 1.2 m cab, the 63 in sleeper;
+  // the narrow cab, the split windscreen, the set-forward axle 1.28 m back; drawn by peterbilt379.ts
+  const cab = usHood("square", {
+    hood: { length: 1.85, top: 2.05, hw: 0.555 }, length: 1.2, width: 2.15, floor: 1.22, top: 2.92, screen: [2.1, 2.58], rake: 0.08, corner: 0.1,
+    sleeperLen: 1.6, sleeperTop: 3.45, cleaners: true, visor: true, split: true, lamps: "rect", cabDrawer: peterbilt379Cab,
+  });
+  const trailer = usTrailer(pick(PETERBILT_379_PARAMS, p));
+  trailer.trailerExtras = peterbilt379Trailer;
+  return tractor(cab, trailer, { cab: "#7a1420", body: "#e9eaec", rim: "#d8dbe0" },
+    { axles: "6x4", front: 1.28, wheel: 0.52, frameY: 1.05, tanks: "round", chassis: { track: 1.22 } });
 }
 export function peterbilt379(p?: ParamValues): MeshBuilder { return buildTruck(peterbilt379Spec(p)); }
-export function peterbilt379Lod(p?: ParamValues): MeshBuilder { return lodOf(peterbilt379Spec(p)); }
+// its many kept masses fill the low detail's 200 triangles: leave room for the flatbed's second load's mass, counted with the first
+export function peterbilt379Lod(p?: ParamValues): MeshBuilder { return buildTruckLod(peterbilt379Spec(p), 188); }
 
 export const PETERBILT_579_PARAMS = bodyParam(DRY_VAN, REEFER);
 export function peterbilt579Spec(p?: ParamValues): TruckSpec {
@@ -590,9 +642,19 @@ export function peterbilt579(p?: ParamValues): MeshBuilder { return buildTruck(p
 export function peterbilt579Lod(p?: ParamValues): MeshBuilder { return lodOf(peterbilt579Spec(p)); }
 
 export const W900_PARAMS = bodyParam(DRY_VAN, TANK);
+/**
+ * The long-hood W900L with a 72 in raised-roof sleeper (kenworthW900.ts draws its cab and
+ * both trailers): 130 in bumper to back of cab, 260 in wheelbase; a 53 ft dry van or a
+ * 42 ft petroleum tank on a tandem.
+ */
 export function kenworthW900Spec(p?: ParamValues): TruckSpec {
-  return tractor(usHood("square", { hood: { length: 2.35, top: 1.85, hw: 0.58 }, sleeperLen: 2.0, sleeperTop: 3.6, cleaners: true }), usTrailer(pick(W900_PARAMS, p)),
-    { cab: "#151719", cab2: "#c2a14a", body: "#d7dade", rim: "#d8dbe0" }, { axles: "6x4", front: 1.0, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  const cab = usHood("square", { width: 2.44, length: 0.95, floor: 1.24, top: 2.96, screen: [2.04, 2.62], hood: { length: 2.2, top: 2.03, hw: 0.72 }, sleeperLen: 1.82, sleeperTop: 3.45, cleaners: true, cabDrawer: w900Cab });
+  const kind = pick(W900_PARAMS, p);
+  const trailer: TrailerSpec = kind === "tank"
+    ? { ...usSemi("tank", { length: 12.8 }), sideGuards: false, body: body("tank", 0.3, 12.65, 1.3, 3.2, { hw: 1.22, round: false, bespokeBody: w900Tank }) }
+    : { ...usSemi("box"), sideGuards: false, body: body("box", 0, 16.15, 1.36, 4.1, { hw: 1.29, bespokeBody: w900DryVan }) };
+  return tractor(cab, trailer, { cab: "#151719", cab2: "#c2a14a", body: "#e4e6e9", body2: "#b9bec5", rim: "#e2e5e9" },
+    { axles: "6x4", front: 0.85, wheel: 0.52, frameY: 1.05, tanks: "round" });
 }
 export function kenworthW900(p?: ParamValues): MeshBuilder { return buildTruck(kenworthW900Spec(p)); }
 export function kenworthW900Lod(p?: ParamValues): MeshBuilder { return lodOf(kenworthW900Spec(p)); }
@@ -614,10 +676,11 @@ export function kenworthK100(p?: ParamValues): MeshBuilder { return buildTruck(k
 export function kenworthK100Lod(p?: ParamValues): MeshBuilder { return lodOf(kenworthK100Spec(p)); }
 
 export function kenworthC500LogSpec(): TruckSpec {
-  const cab = usHood("square", { width: 2.55, hood: { length: 2.3, top: 2.05, hw: 0.7 }, sleeperLen: 0, top: 3.15, floor: 1.4, screen: [2.15, 2.9], cleaners: true });
-  const ch = frame(7.6, 0.56, [steer(1.05), drive(5.75), drive(7.1)], { frame: 1.15, tanks: "round" });
+  // the C500's own cab (kenworthC500.ts): the square hood and fenders, the 1.6 m day cab, 3.75 m bumper to back of cab
+  const cab = usHood("square", { width: 2.55, length: 1.6, hood: { length: 1.87, top: 2.12, hw: 0.66 }, sleeperLen: 0, top: 3.2, floor: 1.45, screen: [2.22, 2.97], rake: 0.05, corner: 0.08, split: true, cleaners: true, cabDrawer: kenworthC500Cab });
+  const ch = frame(7.6, 0.56, [steer(1.15), drive(5.75), drive(7.1)], { frame: 1.15, tanks: "round" });
   // the logs on the truck's swivel bunk over the tandem and on the pole trailer's bunk
-  const logs: TrailerSpec = { kind: "drawbar", length: 17.0, pin: 6.45, axles: [tag(13.2, true), tag(14.5, true)], wheel: 0.53, body: body("logs", 0, 17.0, 1.75, 3.2, { hw: 1.25 }) };
+  const logs: TrailerSpec = { kind: "drawbar", length: 17.0, pin: 6.45, axles: [tag(13.2, true), tag(14.5, true)], wheel: 0.53, body: body("logs", 0, 17.0, 1.75, 3.6, { hw: 1.25 }) };
   return rigid(cab, ch, body("none", 0, 0, 0, 0), { cab: "#d8c37a", cab2: "#2a2b2d", body: "#5a4a3a", load: "#6d5137", rim: "#d8dbe0" }, { trailers: [logs], bendDeg: 40 });
 }
 export function kenworthC500Log(): MeshBuilder { return buildTruck(kenworthC500LogSpec()); }
@@ -663,9 +726,17 @@ export function mackAnthem(p?: ParamValues): MeshBuilder { return buildTruck(mac
 export function mackAnthemLod(p?: ParamValues): MeshBuilder { return lodOf(mackAnthemSpec(p)); }
 
 export function mackGraniteDumpSpec(): TruckSpec {
-  const cab = usHood("square", { sleeperLen: 0, hood: { length: 1.8, top: 2.0, hw: 0.95 }, top: 3.1, floor: 1.35, screen: [2.1, 2.85], grille: "chrome", mirrors: "post", stacks: false });
-  const ch = frame(8.5, 0.53, [steer(1.0), drive(5.4), drive(6.75)], { frame: 1.12, tanks: "round" });
-  return rigid(cab, ch, behindCab("tipper", cab, ch, 2.75, { floor: 1.4, load: "gravel" }), { cab: "#d22b24", body: "#b6babf", rim: "#d8dbe0", load: "#9b8f7d" });
+  // measured on assets/mack-granite-dump (the side photograph at about 170 px/m): the set-forward
+  // front axle 1.05 m behind the bumper, the cowl 2.11 m and the cab's back 3.45 m back, the tandem
+  // 5.80 and 7.13 m back (5.46 m wheelbase), the dump body from 3.71 to 7.93 m, its rim 2.53 m and
+  // its cab protector 3.27 m above the road (truckGranite.ts draws the cab and the body)
+  const cab = usHood("square", {
+    sleeperLen: 0, length: 1.34, width: 2.44, hood: { length: 1.81, top: 2.22, hw: 1.13 }, top: 2.93, floor: 1.34, screen: [2.25, 2.8], rake: 0.17, corner: 0.1,
+    grille: "chrome", lamps: "rect", mirrors: "post", stacks: false, granite: true,
+  });
+  const ch = frame(7.95, 0.53, [steer(1.05), drive(5.8), drive(7.13)], { frame: 1.12, tanks: "none", track: 1.25, noRearBlades: true });
+  const bin = body("tipper", 3.71, 7.93, 1.37, 2.53, { load: "gravel", hw: 1.22, usDumpBin: { shieldTop: 3.27, shieldReach: 0.62, tarp: true } });
+  return rigid(cab, ch, bin, { cab: "#ecece8", cab2: "#2b2d31", body: "#1f2124", body2: "#2c2f33", rim: "#e2e0d6", load: "#9b8f7d" });
 }
 export function mackGraniteDump(): MeshBuilder { return buildTruck(mackGraniteDumpSpec()); }
 export function mackGraniteDumpLod(): MeshBuilder { return lodOf(mackGraniteDumpSpec()); }
@@ -691,8 +762,10 @@ export function internationalAccoLod(p?: ParamValues): MeshBuilder { return lodO
 
 export const WS4900_PARAMS = bodyParam(DRY_VAN, FLATBED);
 export function westernStar4900Spec(p?: ParamValues): TruckSpec {
-  return tractor(usHood("square", { hood: { length: 2.3, top: 1.95, hw: 0.62 }, sleeperLen: 1.9, sleeperTop: 3.5, cleaners: true }), usTrailer(pick(WS4900_PARAMS, p)),
-    { cab: "#22427a", cab2: "#c9ccd0", body: "#e2e4e7", rim: "#d8dbe0" }, { axles: "6x4", front: 1.0, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  // its own cab and trailer detail from the photographs (westernStar4900.ts)
+  return tractor(ws4900CabSpec(), usTrailer(pick(WS4900_PARAMS, p)),
+    { cab: "#22427a", cab2: "#c9ccd0", body: "#e2e4e7", rim: "#d8dbe0" },
+    { axles: "6x4", front: 1.05, wheel: 0.52, frameY: 1.05, tanks: "round", chassis: { track: 1.24 }, extra: { photoDraw: { cab: ws4900Cab, trailer: ws4900Trailer } } });
 }
 export function westernStar4900(p?: ParamValues): MeshBuilder { return buildTruck(westernStar4900Spec(p)); }
 export function westernStar4900Lod(p?: ParamValues): MeshBuilder { return lodOf(westernStar4900Spec(p)); }

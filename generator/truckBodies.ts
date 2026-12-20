@@ -21,6 +21,9 @@ import {
   type AxleSpec, type BodySpec, type CabPlace, type CabResult, type ChassisSpec, type TrailerSpec, type TruckSpec,
 } from "./truckKit.ts";
 import { loadPart, type Step } from "./loadPart.ts";
+import { flatCrates, flatLogs, flatTubes } from "./truckLoads.ts";
+import { typeHVanCab } from "./typeHVan.ts";
+import { graniteCab, usDumpBin } from "./truckGranite.ts";
 
 // ---------------------------------------------------------------------------
 // the layout: where every unit of the chain stands
@@ -154,7 +157,8 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
   for (const a of c.axles) {
     const x = ox - a.at;
     if (!a.steer) {
-      if (guardY + 0.05 < Math.min(over, fifthY) - 0.01) mudguards(k, x, g, !!a.dual, guardY);
+      if (cab.drewOwnBody) continue;
+      if (guardY + 0.05 < Math.min(over, fifthY) - 0.01 && !c.noRearBlades) mudguards(k, x, g, !!a.dual, guardY);
     } else if (a !== c.axles[0] && x < cab.back) {
       // a second steered axle behind the cab: its own arched mudguards, clear of its tyres' sweep and the wheels' ahead
       const ahead = c.axles[c.axles.indexOf(a) - 1]!;
@@ -195,6 +199,9 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
     k.blk("chassis", xr - 0.2, xr + 0.05, c.hitch - 0.12, c.hitch + 0.12, -0.18, 0.18);
   }
   if (rear < 0) return;
+  // a van drawn by its own shell (dailyShell) has drawn its tail too
+  if (van && s.cab.dailyShell && cab.back <= xr + 0.3) return;
+  if (van && cab.drewOwnBody) return;
   if (van && cab.back <= xr + 0.3) {
     // a van's tail: the lamps on its rear wall, the bumper under them
     const hw = cab.hw;
@@ -213,7 +220,7 @@ function chassis(k: Kit, s: TruckSpec, ox: number, cab: CabResult, g: Gear, rear
 // the bodies
 
 /** A body's place: its unit's x frame, the frame's top under it, what lies ahead of it. */
-interface BodyPlace {
+export interface BodyPlace {
   ox: number;
   frame: number;
   cabBack: number;
@@ -287,6 +294,7 @@ function tankBody(k: Kit, b: BodySpec, p: BodyPlace): void {
 /** An open bin: the floor, the side walls, the headboard, the tailgate, ribs; gravel if loaded. */
 function tipperBody(k: Kit, b: BodySpec, p: BodyPlace): void {
   const [x0, x1] = bx(b, p);
+  if (b.usDumpBin) return usDumpBin(k, b, x0, x1, p.frame);
   const hw = b.hw ?? 1.25;
   subframe(k, x0, x1, p.frame, b.floor);
   k.blk("body", x0, x1, b.floor, b.floor + 0.08, -hw + 0.05, hw - 0.05);
@@ -388,7 +396,7 @@ function deckBody(k: Kit, b: BodySpec, p: BodyPlace, sides: number, tilt: boolea
  * bundles of sawn lumber on bearers and pallets of cement bags six tiers high, as
  * many as the deck holds; the low detail keeps each load as one mass.
  */
-function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number): void {
+function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number, more = true): void {
   const len = x1 - x0;
   const high = len > 5 ? 2 : 1;
   const top = floor + high * 0.8;
@@ -403,22 +411,33 @@ function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number)
     const y = cementLoad(k.m, x0, x1, -hw, hw, floor, { ...cement, item });
     k.keep("loadCement", x0, x1, floor, y, -hw, hw);
   }));
+  if (!more) return;
+  // logs, steel tubes and crates of goods: a flatbed carries what a flat wagon does
+  flatLogs(k, x0, x1, hw, floor);
+  flatTubes(k, x0, x1, hw, floor);
+  flatCrates(k, x0, x1, hw, floor);
 }
 
 /** A tracked excavator as a load: tracks, the upper body, the cab, the boom folded forward. */
-function machine(k: Kit, x0: number, x1: number, y: number, hw: number): void {
+function machine(k: Kit, x0: number, x1: number, y: number, hw: number, step?: Step): void {
   const len = Math.min(5.2, x1 - x0);
   const a = (x0 + x1) / 2 - len / 2;
   const w = Math.min(hw, 1.35);
+  // as a load (step given), a single unit stepped in two: the machine, then its boom
+  const at = (i: number, draw: () => void): void => (step ? step(i, draw) : draw());
+  at(0, () => {
   k.pair("trim", a, a + len, y, y + 0.75, w - 0.55, w);
   k.blk("trim", a + 0.4, a + len - 0.4, y + 0.25, y + 0.7, -w + 0.55, w - 0.55);
   k.mass("load", a + 0.3, a + len - 0.8, y + 0.75, y + 1.75, -w + 0.05, w - 0.05, 18);
   k.blk("load", a + len - 2.1, a + len - 0.9, y + 1.75, y + 2.75, -w + 0.1, -0.1);
   k.blk("glass", a + len - 0.91, a + len - 0.89, y + 1.95, y + 2.6, -w + 0.18, -0.18);
+  });
   // the boom raised and folded forward over the tracks
+  at(1, () => {
   k.slab("load", [[a + len - 1.0, y + 1.6, 0.05], [a + len - 0.6, y + 1.5, 0.05], [a + len + 0.2, y + 2.7, 0.05], [a + len - 0.2, y + 2.85, 0.05]], [0, 0, 0.4]);
   k.slab("load", [[a + len - 0.2, y + 2.85, 0.08], [a + len + 0.2, y + 2.7, 0.08], [a + len + 0.5, y + 0.9, 0.08], [a + len + 0.2, y + 0.9, 0.08]], [0, 0, 0.34]);
   k.blk("chassis", a + len + 0.05, a + len + 0.75, y + 0.02, y + 0.7, -0.5, 0.5);
+  });
 }
 
 /** Logs on bunks: rows of logs with their pale cut ends, the stakes. */
@@ -429,16 +448,21 @@ function logsBody(k: Kit, b: BodySpec, p: BodyPlace, bunks: readonly number[]): 
   // stepped: a log a step, the bottom row first (more than 16 share steps)
   k.itemLoad(["wood"], (x0 + x1) / 2, b.floor, logRows(b, hw).reduce((a, n) => a + n, 0), (item) => k.m.scope("logs", () => logs(k, b, x0, x1, hw, item)));
   for (const x of bunks) {
-    k.blk("chassis", x - 0.12, x + 0.12, b.floor - 0.2, b.floor - 0.004, -hw - 0.05, hw + 0.05);
-    k.pair("steel", x - 0.06, x + 0.06, b.floor - 0.2, b.top + 0.1, hw + 0.06, hw + 0.14);
+    // the bunk's beam, its stakes standing over the load and their chain hooks
+    k.blk("chassis", x - 0.13, x + 0.13, b.floor - 0.22, b.floor - 0.004, -hw - 0.16, hw + 0.16);
+    k.pair("steel", x - 0.065, x + 0.065, b.floor - 0.21, b.top + 0.3, hw + 0.02, hw + 0.13);
+    k.pair("chassis", x - 0.08, x + 0.08, b.floor - 0.21, b.floor + 0.25, hw + 0.13, hw + 0.17);
+    k.keep("steel", x - 0.065, x + 0.065, b.floor - 0.21, b.top + 0.3, hw + 0.02, hw + 0.13, 16);
+    k.keep("steel", x - 0.065, x + 0.065, b.floor - 0.21, b.top + 0.3, -hw - 0.13, -hw - 0.02, 16);
   }
 }
 
-/** How many logs each row on the bunks holds, the bottom row first. */
+/** How many logs each row on the bunks holds, the bottom row first: each upper row nested in the grooves of the one below. */
 function logRows(b: BodySpec, hw: number): number[] {
   const r = 0.2;
   const rows = Math.max(1, Math.round((b.top - b.floor) / (2 * r * 0.9)));
-  return Array.from({ length: rows }, (_, row) => Math.max(2, Math.floor((2 * hw - (row % 2) * r) / (2 * r)) - (row % 2)));
+  const n = Math.max(2, Math.floor((2 * hw) / (2 * r)));
+  return Array.from({ length: rows }, (_, row) => n - (row % 2));
 }
 
 /** The rows of logs, their pale cut ends; each log an item of the stepped load (`item`), the bottom row first. */
@@ -449,7 +473,8 @@ function logs(k: Kit, b: BodySpec, x0: number, x1: number, hw: number, item: Ste
     const w = n * 2 * r;
     for (let i = 0; i < n; i++) item(count++, () => {
       const z = -w / 2 + r + i * 2 * r;
-      const y = b.floor + r + row * 2 * r * 0.88;
+      // close-packed: a row's logs lie in the grooves of the row below
+      const y = b.floor + r + row * 2 * r * 0.87;
       const xa = x0 + ((i + row) % 3) * 0.12;
       const xb = x1 - ((i * 2 + row) % 3) * 0.1;
       k.cylX((i + row) % 2 ? "loadBark" : "loadBarkDark", xa, xb, y, z, r * 0.97, 8);
@@ -458,6 +483,26 @@ function logs(k: Kit, b: BodySpec, x0: number, x1: number, hw: number, item: Ste
     });
   });
   k.keep("loadBark", x0, x1, b.floor, b.top, -hw, hw);
+}
+
+/**
+ * A log truck's headache rack behind the cab: two posts, a top beam and rails,
+ * the bars between them; x its rear face, from the frame's top to `top`, `hw` wide.
+ */
+function headacheRack(k: Kit, x: number, frame: number, top: number, hw: number): void {
+  k.m.scope("headache rack", () => {
+    k.pair("steel", x, x + 0.14, frame - 0.02, top, hw - 0.14, hw);
+    k.blk("steel", x, x + 0.14, top - 0.14, top, -hw + 0.13, hw - 0.13);
+    for (const y of [frame + 0.75, top - 0.75]) k.blk("steel", x + 0.02, x + 0.12, y - 0.05, y + 0.05, -hw + 0.13, hw - 0.13);
+    const n = 7;
+    for (let i = 0; i < n; i++) {
+      const z = -hw + 0.14 + ((i + 1) * (2 * hw - 0.28)) / (n + 1);
+      k.blk("steel", x + 0.045, x + 0.095, frame + 0.8, top - 0.13, z - 0.025, z + 0.025);
+    }
+    // the base across the frame
+    k.blk("chassis", x - 0.05, x + 0.19, frame - 0.12, frame + 0.06, -hw + 0.05, hw - 0.05);
+    k.keep("steel", x, x + 0.14, frame, top, -hw, hw, 18);
+  });
 }
 
 /** A double cone about the axis from a to b: rings of radii `prof` (t along the axis, r). */
@@ -721,6 +766,16 @@ function lowLoaderBody(k: Kit, b: BodySpec, p: BodyPlace, t: TrailerSpec): void 
   k.slab("body", [[well0, wy, -1.2], [well0 + 0.5, wy, -1.2], [well0 + 0.1, axleY(t.wheel ?? 0.4) + (t.wheel ?? 0.4) + 0.38, -1.2], [well0 - 0.2, axleY(t.wheel ?? 0.4) + (t.wheel ?? 0.4) + 0.38, -1.2]], [0, 0, 2.4]);
   for (const s of [-1, 1]) k.sidePanel("art", s, hw, well0 + 0.03, well1 - 0.03, wy + 0.08, wy + 0.22, 0.01);
   if (b.load === "machine") machine(k, well0 + 0.3, well1 - 0.2, wy + 0.3, hw - 0.1);
+  else if (b.load === "flat") {
+    // the flat loads on the well deck (docs/models/loads.md): the excavator stands for goods
+    const dx0 = well0 + 0.1;
+    const dx1 = well1 - 0.1;
+    const deck = wy + 0.3;
+    k.load(["goods"], (dx0 + dx1) / 2, deck, (step) => k.m.scope("machine", () => machine(k, well0 + 0.3, well1 - 0.2, deck, hw - 0.1, step)), { steps: 2 });
+    flatbedLoads(k, dx0, dx1, hw - 0.04, deck, false);
+    flatLogs(k, dx0, dx1, hw - 0.04, deck);
+    flatTubes(k, dx0, dx1, hw - 0.04, deck);
+  }
 }
 
 /** Decoration of a painted truck's box: panels in the art colours and a row of lamps. */
@@ -743,6 +798,10 @@ function artBox(k: Kit, b: BodySpec, p: BodyPlace): void {
 
 /** Draws a body; returns a part to draw after the steered wheels, if it has one. */
 function drawBody(k: Kit, b: BodySpec, p: BodyPlace, t?: TrailerSpec): Deferred | null {
+  if (b.bespokeBody) {
+    b.bespokeBody(k, b, p);
+    return null;
+  }
   switch (b.kind) {
     case "box": boxBody(k, b, p, "body", 0); break;
     case "curtain": boxBody(k, b, p, "canvas", 1.35); break;
@@ -835,7 +894,18 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
     const yb = b.floor - 0.45;
     k.blk("chassis", u.pivot[0] - 0.85, u.pivot[0] - 0.65, yb, b.floor - 0.004, -0.1, 0.1);
     k.rod("chassis", [u.pivot[0] - 0.75, yb, 0], [u.ox - bunk + 0.3, yb, 0], 0.08, 8);
-    k.blk("chassis", u.ox - bunk - 0.4, u.ox - bunk + 0.4, axleY(r) + 0.1, b.floor - 0.2, -0.45, 0.45);
+    k.blk("chassis", u.ox - bunk - 0.4, u.ox - bunk + 0.4, axleY(r) + 0.1, b.floor - 0.21, -0.45, 0.45);
+    // the trailer's frame back past the tandem, its lamp bar and mud flaps behind the last axle
+    const xl = u.ox - t.axles[t.axles.length - 1]!.at - r - 0.25;
+    k.blk("chassis", xl, u.ox - bunk - 0.39, axleY(r) + 0.15, axleY(r) + 0.35, -0.45, 0.45);
+    k.mass("chassis", xl - 0.12, xl + 0.02, axleY(r) + 0.1, axleY(r) + 0.4, -1.22, 1.22, 30);
+    for (const sd of [-1, 1]) {
+      k.endPanel("lampTail", -1, xl - 0.12, ...ord(sd * 0.95, sd * 1.15), axleY(r) + 0.18, axleY(r) + 0.32);
+      k.endPanel("lampAmber", -1, xl - 0.12, ...ord(sd * 0.75, sd * 0.9), axleY(r) + 0.2, axleY(r) + 0.3, 0.016);
+      k.blk("rubber", xl - 0.06, xl - 0.02, 0.22, axleY(r) + 0.12, ...ord(sd * 0.7, sd * 1.2));
+    }
+  } else if (t.trailerOwnBody) {
+    t.trailerOwnBody(k, b, { ox: u.ox, rear: u.rear, frame: frameTop, wheel: r, tyre: g.w, axles: t.axles.map((a) => u.ox - a.at) });
   } else {
     const d = drawBody(k, b, p, t);
     if (d) d.draw();
@@ -865,9 +935,11 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
   for (const a of t.axles) axleSet(k, a, u.ox - a.at, g, false);
   const guardY = axleY(r) + r + 0.05;
   if (guardY + 0.06 < b.floor && b.kind !== "lowLoader" && !pole) for (const a of t.axles) mudguards(k, u.ox - a.at, g, !!a.dual, guardY);
-  if (t.kind === "semi" && b.kind !== "lowLoader") sideGuards(k, u.ox - (t.axles[0]?.at ?? 0) + 0.7, u.ox - (t.legs ?? t.pin + 2.3) - 0.3, 1.22, wheelZones(t.axles, u.ox, g));
+  if (t.kind === "semi" && b.kind !== "lowLoader" && t.sideGuards !== false) sideGuards(k, u.ox - (t.axles[0]?.at ?? 0) + 0.7, u.ox - (t.legs ?? t.pin + 2.3) - 0.3, 1.22, wheelZones(t.axles, u.ox, g));
   if (t.hitch !== undefined) k.blk("chassis", x0 - 0.2, x0 + 0.1, t.hitch - 0.12, t.hitch + 0.12, -0.18, 0.18);
   if (!pole) rearEnd(k, x0, 1.25, Math.max(0.45, Math.min(0.6, (t.frame ?? frameTop) - 0.45)));
+  s.photoDraw?.trailer?.(k, t, { ox: u.ox, rear: u.rear, frameTop, pivot: u.pivot });
+  t.trailerExtras?.(k, t, { ox: u.ox, rear: x0, frameTop });
   void last;
   void s;
 }
@@ -927,22 +999,26 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   if (second) place.avoid = ox - second.at + sweepR(r, g.w) + 0.02;
   k.m.part("truck", [0, 0, 0], () => {
     k.sec = 0;
-    cab = s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
-      : s.cab.kind === "van" ? vanCab(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
+    cab = s.ownCab ? s.ownCab(k, s.cab, place) : s.photoDraw?.cab ? s.photoDraw.cab(k, s.cab, place)
+      : s.cab.cabDrawer ? s.cab.cabDrawer(k, s.cab, place)
+      : s.cab.kind === "cabover" ? caboverCab(k, s.cab, place)
+      : s.cab.kind === "van" ? (s.cab.typeHShell ? typeHVanCab : s.cab.dailyShell ?? s.cab.transitShell ?? vanCab)(k, s.cab, place, s.cab.length > rearAxle.at ? ox - rearAxle.at : null)
         : s.cab.kind === "mining" ? miningCab(k, s.cab, place)
-          : hoodCab(k, s.cab, place);
+          : s.cab.granite ? graniteCab(k, s.cab, place) : hoodCab(k, s.cab, place);
     const hasTrailer = (s.trailers?.length ?? 0) > 0;
     chassis(k, s, ox, cab, g, hasTrailer && s.trailers![0]!.kind === "semi" ? -1 : 0);
     const p: BodyPlace = { ox, frame: c.frame, cabBack: cab.back, cabTop: cab.top, nose: ox, g };
-    deferred = drawBody(k, s.body, p);
+    if (s.ownBody) s.ownBody(k, s.body, p);
+    else deferred = drawBody(k, s.body, p);
     if (s.trailers?.[0]?.body.kind === "logs" && s.trailers[0].kind === "drawbar") {
       // the log truck's bolster under the swivel bunk and the headache rack behind the cab
       const t = s.trailers[0];
       const xb = ox - t.pin;
-      k.blk("chassis", xb - 0.3, xb + 0.3, c.frame - 0.02, t.body.floor - 0.2 - 0.01, -0.55, 0.55);
-      k.blk("steel", cab.back - 0.2, cab.back - 0.1, c.frame, Math.min(cab.top + 0.1, t.body.top + 0.2), -1.15, 1.15);
+      k.blk("chassis", xb - 0.3, xb + 0.3, c.frame - 0.02, t.body.floor - 0.22 - 0.01, -0.55, 0.55);
+      headacheRack(k, cab.back - 0.12, c.frame, Math.min(3.95, Math.max(cab.top, t.body.top) + 0.6), 1.2);
     }
     decorate(k, s, cab);
+    if (s.ownFittings?.truck) s.ownFittings.truck(k, { ox, rear: truck.rear, pivot: truck.pivot, cab, r, zo: g.zo });
   });
   // the steered wheels, axle by axle, as parts of the truck's
   const steered = c.axles.filter((a) => a.steer);
@@ -959,6 +1035,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
     k.m.part(u.node, u.pivot, () => {
       k.sec = i + 1;
       drawTrailer(k, s, u, i + 2 === units.length);
+      if (s.ownFittings?.trailer) s.ownFittings.trailer(k, { ox: u.ox, rear: u.rear, pivot: u.pivot, cab, r: u.trailer!.wheel ?? 0.5, zo: 1.25, trailer: u.trailer! });
     });
   });
   const rig: VehicleRig = {

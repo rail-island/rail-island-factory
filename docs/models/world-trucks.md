@@ -1,8 +1,8 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
-**See also** - [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**See also** - [world-trucks-detail.md](world-trucks-detail.md), [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
 
@@ -20,9 +20,9 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-scania-r` | Scania R 500 | cabover, 4x2, semi | body: curtain, box, tank | 16.55 x 3.21 x 4.00 | 2004 / 25 GOOD | 3,054 |
 | `veh-scania-s-v8` | Scania S 730 V8 | cabover, 6x2, semi | body: curtain, reefer | 16.70 x 3.21 x 4.14 | 2016 / 25 GOOD | 3,314 |
 | `veh-scania-lb141` | Scania LB 141 | cabover, 4x2, semi | body: box, tank | 14.70 x 2.84 x 4.00 | 1976 / 22 GOOD | 2,730 |
-| `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 16.70 x 3.21 x 4.12 | 1993 / 45 STEL | 3,060 |
+| `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 18.76 x 3.21 x 4.12 | 1993 / 45 STEL | 4,920 |
 | `veh-volvo-f88` | Volvo F88 | cabover, 4x2, semi | body: box, tank | 13.60 x 2.84 x 4.00 | 1965 / 18 GOOD | 2,730 |
-| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover, 8x4 | - | 9.30 x 3.21 x 3.29 | 2010 / 18 COAL | 2,746 |
+| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.40 x 3.13 x 3.50 | 2010 / 18 COAL | 4,098 |
 | `veh-mb-actros` | Mercedes-Benz Actros | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.17 x 4.00 | 2018 / 25 GOOD | 2,994 |
 | `veh-mb-arocs` | Mercedes-Benz Arocs Tipper | cabover, 6x4 | - | 7.90 x 3.21 x 3.24 | 2013 / 15 COAL | 2,302 |
 | `veh-mb-unimog` | Mercedes-Benz Unimog U 5023 | cabover, 4x4 | body: flatbed, plough | 5.55 x 3.02 x 3.09 | 2013 / 5 STEL | 1,608 |
@@ -33,14 +33,14 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-daf-xf` | DAF XF | cabover, 4x2, semi | body: container, curtain | 15.50 x 3.21 x 3.99 | 2017 / 25 GOOD | 3,306 |
 | `veh-daf-2600` | DAF 2600 | cabover, 4x2, semi | body: box, tank | 13.19 x 2.84 x 4.00 | 1962 / 15 GOOD | 2,730 |
 | `veh-daf-cf-refuse` | DAF CF Refuse Truck | cabover, 6x2 | livery: white, green | 9.10 x 3.21 x 3.52 | 2001 / 10 GOOD | 1,946 |
-| `veh-iveco-s-way` | Iveco S-Way | cabover, 4x2, semi | body: curtain, tank | 16.60 x 3.21 x 4.00 | 2019 / 25 GOOD | 3,018 |
+| `veh-iveco-s-way` | Iveco S-Way | cabover (own face), 4x2, semi | body: curtain, tank | 16.59 x 3.21 x 4.00 | 2019 / 25 GOOD | 4,766 |
 | `veh-iveco-turbostar` | Iveco TurboStar | cabover, 6x2, semi | body: box, curtain | 16.50 x 3.12 x 4.00 | 1984 / 24 GOOD | 3,126 |
-| `veh-iveco-daily` | Iveco Daily | van, 4x2 | body: van, dropside | 5.68 x 2.36 x 2.70 | 1978 / 1 GOOD | 1,614 |
+| `veh-iveco-daily` | Iveco Daily | van (own shell), 4x2 | body: van, dropside | 6.13 x 2.48 x 2.68 | 1978 / 1 GOOD | 3,938 |
 | `veh-fiat-682` | Fiat 682 | bonnet/round, 4x2 | body: dropside, tank | 9.00 x 2.84 x 2.64 | 1952 / 9 GOOD | 1,874 |
 | `veh-renault-t` | Renault Trucks T | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.21 x 4.00 | 2013 / 25 GOOD | 3,018 |
 | `veh-renault-magnum` | Renault Magnum | cabover, 4x2, semi | body: curtain, reefer | 16.60 x 3.21 x 4.04 | 1990 / 24 GOOD | 3,030 |
 | `veh-berliet-t100` | Berliet T100 | hood/square, 6x6 | - | 13.40 x 5.04 x 5.10 | 1957 / 50 COAL | 2,396 |
-| `veh-citroen-h-van` | Citroen H Van | van, 4x2 | colour: grey, red, blue | 4.20 x 2.35 x 2.35 | 1947 / 1 GOOD | 2,082 |
+| `veh-citroen-h-van` | Citroen H Van | van (Type H shell), 4x2 | colour: grey, red, blue | 4.26 x 2.53 x 2.22 | 1947 / 1 GOOD | 4,071 |
 | `veh-pegaso-comet` | Pegaso Comet | cabover, 4x2 | body: dropside, box | 7.30 x 2.84 x 2.79 | 1964 / 8 GOOD | 1,698 |
 | `veh-tatra-148` | Tatra 148 | hood/round, 6x6 | body: tipper, dropside | 8.30 x 2.94 x 2.89 | 1969 / 14 COAL | 2,540 |
 | `veh-tatra-815` | Tatra 815 | cabover, 8x8 | body: tipper, crane | 9.60 x 3.22 x 3.24 | 1983 / 20 COAL | 2,794 |
@@ -63,26 +63,26 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-bedford-tk` | Bedford TK | cabover, 4x2 | body: dropside, box | 7.00 x 2.74 x 2.49 | 1960 / 5 GOOD | 1,698 |
 | `veh-aec-mammoth-major` | AEC Mammoth Major | bonnet/square, 8x4 | body: dropside, tanker | 9.10 x 2.79 x 2.64 | 1948 / 15 GOOD | 2,568 |
 | `veh-scammell-contractor` | Scammell Contractor | hood/square, 6x4, semi | - | 18.80 x 3.32 x 3.77 | 1964 / 100 STEL | 4,052 |
-| `veh-ford-transit-mk1` | Ford Transit Mk1 | van, 4x2 | colour: white, red, blue | 4.40 x 2.33 x 2.00 | 1965 / 1 GOOD | 1,506 |
+| `veh-ford-transit-mk1` | Ford Transit Mk1 | van (own shell), 4x2 | colour: white, red, blue | 4.43 x 2.24 x 1.99 | 1965 / 1 GOOD | 3,930 |
 | `veh-dennis-fire-engine` | Dennis Sabre Fire Engine | cabover, 4x2 | - | 8.40 x 3.17 x 3.15 | 1995 / 0 GOOD | 2,094 |
 | `veh-magirus-ladder` | Magirus Turntable Ladder | cabover, 6x2 | - | 10.00 x 3.22 x 3.60 | 2010 / 0 GOOD | 2,200 |
 | `veh-rosenbauer-panther` | Rosenbauer Panther | cabover, 6x6 | - | 12.00 x 3.72 x 3.97 | 2005 / 0 GOOD | 2,386 |
 | `veh-liebherr-ltm` | Liebherr LTM 1100 Mobile Crane | cabover, 10x4 | - | 13.80 x 3.34 x 4.00 | 2010 / 0 GOOD | 2,788 |
 | `veh-lohr-car-transporter` | Car Transporter | cabover, 4x2, semi | - (the cars a hidden load part) | 16.20 x 3.21 x 4.09 | 2010 / 12 GOOD | 3,382 |
-| `veh-peterbilt-379` | Peterbilt 379 | hood/square, 6x4, semi | body: dryVan, flatbed | 22.58 x 3.16 x 4.10 | 1987 / 20 GOOD | 3,708 |
+| `veh-peterbilt-379` | Peterbilt 379 | hood/square (own drawer), 6x4, semi | body: dryVan, flatbed | 22.11 x 2.87 x 4.10 | 1987 / 20 GOOD | 4,968 |
 | `veh-peterbilt-579` | Peterbilt 579 | hood/aero, 6x4, semi | body: dryVan, reefer | 22.48 x 3.16 x 4.10 | 2012 / 20 GOOD | 3,444 |
-| `veh-kenworth-w900` | Kenworth W900 | hood/square, 6x4, semi | body: dryVan, tank | 23.08 x 3.16 x 4.10 | 1961 / 20 GOOD | 3,708 |
+| `veh-kenworth-w900` | Kenworth W900 | hood/square (own: W900L), 6x4, semi | body: dryVan, tank | 22.44 x 2.72 x 4.10 | 1961 / 20 GOOD | 6,584 |
 | `veh-kenworth-t680` | Kenworth T680 | hood/aero, 6x4, semi | body: dryVan, flatbed | 22.33 x 3.16 x 4.10 | 2013 / 20 GOOD | 3,432 |
 | `veh-kenworth-k100` | Kenworth K100 | cabover, 6x4, semi | body: dryVan, tank | 17.91 x 3.16 x 4.10 | 1960 / 20 GOOD | 3,284 |
-| `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square, 6x4, drawbar | - | 22.55 x 3.27 x 3.60 | 1970 / 30 WOOD | 5,072 |
+| `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square (its own cab), 6x4, drawbar | - | 22.66 x 3.27 x 4.00 | 1970 / 30 WOOD | 6,840 |
 | `veh-kenworth-t909-road-train` | Kenworth T909 Road Train | hood/square, 6x4, semi, drawbar+dolly | load: 2, 3 | 33.51 x 3.22 x 3.80 | 2009 / 75 COAL | 5,594 |
 | `veh-freightliner-cascadia` | Freightliner Cascadia | hood/sloped, 6x4, semi | body: dryVan, reefer | 22.38 x 3.16 x 4.10 | 2007 / 20 GOOD | 3,432 |
 | `veh-mack-b61` | Mack B-61 | bonnet/round, 6x4, semi | body: box, tank | 15.37 x 2.84 x 3.80 | 1953 / 15 GOOD | 3,448 |
 | `veh-mack-anthem` | Mack Anthem | hood/aero, 6x4, semi | body: dryVan, tank | 22.23 x 3.16 x 4.10 | 2018 / 20 GOOD | 3,444 |
-| `veh-mack-granite-dump` | Mack Granite Dump Truck | hood/square, 6x4 | - | 8.50 x 3.16 x 3.14 | 2002 / 14 COAL | 2,594 |
+| `veh-mack-granite-dump` | Mack Granite Dump Truck | hood/square (granite), 6x4 | - | 8.17 x 3.04 x 3.53 | 2002 / 14 COAL | 3,604 |
 | `veh-international-transtar` | International Transtar Cabover | cabover, 6x4, semi | body: dryVan, tank | 16.86 x 3.16 x 4.10 | 1968 / 20 GOOD | 3,172 |
 | `veh-international-acco` | International ACCO | cabover, 6x4 | body: dropside, tipper | 7.60 x 2.89 x 2.89 | 1965 / 10 GOOD | 2,164 |
-| `veh-western-star-4900` | Western Star 4900 | hood/square, 6x4, semi | body: dryVan, flatbed | 22.93 x 3.16 x 4.10 | 1990 / 20 GOOD | 3,720 |
+| `veh-western-star-4900` | Western Star 4900 | own cab (photoDraw), 6x4, semi | body: dryVan, flatbed | 22.10 x 3.05 x 4.10 | 1990 / 20 GOOD | 4,260 |
 | `veh-volvo-vnl` | Volvo VNL 860 | hood/aero, 6x4, semi | body: dryVan, reefer | 22.73 x 3.16 x 4.10 | 2018 / 20 GOOD | 3,444 |
 | `veh-tesla-semi` | Tesla Semi | cabover, 6x4, semi | body: dryVan, reefer | 20.61 x 3.18 x 4.10 | 2022 / 19 GOOD | 3,052 |
 | `veh-ford-model-tt` | Ford Model TT | bonnet/square, 4x2 | body: stake, box | 4.70 x 2.09 x 2.29 | 1917 / 1 GOOD | 1,874 |
@@ -118,11 +118,21 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-man-cla` | MAN CLA | cabover, 6x4 | body: tipper, dropside | 8.60 x 3.17 x 3.09 | 2006 / 18 COAL | 2,282 |
 | `veh-mb-econic` | Mercedes-Benz Econic | cabover, 6x2 | body: refuse, sweeper | 9.00 x 3.22 x 3.52 | 1998 / 10 GOOD | 1,958 |
 
-No list row was replaced; the titles and years are the list's. Two hold an approximation
-the list does not state: `veh-lohr-car-transporter` is a generic Lohr-style car carrier
-semi-trailer behind a European day-cab tractor, and `veh-magirus-ladder` is a Magirus
-M32-class ladder on a generic crew cab.
-
+**Western Star 4900** (`generator/westernStar4900.ts`, drawn through the kit's `photoDraw` hook) is
+modelled on the 4900EX/SA/SF and dump truck photographs in `assets/western-star-4900/`: the
+set-back front axle 1.05 m behind the bumper's face under deep fenders arched over the wheel (the
+arch 4 cm outside the steered tyre's sweep), the twin rectangular head lamps in a chrome bezel low in
+the fender noses and the indicator above them, the hood tapering from 2.04 m at the cowl to 1.6 m at
+the grille and falling from 2.09 m to 1.93 m, the 1.32 x 1.04 m chrome grille surround with its fine
+vertical bars, centre bar and emblem, the wrap-round chrome bumper (0.42-0.88 m), the chrome air
+cleaners with their lamp strips on the cowl, the split flat windscreen under the chrome visor and its
+five lamps, the West Coast and the fender-stalk convex mirrors, the cab 1.2 m long (BBC 3.1 m), the
+72 in high-roof (Stratosphere) sleeper whose crown rises from the cab roof to 3.9 m, the stacks
+with their heat shields beside the sleeper's front (held to 4.08 m), the step box under the door.
+Its flatbed (deck 16.15 m long, its top 1.44 m, 2.5 m wide, as the kit's) adds the deep main beams
+dropping behind the king pin and rising over the tandem and the strap winches; its dry van the
+slider over the tandem and side markers. The flatbed is 4,560 triangles without its load; LOD 176
+(van) and 196 (flatbed, with its two load masses).
 ## The kit
 
 A truck is a `TruckSpec` (`truckKit.ts`): its `livery` (colours by role: cab, cab2, body,
@@ -152,16 +162,72 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
   and lamps on it, fenders arched over the wheels, the bumper; the cab box behind, a US
   sleeper (raised and faired in when taller), chrome stacks and air cleaners. A `bonnet`
   (historic) has round fenders with the lamps on them and running boards.
-- **van**: bonnet, windscreen and box in one shell, cut round both axles' arches (Iveco
-  Daily, Ford Transit, the corrugated Citroen H).
+- **granite** (`CabSpec.granite`, `truckGranite.ts` `graniteCab`): the Mack Granite's own
+  hood cab, drawn instead of the kit's ([world-trucks-detail.md](world-trucks-detail.md), "The Mack Granite").
+- **van**: bonnet, windscreen and box in one shell, cut round both axles' arches. A van may
+  draw its own shell instead (see "A design's own drawing" below): `dailyShell` (the Iveco
+  Daily's, which draws its tail too, so the chassis adds no van tail), `transitShell` (the
+  Ford Transit Mk1's, given the same place and returning the same result; it sets
+  `drewOwnBody` on the result as it draws its arches and tail itself, so the chassis adds no
+  mudguards and no tail) or `typeHShell` (the Citroen H Van's, below).
 - **mining**: the deck across the front over the radiator, its handrails and the diagonal
   stair, the cab on the deck's left, the bumper; the dump body's canopy reaches over it.
+- **a design's own drawer**: a cab whose face the kind cannot express names its own
+  `CabSpec.cabDrawer`, drawn in place of its kind's (the kind still names it for the fleet's
+  features), and its trailers an optional `TrailerSpec.trailerExtras` (the Peterbilt 379; the
+  Kenworth C500's cab in [world-trucks-detail.md](world-trucks-detail.md); see "A design's own drawing" below).
+
+#### The Ford Transit Mk1
+
+The short-wheelbase panel van at its published size - 4.43 m over the bumpers, 2.69 m
+wheelbase, 1.97 m wide (2.24 m over the wing mirrors), 1.99 m high, 0.63 m tyres - measured
+on the four photographs in `assets/ford-transit-mk1/` (the side photo at about 241 px/m from
+its 4.43 m length; the arch radius, belt, bonnet, windscreen and door from it). Its own shell:
+the upright face from the sill to the bonnet's edge at 1.03 m, the short bonnet rising 0.67 m
+back to the windscreen's foot at 1.33 m, the windscreen raked 0.44 m back to 1.86 m and
+wrapped round its corners, the roof rounded in front and behind; the lower body cut round
+round wheel arches (a 9-piece crown and a lip each). The face from the 1966 camper's front
+photo: the head lamps in body-coloured pods at the very corners (chrome rings), the dark band
+under the bonnet's edge with the chrome FORD letters drawn in strokes, the silver grille with
+five dark slots and its uprights wrapping round the corners under the lamps, the round
+indicators in it, the chrome bumper round the corners with the plate. The sides: the cab
+doors with their windows and quarter-light posts, the door seams (the front edge rising from
+the arch), the belt crease the whole length, the swage between the arches, the drip rails;
+blank panel sides with the nearside (left) load door. The rear from the 1966 camper's rear
+photo: the twin doors with their windows, the tall tail lamps on the corners (indicator over
+the tail lamp, in a housing) with the reflectors, the split chrome bumper round the corners
+with the plate between, the tail pipe. Wing mirrors on stalks. The colour changes only the
+paint; the low detail keeps the lower body round the arches, the body to the belt, the
+bonnet, the cab and van box with its windscreen, the grille and both bumpers.
+
+#### The Citroen H Van
+
+The **Citroen H Van**'s shell (`typeHShell`, `typeHVan.ts`) is measured on the side-on photograph
+(247 px/m from the 2.53 m wheelbase) and checked against the front three-quarter, right
+side and rear photographs in `assets/citroen-h-van/`. A loft of levels whose plan has a
+flat face and corners that run from straight (the bonnet's raked cheeks, 0.24-0.40 m deep
+from the 0.72 m wide grille shell to the full 1.99 m) to quarter ellipses (the cab's
+corners, the roof's dome reaching back from the brow over the windscreen to full height at
+the B-pillar). The face: the upright grille shell (u 0.13, 0.44-1.35 m) with its slats,
+centre bar and double chevron, two vents and the plate; the cheeks' horizontal ribs, their
+two top vents and the round head lamps standing forward of them; the wings flaring 3 cm
+out of the side round the front wheels with a stone guard and the indicators; a tube
+bumper on brackets at 0.36 m. The one-piece windscreen (1.36-1.88 m, 0.14 m rake) in its
+rubber, wipers, chrome mirrors on arms. The sides: the rear-hinged cab doors with their
+raked front edge, rounded windows, ribs, handle and hinges; the belt crease at 1.30-1.36 m
+over two rows of horizontal ribs (0.066 m pitch) split by the seam at 0.91 m, the smooth
+upper panel, the gutter; the sliding door on the right, ribbed full height; the lockers'
+seams on the left; the arches' lips. The rear: the tailgate over the two ribbed doors.
+Front-wheel drive (the front axle driven), 0.70 m tyres, the floor-low sill at 0.28 m.
+The kit's van tail lamps and rear bumper are kept (the real lamps are round, on the
+corner pillars).
 
 ### Chassis
 
 Frame rails (inside the steered tyres' sweep), the engine block, axles with differentials,
 single or dual tyres (16-gons with a flat side on the road; `lite` 12-gons for a road
-train's trailers; spoked for the Model TT), mudguards below whatever rides over them, box or
+train's trailers; spoked for the Model TT), mudguards below whatever rides over them
+(none with `noRearBlades`: a US dump truck's bare tandem), box or
 round fuel tanks and side guards fitted into the gaps between the wheels' sweeps, the fifth
 wheel, a hitch. Any number of axles may steer (8x4 tippers, the AEC Mammoth Major, the
 BelAZ, the crane carrier): each steered axle is a pair of parts in the truck's node
@@ -173,7 +239,7 @@ axles, so the rig's Ackermann angles turn the second axle less.
 `box`, `curtain`, `reefer` (unit on the front wall), `container`, `tank` (round or
 elliptical, bands, walkway, manholes, saddles), `tipper` (bin, headboard, ribs, ram; with
 `load: gravel` a coal, an iron ore, a grain, a stone and a sand heap, each a hidden load part on the bin's floor,
-[loads.md](loads.md)), `dump` (a mining body with its canopy), `flatbed` (with no `load`, bundles of
+[loads.md](loads.md)), a `tipper` with `usDumpBin` is the US dump body (`truckGranite.ts` `usDumpBin`: [world-trucks-detail.md](world-trucks-detail.md), "The Mack Granite"), `dump` (a mining body with its canopy), `flatbed` (with no `load`, bundles of
 lumber and pallets of cement, each a hidden stepped load part on the deck: a bundle or a pallet a step,
 the bottom layer first), `dropside`, `canvas` (dropside and
 tilt), `logs` (the logs a hidden `wood` load part on the bunks, stepped a log or two at a time, the bottom row first), `mixer` (the tilted drum, its stripe, water tank, hopper and chute), `refuse`
@@ -183,6 +249,60 @@ cars a hidden `goods` load part on the lower deck, stepped a car a step, the low
 `fire` (roller-shutter lockers, roof ladder or monitor), `ladder` (turntable; the ladder set
 is a part), `sweeper`, `plough` (front blade), `lowLoader` (gooseneck, well deck, an
 excavator as `load: machine`, part of the model: no commodity), `artBox` (painted panels and lamps), `van`/`none`.
+
+### A design's own drawing
+
+A design drawn from its photographs (a detail pass, "Detailed designs" below) draws what the
+kit's generic parts cannot in its own module, through optional hooks on the spec; the kit still
+lays out the truck, its parts, rig and low detail, and every design that leaves a hook unset
+builds as before. Each hook is one design's, with that design's meaning:
+
+- **Whole cab or body** - `TruckSpec.ownCab(k, cab, place)` replaces the kit's cab of
+  `cab.kind` (returning the same `CabResult`) and `TruckSpec.ownBody(k, body, place)` the truck
+  body of `body.kind`, whose kind still names the cargo (`OwnBodyPlace`; the Volvo FMX Tipper).
+  `TruckSpec.photoDraw.cab(k, cab, place)` likewise replaces the cab, and
+  `photoDraw.trailer(k, trailer, { ox, rear, frameTop, pivot })` adds to each trailer's part
+  after the kit has drawn it (`PhotoTrailerPlace`); the cab spec still states the cab's sizes
+  (hood, cab and sleeper lengths), which the layout uses to place the fifth wheel (the Western
+  Star 4900). `CabSpec.granite` draws the Mack Granite's hood cab (`truckGranite.ts`
+  `graniteCab`) in place of the kit's hood cab, `BodySpec.usDumpBin` its US dump body in place
+  of the kit's tipper bin, and `ChassisSpec.noRearBlades` leaves out the flat mudguard blades
+  over the rear axles (the Mack Granite, below). `CabSpec.cabDrawer(k, cab, place)` is a
+  design's own cab drawer, used in the truck's part instead of the kind's (returning the same
+  `CabResult`), and `TrailerSpec.trailerExtras(k, trailer, { ox, rear, frameTop })` adds a
+  design's own trailer detail, drawn last in the trailer's part (the Peterbilt 379; the Kenworth
+  C500 and the Kenworth W900 draw their cabs on `cabDrawer` too; `cabDrawer`'s `CabResult` gives
+  the back wall, the steps' end for the fuel tanks and the width the tanks reach).
+  `BodySpec.bespokeBody(k, body, place)` draws a truck or trailer body in place of the kit's
+  body of its kind (`BodyPlace`), while its `kind` still tells the rest of the kit what it is
+  (the trailer's swing radius, its cargo), and `TrailerSpec.sideGuards: false` leaves a
+  semi-trailer's side guards out (a US trailer has none; a skirt or hose tubes stand there;
+  both the Kenworth W900).
+- **Van shells** (a `van` cab), each in place of the kit's `vanCab`: `CabSpec.dailyShell` (the
+  Iveco Daily's; it draws its tail too, so the chassis adds no van tail), `CabSpec.transitShell`
+  (the Ford Transit Mk1's; it sets `drewOwnBody` on its `CabResult` as it draws its wheel
+  arches and tail, so the chassis adds no rear mudguards and no tail) and `CabSpec.typeHShell`
+  (the Citroen H Van's `typeHVanCab`).
+- **Cab-over faces** - `CabSpec.ownFace(k, at)` is called in place of the kit's grille, head
+  lamps, bumper, sun visor and mirrors, with the shell's levels, front, back, bottom, half width
+  and the cab's placement (`OwnFaceAt`); the kit still draws the shell, windscreen, side glass,
+  steps, fenders and roof equipment (the Volvo FH16). `CabSpec.caboverFace(k, face)`: the kit
+  draws no grille, head lamps, bumper or sun visor (it keeps the mirrors) and calls the hook
+  last in `caboverCab`, inside the truck's part, with the shell's levels, front, back, half
+  width and bottom and the front axle's place and sweep (`CaboverFace`); the hook may draw
+  anything else on the cab too (deflectors, fairings, skirts) and keeps its own masses for the
+  low detail. `CabSpec.quarterWindow: false` leaves out the rear quarter window the kit draws on
+  a long cab-over without a sleeper box (both the Iveco S-Way).
+- **Fittings and trailer bodies** - `TruckSpec.ownFittings.truck(k, at)` and `.trailer(k, at)`
+  are called in the truck's part after its chassis and body, and in each trailer's part after
+  the trailer (`OwnFittingsAt`: the unit's x frame, hinge, the drawn cab, tyre radius and track,
+  the trailer's spec; the Volvo FH16). `TrailerSpec.trailerOwnBody(k, body, place)` draws the
+  trailer's body in place of the kit's body kind; the kit still draws the underframe, landing
+  gear, axles, mudguards, side guards and rear end (`TrailerBodyPlace`: the trailer's front and
+  rear, the underframe's top, the tyres and the axles' x), and the body kind stays what the
+  parameters and OpenTTD read (the Iveco S-Way).
+
+Masses drawn with `Kit.mass`/`keep` in a hook join the low detail like the kit's own.
 
 ### Trailers: a chain of sections
 
@@ -247,10 +367,17 @@ Caterpillar 797F 15.1 x 10.1 x 8.2 m, the Berliet T100 13.6 m long; the road tra
 each truck to its spec instead (`test/worldTrucks.test.ts`). The game needs a size class for
 them (the spec's open risk).
 
+## Detailed designs
+
+The trucks modelled from photographs beyond the kit - the FH16, FMX, S-Way, W900, C500, Peterbilt 379, Western Star 4900, Mack Granite, Iveco Daily, Ford Transit Mk1 and Citroen H Van - each with its own cab or body module, are described in [world-trucks-detail.md](world-trucks-detail.md).
+
 ## Deviations
 
 - Cab shapes are generic per kind: a design is its sizes, axles, colours and kit options, not a
-  surface traced from photographs; makers' badges, lettering and liveries' logos are left out.
+  surface traced from photographs; makers' badges, lettering and liveries' logos are left out. The
+  designs drawn from their photographs (the detail passes: "A design's own drawing", "Detailed
+  designs") add their own shells, faces, bodies and fittings, the Ford Transit Mk1's FORD letters
+  among them.
 - Doors open nowhere; cabs have no interiors.
 - Drawbar trailers and road train dollies have one hinge each, not two (above).
 - The mobile crane's boom and the turntable ladder are parts (`boom`, `ladder`) the game may

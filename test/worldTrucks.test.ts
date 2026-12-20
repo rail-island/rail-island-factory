@@ -105,7 +105,8 @@ describe("the world trucks", () => {
     it.each(combos.map((p) => [JSON.stringify(p), p] as const))(`${t.id} stands on its wheels, faces +x, keeps its rig and its budgets (%s)`, (_n, params) => {
       const spec = t.spec(params);
       const m = t.build(params);
-      expect(m.triangleCount()).toBeLessThanOrEqual(10_000);
+      // the model at rest and its largest load shown at once (docs/models/loads.md)
+      expect(m.budgetTriangleCount()).toBeLessThanOrEqual(10_000);
       const b = bounds(m);
       expect(b.lo[1]).toBeCloseTo(0, 5);
       // as long as its chain; a chute, a plough, a ladder or a boom may reach past it
@@ -118,7 +119,7 @@ describe("the world trucks", () => {
       expect(rig.joints ?? []).toEqual([]);
       // the head lamps at the front, the low detail within its budget, as long, glazed and on the road
       const lod = t.buildLod(params);
-      expect(lod.triangleCount()).toBeLessThanOrEqual(lodBudget(DESIGNS.get(proceduralId(t.id))!));
+      expect(lod.budgetTriangleCount()).toBeLessThanOrEqual(lodBudget(DESIGNS.get(proceduralId(t.id))!));
       const lb = bounds(lod);
       expect(lb.lo[1]).toBeCloseTo(0, 5);
       expect(lb.hi[0]! - lb.lo[0]!).toBeGreaterThan(0.95 * truckLength(spec));
