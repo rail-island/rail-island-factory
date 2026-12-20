@@ -5,6 +5,8 @@ import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign 
 import { arch, bar, beam, dial, face, panel, TAU, TOWER_PALETTE } from './towerParts.ts';
 import type { Vec3 } from './meshCore.ts';
 import { lodGableRoof, lodPolygon } from './lodKit.ts';
+import { eiffelTower, eiffelTowerLod } from './eiffelTower.ts';
+export { eiffelTower, eiffelTowerLod };
 const spec=(name:string,title:string,values:string[],def=values[0]!):ParamSpec=>({name,title,default:def,values:values.map(value=>({value,title:value}))});
 const CLOCK:ParamSpec[]=[{name:'time',title:'Clock time',default:'time1010',values:[{value:'time1010',title:'10:10'},{value:'time0300',title:'3:00'}]}];
 const BELL=[spec('storeys','Storeys',['3','4','5']),spec('roof','Roof finish',['teal','red'])];
@@ -78,75 +80,6 @@ function truss(m:MeshBuilder,mat:string,y0:number,y1:number,r0:number,r1:number,
     }
   }
 }
-export function eiffelTower(given?:ParamValues):MeshBuilder{
-  resolveParams([],given); const m=model();
-  m.scope('Four splayed lattice piers',()=>{
-    for(const sx of [-1,1])for(const sz of [-1,1]){
-      m.box('stone',sx*52,sz*52,21,21,0,5);
-      const stages=[[5,52,8.5],[28,42,7],[57,29,5],[115,16,3.4]];
-      for(let k=0;k<stages.length-1;k++){
-        const [y0,c0,r0]=stages[k]!,[y1,c1,r1]=stages[k+1]!;
-        const pts=(t:number):Vec3[]=>{const c=c0!+(c1!-c0!)*t,r=r0!+(r1!-r0!)*t,y=y0!+(y1!-y0!)*t;return [[sx*c-r,y,sz*c-r],[sx*c+r,y,sz*c-r],[sx*c+r,y,sz*c+r],[sx*c-r,y,sz*c+r]];};
-        const n=k===2?3:2;
-        for(let j=0;j<n;j++){
-          const a=pts(j/n),b=pts((j+1)/n);
-          for(let f=0;f<4;f++){const q=(f+1)%4;beam(m,'iron',a[f]!,b[f]!,1.0);beam(m,'iron',a[f]!,b[q]!,.48);beam(m,'iron',a[f]!,a[q]!,.5);}
-        }
-      }
-    }
-  });
-  m.scope('Arches and observation decks',()=>{
-    // Decorative arches span the open space underneath the first platform.
-    for(let s=0;s<4;s++)for(let i=0;i<18;i++){
-      const point=(t:number):Vec3=>{const y=8+42*Math.sin(t);return face(s,50*Math.cos(t),y,52-.36*y);};
-      const a=i*Math.PI/18,b=(i+1)*Math.PI/18;
-      beam(m,'iron',point(a),point(b),1.3);
-      const p=point((a+b)/2),x=50*Math.cos((a+b)/2);if(Math.abs(x)<32)beam(m,'iron',p,face(s,x,56,33),.45);
-    }
-    for(const [y,w] of [[57,72],[115,42],[276,13]]){
-      if(w!>20){
-        const walk=w!>50?9:6;
-        for(const sign of [-1,1]){
-          m.box('iron',0,sign*(w!-walk)/2,w!,walk,y!,y!+3);
-          m.box('iron',sign*(w!-walk)/2,0,walk,w!-2*walk,y!,y!+3);
-        }
-      }else band(m,'iron',w!,y!,3);
-      for(let s=0;s<4;s++){
-        bar(m,'iron',s,-w!/2,y!+5,w!/2,y!+5,w!/2,.35);
-        for(let x=-w!/2+1;x<w!/2;x+=3.6)bar(m,'iron',s,x,y!+3,x,y!+5,w!/2,.22);
-      }
-    }
-  });
-  m.scope('Tapered upper lattice and antenna',()=>{
-    truss(m,'iron',118,190,16,7.5,5,.9);truss(m,'iron',190,276,7.5,3.8,6,.7);
-    band(m,'dark',8.8,279,5);m.loft('iron',rect(9,9),284,rect(3.8,3.8),296);
-    m.prism('iron',ngon(8,1.5),296,314);m.prism('steel',ngon(8,.6),314,330);
-  });return m;
-}
-
-/** Distant silhouette: four solid tapered piers, decks and a continuous crown. */
-export function eiffelTowerLod(given?: ParamValues): MeshBuilder {
-  resolveParams([], given);
-  const m = model();
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    m.box('stone', sx * 52, sz * 52, 21, 21, 0, 5);
-    const stages = [[5, 52, 8.5], [28, 42, 7], [57, 29, 5], [115, 16, 3.4]];
-    for (let k = 0; k < stages.length - 1; k++) {
-      const [y0, c0, r0] = stages[k], [y1, c1, r1] = stages[k + 1];
-      m.loft('iron', rect(r0 * 2, r0 * 2, sx * c0, sz * c0), y0,
-        rect(r1 * 2, r1 * 2, sx * c1, sz * c1), y1);
-    }
-  }
-  for (const [y, w] of [[57, 72], [115, 42], [276, 13]]) band(m, 'iron', w, y, 3);
-  m.loft('iron', rect(32, 32), 118, rect(15, 15), 190);
-  m.loft('iron', rect(15, 15), 190, rect(7.6, 7.6), 276);
-  band(m, 'dark', 8.8, 279, 5);
-  m.loft('iron', rect(9, 9), 284, rect(3.8, 3.8), 296);
-  m.prism('iron', ngon(4, 1.5), 296, 314);
-  m.prism('steel', ngon(4, .6), 314, 330);
-  return m;
-}
-
 export function bellTower(given?:ParamValues):MeshBuilder{
   const p=resolveParams(BELL,given),n=+p.storeys!,m=model(p.roof),h=n*4.8;
   m.scope('Stone and timber storeys',()=>{

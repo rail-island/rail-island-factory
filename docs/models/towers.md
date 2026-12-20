@@ -1,6 +1,6 @@
 # Towers
 **Covers** - the eight models in the webapp's Towers group, their parameters, scale conversion and source attribution.
-**Code** - `generator/towers.ts`, `generator/towerParts.ts`, `generator/generate.ts`, `test/towers.test.ts`, `test/buildingScale.test.ts`, `assets/tower-*/`
+**Code** - `generator/towers.ts`, `generator/eiffelTower.ts`, `generator/towerParts.ts`, `generator/generate.ts`, `test/towers.test.ts`, `test/buildingScale.test.ts`, `assets/tower-*/`
 **See also** - [parameters.md](parameters.md), [export.md](export.md), [reproductions.md](reproductions.md)
 
 ## Catalog and geometry
@@ -16,14 +16,15 @@ separates structural sections so they can be inspected in the factory.
 |---|---:|---|
 | tower-bell | 1,362 | `storeys`: 3, 4, 5; `roof`: teal, red |
 | tower-bigben | 8,104 | `time`: time1010 (10:10), time0300 (3:00) |
-| tower-eiffel | 9,458 | fixed landmark |
+| tower-eiffel | 24,936 | fixed landmark |
 | tower-radio | 3,132 | `bays`: 8, 6, 10; `dishes`: 2, 0, 4 |
 | tower-stone | 2,014 | `storeys`: 3, 2, 4; `banners`: red, blue, none |
 | tower-kenney | 476 | `storeys`: 2, 3, 4; `battlements`: 8, 12 |
 | tower-transmission | 4,600 | `arms`: 3, 2; `bays`: 6, 5, 7 |
 | tower-watch | 2,086 | `storeys`: 3, 2, 4; `banners`: red, blue, none |
 
-10,000 triangles is the ceiling for **every** parameter combination. Simple
+10,000 triangles is the ceiling for **every** parameter combination, except the
+Eiffel Tower, a large landmark held between 20,000 and 30,000. Simple
 stylized towers use less geometry rather than spending the budget on invisible
 surfaces. There are 48 parameter combinations across the eight designs.
 Unknown parameter names and unsupported values throw through `resolveParams`.
@@ -32,8 +33,19 @@ Big Ben has four layered clock faces with radial Roman numerals and matching
 hour/minute hands, shaft lancets, projecting stone ribs, corner quoins, a louvred
 belfry, pinnacles and a ribbed dark roof. The clock parameter is a static pose,
 not an animation. Small facade ornament is planar; silhouette ribs have depth.
-The Eiffel Tower has four separate tapered truss piers, curved decorative arches,
-three observation levels (the lower two are open-centred walkways), an open upper lattice and antenna. The bell tower keeps
+The Eiffel Tower (`generator/eiffelTower.ts`) follows the real concave profile: one
+monotone curve gives the outer half-width at every height (62.5 m at the ground, 35 m
+at the first floor at 57.6 m, 19.5 m at the second at 115.7 m, 5.6 m at the third at
+276 m) and a second the width of each pier. The four piers are box trusses of four
+chords with every face braced, the wide lower faces in two crossed bays either side
+of a post; above the second floor they continue as the corner columns of the joined
+shaft, whose faces carry crossed girders and, in the wider bays, a finer cross. A
+double-chord lattice arch with spandrel posts spans each face under the first floor.
+The first floor has its frieze girder with an arcade, an open-centred deck, railings
+and four glazed pavilions; the second its arcaded girder, the glazed lower level, the
+upper deck and the lift machinery house; the summit the glazed third-floor cabin, the
+open gallery, Eiffel's apartment, the campanile ribs, the lighthouse lantern and the
+red-and-white antenna mast to 330 m. Its distant level lofts the same curves. The bell tower keeps
 the timber/stone character and steep teal gable of its reference, with an open
 belfry and a visible bell. The stone towers keep their square crenellated form,
 6 m keep storeys (the shipped heights depend on them) and a 1.8 x 2.9 m arched
