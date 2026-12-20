@@ -15,6 +15,7 @@ import { collectTriangles, parseGlb } from "../generator/glbTriangles.ts";
 import { MeshBuilder } from "../generator/meshBuilder.ts";
 import { TYPE_META } from "../generator/sets/blockType.ts";
 import { sample } from "./catalogCache.ts";
+import catalogModels from "../generator/catalogModels.json";
 
 const byId = (id: string): ProceduralDesign => OLD_TOWN_HOUSES.find((d) => d.id === proceduralId(`oldtown-${id}`))!;
 
@@ -153,5 +154,7 @@ describe("the old-town houses", () => {
     expect(t).toMatchObject({ placement: "perimeter", ground: "pavement", district: "historic", overlay: "historic" });
     expect(Object.keys(t.cities)).toEqual(["town", "city"]);
     expect(Object.keys(t.params.spacing)).toEqual(["touching", "tight"]);
+    // the block and its houses are confirmed: a draft preview hides the type from the site's catalog
+    for (const id of ["proc-preview-block-old-town", ...OLD_TOWN_HOUSES.map((d) => d.id)]) expect(catalogModels.ids, id).toContain(id);
   });
 });
