@@ -410,6 +410,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-jnr-dd51": loco(RAIL, { presets: presets({ livery: "hokutosei" }) }),
   "proc-vehicle-blue-train-24": pax(34, RAIL, { variants: [at({ unit: "dining" }, { capacity: 24 })], presets: presets({ unit: "dining" }) }),
   "proc-vehicle-cp-2300": series(70, 84, ELRL, { cars: 4, liveries: ["usgl"] }),
+  "proc-vehicle-cp-3500": series(88, 150, ELRL, { cars: 4 }),
   "proc-vehicle-mtr-airport-express": series(60, 64, ELRL, { cars: 8 }),
   "proc-vehicle-mtr-m-train": pax(230, ELRL, {
     variants: [at({ unit: "bCar" }, { capacity: 250 }), at({ unit: "cCar" }, { capacity: 250 }), at({ unit: "dCar" }, { capacity: 250 })],

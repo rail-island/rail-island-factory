@@ -833,6 +833,10 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-cp-3500": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-cr-25t-coach": [
     "unit",
     "livery"

@@ -223,6 +223,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: W2780000-3154 stat CTrebova2006-11.jpg", url: "https://commons.wikimedia.org/wiki/File:W2780000-3154_stat_CTrebova2006-11.jpg" },
   ],
   "proc-vehicle-ciwl-car": [{ title: "Wikipedia: Compagnie Internationale des Wagons-Lits", url: "https://en.wikipedia.org/wiki/Compagnie_Internationale_des_Wagons-Lits" }, { title: "Wikimedia Commons: CIWL-Logo-bleu.jpg", url: "https://commons.wikimedia.org/wiki/File:CIWL-Logo-bleu.jpg" }],
+  "proc-vehicle-cp-3500": [{ title: "Wikipedia (pt): S\u00e9rie 3500 da CP", url: "https://pt.wikipedia.org/wiki/S%C3%A9rie_3500_da_CP" }, { title: "Wikipedia (pt): Fertagus", url: "https://pt.wikipedia.org/wiki/Fertagus" }],
   "proc-vehicle-cp-2300": [{ title: "Wikipedia (pt): Série 2300 da CP", url: "https://pt.wikipedia.org/wiki/S%C3%A9rie_2300_da_CP" }, { title: "Wikipedia (pt): Série 2400 da CP", url: "https://pt.wikipedia.org/wiki/S%C3%A9rie_2400_da_CP" }],
   "proc-vehicle-cr-china-star": [{ title: "Wikipedia: China Railway DJJ2", url: "https://en.wikipedia.org/wiki/China_Railway_DJJ2" }],
   "proc-vehicle-cr-blue-arrow": [{ title: "Wikipedia: China Railway DJJ1", url: "https://en.wikipedia.org/wiki/China_Railway_DJJ1" }],
