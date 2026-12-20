@@ -51,7 +51,7 @@ export const COLUMNS: readonly Column[] = [
   { key: "title", label: "Title", unit: null, type: "text", dir: "asc", table: true, value: (r) => r.title },
   { key: "id", label: "Id", unit: null, type: "text", dir: "asc", table: false, value: (r) => shownId(r) },
   { key: "category", label: "Category", unit: null, type: "text", dir: "asc", table: false, value: (r) => r.category },
-  { key: "group", label: "City pool", unit: null, type: "text", dir: "asc", table: true, value: (r) => r.group },
+  { key: "group", label: "Family", unit: null, type: "text", dir: "asc", table: true, value: (r) => r.group },
   // What the game charges to unlock the whole design, in rail tokens (docs/models/token-prices.md).
   { key: "tokenPrice", label: "Price", unit: "RT", type: "num", dir: "desc", table: true, value: (r) => r.tokenPrice ?? null },
   { key: "triangles", label: "Triangles", unit: null, type: "num", dir: "desc", table: true, value: (r) => r.triangles },
@@ -355,7 +355,7 @@ const CHIP_LABELS: Readonly<Record<string, string>> = {
   jet: "Jet",
   propeller: "Propeller",
   airship: "Airship",
-  // the Structures, Rails and roads and City blocks rows: a set, a district
+  // the Structures, Rails and roads and City blocks rows: a set, a block type's zone
   bridge: "Bridges",
   busStop: "Bus stops",
   station: "Railway stations",
@@ -373,7 +373,7 @@ const CHIP_LABELS: Readonly<Record<string, string>> = {
   commercial: "Commercial",
   industrial: "Industrial",
   historic: "Historic",
-  highrise: "High-rise",
+  civic: "Civic",
 };
 
 /**

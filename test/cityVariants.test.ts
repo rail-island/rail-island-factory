@@ -1,6 +1,7 @@
 // City variants (generator/cityVariants.ts): what the game's cities may stand of
 // each building -- its shape variants with their measured sizes, its colour values
-// tagged with palettes, its height bands and its party-wall sides -- exported as
+// tagged with palettes, its height in metres, its use, style and tags (what a block
+// type's hosts select) and its party-wall sides -- exported as
 // game.city. Nothing the old fixed presets built is lost (the baseline is their last
 // table), and every value a city samples is described.
 import fs from "node:fs";
@@ -8,8 +9,8 @@ import { describe, expect, it } from "vitest";
 import { BUILDINGS, VILLAGE_DESIGNS, catalogFields } from "../generator/generate.ts";
 import { exportMeta, measuredExtent, metaEntry, withCityUse } from "../generator/catalog.ts";
 import { resolveParams } from "../generator/design.ts";
-import { CITY_POOLS, NOT_IN_CITIES, cityColours, cityExport, cityShapes, heightBand, inCities } from "../generator/cityVariants.ts";
-import { ALL_PALETTES } from "../generator/sets/blockType.ts";
+import { CITY_FAMILIES, NOT_IN_CITIES, STUDS_PER_METRE, cityColours, cityExport, cityShapes, cityUseOf, inCities } from "../generator/cityVariants.ts";
+import { ALL_PALETTES, STYLES, USES } from "../generator/sets/blockType.ts";
 
 const baseline = JSON.parse(fs.readFileSync(new URL("./fixtures/city-presets-baseline.json", import.meta.url), "utf8")) as { presets: Record<string, Array<Record<string, string>>> };
 const all = [...BUILDINGS, ...VILLAGE_DESIGNS];
@@ -75,11 +76,22 @@ describe("city variants", () => {
     }
   });
 
-  it("give a height band to every storey count a city varies", () => {
+  it("give every city building a use and a style a block type can select", () => {
     for (const d of cityDesigns) {
-      const group = catalogFields(d).group;
-      if (!["commercial", "comm_classic", "skyscraper_c"].includes(group)) continue;
-      for (const s of cityShapes(d, group, d.game?.city)) expect(heightBand(d, group, s), `${d.id} ${JSON.stringify(s)}`).toBeDefined();
+      const f = cityUseOf(d.id, catalogFields(d).group, d.game?.city);
+      expect(USES as readonly string[], d.id).toContain(f.use);
+      expect(STYLES as readonly string[], d.id).toContain(f.style);
+    }
+    for (const [family, f] of Object.entries(CITY_FAMILIES)) {
+      expect(USES as readonly string[], family).toContain(f.use);
+      expect(STYLES as readonly string[], family).toContain(f.style);
+    }
+  });
+
+  it("give every variant its height in metres, read off its measured size", () => {
+    const pick = all.filter((d) => ["proc-building-commercial-brick", "proc-building-oldtown-gothic", "proc-building-panel-slab"].includes(d.id));
+    for (const b of exportMeta(pick).buildings) {
+      for (const v of b.game!.city!.variants) expect(v.height, `${b.id} ${JSON.stringify(v.params)}`).toBeCloseTo(v.size[1] / STUDS_PER_METRE, 2);
     }
   });
 
@@ -96,7 +108,10 @@ describe("city variants", () => {
       const size = measuredExtent(design, v.params ?? {});
       expect(v.size).toEqual(size.map((n) => Math.round(n * 1e4) / 1e4));
     }
-    expect(brick.game!.city!.variants.find((v) => v.params?.storeys === "2")?.band).toBe("low");
+    const two = brick.game!.city!.variants.find((v) => v.params?.storeys === "2")!;
+    const four = brick.game!.city!.variants.find((v) => v.params?.storeys === "4")!;
+    expect(two.height).toBeLessThan(four.height);
+    expect(brick.game!.city).toMatchObject({ use: "shop", style: "modern" });
     // the corner shop's right side is a second shop front
     expect(meta.buildings.find((b) => b.id === "proc-building-comm-corner-shop")!.game?.city?.party).toEqual(["back", "left"]);
     expect(meta.buildings.find((b) => b.id === "proc-building-sky-twin-towers")!.game?.city).toBeUndefined();
@@ -104,8 +119,8 @@ describe("city variants", () => {
     expect(withCityUse(metaEntry(fountain, catalogFields(fountain)), fountain).game?.city?.variants).toHaveLength(1);
   });
 
-  it("are offered by the city pools only", () => {
+  it("are offered by the city families only", () => {
     expect(cityExport({ id: "proc-building-station-hotel" }, "station", () => [1, 1, 1])).toBeNull();
-    expect(CITY_POOLS.has("commercial")).toBe(true);
+    expect(CITY_FAMILIES.commercial).toBeDefined();
   });
 });

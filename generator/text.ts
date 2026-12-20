@@ -29,7 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BUILDINGS, VILLAGE_DESIGNS, ALL_VEHICLES, CHARACTER_DESIGNS } from "./generate.ts";
-import { BLOCK_PARAM_TEXT, SETS } from "./sets/registry.ts";
+import { BLOCK_PARAM_TEXT, BLOCK_ZONE_TEXT, SETS } from "./sets/registry.ts";
 import { WOODS } from "./woods.ts";
 import * as bridgeSet from "./sets/bridge.ts";
 import * as cityWallSet from "./sets/cityWall.ts";
@@ -167,6 +167,7 @@ export function exportedText(): Map<string, string> {
     out.set(`set.blockType.param.${name}`, p.label);
     for (const [value, label] of Object.entries(p.values)) out.set(`set.blockType.param.${name}.${value}`, label);
   }
+  for (const [zone, label] of Object.entries(BLOCK_ZONE_TEXT)) out.set(`set.blockType.zone.${zone}`, label);
   for (const { design: w } of WOODS) {
     out.set(`woods.${w.name}`, w.label);
     paramText(out, `woods.${w.name}`, w.params);

@@ -108,61 +108,86 @@ that moved.
 filled with, and the fill that fills it. There are eight archetypes - `houses`, `street`,
 `highrise`, `industrial`, `towerblock`, `panel_estate` (a housing estate of panel houses,
 [panel-houses.md](panel-houses.md)), `old_town` (a historic centre of burgher houses wall to
-wall, [old-town-houses.md](old-town-houses.md)), `landmark` - each in `TYPE_META` with its pools
-(building `group`s) and their fixed mix, its placement (`perimeter` frontages or one `single`
-building), its `ground` (`pavement`, `concrete` or null for the biome), an optional centrepiece
-pool, an exclusion key two neighbouring blocks may not share, ring pools for a single building,
-`landmarkIn` (the city types whose single blocks stand the settlement's plaza-landmark instead,
-a village's church), and which settlements grow it: a weight per city type and ring (`cities`)
-and a per-settlement cap (`limits`). Flags replace ids the game used to hard-code: `district`
-(the family a city profile reweights and neighbouring blocks attract), `overlay` (the city
-overlay's colour family), `profileFactors` and `decoration` (a village or industrial fence;
-`heights` limits it to blocks of those height bands). Cities never wall their streets: there is no
-noise-wall decoration. Two optional fields serve the historic centre: `corners` (a pool `group`
-and a `chance`: the corner house a frontage tries first, below) and `extraPalettes` (palettes
-beyond the six that only this type rolls, with their weights).
+wall, [old-town-houses.md](old-town-houses.md)), `landmark` - each in `TYPE_META` with:
 
-**Block parameters.** A block takes one value of each of three parameters, rolled when a city
-grows it and stored on the game's block record: `spacing` (`SPACINGS`: `touching` - wall to wall,
-`tight` - rows broken now and then by a passage, `open`, `wide`; each a gap, a jitter, a setback
-from the street, a density boost, a corner clearance and whether it builds rows), `colour` (one of the named `PALETTES`: warm, earth, brick, pastel, cool,
-stone; or one of the `EXTRA_PALETTES`, `vivid`, where the type's `extraPalettes` lists it) and
-`height` (`mixed`, `low`, `mid`, `tall`). `params` in a type's data lists the spacings and
-heights it may take, with weights; every type may take every one of the six palettes, weight 1
-each, and only its own extra ones (`old_town`: `vivid`, weight 3), so a type without extras rolls
-exactly as before. `ALL_PALETTES` is every palette a building's colour value may be tagged with.
-`rollBlockParams` rolls them (the city's dominant palettes and the neighbours' schemes weigh
-the colour), `storedBlockParams` reads a stored record's.
+- `zone` (`ZONES`: residential, commercial, industrial, historic, civic): the family the player
+  can ask a block to be and neighbouring blocks cohere by;
+- `placement` (`perimeter` frontages or one `solo` building);
+- `hosts`: the buildings it stands, as selectors over the buildings' city facts
+  ([game-properties.md](game-properties.md), "City facts") - a `match` (`model` id, `use`, any
+  of `style`, all of `tags`, `corner`), a `weight`, a `role` (`front` by default, `corner` - the
+  building that starts a frontage, `center` - the tower block's tower, `solo` - the one building
+  of a solo block) and optional narrower `values`. A block lists what it hosts; a building names
+  no block or pool;
+- `layout`: the spacings it may take with weights, its height window in metres, the height
+  presets with weights, and `lead` - the share of a frontage its lead model takes;
+- `interior` (`courtyard`, `garden`, `yard`, or none): what fills the block's middle -
+  `groundOf` paves a courtyard, concretes a yard and leaves a garden to the biome;
+- `fits`: piecewise curves over the site features (`FEATURES`: `centre` distance 0..1,
+  `mainRoad` frontage 0..1, `water`, `slope`, `size`) that `siteFit` multiplies - the old town
+  round the square, industry at the edge, high-rise off the slopes;
+- `minSize` (the smallest settlement it grows in), `limits` (a per-settlement cap),
+  `exclusionKey` (two neighbouring blocks may not share it), `landmarkIn` (the city types whose
+  solo blocks stand the settlement's plaza landmark, a village's church), `decoration` (a
+  village or industrial fence, raised by the buildings of its `use`) and `extraPalettes`
+  (palettes beyond the six that only this type rolls: `old_town` `vivid`, weight 3).
+
+Cities never wall their streets: there is no noise-wall decoration.
+
+**Block parameters.** A block takes three settings, rolled when a city grows it and stored on
+the game's block record: `spacing` (`SPACINGS`: `touching` - wall to wall, `tight` - rows broken
+now and then by a passage, `open`, `wide`; each a gap, a jitter, a setback, a density boost, a
+corner clearance and whether it builds rows), `palette` (one of the six `PALETTES` or a type's
+extra one) and its height window `heightMin`/`heightMax` in metres (a preset of the type's
+window - `mixed`, `low`, `mid`, `tall` - scaled by the city's height and lowered toward its edge:
+`heightWindow`, `GRADIENT_CENTRE`/`GRADIENT_EDGE`). `rollBlockParams` always draws three numbers
+(spacing, preset, palette) whatever is fixed; the city's palettes and the neighbours' weigh the
+palette. `storedBlockParams` reads a stored record, the old `colour` and `height` names
+included. The registry's parameter rows (`spacing`, `colour`, `height`) are the editor's labels.
 
 **Retired types.** The fifteen types before the archetypes are retired aliases in the registry
-(`comm_low` draws as `street`) and `RETIRED_PARAMS` gives each the parameters it is read with (a
-`comm_low` record is a `low` street, `village_red` a `brick` block of houses), so a saved city
-keeps its character.
+(`comm_low` draws as `street`) and `RETIRED_PARAMS` gives each the settings it is read with.
 
-**The fill.** Both the game's planners and the site's block previews run the module's fill:
-`pickCandidate` (a group by the mix, a candidate weighted by its width and filtered by the
-block's height band), `chooseColours` (a building's colour values by the block's palette, the
-map's standing variants favoured and, past a settlement's budget of new ones, reused),
-`fillRun` (one frontage walked slot by slot with the spacing; the caller answers whether a
-footprint fits, or where the building in its way ends; a gap narrower than `MIN_GAP`, 2.5 studs,
-is never left - two buildings that would stand closer touch when both draw party walls on their
-flanks and move `MIN_GAP` apart otherwise, and a refused wall-to-wall slot is not retried; on a
-spacing that builds rows, `touching` and `tight`, the buildings with flank party walls are
-`ROW_BIAS` times commoner, so a tight block of houses is a row of the village's row houses) and `touchingSides` / `partyValues` (the
-faces two footprints share, which a design with party walls draws blank;
-[game-properties.md](game-properties.md)). The game supplies the frontages and the fit;
-everything chosen is the module's. On a type with `corners`, `fillRun` first draws one number
-against the `chance` at each frontage's start and, when it falls under, picks from the corner
-group before the density roll: the frontage starts at the block's corner, and a building there
-turns its right flank (+X) to the cross street (the oriel house's oriel). Other types draw no
-extra number.
+**The fill.** Both the game's planners and the site's block previews run the module's fill.
+`hostLists` splits the type's hosts by role over the candidates, each weighted by its own weight
+and the city's era (`eraFactor`: an old city favours `OLD_STYLES`); a building made for a corner
+stands on a frontage only at its corner. `pickCandidate` draws a host by weight and a candidate
+in it by width, under a `SlotRule` relaxed in order until something fits (all of it, without the
+height step, without the window, the lot only). `fillRun` walks one frontage:
 
-The data rides in `blockType.meta.json`; the game refuses an import naming a ground, city type,
-ring or decoration it does not know. `test/blockTypes.test.ts` checks the names, that every city
-type and ring can grow a type no exclusion can starve, the retired aliases and the fill
-(height filter, palette colouring, reuse, wall-to-wall walks, the minimum gap, the row bias,
-party walls); the pins hold the
-data, the parameter rolls, a frontage per spacing and a party-wall case.
+1. **Corners first**: a corner host, else the tallest frontage building that fits the window;
+   the building turns its right flank (+X) to the cross street.
+2. **Lead and accents**: the first building past the corner is the frontage's lead; later slots
+   take the lead model (its colours kept) with the type's `lead` share - never relaxed - and an
+   accent otherwise. No variant stands twice in a row.
+3. **Heights in step**: a lead within `LEAD_STEP` (4 m) of its neighbour, an accent within
+   `ACCENT_STEP` (8 m).
+4. **Height gradient**: the window rises by `MAIN_BOOST` (3 m) on a main-street frontage; the
+   game lowers it toward the edge through the preset.
+
+`chooseColours` picks a building's colour values by the block's palette, the map's standing
+variants favoured and, past a settlement's budget of new ones, reused. A gap narrower than
+`MIN_GAP` (2.5 studs) is never left - two buildings touch when both draw flank party walls and
+move `MIN_GAP` apart otherwise; on a spacing that builds rows the row builders are `ROW_BIAS`
+times commoner. `touchingSides` / `partyValues` find the faces two footprints share
+([game-properties.md](game-properties.md)). The game supplies the frontages and the fit.
+
+The data rides in `blockType.meta.json`. `test/blockTypes.test.ts` checks the names, that every
+host selects a catalog building, the site fit, the parameter rolls, the hosts and the fill; the
+pins hold the data, the rolls, a frontage per spacing and a party-wall case.
+
+## City styles
+
+`cityStyle` is a landed set (`generator/sets/cityStyle.ts`, phase 2, not collectible): the
+character a player picks for a city - `rural`, `garden`, `historic` (default), `modern`,
+`industrial`. Each in `TYPE_META` has its block-type weights (`types`), its palettes, and its
+density, height and era. `SIZE_SCALE` scales a style by the settlement's size (a city taller and
+denser than a village) - there are no per-size tables. The player's sliders (-1..1) shift it:
+`typeWeights` (the weights times a per-type mix), `heightScale`, `densityOffset`, `eraOf`.
+`PROFILE_STYLES` maps the game's old city profiles to styles, and `defaultStyleFor(size)` is the
+style a new city takes without a landmark (a village rural, else historic). A landmark suggests
+one: its `plaza.style` ([game-properties.md](game-properties.md)). The pins hold the data and
+the scales.
 
 ## The export
 

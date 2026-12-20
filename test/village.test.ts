@@ -45,7 +45,15 @@ describe("the village houses", () => {
     }
     expect(VILLAGE_CATALOG).toMatchObject({ category: "Village", group: "village" });
     // the export entries carry the village fields, not the skyscrapers'
-    for (const e of exportMeta(VILLAGE_HOUSES).buildings) expect(e).toMatchObject({ category: "Village", group: e.id.startsWith("proc-building-village-timber-") ? "village_red" : "village", defaultScale: 1 });
+    // (the catalog family stays factory-side: an entry carries its city facts instead)
+    const entries = exportMeta(VILLAGE_HOUSES).buildings;
+    for (const e of entries) {
+      expect(e).toMatchObject({ category: "Village", defaultScale: 1 });
+      expect(e).not.toHaveProperty("group");
+      if (e.game?.city) expect(e.game.city, e.id).toMatchObject({ use: "house", style: "rural" });
+    }
+    // every house a city stands (the alpine hut stands only where a player puts it)
+    expect(entries.filter((e) => e.game?.city).map((e) => e.id)).toEqual(entries.map((e) => e.id).filter((id) => id !== "proc-building-village-alpine-hut"));
   });
 
   it("offer far more variants than designs", () => {

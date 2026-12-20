@@ -30,7 +30,12 @@ describe("the commercial buildings", () => {
     for (const d of COMMERCIAL_BUILDINGS) {
       expect(DESIGNS.get(proceduralId(d.id))).toBe(d);
       expect(designSource(proceduralId(d.id))).toBe("commercial.ts");
-      expect(exported.find((e) => e.id === d.id)).toMatchObject({ ...COMMERCIAL_CATALOG, params: d.params });
+      // the catalog family stays factory-side: the export carries the city facts instead
+      const { group: _family, ...catalog } = COMMERCIAL_CATALOG;
+      const entry = exported.find((e) => e.id === d.id)!;
+      expect(entry).toMatchObject({ ...catalog, params: d.params });
+      expect(entry).not.toHaveProperty("group");
+      expect(entry.game?.city?.use).toBe("shop");
     }
   });
 

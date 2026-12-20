@@ -10,6 +10,7 @@ import { setMeta } from "../generator/sets/setsExport.ts";
 const SHIPPED: Record<SetName, readonly string[]> = {
   blockType: ["village", "village_red", "comm_classic", "comm_large", "comm_small", "comm_low", "comm_oldtown", "comm_street", "comm_tenement", "skyscraper_a", "skyscraper_b", "industry", "tower", "historical", "landmark"],
   busStop: ["shelter", "canopy", "cargo"],
+  cityStyle: ["rural", "garden", "historic", "modern", "industrial"],
   cableCarStation: ["open_gantry", "alpine_chalet", "glass_modern", "concrete_drive"],
   port: ["wooden_jetty", "concrete_quay", "passenger_terminal", "river_jetty", "river_quay", "river_terminal"],
   airport: ["grass_field", "regional", "international"],

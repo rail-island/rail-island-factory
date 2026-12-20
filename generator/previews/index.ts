@@ -154,7 +154,7 @@ function blockFamilies(): PreviewFamily[] {
     source: `previews/blocks${name}.ts`,
     designs: typesOf("blockType").filter((t) => family(t.id) === name).flatMap((t) => {
       const meta = blockType.TYPE_META[t.id];
-      return designs({ category: "City blocks", group: meta?.district ?? meta?.overlay ?? "other", prefix: "block", build, buildLod, params: BLOCK_PARAMS, lodTriangles: 12000, sourceTree: false }, [t]);
+      return designs({ category: "City blocks", group: meta?.zone ?? "other", prefix: "block", build, buildLod, params: BLOCK_PARAMS, lodTriangles: 12000, sourceTree: false }, [t]);
     }),
   }));
 }

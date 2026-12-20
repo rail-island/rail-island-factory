@@ -39,7 +39,6 @@ describe("exportMeta", () => {
         title: SKYSCRAPERS.find((d) => d.id === b.id)!.title,
         params: SKYSCRAPERS.find((d) => d.id === b.id)!.params,
         category: "Skyscrapers",
-        group: "skyscraper_c",
         js: `${b.id}.js`,
         thumb: `${b.id}.png`,
         defaultScale: 1,
@@ -64,13 +63,15 @@ describe("exportMeta for the village houses", () => {
       const traffic = expect.objectContaining({ residents: expect.any(Number) });
       if (d.id === "proc-building-village-alpine-hut") expect(game).toEqual({ traffic });
       // the row house also names the sides it can stand against its neighbours
-      else if (d.id === "proc-building-village-narrow-house") expect(game, d.id).toEqual({ city: { variants: expect.any(Array), colours: expect.any(Array), party: ["left", "right"] }, traffic });
-      else expect(game, d.id).toEqual({ city: { variants: expect.any(Array), colours: expect.any(Array) }, traffic });
+      // what a block type's hosts select it by: a rural house, a cottage, a timbered one tagged so
+      const facts = { use: "house", style: "rural", tags: d.id.startsWith("proc-building-village-timber-") ? ["cottage", "timber"] : ["cottage"] };
+      if (d.id === "proc-building-village-alpine-hut") { /* checked above */ }
+      else if (d.id === "proc-building-village-narrow-house") expect(game, d.id).toEqual({ city: { ...facts, variants: expect.any(Array), colours: expect.any(Array), party: ["left", "right"] }, traffic });
+      else expect(game, d.id).toEqual({ city: { ...facts, variants: expect.any(Array), colours: expect.any(Array) }, traffic });
       expect(b).toEqual({
         id: d.id,
         title: d.title,
         category: "Village",
-        group: d.id.startsWith("proc-building-village-timber-") ? "village_red" : "village",
         js: `${d.id}.js`,
         thumb: `${d.id}.png`,
         defaultScale: 1,
@@ -85,7 +86,8 @@ describe("exportMeta for the village houses", () => {
 
 describe("the buildings' meta", () => {
   // The landmarks and stations share skyscrapers.meta.json with the skyscrapers,
-  // each with its own family's category, pool and scale -- not the skyscrapers'.
+  // each with its own family's category and scale -- not the skyscrapers'. The catalog
+  // family (group) is the factory's own: a city selects a building by its city facts.
   it("lists every building once, each with its own catalog fields", () => {
     const meta = exportMeta(BUILDINGS);
     expect(meta.buildings.map((b) => b.id)).toEqual(BUILDINGS.map((d) => d.id));
@@ -93,10 +95,11 @@ describe("the buildings' meta", () => {
     for (const b of meta.buildings) {
       const d = BUILDINGS.find((x) => x.id === b.id)!;
       if (b.id.startsWith("proc-building-sky-")) expect(b.category).toBe("Skyscrapers");
-      else expect([b.category, b.group, b.defaultScale]).toEqual([d.catalog!.category, d.catalog!.group, d.catalog!.defaultScale]);
+      else expect([b.category, b.defaultScale]).toEqual([d.catalog!.category, d.catalog!.defaultScale]);
+      expect(b).not.toHaveProperty("group");
     }
     expect(meta.buildings.find((b) => b.id === "proc-building-prague-main-station")).toMatchObject({ category: "Station", defaultScale: 1 });
-    expect(meta.buildings.find((b) => b.id === "proc-building-white-house")).toMatchObject({ category: "Historical", group: "hist_center", defaultScale: 1 });
+    expect(meta.buildings.find((b) => b.id === "proc-building-white-house")).toMatchObject({ category: "Historical", defaultScale: 1 });
   });
 });
 
@@ -182,8 +185,9 @@ describe("game properties", () => {
       if (b.game) expect(Object.keys(b.game).every((k) => ["plaza", "block", "city", "sounds", "helipad", "offshore", "traffic"].includes(k)), b.id).toBe(true);
     }
     expect(exportMeta(BUILDINGS).buildings.find((b) => b.id === "proc-building-brandenburg-gate")!.game).toEqual({
-      plaza: { cities: ["city"], layouts: ["rect"], fit: "footprint" },
-      city: { variants: [{ size: expect.any(Array) }] },
+      // the city style a landmark suggests when a city is founded round it
+      plaza: { cities: ["city"], layouts: ["rect"], fit: "footprint", style: "historic" },
+      city: { use: "landmark", style: "historic", variants: [{ size: expect.any(Array), height: expect.any(Number) }] },
       traffic: expect.objectContaining({ jobs: expect.any(Number) }),
     });
     // the per-variant figures: the CD 162 runs at 140 km/h, the 163 at 120

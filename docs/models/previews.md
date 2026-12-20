@@ -37,6 +37,10 @@ cable-car pylon draw no set type and show no id.
 | Props | - | the cable-car pylon and each catenary style's support, beside the fixed props |
 | Textures | - | one per photo set of the library |
 
+The `cityStyle` set has **no pages**: a city style draws nothing of its own - it only weights
+the block types and buildings a city stands ([sets.md](sets.md)) - so `test/previews.test.ts`
+lists it as a set without a page.
+
 ## One page per type
 
 Each family is one source module, whose build functions take the type as a second argument:

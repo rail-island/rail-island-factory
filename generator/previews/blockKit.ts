@@ -14,7 +14,7 @@
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "../design.ts";
 import { MeshBuilder, type MaterialSpec } from "../meshBuilder.ts";
 import type { Vec3 } from "../meshCore.ts";
-import { cityColours, cityShapes, extentOf, heightBand, partySidesOf } from "../cityVariants.ts";
+import { cityColours, cityShapes, cityUseOf, extentOf, heightMetres, inCities, partySidesOf } from "../cityVariants.ts";
 import { proceduralId } from "../modelId.ts";
 import { surfaceMaterial } from "../surfaces.ts";
 import * as blockType from "../sets/blockType.ts";
@@ -62,27 +62,29 @@ type P2 = { x: number; z: number };
 /** One city variant a preview may stand: its design and shape values, sized, as a fill candidate. */
 interface Variant extends blockType.FillCandidate {
   design: ProceduralDesign;
-  shape: ParamValues;
+  /** The non-default shape values it is built with. */
+  shapeValues: ParamValues;
 }
 
-/** The candidates of every design in the pools: each city shape of each, measured. */
-function candidates(designs: readonly ProceduralDesign[], groups: readonly string[]): Map<string, Variant[]> {
-  const out = new Map<string, Variant[]>();
+/** Every city building a preview may stand: each city shape of each design, measured, with its facts. */
+function candidates(designs: readonly ProceduralDesign[]): Variant[] {
+  const out: Variant[] = [];
   for (const d of designs) {
-    const group = d.catalog?.group;
-    if (!group || !groups.includes(group)) continue;
+    const family = d.catalog?.group;
+    if (!inCities(d.id, family)) continue;
     const scale = d.catalog?.defaultScale ?? 1;
     const colours = cityColours(d);
     const party = partySidesOf(d.params);
-    for (const shape of cityShapes(d, group, d.game?.city)) {
-      const [w, , dd] = extentOf(d.build(shape).positions());
-      const band = heightBand(d, group, shape);
-      const list = out.get(group) ?? [];
-      list.push({
-        key: `${d.id}?${JSON.stringify(shape)}`, group, w: w * scale, d: dd * scale, design: d, shape,
-        ...(band ? { band } : {}), ...(party.length ? { party } : {}), ...(colours.length ? { colours } : {}),
+    const use = cityUseOf(d.id, family!, d.game?.city);
+    for (const shape of cityShapes(d, family, d.game?.city)) {
+      const [w, h, dd] = extentOf(d.build(shape).positions());
+      const resolved = resolveParams(d.params ?? [], shape);
+      out.push({
+        key: `${d.id}?${JSON.stringify(shape)}`, model: d.id, use: use.use, style: use.style,
+        ...(use.tags?.length ? { tags: use.tags } : {}), ...(use.corner ? { corner: true } : {}),
+        shape: resolved, w: w * scale, d: dd * scale, height: heightMetres([w, h * scale, dd]), design: d, shapeValues: shape,
+        ...(party.length ? { party } : {}), ...(colours.length ? { colours } : {}),
       });
-      out.set(group, list);
     }
   }
   return out;
@@ -209,21 +211,22 @@ export function layout(designs: readonly ProceduralDesign[], type: string, value
   const t = blockType.TYPE_META[type];
   const random = rng(Number(p.sample) * 7919 + type.length * 104729);
   const fixed: Partial<blockType.BlockParams> = {};
-  for (const name of blockType.BLOCK_PARAM_NAMES) if (p[name] && p[name] !== AUTO) fixed[name] = p[name]!;
+  if (p.spacing && p.spacing !== AUTO) fixed.spacing = p.spacing;
+  if (p.colour && p.colour !== AUTO) fixed.palette = p.colour;
+  if (p.height && p.height !== AUTO) [fixed.heightMin, fixed.heightMax] = blockType.heightWindow(type, p.height);
   const params = blockType.rollBlockParams(type, random, {}, fixed);
   const sp = blockType.spacingOf(params);
   const pitch = PITCH[p.size!] ?? 72;
   const block = sampleBlock(p.shape!, pitch, sp.setback);
   const stood: Stood[] = [];
   if (!t) return { stood, params, block, ground: null };
-  const groups = [...t.pools.map((x) => x.group), ...(t.centerpiece ? [t.centerpiece] : []), ...(t.ringPools ? [t.ringPools.center] : [])];
-  const pools = candidates(designs, groups);
+  const all = candidates(designs);
   // the fill walk hands back the base candidate: its variant by its key (unique per design and shape)
   const variantOf = new Map<string, Variant>();
-  for (const list of pools.values()) for (const v of list) variantOf.set(v.key, v);
+  for (const v of all) variantOf.set(v.key, v);
   const fits = (f: blockType.Footprint): boolean => corners(f).every((c) => block.inside(c)) && !stood.some((s) => overlap(corners(s.print), corners(f)));
   const stand = (v: Variant, colours: Record<string, string>, print: blockType.Footprint): void => {
-    stood.push({ v, values: { ...v.shape, ...colours }, print });
+    stood.push({ v, values: { ...v.shapeValues, ...colours }, print });
   };
   const centre = (): P2 => {
     let x = 0, z = 0;
@@ -232,23 +235,23 @@ export function layout(designs: readonly ProceduralDesign[], type: string, value
   };
   const keyOf = (c: blockType.FillCandidate, colours: Readonly<Record<string, string>>): string => `${c.key}|${JSON.stringify(colours)}`;
   // a single building (a landmark) or a centrepiece (a tower), in the middle, facing the first street
-  const middle = (group: string, pickLargest: boolean): void => {
-    const list = [...(pools.get(group) ?? [])].sort((a, b) => (pickLargest ? b.w * b.d - a.w * a.d : 0) || (a.key < b.key ? -1 : 1));
+  const middle = (role: "center" | "solo", pickLargest: boolean): void => {
+    const list = (blockType.roleCandidates(type, role, all) as Variant[]).sort((a, b) => (pickLargest ? b.w * b.d - a.w * a.d : 0) || (a.key < b.key ? -1 : 1));
     if (!pickLargest) for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [list[i], list[j]] = [list[j]!, list[i]!]; }
     const c = centre();
     const f0 = block.frontages[0]!.place(0, 1, 1);
     for (const v of list) {
       const print = { x: c.x, z: c.z, rot: f0.rot, w: v.w, d: v.d };
       if (!fits(print)) continue;
-      stand(v, blockType.chooseColours(v, params.colour, random, keyOf), print);
+      stand(v, blockType.chooseColours(v, params.palette, random, keyOf), print);
       return;
     }
   };
-  if (t.placement === "single") {
-    middle(t.ringPools?.center ?? "hist_center", true);
+  if (t.placement === "solo") {
+    middle("solo", true);
   } else {
-    if (t.centerpiece) middle(t.centerpiece, false);
-    const ctx: blockType.FillContext = { typeId: type, params, pools, density: DENSITY[p.size!] ?? 0.8, random, retryStep: RETRY, keyOf };
+    if (t.hosts.some((h) => h.role === "center")) middle("center", false);
+    const ctx: blockType.FillContext = { typeId: type, params, candidates: all, density: DENSITY[p.size!] ?? 0.8, random, retryStep: RETRY, keyOf };
     for (const fr of block.frontages) {
       // a building joins the block the moment the walk stands it, so the next one is checked against it
       const mine: number[] = [];
@@ -270,7 +273,7 @@ export function layout(designs: readonly ProceduralDesign[], type: string, value
   // the walls they share, drawn blank where the design can
   const touched = blockType.touchingSides(stood.map((s) => s.print));
   stood.forEach((s, i) => Object.assign(s.values, blockType.partyValues(touched[i]!, s.v.party)));
-  return { stood, params, block, ground: t.ground };
+  return { stood, params, block, ground: blockType.groundOf(type) };
 }
 
 type Groups = Map<string, { pos: number[]; col?: number[] }>;
