@@ -9,7 +9,7 @@ import { BUILDINGS, VILLAGE_DESIGNS, catalogFields } from "../generator/generate
 import { exportMeta, measuredExtent, metaEntry, withCityUse } from "../generator/catalog.ts";
 import { resolveParams } from "../generator/design.ts";
 import { CITY_POOLS, NOT_IN_CITIES, cityColours, cityExport, cityShapes, heightBand, inCities } from "../generator/cityVariants.ts";
-import { PALETTES } from "../generator/sets/blockType.ts";
+import { ALL_PALETTES } from "../generator/sets/blockType.ts";
 
 const baseline = JSON.parse(fs.readFileSync(new URL("./fixtures/city-presets-baseline.json", import.meta.url), "utf8")) as { presets: Record<string, Array<Record<string, string>>> };
 const all = [...BUILDINGS, ...VILLAGE_DESIGNS];
@@ -68,7 +68,7 @@ describe("city variants", () => {
     for (const d of cityDesigns) {
       for (const c of cityColours(d)) {
         for (const v of c.values) {
-          for (const p of v.palettes) expect(PALETTES as readonly string[]).toContain(p);
+          for (const p of v.palettes) expect(ALL_PALETTES as readonly string[]).toContain(p);
           if (v.value !== "original") expect(v.palettes.length, `${d.id} ${c.name}=${v.value}`).toBeGreaterThan(0);
         }
       }

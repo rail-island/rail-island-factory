@@ -118,14 +118,19 @@ and a per-settlement cap (`limits`). Flags replace ids the game used to hard-cod
 (the family a city profile reweights and neighbouring blocks attract), `overlay` (the city
 overlay's colour family), `profileFactors` and `decoration` (a village or industrial fence;
 `heights` limits it to blocks of those height bands). Cities never wall their streets: there is no
-noise-wall decoration.
+noise-wall decoration. Two optional fields serve the historic centre: `corners` (a pool `group`
+and a `chance`: the corner house a frontage tries first, below) and `extraPalettes` (palettes
+beyond the six that only this type rolls, with their weights).
 
 **Block parameters.** A block takes one value of each of three parameters, rolled when a city
 grows it and stored on the game's block record: `spacing` (`SPACINGS`: `touching` - wall to wall,
 `tight` - rows broken now and then by a passage, `open`, `wide`; each a gap, a jitter, a setback
 from the street, a density boost, a corner clearance and whether it builds rows), `colour` (one of the named `PALETTES`: warm, earth, brick, pastel, cool,
-stone) and `height` (`mixed`, `low`, `mid`, `tall`). `params` in a type's data lists the
-spacings and heights it may take, with weights; every type may take every palette.
+stone; or one of the `EXTRA_PALETTES`, `vivid`, where the type's `extraPalettes` lists it) and
+`height` (`mixed`, `low`, `mid`, `tall`). `params` in a type's data lists the spacings and
+heights it may take, with weights; every type may take every one of the six palettes, weight 1
+each, and only its own extra ones (`old_town`: `vivid`, weight 3), so a type without extras rolls
+exactly as before. `ALL_PALETTES` is every palette a building's colour value may be tagged with.
 `rollBlockParams` rolls them (the city's dominant palettes and the neighbours' schemes weigh
 the colour), `storedBlockParams` reads a stored record's.
 
@@ -146,7 +151,11 @@ spacing that builds rows, `touching` and `tight`, the buildings with flank party
 `ROW_BIAS` times commoner, so a tight block of houses is a row of the village's row houses) and `touchingSides` / `partyValues` (the
 faces two footprints share, which a design with party walls draws blank;
 [game-properties.md](game-properties.md)). The game supplies the frontages and the fit;
-everything chosen is the module's.
+everything chosen is the module's. On a type with `corners`, `fillRun` first draws one number
+against the `chance` at each frontage's start and, when it falls under, picks from the corner
+group before the density roll: the frontage starts at the block's corner, and a building there
+turns its right flank (+X) to the cross street (the oriel house's oriel). Other types draw no
+extra number.
 
 The data rides in `blockType.meta.json`; the game refuses an import naming a ground, city type,
 ring or decoration it does not know. `test/blockTypes.test.ts` checks the names, that every city

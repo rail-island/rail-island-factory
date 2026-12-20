@@ -36,6 +36,13 @@ export const GROUNDS = ["pavement", "concrete"] as const;
  * picks one palette and its buildings prefer the values tagged with it.
  */
 export const PALETTES = ["warm", "earth", "brick", "pastel", "cool", "stone"] as const;
+/**
+ * Palettes only the block types that list them (`extraPalettes`) roll: a block of any
+ * other type rolls the PALETTES alone, so adding one changes no other type's rolls.
+ */
+export const EXTRA_PALETTES = ["vivid"] as const;
+/** Every palette a building's colour value may be tagged with. */
+export const ALL_PALETTES: readonly ["warm", "earth", "brick", "pastel", "cool", "stone", "vivid"] = [...PALETTES, ...EXTRA_PALETTES];
 /** The height bands a building's height parameter values are tagged with; `mixed` takes any. */
 export const HEIGHT_BANDS = ["low", "mid", "tall"] as const;
 export const BLOCK_HEIGHTS = ["mixed", "low", "mid", "tall"] as const;
@@ -130,6 +137,14 @@ export interface BlockTypeData {
    * whose height is one of `heights` (any when absent).
    */
   decoration?: { kind: (typeof DECORATIONS)[number]; pools?: string[]; heights?: (typeof BLOCK_HEIGHTS)[number][] };
+  /** The extra palettes (EXTRA_PALETTES) a block of this type may roll, with their weights (each PALETTES one weighs 1). */
+  extraPalettes?: Partial<Record<(typeof EXTRA_PALETTES)[number], number>>;
+  /**
+   * The corner house: at the start of each frontage (the block's corner, where a
+   * building's right flank, +X, faces the cross street) the walk first tries a
+   * building of `group`, with `chance`, before the density roll.
+   */
+  corners?: { group: string; chance: number };
 }
 
 /** Every block type's data, by id (the registry's order and English names are in registry.ts). */
@@ -180,7 +195,8 @@ export const TYPE_META: Readonly<Record<string, BlockTypeData>> = {
   },
   "old_town": {
     "placement": "perimeter", "ground": "pavement",
-    "pools": [{ "group": "oldtown", "weight": 6 }, { "group": "oldtown_grand", "weight": 1 }],
+    "pools": [{ "group": "oldtown", "weight": 6 }, { "group": "oldtown_grand", "weight": 1 }, { "group": "oldtown_corner", "weight": 1 }],
+    "corners": { "group": "oldtown_corner", "chance": 0.7 }, "extraPalettes": { "vivid": 3 },
     "params": { "spacing": { "touching": 4, "tight": 1 }, "height": { "mixed": 3, "low": 1, "mid": 2 } },
     "cities": { "town": { "center": 4 }, "city": { "center": 3 } },
     "limits": { "town": 3, "city": 6 },
@@ -240,7 +256,7 @@ export function blockParamValues(typeId: string): { spacing: string[]; colour: s
   const t = TYPE_META[typeId];
   return {
     spacing: Object.keys(SPACINGS).filter((s) => (t?.params.spacing[s] ?? 0) > 0),
-    colour: [...PALETTES],
+    colour: [...PALETTES, ...EXTRA_PALETTES.filter((p) => (t?.extraPalettes?.[p] ?? 0) > 0)],
     height: BLOCK_HEIGHTS.filter((h) => (t?.params.height[h] ?? 0) > 0),
   };
 }
@@ -266,8 +282,8 @@ export function rollBlockParams(typeId: string, random: () => number, bias: Colo
   const t = TYPE_META[typeId];
   const spacingW = Object.keys(SPACINGS).map((s) => [s, t?.params.spacing[s] ?? 0] as const);
   const heightW = BLOCK_HEIGHTS.map((h) => [h, t?.params.height[h] ?? 0] as const);
-  const colourW = PALETTES.map((p) => {
-    let w = 1;
+  const colourW = blockParamValues(typeId).colour.map((p) => {
+    let w = (PALETTES as readonly string[]).includes(p) ? 1 : t?.extraPalettes?.[p as (typeof EXTRA_PALETTES)[number]] ?? 0;
     const at = (bias.palettes ?? []).indexOf(p);
     if (at >= 0) w *= CITY_PALETTE_WEIGHTS[at] ?? 1;
     const near = (bias.neighbours ?? []).filter((n) => n === p).length;
@@ -514,12 +530,22 @@ export function fillRun(run: FillRun, ctx: FillContext, tryPlace: (at: number, c
   // whether nothing was refused since that end: a refused wall-to-wall slot is not retried
   let fresh = true;
   const limitOf = (at: number): number => Math.min(run.length - at, ctx.maxWidth ?? Infinity);
+  // the corner house, tried once at the frontage's start (types with `corners` only, so
+  // no other type draws an extra number)
+  let corner: FillCandidate | null = null;
+  if (t.corners && cursor < run.length && random() < t.corners.chance) {
+    corner = pickCandidate(pools, [{ group: t.corners.group, weight: 1 }], ctx.params.height, random, limitOf(cursor), run.depthLimit);
+  }
   while (cursor < run.length) {
-    if (random() > density) {
-      cursor += 8 + random() * 8;
-      continue;
+    let c = corner;
+    corner = null;
+    if (!c) {
+      if (random() > density) {
+        cursor += 8 + random() * 8;
+        continue;
+      }
+      c = pickCandidate(pools, t.pools, ctx.params.height, random, limitOf(cursor), run.depthLimit);
     }
-    let c = pickCandidate(pools, t.pools, ctx.params.height, random, limitOf(cursor), run.depthLimit);
     if (!c) break;
     // no gap under MIN_GAP: wall to wall between two party walls (unless that was
     // refused already), else MIN_GAP apart

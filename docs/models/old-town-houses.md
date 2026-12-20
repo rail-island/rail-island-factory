@@ -24,9 +24,10 @@ Prague's Old Town Square.
 ## Designs
 
 All nine are category **Old town**, `defaultScale` 1 (metres), CC0, and confirmed into the
-catalog (`generator/catalogModels.json`, [../site/workshop.md](../site/workshop.md)). Seven are
-group `oldtown` (`OLDTOWN_CATALOG`); the tower house and the palace, the rare picks of a square,
-are group `oldtown_grand` (`OLDTOWN_GRAND_CATALOG`).
+catalog (`generator/catalogModels.json`, [../site/workshop.md](../site/workshop.md)), and so is
+the block's preview. Six are group `oldtown` (`OLDTOWN_CATALOG`); the tower house and the palace,
+the rare picks of a square, are group `oldtown_grand` (`OLDTOWN_GRAND_CATALOG`); the oriel house,
+the corner house, is group `oldtown_corner` (`OLDTOWN_CORNER_CATALOG`).
 
 | id | what | shape parameters (default first) |
 |---|---|---|
@@ -35,10 +36,10 @@ are group `oldtown_grand` (`OLDTOWN_GRAND_CATALOG`).
 | `oldtown-baroque` | Baroque Gable House: S-curved volutes up to two pilasters, an oculus, a segmental or round top, or one low segmental gable | `storeys` 2/3/4; `width` 3/4; `ground` arcade/shops; `gable` volute/bell/segment |
 | `oldtown-attic` | Renaissance Attic House: a storey-high attic with blind arches hides a flat roof; swallowtail or round merlons (House at the Minute, Krakow) | `storeys` 3/2/4; `width` 3/4; `ground` arcade/shops; `crest` swallowtail/round; `sgraffito` yes/no |
 | `oldtown-mannerist` | Mannerist Gable House: tall and narrow under a three-tier gable (Wroclaw) | `storeys` 4/3/5; `width` 3/2; `ground` shops/arcade; `tiers` 3/2/4; `top` triangle/round |
-| `oldtown-oriel` | Oriel House: eaves to the street, dormers, a hexagonal oriel on a corbel at the right of the front, crowned by an onion dome or a spire | `storeys` 3/2/4; `width` 4/3; `ground` shops/arcade; `turret` onion/spire |
+| `oldtown-oriel` | Oriel House (`oldtown_corner`): eaves to the street, dormers, a hexagonal oriel on a corbel at the right of the front - the corner, where a block stands it - crowned by an onion dome or a spire | `storeys` 3/2/4; `width` 4/3; `ground` shops/arcade; `turret` onion/spire |
 | `oldtown-mansard` | Mansard House: eaves to the street under a mansard with a dormer to every bay, or a plain pitched roof with dormers | `storeys` 3/2/4; `width` 4/3; `ground` arcade/shops; `form` mansard/pitched |
-| `oldtown-tower` | Gothic Tower House (`oldtown_grand`): a stone-dressed cube with quoins, pointed windows and a gilded bell on a bracket at its left corner, crowned by battlements over a flat roof or by a hipped roof (House at the Stone Bell) | `storeys` 3/2/4; `width` 3/4; `ground` shops/arcade; `crown` battlement/hipped |
-| `oldtown-palace` | Baroque Town Palace (`oldtown_grand`): five to nine bays, a rusticated ground floor with two portals under balustraded balconies, giant pilasters framing the three middle bays under a triangular or segmental pediment with urns, a mansard with dormers (Golz-Kinsky Palace) | `storeys` 2/3; `width` 7/5/9 bays; `pediment` triangle/segment |
+| `oldtown-tower` | Gothic Tower House (`oldtown_grand`): a stone-dressed cube with quoins, pointed windows with a tracery ring, blind pointed niches between them and a gilded bell on a bracket at its left corner, crowned by a plain parapet round a steep hipped roof (the House at the Stone Bell), by battlements over a flat roof, or by a hipped roof over the walls | `storeys` 3/2/4; `width` 3/4; `ground` shops/arcade; `crown` parapet/battlement/hipped |
+| `oldtown-palace` | Baroque Town Palace (`oldtown_grand`): five to nine bays, a rusticated ground floor with two portals under balustraded balconies, giant pilasters framing the three middle bays under a triangular or segmental pediment with urns, stucco cartouches under the upper windows and garlands over the ground floor's, a mansard with round-windowed dormers (Golz-Kinsky Palace) | `storeys` 2/3; `width` 7/5/9 bays; `pediment` triangle/segment |
 
 Every design also has `partyLeft` and `partyRight` (below) and the two colour parameters
 (`finishParams`, no geometry): `walls` - white, cream, ochre, yellow, rose, red, orange, green,
@@ -76,7 +77,9 @@ has plain windows, an open flank two to a storey.
   closed by a wall on each flank; dormers (a box with a window and a trim cap) stand on the
   lower slope. The tower house's **hipped roof** pitches all four slopes at 0.9 x the half width
   over a short ridge front to back; its battlements are a plate of square merlons over a flat
-  roof with low parapets.
+  roof with low parapets; the parapet crown is a plain 1.4 m plate on a string course, low walls
+  on the flanks and the back, and a hipped roof (pitch 1.15 x its half width) 0.45 m inside them
+  and 0.6 m over the wall top.
 - **Party walls** (`partyLeft`, `partyRight`; [game-properties.md](game-properties.md)): a blank
   flank has no windows, and a slab out to the windowed variant's extent (its side windows and
   eaves) covers it, kept clear of the arcade's passage. Every band, cornice and pilaster stops
@@ -89,11 +92,15 @@ Every shape stays under 3,000 triangles (budget 10,000).
 The `oldtown` pool varies `storeys`, `width`, and each design's gable and roof parameters
 (`gable`, `tiers`, `top`, `crest`, `turret`, `form`); the `oldtown_grand` pool `storeys`, `width`,
 `crown` and `pediment`; never `ground` or `sgraffito`, so a house keeps its arcade or shop
-fronts. The storeys band their height: 2 low, 3 and 4 mid, 5 tall.
+fronts; the `oldtown_corner` pool `storeys`, `width` and `turret`. The storeys band their height: 2 low, 3 and 4 mid, 5 tall.
 
 The block type `old_town` ("Historic centre", [sets.md](sets.md#block-types)) lines its
 frontages from the `oldtown` pool (weight 6) and the `oldtown_grand` pool (weight 1: about one
-house in seven is a tower house or a palace) on a paved block: spacing `touching` (4) or `tight` (1), height
+house in eight is a tower house or a palace, one in eight an oriel house) on a paved block. Its
+`corners` field stands the oriel house at the start of a frontage, the block's corner, with chance
+0.7; the oriel, at the house's right, then turns the corner. Its `extraPalettes` add the **vivid**
+palette (weight 3 against the six's 1): the strong wall colours - yellow, red, orange, green,
+blue - and red roofs, the colours of Wroclaw's Rynek. Spacing and heights: spacing `touching` (4) or `tight` (1), height
 mixed (3), low (1) or mid (2); it grows in the centre ring of towns (weight 4, at most 3 blocks)
 and cities (weight 3, at most 6), district and overlay `historic`, with the historic profile
 factor 2. Its site preview is `proc-preview-block-old-town` ([previews.md](previews.md)).

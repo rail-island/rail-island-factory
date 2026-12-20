@@ -104,7 +104,7 @@ describe("block parameters", () => {
         const p = rollBlockParams(id, seeded(seed));
         expect(blockParamValues(id).spacing, id).toContain(p.spacing);
         expect(blockParamValues(id).height, id).toContain(p.height);
-        expect(PALETTES as readonly string[]).toContain(p.colour);
+        expect(blockParamValues(id).colour, id).toContain(p.colour);
       }
     }
     expect(rollBlockParams("street", seeded(3), {}, { spacing: "touching", colour: "brick", height: "tall" })).toEqual({ spacing: "touching", colour: "brick", height: "tall" });
@@ -188,6 +188,33 @@ describe("the fill", () => {
   it("keeps a gap beside a building that draws no party wall, even on a touching block", () => {
     const placed = fillRun({ length: 60, depthLimit: 20 }, ctx("touching", [shop("n", 10)]), () => true);
     for (let i = 1; i < placed.length; i++) expect(placed[i]!.at - placed[i - 1]!.at - 10).toBeGreaterThanOrEqual(MIN_GAP - 1e-9);
+  });
+
+  it("stands a corner house at the start of a frontage, on the types that name one", () => {
+    const row = shop("row", 10, { group: "oldtown", party: ["left", "right"] });
+    const corner = shop("corner", 10, { group: "oldtown_corner", party: ["left", "right"] });
+    const pools = new Map([["oldtown", [row]], ["oldtown_grand", [row]], ["oldtown_corner", [corner]]]);
+    let first = 0, later = 0;
+    for (let seed = 1; seed <= 100; seed++) {
+      const placed = fillRun({ length: 80, depthLimit: 20 }, { typeId: "old_town", params: { spacing: "touching", colour: "vivid", height: "mixed" }, pools, density: 1, random: seeded(seed), retryStep: 4, keyOf }, () => true);
+      if (placed[0]!.candidate.key === "corner") first++;
+      later += placed.slice(1).filter((pl) => pl.candidate.key === "corner").length;
+    }
+    // chance 0.7 at the corner, plus its share of the pool there; rare further along
+    expect(first).toBeGreaterThan(65);
+    expect(later / 700).toBeLessThan(0.2);
+    expect(TYPE_META.old_town!.corners).toEqual({ group: "oldtown_corner", chance: 0.7 });
+  });
+
+  it("rolls an extra palette only on the types that list it, leaving the others' rolls alone", () => {
+    expect(blockParamValues("old_town").colour).toEqual([...PALETTES, "vivid"]);
+    for (const id of Object.keys(TYPE_META)) if (id !== "old_town") expect(blockParamValues(id).colour).toEqual([...PALETTES]);
+    let vivid = 0;
+    for (let seed = 1; seed <= 300; seed++) if (rollBlockParams("old_town", seeded(seed)).colour === "vivid") vivid++;
+    // weight 3 against six palettes of weight 1: a third of the blocks
+    expect(vivid).toBeGreaterThan(70);
+    expect(vivid).toBeLessThan(130);
+    expect(rollBlockParams("street", seeded(1), {}, { colour: "vivid" }).colour).not.toBe("vivid");
   });
 
   // regression: a tight street left half-stud slivers between buildings that could touch

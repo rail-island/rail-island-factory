@@ -11,7 +11,9 @@
 // roof, a tall mannerist gable house, an eaves house with a corner oriel and its
 // turret, a mansard house with its eaves to the street, and the rarer two of a square
 // (group `oldtown_grand`): a gothic stone tower house with its bell and a wide
-// baroque town palace under a pediment. References in assets/old-town-houses/.
+// baroque town palace under a pediment. The oriel house is the corner house (group
+// `oldtown_corner`): a block stands it at the start of a frontage, its oriel on the
+// corner. References in assets/old-town-houses/.
 //
 // Metres, base at y = 0, street front +z, right +x. A gable or attic is a plate in
 // the facade plane whose outline (its skyline) is any function of x; the roof behind
@@ -97,7 +99,7 @@ export const MANSARD_PARAMS: ParamSpec[] = [
 ];
 export const TOWER_PARAMS: ParamSpec[] = [
   storeys(["3", "2", "4"]), width(["3", "4"]), ground("shops"),
-  param("crown", "Crown", [["battlement", "Battlements"], ["hipped", "Hipped roof"]]),
+  param("crown", "Crown", [["parapet", "Parapet"], ["battlement", "Battlements"], ["hipped", "Hipped roof"]]),
   ...finish("grey", "brown"), ...PARTY,
 ];
 export const PALACE_PARAMS: ParamSpec[] = [
@@ -112,6 +114,8 @@ export const OLDTOWN_CATALOG: CatalogFields = {
 };
 /** The tower house and the palace: their own group, so a historic-centre block draws them rarely. */
 export const OLDTOWN_GRAND_CATALOG: CatalogFields = { ...OLDTOWN_CATALOG, group: "oldtown_grand" };
+/** The oriel house: its own group, which a historic-centre block stands on its corners. */
+export const OLDTOWN_CORNER_CATALOG: CatalogFields = { ...OLDTOWN_CATALOG, group: "oldtown_corner" };
 
 // ---- dimensions ----
 
@@ -145,7 +149,7 @@ export function palette(p: ParamValues): Record<string, MaterialSpec> {
     sgraffito: { color: "#4e4943" }, frame: { color: "#f4f2ec" },
     glass: { color: "#4f6f8f", metallic: 0.15, roughness: 0.3 }, door: { color: "#4b372a" },
     copper: { color: "#4f8270", metallic: 0.2 }, gold: { color: "#c9a23a", metallic: 0.5, roughness: 0.4 },
-    flat: { color: "#6d6a66" },
+    flat: { color: "#6d6a66" }, stucco: { color: "#c27a68" },
   };
 }
 
@@ -445,6 +449,14 @@ function battlementGable(w: number, y0: number): Gable {
   }
   const g = emptyGable(sky.map(([x, y]) => [x, y]));
   g.sky = [[-h, y0], ...g.sky, [h, y0]];
+  g.ledges.push([-h, h, y0 + 0.3]);
+  return g;
+}
+
+/** The Stone Bell's plain parapet: a wall-high band over a string course, its coping on top. */
+function parapetGable(w: number, y0: number): Gable {
+  const h = w / 2;
+  const g = emptyGable([[-h, y0], [-h, y0 + 1.4], [h, y0 + 1.4], [h, y0]]);
   g.ledges.push([-h, h, y0 + 0.3]);
   return g;
 }
@@ -787,7 +799,7 @@ class House {
   }
 
   /** A mansard with its eaves to the street and the back: steep lower slopes, low upper ones, dormers on the street's. */
-  mansardRoof(dormers: readonly number[]): void {
+  mansardRoof(dormers: readonly number[], round = false): void {
     const { m, pl } = this;
     const h = pl.w / 2, y0 = pl.top, zb = F - MANSARD_RUN, yb = y0 + MANSARD_LOW, yR = yb + MANSARD_UP;
     m.scope("roof", () => {
@@ -804,7 +816,13 @@ class House {
       for (const x of dormers) {
         m.scope("dormer", () => {
           m.box("wall", x, zf - 0.75, 1.5, 1.5, y0 + 0.4, y0 + 2.35, 0, false);
-          windowOn(m, FRONT(zf), x, y0 + 1.15, 0.8, 1.0, "plain");
+          if (round) {
+            const ring = (r: number): Array<[number, number]> => Array.from({ length: 12 }, (_, k) => [x + r * Math.cos((k / 12) * 2 * Math.PI), y0 + 1.6 + r * Math.sin((k / 12) * 2 * Math.PI)]);
+            facePoly(m, "frame", FRONT(zf), ring(0.45), 0.03);
+            facePoly(m, "glass", FRONT(zf), ring(0.34), 0.05);
+          } else {
+            windowOn(m, FRONT(zf), x, y0 + 1.15, 0.8, 1.0, "plain");
+          }
           m.box("trim", x, zf - 0.74, 1.7, 1.72, y0 + 2.35, y0 + 2.5);
         });
       }
@@ -812,21 +830,38 @@ class House {
     });
   }
 
-  /** A hipped roof over the whole house: its ridge front to back, slopes of one pitch all round. */
-  hipRoof(): void {
+  /**
+   * A hipped roof: its ridge front to back, slopes of one pitch all round; over the
+   * whole house, or `inset` inside a parapet and `lift` over the wall top.
+   */
+  hipRoof(inset = 0, lift = 0, steep = 0.9): void {
     const { m, pl } = this;
-    const h = pl.w / 2, y0 = pl.top, rise = h * 0.9, yR = y0 + rise, zr = Math.max(0.3, F - h);
+    const h = pl.w / 2 - inset, y0 = pl.top + lift, rise = h * steep, yR = y0 + rise;
+    const z0 = -F + inset, z1 = inset ? F - PLATE - inset : F, zc = (z0 + z1) / 2, D = (z1 - z0) / 2;
+    const zr = Math.max(0.3, D - h);
     m.scope("roof", () => {
-      const Ls = Math.hypot(rise, h), Lf = Math.hypot(rise, F - zr);
+      const Ls = Math.hypot(rise, h), Lf = Math.hypot(rise, D - zr);
       for (const s of [-1, 1]) {
         const os: Vec3 = [s * ROOF_T * rise / Ls, ROOF_T * h / Ls, 0];
-        const Ps = (x: number, y: number, z: number): Vec3 => [x + os[0], y + os[1], z];
-        m.slab("roof", [Ps(s * h, y0, -F), Ps(s * h, y0, F), Ps(0, yR, zr), Ps(0, yR, -zr)], [-os[0], -os[1], 0]);
-        const of: Vec3 = [0, ROOF_T * (F - zr) / Lf, s * ROOF_T * rise / Lf];
-        const Pf = (x: number, y: number, z: number): Vec3 => [x, y + of[1], z + of[2]];
-        m.slab("roof", [Pf(-h, y0, s * F), Pf(h, y0, s * F), Pf(0, yR, s * zr)], [0, -of[1], -of[2]]);
+        const Ps = (x: number, y: number, z: number): Vec3 => [x + os[0], y + os[1], zc + z];
+        m.slab("roof", [Ps(s * h, y0, -D), Ps(s * h, y0, D), Ps(0, yR, zr), Ps(0, yR, -zr)], [-os[0], -os[1], 0]);
+        const of: Vec3 = [0, ROOF_T * (D - zr) / Lf, s * ROOF_T * rise / Lf];
+        const Pf = (x: number, y: number, z: number): Vec3 => [x, y + of[1], zc + z + of[2]];
+        m.slab("roof", [Pf(-h, y0, s * D), Pf(h, y0, s * D), Pf(0, yR, s * zr)], [0, -of[1], -of[2]]);
       }
-      this.chimney(-h * 0.4, -1.2, y0 + rise * 0.4, yR + 0.7);
+      this.chimney(-h * 0.4, zc - 1.2, y0 + rise * 0.4, yR + 0.7);
+    });
+  }
+
+  /** The tower house's parapet round its roof: the front is its gable plate; low walls on the flanks and the back. */
+  parapetWalls(height: number): void {
+    const { m, pl } = this;
+    const h = pl.w / 2, y0 = pl.top;
+    m.scope("parapet", () => {
+      quadN(m, "flat", [-h, y0, -F], [h, y0, -F], [h, y0, F - PLATE], [-h, y0, F - PLATE], [0, 1, 0]);
+      m.box("wall", 0, -F + 0.15, pl.w, 0.3, y0, y0 + height);
+      const z0 = -F + 0.15, z1 = F - PLATE + 0.1;
+      for (const s of [-1, 1]) m.box("wall", s * (h - 0.17), (z0 + z1) / 2, 0.3, z1 - z0, y0, y0 + height - 0.05);
     });
   }
 
@@ -841,6 +876,20 @@ class House {
         for (const s of [-1, 1]) {
           const u0 = s < 0 ? -h + 0.03 : h - 0.03 - len, u1 = s < 0 ? -h + 0.03 + len : h - 0.03;
           faceBox(m, "stone", front, u0, u1, y, y + 0.5, 0.06, -0.04);
+        }
+      }
+    });
+    // blind pointed niches between the windows, and a tracery ring in every window's head
+    m.scope("niches", () => {
+      for (let level = 0; level < pl.floors; level++) {
+        const y = GF + level * ST;
+        for (let i = 1; i < pl.bays; i++) {
+          const u = -h + i * BAY;
+          facePoly(m, "shade", front, [[u - 0.2, y + 1.0], [u + 0.2, y + 1.0], [u + 0.2, y + 2.25], [u, y + 2.6], [u - 0.2, y + 2.25]], 0.012);
+        }
+        for (const u of this.bayCentres()) {
+          const yc = y + 0.95 + 1.75 - 1.1 * 0.55 * 0.45;
+          facePoly(m, "frame", front, Array.from({ length: 8 }, (_, k): [number, number] => [u + 0.16 * Math.cos((k / 8) * 2 * Math.PI), yc + 0.16 * Math.sin((k / 8) * 2 * Math.PI)]), 0.065);
         }
       }
     });
@@ -880,6 +929,26 @@ class House {
         });
       });
       faceBox(m, "trim", f, -pl.w / 2 + 0.01, pl.w / 2 - 0.01, GF - 0.3, GF - 0.05, 0.14);
+    });
+  }
+
+  /** The palace's stucco: a cartouche under every upper window and a garland over the ground floor's. */
+  palaceStucco(): void {
+    const { m, pl } = this;
+    const f = FRONT(F);
+    const portals = new Set([1, pl.bays - 2]);
+    m.scope("stucco", () => {
+      for (let level = 0; level < pl.floors; level++) {
+        const y = GF + level * ST;
+        for (const u of this.bayCentres()) {
+          facePoly(m, "stucco", f, [[u - 0.45, y + 0.42], [u - 0.3, y + 0.2], [u + 0.3, y + 0.2], [u + 0.45, y + 0.42], [u + 0.3, y + 0.62], [u - 0.3, y + 0.62]], 0.02);
+        }
+      }
+      this.bayCentres().forEach((u, i) => {
+        if (portals.has(i)) return;
+        const arc = bez2([u - 0.6, 3.55], [u, 3.15], [u + 0.6, 3.55], 6);
+        facePoly(m, "stucco", f, [...arc, ...bez2([u + 0.6, 3.55], [u, 3.85], [u - 0.6, 3.55], 6).slice(1, -1)], 0.02);
+      });
     });
   }
 
@@ -944,7 +1013,7 @@ function gableOf(kind: Kind, p: ParamValues, pl: Plan): Gable | null {
     case "mannerist": return tieredGable(w, y0, Number(p.tiers), 2.5, p.top!, false);
     case "baroque": return baroqueGable(w, y0, p.gable!);
     case "attic": return atticGable(w, y0, p.crest!);
-    case "tower": return p.crown === "battlement" ? battlementGable(w, y0) : null;
+    case "tower": return p.crown === "battlement" ? battlementGable(w, y0) : p.crown === "parapet" ? parapetGable(w, y0) : null;
     case "palace": return pedimentGable(y0, p.pediment!);
     case "oriel": case "mansard": return null;
   }
@@ -963,15 +1032,19 @@ function build(kind: Kind, specs: readonly ParamSpec[], given?: ParamValues): Me
   if (kind === "tower") c.towerDress();
   if (kind === "palace") {
     c.palacePilasters();
+    c.palaceStucco();
     const xr = 1.5 * BAY + 0.4;
     c.urns([[-xr + 0.25, c.pl.top], [xr - 0.25, c.pl.top]]);
-    c.mansardRoof(c.bayCentres().filter((u) => Math.abs(u) > xr));
+    c.mansardRoof(c.bayCentres().filter((u) => Math.abs(u) > xr), true);
   } else if (kind === "mansard") {
     if (p.form === "pitched") c.eavesRoof();
     else c.mansardRoof(c.bayCentres());
   } else if (kind === "tower") {
     if (p.crown === "battlement") c.flatRoof();
-    else c.hipRoof();
+    else if (p.crown === "parapet") {
+      c.parapetWalls(1.4);
+      c.hipRoof(0.45, 0.6, 1.15);
+    } else c.hipRoof();
   } else if (kind === "oriel") {
     c.eavesRoof();
     c.oriel(p.turret!);
@@ -1027,6 +1100,13 @@ function lod(kind: Kind, specs: readonly ParamSpec[], given?: ParamValues): Mesh
           lodPolygon(m, "roof", [[-h, yb, s * zb], [h, yb, s * zb], [h, yR, 0], [-h, yR, 0]], [0, zb, s * MANSARD_UP]);
           lodPolygon(m, "wall", [[s * h, pl.top, -F], [s * h, pl.top, F], [s * h, yb, zb], [s * h, yR, 0], [s * h, yb, -zb]], [s, 0, 0]);
         }
+      } else if (kind === "tower" && p.crown === "parapet") {
+        lodWalls(m, lodRect(0, -(PLATE + 0.05) / 2, pl.w, DEPTH - PLATE - 0.05), [[pl.top, pl.top + 1.4, "wall"]]);
+        const hi = h - 0.45, y0 = pl.top + 0.6, rise = hi * 1.15, zc = -PLATE / 2, D = F - PLATE / 2 - 0.45, zr = Math.max(0.3, D - hi);
+        for (const s of [-1, 1]) {
+          lodPolygon(m, "roof", [[s * hi, y0, zc - D], [s * hi, y0, zc + D], [0, y0 + rise, zc + zr], [0, y0 + rise, zc - zr]], [s * rise, hi, 0]);
+          lodPolygon(m, "roof", [[-hi, y0, zc + s * D], [hi, y0, zc + s * D], [0, y0 + rise, zc + s * zr]], [0, D - zr, s * rise]);
+        }
       } else if (kind === "tower" && p.crown !== "battlement") {
         const rise = h * 0.9, yR = pl.top + rise, zr = Math.max(0.3, F - h);
         for (const s of [-1, 1]) {
@@ -1077,7 +1157,7 @@ export const OLD_TOWN_HOUSES: readonly ProceduralDesign[] = [
   { id: "oldtown-baroque", title: "Baroque Gable House", build: oldTownBaroque, buildLod: oldTownBaroqueLod, params: BAROQUE_PARAMS },
   { id: "oldtown-attic", title: "Renaissance Attic House", build: oldTownAttic, buildLod: oldTownAtticLod, params: ATTIC_PARAMS },
   { id: "oldtown-mannerist", title: "Mannerist Gable House", build: oldTownMannerist, buildLod: oldTownManneristLod, params: MANNERIST_PARAMS },
-  { id: "oldtown-oriel", title: "Oriel House", build: oldTownOriel, buildLod: oldTownOrielLod, params: ORIEL_PARAMS },
+  { id: "oldtown-oriel", title: "Oriel House", build: oldTownOriel, buildLod: oldTownOrielLod, params: ORIEL_PARAMS, catalog: OLDTOWN_CORNER_CATALOG },
   { id: "oldtown-mansard", title: "Mansard House", build: oldTownMansard, buildLod: oldTownMansardLod, params: MANSARD_PARAMS },
   { id: "oldtown-tower", title: "Gothic Tower House", build: oldTownTower, buildLod: oldTownTowerLod, params: TOWER_PARAMS, catalog: OLDTOWN_GRAND_CATALOG },
   { id: "oldtown-palace", title: "Baroque Town Palace", build: oldTownPalace, buildLod: oldTownPalaceLod, params: PALACE_PARAMS, catalog: OLDTOWN_GRAND_CATALOG },

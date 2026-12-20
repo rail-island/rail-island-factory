@@ -397,7 +397,7 @@ export const BLOCK_PARAM_TEXT: Readonly<Record<string, { label: string; values: 
   },
   colour: {
     label: "Colour scheme",
-    values: { warm: "Warm colours", earth: "Earth tones", brick: "Brick red", pastel: "Pastel colours", cool: "Cool colours", stone: "Stone grey" },
+    values: { warm: "Warm colours", earth: "Earth tones", brick: "Brick red", pastel: "Pastel colours", cool: "Cool colours", stone: "Stone grey", vivid: "Vivid colours" },
   },
   height: {
     label: "Building height",

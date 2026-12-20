@@ -20,7 +20,7 @@
 
 import { offeredValues } from "./paramOffers.ts";
 import { paramApplies, resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import { HEIGHT_BANDS, PALETTES, PARTY_SIDES, partyParam } from "./sets/blockType.ts";
+import { ALL_PALETTES, HEIGHT_BANDS, PARTY_SIDES, partyParam } from "./sets/blockType.ts";
 
 /** What a design may declare of its city use (`game.city`), replacing its family's defaults. */
 export interface CityUse {
@@ -65,6 +65,7 @@ export const FAMILY_VARY: Readonly<Record<string, readonly string[]>> = {
   // house's own arcade or shop fronts, and the gable kinds stay with their house
   oldtown: ["storeys", "width", "gable", "tiers", "top", "crest", "turret", "form"],
   oldtown_grand: ["storeys", "width", "crown", "pediment"],
+  oldtown_corner: ["storeys", "width", "turret"],
   hist_center: [],
   decor: [],
 };
@@ -106,7 +107,7 @@ export const NOT_IN_CITIES: ReadonlySet<string> = new Set([
 /** The pools whose designs cities build; any other group is placed by hand only. */
 export const CITY_POOLS: ReadonlySet<string> = new Set(Object.keys(FAMILY_VARY));
 
-type Palette = (typeof PALETTES)[number];
+type Palette = (typeof ALL_PALETTES)[number];
 
 /**
  * The palettes each colour value belongs to, by parameter name and value. A value
@@ -115,14 +116,14 @@ type Palette = (typeof PALETTES)[number];
  */
 export const COLOUR_TAGS: Readonly<Record<string, Readonly<Record<string, readonly Palette[]>>>> = {
   roof: {
-    green: ["earth", "cool"], red: ["warm", "brick"], brown: ["earth", "warm"], slate: ["stone", "cool"], blue: ["cool"],
+    green: ["earth", "cool"], red: ["warm", "brick", "vivid"], brown: ["earth", "warm"], slate: ["stone", "cool"], blue: ["cool"],
     moss: ["earth"], ochre: ["warm", "earth"], terracotta: ["brick", "warm"],
   },
   walls: {
     white: ["stone", "pastel", "cool"], cream: ["warm", "pastel"], ochre: ["warm", "earth"], rose: ["pastel", "warm"],
     sage: ["pastel", "cool", "earth"], ivory: ["pastel", "stone"], chalk: ["stone", "pastel"], charcoal: ["stone", "cool"],
-    grey: ["stone", "cool"], yellow: ["warm", "pastel"], red: ["brick", "warm"], orange: ["warm", "brick"],
-    green: ["earth", "cool"], blue: ["cool", "pastel"],
+    grey: ["stone", "cool"], yellow: ["warm", "pastel", "vivid"], red: ["brick", "warm", "vivid"], orange: ["warm", "brick", "vivid"],
+    green: ["earth", "cool", "vivid"], blue: ["cool", "pastel", "vivid"],
   },
   cladding: { anthracite: ["stone", "cool"], timber: ["earth", "warm"], sand: ["earth", "warm"], teal: ["cool"] },
   timber: { oak: ["warm", "earth"], walnut: ["earth", "brick"], weathered: ["stone", "earth"] },

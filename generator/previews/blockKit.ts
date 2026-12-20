@@ -29,7 +29,7 @@ export const BLOCK_PARAMS: ParamSpec[] = [
     { value: "village", title: "Village, 64" }, { value: "town", title: "Town, 72" }, { value: "city", title: "City, 80" },
   ] },
   { name: "spacing", title: "Spacing", default: AUTO, preview: true, values: [AUTO, ...Object.keys(blockType.SPACINGS)].map((v) => ({ value: v, title: title(v) })) },
-  { name: "colour", title: "Colour scheme", default: AUTO, preview: true, values: [AUTO, ...blockType.PALETTES].map((v) => ({ value: v, title: title(v) })) },
+  { name: "colour", title: "Colour scheme", default: AUTO, preview: true, values: [AUTO, ...blockType.ALL_PALETTES].map((v) => ({ value: v, title: title(v) })) },
   { name: "height", title: "Building height", default: AUTO, preview: true, values: [AUTO, ...blockType.BLOCK_HEIGHTS].map((v) => ({ value: v, title: title(v) })) },
   { name: "sample", title: "Sample", default: "1", preview: true, values: ["1", "2", "3"].map((v) => ({ value: v, title: `Sample ${v}` })) },
 ];
