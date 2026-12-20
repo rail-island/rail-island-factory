@@ -21,8 +21,8 @@ house: the street's landmarks (the Old Town Hall, the churches) are the plaza la
 
 ## Designs
 
-All six are category **Old town**, group `oldtown`, `defaultScale` 1 (metres), CC0, and drafts
-until the user confirms them ([../site/workshop.md](../site/workshop.md)).
+All six are category **Old town**, group `oldtown`, `defaultScale` 1 (metres), CC0, and confirmed into the catalog
+(`generator/catalogModels.json`, [../site/workshop.md](../site/workshop.md)).
 
 | id | what | shape parameters (default first) |
 |---|---|---|
