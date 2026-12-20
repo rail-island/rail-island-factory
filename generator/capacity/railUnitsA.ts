@@ -362,6 +362,18 @@ export const RAIL_UNITS_A: Readonly<Record<string, VehicleCapacityEntry>> = {
       { params: { unit: "train", cars: "8" }, seats: 494 },
     ],
   },
+  "proc-vehicle-cr-crh380am": {
+    seats: 40,
+    source: "A test and inspection train (no passenger service); seated as the CRH380A body it is built on, six cars",
+    variants: [
+      { params: { unit: "middleCar" }, seats: 69 },
+      { params: { unit: "train" }, seats: 356 },
+      { params: { unit: "train", cars: "2" }, seats: 80 },
+      { params: { unit: "train", cars: "3" }, seats: 149 },
+      { params: { unit: "train", cars: "4" }, seats: 218 },
+      { params: { unit: "train", cars: "5" }, seats: 287 },
+    ],
+  },
   "proc-vehicle-cr-crh3c": {
     seats: 50,
     source: "Wikipedia: 8-car CRH3C ~556 seats; seats only",
