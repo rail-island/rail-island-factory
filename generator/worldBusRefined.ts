@@ -756,6 +756,15 @@ export const sorCn12 = (c: CityCtx, s: WorldBusSpec, o: { cng: boolean; crown: n
 };
 
 /**
+ * Irisbus Crossway LE: the air conditioner's fairing over the front saloon (photographs);
+ * gutters.
+ */
+export const crosswayLe = (c: CityCtx, s: WorldBusSpec): void => {
+  roofFairing(c, s, "air conditioning", 2.9, 5.0, 0.85, s.height + 0.22, 0.35, "pod");
+  gutters(c, s, s.eave - 0.14);
+};
+
+/**
  * SOR NS 12 / NS 18: the air conditioner's fairing over the driver and the front doors, on
  * CNG (the NSG) the gas tanks under a fairing behind it over the front saloon, the NS 18's
  * rear section's conditioner, gutters; its own face and tail (sorNsNose, sorNsTail).
