@@ -131,6 +131,7 @@ wagon of that type in the same silver and orange: `33 56 7716 042-6` of NCHZ Nov
 | over buffers, pivots, wheelbase | 12.79 m, 7.20 m, 2.00 m | painted on 7716 042-6, 7716 021-2 and 7916 037-6 |
 | vessel | 39,000 l; radius 1.10 m about y = 2.25 m, cylinder 9.5 m in five strakes, 2:1 dished ends 0.55 m deep | the painted volume with the lengths and heights fitted on the side photograph |
 | band; sunshade's edge; dome's top | 2.28-2.60 m; 2.72 m; 4.04 m | side photograph |
+| load, tare in the game | 48 t, fuel first and oil allowed (gas is no commodity); 33 t | computed: 39,000 l at 1.25 kg/l of liquid chlorine; a sister wagon's board, about |
 
 The heights and places come from a camera fitted to the side photograph on the axles, buffer height and
 frame ends (residuals up to 6 px at 70 to 95 px/m, about 0.07 m).

@@ -159,6 +159,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-rah-tank-wagon": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (round vessel with sunshade, valve dome, cranked ladder, leaf-sprung bogies)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Match the real liquefied gas wagon: fuel first with oil still allowed, a 48 t load, a 33 t empty weight." },
   ],
   "proc-vehicle-sf-cable-car": [
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Trams look too generic: correct its bowed three-sided ends, arched end windows, saloon window band and hooded clerestory." },

@@ -582,5 +582,5 @@ export const WAGON_DESIGNS: readonly WagonDesign[] = [
   { id: "proc-vehicle-ua-open-wagon", game: UA_OPEN_WAGON_GAME, title: "Ua Open Wagon", folder: "wagon-ua", build: uaOpenWagon, buildLod: uaOpenWagonLod },
   { id: "proc-vehicle-eas-open-wagon", game: EAS_OPEN_WAGON_GAME, title: "Eas Open Wagon", folder: "wagon-eas", moreFolders: ["cd-cargo-eanos"], build: easOpenWagon, buildLod: easOpenWagonLod, params: EAS_PARAMS },
   { id: "proc-vehicle-raj-hopper-wagon", game: { weight: 50, power: 0, maxspeed: 90, accel: null }, title: "Raj Hopper Wagon", folder: "wagon-raj", build: rajHopperWagon, buildLod: rajHopperWagonLod },
-  { id: "proc-vehicle-rah-tank-wagon", game: { weight: 40, power: 0, maxspeed: 100, accel: null }, title: "Rah Tank Wagon", folder: "wagon-rah", build: rahTankWagon, buildLod: rahTankWagonLod },
+  { id: "proc-vehicle-rah-tank-wagon", game: { weight: 33, power: 0, maxspeed: 100, accel: null }, title: "Rah Tank Wagon", folder: "wagon-rah", build: rahTankWagon, buildLod: rahTankWagonLod },
 ];

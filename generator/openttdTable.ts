@@ -89,7 +89,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-ua-open-wagon": wagon(50, "COAL", ["bulk", "piece"], { presets: presets() }), // approx.
   "proc-vehicle-eas-open-wagon": wagon(55, "COAL", ["bulk", "piece"], { variants: [at({ type: "eanos" }, { capacity: 66 })], presets: presets({ type: "eanos" }) }),
   "proc-vehicle-raj-hopper-wagon": wagon(55, "COAL", ["bulk"], { presets: presets() }), // approx.
-  "proc-vehicle-rah-tank-wagon": wagon(60, "OIL_", ["liquid"], { presets: presets() }), // approx.
+  "proc-vehicle-rah-tank-wagon": wagon(39, "OIL_", ["liquid"], { presets: presets() }), // kilolitres: 39,000 l painted on the wagon
   "proc-vehicle-sqns-container-wagon": wagon(60, "GOOD", ["piece", "express"], { presets: presets() }),
   "proc-vehicle-metrans-sggmrss": wagon(105, "GOOD", ["piece", "express"], { presets: presets() }),
   "proc-vehicle-pao-flat-wagon": wagon(50, "STEL", ["piece"], { presets: presets() }), // approx.
