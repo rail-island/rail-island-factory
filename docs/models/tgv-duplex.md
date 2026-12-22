@@ -118,8 +118,8 @@ change the figures.
 - The trailers' bogies are the shared two-axle bogie with air springs; the
   vestibules, stairs and the end trailer's luggage area are not shown in the
   window layout beyond the door.
-- The single-deck TGV's design (`veh-tgv`) is separate and keeps its vlakosimdb
-  reconstruction.
+- The single-deck TGV's design (`veh-tgv`) is separate, drawn from its own
+  photographs.
 
 ## Checking
 
