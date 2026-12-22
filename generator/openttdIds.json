@@ -596,6 +596,7 @@
     "proc-vehicle-pioneer-zephyr": 135,
     "proc-vehicle-piper-cherokee": 605,
     "proc-vehicle-plaxton-panorama": 448,
+    "proc-vehicle-porto-eurotram": 909,
     "proc-vehicle-praga-rv": 61,
     "proc-vehicle-praga-v3s": 376,
     "proc-vehicle-prague-metro-81-71m": 890,
@@ -6641,6 +6642,10 @@
       "proc-vehicle-plaxton-panorama?livery=national": {
         "id": 1830,
         "size": 4
+      },
+      "proc-vehicle-porto-eurotram?": {
+        "id": 3594,
+        "size": 5
       },
       "proc-vehicle-praga-rv?": {
         "id": 336,

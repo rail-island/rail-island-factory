@@ -597,6 +597,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-gmunden-vario": pax(170, null, { presets: presets() }), // approx.
   "proc-vehicle-sarajevo-k2yu": pax(157, null, { presets: presets() }),
   "proc-vehicle-turin-2800": pax(150, null, { presets: presets() }), // approx.
+  "proc-vehicle-porto-eurotram": pax(216, null, { presets: presets() }),
   "proc-vehicle-dubai-citadis": pax(300, null, { presets: presets() }),
   // (end of the world trams)
 

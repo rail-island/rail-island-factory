@@ -115,6 +115,26 @@ export interface NoseDress {
   grille?: readonly [y0: number, y1: number, half: number, n: number, mat: string];
   /** No rubber gasket along the screen's foot and head (an end with panes has none either). */
   noGasket?: boolean;
+  /**
+   * Fields painted on both sides of the cab, in the order listed, each a little
+   * prouder than the one before (a yellow sweep round a raked side window). They
+   * replace the kit's own side windows on the cab sections.
+   */
+  sides?: readonly CabSide[];
+  /**
+   * Lay the rear cab's dress along the end's true outward normal. Without it the
+   * normal's rake is mirrored at the rear end, which sinks a display or a number
+   * into a strongly raked rear screen; the shipped trams keep that, so their
+   * models do not change.
+   */
+  rearNormal?: boolean;
+}
+
+/** A field on the cab's sides, between the edges `lo` and `hi`: [metres back from the end, height], ascending. */
+export interface CabSide {
+  mat: string;
+  lo: ReadonlyArray<readonly [number, number]>;
+  hi: ReadonlyArray<readonly [number, number]>;
 }
 
 /** The front library: one shape per kind of end. */
@@ -201,7 +221,11 @@ export interface WorldTramSpec {
   /** The sill and head of the doors; the leaves' paint. */
   doorSill?: number;
   doorTop?: number;
+  /** The leaves' paint; "bands" continues the body's own stack over them. */
   doorPaint?: string;
+  /** The leaves of a door (default 2 when wider than a metre) and the foot of their lights. */
+  doorLeaves?: 1 | 2;
+  doorLight?: number;
   trucks: readonly TruckSpec[];
   wheelRadius: number;
   /** The real track gauge, mm (the model rides on standard-gauge wheelsets). */
@@ -399,7 +423,7 @@ export interface TramCtx {
 }
 
 const motionOf = (s: WorldTramSpec, w: number): DoorMotion =>
-  s.doorKind === "plug" ? { kind: "plug", leaves: w > 1.0 ? 2 : 1 } : s.doorKind === "fold" ? { kind: "fold", leaves: w > 1.0 ? 4 : 2 } : { kind: "swing", leaves: w > 1.0 ? 2 : 1 };
+  s.doorKind === "plug" ? { kind: "plug", leaves: s.doorLeaves ?? (w > 1.0 ? 2 : 1) } : s.doorKind === "fold" ? { kind: "fold", leaves: w > 1.0 ? 4 : 2 } : { kind: "swing", leaves: w > 1.0 ? 2 : 1 };
 
 /** The doors on side s (metres from the nose): the right side's, and on a double-ended car the left side's at the same places. */
 function doorsOn(s: WorldTramSpec, side: number): ReadonlyArray<readonly [number, number]> {
@@ -653,6 +677,9 @@ function crownAt(s: WorldTramSpec, top: Pt[], x: number): number {
 /** An offset and its mirror image (0 once). */
 const mirrored = (z: number): number[] => (Math.abs(z) < 1e-9 ? [0] : [z, -z]);
 
+/** The cab volumes whose rear end uses its true normal (NoseDress.rearNormal). */
+const TRUE_REAR = new WeakSet<Volume>();
+
 /**
  * The end surface of cab volume v at end e (+1 the larger x): the outermost x
  * where the body holds the point (y, z), searched back from the end in 5 mm
@@ -677,7 +704,8 @@ function noseAt(v: Volume, e: number, y: number, z: number): { x: number; n: Vec
   const d = 0.03;
   const fy = (find(y + d, z) - find(y - d, z)) / (2 * d);
   const fz = (find(y, z + d) - find(y, z - d)) / (2 * d);
-  const n: Vec3 = [e, -fy, -fz];
+  const k = e < 0 && TRUE_REAR.has(v) ? 1 : -1;
+  const n: Vec3 = [e, k * fy, k * fz];
   const len = Math.hypot(...n);
   return { x, n: [n[0] / len, n[1] / len, n[2] / len] };
 }
@@ -723,6 +751,44 @@ function letters(text: string, uc: number, v0: number, h: number, stroke = h * 0
 function onNose(m: MeshBuilder, v: Volume, e: number, mat: string, pts: ReadonlyArray<readonly [number, number]>, r: number, lift: number): void {
   const ps = pts.map(([y, z]) => { const { x, n } = noseAt(v, e, y, z); return [x + n[0] * lift, y + n[1] * lift, z + n[2] * lift] as Vec3; });
   for (let i = 1; i < ps.length; i++) m.rod(mat, ps[i - 1]!, ps[i]!, r, 6);
+}
+
+/** Lays the cab's painted side fields (NoseDress.sides) on both sides of v, each on the body's own surface. */
+function cabSides(m: MeshBuilder, v: Volume, e: number, fields: readonly CabSide[]): void {
+  const xs = v.plan.map((p) => p[0]);
+  const xEnd = e > 0 ? Math.max(...xs) : Math.min(...xs);
+  const depth = Math.max(...xs) - Math.min(...xs);
+  fields.forEach((f, i) => m.scope(`field ${i + 1}`, () => {
+    const lift = 0.008 + 0.005 * Math.min(i, 3);
+    const [lo, hi] = [f.lo.map(([d, y]): Pt => [d, y]), f.hi.map(([d, y]): Pt => [d, y])];
+    const d0 = Math.max(lo[0]![0], hi[0]![0]);
+    const d1 = Math.min(lo[lo.length - 1]![0], hi[hi.length - 1]![0], depth);
+    // columns at the edges' and the plan's corners, none wider than a quarter metre
+    const stops = [...new Set([d0, d1, ...[...lo, ...hi].map((p) => p[0]), ...[...v.plan, ...(v.upper?.plan ?? [])].map((p) => (xEnd - p[0]) * e)])]
+      .filter((d) => d >= d0 - 1e-9 && d <= d1 + 1e-9).sort((a, b) => a - b).filter((d, k, all) => k === 0 || d - all[k - 1]! > 0.004);
+    const cols = stops.flatMap((d, k) => {
+      if (k === 0) return [d];
+      const from = stops[k - 1]!;
+      const n = Math.ceil((d - from) / 0.25);
+      return Array.from({ length: n }, (_, q) => from + ((d - from) * (q + 1)) / n);
+    });
+    const rows = 4;
+    for (const sd of [-1, 1]) {
+      const at = (d: number, r: number): Vec3 => {
+        const x = xEnd - e * d;
+        const [a, b] = [lerp(lo, d), lerp(hi, d)];
+        const y = a + ((b - a) * r) / rows;
+        return [x, y, sd * (sectionHalf(v.section, y) * planK(v, x, y) + lift)];
+      };
+      const tris: Vec3[] = [];
+      for (let k = 1; k < cols.length; k++) for (let r = 0; r < rows; r++) {
+        const [p, q, s, t] = [at(cols[k - 1]!, r), at(cols[k]!, r), at(cols[k]!, r + 1), at(cols[k - 1]!, r + 1)];
+        if (s[1] - q[1] > 1e-6) tris.push(p, q, s);
+        if (t[1] - p[1] > 1e-6) tris.push(p, s, t);
+      }
+      m.facets(f.mat, tris, [0, 0, sd]);
+    }
+  }));
 }
 
 /** What a cab end carries: the screen's pillars and bars, the wipers, the mirrors, the bumper (NoseDress). */
@@ -788,6 +854,7 @@ function noseDress(m: MeshBuilder, s: WorldTramSpec, v: Volume, e: number, cab: 
     const [text, z, y, h, mat] = d.number!;
     onNoseFlat(m, v, e, mat ?? "lettering", letters(text, -e * z, y - h / 2, h), 0.006);
   });
+  if (cab && d.sides) m.scope("cab sides", () => cabSides(m, v, e, d.sides!));
   if (cab && d.badges) m.scope("badges", () => d.badges!.forEach(([y, z, r, mat]) => {
     const { x, n } = noseAt(v, e, y, z);
     const at = (k: number): Vec3 => [x + n[0] * k, y + n[1] * k, z + n[2] * k];
@@ -867,7 +934,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
   const [xa, xb] = straight(s, sec);
   for (const sd of [1, -1]) m.scope(sd > 0 ? "right side" : "left side", () => {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
-    const lower = panes(xa, xb, doors, s.pitch);
+    const lower = s.nose?.sides && (sec.front || sec.rear) ? [] : panes(xa, xb, doors, s.pitch);
     m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.windows[0], y1: s.windows[1] }, { fw: 0.05 }))));
     if (s.upper) {
       const up = panes(xa, xb, [], s.pitch);
@@ -882,7 +949,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
         opens: motion,
         leafWork: (clip) => {
           for (let q = 0; q < leaves; q++) {
-            const lb = clip({ x0: a + q * lw + 0.06, x1: a + (q + 1) * lw - 0.06, y0: Math.max(box.y0 + 0.45, s.windows[0] - 0.4), y1: box.y1 - 0.12 });
+            const lb = clip({ x0: a + q * lw + 0.06, x1: a + (q + 1) * lw - 0.06, y0: s.doorLight ?? Math.max(box.y0 + 0.45, s.windows[0] - 0.4), y1: box.y1 - 0.12 });
             if (lb) m.scope(`light ${q + 1}`, () => t.window(saloon, sd, lb, { fw: 0.035 }));
           }
         },
@@ -894,6 +961,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
     const isEnd = e > 0 ? sec.front : sec.rear;
     if (!isEnd) continue;
     const v = e > 0 ? vols[vols.length - 1]! : vols[0]!;
+    if (s.nose?.rearNormal) TRUE_REAR.add(v);
     // a trailer leads nothing: tail lamps only
     const head = !s.trailer && (e > 0 || s.doubleEnded);
     m.scope(e > 0 ? "front end" : "rear end", () => {
@@ -1001,7 +1069,9 @@ export function checkSpec(s: WorldTramSpec): string[] {
   const secOf = (x: number) => secs.find((sec) => x >= sec.x0 - 1e-6 && x <= sec.x1 + 1e-6);
   for (const sec of secs) {
     const [a, b] = straight(s, sec);
-    if (b - a < 0.5) out.push(`section ${sec.i}: too short for its ends`);
+    // a cab whose sides are painted fields carries no kit window, so it needs no straight side: its ends must fit
+    const ends = (sec.front ? taperLength(endShape(s, 1)) : 0) + (sec.rear ? taperLength(endShape(s, -1)) : 0);
+    if (s.nose?.sides && (sec.front || sec.rear) ? sec.x1 - sec.x0 < ends : b - a < 0.5) out.push(`section ${sec.i}: too short for its ends`);
   }
   for (const [u0, u1] of s.open ? [] : s.doors) {
     const [x0, x1] = [X(u1), X(u0)];
