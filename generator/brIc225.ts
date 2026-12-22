@@ -68,14 +68,14 @@ const PAINTS: Record<Ic225Livery, Paint> = {
     palette: { body: c("#ebe8e0"), panel: c("#37352f"), dark: c("#37352f"), roofG: c("#4c4f52", 0.7), dome: c("#dad8d1", 0.6) },
     body: "body", dark: "dark", panel: "panel", roof: "roofG", dome: "dome", apron: "body",
     lampBand: "bandBlack", lampCorner: "bandBlack", lampSide: "bandBlack",
-    text: "INTERCITY", textH: 0.42, swallow: true, number: "91101", dvt: "82203", coachDoor: "bands", framed: false,
+    text: "INTERCITY", textH: 0.42, swallow: true, number: "91119", dvt: "82203", coachDoor: "bands", framed: false,
   },
   // LNER's oxblood scheme, from 91 114 and the Mark 4 buffet at Leeds
   lner: {
     palette: { body: c("#f0f0ee"), panel: c("#7c1a29"), dark: c("#3c4247"), roofG: c("#474b4f", 0.7), dome: c("#a3a5a4", 0.6), doorGrey: c("#465058") },
     body: "body", dark: "dark", panel: "panel", roof: "roofG", dome: "dome", apron: "apron",
     lampBand: "bandBlack", lampCorner: "lampSteel", lampSide: "dark",
-    text: "LNER", textH: 0.6, swallow: false, number: "91111", dvt: "82224", coachDoor: "doorGrey", framed: true,
+    text: "LNER", textH: 0.6, swallow: false, number: "91114", dvt: "82224", coachDoor: "doorGrey", framed: true,
   },
 };
 

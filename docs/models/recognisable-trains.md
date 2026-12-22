@@ -403,8 +403,8 @@ InterCity 125, `generator/brHst.ts`; photographs of 43002 and of coaches M12043 
   nose. `swallow`: yellow on the nose's front alone, red and white stripes, INTERCITY and the swallow.
 - **Measured** by solving the cameras of four photographs of 43002 together: windscreen foot 0.87 m and head 1.42 m behind the tip,
   waist 2.04 m, cantrail 3.23 m, crown 3.86 m, cab door 2.31 to 2.86 m, dome ending 3.15 m behind the tip.
-- **Differs**: 43 096 (`swallow`) has no photograph and wears 43002's paint; the nameplate of 2016 and the small
-  inscriptions are left out; the bogies are the kit's, slimmer than the BP10; lettering is in the stroke font.
+- **Number**: both paints wear 43002, the power car photographed in each.
+- **Differs**: the nameplate of 2016 and the small inscriptions are left out; the bogies are the kit's, slimmer than the BP10; lettering is in the stroke font.
 
 ## br-ic225
 
@@ -426,7 +426,8 @@ InterCity 125, `generator/brHst.ts`; photographs of 43002 and of coaches M12043 
   two luggage doors a side, a pale roof housing, coach bogies.
 - **Changed**: the kit's upright nose, round lamps, square cab window, thin bogies and turned end car are gone; the LNER
   paint is the oxblood scheme (it was red below white, which no photograph shows).
-- **Differs**: 91 101 and 91 111 are not photographed in these paints, nor is any trailer; its bogie positions and the
+- **Numbers**: 91 119 (InterCity) and 91 114 (LNER), the locomotives photographed in these paints.
+- **Differs**: no trailer is photographed in these paints; its bogie positions and the
   coach's window rhythm are read from oblique views; no nameplates or small lettering.
 
 ## ice-1

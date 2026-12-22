@@ -46,8 +46,8 @@ export const IC225: ShinkansenSeries = {
   endSides: { windows: [[1.45, 2.05], [5.4, 5.8], [11.0, 11.4], [16.2, 16.6]], doors: [[2.3, 2.95], [17.3, 17.95]] },
   cabPanel: { d: 0.6, y: [1.05, 2.3], colour: "#f2c400" },
   liveries: {
-    intercity: lv("InterCity", "91 101", [1.0, "#3a3d40"], [1.75, "#f1f1ee"], [1.83, "#c8102e"], [1.88, "#f1f1ee"], [9, "#3a3d40"]),
-    lner: lv("LNER", "91 111", [1.75, "#c8102e"], [9, "#f1f1ee"]),
+    intercity: lv("InterCity", "91 119", [1.0, "#3a3d40"], [1.75, "#f1f1ee"], [1.83, "#c8102e"], [1.88, "#f1f1ee"], [9, "#3a3d40"]),
+    lner: lv("LNER", "91 114", [1.75, "#c8102e"], [9, "#f1f1ee"]),
   },
   weight: { end: 84, middle: 41 }, power: 4700, maxspeed: 225,
 };

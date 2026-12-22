@@ -613,7 +613,7 @@ const COACH_BLUE: Bands = [[0, WAIST, "blue"], [WAIST, 3.09, "grey"], [3.09, 9, 
 const paintOf = { roof: "roofG", skirt: "skirtG" } as const;
 const POWER_LIVERIES: Record<Livery, ShinkansenLivery> = {
   swallow: {
-    title: "InterCity", number: "43 096", palette: SWALLOW, bands: STRIPES, ...paintOf,
+    title: "InterCity", number: "43002", palette: SWALLOW, bands: STRIPES, ...paintOf,
     lodSideFields: { end: [{ d: [10.0, 13.2], bands: [[0, 9, "dark"]] }] },
   },
   blueGrey: {
