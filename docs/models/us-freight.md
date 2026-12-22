@@ -11,7 +11,7 @@
 | `proc-vehicle-us-caboose` | Cupola caboose | `livery`: `santaFe` (red), `unionPacific` (yellow) | 11.10 m | 6,700 / 6,800 |
 | `proc-vehicle-us-boxcar` | 50 ft boxcar | `livery`: `boxcarRed`, `railbox` | 16.87 m | 9,300 / 8,200 |
 | `proc-vehicle-us-well-car` | Double-stack well car | - (its two containers a hidden `goods` load part, [loads.md](loads.md)) | 19.35 m | 8,700 at rest / 13,300 loaded |
-| `proc-vehicle-sf-cable-car` | San Francisco cable car | `livery`: `powell` (Powell Street car), `california` (California Street car) | 8.38 m / 9.22 m | 5,500 / 6,600 |
+| `proc-vehicle-sf-cable-car` | San Francisco cable car | `livery`: `powell` (Powell Street car), `california` (California Street car) | 8.38 m / 9.22 m | 7,000 / 8,200 |
 
 The freight cars are wagons (`WAGON_CATALOG`) on two freight trucks with knuckle couplers; the
 freight cars' liveries are `finishParams` and change no extent (the boxcar's also pick its doors and post pitch). The cable car is a tram (`TRAM_CATALOG`) with no
@@ -80,18 +80,18 @@ body and length with it, so it is not a finish parameter.
   at the front (+X, 3.0 m), the closed saloon (4.17 m) and the open rear platform (1.2 m) with its brake
   wheel and the folding gate on the left side; it is turned on turntables. `california` is the
   double-ended California Street car (30 ft 3 in, car 55's number): grip sections of 2.6 m at both ends
-  of a 3.9 m saloon, a headlamp at each end. Both have: the glazed end over the dash (three windows in
-  varnished frames between maroon posts), the dash with its lining, sign, number, advertisement and
+  of a 3.9 m saloon, a headlamp at each end. Both have: the end in three flats, bowed out 0.13 m (three arched windows in
+  varnished frames between maroon posts, two guard rods across each), the dash with its notched lining, sign, number, advertisement and
   headlamp (Powell: white with the maroon POWELL AND MARKET sign; California: maroon with the cream
   VAN NESS AVE. CALIFORNIA / & MARKET / STREETS scrolls), the black bumper and the cream fender
   (Powell: at the front only); outward-facing slatted benches back to back along each grip section,
   varnished posts from the floor with iron brackets under the eave and white grab poles on brass
   brackets; the grip lever, the wheel and track brake levers and the grip's shank in the slot; the
-  saloon's four arched windows a side between cream pilasters, the maroon panel with gold lining, the
+  saloon's four arched windows a side in a cream band, the maroon panel with gold lining, the
   car number and an advertisement frame, the pale blue band with SAN FRANCISCO MUNICIPAL RAILWAY on a
   cream label, the bulkheads' door and windows; the pale blue risers and the running boards on their
-  brackets; the cambered lower roof with its thin maroon fascia, the clerestory with its small windows,
-  an end window under each hood and the roof lamp; the line's name - Powell: POWELL & MASON STS. on a
+  brackets; the cambered lower roof with bowed, drooping ends and a thin maroon fascia, the clerestory with its small
+  windows, three-sided ends under its hoods and the roof bell; the line's name - Powell: POWELL & MASON STS. on a
   board standing on the roof's edge; California: VAN NESS AVENUE, CALIFORNIA STREET, MARKET STREET on
   the maroon eave letterboards; two small four-wheel trucks (0.54 m wheels, 1.24 m wheelbase) with the
   pine track brakes between the wheels. The distant model keeps the roof and clerestory, the blue band,
