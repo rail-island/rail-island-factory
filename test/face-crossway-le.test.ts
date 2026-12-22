@@ -84,6 +84,15 @@ describe.each(VARIANTS)("the Crossway LE $version in $livery", ({ livery, versio
     expect(door(4.6)).toBe(false);
   });
 
+  it("has dark wheel wells: neither daylight nor body colour beside a tyre", () => {
+    for (const axle of [2.673, 8.703]) for (const side of [l.left, l.right]) for (const du of [-0.56, 0.56]) for (const y of [0.35, 0.6, 0.7]) {
+      expect(["well", "rubber", "archTrim", "tyre"], `${axle + du} ${y}`).toContain(side(axle + du, y));
+    }
+    // the shell's upright walls of the well are body-coloured: each has its lining, on both ends of both wells
+    const lined = (x: number) => l.ts.some((t) => t.material === "well" && t.p.every((p) => Math.abs(p[0]! - x) < 0.005) && Math.max(...t.p.map((p) => Math.abs(p[2]!))) > 1.2);
+    for (const axle of [2.673, 8.703]) for (const e of [-1, 1]) expect(lined(NOSE - axle + e * 0.6)).toBe(true);
+  });
+
   it("keeps its budget and closes", () => {
     expect(l.m.exteriorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(l.m.rig));
     expect(findCoplanarOverlaps(l.glb)).toEqual([]);

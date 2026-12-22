@@ -42,7 +42,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.79 x 2.525 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | 2.35 / 8.53 (12.3 m: rear +0.48) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
-| `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,374 (LE); 9,584 (LE City) |
+| `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |

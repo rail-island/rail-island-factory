@@ -11,6 +11,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { CabNose, Pt } from "./cabNose.ts";
 import type { DoorStyle, PaneStyle } from "./busAssembly.ts";
+import { archOutline } from "./busBody.ts";
 import { sidePoint } from "./busKit.ts";
 import type { CityCtx } from "./cityBuses.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -31,6 +32,7 @@ const SILL = 1.48;
 const BLACK = 2.89;
 const EAVE = 2.95;
 const AXLES = [2.673, 8.703] as const;
+const WHEEL = 0.482;
 
 // --- liveries --------------------------------------------------------------------------
 
@@ -66,7 +68,7 @@ export const LIVERIES: Record<string, Livery> = {
 };
 
 const COLORS = {
-  band: "#17191c", frieze: "#33363a", leaf: "#202326", seam: "#7d8286", ventBar: "#4b5056", black: "#1c1e20",
+  band: "#17191c", frieze: "#33363a", leaf: "#202326", seam: "#7d8286", ventBar: "#4b5056", black: "#1c1e20", well: "#17181a",
   housing: "#b9bec4", lens: "#dfe5e8", white: "#f2f3f0", signText: "#c3d94a", lampAmber: "#f2c58f", name: "#8d9398", badge: "#9aa0a6",
 };
 
@@ -133,7 +135,7 @@ function frontFittings(m: MeshBuilder, n: CabNose, v: Livery): void {
       at("lens", [[0.84, y0 + 0.014], [1.1, y0 + 0.014], [1.1, y1 - 0.014], [0.84, y1 - 0.014], [0.822, y1 - 0.036], [0.822, y0 + 0.036]], 0.01);
       at("lampAmber", [[1.115, y0 + 0.014], [1.22, y0 + 0.014], [1.22, y1 - 0.014], [1.115, y1 - 0.014]], 0.01);
       for (const [lat, r] of [[0.9, 0.06], [1.03, 0.06]] as const) {
-        n.plate("housing", s * lat, 0.605, disc(r, 10), 0.018, 0.02);
+        n.plate("housing", s * lat, 0.605, disc(r, 8), 0.018, 0.02);
         n.plate("lampHead", s * lat, 0.605, disc(r * 0.72, 8), 0.024, 0.02);
       }
     });
@@ -327,6 +329,49 @@ function sides(c: CityCtx, b: SideBus, v: Livery, city: boolean): void {
   for (let i = 0; i < 5; i++) strip(c, "engine louvres", "ventBar", 1, 11.36, 11.62, 1.01 + i * 0.042, 1.032 + i * 0.042, 0.008);
 }
 
+/**
+ * Dark wheel wells: a lining on the well's two upright walls, which the shell paints as the body,
+ * a dark block between the two sides' wheels so that no daylight shows across it, and the arch's edge
+ * blackened up to the rubber trim. All of it stays within 5 mm of the walls, clear of the tyres.
+ */
+function wheelWells(c: CityCtx, arch: { half: number; side: number; top: number }): void {
+  const gap = 0.003;
+  // the rubber trim's own foot (busDetail.ts), which covers the edge's outer side
+  const FOOT = FLOOR + 0.032;
+  for (const at of AXLES) c.d.fit("wheel wells", c.x(at), () => {
+    const [m, x] = [c.m(), c.x(at)];
+    const crown = archOutline({ x, ...arch });
+    for (const e of [-1, 1]) {
+      const edge = (sd: number, y: number, off: number): Vec3 => { const p = sidePoint(c.frame, sd, x, y, y > FLOOR ? gap : 0); return [x + e * (arch.half - off), p[1], p[2]]; };
+      const [a, b, p, q] = [edge(-1, FLOOR, gap), edge(1, FLOOR, gap), edge(1, arch.side + 0.007, gap), edge(-1, arch.side + 0.007, gap)];
+      m.facets("well", [a, b, p, a, p, q], [-e, 0, 0]);
+      // its foot, closed back to the wall
+      const [d, f] = [edge(-1, FLOOR, 0), edge(1, FLOOR, 0)];
+      m.facets("well", [a, b, f, a, f, d], [0, -1, 0]);
+    }
+    // the block between the wheels, clear of them at lock, reaches down to the axle, so the road does not show under it beside the tyres
+    const r = arch.half - 0.006;
+    const wall = archOutline({ x, half: r, side: arch.side, top: arch.top - 0.004 });
+    m.slab("well", [[x - r, 0.16] as const, ...wall, [x + r, 0.16] as const].map(([a, y]): Vec3 => [a, y, -0.45]), [0, 0, 0.9]);
+    const foot: Array<[number, number]> = [[x - arch.half, FOOT], ...crown, [x + arch.half, FOOT]];
+    for (const s of [-1, 1]) {
+      const ring = (off: number): Vec3[] => foot.map(([a, y]) => {
+        const [dx, dy] = [a - x, Math.max(0, y - arch.side)];
+        const k = off / Math.hypot(dx, dy);
+        return sidePoint(c.frame, s, a + dx * k, y + dy * k, gap);
+      });
+      const [rim, outer] = [ring(0), ring(0.012)];
+      m.facets("well", rim.slice(1).flatMap((p, i) => [rim[i]!, p, outer[i + 1]!, rim[i]!, outer[i + 1]!, outer[i]!]), [0, 0, s]);
+      // the edge's two feet, closed back to the skin
+      for (const i of [0, rim.length - 1]) {
+        const [a, b] = [rim[i]!, outer[i]!];
+        const back = ([px, py, pz]: Vec3): Vec3 => [px, py, pz - s * gap];
+        m.facets("well", [a, b, back(b), a, back(b), back(a)], [0, -1, 0]);
+      }
+    }
+  });
+}
+
 /** The tall black mirror heads hung close to the screen's upper corners from a pair of thin arms. */
 function mirrors(c: CityCtx): void {
   const [head, foot, z0, z1] = [2.62, 2.16, 1.135, 1.345];
@@ -351,7 +396,7 @@ export function crosswayLeShape(base: WorldBusSpec, o: { version: string; livery
   return {
     ...base,
     length: LENGTH, width: 2.55, height: HEIGHT, floor: FLOOR, belt: 1.0, eave: EAVE, tumble: 0.035,
-    axles: [{ at: AXLES[0] }, { at: AXLES[1], drive: true }], wheelRadius: 0.482, doors,
+    axles: [{ at: AXLES[0] }, { at: AXLES[1], drive: true }], wheelRadius: WHEEL, doors,
     livery: { ...COLORS, ...v.colors },
     paint: [
       ...(v.two ? [[-1, L, FLOOR, 0.5, "low"], [-1, L, 0.5, SKIRT, "skirt"]] as const : [[-1, L, FLOOR, SKIRT, "skirt"]] as const),
@@ -370,6 +415,7 @@ export function crosswayLeShape(base: WorldBusSpec, o: { version: string; livery
       roofHood(c, "air conditioning", "pod", HEIGHT - 0.09, [[0.95, 0.42, HEIGHT - 0.02], [1.02, 0.45, 3.185], [1.5, 0.46, 3.21], [2.3, 0.45, 3.2], [2.85, 0.38, HEIGHT]], [0.98, 2.6]);
       roofHood(c, "roof hatch", "pod", HEIGHT - 0.06, [[8.3, 0.34, HEIGHT + 0.035], [8.36, 0.38, HEIGHT + 0.06], [9.04, 0.38, HEIGHT + 0.06], [9.1, 0.34, HEIGHT + 0.035]], [8.3, 9.1]);
       mirrors(c);
+      wheelWells(c, { half: WHEEL + 0.12, side: WHEEL * 1.25, top: WHEEL * 2.17 });
     },
   };
 }
