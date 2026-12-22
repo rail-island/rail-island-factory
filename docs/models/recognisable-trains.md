@@ -73,7 +73,27 @@ at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its d
 
 ## cp-2500
 
-Not redrawn yet.
+`generator/cp2500Face.ts` (cab end), `generator/cp2500.ts` (the rest); photographs of 2504, 2514 and 2501 in
+[SOURCES.md](../../assets/cp-2500/SOURCES.md), figures in [cp-2500.md](cp-2500.md).
+
+- **Front**: two flat halves meeting in a shallow crease, 0.38 by 0.54 m elliptic corners filled by curved quarter
+  windows; a bright sill rail running round to both cab doors; a full, rounded roof dome over a proud edge. Two windscreens
+  1.0 by 0.63 m; a drum headlight (0.44 m) hung over the roof's edge with two horns above it. Lamps in teardrop
+  housings: a big headlight (0.31 m) and a lower, smaller red lamp inside it. A ledge and hatch below them.
+- **Stripes** (orange): 45 degrees, 0.355 m white every 0.69 m, one centred on the crease at the sill rail. They start
+  on a vertical edge on the corner at the viewer's left and run on over the right corner to the cab door, at both ends.
+- **Under the face**: an apron with rounded corners whose rear edge slants up over the bogie; buffers of 0.48 m on bolted
+  plinths, the draw hook in a dark pocket, four hoses with red and yellow cocks and one thick ribbed hose.
+- **Side**: two groups of pane - tall brown grille in four bays - pane tight under the eaves; the roof line falling 0.09 m over
+  a dark door that ends 0.56 m above the side's foot, tall handrails beside it; CP's linked emblem (1.46 by 0.77 m) at the
+  reader's right; small square covers, the works plate; the middle panel with cut corners between the bogies.
+- **Roof and below**: tall ribbed red insulators, breaker, hood, a red drum behind each cab; bogie frames whose pedestals
+  straddle the axle boxes, with pointed arches between.
+- **Measured**: head-on 2501 (123 px/m); the side by a projective fit of eight point pairs on the near side-on 2514 (93 fitted
+  units a metre, set by the 14.28 m body): door 4.68 to 5.36, panes 1.0 to 1.68 and 2.55 to 3.21, grille 1.76 to 2.47 and
+  1.94 to 3.47 up, bogie centres +-3.66, wheelbase 3.2 m.
+- **Differs or guessed**: bogie dimensions are estimates; 2501's sides are inferred from its face; the original's roof drums
+  are not visible on its photograph; pipework, brake gear and roof wiring are simplified; no small lettering.
 
 ## cp-3400
 
