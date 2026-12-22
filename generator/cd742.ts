@@ -36,7 +36,7 @@ export interface Cd742Variant {
 const VIAMONT_PALETTE = {
   body: c("#f0d80c"), black: c("#1b1b20", 0.6), green: c("#1f9a5c"), roofDark: c("#46444a", 0.8),
   frame: c("#ecd40c", 0.6), rail: c("#1d1d20", 0.6), bogie: c("#26272a", 0.8), tank: c("#232428", 0.75),
-  flap: c("#17171a", 0.7), step: c("#e8cc10", 0.6), plateRed: c("#b52a30"), windowRim: c("#6d7074", 0.5),
+  flap: c("#17171a", 0.7), step: c("#e8cc10", 0.6), plateRed: c("#b52a30"), rubberRim: c("#6d7074", 0.5),
 };
 // measured on 740 550: a black foot, yellow to 3.06 m, black to 3.74 m, yellow up to the roof edge at 4.04 m
 const VIAMONT_BANDS: Band[] = [[DECK, 2.07, "black"], [2.07, 3.06, "body"], [3.06, 3.74, "black"], [3.74, 4.04, "body"], [4.04, 4.4, "roofDark"]];
@@ -122,7 +122,7 @@ export const CD742_VARIANTS = {
     palette: {
       body: c("#3f93d6"), darkBlue: c("#1f5aa6"), white: c("#ece9e0"), redLine: c("#d8432f"), roofDark: c("#23508f", 0.7),
       frame: c("#1f6247", 0.65), rail: c("#1d1d20", 0.6), bogie: c("#3a3a38", 0.8), tank: c("#226a4a", 0.7),
-      flap: c("#2a5f42", 0.75), step: c("#e0b414", 0.6), plateRed: c("#a8242e"), windowRim: c("#2a2c30", 0.6), black: c("#1b1b20", 0.6),
+      flap: c("#2a5f42", 0.75), step: c("#e0b414", 0.6), plateRed: c("#a8242e"), rubberRim: c("#2a2c30", 0.6), black: c("#1b1b20", 0.6),
     },
     paint: {
       longSide: CARGO_WHITE, longEnd: CARGO_WHITE, shortSide: CARGO_BLUE, shortEnd: CARGO_BLUE, cabSide: CARGO_CAB, cabEnd: CARGO_BLUE,

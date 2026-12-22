@@ -253,7 +253,7 @@ function hoodEnds(m: MeshBuilder, p: Cd742Paint, k: Cd742Class): void {
 /** A cab window: a thin frame and dark glass, its corners well rounded. */
 function cabWindow(m: MeshBuilder, at: Place, n: Vec3, u0: number, u1: number, v0: number, v1: number): void {
   const F = 0.028;
-  m.scope("frame", () => surfacePanel(m, "windowRim", at, n, roundRect(u0, u1, v0, v1, 0.09), -0.01, 0.014));
+  m.scope("frame", () => surfacePanel(m, "rubberRim", at, n, roundRect(u0, u1, v0, v1, 0.09), -0.01, 0.014));
   m.scope("glass", () => surfacePanel(m, "glass", at, n, roundRect(u0 + F, u1 - F, v0 + F, v1 - F, 0.07), -0.005, 0.02));
 }
 
