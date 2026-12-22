@@ -16,6 +16,7 @@ import { P8_WORLD, p8LodSpec, p8Spec } from "./deSteamP8.ts";
 import { NS3700_WORLD, ns3700LodSpec, ns3700Spec } from "./nl3700.ts";
 import { RENFE141F_WORLD, renfe141fLodSpec, renfe141fSpec } from "./es141f.ts";
 import { wpLod, wpSpec } from "./inWp.ts";
+import { a4Lod, a4Spec } from "./lnerA4.ts";
 import { wgLod, wgSpec } from "./inWg.ts";
 import { dhrBLod, dhrBSpec } from "./inDhrB.ts";
 import { buildFairyQueen, buildFairyQueenLod } from "./inFairyQueen.ts";
@@ -111,8 +112,10 @@ export function renfe141fLod(v?: ParamValues): MeshBuilder { return steamLocoLod
 const renfe242fUnit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-renfe-242f"]!, v).unit!;
 export function renfe242f(v?: ParamValues): MeshBuilder { return buildLoco(renfe242fSpec(renfe242fUnit(v))); }
 export function renfe242fLod(v?: ParamValues): MeshBuilder { return steamLocoLod(renfe242fLodSpec(renfe242fUnit(v))); }
-export function lnerA4(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lner-a4", v)); }
-export function lnerA4Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lner-a4", v)); }
+// the A4 is drawn from its own spec (lnerA4.ts); its WORLD_STEAM entry gives the title and the livery keys
+const lnerA4Params = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lner-a4"]!, v);
+export function lnerA4(v?: ParamValues): MeshBuilder { const p = lnerA4Params(v); return buildLoco(a4Spec(p.unit!, p.livery!)); }
+export function lnerA4Lod(v?: ParamValues): MeshBuilder { const p = lnerA4Params(v); return a4Lod(p.unit!, p.livery!); }
 export function lnerA3(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lner-a3", v)); }
 export function lnerA3Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lner-a3", v)); }
 export function gwrCastle(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-gwr-castle", v)); }
