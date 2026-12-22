@@ -34,6 +34,8 @@ The drawing is about 6 % long and 11 % tall: its body runs 0.5..15.3 m (14.8 m) 
 - Front: two headlights in the belt, the route-number box over the windscreen (T3) or a destination display (T3M, prototype); rear: three red lamps.
 - Roof: the diamond pantograph at x 4.75 m (the inline sits at 4.81 m), raised to the 5.5 m display wire; the resistor box at 10.9..12.6 m (drawn on z_dec; in the XML of t3m and t3x); three vents.
 
+The ends no longer follow this drawing: since the redrawing of 2026-12-22 they are the curved surfaces of `generator/tatraT3Face.ts`, measured on the photographs ("The ends", below).
+
 ## Fleet numbers
 
 Prague numbers, painted on the sides: `7290` (t3, legible on `photo-t3sucs-7290-door-side.jpg`), `8029` (t3m, `photo-t3m-8029-window-side.jpg`) and `6340` (t3prototype: illustrative, in Prague's four-digit format: no photograph of this livery was found). Tram fleet numbers carry no check digit.
@@ -75,6 +77,24 @@ ve dvoudverovem provedeni (bez strednich dveri)"). No door-side photograph of a 
 found: the Prague (7001) and Moscow (3646) photographs show the later three-door SU, whose layout
 is the `t3sucs` variant.
 
+## The ends
+
+Heights above the rail and offsets from the centre, metres, scaled on the 2.5 m body:
+
+| measured on | scale | what |
+|---|---|---|
+| `photo-t3sucs-front-three-quarter.jpg` (7145) | 151 px/m | bumper 0.70..0.86, headlights at 1.05..1.08 and 0.60 out, face belt to 1.49, route plate 0.52 x 0.28 at 2.67..2.95 |
+| `photo-tatra-t3-fugnerova-station-liberec-front-of-the-tram-1435-mm.jpg` (67) | 226 px/m | windscreen 1.69..2.66 with its two pillars, LED display 1.36 wide, black bumper, green dome |
+| `photo-t3m-8029-window-side.jpg` (8029) | 170 px/m | the belt's step from the face to the side, the cream roof ends, sliding lights, the T3M's route plate and long resistor box |
+| `photo-back-of-tatra-t3-n20-liberec-1000-mm-line-11.jpg` (20) | 234 px/m | rear window, low red lamps, upright clusters, reflectors, number on the dome |
+| `photo-t3-6102-rear.jpg` (6102) | by eye | the oval amber-red-amber lamps, reflectors |
+| `photo-t3sucs-7290-door-side.jpg` (7290) | by eye | door leaves with two lights, the number between the lamps, mirror arm with its route plate |
+| `photo-t3sucs-bogie.jpg` (7002) | by eye | the inside-bearing bogie |
+
+The T3M's vlakosimdb drawing shows a destination display; the photograph of 8029 shows the
+route plate, and the model follows the photograph. No photograph of the Vario LF as the type
+drawing shows it, nor of the prototype, was found: their ends rest on their drawings.
+
 ## Photographs
 
 Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
@@ -99,5 +119,5 @@ measurement references only and are not reproduced in the catalog.
 
 | file | origin | author | licence | use |
 |---|---|---|---|---|
-| `drawing-t3r-type-plan.png` | user upload: works type drawing of a T3R-type car (14000 x 2500, max 3080) | unknown | unknown | the rounded roof edge of the cross-section, the plan taper of the ends and the curved front roof line (`T3_SECTION`, `T3_NOSE`, `T3_BODY.top`) |
+| `drawing-t3r-type-plan.png` | user upload: works type drawing of a T3R-type car (14000 x 2500, max 3080) | unknown | unknown | the rounded roof edge of the cross-section, the plan taper of the ends and the curved front roof line (`T3_SECTION`, `T3_FRONT`, `T3_REAR`; the distant model's `T3_NOSE`, `T3_BODY.top`) |
 | `drawing-vario-lf-liberec.png` | user upload: "Tramvaj Vario LF - Liberec, sedadla 1+1", VKV Praha type drawing (converted from WebP) | VKV Praha | copyright VKV Praha, reference only | the Vario LF variant: 15100 body, bogie centres 7500, low floor 350, four doors, seats, masses |
