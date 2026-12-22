@@ -356,7 +356,9 @@ function markings(m: MeshBuilder, fit: OmegaFit): void {
     if (!fit.resort) continue;
     letters(m, "logo", f, "YLLAS", 0, 0.665, 0.165, 0.16, 0.055, 0.036, -0.012);
     for (const u of [0.185, 0.245]) letters(m, "logo", f, ".", u, 0.868, 0.1, 0.03, 0, 0.034, -0.003);
-    letters(m, "white", f, "ON YKKÖNEN", 0, 0.575, 0.042, 0.042, 0.024, 0.01, -0.012);
+    // "On Ykkonen" with its umlaut: the lettering has no such glyph, so the dots are drawn as the A's above
+    letters(m, "white", f, "ON YKKONEN", 0, 0.575, 0.042, 0.042, 0.024, 0.01, -0.012);
+    for (const u of [0.089, 0.109]) letters(m, "white", f, ".", u, 0.6265, 0.026, 0.009, 0, 0.01, -0.012);
     // the orange fell with its yellow slopes
     const fan = (mat: string, out: number, c: [number, number], pts: ReadonlyArray<readonly [number, number]>): void => {
       const tri: Vec3[] = [];

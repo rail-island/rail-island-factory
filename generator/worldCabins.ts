@@ -10,11 +10,12 @@
 
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { Station } from "./cableCabins.ts";
+import { cabinLod } from "./lodAir.ts";
 import { buildCabin, buildCabinLod, cabinDatums, cabinRopes, type CabinSpec } from "./cabinKit.ts";
 import { drawOmega, drawOmegaLod, OMEGA, omegaPalette, type OmegaFit } from "./doppelmayrOmega.ts";
 import { resolveParams, type CabinRopeFrac, type ParamSpec, type Ropeway, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
-// the CabriO is drawn by its own module; its spec states its datums and ropes
+// the CabriO and the Ngong Ping cabin are built by their own modules; their specs state datums and ropes
 import { cabrioSpec, stanserhornCabrio, stanserhornCabrioLod } from "./stanserhornCabrio.ts";
 import { rooseveltTramSpec } from "./rooseveltTram.ts";
 import { buildNgongPingCabin, buildNgongPingCabinLod } from "./ngongPingCabin.ts";
@@ -76,7 +77,7 @@ export function omegaSpec(params?: ParamValues): CabinSpec {
     posts: { xs: [], zs: [], mat: "body" },
     doors: { x: [[-0.61, 0.61]], y1: 2.33, mat: "frame" },
     hanger: { kind: "grip", rope: OMEGA.rope, top: OMEGA.top },
-    draw: { full: (m) => drawOmega(m, fit), lod: (m) => drawOmegaLod(m, fit) },
+    own: { draw: (m) => drawOmega(m, fit), lod: (palette) => cabinLod({ palette, parts: [{ draw: (m) => drawOmegaLod(m, fit) }] }) },
     palette: omegaPalette(OMEGA_COLOURS[color]!, color, fit),
   };
 }
@@ -176,9 +177,8 @@ export const CRYSTAL_PARAMS: readonly ParamSpec[] = [{
   values: [{ value: "standard", title: "Standard" }, { value: "crystal", title: "Crystal" }],
 }];
 
-/** A Ngong Ping 360 cabin, Lantau: 17 places on a bicable (one track rope), drawn by ngongPingCabin.ts; the Crystal cabins with a glass floor. */
-export function ngongPingSpec(params?: ParamValues): CabinSpec {
-  const crystal = resolveParams(CRYSTAL_PARAMS, params).variant === "crystal";
+/** A Ngong Ping 360 cabin, Lantau: 17 places on a bicable (one track rope), drawn by ngongPingCabin.ts; the Crystal cabins with a glass floor. The spec states its datums and ropes. */
+export function ngongPingSpec(): CabinSpec {
   return {
     hx: 0.89, hz: 0.94, corner: 0.08, sill: 0.42,
     stations: [[0, 0.22, "body"], [2.36, 0.27, "body"]],
@@ -187,7 +187,6 @@ export function ngongPingSpec(params?: ParamValues): CabinSpec {
     doors: { x: [], y1: 2.3, mat: "body" },
     hanger: { kind: "carriage", rope: 4.9, track: 0, length: 1.6, sheaves: 4, arm: { w: 0.12, d: 0.15, top: 0.2 } },
     palette: {},
-    own: { build: () => buildNgongPingCabin(crystal), buildLod: () => buildNgongPingCabinLod(crystal) },
   };
 }
 
@@ -214,8 +213,8 @@ export function sugarloafBondinho(): MeshBuilder { return buildCabin(sugarloafSp
 export function sugarloafBondinhoLod(): MeshBuilder { return buildCabinLod(sugarloafSpec()); }
 export function medellinMetrocable(): MeshBuilder { return buildCabin(metrocableSpec()); }
 export function medellinMetrocableLod(): MeshBuilder { return buildCabinLod(metrocableSpec()); }
-export function ngongPing(params?: ParamValues): MeshBuilder { return buildCabin(ngongPingSpec(params)); }
-export function ngongPingLod(params?: ParamValues): MeshBuilder { return buildCabinLod(ngongPingSpec(params)); }
+export function ngongPing(params?: ParamValues): MeshBuilder { return buildNgongPingCabin(resolveParams(CRYSTAL_PARAMS, params).variant === "crystal"); }
+export function ngongPingLod(params?: ParamValues): MeshBuilder { return buildNgongPingCabinLod(resolveParams(CRYSTAL_PARAMS, params).variant === "crystal"); }
 
 type SpecFn = (params?: ParamValues) => CabinSpec;
 type BuildFn = (params?: ParamValues) => MeshBuilder;
@@ -250,7 +249,7 @@ interface WorldCabin {
 
 /** Every world cabin, in the list's order (docs/specs/2026-11-05-world-vehicle-fleet-list.md). */
 export const WORLD_CABIN_SPECS: readonly WorldCabin[] = [
-  { id: "veh-doppelmayr-omega", title: "Doppelmayr Omega IV", spec: omegaSpec, build: doppelmayrOmega, buildLod: doppelmayrOmegaLod, params: OMEGA_PARAMS, finishParams: ["color"], ropeway: "circulating", maxspeed: 22, references: "doppelmayr-omega" },
+  { id: "veh-doppelmayr-omega", title: "Doppelmayr Omega IV", spec: omegaSpec, build: doppelmayrOmega, buildLod: doppelmayrOmegaLod, params: OMEGA_PARAMS, ropeway: "circulating", maxspeed: 22, references: "doppelmayr-omega" },
   { id: "veh-poma-funitel", title: "Funitel Cabin", spec: funitelSpec, build: pomaFunitel, buildLod: pomaFunitelLod, ropeway: "circulating", maxspeed: 25, references: "poma-funitel" },
   { id: "veh-peak-2-peak", title: "Peak 2 Peak Cabin", spec: peak2PeakSpec, build: peak2Peak, buildLod: peak2PeakLod, params: GLASS_FLOOR_PARAMS, ropeway: "circulating", maxspeed: 27, references: "peak-2-peak" },
   { id: "veh-stanserhorn-cabrio", title: "Stanserhorn Cabrio", spec: cabrioSpec, build: stanserhornCabrio, buildLod: stanserhornCabrioLod, ropeway: "jigback", maxspeed: 29, references: "stanserhorn-cabrio" },

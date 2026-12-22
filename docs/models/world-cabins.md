@@ -96,7 +96,8 @@ range, and every variant at the same datums.
 | `carriage` | an aerial tramway's, 3S or bicable cabin's: an optional yoke on the roof, a plated arm tapering up to the head, the haul rope clamped under it, a carriage of `sheaves` sheaves on each track rope | two track ropes at z +-`track` (one at z 0 when `track` is 0), the haul rope 0.3 m under them |
 | `side` | an open-top cabin's: a bracket on each side at `attach`, a post up beside the cabin to a carriage | one track rope each side, at z +-`track` |
 
-Budget: the cabins' 8,000 triangles; the largest is the CabriO, then the Vanoise Express with about 4,100.
+Budget: the cabins' 8,000 triangles; the largest is the CabriO (7,965), then the Ngong Ping 360, the Roosevelt Island tram
+and the Omega IV.
 
 **The CabriO is not a kit cabin**: `generator/stanserhornCabrio.ts` draws it (its `cabrioSpec` states only
 the datums and ropes): a two-deck body of dark, dotted glass with an open upper deck round a stairwell, the railing
@@ -106,21 +107,22 @@ railing would meet the portal pylon's beam. The yoke is level because the game's
 
 ### The Omega IV draws itself
 
-`CabinSpec.draw` hands a cabin's full and low level to its own module; the spec still states the datums
+`CabinSpec.own` hands a cabin's full and low level to its own module; the spec still states the datums
 (`hanger.top` is the grip's highest point over the rope). `generator/doppelmayrOmega.ts` draws the barrel
 shell (all four sides widest at mid-height), the corner posts with bumpers, one pane an end, the two-leaf
 door, step, guide rail, bent arm and grip. Its extents are symmetric about the rope, as the game recentres
-a cabin on them. The colours carry their photographed fittings: red Yllas (emblem, ski racks), orange La
+a cabin on them. The colours carry their photographed fittings: red Ylläs (emblem, ski racks), orange La
 Paz (solar panels, black panels), green and blue the Skyliner. Test: `test/face-doppelmayr-omega.test.ts`.
-Budget: the cabins' 8,000 triangles; the largest, the Roosevelt Island tram, has about 5,800.
-A spec's `own` draws the cabin and its LOD instead of the kit, on the spec's datums and ropes. The
-**Roosevelt Island tram** (`generator/rooseveltTram.ts`, `test/rooseveltTram.test.ts`) is the 2010 Poma
+
+### The Roosevelt Island tram
+
+Also drawn through `CabinSpec.own`. The **Roosevelt Island tram** (`generator/rooseveltTram.ts`, `test/rooseveltTram.test.ts`) is the 2010 Poma
 cabin: leaning ends, white lettering across the door leaves, grey ends with louvres, two A-frames with
 ladders, and two curved arms joining a carriage split over track ropes 3.6 m apart.
 
 ## Ngong Ping 360
 
-Drawn by its own module, `ngongPingCabin.ts` (`CabinSpec.own`; the spec states only the datums): the barrel-sided cabin
+Drawn by its own module, `ngongPingCabin.ts` (the spec states only the datums): the barrel-sided cabin
 between bowed corner posts, louvres, one pane an end, hooded vents, buffers, two door leaves over the bowed step, the
 roof's spring suspension, the arm cranked to the door side, the sprung grip and the four-sheave carriage.
 Proportions come from seven photographs' cameras solved together; the drain pipe's foot is the underside. **The photographs put
@@ -148,8 +150,7 @@ and marked approx. in each `SOURCES.md`; the hanger heights in particular are es
   1972 generation the list first named.
 - The Rotair's turning floor is not a part: the game has no clip for it yet.
 - Hangers are drawn straight and centred; several real ones are offset or curved (the Peak 2
-  Peak's; only the Omega's is drawn so), and the Roosevelt Island cabins' A-frame is a tapered plate.
-  Peak's, the Omega's).
+  Peak's); the redrawn cabins have their real arms.
 - The glass is opaque tinted glass, as everywhere in the factory.
 
 ## Checking
