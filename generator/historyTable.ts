@@ -87,8 +87,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cd-y-coach": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (rubber gangway rollers, high roof arch, framed windows, folding doors)." },
   ],
+  "proc-vehicle-cp-2500": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild the inbox models with the updated skills: its own bowed face, wrapped stripes, paired lamps, grilles, bogies and roof, measured on photographs." },
+  ],
   "proc-vehicle-cp-3400": [
     { date: "2026-12-22", kind: "created", by: "Claude Opus 5.6", prompt: "Add the CP 3400 electric unit of the Porto suburban lines." },
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild the inbox models with the updated skills: its own moulded face, coupler, cab window, side details, roof units and gangway ends, measured on photographs." },
   ],
   "proc-vehicle-curitiba-biarticulado": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black hood and triangular lamps, slanted cab window, five high doors, rounded rear window)." },
@@ -114,6 +118,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-irisbus-citelis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (one black screen field, leaf-shaped silver lamp housings, slanted tail louvres, round tail lamps)." },
+  ],
+  "proc-vehicle-irisbus-crossway-le": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild the inbox models with the updated skills: the Irisbus-era front, side, tail and doors from photographs, in photographed liveries where one exists." },
   ],
   "proc-vehicle-karosa-long": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (the 700 and 900 series' faces, window rhythm, tails)." },
@@ -159,6 +166,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-porto-eurotram": [
     { date: "2026-12-22", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Porto Metro tram MP 026 (Eurotram)." },
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild the inbox models with the updated skills: its own bowed screen under a silver hood, yellow arch, projecting bumper, vents and ribbed joints." },
   ],
   "proc-vehicle-pcc-streamliner": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (hooded split screen, standee windows, sweeping paint)." },
