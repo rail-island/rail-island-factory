@@ -10,6 +10,7 @@ import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, t
 import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type BusKind, type WorldBusSpec } from "./worldBusKit.ts";
 import { SKYLINER_DOOR, SKYLINER_FACES, skyliner } from "./neoplanSkyliner.ts";
+import { ikarus200, LIVERY_260, LIVERY_280, SIDE_260, SIDE_280 } from "./ikarus200.ts";
 import { BUS_CATALOG } from "./buses.ts";
 
 // ---------------------------------------------------------------------------
@@ -372,28 +373,25 @@ export const IKARUS_PARAMS: readonly ParamSpec[] = [{
   values: [{ value: "yellow", title: "Yellow" }, { value: "bkv", title: "BKV blue" }],
 }];
 
-const ikarusLivery = (params?: ParamValues): Record<string, string> =>
-  resolveParams(IKARUS_PARAMS, params).livery === "bkv" ? { body: "#1f5aa6", rub: "#f2f1ea", white: "#f2f1ea" } : { body: "#f2a900", rub: "#3c3c3c", white: "#f2efe4" };
+const ikarusLivery = <T,>(of: { yellow: T; bkv: T }, params?: ParamValues): T => of[resolveParams(IKARUS_PARAMS, params).livery === "bkv" ? "bkv" : "yellow"];
 
 export function ikarus260Spec(params?: ParamValues): WorldBusSpec {
   return { ...highFloor({
     length: 11.0, height: 3.0,
     axles: [{ at: 2.4 }, { at: 7.8, drive: true }],
-    doors: [[0.3, 1.5], [4.3, 5.5], [8.8, 10.0]],
-    livery: ikarusLivery(params),
-    paint: [[-1, 12, 0.78, 0.86, "rub"], [-1, 12, 2.6, 2.87, "white"]],
-  }), detail: true, extras: refined.ikarus260 };
+    doors: [[0.38, 1.72], [4.72, 6.06], [9.4, 10.72]],
+    livery: ikarusLivery(LIVERY_260, params),
+  }), ...ikarus200(3.0, "260", SIDE_260) };
 }
 
 export function ikarus280Spec(params?: ParamValues): WorldBusSpec {
   return { ...highFloor({
-    length: 16.5, height: 3.16,
-    axles: [{ at: 2.4 }, { at: 7.8 }, { at: 13.6, drive: true }],
-    doors: [[0.3, 1.5], [4.3, 5.5], [10.5, 11.7], [14.6, 15.8]],
-    bodies: twoBodies(16.5, 9.75),
-    livery: ikarusLivery(params),
-    paint: [[-1, 17.5, 0.78, 0.86, "rub"], [-1, 17.5, 2.75, 3.03, "white"]],
-  }), detail: true, extras: refined.ikarus280 };
+    length: 16.5, height: 3.06,
+    axles: [{ at: 2.4 }, { at: 7.8 }, { at: 14.0, drive: true }],
+    doors: [[0.38, 1.72], [4.72, 6.06], [10.56, 11.88], [14.88, 16.2]],
+    bodies: [[0, 9.42], [10.42, 16.5]],
+    livery: ikarusLivery(LIVERY_280, params),
+  }), ...ikarus200(3.06, "280", SIDE_280) };
 }
 
 const SKODA_TR = { body: "#efe3c0", rub: "#3c3c3c", red: "#c42a26" };

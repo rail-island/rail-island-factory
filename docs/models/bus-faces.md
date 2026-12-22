@@ -31,7 +31,7 @@ A face replaces an end of that shell with the painted surface the trains' cabs u
   `Bonnet.own` the kit ends the shell square at the bulkhead and the design draws all ahead of it
   (`generator/bristolLodekka.ts`).
 
-`PaneStyle.round` rounds a side window's corners. `displays: false` leaves out the lit route
+`PaneStyle.round` rounds a side window's corners, `DoorStyle.lights` a door leaf's panes. `displays: false` leaves out the lit route
 displays and `mirrors: "none"` the modern mirrors; `stalkMirrors` draws small ones on stalks.
 
 The **distant model** keeps the whole clipped shell: `front`, `rear`, `screen` and `back` still

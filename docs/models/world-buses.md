@@ -32,8 +32,8 @@ introduction year and capacity (seats and standing room), exterior triangles at 
 | `veh-van-hool-exquicity` | Van Hool Exqui.City | city, articulated | 18.6 x 2.55 x 3.05 | 3.3 / 9 / 15.3 | 4 | 2011 / 120 | 10,470 |
 | `veh-skoda-14tr` | Skoda 14Tr | city, trolley | 11.34 x 2.5 x 3.05 | 2.6 / 8 | 3 | 1982 / 90 | 7,356 |
 | `veh-skoda-15tr` | Skoda 15Tr | city, trolley, articulated | 17.4 x 2.5 x 3.05 | 2.6 / 8.1 / 14.2 | 4 | 1988 / 160 | 10,312 |
-| `veh-ikarus-260` | Ikarus 260 | city | 11 x 2.5 x 3 | 2.4 / 7.8 | 3 | 1971 / 100 | 7,290 |
-| `veh-ikarus-280` | Ikarus 280 | city, articulated | 16.5 x 2.5 x 3.16 | 2.4 / 7.8 / 13.6 | 4 | 1973 / 160 | 10,258 |
+| `veh-ikarus-260` | Ikarus 260 | city | 11 x 2.5 x 3 | 2.4 / 7.8 | 3 | 1971 / 100 | 9,948 |
+| `veh-ikarus-280` | Ikarus 280 | city, articulated | 16.5 x 2.5 x 3.16 | 2.4 / 7.8 / 14.0 | 4 | 1973 / 160 | 13,722 |
 | `veh-solaris-trollino` | Solaris Trollino 18 | city, trolley, articulated | 18 x 2.55 x 3 | 2.7 / 8.5 / 14.6 | 4 | 2001 / 150 | 4,432 |
 | `veh-gillig-low-floor` | Gillig Low Floor | city | 12.2 x 2.59 x 3.1 | 2.1 / 9.25 | 2 | 1997 / 75 | 2,820 |
 | `veh-new-flyer-xcelsior` | New Flyer Xcelsior | city | 12.5 x 2.59 x 3.05 | 2.2 / 9.36 | 2 | 2008 / 80 | 2,820 |
