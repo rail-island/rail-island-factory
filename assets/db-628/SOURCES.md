@@ -28,7 +28,8 @@ The three photographs of the first version are in [PHOTOS.md](PHOTOS.md). Fetche
 | `photo-17-05-00-bad-bergzabern-628-288-32965210900.jpg` | 17.05.00 Bad Bergzabern 628.288 (32965210900).jpg | https://commons.wikimedia.org/wiki/File:17.05.00_Bad_Bergzabern_628.288_(32965210900).jpg | Phil Richards from London, UK | CC BY-SA 2.0 | 928 288-0, mint driving trailer, left side |
 | `photo-vt628-201-in-eckernforde.jpg` | VT628 201 in Eckernförde.jpg | https://commons.wikimedia.org/wiki/File:VT628_201_in_Eckernf%C3%B6rde.jpg | Mef.ellingen | CC BY-SA 4.0 | 628 201: the inner door on the left side only, the bellows between the cars |
 
-Consulted and measured but not stored (GFDL only, which `refs:fetch` refuses), both by axpde, 2012-02-20:
+Consulted and measured but not stored, both by axpde, 2012-02-20 (`refs:fetch` refused the first as GFDL only; the
+second's licence was not checked):
 the front of 628 305 (https://commons.wikimedia.org/wiki/File:DBAG_628_305_(1)_in_Andernach.jpg) and its
 partner 629 305 (https://commons.wikimedia.org/wiki/File:DBAG_629_305_(2)_in_Andernach.jpg).
 
