@@ -2117,6 +2117,7 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Stanserhorn", url: "https://en.wikipedia.org/wiki/Stanserhorn" },
     { title: "Wikimedia Commons: Cabriobahn.jpg", url: "https://commons.wikimedia.org/wiki/File:Cabriobahn.jpg" },
     { title: "Wikimedia Commons: Stanserhorn Seilbahn Cabriogondel 2.JPG", url: "https://commons.wikimedia.org/wiki/File:Stanserhorn_Seilbahn_Cabriogondel_2.JPG" },
+    { title: "Wikimedia Commons: Stanserhorn-Cabrio.JPG", url: "https://commons.wikimedia.org/wiki/File:Stanserhorn-Cabrio.JPG" },
   ],
   "proc-vehicle-star-266": [
     { title: "Wikipedia: Star 266", url: "https://en.wikipedia.org/wiki/Star_266" },
