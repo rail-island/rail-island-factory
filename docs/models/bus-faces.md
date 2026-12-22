@@ -13,7 +13,7 @@ A face replaces an end of that shell with the painted surface the trains' cabs u
 ## Using it
 
 `faces: { front, rear }` on a `WorldBusSpec`, each a `BusFace`: `face` (a `SeriesCabFace`),
-`bands` (paint by height over the whole end, the same heights as the side's paint) and `roof`.
+`bands` (paint by height over the whole end, the same heights as the side's paint) and `roof`; `section` where the end closes more than the shell (a raised deck and the body under it).
 
 - **Axes.** `d` is metres back from the tip, `lat` metres from the centre line, positive to the
   viewer's right. On the front +lat is the bus's left (-z); on the tail it is its right, the door side.

@@ -13,7 +13,17 @@ Not redrawn yet.
 
 ## blue-bird-vision
 
-Not redrawn yet.
+`generator/blueBirdVision.ts`; the second generation (2008 on) with the silver grille and the round badge, as
+the 2020 buses 74 and 142 show it, painted as Randolph Township's no. 74 with its white roof.
+
+- **Front**: hood and wings in one low piece, 1.3 m high at the nose and 1.67 m at the windscreen; a silver
+  trapezoid grille 1.06 m wide on top with a blue badge on its head; clear lamps with amber ends round the
+  corners; black bumper with the yellow crossing arm; oval mirrors on black tripods over both wings; a full-width
+  windscreen under the cap: red and amber lamps in black panels, SCHOOL BUS between them.
+- **Side**: eleven two-pane windows at 0.7 m; four raised black rails; the STOP octagon; the split door in a well.
+- **Rear**: the same cap; the emergency door with a window above and below its handle, a window either side;
+  amber, red and clear lamps in a row over the rail, one red under it; a black bumper 0.38 m deep.
+- **Inferred**: the right side's lettering, the roof. The real 12-window bus is near 12 m; the model keeps 10.6 m.
 
 ## bus-1
 
@@ -50,7 +60,18 @@ Not redrawn yet.
 
 ## gm-scenicruiser
 
-Not redrawn yet.
+`generator/gmScenicruiser.ts`; the PD-4501 of 1954-56 in Greyhound's colours, the preserved bus UAS 576. Its side
+is a projective fit (79.5 px/m at the nose, 95 at the tail) over the published 12.2 m.
+
+- **Front**: a blue domed roof with a white route box and three red lamps on it; two wide panes; a cast greyhound
+  on a blue panel between slanting bars; five flutes; single round lamps; a plain bumper 0.43 m deep, two slots in it.
+- **Side**: the deck rises at 3.3 m behind its own raked, divided windscreen; a three-cornered window, then four at
+  1.9 m with leaning dividers; fluted aluminium under a blue stripe; the greyhound and wide-spaced name on white;
+  the front saloon's one long window; tandem axles 1.31 m apart; nine engine louvres.
+- **Rear**: a window round both corners; the greyhound over the name; twin round lamps on fluted corners; the engine
+  door with two meshes; three lamps on the roof.
+- **Simplified**: fewer flutes than the real sides, the rear hubs blue (white on the bus). **Inferred**: the roof's
+  top, the right side's louvres. The axles moved from 2.3, 9.25, 10.45 m, which the photograph contradicts.
 
 ## ikarus-260
 

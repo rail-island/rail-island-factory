@@ -70,6 +70,8 @@ export interface Deck {
    * slope `ramp` metres long from the body's eave to the deck's crown.
    */
   ramp?: number;
+  /** The design draws the deck itself, in its extras. */
+  own?: boolean;
 }
 
 /** A band of paint along the sides and ends: from metre u0 to u1 off the nose, y0 to y1 above the road. */
@@ -302,7 +304,7 @@ function details(c: CityCtx, s: WorldBusSpec): void {
   else if (s.mirrors === "arm") armMirrors(c, Math.min(s.screen.y1 - 0.1, 2.5));
   if (s.trolley) trolleyPoles(c, s);
   if (s.bonnet && !s.bonnet.own) bonnet(c, s);
-  if (s.deck) deck(c, s);
+  if (s.deck && !s.deck.own) deck(c, s);
   s.extras?.(c, s);
 }
 

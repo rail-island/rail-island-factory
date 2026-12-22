@@ -31,7 +31,7 @@ export interface BusFace {
   bands: ReadonlyArray<readonly [number, number, string]>;
   /** The paint from `roofFrom` up. */
   roof: string;
-  /** The end's own cross-section ([z, y]) where the body is not the shell's there (default the shell's): a roof raised over the engine, drawn by the design. */
+  /** The end's own cross-section, [z, y], where the body there is not the shell's: a roof raised over the engine, a tail over two levels (default the shell's). */
   section?: ReadonlyArray<readonly [number, number]>;
 }
 

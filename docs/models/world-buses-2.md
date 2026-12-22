@@ -64,9 +64,9 @@ Third batch, `worldBuses3.ts`:
 | `veh-paz-672` | PAZ-672 | city | 7.15 x 2.44 x 2.95 | 1.5 / 5.1 | 2 | 1967 / 45 | 2,976 |
 | `veh-saurer-postbus` | Saurer L4C Postbus | city, bonnet | 10 x 2.4 x 3 | 1.3 / 6 | 2 | 1959 / 37 | 2,585 |
 | `veh-gm-new-look` | GM New Look | city | 12.2 x 2.59 x 3.05 | 2.1 / 9.34 | 2 | 1959 / 70 | 3,056 |
-| `veh-gm-scenicruiser` | GM Scenicruiser | coach, raised deck | 12.2 x 2.44 x 2.95 (deck 3.4) | 2.3 / 9.25 / 10.45 | 1 | 1954 / 43 | 9,186 |
+| `veh-gm-scenicruiser` | GM Scenicruiser | coach, raised deck | 12.2 x 2.44 x 2.95 (deck 3.4) | 1.67 / 8.38 / 9.69 | 1 | 1954 / 43 | 9,997 |
 | `veh-flxible-clipper` | Flxible Clipper | coach | 10.06 x 2.44 x 2.9 | 2.5 / 7.6 | 1 | 1937 / 29 | 2,590 |
-| `veh-blue-bird-vision` | Blue Bird Vision | city, bonnet | 10.6 x 2.44 x 3.2 | 0.9 / 7.0 | 1 | 2003 / 72 | 8,646 |
+| `veh-blue-bird-vision` | Blue Bird Vision | city, bonnet | 10.6 x 2.44 x 3.2 | 0.9 / 7.0 | 1 | 2003 / 72 | 8,738 |
 | `veh-thomas-saf-t-liner` | Thomas Saf-T-Liner C2 | city, bonnet | 11.9 x 2.44 x 3.2 | 1.2 / 7.3 | 1 | 2004 / 77 | 2,838 |
 | `veh-chicken-bus` | Guatemalan Camioneta | city, bonnet | 10.7 x 2.44 x 3.05 | 1.2 / 6.9 | 1 | 1990 / 70 | 2,767 |
 | `veh-toyota-coaster` | Toyota Coaster | minibus | 6.99 x 2.03 x 2.6 | 1.15 / 5.08 | 1 | 1969 / 29 | 2,608 |
@@ -239,7 +239,8 @@ two boxes.
 `WorldBusSpec.deck` (`Deck`) is a split-level coach's raised rear deck (the GM Scenicruiser):
 a second convex shell standing on the roof from `from` to the tail, 1 cm inside the sides (so
 its sides never lie in the main shell's planes), raked at its front, up to `height`, with its
-own window runs both sides and its front glass. The distant model has it as a box.
+own window runs both sides and its front glass. The distant model has it as a box. With `own`
+the design draws the deck itself (`generator/gmScenicruiser.ts`).
 
 ### The minibus shape
 

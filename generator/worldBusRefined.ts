@@ -10,7 +10,7 @@
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { endBadge, endBar, endLamp, endLettering, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
+import { endBadge, endLettering, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -76,20 +76,6 @@ function flaps(c: CityCtx, sd: number, runs: ReadonlyArray<readonly [number, num
       sideSlab(m, "chrome", c.frame, sd, xm - 0.09, xm + 0.09, y1 - 0.12, y1 - 0.09, 0.02);
     });
   }
-}
-
-/** A name along side `sd` over u0..u1 at height y, read from afar: a row of strokes `pitch` apart. */
-function sideName(c: CityCtx, sd: number, u0: number, u1: number, y: number, h: number, mat: string, pitch = 0.09): void {
-  const [x0, x1] = [c.x(u1), c.x(u0)];
-  c.d.fit("names", (x0 + x1) / 2, () => {
-    const n = Math.max(3, Math.round((x1 - x0) / pitch));
-    const w = (x1 - x0) / n;
-    for (let i = 0; i < n; i++) {
-      // short strokes between the tall ones, as letters' bars read at a distance
-      const tall = i % 3 !== 1;
-      sideSlab(c.m(), mat, c.frame, sd, x0 + i * w + w * 0.2, x0 + (i + 1) * w - w * 0.2, tall ? y : y + h * 0.3, tall ? y + h : y + h * 0.7, 0.014);
-    }
-  });
 }
 
 /** A strip along side `sd` over u0..u1 at y0..y1, cut round the wheel arches and (on the right) the doors. */
@@ -186,10 +172,6 @@ function serviceFlaps(c: CityCtx, s: WorldBusSpec): void {
   const xf = c.x(a0 + 1.25);
   c.d.fit("fuel filler", xf, () => sideSlab(c.m(), "chrome", c.frame, -1, xf - 0.07, xf + 0.07, top - 0.16, top - 0.04, 0.016));
 }
-
-/** A round lamp on an end in a dark housing, `mat` its lens. */
-const endRound = (m: MeshBuilder, f: BusFrame, end: 1 | -1, mat: string, z: number, y: number, r: number, proud = 0.026): void =>
-  endLamp(m, mat, f, end, z, y, r, proud, "frame", 10);
 
 /** A ring of n points round (z, y) on an end, for an outline. */
 const ringOn = (n: number, r: number, z: number, y: number, rot = 0): Ring =>
@@ -515,106 +497,6 @@ export const exquiCity: Extras = (c, s) => {
   flaps(c, -1, [[0.75, 1.55]], 0.4, s.eave - 0.3);
   c.d.fit("driver's window", c.x(1.15), () => sideSlab(c.m(), "glassDark", c.frame, -1, c.x(1.5), c.x(0.8), 1.3, s.eave - 0.4, 0.03));
   gutters(c, s, s.eave - 0.06);
-};
-
-/**
- * Blue Bird Vision, a US school bus: the eight-way warning lamps (amber inside, red
- * outside) either side of the SCHOOL BUS sign on the front and rear caps, the stop
- * arm folded on the left side, the crossing arm folded on the front bumper, the
- * cross-view mirrors on stalks, the rear emergency door, the district's name, the
- * clearance lamps, two roof hatches.
- */
-export const vision: Extras = (c, s) => {
-  const hw = c.hw;
-  const cap0 = s.screen.y1 + 0.06;
-  const capTop = s.eave + 0.02;
-  const cap = (end: 1 | -1): void => {
-    const m = c.m();
-    const yc = (cap0 + capTop) / 2;
-    endSlab(m, "black", c.frame, end, -0.5, 0.5, yc - 0.12, yc + 0.12, 0.012);
-    endSlab(m, "plateYellow", c.frame, end, -0.46, 0.46, yc - 0.09, yc + 0.09, 0.018);
-    endLettering(m, c.frame, end, -0.4, 0.4, yc - 0.045, 0.09, 0.024, "black");
-    for (const sd of [-1, 1]) {
-      endRound(m, c.frame, end, "warnAmber", sd * 0.7, yc, 0.085);
-      endRound(m, c.frame, end, "warnRed", sd * (hw - 0.22), yc, 0.085);
-      // the clearance lamps at the cap's top corners
-      endSlab(m, end > 0 ? "marker" : "reflector", c.frame, end, sd * (hw - 0.12) - 0.04, sd * (hw - 0.12) + 0.04, capTop + 0.02, capTop + 0.07, 0.02);
-    }
-  };
-  c.d.fit("front cap", c.nose, () => cap(1));
-  c.d.fit("rear cap", c.tail, () => {
-    cap(-1);
-    const m = c.m();
-    // the emergency door round the rear window, its handle and hinges
-    const [w0, w1, wh] = s.back.window!;
-    const zd = wh + 0.12;
-    const [y0, y1] = [s.floor + 0.3, w1 + 0.07];
-    for (const [a, b] of [[[-zd, y0], [-zd, y1]], [[zd, y0], [zd, y1]], [[-zd, y1], [zd, y1]], [[-zd, y0], [zd, y0]]] as Array<[[number, number], [number, number]]>) endBar(m, "black", c.frame, -1, a, b, 0.018, 0.012);
-    endSlab(m, "chrome", c.frame, -1, zd - 0.32, zd - 0.06, w0 - 0.22, w0 - 0.18, 0.024);
-    for (const y of [y0 + 0.25, (y0 + y1) / 2, y1 - 0.25]) endSlab(m, "frame", c.frame, -1, -zd - 0.03, -zd + 0.05, y - 0.05, y + 0.05, 0.02);
-  });
-  // the stop arm folded on the left, behind the driver's window, its two red lamps
-  const xs = c.x(2.25);
-  c.d.fit("stop arm", xs, () => {
-    const m = c.m();
-    const yc = 1.22;
-    sidePoly(m, "black", c.frame, -1, ringOn(8, 0.26, xs, yc, Math.PI / 8), 0.016);
-    sidePoly(m, "warnRed", c.frame, -1, ringOn(8, 0.24, xs, yc, Math.PI / 8), 0.026);
-    for (let i = 0; i < 4; i++) sideSlab(m, "plate", c.frame, -1, xs - 0.15 + i * 0.08, xs - 0.1 + i * 0.08, yc - 0.06, yc + 0.06, 0.032);
-    for (const dy of [-0.18, 0.18]) sidePoly(m, "warnAmber", c.frame, -1, ringOn(8, 0.035, xs, yc + dy), 0.036);
-    sideSlab(m, "black", c.frame, -1, xs + 0.24, xs + 0.34, yc - 0.12, yc + 0.12, 0.02);
-  });
-  // the crossing arm folded along the front bumper's top, its base on the right
-  const L = s.length;
-  c.d.fit("crossing arm", L - 0.1, () => {
-    const m = c.m();
-    block(m, "body", L - 0.07, L - 0.02, 0.555, 0.6, 0.3, hw - 0.14);
-    block(m, "black", L - 0.085, L - 0.005, 0.55, 0.65, hw - 0.24, hw - 0.06);
-    // the cross-view mirrors on stalks from the bumper's corners
-    for (const sd of [-1, 1]) {
-      const z = sd * (hw - 0.1);
-      m.rod("frame", [L - 0.04, 0.5, z], [L + 0.12, 1.55, z + sd * 0.02], 0.015, 6);
-      block(m, "frame", L + 0.06, L + 0.2, 1.55, 1.75, z - 0.09, z + 0.09);
-    }
-  });
-  // the hood's badge
-  c.d.fit("hood badge", L - 0.1, () => block(c.m(), "chrome", L - 0.1, L - 0.08, 1.28, 1.34, -0.12, 0.12));
-  for (const sd of [-1, 1]) sideName(c, sd, 3.6, 6.4, 1.71, 0.16, "black", 0.11);
-  // the black stripe just under the side glass
-  for (const sd of [-1, 1]) sideStrip(c, s, sd, s.bonnet!.length + 0.05, L - 0.12, 1.9, 1.96, "black");
-  hatches(c, s, [4.4, 8.0]);
-  // the stepwell under the service door, below the body's underside: the dark steps
-  // behind the leaves, the panel behind the door down to the steps' foot
-  const [d0, d1] = s.doors[0]!;
-  c.d.fit("stepwell", c.x((d0 + d1) / 2), () => {
-    const m = c.m();
-    const y0 = s.door.bottom + 0.02;
-    block(m, "black", c.x(d1) + 0.02, c.x(d0) - 0.02, y0, s.floor + 0.01, hw - 0.7, hw - 0.03);
-    block(m, "body", c.x(d1 + 0.55), c.x(d1), y0, s.floor + 0.01, hw - 0.7, hw - 0.004);
-    // the dark box under the floor behind them, so nothing shows through from the left
-    block(m, "black", c.x(d1 + 0.55) + 0.015, c.x(d0) - 0.02, y0 + 0.04, s.floor + 0.005, -hw + 0.25, hw - 0.69);
-  });
-  // side marker lamps at the cap's ends
-  c.d.fit("side lamps", c.nose - 0.3, () => {
-    for (const sd of [-1, 1]) sideSlab(c.m(), "marker", c.frame, sd, c.nose - 0.36, c.nose - 0.26, s.eave - 0.1, s.eave - 0.04, 0.02);
-  });
-  c.d.fit("rear side lamps", c.tail + 0.3, () => {
-    for (const sd of [-1, 1]) sideSlab(c.m(), "reflector", c.frame, sd, c.tail + 0.26, c.tail + 0.36, s.eave - 0.1, s.eave - 0.04, 0.02);
-  });
-};
-
-/** GM Scenicruiser: the fluted aluminium sides, the split windscreen's pillar, the clearance lamps, the name on the tail. */
-export const scenicruiser: Extras = (c, s) => {
-  for (const sd of [-1, 1]) for (let y = 0.68; y < 1.5; y += 0.085) sideStrip(c, s, sd, 0.25, s.length - 0.25, y, y + 0.03, "chrome", 0.012);
-  c.d.fit("windscreen pillar", c.nose, () => {
-    const m = c.m();
-    endSlab(m, "frame", c.frame, 1, -0.035, 0.035, s.screen.y0 + 0.005, (s.screen.sign ? s.screen.sign[0] : s.screen.y1) - 0.005, 0.03);
-    for (const z of [-0.3, 0, 0.3]) endSlab(m, "marker", c.frame, 1, z - 0.04, z + 0.04, s.eave - 0.02, s.eave + 0.04, 0.02);
-  });
-  c.d.fit("tail lamps", c.tail, () => {
-    for (const z of [-0.3, 0, 0.3]) endSlab(c.m(), "reflector", c.frame, -1, z - 0.04, z + 0.04, s.eave - 0.02, s.eave + 0.04, 0.02);
-  });
-  hatches(c, s, [1.8], "pod", 0.38, 0.6);
 };
 
 /**
