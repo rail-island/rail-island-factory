@@ -141,14 +141,29 @@ export const twoBodies = (length: number, at: number): Array<[number, number]> =
 
 const LONDON_RED = "#c8102e";
 
+/**
+ * LT7, one of the first eight, as in the photographs. The doors are on the right (the kit's kerb
+ * side) and really on the left, so every asymmetric feature is mirrored with them.
+ */
 export function newRoutemasterSpec(): WorldBusSpec {
-  return { ...doubleDeck({
+  const black = "#15181c";
+  const s = doubleDeck({
     length: 11.23, width: 2.52, height: 4.39,
     axles: [{ at: 2.6 }, { at: 8.5, drive: true }],
-    doors: [[0.3, 1.45], [4.5, 5.75], [9.5, 10.75]],
-    livery: { body: LONDON_RED, band: "#15181c" },
-    rake: 0.3,
-  }), detail: true, extras: refined.newRoutemaster };
+    doors: [[0.4, 1.75], [4.25, 5.6], [9.5, 10.75]],
+    livery: { body: LONDON_RED, band: black, black, signText: "#f2f4ea", archTrim: "#a50e24", rim: "#4a2a2c", hub: "#9a9da1", pole: "#d9b64a", ledDish: "#8b9196" },
+    paint: [],
+  });
+  return {
+    ...s, belt: 2.56, eave: 4.08, tumble: 0.08, roofEdge: 0.7, mirrors: "none",
+    front: { from: 2.5, rake: 0.4, chamfer: [0.3, 0.3] }, rear: { from: 3.0, rake: 0.7, chamfer: [0.4, 0.45] },
+    pane: { glass: [1.46, 2.45], inset: 0, glassMat: "glass" }, windows: [],
+    upper: { pane: { glass: [3.48, 4.02], inset: 0, glassMat: "glass" }, windows: [], pitch: 1.3 },
+    door: { bottom: 0.32, top: 2.48, leafMat: "band", surround: "band", panes: [[0.45, 2.42]], leaves: 2 },
+    screen: { y0: 0.95, y1: 2.47, half: 1.18, sign: [2.68, 3.2], upper: [3.48, 4.02] },
+    back: { window: [1.3, 2.9, 0.95], lamps: 0.55 },
+    detail: true, displays: false, faces: refined.newRoutemasterFaces, extras: refined.newRoutemaster,
+  };
 }
 
 export const ENVIRO400_PARAMS: readonly ParamSpec[] = [{

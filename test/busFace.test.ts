@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from "vitest";
 import { worldBus, worldBusLod, type WorldBusSpec } from "../generator/worldBusKit";
-import { highFloor } from "../generator/worldBuses";
+import { highFloor, newRoutemasterSpec } from "../generator/worldBuses";
 import type { BusFace } from "../generator/busFace";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -62,5 +62,43 @@ describe("curved bus ends", () => {
     const s = spec();
     const bytes = (x: WorldBusSpec) => Buffer.from(worldBusLod(x).toGlb("test"));
     expect(bytes(s).equals(bytes({ ...s, faces: undefined }))).toBe(true);
+  });
+});
+
+describe("the New Routemaster's asymmetric glazing", () => {
+  const s = newRoutemasterSpec();
+  const ts = trisOf(s);
+  /** The material first met at (z, y) looking along x at the nose (+1) or the tail (-1). */
+  const seen = (end: 1 | -1, z: number, y: number): string => {
+    let best = -Infinity, mat = "";
+    for (const t of ts) {
+      const [a, b, c] = t.p as [V3, V3, V3];
+      const area = (b[2] - a[2]) * (c[1] - a[1]) - (c[2] - a[2]) * (b[1] - a[1]);
+      if (Math.abs(area) < 1e-9) continue;
+      const v = ((z - a[2]) * (c[1] - a[1]) - (c[2] - a[2]) * (y - a[1])) / area;
+      const w = ((b[2] - a[2]) * (y - a[1]) - (z - a[2]) * (b[1] - a[1])) / area;
+      if (v < 0 || w < 0 || v + w > 1) continue;
+      const x = end * (a[0] + v * (b[0] - a[0]) + w * (c[0] - a[0]));
+      if (x > best) [best, mat] = [x, t.material];
+    }
+    return mat;
+  };
+
+  it("falls to the door side (+z) at the front and climbs away from it at the rear", () => {
+    expect([seen(1, 0.75, 1.1), seen(1, -0.75, 1.1)]).toEqual(["glass", "body"]);
+    expect([seen(1, 0.8, 0.75), seen(1, -0.8, 0.75)]).toEqual(["black", "body"]);
+    expect([seen(-1, 0.9, 1.6), seen(-1, -0.9, 1.6)]).toEqual(["glass", "body"]);
+    expect([seen(-1, 0.9, 3.0), seen(-1, -0.9, 3.0)]).toEqual(["body", "glass"]);
+  });
+
+  it("has the glazed staircase between the decks on the off side alone", () => {
+    const between = (sd: number) => ts.filter((t) => t.material === "glass" && t.p.every((p) => p[0]! > 7 && p[0]! < 9.5 && p[1]! > 2.55 && p[1]! < 3.41 && p[2]! * sd > 1)).length;
+    expect(between(-1)).toBeGreaterThan(0);
+    expect(between(1)).toBe(0);
+  });
+
+  it("closes both ends without a hole or a flicker", () => {
+    for (const d of DIRS) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.06), d.join()).toEqual([]);
+    expect(findCoplanarOverlaps(worldBus(s).toGlb("test", "vehicle"))).toEqual([]);
   });
 });
