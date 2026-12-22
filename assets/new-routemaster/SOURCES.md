@@ -12,6 +12,7 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 |---|---|---|---|---|---|
 | `photo-london-united-bus-lt86-ltz-1086-route-9-26-october-2013-1.jpg` | London United bus LT86 (LTZ 1086), route 9, 26 October 2013 (1).jpg | https://commons.wikimedia.org/wiki/File:London_United_bus_LT86_(LTZ_1086),_route_9,_26_October_2013_(1).jpg | Au Morandarte from Chiswick/Romford, London, England | CC BY-SA 2.0 | the body, the asymmetric glazing, the three doors, London red |
 | `photo-arriva-london-bus-lt6-lt12-fht-route-38-16-april-2013-2.jpg` | Arriva London bus LT6 (LT12 FHT), route 38, 16 April 2013 (2).jpg | https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT6_(LT12_FHT),_route_38,_16_April_2013_(2).jpg | bob walker from London, UK | CC BY-SA 2.0 | the body, the asymmetric glazing, the three doors, London red |
+| `photo-arriva-london-lt7-lt12-ght-rear.jpg` | Arriva London LT7 LT12 GHT rear.jpg | https://commons.wikimedia.org/wiki/File:Arriva_London_LT7_LT12_GHT_rear.jpg | Matty | CC BY 2.0 | rear, front and side: the diagonal glazing, the rounded tail |
 
 ## Published figures
 
