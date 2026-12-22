@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { worldBus, worldBusLod, type WorldBusSpec } from "../generator/worldBusKit";
 import { highFloor } from "../generator/worldBuses";
+import { rtoSpec } from "../generator/worldBuses3";
 import type { BusFace } from "../generator/busFace";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -62,5 +63,50 @@ describe("curved bus ends", () => {
     const s = spec();
     const bytes = (x: WorldBusSpec) => Buffer.from(worldBusLod(x).toGlb("test"));
     expect(bytes(s).equals(bytes({ ...s, faces: undefined }))).toBe(true);
+  });
+});
+
+describe("the Skoda 706 RTO", () => {
+  const bus = (livery: string) => {
+    const g = parseGlb(worldBus(rtoSpec({ livery })).toGlb("test", "vehicle"));
+    return collectTriangles(g.json, g.bin);
+  };
+  const ts = bus("cedok");
+  const pts = (mat: string) => ts.filter((t) => t.material === mat).flatMap((t) => t.p as unknown as V3[]);
+
+  it("has one door, behind the front axle, on the published wheelbase", () => {
+    const s = rtoSpec();
+    expect(s.axles[1]!.at - s.axles[0]!.at).toBeCloseTo(5.45, 6);
+    expect(s.doors).toHaveLength(1);
+    expect(s.doors[0]![0]).toBeGreaterThan(s.axles[0]!.at + s.wheelRadius);
+    expect(s.doors[0]![1]).toBeLessThan(4);
+  });
+
+  it("wraps two panes round the corners at both ends, either side of a post", () => {
+    const xs = ts.flatMap((t) => t.p.map((p) => p[0]!));
+    const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+    for (const from of [(x: number) => x1 - x, (x: number) => x - x0]) {
+      // the end's glass alone: the side windows start further back or further out
+      const g = pts("glass").filter(([x, , z]) => from(x!) < 0.9 && Math.abs(z!) < 1.2);
+      expect(Math.min(...g.map(([, , z]) => Math.abs(z!)))).toBeGreaterThan(0.03);
+      const mid = Math.min(...g.map(([x]) => from(x!)));
+      const corner = Math.min(...g.filter(([, , z]) => Math.abs(z!) > 1.1).map(([x]) => from(x!)));
+      expect(corner - mid).toBeGreaterThan(0.2);
+    }
+  });
+
+  it("carries the wide barred grille between pale cheeks, and no lit display", () => {
+    const g = pts("grille").map(([, , z]) => z!);
+    expect(Math.max(...g) - Math.min(...g)).toBeGreaterThan(1.1);
+    expect(ts.some((t) => t.material === "signText")).toBe(false);
+    const lamp = pts("lampHead").map(([, , z]) => Math.abs(z!));
+    expect(Math.min(...lamp)).toBeGreaterThan(0.7);
+  });
+
+  it("changes nothing but colour with the livery, closed and free of flicker", () => {
+    const other = bus("csad");
+    expect(other.map((t) => t.p)).toEqual(ts.map((t) => t.p));
+    for (const d of DIRS) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
+    expect(findCoplanarOverlaps(worldBus(rtoSpec()).toGlb("test", "vehicle"))).toEqual([]);
   });
 });

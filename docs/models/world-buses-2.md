@@ -60,7 +60,7 @@ Third batch, `worldBuses3.ts`:
 | `veh-vw-t1-samba` | Volkswagen Type 2 Samba | minibus | 4.28 x 1.75 x 1.94 | 0.7 / 3.1 | 1 | 1951 / 8 | 2,328 |
 | `veh-chausson-aph` | Chausson APH | city, bonnet | 9.65 x 2.5 x 2.95 | 1.1 / 6 | 2 | 1950 / 60 | 2,545 |
 | `veh-jelcz-043` | Jelcz 043 | city | 10.7 x 2.5 x 2.95 | 2.1 / 7.25 | 2 | 1964 / 45 | 3,520 |
-| `veh-skoda-706-rto` | Skoda 706 RTO | city | 10.7 x 2.5 x 2.95 | 2.1 / 7.25 | 2 | 1958 / 41 | 8,520 |
+| `veh-skoda-706-rto` | Skoda 706 RTO | city | 10.7 x 2.5 x 2.95 | 1.6 / 7.05 | 1 | 1958 / 41 | 9,958 |
 | `veh-paz-672` | PAZ-672 | city | 7.15 x 2.44 x 2.95 | 1.5 / 5.1 | 2 | 1967 / 45 | 2,976 |
 | `veh-saurer-postbus` | Saurer L4C Postbus | city, bonnet | 10 x 2.4 x 3 | 1.3 / 6 | 2 | 1959 / 37 | 2,585 |
 | `veh-gm-new-look` | GM New Look | city | 12.2 x 2.59 x 3.05 | 2.1 / 9.34 | 2 | 1959 / 70 | 3,056 |

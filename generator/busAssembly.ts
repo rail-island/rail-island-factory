@@ -349,6 +349,8 @@ export interface DoorStyle {
   leafWidth?: number;
   /** The number of leaves, whatever the width (a double door: 2). */
   leaves?: number;
+  /** Paint across each sliding leaf by height, [y0, y1, material], under its glass: the livery's bands carried over the door (none by default). */
+  bands?: ReadonlyArray<readonly [number, number, string]>;
   /** An open platform (a Routemaster's): the doorway and its frame, no leaves to open. */
   open?: boolean;
   /**
@@ -460,6 +462,7 @@ export class BusDraft {
           const slide = leaves === 1 ? -lw : (l < leaves / 2 ? -1 : 1) * lw;
           mm.moved(plugMove(o, s, slide), () => {
             block(mm, st.leafMat, a, b, st.bottom, st.top, ...onSide(s, hw + 0.006, hw + 0.02));
+            for (const [y0, y1, band] of st.bands ?? []) block(mm, band, a + 0.002, b - 0.002, y0 + 0.002, y1 - 0.002, ...onSide(s, hw + 0.01, hw + 0.023));
             for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
             // reaching 1 cm into the frame above and below, so no slit is left at either end
             if (l + 1 < leaves) block(mm, mat, b - 0.02, b + 0.04, st.bottom - 0.01, st.top + 0.01, ...onSide(s, hw - 0.022, hw + 0.002));

@@ -3,7 +3,7 @@
 // (WorldBusSpec.detail) and, drawn here as their WorldBusSpec.extras, what makes each
 // recognisable from the game's camera - the New Routemaster's glazed staircases, the
 // AEC Routemaster's radiator and route boxes, the school bus's warning lamps and stop
-// arm, a trolleybus's roof equipment, the RTO's roof rack and ladder, the
+// arm, a trolleybus's roof equipment, the RTO's roof rack and arch lips, the
 // Scenicruiser's fluted sides, the coaches' luggage bays, gutters, hatches and
 // louvres. Every function takes the city bus context and its spec; u is metres from
 // the nose, the factory's x is c.x(u).
@@ -13,6 +13,7 @@ import type { Vec3 } from "./meshCore.ts";
 import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
+import { stalkMirrors } from "./busFace.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
 
 type Extras = (c: CityCtx, s: WorldBusSpec) => void;
@@ -494,24 +495,70 @@ export const scenicruiser: Extras = (c, s) => {
 };
 
 /**
- * Skoda 706 RTO: the chrome bars across the grille, the maker's name over it, a chrome
- * strip at the belt, the long-distance bus's roof rack and the ladder up the rear,
- * hatches and gutters.
+ * Skoda 706 RTO (its ends: worldBusRto.ts): the chrome mouldings over the solebar and under
+ * the windows, the vents in every other window, the pale lips of the wheel arches, the oval
+ * indicators on the sides, the white roof rack between two long roof hatches, the mirrors.
  */
 export const rto: Extras = (c, s) => {
-  const [g0, g1, gh] = s.grille!;
-  c.d.fit("grille bars", c.nose, () => {
-    const m = c.m();
-    for (let i = 0; i < 4; i++) {
-      const y = g0 + 0.04 + (i * (g1 - g0 - 0.08)) / 3;
-      endSlab(m, "chrome", c.frame, 1, -gh - 0.02, gh + 0.02, y - 0.018, y + 0.018, 0.026);
+  for (const sd of [-1, 1]) {
+    sideStrip(c, s, sd, 0.78, s.length - 0.94, 1.73, 1.76, "chrome", 0.014);
+    sideStrip(c, s, sd, 0.95, s.length - 1.0, 0.925, 0.955, "chrome", 0.02);
+    sideStrip(c, s, sd, 0.85, s.length - 1.0, 2.565, 2.585, "body", 0.012);
+    for (const [u0, u1] of [[0.9, 1.6], [3.86, 4.94], [6.34, 7.42], [8.82, 9.67]] as const) {
+      const [x0, x1] = [c.x(u1), c.x(u0)];
+      c.d.fit("window vents", (x0 + x1) / 2, () => {
+        const xm = (x0 + x1) / 2;
+        for (const [a, b, ya, yb] of [[x0, x1, 2.29, 2.315], [xm - 0.012, xm + 0.012, 2.315, 2.495]] as const) {
+          const q = ([[a, ya], [b, ya], [b, yb], [a, yb]] as const).map(([x, y]) => sidePoint(c.frame, sd, x, y, 0.03));
+          c.m().facets("frameSilver", [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!], [0, 0, sd]);
+        }
+      });
     }
-    endLettering(m, c.frame, 1, -0.28, 0.28, g1 + 0.06, 0.05, 0.02);
+    c.d.fit("side indicators", c.x(1.72), () => {
+      const ring = Array.from({ length: 10 }, (_, i): [number, number] => [c.x(1.72) + 0.05 * Math.cos((i * Math.PI) / 5), 1.5 + 0.09 * Math.sin((i * Math.PI) / 5)]);
+      sidePoly(c.m(), "lampAmber", c.frame, sd, ring, 0.028);
+    });
+    for (const a of s.axles) c.d.fit("arch lips", c.x(a.at), () => {
+      // from foot to foot round the opening the kit cuts (worldBusKit.ts `arch`)
+      const [x, half, side, top] = [c.x(a.at), s.wheelRadius + 0.12, s.wheelRadius * 1.25, s.wheelRadius * 2.17];
+      const line = (w: number): Array<[number, number]> => [[x - half - w, 0.42], ...Array.from({ length: 11 }, (_, i): [number, number] => {
+        const t = Math.PI * (1 - i / 10);
+        return [x + (half + w) * Math.cos(t), side + (top - side + w) * Math.sin(t)];
+      }), [x + half + w, 0.42]];
+      const [inner, outer] = [line(0.01), line(0.095)];
+      const m = c.m();
+      const at = ([px, py]: [number, number], p: number): Vec3 => [px, py, sd * (c.hw + p)];
+      for (let i = 0; i + 1 < inner.length; i++) {
+        const [i0, i1, o0, o1] = [inner[i]!, inner[i + 1]!, outer[i]!, outer[i + 1]!];
+        const up: Vec3 = [(o0[0] + o1[0]) / 2 - x, (o0[1] + o1[1]) / 2 - side + 0.05, 0];
+        m.facets("cream", [at(i0, 0.029), at(i1, 0.029), at(o1, 0.029), at(i0, 0.029), at(o1, 0.029), at(o0, 0.029)], [0, 0, sd]);
+        m.facets("cream", [at(o0, 0.029), at(o1, 0.029), at(o1, -0.02), at(o0, 0.029), at(o1, -0.02), at(o0, -0.02)], up);
+        m.facets("cream", [at(i0, 0.029), at(i1, 0.029), at(i1, -0.02), at(i0, 0.029), at(i1, -0.02), at(i0, -0.02)], [-up[0], -up[1], 0]);
+      }
+      for (const k of [0, inner.length - 1]) m.facets("cream", [at(inner[k]!, 0.029), at(outer[k]!, 0.029), at(outer[k]!, -0.02), at(inner[k]!, 0.029), at(outer[k]!, -0.02), at(inner[k]!, -0.02)], [0, -1, 0]);
+    });
+  }
+  // the engine and the drive over the axles: no daylight through the wheel arches
+  for (const a of s.axles) c.d.fit("arch lips", c.x(a.at), () => block(c.m(), "under", c.x(a.at) - 0.66, c.x(a.at) + 0.66, 0.72, s.wheelRadius * 2.17 + 0.03, -0.33, 0.33));
+  for (const [u0, u1] of [[2.25, 3.45], [7.4, 8.55]] as const) roofBox(c, "roof hatches", c.x(u1), c.x(u0), -0.42, 0.42, s.height + 0.06, "cream", s.height - 0.08);
+  const [x0, x1] = [c.x(7.2), c.x(3.95)];
+  const [ya, yb] = [s.height + 0.08, s.height + 0.19];
+  const zr = 0.7;
+  c.d.roofItem(x0, x1, -zr, zr, s.height - 0.1, yb, "cream");
+  c.d.fit("roof rack", (x0 + x1) / 2, () => {
+    const m = c.m();
+    for (const z of [-zr, zr]) {
+      m.rod("cream", [x0 - 0.12, ya, z], [x1 + 0.12, ya, z], 0.014, 4);
+      m.rod("cream", [x0, yb, z], [x1, yb, z], 0.016, 4);
+      for (let i = 0; i <= 4; i++) {
+        const x = x0 + ((x1 - x0) * i) / 4;
+        const lean = i === 0 ? -0.2 : i === 4 ? 0.2 : 0;
+        m.rod("cream", [x + lean, s.height - 0.1, z], [x, yb, z], 0.014, 4);
+      }
+    }
+    for (const x of [x0, x1]) m.rod("cream", [x, yb, -zr], [x, yb, zr], 0.016, 4);
   });
-  for (const sd of [-1, 1]) sideStrip(c, s, sd, 0.6, s.length - 0.6, 1.26, 1.29, "chrome", 0.014);
-  roofRack(c, s, 2.2, 9.4, true);
-  hatches(c, s, [1.4], "cream");
-  gutters(c, s, s.eave - 0.08);
+  stalkMirrors(c, { back: 0.5, y: 1.66, head: 2.08, w: 0.15, h: 0.3, mat: "frame" });
 };
 
 /**

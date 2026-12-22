@@ -61,7 +61,7 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     ["proc-vehicle-van-hool-exquicity", 0.96, 2, true],
     ["proc-vehicle-blue-bird-vision", 1.0, 1, false],
     ["proc-vehicle-gm-scenicruiser", 1.0, 2, false],
-    ["proc-vehicle-skoda-706-rto", 1.0, 1, false],
+    ["proc-vehicle-skoda-706-rto", 1.04, 1, false],
     ["proc-vehicle-curitiba-biarticulado", 1.0, 3, true],
     ["proc-vehicle-ikarus-260", 1.0, 1, false],
     ["proc-vehicle-leyland-national", 1.0, 1, false],
