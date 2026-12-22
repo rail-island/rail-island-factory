@@ -19,7 +19,7 @@
 // Pure data, no imports: bundled into export/sets/busStop.js for the game.
 
 /** What a box is made of. "pavement" is only the game's: the islands of its road stations. */
-export type BusStopMaterial = "column" | "sign" | "frame" | "glass" | "roof" | "bench" | "plant" | "pavement";
+export type BusStopMaterial = "column" | "sign" | "frame" | "glass" | "roof" | "bench" | "pavement";
 export type Rgb = [number, number, number];
 
 /** One part of a stop side: a box, or a round post. */
@@ -64,7 +64,10 @@ export interface StopSite {
 }
 
 /** The types, in picker order. */
-export const TYPES: readonly string[] = ["shelter", "canopy", "historic", "green_roof", "cargo", "pole"];
+export const TYPES: readonly string[] = ["shelter", "canopy", "historic", "walled", "cargo", "pole"];
+
+/** The types that are closed toward the road: passengers wait in front of them, not under them. */
+export const CLOSED_FRONT: readonly string[] = ["walled"];
 
 /** How see-through the shelter glass is. */
 export const GLASS_TRANSPARENCY = 0.55;
@@ -99,7 +102,7 @@ const LAMP: Rgb = [250, 237, 190];
 const BLUE: Rgb = [38, 92, 176];
 const TEAL: Rgb = [30, 124, 120];
 const AMBER: Rgb = [232, 158, 44];
-const LEAF: Rgb = [92, 140, 58];
+const LIME: Rgb = [240, 240, 235];
 const BLACK: Rgb = [34, 36, 38];
 
 /** How each design's pole is painted, its sign plate, and whether it carries a cast ball on top. */
@@ -107,7 +110,7 @@ const POLES: Record<string, { pole: Rgb; plate: Rgb; ball?: true }> = {
   shelter: { pole: STEEL, plate: BLUE },
   canopy: { pole: DARK, plate: TEAL },
   historic: { pole: IRON, plate: IRON, ball: true },
-  green_roof: { pole: [120, 126, 122], plate: [70, 128, 60] },
+  walled: { pole: DARK, plate: [150, 96, 56] },
   cargo: { pole: DARK, plate: AMBER },
   pole: { pole: STEEL, plate: BLUE },
 };
@@ -278,29 +281,80 @@ function buildHistoric(o: Out, m: Room): void {
   bench(o, CX, 4.2, back - 0.12, [134, 82, 44], IRON);
 }
 
-// a slim timber frame under a planted tray: grass, tufts and a few flowers
-function buildGreen(o: Out, m: Room): void {
-  const L = 6.2, h = 3.85, x0 = CX - L / 2, x1 = CX + L / 2, back = m.back - 0.14;
-  const rows = m.full ? [back, m.front + 0.3] : [back];
-  for (const x of [x0 + 0.12, x1 - 0.12]) for (const z of rows) put(o, [x, (h - SINK) / 2, z], [0.2, h + SINK, 0.2], "bench", PALE_TIMBER, false);
-  const mid = (m.back + m.front) / 2, depth = m.back - m.front;
-  for (const y of spread(6, 0.45, 1.95)) put(o, [CX, y, back], [L - 0.44, 0.2, 0.08], "bench", PALE_TIMBER, false);
-  put(o, [CX, 2.9, back], [L - 0.44, 1.45, 0.05], "glass", GLASS, false);
-  put(o, [CX, 2.9, back], [0.09, 1.5, 0.1], "bench", PALE_TIMBER);
-  if (m.full) for (const x of [x0 + 0.12, x1 - 0.12]) put(o, [x, 2.1, back - 0.95], [0.05, 3, 1.6], "glass", GLASS, false);
-  put(o, [CX, h + 0.2, mid], [L + 0.3, 0.4, depth], "roof", [86, 92, 90], false);
-  put(o, [CX, h - 0.03, mid], [L - 0.2, 0.06, depth - 0.25], "bench", PALE_TIMBER);
-  const top = h + 0.52;
-  put(o, [CX, h + 0.46, mid], [L + 0.1, 0.12, depth - 0.2], "plant", LEAF, false);
-  // tufts and flowers on a fixed scatter: every stop of the type grows the same roof
-  const greens: Rgb[] = [[112, 156, 66], [78, 124, 52], [140, 160, 78]], petals: Rgb[] = [[236, 206, 74], [226, 122, 152], [244, 240, 232]];
-  for (let i = 0; i < 30; i++) {
-    const u = (i * 0.618034 + 0.13) % 1, v = (i * 0.754878 + 0.41) % 1, tall = 0.14 + 0.2 * ((i * 0.41) % 1);
-    const x = CX + (u - 0.5) * (L - 0.3), z = mid + (v - 0.5) * (depth - 0.5);
-    put(o, [x, top + tall / 2, z], [0.16 + 0.1 * v, tall, 0.16 + 0.1 * u], "plant", greens[i % 3]!);
-    if (i % 3 === 0) put(o, [x, top + tall + 0.05, z], [0.11, 0.1, 0.11], "plant", petals[(i / 3) % 3]!);
+// a small whitewashed waiting room, as beside a village road: a doorway and a window to
+// sit in facing the road, both framed in stone, a papered back wall with a bench, and a
+// tiled gable roof on dark timber, its eaves out over the front
+function buildWalled(o: Out, m: Room): void {
+  const L = 6.6, T = 0.18, x0 = CX - L / 2, x1 = CX + L / 2, STONE: Rgb = [150, 150, 146], BEAM: Rgb = [66, 48, 38];
+  const eave = m.full ? 0.7 : 0.4, front = m.front + eave, back = m.back - 0.15, H = 3.6;
+  // the roof: the ridge over the middle of the room and its eaves, the same fall both ways
+  const zf = m.front, zb = m.back, ridge = (zf + zb) / 2, fall = m.full ? 0.62 : 0.75, eaveY = H - eave * fall;
+  /** The underside of the roof over the strip at z. */
+  const under = (z: number): number => eaveY + ((zb - zf) / 2 - Math.abs(z - ridge)) * fall;
+  const wall = (from: number, to: number, y0: number, y1: number): void =>
+    put(o, [(from + to) / 2, (y0 + y1) / 2, front + T / 2], [to - from, y1 - y0, T], "bench", LIME, false);
+  // the front, from the pole's end: a pier, the doorway, a pier, the window, a pier
+  const door = [x1 - 2.75, x1 - 1.05] as const, sill = 0.92, head = 2.5, pane = [x0 + 1, x0 + 2.75] as const;
+  wall(door[1], x1, -SINK, H);
+  wall(pane[1], door[0], -SINK, H);
+  wall(x0, pane[0], -SINK, H);
+  wall(pane[0], pane[1], -SINK, sill);
+  wall(pane[0], pane[1], head, H);
+  wall(door[0], door[1], head, H);
+  // the ends: a wall up to the eaves behind, courses under the gable above
+  const low = under(back) - 0.02, peak = under(ridge), z0 = front + T;
+  for (const x of [x0 + T / 2, x1 - T / 2]) {
+    put(o, [x, (low - SINK) / 2, (z0 + back) / 2], [T, low + SINK, back - z0], "bench", LIME, false);
+    const N = 9;
+    for (let k = 0; k < N; k++) {
+      const y = low + ((peak - low) * (k + 0.5)) / N, half = (peak - y) / fall;
+      const za = Math.max(front, ridge - half), ze = Math.min(back, ridge + half);
+      if (ze > za) put(o, [x, y, (za + ze) / 2], [T, (peak - low) / N + 0.005, ze - za], "bench", LIME, k % 4 !== 1);
+    }
   }
-  bench(o, CX, 4.4, back - 0.1, PALE_TIMBER, DARK);
+  put(o, [CX, (low - SINK) / 2, back - T / 2], [L - 2 * T, low + SINK, T], "bench", LIME, false);
+  // the paper: a small repeated figure behind the openings
+  const paper = back - T - 0.02;
+  put(o, [CX, 1.45, paper], [L - 2 * T, 2.6, 0.03], "sign", [206, 206, 198]);
+  for (const [k, y] of spread(7, 0.65, 2.55).entries()) for (const x of spread(19, x0 + 0.45, x1 - 0.45)) put(o, [x + (k % 2) * 0.14, y, paper - 0.02], [0.1, 0.16, 0.01], "sign", [128, 132, 132]);
+  // stone round both openings, block by block
+  const block = (x: number, y: number, w: number, h: number, k: number): void =>
+    put(o, [x, y, front - 0.03], [w, h, 0.1], "bench", k % 2 ? STONE : [168, 167, 161]);
+  for (const [[a, b], foot] of [[door, 0], [pane, sill]] as const) {
+    const n = Math.round((head - foot) / 0.36), h = (head - foot) / n;
+    for (let k = 0; k < n; k++) for (const x of [a - 0.09, b + 0.09]) block(x, foot + h * (k + 0.5), k % 2 ? 0.2 : 0.26, h - 0.03, k);
+    for (const [k, x] of spread(5, a, b).entries()) block(x, head + 0.12, (b - a) / 4 - 0.03, 0.24, k);
+  }
+  // the timber seat in the window, with a pot of flowers on it
+  put(o, [(pane[0] + pane[1]) / 2, sill + 0.05, front + T / 2 - 0.1], [pane[1] - pane[0] + 0.3, 0.1, T + 0.4], "bench", TIMBER);
+  post(o, pane[1] - 0.3, front + T / 2, sill + 0.1, sill + 0.36, 0.24, "bench", [176, 92, 60]);
+  post(o, pane[1] - 0.3, front + T / 2, sill + 0.36, sill + 0.62, 0.34, "bench", [92, 140, 58]);
+  // the roof, each slope: boards on rafters, rows of tiles from the eave to the ridge
+  const pitch = Math.atan(fall), c = Math.cos(pitch), W = L + 2 * 0.4, half = (zb - zf) / 2;
+  const TILES: Rgb[] = [[158, 78, 56], [142, 66, 48]];
+  for (const side of [-1, 1]) {
+    // a part of the slope `d` studs from the ridge, turned with it, `lift` over the walls
+    const on = (d: number, x: number, sx: number, sy: number, sz: number, lift: number, color: Rgb, detail: boolean, tilt = 0): void => {
+      o.boxes.push({ x, y: under(ridge + d) + lift, z: ridge + side * d, sx, sy, sz, color, material: "bench", roll: side * (pitch + tilt), detail });
+    };
+    on(half / 2, CX, W, 0.16, half / c, 0.09, BEAM, true);
+    on(half / 2, CX, W, 0.05, half / c, 0.2, TILES[0]!, false);
+    const rows = Math.max(3, Math.round(half / 0.34)), step = half / rows;
+    for (let k = 0; k < rows; k++) on(step * (k + 0.5), CX, W + 0.06, 0.08, step / c + 0.06, 0.23, TILES[k % 2]!, true, -0.1);
+    // the rolls of the tiles down the slope, a barge board at each end
+    for (const x of spread(22, CX - W / 2 + 0.12, CX + W / 2 - 0.12)) on(half / 2, x, 0.1, 0.05, half / c, 0.29, [172, 90, 64], true);
+    for (const s2 of [-1, 1]) on(half / 2, CX + s2 * (W / 2 + 0.03), 0.07, 0.3, half / c, 0.1, BEAM, true);
+  }
+  for (const x of spread(9, CX - W / 2 + 0.2, CX + W / 2 - 0.2)) o.boxes.push({ x, y: under(zf + eave / 2) - 0.04, z: zf + eave / 2 + 0.04, sx: 0.12, sy: 0.14, sz: eave / c, color: BEAM, material: "bench", roll: -pitch, detail: true });
+  put(o, [CX, under(ridge) + 0.33, ridge], [W + 0.1, 0.14, 0.24], "bench", [130, 60, 44], true);
+  // the name board on the wall over the openings: two words in a fine hand
+  const by = 3, bz = front - 0.04;
+  put(o, [CX, by, bz], [3.5, 0.36, 0.07], "bench", [196, 140, 92]);
+  for (const [from, n] of [[1.35, 12], [-0.45, 9]] as const) for (let k = 0; k < n; k++) {
+    const tall = k === 0 || k % 4 === 3;
+    put(o, [CX + from - k * 0.105, by + (tall ? 0.035 : 0), bz - 0.04], [0.065, tall ? 0.2 : 0.11, 0.015], "sign", BLACK);
+  }
+  bench(o, CX + 0.6, 4, back - T - 0.04, TIMBER, DARK);
 }
 
 // a loading stop: crates on pallets under a ribbed steel roof, striped bollards at the kerb side
@@ -333,7 +387,7 @@ function buildCargo(o: Out, m: Room): void {
 }
 
 const SHELTERS: Record<string, (o: Out, m: Room) => void> = {
-  shelter: buildGlass, canopy: buildCanopy, historic: buildHistoric, green_roof: buildGreen, cargo: buildCargo,
+  shelter: buildGlass, canopy: buildCanopy, historic: buildHistoric, walled: buildWalled, cargo: buildCargo,
 };
 
 /**
@@ -348,7 +402,7 @@ export function buildSide(type: string, site: StopSite): SideBuild {
   if (build && site.fit !== "pole") {
     const back = site.outer - BACK_GAP, depth = SHELTER_DEPTH[site.fit];
     build(o, { back, front: back - depth, depth, full: site.fit === "full" });
-    if (t !== "cargo") bin(o, -1.1, back - 0.35, t === "historic" ? IRON : DARK, t === "historic" ? IRON : POLES[t]!.plate);
+    if (t !== "cargo" && t !== "walled") bin(o, -1.1, back - 0.35, t === "historic" ? IRON : DARK, t === "historic" ? IRON : POLES[t]!.plate);
   }
   buildPole(o, t, site);
   return o;

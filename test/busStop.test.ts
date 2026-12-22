@@ -41,7 +41,7 @@ describe("bus stops", () => {
       for (const b of boxes) if (span(b, "x")[1] < -0.7) expect(span(b, "z")[0]).toBeGreaterThanOrEqual(INNER + 1.3);
       for (const g of level) for (const i of g.supports) expect(g.parts).toContain(i);
       if (fit === "pole" || type === "pole") expect(boxes.every((b) => span(b, "x")[0] > -0.7)).toBe(true);
-      else expect(boxes.some((b) => b.material === "roof" || b.material === "glass")).toBe(true);
+      else expect(boxes.some((b) => b.sx > 5 && b.y > 3), "a roof overhead").toBe(true);
     });
   }
 

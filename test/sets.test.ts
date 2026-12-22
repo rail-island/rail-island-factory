@@ -9,7 +9,7 @@ import { setMeta } from "../generator/sets/setsExport.ts";
 /** Every id each set shipped with, in picker order: the game's lists when the registry was made. */
 const SHIPPED: Record<SetName, readonly string[]> = {
   blockType: ["village", "village_red", "comm_classic", "comm_large", "comm_small", "comm_low", "comm_oldtown", "comm_street", "comm_tenement", "skyscraper_a", "skyscraper_b", "industry", "tower", "historical", "landmark"],
-  busStop: ["shelter", "canopy", "historic", "green_roof", "cargo", "pole"],
+  busStop: ["shelter", "canopy", "historic", "walled", "cargo", "pole"],
   cityStyle: ["rural", "garden", "historic", "modern", "industrial"],
   cableCarStation: ["open_gantry", "alpine_chalet", "glass_modern", "concrete_drive"],
   port: ["wooden_jetty", "concrete_quay", "passenger_terminal", "river_jetty", "river_quay", "river_terminal"],
