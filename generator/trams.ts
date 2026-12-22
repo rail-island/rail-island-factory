@@ -13,6 +13,7 @@ import type { MaterialSpec } from "./meshBuilder.ts";
 import { Tram, articulate, type Pt, type PxBox, type SourceVolume, type TramMap } from "./tramKit.ts";
 import { tramLod } from "./lodTrams.ts";
 import { TRAM_COLLECTOR_TOP } from "./collector.ts";
+import { T3_FACE_PALETTE, t3Bogie, T3_FRONT, T3_REAR, T3End, T3X_FRONT, T3X_REAR, VARIO_FRONT_END, VARIO_REAR_END, type T3EndPaint, type T3Shape } from "./tatraT3Face.ts";
 
 /** The game-catalog fields of the trams: rail vehicles in their own pool, electric unless stated. */
 export const TRAM_CATALOG: CatalogFields = {
@@ -90,7 +91,7 @@ const t3Section = (degrees: readonly number[]): Pt[] => {
   });
   return [[-1.2, 0], [1.2, 0], ...corner, ...[...corner].reverse().map(([z, y]): Pt => [-z, y])];
 };
-const T3_SECTION = t3Section([0, 15, 30, 45, 60, 75, 90]);
+const T3_SECTION = t3Section([0, 22.5, 45, 67.5, 90]);
 /** The same roof edge in three facets for the far view, which has 100 triangles for everything. */
 const T3_LOD_SECTION = t3Section([0, 45, 90]);
 const T3X_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3], [1.1, 3.2], [1, 3.3], [0.8, 3.4], [-0.8, 3.4], [-1, 3.3], [-1.1, 3.2], [-1.2, 3]];
@@ -141,31 +142,38 @@ interface T3Livery {
   bumper?: string;
   /** The fleet number's paint. */
   marking?: string;
-  /** The route-number box over the windscreen (Prague's blue). */
-  routeBox?: string;
-  /** The rear cab's band over the window, where it differs from the front's (Liberec: white, carrying the number). */
+  /** The route-number plate over the windscreen: its board, border, number and the route on it (Prague's blue). */
+  route?: { board: string; border: string; ink: string; text: string };
+  /** The fleet number on the front: its lateral place (viewer's right), foot, height; and the ink of both ends' numbers. */
+  frontNumber?: { lat: number; y: number; h: number };
+  /** The belt's top on the face where the side's stands higher (m; Prague: the step behind the windscreen). */
+  faceBelt?: readonly [front: number, rear: number];
+  /** The roof over the ends, where the middle's differs (Prague: cream round a grey roof). */
+  endRoof?: string;
+  /** The rear's visor over the window, where it differs from the front's (Liberec: white, carrying the number). */
   rearTop?: string;
 }
 
+const PRAGUE_ROUTE = { board: "routeBlue", border: "steel", ink: "white", text: "23" };
 /** Prague's red and cream (the native BMP's white is the cream of the photographs); Liberec's until the 1990s too. */
-const PRAGUE: T3Livery = { skirt: "cream", belt: "red", upper: "cream", roof: "roof", door: "cream", frame: "frame", glass: "glass", colors: { cream: "#ece6d2", red: "#d2232a" } };
+const PRAGUE: T3Livery = { skirt: "cream", belt: "red", upper: "cream", roof: "roof", door: "cream", frame: "frame", glass: "glass", marking: "numberGold", route: PRAGUE_ROUTE, frontNumber: { lat: 0, y: 0.98, h: 0.17 }, faceBelt: [1.49, 1.55], endRoof: "cream", colors: { cream: "#ece6d2", red: "#d2232a" } };
 
 /** The operators' liveries the `livery` parameter paints, measured on the photographs (assets/tatra-t3/PHOTOS.md). */
 const T3_CITY_LIVERIES: Record<Exclude<T3LiveryName, "standard">, T3Livery> = {
   prague: PRAGUE,
   // DPMLJ: a white belt over a green skirt with an orange line, a green window band, a white roof
   liberec: {
-    skirt: "lbGreen", stripe: "lbOrange", belt: "lbWhite", upper: "lbGreen", roof: "lbWhite", door: "lbWhite", frame: "frame", glass: "glass", bumper: "rubber", routeBox: "lbWhite", rearTop: "lbWhite",
+    skirt: "lbGreen", stripe: "lbOrange", belt: "lbWhite", upper: "lbGreen", roof: "lbWhite", door: "lbWhite", frame: "frame", glass: "glass", bumper: "rubber", route: { board: "display", border: "lbWhite", ink: "ledYellow", text: "3" }, rearTop: "lbWhite",
     colors: { lbGreen: "#127356", lbOrange: "#efa21b", lbWhite: "#f1f2ee" },
   },
   // DPMB: a white skirt, a red belt under a white sill line, a light grey window band and roof, grey doors
   brno: {
-    skirt: "brWhite", belt: "brRed", sill: "brWhite", upper: "brGrey", roof: "brGrey", door: "doorGrey", frame: "frame", glass: "glass", bumper: "rubber", marking: "brWhite", routeBox: "brGrey",
+    skirt: "brWhite", belt: "brRed", sill: "brWhite", upper: "brGrey", roof: "brGrey", door: "doorGrey", frame: "frame", glass: "glass", bumper: "rubber", marking: "brWhite", route: { board: "brWhite", border: "roofBox", ink: "marking", text: "1" }, frontNumber: { lat: 0.3, y: 1.27, h: 0.13 },
     colors: { brWhite: "#f1f2ee", brRed: "#d8202a", brGrey: "#b9bcbd" },
   },
   // DPO: a blue skirt, window band and roof round a white belt
   ostrava: {
-    skirt: "dpoBlue", belt: "dpoWhite", upper: "dpoBlue", roof: "dpoBlue", door: "dpoWhite", frame: "frame", glass: "glass", bumper: "rubber", routeBox: "dpoWhite",
+    skirt: "dpoBlue", belt: "dpoWhite", upper: "dpoBlue", roof: "dpoBlue", door: "dpoWhite", frame: "frame", glass: "glass", bumper: "dpoBlue", route: { board: "display", border: "roofBox", ink: "ledYellow", text: "2" }, frontNumber: { lat: 0, y: 0.99, h: 0.1 },
     colors: { dpoBlue: "#1a5fd0", dpoWhite: "#f1f2ee" },
   },
 };
@@ -225,44 +233,48 @@ interface T3Fittings {
   /** The door columns of the right side (z_inc), and its windows. */
   doors: number[];
   right: PxBox[];
-  /** Over the windscreen: the route-number box, the T3M's flush display, or a framed LED panel. */
-  front: "routeBox" | "display" | "panel";
+  /** Over the windscreen: the route-number plate or the rebuilt cars' wide LED display. */
+  front: "plate" | "led";
+  /** The rear lamps: the first cars' oval clusters low on the face, or upright clusters on the corners over low red lamps. */
+  rear: "oval" | "upright";
   pantograph: "diamond" | "singleArm";
   /** A white equipment container over the front cab (T3M.04, T3R.PV), or the TV8 thyristor boxes ahead of the pantograph (T3G). */
   roofUnit?: "container" | "tv8";
   /** Glued windows in black rubber with a hopper at the top (T3R.PV), not framed sliding lights. */
   glued?: boolean;
+  /** The resistor box along the roof (source x), where it is longer than the T3's. */
+  resistor?: [number, number];
 }
 
-const T3_BASE: T3Fittings = { doors: [14, 78, 126], right: T3_RIGHT_WINDOWS, front: "routeBox", pantograph: "diamond" };
+const T3_BASE: T3Fittings = { doors: [14, 78, 126], right: T3_RIGHT_WINDOWS, front: "plate", rear: "oval", pantograph: "diamond" };
 
 const T3_FITTINGS: Record<T3Variant, T3Fittings> = {
   t3: T3_BASE,
   t3su: { ...T3_BASE, doors: [14, 126], right: T3SU_RIGHT_WINDOWS },
-  t3sucs: T3_BASE,
-  t3m: { ...T3_BASE, front: "display" },
-  t3g: { ...T3_BASE, roofUnit: "tv8" },
-  t3m04: { ...T3_BASE, front: "panel", pantograph: "singleArm", roofUnit: "container" },
-  t3rpv: { ...T3_BASE, front: "panel", pantograph: "singleArm", roofUnit: "container", glued: true },
-  t3prototype: { ...T3_BASE, front: "display" },
+  t3sucs: { ...T3_BASE, rear: "upright" },
+  t3m: { ...T3_BASE, resistor: [9.7, 12.6] },
+  t3g: { ...T3_BASE, rear: "upright", roofUnit: "tv8" },
+  t3m04: { ...T3_BASE, front: "led", rear: "upright", pantograph: "singleArm", roofUnit: "container" },
+  t3rpv: { ...T3_BASE, front: "led", rear: "upright", pantograph: "singleArm", roofUnit: "container", glued: true },
+  t3prototype: { ...T3_BASE, front: "led" },
   // its own body and layout (VARIO_*); the fittings say only what it shares with the rebuilt cars
-  variolf: { ...T3_BASE, front: "panel", pantograph: "singleArm" },
+  variolf: { ...T3_BASE, front: "led", rear: "upright", pantograph: "singleArm" },
 };
 
-/** The folding doors of a variant: four leaves, a glazed light per leaf. */
+/** The folding doors of a variant: four leaves, an upper and a lower light in each (photo-t3sucs-7290-door-side.jpg). */
 const t3Doors = (cols: number[]): Array<{ box: PxBox; lights: PxBox[] }> => cols.map((u) => ({
   box: [u, 30, u + 17, 56],
-  lights: [0, 4, 8, 12].map((d): PxBox => [u + 1 + d, 31, u + 4 + d, 50]),
+  lights: [0, 4, 8, 12].flatMap((d): PxBox[] => [[u + 1 + d, 31.5, u + 4 + d, 40.6], [u + 1 + d, 41.6, u + 4 + d, 50.9]]),
 }));
 
 /** The roof boxes in source x, y and half-width: the resistor box, the vents (the first one gives way to a roof unit) and the unit. */
 function t3RoofBoxes(F: T3Fittings): Array<{ name: string; mat: string; x: [number, number]; y: [number, number]; half: number; chamfer?: number; optional?: boolean }> {
   const vents = ([[2, 3], [8.1, 9.1], [12.9, 13.8]] as const).filter(([a]) => !(F.roofUnit && a < 3));
   return [
-    { name: "resistor box", mat: "roofBox", x: [10.9, 12.6], y: [3.38, 3.8], half: 0.55 },
+    { name: "resistor box", mat: "roofBox", x: F.resistor ?? [10.9, 12.6], y: [3.38, 3.8], half: 0.55 },
     ...vents.map(([a, b]) => ({ name: "vent", mat: "roofBox", x: [a, b] as [number, number], y: [3.38, 3.5] as [number, number], half: 0.35, chamfer: 0.03, optional: true })),
     // T3M.04 and T3R.PV: the white container over the front cab and the first door (photographs 70 and 20)
-    ...(F.roofUnit === "container" ? [{ name: "equipment container", mat: "roofUnit", x: [0.95, 2.9] as [number, number], y: [3.28, 3.64] as [number, number], half: 0.62, chamfer: 0.08 }] : []),
+    ...(F.roofUnit === "container" ? [{ name: "equipment container", mat: "roofUnit", x: [1.45, 2.95] as [number, number], y: [3.36, 3.66] as [number, number], half: 0.62, chamfer: 0.08 }] : []),
     // T3G: the TV8 thyristor container and its small dark box just ahead of the pantograph (Brno 1607)
     ...(F.roofUnit === "tv8" ? [
       { name: "thyristor container", mat: "roofBox", x: [1.3, 3.2] as [number, number], y: [3.3, 3.56] as [number, number], half: 0.6, chamfer: 0.05 },
@@ -272,19 +284,18 @@ function t3RoofBoxes(F: T3Fittings): Array<{ name: string; mat: string; x: [numb
   ];
 }
 
-/** The T3's paint bands in source heights: the saloon's and the cabs'. */
-function t3Bands(L: T3Livery): { main: Band[]; cab: Band[]; rearCab: Band[] } {
+/** The T3's paint bands in source heights: the saloon's, and the distant model's cabs (the ends' own paint is tatraT3Face.ts's). */
+function t3Bands(L: T3Livery): { main: Band[]; cab: Band[] } {
   // the stripe and the sill line split the belt only where a livery has them, so the Prague cars keep their bands
   const belt: Band[] = L.stripe ? [[0, 0.88, L.skirt], [0.88, 0.96, L.stripe], [0.96, 1.8, L.belt]] : [[0, 0.95, L.skirt], [0.95, 1.8, L.belt]];
   const upper: Band[] = L.sill ? [[1.8, 1.88, L.sill], [1.88, 3.25, L.upper]] : [[1.8, 3.25, L.upper]];
-  const cab = (top: string): Band[] => [[0, 0.85, L.skirt], [0.85, 1.0, L.bumper ?? "bumper"], [1.0, 1.8, L.belt], [1.8, 1.9, L.sill ?? L.upper], [1.9, 2.95, L.glass], [2.95, 3.25, top], [3.25, 3.6, L.roof]];
-  return { main: [...belt, ...upper, [3.25, 3.6, L.roof]], cab: cab(L.upper), rearCab: cab(L.rearTop ?? L.upper) };
+  const top = L.faceBelt ? L.faceBelt[0] / T3_MAP.ky : 1.8;
+  const cab: Band[] = [[0, 0.78, L.skirt], [0.78, 0.96, L.bumper ?? "bumper"], [0.96, top, L.belt], [top, 1.92, L.sill ?? L.upper], [1.92, 2.96, L.glass], [2.96, 3.25, L.upper], [3.25, 3.6, L.endRoof ?? L.roof]];
+  return { main: [...belt, ...upper, [3.25, 3.6, L.roof]], cab };
 }
 
-/** A T3 front indicator (Factory box): just behind the curved front, its foot above the headlights. */
-function t3Indicator(t: Tram) {
-  return { x0: t.fx(1.0), x1: t.fx(0.86), y0: 1.22, y1: 1.38 };
-}
+/** The distant model's palette: its shell's roof in the livery's own colour. */
+const lodPalette = (L: T3Livery, palette: Record<string, MaterialSpec>) => (palette[L.roof] ? { ...palette, roof: palette[L.roof]! } : palette);
 
 const colors = (c: Record<string, string>) => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, { color: v, roughness: 0.5 }]));
 
@@ -295,8 +306,144 @@ function t3Spec(params?: ParamValues) {
   const livery = p.livery as T3LiveryName;
   const L = t3Livery(variant, livery);
   const F = T3_FITTINGS[variant];
-  const palette = colors({ ...L.colors, ...(F.roofUnit === "container" ? { roofUnit: "#e3e5e2" } : {}) });
+  const palette = { ...T3_FACE_PALETTE, ...colors({ ...L.colors, ...(F.roofUnit === "container" ? { roofUnit: "#e3e5e2" } : {}) }) };
   return { variant, L, F, palette, number: t3Number(variant, livery), proto: variant === "t3prototype" };
+}
+
+/** The saloon's plan: the ends' tapering sides in fewer stations, within 5 mm of the drawing's. */
+const saloonPlan = (plan: Pt[]): Pt[] => plan.filter(([x]) => ![1.768, 3.037].some((s) => Math.abs(x - s) < 1e-6 || Math.abs(15.8 - x - s) < 1e-6));
+
+/** The two ends' surfaces of a T3 or a Vario LF on its saloon `mid`. */
+function t3Ends(t: Tram, mid: Volume, L: T3Livery, front: T3Shape, rear: T3Shape, led: boolean, variant: T3Variant): { front: T3End; rear: T3End } {
+  const vario = variant === "variolf";
+  const [x0, x1] = [mid.plan[0]![0], mid.plan[mid.plan.length - 1]![0]];
+  const wide = Math.max(...mid.section.map(([z]) => z));
+  const at = (pts: Pt[], x: number) => pts.reduce((v, p, i) => { const q = pts[i + 1]; return q && x >= p[0] - 1e-9 && x <= q[0] + 1e-9 ? p[1] + ((x - p[0]) / (q[0] - p[0])) * (q[1] - p[1]) : v; }, pts[0]![1]);
+  const make = (e: 1 | -1): T3End => {
+    const s = e > 0 ? front : rear, x = e > 0 ? x1 : x0;
+    const [lo, hi, k] = [at(mid.bottom!, x), mid.top ? at(mid.top, x) : Infinity, at(mid.plan, x) / wide];
+    // the saloon's cross-section where it ends: [y, half width] between its underside and its roof
+    const side = mid.section.filter(([z]) => z > 0).map(([z, y]): Pt => [y, z * k]).sort((a, b) => a[0] - b[0]);
+    const top = Math.min(hi, side[side.length - 1]![0]);
+    const half: Pt[] = [[lo, at(side, lo)], ...side.filter(([y]) => y > lo + 1e-6 && y < top - 1e-6), [top, at(side, top)]];
+    const sideTop = t.fy(1.8), sill = L.sill ? t.fy(1.88) : undefined;
+    // Liberec: the T3M.04's green runs over the front dome, the T3R.PV's visor and dome are white, as every rear's (cars 70, 67, 20)
+    const visor = e < 0 ? L.rearTop ?? L.upper : variant === "t3rpv" ? L.rearTop ?? L.upper : L.upper;
+    const paint: T3EndPaint = {
+      skirt: L.skirt, belt: L.belt, beltTop: L.faceBelt ? L.faceBelt[e > 0 ? 0 : 1] : sideTop, sideTop, ...(sill ? { sill: [sill, L.sill!] as const } : {}),
+      upper: L.upper, visor, roof: L.endRoof ?? (variant === "t3m04" && e > 0 ? L.upper : L.roof), glass: L.glass,
+      ...(led && e > 0 ? { display: vario ? { lat: [-0.56, 0.56] as const, y: [2.65, 2.83] as const } : { lat: [-0.68, 0.68] as const, y: [2.7, 2.93] as const } } : {}),
+    };
+    return new T3End(t.m, e, x + e * s.join, half, s, paint);
+  };
+  return { front: make(1), rear: make(-1) };
+}
+
+/** What stands on the ends: bumpers, lamps, numbers, route plate or display, wipers, pillars and mirrors (assets/tatra-t3/SOURCES.md). */
+function t3EndFittings(ends: { front: T3End; rear: T3End }, L: T3Livery, F: T3Fittings, variant: T3Variant, number: string): void {
+  const m = ends.front.m;
+  const vario = variant === "variolf";
+  const ink = L.marking ?? "marking";
+  for (const e of [1, -1] as const) m.scope(endName(e), () => {
+    const v = e > 0 ? ends.front : ends.rear;
+    const [g0, g1] = [v.s.glass[0]![0], v.s.glass[v.s.glass.length - 1]![0]];
+    m.scope("bumper", () => v.bumper(L.bumper ?? "bumper", v.s.join - 0.015));
+    if (v.s.pillars) m.scope("window pillars", () => {
+      for (const sg of [-1, 1]) v.strip("frame", [sg * v.s.pillars![0], g0], [sg * v.s.pillars![1], g1], 0.026, 5, 0.004);
+    });
+    m.scope("lamps", () => {
+      if (e > 0) for (const sg of [-1, 1]) m.scope(sg < 0 ? "left" : "right", () => v.headlight(sg * (vario ? 0.537 : 0.6), 1.08, vario ? 0.095 : 0.115, L.belt));
+      else if (F.rear === "oval") for (const sg of [-1, 1]) m.scope(sg < 0 ? "left" : "right", () => v.oval(sg, 0.985));
+      else {
+        for (const sg of [-1, 1]) m.scope("low lamp", () => {
+          v.n.plate("rubber", sg * 0.44, 0.945, [[-0.105, -0.055], [0.105, -0.055], [0.105, 0.055], [-0.105, 0.055]], 0.008, 0.03);
+          v.n.plate("lampRed", sg * 0.44, 0.945, [[-0.09, -0.042], [0.09, -0.042], [0.09, 0.042], [-0.09, 0.042]], 0.018, 0.02);
+        });
+        m.scope("reversing lamp", () => v.n.plate("lampClear", 0, 0.945, [[-0.09, -0.042], [0.09, -0.042], [0.09, 0.042], [-0.09, 0.042]], 0.012, 0.03));
+      }
+    });
+    // upright clusters behind the rounded corners: amber over clear at the front, amber over red at the later
+    // cars' rear; the first cars' rear has them in the oval lamps
+    m.scope("indicators", () => {
+      for (const sg of [-1, 1]) m.scope(sg * e < 0 ? "right side" : "left side", () => {
+        if (e < 0 && F.rear === "oval") return v.oval(sg, 0.985, true);
+        const d = 0.53, y = e > 0 ? 1.14 : 1.09;
+        v.sideBox("rubber", sg, d, y, 0.11, 0.31, 0.012, 0.04);
+        v.sideBox("lampAmber", sg, d, y + 0.075, 0.085, 0.13, 0.024, 0.02);
+        v.sideBox(e > 0 ? "lampClear" : "lampRed", sg, d, y - 0.073, 0.085, 0.13, 0.024, 0.02);
+      });
+    });
+    if (e < 0) m.scope("reflectors", () => { for (const sg of [-1, 1]) v.n.plate("reflector", sg * 0.76, 0.6, Array.from({ length: 10 }, (_, i): Pt => [0.045 * Math.cos((i * Math.PI) / 5), 0.045 * Math.sin((i * Math.PI) / 5)]), 0.015, 0.03); });
+    if (e < 0) m.scope("fleet number", () => (L.rearTop ? v.text("marking", number, vario ? 0 : -0.28, 2.79, 0.12, 0.006) : v.text(ink, number, 0, 1.15, 0.17, 0.006)));
+    else if (L.frontNumber) m.scope("fleet number", () => v.text(ink, number, L.frontNumber!.lat, L.frontNumber!.y, L.frontNumber!.h, 0.006));
+    if (e < 0) return;
+    // Prague's: 23 on 7290, 2 on 7145, 22 on 7001 and 15 on the T3M 8029
+    const route = (L === PRAGUE && ({ t3m: "15", t3su: "22", t3sucs: "2" } as Partial<Record<T3Variant, string>>)[variant]) || (L.route?.text ?? "6");
+    m.scope("destination", () => {
+      // the plate as 7145, 7290 and Brno's 1607 carry it; the LED display's text in the yellow-green of cars 20 and 67
+      if (F.front === "plate") v.plate(L.route!.board, L.route!.border, L.route!.ink, route, 2.815, 0.52, 0.285);
+      else if (vario) v.text("ledYellow", `${route}   CENTRUM`, 0, 2.685, 0.105, 0.007);
+      else v.text(variant === "t3prototype" ? "white" : "ledYellow", `${route}  CENTRUM`, 0, 2.745, 0.14, 0.007);
+    });
+    m.scope("wipers", () => {
+      const y = g0 - 0.02;
+      if (vario) return v.strip("rubber", [0.05, y], [0.5, y + 0.55], 0.022, 4, 0.014);
+      for (const sg of [-1, 1]) v.strip("rubber", [sg * 0.2, y], [sg * 0.5, y + 0.5], 0.022, 4, 0.014);
+    });
+    if (variant !== "t3prototype") m.scope("mirrors", () => {
+      m.scope("door side", () => v.mirrorArm(v.half[v.half.length - 1]![0], L === PRAGUE ? { board: "routeBlue", ink: "white", text: route } : undefined));
+      m.scope("driver side", () => {
+        v.sideBox("rubber", 1, 0.36, 1.98, 0.13, 0.24, 0.13, 0.05);
+        v.sideBox("rubber", 1, 0.4, 1.9, 0.03, 0.03, 0.1, 0.12);
+      });
+    });
+  });
+}
+
+/**
+ * The cream of Prague's ends carried back over the roof: at the front to the second window along
+ * the cant rail and to the first door's middle on top, at the rear over the last window, a thin
+ * skin over the grey roof (assets/tatra-t3/photo-t3m-8029-window-side.jpg).
+ */
+function t3EndRoofs(t: Tram, mid: Volume, mat: string): void {
+  const wide = Math.max(...mid.section.map(([z]) => z));
+  const plan = (x: number) => { for (let i = 1; i < mid.plan.length; i++) { const [a, b] = [mid.plan[i - 1]!, mid.plan[i]!]; if (x <= b[0]) return a[1] + ((x - a[0]) / (b[0] - a[0])) * (b[1] - a[1]); } return mid.plan[mid.plan.length - 1]![1]; };
+  const y0 = t.fy(3.25);
+  const right = mid.section.filter(([z, y]) => z > 0 && y > y0 + 0.01).sort((a, b) => a[1] - b[1]);
+  const below = mid.section.filter(([z, y]) => z > 0 && y <= y0 + 0.01).sort((a, b) => b[1] - a[1])[0]!;
+  const f = (y0 - below[1]) / (right[0]![1] - below[1]);
+  const half: Pt[] = [[below[0] + f * (right[0]![0] - below[0]), y0], ...right];
+  const ring = [...half.map(([z, y]): Pt => [-z, y]), ...[...half].reverse()];
+  const n = ring.length, N = 5, lift = 0.006;
+  t.m.scope("end roofs", () => {
+    for (const [name, x, edge, crown] of [["front", mid.plan[mid.plan.length - 1]![0], 2.3, 0.75], ["rear", mid.plan[0]![0], -1.1, -0.55]] as const)
+      t.m.scope(name, () => {
+        const back = (i: number) => { const k = Math.min(i, n - 1 - i) / (n / 2 - 1); return edge + (crown - edge) * k; };
+        const P = (i: number, j: number): [number, number, number] => {
+          const [z, y] = ring[i]!, xx = x + Math.sign(edge) * 0.004 - (back(i) * j) / N, k = plan(xx) / wide;
+          return [xx, y + lift * (y - 1.6) / 1.45, z * k + Math.sign(z) * lift * 0.9];
+        };
+        for (let i = 0; i + 1 < n; i++)
+          for (let j = 0; j < N; j++) {
+            const [a, b, c, d] = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)];
+            t.m.facets(mat, [a, b, c, a, c, d], [0, (a[1] + b[1]) / 2 - 2.4, (a[2] + b[2]) / 2]);
+          }
+        // its edges turned down into the roof
+        const down = (p: [number, number, number], i: number): [number, number, number] => [p[0], p[1] - (i % (n - 1) ? 0.015 : 0), p[2] * 0.985];
+        for (const j of [0, N])
+          for (let i = 0; i + 1 < n; i++) {
+            const [a, b] = [P(i, j), P(i + 1, j)];
+            t.m.facets(mat, [a, b, down(b, i + 1), a, down(b, i + 1), down(a, i)], [(j ? -1 : 1) * Math.sign(edge), 0, 0]);
+          }
+        // and its long edges into the sides
+        const into = (p: [number, number, number]): [number, number, number] => [p[0], p[1], p[2] - Math.sign(p[2]) * 0.02];
+        for (const i of [0, n - 1])
+          for (let j = 0; j < N; j++) {
+            const [a, b] = [P(i, j), P(i, j + 1)];
+            t.m.facets(mat, [a, b, into(b), a, into(b), into(a)], [0, -1, 0]);
+          }
+      });
+  });
 }
 
 export function tatraT3(params?: ParamValues): MeshBuilder {
@@ -307,65 +454,34 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
   const section = proto ? T3X_SECTION : T3_SECTION;
   const body = proto ? T3X_BODY : T3_BODY;
   const doors = t3Doors(F.doors);
-  // paint bands in source heights: the belt 0.95..1.8, the cab glass 1.9..2.95
-  // (the cabs carry the bumper strip, 0.85..1.0, round the end and back to the first door)
-  const { main, cab, rearCab } = t3Bands(L);
-  const front = t.vol("front cab", section, body, 0.5, 1.2, cab);
-  // the saloon's doorways, so the folding leaves show as they open (doors.ts)
-  const mid = { ...t.vol("saloon", section, body, 1.2, 14.45, main), openings: t.doorOpenings(1, doors) };
-  const rear = t.vol("rear cab", section, body, 14.45, 15.3, rearCab);
-  // T3R.PV: glued windows in black rubber, a hopper over the top quarter
-  const glazing = F.glued ? { frame: "rubber", glass: L.glass, sash: 2.75 } : { frame: L.frame, glass: L.glass, sash: 2.4 };
+  const { main } = t3Bands(L);
+  const [front, rear] = proto ? [T3X_FRONT, T3X_REAR] : [T3_FRONT, T3_REAR];
+  // the saloon between the ends' surfaces (tatraT3Face.ts), its roof level; the doorways cut
+  // through it, so the folding leaves show as they open (doors.ts)
+  const mid = { ...t.vol("saloon", section, { plan: saloonPlan(body.plan), bottom: body.bottom }, 0.5 + front.join / T3_MAP.kx, 15.3 - rear.join / T3_MAP.kx, main), openings: t.doorOpenings(1, doors) };
+  // the panes in black rubber; the bar of the sliding upper lights in bright metal, or, on the
+  // T3R.PV's glued windows, black and higher (a hopper over the top quarter)
+  const sash = t.fy(F.glued ? 2.75 : 2.4), bar = F.glued ? "rubber" : L.frame;
 
+  const ends = t3Ends(t, mid, L, front, rear, F.front === "led", variant);
   m.scope("body", () => {
-    m.scope("front cab", () => t.volume(front));
+    m.scope("front cab", () => ends.front.draw());
     m.scope("saloon", () => t.volume(mid));
-    m.scope("rear cab", () => t.volume(rear));
+    m.scope("rear cab", () => ends.rear.draw());
   });
   for (const s of sides) m.scope(sideName(s), () => {
-    m.scope("windows", () => t.windows(mid, s, s > 0 ? F.right : T3_LEFT_WINDOWS, glazing));
-    if (s > 0) m.scope("doors", () => t.doors(mid, s, doors, L.door, { frame: L.frame, glass: L.glass, sash: 1.88, opens: { kind: "fold", leaves: 4 } }));
-    m.scope("fleet number", () => t.inscription(mid, s, t.fx(s > 0 ? 7.0 : 2.6), [{ text: number, y: t.fy(1.15), h: 0.16 }], 0.006, L.marking ?? "marking"));
+    const list = s > 0 ? F.right : T3_LEFT_WINDOWS;
+    m.scope("windows", () => t.windows(mid, s, list, { frame: "rubber", glass: L.glass, fw: 0.035 }));
+    m.scope("sliding lights", () => list.forEach((b) => {
+      const w = t.box(b), xm = (w.x0 + w.x1) / 2;
+      t.sidePanel(mid, bar, s, { x0: w.x0 + 0.03, x1: w.x1 - 0.03, y0: sash, y1: sash + 0.045 }, 0.033, 0.009);
+      if (!F.glued) t.sidePanel(mid, bar, s, { x0: xm - 0.014, x1: xm + 0.014, y0: sash + 0.045, y1: w.y1 - 0.034 }, 0.03, 0.007);
+    }));
+    if (s > 0) m.scope("doors", () => t.doors(mid, s, doors, L.door, { frame: "rubber", glass: L.glass, opens: { kind: "fold", leaves: 4 } }));
+    m.scope("fleet number", () => t.inscription(mid, s, t.fx(s > 0 ? 7.0 : 4.0), [{ text: number, y: t.fy(1.15), h: 0.16 }], 0.006, L.marking ?? "marking"));
   });
-  for (const e of [1, -1]) m.scope(endName(e), () => {
-    const v = e > 0 ? front : rear;
-    m.scope("lamps", () => {
-      // round lamps set in the curved face, each facing out along the surface's normal
-      // there, so none sinks into the bow (cornerLamp)
-      const at = (u: number, vv: number, r: number, lens: string) => t.cornerLamp(v, e, t.fz(u / 10 - 1.5), t.fy(T3_MAP.end - vv / 10), r, lens);
-      if (e > 0) for (const u of [8.5, 21.5]) at(u, 27.5, 0.08, "lampHead");
-      else {
-        for (const u of [9, 21]) at(u, 28.5, 0.055, "lampRed");
-        at(15, 28.5, 0.045, "lampRed");
-      }
-    });
-    // the direction indicators: on the front the amber top of the lamp cluster on each
-    // cab corner, in the belt; at the rear the amber outer half of each oval tail-lamp
-    // cluster, on the rounded corner outboard of the red lamp (assets/tatra-t3/PHOTOS.md)
-    m.scope("indicators", () => {
-      for (const s of sides)
-        m.scope(sideName(s), () => (e > 0 ? t.sideLamp(v, s, t3Indicator(t)) : t.cornerLamp(v, e, s * 0.8, t.fy(4 - 2.85), 0.045, "lampAmber")));
-    });
-    if (e > 0) m.scope("destination", () => {
-      if (F.front === "routeBox") {
-        // T3, T3SU, T3SUCS, T3G: the route-number box over the windscreen
-        // standing clear of the raked face at its foot (source x 0.76 at 3.0), so all of it shows
-        t.endBlock(e, L.routeBox ?? "blue", [12, 6, 18, 10], 0.76, 0.22, 0.05);
-        t.endBlock(e, "lampHead", [13, 7, 17, 9.5], 0.76, 0.05, 0.07);
-      } else if (F.front === "display") {
-        // T3M and the prototype: a destination display
-        t.endBlock(e, "display", [8, 7, 22, 9.5], 0.79, 0.12, 0.02);
-        t.endBlock(e, "led", [9, 7.6, 21, 9], 0.79, 0.05, 0.045);
-      } else {
-        // T3M.04 and T3R.PV: a framed LED panel across most of the front, standing out
-        // over the windscreen to the roof line, in the window band's colour (Liberec 70 and 20)
-        // (0.24 deep: its top ends just short of where the roof is flat, so it never lies on it)
-        t.endBlock(e, L.upper, [6.5, 6, 23.5, 10], 0.8, 0.24, 0.08);
-        t.endBlock(e, "display", [7.2, 6.6, 22.8, 9.5], 0.8, 0.05, 0.088);
-        t.endBlock(e, "led", [9, 7.5, 21, 8.6], 0.8, 0.02, 0.092);
-      }
-    });
-  });
+  t3EndFittings(ends, L, F, variant, number);
+  if (L.endRoof) t3EndRoofs(t, mid, L.endRoof);
 
   m.scope("roof equipment", () => {
     m.scope("pantographs", () => m.scope("pantograph", () => {
@@ -380,7 +496,7 @@ export function tatraT3(params?: ParamValues): MeshBuilder {
   });
 
   m.scope("running gear", () => {
-    for (const [i, x] of [4.45, 11.25].entries()) m.scope(`bogie ${i + 1}`, () => t.tramBogie(x, 1.9, TRAM_WHEEL_R, t.fy(0.7)));
+    for (const [i, x] of [4.45, 11.25].entries()) m.scope(`bogie ${i + 1}`, () => t3Bogie(m, t.fx(x), 1.9, TRAM_WHEEL_R, t.fy(0.7)));
     m.scope("couplers", () => {
       t.coupler(1, t.fx(0.9), t.fx(0), t.fy(0.65));
       t.coupler(-1, t.fx(14.9), t.fx(15.7), t.fy(0.65));
@@ -394,8 +510,8 @@ export function tatraT3Lod(params?: ParamValues): MeshBuilder {
   const { variant, L, F, palette, proto } = t3Spec(params);
   if (variant === "variolf") return varioLfLod(L, palette);
   return tramLod({
-    map: T3_MAP, palette, section: proto ? T3X_SECTION : T3_LOD_SECTION, body: proto ? T3X_BODY : T3_BODY,
-    bodies: [[0.5, 15.3]], cabs: [1.2, 14.45], ...(({ main, cab }) => ({ main, cab }))(t3Bands(L)), glass: [L.glass],
+    map: T3_MAP, palette: lodPalette(L, palette), section: proto ? T3X_SECTION : T3_LOD_SECTION, body: proto ? T3X_BODY : T3_BODY,
+    bodies: [[0.5, 15.3]], cabs: [1.2, 14.45], ...t3Bands(L), glass: [L.glass],
     windows: { right: F.right, left: T3_LEFT_WINDOWS },
     roofBoxes: t3RoofBoxes(F).map((b) => ({ x: b.x, y: b.y, half: b.half, ...(b.optional ? { optional: true } : {}) })),
     bogies: [4.45, 11.25].map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7 })),
@@ -486,60 +602,31 @@ const VARIO_ROOF: Array<{ name: string; x: [number, number]; y: [number, number]
 ];
 
 /** The Vario LF's paint bands in source heights: the T3's, with the cab glass on the windscreen's 1.69..2.54 m. */
-function varioBands(L: T3Livery): { main: Band[]; cab: Band[]; rearCab: Band[] } {
+function varioBands(L: T3Livery): { main: Band[]; cab: Band[] } {
   const { main } = t3Bands(L);
-  const cab = (top: string): Band[] => [[0, 0.85, L.skirt], [0.85, 1.0, L.bumper ?? "bumper"], [1.0, 1.8, L.belt], [1.8, vy(1.69), L.sill ?? L.upper], [vy(1.69), vy(2.54), L.glass], [vy(2.54), 3.25, top], [3.25, 3.6, L.roof]];
-  return { main, cab: cab(L.upper), rearCab: cab(L.rearTop ?? L.upper) };
+  const cab: Band[] = [[0, 0.85, L.skirt], [0.85, 1.0, L.bumper ?? "bumper"], [1.0, 1.8, L.belt], [1.8, vy(1.69), L.sill ?? L.upper], [vy(1.69), vy(2.54), L.glass], [vy(2.54), 3.25, L.upper], [3.25, 3.6, L.roof]];
+  return { main, cab };
 }
 
 function varioLf(L: T3Livery, palette: Record<string, MaterialSpec>, number: string): MeshBuilder {
   const t = new Tram(palette, VARIO_MAP);
   const m = t.m;
-  const { main, cab, rearCab } = varioBands(L);
-  const front = t.vol("front cab", T3_SECTION, VARIO_BODY, 0.5, vx(0.93), cab);
-  const mid = { ...t.vol("saloon", T3_SECTION, VARIO_BODY, vx(0.93), vx(14.22), main), openings: t.doorOpenings(1, VARIO_DOORS) };
-  const rear = t.vol("rear cab", T3_SECTION, VARIO_BODY, vx(14.22), VARIO_END, rearCab);
-  const glazing = { frame: L.frame, glass: L.glass, sash: vy(2.33) };
+  const { main } = varioBands(L);
+  const mid = { ...t.vol("saloon", T3_SECTION, { ...VARIO_BODY, plan: VARIO_BODY.plan.filter(([x]) => ![1.752, 15.1 - 1.786].some((d) => Math.abs(x - vx(d)) < 1e-6)) }, vx(VARIO_FRONT_END.join), vx(15.1 - VARIO_REAR_END.join), main), openings: t.doorOpenings(1, VARIO_DOORS) };
+  const ends = t3Ends(t, mid, L, VARIO_FRONT_END, VARIO_REAR_END, true, "variolf");
+  const glazing = { frame: "rubber", glass: L.glass, sash: vy(2.33) };
 
   m.scope("body", () => {
-    m.scope("front cab", () => t.volume(front));
+    m.scope("front cab", () => ends.front.draw());
     m.scope("saloon", () => t.volume(mid));
-    m.scope("rear cab", () => t.volume(rear));
+    m.scope("rear cab", () => ends.rear.draw());
   });
   for (const s of sides) m.scope(sideName(s), () => {
     m.scope("windows", () => t.windows(mid, s, s > 0 ? VARIO_RIGHT : VARIO_LEFT, glazing));
-    if (s > 0) m.scope("doors", () => t.doors(mid, s, VARIO_DOORS, L.door, { frame: L.frame, glass: L.glass, opens: { kind: "fold", leaves: 4 } }));
+    if (s > 0) m.scope("doors", () => t.doors(mid, s, VARIO_DOORS, L.door, { frame: "rubber", glass: L.glass, opens: { kind: "fold", leaves: 4 } }));
     m.scope("fleet number", () => t.inscription(mid, s, t.fx(vx(s > 0 ? 3.2 : 1.7)), [{ text: number, y: 1.04, h: 0.16 }], 0.006, L.marking ?? "marking"));
   });
-  for (const e of [1, -1]) m.scope(endName(e), () => {
-    const v = e > 0 ? front : rear;
-    m.scope("lamps", () => {
-      // the drawing's end view: round headlights 1.07 m apart at 1.1 m; at the rear the T3's red lamps
-      if (e > 0) for (const s of sides) t.cornerLamp(v, e, s * 0.537, 1.1, 0.08, "lampHead");
-      else {
-        for (const z of [-0.62, 0.62]) t.cornerLamp(v, e, z, 1.04, 0.055, "lampRed");
-        t.cornerLamp(v, e, 0, 1.04, 0.045, "lampRed");
-      }
-    });
-    m.scope("indicators", () => {
-      for (const s of sides)
-        m.scope(sideName(s), () => (e > 0 ? t.sideLamp(v, s, t3Indicator(t)) : t.cornerLamp(v, e, s * 0.8, t.fy(4 - 2.85), 0.045, "lampAmber")));
-    });
-    if (e > 0) m.scope("destination", () => {
-      // the visor over the raked windscreen: 2.6..2.97 m, jutting forward to 0.44 m behind the
-      // tip from inside the roof (0.95 m), in the window band's colour; the display, 1.1 m wide
-      // at 2.65..2.83 m, on its upright face (the drawing's side and end views)
-      const across = (zm: number) => (zm / VARIO_MAP.kz + 1.5) * 10;
-      const down = (h: number) => (4 - vy(h)) * 10;
-      // its side profile rounded as the drawing's cap: the top edge curving down into the upright
-      // face, the lower front edge eased (d, h in metres; a convex section swept across)
-      const visor = ([[0.95, 2.6], [0.49, 2.6], [0.455, 2.615], [0.44, 2.65], [0.44, 2.78], [0.45, 2.85], [0.475, 2.91], [0.52, 2.95], [0.58, 2.97], [0.95, 2.97]] as const)
-        .map(([d, h]): [number, number] => [t.fx(vx(d)), h]);
-      m.sweep(L.upper, "z", visor, -0.82, visor, 0.82);
-      t.endBlock(e, "display", [across(-0.55), down(2.83), across(0.55), down(2.65)], vx(0.85), 0.05, 0.418);
-      t.endBlock(e, "led", [across(-0.48), down(2.79), across(0.48), down(2.69)], vx(0.85), 0.02, 0.422);
-    });
-  });
+  t3EndFittings(ends, L, T3_FITTINGS.variolf, "variolf", number);
 
   m.scope("roof equipment", () => {
     // the half-pantograph over the front bogie, its knee forward (the drawing)
@@ -548,7 +635,7 @@ function varioLf(L: T3Livery, palette: Record<string, MaterialSpec>, number: str
   });
 
   m.scope("running gear", () => {
-    for (const [i, x] of VARIO_BOGIES.entries()) m.scope(`bogie ${i + 1}`, () => t.tramBogie(x, 1.9, TRAM_WHEEL_R, t.fy(0.7)));
+    for (const [i, x] of VARIO_BOGIES.entries()) m.scope(`bogie ${i + 1}`, () => t3Bogie(m, t.fx(x), 1.9, TRAM_WHEEL_R, t.fy(0.7)));
     m.scope("couplers", () => {
       t.coupler(1, t.fx(vx(0.4)), t.fx(vx(-0.55)), 0.55);
       t.coupler(-1, t.fx(vx(14.7)), t.fx(vx(15.65)), 0.55);
@@ -561,7 +648,7 @@ function varioLf(L: T3Livery, palette: Record<string, MaterialSpec>, number: str
 function varioLfLod(L: T3Livery, palette: Record<string, MaterialSpec>): MeshBuilder {
   const { main, cab } = varioBands(L);
   return tramLod({
-    map: VARIO_MAP, palette, section: T3_LOD_SECTION, body: VARIO_LOD_BODY,
+    map: VARIO_MAP, palette: lodPalette(L, palette), section: T3_LOD_SECTION, body: VARIO_LOD_BODY,
     bodies: [[0.5, VARIO_END]], cabs: [vx(0.93), vx(14.22)], main, cab, glass: [L.glass],
     windows: { right: VARIO_RIGHT, left: VARIO_LEFT },
     roofBoxes: VARIO_ROOF.map((b) => ({ x: b.x, y: b.y, half: b.half, ...(b.optional ? { optional: true } : {}) })),

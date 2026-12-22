@@ -31,8 +31,8 @@
    "nodes": [
     "body/saloon/red-band"
    ],
-   "tolerancePixels": 1,
-   "uncertainty": "pink edge rows 42 and 50 counted as belt"
+   "tolerancePixels": 2,
+   "uncertainty": "pink edge rows 42 and 50 counted as belt; the saloon starts and ends at the ends' curved surfaces, 2 px in"
   },
   {
    "id": "cab-glass",
@@ -305,8 +305,8 @@
    "nodes": [
     "front-end/destination"
    ],
-   "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "tolerancePixels": 2,
+   "uncertainty": "clear pixel edges; the plate's height follows photographs 7145 and 7290"
   },
   {
    "id": "headlights",
