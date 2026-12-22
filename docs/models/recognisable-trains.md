@@ -386,7 +386,25 @@ generator fittings or winterization hatch; the pilot's multiple-unit hoses are s
 
 ## br-hst
 
-Not redrawn yet.
+InterCity 125, `generator/brHst.ts`; photographs of 43002 and of coaches M12043 and 42210 in `assets/br-hst/`.
+
+- **Front**: a short wedge creased 1.52 m up, raked back about 43 degrees over the crease and sloping back under it to a
+  bare valance without buffers; one flat windscreen (1.74 by 0.68 m) in rubber with rounded corners, a ledge and one wiper
+  under it; a black band across the nose with two lamps a side and the ribbed horn grille between them; a flush hatch;
+  a full dome over the cab.
+- **Power car's side**: the five-cornered cab window, the narrow cab door between two long white rails, five rows of
+  cantrail louvres, the tall louvred radiator 10.5 to 12.9 m behind the tip, then the guard's door and window.
+- **Mark 3's side**: eight wide windows between a narrow one at each end, a slam door with its own window at each
+  corner, orange lamps above, a skirted underframe.
+- **Roof and rear**: exhaust cowl, roof plates and round fan on the power car; long shallow ribs on the van and the
+  coaches; a flat black end with a gangway and a drop-head coupler.
+- **Liveries**: `blueGrey` is 43002 as built: blue round windscreen and cab, yellow under the waist to a slanted edge
+  ahead of the radiator and on the dome, a grey panel on the van, the double arrow with "Inter-City 125", 253 001 on the
+  nose. `swallow`: yellow on the nose's front alone, red and white stripes, INTERCITY and the swallow.
+- **Measured** by solving the cameras of four photographs of 43002 together: windscreen foot 0.87 m and head 1.42 m behind the tip,
+  waist 2.04 m, cantrail 3.23 m, crown 3.86 m, cab door 2.31 to 2.86 m, dome ending 3.15 m behind the tip.
+- **Differs**: 43 096 (`swallow`) has no photograph and wears 43002's paint; the nameplate of 2016 and the small
+  inscriptions are left out; the bogies are the kit's, slimmer than the BP10; lettering is in the stroke font.
 
 ## br-ic225
 

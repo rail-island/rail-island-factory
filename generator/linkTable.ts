@@ -254,7 +254,12 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-br-class-66": [{ title: "Wikipedia: British Rail Class 66", url: "https://en.wikipedia.org/wiki/British_Rail_Class_66" }],
   "proc-vehicle-br-class-800": [{ title: "Wikipedia: British Rail Class 800", url: "https://en.wikipedia.org/wiki/British_Rail_Class_800" }],
   "proc-vehicle-br-class-86": [{ title: "Wikipedia: British Rail Class 86", url: "https://en.wikipedia.org/wiki/British_Rail_Class_86" }],
-  "proc-vehicle-br-hst": [{ title: "Wikipedia: InterCity 125", url: "https://en.wikipedia.org/wiki/InterCity_125" }],
+  "proc-vehicle-br-hst": [
+    { title: "Wikipedia: InterCity 125", url: "https://en.wikipedia.org/wiki/InterCity_125" },
+    { title: "Wikimedia Commons: St Philip's Marsh - GWR 43002 Sir Kenneth Grange.JPG", url: "https://commons.wikimedia.org/wiki/File:St_Philip%27s_Marsh_-_GWR_43002_Sir_Kenneth_Grange.JPG" },
+    { title: "Wikimedia Commons: 43002 at Bristol Parkway station in Intercity Swallow livery.jpg", url: "https://commons.wikimedia.org/wiki/File:43002_at_Bristol_Parkway_station_in_Intercity_Swallow_livery.jpg" },
+    { title: "Wikimedia Commons: IC125@40 - TS 42210 at York.JPG", url: "https://commons.wikimedia.org/wiki/File:IC125@40_-_TS_42210_at_York.JPG" },
+  ],
   "proc-vehicle-br-ic225": [{ title: "Wikipedia: InterCity 225", url: "https://en.wikipedia.org/wiki/InterCity_225" }],
   "proc-vehicle-br-mk1-coach": [{ title: "Wikipedia: British Rail Mark 1", url: "https://en.wikipedia.org/wiki/British_Rail_Mark_1" }, { title: "Wikimedia Commons: BR Mk1 coach 1st class interior.jpg", url: "https://commons.wikimedia.org/wiki/File:BR_Mk1_coach_1st_class_interior.jpg" }],
   "proc-vehicle-cd-cargo-habbillns": [
