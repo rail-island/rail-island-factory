@@ -171,6 +171,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-bell-206": [
     { title: "Wikipedia: Bell 206", url: "https://en.wikipedia.org/wiki/Bell_206" },
     { title: "Wikimedia Commons: A new looking AB206 at Farke airbase. (11278474235).jpg", url: "https://commons.wikimedia.org/wiki/File:A_new_looking_AB206_at_Farke_airbase._(11278474235).jpg" },
+    { title: "Wikimedia Commons: Bell 206B Jet Ranger III at Filton Airfield 2006-06-10.jpg", url: "https://commons.wikimedia.org/wiki/File:Bell_206B_Jet_Ranger_III_at_Filton_Airfield_2006-06-10.jpg" },
+    { title: "Wikimedia Commons: Bell 206B Jetranger G-OCST (18829807001).jpg", url: "https://commons.wikimedia.org/wiki/File:Bell_206B_Jetranger_G-OCST_(18829807001).jpg" },
+    { title: "Wikimedia Commons: Bell 206B Jet Ranger SE-JKD (8362245848).jpg", url: "https://commons.wikimedia.org/wiki/File:Bell_206B_Jet_Ranger_SE-JKD_(8362245848).jpg" },
+    { title: "Wikimedia Commons: Bell 206A orthographical image.svg", url: "https://commons.wikimedia.org/wiki/File:Bell_206A_orthographical_image.svg" },
+    { title: "Wikimedia Commons: LAPD Bell 206 Jetranger.jpg", url: "https://commons.wikimedia.org/wiki/File:LAPD_Bell_206_Jetranger.jpg" },
+    { title: "Wikimedia Commons: Bell 206B JetRanger N503W FDK MD1.jpg", url: "https://commons.wikimedia.org/wiki/File:Bell_206B_JetRanger_N503W_FDK_MD1.jpg" },
+    { title: "Wikimedia Commons: Bell 206B JetRanger N503W FDK MD2.jpg", url: "https://commons.wikimedia.org/wiki/File:Bell_206B_JetRanger_N503W_FDK_MD2.jpg" },
+    { title: "Wikimedia Commons: G-DOFY Bell Jet Ranger 206 Helicopter (28970039001).jpg", url: "https://commons.wikimedia.org/wiki/File:G-DOFY_Bell_Jet_Ranger_206_Helicopter_(28970039001).jpg" },
+    { title: "Wikimedia Commons: Bell 206B-3 JetRanger FrontL TAM 3Feb2010 (14443624498).jpg", url: "https://commons.wikimedia.org/wiki/File:Bell_206B-3_JetRanger_FrontL_TAM_3Feb2010_(14443624498).jpg" },
+    { title: "Wikimedia Commons: G-ONTV Bell Jet Ranger 206 Helicopter (26905333130).jpg", url: "https://commons.wikimedia.org/wiki/File:G-ONTV_Bell_Jet_Ranger_206_Helicopter_(26905333130).jpg" },
   ],
   "proc-vehicle-bell-b60e": [
     { title: "Wikimedia Commons: Bell B25D articulated dump truck (21167094964).jpg", url: "https://commons.wikimedia.org/wiki/File:Bell_B25D_articulated_dump_truck_(21167094964).jpg" },
