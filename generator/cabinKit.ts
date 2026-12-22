@@ -43,7 +43,7 @@ export const CABIN_KIT_PALETTE: Record<string, MaterialSpec> = {
 const GLASSY = new Set(["glass"]);
 
 export type CabinHanger =
-  | { kind: "grip"; rope: number }
+  | { kind: "grip"; rope: number; /** the grip's highest point over the rope, when a cabin draws its own */ top?: number }
   | { kind: "funitel"; rope: number; gap: number; gripX: number }
   | { kind: "carriage"; rope: number; /** half the track ropes' spacing; 0 for one track rope (a bicable) */ track: number; length: number; sheaves: number; arm: { w: number; d: number; top: number }; yoke?: { hx: number; hz: number; h: number } }
   | { kind: "side"; rope: number; track: number; length: number; sheaves: number; attach: number };
@@ -68,6 +68,8 @@ export interface CabinSpec {
   /** An open top deck on the roof: its railing height and post pitch. */
   deck?: { rail: number; pitch: number; mat: string };
   hanger: CabinHanger;
+  /** A cabin that draws itself, full and low level, to the spec's datums: the kit's own body and hanger are not drawn. */
+  draw?: { full: (m: MeshBuilder) => void; lod: (m: MeshBuilder) => void };
   /** Materials the spec adds (its colours). */
   palette: Record<string, MaterialSpec>;
 }
@@ -109,7 +111,7 @@ export function cabinDatums(s: CabinSpec): { rope: number; sill: number; y0: num
   const h = s.hanger;
   const rail = s.deck ? roofOf(s) + s.deck.rail + 0.03 : roofOf(s);
   // the highest point: a grip's running wheels, a carriage's sheave rims
-  const top = h.kind === "grip" || h.kind === "funitel" ? h.rope + 0.51 + GRIP_WHEEL_R : h.rope + 0.035 + 2 * SHEAVE_R + 0.03;
+  const top = h.kind === "grip" && h.top !== undefined ? h.rope + h.top : h.kind === "grip" || h.kind === "funitel" ? h.rope + 0.51 + GRIP_WHEEL_R : h.rope + 0.035 + 2 * SHEAVE_R + 0.03;
   const y1 = Math.max(top, rail);
   const r4 = (v: number): number => Math.round(v * 1e4) / 1e4;
   return { rope: h.rope, sill: s.sill, y0: 0, y1, ropeFrac: r4(h.rope / y1), boardFrac: r4(s.sill / y1) };
@@ -284,6 +286,10 @@ function hanger(m: MeshBuilder, s: CabinSpec): void {
 /** Builds a cabin from its spec. */
 export function buildCabin(s: CabinSpec): MeshBuilder {
   const m = new MeshBuilder({ ...CABIN_KIT_PALETTE, ...s.palette });
+  if (s.draw) {
+    s.draw.full(m);
+    return m;
+  }
   m.scope("body", () => body(m, s));
   m.scope("roof", () => roof(m, s));
   m.scope("hanger", () => hanger(m, s));
@@ -324,6 +330,10 @@ function lodStations(s: CabinSpec): Array<[number, number]> {
 }
 
 export function buildCabinLod(s: CabinSpec): MeshBuilder {
+  if (s.draw) {
+    const own = s.draw.lod;
+    return cabinLod({ palette: { ...CABIN_KIT_PALETTE, ...s.palette }, parts: [{ draw: own }] });
+  }
   const h = s.hanger;
   const top = roofOf(s);
   const { y1 } = cabinDatums(s);
