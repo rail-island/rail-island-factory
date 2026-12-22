@@ -849,6 +849,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-karosa-sm11": [
     { title: "Wikipedia: Karosa \u0160M 11", url: "https://en.wikipedia.org/wiki/Karosa_%C5%A0M_11" },
     { title: "Wikimedia Commons: Bus \u0160M11 Brno(1).jpg", url: "https://commons.wikimedia.org/wiki/File:Bus_%C5%A0M11_Brno(1).jpg" },
+    { title: "Wikimedia Commons: St\u0159e\u0161ovice, Karosa \u0160M 11.jpg", url: "https://commons.wikimedia.org/wiki/File:St%C5%99e%C5%A1ovice,_Karosa_%C5%A0M_11.jpg" },
+    { title: "Wikimedia Commons: Muzeum MHD, autobus \u0160M 11, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:Muzeum_MHD,_autobus_%C5%A0M_11,_zezadu.jpg" },
+    { title: "Wikimedia Commons: T3SUCS 7269 a \u0160M11 7135 vozovna St\u0159e\u0161ovice.jpg", url: "https://commons.wikimedia.org/wiki/File:T3SUCS_7269_a_%C5%A0M11_7135_vozovna_St%C5%99e%C5%A1ovice.jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, autobus \u0160M 11.JPG", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_autobus_%C5%A0M_11.JPG" },
+    { title: "Wikimedia Commons: Ostrava, Karosa \u0160M 11 (zadek).jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Karosa_%C5%A0M_11_(zadek).jpg" },
+    { title: "Wikimedia Commons: \u010cEZ Arena Ostrava 2007 - Flickr - Infodad (58).jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CEZ_Arena_Ostrava_2007_-_Flickr_-_Infodad_(58).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2016, Karosa \u0160M 11 (2).JPG", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2016,_Karosa_%C5%A0M_11_(2).JPG" },
   ],
   "proc-vehicle-kei-truck": [
     { title: "Wikimedia Commons: Suzuki Carry 405.JPG", url: "https://commons.wikimedia.org/wiki/File:Suzuki_Carry_405.JPG" },
@@ -949,6 +956,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: LiAZ-677", url: "https://en.wikipedia.org/wiki/LiAZ-677" },
     { title: "Wikimedia Commons: Gagarinsky District bus \u0412677\u041d\u0422750 2023-02 Kosygina Street LiAZ-677M 220.jpg", url: "https://commons.wikimedia.org/wiki/File:Gagarinsky_District_bus_%D0%92677%D0%9D%D0%A2750_2023-02_Kosygina_Street_LiAZ-677M_220.jpg" },
     { title: "Wikimedia Commons: \u041b\u0438\u0410\u0417 677.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D0%90%D0%97_677.jpg" },
+    { title: "Wikimedia Commons: \u041f\u0430\u0440\u0430\u0434 \u0430\u0432\u0442\u043e\u0431\u0443\u0441\u043e\u0432-2015, \u041c\u043e\u0441\u043a\u0432\u0430. \u041b\u0438\u0410\u0417-677, \u0432\u0438\u0434 \u0441\u0437\u0430\u0434\u0438.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%D0%BE%D0%B2-2015,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%9B%D0%B8%D0%90%D0%97-677,_%D0%B2%D0%B8%D0%B4_%D1%81%D0%B7%D0%B0%D0%B4%D0%B8.jpg" },
+    { title: "Wikimedia Commons: \u041f\u0430\u0440\u0430\u0434 \u0430\u0432\u0442\u043e\u0431\u0443\u0441\u043e\u0432-2015, \u041c\u043e\u0441\u043a\u0432\u0430. \u041b\u0438\u0410\u0417-677, \u0432\u0438\u0434 \u0441\u0431\u043e\u043a\u0443.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%D0%BE%D0%B2-2015,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%9B%D0%B8%D0%90%D0%97-677,_%D0%B2%D0%B8%D0%B4_%D1%81%D0%B1%D0%BE%D0%BA%D1%83.jpg" },
+    { title: "Wikimedia Commons: Noginsk bus \u0410\u041c630 50 2006-10 1159714592 Noginsk bus station LiAZ-677.JPG", url: "https://commons.wikimedia.org/wiki/File:Noginsk_bus_%D0%90%D0%9C630_50_2006-10_1159714592_Noginsk_bus_station_LiAZ-677.JPG" },
+    { title: "Wikimedia Commons: Noginsk bus \u0410\u041c628 50 2007-02 1171113569 Noginsk bus station LiAZ-677.JPG", url: "https://commons.wikimedia.org/wiki/File:Noginsk_bus_%D0%90%D0%9C628_50_2007-02_1171113569_Noginsk_bus_station_LiAZ-677.JPG" },
+    { title: "Wikimedia Commons: \u0416\u0443\u043a\u043e\u0432\u0441\u043a\u0438\u0439, \u0430\u0432\u0442\u043e\u0431\u0443\u0441 \u041b\u0438\u0410\u0417-677\u041c 666 \u041a666\u041c\u041090 \u041c\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0430\u0432\u0442\u043e (14720632594).jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%96%D1%83%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9,_%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81_%D0%9B%D0%B8%D0%90%D0%97-677%D0%9C_666_%D0%9A666%D0%9C%D0%9090_%D0%9C%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B0%D0%B2%D1%82%D0%BE_(14720632594).jpg" },
+    { title: "Wikimedia Commons: Moscow bus 2026-09 1789487950 Moscow transport museum LiAZ-677.JPG", url: "https://commons.wikimedia.org/wiki/File:Moscow_bus_2026-09_1789487950_Moscow_transport_museum_LiAZ-677.JPG" },
   ],
   "proc-vehicle-liebherr-ltm": [
     { title: "Wikimedia Commons: Liebherr LTM 1100-5.1.jpg", url: "https://commons.wikimedia.org/wiki/File:Liebherr_LTM_1100-5.1.jpg" },

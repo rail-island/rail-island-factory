@@ -61,11 +61,32 @@ Not redrawn yet.
 
 ## karosa-sm11
 
-Not redrawn yet.
+`generator/karosaLiaz.ts` (`SM11_*`), DPP 7135 in cream and red; measured at 232 px/m (front), 76-81 (tail), 52 (side).
+
+- Both ends alike: two panes 1.60-2.52 m wrapped round the corners with a slim post between, a blind
+  box between two lids over them, a chrome moulding at 1.47, a lipped housing for each lamp pair
+  (lamps at 0.84 and 1.08 m off centre, 0.81 high) and a red bumper 0.37-0.60 with rubber blocks.
+- Front: the hood panel, the slatted chrome grille (1.2 x 0.35 m), the badge. Tail: red outer and
+  white inner lamps, the crease from housing to housing, the plate under its chrome lamp.
+- Side: bays of 1.46 m, tinted roof lights over the windows only (5 left, 4 right), red bands at
+  1.27-1.62 and under 0.90 carried over the 3-, 4- and 4-leaf folding doors with wide rubbers.
+- Differences: the wheels' see-through arches are the kit's; the lids sit in one facet of the brow
+  and are 3 cm lower than the real ones; the speed badge, the city's arms and the
+  front door's low window are left out.
 
 ## liaz-677
 
-Not redrawn yet.
+`generator/karosaLiaz.ts` (`LIAZ_*`), the 1967 form in cream and maroon: the Moscow transport museum's bus.
+
+- Front: two panes 1.66-2.48 m raked 0.25 m back, three white blinds under a roof cap with a maroon
+  lip, the maroon belt, mesh cheeks round lamps in cream bowls (0.86 m off centre, 0.76 high), fog lamps.
+- Tail: a wide middle window and two wrapped round the corners (1.77-2.60 m), two round lamp pods a
+  side, the chrome belt moulding, the tow recess.
+- Side: the doors behind the axles (3.18 and 8.76 m from the nose; the front overhang holds the
+  engine and the driver's door), six windows with sliding vents, the chrome strip at 0.96 m, low
+  ahead of the front wheel; three roof hatches, oval mirrors on bent stalks.
+- Differences: the mesh is a plain colour, the door leaves have no pressed panels, the museum bus has
+  black wheels and no rear plate.
 
 ## mb-citaro
 
