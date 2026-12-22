@@ -87,6 +87,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cd-y-coach": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (rubber gangway rollers, high roof arch, framed windows, folding doors)." },
   ],
+  "proc-vehicle-cp-3400": [
+    { date: "2026-12-22", kind: "created", by: "Claude Opus 5.6", prompt: "Add the CP 3400 electric unit of the Porto suburban lines." },
+  ],
   "proc-vehicle-curitiba-biarticulado": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black hood and triangular lamps, slanted cab window, five high doors, rounded rear window)." },
   ],

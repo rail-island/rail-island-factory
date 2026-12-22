@@ -46,7 +46,7 @@ export interface CarDef {
   /** Window rows: their sill and head, their d spans, frame paint; `onSide` (+1 or -1) a row on that side only (default both); `cornerR` rounds the frame's and the glass's corners (default square); `glass` the panes' paint (default "glass": a frosted toilet window). */
   windows: ReadonlyArray<{ y: readonly [number, number]; spans: ReadonlyArray<readonly [number, number]>; frame: string; onSide?: number; cornerR?: number; glass?: string }>;
   /** Passenger doors on both sides: d spans, sill and head, the leaf's window; `spanSides[i]` (+1 or -1) puts span i on that side only (default both); `glassCornerR` rounds a pair of narrow leaf windows (`glassW`, `glassPair`), or a single one (`glassW` alone: a porthole) (default square); `glassSurround` sets those rounded windows in a rubber surround with a bright rim (default none). */
-  doors: { spans: ReadonlyArray<readonly [number, number]>; y: readonly [number, number]; glass: readonly [number, number]; slides?: readonly number[]; glassW?: number; glassPair?: number; spanSides?: readonly number[]; glassCornerR?: number; glassSurround?: boolean; glassInward?: number; leafEdgeStripe?: { w: number; mat: string; glassShift?: number } };
+  doors: { spans: ReadonlyArray<readonly [number, number]>; y: readonly [number, number]; glass: readonly [number, number]; slides?: readonly number[]; glassW?: number; glassPair?: number; spanSides?: readonly number[]; glassCornerR?: number; glassSurround?: boolean; glassInward?: number; leafEdgeStripe?: { w: number; mat: string; glassShift?: number }; leafShapes?: ReadonlyArray<LeafShape> };
   /** The door leaves' own paint bands (default the side's bands). */
   doorBands?: readonly Band[];
   /** Door leaf i's own paint bands, over `doorBands` (undefined keeps them): the WESTbahn KISS end car's blue and lime doors. */
@@ -107,6 +107,12 @@ export const carBody = (c: CarDef): SliceBody => {
 const leavesOf = (c: CarDef): SliceDoorway[] =>
   [1, -1].flatMap((s) => c.doors.spans.flatMap(([a, b], i) => (doorOn(c, i, s) ? [{ s, d0: a + LEAF_INSET, d1: b - LEAF_INSET, y0: c.doors.y[0] + LEAF_INSET, y1: c.doors.y[1] - LEAF_INSET }] : [])));
 
+/**
+ * A painted convex polygon on one leaf of every double door: `inner` the leaf toward the car's middle, else
+ * the one toward its end; points [u, y], u from the leaves' meeting edge outward (the CP 3400's red half lenses).
+ */
+export interface LeafShape { mat: string; inner: boolean; pts: ReadonlyArray<Pt> }
+
 function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, i: number): void {
   const [y0, y1] = c.doors.y;
   const k = LEAF_INSET;
@@ -130,6 +136,14 @@ function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number,
         if (st) {
           const [a, e] = slide > 0 ? [d0 + 0.02, d0 + 0.02 + st.w] : [d1 - 0.02 - st.w, d1 - 0.02];
           sidePanel(mm, b, X, s, st.mat, a, e, y0 + 0.02, y1 - 0.02, 0.01, 0.001);
+        }
+        for (const q of c.doors.leafShapes ?? []) {
+          // the leaf slides away from the meeting edge: toward the car's middle on the inner leaf
+          const edge = slide > 0 ? d0 : d1;
+          if (q.inner !== (edge < b.length / 2 ? slide > 0 : slide < 0)) continue;
+          const at = (p: Pt): Pt => [edge + slide * p[0], p[1]], tris: Pt[] = [];
+          for (let k = 1; k + 1 < q.pts.length; k++) tris.push(at(q.pts[0]!), at(q.pts[k]!), at(q.pts[k + 1]!));
+          sideDecal(mm, b, X, s, q.mat, tris, 0.0105);
         }
       });
       mm.scope("glass", () => {

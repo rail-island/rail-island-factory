@@ -15,6 +15,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-porto-bombardier-eurotram-flexity-outlook-c-mp041.jpg` | Porto, Bombardier Eurotram (Flexity Outlook) č. MP041.jpg | https://commons.wikimedia.org/wiki/File:Porto,_Bombardier_Eurotram_(Flexity_Outlook)_%C4%8D._MP041.jpg | Oleksandr Dede | CC BY-SA 4.0 | front three-quarter (MP041): the raised pantograph, single-leaf doors |
 | `photo-mp-eurotram-55209882115.jpg` | MP Eurotram (55209882115).jpg | https://commons.wikimedia.org/wiki/File:MP_Eurotram_(55209882115).jpg | Skye Haynes from Basingstoke, United Kingdom | CC BY-SA 4.0 | the whole car from above: roof, the pantograph's place |
 | `photo-metro-do-porto-material-circulante-8253971066.jpg` | Metro do Porto - Material circulante (8253971066).jpg | https://commons.wikimedia.org/wiki/File:Metro_do_Porto_-_Material_circulante_(8253971066).jpg | IngolfBLN | CC BY-SA 2.0 | three-quarter (MP006): the yellow sweep, side window, grey pillar, skirt vents, folded pantograph |
+| `photo-oporto-metro-de-porto-20110425-132445.jpg` | Oporto - Metro de Porto - 20110425 132445.jpg | https://commons.wikimedia.org/wiki/File:Oporto_-_Metro_de_Porto_-_20110425_132445.jpg | Barcex | CC BY-SA 3.0 | the livery, nose, paint bands, display |
+| `photo-portugal-2008-porto-metro-do-porto-auf-der-ponte-dom-luis-i-.jpg` | Portugal 2008 Porto Metro do Porto auf der Ponte Dom Luis I - 29767288515.jpg | https://commons.wikimedia.org/wiki/File:Portugal_2008_Porto_Metro_do_Porto_auf_der_Ponte_Dom_Luis_I_-_29767288515.jpg | hrs51 | CC BY 4.0 | the livery, nose, paint bands, display |
 
 ## Published figures
 

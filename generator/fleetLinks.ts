@@ -1433,6 +1433,8 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Porto, Bombardier Eurotram (Flexity Outlook) \u010d. MP041.jpg", url: "https://commons.wikimedia.org/wiki/File:Porto,_Bombardier_Eurotram_(Flexity_Outlook)_%C4%8D._MP041.jpg" },
     { title: "Wikimedia Commons: MP Eurotram (55209882115).jpg", url: "https://commons.wikimedia.org/wiki/File:MP_Eurotram_(55209882115).jpg" },
     { title: "Wikimedia Commons: Metro do Porto - Material circulante (8253971066).jpg", url: "https://commons.wikimedia.org/wiki/File:Metro_do_Porto_-_Material_circulante_(8253971066).jpg" },
+    { title: "Wikimedia Commons: Oporto - Metro de Porto - 20110425 132445.jpg", url: "https://commons.wikimedia.org/wiki/File:Oporto_-_Metro_de_Porto_-_20110425_132445.jpg" },
+    { title: "Wikimedia Commons: Portugal 2008 Porto Metro do Porto auf der Ponte Dom Luis I - 29767288515.jpg", url: "https://commons.wikimedia.org/wiki/File:Portugal_2008_Porto_Metro_do_Porto_auf_der_Ponte_Dom_Luis_I_-_29767288515.jpg" },
   ],
   "proc-vehicle-praga-v3s": [
     { title: "Wikipedia: Praga V3S", url: "https://en.wikipedia.org/wiki/Praga_V3S" },
