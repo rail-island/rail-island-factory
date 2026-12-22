@@ -8,7 +8,7 @@
 
 | id | title | reference GLB | photos | size (L x H x B) | triangles |
 |---|---|---|---|---|---|
-| `veh-cruise-ferry` | Cruise Ferry | `cruise-ferry.glb` | `assets/cruise-ferry/` | 155.0 x 46.2 x 24.9 m | about 13,600 |
+| `veh-cruise-ferry` | Cruise Ferry | `cruise-ferry.glb` | `assets/cruise-ferry/` | 155.0 x 46.2 x 24.9 m | about 14,000 |
 | `veh-hydrofoil-ferry` | Hydrofoil Ferry | `hydrofoil-ferry.glb` | `assets/hydrofoil-ferry/` | 34.5 x 8.63 x 7.8 m | about 1,700 |
 | `veh-passenger-ferry` | Passenger Ferry | `passenger-ferry.glb` | `assets/passenger-ferry/` | 39.09 x 13.33 x 8.22 m | about 4,400 |
 
@@ -77,7 +77,8 @@ size so that the box, the keel and the waterline (on the white line, y 7.6 - 8.1
 because the bridge wings, not the hull, fill the box. One raked, bowed front with four rows of windows from the foredeck to the
 full-width bridge; a white block that keeps its height to the stern; saloon windows in groups of six panes, single cabin windows;
 the glazed lounge over the promenade; six lifeboats and two rescue boats; the raked funnel; the tent-roofed bar; two stern doors.
-Not drawn: the lettering and the line's emblem (trade marks; the lozenges are plain gold).
+"VIKING LINE" on both red sides and "AMORELLA" by the bow stand where the photographs show them, in the shared
+capitals (`letters.ts`) with serifs added; the lozenges are plain gold, not the line's emblem.
 
 ## Hydrofoil ferry
 

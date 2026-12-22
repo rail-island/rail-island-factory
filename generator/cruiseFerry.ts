@@ -11,11 +11,13 @@
 //   26.6; sun deck 29.9; bridge 31.9 - 34.9; the front runs from (62.5, 18.2) to (51, 31.4);
 //   funnel x -35 to -17.5 at the foot, red 35.4 - 40.2, black to 43.2, pipes to 45.9;
 //   lifeboats 11 m long, y 27.4 - 30.7, at x -46, -34.5 and -21.7.
-// No lettering and no company emblem: the photographs' lozenges are plain gold.
+//   "VIKING LINE" 5.1 m high, x -60.6 to -13.7 on both sides; "AMORELLA" 1.3 m, x 48.7 to 56.2.
+// No company emblem: the photographs' lozenges are plain gold.
 
 import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { LOD_GLASS, LOD_PALETTE, lodPolygon } from "./lodKit.ts";
+import { letters, wordWidth, type LetterStyle } from "./letters.ts";
 import { block } from "./vehicleParts.ts";
 import { measureWaterRig } from "./waterRig.ts";
 
@@ -468,7 +470,56 @@ function drawStern(m: MeshBuilder): void {
   }));
 }
 
+/** The free stroke ends of the names' capitals in their unit box (letters.ts): `feet` get a flared serif, `beaks` turn an arm's end into the letter. */
+const SERIFS: Record<string, { feet: P2[]; beaks?: P2[] }> = {
+  A: { feet: [[0, 0], [1, 0]] },
+  E: { feet: [[0, 0], [0, 1]], beaks: [[1, 0], [1, 1]] },
+  I: { feet: [[0.5, 0], [0.5, 1]] },
+  K: { feet: [[0, 0], [0, 1], [1, 0], [1, 1]] },
+  L: { feet: [[0, 0], [0, 1]], beaks: [[1, 0]] },
+  M: { feet: [[0, 0], [0, 1], [1, 0], [1, 1]] },
+  N: { feet: [[0, 0], [0, 1], [1, 1]] },
+  R: { feet: [[0, 0], [0, 1], [1, 0]] },
+  V: { feet: [[0, 1], [1, 1]] },
+};
+
+/**
+ * A name in the shared capitals with serifs, h high on the baseline y over x0..x0 + its width, painted on
+ * both flat sides (z = HB), as far off them as the window panes.
+ */
+function sideName(m: MeshBuilder, mat: string, text: string, x0: number, y: number, h: number, style: Required<Pick<LetterStyle, "width" | "weight" | "gap">>): void {
+  const [width, t] = [wordWidth(text, h, style), style.weight * h];
+  const [flare, neck] = [style.gap * h * 0.4, h * 0.08];
+  // in the reader's (u, v) from the word's left foot; a diagonal's square cap is cut at the cap height and the foot
+  const tris: P2[] = letters(text, 0, 0, h, false, style).map(([u, v]): P2 => [u, Math.min(h, Math.max(0, v))]);
+  const quad = (a: P2, b: P2, c: P2, d: P2): void => void tris.push(a, b, c, a, c, d);
+  [...text].forEach((ch, i) => {
+    const left = i === 0 ? 0 : wordWidth(text.slice(0, i), h, style) + style.gap * h;
+    const w = wordWidth(ch, h, style);
+    for (const [cu, cv] of SERIFS[ch]?.feet ?? []) {
+      const u = left + t / 2 + cu * (w - t);
+      const [edge, inner] = cv === 0 ? [0, neck] : [h, h - neck];
+      quad([u - t / 2 - flare, edge], [u + t / 2 + flare, edge], [u + t / 2, inner], [u - t / 2, inner]);
+    }
+    for (const [, cv] of SERIFS[ch]?.beaks ?? []) {
+      const [arm, tip] = cv === 0 ? [t / 2, t + 0.12 * h] : [h - t / 2, h - t - 0.12 * h];
+      quad([left + w - t, arm], [left + w, arm], [left + w + flare, tip], [left + w - 0.02 * h, tip]);
+    }
+  });
+  both((s) => m.scope(s > 0 ? "starboard" : "port", () => {
+    // the reader's right is +x on the starboard side and -x on the port side
+    const start = s > 0 ? x0 : x0 + width;
+    m.facets(mat, tris.map(([u, v]): Vec3 => [start + s * u, y + v, s * (HB + 0.04)]), [0, 0, s]);
+  }));
+}
+
+function drawNames(m: MeshBuilder): void {
+  m.scope("line's name", () => sideName(m, "whitePaint", "VIKING LINE", -60.3, 9.3, 5.1, { width: 1, weight: 0.18, gap: 0.153 }));
+  m.scope("ship's name", () => sideName(m, "blackTrim", "AMORELLA", 48.7, 19, 1.3, { width: 0.64, weight: 0.14, gap: 0.13 }));
+}
+
 function drawMarks(m: MeshBuilder): void {
+  drawNames(m);
   m.scope("bow stripes", () => both((s) => {
     // three stripes from the badge outboard, each shorter than the one above
     const f = new Faces();
@@ -529,7 +580,7 @@ function drawMarks(m: MeshBuilder): void {
     block(m, "shadeWhite", -70, -66.9, 24.1, 24.35, s > 0 ? HB - 1.6 : -HB - 0.7, s > 0 ? HB + 0.7 : -HB + 1.6);
   }));
   m.scope("rubbing strakes", () => both((s) => {
-    for (const [a, b] of [[-61, -55], [-19, -11], [12, 16]] as const) block(m, "doorRed", a, b, 11.6, 11.85, s > 0 ? HB - 0.05 : -HB - 0.12, s > 0 ? HB + 0.12 : -HB + 0.05);
+    for (const [a, b] of [[-67, -62], [-12.6, -9.6], [12, 16]] as const) block(m, "doorRed", a, b, 11.6, 11.85, s > 0 ? HB - 0.05 : -HB - 0.12, s > 0 ? HB + 0.12 : -HB + 0.05);
   }));
 }
 
