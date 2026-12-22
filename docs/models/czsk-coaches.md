@@ -1,7 +1,7 @@
 # Czech and Slovak coaches
 
 **Covers** - the three parametric coach designs `veh-cd-y-coach`, `veh-zsr-coach` and `veh-uic-z-coach` (fifteen vlakosimdb coaches in later CD and ZSR liveries, the DB IC and OBB UIC-Z coaches, RegioJet's ex-OBB coaches and CD's current blue from photographs), the shared livery builder, its painted decals, the parameter contract (the UIC-Z `variant` x `operator`), running numbers, the measured comparison and the tests.
-**Code** - `generator/liveryCoach.ts`, `generator/letters.ts`, `generator/cdYCoach.ts`, `generator/zsrCoach.ts`, `generator/uicZCoach.ts`, `generator/czskCoaches.ts`, `generator/coachTransfers.ts`, `test/czskCoaches.test.ts`, `assets/cd-y-coach/`, `assets/zsr-coach/`, `assets/uic-z-coach/`
+**Code** - `generator/liveryCoach.ts`, `generator/letters.ts`, `generator/cdYCoach.ts`, `generator/cdYCoachBody.ts`, `generator/zsrCoach.ts`, `generator/uicZCoach.ts`, `generator/czskCoaches.ts`, `generator/coachTransfers.ts`, `test/czskCoaches.test.ts`, `assets/cd-y-coach/`, `assets/zsr-coach/`, `assets/uic-z-coach/`
 **See also** - [cd-green-white.md](cd-green-white.md) (the green and white coaches, the blue Bee 001), [csd-coaches.md](csd-coaches.md) (the shared `Coach` builder, coordinates, comparison method), [parameters.md](parameters.md), [vehicles.md](vehicles.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -13,10 +13,10 @@ change the body as well as the paint (as on the green and white coach).
 
 | design | `variant` | vlakosimdb | body | triangles |
 |---|---|---|---|---|
-| `veh-cd-y-coach` "CD Y Coach" | `bcc` (default) | cd_bcc | Y 24.5 m, 4.2 m roof | about 6,000 |
-| | `beer` | cd_beer | Y 24.5 m | about 6,300 |
-| | `bnb` | cd_bnb | Y plan, 4.0 m roof | about 6,100 |
-| | `wrrm` | cd_wrrm | 26.4 m (the BDmeer body) | about 6,300 |
+| `veh-cd-y-coach` "CD Y Coach" | `bcc` (default) | cd_bcc | Y 24.5 m, 4.2 m roof | about 15,600 |
+| | `beer` | cd_beer | Y 24.5 m | about 15,600 |
+| | `bnb` | cd_bnb | Y plan, 4.0 m roof | about 15,300 |
+| | `wrrm` | cd_wrrm | 26.4 m (the BDmeer body) | about 14,200 |
 | `veh-zsr-coach` "ZSR Coach" | `a`, `ab` | zsr_a, zsr_ab | Y 24.5 m | about 5,800 |
 | | `b` (default), `bh` | zsr_b, zsr_bh | Y 24.5 m | about 5,900 |
 | | `bds` | zsr_bds | Y with the lookout bay | about 6,000 |
@@ -131,6 +131,15 @@ coach keeps its own builder (its GLBs are unchanged). A `LiveryCoachSpec` names:
   coach, [regiojet-astra-coach.md](regiojet-astra-coach.md)); omitted, the kit's coil-spring
   bogie (2.5 m wheelbase, 0.9 m wheels) that every coach here keeps.
 
+The CD Y coach keeps its `LiveryCoachSpec` (its distant model reads it) but draws
+itself with `buildYCoach(spec, details)` (`cdYCoachBody.ts`): the rounded end rim,
+rubber gangway rollers and bridge plate, double end door, tail lamps, plate buffers
+and hoses; sunken windows in rounded alloy frames with curtains; the body's foot cut
+higher over the hanging steps; Goerlitz V bogies; torpedo ventilators, louvres and
+the dining car's cowls. `YDetails` holds what differs by variant
+([recognisable-trains.md](recognisable-trains.md#cd-y-coach)). The other coaches do
+not use it.
+
 `cdCoachLogo` draws CD's current logo on a coach side: the emblem with the "Ceske
 drahy" wordmark after it as the reader sees it (cap height 0.32 of the emblem's,
 as the railcars' `cdSideLogo`); the green and white coach's `livery=cdBlue` uses it
@@ -157,9 +166,10 @@ from 3.2 m down to 0.5 m as on the BMPs.
 - The DB and OBB numbers, the "Bordrestaurant" and operator lettering and the
   OBB pictograms' detail are not modelled beyond flat patches; the OBB mark is
   a simplified shape.
-- The Beer's dark blue and red roof ends, small inscriptions, the WRRm's
-  window visors and the railways' lettering are not modelled; the WRRm service
-  door is seams only.
+- Small inscriptions, the WRRm's window visors and the railways' lettering are not
+  modelled; the WRRm service door is seams only.
+- The CD Y coach follows its photographs over the BMPs at the gangway (wider and
+  higher; tolerance 3 px in B01 and F01) and in the WRRm's net curtains.
 - Photos show later liveries of the same bodies for most types (the DB ones
   show the BMPs' white and red); the paint follows the native BMPs
   (assets/*/PHOTOS.md).
@@ -179,10 +189,10 @@ in each folder; the DB and OBB ones `COMPARISON-db-bmpz.md` and so on):
 
 | Vehicle | Boxes | MAE (pp) | Vehicle | Boxes | MAE (pp) |
 |---|---:|---:|---|---:|---:|
-| cd_bcc | 52 | 0.251 | zsr_bds | 56 | 0.200 |
-| cd_beer | 52 | 0.251 | zsr_bdmeer | 52 | 0.218 |
-| cd_bnb | 52 | 0.257 | zsr_wrrm | 42 | 0.270 |
-| cd_wrrm | 42 | 0.286 | zsr_apee | 50 | 0.241 |
+| cd_bcc | 52 | 0.669 | zsr_bds | 56 | 0.200 |
+| cd_beer | 52 | 0.669 | zsr_bdmeer | 52 | 0.218 |
+| cd_bnb | 52 | 0.665 | zsr_wrrm | 42 | 0.270 |
+| cd_wrrm | 42 | 0.778 | zsr_apee | 50 | 0.241 |
 | zsr_a | 50 | 0.221 | cd_ampz | 54 | 0.235 |
 | zsr_ab | 50 | 0.221 | cd_bmz | 54 | 0.235 |
 | zsr_b | 52 | 0.213 | cd_wrrmz | 43 | 0.295 |
@@ -191,13 +201,14 @@ in each folder; the DB and OBB ones `COMPARISON-db-bmpz.md` and so on):
 | db_ic_bmpz | 54 | 0.213 | obb_bmpz | 54 | 0.235 |
 | db_ic_wrmz | 47 | 0.247 | obb_wrmz | 45 | 0.256 |
 
-The geometry was authored from the same boxes (baseline = final); the largest
+The geometry was authored from the same boxes (baseline = final, but for the four CD Y coaches, whose ends were redrawn from photographs); the largest
 residuals are the buffer heads (1.75 m kept), the two-pixel lamps and the
 emblems drawn in their own proportions. Regenerate with
 `pnpm exec tsx generator/csdCoachReport.ts cd_bcc zsr_a cd_ampz db_ic_bmpz ...`.
 
 ## Tests
 
+`test/face-cd-y-coach.test.ts` holds the CD Y coach's recognisable features, budget, overlaps and holes.
 `test/czskCoaches.test.ts`: registration (family, catalog, references), the
 parameter contract and defaults, every combination inside the envelope and budget,
 every transfer within its landmark tolerances, the XML length, roof height and
