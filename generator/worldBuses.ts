@@ -11,6 +11,8 @@ import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type BusKind, type WorldBusSpec } from "./worldBusKit.ts";
 import { SKYLINER_DOOR, SKYLINER_FACES, skyliner } from "./neoplanSkyliner.ts";
 import { ikarus200, LIVERY_260, LIVERY_280, SIDE_260, SIDE_280 } from "./ikarus200.ts";
+import { enviro400Shape } from "./enviro400.ts";
+import { o305Spec } from "./mbO305.ts";
 import { LIVERY_SKODA_TR, SKODA_14TR, SKODA_15TR, skodaTr } from "./skodaTr.ts";
 import { BUS_CATALOG } from "./buses.ts";
 
@@ -175,18 +177,7 @@ export const ENVIRO400_PARAMS: readonly ParamSpec[] = [{
 }];
 
 export function enviro400Spec(params?: ParamValues): WorldBusSpec {
-  const p = resolveParams(ENVIRO400_PARAMS, params);
-  const stage = p.livery === "stagecoach";
-  return { ...doubleDeck({
-    length: 10.8, height: 4.3,
-    axles: [{ at: 2.5 }, { at: 7.85, drive: true }],
-    doors: [[0.3, 1.45], [4.2, 5.4]],
-    livery: stage ? { body: "#f4f4f1", band: "#15181c", blue: "#1d4f9c", orange: "#f08a1c", red: "#d22630" } : { body: LONDON_RED, band: "#15181c" },
-    ...(stage ? { paint: [
-      [-1, 10.55, 1.01, 2.16, "band"], [-1, 10.55, 2.56, 4.2, "band"],
-      [7.6, 11.8, 0.3, 0.7, "blue"], [8.6, 11.8, 0.7, 0.85, "orange"], [9.4, 11.8, 0.85, 0.98, "red"],
-    ] as const } : {}),
-  }), detail: true, extras: refined.enviro400 };
+  return enviro400Shape(resolveParams(ENVIRO400_PARAMS, params).livery as "londonRed" | "stagecoach");
 }
 
 export const ENVIRO500_PARAMS: readonly ParamSpec[] = [{
@@ -238,17 +229,6 @@ export function leylandNationalSpec(): WorldBusSpec {
     mirrors: "none", displays: false, detail: true, extras: refined.leylandNational,
     faces: { front: refined.leylandNationalFront, rear: refined.leylandNationalRear },
   };
-}
-
-export function o305Spec(): WorldBusSpec {
-  return { ...highFloor({
-    length: 11.0, height: 2.94,
-    axles: [{ at: 2.6 }, { at: 8.2, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [9.05, 10.25]],
-    // ivory with a red skirt and roof edge (the photographs)
-    livery: { body: "#efe6c8", rub: "#4a4a48", red: "#8f1d22" },
-    paint: [[-1, 12, 0.35, 0.86, "red"], [-1, 12, 2.68, 2.94, "red"]],
-  }), finish: { badge: { y: 1.04, r: 0.085, star: true } }, detail: true, extras: refined.o305 };
 }
 
 export const O405_PARAMS: readonly ParamSpec[] = [{
