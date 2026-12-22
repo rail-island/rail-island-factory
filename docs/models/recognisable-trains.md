@@ -215,7 +215,27 @@ Not redrawn yet.
 
 ## gwr-castle
 
-Not redrawn yet.
+4079 Pendennis Castle as preserved (`generator/gwrCastle.ts`), after five photographs in `assets/gwr-castle/`.
+
+- **Front.** The tall chimney with its copper cap (3.995 m) over a black smokebox; the dished door 1.47 m across in
+  its ring, two bright strap hinges on the viewer's right and the two handles; the handrail arched over the door. The
+  platform drops in a curve from 1.69 to 1.21 m round the inside cylinders' casing and its two round covers. Red beam
+  with "4079" in shaded yellow on the viewer's right of the hook, bright buffers, red lamps, vacuum hose, guard irons.
+- **Side.** No dome: the brass safety valve bonnet at 6.42 m with the top feed behind it. The barrel tapers from 0.81
+  to 0.95 m radius into the square-shouldered Belpaire firebox. Steam pipes curve from the smokebox to outside
+  cylinders in a flat-sided, lined black box over the bogie's rear wheels; outside there are only the rods, crosshead
+  and slide bars (the valve gear is inside). Three green splashers beaded in brass, the curved PENDENNIS CASTLE plate
+  over the middle one. The cab has one window, a cut-away rear edge and the brass-rimmed number plate.
+- **Tender.** Three axles in outside frames with springs and axle boxes, a flared top stepped down at the rear, GREAT
+  WESTERN in shaded yellow either side of the two shields, the lined rear panel with its steps and lamps.
+- **Roof.** Arched cab roof with a ventilator, two brass whistles, the lined boiler bands; coal and filler on the tender.
+- **Rear.** The open cab with the backhead's gauges, regulator, pipes and firehole; the tender's red beam.
+
+Measured: 19.86 m over the buffers (engine 12.42 m), wheels at 1.48, 3.61, 5.29, 7.42 and 9.79 m from the front, the
+cab 10.47 - 12.09 m. Brunswick green `#38512a`, black, orange lining.
+Known differences: rivets, sanding gear, injectors and brake rigging are left out; the letters are straight strokes with
+slab serifs, the shields plain; tyres are lighter than in the photographs; the firebox radii and the backhead's
+layout are estimated, no drawing was used.
 
 ## br-class-378
 
