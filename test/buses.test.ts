@@ -334,7 +334,7 @@ describe("the bus bodies", () => {
     const nodes = walk(m.sourceTree(b.id, b.label).root);
     // a section's leaves but the turntable, which turns under the bellows about the hinge
     const span = (i: number): [number, number] => {
-      const leaves = walk(nodes.find((n) => n.id === rig.sections![i]!.node)!).filter((n) => isLeaf(n) && !/turntable/.test(n.id));
+      const leaves = walk(nodes.find((n) => n.id === rig.sections![i]!.node)!).filter((n) => isLeaf(n) && n.min && !/turntable/.test(n.id));
       return [Math.min(...leaves.map((l) => l.min![0])), Math.max(...leaves.map((l) => l.max![0]))];
     };
     rig.joints!.forEach((j) => {
