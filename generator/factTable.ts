@@ -1239,7 +1239,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
     blurb: "Semi-high-speed regional trains of the National Capital Region Transport Corporation, designed by Alstom in Hyderabad and built at Savli in Gujarat. They serve the Delhi-Meerut corridor, India's first regional rapid rail line, with a design speed of 180 km/h.",
   },
   "proc-vehicle-neoplan-cityliner": { country: "de", maker: "Neoplan", year: 1971, approx: true },
-  "proc-vehicle-neoplan-skyliner": { country: "de", maker: "Neoplan", year: 2004,
+  "proc-vehicle-neoplan-skyliner": { country: "de", maker: "Neoplan", year: 2010,
     blurb: "The Neoplan Skyliner is a multi-axle double-deck luxury touring coach from the German maker Neoplan, grown from Konrad Auwarter's 1960s double-deck bus design. It gave the Neoplan brand its distinctive image across Europe and was also built in the United States as the AN122/3.",
   },
   "proc-vehicle-new-flyer-xcelsior": { country: "ca", maker: "New Flyer", year: 2008, approx: true },
