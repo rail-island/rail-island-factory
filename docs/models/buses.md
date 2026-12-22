@@ -1,7 +1,7 @@
 # Buses
 
 **Covers** - the buses transferred from vlakosimdb's `db/motocar`: the two parametric Karosa families (short and articulated), the Karosa-Renault City Bus 12M and 18M, the Mercedes-Benz Citaro (two liveries) and O 345 G, the Solaris Urbino 15 and Bus 1; how a bus is built (the clipped shell, the fittings, the detail, the assembly into parts), where every measure comes from, and the tests.
-**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
+**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/citybus.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
 **See also** - [world-buses.md](world-buses.md) (the world buses on the same builder), [vehicle-rig.md](vehicle-rig.md) (steered wheels, sections, the joint), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -19,8 +19,8 @@ cabin adds 370-620 within the interiors' own cap ([interiors.md](interiors.md)).
 |---|---|---|---|---|
 | `veh-karosa-short` | Karosa Short | `variant`: `b731` (default), `b732`, `c734`, `lc735`, `b931`, `b931e`, `b951e` = `bus_kar_*` | 700 series 10.975 m, 900 series 11.345 m, B 951 11.32 m | 9,000-9,400 |
 | `veh-karosa-long` | Karosa Long | `variant`: `b741` (default), `b941`, `b941e`, `b961` | articulated, 17.355 / 17.615 / 17.59 m | 13,200-13,800 |
-| `veh-karosa-renault-citybus-12m` | Karosa Renault City Bus 12M | `bus_karrencity12m` | low floor, 11.99 m | 6,300 |
-| `veh-karosa-renault-citybus-18m` | Karosa Renault City Bus 18M | `bus_karrencity18m` | articulated low floor, 17.80 m | 9,800 |
+| `veh-karosa-renault-citybus-12m` | Karosa Renault City Bus 12M | `bus_karrencity12m` | low floor, 11.99 m | 9,650 |
+| `veh-karosa-renault-citybus-18m` | Karosa Renault City Bus 18M | `bus_karrencity18m` | articulated low floor, 17.80 m | 14,050 |
 | `veh-mb-citaro` | Mercedes-Benz Citaro | `bus_mb_citaro` | O 530, 11.95 m, white and teal | 6,450 |
 | `veh-mb-citaro-blue` | Mercedes-Benz Citaro (blue) | `bus_mb_citarob` | the same bus in dark blue | 6,450 |
 | `veh-mb-o345-g` | Mercedes-Benz O 345 G | `bus_mb_o345` | articulated, 17.94 m, 2-2-2-2 doors | 9,850 |
@@ -174,14 +174,9 @@ runs, axles, and a `details` callback for the nose, the tail and the roof.
   air-conditioning pod. The ends are curved faces of `karosaFaces.ts` (bus-faces.md).
   All Karosas have the engine's grille low on the right of the tail, between the
   last door and the tail (0.6 m long behind a short three-door Karosa's rear door).
-- **City Bus 12M / 18M** (photographs): a black band from the deep bonded windows to
-  the roof's edge, a white belt, a red skirt under a black line; a raked windscreen
-  under a destination box proud of the roof and two long wipers; twin round headlamps
-  in dark clusters in the red lower front, the Renault diamond between them, the
-  Karosa name, black bumper corners; big louvred grilles on the rear corners and on
-  the engine flap, the Renault and Karosa names under the rear window, the flap's
-  latches, red and reversing lamps in the black band, a black bumper with reflectors. The 18M's joint ends
-  ramp up on the roof, as the XML's `roof2` outlines and the photographs show.
+- **City Bus 12M / 18M** (photographs, `generator/citybus.ts`): curved ends of their own with the
+  black destination hood, the three-part bumper and the white corner modules; the 18M's white
+  hood rises over the front section to the joint ([recognisable-buses.md](recognisable-buses.md)).
 - **Citaro**: an upright box, its front corners curving round wide (0.42 m along the side,
   0.26 m across) with the windscreen and the lamp clusters wrapped round them, a black glazing band ending short of the white tail
   (which carries the rear window and the engine grille), the destination display in a

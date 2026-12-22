@@ -9,6 +9,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
 import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
+import * as citelis from "./irisbusCitelis.ts";
 import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
@@ -238,8 +239,8 @@ export function citeaSpec(p?: ParamValues): WorldBusSpec {
 
 /**
  * The Irisbus Citelis (assets/irisbus-citelis/): the 12M and the articulated 18M, each
- * with the diesel engine or on CNG, its gas tanks under a long fairing on the roof
- * (a CNG label on the tail). DPO Ostrava's white, blue and yellow (the photographs of
+ * with the diesel engine or on CNG, its gas tanks under a long hood on the roof
+ * (irisbusCitelis.ts). DPO Ostrava's white, blue and yellow (the photographs of
  * its CNG fleet), RATP's and ATM Milano's.
  */
 export const CITELIS_PARAMS: readonly ParamSpec[] = [
@@ -260,34 +261,25 @@ export function citelisSpec(p?: ParamValues): WorldBusSpec {
   }, p);
   // 11.99 m, 2.71 + 6.12 m; the 18M 17.83 m, 2.71 + 5.355 + 6.575 m (the City Bus's figures, approx.)
   const length = long ? 17.83 : 11.99;
-  const L = length + 1;
   const base = lowFloor({
     length, width: 2.5, height: 3.0,
     axles: long ? [{ at: 2.71 }, { at: 8.065 }, { at: 14.64, drive: true }] : [{ at: 2.71 }, { at: 8.83, drive: true }],
-    doors: long ? [[0.25, 1.55], [5.2, 6.5], [10.25, 11.55], [15.65, 16.95]] : [[0.25, 1.55], [5.25, 6.55], [9.85, 11.15]],
-    ...(long ? { bodies: twoBodies(length, 9.55) } : {}),
-    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2", housing: "#b9bec4" }, rake: 0.2,
-    // (photographs) the skirt up to 0.84 m on the sides, the stripe over it, white up to
-    // the windows' sills at 1.3 m; across the nose the skirt dips to 0.62 m under the lamps
-    paint: [
-      [-1, L, 0.27, 0.62, "skirt"],
-      [0.3, L, 0.62, 0.84, "skirt"],
-      [0.3, L, 0.84, 0.9, "stripe"],
-      [-1, 0.3, 0.62, 0.68, "stripe"],
-      [0.3, length - 0.2, 1.24, 2.81, "band"],
-      [-1, 0.3, 1.06, 2.81, "band"],
-      [-1, length - 0.2, 2.81, 2.9, "edge"],
-    ],
+    doors: citelis.CITELIS_DOORS(long),
+    ...(long ? { bodies: citelis.CITELIS_BODIES } : {}),
+    livery: { ...l, black: "#1c1e20", housing: "#b9bec4", gutter: "#a9adb0", ventBar: "#4b5056", seam: "#8d9193" },
+    paint: citelis.CITELIS_PAINT(length),
   });
+  // its own ends, windows and roof (irisbusCitelis.ts)
   return {
-    ...base,
-    pane: { ...base.pane, glass: [1.3, base.eave - 0.12] },
-    screen: { ...base.screen, y0: 1.12 },
-    lamps: { kind: "corner", y0: 0.56, y1: 0.96, w: 0.5 },
-    grille: [0.99, 1.03, 0.42],
-    finish: { bumper: false, badge: { y: 0.6, r: 0.07 }, wipers: [[-1.0, 1.02, 6], [0.04, 1.02, 6]] },
-    detail: true,
-    extras: (c, s) => refined.citelis(c, s, { long, cng }),
+    ...base, belt: 1.25, tumble: 0.05,
+    pane: citelis.CITELIS_PANE, windows: [],
+    door: { ...base.door, top: citelis.CITELIS_DOOR_TOP, panes: [[0.42, citelis.CITELIS_DOOR_TOP - 0.06]] },
+    // the distant model's ends
+    front: { from: 1.2, rake: 0.1, chamfer: [0.26, 0.25] }, rear: { from: 2.2, rake: 0.16, chamfer: [0.24, 0.2] },
+    screen: { y0: 1.27, y1: 2.44, half: 1.12 }, back: { window: [2.28, 2.84, 0.92], lamps: 0.7 },
+    faces: { front: citelis.CITELIS_FRONT, rear: citelis.CITELIS_REAR },
+    mirrors: "none", displays: false, detail: true,
+    extras: (c, s) => citelis.citelisExtras(c, s, { long, cng }),
   };
 }
 

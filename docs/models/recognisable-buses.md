@@ -69,7 +69,18 @@ bumper and strips), BKV Budapest's blue and grey.
 
 ## irisbus-citelis
 
-Not redrawn yet.
+The Citybus's successor on the same body (`generator/irisbusCitelis.ts`, its side's helpers in `citybus.ts`). DPO is
+Ostrava's No. 7015 (white, blue skirt and roof edge, yellow stripe).
+
+- **Front**: one black field from 1.20 m to the roof's edge, the display inside it; silver leaf-shaped lamp housings
+  climbing the corners from 0.63 to 1.15 m, each with three round lenses; a thin slot under the screen, round fog
+  lamps, the ring badge on the bumper. No hood, no black bumper bars: that is the Citybus.
+- **Side**: the Citybus's posts and doors, but deep sliding vents over a rail at 2.02 m, a silver gutter, the roof edge's
+  colour down the tail's corners, twelve slanted louvres on the driver's side of the tail and slots behind its rear wheel.
+- **Tail**: a black window up into the roof between coloured corners, two slots in the flap, three round lamps a side.
+- **Roof**: the air conditioner; on CNG a ramp and the tanks' hood to 3.32 m (5.4 to 11 m, on the 18M 4.6 to 8.9 m).
+- **Differs**: No. 7015 is a diesel, the default is CNG; no fleet number or operator's name; the 18M's fourth door is
+  placed as the Citybus 18M's; RATP's and ATM's colours are the earlier approximations.
 
 ## karosa-long
 
@@ -86,11 +97,28 @@ are those of the short bus's series (below), measured at 150-315 px/m.
 
 ## karosa-renault-citybus-12m
 
-Not redrawn yet.
+The Prague-built Renault Agora (`generator/citybus.ts`): Prague's No. 3223, white over red with a black window band.
+
+- **Front**: a black destination hood standing proud of the screen's head like a cube; a bowed, raked screen (1.30 to
+  2.40 m) round the corners, its black sill dipping between the wipers; clear lamps in a red bumper of three parts,
+  black bars round its corners; the Renault diamond, the operator's mark, KAROSA.
+- **Side** (projective fits over the axles of Nos. 3223 and 3261): doors at 0.42, 5.04 and 9.7 m, seven windows on the
+  driver's side with thin vents over 2.27 m, a white roof rail, white corner modules 0.8 m long with a rising crease.
+- **Tail**: a full-width curved window into the roof, three louvres on the door side, two grooves round the corner, a
+  black lamp band round both corners, a red bumper.
+- **Differs**: lettering is plain; the window line is level, as on the Prague buses, with no dropped front window.
 
 ## karosa-renault-citybus-18m
 
-Not redrawn yet.
+The 12M's ends and paint as Prague's No. 6519 (`generator/citybus.ts`), of the Irisbus years: the ring badge, IRISBUS
+on the rear window, a white plate.
+
+- **Side** (fit over No. 6515's and 6519's axles): windows 2.03 to 8.85 m and 10.87 to 16.75 m, black bellows from 8.95
+  to 10.72 m, louvres right down the tail's corner on the driver's side.
+- **Roof**: a rounded air conditioner behind the hood; a white hood rising from 6 m to 3.185 m at 8 m and ending in a
+  lip over the joint, on the front section only.
+- **Differs**: the door side's windows and last two doors are laid out from the published door count and an oblique
+  photograph; its tail corner is the 12M's; no square rear photograph was found.
 
 ## karosa-short
 

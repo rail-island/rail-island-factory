@@ -1,7 +1,7 @@
 # World buses 2
 
 **Covers** - the buses from around the world of the later batches, 75 of the list's 100 (European city buses, coaches and double-deckers; bonneted buses, school buses, minibuses and van-based buses; BRT and double-articulated buses; Asian, African, Latin American and Oceanian types; the Havana camello): the kit's additions (the bonnet, the half cab, the raised deck, the minibus shape, three bodies), the camello's tractor and semi-trailer, parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/worldBusKit.ts` (`Bonnet`, `Deck`, `bonnet`, `deck`, `sectionOf`, `fenderRadius`), `generator/worldBuses.ts` (the four shapes, `worldBusDesign`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldBuses2.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/worldBuses2.ts`, `generator/irisbusCitelis.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/worldBusKit.ts` (`Bonnet`, `Deck`, `bonnet`, `deck`, `sectionOf`, `fenderRadius`), `generator/worldBuses.ts` (the four shapes, `worldBusDesign`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldBuses2.test.ts`, `test/worldFleet.test.ts`
 **See also** - [world-buses.md](world-buses.md) (the first batch, the kit and its four shapes), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [buses.md](buses.md) (the shell builder), [vehicle-rig.md](vehicle-rig.md), [doors.md](doors.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md)
 
 ## The designs
@@ -32,7 +32,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-van-hool-a330` | Van Hool A330 | city | 11.97 x 2.5 x 3.05 | 2.65 / 8.55 | 3 | 1995 / 100 | 2,968 |
 | `veh-van-hool-astromega` | Van Hool TX Astromega | double | 13.88 x 2.55 x 4 | 2.85 / 9.4 / 10.75 | 2 | 2010 / 80 | 3,699 |
 | `veh-vdl-citea` | VDL Citea | city | 12 x 2.55 x 3 | 2.7 / 8.65 | 3 | 2009 / 95 | 2,956 |
-| `veh-irisbus-citelis` | Irisbus Citelis (draft) | city; 18M articulated | 11.99 x 2.5 x 3 (CNG 3.32); 17.83 | 2.71 / 8.83; 2.71 / 8.065 / 14.64 | 3; 4 | 2005 / 100; 150 | 6,400-6,950; 9,800-10,300 |
+| `veh-irisbus-citelis` | Irisbus Citelis | city; 18M articulated | 11.99 x 2.5 x 3 (CNG 3.32); 17.83 | 2.71 / 8.83; 2.71 / 8.065 / 14.64 | 3; 4 | 2005 / 100; 150 | 9,300-9,400; 13,150-13,300 |
 | `veh-heuliez-gx337` | Heuliez GX 337 | city | 12.06 x 2.55 x 3.1 | 2.7 / 8.7 | 3 | 2013 / 100 | 2,944 |
 | `veh-renault-pr100` | Renault PR100 | city | 11.4 x 2.5 x 2.92 | 2.5 / 8.2 | 3 | 1971 / 100 | 3,048 |
 | `veh-iveco-crossway` | Iveco Crossway | city | 12.1 x 2.55 x 3.18 | 2.7 / 8.75 | 2 | 2006 / 60 | 2,676 |
@@ -117,16 +117,13 @@ the geometry, and each non-default value is an OpenTTD preset - except the Irisb
 the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel` and the Irisbus
 Crossway LE's `version` (below).
 
-- **Irisbus Citelis** (a workshop draft): `length` (title "Length") `12` ("12M", 11.99 m, three
+- **Irisbus Citelis**: `length` (title "Length") `12` ("12M", 11.99 m, three
   doors) or `18` ("18M", 17.83 m, articulated with one joint behind the middle axle, four
   doors, `lodTriangles: 200`); `fuel` (title "Fuel") `cng` (default: the gas tanks under a long
-  rounded fairing on the roof from behind the air conditioner to the rear axle, on the 18M to
-  the joint, and the green CNG label on the tail) or `diesel` (the air conditioner's fairing
-  alone); `livery` `dpo` ("DPO Ostrava", default: white, a blue skirt dipping under the head
-  lamps, the yellow stripe, the black window band and a blue roof edge, from the photographs of
-  Ostrava's CNG fleet), `ratp`, `atm`. The 18M's game variant weighs 16.5 t at 228 kW. It is
-  refined (`detail`, `extras: citelis` in `worldBusRefined.ts`): silver lamp housings, gutters,
-  the fairings drawn as rounded sections ramped down at their ends.
+  hood on the roof, on the 18M ending at the joint, with a lower hood on the rear section) or
+  `diesel` (the air conditioner's hood alone); `livery` `dpo` ("DPO Ostrava", default: white, a blue skirt, the yellow stripe, the black window band and a blue roof edge, from the photograph of
+  Ostrava's No. 7015), `ratp`, `atm`. The 18M's game variant weighs 16.5 t at 228 kW. Its
+  ends, windows and roof are its own (`irisbusCitelis.ts`, [recognisable-buses.md](recognisable-buses.md)).
 
 - **SOR CN 12** (a player's request, confirmed 2026-12): SOR's low-entry bus: the low front saloon (floor 0.36 m,
   2.9 m high) and the raised rear over the engine (3.12 m), its roof stepping up in one

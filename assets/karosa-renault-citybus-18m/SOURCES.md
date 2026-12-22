@@ -1,6 +1,6 @@
 # Renault / Karosa / Irisbus Citybus 18M references
 
-Photographs for the articulated 18 m Citybus (generator/buses.ts). Not shipped with any model.
+Photographs for the articulated 18 m Citybus (generator/citybus.ts). Not shipped with any model.
 
 - `photo-citybus18m-side-left.jpg` - "Bus line 197 Irisbus Agora L - Citybus 18M.JPG" by Kevin.B,
   Wikimedia Commons, CC BY-SA 3.0,
@@ -18,6 +18,14 @@ Photographs for the articulated 18 m Citybus (generator/buses.ts). Not shipped w
   https://commons.wikimedia.org/wiki/File:Bus_line_253_Irisbus_Agora_L_-_Citybus_18M.JPG.
   Cropped. DPP No. 6519, front three-quarter from the left: front mask, destination display,
   headlamps and bumper, and both sections with the joint.
+
+## Further photographs
+
+Downloaded from Wikimedia Commons as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-praha-kobylisy-irisbus-citybus-kl-6525-zepredu.jpg` | Praha, Kobylisy, Irisbus Citybus KL 6525 zepředu.jpg | https://commons.wikimedia.org/wiki/File:Praha,_Kobylisy,_Irisbus_Citybus_KL_6525_zep%C5%99edu.jpg | Aktron | CC BY-SA 3.0 | front and left side: hood, windows, joint fairing |
 
 ## Dimensions
 
