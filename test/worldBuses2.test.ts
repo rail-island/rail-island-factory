@@ -56,7 +56,7 @@ describe("the later world buses", () => {
         const OUTSIDE = (t: Tri) => !fittings.includes(t.material) && !t.material.startsWith("lamp");
         const [x0, x1] = span(ts.filter(OUTSIDE), 0);
         expect(x1 - x0).toBeCloseTo(spec.length, 1);
-        const [z0, z1] = span(ts.filter((t) => t.material !== "frame" && t.material !== "glass" && t.material !== "rubber" && t.material !== "hub"), 2);
+        const [z0, z1] = span(ts.filter((t) => t.material !== "frame" && t.material !== "glass" && t.material !== "rubber" && t.material !== "hub" && t.material !== "mirrorRed"), 2);
         expect(z1 - z0).toBeLessThanOrEqual(spec.width + 0.06);
         expect(span(ts, 1)[0]).toBeCloseTo(0, 5);
         // the tyres at the axles, metres from the nose

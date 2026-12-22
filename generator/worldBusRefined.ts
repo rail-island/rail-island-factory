@@ -10,7 +10,7 @@
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { endLettering, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
+import { endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -32,36 +32,12 @@ function sidePoly(m: MeshBuilder, mat: string, f: BusFrame, sd: number, pts: Arr
   m.slab(mat, pts.map(([x, y]) => sidePoint(f, sd, x, y, proud)), [0, 0, -sd * (2 * proud + 0.02)]);
 }
 
-/** A roof hatch at each u: its frame on the roof and the lid on it (`lid` the roof's colour), `half` wide each way and `len` long. */
-function hatches(c: CityCtx, s: WorldBusSpec, us: readonly number[], lid = "pod", half = 0.42, len = 0.72): void {
-  for (const u of us) {
-    const [x0, x1] = [c.x(u + len / 2), c.x(u - len / 2)];
-    roofBox(c, "roof hatches", x0, x1, -half, half, s.height + 0.035, "frame", s.height - 0.06);
-    c.d.fit("roof hatches", (x0 + x1) / 2, () => block(c.m(), lid, x0 + 0.04, x1 - 0.04, s.height + 0.03, s.height + 0.065, -half + 0.04, half - 0.04));
-  }
-}
-
 /** A rain gutter along both sides of every body at height y, under the eave. */
 function gutters(c: CityCtx, s: WorldBusSpec, y: number): void {
   for (const [u0, u1] of bodiesOf(s)) {
     const [x0, x1] = [c.x(u1) + 0.15, c.x(u0) - 0.15 - (u0 === 0 ? s.front.rake + 0.25 : 0)];
     c.d.fit("gutters", (x0 + x1) / 2, () => {
       for (const sd of [-1, 1]) sideSlab(c.m(), "frame", c.frame, sd, x0, x1, y, y + 0.03, 0.026);
-    });
-  }
-}
-
-/** Hinged flaps on side `sd` (luggage bays, engine and service doors): a seam round each and a chrome handle. */
-function flaps(c: CityCtx, sd: number, runs: ReadonlyArray<readonly [number, number]>, y0: number, y1: number): void {
-  for (const [u0, u1] of runs) {
-    const [x0, x1] = [c.x(u1), c.x(u0)];
-    c.d.fit("flaps", (x0 + x1) / 2, () => {
-      const m = c.m();
-      for (const [a, b, ya, yb] of [[x0, x1, y0, y0 + 0.014], [x0, x1, y1 - 0.014, y1], [x0, x0 + 0.014, y0, y1], [x1 - 0.014, x1, y0, y1]] as const) {
-        sideSlab(m, "frame", c.frame, sd, a, b, ya, yb, 0.01);
-      }
-      const xm = (x0 + x1) / 2;
-      sideSlab(m, "chrome", c.frame, sd, xm - 0.09, xm + 0.09, y1 - 0.12, y1 - 0.09, 0.02);
     });
   }
 }
@@ -102,23 +78,6 @@ function platformPole(c: CityCtx, s: WorldBusSpec): void {
   const [d0, d1] = s.doors[s.doors.length - 1]!;
   const xp = c.x((d0 + d1) / 2);
   c.d.fit("platform pole", xp, () => c.m().rod("chrome", [xp, s.door.bottom + 0.02, c.hw - 0.05], [xp, s.door.top - 0.02, c.hw - 0.05], 0.022, 8));
-}
-
-/**
- * Wheel covers (spats) over the rear wheels' arches, both sides: a panel on the shell
- * from below the tyre's middle up over the arch, its back 5 mm into the shell, clear
- * of the tyres and hub caps behind it. The steered wheels stay open.
- */
-function spats(c: CityCtx, s: WorldBusSpec, mat: string): void {
-  const r = s.wheelRadius;
-  const half = r + 0.12 + 0.07;
-  const top = Math.max(r * 2.17, s.floor + 0.35) + 0.07;
-  for (const a of s.axles.slice(1)) {
-    const x = c.x(a.at);
-    c.d.fit("wheel covers", x, () => {
-      for (const sd of [-1, 1]) sideSlab(c.m(), mat, c.frame, sd, x - half, x + half, 0.4, top, 0.024, 0.005);
-    });
-  }
 }
 
 /** A ring of n points round (z, y) on an end, for an outline. */
@@ -416,38 +375,6 @@ export const routemaster: Extras = (c, s) => {
 };
 
 /**
- * Van Hool Exqui.City: the tram's look - the roof fairings ramped down at their
- * ends, a light strip across the nose, the rear wheels behind covers, the
- * driver's door on the left, a chin spoiler in the skirt's colour (and, in its
- * spec, the nose's plan rounded wide).
- */
-export const exquiCity: Extras = (c, s) => {
-  for (const [u0, u1, half, top, mat] of s.roof ?? []) {
-    // a ramp ahead of and behind each fairing, from the roof up to its top
-    for (const [u, dir] of [[u0, 1], [u1, -1]] as const) {
-      const xe = c.x(u);
-      const xr = xe + dir * 0.7;
-      c.d.roofItem(Math.min(xe, xr), Math.max(xe, xr), -half, half, s.height - 0.08, top, mat);
-      c.d.fit("fairing ramps", xe, () => {
-        const prof: Ring = dir > 0 ? [[xe - 0.02, s.height - 0.08], [xr, s.height - 0.08], [xe - 0.02, top]] : [[xr, s.height - 0.08], [xe + 0.02, s.height - 0.08], [xe + 0.02, top]];
-        c.m().sweep(mat, "z", prof, -half + 0.05, prof, half - 0.05);
-      });
-    }
-  }
-  c.d.fit("light strip", c.nose, () => {
-    const m = c.m();
-    endSlab(m, "frame", c.frame, 1, -c.hw + 0.25, c.hw - 0.25, 1.0, 1.08, 0.01);
-    endSlab(m, "lampHead", c.frame, 1, -c.hw + 0.3, c.hw - 0.3, 1.02, 1.06, 0.018);
-    endSlab(m, "skirt", c.frame, 1, -c.hw + 0.05, c.hw - 0.05, s.floor + 0.02, s.floor + 0.09, 0.024);
-  });
-  spats(c, s, "body");
-  // the driver's door on the left, ahead of the front axle
-  flaps(c, -1, [[0.75, 1.55]], 0.4, s.eave - 0.3);
-  c.d.fit("driver's window", c.x(1.15), () => sideSlab(c.m(), "glassDark", c.frame, -1, c.x(1.5), c.x(0.8), 1.3, s.eave - 0.4, 0.03));
-  gutters(c, s, s.eave - 0.06);
-};
-
-/**
  * Skoda 706 RTO (its ends: worldBusRto.ts): the chrome mouldings over the solebar and under
  * the windows, the vents in every other window, the pale lips of the wheel arches, the oval
  * indicators on the sides, the white roof rack between two long roof hatches, the mirrors.
@@ -512,27 +439,6 @@ export const rto: Extras = (c, s) => {
     for (const x of [x0, x1]) m.rod("cream", [x, yb, -zr], [x, yb, zr], 0.016, 4);
   });
   stalkMirrors(c, { back: 0.5, y: 1.66, head: 2.08, w: 0.15, h: 0.3, mat: "frame" });
-};
-
-/**
- * Curitiba's bi-articulated bus: the boarding flaps folded under each door's sill
- * (they bridge the gap to the tube stations' floor), the three sections' roof air
- * conditioning, hatches and gutters.
- */
-export const biarticulado: Extras = (c, s) => {
-  const sill = s.door.bottom;
-  for (const [d0, d1] of s.doors) {
-    const [x0, x1] = [c.x(d1), c.x(d0)];
-    c.d.fit("boarding flaps", (x0 + x1) / 2, () => {
-      const m = c.m();
-      block(m, "frame", x0 + 0.08, x1 - 0.08, sill - 0.09, sill - 0.025, c.hw - 0.02, c.hw + 0.04);
-      block(m, "chrome", x0 + 0.1, x1 - 0.1, sill - 0.035, sill - 0.02, c.hw - 0.01, c.hw + 0.045);
-    });
-  }
-  for (const [u0, u1] of [[3.2, 6.2], [12.6, 15.6], [19.6, 22.6]] as const) roofBox(c, "roof", c.x(u1), c.x(u0), -0.85, 0.85, s.height + 0.24, "white", s.height - 0.08);
-  hatches(c, s, [7.6, 16.4, 23.6], "white");
-  gutters(c, s, s.eave - 0.24);
-  c.d.fit("nose name", c.nose, () => endLettering(c.m(), c.frame, 1, -0.32, 0.32, s.lamps.y1 + 0.24, 0.05, 0.02));
 };
 
 // ---------------------------------------------------------------------------

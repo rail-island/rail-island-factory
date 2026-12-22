@@ -142,6 +142,10 @@ export interface WorldBusSpec {
   faces?: { front?: BusFace; rear?: BusFace };
   /** False: no lit route displays in the windows (a bus of the blind and board age). */
   displays?: false;
+  /** An articulated bus's bellows where the kit's (the body's outline, gabled under the roof) is not its own. */
+  bellows?: NonNullable<CitySpec["bellows"]>;
+  /** A cover on each steered wheel (BusSpec.wheelCover). */
+  wheelCover?: CitySpec["wheelCover"];
   /** How far the sides lean in from the belt to the eave (default 2 cm), and the roof edge's radius (default 12 cm). */
   tumble?: number;
   roofEdge?: number;
@@ -180,13 +184,14 @@ export function worldCitySpec(s: WorldBusSpec): CitySpec {
     windows: s.windows.map(([a, b]) => [a, b]),
     arch: { half: r + 0.12, side: Math.max(r * 1.25, s.floor + 0.05), top: Math.max(r * 2.17, s.floor + 0.35) },
     tyres: tyres(hw),
-    ...(articulated ? { bellows: {
+    ...(articulated ? { bellows: s.bellows ?? {
       profile: [[-hw + 0.07, s.floor + 0.12], [hw - 0.07, s.floor + 0.12], [hw - 0.07, s.eave - 0.18], [hw - 0.2, s.eave + 0.04], [0, roof - 0.05], [-hw + 0.2, s.eave + 0.04], [-hw + 0.07, s.eave - 0.18]],
       folds: 9, depth: 0.05,
     } } : {}),
     maxSteerDeg: s.maxSteerDeg ?? (s.kind === "coach" ? 45 : 50),
     ...(articulated ? { maxBendDeg: s.maxBendDeg ?? 50 } : {}),
     ...(s.detail ? { detail: true } : {}),
+    ...(s.wheelCover ? { wheelCover: s.wheelCover } : {}),
     ...(s.displays === false ? { displays: false as const } : {}),
     ...(s.faces || s.bonnet?.own ? { cut: faceCuts(s) } : {}),
     details: (c) => details(c, s),

@@ -66,7 +66,18 @@ from projective fits over the upper windows' equal pitch (1.07 m) in two photogr
 
 ## curitiba-biarticulado
 
-Not redrawn yet.
+`generator/biarticulado.ts`; the CAIO body on Volvo's B12M, bus GD349 in the express lines' red. Measured
+at 130 px/m (front) and 158 to 167 px/m (rear).
+
+- **Front**: a windscreen from 1.36 to 2.68 m under a black hood with the destination in amber; a black grille
+  slot at 1 m between triangular lamp housings that rise outward; a slotted bumper; red mirrors on bent arms.
+- **Side**: the black field round the cab window, cut off on a slant; five double doors with their sill at
+  0.95 m on the right, narrow emergency doors on the left; round-cornered windows in black rubber;
+  grey bellows as tall as the body; low red vents along the red roof.
+- **Tail**: one wide window with rounded corners (2.05 to 3.03 m), the handle's bow under it, dark tapering lamp
+  housings at the corners, the plate in a recess, a stepped bumper.
+- **Differs**: only the fifth door's place is measured, the other four are inferred (people and the tube hide
+  them), like the right side's cab window; the crest is a plain shield.
 
 ## gm-scenicruiser
 
@@ -358,4 +369,15 @@ at 120 px/m, sides from Alba Iulia and Bratislava.
 
 ## van-hool-exquicity
 
-Not redrawn yet.
+`generator/exquiCity.ts`; the hybrid Exqui.City 18 as Belfast's Glider, purple, black and silver. Rear measured at
+240 px/m; the axles at 2.2, 9.0 and 15.3 m and the joint from the side-on photographs.
+
+- **Front**: a tram's nose raked 2.2 m from bumper to roof in one curve; a black screen field between silver lines
+  that arch back over the cab window; purple in the arch and behind the lamps; four round lamps in a column on each
+  corner, the ringed G, a bowed seam, a twin-arm wiper.
+- **Side**: covered wheels, the front covers turning with the wheels (`wheelCover`); black glazing between two
+  silver lines; the roof fairing flush with the sides, with grille panels, GLIDER and two slashes at the joint;
+  three double doors, none ahead of the front axle; light grey bellows up to the fairing's top.
+- **Tail**: a tall window narrowing downward between purple and silver stripes, G2 in its head, GLIDER over a
+  yellow plate and a red bar, four round lamps a corner.
+- **Differs**: the doors are on the right as the kit has them (Belfast's are on the left); no fleet numbers.

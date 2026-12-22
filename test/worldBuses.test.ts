@@ -51,8 +51,8 @@ describe("the world buses", () => {
         expect(m.triangleCount() - m.interiorTriangleCount()).toBeLessThanOrEqual(roadTriangleBudget(m.rig));
         expect(m.interiorTriangleCount()).toBeLessThanOrEqual(1_500);
         // the shell: as long as the bus, as wide, as high at its crown
-        // (a livery may paint the tail in a colour of its own)
-        const shell = ts.filter((t) => t.material === "body" || t.material === "tail");
+        // (a livery may paint the tail in a colour of its own; the Exqui.City's nose and tail are black, "gloss")
+        const shell = ts.filter((t) => t.material === "body" || t.material === "tail" || (spec.faces && t.material === "gloss"));
         const [x0, x1] = span(shell, 0);
         expect(x1 - x0).toBeCloseTo(spec.length, 1);
         const [z0, z1] = span(ts.filter((t) => t.material !== "frame" && t.material !== "glass"), 2);

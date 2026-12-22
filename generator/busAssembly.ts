@@ -69,6 +69,8 @@ export interface BusSpec {
    * on the same builder keep the plain wheels.
    */
   detail?: boolean;
+  /** A cover over each steered wheel (`s` +1 right), drawn in the wheel's own part so that it steers with it; none by default. */
+  wheelCover?: (m: MeshBuilder, s: number, x: number) => void;
   /** False: no lit route displays in the side and rear windows (a bus of the blind and board age, or a design drawing its own). */
   displays?: false;
   /** The end glass (`end` +1 the nose), where the rear route display goes (BusDraft.glaze). */
@@ -275,7 +277,10 @@ export function assembleBus(spec: BusSpec, bind?: (m: MeshBuilder) => void): Mes
       }
     });
     if (i === 0) {
-      wheelNodes = steeredWheels(m, node, steer.x, ay, (s, z0, z1) => wheel(steer.x, z0, z1, s, spinName(spec.axles.indexOf(steer), s)), spec.tyres.single);
+      wheelNodes = steeredWheels(m, node, steer.x, ay, (s, z0, z1) => {
+        wheel(steer.x, z0, z1, s, spinName(spec.axles.indexOf(steer), s));
+        spec.wheelCover?.(m, s, steer.x);
+      }, spec.tyres.single);
     }
   });
 

@@ -59,11 +59,11 @@ with two; [buses.md](buses.md)).
 | `veh-neoplan-skyliner` | 3,663 | 9,919 | curved ends of its own, the "sharp cut" glazing, the doors and the louvres (below) |
 | `veh-ikarus-280` | 4,498 | 13,722 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-skoda-15tr` | 4,520 | 14,186 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
-| `veh-van-hool-exquicity` | 4,346 | 10,470 | the roof fairings ramped at their ends, a light strip across the nose, the chin spoiler, the rear wheels behind covers, the nose's plan rounded wide (0.95 m along the side, 0.55 m across), the driver's door and window on the left |
+| `veh-van-hool-exquicity` | 4,346 | 14,897 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-blue-bird-vision` | 2,938 | 8,738 | a hood, ends and windows of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-gm-scenicruiser` | 3,686 | 9,997 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-skoda-706-rto` | 3,520 | 9,958 | curved ends of its own (`worldBusRto.ts`, below), rounded side windows with vents, chrome mouldings, pale arch lips, side indicators, the roof rack between two long hatches |
-| `veh-curitiba-biarticulado` | 5,797 | 13,240 | the boarding flaps folded under the doors' high sills (the tube stations), three air-conditioning units, hatches, gutters, the name on the nose |
+| `veh-curitiba-biarticulado` | 5,797 | 19,536 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-ikarus-260` | 3,118 | 9,948 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-leyland-national` | 3,088 | 9,663 | curved ends of its own (below), the louvred roof pod, the rail under the cove, riveted panel joints, hoppers, the driver's sliding window, the emergency door, stalk mirrors |
 | `veh-mb-o305` | 2,994 | 9,559 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |

@@ -10,6 +10,7 @@ import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, t
 import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type BusKind, type WorldBusSpec } from "./worldBusKit.ts";
 import { SKYLINER_DOOR, SKYLINER_FACES, skyliner } from "./neoplanSkyliner.ts";
+import { exquiCity18 } from "./exquiCity.ts";
 import { ikarus200, LIVERY_260, LIVERY_280, SIDE_260, SIDE_280 } from "./ikarus200.ts";
 import { enviro400Shape } from "./enviro400.ts";
 import { o305Spec } from "./mbO305.ts";
@@ -337,16 +338,7 @@ export function citywideSpec(): WorldBusSpec {
 }
 
 export function exquiCitySpec(): WorldBusSpec {
-  return { ...lowFloor({
-    length: 18.6, height: 3.05,
-    axles: [{ at: 3.3 }, { at: 9.0 }, { at: 15.3, drive: true }],
-    doors: [[0.9, 2.2], [4.8, 6.1], [11.4, 12.7], [16.2, 17.5]],
-    bodies: twoBodies(18.6, 10.4),
-    // Metz Mettis grey and lime (the photographs)
-    livery: { body: "#c9cdd1", skirt: "#8cc63f", band: "#15181c", pod: "#8cc63f" },
-    roof: [[3.0, 8.5, 1.0, 3.4, "pod"], [12.0, 17.0, 1.0, 3.4, "pod"]],
-    rake: 0.55,
-  }), front: { from: 1.0, rake: 0.55, chamfer: [0.95, 0.55] }, detail: true, extras: refined.exquiCity };
+  return exquiCity18(lowFloor({ length: 18.6, height: 3.05, axles: [], doors: [], livery: {}, bodies: twoBodies(18.6, 10.4) }));
 }
 
 export const IKARUS_PARAMS: readonly ParamSpec[] = [{

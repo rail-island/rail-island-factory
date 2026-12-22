@@ -89,7 +89,7 @@ Fourth batch, `worldBuses4.ts`:
 | `veh-proterra-catalyst` | Proterra Catalyst | city | 12.8 x 2.59 x 3.35 | 2.4 / 8.9 | 2 | 2014 / 77 | 2,808 |
 | `veh-marcopolo-paradiso-dd` | Marcopolo Paradiso G7 1800 DD | double | 15 x 2.6 x 4.1 | 2.75 / 10.3 / 11.7 | 2 | 2009 / 66 | 3,699 |
 | `veh-marcopolo-torino` | Marcopolo Torino | city | 12.5 x 2.5 x 3.2 | 2.4 / 8.4 | 3 | 2007 / 80 | 3,170 |
-| `veh-curitiba-biarticulado` | Curitiba Biarticulated Bus | city, double articulated | 25 x 2.6 x 3.3 | 2.6 / 8.4 / 15.2 / 22.4 | 4 | 1992 / 270 | 13,241 |
+| `veh-curitiba-biarticulado` | Curitiba Biarticulated Bus | city, double articulated | 25 x 2.6 x 3.3 | 2.6 / 8.8 / 15.3 / 22 | 5 | 1992 / 270 | 19,536 |
 | `veh-transmilenio` | TransMilenio Articulated | city, articulated | 18 x 2.6 x 3.3 | 2.7 / 9.2 / 15.4 | 4 | 2000 / 160 | 4,468 |
 | `veh-havana-camello` | Havana Camello | tractor and semi-trailer | 21.3 x 2.5 x 3.75 | 1.1 / 5.0 / 18.4 / 19.7 | 3 (shut) | 1995 / 300 | 2,480 |
 | `veh-hino-blue-ribbon` | Hino Blue Ribbon | city | 10.5 x 2.49 x 3.1 | 2.3 / 7.1 | 2 | 1982 / 77 | 2,952 |
