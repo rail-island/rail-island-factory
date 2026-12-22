@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
 **Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar (a draft), at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brHst.ts` (the InterCity 125), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/face-br-hst.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -11,7 +11,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 
 | id | title | kit | parameters | figures (game) |
 |---|---|---|---|---|
-| `proc-vehicle-br-hst` | InterCity 125 | series, diesel, Mk3 cars | `unit`, `cars` 3 - 8, `livery` (`swallow`, `blueGrey`) | power car 17.79 m, Mk3 23.0 m; 200 km/h |
+| `proc-vehicle-br-hst` | InterCity 125 | series, its own cab face and Mk3 cars (`brHst.ts`) | `unit`, `cars` 3 - 8, `livery` (`swallow`, `blueGrey`) | power car 17.79 m, Mk3 23.0 m; 200 km/h |
 | `proc-vehicle-br-ic225` | InterCity 225 | series, Mk4 cars | `unit`, `cars` 3 - 8, `livery` (`intercity`, `lner`) | the Class 91's end; 225 km/h |
 | `proc-vehicle-br-class-800` | Class 800 IET | series, its own cab face (`brClass800.ts`) | `unit`, `cars` 2 - 8, `livery` (`gwr`, `azuma`) | driving cars 25.85 m, intermediate 26.0 m, 2.7 m wide; 200 km/h |
 | `proc-vehicle-br-class-390` | Class 390 Pendolino | series, cab face (`brClass390.ts`) | `unit`, `cars` 2 - 8, `livery` (`virgin`, `avanti`) | tilting, 2.73 m wide; end car 24.8 m, middle 23.9 m; 225 km/h |
@@ -47,24 +47,14 @@ The catalog had no British train before; the archived webapp Eurostar is now the
   five-car unit, tip-ups included) and the 2,400 kW are shared evenly over the cars.
 
 - **Power cars.** The Eurostar's power cars are locomotives with a cab face (see "The Eurostar
-  e300" below). The HST's Class 43 is drawn as a locomotive: its long rounded wedge nose
-  (a broad superellipse plan, the chin bulging over the low valance, the bonnet sloping
-  up to the raked windscreen in its black surround, the cab roof rounding into the body
-  4.6 m behind the tip), bogies 10.29 m apart under the middle of the body, plain sides
-  with the cab door, the radiator grille and the van's door and window at the inner end
-  (photographs in `assets/br-hst/`). Across the front under the bonnet's edge it carries
-  the two twin-lamp clusters, each in one black surround (`lampPair`, drawn with
-  `crownDisc` on the steep front), and the black intake grille between them
-  (`noseGrille`). In the `swallow` livery the nose is yellow up to the windscreen; in
-  `blueGrey`, the original InterCity 125 scheme, the power car is painted apart from its
-  blue and grey Mk3s (the livery's `endBands`, `front`, `frontD` and `frontRoof`): the
-  whole nose yellow to 3.55 m behind the tip, the yellow carried back over the cab roof to
-  a slanted edge (the livery's `capSlope`: from 3.55 m at the yellow line up to 4.7 m at
-  the shoulder and 5.3 m on the crown, so the blue comes forward beside the windscreen),
-  the yellow along the lower side under rail blue, and on the blue, behind the cab door,
-  the white British Rail double arrow and "Inter-City 125" (the livery's `endLettering`,
-  in the stroke font). The small intake grille once drawn behind the cab door is gone:
-  the photographs show none there, the emblem stands in its place. The IC225's Class 91 is drawn as a locomotive: its
+  e300" below). The HST's Class 43 is its own module (`generator/brHst.ts`): a short
+  steep cab face on the series kit, the nose under it and every fitting drawn by the module,
+  bogies 10.29 m apart. Each livery is its own `ShinkansenSeries` (`hstSeries` picks it),
+  since the two are painted apart: `blueGrey`, the original InterCity 125 scheme, is blue
+  round the windscreen and cab with yellow only below the waist and on the cab's dome;
+  `swallow` has yellow on the nose's front alone. Its features and measurements are in
+  [recognisable-trains.md](recognisable-trains.md#br-hst), its tests in
+  `test/face-br-hst.test.ts`. The IC225's Class 91 is drawn as a locomotive: its
   short wedge No. 1 end with the yellow panel, lamps and grille on the front, buffers,
   bogies 10.5 m apart under the middle of the body, plain sides with the cab doors and
   four small windows (photographs in `assets/br-ic225/`). The driving van trailer is that
