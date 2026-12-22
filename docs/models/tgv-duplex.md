@@ -8,8 +8,8 @@
 
 | id | title | parameter | values (default first) | triangles |
 |---|---|---|---|---|
-| `veh-tgv-duplex` | TGV Duplex | `unit` | `powerCar`, `endTrailer`, `trailer`, `bar`, `train` | about 14,000 to 15,500 a power car, 5,400 to 6,900 a trailer |
-| | | `cars` (with `train` only) | `4` (default), `5` .. `8` | about 42,000 (4) to 62,000 (8) |
+| `veh-tgv-duplex` | TGV Duplex | `unit` | `powerCar`, `endTrailer`, `trailer`, `bar`, `train` | about 15,200 to 15,800 a power car, 5,400 to 6,900 a trailer |
+| | | `cars` (with `train` only) | `4` (default), `5` .. `8` | about 43,000 (4) to 63,000 (8) |
 | | | `livery` | `carmillon`, `original`, `inoui`, `ouigo` | |
 
 - `powerCar` - the power car (the default, the train's locomotive): the nose with
@@ -70,8 +70,10 @@ the eight-car train.
 ## Construction
 
 The first 6.25 m of the power car are one painted surface (`tgvDuplexFace.ts`, on
-`drawCabFace`): the centre line `NOSE_PROFILE`, a corner that is nearly a half circle
-in plan at the beak and tightens round the flat windscreen, and the livery as layers,
+`drawCabFace`): the centre line `NOSE_PROFILE` (the hatch from 0.58 to 1.57 m, upright
+in its middle, rounded over at the top and tucked in at the chin), a corner that is
+broad and round in plan at the beak and tightens round the flat windscreen, the flanks
+drawn in under the hatch (`NOSE_TUCK`), the plough 0.24 .. 0.6 m behind it, and the livery as layers,
 so that windscreen, lamp glasses, grille, side window and paint lie flush in it. The
 flank ends 2.5 m back at the leading bogie and runs on over it at 1.0 m; a plate and a
 wall close it from inside. Seams, lenses, slats, the wiper and the lettering are thin

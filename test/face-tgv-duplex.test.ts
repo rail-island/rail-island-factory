@@ -35,6 +35,23 @@ describe("the TGV Duplex's nose", () => {
     for (let i = 4; i < NOSE_PROFILE.length; i++) expect(NOSE_PROFILE[i]![1]).toBeGreaterThan(NOSE_PROFILE[i - 1]![1]);
   });
 
+  it("stands the coupler hatch up as a tall blunt bulge over a short plough, broad in plan", () => {
+    const skinAt = (y0: number, y1: number, z0: number, z1: number) =>
+      Math.max(...nose.filter((t) => ["blue", "white", "silver"].includes(t.material)).flatMap((t) => t.p).filter((q) => q[1] >= y0 && q[1] <= y1 && Math.abs(q[2]) >= z0 && Math.abs(q[2]) <= z1).map((q) => q[0]));
+    expect(NOSE_PROFILE[0]![0]).toBeLessThanOrEqual(0.6);
+    // half a metre of it is upright within 6 cm, and its top still stands within 30 cm of the tip
+    for (const [y, d] of NOSE_PROFILE) if (y >= 0.75 && y <= 1.25) expect(d).toBeLessThan(0.06);
+    expect(TIP - skinAt(1.4, 1.5, 0, 0.3)).toBeLessThan(0.3);
+    // tucked in under the chin
+    expect(TIP - skinAt(0.5, 0.6, 0, 0.3)).toBeGreaterThan(0.2);
+    // 0.7 m out from the centre it is still less than 0.4 m back
+    expect(TIP - skinAt(0.8, 1.2, 0.65, 0.8)).toBeLessThan(0.4);
+    // the plough shows no more than 0.4 m below it, behind it
+    const plough = triBounds(of(nose, "skirt", (q) => q[1]! < 0.55 && q[0]! > TIP - 2));
+    expect(plough.min[1]).toBeGreaterThan(0.2);
+    expect(plough.max[0]).toBeLessThan(TIP - 0.2);
+  });
+
   it("sets the lamps flush in slanting glasses either side of the grille, well under the windscreen", () => {
     const glass = triBounds(of(nose, "lampGlass"));
     const grille = triBounds(of(nose, "grille"));

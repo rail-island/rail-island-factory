@@ -20,22 +20,24 @@ import { strokeText, strokeWidth } from "./strokeFont.ts";
 
 /** Where the nose meets the body's constant section, the crown's height, the hatch's foot. */
 export const NOSE_JOIN = 6.25;
-export const NOSE_FOOT = 0.75;
+export const NOSE_FOOT = 0.58;
 /** The nose's flank below the sill of the wheel opening ends here, ahead of the leading wheel. */
 export const NOSE_CHIN = 2.5;
 /** The sill of the wheel opening: the flank's foot behind NOSE_CHIN. */
 export const NOSE_SILL = 1.0;
 
-/** The centre line [y, d]: a blunt round beak, then one long convex rise of about 38 degrees easing into the roof. */
+/** The centre line [y, d]: the hatch tucked under at the chin, nearly upright in its middle and rounded over at its top, then one long convex rise of about 38 degrees easing into the roof. */
 export const NOSE_PROFILE: Pt[] = [
-  [NOSE_FOOT, 0.3], [0.82, 0.15], [0.92, 0.04], [1.02, 0], [1.14, 0.02], [1.28, 0.09], [1.42, 0.23], [1.54, 0.39], [1.6, 0.47],
+  [NOSE_FOOT, 0.3], [0.66, 0.14], [0.78, 0.04], [0.93, 0], [1.1, 0.01], [1.24, 0.05], [1.36, 0.125], [1.46, 0.235], [1.54, 0.36], [1.6, 0.455],
   [1.75, 0.68], [1.9, 0.88], [2.05, 1.09], [2.3, 1.42], [2.5, 1.7], [2.72, 2.04], [3.0, 2.48], [3.24, 2.9], [3.46, 3.34], [3.64, 3.75],
   [3.8, 4.18], [3.92, 4.6], [4.01, 5.03], [4.07, 5.5], [4.1, NOSE_JOIN],
 ];
+/** The nose's half width below the body's sill: the flanks tuck in under the hatch. */
+export const NOSE_TUCK: Pt[] = [[NOSE_FOOT, 1.08], [0.66, 1.19], [0.77, 1.29], [0.87, 1.345]];
 
 /** The painted grid: columns of the face, corner, run and side a half, and its rows. */
-const COLS: [number, number, number, number] = [4, 10, 2, 1];
-const ROWS = [NOSE_FOOT, 0.82, 0.92, NOSE_SILL - 0.015, NOSE_SILL, 1.14, 1.28, 1.42, 1.54, 1.75, 1.9, 2.05, 2.3, 2.5, 2.72, 3.0, 3.24, 3.46, 3.64, 3.8, 3.92, 4.01, 4.07, 4.1];
+const COLS: [number, number, number, number] = [3, 12, 3, 1];
+const ROWS = [NOSE_FOOT, 0.66, 0.77, 0.87, NOSE_SILL - 0.015, NOSE_SILL, 1.1, 1.2, 1.29, 1.37, 1.45, 1.53, 1.63, 1.75, 1.9, 2.05, 2.3, 2.5, 2.72, 3.0, 3.24, 3.46, 3.64, 3.8, 3.92, 4.01, 4.07, 4.1];
 
 /** The livery's part of the nose. */
 export interface NosePaint {
@@ -53,10 +55,10 @@ export interface NosePaint {
 }
 
 /** The swoosh's lower line: the top of the blue by d (its white edge stands LINE above). */
-export const SWOOSH: Pt[] = [[0, 1.06], [0.6, 1.12], [1.5, 1.39], [2, 1.58], [3, 1.98], [4, 2.38], [4.6, 2.6], [5.1, 2.71], [5.6, 2.75], [NOSE_JOIN, 2.75]];
+export const SWOOSH: Pt[] = [[0, 0.84], [0.35, 0.87], [0.7, 0.95], [1.0, 1.07], [1.5, 1.33], [2, 1.57], [3, 1.98], [4, 2.38], [4.6, 2.6], [5.1, 2.71], [5.6, 2.75], [NOSE_JOIN, 2.75]];
 export const LINE = 0.17;
 /** The canopy's edge, half width by height, and the coloured strip's width beside it. */
-const CANOPY: Pt[] = [[1.0, 0.7], [1.3, 0.8], [1.6, 0.88], [1.95, 0.98], [2.35, 1.0], [2.9, 0.98], [3.4, 0.95], [3.8, 0.98], [4.1, 0.98]];
+const CANOPY: Pt[] = [[1.0, 0.8], [1.3, 0.85], [1.6, 0.88], [1.95, 0.98], [2.35, 1.0], [2.9, 0.98], [3.4, 0.95], [3.8, 0.98], [4.1, 0.98]];
 const STRIP: Pt[] = [[1.5, 0], [1.75, 0.07], [2.0, 0.1], [2.4, 0.15], [3.0, 0.2], [3.5, 0.2], [4.1, 0.16]];
 /** The canopy's rear edge: the seam behind the cab side window. */
 export const CAB_SEAM = 4.5;
@@ -75,11 +77,12 @@ const swell = (pts: readonly Pt[], k: number): Pt[] => {
 /** A lamp unit's glass on the viewer's right: upright inside, a rounded point round the corner. */
 const LAMP: Pt[] = [[0.37, 1.67], [0.74, 1.66], [0.86, 1.69], [0.93, 1.75], [0.95, 1.8], [0.92, 1.85], [0.84, 1.88], [0.37, 1.89]];
 const GRILLE: [number, number, number, number] = [-0.33, 0.33, 1.67, 1.89];
-/** The coupler hatch's seam: over the beak from the centre, [lat, y], then down the flank, [d, y]. */
-const HATCH: Pt[] = [[0, 1.575], [0.35, 1.57], [0.6, 1.55], [0.78, 1.5]];
-const HATCH_SIDE: Pt[] = [[0.98, 1.42], [1.06, 1.32], [1.08, 1.2], [1.05, 1.07], [0.98, 0.95], [0.86, 0.85], [0.74, 0.78]];
-/** The bonnet's seam round the lamps, from over the grille down the flank, [lat, y]. */
-const BONNET: Pt[] = [[0, 2.29], [0.45, 2.27], [0.8, 2.19], [1.02, 2.0]];
+/** The coupler hatch's seam, a broad D: over the beak from the centre, [lat, y], then down the flank, [d, y]. */
+const HATCH: Pt[] = [[0, 1.575], [0.42, 1.565], [0.74, 1.515]];
+const HATCH_SIDE: Pt[] = [[0.84, 1.4], [0.94, 1.25], [0.96, 1.07], [0.93, 0.9], [0.84, 0.76], [0.7, 0.66], [0.52, 0.6]];
+/** The bonnet's seam round the lamps: from over the grille, [lat, y], then down the flank to the foot, [d, y]. */
+const BONNET: Pt[] = [[0, 2.29], [0.35, 2.28], [0.65, 2.24]];
+const BONNET_SIDE: Pt[] = [[1.37, 2.08], [1.36, 1.9], [1.33, 1.65], [1.29, 1.35], [1.25, 1.05], [1.21, 0.8]];
 /** The number's hatch on the flank (d, y), and the seams round the cab door. */
 const NUMBER_HATCH: Pt[] = [[1.5, 1.1], [1.47, 1.72], [2.2, 2.27], [2.33, 2.2], [2.36, 1.12], [2.3, 1.08], [1.55, 1.07]];
 export const NOSE_DOOR: [number, number, number, number] = [5.25, 6.12, 1.16, 3.24];
@@ -106,14 +109,14 @@ function noseLayers(p: NosePaint): NoseLayer[] {
   }
   if (p.disc) out.push({ mat: p.disc, name: "disc", where: { y: [0.9, 3.5] }, inside: (q) => Math.abs(q.lat) > 0.85 && Math.hypot(q.d - DISC[0], q.y - DISC[1]) <= DISC[2] });
   // the grey foot, climbing to the wheel opening's sill
-  out.push({ mat: p.foot, name: "foot", where: { y: [NOSE_FOOT, 1.1] }, inside: (q) => q.y <= edgeAt([[1.0, NOSE_FOOT - 0.01], [1.7, 0.86], [2.5, 1.04], [NOSE_JOIN, 1.05]], q.d) && q.d > 1.0 });
+  out.push({ mat: p.foot, name: "foot", where: { y: [NOSE_FOOT, 1.1] }, inside: (q) => q.y <= edgeAt([[0.9, NOSE_FOOT - 0.01], [1.3, 0.72], [1.8, 0.88], [2.5, 1.04], [NOSE_JOIN, 1.05]], q.d) });
   if (p.canopy) {
     const back = (q: NoseQuery) => q.d <= CAB_SEAM;
     const { mat, edge, edgeLow } = p.canopy;
     if (edge) out.push({ mat: edge, name: "canopy edge", where: { y: [1.5, 4.1] }, inside: (q) => back(q) && q.y >= 1.5 && Math.abs(q.lat) <= edgeAt(CANOPY, q.y) + edgeAt(STRIP, q.y) });
     if (edgeLow) out.push({ mat: edgeLow, name: "canopy edge foot", where: { y: [1.5, 2.0] }, inside: (q) => q.y >= 1.5 && q.y <= 1.98 && Math.abs(q.lat) <= edgeAt(CANOPY, q.y) + edgeAt(STRIP, q.y) });
-    // its foot a shallow bow across the coupler hatch
-    out.push({ mat, name: "canopy", where: { y: [1.2, 4.1] }, inside: (q) => back(q) && q.y >= 1.27 + 0.3 * (q.lat / 0.88) ** 2 && Math.abs(q.lat) <= edgeAt(CANOPY, q.y) });
+    // its foot a bow across the coupler hatch, a third of the way down it
+    out.push({ mat, name: "canopy", where: { y: [1.1, 4.1] }, inside: (q) => back(q) && q.y >= 1.18 + 0.38 * (q.lat / 0.88) ** 2 && Math.abs(q.lat) <= edgeAt(CANOPY, q.y) });
   }
   face("screenDark", "windscreen recess", RECESS);
   face(p.sill === "plate" ? p.canopy!.mat : "louvre", "windscreen sill", [[-0.98, 2.345], [0.98, 2.345], [0.91, 2.5], [-0.91, 2.5]]);
@@ -134,10 +137,10 @@ export function duplexFace(p: NosePaint, fittings: (m: MeshBuilder, n: CabNose) 
     joinBack: [[NOSE_FOOT, NOSE_CHIN], [NOSE_SILL - 0.015, NOSE_CHIN], [NOSE_SILL, NOSE_JOIN], [4.1, NOSE_JOIN]],
     dSide: 4.9,
     profile: NOSE_PROFILE,
-    // almost a half circle in plan at the beak, a flat windscreen between round cheeks above it
-    corner: [[NOSE_FOOT, 1.1], [1.02, 1.22], [1.6, 1.16], [2.3, 0.86], [2.6, 0.76], [3.3, 0.74], [4.1, 0.7]],
-    cornerDepth: [[NOSE_FOOT, 2.1], [1.02, 2.5], [1.75, 2.6], [2.5, 2.3], [3.24, 1.75], [3.8, 1.2], [4.01, 0.9], [4.1, 0.05]],
-    bulge: [[NOSE_FOOT, 0], [2.3, 0.02], [3.3, 0.06], [4.1, 0]],
+    // broad and round in plan at the beak, a flat windscreen between round cheeks above it
+    corner: [[NOSE_FOOT, 1.0], [0.87, 1.24], [1.1, 1.28], [1.6, 1.16], [2.3, 0.86], [2.6, 0.76], [3.3, 0.74], [4.1, 0.7]],
+    cornerDepth: [[NOSE_FOOT, 1.45], [0.9, 1.7], [1.3, 1.8], [1.75, 2.15], [2.5, 2.2], [3.24, 1.75], [3.8, 1.2], [4.01, 0.9], [4.1, 0.05]],
+    bulge: [[NOSE_FOOT, 0], [1.75, 0], [2.3, 0.02], [3.3, 0.06], [4.1, 0]],
     cols: COLS, tolerance: 0.018, wrap: true,
     rows: ROWS,
     roofFrom: 9,
@@ -229,30 +232,51 @@ function ribbon(pts: readonly Pt[], w: number, closed = false): Pt[] {
   return out;
 }
 
-/** A strip of the hatch's seam between two points of the skin (z mirrored by s), laid on it in pieces. */
-function seamStrip(m: MeshBuilder, n: CabNose, a: Vec3, b: Vec3, s: number, w: number): void {
-  // the points' column: from the lateral place on the face and its corner
-  const col = (p: Vec3): Pt => [n.uAt(-p[2], p[1]), p[1]];
-  const [A, B] = [col(a), col(b)];
-  const steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 0.06));
-  const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1;
-  const along: Vec3 = [(b[0] - a[0]) / len, (b[1] - a[1]) / len, (b[2] - a[2]) / len];
-  const rail = (t: number): [Vec3, Vec3, Vec3] => {
-    const { p, v } = skin(n, A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t);
-    const x: Vec3 = [v[1] * along[2] - v[2] * along[1], v[2] * along[0] - v[0] * along[2], v[0] * along[1] - v[1] * along[0]];
-    const at = (k: number): Vec3 => [p[0] + v[0] * 0.008 + x[0] * k, p[1] + v[1] * 0.008 + x[1] * k, (p[2] + v[2] * 0.008 + x[2] * k) * s];
-    return [at(w / 2), at(-w / 2), [v[0], v[1], v[2] * s]];
-  };
-  for (let i = 0; i < steps; i++) {
-    const [p, q] = [rail(i / steps), rail((i + 1) / steps)];
-    const tris = [p[0], q[0], q[1], p[0], q[1], p[1]];
-    m.facets("seam", tris, p[2]);
-    m.facets("seam", tris, [-p[2][0], -p[2][1], -p[2][2]]);
+/** A smooth curve through points (Catmull-Rom), `k` pieces between each two. */
+function smooth(pts: readonly Pt[], k: number): Pt[] {
+  const out: Pt[] = [pts[0]!];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [b, c] = [pts[i]!, pts[i + 1]!];
+    // the first point lies on the centre line: the curve runs on mirrored
+    const a: Pt = i > 0 ? pts[i - 1]! : [2 * b[0] - c[0], c[1]];
+    const d = pts[i + 2] ?? c;
+    for (let j = 1; j <= k; j++) {
+      const t = j / k;
+      const f = (x: 0 | 1): number => 0.5 * (2 * b[x] + (c[x] - a[x]) * t + (2 * a[x] - 5 * b[x] + 4 * c[x] - d[x]) * t * t + (3 * b[x] - a[x] - 3 * c[x] + d[x]) * t * t * t);
+      out.push([f(0), f(1)]);
+    }
+  }
+  return out;
+}
+
+/** A seam on both halves of the nose as one smooth line of width w: over the face from the centre [lat, y], then down the flank [d, y]. */
+function seam(m: MeshBuilder, n: CabNose, face: readonly Pt[], side: readonly Pt[], w: number): void {
+  // smoothed by its lateral place on the face, by its depth down the flank: the skin's own columns are uneven
+  const us = [...face.map(([x, y]) => n.uAt(x, y)), ...side.map(([d, y]) => flankU(n, d, y, -1))];
+  const at = [...face, ...side].map(([, y], i) => ({ ...n.at(us[i]!, y), y }));
+  const [lats, depths] = [smooth(at.map((q): Pt => [q.lat, q.y]), 5), smooth(at.map((q): Pt => [q.d, q.y]), 5)];
+  const on = lats.map(([x, y], i) => skin(n, x < 0.8 ? n.uAt(x, y) : flankU(n, depths[i]![0], y, -1), y));
+  const rail = on.map(({ p, v }, i) => {
+    const [a, b] = [on[Math.max(0, i - 1)]!.p, on[Math.min(on.length - 1, i + 1)]!.p];
+    const t: Vec3 = i === 0 ? [0, 0, -1] : [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const x: Vec3 = [v[1] * t[2] - v[2] * t[1], v[2] * t[0] - v[0] * t[2], v[0] * t[1] - v[1] * t[0]];
+    const l = Math.hypot(...x) || 1;
+    const at = (k: number): Vec3 => [0, 1, 2].map((q) => p[q]! + v[q]! * 0.01 + (x[q]! * k) / l) as Vec3;
+    return { a: at(w / 2), b: at(-w / 2), v };
+  });
+  for (const s of [1, -1]) {
+    const f = (p: Vec3): Vec3 => [p[0], p[1], p[2] * s];
+    for (let i = 0; i + 1 < rail.length; i++) {
+      const [p, q] = [rail[i]!, rail[i + 1]!];
+      const tris = [p.a, q.a, q.b, p.a, q.b, p.b].map(f);
+      const v = f(p.v);
+      m.facets("seam", tris, v);
+      m.facets("seam", tris, [-v[0], -v[1], -v[2]]);
+    }
   }
 }
 
 const fan = (pts: readonly Pt[]): Pt[] => pts.slice(1, -1).flatMap((_, i): Pt[] => [pts[0]!, pts[i + 1]!, pts[i + 2]!]);
-const mirror = (pts: readonly Pt[]): Pt[] => pts.map(([x, y]): Pt => [-x, y]);
 
 /** The SNCF tile of 2005: its left edge a curve, wider at the top right, w wide about (x, y). */
 const tile = (w: number, h: number): Pt[] => [[-0.46 * w, -0.5 * h], [0.5 * w, -0.5 * h], [0.5 * w, 0.4 * h], [0.1 * w, 0.5 * h], [-0.5 * w, 0.5 * h], [-0.42 * w, 0.1 * h]];
@@ -269,14 +293,11 @@ export function noseFittings(p: NosePaint, number: string, numberMat: string, le
   return (m, n) => {
     const onFace = (mat: string, tris: readonly Pt[], proud = 0.006, longest = 0.2) => lay(m, n, mat, tris, (x, y) => n.uAt(x, y), proud, longest);
     m.scope("hatch seams", () => {
-      // one line in the columns of the skin, so that it runs smoothly round the beak's corner
-      const half = [...HATCH.map(([x, y]): Pt => [n.at(n.uAt(x, y), y).d, y]), ...HATCH_SIDE].map(([d, y], i): Vec3 => skin(n, i < HATCH.length ? n.uAt(HATCH[i]![0], y) : flankU(n, d, y, -1), y).p);
-      for (const s of [1, -1])
-        for (let i = 0; i + 1 < half.length; i++) seamStrip(m, n, half[i]!, half[i + 1]!, s, 0.022);
-      onFace("seam", ribbon([[0, 0.93], [0, 1.57]], 0.014), 0.008, 0.12);
-      onFace("seam", ribbon([...mirror(BONNET).slice(1).reverse(), ...BONNET], 0.014), 0.006, 0.1);
+      seam(m, n, HATCH, HATCH_SIDE, 0.022);
+      seam(m, n, BONNET, BONNET_SIDE, 0.016);
+      onFace("seam", ribbon([[0, 0.76], [0, 1.57]], 0.014), 0.008, 0.12);
     });
-    m.scope("coupler opening", () => onFace("rubber", fan([[-0.13, 0.79], [0.13, 0.79], [0.11, 0.93], [-0.11, 0.93]]), 0.006));
+    m.scope("coupler opening", () => onFace("rubber", fan([[-0.13, 0.62], [0.13, 0.62], [0.11, 0.76], [-0.11, 0.76]]), 0.01, 0.07));
     m.scope("lamps", () => {
       for (const s of [1, -1])
         m.scope(s > 0 ? "left lamps" : "right lamps", () => {
@@ -314,21 +335,21 @@ export function noseFittings(p: NosePaint, number: string, numberMat: string, le
       m.loft("under", plan, NOSE_SILL - 0.03, plan, NOSE_SILL, true);
       m.cap("under", plan, NOSE_SILL - 0.03, false);
       // and the wall ahead of its wheels, from flank to flank
-      const ys = [NOSE_FOOT + 0.01, 0.82, 0.92, NOSE_SILL - 0.016];
-      const edge = (u: number, y: number): Vec3 => { const p = n.at(u, y).p; return [p[0] + 0.01, y + (y > 0.95 ? 0.01 : 0), p[2] - 0.0008 * Math.sign(p[2])]; };
+      const ys = [NOSE_FOOT + 0.01, ...ROWS.filter((y) => y > NOSE_FOOT && y < NOSE_SILL - 0.02), NOSE_SILL - 0.016];
+      const edge = (u: number, y: number): Vec3 => { const p = n.at(u, y).p; return [p[0] + 0.01, y + (y > 0.95 ? 0.01 : 0), p[2] - 0.002 * Math.sign(p[2])]; };
       const wall = [...ys.map((y) => edge(4, y)), ...ys.slice().reverse().map((y) => edge(-4, y))];
       m.slab("under", wall, [0.05, 0, 0]);
     });
     for (const s of [1, -1])
       m.scope(s > 0 ? "right flank" : "left flank", () => {
         const on = (mat: string, tris: readonly Pt[], proud = 0.006, longest = 0.3) => lay(m, n, mat, tris, (d, y) => flankU(n, d, y, s), proud, longest);
-        const write = (t: string, d: number, y: number, h: number, mat: string, stroke = h * 0.14): void => {
+        const write = (t: string, d: number, y: number, h: number, mat: string, stroke = h * 0.14, longest = 0.3): void => {
           const [w, gap] = [h * 0.58, h * 0.18];
-          on(mat, strokeText(t, -strokeWidth(t, w, gap) / 2, y, h, w, gap, false, stroke).map(([u, v]): Pt => [d - s * u, v]), 0.014);
+          on(mat, strokeText(t, -strokeWidth(t, w, gap) / 2, y, h, w, gap, false, stroke).map(([u, v]): Pt => [d - s * u, v]), 0.014, longest);
         };
         m.scope("number hatch", () => {
           on("seam", ribbon(NUMBER_HATCH, 0.014, true));
-          write(number, 1.96, 1.19, 0.26, numberMat);
+          write(number, 1.99, 1.19, 0.26, numberMat, 0.036, 0.16);
           on("seam", ribbon([[2.55, 1.2], [2.78, 1.2], [2.78, 1.52], [2.55, 1.52]], 0.012, true));
         });
         m.scope("cab seam", () => on("seam", ribbon([[CAB_SEAM, 1.06], [CAB_SEAM, 2.0], [CAB_SEAM, 3.0], [CAB_SEAM, 3.5], [CAB_SEAM, 3.72], [CAB_SEAM, 3.84]], 0.022)));

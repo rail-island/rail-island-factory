@@ -27,7 +27,7 @@ import { openable, plugMove } from "./doors.ts";
 import { lerp, type Pt } from "./sliceLoft.ts";
 import { crownPane, drawShell, edgeRole, sideAt, sideDecal, sideLettering, sidePanel, sliceCabin, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
 import { bodyHalf, type SeriesCabFace } from "./seriesCab.ts";
-import { drawDuplexNose, duplexFace, LINE, NOSE_CHIN, NOSE_FOOT, NOSE_JOIN, NOSE_SILL, noseFittings, type FlankPen, type NosePaint } from "./tgvDuplexFace.ts";
+import { drawDuplexNose, duplexFace, LINE, NOSE_CHIN, NOSE_FOOT, NOSE_JOIN, NOSE_SILL, NOSE_TUCK, noseFittings, type FlankPen, type NosePaint } from "./tgvDuplexFace.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { bogieParts, fitUnit, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 
@@ -225,7 +225,8 @@ function powerProfile(): SliceBody {
   return {
     length: POWER_BODY,
     B: (d) => lerp(B, d),
-    wl: () => 0.92 * W_POWER,
+    // the skirt leans in; over the bogies the foot is the full side, as the nose ends on it
+    wl: (d) => (0.92 + (0.06 * (lerp(B, d) - 0.36)) / (NOSE_SILL - 0.36)) * W_POWER,
     A: () => 1.06,
     wa: () => 0.985 * W_POWER,
     Y: () => 1.25,
@@ -274,7 +275,7 @@ function drawPowerCar(coach: Coach, livery: DuplexLivery, X: (d: number) => numb
   const m = coach.m;
   const b = powerProfile();
   m.scope("nose", () => {
-    drawDuplexNose(m, FACES[livery], L.nose, X(0), [[NOSE_FOOT, 1.17], [0.92, 1.262], ...bodyHalf(b, NOSE_JOIN)]);
+    drawDuplexNose(m, FACES[livery], L.nose, X(0), [...NOSE_TUCK, ...bodyHalf(b, NOSE_JOIN)]);
     m.scope("spoiler", () => spoiler(m, X));
   });
   m.scope("body", () => {
@@ -299,12 +300,12 @@ function drawPowerCar(coach: Coach, livery: DuplexLivery, X: (d: number) => numb
         m.scope("shoulder seam", () => sidePanel(m, b, X, s, "seam", NOSE_JOIN + 0.05, POWER_BODY - 0.05, 3.325, 3.345, 0.009, 0.003));
         m.scope("shoulder louvres", () => {
           const z: [number, number] = [1.17, 1.355];
-          crownPane(m, b, X, s, "louvre", LOUVRES, z, 0.003);
+          crownPane(m, b, X, s, "louvre", LOUVRES, z, 0.0025);
           const step = (LOUVRES[1] - LOUVRES[0]) / 8;
-          for (let i = 0; i <= 8; i++) crownPane(m, b, X, s, "frame", [LOUVRES[0] + i * step - 0.035, LOUVRES[0] + i * step + 0.035], z, 0.006);
+          for (let i = 0; i <= 8; i++) crownPane(m, b, X, s, "frame", [LOUVRES[0] + i * step - 0.035, LOUVRES[0] + i * step + 0.035], z, 0.005);
           // the slot behind them, and the notch by the rear pantograph
-          crownPane(m, b, X, s, "louvre", [14.85, 16.75], [1.185, 1.27], 0.01);
-          crownPane(m, b, X, s, "louvre", [18.35, 19.65], [1.12, 1.27], 0.01);
+          crownPane(m, b, X, s, "louvre", [14.85, 16.75], [1.185, 1.27], 0.004);
+          crownPane(m, b, X, s, "louvre", [18.35, 19.65], [1.12, 1.27], 0.004);
         });
       });
   });
@@ -354,9 +355,10 @@ function spoiler(m: MeshBuilder, X: (d: number) => number): void {
     return pts.map(([d, z]): [number, number] => [X(d), z]);
   };
   const order = (p: Array<[number, number]>) => (e > 0 ? p.slice().reverse() : p);
-  m.loft("skirt", order(plan(0.36, 1.13)), 0.34, order(plan(0.34, 1.13)), 0.43, false);
-  m.loft("skirt", order(plan(0.34, 1.13)), 0.43, order(plan(0.52, 1.1)), 0.79, true);
-  m.cap("skirt", order(plan(0.36, 1.13)), 0.34, false);
+  const top = NOSE_FOOT + 0.03;
+  m.loft("skirt", order(plan(0.4, 1.02)), 0.24, order(plan(0.38, 1.02)), 0.32, false);
+  m.loft("skirt", order(plan(0.38, 1.02)), 0.32, order(plan(0.5, 0.99)), top, true);
+  m.cap("skirt", order(plan(0.4, 1.02)), 0.24, false);
 }
 
 // --- the trailers -----------------------------------------------------------------------------
@@ -684,15 +686,15 @@ function powerLod(L: Livery, X: (d: number) => number, cx: number, turned: boole
   const P = L.power;
   const N = L.nose;
   const side: LodBand[] = [[0.36, 1.06, "skirt"], [1.06, PANEL_Y[0], P.side], [PANEL_Y[0], PANEL_Y[1], "panel"], [PANEL_Y[1], POWER_S, P.high], [POWER_S, DUPLEX_POWER_HEIGHT, P.roof]];
-  const front: LodBand[] = N.swoosh ? [[0.36, 0.75, "skirt"], [0.75, 1.05, N.swoosh.low], [1.05, DUPLEX_POWER_HEIGHT, N.high]] : [[0.36, 0.75, "skirt"], [0.75, 1.35, N.high], [1.35, DUPLEX_POWER_HEIGHT, N.canopy!.mat]];
+  const front: LodBand[] = N.swoosh ? [[0.36, 0.58, "skirt"], [0.58, 0.92, N.swoosh.low], [0.92, DUPLEX_POWER_HEIGHT, N.high]] : [[0.36, 0.58, "skirt"], [0.58, 1.25, N.high], [1.25, DUPLEX_POWER_HEIGHT, N.canopy!.mat]];
   let body: UnitBody = {
     y0: 0.36,
     hw: [[0.36, 0.88 * W_POWER], [1.06, W_POWER], [POWER_S, 0.965 * W_POWER], [3.88, 1.12], [DUPLEX_POWER_HEIGHT, 0.6]],
     side,
     roof: P.roof,
     front: {
-      tip: [[0.36, X(0.36)], [0.75, X(0.2)], [1.02, X(0)], [1.42, X(0.23)], [2.05, X(1.09)], [3.24, X(2.9)], [3.8, X(4.18)], [DUPLEX_POWER_HEIGHT, X(NOSE_JOIN)]],
-      setback: [[0.36, 2.2], [1.42, 2.5], [3.24, 1.75], [DUPLEX_POWER_HEIGHT, 0.4]],
+      tip: [[0.36, X(0.36)], [0.6, X(0.25)], [0.85, X(0)], [1.25, X(0.04)], [1.54, X(0.36)], [2.05, X(1.09)], [3.24, X(2.9)], [3.8, X(4.18)], [DUPLEX_POWER_HEIGHT, X(NOSE_JOIN)]],
+      setback: [[0.36, 2.2], [1.42, 1.9], [3.24, 1.75], [DUPLEX_POWER_HEIGHT, 0.4]],
       paint: front,
       windows: [{ u: [-0.8, 0.8], y: [2.4, 3.24], mat: LOD_GLASS }],
     },
