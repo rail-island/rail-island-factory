@@ -64,11 +64,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-new-routemaster": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (diagonal glazing, domed tail)." },
   ],
+  "proc-vehicle-pcc-streamliner": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (hooded split screen, standee windows, sweeping paint)." },
+  ],
   "proc-vehicle-skoda-15t": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (tall framed windscreen, black glass ribbon, turning bogie covers)." },
   ],
   "proc-vehicle-skoda-706-rto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded nose, split windscreen, chrome grille)." },
+  ],
+  "proc-vehicle-tatra-k2": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (wraparound screen, round lamps, four-leaf doors)." },
   ],
   "proc-vehicle-tatra-t3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (bowed windscreen, roof dome with the route plate, round lamps in the red belt)." },

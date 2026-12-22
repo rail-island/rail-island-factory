@@ -177,6 +177,8 @@ export interface TramWindow {
   frame?: string;
   fw?: number;
   round?: number;
+  /** With `round`: laid on the skin without walls (a quarter of the triangles). */
+  thin?: boolean;
   sash?: number;
 }
 
@@ -212,6 +214,8 @@ export interface WorldTramSpec {
   /** The doors, metres from the nose; on the right only (single-ended) or both sides. */
   doors: ReadonlyArray<readonly [number, number]>;
   doorKind: "plug" | "fold" | "swing";
+  /** Each door leaf's panes by height, their corner radius and inset from the leaf's edges, in place of its one light. */
+  doorLights?: { y: ReadonlyArray<readonly [number, number]>; inset?: number; round?: number; thin?: boolean };
   /** The sill and head of the doors; the leaves' paint. */
   doorSill?: number;
   doorTop?: number;
@@ -926,7 +930,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
     const lower = listed ? [] : panes(xa, xb, doors, s.pitch);
     if (listed?.length) m.scope("windows", () => listed.forEach((w, i) => m.scope(`window ${i + 1}`, () =>
       t.window(saloonAt(vols, (w.x[0] + w.x[1]) / 2) ?? saloon, sd, { x0: w.x[0], x1: w.x[1], y0: w.y[0], y1: w.y[1] }, {
-        fw: w.fw ?? 0.05, ...(w.mat ? { glass: w.mat } : {}), ...(w.frame ? { frame: w.frame } : {}), ...(w.round ? { round: w.round } : {}), ...(w.sash !== undefined ? { sash: w.sash } : {}),
+        fw: w.fw ?? 0.05, ...(w.mat ? { glass: w.mat } : {}), ...(w.frame ? { frame: w.frame } : {}), ...(w.round ? { round: w.round } : {}), ...(w.thin ? { thin: true } : {}), ...(w.sash !== undefined ? { sash: w.sash } : {}),
       }))));
     else m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.windows[0], y1: s.windows[1] }, { fw: 0.05 }))));
     if (s.upper && !listed) {
@@ -941,6 +945,14 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
       t.door(saloon, sd, box, s.doorPaint ?? "doorGrey", {
         opens: motion,
         leafWork: (clip) => {
+          const dl = s.doorLights;
+          if (dl) return dl.y.forEach(([y0, y1], r) => {
+            for (let q = 0; q < leaves; q++) {
+              const g = dl.inset ?? 0.06;
+              const lb = clip({ x0: a + q * lw + g, x1: a + (q + 1) * lw - g, y0, y1 });
+              if (lb) m.scope(`light ${r * leaves + q + 1}`, () => t.window(saloon, sd, lb, { fw: 0.02, frame: "seam", ...(dl.round ? { round: dl.round } : {}), ...(dl.thin ? { thin: true } : {}) }));
+            }
+          });
           for (let q = 0; q < leaves; q++) {
             const lb = clip({ x0: a + q * lw + 0.06, x1: a + (q + 1) * lw - 0.06, y0: Math.max(box.y0 + 0.45, s.windows[0] - 0.4), y1: box.y1 - 0.12 });
             if (lb) m.scope(`light ${q + 1}`, () => t.window(saloon, sd, lb, { fw: 0.035 }));
@@ -1093,6 +1105,11 @@ function bellowsProfile(s: WorldTramSpec): Array<[number, number]> {
   const hw = s.width / 2 - 0.08;
   const y0 = Math.max(s.floor + 0.1, 0.45);
   const y1 = s.eave - 0.02;
+  if (s.section) {
+    // inside the car's own cross-section all round
+    const right = [[hw, y0], ...s.section.filter(([, y]) => y > y0 + 0.1).map(([z, y]) => [Math.max(z - 0.08, 0.05), y - 0.05])] as Array<[number, number]>;
+    return [...right, ...[...right].reverse().map(([z, y]): [number, number] => [-z, y])];
+  }
   return [[-hw, y0], [hw, y0], [hw, y1], [hw - 0.25, s.height - 0.08], [-hw + 0.25, s.height - 0.08], [-hw, y1]];
 }
 

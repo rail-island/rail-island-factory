@@ -1246,6 +1246,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-pcc-streamliner": [
     { title: "Wikipedia: PCC streetcar", url: "https://en.wikipedia.org/wiki/PCC_streetcar" },
     { title: "Wikimedia Commons: BostonPictureWindow.jpg", url: "https://commons.wikimedia.org/wiki/File:BostonPictureWindow.jpg" },
+    { title: "Wikimedia Commons: PA Trolley MuseumPCC 1711 PA2.jpg", url: "https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA2.jpg" },
+    { title: "Wikimedia Commons: PA Trolley MuseumPCC 1711 PA3.jpg", url: "https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA3.jpg" },
+    { title: "Wikimedia Commons: PA Trolley MuseumPCC 1711 PA1.jpg", url: "https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA1.jpg" },
+    { title: "Wikimedia Commons: Senator John Heinz History Center - IMG 7644.JPG", url: "https://commons.wikimedia.org/wiki/File:Senator_John_Heinz_History_Center_-_IMG_7644.JPG" },
+    { title: "Wikimedia Commons: 19671112 05 PAT 1704 Drake Loop (14314760557).jpg", url: "https://commons.wikimedia.org/wiki/File:19671112_05_PAT_1704_Drake_Loop_(14314760557).jpg" },
+    { title: "Wikimedia Commons: PCC 4500 at Humber Loop.jpg", url: "https://commons.wikimedia.org/wiki/File:PCC_4500_at_Humber_Loop.jpg" },
+    { title: "Wikimedia Commons: Route 15 PCC.jpg", url: "https://commons.wikimedia.org/wiki/File:Route_15_PCC.jpg" },
   ],
   "proc-vehicle-peak-2-peak": [
     { title: "Wikipedia: Peak 2 Peak Gondola", url: "https://en.wikipedia.org/wiki/Peak_2_Peak_Gondola" },
@@ -2003,6 +2010,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Tatra K2", url: "https://en.wikipedia.org/wiki/Tatra_K2" },
     { title: "Wikimedia Commons: 100RIES 58.jpg", url: "https://commons.wikimedia.org/wiki/File:100RIES_58.jpg" },
     { title: "Wikimedia Commons: Brno, Komensk\u00e9ho n\u00e1m\u011bst\u00ed, Tatra K2YU \u010d. 1131.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Komensk%C3%A9ho_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2YU_%C4%8D._1131.jpg" },
+    { title: "Wikimedia Commons: Rozlou\u010den\u00ed s 1126 (26).jpg", url: "https://commons.wikimedia.org/wiki/File:Rozlou%C4%8Den%C3%AD_s_1126_(26).jpg" },
+    { title: "Wikimedia Commons: Rozlou\u010den\u00ed s 1126 (22).jpg", url: "https://commons.wikimedia.org/wiki/File:Rozlou%C4%8Den%C3%AD_s_1126_(22).jpg" },
+    { title: "Wikimedia Commons: Tramvaje v Brn\u011b (62).jpg", url: "https://commons.wikimedia.org/wiki/File:Tramvaje_v_Brn%C4%9B_(62).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0160ilingrovo n\u00e1m\u011bst\u00ed, Tatra K2YU \u010d. 1123.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0ilingrovo_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2YU_%C4%8D._1123.jpg" },
+    { title: "Wikimedia Commons: Brno, M\u011bsto Brno, Moravsk\u00e9 n\u00e1m\u011bst\u00ed, Tatra K2 (4).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_M%C4%9Bsto_Brno,_Moravsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2_(4).jpg" },
   ],
   "proc-vehicle-tatra-phoenix": [
     { title: "Wikipedia: Tatra Phoenix", url: "https://en.wikipedia.org/wiki/Tatra_Phoenix" },
