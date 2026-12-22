@@ -102,8 +102,8 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   Jacobs bogie, the rear car with its own layout (`rearEnd`); the stack on the dome
   (`exhaustInFittings`). DRG violet and ivory with gold lines and "DEUTSCHE REICHSBAHN".
 
-- **ICE 2** (`deIce2.ts`). The power car and the coach are the ICE 1's builders with
-  `ice2`: the traffic-red stripe without the pink line, raised under the coaches' windows
+- **ICE 2** (`deIce2.ts`). The power car and the coach are drawn by the older builders in
+  `ice1.ts` (`ice2`; the ICE 1 itself is redrawn in `ice1Cars.ts`): the traffic-red stripe without the pink line, raised under the coaches' windows
   (1.62 - 1.86 m) and on the power car swept down to the nose's crossing, the 402's split
   coupler flap with the guide horn, the DB logo in the stripe. The driving trailer (808) is
   a series end car with a cab face from the photographs: the two-pane windscreen
@@ -200,9 +200,8 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   2.7 m, the RS1's 2.2 m instead of 1.8 m); the ICE 4 runs on its trailer bogies everywhere.
   Lettering uses the stroke font (capitals, thin). A 4-car ICE 4 raises both middle cars'
   pantographs.
-- **ICE 2.** The power car keeps the ICE 1's sloped nose and the coach the ICE 1's layout
-  (the confirmed `ice1.ts` builders, now with the `ice2` paint option; the ICE 1 is
-  byte-identical). The driving trailer's nose length and rake are estimated from oblique
+- **ICE 2.** The power car keeps the flat-sloped nose and the coach the layout the ICE 1 had
+  before its redraw (the builders in `ice1.ts`, which only the ICE 2 uses now). The driving trailer's nose length and rake are estimated from oblique
   photographs: no free side-on photograph of an 808 was found. The door window is the
   pre-redesign narrow slot.
 - **Locomotives.** The DB emblems are frames without letters on the 218 and V 200; the V 200's

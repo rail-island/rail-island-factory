@@ -174,7 +174,7 @@ describe("the foreign multiple units", () => {
     expect(head.count).toBeGreaterThan(0);
     expect(head.max[1]).toBeGreaterThan(5.3);
     expect(head.max[0]).toBeLessThan(-4); // over the rear bogie: the nose is at +X
-    expect(bounds(p.nodes, /^cab\/windscreen/).min[0]).toBeGreaterThan(7);
+    expect(bounds(p.nodes, /^cab\/skin\/pane-/).min[0]).toBeGreaterThan(7);
     for (const [unit, roof] of [["coach", 3.8], ["restaurant", 4.3]] as const) {
       const { stats: s, nodes } = built(ice1({ unit }), "proc-vehicle-ice-1");
       expect(s.max[0] - s.min[0]).toBeCloseTo(26.4, 3);

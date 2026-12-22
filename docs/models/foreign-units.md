@@ -1,7 +1,7 @@
 # Foreign multiple units
 
 **Covers** - the parametric `veh-db-628` (DB 628: the motor car, the set's three n-Wagen coaches and the full train, one 628 unit of two cars; two liveries), `veh-mav-mdmot` (MAV MDmot, four cars and the full train of 2 to 4 cars), `veh-ice-1` (ICE 1, three cars and the full train of 3 to 8 vehicles) and `veh-tgv` (TGV: the power car, the articulated trailer set of 1 to 6 cars and the full train of 3 to 8 vehicles, in two liveries) from vlakosimdb: what each parameter value builds, how the cars couple (the TGV set's Jacobs bogies), the scales from the XML to the published dimensions, the shared parts, the measured comparison and the tests.
-**Code** - `generator/db628.ts`, `generator/db628Face.ts` (its cab end), `generator/dbNWagen.ts` (the 628's coach cars), `generator/mavMdmot.ts`, `generator/ice1.ts` (and the ICE trains' shared builder), `generator/tgv.ts`, `generator/tgvFace.ts` (the TGV power car's shell), `generator/unitParts.ts`, `generator/unitComparison.ts`, `generator/unitReport.ts`, `generator/unitViews.ts`, `generator/csdCoachParts.ts` (the body builder), `generator/emuParts.ts` (pantograph, centre coupler, sloped panels), `test/foreignUnits.test.ts`, `test/db628MdmotTrains.test.ts`, `test/iceTrains.test.ts`, `test/face-db628.test.ts`, `test/face-tgv.test.ts`, `assets/db-628/`, `assets/mav-mdmot/`, `assets/ice-1/`, `assets/tgv/`
+**Code** - `generator/db628.ts`, `generator/db628Face.ts` (its cab end), `generator/dbNWagen.ts` (the 628's coach cars), `generator/mavMdmot.ts`, `generator/ice1.ts` (the ICE trains' shared builder), `generator/ice1Face.ts`, `generator/ice1Cars.ts` (the ICE 1's nose and cars), `generator/tgv.ts`, `generator/tgvFace.ts` (the TGV power car's shell), `generator/unitParts.ts`, `generator/unitComparison.ts`, `generator/unitReport.ts`, `generator/unitViews.ts`, `generator/csdCoachParts.ts` (the body builder), `generator/emuParts.ts` (pantograph, centre coupler, sloped panels), `test/foreignUnits.test.ts`, `test/db628MdmotTrains.test.ts`, `test/iceTrains.test.ts`, `test/face-db628.test.ts`, `test/face-ice1.test.ts`, `test/face-tgv.test.ts`, `assets/db-628/`, `assets/mav-mdmot/`, `assets/ice-1/`, `assets/tgv/`
 **See also** - [czech-emus.md](czech-emus.md) (the same method for the CD 471 and CD 680), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), [DB 628 sources](../../assets/db-628/SOURCES.md), [MDmot sources](../../assets/mav-mdmot/SOURCES.md), [ICE 1 sources](../../assets/ice-1/SOURCES.md), [TGV sources](../../assets/tgv/SOURCES.md)
 
 ## The designs
@@ -64,8 +64,8 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
 | MDmot motor car | 15.52 m over buffers | about 7,700 |
 | MDmot Ax, Bx | 22.40 m over buffers | about 5,900 to 6,000 |
 | MDmot Btx | 22.06 m over buffers | about 6,900 |
-| ICE 1 power car | 20.56 m over couplers | about 6,400 |
-| ICE 1 coach, restaurant | 26.40 m over couplers | about 4,700 and 5,100 |
+| ICE 1 power car | 20.56 m over couplers | about 15,300 |
+| ICE 1 coach, restaurant | 26.40 m over couplers | about 9,000 and 6,400 |
 | TGV power car (PSE, Atlantique) | 22.15 m over couplers | about 12,200 and 11,900 |
 | TGV trailer set, 1 car | 21.845 m over couplers | about 6,400 to 6,600 |
 | TGV trailer set, n cars | 2 x 21.845 m + (n - 2) x 18.70 m | about 11,000 (2 cars) to 27,300 (6 cars) |
@@ -108,8 +108,8 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
   vehicle (`iceArticulated`, shared with the ICE 2's train, germany-trains.md): each
   car drawn by its lone builder centred on x = 0 and moved to its place, a section
   hinged on the coupling plane ahead of it at 1.0 m, its own two bogies, a bellows
-  over the gangway between the walls (the coaches' gangway frames left out, their
-  couplers kept); a four-car train is 93.92 m. Game figures: a variant per length,
+  over the gangway between the walls (the ICE 1's of nearly the bodies' outline,
+  `ICE1_BELLOWS`; the cars' own gangway frames left out, their couplers kept); a four-car train is 93.92 m. Game figures: a variant per length,
   the cars' weights added up and the power cars' power. The distant model keeps the
   sections and bellows, 100 triangles a car, 500 at most (`lodTriangles: 500`), the
   coaches' bogies given up first.
@@ -188,20 +188,24 @@ Bogie pivots: 8.05 m on the motor car (published, 2.4 m wheelbase, 920 mm wheels
 
 ## ICE 1
 
-The body is the XML section (3.8 m roof; the restaurant's roof rises to 4.3 m,
-the published 4.295 m, between 2.0 and 24.4 m) at the published 3.02 m width.
-The power car's nose follows the XML: the rounded plan, the undercut to 0.3 m,
-the vertical face from 0.9 to 1.4 m, the windscreen's slope to 3.6 m. The paint
-is bands - grey skirts, white, the pale pink line and the red stripe, which wraps
-round the nose as on the photographs (the BMP stops it short of the tip). Grilles,
-the side door, the cab window, the logo and the "ICE" lettering (fitted to its
-native box) are native boxes; the headlights and the grille between them are on
-the nose's lower slope at the front BMP's rows. One single-arm pantograph,
-raised, over the rear bogie (XML x 17.4 m); vlakosimdb gives the power car one.
+The cars are drawn from photographs (`assets/ice-1/SOURCES.md`); what identifies them and the measurements are in
+[recognisable-trains.md](recognisable-trains.md), "ice-1". Nothing of vlakosimdb's shape is left in them; the ICE 2's
+power car and coach still use the older builders in `ice1.ts` ([germany-trains.md](germany-trains.md)).
 
-The power car's bogies are 11.46 m apart (published; vlakosimdb's are 12.6 m),
-3.0 m wheelbase, 1040 mm wheels; the coaches' 19.0 m apart, 2.5 m wheelbase,
-920 mm wheels. The coaches' skirts reach 0.1 m between and beyond the bogies.
+`ice1Face.ts` holds the nose. At every height its plan is one superelliptic curve from the centre line (`ICE1_CENTRE`)
+to where the flank reaches the full width (`FULL`): `noseDepth(lat, y)` is that surface and `flankHalf(d, y)` the same one
+as a half width, so paint, seams and fittings lie on it (`ice1Skin`). It is one painted surface (`CabNose`) from the tip
+to 4.02 m behind it; the stripe's edges are curves over d (`stripeFoot`, `stripeHead`, `greyHead`).
+
+`ice1Cars.ts` lays the bodies on one section (`ICE1_HALF`): upright to a crease over the stripe at 1.79 m, leaning in to a
+round shoulder, 3.8 m at the crown (without the published 3.84 m's fittings). The restaurant car's sides and roof over
+the crease are lofted from that section to the raised one (`HUMP`, 4.3 m, the published 4.295 m) over 1.55 m at each end.
+The belly hangs to 0.22 m and is open over the bogies. The restaurant car has no passenger doors, as the prototype;
+its kitchen door is drawn shut. Its distant model is the coach's under a raised roof part.
+
+The power car's bogies are 11.46 m apart (published), at d 5.0 and 16.46, 3.0 m wheelbase, 1040 mm wheels; the coaches'
+19.0 m apart, 2.5 m wheelbase, 920 mm wheels. The paint is the one photographed since the refurbishment: a light grey
+line over the red stripe, no pink line under it. The power car is 401 584-8.
 
 ## TGV
 
@@ -229,7 +233,8 @@ the same face (`cabFaceLod`) and its body from the same volumes.
   with length and height scales.
 - `unitBogie()`: a two-axle bogie with side frames dropped between the axles,
   axle boxes on coil springs, a bolster on air springs or coils, brake units and
-  traction motors when powered.
+  traction motors when powered; `seats` adds the plates under the springs where no
+  skirt hides them (the ICE 1).
 - `spacedLetters()`: capitals fitted to a native box ("ICE", "TGV").
 - `endLamp()`, `roofBox()`.
 - `coupledTrain()`: single cars as one articulated train, like the tram kit's
@@ -242,15 +247,16 @@ the same face (`cabFaceLod`) and its body from the same volumes.
 
 `unitComparison.ts` measures the default car of each design against native pixel
 boxes in `assets/<folder>/native/<key>/landmarks.json` (20 boxes for the 628, 16
-for the MDmot motor car, 13 for the ICE power car; the TGV follows its photographs instead),
+for the MDmot motor car; the TGV and the ICE 1 follow their photographs instead: the
+ICE 1's drawing shows a nose of flat slopes, a square cab window and a level stripe,
+which the photographs contradict),
 orthographically from the GLB's vertices, as `emuComparison.ts` does. A box held
-to a published dimension or a photograph carries a `constraint` (the ICE's
-published bogie pivots, the 628's 770 mm wheels). `pnpm exec tsx generator/unitReport.ts` writes
+to a published dimension or a photograph carries a `constraint` (the 628's 770 mm
+wheels). `pnpm exec tsx generator/unitReport.ts` writes
 `COMPARISON.md` in each folder and review views to `export/review/<key>/`;
 `--views <id> <dir> k=v` renders any build. At the current revision, with the
 documented scales undone: the 628 1.72 pp (its section, cab
-end and heights follow the photographs), the MDmot 0.28 pp, the ICE 0.78 pp
-(most of it the published bogie pivots).
+end and heights follow the photographs), the MDmot 0.28 pp.
 
 ## Tests
 
@@ -260,7 +266,8 @@ combination stands on the rail, centred between its coupling faces, within
 height, bogies, cab at +X and both liveries sharing one body; the running numbers'
 check digits; the MDmot's lengths over buffers, widths, bogie spacings, buffers,
 cabs and the Bx's frosted window; the ICE's lengths, pivots, raised pantograph,
-roofs and clerestory (the ICE 1's full train in `test/iceTrains.test.ts`); the TGV's lengths, widths, heights, pivots, pantograph and
+roofs and clerestory (the ICE 1's full train in `test/iceTrains.test.ts`, its nose, stripe, windows, glass and closed surfaces in
+`test/face-ice1.test.ts`); the TGV's lengths, widths, heights, pivots, pantograph and
 the Atlantique's longer raised roof; the trailer set's sections, joints and Jacobs
 bogies (each carrying its two cars, its hinge on the joint plane), the turned last
 end coach and the one-car set's bogies and couplers at both ends (a set is held to

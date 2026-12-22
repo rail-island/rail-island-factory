@@ -65,6 +65,8 @@ export interface BogieSpec {
   overhang?: number;
   /** The sections it carries: two for a Jacobs bogie under a joint (MeshCore.bogie). */
   sections?: number[];
+  /** Spring seats under the primary and secondary springs, where no skirt hides them (the ICE 1). */
+  seats?: boolean;
 }
 
 /**
@@ -93,6 +95,7 @@ function unitBogieGeometry(c: Coach, x: number, b: BogieSpec): void {
         // the axle box and its pair of primary coils
         block(m, "bogie", x + dx - 0.16, x + dx + 0.16, ay - 0.12, ay + 0.06, ...side(s, fz - 0.1, fz + 0.1));
         for (const d of [-0.24, 0.24]) coil(m, "spring", x + dx + d, s * fz, ay - 0.02, ay + 0.06, 0.06, 1, 8);
+        if (b.seats) for (const d of [-0.24, 0.24]) block(m, "bogie", x + dx + d - 0.079, x + dx + d + 0.079, ay - 0.05, ay - 0.015, ...side(s, fz - 0.085, fz + 0.085));
       }
     }
     // the transoms
@@ -102,6 +105,8 @@ function unitBogieGeometry(c: Coach, x: number, b: BogieSpec): void {
     const top = Math.max(b.top, ay + 0.36);
     block(m, "bogie", x - 0.2, x + 0.2, top - 0.12, top, -fz - 0.05, fz + 0.05);
     for (const s of [-1, 1]) {
+      const seat = b.air ? 0.255 : 0.17;
+      if (b.seats) block(m, "bogie", x - seat, x + seat, ay + 0.085, ay + 0.125, ...side(s, fz - seat, fz + seat));
       if (b.air) {
         const bag = ngon(12, 0.2, 0, x, s * fz);
         m.loft("rubber", bag, ay + 0.12, ngon(12, 0.24, 0, x, s * fz), (ay + 0.12 + top - 0.12) / 2, false);

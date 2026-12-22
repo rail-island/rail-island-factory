@@ -1,6 +1,6 @@
 // Orthographic comparison of the foreign multiple units' GLB vertices with the
 // native BMP landmarks in assets/<folder>/native/<key>/landmarks.json (db628.ts,
-// mavMdmot.ts, ice1.ts). Node only. See docs/models/foreign-units.md.
+// mavMdmot.ts; the TGV and the ICE 1 follow their photographs instead). Node only. See docs/models/foreign-units.md.
 //
 // The method is emuComparison.ts's: every canvas is the native BMP's, 0.1 m a
 // pixel, measured physically (v = 10 * (H - y)), the side's column follows the
@@ -14,7 +14,6 @@ import type { CoachComparisonRow, CoachLandmark } from "./csdCoachComparison.ts"
 import { bmpSize } from "./csdCoachComparison.ts";
 import { DB628_DESIGNS, DB628_LENGTH, DB628_MAP } from "./db628.ts";
 import { MDMOT_DESIGNS, MDMOT_K_Y, MDMOT_K_Z, MDMOT_MAPS, mdmotLength } from "./mavMdmot.ts";
-import { ICE1_DESIGNS, ICE1_MAPS, ice1Length, ICE1_K_Y } from "./ice1.ts";
 
 export { meanAbsoluteError, bmpSize } from "./csdCoachComparison.ts";
 
@@ -49,15 +48,13 @@ function sideFns(x0: number, length: number, k = 1): Pick<UnitTransfer, "side" |
 
 const db = { ...sideFns(DB628_MAP.x0, DB628_LENGTH) };
 const md = MDMOT_MAPS.motorCar;
-const ice = ICE1_MAPS.powerCar;
 
 export const UNIT_TRANSFERS: readonly UnitTransfer[] = [
   { key: "db_628", title: "DB 628 motor car", id: "proc-vehicle-db-628", params: { livery: "mint" }, folder: "db-628", native: "native/db_628", report: "COMPARISON.md", ...db, kX: 1, kY: 1, kZ: 1, files: "`generator/db628.ts`, `generator/db628Face.ts`" },
   { key: "mav_mdmot", title: "MAV MDmot motor car", id: "proc-vehicle-mav-mdmot", params: { unit: "motorCar" }, folder: "mav-mdmot", native: "native/mav_mdmot", report: "COMPARISON.md", ...sideFns(md.x0, mdmotLength("motorCar")), kX: 1, kY: MDMOT_K_Y, kZ: MDMOT_K_Z, files: "`generator/mavMdmot.ts`" },
-  { key: "ice_loco", title: "ICE 1 power car", id: "proc-vehicle-ice-1", params: { unit: "powerCar" }, folder: "ice-1", native: "native/ice_loco", report: "COMPARISON.md", ...sideFns(ice.x0, ice1Length("powerCar")), kX: 1, kY: ICE1_K_Y, kZ: 1, files: "`generator/ice1.ts`" },
 ];
 
-const DESIGNS: readonly ProceduralDesign[] = [...DB628_DESIGNS, ...MDMOT_DESIGNS, ...ICE1_DESIGNS];
+const DESIGNS: readonly ProceduralDesign[] = [...DB628_DESIGNS, ...MDMOT_DESIGNS];
 
 export function unitTransfer(key: string): UnitTransfer {
   const t = UNIT_TRANSFERS.find((x) => x.key === key);

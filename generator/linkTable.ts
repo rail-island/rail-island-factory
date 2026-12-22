@@ -200,6 +200,14 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Plzen, Autobusove nadrazi, Solaris Urbino.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_Autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_Solaris_Urbino.jpg" },
     { title: "Wikimedia Commons: Solaris Urbino 15 CNG, -1205, DP Bratislava", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_15_CNG,_-1205,_DP_Bratislava_(27928996957).jpg" },
   ],
+  "proc-vehicle-ice-1": [
+    { title: "Wikipedia (de): ICE 1", url: "https://de.wikipedia.org/wiki/ICE_1" },
+    { title: "Wikimedia Commons: Offenburg ICE Triebkopf 401 584-8", url: "https://commons.wikimedia.org/wiki/File:2007_07_29_Offenburg_ICE_Triebkopf_401_584-8.jpg" },
+    { title: "Wikimedia Commons: Bf Leipzig Hbf, 401 xxx.jpg", url: "https://commons.wikimedia.org/wiki/File:J23_662_Bf_Leipzig_Hbf,_401_xxx.jpg" },
+    { title: "Wikimedia Commons: DB ICE1 401 585 Dresden Hauptbahnhof", url: "https://commons.wikimedia.org/wiki/File:DB_ICE1_401_585_Dresden_Hauptbahnhof_11_25.jpg" },
+    { title: "Wikimedia Commons: Bordrestaurant.jpg", url: "https://commons.wikimedia.org/wiki/File:Bordrestaurant.jpg" },
+    { title: "Wikimedia Commons: Stromabnehmer ICE 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Stromabnehmer_ICE_1.jpg" },
+  ],
   "proc-vehicle-tgv": [
     { title: "Wikipedia: TGV Sud-Est", url: "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est" },
     { title: "Wikipedia: TGV Atlantique", url: "https://en.wikipedia.org/wiki/SNCF_TGV_Atlantique" },
