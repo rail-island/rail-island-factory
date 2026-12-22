@@ -9,7 +9,17 @@ the measurements they rest on and the known differences from the photographs.
 
 ## adl-enviro400
 
-Not redrawn yet.
+The original body of 2005-2014 (not the MMC or the City) with London's two doors (`generator/enviro400.ts`): Stagecoach
+London's LX12 buses in red, MX58 FUP in Stagecoach's white, blue, orange and red. Side-on photograph at 109.5 px/m.
+
+- **Front**: the windscreen's foot curves like a smile (1.12 m, 1.35 m at the pillars); one black field up to an upper
+  windscreen that leans back 0.6 m into the roof; three small round lamps a side in a leaf; bright branch guards.
+- **Side**: a round-nosed first upper window, a round-shouldered last one, the last lower one cut round at its rear foot;
+  black doors at 0.41 and 5.79 m, axles at 2.74 and 8.65 m; a blank staircase panel and tall louvres on the driver's side.
+- **Tail**: a black shield (1.76 m wide, foot at 1.63 m) with the route in it, a panel with three fans above (London only),
+  two slots over the engine lid, round amber and red lamps, a second amber pair at 3.27 m.
+- **Differs**: mirrored, so that the doors are on the game's kerb side. The photographed bus is about 10.1 m long: a narrow
+  bay is added for the model's 10.8 m. The Stagecoach bus had one door. Adverts and route branding are left out.
 
 ## blue-bird-vision
 
@@ -222,7 +232,17 @@ The same first-generation body as `mb-citaro` in SuedbadenBus's dark blue.
 
 ## mb-o305
 
-Not redrawn yet.
+The first VOV standard body with two double doors (`generator/mbO305.ts`), painted as the preserved Heppenheim bus
+HP-WM 110 (ivory, dark red); the tail and the door side are from a Wuppertal bus.
+
+- **Front**: a tall two-pane windscreen (1.40 to 2.38 m) with round upper corners under a projecting red visor that holds
+  the blind; single round lamps at 0.86 m, fog lamps in the red bumper, the star between slats and a recessed coupling.
+- **Side**: doors at 0.31 and 6.12 m with black centre strips, axles at 2.6 and 8.2 m; round-cornered windows, seven on
+  the driver's side; a chrome-edged rub rail, a red band; a wedge-shaped route box on the roof's edge at the kerb.
+- **Tail**: the window in three, the outer panes wrapped round the corners; a flat engine flap between two black joints,
+  a column of an amber and round red lamps on each corner, a small route window in the roof.
+- **Differs**: the red of the tail is inferred from the sides (no photograph shows that bus's tail); the Transperth bus
+  among the references has another body and was not used.
 
 ## mb-o345-g
 

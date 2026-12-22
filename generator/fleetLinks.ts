@@ -19,6 +19,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Alexander Dennis Enviro400", url: "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro400" },
     { title: "Wikimedia Commons: Stagecoach Yorkshire, Alexander Dennis Enviro400H (12164, YN62 BEY) (8665170139).jpg", url: "https://commons.wikimedia.org/wiki/File:Stagecoach_Yorkshire,_Alexander_Dennis_Enviro400H_(12164,_YN62_BEY)_(8665170139).jpg" },
     { title: "Wikimedia Commons: Alexander Dennis Enviro 400 (16302529900).jpg", url: "https://commons.wikimedia.org/wiki/File:Alexander_Dennis_Enviro_400_(16302529900).jpg" },
+    { title: "Wikimedia Commons: LX12DGF-Ilford-P1630866.jpg", url: "https://commons.wikimedia.org/wiki/File:LX12DGF-Ilford-P1630866.jpg" },
+    { title: "Wikimedia Commons: RouteBranded275-LX12DDN-Barkingside-P1410632 (36216312794).jpg", url: "https://commons.wikimedia.org/wiki/File:RouteBranded275-LX12DDN-Barkingside-P1410632_(36216312794).jpg" },
+    { title: "Wikimedia Commons: RouteBranded275-LX12DDF-Barkingside-P1410649 (36863031946).jpg", url: "https://commons.wikimedia.org/wiki/File:RouteBranded275-LX12DDF-Barkingside-P1410649_(36863031946).jpg" },
+    { title: "Wikimedia Commons: Stagecoach London 10123 LX12 DDV.jpg", url: "https://commons.wikimedia.org/wiki/File:Stagecoach_London_10123_LX12_DDV.jpg" },
+    { title: "Wikimedia Commons: MX58 FUP Stagecoach Events (Manchester) Enviro 400. 19426 Olympic games vehicle. (7614912844).jpg", url: "https://commons.wikimedia.org/wiki/File:MX58_FUP_Stagecoach_Events_(Manchester)_Enviro_400._19426_Olympic_games_vehicle._(7614912844).jpg" },
+    { title: "Wikimedia Commons: MX58 FUP Olympic Games Vehicle Stagecoach Events (Manchester) Enviro 400. 19428 (7614912678).jpg", url: "https://commons.wikimedia.org/wiki/File:MX58_FUP_Olympic_Games_Vehicle_Stagecoach_Events_(Manchester)_Enviro_400._19428_(7614912678).jpg" },
   ],
   "proc-vehicle-adl-enviro500": [
     { title: "Wikipedia: Alexander Dennis Enviro500", url: "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500" },
@@ -1181,6 +1187,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Mercedes-Benz O305", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_O305" },
     { title: "Wikimedia Commons: Mercedes-Benz O 305 Heppenheim 100 1915.JPG", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_O_305_Heppenheim_100_1915.JPG" },
     { title: "Wikimedia Commons: MBO305-307-Transperth.JPG", url: "https://commons.wikimedia.org/wiki/File:MBO305-307-Transperth.JPG" },
+    { title: "Wikimedia Commons: Mercedes-Benz O 305 Heppenheim 100 1914.JPG", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_O_305_Heppenheim_100_1914.JPG" },
+    { title: "Wikimedia Commons: Wuppertal Engelsfest 2015 030 (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Wuppertal_Engelsfest_2015_030_(cropped).jpg" },
+    { title: "Wikimedia Commons: Wuppertal Engelsfest 2015 028.jpg", url: "https://commons.wikimedia.org/wiki/File:Wuppertal_Engelsfest_2015_028.jpg" },
   ],
   "proc-vehicle-mb-o345-g": [
     { title: "Wikipedia (German): Mercedes-Benz O 345", url: "https://de.wikipedia.org/wiki/Mercedes-Benz_O_345" },

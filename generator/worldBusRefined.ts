@@ -10,7 +10,7 @@
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { endBadge, endLettering, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
+import { endLettering, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -51,18 +51,6 @@ function gutters(c: CityCtx, s: WorldBusSpec, y: number): void {
   }
 }
 
-/** Louvres on side `sd` over u0..u1, y0..y1: a dark surround and its slats. */
-function louvres(c: CityCtx, sd: number, u0: number, u1: number, y0: number, y1: number, mat = "grille"): void {
-  const [x0, x1] = [c.x(u1), c.x(u0)];
-  c.d.fit("louvres", (x0 + x1) / 2, () => {
-    const m = c.m();
-    sideSlab(m, "frame", c.frame, sd, x0 - 0.03, x1 + 0.03, y0 - 0.03, y1 + 0.03, 0.008);
-    const n = Math.max(2, Math.floor((y1 - y0) / 0.065));
-    const p = (y1 - y0) / n;
-    for (let i = 0; i < n; i++) sideSlab(m, mat, c.frame, sd, x0, x1, y0 + i * p + p * 0.2, y0 + (i + 1) * p - p * 0.2, 0.018);
-  });
-}
-
 /** Hinged flaps on side `sd` (luggage bays, engine and service doors): a seam round each and a chrome handle. */
 function flaps(c: CityCtx, sd: number, runs: ReadonlyArray<readonly [number, number]>, y0: number, y1: number): void {
   for (const [u0, u1] of runs) {
@@ -101,22 +89,6 @@ function sideStrip(c: CityCtx, s: WorldBusSpec, sd: number, u0: number, u1: numb
   }
 }
 
-/**
- * A double-decker's glazed staircase on side `sd`: a band of glass `w` long rising
- * diagonally from the lower deck's windows at ua to the upper deck's at ub, in a frame.
- */
-function staircase(c: CityCtx, s: WorldBusSpec, sd: number, ua: number, ub: number, w: number): void {
-  const low = s.screen.y1;
-  const up = s.upper!.pane.glass[0];
-  const [xa, xb] = [c.x(ua), c.x(ub)];
-  const d = w * Math.sign(xb - xa);
-  c.d.fit("staircase glazing", (xa + xb) / 2, () => {
-    const m = c.m();
-    sidePoly(m, "frame", c.frame, sd, [[xa - d * 0.06, low - 0.06], [xa + d * 1.06, low - 0.06], [xb + d * 1.06, up + 0.06], [xb - d * 0.06, up + 0.06]], 0.012);
-    sidePoly(m, "glassDark", c.frame, sd, [[xa, low - 0.04], [xa + d, low - 0.04], [xb + d, up + 0.04], [xb, up + 0.04]], 0.03);
-  });
-}
-
 /** The route box on the tail between the decks (or under the rear window): a dark box and its lit text. */
 function rearRouteBox(c: CityCtx, y0: number, y1: number, half = 0.45): void {
   c.d.fit("rear route box", c.tail, () => {
@@ -130,15 +102,6 @@ function platformPole(c: CityCtx, s: WorldBusSpec): void {
   const [d0, d1] = s.doors[s.doors.length - 1]!;
   const xp = c.x((d0 + d1) / 2);
   c.d.fit("platform pole", xp, () => c.m().rod("chrome", [xp, s.door.bottom + 0.02, c.hw - 0.05], [xp, s.door.top - 0.02, c.hw - 0.05], 0.022, 8));
-}
-
-/** The maker's name on the nose at height y, and (`band`) the dark panel the head lamps sit in, across the nose. */
-function noseName(c: CityCtx, s: WorldBusSpec, y: number, band = false): void {
-  c.d.fit("nose name", c.nose, () => {
-    const m = c.m();
-    endLettering(m, c.frame, 1, -0.3, 0.3, y, 0.05, 0.02);
-    if (band) endSlab(m, "frame", c.frame, 1, -c.hw + 0.06, c.hw - 0.06, s.lamps.y0 - 0.06, s.lamps.y1 + 0.06, 0.004);
-  });
 }
 
 /**
@@ -156,21 +119,6 @@ function spats(c: CityCtx, s: WorldBusSpec, mat: string): void {
       for (const sd of [-1, 1]) sideSlab(c.m(), mat, c.frame, sd, x - half, x + half, 0.4, top, 0.024, 0.005);
     });
   }
-}
-
-/**
- * Service flaps low on the left between the axles (the batteries, the fuel filler, the
- * heater): two flaps with handles, clear of the arches, and the filler's chrome cap.
- */
-function serviceFlaps(c: CityCtx, s: WorldBusSpec): void {
-  const r = s.wheelRadius + 0.12;
-  const a0 = s.axles[0]!.at + r + 0.25;
-  const a1 = s.axles[1]!.at - r - 0.25;
-  if (a1 - a0 < 2.0) return;
-  const top = Math.min(s.belt - 0.08, s.floor + 0.62);
-  flaps(c, -1, [[a0, a0 + 0.9], [a1 - 0.9, a1]], s.floor + 0.08, top);
-  const xf = c.x(a0 + 1.25);
-  c.d.fit("fuel filler", xf, () => sideSlab(c.m(), "chrome", c.frame, -1, xf - 0.07, xf + 0.07, top - 0.16, top - 0.04, 0.016));
 }
 
 /** A ring of n points round (z, y) on an end, for an outline. */
@@ -796,25 +744,6 @@ export const leylandNational: Extras = (c, s) => {
   });
   c.d.fit("fuel filler", c.x(5.2), () => sideSlab(c.m(), "chrome", c.frame, -1, c.x(5.26), c.x(5.14), 0.66, 0.84, 0.016));
   stalkMirrors(c, { back: 0.52, y: 2.42, head: 2.12, fwd: 0.42, w: 0.15, h: 0.32, mat: "frame" });
-};
-
-/** Mercedes-Benz O 305, the German standard bus: the dark lamp band, the star on the nose (its finish) and the tail, hatches in the red roof, gutters, the engine's louvres. */
-export const o305: Extras = (c, s) => {
-  noseName(c, s, s.lamps.y1 + 0.3, true);
-  c.d.fit("rear star", c.tail, () => endBadge(c.m(), c.frame, -1, 0, s.back.grille![1] + 0.14, 0.07, 0.026, true));
-  hatches(c, s, [2.6, 6.0, 9.0], "red");
-  gutters(c, s, s.eave - 0.1);
-  louvres(c, -1, 9.0, 10.4, 0.5, 0.8);
-  serviceFlaps(c, s);
-};
-
-/** Alexander Dennis Enviro400: the staircase window behind the driver, the engine bay's louvres at the rear corners, the rear route box, hatches and gutters. */
-export const enviro400: Extras = (c, s) => {
-  staircase(c, s, -1, 1.3, 2.5, 0.85);
-  for (const sd of [-1, 1]) louvres(c, sd, 9.4, 10.5, 0.5, 0.95);
-  rearRouteBox(c, 2.22, 2.48);
-  hatches(c, s, [3.0, 7.6]);
-  gutters(c, s, s.eave - 0.08);
 };
 
 /** A rounded roof fairing's cross-section (z, y): `half` wide each way from `y0` up to `top`, its upper edges rounded by `r`. */

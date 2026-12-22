@@ -31,6 +31,9 @@ export interface HistoryEntry {
 export const HISTORY_PROMPT_MAX = 240;
 
 export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = {
+  "proc-vehicle-adl-enviro400": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (smile-shaped windscreen foot, curved upper windscreen, branch guards, shield-shaped rear window)." },
+  ],
   "proc-vehicle-alstom-citadis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it as Bordeaux's Citadis with its own front, side and rear shapes (egg-shaped nose, single lamp, slate arch)." },
   ],
@@ -93,6 +96,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-mb-citaro-blue": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (W-footed windscreen, drawn-out lamps, dropped driver's window, dark blue with a long roof cover)." },
+  ],
+  "proc-vehicle-mb-o305": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (two-pane arched windscreen under a red visor, round lamps, rear window in three round its corners)." },
   ],
   "proc-vehicle-mb-o345-g": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (wrapped one-piece windscreen, bumper with a hanging panel, sliding windows, yellow and red)." },

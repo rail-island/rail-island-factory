@@ -66,9 +66,9 @@ with two; [buses.md](buses.md)).
 | `veh-curitiba-biarticulado` | 5,797 | 13,240 | the boarding flaps folded under the doors' high sills (the tube stations), three air-conditioning units, hatches, gutters, the name on the nose |
 | `veh-ikarus-260` | 3,118 | 9,948 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-leyland-national` | 3,088 | 9,663 | curved ends of its own (below), the louvred roof pod, the rail under the cove, riveted panel joints, hoppers, the driver's sliding window, the emergency door, stalk mirrors |
-| `veh-mb-o305` | 2,994 | 7,326 | the dark lamp band, the star on the nose and the tail, hatches in the red roof, gutters, the engine's louvres, service flaps |
+| `veh-mb-o305` | 2,994 | 9,559 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-skoda-14tr` | 3,152 | 9,840 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
-| `veh-adl-enviro400` | 3,020 | 7,292 | the staircase window behind the driver, the engine bay's louvres at both rear corners, the rear route box, hatches, gutters |
+| `veh-adl-enviro400` | 3,020 | 9,749 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-karosa-sm11` | 3,000 | 9,568 | curved ends and sides of its own (`karosaLiaz.ts`, [recognisable-buses.md](recognisable-buses.md)) |
 | `veh-liaz-677` | 2,908 | 9,674 | curved ends and sides of its own (`karosaLiaz.ts`, [recognisable-buses.md](recognisable-buses.md)), the doors behind the axles |
 | `veh-bristol-lodekka` | 3,030 | 9,908 | a body of its own (below) |
