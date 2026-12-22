@@ -449,6 +449,13 @@ describe("the articulated trams", () => {
 describe("the native comparison", () => {
   it.each(TRAM_TRANSFERS.map((t) => [t.key] as const))("%s keeps its windows and doors on their native boxes", (key) => {
     const rows = tramComparison(key);
+    // the GT4's drawing is a rigid 14 m car; the model is the photographed Stuttgart GT4, whose
+    // windows and doors all lie elsewhere (assets/gt4/SOURCES.md), so no row is held to a box
+    if (key === "tram_kvag_gt4") {
+      expect(rows.length).toBe(13);
+      expect(rows.filter((r) => /^(window|door|windscreen)/.test(r.element)).every((r) => /moved deliberately/.test(r.uncertainty))).toBe(true);
+      return;
+    }
     expect(rows.length).toBeGreaterThanOrEqual(15);
     const exact = rows.filter((r) => /^(window|door|left window|end window|cab door)/.test(r.element) && !/moved deliberately/.test(r.uncertainty));
     expect(exact.length).toBeGreaterThanOrEqual(4);
@@ -462,9 +469,11 @@ describe("the native comparison", () => {
     // the end BMP's canvas-wide windscreen and belt, whose widths the drawing does not measure;
     // its rear window curves as the drawing's side view shows, not in the XML's straight rake;
     // and its ends are curved surfaces, so the saloon's belt starts 2 px further in
+    // the GT4 is the photographed articulated car, the drawing a rigid one (assets/gt4/SOURCES.md):
+    // its figure only records the distance
     // the T6A5 and KT8D5: their raked faces and belts follow the photographs, the windscreen between
     // its corner posts and the face narrower than the end BMP's canvas (docs/models/recognisable-trams.md)
-    const limits: Record<string, number> = { tram_ckd_t3: 1.95, tram_ckd_t6: 2.0, tram_ckd_kt8: 1.65, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
+    const limits: Record<string, number> = { tram_ckd_t3: 1.95, tram_ckd_t6: 2.0, tram_ckd_kt8: 1.65, tram_ckd_kt4: 2.65, tram_kvag_gt4: 5.95, "m_mmz_81-71l": 1.75 };
     for (const t of TRAM_TRANSFERS) expect(meanAbsoluteError(tramComparison(t.key)), t.key).toBeLessThanOrEqual(limits[t.key]!);
   });
 

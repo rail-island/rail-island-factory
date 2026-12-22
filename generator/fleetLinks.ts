@@ -959,6 +959,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: KTM-5", url: "https://en.wikipedia.org/wiki/KTM-5" },
     { title: "Wikimedia Commons: Tram 71-605 in Yaroslavl 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_71-605_in_Yaroslavl_01.jpg" },
   ],
+  "proc-vehicle-kvag-gt4": [
+    { title: "Wikipedia (de): Maschinenfabrik Esslingen GT4", url: "https://de.wikipedia.org/wiki/Maschinenfabrik_Esslingen_GT4" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Stra\u00dfenbahnmuseum GT4 632.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Stra%C3%9Fenbahnmuseum_GT4_632.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Stra\u00dfenbahnmuseum GT4 631.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Stra%C3%9Fenbahnmuseum_GT4_631.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Mercedesstra\u00dfe GT4 629.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Mercedesstra%C3%9Fe_GT4_629.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Mercedesstra\u00dfe GT4 632.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Mercedesstra%C3%9Fe_GT4_632.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Mercedesstra\u00dfe GT4 632 hinten.JPG", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Mercedesstra%C3%9Fe_GT4_632_hinten.JPG" },
+  ],
   "proc-vehicle-kyiv-12": [
     { title: "Wikimedia Commons: \u041a\u0438\u0457\u0432-12.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2-12.jpg" },
   ],
@@ -2061,6 +2069,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Tramvaje v Brn\u011b (62).jpg", url: "https://commons.wikimedia.org/wiki/File:Tramvaje_v_Brn%C4%9B_(62).jpg" },
     { title: "Wikimedia Commons: Brno, \u0160ilingrovo n\u00e1m\u011bst\u00ed, Tatra K2YU \u010d. 1123.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0ilingrovo_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2YU_%C4%8D._1123.jpg" },
     { title: "Wikimedia Commons: Brno, M\u011bsto Brno, Moravsk\u00e9 n\u00e1m\u011bst\u00ed, Tatra K2 (4).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_M%C4%9Bsto_Brno,_Moravsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2_(4).jpg" },
+  ],
+  "proc-vehicle-tatra-kt4": [
+    { title: "Wikipedia: Tatra KT4", url: "https://en.wikipedia.org/wiki/Tatra_KT4" },
+    { title: "Wikimedia Commons: G\u00f6rlitz Tatra no. 6 July 1992.jpg", url: "https://commons.wikimedia.org/wiki/File:G%C3%B6rlitz_Tatra_no._6_July_1992.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Gera DDR Tatra Tram 320 and Trabant. Aug 1989.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Gera_DDR_Tatra_Tram_320_and_Trabant._Aug_1989.jpg" },
+    { title: "Wikimedia Commons: 20220604 Tatra KT4 Weimar.jpg", url: "https://commons.wikimedia.org/wiki/File:20220604_Tatra_KT4_Weimar.jpg" },
+    { title: "Wikimedia Commons: 302+318Demiani.JPG", url: "https://commons.wikimedia.org/wiki/File:302%2B318Demiani.JPG" },
+    { title: "Wikimedia Commons: TLT Tatra KT4D 170 02-12-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:TLT_Tatra_KT4D_170_02-12-2022.jpg" },
   ],
   "proc-vehicle-tatra-kt8": [
     { title: "Wikipedia: Tatra KT8D5", url: "https://en.wikipedia.org/wiki/Tatra_KT8D5" },

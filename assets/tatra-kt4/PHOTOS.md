@@ -1,6 +1,6 @@
 # Tatra KT4 - reference photos
 
-One model (vlakosimdb tram_ckd_kt4). The KT4 never ran in Czech passenger service; the photographs are Tallinn's KT4D, the type the model reproduces, in a different livery.
+One model (vlakosimdb tram_ckd_kt4). The KT4 never ran in Czech passenger service; these photographs are Tallinn's KT4D. The modelled car, Goerlitz 6, and the other East German cars are listed in [SOURCES.md](SOURCES.md#photographs).
 
 All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px on the long side and saved as JPEG (quality 85). The page URL is the exact percent-encoded title. All licences require attribution (BY) and, for BY-SA, share-alike.
 
