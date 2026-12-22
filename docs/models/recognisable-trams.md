@@ -108,7 +108,13 @@ and its own rounder lamp units and curved white band are not drawn. Simplified: 
 
 ## strasbourg-eurotram
 
-Not redrawn yet.
+`generator/tramEurotram.ts`, `test/face-eurotram-cobra.test.ts`; the seven-section cars of 1994 (1003, 1004) in CTS silver, white and green.
+
+- **Front and tail** (two cabs): one glass from the green lamp panel (foot 1.27 m) 2.3 m back into the roof, a thin light arch round it, the green desk seen through it; oval lamp units, a round lamp between them; the white rim (0.38-0.85 m) cut by a black slash at each corner.
+- **Side**: the sail-shaped cab window behind the arch, a camera pod behind its head; long sections of four tall rounded bays, the outer two one-leaf doors 1.7 m wide, between short sections of one bay; a dark gutter under the roof, the wheels behind the skirt.
+- **Roof**: vents behind the glass, flat grilles, the pantograph at the back of the first long section.
+- **Measured** on 1004's side view (163 px/m of the model), 1005 and a head-on front, 1037, and a view from above.
+- **Differs**: the model keeps its 36.5 x 3.4 m (the real car: 33.1 x about 3.0 m); section lengths are read off perspective photographs; the CTS emblem, the turquoise door strips and the bellows' light middle ring are left out; the tail's red lamps are inferred.
 
 ## tatra-k2
 
@@ -169,4 +175,11 @@ Not redrawn yet.
 
 ## zurich-cobra
 
-Not redrawn yet.
+`generator/tramCobra.ts`, `test/face-eurotram-cobra.test.ts`; VBZ's blue and white, as 3082 on route 3.
+
+- **Front**: a slanted screen (1.4 to 2.8 m, 0.6 m of rake) 0.4 m behind the tip of a black hood with slanted lamps in its lower corners and the city's crest; the display in a white arch under the blue cap; the slatted grille in the blue jaw; one long white mirror on the door side.
+- **Side**: the hood's black runs back under the cab window, the white band rises behind it and the cap runs down into the blue stripe (2.81-3.1 m); one-way: seven black doors on the right (1, 2, 1, 2, 1 a module), 4, 3, 3, 3, 4 rounded windows on the left.
+- **Tail**: the front's shape with red lamp units, an unlit display, no wipers, crest or mirror.
+- **Roof**: the pantograph on the first module, grey vents on all.
+- **Measured** on 3082 (96 px/m), 3030's left side (135 px/m) and its tail; 3002's right side.
+- **Differs**: the model keeps its 37 m (the real car: 36 m); the six single axles follow the class name (Be 5/6) and the doors' places, no photograph shows them; no VBZ logos, panel joints or yellow rail in the tail window.

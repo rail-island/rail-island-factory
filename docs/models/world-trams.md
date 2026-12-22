@@ -1,7 +1,7 @@
 # World trams
 
 **Covers** - the 99 trams from around the world on the dimension-driven world tram kit: rigid cars on bogies or a single truck, two- and three-section articulated cars on Jacobs bogies, multi-articulated low-floor cars on floating modules, the ULF's portals, the rubber-tyred Translohr, double-deckers with a covered or open top deck, open cross-bench cars, the steam and cable trams; the kit's `WorldTramSpec`, its front library, shapes and extras, the collectors, the doors, the distant model, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/worldTramKit.ts`, `generator/worldTramShapes.ts`, `generator/worldTramsEurope.ts`, `generator/worldTramsWorld.ts`, `generator/worldTrams.ts`, `generator/tramKit.ts` (`Tram`, `articulate`, the pantographs), `generator/csdCoachParts.ts` (volumes, windows, doors), `generator/lodTrams.ts` (`volumeShell`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldTrams.test.ts`, `test/worldFleet.test.ts`, `test/doorsSuite.ts`, `test/pantographs.test.ts`
+**Code** - `generator/worldTramKit.ts`, `generator/worldTramShapes.ts`, `generator/worldTramsEurope.ts`, `generator/tramEurotram.ts`, `generator/tramCobra.ts`, `generator/worldTramsWorld.ts`, `generator/worldTrams.ts`, `generator/tramKit.ts` (`Tram`, `articulate`, the pantographs), `generator/csdCoachParts.ts` (volumes, windows, doors), `generator/lodTrams.ts` (`volumeShell`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldTrams.test.ts`, `test/worldFleet.test.ts`, `test/doorsSuite.ts`, `test/pantographs.test.ts`
 **See also** - [trams.md](trams.md) (the vlakosimdb trams the kit builds on), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [vehicle-rig.md](vehicle-rig.md), [doors.md](doors.md), [interiors.md](interiors.md), [loading-gauge.md](loading-gauge.md), [animation.md](animation.md) (liftable mechanisms, collector heights), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md)
 
 ## The designs
@@ -12,7 +12,7 @@ OpenTTD road vehicle on tram track), modelled on the photographs in `assets/<ref
 (the folder named like the id without `veh-`), whose `SOURCES.md` gives the published figures
 and marks the estimates. **The ids are stored in saved maps: never rename one.** Sizes are
 over the bodies (length x width x roof crown, equipment aside); the running gear front to back
-(B bogie, J Jacobs bogie under a joint, P portal, T single truck, G guided rubber-tyred axle);
+(B bogie, J Jacobs bogie under a joint, P portal, A single axle, T single truck, G guided rubber-tyred axle);
 the collector raised to the game's trolley wire; the real gauge in mm (the model rides on the
 factory's standard-gauge wheelsets); the OpenTTD introduction year and capacity (seats and
 standing room); exterior triangles at the defaults.
@@ -44,7 +44,7 @@ standing room); exterior triangles at the defaults.
 | `veh-berlin-flexity` | Berlin Flexity | 5 | 30 x 2.4 x 3.6 | modern, 2 cabs | BBB | arm | 1435 | 2011 / 180 | 7,488 | length: short, long |
 | `veh-stadler-variobahn` | Stadler Variobahn | 5 | 31.8 x 2.3 x 3.4 | flat, 2 cabs | BBB | arm | 1435 | 2002 / 180 | 8,636 | livery: munich, graz |
 | `veh-stadler-tango` | Stadler Tango | 4 | 43.75 x 2.3 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 280 | 10,484 | livery: geneva, basel |
-| `veh-zurich-cobra` | Zurich Cobra Be 5/6 | 5 | 37 x 2.4 x 3.6 | pointed | BBB | arm | 1000 | 2001 / 230 | 11,686 | - |
+| `veh-zurich-cobra` | Zurich Cobra Be 5/6 | 5 | 37 x 2.4 x 3.6 | pointed | APPPPA | arm | 1000 | 2001 / 230 | 21,260 | - |
 | `veh-zurich-tram-2000` | Zurich Tram 2000 | 2 | 21.65 x 2.2 x 3.3 | angular | BBJ | arm | 1000 | 1976 / 150 | 6,872 | - |
 | `veh-swiss-standard-tram` | Swiss Standard Tram | 1 | 13.75 x 2.2 x 3.1 | pcc, 2 cabs | BB | diamond | 1000 | 1940 / 100 | 5,680 | - |
 | `veh-brussels-pcc` | Brussels PCC 7900 | 3 | 27.8 x 2.2 x 3.2 | pcc, 2 cabs | BBJJ | arm | 1435 | 1971 / 160 | 9,324 | - |
@@ -112,7 +112,7 @@ standing room); exterior triangles at the defaults.
 | `veh-trieste-opicina` | Trieste Opicina Tram | 1 | 11 x 2.2 x 3.3 | retro, 2 cabs | BB | diamond | 1000 | 1935 / 90 | 5,116 | - |
 | `veh-budapest-ganz-uv` | Ganz UV | 1 | 14.4 x 2.3 x 3.15 | duewag | BB | diamond | 1435 | 1956 / 105 | 5,092 | - |
 | `veh-wroclaw-skoda-16t` | Skoda 16T | 5 | 31.2 x 2.4 x 3.46 | bulb | BBB | arm | 1435 | 2006 / 200 | 7,780 | - |
-| `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 36.5 x 2.4 x 3.4 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 13,534 | - |
+| `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 36.5 x 2.4 x 3.4 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 26,592 | - |
 | `veh-montpellier-citadis` | Montpellier Citadis 302 | 5 | 32.6 x 2.65 x 3.3 | modern, 2 cabs | BBB | arm | 1435 | 2000 / 220 | 8,176 | livery: line1, line2 |
 | `veh-gmunden-vario` | Gmunden Traunseetram | 3 | 31.9 x 2.4 x 3.4 | flat, 2 cabs | BBB | arm | 1000 | 2014 / 170 | 8,196 | - |
 | `veh-sarajevo-k2yu` | Tatra K2YU | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1973 / 157 | 7,208 | - |
@@ -167,14 +167,11 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   stack. These designs have their own noses (the reference photos in `assets/<name>/`):
   - `veh-dubai-citadis` (the confirmed `veh-alstom-citadis` has curved faces instead): the rounded bumper bulging
     ahead of the raked screen, its corners leaning in, the lamps in a black band at its foot;
-  - `veh-strasbourg-eurotram`: the glass bubble sweeping back and in to the roof over the green
-    lamp panel, the white rim round the nose, CTS green, white and champagne silver;
-  - `veh-zurich-cobra`: the pointed blue jaw, the black lamp band, the screen leaning far back
-    under the blue display cap, VBZ blue below and over the windows;
-  - `veh-tatra-k2`, `veh-pcc-streamliner`, `veh-siemens-combino`, `veh-siemens-ulf`, `veh-blackpool-balloon` and
+  - `veh-strasbourg-eurotram`, `veh-zurich-cobra`,
+    `veh-tatra-k2`, `veh-pcc-streamliner`, `veh-siemens-combino`, `veh-siemens-ulf`, `veh-blackpool-balloon` and
     `veh-hong-kong-tram`: curved faces (below), the last two over both decks.
-  Each carries its route and fleet number as photographed where the font allows (Combino "8" and 325, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
-  3002, K2 1123 in gold, PCC 1711, Balloon 717, Hong Kong 120).
+  Each carries its route and fleet number as photographed where the font allows (Combino "8" and 325, Citadis "1", Eurotram "C" and 1004, ULF "J" and 25, Cobra "3" and
+  3082, K2 1123 in gold, PCC 1711, Balloon 717, Hong Kong 120).
 - **Curved faces.** `faces: { front, rear }` draws an end as one painted surface instead, the buses'
   `BusFace` ([bus-faces.md](bus-faces.md): profile, bowed plan, panes and paint of any outline, pods,
   lamps, fittings). The saloon stops `dJoin` behind the end, at one plane (no `joinBack`), clear of the
@@ -191,11 +188,11 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
 - **Windows and doors.** The side windows (`windows`, `pitch`, a double-decker's `upper`) fill
   each section's straight side between the doors and the tapered ends. The doors (`doors`, metres
   from the nose; on the right only for a single-ended car, on both sides for a double-ended one)
-  are `plug`, `fold` or `swing` doors (doors.ts), their lights on the leaves, each opening onto
+  are `plug` (`doorLeaves: 1` for one wide leaf), `fold` or `swing` doors (doors.ts), their lights on the leaves, each opening onto
   the generic cabin behind its doorway (coachCabin.ts). A car whose passengers board over open
   end platforms, and an open car, opens none.
 - **Running gear** (`trucks`): `bogie` (an `m.bogie` node), `jacobs` (a bogie under a joint
-  carrying both sections), `portal` (one pair of wheels under a joint, the ULF's), `truck` (two
+  carrying both sections), `portal` (one pair of wheels under a joint, the ULF's and the Cobra's), `axle` (the same under a section itself, the Cobra's ends), `truck` (two
   axles in the body's rigid frame: lone wheelsets) and `guided` (a rubber-tyred axle and its two
   guide rollers on the central rail, the Translohr's). `cover` draws a bogie's side covers in the
   paint it names, turning with it (the Skoda 15T's, the Combino's); `shell` and `shellLod` add a design's own part to a

@@ -14,6 +14,8 @@ import {
 import { bordeauxCitadisSpec } from "./tramCitadisBordeaux.ts";
 import { baselCombinoSpec } from "./tramCombinoBasel.ts";
 import { viennaUlfCarSpec } from "./tramUlfVienna.ts";
+import { cobraSpec } from "./tramCobra.ts";
+import { eurotramSpec } from "./tramEurotram.ts";
 import { forCitySpec } from "./tramSkoda15t.ts";
 import { k2Spec, type K2Livery } from "./tatraK2.ts";
 import { balloonFarSpec, balloonSpec } from "./blackpoolBalloon.ts";
@@ -376,41 +378,7 @@ export function stadlerTangoSpec(p?: ParamValues): WorldTramSpec {
 
 const ZURICH = { skirt: "#0a58a6", body: "#f2f2ee", band: "#0a58a6" };
 
-/** The Cobra's nose: a long pointed jaw, the screen leaning back over it, the A-pillars leaning in. */
-const COBRA_NOSE: EndShape = {
-  plan: [[0, 0.56], [0.4, 0.79], [0.9, 0.93], [1.45, 1]],
-  upper: [[0, 0.46], [0.55, 0.72], [1.15, 0.91], [1.65, 1]],
-  top: [[0, 0.0], [0.55, 0.55], [1.0, 0.85], [1.35, 0.97], [1.65, 1]],
-  apron: [[0, 0.6], [0.35, -1]],
-};
-
-export function zurichCobraSpec(): WorldTramSpec {
-  const sections = [7.4, 7.0, 6.6, 7.0, 7.4];
-  const l = lay(sections, 0.4);
-  return lowFloor({
-    sections, width: 2.4, height: 3.6, front: "pointed", doubleEnded: false, gauge: 1000,
-    doors: [[1.85, 3.15], ...secDoors(l, 1.3, [1, 0.5], [1, 5.2], [3, 0.5], [3, 5.2]), [l.at(4, 4.3), l.at(4, 5.6)]],
-    trucks: bogies(1.8, l.at(0, 4.9), l.mid(2), l.at(4, 2.5)),
-    collector: arm(l.mid(2) + 0.5),
-    colors: { ...ZURICH, lampBand: "#1b1c1f" },
-    // VBZ: blue below the windows and a blue stripe over them, white between and on the roof
-    paint: [[1.0, "band"], [2.82, "body"], [3.05, "band"], [3.6, "body"]],
-    roofBoxes: [[1.7, 6.8, 0.9, 0.38, "body", 0.8], [l.at(4, 0.6), l.at(4, 5.7), 0.9, 0.38, "body", 0.8]],
-    over: {
-      // the pointed nose: a blue jaw thrust forward, a black lamp band, the screen leaning far back
-      // under a blue cap with the display
-      frontShape: COBRA_NOSE, screen: [1.45, 3.3], sign: 0.3,
-      cabPaint: [[0.95, "band"], [1.05, "body"], [1.45, "lampBand"], [3.6, "band"]],
-      nose: {
-        heads: [[1.2, 0.68, 0.055], [1.2, 0.54, 0.04]], tails: [[1.2, 0.84, 0.03]],
-        wipers: [0.3], wiperLength: 1.0, mirrors: "arm", mirrorY: 2.95,
-        route: "9", number: ["3002", 0.62, 0.32, 0.1], badges: [[1.24, 0, 0.06, "body"]], indicators: [[1.33, 0.78]],
-        grille: [0.4, 0.52, 0.24, 4, "lampBand"],
-        bumper: [0.62, 0.72, "lampBand", 0.03],
-      },
-    },
-  });
-}
+export function zurichCobraSpec(): WorldTramSpec { return cobraSpec(); }
 
 export function zurichTram2000Spec(): WorldTramSpec {
   return classic({
@@ -935,40 +903,7 @@ export function skoda16tSpec(): WorldTramSpec {
   });
 }
 
-/** The Eurotram's bubble: a round low nose, the glass dome sweeping back and in to the roof. */
-const EUROTRAM_NOSE: EndShape = {
-  plan: [[0, 0.46], [0.25, 0.7], [0.6, 0.87], [1.1, 0.97], [1.6, 1]],
-  upper: [[0, 0.28], [0.5, 0.56], [1.1, 0.8], [1.7, 0.95], [2.3, 1]],
-  top: [[0, 0.0], [0.3, 0.3], [0.7, 0.6], [1.2, 0.84], [1.7, 0.96], [2.2, 1]],
-  apron: [[0, 0.55], [0.3, -1]],
-};
-
-export function strasbourgEurotramSpec(): WorldTramSpec {
-  const sections = [6.0, 3.9, 5.2, 3.9, 5.2, 3.9, 6.0];
-  const l = lay(sections, 0.4);
-  return lowFloor({
-    sections, width: 2.4, height: 3.4, front: "bulb",
-    doors: [...[1, 3, 5].flatMap((i) => secDoors(l, 1.3, [i, 1.3]))],
-    trucks: bogies(1.8, l.at(0, 3.6), l.mid(2), l.mid(4), l.at(6, 2.4)),
-    collector: arm(l.mid(3)),
-    // CTS: a dark green skirt, a white band, the champagne-silver body (the photographed 1003)
-    colors: { skirt: "#1f5a4c", body: "#bdb7ad", band: "#f2f2ee" },
-    paint: [[0.55, "skirt"], [0.85, "band"], [3.6, "body"]],
-    over: {
-      // the bay windows: glazing almost to the floor
-      windows: [0.9, 3.0], pitch: 2.0,
-      // the glass bubble: the screen from the green lamp panel up into the roof, a white rim round the nose
-      frontShape: EUROTRAM_NOSE, screen: [1.32, 3.14], sign: 0.14,
-      cabPaint: [[0.55, "skirt"], [0.9, "band"], [1.32, "skirt"], [3.6, "body"]],
-      nose: {
-        heads: [[1.12, 0.62, 0.055]], tails: [[1.12, 0.44, 0.03]],
-        wipers: [0.25], wiperLength: 0.9, mirrors: "camera", mirrorY: 2.5,
-        route: "A", number: ["1003", 0, 0.8, 0.1, "skirt"], badges: [[1.12, 0, 0.05, "band"]], indicators: [[1.12, 0.32]],
-        bumper: [0.72, 0.88, "band", 0.05],
-      },
-    },
-  });
-}
+export function strasbourgEurotramSpec(): WorldTramSpec { return eurotramSpec(); }
 
 export const MONTPELLIER_PARAMS: readonly ParamSpec[] = [liveryParam(["line1", "Swallows"], ["line2", "Flowers"])];
 

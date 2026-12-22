@@ -148,9 +148,10 @@ export interface TruckSpec {
   /**
    * A bogie (turns under the body), a single truck (two axles in a rigid frame),
    * a Jacobs bogie under a joint carrying both sections, a portal (one pair of
-   * wheels under a joint, the ULF's), a rubber-tyred guided axle.
+   * wheels under a joint, the ULF's), the same single steered axle under a section
+   * itself (`axle`, wheelbase 0), a rubber-tyred guided axle.
    */
-  kind: "bogie" | "truck" | "jacobs" | "portal" | "guided";
+  kind: "bogie" | "truck" | "jacobs" | "portal" | "axle" | "guided";
   /** Its wheelbase (a portal or guided axle: 0). */
   wb: number;
   /** A bogie's side covers, turning with it over the wheels: their paint (none by default). */
@@ -225,6 +226,8 @@ export interface WorldTramSpec {
   doorSill?: number;
   doorTop?: number;
   doorPaint?: string;
+  /** A plug door's leaves (default two over a metre, one below): one wide sliding leaf. */
+  doorLeaves?: 1 | 2;
   trucks: readonly TruckSpec[];
   wheelRadius: number;
   /** The real track gauge, mm (the model rides on standard-gauge wheelsets). */
@@ -453,7 +456,7 @@ export interface TramCtx {
 }
 
 const motionOf = (s: WorldTramSpec, w: number): DoorMotion =>
-  s.doorKind === "plug" ? { kind: "plug", leaves: w > 1.0 ? 2 : 1 } : s.doorKind === "fold" ? { kind: "fold", leaves: w > 1.0 ? 4 : 2 } : { kind: "swing", leaves: w > 1.0 ? 2 : 1 };
+  s.doorKind === "plug" ? { kind: "plug", leaves: s.doorLeaves ?? (w > 1.0 ? 2 : 1) } : s.doorKind === "fold" ? { kind: "fold", leaves: w > 1.0 ? 4 : 2 } : { kind: "swing", leaves: w > 1.0 ? 2 : 1 };
 
 /** The doors on side s (metres from the nose): the right side's, and on a double-ended car the left side's at the same places. */
 function doorsOn(s: WorldTramSpec, side: number): ReadonlyArray<readonly [number, number]> {
@@ -591,7 +594,7 @@ function truck(t: Tram, s: WorldTramSpec, k: TruckSpec, x: number, top: number, 
       block(m, "bogie", x - 0.25, x + 0.25, ay + 0.05, top - 0.05, -hz + 0.2, hz - 0.2);
       return;
     }
-    if (k.kind === "portal") {
+    if (k.kind === "portal" || k.kind === "axle") {
       // one pair of wheels under the joint, the portal frame over them up to both sections
       m.scope("wheelset", () => t.wheelset(x, r));
       m.scope("frame", () => {
