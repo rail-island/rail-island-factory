@@ -171,6 +171,7 @@
     "proc-vehicle-concorde": 544,
     "proc-vehicle-convair-880": 535,
     "proc-vehicle-cp-2300": 899,
+    "proc-vehicle-cp-3400": 908,
     "proc-vehicle-cp-3500": 906,
     "proc-vehicle-cr-25t-coach": 305,
     "proc-vehicle-cr-blue-arrow": 867,
@@ -1778,6 +1779,21 @@
       "proc-vehicle-cp-2300?unit=middleCar": {
         "id": 12238,
         "size": 4
+      },
+      "proc-vehicle-cp-3400?": {
+        "id": 359,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-3400?formation=4 cars": {
+        "id": 367,
+        "size": 10,
+        "page": 2
+      },
+      "proc-vehicle-cp-3400?unit=middleCar": {
+        "id": 363,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-cp-3500?": {
         "id": 321,
