@@ -1,21 +1,21 @@
 # Cable car cabins
 
 **Covers** - the procedural cable car cabins (the aerial tramway car, the small gondola and the parametric chairlift chair), the reference GLBs and photos they reproduce, their dimensions, the rope, door-sill and seat datums the webapp hangs them by, the ropes the game draws for them, the chair's parameters, the triangle budget and the deviations from the references.
-**Code** - `generator/cableCabins.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
+**Code** - `generator/cableCabins.ts`, `generator/ulriksbanenCabin.ts`, `test/face-ulriksbanen-cabin.test.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
 **See also** - [world-cabins.md](world-cabins.md) (the ten world cabins on the cabin kit), [vehicles.md](vehicles.md) (the `sweep` primitive, `vehicleParts.ts`), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
 
 | id | title | reference GLB | photos | size (x * y * z) | triangles |
 |---|---|---|---|---|---|
-| `veh-cablecar-cabin` | Aerial Tramway Car | `db/cablecar/glb/cablecar-cabin.glb` | `assets/cablecar-cabin/` | 3.23 * 6.93 * 10.16 m | about 3,400 |
+| `veh-cablecar-cabin` | Aerial Tramway Car | `db/cablecar/glb/cablecar-cabin.glb` | `assets/cablecar-cabin/` | 2.53 * 6.93 * 5.13 m | about 6,400 |
 | `veh-gondola-cabin` | Small Gondola | `db/cablecar/glb/gondola-cabin.glb` | `assets/gondola-cabin/` | 2.08 * 4.89 * 2.11 m | about 3,100 |
 | `veh-chairlift-chair` | Chairlift Chair | none (new design) | `assets/chairlift/` | 2.36-4.48 * 3.80 * 1.23 m (by seats) | 1,390-2,310 |
 
 Both stand in for the hand-authored GLBs of the same names in the webapp's model
 database (`rail-island-webapp/db/cablecar/`), so they keep those models' axes and
-bounding boxes (`test/referenceModels.test.ts` allows 10% per axis; both are
-within 1.5%). `CABLE_CABINS` lists them with `CABLE_CABIN_CATALOG` (category
+bounding boxes (`test/referenceModels.test.ts` allows 10% per axis); the tramway car, redrawn from
+photographs, keeps only the height. `CABLE_CABINS` lists them with `CABLE_CABIN_CATALOG` (category
 `Cable car`, group `cabin`). Each is one mesh without parts. The budget for a
 cable cabin is 8,000 triangles.
 
@@ -29,10 +29,10 @@ the station's boarding platform is built to). The models are drawn so both stay 
 
 | design | height | rope | ropeFrac | sill | boardFrac |
 |---|---|---|---|---|---|
-| tramway car | y 0 .. 6.93 | 6.66 (sheave axis) | 0.961 (meta 0.9603) | 0.70 | 0.101 (meta 0.1009) |
+| tramway car | y 0 .. 6.93 | 6.66 (the sheaves' tread) | 0.961 (meta 0.9603) | 0.70 | 0.101 (meta 0.1009) |
 | gondola | y -0.10 .. 4.795 | 4.14 (grip jaws) | 0.866 (meta 0.866) | 0.43 | 0.108 (meta 0.109) |
 
-The constants are `CAR.axis` / `CAR.sill` and `GON.rope` / `GON.sill`; change a
+The constants are `ULRIKSBANEN.rope` and `GON.rope` / `GON.sill`; change a
 datum only together with the meta entry.
 
 **No cabin draws its rope**: the game draws every rope of a line from the cabin's
@@ -51,30 +51,13 @@ below the seat, at y 0.17 (0.045).
 
 ## Aerial tramway car
 
-Authored across its length like the reference: the body is long on **z**
-(the webapp's `yaw` is 90), wide on x, standing on y = 0.
-
-- **Body** - one lofted shell over rounded-rectangle rings (0.6 m plan corners),
-  charcoal, rounded under the floor and at the roof edge. Two proud red stripes
-  run all the way round (0.80-1.02 and 2.565-2.735 m), and between them a
-  recessed tinted window band (1.10-2.55 m) wraps the ends as well, as in the
-  photo. Seven window posts a side; two doors a side framed by graphite posts
-  (z +-1.93 .. +-3.17, starting at the 0.70 m sill) with a sill plate; each end has a
-  windscreen post, a bumper and two lamps.
-- **Roof** - the air conditioner (with slats) and the equipment box, two
-  antennas and the white yoke base with its two hinge pivots.
-- **Mast** - a four-chord white lattice leaning toward +z (rungs on eight
-  levels, diagonals on all four faces) and two bracing booms down to the roof
-  ends.
-- **Carriage** - the head and beam, four running sheaves (dark wheel, white
-  rim, cheek plates, axle) on the rope axis at y 6.66, and the haul rope grip on
-  the +x side.
-
-Deviations: the reference's sheave arms shared a face with the sheaves and the
-sheaves sat half inside the carriage beam; here the beam is lower (6.22-6.36 m)
-and the sheaves are carried by cheek plates. The photo shows a single curved
-hanger of a different car; the reference's lattice mast is kept, the photo
-informs the wrap-round glazing and the red framing.
+Car 2 of Ulriksbanen in Bergen (Garaventa, 2021, 50 places), measured from the photographs in
+`assets/cablecar-cabin/`: 2.5 m high and wide, 5.04 m long, long on **z** (`yaw` 90), uphill end +z.
+One skin runs over the roof and both bowed ends between two red hoops; each side has a red band under
+four panes, ULRIKEN and the number stand on the ends. One solid arm flares along the roof, leans out to a
+knee and stands beside the carriage (eight sheaves on the rope, the grip at the haul rope), with a ladder.
+Deviations: the real car rides two track ropes with the haul rope between them, the game one; the real door
+starts at y 0.25, under the 0.70 m boarding datum. `test/face-ulriksbanen-cabin.test.ts` checks the features.
 
 ## Small gondola
 
