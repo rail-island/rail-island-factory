@@ -36,6 +36,9 @@ const LENGTH: Record<string, number> = {
   "proc-vehicle-bus-1": 11.3,
 };
 
+/** A section's shell, or the skin of a curved end. */
+const SHELL = /(^|\/)(shell|(front|rear)\/skin)$/;
+
 const BUSES = BUS_DESIGNS.map((d) => [d.id] as const);
 
 describe("the buses", () => {
@@ -57,8 +60,8 @@ describe("the buses", () => {
     for (const params of sample(paramCombinations(d.params))) {
       const want = params.variant ? KAROSA[params.variant]! : LENGTH[id]!;
       const tree = d.build(params).sourceTree(id, d.title);
-      // the shells alone: every section's body
-      const shells = walk(tree.root).filter((n) => !isLeaf(n) && /(^|\/)shell$/.test(n.id));
+      // the shells alone: every section's body, with the curved ends some have (busFace.ts)
+      const shells = walk(tree.root).filter((n) => !isLeaf(n) && SHELL.test(n.id));
       const lo = Math.min(...shells.map((n) => n.min![0]));
       const hi = Math.max(...shells.map((n) => n.max![0]));
       expect(hi - lo, JSON.stringify(params)).toBeCloseTo(want, 2);
@@ -70,7 +73,7 @@ describe("the buses", () => {
     const axlesOf = (id: string, params?: Record<string, string>): number[] => {
       const d = BUS_DESIGNS.find((x) => x.id === id)!;
       const nodes = walk(d.build(params).sourceTree(id, d.title).root);
-      const shells = nodes.filter((n) => !isLeaf(n) && /(^|\/)shell$/.test(n.id));
+      const shells = nodes.filter((n) => !isLeaf(n) && SHELL.test(n.id));
       const nose = Math.max(...shells.map((n) => n.max![0]));
       const centres = nodes.filter((n) => !isLeaf(n) && /(^|\/)(front-axle|axle-\d+)$/.test(n.id)).map((n) => (n.min![0] + n.max![0]) / 2);
       return centres.map((c) => Math.round((nose - c) * 1000) / 1000).sort((a, b) => a - b);
@@ -157,7 +160,8 @@ describe("the buses", () => {
     const wheels = tris.filter((t) => t.material === "hub").length / (2 * 32 + 16);
     expect(wheels).toBeGreaterThanOrEqual(4);
     expect(nuts).toBe(wheels * 10);
-    for (const scope of ["arch-trims", "mudflaps", "side-markers", "side-route-display", "rear-route-display"]) {
+    // Bus 1's drawing has no route displays
+    for (const scope of ["arch-trims", "mudflaps", "side-markers", ...(id === "proc-vehicle-bus-1" ? [] : ["side-route-display", "rear-route-display"])]) {
       expect(tris.some((t) => t.leaf.split("/").some((p) => p.startsWith(scope))), scope).toBe(true);
     }
   });
@@ -334,7 +338,7 @@ describe("the bus bodies", () => {
     const nodes = walk(m.sourceTree(b.id, b.label).root);
     // a section's leaves but the turntable, which turns under the bellows about the hinge
     const span = (i: number): [number, number] => {
-      const leaves = walk(nodes.find((n) => n.id === rig.sections![i]!.node)!).filter((n) => isLeaf(n) && !/turntable/.test(n.id));
+      const leaves = walk(nodes.find((n) => n.id === rig.sections![i]!.node)!).filter((n) => isLeaf(n) && n.min && !/turntable/.test(n.id));
       return [Math.min(...leaves.map((l) => l.min![0])), Math.max(...leaves.map((l) => l.max![0]))];
     };
     rig.joints!.forEach((j) => {
@@ -396,7 +400,7 @@ describe("the bus bodies", () => {
     const x0 = Math.min(...door.map((p) => p[0]));
     // the surround's strip beside the leaves, at every height across the belt corner
     for (const y of [0.6, 1.2, 1.45, 1.55, 2.0, 2.5]) expect(firstHit(karosa, [x0 + 0.015, y, 5], [0, 0, -1])?.material, `y ${y}`).toBe("frame");
-    for (const [id, end, y] of [["proc-vehicle-mb-o345-g", 1, 0.51], ["proc-vehicle-bus-1", 1, 0.48], ["proc-vehicle-bus-1", -1, 0.46]] as const) {
+    for (const [id, end, y] of [["proc-vehicle-mb-o345-g", 1, 0.42], ["proc-vehicle-bus-1", 1, 0.48], ["proc-vehicle-bus-1", -1, 0.46]] as const) {
       const tris = trianglesOf(BUS_DESIGNS.find((d) => d.id === id)!.build());
       expect(firstHit(tris, [end * 30, y, 0.1], [-end, 0, 0])?.material, `${id} ${end}`).toBe("plate");
     }
@@ -413,8 +417,10 @@ describe("the bus bodies", () => {
       expect(mats.has("roofGrey"), b.label).toBe(b.params.variant === "b941e");
     }
     const citaro = trianglesOf(BUS_DESIGNS.find((d) => d.id === "proc-vehicle-mb-citaro")!.build());
-    expect(firstHit(citaro, [-30, 0.85, 0.3], [1, 0, 0])?.material).toBe("body");
-    expect(firstHit(citaro, [-30, 2.55, 0.9], [1, 0, 0])?.material).toBe("body");
+    // Arriva's aquamarine up to a window as wide as the tail, its posts cream
+    expect(firstHit(citaro, [-30, 0.85, 0.3], [1, 0, 0])?.material).toBe("skirt");
+    expect(firstHit(citaro, [-30, 2.3, 0.9], [1, 0, 0])?.material).toBe("glassDark");
+    expect(firstHit(citaro, [-30, 2.3, 1.17], [1, 0, 0])?.material).toBe("body");
     const bus1 = trianglesOf(BUS_DESIGNS.find((d) => d.id === "proc-vehicle-bus-1")!.build());
     expect(firstHit(bus1, [-30, 1.0, 0.3], [1, 0, 0])?.material).toBe("mint");
   });

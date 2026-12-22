@@ -1,0 +1,294 @@
+// What was done to each model (docs/site/model-history.md): when, by which AI model
+// (with its version) and what was asked for, briefly. Keyed by the exported model id
+// (`proc-...`), oldest entry first. The site shows it on the model page's History tab;
+// it is not part of the game's meta. `pnpm models:older-than <version>` reads it.
+//
+// Recorded from 2026-12-22 on, never backfilled: a model without an entry was made
+// before that. Every change of a model appends an entry in the same change.
+//
+// Kept apart from the designs on purpose, like linkTable.ts: it re-keys no model.
+// No `node:` imports.
+
+/**
+ * - created: the model is new.
+ * - rebuilt: its shape was made again as a whole; older work no longer shows.
+ * - changed: a part was fixed or added; the rest is still the earlier entries' work.
+ */
+export type HistoryKind = "created" | "rebuilt" | "changed";
+
+/** One modification of a model. */
+export interface HistoryEntry {
+  /** The day it was made, `YYYY-MM-DD`. */
+  date: string;
+  kind: HistoryKind;
+  /** Who made it: the AI model's name and version ("Claude Opus 5.6"), or "manual" for a person's own edit. */
+  by: string;
+  /** What was asked for, reworded briefly by the agent. Public on the site: no names, addresses or secrets. */
+  prompt: string;
+}
+
+/** The longest `prompt`, characters. */
+export const HISTORY_PROMPT_MAX = 240;
+
+export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = {
+  "proc-vehicle-adl-enviro400": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (smile-shaped windscreen foot, curved upper windscreen, branch guards, shield-shaped rear window)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length to the photographed 10.1 m bus: the added bay taken out." },
+  ],
+  "proc-vehicle-alstom-citadis": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it as Bordeaux's Citadis with its own front, side and rear shapes (egg-shaped nose, single lamp, slate arch)." },
+  ],
+  "proc-vehicle-animal-bus-knifeboard-omnibus": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with curved front quarters and rockers, street names on its boards, the rear door with iron rungs, the driver's apron." },
+  ],
+  "proc-vehicle-animal-bus-paris-omnibus": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with the bellied side, the rail sweeping up to the rear, the curving stair and the real route boards." },
+  ],
+  "proc-vehicle-animal-bus-stagecoach": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it as the egg-shaped Concord coach, slung on leather braces, with curved boots, gold scrolls and roll-up curtains." },
+  ],
+  "proc-vehicle-animal-bus-wagonette": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with waisted seat ends stepping up to the rear, a thin fringed canopy, big lamps and an upswept dash." },
+  ],
+  "proc-vehicle-animal-tram-bobtail": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Manchester's 1877 horsecar with its round yellow dash, curved lettered lower panel, red panels and hooded roof." },
+  ],
+  "proc-vehicle-animal-tram-closed": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Doebeln's museum car 1 with its round claret dash and gold 1, three wide windows, crest, lettering and bowed roof." },
+  ],
+  "proc-vehicle-animal-tram-double-deck": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Victor Harbor's car 4 with its emblem, the stair across the front, yellow rails, eight windows and decency boards." },
+  ],
+  "proc-vehicle-animal-tram-toastrack": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Douglas car 45 with its numbered red dash, scalloped canopy, curved posts, slatted benches and grey skirt." },
+  ],
+  "proc-vehicle-blackpool-balloon": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (streamlined ends, curved corner glasses, roof windows, centre door)." },
+  ],
+  "proc-vehicle-blue-bird-vision": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (low hood with a silver grille, lamp caps, crossover mirrors, stop arm, emergency door)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length to the photographed bus with twelve windows (11.3 m)." },
+  ],
+  "proc-vehicle-bristol-lodekka": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (half cab, bonnet, open rear platform)." },
+  ],
+  "proc-vehicle-bus-1": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it after its own drawing (dropped driver's window, unequal windows, one diagonal between blue and mint, stepped tail)." },
+  ],
+  "proc-vehicle-bussing-d2u": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (visor over the windscreen, chrome grille bars, three-leaf rear door)." },
+  ],
+  "proc-vehicle-cd-380": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (split black mask, stepped cheeks, sloped roof edges)." },
+  ],
+  "proc-vehicle-cd-810": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (flat riveted face, lamp boxes, folding doors, roof ventilators)." },
+  ],
+  "proc-vehicle-cd-y-coach": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (rubber gangway rollers, high roof arch, framed windows, folding doors)." },
+  ],
+  "proc-vehicle-curitiba-biarticulado": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black hood and triangular lamps, slanted cab window, five high doors, rounded rear window)." },
+  ],
+  "proc-vehicle-db-628": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (raked one-piece windscreen, lamp band, low skirt, wide doors)." },
+  ],
+  "proc-vehicle-dr-vt1816": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (round dome nose, tapered cockpit, winged emblem, portholes)." },
+  ],
+  "proc-vehicle-gm-scenicruiser": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raised deck with its own windscreen, fluted sides, tandem axles, greyhounds)." },
+  ],
+  "proc-vehicle-hong-kong-tram": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (three-window bowed ends, teak sashes, route box, platform gates)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the wheelbase to the published figures (9 m, 2.6 m)." },
+  ],
+  "proc-vehicle-ikarus-260": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (divided windscreen, black lamp panel, folding doors, full-width rear window)." },
+  ],
+  "proc-vehicle-ikarus-280": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (divided windscreen, black lamp panel, four folding doors, black bellows)." },
+  ],
+  "proc-vehicle-irisbus-citelis": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (one black screen field, leaf-shaped silver lamp housings, slanted tail louvres, round tail lamps)." },
+  ],
+  "proc-vehicle-karosa-long": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (the 700 and 900 series' faces, window rhythm, tails)." },
+  ],
+  "proc-vehicle-karosa-renault-citybus-12m": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black destination hood, bowed screen, bumper in three parts, white corner modules)." },
+  ],
+  "proc-vehicle-karosa-renault-citybus-18m": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black destination hood, bowed screen, bumper in three parts, hood rising to the joint)." },
+  ],
+  "proc-vehicle-karosa-short": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (the flat 700 and wrapped 900 faces, window rhythm, tails)." },
+  ],
+  "proc-vehicle-karosa-sm11": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (split wrapped panes at both ends, chrome grille, roof lights, folding doors)." },
+  ],
+  "proc-vehicle-kvag-gt4": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (narrow tapering ends, two lamps one over the other, route number box on the roof)." },
+  ],
+  "proc-vehicle-leyland-national": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (curved windscreen, three-pane dome, roof pod)." },
+  ],
+  "proc-vehicle-liaz-677": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked windscreen under a capped roof, mesh cheeks, tail glazed round its corners)." },
+  ],
+  "proc-vehicle-mb-citaro": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (W-footed windscreen, drawn-out lamps, dropped driver's window, Arriva cream and aquamarine)." },
+  ],
+  "proc-vehicle-mb-citaro-blue": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (W-footed windscreen, drawn-out lamps, dropped driver's window, dark blue with a long roof cover)." },
+  ],
+  "proc-vehicle-mb-o305": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (two-pane arched windscreen under a red visor, round lamps, rear window in three round its corners)." },
+  ],
+  "proc-vehicle-mb-o345-g": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (wrapped one-piece windscreen, bumper with a hanging panel, sliding windows, yellow and red)." },
+  ],
+  "proc-vehicle-neoplan-skyliner": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked upper windscreen, diagonal side ribbons)." },
+  ],
+  "proc-vehicle-new-routemaster": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (diagonal glazing, domed tail)." },
+  ],
+  "proc-vehicle-pcc-streamliner": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (hooded split screen, standee windows, sweeping paint)." },
+  ],
+  "proc-vehicle-rah-tank-wagon": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (round vessel with sunshade, valve dome, cranked ladder, leaf-sprung bogies)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Match the real liquefied gas wagon: fuel first with oil still allowed, a 48 t load, a 33 t empty weight." },
+  ],
+  "proc-vehicle-sf-cable-car": [
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Trams look too generic: correct its bowed three-sided ends, arched end windows, saloon window band and hooded clerestory." },
+  ],
+  "proc-vehicle-siemens-combino": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (raked one-piece screen under a black display box, leaning quarter windows, Basel's green)." },
+  ],
+  "proc-vehicle-siemens-ulf": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (narrow face with a tall bowed screen, full-height grey portals at the joints, skirt close to the rail)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the power to the maker's published figures (24.2 and 35.5 m, 480 and 640 kW)." },
+  ],
+  "proc-vehicle-skoda-14tr": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (two-pane windscreen, folded lamp panel, roof boxes, rope retrievers)." },
+  ],
+  "proc-vehicle-skoda-15t": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (tall framed windscreen, black glass ribbon, turning bogie covers)." },
+  ],
+  "proc-vehicle-skoda-15tr": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (two-pane windscreen, folded lamp panel, grey bellows, rope retrievers)." },
+  ],
+  "proc-vehicle-skoda-706-rto": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded nose, split windscreen, chrome grille)." },
+  ],
+  "proc-vehicle-solaris-urbino-15": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (windscreen dropping to the kerb, silver lamp strip, dark display cap)." },
+  ],
+  "proc-vehicle-sor-cn12": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked windscreen, U-shaped bonnet lid, windows climbing to the raised rear)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the power, the weight and the wheelbase to the published figures (194 kW, 9.7 t, 6.18 m)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and width, and the BN 12's axles, doors and weights, to the published figures (11.79 x 2.525 m)." },
+  ],
+  "proc-vehicle-sor-ns": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (V across the nose, coloured hoop round the windscreen, louvred black rear window)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the NS 12's power to the published figures (210 kW, on CNG 213 kW)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the axles' places and the NS 18's power (243 kW) to the published figures." },
+  ],
+  "proc-vehicle-strasbourg-eurotram": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (one great domed glass over a green lamp panel, wide one-leaf doors, long and short modules)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the size and power to the published figures (33.1 x 3.0 m, 324 kW)." },
+  ],
+  "proc-vehicle-tatra-500-hb": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded split windscreen, three axles, sloped tail with engine vents)." },
+  ],
+  "proc-vehicle-tatra-k2": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (wraparound screen, round lamps, four-leaf doors)." },
+  ],
+  "proc-vehicle-tatra-kt4": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (raked one-piece screen under a visor, red belt with round lamps, four-leaf doors)." },
+  ],
+  "proc-vehicle-tatra-kt8": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (flat raked windscreen with corner posts, route boxes, stacked door lights, ribbed roof cover)." },
+  ],
+  "proc-vehicle-tatra-t3": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (bowed windscreen, roof dome with the route plate, round lamps in the red belt)." },
+  ],
+  "proc-vehicle-tatra-t6": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (flat raked windscreen with corner posts, tall slot lights in the plug doors, six windows on the left)." },
+  ],
+  "proc-vehicle-tedom-c12": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (lamps in a white lid, two-stepped roof hood, louvred tail)." },
+  ],
+  "proc-vehicle-tgv": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (creased wedge nose, wrapped lamp panels, coupler cover, roof hood)." },
+  ],
+  "proc-vehicle-tgv-duplex": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (blunt beak, slanted lamp glasses, two window decks, coloured door fields)." },
+  ],
+  "proc-vehicle-van-hool-exquicity": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked tram nose between silver lines, covered wheels, roof fairing, tapering rear window)." },
+  ],
+  "proc-vehicle-vectron": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (faceted black front, slanted lamps, ribbed sides, four pantographs)." },
+  ],
+  "proc-vehicle-zurich-cobra": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (slanted screen over a black hood, white and blue sweeps, doors on one side, single axles)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the figures to the published ones (36 m, 39.2 t, 625 kW, 70 km/h)." },
+  ],
+};
+
+type HistoryTable = Readonly<Record<string, readonly HistoryEntry[]>>;
+
+/** A model's history, oldest first; empty when none is recorded. */
+export function historyOf(id: string, table: HistoryTable = MODEL_HISTORY): readonly HistoryEntry[] {
+  return Object.prototype.hasOwnProperty.call(table, id) ? table[id]! : [];
+}
+
+/** The version a maker's name ends with ("Claude Opus 5.6" -> [5, 6]); null for a person or a name without one. */
+export function makerVersion(by: string): [number, number] | null {
+  const m = /^[A-Z][A-Za-z -]* (\d+)(?:\.(\d+))?$/.exec(by);
+  return m ? [Number(m[1]), Number(m[2] ?? 0)] : null;
+}
+
+/** What is wrong with the table, one line per problem. */
+export function historyTableProblems(ids: Iterable<string>, table: HistoryTable = MODEL_HISTORY): string[] {
+  const known = new Set(ids);
+  const out: string[] = [];
+  for (const [id, entries] of Object.entries(table)) {
+    if (!known.has(id)) out.push(`${id}: no such model`);
+    if (!entries.length) out.push(`${id}: an empty history`);
+    entries.forEach((e, i) => {
+      const at = `${id} ${e.date}`;
+      const day = new Date(`${e.date}T00:00:00Z`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== e.date) out.push(`${at}: not a YYYY-MM-DD date`);
+      if (i > 0 && e.date < entries[i - 1]!.date) out.push(`${at}: older than the entry before it`);
+      if (i > 0 && e.kind === "created") out.push(`${at}: created after an earlier entry`);
+      if (e.by !== "manual" && !makerVersion(e.by)) out.push(`${at}: "${e.by}" is not a model name with its version, nor "manual"`);
+      if (!e.prompt.trim()) out.push(`${at}: no prompt`);
+      if (e.prompt.length > HISTORY_PROMPT_MAX) out.push(`${at}: a prompt over ${HISTORY_PROMPT_MAX} characters`);
+    });
+  }
+  return out;
+}
+
+/** Which of `ids` were last made as a whole by a model older than `version`. */
+export interface OlderModels {
+  /** Last created or rebuilt by an older version. */
+  older: string[];
+  /** No creation or rebuild recorded: made before the history was kept. */
+  unrecorded: string[];
+}
+
+/** Compares version numbers alone, whatever the model's name; a `changed` entry does not make a model newer. */
+export function modelsOlderThan(ids: Iterable<string>, version: readonly [number, number], table: HistoryTable = MODEL_HISTORY): OlderModels {
+  const out: OlderModels = { older: [], unrecorded: [] };
+  for (const id of ids) {
+    const made = historyOf(id, table).filter((e) => e.kind !== "changed").at(-1);
+    const v = made && makerVersion(made.by);
+    if (!made) out.unrecorded.push(id);
+    else if (v && (v[0] < version[0] || (v[0] === version[0] && v[1] < version[1]))) out.older.push(id);
+  }
+  return out;
+}

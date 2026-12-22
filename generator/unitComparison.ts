@@ -1,6 +1,6 @@
 // Orthographic comparison of the foreign multiple units' GLB vertices with the
 // native BMP landmarks in assets/<folder>/native/<key>/landmarks.json (db628.ts,
-// mavMdmot.ts, ice1.ts, tgv.ts). Node only. See docs/models/foreign-units.md.
+// mavMdmot.ts, ice1.ts). Node only. See docs/models/foreign-units.md.
 //
 // The method is emuComparison.ts's: every canvas is the native BMP's, 0.1 m a
 // pixel, measured physically (v = 10 * (H - y)), the side's column follows the
@@ -15,7 +15,6 @@ import { bmpSize } from "./csdCoachComparison.ts";
 import { DB628_DESIGNS, DB628_LENGTH, DB628_MAP } from "./db628.ts";
 import { MDMOT_DESIGNS, MDMOT_K_Y, MDMOT_K_Z, MDMOT_MAPS, mdmotLength } from "./mavMdmot.ts";
 import { ICE1_DESIGNS, ICE1_MAPS, ice1Length, ICE1_K_Y } from "./ice1.ts";
-import { TGV_DESIGNS, TGV_MAPS, tgvLength, TGV_K_Y_POWER } from "./tgv.ts";
 
 export { meanAbsoluteError, bmpSize } from "./csdCoachComparison.ts";
 
@@ -51,16 +50,14 @@ function sideFns(x0: number, length: number, k = 1): Pick<UnitTransfer, "side" |
 const db = { ...sideFns(DB628_MAP.x0, DB628_LENGTH) };
 const md = MDMOT_MAPS.motorCar;
 const ice = ICE1_MAPS.powerCar;
-const tgv = TGV_MAPS.powerCar;
 
 export const UNIT_TRANSFERS: readonly UnitTransfer[] = [
-  { key: "db_628", title: "DB 628 motor car", id: "proc-vehicle-db-628", params: { livery: "mint" }, folder: "db-628", native: "native/db_628", report: "COMPARISON.md", ...db, kX: 1, kY: 1, kZ: 1, files: "`generator/db628.ts`" },
+  { key: "db_628", title: "DB 628 motor car", id: "proc-vehicle-db-628", params: { livery: "mint" }, folder: "db-628", native: "native/db_628", report: "COMPARISON.md", ...db, kX: 1, kY: 1, kZ: 1, files: "`generator/db628.ts`, `generator/db628Face.ts`" },
   { key: "mav_mdmot", title: "MAV MDmot motor car", id: "proc-vehicle-mav-mdmot", params: { unit: "motorCar" }, folder: "mav-mdmot", native: "native/mav_mdmot", report: "COMPARISON.md", ...sideFns(md.x0, mdmotLength("motorCar")), kX: 1, kY: MDMOT_K_Y, kZ: MDMOT_K_Z, files: "`generator/mavMdmot.ts`" },
   { key: "ice_loco", title: "ICE 1 power car", id: "proc-vehicle-ice-1", params: { unit: "powerCar" }, folder: "ice-1", native: "native/ice_loco", report: "COMPARISON.md", ...sideFns(ice.x0, ice1Length("powerCar")), kX: 1, kY: ICE1_K_Y, kZ: 1, files: "`generator/ice1.ts`" },
-  { key: "tgv_loco", title: "TGV PSE power car", id: "proc-vehicle-tgv", params: { unit: "powerCar", livery: "pse" }, folder: "tgv", native: "native/tgv_loco", report: "COMPARISON.md", ...sideFns(tgv.x0, tgvLength("powerCar"), tgv.k), kX: tgv.k ?? 1, kY: TGV_K_Y_POWER, kZ: 1, files: "`generator/tgv.ts`" },
 ];
 
-const DESIGNS: readonly ProceduralDesign[] = [...DB628_DESIGNS, ...MDMOT_DESIGNS, ...ICE1_DESIGNS, ...TGV_DESIGNS];
+const DESIGNS: readonly ProceduralDesign[] = [...DB628_DESIGNS, ...MDMOT_DESIGNS, ...ICE1_DESIGNS];
 
 export function unitTransfer(key: string): UnitTransfer {
   const t = UNIT_TRANSFERS.find((x) => x.key === key);

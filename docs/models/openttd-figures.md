@@ -46,7 +46,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `ua-open-wagon` | Ua Open Wagon | train RAIL | 1970* | 50 COAL | 39 / 11 | 1 | - |
 | `eas-open-wagon` | Eas Open Wagon | train RAIL | 1970 | 55 COAL | 37 / 12 | 1 | - |
 | `raj-hopper-wagon` | Raj Hopper Wagon | train RAIL | 1980* | 55 COAL | 37 / 12 | 1 | - |
-| `rah-tank-wagon` | Rah Tank Wagon | train RAIL | 1964* | 60 OIL_ | 40 / 13 | 1 | - |
+| `rah-tank-wagon` | Rah Tank Wagon | train RAIL | 1964* | 39 OIL_ | 33 / 10 | 1 | - |
 | `csd-433-0` | CSD 433.0 | train RAIL | 1948 | 0 PASS | 45 / 20 | 2 | - |
 | `csd-456-0` | CSD 456.0 | train RAIL | 1925* | 0 PASS | 79 / 41 | 1 | - |
 | `csd-475-1` | CSD 475.1 | train RAIL | 1947 | 0 PASS | 84 / 45 | 2 | with tender |
@@ -93,7 +93,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `karosa-renault-citybus-18m` | Karosa Renault City Bus 18M | road | 2001 | 150 PASS | 94 / 47 | 1 | - |
 | `mb-citaro` | Mercedes-Benz Citaro | road | 1997 | 100 PASS | 73 / 37 | 1 | - |
 | `mb-citaro-blue` | Mercedes-Benz Citaro (blue) | road | 1997 | 100 PASS | 73 / 37 | 1 | - |
-| `mb-o345-g` | Mercedes-Benz O 345 G | road | 1994 | 140 PASS | 91 / 45 | 1 | - |
+| `mb-o345-g` | Mercedes-Benz O 345 G | road | 1996 | 140 PASS | 91 / 45 | 1 | - |
 | `solaris-urbino-15` | Solaris Urbino 15 | road | 1999 | 130 PASS | 102 / 51 | 1 | - |
 | `bus-1` | Bus 1 | road | 1990* | 80 PASS | 77 / 38 | 1 | - |
 | `mcdonnell-douglas-md11` | McDonnell Douglas MD-11 | aircraft | 1990 | 290 PASS | 177 / 113 | 4 | - |

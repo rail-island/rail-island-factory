@@ -6,21 +6,23 @@ hitched on rail and on the road, the trailer, the budget, the distant model, gam
 sounds, OpenTTD, references, deviations and tests. The former horse tram is the double-deck car.
 **Code** - `generator/animalVehicleKit.ts` (`AnimalVehicleSpec`, `buildAnimalVehicle`,
 `buildAnimalVehicleLod`, `animalVehicleDesign`), `generator/animalTrams.ts`,
-`generator/animalRail.ts`, `generator/animalBuses.ts`, `generator/draftAnimals.ts` (the team),
+`generator/animalRail.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
+`generator/coachKit.ts` (the road coaches' wheels, fore-carriage and curved coachwork), `generator/draftAnimals.ts` (the team),
 `generator/rig.ts` (`VehicleRig.team`), `generator/soundMapping.ts` (`teamSounds`),
 `generator/openttdTable.ts`, `generator/factTable.ts`, `test/animalDrawn.test.ts`
 **See also** - [draft-animals.md](draft-animals.md), [vehicle-rig.md](vehicle-rig.md),
-[sounds.md](sounds.md), [world-trams.md](world-trams.md), [buses.md](buses.md); in the game,
+[sounds.md](sounds.md), [world-trams.md](world-trams.md), [buses.md](buses.md),
+[recognisable-buses.md](recognisable-buses.md) (what each road coach shows); in the game,
 `docs/gameplay/trams.md`, `docs/gameplay/trains.md`, `docs/gameplay/buses.md`
 
 ## The designs
 
 | Id (`proc-vehicle-...`) | Title | Kind | After | Size (m, car alone) | Weight, own top speed |
 |---|---|---|---|---|---|
-| `animal-tram-double-deck` | Double-Deck Horsecar | tram | Victor Harbor double-deck cars (the former horse tram) | 6.4 x 2.0 x 3.5 | 2.0 t, 15 km/h |
-| `animal-tram-closed` | Closed Horsecar | tram | the Prague 1875-76 cars, Doebeln, Spiekeroog | 5.96 x 2.0 x 2.8 | 2.6 t, 15 km/h |
-| `animal-tram-toastrack` | Toastrack Horsecar | tram | the Douglas Bay Horse Tramway's open cars | 7.6 x 2.0 x 2.9 | 2.2 t, 15 km/h |
-| `animal-tram-bobtail` | Bobtail Horsecar | tram | Stephenson bobtail cars (Adelaide no. 18, Christchurch no. 1) | 4.37 x 1.9 x 2.57 | 1.6 t, 12 km/h |
+| `animal-tram-double-deck` | Double-Deck Horsecar | tram | Victor Harbor's car 4 (the former horse tram) | 6.4 x 2.0 x 3.5 | 2.0 t, 15 km/h |
+| `animal-tram-closed` | Closed Horsecar | tram | the Doebeln museum's car 1 | 5.96 x 2.0 x 2.8 | 2.6 t, 15 km/h |
+| `animal-tram-toastrack` | Toastrack Horsecar | tram | the Douglas Bay Horse Tramway's car 45 | 7.6 x 2.0 x 2.9 | 2.2 t, 15 km/h |
+| `animal-tram-bobtail` | Bobtail Horsecar | tram | the first car of Manchester, New Hampshire (1877), of the Stephenson pattern | 4.37 x 1.9 x 2.57 | 1.6 t, 12 km/h |
 | `animal-rail-budweis-coach` | Budweis-Linz Coach | rail, 1106 mm | the Ceske Budejovice - Linz horse railway's "Hannibal" (1832) | 4.24 x 1.6 x 3.35 | 1.8 t, 15 km/h |
 | `animal-rail-budweis-wagon` | Budweis-Linz Goods Wagon | rail, 1106 mm | the same railway's open salt wagon (the Kerschbaum replica) | 3.8 x 1.68 x 1.63 | 1.0 t, 12 km/h |
 | `animal-rail-mine-tub` | Mine Tub | rail, 600 mm | a pit-pony hauled coal tub | 1.75 x 0.9 x 1.1 | 0.35 t, 10 km/h |
@@ -65,11 +67,18 @@ with the rear axle, hinged at the turntable's king bolt (`kingpin`). The rig ste
 king bolt: the game steers the team on its quarter mark and drags the body behind it as it drags
 a semi-trailer. The rig's `team` is `{ section: 0, rehitchable: false }`.
 
+A coach's body side is a `Skin` (`coachKit.ts`): a half width by height plus one by length, so the
+side bulges both ways yet every cell between the breaks is flat, and `laid`, `panel`, `opening` and
+`letters` cut panels, reveals, scrolls and inscriptions along those breaks to lie on it exactly.
+Whatever hangs lower than the front wheels' tops stays outside the ring they sweep about the king bolt
+(the stagecoach excepted: its reaches run to the bolt and its large front wheels meet the body past about 30 degrees, as on the real coach).
+
 ## Budget
 
 At most **10,000 triangles for the vehicle and its team's budget on top** - 5,000 an animal alone or
 in a pair, a bigger team's animals 10,000 together (`animalBudget`; at most 20,000 in all) - at
-every species and team (`test/animalDrawn.test.ts`): the body keeps to about 6,000, the animals
+every species and team (`test/animalDrawn.test.ts`): the body keeps to about 6,000 (the double-deck and
+toastrack trams to about 9,000 and 8,000, a road coach with its fore-carriage to 8,300), the animals
 are drawn lighter in a team of three to six (`detailFor`; [draft-animals.md](draft-animals.md)). The distant model is the body's
 boxes and the team's (`teamLod`), at most 500.
 
@@ -85,7 +94,9 @@ or a goods wagon) whose presets are the default, a pair or four-in-hand and the 
 ## References and deviations
 
 Each design's photographs and published figures are in `assets/<name>/SOURCES.md`; the weights
-and seat counts are estimates (approx.). The trams all run on standard-gauge treads, the Douglas
+and seat counts are estimates (approx.). What each tram shows of its prototype is in
+[recognisable-trams.md](recognisable-trams.md); their bowed dashes, roofs and lettering are drawn with
+`generator/horsecarParts.ts`. The trams all run on standard-gauge treads, the Douglas
 car's 914 mm gauge noted only in its sources. A road coach's front wheels are sized so the rear
 wheel's turn is a whole number of quarter turns of theirs (`rollAll`: one clip rolls both), so
 they differ slightly from the photographs. The Budweis-Linz coach is one closed compartment with a

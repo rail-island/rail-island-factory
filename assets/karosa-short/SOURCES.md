@@ -28,11 +28,12 @@ B 951 (E)) (generator/buses.ts). Not shipped with any model.
   (door) side: the 900-series front mask (larger windscreen, headlamps set low in the front panel),
   the three doors and the 900-series window line; the B 931 front is the same family.
 - `photo-b931e-front-three-quarter-right.jpg` - "Pardubice, Vozovna Dukla, Karosa B 951E.JPG"
-  (the file description says B 931 E) by Aktron (attribution as given on the file page),
+  (the file description says B 931 E, the lettering on the bus's side B951E) by Aktron
+  (attribution as given on the file page),
   Wikimedia Commons, CC BY-SA 3.0,
   https://commons.wikimedia.org/wiki/File:Pardubice,_Vozovna_Dukla,_Karosa_B_951E.JPG.
   Cropped. DP Pardubice No. 57 (white, all-over side advert), front three-quarter from the
-  right: the B 931 E front mask, windscreen and destination display, front door, roof
+  right: the B 951 E front mask (two single slots and the badge), windscreen and destination display, front door, roof
   air-conditioning units and the window line.
 - `photo-b931-side-right.jpg` - "150 let MHD Brno 20190831 124108 103.jpg" by 150 let MHD Brno,
   Wikimedia Commons, CC0,
@@ -40,16 +41,24 @@ B 951 (E)) (generator/buses.ts). Not shipped with any model.
   A 900-series solo bus (in the B 931 category) converted for the Brno municipal police, square
   from the right side with all three doors open: door positions and widths, window rhythm,
   wheel positions, the longer 900-series rear overhang with the engine grille.
+- `photo-karosa-b-931-number-7458-in-brno.jpg` - "Karosa B 931 number 7458 in Brno.jpg" by
+  Pejsek10 at Czech Wikipedia (original text: Radek Havlik), Wikimedia Commons, public domain,
+  https://commons.wikimedia.org/wiki/File:Karosa_B_931_number_7458_in_Brno.jpg. DPMB (Brno)
+  B 931 No. 7458, front three-quarter from the right: the slatted grille panel with the maker's
+  name, the mouth with the K badge, rectangular lamps, the wrapped windscreen.
+- `photo-b931e.jpg` - "B931E.jpg" by Petricekvoz, Wikimedia Commons, CC BY-SA 4.0,
+  https://commons.wikimedia.org/wiki/File:B931E.jpg. DPP (Prague) B 931 E No. 7485 (red), front
+  three-quarter from the right: the later grille of two single slots, the window rhythm.
 - `photo-c734-front-three-quarter-right.jpg` - "Karosa C 734.00, Starkov, namesti.jpg" by Michal
   Gregor, Wikimedia Commons, CC BY-SA 4.0,
   https://commons.wikimedia.org/wiki/File:Karosa_C_734.00,_St%C3%A1rkov,_n%C3%A1m%C4%9Bst%C3%AD.jpg.
   Cropped. The Starkov municipal C 734.00 (cream/blue), front three-quarter from the right: the
-  700-series front mask (grille, twin round headlamps each side, round badge), the double-leaf front
+  700-series front mask (grille, a round headlamp each side, round badge), the double-leaf front
   door, the middle door and the suburban window line.
 - `photo-lc735-front-three-quarter-right.jpg` - "Karosa LC735 front.jpg" by Michozord, Wikimedia
   Commons, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Karosa_LC735_front.jpg.
   Cropped. LC 735 coach in Poprad (Slovakia), front three-quarter from the right: the coach
-  front (700-series mask with the twin grilles), the double-leaf front door ahead of the front
+  front (700-series mask with two pairs of slots and rectangular headlamps), the double-leaf front door ahead of the front
   axle, the closed side between the axles (luggage hold) and the coach window line.
 - `photo-lc735-rear-three-quarter-left.jpg` - "Karosa LC735 rear.jpg" by Michozord, Wikimedia
   Commons, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Karosa_LC735_rear.jpg.

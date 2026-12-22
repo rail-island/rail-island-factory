@@ -38,6 +38,7 @@ import { liftable } from "./liftable.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { TRAM_COLLECTOR_TOP } from "./collector.ts";
 import type { DoorMotion } from "./doors.ts";
+import { BUS_FACE_LIVERY, drawFaceOn, type BusFace } from "./busFace.ts";
 import { volumeShell } from "./lodTrams.ts";
 import {
   fitLod, lodBands, lodRod, lodRoofBox, lodSideBox, windowBands, LOD_GLASS,
@@ -147,11 +148,19 @@ export interface TruckSpec {
   /**
    * A bogie (turns under the body), a single truck (two axles in a rigid frame),
    * a Jacobs bogie under a joint carrying both sections, a portal (one pair of
-   * wheels under a joint, the ULF's), a rubber-tyred guided axle.
+   * wheels under a joint, the ULF's), the same single steered axle under a section
+   * itself (`axle`, wheelbase 0), a rubber-tyred guided axle.
    */
-  kind: "bogie" | "truck" | "jacobs" | "portal" | "guided";
+  kind: "bogie" | "truck" | "jacobs" | "portal" | "axle" | "guided";
   /** Its wheelbase (a portal or guided axle: 0). */
   wb: number;
+  /** A bogie's side covers, turning with it over the wheels: their paint (none by default). */
+  cover?: string;
+  /** The skirt's cut-out over it, metres ahead of and behind its middle, in place of one just clear of its wheels. */
+  cut?: readonly [number, number];
+  /** What a truck's node carries over the kit's own parts (the ULF's portal arch), and its distant model in place of the dark side box; x its Factory x. */
+  shell?: (m: MeshBuilder, x: number) => void;
+  shellLod?: (m: MeshBuilder, x: number) => void;
 }
 
 /** Whether a truck stands under a joint, carrying the sections either side. */
@@ -165,6 +174,19 @@ export type Collector =
 
 /** A band of paint: up to height y1 from the band below, in material `mat`. */
 export type Stack = ReadonlyArray<readonly [y1: number, mat: string]>;
+
+/** One side window (`WorldTramSpec.sideWindows`): u metres from the nose, y heights; `sash` a drop light's bar. */
+export interface TramWindow {
+  u: readonly [number, number];
+  y: readonly [number, number];
+  mat?: string;
+  frame?: string;
+  fw?: number;
+  round?: number;
+  /** With `round`: laid on the skin without walls (a quarter of the triangles). */
+  thin?: boolean;
+  sash?: number;
+}
 
 export interface WorldTramSpec {
   /** The sections' body lengths, front first; the joints' gap between them. */
@@ -198,10 +220,14 @@ export interface WorldTramSpec {
   /** The doors, metres from the nose; on the right only (single-ended) or both sides. */
   doors: ReadonlyArray<readonly [number, number]>;
   doorKind: "plug" | "fold" | "swing";
+  /** Each door leaf's panes by height, their corner radius and inset from the leaf's edges, in place of its one light; `rail` a coloured upright beside the meeting edge, on the leading leaf. */
+  doorLights?: { y: ReadonlyArray<readonly [number, number]>; inset?: number; round?: number; thin?: boolean; rail?: { y: readonly [number, number]; mat: string } };
   /** The sill and head of the doors; the leaves' paint. */
   doorSill?: number;
   doorTop?: number;
   doorPaint?: string;
+  /** A plug door's leaves (default two over a metre, one below): one wide sliding leaf. */
+  doorLeaves?: 1 | 2;
   trucks: readonly TruckSpec[];
   wheelRadius: number;
   /** The real track gauge, mm (the model rides on standard-gauge wheelsets). */
@@ -226,6 +252,22 @@ export interface WorldTramSpec {
   trailer?: boolean;
   /** Skirts down over the wheels (a tram engine's): no cut-outs over the trucks. */
   skirted?: boolean;
+  /**
+   * Curved painted ends (busFace.ts, docs/models/bus-faces.md) in place of the ends the volumes are
+   * clipped to: the front, and the rear (default the front's on a double-ended car). `d` is behind the
+   * section's end; the join is one plane at `dJoin`, ahead of the first door. A face draws its own lamps and fittings: `nose` and `lamps` are left out at that end.
+   * `front`, `frontShape`, `screen` and `cabPaint` still describe the distant model.
+   */
+  faces?: { front?: BusFace; rear?: BusFace };
+  /** The cross-section's right half, [z, y] from the skirt's foot up to the crown, convex, in place of `roof`'s. */
+  section?: ReadonlyArray<readonly [number, number]>;
+  /**
+   * The side windows as listed, in place of the row at `windows` and `pitch`: metres from the nose,
+   * heights, a paint for a blind panel's glass, a corner radius, the frame's paint and width.
+   */
+  sideWindows?: (side: 1 | -1) => readonly TramWindow[];
+  /** No coupler at the ends (hidden behind a cover). */
+  noCoupler?: boolean;
   /** What the kit cannot say, drawn into the first section (a horse, a chimney, a cable grip), and its distant model. */
   extra?: (k: TramCtx) => void;
   extraLod?: (m: MeshBuilder, k: { s: WorldTramSpec; X: (u: number) => number }) => void;
@@ -272,6 +314,7 @@ function paletteOf(s: WorldTramSpec): Record<string, MaterialSpec> {
     tyre: { color: "#1c1c1e", roughness: 0.95 },
     displayLed: { color: "#ffb21f", roughness: 0.3 },
     lettering: { color: "#f4f4f2", roughness: 0.4 },
+    ...(s.faces ? Object.fromEntries(Object.entries(BUS_FACE_LIVERY).map(([k, v]) => [k, COLOR(v)])) : {}),
     ...Object.fromEntries(Object.entries(s.colors).map(([k, v]) => [k, COLOR(v)])),
   };
 }
@@ -282,20 +325,27 @@ function endShape(s: WorldTramSpec, e: number): EndShape {
   return s.rearShape ?? (s.rear ? FRONTS[s.rear] : s.frontShape ?? FRONTS[s.front]);
 }
 
+/** The curved face of a tram's front (+1) or rear (-1) end, if it has one. */
+function faceOf(s: WorldTramSpec, e: number): BusFace | undefined {
+  const f = e > 0 ? s.faces?.front : s.faces?.rear ?? (s.doubleEnded ? s.faces?.front : undefined);
+  if (f?.face.joinBack) throw new Error("a tram's face joins its body at one plane (dJoin), not by height (joinBack)");
+  return f;
+}
+
 /** The cross-section (z, y) of the body: vertical sides to the eave, the roof arched or flat. */
 function sectionRing(s: WorldTramSpec): Pt[] {
   const hw = s.width / 2;
   const H = s.height;
   const e = s.eave;
   const r = H - e;
-  const right: Pt[] = s.roof === "arched"
+  const right: Pt[] = s.section ? s.section.map(([z, y]): Pt => [z, y]) : s.roof === "arched"
     ? [[hw, s.floor], [hw, e], [hw * 0.94, e + r * 0.45], [hw * 0.8, e + r * 0.8], [hw * 0.5, H]]
     : [[hw, s.floor], [hw, e], [hw * 0.96, e + r * 0.6], [hw * 0.86, H]];
   return [[-hw, s.floor], ...right, ...right.slice(1).reverse().map(([z, y]): Pt => [-z, y])];
 }
 
-/** A section's plan, elevation top and bottom (ascending Factory x), from its ends and the trucks under it. */
-function profiles(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number): { plan: Pt[]; top: Pt[]; bottom: Pt[]; upper: Pt[] } {
+/** A section's plan, elevation top and bottom (ascending Factory x), from its ends and the trucks under it; with `faced`, stopped where its curved faces begin. */
+function profiles(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number, faced = false): { plan: Pt[]; top: Pt[]; bottom: Pt[]; upper: Pt[] } {
   const hw = s.width / 2;
   const foot = s.screen[0] - 0.05;
   const end = (shape: EndShape | null, at: number, dir: number) => {
@@ -306,15 +356,21 @@ function profiles(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number
     const apron: Pt[] = shape?.apron ? shape.apron.map(([b, y]): Pt => [at - dir * b, y < 0 ? s.floor : Math.max(y, s.floor)]) : [[at, s.floor]];
     return { plan, top, apron, upper };
   };
-  const f = end(sec.front ? endShape(s, 1) : null, sec.x1, 1);
-  const r = end(sec.rear ? endShape(s, -1) : null, sec.x0, -1);
+  const cut = (face: BusFace, at: number, dir: number) => {
+    const x = at - dir * face.face.dJoin;
+    return { plan: [[x, hw]] as Pt[], top: [[x, s.height]] as Pt[], apron: [[x, s.floor]] as Pt[], upper: [[x, hw]] as Pt[] };
+  };
+  const faces = { f: faced && sec.front ? faceOf(s, 1) : undefined, r: faced && sec.rear ? faceOf(s, -1) : undefined };
+  const f = faces.f ? cut(faces.f, sec.x1, 1) : end(sec.front ? endShape(s, 1) : null, sec.x1, 1);
+  const r = faces.r ? cut(faces.r, sec.x0, -1) : end(sec.rear ? endShape(s, -1) : null, sec.x0, -1);
+  const [xLo, xHi] = [faces.r ? r.plan[0]![0] : sec.x0, faces.f ? f.plan[0]![0] : sec.x1];
   const asc = (a: Pt[], b: Pt[]) => [...a, ...[...b].reverse()].sort((p, q) => p[0] - q[0]);
   const plan = asc(r.plan, f.plan);
   const upper = asc(r.upper, f.upper);
   const top = asc(r.top, f.top);
   // the bottom: the aprons, and each truck's cut-out (the skirt raised over its wheels)
   const cuts: Array<(x: number) => number> = [];
-  const breaks = new Set<number>([sec.x0, sec.x1, ...r.apron.map((p) => p[0]), ...f.apron.map((p) => p[0])]);
+  const breaks = new Set<number>([xLo, xHi, ...r.apron.map((p) => p[0]), ...f.apron.map((p) => p[0])]);
   const rr = s.wheelRadius;
   for (const t of s.trucks) {
     const x = X(t.at);
@@ -322,13 +378,14 @@ function profiles(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number
     const lift = 2 * rr + (t.kind === "guided" ? 0.15 : 0.06);
     if (lift <= s.floor + 0.02 || s.skirted) continue;
     const c = t.wb / 2 + rr + 0.05;
-    const pts: Pt[] = [[x - c - 0.12, s.floor], [x - c, lift], [x + c, lift], [x + c + 0.12, s.floor]];
+    const [ahead, behind] = t.cut ?? [c, c];
+    const pts: Pt[] = [[x - behind - 0.12, s.floor], [x - behind, lift], [x + ahead, lift], [x + ahead + 0.12, s.floor]];
     pts.forEach((p) => breaks.add(p[0]));
     cuts.push((xx) => lerpOut(pts, xx, s.floor));
   }
   const apronAt = (pts: Pt[]) => (xx: number) => lerp([...pts].sort((p, q) => p[0] - q[0]), xx);
   const lo = [apronAt(r.apron), apronAt(f.apron), ...cuts];
-  const xs = [...breaks].filter((x) => x >= sec.x0 - 1e-9 && x <= sec.x1 + 1e-9).sort((a, b) => a - b);
+  const xs = [...breaks].filter((x) => x >= xLo - 1e-9 && x <= xHi + 1e-9).sort((a, b) => a - b);
   const bottom = xs.map((x): Pt => [x, Math.max(s.floor, ...lo.map((g) => g(x)))]);
   return { plan: dedupe(plan), top: dedupe(top), bottom: dedupe(bottom), upper: dedupe(upper) };
 }
@@ -399,7 +456,7 @@ export interface TramCtx {
 }
 
 const motionOf = (s: WorldTramSpec, w: number): DoorMotion =>
-  s.doorKind === "plug" ? { kind: "plug", leaves: w > 1.0 ? 2 : 1 } : s.doorKind === "fold" ? { kind: "fold", leaves: w > 1.0 ? 4 : 2 } : { kind: "swing", leaves: w > 1.0 ? 2 : 1 };
+  s.doorKind === "plug" ? { kind: "plug", leaves: s.doorLeaves ?? (w > 1.0 ? 2 : 1) } : s.doorKind === "fold" ? { kind: "fold", leaves: w > 1.0 ? 4 : 2 } : { kind: "swing", leaves: w > 1.0 ? 2 : 1 };
 
 /** The doors on side s (metres from the nose): the right side's, and on a double-ended car the left side's at the same places. */
 function doorsOn(s: WorldTramSpec, side: number): ReadonlyArray<readonly [number, number]> {
@@ -430,13 +487,13 @@ function panes(x0: number, x1: number, doors: Array<[number, number]>, pitch: nu
 
 /** The Factory x span where a section's side is straight and full width (clear of the tapered ends). */
 function straight(s: WorldTramSpec, sec: SectionLayout): [number, number] {
-  const back = (e: number) => taperLength(endShape(s, e)) + 0.1;
+  const back = (e: number): number => faceOf(s, e) ? faceOf(s, e)!.face.dJoin + 0.05 : taperLength(endShape(s, e)) + 0.1;
   return [sec.x0 + (sec.rear ? back(-1) : 0.2), sec.x1 - (sec.front ? back(1) : 0.2)];
 }
 
 /** The volumes of a section: the cab (or rear end), the saloon with its doorways, the rear end. */
 function volumes(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number, t: Tram): { vols: Volume[]; saloon: Volume } {
-  const { plan, top, bottom, upper } = profiles(s, sec, X);
+  const { plan, top, bottom, upper } = profiles(s, sec, X, true);
   const ring = sectionRing(s);
   const main = bands(s, s.paint);
   const cab = cabBands(s);
@@ -449,14 +506,16 @@ function volumes(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number,
   const doorX = (side: number) => doorsOn(s, side).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
   const firstDoor = Math.max(sec.x0, ...[1, -1].flatMap((sd) => doorX(sd).map(([, b]) => b)));
   const lastDoor = Math.min(sec.x1, ...[1, -1].flatMap((sd) => doorX(sd).map(([a]) => a)));
-  const fCab = sec.front ? Math.max(sec.x1 - cabLength(endShape(s, 1)), firstDoor + 0.06) : sec.x1;
-  const rCab = sec.rear ? Math.min(sec.x0 + cabLength(endShape(s, -1)), lastDoor - 0.06) : sec.x0;
+  const [fFace, rFace] = [sec.front ? faceOf(s, 1) : undefined, sec.rear ? faceOf(s, -1) : undefined];
+  // a faced end's saloon runs on to the face
+  const fCab = fFace ? sec.x1 - fFace.face.dJoin : sec.front ? Math.max(sec.x1 - cabLength(endShape(s, 1)), firstDoor + 0.06) : sec.x1;
+  const rCab = rFace ? sec.x0 + rFace.face.dJoin : sec.rear ? Math.min(sec.x0 + cabLength(endShape(s, -1)), lastDoor - 0.06) : sec.x0;
   const openings = [1, -1].flatMap((sd) => doorX(sd).map(([a, b]) => t.doorOpening(sd, doorBox(s, a, b))));
   const saloon = vol("saloon", rCab, fCab, main, openings);
   const vols: Volume[] = [];
-  if (sec.rear) vols.push(vol(s.doubleEnded ? "rear cab" : "rear end", sec.x0, rCab, cab));
+  if (sec.rear && !rFace) vols.push(vol(s.doubleEnded ? "rear cab" : "rear end", sec.x0, rCab, cab));
   vols.push(saloon);
-  if (sec.front) vols.push(vol("front cab", fCab, sec.x1, cab));
+  if (sec.front && !fFace) vols.push(vol("front cab", fCab, sec.x1, cab));
   return { vols, saloon };
 }
 
@@ -535,13 +594,14 @@ function truck(t: Tram, s: WorldTramSpec, k: TruckSpec, x: number, top: number, 
       block(m, "bogie", x - 0.25, x + 0.25, ay + 0.05, top - 0.05, -hz + 0.2, hz - 0.2);
       return;
     }
-    if (k.kind === "portal") {
+    if (k.kind === "portal" || k.kind === "axle") {
       // one pair of wheels under the joint, the portal frame over them up to both sections
       m.scope("wheelset", () => t.wheelset(x, r));
       m.scope("frame", () => {
         for (const sd of [-1, 1]) block(m, "bogie", x - r - 0.08, x + r + 0.08, ay - 0.1, ay + 0.12, ...side(sd, hz - 0.18, hz));
         block(m, "bogie", x - 0.18, x + 0.18, ay + 0.12, Math.max(ay + 0.25, top - 0.03), -hz + 0.05, hz - 0.05);
       });
+      if (k.shell) m.scope("portal", () => k.shell!(m, x));
       return;
     }
     for (const dx of [-k.wb / 2, k.wb / 2]) m.scope("wheelset", () => t.wheelset(x + dx, r));
@@ -559,6 +619,15 @@ function truck(t: Tram, s: WorldTramSpec, k: TruckSpec, x: number, top: number, 
       if (k.wb > 1.2) {
         const motor = ngon(10, 0.16, 0, x, ay + 0.02);
         m.sweep("bogie", "z", motor, -0.4, motor, 0.4);
+      }
+    });
+    if (k.cover) m.scope("covers", () => {
+      // clear of the axle boxes, under the skirt's cut-out
+      const [a, y1] = [k.wb / 2 + r, 2 * r - 0.04];
+      const ring: Ring = [[x - a, 0.15], [x + a, 0.15], [x + a, y1 - 0.14], [x + a - 0.14, y1], [x - a + 0.14, y1], [x - a, y1 - 0.14]];
+      for (const sd of [-1, 1]) {
+        const [w0, w1] = side(sd, hz + 0.04, s.width / 2 - 0.015);
+        m.sweep(k.cover!, "z", ring, w0, ring, w1);
       }
     });
   };
@@ -867,9 +936,14 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
   const [xa, xb] = straight(s, sec);
   for (const sd of [1, -1]) m.scope(sd > 0 ? "right side" : "left side", () => {
     const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]).filter(([a, b]) => a >= sec.x0 - 1e-6 && b <= sec.x1 + 1e-6);
-    const lower = panes(xa, xb, doors, s.pitch);
-    m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.windows[0], y1: s.windows[1] }, { fw: 0.05 }))));
-    if (s.upper) {
+    const listed = s.sideWindows?.(sd as 1 | -1).map((w) => ({ ...w, x: [X(w.u[1]), X(w.u[0])] as const })).filter((w) => w.x[0] >= sec.x0 - 1e-6 && w.x[1] <= sec.x1 + 1e-6);
+    const lower = listed ? [] : panes(xa, xb, doors, s.pitch);
+    if (listed?.length) m.scope("windows", () => listed.forEach((w, i) => m.scope(`window ${i + 1}`, () =>
+      t.window(saloonAt(vols, (w.x[0] + w.x[1]) / 2) ?? saloon, sd, { x0: w.x[0], x1: w.x[1], y0: w.y[0], y1: w.y[1] }, {
+        fw: w.fw ?? 0.05, ...(w.mat ? { glass: w.mat } : {}), ...(w.frame ? { frame: w.frame } : {}), ...(w.round ? { round: w.round } : {}), ...(w.thin ? { thin: true } : {}), ...(w.sash !== undefined ? { sash: w.sash } : {}),
+      }))));
+    else m.scope("windows", () => lower.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.windows[0], y1: s.windows[1] }, { fw: 0.05 }))));
+    if (s.upper && !listed) {
       const up = panes(xa, xb, [], s.pitch);
       if (s.deck !== "open") m.scope("upper windows", () => up.forEach(([a, b], i) => m.scope(`window ${i + 1}`, () => t.window(saloonAt(vols, (a + b) / 2) ?? saloon, sd, { x0: a, x1: b, y0: s.upper![0], y1: s.upper![1] }, { fw: 0.05 }))));
     }
@@ -881,6 +955,18 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
       t.door(saloon, sd, box, s.doorPaint ?? "doorGrey", {
         opens: motion,
         leafWork: (clip) => {
+          const dl = s.doorLights;
+          if (dl?.rail) {
+            const rb = clip({ x0: a + (leaves - 1) * lw + 0.008, x1: a + (leaves - 1) * lw + 0.05, y0: dl.rail.y[0], y1: dl.rail.y[1] });
+            if (rb) m.scope("handrail", () => t.window(saloon, sd, rb, { fw: 0.01, frame: dl.rail!.mat, glass: dl.rail!.mat }));
+          }
+          if (dl) return dl.y.forEach(([y0, y1], r) => {
+            for (let q = 0; q < leaves; q++) {
+              const g = dl.inset ?? 0.06;
+              const lb = clip({ x0: a + q * lw + g, x1: a + (q + 1) * lw - g, y0, y1 });
+              if (lb) m.scope(`light ${r * leaves + q + 1}`, () => t.window(saloon, sd, lb, { fw: 0.02, frame: "seam", ...(dl.round ? { round: dl.round } : {}), ...(dl.thin ? { thin: true } : {}) }));
+            }
+          });
           for (let q = 0; q < leaves; q++) {
             const lb = clip({ x0: a + q * lw + 0.06, x1: a + (q + 1) * lw - 0.06, y0: Math.max(box.y0 + 0.45, s.windows[0] - 0.4), y1: box.y1 - 0.12 });
             if (lb) m.scope(`light ${q + 1}`, () => t.window(saloon, sd, lb, { fw: 0.035 }));
@@ -899,7 +985,9 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
     m.scope(e > 0 ? "front end" : "rear end", () => {
       const y = s.lamps ?? Math.max(s.floor + 0.3, 0.75);
       const dress = s.nose;
-      if (dress?.heads || dress?.tails) m.scope("lamps", () => {
+      const face = faceOf(s, e);
+      if (face) m.scope("face", () => drawFaceOn(m, face, e as 1 | -1, e > 0 ? sec.x1 : sec.x0, sectionRing(s)));
+      else if (dress?.heads || dress?.tails) m.scope("lamps", () => {
         const housing = dress.housing ?? "underframe";
         if (head) for (const [ly, lz, r] of dress.heads ?? []) for (const z of mirrored(lz)) noseLamp(m, v, e, ly, z, r, "lampHead", housing);
         for (const [ly, lz, r] of dress.tails ?? []) for (const z of mirrored(lz)) noseLamp(m, v, e, ly, z, r, "lampRed", housing);
@@ -912,13 +1000,13 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
       });
       // a cab end's screen frame, wipers, mirrors and bumper
       // (a single-ended car's rear end keeps its windows, without wipers or mirrors)
-      if (dress) m.scope("nose", () => noseDress(m, s, v, e, !s.trailer && (e > 0 || s.doubleEnded)));
+      if (dress && !face) m.scope("nose", () => noseDress(m, s, v, e, !s.trailer && (e > 0 || s.doubleEnded)));
       const xe = e > 0 ? sec.x1 : sec.x0;
-      m.scope("coupler", () => t.coupler(e, xe - e * 0.7, xe + e * 0.18, Math.max(0.5, s.floor + 0.15)));
+      if (!s.noCoupler) m.scope("coupler", () => t.coupler(e, xe - e * 0.7, xe + e * 0.18, Math.max(0.5, s.floor + 0.15)));
     });
   }
   // the roof: equipment boxes, the collector
-  const { top } = profiles(s, sec, X);
+  const { top } = profiles(s, sec, X, true);
   m.scope("roof equipment", () => {
     (s.roofBoxes ?? []).forEach(([u0, u1, half, h, mat, rake], i) => {
       const [a, b] = [X(u1), X(u0)];
@@ -1031,6 +1119,11 @@ function bellowsProfile(s: WorldTramSpec): Array<[number, number]> {
   const hw = s.width / 2 - 0.08;
   const y0 = Math.max(s.floor + 0.1, 0.45);
   const y1 = s.eave - 0.02;
+  if (s.section) {
+    // inside the car's own cross-section all round
+    const right = [[hw, y0], ...s.section.filter(([, y]) => y > y0 + 0.1).map(([z, y]) => [Math.max(z - 0.08, 0.05), y - 0.05])] as Array<[number, number]>;
+    return [...right, ...[...right].reverse().map(([z, y]): [number, number] => [-z, y])];
+  }
   return [[-hw, y0], [hw, y0], [hw, y1], [hw - 0.25, s.height - 0.08], [-hw + 0.25, s.height - 0.08], [-hw, y1]];
 }
 
@@ -1191,6 +1284,13 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     const rects = (sd: number): LodRect[] => {
       if (s.open) return [];
       const doors = doorsOn(s, sd).map(([u0, u1]) => [X(u1), X(u0)] as [number, number]);
+      const own = s.sideWindows?.(sd as 1 | -1).filter((w) => !w.mat && X(w.u[1]) >= sec.x0 - 1e-6 && X(w.u[0]) <= sec.x1 + 1e-6).map((w) => ({ u: [X(w.u[1]), X(w.u[0])] as const, y: w.y }));
+      if (own) {
+        // one band a row: the windows standing at the same height
+        const rows = new Map<string, typeof own>();
+        for (const w of own) rows.set(w.y.join(), [...(rows.get(w.y.join()) ?? []), w]);
+        return [...rows.values()].flatMap((row) => windowBands([...row].sort((p, q) => p.u[0] - q.u[0]), 0.35)).map((w) => ({ ...w, sides: [sd] }));
+      }
       const list = panes(xa, xb, doors, s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.windows }));
       const up = s.upper && s.deck !== "open" ? panes(xa, xb, [], s.pitch).map(([a, b]) => ({ u: [a, b] as const, y: s.upper! })) : [];
       return [...windowBands(list, 0.35), ...windowBands(up, 0.35)].map((w) => ({ ...w, sides: [sd] }));
@@ -1220,6 +1320,10 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
   for (const tr of s.trucks) {
     const x = X(tr.at);
     const l = tr.wb / 2 + s.wheelRadius + 0.15;
+    if (tr.shellLod) {
+      parts.push({ section: sectionOf(x), draw: (m) => m.scope("running gear", () => tr.shellLod!(m, x)) });
+      continue;
+    }
     parts.push({
       section: sectionOf(x),
       ...(underJoint(tr) && n > 3 ? { optional: 5 } : {}),

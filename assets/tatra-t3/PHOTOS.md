@@ -29,7 +29,7 @@ All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px 
 - Author: SJu
 - Licence: CC BY 4.0
 - Date: Taken on 19 September 2015
-- Shows: T3SUCS 7002 bogie at the Strasnice open day: outside frame, motors between the wheelsets, 700 mm wheels.
+- Shows: T3SUCS 7002 bogie at the Strasnice open day: inside bearings (the wheels stand outside the axle tubes, clear of any frame), the gearbox on the axle, 700 mm wheels.
 
 ## photo-t3sucs-front-three-quarter.jpg
 

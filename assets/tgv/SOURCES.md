@@ -1,10 +1,31 @@
 # TGV source references
 
-**Covers** - provenance, the PSE power car's polygon list and its simplemodel source, coordinate conversion, the cars, the two liveries, dimensions and reconstruction choices of `veh-tgv`.
-**Code** - `generator/tgv.ts`, `generator/unitParts.ts`, `generator/csdCoachParts.ts`, `generator/emuParts.ts`, `generator/unitComparison.ts`, `native/tgv_loco/landmarks.json`.
-**See also** - [comparison (PSE power car)](COMPARISON.md), [photos](PHOTOS.md), [foreign multiple units](../../docs/models/foreign-units.md).
+**Covers** - the photographs `veh-tgv` is drawn from, the vlakosimdb files its lengths and bogies come from, dimensions and reconstruction choices.
+**Code** - `generator/tgv.ts`, `generator/tgvFace.ts`, `generator/unitParts.ts`, `generator/csdCoachParts.ts`, `generator/emuParts.ts`.
+**See also** - [the photographs in full](PHOTOS.md), [recognisable trains](../../docs/models/recognisable-trains.md), [foreign multiple units](../../docs/models/foreign-units.md).
 
-## Original evidence
+## Photographs
+
+The shape, paint, windows and doors follow these; origin, date and what each shows are in [PHOTOS.md](PHOTOS.md).
+
+| file | origin | author | licence | used for |
+|---|---|---|---|---|
+| `photo-pse-47-side-grenoble-1991.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:1991-09-09_Frankreich_Grenoble_Gare_de_Grenoble_b.jpg) | Lothar Weber (Wikimedia user Throttle lever) | CC BY-SA 4.0 | the nose's elevation, crease and paint, 125 px/m |
+| `photo-pse-47-front-grenoble-1991.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:1991-09-09_Frankreich_Grenoble_Gare_de_Grenoble_c.jpg) | Lothar Weber (Wikimedia user Throttle lever) | CC BY-SA 4.0 | the nose's plan, the lamps, grilles and hood |
+| `photo-pse-53-nose-mulhouse-2015.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:TGV_n%C2%B0_53_(motrice_N%C2%B0_23105).jpg) | Aviator12 (Wikimedia user) | CC BY-SA 4.0 | the lamps, seams and windows |
+| `photo-pse-04-chambery-1982.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:TGV-04_%C3%A0_Chamb%C3%A9ry.jpg) | Bernard Pepellin | CC BY-SA 3.0 | the cover's grille and lettering |
+| `photo-pse-16-praha-2022.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:TGV_Praha-Hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD_2022.jpg) | Michal Louc (Wikimedia user Nadkachna) | CC BY-SA 4.0 | the side's lengths |
+| `photo-pse-16-rennes-2024.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Rame_TGV_Sud_Est_16_en_gare_de_Rennes.jpg) | Kapamez (Wikimedia user) | CC BY-SA 4.0 | the end trailer and the power car's rear |
+| `photo-atlantique-330-side.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:TGV_330.jpg) | Syltrain56 (Wikimedia user) | CC BY-SA 4.0 | the Atlantique's nose, roof line and paint, about 90 px/m |
+| `photo-atlantique-front-quimper-2009.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:TGV_Atlantique_en_gare_de_Quimper_(avril_2009).JPG) | Florian Pepellin | CC BY-SA 4.0 | the Atlantique's front |
+| `photo-pse-12-front-marseille-1987.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:07.04.87_Marseille-St-Charles_TGV_(6169327127).jpg) | Phil Richards | CC BY-SA 2.0 | the PSE set drawn: its number on the cab panel, the grille |
+| `photo-pse-82-paris-lyon-1992.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:04_554_Bf_Paris-Lyon,_TGV_PSE_82.jpg) | Falk2 (Wikimedia user) | CC BY-SA 3.0 | the PSE's side and first trailer |
+| `photo-atlantique-314-guingamp-1990.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:30.07.90_Guingamp_TGV_314_%26_335.jpg) | Phil Richards | CC BY-SA 2.0 | the Atlantique's trailers, their red doors |
+| `photo-atlantique-325-power-car-mulhouse-2023.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:TGV_power_car_24049_of_TGV_train_set_325.jpg) | Pechristener (Wikimedia user) | CC BY-SA 4.0 | the Atlantique's band and roof |
+
+## vlakosimdb
+
+The first version of the model was drawn from these files; the present one keeps their bogie places and column mapping only.
 
 All native files come from `janproch/vlakosimdb` revision `b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f`, directory `db/train/emu/tgv/`:
 
@@ -26,22 +47,12 @@ Each holds `vehicle.xml` (the unchanged Windows-1250 metadata), `index.xml`, `im
 
 ## Coordinates and reconstruction
 
-- Power car: source x from the nose tip (0.1 m) to the coupler (22.0 m), stretched by 22.15 / 21.9; body metres `b = 1.0114 * (22.0 - x)`, the nose at +X. Heights are the XML's (the published 4.10 m). Widths scaled by 2.814 / 3.0.
-- End coach: source x from its coupler (0) to the joint (21.6 m), stretched by 21.845 / 21.6, its coupler end at +X. Coach: from joint (18.65 m) to joint (0.15 m), stretched by 18.7 / 18.5. Coach heights scaled by 3.42 / 3.6 (0.95), widths by 2.904 / 3.0.
-- Section (`alongx`, both clips): the skirt's chamfer from 2.2 m wide at the rail to the wall at 0.9 m, vertical walls to 2.6 m, leaning in to 3.4 / 3.5 m, the roof's shoulders to 4.1 m.
-- Power car elevation (`alongz`): the nose cone (tip at 1.3 m, its top to 2.6 m at 2.6 m back), the windscreen's slope to 3.4 m at 3.8 m and 3.6 m at 4.4 m, the roof rising to 3.9 m at 6.2 m and to 4.1 m from 13.2 m; behind that the PSE's pantograph well at 3.7 m from 16.4 m, the Atlantique's raised roof to 18.5 m and 3.9 m behind it. The pointed plan (`alongy`): 0.1 m half width at the tip, 1.0 m at 0.6 m, 1.4 m at 1.8 m, 1.5 m from 2.6 m. Skirts to 0.2 m between and behind the bogies, the plough under the nose.
-- Coaches' elevation: the end coach's fairing at 4.1 m by the power car, sloping to 3.6 m at 5.3 m; skirts to 0.2 m between the bogies.
-- Paint (side, native rows): PSE: dark orange to 0.9 m, an orange line, white 1.1 to 1.5 m, the grey band to 2.7 m, a white line, light orange to 3.4 m, the grey roof; the nose and cab orange above the white line. Atlantique: silver, a white line, the blue band 1.5 to 2.7 m, a white line, silver, the grey roof; the nose and cab silver.
-- Cab side windows, cab door, the PSE's machine-room louvres, the roof grille, the "TGV" lettering (fitted to its native box), the coaches' windows, doors and the end coach's louvred fairing: native pixel boxes.
+- The photographs were fitted as projections of the published lengths (bogie pivots, couplers) and read as metres behind the nose tip and over the rail; the tables are in `tgvFace.ts` and the main figures in docs/models/recognisable-trains.md, "tgv".
+- Bogies: vlakosimdb's columns, body metres `b = 1.0114 * (22.0 - x)` for the power car, 14.0 m between pivots as published; the trailers' as before (the end coach's own bogie 3.05 m from its coupler, Jacobs bogies at the joints).
 
 ## Deliberate choices
 
-- The power car's shape follows the livery only on the roof (vlakosimdb's two power cars share the rest); the real Atlantique nose differs in detail.
-- One single-arm pantograph, raised, at vlakosimdb's position (19.0 m PSE, 19.5 m Atlantique); vlakosimdb gives each power car one collector.
-- Lamps on the nose cone's top after the photographs; the nose BMPs are uniform paint.
-- The articulated coaches carry half a Jacobs bogie at each joint (docs/models/foreign-units.md, "How the cars couple"); the end coach's own bogie is at vlakosimdb's 3.05 m from its coupler.
-- The cab side windows stay on the cab's vertical wall (columns 38 to 49); the BMP paints them from column 30, on the slope ahead of the wall.
-
-## Measurement record
-
-`native/tgv_loco/landmarks.json` holds 11 native pixel-edge boxes on the PSE power car's side with their model scopes, tolerances, uncertainty and constraints; `baseline.json` is the geometry's measurement when the annotations were fixed. [COMPARISON.md](COMPARISON.md) lists the normalized errors at the model revision; with the length stretch undone the residual is the transfer itself.
+- PSE set 12 and Atlantique set 330: both numbers are read off photographs of that livery. Set 12's own photograph shows the cover's dark grille with white SNCF letters (set 04 too); on set 47 they are dark, and set 53 has a plain cover.
+- Real sets carry two pantographs on each power car, of different types for 1.5 kV and 25 kV; the model carries one raised single-arm pantograph.
+- The trailers' windows and doors follow the first and second trailers of the photographs; the bar car and the first class cars' other window spacing are not drawn.
+- Trailers carry half a Jacobs bogie at each joint (docs/models/foreign-units.md, "How the cars couple").

@@ -264,6 +264,35 @@ body {
   font-size: 13px;
 }
 
+/* the model page's history of modifications, newest first */
+.factory-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.factory-history li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--m-outline-variant);
+}
+
+.factory-history__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.factory-history__kind {
+  color: var(--m-primary);
+}
+
+.factory-history__prompt {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 .factory-main {
   padding: 0 16px 64px;
 }

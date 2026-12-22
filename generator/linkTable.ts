@@ -45,8 +45,22 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia (de): CD-Baureihe 814", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_814" },
     { title: "Wikipedia: CD Class 814", url: "https://en.wikipedia.org/wiki/%C4%8CD_Class_814" },
   ],
+  "proc-vehicle-cd-y-coach": [
+    { title: "Tillig: dining car WRRm of the CSD", url: "https://shop.tillig.com/en/tt-model-railways/tt-passenger-coaches/4-axle/dining-car-wrrm-csd.html" },
+  ],
   "proc-vehicle-cta-5000": [
     { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
+  ],
+  "proc-vehicle-rah-tank-wagon": [
+    { title: "Wikimedia Commons: W7716042-3356 stat Brniste2012.jpg", url: "https://commons.wikimedia.org/wiki/File:W7716042-3356_stat_Brniste2012.jpg" },
+    { title: "Wikimedia Commons: W7716021-3354 stat Nymburk2012.jpg", url: "https://commons.wikimedia.org/wiki/File:W7716021-3354_stat_Nymburk2012.jpg" },
+    { title: "Wikimedia Commons: W7916037-3354 stat Decin2011-09.jpg", url: "https://commons.wikimedia.org/wiki/File:W7916037-3354_stat_Decin2011-09.jpg" },
+    { title: "Wikimedia Commons: W7917095-3354 stat Nymburk2010.jpg", url: "https://commons.wikimedia.org/wiki/File:W7917095-3354_stat_Nymburk2010.jpg" },
+    { title: "Wikimedia Commons: \u010cSD Class Zagkks group 11", url: "https://commons.wikimedia.org/wiki/Category:%C4%8CSD_Class_Zagkks_group_11" },
+  ],
+  "proc-vehicle-dr-vt1816": [
+    { title: "Wikipedia: DR-Baureihe VT 18.16", url: "https://de.wikipedia.org/wiki/DR-Baureihe_VT_18.16" },
+    { title: "Wikimedia Commons: DR Class VT 18.16", url: "https://commons.wikimedia.org/wiki/Category:DR_Class_VT_18.16" },
   ],
   "proc-vehicle-eas-open-wagon": [
     { title: "Rail Cargo Group: Eanos 5376, 5377, 5380 fact sheet", url: "https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf" },
@@ -178,6 +192,26 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-siemens-alc42": [
     { title: "Wikipedia: Siemens Charger", url: "https://en.wikipedia.org/wiki/Siemens_Charger" },
   ],
+  "proc-vehicle-solaris-urbino-15": [
+    { title: "Wikipedia (cs): Solaris Urbino 15", url: "https://cs.wikipedia.org/wiki/Solaris_Urbino_15" },
+    { title: "Wikimedia Commons: Bus SolarisUrbino15 Plzen.501.jpg", url: "https://commons.wikimedia.org/wiki/File:Bus_SolarisUrbino15_Plzen.501.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino 15III, -309, PKM Sosnowiec", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_15III,_-309,_PKM_Sosnowiec_(16992219839).jpg" },
+    { title: "Wikimedia Commons: Chlumec, autobus DPMUL", url: "https://commons.wikimedia.org/wiki/File:Chlumec_(UL),_%C3%9Asteck%C3%A1,_autobusov%C3%A9_stanovi%C5%A1t%C4%9B,_autobus_DPM%C3%9AL.jpg" },
+    { title: "Wikimedia Commons: Plzen, Autobusove nadrazi, Solaris Urbino.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_Autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_Solaris_Urbino.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino 15 CNG, -1205, DP Bratislava", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_15_CNG,_-1205,_DP_Bratislava_(27928996957).jpg" },
+  ],
+  "proc-vehicle-tgv": [
+    { title: "Wikipedia: TGV Sud-Est", url: "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est" },
+    { title: "Wikipedia: TGV Atlantique", url: "https://en.wikipedia.org/wiki/SNCF_TGV_Atlantique" },
+    { title: "Wikimedia Commons: 1991-09-09 Frankreich Grenoble Gare de Grenoble b.jpg", url: "https://commons.wikimedia.org/wiki/File:1991-09-09_Frankreich_Grenoble_Gare_de_Grenoble_b.jpg" },
+    { title: "Wikimedia Commons: 1991-09-09 Frankreich Grenoble Gare de Grenoble c.jpg", url: "https://commons.wikimedia.org/wiki/File:1991-09-09_Frankreich_Grenoble_Gare_de_Grenoble_c.jpg" },
+    { title: "Wikimedia Commons: TGV 53, Cite du train, Mulhouse", url: "https://commons.wikimedia.org/wiki/File:TGV_n%C2%B0_53_(motrice_N%C2%B0_23105).jpg" },
+    { title: "Wikimedia Commons: TGV 04 at Chambery", url: "https://commons.wikimedia.org/wiki/File:TGV-04_%C3%A0_Chamb%C3%A9ry.jpg" },
+    { title: "Wikimedia Commons: TGV 16 at Praha hl.n., 2022", url: "https://commons.wikimedia.org/wiki/File:TGV_Praha-Hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD_2022.jpg" },
+    { title: "Wikimedia Commons: Rame TGV Sud Est 16 en gare de Rennes.jpg", url: "https://commons.wikimedia.org/wiki/File:Rame_TGV_Sud_Est_16_en_gare_de_Rennes.jpg" },
+    { title: "Wikimedia Commons: TGV 330.jpg", url: "https://commons.wikimedia.org/wiki/File:TGV_330.jpg" },
+    { title: "Wikimedia Commons: TGV Atlantique en gare de Quimper (avril 2009).JPG", url: "https://commons.wikimedia.org/wiki/File:TGV_Atlantique_en_gare_de_Quimper_(avril_2009).JPG" },
+  ],
   "proc-vehicle-up-big-boy": [
     { title: "Wikipedia: Union Pacific Big Boy", url: "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy" },
   ],
@@ -195,6 +229,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-us-well-car": [
     { title: "Wikipedia: Well car", url: "https://en.wikipedia.org/wiki/Well_car" },
+  ],
+  "proc-vehicle-db-628": [
+    { title: "Wikipedia: DB-Baureihe 628 (German)", url: "https://de.wikipedia.org/wiki/DB-Baureihe_628" },
+    { title: "Wikimedia Commons: DBAG 628 305 (1) in Andernach", url: "https://commons.wikimedia.org/wiki/File:DBAG_628_305_(1)_in_Andernach.jpg" },
+    { title: "Wikimedia Commons: DBAG 629 305 (2) in Andernach", url: "https://commons.wikimedia.org/wiki/File:DBAG_629_305_(2)_in_Andernach.jpg" },
+    { title: "Wikimedia Commons: Baureihe 628 318 Steuerwagen (928)", url: "https://commons.wikimedia.org/wiki/File:Baureihe_628_318_Steuerwagen_(928)_-_Bad_S%C3%A4ckingen.jpg" },
+    { title: "Wikimedia Commons: 31.07.87 Kiel Hbf 628306", url: "https://commons.wikimedia.org/wiki/File:31.07.87_Kiel_Hbf_628306.jpg" },
   ],
   "proc-vehicle-vectron": [{ title: "Wikipedia: Siemens Vectron", url: "https://en.wikipedia.org/wiki/Siemens_Vectron" }],
   "proc-vehicle-cd-380": [
@@ -223,6 +264,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: W2780000-3154 stat CTrebova2006-11.jpg", url: "https://commons.wikimedia.org/wiki/File:W2780000-3154_stat_CTrebova2006-11.jpg" },
   ],
   "proc-vehicle-ciwl-car": [{ title: "Wikipedia: Compagnie Internationale des Wagons-Lits", url: "https://en.wikipedia.org/wiki/Compagnie_Internationale_des_Wagons-Lits" }, { title: "Wikimedia Commons: CIWL-Logo-bleu.jpg", url: "https://commons.wikimedia.org/wiki/File:CIWL-Logo-bleu.jpg" }],
+  "proc-vehicle-cp-2500": [{ title: "Wikipedia (pt): S\u00e9rie 2500 da CP", url: "https://pt.wikipedia.org/wiki/S%C3%A9rie_2500_da_CP" }, { title: "Wikipedia: CP Class 2500", url: "https://en.wikipedia.org/wiki/CP_Class_2500" }],
   "proc-vehicle-cp-3500": [{ title: "Wikipedia (pt): S\u00e9rie 3500 da CP", url: "https://pt.wikipedia.org/wiki/S%C3%A9rie_3500_da_CP" }, { title: "Wikipedia (pt): Fertagus", url: "https://pt.wikipedia.org/wiki/Fertagus" }],
   "proc-vehicle-lisbon-metro-ml95": [{ title: "Wikipedia (pt): Material circulante do Metropolitano de Lisboa", url: "https://pt.wikipedia.org/wiki/Material_circulante_do_Metropolitano_de_Lisboa" }, { title: "Wikipedia: Lisbon Metro", url: "https://en.wikipedia.org/wiki/Lisbon_Metro" }, { title: "Wikimedia Commons: Trains of the Lisbon Metro (ML95)", url: "https://commons.wikimedia.org/wiki/Category:Trains_of_the_Lisbon_Metro_(ML95)" }],
   "proc-vehicle-cp-2300": [{ title: "Wikipedia (pt): Série 2300 da CP", url: "https://pt.wikipedia.org/wiki/S%C3%A9rie_2300_da_CP" }, { title: "Wikipedia (pt): Série 2400 da CP", url: "https://pt.wikipedia.org/wiki/S%C3%A9rie_2400_da_CP" }],

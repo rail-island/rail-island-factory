@@ -130,6 +130,25 @@ model page's Joint slider headlessly with a posed render (Steps, 4).
   the wheel arches (docs/models/interiors.md); keep the interior within its
   1,500-triangle cap, apart from the exterior budget.
 
+## A bus must be recognisable
+
+Always use the `detailed-vehicle` skill with this one, for a bus as for any vehicle. A bus that passes
+the budget and the tests can still look like every other bus; that is a fault, not a style.
+
+1. **References**: at least three photographs of this very type, one of them of the **rear** and one of
+   the side. A sister type or a photo of another body does not count towards the three.
+2. **Feature list first**: from the photographs write down at least three features of the front, two of
+   the side and two of the rear that tell this bus from its neighbours (windscreen outline and
+   division, display box, lamp shape and count, grille, bumper, roof edge, window corners, door and
+   window rhythm, rear window, rear lamps, engine flap). Put the list in the model's document.
+3. **Shape before fittings**: a curved, domed, raked or bowed end is a `BusFace`
+   (docs/models/bus-faces.md), not a clipped shell with slabs on it.
+4. **No kit default without evidence**: paired lamps, the round badge, the slatted grille, lamp columns,
+   the black bumper, the amber display and the large mirrors stay only where a photograph shows them.
+   A bus of the blind and board age has `displays: false` and its own mirrors.
+5. **Compare** the model with the photographs feature by feature, and head-on beside three other
+   confirmed buses: if the paint were removed, could you still name it?
+
 ## Reference images from the internet
 
 Model from real photos, not memory. Before modelling a new vehicle (or when

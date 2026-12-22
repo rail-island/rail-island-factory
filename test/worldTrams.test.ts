@@ -52,7 +52,7 @@ describe("the world trams", () => {
   it("opens no doors on the open cars and the end-platform cars, and the single-ended cars' on the right only", () => {
     expect([...WORLD_TRAMS_WITHOUT_DOORS].sort()).toEqual(["cable-car-dunedin", "christchurch-boon", "rio-bonde", "steam-tram"].map((n) => `proc-vehicle-${n}`));
     expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-tatra-t1")).toBe(true);
-    expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-siemens-combino")).toBe(false);
+    expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-siemens-combino-supra")).toBe(false);
   });
 
   for (const t of WORLD_TRAM_SPECS) {
@@ -76,7 +76,7 @@ describe("the world trams", () => {
         const [z0, z1] = span(ts, 2);
         // the open cars' running boards, an open top deck's floor reach a little further
         // (a cab's rear-view mirrors or camera arms stand out at each side)
-        expect(z1 - z0).toBeLessThanOrEqual(s.width + (s.open ? 0.5 : s.deck === "open" ? 0.12 : 0.06) + (s.nose?.mirrors ? 0.66 : 0));
+        expect(z1 - z0).toBeLessThanOrEqual(s.width + (s.open ? 0.5 : s.deck === "open" ? 0.12 : 0.06) + (s.nose?.mirrors || (s.faces && JSON.stringify(m.sourceTree(t.id, t.id)).includes("mirrors")) ? 0.66 : 0));
         // the collector: raised to the trolley wire, its own lowering clip; none on the battery, ground-power and hydrogen cars
         const clips = (json as { animations?: Array<{ name: string }> }).animations?.map((a) => a.name) ?? [];
         const top = span(ts, 1)[1];
@@ -112,7 +112,8 @@ describe("the world trams", () => {
 
   it("lays each dressed nose on its body: head lamps at both cab ends, on the end's surface, and its mirrors at the cab", () => {
     const dressed = WORLD_TRAM_SPECS.filter((t) => t.spec().nose);
-    expect(dressed.length).toBeGreaterThanOrEqual(10);
+    // (a curved face, `faces`, takes the nose's place: the models' own suites check those)
+    expect(WORLD_TRAM_SPECS.filter((t) => t.spec().nose || t.spec().faces).length).toBeGreaterThanOrEqual(10);
     for (const t of dressed) {
       const s = t.spec();
       const L = tramLength(s);

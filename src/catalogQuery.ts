@@ -502,13 +502,13 @@ export function sectionLabel(section: Section): string {
   return section === "inbox" ? "Inbox" : section === "drafts" ? "Drafts" : section === "chains" ? "Chains" : "Catalog";
 }
 
-export type DetailTab = "specs" | "source" | "references";
+export type DetailTab = "specs" | "source" | "references" | "history";
 
 export type Layout = "table" | "thumbs";
 
 export type Stage = "3d" | "openttd";
 
-const DETAIL_TABS: readonly DetailTab[] = ["specs", "source", "references"];
+const DETAIL_TABS: readonly DetailTab[] = ["specs", "source", "references", "history"];
 
 /** The path prefixes of a model page, a category page, a country page and a maker page, and the OpenTTD page's path. */
 export const MODEL_PATH = "/model/";

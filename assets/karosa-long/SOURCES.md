@@ -31,6 +31,16 @@ Photographs for the articulated Karosa city buses (B 741, B 941, B 941 E, B 961)
   B 941 No. 2374 (white with the red skirt band) at a stop, rear three-quarter from the right
   with the doors open: the 900-series rear end (window, lamp cluster, engine louvres, bumper)
   and the opened door leaves along the right side.
+- `photo-karosa-b741-ta.jpg` - "Karosa b741 ta.jpg" by A7036, Wikimedia Commons, CC BY 3.0,
+  https://commons.wikimedia.org/wiki/File:Karosa_b741_ta.jpg. A B 741 in Tabor, rear
+  three-quarter from the left: the wide rear window, the upright vent in the belt, the engine
+  flap, the lamp columns, the brown-grey bellows.
+- `photo-praha-vitezne-namesti-karosa-b-941.jpg` - "Praha, Vitezne namesti, Karosa B 941.jpg" by
+  PatrikPaprika, Wikimedia Commons, CC BY-SA 3.0,
+  https://commons.wikimedia.org/wiki/File:Praha,_V%C3%ADt%C4%9Bzn%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Karosa_B_941.jpg.
+  DPP (Prague) B 941 No. 6304 in the red/white livery, rear three-quarter from the left: the
+  plain red belt with the filler's hatch, the high lamps over the window, the tall corner
+  lamps, the moulded bumper, the silver bellows.
 
 ## Dimensions
 

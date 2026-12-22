@@ -24,6 +24,7 @@ the same JS models and trees on demand ([../site/catalog-site.md](../site/catalo
 | `export/skyscrapers.meta.json` | one game-catalog entry per building (skyscrapers, commercial families, landmarks, stations) - the import contract |
 | `export/village.meta.json` | the same per village house, under `buildings` |
 | `export/vehicles.meta.json` | the same per vehicle, under `vehicles` |
+| `export/cabs/<id>.json` | one vehicle cab each: artwork, slots, colour schemes ([cabs.md](cabs.md)); `cabs/index.html` and `cabs/preview/` are the review page, not for the game |
 | `export/props.meta.json` | the same per prop the game's structures place, under `props`, each with `prop: { far, bounds }` ([props.md](props.md)) |
 | `export/characters.meta.json` | the same per character the game's walk mode moves (the avatar), under `characters`, each with `character: { height, bounds, clips, facing, seat }` ([characters.md](characters.md)) |
 | `export/woods.js` | every woods type and every tree species in one standalone module, what the game plants its forests with ([woods.md](woods.md)) |

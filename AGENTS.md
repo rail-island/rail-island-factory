@@ -82,6 +82,11 @@ document that owns it in the same change.** Conventions:
   A vehicle's slots are derived from its traction and weight; anything else is stated in
   `generator/soundTable.ts`, never on the design (that would rewrite its module's models).
   `sounds/` is the imported copy of the designs (`pnpm import:sounds`): never edit it.
+- **Cabs** (docs/models/cabs.md): every vehicle's meta entry names the driver's cab and
+  passenger interior the game shows round its cameras, by the rule in
+  `generator/cabMapping.ts`; an exception goes in `generator/cabTable.ts`, never on the
+  design. The build fails for a vehicle with a driving place no rule covers. The artwork
+  (`generator/cabs/`) holds no text: the game writes every word and number itself.
 - **Props** (docs/models/props.md) are the fixed models the game's structures place
   (`proc-prop-*`: a shed, a crane, a tower): drawn in studs from the game's box
   vocabulary, materials named `<kind>#<rrggbb>`, listed in props.meta.json only.
@@ -93,6 +98,13 @@ document that owns it in the same change.** Conventions:
   freely, a confirmed id never. No id is on both lists, and draftModels.json names only
   existing models (the build fails otherwise). A model's web links
   (sources beside its images) go in `generator/linkTable.ts`.
+- **Every change of a model is recorded** (docs/site/model-history.md): append an entry to
+  the model's history in `generator/historyTable.ts` in the same change - the date, whether
+  it was created, rebuilt or changed, the AI model that did it with its version
+  ("Claude Opus 5.6"; the model really used, not assumed), and the user's request reworded in
+  one short sentence. The site shows it publicly: no personal details. Never edit an old
+  entry and never backfill one. `pnpm models:older-than 5.6` lists models by the version
+  that last made them.
 - Every bug fix ships with a regression test in the suite that owns the behaviour.
 - Use ASCII in code and comments; no emoji.
 - **Source inspiration is stored in git.** Every reference a model is built
@@ -139,7 +151,7 @@ document that owns it in the same change.** Conventions:
   vehicle model is added or changed: triangle budget, steered front wheels, the
   truck/trailer split, an articulated bus's sections and joints, checks.
 - **`railroad-vehicle`** (`.agents/skills/railroad-vehicle/`) - use it whenever a
-  railway vehicle is added or changed: rail dimensions, running gear, one raised
+  railway vehicle is added or changed: a face, sides and rear that name the real type, rail dimensions, running gear, one raised
   pantograph on two-pantograph electric locomotives, and headless checks.
 - **`aircraft`** (`.agents/skills/aircraft/`) - use it whenever an aircraft or an
   airline livery is added or changed: the 10,000-triangle budget, bodies and decals,

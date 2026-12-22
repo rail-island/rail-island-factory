@@ -1,7 +1,7 @@
 # Buses
 
 **Covers** - the buses transferred from vlakosimdb's `db/motocar`: the two parametric Karosa families (short and articulated), the Karosa-Renault City Bus 12M and 18M, the Mercedes-Benz Citaro (two liveries) and O 345 G, the Solaris Urbino 15 and Bus 1; how a bus is built (the clipped shell, the fittings, the detail, the assembly into parts), where every measure comes from, and the tests.
-**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/cityBuses.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
+**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/citybus.ts`, `generator/mercedesCity.ts`, `generator/bus1.ts`, `generator/solarisUrbino15.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
 **See also** - [world-buses.md](world-buses.md) (the world buses on the same builder), [vehicle-rig.md](vehicle-rig.md) (steered wheels, sections, the joint), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -17,15 +17,15 @@ cabin adds 370-620 within the interiors' own cap ([interiors.md](interiors.md)).
 
 | id | title | vlakosimdb | real bus | triangles |
 |---|---|---|---|---|
-| `veh-karosa-short` | Karosa Short | `variant`: `b731` (default), `b732`, `c734`, `lc735`, `b931`, `b931e`, `b951e` = `bus_kar_*` | 700 series 10.975 m, 900 series 11.345 m, B 951 11.32 m | 6,100-6,550 |
-| `veh-karosa-long` | Karosa Long | `variant`: `b741` (default), `b941`, `b941e`, `b961` | articulated, 17.355 / 17.615 / 17.59 m | 9,700-10,300 |
-| `veh-karosa-renault-citybus-12m` | Karosa Renault City Bus 12M | `bus_karrencity12m` | low floor, 11.99 m | 6,300 |
-| `veh-karosa-renault-citybus-18m` | Karosa Renault City Bus 18M | `bus_karrencity18m` | articulated low floor, 17.80 m | 9,800 |
-| `veh-mb-citaro` | Mercedes-Benz Citaro | `bus_mb_citaro` | O 530, 11.95 m, white and teal | 6,450 |
-| `veh-mb-citaro-blue` | Mercedes-Benz Citaro (blue) | `bus_mb_citarob` | the same bus in dark blue | 6,450 |
-| `veh-mb-o345-g` | Mercedes-Benz O 345 G | `bus_mb_o345` | articulated, 17.94 m, 2-2-2-2 doors | 9,850 |
-| `veh-solaris-urbino-15` | Solaris Urbino 15 | `solaris_urbino_15` | three axles, 14.59 m | 8,150 |
-| `veh-bus-1` | Bus 1 | `bus_1` | vlakosimdb's generic coach, 11.3 m | 5,900 |
+| `veh-karosa-short` | Karosa Short | `variant`: `b731` (default), `b732`, `c734`, `lc735`, `b931`, `b931e`, `b951e` = `bus_kar_*` | 700 series 10.975 m, 900 series 11.345 m, B 951 11.32 m | 9,000-9,400 |
+| `veh-karosa-long` | Karosa Long | `variant`: `b741` (default), `b941`, `b941e`, `b961` | articulated, 17.355 / 17.615 / 17.59 m | 13,200-13,800 |
+| `veh-karosa-renault-citybus-12m` | Karosa Renault City Bus 12M | `bus_karrencity12m` | low floor, 11.99 m | 9,650 |
+| `veh-karosa-renault-citybus-18m` | Karosa Renault City Bus 18M | `bus_karrencity18m` | articulated low floor, 17.80 m | 14,050 |
+| `veh-mb-citaro` | Mercedes-Benz Citaro | `bus_mb_citaro` | O 530, first generation, 11.95 m, cream and aquamarine | 10,000 |
+| `veh-mb-citaro-blue` | Mercedes-Benz Citaro (blue) | `bus_mb_citarob` | the same bus in dark blue | 9,300 |
+| `veh-mb-o345-g` | Mercedes-Benz O 345 G | `bus_mb_o345` | articulated, 17.94 m, 2-2-2-2 doors, yellow and red | 14,400 |
+| `veh-solaris-urbino-15` | Solaris Urbino 15 | `solaris_urbino_15` | three axles, 14.59 m, Mk3 | 9,900 |
+| `veh-bus-1` | Bus 1 | `bus_1` | vlakosimdb's generic coach, 11.3 m | 8,400 |
 
 The Karosa variants differ in series (front mask, rear, length), doors and livery:
 
@@ -64,8 +64,8 @@ resolve - the front masks, lamps, mirrors, grilles, the joint.
   source's 2.6 m; Bus 1, which is no real bus, keeps 2.40 m.
   Heights follow the sources: the Karosas' roof crown at the XML's 3.10 m, the
   hatches bringing them to the quoted 3.165 m; the City Bus at 2.924 m, its 18M's
-  joint fairings to 3.185 m; the Citaro's roof at 2.869 m, its pod to 3.1 m; the
-  O 345 G's at 2.994 m; the Urbino's roof at 2.85 m without its pods.
+  joint fairings to 3.185 m; the Citaro's roof at 2.869 m, the blue one's cover to 3.1 m; the
+  O 345 G's at 2.994 m; the Urbino's roof at 2.85 m without its air conditioner.
 - The vlakosimdb side textures put each bus's door side on `z_inc`, which is the
   factory's right (+Z). The Citaro's source draws its doors on `z_dec`; the factory
   puts them on the right, as on the real bus.
@@ -153,65 +153,39 @@ runs, axles, and a `details` callback for the nose, the tail and the roof.
 ## The look, model by model
 
 - **Karosa 700** (B 731 photographs): a near-upright windscreen down to 1.66 m over a
-  white strip and a livery-coloured panel with louvres right of the centre; a black
-  band with round headlamps in square housings and the grille between; a deep bumper
+  white strip, a one-piece screen with a quarter light either side; a livery-coloured
+  panel with a louvre of upright slots on the door side (two pairs of slots on the
+  LC 735); a dark band with round headlamps (rectangular on the LC 735) and the mesh
+  between; a deep bumper
   in the livery colour with rubber blocks and the plate right of the centre; three
-  wipers, the two towing hooks on the white strip, the tow eye's cover. Two-leaf
-  doors glazed in two panes; windows in a dark surround with top-hung vents. The tail:
-  a big rear window, the belt across the back over a dark trim, a vent high on the
-  left, the engine flap with the maker's name, the tail lamp columns (amber, red, red,
-  reversing) in black housings, round reflectors and rubber end caps on the bumper.
-- **Karosa 900, 951** (B 941 E, B 961 E, B 941 photographs): a taller windscreen over
-  a white panel - a slatted grille on the right for the 931 and 941, two slots for the
-  951 and 961 - with the maker's name, and a deep bumper on a rubber foot carrying the
-  twin-lens headlamps and indicators; two wipers; a smaller rear
-  window with louvres in the belt; the 951 and 961 with a roof air-conditioning pod.
-  The mask wraps round its front corners in a wide curve (`CORNER_900`, a quarter
-  ellipse 0.5 m along the side and 0.26 m across, five pieces), the windscreen frame
-  and lamps round it, and the bumper wraps with it (`wrappedBumper`: the plan's front
-  grown 8 cm, within the body's width), its lamps, grille, plate and rubber foot on
-  its curved face.
+  wipers, the two catches on the white strip, the tow eye's slot. White two-leaf
+  doors, the front one glazed to the knee, the others above the belt only; rounded windows,
+  full panes and ones with top-hung vents in the order each type has. The tail:
+  a rear window almost the body's width, the belt across the back over a dark trim (with
+  the vent or name of each type), a vent on each side behind the last window, the engine
+  flap, the tail lamp columns (amber, red, red, reversing) in black housings, round
+  reflectors on the bumper; rubber end caps on the B 741 and LC 735.
+- **Karosa 900, 951** (B 931, B 931 E, B 941, B 941 E, B 961 E photographs): a taller
+  windscreen wrapped round the corners over a white panel - pairs of slots for the 931,
+  941 and 941 E, two single slots and the badge for the 931 E, 951 and 961 - and a moulded
+  bumper with a dark mouth, rectangular lamps and amber corners; two wipers. The tail: a
+  smaller, higher rear window, a plain belt with the filler's hatch (louvres on the 951 and
+  961) and tall lamps round the rounded corners; the 951 and 961 with a roof
+  air-conditioning pod. The ends are curved faces of `karosaFaces.ts` (bus-faces.md).
   All Karosas have the engine's grille low on the right of the tail, between the
   last door and the tail (0.6 m long behind a short three-door Karosa's rear door).
-- **City Bus 12M / 18M** (photographs): a black band from the deep bonded windows to
-  the roof's edge, a white belt, a red skirt under a black line; a raked windscreen
-  under a destination box proud of the roof and two long wipers; twin round headlamps
-  in dark clusters in the red lower front, the Renault diamond between them, the
-  Karosa name, black bumper corners; big louvred grilles on the rear corners and on
-  the engine flap, the Renault and Karosa names under the rear window, the flap's
-  latches, red and reversing lamps in the black band, a black bumper with reflectors. The 18M's joint ends
-  ramp up on the roof, as the XML's `roof2` outlines and the photographs show.
-- **Citaro**: an upright box, its front corners curving round wide (0.42 m along the side,
-  0.26 m across) with the windscreen and the lamp clusters wrapped round them, a black glazing band ending short of the white tail
-  (which carries the rear window and the engine grille), the destination display in a
-  black panel over the windscreen, "rabbit ear" mirrors, a roof pod and the engine's
-  intake tower at the rear left; the star on the front grille, round lenses in the
-  corner clusters, the name, a black bumper foot; at the rear the name and the star
-  under the window, the engine flap's seam and latches, the plate lamp, reflectors.
-- **O 345 G** (photographs): a flat front with a one-piece windscreen to the roof,
-  the destination display in its top, over a black band; lamp clusters low in the
-  corners with fog lamps under them, indicators outside, the big star and louvres in
-  the white panel, a grey bumper on a rubber strip; at the rear the flap's seam, the
-  star and latches, the plate lamp and reflectors; black-framed windows, a dark
-  rubbing strip, four double doors 1.25 m wide (2-2-2-2, the last one in the trailer's tail), a
-  roof air-conditioning box, the engine grille at the trailer's rear right.
-- **Urbino 15**: a big windscreen under a black visor into the roof, "cat's-eye"
-  clusters of three chrome-ringed round lamps with an indicator outside, fog lamps, the
-  Solaris badge and name, a long and a short wiper, a green skirt and roof band; at the
-  rear a second red and a reversing lamp in each lower cluster, the plate in a frame,
-  a rubber bumper strip and reflectors; a tandem of the driven
-  axle and a trailing axle on single tyres, the engine tower in the rear left corner
-  (no window there), round rear lamps.
-- **Bus 1**: the source's generic coach: blue under a long window band, a mint sweep
-  falling from under the windows to the foot of a mint tail (the native sides' outline,
-  held above the rear arch's crown). Dressed beyond the native files as an intercity
-  coach: a two-leaf front door 1.15 m wide ahead of the front axle, headlamp clusters
-  with indicators in the corners, a louvred grille and a badge, fog lamps in the
-  bumper; three luggage-bay hatches a side between the axles with chrome handles;
-  amber side markers; a light air-conditioning unit and two hatches on the roof; a
-  rear window over seven engine louvres, and a dark rear bumper with the plate; twin
-  round headlamps in each cluster, a rubber bumper strip, a tow eye, and at the rear
-  the engine flap's seam, latches, badge, plate lamp and reflectors.
+- **City Bus 12M / 18M** (photographs, `generator/citybus.ts`): curved ends of their own with the
+  black destination hood, the three-part bumper and the white corner modules; the 18M's white
+  hood rises over the front section to the joint ([recognisable-buses.md](recognisable-buses.md)).
+- **Citaro** and **O 345 G**: curved ends (`generator/mercedesCity.ts`), drawn from photographs, not from the
+  textures: [recognisable-buses.md](recognisable-buses.md#mb-citaro).
+- **Urbino 15** (`solarisUrbino15.ts`, on the world bus kit): its curved ends, sides and roof
+  measured on photographs of the third generation, in Plzen's white and red instead of the native
+  files' green ([recognisable-buses.md](recognisable-buses.md)); a tandem of the driven axle and a
+  trailing axle on single tyres, the engine tower in the rear left corner.
+- **Bus 1**: the source's generic coach, a 1990s regional bus with curved ends (`generator/bus1.ts`), drawn from
+  the native files alone and dressed where they are silent:
+  [recognisable-buses.md](recognisable-buses.md#bus-1).
 
 ## Tests
 

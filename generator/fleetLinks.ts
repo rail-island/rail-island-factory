@@ -19,6 +19,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Alexander Dennis Enviro400", url: "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro400" },
     { title: "Wikimedia Commons: Stagecoach Yorkshire, Alexander Dennis Enviro400H (12164, YN62 BEY) (8665170139).jpg", url: "https://commons.wikimedia.org/wiki/File:Stagecoach_Yorkshire,_Alexander_Dennis_Enviro400H_(12164,_YN62_BEY)_(8665170139).jpg" },
     { title: "Wikimedia Commons: Alexander Dennis Enviro 400 (16302529900).jpg", url: "https://commons.wikimedia.org/wiki/File:Alexander_Dennis_Enviro_400_(16302529900).jpg" },
+    { title: "Wikimedia Commons: LX12DGF-Ilford-P1630866.jpg", url: "https://commons.wikimedia.org/wiki/File:LX12DGF-Ilford-P1630866.jpg" },
+    { title: "Wikimedia Commons: RouteBranded275-LX12DDN-Barkingside-P1410632 (36216312794).jpg", url: "https://commons.wikimedia.org/wiki/File:RouteBranded275-LX12DDN-Barkingside-P1410632_(36216312794).jpg" },
+    { title: "Wikimedia Commons: RouteBranded275-LX12DDF-Barkingside-P1410649 (36863031946).jpg", url: "https://commons.wikimedia.org/wiki/File:RouteBranded275-LX12DDF-Barkingside-P1410649_(36863031946).jpg" },
+    { title: "Wikimedia Commons: Stagecoach London 10123 LX12 DDV.jpg", url: "https://commons.wikimedia.org/wiki/File:Stagecoach_London_10123_LX12_DDV.jpg" },
+    { title: "Wikimedia Commons: MX58 FUP Stagecoach Events (Manchester) Enviro 400. 19426 Olympic games vehicle. (7614912844).jpg", url: "https://commons.wikimedia.org/wiki/File:MX58_FUP_Stagecoach_Events_(Manchester)_Enviro_400._19426_Olympic_games_vehicle._(7614912844).jpg" },
+    { title: "Wikimedia Commons: MX58 FUP Olympic Games Vehicle Stagecoach Events (Manchester) Enviro 400. 19428 (7614912678).jpg", url: "https://commons.wikimedia.org/wiki/File:MX58_FUP_Olympic_Games_Vehicle_Stagecoach_Events_(Manchester)_Enviro_400._19428_(7614912678).jpg" },
   ],
   "proc-vehicle-adl-enviro500": [
     { title: "Wikipedia: Alexander Dennis Enviro500", url: "https://en.wikipedia.org/wiki/Alexander_Dennis_Enviro500" },
@@ -83,6 +89,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-alstom-citadis": [
     { title: "Wikipedia: Citadis", url: "https://en.wikipedia.org/wiki/Citadis" },
     { title: "Wikimedia Commons: 15tenerife tram.jpg", url: "https://commons.wikimedia.org/wiki/File:15tenerife_tram.jpg" },
+    { title: "Wikimedia Commons: Tramway-bordeaux-face-avant.jpg", url: "https://commons.wikimedia.org/wiki/File:Tramway-bordeaux-face-avant.jpg" },
+    { title: "Wikimedia Commons: Citadis 402 Bordeaux 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Citadis_402_Bordeaux_1.jpg" },
+    { title: "Wikimedia Commons: Alstom Citadis 402 Bordeaux.jpg", url: "https://commons.wikimedia.org/wiki/File:Alstom_Citadis_402_Bordeaux.jpg" },
+    { title: "Wikimedia Commons: Citadis 402 LUAS green line.jpg", url: "https://commons.wikimedia.org/wiki/File:Citadis_402_LUAS_green_line.jpg" },
+    { title: "Wikimedia Commons: Bordeaux tram on bridge.jpg", url: "https://commons.wikimedia.org/wiki/File:Bordeaux_tram_on_bridge.jpg" },
   ],
   "proc-vehicle-alstom-citadis-x05": [
     { title: "Wikipedia: Citadis", url: "https://en.wikipedia.org/wiki/Citadis" },
@@ -178,6 +189,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-blackpool-balloon": [
     { title: "Wikimedia Commons: Blackpool tram 726 Balloon car.jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_tram_726_Balloon_car.jpg" },
+    { title: "Wikimedia Commons: BLACKPOOL TRAMWAYS BALLOON TRAM AT FLEETWOOD JULY 2012 (7581594908).jpg", url: "https://commons.wikimedia.org/wiki/File:BLACKPOOL_TRAMWAYS_BALLOON_TRAM_AT_FLEETWOOD_JULY_2012_(7581594908).jpg" },
+    { title: "Wikimedia Commons: Blackpool Transport 717 (Phillp R Thorpe) (9127559828).jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_Transport_717_(Phillp_R_Thorpe)_(9127559828).jpg" },
+    { title: "Wikimedia Commons: Blackpool tram '717' 0910.jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_tram_%27717%27_0910.jpg" },
+    { title: "Wikimedia Commons: Balloon Tram \"Walter Luff\" on Blackpool Promenade - geograph.org.uk - 6920548.jpg", url: "https://commons.wikimedia.org/wiki/File:Balloon_Tram_%22Walter_Luff%22_on_Blackpool_Promenade_-_geograph.org.uk_-_6920548.jpg" },
+    { title: "Wikimedia Commons: Blackpool - 717 - 49005730696.jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_-_717_-_49005730696.jpg" },
   ],
   "proc-vehicle-blackpool-flexity": [
     { title: "Wikipedia: Flexity 2", url: "https://en.wikipedia.org/wiki/Flexity_2" },
@@ -188,6 +204,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Blue Bird Vision", url: "https://en.wikipedia.org/wiki/Blue_Bird_Vision" },
     { title: "Wikimedia Commons: 2008 blue bird vision.jpg", url: "https://commons.wikimedia.org/wiki/File:2008_blue_bird_vision.jpg" },
     { title: "Wikimedia Commons: 2020 Blue Bird Vision 142.jpg", url: "https://commons.wikimedia.org/wiki/File:2020_Blue_Bird_Vision_142.jpg" },
+    { title: "Wikimedia Commons: Back of Blue Bird Vision School Bus BGCS26.jpg", url: "https://commons.wikimedia.org/wiki/File:Back_of_Blue_Bird_Vision_School_Bus_BGCS26.jpg" },
+    { title: "Wikimedia Commons: 2020 Blue Bird Vision, front left, 11-07-2026.jpg", url: "https://commons.wikimedia.org/wiki/File:2020_Blue_Bird_Vision,_front_left,_11-07-2026.jpg" },
+    { title: "Wikimedia Commons: 2022-2024 BlueBird Vision.jpg", url: "https://commons.wikimedia.org/wiki/File:2022-2024_BlueBird_Vision.jpg" },
   ],
   "proc-vehicle-bn-islander": [
     { title: "Wikipedia: Britten-Norman BN-2 Islander", url: "https://en.wikipedia.org/wiki/Britten-Norman_BN-2_Islander" },
@@ -266,6 +285,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Bristol Lodekka", url: "https://en.wikipedia.org/wiki/Bristol_Lodekka" },
     { title: "Wikimedia Commons: Lodekka Double Decker Dress Shop.jpg", url: "https://commons.wikimedia.org/wiki/File:Lodekka_Double_Decker_Dress_Shop.jpg" },
     { title: "Wikimedia Commons: Bristol Omnibus bus 7283 (HHY 186D), 2012 Bristol Vintage Bus Group open day (2) (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Bristol_Omnibus_bus_7283_(HHY_186D),_2012_Bristol_Vintage_Bus_Group_open_day_(2)_(cropped).jpg" },
+    { title: "Wikimedia Commons: Bristol Lodekka (7325991290).jpg", url: "https://commons.wikimedia.org/wiki/File:Bristol_Lodekka_(7325991290).jpg" },
+    { title: "Wikimedia Commons: Double-decker, \u017dijeme Lond\u00fdnem, Brno (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Double-decker,_%C5%BDijeme_Lond%C3%BDnem,_Brno_(2).jpg" },
+    { title: "Wikimedia Commons: Double-decker, \u017dijeme Lond\u00fdnem, Brno (5).jpg", url: "https://commons.wikimedia.org/wiki/File:Double-decker,_%C5%BDijeme_Lond%C3%BDnem,_Brno_(5).jpg" },
+    { title: "Wikimedia Commons: Double-decker, \u017dijeme Lond\u00fdnem, Brno (6).jpg", url: "https://commons.wikimedia.org/wiki/File:Double-decker,_%C5%BDijeme_Lond%C3%BDnem,_Brno_(6).jpg" },
   ],
   "proc-vehicle-brookville-liberty": [
     { title: "Wikipedia: Brookville Liberty Modern Streetcar", url: "https://en.wikipedia.org/wiki/Brookville_Liberty_Modern_Streetcar" },
@@ -292,7 +315,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Estaci\u00f3n General Savio (2).JPG", url: "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_General_Savio_(2).JPG" },
   ],
   "proc-vehicle-bussing-d2u": [
-    { title: "Wikimedia Commons: B\u00fcssing-Anderthalbdecker von 1965 Braunschweig 2015 (Brunswyk).jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing-Anderthalbdecker_von_1965_Braunschweig_2015_(Brunswyk).jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U 64 1629 001.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_001.jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U 64 1629 002.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_002.jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U 64 1629 003.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_003.jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U Dinklage.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_Dinklage.jpg" },
   ],
   "proc-vehicle-byd-k9": [
     { title: "Wikipedia: BYD K series", url: "https://en.wikipedia.org/wiki/BYD_K_series" },
@@ -382,6 +408,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Rede Integrada de Transporte", url: "https://en.wikipedia.org/wiki/Rede_Integrada_de_Transporte" },
     { title: "Wikimedia Commons: COP8MOP3 2006 Curitiba bus 2.jpg", url: "https://commons.wikimedia.org/wiki/File:COP8MOP3_2006_Curitiba_bus_2.jpg" },
     { title: "Wikimedia Commons: COP8MOP3 2006 Curitiba busstop 2.jpg", url: "https://commons.wikimedia.org/wiki/File:COP8MOP3_2006_Curitiba_busstop_2.jpg" },
+    { title: "Wikimedia Commons: Cidade Sorriso - GD349 - Flickr - Rafael Delazari (1).jpg", url: "https://commons.wikimedia.org/wiki/File:Cidade_Sorriso_-_GD349_-_Flickr_-_Rafael_Delazari_(1).jpg" },
+    { title: "Wikimedia Commons: Cidade Sorriso - GD349 - Flickr - Rafael Delazari.jpg", url: "https://commons.wikimedia.org/wiki/File:Cidade_Sorriso_-_GD349_-_Flickr_-_Rafael_Delazari.jpg" },
+    { title: "Wikimedia Commons: Curitiba RIT 7 Set 12 2016 3637.jpg", url: "https://commons.wikimedia.org/wiki/File:Curitiba_RIT_7_Set_12_2016_3637.jpg" },
+    { title: "Wikimedia Commons: Curitiba RIT 7 Set 12 2016 3640.jpg", url: "https://commons.wikimedia.org/wiki/File:Curitiba_RIT_7_Set_12_2016_3640.jpg" },
+    { title: "Wikimedia Commons: Expresso Biarticulado Curitiba Volvo B12M.jpg", url: "https://commons.wikimedia.org/wiki/File:Expresso_Biarticulado_Curitiba_Volvo_B12M.jpg" },
+    { title: "Wikimedia Commons: Curitiba RIT 7 Set 12 2016 3639.jpg", url: "https://commons.wikimedia.org/wiki/File:Curitiba_RIT_7_Set_12_2016_3639.jpg" },
+    { title: "Wikimedia Commons: Biarticulado en Curitiba.jpg", url: "https://commons.wikimedia.org/wiki/File:Biarticulado_en_Curitiba.jpg" },
   ],
   "proc-vehicle-daewoo-bs106": [
     { title: "Wikipedia: Zyle Daewoo Bus", url: "https://en.wikipedia.org/wiki/Zyle_Daewoo_Bus" },
@@ -636,6 +669,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-gm-scenicruiser": [
     { title: "Wikipedia: PD-4501 Scenicruiser", url: "https://en.wikipedia.org/wiki/PD-4501_Scenicruiser" },
     { title: "Wikimedia Commons: Postcard Greyhound Scenicruiser (6186606307).jpg", url: "https://commons.wikimedia.org/wiki/File:Postcard_Greyhound_Scenicruiser_(6186606307).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 019 (10383698196).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_019_(10383698196).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 021 (10383683496).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_021_(10383683496).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 024 (10383621984).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_024_(10383621984).jpg" },
+    { title: "Wikimedia Commons: 1954 GM Scenicruiser (10383602123).jpg", url: "https://commons.wikimedia.org/wiki/File:1954_GM_Scenicruiser_(10383602123).jpg" },
+    { title: "Wikimedia Commons: 1954 GM Scenicruiser (10383455766).jpg", url: "https://commons.wikimedia.org/wiki/File:1954_GM_Scenicruiser_(10383455766).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 022 (10383676926).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_022_(10383676926).jpg" },
   ],
   "proc-vehicle-gmunden-vario": [
     { title: "Wikimedia Commons: Gmunden Schloss Weyer Haltestelle.jpg", url: "https://commons.wikimedia.org/wiki/File:Gmunden_Schloss_Weyer_Haltestelle.jpg" },
@@ -696,10 +735,45 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-hong-kong-tram": [
     { title: "Wikipedia: Hong Kong Tramways", url: "https://en.wikipedia.org/wiki/Hong_Kong_Tramways" },
     { title: "Wikimedia Commons: 13-08-09-hongkong-by-RalfR-026.jpg", url: "https://commons.wikimedia.org/wiki/File:13-08-09-hongkong-by-RalfR-026.jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tramways 120(026) North Point to Whitty Street Depot 09-10-2018.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_120(026)_North_Point_to_Whitty_Street_Depot_09-10-2018.jpg" },
+    { title: "Wikimedia Commons: HK Tramways 120 at Chun Yeung Street (20181215091123).jpg", url: "https://commons.wikimedia.org/wiki/File:HK_Tramways_120_at_Chun_Yeung_Street_(20181215091123).jpg" },
+    { title: "Wikimedia Commons: HK 香港電車 Hongkong Tramways 上環電車總站 Sheung Wan 德輔道中 Des Voeux Road Central the Tram 120 green body July 2019 SSG.jpg", url: "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E9%9B%BB%E8%BB%8A_Hongkong_Tramways_%E4%B8%8A%E7%92%B0%E9%9B%BB%E8%BB%8A%E7%B8%BD%E7%AB%99_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_the_Tram_120_green_body_July_2019_SSG.jpg" },
+    { title: "Wikimedia Commons: HK Tramways 120 at Admiralty MTR Station (20190130130223).jpg", url: "https://commons.wikimedia.org/wiki/File:HK_Tramways_120_at_Admiralty_MTR_Station_(20190130130223).jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tramways 120(026) Shek Tong Tsui to North Point 09-10-2018.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_120(026)_Shek_Tong_Tsui_to_North_Point_09-10-2018.jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tram 88 & 120 on Hennessy Road.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tram_88_%26_120_on_Hennessy_Road.jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tramways 80 to Sai Wan Ho Depot(Rear) 04-07-2026.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_80_to_Sai_Wan_Ho_Depot(Rear)_04-07-2026.jpg" },
+  ],
+  "proc-vehicle-animal-bus-knifeboard-omnibus": [
+    { title: "Wikipedia: Horsebus", url: "https://en.wikipedia.org/wiki/Horsebus" },
+    { title: "Wikimedia Commons: First vehicle to cross Holborn Viaduct.jpg", url: "https://commons.wikimedia.org/wiki/File:First_vehicle_to_cross_Holborn_Viaduct.jpg" },
+    { title: "Wikimedia Commons: Copenhagen horse bus.jpg", url: "https://commons.wikimedia.org/wiki/File:Copenhagen_horse_bus.jpg" },
+    { title: "Wikimedia Commons: Hestetrukken omnibus på Strøget.jpg", url: "https://commons.wikimedia.org/wiki/File:Hestetrukken_omnibus_p%C3%A5_Str%C3%B8get.jpg" },
+  ],
+  "proc-vehicle-animal-bus-paris-omnibus": [
+    { title: "Wikipedia: Horsebus", url: "https://en.wikipedia.org/wiki/Horsebus" },
+    { title: "Wikimedia Commons: Omnibus place Saint-Sulpice, 6ème arrondissement, Paris, PH1174.jpg", url: "https://commons.wikimedia.org/wiki/File:Omnibus_place_Saint-Sulpice,_6%C3%A8me_arrondissement,_Paris,_PH1174.jpg" },
+    { title: "Wikimedia Commons: Tramway hippomobile CGO.jpg", url: "https://commons.wikimedia.org/wiki/File:Tramway_hippomobile_CGO.jpg" },
+  ],
+  "proc-vehicle-animal-bus-stagecoach": [
+    { title: "Wikipedia: Concord coach", url: "https://en.wikipedia.org/wiki/Concord_coach" },
+    { title: "Wikimedia Commons: Concord Coach no. 251.jpg", url: "https://commons.wikimedia.org/wiki/File:Concord_Coach_no._251.jpg" },
+    { title: "Wikimedia Commons: 1852 Concord stagecoach--detail of suspension (19501573013).jpg", url: "https://commons.wikimedia.org/wiki/File:1852_Concord_stagecoach--detail_of_suspension_(19501573013).jpg" },
+    { title: "Wikimedia Commons: Concord Coach No. 206, Abbot-Downing Company Carriage Works, Concord, NH, c. 1867 - Collings Foundation - Massachusetts - DSC06795.jpg", url: "https://commons.wikimedia.org/wiki/File:Concord_Coach_No._206,_Abbot-Downing_Company_Carriage_Works,_Concord,_NH,_c._1867_-_Collings_Foundation_-_Massachusetts_-_DSC06795.jpg" },
+    { title: "Wikimedia Commons: Old stagecoach at Wells Fargo in New York (9728314158).jpg", url: "https://commons.wikimedia.org/wiki/File:Old_stagecoach_at_Wells_Fargo_in_New_York_(9728314158).jpg" },
+  ],
+  "proc-vehicle-animal-bus-wagonette": [
+    { title: "Wikipedia: Wagonette", url: "https://en.wikipedia.org/wiki/Wagonette" },
+    { title: "Wikimedia Commons: Break wagonette, 1890.jpg", url: "https://commons.wikimedia.org/wiki/File:Break_wagonette,_1890.jpg" },
+    { title: "Wikimedia Commons: Charabanc horse drawn wagon late 19th century.jpg", url: "https://commons.wikimedia.org/wiki/File:Charabanc_horse_drawn_wagon_late_19th_century.jpg" },
+    { title: "Wikimedia Commons: Royal Charabanc (19th century) (26769741549).jpg", url: "https://commons.wikimedia.org/wiki/File:Royal_Charabanc_(19th_century)_(26769741549).jpg" },
+    { title: "Wikimedia Commons: Carriage - Sark.jpg", url: "https://commons.wikimedia.org/wiki/File:Carriage_-_Sark.jpg" },
   ],
   "proc-vehicle-animal-tram-double-deck": [
     { title: "Wikipedia: Horsecar", url: "https://en.wikipedia.org/wiki/Horsecar" },
     { title: "Wikimedia Commons: 20040610 Victor Harbor Tramway.jpg", url: "https://commons.wikimedia.org/wiki/File:20040610_Victor_Harbor_Tramway.jpg" },
+    { title: "Wikimedia Commons: Victor Harbor SA Horse Tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Victor_Harbor_SA_Horse_Tram.jpg" },
+    { title: "Wikimedia Commons: Victor Harbor Horse Drawn Tram - panoramio.jpg", url: "https://commons.wikimedia.org/wiki/File:Victor_Harbor_Horse_Drawn_Tram_-_panoramio.jpg" },
+    { title: "Wikimedia Commons: Australia victor harbor granite island tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Australia_victor_harbor_granite_island_tram.jpg" },
   ],
   "proc-vehicle-hs-trident": [
     { title: "Wikipedia: Hawker Siddeley Trident", url: "https://en.wikipedia.org/wiki/Hawker_Siddeley_Trident" },
@@ -724,10 +798,19 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Ikarus 260", url: "https://en.wikipedia.org/wiki/Ikarus_260" },
     { title: "Wikimedia Commons: Ikarus 260 (FKB-536), Tisza Vol\u00e1n, Mak\u00f3 03.jpg", url: "https://commons.wikimedia.org/wiki/File:Ikarus_260_(FKB-536),_Tisza_Vol%C3%A1n,_Mak%C3%B3_03.jpg" },
     { title: "Wikimedia Commons: MVK Ikarus 260.JPG", url: "https://commons.wikimedia.org/wiki/File:MVK_Ikarus_260.JPG" },
+    { title: "Wikimedia Commons: Ikarus 260.00 (BPO-671) 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Ikarus_260.00_(BPO-671)_2.jpg" },
+    { title: "Wikimedia Commons: Ikarus 260.00 (BPO-671) 6.jpg", url: "https://commons.wikimedia.org/wiki/File:Ikarus_260.00_(BPO-671)_6.jpg" },
+    { title: "Wikimedia Commons: Ikarus260-02 in naumburg2007 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Ikarus260-02_in_naumburg2007_1.jpg" },
+    { title: "Wikimedia Commons: Gda\u0144sk Wrzeszcz \u2013 Historyczny Ikarus 260.JPG", url: "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk_Wrzeszcz_%E2%80%93_Historyczny_Ikarus_260.JPG" },
   ],
   "proc-vehicle-ikarus-280": [
     { title: "Wikipedia: Ikarus 280", url: "https://en.wikipedia.org/wiki/Ikarus_280" },
     { title: "Wikimedia Commons: Muzeum MHD, Ikarus 280.jpg", url: "https://commons.wikimedia.org/wiki/File:Muzeum_MHD,_Ikarus_280.jpg" },
+    { title: "Wikimedia Commons: Szentendre, autobusz-allomas, Ikarus 280, Volanbusz.jpg", url: "https://commons.wikimedia.org/wiki/File:Szentendre,_autobusz-allomas,_Ikarus_280,_Volanbusz.jpg" },
+    { title: "Wikimedia Commons: Ikarus-280, Budapest, BPO-445, line 79.jpg", url: "https://commons.wikimedia.org/wiki/File:Ikarus-280,_Budapest,_BPO-445,_line_79.jpg" },
+    { title: "Wikimedia Commons: Pardubice, Vozovna Dukla, Ikarus 280 (Cottbus) II.JPG", url: "https://commons.wikimedia.org/wiki/File:Pardubice,_Vozovna_Dukla,_Ikarus_280_(Cottbus)_II.JPG" },
+    { title: "Wikimedia Commons: 38-as busz (CLV-112).jpg", url: "https://commons.wikimedia.org/wiki/File:38-as_busz_(CLV-112).jpg" },
+    { title: "Wikimedia Commons: Ikarus 280 in Krak\u00f3w - rear.jpg", url: "https://commons.wikimedia.org/wiki/File:Ikarus_280_in_Krak%C3%B3w_-_rear.jpg" },
   ],
   "proc-vehicle-ikarus-55": [
     { title: "Wikipedia: Ikarus 55", url: "https://en.wikipedia.org/wiki/Ikarus_55" },
@@ -758,6 +841,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-international-transtar": [
     { title: "Wikimedia Commons: International cabover (19546477232).jpg", url: "https://commons.wikimedia.org/wiki/File:International_cabover_(19546477232).jpg" },
   ],
+  "proc-vehicle-irisbus-crossway-le": [
+    { title: "Wikipedia: Iveco Crossway", url: "https://en.wikipedia.org/wiki/Iveco_Crossway" },
+    { title: "Wikimedia Commons: Iveco Crossway LE n\u00b01301 (vue avant droit) - TouGo (Voglans).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Crossway_LE_n%C2%B01301_(vue_avant_droit)_-_TouGo_(Voglans).jpg" },
+    { title: "Wikimedia Commons: Mark GR163711 Iveco Crossway LE Rhaezuens 250515.jpg", url: "https://commons.wikimedia.org/wiki/File:Mark_GR163711_Iveco_Crossway_LE_Rhaezuens_250515.jpg" },
+  ],
   "proc-vehicle-irisbus-citelis": [
     { title: "Wikipedia: Irisbus Citelis", url: "https://en.wikipedia.org/wiki/Irisbus_Citelis" },
     { title: "Wikimedia Commons: VER Ennepetal Irisbus Citelis 100 8033.jpg", url: "https://commons.wikimedia.org/wiki/File:VER_Ennepetal_Irisbus_Citelis_100_8033.jpg" },
@@ -765,6 +853,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Irisbus Citelis 12M CNG 219, Pardubice, nábřeží Závodu míru.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_12M_CNG_219,_Pardubice,_n%C3%A1b%C5%99e%C5%BE%C3%AD_Z%C3%A1vodu_m%C3%ADru.jpg" },
     { title: "Wikimedia Commons: Irisbus Citelis 18 CNG in Strasbourg.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_18_CNG_in_Strasbourg.jpg" },
     { title: "Wikimedia Commons: Irisbus Citelis 18 of Arriva in Prague.JPG", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_18_of_Arriva_in_Prague.JPG" },
+    { title: "Wikimedia Commons: T\u00e1bor autobusov\u00e9 n\u00e1dra\u017e\u00ed, m\u011bstsk\u00fd autobus, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:T%C3%A1bor_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_m%C4%9Bstsk%C3%BD_autobus,_zezadu.jpg" },
+    { title: "Wikimedia Commons: Aulnay-sous-Bois - 93600 - 2024.01.06 - RATP - RATP - Irisbus Citelis 18 n\u00b01982 (vue arri\u00e8re) \u00a9 Anthony Levrot.jpg", url: "https://commons.wikimedia.org/wiki/File:Aulnay-sous-Bois_-_93600_-_2024.01.06_-_RATP_-_RATP_-_Irisbus_Citelis_18_n%C2%B01982_(vue_arri%C3%A8re)_%C2%A9_Anthony_Levrot.jpg" },
+    { title: "Wikimedia Commons: Jacob-Bellecombette - 73000 - 2018.05.02 - Stac - Transdev Chamb\u00e9ry - Irisbus Citelis 18 n\u00b04005 (vue de face) \u00a9 Anthony Levrot.jpg", url: "https://commons.wikimedia.org/wiki/File:Jacob-Bellecombette_-_73000_-_2018.05.02_-_Stac_-_Transdev_Chamb%C3%A9ry_-_Irisbus_Citelis_18_n%C2%B04005_(vue_de_face)_%C2%A9_Anthony_Levrot.jpg" },
+    { title: "Wikimedia Commons: Brno, Autotec, Citelis CNG III.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Autotec,_Citelis_CNG_III.jpg" },
+    { title: "Wikimedia Commons: Bus Rubis profil.png", url: "https://commons.wikimedia.org/wiki/File:Bus_Rubis_profil.png" },
   ],
   "proc-vehicle-irizar-i8": [
     { title: "Wikimedia Commons: Irizar i4.jpg", url: "https://commons.wikimedia.org/wiki/File:Irizar_i4.jpg" },
@@ -837,9 +930,39 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-kamaz-54901": [
     { title: "Wikimedia Commons: \u041a\u0410\u041c\u0410\u0417-54901.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%90%D0%9C%D0%90%D0%97-54901.jpg" },
   ],
+  "proc-vehicle-karosa-long": [
+    { title: "Wikimedia Commons: Karosa b741 ta.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_b741_ta.jpg" },
+    { title: "Wikimedia Commons: Praha, V\u00edt\u011bzn\u00e9 n\u00e1m\u011bst\u00ed, Karosa B 941.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_V%C3%ADt%C4%9Bzn%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Karosa_B_941.jpg" },
+  ],
+  "proc-vehicle-karosa-renault-citybus-12m": [
+    { title: "Wikimedia Commons: DOD gar\u00e1\u017ee Vr\u0161ovice 2015, autobus Irisbus Citybus 12M, 3261 vy\u0159azen\u00fd, prav\u00fd bok.jpg", url: "https://commons.wikimedia.org/wiki/File:DOD_gar%C3%A1%C5%BEe_Vr%C5%A1ovice_2015,_autobus_Irisbus_Citybus_12M,_3261_vy%C5%99azen%C3%BD,_prav%C3%BD_bok.jpg" },
+    { title: "Wikimedia Commons: 20180717-DPP-3223 (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:20180717-DPP-3223_(cropped).jpg" },
+    { title: "Wikimedia Commons: Autobus 3212 zezadu, \u010ceskomoravsk\u00e1.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_3212_zezadu,_%C4%8Ceskomoravsk%C3%A1.jpg" },
+    { title: "Wikimedia Commons: Mod\u0159any, autobus 1240 v zast\u00e1vce Komo\u0159any, \u010delo.jpg", url: "https://commons.wikimedia.org/wiki/File:Mod%C5%99any,_autobus_1240_v_zast%C3%A1vce_Komo%C5%99any,_%C4%8Delo.jpg" },
+    { title: "Wikimedia Commons: Leti\u0161t\u011b Ruzyn\u011b, termin\u00e1l 1, Airport Express modr\u00fd, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:Leti%C5%A1t%C4%9B_Ruzyn%C4%9B,_termin%C3%A1l_1,_Airport_Express_modr%C3%BD,_zezadu.jpg" },
+    { title: "Wikimedia Commons: Hostavice, autobus 1025, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:Hostavice,_autobus_1025,_zezadu.jpg" },
+  ],
+  "proc-vehicle-karosa-renault-citybus-18m": [
+    { title: "Wikimedia Commons: Bus line 197 Irisbus Agora L - Citybus 18M.JPG", url: "https://commons.wikimedia.org/wiki/File:Bus_line_197_Irisbus_Agora_L_-_Citybus_18M.JPG" },
+    { title: "Wikimedia Commons: DOD gar\u00e1\u017ee Vr\u0161ovice 2015, autobus Irisbus Citybus 18M.jpg", url: "https://commons.wikimedia.org/wiki/File:DOD_gar%C3%A1%C5%BEe_Vr%C5%A1ovice_2015,_autobus_Irisbus_Citybus_18M.jpg" },
+    { title: "Wikimedia Commons: Bus line 253 Irisbus Agora L - Citybus 18M.JPG", url: "https://commons.wikimedia.org/wiki/File:Bus_line_253_Irisbus_Agora_L_-_Citybus_18M.JPG" },
+    { title: "Wikimedia Commons: Praha, Kobylisy, Irisbus Citybus KL 6525 zep\u0159edu.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Kobylisy,_Irisbus_Citybus_KL_6525_zep%C5%99edu.jpg" },
+  ],
+  "proc-vehicle-karosa-short": [
+    { title: "Wikimedia Commons: Karosa B 731, 7246.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_B_731,_7246.jpg" },
+    { title: "Wikimedia Commons: Karosa B 931 number 7458 in Brno.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_B_931_number_7458_in_Brno.jpg" },
+    { title: "Wikimedia Commons: B931E.jpg", url: "https://commons.wikimedia.org/wiki/File:B931E.jpg" },
+  ],
   "proc-vehicle-karosa-sm11": [
     { title: "Wikipedia: Karosa \u0160M 11", url: "https://en.wikipedia.org/wiki/Karosa_%C5%A0M_11" },
     { title: "Wikimedia Commons: Bus \u0160M11 Brno(1).jpg", url: "https://commons.wikimedia.org/wiki/File:Bus_%C5%A0M11_Brno(1).jpg" },
+    { title: "Wikimedia Commons: St\u0159e\u0161ovice, Karosa \u0160M 11.jpg", url: "https://commons.wikimedia.org/wiki/File:St%C5%99e%C5%A1ovice,_Karosa_%C5%A0M_11.jpg" },
+    { title: "Wikimedia Commons: Muzeum MHD, autobus \u0160M 11, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:Muzeum_MHD,_autobus_%C5%A0M_11,_zezadu.jpg" },
+    { title: "Wikimedia Commons: T3SUCS 7269 a \u0160M11 7135 vozovna St\u0159e\u0161ovice.jpg", url: "https://commons.wikimedia.org/wiki/File:T3SUCS_7269_a_%C5%A0M11_7135_vozovna_St%C5%99e%C5%A1ovice.jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, autobus \u0160M 11.JPG", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_autobus_%C5%A0M_11.JPG" },
+    { title: "Wikimedia Commons: Ostrava, Karosa \u0160M 11 (zadek).jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Karosa_%C5%A0M_11_(zadek).jpg" },
+    { title: "Wikimedia Commons: \u010cEZ Arena Ostrava 2007 - Flickr - Infodad (58).jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CEZ_Arena_Ostrava_2007_-_Flickr_-_Infodad_(58).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2016, Karosa \u0160M 11 (2).JPG", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2016,_Karosa_%C5%A0M_11_(2).JPG" },
   ],
   "proc-vehicle-kei-truck": [
     { title: "Wikimedia Commons: Suzuki Carry 405.JPG", url: "https://commons.wikimedia.org/wiki/File:Suzuki_Carry_405.JPG" },
@@ -898,6 +1021,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: KTM-5", url: "https://en.wikipedia.org/wiki/KTM-5" },
     { title: "Wikimedia Commons: Tram 71-605 in Yaroslavl 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_71-605_in_Yaroslavl_01.jpg" },
   ],
+  "proc-vehicle-kvag-gt4": [
+    { title: "Wikipedia (de): Maschinenfabrik Esslingen GT4", url: "https://de.wikipedia.org/wiki/Maschinenfabrik_Esslingen_GT4" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Stra\u00dfenbahnmuseum GT4 632.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Stra%C3%9Fenbahnmuseum_GT4_632.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Stra\u00dfenbahnmuseum GT4 631.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Stra%C3%9Fenbahnmuseum_GT4_631.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Mercedesstra\u00dfe GT4 629.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Mercedesstra%C3%9Fe_GT4_629.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Mercedesstra\u00dfe GT4 632.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Mercedesstra%C3%9Fe_GT4_632.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Stuttgart Mercedesstra\u00dfe GT4 632 hinten.JPG", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Stuttgart_Mercedesstra%C3%9Fe_GT4_632_hinten.JPG" },
+  ],
   "proc-vehicle-kyiv-12": [
     { title: "Wikimedia Commons: \u041a\u0438\u0457\u0432-12.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D1%97%D0%B2-12.jpg" },
   ],
@@ -923,6 +1054,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Leyland National", url: "https://en.wikipedia.org/wiki/Leyland_National" },
     { title: "Wikimedia Commons: Hague Bus Museum bus, 1975 Leyland National (27-69-GB), Westnederland 3114, Showbus UK 2002.jpg", url: "https://commons.wikimedia.org/wiki/File:Hague_Bus_Museum_bus,_1975_Leyland_National_(27-69-GB),_Westnederland_3114,_Showbus_UK_2002.jpg" },
     { title: "Wikimedia Commons: Greater Manchester PTE Leyland National at Whitehaven Harbour (geograph 7167138).jpg", url: "https://commons.wikimedia.org/wiki/File:Greater_Manchester_PTE_Leyland_National_at_Whitehaven_Harbour_(geograph_7167138).jpg" },
+    { title: "Wikimedia Commons: MAN 30N nearside, Leyland National 53.jpg", url: "https://commons.wikimedia.org/wiki/File:MAN_30N_nearside,_Leyland_National_53.jpg" },
+    { title: "Wikimedia Commons: MAN 30N offside rear, Leyland National 53.jpg", url: "https://commons.wikimedia.org/wiki/File:MAN_30N_offside_rear,_Leyland_National_53.jpg" },
+    { title: "Wikimedia Commons: MAN 30N, Leyland National 53.jpg", url: "https://commons.wikimedia.org/wiki/File:MAN_30N,_Leyland_National_53.jpg" },
+    { title: "Wikimedia Commons: Ulsterbus bus 1600 (EOI 8060) 1972 Leyland National, 1980 Bangor bus rally.jpg", url: "https://commons.wikimedia.org/wiki/File:Ulsterbus_bus_1600_(EOI_8060)_1972_Leyland_National,_1980_Bangor_bus_rally.jpg" },
   ],
   "proc-vehicle-liaz-100": [
     { title: "Wikimedia Commons: LIAZ 110 valn\u00edk Lib\u0161t\u00e1t - 8403.JPG", url: "https://commons.wikimedia.org/wiki/File:LIAZ_110_valn%C3%ADk_Lib%C5%A1t%C3%A1t_-_8403.JPG" },
@@ -936,6 +1071,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: LiAZ-677", url: "https://en.wikipedia.org/wiki/LiAZ-677" },
     { title: "Wikimedia Commons: Gagarinsky District bus \u0412677\u041d\u0422750 2023-02 Kosygina Street LiAZ-677M 220.jpg", url: "https://commons.wikimedia.org/wiki/File:Gagarinsky_District_bus_%D0%92677%D0%9D%D0%A2750_2023-02_Kosygina_Street_LiAZ-677M_220.jpg" },
     { title: "Wikimedia Commons: \u041b\u0438\u0410\u0417 677.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D0%90%D0%97_677.jpg" },
+    { title: "Wikimedia Commons: \u041f\u0430\u0440\u0430\u0434 \u0430\u0432\u0442\u043e\u0431\u0443\u0441\u043e\u0432-2015, \u041c\u043e\u0441\u043a\u0432\u0430. \u041b\u0438\u0410\u0417-677, \u0432\u0438\u0434 \u0441\u0437\u0430\u0434\u0438.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%D0%BE%D0%B2-2015,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%9B%D0%B8%D0%90%D0%97-677,_%D0%B2%D0%B8%D0%B4_%D1%81%D0%B7%D0%B0%D0%B4%D0%B8.jpg" },
+    { title: "Wikimedia Commons: \u041f\u0430\u0440\u0430\u0434 \u0430\u0432\u0442\u043e\u0431\u0443\u0441\u043e\u0432-2015, \u041c\u043e\u0441\u043a\u0432\u0430. \u041b\u0438\u0410\u0417-677, \u0432\u0438\u0434 \u0441\u0431\u043e\u043a\u0443.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%80%D0%B0%D0%B4_%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%D0%BE%D0%B2-2015,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0._%D0%9B%D0%B8%D0%90%D0%97-677,_%D0%B2%D0%B8%D0%B4_%D1%81%D0%B1%D0%BE%D0%BA%D1%83.jpg" },
+    { title: "Wikimedia Commons: Noginsk bus \u0410\u041c630 50 2006-10 1159714592 Noginsk bus station LiAZ-677.JPG", url: "https://commons.wikimedia.org/wiki/File:Noginsk_bus_%D0%90%D0%9C630_50_2006-10_1159714592_Noginsk_bus_station_LiAZ-677.JPG" },
+    { title: "Wikimedia Commons: Noginsk bus \u0410\u041c628 50 2007-02 1171113569 Noginsk bus station LiAZ-677.JPG", url: "https://commons.wikimedia.org/wiki/File:Noginsk_bus_%D0%90%D0%9C628_50_2007-02_1171113569_Noginsk_bus_station_LiAZ-677.JPG" },
+    { title: "Wikimedia Commons: \u0416\u0443\u043a\u043e\u0432\u0441\u043a\u0438\u0439, \u0430\u0432\u0442\u043e\u0431\u0443\u0441 \u041b\u0438\u0410\u0417-677\u041c 666 \u041a666\u041c\u041090 \u041c\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0430\u0432\u0442\u043e (14720632594).jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%96%D1%83%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9,_%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81_%D0%9B%D0%B8%D0%90%D0%97-677%D0%9C_666_%D0%9A666%D0%9C%D0%9090_%D0%9C%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B0%D0%B2%D1%82%D0%BE_(14720632594).jpg" },
+    { title: "Wikimedia Commons: Moscow bus 2026-09 1789487950 Moscow transport museum LiAZ-677.JPG", url: "https://commons.wikimedia.org/wiki/File:Moscow_bus_2026-09_1789487950_Moscow_transport_museum_LiAZ-677.JPG" },
   ],
   "proc-vehicle-liebherr-ltm": [
     { title: "Wikimedia Commons: Liebherr LTM 1100-5.1.jpg", url: "https://commons.wikimedia.org/wiki/File:Liebherr_LTM_1100-5.1.jpg" },
@@ -1037,6 +1178,23 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-mb-arocs": [
     { title: "Wikimedia Commons: MERCEDES-BENZ Arocs 963-8-H, Aasloop.jpg", url: "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_Arocs_963-8-H,_Aasloop.jpg" },
   ],
+  "proc-vehicle-mb-citaro": [
+    { title: "Wikipedia: Mercedes-Benz Citaro", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_Citaro" },
+    { title: "Wikimedia Commons: Arriva 529.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_529.jpg" },
+    { title: "Wikimedia Commons: Arriva 531.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_531.jpg" },
+    { title: "Wikimedia Commons: Arriva 534.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_534.jpg" },
+    { title: "Wikimedia Commons: Arriva 536.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_536.jpg" },
+    { title: "Wikimedia Commons: Arriva 522.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_522.jpg" },
+    { title: "Wikimedia Commons: Citaro Seite.jpg", url: "https://commons.wikimedia.org/wiki/File:Citaro_Seite.jpg" },
+    { title: "Wikimedia Commons: ELavoir 2Gareroutiere2.JPG", url: "https://commons.wikimedia.org/wiki/File:ELavoir_2Gareroutiere2.JPG" },
+    { title: "Wikimedia Commons: 351 EMT - Flickr - antoniovera1.jpg", url: "https://commons.wikimedia.org/wiki/File:351_EMT_-_Flickr_-_antoniovera1.jpg" },
+  ],
+  "proc-vehicle-mb-citaro-blue": [
+    { title: "Wikipedia: Mercedes-Benz Citaro", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_Citaro" },
+    { title: "Wikimedia Commons: SBG S\xfcdbadenBus, blau, Mercedes-Benz Citaro.jpg", url: "https://commons.wikimedia.org/wiki/File:SBG_S%C3%BCdbadenBus,_blau,_Mercedes-Benz_Citaro.jpg" },
+    { title: "Wikimedia Commons: ELavoir 2Gareroutiere2.JPG", url: "https://commons.wikimedia.org/wiki/File:ELavoir_2Gareroutiere2.JPG" },
+    { title: "Wikimedia Commons: 5. autobuss uz Me\u017eciema ielas.jpg", url: "https://commons.wikimedia.org/wiki/File:5._autobuss_uz_Me%C5%BEciema_ielas.jpg" },
+  ],
   "proc-vehicle-mb-ecitaro": [
     { title: "Wikipedia: Mercedes-Benz Citaro", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_Citaro" },
     { title: "Wikimedia Commons: Mercedes Benz eCitaro bvg Berlin (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes_Benz_eCitaro_bvg_Berlin_(cropped).jpg" },
@@ -1064,6 +1222,19 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Mercedes-Benz O305", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_O305" },
     { title: "Wikimedia Commons: Mercedes-Benz O 305 Heppenheim 100 1915.JPG", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_O_305_Heppenheim_100_1915.JPG" },
     { title: "Wikimedia Commons: MBO305-307-Transperth.JPG", url: "https://commons.wikimedia.org/wiki/File:MBO305-307-Transperth.JPG" },
+    { title: "Wikimedia Commons: Mercedes-Benz O 305 Heppenheim 100 1914.JPG", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_O_305_Heppenheim_100_1914.JPG" },
+    { title: "Wikimedia Commons: Wuppertal Engelsfest 2015 030 (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Wuppertal_Engelsfest_2015_030_(cropped).jpg" },
+    { title: "Wikimedia Commons: Wuppertal Engelsfest 2015 028.jpg", url: "https://commons.wikimedia.org/wiki/File:Wuppertal_Engelsfest_2015_028.jpg" },
+  ],
+  "proc-vehicle-mb-o345-g": [
+    { title: "Wikipedia (German): Mercedes-Benz O 345", url: "https://de.wikipedia.org/wiki/Mercedes-Benz_O_345" },
+    { title: "Wikimedia Commons: Mercedes O345G MPK \u0141\xf3d\u017a.jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes_O345G_MPK_%C5%81%C3%B3d%C5%BA.jpg" },
+    { title: "Wikimedia Commons: MB Conecto.jpg", url: "https://commons.wikimedia.org/wiki/File:MB_Conecto.jpg" },
+    { title: "Wikimedia Commons: Bia\u0142ystok - Mercedes-Benz O345G Conecto - BKM660 - BI 78335 - 2016-09-09 13-08-31.jpg", url: "https://commons.wikimedia.org/wiki/File:Bia%C5%82ystok_-_Mercedes-Benz_O345G_Conecto_-_BKM660_-_BI_78335_-_2016-09-09_13-08-31.jpg" },
+    { title: "Wikimedia Commons: 2665 77-1.jpg", url: "https://commons.wikimedia.org/wiki/File:2665_77-1.jpg" },
+    { title: "Wikimedia Commons: D\u0101rzi\u0146i, autobus na kone\u010dn\xe9 stanici.jpg", url: "https://commons.wikimedia.org/wiki/File:D%C4%81rzi%C5%86i,_autobus_na_kone%C4%8Dn%C3%A9_stanici.jpg" },
+    { title: "Wikimedia Commons: Mercedes-Benz autobusy, H\xe1je, zezadu (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_autobusy,_H%C3%A1je,_zezadu_(01).jpg" },
+    { title: "Wikimedia Commons: Mercedes-Benz Conecto n\xb012327 (vue arri\xe8re) - Buscool (Chamb\xe9ry).jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Conecto_n%C2%B012327_(vue_arri%C3%A8re)_-_Buscool_(Chamb%C3%A9ry).jpg" },
   ],
   "proc-vehicle-mb-o3500": [
     { title: "Wikimedia Commons: Mercedes O3500 mit Anh\u00e4nger 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes_O3500_mit_Anh%C3%A4nger_1.jpg" },
@@ -1141,6 +1312,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Neoplan Skyliner", url: "https://en.wikipedia.org/wiki/Neoplan_Skyliner" },
     { title: "Wikimedia Commons: Neoplan Skyliner 2011 Autobus Oberbayern.jpg", url: "https://commons.wikimedia.org/wiki/File:Neoplan_Skyliner_2011_Autobus_Oberbayern.jpg" },
     { title: "Wikimedia Commons: Flixbus (Vestmotorvejen) in 2019.04.jpg", url: "https://commons.wikimedia.org/wiki/File:Flixbus_(Vestmotorvejen)_in_2019.04.jpg" },
+    { title: "Wikimedia Commons: Neoplan Skyliner, Busworld Europe 2023, Brussels (P1140191).jpg", url: "https://commons.wikimedia.org/wiki/File:Neoplan_Skyliner,_Busworld_Europe_2023,_Brussels_(P1140191).jpg" },
+    { title: "Wikimedia Commons: NeoplanSkyliner, Busworld Europe 2023, Brussels (P1140190).jpg", url: "https://commons.wikimedia.org/wiki/File:NeoplanSkyliner,_Busworld_Europe_2023,_Brussels_(P1140190).jpg" },
+    { title: "Wikimedia Commons: Flixbus (Vestmotorvejen) in 2019.02.jpg", url: "https://commons.wikimedia.org/wiki/File:Flixbus_(Vestmotorvejen)_in_2019.02.jpg" },
+    { title: "Wikimedia Commons: Aire de Venoy-Grosse Pierre - Autocar FlixBus (mars 2022).jpg", url: "https://commons.wikimedia.org/wiki/File:Aire_de_Venoy-Grosse_Pierre_-_Autocar_FlixBus_(mars_2022).jpg" },
+    { title: "Wikimedia Commons: Kombardo Expressen on Ingerslevsgade 06.jpg", url: "https://commons.wikimedia.org/wiki/File:Kombardo_Expressen_on_Ingerslevsgade_06.jpg" },
   ],
   "proc-vehicle-new-flyer-xcelsior": [
     { title: "Wikipedia: New Flyer Xcelsior", url: "https://en.wikipedia.org/wiki/New_Flyer_Xcelsior" },
@@ -1155,6 +1331,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: New Routemaster", url: "https://en.wikipedia.org/wiki/New_Routemaster" },
     { title: "Wikimedia Commons: London United bus LT86 (LTZ 1086), route 9, 26 October 2013 (1).jpg", url: "https://commons.wikimedia.org/wiki/File:London_United_bus_LT86_(LTZ_1086),_route_9,_26_October_2013_(1).jpg" },
     { title: "Wikimedia Commons: Arriva London bus LT6 (LT12 FHT), route 38, 16 April 2013 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT6_(LT12_FHT),_route_38,_16_April_2013_(2).jpg" },
+    { title: "Wikimedia Commons: Arriva London LT7 LT12 GHT rear.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_LT7_LT12_GHT_rear.jpg" },
+    { title: "Wikimedia Commons: Arriva London bus LT1 (LT61 AHT) 2011 New Bus for London, Sutton, 7 January 2012 (3).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT1_(LT61_AHT)_2011_New_Bus_for_London,_Sutton,_7_January_2012_(3).jpg" },
+    { title: "Wikimedia Commons: Arriva London bus LT7 (LT12 GHT), Showbus 2012 rally (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT7_(LT12_GHT),_Showbus_2012_rally_(2).jpg" },
+    { title: "Wikimedia Commons: Arriva London bus LT7 (LT12 GHT), Showbus 2012 rally (1).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT7_(LT12_GHT),_Showbus_2012_rally_(1).jpg" },
   ],
   "proc-vehicle-ngong-ping-crystal": [
     { title: "Wikipedia: Ngong Ping 360", url: "https://en.wikipedia.org/wiki/Ngong_Ping_360" },
@@ -1188,6 +1368,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-pcc-streamliner": [
     { title: "Wikipedia: PCC streetcar", url: "https://en.wikipedia.org/wiki/PCC_streetcar" },
     { title: "Wikimedia Commons: BostonPictureWindow.jpg", url: "https://commons.wikimedia.org/wiki/File:BostonPictureWindow.jpg" },
+    { title: "Wikimedia Commons: PA Trolley MuseumPCC 1711 PA2.jpg", url: "https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA2.jpg" },
+    { title: "Wikimedia Commons: PA Trolley MuseumPCC 1711 PA3.jpg", url: "https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA3.jpg" },
+    { title: "Wikimedia Commons: PA Trolley MuseumPCC 1711 PA1.jpg", url: "https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA1.jpg" },
+    { title: "Wikimedia Commons: Senator John Heinz History Center - IMG 7644.JPG", url: "https://commons.wikimedia.org/wiki/File:Senator_John_Heinz_History_Center_-_IMG_7644.JPG" },
+    { title: "Wikimedia Commons: 19671112 05 PAT 1704 Drake Loop (14314760557).jpg", url: "https://commons.wikimedia.org/wiki/File:19671112_05_PAT_1704_Drake_Loop_(14314760557).jpg" },
+    { title: "Wikimedia Commons: PCC 4500 at Humber Loop.jpg", url: "https://commons.wikimedia.org/wiki/File:PCC_4500_at_Humber_Loop.jpg" },
+    { title: "Wikimedia Commons: Route 15 PCC.jpg", url: "https://commons.wikimedia.org/wiki/File:Route_15_PCC.jpg" },
   ],
   "proc-vehicle-peak-2-peak": [
     { title: "Wikipedia: Peak 2 Peak Gondola", url: "https://en.wikipedia.org/wiki/Peak_2_Peak_Gondola" },
@@ -1763,6 +1950,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Siemens Combino", url: "https://en.wikipedia.org/wiki/Siemens_Combino" },
     { title: "Wikimedia Commons: Basel combino (1192395101).jpg", url: "https://commons.wikimedia.org/wiki/File:Basel_combino_(1192395101).jpg" },
     { title: "Wikimedia Commons: Combino Erfurt1.JPG", url: "https://commons.wikimedia.org/wiki/File:Combino_Erfurt1.JPG" },
+    { title: "Wikimedia Commons: BVB Tram car 325, line 8 towards Neuweilerstrasse at Basel, Switserland p02.JPG", url: "https://commons.wikimedia.org/wiki/File:BVB_Tram_car_325,_line_8_towards_Neuweilerstrasse_at_Basel,_Switserland_p02.JPG" },
+    { title: "Wikimedia Commons: BVB Tram car 328, line 8 towards Neuweilerstrasse at Basel, Switserland p03.JPG", url: "https://commons.wikimedia.org/wiki/File:BVB_Tram_car_328,_line_8_towards_Neuweilerstrasse_at_Basel,_Switserland_p03.JPG" },
+    { title: "Wikimedia Commons: Siemens Combino Be.jpg", url: "https://commons.wikimedia.org/wiki/File:Siemens_Combino_Be.jpg" },
+    { title: "Wikimedia Commons: Lijn 8 bij Claraplatz bij halte.jpg", url: "https://commons.wikimedia.org/wiki/File:Lijn_8_bij_Claraplatz_bij_halte.jpg" },
+    { title: "Wikimedia Commons: Basel SBB tram stop IV.jpg", url: "https://commons.wikimedia.org/wiki/File:Basel_SBB_tram_stop_IV.jpg" },
   ],
   "proc-vehicle-siemens-combino-supra": [
     { title: "Wikipedia: Siemens Avenio", url: "https://en.wikipedia.org/wiki/Siemens_Avenio" },
@@ -1774,6 +1966,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-siemens-ulf": [
     { title: "Wikimedia Commons: Tramwien ulfA rennerring.jpg", url: "https://commons.wikimedia.org/wiki/File:Tramwien_ulfA_rennerring.jpg" },
+    { title: "Wikimedia Commons: 44 Alser Stra\u00dfe 2.JPG", url: "https://commons.wikimedia.org/wiki/File:44_Alser_Stra%C3%9Fe_2.JPG" },
+    { title: "Wikimedia Commons: Johann-Nepomuk-Berger-Platz 1.JPG", url: "https://commons.wikimedia.org/wiki/File:Johann-Nepomuk-Berger-Platz_1.JPG" },
+    { title: "Wikimedia Commons: 2017-05-06 AT Wien 17 Hernals & Wien 18 W\u00e4hring, Antonigasse, Sommarugagasse, A 45 Linie 42 (51250106319).jpg", url: "https://commons.wikimedia.org/wiki/File:2017-05-06_AT_Wien_17_Hernals_%26_Wien_18_W%C3%A4hring,_Antonigasse,_Sommarugagasse,_A_45_Linie_42_(51250106319).jpg" },
+    { title: "Wikimedia Commons: 2017-09-01 AT Wien 13 Hietzing, Hietzinger Hauptstra\u00dfe, Hst. Fichtnergasse, A1 78 Linie 58 (47720629791).jpg", url: "https://commons.wikimedia.org/wiki/File:2017-09-01_AT_Wien_13_Hietzing,_Hietzinger_Hauptstra%C3%9Fe,_Hst._Fichtnergasse,_A1_78_Linie_58_(47720629791).jpg" },
   ],
   "proc-vehicle-sikorsky-s92": [
     { title: "Wikipedia: Sikorsky S-92", url: "https://en.wikipedia.org/wiki/Sikorsky_S-92" },
@@ -1804,15 +2000,29 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-skoda-14tr": [
     { title: "Wikipedia: \u0160koda 14Tr", url: "https://en.wikipedia.org/wiki/%C5%A0koda_14Tr" },
     { title: "Wikimedia Commons: Szeged 5-\u00f6s trolibusz V\u00e9rt\u00f3i \u00fat 2012-02-27 (2).JPG", url: "https://commons.wikimedia.org/wiki/File:Szeged_5-%C3%B6s_trolibusz_V%C3%A9rt%C3%B3i_%C3%BAt_2012-02-27_(2).JPG" },
+    { title: "Wikimedia Commons: Side elevation, \u0160koda 14Tr trolleybus, built 1981\u20131998.png", url: "https://commons.wikimedia.org/wiki/File:Side_elevation,_%C5%A0koda_14Tr_trolleybus,_built_1981%E2%80%931998.png" },
+    { title: "Wikimedia Commons: Jihlava, \u0160koda 14Tr, rok 1992 (11).jpg", url: "https://commons.wikimedia.org/wiki/File:Jihlava,_%C5%A0koda_14Tr,_rok_1992_(11).jpg" },
+    { title: "Wikimedia Commons: Jihlava, \u0160koda 14Tr, rok 1992 (12).jpg", url: "https://commons.wikimedia.org/wiki/File:Jihlava,_%C5%A0koda_14Tr,_rok_1992_(12).jpg" },
+    { title: "Wikimedia Commons: Plze\u0148, \u0160koda 14Tr, rok 1994 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_%C5%A0koda_14Tr,_rok_1994_(2).jpg" },
+    { title: "Wikimedia Commons: Zl\u00edn, \u0160koda 14Tr, rok 1992 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Zl%C3%ADn,_%C5%A0koda_14Tr,_rok_1992_(2).jpg" },
   ],
   "proc-vehicle-skoda-15t": [
     { title: "Wikipedia: \u0160koda 15 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_15_T" },
     { title: "Wikimedia Commons: Karlovo n\u00e1m\u011bst\u00ed, \u0160koda 15T.jpg", url: "https://commons.wikimedia.org/wiki/File:Karlovo_n%C3%A1m%C4%9Bst%C3%AD,_%C5%A0koda_15T.jpg" },
     { title: "Wikimedia Commons: Palack\u00e9ho n\u00e1m\u011bst\u00ed, \u0160koda 15T.jpg", url: "https://commons.wikimedia.org/wiki/File:Palack%C3%A9ho_n%C3%A1m%C4%9Bst%C3%AD,_%C5%A0koda_15T.jpg" },
+    { title: "Wikimedia Commons: Tram 15T, Prague Michle.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_15T,_Prague_Michle.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 15T, Zborovsk\u00e1, st\u00e1n\u00ed.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_15T,_Zborovsk%C3%A1,_st%C3%A1n%C3%AD.jpg" },
+    { title: "Wikimedia Commons: 15T Riga.jpg", url: "https://commons.wikimedia.org/wiki/File:15T_Riga.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 15T, kryt podvozku.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_15T,_kryt_podvozku.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 15T, Zborovsk\u00e1, odjezd.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_15T,_Zborovsk%C3%A1,_odjezd.jpg" },
   ],
   "proc-vehicle-skoda-15tr": [
     { title: "Wikipedia: \u0160koda 15Tr", url: "https://en.wikipedia.org/wiki/%C5%A0koda_15Tr" },
     { title: "Wikimedia Commons: \u0160koda15trInTallinn.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda15trInTallinn.jpg" },
+    { title: "Wikimedia Commons: Plze\u0148, \u0160koda 15Tr, rok 1994.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_%C5%A0koda_15Tr,_rok_1994.jpg" },
+    { title: "Wikimedia Commons: 13-07-28-\u00dast\u00ed-29.jpg", url: "https://commons.wikimedia.org/wiki/File:13-07-28-%C3%9Ast%C3%AD-29.jpg" },
+    { title: "Wikimedia Commons: \u00dast\u00ed nad Labem, V Rokli, trolejbus 521.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%9Ast%C3%AD_nad_Labem,_V_Rokli,_trolejbus_521.jpg" },
+    { title: "Wikimedia Commons: D\u016flce, trolejbus 542.jpg", url: "https://commons.wikimedia.org/wiki/File:D%C5%AFlce,_trolejbus_542.jpg" },
   ],
   "proc-vehicle-skoda-29t": [
     { title: "Wikipedia: \u0160koda 29 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_29_T" },
@@ -1825,6 +2035,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-skoda-706-rto": [
     { title: "Wikipedia: \u0160koda 706 RTO", url: "https://en.wikipedia.org/wiki/%C5%A0koda_706_RTO" },
     { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, \u0160koda 706 RTO MEX \u010d. 128 (04).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_%C5%A0koda_706_RTO_MEX_%C4%8D._128_(04).jpg" },
+    { title: "Wikimedia Commons: DPMO Ostrava - Flickr - Infodad (22).jpg", url: "https://commons.wikimedia.org/wiki/File:DPMO_Ostrava_-_Flickr_-_Infodad_(22).jpg" },
+    { title: "Wikimedia Commons: Autobus \u0160koda 706 RTO 3.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_%C5%A0koda_706_RTO_3.jpg" },
+    { title: "Wikimedia Commons: Autobus \u0160koda 706 RTO 4.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_%C5%A0koda_706_RTO_4.jpg" },
+    { title: "Wikimedia Commons: DPMO Ostrava - Flickr - Infodad (24).jpg", url: "https://commons.wikimedia.org/wiki/File:DPMO_Ostrava_-_Flickr_-_Infodad_(24).jpg" },
+    { title: "Wikimedia Commons: Autobus \u0160koda 706 RTO 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_%C5%A0koda_706_RTO_1.jpg" },
   ],
   "proc-vehicle-solaris-tramino": [
     { title: "Wikipedia: Solaris Tramino", url: "https://en.wikipedia.org/wiki/Solaris_Tramino" },
@@ -1849,6 +2064,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Ostrava, SOR CNG12 \u010d. 24-1111.jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_SOR_CNG12_%C4%8D._24-1111.jpg" },
     { title: "Wikimedia Commons: Opava, SOR CNG 12 \u010d. 22-1038.jpg", url: "https://commons.wikimedia.org/wiki/File:Opava,_SOR_CNG_12_%C4%8D._22-1038.jpg" },
     { title: "Wikimedia Commons: SOR CN 12.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_12.jpg" },
+    { title: "Wikimedia Commons: P\u0159\u00edbram, autobusov\u00e9 n\u00e1dra\u017e\u00ed, SOR.jpg", url: "https://commons.wikimedia.org/wiki/File:P%C5%99%C3%ADbram,_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_SOR.jpg" },
+    { title: "Wikimedia Commons: Mil\u00edn, SOR CN 12.JPG", url: "https://commons.wikimedia.org/wiki/File:Mil%C3%ADn,_SOR_CN_12.JPG" },
+    { title: "Wikimedia Commons: Liberec, autobusov\u00e9 n\u00e1dra\u017e\u00ed, autobus (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Liberec,_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_autobus_(01).jpg" },
+    { title: "Wikimedia Commons: Teplice, Bene\u0161ovo n\u00e1m\u011bst\u00ed, autobus 461, SOR CN 12, Arriva Teplice.jpg", url: "https://commons.wikimedia.org/wiki/File:Teplice,_Bene%C5%A1ovo_n%C3%A1m%C4%9Bst%C3%AD,_autobus_461,_SOR_CN_12,_Arriva_Teplice.jpg" },
   ],
   "proc-vehicle-sor-ns": [
     { title: "Wikipedia (cs): SOR NS 12", url: "https://cs.wikipedia.org/wiki/SOR_NS_12" },
@@ -1859,6 +2078,8 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: SOR NS12 back.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS12_back.jpg" },
     { title: "Wikimedia Commons: SORNSG18 BA37.jpg", url: "https://commons.wikimedia.org/wiki/File:SORNSG18_BA37.jpg" },
     { title: "Wikimedia Commons: Plze\u0148sk\u00fd autobus SOR NS 18.png", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88sk%C3%BD_autobus_SOR_NS_18.png" },
+    { title: "Wikimedia Commons: SOR NSG 12 - Ba\u0161ka, u cihelny.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NSG_12_-_Ba%C5%A1ka,_u_cihelny.jpg" },
+    { title: "Wikimedia Commons: SOR NS 12 - Alba Iulia (2).jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS_12_-_Alba_Iulia_(2).jpg" },
   ],
   "proc-vehicle-sor-nb12": [
     { title: "Wikipedia: SOR NB 12", url: "https://en.wikipedia.org/wiki/SOR_NB_12" },
@@ -1890,6 +2111,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-strasbourg-eurotram": [
     { title: "Wikipedia: Socimi Eurotram", url: "https://en.wikipedia.org/wiki/Socimi_Eurotram" },
     { title: "Wikimedia Commons: Bombardier Eurotram n\u00b01003 CTS Alt Winm\u00e4rik.jpg", url: "https://commons.wikimedia.org/wiki/File:Bombardier_Eurotram_n%C2%B01003_CTS_Alt_Winm%C3%A4rik.jpg" },
+    { title: "Wikimedia Commons: CTS Strasbourg Tram (5405147815).jpg", url: "https://commons.wikimedia.org/wiki/File:CTS_Strasbourg_Tram_(5405147815).jpg" },
+    { title: "Wikimedia Commons: CTS Strasbourg Tram (5405149303).jpg", url: "https://commons.wikimedia.org/wiki/File:CTS_Strasbourg_Tram_(5405149303).jpg" },
+    { title: "Wikimedia Commons: CTS 1037 14March2009.jpg", url: "https://commons.wikimedia.org/wiki/File:CTS_1037_14March2009.jpg" },
+    { title: "Wikimedia Commons: Eurotram 1005.jpg", url: "https://commons.wikimedia.org/wiki/File:Eurotram_1005.jpg" },
+    { title: "Wikimedia Commons: Strasbourg - Stra\u00dfenbahn - Fahrzeugtypen.jpg", url: "https://commons.wikimedia.org/wiki/File:Strasbourg_-_Stra%C3%9Fenbahn_-_Fahrzeugtypen.jpg" },
+    { title: "Wikimedia Commons: Top view of the first full floor tramway on the European Scenery.jpg", url: "https://commons.wikimedia.org/wiki/File:Top_view_of_the_first_full_floor_tramway_on_the_European_Scenery.jpg" },
   ],
   "proc-vehicle-sugarloaf-bondinho": [
     { title: "Wikipedia: Sugarloaf Cable Car", url: "https://en.wikipedia.org/wiki/Sugarloaf_Cable_Car" },
@@ -1926,6 +2153,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-tatra-500-hb": [
     { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (16).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(16).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(01).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (04).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(04).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (05).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(05).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2012, Tatra 500 HB (07).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2012,_Tatra_500_HB_(07).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2012, Tatra 500 HB (09).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2012,_Tatra_500_HB_(09).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2015, Tatra 500 HB (2015-04-25; 01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2015,_Tatra_500_HB_(2015-04-25;_01).jpg" },
   ],
   "proc-vehicle-tatra-815": [
     { title: "Wikipedia: Tatra 815", url: "https://en.wikipedia.org/wiki/Tatra_815" },
@@ -1935,6 +2168,26 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Tatra K2", url: "https://en.wikipedia.org/wiki/Tatra_K2" },
     { title: "Wikimedia Commons: 100RIES 58.jpg", url: "https://commons.wikimedia.org/wiki/File:100RIES_58.jpg" },
     { title: "Wikimedia Commons: Brno, Komensk\u00e9ho n\u00e1m\u011bst\u00ed, Tatra K2YU \u010d. 1131.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Komensk%C3%A9ho_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2YU_%C4%8D._1131.jpg" },
+    { title: "Wikimedia Commons: Rozlou\u010den\u00ed s 1126 (26).jpg", url: "https://commons.wikimedia.org/wiki/File:Rozlou%C4%8Den%C3%AD_s_1126_(26).jpg" },
+    { title: "Wikimedia Commons: Rozlou\u010den\u00ed s 1126 (22).jpg", url: "https://commons.wikimedia.org/wiki/File:Rozlou%C4%8Den%C3%AD_s_1126_(22).jpg" },
+    { title: "Wikimedia Commons: Tramvaje v Brn\u011b (62).jpg", url: "https://commons.wikimedia.org/wiki/File:Tramvaje_v_Brn%C4%9B_(62).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0160ilingrovo n\u00e1m\u011bst\u00ed, Tatra K2YU \u010d. 1123.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0ilingrovo_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2YU_%C4%8D._1123.jpg" },
+    { title: "Wikimedia Commons: Brno, M\u011bsto Brno, Moravsk\u00e9 n\u00e1m\u011bst\u00ed, Tatra K2 (4).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_M%C4%9Bsto_Brno,_Moravsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2_(4).jpg" },
+  ],
+  "proc-vehicle-tatra-kt4": [
+    { title: "Wikipedia: Tatra KT4", url: "https://en.wikipedia.org/wiki/Tatra_KT4" },
+    { title: "Wikimedia Commons: G\u00f6rlitz Tatra no. 6 July 1992.jpg", url: "https://commons.wikimedia.org/wiki/File:G%C3%B6rlitz_Tatra_no._6_July_1992.jpg" },
+    { title: "Wikimedia Commons: Stra\u00dfenbahn Gera DDR Tatra Tram 320 and Trabant. Aug 1989.jpg", url: "https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Gera_DDR_Tatra_Tram_320_and_Trabant._Aug_1989.jpg" },
+    { title: "Wikimedia Commons: 20220604 Tatra KT4 Weimar.jpg", url: "https://commons.wikimedia.org/wiki/File:20220604_Tatra_KT4_Weimar.jpg" },
+    { title: "Wikimedia Commons: 302+318Demiani.JPG", url: "https://commons.wikimedia.org/wiki/File:302%2B318Demiani.JPG" },
+    { title: "Wikimedia Commons: TLT Tatra KT4D 170 02-12-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:TLT_Tatra_KT4D_170_02-12-2022.jpg" },
+  ],
+  "proc-vehicle-tatra-kt8": [
+    { title: "Wikipedia: Tatra KT8D5", url: "https://en.wikipedia.org/wiki/Tatra_KT8D5" },
+    { title: "Wikimedia Commons: Ostrava, Tatra KT8D5 (1992).jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Tatra_KT8D5_(1992).jpg" },
+    { title: "Wikimedia Commons: Krejc\u00e1rek, 9003.jpg", url: "https://commons.wikimedia.org/wiki/File:Krejc%C3%A1rek,_9003.jpg" },
+    { title: "Wikimedia Commons: Miskolc, Tatra KT8D5, 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Miskolc,_Tatra_KT8D5,_02.jpg" },
+    { title: "Wikimedia Commons: V\u00fdluka Zenklova, Vychovatelna, Tatra KT8D5.jpg", url: "https://commons.wikimedia.org/wiki/File:V%C3%BDluka_Zenklova%2C_Vychovatelna%2C_Tatra_KT8D5.jpg" },
   ],
   "proc-vehicle-tatra-phoenix": [
     { title: "Wikipedia: Tatra Phoenix", url: "https://en.wikipedia.org/wiki/Tatra_Phoenix" },
@@ -1949,6 +2202,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Historical Tatra T2 tram in Prague.jpg", url: "https://commons.wikimedia.org/wiki/File:Historical_Tatra_T2_tram_in_Prague.jpg" },
     { title: "Wikimedia Commons: Plze\u0148, N\u00e1m\u011bst\u00ed Republiky, Tatra T2 cropped.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_N%C3%A1m%C4%9Bst%C3%AD_Republiky,_Tatra_T2_cropped.jpg" },
   ],
+  "proc-vehicle-tatra-t3": [
+    { title: "Wikipedia: Tatra T3", url: "https://en.wikipedia.org/wiki/Tatra_T3" },
+    { title: "Wikimedia Commons: Praha, Tatra T3SUCS \u010d. 7290.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha%2C_Tatra_T3SUCS_%C4%8D._7290.jpg" },
+  ],
   "proc-vehicle-tatra-t4": [
     { title: "Wikipedia: Tatra T4", url: "https://en.wikipedia.org/wiki/Tatra_T4" },
     { title: "Wikimedia Commons: 20180714 Leipzig 2107.jpg", url: "https://commons.wikimedia.org/wiki/File:20180714_Leipzig_2107.jpg" },
@@ -1959,6 +2216,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: 47-es villamos (4281) 2.jpg", url: "https://commons.wikimedia.org/wiki/File:47-es_villamos_(4281)_2.jpg" },
     { title: "Wikimedia Commons: Budapest Tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Budapest_Tram.jpg" },
   ],
+  "proc-vehicle-tatra-t6": [
+    { title: "Wikipedia: Tatra T6A5", url: "https://en.wikipedia.org/wiki/Tatra_T6A5" },
+    { title: "Wikimedia Commons: Praha, Tatra T6A5 \u010d. 8601.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha%2C_Tatra_T6A5_%C4%8D._8601.jpg" },
+    { title: "Wikimedia Commons: Tatra T6A5, -8745, DP Praha (28134245817).jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T6A5,_-8745,_DP_Praha_(28134245817).jpg" },
+    { title: "Wikimedia Commons: Praha, Kobylisy, Tramvaj T6A5.JPG", url: "https://commons.wikimedia.org/wiki/File:Praha,_Kobylisy,_Tramvaj_T6A5.JPG" },
+    { title: "Wikimedia Commons: Tatra T6A5, -8625+8626, DP Praha (42284199544).jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T6A5%2C_-8625%2B8626%2C_DP_Praha_%2842284199544%29.jpg" },
+  ],
   "proc-vehicle-tedom-c12": [
     { title: "Wikipedia (cs): TEDOM C 12", url: "https://cs.wikipedia.org/wiki/TEDOM_C_12" },
     { title: "Wikimedia Commons: Tedom bus, Liberec - n\u00b0612 CNG.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_bus,_Liberec_-_n%C2%B0612_CNG.JPG" },
@@ -1967,6 +2231,7 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Tedom C 12 G Bratislava, Nov\u00fd most.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_C_12_G_Bratislava,_Nov%C3%BD_most.JPG" },
     { title: "Wikimedia Commons: Tedom C 12 G Bratislava, Nov\u00fd most - 2012.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_C_12_G_Bratislava,_Nov%C3%BD_most_-_2012.JPG" },
     { title: "Wikimedia Commons: Back of a Tedom bus, Liberec - n\u00b0613.JPG", url: "https://commons.wikimedia.org/wiki/File:Back_of_a_Tedom_bus,_Liberec_-_n%C2%B0613.JPG" },
+    { title: "Wikimedia Commons: T\u0159eb\u00ed\u010d TEDOM C 12 backside in Charles Square.jpg", url: "https://commons.wikimedia.org/wiki/File:T%C5%99eb%C3%AD%C4%8D_TEDOM_C_12_backside_in_Charles_Square.jpg" },
   ],
   "proc-vehicle-tesla-semi": [
     { title: "Wikipedia: Tesla Semi", url: "https://en.wikipedia.org/wiki/Tesla_Semi" },
@@ -2058,6 +2323,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-van-hool-exquicity": [
     { title: "Wikipedia: Van Hool", url: "https://en.wikipedia.org/wiki/Van_Hool" },
     { title: "Wikimedia Commons: Van Hool ExquiCity 24 METTIS n\u00b01315 P+R Woippy.jpg", url: "https://commons.wikimedia.org/wiki/File:Van_Hool_ExquiCity_24_METTIS_n%C2%B01315_P%2BR_Woippy.jpg" },
+    { title: "Wikimedia Commons: GliderBus-Belfast-CityCntr-P1510248 (30616418917).jpg", url: "https://commons.wikimedia.org/wiki/File:GliderBus-Belfast-CityCntr-P1510248_(30616418917).jpg" },
+    { title: "Wikimedia Commons: GliderBus-Belfast-TitanicQuarter-P1510182 (45557402291).jpg", url: "https://commons.wikimedia.org/wiki/File:GliderBus-Belfast-TitanicQuarter-P1510182_(45557402291).jpg" },
+    { title: "Wikimedia Commons: Belfast-GliderBus-TitanicQuarter-P1510185.jpg", url: "https://commons.wikimedia.org/wiki/File:Belfast-GliderBus-TitanicQuarter-P1510185.jpg" },
+    { title: "Wikimedia Commons: \"Glider\" bus, Belfast - December 2017(1) - geograph.org.uk - 5627113.jpg", url: "https://commons.wikimedia.org/wiki/File:%22Glider%22_bus,_Belfast_-_December_2017(1)_-_geograph.org.uk_-_5627113.jpg" },
+    { title: "Wikimedia Commons: Glider Belfast outside City Hall 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Glider_Belfast_outside_City_Hall_1.jpg" },
+    { title: "Wikimedia Commons: GliderBus-Belfast-CityCntr-P1510146 (43739936370).jpg", url: "https://commons.wikimedia.org/wiki/File:GliderBus-Belfast-CityCntr-P1510146_(43739936370).jpg" },
   ],
   "proc-vehicle-vanoise-express": [
     { title: "Wikipedia: Vanoise Express", url: "https://en.wikipedia.org/wiki/Vanoise_Express" },
@@ -2193,6 +2464,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-zurich-cobra": [
     { title: "Wikimedia Commons: Zurich Be 5-6 Cobra 3002 Letzistrasse.jpg", url: "https://commons.wikimedia.org/wiki/File:Zurich_Be_5-6_Cobra_3002_Letzistrasse.jpg" },
+    { title: "Wikimedia Commons: Zurich Albisrieden 2012 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Zurich_Albisrieden_2012_02.jpg" },
+    { title: "Wikimedia Commons: Tram Electrolux.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_Electrolux.jpg" },
+    { title: "Wikimedia Commons: Cobra Voralpen-Express.jpg", url: "https://commons.wikimedia.org/wiki/File:Cobra_Voralpen-Express.jpg" },
+    { title: "Wikimedia Commons: Be 5-6 Bombardier Cobra Tram (No.3082, route 3).jpg", url: "https://commons.wikimedia.org/wiki/File:Be_5-6_Bombardier_Cobra_Tram_(No.3082,_route_3).jpg" },
   ],
   "proc-vehicle-zurich-tram-2000": [
     { title: "Wikipedia: Tram 2000", url: "https://en.wikipedia.org/wiki/Tram_2000" },

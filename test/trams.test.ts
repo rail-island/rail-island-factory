@@ -233,7 +233,7 @@ describe("the T3 variants and liveries", () => {
   const T3 = "proc-vehicle-tatra-t3";
   const glb = (p: ParamValues) => Buffer.from(DESIGNS.get(proceduralId(T3))!.build(p).toGlb(T3)).toString("base64");
   const ids = (p: ParamValues) => walk(DESIGNS.get(proceduralId(T3))!.build(p).sourceTree(T3, T3).root).map((n) => n.id);
-  const T3_ROUTE_BOX = ["t3", "t3su", "t3sucs", "t3g"];
+  const T3_ROUTE_PLATE = ["t3", "t3su", "t3sucs", "t3m", "t3g"];
 
   it("paints the shipped T3 and T3M in Prague's livery as their standard paint", () => {
     expect(glb({ variant: "t3", livery: "prague" })).toBe(glb({ variant: "t3" }));
@@ -242,7 +242,8 @@ describe("the T3 variants and liveries", () => {
 
   // Regression: the headlights and the route-number plate sat half inside the sloped
   // bow, so the game showed half a lamp and half a number. Seen straight from ahead,
-  // every point of each lens and of the plate is the first thing a ray meets.
+  // every point of each lens is the first thing a ray meets, and the plate's number or the
+  // display's text shows. The plate is painted board, no lamp.
   it.each(["t3", "t3su", "t3sucs", "t3m", "t3g", "t3m04", "t3rpv", "t3prototype", "variolf"])("shows the whole of %s's headlights and route number", (variant) => {
     const m = DESIGNS.get(proceduralId(T3))!.build({ variant });
     const { json, bin } = parseGlb(m.toGlb(T3));
@@ -266,13 +267,18 @@ describe("the T3 variants and liveries", () => {
       return hit;
     };
     const front = tris.filter((t) => t.material === "lampHead" && t.p.every((q) => q[0] > midX));
+    const [board, ink] = T3_ROUTE_PLATE.includes(variant) ? (variant === "t3g" ? ["brWhite", "marking"] : ["routeBlue", "white"]) : ["display", variant === "t3prototype" ? "white" : "ledYellow"];
+    const seen = new Set<string | undefined>();
+    for (let y = 2.68; y < 2.94; y += 0.01) for (let z = -0.24; z <= 0.24; z += 0.01) seen.add(firstHit(y, z));
+    expect(seen).toContain(board);
+    expect(seen).toContain(ink);
     const groups = new Map<string, Tri[]>();
     for (const t of front) {
       const cz = (t.p[0][2] + t.p[1][2] + t.p[2][2]) / 3;
-      const key = Math.abs(cz) < 0.35 ? "plate" : cz < 0 ? "left" : "right";
+      const key = Math.abs(cz) < 0.35 ? "middle" : cz < 0 ? "left" : "right";
       groups.set(key, [...(groups.get(key) ?? []), t]);
     }
-    expect([...groups.keys()].sort()).toEqual(["left", "right", ...(T3_ROUTE_BOX.includes(variant) ? ["plate"] : [])].sort());
+    expect([...groups.keys()].sort()).toEqual(["left", "right"]);
     for (const [key, g] of groups) {
       const ps = g.flatMap((t) => t.p);
       const [y0, y1] = [Math.min(...ps.map((q) => q[1])), Math.max(...ps.map((q) => q[1]))];
@@ -443,6 +449,13 @@ describe("the articulated trams", () => {
 describe("the native comparison", () => {
   it.each(TRAM_TRANSFERS.map((t) => [t.key] as const))("%s keeps its windows and doors on their native boxes", (key) => {
     const rows = tramComparison(key);
+    // the GT4's drawing is a rigid 14 m car; the model is the photographed Stuttgart GT4, whose
+    // windows and doors all lie elsewhere (assets/gt4/SOURCES.md), so no row is held to a box
+    if (key === "tram_kvag_gt4") {
+      expect(rows.length).toBe(13);
+      expect(rows.filter((r) => /^(window|door|windscreen)/.test(r.element)).every((r) => /moved deliberately/.test(r.uncertainty))).toBe(true);
+      return;
+    }
     expect(rows.length).toBeGreaterThanOrEqual(15);
     const exact = rows.filter((r) => /^(window|door|left window|end window|cab door)/.test(r.element) && !/moved deliberately/.test(r.uncertainty));
     expect(exact.length).toBeGreaterThanOrEqual(4);
@@ -454,14 +467,23 @@ describe("the native comparison", () => {
     // dark mask, the lamps raised onto its foot (assets/metro-81-71/COMPARISON.md)
     // the T3: its nose follows the type drawing's plan (assets/tatra-t3/drawing-t3r-type-plan.png), so the cab is narrower than
     // the end BMP's canvas-wide windscreen and belt, whose widths the drawing does not measure;
-    // its rear window curves as the drawing's side view shows, not in the XML's straight rake
-    const limits: Record<string, number> = { tram_ckd_t3: 1.8, tram_ckd_t6: 1.7, tram_ckd_kt8: 1.35, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
+    // its rear window curves as the drawing's side view shows, not in the XML's straight rake;
+    // and its ends are curved surfaces, so the saloon's belt starts 2 px further in
+    // the GT4 is the photographed articulated car, the drawing a rigid one (assets/gt4/SOURCES.md):
+    // its figure only records the distance
+    // the T6A5 and KT8D5: their raked faces and belts follow the photographs, the windscreen between
+    // its corner posts and the face narrower than the end BMP's canvas (docs/models/recognisable-trams.md)
+    const limits: Record<string, number> = { tram_ckd_t3: 1.95, tram_ckd_t6: 2.0, tram_ckd_kt8: 1.65, tram_ckd_kt4: 2.65, tram_kvag_gt4: 5.95, "m_mmz_81-71l": 1.75 };
     for (const t of TRAM_TRANSFERS) expect(meanAbsoluteError(tramComparison(t.key)), t.key).toBeLessThanOrEqual(limits[t.key]!);
   });
 
   it("matches the T3's belt, the KT8D5's middle body and the 81-71's doors to the pixel", () => {
     const row = (key: string, id: string) => tramComparison(key).find((r) => r.id === id)!;
-    expect(worstTramPixels(row("tram_ckd_t3", "belt"))).toBeLessThan(0.6);
+    // the belt's height; its length is the saloon's, between the ends' curved surfaces
+    const belt = row("tram_ckd_t3", "belt");
+    expect(Math.abs(belt.model[1]! - belt.source[1]!)).toBeLessThan(0.6);
+    expect(Math.abs(belt.model[1]! + belt.model[3]! - belt.source[1]! - belt.source[3]!)).toBeLessThan(0.6);
+    expect(worstTramPixels(belt)).toBeLessThan(2);
     expect(worstTramPixels(row("tram_ckd_kt8", "bodyB"))).toBeLessThanOrEqual(1);
     for (const d of ["d1", "d2", "d3", "d4", "cabdoor"]) expect(worstTramPixels(row("m_mmz_81-71l", d))).toBeLessThan(0.1);
   });

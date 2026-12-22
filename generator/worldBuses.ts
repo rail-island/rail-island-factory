@@ -9,6 +9,12 @@ import type { DoorStyle, PaneStyle } from "./busAssembly.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type BusKind, type WorldBusSpec } from "./worldBusKit.ts";
+import { SKYLINER_DOOR, SKYLINER_FACES, skyliner } from "./neoplanSkyliner.ts";
+import { exquiCity18 } from "./exquiCity.ts";
+import { ikarus200, LIVERY_260, LIVERY_280, SIDE_260, SIDE_280 } from "./ikarus200.ts";
+import { enviro400Shape } from "./enviro400.ts";
+import { o305Spec } from "./mbO305.ts";
+import { LIVERY_SKODA_TR, SKODA_14TR, SKODA_15TR, skodaTr } from "./skodaTr.ts";
 import { BUS_CATALOG } from "./buses.ts";
 
 // ---------------------------------------------------------------------------
@@ -141,14 +147,29 @@ export const twoBodies = (length: number, at: number): Array<[number, number]> =
 
 const LONDON_RED = "#c8102e";
 
+/**
+ * LT7, one of the first eight, as in the photographs. The doors are on the right (the kit's kerb
+ * side) and really on the left, so every asymmetric feature is mirrored with them.
+ */
 export function newRoutemasterSpec(): WorldBusSpec {
-  return { ...doubleDeck({
+  const black = "#15181c";
+  const s = doubleDeck({
     length: 11.23, width: 2.52, height: 4.39,
     axles: [{ at: 2.6 }, { at: 8.5, drive: true }],
-    doors: [[0.3, 1.45], [4.5, 5.75], [9.5, 10.75]],
-    livery: { body: LONDON_RED, band: "#15181c" },
-    rake: 0.3,
-  }), detail: true, extras: refined.newRoutemaster };
+    doors: [[0.4, 1.75], [4.25, 5.6], [9.5, 10.75]],
+    livery: { body: LONDON_RED, band: black, black, signText: "#f2f4ea", archTrim: "#a50e24", rim: "#4a2a2c", hub: "#9a9da1", pole: "#d9b64a", ledDish: "#8b9196" },
+    paint: [],
+  });
+  return {
+    ...s, belt: 2.56, eave: 4.08, tumble: 0.08, roofEdge: 0.7, mirrors: "none",
+    front: { from: 2.5, rake: 0.4, chamfer: [0.3, 0.3] }, rear: { from: 3.0, rake: 0.7, chamfer: [0.4, 0.45] },
+    pane: { glass: [1.46, 2.45], inset: 0, glassMat: "glass" }, windows: [],
+    upper: { pane: { glass: [3.48, 4.02], inset: 0, glassMat: "glass" }, windows: [], pitch: 1.3 },
+    door: { bottom: 0.32, top: 2.48, leafMat: "band", surround: "band", panes: [[0.45, 2.42]], leaves: 2 },
+    screen: { y0: 0.95, y1: 2.47, half: 1.18, sign: [2.68, 3.2], upper: [3.48, 4.02] },
+    back: { window: [1.3, 2.9, 0.95], lamps: 0.55 },
+    detail: true, displays: false, faces: refined.newRoutemasterFaces, extras: refined.newRoutemaster,
+  };
 }
 
 export const ENVIRO400_PARAMS: readonly ParamSpec[] = [{
@@ -157,18 +178,7 @@ export const ENVIRO400_PARAMS: readonly ParamSpec[] = [{
 }];
 
 export function enviro400Spec(params?: ParamValues): WorldBusSpec {
-  const p = resolveParams(ENVIRO400_PARAMS, params);
-  const stage = p.livery === "stagecoach";
-  return { ...doubleDeck({
-    length: 10.8, height: 4.3,
-    axles: [{ at: 2.5 }, { at: 7.85, drive: true }],
-    doors: [[0.3, 1.45], [4.2, 5.4]],
-    livery: stage ? { body: "#f4f4f1", band: "#15181c", blue: "#1d4f9c", orange: "#f08a1c", red: "#d22630" } : { body: LONDON_RED, band: "#15181c" },
-    ...(stage ? { paint: [
-      [-1, 10.55, 1.01, 2.16, "band"], [-1, 10.55, 2.56, 4.2, "band"],
-      [7.6, 11.8, 0.3, 0.7, "blue"], [8.6, 11.8, 0.7, 0.85, "orange"], [9.4, 11.8, 0.85, 0.98, "red"],
-    ] as const } : {}),
-  }), detail: true, extras: refined.enviro400 };
+  return enviro400Shape(resolveParams(ENVIRO400_PARAMS, params).livery as "londonRed" | "stagecoach");
 }
 
 export const ENVIRO500_PARAMS: readonly ParamSpec[] = [{
@@ -200,26 +210,26 @@ export function enviro200Spec(): WorldBusSpec {
 }
 
 export function leylandNationalSpec(): WorldBusSpec {
-  return { ...highFloor({
+  const base = highFloor({
     length: 11.3, height: 3.05,
     axles: [{ at: 2.35 }, { at: 8.0, drive: true }],
-    doors: [[0.3, 1.45], [4.6, 5.75]],
-    livery: { body: "#c8312a", rub: "#f2f1ea", white: "#f2f1ea" },
-    paint: [[-1, 12.3, 1.3, 1.42, "white"], [-1, 12.3, 0.78, 0.86, "rub"]],
-    // the roof pod at the rear, the National's trademark (its heating unit)
-    roof: [[9.2, 11.1, 0.95, 3.45, "body"]],
-  }), detail: true, extras: refined.leylandNational };
-}
-
-export function o305Spec(): WorldBusSpec {
-  return { ...highFloor({
-    length: 11.0, height: 2.94,
-    axles: [{ at: 2.6 }, { at: 8.2, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [9.05, 10.25]],
-    // ivory with a red skirt and roof edge (the photographs)
-    livery: { body: "#efe6c8", rub: "#4a4a48", red: "#8f1d22" },
-    paint: [[-1, 12, 0.35, 0.86, "red"], [-1, 12, 2.68, 2.94, "red"]],
-  }), finish: { badge: { y: 1.04, r: 0.085, star: true } }, detail: true, extras: refined.o305 };
+    // the single front door of the photographed buses (11351/1R)
+    doors: [[0.47, 1.6]],
+    // National Bus Company poppy red, roof and pod too, with its white band; the seams a darker red, the arches' lips the body's
+    livery: { body: "#c8312a", white: "#f2f1ea", seam: "#8f211c", bumper: "#d9dad5", lens: "#e4e7e8", archTrim: "#a82822", mesh: "#565a5e" },
+    paint: [[-1, 12.3, 1.3, 1.42, "white"]],
+  });
+  return {
+    ...base, belt: 2.5, eave: 2.62, tumble: 0.01, roofEdge: 0.42,
+    front: { from: 1.42, rake: 0.2, chamfer: [0.25, 0.25] }, rear: { from: 1.5, rake: 0.1, chamfer: [0.2, 0.2] },
+    pane: { glass: [1.63, 2.49], inset: 0.02, round: 0.09 },
+    // the driver's window opposite the door, six alike in 1.415 m bays, a narrow one at the tail
+    windows: [[0.47, 1.65], [1.71, 10.2], [10.24, 10.86]], pitch: 1.415,
+    door: { bottom: 0.38, top: 2.5, leafMat: "body", panes: [[0.48, 2.42]], leaves: 2 },
+    screen: { y0: 1.47, y1: 2.52, half: 1.13 }, back: { window: [1.64, 2.48, 0.81], lamps: 0.88 },
+    mirrors: "none", displays: false, detail: true, extras: refined.leylandNational,
+    faces: { front: refined.leylandNationalFront, rear: refined.leylandNationalRear },
+  };
 }
 
 export const O405_PARAMS: readonly ParamSpec[] = [{
@@ -290,14 +300,20 @@ export function setraS515Spec(): WorldBusSpec {
 }
 
 export function skylinerSpec(): WorldBusSpec {
-  return { ...doubleDeck({
+  const s = doubleDeck({
     coach: true, length: 13.8, height: 4.0,
     axles: [{ at: 2.8 }, { at: 9.3, drive: true }, { at: 10.65, dual: false }],
-    doors: [[0.2, 1.2], [6.3, 7.2]],
-    livery: { body: "#f2f2f0", band: "#15181c", skirt: "#5c6166" },
-    paint: [[-1, 14.8, 0.35, 0.62, "skirt"], [-1, 13.5, 1.06, 2.09, "band"], [-1, 13.5, 2.49, 3.8, "band"]],
-    rake: 0.35,
-  }), detail: true, extras: refined.skyliner };
+    doors: [[0.84, 1.74]],
+    livery: { body: "#f2f2f0", archTrim: "#e2e2e0" },
+    paint: [],
+  });
+  // the glazing, the middle door and the mirrors are the design's own (neoplanSkyliner.ts);
+  // front, rear, screen and back shape the distant model
+  return { ...s, detail: true, displays: false, mirrors: "none", belt: 0.9, eave: 3.76, tumble: 0.05, roofEdge: 0.24,
+    front: { from: 2.45, rake: 0.95, chamfer: [0.6, 0.35] }, rear: { from: 2.6, rake: 0.25 },
+    windows: [], upper: { ...s.upper!, windows: [] }, door: SKYLINER_DOOR,
+    screen: { y0: 1.1, y1: 2.35, half: 1.15, upper: [2.58, 3.7] }, back: { window: [2.6, 3.65, 0.8], lamps: 0.9 },
+    faces: SKYLINER_FACES, extras: skyliner };
 }
 
 export function volvo7900eSpec(): WorldBusSpec {
@@ -322,16 +338,7 @@ export function citywideSpec(): WorldBusSpec {
 }
 
 export function exquiCitySpec(): WorldBusSpec {
-  return { ...lowFloor({
-    length: 18.6, height: 3.05,
-    axles: [{ at: 3.3 }, { at: 9.0 }, { at: 15.3, drive: true }],
-    doors: [[0.9, 2.2], [4.8, 6.1], [11.4, 12.7], [16.2, 17.5]],
-    bodies: twoBodies(18.6, 10.4),
-    // Metz Mettis grey and lime (the photographs)
-    livery: { body: "#c9cdd1", skirt: "#8cc63f", band: "#15181c", pod: "#8cc63f" },
-    roof: [[3.0, 8.5, 1.0, 3.4, "pod"], [12.0, 17.0, 1.0, 3.4, "pod"]],
-    rake: 0.55,
-  }), front: { from: 1.0, rake: 0.55, chamfer: [0.95, 0.55] }, detail: true, extras: refined.exquiCity };
+  return exquiCity18(lowFloor({ length: 18.6, height: 3.05, axles: [], doors: [], livery: {}, bodies: twoBodies(18.6, 10.4) }));
 }
 
 export const IKARUS_PARAMS: readonly ParamSpec[] = [{
@@ -339,53 +346,44 @@ export const IKARUS_PARAMS: readonly ParamSpec[] = [{
   values: [{ value: "yellow", title: "Yellow" }, { value: "bkv", title: "BKV blue" }],
 }];
 
-const ikarusLivery = (params?: ParamValues): Record<string, string> =>
-  resolveParams(IKARUS_PARAMS, params).livery === "bkv" ? { body: "#1f5aa6", rub: "#f2f1ea", white: "#f2f1ea" } : { body: "#f2a900", rub: "#3c3c3c", white: "#f2efe4" };
+const ikarusLivery = <T,>(of: { yellow: T; bkv: T }, params?: ParamValues): T => of[resolveParams(IKARUS_PARAMS, params).livery === "bkv" ? "bkv" : "yellow"];
 
 export function ikarus260Spec(params?: ParamValues): WorldBusSpec {
   return { ...highFloor({
     length: 11.0, height: 3.0,
     axles: [{ at: 2.4 }, { at: 7.8, drive: true }],
-    doors: [[0.3, 1.5], [4.3, 5.5], [8.8, 10.0]],
-    livery: ikarusLivery(params),
-    paint: [[-1, 12, 0.78, 0.86, "rub"], [-1, 12, 2.6, 2.87, "white"]],
-  }), detail: true, extras: refined.ikarus260 };
+    doors: [[0.38, 1.72], [4.72, 6.06], [9.4, 10.72]],
+    livery: ikarusLivery(LIVERY_260, params),
+  }), ...ikarus200(3.0, "260", SIDE_260) };
 }
 
 export function ikarus280Spec(params?: ParamValues): WorldBusSpec {
   return { ...highFloor({
-    length: 16.5, height: 3.16,
-    axles: [{ at: 2.4 }, { at: 7.8 }, { at: 13.6, drive: true }],
-    doors: [[0.3, 1.5], [4.3, 5.5], [10.5, 11.7], [14.6, 15.8]],
-    bodies: twoBodies(16.5, 9.75),
-    livery: ikarusLivery(params),
-    paint: [[-1, 17.5, 0.78, 0.86, "rub"], [-1, 17.5, 2.75, 3.03, "white"]],
-  }), detail: true, extras: refined.ikarus280 };
+    length: 16.5, height: 3.06,
+    axles: [{ at: 2.4 }, { at: 7.8 }, { at: 14.0, drive: true }],
+    doors: [[0.38, 1.72], [4.72, 6.06], [10.56, 11.88], [14.88, 16.2]],
+    bodies: [[0, 9.42], [10.42, 16.5]],
+    livery: ikarusLivery(LIVERY_280, params),
+  }), ...ikarus200(3.06, "280", SIDE_280) };
 }
-
-const SKODA_TR = { body: "#efe3c0", rub: "#3c3c3c", red: "#c42a26" };
 
 export function skoda14trSpec(): WorldBusSpec {
   return { ...highFloor({
     length: 11.34, height: 3.05,
     axles: [{ at: 2.6 }, { at: 8.0, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [9.0, 10.2]],
-    livery: SKODA_TR,
-    paint: [[-1, 12.4, 0.35, 0.86, "red"], [-1, 12.4, 2.72, 2.92, "red"]],
-    trolley: 3.8,
-  }), detail: true, extras: refined.skoda14tr };
+    doors: [[0.5, 1.84], [4.77, 6.13], [9.04, 10.38]],
+    livery: LIVERY_SKODA_TR, trolley: 5.5,
+  }), ...skodaTr(11.34, SKODA_14TR) };
 }
 
 export function skoda15trSpec(): WorldBusSpec {
   return { ...highFloor({
     length: 17.4, height: 3.05,
     axles: [{ at: 2.6 }, { at: 8.1 }, { at: 14.2, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [10.8, 12.0], [15.2, 16.4]],
-    bodies: twoBodies(17.4, 9.8),
-    livery: SKODA_TR,
-    paint: [[-1, 18.4, 0.35, 0.86, "red"], [-1, 18.4, 2.72, 2.92, "red"]],
-    trolley: 3.8,
-  }), detail: true, extras: refined.skoda15tr };
+    doors: [[0.5, 1.84], [4.77, 6.13], [10.98, 12.34], [15.1, 16.44]],
+    bodies: [[0, 9.16], [10.84, 17.4]],
+    livery: LIVERY_SKODA_TR, trolley: 11.6,
+  }), ...skodaTr(17.4, SKODA_15TR) };
 }
 
 export function trollinoSpec(): WorldBusSpec {

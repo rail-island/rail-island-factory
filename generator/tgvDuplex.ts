@@ -4,19 +4,19 @@
 // R1 that couples to a power car on its own bogie, the double-deck intermediate
 // trailer, the bar car R4 - or the whole train: `cars` (4 .. 12) vehicles, a
 // power car at each end (the rear one turned) and the articulated trailers
-// between them on Jacobs bogies. `livery` is the 2008 "Carmillon" silver and
-// blue, the original silver and blue of 1996, inOui grey or Ouigo blue.
+// between them on Jacobs bogies. `livery` is the silver and blue with the red SNCF
+// tile ("carmillon"), the same as delivered in 1996, inOui white or Ouigo blue.
 //
 // Modelled from photographs (assets/tgv-duplex/) and the published figures:
 // power car 22.15 m over the couplers, 2.814 m wide, its bogies 14 m apart;
 // end trailer 21.845 m from its coupler to the joint, intermediate trailers
 // 18.70 m joint to joint, 2.896 m wide and 4.32 m high; a ten-car train 200.19
-// m. The bodies are lofted through vertical slices (sliceBody.ts): the power
-// car's nose, its swoosh of paint rising from the beak to the roof and its
-// machine-room panel are paint edges of the slices. See
+// m. The power car's nose is one painted surface (tgvDuplexFace.ts); the bodies
+// behind it are lofted through vertical slices (sliceBody.ts). See
 // docs/models/tgv-duplex.md.
 
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
+import type { Vec3 } from "./meshCore.ts";
 import { Coach } from "./csdCoachParts.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { block, side } from "./vehicleParts.ts";
@@ -25,7 +25,9 @@ import { unitBogie } from "./unitParts.ts";
 import { articulate } from "./tramKit.ts";
 import { openable, plugMove } from "./doors.ts";
 import { lerp, type Pt } from "./sliceLoft.ts";
-import { crownPane, drawShell, edgeRole, sideDecal, sideLettering, sidePane, sidePanel, sliceCabin, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
+import { crownPane, drawShell, edgeRole, sideAt, sideDecal, sideLettering, sidePanel, sliceCabin, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
+import { bodyHalf, type SeriesCabFace } from "./seriesCab.ts";
+import { drawDuplexNose, duplexFace, LINE, NOSE_CHIN, NOSE_FOOT, NOSE_JOIN, NOSE_SILL, NOSE_TUCK, noseFittings, type FlankPen, type NosePaint } from "./tgvDuplexFace.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { bogieParts, fitUnit, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 
@@ -67,21 +69,23 @@ export const DUPLEX_LENGTH: Record<DuplexCar, number> = { powerCar: 22.15, endTr
 export const DUPLEX_COUPLER_GAP = 0.35;
 export const DUPLEX_JOINT_GAP = 0.15;
 /** The power car's bogies, d back from the nose tip: 14 m apart, 3.0 m wheelbase, 920 mm wheels. */
-export const DUPLEX_POWER_BOGIES: [number, number] = [5.2, 19.2];
+export const DUPLEX_POWER_BOGIES: [number, number] = [4.75, 18.75];
 /** The end trailer's own bogie, d back from its coupling plane. */
 export const DUPLEX_END_BOGIE = 3.4;
 export const DUPLEX_WHEELBASE = 3.0;
 const WHEEL_R = 0.46;
 /** Heights: the power car's roof, the trailers' crown. */
-export const DUPLEX_POWER_HEIGHT = 4.05;
+export const DUPLEX_POWER_HEIGHT = 4.1;
 export const DUPLEX_TRAILER_HEIGHT = 4.32;
 /** Half widths: 2.814 m and 2.896 m. */
 const W_POWER = 1.407;
 const W_TRAILER = 1.448;
 const COUPLER_Y = 1.0;
 /** The decks' window bands: sills and heads. */
-const LOWER_WIN: [number, number] = [1.0, 1.68];
-const UPPER_WIN: [number, number] = [2.82, 3.5];
+const LOWER_WIN: [number, number] = [1.35, 1.95];
+const UPPER_WIN: [number, number] = [3.16, 3.78];
+/** The trailers' doorways: sill and head, frame included. */
+const DOOR_Y: [number, number] = [1.05, 2.82];
 /** The trainset number on the power car, as on the photographed Carmillon set. */
 export const DUPLEX_NUMBER = "249";
 
@@ -92,69 +96,101 @@ type TrailerCar = Exclude<DuplexCar, "powerCar">;
 
 interface Livery {
   palette: Record<string, MaterialSpec>;
-  /** The power car's paint: below the swoosh, its machine-room panel, the line along the swoosh, above it. */
-  power: { low: string; panel: string; line: string; high: string };
-  /** The trailers' seven side bands between the paint edges TRAILER_EDGES, bottom up. */
+  /** The power car's nose (tgvDuplexFace.ts). */
+  nose: NosePaint;
+  /** The power car behind it, bottom up: the band over the skirt, the side, the line over it, the shoulder's foot, the roof. */
+  power: { foot: string; side: string; line: string; high: string; roof: string };
+  /** The dark rear of the power car's paint (inOui), with its coloured line. */
+  tail?: { mat: string; line: string };
+  number: string;
+  numberMat: string;
+  /** What is written on the nose's flank between the cab window and the door. */
+  letter: (pen: FlankPen) => void;
+  /** The trailers' paint edges, and the seven bands between them, bottom up. */
+  edges: [number, number, number, number, number, number];
   trailer: [string, string, string, string, string, string, string];
-  /** The trailers' doors, when not painted in the bands. */
-  door?: string;
-  /** Lettering on the power car: the logo and its text, or the Ouigo disc. */
-  logo: "sncf" | "duplex" | "ouigo" | "none";
+  /** The trailers' doors by class; with `slab`, the leaning field of the same colour round the leaf. */
+  door: { 1: string; 2: string };
+  slab: boolean;
+  /** The white TGV on the end trailer's flank by the power car. */
+  tgv: boolean;
+  numeral: string;
 }
 
 const c = (color: string, roughness = 0.4, metallic?: number): MaterialSpec => ({ color, roughness, ...(metallic !== undefined ? { metallic } : {}) });
 
-/** The trailers' paint edges: the lower deck's band, the line under the upper deck, its window band. */
-const TRAILER_EDGES = [0.92, 1.76, 2.45, 2.52, 2.74, 3.58];
+/** The silver and blue the Duplex was delivered in (photographs 240, 249, 206 and the Cize-Bolozon set). */
+const SILVER_BLUE: Omit<Livery, "number" | "letter"> = {
+  palette: {
+    silver: c("#b9bec5", 0.35, 0.3), blue: c("#2747a8"), white: c("#f1f2f1"), panel: c("#262b38", 0.45), roof: c("#b9bdc1", 0.5, 0.2), roofDark: c("#4a4e54", 0.6), skirt: c("#4a4e53", 0.7),
+    logo: c("#d42a36"), slat: c("#dfe2e4", 0.4), mint: c("#62d6ba"), rose: c("#e2476c"), louvreBlue: c("#1b3380", 0.6),
+  },
+  nose: { high: "silver", foot: "skirt", swoosh: { low: "blue", line: "white" }, sill: "louvres" },
+  power: { foot: "white", side: "blue", line: "white", high: "silver", roof: "roof" },
+  numberMat: "white",
+  edges: [1.07, 1.27, 2.4, 2.77, 2.95, 3.72],
+  trailer: ["skirt", "white", "blue", "blue", "white", "silver", "silver"],
+  door: { 1: "rose", 2: "mint" }, slab: true, tgv: true, numeral: "white",
+};
 
 const LIVERIES: Record<DuplexLivery, Livery> = {
-  // the 2008 refit: silver, blue rising from the beak to the roof over a white line, the blue lower deck
-  carmillon: {
-    palette: { silver: c("#c6c9cc", 0.35, 0.3), blue: c("#2a49a8"), navy: c("#1d2b5c"), white: c("#f2f3f4"), roof: c("#a9adb1", 0.6), skirt: c("#3c4046", 0.7), logo: c("#d7262f") },
-    power: { low: "blue", panel: "navy", line: "white", high: "silver" },
-    trailer: ["blue", "blue", "blue", "white", "silver", "navy", "silver"],
-    logo: "sncf",
-  },
-  // 1996: silver with dark blue window bands on both decks, a blue band along the power car
-  original: {
-    palette: { silver: c("#c3c6c9", 0.35, 0.3), blue: c("#24408f"), navy: c("#1f2f66"), white: c("#eef0f1"), roof: c("#a9adb1", 0.6), skirt: c("#3c4046", 0.7), logo: c("#24408f") },
-    power: { low: "silver", panel: "navy", line: "silver", high: "silver" },
-    trailer: ["silver", "navy", "silver", "silver", "silver", "navy", "silver"],
-    logo: "duplex",
-  },
-  // inOui (2017): light grey, the anthracite lower body, a carmine line, carmine doors
+  // the silver and blue with SNCF's red tile of 2005 (its "carmillon")
+  carmillon: { ...SILVER_BLUE, number: DUPLEX_NUMBER, letter: (pen) => pen.tile(3.85, 1.98, 1.15, 0.68) },
+  // as delivered from 1996: the same paint before the red tile, SNCF in plain white
+  original: { ...SILVER_BLUE, number: "201", letter: (pen) => pen.text("SNCF", 3.95, 1.78, 0.32, "white") },
+  // inOui (2017): white, the dark canopy with its carmine edge, the trailers anthracite under a carmine line
   inoui: {
-    palette: { grey: c("#cfd2d5", 0.4), anthracite: c("#4b4f55", 0.5), dark: c("#33363b", 0.5), carmine: c("#b5174a"), roof: c("#b3b7bb", 0.6), skirt: c("#3c4046", 0.7), logo: c("#b5174a") },
-    power: { low: "anthracite", panel: "dark", line: "carmine", high: "grey" },
-    trailer: ["anthracite", "anthracite", "anthracite", "carmine", "grey", "grey", "grey"],
-    door: "carmine",
-    logo: "none",
+    palette: {
+      grey: c("#e9eaea", 0.35), anthracite: c("#4b4f56", 0.35, 0.2), silver: c("#b7bcc2", 0.35, 0.25), canopy: c("#33363c", 0.35, 0.1), carmine: c("#b3123f"), purple: c("#8d1652"), white: c("#f1f2f1"),
+      panel: c("#1f2226", 0.45), roof: c("#6a6f76", 0.5, 0.2), roofDark: c("#5b6066", 0.6), skirt: c("#3f4247", 0.7), logo: c("#c81f45"), lettering2: c("#6b6f75", 0.5), louvreBlue: c("#2f3237", 0.6),
+    },
+    nose: { high: "grey", foot: "skirt", canopy: { mat: "canopy", edge: "carmine", edgeLow: "purple" }, sill: "plate" },
+    power: { foot: "grey", side: "grey", line: "grey", high: "grey", roof: "roof" },
+    tail: { mat: "anthracite", line: "carmine" },
+    number: "286", numberMat: "rubber",
+    letter: (pen) => {
+      const at = (o: number) => 3.7 - pen.s * o;
+      pen.text("TGV", at(-0.5), 2.3, 0.17, "lettering2");
+      pen.text("in", at(-0.52), 1.72, 0.4, "lettering2", 0.055);
+      pen.text("O", at(0.0), 1.58, 0.68, "carmine", 0.075);
+      pen.text("ui", at(0.52), 1.72, 0.4, "carmine", 0.055);
+    },
+    edges: [1.07, 1.21, 2.0, 2.78, 2.88, 3.72],
+    trailer: ["skirt", "white", "anthracite", "anthracite", "carmine", "silver", "silver"],
+    door: { 1: "carmine", 2: "carmine" }, slab: false, tgv: false, numeral: "white",
   },
-  // Ouigo (2013): sky blue, the magenta disc and the white name on the power car, a magenta line
+  // Ouigo (2013): sky blue all over, the dark canopy, the red disc with the white name round the cab window
   ouigo: {
-    palette: { sky: c("#21a6d8", 0.4), navy: c("#26367a", 0.5), magenta: c("#e0115f"), white: c("#f4f6f7"), roof: c("#8fcbe4", 0.6), skirt: c("#26367a", 0.7), logo: c("#e0115f") },
-    power: { low: "sky", panel: "sky", line: "sky", high: "sky" },
-    trailer: ["navy", "sky", "sky", "magenta", "sky", "sky", "white"],
-    door: "magenta",
-    logo: "ouigo",
+    palette: {
+      sky: c("#1fa9dc", 0.4), pale: c("#69c6e8", 0.4), canopy: c("#3a3d43", 0.4, 0.1), magenta: c("#d9184d"), white: c("#f4f6f7"), panel: c("#33363a", 0.45), roof: c("#4fb4dc", 0.5), roofDark: c("#45494f", 0.6),
+      skirt: c("#3c3f45", 0.7), logo: c("#d42a36"), louvreBlue: c("#1b6d92", 0.6),
+    },
+    nose: { high: "sky", foot: "skirt", canopy: { mat: "canopy" }, disc: "magenta", sill: "plate" },
+    power: { foot: "sky", side: "sky", line: "sky", high: "sky", roof: "roof" },
+    number: "761", numberMat: "white",
+    letter: (pen) => pen.text("OUiGO", 4.05, 1.74, 0.58, "white", 0.1),
+    edges: [1.07, 1.27, 2.4, 2.77, 2.95, 3.72],
+    trailer: ["skirt", "sky", "sky", "sky", "sky", "sky", "sky"],
+    door: { 1: "magenta", 2: "magenta" }, slab: false, tgv: false, numeral: "white",
   },
 };
 
 const PALETTE: Record<string, MaterialSpec> = {
   glass: { ...c("#26303a", 0.12, 0.2), glass: true },
-  cabGlass: { ...c("#1b232c", 0.1, 0.25), glass: true },
+  cabGlass: { ...c("#223040", 0.1, 0.25), glass: true },
+  lampCover: c("#7c838b", 0.12, 0.2),
+  screenDark: c("#191c20", 0.35),
   rubber: c("#1c1c1e", 0.9),
-  frame: c("#55595f", 0.5, 0.3),
-  lampBand: c("#2a2f36", 0.2, 0.3),
-  lampWhite: { ...c("#eef0e8", 0.15), lamp: { role: "head" } },
-  lampRed: { ...c("#c8202c", 0.3), lamp: { role: "tail" } },
-  grille: c("#5d6168", 0.6),
-  louvre: c("#2b2f35", 0.7),
+  seam: c("#3a3d42", 0.8),
+  frame: c("#8a8f95", 0.5, 0.3),
+  lampWhite: { ...c("#f4f1e2", 0.15), lamp: { role: "head" } },
+  lampRed: { ...c("#a3202a", 0.3), lamp: { role: "tail" } },
+  grille: c("#4d5157", 0.6),
+  louvre: c("#202327", 0.7),
   under: c("#2a2c2f", 0.85),
   equipment: c("#33363a", 0.8),
   motor: c("#2e3033", 0.8),
   coupler: c("#2a2b2d", 0.6, 0.3),
-  lettering: c("#f4f6f7", 0.5),
   pantograph: c("#5a5d63", 0.6, 0.2),
   carbon: c("#2b2b2b", 0.8),
   insulator: c("#c8c8c0", 0.4),
@@ -166,126 +202,119 @@ const PALETTE: Record<string, MaterialSpec> = {
 /** The power car's body: the nose tip at d = 0, its rear wall 0.35 m ahead of the rear coupling plane. */
 const POWER_BODY = DUPLEX_LENGTH.powerCar - DUPLEX_COUPLER_GAP;
 const POWER_S = 3.35;
-/** The crown: the beak, the bonnet to the windscreen's foot, the windscreen and the cab roof. */
-const POWER_C: Pt[] = [[0, 1.42], [0.12, 1.6], [0.4, 1.8], [1.0, 1.98], [2.0, 2.22], [2.6, 2.38], [3.5, 2.98], [4.3, 3.5], [5.0, 3.8], [5.8, 3.98], [6.6, DUPLEX_POWER_HEIGHT]];
-/** The shoulder under it. */
-const POWER_SH: Pt[] = [[0, 1.32], [0.25, 1.5], [0.8, 1.72], [2.6, 2.2], [4.3, 2.95], [5.8, 3.3], [6.6, POWER_S]];
-/** The belly and the skirt's top: the beak's lower half rounds under. */
-const POWER_Y: Pt[] = [[0, 1.08], [0.3, 1.02], [1.0, 1.0]];
-const POWER_A: Pt[] = [[0, 0.82], [0.3, 0.64], [1.0, 0.62]];
-/** The bottom: the spoiler under the beak, the openings over the bogies. */
+/** The white shoulder behind the cab ends where the roof's louvres begin. */
+const ROOF_FROM = 6.45;
+/** The machine room's dark panel, the blue round it, the louvres along both shoulders, the roof's slots (d, y). */
+const PANEL: [number, number] = [6.42, 21.35];
+const PANEL_Y: [number, number] = [1.8, 2.66];
+const LOUVRES: [number, number] = [6.55, 14.65];
+/** Where the inOui white ends and the anthracite begins, over and under the panel. */
+const TAIL_D: [number, number] = [17.0, 14.8];
+/** The slant of those two ends: over this length they are laid on, behind it they are the shell's own paint. */
+const TAIL_SLANT = 0.5;
+
+/** The bottom behind the nose: the openings over the bogies, the deep skirt between them. */
 function powerBottom(): Pt[] {
   const reach = DUPLEX_WHEELBASE / 2 + WHEEL_R + 0.29;
   const [b1, b2] = DUPLEX_POWER_BOGIES;
-  return [[0, 0.74], [0.08, 0.5], [0.3, 0.36], [b1 - reach - 0.1, 0.36], [b1 - reach, 1.0], [b1 + reach, 1.0], [b1 + reach + 0.1, 0.36], [b2 - reach - 0.1, 0.36], [b2 - reach, 1.0], [b2 + reach, 1.0], [b2 + reach + 0.1, 0.36], [POWER_BODY, 0.36]];
+  return [[NOSE_JOIN, NOSE_SILL], [b1 + reach, NOSE_SILL], [b1 + reach + 0.3, 0.36], [b2 - reach - 0.3, 0.36], [b2 - reach, NOSE_SILL], [b2 + reach, NOSE_SILL], [b2 + reach + 0.1, 0.36], [POWER_BODY, 0.36]];
 }
-/** The swoosh's upper edge: low on the beak, rising behind the cab to the roof. */
-const SWOOSH: Pt[] = [[0, 1.2], [2.5, 1.36], [5.5, 2.0], [8.5, 3.05], [9.6, POWER_S + 0.1]];
-/** The machine room's dark panel on the side. */
-const PANEL: [number, number] = [9.8, 20.9];
-const PANEL_Y: [number, number] = [2.15, 3.05];
 
 function powerProfile(): SliceBody {
   const B = powerBottom();
-  const w = (d: number) => Math.max(0.03, W_POWER * Math.sqrt(Math.max(0, 1 - (1 - Math.min(d + 0.06, 3.8) / 3.8) ** 2)));
-  const Y = (d: number) => lerp(POWER_Y, d);
-  const keys = [0, 0.04, 0.12, 0.25, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6, 2.0, 2.3, 2.6, 2.9, 3.2, 3.5, 3.9, 4.3, 4.65, 5.0, 5.4, 5.8, 6.2, 6.6, 7.2, 8.0, 8.5, 9.0, 9.6, PANEL[0] - 0.01, PANEL[0], PANEL[1], PANEL[1] + 0.01];
   return {
     length: POWER_BODY,
     B: (d) => lerp(B, d),
-    wl: (d) => 0.84 * w(d),
-    A: (d) => Math.max(lerp(POWER_A, d), lerp(B, d)),
-    wa: (d) => 0.93 * w(d),
-    Y: (d) => Math.max(Y(d), lerp(B, d) + 0.1),
-    w,
-    S: (d) => lerp(POWER_SH, d),
-    C: (d) => lerp(POWER_C, d),
-    // the panel's edges collapse onto the belly ahead of it; the swoosh's two edges (its line) clamp to the shoulder behind the cab
-    edges: (d) => {
-      const panel = d >= PANEL[0] && d <= PANEL[1];
-      const hi = lerp(SWOOSH, d);
-      return [panel ? PANEL_Y[0] : Y(d), panel ? PANEL_Y[1] : Y(d), hi - 0.1, hi];
-    },
-    lean: 0.97,
+    // the skirt leans in; over the bogies the foot is the full side, as the nose ends on it
+    wl: (d) => (0.92 + (0.06 * (lerp(B, d) - 0.36)) / (NOSE_SILL - 0.36)) * W_POWER,
+    A: () => 1.06,
+    wa: () => 0.985 * W_POWER,
+    Y: () => 1.25,
+    w: () => W_POWER,
+    S: () => POWER_S,
+    C: () => DUPLEX_POWER_HEIGHT,
+    edges: () => [2.75, 2.75 + LINE],
+    lean: 0.965,
     arc: 9,
-    stations: [...new Set([...keys, ...B.map(([d]) => d), POWER_BODY])].sort((a, b) => a - b),
+    arcPower: 2.8,
+    stations: [...new Set([...B.map(([d]) => d), ROOF_FROM, ...TAIL_D.map((d) => d + TAIL_SLANT)])].sort((a, b) => a - b),
   };
 }
 
 function powerMat(L: Livery, b: SliceBody, d: number, k: number): string {
   const r = edgeRole(b, k);
   const P = L.power;
-  if (r.kind === "bottom") return d < 0.3 ? "skirt" : "under";
+  if (r.kind === "bottom") return "under";
   if (r.kind === "skirt") return "skirt";
-  if (r.kind === "lower") return P.low;
-  if (r.kind === "side") return [P.low, P.panel, P.low, P.line, P.high][r.seg!]!;
-  return d < 6.6 ? P.high : "roof";
+  const dark = L.tail && d > TAIL_D[r.kind === "side" && r.seg! > 0 ? 0 : 1] + TAIL_SLANT ? L.tail.mat : undefined;
+  if (r.kind === "lower") return dark ?? P.foot;
+  if (r.kind === "side") return dark ?? [P.side, P.line, P.high][r.seg!]!;
+  return d < ROOF_FROM ? P.high : P.roof;
 }
 
 function powerBands(L: Livery, b: SliceBody, d: number): Array<[number, number, string]> {
-  const e = b.edges(d).map((y) => Math.min(b.S(d), Math.max(b.Y(d), y)));
-  const P = L.power;
-  const out: Array<[number, number, string]> = [[b.B(d), b.A(d), "skirt"], [b.A(d), e[0]!, P.low], [e[0]!, e[1]!, P.panel], [e[1]!, e[2]!, P.low], [e[2]!, e[3]!, P.line], [e[3]!, b.S(d), P.high], [b.S(d), b.C(d), "roof"]];
+  const [e0, e1] = b.edges(d) as [number, number];
+  const T = L.tail && d > TAIL_D[0] ? L.tail.mat : undefined;
+  const P = T ? { ...L.power, foot: T, side: T, line: T, high: T } : L.power;
+  const out: Array<[number, number, string]> = [[b.B(d), b.A(d), "skirt"], [b.A(d), b.Y(d), P.foot], [b.Y(d), e0, P.side], [e0, e1, P.line], [e1, b.S(d), P.high], [b.S(d), b.C(d), P.roof]];
   return out.filter(([y0, y1]) => y1 - y0 > 1e-6);
 }
 
 /** The pantographs, d back from the nose: the front one folded, the rear one raised. */
-export const DUPLEX_PANTOGRAPHS: [number, number] = [15.9, 19.4];
+export const DUPLEX_PANTOGRAPHS: [number, number] = [16.3, 20.1];
 
-function drawPowerCar(coach: Coach, L: Livery, X: (d: number) => number): void {
+/** One face a livery, so that its painted skin is worked out once (seriesCab.ts). */
+const FACES = Object.fromEntries((Object.keys(LIVERIES) as DuplexLivery[]).map((k) => [k, duplexFace(LIVERIES[k].nose, noseFittings(LIVERIES[k].nose, LIVERIES[k].number, LIVERIES[k].numberMat, LIVERIES[k].letter))])) as Record<DuplexLivery, SeriesCabFace>;
+
+/** A polygon on the flat side, as a decal (convex, (d, y) corners). */
+const sidePoly = (m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, mat: string, pts: readonly Pt[], proud: number): void =>
+  sideDecal(m, b, X, s, mat, pts.slice(1, -1).flatMap((_, i): Pt[] => [pts[0]!, pts[i + 1]!, pts[i + 2]!]), proud);
+
+function drawPowerCar(coach: Coach, livery: DuplexLivery, X: (d: number) => number): void {
+  const L = LIVERIES[livery];
   const m = coach.m;
   const b = powerProfile();
+  m.scope("nose", () => {
+    drawDuplexNose(m, FACES[livery], L.nose, X(0), [...NOSE_TUCK, ...bodyHalf(b, NOSE_JOIN)]);
+    m.scope("spoiler", () => spoiler(m, X));
+  });
   m.scope("body", () => {
     m.scope("shell", () => drawShell(m, b, X, (d, k) => powerMat(L, b, d, k), (d) => powerBands(L, b, d)));
     for (const s of [1, -1])
       m.scope(s > 0 ? "right side" : "left side", () => {
-        m.scope("cab door", () => {
-          const [a, q, y0, y1] = [5.75, 6.45, 1.15, 3.05];
-          sidePanel(m, b, X, s, "rubber", a, q, y0, y1, 0.004, 0.03);
-          // the leaf in the paint around it
-          for (const [lo, hi, mat] of powerBands(L, b, (a + q) / 2)) {
-            const [p0, p1] = [Math.max(lo, y0 + 0.03), Math.min(hi, y1 - 0.03)];
-            if (p1 - p0 > 1e-6 && mat !== "roof" && mat !== "skirt") sidePanel(m, b, X, s, mat, a + 0.03, q - 0.03, p0, p1, 0.008, 0.003);
-          }
-          sidePanel(m, b, X, s, "cabGlass", 5.88, 6.32, 2.45, 2.92, 0.012, 0.003);
+        const T = L.tail;
+        if (T)
+          m.scope("dark rear", () => {
+            const [hi, lo] = TAIL_D;
+            sidePoly(m, b, X, s, T.mat, [[PANEL[0], 1.7], [lo + TAIL_SLANT, 1.7], [lo + TAIL_SLANT, 2.75], [PANEL[0], 2.75]], 0.004);
+            sidePoly(m, b, X, s, T.mat, [[PANEL[0], 2.75], [hi + TAIL_SLANT, 2.75], [hi + TAIL_SLANT, 2.92], [PANEL[0], 2.92]], 0.004);
+            sidePoly(m, b, X, s, T.mat, [[lo, 1.26], [lo + TAIL_SLANT, 1.26], [lo + TAIL_SLANT, 1.7], [lo + 0.3, 1.7]], 0.004);
+            sidePoly(m, b, X, s, T.mat, [[hi, 2.92], [hi + TAIL_SLANT, 2.92], [hi + TAIL_SLANT, POWER_S - 0.01], [hi + 0.3, POWER_S - 0.01]], 0.004);
+            sidePanel(m, b, X, s, T.line, TAIL_D[0] + 0.08, POWER_BODY, 2.98, 3.08, 0.009, 0.003);
+          });
+        if (L.nose.disc) m.scope("pale ellipse", () => sidePoly(m, b, X, s, "pale", ring(20, 8.9, 2.28, 1.0, 1.0), 0.004));
+        m.scope("machine room panel", () => {
+          sidePanel(m, b, X, s, "panel", ...PANEL, ...PANEL_Y, 0.014, 0.004);
+          for (const [y0, y1] of [[PANEL_Y[0] - 0.03, PANEL_Y[0]], [PANEL_Y[1], PANEL_Y[1] + 0.03]] as const) sidePanel(m, b, X, s, "seam", ...PANEL, y0, y1, 0.014, 0.004);
         });
-        m.scope("running number", () => sideLettering(m, b, X, s, DUPLEX_NUMBER, 7.0, 1.42, 0.22, "lettering"));
-        m.scope("logo", () => powerLogo(m, L, b, X, s));
-        m.scope("machine room grilles", () => {
-          for (let i = 0; i < 4; i++) {
-            const d0 = 10.6 + i * 2.6;
-            sidePanel(m, b, X, s, "louvre", d0, d0 + 1.9, 3.12, 3.3, 0.004, 0.02);
-          }
+        m.scope("shoulder seam", () => sidePanel(m, b, X, s, "seam", NOSE_JOIN + 0.05, POWER_BODY - 0.05, 3.325, 3.345, 0.009, 0.003));
+        m.scope("shoulder louvres", () => {
+          const z: [number, number] = [1.17, 1.355];
+          crownPane(m, b, X, s, "louvre", LOUVRES, z, 0.0025);
+          const step = (LOUVRES[1] - LOUVRES[0]) / 8;
+          for (let i = 0; i <= 8; i++) crownPane(m, b, X, s, "frame", [LOUVRES[0] + i * step - 0.035, LOUVRES[0] + i * step + 0.035], z, 0.005);
+          // the slot behind them, and the notch by the rear pantograph
+          crownPane(m, b, X, s, "louvre", [14.85, 16.75], [1.185, 1.27], 0.004);
+          crownPane(m, b, X, s, "louvre", [18.35, 19.65], [1.12, 1.27], 0.004);
         });
       });
-  });
-  m.scope("nose", () => {
-    for (const s of [1, -1])
-      m.scope(s > 0 ? "right lamps" : "left lamps", () => {
-        sidePane(m, b, X, s, "lampBand", [0.1, 1.25], [1.5, 1.76], 0.006);
-        sidePane(m, b, X, s, "lampWhite", [0.82, 1.18], [1.55, 1.71], 0.012, 3, 1);
-        sidePane(m, b, X, s, "lampRed", [0.58, 0.74], [1.56, 1.7], 0.012, 2, 1);
-        sidePane(m, b, X, s, "grille", [0.14, 0.48], [1.54, 1.72], 0.012, 3, 1);
-      });
-    m.scope("windscreen", () => {
-      for (const s of [1, -1]) {
-        crownPane(m, b, X, s, "rubber", [2.55, 4.42], [0, 1.12], 0.006);
-        crownPane(m, b, X, s, "cabGlass", [2.75, 4.3], [0, 1.04], 0.012);
-        // the louvred sill under the windscreen
-        crownPane(m, b, X, s, "louvre", [2.38, 2.55], [0, 1.1], 0.01, 1, 3);
-      }
-    });
-    m.scope("cab side windows", () => {
-      for (const s of [1, -1]) {
-        crownPane(m, b, X, s, "rubber", [4.55, 5.55], [1.18, 1.4], 0.006, 3, 2);
-        crownPane(m, b, X, s, "cabGlass", [4.62, 5.48], [1.22, 1.37], 0.012, 3, 2);
-      }
-    });
   });
   m.scope("roof equipment", () => {
-    // the machine room's roof grilles along both shoulders
-    m.scope("roof grilles", () => {
-      for (const s of [1, -1]) for (let i = 0; i < 6; i++) crownPane(m, b, X, s, "louvre", [7.0 + i * 1.45, 8.25 + i * 1.45], [0.95, 1.3], 0.008, 2, 2);
+    m.scope("roof well", () => {
+      for (const s of [1, -1]) crownPane(m, b, X, s, "equipment", [15.0, 21.5], [0, 0.72], 0.012);
+      // the breaker between the pantographs, on its insulators, and the lead to it
+      block(m, "equipment", X(18.75), X(18.05), DUPLEX_POWER_HEIGHT, DUPLEX_POWER_HEIGHT + 0.2, -0.3, 0.3);
+      m.rod("insulator", [X(18.9), DUPLEX_POWER_HEIGHT + 0.12, -0.45], [X(17.2), DUPLEX_POWER_HEIGHT + 0.12, -0.45], 0.03, 6);
     });
     m.scope("pantographs", () => {
       const roof = DUPLEX_POWER_HEIGHT - 0.03;
@@ -296,37 +325,40 @@ function drawPowerCar(coach: Coach, L: Livery, X: (d: number) => number): void {
     const wall = POWER_BODY;
     m.scope("end plate", () => {
       const [a, q] = [X(wall), X(wall) - 0.012 * Math.sign(X(0) - X(1))].sort((u, v) => u - v) as [number, number];
-      block(m, "rubber", a, q, 1.2, 3.0, -0.4, 0.4);
+      // the black sealing ring round the end, and the door in it
+      block(m, "rubber", a, q, 1.15, 3.25, -1.2, 1.2);
+    });
+    m.scope("end door", () => {
+      const e = Math.sign(X(0) - X(1));
+      block(m, "roofDark", ...([X(wall) - e * 0.028, X(wall) - e * 0.004].sort((u, v) => u - v) as [number, number]), 1.25, 3.05, -0.38, 0.38);
     });
     m.scope("coupler", () => centreCoupler(m, -Math.sign(X(0) - X(1)), X(wall - 0.9), X(DUPLEX_LENGTH.powerCar), COUPLER_Y));
   });
   m.scope("running gear", () => {
-    DUPLEX_POWER_BOGIES.forEach((d, i) => m.scope(`bogie ${i + 1}`, () => unitBogie(coach, X(d), { wb: DUPLEX_WHEELBASE, r: WHEEL_R, motor: true, top: 1.0, frame: 1.0, overhang: 0.55 })));
-    m.scope("transformer", () => block(m, "equipment", ...([X(15.2), X(8.8)].sort((u, v) => u - v) as [number, number]), 0.42, 1.0, -1.1, 1.1));
+    DUPLEX_POWER_BOGIES.forEach((d, i) => m.scope(`bogie ${i + 1}`, () => unitBogie(coach, X(d), { wb: DUPLEX_WHEELBASE, r: WHEEL_R, motor: true, top: 0.96, frame: 1.0, overhang: 0.5 })));
+    m.scope("transformer", () => block(m, "equipment", ...([X(15.2), X(8.8)].sort((u, v) => u - v) as [number, number]), 0.3, 0.42, -1.1, 1.1));
   });
 }
 
-/** The power car's lettering: the SNCF logo, DUPLEX, or the Ouigo disc. */
-function powerLogo(m: MeshBuilder, L: Livery, b: SliceBody, X: (d: number) => number, s: number): void {
-  if (L.logo === "sncf") {
-    // the red rounded square, its white letters
-    const tris: Pt[] = [];
-    const [d0, d1, y0, y1] = [7.75, 8.55, 2.0, 2.62];
-    tris.push([d0, y0], [d1, y0], [d1, y1], [d0, y0], [d1, y1], [d0, y1]);
-    sideDecal(m, b, X, s, "logo", tris, 0.005);
-    sideLettering(m, b, X, s, "SNCF", (d0 + d1) / 2, 2.2, 0.17, "lettering", 0.009);
-  } else if (L.logo === "duplex") sideLettering(m, b, X, s, "DUPLEX", 15.4, 2.42, 0.36, "lettering", 0.006);
-  else if (L.logo === "ouigo") {
-    const [dc, yc, r] = [14.6, 2.15, 1.18];
-    const tris: Pt[] = [];
-    const n = 24;
-    for (let i = 0; i < n; i++) {
-      const [a, q] = [(2 * Math.PI * i) / n, (2 * Math.PI * (i + 1)) / n];
-      tris.push([dc, yc], [dc + r * Math.cos(a), yc + r * Math.sin(a)], [dc + r * Math.cos(q), yc + r * Math.sin(q)]);
-    }
-    sideDecal(m, b, X, s, "logo", tris, 0.005);
-    sideLettering(m, b, X, s, "OUIGO", dc, yc - 0.2, 0.42, "lettering", 0.009);
-  }
+/** Points of an ellipse about (d, y). */
+const ring = (n: number, d: number, y: number, rd: number, ry: number): Pt[] => Array.from({ length: n }, (_, i): Pt => [d + rd * Math.cos((2 * Math.PI * i) / n), y + ry * Math.sin((2 * Math.PI * i) / n)]);
+
+/** The spoiler under the beak: set back behind the hatch, round in plan, its foot flaring forward; back to the wheels. */
+function spoiler(m: MeshBuilder, X: (d: number) => number): void {
+  const e = Math.sign(X(0) - X(1));
+  const plan = (tip: number, hw: number): Array<[number, number]> => {
+    const half = Array.from({ length: 8 }, (_, i): [number, number] => {
+      const a = (i / 7) * (Math.PI / 2);
+      return [tip + (NOSE_CHIN - 0.5 - tip) * (1 - Math.cos(a)), hw * Math.sin(a)];
+    });
+    const pts = [[NOSE_CHIN, -hw], ...half.slice(1).reverse().map(([d, z]) => [d, -z]), ...half, [NOSE_CHIN, hw]] as Array<[number, number]>;
+    return pts.map(([d, z]): [number, number] => [X(d), z]);
+  };
+  const order = (p: Array<[number, number]>) => (e > 0 ? p.slice().reverse() : p);
+  const top = NOSE_FOOT + 0.03;
+  m.loft("skirt", order(plan(0.4, 1.02)), 0.24, order(plan(0.38, 1.02)), 0.32, false);
+  m.loft("skirt", order(plan(0.38, 1.02)), 0.32, order(plan(0.5, 0.99)), top, true);
+  m.cap("skirt", order(plan(0.4, 1.02)), 0.24, false);
 }
 
 // --- the trailers -----------------------------------------------------------------------------
@@ -357,7 +389,10 @@ export function trailerFrame(car: TrailerCar, inTrain: boolean): TrailerFrame {
   return { car, d0, d1, bogies, front: end || !inTrain ? "coupler" : "joint", rear: inTrain ? "joint" : "coupler" };
 }
 
-function trailerProfile(f: TrailerFrame): SliceBody {
+/** The trailers' shoulder: the side's top over the upper deck's windows. */
+const TRAILER_S = 3.8;
+
+function trailerProfile(f: TrailerFrame, edges: readonly number[]): SliceBody {
   const reach = DUPLEX_WHEELBASE / 2 + WHEEL_R + 0.24;
   const low = 0.3;
   // the bottom: 0.3 m over the rail between the bogies, 1.0 m over each, with short ramps
@@ -371,24 +406,24 @@ function trailerProfile(f: TrailerFrame): SliceBody {
   B.sort((a, b) => a[0] - b[0]);
   const bottom = (d: number) => lerp(B, d);
   const end = f.car === "endTrailer";
-  // the end trailer's roof fairs down toward the lower power car
-  const C: Pt = [f.d0, end ? 4.06 : DUPLEX_TRAILER_HEIGHT];
-  const crown = (d: number) => (end ? lerp([C, [f.d0 + 1.4, DUPLEX_TRAILER_HEIGHT]], d) : DUPLEX_TRAILER_HEIGHT);
-  const shoulder = () => 3.74;
-  const keys = end ? [f.d0 + 0.35, f.d0 + 0.7, f.d0 + 1.05, f.d0 + 1.4] : [];
+  // the end trailer's roof climbs from the lower power car's over the first 2.1 m
+  const crown = (d: number) => (end ? lerp([[f.d0, 4.1], [f.d0 + 2.1, DUPLEX_TRAILER_HEIGHT]], d) : DUPLEX_TRAILER_HEIGHT);
+  const keys = end ? [f.d0 + 0.7, f.d0 + 1.4, f.d0 + 2.1] : [];
   return {
     length: f.d1,
     B: bottom,
-    wl: () => 0.9 * W_TRAILER,
-    A: (d) => Math.max(0.42, bottom(d)),
-    wa: () => 0.96 * W_TRAILER,
-    Y: (d) => Math.max(0.75, bottom(d) + 0.12),
+    // the skirt leans in under the white line, from one height all along the car
+    wl: () => 0.92 * W_TRAILER,
+    A: () => 1.0,
+    wa: () => 0.99 * W_TRAILER,
+    Y: () => 1.03,
     w: () => W_TRAILER,
-    S: shoulder,
+    S: () => TRAILER_S,
     C: crown,
-    edges: () => TRAILER_EDGES,
-    lean: 0.985,
+    edges: () => [...edges],
+    lean: 0.975,
     arc: 9,
+    arcPower: 2.6,
     stations: [...new Set([...B.map(([d]) => d), ...keys])].sort((a, b) => a - b),
   };
 }
@@ -399,91 +434,115 @@ function trailerMat(L: Livery, b: SliceBody, k: number): string {
   if (r.kind === "skirt") return "skirt";
   if (r.kind === "lower") return L.trailer[0];
   if (r.kind === "side") return L.trailer[r.seg!]!;
-  return "roof";
+  return k < 4 + b.edges(0).length + 3 ? L.trailer[6] : "roofDark";
 }
 
 function trailerBands(L: Livery, b: SliceBody, d: number): Array<[number, number, string]> {
-  const ys = [b.A(d), ...TRAILER_EDGES.map((y) => Math.min(b.S(d), Math.max(b.Y(d), y))), b.S(d)];
+  const ys = [b.A(d), ...L.edges.map((y) => Math.min(b.S(d), Math.max(b.Y(d), y))), b.S(d)];
   const out: Array<[number, number, string]> = [[b.B(d), b.A(d), "skirt"]];
   L.trailer.forEach((mat, i) => out.push([ys[i]!, ys[i + 1]!, mat]));
-  out.push([b.S(d), b.C(d), "roof"]);
+  out.push([b.S(d), b.C(d), "roofDark"]);
   return out.filter(([y0, y1]) => y1 - y0 > 1e-6);
 }
 
 /** A side opening (d0, d1). */
 type Span = [number, number];
 interface TrailerLayout {
-  /** The door, near the +X end over the bogie. */
-  door: Span;
+  /** The door, four metres ahead of the rear joint (the bar car has none). */
+  door?: Span;
   lower: Span[];
   upper: Span[];
-  /** The class numeral beside the door. */
-  numeral?: string;
+  /** Panes of their own heights: the stairs' and vestibules' small windows. */
+  small: Array<[Span, [number, number]]>;
+  /** The air intakes: [d, y] fields, the upper ones pale, the lower ones dark. */
+  intakes: Array<[Span, [number, number]]>;
 }
 
-const row = (n: number, centre: number, step: number, width: number): Span[] =>
-  Array.from({ length: n }, (_, i) => {
-    const x = centre + (i - (n - 1) / 2) * step;
-    return [x - width / 2, x + width / 2];
-  });
+const row = (n: number, first: number, step: number, width: number): Span[] => Array.from({ length: n }, (_, i) => [first + i * step, first + i * step + width]);
 
-/** The trailers' sides: the door over the +X bogie, the lower deck's windows between the bogies, the upper deck's along the car. */
-function trailerLayout(car: TrailerCar): TrailerLayout {
+/**
+ * The trailers' sides as measured on the Cize-Bolozon photograph (13.96 px/m), d from the joint toward the
+ * nearer power car: the upper deck's windows 1.92 m apart over the lower deck's, the door behind them.
+ * A first class intermediate trailer has a narrow window more behind its row.
+ */
+function trailerLayout(car: TrailerCar, cls: 1 | 2): TrailerLayout {
+  const tall: [number, number] = [3.12, 3.76];
   switch (car) {
     case "endTrailer":
-      // first class: fewer, wider-spaced seats
-      return { door: [1.05, 1.95], lower: row(6, 12.7, 1.95, 1.3), upper: row(10, 12.4, 1.7, 1.3), numeral: "1" };
+      return { door: [17.5, 18.45], lower: row(5, 7.07, 1.92, 1.46), upper: row(7, 3.25, 1.92, 1.46), small: [[[20.35, 20.85], tall]], intakes: [[[2.2, 2.65], [3.0, 3.5]], [[4.2, 5.0], [1.42, 2.2]]] };
     case "trailer":
-      return { door: [0.85, 1.75], lower: row(6, 9.6, 1.8, 1.3), upper: row(9, 10.35, 1.62, 1.26), numeral: "2" };
+      return {
+        door: [14.1, 15.05], lower: row(5, 3.25, 1.92, 1.46), upper: row(5, 3.25, 1.92, 1.46),
+        small: [[[2.2, 2.85], tall], [[16.9, 17.35], tall], ...(cls === 1 ? [[[12.8, 13.3], tall] as [Span, [number, number]]] : [])],
+        intakes: [[[1.15, 1.75], [3.15, 3.7]], [[1.0, 1.85], [1.42, 2.2]]],
+      };
     case "bar":
-      // the bar on the upper deck's wide windows; the lower deck's kitchen and stores have few
-      return { door: [0.85, 1.75], lower: row(2, 12.4, 2.6, 1.3), upper: row(4, 10.4, 3.2, 2.3) };
+      return { lower: [[3.2, 5.1], [8.2, 10.0], [13.4, 15.2]], upper: row(5, 1.15, 1.97, 1.46), small: [[[12.35, 12.85], [3.12, 3.4]], [[14.75, 15.25], tall], [[16.75, 17.3], tall]], intakes: [] };
   }
 }
 
-function drawTrailer(coach: Coach, L: Livery, f: TrailerFrame, X: (d: number) => number, gangway: boolean): void {
+/** The class a lone trailer carries: the end trailer first, the others second. */
+const lineClass = (car: DuplexCar): 1 | 2 => (car === "endTrailer" ? 1 : 2);
+
+function drawTrailer(coach: Coach, L: Livery, f: TrailerFrame, X: (d: number) => number, gangway: boolean, cls: 1 | 2): void {
   const m = coach.m;
-  const b = trailerProfile(f);
-  const lay = trailerLayout(f.car as TrailerCar);
+  const b = trailerProfile(f, L.edges);
+  const lay = trailerLayout(f.car as TrailerCar, cls);
   const e = Math.sign(X(0) - X(1));
+  const [y0, y1] = DOOR_Y;
   // the doors' leaf boxes: the shell is cut open over them (2 mm beyond, under the
   // frame), the car's cabin behind, so an open door shows the interior (doors.ts)
-  const [da, dq] = lay.door;
-  const leaves: SliceDoorway[] = [1, -1].map((s) => ({ s, d0: da + 0.03, d1: dq - 0.03, y0: 1.13, y1: 3.19 }));
+  const leaves: SliceDoorway[] = lay.door ? [1, -1].map((s) => ({ s, d0: lay.door![0] + 0.03, d1: lay.door![1] - 0.03, y0: y0 + 0.03, y1: y1 - 0.03 })) : [];
   m.scope("body", () => {
     m.scope("shell", () => drawShell(m, b, X, (_d, k) => trailerMat(L, b, k), (d) => trailerBands(L, b, d), leaves.map((o) => ({ ...o, d0: o.d0 - 0.002, d1: o.d1 + 0.002, y0: o.y0 - 0.002, y1: o.y1 + 0.002 }))));
     for (const s of [1, -1])
       m.scope(s > 0 ? "right side" : "left side", () => {
-        m.scope("door", () => {
-          const [a, q] = lay.door;
-          // the frame round the doorway
-          m.scope("frame", () => {
-            sidePanel(m, b, X, s, "rubber", a, a + 0.03, 1.1, 3.22, 0.004, 0.03);
-            sidePanel(m, b, X, s, "rubber", q - 0.03, q, 1.1, 3.22, 0.004, 0.03);
-            sidePanel(m, b, X, s, "rubber", a + 0.03, q - 0.03, 1.1, 1.13, 0.004, 0.03);
-            sidePanel(m, b, X, s, "rubber", a + 0.03, q - 0.03, 3.19, 3.22, 0.004, 0.03);
+        const door = lay.door;
+        const paint = L.door[cls];
+        if (door)
+          m.scope("door", () => {
+            const [a, q] = door;
+            // the leaning field of the class colour round the leaf, its head to the viewer's right
+            if (L.slab)
+              m.scope("class field", () => {
+                const [lo, hi, k] = [L.edges[1] + 0.005, L.edges[3] - 0.005, s * 0.32];
+                sidePoly(m, b, X, s, paint, [[a - 0.72 + k, lo], [a, lo], [a, hi], [a - 0.72 - k, hi]], 0.004);
+                sidePoly(m, b, X, s, paint, [[q, lo], [q + 0.72 + k, lo], [q + 0.72 - k, hi], [q, hi]], 0.004);
+              });
+            m.scope("frame", () => {
+              // its inner edge 4 mm under the leaf's
+              const [mat, w] = [L.slab ? "rubber" : L.numeral, 0.034];
+              sidePanel(m, b, X, s, mat, a, a + w, y0, y1, 0.004, 0.03);
+              sidePanel(m, b, X, s, mat, q - w, q, y0, y1, 0.004, 0.03);
+              sidePanel(m, b, X, s, mat, a + w, q - w, y0, y0 + w, 0.004, 0.03);
+              sidePanel(m, b, X, s, mat, a + w, q - w, y1 - w, y1, 0.004, 0.03);
+            });
+            // the leaf and its narrow window: one plug leaf sliding toward the car's middle (doors.ts)
+            const dx = X(a + ((a + q) / 2 < b.length / 2 ? 1 : -1) * (q - a)) - X(a);
+            openable(m, (mm, o) =>
+              mm.moved(plugMove(o, s, dx), () => {
+                sidePanel(mm, b, X, s, paint, a + 0.03, q - 0.03, y0 + 0.03, y1 - 0.03, 0.008, 0.006);
+                sidePanel(mm, b, X, s, "glass", (a + q) / 2 - 0.15, (a + q) / 2 + 0.15, 1.45, 2.3, 0.012, 0.003);
+              }),
+            );
+            // the destination display beside the door's head
+            m.scope("destination display", () => sidePanel(m, b, X, s, "screenDark", a - 0.62, a - 0.08, 2.45, 2.7, 0.014, 0.004));
           });
-          // the leaf and its window: one plug leaf sliding toward the car's middle (doors.ts)
-          const dx = X(a + ((a + q) / 2 < b.length / 2 ? 1 : -1) * (q - a)) - X(a);
-          openable(m, (mm, o) =>
-            mm.moved(plugMove(o, s, dx), () => {
-              if (L.door) sidePanel(mm, b, X, s, L.door, a + 0.03, q - 0.03, 1.13, 3.19, 0.008, 0.003);
-              else
-                for (const [y0, y1, mat] of trailerBands(L, b, (a + q) / 2)) {
-                  const [lo, hi] = [Math.max(y0, 1.13), Math.min(y1, 3.19)];
-                  if (hi - lo > 1e-6 && mat !== "roof" && mat !== "skirt") sidePanel(mm, b, X, s, mat, a + 0.03, q - 0.03, lo, hi, 0.008, 0.003);
-                }
-              sidePanel(mm, b, X, s, "glass", a + 0.18, q - 0.18, 2.2, 2.95, 0.012, 0.003);
-            }),
-          );
-        });
-        m.scope("lower deck windows", () => lay.lower.forEach(([a, q], i) => m.scope(`window ${i + 1}`, () => deckWindow(m, b, X, s, a, q, LOWER_WIN))));
-        m.scope("upper deck windows", () => lay.upper.forEach(([a, q], i) => m.scope(`window ${i + 1}`, () => deckWindow(m, b, X, s, a, q, UPPER_WIN))));
-        if (lay.numeral) m.scope("class numeral", () => sideLettering(m, b, X, s, lay.numeral!, lay.door[1] + 0.45, 2.05, 0.3, "lettering", 0.006));
+        m.scope("lower deck windows", () => lay.lower.forEach((w, i) => m.scope(`window ${i + 1}`, () => deckWindow(m, b, X, s, w, LOWER_WIN))));
+        m.scope("upper deck windows", () => lay.upper.forEach((w, i) => m.scope(`window ${i + 1}`, () => deckWindow(m, b, X, s, w, UPPER_WIN))));
+        m.scope("small windows", () => lay.small.forEach(([w, y], i) => m.scope(`window ${i + 1}`, () => deckWindow(m, b, X, s, w, y))));
+        m.scope("air intakes", () => lay.intakes.forEach(([[a, q], [v0, v1]], i) => {
+          sidePanel(m, b, X, s, i === 0 ? "seam" : "louvreBlue", a, q, v0, v1, 0.006, 0.003);
+          const n = 7;
+          for (let k = 0; k < n; k++) sidePanel(m, b, X, s, i === 0 ? "frame" : L.trailer[3], a + 0.03, q - 0.03, v0 + ((k + 0.3) * (v1 - v0)) / n, v0 + ((k + 0.7) * (v1 - v0)) / n, 0.011, 0.003);
+        }));
+        if (f.car === "endTrailer" && L.tgv) m.scope("TGV", () => sideLettering(m, b, X, s, "TGV", 1.65, 1.72, 0.5, "white", 0.006, 0.1));
+        // the class numeral beside the door, on the windows' side
+        if (door) m.scope("class numeral", () => sideLettering(m, b, X, s, String(cls), door[0] - 0.42, 1.55, 0.42, L.numeral, 0.011));
       });
     // its windows seen from inside: the lower deck's (the upper deck's stand above the one cabin)
     const panes = [1, -1].flatMap((s) => [...lay.lower.map(([a, q]) => ({ s, d0: a, d1: q, y0: LOWER_WIN[0], y1: LOWER_WIN[1] })), ...lay.upper.map(([a, q]) => ({ s, d0: a, d1: q, y0: UPPER_WIN[0], y1: UPPER_WIN[1] }))]);
-    sliceCabin(m, b, X, f.d0, f.d1, leaves, panes);
+    if (leaves.length) sliceCabin(m, b, X, f.d0, f.d1, leaves, panes);
   });
   const end = (which: "front" | "rear") => {
     const wall = which === "front" ? f.d0 : f.d1;
@@ -516,9 +575,24 @@ function drawTrailer(coach: Coach, L: Livery, f: TrailerFrame, X: (d: number) =>
   });
 }
 
-function deckWindow(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, [y0, y1]: [number, number]): void {
-  m.scope("frame", () => sidePanel(m, b, X, s, "frame", d0, d1, y0, y1, 0.008, 0.03));
-  m.scope("glass", () => sidePanel(m, b, X, s, "glass", d0 + 0.06, d1 - 0.06, y0 + 0.06, y1 - 0.06, 0.014, 0.004));
+/** A window with round corners: a black gasket and its pane, on the side's plane. */
+function deckWindow(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, [d0, d1]: Span, [y0, y1]: [number, number]): void {
+  const plate = (mat: string, o: number, r: number, proud: number, depth: number): void => {
+    const pts: Vec3[] = [];
+    let n: Vec3 = [0, 0, s];
+    for (const [cd, cy, a0] of [[d1 - o - r, y1 - o - r, 0], [d0 + o + r, y1 - o - r, 1], [d0 + o + r, y0 + o + r, 2], [d1 - o - r, y0 + o + r, 3]] as const)
+      for (let j = 0; j <= 2; j++) {
+        const t = ((a0 + j / 2) * Math.PI) / 2;
+        const [d, y] = [cd + r * Math.cos(t), cy + r * Math.sin(t)];
+        const q = sideAt(b, d, y, s);
+        n = q.n;
+        pts.push([X(d) + proud * q.n[0], y + proud * q.n[1], q.z + proud * q.n[2]]);
+      }
+    m.slab(mat, pts, [-n[0] * depth, -n[1] * depth, -n[2] * depth]);
+  };
+  const r = Math.min(0.14, (y1 - y0) / 3);
+  m.scope("frame", () => plate("rubber", 0, r, 0.006, 0.02));
+  m.scope("glass", () => plate("glass", 0.035, r - 0.03, 0.012, 0.008));
 }
 
 // --- the train ------------------------------------------------------------------------------
@@ -528,13 +602,16 @@ export interface DuplexSlot {
   lo: number;
   hi: number;
   turned: boolean;
+  /** A trailer's class: first ahead of the bar car, second behind it. */
+  cls?: 1 | 2;
 }
 
 /**
  * The vehicles of a train of `n`, front first: a power car at each end (the
  * rear one turned), an end trailer behind each, intermediate trailers between
- * them, the fourth trailer the bar car when there are six or more (R4 of the
- * ten-car train). Each with its span lo..hi over its coupling and joint planes,
+ * them, each with its door toward the train's middle (the rear half turned),
+ * the fourth trailer the bar car when there are six or more (R4 of the ten-car
+ * train). Each with its span lo..hi over its coupling and joint planes,
  * the train centred on x = 0.
  */
 export function duplexTrain(n: number): DuplexSlot[] {
@@ -545,7 +622,9 @@ export function duplexTrain(n: number): DuplexSlot[] {
   let hi = total / 2;
   return cars.map((car, i) => {
     const lo = hi - DUPLEX_LENGTH[car];
-    const out = { car, lo, hi, turned: i >= n - 2 };
+    // the trailers' doors stand toward the train's middle: the second class half is turned
+    const first = i <= (t >= 6 ? 3 : Math.floor(t / 2));
+    const out: DuplexSlot = { car, lo, hi, turned: i > 0 && !first && car !== "bar", ...(isPower(car) || car === "bar" ? {} : { cls: first ? 1 : 2 }) };
     hi = lo;
     return out;
   });
@@ -554,7 +633,8 @@ export function duplexTrain(n: number): DuplexSlot[] {
 const BELLOWS: Array<[number, number]> = [[-0.75, 1.1], [0.75, 1.1], [0.75, 3.85], [0.6, 4.0], [-0.6, 4.0], [-0.75, 3.85]];
 const MAX_BEND_DEG = 10;
 
-function train(n: number, L: Livery): MeshBuilder {
+function train(n: number, livery: DuplexLivery): MeshBuilder {
+  const L = LIVERIES[livery];
   const slots = duplexTrain(n);
   const coach = new Coach({ ...PALETTE, ...L.palette }, 0);
   const m = coach.m;
@@ -571,7 +651,7 @@ function train(n: number, L: Livery): MeshBuilder {
       x1,
       draw: () => {
         m.scope(`car ${k + 1}`, () => {
-          const draw = () => (frame ? drawTrailer(coach, L, frame, X, false) : drawPowerCar(coach, L, X));
+          const draw = () => (frame ? drawTrailer(coach, L, frame, X, false, slot.cls ?? 2) : drawPowerCar(coach, livery, X));
           if (slot.turned) m.turned(cx, draw);
           else draw();
         });
@@ -590,12 +670,12 @@ export function tgvDuplex(params?: ParamValues): MeshBuilder {
   const p = resolveParams(DUPLEX_PARAMS, params);
   const L = LIVERIES[p.livery as DuplexLivery];
   const unit = p.unit as DuplexUnit;
-  if (unit === "train") return train(Number(p.cars), L);
+  if (unit === "train") return train(Number(p.cars), p.livery as DuplexLivery);
   const coach = new Coach({ ...PALETTE, ...L.palette }, 0);
   const len = DUPLEX_LENGTH[unit];
   const X = (d: number) => len / 2 - d;
-  if (isPower(unit)) drawPowerCar(coach, L, X);
-  else drawTrailer(coach, L, trailerFrame(unit, false), X, true);
+  if (isPower(unit)) drawPowerCar(coach, p.livery as DuplexLivery, X);
+  else drawTrailer(coach, L, trailerFrame(unit, false), X, true, lineClass(unit));
   return coach.m;
 }
 
@@ -604,20 +684,22 @@ export function tgvDuplex(params?: ParamValues): MeshBuilder {
 function powerLod(L: Livery, X: (d: number) => number, cx: number, turned: boolean, section: number | undefined): { body: UnitBody; parts: LodPart[] } {
   // in the train its inner end stays under the joint's bellows
   const P = L.power;
-  const side: LodBand[] = [[0.36, 0.62, "skirt"], [0.62, PANEL_Y[0], P.low], [PANEL_Y[0], PANEL_Y[1], P.panel], [PANEL_Y[1], POWER_S, P.low], [POWER_S, DUPLEX_POWER_HEIGHT, "roof"]];
+  const N = L.nose;
+  const side: LodBand[] = [[0.36, 1.06, "skirt"], [1.06, PANEL_Y[0], P.side], [PANEL_Y[0], PANEL_Y[1], "panel"], [PANEL_Y[1], POWER_S, P.high], [POWER_S, DUPLEX_POWER_HEIGHT, P.roof]];
+  const front: LodBand[] = N.swoosh ? [[0.36, 0.58, "skirt"], [0.58, 0.92, N.swoosh.low], [0.92, DUPLEX_POWER_HEIGHT, N.high]] : [[0.36, 0.58, "skirt"], [0.58, 1.25, N.high], [1.25, DUPLEX_POWER_HEIGHT, N.canopy!.mat]];
   let body: UnitBody = {
     y0: 0.36,
-    hw: [[0.36, 0.84 * W_POWER], [0.62, 0.93 * W_POWER], [1.0, W_POWER], [POWER_S, 0.97 * W_POWER], [3.8, 1.0], [DUPLEX_POWER_HEIGHT, 0.4]],
+    hw: [[0.36, 0.88 * W_POWER], [1.06, W_POWER], [POWER_S, 0.965 * W_POWER], [3.88, 1.12], [DUPLEX_POWER_HEIGHT, 0.6]],
     side,
-    roof: "roof",
+    roof: P.roof,
     front: {
-      tip: [[0.36, X(0.3)], [0.74, X(0)], [1.42, X(0)], [1.98, X(1.0)], [2.38, X(2.6)], [3.5, X(4.3)], [DUPLEX_POWER_HEIGHT, X(6.6)]],
-      setback: [[0.36, 2.6], [1.42, 3.4], [2.38, 2.4], [DUPLEX_POWER_HEIGHT, 1.2]],
-      paint: [[0.36, 0.74, "skirt"], [0.74, 1.3, P.low], [1.3, DUPLEX_POWER_HEIGHT, P.high]],
-      windows: [{ u: [-1.0, 1.0], y: [2.5, 3.45], mat: LOD_GLASS }],
+      tip: [[0.36, X(0.36)], [0.6, X(0.25)], [0.85, X(0)], [1.25, X(0.04)], [1.54, X(0.36)], [2.05, X(1.09)], [3.24, X(2.9)], [3.8, X(4.18)], [DUPLEX_POWER_HEIGHT, X(NOSE_JOIN)]],
+      setback: [[0.36, 2.2], [1.42, 1.9], [3.24, 1.75], [DUPLEX_POWER_HEIGHT, 0.4]],
+      paint: front,
+      windows: [{ u: [-0.8, 0.8], y: [2.4, 3.24], mat: LOD_GLASS }],
     },
     rear: { tip: [[0.36, X(POWER_BODY)]], ...(section !== undefined ? { hidden: true } : {}) },
-    cabs: [{ x0: Math.min(X(0), X(PANEL[0])), x1: Math.max(X(0), X(PANEL[0])), side: [[0.36, 0.62, "skirt"], [0.62, 1.6, P.low], [1.6, POWER_S, P.high], [POWER_S, DUPLEX_POWER_HEIGHT, "roof"]] }],
+    cabs: [{ x0: Math.min(X(0), X(PANEL[0])), x1: Math.max(X(0), X(PANEL[0])), side: N.disc ? [[0.36, 1.06, "skirt"], [1.06, 3.2, N.disc], [3.2, DUPLEX_POWER_HEIGHT, N.high]] : [[0.36, 1.06, "skirt"], [1.06, 1.9, P.side], [1.9, DUPLEX_POWER_HEIGHT, N.high]] }],
     ...(section !== undefined ? { section } : {}),
   };
   if (turned) body = turnBody(body, cx);
@@ -629,15 +711,15 @@ function powerLod(L: Livery, X: (d: number) => number, cx: number, turned: boole
 }
 
 function trailerLod(L: Livery, f: TrailerFrame, X: (d: number) => number, cx: number, turned: boolean, section: number | undefined, inside: { front: boolean; rear: boolean }): { body: UnitBody; parts: LodPart[] } {
-  const ys = [0.42, ...TRAILER_EDGES, 3.74];
-  const side: LodBand[] = [[0.3, 0.42, "skirt"], ...L.trailer.map((mat, i): LodBand => [ys[i]!, ys[i + 1]!, mat]), [3.74, DUPLEX_TRAILER_HEIGHT, "roof"]];
-  const lay = trailerLayout(f.car as TrailerCar);
+  const ys = [0.3, ...L.edges, TRAILER_S];
+  const side: LodBand[] = [...L.trailer.map((mat, i): LodBand => [ys[i]!, ys[i + 1]!, mat]), [TRAILER_S, DUPLEX_TRAILER_HEIGHT, "roofDark"]];
+  const lay = trailerLayout(f.car as TrailerCar, 2);
   const boxes = [...lay.lower.map(([a, q]) => ({ x0: X(q), x1: X(a), y0: LOWER_WIN[0], y1: LOWER_WIN[1] })), ...lay.upper.map(([a, q]) => ({ x0: X(q), x1: X(a), y0: UPPER_WIN[0], y1: UPPER_WIN[1] }))];
   let body: UnitBody = {
     y0: 0.3,
-    hw: [[0.3, 0.9 * W_TRAILER], [0.42, 0.96 * W_TRAILER], [0.75, W_TRAILER], [3.74, 0.985 * W_TRAILER], [4.1, 1.1], [DUPLEX_TRAILER_HEIGHT, 0.45]],
+    hw: [[0.3, 0.92 * W_TRAILER], [1.03, W_TRAILER], [TRAILER_S, 0.975 * W_TRAILER], [4.17, 1.1], [DUPLEX_TRAILER_HEIGHT, 0.6]],
     side,
-    roof: "roof",
+    roof: "roofDark",
     front: { tip: [[0.3, X(f.d0)]], ...(inside.front ? { hidden: true } : {}) },
     rear: { tip: [[0.3, X(f.d1)]], ...(inside.rear ? { hidden: true } : {}) },
     windows: sideGlass(boxes, 0.6, 2),
@@ -655,7 +737,7 @@ export const DUPLEX_LOD = 500;
 
 /**
  * The TGV Duplex for distant views (lodUnits.ts): the power car's beak and
- * windscreen and its livery as bands (the swoosh given up for the panel's band),
+ * windscreen and its livery as bands (the swoosh or the canopy as steps of them),
  * no pantograph; a trailer's two decks of windows; the train's sections
  * and joints as in the full model, the Jacobs bogies as parts, 100 triangles a
  * vehicle and 500 at most.

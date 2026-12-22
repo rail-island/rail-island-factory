@@ -171,6 +171,7 @@
     "proc-vehicle-concorde": 544,
     "proc-vehicle-convair-880": 535,
     "proc-vehicle-cp-2300": 899,
+    "proc-vehicle-cp-2500": 908,
     "proc-vehicle-cp-3500": 906,
     "proc-vehicle-cr-25t-coach": 305,
     "proc-vehicle-cr-blue-arrow": 867,
@@ -400,6 +401,7 @@
     "proc-vehicle-ir-wg": 282,
     "proc-vehicle-ir-wp": 281,
     "proc-vehicle-irisbus-citelis": 458,
+    "proc-vehicle-irisbus-crossway-le": 909,
     "proc-vehicle-irizar-i8": 462,
     "proc-vehicle-iryo-s109": 254,
     "proc-vehicle-istanbul-nostalgic": 780,
@@ -1778,6 +1780,16 @@
       "proc-vehicle-cp-2300?unit=middleCar": {
         "id": 12238,
         "size": 4
+      },
+      "proc-vehicle-cp-2500?": {
+        "id": 359,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-2500?livery=original": {
+        "id": 363,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-cp-3500?": {
         "id": 321,
@@ -5919,6 +5931,26 @@
       },
       "proc-vehicle-irisbus-citelis?livery=ratp": {
         "id": 3454,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?": {
+        "id": 3574,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?livery=dpmb": {
+        "id": 3582,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?livery=dpp": {
+        "id": 3586,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?livery=veolia": {
+        "id": 3590,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?version=city": {
+        "id": 3578,
         "size": 4
       },
       "proc-vehicle-irizar-i8?": {

@@ -55,7 +55,7 @@ function frame(kx: number, ky: number, kz: number, centre: number, sideH: number
 
 export const DMU_COMPARED: ComparedCar[] = [
   {
-    id: "proc-vehicle-cd-810", params: {}, title: "CD 810 604-9 (red)", folder: "cd-810", key: "cd_810_1", report: "COMPARISON.md",
+    id: "proc-vehicle-cd-810", params: {}, title: "CSD M 152.0604 (red)", folder: "cd-810", key: "cd_810_1", report: "COMPARISON.md",
     project: frame(K810, 1, 1, 6.65, 4, 4),
     canvas: { side: [140, 40], front: [30, 40] },
     files: { side: "native/cd_810_1/z_dec.bmp", front: "native/cd_810_1/2x_both.bmp" },

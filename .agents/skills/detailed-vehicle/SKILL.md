@@ -36,6 +36,8 @@ A model that "has a nose" is not done: the user compares it with photos and find
   On HTTP 429 wait and retry - never fire many downloads at once.
 - Fill every row's `use` column in `assets/<name>/SOURCES.md`, take the running number from a
   photographed unit and note it; delete downloads you do not use.
+- List every photograph's Commons page in the model's entry in `generator/fleetLinks.ts` (a world fleet
+  model) too, and drop the pages of photographs removed: `pnpm test worldFleet` compares the two.
 
 ## 2. Measure, do not guess
 
@@ -58,6 +60,8 @@ A model that "has a nose" is not done: the user compares it with photos and find
   (`bulge`, a number or a table by height), and paint as exact boundaries: `fields` (polygons in
   [lat, y]), `masks`/`panes` (rounded rects), `decals`, `paint` (whole-nose fields between [y, d] edges),
   `lamps`, `pods` (housings standing off the face), `roofLamp`, `wipers`, `number`, `texts`.
+- **Buses** use the same surface: `WorldBusSpec.faces` (docs/models/bus-faces.md), front and rear; write the
+  road-vehicle skill's feature list first and tick every feature off in the check loop.
 - Livery sweeps over the side (`endSweeps` on the livery, [y, d] edges behind the tip, painted on the
   body and the cab face's sides); a shaped cab side window is a sweep in `cabGlass`.
 - A shape the kit cannot express: extend the kit **additively** (an optional field, default behaviour
@@ -70,7 +74,7 @@ A model that "has a nose" is not done: the user compares it with photos and find
 
 ## 4. The check loop (mandatory, at least three rounds)
 
-Each round: render (`scripts/views.mts`, `scripts/lod.mts`), put model and photo **side by side**
+Each round: render (`scripts/check.mts` - ten views, budget, flicker and holes; or `scripts/views.mts`, `scripts/lod.mts`), put model and photo **side by side**
 (`scripts/sheet.cjs`), and go through the whole list, writing down each discrepancy before fixing any:
 
 1. **Side view at true scale** against the side photo: nose length and rake, where the windscreen's foot
@@ -117,10 +121,16 @@ These all shipped once and were found by eye - the loop above exists to catch th
 - **Pantograph type** (a diamond on the Roter Pfeil and the TEE) and **which car carries it** (the FV-Dosto's
   and the KISS's sit on the end cars, not the middle cars).
 - **A buffer beam sticking out** where the buffers come out of the bodywork.
+- **Buses with one common face** (every confirmed bus had the same windscreen, lamp pairs, badge and
+  square tail in other colours): check the front and the rear against other models, not only the photos.
 - **Stale comparison sheets**: a sheet that was not re-rendered after the last change. Render fresh before
   you show anything.
 
 ## 6. Show the user
+
+Before that, append the model's entry to `generator/historyTable.ts` (docs/site/model-history.md): the date,
+`rebuilt` or `changed` (`created` for a new model), the AI model that did the work with its version, and the
+request reworded in one sentence.
 
 Send (SendUserFile, `display: "render"`) for each vehicle: a model-vs-photo sheet of the side, the
 front and the three-quarter view, every other car, the train, the distant model, and a before/after.

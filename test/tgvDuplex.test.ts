@@ -47,7 +47,9 @@ describe("the TGV Duplex", () => {
     const slots = duplexTrain(10);
     expect(slots.map((s) => s.car)).toEqual(["powerCar", "endTrailer", "trailer", "trailer", "bar", "trailer", "trailer", "trailer", "endTrailer", "powerCar"]);
     expect(slots[0]!.hi - slots[9]!.lo).toBeCloseTo(200.19, 2);
-    expect(slots.map((s) => s.turned)).toEqual([...Array(8).fill(false), true, true]);
+    // the trailers behind the bar car stand the other way round, second class: every door toward the middle
+    expect(slots.map((s) => s.turned)).toEqual([...Array(5).fill(false), ...Array(5).fill(true)]);
+    expect(slots.map((s) => s.cls ?? 0)).toEqual([0, 1, 1, 1, 0, 2, 2, 2, 2, 0]);
   });
 
   for (const livery of LIVERIES)
@@ -74,7 +76,7 @@ describe("the TGV Duplex", () => {
     const x = (d: number) => DUPLEX_LENGTH.powerCar / 2 - d;
     expect(Math.min(...raised.filter((p) => p.id.includes("/head/")).map((p) => p.min![0]))).toBeLessThan(x(DUPLEX_PANTOGRAPHS[0]));
     expect(Math.max(...n.filter((p) => !p.id.startsWith("roof-equipment/pantographs/")).map((p) => p.max![1]))).toBeLessThanOrEqual(4.7);
-    for (const scope of ["nose/windscreen", "nose/right-lamps", "body/right-side/cab-door"]) expect(n.some((p) => p.id.startsWith(scope)), scope).toBe(true);
+    for (const scope of ["nose/skin/windscreen-glass", "nose/fittings/lamps/right-lamps", "nose/fittings/right-flank/cab-door"]) expect(n.some((p) => p.id.startsWith(scope)), scope).toBe(true);
   });
 
   it("stands the power car on its two bogies 14 m apart and every lone trailer on two of its own", () => {
@@ -82,11 +84,14 @@ describe("the TGV Duplex", () => {
     for (const car of CARS) expect(tgvDuplex({ unit: car }).rig!.supports).toHaveLength(2);
   });
 
-  it("gives the trailers two decks of windows; the bar car fewer, wider ones", () => {
+  it("gives the trailers two decks of windows as photographed; the bar car three below and no door", () => {
     const count = (car: DuplexCar, deck: string) => new Set(nodes({ unit: car }).filter((n) => n.id.startsWith(`body/right-side/${deck}-deck-windows/`)).map((n) => n.id.split("/")[3])).size;
-    expect([count("trailer", "lower"), count("trailer", "upper")]).toEqual([6, 9]);
-    expect([count("endTrailer", "lower"), count("endTrailer", "upper")]).toEqual([6, 10]);
-    expect([count("bar", "lower"), count("bar", "upper")]).toEqual([2, 4]);
+    expect([count("trailer", "lower"), count("trailer", "upper")]).toEqual([5, 5]);
+    expect([count("endTrailer", "lower"), count("endTrailer", "upper")]).toEqual([5, 7]);
+    expect([count("bar", "lower"), count("bar", "upper")]).toEqual([3, 5]);
+    const doors = (car: DuplexCar) => nodes({ unit: car }).filter((n) => /^body\/(left|right)-side\/door\//.test(n.id)).length;
+    expect(doors("bar")).toBe(0);
+    for (const car of ["trailer", "endTrailer"] as const) expect(doors(car)).toBeGreaterThan(0);
   });
 
   for (const n of [4, 5, 8])

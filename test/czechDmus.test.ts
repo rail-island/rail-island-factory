@@ -123,12 +123,11 @@ describe("Czech diesel railcars from vlakosimdb", () => {
       max: [0, 1, 2].map((k) => Math.max(...ns.map((n) => n.max![k]!))),
     });
     for (const livery of ["red", "yellowBand", "blueWhite", "ivoryBand", "cdBlue"]) {
-      // the snow plough under the buffer beam: across most of the face, its foot 0.18 m over the rail, ahead of the face
+      // the apron under the buffer beam: as wide as the body, its foot 0.26 m over the rail, recessed behind the face
       const plough = box(front("proc-vehicle-cd-810", { livery }, "front-end/plough/"));
-      expect(plough.min[1]).toBeCloseTo(0.18, 3);
+      expect(plough.min[1]).toBeCloseTo(0.26, 3);
       expect(plough.max[2] - plough.min[2]).toBeGreaterThan(2.7);
-      expect(plough.max[0]).toBeGreaterThan((12.9 - 6.65) * K810);
-      expect(front("proc-vehicle-cd-810", { livery }, "front-end/plough/edge").length).toBeGreaterThan(0);
+      expect(plough.max[0]).toBeLessThan((12.9 - 6.65) * K810);
       // two windscreen panes either side of the pillar, each about 1.2 m wide
       for (const [i, s] of [[1, 1], [2, -1]] as const) {
         const pane = box(front("proc-vehicle-cd-810", { livery }, `front-end/skin/pane-${i}-glass`));
@@ -244,7 +243,10 @@ describe("Czech diesel railcars from vlakosimdb", () => {
   });
 
   it("carries valid running numbers", () => {
-    for (const l of ["red", "yellowBand", "blueWhite", "ivoryBand", "cdBlue"] as const) expect(valid(cd810Number(l)), l).toBe(true);
+    for (const l of ["yellowBand", "blueWhite", "ivoryBand", "cdBlue"] as const) expect(valid(cd810Number(l)), l).toBe(true);
+    // the original CSD paint carries the number of before 1988
+    expect(cd810Number("red")).toBe("M 152.0604");
+    expect(cd810Number("blueWhite")).toBe("810 563-7");
     expect(cd810Number("cdBlue")).toBe("810 290-7");
     expect(cd810Number("yellowBand")).toBe("810 225-3");
     expect(cd810Number("ivoryBand")).toBe("810 545-4");
@@ -264,8 +266,9 @@ describe("Czech diesel railcars from vlakosimdb", () => {
 
   it("matches the annotated native landmarks of each default car", () => {
     // the rows the model departs from on purpose, documented in assets/<folder>/COMPARISON.md
-    const known = new Set(["proc-vehicle-cd-810 S09", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", "proc-vehicle-cd-812 S08", "proc-vehicle-cd-812 S11", "proc-vehicle-csd-m240 S04"]);
-    const limits: Record<string, number> = { "proc-vehicle-cd-810": 0.8, "proc-vehicle-cd-812": 0.3, "proc-vehicle-cd-843": 0.2, "proc-vehicle-csd-m131": 0.4, "proc-vehicle-csd-m240": 0.5, "proc-vehicle-csd-m296": 0.5 };
+    const known = new Set(["proc-vehicle-cd-810 S06", "proc-vehicle-cd-810 S07", "proc-vehicle-cd-810 S10", "proc-vehicle-cd-810 F06", "proc-vehicle-cd-810 F07", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", "proc-vehicle-cd-812 S08", "proc-vehicle-cd-812 S11", "proc-vehicle-csd-m240 S04"]);
+    // the 810 follows its photographs where the 0.1 m drawing differs (docs/models/czech-dmus.md)
+    const limits: Record<string, number> = { "proc-vehicle-cd-810": 2.0, "proc-vehicle-cd-812": 0.3, "proc-vehicle-cd-843": 0.2, "proc-vehicle-csd-m131": 0.4, "proc-vehicle-csd-m240": 0.5, "proc-vehicle-csd-m296": 0.5 };
     expect(DMU_COMPARED.map((d) => d.id)).toEqual(CZ_DMUS.map((d) => d.id));
     for (const d of DMU_COMPARED) {
       const rows = compare(d);

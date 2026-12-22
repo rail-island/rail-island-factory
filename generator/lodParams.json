@@ -833,6 +833,9 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-cp-2500": [
+    "livery"
+  ],
   "proc-vehicle-cp-3500": [
     "unit",
     "cars"
@@ -1395,6 +1398,10 @@
   "proc-vehicle-irisbus-citelis": [
     "length",
     "fuel",
+    "livery"
+  ],
+  "proc-vehicle-irisbus-crossway-le": [
+    "version",
     "livery"
   ],
   "proc-vehicle-irizar-i8": [

@@ -95,6 +95,7 @@ import { MTR_M_TRAIN_DESIGNS } from "./mtrMTrain.ts";
 import { MTR_AIRPORT_EXPRESS_DESIGNS } from "./mtrAirportExpress.ts";
 import { DT3_DESIGNS } from "./hhaDt3.ts";
 import { CP2300_DESIGNS } from "./cp2300.ts";
+import { CP2500_DESIGNS } from "./cp2500.ts";
 import { CP3500_DESIGNS } from "./cp3500.ts";
 import { ML95_DESIGNS } from "./lisbonMetroMl95.ts";
 import { DB472_DESIGNS } from "./db472.ts";
@@ -171,6 +172,8 @@ import { SMALL_DIESELS } from "./smallDiesels.ts";
 import { CITY_BUS_DESIGNS, KAROSA_DESIGNS } from "./buses.ts";
 import { VILLAGE_HOUSES } from "./village.ts";
 import { unknownTableIds } from "./soundMapping.ts";
+import { unknownCabTableIds } from "./cabMapping.ts";
+import { generateCabs } from "./cabs/cabPage.ts";
 import { unknownTrafficIds } from "./traffic.ts";
 import { BUILDING_TRAFFIC } from "./trafficTable.ts";
 import { VEHICLE_CAPACITY } from "./capacityTable.ts";
@@ -205,12 +208,14 @@ import { yearOf } from "./factTable.ts";
 import { generateCards } from "./cards.ts";
 import { doublyListedIds, isDraft, unknownCatalogIds, unknownDraftIds } from "./workshop.ts";
 import { linkTableProblems } from "./linkTable.ts";
+import { historyTableProblems } from "./historyTable.ts";
 import { JS_DIR, bundleDesign, bundleFlags, gzipSize, writeIfChanged, type BundleFlags } from "./jsModel.ts";
 import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
 import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
 import {
   CATALOG_FILE, META_FILE, REFERENCE_EXTENSIONS, REFS_DIR, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, withTokenPrice,
   exportPropMeta, exportCharacterMeta, CHARACTERS_META_FILE, exportVehicleMeta, isSideViewCategory, listedEntry, metaEntry, PROPS_META_FILE, supplyChainProblems, type MetaEntry, type ModelCatalog, type ReferenceImage,
+  vehicleCabs,
 } from "./catalog.ts";
 import { TREE_DIR, TREE_MAX_BYTES, type SourceTree } from "./sourceTree.ts";
 import { tokenPriceProblems } from "./tokenPrices.ts";
@@ -356,6 +361,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: MTR_AIRPORT_EXPRESS_DESIGNS, source: "mtrAirportExpress.ts", meta: "vehicles" },
   { designs: DT3_DESIGNS, source: "hhaDt3.ts", meta: "vehicles" },
   { designs: CP2300_DESIGNS, source: "cp2300.ts", meta: "vehicles" },
+  { designs: CP2500_DESIGNS, source: "cp2500.ts", meta: "vehicles" },
   { designs: CP3500_DESIGNS, source: "cp3500.ts", meta: "vehicles" },
   { designs: ML95_DESIGNS, source: "lisbonMetroMl95.ts", meta: "vehicles" },
   { designs: DB472_DESIGNS, source: "db472.ts", meta: "vehicles" },
@@ -984,6 +990,11 @@ export async function buildExport(
     await generateSets(dir);
     generateText(dir);
     generateSurfaces(dir);
+    // the vehicle cabs and their review page (cabs/cabPage.ts), over every vehicle, drafts and inbox too
+    generateCabs(dir, ALL_VEHICLES.map((d) => {
+      const entry = metaEntry(d, catalogFields(d));
+      return { id: entry.id, title: entry.title, confirmed: !isDraft(d.id), cab: vehicleCabs(entry) };
+    }));
   }
   fs.writeFileSync(path.join(dir, "industry-migration.json"), `${JSON.stringify({ version: 1, entries: INDUSTRY_MIGRATION }, null, 2)}\n`);
   // the extents measured on built models are cached with the design's facts (buildCache.ts)
@@ -1001,6 +1012,8 @@ export async function buildExport(
   if (designs.length === DESIGNS.size) {
     const unknown = unknownTableIds(designs);
     if (unknown.length) throw new Error(`generator/soundTable.ts names no such model: ${unknown.join(", ")}`);
+    const strayCabs = unknownCabTableIds([...DESIGNS.keys()].map(proceduralId));
+    if (strayCabs.length) throw new Error(`generator/cabTable.ts names no such model: ${strayCabs.join(", ")}`);
     const unconfirmed = unknownCatalogIds(DESIGNS.keys());
     if (unconfirmed.length) throw new Error(`generator/catalogModels.json names no such model: ${unconfirmed.join(", ")}`);
     const strayDrafts = unknownDraftIds(DESIGNS.keys());
@@ -1016,6 +1029,8 @@ export async function buildExport(
     if (orphans.length) throw new Error(`the supply chain has orphans:\n  ${orphans.join("\n  ")}`);
     const badLinks = linkTableProblems(DESIGNS.keys());
     if (badLinks.length) throw new Error(`generator/linkTable.ts: ${badLinks.join("; ")}`);
+    const badHistory = historyTableProblems(DESIGNS.keys());
+    if (badHistory.length) throw new Error(`generator/historyTable.ts: ${badHistory.join("; ")}`);
   }
   const catalog: ModelCatalog = {
     version: 1,

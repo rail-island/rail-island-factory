@@ -11,7 +11,11 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import type { DoorStyle, PaneStyle } from "./busAssembly.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
+import { vision } from "./blueBirdVision.ts";
+import { scenicruiser } from "./gmScenicruiser.ts";
 import { worldBus, worldBusLod, type Band, type Bonnet, type WorldBusSpec } from "./worldBusKit.ts";
+import { RTO_EAVE, RTO_FRONT, RTO_PAINT, RTO_REAR } from "./worldBusRto.ts";
+import { TATRA_500, TATRA_500_FACES, tatra500Extras } from "./tatra500.ts";
 import { doubleDeck, highFloor, lowFloor, runs, worldBusDesign, g, type Base, type WorldBus } from "./worldBuses.ts";
 import { liveryParam } from "./worldBuses2.ts";
 
@@ -199,16 +203,29 @@ export const RTO_PARAMS = liveryParam(["csad", "ČSAD"], ["cedok", "Čedok"]);
 
 export function rtoSpec(p?: ParamValues): WorldBusSpec {
   const l = pick(RTO_PARAMS, {
-    csad: { body: "#c42a26", rub: "#3c3c3c", cream: "#efe6c8", rib: "#d8d0b8" },
-    cedok: { body: "#1d4f9c", rub: "#3c3c3c", cream: "#efe6c8", rib: "#d8d0b8" },
+    csad: { body: "#c42a26", bumper: "#c42a26", cream: "#efe6c8" },
+    cedok: { body: "#1d4f9c", bumper: "#1d4f9c", cream: "#efe6c8" },
   }, p);
-  return { ...rto({
-    length: 10.7, height: 2.95,
-    axles: [{ at: 2.1 }, { at: 7.25, drive: true }],
-    doors: [[2.7, 3.6], [8.9, 9.8]],
+  // the intercity bus of the photographs: 5.45 m wheelbase, one door behind the front axle
+  const { sole, band, belt } = RTO_PAINT;
+  const s = rto({
+    length: 10.7, height: 2.95, wheelRadius: 0.52,
+    axles: [{ at: 1.6 }, { at: 7.05, drive: true }],
+    doors: [[2.66, 3.7]],
     livery: l,
-    paint: [[-1, 11.7, 1.3, 3.0, "cream"], ...ribs(10.7, "rib")],
-  }), detail: true, extras: refined.rto };
+    paint: bands(10.7, [sole, band, "cream"], [belt, 3.0, "cream"]),
+  });
+  return {
+    ...s,
+    floor: 0.38, belt: 1.7, eave: RTO_EAVE, tumble: 0.08, roofEdge: 0.75,
+    front: { from: 1.75, rake: 0.45, chamfer: [0.6, 0.6] }, rear: { from: 1.6, rake: 0.5, chamfer: [0.65, 0.6] },
+    pane: { glass: [1.81, 2.51], inset: 0.02, round: 0.13 },
+    windows: [[0.79, 1.7], [1.7, 2.66], [2.66, 3.78], [3.78, 5.02], [5.02, 6.26], [6.26, 7.5], [7.5, 8.74], [8.74, 9.75]],
+    door: { bottom: 0.44, top: 2.46, leafMat: "cream", surround: "cream", panes: [[1.5, 2.36]], leaves: 2, bands: [[0.44, sole, "body"], [band, belt, "body"]] },
+    screen: { y0: 1.84, y1: 2.6, half: 1.1 }, back: { window: [1.84, 2.52, 1.05], lamps: 0.9 },
+    mirrors: "none", displays: false, faces: { front: RTO_FRONT, rear: RTO_REAR },
+    detail: true, extras: refined.rto,
+  };
 }
 
 export function paz672Spec(): WorldBusSpec {
@@ -260,17 +277,8 @@ export function newLookSpec(p?: ParamValues): WorldBusSpec {
 }
 
 export function scenicruiserSpec(): WorldBusSpec {
-  const s = coachLike({
-    length: 12.2, width: 2.44, height: 2.95,
-    axles: [{ at: 2.3 }, { at: 9.25, drive: true }, { at: 10.45, dual: false }],
-    doors: [[0.4, 1.3]],
-    // Greyhound's silver ribbed sides, the blue band under the windows
-    livery: { body: "#c9ccd0", skirt: "#5c6166", band: "#15181c", blue: "#1d4f9c" },
-    paint: [[-1, 13.2, 0.35, 0.62, "skirt"], [-1, 13.2, 1.55, 1.7, "blue"], [-1, 4.3, 1.82, 2.85, "band"]],
-    rake: 0.3, mirrors: "arm",
-  });
-  // the split level: the raised rear deck over the lower front saloon
-  return { ...s, windows: [[0.4, 11.6]], deck: { from: 4.3, to: 12.2, height: 3.4, windows: [[4.8, 11.7]], pitch: 1.3 }, detail: true, extras: refined.scenicruiser };
+  // the body, the raised deck and the livery are the design's own (gmScenicruiser.ts)
+  return scenicruiser(coachLike({ length: 12.2, width: 2.44, height: 2.95, axles: [], doors: [], livery: {} }));
 }
 
 /** The coach shape (its own import kept local). */
@@ -317,30 +325,15 @@ const SCHOOL = { body: "#f7b500", rub: "#15181c", black: "#15181c", bumper: "#15
 export function visionSpec(): WorldBusSpec {
   // the side photographs: the front axle 0.9 m behind the bumper and the shell 0.7 m
   // behind it, the rear overhang about 0.6 of the wheelbase, the body's underside
-  // 0.7 m over the road (the stepwell under the door lower), the glass from 2.0 m to
-  // the eave's band, four black stripes under it, the name between the upper two
-  const L = 10.6;
-  const s = bonneted({
-    length: L, width: 2.44, height: 3.2,
-    axles: [{ at: 0.9 }, { at: 7.0, drive: true }],
-    doors: [[1.75, 2.5]],
-    livery: { ...SCHOOL, doorFrame: "#b8bcc0" },
-    // the stripe just under the glass is a fitting (worldBusRefined.ts vision): the coarse LOD keeps three bands
-    paint: bands(L, [0.7, 0.75, "rub"], [1.31, 1.38, "rub"], [1.6, 1.67, "rub"]),
-    bonnet: { length: 1.6, top: [1.32, 1.62], half: 0.62, grille: [0.7, 1.25, 0.32], fender: "black" },
-    lamps: [1.0, 1.2], rake: 0.18, floor: 0.7,
-  });
-  // the eight-way warning lamps never blink as indicators: their own colours, no lamp role
-  return {
-    ...s, pitch: 0.62, back: { window: [2.02, 2.72, 0.5], lamps: 0.9 },
-    pane: { ...s.pane, glass: [2.04, s.eave - 0.18], surround: [1.99, s.eave - 0.13] },
-    // the split service door: two glazed leaves in a bright aluminium frame, swinging out
-    door: { ...s.door, leafMat: "doorFrame", surround: "doorFrame", panes: [[1.2, s.eave - 0.3], [0.5, 1.1]], leaves: 2, swing: "out" },
-    livery: { ...s.livery, warnAmber: "#ffab2e", warnRed: "#d0202a" },
-    // the windscreen's top lowered under the cap that carries the warning lamps and the sign
-    screen: { ...s.screen, y1: 2.66 },
-    detail: true, extras: refined.vision,
-  };
+  // 0.7 m over the road (the stepwell under the door lower); the hood, the ends, the
+  // windows and the livery are the design's own (blueBirdVision.ts)
+  return vision(bonneted({
+    length: 11.3, width: 2.44, height: 3.2,
+    axles: [{ at: 0.9 }, { at: 7.65, drive: true }],
+    doors: [[1.75, 2.5]], livery: {},
+    bonnet: { length: 1.6, top: [1.32, 1.62], half: 0.62, grille: [0.76, 1.28, 0.5], own: true },
+    floor: 0.7,
+  }));
 }
 
 export function safTLinerSpec(): WorldBusSpec {
@@ -516,20 +509,22 @@ export function sprinterSpec(p?: ParamValues): WorldBusSpec {
 }
 
 export function tatra500Spec(): WorldBusSpec {
+  const T = TATRA_500;
   const s = coachLike({
     length: 10.0, width: 2.5, height: 2.9,
-    axles: [{ at: 2.1 }, { at: 7.0, drive: true }],
-    doors: [[0.7, 1.45], [7.6, 8.5]],
-    // red and cream, the streamlined rear-engined body
-    livery: { body: "#efe6c8", skirt: "#b3202a", band: "#15181c" },
-    paint: [[-1, 11, 0.35, 1.3, "skirt"]],
-    rake: 0.6,
+    axles: [{ at: T.axles[0] }, { at: T.axles[1], drive: true, dual: false }, { at: T.axles[2], drive: true, dual: false }],
+    doors: [[T.door[0], T.door[1]]],
+    // the CSAD's olive grey and ivory with the orange band
+    livery: { body: "#969177", bumper: "#969177", cream: "#efe6d0", orange: "#fb6422", orangeDark: "#c9420f", band: "#15181c", trim: "#1c1e20", seam: "#6d6953", rim: "#a19c80", hub: "#2c2f33", mesh: "#77776f", blue: "#1f3f9c", red: "#cf1f26", fog: "#f0cc1c", marker: "#969177" },
+    paint: [[-1, 11, T.edge, 3, "cream"]],
   });
   return {
-    ...s, kind: "city", belt: 1.35, pane: { glass: [1.45, s.eave - 0.1], surround: [1.41, s.eave - 0.06], inset: 0.05 },
-    front: { from: 1.1, rake: 0.6, chamfer: [0.6, 0.4] }, rear: { from: 1.4, rake: 0.8, chamfer: [0.5, 0.35] },
-    screen: { ...s.screen, y0: 1.4 }, grille: undefined, back: { lamps: 0.62, grille: [0.8, 1.3] },
-    detail: true, extras: refined.tatra500,
+    ...s, kind: "city", floor: 0.4, belt: 1.75, eave: T.eave, tumble: 0.07, roofEdge: 0.65,
+    front: { from: 1.7, rake: 0.25, chamfer: [0.5, 0.55] }, rear: { from: 1.6, rake: 0.42, chamfer: [0.36, 0.45] },
+    windows: [],
+    door: { bottom: 0.44, top: 2.48, leafMat: "body", surround: "black", panes: [[1.77, 2.42]], leaves: 2 },
+    screen: { y0: 1.79, y1: 2.54, half: 1.12 }, grille: undefined, back: { window: [2.26, 2.6, 0.8], lamps: 0.62 },
+    faces: TATRA_500_FACES, displays: false, mirrors: "none", detail: true, extras: tatra500Extras,
   };
 }
 

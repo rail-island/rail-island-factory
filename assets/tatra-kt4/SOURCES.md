@@ -1,7 +1,7 @@
 # Tatra KT4 source references
 
 **Covers** - provenance, coordinate mapping, dimensions, articulation and reconstruction choices of `veh-tatra-kt4`.
-**Code** - `generator/trams.ts` (`tatraKt4`, `KT4_MAP`), `generator/tramKit.ts` (`articulate`), `native/tram_ckd_kt4/landmarks.json`.
+**Code** - `generator/tatraKt4.ts` (`tatraKt4`, `KT4_MAP`), `generator/tramEnds.ts`, `generator/tramKit.ts` (`articulate`), `native/tram_ckd_kt4/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [photos](PHOTOS.md), [trams](../../docs/models/trams.md), [vehicle rig](../../docs/models/vehicle-rig.md).
 
 ## Original evidence
@@ -22,14 +22,19 @@ Two sections, `section0` 0.5..10.6 m and `section1` 11.5..21.7 m (the XML's bodi
 
 ## Reconstruction
 
-- Body: the XML's section bulges to 1.1 m half width at the belt (1.7 m) and pitches to the roof, cut flat at 3.2 m by the elevation; the plan tapers to 0.45 m at the ends.
-- Paint: white with a red belt 0.8..1.5 m (z_inc rows 25..31), grey window frames. The end BMPs draw the bands at other heights (red 1.4..2.0 m); the model follows the sides, and the comparison lists the end rows with that note.
-- Right side: four four-leaf doors (columns 20, 80, 124, 184); the KT4 is single-ended, the left side windows only (twelve, with a transom at row 16).
-- Roof: the diamond pantograph over the front section's bogie (inline at 5.72 m) raised to the 5.5 m display wire; the resistor box over the rear bogie (16.3..17.7 m, z_inc rows 3..6) and vents.
+The drawing gives the scale, the two sections, the bogies, the doors and the saloon windows; the photographs give the rest (docs/models/recognisable-trams.md, "tatra-kt4").
+
+- Ends: an upright dash and one screen raked 0.25 m between 1.68 and 2.90 m, quarter panes, the driver's window, the roof's lip; from Goerlitz 6, the head-on Weimar photograph and Gera 320. Measured on the head-on photograph, scaled to the 2.2 m width.
+- Paint: Goerlitz car 6 in July 1992, ivory with a red belt 0.763..1.36 m (the drawing's 0.8..1.5 m in source metres agrees to a pixel). The advertising panel is left out.
+- Doors: four four-leaf doors (columns 20, 80, 124, 184), two lights a leaf, a grey ventilation panel over each; the left side has windows only.
+- Roof: the single-arm pantograph of car 6 over the front bogie, raised to the 5.5 m display wire; the resistor box over the rear bogie (16.3..17.7 m) and vents.
+- Rear: the shape and lamp clusters of Tallinn 170 and the paint of Goerlitz 302/318; car 6's own rear is on no photograph, so its number there is inferred.
+
 
 ## Fleet number
 
-None: the KT4 never ran in Czech passenger service and the drawing's livery belongs to no operator photographed; the Tallinn photographs show the type only.
+6, with the SWG (Stadtwerke Goerlitz) emblem and "3 TIERPARK", as photographed in July 1992.
+
 
 ## Measurement record
 
@@ -46,3 +51,12 @@ The vlakosimdb drawing shows no indicators; their places come from the photograp
 | `photo-kt4d-170-front-three-quarter.jpg` | https://commons.wikimedia.org/wiki/File:TLT_Tatra_KT4D_170_02-12-2022.jpg | Robbie Klinkenberg | CC BY 4.0 | despite its name the rear end: a three-chamber lamp cluster at each corner at the top of the red band, the middle chamber red; the model takes the outer chamber as the amber indicator (the photograph does not show which is amber) |
 
 No side repeaters show on the KT4D. The model draws the amber lenses only (`indicators` scopes); see [trams.md](../../docs/models/trams.md).
+
+## Photographs
+
+| file | title | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-gorlitz-tatra-no-6-july-1992.jpg` | Görlitz Tatra no. 6 July 1992.jpg | https://commons.wikimedia.org/wiki/File:G%C3%B6rlitz_Tatra_no._6_July_1992.jpg | O | CC BY-SA 2.0 | Goerlitz 6: the modelled car: front, door side, livery, pantograph |
+| `photo-straenbahn-gera-ddr-tatra-tram-320-and-trabant-aug-1989.jpg` | Straßenbahn Gera DDR Tatra Tram 320 and Trabant. Aug 1989.jpg | https://commons.wikimedia.org/wiki/File:Stra%C3%9Fenbahn_Gera_DDR_Tatra_Tram_320_and_Trabant._Aug_1989.jpg | Felix O | CC BY-SA 2.0 | Gera 320: the left side's windows, louvres, screen and quarter panes |
+| `photo-20220604-tatra-kt4-weimar.jpg` | 20220604 Tatra KT4 Weimar.jpg | https://commons.wikimedia.org/wiki/File:20220604_Tatra_KT4_Weimar.jpg | G7 (Diskussion) | CC BY-SA 4.0 | Erfurt car head-on: the screen, visor, lamps, bumper, wipers, plates |
+| `photo-302-318demiani.jpg` | 302+318Demiani.JPG | https://commons.wikimedia.org/wiki/File:302%2B318Demiani.JPG | Xenofoncz | CC BY-SA 3.0 | Goerlitz 302 and 318: front and rear in the ivory and red livery |

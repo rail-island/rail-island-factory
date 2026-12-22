@@ -76,6 +76,11 @@ export interface NoseSpec {
   xTip: number;
   /** Where the slices meet the body volume, back from the tip. */
   dJoin: number;
+  /**
+   * The join by height, [y, d back from the tip], ascending y (default `dJoin` at every height, which is
+   * then its largest d): a body whose end leans back over a door close behind the face (busFace.ts).
+   */
+  joinBack?: Pt[];
   /** Where the cab side starts at the latest (the straight run's end), back from the tip. */
   dSide: number;
   /** The centreline face: [y, d], ascending y, from the bottom row to the crown. */
@@ -181,6 +186,7 @@ export class CabNose {
     const rd = depth >= 0 ? depth : s.cornerRatio ? lerp(s.cornerRatio, y) * r : r;
     const a = hw - r;
     const b = bulgeAt(s.bulge, y);
+    const dJ = s.joinBack ? lerp(s.joinBack, y) : s.dJoin;
     const au = Math.min(4, Math.abs(u));
     const sg = u < 0 ? -1 : 1;
     let lat: number;
@@ -197,10 +203,10 @@ export class CabNose {
     } else {
       lat = s.planInset && au <= 3 ? hw + (au - 2) * (hwBody - hw) : hwBody;
       const dA = s.reshape ? s.reshape(hw, y, dF + b + rd) : dF + b + rd;
-      const dS = Math.min(Math.max(dA, s.dSide), s.dJoin);
-      d = au <= 3 ? dA + (au - 2) * (dS - dA) : dS + (au - 3) * (s.dJoin - dS);
+      const dS = Math.min(Math.max(dA, s.dSide), dJ);
+      d = au <= 3 ? dA + (au - 2) * (dS - dA) : dS + (au - 3) * (dJ - dS);
     }
-    d = Math.min(d, s.dJoin);
+    d = Math.min(d, dJ);
     const e = s.e;
     // the scan's queries skip the model point (no layer reads it): the same numbers, far fewer allocations
     if (!withP) return { u, y, d, lat: sg * lat, hw: hwBody, side: au >= 2 } as NoseQuery & { p: Vec3 };

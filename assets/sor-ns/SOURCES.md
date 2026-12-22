@@ -17,6 +17,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-sor-ns-18-bratislava.jpg` | SOR NS 18 Bratislava.jpg | https://commons.wikimedia.org/wiki/File:SOR_NS_18_Bratislava.jpg | Mirec240 | CC BY-SA 4.0 | shape, doors, front, livery |
 | `photo-sornsg18-ba37.jpg` | SORNSG18 BA37.jpg | https://commons.wikimedia.org/wiki/File:SORNSG18_BA37.jpg | Johnathen2004 | CC BY-SA 4.0 | shape, doors, front, livery |
 | `photo-plzensky-autobus-sor-ns-18.jpg` | Plzeňský autobus SOR NS 18.png | https://commons.wikimedia.org/wiki/File:Plze%C5%88sk%C3%BD_autobus_SOR_NS_18.png | Plzen1234 | CC BY-SA 4.0 | shape, doors, front, livery |
+| `photo-sor-nsg-12-baska-u-cihelny.jpg` | SOR NSG 12 - Baška, u cihelny.jpg | https://commons.wikimedia.org/wiki/File:SOR_NSG_12_-_Ba%C5%A1ka,_u_cihelny.jpg | Daniel Ulčák | CC BY-SA 4.0 | the tail head-on |
+| `photo-sor-ns-12-alba-iulia-2.jpg` | SOR NS 12 - Alba Iulia (2).jpg | https://commons.wikimedia.org/wiki/File:SOR_NS_12_-_Alba_Iulia_(2).jpg | Kyah117 | CC BY 4.0 | the door side: door and window rhythm, the roof's humps |
 
 Supplied by the user in the chat (origin and author not stated; kept as modelling references only):
 
@@ -27,4 +29,4 @@ Supplied by the user in the chat (origin and author not stated; kept as modellin
 
 ## Published figures
 
-- SOR NS 12 / NS 18 (2017 on): SOR Libchavy's low-floor city bus, the 12-metre NS 12 with three double doors and the articulated 18-metre NS 18 with four, with a diesel engine or on CNG (the NSG 12 / NSG 18, the gas tanks on the roof). About 12.0 m (NS 18 about 18.75 m) long, 2.55 m wide, about 3.05 m high (CNG about 3.35 m); axles at about 2.75 / 8.65 m (NS 18: 2.75 / 7.9 / 15.1 m, the joint at about 10.3 m); about 95 passengers (NS 18 about 150). All positions are approximate, read off the photographs above. Liveries: PMDP Plzen (white, red skirt, line, smile and roof edge) and DPB Bratislava (red, black window band) from the photographs; DPMLJ Liberec and DPMK Kosice approximate. Source: Czech Wikipedia "SOR NS 12" and the photographs.
+- SOR NS 12 / NS 18 (2017 on): SOR Libchavy's low-floor city bus, the 12-metre NS 12 with three double doors and the articulated 18-metre NS 18 with four, with a diesel engine or on CNG (the NSG 12 / NSG 18, the gas tanks on the roof). About 12.0 m (NS 18 about 18.75 m) long, 2.55 m wide, about 3.05 m high (CNG about 3.35 m); axles at about 2.7 / 8.6 m (NS 18: 2.7 / 8.6 / 15.35 m, the joint at about 10.6 m); about 95 passengers (NS 18 about 150). The NS 12: 210 kW, on CNG 213 kW (Czech Wikipedia). All positions are approximate, read off the photographs above. Liveries: PMDP Plzen (white, red skirt, line, smile and roof edge) and DPB Bratislava (red, black window band) from the photographs; DPMLJ Liberec and DPMK Kosice approximate. Source: Czech Wikipedia "SOR NS 12" and the photographs.

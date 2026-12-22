@@ -28,9 +28,10 @@ import { checkGameProperties, resolveParams, type CatalogFields, type GameProper
 import type { VehicleRig } from "./rig.ts";
 import { cityExport, extentOf, landmarkStyle, type CityExport } from "./cityVariants.ts";
 import { measureHelipad, type ExportedHelipad } from "./helipad.ts";
-import { chainProblems, exportedBlock, exportedTraffic, isVehicleCategory, trafficProblems, type ChainDesign, type ExportedCapacity, type ExportedTraffic } from "./traffic.ts";
+import { chainProblems, exportedBlock, exportedTraffic, isVehicleCategory, resolvedNumbers, trafficProblems, type ChainDesign, type ExportedCapacity, type ExportedTraffic } from "./traffic.ts";
 import { BUILDING_TRAFFIC } from "./trafficTable.ts";
 import { VEHICLE_CAPACITY } from "./capacityTable.ts";
+import { cabsFor, type CabMapping } from "./cabMapping.ts";
 
 /** A design's game properties as a meta entry carries them: a building's city use exported (cityVariants.ts). */
 export type ExportedGame = Omit<GameProperties, "city" | "variants" | "helipad"> & {
@@ -53,6 +54,7 @@ import { makerNativeOf, namesOf } from "./nativeNames.ts";
 import { isDraft, isInbox } from "./workshop.ts";
 import { ANIMAL_TOKEN_PRICES, PRICED_VEHICLE_CATEGORIES, STRUCTURE_TOKEN_PRICES, statedTokenPrice, vehicleTokenPrice } from "./tokenPrices.ts";
 import { linksOf, type ModelLink } from "./linkTable.ts";
+import { historyOf, type HistoryEntry } from "./historyTable.ts";
 import { LINE_COUNTS, LINE_PREVIEW_ID, LINE_STATIONS, lineCabinValue, lineStationValue } from "./cableCarLineIds.ts";
 import type { PassengerDoors } from "./passengerDoors.ts";
 
@@ -111,6 +113,8 @@ export interface MetaEntry {
    * square three-quarter view.
    */
   thumbSide?: ThumbSide;
+  /** A vehicle's cabs: the drawing and colour scheme round its Driver, Rear and Passenger cameras (docs/models/cabs.md). */
+  cab?: CabMapping;
   /** On-map size multiplier. */
   defaultScale?: number;
   license: string;
@@ -312,6 +316,11 @@ export interface CatalogRecord extends Omit<MetaEntry, "country"> {
    * tab only -- not part of the game's meta. Absent when it has none.
    */
   links?: ModelLink[];
+  /**
+   * What was done to the model, oldest first (historyTable.ts), for the site's History
+   * tab only -- not part of the game's meta. Absent when nothing is recorded.
+   */
+  history?: HistoryEntry[];
   /**
    * Set on a model not yet confirmed into the catalog (workshop.ts): a draft or an
    * inbox model. No game meta file carries it (docs/site/workshop.md). Absent for a
@@ -646,6 +655,24 @@ export function withCountry<T extends MetaEntry>(entry: T): T {
   return code ? { ...entry, country: code } : entry;
 }
 
+/** A vehicle entry with the cabs the game shows round its Driver, Rear and Passenger cameras (cabMapping.ts). */
+export function withCab<T extends MetaEntry>(entry: T): T {
+  return { ...entry, cab: vehicleCabs(entry) };
+}
+
+/** An entry's cabs, from what the catalog knows of it. */
+export function vehicleCabs(entry: Pick<MetaEntry, "id" | "category" | "group" | "traction" | "params" | "game">): CabMapping {
+  const capacity = VEHICLE_CAPACITY[entry.id];
+  // a model still in the inbox may state no capacity yet: the review page shows it as if it carried people
+  const seats = (values: ParamValues = {}): boolean =>
+    capacity ? (resolvedNumbers(entry.params ?? [], capacity, values).seats ?? 0) > 0 : !["loco", "wagon", "truck"].includes(entry.group);
+  const game = entry.game as { maxspeed?: number | null; weight?: number | null; aircraftKind?: string } | undefined;
+  return cabsFor({
+    id: entry.id, category: entry.category, group: entry.group, traction: entry.traction, year: yearOf(entry.id)?.year, country: countryOf(entry.id),
+    maxspeed: game?.maxspeed, weight: game?.weight, aircraftKind: game?.aircraftKind, params: entry.params, seats,
+  });
+}
+
 /** A vehicle entry with its measured passenger doors (none when it was not measured). */
 function withPassengerDoors<T extends MetaEntry>(entry: T, doors: PassengerDoors | null): T {
   if (!doors) return entry;
@@ -671,7 +698,7 @@ export function exportVehicleMeta(
     note: NOTE,
     count: designs.length,
     vehicles: designs.map((d) =>
-      withCountry(withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null)),
+      withCab(withCountry(withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null))),
     ),
   };
 }
@@ -762,6 +789,7 @@ export function catalogRecord(entry: MetaEntry, facts: BuiltFacts, references: R
     ...(namesOf(entry.id).length ? { names: [...namesOf(entry.id)] } : {}),
     ...(blurbOf(entry.id) ? { blurb: blurbOf(entry.id)! } : {}),
     ...(linksOf(entry.id).length ? { links: linksOf(entry.id).map((l) => ({ ...l })) } : {}),
+    ...(historyOf(entry.id).length ? { history: historyOf(entry.id).map((h) => ({ ...h })) } : {}),
     ...(isDraft(entry.id) ? { draft: true as const } : {}),
     ...(isInbox(entry.id) ? { inbox: true as const } : {}),
   };

@@ -282,7 +282,7 @@ describe("windows seen from inside", () => {
 
   // a pane per window on every kit's cabins: the coach kit's tram and coach, a bus,
   // the slice-lofted Shinkansen and the VT 18.16
-  for (const [id, params] of [["proc-vehicle-tatra-t3", {}], ["proc-vehicle-bmo-double-deck-coach", {}], ["proc-vehicle-karosa-renault-citybus-12m", {}], ["proc-vehicle-shinkansen-0", {}], ["proc-vehicle-dr-vt1816", {}], ["proc-vehicle-tgv-duplex", { unit: "bar" }]] as const)
+  for (const [id, params] of [["proc-vehicle-tatra-t3", {}], ["proc-vehicle-bmo-double-deck-coach", {}], ["proc-vehicle-karosa-renault-citybus-12m", {}], ["proc-vehicle-shinkansen-0", {}], ["proc-vehicle-dr-vt1816", {}], ["proc-vehicle-tgv-duplex", { unit: "trailer" }]] as const)
     it(`${id} shows its windows inside`, () => {
       const m = ALL_VEHICLES.find((d) => d.id === id)!.build(params) as unknown as { groups: Map<string, { part: number[] }>; parts: Array<{ name: string }> };
       const panes = m.groups.get("interiorGlass")?.part ?? [];

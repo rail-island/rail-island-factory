@@ -131,16 +131,16 @@ its passenger doors, in the motion its prototype has where the drawing allows:
 
 | Family | Motion |
 | --- | --- |
-| Tatra T3, KT4 (four-leaf folding), KT8D5 (four, the narrow outer doors three), GT4 (two) | `fold` inward, through doorways |
+| Tatra T3, KT4 (four-leaf folding), KT8D5 (four, the narrow outer doors three) | `fold` inward, through doorways |
 | the 81-71 metro car and the rebuilt 81-71M (into pockets in the wall) | `pocket` 2 |
-| Tatra T6A5, Bmo, DB Regio and DR double-deckers, CD 470, CD 471, MTR M-Train (sliding leaves stepping out 3 cm) | `plug` 2 |
-| UIC-Z (every operator), CD 680, DB 628 motor car, CD 843 (one-window doors), MAV MDmot trailers, TGV and TGV Duplex trailers, ICE 1, Shinkansen 0, DR VT 18.16 | `plug` 1 toward the car's middle (two-window doors `plug` 2) |
-| CSD Y-type, Balm, Bam, Be31, CD Y coach, ZSR coach, green-and-white coaches, CD 460 and 810, 812, M 131, M 240, M 296 / 853 / 854, JR KiHa 40 | `swing` inward through doorways: one leaf on the jamb toward the nearer end, two (a double door with a window a leaf) from both jambs |
+| Tatra T6A5, Bmo, DB Regio and DR double-deckers, CD 470, CD 471, MTR M-Train, GT4 (sliding leaves stepping out 3 cm) | `plug` 2 |
+| UIC-Z (every operator), CD 680, CD 810, DB 628 motor car, CD 843 (one-window doors), MAV MDmot trailers, TGV and TGV Duplex trailers, ICE 1, Shinkansen 0, DR VT 18.16 | `plug` 1 toward the car's middle (two-window doors `plug` 2) |
+| CSD Y-type, Balm, Bam, Be31, CD Y coach, ZSR coach, green-and-white coaches, CD 460 and 812, M 131, M 240, M 296 / 853 / 854, JR KiHa 40 | `swing` inward through doorways: one leaf on the jamb toward the nearer end, two (a double door with a window a leaf) from both jambs |
 | CD 451 / 452 | `swing` 2 inward through doorways |
 | CSD Bi20 compartment coach | `swing` 1 **outward** through doorways, the brass class numeral riding on its leaf |
 | DB n-Wagen coaches (the DB 628 design's other `unit` values) | `fold` 4 inward through doorways (a single door `swing` 1); the cab car's driver door stays shut |
 | every bus | `plug`: one leaf slides back toward the tail, two slide apart (a style with `swing: "out"` - the Blue Bird Vision's split service door - instead hinges its two leaves at the jambs and swings them out, `swing` with `outward`; a sill below the body's underside - a stepwell - keeps the leaves on the side, measured over the underside); right side only, as drawn; the shell cut open over the leaves into the cabin, a frame in the door style's `surround` (else `frame`) round the doorway |
-| AEC Routemaster, Bristol Lodekka | none: an open rear platform (`DoorStyle.open`): the doorway and its frame with no leaves, a fixed platform alcove behind it (`platformAlcove`, busAssembly.ts) instead of a cabin; in the door suite's `NO_DOORS` |
+| AEC Routemaster, Bristol Lodekka | none: an open rear platform (`DoorStyle.open`): the doorway and its frame with no leaves, a fixed platform alcove behind it (`platformAlcove`, busAssembly.ts) instead of a cabin; in the door suite's `NO_DOORS`. The Lodekka's platform is cut in its tail's face and drawn by `bristolLodekka.ts`, with no doorway at all |
 
 Where the native drawing paints one window across a door, the door opens as one
 leaf, so the window stays whole and its native-landmark comparison holds; a two-leaf

@@ -12,6 +12,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 |---|---|---|---|---|---|
 | `photo-break-wagonette-1890.jpg` | Break wagonette, 1890.jpg | https://commons.wikimedia.org/wiki/File:Break_wagonette,_1890.jpg | Sailko | CC BY 3.0 | wagonette body, benches, wheels |
 | `photo-charabanc-horse-drawn-wagon-late-19th-century.jpg` | Charabanc horse drawn wagon late 19th century.jpg | https://commons.wikimedia.org/wiki/File:Charabanc_horse_drawn_wagon_late_19th_century.jpg | Amateur photographer | Public domain | charabanc cross benches rising rearward, canopy |
+| `photo-royal-charabanc-19th-century-26769741549.jpg` | Royal Charabanc (19th century) (26769741549).jpg | https://commons.wikimedia.org/wiki/File:Royal_Charabanc_(19th_century)_(26769741549).jpg | Pedro Ribeiro Simões from Lisboa, Portugal | CC BY 2.0 | front: upswept dash, lamps on the front posts, scalloped canopy, curved seat ends |
+| `photo-carriage-sark.jpg` | Carriage - Sark.jpg | https://commons.wikimedia.org/wiki/File:Carriage_-_Sark.jpg | H. de Vegt | CC BY-SA 3.0 | rear and side of a wagonette in service |
 
 ## Published figures
 

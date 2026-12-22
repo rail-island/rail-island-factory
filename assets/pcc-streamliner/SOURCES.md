@@ -11,6 +11,13 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
 | `photo-bostonpicturewindow.jpg` | BostonPictureWindow.jpg | https://commons.wikimedia.org/wiki/File:BostonPictureWindow.jpg | Voogd075 at Dutch Wikipedia | CC BY-SA 3.0 | shape, proportions and colours |
+| `photo-pa-trolley-museumpcc-1711-pa2.jpg` | PA Trolley MuseumPCC 1711 PA2.jpg | https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA2.jpg | Acroterion | CC BY-SA 4.0 | Pittsburgh 1711: front, door side, livery |
+| `photo-pa-trolley-museumpcc-1711-pa3.jpg` | PA Trolley MuseumPCC 1711 PA3.jpg | https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA3.jpg | Acroterion | CC BY-SA 4.0 | Pittsburgh 1711: rear, door side |
+| `photo-pa-trolley-museumpcc-1711-pa1.jpg` | PA Trolley MuseumPCC 1711 PA1.jpg | https://commons.wikimedia.org/wiki/File:PA_Trolley_MuseumPCC_1711_PA1.jpg | Acroterion | CC BY 4.0 | Pittsburgh 1711: head-on front |
+| `photo-senator-john-heinz-history-center-img-7644.jpg` | Senator John Heinz History Center - IMG 7644.JPG | https://commons.wikimedia.org/wiki/File:Senator_John_Heinz_History_Center_-_IMG_7644.JPG | Daderot | Public domain | Pittsburgh 1724: front corner and blind side |
+| `photo-19671112-05-pat-1704-drake-loop-14314760557.jpg` | 19671112 05 PAT 1704 Drake Loop (14314760557).jpg | https://commons.wikimedia.org/wiki/File:19671112_05_PAT_1704_Drake_Loop_(14314760557).jpg | David Wilson from Oak Park, Illinois, USA | CC BY 2.0 | Pittsburgh 1704: door side square on, window and door places (another livery) |
+| `photo-pcc-4500-at-humber-loop.jpg` | PCC 4500 at Humber Loop.jpg | https://commons.wikimedia.org/wiki/File:PCC_4500_at_Humber_Loop.jpg | Rev Edward Brain, D.D. | CC BY-SA 3.0 | Toronto 4500: the Toronto livery |
+| `photo-route-15-pcc.jpg` | Route 15 PCC.jpg | https://commons.wikimedia.org/wiki/File:Route_15_PCC.jpg | Adam E. Moreira | CC BY-SA 3.0 | Philadelphia 2334: the Philadelphia livery |
 
 ## Published figures
 

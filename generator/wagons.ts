@@ -1,4 +1,4 @@
-// The freight wagons transferred from vlakosimdb: five designs, three of them
+// The freight wagons transferred from vlakosimdb: four designs, three of them
 // with their loads as hidden load parts (loadKit.ts, docs/models/loads.md). Each follows its simplemodel's XML clip shapes
 // (alongx sections, alongy plans, alongz elevations) and the native BMPs at
 // 0.1 m a pixel (assets/wagon-<name>/native/<key>/landmarks.json):
@@ -7,7 +7,8 @@
 //   veh-ua-open-wagon      n_ua-empty, n_ua#1..#3    loads: coal, iron ore, grain, stone, sand (the sand heap), wood
 //   veh-eas-open-wagon     n_eas, n_eas-drevo, -uhlo loads: coal, iron ore, grain, stone, sand, wood
 //   veh-raj-hopper-wagon   n_raj                     fixed
-//   veh-rah-tank-wagon     n_rah#1                   fixed
+//
+// The Rah tank wagon is drawn after photographs in its own module (rahTankWagon.ts).
 //
 // Source coordinates are the JT7 ones: x along the wagon from 0, y up from the
 // rail, +z the z_dec side; the model is (x - centre, y, z) with the centre midway
@@ -19,8 +20,8 @@ import type { CatalogFields, GameProperties, ParamSpec, ParamValues } from "./de
 import { BULK_LOOKS, LOAD_PALETTE, bulkLoads, cementLoadPart, itemLoadPart, lumberLoadPart } from "./loadKit.ts";
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
 import { wagonLod, type WagonLodItem } from "./lodClassic.ts";
-import { strokeText } from "./strokeFont.ts";
 import { resolveParams } from "./design.ts";
+import { RAH_NUMBER, rahTankWagon, rahTankWagonLod } from "./rahTankWagon.ts";
 import { EANOS_GAME, cdCargoEanos, cdCargoEanosLod } from "./cdCargoEanos.ts";
 
 /** The game-catalog fields of the wagons: rail vehicles in their own `wagon` group. */
@@ -42,7 +43,7 @@ export const WAGON_NUMBERS = {
   ua: { number: "21 54 5352 118-3", source: "illustrative: the native lettering is not legible; UIC format of a CD open wagon" },
   eas: { number: "21 54 5927 504-0", source: "read from the native z_dec.bmp (21 RIV / 54 CD / 592 7 504-1); the printed check digit 1 does not verify, corrected to 0" },
   raj: { number: "31 54 0835 102-3", source: "illustrative: the native lettering is not legible; UIC format of a CD hopper wagon" },
-  rah: { number: "33 54 7921 779-6", source: "read from the native z_dec.bmp (33 RIV / 54 CPAV / 792 1 779-0); the printed check digit 0 does not verify, corrected to 6" },
+  rah: { number: RAH_NUMBER, source: "read from photo-w7716042-3356-stat-brniste2012.jpg (the file title agrees)" },
 } as const;
 
 
@@ -489,179 +490,6 @@ export function rajHopperWagon(): MeshBuilder {
   return m;
 }
 
-// --- the Rah tank wagon -----------------------------------------------------------
-
-const RAH_PALETTE: Record<string, MaterialSpec> = {
-  tank: { color: "#c9c9c9", metallic: 0.25, roughness: 0.4 },
-  band: { color: "#c08820", roughness: 0.55 },
-  frame: { color: "#35353f", roughness: 0.75 },
-  steelwork: { color: "#5f585f", roughness: 0.6 },
-  ink: { color: "#151515", roughness: 0.6 },
-  grating: { color: "#3b3b3b", roughness: 0.7 },
-};
-
-/** The tank's rotation profile about y = 2.45 (XML `tank`: x, radius). */
-const RAH_AXIS = 2.45;
-const RAH_PROFILE: Array<[number, number]> = [[0.9, 0.45], [1.1, 0.95], [11.1, 0.95], [11.3, 0.45]];
-const RAH_SIDES = 16;
-/** The orange band's height on the tank sides (native rows 23..27). */
-const RAH_BAND: [number, number] = [2.2, 2.7];
-
-/** The heights of the shell's facet edges on the sides (the 16-gon's vertices). */
-const RAH_FACET_EDGES = ngon(RAH_SIDES, 0.95, Math.PI / RAH_SIDES, 0, RAH_AXIS).map(([, y]) => y);
-
-/** A convex polygon (u, v) cut by the line v = y: the pieces on either side (one, if it does not cross). */
-function splitAtY(poly: Array<[number, number]>, y: number): Array<Array<[number, number]>> {
-  const below: Array<[number, number]> = [];
-  const above: Array<[number, number]> = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i]!;
-    const b = poly[(i + 1) % poly.length]!;
-    if (a[1] <= y) below.push(a);
-    if (a[1] >= y) above.push(a);
-    if ((a[1] - y) * (b[1] - y) < 0) {
-      const p: [number, number] = [a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), y];
-      below.push(p);
-      above.push(p);
-    }
-  }
-  return [below, above].filter((q) => q.length >= 3);
-}
-
-/** Half the width of the tank's 16-sided shell at height y. */
-function shellHalf(y: number): number {
-  const ring = ngon(RAH_SIDES, 0.95, Math.PI / RAH_SIDES, 0, RAH_AXIS);
-  let best = 0;
-  for (let i = 0; i < ring.length; i++) {
-    const [za, ya] = ring[i]!;
-    const [zb, yb] = ring[(i + 1) % ring.length]!;
-    if ((ya - y) * (yb - y) <= 0 && Math.abs(yb - ya) > 1e-9) best = Math.max(best, Math.abs(za + ((y - ya) / (yb - ya)) * (zb - za)));
-  }
-  return best;
-}
-
-/** The face of the polygon (y0..y1 cut of the planar quad `q`), a few millimetres proud along its normal. */
-function bandPiece(c: Wagon, q: Vec3[], y0: number, y1: number, proud: number): void {
-  const cut = (ring: Vec3[], h: number, above: boolean): Vec3[] => {
-    const out: Vec3[] = [];
-    for (let i = 0; i < ring.length; i++) {
-      const a = ring[i]!;
-      const b = ring[(i + 1) % ring.length]!;
-      const inA = above ? a[1] >= h - 1e-9 : a[1] <= h + 1e-9;
-      const inB = above ? b[1] >= h - 1e-9 : b[1] <= h + 1e-9;
-      if (inA) out.push(a);
-      if (inA !== inB) {
-        const t = (h - a[1]) / (b[1] - a[1]);
-        out.push([a[0] + t * (b[0] - a[0]), h, a[2] + t * (b[2] - a[2])]);
-      }
-    }
-    return out;
-  };
-  const poly = cut(cut(q, y0, true), y1, false);
-  if (poly.length < 3) return;
-  const u = [q[1]![0] - q[0]![0], q[1]![1] - q[0]![1], q[1]![2] - q[0]![2]];
-  const v = [q[2]![0] - q[0]![0], q[2]![1] - q[0]![1], q[2]![2] - q[0]![2]];
-  let n = [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
-  const l = Math.hypot(n[0]!, n[1]!, n[2]!);
-  n = n.map((x) => x / l);
-  // outward: away from the tank's axis
-  const mid = q.reduce((s, p) => [s[0]! + p[0] / 4, s[1]! + p[1] / 4, s[2]! + p[2] / 4], [0, 0, 0]);
-  if (n[1]! * (mid[1]! - RAH_AXIS) + n[2]! * mid[2]! < 0) n = n.map((x) => -x);
-  const off = (p: Vec3): Vec3 => [p[0] + n[0]! * proud, p[1] + n[1]! * proud, p[2] + n[2]! * proud];
-  c.m.slab("band", poly.map(off), [-n[0]! * 0.003, -n[1]! * 0.003, -n[2]! * 0.003]);
-}
-
-/** The Rah ammonia tank wagon (vlakosimdb n_rah#1). */
-export function rahTankWagon(): MeshBuilder {
-  const c = new Wagon(RAH_PALETTE, 6.35);
-  const m = c.m;
-  const ring = (r: number) => ngon(RAH_SIDES, r, Math.PI / RAH_SIDES, 0, RAH_AXIS);
-  m.scope("frame", () => {
-    m.scope("underframe", () => c.box("frame", 0.5, 12.2, 0.8, 1.2, -1.4, 1.4));
-    m.scope("saddles", () => {
-      for (const [x0, x1] of [[1.5, 4.2], [8.1, 10.8]]) c.box("frame", x0!, x1!, 1.2, 1.7, -0.6, 0.6);
-    });
-  });
-  m.scope("tank", () => {
-    m.scope("shell", () => {
-      for (let k = 0; k + 1 < RAH_PROFILE.length; k++) {
-        const [x0, r0] = RAH_PROFILE[k]!;
-        const [x1, r1] = RAH_PROFILE[k + 1]!;
-        m.sweep("tank", "x", ring(r0), c.X(x0), ring(r1), c.X(x1), k === 0 || k === RAH_PROFILE.length - 2);
-      }
-    });
-    m.scope("band", () => {
-      // the orange band, painted on every shell facet it crosses
-      for (let k = 0; k + 1 < RAH_PROFILE.length; k++) {
-        const [x0, r0] = RAH_PROFILE[k]!;
-        const [x1, r1] = RAH_PROFILE[k + 1]!;
-        const [a, b] = [ring(r0), ring(r1)];
-        for (let i = 0; i < RAH_SIDES; i++) {
-          const j = (i + 1) % RAH_SIDES;
-          const q: Vec3[] = [[c.X(x0), a[i]![1], a[i]![0]], [c.X(x1), b[i]![1], b[i]![0]], [c.X(x1), b[j]![1], b[j]![0]], [c.X(x0), a[j]![1], a[j]![0]]];
-          if (Math.min(...q.map((p) => p[1])) < RAH_BAND[1] && Math.max(...q.map((p) => p[1])) > RAH_BAND[0]) bandPiece(c, q, RAH_BAND[0], RAH_BAND[1], 0.004);
-        }
-      }
-      for (const [x, e] of [[0.9, -1], [11.3, 1]] as Array<[number, number]>) {
-        const d = ngon(RAH_SIDES, 0.45, Math.PI / RAH_SIDES, 0, RAH_AXIS);
-        const pts = d.map(([z, y]): Vec3 => [c.X(x) + e * 0.004, y, z]);
-        bandPiece(c, pts.length > 4 ? pts : pts, RAH_BAND[0], RAH_BAND[1], 0);
-      }
-    });
-    m.scope("dome", () => m.loft("tank", rect(0.9, 0.8, c.X(6.45)), 3.3, rect(0.5, 0.6, c.X(6.45)), 4.0));
-    m.scope("walkway", () => c.box("grating", 5.2, 7.7, 3.38, 3.42, -0.42, 0.42));
-    m.scope("walkway handrail", () => {
-      for (const s of [-1, 1]) {
-        for (const x of [5.8, 7.4]) c.sideBox("steelwork", s, x, x + 0.06, 3.42, 3.9, 0.4, 0.45);
-        c.sideBox("steelwork", s, 5.8, 7.46, 3.84, 3.9, 0.4, 0.45);
-      }
-    });
-    // bold black capitals over the band (native columns 50..70, rows 23..27), laid on the shell's facets
-    m.scope("lettering", () => {
-      for (const s of [-1, 1]) {
-        const h = 0.38;
-        const [w, gap] = [0.29, 0.07];
-        const u0 = c.X(6.05) + (s > 0 ? -1 : 1) * (6 * w + 5 * gap) / 2;
-        // cut the bars at the shell's facet edges, so every piece lies on one flat facet
-        const flat = strokeText("\u010cPAVEX", u0, 2.235, h, w, gap, s < 0, 0.07);
-        let polys: Array<Array<[number, number]>> = [];
-        for (let i = 0; i + 2 < flat.length; i += 3) polys.push([flat[i]!, flat[i + 1]!, flat[i + 2]!]);
-        for (const cut of RAH_FACET_EDGES) polys = polys.flatMap((poly) => splitAtY(poly, cut));
-        const pts: Vec3[] = [];
-        for (const poly of polys)
-          for (let i = 1; i + 1 < poly.length; i++)
-            for (const [u, v] of [poly[0]!, poly[i]!, poly[i + 1]!]) pts.push([u, v, s * (shellHalf(v) + 0.008)]);
-        c.m.facets("ink", pts, [0, 0, s]);
-      }
-    });
-  });
-  for (const s of [1, -1])
-    m.scope(`${sideName(s)} boards`, () => {
-      for (const [i, [x0, x1]] of [[1.6, 4.1], [8.2, 10.7]].entries()) m.scope(`board ${i + 1}`, () => c.sideBox("ink", s, x0!, x1!, 1.2, 2.0, 0.85, 0.9));
-      m.scope("running number", () => c.letters(s, 0.906, 2.45, numberLines(WAGON_NUMBERS.rah.number, "\u010cPAV", 1.25, 0.12, 0.24), "letter", 0.84));
-      // the side ladder from below the frame to the walkway (native columns 52..57, rows 11..44)
-      m.scope("ladder", () => {
-        for (const x0 of [5.2, 5.7]) c.sideBox("steelwork", s, x0, x0 + 0.06, 0.55, 3.95, 0.98, 1.04);
-        for (let k = 0; k < 11; k++) c.sideBox("steelwork", s, 5.26, 5.7, 0.65 + k * 0.3, 0.69 + k * 0.3, 0.99, 1.03);
-      });
-    });
-  // the brake platform's railing at the +x end (XML `rail`: x 12.1..12.2)
-  m.scope("platform railing", () => {
-    for (const s of [-1, 1]) {
-      c.sideBox("steelwork", s, 12.1, 12.2, 1.2, 2.3, 1.3, 1.4);
-      c.sideBox("steelwork", s, 12.1, 12.2, 1.2, 2.2, 0.5, 0.6);
-    }
-    c.box("steelwork", 12.1, 12.2, 2.2, 2.3, -1.3, 1.3);
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0.05, 0.48, 0.6, 0.82, 1.1, 1.38) : c.drawGear(1, 12.65, 12.22, 12.1, 0.82, 1.1, 1.38)));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.675, 1.95));
-    m.scope("bogie 2", () => c.freightBogie(9.6, 1.9));
-  });
-  return m;
-}
-
 // --- low levels of detail ----------------------------------------------------------
 //
 // Each wagon's distant model (lodClassic.ts wagonLod): its body masses and load
@@ -724,20 +552,6 @@ export function rajHopperWagonLod(): MeshBuilder {
   return wagonLod({ palette: { ...WAGON_PALETTE, ...RAJ_PALETTE }, centre: 7.2, bogies: [[3.5, 1.9], [11.6, 1.9]], items });
 }
 
-/** The Rah from afar: the frame, the octagonal tank with its orange band, the dome, the black boards and the walkway (optional). */
-export function rahTankWagonLod(): MeshBuilder {
-  const r = RAH_PROFILE[1]![1];
-  const tank = ngon(8, r, Math.PI / 8, 0, RAH_AXIS).map(([z, y]) => [z, y] as const);
-  const items: WagonLodItem[] = [
-    { name: "underframe", kind: "block", x: [0.5, 12.2], y: [0.8, 1.2], z: 1.4, side: "frame" },
-    { name: "tank", kind: "sweep", axis: "x", sec: tank, a: [RAH_PROFILE[0]![0] + 0.1, RAH_PROFILE[3]![0] - 0.1], wall: [[1, RAH_BAND[0], "tank"], [RAH_BAND[0], RAH_BAND[1], "band"], [RAH_BAND[1], 4, "tank"]], caps: "tank" },
-    { name: "dome", kind: "sweep", axis: "x", sec: [[-0.4, 3.2], [0.4, 3.2], [0.3, 4.0], [-0.3, 4.0]], a: [6.0, 6.9], wall: "tank", caps: "tank" },
-    { name: "boards", kind: "panels", rects: [[1.6, 4.1, 1.2, 2.0], [8.2, 10.7, 1.2, 2.0]], z: 0.9, mat: "ink" },
-    { name: "walkway", optional: 10, kind: "block", x: [5.2, 7.7], y: [3.38, 3.42], z: 0.42, side: false, end: false, top: "grating" },
-  ];
-  return wagonLod({ palette: { ...WAGON_PALETTE, ...RAH_PALETTE }, centre: 6.35, bogies: [[2.675, 1.95], [9.6, 1.9]], items });
-}
-
 /** A wagon design: id, title, builder, parameters and its reference folder (assets/<folder>/). */
 export interface WagonDesign {
   id: string;
@@ -768,5 +582,5 @@ export const WAGON_DESIGNS: readonly WagonDesign[] = [
   { id: "proc-vehicle-ua-open-wagon", game: UA_OPEN_WAGON_GAME, title: "Ua Open Wagon", folder: "wagon-ua", build: uaOpenWagon, buildLod: uaOpenWagonLod },
   { id: "proc-vehicle-eas-open-wagon", game: EAS_OPEN_WAGON_GAME, title: "Eas Open Wagon", folder: "wagon-eas", moreFolders: ["cd-cargo-eanos"], build: easOpenWagon, buildLod: easOpenWagonLod, params: EAS_PARAMS },
   { id: "proc-vehicle-raj-hopper-wagon", game: { weight: 50, power: 0, maxspeed: 90, accel: null }, title: "Raj Hopper Wagon", folder: "wagon-raj", build: rajHopperWagon, buildLod: rajHopperWagonLod },
-  { id: "proc-vehicle-rah-tank-wagon", game: { weight: 40, power: 0, maxspeed: 100, accel: null }, title: "Rah Tank Wagon", folder: "wagon-rah", build: rahTankWagon, buildLod: rahTankWagonLod },
+  { id: "proc-vehicle-rah-tank-wagon", game: { weight: 33, power: 0, maxspeed: 100, accel: null }, title: "Rah Tank Wagon", folder: "wagon-rah", build: rahTankWagon, buildLod: rahTankWagonLod },
 ];

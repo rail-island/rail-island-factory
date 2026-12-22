@@ -28,9 +28,9 @@ const span = (ts: readonly Tri[], axis: number): [number, number] => {
 };
 
 describe("the later world buses", () => {
-  it("are 77 designs in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
-    expect(LATER).toHaveLength(77);
-    expect(new Set(LATER.map((b) => b.id)).size).toBe(77);
+  it("are 78 designs in the catalog's buses besides the camello, each with its OpenTTD entry", () => {
+    expect(LATER).toHaveLength(78);
+    expect(new Set(LATER.map((b) => b.id)).size).toBe(78);
     for (const b of LATER) {
       const id = proceduralId(b.id);
       expect(DESIGNS.has(id), id).toBe(true);
@@ -56,7 +56,7 @@ describe("the later world buses", () => {
         const OUTSIDE = (t: Tri) => !fittings.includes(t.material) && !t.material.startsWith("lamp");
         const [x0, x1] = span(ts.filter(OUTSIDE), 0);
         expect(x1 - x0).toBeCloseTo(spec.length, 1);
-        const [z0, z1] = span(ts.filter((t) => t.material !== "frame" && t.material !== "glass" && t.material !== "rubber" && t.material !== "hub"), 2);
+        const [z0, z1] = span(ts.filter((t) => t.material !== "frame" && t.material !== "glass" && t.material !== "rubber" && t.material !== "hub" && t.material !== "mirrorRed"), 2);
         expect(z1 - z0).toBeLessThanOrEqual(spec.width + 0.06);
         expect(span(ts, 1)[0]).toBeCloseTo(0, 5);
         // the tyres at the axles, metres from the nose
@@ -106,7 +106,8 @@ describe("the later world buses", () => {
 
   // regression: a detailed bonneted bus showed holes round its front wheels (thin fender
   // arcs, an open gap under the hood) and an arch trim floating ahead of its shell
-  it.each(LATER.filter((b) => b.spec().bonnet && b.spec().detail).map((b) => [b.id, b] as const))("%s closes its front: solid wings and an apron, no trim ahead of the shell", (_id, b) => {
+  // (a bus that draws its own bonnet, `own`, is checked in test/busFace.test.ts)
+  it.each(LATER.filter((b) => b.spec().bonnet && !b.spec().bonnet!.own && b.spec().detail).map((b) => [b.id, b] as const))("%s closes its front: solid wings and an apron, no trim ahead of the shell", (_id, b) => {
     const s = b.spec();
     const m = b.build();
     const ts = collectTriangles(...(Object.values(parseGlb(m.toGlb(b.id))) as [never, never]));

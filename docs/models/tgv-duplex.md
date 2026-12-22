@@ -1,27 +1,29 @@
 # TGV Duplex
 
-**Covers** - SNCF's double-deck high-speed train (`veh-tgv-duplex`): its references, dimensions, the `unit` parameter (the power car, the end trailer, the intermediate trailer, the bar car and the full train with its `cars`), the four liveries, how the bodies are lofted (the shared slice body), the power car's nose and pantographs, the trailers' Jacobs bogies in the train, the deviations and the tests.
-**Code** - `generator/tgvDuplex.ts`, `generator/sliceBody.ts`, `generator/sliceLoft.ts`, `generator/unitParts.ts` (`unitBogie`, with `sections` for a Jacobs bogie), `generator/emuParts.ts` (`pantograph`, `centreCoupler`), `generator/tramKit.ts` (`articulate`), `test/tgvDuplex.test.ts`, `assets/tgv-duplex/`
-**See also** - [foreign-units.md](foreign-units.md) (the single-deck TGV), [shinkansen-0.md](shinkansen-0.md), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [vehicle-rig.md](vehicle-rig.md), [lod.md](lod.md), [the source notes](../../assets/tgv-duplex/SOURCES.md)
+**Covers** - SNCF's double-deck high-speed train (`veh-tgv-duplex`): its references, dimensions, the `unit` parameter (the power car, the end trailer, the intermediate trailer, the bar car and the full train with its `cars`), the four liveries, the power car's nose (one painted surface) and pantographs, how the bodies are lofted (the shared slice body), the trailers' Jacobs bogies in the train, the deviations and the tests.
+**Code** - `generator/tgvDuplex.ts`, `generator/tgvDuplexFace.ts` (the nose), `generator/seriesCab.ts` and `generator/cabNose.ts` (its surface), `generator/sliceBody.ts`, `generator/sliceLoft.ts`, `generator/unitParts.ts` (`unitBogie`, with `sections` for a Jacobs bogie), `generator/emuParts.ts` (`pantograph`, `centreCoupler`), `generator/tramKit.ts` (`articulate`), `test/tgvDuplex.test.ts`, `test/face-tgv-duplex.test.ts`, `assets/tgv-duplex/`
+**See also** - [recognisable-trains.md](recognisable-trains.md) (the features and their measurements), [foreign-units.md](foreign-units.md) (the single-deck TGV), [shinkansen-0.md](shinkansen-0.md), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [vehicle-rig.md](vehicle-rig.md), [lod.md](lod.md), [the source notes](../../assets/tgv-duplex/SOURCES.md)
 
 ## The design
 
 | id | title | parameter | values (default first) | triangles |
 |---|---|---|---|---|
-| `veh-tgv-duplex` | TGV Duplex | `unit` | `powerCar`, `endTrailer`, `trailer`, `bar`, `train` | about 8,100 a power car, 3,900 to 4,900 a trailer |
-| | | `cars` (with `train` only) | `4` (default), `5` .. `8` | about 24,500 (4) to 35,500 (8) |
+| `veh-tgv-duplex` | TGV Duplex | `unit` | `powerCar`, `endTrailer`, `trailer`, `bar`, `train` | about 15,200 to 15,800 a power car, 5,400 to 6,900 a trailer |
+| | | `cars` (with `train` only) | `4` (default), `5` .. `8` | about 43,000 (4) to 63,000 (8) |
 | | | `livery` | `carmillon`, `original`, `inoui`, `ouigo` | |
 
-- `powerCar` - the power car (the default, the train's locomotive): the beak with
-  its lamp band, the windscreen and its louvred sill, the cab door, the machine
-  room's dark side panel and roof grilles, two pantographs - the rear one raised,
-  the front one folded. The nose is at +X; the rear end has a centre coupler.
-- `endTrailer` - the end trailer (R1 and R8, first class): coupled to a power
-  car at +X on its own bogie, the door by that end, six lower-deck and ten
-  upper-deck windows; its roof fairs down to the power car's height.
-- `trailer` - an intermediate double-deck trailer (second class): the door over
-  the +X joint, six lower-deck and nine upper-deck windows.
-- `bar` - the bar car R4: four wide upper-deck windows, two on the lower deck.
+- `powerCar` - the power car (the default, the train's locomotive): the nose with
+  its hatch, lamp glasses and windscreen, the cab door, the machine room's dark
+  side panel, eight louvres along each shoulder, two pantographs - the rear one
+  raised, the front one folded. The nose is at +X; the rear end has a centre coupler.
+- `endTrailer` - the end trailer (R1 and R8): coupled to a power car at +X on its
+  own bogie, seven upper-deck and five lower-deck windows, the door 3.9 m ahead of
+  the far joint; its roof runs down to the power car's height at the coupler.
+- `trailer` - an intermediate double-deck trailer (second class when alone): five
+  windows on each deck, the vestibule's and stairs' small windows, the door 3.6 m
+  ahead of the far joint, the air intakes at the other end.
+- `bar` - the bar car R4: five wide and three small upper windows, three dark panes
+  below, no passenger doors (as photographed) and so no cabin to look into.
 - `train` - the whole train of `cars` vehicles (below).
 
 A lone trailer stands on two bogies of its own 2.0 m in from its coupling planes,
@@ -30,24 +32,24 @@ the train its joints sit on Jacobs bogies instead.
 
 ## Liveries
 
-The power car's paint is four colours on paint edges of its slices - below the
-swoosh, the machine-room panel, the line along the swoosh, above it - and a
-trailer's seven bands between fixed edges (the lower deck's band, the line under
-the upper deck, the upper deck's window band):
+The nose's paint is layers of its surface (`NosePaint`): the swoosh, or the canopy
+with its edge, and the disc. Behind it the power car has bands between fixed edges
+(`power`), the trailers seven bands (`edges`, `trailer`):
 
-- `carmillon` - the 2008 refit: silver, blue rising from the beak over a white
-  line to the roof behind the cab, the navy machine-room panel, the SNCF logo and
-  the set number 249; trailers with the blue lower deck and a navy upper window
-  band.
-- `original` - 1996: silver, navy window bands on both decks, a navy band along
-  the power car, the DUPLEX lettering.
-- `inoui` - 2017: light grey over an anthracite lower body, a carmine line,
-  carmine doors.
-- `ouigo` - sky blue, the magenta disc with the white OUIGO on the power car, a
-  magenta line and magenta doors on the trailers.
-
-The original and Ouigo trailers' paint lines are approximate (see the source
-notes).
+- `carmillon` - silver over blue, the blue rising from the beak under a white line
+  to the cab door, the dark machine-room panel, the red SNCF tile, the set number
+  249; the trailers with a white line on either side of the blue, a white TGV on the
+  end trailer, the door in a leaning field of the class colour: red in first class,
+  green in second.
+- `original` - the same silver and blue as delivered from 1996, before the red tile:
+  plain white SNCF lettering and set 201 (both guessed, see the source notes).
+- `inoui` - 2017, set 286: white, the dark canopy from the hatch over the windscreen
+  to the cab's rear seam with its purple to carmine edge, TGV inOui on the flank; the
+  rear third anthracite with a carmine line. Trailers anthracite below, light grey
+  above a carmine line, carmine doors.
+- `ouigo` - set 761: sky blue all over, the same canopy without an edge, the red disc
+  with the white OUiGO round the cab side window, a pale ellipse behind it; trailers
+  without a line, red doors in a white frame.
 
 ## Dimensions
 
@@ -55,9 +57,9 @@ notes).
 |---|---|---|---|
 | length | 22.15 m nose to coupling plane | 21.845 m coupling plane to joint | 18.70 m joint to joint |
 | gaps | 0.70 m at the coupler | 0.30 m at a joint | 0.30 m |
-| bogies | two, 14 m apart (5.2 m and 19.2 m behind the nose) | its own 3.4 m behind the coupling plane, a Jacobs bogie at the joint | Jacobs bogies at both joints |
+| bogies | two, 14 m apart (4.75 m and 18.75 m behind the nose) | its own 3.4 m behind the coupling plane, a Jacobs bogie at the joint | Jacobs bogies at both joints |
 | wheelbase, wheels | 3.0 m, 920 mm | 3.0 m, 920 mm | 3.0 m, 920 mm |
-| width, height | 2.814 m, 4.05 m | 2.896 m, 4.32 m | 2.896 m, 4.32 m |
+| width, height | 2.814 m, 4.10 m | 2.896 m, 4.32 m | 2.896 m, 4.32 m |
 
 A ten-car train is 2 x 22.15 + 2 x 21.845 + 6 x 18.70 = 200.19 m, the published
 length. The design offers four to eight vehicles (the skill's limit for full
@@ -67,28 +69,34 @@ the eight-car train.
 
 ## Construction
 
-All bodies are lofted by the shared slice body (`sliceBody.ts`, as the
-Shinkansen 0 series). The power car's plan rounds from a 0.5 m wide beak to the
-full width 3.7 m back; its crown rises from the beak's 1.42 m over the bonnet
-(the windscreen's foot at 2.38 m, 2.6 m back) and the windscreen to the 4.05 m
-roof 6.6 m back. The swoosh is a pair of paint edges whose height rises along
-the car (1.2 m at the beak, the shoulder 9.6 m back); the machine-room panel is a
-pair of edges collapsed onto the belly outside 9.8 .. 20.9 m. Lamps, windscreen
-and cab windows are panes laid on the surface (`sidePane`, `crownPane`). The
-pantographs are the shared single-arm pantograph (`emuParts.ts`), hinged toward
-the middle of the roof; the rear one (19.4 m back) is raised to 5.34 m.
+The first 6.25 m of the power car are one painted surface (`tgvDuplexFace.ts`, on
+`drawCabFace`): the centre line `NOSE_PROFILE` (the hatch from 0.58 to 1.57 m, upright
+in its middle, rounded over at the top and tucked in at the chin), a corner that is
+broad and round in plan at the beak and tightens round the flat windscreen, the flanks
+drawn in under the hatch (`NOSE_TUCK`), the plough 0.24 .. 0.6 m behind it, and the livery as layers,
+so that windscreen, lamp glasses, grille, side window and paint lie flush in it. The
+flank ends 2.5 m back at the leading bogie and runs on over it at 1.0 m; a plate and a
+wall close it from inside. Seams, lenses, slats, the wiper and the lettering are thin
+triangles laid on the drawn facets (`lay`), with a back so that none shows through at
+the outline. One face object a livery is kept at module level, so its layers are
+worked out once.
+
+Behind the nose the power car is a shared slice body (`sliceBody.ts`) with a full,
+flat-topped roof (`arcPower` 2.8). The pantographs are the shared single-arm
+pantograph (`emuParts.ts`), 16.3 and 20.1 m behind the tip, the rear one raised.
 
 A trailer's bottom is 0.3 m over the rail between its bogies (the lower deck) and
-1.0 m over each bogie, with short ramps; its sides carry the door (its leaf in
-the bands, or the livery's door colour), two rows of windows and the class
-numeral.
+1.0 m over each bogie, with short ramps; the skirt leans in below the white line. Its
+sides carry the door, two rows of round-cornered windows and the class numeral.
 
 ## The full train
 
 `duplexTrain(n)` lays out a power car at each end, an end trailer behind each,
 `n - 4` intermediate trailers between them, the fourth trailer the bar car when
-there are six trailers or more; the rear end trailer and power car are drawn
-facing +X about their centres, then turned. Each vehicle is a section
+there are six trailers or more; the trailers behind the bar car (in a
+shorter train, behind its middle) and the rear power car are drawn facing +X about
+their centres, then turned, so every door stands toward the train's middle. The
+trailers ahead are first class, those behind second. Each vehicle is a section
 (`articulate`) hinged at the coupling or joint plane ahead of it. The power cars
 ride on their own two bogies, the end trailers on their own bogie by the power
 car; under every joint between two trailers is one Jacobs bogie (`unitBogie`
@@ -113,16 +121,17 @@ change the figures.
 
 ## Deviations
 
-- The power car's roof equipment besides the pantographs (the roof well, the
-  breakers, the cables) is left out; the grilles are flat panels.
+- The power car's roof well carries the breaker and one lead only; the louvres are
+  flat panels with their dividers. Its rear wall is not on any photograph.
+- The SNCF tile is a flat red without its gradient; the lettering is stroke lettering.
 - The trailers' bogies are the shared two-axle bogie with air springs; the
-  vestibules, stairs and the end trailer's luggage area are not shown in the
-  window layout beyond the door.
-- The single-deck TGV's design (`veh-tgv`) is separate and keeps its vlakosimdb
-  reconstruction.
+  bar car has no interior.
+- The single-deck TGV's design (`veh-tgv`) is separate, drawn from its own
+  photographs.
 
 ## Checking
 
+`test/face-tgv-duplex.test.ts` holds the features the type is known by.
 `pnpm exec vitest run test/tgvDuplex.test.ts` (ids and parameters, the four- and
 eight-car figures, the retired lengths, the 200.19 m ten-car formation, every car in every livery: the triangle cap, the
 envelope, its length, no coplanar faces; one raised and one folded pantograph;

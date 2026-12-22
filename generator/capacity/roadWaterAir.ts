@@ -101,6 +101,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-ship-cable-layer": { nothing: true, source: "a cable-laying vessel: crew and its own cable only" },
   "proc-vehicle-ship-crane-vessel": { nothing: true, source: "a crane vessel: lifts at sea, carries no cargo or passengers" },
   "proc-vehicle-ship-harbour-tug": { nothing: true, source: "a harbour tug: tows, carries nothing" },
+  "proc-vehicle-irisbus-crossway-le": { seats: 95, source: "Irisbus Crossway LE 12M: about 95 passengers, seated and standing (approx.)" },
   "proc-vehicle-skoda-706-rto": { seats: 41, source: "Skoda 706 RTO intercity: 41 seats (approx.)" },
   "proc-vehicle-small-airplane": { seats: 3, source: "size: judged from a Cessna-type four-seat light aircraft (pilot + 3)" },
   "proc-vehicle-solaris-urbino-15": { seats: 130, source: "Solaris Urbino 15: about 130 passengers (Solaris)" },

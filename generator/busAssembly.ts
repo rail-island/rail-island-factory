@@ -11,7 +11,7 @@
 import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import { drawJoint, type JointRig, type SectionRig, type VehicleRig } from "./rig.ts";
 import { drawShell, halfWidth, type Arch, type Paint } from "./busBody.ts";
-import { AXLE_FACTOR, axleBeam, busWheel, onSide, sideSlab, type BusFrame } from "./busKit.ts";
+import { AXLE_FACTOR, axleBeam, busWheel, onSide, roundSideSlab, sideSlab, type BusFrame } from "./busKit.ts";
 import { block, steeredWheels } from "./vehicleParts.ts";
 import { rollWheels } from "./rolling.ts";
 import { BUS_DETAIL_PALETTE, detailedBusWheel, detailedJoint, drawBusDetail, drawRouteDisplays, jointCollar, turntable, type DetailBus } from "./busDetail.ts";
@@ -69,6 +69,10 @@ export interface BusSpec {
    * on the same builder keep the plain wheels.
    */
   detail?: boolean;
+  /** A cover over each steered wheel (`s` +1 right), drawn in the wheel's own part so that it steers with it; none by default. */
+  wheelCover?: (m: MeshBuilder, s: number, x: number) => void;
+  /** False: no lit route displays in the side and rear windows (a bus of the blind and board age, or a design drawing its own). */
+  displays?: false;
   /** The end glass (`end` +1 the nose), where the rear route display goes (BusDraft.glaze). */
   endGlass?: Array<{ end: number; z: [number, number]; y: [number, number] }>;
 }
@@ -259,7 +263,7 @@ export function assembleBus(spec: BusSpec, bind?: (m: MeshBuilder) => void): Mes
       drawFittings(m, spec.fittings, lo, hi);
       if (spec.detail) {
         drawBusDetail(m, detail, lo, hi);
-        drawRouteDisplays(m, detail, lo, hi);
+        if (spec.displays !== false) drawRouteDisplays(m, detail, lo, hi);
         if (articulated && spec.bellows) {
           // the bellows' frames on this section's ends, and under the hinge ahead of it the turntable
           const ends: Array<[number, number]> = [];
@@ -273,7 +277,10 @@ export function assembleBus(spec: BusSpec, bind?: (m: MeshBuilder) => void): Mes
       }
     });
     if (i === 0) {
-      wheelNodes = steeredWheels(m, node, steer.x, ay, (s, z0, z1) => wheel(steer.x, z0, z1, s, spinName(spec.axles.indexOf(steer), s)), spec.tyres.single);
+      wheelNodes = steeredWheels(m, node, steer.x, ay, (s, z0, z1) => {
+        wheel(steer.x, z0, z1, s, spinName(spec.axles.indexOf(steer), s));
+        spec.wheelCover?.(m, s, steer.x);
+      }, spec.tyres.single);
     }
   });
 
@@ -330,6 +337,8 @@ export interface PaneStyle {
   vent?: number;
   glassMat?: string;
   surroundMat?: string;
+  /** The glass's corner radius (its surround's a little more), within one straight piece of the section; square when absent. */
+  round?: number;
 }
 
 /** How a passenger door looks: leaves in a frame material, each with panes. */
@@ -345,6 +354,10 @@ export interface DoorStyle {
   leafWidth?: number;
   /** The number of leaves, whatever the width (a double door: 2). */
   leaves?: number;
+  /** Paint across each sliding leaf by height, [y0, y1, material], under its glass: the livery's bands carried over the door (none by default). */
+  bands?: ReadonlyArray<readonly [number, number, string]>;
+  /** A wide rubber over each gap between sliding leaves, `w` across, riding on the leaf before it (none by default). */
+  rubber?: { mat: string; w: number };
   /** An open platform (a Routemaster's): the doorway and its frame, no leaves to open. */
   open?: boolean;
   /**
@@ -352,6 +365,26 @@ export interface DoorStyle {
    * service door: two leaves, one at each jamb) instead of sliding plug leaves.
    */
   swing?: "out";
+  /** A sliding leaf's lower part in another material, up to a line that slopes along it, `line` its height at the leaf's tail and nose ends; the first pane's glass ("glass" unless named) stands 6 cm over it. */
+  lower?: { mat: string; line: readonly [number, number]; glass?: string; /** A low light in the panel, its height range. */ foot?: readonly [number, number] };
+  /** A sliding leaf's panes as lights with rounded ends in black rubber: how far the glass stops short of the leaf's edges and its corner radius (square panes 6 cm in when absent). */
+  lights?: { inset: number; round: number };
+}
+
+/** A door leaf's rounded lights (DoorStyle.lights) on its face at `z`: the rubber and the glass on it. */
+function doorLights(m: MeshBuilder, a: number, b: number, panes: DoorStyle["panes"], o: NonNullable<DoorStyle["lights"]>, s: number, z: number): void {
+  const face = (mat: string, x0: number, x1: number, y0: number, y1: number, r: number, zz: number): void => {
+    const ring: Vec3[] = [];
+    for (const [cx, cy, from] of [[x1 - r, y1 - r, 0], [x0 + r, y1 - r, 1], [x0 + r, y0 + r, 2], [x1 - r, y0 + r, 3]] as const) for (let i = 0; i < 3; i++) {
+      const t = ((from + i / 2) * Math.PI) / 2;
+      ring.push([cx + r * Math.cos(t), cy + r * Math.sin(t), zz]);
+    }
+    m.facets(mat, ring.slice(1, -1).flatMap((p, i): Vec3[] => [ring[0]!, p, ring[i + 2]!]), [0, 0, s]);
+  };
+  for (const [y0, y1] of panes) {
+    face("frame", a + o.inset - 0.018, b - o.inset + 0.018, y0 - 0.018, y1 + 0.018, o.round + 0.012, z + s * 0.003);
+    face("glass", a + o.inset, b - o.inset, y0, y1, o.round, z + s * 0.006);
+  }
 }
 
 /**
@@ -384,8 +417,12 @@ export class BusDraft {
     const inset = st.inset ?? 0.06;
     this.lod.glass.push({ s, x: [x0 + inset, x1 - inset], y: [...st.glass] });
     this.fit(s > 0 ? "right windows" : "left windows", (x0 + x1) / 2, () => {
-      if (st.surround) sideSlab(this.m, st.surroundMat ?? "frame", this.frame, s, x0, x1, st.surround[0], st.surround[1], 0.012);
-      sideSlab(this.m, st.glassMat ?? "glass", this.frame, s, x0 + inset, x1 - inset, st.glass[0], st.glass[1], 0.022);
+      const slab = (mat: string, xa: number, xb: number, y: [number, number], proud: number, r: number): void => {
+        if (st.round) roundSideSlab(this.m, mat, this.frame, s, xa, xb, y[0], y[1], r, proud);
+        else sideSlab(this.m, mat, this.frame, s, xa, xb, y[0], y[1], proud);
+      };
+      if (st.surround) slab(st.surroundMat ?? "frame", x0, x1, st.surround, 0.012, (st.round ?? 0) + inset * 0.6);
+      slab(st.glassMat ?? "glass", x0 + inset, x1 - inset, st.glass, 0.022, st.round ?? 0);
       if (st.vent !== undefined && x1 - x0 > 0.9) sideSlab(this.m, st.surroundMat ?? "frame", this.frame, s, x0 + inset - 0.02, x1 - inset + 0.02, st.vent, st.vent + 0.04, 0.03);
     });
   }
@@ -452,7 +489,18 @@ export class BusDraft {
           const slide = leaves === 1 ? -lw : (l < leaves / 2 ? -1 : 1) * lw;
           mm.moved(plugMove(o, s, slide), () => {
             block(mm, st.leafMat, a, b, st.bottom, st.top, ...onSide(s, hw + 0.006, hw + 0.02));
-            for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
+            for (const [y0, y1, band] of st.bands ?? []) block(mm, band, a + 0.002, b - 0.002, y0 + 0.002, y1 - 0.002, ...onSide(s, hw + 0.01, hw + 0.023));
+            const low = st.lower;
+            if (low) {
+              const at = (x: number): number => low.line[0] + ((x - a) / (b - a)) * (low.line[1] - low.line[0]);
+              const panel = (mat: string, pts: Array<[number, number]>, proud: number): void => mm.slab(mat, pts.map(([x, y]): Vec3 => [x, y, s * (hw + proud)]), [0, 0, -s * 0.012]);
+              const [a1, b1, top] = [a + 0.06, b - 0.06, st.panes[0]![1]];
+              panel(low.mat, [[a + 0.004, st.bottom - 0.003], [b - 0.004, st.bottom - 0.003], [b - 0.004, at(b)], [a + 0.004, at(a)]], 0.024);
+              panel(low.glass ?? "glass", [[a1, at(a1) + 0.06], [b1, at(b1) + 0.06], [b1, top], [a1, top]], 0.026);
+              if (low.foot) panel(low.glass ?? "glass", [[a1, low.foot[0]], [b1, low.foot[0]], [b1, low.foot[1]], [a1, low.foot[1]]], 0.028);
+            } else if (st.lights) doorLights(mm, a, b, st.panes, st.lights, s, s * (hw + 0.02));
+            else for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
+            if (st.rubber && l + 1 < leaves) block(mm, st.rubber.mat, b + 0.01 - st.rubber.w / 2, b + 0.01 + st.rubber.w / 2, st.bottom + 0.02, st.top - 0.02, ...onSide(s, hw + 0.007, hw + 0.032));
             // reaching 1 cm into the frame above and below, so no slit is left at either end
             if (l + 1 < leaves) block(mm, mat, b - 0.02, b + 0.04, st.bottom - 0.01, st.top + 0.01, ...onSide(s, hw - 0.022, hw + 0.002));
           });

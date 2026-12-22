@@ -45,7 +45,8 @@
     41
    ],
    "nodes": [
-    "body/front-cab/glass-band"
+    "body/front-cab/glass-band",
+    "body/front-cab/right/glass-band"
    ],
    "tolerancePixels": 2,
    "uncertainty": "the raked cab corner"
@@ -226,11 +227,11 @@
     "left-side/windows/window-1/frame"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "moved deliberately: the photographs of 8607 and 8737 show six windows on this side, the drawing seven"
   },
   {
    "id": "lw7",
-   "element": "left window 7",
+   "element": "left window 6 (the last)",
    "view": "z_dec",
    "box": [
     127,
@@ -239,10 +240,10 @@
     42
    ],
    "nodes": [
-    "left-side/windows/window-7/frame"
+    "left-side/windows/window-6/frame"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "moved deliberately: the photographs of 8607 and 8737 show six windows on this side, the drawing seven"
   },
   {
    "id": "windscreen",
@@ -255,7 +256,9 @@
     41
    ],
    "nodes": [
-    "body/front-cab/glass-band"
+    "body/front-cab/glass-band",
+    "body/front-cab/left/glass-band",
+    "body/front-cab/right/glass-band"
    ],
    "tolerancePixels": 2,
    "uncertainty": "the end BMP is projected over the tapered sides as well; rows match, the width is the canvas's"
@@ -271,7 +274,9 @@
     51
    ],
    "nodes": [
-    "body/front-cab/red-band"
+    "body/front-cab/red-band",
+    "body/front-cab/left/red-band",
+    "body/front-cab/right/red-band"
    ],
    "tolerancePixels": 2,
    "uncertainty": "the end BMP is projected over the tapered sides as well; rows match, the width is the canvas's"

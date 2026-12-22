@@ -1,7 +1,7 @@
 # Czech diesel railcars
 
 **Covers** - the six Czech diesel railcar designs transferred from vlakosimdb: `veh-cd-810` (CD 810), `veh-cd-812` (CD 812 / 912 Esmeralda), `veh-cd-843` (CD 843 / 943 / 043), `veh-csd-m131` (CSD M 131.1 Hurvinek and its trailer), `veh-csd-m240` (CSD M 240.0) and `veh-csd-m296` (CSD M 296.1 / CD 853 / 854): what each parameter value builds, the railcar kit, the photographed cab faces (`cabNose.ts`), the scales to the published dimensions, CD's current blue (the Najbrt scheme) read from photographs, the measured comparison and the tests.
-**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/dmuM131.ts`, `generator/dmuM240.ts`, `generator/dmuM296.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
+**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/dmuM131.ts`, `generator/dmuM240.ts`, `generator/dmuM296.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [czech-emus.md](czech-emus.md) (the electric units and the same body builder), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), the source notes of [CD 810](../../assets/cd-810/SOURCES.md), [CD 812](../../assets/cd-812/SOURCES.md), [CD 843](../../assets/cd-843/SOURCES.md), [M 131.1](../../assets/csd-m131/SOURCES.md), [M 240.0](../../assets/csd-m240/SOURCES.md), [M 296.1](../../assets/csd-m296/SOURCES.md)
 
 ## The designs
@@ -12,9 +12,9 @@ centred between its buffer faces, so the cars of a set couple in any order.
 
 | design | parameter | value | vlakosimdb (db/train/dmu/...) | vehicle |
 |---|---|---|---|---|
-| `veh-cd-810` "CD 810" | `livery` | `red` (default) | cd_810#1 | the two-axle railcar (CSD M 152.0), red with a cream window band |
+| `veh-cd-810` "CD 810" | `livery` | `red` (default) | cd_810#1 | the two-axle railcar in its original CSD red and cream (M 152.0604) |
 | | | `yellowBand` | cd_810#2 | red with the yellow band (810 225-3) |
-| | | `blueWhite` | cd_810#3 | blue and white with the yellow lamp band |
+| | | `blueWhite` | cd_810#3 | blue and white with the yellow lamp band (810 563-7) |
 | | | `ivoryBand` | cd_810#4 | red with an ivory band (810 545-4) |
 | | | `cdBlue` | - (photographs) | CD's current blue, the Najbrt scheme (810 290-7) |
 | `veh-cd-812` "CD 812 / 912 Esmeralda" | `unit` | `motorCar` (default) | 812/cd_812.613 | the 812 "Esmeralda", the one 810 rebuilt in 2001 with new noses |
@@ -58,7 +58,7 @@ Choices:
 
 | design, car | over the buffers | triangles |
 |---|---|---|
-| CD 810 (each livery) | 13.97 m | about 9,200 to 9,900; 12,600 in CD's blue (the wordmarks) |
+| CD 810 (each livery) | 13.97 m | about 14,000 to 14,800; 15,100 in CD's blue (the wordmarks) |
 | CD 812, 912 | 14.47 m | about 14,700 and 14,400 |
 | CD 843, 943, 043 | 25.20 m | about 6,800, 6,000 and 5,400; in CD's blue 7,700, 6,500 and 5,400 |
 | CSD M 131.1, M 031 | 12.10 m | about 4,000 and 3,900 |
@@ -134,26 +134,27 @@ sides back to a join, where the body volume takes over with the same section.
 
 ## CD 810
 
-The body between the cab ends is the XML section (walls to 3.0 m, roof to 3.3 m)
-with the floor at 0.8 m dropping to 0.45 m at the door steps; lengths scaled by
-13.103 / 12.5 to the published body (13.97 m over the buffers); the axles 8.0 m
-apart (published) on 840 mm wheels with leaf springs; windows, doors and
-markings from the z_dec boxes.
+The native drawing gives the frame (lengths scaled by 13.103 / 12.5 to the
+published body, 13.97 m over the buffers); the photographs, measured in
+[recognisable-trains.md](recognisable-trains.md#cd-810), correct it. The body
+between the cab ends (`dmu810.ts`): walls to the 3.04 m eave, the arched roof to
+3.42 m, the floor line at 0.7 m under the cabs and doors and cut up to 0.905 m
+between them; six windows 1.345 m wide at a 1.536 m pitch with a light rim round
+the upper hopper light; one outward sliding leaf at each door with its class
+numeral; the long handrail and the mirror (folded to 48 mm off the side, the
+loading gauge's room); the two leaning engine covers in the body's colour, the
+boxes, louvres and tanks beside them and the door steps on their brackets (plate and edge coloured per livery); the axles 8.0 m apart
+(published) on 840 mm wheels with leaf springs.
 
-Each cab end, after 810 545-4 and 810 287-3: a flat face with 0.13 m plan
-corners, joining the body at the end windows' front edge; two windscreens 1.25 m
-wide either side of a 0.14 m body-coloured pillar, from the sill (2.0 m) to
-2.94 m, raked back 75 mm, in light grey rubber with a wiper each; the roof cap
-rounding back to the crown with the twin top lamps in a black oval housing; on
-the lamp band a protruding housing at each side with a white inner and a red
-outer lamp, the CD emblem between them and the running number under the left;
-the buffer beam with the coupling and hoses; and the snow plough under it, from
-0.74 m down to 0.18 m, its foot 60 mm ahead of the face and narrowed to 2.0 m,
-with a yellow edge. The liveries' lamp bands follow the photographs (from the
-sill down to 1.35 or 1.4 m, on the face and the sides alike) and wrap round the
-corners; the red livery keeps vlakosimdb's yellow front band (1.4 to 1.7 m)
-under its cream upper face, the blue-white its white upper face over the yellow
-band and the blue below.
+Each cab end (`cd810Cab.ts`, one `CabNose` over another): the face upright to
+the sill, the windscreens raked back 115 mm to a crease at 2.98 m, the roof peak
+standing 60 mm out over it and near upright, 35 mm of vee, 0.12 m corners; the
+lamp boxes standing 0.14 m out and running back round the corners; the beam and
+the apron 70 mm behind the skin, the apron's lower corners cut from the full
+width at 0.7 m to 1.76 m at 0.26 m. A livery (`Paint810`) states the bands of
+the side and of the face, the peak, the apron and its edge, the lamp boxes, the
+rubber and the lettering; `red` is the original CSD paint of M 152.0604, with
+that number, the CSD crest and a black apron.
 
 ## CD 812 / 912 Esmeralda
 
@@ -252,7 +253,7 @@ light blue #3c97de and white #eef0f2, the logo is `cdSideLogo`.
 
 | design, value | number | the paint | photographs |
 |---|---|---|---|
-| `veh-cd-810` `cdBlue` (CD 810 blue) | 810 290-7 | sides navy to 0.92 m, white to the navy line (1.86 m) under the windows, light blue to the eave, a white eave line, the navy roof, navy doors; the face's navy cap over the windscreens in black rubber, light blue round them, the navy line at the sill, the white lamp band (from 1.2 m) with the navy emblem (0.25 m) and number, navy below; the logo near the -X end | `assets/cd-810/photo-810-290-cd-blue.jpg`, `photo-810-641-cd-blue.jpg` |
+| `veh-cd-810` `cdBlue` (CD 810 blue) | 810 290-7 | sides navy to 0.92 m, white to the navy line (1.86 m) under the windows, light blue to the eave, a white band on the roof's edge, the navy roof, navy doors; the face's navy cap over the windscreens in black rubber, light blue round them, the navy line at the sill, the white lamp band (from 1.21 m) with the navy emblem (0.25 m) and number, navy below; the logo near the -X end | `assets/cd-810/photo-810-290-cd-blue.jpg`, `photo-810-641-cd-blue.jpg` |
 | `veh-cd-843` `livery=cdBlue` (CD 843 blue) | 843 007-6, 943 010-9, 043 007-4 | every car white to 1.58 m, the navy line to 1.74 m, light blue to the eave, the grey roof, navy doors and aprons; the cab fronts light blue up over the roof's rounding (a skin 4 mm over the last 0.6 m, each of its quads folded along the diagonal that bulges out so the grey roof never shows through), the door black down to the navy line, a red and a white lamp each side over it, the number in white on the line, the emblem on the white under the door; the motor car's windows and door in one black surround; the logo near the -X end, the trailer's emblem without the wordmark | `assets/cd-843/photo-843-007-cd-blue.jpg`, `photo-943-010-cd-blue.jpg`, `photo-043-liberec-cd-blue.jpg` |
 | `veh-csd-m296` `cd854Blue` (CD 854 blue) | 854 023-9 | the 854's layout; white to 1.72 m, the deep navy line to 1.94 m, light blue to the eave, a white line round the roof's edge and over the ends, the navy roof and domes; navy passenger doors, the cab and luggage doors in the bands; the 854's cab ends (above) with the number in white on the navy line and the navy emblem on the white, the navy apron and lamp box; the logo behind the -X cab door | `assets/csd-m296/photo-854-023-cd-blue.jpg` |
 
@@ -274,9 +275,10 @@ and front), orthographically from the GLB's vertices with the documented scales
 undone. `pnpm exec tsx generator/dmuReport.ts` writes `COMPARISON.md` in each
 folder (the first run recorded `baseline.json`); `--views <id> <dir> [k=v ...]`
 writes orthographic and three-quarter review views and prints the triangle count
-and any coplanar overlap. At the current revision: 810 0.89 -> 0.75 pp, 812
+and any coplanar overlap. At the current revision: 810 0.95 -> 1.9 pp, 812
 1.16 -> 0.20 pp, 843 0.21 -> 0.01, M 131 0.59 -> 0.22, M 240 0.66 -> 0.33, M 296
-0.35 pp. The 810's and 812's baselines are the models before their cab faces were
+0.35 pp. The 810 moved away from its drawing on purpose: it follows photographs (roof
+height, door feet, windscreens), and its test limit is 2 pp. The 810's and 812's baselines are the models before their cab faces were
 redrawn, measured on the same annotations. The 812 is compared on its side only
 (11 boxes): its face follows photographs, not the BMP. The 810's windscreen rows
 (F01, F02) stand 0.2 m taller than the BMP's, as photographed; its F07 was
@@ -286,13 +288,14 @@ tolerance are deliberate and named in each table.
 
 ## Tests
 
+`test/face-cd810.test.ts`: what makes the 810 recognisable, in every livery.
 `test/czechDmus.test.ts`: the six designs and their parameters; every
 combination within 16,000 triangles, on the rail, centred, within 3.1 m and
 4.7 m, its length over the buffers and its axles' positions, gauge and wheel
 radii; the 843's three cars sharing the 24.1 m body and which carry cabs; the
 trailers without engines and roof equipment; the 810 liveries sharing the body
-and the 812 / 912 their longer one; the cab faces' parts (the 810's plough, its
-foot 0.18 m over the rail and ahead of the face, and its two windscreen panes;
+and the 812 / 912 their longer one; the cab faces' parts (the 810's apron, its
+foot 0.26 m over the rail and behind the face, and its two windscreen panes;
 the 812 / 912's apron to 0.24 m, the windscreen 2.4 m wide over the lamp mask);
 the 854's cab ends (two windscreens, no gangway door, the headlamp box standing
 out, the apron) while the M 296.1 and 853 keep the gangway front; the 843's and

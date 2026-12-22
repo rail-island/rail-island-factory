@@ -37,4 +37,4 @@ All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px 
 - Author: Honza Groh
 - Licence: CC BY 3.0 / GFDL
 - Date: 2008-06-15
-- Shows: a CD Y-type dining car, side: the window layout and the single entrance of a dining car (a later red and grey livery).
+- Shows: a CD 24.5 m Y-type WR (50 54 88-80), side: a sister type, not the 26.4 m WRRm; used for the red and white paint and the entrance door only.

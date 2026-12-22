@@ -8,6 +8,12 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
+import * as sor from "./sorBuses.ts";
+import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
+import * as citelis from "./irisbusCitelis.ts";
+import * as kl from "./karosaLiaz.ts";
+import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
+import { tedomC12Shape } from "./tedomC12.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
@@ -43,21 +49,31 @@ export function atlanteanSpec(p?: ParamValues): WorldBusSpec {
 
 export const LODEKKA_PARAMS = liveryParam(["bristol", "Bristol Omnibus"], ["eastern", "Eastern Counties"]);
 
+/** The rear-platform LD with its 8.23 m Eastern Coach Works body, all its shape its own (bristolLodekka.ts). */
 export function lodekkaSpec(p?: ParamValues): WorldBusSpec {
+  const own = { wing: "#17191b", trim: "#a9aeb0", tread: "#4a4540", rim: "#2a2627", hub: "#8d9196" };
   const l = pick(LODEKKA_PARAMS, {
-    bristol: { body: "#1f5a35", band: "#15181c", cream: "#efe6c8" },
-    eastern: { body: "#b3202a", band: "#15181c", cream: "#efe6c8" },
+    bristol: { body: "#1f5a35", cream: "#efe6c8", ...own },
+    eastern: { body: "#b3202a", cream: "#efe6c8", ...own },
   }, p);
   const s = doubleDeck({
     length: 8.23, width: 2.44, height: 4.09,
-    axles: [{ at: 1.35 }, { at: 6.23, drive: true }],
-    doors: [[6.75, 7.75]],
+    axles: [{ at: LODEKKA.axle }, { at: 5.73, drive: true }],
+    // the open rear platform is cut in the tail's face: no doorway in the shell, no doors
+    doors: [],
     livery: l,
-    paint: [[-1, 7.9, 1.01, 2.16, "band"], [-1, 9, 2.17, 2.5, "cream"], [-1, 7.9, 2.51, 3.95, "band"], [-1, 9, 0.3, 0.42, "cream"]],
-    rake: 0.08,
+    paint: [[LODEKKA.bulkhead + 0.005, 9, 2.04, 2.44, "cream"]],
   });
-  // the front engine: its radiator grille in the front, none at the rear
-  return { ...s, grille: [0.6, 1.4, 0.45], lamps: { kind: "round", y0: 0.85, y1: 1.05 }, back: { ...s.back, grille: undefined }, door: { ...s.door, open: true }, detail: true, extras: refined.lodekka };
+  return {
+    ...s,
+    belt: 2.04, eave: 3.86, tumble: 0.07, roofEdge: 0.3,
+    front: { from: 3.86, rake: 0 }, rear: { from: 2.44, rake: 0.42, chamfer: [0.38, 0.35] },
+    windows: [], upper: { ...s.upper!, windows: [] },
+    back: { window: [3.05, 3.74, 0.8], lamps: 0.5 },
+    bonnet: { length: LODEKKA.bulkhead, top: [1.5, 1.59], half: 0.96, halfCab: { from: LODEKKA.from }, own: true },
+    faces: { rear: LODEKKA_TAIL }, displays: false, mirrors: "none",
+    detail: true, extras: lodekkaExtras,
+  };
 }
 
 export const PANORAMA_PARAMS = liveryParam(["wallaceArnold", "Wallace Arnold"], ["national", "National Express"]);
@@ -126,14 +142,21 @@ export function cityliner1Spec(): WorldBusSpec {
 export function d2uSpec(): WorldBusSpec {
   const s = doubleDeck({
     length: 9.8, width: 2.5, height: 4.25,
-    axles: [{ at: 2.2 }, { at: 7.4, drive: true }],
-    doors: [[0.3, 1.4], [7.8, 8.9]],
-    // BVG Berlin's yellow, cream round the windows
-    livery: { body: "#f2c500", band: "#15181c", cream: "#efe6c8" },
-    paint: [[-1, 11, 0.3, 0.6, "band"], [-1, 9.55, 1.01, 2.16, "band"], [-1, 11, 2.17, 2.5, "cream"], [-1, 9.55, 2.51, 4.11, "band"]],
-    rake: 0.1,
+    axles: [{ at: D2U.axles[0] }, { at: D2U.axles[1], drive: true }],
+    doors: D2U.doors.map(([a, b]) => [a, b]),
+    // the BVG's ivory beige, all over; the kit's side markers painted out
+    livery: { body: "#e2c684", bumper: "#dcbf7c", band: "#15181c", trim: "#1c1e20", seam: "#b89d62", rim: "#8d7d62", marker: "#e2c684" },
+    paint: [],
   });
-  return { ...s, lamps: { kind: "round", y0: 0.7, y1: 0.9 }, detail: true, extras: refined.d2u };
+  return {
+    ...s, floor: 0.42, belt: D2U.crease, eave: D2U.eave, tumble: 0.06, roofEdge: 0.35,
+    front: { from: 2.43, rake: 0.28, chamfer: [0.24, 0.3] }, rear: { from: 2.83, rake: 0.18, chamfer: [0.3, 0.32] },
+    windows: [], upper: { ...s.upper!, windows: [] },
+    door: { ...s.door, bottom: 0.45, top: 2.48, leafMat: "body", surround: "black" },
+    screen: { y0: 1.76, y1: 2.34, half: 1.14, upper: [3.57, 3.98] },
+    back: { window: [3.58, 3.99, 0.86], lamps: 0.62 },
+    faces: D2U_FACES, displays: false, mirrors: "none", detail: true, extras: d2uExtras,
+  };
 }
 
 export const COBUS_PARAMS = liveryParam(["cobus", "Cobus"], ["fraport", "Fraport"]);
@@ -218,8 +241,8 @@ export function citeaSpec(p?: ParamValues): WorldBusSpec {
 
 /**
  * The Irisbus Citelis (assets/irisbus-citelis/): the 12M and the articulated 18M, each
- * with the diesel engine or on CNG, its gas tanks under a long fairing on the roof
- * (a CNG label on the tail). DPO Ostrava's white, blue and yellow (the photographs of
+ * with the diesel engine or on CNG, its gas tanks under a long hood on the roof
+ * (irisbusCitelis.ts). DPO Ostrava's white, blue and yellow (the photographs of
  * its CNG fleet), RATP's and ATM Milano's.
  */
 export const CITELIS_PARAMS: readonly ParamSpec[] = [
@@ -240,34 +263,25 @@ export function citelisSpec(p?: ParamValues): WorldBusSpec {
   }, p);
   // 11.99 m, 2.71 + 6.12 m; the 18M 17.83 m, 2.71 + 5.355 + 6.575 m (the City Bus's figures, approx.)
   const length = long ? 17.83 : 11.99;
-  const L = length + 1;
   const base = lowFloor({
     length, width: 2.5, height: 3.0,
     axles: long ? [{ at: 2.71 }, { at: 8.065 }, { at: 14.64, drive: true }] : [{ at: 2.71 }, { at: 8.83, drive: true }],
-    doors: long ? [[0.25, 1.55], [5.2, 6.5], [10.25, 11.55], [15.65, 16.95]] : [[0.25, 1.55], [5.25, 6.55], [9.85, 11.15]],
-    ...(long ? { bodies: twoBodies(length, 9.55) } : {}),
-    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2", housing: "#b9bec4" }, rake: 0.2,
-    // (photographs) the skirt up to 0.84 m on the sides, the stripe over it, white up to
-    // the windows' sills at 1.3 m; across the nose the skirt dips to 0.62 m under the lamps
-    paint: [
-      [-1, L, 0.27, 0.62, "skirt"],
-      [0.3, L, 0.62, 0.84, "skirt"],
-      [0.3, L, 0.84, 0.9, "stripe"],
-      [-1, 0.3, 0.62, 0.68, "stripe"],
-      [0.3, length - 0.2, 1.24, 2.81, "band"],
-      [-1, 0.3, 1.06, 2.81, "band"],
-      [-1, length - 0.2, 2.81, 2.9, "edge"],
-    ],
+    doors: citelis.CITELIS_DOORS(long),
+    ...(long ? { bodies: citelis.CITELIS_BODIES } : {}),
+    livery: { ...l, black: "#1c1e20", housing: "#b9bec4", gutter: "#a9adb0", ventBar: "#4b5056", seam: "#8d9193" },
+    paint: citelis.CITELIS_PAINT(length),
   });
+  // its own ends, windows and roof (irisbusCitelis.ts)
   return {
-    ...base,
-    pane: { ...base.pane, glass: [1.3, base.eave - 0.12] },
-    screen: { ...base.screen, y0: 1.12 },
-    lamps: { kind: "corner", y0: 0.56, y1: 0.96, w: 0.5 },
-    grille: [0.99, 1.03, 0.42],
-    finish: { bumper: false, badge: { y: 0.6, r: 0.07 }, wipers: [[-1.0, 1.02, 6], [0.04, 1.02, 6]] },
-    detail: true,
-    extras: (c, s) => refined.citelis(c, s, { long, cng }),
+    ...base, belt: 1.25, tumble: 0.05,
+    pane: citelis.CITELIS_PANE, windows: [],
+    door: { ...base.door, top: citelis.CITELIS_DOOR_TOP, panes: [[0.42, citelis.CITELIS_DOOR_TOP - 0.06]] },
+    // the distant model's ends
+    front: { from: 1.2, rake: 0.1, chamfer: [0.26, 0.25] }, rear: { from: 2.2, rake: 0.16, chamfer: [0.24, 0.2] },
+    screen: { y0: 1.27, y1: 2.44, half: 1.12 }, back: { window: [2.28, 2.84, 0.92], lamps: 0.7 },
+    faces: { front: citelis.CITELIS_FRONT, rear: citelis.CITELIS_REAR },
+    mirrors: "none", displays: false, detail: true,
+    extras: (c, s) => citelis.citelisExtras(c, s, { long, cng }),
   };
 }
 
@@ -356,26 +370,33 @@ export const SM11_PARAMS = liveryParam(["dpp", "DPP Praha"], ["csad", "\u010cSAD
 
 export function sm11Spec(p?: ParamValues): WorldBusSpec {
   const l = pick(SM11_PARAMS, {
-    dpp: { body: "#efe3c0", rub: "#3c3c3c", red: "#c42a26" },
+    dpp: { body: "#efe3c0", rub: "#3c3c3c", red: "#d8341f" },
     csad: { body: "#efe3c0", rub: "#3c3c3c", red: "#2a5aa8" },
   }, p);
-  return { ...highFloor({
-    length: 11.04, height: 2.9,
-    axles: [{ at: 2.35 }, { at: 7.65, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [8.9, 10.1]],
-    livery: l, rake: 0.05,
-    paint: [[-1, 12, 0.35, 0.86, "red"], [-1, 12, 0.78, 0.86, "rub"]],
-  }), detail: true, extras: refined.sm11 };
+  const eave = kl.SM11_EAVE;
+  return {
+    ...highFloor({
+      length: 11.04, height: 2.9,
+      axles: [{ at: 2.35 }, { at: 7.65, drive: true }],
+      doors: [[0.5, 1.6], [4.64, 6.08], [9.02, 10.42]],
+      livery: { ...l, archTrim: l.red!, seam: "#8c7f5e", plateYellow: "#e0b23a" }, paint: kl.sm11Bands(11.04),
+    }),
+    belt: 1.68, eave, tumble: 0.05, roofEdge: 0.42,
+    front: { from: 1.5, rake: 0.1, chamfer: [0.3, 0.3] }, rear: { from: 1.5, rake: 0.1, chamfer: [0.3, 0.3] },
+    pane: { glass: [1.71, 2.49], inset: 0.01, round: 0.09 }, windows: [[1.66, 8.96]], pitch: 1.46,
+    door: { bottom: 0.38, top: 2.5, leafMat: "body", panes: [[1.7, 2.42]], leafWidth: 0.37, rubber: { mat: "black", w: 0.048 }, bands: [[0.38, kl.SM11_PAINT.low, "red"], [...kl.SM11_PAINT.band, "red"]] },
+    screen: { y0: 1.6, y1: 2.5, half: 1.12 }, back: { window: [1.6, 2.5, 1.12], lamps: 0.7 },
+    mirrors: "none", displays: false, detail: true, extras: kl.sm11Extras,
+    faces: { front: kl.SM11_FRONT, rear: kl.SM11_REAR },
+  };
 }
 
 /**
- * The TEDOM C 12 (assets/tedom-c12/): TEDOM's low-floor city bus of 2007-2012, built in
- * Trebic on the Kronos 123: low floor the whole length, three double doors, the engine in
- * a tower in the right rear corner. The C 12 G (default) carries its CNG bottles on the
- * roof under one long fairing behind the air conditioner; the diesel C 12 D has the
- * conditioner alone. DPMLJ Liberec's cream with the green roof and the yellow and green
- * lines along the skirt, Jablonec's plain white and DPB Bratislava's red with the white
- * roof and the coloured squares over the wheels (the photographs).
+ * The TEDOM C 12 (assets/tedom-c12/): TEDOM's low-floor city bus of 2007-2012, built in Trebic on
+ * the Kronos 123: low floor the whole length, three double doors, the engine in a tower in the left
+ * rear corner. The C 12 G (default) carries its CNG bottles on the roof under one hood from the
+ * windscreen back; the diesel C 12 D has the air conditioner alone. Its ends, sides, hoods and
+ * liveries are tedomC12.ts.
  */
 export const C12_PARAMS: readonly ParamSpec[] = [
   { name: "livery", title: "Livery", default: "liberec", values: [{ value: "liberec", title: "DPMLJ Liberec" }, { value: "jablonec", title: "DPMLJ Jablonec" }, { value: "bratislava", title: "DPB Bratislava" }] },
@@ -384,51 +405,10 @@ export const C12_PARAMS: readonly ParamSpec[] = [
 
 export function c12Spec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(C12_PARAMS, p);
-  const cng = v.fuel === "cng";
-  const l = pick(C12_PARAMS, {
-    liberec: { body: "#eeece2", skirt: "#14725c", stripe: "#f2c21b", nose: "#5c6166", band: "#15181c", pod: "#14725c", cool: "#eeece2", sqA: "#eeece2", sqB: "#eeece2", sqC: "#eeece2" },
-    jablonec: { body: "#f3f4f2", skirt: "#f3f4f2", stripe: "#f3f4f2", nose: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", cool: "#f3f4f2", sqA: "#f3f4f2", sqB: "#f3f4f2", sqC: "#f3f4f2" },
-    bratislava: { body: "#d8262b", skirt: "#d8262b", stripe: "#d8262b", nose: "#d8262b", band: "#15181c", pod: "#ecebe6", cool: "#d8262b", sqA: "#3d8fd6", sqB: "#f4f4f2", sqC: "#e9b21c" },
-  }, p);
-  // 12.03 x 2.55 m, wheelbase 6.02 m, front overhang 2.61 m, 3.35 m high over the CNG
-  // fairing (Czech Wikipedia); the body about 3.0 m. Doors (side views): ahead of the front
-  // axle, in the middle and behind the rear axle, the engine tower behind the last.
-  const length = 12.03;
-  const L = length + 1;
-  const height = 3.0;
-  const eave = height - 0.13;
-  const base = lowFloor({
-    length, width: 2.55, height,
-    axles: [{ at: 2.61 }, { at: 8.63, drive: true }],
-    doors: [[0.25, 1.5], [4.75, 6.0], [9.25, 10.45]],
-    // the windscreen nearly upright, a little raked under the display's cap
-    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2" }, rake: 0.15,
-    // (photographs) Liberec: a green skirt with a yellow line over it, the nose dark grey
-    // under the lamps; every livery: the black window band, the windscreen's surround
-    // black up to the cap. Bratislava: coloured squares over the rear wheels' arches.
-    paint: [
-      [-1, 0.3, 0.27, 0.74, "nose"],
-      [0.3, L, 0.27, 0.46, "skirt"],
-      [0.3, L, 0.46, 0.56, "stripe"],
-      [0.3, length - 0.25, 1.08, eave - 0.06, "band"],
-      [-1, 0.3, 1.1, eave - 0.06, "band"],
-      // (body-coloured on the other liveries, so every livery paints the same bands)
-      [7.45, 7.7, 0.7, 0.95, "sqA"], [7.75, 7.95, 0.95, 1.15, "sqB"], [7.15, 7.4, 0.95, 1.15, "sqC"],
-      [9.95, 10.2, 0.6, 0.85, "sqB"], [10.6, 10.85, 0.75, 1.0, "sqA"], [10.9, 11.15, 0.5, 0.75, "sqC"],
-      [11.25, 11.5, 0.85, 1.05, "sqB"], [11.55, 11.8, 0.6, 0.85, "sqA"],
-    ],
-  });
-  return {
-    ...base,
-    pane: { ...base.pane, glass: [1.12, base.eave - 0.12] },
-    screen: { ...base.screen, y0: 1.0 },
-    lamps: { kind: "corner", y0: 0.58, y1: 0.78, w: 0.42 },
-    grille: [0.84, 0.92, 0.42],
-    back: { ...base.back, window: [1.95, base.eave - 0.35, 0.9] },
-    finish: { bumper: false, badge: { y: 0.66, r: 0.06 }, wipers: [[-1.0, 1.04, 6], [0.04, 1.04, 6]] },
-    detail: true,
-    extras: (c, s) => refined.tedomC12(c, s, { cng }),
-  };
+  // 12.03 x 2.55 m, wheelbase 6.02 m, front overhang 2.61 m, 3.35 m high over the gas bottles' hood
+  // (Czech Wikipedia); the body about 3.0 m
+  const base = lowFloor({ length: 12.03, width: 2.55, height: 3.0, axles: [{ at: 2.61 }, { at: 8.63, drive: true }], doors: [], livery: {} });
+  return { ...base, ...tedomC12Shape(v.livery as string, v.fuel === "cng") };
 }
 
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);
@@ -467,67 +447,31 @@ export function cn12Spec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(CN12_PARAMS, p);
   const cng = v.fuel === "cng";
   const city = v.version === "bn";
-  const x = v.length === "123" ? 0.3 : 0;
+  const x = v.length === "123" ? 0.48 : 0;
+  // body: the raised rear and the sides over the rubbing line; front: the roof, the door panel and the sweep behind it;
+  // hood, flap, nose: the bonnet's lid, its corners, the bumper; line, upper: two lines under the windows
   const l = pick(CN12_PARAMS, {
-    arriva: { body: "#ece5c8", skirt: "#00a3a8", stripe: "#f2c418", line: "#00a3a8", upper: "#ece5c8", band: "#15181c", pod: "#ece5c8", nose: "#00a3a8", cove: "#00a3a8" },
-    arrivaMorava: { body: "#d42a32", skirt: "#8c9196", stripe: "#3a3d40", line: "#8c9196", upper: "#d42a32", band: "#15181c", pod: "#d42a32", nose: "#8c9196", cove: "#d42a32" },
-    transdev: { body: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", line: "#f3f4f1", upper: "#f3f4f1", band: "#15181c", pod: "#f3f4f1", nose: "#9aa0a6", cove: "#f3f4f1" },
-    csadSemily: { body: "#eff0ee", skirt: "#d3d6d8", stripe: "#d3d6d8", line: "#2a4f9c", upper: "#1f8a4c", band: "#15181c", pod: "#f3f4f2", nose: "#d3d6d8", cove: "#eff0ee" },
+    arriva: { body: "#1cb0a7", front: "#f0e8cd", skirt: "#1cb0a7", stripe: "#f3b91c", line: "#1cb0a7", upper: "#1cb0a7", nose: "#1cb0a7", flap: "#f0e8cd", hood: "#f0e8cd", pod: "#1cb0a7", vent: "#e9ece8" },
+    arrivaMorava: { body: "#d42a32", front: "#d42a32", skirt: "#8c9196", stripe: "#8c9196", line: "#d42a32", upper: "#d42a32", nose: "#8c9196", flap: "#8c9196", hood: "#d42a32", pod: "#d42a32", vent: "#d42a32" },
+    transdev: { body: "#f3f4f1", front: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", line: "#f3f4f1", upper: "#f3f4f1", nose: "#e9eae7", flap: "#f3f4f1", hood: "#f3f4f1", pod: "#f3f4f1", vent: "#e4e6e4" },
+    csadSemily: { body: "#eff0ee", front: "#eff0ee", skirt: "#d3d6d8", stripe: "#d3d6d8", line: "#2a4f9c", upper: "#1f8a4c", nose: "#d3d6d8", flap: "#eff0ee", hood: "#eff0ee", pod: "#f3f4f2", vent: "#e4e6e4" },
   }, p);
-  // 11.97 x 2.55 m (the 12,3 0.3 m longer between the axles; approx., read off side views).
-  // Low entry: the low front saloon 2.9 m high, the raised rear over the engine 3.12 m, its
-  // roof stepping up in one slope over the middle door (a deck on the roof) and its windows
-  // reaching higher; the windows stop 0.4 m short of the tail. The CN 12: axles at 2.3 and
-  // 8.8 m, doors at the nose and in the middle; the BN 12: axles at 2.6 and 9.0 m, its front
-  // door wider of the nose, the middle one further back, a third behind the rear axle.
-  const length = 11.97 + x;
-  const L = length + 1;
-  const height = 2.9;
-  const top = 3.12;
-  const eave = height - 0.13;
-  const axles = city ? [2.6, 9.0 + x] : [2.3, 8.8 + x];
+  // 11.79 x 2.525 m as published (the 12,3 is 12.27 m, the difference between the axles): the
+  // low front saloon 2.9 m high, the raised rear 3.12 m, the roof and the windows climbing over
+  // the middle door. The CN 12: axles at 2.35 and 8.53 m (a 6.18 m wheelbase), doors behind the nose and in the middle; the
+  // BN 12 has the same axles, its middle door further back and a third behind the rear axle.
+  // Its shape, sides and ends: sorBuses.ts.
+  const length = 11.79 + x;
+  const axles = [2.35, 8.53 + x];
   const doors: Array<[number, number]> = city
-    ? [[0.6, 1.5], [6.65, 8.05], [9.65 + x, 10.9 + x]]
-    : [[0.55, 1.45], [6.2, 7.6]];
-  const step = doors[1]![0] + 0.05;
-  const crown = step + 1.4;
+    ? [[0.71, 1.56], [6.4, 7.8], [9.2 + x, 10.45 + x]]
+    : [[0.71, 1.56], [6.2, 7.6]];
   const base = lowFloor({
-    length, width: 2.55, height,
+    length, width: 2.525, height: 2.9,
     axles: [{ at: axles[0]! }, { at: axles[1]!, drive: true }],
-    doors,
-    // the windscreen leans back about 20 degrees: 0.55 m over its height (side views), the front door behind its pillar
-    livery: l, rake: 0.55,
-    // (photographs) Arriva: turquoise up to the sills behind the front door, the yellow
-    // line through it, and over the windows; across the nose turquoise under the head lamps
-    // only. CSAD Semily: a green line over a blue one under the windows. Behind the step's
-    // slope the window band runs up the raised rear's side, the cove over it.
-    paint: [
-      [-1, 0.32, 0.27, 0.64, "nose"],
-      [0.32, L, 0.27, 1.12, "skirt"],
-      [0.32, L, 0.8, 0.85, "stripe"],
-      [0.32, L, 1.06, 1.12, "line"],
-      [0.32, L, 1.12, 1.18, "upper"],
-      [0.3, crown, 1.22, eave - 0.06, "band"],
-      [crown, length - 0.4, 1.22, top - 0.18, "band"],
-      [-1, 0.3, 1.08, eave - 0.06, "band"],
-      [1.3, crown, eave - 0.06, eave + 0.04, "cove"],
-      [crown, L, top - 0.18, top - 0.1, "cove"],
-    ],
+    doors, livery: { ...sor.CN_TRIM, ...l },
   });
-  return {
-    ...base,
-    floor: 0.36, belt: 1.2,
-    front: { ...base.front, from: 1.05 },
-    pane: { ...base.pane, glass: [1.25, base.eave - 0.1] },
-    windows: [[0.5, length - 0.4]],
-    screen: { ...base.screen, y0: 1.08 },
-    lamps: { kind: "corner", y0: 0.6, y1: 0.82, w: 0.42 },
-    grille: [0.84, 0.9, 0.5],
-    back: { ...base.back, window: [1.9, top - 0.4, 0.9] },
-    deck: { from: step, to: length, height: top, windows: [], pitch: 1.4, ramp: 1.4 },
-    detail: true,
-    extras: (c, s) => refined.sorCn12(c, s, { cng, crown }),
-  };
+  return sor.sorCn12(base, { cng, length, doors });
 }
 
 /**
@@ -549,48 +493,90 @@ export function nsSpec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(NS_PARAMS, p);
   const long = v.length === "18";
   const cng = v.fuel === "cng";
-  // body: the sides; skirt: the lower sides; line: the stripe over the skirt; smile: the
-  // band across the nose; housing: the lamp pods; roofEdge: the cove over the windows
+  // body: the roof; waist, skirt, line: the sides under the windows, along the floor and between them; roofEdge:
+  // the cove over the windows; smile: the hoop round the front; vee, bowl, housing: the V across the
+  // nose, the bowl under it, the lamp pods; tailPost, cap: the tail's pillars and the cap on the roof
   const l = pick(NS_PARAMS, {
-    dpmlj: { body: "#f3f4f2", skirt: "#1d4f9e", line: "#f2c312", smile: "#1d4f9e", housing: "#c9cdd1", roofEdge: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
-    dpb: { body: "#d8261f", skirt: "#d8261f", line: "#d8261f", smile: "#c9cdd1", housing: "#c9cdd1", roofEdge: "#d8261f", band: "#15181c", pod: "#d8261f", face: "#15181c" },
-    dpmk: { body: "#f3f4f2", skirt: "#0a6cb4", line: "#0a6cb4", smile: "#0a6cb4", housing: "#c9cdd1", roofEdge: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
-    pmdp: { body: "#f3f4f2", skirt: "#d6202b", line: "#d6202b", smile: "#d6202b", housing: "#c9cdd1", roofEdge: "#d6202b", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    dpmlj: { body: "#f3f4f2", waist: "#f3f4f2", skirt: "#1d4f9e", line: "#f2c312", smile: "#1d4f9e", vee: "#1d4f9e", bowl: "#f3f4f2", housing: "#c3c7cb", roofEdge: "#f3f4f2", tailPost: "#f3f4f2", cap: "#1d4f9e", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    dpb: { body: "#d8261f", waist: "#15181c", skirt: "#d8261f", line: "#15181c", smile: "#d8261f", vee: "#c3c7cb", bowl: "#d8261f", housing: "#c3c7cb", roofEdge: "#d8261f", tailPost: "#d8261f", cap: "#d8261f", band: "#15181c", pod: "#d8261f", face: "#15181c" },
+    dpmk: { body: "#f3f4f2", waist: "#f3f4f2", skirt: "#0a6cb4", line: "#0a6cb4", smile: "#0a6cb4", vee: "#c3c7cb", bowl: "#0a6cb4", housing: "#c3c7cb", roofEdge: "#f3f4f2", tailPost: "#f3f4f2", cap: "#0a6cb4", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    pmdp: { body: "#f3f4f2", waist: "#f3f4f2", skirt: "#d6202b", line: "#d6202b", smile: "#d6202b", vee: "#c3c7cb", bowl: "#d6202b", housing: "#c3c7cb", roofEdge: "#d6202b", tailPost: "#d6202b", cap: "#d6202b", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
   }, p);
-  // 12.0 x 2.55 x 3.05 m (CNG 3.35), axles 2.75 / 8.65; the NS 18 18.75 m, axles 2.75 /
+  // 12.0 x 2.55 x 3.05 m (CNG 3.42), axles 2.75 / 8.65; the NS 18 18.75 m, axles 2.75 /
   // 7.9 / 15.1 with the joint at 10.3 (approx., read off the photographs' side views).
+  // Its shape, sides and ends: sorBuses.ts.
   const length = long ? 18.75 : 12.0;
+  const base = lowFloor({
+    length, width: 2.55, height: 3.05,
+    axles: long ? [{ at: 2.7 }, { at: 8.6 }, { at: 15.35, drive: true }] : [{ at: 2.7 }, { at: 8.6, drive: true }],
+    doors: long ? [[0.46, 1.66], [5.1, 6.4], [11.4, 12.7], [16.4, 17.7]] : [[0.46, 1.66], [5.0, 6.3], [9.75, 11.05]],
+    ...(long ? { bodies: twoBodies(length, 10.6) } : {}),
+    livery: { ...sor.NS_TRIM, ...l },
+  });
+  return sor.sorNs(base, { long, cng, length });
+}
+
+/**
+ * The Irisbus Crossway LE (assets/irisbus-crossway-le/): Irisbus's low-entry bus of 2007 on
+ * (an Iveco Crossway LE after 2013), low floor from the nose to the middle door and the rear
+ * raised over the engine under the same level roof. Its doors are narrow: a single-leaf door
+ * ahead of the front axle and, on the city LE City, a single-leaf third door behind the rear
+ * axle; the double middle door stands just ahead of the rear axle on the two-door LE and in
+ * the middle of the wheelbase on the LE City. DPMLJ Liberec's white with the blue skirt and the
+ * yellow line, DPMB Brno's and DPP Praha's white over red, Veolia Transport's white with the
+ * red line - a player's request, the liveries approximate (no photograph of them yet).
+ */
+export const CROSSWAY_LE_PARAMS: readonly ParamSpec[] = [
+  { name: "version", title: "Version", default: "le", values: [{ value: "le", title: "Crossway LE" }, { value: "city", title: "Crossway LE City" }] },
+  ...liveryParam(["dpmlj", "DPMLJ Liberec"], ["dpmb", "DPMB Brno"], ["dpp", "DPP Praha"], ["veolia", "Veolia Transport"]),
+];
+
+export function crosswayLeSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(CROSSWAY_LE_PARAMS, p);
+  const city = v.version === "city";
+  // body: the sides; skirt: the lower sides; line: the stripe over the skirt; nose: under the lamps
+  const l = pick(CROSSWAY_LE_PARAMS, {
+    dpmlj: { body: "#f3f4f2", skirt: "#1d4f9e", line: "#f2c312", nose: "#1d4f9e", band: "#15181c", pod: "#f3f4f2" },
+    dpmb: { body: "#f4f4f1", skirt: "#d3252b", line: "#d3252b", nose: "#d3252b", band: "#15181c", pod: "#d9dde0" },
+    dpp: { body: "#f4f4f1", skirt: "#c42a26", line: "#8c9196", nose: "#c42a26", band: "#15181c", pod: "#f4f4f1" },
+    veolia: { body: "#f3f4f1", skirt: "#d3d6d8", line: "#e2001a", nose: "#e2001a", band: "#15181c", pod: "#f3f4f1" },
+  }, p);
+  // 12.0 x 2.55 x 3.08 m (3.3 over the air conditioner), axles at 2.65 / 8.7 m (approx.,
+  // read off the photographs' side views). Doors: the front one 0.95 m wide, the middle one
+  // 1.2 m, the LE City's third 0.95 m.
+  const length = 12.0;
   const L = length + 1;
-  const height = 3.05;
+  const height = 3.08;
   const eave = height - 0.13;
+  const doors: Array<[number, number]> = city
+    ? [[0.45, 1.4], [5.0, 6.2], [9.75, 10.7]]
+    : [[0.45, 1.4], [6.6, 7.8]];
   const base = lowFloor({
     length, width: 2.55, height,
-    axles: long ? [{ at: 2.75 }, { at: 7.9 }, { at: 15.1, drive: true }] : [{ at: 2.75 }, { at: 8.65, drive: true }],
-    doors: long ? [[0.3, 1.6], [5.1, 6.4], [11.4, 12.7], [16.4, 17.7]] : [[0.3, 1.6], [5.0, 6.3], [9.75, 11.05]],
-    ...(long ? { bodies: twoBodies(length, 10.3) } : {}),
-    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2", marker: "#ff9a2e", panel: "#dfe1e0" },
-    rake: 0.3,
+    axles: [{ at: 2.65 }, { at: 8.7, drive: true }],
+    doors,
+    // the windscreen leans back a little, the front door behind its pillar
+    livery: l, rake: 0.35,
     paint: [
-      // the black face (the chevron, the pods and the bowl stand on it: refined.sorNs)
-      [-1, 0.3, 0.27, eave - 0.06, "face"],
-      // the sides: the skirt, the line over it, the window band, the cove
-      [0.3, L, 0.27, 0.55, "skirt"],
-      [0.3, L, 0.93, 0.99, "line"],
-      [0.3, length - 0.2, 1.06, eave - 0.06, "band"],
-      [0.3, L, eave - 0.06, eave + 0.04, "roofEdge"],
+      [-1, 0.32, 0.27, 0.64, "nose"],
+      [0.32, L, 0.27, 0.62, "skirt"],
+      [0.32, L, 0.62, 0.7, "line"],
+      [0.3, length - 0.4, 1.12, eave - 0.06, "band"],
+      [-1, 0.3, 1.08, eave - 0.06, "band"],
     ],
   });
   return {
     ...base,
-    pane: { ...base.pane, glass: [1.1, base.eave - 0.1] },
-    // the tall windscreen over the black face, the route display inside its top
-    screen: { ...base.screen, y0: 1.0, y1: eave - 0.1, sign: [eave - 0.42, eave - 0.16] },
-    lamps: { kind: "corner", y0: 0.5, y1: 0.8, w: 0.46 },
-    // the window and the louvre are drawn with the tail (refined.sorNs)
-    back: { lamps: 1.0 },
-    finish: { nose: false, tail: false, wipers: [[-1.0, 0.9, 6], [0.04, 0.9, 6]] },
+    floor: 0.36, belt: 1.15,
+    front: { ...base.front, from: 1.05 },
+    pane: { ...base.pane, glass: [1.18, base.eave - 0.1] },
+    windows: [[0.5, length - 0.4]],
+    screen: { ...base.screen, y0: 1.04 },
+    lamps: { kind: "corner", y0: 0.6, y1: 0.84, w: 0.44 },
+    grille: [0.84, 0.92, 0.5],
+    back: { ...base.back, window: [1.95, eave - 0.35, 0.9] },
     detail: true,
-    extras: (c, s) => refined.sorNs(c, s, { long, cng }),
+    extras: refined.crosswayLe,
   };
 }
 
@@ -622,16 +608,24 @@ export function laz695Spec(): WorldBusSpec {
 }
 
 export function liaz677Spec(): WorldBusSpec {
-  return { ...highFloor({
-    length: 10.53, height: 3.0,
-    axles: [{ at: 2.5 }, { at: 7.65, drive: true }],
-    // the rear door clear of the rear arch's trim
-    doors: [[0.4, 1.7], [8.4, 9.7]],
-    // the yellow city livery with a cream roof
-    livery: { body: "#f2b200", rub: "#3c3c3c", white: "#efe6c8" },
-    paint: [[-1, 11.6, 0.78, 0.86, "rub"], [-1, 11.6, 2.62, 3.0, "white"]],
-    rake: 0.15,
-  }), detail: true, extras: refined.liaz677 };
+  return {
+    ...highFloor({
+      length: 10.53, height: 3.0,
+      axles: [{ at: 2.5 }, { at: 7.65, drive: true }],
+      // behind each axle: the front overhang is the engine's and the driver's
+      doors: [[3.18, 4.46], [8.76, 10.04]],
+      // the works' cream and maroon, on the Moscow transport museum's bus
+      livery: { body: "#efd68a", maroon: "#781524", roof: "#efdba0", mesh: "#a08c55", seam: "#4c3a22", archTrim: "#c9ccd0", door: "#dcb75c", fogYellow: "#e6cf2e" },
+      paint: kl.liazBands(10.53),
+    }),
+    belt: 1.7, eave: kl.LIAZ_EAVE, tumble: 0.04, roofEdge: 0.4,
+    front: { from: 1.5, rake: 0.25, chamfer: [0.5, 0.4] }, rear: { from: 2.6, rake: 0.05, chamfer: [0.32, 0.45] },
+    pane: { glass: [1.75, 2.67], inset: 0.01, round: 0.08 }, windows: [[1.9, 10.13]], pitch: 1.372,
+    door: { bottom: 0.38, top: 2.54, leafMat: "door", panes: [[1.72, 2.44]], leafWidth: 0.35 },
+    screen: { y0: 1.64, y1: 2.48, half: 1.12 }, back: { window: [1.77, 2.6, 1.15], lamps: 0.9 },
+    mirrors: "none", displays: false, detail: true, extras: kl.liazExtras,
+    faces: { front: kl.LIAZ_FRONT, rear: kl.LIAZ_REAR },
+  };
 }
 
 export function liaz5292Spec(): WorldBusSpec {
@@ -706,6 +700,8 @@ export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec
 export function sorCn12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(cn12Spec(p)); }
 export function sorNs(p?: ParamValues): MeshBuilder { return worldBus(nsSpec(p)); }
 export function sorNsLod(p?: ParamValues): MeshBuilder { return worldBusLod(nsSpec(p)); }
+export function irisbusCrosswayLe(p?: ParamValues): MeshBuilder { return worldBus(crosswayLeSpec(p)); }
+export function irisbusCrosswayLeLod(p?: ParamValues): MeshBuilder { return worldBusLod(crosswayLeSpec(p)); }
 export function ikarus55(): MeshBuilder { return worldBus(ikarus55Spec()); }
 export function ikarus55Lod(): MeshBuilder { return worldBusLod(ikarus55Spec()); }
 export function laz695(): MeshBuilder { return worldBus(laz695Spec()); }
@@ -743,8 +739,9 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
-  { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(10.6, 213, 90, [{ params: { fuel: "cng" }, weight: 11.4, power: 200 }]), references: "sor-cn12" },
-  { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 240, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 235 }, { params: { length: "18" }, weight: 16.9, power: 265 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
+  { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
+  { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 210, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 213 }, { params: { length: "18" }, weight: 16.9, power: 243 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
+  { id: "veh-irisbus-crossway-le", title: "Irisbus Crossway LE", spec: crosswayLeSpec, build: irisbusCrosswayLe, buildLod: irisbusCrosswayLeLod, params: CROSSWAY_LE_PARAMS, finishParams: ["livery"], game: g(10.9, 213, 90), references: "irisbus-crossway-le" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },
   { id: "veh-laz-695", title: "LAZ-695", spec: laz695Spec, build: laz695, buildLod: laz695Lod, game: g(7.4, 110, 70), references: "laz-695" },
   { id: "veh-liaz-677", title: "LiAZ-677", spec: liaz677Spec, build: liaz677, buildLod: liaz677Lod, game: g(8.4, 132, 70), references: "liaz-677" },

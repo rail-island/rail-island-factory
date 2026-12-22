@@ -379,7 +379,7 @@ export class Coach {
    * skin `proud` off it, the face a fan from the box's centre, the back `depth`
    * in. A rounded window's frame and glass (`window`'s `round`).
    */
-  roundPanel(v: Volume, mat: string, s: number, b: Box, r: number, proud: number, depth = 0.04, n = 3): void {
+  roundPanel(v: Volume, mat: string, s: number, b: Box, r: number, proud: number, depth = 0.04, n = 3, thin = false): void {
     const hw0 = halfWidth(v);
     const ys0 = v.section.map((p) => p[1]);
     const [minY, maxY] = [Math.min(...ys0), Math.max(...ys0)];
@@ -406,6 +406,7 @@ export class Coach {
     for (let i = 0; i < f.length; i++) {
       const [a, d] = [f[i]!, f[(i + 1) % f.length]!];
       pts.push(c, a, d);
+      if (thin) continue;
       backPts.push(cb, back(a), back(d));
       // the wall between the two outline points, facing out of the panel
       const [ra, rd] = [ring[i]!, ring[(i + 1) % ring.length]!];
@@ -413,7 +414,7 @@ export class Coach {
       this.m.facets(mat, [a, d, back(d), a, back(d), back(a)], out);
     }
     this.m.facets(mat, pts, [0, 0, s]);
-    this.m.facets(mat, backPts, [0, 0, -s]);
+    if (!thin) this.m.facets(mat, backPts, [0, 0, -s]);
   }
 
   /**
@@ -463,13 +464,15 @@ export class Coach {
   }
 
   /** A framed window: the frame over the whole box, the glass inset by `fw`. */
-  window(v: Volume, s: number, b: Box, opts: { frame?: string; glass?: string; fw?: number; end?: boolean; sash?: number; depth?: number; round?: number } = {}): void {
+  window(v: Volume, s: number, b: Box, opts: { frame?: string; glass?: string; fw?: number; end?: boolean; sash?: number; depth?: number; round?: number; thin?: boolean } = {}): void {
     if (recorder) return recorder.window(this, v, s, b, !!opts.end);
     const fw = opts.fw ?? 0.06;
     // `round`: the frame's corner radius on a side window (the glass's follows it, fw in)
     const r = opts.end ? undefined : opts.round;
+    // `thin` (with `round`): the pane laid on the skin without walls, for a car of many small windows
+    const lift = this.onLeaf ? 0.013 : 0.004;
     const draw = (mat: string, bb: Box, proud: number, depth = 0.04, radius?: number) =>
-      opts.end ? this.endPanel(v, mat, s, bb, proud, depth) : radius ? this.roundPanel(v, mat, s, bb, radius, proud, depth) : this.sidePanel(v, mat, s, bb, proud, depth);
+      opts.end ? this.endPanel(v, mat, s, bb, proud, depth) : radius && opts.thin ? this.roundPanel(v, mat, s, bb, radius, proud > 0.015 ? lift + 0.004 : lift, 0, 2, true) : radius ? this.roundPanel(v, mat, s, bb, radius, proud, depth) : this.sidePanel(v, mat, s, bb, proud, depth);
     // `depth`: how deep the frame reaches in (a pocket door's light keeps shallow)
     this.m.scope("frame", () => draw(opts.frame ?? "frame", b, 0.012, opts.depth, r));
     // the glass is a thin layer in front of the frame: its walls never meet the frame's

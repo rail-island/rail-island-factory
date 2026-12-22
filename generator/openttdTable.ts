@@ -89,7 +89,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-ua-open-wagon": wagon(50, "COAL", ["bulk", "piece"], { presets: presets() }), // approx.
   "proc-vehicle-eas-open-wagon": wagon(55, "COAL", ["bulk", "piece"], { variants: [at({ type: "eanos" }, { capacity: 66 })], presets: presets({ type: "eanos" }) }),
   "proc-vehicle-raj-hopper-wagon": wagon(55, "COAL", ["bulk"], { presets: presets() }), // approx.
-  "proc-vehicle-rah-tank-wagon": wagon(60, "OIL_", ["liquid"], { presets: presets() }), // approx.
+  "proc-vehicle-rah-tank-wagon": wagon(39, "OIL_", ["liquid"], { presets: presets() }), // kilolitres: 39,000 l painted on the wagon
   "proc-vehicle-sqns-container-wagon": wagon(60, "GOOD", ["piece", "express"], { presets: presets() }),
   "proc-vehicle-metrans-sggmrss": wagon(105, "GOOD", ["piece", "express"], { presets: presets() }),
   "proc-vehicle-pao-flat-wagon": wagon(50, "STEL", ["piece"], { presets: presets() }), // approx.
@@ -671,6 +671,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-karosa-sm11": pax(100, null, { presets: presets(...each("livery", "csad")) }), // approx.
   "proc-vehicle-sor-cn12": pax(90, null, { presets: presets(...each("version", "bn"), ...each("length", "123"), ...each("fuel", "cng"), ...each("livery", "arrivaMorava", "transdev", "csadSemily")) }), // approx.
   "proc-vehicle-tedom-c12": pax(100, null, { presets: presets(...each("livery", "jablonec", "bratislava"), ...each("fuel", "diesel")) }), // approx.
+  "proc-vehicle-irisbus-crossway-le": pax(95, null, { presets: presets(...each("version", "city"), ...each("livery", "dpmb", "dpp", "veolia")) }), // approx.
   "proc-vehicle-sor-ns": pax(95, null, { variants: [at({ length: "18" }, { capacity: 150 })], presets: presets(...each("length", "18"), ...each("fuel", "cng"), ...each("livery", "dpb", "dpmk", "pmdp")) }), // approx.
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.
@@ -1019,6 +1020,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-sncf-cc40100": loco(ELRL, { presets: presets() }),
   "proc-vehicle-sncf-bb22200": loco(ELRL, { presets: presets(...each("livery", "enVoyage", "fret")) }),
   "proc-vehicle-sncf-cc7100": loco(ELRL, { presets: presets(...each("livery", "green")) }),
+  "proc-vehicle-cp-2500": loco(ELRL, { presets: presets(...each("livery", "original")) }),
   "proc-vehicle-sncf-bb9200": loco(ELRL, { presets: presets(...each("livery", "capitole")) }),
   "proc-vehicle-sncf-bb27000": loco(ELRL, { presets: presets() }),
   "proc-vehicle-sncf-bb67400": loco(RAIL, { presets: presets(...each("livery", "fret")) }),

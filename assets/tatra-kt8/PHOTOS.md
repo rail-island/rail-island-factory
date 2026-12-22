@@ -1,6 +1,6 @@
 # Tatra KT8D5 - reference photos
 
-One parametric model, `livery` redWhite (vlakosimdb tram_ckd_kt8), red (tram_ckd_kt8#2) and modern (tram_ckd_kt8m).
+One parametric model, `livery` redWhite (vlakosimdb tram_ckd_kt8), red (tram_ckd_kt8#2) and modern (tram_ckd_kt8m). The photographs of 1512, 9003 and Miskolc's 211 are listed in [SOURCES.md](SOURCES.md), "Photographs".
 
 All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px on the long side and saved as JPEG (quality 85). The page URL is the exact percent-encoded title. All licences require attribution (BY) and, for BY-SA, share-alike.
 

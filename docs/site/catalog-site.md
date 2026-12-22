@@ -319,8 +319,9 @@ does not scroll: the preview takes the rest of the width and only the side panel
 scrolls, in its own column (`.factory--detail`). A narrow screen scrolls the whole
 page, preview first.
 
-The side panel has up to three tabs: **Specs** (the thumbnail and the spec list),
-**Source** (below) and **Sources** - the web pages the model was built from (the
+The side panel has up to four tabs: **Specs** (the thumbnail and the spec list),
+**Source** (below), **History** - what was done to the model, when and by which AI
+model ([model-history.md](model-history.md)) - and **Sources** - the web pages the model was built from (the
 record's `links`, [workshop.md](workshop.md)), then the source images
 (photos, drawings, native textures; the record's `references`,
 [../models/export.md](../models/export.md)). The Sources tab appears only for a
@@ -561,7 +562,7 @@ above), `/` the plain list. The query carries only what changes the page itself:
 `?p.<name>=<value>` a parametric model's non-default values (an unknown name or value falls back to the default) and `?load=` the viewer's load. The fragment after the `#` carries the rest
 ([seo-pages.md](seo-pages.md), "One URL per page"): `#q=` search,
 `#section=inbox` the untriaged models and `#section=drafts` the drafts ([workshop.md](workshop.md); an old `#section=workshop` opens the drafts), `#section=chains` the Chains tab and `&chain=<node id>` its picked node ([chains.md](chains.md); kept on a model page opened from it, so closing it returns to the tab), `#view=thumbs` the thumbnail layout, `#country=` the country chip (its name's slug, `united-kingdom`), `#sort=` and `#dir=` ordering, on a model page the
-list's chips as `#cat=`, `#sub=` and `#sub2=` (the Creator's names), `#tab=source` or `#tab=references` its Source or Sources tab and `#node=` the selected tree node (kept
+list's chips as `#cat=`, `#sub=` and `#sub2=` (the Creator's names), `#tab=source`, `#tab=references` or `#tab=history` its Source, Sources or History tab and `#node=` the selected tree node (kept
 only with the Source tab; a node id no longer in the tree selects nothing), and `#stage=openttd`
 the OpenTTD view of a vehicle OpenTTD can hold (a model without one drops it). Defaults are left out, so the plain list is the bare URL. Every one of them is still read from the query too (an older link, the fragment winning), and the old all-query form (`?model=`, `?cat=`) is rewritten to the path-and-fragment form. Opening and
 closing a model and picking a chip push a history entry; opening and closing reset the tab, node and stage; typing,

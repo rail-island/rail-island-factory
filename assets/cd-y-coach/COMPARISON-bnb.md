@@ -4,9 +4,9 @@
 **Code** - `generator/liveryCoach.ts`, `generator/cdYCoach.ts`, `generator/zsrCoach.ts`, `generator/uicZCoach.ts`, `generator/czskCoaches.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`.
 **See also** - [source notes](SOURCES.md), [Czech and Slovak coaches (CD Y, ZSR, UIC-Z)](../../docs/models/czsk-coaches.md).
 
-Model geometry revision (SHA-256 of comparison GLB): `43d62e05f7cbebc0e7054b27adb40d00ba4ad7c77acecd39cbbb03ab2d12de32`.
+Model geometry revision (SHA-256 of comparison GLB): `12359a5921f2033407a23d68e4fdd9b995f3415dcc0d7614d866de26b5b235b2`.
 
-Regenerate with `pnpm exec tsx generator/csdCoachReport.ts cd_bnb`. The baseline is the first authored geometry (`native/cd_bnb/baseline.json`); baseline and final use the same annotations. Built with `variant=bnb` of `veh-cd-y-coach`.
+Regenerate with `pnpm exec tsx generator/csdCoachReport.ts cd_bnb`. The baseline is the first authored geometry (`native/cd_bnb/baseline.json`); baseline and final use the same annotations. Built with `variant=bnb` of `proc-vehicle-cd-y-coach`.
 
 Canvases: sides 25 x 5 m (250 x 50 px), ends 3 x 5 m (30 x 50 px), including empty space, 0.1 m a pixel. Origin top left; x right, y down. Side u = 10 * source x = 10 * (Factory X + 12.25); both sides keep increasing source x, so the left (-Z) elevation is mirrored relative to an outside observer, as its BMP is. Ends are seen from outside: rear u = 10 * (z + 1.5), front u = 10 * (1.5 - z). v = 10 * (5 - y).
 
@@ -14,11 +14,11 @@ Each vector is (left, top, width, height). Percentages are 100*x/W, 100*y/H, 100
 
 | View | Boxes | Baseline MAE (pp) | Final MAE (pp) |
 |---|---:|---:|---:|
-| z_inc, right | 18 | 0.065 | 0.065 |
-| z_dec, left | 18 | 0.065 | 0.065 |
-| x_both, rear | 8 | 0.690 | 0.690 |
-| x_both, front | 8 | 0.690 | 0.690 |
-| All | 52 | 0.257 | 0.257 |
+| z_inc, right | 18 | 0.065 | 0.096 |
+| z_dec, left | 18 | 0.065 | 0.096 |
+| x_both, rear | 8 | 0.690 | 1.948 |
+| x_both, front | 8 | 0.690 | 1.948 |
+| All | 52 | 0.257 | 0.665 |
 
 One pixel is 0.400 pp horizontally on the sides, 3.333 pp horizontally on the ends and 2.000 pp vertically. The model was authored from these same measured boxes, so the residuals measure the transfer onto the XML body (tapered and rounded ends, sloped faces, 5 mm edge clearances) and the deliberate mechanical choices (1.75 m buffer spacing, round lamp lenses), not photographic accuracy.
 
@@ -28,7 +28,7 @@ Annotated views (generated locally, not committed):
 - z_dec, left: [native](../../export/review/cd_bnb/z_dec-left-native.svg), [model](../../export/review/cd_bnb/z_dec-left-model.svg)
 - x_both, rear: [native](../../export/review/cd_bnb/x_both-rear-native.svg), [model](../../export/review/cd_bnb/x_both-rear-model.svg)
 - x_both, front: [native](../../export/review/cd_bnb/x_both-front-native.svg), [model](../../export/review/cd_bnb/x_both-front-model.svg)
-- [Three-quarter view](../../export/review/cd_bnb/three-quarter.png), [thumbnail](../../export/thumbs/veh-cd-y-coach.png)
+- [Three-quarter view](../../export/review/cd_bnb/three-quarter.png), [thumbnail](../../export/thumbs/proc-vehicle-cd-y-coach.png)
 
 | ID | View | Element | Native pixel edges | Mesh scope(s) | Source % (x,y,w,h) | Model % | Signed delta (pp) | Baseline abs. mean (pp) | Final abs. mean (pp) | Uncertainty |
 |---|---|---|---|---|---|---|---|---:|---:|---|
@@ -44,12 +44,12 @@ Annotated views (generated locally, not committed):
 | R10 | z_inc, right | window 10 frame | 176, 19, 189, 30 | `body/right-side/window-10/frame` | 70.400, 38.000, 5.200, 22.000 | 70.400, 38.000, 5.200, 22.000 | -0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
 | R11 | z_inc, right | window 11 frame | 194, 19, 207, 30 | `body/right-side/window-11/frame` | 77.600, 38.000, 5.200, 22.000 | 77.600, 38.000, 5.200, 22.000 | 0.000, 0.000, -0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
 | R12 | z_inc, right | window 12 frame | 212, 19, 225, 30 | `body/right-side/window-12/frame` | 84.800, 38.000, 5.200, 22.000 | 84.800, 38.000, 5.200, 22.000 | -0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
-| R13 | z_inc, right | door 1 outline | 5, 18, 16, 38 | `body/right-side/door-1/outline` | 2.000, 36.000, 4.400, 40.000 | 2.000, 36.000, 4.400, 40.000 | 0.000, -0.000, 0.000, 0.000 | 0.000 | 0.000 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
-| R14 | z_inc, right | door 1 window 1 frame | 9, 20, 13, 29 | `body/right-side/door-1/window-1/frame` | 3.600, 40.000, 1.600, 18.000 | 3.600, 40.000, 1.600, 18.000 | -0.000, 0.000, 0.000, 0.000 | 0.000 | 0.000 | Native pixel edges of the door window; +/- one pixel. |
-| R15 | z_inc, right | door 2 outline | 229, 18, 240, 38 | `body/right-side/door-2/outline` | 91.600, 36.000, 4.400, 40.000 | 91.600, 36.000, 4.400, 40.000 | -0.000, -0.000, 0.000, 0.000 | 0.000 | 0.000 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
-| R16 | z_inc, right | door 2 window 1 frame | 232, 20, 236, 29 | `body/right-side/door-2/window-1/frame` | 92.800, 40.000, 1.600, 18.000 | 92.800, 40.000, 1.600, 18.000 | -0.000, 0.000, 0.000, 0.000 | 0.000 | 0.000 | Native pixel edges of the door window; +/- one pixel. |
-| R17 | z_inc, right | class marks | 29, 20, 228, 27 | `body/right-side/class-marks` | 11.600, 40.000, 79.600, 14.000 | 11.329, 40.598, 80.141, 12.804 | -0.271, 0.598, 0.541, -1.196 | 0.651 | 0.651 | Union of the class-mark patches; the numerals are drawn narrower than a plate. |
-| R18 | z_inc, right | emblem | 33, 32, 39, 36 | `body/right-side/emblem` | 13.200, 64.000, 2.400, 8.000 | 13.485, 64.401, 1.830, 7.195 | 0.285, 0.401, -0.570, -0.805 | 0.515 | 0.515 | The emblem patch; the drawn emblem keeps its own proportions. |
+| R13 | z_inc, right | door 1 outline | 5, 18, 16, 38 | `body/right-side/door-1/outline` | 2.000, 36.000, 4.400, 40.000 | 2.000, 36.000, 4.400, 42.400 | 0.000, -0.000, 0.000, 2.400 | 0.000 | 0.600 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
+| R14 | z_inc, right | door 1 window 1 frame | 9, 20, 13, 29 | `body/right-side/door-1/window-1/frame` | 3.600, 40.000, 1.600, 18.000 | 3.520, 40.000, 1.680, 18.000 | -0.080, 0.000, 0.080, -0.000 | 0.000 | 0.040 | Native pixel edges of the door window; +/- one pixel. |
+| R15 | z_inc, right | door 2 outline | 229, 18, 240, 38 | `body/right-side/door-2/outline` | 91.600, 36.000, 4.400, 40.000 | 91.600, 36.000, 4.400, 42.400 | -0.000, -0.000, 0.000, 2.400 | 0.000 | 0.600 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
+| R16 | z_inc, right | door 2 window 1 frame | 232, 20, 236, 29 | `body/right-side/door-2/window-1/frame` | 92.800, 40.000, 1.600, 18.000 | 92.800, 40.000, 1.680, 18.000 | 0.000, 0.000, 0.080, -0.000 | 0.000 | 0.020 | Native pixel edges of the door window; +/- one pixel. |
+| R17 | z_inc, right | class marks | 29, 20, 228, 27 | `body/right-side/class-marks` | 11.600, 40.000, 79.600, 14.000 | 11.440, 40.000, 79.920, 13.200 | -0.160, 0.000, 0.320, -0.800 | 0.651 | 0.320 | Union of the class-mark patches; the numerals are drawn narrower than a plate. |
+| R18 | z_inc, right | emblem | 33, 32, 39, 36 | `body/right-side/emblem` | 13.200, 64.000, 2.400, 8.000 | 13.383, 64.002, 2.033, 7.994 | 0.183, 0.002, -0.367, -0.006 | 0.515 | 0.139 | The emblem patch; the drawn emblem keeps its own proportions. |
 | L01 | z_dec, left | window 1 frame | 20, 19, 28, 30 | `body/left-side/window-1/frame` | 8.000, 38.000, 3.200, 22.000 | 8.000, 38.000, 3.200, 22.000 | 0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
 | L02 | z_dec, left | window 2 frame | 32, 19, 45, 30 | `body/left-side/window-2/frame` | 12.800, 38.000, 5.200, 22.000 | 12.800, 38.000, 5.200, 22.000 | -0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
 | L03 | z_dec, left | window 3 frame | 50, 19, 63, 30 | `body/left-side/window-3/frame` | 20.000, 38.000, 5.200, 22.000 | 20.000, 38.000, 5.200, 22.000 | 0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
@@ -62,25 +62,25 @@ Annotated views (generated locally, not committed):
 | L10 | z_dec, left | window 10 frame | 176, 19, 189, 30 | `body/left-side/window-10/frame` | 70.400, 38.000, 5.200, 22.000 | 70.400, 38.000, 5.200, 22.000 | -0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
 | L11 | z_dec, left | window 11 frame | 194, 19, 207, 30 | `body/left-side/window-11/frame` | 77.600, 38.000, 5.200, 22.000 | 77.600, 38.000, 5.200, 22.000 | 0.000, 0.000, -0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
 | L12 | z_dec, left | window 12 frame | 212, 19, 225, 30 | `body/left-side/window-12/frame` | 84.800, 38.000, 5.200, 22.000 | 84.800, 38.000, 5.200, 22.000 | -0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Connected component of the non-paint pixels in the window rows; +/- one pixel. |
-| L13 | z_dec, left | door 1 outline | 5, 18, 16, 38 | `body/left-side/door-1/outline` | 2.000, 36.000, 4.400, 40.000 | 2.000, 36.000, 4.400, 40.000 | 0.000, -0.000, 0.000, 0.000 | 0.000 | 0.000 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
-| L14 | z_dec, left | door 1 window 1 frame | 9, 20, 13, 29 | `body/left-side/door-1/window-1/frame` | 3.600, 40.000, 1.600, 18.000 | 3.600, 40.000, 1.600, 18.000 | -0.000, 0.000, 0.000, 0.000 | 0.000 | 0.000 | Native pixel edges of the door window; +/- one pixel. |
-| L15 | z_dec, left | door 2 outline | 229, 18, 240, 38 | `body/left-side/door-2/outline` | 91.600, 36.000, 4.400, 40.000 | 91.600, 36.000, 4.400, 40.000 | -0.000, -0.000, 0.000, 0.000 | 0.000 | 0.000 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
-| L16 | z_dec, left | door 2 window 1 frame | 232, 20, 236, 29 | `body/left-side/door-2/window-1/frame` | 92.800, 40.000, 1.600, 18.000 | 92.800, 40.000, 1.600, 18.000 | -0.000, 0.000, 0.000, 0.000 | 0.000 | 0.000 | Native pixel edges of the door window; +/- one pixel. |
-| L17 | z_dec, left | class marks | 29, 20, 228, 27 | `body/left-side/class-marks` | 11.600, 40.000, 79.600, 14.000 | 11.329, 40.598, 80.141, 12.804 | -0.271, 0.598, 0.541, -1.196 | 0.651 | 0.651 | Union of the class-mark patches; the numerals are drawn narrower than a plate. |
-| L18 | z_dec, left | emblem | 199, 32, 205, 36 | `body/left-side/emblem` | 79.600, 64.000, 2.400, 8.000 | 79.885, 64.401, 1.830, 7.195 | 0.285, 0.401, -0.570, -0.805 | 0.515 | 0.515 | The emblem patch; the drawn emblem keeps its own proportions. |
-| B01 | x_both, rear | gangway frame | 7, 17, 23, 37 | `rear-end/gangway` | 23.333, 34.000, 53.333, 40.000 | 23.333, 34.000, 53.333, 40.000 | -0.000, 0.000, 0.000, 0.000 | 0.000 | 0.000 | Native pixel edge estimate; +/- one pixel. |
+| L13 | z_dec, left | door 1 outline | 5, 18, 16, 38 | `body/left-side/door-1/outline` | 2.000, 36.000, 4.400, 40.000 | 2.000, 36.000, 4.400, 42.400 | 0.000, -0.000, 0.000, 2.400 | 0.000 | 0.600 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
+| L14 | z_dec, left | door 1 window 1 frame | 9, 20, 13, 29 | `body/left-side/door-1/window-1/frame` | 3.600, 40.000, 1.600, 18.000 | 3.520, 40.000, 1.680, 18.000 | -0.080, 0.000, 0.080, -0.000 | 0.000 | 0.040 | Native pixel edges of the door window; +/- one pixel. |
+| L15 | z_dec, left | door 2 outline | 229, 18, 240, 38 | `body/left-side/door-2/outline` | 91.600, 36.000, 4.400, 40.000 | 91.600, 36.000, 4.400, 42.400 | -0.000, -0.000, 0.000, 2.400 | 0.000 | 0.600 | Door edges read from the seam columns and the leaf colour; +/- two pixels. |
+| L16 | z_dec, left | door 2 window 1 frame | 232, 20, 236, 29 | `body/left-side/door-2/window-1/frame` | 92.800, 40.000, 1.600, 18.000 | 92.800, 40.000, 1.680, 18.000 | 0.000, 0.000, 0.080, -0.000 | 0.000 | 0.020 | Native pixel edges of the door window; +/- one pixel. |
+| L17 | z_dec, left | class marks | 29, 20, 228, 27 | `body/left-side/class-marks` | 11.600, 40.000, 79.600, 14.000 | 11.440, 40.000, 79.920, 13.200 | -0.160, 0.000, 0.320, -0.800 | 0.651 | 0.320 | Union of the class-mark patches; the numerals are drawn narrower than a plate. |
+| L18 | z_dec, left | emblem | 199, 32, 205, 36 | `body/left-side/emblem` | 79.600, 64.000, 2.400, 8.000 | 79.783, 64.002, 2.033, 7.994 | 0.183, 0.002, -0.367, -0.006 | 0.515 | 0.139 | The emblem patch; the drawn emblem keeps its own proportions. |
+| B01 | x_both, rear | gangway frame | 7, 17, 23, 37 | `rear-end/gangway` | 23.333, 34.000, 53.333, 40.000 | 19.000, 32.240, 62.000, 43.760 | -4.333, -1.760, 8.667, 3.760 | 0.000 | 4.630 | Native pixel edge estimate; the model follows the photographs (rollers 1.8 m over all, their heads at 3.39 m). |
 | B02 | x_both, rear | end door outline | 9, 19, 21, 37 | `rear-end/end-door/outline` | 30.000, 38.000, 40.000, 36.000 | 30.000, 38.000, 40.000, 36.000 | -0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Door between the gangway posts; +/- one pixel. |
-| B03 | x_both, rear | end door window 1 | 10, 20, 13, 29 | `rear-end/end-door/window-1/frame` | 33.333, 40.000, 10.000, 18.000 | 33.333, 40.000, 10.000, 18.000 | 0.000, 0.000, -0.000, 0.000 | 0.000 | 0.000 | Native pixel edge estimate; +/- one pixel. |
-| B04 | x_both, rear | end door window 2 | 17, 20, 20, 29 | `rear-end/end-door/window-2/frame` | 56.667, 40.000, 10.000, 18.000 | 56.667, 40.000, 10.000, 18.000 | 0.000, 0.000, -0.000, 0.000 | 0.000 | 0.000 | Native pixel edge estimate; +/- one pixel. |
-| B05 | x_both, rear | lamp 1 | 4, 34, 6, 36 | `rear-end/tail-lamps/lamp-1` | 13.333, 68.000, 6.667, 4.000 | 12.917, 67.750, 7.500, 4.500 | -0.417, -0.250, 0.833, 0.500 | 0.500 | 0.500 | Two-pixel lamp patch; a round lens is kept. |
-| B06 | x_both, rear | lamp 2 | 24, 34, 26, 36 | `rear-end/tail-lamps/lamp-2` | 80.000, 68.000, 6.667, 4.000 | 79.583, 67.750, 7.500, 4.500 | -0.417, -0.250, 0.833, 0.500 | 0.500 | 0.500 | Two-pixel lamp patch; a round lens is kept. |
-| B07 | x_both, rear | buffer head 1 | 2, 38, 7, 42 | `rear-end/buffers/buffer-1/sweep-1` | 6.667, 76.000, 16.667, 8.000 | 13.500, 75.600, 14.667, 8.800 | 6.833, -0.400, -2.000, 0.800 | 2.508 | 2.508 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |
-| B08 | x_both, rear | buffer head 2 | 23, 38, 28, 42 | `rear-end/buffers/buffer-2/sweep-1` | 76.667, 76.000, 16.667, 8.000 | 71.833, 75.600, 14.667, 8.800 | -4.833, -0.400, -2.000, 0.800 | 2.008 | 2.008 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |
-| F01 | x_both, front | gangway frame | 7, 17, 23, 37 | `front-end/gangway` | 23.333, 34.000, 53.333, 40.000 | 23.333, 34.000, 53.333, 40.000 | -0.000, 0.000, 0.000, 0.000 | 0.000 | 0.000 | Native pixel edge estimate; +/- one pixel. |
+| B03 | x_both, rear | end door window 1 | 10, 20, 13, 29 | `rear-end/end-door/window-1/frame` | 33.333, 40.000, 10.000, 18.000 | 34.000, 40.400, 11.667, 17.200 | 0.667, 0.400, 1.667, -0.800 | 0.000 | 0.883 | Native pixel edge estimate; +/- one pixel. |
+| B04 | x_both, rear | end door window 2 | 17, 20, 20, 29 | `rear-end/end-door/window-2/frame` | 56.667, 40.000, 10.000, 18.000 | 54.333, 40.400, 11.667, 17.200 | -2.333, 0.400, 1.667, -0.800 | 0.000 | 1.300 | Native pixel edge estimate; +/- one pixel. |
+| B05 | x_both, rear | lamp 1 | 4, 34, 6, 36 | `rear-end/tail-lamps/lamp-1` | 13.333, 68.000, 6.667, 4.000 | 10.767, 69.060, 9.800, 5.880 | -2.567, 1.060, 3.133, 1.880 | 0.500 | 2.160 | Two-pixel lamp patch; a round lens is kept. |
+| B06 | x_both, rear | lamp 2 | 24, 34, 26, 36 | `rear-end/tail-lamps/lamp-2` | 80.000, 68.000, 6.667, 4.000 | 79.433, 69.060, 9.800, 5.880 | -0.567, 1.060, 3.133, 1.880 | 0.500 | 1.660 | Two-pixel lamp patch; a round lens is kept. |
+| B07 | x_both, rear | buffer head 1 | 2, 38, 7, 42 | `rear-end/buffers/buffer-1/sweep-1` | 6.667, 76.000, 16.667, 8.000 | 11.167, 76.600, 19.333, 7.200 | 4.500, 0.600, 2.667, -0.800 | 2.508 | 2.142 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |
+| B08 | x_both, rear | buffer head 2 | 23, 38, 28, 42 | `rear-end/buffers/buffer-2/sweep-1` | 76.667, 76.000, 16.667, 8.000 | 69.500, 76.600, 19.333, 7.200 | -7.167, 0.600, 2.667, -0.800 | 2.008 | 2.808 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |
+| F01 | x_both, front | gangway frame | 7, 17, 23, 37 | `front-end/gangway` | 23.333, 34.000, 53.333, 40.000 | 19.000, 32.240, 62.000, 43.760 | -4.333, -1.760, 8.667, 3.760 | 0.000 | 4.630 | Native pixel edge estimate; the model follows the photographs (rollers 1.8 m over all, their heads at 3.39 m). |
 | F02 | x_both, front | end door outline | 9, 19, 21, 37 | `front-end/end-door/outline` | 30.000, 38.000, 40.000, 36.000 | 30.000, 38.000, 40.000, 36.000 | -0.000, 0.000, 0.000, -0.000 | 0.000 | 0.000 | Door between the gangway posts; +/- one pixel. |
-| F03 | x_both, front | end door window 1 | 10, 20, 13, 29 | `front-end/end-door/window-1/frame` | 33.333, 40.000, 10.000, 18.000 | 33.333, 40.000, 10.000, 18.000 | 0.000, 0.000, -0.000, 0.000 | 0.000 | 0.000 | Native pixel edge estimate; +/- one pixel. |
-| F04 | x_both, front | end door window 2 | 17, 20, 20, 29 | `front-end/end-door/window-2/frame` | 56.667, 40.000, 10.000, 18.000 | 56.667, 40.000, 10.000, 18.000 | 0.000, 0.000, -0.000, 0.000 | 0.000 | 0.000 | Native pixel edge estimate; +/- one pixel. |
-| F05 | x_both, front | lamp 1 | 4, 34, 6, 36 | `front-end/tail-lamps/lamp-2` | 13.333, 68.000, 6.667, 4.000 | 12.917, 67.750, 7.500, 4.500 | -0.417, -0.250, 0.833, 0.500 | 0.500 | 0.500 | Two-pixel lamp patch; a round lens is kept. |
-| F06 | x_both, front | lamp 2 | 24, 34, 26, 36 | `front-end/tail-lamps/lamp-1` | 80.000, 68.000, 6.667, 4.000 | 79.583, 67.750, 7.500, 4.500 | -0.417, -0.250, 0.833, 0.500 | 0.500 | 0.500 | Two-pixel lamp patch; a round lens is kept. |
-| F07 | x_both, front | buffer head 1 | 2, 38, 7, 42 | `front-end/buffers/buffer-2/sweep-1` | 6.667, 76.000, 16.667, 8.000 | 13.500, 75.600, 14.667, 8.800 | 6.833, -0.400, -2.000, 0.800 | 2.508 | 2.508 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |
-| F08 | x_both, front | buffer head 2 | 23, 38, 28, 42 | `front-end/buffers/buffer-1/sweep-1` | 76.667, 76.000, 16.667, 8.000 | 71.833, 75.600, 14.667, 8.800 | -4.833, -0.400, -2.000, 0.800 | 2.008 | 2.008 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |
+| F03 | x_both, front | end door window 1 | 10, 20, 13, 29 | `front-end/end-door/window-1/frame` | 33.333, 40.000, 10.000, 18.000 | 34.000, 40.400, 11.667, 17.200 | 0.667, 0.400, 1.667, -0.800 | 0.000 | 0.883 | Native pixel edge estimate; +/- one pixel. |
+| F04 | x_both, front | end door window 2 | 17, 20, 20, 29 | `front-end/end-door/window-2/frame` | 56.667, 40.000, 10.000, 18.000 | 54.333, 40.400, 11.667, 17.200 | -2.333, 0.400, 1.667, -0.800 | 0.000 | 1.300 | Native pixel edge estimate; +/- one pixel. |
+| F05 | x_both, front | lamp 1 | 4, 34, 6, 36 | `front-end/tail-lamps/lamp-2` | 13.333, 68.000, 6.667, 4.000 | 10.767, 69.060, 9.800, 5.880 | -2.567, 1.060, 3.133, 1.880 | 0.500 | 2.160 | Two-pixel lamp patch; a round lens is kept. |
+| F06 | x_both, front | lamp 2 | 24, 34, 26, 36 | `front-end/tail-lamps/lamp-1` | 80.000, 68.000, 6.667, 4.000 | 79.433, 69.060, 9.800, 5.880 | -0.567, 1.060, 3.133, 1.880 | 0.500 | 1.660 | Two-pixel lamp patch; a round lens is kept. |
+| F07 | x_both, front | buffer head 1 | 2, 38, 7, 42 | `front-end/buffers/buffer-2/sweep-1` | 6.667, 76.000, 16.667, 8.000 | 11.167, 76.600, 19.333, 7.200 | 4.500, 0.600, 2.667, -0.800 | 2.508 | 2.142 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |
+| F08 | x_both, front | buffer head 2 | 23, 38, 28, 42 | `front-end/buffers/buffer-1/sweep-1` | 76.667, 76.000, 16.667, 8.000 | 69.500, 76.600, 19.333, 7.200 | -7.167, 0.600, 2.667, -0.800 | 2.008 | 2.808 | Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider. |

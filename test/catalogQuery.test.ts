@@ -327,6 +327,12 @@ describe("the URL state", () => {
     expect(parseUrl(viewUrl({ ...v, node: "" })).node).toBe("");
   });
 
+  it("carries the history tab of an open model", () => {
+    const v = parseView("?model=proc-vehicle-cd-150&tab=history");
+    expect(v.tab).toBe("history");
+    expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-150/#tab=history");
+  });
+
   it("carries the references tab of an open model, without a node", () => {
     const v = { q: "", layout: "table" as const, ...NO_CHIPS, sort: DEFAULT_SORT, dir: "asc" as const, model: "proc-vehicle-cd-150", tab: "references" as const, node: null, stage: "3d" as const, params: {}, country: null, maker: null, openttd: false, section: "catalog" as const, chain: null };
     expect(viewUrl(v)).toBe("/model/proc-vehicle-cd-150/#tab=references");
