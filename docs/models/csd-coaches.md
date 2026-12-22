@@ -1,7 +1,7 @@
 # CSD coaches
 
 **Covers** - the nine CSD passenger coaches and vans transferred from vlakosimdb, as seven CSD designs (CSD A and B are one parametric model) plus the CSD livery of the Bmo double-deck coach: their sources and photographs, the shared coach builder, running numbers, the per-coach choices and deviations, the native-raster comparison and its tests.
-**Code** - `generator/csdCoaches.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
+**Code** - `generator/csdCoaches.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
 **See also** - [vehicles.md](vehicles.md), [bmo-double-deck.md](bmo-double-deck.md), [cd-green-white.md](cd-green-white.md), [parameters.md](parameters.md), [skyscrapers.md](skyscrapers.md) ("Flicker"), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
@@ -29,7 +29,7 @@ vlakosimdb vehicles (each with its design, parameters, native folder and centre)
 | `veh-csd-be31` | CSD Be31 | two-axle coach with narrower enclosed end vestibules (side and end doors), seven windows and a toilet | 15.50 m | two axles 9.40 m apart, leaf springs | about 3,900 |
 | `veh-csd-bi20` | CSD Bi20 | short two-axle compartment coach: a door to each of six compartments, brass window frames, open end platforms with railings and side steps | 12.60 m | two axles 7.90 m apart, a queen-post truss | about 3,700 |
 | `veh-bmo-double-deck-coach` (`livery=csd`) | Bmo Double-Deck Coach | blue and beige double-deck coach (see [bmo-double-deck.md](bmo-double-deck.md)): a lower deck dropped to 0.2 m between the bogies, six upper and six lower windows, double doors with canopies, single-level ends, yellow emblem wings | 26.80 m | bogies 19.80 m apart, 2.50 m wheelbase | about 6,400 |
-| `veh-csd-dsk` | CSD Dsk | two-axle planked luggage van: framing posts and diagonal braces, a large sliding door, lookout duckets and an open platform at the +X end | 10.50 m | two axles 6.20 m apart | about 3,200 |
+| `veh-csd-dsk` | CSD Dsk | two-axle planked guard's van (class Ds-k, 1948-1951): posts and two braces a side in the body's green, a sliding door under a hood, glazed lookout duckets, a stove chimney and a railed platform at the +X end; own module `csdDsk.ts`, `test/face-csd-dsk.test.ts` | 10.50 m | two axles 6.20 m apart | about 7,800 |
 
 The source tree names every element: `body/<right|left>-side/window-<n>/frame`,
 `.../door-<n>/outline`, `<front|rear>-end/buffers/buffer-<n>`, `running-gear/bogie-<n>`
@@ -44,11 +44,11 @@ at most 1600 px) listed with author, licence and what they show in its
 confirmed, among others, the Balm's cream skirt and lining, the green Y coach's
 centre inscription and the Bmo's dropped centre. They also caught one mismatch:
 the Balm and Bam door leaves are cream above and red below (as the native BMPs
-paint them too), not one colour; the leaves now follow the body's bands. Be31,
-Bi20 and Dsk have no photograph of their own type: Be31 keeps close-ups of the
+paint them too), not one colour; the leaves now follow the body's bands. Be31 and
+Bi20 have no photograph of their own type: Be31 keeps close-ups of the
 similar Ce 3-2252 (the ventilator hoods over its windows, now modelled), Bi20 a
 Prussian compartment coach as a type reference (the footboard under the doors,
-now modelled), and Dsk a similar CSD luggage van. Most photographs show later
+now modelled). Most photographs show later
 liveries; the colours follow the native BMPs.
 
 ## Sources and coordinates
@@ -130,7 +130,7 @@ sides, centred where its native BMP has the inscription, in yellow
 | Bmo | 50 54 26-18 134-1 | photograph (now Bmto292); the large "CSD" sits between the emblem wings |
 | Be31 | Be 2-4157 | illustrative, no photograph of the type |
 | Bi20 | Bi 3-1820 | illustrative, no photograph of the type |
-| Dsk | Dsk 4-1210 | illustrative, in the format of the photographed van Ddk 6-3777 |
+| Dsk | 30 54 940 5 127-2 | photographed as Da-k of CD Cargo; `Ds-k` and `CSD` are its class and owner before 1983 (inferred) |
 
 The 12-digit UIC numbers carry a check digit (`uicCheckDigit`: weights 2, 1, 2,
 ... from the right over the first eleven digits, digit sums, the difference to
@@ -146,7 +146,7 @@ the next multiple of ten), which the tests verify; the older national numbers
   red centre on Bmo; white on the railcar trailers and Be31) where the BMPs paint
   1 to 3 pixel patches.
 - **Wheels** are 0.90 m on the bogie coaches and Be31/Bi20 (0.84 m on Balm and
-  Bam, whose bodies sit lower, 0.80 m on the Dsk). The XML wheels are flat
+  Bam, whose bodies sit lower, 1.00 m on the Dsk, from its photographs). The XML wheels are flat
   boxes; the radii follow the native side textures and the body floors.
 - **Balm cab windows** keep to the facets behind the 0.1 m sloped nose tip
   (|z| from 0.62 m) instead of starting at 0.5 m, so no glass floats ahead of the
@@ -154,9 +154,10 @@ the next multiple of ten), which the tests verify; the older national numbers
 - **Bi20** has no buffers in its XML: the model adds standard buffers 0.3 m
   beyond each platform. Its platforms are a floor frame with three side steps
   each (the steps the native side BMP paints on the XML's solid block).
-- **Dsk** lookout duckets stop at 1.535 m from the centreline, not the XML's
+- **Dsk** lookout duckets stop at 1.542 m from the centreline, not the XML's
   1.6 m, to keep the van inside the repository's 3.1 m width envelope. Its
-  platform step box is drawn as two steps, as the side BMP shows.
+  frame, ducket panes, ends and left side follow the photographs
+  (`assets/csd-dsk/SOURCES.md`); the left side has no toilet window.
 - **Bi20 footboards** run under the compartment doors at 0.94..0.98 m and
   1.54 m from the centreline (the native side's dark line, the photographed
   compartment coach); **Be31 window hoods** follow native rows 7..8.
@@ -193,10 +194,10 @@ photographic accuracy. Mean absolute error over (left, top, width, height):
 | Be31 | 36 | 0.524 | 0.524 |
 | Bi20 | 32 | 0.215 | 0.215 |
 | Bmo | 60 | 0.212 | 0.212 |
-| Dsk | 22 | 0.446 | 0.403 |
+| Dsk | 21 | 0.467 | 1.030 |
 
 The largest residuals are the buffer heads (the 1.75 m spacing) and the 1-pixel
-lamps; the Dsk improvement is its lookout glass refitted to columns 83..86.
+lamps; the Dsk stands further from its raster on purpose, where its photographs differ.
 Each coach's `COMPARISON.md` (the classic coach's `COMPARISON-class-a.md` and
 `COMPARISON-class-b.md`) lists every box with its signed deltas and the model
 revision. Regenerate them, with annotated orthographic views and a shaded

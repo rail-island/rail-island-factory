@@ -111,7 +111,7 @@ export const COACH_TRANSFERS: readonly CoachTransfer[] = [
   bmo("cd_bmo_1", "CD Bmo#1", "cdBlue"),
   bmo("cd_bmo_2", "CD Bmo#2", "cdBlueGrey"),
   bmo("cd_bmo_3", "CD Bmo#3", "cdRedDoors"),
-  { key: "csd_dsk", title: "CSD Dsk", id: "proc-vehicle-csd-dsk", folder: "csd-dsk", native: "native", centre: 5.25, report: "COMPARISON.md" },
+  { key: "csd_dsk", title: "CSD Dsk", id: "proc-vehicle-csd-dsk", folder: "csd-dsk", native: "native", centre: 5.25, report: "COMPARISON.md", doc: { code: ["generator/csdDsk.ts"], title: "CSD coaches", path: "docs/models/csd-coaches.md" } },
   greenWhite("a", "CD A"),
   greenWhite("ab", "CD AB"),
   greenWhite("b", "CD B"),
