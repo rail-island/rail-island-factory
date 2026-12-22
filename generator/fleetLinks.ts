@@ -1895,6 +1895,8 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-strasbourg-eurotram": [
     { title: "Wikipedia: Socimi Eurotram", url: "https://en.wikipedia.org/wiki/Socimi_Eurotram" },
     { title: "Wikimedia Commons: Bombardier Eurotram n\u00b01003 CTS Alt Winm\u00e4rik.jpg", url: "https://commons.wikimedia.org/wiki/File:Bombardier_Eurotram_n%C2%B01003_CTS_Alt_Winm%C3%A4rik.jpg" },
+    { title: "Wikimedia Commons: Oporto - Metro de Porto - 20110425 132445.jpg", url: "https://commons.wikimedia.org/wiki/File:Oporto_-_Metro_de_Porto_-_20110425_132445.jpg" },
+    { title: "Wikimedia Commons: Portugal 2008 Porto Metro do Porto auf der Ponte Dom Luis I - 29767288515.jpg", url: "https://commons.wikimedia.org/wiki/File:Portugal_2008_Porto_Metro_do_Porto_auf_der_Ponte_Dom_Luis_I_-_29767288515.jpg" },
   ],
   "proc-vehicle-sugarloaf-bondinho": [
     { title: "Wikipedia: Sugarloaf Cable Car", url: "https://en.wikipedia.org/wiki/Sugarloaf_Cable_Car" },
