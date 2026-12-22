@@ -356,6 +356,8 @@ export interface DoorStyle {
    * service door: two leaves, one at each jamb) instead of sliding plug leaves.
    */
   swing?: "out";
+  /** A sliding leaf's lower part in another material, up to a line that slopes along it, `line` its height at the leaf's tail and nose ends; the first pane's glass ("glass" unless named) stands 6 cm over it. */
+  lower?: { mat: string; line: readonly [number, number]; glass?: string };
 }
 
 /**
@@ -460,7 +462,14 @@ export class BusDraft {
           const slide = leaves === 1 ? -lw : (l < leaves / 2 ? -1 : 1) * lw;
           mm.moved(plugMove(o, s, slide), () => {
             block(mm, st.leafMat, a, b, st.bottom, st.top, ...onSide(s, hw + 0.006, hw + 0.02));
-            for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
+            const low = st.lower;
+            if (low) {
+              const at = (x: number): number => low.line[0] + ((x - a) / (b - a)) * (low.line[1] - low.line[0]);
+              const panel = (mat: string, pts: Array<[number, number]>, proud: number): void => mm.slab(mat, pts.map(([x, y]): Vec3 => [x, y, s * (hw + proud)]), [0, 0, -s * 0.012]);
+              const [a1, b1, top] = [a + 0.06, b - 0.06, st.panes[0]![1]];
+              panel(low.mat, [[a + 0.004, st.bottom - 0.003], [b - 0.004, st.bottom - 0.003], [b - 0.004, at(b)], [a + 0.004, at(a)]], 0.024);
+              panel(low.glass ?? "glass", [[a1, at(a1) + 0.06], [b1, at(b1) + 0.06], [b1, top], [a1, top]], 0.026);
+            } else for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
             // reaching 1 cm into the frame above and below, so no slit is left at either end
             if (l + 1 < leaves) block(mm, mat, b - 0.02, b + 0.04, st.bottom - 0.01, st.top + 0.01, ...onSide(s, hw - 0.022, hw + 0.002));
           });

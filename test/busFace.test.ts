@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from "vitest";
 import { worldBus, worldBusLod, type WorldBusSpec } from "../generator/worldBusKit";
-import { highFloor, newRoutemasterSpec } from "../generator/worldBuses";
+import { highFloor, newRoutemasterSpec, skylinerSpec } from "../generator/worldBuses";
 import type { BusFace } from "../generator/busFace";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -100,5 +100,68 @@ describe("the New Routemaster's asymmetric glazing", () => {
   it("closes both ends without a hole or a flicker", () => {
     for (const d of DIRS) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.06), d.join()).toEqual([]);
     expect(findCoplanarOverlaps(worldBus(s).toGlb("test", "vehicle"))).toEqual([]);
+  });
+});
+
+describe("the Neoplan Skyliner", () => {
+  const s = skylinerSpec();
+  const ts = trisOf(s);
+  const nose = Math.max(...ts.filter((t) => t.material === "body").flatMap((t) => t.p.map((p) => p[0]!)));
+  /** The outermost triangle seen along axis `k` (0 the ends, 2 the sides) from side `sd` at the other two coordinates: its material and how far out it is. */
+  const seen = (k: 0 | 2, sd: 1 | -1, a: number, y: number): { mat: string; at: number } => {
+    let best = { mat: "", at: -Infinity };
+    const j = 2 - k;
+    for (const t of ts) {
+      const [p, q, r] = t.p as [V3, V3, V3];
+      const det = (q[j]! - p[j]!) * (r[1] - p[1]) - (r[j]! - p[j]!) * (q[1] - p[1]);
+      if (Math.abs(det) < 1e-9) continue;
+      const v = ((a - p[j]!) * (r[1] - p[1]) - (r[j]! - p[j]!) * (y - p[1])) / det;
+      const w = ((q[j]! - p[j]!) * (y - p[1]) - (a - p[j]!) * (q[1] - p[1])) / det;
+      if (v < 0 || w < 0 || v + w > 1) continue;
+      const at = sd * (p[k]! + v * (q[k]! - p[k]!) + w * (r[k]! - p[k]!));
+      if (at > best.at) best = { mat: t.material!, at };
+    }
+    return best;
+  };
+  const side = (sd: 1 | -1, u: number, y: number): string => seen(2, sd, nose - u, y).mat;
+
+  it("cuts its black glazing with two body-coloured ribbons climbing forward", () => {
+    for (const sd of [1, -1] as const) {
+      // the lower ribbon between the door's black field and the glass behind it
+      expect([1.8, 2.1, 2.5].map((u) => side(sd, u, 2.0))).toEqual(["glassDark", "body", "glassDark"]);
+      expect([2.1, 2.55, 3.1].map((u) => side(sd, u, 1.5))).toEqual(["glassDark", "body", "glassDark"]);
+      // the upper one from the belt over the upper deck's front
+      expect([1.6, 2.2, 3.4].map((u) => side(sd, u, 3.1))).toEqual(["glassDark", "body", "glassDark"]);
+      expect(side(sd, 5, 2.55)).toBe("body");
+      // closed panels over the rear axles
+      expect(side(sd, 9.6, 1.9)).toBe("body");
+    }
+    // the lower glass ends further back on the right, over the middle door
+    expect([side(1, 8, 1.5), side(-1, 8, 1.5)]).toEqual(["glassDark", "body"]);
+  });
+
+  it("leans its dark upper windscreen back over an upright lower one, a band between them", () => {
+    expect([0.8, 1.6, 2.47, 3.1].map((y) => seen(0, 1, 0.1, y).mat)).toEqual(["body", "glass", "body", "glassDark"]);
+    const back = (y: number): number => nose - seen(0, 1, 0.1, y).at;
+    expect(back(2.3)).toBeLessThan(0.15);
+    expect(back(3.6) - back(2.6)).toBeGreaterThan(0.45);
+    // the bumper's top edge: low in the middle, a wing at each corner
+    expect([seen(0, 1, 0, 1.0).mat, seen(0, 1, 0.95, 1.12).mat, seen(0, 1, -0.95, 1.12).mat]).toEqual(["glassDark", "body", "body"]);
+  });
+
+  it("has a tapered rear window over five louvres and lamps in the lower corners", () => {
+    const tail = (z: number, y: number): string => seen(0, -1, z, y).mat;
+    expect([tail(0.9, 3.55), tail(0.9, 3.0), tail(0.3, 3.0)]).toEqual(["glassDark", "body", "glassDark"]);
+    let bands = 0;
+    for (let y = 1.5, was = ""; y < 2.45; y += 0.02) { const is = tail(0.5, y); if (is === "grille" && was !== "grille") bands++; was = is; }
+    expect(bands).toBe(5);
+    expect([tail(1.15, 1.3), tail(-1.15, 1.3), side(1, 13.55, 1.3)]).toEqual(["lampRed", "lampRed", "lampRed"]);
+  });
+
+  it("stays within the budget, closed and free of flicker", () => {
+    const m = worldBus(s);
+    expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(10_000);
+    for (const d of DIRS) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
+    expect(findCoplanarOverlaps(m.toGlb("test", "vehicle"))).toEqual([]);
   });
 });

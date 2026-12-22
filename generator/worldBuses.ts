@@ -9,6 +9,7 @@ import type { DoorStyle, PaneStyle } from "./busAssembly.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type BusKind, type WorldBusSpec } from "./worldBusKit.ts";
+import { SKYLINER_DOOR, SKYLINER_FACES, skyliner } from "./neoplanSkyliner.ts";
 import { BUS_CATALOG } from "./buses.ts";
 
 // ---------------------------------------------------------------------------
@@ -305,14 +306,20 @@ export function setraS515Spec(): WorldBusSpec {
 }
 
 export function skylinerSpec(): WorldBusSpec {
-  return { ...doubleDeck({
+  const s = doubleDeck({
     coach: true, length: 13.8, height: 4.0,
     axles: [{ at: 2.8 }, { at: 9.3, drive: true }, { at: 10.65, dual: false }],
-    doors: [[0.2, 1.2], [6.3, 7.2]],
-    livery: { body: "#f2f2f0", band: "#15181c", skirt: "#5c6166" },
-    paint: [[-1, 14.8, 0.35, 0.62, "skirt"], [-1, 13.5, 1.06, 2.09, "band"], [-1, 13.5, 2.49, 3.8, "band"]],
-    rake: 0.35,
-  }), detail: true, extras: refined.skyliner };
+    doors: [[0.84, 1.74]],
+    livery: { body: "#f2f2f0", archTrim: "#e2e2e0" },
+    paint: [],
+  });
+  // the glazing, the middle door and the mirrors are the design's own (neoplanSkyliner.ts);
+  // front, rear, screen and back shape the distant model
+  return { ...s, detail: true, displays: false, mirrors: "none", belt: 0.9, eave: 3.76, tumble: 0.05, roofEdge: 0.24,
+    front: { from: 2.45, rake: 0.95, chamfer: [0.6, 0.35] }, rear: { from: 2.6, rake: 0.25 },
+    windows: [], upper: { ...s.upper!, windows: [] }, door: SKYLINER_DOOR,
+    screen: { y0: 1.1, y1: 2.35, half: 1.15, upper: [2.58, 3.7] }, back: { window: [2.6, 3.65, 0.8], lamps: 0.9 },
+    faces: SKYLINER_FACES, extras: skyliner };
 }
 
 export function volvo7900eSpec(): WorldBusSpec {
