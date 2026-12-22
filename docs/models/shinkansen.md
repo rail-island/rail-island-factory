@@ -172,7 +172,7 @@ combinations hashed before and after):
   (`test/bogieGap.ts`, `test/worldTrainsSuite.ts`, `test/bogieGaps.test.ts`).
 - `noseCab` - an upright cab on the nose's flat front face: its panes and lamps drawn there
   as a flat cab's are, in place of the crown's windscreen and headlights, and a gangway
-  door's outline (the Class 378);
+  door's outline;
 - `endWindows` - no gangways between the cars: windows in every inner end wall in place of the
   diaphragm, on a lone car and inside the train alike (the HHA DT4, with a `jointShroudProfile`
   that is only a cover round the coupling bar);
@@ -243,7 +243,7 @@ combinations hashed before and after):
   place of the series' (`"wing"`: the 500 W sets' T-shaped wing, a post hinged at its foot carrying a level
   wing and its carbon, on a low shroud; drawn in `shinkansen.ts`);
 - a livery's `doors` and `front` - the door leaves' own bands, and the cab front's bands over
-  the nose (the Class 378's orange doors and yellow front); the front's band heights become
+  the nose (the Class 378's orange doors); the front's band heights become
   paint edges of the car's slices.
 - a cab face's `pods` - flat-fronted rounded housings standing off the face (`level` stands one upright on a sloping face), with lamps on
   their fronts (the RAe TEE II's twin-lamp pods and its coupler cover), and `texts` - lettering
