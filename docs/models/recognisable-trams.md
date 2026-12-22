@@ -90,7 +90,14 @@ Not redrawn yet.
 
 ## tatra-kt8
 
-Not redrawn yet.
+`KT8_END`, `tatraKt8` in `generator/trams.ts` on `generator/tatraAngularFace.ts` (`AngularEnd`), `test/face-t6-kt8.test.ts`; both ends alike.
+
+- **Front and tail**: the flat windscreen (1.66 to 2.87 m) leaning 0.30 m back from a crease at 1.42 m, corner posts and raked cab side windows; the lit route box on the roof at the viewer's left; round lamps in the red with the number between; the bumper in two halves with reflectors, open at the coupler hook; an amber, clear and red column behind each corner.
+- **Side**: three sections, five folding doors a side with two stacked lights a leaf (three or four leaves), eight windows with top lights, black ribbed bellows.
+- **Roof**: two diamond pantographs (one raised), smooth covers on the outer sections, a ribbed one on the middle section.
+- **Liveries**: `redWhite` Ostrava's cream and red 1512 of 1992, `modern` Prague's grey window band (9009), `red` after its drawing only.
+- **Measured** on 9048, 9009, 9003, 9090 and 1512.
+- **Differs**: opaque dark glass, no advertising or crests, the door lights' corners are square.
 
 ## tatra-t3
 
@@ -104,7 +111,14 @@ Not redrawn yet.
 
 ## tatra-t6
 
-Not redrawn yet.
+`T6_END`, `tatraT6` in `generator/trams.ts` on `generator/tatraAngularFace.ts` (`AngularEnd`), `test/face-t6-kt8.test.ts`; Prague's 8745.
+
+- **Front**: one large flat windscreen (1.67 to 2.90 m) leaning 0.30 m back from a crease at 1.43 m, sharp corner posts and big raked cab side windows with a round upper corner; the LED display behind its head, one wiper; round lamps 1.14 m apart in the red, the gold number between them, a white line with the maker's mark; one straight bumper with the drum and the square coupler box before it.
+- **Side**: two-leaf plug doors in dark grey with a tall rounded light a leaf, on the right side only; six wide windows with top lights on the left; a dark window band under a white cornice; the belt line steps up behind the cab.
+- **Tail**: the same raked window without display or wiper, oblong lamps, two reflectors on the bumper.
+- **Roof**: the dark flared vent over the cab, the single-arm pantograph, the long ribbed cover.
+- **Measured** on 8601, 8652, 8745 (front), 8607 and 8737 (left side), 8626 (rear).
+- **Differs**: opaque dark glass, no advertising or crests; the folding coupler is a box and a drum; the rear grab rail behind the glass is left out.
 
 ## zurich-cobra
 

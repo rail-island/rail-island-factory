@@ -2034,6 +2034,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Brno, \u0160ilingrovo n\u00e1m\u011bst\u00ed, Tatra K2YU \u010d. 1123.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0ilingrovo_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2YU_%C4%8D._1123.jpg" },
     { title: "Wikimedia Commons: Brno, M\u011bsto Brno, Moravsk\u00e9 n\u00e1m\u011bst\u00ed, Tatra K2 (4).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_M%C4%9Bsto_Brno,_Moravsk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Tatra_K2_(4).jpg" },
   ],
+  "proc-vehicle-tatra-kt8": [
+    { title: "Wikipedia: Tatra KT8D5", url: "https://en.wikipedia.org/wiki/Tatra_KT8D5" },
+    { title: "Wikimedia Commons: Ostrava, Tatra KT8D5 (1992).jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Tatra_KT8D5_(1992).jpg" },
+    { title: "Wikimedia Commons: Krejc\u00e1rek, 9003.jpg", url: "https://commons.wikimedia.org/wiki/File:Krejc%C3%A1rek,_9003.jpg" },
+    { title: "Wikimedia Commons: Miskolc, Tatra KT8D5, 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Miskolc,_Tatra_KT8D5,_02.jpg" },
+    { title: "Wikimedia Commons: V\u00fdluka Zenklova, Vychovatelna, Tatra KT8D5.jpg", url: "https://commons.wikimedia.org/wiki/File:V%C3%BDluka_Zenklova%2C_Vychovatelna%2C_Tatra_KT8D5.jpg" },
+  ],
   "proc-vehicle-tatra-phoenix": [
     { title: "Wikipedia: Tatra Phoenix", url: "https://en.wikipedia.org/wiki/Tatra_Phoenix" },
     { title: "Wikimedia Commons: Tatra-158-Phoenix a LIAZ-19.33-SA KAMPA-Doln\u00ed-Brann\u00e1-0397.jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra-158-Phoenix_a_LIAZ-19.33-SA_KAMPA-Doln%C3%AD-Brann%C3%A1-0397.jpg" },
@@ -2060,6 +2067,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Tatra T5C5", url: "https://en.wikipedia.org/wiki/Tatra_T5C5" },
     { title: "Wikimedia Commons: 47-es villamos (4281) 2.jpg", url: "https://commons.wikimedia.org/wiki/File:47-es_villamos_(4281)_2.jpg" },
     { title: "Wikimedia Commons: Budapest Tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Budapest_Tram.jpg" },
+  ],
+  "proc-vehicle-tatra-t6": [
+    { title: "Wikipedia: Tatra T6A5", url: "https://en.wikipedia.org/wiki/Tatra_T6A5" },
+    { title: "Wikimedia Commons: Praha, Tatra T6A5 \u010d. 8601.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha%2C_Tatra_T6A5_%C4%8D._8601.jpg" },
+    { title: "Wikimedia Commons: Tatra T6A5, -8745, DP Praha (28134245817).jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T6A5,_-8745,_DP_Praha_(28134245817).jpg" },
+    { title: "Wikimedia Commons: Praha, Kobylisy, Tramvaj T6A5.JPG", url: "https://commons.wikimedia.org/wiki/File:Praha,_Kobylisy,_Tramvaj_T6A5.JPG" },
+    { title: "Wikimedia Commons: Tatra T6A5, -8625+8626, DP Praha (42284199544).jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T6A5%2C_-8625%2B8626%2C_DP_Praha_%2842284199544%29.jpg" },
   ],
   "proc-vehicle-tedom-c12": [
     { title: "Wikipedia (cs): TEDOM C 12", url: "https://cs.wikipedia.org/wiki/TEDOM_C_12" },

@@ -9,8 +9,8 @@
 | id | title | params (vlakosimdb) | build | triangles |
 |---|---|---|---|---|
 | `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3su`, `t3sucs`, `t3m` (tram_ckd_t3m), `t3g`, `t3m04`, `t3rpv`, `t3prototype` (tram_ckd_t3x), `variolf` (VKV Praha type drawing); `livery`: `standard` (default), `prague`, `liberec`, `brno`, `ostrava` | rigid, one node | 8,300 to 9,700 outside, 408 to 542 inside |
-| `veh-tatra-t6` | Tatra T6A5 | - (tram_ckd_t6) | rigid | 6,600 |
-| `veh-tatra-kt8` | Tatra KT8D5 | `livery`: `redWhite` (tram_ckd_kt8, default), `red` (tram_ckd_kt8#2), `modern` (tram_ckd_kt8m) | three sections, two joints | 12,000 |
+| `veh-tatra-t6` | Tatra T6A5 | - (tram_ckd_t6) | rigid | 8,200 |
+| `veh-tatra-kt8` | Tatra KT8D5 | `livery`: `redWhite` (tram_ckd_kt8, default), `red` (tram_ckd_kt8#2), `modern` (tram_ckd_kt8m) | three sections, two joints | 14,700 to 15,300 |
 | `veh-tatra-kt4` | Tatra KT4 | - (tram_ckd_kt4) | two sections, one joint | 7,900 |
 | `veh-kvag-gt4` | GT4 | - (tram_kvag_gt4) | two sections, one joint | 7,600 |
 | `veh-metro-81-71` | Metro 81-71 | `unit`: `headCar` (m_mmz_81-71l, default), `middleCar` (m_mmz_81-71v); `livery`: `prague` (default), `budapest` | rigid | 11,300 / 10,500 |
@@ -168,7 +168,7 @@ the centre line or the middle of the length. Each sits in an `indicators` (end) 
 | tram | front | rear | side repeaters | photographs |
 |---|---|---|---|---|
 | T3 (all variants) | the amber top of the upright cluster behind each cab corner, in the belt just above the headlights | the ambers either side of the red lamp in each oval cluster, or (T3SUCS and the rebuilds) the amber top of an upright cluster behind each corner | - | `photo-t3sucs-front-three-quarter.jpg`, `photo-t3sucs-7290-door-side.jpg`, `photo-t3-6102-rear.jpg` |
-| T6A5 | the amber top of the lamp cluster at each corner of the end, above the headlights | the same at the rear corners | - | `photo-t6a5-8601-front.jpg`, `photo-t6a5-pair-three-quarter.jpg`, `photo-t6a5-8626-rear.jpg` |
+| T6A5 | the amber top of the lamp cluster at each corner of the end, above the headlights | the same at the rear corners | one a side, in a window pier | `photo-t6a5-8601-front.jpg`, `photo-t6a5-8626-rear.jpg`, `photo-praha-liben-krizovatka-sokolovska-zenklova-tatra-t6a5-c-8652.jpg` |
 | KT8D5 (all liveries) | the amber top of the lamp column on each chamfered cab corner | the same (it is double-ended) | one a side on each outer section, in the pier between its two windows, at their foot | `photo-kt8d5-9090-front-three-quarter.jpg`, `photo-kt8d5-9009-door-side.jpg`, `photo-kt8d5rn2p-9074-modern.jpg` |
 | KT4 | an upright lamp outboard of each headlight, on the rounded corner | the outer chamber of each three-chamber tail-lamp cluster | - | `photo-kt4d-169-door-side.jpg`, `photo-kt4d-174-side.jpg`, `photo-kt4d-170-front-three-quarter.jpg` (the rear) |
 | GT4 | - | - | one a side on each section, at the window sill: its only indicators | `photo-gt4-632-side.jpg`, `photo-gt4-629-three-quarter.jpg`, `photo-gt4-632-rear-side.jpg` |
@@ -177,7 +177,7 @@ The builder draws them three ways: `sideLamp()` lays a dark housing and an inset
 rectangular lens on the side panel (it follows the plan, so it also sits on a
 tapered cab corner); `cornerLamp()` stands a round lamp on the end along the
 surface's normal, where `lamp()`'s lamp along x would sink into a steep corner; the
-T6A5's lie on its flat end cap and use `lamp()`. The photographs show only the
+T6A5's and KT8D5's clusters are `AngularEnd.cluster()` on the cab side. The photographs show only the
 left (window) side of the GT4; its right side carries the mirror image. The KT4's
 rear clusters do not show which chamber is amber; the model takes the outer one.
 Only the full detail draws them: the distant model has no lamps at all
@@ -241,8 +241,12 @@ Pose block shows a slider per joint and no steering.
   facets, `T3_LOD_SECTION`) with the face's own bands. The lamps and the route plate stand along
   the surface's normal, so neither is half buried in the slope.
 - The KT8D5's `modern` drawing is not the KT8D5R.N2 low-floor rebuild (its middle
-  section is the original), so it is a `livery`; it also carries the longer roof
-  covers the drawing shows.
+  section is the original), so it is a `livery`; the photographed cars carry the short roof
+  covers, so the longer ones it draws are left out.
+- **T6A5 and KT8D5 ends.** Flat facets of `generator/tatraAngularFace.ts` (`AngularEnd`): the raked face,
+  its two cab sides, the cornice and the roof's front, each cut into its paint's own strips. The distant
+  models keep a volume whose elevation leans the faces (`T6_LOD_BODY`, `KT8_LOD_BODY`).
+- **T6A5 left side.** Six windows as photographed; the drawing has seven.
 
 ## Native comparison
 
@@ -260,8 +264,8 @@ the current boxes as `baseline.json`.
 | transfer | boxes | MAE first geometry | MAE now |
 |---|---:|---:|---:|
 | tram_ckd_t3 | 20 | 1.574 pp | 1.922 pp |
-| tram_ckd_t6 | 18 | 1.669 pp | 1.669 pp |
-| tram_ckd_kt8 | 23 | 1.310 pp | 1.312 pp |
+| tram_ckd_t6 | 18 | 1.669 pp | 1.969 pp |
+| tram_ckd_kt8 | 23 | 1.310 pp | 1.637 pp |
 | tram_ckd_kt4 | 17 | 2.628 pp | 2.628 pp |
 | tram_kvag_gt4 | 15 | 4.102 pp | 4.102 pp |
 | m_mmz_81-71l | 15 | 1.195 pp | 1.726 pp |
@@ -271,6 +275,8 @@ The T3 rose when its ends were rounded from the works type drawing
 end BMP's windscreen and belt, and its rear window curves as the drawing shows instead of the
 XML's straight rake. It rose again (from 1.756) when the ends became curved surfaces measured on
 photographs: the saloon's belt ends where they begin, and the route plate sits higher.
+The T6A5 and KT8D5 rose when their ends and belts were measured on photographs: the windscreen
+stands inside its posts and the face is narrower than the end BMP's canvas.
 The KT8D5 and 81-71 rose slightly when the published length (the XML's 0.5 m body
 end) and bogie pivot distance replaced the first mapping; the 81-71 rose again when
 its cab front was drawn from the photographs (its windscreens and lamps, moved

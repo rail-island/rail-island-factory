@@ -206,10 +206,11 @@ export class Tram extends Coach {
   /**
    * Folding doors on side s: the seam over the native box, the leaves in
    * `paint`, and one glazed light per leaf (`leaves` light boxes). With `opens`
-   * (a motion, or one per door) they open, the lights riding on the leaves.
+   * (a motion, or one per door) they open, the lights riding on the leaves; `round`
+   * is the lights' corner radius.
    */
-  doors(v: Volume, s: number, list: Array<{ box: PxBox; lights: PxBox[] }>, paint: string, opts: { frame?: string; glass?: string; sash?: number; opens?: DoorMotion | ((d: { box: PxBox; lights: PxBox[] }) => DoorMotion) } = {}): void {
-    const light = (b: Box) => this.window(v, s, b, { frame: opts.frame, glass: opts.glass, fw: 0.035, sash: opts.sash === undefined ? undefined : this.fy(opts.sash) });
+  doors(v: Volume, s: number, list: Array<{ box: PxBox; lights: PxBox[] }>, paint: string, opts: { frame?: string; glass?: string; sash?: number; round?: number; opens?: DoorMotion | ((d: { box: PxBox; lights: PxBox[] }) => DoorMotion) } = {}): void {
+    const light = (b: Box) => this.window(v, s, b, { frame: opts.frame, glass: opts.glass, fw: 0.035, sash: opts.sash === undefined ? undefined : this.fy(opts.sash), ...(opts.round ? { round: opts.round } : {}) });
     list.forEach((d, i) =>
       this.m.scope(`door ${i + 1}`, () => {
         if (opts.opens) {
