@@ -833,6 +833,9 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-cp-2500": [
+    "livery"
+  ],
   "proc-vehicle-cp-3400": [
     "unit",
     "cars"
@@ -1399,6 +1402,10 @@
   "proc-vehicle-irisbus-citelis": [
     "length",
     "fuel",
+    "livery"
+  ],
+  "proc-vehicle-irisbus-crossway-le": [
+    "version",
     "livery"
   ],
   "proc-vehicle-irizar-i8": [
@@ -2282,6 +2289,9 @@
   ],
   "proc-vehicle-steam-tram": [
     "unit"
+  ],
+  "proc-vehicle-strasbourg-eurotram": [
+    "livery"
   ],
   "proc-vehicle-sukhoi-superjet": [
     "livery"

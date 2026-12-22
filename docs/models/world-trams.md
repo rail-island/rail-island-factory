@@ -112,7 +112,7 @@ standing room); exterior triangles at the defaults.
 | `veh-trieste-opicina` | Trieste Opicina Tram | 1 | 11 x 2.2 x 3.3 | retro, 2 cabs | BB | diamond | 1000 | 1935 / 90 | 5,116 | - |
 | `veh-budapest-ganz-uv` | Ganz UV | 1 | 14.4 x 2.3 x 3.15 | duewag | BB | diamond | 1435 | 1956 / 105 | 5,092 | - |
 | `veh-wroclaw-skoda-16t` | Skoda 16T | 5 | 31.2 x 2.4 x 3.46 | bulb | BBB | arm | 1435 | 2006 / 200 | 7,780 | - |
-| `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 36.5 x 2.4 x 3.4 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 13,534 | - |
+| `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 36.5 x 2.4 x 3.4 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 13,534 | livery: strasbourg, porto (34.6 x 2.65 m) |
 | `veh-montpellier-citadis` | Montpellier Citadis 302 | 5 | 32.6 x 2.65 x 3.3 | modern, 2 cabs | BBB | arm | 1435 | 2000 / 220 | 8,176 | livery: line1, line2 |
 | `veh-gmunden-vario` | Gmunden Traunseetram | 3 | 31.9 x 2.4 x 3.4 | flat, 2 cabs | BBB | arm | 1000 | 2014 / 170 | 8,196 | - |
 | `veh-sarajevo-k2yu` | Tatra K2YU | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1973 / 157 | 7,208 | - |
@@ -172,7 +172,9 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   - `veh-alstom-citadis` (and `veh-dubai-citadis`, the same 402): the rounded bumper bulging
     ahead of the raked screen, its corners leaning in, the lamps in a black band at its foot;
   - `veh-strasbourg-eurotram`: the glass bubble sweeping back and in to the roof over the green
-    lamp panel, the white rim round the nose, CTS green, white and champagne silver;
+    lamp panel, the white rim round the nose, CTS green, white and champagne silver; the `porto`
+    livery is the Porto Metro's car, with its own broad flat nose under a silver hood, the display
+    in the hood, yellow edges either side of the screen, unit 026;
   - `veh-siemens-ulf`: the box front, the screen in a black frame, the lamps in black recesses in
     the white panel, Wiener Linien grey, red and white;
   - `veh-zurich-cobra`: the pointed blue jaw, the black lamp band, the screen leaning far back
@@ -255,8 +257,8 @@ four or more (a design with a length parameter takes its longest).
 
 - `livery` - operators' colours; a finish parameter only where the liveries share one paint
   stack (the test checks that only the colours differ). The Citadis 402's Dubai livery is wider,
-  the Urbos 3's Kaohsiung livery has no pantograph (it runs on supercapacitors), so neither is a
-  finish there.
+  the Urbos 3's Kaohsiung livery has no pantograph (it runs on supercapacitors), and the
+  Eurotram's Porto livery is wider and shorter with its own nose, so none of them is a finish.
 - `length` - the Combino's 3, 5 or 7 sections, the ULF A and B, the Berlin Flexity short and long.
 - `unit` - a motor car's trailer (the T4D's B4D, the E1's c4, the T2-62's B2-62) or the steam
   tram's trailer.

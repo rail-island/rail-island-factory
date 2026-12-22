@@ -171,7 +171,8 @@
     "proc-vehicle-concorde": 544,
     "proc-vehicle-convair-880": 535,
     "proc-vehicle-cp-2300": 899,
-    "proc-vehicle-cp-3400": 908,
+    "proc-vehicle-cp-2500": 908,
+    "proc-vehicle-cp-3400": 909,
     "proc-vehicle-cp-3500": 906,
     "proc-vehicle-cr-25t-coach": 305,
     "proc-vehicle-cr-blue-arrow": 867,
@@ -401,6 +402,7 @@
     "proc-vehicle-ir-wg": 282,
     "proc-vehicle-ir-wp": 281,
     "proc-vehicle-irisbus-citelis": 458,
+    "proc-vehicle-irisbus-crossway-le": 908,
     "proc-vehicle-irizar-i8": 462,
     "proc-vehicle-iryo-s109": 254,
     "proc-vehicle-istanbul-nostalgic": 780,
@@ -1780,18 +1782,28 @@
         "id": 12238,
         "size": 4
       },
-      "proc-vehicle-cp-3400?": {
+      "proc-vehicle-cp-2500?": {
         "id": 359,
         "size": 4,
         "page": 2
       },
-      "proc-vehicle-cp-3400?formation=4 cars": {
+      "proc-vehicle-cp-2500?livery=original": {
+        "id": 363,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-3400?": {
         "id": 367,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-3400?formation=4 cars": {
+        "id": 375,
         "size": 10,
         "page": 2
       },
       "proc-vehicle-cp-3400?unit=middleCar": {
-        "id": 363,
+        "id": 371,
         "size": 4,
         "page": 2
       },
@@ -5937,6 +5949,26 @@
         "id": 3454,
         "size": 4
       },
+      "proc-vehicle-irisbus-crossway-le?": {
+        "id": 3574,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?livery=dpmb": {
+        "id": 3582,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?livery=dpp": {
+        "id": 3586,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?livery=veolia": {
+        "id": 3590,
+        "size": 4
+      },
+      "proc-vehicle-irisbus-crossway-le?version=city": {
+        "id": 3578,
+        "size": 4
+      },
       "proc-vehicle-irizar-i8?": {
         "id": 1930,
         "size": 4
@@ -7005,6 +7037,10 @@
       "proc-vehicle-strasbourg-eurotram?": {
         "id": 3052,
         "size": 10
+      },
+      "proc-vehicle-strasbourg-eurotram?livery=porto": {
+        "id": 3594,
+        "size": 5
       },
       "proc-vehicle-swiss-standard-tram?": {
         "id": 2668,

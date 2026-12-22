@@ -3,7 +3,7 @@
 **Covers** - the `platform` set: the rail platforms the game lays along existing track as
 station parts, the path frame they are drawn in, side platforms and islands, the
 measurements the game builds with (widths, edge offset, rail distance, deck
-height), the four types, the end ramps, the gauge rule, walkways, the budget, the pins and the site preview.
+height), the four types, the end ramps, the stairwells and exits, the gauge rule, walkways, the budget, the pins and the site preview.
 **Code** - `generator/sets/platform.ts`, `generator/previews/platforms.ts`,
 `generator/sets/registry.ts` (the `platform` entry), `generator/tokenPrices.ts`,
 `generator/sets/pinCases.ts`, `test/sets.test.ts`, `test/setPins.test.ts`, `test/previews.test.ts`,
@@ -78,10 +78,25 @@ priced in `generator/tokenPrices.ts`.
   line and tactile strip stop where the ramps begin; no item stands on a ramp (`furnish` drops
   any that would), a canopy's covered run keeps 1.5 studs clear of them, and the walkway lanes
   end half a stud past them.
+- **Stairwells.** Every platform is reached from below, as a station's are: a 7.4-stud well cut
+  through the deck in its furniture strip (`wells`) - 1.45 to 1.55 wide along the back of a side
+  platform, 1.4 down the middle of an island, 1 on an island narrower than 6 - with a six-step
+  flight down from its +s end to a dark passage and a railing on posts round the other three
+  sides. One on a platform shorter than 100 studs, two up to 300, then one more every 100, evenly
+  along it; one moves up to 16 studs along to stand beside a glazed shelter. Lamps and canopy
+  posts step aside for a well and the way in at its head; a bench, bin, name board or shelter in
+  its place is left out. The passage floor lies half a stud below the track's base, inside a
+  bridge's deck.
+- **Exits.** `exits(type, kind, length, width)` gives the crowds the way off down every
+  stairwell from each lane: `at` on the lane beside its head, `via` down the flight, `to` in the
+  passage, where a passenger vanishes. No platform is left by its end ramps.
 - **One furniture strip.** Benches, lamps, columns and shelters stand along the back of a side
   platform or down the middle of an island, leaving a clear lane by every edge.
 - **Walkways.** `walkways(type, kind, length, width)` gives the crowds a lane along every edge,
-  in the band between the tactile strip and the furniture, and a waiting zone beside it.
+  in the band between the tactile strip and the furniture, a waiting zone beside it from one end
+  of the level deck to the other, and on an island the `gaps` where its furniture strip can be
+  crossed: at the head of every stairwell and between the furniture. An island narrower than 6
+  studs has its lanes past the wells' railings and its zones broken at the wells.
 - **Budget.** `platformTriangles(build)` counts a build (12 a strip or box, 28 a cylinder);
   `platformBudget(length)` is 1,000 + 30 a stud. The game sweeps a strip once per path piece,
   so its own count grows with the curve's pieces, not here.
@@ -89,7 +104,7 @@ priced in `generator/tokenPrices.ts`.
 ## Pins and the preview
 
 `pinCases.ts` pins `TYPE_META` and every type's side platform and island at 40 and 120 studs
-with its walkways. The site's preview (`proc-preview-platform-<type>`, Structures) lays the
+with its walkways and exits. The site's preview (`proc-preview-platform-<type>`, Structures) lays the
 platform along a 60-stud curve of 140-stud radius with a `Rails` parameter: one rail (a side
 platform each side of the track) or two (the island between two tracks), sweeping and turning
 exactly as the game does.

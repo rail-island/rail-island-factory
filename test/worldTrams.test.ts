@@ -147,6 +147,10 @@ describe("the world trams", () => {
     expect(len("veh-siemens-ulf", { length: "b" })).toBeGreaterThan(len("veh-siemens-ulf", {}) + 10);
     expect(len("veh-berlin-flexity", { length: "long" })).toBeGreaterThan(len("veh-berlin-flexity", {}));
     expect(WORLD_TRAM_SPECS.find((t) => t.id === "veh-tatra-t4")!.spec({ unit: "trailer" }).collector.kind).toBe("none");
+    // the Porto Eurotram is wider, on its own nose, so its livery is no finish
+    const eurotram = WORLD_TRAM_SPECS.find((t) => t.id === "veh-strasbourg-eurotram")!;
+    expect(eurotram.spec({ livery: "porto" }).width).toBeGreaterThan(eurotram.spec().width);
+    expect(eurotram.finishParams).toBeUndefined();
     // a finish livery's paint stacks keep their heights: its specs differ in their colours alone
     for (const t of WORLD_TRAM_SPECS.filter((x) => x.finishParams?.length)) {
       const finish = t.params!.filter((p) => t.finishParams!.includes(p.name));

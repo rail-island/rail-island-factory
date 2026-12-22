@@ -1121,7 +1121,51 @@ const EUROTRAM_NOSE: EndShape = {
   apron: [[0, 0.55], [0.3, -1]],
 };
 
-export function strasbourgEurotramSpec(): WorldTramSpec {
+/** Porto's Eurotram has its own face: broad and nearly flat, the screen a little raked under a rounded silver hood. */
+const PORTO_EUROTRAM_NOSE: EndShape = {
+  plan: [[0, 0.92], [0.2, 0.965], [0.5, 0.99], [0.8, 1]],
+  upper: [[0, 0.86], [0.3, 0.92], [0.7, 0.98], [1.0, 1]],
+  top: [[0, 0.0], [0.1, 0.25], [0.4, 0.72], [0.6, 0.87], [0.85, 0.96], [1.1, 1]],
+  apron: [[0, 0.4], [0.2, -1]],
+};
+
+export const EUROTRAM_PARAMS: readonly ParamSpec[] = [liveryParam(["strasbourg", "Strasbourg"], ["porto", "Porto"])];
+
+/** The Porto Metro's Eurotrams MP001 to MP072 (2002): wider, their own nose, silver and yellow with a black window band. */
+function portoEurotramSpec(): WorldTramSpec {
+  const sections = [5.4, 3.8, 5.0, 3.8, 5.0, 3.8, 5.4];
+  const l = lay(sections, 0.4);
+  return lowFloor({
+    sections, width: 2.65, height: 3.4, front: "bulb",
+    doors: [...[1, 3, 5].flatMap((i) => secDoors(l, 1.3, [i, 1.25]))],
+    trucks: bogies(1.8, l.at(0, 3.2), l.mid(2), l.mid(4), l.at(6, 2.2)),
+    collector: arm(l.mid(3)),
+    colors: { skirt: "#a9acae", body: "#f5bd1f", mask: "#1f2124", doorLeaf: "#2a2c2f", roof: "#7d8184", frame: "#26282b", metroBlue: "#2b4fb8", ledGreen: "#c9d94a" },
+    paint: [[0.8, "skirt"], [1.05, "body"], [2.6, "mask"], [3.02, "body"], [3.6, "skirt"]],
+    over: {
+      windows: [1.1, 2.55], pitch: 2.0,
+      frontShape: PORTO_EUROTRAM_NOSE, screen: [1.08, 2.62], sign: 0,
+      // the silver bumper and hood round the black lamp panel and the screen
+      cabPaint: [[0.76, "skirt"], [1.08, "mask"], [2.62, "mask"], [3.6, "skirt"]],
+      nose: {
+        heads: [[0.9, 0.98, 0.06]], tails: [[0.9, 0.8, 0.04]], housing: "mask",
+        // the display in the hood, the yellow edges either side of the screen
+        panes: [
+          { y: [2.78, 3.02], z: [-0.8, 0.8], mat: "display" },
+          // (split where the nose's rake breaks, so that each strip lies flat on it)
+          ...[1, -1].flatMap((s) => ([[1.1, 1.36], [1.36, 1.62], [1.62, 2.1], [2.1, 2.58]] as const).map((y) => ({ y, z: s > 0 ? [1.02, 1.13] as const : [-1.13, -1.02] as const, mat: "body" }))),
+        ],
+        screenBand: true, display: 0, ledPaint: "ledGreen", route: "D",
+        wipers: [0.35], wiperLength: 0.9, mirrors: "camera", mirrorY: 2.75,
+        number: ["026", 0.8, 2.42, 0.13, "body"], badges: [[2.4, 0, 0.12, "metroBlue"]],
+        bumper: [0.42, 0.74, "skirt", 0.04],
+      },
+    },
+  });
+}
+
+export function strasbourgEurotramSpec(p?: ParamValues): WorldTramSpec {
+  if (resolveParams(EUROTRAM_PARAMS, p).livery === "porto") return portoEurotramSpec();
   const sections = [6.0, 3.9, 5.2, 3.9, 5.2, 3.9, 6.0];
   const l = lay(sections, 0.4);
   return lowFloor({
@@ -1330,8 +1374,8 @@ export function budapestGanzUv(): MeshBuilder { return worldTram(budapestGanzUvS
 export function budapestGanzUvLod(): MeshBuilder { return lod(budapestGanzUvSpec()); }
 export function skoda16t(): MeshBuilder { return worldTram(skoda16tSpec()); }
 export function skoda16tLod(): MeshBuilder { return lod(skoda16tSpec()); }
-export function strasbourgEurotram(): MeshBuilder { return worldTram(strasbourgEurotramSpec()); }
-export function strasbourgEurotramLod(): MeshBuilder { return lod(strasbourgEurotramSpec()); }
+export function strasbourgEurotram(p?: ParamValues): MeshBuilder { return worldTram(strasbourgEurotramSpec(p)); }
+export function strasbourgEurotramLod(p?: ParamValues): MeshBuilder { return lod(strasbourgEurotramSpec(p)); }
 export function montpellierCitadis(p?: ParamValues): MeshBuilder { return worldTram(montpellierCitadisSpec(p)); }
 export function montpellierCitadisLod(p?: ParamValues): MeshBuilder { return lod(montpellierCitadisSpec(p)); }
 export function gmundenVario(): MeshBuilder { return worldTram(gmundenVarioSpec()); }
@@ -1411,7 +1455,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("trieste-opicina", "Trieste Opicina Tram", triesteOpicinaSpec, triesteOpicina, triesteOpicinaLod, g(16.0, 160, 40)),
   T("budapest-ganz-uv", "Ganz UV", budapestGanzUvSpec, budapestGanzUv, budapestGanzUvLod, g(18.0, 200, 55)),
   T("wroclaw-skoda-16t", "Skoda 16T", skoda16tSpec, skoda16t, skoda16tLod, g(39.0, 540, 70)),
-  T("strasbourg-eurotram", "Strasbourg Eurotram", strasbourgEurotramSpec, strasbourgEurotram, strasbourgEurotramLod, g(40.0, 600, 70)),
+  T("strasbourg-eurotram", "Strasbourg Eurotram", strasbourgEurotramSpec, strasbourgEurotram, strasbourgEurotramLod, g(40.0, 600, 70), { params: EUROTRAM_PARAMS }),
   T("montpellier-citadis", "Montpellier Citadis 302", montpellierCitadisSpec, montpellierCitadis, montpellierCitadisLod, g(40.0, 520, 70), { params: MONTPELLIER_PARAMS, finishParams: ["livery"] }),
   T("gmunden-vario", "Gmunden Traunseetram", gmundenVarioSpec, gmundenVario, gmundenVarioLod, g(42.0, 480, 70)),
   T("sarajevo-k2yu", "Tatra K2YU", tatraK2yuSpec, tatraK2yu, tatraK2yuLod, g(22.0, 160, 65)),
