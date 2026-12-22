@@ -14,6 +14,9 @@ import { bus1Spec } from "./bus1.ts";
 import { block } from "./vehicleParts.ts";
 import { CITARO, CITARO_JOIN, CITARO_LIVERY, citaroDetails, LINE, O345, O345_JOIN, O345_LIVERY, o345Details, type CitaroLivery } from "./mercedesCity.ts";
 
+// built in its own module, bundled from this one like every single bus (buses.ts)
+export { solarisUrbino15, solarisUrbino15Lod } from "./solarisUrbino15.ts";
+
 /** What a fitting callback gets: the draft, the source-to-factory mapping and the body's measures. */
 export interface CityCtx {
   d: BusDraft;
