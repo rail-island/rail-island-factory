@@ -70,6 +70,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-pcc-streamliner": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (hooded split screen, standee windows, sweeping paint)." },
   ],
+  "proc-vehicle-siemens-combino": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (raked one-piece screen under a black display box, leaning quarter windows, Basel's green)." },
+  ],
+  "proc-vehicle-siemens-ulf": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (narrow face with a tall bowed screen, full-height grey portals at the joints, skirt close to the rail)." },
+  ],
   "proc-vehicle-skoda-15t": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (tall framed windscreen, black glass ribbon, turning bogie covers)." },
   ],

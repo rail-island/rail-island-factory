@@ -50,11 +50,23 @@ Not redrawn yet.
 
 ## siemens-combino
 
-Not redrawn yet.
+`generator/tramCombinoBasel.ts` (`baselCombinoSpec`), `test/face-ulf.test.ts`; Basel's BVB cars 324, 325 and 307 in their first livery.
+
+- **Front**: one great raked screen, 1.8 m wide, between broad body-coloured pillars; the black display box over it (2.8 to 3.2 m); the panel below arched up into the glass; round head lamps in bezels 1.5 m apart, small red lamps lower and nearer the middle; the grooved black coupler cover on the bumper seam; the yellow BVB curl, the car number on the corners; great mirrors on arms from the roof's corners.
+- **Side**: the tall quarter window leaning with the pillar, a door right behind it; long floating modules with two double doors between short ones on bogies behind skirts; a deep coved cant rail in the body's green; the white line under the windows; doors on the right only, unbroken windows on the left.
+- **Tail**: the same face without mirrors, the line number alone in its display, one wiper from the other side, two reflectors low in the bumper, the dark container on the roof.
+- **Measured** on 325 and 324 (front), 325 and 307 (rear), heights scaled to the 3.4 m on record.
+- **Differs**: opaque dark glass; Basel's car has 7 modules (`length`: 7), is 42.9 m long and about 3.7 m high; the module lengths are estimates. Amsterdam and Freiburg change the colours only: they keep Basel's face, car numbers and display.
 
 ## siemens-ulf
 
-Not redrawn yet.
+`generator/tramUlfVienna.ts` (`viennaUlfCarSpec`), `test/face-ulf.test.ts`; Wiener Linien's type A, cars 25 (front) and 44 (rear).
+
+- **Front**: narrower than the body (1.7 m of face on a 2.4 m car); one tall bowed screen in a light grey frame that runs up into the domed roof, the yellow-green display inside the glass; black lamp recesses at the outer edges, the Wiener Linien arrows between them, the red band with the white number, the dark bumper standing out below; one mirror on long arms, on the platform side.
+- **Side**: an upright light grey portal at every joint, full height and 0.94 m long, a pair of wheels under each; short modules with a double door in the middle; the dark glass ribbon over the red band, the skirt 0.16 m over the rail; orange door handles; the end modules tapering in plan behind a leaning cab window; doors on the right only.
+- **Tail**: the same shape without mirror and wiper; three red lamps in each recess, a reflector under each in the band.
+- **Measured** on the maker's type drawing (135 px/m) and on cars 25, 44, 21, 45 and 78.
+- **Differs**: opaque dark glass; the red band stops at the doors' rounded panes and does not dip under them; the real type A is 24.2 m long, the 2.1 m more here lie in the modules; no roof cable ducts.
 
 ## skoda-15t
 

@@ -52,7 +52,7 @@ describe("the world trams", () => {
   it("opens no doors on the open cars and the end-platform cars, and the single-ended cars' on the right only", () => {
     expect([...WORLD_TRAMS_WITHOUT_DOORS].sort()).toEqual(["cable-car-dunedin", "christchurch-boon", "rio-bonde", "steam-tram"].map((n) => `proc-vehicle-${n}`));
     expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-tatra-t1")).toBe(true);
-    expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-siemens-combino")).toBe(false);
+    expect(WORLD_TRAMS_RIGHT_ONLY.has("proc-vehicle-siemens-combino-supra")).toBe(false);
   });
 
   for (const t of WORLD_TRAM_SPECS) {

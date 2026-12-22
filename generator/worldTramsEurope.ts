@@ -12,6 +12,8 @@ import {
   type WorldTram,
 } from "./worldTramShapes.ts";
 import { bordeauxCitadisSpec } from "./tramCitadisBordeaux.ts";
+import { baselCombinoSpec } from "./tramCombinoBasel.ts";
+import { viennaUlfCarSpec } from "./tramUlfVienna.ts";
 import { forCitySpec } from "./tramSkoda15t.ts";
 import { k2Spec, type K2Livery } from "./tatraK2.ts";
 
@@ -184,55 +186,9 @@ export const COMBINO_PARAMS: readonly ParamSpec[] = [
   liveryParam(["basel", "Basel"], ["amsterdam", "Amsterdam"], ["freiburg", "Freiburg"]),
 ];
 
-/** The Combino's paint: a skirt, a stripe over it, the body, a band along the cant rail. */
-const COMBINO_STACK: WorldTramSpec["paint"] = [[0.62, "skirt"], [0.78, "band"], [2.95, "body"], [3.6, "top"]];
-
-const COMBINO_COLORS: Record<string, { colors: Record<string, string>; paint: WorldTramSpec["paint"] }> = {
-  // BVB green with a white stripe (the photographed car)
-  basel: { colors: { skirt: "#4cb04a", band: "#f2f2ee", body: "#4cb04a", top: "#4cb04a", badge: "#f2c300" }, paint: COMBINO_STACK },
-  amsterdam: { colors: { skirt: "#1e3f8c", band: "#d3242c", body: "#f2f2ee", top: "#f2f2ee", badge: "#1e3f8c" }, paint: COMBINO_STACK },
-  freiburg: { colors: { skirt: "#d3242c", band: "#d3242c", body: "#f2f2ee", top: "#f2f2ee", badge: "#d3242c" }, paint: COMBINO_STACK },
-};
-
-/** The Combino's front: almost flat and upright, round corners, the screen's corners leaning in a little. */
-const COMBINO_NOSE: EndShape = {
-  plan: [[0, 0.86], [0.2, 0.95], [0.4, 1]],
-  upper: [[0, 0.8], [0.3, 0.93], [0.55, 1]],
-  top: [[0, 0.86], [0.15, 0.95], [0.4, 1]],
-  apron: [[0, 0.4], [0.1, -1]],
-};
-
 export function siemensCombinoSpec(p?: ParamValues): WorldTramSpec {
   const v = resolveParams(COMBINO_PARAMS, p);
-  const n = Number(v.length);
-  // a cab module and a short bogie module at each end of the line, long floating modules between
-  const sections = n === 3 ? [6.4, 6.6, 6.4] : n === 5 ? [6.4, 6.6, 3.9, 6.6, 6.4] : [6.4, 6.6, 3.9, 6.6, 3.9, 6.6, 6.4];
-  const l = lay(sections, 0.4);
-  const carried = sections.map((_, i) => i).filter((i) => i % 2 === 0);
-  const end = sections.length - 1;
-  const trucks = carried.map((i) => ({ at: i === 0 ? l.at(0, 3.9) : i === end ? l.at(end, 2.5) : l.mid(i), kind: "bogie" as const, wb: 1.8 }));
-  const floating = sections.map((_, i) => i).filter((i) => i % 2 === 1);
-  const L = COMBINO_COLORS[v.livery!]!;
-  return lowFloor({
-    sections, width: 2.3, height: 3.4, front: "flat",
-    doors: [[0.75, 2.05], ...floating.flatMap((i) => secDoors(l, 1.3, [i, 0.5], [i, 4.8])), [l.at(end, 4.35), l.at(end, 5.65)]],
-    trucks,
-    collector: arm(l.mid(Math.floor(sections.length / 2)) + (n === 3 ? 1.4 : 0.6)),
-    colors: L.colors, paint: L.paint,
-    roofBoxes: [[0.8, 5.9, 0.95, 0.36, "body", 0.5], [l.at(end, 0.5), l.at(end, 5.6), 0.95, 0.36, "body", 0.5]],
-    over: {
-      // the upright front: a tall screen from 1.25 m, the display in a black band over it,
-      // the big round head lamps in the body colour below, a black coupler cover
-      frontShape: COMBINO_NOSE, screen: [1.25, 3.12], sign: 0.3,
-      cabPaint: [[0.62, "skirt"], [3.6, "body"]],
-      nose: {
-        heads: [[0.98, 0.78, 0.075]], tails: [[0.74, 0.8, 0.04]], housing: "steel",
-        wipers: [0.35], wiperLength: 1.0, mirrors: "arm", mirrorY: 2.8,
-        route: "8", number: ["326", -0.45, 1.12, 0.12], badges: [[1.1, 0.42, 0.11, "badge"]], indicators: [[0.98, 0.98]],
-        bumper: [0.62, 0.82, "underframe", 0.04],
-      },
-    },
-  });
+  return baselCombinoSpec(Number(v.length), v.livery!);
 }
 
 export function combinoSupraSpec(): WorldTramSpec {
@@ -269,43 +225,8 @@ export function siemensAvenioSpec(p?: ParamValues): WorldTramSpec {
 
 export const ULF_PARAMS: readonly ParamSpec[] = [{ name: "length", title: "Length", default: "a", values: [{ value: "a", title: "ULF A" }, { value: "b", title: "ULF B" }] }];
 
-/** The ULF's box front: flat and upright, tight round corners. */
-const ULF_NOSE: EndShape = {
-  plan: [[0, 0.9], [0.15, 0.97], [0.3, 1]],
-  upper: [[0, 0.87], [0.2, 0.96], [0.35, 1]],
-  top: [[0, 0.9], [0.1, 0.97], [0.3, 1]],
-  apron: [[0, 0.3], [0.05, -1]],
-};
-
 export function viennaUlfSpec(p?: ParamValues): WorldTramSpec {
-  const b = resolveParams(ULF_PARAMS, p).length === "b";
-  // the portals stand under the joints; every section hangs between them
-  const sections = b ? [4.2, 5.3, 5.3, 5.3, 5.3, 5.3, 4.2] : [4.2, 5.3, 5.3, 5.3, 4.2];
-  const l = lay(sections, 0.5);
-  const n = sections.length;
-  return lowFloor({
-    sections, gap: 0.5, width: 2.4, height: 3.3, front: "flat",
-    doors: [[1.0, 2.3], ...Array.from({ length: n - 2 }, (_, k) => k + 1).filter((i) => i % 2 === 1).flatMap((i) => secDoors(l, 1.3, [i, 2.0])), [l.at(n - 1, 1.9), l.at(n - 1, 3.2)]],
-    trucks: portals(...Array.from({ length: n - 1 }, (_, i) => l.joint(i))),
-    collector: arm(l.mid(Math.floor(n / 2))),
-    // Wiener Linien: a dark grey skirt, the red band, white above (the photographed A on the Ring)
-    colors: { skirt: "#3d4044", body: "#f0f0ed", band: "#d3242c", trim: "#1d1f21" },
-    paint: [[0.6, "skirt"], [1.0, "band"], [3.6, "body"]],
-    over: {
-      floor: 0.18, doorSill: 0.22, wheelRadius: 0.3, maxBendDeg: 25,
-      // the box front: an upright screen in a black frame, the lamps in black recesses in the white panel
-      frontShape: ULF_NOSE, screen: [1.5, 3.02], sign: 0.3,
-      cabPaint: [[0.6, "skirt"], [0.92, "band"], [1.42, "body"], [1.5, "trim"], [3.6, "body"]],
-      nose: {
-        heads: [[1.13, 0.8, 0.065]], tails: [[1.13, 0.98, 0.035]], housing: "trim",
-        pillars: [1.06], pillarPaint: "trim", wipers: [0.3], wiperLength: 0.95, mirrors: "arm", mirrorY: 2.75,
-        bumper: [0.24, 0.6, "skirt", 0.05],
-        route: "J", number: ["25", 0, 0.73, 0.14], badges: [[1.18, 0, 0.07, "band"]], indicators: [[1.32, 0.95]],
-        grille: [0.38, 0.5, 0.3, 3, "trim"],
-      },
-    },
-    roofBoxes: [[0.6, 3.6, 0.95, 0.36, "body", 0.3], [l.at(n - 1, 0.6), l.at(n - 1, 3.6), 0.95, 0.36, "body", 0.3]],
-  });
+  return viennaUlfCarSpec(resolveParams(ULF_PARAMS, p).length === "b");
 }
 
 export const E1_PARAMS: readonly ParamSpec[] = [unitParam("Trailer c4")];

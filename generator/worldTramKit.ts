@@ -155,6 +155,9 @@ export interface TruckSpec {
   wb: number;
   /** A bogie's side covers, turning with it over the wheels: their paint (none by default). */
   cover?: string;
+  /** What a truck's node carries over the kit's own parts (the ULF's portal arch), and its distant model in place of the dark side box; x its Factory x. */
+  shell?: (m: MeshBuilder, x: number) => void;
+  shellLod?: (m: MeshBuilder, x: number) => void;
 }
 
 /** Whether a truck stands under a joint, carrying the sections either side. */
@@ -214,8 +217,8 @@ export interface WorldTramSpec {
   /** The doors, metres from the nose; on the right only (single-ended) or both sides. */
   doors: ReadonlyArray<readonly [number, number]>;
   doorKind: "plug" | "fold" | "swing";
-  /** Each door leaf's panes by height, their corner radius and inset from the leaf's edges, in place of its one light. */
-  doorLights?: { y: ReadonlyArray<readonly [number, number]>; inset?: number; round?: number; thin?: boolean };
+  /** Each door leaf's panes by height, their corner radius and inset from the leaf's edges, in place of its one light; `rail` a coloured upright beside the meeting edge, on the leading leaf. */
+  doorLights?: { y: ReadonlyArray<readonly [number, number]>; inset?: number; round?: number; thin?: boolean; rail?: { y: readonly [number, number]; mat: string } };
   /** The sill and head of the doors; the leaves' paint. */
   doorSill?: number;
   doorTop?: number;
@@ -592,6 +595,7 @@ function truck(t: Tram, s: WorldTramSpec, k: TruckSpec, x: number, top: number, 
         for (const sd of [-1, 1]) block(m, "bogie", x - r - 0.08, x + r + 0.08, ay - 0.1, ay + 0.12, ...side(sd, hz - 0.18, hz));
         block(m, "bogie", x - 0.18, x + 0.18, ay + 0.12, Math.max(ay + 0.25, top - 0.03), -hz + 0.05, hz - 0.05);
       });
+      if (k.shell) m.scope("portal", () => k.shell!(m, x));
       return;
     }
     for (const dx of [-k.wb / 2, k.wb / 2]) m.scope("wheelset", () => t.wheelset(x + dx, r));
@@ -946,6 +950,10 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
         opens: motion,
         leafWork: (clip) => {
           const dl = s.doorLights;
+          if (dl?.rail) {
+            const rb = clip({ x0: a + (leaves - 1) * lw + 0.008, x1: a + (leaves - 1) * lw + 0.05, y0: dl.rail.y[0], y1: dl.rail.y[1] });
+            if (rb) m.scope("handrail", () => t.window(saloon, sd, rb, { fw: 0.01, frame: dl.rail!.mat, glass: dl.rail!.mat }));
+          }
           if (dl) return dl.y.forEach(([y0, y1], r) => {
             for (let q = 0; q < leaves; q++) {
               const g = dl.inset ?? 0.06;
@@ -1306,6 +1314,10 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
   for (const tr of s.trucks) {
     const x = X(tr.at);
     const l = tr.wb / 2 + s.wheelRadius + 0.15;
+    if (tr.shellLod) {
+      parts.push({ section: sectionOf(x), draw: (m) => m.scope("running gear", () => tr.shellLod!(m, x)) });
+      continue;
+    }
     parts.push({
       section: sectionOf(x),
       ...(underJoint(tr) && n > 3 ? { optional: 5 } : {}),

@@ -1831,6 +1831,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Siemens Combino", url: "https://en.wikipedia.org/wiki/Siemens_Combino" },
     { title: "Wikimedia Commons: Basel combino (1192395101).jpg", url: "https://commons.wikimedia.org/wiki/File:Basel_combino_(1192395101).jpg" },
     { title: "Wikimedia Commons: Combino Erfurt1.JPG", url: "https://commons.wikimedia.org/wiki/File:Combino_Erfurt1.JPG" },
+    { title: "Wikimedia Commons: BVB Tram car 325, line 8 towards Neuweilerstrasse at Basel, Switserland p02.JPG", url: "https://commons.wikimedia.org/wiki/File:BVB_Tram_car_325,_line_8_towards_Neuweilerstrasse_at_Basel,_Switserland_p02.JPG" },
+    { title: "Wikimedia Commons: BVB Tram car 328, line 8 towards Neuweilerstrasse at Basel, Switserland p03.JPG", url: "https://commons.wikimedia.org/wiki/File:BVB_Tram_car_328,_line_8_towards_Neuweilerstrasse_at_Basel,_Switserland_p03.JPG" },
+    { title: "Wikimedia Commons: Siemens Combino Be.jpg", url: "https://commons.wikimedia.org/wiki/File:Siemens_Combino_Be.jpg" },
+    { title: "Wikimedia Commons: Lijn 8 bij Claraplatz bij halte.jpg", url: "https://commons.wikimedia.org/wiki/File:Lijn_8_bij_Claraplatz_bij_halte.jpg" },
+    { title: "Wikimedia Commons: Basel SBB tram stop IV.jpg", url: "https://commons.wikimedia.org/wiki/File:Basel_SBB_tram_stop_IV.jpg" },
   ],
   "proc-vehicle-siemens-combino-supra": [
     { title: "Wikipedia: Siemens Avenio", url: "https://en.wikipedia.org/wiki/Siemens_Avenio" },
@@ -1842,6 +1847,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-siemens-ulf": [
     { title: "Wikimedia Commons: Tramwien ulfA rennerring.jpg", url: "https://commons.wikimedia.org/wiki/File:Tramwien_ulfA_rennerring.jpg" },
+    { title: "Wikimedia Commons: 44 Alser Stra\u00dfe 2.JPG", url: "https://commons.wikimedia.org/wiki/File:44_Alser_Stra%C3%9Fe_2.JPG" },
+    { title: "Wikimedia Commons: Johann-Nepomuk-Berger-Platz 1.JPG", url: "https://commons.wikimedia.org/wiki/File:Johann-Nepomuk-Berger-Platz_1.JPG" },
+    { title: "Wikimedia Commons: 2017-05-06 AT Wien 17 Hernals & Wien 18 W\u00e4hring, Antonigasse, Sommarugagasse, A 45 Linie 42 (51250106319).jpg", url: "https://commons.wikimedia.org/wiki/File:2017-05-06_AT_Wien_17_Hernals_%26_Wien_18_W%C3%A4hring,_Antonigasse,_Sommarugagasse,_A_45_Linie_42_(51250106319).jpg" },
+    { title: "Wikimedia Commons: 2017-09-01 AT Wien 13 Hietzing, Hietzinger Hauptstra\u00dfe, Hst. Fichtnergasse, A1 78 Linie 58 (47720629791).jpg", url: "https://commons.wikimedia.org/wiki/File:2017-09-01_AT_Wien_13_Hietzing,_Hietzinger_Hauptstra%C3%9Fe,_Hst._Fichtnergasse,_A1_78_Linie_58_(47720629791).jpg" },
   ],
   "proc-vehicle-sikorsky-s92": [
     { title: "Wikipedia: Sikorsky S-92", url: "https://en.wikipedia.org/wiki/Sikorsky_S-92" },
