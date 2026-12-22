@@ -207,24 +207,32 @@ export function skinLine(m: MeshBuilder, mat: string, at: (a: number, y: number)
     const [a, b] = [pts[i]!, pts[i + 1]!], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
     for (let k = 1; k <= n; k++) fine.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
   }
-  for (let i = 0; i + 1 < fine.length; i++) {
-    const [a, b] = [at(...fine[i]!), at(...fine[i + 1]!)];
-    // square to the piece along the skin
-    const u: Vec3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-    const g = fine[i]!, e = at(g[0] + 1e-3, g[1]), f = at(g[0], g[1] + 1e-3);
-    const n0: Vec3 = cross([e[0] - a[0], e[1] - a[1], e[2] - a[2]], [f[0] - a[0], f[1] - a[1], f[2] - a[2]]);
-    const c = cross(u, n0), l = Math.hypot(c[0], c[1], c[2]) || 1;
-    const o: Vec3 = [(c[0] / l) * (w / 2), (c[1] / l) * (w / 2), (c[2] / l) * (w / 2)];
-    const q = (p: Vec3, k: number): Vec3 => [p[0] + k * o[0], p[1] + k * o[1], p[2] + k * o[2]];
-    m.facets(mat, [q(a, -1), q(b, -1), q(b, 1), q(a, -1), q(b, 1), q(a, 1)], out);
+  const P = fine.map((q) => at(...q)), last = P.length - 1;
+  const closed = Math.hypot(...sub(P[0]!, P[last]!)) < 1e-6;
+  // at each point the two edges, square to the line's mean direction along the skin, so the pieces meet
+  const rails = P.map((a, i) => {
+    const [prev, next] = [i > 0 ? P[i - 1]! : closed ? P[last - 1]! : a, i < last ? P[i + 1]! : closed ? P[1]! : a];
+    const [g, h] = [fine[i]!, 1e-3];
+    let n = unit(cross(sub(at(g[0] + h, g[1]), a), sub(at(g[0], g[1] + h), a)));
+    if (dot(n, out) < 0) n = [-n[0], -n[1], -n[2]];
+    const o = unit(cross(sub(next, prev), n));
+    const q = (k: number, down: number): Vec3 => [a[0] + (k * o[0] * w) / 2 - n[0] * down, a[1] + (k * o[1] * w) / 2 - n[1] * down, a[2] + (k * o[2] * w) / 2 - n[2] * down];
+    return { l: q(-1, 0), r: q(1, 0), dl: q(-1, deep), dr: q(1, deep), o };
+  });
+  const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3) => m.facets(mat, [a, b, c, a, c, d], n);
+  for (let i = 0; i < last; i++) {
+    const [a, b] = [rails[i]!, rails[i + 1]!];
+    quad(a.l, b.l, b.r, a.r, out);
     // its edges down into the skin, so nothing shows behind it
-    if (deep) for (const k of [-1, 1]) {
-      const l0 = Math.hypot(n0[0], n0[1], n0[2]) || 1, f = (dot(n0, out) > 0 ? -deep : deep) / l0;
-      const d = (p: Vec3): Vec3 => [p[0] + n0[0] * f, p[1] + n0[1] * f, p[2] + n0[2] * f];
-      m.facets(mat, [q(a, k), q(b, k), d(q(b, k)), q(a, k), d(q(b, k)), d(q(a, k))], [k * o[0], k * o[1], k * o[2]]);
+    if (deep) {
+      quad(a.r, b.r, b.dr, a.dr, a.o);
+      quad(a.l, b.l, b.dl, a.dl, [-a.o[0], -a.o[1], -a.o[2]]);
     }
   }
+  if (deep && !closed) for (const [e, f] of [[0, 1], [last, last - 1]] as const) quad(rails[e]!.l, rails[e]!.r, rails[e]!.dr, rails[e]!.dl, sub(P[e]!, P[f]!));
 }
+const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const unit = (a: Vec3): Vec3 => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
@@ -339,7 +347,7 @@ export function drawIce1Nose(m: MeshBuilder, tip: number): void {
     m.scope(s > 0 ? "right flank" : "left flank", () => {
       const S = (d: number, y: number) => skin.side(d, y, s, 0.008);
       // the sill line over the apron and on to the body, the apron's front seam is the cover's
-      skinLine(m, "seam", S, [[N.cover, N.line], [N.join, N.line]], [0, 0, s], 0.014, 0.3);
-      skinLine(m, "seam", S, [[N.apron, N.line], [N.apron, N.sill]], [0, 0, s], 0.012);
+      skinLine(m, "seam", S, [[N.cover, N.line], [N.join, N.line]], [0, 0, s], 0.014, 0.3, 0.02);
+      skinLine(m, "seam", S, [[N.apron, N.line], [N.apron, N.sill + 0.004]], [0, 0, s], 0.012, 0.16, 0.02);
     });
 }

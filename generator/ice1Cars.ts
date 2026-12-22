@@ -181,6 +181,11 @@ function powerRoof(m: MeshBuilder, X: (d: number) => number): void {
         const [p, q] = [arc[i]!, arc[i + 1]!];
         const P = (d: number, [z, y]: Pt): Vec3 => [X(d), y + (Math.abs(z) > 1 ? -0.004 : up), z]; // its edges sink into the roof
         m.facets(mat, [P(d0, p), P(d1, p), P(d1, q), P(d0, p), P(d1, q), P(d0, q)], [0, 1, 0]);
+        // its ends down into the roof
+        for (const [d, e] of [[d0, 1], [d1, -1]] as const) {
+          const [a, b] = [P(d, p), P(d, q)], low = (v: Vec3): Vec3 => [v[0], v[1] - up - 0.012, v[2]];
+          m.facets(mat, [a, b, low(b), a, low(b), low(a)], [e, 0, 0]);
+        }
       }
     };
     strip("deck", 4.2, WELL[0] - 0.02, 0.006);

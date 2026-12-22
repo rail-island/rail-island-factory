@@ -64,7 +64,7 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
 | MDmot motor car | 15.52 m over buffers | about 7,700 |
 | MDmot Ax, Bx | 22.40 m over buffers | about 5,900 to 6,000 |
 | MDmot Btx | 22.06 m over buffers | about 6,900 |
-| ICE 1 power car | 20.56 m over couplers | about 15,300 |
+| ICE 1 power car | 20.56 m over couplers | about 15,500 |
 | ICE 1 coach, restaurant | 26.40 m over couplers | about 9,000 and 6,400 |
 | TGV power car (PSE, Atlantique) | 22.15 m over couplers | about 12,200 and 11,900 |
 | TGV trailer set, 1 car | 21.845 m over couplers | about 6,400 to 6,600 |
