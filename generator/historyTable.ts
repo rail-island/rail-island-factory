@@ -89,6 +89,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cp-2500": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild the inbox models with the updated skills: its own bowed face, wrapped stripes, paired lamps, grilles, bogies and roof, measured on photographs." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Stand the wheels on the rail: their treads reached 1 cm below it." },
   ],
   "proc-vehicle-cp-3400": [
     { date: "2026-12-22", kind: "created", by: "Claude Opus 5.6", prompt: "Add the CP 3400 electric unit of the Porto suburban lines." },

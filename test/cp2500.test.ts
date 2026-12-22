@@ -36,6 +36,10 @@ describe("the CP 2500 electric locomotive", () => {
     }
   });
 
+  it("stands on the rail: no wheel reaches below it", () => {
+    for (const livery of ["orange", "original"]) expect(glbStats(d.build({ livery }).toGlb(livery)).min[1]).toBeCloseTo(0, 4);
+  });
+
   it("paints the white stripes on the orange faces only, the winged emblem on the original only", () => {
     const names = (livery: string): string[] => (parseGlb(d.build({ livery }).toGlb(livery)).json.materials ?? []).map((m: { name?: string }) => m.name ?? "");
     expect(names("orange")).toContain("stripe");

@@ -353,6 +353,7 @@ function middle(m: MeshBuilder, l: Livery): void {
 
 /** One bogie: the side frame's pedestals straddling each axle box, pointed arches between them; the bolster's links in the middle. */
 function bogieAt(m: MeshBuilder, xc: number, e: number): void {
+  // the tread stands on a flat facet, at rail level: an 18-gon has one at the bottom unturned
   const R = 0.65, N = 18, ay = R * Math.cos(Math.PI / N), top = 1.13;
   const q2 = (pts: Ring): Ring => pts.map(([u, v]) => [xc + u, v]);
   for (const k of [-1, 1]) m.scope("wheelset", () => {
@@ -360,7 +361,7 @@ function bogieAt(m: MeshBuilder, xc: number, e: number): void {
     const axle = ngon(8, 0.09, 0, x, ay);
     m.sweep("steel", "z", axle, -0.98, axle, 0.98, false);
     for (const s of [-1, 1]) {
-      sweepZ(m, "steel", ngon(N, R, Math.PI / N, x, ay), side(s, 0.665, 0.8));
+      sweepZ(m, "steel", ngon(N, R, 0, x, ay), side(s, 0.665, 0.8));
       sweepZ(m, "wheel", ngon(12, R * 0.82, 0, x, ay), side(s, 0.79, 0.815));
       m.scope("axle box", () => { block(m, "bezel", x - 0.15, x + 0.15, ay - 0.16, ay + 0.17, ...side(s, 0.95, 1.17)); sweepZ(m, "bogie", ngon(8, 0.105, 0, x, ay), side(s, 1.16, 1.21)); });
       m.scope("spring", () => coil(m, "spring", x, s * 1.09, ay + 0.16, 1.02, 0.09, 1, 6));
