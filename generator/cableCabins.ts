@@ -12,7 +12,7 @@
 // in db/cablecar/cablecar.meta.json: ropeFrac (the sheave axis or grip) and
 // boardFrac (the door sill). Both designs are drawn so those numbers stay true:
 //
-//   cablecar-cabin  y 0 .. 6.93, sheave axis 6.66 (0.960), door sill 0.70 (0.101)
+//   cablecar-cabin  y 0 .. 6.93, track rope 6.66 (0.960), boarding height 0.70 (0.101); drawn in ulriksbanenCabin.ts
 //   gondola-cabin   y -0.10 .. 4.795, rope 4.14 (0.866), door sill 0.43 (0.109)
 //
 // The chairlift chair is a new design with no webapp reference: its rope runs
@@ -27,9 +27,12 @@
 import { MeshBuilder, rect, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { block } from "./vehicleParts.ts";
-import { cabinLod, lodBar, lodPlanRect, lodStack } from "./lodAir.ts";
+import { cabinLod, lodBar } from "./lodAir.ts";
 import { lodBlock, LOD_GLASS, lodPolygon } from "./lodKit.ts";
+import { cablecarCabin, cablecarCabinLod } from "./ulriksbanenCabin.ts";
 import { resolveParams, type CabinRopeFrac, type CatalogFields, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
+
+export { cablecarCabin, cablecarCabinLod };
 
 const PALETTE: Record<string, MaterialSpec> = {
   // the tramway car (the reference's colours)
@@ -121,175 +124,6 @@ export function disc(m: MeshBuilder, mat: string, axis: "x" | "z", c0: number, c
     s.push([c0 + r * Math.cos(t), cy + r * Math.sin(t)]);
   }
   m.sweep(mat, axis, s, a0, s, a1);
-}
-
-// ---------------------------------------------------------------------------
-// the aerial tramway car
-
-const CAR = {
-  hx: 1.55, // half width of the body shell
-  hz: 5.05, // half length
-  corner: 0.6, // plan radius of the body's vertical corners
-  sill: 0.7, // door sill (boardFrac 0.1009 of 6.93)
-  axis: 6.66, // sheave axis (ropeFrac 0.9603 of 6.93)
-  roof: 3.07, // top of the body shell
-};
-
-/** The window posts on a long side, z (the middle one of each door is the door's centre joint). */
-const MULLIONS = [-3.81, -2.54, -1.27, 0, 1.27, 2.54, 3.81];
-/** The doors' frame posts, z (two doors a side, 1.17 m clear). */
-const DOOR_POSTS = [-3.17, -1.93, 1.93, 3.17];
-
-function carBody(m: MeshBuilder): void {
-  // inset from the outer body line, and the band's material above each station
-  const stations: Station[] = [
-    [0.0, 0.34, "shell"], [0.06, 0.18, "shell"], [0.16, 0.08, "shell"], [0.3, 0.02, "shell"], [0.45, 0, "shell"],
-    [0.8, 0, "stripe"], [0.8, -0.03, "stripe"], [1.02, -0.03, "stripe"], [1.02, 0, "shell"],
-    [1.1, 0, "glass"], [1.1, 0.03, "glass"], [2.55, 0.03, "shell"], [2.55, 0, "shell"],
-    [2.565, 0, "stripe"], [2.565, -0.03, "stripe"], [2.735, -0.03, "stripe"], [2.735, 0, "shell"],
-    [2.9, 0, "shell"], [2.97, 0.04, "shell"], [3.03, 0.1, "shell"], [CAR.roof, 0.18, "shell"],
-  ];
-  m.scope("shell", () => shell(m, stations, (d) => roundRect(CAR.hx - d, CAR.hz - d, CAR.corner - d, 6)));
-
-  for (const s of [-1, 1]) {
-    const name = s > 0 ? "right side" : "left side";
-    m.scope(name, () => {
-      const x0 = s * (CAR.hx - 0.045);
-      const x1 = s * (CAR.hx + 0.055);
-      m.scope("window posts", () => {
-        for (const z of MULLIONS) block(m, "shell", Math.min(x0, x1), Math.max(x0, x1), 1.09, 2.56, z - 0.05, z + 0.05);
-      });
-      m.scope("door frames", () => {
-        const fx0 = s * (CAR.hx - 0.035);
-        const fx1 = s * (CAR.hx + 0.065);
-        for (const z of DOOR_POSTS) block(m, "gear", Math.min(fx0, fx1), Math.max(fx0, fx1), CAR.sill, 2.62, z - 0.035, z + 0.035);
-      });
-      m.scope("door steps", () => {
-        // the sill plate a passenger steps over, flush under the door frames
-        const tx0 = s * (CAR.hx - 0.05);
-        const tx1 = s * (CAR.hx + 0.06);
-        for (const zc of [-2.55, 2.55]) block(m, "gear", Math.min(tx0, tx1), Math.max(tx0, tx1), 0.62, CAR.sill, zc - 0.585, zc + 0.585);
-      });
-    });
-  }
-
-  for (const s of [-1, 1]) {
-    m.scope(s > 0 ? "front end" : "rear end", () => {
-      const zEnd = s * CAR.hz;
-      m.scope("bumper", () => block(m, "gear", -1.15, 1.15, 0.17, 0.39, Math.min(zEnd - s * 0.2, zEnd + s * -0.01), Math.max(zEnd - s * 0.2, zEnd - s * 0.01)));
-      m.scope("lamps", () => {
-        for (const x of [-0.8, 0.8]) {
-          const z0 = zEnd - s * 0.03;
-          const z1 = zEnd + s * 0.02;
-          block(m, "lamp", x - 0.13, x + 0.13, 0.54, 0.66, Math.min(z0, z1), Math.max(z0, z1));
-        }
-      });
-      m.scope("pillar", () => {
-        // the windscreen's centre post
-        const z0 = zEnd - s * 0.06;
-        const z1 = zEnd + s * 0.02;
-        block(m, "shell", -0.045, 0.045, 1.09, 2.56, Math.min(z0, z1), Math.max(z0, z1));
-      });
-    });
-  }
-}
-
-function carRoof(m: MeshBuilder): void {
-  const y0 = CAR.roof - 0.02; // everything on the roof is let into it, never laid on its cap
-  m.scope("air conditioner", () => {
-    block(m, "gear", -0.55, 0.55, y0, 3.37, -3.85, -2.35);
-    for (let i = 0; i < 4; i++) block(m, "shell", -0.45, 0.45, 3.36, 3.4, -3.7 + i * 0.36, -3.58 + i * 0.36);
-  });
-  m.scope("equipment box", () => block(m, "gear", -0.4, 0.4, y0, 3.29, 2.7, 3.7));
-  m.scope("antennas", () => {
-    for (const z of [-1.9, 1.9]) bar(m, "gear", [0.75, y0, z], [0.75, 3.5, z], 0.05, 6);
-  });
-  m.scope("yoke", () => {
-    m.scope("base", () => block(m, "white", -0.75, 0.75, y0, 3.47, -1.2, 1.2));
-    m.scope("pivots", () => {
-      for (const s of [-1, 1]) disc(m, "gear", "x", 0, 3.62, 0.13, s > 0 ? 0.37 : -0.87, s > 0 ? 0.87 : -0.37, 10);
-    });
-  });
-}
-
-/** The lattice mast between the yoke and the carriage, and its two bracing booms. */
-function carMast(m: MeshBuilder): void {
-  const yb = 3.5;
-  const yt = 6.2;
-  // corner (x, z) at the foot and the head; the head leans toward +z
-  const foot = { x: 0.36, zb: -0.76, zf: 0.79 };
-  const head = { x: 0.28, zb: -0.17, zf: 0.41 };
-  const at = (t: number, sx: number, front: boolean): Vec3 => {
-    const x = sx * (foot.x + (head.x - foot.x) * t);
-    const z = front ? foot.zf + (head.zf - foot.zf) * t : foot.zb + (head.zb - foot.zb) * t;
-    return [x, yb + (yt - yb) * t, z];
-  };
-  m.scope("chords", () => {
-    for (const sx of [-1, 1]) for (const front of [false, true]) {
-      const p = at(0, sx, front);
-      const q = at(1, sx, front);
-      bar(m, "white", [p[0], 3.45, p[2]], q, 0.05);
-    }
-  });
-  const levels = 8;
-  m.scope("rungs", () => {
-    for (let k = 0; k < levels; k++) {
-      const t = (k + 0.15) / (levels - 0.55);
-      bar(m, "white", at(t, -1, false), at(t, 1, false), 0.03);
-      bar(m, "white", at(t, -1, true), at(t, 1, true), 0.03);
-      bar(m, "white", at(t, -1, false), at(t, -1, true), 0.03);
-      bar(m, "white", at(t, 1, false), at(t, 1, true), 0.03);
-    }
-  });
-  m.scope("diagonals", () => {
-    for (let k = 0; k + 1 < levels; k++) {
-      const t0 = (k + 0.15) / (levels - 0.55);
-      const t1 = (k + 1.15) / (levels - 0.55);
-      const odd = k % 2 === 1;
-      bar(m, "white", at(t0, -1, odd), at(t1, -1, !odd), 0.025);
-      bar(m, "white", at(t0, 1, !odd), at(t1, 1, odd), 0.025);
-      bar(m, "white", at(t0, odd ? 1 : -1, false), at(t1, odd ? -1 : 1, false), 0.025);
-      bar(m, "white", at(t0, odd ? -1 : 1, true), at(t1, odd ? 1 : -1, true), 0.025);
-    }
-  });
-  m.scope("booms", () => {
-    m.scope("feet", () => {
-      block(m, "gear", -0.12, 0.12, 3.25, 3.44, 3.28, 3.52);
-      block(m, "gear", -0.12, 0.12, 3.33, 3.45, -3.52, -3.28);
-    });
-    bar(m, "white", [0, 3.4, 3.4], [0, 5.72, 0.3], 0.05, 6);
-    bar(m, "white", [0, 3.4, -3.4], [0, 5.72, -0.24], 0.05, 6);
-  });
-}
-
-/** The carriage on the mast head: the beam, the four running sheaves and the haul rope grip. */
-function carCarriage(m: MeshBuilder): void {
-  m.scope("head", () => block(m, "gear", -0.25, 0.25, 6.06, 6.3, -0.35, 0.55));
-  m.scope("beam", () => block(m, "gear", -0.17, 0.17, 6.22, 6.36, -1.5, 1.7));
-  for (const z of [-1.15, -0.4, 0.6, 1.35]) {
-    m.scope(`sheave z ${z.toFixed(2)}`, () => {
-      m.scope("cheeks", () => {
-        block(m, "white", -0.12, -0.09, 6.3, 6.74, z - 0.08, z + 0.08);
-        block(m, "white", 0.09, 0.12, 6.3, 6.74, z - 0.08, z + 0.08);
-      });
-      m.scope("axle", () => disc(m, "gear", "x", z, CAR.axis, 0.045, -0.14, 0.14, 8));
-      m.scope("wheel", () => disc(m, "gear", "x", z, CAR.axis, 0.235, -0.07, 0.07, 16));
-      m.scope("rim", () => disc(m, "white", "x", z, CAR.axis, 0.271, -0.035, 0.035, 20));
-    });
-  }
-  m.scope("haul rope grip", () => {
-    block(m, "gear", 0.61, 0.83, 5.97, 6.47, -0.07, 0.27);
-    bar(m, "gear", [0.2, 6.23, 0.1], [0.65, 6.23, 0.1], 0.05, 6);
-  });
-}
-
-export function cablecarCabin(): MeshBuilder {
-  const m = new MeshBuilder(PALETTE);
-  m.scope("body", () => carBody(m));
-  m.scope("roof", () => carRoof(m));
-  m.scope("mast", () => carMast(m));
-  m.scope("carriage", () => carCarriage(m));
-  return m;
 }
 
 // ---------------------------------------------------------------------------
@@ -659,36 +493,6 @@ export function chairliftChair(params?: ParamValues): MeshBuilder {
 // running gear. Each keeps the full model's height range, so the game's ropeFrac
 // and boardFrac hang it the same way.
 
-export function cablecarCabinLod(): MeshBuilder {
-  const top = CAR.axis + 0.271;
-  return cabinLod({
-    palette: PALETTE,
-    body: {
-      // the plan: chamfered at its rounded corners, then a plain rectangle
-      ring: (d, detail) => lodPlanRect(CAR.hx - d, CAR.hz - d, detail === 0 ? CAR.corner * 0.6 : 0),
-      details: 2,
-      stations: [[0, 0.25], [0.8, 0], [2.75, 0], [CAR.roof, 0.18]],
-      bands: [[0, 0.8, "shell"], [0.8, 1.1, "stripe"], [1.1, 2.55, LOD_GLASS], [2.55, 2.75, "stripe"], [2.75, CAR.roof, "shell"]],
-      top: "shell", bottom: "shell",
-    },
-    parts: [
-      { draw: (m) => {
-        // the yoke, the mast and the carriage with its sheaves up to the rope
-        lodBlock(m, -0.75, 0.75, CAR.roof, 3.47, -1.2, 1.2, { side: "white" });
-        lodStack(m, [[3.47, [[0.36, -0.76], [0.36, 0.79], [-0.36, 0.79], [-0.36, -0.76]]], [6.22, [[0.28, -0.17], [0.28, 0.41], [-0.28, 0.41], [-0.28, -0.17]]]], ["white"], null);
-        lodBlock(m, -0.17, 0.17, 6.22, 6.36, -1.5, 1.7, { side: "gear", bottom: "gear" });
-        lodBlock(m, -0.12, 0.12, 6.36, top, -1.42, 1.62, { side: "white" });
-      } },
-      { optional: 3, draw: (m) => {
-        lodBar(m, "white", [0, 3.4, 3.4], [0, 5.72, 0.3], 0.07, 3);
-        lodBar(m, "white", [0, 3.4, -3.4], [0, 5.72, -0.24], 0.07, 3);
-      } },
-      { optional: 2, draw: (m) => lodBlock(m, -0.55, 0.55, CAR.roof, 3.37, -3.85, -2.35, { side: "gear" }) },
-      { optional: 1, draw: (m) => lodBlock(m, -0.4, 0.4, CAR.roof, 3.29, 2.7, 3.7, { side: "gear" }) },
-    ],
-  });
-}
-
 export function gondolaCabinLod(): MeshBuilder {
   const ngon = (r: number, n: number): Array<[number, number]> => Array.from({ length: n }, (_, i) => polar(((i + 0.5) / n) * TAU, r));
   const sides = [10, 8, 6];
@@ -778,7 +582,7 @@ export const CABLE_CABIN_CATALOG: CatalogFields = {
 /** A gondola's or chair's one haul rope, through its grip (game.ropes; the model draws no rope). */
 export const ONE_HAUL_ROPE: CabinRopeFrac[] = [{ kind: "haul", zFrac: 0, dyFrac: 0 }];
 /**
- * The tramway car's track rope under its four sheaves and its haul rope through the grip
+ * The tramway car's track rope under its sheaves and its haul rope through the grip
  * beside the carriage (model x 0.72, y 6.23 of 6.93; the catalog's yaw 90 turns model +x
  * to the game's -z). It keeps "circulating" as the game's first cabin always has.
  */

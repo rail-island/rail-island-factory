@@ -32,7 +32,8 @@ const REFERENCE: Record<string, { min: number[]; max: number[]; triangles: numbe
   "proc-vehicle-cruise-ferry": { min: [-77.5,0,-12.2], max: [77.5,45.9,12.2], triangles: 34486 },
   "proc-vehicle-hydrofoil-ferry": { min: [-17.25,0,-3.9], max: [17.25,8.63,3.9], triangles: 2478 },
   "proc-vehicle-passenger-ferry": { min: [-4.14,0,-18.67], max: [4.14,13.33,20.42], triangles: 27768 },
-  "proc-vehicle-cablecar-cabin": { min: [-1.62,0,-5.07], max: [1.62,6.93,5.07], triangles: 4132 },
+  // redrawn from photographs of Ulriksbanen: the GLB (3.24 x 6.93 x 10.14) was twice too long; its height and rope stay
+  "proc-vehicle-cablecar-cabin": { min: [-1.27,0,-2.56], max: [1.27,6.93,2.56], triangles: 4132 },
   "proc-vehicle-gondola-cabin": { min: [-1.04,-0.1,-1.05], max: [1.04,4.79,1.1], triangles: 3392 },
   "proc-vehicle-cistern-semi-truck": { min: [-7.9,0,-1.55], max: [7.83,4.04,1.55], triangles: 10280 },
   "proc-vehicle-mixer-truck": { min: [-5.07,-0.01,-1.7], max: [5.08,4.57,1.7], triangles: 26510 },

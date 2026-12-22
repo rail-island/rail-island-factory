@@ -40,6 +40,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-budd-rdc": [
     { title: "Wikipedia: Budd Rail Diesel Car", url: "https://en.wikipedia.org/wiki/Budd_Rail_Diesel_Car" },
   ],
+  "proc-vehicle-cablecar-cabin": [
+    { title: "Wikipedia: Ulriksbanen", url: "https://en.wikipedia.org/wiki/Ulriksbanen" },
+    { title: "Wikimedia Commons: Ulriksbanen Ulriken Bergen.jpg", url: "https://commons.wikimedia.org/wiki/File:Ulriksbanen_Ulriken_Bergen.jpg" },
+    { title: "Wikimedia Commons: Ulriksbanen Ulriken Bergen 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Ulriksbanen_Ulriken_Bergen_2.jpg" },
+  ],
   "proc-vehicle-cd-814": [
     { title: "Wikipedia (cs): Motorova jednotka 814", url: "https://cs.wikipedia.org/wiki/%C4%8CD_%C5%99ada_814" },
     { title: "Wikipedia (de): CD-Baureihe 814", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_814" },
