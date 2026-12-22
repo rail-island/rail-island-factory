@@ -24,6 +24,7 @@ import { SY_WORLD, syLodSpec, sySpec } from "./cnSy.ts";
 import { JS_WORLD, jsLodSpec, jsSpec } from "./cnJs.ts";
 import { RENFE242F_WORLD, renfe242fLodSpec, renfe242fSpec } from "./es242f.ts";
 import { SNCF241P_WORLD, sncf241pLodSpec, sncf241pSpec } from "./fr241p.ts";
+import { lnerA3LodSpec, lnerA3Spec } from "./lnerA3.ts";
 import { SNCF141R_WORLD, sncf141rLodSpec, sncf141rSpec } from "./fr141r.ts";
 
 /** A design: its engine and, by livery, the paint and number. */
@@ -113,8 +114,10 @@ export function renfe242f(v?: ParamValues): MeshBuilder { return buildLoco(renfe
 export function renfe242fLod(v?: ParamValues): MeshBuilder { return steamLocoLod(renfe242fLodSpec(renfe242fUnit(v))); }
 export function lnerA4(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lner-a4", v)); }
 export function lnerA4Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lner-a4", v)); }
-export function lnerA3(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lner-a3", v)); }
-export function lnerA3Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lner-a3", v)); }
+// the A3 is drawn with its own parts (lnerA3.ts); its WORLD_STEAM entry gives the title, the measures and the livery keys
+const lnerA3Params = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lner-a3"]!, v);
+export function lnerA3(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return buildLoco(lnerA3Spec(p.unit!, p.livery!)); }
+export function lnerA3Lod(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return steamLocoLod(lnerA3LodSpec(p.unit!, p.livery!)); }
 export function gwrCastle(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-gwr-castle", v)); }
 export function gwrCastleLod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-gwr-castle", v)); }
 export function lmsBlackFive(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lms-black-five", v)); }

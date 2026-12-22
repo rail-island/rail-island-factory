@@ -99,6 +99,12 @@ export interface SteamEngine {
   phase: number;
   /** Walschaerts valve gear outside the frames. */
   valveGear?: boolean;
+  /**
+   * Where the expansion link swings: source x and height. By default the kit's own
+   * place, close behind the slide bars; an engine whose link hangs further back,
+   * under a high running board over the first driver, states it (the LNER A3).
+   */
+  trunnion?: { x: number; y: number };
   /** A suffix telling the engines of an articulated locomotive apart ("front", "rear"). */
   name?: string;
 }
@@ -231,7 +237,7 @@ class EngineSide {
   /** An inclined cylinder: the unit axis from the driving axle out to the cylinder, its ends' distances along it. */
   readonly incline: { u: P2; near: number; far: number } | null = null;
 
-  constructor(readonly e: SteamEngine, readonly sign: number, readonly phaseOffset: number, axle: P2, cylX0: number, cylX1: number) {
+  constructor(readonly e: SteamEngine, readonly sign: number, readonly phaseOffset: number, axle: P2, cylX0: number, cylX1: number, trunnionX?: number) {
     this.axle = axle;
     const mid = (cylX0 + cylX1) / 2;
     this.d = Math.sign(mid - axle[0]);
@@ -256,7 +262,7 @@ class EngineSide {
     this.eccentricR = 0.45 * e.crank;
     if (e.valveGear) {
       this.valveY = e.cylinder.y + e.cylinder.r + 0.17;
-      this.trunnion = [this.crossheadMid - this.d * (e.crank + 0.5), e.cylinder.y + 0.38];
+      this.trunnion = e.trunnion && trunnionX !== undefined ? [trunnionX, e.trunnion.y] : [this.crossheadMid - this.d * (e.crank + 0.5), e.cylinder.y + 0.38];
       this.eccentricRod = dist([this.trunnion[0], this.trunnion[1] - this.footR], axle);
       this.leverFootB = this.valveY - (e.cylinder.y - this.armDrop);
       // the rods' lengths from mid gear: link upright, lever upright, crosshead mid-stroke
@@ -398,7 +404,7 @@ export class RunningGear {
       const w = spec.wheels[engine.main]!;
       const axle: P2 = [X(w.x), axleHeight(w)];
       for (const s of [1, -1]) {
-        this.sides.push({ engine, index, s, side: new EngineSide(engine, s, 0, axle, X(engine.cylinder.x0), X(engine.cylinder.x1)) });
+        this.sides.push({ engine, index, s, side: new EngineSide(engine, s, 0, axle, X(engine.cylinder.x0), X(engine.cylinder.x1), engine.trunnion && X(engine.trunnion.x)) });
       }
     });
   }
@@ -411,7 +417,7 @@ export class RunningGear {
     const thetas = this.times.map((_, k) => (2 * Math.PI * k) / N_SAMPLES);
     return this.spec.engines.flatMap((engine, index) => [1, -1].map((s) => {
       const w = this.spec.wheels[engine.main]!;
-      const es = new EngineSide(engine, s, 0, [this.X(w.x), axleHeight(w)], this.X(engine.cylinder.x0), this.X(engine.cylinder.x1));
+      const es = new EngineSide(engine, s, 0, [this.X(w.x), axleHeight(w)], this.X(engine.cylinder.x0), this.X(engine.cylinder.x1), engine.trunnion && this.X(engine.trunnion.x));
       void index;
       return {
         suffix: this.suffix(engine, s),
@@ -480,8 +486,13 @@ export class RunningGear {
         if (engine.valveGear) {
           const [tx, ty] = es.trunnion;
           // the link's trunnion bracket hangs from the motion bracket
-          block(m, "black", tx - 0.06, tx + 0.06, ty - 0.07, ty + 0.07, ...side(s, 0.62, Z.link0 - 0.004));
-          block(m, "black", Math.min(tx, xm) , Math.max(tx, xm), ty + 0.07, ty + 0.15, ...side(s, 0.62, Z.link0 - 0.004));
+          if (engine.trunnion) {
+            // a link set back over a driver: a hanger from the running board, clear of the wheel's face
+            block(m, "black", tx - 0.06, tx + 0.06, ty - 0.07, ty + 0.2, ...side(s, 1.02, Z.link0 - 0.004));
+          } else {
+            block(m, "black", tx - 0.06, tx + 0.06, ty - 0.07, ty + 0.07, ...side(s, 0.62, Z.link0 - 0.004));
+            block(m, "black", Math.min(tx, xm) , Math.max(tx, xm), ty + 0.07, ty + 0.15, ...side(s, 0.62, Z.link0 - 0.004));
+          }
           // the valve spindle's guide behind the chest
           const gx = near - es.d * 0.05;
           block(m, "steel", Math.min(gx, near), Math.max(gx, near) + 0.001, es.valveY - 0.06, es.valveY + 0.06, ...side(s, z - 0.06, z + 0.06));
