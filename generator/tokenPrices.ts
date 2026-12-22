@@ -113,7 +113,7 @@ export const STRUCTURE_TOKEN_PRICES: Readonly<Record<string, Readonly<Record<str
     beam: 150, truss: 200, deck_truss: 250, timber_trestle: 250, arch: 300, stone_arch: 400,
     tied_arch: 400, cantilever: 500, suspension: 650, cable_stayed: 650,
   },
-  busStop: { shelter: 50, canopy: 100, cargo: 100 },
+  busStop: { shelter: 50, canopy: 100, historic: 150, walled: 150, cargo: 100, pole: 50 },
   roadStation: {
     open_bays: 100, gravel_yard: 100, sawtooth_canopy: 150, loading_docks: 150, terminal_hall: 250, logistics_hub: 300,
   },

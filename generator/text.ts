@@ -162,6 +162,10 @@ export function exportedText(): Map<string, string> {
       out.set(`set.${s.set}.group.${g.id}`, g.label);
       if (g.description) out.set(`set.${s.set}.group.${g.id}.desc`, g.description);
     }
+    for (const o of s.options ?? []) {
+      out.set(`set.${s.set}.option.${o.id}`, o.label);
+      if (o.description) out.set(`set.${s.set}.option.${o.id}.desc`, o.description);
+    }
   }
   for (const [name, p] of Object.entries(BLOCK_PARAM_TEXT)) {
     out.set(`set.blockType.param.${name}`, p.label);

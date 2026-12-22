@@ -58,4 +58,22 @@ describe("decoration drawings", () => {
       if (left > -5 && right < 5) expect(bottomA, `${left}..${right}`).toBeGreaterThanOrEqual(clearance - 1e-9);
     }
   });
+
+  it("street furniture stays under its envelope's top and stands on the strip, not the ground", () => {
+    for (const kind of ["street_lamp", "street_tree"]) for (const detail of ["high", "low"]) {
+      const calls = draw(kind, "both", detail);
+      expect(calls.length, kind).toBeGreaterThan(0);
+      for (const c of calls) {
+        const [, , y, , , h] = c.args as number[];
+        expect(y! + h! / 2, kind).toBeLessThanOrEqual(0.9 + (decoration.TYPE_META[kind]!.top as number) + 1e-9);
+        expect(y! - h! / 2, kind).toBeGreaterThan(0.8);
+      }
+    }
+  });
+
+  it("a lamp's arm reaches over the road from either side", () => {
+    const heads = draw("street_lamp", "both", "low").filter((c) => c.args[0] === "lamp").map((c) => c.args[3] as number);
+    expect(heads.map((z) => Math.abs(z) < 9)).toEqual([true, true]);
+    expect(heads[0]! * heads[1]!).toBeLessThan(0);
+  });
 });
