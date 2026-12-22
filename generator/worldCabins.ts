@@ -13,6 +13,8 @@ import type { Station } from "./cableCabins.ts";
 import { buildCabin, buildCabinLod, cabinDatums, cabinRopes, type CabinSpec } from "./cabinKit.ts";
 import { resolveParams, type CabinRopeFrac, type ParamSpec, type Ropeway, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
+// the CabriO is drawn by its own module; its spec states its datums and ropes
+import { cabrioSpec, stanserhornCabrio, stanserhornCabrioLod } from "./stanserhornCabrio.ts";
 
 const paint = (color: string, metallic = 0.25, roughness = 0.35): MaterialSpec => ({ color, metallic, roughness });
 
@@ -103,20 +105,6 @@ export function peak2PeakSpec(params?: ParamValues): CabinSpec {
     palette: p.variant === "glassFloor"
       ? { body: paint("#bfc4c8", 0.45, 0.3), roof: paint("#bfc4c8", 0.45, 0.3) }
       : { body: paint("#b81d24"), roof: paint("#b81d24") },
-  };
-}
-
-/** The Stanserhorn CabriO: a double-deck aerial tram, an open top deck for 30 on a glazed cabin for 60, hung from both sides. */
-export function cabrioSpec(): CabinSpec {
-  return {
-    hx: 2.8, hz: 1.9, corner: 0.9, sill: 0.45,
-    stations: stations({ decks: [[1.0, 2.55]], roof: 2.85, lean: 0.05, dome: 0.12, body: "body", roofMat: "body", stripes: [[0.3, 0.45, "rubber"], [0.75, 0.9, "stripe"]] }),
-    glass: { y0: 1.0, y1: 2.55 },
-    posts: { xs: spread(1.6, 5), zs: [-0.8, 0.8], mat: "frame" },
-    doors: { x: [[-0.7, 0.7]], y1: 2.45, mat: "frame", both: true },
-    deck: { rail: 1.1, pitch: 0.8, mat: "steel" },
-    hanger: { kind: "side", rope: 4.6, track: 2.35, length: 2.4, sheaves: 4, attach: 1.6 },
-    palette: { body: paint("#e4e6e7", 0.35, 0.3), stripe: paint("#5b6066") },
   };
 }
 
@@ -217,8 +205,7 @@ export function pomaFunitel(): MeshBuilder { return buildCabin(funitelSpec()); }
 export function pomaFunitelLod(): MeshBuilder { return buildCabinLod(funitelSpec()); }
 export function peak2Peak(params?: ParamValues): MeshBuilder { return buildCabin(peak2PeakSpec(params)); }
 export function peak2PeakLod(params?: ParamValues): MeshBuilder { return buildCabinLod(peak2PeakSpec(params)); }
-export function stanserhornCabrio(): MeshBuilder { return buildCabin(cabrioSpec()); }
-export function stanserhornCabrioLod(): MeshBuilder { return buildCabinLod(cabrioSpec()); }
+export { stanserhornCabrio, stanserhornCabrioLod };
 export function titlisRotair(): MeshBuilder { return buildCabin(rotairSpec()); }
 export function titlisRotairLod(): MeshBuilder { return buildCabinLod(rotairSpec()); }
 export function vanoiseExpress(): MeshBuilder { return buildCabin(vanoiseSpec()); }

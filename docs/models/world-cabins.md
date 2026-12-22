@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `test/worldCabins.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -18,7 +18,7 @@ cars).
 | `veh-doppelmayr-omega` | Doppelmayr Omega IV | 2.25 x 5.10 x 2.13 | grip | 4.45 / 0.8717 | 0.40 / 0.0784 | 1,044 | 64 |
 | `veh-poma-funitel` | Funitel Cabin | 3.10 x 4.20 x 3.63 | funitel | 3.55 / 0.8442 | 0.42 / 0.0999 | 2,168 | 94 |
 | `veh-peak-2-peak` | Peak 2 Peak Cabin | 4.16 x 5.95 x 2.72 | carriage | 5.40 / 0.9083 | 0.42 / 0.0706 | 2,308 | 74 |
-| `veh-stanserhorn-cabrio` | Stanserhorn Cabrio | 5.66 x 5.14 x 4.94 | side | 4.60 / 0.8941 | 0.45 / 0.0875 | 2,980 | 100 |
+| `veh-stanserhorn-cabrio` | Stanserhorn Cabrio | 8.45 x 5.10 x 4.98 | side (own module) | 3.45 / 0.6765 | 0.45 / 0.0882 | 7,965 | 88 |
 | `veh-titlis-rotair` | Titlis Rotair | 6.26 x 7.74 x 6.29 | carriage | 7.20 / 0.9296 | 0.45 / 0.0581 | 3,612 | 92 |
 | `veh-vanoise-express` | Vanoise Express | 9.26 x 10.15 x 4.72 | carriage | 9.60 / 0.9463 | 0.50 / 0.0493 | 4,108 | 100 |
 | `veh-roosevelt-island-tram` | Roosevelt Island Tramway | 6.86 x 7.95 x 3.52 | carriage | 7.40 / 0.9314 | 0.48 / 0.0604 | 3,704 | 84 |
@@ -96,7 +96,13 @@ range, and every variant at the same datums.
 | `carriage` | an aerial tramway's, 3S or bicable cabin's: an optional yoke on the roof, a plated arm tapering up to the head, the haul rope clamped under it, a carriage of `sheaves` sheaves on each track rope | two track ropes at z +-`track` (one at z 0 when `track` is 0), the haul rope 0.3 m under them |
 | `side` | an open-top cabin's: a bracket on each side at `attach`, a post up beside the cabin to a carriage | one track rope each side, at z +-`track` |
 
-Budget: the cabins' 8,000 triangles; the largest, the Vanoise Express, has about 4,100.
+Budget: the cabins' 8,000 triangles; the largest is the CabriO, then the Vanoise Express with about 4,100.
+
+**The CabriO is not a kit cabin**: `generator/stanserhornCabrio.ts` draws it (its `cabrioSpec` states only
+the datums and ropes): a two-deck body of dark, dotted glass with an open upper deck round a stairwell, the railing
+rising to the uphill end (+x); white pillars; a white yoke at mid-height - a tapering beam each side, a cross beam ahead of
+the uphill end, four and six sheaves a side. Its rope stands at 0.68 of the height (0.64 photographed): any lower and the
+railing would meet the portal pylon's beam. The yoke is level because the game's rope is; the real one follows the slope.
 
 ## LOD
 

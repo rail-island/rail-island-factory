@@ -5,7 +5,7 @@
 // and its parameters change what they say.
 
 import { describe, expect, it } from "vitest";
-import { buildCabin, buildCabinLod, cabinDatums, cabinRopes } from "../generator/cabinKit";
+import { buildCabin, cabinDatums, cabinRopes } from "../generator/cabinKit";
 import { cabinRopeFracs, WORLD_CABIN_SPECS, WORLD_CABINS } from "../generator/worldCabins";
 import { DESIGNS } from "../generator/generate";
 import { proceduralId } from "../generator/modelId";
@@ -40,7 +40,7 @@ describe("the world cable car cabins", () => {
       it.each(combos.map((p) => [JSON.stringify(p), p] as const))("hangs from its rope at its stated datums, in budget (%s)", (_n, params) => {
         const spec = c.spec(params);
         const d = cabinDatums(spec);
-        const ts = tris(buildCabin(spec).toGlb(c.id));
+        const ts = tris(c.build(params).toGlb(c.id));
         expect(ts.length).toBeLessThanOrEqual(8000);
         const [y0, y1] = span(ts, 1);
         expect(y0).toBeCloseTo(0, 3);
@@ -62,7 +62,7 @@ describe("the world cable car cabins", () => {
         expect(g.ropes).toEqual(cabinRopeFracs(spec));
         expect(g.ropeway).toBe(c.ropeway);
         // the low level keeps the full model's height range, so it hangs the same way
-        const lod = span(tris(buildCabinLod(spec).toGlb(c.id)), 1);
+        const lod = span(tris(c.buildLod(params).toGlb(c.id)), 1);
         expect(lod[0]).toBeCloseTo(0, 3);
         expect(Math.abs(lod[1] - d.y1)).toBeLessThan(0.05);
       });
