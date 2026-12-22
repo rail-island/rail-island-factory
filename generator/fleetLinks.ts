@@ -266,6 +266,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Bristol Lodekka", url: "https://en.wikipedia.org/wiki/Bristol_Lodekka" },
     { title: "Wikimedia Commons: Lodekka Double Decker Dress Shop.jpg", url: "https://commons.wikimedia.org/wiki/File:Lodekka_Double_Decker_Dress_Shop.jpg" },
     { title: "Wikimedia Commons: Bristol Omnibus bus 7283 (HHY 186D), 2012 Bristol Vintage Bus Group open day (2) (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Bristol_Omnibus_bus_7283_(HHY_186D),_2012_Bristol_Vintage_Bus_Group_open_day_(2)_(cropped).jpg" },
+    { title: "Wikimedia Commons: Bristol Lodekka (7325991290).jpg", url: "https://commons.wikimedia.org/wiki/File:Bristol_Lodekka_(7325991290).jpg" },
+    { title: "Wikimedia Commons: Double-decker, \u017dijeme Lond\u00fdnem, Brno (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Double-decker,_%C5%BDijeme_Lond%C3%BDnem,_Brno_(2).jpg" },
+    { title: "Wikimedia Commons: Double-decker, \u017dijeme Lond\u00fdnem, Brno (5).jpg", url: "https://commons.wikimedia.org/wiki/File:Double-decker,_%C5%BDijeme_Lond%C3%BDnem,_Brno_(5).jpg" },
+    { title: "Wikimedia Commons: Double-decker, \u017dijeme Lond\u00fdnem, Brno (6).jpg", url: "https://commons.wikimedia.org/wiki/File:Double-decker,_%C5%BDijeme_Lond%C3%BDnem,_Brno_(6).jpg" },
   ],
   "proc-vehicle-brookville-liberty": [
     { title: "Wikipedia: Brookville Liberty Modern Streetcar", url: "https://en.wikipedia.org/wiki/Brookville_Liberty_Modern_Streetcar" },
@@ -928,6 +932,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Leyland National", url: "https://en.wikipedia.org/wiki/Leyland_National" },
     { title: "Wikimedia Commons: Hague Bus Museum bus, 1975 Leyland National (27-69-GB), Westnederland 3114, Showbus UK 2002.jpg", url: "https://commons.wikimedia.org/wiki/File:Hague_Bus_Museum_bus,_1975_Leyland_National_(27-69-GB),_Westnederland_3114,_Showbus_UK_2002.jpg" },
     { title: "Wikimedia Commons: Greater Manchester PTE Leyland National at Whitehaven Harbour (geograph 7167138).jpg", url: "https://commons.wikimedia.org/wiki/File:Greater_Manchester_PTE_Leyland_National_at_Whitehaven_Harbour_(geograph_7167138).jpg" },
+    { title: "Wikimedia Commons: MAN 30N nearside, Leyland National 53.jpg", url: "https://commons.wikimedia.org/wiki/File:MAN_30N_nearside,_Leyland_National_53.jpg" },
+    { title: "Wikimedia Commons: MAN 30N offside rear, Leyland National 53.jpg", url: "https://commons.wikimedia.org/wiki/File:MAN_30N_offside_rear,_Leyland_National_53.jpg" },
+    { title: "Wikimedia Commons: MAN 30N, Leyland National 53.jpg", url: "https://commons.wikimedia.org/wiki/File:MAN_30N,_Leyland_National_53.jpg" },
+    { title: "Wikimedia Commons: Ulsterbus bus 1600 (EOI 8060) 1972 Leyland National, 1980 Bangor bus rally.jpg", url: "https://commons.wikimedia.org/wiki/File:Ulsterbus_bus_1600_(EOI_8060)_1972_Leyland_National,_1980_Bangor_bus_rally.jpg" },
   ],
   "proc-vehicle-liaz-100": [
     { title: "Wikimedia Commons: LIAZ 110 valn\u00edk Lib\u0161t\u00e1t - 8403.JPG", url: "https://commons.wikimedia.org/wiki/File:LIAZ_110_valn%C3%ADk_Lib%C5%A1t%C3%A1t_-_8403.JPG" },
@@ -1146,6 +1154,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Neoplan Skyliner", url: "https://en.wikipedia.org/wiki/Neoplan_Skyliner" },
     { title: "Wikimedia Commons: Neoplan Skyliner 2011 Autobus Oberbayern.jpg", url: "https://commons.wikimedia.org/wiki/File:Neoplan_Skyliner_2011_Autobus_Oberbayern.jpg" },
     { title: "Wikimedia Commons: Flixbus (Vestmotorvejen) in 2019.04.jpg", url: "https://commons.wikimedia.org/wiki/File:Flixbus_(Vestmotorvejen)_in_2019.04.jpg" },
+    { title: "Wikimedia Commons: Neoplan Skyliner, Busworld Europe 2023, Brussels (P1140191).jpg", url: "https://commons.wikimedia.org/wiki/File:Neoplan_Skyliner,_Busworld_Europe_2023,_Brussels_(P1140191).jpg" },
+    { title: "Wikimedia Commons: NeoplanSkyliner, Busworld Europe 2023, Brussels (P1140190).jpg", url: "https://commons.wikimedia.org/wiki/File:NeoplanSkyliner,_Busworld_Europe_2023,_Brussels_(P1140190).jpg" },
+    { title: "Wikimedia Commons: Flixbus (Vestmotorvejen) in 2019.02.jpg", url: "https://commons.wikimedia.org/wiki/File:Flixbus_(Vestmotorvejen)_in_2019.02.jpg" },
+    { title: "Wikimedia Commons: Aire de Venoy-Grosse Pierre - Autocar FlixBus (mars 2022).jpg", url: "https://commons.wikimedia.org/wiki/File:Aire_de_Venoy-Grosse_Pierre_-_Autocar_FlixBus_(mars_2022).jpg" },
+    { title: "Wikimedia Commons: Kombardo Expressen on Ingerslevsgade 06.jpg", url: "https://commons.wikimedia.org/wiki/File:Kombardo_Expressen_on_Ingerslevsgade_06.jpg" },
   ],
   "proc-vehicle-new-flyer-xcelsior": [
     { title: "Wikipedia: New Flyer Xcelsior", url: "https://en.wikipedia.org/wiki/New_Flyer_Xcelsior" },
@@ -1160,6 +1173,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: New Routemaster", url: "https://en.wikipedia.org/wiki/New_Routemaster" },
     { title: "Wikimedia Commons: London United bus LT86 (LTZ 1086), route 9, 26 October 2013 (1).jpg", url: "https://commons.wikimedia.org/wiki/File:London_United_bus_LT86_(LTZ_1086),_route_9,_26_October_2013_(1).jpg" },
     { title: "Wikimedia Commons: Arriva London bus LT6 (LT12 FHT), route 38, 16 April 2013 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT6_(LT12_FHT),_route_38,_16_April_2013_(2).jpg" },
+    { title: "Wikimedia Commons: Arriva London LT7 LT12 GHT rear.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_LT7_LT12_GHT_rear.jpg" },
+    { title: "Wikimedia Commons: Arriva London bus LT1 (LT61 AHT) 2011 New Bus for London, Sutton, 7 January 2012 (3).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT1_(LT61_AHT)_2011_New_Bus_for_London,_Sutton,_7_January_2012_(3).jpg" },
+    { title: "Wikimedia Commons: Arriva London bus LT7 (LT12 GHT), Showbus 2012 rally (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT7_(LT12_GHT),_Showbus_2012_rally_(2).jpg" },
+    { title: "Wikimedia Commons: Arriva London bus LT7 (LT12 GHT), Showbus 2012 rally (1).jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_London_bus_LT7_(LT12_GHT),_Showbus_2012_rally_(1).jpg" },
   ],
   "proc-vehicle-ngong-ping-crystal": [
     { title: "Wikipedia: Ngong Ping 360", url: "https://en.wikipedia.org/wiki/Ngong_Ping_360" },
@@ -1830,6 +1847,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-skoda-706-rto": [
     { title: "Wikipedia: \u0160koda 706 RTO", url: "https://en.wikipedia.org/wiki/%C5%A0koda_706_RTO" },
     { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, \u0160koda 706 RTO MEX \u010d. 128 (04).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_%C5%A0koda_706_RTO_MEX_%C4%8D._128_(04).jpg" },
+    { title: "Wikimedia Commons: DPMO Ostrava - Flickr - Infodad (22).jpg", url: "https://commons.wikimedia.org/wiki/File:DPMO_Ostrava_-_Flickr_-_Infodad_(22).jpg" },
+    { title: "Wikimedia Commons: Autobus \u0160koda 706 RTO 3.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_%C5%A0koda_706_RTO_3.jpg" },
+    { title: "Wikimedia Commons: Autobus \u0160koda 706 RTO 4.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_%C5%A0koda_706_RTO_4.jpg" },
+    { title: "Wikimedia Commons: DPMO Ostrava - Flickr - Infodad (24).jpg", url: "https://commons.wikimedia.org/wiki/File:DPMO_Ostrava_-_Flickr_-_Infodad_(24).jpg" },
+    { title: "Wikimedia Commons: Autobus \u0160koda 706 RTO 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_%C5%A0koda_706_RTO_1.jpg" },
   ],
   "proc-vehicle-solaris-tramino": [
     { title: "Wikipedia: Solaris Tramino", url: "https://en.wikipedia.org/wiki/Solaris_Tramino" },

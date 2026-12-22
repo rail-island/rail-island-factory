@@ -36,6 +36,8 @@ A model that "has a nose" is not done: the user compares it with photos and find
   On HTTP 429 wait and retry - never fire many downloads at once.
 - Fill every row's `use` column in `assets/<name>/SOURCES.md`, take the running number from a
   photographed unit and note it; delete downloads you do not use.
+- List every photograph's Commons page in the model's entry in `generator/fleetLinks.ts` (a world fleet
+  model) too, and drop the pages of photographs removed: `pnpm test worldFleet` compares the two.
 
 ## 2. Measure, do not guess
 
@@ -125,6 +127,10 @@ These all shipped once and were found by eye - the loop above exists to catch th
   you show anything.
 
 ## 6. Show the user
+
+Before that, append the model's entry to `generator/historyTable.ts` (docs/site/model-history.md): the date,
+`rebuilt` or `changed` (`created` for a new model), the AI model that did the work with its version, and the
+request reworded in one sentence.
 
 Send (SendUserFile, `display: "render"`) for each vehicle: a model-vs-photo sheet of the side, the
 front and the three-quarter view, every other car, the train, the distant model, and a before/after.
