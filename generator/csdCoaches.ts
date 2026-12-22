@@ -9,8 +9,11 @@
 import { ngon, type MeshBuilder } from "./meshBuilder.ts";
 import { block, side } from "./vehicleParts.ts";
 import { Coach, px, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
+import { csdDsk, DSK_NUMBER } from "./csdDsk.ts";
 import type { DoorMotion } from "./doors.ts";
 import { resolveParams, type CatalogFields, type ParamSpec, type ParamValues } from "./design.ts";
+
+export { csdDsk };
 
 /** The game-catalog fields of the coaches: rail vehicles in their own pool. */
 export const COACH_CATALOG: CatalogFields = {
@@ -35,7 +38,7 @@ export const RUNNING_NUMBERS = {
   bdmtee: { number: "50 54 22-44 268-9", source: "legible on photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg (a later Bdmtee275 rebuild of the type)" },
   be31: { number: "Be 2-4157", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
   bi20: { number: "Bi 3-1820", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
-  dsk: { number: "Dsk 4-1210", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
+  dsk: DSK_NUMBER,
 } as const;
 
 /** The UIC check digit of a 12-digit coach number's first 11 digits (weights 2, 1, 2, ... from the right; digit sums). */
@@ -147,20 +150,6 @@ export function gangway(c: Coach, e: number, wall: number, face: number, h: numb
   const fr = fpx([7, 17, 23, 37], h);
   for (const z of [-1, 1]) block(c.m, "rubber", a, b, fr.y0, fr.y1 - 0.2, ...side(z, 0.62, 0.8));
   block(c.m, "rubber", a, b, fr.y1 - 0.2, fr.y1, -0.8, 0.8);
-}
-
-/**
- * Diagonal brace strips on the flat end wall at source x `wall` of end e, each
- * from one native pixel (u, v) to another on that end's canvas.
- */
-function diagonals(c: Coach, e: number, wall: number, list: Array<[Pt, Pt]>, h: number, half: number): void {
-  const x = c.X(wall) + e * 0.012;
-  const z = (u: number) => Math.max(-half, Math.min(half, e > 0 ? 1.5 - u / 10 : u / 10 - 1.5));
-  for (const [a, b] of list) {
-    const [za, ya, zb, yb] = [z(a[0]), h - a[1] / 10, z(b[0]), h - b[1] / 10];
-    const w = 0.05;
-    c.m.slab("post", [[x, ya, za - w], [x, ya, za + w], [x, yb, zb + w], [x, yb, zb - w]], [-e * 0.03, 0, 0]);
-  }
 }
 
 export function roofVents(c: Coach, list: Array<[number, number]>, y0: number, y1: number, half: number, mat = "roof"): void {
@@ -750,128 +739,6 @@ export function csdBi20(): MeshBuilder {
   m.scope("running gear", () => {
     m.scope("axle 1", () => c.axle(2.4, 0.45, 0.8));
     m.scope("axle 2", () => c.axle(10.3, 0.45, 0.8));
-  });
-  return m;
-}
-
-// --- Dsk (10.5 m two-axle luggage van) ------------------------------------------
-
-export function csdDsk(): MeshBuilder {
-  const H = 4;
-  const c = new Coach(
-    {
-      green: { color: "#0d5838", roughness: 0.6 },
-      roof: { color: "#8a8a8a", roughness: 0.75 },
-      frame: { color: "#0f7a4e", roughness: 0.5 },
-      post: { color: "#032010", roughness: 0.8 },
-      floor: { color: "#5b4a36", roughness: 0.85 },
-      rail: { color: "#9a9a9a", metallic: 0.2, roughness: 0.6 },
-    },
-    5.25,
-  );
-  const m = c.m;
-  const body: Volume = {
-    name: "body",
-    section: [[1.4, 0.8], [-1.4, 0.8], [-1.4, 3.3], [1.4, 3.3]],
-    plan: [[0.6, 1.4], [9.1, 1.4]],
-    bands: [[0.8, 3.3, "green"]],
-    endPaint: "green",
-  };
-  const roof: Volume = {
-    name: "roof",
-    section: [[-1.5, 3.3], [-1.3, 3.6], [-1, 3.7], [-0.4, 3.8], [0.4, 3.8], [1, 3.7], [1.3, 3.6], [1.5, 3.3]],
-    plan: [[0.6, 1.5], [10.0, 1.5]],
-    bands: [[3.3, 3.9, "roof"]],
-  };
-  const floor: Volume = {
-    name: "platform",
-    section: [[1.4, 0.8], [-1.4, 0.8], [-1.4, 1.2], [1.4, 1.2]],
-    plan: [[9.1, 1.4], [10.0, 1.4]],
-    bands: [[0.8, 1.15, "underframe"], [1.15, 1.2, "floor"]],
-  };
-  m.scope("body", () => {
-    m.scope("van", () => c.volume(body));
-    m.scope("roof", () => c.volume(roof));
-    m.scope("platform", () => c.volume(floor));
-    onSides(c, windows(c, body, H, [[8, 10, 15, 20], [29, 10, 36, 20], [60, 10, 67, 20]], { fw: 0.08 }), numberPlate(c, body, 1.1, 1.5, RUNNING_NUMBERS.dsk.number, 0.09, 0.009), (s) => {
-        m.scope("sliding door", () => {
-          c.door(body, s, px([39, 8, 57, 28], H), "green");
-          c.sidePanel(body, "post", s, { x0: 4.75, y0: 1.225, x1: 4.85, y1: 3.175 }, 0.016);
-          c.sidePanel(body, "post", s, { x0: 3.8, y0: 3.2, x1: 5.8, y1: 3.26 }, 0.03);
-        });
-        m.scope("framing", () => {
-          for (const b of [[16, 8, 17, 28], [27, 8, 28, 28], [37, 8, 39, 28], [57, 8, 59, 28], [68, 8, 69, 28], [79, 8, 80, 28]] as PxBox[])
-            c.sidePanel(body, "post", s, px(b, H), 0.012);
-          c.sidePanel(body, "post", s, { ...px([6, 7, 91, 8], H), y0: 3.205 }, 0.012);
-          // the diagonal braces of the two framed panels
-          const z = s * 1.412;
-          for (const [a, b] of [[[1.72, 1.25], [2.62, 3.15]], [[6.92, 3.15], [7.82, 1.25]]] as Array<[Pt, Pt]>) {
-            const w = 0.05;
-            m.slab("post", [[c.X(a[0]) - w, a[1], z], [c.X(a[0]) + w, a[1], z], [c.X(b[0]) + w, b[1], z], [c.X(b[0]) - w, b[1], z]], [0, 0, -s * 0.03]);
-          }
-          for (let y = 1.41; y < 3.15; y += 0.2) c.sidePanel(body, "post", s, { x0: 0.62, y0: y, x1: 9.08, y1: y + 0.012 }, 0.004, 0.02);
-        });
-    });
-    m.scope("duckets", () => {
-      for (const s of sides)
-        m.scope(sideName(s), () => {
-          const inner: Pt[] = [[c.X(8.0), 2.0], [c.X(9.1), 2.0], [c.X(9.1), 3.2], [c.X(8.0), 3.2]];
-          const outer: Pt[] = [[c.X(8.3), 2.0], [c.X(8.8), 2.0], [c.X(8.8), 3.0], [c.X(8.3), 3.0]];
-          // the XML face is at 1.6 m; 1.535 m keeps the van inside the 3.1 m envelope
-          const f = 1.535;
-          if (s > 0) m.sweep("green", "z", inner, 1.38, outer, f);
-          else m.sweep("green", "z", outer, -f, inner, -1.38);
-          m.scope("window", () => {
-            // native z_both: glass columns 83..86, rows 12..18 (x 8.3..8.7, y 2.1..2.8)
-            m.slab("frame", [[c.X(8.305), 2.05, s * (f + 0.006)], [c.X(8.795), 2.05, s * (f + 0.006)], [c.X(8.795), 2.95, s * (f + 0.006)], [c.X(8.305), 2.95, s * (f + 0.006)]], [0, 0, -s * 0.03]);
-            m.slab("glass", [[c.X(8.32), 2.1, s * (f + 0.012)], [c.X(8.7), 2.1, s * (f + 0.012)], [c.X(8.7), 2.8, s * (f + 0.012)], [c.X(8.32), 2.8, s * (f + 0.012)]], [0, 0, -s * 0.004]);
-          });
-        });
-    });
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => {
-      const fb = (b: PxBox) => (e > 0 ? mirror(fpx(b, H)) : fpx(b, H));
-      if (e > 0) {
-        m.scope("end door", () => {
-          c.door(body, e, fb([11, 7, 19, 28]), "green", { end: true });
-          m.scope("window", () => c.window(body, e, fb([12, 8, 18, 17]), { end: true, fw: 0.05 }));
-        });
-        m.scope("end framing", () => diagonals(c, 1, 9.1, [[[3, 10], [10, 24]], [[26, 10], [19, 24]]], H, 1.38));
-        m.scope("railings", () => {
-          const [p0, p1] = [c.X(9.8), c.X(9.9)];
-          for (const s of sides) block(m, "rail", p0, p1, 1.2, 3.3, ...side(s, 1.2, 1.3));
-          block(m, "rail", p0, p1, 2.1, 2.2, -1.3, 1.3);
-          block(m, "green", p0, p1, 1.2, 2.1, -0.6, 0.6);
-          for (const s of sides) block(m, "rail", c.X(9.15), c.X(9.85), 2.1, 2.16, ...side(s, 1.3, 1.36));
-        });
-      } else
-        m.scope("end framing", () => {
-          for (const b of [[9, 7, 10, 28], [20, 7, 21, 28]] as PxBox[]) c.endPanel(body, "post", e, fb(b), 0.012);
-          // the three diagonal braces of x_dec, pixel (u, v) pairs, u = 10 * (z + 1.5)
-          diagonals(c, -1, 0.6, [[[1, 8], [9, 25]], [[10, 8], [18, 25]], [[21, 12], [28, 26]]], H, 1.38);
-        });
-      const head = e > 0 ? 10.5 : 0;
-      const beam = e > 0 ? 10.0 : 0.6;
-      m.scope("buffers", () => c.buffers(e, head, beam));
-      m.scope("coupling", () => c.coupling(e, head + -e * 0.02, beam));
-    });
-  m.scope("underframe", () => {
-    for (const poly of [
-      [[4.0, 0.5], [5.8, 0.5], [5.7, 0.8], [4.1, 0.8]],
-      [[2.7, 0.4], [3.7, 0.4], [3.7, 0.8], [2.7, 0.8]],
-      [[6.1, 0.6], [7.4, 0.4], [7.5, 0.8], [5.9, 0.8]],
-    ] as Pt[][])
-      c.sideSweep("underframe", poly, -1.0, 1.0);
-    // the platform's side steps (XML base 8.9..9.8 x 0.4..0.8; native rows 31 and 35)
-    for (const s of sides) {
-      for (const y of [0.42, 0.82]) block(m, "steel", c.X(9.05), c.X(9.75), y, y + 0.04, ...side(s, 1.0, 1.36));
-      for (const x of [9.07, 9.69]) block(m, "underframe", c.X(x), c.X(x + 0.04), 0.4, 0.8, ...side(s, 1.02, 1.3));
-    }
-  });
-  m.scope("running gear", () => {
-    m.scope("axle 1", () => c.axle(1.9, 0.4, 0.8));
-    m.scope("axle 2", () => c.axle(8.1, 0.4, 0.8));
   });
   return m;
 }

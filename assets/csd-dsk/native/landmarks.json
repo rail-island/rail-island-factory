@@ -83,7 +83,7 @@
     28
    ],
    "nodes": [
-    "body/right-side/framing/slab-3"
+    "body/right-side/framing/door-post-1"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -100,7 +100,7 @@
     28
    ],
    "nodes": [
-    "body/right-side/framing/slab-4"
+    "body/right-side/framing/door-post-2"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -140,23 +140,6 @@
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
   },
   {
-   "id": "L03",
-   "view": "z_both",
-   "side": "left",
-   "element": "window 3 frame",
-   "box": [
-    60,
-    10,
-    67,
-    20
-   ],
-   "nodes": [
-    "body/left-side/window-3/frame"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
    "id": "L04",
    "view": "z_both",
    "side": "left",
@@ -185,7 +168,7 @@
     28
    ],
    "nodes": [
-    "body/left-side/framing/slab-3"
+    "body/left-side/framing/door-post-1"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -202,7 +185,7 @@
     28
    ],
    "nodes": [
-    "body/left-side/framing/slab-4"
+    "body/left-side/framing/door-post-2"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -211,7 +194,7 @@
    "id": "R07",
    "view": "z_both",
    "side": "right",
-   "element": "ducket glass",
+   "element": "ducket front pane",
    "box": [
     83,
     12,
@@ -219,16 +202,16 @@
     19
    ],
    "nodes": [
-    "body/duckets/right-side/window/slab-2"
+    "body/duckets/right-side/window/front-pane/slab-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Ducket face glass; the oblique ducket sides are not modelled as glass."
+   "tolerancePixels": 2.61,
+   "uncertainty": "The BMP draws one short face pane; the photographs show two, 2.05 to 3.0 m over the rail, so the front one is compared and stands taller (photo-vagon-da-k.jpg, photo-ceske-drahy-caboose.jpg)."
   },
   {
    "id": "L07",
    "view": "z_both",
    "side": "left",
-   "element": "ducket glass",
+   "element": "ducket front pane",
    "box": [
     83,
     12,
@@ -236,10 +219,10 @@
     19
    ],
    "nodes": [
-    "body/duckets/left-side/window/slab-2"
+    "body/duckets/left-side/window/front-pane/slab-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Ducket face glass; the oblique ducket sides are not modelled as glass."
+   "tolerancePixels": 2.61,
+   "uncertainty": "The BMP draws one short face pane; the photographs show two, 2.05 to 3.0 m over the rail, so the front one is compared and stands taller (photo-vagon-da-k.jpg, photo-ceske-drahy-caboose.jpg)."
   },
   {
    "id": "F01",
@@ -321,7 +304,7 @@
     28
    ],
    "nodes": [
-    "rear-end/end-framing/slab-1"
+    "rear-end/end-framing/sweep-1"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel. Columns 0 and 29 lie outside the 2.8 m body and are not annotated."
@@ -338,7 +321,7 @@
     28
    ],
    "nodes": [
-    "rear-end/end-framing/slab-2"
+    "rear-end/end-framing/sweep-2"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
