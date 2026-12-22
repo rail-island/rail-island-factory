@@ -80,8 +80,8 @@ describe("rail supports", () => {
   });
 
   it("puts a turning bogie under every vehicle whose axles stand two or three together", () => {
-    // the trams whose axles stand alone, each a turning node of its own: the ULF's portals and the Translohr's guided axles
-    const singleAxles = new Set(["proc-vehicle-siemens-ulf", "proc-vehicle-translohr"]);
+    // the trams whose axles stand alone, each a turning node of its own: the ULF's and the Cobra's portals and the Translohr's guided axles
+    const singleAxles = new Set(["proc-vehicle-siemens-ulf", "proc-vehicle-translohr", "proc-vehicle-zurich-cobra"]);
     for (const d of RAIL) {
       const v = defaultOf(d.id);
       if (d.catalog?.traction === "steam" || v.wheelsets < 4 || singleAxles.has(d.id)) continue;

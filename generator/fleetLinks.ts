@@ -1977,6 +1977,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-strasbourg-eurotram": [
     { title: "Wikipedia: Socimi Eurotram", url: "https://en.wikipedia.org/wiki/Socimi_Eurotram" },
     { title: "Wikimedia Commons: Bombardier Eurotram n\u00b01003 CTS Alt Winm\u00e4rik.jpg", url: "https://commons.wikimedia.org/wiki/File:Bombardier_Eurotram_n%C2%B01003_CTS_Alt_Winm%C3%A4rik.jpg" },
+    { title: "Wikimedia Commons: CTS Strasbourg Tram (5405147815).jpg", url: "https://commons.wikimedia.org/wiki/File:CTS_Strasbourg_Tram_(5405147815).jpg" },
+    { title: "Wikimedia Commons: CTS Strasbourg Tram (5405149303).jpg", url: "https://commons.wikimedia.org/wiki/File:CTS_Strasbourg_Tram_(5405149303).jpg" },
+    { title: "Wikimedia Commons: CTS 1037 14March2009.jpg", url: "https://commons.wikimedia.org/wiki/File:CTS_1037_14March2009.jpg" },
+    { title: "Wikimedia Commons: Eurotram 1005.jpg", url: "https://commons.wikimedia.org/wiki/File:Eurotram_1005.jpg" },
+    { title: "Wikimedia Commons: Strasbourg - Stra\u00dfenbahn - Fahrzeugtypen.jpg", url: "https://commons.wikimedia.org/wiki/File:Strasbourg_-_Stra%C3%9Fenbahn_-_Fahrzeugtypen.jpg" },
+    { title: "Wikimedia Commons: Top view of the first full floor tramway on the European Scenery.jpg", url: "https://commons.wikimedia.org/wiki/File:Top_view_of_the_first_full_floor_tramway_on_the_European_Scenery.jpg" },
   ],
   "proc-vehicle-sugarloaf-bondinho": [
     { title: "Wikipedia: Sugarloaf Cable Car", url: "https://en.wikipedia.org/wiki/Sugarloaf_Cable_Car" },
@@ -2309,6 +2315,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-zurich-cobra": [
     { title: "Wikimedia Commons: Zurich Be 5-6 Cobra 3002 Letzistrasse.jpg", url: "https://commons.wikimedia.org/wiki/File:Zurich_Be_5-6_Cobra_3002_Letzistrasse.jpg" },
+    { title: "Wikimedia Commons: Zurich Albisrieden 2012 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Zurich_Albisrieden_2012_02.jpg" },
+    { title: "Wikimedia Commons: Tram Electrolux.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_Electrolux.jpg" },
+    { title: "Wikimedia Commons: Cobra Voralpen-Express.jpg", url: "https://commons.wikimedia.org/wiki/File:Cobra_Voralpen-Express.jpg" },
+    { title: "Wikimedia Commons: Be 5-6 Bombardier Cobra Tram (No.3082, route 3).jpg", url: "https://commons.wikimedia.org/wiki/File:Be_5-6_Bombardier_Cobra_Tram_(No.3082,_route_3).jpg" },
   ],
   "proc-vehicle-zurich-tram-2000": [
     { title: "Wikipedia: Tram 2000", url: "https://en.wikipedia.org/wiki/Tram_2000" },
