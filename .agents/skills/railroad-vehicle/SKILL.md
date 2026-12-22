@@ -316,6 +316,23 @@ What the first pass (nine trains, 2026-12-22) taught; most of it was sent back b
 - **A licence is stated only when it was read** on the file's page; otherwise `SOURCES.md` says it was not checked.
 - **Changed defaults are reported.** A different default livery or number changes trains players already own.
 
+What the second pass (the twelve weakest by `quality/scores.json`, 2026-12-22) taught:
+
+- **Fit the cameras.** Solve the cameras of three or four photographs together from known points (wheelsets, rail, door
+  edges) and draw the model through the same cameras: outline and paint edges then compare directly, not by eye.
+- **Glass is marked, everything else is not named like it.** Every pane material, windscreen included, has `glass: true`; no opaque
+  material has `glass`, `windscreen`, `window` or `visor` in its name (`test/glass.test.ts`; call it rim, frame, field).
+  Check it for every parameter value, not the default alone.
+- **Both ends are looked at.** A locomotive with a different second end (the Class 91's blunt cab) and a driving trailer get
+  their own drawing and their own photograph.
+- **A paint that no photograph shows is replaced** by the photographed one, and the number with it; tell the user which.
+- **Shared colours are shared.** Two engines in one livery (the A3 and A4 in BR green) use the same value.
+- **Two branches may add the same kit field.** Git merges both declarations without a conflict: after every merge run the
+  typecheck, compare what each means, and keep one declaration and one line in the documents.
+- **After a merge read the document's paragraph**, not only the conflict marks: a row-by-row merge leaves half sentences.
+- **Tests in small batches** while other agents work: a few files a run, independent runs side by side; a large batch
+  loses its workers ("Channel closed") and proves nothing.
+
 ## Trams
 
 - **Not one more generic tram.** Before modelling, list from the photographs at least three features of the

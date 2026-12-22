@@ -22,7 +22,7 @@ Cost: about 10,000 tokens a vehicle for the triage and 7,500 for each of its two
    dozen sheets yourself**, and at an overview of all: a wrong end, a wrong livery flag or a tiny model is the sheet's fault, not the model's.
    A model drawn nose +Z (some aeroplanes and one ferry) must be in `NOSE_Z` in `sheets.mts`.
 4. **Deal**: `node $S/batches.mjs $W 20 <anchors>`. Every vehicle goes to two judges. Anchors are three vehicles spread over the scale,
-   put in every batch: `ice-1` (41), `ge-es44ac` (69) and `vectron` (87), or others once those are redrawn. An anchor's own score is not
+   put in every batch: `db-212` (42), `ge-es44ac` (69) and `vectron` (87), or others once those are redrawn. An anchor's own score is not
    rewritten.
 5. **Judge**: one agent a batch, following the `RULES.md` in its folder ([JUDGE.md](JUDGE.md)), on the newest model available. A judge
    sees only its folder and is never told which models are new.
