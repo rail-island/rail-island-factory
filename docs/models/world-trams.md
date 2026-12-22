@@ -31,10 +31,10 @@ standing room); exterior triangles at the defaults.
 | `veh-skoda-10t` | Skoda 10T | 3 | 20 x 2.46 x 3.5 | modern, 2 cabs | BB | arm | 1435 | 2001 / 157 | 6,366 | livery: portland, tacoma |
 | `veh-vario-lf` | Vario LF | 1 | 15.1 x 2.48 x 3.15 | duewag | BB | arm | 1435 | 2004 / 120 | 5,384 | - |
 | `veh-ganz-csmg` | Ganz CSMG | 2 | 26.9 x 2.35 x 3.2 | angular | BBJ | diamond | 1435 | 1967 / 170 | 7,604 | - |
-| `veh-siemens-combino` | Siemens Combino | 5 | 31.5 x 2.3 x 3.4 | flat, 2 cabs | BBB | arm | 1435 | 1996 / 180 | 13,088 | length: 3, 5, 7; livery: basel, amsterdam, freiburg |
+| `veh-siemens-combino` | Siemens Combino | 5 | 31.5 x 2.3 x 3.4 | flat | BBB | arm | 1435 | 1996 / 180 | 17,092 | length: 3, 5, 7; livery: basel, amsterdam, freiburg |
 | `veh-siemens-combino-supra` | Siemens Combino Supra | 9 | 54.5 x 2.4 x 3.5 | flat, 2 cabs | BBBBB | arm | 1435 | 2006 / 350 | 12,388 | - |
 | `veh-siemens-avenio` | Siemens Avenio | 4 | 38.15 x 2.4 x 3.55 | pointed, 2 cabs | BBBB | arm | 1435 | 2014 / 250 | 9,640 | livery: munich, hague |
-| `veh-siemens-ulf` | Vienna ULF | 5 | 26.3 x 2.4 x 3.3 | flat, 2 cabs | PPPP | arm | 1435 | 1997 / 136 | 12,264 | length: a, b |
+| `veh-siemens-ulf` | Vienna ULF | 5 | 26.3 x 2.4 x 3.3 | flat | PPPP | arm | 1435 | 1997 / 136 | 18,678 | length: a, b |
 | `veh-vienna-e1` | Vienna Type E1 | 2 | 19.65 x 2.2 x 3.1 | duewag | BBJ | arm | 1435 | 1966 / 159 | 6,800 | unit: motorCar, trailer |
 | `veh-vienna-flexity` | Vienna Flexity | 5 | 34.8 x 2.4 x 3.4 | modern | BBBB | arm | 1435 | 2018 / 211 | 9,168 | - |
 | `veh-duewag-gt8` | Duewag GT8 | 3 | 26.7 x 2.35 x 3.2 | duewag | BBJJ | diamond | 1435 | 1956 / 190 | 8,698 | livery: rheinbahn, heidelberg |
@@ -164,22 +164,18 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   lamps a chrome reflector ring. A cab roof box takes a sixth figure, its `rake`: a fairing sloping down to
   the roof in two steps. The distant model keeps the shape but paints the cab in the body's
   stack. These designs have their own noses (the reference photos in `assets/<name>/`):
-  - `veh-siemens-combino`: the flat upright front, the screen from 1.25 m under the display's
-    black band, the big round lamps in silver bezels, the black coupler cover;
   - `veh-dubai-citadis` (the confirmed `veh-alstom-citadis` has curved faces instead): the rounded bumper bulging
     ahead of the raked screen, its corners leaning in, the lamps in a black band at its foot;
   - `veh-strasbourg-eurotram`: the glass bubble sweeping back and in to the roof over the green
     lamp panel, the white rim round the nose, CTS green, white and champagne silver;
-  - `veh-siemens-ulf`: the box front, the screen in a black frame, the lamps in black recesses in
-    the white panel, Wiener Linien grey, red and white;
   - `veh-zurich-cobra`: the pointed blue jaw, the black lamp band, the screen leaning far back
     under the blue display cap, VBZ blue below and over the windows;
-  - `veh-tatra-k2` and `veh-pcc-streamliner`: curved faces (below);
+  - `veh-tatra-k2`, `veh-pcc-streamliner`, `veh-siemens-combino` and `veh-siemens-ulf`: curved faces (below);
   - `veh-blackpool-balloon`: the driver's screen in three lights, the indicator box between the
     decks, the upper deck's two front windows;
   - `veh-hong-kong-tram`: the flat end with three windows on each deck, the display between
     them, one head lamp, the black fender and the route number box on the roof.
-  Each carries its route and fleet number as photographed where the font allows (Combino "8" and 326, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
+  Each carries its route and fleet number as photographed where the font allows (Combino "8" and 325, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
   3002, K2 1123 in gold, PCC 1711, Balloon 726, Hong Kong "1" and 103).
 - **Curved faces.** `faces: { front, rear }` draws an end as one painted surface instead, the buses'
   `BusFace` ([bus-faces.md](bus-faces.md): profile, bowed plan, panes and paint of any outline, pods,
@@ -187,7 +183,7 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   first door; the face draws its own lamps, and `nose` is left out. A double-ended car's rear takes the
   front's face. With it: `section` (the car's own cross-section), `sideWindows` (each window's place, size,
   corner radius and paint, in place of the even row at `pitch`; `thin` lays a rounded one on the skin without
-  walls, for a car of many small windows), `doorLights` (the panes of each door leaf by height) and `noCoupler`.
+  walls, for a car of many small windows), `doorLights` (the panes of each door leaf by height, `rail` a coloured handle) and `noCoupler`.
   `generator/facePatch.ts` lays rounded panes, lettering and wrapped bumpers on a face's own grid, cheaper than
   layers in its paint. `frontShape`, `screen` and
   `cabPaint` still describe the distant model. **A new or rebuilt tram uses it**; what each confirmed
@@ -204,7 +200,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   carrying both sections), `portal` (one pair of wheels under a joint, the ULF's), `truck` (two
   axles in the body's rigid frame: lone wheelsets) and `guided` (a rubber-tyred axle and its two
   guide rollers on the central rail, the Translohr's). `cover` draws a bogie's side covers in the
-  paint it names, turning with it (the Skoda 15T's). The side frames keep within a narrow body.
+  paint it names, turning with it (the Skoda 15T's, the Combino's); `shell` and `shellLod` add a design's own part to a
+  truck's node (the ULF's portal arches). The side frames keep within a narrow body.
 - **Collectors** (`collector`): a `diamond` or `single` arm pantograph (tramKit.ts) raised to
   `TRAM_COLLECTOR_TOP` as a `liftable` mechanism; a double-decker's `low` diamond stands sunk
   0.15 m on its insulators so it folds half a metre under the wire; a trolley `pole` trailing

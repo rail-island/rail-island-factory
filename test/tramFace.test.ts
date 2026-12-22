@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import { worldTram, worldTramLod, checkSpec, type WorldTramSpec } from "../generator/worldTramKit";
-import { siemensCombinoSpec } from "../generator/worldTramsEurope";
+import { combinoSupraSpec } from "../generator/worldTramsEurope";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { toGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
@@ -19,7 +19,7 @@ const face = (s: WorldTramSpec, dJoin = 1.5): BusFace => ({
 
 /** A short faced car: one section, a door behind the join, two listed windows. */
 function car(): WorldTramSpec {
-  const s = siemensCombinoSpec();
+  const s = combinoSupraSpec();
   return {
     ...s, sections: [12], doors: [[5.2, 6.5]], trucks: [{ at: 3, kind: "bogie", wb: 1.8 }, { at: 9, kind: "bogie", wb: 1.8 }], collector: { kind: "none" }, roofBoxes: [],
     faces: { front: face(s) }, sideWindows: () => [{ u: [1.8, 4.8], y: [1.1, 2.8] }, { u: [7, 10.2], y: [1.1, 2.8], round: 0.1 }],
@@ -31,7 +31,7 @@ describe("a tram's curved faces", () => {
     const s = car();
     expect(checkSpec(s)).toEqual([]);
     const m = worldTram(s);
-    const glb = toGlb("proc-vehicle-siemens-combino", m);
+    const glb = toGlb("proc-vehicle-siemens-combino-supra", m);
     const { min, max } = triBounds(readTriangles(glb));
     // the bodies' 12 m and a coupler at each end
     expect(max[0]).toBeLessThan(6.3);
