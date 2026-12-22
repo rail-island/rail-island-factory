@@ -78,10 +78,11 @@
     35
    ],
    "nodes": [
-    "section0/right-side/doors/door-1/outline"
+    "section0/right-side/doors/door-1/outline",
+    "section0/right-side/doors/door-1/ventilation-panel"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "clear pixel edges; the source's door runs up over the ventilation panel above it"
   },
   {
    "id": "d2",
@@ -94,10 +95,11 @@
     35
    ],
    "nodes": [
-    "section0/right-side/doors/door-2/outline"
+    "section0/right-side/doors/door-2/outline",
+    "section0/right-side/doors/door-2/ventilation-panel"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "clear pixel edges; the source's door runs up over the ventilation panel above it"
   },
   {
    "id": "d3",
@@ -110,10 +112,11 @@
     35
    ],
    "nodes": [
-    "section1/right-side/doors/door-1/outline"
+    "section1/right-side/doors/door-1/outline",
+    "section1/right-side/doors/door-1/ventilation-panel"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "clear pixel edges; the source's door runs up over the ventilation panel above it"
   },
   {
    "id": "d4",
@@ -126,10 +129,11 @@
     35
    ],
    "nodes": [
-    "section1/right-side/doors/door-2/outline"
+    "section1/right-side/doors/door-2/outline",
+    "section1/right-side/doors/door-2/ventilation-panel"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "clear pixel edges; the source's door runs up over the ventilation panel above it"
   },
   {
    "id": "w2",
@@ -142,7 +146,7 @@
     23
    ],
    "nodes": [
-    "section0/right-side/windows/window-2/frame"
+    "section0/right-side/windows/window-1/frame"
    ],
    "tolerancePixels": 1,
    "uncertainty": "clear pixel edges"
@@ -158,7 +162,7 @@
     23
    ],
    "nodes": [
-    "section0/right-side/windows/window-3/frame"
+    "section0/right-side/windows/window-2/frame"
    ],
    "tolerancePixels": 1,
    "uncertainty": "clear pixel edges"
@@ -256,10 +260,10 @@
     18
    ],
    "nodes": [
-    "section0/body/front-cab/glass-band"
+    "section0/body/front-cab/glass-surround"
    ],
    "tolerancePixels": 3,
-   "uncertainty": "the end BMP's bands disagree with the side's; the side's heights were kept"
+   "uncertainty": "the end BMP's bands disagree with the side's and span the canvas; the model's screen follows the photographs"
   },
   {
    "id": "front-belt",

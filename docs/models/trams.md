@@ -1,7 +1,7 @@
 # Trams and metro
 
 **Covers** - the trams and the metro car transferred from vlakosimdb: the Tatra T3 (eight variants and the Vario LF, five liveries), T6A5, KT8D5 (three liveries) and KT4, the GT4, and the 81-71 metro car (head and middle car, Prague and Budapest liveries); the shared tram builder and its source-to-Factory map, the articulated trams' sections and joints, pantographs, lamps and direction indicators, sources, deviations, the native comparison and tests.
-**Code** - `generator/trams.ts`, `generator/tatraT3Face.ts`, `generator/metro.ts`, `generator/tramKit.ts`, `generator/tramComparison.ts`, `generator/tramReport.ts`, `generator/orthoViews.ts`, `generator/treeIds.ts`, `test/trams.test.ts`, `test/rig.test.ts`
+**Code** - `generator/trams.ts`, `generator/tatraT3Face.ts`, `generator/tatraKt4.ts`, `generator/gt4Stuttgart.ts`, `generator/tramEnds.ts`, `generator/metro.ts`, `generator/tramKit.ts`, `generator/tramComparison.ts`, `generator/tramReport.ts`, `generator/orthoViews.ts`, `generator/treeIds.ts`, `test/trams.test.ts`, `test/rig.test.ts`
 **See also** - [world-trams.md](world-trams.md) (the world trams on the dimension-driven kit), [vehicles.md](vehicles.md), [vehicle-rig.md](vehicle-rig.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder underneath), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -11,8 +11,8 @@
 | `veh-tatra-t3` | Tatra T3 | `variant`: `t3` (tram_ckd_t3, default), `t3su`, `t3sucs`, `t3m` (tram_ckd_t3m), `t3g`, `t3m04`, `t3rpv`, `t3prototype` (tram_ckd_t3x), `variolf` (VKV Praha type drawing); `livery`: `standard` (default), `prague`, `liberec`, `brno`, `ostrava` | rigid, one node | 8,300 to 9,700 outside, 408 to 542 inside |
 | `veh-tatra-t6` | Tatra T6A5 | - (tram_ckd_t6) | rigid | 6,600 |
 | `veh-tatra-kt8` | Tatra KT8D5 | `livery`: `redWhite` (tram_ckd_kt8, default), `red` (tram_ckd_kt8#2), `modern` (tram_ckd_kt8m) | three sections, two joints | 12,000 |
-| `veh-tatra-kt4` | Tatra KT4 | - (tram_ckd_kt4) | two sections, one joint | 7,900 |
-| `veh-kvag-gt4` | GT4 | - (tram_kvag_gt4) | two sections, one joint | 7,600 |
+| `veh-tatra-kt4` | Tatra KT4 | - (tram_ckd_kt4) | two sections, one joint | 10,400 |
+| `veh-kvag-gt4` | GT4 | - (tram_kvag_gt4) | two sections, one joint | 11,300 |
 | `veh-metro-81-71` | Metro 81-71 | `unit`: `headCar` (m_mmz_81-71l, default), `middleCar` (m_mmz_81-71v); `livery`: `prague` (default), `budapest` | rigid | 11,300 / 10,500 |
 
 The trams take `TRAM_CATALOG` (category `Rail vehicles`, group `tram`, traction `electric`), the metro
@@ -170,15 +170,14 @@ the centre line or the middle of the length. Each sits in an `indicators` (end) 
 | T3 (all variants) | the amber top of the upright cluster behind each cab corner, in the belt just above the headlights | the ambers either side of the red lamp in each oval cluster, or (T3SUCS and the rebuilds) the amber top of an upright cluster behind each corner | - | `photo-t3sucs-front-three-quarter.jpg`, `photo-t3sucs-7290-door-side.jpg`, `photo-t3-6102-rear.jpg` |
 | T6A5 | the amber top of the lamp cluster at each corner of the end, above the headlights | the same at the rear corners | - | `photo-t6a5-8601-front.jpg`, `photo-t6a5-pair-three-quarter.jpg`, `photo-t6a5-8626-rear.jpg` |
 | KT8D5 (all liveries) | the amber top of the lamp column on each chamfered cab corner | the same (it is double-ended) | one a side on each outer section, in the pier between its two windows, at their foot | `photo-kt8d5-9090-front-three-quarter.jpg`, `photo-kt8d5-9009-door-side.jpg`, `photo-kt8d5rn2p-9074-modern.jpg` |
-| KT4 | an upright lamp outboard of each headlight, on the rounded corner | the outer chamber of each three-chamber tail-lamp cluster | - | `photo-kt4d-169-door-side.jpg`, `photo-kt4d-174-side.jpg`, `photo-kt4d-170-front-three-quarter.jpg` (the rear) |
+| KT4 | an upright amber over white lamp outboard of each headlight, round the corner | the outer chamber of each three-chamber tail-lamp cluster | - | `photo-kt4d-169-door-side.jpg`, `photo-kt4d-174-side.jpg`, `photo-kt4d-170-front-three-quarter.jpg` (the rear) |
 | GT4 | - | - | one a side on each section, at the window sill: its only indicators | `photo-gt4-632-side.jpg`, `photo-gt4-629-three-quarter.jpg`, `photo-gt4-632-rear-side.jpg` |
 
 The builder draws them three ways: `sideLamp()` lays a dark housing and an inset
 rectangular lens on the side panel (it follows the plan, so it also sits on a
 tapered cab corner); `cornerLamp()` stands a round lamp on the end along the
 surface's normal, where `lamp()`'s lamp along x would sink into a steep corner; the
-T6A5's lie on its flat end cap and use `lamp()`. The photographs show only the
-left (window) side of the GT4; its right side carries the mirror image. The KT4's
+T6A5's lie on its flat end cap and use `lamp()`. The KT4's
 rear clusters do not show which chamber is amber; the model takes the outer one.
 Only the full detail draws them: the distant model has no lamps at all
 ([lod.md](lod.md)).
@@ -199,7 +198,7 @@ a joint.
 |---|---|---|---|
 | KT8D5 | 0.5..10.5, 11.2..17.1, 17.8..27.8 | one under each outer cab end and one under each joint, carrying both its neighbours | 40 deg |
 | KT4 | 0.5..10.6, 11.5..21.7 | one under the middle of each | 40 deg |
-| GT4 | 0.3..7.1, 7.4..14.4 | one under each, 10.0 m apart | 35 deg |
+| GT4 | 0.3..7.5, 7.64..14.4 | one under each, 10.0 m apart | 35 deg |
 
 The game poses the sections on the track and calls `renderJoint()`; the site's
 Pose block shows a slider per joint and no steering.
@@ -207,12 +206,14 @@ Pose block shows a slider per joint and no steering.
 ## Deviations from the drawings
 
 - **GT4.** The source draws one rigid 14.1 m single-ended car and couples two copies
-  (`tram2v`). The model is the articulated Esslingen GT4: the drawing scaled onto
-  the 18.2 m body, a joint cut in at 7.1..7.4 m, the middle door moved 1.3 m back to
-  stand behind it, the bogies at the published 10.0 m pivot distance, the source's
-  asymmetric crown made symmetric. Its cream and red stay the drawing's.
-- **KT4.** The end BMPs draw the bands at other heights than the sides; the model
-  follows the sides.
+  (`tram2v`). The model keeps only its scale: body, joint, doors, windows and paint are
+  those of Stuttgart's GT4 632 as photographed (`generator/gt4Stuttgart.ts`,
+  [recognisable-trams.md](recognisable-trams.md)), the bogies the published 10.0 m
+  apart. The drawing's cream and red is on no photograph and is not drawn.
+- **KT4.** Doors, windows and bogies are the drawing's; the ends, the belt's exact height,
+  the window heads (0.07 m lower) and the livery follow photographs of Goerlitz car 6
+  (`generator/tatraKt4.ts`). The end BMPs draw the bands at other heights than the
+  sides; the model follows the sides.
 - **81-71.** The drawing is 3.0 m wide; the model is the published 2.7 m. The bogie
   pivots are the published 12.6 m apart about the drawing's bogie midpoint. The
   photographs (assets/metro-81-71/PHOTOS.md) refine the drawing: the corrugated sides
@@ -247,13 +248,14 @@ Pose block shows a slider per joint and no steering.
 ## Native comparison
 
 `tramComparison.ts` measures each default build against native pixel boxes in
-`assets/<folder>/native/<key>/landmarks.json` (15 to 23 per design, side and end
+`assets/<folder>/native/<key>/landmarks.json` (13 to 23 per design, side and end
 views): the orthographic extent of the named source-tree scopes, projected back
 through the map, against the box, as percentages of the canvas
 ([vlakosimdb-transfer](../../.agents/skills/vlakosimdb-transfer/SKILL.md)). Windows
 and doors were laid from the same measurements, so they agree to the pixel; the
 remaining error is the deliberate constraints above - real wheel sizes, published
-bogie spacing, the end BMPs projected over the tapered sides, the GT4's joint.
+bogie spacing, the end BMPs projected over the tapered sides. The GT4's rows only record how far
+the photographed car departs from the drawing; no box is held in the tests.
 `pnpm exec tsx generator/tramReport.ts` writes `COMPARISON.md`; `--baseline` stores
 the current boxes as `baseline.json`.
 
@@ -262,8 +264,8 @@ the current boxes as `baseline.json`.
 | tram_ckd_t3 | 20 | 1.574 pp | 1.922 pp |
 | tram_ckd_t6 | 18 | 1.669 pp | 1.669 pp |
 | tram_ckd_kt8 | 23 | 1.310 pp | 1.312 pp |
-| tram_ckd_kt4 | 17 | 2.628 pp | 2.628 pp |
-| tram_kvag_gt4 | 15 | 4.102 pp | 4.102 pp |
+| tram_ckd_kt4 | 17 | 2.628 pp | 2.645 pp |
+| tram_kvag_gt4 | 13 | 3.676 pp | 5.931 pp |
 | m_mmz_81-71l | 15 | 1.195 pp | 1.726 pp |
 
 The T3 rose when its ends were rounded from the works type drawing

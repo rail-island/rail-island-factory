@@ -28,7 +28,16 @@ Not redrawn yet.
 
 ## kvag-gt4
 
-Not redrawn yet.
+`generator/gt4Stuttgart.ts`; the Maschinenfabrik Esslingen GT4 as Stuttgart ran it, SSB 632 in yellow, black and white.
+- **Front**: a round end under 1.7 m wide on a body tapering from 2.2 m over the first 3 m; three tall panes (heads
+  2.66 m), the middle one shorter under the black destination strip; two head lamps one over the other (1.25 and
+  0.98 m) and a red lamp; the route number box standing on the roof's edge; one mirror on a long arm, right.
+- **Side**: skirts over the bogies, a black line at 1.42-1.53 m; right: a double door with a broad black post
+  right behind the front, three windows, a narrow double door ahead of the joint; left: two narrow windows, then four.
+- **Tail**: the same end with a full-height middle pane, one lamp over a red one, its own number box; a wide last
+  window on the left, a door on the right. The joint is a hand-wide dark slit, 9.3 m behind the front.
+- **Differs**: no photograph shows the rear right corner: its door mirrors the front one. The photographed car's
+  flags, wreath and stickers are left out; the emblem is lettered in plain strokes.
 
 ## pcc-streamliner
 
@@ -86,7 +95,15 @@ Not redrawn yet.
 
 ## tatra-kt4
 
-Not redrawn yet.
+`generator/tatraKt4.ts`; Goerlitz car 6 as in 1992, ivory with the red belt.
+- **Front**: a flat, upright dash and one raked screen (1.68-2.90 m, leaning back 0.25 m) in a black surround with a
+  raked quarter pane each side, under the ivory lip of the roof; round lamps in the belt (0.76-1.36 m), an amber
+  over white lamp on each corner, a grey bumper, the skirt slanting away under it; "3 TIERPARK" behind the glass.
+- **Side**: four four-leaf doors with two lights a leaf under grey ventilation panels, pairs of wide windows with
+  split upper lights, a narrow one either side of the bellows, louvres low on the left behind the cab.
+- **Tail**: the front's shape with an unbroken window and two three-lamp clusters; the resistor box on the rear roof.
+- **Differs**: car 6's own tail is on no photograph: its paint and number follow the front, its lamps Tallinn 170;
+  the advertising panel between the doors is left out; the belt runs on under it.
 
 ## tatra-kt8
 
