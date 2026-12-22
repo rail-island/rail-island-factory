@@ -27,7 +27,9 @@ A face replaces an end of that shell with the painted surface the trains' cabs u
   and `layers` for any other outline, asymmetric ones too.
 - **Fittings.** `lamps`, `pods` (display boxes, lamp housings), `texts`, `wipers`, and `fittings`
   for anything else, with the nose's own `plate`, `decal`, `lamp` and `frameAt`.
-- `drawFaceOn` draws a face on any section and tip: the upper body over a bonnet, say.
+- `drawFaceOn` draws a face on any section and tip: the upper body over a bonnet, say. With
+  `Bonnet.own` the kit ends the shell square at the bulkhead and the design draws all ahead of it
+  (`generator/bristolLodekka.ts`).
 
 `PaneStyle.round` rounds a side window's corners. `displays: false` leaves out the lit route
 displays and `mirrors: "none"` the modern mirrors; `stalkMirrors` draws small ones on stalks.

@@ -1,7 +1,7 @@
 # Refined world buses
 
 **Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, roof racks, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
-**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
+**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/bristolLodekka.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
 **See also** - [world-buses.md](world-buses.md) (the kit), [world-buses-2.md](world-buses-2.md), [buses.md](buses.md) (the detail layer of the confirmed buses: `busDetail.ts`, the end kit in `busKit.ts`), [doors.md](doors.md), [interiors.md](interiors.md), [animation.md](animation.md#rolling-wheels), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md)
 
 ## What `detail` turns on
@@ -76,12 +76,28 @@ with two; [buses.md](buses.md)).
 | `veh-adl-enviro400` | 3,020 | 7,292 | the staircase window behind the driver, the engine bay's louvres at both rear corners, the rear route box, hatches, gutters |
 | `veh-karosa-sm11` | 3,000 | 7,184 | the dark lamp band and the name, three hatches, gutters, the engine's grille behind the rear axle, service flaps |
 | `veh-liaz-677` | 2,908 | 7,552 | the glazed roof edge (skylights over every window, both sides), a chrome bar across the nose, hatches, the engine's louvres, service flaps; the rear door moved 10 cm back, clear of the rear arch's trim |
-| `veh-bristol-lodekka` | 3,030 | 7,104 | the radiator in a chrome surround with the badge, the open rear platform with its pole, the rear route box, hatches, gutters |
+| `veh-bristol-lodekka` | 3,030 | 9,908 | a body of its own (below) |
 | `veh-bussing-d2u` | 3,246 | 7,350 | the staircase window behind the driver, the engine's louvres, the rear route box, hatches, gutters |
 | `veh-tatra-500-hb` | 2,736 | 7,476 | chrome strips at the skirt, the rear engine's air intakes both sides, the roof rack and ladder, chrome bars across the nose, a hatch, service flaps |
 
 The school bus's warning lamps are their own colours (`warnAmber`, `warnRed`) with no lamp
 role, so the game never blinks them as indicators.
+
+### Bristol Lodekka
+
+`generator/bristolLodekka.ts` draws the rear-platform LD with its 8.23 m body: the kit supplies only the shell
+behind the bulkhead (`Bonnet.own`), the wheels and the arches. Everything is mirrored, for the game boards on
+the right: the platform and the recess beside the bonnet are on the right, the driver's cab on the left.
+
+- **Front** - three faces (`drawFaceOn`): the upper deck, 20 cm behind the nose, over both the cab and the
+  recess, with two panes, the blind boxes and the cream band; the cab, moved off the centre line, its windscreen
+  in a silver rim whose foot rises over the bonnet; the bowed panel and the bonnet with the framed grille of
+  upright bars. The panel is 24 cm deep below the bonnet, clear of the steered wheels under their mudguards.
+- **Tail** - a curved face whose lower right corner is a `NOSE_HOLE`: the platform's floor, stairs and poles
+  stand behind it. There are no `doors`, so no doorway is cut in the shell.
+- **Windows** - `laid` puts the round panes on a face along the skin's own grid, a tenth of the triangles that
+  masks and panes cut into the skin would take.
+- Its axles are at 0.76 and 5.73 m (the 4.98 m wheelbase, the front wheels under the cab), not under the saloon.
 
 ## Tests
 

@@ -27,7 +27,7 @@ const PASSENGER_GROUPS = new Set(["coach", "unit", "tram", "metro", "bus"]);
 const NO_DOORS = new Set(["proc-vehicle-csd-dsk", "proc-vehicle-csd-m112", "proc-vehicle-sf-cable-car", ...WORLD_TRAMS_WITHOUT_DOORS,
   // the jeepney and the songthaew board at their open rears; the camello's trailer is drawn without the kit's doors
   "proc-vehicle-jeepney", "proc-vehicle-songthaew", "proc-vehicle-havana-camello",
-  // the AEC Routemaster and the Bristol Lodekka board at their open rear platforms (DoorStyle.open)
+  // the AEC Routemaster and the Bristol Lodekka board at their open rear platforms
   "proc-vehicle-aec-routemaster", "proc-vehicle-bristol-lodekka",
   // the animal-drawn cars and coaches board over open platforms, steps and coach doors the kit does not open
   ...[...ANIMAL_TRAMS, ...ANIMAL_RAIL, ...ANIMAL_BUSES].map((d) => proceduralId(d.id))]);

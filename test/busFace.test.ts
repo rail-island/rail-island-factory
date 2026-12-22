@@ -10,6 +10,8 @@ import type { BusFace } from "../generator/busFace";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { insideSeen, type Tri, type V3 } from "./collision";
+import { LODEKKA } from "../generator/bristolLodekka";
+import { lodekkaSpec } from "../generator/worldBuses2";
 
 const face = (joinBack?: Array<[number, number]>): BusFace => ({
   bands: [[0.35, 1.3, "body"]], roof: "cream",
@@ -62,5 +64,39 @@ describe("curved bus ends", () => {
     const s = spec();
     const bytes = (x: WorldBusSpec) => Buffer.from(worldBusLod(x).toGlb("test"));
     expect(bytes(s).equals(bytes({ ...s, faces: undefined }))).toBe(true);
+  });
+});
+
+// The Bristol Lodekka (generator/bristolLodekka.ts): its own half cab, bonnet and tail
+describe("the Bristol Lodekka", () => {
+  const s = lodekkaSpec();
+  const L = s.length;
+  const ts = trisOf(s);
+  const within = (t: { p: number[][] }, x: [number, number], y: [number, number], z: [number, number]) =>
+    t.p.every((p) => p[0]! >= x[0] && p[0]! <= x[1] && p[1]! >= y[0] && p[1]! <= y[1] && p[2]! >= z[0] && p[2]! <= z[1]);
+
+  it("has a half cab on the left and an open recess back to the bulkhead on the right, the deck over both", () => {
+    const cabFront: [number, number] = [L - 0.6, L];
+    expect(ts.some((t) => t.material === "glass" && within(t, cabFront, [1.4, 2.15], [-1.2, -0.05]))).toBe(true);
+    // nothing but the mirror stands in the recess
+    const recess = ts.filter((t) => !["frame", "glass", "frameSilver"].includes(t.material) && within(t, [L - LODEKKA.bulkhead + 0.05, L], [1.63, LODEKKA.from - 0.02], [0.05, 1.3]));
+    expect(recess).toEqual([]);
+    const cream = ts.filter((t) => t.material === "cream").flatMap((t) => t.p.map((p) => p[0]!));
+    expect(Math.max(...cream)).toBeCloseTo(L - LODEKKA.deck, 1);
+    expect(ts.some((t) => t.material === "grille" && t.p.every((p) => p[0]! > L - 0.05))).toBe(true);
+  });
+
+  it("cuts the platform through the side and round the tail's right corner only", () => {
+    const skin = (z: [number, number]) => ts.filter((t) => t.material === "body" && within(t, [-0.05, 1.3], [0.4, 1.95], z));
+    expect(skin([1.0, 1.3])).toEqual([]);
+    expect(ts.some((t) => t.material === "body" && t.p.every((p) => p[0]! < 1.3 && p[2]! < -1.0) && Math.min(...t.p.map((p) => p[1]!)) < 1)).toBe(true);
+    const tread = ts.filter((t) => t.material === "tread").flatMap((t) => t.p);
+    expect(Math.max(...tread.map((p) => p[2]!))).toBeGreaterThan(s.width / 2 - 0.02);
+    expect(ts.some((t) => t.material === "frameSilver" && within(t, [0.05, 0.9], [0.4, 1.4], [-0.4, 0.55]))).toBe(true);
+  });
+
+  it("is closed and free of flicker, near and far", () => {
+    for (const d of DIRS) expect(insideSeen(ts.map((t) => t.p as Tri), d, 0.05), d.join()).toEqual([]);
+    for (const m of [worldBus(s), worldBusLod(s)]) expect(findCoplanarOverlaps(m.toGlb("test", "vehicle"))).toEqual([]);
   });
 });

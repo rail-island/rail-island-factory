@@ -8,6 +8,7 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
+import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
@@ -43,21 +44,31 @@ export function atlanteanSpec(p?: ParamValues): WorldBusSpec {
 
 export const LODEKKA_PARAMS = liveryParam(["bristol", "Bristol Omnibus"], ["eastern", "Eastern Counties"]);
 
+/** The rear-platform LD with its 8.23 m Eastern Coach Works body, all its shape its own (bristolLodekka.ts). */
 export function lodekkaSpec(p?: ParamValues): WorldBusSpec {
+  const own = { wing: "#17191b", trim: "#a9aeb0", tread: "#4a4540", rim: "#2a2627", hub: "#8d9196" };
   const l = pick(LODEKKA_PARAMS, {
-    bristol: { body: "#1f5a35", band: "#15181c", cream: "#efe6c8" },
-    eastern: { body: "#b3202a", band: "#15181c", cream: "#efe6c8" },
+    bristol: { body: "#1f5a35", cream: "#efe6c8", ...own },
+    eastern: { body: "#b3202a", cream: "#efe6c8", ...own },
   }, p);
   const s = doubleDeck({
     length: 8.23, width: 2.44, height: 4.09,
-    axles: [{ at: 1.35 }, { at: 6.23, drive: true }],
-    doors: [[6.75, 7.75]],
+    axles: [{ at: LODEKKA.axle }, { at: 5.73, drive: true }],
+    // the open rear platform is cut in the tail's face: no doorway in the shell, no doors
+    doors: [],
     livery: l,
-    paint: [[-1, 7.9, 1.01, 2.16, "band"], [-1, 9, 2.17, 2.5, "cream"], [-1, 7.9, 2.51, 3.95, "band"], [-1, 9, 0.3, 0.42, "cream"]],
-    rake: 0.08,
+    paint: [[LODEKKA.bulkhead + 0.005, 9, 2.04, 2.44, "cream"]],
   });
-  // the front engine: its radiator grille in the front, none at the rear
-  return { ...s, grille: [0.6, 1.4, 0.45], lamps: { kind: "round", y0: 0.85, y1: 1.05 }, back: { ...s.back, grille: undefined }, door: { ...s.door, open: true }, detail: true, extras: refined.lodekka };
+  return {
+    ...s,
+    belt: 2.04, eave: 3.86, tumble: 0.07, roofEdge: 0.3,
+    front: { from: 3.86, rake: 0 }, rear: { from: 2.44, rake: 0.42, chamfer: [0.38, 0.35] },
+    windows: [], upper: { ...s.upper!, windows: [] },
+    back: { window: [3.05, 3.74, 0.8], lamps: 0.5 },
+    bonnet: { length: LODEKKA.bulkhead, top: [1.5, 1.59], half: 0.96, halfCab: { from: LODEKKA.from }, own: true },
+    faces: { rear: LODEKKA_TAIL }, displays: false, mirrors: "none",
+    detail: true, extras: lodekkaExtras,
+  };
 }
 
 export const PANORAMA_PARAMS = liveryParam(["wallaceArnold", "Wallace Arnold"], ["national", "National Express"]);
