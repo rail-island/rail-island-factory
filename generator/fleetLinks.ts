@@ -301,7 +301,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Estaci\u00f3n General Savio (2).JPG", url: "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_General_Savio_(2).JPG" },
   ],
   "proc-vehicle-bussing-d2u": [
-    { title: "Wikimedia Commons: B\u00fcssing-Anderthalbdecker von 1965 Braunschweig 2015 (Brunswyk).jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing-Anderthalbdecker_von_1965_Braunschweig_2015_(Brunswyk).jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U 64 1629 001.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_001.jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U 64 1629 002.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_002.jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U 64 1629 003.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_003.jpg" },
+    { title: "Wikimedia Commons: B\u00fcssing D2U Dinklage.jpg", url: "https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_Dinklage.jpg" },
   ],
   "proc-vehicle-byd-k9": [
     { title: "Wikipedia: BYD K series", url: "https://en.wikipedia.org/wiki/BYD_K_series" },
@@ -2001,6 +2004,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-tatra-500-hb": [
     { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (16).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(16).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(01).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (04).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(04).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2013, Tatra 500 HB (05).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2013,_Tatra_500_HB_(05).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2012, Tatra 500 HB (07).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2012,_Tatra_500_HB_(07).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2012, Tatra 500 HB (09).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2012,_Tatra_500_HB_(09).jpg" },
+    { title: "Wikimedia Commons: Brno, \u0158e\u010dkovice, depozit\u00e1\u0159 TMB, DOD 2015, Tatra 500 HB (2015-04-25; 01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_%C5%98e%C4%8Dkovice,_depozit%C3%A1%C5%99_TMB,_DOD_2015,_Tatra_500_HB_(2015-04-25;_01).jpg" },
   ],
   "proc-vehicle-tatra-815": [
     { title: "Wikipedia: Tatra 815", url: "https://en.wikipedia.org/wiki/Tatra_815" },
