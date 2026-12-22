@@ -61,6 +61,12 @@
    "passenger": false,
    "interior": false
   },
-  "extents": {}
+  "extents": {
+   "[]": [
+    19.799999237060547,
+    1.2999999525547028,
+    3
+   ]
+  }
  }
 }
