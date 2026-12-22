@@ -15,11 +15,11 @@ London's LX12 buses in red, MX58 FUP in Stagecoach's white, blue, orange and red
 - **Front**: the windscreen's foot curves like a smile (1.12 m, 1.35 m at the pillars); one black field up to an upper
   windscreen that leans back 0.6 m into the roof; three small round lamps a side in a leaf; bright branch guards.
 - **Side**: a round-nosed first upper window, a round-shouldered last one, the last lower one cut round at its rear foot;
-  black doors at 0.41 and 5.79 m, axles at 2.74 and 8.65 m; a blank staircase panel and tall louvres on the driver's side.
+  black doors at 0.41 and 5.09 m, axles at 2.74 and 7.95 m; a blank staircase panel and tall louvres on the driver's side.
 - **Tail**: a black shield (1.76 m wide, foot at 1.63 m) with the route in it, a panel with three fans above (London only),
   two slots over the engine lid, round amber and red lamps, a second amber pair at 3.27 m.
-- **Differs**: mirrored, so that the doors are on the game's kerb side. The photographed bus is about 10.1 m long: a narrow
-  bay is added for the model's 10.8 m. The Stagecoach bus had one door. Adverts and route branding are left out.
+- **Differs**: mirrored, so that the doors are on the game's kerb side. The length is the photographed bus's 10.1 m. The
+  Stagecoach bus had one door. Adverts and route branding are left out.
 
 ## animal-bus-knifeboard-omnibus
 
@@ -71,10 +71,10 @@ the 2020 buses 74 and 142 show it, painted as Randolph Township's no. 74 with it
   trapezoid grille 1.06 m wide on top with a blue badge on its head; clear lamps with amber ends round the
   corners; black bumper with the yellow crossing arm; oval mirrors on black tripods over both wings; a full-width
   windscreen under the cap: red and amber lamps in black panels, SCHOOL BUS between them.
-- **Side**: eleven two-pane windows at 0.7 m; four raised black rails; the STOP octagon; the split door in a well.
+- **Side**: twelve two-pane windows at 0.7 m; four raised black rails; the STOP octagon; the split door in a well.
 - **Rear**: the same cap; the emergency door with a window above and below its handle, a window either side;
   amber, red and clear lamps in a row over the rail, one red under it; a black bumper 0.38 m deep.
-- **Inferred**: the right side's lettering, the roof. The real 12-window bus is near 12 m; the model keeps 10.6 m.
+- **Inferred**: the right side's lettering, the roof. The length, 11.3 m, is read off the side photograph (published range: 7.8 to 12.7 m).
 
 ## bus-1
 

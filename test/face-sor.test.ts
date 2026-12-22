@@ -42,6 +42,18 @@ describe("SOR faces", () => {
     expect(rear!.at - front!.at).toBeCloseTo(6.18, 3);
   });
 
+  it("is the published size, on the CNG and city versions' own figures", () => {
+    for (const version of ["cn", "bn"]) {
+      expect(cn12Spec({ version })).toMatchObject({ length: 11.79, width: 2.525 });
+      expect(cn12Spec({ version, length: "123" }).length).toBeCloseTo(12.27, 3);
+      const [front, rear] = cn12Spec({ version, length: "123" }).axles;
+      expect(rear!.at - front!.at).toBeCloseTo(6.66, 3);
+    }
+    const variants = WORLD_BUS_SPECS_2.find((d) => d.id === "veh-sor-cn12")!.game.variants;
+    expect(variants).toContainEqual({ params: { version: "bn" }, weight: 8.8 });
+    expect(variants).toContainEqual({ params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 });
+  });
+
   it("rakes the CN 12's windscreen, not the NS's", () => {
     const lean = (b: typeof cn, y0: number, y1: number) => {
       const glass = b.at("glass").filter((p) => p[0] > b.nose - 1 && Math.abs(p[2]) < 0.5);

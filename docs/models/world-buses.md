@@ -17,7 +17,7 @@ introduction year and capacity (seats and standing room), exterior triangles at 
 |---|---|---|---|---|---|---|---|
 | `veh-new-routemaster` | New Routemaster | double | 11.23 x 2.52 x 4.39 | 2.6 / 8.5 | 3 | 2012 / 87 | 7,298 |
 | `veh-adl-enviro200` | Alexander Dennis Enviro200 | city | 10.8 x 2.44 x 2.95 | 2.45 / 7.75 | 2 | 2006 / 70 | 2,796 |
-| `veh-adl-enviro400` | Alexander Dennis Enviro400 | double | 10.8 x 2.55 x 4.3 | 2.74 / 8.65 | 2 | 2005 / 87 | 9,749 |
+| `veh-adl-enviro400` | Alexander Dennis Enviro400 | double | 10.1 x 2.55 x 4.3 | 2.74 / 7.95 | 2 | 2005 / 87 | 9,749 |
 | `veh-adl-enviro500` | Alexander Dennis Enviro500 | double | 12 x 2.55 x 4.4 | 2.65 / 8.4 / 9.75 | 2 | 2002 / 130 | 3,794 |
 | `veh-leyland-national` | Leyland National | city | 11.3 x 2.5 x 3.05 | 2.35 / 8 | 1 | 1972 / 80 | 9,663 |
 | `veh-mb-o305` | Mercedes-Benz O 305 | city | 11 x 2.5 x 2.94 | 2.6 / 8.2 | 2 | 1967 / 100 | 9,559 |

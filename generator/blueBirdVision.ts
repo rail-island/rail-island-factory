@@ -205,7 +205,7 @@ function sash(c: CityCtx, sd: number, u0: number, u1: number, low = VISION.glass
 }
 
 /** The passenger windows: the first one's front edge, the pitch, how many. */
-export const WINDOWS = { from: 2.62, pitch: 0.7, count: 11 } as const;
+export const WINDOWS = { from: 2.62, pitch: 0.7, count: 12 } as const;
 
 function sides(c: CityCtx, s: WorldBusSpec): void {
   const L = s.length;

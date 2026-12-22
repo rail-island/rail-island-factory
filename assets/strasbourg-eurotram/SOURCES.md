@@ -20,6 +20,6 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 ## Published figures
 
-- Strasbourg Eurotram (Wikipedia "Eurotram" and the operators' published data): in service from 1994; 36.5 m long over the bodies in 7 sections, 2.4 m wide, 3.4 m to the roof (approx.); 210 passengers with standing room (approx.); 70 km/h, 600 kW, 40 t (approx.); track gauge 1435 mm.
+- Strasbourg Eurotram (Wikipedia "Eurotram" and the operators' published data): in service from 1994; 33.1 m long in 7 sections, 2.4 m wide, 3.0 m to the roof; 210 passengers with standing room (approx.); 70 km/h, 324 kW, 40 t (Wikipedia "Socimi Eurotram"; de.wikipedia gives 3.1 m); track gauge 1435 mm.
 - Estimates (approx.): the section lengths, door and truck positions, window and floor heights and the colours are read off the photographs; the model rides on standard-gauge wheelsets (docs/models/loading-gauge.md).
-- Checked for the redrawing of 2026-12: the first series (1001-1026) is given as 33.1 m long, 2.4 m wide and 3.0 m high, Bo+Bo+Bo+2 (Wikipedia "Socimi Eurotram"); the model keeps its earlier 36.5 x 3.4 m.
+- Checked for the redrawing of 2026-12: the first series (1001-1026) is given as 33.1 m long, 2.4 m wide and 3.0 m high, Bo+Bo+Bo+2 (Wikipedia "Socimi Eurotram"); the model, first drawn at 36.5 x 3.4 m, was corrected to that.

@@ -5,9 +5,11 @@ import { describe, expect, it } from "vitest";
 import { ANIMAL_BUSES } from "../generator/animalBuses";
 import { collectTriangles, parseGlb, type Tri } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
+import { proceduralId } from "../generator/modelId";
 
 const built = (name: string) => {
-  const d = ANIMAL_BUSES.find((x) => x.id === `veh-animal-bus-${name}`)!;
+  // the catalog renames the designs in place once any suite of the worker loads it
+  const d = ANIMAL_BUSES.find((x) => proceduralId(x.id) === `proc-vehicle-animal-bus-${name}`)!;
   const m = d.build();
   const glb = m.toGlb(d.id);
   const g = parseGlb(glb);

@@ -447,7 +447,7 @@ export function cn12Spec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(CN12_PARAMS, p);
   const cng = v.fuel === "cng";
   const city = v.version === "bn";
-  const x = v.length === "123" ? 0.3 : 0;
+  const x = v.length === "123" ? 0.48 : 0;
   // body: the raised rear and the sides over the rubbing line; front: the roof, the door panel and the sweep behind it;
   // hood, flap, nose: the bonnet's lid, its corners, the bumper; line, upper: two lines under the windows
   const l = pick(CN12_PARAMS, {
@@ -456,18 +456,18 @@ export function cn12Spec(p?: ParamValues): WorldBusSpec {
     transdev: { body: "#f3f4f1", front: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", line: "#f3f4f1", upper: "#f3f4f1", nose: "#e9eae7", flap: "#f3f4f1", hood: "#f3f4f1", pod: "#f3f4f1", vent: "#e4e6e4" },
     csadSemily: { body: "#eff0ee", front: "#eff0ee", skirt: "#d3d6d8", stripe: "#d3d6d8", line: "#2a4f9c", upper: "#1f8a4c", nose: "#d3d6d8", flap: "#eff0ee", hood: "#eff0ee", pod: "#f3f4f2", vent: "#e4e6e4" },
   }, p);
-  // 11.97 x 2.55 m (the 12,3 0.3 m longer between the axles; approx., read off side views): the
+  // 11.79 x 2.525 m as published (the 12,3 is 12.27 m, the difference between the axles): the
   // low front saloon 2.9 m high, the raised rear 3.12 m, the roof and the windows climbing over
-  // the middle door. The CN 12: axles at 2.3 and 8.48 m (a 6.18 m wheelbase), doors behind the nose and in the middle; the
-  // BN 12: axles at 2.6 and 9.0 m, the middle door further back, a third behind the rear axle.
+  // the middle door. The CN 12: axles at 2.35 and 8.53 m (a 6.18 m wheelbase), doors behind the nose and in the middle; the
+  // BN 12 has the same axles, its middle door further back and a third behind the rear axle.
   // Its shape, sides and ends: sorBuses.ts.
-  const length = 11.97 + x;
-  const axles = city ? [2.6, 9.0 + x] : [2.3, 8.48 + x];
+  const length = 11.79 + x;
+  const axles = [2.35, 8.53 + x];
   const doors: Array<[number, number]> = city
-    ? [[0.71, 1.58], [6.65, 8.05], [9.65 + x, 10.9 + x]]
+    ? [[0.71, 1.56], [6.4, 7.8], [9.2 + x, 10.45 + x]]
     : [[0.71, 1.56], [6.2, 7.6]];
   const base = lowFloor({
-    length, width: 2.55, height: 2.9,
+    length, width: 2.525, height: 2.9,
     axles: [{ at: axles[0]! }, { at: axles[1]!, drive: true }],
     doors, livery: { ...sor.CN_TRIM, ...l },
   });
@@ -508,9 +508,9 @@ export function nsSpec(p?: ParamValues): WorldBusSpec {
   const length = long ? 18.75 : 12.0;
   const base = lowFloor({
     length, width: 2.55, height: 3.05,
-    axles: long ? [{ at: 2.75 }, { at: 7.9 }, { at: 15.1, drive: true }] : [{ at: 2.75 }, { at: 8.65, drive: true }],
+    axles: long ? [{ at: 2.7 }, { at: 8.6 }, { at: 15.35, drive: true }] : [{ at: 2.7 }, { at: 8.6, drive: true }],
     doors: long ? [[0.46, 1.66], [5.1, 6.4], [11.4, 12.7], [16.4, 17.7]] : [[0.46, 1.66], [5.0, 6.3], [9.75, 11.05]],
-    ...(long ? { bodies: twoBodies(length, 10.3) } : {}),
+    ...(long ? { bodies: twoBodies(length, 10.6) } : {}),
     livery: { ...sor.NS_TRIM, ...l },
   });
   return sor.sorNs(base, { long, cng, length });
@@ -739,8 +739,8 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
-  { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 11.4, power: 200 }]), references: "sor-cn12" },
-  { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 210, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 213 }, { params: { length: "18" }, weight: 16.9, power: 265 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
+  { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
+  { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 210, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 213 }, { params: { length: "18" }, weight: 16.9, power: 243 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
   { id: "veh-irisbus-crossway-le", title: "Irisbus Crossway LE", spec: crosswayLeSpec, build: irisbusCrosswayLe, buildLod: irisbusCrosswayLeLod, params: CROSSWAY_LE_PARAMS, finishParams: ["livery"], game: g(10.9, 213, 90), references: "irisbus-crossway-le" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },
   { id: "veh-laz-695", title: "LAZ-695", spec: laz695Spec, build: laz695, buildLod: laz695Lod, game: g(7.4, 110, 70), references: "laz-695" },

@@ -21,5 +21,5 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 ## Published figures
 
-- Hong Kong Tram (Wikipedia "Hong Kong Tramways" and the operators' published data): in service from 1949; 11.98 m long over the bodies in 1 section, 2 m wide, 4.5 m to the roof (approx.); 115 passengers with standing room (approx.); 40 km/h, 60 kW, 13 t (approx.); track gauge 1067 mm.
+- Hong Kong Tram (Wikipedia "Hong Kong Tramways" and the operators' published data): in service from 1949; 9 m long, 2 m wide, 4.5 m to the lowered collector, wheelbase 2.6 m (zh.wikipedia "Hong Kong Tramways", the fleet's table); 115 passengers with standing room (approx.); 40 km/h, 60 kW, 13 t (approx.); track gauge 1067 mm.
 - Estimates (approx.): the section lengths, door and truck positions, window and floor heights and the colours are read off the photographs; the model rides on standard-gauge wheelsets (docs/models/loading-gauge.md).

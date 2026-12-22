@@ -44,7 +44,7 @@ standing room); exterior triangles at the defaults.
 | `veh-berlin-flexity` | Berlin Flexity | 5 | 30 x 2.4 x 3.6 | modern, 2 cabs | BBB | arm | 1435 | 2011 / 180 | 7,488 | length: short, long |
 | `veh-stadler-variobahn` | Stadler Variobahn | 5 | 31.8 x 2.3 x 3.4 | flat, 2 cabs | BBB | arm | 1435 | 2002 / 180 | 8,636 | livery: munich, graz |
 | `veh-stadler-tango` | Stadler Tango | 4 | 43.75 x 2.3 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 280 | 10,484 | livery: geneva, basel |
-| `veh-zurich-cobra` | Zurich Cobra Be 5/6 | 5 | 37 x 2.4 x 3.6 | pointed | APPPPA | arm | 1000 | 2001 / 230 | 21,260 | - |
+| `veh-zurich-cobra` | Zurich Cobra Be 5/6 | 5 | 36 x 2.4 x 3.6 | pointed | APPPPA | arm | 1000 | 2001 / 230 | 21,260 | - |
 | `veh-zurich-tram-2000` | Zurich Tram 2000 | 2 | 21.65 x 2.2 x 3.3 | angular | BBJ | arm | 1000 | 1976 / 150 | 6,872 | - |
 | `veh-swiss-standard-tram` | Swiss Standard Tram | 1 | 13.75 x 2.2 x 3.1 | pcc, 2 cabs | BB | diamond | 1000 | 1940 / 100 | 5,680 | - |
 | `veh-brussels-pcc` | Brussels PCC 7900 | 3 | 27.8 x 2.2 x 3.2 | pcc, 2 cabs | BBJJ | arm | 1435 | 1971 / 160 | 9,324 | - |
@@ -90,7 +90,7 @@ standing room); exterior triangles at the defaults.
 | `veh-philadelphia-kawasaki` | Philadelphia Kawasaki LRV | 1 | 15.2 x 2.6 x 3.25 | angular | BB | pole | 1435 | 1981 / 100 | 5,120 | - |
 | `veh-rio-bonde` | Santa Teresa Bonde | 1, open | 9.2 x 2.3 x 3.1 | retro, 2 cabs | T | pole | 1100 | 1896 / 32 | 4,172 | - |
 | `veh-buenos-aires-premetro` | Buenos Aires Premetro | 1 | 15.6 x 2.6 x 3.3 | angular, 2 cabs | BB | arm | 1435 | 1987 / 120 | 5,978 | - |
-| `veh-hong-kong-tram` | Hong Kong Tram | 1, double deck | 11.98 x 2 x 4.5 | own faces | T | pole | 1067 | 1949 / 115 | 5,996 | livery: classic, advertising |
+| `veh-hong-kong-tram` | Hong Kong Tram | 1, double deck | 9 x 2 x 4.5 | own faces | T | pole | 1067 | 1949 / 115 | 5,996 | livery: classic, advertising |
 | `veh-hiroshima-green-mover` | Hiroshima Green Mover Max | 5 | 30.4 x 2.45 x 3.65 | modern, 2 cabs | BBB | arm | 1435 | 2005 / 150 | 8,868 | - |
 | `veh-toei-9000` | Toei 9000 | 1 | 13 x 2.2 x 3.55 | retro | BB | arm | 1372 | 2007 / 62 | 4,884 | - |
 | `veh-toyama-portram` | Toyama Portram | 2 | 18.4 x 2.4 x 3.6 | modern, 2 cabs | BB | arm | 1067 | 2006 / 80 | 6,180 | livery: red, green, blue |
@@ -112,7 +112,7 @@ standing room); exterior triangles at the defaults.
 | `veh-trieste-opicina` | Trieste Opicina Tram | 1 | 11 x 2.2 x 3.3 | retro, 2 cabs | BB | diamond | 1000 | 1935 / 90 | 5,116 | - |
 | `veh-budapest-ganz-uv` | Ganz UV | 1 | 14.4 x 2.3 x 3.15 | duewag | BB | diamond | 1435 | 1956 / 105 | 5,092 | - |
 | `veh-wroclaw-skoda-16t` | Skoda 16T | 5 | 31.2 x 2.4 x 3.46 | bulb | BBB | arm | 1435 | 2006 / 200 | 7,780 | - |
-| `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 36.5 x 2.4 x 3.4 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 26,592 | - |
+| `veh-strasbourg-eurotram` | Strasbourg Eurotram | 7 | 33.1 x 2.4 x 3.0 | bulb, 2 cabs | BBBB | arm | 1435 | 1994 / 210 | 26,592 | - |
 | `veh-montpellier-citadis` | Montpellier Citadis 302 | 5 | 32.6 x 2.65 x 3.3 | modern, 2 cabs | BBB | arm | 1435 | 2000 / 220 | 8,176 | livery: line1, line2 |
 | `veh-gmunden-vario` | Gmunden Traunseetram | 3 | 31.9 x 2.4 x 3.4 | flat, 2 cabs | BBB | arm | 1000 | 2014 / 170 | 8,196 | - |
 | `veh-sarajevo-k2yu` | Tatra K2YU | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1973 / 157 | 7,208 | - |

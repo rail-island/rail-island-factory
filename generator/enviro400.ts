@@ -212,14 +212,14 @@ function details(stage: boolean): (c: CityCtx, s: WorldBusSpec) => void {
   return (c) => {
     if (stage) for (const sd of [-1, 1]) {
       // the orange climbs from the skirt ahead of the rear wheel, round behind it and up; red fills the tail behind it
-      const fore: Pt[] = [[0.42, 6.0], [0.55, 6.7], [0.75, 7.5], [0.95, 8.0], [1.12, 8.55], [1.25, 9.0], [1.5, 9.5], [1.9, 9.84], [2.4, 9.98], [3.25, 10.02]];
-      const aft: Pt[] = [[1.12, 9.56], [1.25, 9.68], [1.5, 9.86], [1.9, 10.06], [2.4, 10.18], [3.25, 10.24]];
-      sweep(c, sd, "orange", fore.slice(0, 4), [[0.42, 6.15], [0.55, 8.0], [0.95, 8.02]], 0.003);
+      const fore: Pt[] = [[0.42, 5.3], [0.55, 6], [0.75, 6.8], [0.95, 7.3], [1.12, 7.85], [1.25, 8.3], [1.5, 8.8], [1.9, 9.14], [2.4, 9.28], [3.25, 9.32]];
+      const aft: Pt[] = [[1.12, 8.86], [1.25, 8.98], [1.5, 9.16], [1.9, 9.36], [2.4, 9.48], [3.25, 9.54]];
+      sweep(c, sd, "orange", fore.slice(0, 4), [[0.42, 5.45], [0.55, 7.3], [0.95, 7.32]], 0.003);
       sweep(c, sd, "orange", fore.slice(4), aft, 0.003);
-      sweep(c, sd, "orange", [[0.66, 9.28], [1.12, 9.28]], [[0.66, 9.32], [0.9, 9.4], [1.12, 9.56]], 0.003);
-      sweep(c, sd, "red", [[0.66, 9.32], [0.9, 9.4], ...aft], [[0.66, 10.38], [3.25, 10.38]], 0.004);
+      sweep(c, sd, "orange", [[0.66, 8.58], [1.12, 8.58]], [[0.66, 8.62], [0.9, 8.7], [1.12, 8.86]], 0.003);
+      sweep(c, sd, "red", [[0.66, 8.62], [0.9, 8.7], ...aft], [[0.66, 9.68], [3.25, 9.68]], 0.004);
       // from afar the tail alone
-      c.d.sideShape(sd, "red", ([[9.4, 0.8], [10.5, 0.8], [10.5, 2.25], [10.1, 2.25]] as Pt[]).map(([u, y]): Pt => [c.x(u), y]));
+      c.d.sideShape(sd, "red", ([[8.7, 0.8], [9.8, 0.8], [9.8, 2.25], [9.4, 2.25]] as Pt[]).map(([u, y]): Pt => [c.x(u), y]));
       // the blue head, the orange behind it
       sweep(c, sd, "sky", [[2.55, 0.48], [3.25, 0.48]], [[2.55, 0.501], [2.8, 0.62], [3.25, 1.15]], 0.003);
       sweep(c, sd, "orange", [[2.46, 0.44], [2.55, 0.501], [2.8, 0.62], [3.25, 1.15]], [[2.46, 0.5], [2.8, 0.88], [3.25, 1.72]], 0.003);
@@ -229,14 +229,14 @@ function details(stage: boolean): (c: CityCtx, s: WorldBusSpec) => void {
     for (const sd of [-1, 1]) {
       const win = (u: readonly [number, number], y: readonly [number, number], ru: readonly [number, number, number, number] = plain, ry = ru, k = 0): void => sideWindow(c, sd, u, y, ru, ry, 0.035, k);
       win([0.8, 1.96], UP, [0.42, 0.04, 0.04, 0.42], [0.36, 0.04, 0.04, 0.38], 4);
-      for (const u of [[2.08, 3.48], [3.6, 4.96], [5.08, 5.64], [5.76, 7.04], [7.16, 7.78], [7.9, 9.14]] as const) win(u, UP);
-      win([9.26, 10.31], UP, [0.04, 0.05, 0.3, 0.04], [0.04, 0.05, 0.34, 0.04], 4);
-      for (const [a, b] of [[3.6, 4.96], [7.9, 9.14]] as const) strip(c, "hoppers", "band", sd, [a, b], [3.86, 3.89], 0.026);
+      for (const u of [[2.08, 3.48], [3.6, 4.96], [5.06, 6.34], [6.46, 7.08], [7.2, 8.44]] as const) win(u, UP);
+      win([8.56, 9.61], UP, [0.04, 0.05, 0.3, 0.04], [0.04, 0.05, 0.34, 0.04], 4);
+      for (const [a, b] of [[3.6, 4.96], [7.2, 8.44]] as const) strip(c, "hoppers", "band", sd, [a, b], [3.86, 3.89], 0.026);
       // the lower deck: the last pane's lower corner rounded up under the engine's louvres
-      for (const u of sd > 0 ? [[2.08, 3.48], [3.6, 4.96], [5.08, 5.62], [7.16, 7.78], [7.9, 9.14]] as const : [[5.76, 7.04], [7.16, 7.78], [7.9, 9.14]] as const) win(u, LOW);
-      win([9.26, 9.76], LOW, [0.04, 0.34, 0.04, 0.04], [0.04, 0.42, 0.04, 0.04], 4);
-      strip(c, "panel joints", "seam", sd, [9.42, 9.432], [0.3, 1.25], 0.008);
-      strip(c, "panel joints", "seam", sd, [9.43, 10.46], [1.24, 1.252], 0.008);
+      for (const u of sd > 0 ? [[2.08, 3.48], [3.6, 4.96], [6.46, 7.08], [7.2, 8.44]] as const : [[5.06, 6.34], [6.46, 7.08], [7.2, 8.44]] as const) win(u, LOW);
+      win([8.56, 9.06], LOW, [0.04, 0.34, 0.04, 0.04], [0.04, 0.42, 0.04, 0.04], 4);
+      strip(c, "panel joints", "seam", sd, [8.72, 8.732], [0.3, 1.25], 0.008);
+      strip(c, "panel joints", "seam", sd, [8.73, 9.76], [1.24, 1.252], 0.008);
       // the roundel, in white
       if (!stage) c.d.fit("roundels", c.x(3.85), () => {
         const m = c.m();
@@ -254,8 +254,8 @@ function details(stage: boolean): (c: CityCtx, s: WorldBusSpec) => void {
     // the door side: the route over the first window, a small vent ahead of the rear wheel, the narrow louvres
     shape(c, "route box", "band", 1, rounded([2.06, 3.5], [2.285, 2.52], 0.1, 0.1, 2), 0.012);
     if (!stage) sideText(c, "white", "275 Barkingside", 1, 2.78, 2.355, 0.095, 0.016);
-    if (!stage) louvre(c, 1, [7.35, 7.62], [0.7, 1.12], 3);
-    louvre(c, 1, [10.2, 10.42], [1.95, 3.08], 7);
+    if (!stage) louvre(c, 1, [6.65, 6.92], [0.7, 1.12], 3);
+    louvre(c, 1, [9.5, 9.72], [1.95, 3.08], 7);
     const name = (sd: number, u: number, y: number, h: number): void => {
       sideText(c, "ink", "Stagecoach", sd, u, y, h, 0.011);
       // its disc, read before it
@@ -271,9 +271,9 @@ function details(stage: boolean): (c: CityCtx, s: WorldBusSpec) => void {
     sideWindow(c, -1, [0.44, 1.68], [1.28, 2.17], plain, plain, 0.035, 0);
     strip(c, "driver's window", "band", -1, [1.18, 1.22], [1.28, 2.17], 0.024);
     strip(c, "fuel flap", "seam", -1, [2.98, 3.2], [1.5, 1.74], 0.008);
-    louvre(c, -1, [10.0, 10.4], [1.95, 3.08], 7);
-    strip(c, "engine grille", "grille", -1, [9.62, 10.4], [0.36, 1.18], 0.012);
-    for (const u of [4.2, 8.0]) {
+    louvre(c, -1, [9.3, 9.7], [1.95, 3.08], 7);
+    strip(c, "engine grille", "grille", -1, [8.92, 9.7], [0.36, 1.18], 0.012);
+    for (const u of [4.2, 7.3]) {
       c.d.roofItem(c.x(u + 0.4), c.x(u - 0.4), -0.4, 0.4, TOP - 0.06, TOP + 0.04, "body");
       c.d.fit("roof hatches", c.x(u), () => block(c.m(), "body", c.x(u + 0.4), c.x(u - 0.4), TOP - 0.06, TOP + 0.04, -0.4, 0.4));
     }
@@ -305,15 +305,15 @@ const FACES = { londonRed: faces(false), stagecoach: faces(true) };
 export function enviro400Shape(livery: Livery): WorldBusSpec {
   const stage = livery === "stagecoach";
   return {
-    kind: "double", length: 10.8, width: 2.55, height: TOP, floor: FLOOR, belt: 2.25, eave: EAVE, tumble: 0.04, roofEdge: 0.2,
+    kind: "double", length: 10.1, width: 2.55, height: TOP, floor: FLOOR, belt: 2.25, eave: EAVE, tumble: 0.04, roofEdge: 0.2,
     front: { from: 2.35, rake: 0.5, chamfer: [0.26, 0.2] }, rear: { from: 3.3, rake: 0.15, chamfer: [0.2, 0.2] },
-    axles: [{ at: 2.74 }, { at: 8.65, drive: true }], wheelRadius: 0.5,
+    axles: [{ at: 2.74 }, { at: 7.95, drive: true }], wheelRadius: 0.5,
     livery: LIVERY[livery],
-    paint: stage ? [[-1, 12, FLOOR, 0.8, "blue"], [-1, 2.3, EAVE, TOP + 0.01, "sky"], [2.3, 3.3, EAVE, TOP + 0.01, "orange"], [9.9, 12, EAVE, TOP + 0.01, "red"], [-1, 0.5, 2.45, EAVE, "sky"], [10.36, 12, 0.66, EAVE, "red"]] : [],
+    paint: stage ? [[-1, 12, FLOOR, 0.8, "blue"], [-1, 2.3, EAVE, TOP + 0.01, "sky"], [2.3, 3.3, EAVE, TOP + 0.01, "orange"], [9.2, 12, EAVE, TOP + 0.01, "red"], [-1, 0.5, 2.45, EAVE, "sky"], [9.66, 12, 0.66, EAVE, "red"]] : [],
     pane: { glass: [LOW[0], LOW[1]] }, windows: [], pitch: 1.4,
     upper: { pane: { glass: [UP[0], UP[1]] }, windows: [], pitch: 1.4 },
     door: { bottom: 0.32, top: 2.21, leafMat: "band", surround: "band", panes: [[0.46, 2.13]], leaves: 2 },
-    doors: [[0.41, 1.77], [5.79, 7.02]],
+    doors: [[0.41, 1.77], [5.09, 6.32]],
     screen: { y0: 1.2, y1: 2.33, half: 1.06, sign: [2.45, 3.15], upper: [3.24, 4.1] }, lamps: { kind: "corner", y0: 0.7, y1: 0.95 },
     back: { window: [1.8, 2.85, 0.8], lamps: 0.8 },
     mirrors: "none", detail: true, displays: false, faces: FACES[livery], extras: details(stage),

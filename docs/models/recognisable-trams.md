@@ -68,7 +68,7 @@ central, where the real one stands about 0.35 m to its left; the name is on one 
 ## hong-kong-tram
 
 Car **120**, the old teak-windowed pattern, as in 2018-19 (`generator/hongKongTram.ts`), measured on two front quarters and two
-side views, scaled by the published 4.5 m height. Front: narrow and upright, bowed 0.2 m between sharp corner posts;
+side views, 9 x 2 x 4.5 m on a 2.6 m wheelbase as published. Front: narrow and upright, bowed 0.2 m between sharp corner posts;
 three windows on each deck, the upper middle one a two-light teak sash, the lower right one half height; a board between
 the decks with the amber blind, a green hood under it, one head lamp in the dash board, lamp clusters at its corners, the
 black fender and the wire tray; the white route box with louvred flanks and "120" on the roof. Side: seven bays and two
@@ -150,11 +150,11 @@ and its own rounder lamp units and curved white band are not drawn. Simplified: 
 
 `generator/tramEurotram.ts`, `test/face-eurotram-cobra.test.ts`; the seven-section cars of 1994 (1003, 1004) in CTS silver, white and green.
 
-- **Front and tail** (two cabs): one glass from the green lamp panel (foot 1.27 m) 2.3 m back into the roof, a thin light arch round it, the green desk seen through it; oval lamp units, a round lamp between them; the white rim (0.38-0.85 m) cut by a black slash at each corner.
-- **Side**: the sail-shaped cab window behind the arch, a camera pod behind its head; long sections of four tall rounded bays, the outer two one-leaf doors 1.7 m wide, between short sections of one bay; a dark gutter under the roof, the wheels behind the skirt.
+- **Front and tail** (two cabs): one glass from the green lamp panel (foot 1.13 m) 2.1 m back into the roof, a thin light arch round it, the green desk seen through it; oval lamp units, a round lamp between them; the white rim (0.35-0.76 m) cut by a black slash at each corner.
+- **Side**: the sail-shaped cab window behind the arch, a camera pod behind its head; long sections of four tall rounded bays, the outer two one-leaf doors 1.5 m wide, between short sections of one bay; a dark gutter under the roof, the wheels behind the skirt.
 - **Roof**: vents behind the glass, flat grilles, the pantograph at the back of the first long section.
 - **Measured** on 1004's side view (163 px/m of the model), 1005 and a head-on front, 1037, and a view from above.
-- **Differs**: the model keeps its 36.5 x 3.4 m (the real car: 33.1 x about 3.0 m); section lengths are read off perspective photographs; the CTS emblem, the turquoise door strips and the bellows' light middle ring are left out; the tail's red lamps are inferred.
+- **Differs**: the size is the published 33.1 x 2.4 x 3.0 m, but section lengths are read off perspective photographs; the CTS emblem, the turquoise door strips and the bellows' light middle ring are left out; the tail's red lamps are inferred.
 
 ## tatra-k2
 
@@ -222,4 +222,4 @@ and its own rounder lamp units and curved white band are not drawn. Simplified: 
 - **Tail**: the front's shape with red lamp units, an unlit display, no wipers, crest or mirror.
 - **Roof**: the pantograph on the first module, grey vents on all.
 - **Measured** on 3082 (96 px/m), 3030's left side (135 px/m) and its tail; 3002's right side.
-- **Differs**: the model keeps its 37 m (the real car: 36 m); the six single axles follow the class name (Be 5/6) and the doors' places, no photograph shows them; no VBZ logos, panel joints or yellow rail in the tail window.
+- **Differs**: the six single axles follow the class name (Be 5/6) and the doors' places, no photograph shows them; no VBZ logos, panel joints or yellow rail in the tail window.
