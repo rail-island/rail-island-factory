@@ -58,6 +58,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: W7917095-3354 stat Nymburk2010.jpg", url: "https://commons.wikimedia.org/wiki/File:W7917095-3354_stat_Nymburk2010.jpg" },
     { title: "Wikimedia Commons: \u010cSD Class Zagkks group 11", url: "https://commons.wikimedia.org/wiki/Category:%C4%8CSD_Class_Zagkks_group_11" },
   ],
+  "proc-vehicle-dr-vt1816": [
+    { title: "Wikipedia: DR-Baureihe VT 18.16", url: "https://de.wikipedia.org/wiki/DR-Baureihe_VT_18.16" },
+    { title: "Wikimedia Commons: DR Class VT 18.16", url: "https://commons.wikimedia.org/wiki/Category:DR_Class_VT_18.16" },
+  ],
   "proc-vehicle-eas-open-wagon": [
     { title: "Rail Cargo Group: Eanos 5376, 5377, 5380 fact sheet", url: "https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf" },
     { title: "Wikimedia Commons: Open railway wagons Eanos", url: "https://commons.wikimedia.org/wiki/Category:Open_railway_wagons_Eanos" },

@@ -74,7 +74,8 @@ describe("the DR VT 18.16", () => {
     const [a1, a2] = VT1816_AXLES.powerCar;
     expect(a2! - a1!).toBeCloseTo(4.0, 6);
     const top = Math.max(...nodes.filter((n) => n.id.startsWith("cockpit/shell")).map((n) => n.max![1]));
-    expect(top).toBeCloseTo(4.25, 2);
+    // the drawing's 4,200 mm; its 4,250 mm is the lamp on it
+    expect(top).toBeCloseTo(4.2, 2);
   });
 
   it("lays out the intermediate cars from the drawing and the type's entrances", () => {
