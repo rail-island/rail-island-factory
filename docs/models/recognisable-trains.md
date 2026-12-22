@@ -204,3 +204,51 @@ their cameras (`assets/vectron/SOURCES.md`) and the model compared with them fro
 
 Known differences: the lamps are plain discs, not reflectors behind a glass; the skylines and the promotion artwork are
 not drawn; the raised collector is the rear outer one, where the photographs raise various ones.
+
+## lner-a4
+
+Not redrawn yet.
+
+## lner-a3
+
+Not redrawn yet.
+
+## gwr-castle
+
+Not redrawn yet.
+
+## br-class-378
+
+Not redrawn yet.
+
+## cd-742
+
+Not redrawn yet.
+
+## db-dosto
+
+Not redrawn yet.
+
+## emd-f7
+
+Not redrawn yet.
+
+## iryo-s109
+
+Not redrawn yet.
+
+## br-hst
+
+Not redrawn yet.
+
+## br-ic225
+
+Not redrawn yet.
+
+## ice-1
+
+Not redrawn yet.
+
+## cr-crh380a
+
+Not redrawn yet.
