@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/sugarloafBondinho.ts`, `generator/ngongPingCabin.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/face-sugarloaf-bondinho.test.ts`, `test/worldFleet.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -22,7 +22,7 @@ cars).
 | `veh-titlis-rotair` | Titlis Rotair | 6.26 x 7.74 x 6.29 | carriage | 7.20 / 0.9296 | 0.45 / 0.0581 | 3,612 | 92 |
 | `veh-vanoise-express` | Vanoise Express | 9.26 x 10.15 x 4.72 | carriage | 9.60 / 0.9463 | 0.50 / 0.0493 | 4,108 | 100 |
 | `veh-roosevelt-island-tram` | Roosevelt Island Tramway | 6.86 x 7.95 x 3.92 | carriage, own drawing | 7.40 / 0.9314 | 0.48 / 0.0604 | 5,780 | 98 |
-| `veh-sugarloaf-bondinho` | Sugarloaf Cable Car | 5.46 x 7.14 x 3.42 | carriage | 6.60 / 0.9237 | 0.45 / 0.0630 | 3,584 | 84 |
+| `veh-sugarloaf-bondinho` | Sugarloaf Cable Car | 6.02 x 7.14 x 3.55 | carriage, own drawing | 6.60 / 0.9237 | 0.45 / 0.0630 | 7,506 | 100 |
 | `veh-medellin-metrocable` | Medellin Metrocable | 2.15 x 5.00 x 2.08 | grip | 4.35 / 0.8691 | 0.40 / 0.0799 | 1,132 | 80 |
 | `veh-ngong-ping-crystal` | Ngong Ping 360 Cabin | 1.93 x 5.45 x 1.95 | carriage (one track rope) | 4.90 / 0.8999 | 0.42 / 0.0771 | 6,136 | 93 |
 
@@ -119,6 +119,13 @@ Paz (solar panels, black panels), green and blue the Skyliner. Test: `test/face-
 Also drawn through `CabinSpec.own`. The **Roosevelt Island tram** (`generator/rooseveltTram.ts`, `test/rooseveltTram.test.ts`) is the 2010 Poma
 cabin: leaning ends, white lettering across the door leaves, grey ends with louvres, two A-frames with
 ladders, and two curved arms joining a carriage split over track ropes 3.6 m apart.
+
+### The Sugarloaf cable car
+
+Drawn through `CabinSpec.own` by `generator/sugarloafBondinho.ts` (`test/face-sugarloaf-bondinho.test.ts`): bulging
+glazed ends with an open vent, separate panes between bowed posts, a white hull and roof rail, two black A-frames whose
+four legs stand on the roof's edges, railed platforms, eight red wheels a track rope (the ropes 0.34 m apart) and six
+guide wheels under the floor. The photographs hang those 0.3 m deeper than the 0.45 m sill leaves room for.
 
 ## Ngong Ping 360
 

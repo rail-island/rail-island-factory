@@ -18,6 +18,7 @@ import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
 // the CabriO and the Ngong Ping cabin are built by their own modules; their specs state datums and ropes
 import { cabrioSpec, stanserhornCabrio, stanserhornCabrioLod } from "./stanserhornCabrio.ts";
 import { rooseveltTramSpec } from "./rooseveltTram.ts";
+import { sugarloafBondinhoSpec } from "./sugarloafBondinho.ts";
 import { buildNgongPingCabin, buildNgongPingCabinLod } from "./ngongPingCabin.ts";
 
 const paint = (color: string, metallic = 0.25, roughness = 0.35): MaterialSpec => ({ color, metallic, roughness });
@@ -146,18 +147,8 @@ export function vanoiseSpec(): CabinSpec {
 /** The Roosevelt Island Tramway's 2010 Poma cabins, New York: red, 110 passengers (rooseveltTram.ts). */
 export function rooseveltSpec(): CabinSpec { return rooseveltTramSpec(); }
 
-/** The Sugarloaf cable car (bondinho), Rio de Janeiro: the current glass cabins for 65, dark grey under a pale roof. */
-export function sugarloafSpec(): CabinSpec {
-  return {
-    hx: 2.7, hz: 1.65, corner: 1.4, sill: 0.45,
-    stations: stations({ decks: [[0.75, 2.7]], roof: 3.0, lean: 0.12, dome: 0.5, body: "body", roofMat: "roof", stripes: [[0.3, 0.45, "rubber"]] }),
-    glass: { y0: 0.75, y1: 2.7 },
-    posts: { xs: [-0.9, 0.9], zs: [0], mat: "frame" },
-    doors: { x: [[-0.7, 0.7]], y1: 2.5, mat: "frame", both: true },
-    hanger: { kind: "carriage", rope: 6.6, track: 0.45, length: 3.4, sheaves: 8, arm: { w: 1.0, d: 0.4, top: 0.45 }, yoke: { hx: 1.1, hz: 0.5, h: 0.3 } },
-    palette: { body: paint("#3b3f44", 0.35, 0.35), roof: paint("#d3d6d8") },
-  };
-}
+/** The Sugarloaf cable car (bondinho), Rio de Janeiro: the glass cabins of 2008 for 65 (sugarloafBondinho.ts). */
+export function sugarloafSpec(): CabinSpec { return sugarloafBondinhoSpec(); }
 
 /** A Medellin Metrocable gondola: a ten-place Poma cabin of Line K, Metro de Medellin's green on white. */
 export function metrocableSpec(): CabinSpec {
