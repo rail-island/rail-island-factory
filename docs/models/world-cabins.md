@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `generator/peak2PeakCabin.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `generator/peak2PeakCabin.ts`, `generator/pomaFunitel.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`, `test/face-poma-funitel.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -16,7 +16,7 @@ cars).
 | id | title | size x * y * z (m) | hanger | rope y / ropeFrac | sill y / boardFrac | triangles | LOD |
 |---|---|---|---|---|---|---|---|
 | `veh-doppelmayr-omega` | Doppelmayr Omega IV | 2.29 x 4.87 x 2.25 | grip (its own) | 4.45 / 0.9147 | 0.40 / 0.0822 | 4,982 | 98 |
-| `veh-poma-funitel` | Funitel Cabin | 3.10 x 4.20 x 3.63 | funitel | 3.55 / 0.8442 | 0.42 / 0.0999 | 2,168 | 94 |
+| `veh-poma-funitel` | Funitel Cabin | 3.08 x 4.20 x 3.35 | funitel, own drawing | 3.55 / 0.8442 | 0.42 / 0.0999 | 4,376 | 98 |
 | `veh-peak-2-peak` | Peak 2 Peak Cabin | 3.25 x 5.95 x 2.85 | carriage, own drawing | 5.40 / 0.9083 | 0.42 / 0.0706 | 7,968 | 98 |
 | `veh-stanserhorn-cabrio` | Stanserhorn Cabrio | 8.45 x 5.10 x 4.98 | side (own module) | 3.45 / 0.6765 | 0.45 / 0.0882 | 7,965 | 88 |
 | `veh-titlis-rotair` | Titlis Rotair | 6.26 x 7.74 x 6.29 | carriage | 7.20 / 0.9296 | 0.45 / 0.0581 | 3,612 | 92 |
@@ -127,6 +127,13 @@ rims, dark glass with black joints, vent flaps, horned corner bumpers, the logo 
 +z only with the guide rail under them; two holed trusses on rubber mounts, and a beam across the roof that curves up into the
 arm on the door side, hung from a pin outside the eight sheaves. Proportions come from six photographs' cameras solved together;
 the game's rope and sill leave the cabin 2.2 m high and its hanger 5 % short. The `glassFloor` cabin is the photographed silver one.
+
+### The Grand Fond funitel
+
+Also drawn through `CabinSpec.own`: `generator/pomaFunitel.ts` (`test/face-poma-funitel.test.ts`), Poma's first funitel,
+Val Thorens 2001. One pane an end over a slatted black band between blue corner bumpers, the lettering on a tall white
+panel, doors on the platform side only, a window on the other; two pierced legs flaring into feet as long as the roof,
+the beam across them, and on each rope two grips with levers leaning in to the wheels.
 
 ## Ngong Ping 360
 

@@ -1460,6 +1460,7 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Funitel 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Funitel_1.jpg" },
     { title: "Wikimedia Commons: Squaw Valley Funitel Olympic Valley.jpg", url: "https://commons.wikimedia.org/wiki/File:Squaw_Valley_Funitel_Olympic_Valley.jpg" },
     { title: "Wikimedia Commons: Funitel Fond.JPG", url: "https://commons.wikimedia.org/wiki/File:Funitel_Fond.JPG" },
+    { title: "Flickr: Grand Fond Funitel, Val Thorens", url: "https://www.flickr.com/photos/msquirrell/8461804718/" },
   ],
   "proc-vehicle-porto-eurotram": [
     { title: "Wikipedia: Porto Metro", url: "https://en.wikipedia.org/wiki/Porto_Metro" },

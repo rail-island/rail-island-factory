@@ -19,6 +19,7 @@ import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
 import { cabrioSpec, stanserhornCabrio, stanserhornCabrioLod } from "./stanserhornCabrio.ts";
 import { rooseveltTramSpec } from "./rooseveltTram.ts";
 import { peak2PeakCabinSpec } from "./peak2PeakCabin.ts";
+import { pomaFunitelSpec } from "./pomaFunitel.ts";
 import { buildNgongPingCabin, buildNgongPingCabinLod } from "./ngongPingCabin.ts";
 
 const paint = (color: string, metallic = 0.25, roughness = 0.35): MaterialSpec => ({ color, metallic, roughness });
@@ -83,18 +84,8 @@ export function omegaSpec(params?: ParamValues): CabinSpec {
   };
 }
 
-/** A Poma funitel cabin of the Val Thorens kind: 24 places, hung between two haul ropes 3.2 m apart. */
-export function funitelSpec(): CabinSpec {
-  return {
-    hx: 1.35, hz: 1.6, corner: 0.45, sill: 0.42,
-    stations: stations({ decks: [[0.95, 2.25]], roof: 2.55, lean: 0.06, dome: 0.3, body: "body", stripes: [[0.3, 0.42, "rubber"], [0.62, 0.8, "stripe"]] }),
-    glass: { y0: 0.95, y1: 2.25 },
-    posts: { xs: [-0.7, 0, 0.7], zs: [-0.8, 0, 0.8], mat: "body" },
-    doors: { x: [[-0.75, 0.75]], y1: 2.18, mat: "frame", both: true },
-    hanger: { kind: "funitel", rope: 3.55, gap: 3.2, gripX: 0.8 },
-    palette: { body: paint("#e8eaeb"), stripe: paint("#7a7f86") },
-  };
-}
+/** Poma's funitel of the Grand Fond, Val Thorens: 33 places, hung between two haul ropes 3.2 m apart (pomaFunitel.ts). */
+export function funitelSpec(): CabinSpec { return pomaFunitelSpec(); }
 
 export const GLASS_FLOOR_PARAMS: readonly ParamSpec[] = [{
   name: "variant", title: "Variant", default: "standard",
