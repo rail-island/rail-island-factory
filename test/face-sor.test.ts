@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { DESIGNS, toGlb } from "../generator/generate";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
+import { cn12Spec, WORLD_BUS_SPECS_2 } from "../generator/worldBuses2";
 import { insideSeen, type Tri, type V3 } from "./collision";
 
 const load = (id: string, params: Record<string, string>) => {
@@ -31,6 +32,14 @@ describe("SOR faces", () => {
     expect(roof(cn.nose - 5.5, cn.nose - 3.5)).toBeLessThan(2.95);
     const sill = (x0: number, x1: number) => low(cn.at("glass").filter((p) => p[2] < -1.2 && p[0] >= x0 && p[0] <= x1));
     expect(sill(cn.nose - 11, cn.nose - 8)).toBeGreaterThan(sill(cn.nose - 5.5, cn.nose - 3) + 0.08);
+  });
+
+  it("states the published power, weight and wheelbase", () => {
+    const game = (id: string) => WORLD_BUS_SPECS_2.find((d) => d.id === id)!.game;
+    expect(game("veh-sor-cn12")).toMatchObject({ weight: 9.7, power: 194 });
+    expect(game("veh-sor-ns")).toMatchObject({ power: 210, variants: expect.arrayContaining([expect.objectContaining({ params: { fuel: "cng" }, power: 213 })]) });
+    const [front, rear] = cn12Spec().axles;
+    expect(rear!.at - front!.at).toBeCloseTo(6.18, 3);
   });
 
   it("rakes the CN 12's windscreen, not the NS's", () => {
