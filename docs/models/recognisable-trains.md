@@ -251,4 +251,22 @@ Not redrawn yet.
 
 ## cr-crh380a
 
-Not redrawn yet.
+`generator/cnCrh380aNose.ts` and `cnCrh380a.ts`; cameras fitted to seven photographs together (2849, 2785, 2670, an
+unnumbered set, 6068L, a viaduct side view, the Expo mock-up for the nose alone), agreeing to about 5 cm. d is behind the tip.
+
+- **Front**: a full bullet, the blunt coupler cover 1.6 by 1.05 m parted by a flush oval seam 0.6 m back and a split
+  line; the top 1.65 m high at 0.9 m, 2.5 m at 3.8 m, the roof at 10.4 m; 1.3 m half width at 3.1 m.
+- **Canopy**: a dark oval 3.8 m long and 2.1 m wide on top of the nose (d 3.7 - 7.5), closed at both ends, 2.5 m high at
+  its foot: a windscreen 1.7 m wide, a pillar, a small side window; the wipers from one pivot at the foot's middle.
+- **Lamps**: almond covers from d 2.55, 0.46 m off the centre line, out to d 4.9 on the flank, dark dotted outer end.
+- **Paint**: a silver-grey field from cover to roof, running on as a strip along the roof; its edge falls down the flank
+  between white sides; the train's name in three characters ahead of the lamps, the number at d 8.6.
+- **Side**: the window band (1.9 - 2.69 m) ends in a point at d 4.7, three windows in it ahead of the door; one unbroken
+  blue stripe (1.64 - 1.765 m) curves down to its own point at d 3.2; the CRH mark with its four-feather bird behind
+  the door; doors with a narrow round-ended window reaching over the band.
+- **Skirts**: an apron from d 0.8 to 0.17 m over the rail, hollow under the cover; deep grey skirts (0.28 - 0.78 m) with
+  louvres; over each bogie only their lower half is open.
+- **Roof and joints**: 4.8 m raked fairings either side of the pantograph with drain slots, red insulators between them;
+  pale bellows closing the whole section between the cars.
+- **Differs**: drawn 3.26 m wide (3.38 m real, the gauge); small lettering left out; doors with square corners; the
+  skirts' foot and the roof gear's places known to about 0.1 m; the lamps' insides simplified.

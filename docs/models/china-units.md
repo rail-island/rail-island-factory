@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/crh5aNose.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -75,39 +75,32 @@ published figures; heights over the rail, d behind the nose's tip.
 
 ## The CRH380A's body
 
-`generator/cnCrh380a.ts`, measured on the photographs in `assets/cr-crh380a/` (SOURCES.md) and set
-to the published figures: a 26.5 m end car with the 12.0 m nose, 25.0 m intermediate cars, 3.7 m high,
-the 3.38 m body drawn 3.26 m wide; 17.5 m bogie centres, 2.5 m wheelbase, 860 mm wheels, the end car's
-leading bogie 5.35 m behind the tip.
+`generator/cnCrh380a.ts` (the cars) and `generator/cnCrh380aNose.ts` (the nose), measured on the
+photographs in `assets/cr-crh380a/` (SOURCES.md) with their cameras fitted together, and set to the
+published figures: a 26.5 m end car, 25.0 m intermediate cars, 3.7 m high, the 3.38 m body drawn 3.26 m
+wide; 17.5 m bogie centres, 2.5 m wheelbase, 860 mm wheels. What it shows, with the measurements, is in
+[recognisable-trains.md](recognisable-trains.md) ("cr-crh380a"); this section is the construction.
 
-- **The nose** is a cab face (seriesCab.ts) whose depth is a solid of the module's own (`a380Depth`):
-  each section a superellipse round its widest height, its half width, top, bottom and powers smooth
-  (monotone cubic) tables of d, drawn into the body's own section over the last 4 m. The tip is a
-  rounded bullet, white like the nose and one surface with it (1.9 m wide at 1.4 m back): its top
-  and bottom a quarter ellipse over the first 3 m (centre 1.08 m, the top plus a steady 0.18 m/m
-  rise), so the top, bottom and width only flatten going back, no neck or knob behind the tip. The
-  coupler cover is only a thin grey seam 1 m behind the tip, flush with the surface. The nose then
-  rises in a long line (2.0 m 3 m back, 2.5 m at 6 m, the roof's 3.7 m at the join).
-  test/cnCrh380aNose.test.ts holds the tip to this (it was once a grey ball on a tube). The lower flank is narrow below 0.95 m
-  over the leading bogie and flares to the skirt behind it, so the bogie shows under the nose.
-- **The canopy** stands out of the nose's top from 4.2 m behind the tip, 1.7 - 1.9 m wide, its crown
-  3.26 m at 7.3 m and merging into the roof at the join. Its glazing is one dark wrap-around outline
-  under the white hood: the windscreen (one wide pane, a single wiper) and the side windows, cut to the
-  canopy's own walls where they rise from the nose. The almond headlights (light grey covers in a grey
-  rim) lie low on the nose beside the canopy's foot.
-- **The livery** (unit 2670): white, the dark window band 1.97 - 2.95 m holding the windows, the blue
-  stripe 1.72 - 1.85 m under a white gap, a light grey skirt. On the end car the band's foot rises
-  toward the nose and ends in a rounded point 9.7 m behind the tip; the stripe rises with it to a crest
-  9.3 m back and sweeps down the flank to a point 6 m behind the tip. White doors carry the stripe only.
-- **Windows and doors**: one window a seat row (0.8 m on a 1.04 m pitch). The end car has its door
-  only at the front, 14.0 m behind the tip, two sightseeing windows in the band's point ahead of it with
-  the "CRH" mark, and ten windows behind it; the intermediate car has one door, at its rear end, and
-  21 windows.
+- **The nose** is a skin of its own from the tip to the join 10.38 m behind it, drawn as the `fittings`
+  of a cab face that is itself left open (a flat plane at the join, all `NOSE_HOLE`). Each ring is a
+  superellipse round its widest height, its half width, top, bottom and powers smooth (monotone cubic)
+  tables of d, drawn into the body's own section over its rear half (its lower edge already over the
+  bogie). The module's d is the scale the photographs were measured on; the tip lies at d = `TIP`.
+  The paint is a list of layers (silver field, band, panes, stripe, canopy, lamps), each between two edges
+  on every ring, cut exactly into the one skin, so nothing lies on it but the lettering, the seam, the
+  wipers and two small vents. `test/cnCrh380aNose.test.ts` holds the tip to one convex curve (it was
+  once a grey ball on a tube).
+- **Skirts.** An apron under the bullet, its front hollow; the body's skirt from the leading bogie's
+  opening on. `valance` draws the skirts' upper half over every bogie, its ends slanting down to the
+  foot. The bogies' springs reach the belly (`bolster`), not the skirt's low foot.
+- **The livery** (unit 2670) and layout: the end car's one door 13.0 m behind the tip, three windows ahead
+  of it, the CRH mark and four windows behind it; the intermediate car a door by each end and nine
+  windows 1.25 m wide at 1.9 m. The roof is silver with white shoulders. 6068L and the Expo mock-up
+  carry the mark ahead of the door.
 - **Pantographs**: single arms on cars 4 and 6 of eight (in shorter trains the third car from the end
-  and the one two ahead of it), only the rear one raised; each stands between four raked side shields
-  on the roof's edges.
-- **Distant model**: the nose from five rows (the rounded tip, rising top, canopy) with the windscreen
-  as glass; its tip reaches the skirt 1.05 m back, as the full model's does.
+  and the one two ahead of it), only the rear one raised, over the bogie by the car's rear end.
+- **Distant model**: the nose from six rows (the blunt tip, the bonnet, the canopy, the roof) with the
+  windscreen as glass, the skirt its own band.
 
 ## The CRH2A's body
 

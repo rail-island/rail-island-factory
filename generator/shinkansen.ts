@@ -167,6 +167,8 @@ export interface ShinkansenSeries {
   bogieCentres: number;
   wheelR: number;
   wheelbase: number;
+  /** The height the bogies' air springs reach up to (default the skirt's bottom, B): the belly over the bogie where the skirt hangs lower than the bogie frame's top. */
+  bolster?: number;
   liveries: Record<string, ShinkansenLivery>;
   /** Per car, for the game: weight (t), power (kW) of a motor car, the top speed, seats. */
   weight: { end: number; middle: number };
@@ -615,7 +617,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       axles, wheelR, frameHalf: power ? reach - 0.1 : s.wheelbase > 0 ? s.wheelbase / 2 + s.wheelR + 0.15 : s.wheelR + 0.45,
       // a single axle's horn guides reach up into the body over the skirt's cut (no gap under it), on leaf springs
       frameTop: s.wheelbase > 0 ? wheelR + 0.4 : s.A + 0.03, frameBottom: wheelR + 0.08,
-      frameZ: [0.92, 1.04], primary: s.wheelbase > 0 ? "coil" : "leaf", secondary: [-0.42, 0.42], secondaryZ: 1.1, bolster: s.B,
+      frameZ: [0.92, 1.04], primary: s.wheelbase > 0 ? "coil" : "leaf", secondary: [-0.42, 0.42], secondaryZ: 1.1, bolster: s.bolster ?? s.B,
     },
     coupler: s.endCoupler === "buffers" ? "buffers" : "centre", couplerY: couplerOf(s), ...(s.bufferBeam === false ? { bufferBeam: false } : {}), ...(s.bufferHeadShape ? { bufferHeadShape: s.bufferHeadShape } : {}),
     gap: [end ? frontGap(s, true) : GAP, twoCabs(s) ? frontGap(s, true) : GAP],

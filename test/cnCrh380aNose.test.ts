@@ -1,7 +1,8 @@
 // The CRH380A's nose tip (generator/cnCrh380a.ts, docs/models/china-units.md "The CRH380A's body").
 // A regression test: the tip was once a light grey bullet coupler cover with a dark seam ring 1 m
 // behind it, its section narrowing again behind the ball (a neck), so it read as a knob poking out of
-// the nose. The real tip is white, one smooth surface with the long nose, the cover only a flush seam.
+// the nose. The real cover is one smooth surface with the long nose, parted from it only by a flush seam,
+// and silver-grey like the whole field from the tip to the windscreen (it was once drawn white).
 import { describe, expect, it } from "vitest";
 import { designGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
@@ -28,7 +29,7 @@ function cut(tris: Tri[], X: number): { top: number; bot: number; hw: number } {
 }
 
 describe("the CRH380A's nose tip", () => {
-  const tris = readTriangles(designGlb(ID, { unit: "endCar" }));
+  const tris = readTriangles(designGlb(ID, { unit: "endCar" })).filter((t) => t.material === "silver" || t.material === "white" || t.material === "seam"); // the skin, without the skirt under it and the lettering on it
   const tipX = Math.max(...tris.flatMap((t) => t.p.map((p) => p[0])));
   // d behind the tip over the first 3 m, every 0.25 m
   const ds = Array.from({ length: 12 }, (_, i) => 0.25 + 0.25 * i);
@@ -42,10 +43,10 @@ describe("the CRH380A's nose tip", () => {
   });
 
   it("is one convex curve in the side view and the plan: no neck behind the tip", () => {
-    // the slopes of the top line, the height and the half width only flatten going back (a ball
-    // on a tube flattens and then steepens again behind it)
+    // the slopes of the top line and the half width only flatten going back (a ball on a tube
+    // flattens and then steepens again behind it); the underside rises into the skirt's top
     const lines: Array<[string, (c: { top: number; bot: number; hw: number }) => number]> = [
-      ["top", (c) => c.top], ["height", (c) => c.top - c.bot], ["half width", (c) => c.hw],
+      ["top", (c) => c.top], ["half width", (c) => c.hw],
     ];
     for (const [name, f] of lines) {
       const slope = ds.slice(1).map((_, i) => (f(cuts[i + 1]!) - f(cuts[i]!)) / 0.25);
@@ -53,11 +54,10 @@ describe("the CRH380A's nose tip", () => {
     }
   });
 
-  it("is painted the body's white at the tip, not a grey cover", () => {
-    const body = tris.filter((t) => t.material === "white")[0]!.color;
-    const tip = tris.filter((t) => t.p.some((p) => p[0] > tipX - 0.3) && !t.interior);
+  it("is silver like the field behind it, not white and not a cover in a paint of its own", () => {
+    const tip = tris.filter((t) => t.p.some((p) => p[0] > tipX - 0.3 && p[1] > 0.45) && !t.interior);
     expect(tip.length).toBeGreaterThan(0);
-    for (const t of tip) expect(t.material, "tip material").toBe("white");
-    expect(body[0]).toBeGreaterThan(0.8);
+    for (const t of tip) expect(["silver", "seam"], "tip material").toContain(t.material);
+    expect(tip.filter((t) => t.material === "silver").length).toBeGreaterThan(100);
   });
 });
