@@ -178,7 +178,7 @@ const LIVERIES: Record<DuplexLivery, Livery> = {
 const PALETTE: Record<string, MaterialSpec> = {
   glass: { ...c("#26303a", 0.12, 0.2), glass: true },
   cabGlass: { ...c("#223040", 0.1, 0.25), glass: true },
-  lampGlass: c("#7c838b", 0.12, 0.2),
+  lampCover: c("#7c838b", 0.12, 0.2),
   screenDark: c("#191c20", 0.35),
   rubber: c("#1c1c1e", 0.9),
   seam: c("#3a3d42", 0.8),

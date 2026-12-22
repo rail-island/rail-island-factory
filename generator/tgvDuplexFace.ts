@@ -122,8 +122,8 @@ function noseLayers(p: NosePaint): NoseLayer[] {
   face(p.sill === "plate" ? p.canopy!.mat : "louvre", "windscreen sill", [[-0.98, 2.345], [0.98, 2.345], [0.91, 2.5], [-0.91, 2.5]]);
   face("cabGlass", "windscreen glass", GLASS);
   face("screenDark", "roof lamp frame", [[-0.24, 3.4], [0.24, 3.4], [0.2, 3.6], [-0.2, 3.6]]);
-  face("lampGlass", "right lamp glass", LAMP);
-  face("lampGlass", "left lamp glass", LAMP.map(([x, y]): Pt => [-x, y]));
+  face("lampCover", "right lamp glass", LAMP);
+  face("lampCover", "left lamp glass", LAMP.map(([x, y]): Pt => [-x, y]));
   face("grille", "lamp grille", [[GRILLE[0], GRILLE[2]], [GRILLE[1], GRILLE[2]], [GRILLE[1], GRILLE[3]], [GRILLE[0], GRILLE[3]]]);
   flank("rubber", "cab side window frame", swell(SIDE_WINDOW, 0.05));
   flank("cabGlass", "cab side window", SIDE_WINDOW);

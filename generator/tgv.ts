@@ -192,9 +192,9 @@ const PALETTE: Record<string, MaterialSpec> = {
   grille: { color: "#2e3134", roughness: 0.7 },
   grilleFrame: { color: "#5b6066", roughness: 0.6 },
   wiper: { color: "#17181a", roughness: 0.7 },
-  lampGlass: { color: "#474c50", metallic: 0.2, roughness: 0.15 },
+  lampCover: { color: "#474c50", metallic: 0.2, roughness: 0.15 },
   lampRim: { color: "#aeb1b3", metallic: 0.4, roughness: 0.35 },
-  roofGlass: { color: "#c9cdc6", metallic: 0.1, roughness: 0.2 },
+  roofLens: { color: "#c9cdc6", metallic: 0.1, roughness: 0.2 },
   lampWhite: { color: "#f3f5f6", roughness: 0.2, lamp: { role: "head" } },
   lampRed: { color: "#c8202c", roughness: 0.3, lamp: { role: "tail" } },
   pantograph: { color: "#5a5d63", metallic: 0.2, roughness: 0.6 },
@@ -296,7 +296,7 @@ function powerCar(L: Livery, c = new Coach({ ...PALETTE, ...L.palette }, TGV_POW
       const [a, b] = pse ? [5.4, 5.85] : [4.25, 4.62];
       const quad = (mat: string, d0: number, d1: number, z: number, o: number) => m.facets(mat, [at(d0, -z, o), at(d0, z, o), at(d1, z * 0.94, o), at(d0, -z, o), at(d1, z * 0.94, o), at(d1, -z * 0.94, o)], [0.3, 1, 0]);
       quad("grilleFrame", a - 0.04, b + 0.04, 0.5, 0.006);
-      quad("roofGlass", a, b, 0.44, 0.012);
+      quad("roofLens", a, b, 0.44, 0.012);
     });
   });
   m.scope("running gear", () => {

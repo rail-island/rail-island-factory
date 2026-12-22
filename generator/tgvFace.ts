@@ -115,7 +115,7 @@ function nose(paint: TgvPaint): BusFace {
       roofFrom: pse ? 3.37 : N.sill,
       panes: [],
       fields: [
-        ...mirrored("lampFrame", lampPanel(0.028)), ...mirrored("lampGlass", lampPanel(0)),
+        ...mirrored("lampFrame", lampPanel(0.028)), ...mirrored("lampCover", lampPanel(0)),
         ...mirrored("screenFrame", pane(0.035)), ...mirrored("cabGlass", pane(0)),
       ],
       layers: [glassC, waist],

@@ -58,7 +58,7 @@ describe("the CD 380's sides and roof", () => {
   });
 
   it("raises the row of five roof lights over the others, turned about from side to side", () => {
-    const lights = tris.filter((t) => t.material === "roofGlass").flatMap((t) => t.p);
+    const lights = tris.filter((t) => t.material === "roofGloss").flatMap((t) => t.p);
     const mean = (s: number) => { const x = lights.filter((q) => q[2] * s > 0 && q[1] > 4.35).map((q) => q[0]); return (Math.min(...x) + Math.max(...x)) / 2; };
     expect(mean(-1)).toBeGreaterThan(0.4);
     expect(mean(1)).toBeCloseTo(-mean(-1), 3);

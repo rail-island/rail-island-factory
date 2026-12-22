@@ -53,7 +53,7 @@ describe("the TGV Duplex's nose", () => {
   });
 
   it("sets the lamps flush in slanting glasses either side of the grille, well under the windscreen", () => {
-    const glass = triBounds(of(nose, "lampGlass"));
+    const glass = triBounds(of(nose, "lampCover"));
     const grille = triBounds(of(nose, "grille"));
     const screen = triBounds(of(nose, "screenDark", (q) => q[1]! < 3.3));
     expect(glass.max[2]).toBeCloseTo(0.94, 1);

@@ -541,7 +541,7 @@ function shoulders(m: MeshBuilder, l: Cd380Livery): void {
               const len = Math.hypot(z1 - z0, y1 - y0), nz = (y1 - y0) / len, ny = (z0 - z1) / len;
               const t0 = k === 1 ? 0.26 : -0.004, t1 = k === out.length - 1 ? (f.tall ? 0.9 : 0.86) : 1.004;
               const P = (x: number, t: number): Vec3 => [x, y0 + (y1 - y0) * t + ny * 0.008, sd * (z0 + (z1 - z0) * t + nz * 0.008)];
-              m.slab(f.hatch ? "hatch" : "roofGlass", [P(x0, t0), P(x1, t0), P(x1, t1), P(x0, t1)], [0, -ny * 0.03, -sd * nz * 0.03]);
+              m.slab(f.hatch ? "hatch" : "roofGloss", [P(x0, t0), P(x1, t0), P(x1, t1), P(x0, t1)], [0, -ny * 0.03, -sd * nz * 0.03]);
             }
           }
         }));
@@ -644,7 +644,7 @@ function underframe(m: MeshBuilder): void {
 // --- the whole ---------------------------------------------------------------------------------
 
 const PALETTE: Record<string, MaterialSpec> = {
-  groove: c("#4a4e52", 0.7), rim: c("#a7acae", 0.4), hatch: c("#a3a49c", 0.6), handleWell: c("#5f656a", 0.7), roofGlass: { color: "#2f3944", metallic: 0.3, roughness: 0.2 }, roofTop: c("#4e5357", 0.8),
+  groove: c("#4a4e52", 0.7), rim: c("#a7acae", 0.4), hatch: c("#a3a49c", 0.6), handleWell: c("#5f656a", 0.7), roofGloss: { color: "#2f3944", metallic: 0.3, roughness: 0.2 }, roofTop: c("#4e5357", 0.8),
   tailLamp: { color: "#9e1b1b", roughness: 0.3, lamp: { role: "tail" } }, lampFrame: c("#dadddf", 0.35), lampDark: { color: "#30363c", metallic: 0.3, roughness: 0.2 },
   bogie: c("#2c2d30", 0.8), steel: c("#5a5e62", 0.5), spring: c("#323436", 0.7), coilSpring: c("#26282b", 0.55), wheel: c("#36383b", 0.6), bufferPlate: c("#565a5e", 0.75),
   black: c("#1e1f21", 0.7), recess: c("#191a1c", 0.85), skirtGrey: c("#3b3e42", 0.7), screen: { color: "#4a5966", metallic: 0.4, roughness: 0.1 }, railSilver: c("#d2d5d7", 0.35),
@@ -698,7 +698,7 @@ function lodSpec(l: Cd380Livery): LocoSpec {
     bogies: [-BOGIE.x, BOGIE.x].map((xc) => ({ xc, axles: [-BOGIE.hb, BOGIE.hb], wheelR: BOGIE.r, frameTop: 0.95 })),
     sideItems: [{ kind: "window", name: "door window", x: [6.25, 6.6], y: DOOR.win.y, mirror: true }],
     endItems: [{ kind: "window", name: "windscreen", z: [-1.0, 1.0], y: [SCREEN.foot + 0.03, SCREEN.head - 0.1] }],
-    roofItems: [{ name: "roof deck", x: [-5.46, 5.46], w: [1.12, 0.95], y: [4.1, 4.36], mat: l.shoulder === "roofGrey" ? "roofGrey" : "roofGlass" }],
+    roofItems: [{ name: "roof deck", x: [-5.46, 5.46], w: [1.12, 0.95], y: [4.1, 4.36], mat: l.shoulder === "roofGrey" ? "roofGrey" : "roofGloss" }],
     number: l.number,
   };
 }
