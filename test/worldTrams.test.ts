@@ -26,8 +26,8 @@ const span = (ts: readonly Tri[], axis: number): [number, number] => {
 };
 
 describe("the world trams", () => {
-  it("are the list's 99 designs (the horse tram moved to the animal-drawn trams) in the catalog's trams, each with its OpenTTD entry", () => {
-    expect(WORLD_TRAM_SPECS).toHaveLength(99);
+  it("are the list's 99 designs (the horse tram moved to the animal-drawn trams) and the Porto Eurotram in the catalog's trams, each with its OpenTTD entry", () => {
+    expect(WORLD_TRAM_SPECS).toHaveLength(100);
     for (const t of WORLD_TRAM_SPECS) {
       const id = proceduralId(t.id);
       const d = DESIGNS.get(id);
@@ -127,6 +127,24 @@ describe("the world trams", () => {
       const tree = JSON.stringify(t.build().sourceTree(t.id, t.id));
       if (s.nose!.mirrors) expect(tree, t.id).toContain("mirrors");
       if (s.nose!.panes) expect(tree, t.id).toContain("pane 1");
+    }
+  });
+
+  it("sweeps the Porto Eurotram's yellow round the raked side window at both cabs, and shows its display at both ends", () => {
+    const t = WORLD_TRAM_SPECS.find((x) => x.id === "veh-porto-eurotram")!;
+    const { json, bin } = parseGlb(t.build().toGlb(t.id));
+    const ts = collectTriangles(json, bin);
+    const L = tramLength(t.spec());
+    expect(L).toBeCloseTo(35, 6);
+    for (const e of [1, -1]) {
+      // yellow beside the windscreen, between the belt and the cornice, on both sides
+      for (const sd of [1, -1])
+        expect(ts.some((f) => f.material === "body" && f.p.every((q) => e * q[0]! > L / 2 - 1.4 && sd * q[2]! > 0.9 && q[1]! > 1.5 && q[1]! < 2.6)), `${e} ${sd}`).toBe(true);
+      // the lit text stands ahead of its display pane (rearNormal: not sunk behind it at the rear)
+      const front = (mat: string) => Math.max(...ts.filter((f) => f.material === mat).flatMap((f) => f.p.map((q) => e * q[0]!)));
+      expect(front("ledGreen"), String(e)).toBeGreaterThan(L / 2 - 2.2);
+      const mid = (mat: string) => { const q = ts.filter((f) => f.material === mat && e * f.p[0]![0]! > 0).flatMap((f) => f.p); return q.reduce((a, b) => a + e * b[0]! + b[1]! * 0.65, 0) / q.length; };
+      expect(mid("ledGreen"), String(e)).toBeGreaterThan(mid("display"));
     }
   });
 

@@ -21,7 +21,7 @@ const LIST_ORDER = [
   "toronto-clrv", "toronto-flexity", "birney-safety-car", "new-orleans-perley-thomas", "boston-type-8", "siemens-s70", "kinki-sharyo-lrv", "brookville-liberty", "philadelphia-kawasaki", "rio-bonde",
   "buenos-aires-premetro", "hong-kong-tram", "hiroshima-green-mover", "toei-9000", "toyama-portram", "tokyu-300", "kolkata-tram", "dalian-tram", "foshan-hydrogen", "alexandria-double-deck",
   "addis-ababa-lrt", "melbourne-w-class", "melbourne-b-class", "melbourne-e-class", "glenelg-h-class", "sydney-r-class", "christchurch-boon", "steam-tram", "cable-car-dunedin",
-  "istanbul-nostalgic", "trieste-opicina", "budapest-ganz-uv", "wroclaw-skoda-16t", "strasbourg-eurotram", "montpellier-citadis", "gmunden-vario", "sarajevo-k2yu", "turin-2800", "dubai-citadis",
+  "istanbul-nostalgic", "trieste-opicina", "budapest-ganz-uv", "wroclaw-skoda-16t", "strasbourg-eurotram", "montpellier-citadis", "gmunden-vario", "sarajevo-k2yu", "turin-2800", "dubai-citadis", "porto-eurotram",
 ].map((n) => `veh-${n}`);
 
 /** Every world tram, in the list's order (docs/specs/2026-11-05-world-vehicle-fleet-list.md). */

@@ -1426,6 +1426,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Squaw Valley Funitel Olympic Valley.jpg", url: "https://commons.wikimedia.org/wiki/File:Squaw_Valley_Funitel_Olympic_Valley.jpg" },
     { title: "Wikimedia Commons: Funitel Fond.JPG", url: "https://commons.wikimedia.org/wiki/File:Funitel_Fond.JPG" },
   ],
+  "proc-vehicle-porto-eurotram": [
+    { title: "Wikipedia: Porto Metro", url: "https://en.wikipedia.org/wiki/Porto_Metro" },
+    { title: "Wikimedia Commons: Metro do porto.jpg", url: "https://commons.wikimedia.org/wiki/File:Metro_do_porto.jpg" },
+    { title: "Wikimedia Commons: M\u00e9tros de Porto (Portugal) (6665484843).jpg", url: "https://commons.wikimedia.org/wiki/File:M%C3%A9tros_de_Porto_(Portugal)_(6665484843).jpg" },
+    { title: "Wikimedia Commons: Porto, Bombardier Eurotram (Flexity Outlook) \u010d. MP041.jpg", url: "https://commons.wikimedia.org/wiki/File:Porto,_Bombardier_Eurotram_(Flexity_Outlook)_%C4%8D._MP041.jpg" },
+    { title: "Wikimedia Commons: MP Eurotram (55209882115).jpg", url: "https://commons.wikimedia.org/wiki/File:MP_Eurotram_(55209882115).jpg" },
+    { title: "Wikimedia Commons: Metro do Porto - Material circulante (8253971066).jpg", url: "https://commons.wikimedia.org/wiki/File:Metro_do_Porto_-_Material_circulante_(8253971066).jpg" },
+  ],
   "proc-vehicle-praga-v3s": [
     { title: "Wikipedia: Praga V3S", url: "https://en.wikipedia.org/wiki/Praga_V3S" },
     { title: "Wikimedia Commons: Mal\u00e1 Mor\u00e1vka - Praga V3S crop.jpg", url: "https://commons.wikimedia.org/wiki/File:Mal%C3%A1_Mor%C3%A1vka_-_Praga_V3S_crop.jpg" },

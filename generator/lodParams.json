@@ -2272,6 +2272,7 @@
   ],
   "proc-vehicle-sor-ns": [
     "length",
+    "fuel",
     "livery"
   ],
   "proc-vehicle-stadler-tango": [
