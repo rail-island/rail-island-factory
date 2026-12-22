@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
-**Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar (a draft), at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar, at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -18,7 +18,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 | `proc-vehicle-eurostar-373` | Eurostar e300 | series, cab face, Jacobs trailers | `unit`, `cars` 3 - 8, `livery` (`eurostar`, `eurostar2011`) | power car 22.15 m, trailer 18.7 m; 300 km/h |
 | `proc-vehicle-br-class-158` | Class 158 | its own cars on bogies (`brClass158.ts`) | `unit`, `livery` (`regional`, `northern`) | two cars of 22.57 m, 2.70 m wide; 145 km/h |
 | `proc-vehicle-br-class-142` | Class 142 Pacer | its own two-axle cars (`brClass142.ts`) | `unit`, `livery` (`provincial`, `northern`, `walesTeal`, `provincialBlue`, `metro`, `walesWrap`) | two cars of 15.45 m; 120 km/h |
-| `proc-vehicle-br-class-378` | Class 378 Capitalstar | series, two doors a side | `unit`, `cars` 2 - 5 | Electrostar, 2.80 m wide, end car 20.4 m, middle 20.1 m; 2,400 kW a five-car unit; 121 km/h |
+| `proc-vehicle-br-class-378` | Class 378 Capitalstar | series, cab face (`brClass378.ts`) | `unit`, `cars` 2 - 5 | Electrostar, 2.80 m wide, end car 20.4 m, middle 20.1 m; 2,400 kW a five-car unit; 121 km/h |
 | `proc-vehicle-lu-1938-stock` | London 1938 Stock | series, metro, flat domed cab | `unit`, `cars` 2 - 7 | tube profile, 2.62 m by 2.88 m; 72 km/h |
 | `proc-vehicle-br-class-55` | Class 55 Deltic | box locomotive, bonnets | `livery` (`twoToneGreen`, `brBlue`) | Co-Co, 21.18 m, 2,460 kW, 160 km/h |
 | `proc-vehicle-br-class-37` | Class 37 | box locomotive, bonnets | `livery` (`green`, `brBlue`, `railfreight`) | Co-Co, 18.75 m, 1,300 kW, 145 km/h |
@@ -35,16 +35,15 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 
 ## Deviations
 
-- **Class 378.** A draft (not in `catalogModels.json`). The London Overground scheme is one
-  livery, so no `livery` parameter: blue skirt, a thin orange stripe, white sides and a black
-  window band, the door leaves orange (the livery's `doors`) and the cab front yellow under
-  the black windscreen field (its `front`, the series kit's colour field over the nose; the
-  orange outline round the cab is not drawn). The cab is upright: its flat front face carries
-  the two windscreens, the gangway door's outline and its window between them, and the lamps
-  (the series kit's `noseCab`); the door has no handle or steps. The three- and five-car trains raise one pantograph, on the middle car as on the
-  378/2; the four-car train raises two (the series kit's formation rule). The 750 V
-  third-rail shoes are not drawn. The seats (272 a
-  five-car unit, tip-ups included) and the 2,400 kW are shared evenly over the cars.
+- **Class 378.** Drawn by `generator/brClass378.ts` on the series kit: its own cab face (`cabFace`),
+  valance, coupler, window layout, roof units and gangway ends; what makes it recognisable and the
+  measurements are in [recognisable-trains.md](recognisable-trains.md#br-class-378). The London
+  Overground scheme is one livery, so no `livery` parameter: 378 204's as refreshed, black from the
+  window sills to the orange cantrail line, white below, blue skirt, the door leaves orange (the
+  livery's `doors`), yellow only on the lower cab front. The three- and five-car trains raise one
+  pantograph, on the middle car as on the 378/2; the four-car train raises two (the series kit's
+  formation rule). The 750 V third-rail shoes are not drawn. The seats (272 a five-car unit, tip-ups
+  included) and the 2,400 kW are shared evenly over the cars.
 
 - **Power cars.** The Eurostar's power cars are locomotives with a cab face (see "The Eurostar
   e300" below). The HST's Class 43 is drawn as a locomotive: its long rounded wedge nose

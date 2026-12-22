@@ -3,12 +3,13 @@
 // power car and driving end as the end cars), the Class 800 and the Class 390
 // Pendolino, the Eurostar e300, the Class 158 (its own cars, brClass158.ts) and
 // the Class 142 Pacer (its own two-axle cars, brClass142.ts), and London Underground's 1938 tube stock, and
-// London Overground's Class 378 Capitalstar. See docs/models/uk-trains.md.
+// London Overground's Class 378 Capitalstar (its series in brClass378.ts). See docs/models/uk-trains.md.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { class142, class142Lod, type C142Livery, type C142Unit } from "./brClass142.ts";
 import { class158, class158Lod, type C158Livery, type C158Unit } from "./brClass158.ts";
+import { C378 } from "./brClass378.ts";
 import { C390, C390_AVANTI } from "./brClass390.ts";
 import { C800 } from "./brClass800.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
@@ -85,7 +86,7 @@ export const IC225: ShinkansenSeries = {
   weight: { end: 84, middle: 41 }, power: 4700, maxspeed: 225,
 };
 
-export { E300 };
+export { C378, E300 };
 
 export const C158: ShinkansenSeries = {
   endLength: 22.57, midLength: 22.57, W: 1.35, Y: 1.3, S: 3.0, C: 3.81, lean: 0.96, B: 0.98, A: 1.1,
@@ -134,33 +135,6 @@ export const TUBE1938: ShinkansenSeries = {
     },
   },
   weight: { end: 28, middle: 22 }, power: 270, maxspeed: 72,
-};
-
-/** London Overground's scheme: blue skirt, white sides, a black window band, orange doors; the cab front yellow. */
-const overground = (number: string): ShinkansenLivery => ({
-  title: "London Overground", number,
-  palette: { blue: c("#0019a8"), orange: c("#ee7c0e"), white: c("#f1f1ee"), black: c("#1d1f22", 0.3), yellow: c("#ffcd00"), roofG: c("#9a9ea2", 0.6), skirtG: c("#2a2c2f", 0.75), cabMask: c("#1d1f22", 0.3) },
-  bands: [[0, 1.55, "blue"], [1.55, 1.62, "orange"], [1.62, 1.85, "white"], [1.85, 2.85, "black"], [2.85, 9, "white"]],
-  doors: [[0, 9, "orange"]],
-  front: [[0, 1.45, "blue"], [1.45, 1.52, "orange"], [1.52, 2.3, "yellow"], [2.3, 9, "black"]],
-  roof: "roofG", skirt: "skirtG",
-});
-
-/** The Class 378 Capitalstar: Bombardier's Electrostar for London Overground, 2.8 m wide, two wide doors a side, five cars (101.35 m). */
-export const C378: ShinkansenSeries = {
-  endLength: 20.4, midLength: 20.1, W: 1.395, Y: 1.3, S: 3.3, C: 3.77, lean: 0.96, B: 0.9, A: 1.05,
-  // the Electrostar's upright cab: a flat front face, its top and corners rounded, the windscreens either side of the gangway door
-  nose: nose(0.7, 0.8, 2.6, [[0, 3.3], [0.3, 3.6], [0.7, 3.77]], [[0, 3.2], [0.35, 3.3]], [[0, 1.3]], [[0, 1.1], [0.3, 1.05]], [[0, 0.95], [0.2, 0.9]]),
-  windscreen: [0, 0, 0, 0], lamps: [0, 0],
-  noseCab: {
-    panes: [[0.4, 1.02, 2.35, 3.05], [-0.26, 0.26, 2.4, 3.05], [-1.02, -0.4, 2.35, 3.05]],
-    lamps: [[-0.72, 1.85, 0.09, "lampHead"], [0.72, 1.85, 0.09, "lampHead"], [-0.95, 1.85, 0.05, "lampRed"], [0.95, 1.85, 0.05, "lampRed"]],
-    gangway: [0.32, 1.35, 3.12],
-  },
-  windows: [[1.9, 2.75]], windowW: 1.4, pitch: 1.75, door: [1.15, 3.05, 1.9, 2.7], doorW: 1.6, doorCount: 2,
-  bogieCentres: 14.173, wheelR: 0.42, wheelbase: 2.6, cars: [3, 4, 5],
-  liveries: { overground: overground("378 204") },
-  weight: { end: 45.5, middle: 40.7 }, power: 480, maxspeed: 121,
 };
 
 const P = { hst: seriesParams(HST), ic225: seriesParams(IC225), c800: seriesParams(C800), c390: seriesParams(C390), e300: seriesParams(E300), c158: seriesParams(C158), c142: seriesParams(C142), tube: seriesParams(TUBE1938), c378: seriesParams(C378) };

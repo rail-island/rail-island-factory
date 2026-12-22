@@ -272,7 +272,25 @@ layout are estimated, no drawing was used.
 
 ## br-class-378
 
-Not redrawn yet.
+Code `generator/brClass378.ts`; paint of 378 204 as refreshed. Measured on 378 146 head-on (310 px/m), 378 229 from
+the side (14.2 px/m) and by perspective fits of 378 204 and car 38117.
+
+- **Front**: a black glass field from the sill at 1.89 m to the orange cantrail line at 3.2 m; one tall screen on either
+  side of the 0.84 m wide emergency door (dark seams up into the dome), the face swept back from the door's edges.
+- **Front**: angular dark lamp clusters at the corners (0.57 - 1.16 m from the centre, 1.27 - 1.67 m high) with a white
+  and a red lamp, one marker light over the viewer's left one, the headlight in its housing in the dome (3.4 - 3.65 m).
+- **Front**: yellow only below the sill, orange line and white hairline under it, then blue; the valance reaches down to
+  0.28 m round a 1 m wide pocket with the Dellner head, its electric head and yellow label.
+- **Side**: the front's orange line sweeps up the cab side to the cantrail; cab seam 1.72 m behind the tip, the running
+  number on the blue.
+- **Side**: two pairs of orange pocket doors 1.5 m wide, 9.0 m apart; between them narrow, hopper, fixed, hopper, narrow
+  windows (1.95 - 2.77 m), two narrow ones and a hopper at the inner ends, the roundel under the middle one.
+- **Side**: blue to 1.40 m, orange to 1.465 m, white to the sill, black to the cantrail; light grey cases under the floor.
+- **Roof**: the black cab dome, light grey behind it, two low air conditioning units a car with louvres along both edges.
+- **Rear**: grey end wall and bellows almost as wide as the car (one open saloon); a train's rear is a second cab.
+
+Known differences: the third-rail shoes and the cab side's door handles are not drawn; the bogies are the series kit's;
+the orange board over the end car's windows and the inner end's window widths are read from one oblique photograph.
 
 ## cd-742
 
