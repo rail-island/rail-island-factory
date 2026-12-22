@@ -1,37 +1,23 @@
 // The CKD hood locomotives of the T 448.0 / T 466.2 family: CD 742 (T 466.2,
-// "bangladeska"), its heavier industrial sister 740 (T 448.0) and the ten
-// 743 (T 466.3). One body -- a frame on two Bo bogies, the cab near one end, a
-// tall narrow hood either side -- so one design with a `variant` parameter: the
-// Viamont 742.507 (the default), the Viamont 740.627 with the 740's low and
-// wider short hood, and the CD Cargo 743 002. Reconstructed from the native JT7
-// XML and BMPs of vlakosimdb's viamont_742.507, viamont_740.627 and
-// cd_743_002 (assets/cd-742/native) and photographs (assets/cd-742/*.jpg).
-//
-// The body follows viamont_742.507 (a 14 x 5 m canvas, 0.1 m a pixel): column
-// px -> x = 6.7 - px / 10 (the source's x flipped, so the cab is at +X), and
-// the source heights above the 1.8 m deck scaled by 0.9286 so the cab roof
-// stands at 4.40 m (the published height, 4.47 m, includes the horn): native
-// y = 1.8 + (y - 1.8) / 0.9286. 13.60 m over the buffers, 6.70 m between the
-// pivots, 2.40 m bogie wheelbase, 1.00 m wheels (assets/cd-742/SOURCES.md).
+// "kocour"), its industrial sister 740 (T 448.0) and the ten 743 (T 466.3) for
+// the Korenov line. One design with a `variant` parameter: the Viamont 742 507
+// (the default), the Viamont 740 627 and the CD Cargo 743 002. The shape is
+// measured on photographs (assets/cd-742/PHOTOS.md): the body in cd742Body.ts,
+// what it stands on in cd742Under.ts; this file holds the versions, their
+// paint and lettering, and the distant model. The variants and numbers come
+// from vlakosimdb (assets/cd-742/native), whose low short hood, three slanted
+// cab windows and swapped 743 paint the photographs contradict
+// (assets/cd-742/SOURCES.md, "Where the photographs win").
 
 import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
-import { block, side } from "./vehicleParts.ts";
 import { runningNumber, type Band } from "./cd163.ts";
-import { bogie, buffers, onEnd, onSide, rect, shell, surfaceDecal } from "./czElectricKit.ts";
-import {
-  DIESEL_PALETTE, boxSpec, breaksOf, c, faceAt, grille, hazardBeam, headlamp, numberText, pane, plate, railing, span, steps, tubeSeg,
-  type BoxSpec,
-} from "./smallDieselKit.ts";
-import { boxLod, locoLod, screen, sideWindows } from "./lodLocos.ts";
-
-/** Model height of a native (viamont_742.507) height. */
-export const Y = (yn: number): number => (yn <= 1.8 ? yn : 1.8 + (yn - 1.8) * ((4.4 - 1.8) / (4.6 - 1.8)));
-/** Native height of a model height. */
-export const nativeY = (y: number): number => (y <= 1.8 ? y : 1.8 + ((y - 1.8) * (4.6 - 1.8)) / (4.4 - 1.8));
-/** Model x of a native viamont_742.507 column. */
-const px = (p: number) => 6.7 - p / 10;
+import { rect, surfaceDecal, type Place } from "./czElectricKit.ts";
+import { DIESEL_PALETTE, c, faceAt, numberText, plate, span, wallAt } from "./smallDieselKit.ts";
+import { cd742Body, cd742Shells, DECK, HOOD_X, type Cd742Class, type Cd742Paint, type Field } from "./cd742Body.ts";
+import { cd742Under, FRAME, PIVOT, type Cd742UnderPaint } from "./cd742Under.ts";
+import { czShellLod, locoLod, screen, windowBands } from "./lodLocos.ts";
 
 export interface Cd742Variant {
   title: string;
@@ -40,26 +26,78 @@ export interface Cd742Variant {
   number: string;
   numberSource: string;
   palette: Record<string, MaterialSpec>;
-  /** Hood and cab sides, low first (model heights). */
-  body: readonly Band[];
-  /** The hood ends' and the cab's front and back. */
-  end: readonly Band[];
-  frame: string;
-  /** The 740's short hood: low (to native 3.2 m) and 2.3 m wide. */
-  lowShortHood: boolean;
-  /** The plough's two colours. */
-  plough: readonly [string, string];
-  /** Diagonal stripes painted over the light blue band of the hood sides: [x at its foot, x at its top, width] (the 743's, native columns 56-76). */
-  stripes?: ReadonlyArray<readonly [number, number, number]>;
-  stripe?: string;
+  paint: Cd742Paint;
+  under: Cd742UnderPaint;
+  shape: Cd742Class;
 }
 
-const yb = (a: number, b: number, m: string): Band => [Y(a), Y(b), m];
+// --- Viamont yellow and black (740 534, 740 550) -----------------------------------------------
 
-const VIAMONT_PALETTE = { body: c("#e8e800"), black: c("#161616", 0.6), paleYellow: c("#f0f060"), frameYellow: c("#d8d800", 0.6), plateBlack: c("#202020") };
-// native z_dec rows: yellow over 4.1 m, black 3.3..4.1, yellow 2.1..3.3, black 1.8..2.1, the yellow frame
-const VIAMONT_BODY: Band[] = [yb(1.8, 2.1, "black"), yb(2.1, 3.3, "body"), yb(3.3, 4.1, "black"), yb(4.1, 4.7, "body")];
-const VIAMONT_END: Band[] = [yb(1.8, 2.1, "black"), yb(2.1, 3.4, "body"), yb(3.4, 4.1, "black"), yb(4.1, 4.7, "body")];
+const VIAMONT_PALETTE = {
+  body: c("#f0d80c"), black: c("#1b1b20", 0.6), green: c("#1f9a5c"), roofDark: c("#46444a", 0.8),
+  frame: c("#ecd40c", 0.6), rail: c("#1d1d20", 0.6), bogie: c("#26272a", 0.8), tank: c("#232428", 0.75),
+  flap: c("#17171a", 0.7), step: c("#e8cc10", 0.6), plateRed: c("#b52a30"), windowRim: c("#6d7074", 0.5),
+};
+// measured on 740 550: a black foot, yellow to 3.06 m, black to 3.74 m, yellow up to the roof edge at 4.04 m
+const VIAMONT_BANDS: Band[] = [[DECK, 2.07, "black"], [2.07, 3.06, "body"], [3.06, 3.74, "black"], [3.74, 4.04, "body"], [4.04, 4.4, "roofDark"]];
+const VIAMONT_END: Band[] = [[DECK, 2.07, "black"], [2.07, 3.06, "body"], [3.06, 3.74, "black"], [3.74, 4.4, "body"]];
+const VIAMONT_CAB_END: Band[] = [[DECK, 2.07, "black"], [2.07, 2.98, "body"], [2.98, 3.7, "black"], [3.7, 4.4, "body"]];
+const VIAMONT_CAB: Band[] = [[DECK, 2.07, "black"], [2.07, 2.98, "body"], [2.98, 4.4, "black"]];
+
+/** "iamont" and the logo's green dot in convex pieces: u along the reading, y; yellow on layer 1, the counters on 2. */
+function viamontWord(ink: string, ground: string): Array<Field & { layer: number }> {
+  const out: Array<Field & { layer: number }> = [];
+  const add = (mat: string, layer: number, ...polys: Ring[]) => { for (const poly of polys) out.push({ mat, layer, poly }); };
+  const oval = (u: number, y: number, ru: number, ry: number, n = 16): Ring => ngon(n, 1).map(([a, b]) => [u + a * ru, y + b * ry]);
+  /** A block with rounded upper corners. */
+  const arch = (u0: number, u1: number, y0: number, y1: number, r = 0.14): Ring => [[u0, y0], [u1, y0], [u1, y1 - r], [u1 - r * 0.35, y1 - r * 0.35], [u1 - r, y1], [u0 + r * 0.5, y1], [u0, y1 - r * 0.5]];
+  add("green", 1, oval(-2.34, 3.25, 0.17, 0.21));
+  add(ink, 1, [[-2.5, 2.42], [-2.34, 2.24], [-2.34, 2.96], [-2.5, 2.96]]);
+  add(ink, 1, [[-2.28, 2.3], [-2.12, 2.12], [-1.62, 2.1], [-1.62, 2.76], [-1.78, 2.94], [-2.1, 2.96], [-2.28, 2.86]]);
+  add(ground, 2, oval(-1.96, 2.38, 0.11, 0.14, 12), [[-2.29, 2.62], [-1.92, 2.62], [-1.92, 2.7], [-2.29, 2.7]]);
+  add(ink, 1, arch(-1.57, -0.5, 2.1, 2.96));
+  add(ground, 2, rect(-1.27, 2.09, -1.19, 2.72), rect(-0.89, 2.09, -0.81, 2.72));
+  add(ink, 1, oval(0.05, 2.53, 0.52, 0.45, 20));
+  add("green", 2, oval(0.05, 2.5, 0.2, 0.3));
+  add(ink, 1, arch(0.62, 1.44, 2.1, 2.96));
+  add(ground, 2, rect(0.99, 2.09, 1.07, 2.72));
+  add(ink, 1, rect(1.66, 2.1, 1.9, 3.02), rect(1.5, 2.76, 1.66, 2.92), rect(1.9, 2.76, 2.12, 2.92), rect(1.9, 2.1, 2.1, 2.24));
+  return out;
+}
+/** The word along u laid on side s, reading left to right from outside. */
+const readOn = (s: number, poly: Ring, k = 1, u0 = 0, v0 = 0, y0 = 0): Ring => poly.map(([u, y]) => [u0 + s * u * k, y0 + (y - v0) * k]);
+
+const viamontFields = (s: number): Field[] => [
+  { mat: "black", poly: rect(-2.56, 2.07, 3.7, 3.06) },
+  ...viamontWord("body", "black").sort((a, b) => a.layer - b.layer).map((f): Field => ({ mat: f.mat, layer: f.layer, poly: readOn(s, f.poly) })),
+];
+const VIAMONT_PAINT: Cd742Paint = {
+  longSide: VIAMONT_BANDS, longEnd: VIAMONT_END, shortSide: VIAMONT_BANDS, shortEnd: VIAMONT_END, cabSide: VIAMONT_CAB, cabEnd: VIAMONT_CAB_END,
+  fields: viamontFields, cabRoof: "roofDark", flap: "flap",
+};
+const VIAMONT_UNDER: Cd742UnderPaint = {
+  frame: "frame", bogie: "bogieFrame", tank: "tank", edge: "body", buffer: "buffer", bufferEdge: true, step: "step",
+  plough: "ploughBlack", stripe: "body", chevron: false,
+};
+
+// --- CD Cargo 743 002 in blue and white (Liberec 2017) -------------------------------------------
+
+const CARGO_BLUE: Band[] = [[DECK, 2.7, "body"], [2.7, 2.83, "redLine"], [2.83, 2.95, "body"], [2.95, 3.72, "white"], [3.72, 4.4, "darkBlue"]];
+const CARGO_WHITE: Band[] = [[DECK, 2.5, "white"], [2.5, 2.7, "body"], [2.7, 2.83, "redLine"], [2.83, 3.72, "body"], [3.72, 4.4, "darkBlue"]];
+const CARGO_CAB: Band[] = [[DECK, 2.7, "body"], [2.7, 2.83, "redLine"], [2.83, 4.4, "body"]];
+/** White over blue beside the cab, blue over white beyond, the two changing places across leaning bars. */
+const cargoFields = (): Field[] => {
+  const lean = (x: number) => (y: number) => x + (3.72 - y) * 0.55;
+  const a = lean(1.1), b = lean(-0.05), cc = lean(-1.47), d = lean(-2.66);
+  const bar = (mat: string, from: (y: number) => number, to: (y: number) => number, y0: number, y1: number, layer = 0): Field =>
+    ({ mat, layer, poly: [[from(y0), y0], [to(y0), y0], [to(y1), y1], [from(y1), y1]] });
+  const end = () => 3.7;
+  return [
+    bar("body", b, end, DECK, 2.7), bar("white", a, end, 2.95, 3.72), bar("white", cc, b, DECK, 3.72), bar("body", d, cc, DECK, 2.5),
+    bar("redLine", (y) => cc(y) - 0.17, cc, 2.83, 3.72),
+    bar("redLine", (y) => b(y) + 0.1, (y) => b(y) + 0.27, DECK, 2.7, 1),
+  ];
+};
 
 export const CD742_VARIANTS = {
   viamont742: {
@@ -67,28 +105,31 @@ export const CD742_VARIANTS = {
     source: "viamont_742.507",
     number: runningNumber("742", "507"),
     numberSource: "the vlakosimdb model's name; the check digit by the 1988 scheme",
-    palette: VIAMONT_PALETTE, body: VIAMONT_BODY, end: VIAMONT_END, frame: "frameYellow", lowShortHood: false,
-    plough: ["hazardBlack", "hazardYellow"],
+    palette: VIAMONT_PALETTE, paint: VIAMONT_PAINT, under: { ...VIAMONT_UNDER, edge: "white" }, shape: { plain: false, twinLamp: false },
   },
   viamont740: {
     title: "Viamont 740",
     source: "viamont_740.627",
     number: runningNumber("740", "627"),
     numberSource: "the vlakosimdb model's name; the check digit by the 1988 scheme",
-    palette: VIAMONT_PALETTE, body: VIAMONT_BODY, end: VIAMONT_END, frame: "frameYellow", lowShortHood: true,
-    plough: ["hazardBlack", "hazardYellow"],
+    palette: VIAMONT_PALETTE, paint: VIAMONT_PAINT, under: VIAMONT_UNDER, shape: { plain: true, twinLamp: false },
   },
   cd743: {
     title: "CD 743",
     source: "cd_743_002",
     number: runningNumber("743", "002"),
-    numberSource: "the vlakosimdb model's name; the check digit by the 1988 scheme",
-    palette: { body: c("#63adef"), black: c("#314294"), white: c("#e6e6e6"), redLine: c("#c54242"), frameGrey: c("#7b7b7b", 0.7), plateBlack: c("#314294") },
-    // native cd_743_002 rows, its 1.6..4.3 m mapped onto the 742's 1.8..4.6 m: white to 2.4, the red line, light blue, dark blue over 3.6
-    body: [[1.8, 2.63, "white"], [2.63, 2.73, "redLine"], [2.73, 3.66, "body"], [3.66, 4.5, "black"]],
-    end: [[1.8, 2.63, "white"], [2.63, 2.73, "redLine"], [2.73, 3.66, "body"], [3.66, 4.5, "black"]],
-    frame: "frameGrey", lowShortHood: false, plough: ["hazardRed", "hazardWhite"],
-    stripes: [[-0.35, -1.15, 1.3]], stripe: "white",
+    numberSource: "the vlakosimdb model's name and the photographs; the check digit by the 1988 scheme",
+    palette: {
+      body: c("#3f93d6"), darkBlue: c("#1f5aa6"), white: c("#ece9e0"), redLine: c("#d8432f"), roofDark: c("#23508f", 0.7),
+      frame: c("#1f6247", 0.65), rail: c("#1d1d20", 0.6), bogie: c("#3a3a38", 0.8), tank: c("#226a4a", 0.7),
+      flap: c("#2a5f42", 0.75), step: c("#e0b414", 0.6), plateRed: c("#a8242e"), windowRim: c("#2a2c30", 0.6), black: c("#1b1b20", 0.6),
+    },
+    paint: {
+      longSide: CARGO_WHITE, longEnd: CARGO_WHITE, shortSide: CARGO_BLUE, shortEnd: CARGO_BLUE, cabSide: CARGO_CAB, cabEnd: CARGO_BLUE,
+      fields: cargoFields, cabRoof: "roofDark", flap: "flap",
+    },
+    under: { frame: "frame", bogie: "bogieFrame", tank: "tank", edge: "white", buffer: "buffer", bufferEdge: false, step: "step", plough: "ploughWhite", stripe: "hazardRed", chevron: true },
+    shape: { plain: false, twinLamp: true },
   },
 } as const satisfies Record<string, Cd742Variant>;
 
@@ -100,166 +141,93 @@ export const CD742_PARAMS: readonly ParamSpec[] = [{
 }];
 export const CD742_NUMBER = CD742_VARIANTS.viamont742.number;
 
-export const BUFFERS = 13.6 / 2;
-export const PIVOT = 3.35;
-const FRAME = 6.4; // XML base 0.3..13.1 m
-const Y_FRAME = 1.2;
-const Y_DECK = 1.8;
-const TOP = Y(4.6);
-/** The cab (XML cab 2.0..4.4 m): x range. */
-export const CAB_X = [px(44), px(20)] as const;
-
-// XML box: the hoods 2.0 m wide (0.4..13.0 m), rounded to 1.8 m at the top
-const hoodHw = (w: number, top: number) => [[Y_DECK, w], [top - 0.09, w], [top, w - 0.1]] as const;
-// XML cab: 3.0 m wide to 3.05 m, then leaning in to 2.7 m at 4.3 and rounded to 1.8 m at 4.6
-const CAB_HW = [[Y_DECK, 1.5], [Y(3.05), 1.5], [Y(4.3), 1.35], [Y(4.45), 1.15], [TOP, 0.9]] as const;
-
-function specs(v: Cd742Variant) {
-  const longHood: BoxSpec = { x0: px(130), x1: CAB_X[0], hw: hoodHw(1.0, TOP), side: v.body, end: v.end, corner: "end", roof: v.body[v.body.length - 1]![2], ends: [-1] };
-  const shortHood: BoxSpec = v.lowShortHood
-    ? { x0: CAB_X[1], x1: px(5), hw: hoodHw(1.15, Y(3.2)), side: v.body, end: v.end, corner: "end", roof: "body", ends: [1] }
-    : { x0: CAB_X[1], x1: px(4), hw: hoodHw(1.0, TOP), side: v.body, end: v.end, corner: "end", roof: v.body[v.body.length - 1]![2], ends: [1] };
-  const cab: BoxSpec = { x0: CAB_X[0], x1: CAB_X[1], hw: CAB_HW, side: v.body, end: v.end, corner: "end", roof: v.body[v.body.length - 1]![2], chamfer: 0.06 };
-  return { longHood, shortHood, cab };
+/** A variant's materials: its own, the shared dark parts, and for each paint the darker shade its door seams are drawn in. */
+function paletteOf(v: Cd742Variant): Record<string, MaterialSpec> {
+  const own: Record<string, MaterialSpec> = {
+    white: c("#f2f2ee"), ...v.palette, bogieFrame: v.palette.bogie!, bogie: c("#26272a", 0.8),
+    slot: c("#17181a", 0.9), wheel: c("#36383a", 0.7), steel: c("#63676b", 0.55), spring: c("#3f4144", 0.7), lampRed: c("#8e1d20", 0.4), blackSlat: c("#3c3c43", 0.6), deck: c("#3b3d3f", 0.85), hose: c("#1a1b1c", 0.8), cock: c("#c22a28"),
+    buffer: c("#242528", 0.7), bufferWear: c("#4a4540", 0.8), lampRim: c("#1c1d1f", 0.6), lampPlate: c("#1e1e22", 0.7), lampDark: c("#2a2e33", 0.4),
+    plateWhite: c("#e6e4de"), ploughBlack: c("#232428", 0.7), ploughWhite: c("#e8e4dc", 0.7), horn: c("#2a2b2d", 0.6), beacon: c("#2b62c0", 0.4),
+  };
+  const shade = (hex: string) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.55).toString(16).padStart(2, "0")).join("");
+  const seams: Record<string, MaterialSpec> = {};
+  for (const [k, m] of Object.entries(own)) seams[`${k}Seam`] = { ...m, color: k === "black" ? "#44444c" : shade(m.color) };
+  return { ...DIESEL_PALETTE, ...seams, ...own };
 }
 
-function body(m: MeshBuilder, v: Cd742Variant): void {
-  const { longHood, shortHood, cab } = specs(v);
-  const lh = boxSpec(longHood), sh = boxSpec(shortHood), cb = boxSpec(cab);
-  m.scope("long hood", () => shell(m, lh));
-  m.scope("short hood", () => shell(m, sh));
-  m.scope("cab", () => {
-    m.scope("shell", () => shell(m, cb));
-    const br = breaksOf(cab);
-    for (const s of [-1, 1])
-      m.scope(s > 0 ? "right side" : "left side", () => {
-        const at = onSide(cb, s), n: Vec3 = [0, 0, s];
-        // three tall windows (native z_dec columns 22-25, 30-33, 38-41, rows 9-19); the middle one is the door's
-        for (const [i, [a, b]] of ([[42, 38], [34, 30], [26, 22]] as const).entries())
-          m.scope(`window ${i + 1}`, () => pane(m, at, n, px(a), px(b), Y(3.0), Y(4.1), br, 0.05));
-        m.scope("door", () => surfaceDecal(m, "rubber", at, n, [rect(px(34), Y_DECK + 0.05, px(29), Y_DECK + 0.07), rect(px(34), Y_DECK + 0.07, px(34) + 0.02, Y(2.75)), rect(px(29) - 0.02, Y_DECK + 0.07, px(29), Y(2.75))], 0.004));
-        m.scope("number plate", () => {
-          plate(m, "plateBlack", at, n, px(37), px(27), Y(2.3), Y(2.6), 0.02, br);
-          numberText(m, "white", at, n, v.number, px(32), Y(2.45), 0.14, 0.024, s < 0);
-        });
-        m.scope("handrails", () => {
-          for (const x of [px(34) - 0.07, px(29) + 0.07]) tubeSeg(m, "steel", [x, Y_DECK + 0.1, s * 1.53], [x, Y(3.2), s * 1.53], 0.016);
-        });
-      });
-    // the front and rear windows (native viamont_740.627 x_inc: two panes 0.3..0.9 m off the middle, rows 10-16)
-    for (const e of [-1, 1])
-      m.scope(e > 0 ? "front windows" : "rear windows", () => {
-        const at = onEnd(cb, e);
-        for (const s of [-1, 1]) m.scope(s > 0 ? "right" : "left", () => pane(m, at, [e, 0, 0], ...side(s, 0.28, 0.92), Y(3.4), Y(4.1), br, 0.05));
-      });
-    m.scope("horn", () => {
-      m.prism("steel", ngon(8, 0.05, 0, (CAB_X[0] + CAB_X[1]) / 2, 0), TOP - 0.02, 4.47);
-    });
-  });
-  // hood sides: louvred doors in the upper half (native z_dec rows 12-28, photographs)
-  for (const s of [-1, 1])
-    m.scope(s > 0 ? "right louvres" : "left louvres", () => {
-      const at = onSide(lh, s), n: Vec3 = [0, 0, s];
-      const br = breaksOf(longHood);
-      const doors: Array<[number, number]> = [[px(124), px(113)], [px(112), px(101)], [px(97), px(91)], [px(90), px(84)], [px(83), px(77)], [px(76), px(70)], [px(69), px(63)], [px(62), px(56)], [px(55), px(50)]];
-      for (const [i, [a, b]] of doors.entries())
-        m.scope(`louvre ${i + 1}`, () => grille(m, "slat", at, n, Math.min(a, b), Math.max(a, b), Y(3.45), Y(4.0), { pitch: 0.09, breaks: br }));
-      if (v.stripes)
-        m.scope("stripes", () => {
-          const polys: Ring[] = v.stripes!.map(([x0, x1, w]): Ring => [[x0, 2.73], [x0 + w, 2.73], [x1 + w, 3.66], [x1, 3.66]]);
-          surfaceDecal(m, v.stripe!, at, n, polys, 0.004);
-        });
-    });
-  // the hood ends: the top lamp, two lamps over a red and a white one, the grille (native x_both, photographs)
-  for (const e of [-1, 1])
-    m.scope(e > 0 ? "front end" : "rear end", () => {
-      const sp = e > 0 ? sh : lh;
-      const spec = e > 0 ? shortHood : longHood;
-      const at = onEnd(sp, e), n: Vec3 = [e, 0, 0];
-      const xe = e > 0 ? spec.x1 : -spec.x0;
-      const low = e > 0 && v.lowShortHood;
-      m.scope("grille", () => grille(m, "slat", at, n, -0.4, 0.4, Y(1.85), Y(2.4), { pitch: 0.08, across: true }));
-      m.scope("top lamp", () => headlamp(m, e, xe, 0, low ? Y(2.95) : Y(4.3), 0.18, "lampHead", 0.06));
-      m.scope("lamps", () => {
-        for (const z of [-0.85, 0.85]) {
-          m.scope(z > 0 ? "right" : "left", () => headlamp(m, e, xe, z, Y(2.9), 0.1));
-          m.scope(z > 0 ? "right red" : "left red", () => headlamp(m, e, xe, z, Y(2.15), 0.07, "lampRed", 0.04));
-          m.scope(z > 0 ? "right white" : "left white", () => headlamp(m, e, xe, z, Y(1.95), 0.07, "lampHead", 0.04));
-        }
-      });
-    });
-  m.emit("smoke", [px(60), TOP + 0.08, 0], 0.12);
-  m.scope("exhaust", () => m.prism("exhaust", ngon(10, 0.12, 0, px(60), 0), TOP - 0.05, TOP + 0.08));
+/** CD Cargo's two brackets, `w` wide, its lower left corner at (u, y) as the reader sees it (dir: +1 when u grows to the reader's right). */
+function cargoMark(m: MeshBuilder, at: Place, n: Vec3, u: number, y: number, w: number, dir: number, plated: boolean, d: number): void {
+  const h = w * 0.5, t = w * 0.13, q = (a: number, b: number, e: number, f: number): Ring => rect(...([Math.min(u + dir * a, u + dir * e), b + y, Math.max(u + dir * a, u + dir * e), f + y] as [number, number, number, number]));
+  if (plated) surfaceDecal(m, "white", at, n, [q(-0.05, -0.05, w + 0.05, h + 0.05)], d);
+  const l = w * 0.4, r = w * 0.56;
+  surfaceDecal(m, "darkBlue", at, n, [
+    q(0, h - t, w * 0.5, h), q(0, 0, l, t), q(0, t, t, h - t),
+    q(w * 0.62, h - t, w, h), q(r, 0, w, t), q(w - t, t, w, h - t), q(r, t, r + t, h * 0.62),
+  ], d + 0.004);
 }
 
-function underframe(m: MeshBuilder, v: Cd742Variant): void {
-  m.scope("frame", () => {
-    const r: Ring = [[FRAME, -1.3], [FRAME - 0.3, -1.5], [-FRAME + 0.3, -1.5], [-FRAME, -1.3], [-FRAME, 1.3], [-FRAME + 0.3, 1.5], [FRAME - 0.3, 1.5], [FRAME, 1.3]];
-    m.prism(v.frame, r, Y_FRAME, Y_DECK, false);
-    m.cap(v.frame, r, Y_DECK);
-    m.cap("underframe", r, Y_FRAME, false);
-  });
-  m.scope("bogies", () => {
-    for (const e of [-1, 1]) m.scope(e > 0 ? "front bogie" : "rear bogie", () => bogie(m, { xc: e * PIVOT, halfBase: 1.2, wheelR: 0.5, frameTop: 1.0 }));
-  });
-  for (const e of [-1, 1])
-    m.scope(e > 0 ? "front end" : "rear end", () => {
-      buffers(m, e, FRAME, BUFFERS, 1.05);
-      m.scope("plough", () => hazardBeam(m, e, FRAME - 0.1, 0.1, 0.7, 1.45, 0.35, v.plough, 0.15));
-      m.scope("number plate", () => {
-        const at = faceAt(e, FRAME), n: Vec3 = [e, 0, 0];
-        plate(m, "plateBlack", at, n, -0.4, 0.4, 1.4, 1.62);
-        numberText(m, "white", at, n, v.number, 0, 1.51, 0.12, 0.024, e > 0);
-      });
-      m.scope("steps", () => {
-        for (const s of [-1, 1]) steps(m, ...span(e * (FRAME - 0.75), e * (FRAME - 0.2)), s, 1.3, 1.48, [0.25, 0.75, 1.25], Y_FRAME);
-      });
-    });
-  m.scope("cab steps", () => {
-    for (const s of [-1, 1]) steps(m, px(34), px(29), s, 1.3, 1.48, [0.5, 1.0], Y_FRAME);
-  });
-  m.scope("railings", () => {
+function lettering(m: MeshBuilder, v: Cd742Variant): void {
+  if (v.shape.twinLamp) {
     for (const s of [-1, 1]) {
-      railing(m, [-6.2, -5.1, -4.0, -2.9, -1.8, -0.7, 0.4, 1.5, CAB_X[0] - 0.06], s, 1.45, Y_DECK, Y(2.8));
-      railing(m, [CAB_X[1] + 0.06, 5.6, 6.2], s, 1.45, Y_DECK, Y(2.8));
+      cargoMark(m, wallAt(s, 1.47), [0, 0, s], 3.12 + (s < 0 ? 0.17 : -0.17), 2.45, 0.34, s, true, 0.008);
+      numberText(m, "white", wallAt(s, 1.5), [0, 0, s], `92 54 2 ${v.number}`, 1.0, 1.58, 0.12, 0.008, s < 0);
     }
-    for (const e of [-1, 1]) for (const s of [-1, 1]) tubeSeg(m, "steel", [e * 6.2, Y(2.8), s * 1.45], [e * 6.2, Y(2.8), s * 1.2], 0.018);
-  });
-  m.scope("fuel tank", () => {
-    // XML under: between the bogies, 5.4..8.0 m
-    block(m, "underframe", px(80), px(54), 0.4, Y_FRAME, -1.35, 1.35);
-    for (const s of [-1, 1]) block(m, v.frame, px(78), px(56), 0.6, 1.0, ...side(s, 1.35, 1.38));
-  });
+    // seen from ahead the reader's left is +Z; seen from behind it is -Z
+    cargoMark(m, faceAt(1, HOOD_X), [1, 0, 0], 0.46, 3.44, 0.3, -1, false, 0.006);
+    cargoMark(m, faceAt(-1, HOOD_X), [-1, 0, 0], -0.62, 3.46, 0.22, 1, true, 0.006);
+    return;
+  }
+  for (const s of [-1, 1])
+    m.scope(s > 0 ? "right" : "left", () => {
+      const at = wallAt(s, 1.47), n: Vec3 = [0, 0, s];
+      const word = (ink: string, ground: string, x: number, y: number, k: number, d: number) => {
+        for (const f of viamontWord(ink, ground)) surfaceDecal(m, f.mat, at, n, [readOn(s, f.poly, k, x, 2.1, y)], d + f.layer * 0.003);
+        surfaceDecal(m, ink, at, n, [readOn(s, [[-3.0, 2.1], [-2.86, 2.1], [-2.6, 2.96], [-2.82, 2.96], [-2.93, 2.5], [-3.04, 2.96], [-3.26, 2.96]].slice(0, 7) as Ring, k, x, 2.1, y)].flatMap(vee), d + 0.003);
+      };
+      if (v.shape.plain) {
+        plate(m, "black", at, n, 3.27, 3.97, 2.3, 2.84, 0.015);
+        surfaceDecal(m, "body", at, n, [rect(3.29, 2.32, 3.95, 2.46), rect(3.29, 2.5, 3.95, 2.52), rect(3.29, 2.55, 3.95, 2.565)], 0.018);
+        word("body", "black", 3.62 + s * 0.03, 2.62, 0.115, 0.016);
+      } else {
+        word("black", "body", 3.75 + s * 0.05, 2.2, 0.15, 0.006);
+      }
+    });
+}
+/** The word's v, a concave outline, as its two strokes. */
+function vee(q: Ring): Ring[] {
+  return [[q[0]!, q[4]!, q[5]!, q[6]!], [q[0]!, q[1]!, q[2]!, q[3]!, q[4]!]];
 }
 
 /** The hood locomotive in one of its variants; the default is Viamont 742 507. */
 export function cd742(params?: ParamValues): MeshBuilder {
   const { variant } = resolveParams(CD742_PARAMS, params);
   const v: Cd742Variant = CD742_VARIANTS[variant as keyof typeof CD742_VARIANTS];
-  const m = new MeshBuilder({ ...DIESEL_PALETTE, ...v.palette });
-  m.scope("body", () => body(m, v));
-  m.scope("underframe", () => underframe(m, v));
+  const m = new MeshBuilder(paletteOf(v));
+  m.scope("body", () => cd742Body(m, v.paint, v.shape, v.number));
+  m.scope("lettering", () => lettering(m, v));
+  m.scope("underframe", () => cd742Under(m, v.under, v.shape, "rail", v.number));
   return m;
 }
 
-/** The 740 / 742 / 743 for distant views (docs/models/lod.md, lodLocos.ts): the hoods, their ends against the cab hidden, and the cab. */
+/** The 740 / 742 / 743 for distant views (docs/models/lod.md, lodLocos.ts): the full-height hoods and the cab standing out of them. */
 export function cd742Lod(params?: ParamValues, budget = 100): MeshBuilder {
   const { variant } = resolveParams(CD742_PARAMS, params);
   const v: Cd742Variant = CD742_VARIANTS[variant as keyof typeof CD742_VARIANTS];
-  const { longHood, shortHood, cab } = specs(v);
-  const cb = boxLod(cab, {
-    // the front windows over the 740's low short hood; the others look into the hoods
-    ...(v.lowShortHood ? { endWindows: screen(0.28, 0.92, Y(3.4), Y(4.1), [1]) } : {}),
-    sideWindows: sideWindows([[42, 38], [34, 30], [26, 22]].map(([a, b]) => ({ u: [px(a!), px(b!)] as const, y: [Y(3.0), Y(4.1)] as const }))),
-  });
+  const { long, short, cab } = cd742Shells(v.paint);
+  // the change of paint along the 743's side and Viamont's black field read as one colour change at the radiators
+  const longSide: readonly Band[] = v.shape.twinLamp ? long.side : [[DECK, 3.74, "black"], [3.74, 4.4, "body"]];
+  const shortBands: readonly Band[] = v.shape.twinLamp ? short.side : [[DECK, 3.06, "body"], [3.06, 3.74, "black"], [3.74, 4.4, "body"]];
   return locoLod({
-    palette: { ...DIESEL_PALETTE, ...v.palette },
-    shells: [boxLod(longHood), boxLod(shortHood), cb],
-    boxes: [
-      { name: "frame", mat: v.frame, x: [-FRAME, FRAME], y: [Y_FRAME, Y_DECK], w: 1.5 },
-      ...[-1, 1].map((e) => ({ name: "plough", mat: v.plough[0], x: span(e * (FRAME - 0.45), e * (FRAME - 0.1)), y: [0.1, 0.7] as const, w: 1.45, top: false as const, optional: 30 })),
-      { name: "fuel tank", mat: "underframe", x: [px(80), px(54)], y: [0.4, Y_FRAME], w: 1.35, top: false, optional: 35 },
+    palette: paletteOf(v),
+    shells: [
+      czShellLod({ ...long, side: longSide, end: v.shape.twinLamp ? long.end : shortBands }), czShellLod({ ...short, side: shortBands, end: shortBands }),
+      czShellLod({ ...cab, side: [...v.paint.cabSide.map(([a, b, mat]): Band => [a, Math.min(b, 3.8), mat]), [3.8, 4.4, v.paint.cabRoof]] }, { sideWindows: windowBands([{ u: [2.9, 4.5], y: [2.89, 3.7] }], 0.1), endWindows: screen(1.02, 1.37, 2.92, 3.64, [1]) }),
     ],
-    gear: [-1, 1].map((e) => ({ xc: e * PIVOT, half: 1.2 + 0.5 + 0.2, top: Y_FRAME })),
+    boxes: [
+      { name: "frame", mat: v.under.frame, x: [-FRAME, FRAME], y: [1.25, DECK], w: 1.49 },
+      ...[-1, 1].map((e) => ({ name: "plough", mat: v.under.plough, x: span(e * 6.0, e * 6.35), y: [0.14, 0.86] as const, w: 1.42, top: false as const, optional: 30 })),
+      { name: "fuel tank", mat: "tank", x: [-1.35, 0.95], y: [0.42, 1.25], w: 1.3, top: false, optional: 35 },
+    ],
+    gear: [-1, 1].map((e) => ({ xc: e * PIVOT, half: 1.7, top: 1.25 })),
   }, budget);
 }

@@ -11,7 +11,7 @@ import { isLeaf, type LeafNode, type TreeNode } from "./sourceTree.ts";
 import { cd704 } from "./cd704.ts";
 import { cd710 } from "./cd710.ts";
 import { cd714 } from "./cd714.ts";
-import { cd742, nativeY } from "./cd742.ts";
+import { cd742 } from "./cd742.ts";
 import { db212 } from "./db212.ts";
 import { muv69, nativeY as muvY } from "./muv69.ts";
 
@@ -45,6 +45,9 @@ export interface ComparedDesign {
   mapping: string;
 }
 
+/** The native drawing of the 742 is taller: 4.6 m where the published 4.47 m includes the horn; heights over the 1.8 m deck are scaled. */
+const y742 = (y: number): number => (y <= 1.8 ? y : 1.8 + (y - 1.8) / 0.9286);
+
 const depth = (v: View, p: Vec3): number => (v === "x_front" ? p[0] : v === "x_rear" ? -p[0] : v === "z_right" ? p[2] : -p[2]);
 /** An end BMP of width w px (0.1 m a pixel, centred) and top `top` m: seen from ahead, +Z is on the left. */
 const end = (v: View, p: Vec3, w: number, top: number): [number, number] => [v === "x_front" ? w / 2 - 10 * p[2] : w / 2 + 10 * p[2], 10 * (top - p[1])];
@@ -74,7 +77,7 @@ export const COMPARED: readonly ComparedDesign[] = [
   {
     id: "proc-vehicle-cd-742", title: "Viamont 742 507", folder: "cd-742", build: () => cd742(), depth,
     project: (v, p) => {
-      const q: Vec3 = [p[0], nativeY(p[1]), p[2]];
+      const q: Vec3 = [p[0], y742(p[1]), p[2]];
       return v.startsWith("x") ? end(v, q, 30, 5) : [10 * (6.7 - p[0]), 10 * (5 - q[1])];
     },
     canvas: { x_front: [30, 50], z_left: [140, 50] },

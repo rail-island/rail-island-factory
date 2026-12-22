@@ -38,4 +38,65 @@ All files were downloaded from Wikimedia Commons (1280 px thumbnails, or the ori
 - Author: BederQ
 - Licence: CC BY 4.0
 - Date: 16 February 2025, 15:17:46
-- Shows: 743 007-7 at Liberec: the 743's body (the same as the 742's) in the CD Cargo green paint.
+- Shows: 743 007-7 at Liberec: the side the body is measured on, in the CD Cargo green paint.
+
+## photo-740-534-long-hood-right.jpg
+
+- Commons title: File:Praha, Sidliste Repy, Lokomotiva II.JPG
+- Page: https://commons.wikimedia.org/wiki/File:Praha%2C_S%C3%ADdli%C5%A1t%C4%9B_%C5%98epy%2C_Lokomotiva_II.JPG
+- Author: Aktron
+- Licence: CC BY-SA 3.0 (also 1.0 to 2.5 and GFDL)
+- Date: 9 February 2007
+- Shows: Viamont 740 534-3 from the long hood end, right side: the lettering at the cab, the low grille by the cab, some hood doors open.
+
+## photo-740-534-long-hood-end.jpg
+
+- Commons title: File:Praha, Sidliste Repy, Lokomotiva.JPG
+- Page: https://commons.wikimedia.org/wiki/File:Praha%2C_S%C3%ADdli%C5%A1t%C4%9B_%C5%98epy%2C_Lokomotiva.JPG
+- Author: Aktron
+- Licence: CC BY-SA 3.0 (also 1.0 to 2.5 and GFDL)
+- Date: 9 February 2007
+- Shows: the same locomotive's long hood end: chamfered corners, the narrow louvre, the lamps, the buffer plates and the plough.
+
+## photo-743-002-front.jpg
+
+- Commons title: File:Liberec (33369365898).jpg
+- Page: https://commons.wikimedia.org/wiki/File:Liberec_%2833369365898%29.jpg
+- Author: Kevin Prince
+- Licence: CC BY-SA 2.0
+- Shows: 743 002-8 itself, the short hood end: the paint, the twin lamp, the green flap, the red and white plough.
+
+## photo-743-002-long-hood-left.jpg
+
+- Commons title: File:Liberec (33369367018).jpg
+- Page: https://commons.wikimedia.org/wiki/File:Liberec_%2833369367018%29.jpg
+- Author: Kevin Prince
+- Licence: CC BY-SA 2.0
+- Shows: 743 002-8, the long hood end and left side: the leaning bars, the shutters, the bogie boxes and the tank.
+
+## photo-743-010-short-hood-left.jpg
+
+- Commons title: File:Korenov, Modelovy den na Zubacce (47).jpg
+- Page: https://commons.wikimedia.org/wiki/File:Ko%C5%99enov%2C_Modelov%C3%BD_den_na_Zuba%C4%8Dce_%2847%29.jpg
+- Author: Jan Polak
+- Licence: CC BY-SA 3.0
+- Date: 3 August 2024
+- Shows: 743 010-1 in the same paint on a grey frame: the cab's door, windows and roof.
+
+## photo-742-516-short-hood-left.jpg
+
+- Commons title: File:Lokomotiva 742 516-8 ve Studence.jpg
+- Page: https://commons.wikimedia.org/wiki/File:Lokomotiva_742_516-8_ve_Stud%C3%A9nce.jpg
+- Author: Tom.Rexxy
+- Licence: CC BY-SA 4.0
+- Date: 2 June 2025
+- Shows: 742 516-8: the 742's stack, horns, fan cover, ribbed cab side and sill, bogie frames.
+
+## photo-743-004-right.jpg
+
+- Commons title: File:CDC 743004 Horazdovicepredmesti.jpg
+- Page: https://commons.wikimedia.org/wiki/File:CDC_743004_Horazdovicepredmesti.jpg
+- Author: Matijak
+- Licence: CC BY 4.0
+- Date: 28 July 2014
+- Shows: 743 004-4, the right side: the tall louvre pair and the low grille on the short hood.

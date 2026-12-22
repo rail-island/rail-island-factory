@@ -223,7 +223,25 @@ Not redrawn yet.
 
 ## cd-742
 
-Not redrawn yet.
+CD 740 / 742 / 743, `cd742.ts` (versions, paint), `cd742Body.ts`, `cd742Under.ts`; photographs in
+[PHOTOS.md](../../assets/cd-742/PHOTOS.md) (740 534, 550, 658; 742 516; 743 002, 004, 007, 010).
+
+- **Ends**: a hood as high as the cab and without a window, its corners cut off in wide chamfers (face 1.32 m of
+  1.96 m) and its roof edge sloped; one big lamp at the top; lamp pairs in boxes at the corners. The short end has
+  double doors, the long one a narrow louvre down its middle. A folded plate over the coupling, wide buffer plates
+  with the inner corner cut, a deep end box and a flared plough.
+- **Cab**: 1.8 m long, standing 0.5 m out of the hood on each side under one sheet sloping down from the hood's roof
+  and overhanging it; three wide panes side by side; the door in the front wall beside the hood, a window behind.
+- **Hood side**: pairs of doors with louvres high up, two big shutters at the radiator, seams at full height.
+- **Below**: steps cut in behind the end box, their rails running down to the treads; trough-shaped bogie plates
+  with a pale line along the lower edge.
+- **740** (740 550): plain cab side, eight equal louvres, the lamp in a square plate, a flat fan, the sill cut away over an air reservoir.
+  **742** (742 516): ribbed cab and sill, a fan cover and a tall stack. **743** (743 002): twin lamps behind one glass, boxes on
+  the bogies, a slab-sided tank, no tall stack.
+- **Measured** on `photo-743-007-side.jpg` (81 px/m at the hood, 86 at the cab): hood 11.96 m, eave 4.04 m, roof 4.26 m,
+  cab 2.80 to 4.60 m, panes 2.89 to 3.70 m, shutters -2.71 to -4.55 m.
+- **Differs or guessed**: no photograph of 742 507, of 740 627 or of any 742 in Viamont paint; the 743's right side
+  repeats its left; the 742.7 rebuild (another body) is not included. More: [SOURCES.md](../../assets/cd-742/SOURCES.md).
 
 ## db-dosto
 
