@@ -1,8 +1,8 @@
 import { lodBox, lodLoft } from './lodPrimitives.ts';
 import { lodBar, lodStack } from './lodAir.ts';
-import { lodBlock, LOD_GLASS, LOD_PALETTE, lodPolygon, lodRod } from './lodKit.ts';
+import { lodBlock, LOD_GLASS, LOD_PALETTE, lodPolygon } from './lodKit.ts';
 // The procedural ships: a Viking Line style cruise ferry, a Soviet Kometa
-// hydrofoil and a white lake passenger motor ship, modelled on the photos in
+// hydrofoil (drawn in kometa.ts) and a white lake passenger motor ship, modelled on the photos in
 // assets/<folder>/ and reproducing the hand-authored GLBs of the same names in
 // the webapp's model database (rail-island-webapp db/ships/glb). See
 // docs/models/ships.md.
@@ -26,6 +26,7 @@ import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.t
 import type { Vec3 } from "./meshCore.ts";
 import type { CatalogFields, ProceduralDesign } from "./design.ts";
 import { block } from "./vehicleParts.ts";
+import { hydrofoilFerry, hydrofoilFerryLod } from "./kometa.ts";
 import { measureWaterRig } from "./waterRig.ts";
 
 const PALETTE: Record<string, MaterialSpec> = {
@@ -39,12 +40,6 @@ const PALETTE: Record<string, MaterialSpec> = {
   blackTrim: { color: "#1b1e21" },
   lifeboatOrange: { color: "#e2691f", roughness: 0.5 },
   steelGrey: { color: "#b9bcbd", metallic: 0.2, roughness: 0.5 },
-  // the hydrofoil
-  signalRed: { color: "#c0202c", roughness: 0.5 },
-  hullWhite: { color: "#e9ebe8", roughness: 0.6 },
-  foilDeck: { color: "#8d918c" },
-  foilGlass: { color: "#22303b", metallic: 0.2, roughness: 0.15, glass: true },
-  foilBlue: { color: "#2d5ca8", metallic: 0.2, roughness: 0.45 },
   // the passenger ferry
   lakeWhite: { color: "#f3f4f1", roughness: 0.6 },
   bootStripe: { color: "#33413f", roughness: 0.6 },
@@ -700,166 +695,6 @@ export function cruiseFerry(): MeshBuilder {
   return m;
 }
 
-// --- the hydrofoil ferry ---------------------------------------------------------------
-//
-// A Soviet Kometa type sea-going hydrofoil (assets/hydrofoil-ferry): a narrow
-// hull with a long pointed bow, white with a red bottom band and a red sheer
-// stripe, a long white passenger saloon with a red roof and a row of square
-// windows, the wheelhouse forward with a raked windscreen, a mast, and the blue
-// foils - a dihedral bow foil and a wider stern foil on struts, the propeller
-// shaft and the rudder behind. 34.5 m long, 7.8 m over the foil tips, 8.63 m to
-// the radar; bow at +X. The foils reach y = 0.
-
-const HF_PLAN: Array<[number, number]> = [
-  [-17.25, 1.45], [-16.5, 1.8], [-15.75, 2.1], [-14, 2.4], [-12.5, 2.55], [-8, 2.62], [4, 2.62], [7.5, 2.45],
-  [9.75, 2.05], [11.5, 1.45], [13.75, 0.9], [15, 0.6], [17.25, 0.04],
-];
-const HF_KEEL: Array<[number, number]> = [[-17.25, 1.85], [-14, 1.7], [-10, 1.63], [4, 1.65], [6.5, 1.72], [9, 1.95], [11.5, 2.35], [14, 2.85], [17.25, 3.55]];
-const HF_DECK: Array<[number, number]> = [[-17.25, 4.6], [-12, 4.45], [-5, 4.3], [3, 4.4], [8, 4.6], [12, 4.9], [17.25, 5.5]];
-/** The chine's height above the keel: a shallow V midships, steeper towards the bow. */
-const HF_CHINE: Array<[number, number]> = [[-17.25, 0.6], [6, 0.85], [11, 1.05], [17.25, 1.3]];
-
-const hfPlan = (s: number): number => lerpTable(HF_PLAN, s);
-const hfKeel = (s: number): number => lerpTable(HF_KEEL, s);
-const hfDeck = (s: number): number => lerpTable(HF_DECK, s);
-
-function hfHalfBeam(s: number, y: number): number {
-  const h = Math.max(0, y - hfKeel(s));
-  const c = lerpTable(HF_CHINE, s);
-  const g = h < c ? 0.05 + 0.91 * (h / c) : 0.96 + 0.04 * Math.min(1, (h - c) / 0.8);
-  return hfPlan(s) * g;
-}
-
-/** The height of the hull's bottom at station s and beam |z|, plus `into` (where a strut meets the hull). */
-function hfBottomAt(s: number, z: number, into: number): number {
-  const c = lerpTable(HF_CHINE, s);
-  const f = Math.abs(z) / hfPlan(s);
-  return hfKeel(s) + Math.max(0, Math.min(1, (f - 0.05) / 0.91)) * c + into;
-}
-
-/** A foil: a flat blue blade spanning z from -span to span, chord x0..x1, with dihedral tips up to `tipY`. */
-function hfFoil(m: MeshBuilder, x0: number, x1: number, y: number, inner: number, span: number, tipY: number): void {
-  const t = 0.12;
-  m.scope("blade", () => block(m, "foilBlue", x0, x1, y, y + t, -inner, inner));
-  m.scope("tips", () => {
-    for (const side of [1, -1]) {
-      const q: Ring = [[side * inner, y], [side * span, tipY], [side * span, tipY + t], [side * inner, y + t]];
-      m.sweep("foilBlue", "x", q, x0 + 0.05, q, x1 - 0.05);
-    }
-  });
-}
-
-export function hydrofoilFerry(): MeshBuilder {
-  const m = new MeshBuilder(PALETTE);
-  const F = ALONG_X;
-  const stations = [-17.25, -16.5, -15.75, -14, -12.5, -10, -6, -2, 2, 4, 6, 7.5, 8.5, 9.75, 10.75, 11.5, 12.5, 13.75, 15, 16.2, 17.25];
-  m.scope("hull", () => {
-    hullShell(m, {
-      frame: F,
-      stations,
-      keel: hfKeel,
-      deck: hfDeck,
-      halfBeam: hfHalfBeam,
-      bands: [
-        { mat: "signalRed", top: (s) => Math.max(2.4, hfKeel(s) + 0.8), cuts: [0.5, 1] },
-        { mat: "hullWhite", top: (s) => hfDeck(s) - 0.55 },
-        { mat: "signalRed" },
-      ],
-      deckMat: "foilDeck",
-    });
-  });
-
-  const SUP_X0 = -15.55;
-  const SUP_X1 = 11.55;
-  const supHalf = (s: number): number => Math.min(2.4, 1.85 + (s - SUP_X0) * 0.7, hfPlan(s) - 0.2, 2.4 - Math.max(0, s - 8.5) * 0.3);
-  m.scope("saloon", () => {
-    const ring = planRing(SUP_X0, SUP_X1, supHalf, 30, "x");
-    m.prism("hullWhite", ring, 4.2, 6.4, false);
-    m.scope("roof", () => {
-      const roof = planRing(SUP_X0 - 0.05, SUP_X1 + 0.05, (s) => supHalf(s) + 0.05, 30, "x");
-      m.loft("signalRed", roof, 6.4, planRing(SUP_X0 + 0.2, SUP_X1 - 0.3, (s) => supHalf(s) - 0.2, 30, "x"), 6.65);
-    });
-    m.scope("windows", () => {
-      const xs = Array.from({ length: 15 }, (_, i) => -13.7 + i * 1.52);
-      paneRow(m, "foilGlass", F, xs.slice(1, 14), 0.82, 5.2, 5.95, 2.4);
-      paneRow(m, "foilGlass", F, [xs[0]!], 0.55, 5.2, 5.95, 2.4);
-      paneRow(m, "foilGlass", F, [xs[14]!], 0.82, 5.25, 6.0, supHalf(xs[14]!));
-    });
-    m.scope("aft door", () => paneEnd(m, "foilGlass", F, SUP_X0, -1, [0], 0.9, 4.6, 6.1));
-  });
-
-  m.scope("wheelhouse", () => {
-    const hw = 1.65;
-    m.scope("shell", () => {
-      const prof: Ring = [[4.45, 6.6], [9.45, 6.6], [9.9, 6.6], [9.4, 7.42], [4.45, 7.65]];
-      m.sweep("hullWhite", "z", prof, -hw, prof, hw);
-    });
-    m.scope("roof edge", () => {
-      const prof: Ring = [[4.4, 7.6], [9.45, 7.37], [9.5, 7.47], [4.4, 7.72]];
-      m.sweep("signalRed", "z", prof, -hw - 0.05, prof, hw + 0.05);
-    });
-    m.scope("windscreen", () => {
-      // a dark pane just proud of the raked front
-      const a: [number, number] = [9.86, 6.75];
-      const b: [number, number] = [9.43, 7.36];
-      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const nx = (b[1] - a[1]) / len;
-      const ny = -(b[0] - a[0]) / len;
-      const off = (p: [number, number], d: number): [number, number] => [p[0] + nx * d, p[1] + ny * d];
-      const pane: Ring = [off(a, -0.01), off(a, 0.03), off(b, 0.03), off(b, -0.01)];
-      m.sweep("foilGlass", "z", pane, -hw + 0.12, pane, hw - 0.12);
-    });
-    m.scope("side windows", () => paneRow(m, "foilGlass", F, [5.1, 6.0, 6.9, 7.8], 0.6, 6.95, 7.4, hw));
-  });
-
-  m.scope("mast", () => {
-    bar(m, "foilDeck", [3.25, 6.6, 0], [3.25, 8.5, 0], 0.07, 6);
-    block(m, "foilDeck", 3.2, 3.3, 8.0, 8.06, -1.05, 1.05);
-    block(m, "hullWhite", 3.05, 3.45, 8.5, 8.63, -0.78, 0.78);
-  });
-
-  m.scope("bow foil", () => {
-    hfFoil(m, 9.5, 10.63, 0.17, 2.45, 3.15, 0.65);
-    m.scope("struts", () => {
-      for (const z of [-1.45, -0.75, 0.75, 1.45]) {
-        const zb = z * 1.35;
-        const top = hfBottomAt(10.05, z + Math.sign(z) * 0.08, 0.25);
-        const q: Ring = [[zb - 0.08, 0.25], [zb + 0.08, 0.25], [z + 0.08, top], [z - 0.08, top]];
-        m.sweep("foilBlue", "x", q, 9.65, q, 10.45);
-      }
-    });
-  });
-  m.scope("stern foil", () => {
-    hfFoil(m, -12.2, -11.05, 0.0, 2.45, 3.9, 0.62);
-    m.scope("struts", () => {
-      for (const z of [-2.15, -1.4, 1.4, 2.15]) {
-        const zb = z * 1.1;
-        const top = hfBottomAt(-11.6, z + Math.sign(z) * 0.09, 0.25);
-        const q: Ring = [[zb - 0.09, 0.08], [zb + 0.09, 0.08], [z + 0.09, top], [z - 0.09, top]];
-        m.sweep("foilBlue", "x", q, -12.05, q, -11.2);
-      }
-    });
-  });
-  m.scope("propulsion", () => {
-    m.scope("shaft bracket", () => block(m, "foilBlue", -12.0, -11.3, 0.7, 1.75, -0.12, 0.12));
-    m.scope("nacelle", () => spindle(m, "foilBlue", "x", 0, 0.72, [[-14.6, 0.08, 0.08], [-14.2, 0.17, 0.17], [-12.4, 0.2, 0.2], [-11.9, 0.08, 0.08]], 8));
-    m.scope("shaft", () => spindle(m, "foilDeck", "x", 0, 0.72, [[-15.75, 0.05, 0.05], [-14.5, 0.05, 0.05]], 6));
-    m.scope("propeller", () => {
-      ball(m, "foilDeck", -15.85, 0.72, 0, 0.14, 8);
-      for (let i = 0; i < 3; i++) {
-        const a = (i / 3) * Math.PI * 2 + Math.PI / 2;
-        const tip: Vec3 = [-15.85, 0.72 + Math.sin(a) * 0.62, Math.cos(a) * 0.62];
-        const nz = Math.cos(a + Math.PI / 2) * 0.16;
-        const ny = Math.sin(a + Math.PI / 2) * 0.16;
-        m.slab("foilDeck", [[-15.8, 0.72 + ny, nz], [-15.8, 0.72 - ny, -nz], [tip[0], tip[1], tip[2]]], [-0.1, 0, 0]);
-      }
-    });
-    m.scope("rudder", () => block(m, "foilBlue", -17.05, -16.1, 0.57, 2.0, -0.05, 0.05));
-  });
-  withWater(m, 0.28, "x");
-  return m;
-}
-
 // --- the passenger ferry ---------------------------------------------------------------
 //
 // A white lake passenger motor ship (assets/passenger-ferry): a full white hull
@@ -1092,6 +927,9 @@ export const SHIP_CATALOG: CatalogFields = {
   source: "Rail Island",
 };
 
+// the standalone JS models are built from this module's exports
+export { hydrofoilFerry, hydrofoilFerryLod };
+
 /** Every design of the family, by catalog id; `references` is the folder of its source photos under assets/. */
 export const SHIPS: ProceduralDesign[] = [
   { id: "proc-vehicle-cruise-ferry", game: { weight: 220, power: 1600, maxspeed: 40, accel: 0.5, draftFrac: 0.17 }, title: "Cruise Ferry", build: cruiseFerry, buildLod: cruiseFerryLod, references: "cruise-ferry", catalog: { ...SHIP_CATALOG, yaw:180 } },
@@ -1111,7 +949,7 @@ export function cruiseFerryLod(): MeshBuilder {
   return m;
 }
 
-// --- the distant hydrofoil and passenger ferry --------------------------------------------
+// --- the distant passenger ferry ----------------------------------------------------------
 //
 // As the cruise ferry's: the hull as plan rings stacked in its paint bands (the
 // full model's own plan, keel and section tables), the superstructure as prisms,
@@ -1130,52 +968,6 @@ function lodPlan(ss: readonly number[], half: (s: number) => number, along: "x" 
 function lodPane(m: MeshBuilder, F: Frame, a0: number, a1: number, y0: number, y1: number, b0: number, b1: number, side: number): void {
   const [u0, u1] = [side * (b0 + 0.03), side * (b1 + 0.03)];
   lodPolygon(m, LOD_GLASS, [F(a0, y0, u0), F(a1, y0, u1), F(a1, y1, u1), F(a0, y1, u0)], F(0, 0, side));
-}
-
-export function hydrofoilFerryLod(): MeshBuilder {
-  const m = new MeshBuilder({ ...LOD_PALETTE, ...PALETTE });
-  // the bow tip at height y: as far forward as the keel lies below it
-  const bow = (y: number): number => {
-    let x = 4;
-    while (x < 17.25 && hfKeel(x + 0.05) <= y) x += 0.05;
-    return x;
-  };
-  const ring = (y: number) => lodPlan([-17.25, 4, Math.min(9.75, bow(y) - 0.5), bow(y)], (s) => (s >= bow(y) - 1e-9 ? 0 : hfHalfBeam(s, Math.max(y, hfKeel(s) + 0.3))), "x");
-  m.scope("hull", () => lodStack(m, [1.9, 2.4, 4.05, 4.6].map((y) => [y, ring(y)] as const), ["signalRed", "hullWhite", "signalRed"], "foilDeck"));
-  m.scope("saloon", () => {
-    const w = (s: number): number => Math.min(2.4, 1.85 + (s + 15.55) * 0.7, hfPlan(s) - 0.2, 2.4 - Math.max(0, s - 8.5) * 0.3);
-    const xs = [-15.55, 8.5, 11.55];
-    lodStack(m, [[4.6, lodPlan(xs, w, "x")], [6.5, lodPlan(xs, w, "x")]], ["hullWhite"], "signalRed");
-    for (const side of [1, -1]) lodPane(m, ALONG_X, -14.1, 8.4, 5.2, 5.95, 2.4, 2.4, side);
-  });
-  m.scope("wheelhouse", () => {
-    // the profile swept across: white sides, the raked windscreen, the red roof (its back stands against the mast)
-    const hw = 1.65;
-    const p: Array<[number, number]> = [[4.45, 6.5], [9.9, 6.5], [9.4, 7.42], [4.45, 7.65]];
-    for (const z of [-hw, hw]) lodPolygon(m, "hullWhite", p.map(([x, y]): Vec3 => [x, y, z]), [0, 0, z]);
-    const wall = (i: number, j: number, mat: string, n: Vec3) => lodPolygon(m, mat, [[p[i]![0], p[i]![1], -hw], [p[j]![0], p[j]![1], -hw], [p[j]![0], p[j]![1], hw], [p[i]![0], p[i]![1], hw]], n);
-    wall(1, 2, LOD_GLASS, [1, 0.6, 0]);
-    wall(2, 3, "signalRed", [0.05, 1, 0]);
-  });
-  // the mast up to the radar, the full model's top
-  m.scope("mast", () => lodRod(m, "hullWhite", [3.25, 7.4, 0], [3.25, 8.63, 0], 0.12));
-  m.scope("foils", () => {
-    // each foil's top, a shallow V reaching y = 0, under a plate standing for its struts
-    const foil = (x0: number, x1: number, y: number, inner: number, span: number, tipY: number, struts: number) => {
-      const cs: Array<[number, number]> = [[-span, tipY], [-inner, y], [inner, y], [span, tipY]];
-      for (let i = 0; i + 1 < cs.length; i++) {
-        const [a, b] = [cs[i]!, cs[i + 1]!];
-        lodPolygon(m, "foilBlue", [[x0, a[1] + 0.12, a[0]], [x1, a[1] + 0.12, a[0]], [x1, b[1] + 0.12, b[0]], [x0, b[1] + 0.12, b[0]]], [0, 1, 0]);
-      }
-      const xm = (x0 + x1) / 2;
-      for (const [dx, n] of [[0.08, 1], [-0.08, -1]] as const) {
-        lodPolygon(m, "foilBlue", [[xm + dx, y + 0.12, -struts], [xm + dx, y + 0.12, struts], [xm + dx, 2.3, struts * 0.75], [xm + dx, 2.3, -struts * 0.75]], [n, 0, 0]);
-      }
-    };
-    foil(9.5, 10.63, 0.17, 2.45, 3.15, 0.53, 1.6);
-    foil(-12.2, -11.05, -0.12, 2.45, 3.9, 0.5, 2.3);
-  });
-  return m;
 }
 
 export function passengerFerryLod(): MeshBuilder {
