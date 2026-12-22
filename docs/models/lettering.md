@@ -54,7 +54,7 @@ returns the triangles per material, from `at` or centred on it.
 | `veh-cd-150` | `cdBlue` (CD 150 blue) | "České dráhy" 0.13 m after the emblem | - |
 | `veh-cd-263` | `cd371Blue` (CD 371 blue) | "České dráhy" 0.15 m after the emblem | - |
 | `veh-cd-750` | `cd754Blue` (CD 754 blue) | "České dráhy" 0.14 m after the emblem, behind the radiator | - |
-| `veh-vectron` | `regiojet` | "\|\| REGIO" red, "JET" navy, 0.50 m, behind the cab door at the reader's left | the same, 0.10 m, left of the middle |
+| `veh-vectron` | `regiojet` | "\|\| REGIO" red, "JET" navy, 0.72 m, behind the cab door at the reader's left | the same, 0.15 m, in the middle of the hatch |
 | `veh-uic-z-coach` | `operator=regiojet` | "\|\| REGIO" red, "JET" navy, 0.32 m, on the lower yellow 6 m left of the middle | - |
 | `veh-cd-460` | `cdBlue` (CD 460 blue) | "České dráhy" navy, 0.12 m, after the emblem near the inner end of both cars | - |
 | `veh-cd-471` | `cdBlue` (CD 471 blue) | "City Elefant" white, 0.21 m, on the navy upper wall over the cab end of the motor car and the driving trailer | - |
