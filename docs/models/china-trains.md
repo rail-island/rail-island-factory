@@ -13,7 +13,7 @@ Railway's trains. Every design here is filed under China.
 |---|---|---|---|---|
 | `proc-vehicle-cr-cr400af` | Fuxing CR400AF | series, its own cab face (`generator/cnCr400af.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`red`, `smart`) | 27.6 m and 25.65 m cars, 209 m for eight; 350 km/h |
 | `proc-vehicle-cr-cr400bf` | Fuxing CR400BF | series, its own cab face (`generator/cnCr400bf.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`gold`, `red`) | 27.35 / 25.7 m cars, 8 cars 208.9 m; 350 km/h |
-| `proc-vehicle-cr-crh380a` | CRH380A | series, its own cab face (`generator/cnCrh380a.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the 12 m nose; 26.5 m + 25.0 m cars; 350 km/h |
+| `proc-vehicle-cr-crh380a` | CRH380A | series, its own nose (`generator/cnCrh380a.ts`, `cnCrh380aNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the silver bullet nose; 26.5 m + 25.0 m cars; 350 km/h |
 | `proc-vehicle-cr-crh380am` | CRH380AM | series, the CRH380A's body with its own duck-bill nose (`generator/cnCrh380am.ts`), Shinkansen gauge | `unit`, `cars` 2 - 6 | 6M0T test train; 500 km/h |
 | `proc-vehicle-cr-crh2a` | CRH2A | series, Shinkansen gauge, its own E2 cab face (`generator/cnCrh2a.ts`) | `unit`, `cars` 2 - 8 | 25.7 / 25 m cars, 9.2 m E2 nose; 250 km/h |
 | `proc-vehicle-cr-crh3c` | CRH3C | series, the ICE 3's Velaro cab face (`cnCrh3c.ts`) | `unit`, `cars` 2 - 8 | end 25.675 m, middle 24.775 m, 3.1 m wide (real 3.265 m), 3.89 m high; 350 km/h |

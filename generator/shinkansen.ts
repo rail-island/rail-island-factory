@@ -167,6 +167,8 @@ export interface ShinkansenSeries {
   bogieCentres: number;
   wheelR: number;
   wheelbase: number;
+  /** The height the bogies' air springs reach up to (default the skirt's bottom, B): the belly over the bogie where the skirt hangs lower than the bogie frame's top. */
+  bolster?: number;
   liveries: Record<string, ShinkansenLivery>;
   /** Per car, for the game: weight (t), power (kW) of a motor car, the top speed, seats. */
   weight: { end: number; middle: number };
