@@ -312,8 +312,8 @@ function powerSide(m: MeshBuilder, L: Livery, k: SideSkin, s: number): void {
   const [foot, head] = L.bandFrom;
   m.scope("cab windows", () => {
     // the grey field round them: the PSE's frame, the Atlantique's grey cab roof running down to the sill
-    if (pse) sidePaint(m, k, s, "cabFrame", boxPoly(JOIN, 4.73, N.sill, 3.24));
-    else sidePaint(m, k, s, "cabGrey", [[JOIN, N.sill], [4.73, N.sill], [5.82, N.gutter], [JOIN, N.gutter]]);
+    if (pse) sidePaint(m, k, s, "cabFrame", boxPoly(JOIN - 0.012, 4.73, N.sill, 3.24));
+    else sidePaint(m, k, s, "cabGrey", [[JOIN - 0.012, N.sill], [4.73, N.sill], [5.82, N.gutter], [JOIN - 0.012, N.gutter]]);
     const pane = (pts: Pt[], big: Pt[]) => {
       m.scope("frame", () => sidePaint(m, k, s, "screenFrame", big, 0.01));
       m.scope("glass", () => sidePaint(m, k, s, "cabGlass", pts, 0.016));
