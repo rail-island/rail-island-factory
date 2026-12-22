@@ -66,7 +66,7 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
 | MDmot Btx | 22.06 m over buffers | about 6,900 |
 | ICE 1 power car | 20.56 m over couplers | about 6,400 |
 | ICE 1 coach, restaurant | 26.40 m over couplers | about 4,700 and 5,100 |
-| TGV power car (PSE, Atlantique) | 22.15 m over couplers | about 12,000 and 10,500 |
+| TGV power car (PSE, Atlantique) | 22.15 m over couplers | about 12,200 and 11,900 |
 | TGV trailer set, 1 car | 21.845 m over couplers | about 6,400 to 6,600 |
 | TGV trailer set, n cars | 2 x 21.845 m + (n - 2) x 18.70 m | about 11,000 (2 cars) to 27,300 (6 cars) |
 | TGV full train, n vehicles | 2 x 22.15 m + the set of n - 2 (88.0 m for 4) | about 21,700 (3) to 37,300 (8) |

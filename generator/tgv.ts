@@ -127,6 +127,8 @@ const LIVERIES: Record<TgvLivery, Livery> = {
     paint: "pse",
     palette: {
       orange: { color: "#ee7420", roughness: 0.45 },
+      seamLine: { color: "#a5531c", roughness: 0.7 },
+      coverSeam: { color: "#5c3317", roughness: 0.8 },
       orangeDark: { color: "#b9520f", roughness: 0.55 },
       white: { color: "#f1f0ea", roughness: 0.45 },
       band: { color: "#43484e", roughness: 0.5 },
@@ -136,7 +138,7 @@ const LIVERIES: Record<TgvLivery, Livery> = {
       screenFrame: { color: "#a9afb5", roughness: 0.4 },
       lampFrame: { color: "#d2d2cc", roughness: 0.35 },
       roof: { color: "#7b7f86", roughness: 0.7 },
-      plough: { color: "#6d7075", roughness: 0.5, metallic: 0.2 },
+      plough: { color: "#8d9196", roughness: 0.5, metallic: 0.2 },
     },
     cab: [[0.25, N.white0, "orange"], [N.white0, N.white1, "white"], [N.white1, N.gutter, "orange"], [N.gutter, N.roof, "roof"]],
     body: [[0.25, N.white0, "orange"], [N.white0, N.white1, "white"], [N.white1, N.band1, "band"], [N.band1, N.line1, "white"], [N.line1, N.gutter, "orange"], [N.gutter, N.roof, "roof"]],
@@ -150,6 +152,8 @@ const LIVERIES: Record<TgvLivery, Livery> = {
   atlantique: {
     paint: "atlantique",
     palette: {
+      seamLine: { color: "#7f8488", roughness: 0.7 },
+      coverSeam: { color: "#4b4f52", roughness: 0.8 },
       silver: { color: "#c3c8cd", roughness: 0.35, metallic: 0.3 },
       silverSide: { color: "#ced4dc", roughness: 0.4, metallic: 0.15 },
       greyLow: { color: "#b0b4b6", roughness: 0.5, metallic: 0.1 },
@@ -325,12 +329,12 @@ function powerSide(m: MeshBuilder, L: Livery, k: SideSkin, s: number): void {
   });
   m.scope("cab door", () => {
     const [a, b] = pse ? [5.52, 6.2] : [5.58, 6.18];
-    sideLine(m, k, s, "seam", [[a, 1.2], [a, 2.66], [a + 0.1, 3.2], [b - 0.14, 3.2], [b, 2.66], [b, 1.2], [a, 1.2]], 0.022, 0.011);
+    sideLine(m, k, s, "seamLine", [[a, 1.2], [a, 2.66], [a + 0.1, 3.2], [b - 0.14, 3.2], [b, 2.66], [b, 1.2], [a, 1.2]], 0.01, 0.011);
     // the recessed grab rails either side
-    for (const d of [a - 0.07, b + 0.07]) sidePaint(m, k, s, "louvre", boxPoly(d - 0.03, d + 0.03, 1.25, 2.62), 0.011);
+    for (const d of [a - 0.07, b + 0.07]) sidePaint(m, k, s, "grilleFrame", boxPoly(d - 0.016, d + 0.016, 1.25, 2.62), 0.011);
   });
   m.scope("cab panel", () => {
-    sideLine(m, k, s, "seam", [[4.03, 1.32], [4.03, 2.46], [4.66, 2.46], [4.66, 1.32], [4.03, 1.32]]);
+    sideLine(m, k, s, "seamLine", [[4.03, 1.32], [4.03, 2.46], [4.66, 2.46], [4.66, 1.32], [4.03, 1.32]]);
     if (pse) sideText(m, k, s, "white", TGV_NUMBERS.pse, 4.16, 4.53, 1.95, 0.26, 0.05, 0.08);
   });
   const [p0, p1] = pse ? [8.15, 17.15] : [7.08, 19.55];
@@ -340,7 +344,7 @@ function powerSide(m: MeshBuilder, L: Livery, k: SideSkin, s: number): void {
     sidePaint(m, k, s, "panel", boxPoly(p0, p1, y0, y1));
     const n = pse ? 36 : 50, pitch = (p1 - p0) / n;
     for (let i = 0; i < n; i++) sidePaint(m, k, s, "panelRib", boxPoly(p0 + (i + 0.35) * pitch, p0 + (i + 0.7) * pitch, y0 + 0.03, y1 - 0.03), 0.008);
-    if (pse) for (const [a, b] of [[6.75, 7.6], [20.6, 21.3]] as const) sideLine(m, k, s, "seam", [[a, y0], [a, y1], [b, y1], [b, y0], [a, y0]], 0.016);
+    if (pse) for (const [a, b] of [[6.75, 7.6], [20.6, 21.3]] as const) sideLine(m, k, s, "seam", [[a, y0], [a, y1], [b, y1], [b, y0], [a, y0]], 0.01);
   });
   m.scope("roof grille", () => {
     // the intakes in the hood's side: ten bays between raised ribs, slats across each
@@ -359,8 +363,8 @@ function powerSide(m: MeshBuilder, L: Livery, k: SideSkin, s: number): void {
   });
   // the skirt's panel joints and the filler box above them
   m.scope("skirt", () => {
-    for (const d of [8.6, 10.3, 12.0, 13.7, 15.4]) sideLine(m, k, s, "seam", [[d, 0.34], [d, 0.98]], 0.018);
-    sideLine(m, k, s, "seam", [[7.4, 0.98], [16.6, 0.98]], 0.018);
+    for (const d of [8.6, 10.3, 12.0, 13.7, 15.4]) sideLine(m, k, s, "seamLine", [[d, 0.34], [d, 0.98]], 0.01);
+    sideLine(m, k, s, "seamLine", [[7.4, 0.98], [16.6, 0.98]], 0.01);
     sidePaint(m, k, s, "grilleFrame", boxPoly(12.4, 12.7, 1.26, 1.42), 0.006);
   });
 }

@@ -52,7 +52,7 @@ Each holds `vehicle.xml` (the unchanged Windows-1250 metadata), `index.xml`, `im
 
 ## Deliberate choices
 
-- PSE set 12 and Atlantique set 330: both numbers are read off photographs of that livery. The PSE's cover carries the dark grille with white SNCF letters (set 04); set 53 has a plain cover.
+- PSE set 12 and Atlantique set 330: both numbers are read off photographs of that livery. Set 12's own photograph shows the cover's dark grille with white SNCF letters (set 04 too); on set 47 they are dark, and set 53 has a plain cover.
 - Real sets carry two pantographs on each power car, of different types for 1.5 kV and 25 kV; the model carries one raised single-arm pantograph.
 - The trailers' windows and doors follow the first and second trailers of the photographs; the bar car and the first class cars' other window spacing are not drawn.
 - Trailers carry half a Jacobs bogie at each joint (docs/models/foreign-units.md, "How the cars couple").

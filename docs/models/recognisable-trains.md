@@ -41,8 +41,9 @@ nose tip (d) and over the rail (y).
   its edges creased from the coupler cover's corners (1.04 m off the centre) to the cab windows' sill (1.29 m).
   The hinged **coupler cover** (y 0.88 to 1.59) with its middle seam. Two **lamp panels** (0.27 to 1.16 m off the
   centre, y 1.67 to 1.95), red lamp inside and white outside, either side of a ribbed intake, under an arched seam.
-  The raked two-pane **windscreen** (d 2.5 to 3.2) in a grey frame, a slanted pane round each corner. The curved
-  plough under the chin.
+  The raked two-pane **windscreen** (d 2.5 to 3.2) in a grey frame, a slanted pane round each corner, the
+  bonnet's rim as a visor along its foot. The chin curving in under the cover (y 0.88 to 0.72) and running out into the
+  flared **lip** that wraps it back along the skirt; the skirt down to y 0.3, its end slanting up ahead of the bogie.
 - **PSE and Atlantique.** PSE: a dark grille with SNCF across the cover, light lamp frames, the white band from the
   cover's edge, an orange strip over the grey cab windows, a hood stepping up behind the cab (y 3.6 to 4.1, d 5 to 6).
   Atlantique: a plain cover, the grey cab roof running into the hood in one line and slanting down to the sill.
@@ -53,7 +54,8 @@ nose tip (d) and over the rail (y).
 - **Roof and rear.** Ten grille bays in the hood's sides (d 6.6 to 13.1), the lamp behind its pane on the hood's front,
   the pantograph's well between low walls (PSE from d 13.2, Atlantique d 17 to 20.3), a flat dark rear wall with a door.
 - **Not as the real one.** One pantograph instead of two; no clear covers standing off the lamps; the letters are
-  drawn in one stroke width; no bar car, and every trailer has the same windows. The plough's depth is estimated.
+  drawn in one stroke width; no bar car, and every trailer has the same windows. The skirt is drawn 5 cm lower than set 47's photograph measures,
+  to meet the body's skirts.
 
 ## tgv-duplex
 

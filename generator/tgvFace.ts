@@ -25,7 +25,7 @@ export const NOSE = {
   /** The nose surface's back: the pillar behind the cab's middle side window. */
   join: 3.92,
   /** The body's underside over the bogies, and the nose skirt's bottom. */
-  floor: 0.945, skirt: 0.38,
+  floor: 0.945, skirt: 0.3,
   /** The paint: the white band's foot and head, the band's head, the white line over it, the gutter under the roof. */
   white0: 1.09, white1: 1.58, band1: 2.66, line1: 2.76, gutter: 3.4,
   /** The cab window's sill and head, the cab roof's crown and the hood's. */
@@ -49,10 +49,10 @@ export const shellHalf = (y: number): number => edgeAt(HALF.map(([z, h]): Pt => 
 // the nose surface: by height, the centre line's depth, how far the crease lies
 // behind it, the crease's place across and the flank's run to the full width
 
-const CENTRE: Pt[] = [[0.38, 1.35], [0.6, 0.8], [0.88, 0.07], [0.96, 0.02], [1.36, 0.0], [1.42, 0.07], [1.59, 0.3], [1.72, 0.45], [1.93, 0.79], [2.18, 1.23], [2.445, 1.67], [2.656, 2.08], [2.74, 2.24], [2.77, 2.52], [3.24, 3.14], [3.36, 3.3], [3.46, 3.47], [3.54, 3.67], [3.6, 3.92]];
-const BOW: Pt[] = [[0.38, 0.6], [0.88, 0.46], [1.42, 0.45], [1.6, 0.48], [1.9, 0.54], [2.28, 0.74], [2.5, 0.92], [2.74, 0.95], [2.77, 0.56], [3.24, 0.46], [3.45, 0.32], [3.54, 0.18], [3.6, 0.0]];
-const CREASE: Pt[] = [[0.38, 0.78], [0.88, 1.03], [1.42, 1.04], [1.6, 1.08], [1.9, 1.2], [2.28, 1.29], [2.74, 1.29], [2.77, 1.13], [3.24, 1.02], [3.45, 0.93], [3.6, 0.6]];
-const FLANK: Pt[] = [[0.38, 0.7], [0.88, 1.35], [1.42, 1.3], [1.9, 0.85], [2.28, 0.65], [2.74, 0.6], [2.77, 0.62], [3.24, 0.32], [3.45, 0.1], [3.54, 0.03], [3.6, 0.0]];
+const CENTRE: Pt[] = [[0.3, 1.3], [0.6, 0.74], [0.72, 0.56], [0.8, 0.4], [0.88, 0.07], [0.96, 0.02], [1.36, 0.0], [1.42, 0.07], [1.59, 0.3], [1.72, 0.45], [1.93, 0.79], [2.18, 1.23], [2.445, 1.67], [2.656, 2.08], [2.74, 2.24], [2.77, 2.52], [3.24, 3.14], [3.36, 3.3], [3.46, 3.47], [3.54, 3.67], [3.6, 3.92]];
+const BOW: Pt[] = [[0.3, 0.6], [0.88, 0.46], [1.42, 0.45], [1.6, 0.48], [1.9, 0.54], [2.28, 0.74], [2.5, 0.92], [2.74, 0.95], [2.77, 0.56], [3.24, 0.46], [3.45, 0.32], [3.54, 0.18], [3.6, 0.0]];
+const CREASE: Pt[] = [[0.3, 0.76], [0.88, 1.03], [1.42, 1.04], [1.6, 1.08], [1.9, 1.2], [2.28, 1.29], [2.74, 1.29], [2.77, 1.13], [3.24, 1.02], [3.45, 0.93], [3.6, 0.6]];
+const FLANK: Pt[] = [[0.3, 0.66], [0.88, 1.35], [1.42, 1.3], [1.9, 0.85], [2.28, 0.65], [2.74, 0.6], [2.77, 0.62], [3.24, 0.32], [3.45, 0.1], [3.54, 0.03], [3.6, 0.0]];
 
 /** The nose's depth behind the tip plane at (lat, y): the bow out to the crease, then the flank. */
 export function noseDepth(lat: number, y: number): number {
@@ -66,7 +66,7 @@ export function noseDepth(lat: number, y: number): number {
 /** How far the coupler cover's latch stands ahead of the skin's tip: the skin stands that much back from the coupling plane. */
 export const NOSE_LIP = 0.018;
 
-const HEIGHTS = [0.38, 0.6, 0.88, 0.94, 0.96, 1.09, 1.36, 1.42, 1.59, 1.75, 1.93, 2.18, 2.445, 2.656, 2.74, 2.77, 3.0, 3.24, 3.36, 3.46, 3.54, 3.6];
+const HEIGHTS = [0.3, 0.45, 0.6, 0.72, 0.8, 0.88, 0.94, 0.96, 1.09, 1.36, 1.42, 1.59, 1.75, 1.93, 2.18, 2.445, 2.656, 2.74, 2.77, 3.0, 3.24, 3.36, 3.46, 3.54, 3.6];
 
 /** The white band's head on the nose: it falls from the cab's 1.58 m to 1.37 m at the coupler cover. */
 const WHITE_HEAD: Pt[] = [[0.5, 1.37], [1.3, 1.47], [2.2, 1.54], [3.2, 1.58]];
@@ -108,7 +108,7 @@ function nose(paint: TgvPaint): BusFace {
   return {
     face: {
       dJoin: N.join, dSide: 3.0,
-      joinBack: [[N.skirt, 2.78], [0.94, 3.24], [0.96, N.join], [N.roof, N.join]],
+      joinBack: [[N.skirt, 2.72], [0.94, 3.24], [0.96, N.join], [N.roof, N.join]],
       profile: CENTRE, bulge: BOW, corner: HEIGHTS.map((y): Pt => [y, shellHalf(y) - edgeAt(CREASE, y)]), cornerDepth: FLANK,
       reshape: (lat, y) => noseDepth(lat, y),
       rows: HEIGHTS, cols: [5, 4, 1, 1], tolerance: 0.014,
@@ -151,20 +151,20 @@ function fittings(m: MeshBuilder, n: CabNose, paint: TgvPaint): void {
     }
   };
   const [y0, yb, y1] = N.coverY;
-  const c = N.cover - 0.015;
+  const c = N.cover - 0.015, foot = y0 + 0.08;
   m.scope("coupler cover", () => {
     // the hinged cover's outline and its middle seam
-    strip("seam", [
-      [-c, y0], [-c, yb], [-c, 1.44], [-c + 0.05, 1.5], [-0.824, 1.532], [-0.618, 1.56], [-0.412, 1.575], [-0.206, 1.585], [0, y1],
-      [0.206, 1.585], [0.412, 1.575], [0.618, 1.56], [0.824, 1.532], [c - 0.05, 1.5], [c, 1.44], [c, yb], [c, y0],
-    ], 0.024);
-    strip("seam", [[0, y0], [0, 1.28]], 0.024);
-    strip("seam", [[0, yb], [0, 1.42], [0, y1]], 0.024);
+    strip("coverSeam", [
+      [-c, foot], [-c, yb], [-c, 1.44], [-c + 0.05, 1.5], [-0.824, 1.532], [-0.618, 1.56], [-0.412, 1.575], [-0.206, 1.585], [0, y1],
+      [0.206, 1.585], [0.412, 1.575], [0.618, 1.56], [0.824, 1.532], [c - 0.05, 1.5], [c, 1.44], [c, yb], [c, foot],
+    ], 0.015);
+    strip("coverSeam", [[0, foot], [0, 1.28]], 0.015);
+    strip("coverSeam", [[0, yb], [0, 1.42], [0, y1]], 0.015);
     // the cover's latch on that seam is the car's foremost point, NOSE_LIP ahead of the skin's tip
     const x = n.s.xTip + NOSE_LIP;
-    m.slab("seam", [[x, 1.28, 0.016], [x, 1.28, -0.016], [x, yb, -0.016], [x, yb, 0.016]], [-NOSE_LIP - 0.02, 0, 0]);
+    m.slab("coverSeam", [[x, 1.28, 0.009], [x, 1.28, -0.009], [x, yb, -0.009], [x, yb, 0.009]], [-NOSE_LIP - 0.02, 0, 0]);
     // the draw hook's lever under the cover
-    m.rod("plough", [n.s.xTip - 0.14, 0.9, 0.02], [n.s.xTip - 0.03, 0.8, 0.2], 0.018, 6);
+    m.rod("plough", [n.s.xTip - 0.3, 0.86, 0.02], [n.s.xTip - 0.05, 0.75, 0.2], 0.018, 6);
   });
   if (pse)
     m.scope("nose grille", () => {
@@ -179,7 +179,7 @@ function fittings(m: MeshBuilder, n: CabNose, paint: TgvPaint): void {
       };
       bar("grilleFrame", 0.965, 1.285, 0.008);
       for (let i = 0; i < 5; i++) bar("grille", 0.977 + i * 0.061, 0.977 + i * 0.061 + 0.044, 0.014, 0.02);
-      faceText(tile, "SNCF", 0.0, 1.035, 0.18, 0.25, "white", 0.036);
+      blockSncf((q) => tile("white", q, 0.018));
     });
   // the ribbed intake between the lamps
   m.scope("lamp grille", () => {
@@ -209,7 +209,7 @@ function fittings(m: MeshBuilder, n: CabNose, paint: TgvPaint): void {
       for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (noseDepth(lat, mid) < 1.32) lo = mid; else hi = mid; }
       pts.push([lat, lo]);
     }
-    strip("seam", pts, 0.02);
+    strip("seamLine", pts, 0.01, 0.005);
   });
   // on the flanks: the cab's joint, the access hatch and the set's number
   m.scope("flanks", () => {
@@ -221,17 +221,17 @@ function fittings(m: MeshBuilder, n: CabNose, paint: TgvPaint): void {
     // outlines in (d, y) laid on the flank of side s
     const lay = (mat: string, s: number, tris: readonly Pt[], proud: number) => {
       const pts = tris.map(([d, y]): Vec3 => { const a = latOf(d, y); return [n.s.xTip - Math.max(d, noseDepth(a, y)), y, s * (a + proud)]; });
-      m.facets(mat, pts, [0.2, 0, s]);
+      m.slab(mat, pts, [0, 0, -s * 0.05]);
     };
-    const line = (s: number, pts: readonly Pt[], w = 0.015) => {
+    const line = (s: number, pts: readonly Pt[], w = 0.01) => {
       // cut fine, so each piece lies on the curved flank
-      const fine = pts.slice(1).flatMap((b, i) => { const a = pts[i]!; return [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] as Pt]; }).concat([pts[pts.length - 1]!]);
+      const fine = pts.slice(1).flatMap((b, i) => { const a = pts[i]!; return [0, 0.25, 0.5, 0.75].map((t): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }).concat([pts[pts.length - 1]!]);
       for (let i = 0; i + 1 < fine.length; i++) {
         const [a, b] = [fine[i]!, fine[i + 1]!], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
         const [nx, ny] = [(-(b[1] - a[1]) / l) * (w / 2), ((b[0] - a[0]) / l) * (w / 2)];
         const q = ([[a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny], [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]] as Pt[])
-          .map(([d, y]): Vec3 => [n.s.xTip - d, y, s * (latOf(d, y) + 0.024)]);
-        m.slab("seam", q, [0, 0, -s * 0.07]);
+          .map(([d, y]): Vec3 => [n.s.xTip - d, y, s * (latOf(d, y) + 0.014)]);
+        m.slab("seamLine", q, [0, 0, -s * 0.05]);
       }
     };
     for (const s of [1, -1])
@@ -246,6 +246,10 @@ function fittings(m: MeshBuilder, n: CabNose, paint: TgvPaint): void {
   });
   // the cowl's lip under the windscreen, and the wipers
   m.scope("windscreen", () => {
+    // the bonnet's rim, standing forward as a visor along the foot of the glass
+    const y = N.sill + 0.032, K = 5;
+    const rim = (t: number, out: number): Vec3 => { const lat = t * 1.24; return [n.s.xTip - noseDepth(lat, N.sill) + out, y, -lat]; };
+    for (let i = -K; i < K; i++) m.slab(pse ? "orange" : "silver", [rim(i / K, -0.05), rim(i / K, 0.05), rim((i + 1) / K, 0.05), rim((i + 1) / K, -0.05)], [0, -0.024, 0]);
     const wiper = (lat: number, to: number) => {
       const p = (l: number, y: number, o: number): Vec3 => { const f = n.frameAt(l, y); return [f.p[0] + f.n[0] * o, f.p[1] + f.n[1] * o, f.p[2] + f.n[2] * o]; };
       m.rod("wiper", p(lat, 2.8, 0.03), p(to, 2.97, 0.035), 0.014, 5);
@@ -256,12 +260,19 @@ function fittings(m: MeshBuilder, n: CabNose, paint: TgvPaint): void {
   });
 }
 
-/** Capitals on the nose: centred on `lat`, foot y, `h` tall, letters `w` wide, leaning a little. */
-function faceText(tile: (mat: string, q: readonly Pt[], proud: number) => void, text: string, lat: number, y: number, h: number, w: number, mat: string, stroke: number): void {
-  const gap = w * 0.1;
-  const width = strokeWidth(text, w, gap);
-  const tris = strokeText(text, 0, 0, h, w, gap, false, stroke).map(([u, v]): Pt => [lat - width / 2 + u + 0.2 * (v - h / 2), y + v]);
-  for (let i = 0; i + 2 < tris.length; i += 3) tile(mat, [tris[i]!, tris[i + 1]!, tris[i + 2]!], 0.022);
+/** The cover's SNCF in block capitals (photo-pse-12-front-marseille-1987.jpg): flat quads that only meet at their edges. */
+function blockSncf(put: (q: Pt[]) => void): void {
+  const [w, h, t, gap, y0] = [0.2, 0.15, 0.03, 0.09, 1.05];
+  const bar = (u0: number, u1: number, v0: number, v1: number): Pt[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+  const [m0, m1] = [(h - t) / 2, (h + t) / 2], st = t * 1.3;
+  const letters: Pt[][][] = [
+    [bar(0, w, h - t, h), bar(0, st, m1, h - t), bar(0, w, m0, m1), bar(w - st, w, t, m0), bar(0, w, 0, t)],
+    [bar(0, st, 0, h), bar(w - st, w, 0, h), [[st, h - t * 1.5], [w - st, 0], [w - st, t * 1.5], [st, h]]],
+    [bar(0, w, h - t, h), bar(0, st, t, h - t), bar(0, w, 0, t)],
+    [bar(0, w, h - t, h), bar(0, st, 0, h - t), bar(st, w * 0.85, m0, m1)],
+  ];
+  const total = 4 * w + 3 * gap;
+  letters.forEach((quads, i) => { for (const q of quads) put(q.map(([u, v]): Pt => [i * (w + gap) - total / 2 + u + 0.2 * (v - h / 2), y0 + v])); });
 }
 
 // ---------------------------------------------------------------------------
@@ -306,7 +317,7 @@ export function sidePaint(m: MeshBuilder, k: SideSkin, s: number, mat: string, p
 export const boxPoly = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
 
 /** A thin line of paint along a (d, y) polyline. */
-export function sideLine(m: MeshBuilder, k: SideSkin, s: number, mat: string, pts: readonly Pt[], w = 0.022, proud = 0.006): void {
+export function sideLine(m: MeshBuilder, k: SideSkin, s: number, mat: string, pts: readonly Pt[], w = 0.01, proud = 0.006): void {
   for (let i = 0; i + 1 < pts.length; i++) {
     const [a, b] = [pts[i]!, pts[i + 1]!];
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -362,26 +373,41 @@ export function drawNose(m: MeshBuilder, paint: TgvPaint, front: number): void {
   m.scope("arch", () => {
     const at = (d: number, y: number, s: number): Vec3 => [tip - d, y, s * shellHalf(y)];
     // split at the section's kink
-    const [a, mid, c] = [[2.78, NOSE.skirt], [2.78 + (0.46 * (0.9 - 0.38)) / 0.56, 0.9], [3.24, 0.94]] as const;
+    const [a, mid, c] = [[2.72, NOSE.skirt], [2.72 + (0.52 * (0.9 - NOSE.skirt)) / (0.94 - NOSE.skirt), 0.9], [3.24, 0.94]] as const;
     for (const [p, q] of [[a, mid], [mid, c]] as const)
       m.facets("underframe", [at(p[0], p[1], -1), at(p[0], p[1], 1), at(q[0], q[1], 1), at(p[0], p[1], -1), at(q[0], q[1], 1), at(q[0], q[1], -1)], [-1, -0.3, 0]);
     m.facets("underframe", [at(3.24, 0.94, -1), at(3.24, 0.94, 1), at(NOSE.join, 0.96, 1), at(3.24, 0.94, -1), at(NOSE.join, 0.96, 1), at(NOSE.join, 0.96, -1)], [0, -1, 0]);
   });
-  // the plough: a curved blade flaring forward out of the chin
+  // the flared lip under the chin: its head lies in the chin's hollow all the way round, so nothing parts them, and it
+  // curves forward and out to its foot, tapering back along the skirt
   m.scope("plough", () => {
-    const K = 5;
-    const row = (d0: number, d1: number, y0: number, y1: number, z: number): Vec3[] =>
-      Array.from({ length: 2 * K + 1 }, (_, i) => { const t = (i - K) / K; return [tip - (d0 + (d1 - d0) * t * t), y0 + (y1 - y0) * t * t, z * t] as Vec3; });
-    const top = row(0.95, 2.4, 0.66, 0.46, 1.04), lip = row(0.45, 2.3, 0.4, 0.31, 1.2), foot = row(0.51, 2.33, 0.33, 0.25, 1.18), back = row(1.3, 2.5, 0.33, 0.25, 1.0);
-    for (const [p, q, n] of [[top, lip, [1, 1, 0]], [lip, foot, [1, -0.2, 0]], [foot, back, [0, -1, 0]]] as const)
+    const K = 7;
+    const HEAD: Pt[] = [[0, 0.7], [0.5, 0.65], [0.8, 0.56], [1.0, 0.46], [1.1, 0.39]];
+    const head = (i: number): { d: number; z: number; y: number; t: number } => {
+      const t = Math.sin(((i - K) / K) * (Math.PI / 2)), z = 1.1 * t, y = edgeAt(HEAD, Math.abs(z));
+      return { d: noseDepth(z, y), z, y, t };
+    };
+    const rows: Vec3[][] = [[], [], [], [], []];
+    for (let i = 0; i <= 2 * K; i++) {
+      const c = head(i), [a, b] = [head(Math.max(0, i - 1)), head(Math.min(2 * K, i + 1))];
+      // the plan's outward normal: ahead at the middle, sideways at the ends
+      const l = Math.hypot(b.d - a.d, b.z - a.z), [nx, nz] = [(b.z - a.z) / l, (b.d - a.d) / l];
+      const k = 1 - 0.4 * Math.abs(c.t) ** 3, foot = 0.45 - 0.12 * c.t * c.t;
+      const at = (out: number, y: number): Vec3 => [tip - c.d + nx * out, y, c.z + nz * out];
+      rows[0]!.push(at(-0.03, c.y + 0.01));
+      rows[1]!.push(at(0.07 * k, (c.y + foot) / 2 + 0.02));
+      rows[2]!.push(at(0.2 * k, foot));
+      rows[3]!.push(at(0.17 * k, foot - 0.04));
+      rows[4]!.push(at(-0.12, foot - 0.03));
+    }
+    const mid = (j: number, i: number): Vec3 => rows[j]![i]!;
+    for (let j = 0; j < 4; j++)
       for (let i = 0; i < 2 * K; i++) {
-        const nz = ((i + 0.5 - K) / K) * 0.6;
-        m.facets("plough", [p[i]!, p[i + 1]!, q[i + 1]!, p[i]!, q[i + 1]!, q[i]!], [n[0], n[1], n[1] === -1 ? 0 : nz]);
+        const nz = ((i + 0.5 - K) / K);
+        m.facets("plough", [mid(j, i), mid(j, i + 1), mid(j + 1, i + 1), mid(j, i), mid(j + 1, i + 1), mid(j + 1, i)], j === 3 ? [0, -1, 0] : [1, j === 2 ? -0.3 : 0.4, nz]);
       }
     // its ends and its back, closed
-    const end = (i: number, z: number) => m.facets("plough", [top[i]!, lip[i]!, foot[i]!, top[i]!, foot[i]!, back[i]!], [-0.2, 0, z]);
-    end(0, -1);
-    end(2 * K, 1);
-    for (let i = 0; i < 2 * K; i++) m.facets("plough", [top[i]!, top[i + 1]!, back[i + 1]!, top[i]!, back[i + 1]!, back[i]!], [-1, 0, 0]);
+    for (const [i, z] of [[0, -1], [2 * K, 1]] as const) m.facets("plough", [1, 2, 3].flatMap((j) => [mid(0, i), mid(j, i), mid(j + 1, i)]), [-1, 0, z]);
+    for (let i = 0; i < 2 * K; i++) m.facets("plough", [mid(0, i), mid(0, i + 1), mid(4, i + 1), mid(0, i), mid(4, i + 1), mid(4, i)], [-1, 0, 0]);
   });
 }
