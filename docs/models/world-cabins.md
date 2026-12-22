@@ -1,12 +1,12 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `test/worldCabins.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/ngongPingCabin.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `test/worldCabins.test.ts`, `test/worldFleet.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
 
-All are at their real size (no `scale`), modelled on the photographs in `assets/<references>/`,
+All but the Ngong Ping 360 are at their real size (no `scale`), modelled on the photographs in `assets/<references>/`,
 whose `SOURCES.md` gives the published figures and marks the estimates. `WORLD_CABINS`
 lists them with `CABLE_CABIN_CATALOG` (category `Cable car`, group `cabin`). **The ids are
 stored in saved maps: never rename one.** All ten are confirmed into the catalog
@@ -24,7 +24,7 @@ cars).
 | `veh-roosevelt-island-tram` | Roosevelt Island Tramway | 6.86 x 7.95 x 3.52 | carriage | 7.40 / 0.9314 | 0.48 / 0.0604 | 3,704 | 84 |
 | `veh-sugarloaf-bondinho` | Sugarloaf Cable Car | 5.46 x 7.14 x 3.42 | carriage | 6.60 / 0.9237 | 0.45 / 0.0630 | 3,584 | 84 |
 | `veh-medellin-metrocable` | Medellin Metrocable | 2.15 x 5.00 x 2.08 | grip | 4.35 / 0.8691 | 0.40 / 0.0799 | 1,132 | 80 |
-| `veh-ngong-ping-crystal` | Ngong Ping 360 Cabin | 2.66 x 5.45 x 2.49 | carriage (one track rope) | 4.90 / 0.8999 | 0.42 / 0.0771 | 1,604 | 82 |
+| `veh-ngong-ping-crystal` | Ngong Ping 360 Cabin | 1.93 x 5.45 x 1.95 | carriage (one track rope) | 4.90 / 0.8999 | 0.42 / 0.0771 | 6,136 | 93 |
 
 Parameters (defaults first):
 
@@ -32,7 +32,7 @@ Parameters (defaults first):
 |---|---|---|
 | Doppelmayr Omega IV | `color` (finish) | `red`, `orange` (La Paz), `silver`, `blue`, `green`, `black` |
 | Peak 2 Peak Cabin | `variant` | `standard` (red), `glassFloor` (silver, a glass belly: two of the line's 28 cabins) |
-| Ngong Ping 360 Cabin | `variant` | `standard`, `crystal` (a glass belly, a lighter blue band) |
+| Ngong Ping 360 Cabin | `variant` | `standard` (navy, car 60), `crystal` (a glass floor, a lighter blue) |
 
 The line speed is each design's `maxspeed` in km/h: 22, 25, 27, 29, 36, 43, 29, 36, 18, 25 in
 the table's order. The aerial tramways - the Cabrio, the Rotair, the Vanoise Express, the
@@ -97,6 +97,15 @@ range, and every variant at the same datums.
 | `side` | an open-top cabin's: a bracket on each side at `attach`, a post up beside the cabin to a carriage | one track rope each side, at z +-`track` |
 
 Budget: the cabins' 8,000 triangles; the largest, the Vanoise Express, has about 4,100.
+
+## Ngong Ping 360
+
+Drawn by its own module, `ngongPingCabin.ts` (`CabinSpec.own`; the spec states only the datums): the barrel-sided cabin
+between bowed corner posts, louvres, one pane an end, hooded vents, buffers, two door leaves over the bowed step, the
+roof's spring suspension, the arm cranked to the door side, the sprung grip and the four-sheave carriage.
+Proportions come from seven photographs' cameras solved together; the drain pipe's foot is the underside. **The photographs put
+the track rope 2.15 and the haul rope 1.92 cabin heights over the cabin's bottom**, more than the 4.9 m rope and 0.3 m
+`HAUL_GAP` allow: the cabin is drawn at 0.87 of its size and the hanger a tenth short. `test/worldCabins.test.ts`.
 
 ## LOD
 

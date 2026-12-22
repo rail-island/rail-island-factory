@@ -13,6 +13,7 @@ import type { Station } from "./cableCabins.ts";
 import { buildCabin, buildCabinLod, cabinDatums, cabinRopes, type CabinSpec } from "./cabinKit.ts";
 import { resolveParams, type CabinRopeFrac, type ParamSpec, type Ropeway, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
+import { buildNgongPingCabin, buildNgongPingCabinLod } from "./ngongPingCabin.ts";
 
 const paint = (color: string, metallic = 0.25, roughness = 0.35): MaterialSpec => ({ color, metallic, roughness });
 
@@ -191,17 +192,18 @@ export const CRYSTAL_PARAMS: readonly ParamSpec[] = [{
   values: [{ value: "standard", title: "Standard" }, { value: "crystal", title: "Crystal" }],
 }];
 
-/** A Ngong Ping 360 cabin, Lantau: 17 places on a bicable (one track rope), white with a blue band; the Crystal cabins with a glass floor. */
+/** A Ngong Ping 360 cabin, Lantau: 17 places on a bicable (one track rope), drawn by ngongPingCabin.ts; the Crystal cabins with a glass floor. */
 export function ngongPingSpec(params?: ParamValues): CabinSpec {
-  const p = resolveParams(CRYSTAL_PARAMS, params);
+  const crystal = resolveParams(CRYSTAL_PARAMS, params).variant === "crystal";
   return {
-    hx: 1.3, hz: 1.2, corner: 0.5, sill: 0.42,
-    stations: stations({ decks: [[0.95, 2.3]], roof: 2.58, lean: 0.08, dome: 0.33, body: "body", bottom: p.variant === "crystal" ? "glass" : undefined, stripes: [[0.3, 0.42, "rubber"], [0.62, 0.88, "stripe"]] }),
-    glass: { y0: 0.95, y1: 2.3 },
-    posts: { xs: [-0.7, 0.7], zs: [0], mat: "body" },
-    doors: { x: [[-0.55, 0.55]], y1: 2.22, mat: "frame" },
-    hanger: { kind: "carriage", rope: 4.9, track: 0, length: 1.6, sheaves: 4, arm: { w: 0.4, d: 0.3, top: 0.3 } },
-    palette: { body: paint("#e7e9ea", 0.35, 0.3), stripe: paint(p.variant === "crystal" ? "#2b8fd0" : "#1f4f9a") },
+    hx: 0.89, hz: 0.94, corner: 0.08, sill: 0.42,
+    stations: [[0, 0.22, "body"], [2.36, 0.27, "body"]],
+    glass: { y0: 1.1, y1: 1.98 },
+    posts: { xs: [], zs: [], mat: "post" },
+    doors: { x: [], y1: 2.3, mat: "body" },
+    hanger: { kind: "carriage", rope: 4.9, track: 0, length: 1.6, sheaves: 4, arm: { w: 0.12, d: 0.15, top: 0.2 } },
+    palette: {},
+    own: { build: () => buildNgongPingCabin(crystal), buildLod: () => buildNgongPingCabinLod(crystal) },
   };
 }
 

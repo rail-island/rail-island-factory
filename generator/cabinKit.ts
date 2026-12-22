@@ -70,6 +70,8 @@ export interface CabinSpec {
   hanger: CabinHanger;
   /** Materials the spec adds (its colours). */
   palette: Record<string, MaterialSpec>;
+  /** A cabin drawn by its own module (ngongPingCabin.ts): the spec then states only its datums and ropes. */
+  own?: { build: () => MeshBuilder; buildLod: () => MeshBuilder };
 }
 
 /** The top of the shell. */
@@ -283,6 +285,7 @@ function hanger(m: MeshBuilder, s: CabinSpec): void {
 
 /** Builds a cabin from its spec. */
 export function buildCabin(s: CabinSpec): MeshBuilder {
+  if (s.own) return s.own.build();
   const m = new MeshBuilder({ ...CABIN_KIT_PALETTE, ...s.palette });
   m.scope("body", () => body(m, s));
   m.scope("roof", () => roof(m, s));
@@ -324,6 +327,7 @@ function lodStations(s: CabinSpec): Array<[number, number]> {
 }
 
 export function buildCabinLod(s: CabinSpec): MeshBuilder {
+  if (s.own) return s.own.buildLod();
   const h = s.hanger;
   const top = roofOf(s);
   const { y1 } = cabinDatums(s);
