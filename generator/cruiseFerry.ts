@@ -11,13 +11,13 @@
 //   26.6; sun deck 29.9; bridge 31.9 - 34.9; the front runs from (62.5, 18.2) to (51, 31.4);
 //   funnel x -35 to -17.5 at the foot, red 35.4 - 40.2, black to 43.2, pipes to 45.9;
 //   lifeboats 11 m long, y 27.4 - 30.7, at x -46, -34.5 and -21.7.
-//   "VIKING LINE" 5.1 m high, x -60.6 to -13.7 on both sides; "AMORELLA" 1.3 m, x 48.7 to 56.2.
+//   "VIKING LINE" 5.1 m high, x -60.6 to -13.4 on both sides; "AMORELLA" 1.3 m, x 48.7 to 56.2.
 // No company emblem: the photographs' lozenges are plain gold.
 
 import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { LOD_GLASS, LOD_PALETTE, lodPolygon } from "./lodKit.ts";
-import { letters, wordWidth, type LetterStyle } from "./letters.ts";
+import { letters, wordWidth } from "./letters.ts";
 import { block } from "./vehicleParts.ts";
 import { measureWaterRig } from "./waterRig.ts";
 
@@ -470,42 +470,57 @@ function drawStern(m: MeshBuilder): void {
   }));
 }
 
-/** The free stroke ends of the names' capitals in their unit box (letters.ts): `feet` get a flared serif, `beaks` turn an arm's end into the letter. */
-const SERIFS: Record<string, { feet: P2[]; beaks?: P2[] }> = {
-  A: { feet: [[0, 0], [1, 0]] },
-  E: { feet: [[0, 0], [0, 1]], beaks: [[1, 0], [1, 1]] },
-  I: { feet: [[0.5, 0], [0.5, 1]] },
-  K: { feet: [[0, 0], [0, 1], [1, 0], [1, 1]] },
-  L: { feet: [[0, 0], [0, 1]], beaks: [[1, 0]] },
-  M: { feet: [[0, 0], [0, 1], [1, 0], [1, 1]] },
-  N: { feet: [[0, 0], [0, 1], [1, 1]] },
-  R: { feet: [[0, 0], [0, 1], [1, 0]] },
-  V: { feet: [[0, 1], [1, 1]] },
-};
+type Quad = readonly [P2, P2, P2, P2];
+/** A flared stem from u, 0.4 wide at its ends: foot, shaft and head. */
+const stem = (u: number): Quad[] => [
+  [[u, 0], [u + 0.4, 0], [u + 0.33, 0.13], [u + 0.07, 0.13]],
+  [[u + 0.07, 0.13], [u + 0.33, 0.13], [u + 0.33, 0.87], [u + 0.07, 0.87]],
+  [[u + 0.07, 0.87], [u + 0.33, 0.87], [u + 0.4, 1], [u, 1]],
+];
 
 /**
- * A name in the shared capitals with serifs, h high on the baseline y over x0..x0 + its width, painted on
- * both flat sides (z = HB), as far off them as the window panes.
+ * The line's capitals as painted, traced off the starboard photograph in units of their height: flared
+ * stems, one thick and one thin stroke in V, K and N, a beak on the arms of G, L and E. The shared
+ * strokes of letters.ts have one weight and show their joints at 5 m high.
  */
-function sideName(m: MeshBuilder, mat: string, text: string, x0: number, y: number, h: number, style: Required<Pick<LetterStyle, "width" | "weight" | "gap">>): void {
-  const [width, t] = [wordWidth(text, h, style), style.weight * h];
-  const [flare, neck] = [style.gap * h * 0.4, h * 0.08];
-  // in the reader's (u, v) from the word's left foot; a diagonal's square cap is cut at the cap height and the foot
-  const tris: P2[] = letters(text, 0, 0, h, false, style).map(([u, v]): P2 => [u, Math.min(h, Math.max(0, v))]);
-  const quad = (a: P2, b: P2, c: P2, d: P2): void => void tris.push(a, b, c, a, c, d);
-  [...text].forEach((ch, i) => {
-    const left = i === 0 ? 0 : wordWidth(text.slice(0, i), h, style) + style.gap * h;
-    const w = wordWidth(ch, h, style);
-    for (const [cu, cv] of SERIFS[ch]?.feet ?? []) {
-      const u = left + t / 2 + cu * (w - t);
-      const [edge, inner] = cv === 0 ? [0, neck] : [h, h - neck];
-      quad([u - t / 2 - flare, edge], [u + t / 2 + flare, edge], [u + t / 2, inner], [u - t / 2, inner]);
+function lineCapital(ch: string): { w: number; quads: Quad[] } {
+  switch (ch) {
+    case "V": return { w: 1.12, quads: [
+      [[0, 1], [0.1, 0.92], [0.39, 0.92], [0.48, 1]], [[0.1, 0.92], [0.47, 0], [0.65, 0], [0.39, 0.92]],
+      [[0.7, 1], [0.81, 0.92], [0.97, 0.92], [1.12, 1]], [[0.81, 0.92], [0.54, 0.12], [0.65, 0], [0.97, 0.92]],
+    ] };
+    case "I": return { w: 0.4, quads: stem(0) };
+    case "K": return { w: 1.08, quads: [
+      ...stem(0), [[0.31, 0.44], [0.31, 0.6], [0.62, 0.93], [0.81, 0.93]], [[0.62, 0.93], [0.81, 0.93], [0.99, 1], [0.52, 1]],
+      [[0.36, 0.5], [0.74, 0], [1.08, 0], [0.55, 0.67]],
+    ] };
+    case "N": return { w: 1.08, quads: [
+      [[0, 0], [0.33, 0], [0.24, 0.12], [0.09, 0.12]], [[0.09, 0.12], [0.24, 0.12], [0.24, 0.92], [0.09, 0.92]], [[0, 1], [0.09, 0.88], [0.24, 0.8], [0.34, 1]],
+      [[0.09, 0.88], [0.34, 1], [0.97, 0], [0.76, 0]], [[0.82, 0.1], [0.97, 0], [0.97, 0.9], [0.82, 0.9]], [[0.82, 0.9], [0.97, 0.9], [1.08, 1], [0.71, 1]],
+    ] };
+    case "G": {
+      const ring = spread(48, 312, 15).map((d): [P2, P2] => {
+        const [c, s] = [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)];
+        return [[0.53 + 0.53 * c, 0.5 + 0.52 * s], [0.55 + 0.27 * c, 0.5 + 0.42 * s]];
+      });
+      return { w: 1.06, quads: [
+        ...ring.slice(1).map((q, i): Quad => [ring[i]![0], q[0], q[1], ring[i]![1]]),
+        [[0.7, 0.84], [0.95, 0.68], [0.95, 0.97], [0.82, 0.95]], [[0.72, 0.08], [0.88, 0.05], [0.98, 0.1], [0.98, 0.38]], [[0.72, 0.08], [0.98, 0.38], [0.98, 0.4], [0.72, 0.4]],
+        [[0.62, 0.48], [0.72, 0.4], [0.98, 0.4], [1.06, 0.48]],
+      ] };
     }
-    for (const [, cv] of SERIFS[ch]?.beaks ?? []) {
-      const [arm, tip] = cv === 0 ? [t / 2, t + 0.12 * h] : [h - t / 2, h - t - 0.12 * h];
-      quad([left + w - t, arm], [left + w, arm], [left + w + flare, tip], [left + w - 0.02 * h, tip]);
-    }
-  });
+    case "L": return { w: 0.8, quads: [...stem(0), [[0.3, 0], [0.74, 0], [0.71, 0.11], [0.3, 0.11]], [[0.48, 0.11], [0.71, 0.11], [0.8, 0.29], [0.76, 0.29]]] };
+    case "E": return { w: 0.92, quads: [
+      ...stem(0), [[0.3, 0], [0.85, 0], [0.82, 0.11], [0.3, 0.11]], [[0.58, 0.11], [0.82, 0.11], [0.92, 0.29], [0.88, 0.29]],
+      [[0.3, 0.89], [0.82, 0.89], [0.84, 1], [0.3, 1]], [[0.58, 0.89], [0.82, 0.89], [0.86, 0.72], [0.82, 0.72]],
+      [[0.3, 0.46], [0.6, 0.46], [0.6, 0.56], [0.3, 0.56]], [[0.6, 0.46], [0.67, 0.37], [0.67, 0.65], [0.6, 0.56]],
+    ] };
+    default: return { w: 0.42, quads: [] };
+  }
+}
+
+/** A name painted on both flat sides (z = HB, as far off it as the window panes) over x0..x0 + width, from (u, v) triangles off its left foot. */
+function sideName(m: MeshBuilder, mat: string, x0: number, y: number, width: number, tris: ReadonlyArray<P2>): void {
   both((s) => m.scope(s > 0 ? "starboard" : "port", () => {
     // the reader's right is +x on the starboard side and -x on the port side
     const start = s > 0 ? x0 : x0 + width;
@@ -514,8 +529,34 @@ function sideName(m: MeshBuilder, mat: string, text: string, x0: number, y: numb
 }
 
 function drawNames(m: MeshBuilder): void {
-  m.scope("line's name", () => sideName(m, "whitePaint", "VIKING LINE", -60.3, 9.3, 5.1, { width: 1, weight: 0.18, gap: 0.153 }));
-  m.scope("ship's name", () => sideName(m, "blackTrim", "AMORELLA", 48.7, 19, 1.3, { width: 0.64, weight: 0.14, gap: 0.13 }));
+  m.scope("line's name", () => {
+    const [h, gap] = [5.1, 0.05];
+    const tris: P2[] = [];
+    let u = 0;
+    for (const ch of "VIKING LINE") {
+      const { w, quads } = lineCapital(ch);
+      for (const q of quads) for (const k of [0, 1, 2, 0, 2, 3]) tris.push([(u + q[k]![0]) * h, q[k]![1] * h]);
+      u += w + gap;
+    }
+    sideName(m, "whitePaint", -60.6, 9.3, (u - gap) * h, tris);
+  });
+  m.scope("ship's name", () => {
+    const [h, style] = [1.3, { width: 0.64, weight: 0.14, gap: 0.13 }];
+    const t = style.weight * h;
+    const tris: P2[] = [...letters("AMORELLA", 0, 0, h, false, style)];
+    // short slab feet under the shared capitals' stems
+    const feet: Record<string, ReadonlyArray<P2>> = { A: [[0, 0], [1, 0]], M: [[0, 0], [1, 0], [0, 1], [1, 1]], R: [[0, 0], [0, 1], [1, 0]], E: [[0, 0], [0, 1]], L: [[0, 0], [0, 1]] };
+    [..."AMORELLA"].forEach((ch, i) => {
+      const left = i === 0 ? 0 : wordWidth("AMORELLA".slice(0, i), h, style) + style.gap * h;
+      for (const [cu, cv] of feet[ch] ?? []) {
+        const u = left + t / 2 + cu * (wordWidth(ch, h, style) - t);
+        const [a, b] = [u - t / 2 - 0.06, u + t / 2 + 0.06];
+        const [lo, hi] = cv === 0 ? [0, 0.09] : [h - 0.09, h];
+        tris.push([a, lo], [b, lo], [b, hi], [a, lo], [b, hi], [a, hi]);
+      }
+    });
+    sideName(m, "blackTrim", 48.7, 19, wordWidth("AMORELLA", h, style), tris);
+  });
 }
 
 function drawMarks(m: MeshBuilder): void {

@@ -77,8 +77,8 @@ size so that the box, the keel and the waterline (on the white line, y 7.6 - 8.1
 because the bridge wings, not the hull, fill the box. One raked, bowed front with four rows of windows from the foredeck to the
 full-width bridge; a white block that keeps its height to the stern; saloon windows in groups of six panes, single cabin windows;
 the glazed lounge over the promenade; six lifeboats and two rescue boats; the raked funnel; the tent-roofed bar; two stern doors.
-"VIKING LINE" on both red sides and "AMORELLA" by the bow stand where the photographs show them, in the shared
-capitals (`letters.ts`) with serifs added; the lozenges are plain gold, not the line's emblem.
+"VIKING LINE" on both red sides and "AMORELLA" by the bow stand where the photographs show them: the line's capitals
+are traced from the photograph in the module, the ship's name is in `letters.ts` with slab feet; the lozenges are plain gold, not the line's emblem.
 
 ## Hydrofoil ferry
 

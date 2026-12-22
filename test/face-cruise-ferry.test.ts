@@ -75,6 +75,20 @@ describe("the cruise ferry", () => {
       expect(hi).toBeCloseTo(-13.6, 0);
       const behind = plated("hullRed", s);
       expect(pts.filter((p) => !behind(p[0], p[1]))).toEqual([]);
+      // the capitals are the photograph's, not one-weight strokes: half way up, the V's first stroke is the thick one
+      const vEnd = s > 0 ? lo : hi;
+      const cuts = name.flatMap((t) => {
+        const xs = t.p.flatMap((a, i) => {
+          const b = t.p[(i + 1) % 3]!;
+          return (a[1] - 11.85) * (b[1] - 11.85) < 0 ? [a[0] + ((b[0] - a[0]) * (11.85 - a[1])) / (b[1] - a[1])] : [];
+        }).map((x) => (x - vEnd) * s);
+        return xs.length === 2 && Math.max(...xs) < 5.2 ? [[Math.min(...xs), Math.max(...xs)] as const] : [];
+      });
+      const stroke = (from: number, to: number): number => {
+        const c = cuts.filter(([a, b]) => (a + b) / 2 > from && (a + b) / 2 < to);
+        return Math.max(...c.map((q) => q[1])) - Math.min(...c.map((q) => q[0]));
+      };
+      expect(stroke(0, 2.9)).toBeGreaterThan(1.4 * stroke(2.9, 5.2));
       // the V stands on its point: nothing at the foot where the word starts; the last E has its foot at the end
       const foot = pts.filter((p) => p[1] < 9.6).map((p) => p[0]);
       const [start, end] = s > 0 ? [lo, hi] : [hi, lo];
