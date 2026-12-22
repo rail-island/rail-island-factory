@@ -48,6 +48,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cta-5000": [
     { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
   ],
+  "proc-vehicle-rah-tank-wagon": [
+    { title: "Wikimedia Commons: W7716042-3356 stat Brniste2012.jpg", url: "https://commons.wikimedia.org/wiki/File:W7716042-3356_stat_Brniste2012.jpg" },
+    { title: "Wikimedia Commons: W7716021-3354 stat Nymburk2012.jpg", url: "https://commons.wikimedia.org/wiki/File:W7716021-3354_stat_Nymburk2012.jpg" },
+    { title: "Wikimedia Commons: W7916037-3354 stat Decin2011-09.jpg", url: "https://commons.wikimedia.org/wiki/File:W7916037-3354_stat_Decin2011-09.jpg" },
+    { title: "Wikimedia Commons: W7917095-3354 stat Nymburk2010.jpg", url: "https://commons.wikimedia.org/wiki/File:W7917095-3354_stat_Nymburk2010.jpg" },
+    { title: "Wikimedia Commons: \u010cSD Class Zagkks group 11", url: "https://commons.wikimedia.org/wiki/Category:%C4%8CSD_Class_Zagkks_group_11" },
+  ],
   "proc-vehicle-eas-open-wagon": [
     { title: "Rail Cargo Group: Eanos 5376, 5377, 5380 fact sheet", url: "https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf" },
     { title: "Wikimedia Commons: Open railway wagons Eanos", url: "https://commons.wikimedia.org/wiki/Category:Open_railway_wagons_Eanos" },
