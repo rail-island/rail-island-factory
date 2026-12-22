@@ -46,7 +46,7 @@ rest of the catalog.
 | `veh-aero-a10` | `aircraft/aero-a10` | `aero-a10/` | `aircraft.ts` |
 | `veh-airbus-a380` | `aircraft/airbus-a380` | `airbus-a380/` | `aircraft.ts` |
 | `veh-light-jet` | `aircraft/light-jet` | `light-jet/` | `aircraft.ts` |
-| `veh-cruise-ferry` | `ships/cruise-ferry` | `cruise-ferry/` | `ships.ts` |
+| `veh-cruise-ferry` | `ships/cruise-ferry` | `cruise-ferry/` | `ships.ts`, `cruiseFerry.ts` |
 | `veh-hydrofoil-ferry` | `ships/hydrofoil-ferry` | `hydrofoil-ferry/` | `ships.ts` |
 | `veh-passenger-ferry` | `ships/passenger-ferry` | `passenger-ferry/` | `ships.ts` |
 | `veh-cablecar-cabin` | `cablecar/cablecar-cabin` | `cablecar-cabin/` | `cableCabins.ts` |

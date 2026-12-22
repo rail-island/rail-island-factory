@@ -1,14 +1,14 @@
 # Ships
 
 **Covers** - the three procedural ships (a cruise ferry, a hydrofoil and a lake passenger ferry) that reproduce the webapp's hand-authored ship GLBs: their references, axes and datums, the station-and-band hull builder, budgets and deviations.
-**Code** - `generator/ships.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
+**Code** - `generator/ships.ts`, `generator/cruiseFerry.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
 **See also** - [reproductions.md](reproductions.md) (the reproduced reference models), [vehicles.md](vehicles.md) (the `sweep` primitive, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [source-tree.md](source-tree.md), [export.md](export.md)
 
 ## The designs
 
 | id | title | reference GLB | photos | size (L x H x B) | triangles |
 |---|---|---|---|---|---|
-| `veh-cruise-ferry` | Cruise Ferry | `cruise-ferry.glb` | `assets/cruise-ferry/` | 155.0 x 45.95 x 24.06 m | about 10,800 |
+| `veh-cruise-ferry` | Cruise Ferry | `cruise-ferry.glb` | `assets/cruise-ferry/` | 155.0 x 46.2 x 24.9 m | about 13,600 |
 | `veh-hydrofoil-ferry` | Hydrofoil Ferry | `hydrofoil-ferry.glb` | `assets/hydrofoil-ferry/` | 34.5 x 8.63 x 7.8 m | about 1,700 |
 | `veh-passenger-ferry` | Passenger Ferry | `passenger-ferry.glb` | `assets/passenger-ferry/` | 39.09 x 13.33 x 8.22 m | about 4,400 |
 
@@ -35,8 +35,8 @@ meta entry was measured off them:
 Every model stands on y = 0 (the cruise ferry's flat keel, the hydrofoil's stern
 foil, the passenger ferry's keel bar) and is centred on its beam. The bow
 fittings the meta notes use to read the yaw are where the notes say: the cruise
-ferry's bulbous bow, windlass, foremast and anchor pockets forward (x 61 - 75),
-its ensign staff aft (x -77); the hydrofoil's wheelhouse (x 4.45 - 9.9) and bow
+ferry's bulbous bow, windlasses, foremast and anchor pockets forward (x 60 - 76),
+its ensign staff aft (x -76); the hydrofoil's wheelhouse (x 4.45 - 9.9) and bow
 foil (x 9.5 - 10.6) forward, the rudder (x -17.05) and propeller (x -15.85) aft;
 the passenger ferry's windlass (z 14.6), bollards and bridge glass (z 5.15)
 forward, rudder (z -16.5), propeller (z -15.6) and flag staff (z -18) aft.
@@ -72,26 +72,12 @@ rest.
 
 ## Cruise ferry
 
-A Baltic cruise ferry in the Viking Line mould (the photo shows the Amorella):
-a red hull over dark boot topping with a white waterline, a raked bow over a
-bulbous forefoot, white superstructure decks with rows of windows (pitch 3.43 m,
-1.6 x 1.44 m panes) and rounded aft ends, six lifeboats a side in davits on the
-boat deck (y 23.4 - 26.4), the stepped forward block (decks at 29.4, 32.4, 35.4,
-38.3 m, rounded fronts) with the bridge, its wings (half-breadth 11.25 m) and
-the monkey island at 40 m, the raked radar mast to 45.95 m with the satcom dome
-and scanners, the aft sun deck, and the raked funnel aft (x -27.1 to -17.5) in
-the reference's green, white with a red diamond emblem, red and black, with two
-exhaust pipes. Portholes run along the red at y 11.6; the forecastle carries the
-windlass and rails.
-
-The reference's datums are kept: boot topping below y 7.6 (the reference's dark
-band ends at 6.4; the white boot-top line at 7.6 - 8.1 is taken from the photo
-and puts the draftFrac waterline on it), sheer 13.35 m midships rising to 17.6
-m at the stem, keel flat from x -58 to 38.
-
-Deviations: no hull lettering (the photo's "VIKING LINE" is a trade mark); the
-beam is 24.06 m against the reference's 24.4 (its widest point is a 0.2 m
-rubbing rim this hull leaves out); lifeboat davits and rails are simplified.
+M/S Amorella of 1988 (`generator/cruiseFerry.ts`, measurements in its header; `test/face-cruise-ferry.test.ts`), at 0.915 of her
+size so that the box, the keel and the waterline (on the white line, y 7.6 - 8.1) stay the reference's; the beam is 7 % narrow
+because the bridge wings, not the hull, fill the box. One raked, bowed front with four rows of windows from the foredeck to the
+full-width bridge; a white block that keeps its height to the stern; saloon windows in groups of six panes, single cabin windows;
+the glazed lounge over the promenade; six lifeboats and two rescue boats; the raked funnel; the tent-roofed bar; two stern doors.
+Not drawn: the lettering and the line's emblem (trade marks; the lozenges are plain gold).
 
 ## Hydrofoil ferry
 
