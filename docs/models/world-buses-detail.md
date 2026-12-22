@@ -1,11 +1,7 @@
 # Refined world buses
 
 **Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, roof racks, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
-**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/neoplanSkyliner.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `DoorStyle.lower`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
-
-**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/worldBusRto.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
-
-**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/bristolLodekka.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
+**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/neoplanSkyliner.ts`, `generator/worldBusRto.ts`, `generator/bristolLodekka.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `DoorStyle.lower`, `DoorStyle.bands`, `platformAlcove`), `test/busFace.test.ts`, `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
 **See also** - [world-buses.md](world-buses.md) (the kit), [world-buses-2.md](world-buses-2.md), [buses.md](buses.md) (the detail layer of the confirmed buses: `busDetail.ts`, the end kit in `busKit.ts`), [doors.md](doors.md), [interiors.md](interiors.md), [animation.md](animation.md#rolling-wheels), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md)
 
 ## What `detail` turns on
@@ -177,7 +173,7 @@ the right: the platform and the recess beside the bonnet are on the right, the d
 
 ## Tests
 
-`test/busFace.test.ts` checks the Skyliner's outline and paint. `test/rolling.test.ts` lists the twenty with their rolling nodes; the door suite lists the two open-platform buses with the jeepney among those with no doors to open; the world bus suites check the
+`test/busFace.test.ts` checks the features of the five rebuilt buses. `test/rolling.test.ts` lists the twenty with their rolling nodes; the door suite lists the two open-platform buses with the jeepney among those with no doors to open; the world bus suites check the
 budget, the size (a refined bus's bumpers, plates, displays and badges stand proud of its
 ends, so they are left out of the length) and the rest as for every world bus; the shared
 flicker, rig and catalog suites cover the rest.
