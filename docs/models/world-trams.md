@@ -188,6 +188,14 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   Each carries its route and fleet number as photographed where the font allows (15T "18" and
   9203, Combino "8" and 326, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
   3002, K2 1123 in gold, PCC 3318, Balloon 726, Hong Kong "1" and 103).
+- **Curved faces.** `faces: { front, rear }` draws an end as one painted surface instead, the buses'
+  `BusFace` ([bus-faces.md](bus-faces.md): profile, bowed plan, panes and paint of any outline, pods,
+  lamps, fittings). The saloon stops `dJoin` behind the end, at one plane (no `joinBack`), clear of the
+  first door; the face draws its own lamps, and `nose` is left out. A double-ended car's rear takes the
+  front's face. With it: `section` (the car's own cross-section), `sideWindows` (each window's place, size,
+  corner radius and paint, in place of the even row at `pitch`) and `noCoupler`. `frontShape`, `screen` and
+  `cabPaint` still describe the distant model. **A new or rebuilt tram uses it**; what each confirmed
+  tram shows is in [recognisable-trams.md](recognisable-trams.md).
 - **Ends.** `doubleEnded` gives both ends a cab and head lamps; a single-ended car's rear end has
   a rear window and tail lamps. `trailer` marks a unit's trailer: no head lamps, no collector.
 - **Windows and doors.** The side windows (`windows`, `pitch`, a double-decker's `upper`) fill

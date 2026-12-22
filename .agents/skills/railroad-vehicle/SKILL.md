@@ -246,6 +246,19 @@ shinkansen-0.md, tgv-duplex.md):
    model of every car and train. Show the user the default car, each other car,
    a short train, and each livery (a contact sheet).
 
+## Trams
+
+- **Not one more generic tram.** Before modelling, list from the photographs at least three features of the
+  front, two of the side and two of the tail that tell this tram from its neighbours; check each in the renders.
+  Three photographs at least (front, side, tail) of the type itself, not of its interior, line or sister.
+- **The ends are curved faces** (`WorldTramSpec.faces`, docs/models/world-trams.md "Curved faces"), never the
+  shared front library's tapered box with a glass band round it: the screen's true outline (an oval, a framed pane,
+  a mask running into the side windows), the dome or display hood over it, the lamp units, the bumper.
+- **The side is its own**: `section` for a tumblehome or a rounded roof edge, `sideWindows` for the real rhythm
+  (narrow panes, blind panels, dark pillars, the driver's window), the real door places and paint boundaries.
+- **The roof** is a line too: the real units at their real places in their real paint, fairings, the pantograph's section.
+- The livery is a photographed one of this vehicle. An older car's round lamps, route box and mouldings are its face.
+
 ## Steam locomotives and moving parts
 
 Steam locomotives are a `LocoSpec` drawn by `buildLoco` (`steamLoco.ts`,
