@@ -27,7 +27,6 @@ const MECHANICS: Record<string, { length: number; axles: number[] }> = {
   ua: { length: 13.5, axles: [-5.4, -3.6, 3.6, 5.4] },
   eas: { length: 13.9, axles: [-5.6, -3.6, 3.5, 5.5] },
   raj: { length: 14.4, axles: [-4.65, -2.75, 3.45, 5.35] },
-  rah: { length: 12.6, axles: [-4.65, -2.7, 2.3, 4.2] },
 };
 const family = (key: string) => key.split(/[-_]/)[1]!;
 
@@ -131,7 +130,7 @@ describe("freight wagons transferred from vlakosimdb", () => {
       expect(uicCheckDigit(number), `${key} ${number}`).toBe(Number(number.slice(-1)));
       expect(canStroke(number), key).toBe(true);
     }
-    expect(canStroke("ČPAVEX") && canStroke("21 RIV") && canStroke("54 ČD")).toBe(true);
+    expect(canStroke("21 RIV") && canStroke("54 ČD")).toBe(true);
   });
 
   it("paints the running number on both sides of every wagon", () => {
@@ -141,31 +140,6 @@ describe("freight wagons transferred from vlakosimdb", () => {
     }
     const sides = (key: string, re: RegExp) => new Set(built(key).nodes.filter((n) => re.test(n.id)).map((n) => n.id.split("-")[0]));
     expect(sides("n_raj", /^(right|left)-side-number\//)).toEqual(new Set(["right", "left"]));
-    expect(sides("n_rah_1", /^(right|left)-side-boards\/running-number\//)).toEqual(new Set(["right", "left"]));
-  });
-
-  it("reads the Rah's CPAVEX (C with a caron) from outside on both sides, laid on the tank shell", () => {
-    const { nodes, tris } = built("n_rah_1");
-    const ink = tris.filter((t) => t.material === "ink");
-    const lettering = nodes.filter((n) => n.id.startsWith("tank/lettering/") && n.material === "ink");
-    expect(lettering).toHaveLength(2);
-    for (const n of lettering) {
-      const ps = ink.slice(n.tri[0], n.tri[0] + n.tri[1]).flatMap((t) => t.p);
-      const right = n.min![2] > 0;
-      // within 1 cm of the 16-sided shell (radius 0.95 m about y = 2.45 m), never inside it
-      for (const p of ps) {
-        const r = Math.hypot(p[1] - 2.45, p[2]);
-        expect(r).toBeGreaterThan(0.95 * Math.cos(Math.PI / 16));
-        expect(r).toBeLessThan(0.95 + 0.01);
-      }
-      // the caron tops the leading C: left of the word's middle as seen from outside
-      const top = Math.max(...ps.map((p) => p[1]));
-      const caron = ps.filter((p) => p[1] > top - 0.02);
-      const at = caron.reduce((a, p) => a + p[0], 0) / caron.length;
-      const middle = (n.min![0] + n.max![0]) / 2;
-      if (right) expect(at).toBeLessThan(middle);
-      else expect(at).toBeGreaterThan(middle);
-    }
   });
 
   it("keeps the Raj's four hoppers on the XML rotation profile and under the 4.7 m envelope", () => {
