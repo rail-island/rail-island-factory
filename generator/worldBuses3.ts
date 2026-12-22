@@ -12,6 +12,7 @@ import type { DoorStyle, PaneStyle } from "./busAssembly.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type Bonnet, type WorldBusSpec } from "./worldBusKit.ts";
+import { RTO_EAVE, RTO_FRONT, RTO_PAINT, RTO_REAR } from "./worldBusRto.ts";
 import { doubleDeck, highFloor, lowFloor, runs, worldBusDesign, g, type Base, type WorldBus } from "./worldBuses.ts";
 import { liveryParam } from "./worldBuses2.ts";
 
@@ -199,16 +200,29 @@ export const RTO_PARAMS = liveryParam(["csad", "ČSAD"], ["cedok", "Čedok"]);
 
 export function rtoSpec(p?: ParamValues): WorldBusSpec {
   const l = pick(RTO_PARAMS, {
-    csad: { body: "#c42a26", rub: "#3c3c3c", cream: "#efe6c8", rib: "#d8d0b8" },
-    cedok: { body: "#1d4f9c", rub: "#3c3c3c", cream: "#efe6c8", rib: "#d8d0b8" },
+    csad: { body: "#c42a26", bumper: "#c42a26", cream: "#efe6c8" },
+    cedok: { body: "#1d4f9c", bumper: "#1d4f9c", cream: "#efe6c8" },
   }, p);
-  return { ...rto({
-    length: 10.7, height: 2.95,
-    axles: [{ at: 2.1 }, { at: 7.25, drive: true }],
-    doors: [[2.7, 3.6], [8.9, 9.8]],
+  // the intercity bus of the photographs: 5.45 m wheelbase, one door behind the front axle
+  const { sole, band, belt } = RTO_PAINT;
+  const s = rto({
+    length: 10.7, height: 2.95, wheelRadius: 0.52,
+    axles: [{ at: 1.6 }, { at: 7.05, drive: true }],
+    doors: [[2.66, 3.7]],
     livery: l,
-    paint: [[-1, 11.7, 1.3, 3.0, "cream"], ...ribs(10.7, "rib")],
-  }), detail: true, extras: refined.rto };
+    paint: bands(10.7, [sole, band, "cream"], [belt, 3.0, "cream"]),
+  });
+  return {
+    ...s,
+    floor: 0.38, belt: 1.7, eave: RTO_EAVE, tumble: 0.08, roofEdge: 0.75,
+    front: { from: 1.75, rake: 0.45, chamfer: [0.6, 0.6] }, rear: { from: 1.6, rake: 0.5, chamfer: [0.65, 0.6] },
+    pane: { glass: [1.81, 2.51], inset: 0.02, round: 0.13 },
+    windows: [[0.79, 1.7], [1.7, 2.66], [2.66, 3.78], [3.78, 5.02], [5.02, 6.26], [6.26, 7.5], [7.5, 8.74], [8.74, 9.75]],
+    door: { bottom: 0.44, top: 2.46, leafMat: "cream", surround: "cream", panes: [[1.5, 2.36]], leaves: 2, bands: [[0.44, sole, "body"], [band, belt, "body"]] },
+    screen: { y0: 1.84, y1: 2.6, half: 1.1 }, back: { window: [1.84, 2.52, 1.05], lamps: 0.9 },
+    mirrors: "none", displays: false, faces: { front: RTO_FRONT, rear: RTO_REAR },
+    detail: true, extras: refined.rto,
+  };
 }
 
 export function paz672Spec(): WorldBusSpec {
