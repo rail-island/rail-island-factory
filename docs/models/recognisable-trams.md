@@ -18,6 +18,40 @@ seven sections of 7.55, 5.9, 4.4, 5.9, 4.4, 5.9 and 7.55 m; doors 1 + 2 + 1 + 2 
 colours on this nose, with the lettering painted out: their own cars have other noses. Simplified: no dark crest over the
 first door, no slate sill behind the nose, no route map lettering on the sides.
 
+## animal-tram-bobtail
+
+`generator/animalTrams.ts`; the first car of Manchester, New Hampshire (1877), after its postcard.
+- **Front**: a round straw-yellow dash turned back to the body, its iron rail, a red bulkhead of three windows, the roof drooping over it all.
+- **Side**: a lower panel curved in to the sole bar, lettered MANCHESTER H.R.R.; red panels with the 1 in the middle; five windows;
+  ELM ST. HOTELS DEPOT SQUARE over them; a short dark deck roof whose grey hoods run out over the ends.
+- **Tail**: a small platform behind a dark dash with a yellow border, a step each side, a centre door.
+- **Differs**: one picture shows this car, from the side: the bulkheads, the brake and the tail's plan are inferred from Stephenson's other cars.
+
+## animal-tram-closed
+
+`generator/animalTrams.ts`; the museum car 1 of Doebeln.
+- **Front and tail** (alike): a claret dash with round corners, a gold lining and a gold 1; open platforms under a roof bowed out over them.
+- **Side**: three wide windows between slim cream pillars, a claret belt with the town's crest, a cream line, the lower panel curved in and
+  lettered in cream, a black guard board along the truck, a low iron gate; an olive roof, a dark lantern with louvred ends.
+- **Differs**: the photographed car's advertising boards on the roof are left out; the lettering is plain capitals, the crest simplified.
+
+## animal-tram-double-deck
+
+`generator/animalTrams.ts`; Victor Harbor's car 4, green and yellow (199 px/m on its side view).
+- **Front and tail** (alike): the green dash with the round emblem (a horseshoe, VICTOR HARBOR HORSE DRAWN, a blue TRAMWAY ribbon), a stair
+  climbing across it to the car's left behind a cream mesh with black scrolls, yellow rails, a white arch under the deck, a silver bell.
+- **Side**: eight windows in varnished frames, a yellow rocker panel with the line's name, lined green panels with scrolled wedges, a yellow
+  cornice, the decency board with the 4 on yellow, a gate of yellow hairpins.
+- **Differs**: no photograph shows the tail: it is drawn as the front. The mesh is a plain sheet, the emblem's wheel a ring.
+
+## animal-tram-toastrack
+
+`generator/animalTrams.ts`; car 45 of the Douglas Bay Horse Tramway.
+- **Front and tail** (alike): a flat red dash with gold lining, corner leaves and a large gold 45, a red iron rail, a slatted bulkhead behind.
+- **Side**: no walls: white posts curving out round the ends of eight slatted benches, a white canopy with a scalloped edge and round corners,
+  two white roof boards with scrolled ends, a grey skirt with the line's nameplate, a full-length step.
+- **Differs**: the roof boards are blank (the real ones carry advertising); no photograph shows the tail; the wheels stand on standard gauge.
+
 ## blackpool-balloon
 
 Not redrawn yet.
@@ -55,7 +89,13 @@ Not redrawn yet.
 
 ## sf-cable-car
 
-Not redrawn yet.
+`generator/usFreight.ts`; Powell car 24 (`powell`) and California Street car 55's layout (`california`).
+- **Front**: three flats in plan (0.13 m deep), an arched window with two guard rods on each, a notched gold lining on the dash, the
+  number over a ringed lamp, a bowed black bumper, a cream fender plank with a tow hole; the clerestory's three-sided end under its hood.
+- **Side**: open benches between varnished posts and white poles; the saloon's cream window band with four arched windows; a roof with
+  bowed, drooping ends and a thin maroon edge.
+- **Tail**: Powell has an open platform behind the bowed dash with a tail lamp; California repeats the front.
+- **Differs**: no photograph shows Powell's tail (its bow is taken from the front); the advertisement frames are blank.
 
 ## siemens-combino
 

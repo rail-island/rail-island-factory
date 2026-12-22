@@ -1063,6 +1063,7 @@ export function wellCarLod(): MeshBuilder {
 import { letters, wordWidth } from "./letters.ts";
 import type { Table } from "./lodKit.ts";
 import { loadPart } from "./loadPart.ts";
+import { discTris, liningOn, offsetPlan, onPlan, rectTris, roofShell, wall, type Plan, type RoofStation } from "./horsecarParts.ts";
 
 export const CABLE_CAR_PARAMS: readonly ParamSpec[] = [{
   name: "livery", title: "Livery", default: "powell",
@@ -1107,49 +1108,47 @@ const CH = {
   roofHalf: 1.3, deck: 2.65, clereHalf: 0.72, clere: 2.97, top: 3.11, step: 0.36,
 };
 
-/** Text `h` high on a vertical plane: u along `along` from `at` (centred), v up; the ampersand is drawn here. */
-function cableText(m: MeshBuilder, mat: string, text: string, at: Vec3, along: Vec3, normal: Vec3, y0: number, h: number): void {
+/** Text `h` high as triangles (u, v), centred on u = 0 with its foot at y0; the ampersand is drawn here. */
+function cableTris(text: string, y0: number, h: number): Array<[number, number]> {
   const style = { width: 0.62, weight: 0.15, gap: 0.14 };
   const amp = h * 0.62 * 0.8;
   const runs = text.split("&");
   const width = runs.reduce((t, r) => t + (r ? wordWidth(r, h, style) : 0), 0) + (runs.length - 1) * (amp + 2 * style.gap * h);
   let u = -width / 2;
-  const put = (uv: Array<[number, number]>) => m.facets(mat, uv.map(([a, v]): Vec3 => [at[0] + along[0] * a, v, at[2] + along[2] * a]), normal);
+  const tris: Array<[number, number]> = [];
   runs.forEach((r, i) => {
     if (i > 0) {
       u += style.gap * h;
       // the ampersand: a loop over a diagonal tail
       const pts: Array<[number, number]> = [[0.95, 0], [0.3, 0.62], [0.22, 0.8], [0.32, 1], [0.6, 1], [0.7, 0.85], [0.6, 0.66], [0.12, 0.34], [0.08, 0.14], [0.25, 0], [0.55, 0], [0.95, 0.38]];
       const t = style.weight * h;
-      const tris: Array<[number, number]> = [];
       for (let k = 0; k + 1 < pts.length; k++) {
         const a: [number, number] = [u + pts[k]![0] * amp, y0 + pts[k]![1] * h], b: [number, number] = [u + pts[k + 1]![0] * amp, y0 + pts[k + 1]![1] * h];
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
         const nx = (-(b[1] - a[1]) / len) * (t / 2), ny = ((b[0] - a[0]) / len) * (t / 2);
         tris.push([a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] + nx, a[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]);
       }
-      put(tris);
       u += amp + style.gap * h;
     }
     if (r) {
-      put(letters(r, u, y0, h, false, style));
+      tris.push(...letters(r, u, y0, h, false, style));
       u += wordWidth(r, h, style);
     }
   });
+  return tris;
 }
 /** Text on the side z = s * z, reading left to right from outside. */
-const cableSideText = (m: MeshBuilder, mat: string, text: string, s: number, z: number, xc: number, y0: number, h: number) => cableText(m, mat, text, [xc, 0, s * z], [s, 0, 0], [0, 0, s], y0, h);
-/** Text on the +X end face x = x, reading left to right from outside (toward -z). */
-const cableEndText = (m: MeshBuilder, mat: string, text: string, x: number, zc: number, y0: number, h: number) => cableText(m, mat, text, [x, 0, zc], [0, 0, -1], [1, 0, 0], y0, h);
+const cableSideText = (m: MeshBuilder, mat: string, text: string, s: number, z: number, xc: number, y0: number, h: number) =>
+  m.facets(mat, cableTris(text, y0, h).map(([u, v]): Vec3 => [xc + s * u, v, s * z]), [0, 0, s]);
+/** Text on an end's plan, centred `uc` to the reader's right of its middle. */
+const cableEndText = (m: MeshBuilder, mat: string, text: string, plan: Plan, uc: number, y0: number, h: number, off: number) => onPlan(m, mat, plan, cableTris(text, y0, h).map(([u, v]) => [u + uc, v]), off);
 
-/** A rectangle's outline of strips `w` wide on the +X face x = x (lining). */
-function liningX(m: MeshBuilder, mat: string, x: number, z0: number, z1: number, y0: number, y1: number, w: number): void {
-  decalX(m, mat, x, 1, z0, z1, y0, y0 + w);
-  decalX(m, mat, x, 1, z0, z1, y1 - w, y1);
-  decalX(m, mat, x, 1, z0, z0 + w, y0 + w, y1 - w);
-  decalX(m, mat, x, 1, z1 - w, z1, y0 + w, y1 - w);
-}
-/** The same on the side z = z facing s. */
+/** How far an end's outer panels fall back at the corners: the ends are bowed in three flats, as car 24's shows. */
+const END_BOW = 0.13, END_FLAT = 0.4;
+/** An end's plan, its middle flat at x. */
+const endPlan = (x: number): Plan => [[x - END_BOW, -CH.half], [x, -END_FLAT], [x, 0], [x, END_FLAT], [x - END_BOW, CH.half]];
+
+/** A rectangle's outline of strips `w` wide on the side z = z facing s (lining). */
 function liningZ(m: MeshBuilder, mat: string, z: number, s: number, x0: number, x1: number, y0: number, y1: number, w: number): void {
   decalZ(m, mat, z, s, x0, x1, y0, y0 + w);
   decalZ(m, mat, z, s, x0, x1, y1 - w, y1);
@@ -1157,18 +1156,19 @@ function liningZ(m: MeshBuilder, mat: string, z: number, s: number, x0: number, 
   decalZ(m, mat, z, s, x1 - w, x1, y0 + w, y1 - w);
 }
 
-/** A window with a segmental arched head on the side z = s * z: glass from y0 to y1, the arch rising `rise`. */
-function archZ(m: MeshBuilder, mat: string, z: number, s: number, x0: number, x1: number, y0: number, y1: number, rise: number): void {
-  const pts: Array<[number, number]> = [[x0, y0], [x1, y0]];
-  const n = 6, xm = (x0 + x1) / 2, hw = (x1 - x0) / 2;
+/** A window with a segmental arched head, as triangles (u, v): from y0 to y1, the arch rising `rise`. */
+function archTris(u0: number, u1: number, y0: number, y1: number, rise: number): Array<[number, number]> {
+  const pts: Array<[number, number]> = [[u0, y0], [u1, y0]];
+  const n = 6, um = (u0 + u1) / 2, hw = (u1 - u0) / 2;
   for (let i = 0; i <= n; i++) {
     const t = 1 - (2 * i) / n;
-    pts.push([xm + t * hw, y1 - rise + rise * (1 - t * t)]);
+    pts.push([um + t * hw, y1 - rise + rise * (1 - t * t)]);
   }
-  const tris: Vec3[] = [];
-  for (let i = 1; i + 1 < pts.length; i++) for (const p of [pts[0]!, pts[i]!, pts[i + 1]!]) tris.push([p[0], p[1], s * z]);
-  m.facets(mat, tris, [0, 0, s]);
+  return pts.slice(2).flatMap((p, i): Array<[number, number]> => [pts[0]!, pts[i + 1]!, p]);
 }
+/** The same on the side z = s * z. */
+const archZ = (m: MeshBuilder, mat: string, z: number, s: number, x0: number, x1: number, y0: number, y1: number, rise: number): void =>
+  m.facets(mat, archTris(x0, x1, y0, y1, rise).map(([x, y]): Vec3 => [x, y, s * z]), [0, 0, s]);
 
 /** A white grab pole standing off a post at x on side s, with brass brackets. */
 function grabPole(m: MeshBuilder, x: number, s: number, y0: number, y1: number): void {
@@ -1236,101 +1236,106 @@ function gripSection(m: MeshBuilder, xa: number, xb: number, posts: readonly num
     });
 }
 
-/** The +X end of the car, its dash's face at x = xe: the dash, the glazed end (or the corner posts), the bumper, the fender and the lamp. */
+/** The +X end of the car, its dash's middle flat at x = xe: the dash bowed in three flats, the glazed end (or the corner posts), the bumper, the fender and the lamp. */
 function cableEnd(m: MeshBuilder, l: CableLine, line: string, xe: number, half: number, glazed: boolean, lamp: string): void {
-  const W = CH.half;
+  const W = CH.half, plan = endPlan(xe), f = 0.004, f2 = 0.008;
   m.scope("dash", () => {
-    block(m, l.dash, xe - 0.06, xe, CH.dash0, CH.dash1, -W, W);
-    block(m, "ccFrame", xe - 0.09, xe + 0.015, CH.dash1, CH.cap, -W - 0.015, W + 0.015);
-    const f = xe + 0.004, f2 = xe + 0.008;
-    liningX(m, line === "powell" ? "ccBody" : "ccGold", f, -W + 0.05, W - 0.05, CH.dash0 + 0.05, CH.dash1 - 0.05, 0.018);
+    wall(m, l.dash, plan, CH.dash0, CH.dash1, 0.06);
+    wall(m, "ccFrame", plan, CH.dash1, CH.cap, 0.1, 0.015);
+    // the lining, its corners notched
+    liningOn(m, "ccGold", plan, -W + 0.06, W - 0.06, CH.dash0 + 0.05, CH.dash1 - 0.05, 0.014, 0.06, f);
     if (line === "powell") {
       // the destination sign (left), the number over the lamp, an advertisement (right)
-      decalX(m, "ccBody", f, 1, 0.42, 1.08, 0.66, 1.27);
-      cableEndText(m, "ccGold", "POWELL", f2, 0.75, 1.14, 0.08);
-      cableEndText(m, "ccGold", "AND", f2, 0.75, 1.03, 0.06);
-      cableEndText(m, "ccGold", "MARKET", f2, 0.75, 0.92, 0.08);
-      cableEndText(m, "ccGold", "BAY & TAYLOR", f2, 0.75, 0.77, 0.055);
-      decalX(m, "black", f, 1, -1.08, -0.42, 0.66, 1.27);
-      decalX(m, "ccAd", f2, 1, -1.05, -0.45, 0.69, 1.24);
-      cableEndText(m, "ccGold", l.number, f, 0.0, 1.17, 0.13);
+      onPlan(m, "ccBody", plan, rectTris(-1.08, -0.5, 0.66, 1.27), f);
+      for (const [text, y, h] of [["POWELL", 1.165, 0.075], ["AND", 1.075, 0.05], ["MARKET", 0.965, 0.075], ["BAY & TAYLOR", 0.85, 0.05], ["FISHERMANS", 0.77, 0.045], ["WHARF", 0.695, 0.045]] as const) cableEndText(m, "ccGold", text, plan, -0.79, y, h, f2);
+      onPlan(m, "ccGold", plan, rectTris(-1.05, -0.53, 0.925, 0.932), f2);
+      onPlan(m, "ccStep", plan, rectTris(0.46, 1.08, 0.64, 1.28), f);
+      onPlan(m, "ccAd", plan, rectTris(0.5, 1.04, 0.68, 1.24), f2);
+      cableEndText(m, "ccGold", l.number, plan, 0.0, 1.14, 0.17, f);
     } else {
       // the cream scrolls: VAN NESS AVE. CALIFORNIA over the lamp, & MARKET and STREETS beside it
-      decalX(m, "ccPanel", f, 1, -1.05, 1.05, 1.08, 1.27);
-      cableEndText(m, "ccBody", "VAN NESS AVE. CALIFORNIA", f2, 0, 1.13, 0.085);
-      decalX(m, "ccPanel", f, 1, 0.24, 1.05, 0.72, 0.9);
-      cableEndText(m, "ccBody", "& MARKET", f2, 0.64, 0.77, 0.085);
-      decalX(m, "ccPanel", f, 1, -1.05, -0.24, 0.72, 0.9);
-      cableEndText(m, "ccBody", "STREETS", f2, -0.64, 0.77, 0.085);
-      cableEndText(m, "ccGold", l.number, f, 0.68, 0.96, 0.09);
+      onPlan(m, "ccPanel", plan, rectTris(-1.05, 1.05, 1.08, 1.27), f);
+      cableEndText(m, "ccBody", "VAN NESS AVE. CALIFORNIA", plan, 0, 1.13, 0.085, f2);
+      onPlan(m, "ccPanel", plan, rectTris(-1.05, -0.24, 0.72, 0.9), f);
+      cableEndText(m, "ccBody", "& MARKET", plan, -0.64, 0.77, 0.085, f2);
+      onPlan(m, "ccPanel", plan, rectTris(0.24, 1.05, 0.72, 0.9), f);
+      cableEndText(m, "ccBody", "STREETS", plan, 0.64, 0.77, 0.085, f2);
+      cableEndText(m, "ccGold", l.number, plan, -0.68, 0.96, 0.09, f);
     }
     m.scope(lamp === "lampHead" ? "headlamp" : "tail lamp", () => {
-      m.sweep("brass", "x", ngon(12, 0.12, 0, 0, 0.98), xe, ngon(12, 0.12, 0, 0, 0.98), xe + 0.05);
-      m.sweep(lamp, "x", ngon(12, 0.085, 0, 0, 0.98), xe + 0.05, ngon(12, 0.085, 0, 0, 0.98), xe + 0.065);
+      const ring = line === "powell" ? "ccPole" : "brass";
+      m.sweep(ring, "x", ngon(14, 0.13, 0, 0, 0.94), xe, ngon(14, 0.115, 0, 0, 0.94), xe + 0.05);
+      m.sweep(lamp, "x", ngon(12, 0.08, 0, 0, 0.94), xe + 0.05, ngon(12, 0.07, 0, 0, 0.94), xe + 0.065);
     });
   });
   m.scope("bumper", () => {
-    block(m, "black", xe - 0.05, half - (glazed ? 0.05 : 0), 0.36, CH.dash0, -W + 0.04, W - 0.04);
-    if (glazed) {
-      const pan: Array<[number, number]> = [[xe - 0.3, 0.1], [half - 0.03, 0.1], [half, 0.15], [half, 0.33], [xe - 0.3, 0.33]];
-      m.scope("fender", () => m.sweep("ccFender", "z", pan, -0.78, pan, 0.78));
-    }
+    wall(m, "black", plan, 0.36, CH.dash0, 0.14, glazed ? 0.06 : 0.09);
+    if (glazed)
+      m.scope("fender", () => {
+        // the plank before the wheels, its ends rounded, the tow hole in its middle
+        const r = 0.115, y = 0.215, zs = 0.8, x = half - 0.02;
+        const ends = (s: number): Vec3[] => Array.from({ length: 5 }, (_, i): Vec3 => { const a = -Math.PI / 2 + (Math.PI * i) / 4; return [x, y + r * Math.sin(a) * s, s * (zs + r * Math.cos(a))]; });
+        m.slab("ccFender", [...ends(1), ...ends(-1)], [-0.06, 0, 0]);
+        m.facets("black", discTris(0, y, 0.035, 8).map(([u, v]): Vec3 => [half, v, -u]), [1, 0, 0]);
+        m.facets("ccStep", discTris(0, y, 0.05, 8, 0.035).map(([u, v]): Vec3 => [half, v, -u]), [1, 0, 0]);
+        for (const s of [-1, 1]) m.rod("black", [x - 0.06, 0.24, s * 0.55], [x - 0.3, 0.42, s * 0.55], 0.025, 5);
+      });
   });
   if (glazed)
     m.scope("end windows", () => {
-      // three windows over the dash between maroon posts, framed in varnished wood, seen from both sides
-      block(m, "ccBody", xe - 0.07, xe - 0.02, CH.cap, CH.eave + 0.01, -W, W);
-      for (const zc of [-0.77, 0, 0.77])
-        for (const e of [1, -1]) {
-          const x = e > 0 ? xe - 0.02 : xe - 0.07;
-          decalX(m, "ccFrame", x + e * 0.004, e, zc - 0.36, zc + 0.36, CH.cap + 0.04, CH.head - 0.02);
-          decalX(m, "glass", x + e * 0.008, e, zc - 0.31, zc + 0.31, CH.cap + 0.09, CH.head - 0.07);
+      // three arched windows over the dash between maroon posts, framed in varnished wood, one on each flat, seen from both sides
+      const shell = offsetPlan(plan, -0.02);
+      wall(m, "ccBody", shell, CH.cap, CH.eave + 0.01, 0.05);
+      const inside = [...offsetPlan(plan, -0.07)].reverse();
+      for (const uc of [-0.81, 0, 0.81])
+        for (const face of [shell, inside]) {
+          onPlan(m, "ccFrame", face, archTris(uc - 0.35, uc + 0.35, CH.cap + 0.02, CH.head + 0.02, 0.06), f);
+          onPlan(m, "glass", face, archTris(uc - 0.275, uc + 0.275, CH.cap + 0.1, CH.head - 0.06, 0.06), f2);
+          // the two guard rods across the pane
+          for (const y of [CH.cap + 0.22, CH.cap + 0.36]) onPlan(m, "ccPole", face, rectTris(uc - 0.275, uc + 0.275, y, y + 0.012), 0.012);
         }
+      for (const s of [-1, 1]) grabPole(m, xe - END_BOW - 0.06, s, 0.8, 2.16);
     });
   else
     m.scope("corner posts", () => {
+      const xc = xe - END_BOW;
       for (const s of [-1, 1]) {
-        block(m, "ccBody", xe - 0.09, xe - 0.01, CH.cap, CH.eave + 0.01, ...side(s, W - 0.08, W));
-        grabPole(m, xe - 0.05, s, 0.8, 2.16);
+        block(m, "ccBody", xc - 0.09, xc - 0.01, CH.cap, CH.eave + 0.01, ...side(s, W - 0.08, W));
+        grabPole(m, xc - 0.05, s, 0.8, 2.16);
       }
-      block(m, "ccBody", xe - 0.07, xe - 0.02, CH.head + 0.02, CH.eave + 0.005, -W, W);
+      wall(m, "ccBody", offsetPlan(plan, -0.02), CH.head + 0.02, CH.eave + 0.005, 0.05);
     });
 }
 
-/** The roof over the whole car: the lower roof with its rounded ends, the clerestory with its small windows and its hooded ends. */
+/** The roof over the whole car: the thin-edged lower roof, its ends bowed in plan and drooping, the clerestory with its small windows, its three-sided ends and the roof hooded over them. */
 function cableRoof(m: MeshBuilder, half: number): void {
-  const R = CH.roofHalf, xr = half - 0.02, xc = half - 0.75;
-  // the lower roof's camber: the thin maroon fascia, then rising to the clerestory's foot
-  const lower = (hw: number): Array<[number, number]> => [[-hw, CH.eave], [hw, CH.eave], [hw, CH.eave + 0.04], [hw - 0.12, CH.eave + 0.11], [hw - 0.4, CH.deck], [-(hw - 0.4), CH.deck], [-(hw - 0.12), CH.eave + 0.11], [-hw, CH.eave + 0.04]];
+  const R = CH.roofHalf, xr = half - 0.02, xc = half - 0.95;
+  const both = (front: readonly RoofStation[]): RoofStation[] => [...front.map((s) => ({ ...s, x: -s.x, bow: -(s.bow ?? 0) })).reverse(), ...front];
   m.scope("lower roof", () => {
-    paintedSweep(m, "x", lower(R), -xr + 0.3, xr - 0.3, { bands: [[0, CH.eave + 0.045, "ccBody"]], roofFrom: CH.eave + 0.045, roof: "ccRoof" }, []);
-    for (const e of [1, -1]) {
-      // the ends round off in plan
-      const [a, b] = e > 0 ? [xr - 0.3, xr] : [-xr, -xr + 0.3];
-      m.sweep("ccRoof", "x", lower(e > 0 ? R : R - 0.06), a, lower(e > 0 ? R - 0.06 : R), b);
-    }
-    const y = CH.eave - 0.002;
-    m.facets("ccCeiling", [[-xr, y, -R], [xr, y, R], [xr, y, -R], [-xr, y, -R], [-xr, y, R], [xr, y, R]], [0, -1, 0]);
+    roofShell(m, "ccRoof", "ccCeiling", both([{ x: half - 0.95, eave: CH.eave, rise: 0.21 }, { x: half - 0.5, bow: 0.04, eave: CH.eave, rise: 0.19 }, { x: half - 0.2, bow: 0.12, eave: CH.eave, rise: 0.12 }, { x: xr, bow: 0.2, eave: CH.eave, rise: 0.05 }]), R, 0.03, 10, 3);
+    // the maroon fascia under the roof's edge
+    for (const s of [-1, 1]) block(m, "ccBody", -xr + 0.25, xr - 0.25, CH.eave - 0.035, CH.eave + 0.012, ...side(s, R - 0.035, R - 0.008));
+    const edge = [-1, -0.8, -0.55, -0.25, 0, 0.25, 0.55, 0.8, 1].map((k): [number, number] => [xr - 0.02 - 0.2 * Math.abs(k) ** 3, k * (R - 0.02)]);
+    for (const e of [1, -1]) wall(m, "ccBody", e > 0 ? edge : edge.map(([x, z]): [number, number] => [-x, -z]), CH.eave - 0.035, CH.eave + 0.012, 0.025);
   });
   m.scope("clerestory", () => {
-    block(m, "ccFrame", -xc, xc, CH.deck - 0.06, CH.clere, -CH.clereHalf, CH.clereHalf);
-    const n = Math.round((2 * xc) / 0.42);
-    const p = (2 * xc) / n;
+    const H = CH.clereHalf, bev = 0.16, flat = 0.36;
+    const xs = xc - bev;
+    const foot: Array<[number, number]> = [[xs, H], [xc, flat], [xc, -flat], [xs, -H], [-xs, -H], [-xc, -flat], [-xc, flat], [-xs, H]];
+    m.prism("ccFrame", foot, CH.deck - 0.025, CH.clere);
+    m.cap("ccFrame", foot, CH.deck - 0.025, false);
+    const n = Math.round((2 * xs) / 0.42);
+    const p = (2 * xs) / n;
     for (const s of [-1, 1])
-      for (let i = 0; i < n; i++) decalZ(m, "ccClere", s * (CH.clereHalf + 0.004), s, -xc + i * p + 0.06, -xc + (i + 1) * p - 0.06, CH.deck + 0.05, CH.clere - 0.06);
-    // the window across each end of the clerestory, under its hood
-    for (const e of [1, -1]) decalX(m, "ccClere", e * (xc + 0.004), e, -0.52, 0.52, CH.deck + 0.06, CH.clere - 0.06);
-    const top: Array<[number, number]> = [[-0.8, CH.clere], [0.8, CH.clere], [0.8, CH.clere + 0.04], [0.62, CH.top], [-0.62, CH.top], [-0.8, CH.clere + 0.04]];
-    m.sweep("ccRoof", "x", top, -xc, top, xc);
-    // the hoods: the clerestory's roof running on over each end and curving down
-    const yb = CH.clere - 0.01;
-    const crown = (hw: number, t: number): Array<[number, number]> => [[-hw, yb], [hw, yb], [hw, Math.max(yb + 0.03, t - 0.07)], [hw - 0.18, t], [-(hw - 0.18), t], [-hw, Math.max(yb + 0.03, t - 0.07)]];
-    const stations: Array<[number, number, number]> = [[0, 0.8, CH.top], [0.16, 0.8, CH.top - 0.025], [0.3, 0.79, CH.top - 0.075], [0.4, 0.77, yb + 0.06]];
-    for (const e of [1, -1])
-      for (let i = 0; i + 1 < stations.length; i++) {
-        const [d0, h0, t0] = stations[i]!, [d1, h1, t1] = stations[i + 1]!;
-        m.sweep("ccRoof", "x", crown(h0, t0), e * (xc + d0), crown(h1, t1), e * (xc + d1));
-      }
+      for (let i = 0; i < n; i++) decalZ(m, "ccClere", s * (H + 0.004), s, -xs + i * p + 0.04, -xs + (i + 1) * p - 0.04, CH.deck + 0.06, CH.clere - 0.05);
+    // a light on each of the three sides of the ends
+    for (const e of [1, -1]) {
+      const plan: Plan = ([[xs, -H], [xc, -flat], [xc, 0], [xc, flat], [xs, H]] as const).map(([x, z]): [number, number] => [e * x, e * z]);
+      const len = Math.hypot(bev, H - flat);
+      for (const [a, b] of [[-flat - len + 0.05, -flat - 0.04], [-flat + 0.05, flat - 0.05], [flat + 0.04, flat + len - 0.05]] as const) onPlan(m, "ccClere", plan, rectTris(a, b, CH.deck + 0.07, CH.clere - 0.05), 0.004);
+    }
+    const top = CH.top - 0.03;
+    roofShell(m, "ccRoof", "ccFrame", both([{ x: xc - 0.3, eave: CH.clere - 0.005, rise: top - CH.clere + 0.005 }, { x: xc + 0.1, bow: 0.12, eave: CH.clere - 0.015, rise: top - CH.clere + 0.01 }, { x: xc + 0.36, bow: 0.3, eave: CH.clere - 0.04, rise: 0.09 }]), 0.82, 0.03, 8, 3);
   });
 }
 
@@ -1338,18 +1343,19 @@ function cableRoof(m: MeshBuilder, half: number): void {
 function saloon(m: MeshBuilder, l: CableLine): void {
   const W = CH.half;
   const [x0, x1] = l.saloon;
-  paintedSweep(m, "x", [[-W, CH.band], [W, CH.band], [W, CH.eave + 0.02], [-W, CH.eave + 0.02]], x0, x1, { bands: [[0, 0.64, "ccTrim"], [0.64, CH.belt, "ccBody"], [CH.belt, CH.head, "ccFrame"], [CH.head, 9, "ccBody"]], roofFrom: 9, roof: "ccBody" });
+  paintedSweep(m, "x", [[-W, CH.band], [W, CH.band], [W, CH.eave + 0.02], [-W, CH.eave + 0.02]], x0, x1, { bands: [[0, 0.64, "ccTrim"], [0.64, CH.belt, "ccBody"], [CH.belt, 9, "ccPanel"]], roofFrom: 9, roof: "ccBody" });
+  const y = CH.band + 0.001;
+  m.facets("ccDeck", [[x0, y, -W], [x1, y, W], [x1, y, -W], [x0, y, -W], [x0, y, W], [x1, y, W]], [0, -1, 0]);
   const len = x1 - x0, n = 4, p = (len - 0.36) / n;
   for (const s of [-1, 1])
     m.scope(s > 0 ? "right side" : "left side", () => {
       const z = W + 0.004, z2 = W + 0.008;
       for (let i = 0; i < n; i++) {
         const a = x0 + 0.18 + i * p;
-        archZ(m, "glass", z2, s, a + 0.07, a + p - 0.07, CH.belt + 0.07, CH.head - 0.05, 0.12);
+        // each window's varnished arched frame between the white-painted posts
+        archZ(m, "ccFrame", z, s, a + 0.035, a + p - 0.035, CH.belt + 0.03, CH.head - 0.02, 0.12);
+        archZ(m, "glass", z2, s, a + 0.095, a + p - 0.095, CH.belt + 0.09, CH.head - 0.08, 0.12);
       }
-      // cream pilasters between the windows and a cream strip over them
-      for (let i = 0; i <= n; i++) decalZ(m, "ccPanel", s * z, s, x0 + 0.18 + i * p - 0.035, x0 + 0.18 + i * p + 0.035, CH.belt + 0.02, CH.head - 0.03);
-      decalZ(m, "ccPanel", s * z, s, x0 + 0.18 - 0.035, x1 - 0.18 + 0.035, CH.head - 0.03, CH.head + 0.03);
       // the lower panel: gold lining, the car number toward the grip end, an advertisement frame
       liningZ(m, "ccGold", s * z, s, x0 + 0.1, x1 - 0.1, 0.7, CH.belt - 0.06, 0.016);
       const ad0 = l.doubleEnded ? x0 + 0.6 : x0 + 0.35, ad1 = l.doubleEnded ? x1 - 0.6 : x1 - 1.25;
@@ -1380,14 +1386,18 @@ export function cableCar(params?: ParamValues): MeshBuilder {
   const half = l.length / 2, xe = half - 0.14, W = CH.half;
   const [x0, x1] = l.saloon;
   const m = new MeshBuilder({ ...US_PALETTE, ...CABLE_COMMON, ...l.palette });
+  const xs = xe - END_BOW;
   m.scope("underframe", () => {
-    // the deck, the side sills, the blue risers under the open sections, the running boards on their brackets
-    block(m, "ccDeck", -xe + 0.02, xe - 0.02, CH.floor - 0.1, CH.floor, -W + 0.07, W - 0.07);
-    for (const s of [-1, 1]) block(m, "black", -xe, xe, CH.sill, CH.band, ...side(s, W - 0.12, W));
+    // the deck following the bowed ends, the side sills, the blue risers under the open sections, the running boards on their brackets
+    const nose = endPlan(xe - 0.03).map(([x, z]): [number, number] => [x, z * 0.95]);
+    const ring = [...nose, ...nose.map(([x, z]): [number, number] => [-x, -z])].reverse();
+    m.prism("ccDeck", ring, CH.floor - 0.1, CH.floor);
+    m.cap("ccDeck", ring, CH.floor - 0.1, false);
+    for (const s of [-1, 1]) block(m, "black", -xs, xs, CH.sill, CH.band, ...side(s, W - 0.12, W));
     const open: Array<[number, number]> = [[x1, xe], [-xe, x0]];
     for (const [a, b] of open)
       for (const s of [-1, 1]) {
-        block(m, "ccTrim", a === -xe ? a + 0.06 : a, b === xe ? b - 0.06 : b, CH.band, CH.floor + 0.005, ...side(s, W - 0.06, W));
+        block(m, "ccTrim", a === -xe ? -xs + 0.02 : a, b === xe ? xs - 0.02 : b, CH.band, CH.floor + 0.005, ...side(s, W - 0.06, W));
         block(m, "ccStep", a + 0.05, b - 0.05, CH.step - 0.05, CH.step, ...side(s, W - 0.03, W + 0.3));
         decalZ(m, "ccPanel", s * (W + 0.004), s, a + 0.4, b - 0.4, CH.band + 0.09, CH.band + 0.13);
         for (const x of [a + 0.3, (a + b) / 2, b - 0.3]) block(m, "black", x - 0.03, x + 0.03, CH.step - 0.12, CH.step - 0.05, ...side(s, W - 0.02, W + 0.22));
@@ -1398,10 +1408,10 @@ export function cableCar(params?: ParamValues): MeshBuilder {
   m.scope("saloon", () => saloon(m, l));
   // the posts as car 5 shows them: 0.65, 1.4 and 2.2 m behind the Powell car's front and one at the saloon
   const posts = (xa: number): number[] => [xa + 0.08, ...[0.27, 0.54, 0.8].map((t) => xa + (xe - xa) * t)];
-  m.scope("front grip section", () => gripSection(m, x1, xe - 0.07, posts(x1)));
+  m.scope("front grip section", () => gripSection(m, x1, xe - END_BOW - 0.03, posts(x1)));
   m.scope("front end", () => cableEnd(m, l, line, xe, half, true, "lampHead"));
   if (l.doubleEnded) {
-    m.scope("rear grip section", () => m.turned(0, () => gripSection(m, -x0, xe - 0.07, posts(-x0))));
+    m.scope("rear grip section", () => m.turned(0, () => gripSection(m, -x0, xe - END_BOW - 0.03, posts(-x0))));
     m.scope("rear end", () => m.turned(0, () => cableEnd(m, l, line, xe, half, true, "lampHead")));
   } else {
     m.scope("rear platform", () => {
@@ -1409,7 +1419,7 @@ export function cableCar(params?: ParamValues): MeshBuilder {
       for (const s of [-1, 1]) {
         block(m, "ccBody", x0 - 0.1, x0, CH.floor, CH.eave + 0.01, ...side(s, W - 0.08, W));
         grabPole(m, x0 - 0.15, s, 0.8, 2.16);
-        block(m, "ccBody", -xe, x0, CH.head + 0.02, CH.eave + 0.005, ...side(s, W - 0.06, W));
+        block(m, "ccBody", -xs, x0, CH.head + 0.02, CH.eave + 0.005, ...side(s, W - 0.06, W));
       }
       const bx = -xe + 0.3, bz = 0.55;
       m.rod("steel", [bx, CH.floor, bz], [bx, 1.12, bz], 0.03, 6);
@@ -1432,9 +1442,10 @@ export function cableCar(params?: ParamValues): MeshBuilder {
     cableRoof(m, half);
     m.scope("roof lamp", () => {
       for (const e of l.doubleEnded ? [1, -1] : [1]) {
-        const x = e * (half - 0.5);
-        m.prism("black", ngon(8, 0.04, 0, x, 0), CH.top - 0.12, CH.top - 0.02);
-        m.loft("black", ngon(10, 0.12, 0, x, 0), CH.top - 0.02, ngon(10, 0.04, 0, x, 0), CH.top + 0.07);
+        const x = e * (half - 0.85);
+        m.prism("black", ngon(8, 0.04, 0, x, 0), CH.top - 0.03, CH.top - 0.01);
+        m.loft("black", ngon(12, 0.16, 0, x, 0), CH.top - 0.01, ngon(12, 0.13, 0, x, 0), CH.top + 0.03);
+        m.loft("black", ngon(12, 0.13, 0, x, 0), CH.top + 0.03, ngon(12, 0.04, 0, x, 0), CH.top + 0.07);
       }
     });
     if (line === "powell")
@@ -1481,7 +1492,7 @@ export function cableCarLod(params?: ParamValues): MeshBuilder {
   // the lower roof and the clerestory
   const top: LodBand[] = [[CH.head, CH.eave, "ccBody"], [CH.eave, CH.top, "ccRoof"]];
   const side: LodBand[] = [[CH.sill, 0.64, "ccTrim"], [0.64, 1.12, "ccWood"], [1.12, CH.head, LOD_GLASS], ...top];
-  const saloon: LodBand[] = [[CH.sill, 0.64, "ccTrim"], [0.64, CH.belt, "ccBody"], [CH.belt, CH.head, "ccFrame"], ...top];
+  const saloon: LodBand[] = [[CH.sill, 0.64, "ccTrim"], [0.64, CH.belt, "ccBody"], [CH.belt, CH.belt + 0.08, "ccFrame"], [CH.belt + 0.08, CH.head - 0.08, LOD_GLASS], [CH.head - 0.08, CH.head, "ccPanel"], ...top];
   const endPaint: LodBand[] = [[CH.sill, CH.dash1, l.dash], [CH.dash1, CH.head, LOD_GLASS], ...top];
   const tip = (e: number): Table => [[CH.sill, e * xe], [CH.eave, e * xe], [CH.eave + 0.01, e * (half - 0.02)], [CH.deck, e * (half - 0.02)], [CH.deck + 0.01, e * (half - 0.75)], [CH.top, e * (half - 0.75)]];
   const body: UnitBody = {

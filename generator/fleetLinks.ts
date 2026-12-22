@@ -712,6 +712,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-animal-tram-double-deck": [
     { title: "Wikipedia: Horsecar", url: "https://en.wikipedia.org/wiki/Horsecar" },
     { title: "Wikimedia Commons: 20040610 Victor Harbor Tramway.jpg", url: "https://commons.wikimedia.org/wiki/File:20040610_Victor_Harbor_Tramway.jpg" },
+    { title: "Wikimedia Commons: Victor Harbor SA Horse Tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Victor_Harbor_SA_Horse_Tram.jpg" },
+    { title: "Wikimedia Commons: Victor Harbor Horse Drawn Tram - panoramio.jpg", url: "https://commons.wikimedia.org/wiki/File:Victor_Harbor_Horse_Drawn_Tram_-_panoramio.jpg" },
+    { title: "Wikimedia Commons: Australia victor harbor granite island tram.jpg", url: "https://commons.wikimedia.org/wiki/File:Australia_victor_harbor_granite_island_tram.jpg" },
   ],
   "proc-vehicle-hs-trident": [
     { title: "Wikipedia: Hawker Siddeley Trident", url: "https://en.wikipedia.org/wiki/Hawker_Siddeley_Trident" },
