@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts`, `esS130.ts`, `esTalgoIii.ts`, `esS120.ts`, `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts`, `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts`, `esS130.ts`, `esTalgoIii.ts`, `esS120.ts`, `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -21,7 +21,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 | `proc-vehicle-renfe-446` | Renfe 446 | series, cab face (`es446.ts`) | `unit`, `cars` 2 - 3 | M-R-M 75.99 m; 59 / 48.6 t, 2,400 kW, 100 km/h |
 | `proc-vehicle-renfe-440` | Renfe 440 | series, cab face (`es440.ts`) | `unit`, `cars` 2 - 3, `livery` (`regional`, `cercanias`) | 80.16 m; 150.4 t, 1,160 kW, 140 km/h |
 | `proc-vehicle-renfe-592` | Renfe 592 | series, cab face, diesel (`es592.ts`) | `unit`, `cars` 2 - 3, `livery` (`regional`, `mediaDistancia`) | 23.66 / 22.9 m (70.22 m); 47 / 36 t, 120 km/h |
-| `proc-vehicle-iryo-s109` | Iryo Frecciarossa 1000 | series, own cab face (`esIryoS109.ts`) | `unit`, `cars` 2 - 8 | 27.6 / 24.47 m (202 m for eight); 9,800 kW, 360 km/h |
+| `proc-vehicle-iryo-s109` | Iryo Frecciarossa 1000 | series, own nose (`esIryoS109.ts`, `iryoNose.ts`) | `unit`, `cars` 2 - 8 | 27.6 / 24.47 m (202 m for eight); 9,800 kW, 360 km/h |
 | `proc-vehicle-renfe-354` | Renfe 354 Virgen | own lofted body, diesel (`es354.ts`) | - | B'B', 19.92 m, 80 t, 3,070 kW, 200 km/h |
 | `proc-vehicle-renfe-252` | Renfe 252 | box locomotive, own profile (`es252.ts`) | `livery` (`ave`, `mercancias`) | Bo'Bo', 20.38 m, 5,600 kW, 220 km/h |
 | `proc-vehicle-renfe-269` | Renfe 269 | box locomotive, own profile (`es269.ts`) | `livery` (`taxi`, `estrella`) | B'B', 17.27 m, 3,100 kW, 140 km/h |
@@ -157,11 +157,11 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   purple lines, dark grey roof and cab cap). One face (the as-built lamps) for both liveries.
 - **Iryo S-109** (`esIryoS109.ts`). The Frecciarossa 1000: 27.6 m end cars and 24.47 m
   intermediates (202 m), bogie centres 17.4 m, the leading bogie 5.4 m behind the tip under the
-  nose, which meets the body 7.4 m back. The long nose on its own depth solid: the blunt
-  coupler cap, the top rising in one convex line to the roof 6.2 m back, the black visor round
-  a large windscreen. Silver below, the red band, the black window band between thin silver lines,
-  red to the shoulder, dark roof; on the nose the black band narrows to the lamps. The bold "iryo"
-  (`letterStroke`). Doors at both ends of each intermediate and the inner end of each end car;
+  nose. The nose is a painted loft of its own (`iryoNose.ts`) that meets the kit's body 9.35 m
+  back, behind the cab door; what makes it recognisable is in
+  [recognisable-trains.md](recognisable-trains.md), "iryo-s109". Silver below, the red band, the
+  black window band between silver lines, red over the shoulder, dark roof. `fittings` adds the
+  skirt's grilles, the roof's panels and the wordmarks. Doors at both ends of each intermediate and the inner end of each end car;
   single arms on cars 2, 4, 5 and 7. The cap is not a separate bumper; the car lengths come from
   photographs.
 

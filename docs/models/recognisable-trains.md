@@ -363,7 +363,26 @@ generator fittings or winterization hatch; the pilot's multiple-unit hoses are s
 
 ## iryo-s109
 
-Not redrawn yet.
+`iryoNose.ts` (the nose), `esIryoS109.ts` (the cars), `test/face-iryo-s109.test.ts`. Measured in
+`photo-iryo-109-manzanares-03.jpg`; d is metres behind the tip.
+
+- **One curve.** The top rises from the cap (1.95 m at d 1) through hood, windscreen and brow to the
+  4.08 m roof at d 7 (`TOP`). The nose is a loft of its own from the tip to behind the cab door
+  (d 9.35); the kit's cab face stays only for the join and the distant model.
+- **Paint in the skin.** Every facet is cut along the paint's edges (`REGIONS`): the broad silver line
+  round the cap and up over the cab, the black window band falling to a point at d 1.5, and silver
+  below the lower red band round the whole nose, arching up to 1.74 m over the skirt box.
+- **Lamp units.** A swept dark pane on each shoulder of the hood, d 1.1 to 2.9, standing on the silver
+  line: a round lamp behind, red bars in front. One round lamp stands on the centre line at the
+  windscreen's foot, marker lamps in the cap's red band.
+- **Windscreen.** A trapezoid pane in a round black surround that ends in a tongue at the round lamp.
+- **Cap and seams.** The cap's rim and its centre seam, the slanting joint from the skirt box to the
+  black band, the box itself over the leading bogie with its notch.
+- **Cars.** "iryo" on hood and flanks, "FRECCIAROSSA" amidships, white rounded door outlines, a red
+  roof edge round a dark roof with two rows of panels, grilles in the silver skirt, full-height
+  bellows.
+- **Distant model.** The same nose line; an eight-car set keeps only red, glass and dark roof.
+- **Guessed.** The roof panels' count and size and the far side's grilles.
 
 ## br-hst
 

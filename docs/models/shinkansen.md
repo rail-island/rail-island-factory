@@ -234,6 +234,8 @@ combinations hashed before and after):
   front, height], a crown-only nose of the body's full plan): the 500's roof reaching full height behind its
   first door; `endCrownStep` - the body's slice spacing along that crown table (default 0.25 m; the ICE 4's
   1.0 m: its end car's roof rising 11 to 12 m behind the join would otherwise cost 2,000 triangles of slices);
+  `bolster` - the height the body rests on the bogies' springs at (default `B`), for a skirt reaching below the
+  bogie frames (the Iryo S-109);
   `tiltSection` - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
   0.9) and the roof arc's superellipse power, the body tucked in under the belly (with a `lean` over 1 the side
   widening up to the shoulder) and drawn in over a flatter roof (the ICE T's); `doorGlassR` - the door leaf's
