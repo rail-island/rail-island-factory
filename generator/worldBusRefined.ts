@@ -10,7 +10,7 @@
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
+import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -572,7 +572,7 @@ function faceBar(n: CabNose, a: [number, number], b: [number, number], w: number
   n.plate("black", (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, [[-hx - x, -hy - y], [-hx + x, -hy + y], [hx + x, hy + y], [hx - x, hy - y]], proud, 0.012);
 }
 
-/** A corner of the section in the white cove, where the ends' join bends too. */
+/** A corner of the section in the roof's cove, where the ends' join bends too. */
 const NATIONAL_COVE = 2.62 + 0.4 * Math.sin(Math.PI / 5);
 
 /**
@@ -598,22 +598,22 @@ function domePane(m: MeshBuilder, n: CabNose, s: number): void {
   }
 }
 
-const NATIONAL_BANDS: BusFace["bands"] = [[0.35, 0.58, "bumper"], [0.58, 1.3, "body"], [1.3, 1.42, "white"], [1.42, 2.6, "body"]];
+const NATIONAL_BANDS: BusFace["bands"] = [[0.35, 0.58, "bumper"], [0.58, 1.3, "body"], [1.3, 1.42, "white"], [1.42, 3.06, "body"]];
 /** The bumper: the skin below 0.55 m 5 cm out of the panels, sloping back to them at 0.605 m, pale round the corners. */
 const nationalBumper = (_lat: number, y: number, d: number): number => d - 0.05 * Math.max(0, Math.min(1, (0.605 - y) / 0.055));
 
 /**
  * The Leyland National's front: one deep windscreen wrapping towards the sides with a slim
- * centre bar, three dark panes in the white dome over it, the lamps and indicators in low
+ * centre bar, three dark panes in the dome over it, the lamps and indicators in low
  * bezels at the corners, the round badge, the pale bumper with its overriders and fog lamps.
  */
 export const leylandNationalFront: BusFace = {
-  bands: NATIONAL_BANDS, roof: "white",
+  bands: NATIONAL_BANDS, roof: "body",
   face: {
     dJoin: 0.95, joinBack: [[0.35, 0.36], [2.62, 0.455], [NATIONAL_COVE, 0.6], [3.05, 0.95]], dSide: 0.3,
     profile: [[0.35, 0.04], [0.605, 0.03], [1.2, 0.03], [1.435, 0.08], [2.555, 0.23], [2.62, 0.23], [2.944, 0.3], [3.02, 0.4], [3.05, 0.8]],
     corner: [[0.35, 0.26], [2.6, 0.3], [3.05, 0.3]], cornerDepth: [[0.35, 0.22], [1.45, 0.22], [2.55, 0.14], [2.9, 0.16], [3.05, 0.1]],
-    bulge: 0.07, cols: [3, 4, 1, 1], tolerance: 0.025, roofFrom: 2.6, reshape: nationalBumper,
+    bulge: 0.07, cols: [3, 4, 1, 1], tolerance: 0.025, roofFrom: 3.06, reshape: nationalBumper,
     rows: [0.55, 0.605, 1.2, 1.435, 2.555],
     masks: [{ lat: [-1.17, 1.17], y: [1.445, 2.545], r: 0.22, mat: "black" }],
     panes: [{ lat: [-1.145, 1.145], y: [1.47, 2.52], r: 0.2 }],
@@ -661,12 +661,12 @@ export const leylandNationalFront: BusFace = {
  * pale bumper with a grille, the plate over the window.
  */
 export const leylandNationalRear: BusFace = {
-  bands: NATIONAL_BANDS, roof: "white",
+  bands: NATIONAL_BANDS, roof: "body",
   face: {
     dJoin: 0.95, joinBack: [[0.35, 0.36], [2.62, 0.43], [NATIONAL_COVE, 0.58], [3.05, 0.95]], dSide: 0.3,
     profile: [[0.35, 0.04], [0.605, 0.03], [1.5, 0.03], [2.62, 0.13], [2.944, 0.2], [3.0, 0.3], [3.05, 0.6]],
     corner: [[0.35, 0.22], [2.6, 0.24], [3.05, 0.3]], cornerDepth: [[0.35, 0.22], [2.6, 0.24], [3.05, 0.2]],
-    bulge: 0.03, cols: [3, 3, 1, 1], tolerance: 0.03, roofFrom: 2.6, reshape: nationalBumper,
+    bulge: 0.03, cols: [3, 3, 1, 1], tolerance: 0.03, roofFrom: 3.06, reshape: nationalBumper,
     rows: [0.55, 0.605, 1.5, 2.55],
     masks: [{ lat: [-0.845, 0.845], y: [1.605, 2.515], r: 0.13, mat: "black" }, { lat: [-0.74, -0.2], y: [0.42, 0.55], r: 0.02, mat: "grille" }],
     panes: [{ lat: [-0.815, 0.815], y: [1.635, 2.485], r: 0.11 }],
@@ -674,8 +674,8 @@ export const leylandNationalRear: BusFace = {
       m.scope("seams", () => {
         seamLine(n, [-0.98, 1.55], [0.98, 1.55], 6);
         seamLine(n, [-0.88, 1.27], [0.88, 1.27], 6);
-        seamLine(n, [-0.72, 2.67], [0.72, 2.67], 6, "roofSeam");
-        for (const s of [-1, 1]) { seamLine(n, [s * 0.98, 1.55], [s * 0.98, 2.61], 1); seamLine(n, [s * 0.88, 0.61], [s * 0.88, 1.27], 1); seamLine(n, [s * 0.72, 2.67], [s * 0.72, 2.89], 1, "roofSeam"); }
+        seamLine(n, [-0.72, 2.67], [0.72, 2.67], 6);
+        for (const s of [-1, 1]) { seamLine(n, [s * 0.98, 1.55], [s * 0.98, 2.61], 1); seamLine(n, [s * 0.88, 0.61], [s * 0.88, 1.27], 1); seamLine(n, [s * 0.72, 2.67], [s * 0.72, 2.89], 1); }
       });
       for (const s of [-1, 1]) m.scope(s > 0 ? "right lamps" : "left lamps", () => {
         const at = { lat: s * 1.03, y: 1.07 };
@@ -699,23 +699,28 @@ export const leylandNationalRear: BusFace = {
 /**
  * Leyland National: its trademark roof pod (the heating unit) as wide as the roof at the tail,
  * tapering down forwards with louvres across the slope and ending in a sloping face over the
- * tail; the riveted panels between the window bays, the hoppers, the rail under the white cove,
+ * tail; the riveted panels between the window bays, the hoppers, the rail under the cove,
  * the skirt's creases, the emergency door at the rear of the driver's side.
  */
 export const leylandNational: Extras = (c, s) => {
-  // the pod's sections: metres from the nose, half width and height of its top and shoulder, half width of its foot
-  const rows: ReadonlyArray<readonly [number, number, number, number, number, number]> = [[8.95, 0.85, 2.98, 0.95, 2.93, 1.1], [10.2, 0.88, 3.25, 1.05, 3.12, 1.1], [10.9, 0.88, 3.27, 1.05, 3.13, 1.1], [11.08, 0.86, 2.95, 0.98, 2.88, 0.98]];
-  const ring = ([, ht, yt, hs, ys, hf]: (typeof rows)[number]): Ring => [[-hf, 2.8], [hf, 2.8], [hs, ys], [ht, yt], [0, yt + 0.05], [-ht, yt], [-hs, ys]];
-  c.d.roofItem(c.x(11.05), c.x(9.9), -0.95, 0.95, s.height - 0.1, 3.3, "white");
+  // the pod's skin by rows, front first: metres from the nose, then half width and height of its foot (inside the
+  // cove) and of its top's edge, and the height of its barely crowned middle; the last row lies on the tail
+  const rows = [[8.95, 1.0, 2.8, 0.8, 2.97, 3.0], [10.2, 1.16, 2.8, 0.97, 3.22, 3.25], [10.95, 1.16, 2.8, 0.97, 3.22, 3.25], [11.063, 1.07, 2.84, 0.99, 2.92, 2.965]] as const;
+  c.d.roofItem(c.x(11.05), c.x(9.9), -1, 1, s.height - 0.1, 3.23, "body");
   for (const end of [-1, 1]) c.d.endPaint(end, 0.35, 0.58, "bumper");
   c.d.fit("roof pod", c.x(10), () => {
     const m = c.m();
-    for (let i = 1; i < rows.length; i++) m.sweep("white", "x", ring(rows[i]!), c.x(rows[i]![0]), ring(rows[i - 1]!), c.x(rows[i - 1]![0]));
-    // the louvres, both halves of the slope, which falls from the centre line to the sides
-    const on = (u: number, sd: number, z: number): Vec3 => [c.x(u), 3.03 + (u - 8.95) * 0.216 - z * 0.056 + 0.01, sd * z];
+    gridSlab(m, "body", rows.map(([u, zf, yf, zt, yt, yc]) => [[-zf, yf], [-zt, yt], [0, yc], [zt, yt], [zf, yf]].map(([z, y]): Vec3 => [c.x(u), y!, z!])), [0, -0.1, 0]);
+    // the lip where it sits on the tail and the cove, a dark line round it
+    for (const sd of [-1, 1]) {
+      const lip = ([[11.09, 0, 2.962], [11.08, 0.5, 2.952], [11.075, 0.99, 2.918], [10.95, 1.104, 2.922], [10.2, 1.104, 2.922]] as const).map(([u, z, y]): Vec3 => [c.x(u), y, sd * z]);
+      for (let i = 1; i < lip.length; i++) m.rod("seam", lip[i - 1]!, lip[i]!, 0.017, 5);
+    }
+    // the louvres, both halves of the slope, which falls a little from the centre line to the sides
+    const on = (u: number, sd: number, z: number): Vec3 => [c.x(u), 3.0 + (u - 8.95) * 0.2 - z * 0.032 + 0.014, sd * z];
     for (let i = 0; i < 8; i++) for (const sd of [-1, 1]) {
-      const u = 9.34 + i * 0.1;
-      m.slab("grille", [on(u, sd, 0.02), on(u + 0.04, sd, 0.02), on(u + 0.04, sd, 0.78), on(u, sd, 0.78)], [0, -0.04, 0]);
+      const u = 9.36 + i * 0.1;
+      m.slab("grille", [on(u, sd, 0.02), on(u + 0.04, sd, 0.02), on(u + 0.04, sd, 0.8), on(u, sd, 0.8)], [0, -0.04, 0]);
     }
   });
   const bay = s.pitch;

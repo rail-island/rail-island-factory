@@ -205,9 +205,9 @@ export function leylandNationalSpec(): WorldBusSpec {
     axles: [{ at: 2.35 }, { at: 8.0, drive: true }],
     // the single front door of the photographed buses (11351/1R)
     doors: [[0.47, 1.6]],
-    // National Bus Company poppy red, its white band and a white roof; the seams a darker red, the arches' lips the body's
-    livery: { body: "#c8312a", white: "#f2f1ea", seam: "#8f211c", roofSeam: "#b9b8b0", bumper: "#d9dad5", lens: "#e4e7e8", archTrim: "#a82822", mesh: "#565a5e" },
-    paint: [[-1, 12.3, 1.3, 1.42, "white"], [-1, 12.3, 2.6, 3.05, "white"]],
+    // National Bus Company poppy red, roof and pod too, with its white band; the seams a darker red, the arches' lips the body's
+    livery: { body: "#c8312a", white: "#f2f1ea", seam: "#8f211c", bumper: "#d9dad5", lens: "#e4e7e8", archTrim: "#a82822", mesh: "#565a5e" },
+    paint: [[-1, 12.3, 1.3, 1.42, "white"]],
   });
   return {
     ...base, belt: 2.5, eave: 2.62, tumble: 0.01, roofEdge: 0.42,

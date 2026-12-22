@@ -82,12 +82,15 @@ describe("the Leyland National", () => {
     expect(ts.some((t) => t.material === "black" && t.p.some((p) => p[0]! > 10.7 && p[1]! > 2.7 && Math.abs(Math.abs(p[2]!) - 0.64) < 0.03))).toBe(false);
   });
 
-  it("carries the heating pod at the tail alone, as wide as the roof and sloping down forwards", () => {
-    const [x, y, z] = spans("white", ([, h]) => h > 3.051);
+  it("carries the heating pod at the tail alone, red like the roof, wide and almost level, sloping down forwards", () => {
+    const [x, y, z] = spans("body", ([, h]) => h > 3.051);
     expect(x![0]).toBeLessThan(0.45);
     expect(x![1]).toBeLessThan(2.5);
-    expect(y![1]).toBeCloseTo(3.32, 2);
-    expect(z![1] - z![0]).toBeGreaterThan(2.0);
+    expect(y![1]).toBeCloseTo(3.25, 2);
+    // the top's edges far out and hardly lower than its middle
+    expect(spans("body", ([, h]) => h > 3.2)[2]).toEqual([expect.closeTo(-0.97, 2), expect.closeTo(0.97, 2)]);
+    expect(z![1]).toBeGreaterThan(0.9);
+    expect(spans("white", () => true)[1]![1]).toBeLessThan(1.5);
   });
 
   it("stacks amber, white and red at the rear corners, the mesh on the driver's side, one door on the other", () => {

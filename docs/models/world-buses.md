@@ -19,7 +19,7 @@ introduction year and capacity (seats and standing room), exterior triangles at 
 | `veh-adl-enviro200` | Alexander Dennis Enviro200 | city | 10.8 x 2.44 x 2.95 | 2.45 / 7.75 | 2 | 2006 / 70 | 2,796 |
 | `veh-adl-enviro400` | Alexander Dennis Enviro400 | double | 10.8 x 2.55 x 4.3 | 2.5 / 7.85 | 2 | 2005 / 87 | 7,292 |
 | `veh-adl-enviro500` | Alexander Dennis Enviro500 | double | 12 x 2.55 x 4.4 | 2.65 / 8.4 / 9.75 | 2 | 2002 / 130 | 3,794 |
-| `veh-leyland-national` | Leyland National | city | 11.3 x 2.5 x 3.05 | 2.35 / 8 | 1 | 1972 / 80 | 9,919 |
+| `veh-leyland-national` | Leyland National | city | 11.3 x 2.5 x 3.05 | 2.35 / 8 | 1 | 1972 / 80 | 9,663 |
 | `veh-mb-o305` | Mercedes-Benz O 305 | city | 11 x 2.5 x 2.94 | 2.6 / 8.2 | 3 | 1967 / 100 | 7,326 |
 | `veh-mb-o405` | Mercedes-Benz O 405 | city | 11.7 x 2.5 x 2.96 | 2.65 / 8.5 | 3 | 1984 / 100 | 3,118 |
 | `veh-mb-ecitaro` | Mercedes-Benz eCitaro | city | 12.135 x 2.55 x 2.95 | 2.85 / 8.725 | 3 | 2018 / 88 | 2,968 |
