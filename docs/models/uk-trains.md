@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
 **Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar (a draft), at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -70,8 +70,11 @@ The catalog had no British train before; the archived webapp Eurostar is now the
   four small windows (photographs in `assets/br-ic225/`). The driving van trailer is that
   end car turned, its pantograph folded away (only the leading Class 91 raises one); its
   own blunt van body is not drawn.
-- **A4.** The streamlined casing is not drawn: the generator's boiler, cab and running
-  boards in garter blue (a follow-up for the steam kit's streamlined volumes).
+- **A4.** Its own module (`generator/lnerA4.ts`) on the steam kit's running gear: the casing is one
+  skin through half sections (`a4Ring`), painted by cutting its triangles along the livery's line, so the
+  black front ends in a smooth lined edge. A livery carries its engine's state: 4468 with the whole valance and
+  a plain tender, 60022 with the valance cut away and the corridor tender. The middle cylinder is not
+  drawn. What each part shows: [recognisable-trains.md](recognisable-trains.md), `test/face-lner-a4.test.ts`.
 - **Rocket.** Its own parts (`generator/rocket.ts`, on the steam kit's running gear): the
   level 6 ft boiler with its black smokebox, the white chimney with its bands, crown and
   four stays, the firebox at the rear, the bar frame with its springs, and the two

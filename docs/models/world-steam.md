@@ -47,7 +47,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | `proc-vehicle-ns-3700` | the Netherlands | 2'C | 1.85 m | none | three axles (own spec, `nl3700.ts`) |
 | `proc-vehicle-renfe-141f` | Spain | 1'D1' | 1.56 m | none | four axles |
 | `proc-vehicle-renfe-242f` | Spain | 2'D1' | 1.9 m | Wagner | four axles |
-| `proc-vehicle-lner-a4` | the United Kingdom | 2'C1' | 2.03 m | none | four axles |
+| `proc-vehicle-lner-a4` | the United Kingdom | 2'C1' | 2.03 m | none | four axles (own spec, `lnerA4.ts`) |
 | `proc-vehicle-lner-a3` | the United Kingdom | 2'C1' | 2.03 m | Witte | four axles |
 | `proc-vehicle-gwr-castle` | the United Kingdom | 2'C | 2.045 m | none | three axles (own spec, `gwrCastle.ts`) |
 | `proc-vehicle-lms-black-five` | the United Kingdom | 2'C | 1.83 m | none | three axles |

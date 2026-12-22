@@ -207,7 +207,21 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 
 ## lner-a4
 
-Not redrawn yet.
+`generator/lnerA4.ts`; photographs of 4468, 60022 (the same engine later), 60009, 60007, 4489 and 4464.
+
+- **Front**: a wedge in one convex curve from the buffers (y 1.27 m at 0.6 m) to the crest (3.8 m at 4.6 m), its flat
+  panel 1.3 m wide up to the top joint; the cod's-mouth joint across it at 1.74 m with its hinges; rounded cheeks beside
+  it that the buffers come out of, a white lamp on each. 4468 has its number on the lower door, 60022 a number plate.
+- **Chimney**: a fairing with an upright front, drawn out to the rear until it meets the crest, the chime whistle before it.
+- **Side**: flat upright flanks 2 m apart flaring out to the footplate's edge, which arches from the cheeks over the
+  first driver (1.92 m) down to the cab (1.17 m); the black front ends in a swept, lined edge behind the wedge.
+- **Valance**: whole in `garterBlue`, 0.74 m above the rail as far as the cylinders and then sweeping up to 1.12 m;
+  in `brGreen` cut to an arched opening before the cylinder, one panel over it and a rim, the wheels and rods in sight.
+- **Cab**: the casing spreads into the cab's sides, a slanting window in the wedge between; two side lights in wood.
+- **Tender**: 4468's is plain at the rear with a ladder; 60022's has the corridor's grey faceplate, a round window beside
+  it, the lined panel and the crest. Four axles in one rigid frame.
+- **Differs**: the plain tender's rear is partly guessed (no photograph); rivets and access doors are left out; the crest
+  is simplified; heights known to about 0.05 m.
 
 ## lner-a3
 
