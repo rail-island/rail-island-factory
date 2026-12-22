@@ -24,6 +24,7 @@ export const TEXTURE_SLUGS = {
   asphalt: "aerial_asphalt_01",
   bigstone: "rocks_ground_06",
   boulder: "rock_boulder_dry",
+  chippings: "gravel_floor_02",
   clay: "red_laterite_soil_stones",
   cobblestone: "cobblestone_floor_04",
   concrete: "concrete_floor_worn_001",
@@ -67,7 +68,7 @@ export const TEXTURE_SIZE = 512;
  * the game's Field terrain (the ground a farm harvests): no soil photo in the library
  * reads as farmland.
  */
-export const MAX_TEXTURES = 21;
+export const MAX_TEXTURES = 22;
 /**
  * The mean albedo of each photo, sRGB hex: what a surface's honest flat colour is
  * held near (test/surfaces.test.ts measures the files against it).
@@ -76,6 +77,7 @@ export const TEXTURE_AVERAGE: Readonly<Record<TextureName, string>> = {
   asphalt: "#676268",
   bigstone: "#928373",
   boulder: "#a89b8c",
+  chippings: "#aaa69b",
   clay: "#653e2e",
   cobblestone: "#8a7d62",
   concrete: "#565754",
@@ -146,7 +148,8 @@ export const SURFACES = {
   "road-asphalt": { texture: "asphalt", tile: 10, tintLift: 0.6 },
   "road-cobblestone": { texture: "cobblestone", tile: 4, tintLift: 0.6 },
   "road-pavement": { texture: "pavement", tile: 4, tintLift: 0.6 },
-  "road-gravel": { texture: "gravel", tile: 6, tintLift: 0.6 },
+  // loose crushed stone (the `gravel` photo is pebbles set in concrete), pale: toned down
+  "road-gravel": { texture: "chippings", tile: 7, tintLift: 0.4 },
   "road-sidewalk": { texture: "pavement", tile: 3, tintLift: 0.75, gain: 1.25 },
   "road-kerb": { texture: "concrete", tile: 5, tintLift: 0.92, gain: 1.65 },
   "road-dirt": { texture: "ground", tile: 6, tintLift: 0.75 },
@@ -192,6 +195,7 @@ export const SURFACES = {
   "swatch-field": { texture: "field", tile: 4, tintLift: 1 },
   "swatch-grass": { texture: "grass", tile: 4, tintLift: 1 },
   "swatch-limestone": { texture: "limestone", tile: 4, tintLift: 1 },
+  "swatch-chippings": { texture: "chippings", tile: 4, tintLift: 1 },
   "swatch-gravel": { texture: "gravel", tile: 4, tintLift: 1 },
   "swatch-ground": { texture: "ground", tile: 4, tintLift: 1 },
   "swatch-mud": { texture: "mud", tile: 4, tintLift: 1 },
