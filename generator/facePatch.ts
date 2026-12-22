@@ -30,9 +30,9 @@ function columns(n: CabNose): number[] {
 /**
  * The convex polygon `poly`, [u, y] corners, laid on a face `proud` off its skin: cut along the
  * face's own columns and rows, each piece on its cell's plane, so it follows the skin exactly, and
- * walled down into the skin round its outline.
+ * walled down into the skin round its outline (or, without `walls`, paint a few millimetres off it).
  */
-export function patch(m: MeshBuilder, n: CabNose, mat: string, poly: readonly Pt[], proud: number): void {
+export function patch(m: MeshBuilder, n: CabNose, mat: string, poly: readonly Pt[], proud: number, walls = true): void {
   const [us, ys] = [columns(n), n.s.rows];
   const [u0, u1, y0, y1] = [Math.min(...poly.map((p) => p[0])), Math.max(...poly.map((p) => p[0])), Math.min(...poly.map((p) => p[1])), Math.max(...poly.map((p) => p[1]))];
   for (let i = 0; i + 1 < us.length; i++) {
@@ -58,6 +58,7 @@ export function patch(m: MeshBuilder, n: CabNose, mat: string, poly: readonly Pt
       }
       if (!tris.length) continue;
       m.facets(mat, tris, n.normal((ua + ub) / 2, (ya + yb) / 2));
+      if (!walls) continue;
       // a wall under each edge of the outline: those off the cell's own borders, or on the polygon's extent
       const foot = ([[ua, ya], [ub, ya], [ua, yb], [ub, yb]] as Pt[]).map(([u, y]): Vec3 => { const [p, q] = [n.at(u, y).p, n.normal(u, y)]; return [p[0] - q[0] * 0.006, p[1] - q[1] * 0.006, p[2] - q[2] * 0.006]; });
       const same = (a: number, b: number, c: number): boolean => Math.abs(a - c) < 1e-6 && Math.abs(b - c) < 1e-6;

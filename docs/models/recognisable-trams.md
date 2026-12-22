@@ -20,11 +20,29 @@ first door, no slate sill behind the nose, no route map lettering on the sides.
 
 ## blackpool-balloon
 
-Not redrawn yet.
+Car **717** as restored to its green and cream (`generator/blackpoolBalloon.ts`), measured on a side and front quarter, a
+near head-on front and the tail, scaled by the published 2.29 m width and 4.75 m height. Both ends are alike: a shallow
+vee (0.11 m) leaning back 1.0 m from the belt to the upper window heads, corners 0.37 m wide and 0.7 m deep; split silver
+screens under a cream canopy; a tall curved glass on each lower corner and a teardrop one above it; the cream band under
+the upper windows dropping round the corner to the front, the band between the decks running out in a point; two blinds,
+head lamps over red ones in green shells, the badge on the vee, a black bumper rail over a green skirt. Side: the centre
+door in a stepped-down well with a long pole and two handrails, three windows and a blind panel to its right, four windows
+to its left, eight upper windows, three curved roof windows at each end of the cove, the PROMENADE box. The
+pantograph is the diamond every photograph of 717 shows, not the pole of the 1930s. Simplified: the door is
+central, where the real one stands about 0.35 m to its left; the name is on one end only.
 
 ## hong-kong-tram
 
-Not redrawn yet.
+Car **120**, the old teak-windowed pattern, as in 2018-19 (`generator/hongKongTram.ts`), measured on two front quarters and two
+side views, scaled by the published 4.5 m height. Front: narrow and upright, bowed 0.2 m between sharp corner posts;
+three windows on each deck, the upper middle one a two-light teak sash, the lower right one half height; a board between
+the decks with the amber blind, a green hood under it, one head lamp in the dash board, lamp clusters at its corners, the
+black fender and the wire tray; the white route box with louvred flanks and "120" on the roof. Side: seven bays and two
+narrow ones above, five below, each a ventilator over a teak sash that is up or dropped to its rail; a blank panel
+behind the front doorway, waist-high green gates to both platforms, a long board on each deck, four wheels with a slatted
+guard between them, a trolley pole. `classic` leaves the boards green, `advertising` paints them in the colours
+of the 2018 advertisements, without lettering. Inferred: the tail's face follows the sister car 80's, 120's own being
+seen only from the side. Simplified: the doors open on the right alone, with dark glass over the gates.
 
 ## kvag-gt4
 

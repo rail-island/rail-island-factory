@@ -155,6 +155,8 @@ export interface TruckSpec {
   wb: number;
   /** A bogie's side covers, turning with it over the wheels: their paint (none by default). */
   cover?: string;
+  /** The skirt's cut-out over it, metres ahead of and behind its middle, in place of one just clear of its wheels. */
+  cut?: readonly [number, number];
   /** What a truck's node carries over the kit's own parts (the ULF's portal arch), and its distant model in place of the dark side box; x its Factory x. */
   shell?: (m: MeshBuilder, x: number) => void;
   shellLod?: (m: MeshBuilder, x: number) => void;
@@ -373,7 +375,8 @@ function profiles(s: WorldTramSpec, sec: SectionLayout, X: (u: number) => number
     const lift = 2 * rr + (t.kind === "guided" ? 0.15 : 0.06);
     if (lift <= s.floor + 0.02 || s.skirted) continue;
     const c = t.wb / 2 + rr + 0.05;
-    const pts: Pt[] = [[x - c - 0.12, s.floor], [x - c, lift], [x + c, lift], [x + c + 0.12, s.floor]];
+    const [ahead, behind] = t.cut ?? [c, c];
+    const pts: Pt[] = [[x - behind - 0.12, s.floor], [x - behind, lift], [x + ahead, lift], [x + ahead + 0.12, s.floor]];
     pts.forEach((p) => breaks.add(p[0]));
     cuts.push((xx) => lerpOut(pts, xx, s.floor));
   }

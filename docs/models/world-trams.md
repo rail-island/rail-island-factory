@@ -60,7 +60,7 @@ standing room); exterior triangles at the defaults.
 | `veh-caf-urbos` | CAF Urbos 3 | 7 | 44.4 x 2.65 x 3.4 | pointed, 2 cabs | BBBB | arm | 1435 | 2011 / 250 | 10,382 | livery: edinburgh, belgrade, kaohsiung |
 | `veh-flexity-outlook` | Bombardier Flexity Outlook | 5 | 32.8 x 2.3 x 3.45 | modern, 2 cabs | BBB | arm | 1435 | 2005 / 200 | 8,868 | livery: brussels, marseille, innsbruck |
 | `veh-croydon-cr4000` | Croydon CR4000 | 3 | 30.2 x 2.65 x 3.5 | duewag, 2 cabs | BBB | arm | 1435 | 2000 / 208 | 7,640 | - |
-| `veh-blackpool-balloon` | Blackpool Balloon | 1, double deck | 12.8 x 2.29 x 4.75 | pcc, 2 cabs | BB | pole | 1435 | 1934 / 94 | 9,750 | - |
+| `veh-blackpool-balloon` | Blackpool Balloon | 1, double deck | 12.8 x 2.29 x 4.75 | own faces, 2 cabs | BB | diamond (low) | 1435 | 1934 / 94 | 9,836 | - |
 | `veh-blackpool-flexity` | Blackpool Flexity 2 | 5 | 33 x 2.65 x 3.4 | modern, 2 cabs | BBB | arm | 1435 | 2012 / 222 | 8,916 | - |
 | `veh-sheffield-supertram` | Sheffield Supertram | 3 | 34.8 x 2.65 x 3.6 | duewag, 2 cabs | BBJJ | arm | 1435 | 1994 / 250 | 9,050 | - |
 | `veh-nottingham-incentro` | Nottingham Incentro | 5 | 33.4 x 2.4 x 3.4 | modern, 2 cabs | BBB | arm | 1435 | 2003 / 200 | 8,916 | - |
@@ -90,7 +90,7 @@ standing room); exterior triangles at the defaults.
 | `veh-philadelphia-kawasaki` | Philadelphia Kawasaki LRV | 1 | 15.2 x 2.6 x 3.25 | angular | BB | pole | 1435 | 1981 / 100 | 5,120 | - |
 | `veh-rio-bonde` | Santa Teresa Bonde | 1, open | 9.2 x 2.3 x 3.1 | retro, 2 cabs | T | pole | 1100 | 1896 / 32 | 4,172 | - |
 | `veh-buenos-aires-premetro` | Buenos Aires Premetro | 1 | 15.6 x 2.6 x 3.3 | angular, 2 cabs | BB | arm | 1435 | 1987 / 120 | 5,978 | - |
-| `veh-hong-kong-tram` | Hong Kong Tram | 1, double deck | 11.98 x 2 x 4.5 | retro | T | diamond (low) | 1067 | 1949 / 115 | 6,788 | livery: classic, advertising |
+| `veh-hong-kong-tram` | Hong Kong Tram | 1, double deck | 11.98 x 2 x 4.5 | own faces | T | pole | 1067 | 1949 / 115 | 5,996 | livery: classic, advertising |
 | `veh-hiroshima-green-mover` | Hiroshima Green Mover Max | 5 | 30.4 x 2.45 x 3.65 | modern, 2 cabs | BBB | arm | 1435 | 2005 / 150 | 8,868 | - |
 | `veh-toei-9000` | Toei 9000 | 1 | 13 x 2.2 x 3.55 | retro | BB | arm | 1372 | 2007 / 62 | 4,884 | - |
 | `veh-toyama-portram` | Toyama Portram | 2 | 18.4 x 2.4 x 3.6 | modern, 2 cabs | BB | arm | 1067 | 2006 / 80 | 6,180 | livery: red, green, blue |
@@ -137,7 +137,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
 - **Volumes.** Each section is one to three csdCoachParts volumes - the front cab, the saloon,
   the rear end - over one cross-section (`roof`: `arched`, or `flat` with round shoulders) scaled
   along a plan and clamped by an elevation. The plan and elevation come from the end shapes and
-  the trucks: the skirt (`floor`) rises over each truck's wheels unless `skirted`. The paint
+  the trucks: the skirt (`floor`) rises over each truck's wheels unless `skirted` (over a
+  truck's `cut`, where it states one). The paint
   `stack` lists each band's top from the skirt to the eave; the roof above is `roof`.
 - **The front library** (`FRONTS`): `tatra` (round plan, upright screen, domed roof end), `pcc`
   (streamlined round nose, raked screen, sloped apron), `duewag` (flat with angled corners),
@@ -170,13 +171,10 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     lamp panel, the white rim round the nose, CTS green, white and champagne silver;
   - `veh-zurich-cobra`: the pointed blue jaw, the black lamp band, the screen leaning far back
     under the blue display cap, VBZ blue below and over the windows;
-  - `veh-tatra-k2`, `veh-pcc-streamliner`, `veh-siemens-combino` and `veh-siemens-ulf`: curved faces (below);
-  - `veh-blackpool-balloon`: the driver's screen in three lights, the indicator box between the
-    decks, the upper deck's two front windows;
-  - `veh-hong-kong-tram`: the flat end with three windows on each deck, the display between
-    them, one head lamp, the black fender and the route number box on the roof.
+  - `veh-tatra-k2`, `veh-pcc-streamliner`, `veh-siemens-combino`, `veh-siemens-ulf`, `veh-blackpool-balloon` and
+    `veh-hong-kong-tram`: curved faces (below), the last two over both decks.
   Each carries its route and fleet number as photographed where the font allows (Combino "8" and 325, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
-  3002, K2 1123 in gold, PCC 1711, Balloon 726, Hong Kong "1" and 103).
+  3002, K2 1123 in gold, PCC 1711, Balloon 717, Hong Kong 120).
 - **Curved faces.** `faces: { front, rear }` draws an end as one painted surface instead, the buses'
   `BusFace` ([bus-faces.md](bus-faces.md): profile, bowed plan, panes and paint of any outline, pods,
   lamps, fittings). The saloon stops `dJoin` behind the end, at one plane (no `joinBack`), clear of the
@@ -283,7 +281,7 @@ animal-drawn trams ([animal-drawn-vehicles.md](animal-drawn-vehicles.md)).
   side the real car opens on (Hong Kong's, Japan's and Australia's open on the left).
 - **Gauge.** The real gauge is recorded; every tram rides on standard-gauge wheelsets.
 - **Collectors at the game's wire.** Every collector reaches the 5.5 m trolley wire. The double-
-  deckers' low diamonds stand sunk into the roof; the Blackpool Balloon keeps its historic pole.
+  deckers' low diamonds stand sunk into the roof.
 - **Kit hint corrections.** The Philadelphia Kawasaki car is the rigid K-car (the list said two
   sections). The Sydney R class is a closed drop-centre saloon, not a cross-bench car. The
   Kolkata two-car set is drawn as two sections joined by a short bellows. The steam tram's

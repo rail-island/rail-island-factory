@@ -183,6 +183,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-blackpool-balloon": [
     { title: "Wikimedia Commons: Blackpool tram 726 Balloon car.jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_tram_726_Balloon_car.jpg" },
+    { title: "Wikimedia Commons: BLACKPOOL TRAMWAYS BALLOON TRAM AT FLEETWOOD JULY 2012 (7581594908).jpg", url: "https://commons.wikimedia.org/wiki/File:BLACKPOOL_TRAMWAYS_BALLOON_TRAM_AT_FLEETWOOD_JULY_2012_(7581594908).jpg" },
+    { title: "Wikimedia Commons: Blackpool Transport 717 (Phillp R Thorpe) (9127559828).jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_Transport_717_(Phillp_R_Thorpe)_(9127559828).jpg" },
+    { title: "Wikimedia Commons: Blackpool tram '717' 0910.jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_tram_%27717%27_0910.jpg" },
+    { title: "Wikimedia Commons: Balloon Tram \"Walter Luff\" on Blackpool Promenade - geograph.org.uk - 6920548.jpg", url: "https://commons.wikimedia.org/wiki/File:Balloon_Tram_%22Walter_Luff%22_on_Blackpool_Promenade_-_geograph.org.uk_-_6920548.jpg" },
+    { title: "Wikimedia Commons: Blackpool - 717 - 49005730696.jpg", url: "https://commons.wikimedia.org/wiki/File:Blackpool_-_717_-_49005730696.jpg" },
   ],
   "proc-vehicle-blackpool-flexity": [
     { title: "Wikipedia: Flexity 2", url: "https://en.wikipedia.org/wiki/Flexity_2" },
@@ -708,6 +713,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-hong-kong-tram": [
     { title: "Wikipedia: Hong Kong Tramways", url: "https://en.wikipedia.org/wiki/Hong_Kong_Tramways" },
     { title: "Wikimedia Commons: 13-08-09-hongkong-by-RalfR-026.jpg", url: "https://commons.wikimedia.org/wiki/File:13-08-09-hongkong-by-RalfR-026.jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tramways 120(026) North Point to Whitty Street Depot 09-10-2018.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_120(026)_North_Point_to_Whitty_Street_Depot_09-10-2018.jpg" },
+    { title: "Wikimedia Commons: HK Tramways 120 at Chun Yeung Street (20181215091123).jpg", url: "https://commons.wikimedia.org/wiki/File:HK_Tramways_120_at_Chun_Yeung_Street_(20181215091123).jpg" },
+    { title: "Wikimedia Commons: HK 香港電車 Hongkong Tramways 上環電車總站 Sheung Wan 德輔道中 Des Voeux Road Central the Tram 120 green body July 2019 SSG.jpg", url: "https://commons.wikimedia.org/wiki/File:HK_%E9%A6%99%E6%B8%AF%E9%9B%BB%E8%BB%8A_Hongkong_Tramways_%E4%B8%8A%E7%92%B0%E9%9B%BB%E8%BB%8A%E7%B8%BD%E7%AB%99_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_the_Tram_120_green_body_July_2019_SSG.jpg" },
+    { title: "Wikimedia Commons: HK Tramways 120 at Admiralty MTR Station (20190130130223).jpg", url: "https://commons.wikimedia.org/wiki/File:HK_Tramways_120_at_Admiralty_MTR_Station_(20190130130223).jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tramways 120(026) Shek Tong Tsui to North Point 09-10-2018.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_120(026)_Shek_Tong_Tsui_to_North_Point_09-10-2018.jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tram 88 & 120 on Hennessy Road.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tram_88_%26_120_on_Hennessy_Road.jpg" },
+    { title: "Wikimedia Commons: Hong Kong Tramways 80 to Sai Wan Ho Depot(Rear) 04-07-2026.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_80_to_Sai_Wan_Ho_Depot(Rear)_04-07-2026.jpg" },
   ],
   "proc-vehicle-animal-tram-double-deck": [
     { title: "Wikipedia: Horsecar", url: "https://en.wikipedia.org/wiki/Horsecar" },

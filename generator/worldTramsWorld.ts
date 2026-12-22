@@ -7,12 +7,13 @@
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
-import { worldTram, worldTramLod, tramLodBudget, type EndShape, type WorldTramSpec } from "./worldTramKit.ts";
+import { worldTram, worldTramLod, tramLodBudget, type WorldTramSpec } from "./worldTramKit.ts";
 import {
   arm, bogies, chimney, lowArm, chimneyLod, classic, doorsAt, doubleDeck, g, grip, jacobs, lay, liveryParam, lowFloor, lrv, NO_COLLECTOR, pole, secDoors, tramDesign, truck, vintage,
   type WorldTram,
 } from "./worldTramShapes.ts";
 import { citadis402 } from "./worldTramsEurope.ts";
+import { hongKongFarTram, hongKongTram as hongKongShape } from "./hongKongTram.ts";
 import { pccFarSpec, pccSpec, type PccLivery } from "./pccStreamliner.ts";
 
 const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s));
@@ -170,41 +171,10 @@ export function buenosAiresPremetroSpec(): WorldTramSpec {
 
 export const HONG_KONG_PARAMS: readonly ParamSpec[] = [liveryParam(["classic", "Classic"], ["advertising", "Advertising"])];
 
-/** The Hong Kong tram's end: flat and upright with round corners. */
-const HONG_KONG_NOSE: EndShape = {
-  plan: [[0, 0.9], [0.12, 0.97], [0.25, 1]],
-  top: [[0, 0.93], [0.1, 0.98], [0.25, 1]],
-};
+const hongKongLivery = (p?: ParamValues) => (resolveParams(HONG_KONG_PARAMS, p).livery === "advertising" ? "advertising" as const : "classic" as const);
 
 export function hongKongTramSpec(p?: ParamValues): WorldTramSpec {
-  const ad = resolveParams(HONG_KONG_PARAMS, p).livery === "advertising";
-  return doubleDeck({
-    sections: [11.98], width: 2.0, height: 4.5, doubleEnded: false, gauge: 1067,
-    doors: [[0.75, 1.55], [10.4, 11.2]],
-    trucks: truck(3.0, 6.0),
-    collector: lowArm(7.2),
-    colors: ad ? { skirt: "#c8102e", body: "#f2f2ee", upper: "#c8102e" } : { skirt: "#1f6b3a", body: "#efe6c8", upper: "#1f6b3a" },
-    paint: [[1.25, "skirt"], [2.25, "body"], [2.9, "skirt"], [4.6, "upper"]],
-    // the route number box on the roof's front
-    roofBoxes: [[0.3, 1.3, 0.42, 0.22, "body"]],
-    over: {
-      pitch: 0.95,
-      // the flat end: three windows on each deck, the display between them, one head lamp low in the
-      // dash and the black fender under it (the photographed car)
-      frontShape: HONG_KONG_NOSE, screen: [1.45, 2.3],
-      nose: {
-        heads: [[0.88, 0, 0.11]], tails: [[0.72, 0.8, 0.035], [0.86, 0.8, 0.035]], housing: "steel",
-        panes: [
-          { y: [1.45, 2.3], z: [-0.3, 0.3] }, { y: [1.45, 2.3], z: [0.38, 0.86] }, { y: [1.45, 2.3], z: [-0.86, -0.38] },
-          { y: [2.62, 2.86], z: [-0.42, 0.42], mat: "display" },
-          { y: [3.2, 4.02], z: [-0.3, 0.3] }, { y: [3.2, 4.02], z: [0.38, 0.86] }, { y: [3.2, 4.02], z: [-0.86, -0.38] },
-        ],
-        mirrors: "arm", mirrorY: 2.1,
-        bumper: [0.3, 0.62, "underframe", 0.06],
-        route: "1", display: 3, number: ["103", -0.55, 1.28, 0.1, "lampRed"], badges: [[1.12, 0, 0.06, "upper"]],
-      },
-    },
-  });
+  return hongKongShape(hongKongLivery(p));
 }
 
 export function hiroshimaGreenMoverSpec(): WorldTramSpec {
@@ -481,7 +451,7 @@ export function rioBondeLod(): MeshBuilder { return lod(rioBondeSpec()); }
 export function buenosAiresPremetro(): MeshBuilder { return worldTram(buenosAiresPremetroSpec()); }
 export function buenosAiresPremetroLod(): MeshBuilder { return lod(buenosAiresPremetroSpec()); }
 export function hongKongTram(p?: ParamValues): MeshBuilder { return worldTram(hongKongTramSpec(p)); }
-export function hongKongTramLod(p?: ParamValues): MeshBuilder { return lod(hongKongTramSpec(p)); }
+export function hongKongTramLod(p?: ParamValues): MeshBuilder { return lod(hongKongFarTram(hongKongLivery(p))); }
 export function hiroshimaGreenMover(): MeshBuilder { return worldTram(hiroshimaGreenMoverSpec()); }
 export function hiroshimaGreenMoverLod(): MeshBuilder { return lod(hiroshimaGreenMoverSpec()); }
 export function toei9000(): MeshBuilder { return worldTram(toei9000Spec()); }
