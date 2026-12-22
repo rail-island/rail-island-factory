@@ -18,6 +18,6 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 ## Published figures
 
-- Vienna ULF (Wikipedia "ULF (tram)" and the operators' published data): in service from 1997; 26.3 m long over the bodies in 5 sections, 2.4 m wide, 3.3 m to the roof (approx.); 136 passengers with standing room (approx.); 70 km/h, 320 kW, 29 t (approx.); track gauge 1435 mm.
+- Vienna ULF (Wikipedia "ULF (tram)" and the operators' published data): in service from 1997; 24.2 m long in 5 sections (type B: 35.5 m in 7), 2.4 m wide, 3.3 m to the roof (approx.); 136 passengers with standing room (approx.); 70 km/h, 6 x 80 kW (B: 8 x 80 kW), 29 t (approx.); track gauge 1435 mm.
 - Estimates (approx.): the section lengths, door and truck positions, window and floor heights and the colours are read off the photographs; the model rides on standard-gauge wheelsets (docs/models/loading-gauge.md).
-- Siemens type sheet dt1101 (https://trampicturebook.de/tram/download/siemens/Wien+ULF+dt1101.pdf, measured, not stored): the side, front and rear drawing (135 px/m); the type A is 24.2 m and the B 35.5 m long; the portals 5.63 m apart. The model keeps the figures above.
+- Siemens type sheet dt1101 (https://trampicturebook.de/tram/download/siemens/Wien+ULF+dt1101.pdf, measured, not stored): the side, front and rear drawing (135 px/m); the type A is 24.2 m and the B 35.5 m long; the portals 5.63 m apart.

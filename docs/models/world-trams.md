@@ -34,7 +34,7 @@ standing room); exterior triangles at the defaults.
 | `veh-siemens-combino` | Siemens Combino | 5 | 31.5 x 2.3 x 3.4 | flat | BBB | arm | 1435 | 1996 / 180 | 17,092 | length: 3, 5, 7; livery: basel, amsterdam, freiburg |
 | `veh-siemens-combino-supra` | Siemens Combino Supra | 9 | 54.5 x 2.4 x 3.5 | flat, 2 cabs | BBBBB | arm | 1435 | 2006 / 350 | 12,388 | - |
 | `veh-siemens-avenio` | Siemens Avenio | 4 | 38.15 x 2.4 x 3.55 | pointed, 2 cabs | BBBB | arm | 1435 | 2014 / 250 | 9,640 | livery: munich, hague |
-| `veh-siemens-ulf` | Vienna ULF | 5 | 26.3 x 2.4 x 3.3 | flat | PPPP | arm | 1435 | 1997 / 136 | 18,678 | length: a, b |
+| `veh-siemens-ulf` | Vienna ULF | 5 | 24.2 x 2.4 x 3.3 | flat | PPPP | arm | 1435 | 1997 / 136 | 18,516 | length: a, b |
 | `veh-vienna-e1` | Vienna Type E1 | 2 | 19.65 x 2.2 x 3.1 | duewag | BBJ | arm | 1435 | 1966 / 159 | 6,800 | unit: motorCar, trailer |
 | `veh-vienna-flexity` | Vienna Flexity | 5 | 34.8 x 2.4 x 3.4 | modern | BBBB | arm | 1435 | 2018 / 211 | 9,168 | - |
 | `veh-duewag-gt8` | Duewag GT8 | 3 | 26.7 x 2.35 x 3.2 | duewag | BBJJ | diamond | 1435 | 1956 / 190 | 8,698 | livery: rheinbahn, heidelberg |

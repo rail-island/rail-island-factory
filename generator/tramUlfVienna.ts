@@ -19,7 +19,9 @@ import { block, side } from "./vehicleParts.ts";
 
 type P2 = [number, number];
 
-const [HW, FLOOR, CROWN, JOIN, GAP] = [1.2, 0.16, 3.1, 2.0, 1.1];
+const [HW, FLOOR, CROWN, JOIN, GAP] = [1.2, 0.16, 3.1, 1.49, 1.1];
+/** An end module and a middle one, clear of the portals: 24.2 m over the type A, 35.5 m over the type B (Siemens). */
+const [END, MODULE] = [3.075, 4.55];
 /** The skirt's, the red band's and the dark glass ribbon's heads, the roof's foot. */
 const [SKIRT, RED, RIBBON, CANT] = [0.7, 1.0, 2.62, 2.96];
 const SECTION: P2[] = [[HW, FLOOR], [HW, 1.9], [1.175, RIBBON], [1.13, CANT], [1.02, 3.06], [0.6, CROWN]];
@@ -72,7 +74,8 @@ const portal = (at: number): TruckSpec => ({
 // ---------------------------------------------------------------------------
 // the ends
 
-const PROFILE: P2[] = [[FLOOR, 0.26], [0.26, 0.12], [0.38, 0.015], [0.48, 0], [0.6, 0.02], [0.67, 0.07], [0.72, 0.23], [1.36, 0.24], [1.5, 0.25], [1.9, 0.36], [2.35, 0.57], [2.7, 0.8], [2.95, 1.05], [3.04, 1.36], [CROWN, JOIN]];
+// The bumper's ledge (0.64-0.72) rises 1 in 2: a flatter one, seen from the point cabNose.ts judges outside by, would face inward.
+const PROFILE: P2[] = [[FLOOR, 0.26], [0.26, 0.12], [0.38, 0.015], [0.48, 0], [0.58, 0.02], [0.64, 0.07], [0.72, 0.23], [1.36, 0.24], [1.5, 0.25], [1.9, 0.36], [2.35, 0.57], [2.7, 0.8], [2.95, 1.0], [3.03, 1.22], [CROWN, JOIN]];
 const [RADIUS, DEPTH, BULGE] = [0.15, 0.13, 0.06];
 /** Where the light grey frame's rear edge runs behind the face. */
 const pillar = (y: number): number => edgeAt(PROFILE, Math.max(y, 0.72)) + BULGE + DEPTH + 0.12;
@@ -123,11 +126,11 @@ function endOf(front: boolean): BusFace {
   return {
     face: {
       dJoin: JOIN,
-      dSide: 1.97,
+      dSide: 1.44,
       profile: PROFILE,
       corner: [[FLOOR, RADIUS], [2.95, RADIUS], [CROWN, 0.1]],
-      cornerDepth: [[FLOOR, DEPTH], [2.95, DEPTH], [3.04, 0.1], [CROWN, 0.01]],
-      planInset: [[FLOOR, 0.32], [0.67, 0.32], [0.72, 0.33], [1.9, 0.33], [RIBBON, 0.32], [CANT, 0.27], [3.04, 0.2], [CROWN, 0]],
+      cornerDepth: [[FLOOR, DEPTH], [2.95, DEPTH], [3.03, 0.06], [CROWN, 0.01]],
+      planInset: [[FLOOR, 0.32], [0.64, 0.32], [0.72, 0.33], [1.9, 0.33], [RIBBON, 0.32], [CANT, 0.27], [3.03, 0.12], [CROWN, 0]],
       bulge: [[FLOOR, BULGE], [2.95, BULGE], [CROWN, 0]],
       rows: PROFILE.slice(1, -1).map(([y]) => y),
       cols: [4, 3, 2, 1],
@@ -149,10 +152,10 @@ function endOf(front: boolean): BusFace {
         m.scope("display", () => {
           for (const y of [2.42, 2.76]) bar(m, n, "displayFrame", 0, y, 1.2, 0.022, 0.012);
           for (const s of [-1, 1]) bar(m, n, "displayFrame", s * 0.59, 2.59, 0.022, 0.32, 0.012);
-          letter(m, n, "displayLed", front ? "J" : "44", -0.44, 2.48, 0.2, 0.008);
-          letter(m, n, "displayLed", front ? "KARLSPLATZ" : "DORNBACH", 0.14, 2.52, front ? 0.105 : 0.13, 0.008);
+          letter(m, n, "displayLed", front ? "J" : "44", -0.44, 2.48, 0.2, 0.01);
+          letter(m, n, "displayLed", front ? "KARLSPLATZ" : "DORNBACH", 0.14, 2.52, front ? 0.105 : 0.13, 0.01);
         });
-        m.scope("sign", () => { n.decal("band", ARROW, 0.006); n.decal("portalSeam", arrowLow, 0.006); });
+        m.scope("sign", () => { n.decal("band", ARROW, 0.01); n.decal("portalSeam", arrowLow, 0.01); });
         letter(m, n, "lettering", front ? "25" : "44", 0, 0.79, 0.14, 0.006);
         m.scope("grille", () => { for (const y of [0.47, 0.51, 0.55]) bar(m, n, "trim", 0, y, 0.44, 0.024, 0.012); });
         if (front) {
@@ -169,23 +172,23 @@ function endOf(front: boolean): BusFace {
 const FACES = { front: endOf(true), rear: endOf(false) };
 
 export function viennaUlfCarSpec(b: boolean): WorldTramSpec {
-  const sections = [3.9, ...Array.from({ length: b ? 5 : 3 }, () => 4.7), 3.9];
+  const sections = [END, ...Array.from({ length: b ? 5 : 3 }, () => MODULE), END];
   const l = lay(sections, GAP);
   const n = sections.length;
-  const L = l.at(n - 1, 3.9);
+  const L = l.at(n - 1, END);
   const middle = sections.map((_, i) => i).slice(1, -1);
   const pane = (u0: number, u1: number): TramWindow => ({ u: [u0, u1], y: [1.05, 2.5], fw: 0.035, frame: "trim", sash: 2.12 });
   const windows = (sd: 1 | -1): TramWindow[] => [
-    ...(sd < 0 ? [pane(2.06, 3.66)] : []),
-    ...middle.flatMap((i) => (sd < 0 ? [[0.2, 1.6], [1.65, 3.05], [3.1, 4.5]] : [[0.2, 1.6], [3.1, 4.5]]).map(([p, q]) => pane(l.at(i, p!), l.at(i, q!)))),
-    ...(sd < 0 ? [pane(L - 3.66, L - 2.06)] : []),
+    ...(sd < 0 ? [pane(1.62, 2.94)] : []),
+    ...middle.flatMap((i) => (sd < 0 ? [[0.2, 1.53], [1.58, 2.97], [3.02, 4.35]] : [[0.2, 1.53], [3.02, 4.35]]).map(([p, q]) => pane(l.at(i, p!), l.at(i, q!)))),
+    ...(sd < 0 ? [pane(L - 2.94, L - 1.62)] : []),
   ];
   return lowFloor({
     sections, gap: GAP, width: 2 * HW, height: 3.3, front: "flat", doubleEnded: false,
     // a double door in every module, beside the portal in the ends
-    doors: [[2.2, 3.55], ...middle.map((i): P2 => [l.at(i, 1.68), l.at(i, 3.02)]), [L - 3.55, L - 2.2]],
+    doors: [[1.54, 2.87], ...middle.map((i): P2 => [l.at(i, 1.605), l.at(i, 2.945)]), [L - 2.87, L - 1.54]],
     trucks: Array.from({ length: n - 1 }, (_, i) => portal(l.joint(i))),
-    collector: arm(3.88),
+    collector: arm(3.055),
     // Wiener Linien (cars 25, 44, 45 and 78): light grey, dark grey round the glass and below, a red band
     colors: {
       body: "#c6c8c9", skirt: "#44484d", band: "#cf2230", ribbon: "#474d53", roof: "#b4b7b9", trim: "#17181b", bellows: "#26282b", container: "#3c4044",
@@ -193,12 +196,12 @@ export function viennaUlfCarSpec(b: boolean): WorldTramSpec {
     },
     paint: [[SKIRT, "skirt"], [RED, "band"], [RIBBON, "ribbon"], [CANT, "body"]],
     // the dark equipment between the portals, the light covers rising to the first and last
-    roofBoxes: [[1.9, 3.88, 0.86, -0.1, "body", 0.6], ...middle.map((i): [number, number, number, number, string, number] => [l.at(i, 0.15), l.at(i, 4.55), 0.9, -0.08, "container", 0.1]), [L - 3.88, L - 1.9, 0.86, -0.1, "body", 0.6]],
+    roofBoxes: [[1.5, 3.055, 0.86, -0.1, "body", 0.6], ...middle.map((i): [number, number, number, number, string, number] => [l.at(i, 0.15), l.at(i, 4.4), 0.9, -0.08, "container", 0.1]), [L - 3.055, L - 1.5, 0.86, -0.1, "body", 0.6]],
     over: {
       floor: FLOOR, eave: CANT, section: SECTION, faces: FACES, noCoupler: true, sideWindows: windows, maxBendDeg: 25,
       doorSill: 0.22, doorTop: 2.52, doorPaint: "bands", doorLights: { y: [[0.88, 2.42]], inset: 0.055, round: 0.17, rail: { y: [0.94, 1.62], mat: "handrail" } }, windows: [1.05, 2.5],
       // the distant model
-      frontShape: { plan: [[0, 0.62], [0.12, 0.72], [2.0, 1]], top: [[0, 0.01], [0.24, 0.05], [0.36, 0.3], [0.8, 0.72], [1.36, 0.93], [2.0, 1]] },
+      frontShape: { plan: [[0, 0.62], [0.12, 0.72], [JOIN, 1]], top: [[0, 0.01], [0.24, 0.05], [0.36, 0.3], [0.8, 0.72], [1.2, 0.93], [JOIN, 1]] },
       screen: [1.36, 2.93], sign: 0,
     },
   });

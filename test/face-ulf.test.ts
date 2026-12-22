@@ -6,7 +6,7 @@ import { toGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
 import { triBounds } from "../generator/glbTriangles";
 import { checkSpec, tramLodBudget, worldTram, worldTramLod, type WorldTramSpec } from "../generator/worldTramKit";
-import { siemensCombinoSpec, viennaUlfSpec } from "../generator/worldTramsEurope";
+import { EUROPE_TRAM_SPECS, siemensCombinoSpec, viennaUlfSpec } from "../generator/worldTramsEurope";
 import { insideSeen } from "./collision";
 
 const CARS: Array<[string, WorldTramSpec]> = [["combino", siemensCombinoSpec({ length: "3" })], ["ulf", viennaUlfSpec()]];
@@ -32,6 +32,14 @@ describe.each(CARS)("the %s", (name, s) => {
   });
 });
 
+it("the ULF is as long and as strong as its maker says", () => {
+  const length = (s: WorldTramSpec): number => s.sections.reduce((a, b) => a + b, 0) + s.gap! * (s.sections.length - 1);
+  expect(length(viennaUlfSpec())).toBeCloseTo(24.2, 2);
+  expect(length(viennaUlfSpec({ length: "b" }))).toBeCloseTo(35.5, 2);
+  const game = EUROPE_TRAM_SPECS.find((d) => d.id.endsWith("siemens-ulf"))!.game;
+  expect(game).toMatchObject({ power: 480, variants: [{ power: 640 }] });
+});
+
 it("the ULF's portals stand full height at every joint, wider than the modules, its face narrower", () => {
   const s = viennaUlfSpec();
   const tris = readTriangles(toGlb("proc-vehicle-siemens-ulf", worldTram(s)));
@@ -45,4 +53,9 @@ it("the ULF's portals stand full height at every joint, wider than the modules, 
   expect(arch.max[2]).toBeGreaterThan(s.width / 2 + 0.02);
   // the rear face (no mirror) well inside the body's sides
   expect(near(-L / 2, 0.6).max[2]).toBeLessThan(s.width / 2 - 0.2);
+});
+
+it("the ULF's ends show no inside from ahead, behind or above, the bumper's ledge included", () => {
+  const p = readTriangles(toGlb("proc-vehicle-siemens-ulf", worldTram(viennaUlfSpec()))).map((t) => t.p);
+  for (const dir of [[1, 0.1, 0.05], [-1, 0.1, 0.05], [0, 0.4, 1], [0, 0.4, -1]] as const) expect(insideSeen(p, [...dir], 0.04)).toHaveLength(0);
 });

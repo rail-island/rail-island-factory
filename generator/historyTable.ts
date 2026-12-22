@@ -75,6 +75,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-siemens-ulf": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (narrow face with a tall bowed screen, full-height grey portals at the joints, skirt close to the rail)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the power to the maker's published figures (24.2 and 35.5 m, 480 and 640 kW)." },
   ],
   "proc-vehicle-skoda-15t": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (tall framed windscreen, black glass ribbon, turning bogie covers)." },

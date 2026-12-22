@@ -66,7 +66,7 @@ Not redrawn yet.
 - **Side**: an upright light grey portal at every joint, full height and 0.94 m long, a pair of wheels under each; short modules with a double door in the middle; the dark glass ribbon over the red band, the skirt 0.16 m over the rail; orange door handles; the end modules tapering in plan behind a leaning cab window; doors on the right only.
 - **Tail**: the same shape without mirror and wiper; three red lamps in each recess, a reflector under each in the band.
 - **Measured** on the maker's type drawing (135 px/m) and on cars 25, 44, 21, 45 and 78.
-- **Differs**: opaque dark glass; the red band stops at the doors' rounded panes and does not dip under them; the real type A is 24.2 m long, the 2.1 m more here lie in the modules; no roof cable ducts.
+- **Differs**: opaque dark glass; the red band stops at the doors' rounded panes and does not dip under them; no roof cable ducts.
 
 ## skoda-15t
 

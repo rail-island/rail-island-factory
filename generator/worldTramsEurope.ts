@@ -1216,7 +1216,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("siemens-combino", "Siemens Combino", siemensCombinoSpec, siemensCombino, siemensCombinoLod, g(32.0, 400, 70, [{ params: { length: "3" }, weight: 20.0, power: 200 }, { params: { length: "7" }, weight: 45.0, power: 600 }]), { params: COMBINO_PARAMS, finishParams: ["livery"] }),
   T("siemens-combino-supra", "Siemens Combino Supra", combinoSupraSpec, combinoSupra, combinoSupraLod, g(64.0, 800, 70)),
   T("siemens-avenio", "Siemens Avenio", siemensAvenioSpec, siemensAvenio, siemensAvenioLod, g(42.0, 560, 80), { params: AVENIO_PARAMS, finishParams: ["livery"] }),
-  T("siemens-ulf", "Vienna ULF", viennaUlfSpec, viennaUlf, viennaUlfLod, g(29.0, 320, 70, [{ params: { length: "b" }, weight: 42.0, power: 480 }]), { params: ULF_PARAMS }),
+  T("siemens-ulf", "Vienna ULF", viennaUlfSpec, viennaUlf, viennaUlfLod, g(29.0, 480, 70, [{ params: { length: "b" }, weight: 42.0, power: 640 }]), { params: ULF_PARAMS }),
   T("vienna-e1", "Vienna Type E1", viennaE1Spec, viennaE1, viennaE1Lod, g(21.0, 300, 70, [{ params: { unit: "trailer" }, weight: 10.5, power: 0 }]), { params: E1_PARAMS }),
   T("vienna-flexity", "Vienna Flexity", viennaFlexitySpec, viennaFlexity, viennaFlexityLod, g(43.0, 560, 70)),
   T("duewag-gt8", "Duewag GT8", duewagGt8Spec, duewagGt8, duewagGt8Lod, g(31.0, 300, 70), { params: GT8_PARAMS, finishParams: ["livery"] }),
