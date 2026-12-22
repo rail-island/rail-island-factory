@@ -16,6 +16,7 @@ import { baselCombinoSpec } from "./tramCombinoBasel.ts";
 import { viennaUlfCarSpec } from "./tramUlfVienna.ts";
 import { forCitySpec } from "./tramSkoda15t.ts";
 import { k2Spec, type K2Livery } from "./tatraK2.ts";
+import { balloonFarSpec, balloonSpec } from "./blackpoolBalloon.ts";
 
 const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s));
 
@@ -647,40 +648,8 @@ export function croydonCr4000Spec(): WorldTramSpec {
   });
 }
 
-/** The Balloon's end: a round plan, upright to the top deck, the roof rounding over its front windows. */
-const BALLOON_NOSE: EndShape = {
-  plan: [[0, 0.56], [0.3, 0.78], [0.7, 0.92], [1.2, 0.99], [1.6, 1]],
-  top: [[0, 0.83], [0.3, 0.93], [0.7, 0.99], [1.1, 1]],
-  apron: [[0, 0.5], [0.15, -1]],
-};
-
 export function blackpoolBalloonSpec(): WorldTramSpec {
-  return doubleDeck({
-    sections: [12.8], width: 2.29, height: 4.75, front: "pcc", doubleEnded: true,
-    doors: doorsAt(1.1, 5.85),
-    trucks: bogies(1.5, 3.3, 9.5),
-    collector: pole(6.4, 4.6),
-    colors: { skirt: "#1f6b3a", body: "#efe6c8", upper: "#efe6c8" },
-    paint: [[1.25, "skirt"], [2.25, "body"], [2.9, "skirt"], [4.6, "upper"]],
-    over: {
-      pitch: 1.1,
-      // the streamlined end: three driver's windows, the indicator box between the decks,
-      // the two big curved windows of the upper deck's front
-      frontShape: BALLOON_NOSE, screen: [1.55, 2.22], sign: 0,
-      nose: {
-        heads: [[1.05, 0.72, 0.08]], tails: [[0.82, 0.72, 0.05]],
-        // the driver's screen round the corners in three lights, the upper windows and the box laid on
-        screenBand: true, pillars: [0.36], pillarPaint: "body",
-        panes: [
-          { y: [2.5, 2.82], z: [-0.55, 0.55], mat: "display" },
-          { y: [3.15, 4.2], z: [0.06, 1.0] }, { y: [3.15, 4.2], z: [-1.0, -0.06] },
-        ],
-        wipers: [0.2], wiperLength: 0.5,
-        bumper: [0.5, 0.66, "underframe", 0.08],
-        route: "", display: 0, number: ["726", 0, 1.4, 0.13, "skirt"], indicators: [[1.32, 0.78]],
-      },
-    },
-  });
+  return balloonSpec();
 }
 
 export function blackpoolFlexitySpec(): WorldTramSpec {
@@ -1140,7 +1109,7 @@ export function flexityOutlookLod(p?: ParamValues): MeshBuilder { return lod(fle
 export function croydonCr4000(): MeshBuilder { return worldTram(croydonCr4000Spec()); }
 export function croydonCr4000Lod(): MeshBuilder { return lod(croydonCr4000Spec()); }
 export function blackpoolBalloon(): MeshBuilder { return worldTram(blackpoolBalloonSpec()); }
-export function blackpoolBalloonLod(): MeshBuilder { return lod(blackpoolBalloonSpec()); }
+export function blackpoolBalloonLod(): MeshBuilder { return lod(balloonFarSpec()); }
 export function blackpoolFlexity(): MeshBuilder { return worldTram(blackpoolFlexitySpec()); }
 export function blackpoolFlexityLod(): MeshBuilder { return lod(blackpoolFlexitySpec()); }
 export function sheffieldSupertram(): MeshBuilder { return worldTram(sheffieldSupertramSpec()); }
