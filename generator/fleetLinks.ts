@@ -1835,6 +1835,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-skoda-14tr": [
     { title: "Wikipedia: \u0160koda 14Tr", url: "https://en.wikipedia.org/wiki/%C5%A0koda_14Tr" },
     { title: "Wikimedia Commons: Szeged 5-\u00f6s trolibusz V\u00e9rt\u00f3i \u00fat 2012-02-27 (2).JPG", url: "https://commons.wikimedia.org/wiki/File:Szeged_5-%C3%B6s_trolibusz_V%C3%A9rt%C3%B3i_%C3%BAt_2012-02-27_(2).JPG" },
+    { title: "Wikimedia Commons: Side elevation, \u0160koda 14Tr trolleybus, built 1981\u20131998.png", url: "https://commons.wikimedia.org/wiki/File:Side_elevation,_%C5%A0koda_14Tr_trolleybus,_built_1981%E2%80%931998.png" },
+    { title: "Wikimedia Commons: Jihlava, \u0160koda 14Tr, rok 1992 (11).jpg", url: "https://commons.wikimedia.org/wiki/File:Jihlava,_%C5%A0koda_14Tr,_rok_1992_(11).jpg" },
+    { title: "Wikimedia Commons: Jihlava, \u0160koda 14Tr, rok 1992 (12).jpg", url: "https://commons.wikimedia.org/wiki/File:Jihlava,_%C5%A0koda_14Tr,_rok_1992_(12).jpg" },
+    { title: "Wikimedia Commons: Plze\u0148, \u0160koda 14Tr, rok 1994 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_%C5%A0koda_14Tr,_rok_1994_(2).jpg" },
+    { title: "Wikimedia Commons: Zl\u00edn, \u0160koda 14Tr, rok 1992 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Zl%C3%ADn,_%C5%A0koda_14Tr,_rok_1992_(2).jpg" },
   ],
   "proc-vehicle-skoda-15t": [
     { title: "Wikipedia: \u0160koda 15 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_15_T" },
@@ -1844,6 +1849,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-skoda-15tr": [
     { title: "Wikipedia: \u0160koda 15Tr", url: "https://en.wikipedia.org/wiki/%C5%A0koda_15Tr" },
     { title: "Wikimedia Commons: \u0160koda15trInTallinn.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda15trInTallinn.jpg" },
+    { title: "Wikimedia Commons: Plze\u0148, \u0160koda 15Tr, rok 1994.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_%C5%A0koda_15Tr,_rok_1994.jpg" },
+    { title: "Wikimedia Commons: 13-07-28-\u00dast\u00ed-29.jpg", url: "https://commons.wikimedia.org/wiki/File:13-07-28-%C3%9Ast%C3%AD-29.jpg" },
+    { title: "Wikimedia Commons: \u00dast\u00ed nad Labem, V Rokli, trolejbus 521.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%9Ast%C3%AD_nad_Labem,_V_Rokli,_trolejbus_521.jpg" },
+    { title: "Wikimedia Commons: D\u016flce, trolejbus 542.jpg", url: "https://commons.wikimedia.org/wiki/File:D%C5%AFlce,_trolejbus_542.jpg" },
   ],
   "proc-vehicle-skoda-29t": [
     { title: "Wikipedia: \u0160koda 29 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_29_T" },

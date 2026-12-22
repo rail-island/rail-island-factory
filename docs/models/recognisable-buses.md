@@ -103,11 +103,30 @@ Not redrawn yet.
 
 ## skoda-14tr
 
-Not redrawn yet.
+The Czechoslovak trolleybus (`generator/skodaTr.ts`, shared with the 15Tr), cream and red with a grey roof as Plzen's 416
+and Zlin's 151. Measured on the side elevation (311 px/m) and the Zlin front (410 px/m).
+
+- **Front**: a flat two-pane windscreen (1.475 to 2.71 m), a narrow quarter light turned back at each corner; over them a
+  square-cornered arched header with the framed blind and two markers; under a red strip the folded lamp panel, eight-sided
+  lamps (0.785 to 0.965 m), the SKODA plate between them; a straight black bumper with fog lamps.
+- **Side**: rounded windows (1.735 to 2.75 m), a rail and sliders at the top, but under the rail in the driver's; the red band
+  under them and the red skirt; doors of two leaves with one tall light; the long roof fairing with its lidded box ahead of the poles.
+- **Tail**: a split window of the full width, two rope retrievers (1.55 m) with ropes up to a bar, lamps in pairs of two rows,
+  the grey bumper over a dark underrun plate, two cane hooks on the roof.
+- **Differs**: no free photograph of a 14Tr's tail was found, so it is the 15Tr's (same body) under the elevation's outline;
+  the ropes end at the bar, since the poles' clip moves rigid pieces; no fleet number, no heater louvres on the left.
 
 ## skoda-15tr
 
-Not redrawn yet.
+The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red. The side was measured on Usti's car
+(57 px/m), the tail on Usti's 542 (350 px/m).
+
+- **Front**: the 14Tr's: two flat panes and quarter lights, the header with its blind, the folded lamp panel, the black bumper.
+- **Side**: doors at 0.5, 4.8, 11.0 and 15.1 m, the last two behind the joint; grey bellows from 9.2 to 10.8 m; six windows ahead
+  of the joint on the left and five behind it; the fairing and lidded box on the front section, the poles just behind the joint.
+- **Tail**: the 14Tr's: the split window, two retrievers with their ropes, paired lamps, cane hooks.
+- **Differs**: car 542 wears an advertisement, so the tail's paint follows the sides' bands; the light hoop in the middle of
+  the bellows is left out (a joint has one material).
 
 ## solaris-urbino-15
 

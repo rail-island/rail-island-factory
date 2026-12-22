@@ -186,46 +186,6 @@ function roofRack(c: CityCtx, s: WorldBusSpec, u0: number, u1: number, ladder: b
 }
 
 /**
- * A trolleybus's roof gear behind its poles' base (the poles' tips lie about u 9.8
- * lowered): the converter's box with ventilation grilles over u 4.7..8.1, the two
- * rope retrievers' reels at u 8.5 and the hooks the lowered poles rest in at u 9.15.
- * (The ropes are not drawn: the poles' clip moves rigid pieces, and a rope from a
- * fixed reel to a moving tip changes length.)
- */
-function trolleyGear(c: CityCtx, s: WorldBusSpec): void {
-  const H = s.height;
-  const [x0, x1] = [c.x(8.1), c.x(4.7)];
-  roofBox(c, "roof equipment", x0, x1, -0.95, 0.95, H + 0.32, "pod", H - 0.08);
-  c.d.fit("roof equipment", (x0 + x1) / 2, () => {
-    const m = c.m();
-    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {
-      const y = H + 0.06 + i * 0.075;
-      const [z0, z1] = sd > 0 ? [0.94, 0.965] : [-0.965, -0.94];
-      block(m, "grille", x0 + 0.2, x1 - 0.2, y, y + 0.04, z0, z1);
-    }
-  });
-  // the retrievers: a housing and its drum under each pole
-  const xr = c.x(8.5);
-  c.d.roofItem(xr - 0.15, xr + 0.15, -0.44, 0.44, H - 0.06, H + 0.24, "frame");
-  c.d.fit("retrievers", xr, () => {
-    const m = c.m();
-    for (const sd of [-1, 1]) {
-      block(m, "frame", xr - 0.15, xr + 0.15, H - 0.06, H + 0.1, ...(sd > 0 ? [0.16, 0.44] as [number, number] : [-0.44, -0.16] as [number, number]));
-      m.rod("pole", [xr, H + 0.15, sd * 0.19], [xr, H + 0.15, sd * 0.41], 0.085, 10);
-    }
-  });
-  // the poles' hooks, under the lowered poles
-  const xh = c.x(9.15);
-  c.d.roofItem(xh - 0.06, xh + 0.06, -0.36, 0.36, H - 0.08, H + 0.38, "frame");
-  c.d.fit("pole hooks", xh, () => {
-    for (const z of [-0.3, 0.3]) {
-      block(c.m(), "frame", xh - 0.04, xh + 0.04, H - 0.08, H + 0.34, z - 0.06, z - 0.045);
-      block(c.m(), "frame", xh - 0.04, xh + 0.04, H - 0.08, H + 0.34, z + 0.045, z + 0.06);
-    }
-  });
-}
-
-/**
  * Wheel covers (spats) over the rear wheels' arches, both sides: a panel on the shell
  * from below the tyre's middle up over the arch, its back 5 mm into the shell, clear
  * of the tyres and hub caps behind it. The steered wheels stay open.
@@ -553,17 +513,6 @@ export const routemaster: Extras = (c, s) => {
   rearRouteBox(c, 2.24, 2.5);
   platformPole(c, s);
   gutters(c, s, s.eave - 0.08);
-};
-
-/**
- * Skoda 15Tr: the trolleybus's roof gear (trolleyGear: the converter's box, the rope
- * retrievers' reels, the poles' hooks), hatches, gutters and the traction motor's grille.
- */
-export const skoda15tr: Extras = (c, s) => {
-  trolleyGear(c, s);
-  hatches(c, s, [2.2, 12.2, 15.2]);
-  gutters(c, s, s.eave - 0.1);
-  louvres(c, -1, 13.0, 14.0, 0.95, 1.32);
 };
 
 /**
@@ -1004,15 +953,6 @@ export const o305: Extras = (c, s) => {
   hatches(c, s, [2.6, 6.0, 9.0], "red");
   gutters(c, s, s.eave - 0.1);
   louvres(c, -1, 9.0, 10.4, 0.5, 0.8);
-  serviceFlaps(c, s);
-};
-
-/** Skoda 14Tr: the trolleybus's roof gear (trolleyGear), hatches, gutters, the traction motor's grille. */
-export const skoda14tr: Extras = (c, s) => {
-  trolleyGear(c, s);
-  hatches(c, s, [2.2, 10.3]);
-  gutters(c, s, s.eave - 0.1);
-  louvres(c, -1, 8.7, 9.7, 0.95, 1.32);
   serviceFlaps(c, s);
 };
 
