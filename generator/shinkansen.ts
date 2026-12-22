@@ -167,8 +167,6 @@ export interface ShinkansenSeries {
   bogieCentres: number;
   wheelR: number;
   wheelbase: number;
-  /** The height the bogies' air springs reach up to (default the skirt's bottom, B): the belly over the bogie where the skirt hangs lower than the bogie frame's top. */
-  bolster?: number;
   liveries: Record<string, ShinkansenLivery>;
   /** Per car, for the game: weight (t), power (kW) of a motor car, the top speed, seats. */
   weight: { end: number; middle: number };
@@ -212,7 +210,7 @@ export interface ShinkansenSeries {
   loneJointAxleInset?: number;
   /** The joints' bellows outline, [z, y] (default the door-sized one): the Talgo's rubber shroud closing the whole section between its cars; the DT4's coupler cover only, its cars having no gangway. */
   jointShroudProfile?: ReadonlyArray<readonly [number, number]>;
-  /** The height the body rests on the bogies' secondary springs at (default the skirt's bottom B), for a skirt reaching below the bogie frames (the Iryo S-109's). */
+  /** The height the body rests on the bogies' secondary springs at (default the skirt's bottom B), for a skirt reaching below the bogie frames (the Iryo S-109's, the CRH380A's). */
   bolster?: number;
   /** No gangways between the cars: no bellows over the joints and no diaphragm frame on a lone car's inner end (the DB 472's). */
   noGangways?: boolean;

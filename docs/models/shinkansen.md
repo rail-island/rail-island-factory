@@ -106,8 +106,8 @@ combinations hashed before and after):
   `pantographSlots` - the pantograph cars of an n-car
   train and which are folded, in place of both rules (the CRH380A's cars 4 and 6, only the rear one
   raised, `generator/cnCrh380a.ts`); `pantographFittings` - fittings drawn round an intermediate
-  car's pantograph (the CRH380A's side fairings); `bolster` - the height the bogies' air springs reach
-  up to where the skirt hangs lower than the bogie frame's top (the CRH380A's); `leadCar` - another series whose end car leads the train (its own length, body, bogies, livery and pantograph; the CR200J's power car before its coaches, `generator/cnCr200j.ts`; not combined with the Jacobs options);
+  car's pantograph (the CRH380A's side fairings);
+  `leadCar` - another series whose end car leads the train (its own length, body, bogies, livery and pantograph; the CR200J's power car before its coaches, `generator/cnCr200j.ts`; not combined with the Jacobs options);
 - `faceLamps`, `faceGrille` - a blunt nose's headlights and grille on its front face, in
   place of the side lamps; `cabPanel` - a warning panel painted over the bands at the
   nose (`cabPanel` paint, the car builder's `field`); `lampPair` - twin headlights side by
@@ -236,7 +236,7 @@ combinations hashed before and after):
   first door; `endCrownStep` - the body's slice spacing along that crown table (default 0.25 m; the ICE 4's
   1.0 m: its end car's roof rising 11 to 12 m behind the join would otherwise cost 2,000 triangles of slices);
   `bolster` - the height the body rests on the bogies' springs at (default `B`), for a skirt reaching below the
-  bogie frames (the Iryo S-109);
+  bogie frames (the Iryo S-109, the CRH380A);
   `tiltSection` - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
   0.9) and the roof arc's superellipse power, the body tucked in under the belly (with a `lean` over 1 the side
   widening up to the shoulder) and drawn in over a flatter roof (the ICE T's); `doorGlassR` - the door leaf's
