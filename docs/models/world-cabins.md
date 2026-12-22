@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `test/worldCabins.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/rooseveltTram.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `test/worldCabins.test.ts`, `test/worldFleet.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -21,7 +21,7 @@ cars).
 | `veh-stanserhorn-cabrio` | Stanserhorn Cabrio | 5.66 x 5.14 x 4.94 | side | 4.60 / 0.8941 | 0.45 / 0.0875 | 2,980 | 100 |
 | `veh-titlis-rotair` | Titlis Rotair | 6.26 x 7.74 x 6.29 | carriage | 7.20 / 0.9296 | 0.45 / 0.0581 | 3,612 | 92 |
 | `veh-vanoise-express` | Vanoise Express | 9.26 x 10.15 x 4.72 | carriage | 9.60 / 0.9463 | 0.50 / 0.0493 | 4,108 | 100 |
-| `veh-roosevelt-island-tram` | Roosevelt Island Tramway | 6.86 x 7.95 x 3.52 | carriage | 7.40 / 0.9314 | 0.48 / 0.0604 | 3,704 | 84 |
+| `veh-roosevelt-island-tram` | Roosevelt Island Tramway | 6.86 x 7.95 x 3.92 | carriage, own drawing | 7.40 / 0.9314 | 0.48 / 0.0604 | 5,780 | 98 |
 | `veh-sugarloaf-bondinho` | Sugarloaf Cable Car | 5.46 x 7.14 x 3.42 | carriage | 6.60 / 0.9237 | 0.45 / 0.0630 | 3,584 | 84 |
 | `veh-medellin-metrocable` | Medellin Metrocable | 2.15 x 5.00 x 2.08 | grip | 4.35 / 0.8691 | 0.40 / 0.0799 | 1,132 | 80 |
 | `veh-ngong-ping-crystal` | Ngong Ping 360 Cabin | 2.66 x 5.45 x 2.49 | carriage (one track rope) | 4.90 / 0.8999 | 0.42 / 0.0771 | 1,604 | 82 |
@@ -96,7 +96,12 @@ range, and every variant at the same datums.
 | `carriage` | an aerial tramway's, 3S or bicable cabin's: an optional yoke on the roof, a plated arm tapering up to the head, the haul rope clamped under it, a carriage of `sheaves` sheaves on each track rope | two track ropes at z +-`track` (one at z 0 when `track` is 0), the haul rope 0.3 m under them |
 | `side` | an open-top cabin's: a bracket on each side at `attach`, a post up beside the cabin to a carriage | one track rope each side, at z +-`track` |
 
-Budget: the cabins' 8,000 triangles; the largest, the Vanoise Express, has about 4,100.
+Budget: the cabins' 8,000 triangles; the largest, the Roosevelt Island tram, has about 5,800.
+
+A spec's `own` draws the cabin and its LOD instead of the kit, on the spec's datums and ropes. The
+**Roosevelt Island tram** (`generator/rooseveltTram.ts`, `test/rooseveltTram.test.ts`) is the 2010 Poma
+cabin: leaning ends, white lettering across the door leaves, grey ends with louvres, two A-frames with
+ladders, and two curved arms joining a carriage split over track ropes 3.6 m apart.
 
 ## LOD
 
@@ -119,7 +124,7 @@ and marked approx. in each `SOURCES.md`; the hanger heights in particular are es
   1972 generation the list first named.
 - The Rotair's turning floor is not a part: the game has no clip for it yet.
 - Hangers are drawn straight and centred; several real ones are offset or curved (the Peak 2
-  Peak's, the Omega's), and the Roosevelt Island cabins' A-frame is a tapered plate.
+  Peak's, the Omega's).
 - The glass is opaque tinted glass, as everywhere in the factory.
 
 ## Checking

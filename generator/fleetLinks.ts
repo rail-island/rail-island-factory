@@ -1473,6 +1473,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Roosevelt Island Tramway", url: "https://en.wikipedia.org/wiki/Roosevelt_Island_Tramway" },
     { title: "Wikimedia Commons: Roosevelt Island tramcar 2010.jpg", url: "https://commons.wikimedia.org/wiki/File:Roosevelt_Island_tramcar_2010.jpg" },
     { title: "Wikimedia Commons: New Roosevelt tram fr QBB jeh.jpg", url: "https://commons.wikimedia.org/wiki/File:New_Roosevelt_tram_fr_QBB_jeh.jpg" },
+    { title: "Wikimedia Commons: Those guys on top of the Tram (37715015142).jpg", url: "https://commons.wikimedia.org/wiki/File:Those_guys_on_top_of_the_Tram_(37715015142).jpg" },
+    { title: "Wikimedia Commons: Roosevelt Island Tram Car.jpg", url: "https://commons.wikimedia.org/wiki/File:Roosevelt_Island_Tram_Car.jpg" },
+    { title: "Wikimedia Commons: 2024-11-18- Roosevelt Island Tramway-0597.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-11-18-_Roosevelt_Island_Tramway-0597.jpg" },
   ],
   "proc-vehicle-rosenbauer-panther": [
     { title: "Wikipedia: Rosenbauer Panther", url: "https://en.wikipedia.org/wiki/Rosenbauer_Panther" },

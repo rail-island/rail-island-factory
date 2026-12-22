@@ -70,6 +70,8 @@ export interface CabinSpec {
   hanger: CabinHanger;
   /** Materials the spec adds (its colours). */
   palette: Record<string, MaterialSpec>;
+  /** A cabin drawn in its own shape (rooseveltTram.ts): it keeps the spec's datums and ropes, and draws itself instead of the kit's body, roof and hanger. */
+  own?: { draw: (m: MeshBuilder) => void; lod: (palette: Record<string, MaterialSpec>) => MeshBuilder };
 }
 
 /** The top of the shell. */
@@ -284,6 +286,10 @@ function hanger(m: MeshBuilder, s: CabinSpec): void {
 /** Builds a cabin from its spec. */
 export function buildCabin(s: CabinSpec): MeshBuilder {
   const m = new MeshBuilder({ ...CABIN_KIT_PALETTE, ...s.palette });
+  if (s.own) {
+    s.own.draw(m);
+    return m;
+  }
   m.scope("body", () => body(m, s));
   m.scope("roof", () => roof(m, s));
   m.scope("hanger", () => hanger(m, s));
@@ -324,6 +330,7 @@ function lodStations(s: CabinSpec): Array<[number, number]> {
 }
 
 export function buildCabinLod(s: CabinSpec): MeshBuilder {
+  if (s.own) return s.own.lod({ ...CABIN_KIT_PALETTE, ...s.palette });
   const h = s.hanger;
   const top = roofOf(s);
   const { y1 } = cabinDatums(s);

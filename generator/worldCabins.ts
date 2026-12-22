@@ -13,6 +13,7 @@ import type { Station } from "./cableCabins.ts";
 import { buildCabin, buildCabinLod, cabinDatums, cabinRopes, type CabinSpec } from "./cabinKit.ts";
 import { resolveParams, type CabinRopeFrac, type ParamSpec, type Ropeway, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
+import { rooseveltTramSpec } from "./rooseveltTram.ts";
 
 const paint = (color: string, metallic = 0.25, roughness = 0.35): MaterialSpec => ({ color, metallic, roughness });
 
@@ -147,18 +148,8 @@ export function vanoiseSpec(): CabinSpec {
   };
 }
 
-/** The Roosevelt Island Tramway's 2010 Poma cabins, New York: red, 110 passengers. */
-export function rooseveltSpec(): CabinSpec {
-  return {
-    hx: 3.4, hz: 1.7, corner: 0.8, sill: 0.48,
-    stations: stations({ decks: [[1.0, 2.6]], roof: 2.95, lean: 0.06, dome: 0.25, body: "body", roofMat: "roof", stripes: [[0.3, 0.48, "rubber"]] }),
-    glass: { y0: 1.0, y1: 2.6 },
-    posts: { xs: spread(2.4, 6), zs: [-0.7, 0.7], mat: "body" },
-    doors: { x: [[-0.9, 0.9]], y1: 2.5, mat: "frame", both: true },
-    hanger: { kind: "carriage", rope: 7.4, track: 0.5, length: 4.0, sheaves: 8, arm: { w: 1.6, d: 0.45, top: 0.5 }, yoke: { hx: 1.6, hz: 0.6, h: 0.35 } },
-    palette: { body: paint("#c3161c", 0.3, 0.3), roof: paint("#c9cccf", 0.35, 0.35) },
-  };
-}
+/** The Roosevelt Island Tramway's 2010 Poma cabins, New York: red, 110 passengers (rooseveltTram.ts). */
+export function rooseveltSpec(): CabinSpec { return rooseveltTramSpec(); }
 
 /** The Sugarloaf cable car (bondinho), Rio de Janeiro: the current glass cabins for 65, dark grey under a pale roof. */
 export function sugarloafSpec(): CabinSpec {
