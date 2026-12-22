@@ -69,6 +69,8 @@ export interface CitySpec {
   details: (c: CityCtx) => void;
   /** The fine detail (busAssembly.ts BusSpec.detail) and a roof edge rounded in five pieces, not three. */
   detail?: boolean;
+  /** A cover on each steered wheel (BusSpec.wheelCover). */
+  wheelCover?: BusSpec["wheelCover"];
   /** False: no lit route displays in the windows (BusSpec.displays). */
   displays?: false;
   /**
@@ -150,6 +152,7 @@ function cityDraft(sp: CitySpec): { d: BusDraft; spec: Omit<BusSpec, "fittings">
     ...(sp.bellows ? { bellows: sp.bellows } : {}),
     hingeY: 0.6,
     ...(sp.detail ? { detail: true } : {}),
+    ...(sp.wheelCover ? { wheelCover: sp.wheelCover } : {}),
     ...(sp.displays === false ? { displays: false as const } : {}),
     maxSteerDeg: sp.maxSteerDeg,
     ...(sp.maxBendDeg ? { maxBendDeg: sp.maxBendDeg } : {}),

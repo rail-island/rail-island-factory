@@ -394,6 +394,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Rede Integrada de Transporte", url: "https://en.wikipedia.org/wiki/Rede_Integrada_de_Transporte" },
     { title: "Wikimedia Commons: COP8MOP3 2006 Curitiba bus 2.jpg", url: "https://commons.wikimedia.org/wiki/File:COP8MOP3_2006_Curitiba_bus_2.jpg" },
     { title: "Wikimedia Commons: COP8MOP3 2006 Curitiba busstop 2.jpg", url: "https://commons.wikimedia.org/wiki/File:COP8MOP3_2006_Curitiba_busstop_2.jpg" },
+    { title: "Wikimedia Commons: Cidade Sorriso - GD349 - Flickr - Rafael Delazari (1).jpg", url: "https://commons.wikimedia.org/wiki/File:Cidade_Sorriso_-_GD349_-_Flickr_-_Rafael_Delazari_(1).jpg" },
+    { title: "Wikimedia Commons: Cidade Sorriso - GD349 - Flickr - Rafael Delazari.jpg", url: "https://commons.wikimedia.org/wiki/File:Cidade_Sorriso_-_GD349_-_Flickr_-_Rafael_Delazari.jpg" },
+    { title: "Wikimedia Commons: Curitiba RIT 7 Set 12 2016 3637.jpg", url: "https://commons.wikimedia.org/wiki/File:Curitiba_RIT_7_Set_12_2016_3637.jpg" },
+    { title: "Wikimedia Commons: Curitiba RIT 7 Set 12 2016 3640.jpg", url: "https://commons.wikimedia.org/wiki/File:Curitiba_RIT_7_Set_12_2016_3640.jpg" },
+    { title: "Wikimedia Commons: Expresso Biarticulado Curitiba Volvo B12M.jpg", url: "https://commons.wikimedia.org/wiki/File:Expresso_Biarticulado_Curitiba_Volvo_B12M.jpg" },
+    { title: "Wikimedia Commons: Curitiba RIT 7 Set 12 2016 3639.jpg", url: "https://commons.wikimedia.org/wiki/File:Curitiba_RIT_7_Set_12_2016_3639.jpg" },
+    { title: "Wikimedia Commons: Biarticulado en Curitiba.jpg", url: "https://commons.wikimedia.org/wiki/File:Biarticulado_en_Curitiba.jpg" },
   ],
   "proc-vehicle-daewoo-bs106": [
     { title: "Wikipedia: Zyle Daewoo Bus", url: "https://en.wikipedia.org/wiki/Zyle_Daewoo_Bus" },
@@ -2251,6 +2258,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-van-hool-exquicity": [
     { title: "Wikipedia: Van Hool", url: "https://en.wikipedia.org/wiki/Van_Hool" },
     { title: "Wikimedia Commons: Van Hool ExquiCity 24 METTIS n\u00b01315 P+R Woippy.jpg", url: "https://commons.wikimedia.org/wiki/File:Van_Hool_ExquiCity_24_METTIS_n%C2%B01315_P%2BR_Woippy.jpg" },
+    { title: "Wikimedia Commons: GliderBus-Belfast-CityCntr-P1510248 (30616418917).jpg", url: "https://commons.wikimedia.org/wiki/File:GliderBus-Belfast-CityCntr-P1510248_(30616418917).jpg" },
+    { title: "Wikimedia Commons: GliderBus-Belfast-TitanicQuarter-P1510182 (45557402291).jpg", url: "https://commons.wikimedia.org/wiki/File:GliderBus-Belfast-TitanicQuarter-P1510182_(45557402291).jpg" },
+    { title: "Wikimedia Commons: Belfast-GliderBus-TitanicQuarter-P1510185.jpg", url: "https://commons.wikimedia.org/wiki/File:Belfast-GliderBus-TitanicQuarter-P1510185.jpg" },
+    { title: "Wikimedia Commons: \"Glider\" bus, Belfast - December 2017(1) - geograph.org.uk - 5627113.jpg", url: "https://commons.wikimedia.org/wiki/File:%22Glider%22_bus,_Belfast_-_December_2017(1)_-_geograph.org.uk_-_5627113.jpg" },
+    { title: "Wikimedia Commons: Glider Belfast outside City Hall 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Glider_Belfast_outside_City_Hall_1.jpg" },
+    { title: "Wikimedia Commons: GliderBus-Belfast-CityCntr-P1510146 (43739936370).jpg", url: "https://commons.wikimedia.org/wiki/File:GliderBus-Belfast-CityCntr-P1510146_(43739936370).jpg" },
   ],
   "proc-vehicle-vanoise-express": [
     { title: "Wikipedia: Vanoise Express", url: "https://en.wikipedia.org/wiki/Vanoise_Express" },
