@@ -432,7 +432,26 @@ InterCity 125, `generator/brHst.ts`; photographs of 43002 and of coaches M12043 
 
 ## ice-1
 
-Not redrawn yet.
+`generator/ice1Face.ts` (nose), `generator/ice1Cars.ts` (cars), `generator/ice1.ts`; photographs in `assets/ice-1/`.
+Metres behind the nose tip (d) and over the rail (y).
+
+- **Nose.** One smooth curve from the roof (y 3.8, d 4.02) to a round tip at y 0.8 to 0.9, no edge in it, round in plan
+  too: the flank reaches the full width 2.3 m back at y 1, 3.35 m at the windscreen's head. The apron ends at d 2.43.
+- **Front.** The dark one-piece **windscreen** (y 2.41 to 3.14, 2.3 to 2.4 m wide) with a black centre pillar and two
+  double-armed wipers; a small trapezoid lamp under it. **Lamp units** 0.55 to 1.07 m off the centre (y 1.25 to 1.48):
+  white lamp outside, grey reflector with the tail lamp inside; three short slots beside each and three long ones
+  in the middle. The nose cover's seam arches round them at d 0.47; the coupler hatch reaches down to y 0.51.
+- **Stripe.** Red, 0.31 m wide at y 1.355 along the train, dipping and narrowing from d 3.3 to 0.155 m at y 0.945 under
+  the lamps, a gap for the DB logo in its middle; the light grey line over it tapers in at d 2.6. A dark scoop at
+  d 1.4 to 1.85 on the left side only.
+- **Cab side window.** A large triangle on the windscreen's slope (d 2.06 to 2.96, y 2.47 to 3.10) with one mullion.
+- **Power car.** Two pairs of ribbed grilles (d 4.07 and 15.37), a round-cornered door between two grab rails over two
+  step boxes, the big slanted grey ICE, sill panels; the grey roof deck, the well at the rear with one raised pantograph.
+- **Coaches.** A flush dark band (y 2.04 to 2.83) of 1.58 m panes and lighter blanks, a plug door with a tall oval pane
+  at each end, round-bellied skirts. **Restaurant car**: the roof raised to 4.3 m with seven lights a side, two window
+  groups, red BordRestaurant, a kitchen door and no passenger doors. Ribbed bellows of nearly the body's outline.
+- **Not as the real one.** The makers' plates and small stencils are left out; both sides of a car carry the same
+  windows; the lettering is drawn in one stroke width; the far model has no pantograph and no roof lights.
 
 ## cr-crh380a
 

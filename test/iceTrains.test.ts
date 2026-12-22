@@ -73,7 +73,7 @@ describe("ICE 1 full train", () => {
     const ids: Array<{ id: string; min?: number[]; max?: number[] }> = [];
     const walk = (n: any) => { if (n.children) n.children.forEach(walk); else ids.push(n); };
     walk(tree.root);
-    const screens = ids.filter((n) => /\/cab\/windscreen\//.test(n.id));
+    const screens = ids.filter((n) => /\/cab\/skin\/pane-/.test(n.id));
     expect(Math.max(...screens.map((n) => n.max![0]))).toBeGreaterThan(40);
     expect(Math.min(...screens.map((n) => n.min![0]))).toBeLessThan(-40);
     // inside the train the coaches leave their gangway frames to the bellows
