@@ -28,9 +28,10 @@ import { checkGameProperties, resolveParams, type CatalogFields, type GameProper
 import type { VehicleRig } from "./rig.ts";
 import { cityExport, extentOf, landmarkStyle, type CityExport } from "./cityVariants.ts";
 import { measureHelipad, type ExportedHelipad } from "./helipad.ts";
-import { chainProblems, exportedBlock, exportedTraffic, isVehicleCategory, trafficProblems, type ChainDesign, type ExportedCapacity, type ExportedTraffic } from "./traffic.ts";
+import { chainProblems, exportedBlock, exportedTraffic, isVehicleCategory, resolvedNumbers, trafficProblems, type ChainDesign, type ExportedCapacity, type ExportedTraffic } from "./traffic.ts";
 import { BUILDING_TRAFFIC } from "./trafficTable.ts";
 import { VEHICLE_CAPACITY } from "./capacityTable.ts";
+import { cabsFor, type CabMapping } from "./cabMapping.ts";
 
 /** A design's game properties as a meta entry carries them: a building's city use exported (cityVariants.ts). */
 export type ExportedGame = Omit<GameProperties, "city" | "variants" | "helipad"> & {
@@ -112,6 +113,8 @@ export interface MetaEntry {
    * square three-quarter view.
    */
   thumbSide?: ThumbSide;
+  /** A vehicle's cabs: the drawing and colour scheme round its Driver, Rear and Passenger cameras (docs/models/cabs.md). */
+  cab?: CabMapping;
   /** On-map size multiplier. */
   defaultScale?: number;
   license: string;
@@ -652,6 +655,24 @@ export function withCountry<T extends MetaEntry>(entry: T): T {
   return code ? { ...entry, country: code } : entry;
 }
 
+/** A vehicle entry with the cabs the game shows round its Driver, Rear and Passenger cameras (cabMapping.ts). */
+export function withCab<T extends MetaEntry>(entry: T): T {
+  return { ...entry, cab: vehicleCabs(entry) };
+}
+
+/** An entry's cabs, from what the catalog knows of it. */
+export function vehicleCabs(entry: Pick<MetaEntry, "id" | "category" | "group" | "traction" | "params" | "game">): CabMapping {
+  const capacity = VEHICLE_CAPACITY[entry.id];
+  // a model still in the inbox may state no capacity yet: the review page shows it as if it carried people
+  const seats = (values: ParamValues = {}): boolean =>
+    capacity ? (resolvedNumbers(entry.params ?? [], capacity, values).seats ?? 0) > 0 : !["loco", "wagon", "truck"].includes(entry.group);
+  const game = entry.game as { maxspeed?: number | null; weight?: number | null; aircraftKind?: string } | undefined;
+  return cabsFor({
+    id: entry.id, category: entry.category, group: entry.group, traction: entry.traction, year: yearOf(entry.id)?.year, country: countryOf(entry.id),
+    maxspeed: game?.maxspeed, weight: game?.weight, aircraftKind: game?.aircraftKind, params: entry.params, seats,
+  });
+}
+
 /** A vehicle entry with its measured passenger doors (none when it was not measured). */
 function withPassengerDoors<T extends MetaEntry>(entry: T, doors: PassengerDoors | null): T {
   if (!doors) return entry;
@@ -677,7 +698,7 @@ export function exportVehicleMeta(
     note: NOTE,
     count: designs.length,
     vehicles: designs.map((d) =>
-      withCountry(withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null)),
+      withCab(withCountry(withPassengerDoors(withTokenPrice(withTraffic(metaEntry(d, d.catalog ?? VEHICLE_CATALOG, rigs.get(d.id) ?? null, sides.get(d.id) ?? null, seats.get(d.id) ?? null, doors.get(d.id) ?? null)), sizes.get(d.id) ?? null), passengerDoors.get(d.id) ?? null))),
     ),
   };
 }

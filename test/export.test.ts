@@ -20,7 +20,7 @@ import { COUNTRY_NAMES, countryOf } from "../generator/factTable";
 import { HISTORIC_COUNTRY_LABELS, exportedText } from "../generator/text";
 import {
   CATALOG_FILE, META_FILE, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, exportVehicleMeta, isSideViewCategory, metaEntry,
-  type ExportMeta, type ModelCatalog, type VehicleExportMeta,
+  vehicleCabs, type ExportMeta, type ModelCatalog, type VehicleExportMeta,
 } from "../generator/catalog";
 
 describe("exportMeta", () => {
@@ -112,7 +112,7 @@ describe("exportVehicleMeta", () => {
     expect(meta).not.toHaveProperty("buildings");
     expect(meta.vehicles.map((v) => v.id)).toEqual(VEHICLES.map((d) => d.id));
     // the sounds are soundMapping.ts's (test/soundMapping.test.ts), the capacity traffic.ts's
-    // (test/traffic.test.ts): set apart here
+    // (test/traffic.test.ts): set apart here; the cabs are cabMapping.ts's (test/cabs.test.ts)
     const noSounds = (game: (typeof meta.vehicles)[number]["game"]) => {
       const { sounds, variants, capacity, ...rest } = game!;
       expect(sounds).toBeDefined();
@@ -135,6 +135,7 @@ describe("exportVehicleMeta", () => {
         ...(VEHICLES.find((d) => d.id === v.id)!.params ? { params: VEHICLES.find((d) => d.id === v.id)!.params } : {}),
         game: VEHICLES.find((d) => d.id === v.id)!.game,
         ...(countryOf(v.id) ? { country: countryOf(v.id) } : {}),
+        cab: vehicleCabs(v),
       });
     }
   });
