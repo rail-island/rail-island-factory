@@ -1,7 +1,7 @@
 # Foreign multiple units
 
 **Covers** - the parametric `veh-db-628` (DB 628: the motor car, the set's three n-Wagen coaches and the full train, one 628 unit of two cars; two liveries), `veh-mav-mdmot` (MAV MDmot, four cars and the full train of 2 to 4 cars), `veh-ice-1` (ICE 1, three cars and the full train of 3 to 8 vehicles) and `veh-tgv` (TGV: the power car, the articulated trailer set of 1 to 6 cars and the full train of 3 to 8 vehicles, in two liveries) from vlakosimdb: what each parameter value builds, how the cars couple (the TGV set's Jacobs bogies), the scales from the XML to the published dimensions, the shared parts, the measured comparison and the tests.
-**Code** - `generator/db628.ts`, `generator/dbNWagen.ts` (the 628's coach cars), `generator/mavMdmot.ts`, `generator/ice1.ts` (and the ICE trains' shared builder), `generator/tgv.ts`, `generator/unitParts.ts`, `generator/unitComparison.ts`, `generator/unitReport.ts`, `generator/unitViews.ts`, `generator/csdCoachParts.ts` (the body builder), `generator/emuParts.ts` (pantograph, centre coupler, sloped panels), `test/foreignUnits.test.ts`, `test/db628MdmotTrains.test.ts`, `test/iceTrains.test.ts`, `assets/db-628/`, `assets/mav-mdmot/`, `assets/ice-1/`, `assets/tgv/`
+**Code** - `generator/db628.ts`, `generator/db628Face.ts` (its cab end), `generator/dbNWagen.ts` (the 628's coach cars), `generator/mavMdmot.ts`, `generator/ice1.ts` (and the ICE trains' shared builder), `generator/tgv.ts`, `generator/unitParts.ts`, `generator/unitComparison.ts`, `generator/unitReport.ts`, `generator/unitViews.ts`, `generator/csdCoachParts.ts` (the body builder), `generator/emuParts.ts` (pantograph, centre coupler, sloped panels), `test/foreignUnits.test.ts`, `test/db628MdmotTrains.test.ts`, `test/iceTrains.test.ts`, `assets/db-628/`, `assets/mav-mdmot/`, `assets/ice-1/`, `assets/tgv/`
 **See also** - [czech-emus.md](czech-emus.md) (the same method for the CD 471 and CD 680), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), [DB 628 sources](../../assets/db-628/SOURCES.md), [MDmot sources](../../assets/mav-mdmot/SOURCES.md), [ICE 1 sources](../../assets/ice-1/SOURCES.md), [TGV sources](../../assets/tgv/SOURCES.md)
 
 ## The designs
@@ -18,9 +18,9 @@ couple the cars of a set in any order and turn a car to face the other way.
 | | | `bn` | coach/db_bnvriv, db_bnvr | n-Wagen Bn, 2nd class ([german-coaches.md](german-coaches.md)) |
 | | | `abn` | coach/db_abnvriv, db_abnvr | n-Wagen ABn, 1st and 2nd class |
 | | | `bdnrf` | coach/db_bdnrfiv, db_bdnrf | n-Wagen BDnrf driving trailer, the Karlsruher Kopf at -X |
-| | | `train` | db_628, db_628vr | the full train (`db628Train`): one 628 unit of two motor cars joined by a gangway, the second turned; one articulated vehicle |
+| | | `train` | db_628, db_628vr | the full train (`db628Train`): one 628 unit of the motor car and its partner (928 289 in mint, 629 305 in red) joined by a gangway, the second turned; one articulated vehicle |
 | | `livery` | `mint` (default) | db_628, db_*iv | mint turquoise, pale blue and light grey (DB, 1990s); the motor car 628 289-1 |
-| | | `red` | db_628vr, db_*vr | DB Regio traffic red; the motor car 628 305-5 with the first-class line |
+| | | `red` | db_628vr, db_*vr | DB Regio traffic red; the motor car 628 305-5 |
 | `veh-mav-mdmot` "MAV MDmot" | `unit` | `motorCar` (default) | dmu/mav_mdmot | the short twin-cab baggage motor car MDmot, radiator hump, machine-room windows and grilles |
 | | | `trailerAx` | dmu/mav_ax | first-class trailer Ax |
 | | | `trailerBx` | dmu/mav_bx | second-class trailer Bx (its first window frosted) |
@@ -43,7 +43,7 @@ couple the cars of a set in any order and turn a car to face the other way.
 `db_628vr` is not the 928 driving trailer: its XML and BMPs repeat the 628 motor
 car's cab, doors and windows in the red paint (its plan runs to 25 m but its
 elevation stops at the same 22.1 m), so it is a `livery`. vlakosimdb has no 928;
-the set's other half is not built. The game instead runs each 628 with three
+the set's other half is built only in the full train (`db628Cars`). The game instead runs each 628 with three
 n-Wagen coaches in its paint (the webapp's packages: the mint 628 with the iv Bn,
 ABn and BDnrf, the 628vr with the vr ones), so those coaches are the design's other
 `unit` values: `db628()` hands them to `nWagen()` (dbNWagen.ts), the 628's `mint`
@@ -60,7 +60,7 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
 
 | design, car | length | triangles |
 |---|---|---|
-| DB 628 motor car (both liveries) | 22.70 m, cab buffers to the short coupling | about 5,900 |
+| DB 628 motor car (both liveries) | 22.70 m, cab buffers to the short coupling | about 15,000 |
 | MDmot motor car | 15.52 m over buffers | about 7,700 |
 | MDmot Ax, Bx | 22.40 m over buffers | about 5,900 to 6,000 |
 | MDmot Btx | 22.06 m over buffers | about 6,900 |
@@ -80,8 +80,9 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
   628 unit, its two cars joined by a gangway, the second turned so the pair meets
   at the inner ends' short coupling with a cab at each end. A full train holds only
   cars joined by gangways: coupling 628 units in multiple, or the n-Wagen coaches
-  (ordinary coaches), is left to the player. vlakosimdb has no 928 driving trailer
-  (its body is the motor car's), so both cars are the motor car. The train is one
+  (ordinary coaches), is left to the player. Both cars have one body; `db628Cars`
+  gives the second its number, its first class and, in red (629 305), its engine. The mint pair's 928 289
+  is a driving trailer without one, though the game figures count two engines. The train is one
   articulated vehicle (`coupledTrain`, unitParts.ts): each car a section hinged on
   the coupling plane ahead of it on its own two bogies, a 0.70 m gangway bellows
   where the inner ends meet (their gangway frames left out). Game figures: 112 t
@@ -149,19 +150,20 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
 
 ## DB 628
 
-The body is the XML's box section with the roof's edges rounded after the
-photographs (vertical walls to 3.45 m, the roof at 3.8 m), lofted by the coach
-builder over the XML's elevation: the cab front leans back from the tip at
-1.7 m to 3.4 m and on into the roof's slope, its lower front leans back to
-0.9 m, and the skirts hang to 0.55 m beyond the bogies. The nose is a volume of
-its own with the front's paint (the end BMPs' 60 rows map onto 5 m, so a row is
-1/12 m), with stations where the slopes cross the paint edges so every band lies
-on its plane; windscreen, top lamp, logo and lamps are panels on those planes.
-Doors (with the 628.2's lower door windows), windows, class numerals, the logo,
-the running number and the fuel filler are native pixel boxes, 0.1 m a pixel.
+The cab end is a face of its own (`db628Face.ts`, drawn with `drawFaceOn`,
+[bus-faces.md](bus-faces.md)); what it shows and the photographs behind it are in
+[recognisable-trains.md](recognisable-trains.md) "db-628". The body is a section 2.85 m
+wide with upright walls to 3.22 m, a rounded shoulder and a shallow roof at 3.95 m,
+lofted by the coach builder. The face hands over to it 0.9 m behind the crease up to
+3.34 m, and over that at 2.4 m, where the dome ends (`FACE_JOIN`): the step in the body's
+top lies under the face, over the cabin's ceiling, with a backing strip behind the seam.
+Under the lip the skin is opened (`NOSE_HOLE`) and closed behind by the hollow's walls,
+the headstock and the cab floor. Each livery states its bands, its face paint (`face`)
+and the few colours the distant model shows (`far`).
+Windows keep the BMP's 1.7 m pitch; doors, heights and paint are the photographs'.
 Bogies at the BMP's wheel columns (15.1 m pivots, 1.9 m wheelbase) on the
-published 770 mm wheels; the inner bogie is the powered one. Engine, fuel tank
-and batteries under the floor, the air-conditioning and radiator on the roof.
+published 770 mm wheels; a motor car's inner bogie is the powered one. Engine, cooler
+and fuel tank under a motor car's floor, air tanks and the heater under the trailer's.
 
 ## MAV MDmot
 
@@ -249,7 +251,8 @@ published bogie pivots, the 628's 770 mm wheels, the TGV's cab side windows kept
 on the vertical wall). `pnpm exec tsx generator/unitReport.ts` writes
 `COMPARISON.md` in each folder and review views to `export/review/<key>/`;
 `--views <id> <dir> k=v` renders any build. At the current revision, with the
-documented scales undone: the 628 0.20 pp, the MDmot 0.28 pp, the ICE 0.78 pp
+documented scales undone: the 628 1.72 pp (its section, cab
+end and heights follow the photographs), the MDmot 0.28 pp, the ICE 0.78 pp
 (most of it the published bogie pivots), the TGV 0.35 pp.
 
 ## Tests

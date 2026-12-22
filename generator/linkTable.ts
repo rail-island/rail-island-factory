@@ -196,6 +196,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-us-well-car": [
     { title: "Wikipedia: Well car", url: "https://en.wikipedia.org/wiki/Well_car" },
   ],
+  "proc-vehicle-db-628": [
+    { title: "Wikipedia: DB-Baureihe 628 (German)", url: "https://de.wikipedia.org/wiki/DB-Baureihe_628" },
+    { title: "Wikimedia Commons: DBAG 628 305 (1) in Andernach", url: "https://commons.wikimedia.org/wiki/File:DBAG_628_305_(1)_in_Andernach.jpg" },
+    { title: "Wikimedia Commons: DBAG 629 305 (2) in Andernach", url: "https://commons.wikimedia.org/wiki/File:DBAG_629_305_(2)_in_Andernach.jpg" },
+    { title: "Wikimedia Commons: Baureihe 628 318 Steuerwagen (928)", url: "https://commons.wikimedia.org/wiki/File:Baureihe_628_318_Steuerwagen_(928)_-_Bad_S%C3%A4ckingen.jpg" },
+    { title: "Wikimedia Commons: 31.07.87 Kiel Hbf 628306", url: "https://commons.wikimedia.org/wiki/File:31.07.87_Kiel_Hbf_628306.jpg" },
+  ],
   "proc-vehicle-vectron": [{ title: "Wikipedia: Siemens Vectron", url: "https://en.wikipedia.org/wiki/Siemens_Vectron" }],
   "proc-vehicle-cd-380": [
     { title: "Wikipedia: CD-Baureihe 380 (German)", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_380" },

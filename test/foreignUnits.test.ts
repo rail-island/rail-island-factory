@@ -92,8 +92,8 @@ describe("the foreign multiple units", () => {
     const { stats: s, nodes } = built(db628(), "proc-vehicle-db-628");
     expect(s.max[0] - s.min[0]).toBeCloseTo(22.7, 3);
     const body = bounds(nodes, /^body\/[a-z-]*band/);
-    expect(body.max[2] - body.min[2]).toBeCloseTo(3.0, 3);
-    expect(body.max[1]).toBeCloseTo(3.8, 3);
+    expect(body.max[2] - body.min[2]).toBeCloseTo(2.85, 3);
+    expect(body.max[1]).toBeCloseTo(3.95, 3);
     const a = axles(nodes);
     expect(a.length).toBe(4);
     expect(a[1]! - a[0]!).toBeCloseTo(DB628_WHEELBASE, 3);
@@ -101,7 +101,7 @@ describe("the foreign multiple units", () => {
     // the cab (buffers, windscreen) at +X, the short coupler at -X
     expect(bounds(nodes, /^cab\/buffers\//).max[0]).toBeCloseTo(s.max[0], 5);
     expect(bounds(nodes, /^rear-end\/coupler\//).min[0]).toBeCloseTo(s.min[0], 5);
-    expect(bounds(nodes, /^cab\/windscreen/).min[0]).toBeGreaterThan(9.5);
+    expect(bounds(nodes, /^cab\/face\/skin\/windscreen/).min[0]).toBeGreaterThan(9.5);
     const red = built(db628({ livery: "red" }), "proc-vehicle-db-628");
     expect(red.stats.min).toEqual(s.min);
     expect(red.stats.max).toEqual(s.max);
