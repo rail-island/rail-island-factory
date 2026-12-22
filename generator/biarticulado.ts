@@ -178,11 +178,11 @@ function mirrors(c: CityCtx): void {
     for (const s of [-1, 1]) {
       const p = ([d, y, z]: readonly [number, number, number]): Vec3 => [c.nose - d, y, s * z];
       const arm = [[0.62, 2.98, 1.2], [0.4, 3.0, 1.34], [0.16, 2.8, 1.36], [0.12, 2.42, 1.36]] as const;
-      for (let i = 0; i + 1 < arm.length; i++) m.rod("body", p(arm[i]!), p(arm[i + 1]!), 0.028, 6);
+      for (let i = 0; i + 1 < arm.length; i++) m.rod("mirrorRed", p(arm[i]!), p(arm[i + 1]!), 0.028, 6);
       const x = c.nose - 0.14;
       const head: Array<[number, number]> = [[x - 0.09, 1.98], [x + 0.06, 1.96], [x + 0.11, 2.08], [x + 0.11, 2.36], [x + 0.04, 2.47], [x - 0.09, 2.44]];
       const [z0, z1] = onSide(s, 1.27, 1.45);
-      m.sweep("body", "z", head, z0, head, z1);
+      m.sweep("mirrorRed", "z", head, z0, head, z1);
       const [g0, g1] = onSide(s, 1.29, 1.43);
       block(m, "glass", x - 0.1, x - 0.08, 2.02, 2.41, g0, g1);
     }
@@ -221,7 +221,7 @@ export function biarticulado(base: WorldBusSpec): WorldBusSpec {
     bodies: BODIES,
     front: { from: 1.3, rake: 0.22, chamfer: [0.2, 0.2] }, rear: { from: 2.0, rake: 0.1, chamfer: [0.2, 0.2] },
     livery: {
-      body: "#dc3a22", gloss: "#17181b", rubber: "#17181b", rub: "#45302e", slot: "#1b1a1c", shade: "#7c1f15", silver: "#c6c9ce", ink: "#231c1e",
+      body: "#dc3a22", mirrorRed: "#dc3a22", gloss: "#17181b", rubber: "#17181b", rub: "#45302e", slot: "#1b1a1c", shade: "#7c1f15", silver: "#c6c9ce", ink: "#231c1e",
       housing: "#4a3330", crest: "#8f2417", blue: "#1f5fb4", white: "#f4f4f1", bellows: "#8b8e92",
     },
     paint: [[FIELD_END + 0.05, L - 0.5, ...Y.rub, "rub"]],
