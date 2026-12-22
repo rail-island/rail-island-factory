@@ -172,6 +172,8 @@ import { SMALL_DIESELS } from "./smallDiesels.ts";
 import { CITY_BUS_DESIGNS, KAROSA_DESIGNS } from "./buses.ts";
 import { VILLAGE_HOUSES } from "./village.ts";
 import { unknownTableIds } from "./soundMapping.ts";
+import { unknownCabTableIds } from "./cabMapping.ts";
+import { generateCabs } from "./cabs/cabPage.ts";
 import { unknownTrafficIds } from "./traffic.ts";
 import { BUILDING_TRAFFIC } from "./trafficTable.ts";
 import { VEHICLE_CAPACITY } from "./capacityTable.ts";
@@ -213,6 +215,7 @@ import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
 import {
   CATALOG_FILE, META_FILE, REFERENCE_EXTENSIONS, REFS_DIR, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, withTokenPrice,
   exportPropMeta, exportCharacterMeta, CHARACTERS_META_FILE, exportVehicleMeta, isSideViewCategory, listedEntry, metaEntry, PROPS_META_FILE, supplyChainProblems, type MetaEntry, type ModelCatalog, type ReferenceImage,
+  vehicleCabs,
 } from "./catalog.ts";
 import { TREE_DIR, TREE_MAX_BYTES, type SourceTree } from "./sourceTree.ts";
 import { tokenPriceProblems } from "./tokenPrices.ts";
@@ -987,6 +990,11 @@ export async function buildExport(
     await generateSets(dir);
     generateText(dir);
     generateSurfaces(dir);
+    // the vehicle cabs and their review page (cabs/cabPage.ts), over every vehicle, drafts and inbox too
+    generateCabs(dir, ALL_VEHICLES.map((d) => {
+      const entry = metaEntry(d, catalogFields(d));
+      return { id: entry.id, title: entry.title, confirmed: !isDraft(d.id), cab: vehicleCabs(entry) };
+    }));
   }
   fs.writeFileSync(path.join(dir, "industry-migration.json"), `${JSON.stringify({ version: 1, entries: INDUSTRY_MIGRATION }, null, 2)}\n`);
   // the extents measured on built models are cached with the design's facts (buildCache.ts)
@@ -1004,6 +1012,8 @@ export async function buildExport(
   if (designs.length === DESIGNS.size) {
     const unknown = unknownTableIds(designs);
     if (unknown.length) throw new Error(`generator/soundTable.ts names no such model: ${unknown.join(", ")}`);
+    const strayCabs = unknownCabTableIds([...DESIGNS.keys()].map(proceduralId));
+    if (strayCabs.length) throw new Error(`generator/cabTable.ts names no such model: ${strayCabs.join(", ")}`);
     const unconfirmed = unknownCatalogIds(DESIGNS.keys());
     if (unconfirmed.length) throw new Error(`generator/catalogModels.json names no such model: ${unconfirmed.join(", ")}`);
     const strayDrafts = unknownDraftIds(DESIGNS.keys());

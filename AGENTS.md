@@ -82,6 +82,11 @@ document that owns it in the same change.** Conventions:
   A vehicle's slots are derived from its traction and weight; anything else is stated in
   `generator/soundTable.ts`, never on the design (that would rewrite its module's models).
   `sounds/` is the imported copy of the designs (`pnpm import:sounds`): never edit it.
+- **Cabs** (docs/models/cabs.md): every vehicle's meta entry names the driver's cab and
+  passenger interior the game shows round its cameras, by the rule in
+  `generator/cabMapping.ts`; an exception goes in `generator/cabTable.ts`, never on the
+  design. The build fails for a vehicle with a driving place no rule covers. The artwork
+  (`generator/cabs/`) holds no text: the game writes every word and number itself.
 - **Props** (docs/models/props.md) are the fixed models the game's structures place
   (`proc-prop-*`: a shed, a crane, a tower): drawn in studs from the game's box
   vocabulary, materials named `<kind>#<rrggbb>`, listed in props.meta.json only.
