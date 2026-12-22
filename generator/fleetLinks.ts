@@ -1409,6 +1409,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Peak 2 Peak Gondola", url: "https://en.wikipedia.org/wiki/Peak_2_Peak_Gondola" },
     { title: "Wikimedia Commons: Telepherique-Canada-Vancouver-Whistler-Blackcomb-200907.jpg", url: "https://commons.wikimedia.org/wiki/File:Telepherique-Canada-Vancouver-Whistler-Blackcomb-200907.jpg" },
     { title: "Wikimedia Commons: Peak 2 Peak Carrier.JPG", url: "https://commons.wikimedia.org/wiki/File:Peak_2_Peak_Carrier.JPG" },
+    { title: "Wikimedia Commons: Peak 2 Peak Terminal.JPG", url: "https://commons.wikimedia.org/wiki/File:Peak_2_Peak_Terminal.JPG" },
+    { title: "Wikimedia Commons: Peak 2 Peak Whistler - panoramio.jpg", url: "https://commons.wikimedia.org/wiki/File:Peak_2_Peak_Whistler_-_panoramio.jpg" },
+    { title: "Wikimedia Commons: Whistler 7079 (4958777283).jpg", url: "https://commons.wikimedia.org/wiki/File:Whistler_7079_(4958777283).jpg" },
+    { title: "Wikimedia Commons: Whistler 7075 (4958775829).jpg", url: "https://commons.wikimedia.org/wiki/File:Whistler_7075_(4958775829).jpg" },
+    { title: "Wikimedia Commons: Peak 2 Peak gondola leaves Whistler station (3132464326).jpg", url: "https://commons.wikimedia.org/wiki/File:Peak_2_Peak_gondola_leaves_Whistler_station_(3132464326).jpg" },
+    { title: "Wikimedia Commons: Getting on the Peak 2 Peak (3132467896).jpg", url: "https://commons.wikimedia.org/wiki/File:Getting_on_the_Peak_2_Peak_(3132467896).jpg" },
   ],
   "proc-vehicle-pegaso-comet": [
     { title: "Wikimedia Commons: 1974 Pegaso Comet (4520771385).jpg", url: "https://commons.wikimedia.org/wiki/File:1974_Pegaso_Comet_(4520771385).jpg" },
