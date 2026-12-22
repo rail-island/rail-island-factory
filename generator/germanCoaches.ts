@@ -8,7 +8,9 @@
 //
 // and the measured comparison of each vlakosimdb vehicle whose geometry differs
 // (the n-Wagen iv textures paint the vr boxes, so the six n-Wagen folders give
-// three comparisons). See docs/models/german-coaches.md.
+// three comparisons). The DB double-deck coach is drawn from photographs, which
+// contradict its drawing's heights, width and ends, so it is no longer compared.
+// See docs/models/german-coaches.md.
 
 import type { ProceduralDesign } from "./design.ts";
 import type { CoachTransfer } from "./coachTransfers.ts";
@@ -45,9 +47,6 @@ export const GERMAN_TRANSFERS: readonly CoachTransfer[] = [
   t("db_bnvr", "DB Bn vr", "proc-vehicle-db-628", "db-n-wagen", 13.2, { unit: "bn", livery: "red" }, "COMPARISON-bn.md"),
   t("db_abnvr", "DB ABn vr", "proc-vehicle-db-628", "db-n-wagen", 13.2, { unit: "abn", livery: "red" }, "COMPARISON-abn.md"),
   t("db_bdnrf", "DB Bdnrf vr", "proc-vehicle-db-628", "db-n-wagen", 13.2, { unit: "bdnrf", livery: "red" }, "COMPARISON-bdnrf.md"),
-  t("db_ds_re1", "DB DS Re 1Kl", "proc-vehicle-db-dosto", "db-dosto", 13.4, { variant: "firstClass" }, "COMPARISON-first-class.md"),
-  t("db_ds_re2", "DB DS Re 2Kl", "proc-vehicle-db-dosto", "db-dosto", 13.4, { variant: "secondClass" }, "COMPARISON-second-class.md"),
-  t("db_ds_re2_s", "DB DS Re 2Kl S", "proc-vehicle-db-dosto", "db-dosto", 13.4, { variant: "drivingTrailer" }, "COMPARISON-driving-trailer.md"),
   t("dr_sds_b", "DR S-Bahn Berlin", "proc-vehicle-dr-sbahn-berlin", "dr-sbahn-berlin", 13.5, { variant: "coach" }, "COMPARISON-coach.md"),
   t("dr_sds_s", "DR S-Bahn Berlin S", "proc-vehicle-dr-sbahn-berlin", "dr-sbahn-berlin", 13.5, { variant: "drivingTrailer" }, "COMPARISON-driving-trailer.md"),
 ];

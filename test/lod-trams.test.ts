@@ -58,8 +58,9 @@ describe('tram and coach LODs', () => {
   });
 
   it('double-deck coaches show two decks of windows', () => {
-    for (const id of ['proc-vehicle-db-dosto', 'proc-vehicle-dr-sbahn-berlin']) {
-      const glass = faces(id).filter((f) => f.material === LOD_GLASS && Math.abs(Math.abs(f.p[0][2]) - 1.5) < 0.01);
+    // [design, half width]: the DB coach at its published 2.78 m, the DR one on its 3.0 m drawing
+    for (const [id, half] of [['proc-vehicle-db-dosto', 1.39], ['proc-vehicle-dr-sbahn-berlin', 1.5]] as const) {
+      const glass = faces(id).filter((f) => f.material === LOD_GLASS && Math.abs(Math.abs(f.p[0][2]) - half) < 0.01);
       const ys = glass.flatMap((f) => f.p.map((p) => p[1]));
       expect(ys.some((y) => y < 2)).toBe(true);
       expect(ys.some((y) => y > 3.5)).toBe(true);
