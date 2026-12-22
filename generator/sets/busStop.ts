@@ -130,10 +130,11 @@ function put(o: Out, at: Size, size: Size, material: BusStopMaterial, color: Rgb
 function post(o: Out, x: number, z: number, y0: number, y1: number, d: number, material: BusStopMaterial, color: Rgb, detail = true): void {
   o.boxes.push({ x, y: (y0 + y1) / 2, z, sx: d, sy: y1 - y0, sz: d, color, material, round: true, detail });
 }
-/** Everything `build` adds stands level, on the parts it says are supports. */
+/** Everything `build` adds stands level, on the parts it says are supports; a group within belongs to it. */
 function level(o: Out, build: () => void, supports: () => void): void {
-  const start = o.boxes.length;
+  const start = o.boxes.length, groups = o.level.length;
   build();
+  o.level.length = groups;
   const feet = o.boxes.length;
   supports();
   o.level.push({ parts: range(start, o.boxes.length), supports: range(feet, o.boxes.length) });
@@ -284,7 +285,7 @@ function buildHistoric(o: Out, m: Room): void {
 // a small whitewashed waiting room, as beside a village road: a doorway and a window to
 // sit in facing the road, both framed in stone, a papered back wall with a bench, and a
 // tiled gable roof on dark timber, its eaves out over the front
-function buildWalled(o: Out, m: Room): void {
+function walledRoom(o: Out, m: Room): void {
   const L = 6.6, T = 0.18, x0 = CX - L / 2, x1 = CX + L / 2, STONE: Rgb = [150, 150, 146], BEAM: Rgb = [66, 48, 38];
   const eave = m.full ? 0.7 : 0.4, front = m.front + eave, back = m.back - 0.15, H = 3.6;
   // the roof: the ridge over the middle of the room and its eaves, the same fall both ways
@@ -355,6 +356,13 @@ function buildWalled(o: Out, m: Room): void {
     put(o, [CX + from - k * 0.105, by + (tall ? 0.035 : 0), bz - 0.04], [0.065, tall ? 0.2 : 0.11, 0.015], "sign", BLACK);
   }
   bench(o, CX + 0.6, 4, back - T - 0.04, TIMBER, DARK);
+}
+
+// a house does not lean with the street: the whole room stands level, on a stone plinth
+// that reaches down to the sidewalk wherever that falls away
+function buildWalled(o: Out, m: Room): void {
+  const front = m.front + (m.full ? 0.7 : 0.4) - 0.08, back = m.back - 0.07;
+  level(o, () => walledRoom(o, m), () => put(o, [CX, 0.05, (front + back) / 2], [6.76, 0.1, back - front], "bench", [140, 139, 133], false));
 }
 
 // a loading stop: crates on pallets under a ribbed steel roof, striped bollards at the kerb side

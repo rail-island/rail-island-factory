@@ -1452,6 +1452,8 @@
   "set.cityWall.garden_wall.param.finish.stone": "Kameň",
   "set.cityWall.palisade.param.timber.dark": "Tmavé",
   "set.cityWall.stone_medieval.param.stone": "Kameň",
+  "set.roadType.option.sidewalk_narrow": "Úzky",
+  "set.roadType.option.sidewalk_wide": "Široký",
   "traction.animal": "Zvieracia"
  }
 }

@@ -1449,6 +1449,8 @@
   "set.cityWall.brick_town.param.towerSpacing.normal": "Normal",
   "set.cityWall.palisade.param.timber.dark": "Foncé",
   "set.cityWall.palisade.param.towerSpacing.normal": "Normal",
-  "set.cityWall.stone_medieval.param.towerSpacing.normal": "Normal"
+  "set.cityWall.stone_medieval.param.towerSpacing.normal": "Normal",
+  "set.roadType.option.sidewalk_narrow": "Étroit",
+  "set.roadType.option.sidewalk_normal": "Normal"
  }
 }

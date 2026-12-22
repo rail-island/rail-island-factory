@@ -1451,6 +1451,8 @@
   "model.proc-char-avatar.param.hair.short": "Krótkie",
   "set.cityWall.garden_wall.param.finish.stone": "Kamień",
   "set.cityWall.palisade.param.timber.dark": "Ciemne",
-  "set.cityWall.stone_medieval.param.stone": "Kamień"
+  "set.cityWall.stone_medieval.param.stone": "Kamień",
+  "set.roadType.option.sidewalk_narrow": "Wąski",
+  "set.roadType.option.sidewalk_wide": "Szeroki"
  }
 }

@@ -45,6 +45,21 @@ describe("bus stops", () => {
     });
   }
 
+  it("stands the waiting room level as one house, on a plinth", () => {
+    for (const fit of ["slim", "full"] as const) {
+      const { boxes, level } = buildSide("walled", site(fit));
+      expect(level).toHaveLength(1);
+      const [house] = level, own = new Set(house!.parts), plinth = boxes[house!.supports[0]!]!;
+      expect(house!.supports).toHaveLength(1);
+      // all of it but the pole, which stands by itself; no wall reaches past the plinth
+      boxes.forEach((b, i) => expect(own.has(i)).toBe(span(b, "x")[1] < -0.7));
+      for (const i of house!.parts) if (span(boxes[i]!, "y")[0] < 0) for (const axis of ["x", "z"] as const) {
+        expect(span(boxes[i]!, axis)[0]).toBeGreaterThanOrEqual(span(plinth, axis)[0]);
+        expect(span(boxes[i]!, axis)[1]).toBeLessThanOrEqual(span(plinth, axis)[1]);
+      }
+    }
+  });
+
   it("hangs the sign beside the pole: the pole runs through nothing", () => {
     for (const type of TYPES) for (const sign of ["bus", "tram"] as const) {
       const { boxes } = buildSide(type, site("pole", sign));

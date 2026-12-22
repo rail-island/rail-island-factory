@@ -1446,6 +1446,8 @@
   "model.proc-char-avatar.param.body": "Corporatura",
   "model.proc-char-avatar.param.body.standard": "Normale",
   "model.proc-char-avatar.param.hair.short": "Corti",
-  "set.cityWall.palisade.param.timber.dark": "Scuro"
+  "set.cityWall.palisade.param.timber.dark": "Scuro",
+  "set.roadType.option.sidewalk_narrow": "Stretto",
+  "set.roadType.option.sidewalk_wide": "Largo"
  }
 }
