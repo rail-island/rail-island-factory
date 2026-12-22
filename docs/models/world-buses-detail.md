@@ -59,7 +59,7 @@ with two; [buses.md](buses.md)).
 
 | id | was | now | its own fittings |
 |---|---|---|---|
-| `veh-new-routemaster` | 3,174 | 7,298 | the two glazed staircases (1.25 m bands) rising diagonally from deck to deck (front left, rear right), the route number over the middle door, hatches, gutters |
+| `veh-new-routemaster` | 3,174 | 9,436 | LT7 with curved ends of its own ([bus-faces.md](bus-faces.md)), described below |
 | `veh-aec-routemaster` | 2,706 | 5,924 | solid front wings and an apron under the bonnet (the kit's bonnet on a detailed bus), the lower saloon's front window over the bonnet, the chrome radiator surround and the maker's triangle, the route number box over the cab, the split upper front windows with their vents, the roof dome's vents, the rear route box, the open rear platform with its pole |
 | `veh-neoplan-skyliner` | 3,663 | 9,250 | luggage bays both sides with handles, the rear corners' engine louvres, a chrome strip, roof air conditioning, hatches |
 | `veh-ikarus-280` | 4,498 | 10,260 | rain gutters, three hatches, the underfloor engine's grille on the left, the dark lamp panel and the name on the nose |
@@ -82,6 +82,22 @@ with two; [buses.md](buses.md)).
 
 The school bus's warning lamps are their own colours (`warnAmber`, `warnRed`) with no lamp
 role, so the game never blinks them as indicators.
+
+### New Routemaster
+
+One of the first eight (LT7, route 38), `newRoutemasterFaces` and `newRoutemaster`. The doors are on the
+right as on every bus of the kit and on the left of the real one, so every asymmetric feature is mirrored
+with them: a flipped photograph is the reference. What must stay recognisable:
+
+- **front**: the lower windscreen's edge and the black wedge under it falling diagonally to the door side,
+  the upper windscreen wrapped round both corners under a domed roof, the wide black display in the red
+  band, round head lamps with a ring of eight LEDs, the roundel, the branch guard over the door side;
+- **sides**: the off side's glazed staircase rising forward from deck to deck, parallel to the raked ends
+  of the upper row and of the driver's black field; the door side's long upper row ending in a curved
+  pane, three doors in one black band, short windows with a metre of red between the decks;
+- **rear**: the domed red tail, the glass sweep climbing from the rear door's corner to the opposite upper
+  corner and on into the off side's upper row, the black skirt with its column of round lamps, the
+  slatted vents on the tail and over the rear door.
 
 ## Tests
 

@@ -14,6 +14,10 @@ import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, s
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
+import { joinAt, type BusFace } from "./busFace.ts";
+import { edgeAt } from "./seriesCab.ts";
+import type { CabNose, NoseQuery, Pt } from "./cabNose.ts";
+import { strokeText, strokeWidth } from "./strokeFont.ts";
 
 type Extras = (c: CityCtx, s: WorldBusSpec) => void;
 
@@ -264,24 +268,247 @@ const ringOn = (n: number, r: number, z: number, y: number, rot = 0): Ring =>
 // ---------------------------------------------------------------------------
 // the designs
 
+// New Routemaster: curved ends (busFace.ts) and sides that differ. t is lat / half width: on the
+// nose -1 is the door side, on the tail +1 is.
+
+/** Black and glass on the skin between two edges by t ([t, y], held past their ends). */
+const nrmField = (mat: string, name: string, lo: Pt[], hi: Pt[]) => ({
+  mat, name,
+  inside: (q: NoseQuery): boolean => {
+    const t = Math.max(-1, Math.min(1, q.lat / q.hw));
+    return q.y > edgeAt(lo, t) && q.y < edgeAt(hi, t);
+  },
+});
+
+const disc = (r: number, n = 14): Pt[] => Array.from({ length: n }, (_, i): Pt => [r * Math.cos((2 * Math.PI * i) / n), r * Math.sin((2 * Math.PI * i) / n)]);
+const boxAt = (w: number, h: number): Pt[] => [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
+
+/** A straight strip on a face, cut into `n` so that it follows the curve. */
+function faceStrip(n: CabNose, mat: string, a: Pt, b: Pt, w: number, proud: number, k = 6): void {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [ox, oy] = [(-(b[1] - a[1]) / len) * (w / 2), ((b[0] - a[0]) / len) * (w / 2)];
+  const at = (t: number, s: number): Pt => [a[0] + (b[0] - a[0]) * t + s * ox, a[1] + (b[1] - a[1]) * t + s * oy];
+  for (let i = 0; i < k; i++) {
+    const [t0, t1] = [i / k, (i + 1) / k];
+    n.decal(mat, [at(t0, -1), at(t1, -1), at(t1, 1), at(t0, -1), at(t1, 1), at(t0, 1)], proud);
+  }
+}
+
+/** A straight closed bar on a face from a to b, its middle on the skin's normal. */
+function faceBar(n: CabNose, mat: string, a: Pt, b: Pt, w: number, proud: number, depth: number): void {
+  const [cx, cy] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [dx, dy] = [(b[0] - a[0]) / 2, (b[1] - a[1]) / 2];
+  const [ox, oy] = [(-dy / len) * w, (dx / len) * w];
+  n.plate(mat, cx, cy, [[-dx - ox, -dy - oy], [dx - ox, dy - oy], [dx + ox, dy + oy], [-dx + ox, -dy + oy]], proud, depth);
+}
+
+/** Lettering on a face about `lat`, its foot at y, strokes uncut: short enough for a gentle curve. */
+function faceText(n: CabNose, mat: string, text: string, lat: number, y: number, h: number, proud: number): void {
+  const [w, gap] = [h * 0.6, h * 0.19];
+  n.decal(mat, strokeText(text, lat - strokeWidth(text, w, gap) / 2, y, h, w, gap, false, h * 0.16), proud);
+}
+
+/** The head lamp: a dished surround of the paint round it, a silver disc with a ring of eight LEDs round the main one. */
+function nrmHeadLamp(m: MeshBuilder, n: CabNose, lat: number, surround: string): void {
+  const y = 0.72;
+  const at = { lat, y };
+  m.scope("head lamp", () => {
+    n.plate(surround, lat, y, disc(0.18, 12), 0.03, 0.12);
+    n.plate("ledDish", lat, y, disc(0.138, 12), 0.042, 0.05);
+    n.plate("lampHead", lat, y, disc(0.05, 10), 0.052, 0.02);
+    const hex = disc(0.022, 6);
+    for (const [a, b] of disc(0.095, 8)) n.plate("lampHead", lat + a, y + b, [hex[0]!, hex[2]!, hex[3]!, hex[5]!], 0.05, 0.02, at);
+  });
+}
+
+export const newRoutemasterFaces: { front: BusFace; rear: BusFace } = {
+  front: {
+    bands: [[0.3, 4.08, "body"]], roof: "body",
+    face: {
+      dJoin: 1.7, joinBack: [[0.3, 0.38], [2.56, 0.38], [3.42, 0.62], [4.08, 1.05], [4.39, 1.7]], dSide: 0.3,
+      profile: [[0.3, 0.06], [0.55, 0], [1.42, 0.02], [2.52, 0.08], [3.42, 0.16], [4.02, 0.38], [4.08, 0.42], [4.18, 0.58], [4.28, 0.86], [4.35, 1.2], [4.39, 1.7]],
+      corner: [[0.3, 0.42], [2.52, 0.42], [3.42, 0.6], [4.08, 0.75], [4.39, 0.8]],
+      cornerDepth: [[0.3, 0.24], [2.52, 0.24], [3.42, 0.38], [4.08, 0.52], [4.39, 0.4]],
+      bulge: 0.05, cols: [4, 4, 1, 1], tolerance: 0.028, roofFrom: 4.08,
+      rows: [0.55, 1.42, 3.42, 3.75, 4.02, 4.18, 4.28],
+      panes: [],
+      masks: [{ lat: [-0.98, 0.98], y: [2.68, 3.22], r: 0.07, mat: "black" }],
+      layers: [
+        nrmField("black", "wedge", [[-1, 0.42], [-0.71, 0.5], [-0.44, 0.61], [-0.14, 0.74], [0.16, 0.9], [0.44, 1.06], [0.71, 1.24], [0.93, 1.37], [1, 1.38]], [[0, 2.52]]),
+        nrmField("glass", "windscreen", [[-1, 0.98], [-0.5, 0.94], [-0.05, 0.94], [0.16, 0.99], [0.44, 1.12], [0.71, 1.3], [0.93, 1.44], [1, 1.46]], [[0, 2.45]]),
+        nrmField("black", "upper surround", [[0, 3.42]], [[0, 4.08]]),
+        nrmField("glass", "upper windscreen", [[0, 3.48]], [[0, 4.02]]),
+      ],
+      fittings: (m, n) => {
+        m.scope("display", () => { faceText(n, "signText", "38", -0.68, 2.82, 0.27, 0.008); faceText(n, "signText", "Victoria", 0.25, 2.86, 0.16, 0.008); });
+        nrmHeadLamp(m, n, 1.02, "body");
+        nrmHeadLamp(m, n, -1.02, "black");
+        m.scope("fog lamps", () => { for (const l of [-0.92, 0.92]) n.lamp(l, 0.42, 0.05, "lampHead", "chrome", 8); });
+        m.scope("roundel", () => {
+          n.plate("chrome", 0, 0.7, disc(0.085), 0.018, 0.05);
+          n.plate("body", 0, 0.7, disc(0.055), 0.026, 0.05);
+          n.plate("chrome", 0, 0.7, boxAt(0.22, 0.035), 0.034, 0.05);
+        });
+        m.scope("plate", () => {
+          n.plate("plate", 0, 0.44, boxAt(0.56, 0.12), 0.02, 0.04);
+          faceText(n, "black", "LT12GHT", 0, 0.403, 0.075, 0.026);
+        });
+        m.scope("seams", () => { faceStrip(n, "black", [0.56, 0.31], [0.56, 1.08], 0.012, 0.006, 5); faceStrip(n, "black", [-0.56, 0.31], [-0.56, 0.6], 0.012, 0.006, 3); });
+        m.scope("wipers", () => {
+          for (const [a, b, w] of [[[-0.62, 2.5], [-0.05, 2.35], 0.03], [[-0.4, 2.36], [0.35, 2.33], 0.04], [[0.42, 2.5], [0.7, 2.37], 0.03], [[0.45, 2.34], [0.92, 2.37], 0.04]] as Array<[Pt, Pt, number]>) faceBar(n, "frame", a, b, w, w - 0.002, w + 0.02);
+        });
+      },
+    },
+  },
+  rear: {
+    bands: [[0.3, 4.08, "body"]], roof: "body",
+    face: {
+      dJoin: 2, joinBack: [[0.3, 0.46], [2.56, 0.46], [3, 0.62], [3.42, 0.85], [3.8, 1.15], [4.08, 1.5], [4.39, 2]], dSide: 0.4,
+      profile: [[0.3, 0.03], [0.55, 0], [1.5, 0], [2.55, 0.04], [3, 0.1], [3.42, 0.2], [3.7, 0.33], [3.95, 0.52], [4.12, 0.75], [4.26, 1.08], [4.34, 1.46], [4.39, 2]],
+      corner: [[0.3, 0.42], [2.55, 0.5], [3.42, 0.66], [4.08, 0.85], [4.39, 0.9]],
+      cornerDepth: [[0.3, 0.36], [2.55, 0.36], [3, 0.44], [3.42, 0.58], [3.8, 0.68], [4.08, 0.7], [4.39, 0.4]],
+      bulge: 0.04, cols: [4, 4, 1, 1], tolerance: 0.028, roofFrom: 4.08,
+      rows: [0.55, 1.5, 3, 3.42, 3.7, 3.95, 4.12, 4.26, 4.34],
+      panes: [],
+      layers: [
+        nrmField("black", "skirt and sweep", [[-1, 3.42], [-0.97, 3.1], [-0.8, 2.7], [-0.52, 2.2], [-0.2, 1.5], [0.12, 1.02], [0.4, 0.7], [0.64, 0.46], [0.85, 0.34], [1, 0.33]],
+          [[-1, 4.08], [-0.85, 3.98], [-0.6, 3.68], [-0.28, 3.32], [0.08, 2.96], [0.42, 2.66], [0.62, 2.55], [1, 2.52]]),
+        nrmField("glass", "rear window", [[-1, 3.3], [-0.72, 2.66], [-0.5, 2.26], [-0.18, 1.58], [0, 1.37], [0.2, 1.28], [1, 1.26]], [[0, 2.46]]),
+        nrmField("glass", "upper rear window", [[-1, 3.48], [-0.96, 3.2], [-0.8, 2.8], [-0.71, 2.6], [1, 2.6]], [[-1, 4.02], [-0.85, 3.91], [-0.6, 3.61], [-0.28, 3.25], [0.08, 2.89], [0.4, 2.6], [1, 2.4]]),
+      ],
+      fittings: (m, n) => {
+        m.scope("lamps", () => {
+          for (const [y, r, mat] of [[1.06, 0.068, "lampAmber"], [0.85, 0.068, "lampRed"], [0.64, 0.068, "lampHead"], [0.47, 0.04, "lampRed"]] as const) n.lamp(1.02, y, r, mat, "black", 8);
+          for (const [y, r, mat] of [[1.06, 0.06, "lampAmber"], [0.86, 0.06, "lampRed"], [0.66, 0.06, "lampHead"]] as const) n.lamp(-1.04, y, r, mat, "black", 8);
+          n.lamp(-0.62, 0.56, 0.05, "lampHead", "black", 8);
+        });
+        m.scope("plate", () => {
+          n.plate("plateYellow", -0.22, 0.56, boxAt(0.56, 0.12), 0.02, 0.04);
+          faceText(n, "black", "LT12GHT", -0.22, 0.523, 0.075, 0.026);
+        });
+        m.scope("route number", () => faceText(n, "signText", "38", -0.3, 2.69, 0.28, 0.01));
+        // the stairs' yellow rail behind the glass
+        m.scope("rail", () => faceStrip(n, "pole", [-0.45, 2.42], [0.28, 1.72], 0.035, 0.008, 5));
+        // the engine's vent in the red tail, its lower corner cut along the sweep
+        m.scope("vent", () => {
+          n.plate("grille", 0.36, 3.18, [[0.05, -0.36], [0.36, -0.36], [0.36, 0.36], [-0.38, 0.36], [-0.38, -0.02]], 0.016, 0.05);
+          for (let i = 0; i < 8; i++) {
+            const y = 2.87 + i * 0.086;
+            const left = y > 3.14 ? 0 : (0.4 * (3.14 - y)) / 0.32;
+            n.plate("body", 0.36, y, [[left - 0.36, -0.027], [0.34, -0.027], [0.34, 0.027], [left - 0.36, 0.027]], 0.028, 0.04, { lat: 0.36, y: 3.18 });
+          }
+        });
+      },
+    },
+  },
+};
+
 /**
- * New Routemaster: the two glazed staircases - a band of glass rising diagonally
- * from the lower deck's windows to the upper deck's, at the front on the left
- * (the offside) and at the rear on the right over the rear platform's door -, the
- * route number over the middle door, two roof hatches and a gutter.
+ * New Routemaster (LT7): the off side's glazed staircase, a parallelogram of glass from the lower
+ * deck's windows up and forward to the upper deck's front ones, the red diagonal between it and
+ * the black field of the driver's window; the door side's long upper row ending in a curved pane,
+ * its black band between the doors; vents at the tail, roundels, the mirrors on their arms and the
+ * branch guard at the door side's upper corner.
  */
 export const newRoutemaster: Extras = (c, s) => {
-  staircase(c, s, -1, 1.0, 2.6, 1.25);
-  staircase(c, s, 1, 10.95, 9.2, 1.25);
-  // the route number over the middle door, in the upper deck's first right-hand window
-  const up = s.upper!.pane.glass[0];
-  const xd = c.x(5.1);
-  c.d.fit("route number", xd, () => {
-    sideSlab(c.m(), "sign", c.frame, 1, xd - 0.32, xd + 0.32, up + 0.1, up + 0.36, 0.034);
-    sideSlab(c.m(), "signText", c.frame, 1, xd - 0.25, xd + 0.25, up + 0.16, up + 0.3, 0.038);
+  const [fr, re] = [s.faces!.front!, s.faces!.rear!];
+  const nose = (y: number, add = -0.02): Pt => [joinAt(fr, y) + add, y];
+  const tail = (y: number, add = -0.02): Pt => [s.length - joinAt(re, y) - add, y];
+  const poly = (group: string, sd: number, mat: string, pts: Pt[], proud: number): void => {
+    const us = pts.map(([u]) => u);
+    c.d.fit(group, c.x((Math.min(...us) + Math.max(...us)) / 2), () => sidePoly(c.m(), mat, c.frame, sd, pts.map(([u, y]) => [c.x(u), y]), proud));
+  };
+  const black = (sd: number, pts: Pt[], far = true): void => {
+    poly("window surrounds", sd, "band", pts, 0.012);
+    if (far) c.d.sideShape(sd, "band", pts.map(([u, y]) => [c.x(u), y]));
+  };
+  const glass = (sd: number, pts: Pt[]): void => poly(sd > 0 ? "right windows" : "left windows", sd, "glass", pts, 0.022);
+  const box = (u0: number, u1: number, y0: number, y1: number): Pt[] => [[u0, y0], [u1, y0], [u1, y1], [u0, y1]];
+  const panes = (sd: number, upper: boolean, runs: ReadonlyArray<readonly [number, number]>): void => {
+    for (const [a, b] of runs) c.d.pane(sd, c.x(b), c.x(a), upper ? s.upper!.pane : s.pane);
+  };
+  const [y0, y1, v0, v1] = [1.38, 2.52, 3.42, 4.08];
+  const front = (u: number): Pt[] => [[u, v0], [u, v1], nose(v1), nose(v0)];
+
+  // the off side: the lower row, the staircase, the upper front windows, the upper row's raked front end
+  black(-1, [[9.65, y0], [3.65, y0], [3.5, 1.53], [3.5, y1], [9.65, y1]], false);
+  // cut at the belt, where the side starts to lean in
+  black(-1, [[3.5, 1.53], [3.38, 1.66], [2.562, s.belt], [3.464, s.belt], [3.5, y1]]);
+  black(-1, [[2.562, s.belt], [1.78, v0], [1.78, v1], [2.08, v1], [3.464, s.belt]]);
+  black(-1, front(1.78));
+  black(-1, [[3.87, v0], [3.25, v1], tail(v1), tail(3.8), tail(v0)]);
+  black(-1, [nose(y0), [2.4, y0], [1.39, y1], nose(y1)]);
+  panes(-1, false, [[0.46, 1.32], [4.0, 5.48], [5.58, 6.62], [6.72, 7.82], [7.92, 9.52]]);
+  panes(-1, true, [[4.02, 5.45], [5.55, 6.6], [6.7, 7.8], [7.9, 9.2]]);
+  glass(-1, [[3.88, 1.48], [3.68, 1.48], [2.8, 2.45], [3.88, 2.45]]);
+  glass(-1, [[3.38, 2.57], [2.64, 2.57], [1.89, 3.39], [2.63, 3.39]]);
+  glass(-1, [[2.55, 3.48], [1.72, 3.48], [1.72, 4.02], [2.06, 4.02]]);
+  glass(-1, [[3.92, 3.48], [3.38, 4.02], [3.92, 4.02]]);
+  glass(-1, [[9.3, 3.48], [9.3, 4.02], tail(4.02, 0.05), tail(3.8, 0.05), tail(3.48, 0.05)]);
+  // the distant model's lower row reaches the staircase; the driver's window is its black field there
+  c.d.lod.glass.push({ s: -1, x: [c.x(4.0), c.x(3.52)], y: [1.46, 2.45] });
+  c.d.cover(-1, c.x(2.4), c.nose);
+  // the door side: the black band between the doors, the upper row and its curved last pane
+  black(1, box(1.75, 4.25, y0, y1), false);
+  black(1, box(5.6, 9.5, y0, y1), false);
+  // the strips between the end doors and the faces
+  black(1, box(joinAt(fr, y0) - 0.03, 0.41, s.floor + 0.01, y1), false);
+  black(1, box(10.74, s.length - joinAt(re, y0) + 0.03, s.floor + 0.03, y1), false);
+  black(1, [nose(v0), nose(v1), [9.62, v1], [9.84, 3.97], [9.99, 3.8], [10.08, 3.6], [10.1, v0]]);
+  panes(1, false, [[1.85, 3.4], [3.5, 4.12], [5.73, 6.8], [6.9, 8.05], [8.15, 9.35]]);
+  panes(1, true, [[1.58, 2.74], [2.84, 4.15], [4.25, 5.5], [5.6, 6.75], [6.85, 8.05], [8.15, 9.44]]);
+  glass(1, [[9.56, 3.48], [10.03, 3.48], [10.01, 3.61], [9.93, 3.77], [9.8, 3.92], [9.61, 4.02], [9.56, 4.02]]);
+  for (const sd of [-1, 1]) glass(sd, [[1.48, 3.48], [1.48, 4.02], nose(4.02, 0.05), nose(3.48, 0.05)]);
+
+  poly("staircase rail", -1, "pole", [[3.76, 1.56], [3.76, 1.61], [3.1, 2.43], [3.06, 2.43]], 0.026);
+  // the vents, their slats in the body's red
+  for (const [sd, ua, ub, ya, yb] of [[1, 9.72, 10.26, 2.8, 3.34], [-1, 9.82, 10.4, 0.56, 1.95], [-1, 7.0, 7.6, 0.5, 0.92]] as const) {
+    c.d.fit("louvres", c.x((ua + ub) / 2), () => {
+      const m = c.m();
+      sideSlab(m, "grille", c.frame, sd, c.x(ub), c.x(ua), ya, yb, 0.008);
+      const n = Math.round((yb - ya) / 0.1);
+      const p = (yb - ya) / n;
+      for (let i = 0; i < n; i++) sideSlab(m, "body", c.frame, sd, c.x(ub) + 0.025, c.x(ua) - 0.025, ya + (i + 0.28) * p, ya + (i + 0.8) * p, 0.02);
+    });
+  }
+  // the roundels
+  for (const [sd, u] of [[1, 7.0], [-1, 5.6]] as const) c.d.fit("roundels", c.x(u), () => {
+    const m = c.m();
+    const ring = (r: number): Array<[number, number]> => disc(r, 14).map(([a, b]) => [c.x(u) + a, 0.86 + b]);
+    sidePoly(m, "plate", c.frame, sd, ring(0.23), 0.01);
+    sidePoly(m, "body", c.frame, sd, ring(0.15), 0.018);
+    sideSlab(m, "plate", c.frame, sd, c.x(u) - 0.3, c.x(u) + 0.3, 0.81, 0.91, 0.026);
   });
-  hatches(c, s, [3.0, 7.6]);
-  gutters(c, s, s.eave - 0.08);
+  // the route in the first window behind the front door
+  c.d.fit("route number", c.x(2.6), () => {
+    const m = c.m();
+    sideSlab(m, "sign", c.frame, 1, c.x(3.36), c.x(1.89), 2.18, 2.43, 0.027);
+    const text = "38 Victoria";
+    const [h, w, gap] = [0.14, 0.08, 0.025];
+    const tris = strokeText(text, 0, 2.235, h, w, gap, false, 0.018);
+    const x0 = c.x(2.62) - strokeWidth(text, w, gap) / 2;
+    m.facets("signText", tris.map(([a, y]) => sidePoint(c.frame, 1, x0 + a, y, 0.031)), [0, 0, 1]);
+  });
+  c.d.roofItem(c.x(6.2), c.x(5.0), -0.42, 0.42, s.height - 0.06, s.height + 0.05, "body");
+  c.d.fit("roof hatches", c.x(5.6), () => block(c.m(), "body", c.x(6.2), c.x(5.0), s.height - 0.06, s.height + 0.05, -0.42, 0.42));
+  c.d.fit("mirrors", c.nose, () => {
+    const m = c.m();
+    for (const sd of [-1, 1]) m.scope(sd > 0 ? "right" : "left", () => {
+      const z = (k: number): number => sd * k;
+      const [xb, xh] = [c.nose - 0.34, c.nose + 0.16];
+      m.rod("frame", [xb, 2.66, z(c.hw - 0.05)], [xh, 2.68, z(1.27)], 0.018, 6);
+      m.rod("frame", [xh, 2.7, z(1.27)], [xh, 2.4, z(1.27)], 0.018, 6);
+      block(m, "frame", xh - 0.05, xh + 0.06, 2.02, 2.42, Math.min(z(1.15), z(1.335)), Math.max(z(1.15), z(1.335)));
+      block(m, "glass", xh - 0.062, xh - 0.04, 2.04, 2.4, Math.min(z(1.17), z(1.315)), Math.max(z(1.17), z(1.315)));
+    });
+  });
+  // the branch guard: a bar bowed ahead of the upper windscreen's corner on the door side
+  c.d.fit("branch guard", c.nose, () => {
+    const m = c.m();
+    const pts: Vec3[] = [[c.nose - 0.75, 3.36, 1.2], [c.nose + 0.0, 3.36, 1.24], [c.nose + 0.02, 3.5, 1.24], [c.nose - 0.16, 4.0, 1.2], [c.nose - 0.26, 4.1, 1.18], [c.nose - 1.15, 4.1, 1.17]];
+    for (let i = 1; i < pts.length; i++) m.rod("frame", pts[i - 1]!, pts[i]!, 0.016, 6);
+  });
 };
 
 /**
