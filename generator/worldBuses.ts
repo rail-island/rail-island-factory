@@ -200,15 +200,26 @@ export function enviro200Spec(): WorldBusSpec {
 }
 
 export function leylandNationalSpec(): WorldBusSpec {
-  return { ...highFloor({
+  const base = highFloor({
     length: 11.3, height: 3.05,
     axles: [{ at: 2.35 }, { at: 8.0, drive: true }],
-    doors: [[0.3, 1.45], [4.6, 5.75]],
-    livery: { body: "#c8312a", rub: "#f2f1ea", white: "#f2f1ea" },
-    paint: [[-1, 12.3, 1.3, 1.42, "white"], [-1, 12.3, 0.78, 0.86, "rub"]],
-    // the roof pod at the rear, the National's trademark (its heating unit)
-    roof: [[9.2, 11.1, 0.95, 3.45, "body"]],
-  }), detail: true, extras: refined.leylandNational };
+    // the single front door of the photographed buses (11351/1R)
+    doors: [[0.47, 1.6]],
+    // National Bus Company poppy red, its white band and a white roof; the seams a darker red, the arches' lips the body's
+    livery: { body: "#c8312a", white: "#f2f1ea", seam: "#8f211c", roofSeam: "#b9b8b0", bumper: "#d9dad5", lens: "#e4e7e8", archTrim: "#a82822", mesh: "#565a5e" },
+    paint: [[-1, 12.3, 1.3, 1.42, "white"], [-1, 12.3, 2.6, 3.05, "white"]],
+  });
+  return {
+    ...base, belt: 2.5, eave: 2.62, tumble: 0.01, roofEdge: 0.42,
+    front: { from: 1.42, rake: 0.2, chamfer: [0.25, 0.25] }, rear: { from: 1.5, rake: 0.1, chamfer: [0.2, 0.2] },
+    pane: { glass: [1.63, 2.49], inset: 0.02, round: 0.09 },
+    // the driver's window opposite the door, six alike in 1.415 m bays, a narrow one at the tail
+    windows: [[0.47, 1.65], [1.71, 10.2], [10.24, 10.86]], pitch: 1.415,
+    door: { bottom: 0.38, top: 2.5, leafMat: "body", panes: [[0.48, 2.42]], leaves: 2 },
+    screen: { y0: 1.47, y1: 2.52, half: 1.13 }, back: { window: [1.64, 2.48, 0.81], lamps: 0.88 },
+    mirrors: "none", displays: false, detail: true, extras: refined.leylandNational,
+    faces: { front: refined.leylandNationalFront, rear: refined.leylandNationalRear },
+  };
 }
 
 export function o305Spec(): WorldBusSpec {

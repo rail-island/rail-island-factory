@@ -70,7 +70,7 @@ with two; [buses.md](buses.md)).
 | `veh-skoda-706-rto` | 3,520 | 8,520 | the chrome bars across the grille and the name over it, a chrome belt strip, the roof rack on posts and the ladder up the rear, a hatch, gutters |
 | `veh-curitiba-biarticulado` | 5,797 | 13,240 | the boarding flaps folded under the doors' high sills (the tube stations), three air-conditioning units, hatches, gutters, the name on the nose |
 | `veh-ikarus-260` | 3,118 | 7,290 | gutters, hatches, the rear engine's grille on the left, the dark lamp band and the name, service flaps |
-| `veh-leyland-national` | 3,088 | 7,168 | the rear roof pod faired at its front and slatted along its sides, hatches, gutters, the engine's louvres, service flaps |
+| `veh-leyland-national` | 3,088 | 9,919 | curved ends of its own (below), the louvred roof pod, the rail under the white cove, riveted panel joints, hoppers, the driver's sliding window, the emergency door, stalk mirrors |
 | `veh-mb-o305` | 2,994 | 7,326 | the dark lamp band, the star on the nose and the tail, hatches in the red roof, gutters, the engine's louvres, service flaps |
 | `veh-skoda-14tr` | 3,152 | 7,356 | the trolley gear (converter box, rope reels, pole hooks), hatches, gutters, the motor's grille, service flaps |
 | `veh-adl-enviro400` | 3,020 | 7,292 | the staircase window behind the driver, the engine bay's louvres at both rear corners, the rear route box, hatches, gutters |
@@ -82,6 +82,25 @@ with two; [buses.md](buses.md)).
 
 The school bus's warning lamps are their own colours (`warnAmber`, `warnRed`) with no lamp
 role, so the game never blinks them as indicators.
+
+### Leyland National
+
+An 11.3 m single-door bus (11351/1R) in National Bus Company poppy red with the white band and a
+white roof, its ends drawn as faces ([bus-faces.md](bus-faces.md); `leylandNationalFront`,
+`leylandNationalRear`). The doors are on the kit's right, so everything one-sided is mirrored from
+the photographs: the driver's window and emergency door are on the left, the engine's mesh on the left of the tail.
+
+- **Front**: one deep windscreen (1.47-2.52 m, 2.3 m across, 0.2 m corners) wrapping towards the
+  sides with a slim centre bar; three dark panes in the white dome, the wide destination box and a small
+  pane slanting back round each corner; bezels with the headlamp inside and the clear and amber lamps outside; the
+  round badge; the pale bumper 5 cm proud with two overriders, two fog lamps and the plate.
+- **Sides**: the door (0.47-1.6 m from the nose) opposite the driver's sliding window, six alike
+  windows with rounded corners in 1.415 m bays, a narrow one at the tail; joints at every bay, the
+  skirt's creases; the roof edge a 0.42 m wide cove above a rail at 2.6 m.
+- **Rear**: the pod from 9.0 m back, as wide as the roof at the tail, louvres across its slope, its
+  sloping end meeting the tail at 2.95 m (top 3.32 m); one wide rounded window in its own panel; a nearly flat tail with
+  soft corners; the engine door with the square mesh; amber, white and red lamps stacked; a
+  pale bumper with a grille; the yellow plate over the window.
 
 ## Tests
 

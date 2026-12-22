@@ -14,6 +14,9 @@ import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, s
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
+import { stalkMirrors, type BusFace } from "./busFace.ts";
+import type { CabNose } from "./cabNose.ts";
+import { strokeText, strokeWidth } from "./strokeFont.ts";
 
 type Extras = (c: CityCtx, s: WorldBusSpec) => void;
 
@@ -547,32 +550,207 @@ export const ikarus260: Extras = (c, s) => {
   serviceFlaps(c, s);
 };
 
+/** A rectangle's outline about its own centre, `w` by `h`. */
+const rectOf = (w: number, h: number): Ring => [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
+/** A seam 12 mm wide on a face, from [lat, y] to [lat, y] (upright or level), in `k` pieces that follow its curve. */
+function seamLine(n: CabNose, a: [number, number], b: [number, number], k: number, mat = "seam", proud = 0.006): void {
+  const [dl, dy] = a[1] === b[1] ? [0, 0.006] : [0.006, 0];
+  const pts: Ring = [];
+  for (let i = 0; i < k; i++) {
+    const at = (t: number, e: number): [number, number] => [a[0] + (b[0] - a[0]) * t + e * dl, a[1] + (b[1] - a[1]) * t + e * dy];
+    const [p, q, u, v] = [at(i / k, -1), at(i / k, 1), at((i + 1) / k, 1), at((i + 1) / k, -1)];
+    pts.push(p, q, u, p, u, v);
+  }
+  n.decal(mat, pts, proud);
+}
+
+/** A bar on a face from [lat, y] to [lat, y], `w` wide: a wiper's arm or blade. */
+function faceBar(n: CabNose, a: [number, number], b: [number, number], w: number, proud: number): void {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [x, y] = [((b[1] - a[1]) / l) * (w / 2), ((a[0] - b[0]) / l) * (w / 2)];
+  const [hx, hy] = [(b[0] - a[0]) / 2, (b[1] - a[1]) / 2];
+  n.plate("black", (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, [[-hx - x, -hy - y], [-hx + x, -hy + y], [hx + x, hy + y], [hx - x, hy - y]], proud, 0.012);
+}
+
+/** A corner of the section in the white cove, where the ends' join bends too. */
+const NATIONAL_COVE = 2.62 + 0.4 * Math.sin(Math.PI / 5);
+
 /**
- * Leyland National: its trademark roof pod at the rear (the heating unit) faired at
- * its front and slatted along its sides, hatches, gutters, the engine's louvres low on
- * the rear left.
+ * The small pane in the dome over the front's corner on side `s` (+1 the viewer's right), on the
+ * skin's own columns and rows (cabNose.ts u), so that it follows every facet of the double curve.
+ */
+function domePane(m: MeshBuilder, n: CabNose, s: number): void {
+  // heights, and how far the row's ends are drawn in to round the corners
+  const rows = [[2.675, 0.05], [2.7, 0], [2.62 + 0.4 * Math.sin(Math.PI / 10), 0], [NATIONAL_COVE, 0], [2.915, 0], [2.62 + 0.4 * Math.sin((3 * Math.PI) / 10), 0.05]] as const;
+  const grid = rows.map(([y, k]) => [n.uAt(0.68 + k, y), 1, 1.25, 1.5 - k * 2].map((u, i): Vec3 => {
+    const [p, q] = [n.at(s * u, y).p, n.normal(s * u, y)];
+    // the outer edge down on the skin, so that no underside shows past the corner
+    const h = i === 3 ? 0.001 : 0.008;
+    return [p[0] + q[0] * h, p[1] + q[1] * h, p[2] + q[2] * h];
+  }));
+  for (let c = 0; c < 3; c++) {
+    const pts: Vec3[] = [];
+    for (let i = 1; i < grid.length; i++) {
+      const [a, b, d, e] = [grid[i - 1]![c]!, grid[i - 1]![c + 1]!, grid[i]![c + 1]!, grid[i]![c]!];
+      pts.push(a, b, d, a, d, e);
+    }
+    m.facets("black", pts, n.normal(s * [0.9, 1.125, 1.38][c]!, 2.82));
+  }
+}
+
+const NATIONAL_BANDS: BusFace["bands"] = [[0.35, 0.58, "bumper"], [0.58, 1.3, "body"], [1.3, 1.42, "white"], [1.42, 2.6, "body"]];
+/** The bumper: the skin below 0.55 m 5 cm out of the panels, sloping back to them at 0.605 m, pale round the corners. */
+const nationalBumper = (_lat: number, y: number, d: number): number => d - 0.05 * Math.max(0, Math.min(1, (0.605 - y) / 0.055));
+
+/**
+ * The Leyland National's front: one deep windscreen wrapping towards the sides with a slim
+ * centre bar, three dark panes in the white dome over it, the lamps and indicators in low
+ * bezels at the corners, the round badge, the pale bumper with its overriders and fog lamps.
+ */
+export const leylandNationalFront: BusFace = {
+  bands: NATIONAL_BANDS, roof: "white",
+  face: {
+    dJoin: 0.95, joinBack: [[0.35, 0.36], [2.62, 0.455], [NATIONAL_COVE, 0.6], [3.05, 0.95]], dSide: 0.3,
+    profile: [[0.35, 0.04], [0.605, 0.03], [1.2, 0.03], [1.435, 0.08], [2.555, 0.23], [2.62, 0.23], [2.944, 0.3], [3.02, 0.4], [3.05, 0.8]],
+    corner: [[0.35, 0.26], [2.6, 0.3], [3.05, 0.3]], cornerDepth: [[0.35, 0.22], [1.45, 0.22], [2.55, 0.14], [2.9, 0.16], [3.05, 0.1]],
+    bulge: 0.07, cols: [3, 4, 1, 1], tolerance: 0.025, roofFrom: 2.6, reshape: nationalBumper,
+    rows: [0.55, 0.605, 1.2, 1.435, 2.555],
+    masks: [{ lat: [-1.17, 1.17], y: [1.445, 2.545], r: 0.22, mat: "black" }],
+    panes: [{ lat: [-1.145, 1.145], y: [1.47, 2.52], r: 0.2 }],
+    pods: [{ lat: 0, y: 2.813, w: 1.2, h: 0.275, r: 0.06, proud: 0.012, depth: 0.08, mat: "black" }, ...[-1, 1].map((s) => ({ lat: s * 0.83, y: 1.03, w: 0.6, h: 0.27, r: 0.05, proud: 0.03, depth: 0.13, mat: "frameSilver", lamps: [[-s * 0.17, 0.105, "lampHead"]] as const }))],
+    fittings: (m, n) => {
+      m.scope("seams", () => {
+        for (const y of [0.866, 1.206]) seamLine(n, [-1.05, y], [1.05, y], 8);
+        for (const l of [-0.5, 0.5]) seamLine(n, [l, 0.61], [l, 1.295], 1);
+      });
+      m.scope("destination", () => {
+        const t = strokeText("53 STATION", -strokeWidth("53 STATION", 0.078, 0.025) / 2, -0.067, 0.135, 0.078, 0.025, false, 0.018);
+        const f = n.frameAt(0, 2.813);
+        m.facets("blind", t.map(([a, b]): Vec3 => [0, 1, 2].map((i) => f.p[i]! + f.n[i]! * 0.017 + f.t[i]! * a + f.b[i]! * b) as Vec3), f.n);
+      });
+      for (const s of [-1, 1]) m.scope("dome pane", () => domePane(m, n, s));
+      m.scope("centre bar", () => n.plate("frameSilver", 0, 1.995, rectOf(0.04, 1.05), 0.014, 0.03));
+      for (const s of [-1, 1]) m.scope("wiper", () => {
+        faceBar(n, [s * 0.62, 1.44], [s * 0.1, 1.88], 0.025, 0.03);
+        faceBar(n, [s * 0.1, 1.62], [s * 0.1, 2.14], 0.02, 0.042);
+      });
+      for (const s of [-1, 1]) m.scope(s > 0 ? "left" : "right", () => {
+        const at = { lat: s * 0.83, y: 1.03 };
+        m.scope("indicator", () => n.plate("lampAmber", s * 0.96, 0.975, rectOf(0.28, 0.115), 0.04, 0.02, at));
+        m.scope("side light", () => n.plate("lens", s * 0.96, 1.095, rectOf(0.28, 0.105), 0.04, 0.02, at));
+        m.scope("fog lamp", () => {
+          n.plate("black", s * 0.8, 0.475, ringOn(10, 0.078, 0, 0), 0.03, 0.05);
+          n.plate("lampHead", s * 0.8, 0.475, ringOn(10, 0.06, 0, 0), 0.038, 0.02);
+        });
+        m.scope("overrider", () => n.plate("black", s * 0.43, 0.475, rectOf(0.1, 0.27), 0.045, 0.09));
+      });
+      m.scope("badge", () => {
+        n.plate("chrome", 0, 1.03, ringOn(14, 0.1, 0, 0), 0.02, 0.04);
+        n.plate("black", 0, 1.03, ringOn(12, 0.078, 0, 0), 0.03, 0.02);
+        n.plate("chrome", 0, 1.03, ringOn(8, 0.045, 0, 0), 0.036, 0.02);
+      });
+      m.scope("name", () => { n.plate("chrome", -0.44, 0.74, rectOf(0.27, 0.075), 0.014, 0.03); n.plate("black", -0.44, 0.74, rectOf(0.25, 0.012), 0.02, 0.01); });
+      m.scope("plate", () => n.plate("plate", 0, 0.475, rectOf(0.52, 0.12), 0.02, 0.04));
+    },
+  },
+};
+
+/**
+ * Its tail: nearly flat with soft upright corners, one wide rounded window in its own panel, the
+ * engine door with the square mesh on the driver's side, stacked amber, white and red lamps, the
+ * pale bumper with a grille, the plate over the window.
+ */
+export const leylandNationalRear: BusFace = {
+  bands: NATIONAL_BANDS, roof: "white",
+  face: {
+    dJoin: 0.95, joinBack: [[0.35, 0.36], [2.62, 0.43], [NATIONAL_COVE, 0.58], [3.05, 0.95]], dSide: 0.3,
+    profile: [[0.35, 0.04], [0.605, 0.03], [1.5, 0.03], [2.62, 0.13], [2.944, 0.2], [3.0, 0.3], [3.05, 0.6]],
+    corner: [[0.35, 0.22], [2.6, 0.24], [3.05, 0.3]], cornerDepth: [[0.35, 0.22], [2.6, 0.24], [3.05, 0.2]],
+    bulge: 0.03, cols: [3, 3, 1, 1], tolerance: 0.03, roofFrom: 2.6, reshape: nationalBumper,
+    rows: [0.55, 0.605, 1.5, 2.55],
+    masks: [{ lat: [-0.845, 0.845], y: [1.605, 2.515], r: 0.13, mat: "black" }, { lat: [-0.74, -0.2], y: [0.42, 0.55], r: 0.02, mat: "grille" }],
+    panes: [{ lat: [-0.815, 0.815], y: [1.635, 2.485], r: 0.11 }],
+    fittings: (m, n) => {
+      m.scope("seams", () => {
+        seamLine(n, [-0.98, 1.55], [0.98, 1.55], 6);
+        seamLine(n, [-0.88, 1.27], [0.88, 1.27], 6);
+        seamLine(n, [-0.72, 2.67], [0.72, 2.67], 6, "roofSeam");
+        for (const s of [-1, 1]) { seamLine(n, [s * 0.98, 1.55], [s * 0.98, 2.61], 1); seamLine(n, [s * 0.88, 0.61], [s * 0.88, 1.27], 1); seamLine(n, [s * 0.72, 2.67], [s * 0.72, 2.89], 1, "roofSeam"); }
+      });
+      for (const s of [-1, 1]) m.scope(s > 0 ? "right lamps" : "left lamps", () => {
+        const at = { lat: s * 1.03, y: 1.07 };
+        n.plate("black", s * 1.03, 1.07, rectOf(0.25, 0.4), 0.02, 0.12, at);
+        for (const [y, mat] of [[1.198, "lampAmber"], [1.07, "lens"], [0.942, "lampRed"]] as const) n.plate(mat, s * 1.03, y, rectOf(0.225, 0.12), 0.032, 0.03, at);
+      });
+      m.scope("mesh", () => {
+        n.plate("grille", -0.57, 0.91, rectOf(0.52, 0.5), 0.014, 0.04);
+        for (let i = 1; i < 6; i++) {
+          seamLine(n, [-0.83 + (i * 0.52) / 6, 0.67], [-0.83 + (i * 0.52) / 6, 1.15], 1, "mesh", 0.024);
+          seamLine(n, [-0.82, 0.66 + (i * 0.5) / 6], [-0.32, 0.66 + (i * 0.5) / 6], 1, "mesh", 0.026);
+        }
+      });
+      m.scope("name", () => { n.plate("chrome", 0.7, 1.17, rectOf(0.27, 0.075), 0.014, 0.03); n.plate("black", 0.7, 1.17, rectOf(0.25, 0.012), 0.02, 0.01); });
+      m.scope("latch", () => n.plate("black", 0.1, 0.7, rectOf(0.14, 0.03), 0.025, 0.04));
+      m.scope("plate", () => { n.plate("black", 0, 2.785, rectOf(0.34, 0.2), 0.016, 0.04); n.plate("plateYellow", 0, 2.785, rectOf(0.32, 0.18), 0.024, 0.02); });
+    },
+  },
+};
+
+/**
+ * Leyland National: its trademark roof pod (the heating unit) as wide as the roof at the tail,
+ * tapering down forwards with louvres across the slope and ending in a sloping face over the
+ * tail; the riveted panels between the window bays, the hoppers, the rail under the white cove,
+ * the skirt's creases, the emergency door at the rear of the driver's side.
  */
 export const leylandNational: Extras = (c, s) => {
-  const [u0, u1, half, top, mat] = s.roof![0]!;
-  const xe = c.x(u0);
-  const xr = xe + 0.8;
-  const base = s.height - 0.08;
-  c.d.roofItem(xe, xr, -half, half, base, top, mat);
-  c.d.fit("pod fairing", xe, () => {
+  // the pod's sections: metres from the nose, half width and height of its top and shoulder, half width of its foot
+  const rows: ReadonlyArray<readonly [number, number, number, number, number, number]> = [[8.95, 0.85, 2.98, 0.95, 2.93, 1.1], [10.2, 0.88, 3.25, 1.05, 3.12, 1.1], [10.9, 0.88, 3.27, 1.05, 3.13, 1.1], [11.08, 0.86, 2.95, 0.98, 2.88, 0.98]];
+  const ring = ([, ht, yt, hs, ys, hf]: (typeof rows)[number]): Ring => [[-hf, 2.8], [hf, 2.8], [hs, ys], [ht, yt], [0, yt + 0.05], [-ht, yt], [-hs, ys]];
+  c.d.roofItem(c.x(11.05), c.x(9.9), -0.95, 0.95, s.height - 0.1, 3.3, "white");
+  for (const end of [-1, 1]) c.d.endPaint(end, 0.35, 0.58, "bumper");
+  c.d.fit("roof pod", c.x(10), () => {
     const m = c.m();
-    const prof: Ring = [[xe - 0.02, base], [xr, base], [xe - 0.02, top]];
-    m.sweep(mat, "z", prof, -half + 0.05, prof, half - 0.05);
-    const x1 = c.x(u1);
-    for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) {
-      const y = s.height + 0.08 + i * 0.09;
-      const [z0, z1] = sd > 0 ? [half - 0.01, half + 0.015] : [-half - 0.015, -half + 0.01];
-      block(m, "grille", x1 + 0.15, xe - 0.15, y, y + 0.05, z0, z1);
+    for (let i = 1; i < rows.length; i++) m.sweep("white", "x", ring(rows[i]!), c.x(rows[i]![0]), ring(rows[i - 1]!), c.x(rows[i - 1]![0]));
+    // the louvres, both halves of the slope, which falls from the centre line to the sides
+    const on = (u: number, sd: number, z: number): Vec3 => [c.x(u), 3.03 + (u - 8.95) * 0.216 - z * 0.056 + 0.01, sd * z];
+    for (let i = 0; i < 8; i++) for (const sd of [-1, 1]) {
+      const u = 9.34 + i * 0.1;
+      m.slab("grille", [on(u, sd, 0.02), on(u + 0.04, sd, 0.02), on(u + 0.04, sd, 0.78), on(u, sd, 0.78)], [0, -0.04, 0]);
     }
   });
-  hatches(c, s, [3.0, 6.2]);
-  gutters(c, s, s.eave - 0.1);
-  louvres(c, -1, 9.6, 10.8, 0.45, 0.75);
-  serviceFlaps(c, s);
+  const bay = s.pitch;
+  const first = s.windows[1]![0];
+  for (const sd of [-1, 1]) {
+    // the rail under the cove, the panels' joint under the windows, the skirt's creases
+    c.d.fit("rail", c.x(5.6), () => sideSlab(c.m(), "seam", c.frame, sd, c.x(10.86), c.x(0.46), 2.575, 2.607, 0.022));
+    sideStrip(c, s, sd, 0.42, 10.92, 1.545, 1.557, "seam", 0.01);
+    for (const y of [0.88, 0.6]) sideStrip(c, s, sd, 0.42, 10.92, y, y + 0.014, "seam", 0.01);
+    for (let i = 0; i <= 6; i++) {
+      const x = c.x(first + i * bay);
+      c.d.fit("panel joints", x, () => {
+        sideSlab(c.m(), "seam", c.frame, sd, x - 0.006, x + 0.006, 1.14, 2.57, 0.008);
+      });
+    }
+    // hoppers in every other window
+    for (const i of [1, 3, 5]) {
+      const [x0, x1] = [c.x(first + (i + 1) * bay) + 0.09, c.x(first + i * bay) - 0.09];
+      c.d.fit("hoppers", (x0 + x1) / 2, () => {
+        sideSlab(c.m(), "frameSilver", c.frame, sd, x0, x1, 2.2, 2.23, 0.029);
+        sideSlab(c.m(), "frameSilver", c.frame, sd, (x0 + x1) / 2 - 0.012, (x0 + x1) / 2 + 0.012, 2.225, 2.47, 0.027);
+      });
+    }
+    c.d.fit("repeaters", c.x(1.86), () => sideSlab(c.m(), "marker", c.frame, sd, c.x(1.92), c.x(1.8), 1.45, 1.52, 0.028));
+  }
+  // the driver's sliding window
+  c.d.fit("driver's window", c.x(1), () => { for (const u of [0.86, 1.2]) sideSlab(c.m(), "frameSilver", c.frame, -1, c.x(u) - 0.012, c.x(u) + 0.012, 1.65, 2.47, 0.028); });
+  // the emergency door's edges and handle, the fuel filler
+  c.d.fit("emergency door", c.x(10.5), () => {
+    const m = c.m();
+    for (const [y0, y1] of [[0.9, 1.295], [1.43, 1.54]] as const) sideSlab(m, "seam", c.frame, -1, c.x(10.84), c.x(10.82), y0, y1, 0.008);
+    sideSlab(m, "black", c.frame, -1, c.x(10.45), c.x(10.33), 1.18, 1.22, 0.028);
+  });
+  c.d.fit("fuel filler", c.x(5.2), () => sideSlab(c.m(), "chrome", c.frame, -1, c.x(5.26), c.x(5.14), 0.66, 0.84, 0.016));
+  stalkMirrors(c, { back: 0.52, y: 2.42, head: 2.12, fwd: 0.42, w: 0.15, h: 0.32, mat: "frame" });
 };
 
 /** Mercedes-Benz O 305, the German standard bus: the dark lamp band, the star on the nose (its finish) and the tail, hatches in the red roof, gutters, the engine's louvres. */

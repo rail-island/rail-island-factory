@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from "vitest";
 import { worldBus, worldBusLod, type WorldBusSpec } from "../generator/worldBusKit";
-import { highFloor } from "../generator/worldBuses";
+import { highFloor, leylandNationalSpec } from "../generator/worldBuses";
 import type { BusFace } from "../generator/busFace";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -62,5 +62,41 @@ describe("curved bus ends", () => {
     const s = spec();
     const bytes = (x: WorldBusSpec) => Buffer.from(worldBusLod(x).toGlb("test"));
     expect(bytes(s).equals(bytes({ ...s, faces: undefined }))).toBe(true);
+  });
+});
+
+describe("the Leyland National", () => {
+  const s = leylandNationalSpec();
+  const ts = trisOf(s);
+  const spans = (mat: string, keep: (p: V3) => boolean) => {
+    const pts = ts.filter((t) => t.material === mat && t.p.every((p) => keep(p as V3))).flatMap((t) => t.p as V3[]);
+    return [0, 1, 2].map((k) => [Math.min(...pts.map((p) => p[k]!)), Math.max(...pts.map((p) => p[k]!))] as const);
+  };
+
+  it("has one deep windscreen across the front, under a dome with three dark panes", () => {
+    const [, y, z] = spans("glass", ([x, , w]) => x > 10.82 && Math.abs(w) < 1.2);
+    expect(y![1] - y![0]).toBeGreaterThan(1.0);
+    expect(z![1] - z![0]).toBeGreaterThan(2.2);
+    const dome = (z0: number, z1: number) => ts.some((t) => t.material === "black" && t.p.every((p) => p[0]! > 10.7 && p[1]! > 2.65 && p[2]! > z0 && p[2]! < z1));
+    for (const [a, b] of [[-1.25, -0.66], [-0.61, 0.61], [0.66, 1.25]] as const) expect(dome(a, b), `${a}`).toBe(true);
+    expect(ts.some((t) => t.material === "black" && t.p.some((p) => p[0]! > 10.7 && p[1]! > 2.7 && Math.abs(Math.abs(p[2]!) - 0.64) < 0.03))).toBe(false);
+  });
+
+  it("carries the heating pod at the tail alone, as wide as the roof and sloping down forwards", () => {
+    const [x, y, z] = spans("white", ([, h]) => h > 3.051);
+    expect(x![0]).toBeLessThan(0.45);
+    expect(x![1]).toBeLessThan(2.5);
+    expect(y![1]).toBeCloseTo(3.32, 2);
+    expect(z![1] - z![0]).toBeGreaterThan(2.0);
+  });
+
+  it("stacks amber, white and red at the rear corners, the mesh on the driver's side, one door on the other", () => {
+    const at = (mat: string, side: number) => spans(mat, ([x, , z]) => x < 0.4 && side * z > 0.8)[1]!;
+    for (const side of [-1, 1]) {
+      expect(at("lampAmber", side)[0]).toBeGreaterThan(at("lens", side)[1]);
+      expect(at("lens", side)[0]).toBeGreaterThan(at("lampRed", side)[1]);
+    }
+    expect(spans("mesh", () => true)[2]![1]).toBeLessThan(-0.2);
+    expect(s.doors).toHaveLength(1);
   });
 });
