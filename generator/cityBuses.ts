@@ -1,11 +1,11 @@
 // The single bus models from vlakosimdb (buses.ts): the Karosa-Renault City Bus
-// 12M and 18M, the Mercedes-Benz Citaro (two liveries, two models), the O 345 G,
-// the Solaris Urbino 15 and the generic Bus 1. They share one builder, `cityBus`,
+// 12M and 18M, the Mercedes-Benz Citaro (two liveries, two models), the O 345 G
+// and the generic Bus 1 (the Solaris Urbino 15: solarisUrbino15.ts). They share one builder, `cityBus`,
 // fed by a description in the vlakosimdb source's own frame: u, metres from the
 // nose (the texture columns, 10 pixels a metre), stretched to the real bus's
 // length. See docs/models/buses.md.
 
-import { ngon, type MeshBuilder } from "./meshBuilder.ts";
+import type { MeshBuilder } from "./meshBuilder.ts";
 import type { Arch, Paint } from "./busBody.ts";
 import { BusDraft, type Axle, type BusSpec, type DoorStyle, type PaneStyle } from "./busAssembly.ts";
 import { bentSlab, busPalette, endBadge, endLamp, endLettering, endShape, endSlab, mirror, sideSlab, wiper, type BusFrame } from "./busKit.ts";
@@ -585,97 +585,6 @@ export function mbO345g(): MeshBuilder {
 
 export function mbO345gLod(): MeshBuilder {
   return cityBusLod(o345Spec());
-}
-
-// --- the Solaris Urbino 15 -----------------------------------------------------------
-//
-// The three-axle Urbino: a low-floor box with a green skirt and roof band, a white
-// belt, light glazing between grey pillars, a big windscreen, the roof pods, and a
-// tandem of the drive axle and a trailing axle at the rear.
-
-function urbinoSpec(): CitySpec {
-  return {
-    livery: { body: "#f6f7f5", green: "#25a51a", band: "#1d2125", bumper: "#25a51a", pod: "#f0f1ef" },
-    nose: 0.0, tail: 14.0, length: 14.59,
-    bodies: [[0.0, 14.0]],
-    // 2.70 + 6.80 + 1.69 + 3.40 m (cs.wikipedia); the third axle trails on single tyres
-    axles: [{ at: 2.7, dual: false }, { at: 9.5, dual: true, drive: true }, { at: 11.19, dual: false }],
-    wheelRadius: 0.48, hw: 1.275, bottom: 0.27, belt: 1.05, eave: 2.72, roof: 2.85, tumble: 0.01, corner: 0.1,
-    front: { from: 1.0, rake: 0.14, cap: 0.1, low: 0.18, chamfer: [0.3, 0.12] },
-    rear: { from: 2.55, rake: 0.05, cap: 0.15, low: 0.5, chamfer: [0.2, 0.08] },
-    paint: [
-      { u0: -1, u1: 15, y0: 0.27, y1: 0.75, mat: "green" },
-      { u0: -1, u1: 15, y0: 2.6, y1: 2.7, mat: "green" },
-      // the black visor over the windscreen, into the roof
-      { u0: -1, u1: 0.12, y0: 2.6, y1: 3.0, mat: "band" },
-      { u0: -1, u1: 0.25, y0: 0.27, y1: 0.86, mat: "bumper" },
-    ],
-    pane: { glass: [1.14, 2.54], surround: [1.08, 2.6], inset: 0.05, surroundMat: "band", glassMat: "glassLight" },
-    pitch: 1.3,
-    door: { bottom: 0.3, top: 2.56, leafMat: "band", panes: [[0.42, 2.48]], leaves: 2 },
-    doors: [[0.2, 1.7], [5.2, 6.7], [11.7, 13.2]],
-    windows: [[0.2, 13.5]],
-    arch: { half: 0.58, side: 0.6, top: 1.02 },
-    tyres: { single: [0.98, 1.24], inner: [0.68, 0.94], outer: [0.97, 1.23] },
-    maxSteerDeg: 50,
-    detail: true,
-    details: (c) => {
-      const { x } = c;
-      // (photograph) one long wiper from the left and a short one on the right
-      const ws = windscreen(c, 1.24, 2.56, 1.18, [2.3, 2.52], [[-1.08, 1.45, 4], [1.02, 0.7, -8]]);
-      c.d.fit("front", c.nose, () => {
-        ws();
-        // the cat's-eye clusters: three round lamps each side, a plate between
-        for (const sd of [-1, 1]) {
-          endSlab(c.m(), "frame", c.frame, 1, sd * 0.97 - 0.22, sd * 0.97 + 0.22, 0.87, 1.0, 0.008);
-          for (const dz of [-0.13, 0, 0.13]) endLamp(c.m(), "lampHead", c.frame, 1, sd * 0.97 + dz, 0.935, 0.045, 0.016, undefined, 8);
-          // a chrome ring round each lens, the indicator at the cluster's outer end
-          for (const dz of [-0.13, 0, 0.13]) endLamp(c.m(), "chrome", c.frame, 1, sd * 0.97 + dz, 0.935, 0.018, 0.022, undefined, 6);
-          endSlab(c.m(), "lampAmber", c.frame, 1, Math.min(sd * 1.16, sd * 1.22), Math.max(sd * 1.16, sd * 1.22), 0.89, 0.98, 0.016);
-          // the fog lamps in the bumper
-          roundLamp(c, 1, "lampHead", sd * 0.92, 0.5, 0.04);
-        }
-        // (photograph) the Solaris badge in the middle, the name right, the plate's recess
-        endBadge(c.m(), c.frame, 1, 0, 0.95, 0.08, 0.018);
-        endShape(c.m(), "body", c.frame, 1, ngon(10, 0.05, 0, 0, 0.95), 0.024, 0.01);
-        lettering(c, 1, 0.55, 0.95, 1.1, 0.035, 0.012);
-        endSlab(c.m(), "band", c.frame, 1, -0.32, 0.32, 0.38, 0.58, 0.01);
-        endSlab(c.m(), "plate", c.frame, 1, -0.26, 0.26, 0.42, 0.54, 0.016);
-      });
-      c.d.glaze(-1, -1.12, 1.12, 1.25, 2.45);
-      c.d.fit("rear", c.tail, () => {
-        endSlab(c.m(), "glassDark", c.frame, -1, -1.12, 1.12, 1.25, 2.45, 0.02);
-        for (const sd of [-1, 1]) for (const y of [1.08, 2.58]) endLamp(c.m(), "lampRed", c.frame, -1, sd * 1.07, y, 0.06, 0.016, "frame", 8);
-        // (photograph) each lower cluster: a second red lamp and the reversing lamp
-        // under it, a reflector low at each corner
-        for (const sd of [-1, 1]) {
-          endLamp(c.m(), "lampRed", c.frame, -1, sd * 1.07, 0.93, 0.05, 0.016, "frame", 8);
-          endLamp(c.m(), "lampHead", c.frame, -1, sd * 0.93, 0.93, 0.035, 0.016, "frame", 8);
-        }
-        endSlab(c.m(), "band", c.frame, -1, -1.22, 1.22, 0.62, 0.86, 0.008);
-        endSlab(c.m(), "plate", c.frame, -1, -0.26, 0.26, 0.66, 0.78, 0.016);
-        endSlab(c.m(), "frame", c.frame, -1, -0.3, 0.3, 0.63, 0.81, 0.012);
-        lettering(c, -1, -0.95, -0.55, 1.12, 0.035, 0.012);
-        endSlab(c.m(), "rubber", c.frame, -1, -1.22, 1.22, 0.3, 0.36, 0.01);
-        reflectors(c, 0.5, 0.1);
-      });
-      // the engine stands in a tower in the rear left corner: no window there
-      c.d.cover(-1, x(13.5), x(12.4));
-      c.d.endPaint(-1, 0.62, 0.96, "band");
-      c.d.fit("engine tower", x(13.0), () => sideSlab(c.m(), "body", c.frame, -1, x(13.5), x(12.4), 1.06, 2.62, 0.03));
-      roofBox(c, "roof", x(5.0), x(2.6), -0.8, 0.8, 3.1, "pod", 2.82);
-      roofBox(c, "roof", x(13.6), x(12.4), -0.9, 0.9, 3.05, "pod", 2.82);
-      earMirrors(c, 2.7, 0.15);
-    },
-  };
-}
-
-export function solarisUrbino15(): MeshBuilder {
-  return cityBus(urbinoSpec());
-}
-
-export function solarisUrbino15Lod(): MeshBuilder {
-  return cityBusLod(urbinoSpec());
 }
 
 // --- Bus 1 -------------------------------------------------------------------------

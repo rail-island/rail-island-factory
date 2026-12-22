@@ -181,7 +181,18 @@ The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red
 
 ## solaris-urbino-15
 
-Not redrawn yet.
+`generator/solarisUrbino15.ts`; the third generation (2005 on) as PMDP Plzen No. 501. Front fitted at about
+330 px/m, the right side at 64 px/m (Chlumec), the tail at 125 px/m (Sosnowiec No. 309).
+
+- **Front**: the windscreen's foot at 0.99 m by the kerb, sweeping up over the lid to 1.20 m at the driver's side; a silver
+  strip with the name that widens into an almond cluster of round lamps at each corner; a dark rounded cap with the display
+  over the roof's edge; wipers parked like a roof; the red bumper rising to the corners.
+- **Side**: the driver's window carries the drop on; three axles (2.70, 9.50, 11.19 m), doors at 0.5, 5.73 and 12.31 m; the
+  louvred engine panel as tall as the windows in the left rear corner; red skirt, arches and cant rail.
+- **Tail**: one black glass from side to side with rounded top corners, a seam off its middle and lamp pairs in it; a white
+  lid with URBINO 15; the silver lamp strip across the foot.
+- **Differs**: Plzen's own tail was photographed only in an advertisement, so its red frame is Sosnowiec's; the lamps'
+  reflectors and the glass cover of the cluster are flat lenses.
 
 ## sor-cn12
 
@@ -207,7 +218,17 @@ Not redrawn yet.
 
 ## tedom-c12
 
-Not redrawn yet.
+`generator/tedomC12.ts`; DPMLJ Liberec No. 512, the C 12 G. Front from Nos. 612 and 512, tail head-on from Trebic
+(150 px/m) and No. 613.
+
+- **Front**: a white lid shaped like a smile in the graphite bumper, three separate round lenses climbing each corner of it;
+  the name with the blue sign; a tall windscreen with round upper corners under a dark cap; slit marker lamps.
+- **Side**: deep cream cant panels with joints over the window band, orange over green below; a long green hood with a white
+  one on it over the front half and a green cooler hood at the tail; the louvred engine tower, left rear.
+- **Tail**: a graphite panel narrowing downward with the display, a louvred door on the left and the window beside it; four
+  round lamps in a column at each corner and one high up; a flap with louvres; slanted red reflectors.
+- **Differs**: No. 512's tail shows only at its corner, so its green is carried across; no photograph of a C 12 D was found:
+  its short conditioner hood is inferred; advertisements are left out.
 
 ## van-hool-exquicity
 

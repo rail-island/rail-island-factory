@@ -1163,22 +1163,3 @@ function sorNsTail(c: CityCtx, s: WorldBusSpec): void {
   endSlab(m, "plate", f, -1, -0.26, 0.26, 0.83, 0.94, 0.02);
   endLettering(m, f, -1, -0.16, 0.16, 1.05, 0.06, 0.02, "frame");
 }
-
-/**
- * TEDOM C 12: the air conditioner's fairing over the front door (its own colour), on the C 12 G the CNG
- * bottles under one long fairing behind it to over the rear door (photographs), the CNG
- * label on the tail, gutters.
- */
-export const tedomC12 = (c: CityCtx, s: WorldBusSpec, o: { cng: boolean }): void => {
-  roofFairing(c, s, "air conditioning", 0.8, 2.7, 0.85, s.height + 0.2, 0.35, "cool");
-  if (o.cng) roofFairing(c, s, "gas tanks", 3.0, 9.9, 1.12, s.height + 0.35, 0.6, "pod");
-  gutters(c, s, s.eave - 0.14);
-  if (o.cng) {
-    c.d.fit("cng label", c.tail, () => {
-      const m = c.m();
-      const [zc, yc] = [0.6, 0.9];
-      endShape(m, "cngGreen", c.frame, -1, [[zc, yc - 0.1], [zc + 0.13, yc], [zc, yc + 0.1], [zc - 0.13, yc]], 0.016);
-      endLettering(m, c.frame, -1, zc - 0.07, zc + 0.07, yc - 0.018, 0.036, 0.022, "white");
-    });
-  }
-};

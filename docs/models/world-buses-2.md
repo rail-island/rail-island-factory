@@ -40,7 +40,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-solaris-urbino-12e` | Solaris Urbino 12 Electric | city | 12 x 2.55 x 2.9 | 2.7 / 8.6 | 3 | 2013 / 90 | 2,968 |
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 9,568 |
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.97 x 2.55 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | CN 2.3 / 8.8; BN 2.6 / 9.0 (12.3 m: rear +0.3) | CN 2; BN 3 | 2004 / 90 | about 7,700 |
-| `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | about 6,600 |
+| `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.37); 18.75 | 2.75 / 8.65; 2.75 / 7.9 / 15.1 | 3; 4 | 2017 / 95; 150 | 7,744 (NS 12 diesel) |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 12 x 2.55 x 3.08 | 2.65 / 8.7 | 2; 3 (LE City) | 2007 / 95 | 7,050 (LE) |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
@@ -188,16 +188,14 @@ Crossway LE's `version` (below).
 - **TEDOM C 12** (a player's request, confirmed 2026-12): TEDOM's low-floor city bus of
   2007-2012 (Czech Wikipedia's figures: 12.03 m, wheelbase 6.02 m, front overhang 2.61 m,
   3.35 m over the CNG fairing), the body 3.0 m high, three double doors (ahead of the front
-  axle, in the middle, behind the rear axle - the engine tower behind the last), the
-  windscreen nearly upright (`rake: 0.15`). `livery` (title "Livery") `liberec` ("DPMLJ
-  Liberec", default: cream, a green skirt under a yellow line, the nose dark grey under the
-  lamps, the gas tanks' fairing green and the conditioner's cream), `jablonec` ("DPMLJ
-  Jablonec": white all over) or `bratislava` ("DPB Bratislava": red, the gas tanks' fairing
-  white, coloured squares over the rear wheel and on the tail's side); `fuel` (title "Fuel")
-  `cng` (default, the C 12 G: the bottles under one long fairing from behind the conditioner
-  to over the rear door, 0.35 m over the roof, the CNG label on the tail) or `diesel` (the
-  C 12 D: the conditioner alone; 10.9 t against the C 12 G's 11.6 t, both 210 kW). Refined
-  (`detail`, `extras: tedomC12` in `worldBusRefined.ts`): the fairings, the label, gutters.
+  axle, in the middle, behind the rear axle; the engine tower in the left rear corner). Its
+  curved ends, sides and hoods are its own (`tedomC12.ts`, [recognisable-buses.md](recognisable-buses.md)). `livery` (title "Livery") `liberec` ("DPMLJ
+  Liberec", default: cream, orange over green below the windows, a graphite bumper round a white
+  lid, the gas tanks' hood green with a white upper step), `jablonec` ("DPMLJ Jablonec": white all
+  over) or `bratislava` ("DPB Bratislava": red, the hood's upper step white, coloured squares on
+  the sides); `fuel` (title "Fuel") `cng` (default, the C 12 G: the bottles under the two-stepped
+  hood over the front half, 0.35 m over the roof) or `diesel` (the C 12 D: a short conditioner's
+  hood alone; 10.9 t against the C 12 G's 11.6 t, both 210 kW).
 
 - `livery` (title "Livery"): two operators' colours, the default first, each value's title
   the operator's name, kept verbatim in every language (`text/verbatim.json`): Ribble /

@@ -3,7 +3,8 @@
 
 import type { CatalogFields, GameProperties, ProceduralDesign } from "./design.ts";
 import { KAROSA_LONG_PARAMS, KAROSA_SHORT_PARAMS, karosaLong, karosaLongLod, karosaShort, karosaShortLod } from "./karosa.ts";
-import { bus1, bus1Lod, karosaRenault12, karosaRenault12Lod, karosaRenault18, karosaRenault18Lod, mbCitaro, mbCitaroBlue, mbCitaroBlueLod, mbCitaroLod, mbO345g, mbO345gLod, solarisUrbino15, solarisUrbino15Lod } from "./cityBuses.ts";
+import { bus1, bus1Lod, karosaRenault12, karosaRenault12Lod, karosaRenault18, karosaRenault18Lod, mbCitaro, mbCitaroBlue, mbCitaroBlueLod, mbCitaroLod, mbO345g, mbO345gLod } from "./cityBuses.ts";
+import { solarisUrbino15, solarisUrbino15Lod } from "./solarisUrbino15.ts";
 
 /** The game-catalog fields of every bus. */
 export const BUS_CATALOG: CatalogFields = {
