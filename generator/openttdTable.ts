@@ -1019,6 +1019,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-sncf-cc40100": loco(ELRL, { presets: presets() }),
   "proc-vehicle-sncf-bb22200": loco(ELRL, { presets: presets(...each("livery", "enVoyage", "fret")) }),
   "proc-vehicle-sncf-cc7100": loco(ELRL, { presets: presets(...each("livery", "green")) }),
+  "proc-vehicle-cp-2500": loco(ELRL, { presets: presets(...each("livery", "original")) }),
   "proc-vehicle-sncf-bb9200": loco(ELRL, { presets: presets(...each("livery", "capitole")) }),
   "proc-vehicle-sncf-bb27000": loco(ELRL, { presets: presets() }),
   "proc-vehicle-sncf-bb67400": loco(RAIL, { presets: presets(...each("livery", "fret")) }),

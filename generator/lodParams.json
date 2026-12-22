@@ -833,6 +833,9 @@
     "cars",
     "livery"
   ],
+  "proc-vehicle-cp-2500": [
+    "livery"
+  ],
   "proc-vehicle-cp-3500": [
     "unit",
     "cars"
