@@ -76,7 +76,9 @@ describe("the world trams", () => {
         const [z0, z1] = span(ts, 2);
         // the open cars' running boards, an open top deck's floor reach a little further
         // (a cab's rear-view mirrors or camera arms stand out at each side)
-        expect(z1 - z0).toBeLessThanOrEqual(s.width + (s.open ? 0.5 : s.deck === "open" ? 0.12 : 0.06) + (s.nose?.mirrors || (s.faces && JSON.stringify(m.sourceTree(t.id, t.id)).includes("mirrors")) ? 0.66 : 0));
+        // (the Porto Eurotram's round camera fairings: about 0.1 m a side, read off its photographs)
+        const camera = JSON.stringify(m.sourceTree(t.id, t.id)).includes("camera pods");
+        expect(z1 - z0).toBeLessThanOrEqual(s.width + (s.open ? 0.5 : s.deck === "open" ? 0.12 : 0.06) + (s.nose?.mirrors || (s.faces && JSON.stringify(m.sourceTree(t.id, t.id)).includes("mirrors")) ? 0.66 : 0) + (camera ? 0.17 : 0));
         // the collector: raised to the trolley wire, its own lowering clip; none on the battery, ground-power and hydrogen cars
         const clips = (json as { animations?: Array<{ name: string }> }).animations?.map((a) => a.name) ?? [];
         const top = span(ts, 1)[1];
@@ -140,7 +142,7 @@ describe("the world trams", () => {
       // yellow beside the windscreen, between the belt and the cornice, on both sides
       for (const sd of [1, -1])
         expect(ts.some((f) => f.material === "body" && f.p.every((q) => e * q[0]! > L / 2 - 1.4 && sd * q[2]! > 0.9 && q[1]! > 1.5 && q[1]! < 2.6)), `${e} ${sd}`).toBe(true);
-      // the lit text stands ahead of its display pane (rearNormal: not sunk behind it at the rear)
+      // the lit text stands ahead of its display pane, at the rear too
       const front = (mat: string) => Math.max(...ts.filter((f) => f.material === mat).flatMap((f) => f.p.map((q) => e * q[0]!)));
       expect(front("ledGreen"), String(e)).toBeGreaterThan(L / 2 - 2.2);
       const mid = (mat: string) => { const q = ts.filter((f) => f.material === mat && e * f.p[0]![0]! > 0).flatMap((f) => f.p); return q.reduce((a, b) => a + e * b[0]! + b[1]! * 0.65, 0) / q.length; };

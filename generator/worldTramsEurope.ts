@@ -16,6 +16,7 @@ import { baselCombinoSpec } from "./tramCombinoBasel.ts";
 import { viennaUlfCarSpec } from "./tramUlfVienna.ts";
 import { cobraSpec } from "./tramCobra.ts";
 import { eurotramSpec } from "./tramEurotram.ts";
+import { portoEurotramSpec } from "./tramPortoEurotram.ts";
 import { forCitySpec } from "./tramSkoda15t.ts";
 import { k2Spec, type K2Livery } from "./tatraK2.ts";
 import { balloonFarSpec, balloonSpec } from "./blackpoolBalloon.ts";
@@ -904,60 +905,7 @@ export function skoda16tSpec(): WorldTramSpec {
 }
 
 export function strasbourgEurotramSpec(): WorldTramSpec { return eurotramSpec(); }
-
-/**
- * The Porto Eurotram's nose, measured on the side-on photograph (12.2 px/m): a
- * silver bumper, then one straight rake of 2.4 m from the lamps to the roof.
- */
-const PORTO_NOSE: EndShape = {
-  plan: [[0, 0.7], [0.08, 0.82], [0.2, 0.9], [0.45, 0.96], [0.8, 0.985], [1.6, 1]],
-  // the same corner, 0.11 in, opening out to the full width over the rake (many stations: the side fields lie on it)
-  upper: [[0, 0.59], [0.08, 0.71], [0.2, 0.79], [0.45, 0.85], [0.8, 0.875], [1.1, 0.895], [1.4, 0.92], [1.7, 0.945], [1.92, 0.96], [2.25, 0.985], [2.45, 1]],
-  // with a station where the rake crosses each paint edge (1.12, 2.62 m and the eave)
-  top: [[0, -0.07], [0.18, -0.05], [0.25, 0.022], [0.4, 0.15], [0.8, 0.42], [1.32, 0.68], [1.6, 0.79], [1.92, 0.8948], [2.2, 0.96], [2.45, 1]],
-  apron: [[0, 0.34], [0.25, -1]],
-};
-
-export function portoEurotramSpec(): WorldTramSpec {
-  // cab modules and short modules on the bogies, three long modules hung between them (35 m)
-  const sections = [2.7, 7.56, 2.26, 7.56, 2.26, 7.56, 2.7];
-  const l = lay(sections, 0.4);
-  return lowFloor({
-    sections, width: 2.65, height: 3.35, front: "bulb",
-    // a single-leaf door at each end of the long modules
-    doors: [1, 3, 5].flatMap((i) => secDoors(l, 1.3, [i, 0.35], [i, 5.91])),
-    trucks: bogies(1.7, l.at(0, 1.5), l.mid(2), l.mid(4), l.at(6, 1.2)),
-    collector: arm(l.mid(1)),
-    pitch: 1.5,
-    // Metro do Porto: silver skirt, yellow belt and cornice round a black window band, grey roof
-    colors: { ledGreen: "#8fe04a", skirt: "#a6a9ac", body: "#f5c40c", ribbon: "#24282c", frame: "#363b40", dash: "#4b4f54", roof: "#868a8e", bellows: "#3c3f43" },
-    paint: [[0.87, "skirt"], [1.2, "body"], [2.66, "ribbon"], [3.6, "body"]],
-    over: {
-      skirted: true,
-      windows: [1.24, 2.62], screen: [1.12, 2.62], sign: 0,
-      doorSill: 0.28, doorTop: 2.65, doorPaint: "bands", doorLeaves: 1, doorLight: 1.26,
-      frontShape: PORTO_NOSE,
-      cabPaint: [[0.87, "skirt"], [1.12, "dash"], [3.6, "roof"]],
-      nose: {
-        rearNormal: true,
-        heads: [[1.0, 0.86, 0.07], [1.0, 0.68, 0.05]], tails: [[0.66, 0.84, 0.05]], housing: "dash",
-        panes: [{ y: [2.76, 2.96], z: [-0.62, 0.62], mat: "display" }], screenBand: true, pillarPaint: "dash",
-        display: 0, route: "E", ledPaint: "ledGreen",
-        wipers: [0.35], wiperLength: 0.8, number: ["MP 026", 0.62, 2.35, 0.1, "body"],
-        sides: [
-          // the yellow: the belt, up the windscreen's edge, into the cornice
-          { mat: "body", lo: [[0.3, 0.9], [0.5, 0.87], [2.6, 0.87]], hi: [[0.3, 0.98], [0.42, 1.28], [0.8, 1.88], [1.25, 2.4], [1.6, 2.72], [2.0, 2.98], [2.35, 3.09], [2.6, 3.09]] },
-          // the grey pillar at the joint
-          { mat: "dash", lo: [[2.12, 1.2], [2.6, 1.2]], hi: [[2.12, 2.66], [2.6, 2.66]] },
-          // the raked side window
-          { mat: "glass", lo: [[0.72, 1.22], [2.14, 1.22]], hi: [[0.72, 1.24], [0.95, 1.62], [1.3, 2.1], [1.6, 2.4], [1.85, 2.58], [2.14, 2.64]] },
-          // the bogie's vents in the skirt
-          ...[0.95, 1.5, 2.05].map((d) => ({ mat: "dash", lo: [[d - 0.08, 0.57], [d - 0.05, 0.47], [d, 0.42], [d + 0.05, 0.47], [d + 0.08, 0.57]] as const, hi: [[d - 0.08, 0.59], [d - 0.05, 0.69], [d, 0.74], [d + 0.05, 0.69], [d + 0.08, 0.59]] as const })),
-        ],
-      },
-    },
-  });
-}
+export { portoEurotramSpec };
 
 export const MONTPELLIER_PARAMS: readonly ParamSpec[] = [liveryParam(["line1", "Swallows"], ["line2", "Flowers"])];
 
