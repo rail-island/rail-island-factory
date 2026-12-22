@@ -24,6 +24,7 @@ import { SY_WORLD, syLodSpec, sySpec } from "./cnSy.ts";
 import { JS_WORLD, jsLodSpec, jsSpec } from "./cnJs.ts";
 import { RENFE242F_WORLD, renfe242fLodSpec, renfe242fSpec } from "./es242f.ts";
 import { SNCF241P_WORLD, sncf241pLodSpec, sncf241pSpec } from "./fr241p.ts";
+import { GWR_CASTLE_WORLD, gwrCastleLodSpec, gwrCastleSpec } from "./gwrCastle.ts";
 import { SNCF141R_WORLD, sncf141rLodSpec, sncf141rSpec } from "./fr141r.ts";
 
 /** A design: its engine and, by livery, the paint and number. */
@@ -50,7 +51,7 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
     liveries: { garterBlue: { title: "Garter blue", palette: { paint: "#1d3f80", wheel: "#a51a1f", frame: "#a51a1f", smokebox: "#1c1d22" }, number: "4468 MALLARD" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60022" } } },
   "proc-vehicle-lner-a3": { base: { ...UK, title: "LNER A3", lead: 2, coupled: 3, trail: 1, leadD: 0.97, coupledD: 2.03, trailD: 1.12, boilerR: 0.85, deflectors: "witte", domes: 1, palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, tender: { length: 8.0, axles: 4, d: 1.0 }, number: "4472" },
     liveries: { appleGreen: { title: "Apple green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60103" } } },
-  "proc-vehicle-gwr-castle": { base: { ...UK, title: "GWR Castle", lead: 2, coupled: 3, trail: 0, leadD: 0.96, coupledD: 2.04, trailD: 0, boilerR: 0.84, deflectors: "none", domes: 1, belpaire: true, palette: { paint: "#235a33", wheel: "#235a33", frame: "#1d1e20", smokebox: "#1c1d22" }, tender: { length: 7.6, axles: 3, d: 1.23 }, number: "4073 CAERPHILLY CASTLE" } },
+  "proc-vehicle-gwr-castle": GWR_CASTLE_WORLD,
   "proc-vehicle-lms-black-five": { base: { ...UK, title: "LMS Black Five", lead: 2, coupled: 3, trail: 0, leadD: 0.91, coupledD: 1.83, trailD: 0, boilerR: 0.84, deflectors: "none", domes: 1, belpaire: true, palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#1d1e20", smokebox: "#1c1d22" }, tender: { length: 7.8, axles: 3, d: 1.07 }, number: "45407" } },
   "proc-vehicle-br-9f": { base: { ...UK, title: "BR 9F", lead: 1, coupled: 5, trail: 0, leadD: 1.0, coupledD: 1.52, trailD: 0, boilerR: 0.88, deflectors: "wagner", domes: 1, belpaire: true, palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#a51a1f", smokebox: "#1c1d22" }, tender: { length: 8.4, axles: 3, d: 1.0 }, number: "92203" },
     liveries: { brBlack: { title: "BR black", palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#a51a1f", smokebox: "#1c1d22" }, number: "92203" }, eveningStar: { title: "Evening Star", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "92220 EVENING STAR" } } },
@@ -115,8 +116,10 @@ export function lnerA4(v?: ParamValues): MeshBuilder { return buildLoco(worldSte
 export function lnerA4Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lner-a4", v)); }
 export function lnerA3(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lner-a3", v)); }
 export function lnerA3Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lner-a3", v)); }
-export function gwrCastle(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-gwr-castle", v)); }
-export function gwrCastleLod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-gwr-castle", v)); }
+// the GWR Castle is drawn from its own spec (gwrCastle.ts)
+const gwrCastleUnit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-gwr-castle"]!, v).unit!;
+export function gwrCastle(v?: ParamValues): MeshBuilder { return buildLoco(gwrCastleSpec(gwrCastleUnit(v))); }
+export function gwrCastleLod(v?: ParamValues): MeshBuilder { return steamLocoLod(gwrCastleLodSpec(gwrCastleUnit(v))); }
 export function lmsBlackFive(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lms-black-five", v)); }
 export function lmsBlackFiveLod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lms-black-five", v)); }
 export function br9f(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-br-9f", v)); }
