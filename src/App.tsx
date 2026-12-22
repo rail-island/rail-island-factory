@@ -487,6 +487,9 @@ export function App() {
           OpenTTD NewGRF vehicles
         </Link>
         <span aria-hidden="true">&middot;</span>
+        {/* the generated review page (docs/models/cabs.md): only a built export has it */}
+        <a href="/cabs/">Vehicle cabs</a>
+        <span aria-hidden="true">&middot;</span>
         <a href={HOME_URL} target="_blank" rel="noopener">
           www.railisland.com
         </a>
