@@ -73,6 +73,15 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-liaz-677": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked windscreen under a capped roof, mesh cheeks, tail glazed round its corners)." },
   ],
+  "proc-vehicle-mb-citaro": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (W-footed windscreen, drawn-out lamps, dropped driver's window, Arriva cream and aquamarine)." },
+  ],
+  "proc-vehicle-mb-citaro-blue": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (W-footed windscreen, drawn-out lamps, dropped driver's window, dark blue with a long roof cover)." },
+  ],
+  "proc-vehicle-mb-o345-g": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (wrapped one-piece windscreen, bumper with a hanging panel, sliding windows, yellow and red)." },
+  ],
   "proc-vehicle-neoplan-skyliner": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked upper windscreen, diagonal side ribbons)." },
   ],

@@ -12,6 +12,7 @@ import { bentSlab, busPalette, endBadge, endLamp, endLettering, endShape, endSla
 import type { Vec3 } from "./meshCore.ts";
 import { citybusSpec } from "./citybus.ts";
 import { block } from "./vehicleParts.ts";
+import { CITARO, CITARO_JOIN, CITARO_LIVERY, citaroDetails, LINE, O345, O345_JOIN, O345_LIVERY, o345Details, type CitaroLivery } from "./mercedesCity.ts";
 
 /** What a fitting callback gets: the draft, the source-to-factory mapping and the body's measures. */
 export interface CityCtx {
@@ -284,85 +285,44 @@ export function karosaRenault18Lod(): MeshBuilder {
 
 // --- the Mercedes-Benz Citaro (O 530) -----------------------------------------------
 //
-// The first-generation Citaro: an upright box with a curved roof edge, a black
-// band of bonded glazing, the destination display in a black panel over the
-// windscreen, headlamps in the bumper's corners, "rabbit ear" mirrors, the roof
-// air-conditioning pod and the engine's air intake tower at the rear left.
+// The first-generation Citaro; its ends, glazing, paint and roof are mercedesCity.ts's.
 
-function citaroSpec(livery: "teal" | "blue"): CitySpec {
-  const colours = livery === "teal"
-    ? { body: "#f4f4f1", skirt: "#00a39b", band: "#1d2023", bumper: "#e9eae8", pod: "#e9eae8" }
-    : { body: "#123a7a", skirt: "#0d2b5c", band: "#11161d", bumper: "#0d2b5c", pod: "#1a4386" };
+function citaroSpec(livery: CitaroLivery): CitySpec {
+  const C = CITARO;
+  // source u of a distance behind the nose
+  const u = (at: number): number => 0.1 + (at * 11.7) / 11.95;
   return {
-    livery: colours,
+    livery: CITARO_LIVERY[livery],
     nose: 0.1, tail: 11.8, length: 11.95,
     bodies: [[0.1, 11.8]],
     // 5.845 m wheelbase, 2.869 m without the roof pod (pl.wikipedia); the overhang from the texture
     axles: [{ at: 2.75, dual: false }, { at: 8.595, dual: true, drive: true }],
-    wheelRadius: 0.48, hw: 1.27, bottom: 0.27, belt: 1.0, eave: 2.74, roof: 2.869, tumble: 0.01, corner: 0.12,
-    // (photographs) the front corners curve round wide, 0.42 m along the side and 0.26 m across
-    front: { from: 1.0, rake: 0.1, cap: 0.12, low: 0.18, chamfer: [0.42, 0.26] },
-    rear: { from: 2.6, rake: 0.05, cap: 0.15, low: 0.5, chamfer: [0.2, 0.08] },
+    wheelRadius: 0.48, hw: 1.27, bottom: C.floor, belt: 0.95, eave: C.eave, roof: C.crown, tumble: 0.01, corner: 0.12,
+    // the distant model's ends
+    front: { from: 1.05, rake: 0.14, cap: 0.2, low: 0.05, chamfer: [0.35, 0.24] },
+    rear: { from: 1.62, rake: 0.09, cap: 0.2, low: 0.05, chamfer: [0.2, 0.2] },
+    cut: CITARO_JOIN,
     paint: [
-      { u0: 0, u1: 12, y0: 0.27, y1: 0.62, mat: "skirt" },
-      // the glazing band ends 0.2 m short of the tail: the rear is the body colour (native rear)
-      { u0: 0, u1: 11.6, y0: 1.02, y1: 2.68, mat: "band" },
-      { u0: 0, u1: 0.4, y0: 0.27, y1: 0.8, mat: "bumper" },
+      { u0: -1, u1: u(10.9), y0: C.sill, y1: C.band, mat: "band" },
+      { u0: -1, u1: 13, y0: C.floor, y1: C.bumper, mat: "skirt" },
+      ...(livery === "teal" ? [
+        { u0: u(4.5), u1: 13, y0: C.bumper, y1: 1.0, mat: "skirt" },
+        { u0: u(10.2), u1: 13, y0: 1.0, y1: C.sill, mat: "skirt" },
+        { u0: u(10.9), u1: 13, y0: C.sill, y1: 1.72, mat: "skirt" },
+        { u0: -1, u1: 13, y0: LINE[0], y1: LINE[1], mat: "stripe" },
+      ] : []),
     ],
-    pane: { glass: [1.06, 2.62], inset: 0.02, glassMat: "glassDark" },
+    pane: { glass: [1.345, 2.39] },
     pitch: 1.4,
-    door: { bottom: 0.3, top: 2.62, leafMat: "frame", panes: [[0.4, 2.54]], leafWidth: 0.66 },
+    door: { bottom: 0.3, top: 2.4, leafMat: "band", panes: [[0.4, 2.33]], leaves: 2 },
     doors: [[0.75, 2.1], [6.4, 7.75]],
-    windows: [[0.7, 11.2]],
+    windows: [],
     arch: { half: 0.6, side: 0.6, top: 1.04 },
     tyres: { single: [0.96, 1.22], inner: [0.66, 0.92], outer: [0.95, 1.21] },
     maxSteerDeg: 50,
     detail: true,
-    details: (c) => {
-      const { x } = c;
-      const ws = windscreen(c, 1.12, 2.42, 1.14, null, [[-1.02, 1.0, 6], [0.06, 1.0, 6]]);
-      c.d.fit("front", c.nose, () => {
-        // the black panel over the windscreen holds the destination display
-        endSlab(c.m(), "band", c.frame, 1, -1.2, 1.2, 2.46, 2.72, 0.006);
-        endSlab(c.m(), "signText", c.frame, 1, -0.8, 0.8, 2.52, 2.66, 0.014);
-        ws();
-        cornerLamps(c, 0.52, 0.7, 0.36, 0.06);
-        // (photograph) each cluster's two round lenses behind its glass
-        for (const sd of [-1, 1]) for (const dz of [0.1, 0.22]) roundLamp(c, 1, "lampHead", sd * (c.hw - 0.06 - dz), 0.61, 0.05, 0.024);
-        endSlab(c.m(), "grille", c.frame, 1, -0.5, 0.5, 0.82, 1.02, 0.012);
-        // the three-pointed star on the grille, the model's name on the right
-        endBadge(c.m(), c.frame, 1, 0, 0.92, 0.085, 0.02, true);
-        lettering(c, 1, 0.62, 0.92, 0.8, 0.03, 0.012);
-        endSlab(c.m(), "plate", c.frame, 1, -0.26, 0.26, 0.39, 0.51, 0.016);
-        // the bumper's black foot, the tow eye's cover
-        endSlab(c.m(), "band", c.frame, 1, -1.2, 1.2, 0.28, 0.34, 0.01);
-        endSlab(c.m(), "frame", c.frame, 1, 0.45, 0.6, 0.4, 0.48, 0.018);
-      });
-      c.d.glaze(-1, -1.0, 1.0, 1.9, 2.48);
-      c.d.fit("rear", c.tail, () => {
-        endSlab(c.m(), "glassDark", c.frame, -1, -1.0, 1.0, 1.9, 2.48, 0.02);
-        for (let i = 0; i < 6; i++) endSlab(c.m(), "grille", c.frame, -1, -0.9, 0.9, 1.0 + i * 0.12, 1.06 + i * 0.12, 0.012);
-        tailLamps(c, 0.62, 0.04);
-        // (photograph) the name and the star under the rear window, the flap's seam and
-        // latches, the plate lamp, the bumper's black foot and its reflectors
-        lettering(c, -1, -0.85, -0.45, 1.8, 0.04, 0.012);
-        endBadge(c.m(), c.frame, -1, 0.75, 1.82, 0.05, 0.014, true);
-        for (const [z0, z1, y0, y1] of [[-0.95, 0.95, 0.56, 0.58], [-0.95, -0.93, 0.56, 0.94], [0.93, 0.95, 0.56, 0.94]] as const) endSlab(c.m(), "frame", c.frame, -1, z0, z1, y0, y1, 0.006);
-        for (const sd of [-1, 1]) endSlab(c.m(), "chrome", c.frame, -1, sd * 0.55 - 0.07, sd * 0.55 + 0.07, 0.86, 0.9, 0.016);
-        endSlab(c.m(), "plate", c.frame, -1, -0.26, 0.26, 0.4, 0.52, 0.016);
-        endSlab(c.m(), "chrome", c.frame, -1, -0.1, 0.1, 0.53, 0.55, 0.02);
-        endSlab(c.m(), "band", c.frame, -1, -1.2, 1.2, 0.28, 0.34, 0.01);
-        reflectors(c, 0.44, 0.1);
-      });
-      // the air-conditioning pod and the engine's intake tower at the rear left
-      roofBox(c, "roof", x(5.6), x(2.6), -0.85, 0.85, 3.1, "pod", 2.84);
-      c.d.roofItem(x(11.75), x(10.85), -1.25, -0.72, 2.6, 3.2, "body");
-      c.d.fit("intake tower", x(11.4), () => {
-        block(c.m(), "body", x(11.75), x(10.85), 2.6, 3.2, -1.25, -0.72);
-        for (let i = 0; i < 4; i++) block(c.m(), "grille", x(11.65), x(10.95), 2.7 + i * 0.12, 2.76 + i * 0.12, -1.265, -1.24);
-      });
-      earMirrors(c, 2.74, 0.2);
-    },
+    displays: false,
+    details: (c) => citaroDetails(c, livery),
   };
 }
 
@@ -384,88 +344,44 @@ export function mbCitaroBlueLod(): MeshBuilder {
 
 // --- the Mercedes-Benz O 345 G -------------------------------------------------------
 //
-// The articulated O 345: a white high-floor body with black-framed windows, a dark
-// rubbing strip, a flat front with a two-piece windscreen under a black
-// destination panel, rectangular headlamps low in the corners; the engine at the
-// rear of the trailer section.
+// The articulated Conecto of 2002; its ends, glazing, paint and roof are mercedesCity.ts's.
 
 function o345Spec(): CitySpec {
+  const O = O345;
+  const u = (at: number): number => 0.2 + (at * 17.6) / 17.94;
   return {
-    livery: { body: "#f4f4f1", rub: "#3c3c3c", bumper: "#8a8d91", band: "#1d2023", pod: "#e7e8e6" },
+    livery: O345_LIVERY,
     nose: 0.2, tail: 17.8, length: 17.94,
     bodies: [[0.2, 9.75], [11.25, 17.8]],
     // 5.725 m to the middle axle, 2.994 m high (pl.wikipedia); the rest from the texture
     axles: [{ at: 2.69, dual: false }, { at: 8.415, dual: true }, { at: 14.83, dual: true, drive: true }],
-    wheelRadius: 0.5, hw: 1.25, bottom: 0.32, belt: 1.5, eave: 2.86, roof: 2.994, tumble: 0.03, corner: 0.12,
-    front: { from: 1.3, rake: 0.1, cap: 0.15, low: 0.2, chamfer: [0.3, 0.1] },
-    rear: { from: 2.6, rake: 0.06, cap: 0.15, low: 0.4, chamfer: [0.25, 0.1] },
+    wheelRadius: 0.5, hw: 1.25, bottom: O.floor, belt: 1.18, eave: O.eave, roof: O.crown, tumble: 0.03, corner: 0.12,
+    // the distant model's ends
+    front: { from: 1.3, rake: 0.12, cap: 0.2, low: 0.05, chamfer: [0.35, 0.3] },
+    rear: { from: 1.8, rake: 0.09, cap: 0.2, low: 0.05, chamfer: [0.18, 0.18] },
+    cut: O345_JOIN,
     paint: [
-      { u0: 0, u1: 18, y0: 0.76, y1: 0.84, mat: "rub" },
-      // the black band under the windscreen, the grey bumpers
-      { u0: 0, u1: 0.35, y0: 1.3, y1: 1.46, mat: "band" },
-      { u0: 0, u1: 0.45, y0: 0.32, y1: 0.62, mat: "bumper" },
-      { u0: 17.6, u1: 18, y0: 0.32, y1: 0.62, mat: "bumper" },
+      { u0: -1, u1: u(16.78), y0: O.sill, y1: O.band, mat: "band" },
+      { u0: u(16.78), u1: 19, y0: 2.2, y1: O.band, mat: "band" },
+      { u0: -1, u1: 19, y0: O.edge[0], y1: O.edge[1], mat: "skirt" },
+      { u0: -1, u1: 19, y0: O.floor, y1: O.bumper, mat: "skirt" },
+      { u0: -1, u1: 19, y0: 0.78, y1: 0.83, mat: "rub" },
     ],
-    pane: { glass: [1.62, 2.66], surround: [1.56, 2.72], inset: 0.05 },
+    pane: { glass: [1.655, 2.655] },
     pitch: 1.7,
-    door: { bottom: 0.36, top: 2.66, leafMat: "frame", panes: [[1.1, 2.58], [0.45, 1.02]], leaves: 2 },
-    // 2-2-2-2 (pl.wikipedia, the photographs); the texture leaves out the last
-    // double doors 1.25 m wide (pl.wikipedia), with their frames 1.3 m
-    doors: [[0.75, 2.05], [5.25, 6.55], [11.55, 12.85], [15.85, 17.15]],
-    windows: [[0.6, 9.6], [11.4, 17.2]],
+    door: { bottom: 0.36, top: 2.62, leafMat: "band", panes: [[0.48, 2.54]], leaves: 2 },
+    // 2-2-2-2 (pl.wikipedia, the photographs); the texture leaves out the last;
+    // double doors 1.25 m wide (pl.wikipedia), with their frames 1.3 m, the last with a window behind it
+    doors: [[0.75, 2.05], [5.25, 6.55], [11.55, 12.85], [u(15.6), u(16.92)]],
+    windows: [],
     arch: { half: 0.62, side: 0.66, top: 1.1 },
     tyres: { single: [0.95, 1.21], inner: [0.62, 0.9], outer: [0.93, 1.21] },
     bellows: { profile: [[-1.18, 0.45], [1.18, 0.45], [1.18, 2.66], [1.05, 2.86], [0, 2.92], [-1.05, 2.86], [-1.18, 2.66]], folds: 8, depth: 0.05 },
     maxSteerDeg: 50,
     detail: true,
+    displays: false,
     maxBendDeg: 50,
-    details: (c) => {
-      const { x } = c;
-      const ws = windscreen(c, 1.5, 2.74, 1.15, [2.42, 2.68], [[-1.05, 1.1, 5], [0.0, 1.05, 5]]);
-      c.d.fit("front", c.nose, () => {
-        // (photographs) one windscreen over the black band, the display behind its top
-        ws();
-        for (const sd of [-1, 1]) {
-          endSlab(c.m(), "frame", c.frame, 1, sd * 0.93 - 0.22, sd * 0.93 + 0.22, 0.76, 0.92, 0.008);
-          for (const dz of [-0.1, 0.1]) endLamp(c.m(), "lampHead", c.frame, 1, sd * 0.93 + dz, 0.84, 0.06, 0.016, undefined, 10);
-          endLamp(c.m(), "lampHead", c.frame, 1, sd * 0.93, 0.47, 0.045, 0.016, "frame", 8);
-          // the indicator outside each cluster
-          endSlab(c.m(), "lampAmber", c.frame, 1, Math.min(sd * 1.17, sd * 1.23), Math.max(sd * 1.17, sd * 1.23), 0.77, 0.91, 0.016);
-        }
-        // (photographs) the big star between the clusters, the model plate on the right,
-        // louvres in the white panel under the band, the bumper's rubber strip and tow eye
-        endBadge(c.m(), c.frame, 1, 0, 1.0, 0.12, 0.02, true);
-        lettering(c, 1, 0.5, 0.88, 1.0, 0.035, 0.012);
-        for (let i = 0; i < 3; i++) endSlab(c.m(), "grille", c.frame, 1, -0.55, 0.55, 1.16 + i * 0.045, 1.185 + i * 0.045, 0.012);
-        endSlab(c.m(), "rubber", c.frame, 1, -1.22, 1.22, 0.6, 0.63, 0.012);
-        endSlab(c.m(), "frame", c.frame, 1, 0.42, 0.58, 0.4, 0.48, 0.018);
-        endSlab(c.m(), "plate", c.frame, 1, -0.26, 0.26, 0.45, 0.57, 0.016);
-      });
-      c.d.glaze(-1, -1.0, 1.0, 1.65, 2.64);
-      c.d.fit("rear", c.tail, () => {
-        endSlab(c.m(), "frame", c.frame, -1, -1.05, 1.05, 1.6, 2.7, 0.01);
-        endSlab(c.m(), "glass", c.frame, -1, -1.0, 1.0, 1.65, 2.64, 0.02);
-        tailLamps(c, 0.66, 0.05);
-        for (let i = 0; i < 5; i++) endSlab(c.m(), "grille", c.frame, -1, -0.8, 0.8, 0.95 + i * 0.1, 1.0 + i * 0.1, 0.012);
-        // the engine flap's seam and latches, the star over it, the plate lamp, the
-        // bumper's rubber strip, a tow eye and the reflectors
-        for (const [z0, z1, y0, y1] of [[-0.9, 0.9, 1.48, 1.5], [-0.9, -0.88, 0.64, 1.5], [0.88, 0.9, 0.64, 1.5]] as const) endSlab(c.m(), "frame", c.frame, -1, z0, z1, y0, y1, 0.006);
-        endBadge(c.m(), c.frame, -1, 0, 1.53 - 0.1, 0.05, 0.016, true);
-        for (const sd of [-1, 1]) endSlab(c.m(), "chrome", c.frame, -1, sd * 0.5 - 0.07, sd * 0.5 + 0.07, 0.88, 0.91, 0.016);
-        endSlab(c.m(), "plate", c.frame, -1, -0.26, 0.26, 0.7, 0.82, 0.016);
-        endSlab(c.m(), "chrome", c.frame, -1, -0.1, 0.1, 0.83, 0.85, 0.018);
-        endSlab(c.m(), "rubber", c.frame, -1, -1.22, 1.22, 0.58, 0.61, 0.012);
-        endSlab(c.m(), "frame", c.frame, -1, -0.62, -0.46, 0.4, 0.48, 0.018);
-        reflectors(c, 0.45, 0.12);
-      });
-      // the engine's side grille, at the rear on the right
-      c.d.fit("engine grille", x(17.3), () => {
-        for (let i = 0; i < 4; i++) sideSlab(c.m(), "grille", c.frame, 1, x(17.6), x(17.25), 0.95 + i * 0.12, 1.02 + i * 0.12, 0.012);
-      });
-      roofBox(c, "roof", x(3.6), x(2.2), -0.6, 0.6, 3.16, "pod", 2.95);
-      for (const [u0, u1] of [[6.0, 6.7], [12.5, 13.2]] as const) roofBox(c, "roof hatches", x(u1), x(u0), -0.4, 0.4, 3.04, "pod", 2.95);
-      armMirrors(c, 2.45);
-    },
+    details: o345Details,
   };
 }
 

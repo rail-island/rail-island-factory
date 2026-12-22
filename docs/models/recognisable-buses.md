@@ -166,11 +166,27 @@ on the rear window, a white plate.
 
 ## mb-citaro
 
-Not redrawn yet.
+The first generation (1997-2006), in Arriva's cream and aquamarine at Groningen; `generator/mercedesCity.ts`.
+
+- **Front** (407 px/m, Arriva 531): a black mask from the display (to 2.77 m) to a foot that dips under each wiper
+  (0.99 m) and rises between; clear lamps drawn out to a point (0.55-0.72 m, inward to 0.70 m); a star of 0.27 m on
+  pressed grooves; lid edges running from the screen's corners to 0.6 m at the bumper; square fog lamps.
+- **Side**: a flush black glass band, 1.30-2.70 m; the driver's window drops to 0.98 m and climbs back aslant 0.9-1.2 m
+  from the nose; the band's lower rear corner is cut aslant on the road side; doors at 0.66 and 6.4 m; the big
+  slatted engine grille behind the rear wheel on the kerb side.
+- **Tail** (371 px/m, Riga 72691): one black window 1.65-2.77 m between narrow posts, CITARO and Mercedes-Benz in its foot;
+  five-sided lamps on the corners (1.04-1.40 m), amber over red; a red fog lamp left, a reversing lamp right.
+- **Differs**: lettering is plain; the fleet's own number plates are blank; the aquamarine on the door side is taken from
+  the other side (no photograph); the glass is opaque.
 
 ## mb-citaro-blue
 
-Not redrawn yet.
+The same first-generation body as `mb-citaro` in SuedbadenBus's dark blue.
+
+- **Front**: SBG in white with a red and a yellow stroke over the star, no yellow line, a white plate, large grey mirror heads.
+- **Side**: blue all over under the black glass band; the photographed bus's advertising is left out.
+- **Tail**: blue to the roof; no photograph of an SBG Citaro's tail was found, the shape is Riga's and Transdev's.
+- **Roof**: a long cover with sloping ends, 1.7-5.4 m from the nose and to 3.1 m, where `mb-citaro` has low hatches.
 
 ## mb-o305
 
@@ -178,7 +194,18 @@ Not redrawn yet.
 
 ## mb-o345-g
 
-Not redrawn yet.
+The articulated Conecto of 2002 in MPK Lodz's yellow and red; `generator/mercedesCity.ts`.
+
+- **Front** (357 px/m, Bialystok 660): one windscreen wrapped round both corners to 2.88 m, its upper corners rounded, the
+  display behind the glass, a ledge at 1.26 m over a black foot; the yellow panel hangs into the red bumper between
+  three-lens lamps (0.65-0.80 m); round fog lamps; the star at 0.89 m; CONECTO on a black plate.
+- **Side**: separate round-cornered windows (1.66-2.66 m), sliders over a bar at 2.27 m; the driver's window drops in one
+  slope from 1.60 to 1.26 m; a dark rub strip at 0.8 m; four double doors, the last at 15.6-16.9 m with a window over a
+  tall black grille behind it (it stood at the very tail before).
+- **Tail**: a round-cornered window 1.80-2.89 m wide as the body; four-part lamp blocks (0.84-1.45 m) round the corners; a
+  plain flap with the star and a dark handle; a hump on the roof over it.
+- **Differs**: the tail is measured on rigid O 345s and Riga's G; the mirrors stand closer in than the real arms (the
+  road's half width); the roof edge's thin yellow and pale lines are one red band.
 
 ## skoda-14tr
 
