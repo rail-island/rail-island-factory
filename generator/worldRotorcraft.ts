@@ -8,6 +8,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues } from "./design.ts";
 import { airship, airshipLod, rotorcraft, rotorcraftLod, type AirshipSpec, type RotorSpec } from "./rotorKit.ts";
 import { jetRanger, jetRangerLod } from "./bell206.ts";
+import { mi8, mi8Lod } from "./mi8.ts";
 import { colourSchemes, COLOURS, schemes } from "./airlineSchemes.ts";
 import { air, aircraftDesigns, heli, chosen, liveries, type WorldAircraft } from "./worldAircraft.ts";
 
@@ -39,16 +40,17 @@ export const airbusH145Spec = (p?: ParamValues): RotorSpec => ({
 });
 
 const MI8 = /* @__PURE__ */ liveries(schemes("aeroflot", "utair"));
+// drawn by its own module (mi8.ts); this record gives it the rotors, the scheme and the fleet's figures
 export const milMi8Spec = (p?: ParamValues): RotorSpec => ({
-  length: 18.17, height: 5.65, width: 2.5, depth: 2.4, keel: 0.6, noseLen: 1.9, podLen: 12.0,
-  boom: { r0: 0.7, r1: 0.35, y: 3.1 },
-  main: { d: 6.0, r: 10.65, blades: 5, chord: 0.52, dir: -1 },
+  length: 18.17, height: 4.73, width: 2.5, depth: 2.38, keel: 0.55, noseLen: 1.7, podLen: 10.12,
+  boom: { r0: 0.47, r1: 0.25, y: 2.4 },
+  main: { d: 5.5, r: 10.65, blades: 5, chord: 0.52, dir: -1 },
   tail: { kind: "rotor", r: 1.95, blades: 3, side: 1 },
-  fin: { root: 2.5, tip: 1.2, top: 4.7, sweep: 45 }, stab: { span: 2.8, chord: 0.8, d: 15.0, y: 2.6 },
-  deck: { d0: 1.8, d1: 9.0, hw: 0.95, h: 0.95, intakes: true },
-  sponsons: { d0: 4.6, d1: 7.8, hw: 1.4, y: 1.15, r: 0.5 },
-  gear: { kind: "wheels", retract: false, nose: { d: 2.0, r: 0.3, twin: true }, mains: { d: 6.6, z: 2.25, r: 0.45 } },
-  windows: [{ from: 4.2, to: 9.6, pitch: 0.9, y: 0.6, w: 0.2, h: 0.2 }], doors: [[3.0, 4.0]],
+  fin: { root: 1.2, tip: 0.3, top: 3.8, sweep: 45 }, stab: { span: 3.7, chord: 0.9, d: 14.95, y: 2.5 },
+  deck: { d0: 1.97, d1: 7.8, hw: 0.88, h: 0.98, intakes: true },
+  sponsons: { d0: 3.7, d1: 7.0, hw: 1.27, y: 1.08, r: 0.31 },
+  gear: { kind: "wheels", retract: false, nose: { d: 2.29, r: 0.2975, twin: true }, mains: { d: 6.55, z: 2.25, r: 0.4325 } },
+  windows: [{ from: 3.3, to: 6.9, pitch: 0.9, y: 0.5, w: 0.2, h: 0.2 }], doors: [[2.12, 3.02]],
   ...chosen(MI8, p),
 });
 
@@ -78,8 +80,8 @@ export function sikorskyS92(p?: ParamValues): MeshBuilder { return rotorcraft(si
 export function sikorskyS92Lod(p?: ParamValues): MeshBuilder { return rotorcraftLod(sikorskyS92Spec(p)); }
 export function airbusH145(p?: ParamValues): MeshBuilder { return rotorcraft(airbusH145Spec(p)); }
 export function airbusH145Lod(p?: ParamValues): MeshBuilder { return rotorcraftLod(airbusH145Spec(p)); }
-export function milMi8(p?: ParamValues): MeshBuilder { return rotorcraft(milMi8Spec(p)); }
-export function milMi8Lod(p?: ParamValues): MeshBuilder { return rotorcraftLod(milMi8Spec(p)); }
+export function milMi8(p?: ParamValues): MeshBuilder { return mi8(milMi8Spec(p)); }
+export function milMi8Lod(p?: ParamValues): MeshBuilder { return mi8Lod(milMi8Spec(p)); }
 export function bell206(p?: ParamValues): MeshBuilder { return jetRanger(bell206Spec(p)); }
 export function bell206Lod(p?: ParamValues): MeshBuilder { return jetRangerLod(bell206Spec(p)); }
 export function zeppelinNt(p?: ParamValues): MeshBuilder { return airship(zeppelinNtSpec(p)); }

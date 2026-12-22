@@ -1,7 +1,7 @@
 # World aircraft
 
 **Covers** - the 100 aircraft (their turning propellers, the big jets' flaps and Concorde's drooping nose) from around the world on the airframe kit and the rotor kit (airliners, regional and business jets, turboprop and piston airliners, light aircraft, freighters, flying boats, four helicopters and the Zeppelin NT): the kits' specs and what they draw, the shared airline liveries, the helicopters' rotor clip, game properties, OpenTTD figures, sounds, references, deviations and tests.
-**Code** - `generator/airframeKit.ts`, `generator/airframeShapes.ts`, `generator/rotorKit.ts`, `generator/bell206.ts`, `generator/propellers.ts`, `generator/airlineSchemes.ts`, `generator/worldAircraft.ts`, `generator/worldJets.ts`, `generator/worldProps.ts`, `generator/worldRotorcraft.ts`, `generator/lodAir.ts` (`airLod`), `generator/openttdTable.ts` (`worldAircraftTable`), `generator/worldFleet.ts`, `test/worldAircraft.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/airframeKit.ts`, `generator/airframeShapes.ts`, `generator/rotorKit.ts`, `generator/bell206.ts`, `generator/mi8.ts`, `generator/propellers.ts`, `generator/airlineSchemes.ts`, `generator/worldAircraft.ts`, `generator/worldJets.ts`, `generator/worldProps.ts`, `generator/worldRotorcraft.ts`, `generator/lodAir.ts` (`airLod`), `generator/openttdTable.ts` (`worldAircraftTable`), `generator/worldFleet.ts`, `test/worldAircraft.test.ts`, `test/worldFleet.test.ts`
 **See also** - [aircraft.md](aircraft.md) (the eight original aircraft and the body/decal technique), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [animation.md](animation.md) (time clips), [game-properties.md](game-properties.md), [../site/openttd-export.md](../site/openttd-export.md), [lod.md](lod.md)
 
 ## The designs
@@ -113,7 +113,7 @@ defaults (budget 10,000, LOD 200). Parameters list their values, the default fir
 | `veh-boeing-314` | Boeing 314 Clipper | boat nose, high wing, radial x4, triple tail, none (fixed) | 32.31 x 46.36 x 8.41 | - | 1939 / 74 | 3,944 |
 | `veh-sikorsky-s92` | Sikorsky S-92 | rotor kit: 4-blade rotor, tail rotor, wheels | 17.1 x 17.16 (rotor) x 4.95 | livery: offshore, rescue | 2004 / 19 | 2,278 |
 | `veh-airbus-h145` | Airbus Helicopters H145 | rotor kit: 5-blade rotor, fenestron, skids | 11.64 x 11 (rotor) x 3.96 | livery: airAmbulance, police | 2014 / 9 | 1,814 |
-| `veh-mil-mi8` | Mil Mi-8 | rotor kit: 5-blade rotor, tail rotor, wheels | 18.17 x 21.3 (rotor) x 5.65 | livery: aeroflot, utair | 1967 / 24 | 2,134 |
+| `veh-mil-mi8` | Mil Mi-8 | own module (`mi8.ts`): 5-blade rotor, tail rotor, wheels | 18.17 x 21.3 (rotor) x 5.65 (over the tail rotor) | livery: aeroflot, utair | 1967 / 24 | 9,842 |
 | `veh-bell-206` | Bell 206 JetRanger | own module (`bell206.ts`): 2-blade teetering rotor, tail rotor, skids | 9.5 x 10.16 (rotor) x 3.27 | colour: blue, red, green, gold, black | 1967 / 4 | 8,981 |
 | `veh-zeppelin-nt` | Zeppelin NT | airship: envelope, Y fins, gondola, three propellers | 75.1 x 14.16 (diameter) | livery: zeppelin, goodyear | 1997 / 12 | 2,596 |
 
@@ -231,8 +231,8 @@ helicopters' painted glazing has a centre post and a sill in the body colour.
 ## The rotor kit
 
 `rotorcraft(spec)` builds a helicopter from a `RotorSpec`: the cabin pod and the tail boom as
-one fuselage of stations (the nose closing to the wrap-round glazing), the engine deck (with
-the Mi-8's intakes), sponsons (the S-92's gear housings, the Mi-8's tanks), the fin, the
+one fuselage of stations (the nose closing to the wrap-round glazing), the engine deck,
+sponsons (the S-92's gear housings), the fin, the
 stabilizer, skids or wheels (the S-92's retract, the part `gear`), windows, doors and a
 `Scheme`. The main rotor is the part `rotor` (pivot on the mast at the hub), the tail rotor
 or the fenestron's fan the part `tailrotor` (pivot on its hub, turning about Z); the clip
@@ -252,6 +252,13 @@ the three-view drawing, cut along the exact edges of the windscreen, chin and do
 stripes, the engine cowling with the mast fairing, the chevron fin on the boom's starboard side,
 the arched skid tubes with boarding steps. Its colours are photographed helicopters: blue N503W,
 red G-DOFY, black G-OCST; green and gold repeat N503W's pattern without a number.
+
+The **Mil Mi-8** has its own drawing too, `generator/mi8.ts` (measurements in its comments, test
+`test/face-mil-mi8.test.ts`): the blunt nose with its framed panes, the deep cabin closing in clamshell
+doors under the slim boom, the stepped engine housing with two intakes and the fan's over them, the low
+five-blade head on it, the sliding door to port, the heater's long fairing on the starboard tank, the
+tail rotor to starboard. Its liveries are photographed Mi-8Ts: CCCP-25269 (white and blue) and RA-22841
+(UTair's yellow, black and red). The main head stands at 4.73 m, below the tail rotor's published 5.65 m.
 
 `airship(spec)` builds the Zeppelin NT: a body of revolution, three fins in a Y (one on top),
 the gondola with its wheel on the ground, the two side propellers on outriggers and the stern
