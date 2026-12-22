@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -15,7 +15,7 @@ cars).
 
 | id | title | size x * y * z (m) | hanger | rope y / ropeFrac | sill y / boardFrac | triangles | LOD |
 |---|---|---|---|---|---|---|---|
-| `veh-doppelmayr-omega` | Doppelmayr Omega IV | 2.25 x 5.10 x 2.13 | grip | 4.45 / 0.8717 | 0.40 / 0.0784 | 1,044 | 64 |
+| `veh-doppelmayr-omega` | Doppelmayr Omega IV | 2.29 x 4.87 x 2.25 | grip (its own) | 4.45 / 0.9147 | 0.40 / 0.0822 | 4,982 | 98 |
 | `veh-poma-funitel` | Funitel Cabin | 3.10 x 4.20 x 3.63 | funitel | 3.55 / 0.8442 | 0.42 / 0.0999 | 2,168 | 94 |
 | `veh-peak-2-peak` | Peak 2 Peak Cabin | 4.16 x 5.95 x 2.72 | carriage | 5.40 / 0.9083 | 0.42 / 0.0706 | 2,308 | 74 |
 | `veh-stanserhorn-cabrio` | Stanserhorn Cabrio | 8.45 x 5.10 x 4.98 | side (own module) | 3.45 / 0.6765 | 0.45 / 0.0882 | 7,965 | 88 |
@@ -104,6 +104,15 @@ rising to the uphill end (+x); white pillars; a white yoke at mid-height - a tap
 the uphill end, four and six sheaves a side. Its rope stands at 0.68 of the height (0.64 photographed): any lower and the
 railing would meet the portal pylon's beam. The yoke is level because the game's rope is; the real one follows the slope.
 
+### The Omega IV draws itself
+
+`CabinSpec.draw` hands a cabin's full and low level to its own module; the spec still states the datums
+(`hanger.top` is the grip's highest point over the rope). `generator/doppelmayrOmega.ts` draws the barrel
+shell (all four sides widest at mid-height), the corner posts with bumpers, one pane an end, the two-leaf
+door, step, guide rail, bent arm and grip. Its extents are symmetric about the rope, as the game recentres
+a cabin on them. The colours carry their photographed fittings: red Yllas (emblem, ski racks), orange La
+Paz (solar panels, black panels), green and blue the Skyliner. Test: `test/face-doppelmayr-omega.test.ts`.
+
 ## LOD
 
 `buildCabinLod(spec)` feeds `cabinLod` ([lod.md](lod.md)) from the same spec: the shell as plan
@@ -125,7 +134,7 @@ and marked approx. in each `SOURCES.md`; the hanger heights in particular are es
   1972 generation the list first named.
 - The Rotair's turning floor is not a part: the game has no clip for it yet.
 - Hangers are drawn straight and centred; several real ones are offset or curved (the Peak 2
-  Peak's, the Omega's), and the Roosevelt Island cabins' A-frame is a tapered plate.
+  Peak's; only the Omega's is drawn so), and the Roosevelt Island cabins' A-frame is a tapered plate.
 - The glass is opaque tinted glass, as everywhere in the factory.
 
 ## Checking

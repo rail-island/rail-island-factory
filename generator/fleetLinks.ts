@@ -490,6 +490,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Gondola lift", url: "https://en.wikipedia.org/wiki/Gondola_lift" },
     { title: "Wikimedia Commons: 14-Telef\u00e9rico-La-Paz-nX-3.jpg", url: "https://commons.wikimedia.org/wiki/File:14-Telef%C3%A9rico-La-Paz-nX-3.jpg" },
     { title: "Wikimedia Commons: Yllastunturi Gondola Lifts 20090301.JPG", url: "https://commons.wikimedia.org/wiki/File:Yllastunturi_Gondola_Lifts_20090301.JPG" },
+    { title: "Wikimedia Commons: Disney Skyliner, gondola cabin.jpg", url: "https://commons.wikimedia.org/wiki/File:Disney_Skyliner,_gondola_cabin.jpg" },
+    { title: "Wikimedia Commons: Disney Skyliner (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Disney_Skyliner_(cropped).jpg" },
+    { title: "Wikimedia Commons: WDW - Disney Skyliner.jpg", url: "https://commons.wikimedia.org/wiki/File:WDW_-_Disney_Skyliner.jpg" },
   ],
   "proc-vehicle-douglas-dc10": [
     { title: "Wikipedia: McDonnell Douglas DC-10", url: "https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10" },

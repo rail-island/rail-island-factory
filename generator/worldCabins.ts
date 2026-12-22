@@ -11,6 +11,7 @@
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { Station } from "./cableCabins.ts";
 import { buildCabin, buildCabinLod, cabinDatums, cabinRopes, type CabinSpec } from "./cabinKit.ts";
+import { drawOmega, drawOmegaLod, OMEGA, omegaPalette, type OmegaFit } from "./doppelmayrOmega.ts";
 import { resolveParams, type CabinRopeFrac, type ParamSpec, type Ropeway, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
 // the CabriO is drawn by its own module; its spec states its datums and ropes
@@ -59,18 +60,22 @@ export const OMEGA_PARAMS: readonly ParamSpec[] = [{
   values: Object.keys(OMEGA_COLOURS).map((value) => ({ value, title: value[0]!.toUpperCase() + value.slice(1) })),
 }];
 
-/** Doppelmayr Omega IV-10: a ten-seat detachable gondola, 2.2 x 2.05 m, doors on the platform side. */
+/** What each colour's cabins carry, as photographed: Yllas (red, 29), La Paz (orange, 44), the Disney Skyliner's painted lower panes. */
+const OMEGA_FITS: Record<string, OmegaFit> = { red: { low: "glass", resort: true, number: "29" }, orange: { low: "glass", number: "44", solar: true }, blue: { low: "panel" }, green: { low: "panel" } };
+
+/** Doppelmayr Omega IV-10: a ten-seat detachable gondola, a barrel 2.2 x 2.16 m, doors on the platform side; drawn by doppelmayrOmega.ts. */
 export function omegaSpec(params?: ParamValues): CabinSpec {
-  const p = resolveParams(OMEGA_PARAMS, params);
+  const color = resolveParams(OMEGA_PARAMS, params).color!;
+  const fit = OMEGA_FITS[color] ?? { low: "glass" };
   return {
-    hx: 1.1, hz: 1.025, corner: 0.5, sill: 0.4,
-    stations: stations({ decks: [[0.95, 2.28]], roof: 2.55, lean: 0.1, dome: 0.38, body: "body", stripes: [[0.3, 0.4, "rubber"]] }),
-    glass: { y0: 0.95, y1: 2.28 },
-    posts: { xs: [-0.62, 0.62], zs: [0], mat: "body", w: 0.07 },
-    doors: { x: [[-0.52, 0.52]], y1: 2.2, mat: "frame" },
-    roofBoxes: [[-0.32, 0.32, 2.62, -0.5, -0.3, "frame"], [-0.32, 0.32, 2.62, 0.3, 0.5, "frame"]],
-    hanger: { kind: "grip", rope: 4.45 },
-    palette: { body: paint(OMEGA_COLOURS[p.color!]!) },
+    hx: OMEGA.hx, hz: OMEGA.hz, corner: 0.1, sill: OMEGA.sill,
+    stations: [[0, 0.3, "body"], [OMEGA.roof, 0.27, "body"]],
+    glass: { y0: 0.53, y1: 2.36 },
+    posts: { xs: [], zs: [], mat: "body" },
+    doors: { x: [[-0.61, 0.61]], y1: 2.33, mat: "frame" },
+    hanger: { kind: "grip", rope: OMEGA.rope, top: OMEGA.top },
+    draw: { full: (m) => drawOmega(m, fit), lod: (m) => drawOmegaLod(m, fit) },
+    palette: omegaPalette(OMEGA_COLOURS[color]!, color, fit),
   };
 }
 
