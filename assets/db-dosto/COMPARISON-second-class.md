@@ -4,6 +4,13 @@
 **Code** - `generator/germanCoaches.ts`, `generator/dbNWagen.ts`, `generator/dbDoubleDeck.ts`, `generator/drDoubleDeck.ts`, `generator/germanCoachParts.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`.
 **See also** - [source notes](SOURCES.md), [German coaches (n-Wagen, DB Regio and DR double-deck coaches)](../../docs/models/german-coaches.md).
 
+**Retired in December 2026.** This records the first model, built on the drawing. The model is now
+drawn from the photographs, and the comparison was dropped from `GERMAN_TRANSFERS` on purpose: the
+places along the coach still agree with the drawing to 0.1 m, but the photographs contradict its
+section (3.0 m wide against 2.78 m), its heights (the light line 3.0 - 3.1 m against 3.04 - 3.20 m,
+the foot band, the end windows) and its ends (a stepped box with round lamps and buffers against a
+rounded sloping cab with square ones). `csdCoachReport.ts db_ds_re2` no longer runs.
+
 Model geometry revision (SHA-256 of comparison GLB): `897505ca40e6d413f54317d6c64ea887b239a91b9925cafbb0b18b5108507527`.
 
 Regenerate with `pnpm exec tsx generator/csdCoachReport.ts db_ds_re2`. The baseline is the first authored geometry (`native/db_ds_re2/baseline.json`); baseline and final use the same annotations. Built with `variant=secondClass` of `veh-db-dosto`.

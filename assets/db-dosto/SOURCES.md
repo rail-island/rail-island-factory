@@ -1,7 +1,7 @@
 # DB Regio double-deck coach source references
 
-**Covers** - provenance, coordinate conversion, measurements, dimensions and reconstruction choices of the parametric `veh-db-dosto` (three vlakosimdb coaches).
-**Code** - `generator/dbDoubleDeck.ts`, `generator/germanCoachParts.ts`, `generator/germanCoaches.ts`, `native/<key>/landmarks.json`.
+**Covers** - provenance, coordinate conversion, measurements, dimensions and reconstruction choices of the parametric `veh-db-dosto`: the photographs it is drawn from and the three vlakosimdb coaches it began as.
+**Code** - `generator/dbDoubleDeck.ts`, `generator/dbDostoFace.ts`, `generator/dbDostoParts.ts`, `generator/germanCoaches.ts`, `native/<key>/landmarks.json`.
 **See also** - [photos](PHOTOS.md), [German coaches](../../docs/models/german-coaches.md), [CSD coaches](../../docs/models/csd-coaches.md) (the shared builder and the comparison method), [Bmo double-deck coach](../../docs/models/bmo-double-deck.md).
 
 ## Original evidence
@@ -35,18 +35,53 @@ The model is source `(x - 13.4, y, z)` for re1 and re2. The re2_s side texture i
 - Ends: a gangway door with two windows in the black gangway field, red lamps at columns 2..4 and 24..26 (1.65 m), buffers. The cab (`x_both` of re2_s): the windscreen frame columns 6..24 rows 20..33 with the glass 1.8..2.6 m and the destination display above it, head lamps at columns 7..8 and 22..23 (1.45 m).
 - Bogies painted at about 3.3 and 23.5 m.
 
+## Which build
+
+"Dosto 94" (Waggonbau Goerlitz / DWA, 1994-1997): the coaches DBz 751 and DABz 756 and the driving trailers
+DBbzf 761 and DABbzf 762 with the angular ("third") head and Goerlitz VIII bogies (de.wikipedia.org
+"Bombardier-Doppelstockwagen"). The drawing's driving trailer, with ten upper windows at an even pitch and
+a 1st class upper deck, is the 762 photographed at Luetzschena; the 761 of the Freiburg, Giessen and
+Nienburg photographs has the same cab but eight upper windows, one apart from the other seven. The model
+is the 762.
+
 ## Dimensions
 
-From de.wikipedia.org "Doppelstockwagen" and "Bombardier-Doppelstockwagen": the Goerlitz double-deck coaches are 26.8 m long, 4.60 m high and 2,780 mm wide; the driving trailers of classes 761 and 762 (from 1994) have the angular head. The model: 26.8 m over buffers (the driving trailer 27.2 m: its 26.8 m XML body plus buffers), 4.6 m high, 3.0 m wide (the XML section; 0.22 m wider than published, as the Bmo), bogies 20.0 m apart (the BMP paints 20.2 m) with 2.5 m wheelbase and 920 mm wheels (the Goerlitz VIII bogie's nominal size; not stated by the sources above).
+From de.wikipedia.org "Doppelstockwagen" and "Bombardier-Doppelstockwagen": 26.8 m long, 4.60 m high and
+2,780 mm wide. The model: 26.8 m over buffers (the driving trailer 27.2 m, kept from the first model), 4.61 m
+high, 2.78 m wide over the body, bogies 20.0 m apart with 2.5 m wheelbase and 920 mm wheels (342 px/m on
+the bogie photograph).
+
+## Measured on the photographs
+
+A projective fit of the 762's and the 751's sides (known: length, height, bogie centres) confirms the
+drawing's places along the coach to 0.1 m and gives the heights: white foot band 0.96 - 1.20 over the
+bogies and 0.79 - 1.03 between them, grey sole 0.52 - 0.79, lower windows 1.10 - 2.03, end windows
+2.24 - 3.13, light line 3.04 - 3.20, upper windows 3.24 - 4.07, eave 4.13, doors 0.55 - 2.84.
+The cab, back from its tip on the centre line: 0 at 1.69 m (the crease), 0.36 at 2.36 (the screen's foot),
+0.98 at 3.43 (its head), 1.27 at 3.92 (over the display), 2.3 at the crown.
 
 ## Choices and deviations
 
-- The cab's nose follows the XML elevation; the band edges get extra stations on the slope (`noseTop`) and the clipped bands no end caps, so no paint band stands proud of the sloped face.
-- The lamps are round (head 0.2 m, tail 0.12 m) where the BMPs paint 1 by 2 pixel patches; buffers at the standard 1.75 m spacing.
-- The upper "1" follows the sloped wall vertex by vertex (`skinNumeral`).
-- Underframe boxes under the dropped centre and the roof seams over the single-level ends (the `y_dec` lines at columns 16, 42, 221, 247) are generic.
-- Running numbers (`DOSTO_NUMBERS`) are illustrative UIC numbers with valid check digits: `50 80 26-81 052-5`, `50 80 25-81 318-1`, `50 80 86-81 104-1`; no number is legible in the photographs.
+- The places along the coach are the drawing's; everything else is the photographs'. The comparison with
+  the drawing is retired (COMPARISON-*.md give the reason).
+- The 762's far side is not photographed: its air intake is the Giessen 761's, on the same side.
+- The 1st class coach is drawn after the 751 and the 762: only its blurred neighbour in the 751's
+  photograph shows one. Its roof louvres are the ones on the Gronau coach.
+- The gangway door, its window and plate follow the mint coach of a sister build and the Gronau photograph.
+- `DOSTO_NUMBERS`: the 762's `50 80 80-35 367-7` is read on its photograph, the 751's 26-35 241 on the file's
+  title; the 756's `50 80 36-35 052-0` is illustrative. All check digits are valid.
+- Left out: small inscriptions, the uncoupler and brake cocks' labels, a second pair of roof vents, the
+  steps under the cab, the tail signal brackets seen on some 761s.
 
-## Photo check
+## Photographs
 
-The photographs (PHOTOS.md) confirm the dropped lower deck between the bogies, the upper deck's sloped window band, the light grey double doors, the white line under the upper deck windows, the angular driving-trailer head with its single large windscreen and destination display, and the Goerlitz VIII bogie.
+The first four files' records are in [PHOTOS.md](PHOTOS.md); these were added for the redraw.
+
+| file | Commons title | page | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-driving-trailer-side-hoellentalbahn.jpg` | Hoellentalbahn doppelstockwagen.jpg | https://commons.wikimedia.org/wiki/File:Hoellentalbahn_doppelstockwagen.jpg | Siegfried Wessler | CC BY-SA 2.0 de | the driving trailer's side: nose rake, cab window, cheeks |
+| `photo-dbpza-751-4-side.jpg` | 26-35 241 DBpza 751,4.jpg | https://commons.wikimedia.org/wiki/File:26-35_241_DBpza_751,4.jpg | InterCity 2063 | CC BY-SA 4.0 | the 2nd class coach's side: windows, doors, signs, lockers, hatches, number |
+| `photo-dabpbzfa-762-luetzschena.jpg` | J39 616 Hp L(u umlaut)tzschena, DABpbzfa 762.jpg | https://commons.wikimedia.org/wiki/File:J39_616_Hp_L%C3%BCtzschena,_DABpbzfa_762.jpg | Falk2 | CC BY-SA 4.0 | the driving trailer drawn: cab, lamps, side, 1st class stripe, number |
+| `photo-driving-trailer-giessen-2010.jpg` | Gie(sharp s)en Regionalexpress Bahnhof01 2010-02-27.jpg | https://commons.wikimedia.org/wiki/File:Gie%C3%9Fen_Regionalexpress_Bahnhof01_2010-02-27.jpg | KlausFoehl | CC BY-SA 3.0 | the 761's cab from the other side at eye level, buffers, air intake |
+| `photo-coach-end-gronau.jpg` | BV-Gronau - Bahn(u umlaut)bergang Vilbeler Stra(sharp s)e, Zugende in der Mitte.jpg | https://commons.wikimedia.org/wiki/File:BV-Gronau_-_Bahn%C3%BCbergang_Vilbeler_Stra%C3%9Fe,_Zugende_in_der_Mitte.jpg | ManuelB701 | CC0 | a red coach's end: rollers, grey rim, roof louvres |
+| `photo-coach-end-mint.jpg` | Bf Lr, DABpz 751.jpg | https://commons.wikimedia.org/wiki/File:Bf_Lr,_DABpz_751.jpg | Falk2 | CC BY 3.0 | the end door, its window and lamps (a sister build in mint) |

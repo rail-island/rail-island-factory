@@ -279,7 +279,27 @@ CD 740 / 742 / 743, `cd742.ts` (versions, paint), `cd742Body.ts`, `cd742Under.ts
 
 ## db-dosto
 
-Not redrawn yet.
+DB Regio "Dosto 94": the driving trailer DABpbzfa 762, the coaches DBpza 751 and DABpza 756
+(`dbDoubleDeck.ts`, `dbDostoFace.ts`, `dbDostoParts.ts`; [german-coaches.md](german-coaches.md)).
+
+- Front: one smooth nose with round corners, creased 1.69 m up, leaning back 0.98 m to the screen's
+  head and 2.3 m to the crown; a two-pane windscreen (2.36 - 3.43 m, 2.2 m wide) in one black field with
+  a white display ("S3 Schkeuditz", 3.50 - 3.85 m) over its whole width, reaching the grey roof; red
+  pillars beside it; a grey apron with crossed wipers and a spot lamp in a black plate; the DB logo.
+- Front, low: square lamp units (0.57 x 0.26 m, two round lamps each), boxed buffers 0.64 x 0.40 m on
+  tapering grey shrouds, a dark recess with hook and hoses, a deep plough 0.24 - 0.61 m.
+- Side: ten upper windows bent round the wall (3.24 - 4.07 m), six lower ones (1.10 - 2.03 m), single
+  windows in the raised ends, black rubbers with a light rim and a hopper bar; light grey plug doors
+  with two round-ended lights; the floor dropping from 0.96 to 0.52 m with the white band stepping
+  down; a light line 3.04 - 3.20 m, yellow along the 1st class; the cab's side window a trapezium.
+- End: round corners and rim, black rollers round a light grey door with one long light, big round
+  tail lamps, square buffer heads. Roof: grey and low arched, red hatches in the shoulder, louvres on
+  the 1st class coach. Bogies: Goerlitz VIII, frame dropped between the axles, yaw damper, track brake.
+- Measured by projective fits of the 762's and 751's sides, 342 px/m on the bogie; 2.78 x 4.61 m.
+- Differs or guessed: the driving trailer is 27.2 m long (published 26.8); the intake grille under its
+  window is a 761's; the 1st class coach follows its sisters, its number illustrative; the outer lamps
+  stay white (behind a train they show red); no small inscriptions; the 761's eight-window side is
+  not drawn.
 
 ## emd-f7
 
