@@ -1,7 +1,7 @@
 # Ships
 
 **Covers** - the three procedural ships (a cruise ferry, a hydrofoil and a lake passenger ferry) that reproduce the webapp's hand-authored ship GLBs: their references, axes and datums, the station-and-band hull builder, budgets and deviations.
-**Code** - `generator/ships.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
+**Code** - `generator/ships.ts`, `generator/kometa.ts`, `test/kometa.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
 **See also** - [reproductions.md](reproductions.md) (the reproduced reference models), [vehicles.md](vehicles.md) (the `sweep` primitive, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [source-tree.md](source-tree.md), [export.md](export.md)
 
 ## The designs
@@ -9,13 +9,13 @@
 | id | title | reference GLB | photos | size (L x H x B) | triangles |
 |---|---|---|---|---|---|
 | `veh-cruise-ferry` | Cruise Ferry | `cruise-ferry.glb` | `assets/cruise-ferry/` | 155.0 x 45.95 x 24.06 m | about 10,800 |
-| `veh-hydrofoil-ferry` | Hydrofoil Ferry | `hydrofoil-ferry.glb` | `assets/hydrofoil-ferry/` | 34.5 x 8.63 x 7.8 m | about 1,700 |
+| `veh-hydrofoil-ferry` | Hydrofoil Ferry | `hydrofoil-ferry.glb` | `assets/hydrofoil-ferry/` | 34.5 x 9.45 x 8.5 m | about 5,900 |
 | `veh-passenger-ferry` | Passenger Ferry | `passenger-ferry.glb` | `assets/passenger-ferry/` | 39.09 x 13.33 x 8.22 m | about 4,400 |
 
 The reference GLBs live in the webapp's `db/ships/glb/`; each procedural design
 stands in for the one of the same name, so the webapp's `db/ships/ships.meta.json`
 entry (`yaw`, `targetLength`, `draftFrac`) keeps working unchanged. All three are
-inside 2 % of their reference's bounding box on every axis and well under the
+inside 10 % of their reference's bounding box on every axis and well under the
 40,000-triangle family budget (`test/referenceModels.test.ts`).
 `SHIP_CATALOG` holds the catalog fields they share (category `Ships`, group
 `ship`, `defaultScale` 1, CC0 by Rail Island). **The ids are stored in saved
@@ -29,15 +29,15 @@ meta entry was measured off them:
 | design | length axis | bow | yaw in ships.meta.json | draftFrac | waterline | what sits there |
 |---|---|---|---|---|---|---|
 | cruise ferry | +X | +X | 180 | 0.17 | y 7.8 | the white boot-top line, y 7.6 - 8.1 |
-| hydrofoil | +X | +X | 180 | 0.28 | y 2.4 | the top of the red bottom band; foils and struts below |
+| hydrofoil | +X | +X | 180 | 0.28 | y 2.65 | 0.18 m under the top of the blue bottom paint; foils and struts below |
 | passenger ferry | +Z | +Z | 270 | 0.15 | y 2.0 | the dark boot stripe, y 1.7 - 2.2 |
 
 Every model stands on y = 0 (the cruise ferry's flat keel, the hydrofoil's stern
 foil, the passenger ferry's keel bar) and is centred on its beam. The bow
 fittings the meta notes use to read the yaw are where the notes say: the cruise
 ferry's bulbous bow, windlass, foremast and anchor pockets forward (x 61 - 75),
-its ensign staff aft (x -77); the hydrofoil's wheelhouse (x 4.45 - 9.9) and bow
-foil (x 9.5 - 10.6) forward, the rudder (x -17.05) and propeller (x -15.85) aft;
+its ensign staff aft (x -77); the hydrofoil's wheelhouse (x 5.7 - 10.9) and bow
+foil (x 7.2 - 8.75) forward, the rudders (x -15.7) and propellers (x -14.7) aft;
 the passenger ferry's windlass (z 14.6), bollards and bridge glass (z 5.15)
 forward, rudder (z -16.5), propeller (z -15.6) and flag staff (z -18) aft.
 
@@ -95,20 +95,12 @@ rubbing rim this hull leaves out); lifeboat davits and rails are simplified.
 
 ## Hydrofoil ferry
 
-A Soviet Kometa type hydrofoil: a narrow hull (half-breadth 2.62 m) with a long
-pointed bow and a shallow-V bottom whose keel rises from y 1.65 to 3.55 at the
-stem, white with a red bottom band (to y 2.4 or 0.8 m above the keel, whichever
-is higher, so the band follows the rising forefoot as on the photo) and a red
-sheer stripe (0.55 m); the white saloon (x -15.55 to 11.55, roof 6.65 m) with
-its red roof and fifteen square windows a side, the wheelhouse forward with a
-sloping roof, a raked dark windscreen and four side windows, the mast with yard
-and radar to 8.63 m, and the blue foils: the bow foil (x 9.5 - 10.63) with a
-dihedral to +-3.15 m on four struts, the stern foil (x -12.2 to -11.05) at
-y 0 with tips to +-3.9 m on four struts, the propeller nacelle and shaft, a
-three-bladed propeller and the rudder.
-
-Deviation: the bow struts stand at +-0.75 / +-1.45 m to stay under the narrow
-bow (the reference's sit wider and float outside it).
+A Soviet Kometa, drawn in `generator/kometa.ts` from eight photographs of the class (measurements in its header):
+one low cabin with leaning walls and an arched roof running from the rounded, glazed bow saloon to the glazed after
+bulkhead, the faceted wheelhouse growing out of the roof, the raked mast, the engine casing and long fin, landing
+platforms with liferafts, and three foils (four splayed struts under the bow). White, red roof and sides, blue bottom.
+Tested by `test/kometa.test.ts`. Deviations: `draftFrac` 0.28 and the old bounding box cap the height at 9.45 m
+(the real mast ends near 10.5 m) and the span over the platforms at 8.5 m (really about 11 m).
 
 ## Passenger ferry
 
