@@ -1,6 +1,6 @@
 # Refined world buses
 
-**Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
+**Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, wheel covers, service flaps), the triangle counts, and the tests.
 **Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/neoplanSkyliner.ts`, `generator/worldBusRto.ts`, `generator/bristolLodekka.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `DoorStyle.lower`, `DoorStyle.bands`, `platformAlcove`), `test/busFace.test.ts`, `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
 **See also** - [world-buses.md](world-buses.md) (the kit), [world-buses-2.md](world-buses-2.md), [buses.md](buses.md) (the detail layer of the confirmed buses: `busDetail.ts`, the end kit in `busKit.ts`), [doors.md](doors.md), [interiors.md](interiors.md), [animation.md](animation.md#rolling-wheels), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md)
 
@@ -40,10 +40,6 @@ strips cut round the arches and doors, names read from afar, flat outlines on a 
   fixed alcove (floor, back wall, ends, ceiling) in place of the cabin, since no door clip
   can reveal one ([doors.md](doors.md), [interiors.md](interiors.md));
 - `rearRouteBox`, `noseName` (with the dark band the head lamps sit in);
-- `trolleyGear` - a trolleybus's converter box with grilles, the two rope retrievers' reels
-  and the hooks the lowered poles rest in. The ropes themselves are not drawn: the poles'
-  `trolleypole` clip moves rigid pieces only (liftable.ts), and a rope from a fixed reel to
-  a moving pole tip changes length;
 - `spats` - covers over the rear wheels' arches, their backs 5 mm into the shell, clear of
   the tyres and hub caps; the steered wheels stay open;
 - `serviceFlaps` - two flaps low on the left between the axles and the fuel filler's cap.
@@ -62,7 +58,7 @@ with two; [buses.md](buses.md)).
 | `veh-aec-routemaster` | 2,706 | 5,924 | solid front wings and an apron under the bonnet (the kit's bonnet on a detailed bus), the lower saloon's front window over the bonnet, the chrome radiator surround and the maker's triangle, the route number box over the cab, the split upper front windows with their vents, the roof dome's vents, the rear route box, the open rear platform with its pole |
 | `veh-neoplan-skyliner` | 3,663 | 9,919 | curved ends of its own, the "sharp cut" glazing, the doors and the louvres (below) |
 | `veh-ikarus-280` | 4,498 | 13,722 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
-| `veh-skoda-15tr` | 4,520 | 10,312 | the trolley gear (converter box, rope reels, pole hooks), hatches, gutters, the traction motor's grille |
+| `veh-skoda-15tr` | 4,520 | 14,186 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-van-hool-exquicity` | 4,346 | 10,470 | the roof fairings ramped at their ends, a light strip across the nose, the chin spoiler, the rear wheels behind covers, the nose's plan rounded wide (0.95 m along the side, 0.55 m across), the driver's door and window on the left |
 | `veh-blue-bird-vision` | 2,938 | 8,646 | solid black front wings and an apron, the eight-way warning lamps (amber, red) and the SCHOOL BUS sign on both caps (the windscreen lowered under the front one), the stop arm folded on the left, the crossing arm on the bumper, cross-view mirrors on stalks, the rear emergency door, the district's name, clearance lamps, hatches |
 | `veh-gm-scenicruiser` | 3,686 | 9,190 | the fluted aluminium sides (chrome strips cut round the arches and the door), the windscreen's pillar, clearance lamps front and rear, a hatch |
@@ -71,7 +67,7 @@ with two; [buses.md](buses.md)).
 | `veh-ikarus-260` | 3,118 | 9,948 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-leyland-national` | 3,088 | 9,663 | curved ends of its own (below), the louvred roof pod, the rail under the cove, riveted panel joints, hoppers, the driver's sliding window, the emergency door, stalk mirrors |
 | `veh-mb-o305` | 2,994 | 7,326 | the dark lamp band, the star on the nose and the tail, hatches in the red roof, gutters, the engine's louvres, service flaps |
-| `veh-skoda-14tr` | 3,152 | 7,356 | the trolley gear (converter box, rope reels, pole hooks), hatches, gutters, the motor's grille, service flaps |
+| `veh-skoda-14tr` | 3,152 | 9,840 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-adl-enviro400` | 3,020 | 7,292 | the staircase window behind the driver, the engine bay's louvres at both rear corners, the rear route box, hatches, gutters |
 | `veh-karosa-sm11` | 3,000 | 9,568 | curved ends and sides of its own (`karosaLiaz.ts`, [recognisable-buses.md](recognisable-buses.md)) |
 | `veh-liaz-677` | 2,908 | 9,674 | curved ends and sides of its own (`karosaLiaz.ts`, [recognisable-buses.md](recognisable-buses.md)), the doors behind the axles |

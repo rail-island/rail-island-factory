@@ -11,6 +11,7 @@ import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type BusKind, type WorldBusSpec } from "./worldBusKit.ts";
 import { SKYLINER_DOOR, SKYLINER_FACES, skyliner } from "./neoplanSkyliner.ts";
 import { ikarus200, LIVERY_260, LIVERY_280, SIDE_260, SIDE_280 } from "./ikarus200.ts";
+import { LIVERY_SKODA_TR, SKODA_14TR, SKODA_15TR, skodaTr } from "./skodaTr.ts";
 import { BUS_CATALOG } from "./buses.ts";
 
 // ---------------------------------------------------------------------------
@@ -394,29 +395,23 @@ export function ikarus280Spec(params?: ParamValues): WorldBusSpec {
   }), ...ikarus200(3.06, "280", SIDE_280) };
 }
 
-const SKODA_TR = { body: "#efe3c0", rub: "#3c3c3c", red: "#c42a26" };
-
 export function skoda14trSpec(): WorldBusSpec {
   return { ...highFloor({
     length: 11.34, height: 3.05,
     axles: [{ at: 2.6 }, { at: 8.0, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [9.0, 10.2]],
-    livery: SKODA_TR,
-    paint: [[-1, 12.4, 0.35, 0.86, "red"], [-1, 12.4, 2.72, 2.92, "red"]],
-    trolley: 3.8,
-  }), detail: true, extras: refined.skoda14tr };
+    doors: [[0.5, 1.84], [4.77, 6.13], [9.04, 10.38]],
+    livery: LIVERY_SKODA_TR, trolley: 5.5,
+  }), ...skodaTr(11.34, SKODA_14TR) };
 }
 
 export function skoda15trSpec(): WorldBusSpec {
   return { ...highFloor({
     length: 17.4, height: 3.05,
     axles: [{ at: 2.6 }, { at: 8.1 }, { at: 14.2, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [10.8, 12.0], [15.2, 16.4]],
-    bodies: twoBodies(17.4, 9.8),
-    livery: SKODA_TR,
-    paint: [[-1, 18.4, 0.35, 0.86, "red"], [-1, 18.4, 2.72, 2.92, "red"]],
-    trolley: 3.8,
-  }), detail: true, extras: refined.skoda15tr };
+    doors: [[0.5, 1.84], [4.77, 6.13], [10.98, 12.34], [15.1, 16.44]],
+    bodies: [[0, 9.16], [10.84, 17.4]],
+    livery: LIVERY_SKODA_TR, trolley: 11.6,
+  }), ...skodaTr(17.4, SKODA_15TR) };
 }
 
 export function trollinoSpec(): WorldBusSpec {
