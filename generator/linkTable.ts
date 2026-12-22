@@ -178,6 +178,18 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-siemens-alc42": [
     { title: "Wikipedia: Siemens Charger", url: "https://en.wikipedia.org/wiki/Siemens_Charger" },
   ],
+  "proc-vehicle-tgv": [
+    { title: "Wikipedia: TGV Sud-Est", url: "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est" },
+    { title: "Wikipedia: TGV Atlantique", url: "https://en.wikipedia.org/wiki/SNCF_TGV_Atlantique" },
+    { title: "Wikimedia Commons: 1991-09-09 Frankreich Grenoble Gare de Grenoble b.jpg", url: "https://commons.wikimedia.org/wiki/File:1991-09-09_Frankreich_Grenoble_Gare_de_Grenoble_b.jpg" },
+    { title: "Wikimedia Commons: 1991-09-09 Frankreich Grenoble Gare de Grenoble c.jpg", url: "https://commons.wikimedia.org/wiki/File:1991-09-09_Frankreich_Grenoble_Gare_de_Grenoble_c.jpg" },
+    { title: "Wikimedia Commons: TGV 53, Cite du train, Mulhouse", url: "https://commons.wikimedia.org/wiki/File:TGV_n%C2%B0_53_(motrice_N%C2%B0_23105).jpg" },
+    { title: "Wikimedia Commons: TGV 04 at Chambery", url: "https://commons.wikimedia.org/wiki/File:TGV-04_%C3%A0_Chamb%C3%A9ry.jpg" },
+    { title: "Wikimedia Commons: TGV 16 at Praha hl.n., 2022", url: "https://commons.wikimedia.org/wiki/File:TGV_Praha-Hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD_2022.jpg" },
+    { title: "Wikimedia Commons: Rame TGV Sud Est 16 en gare de Rennes.jpg", url: "https://commons.wikimedia.org/wiki/File:Rame_TGV_Sud_Est_16_en_gare_de_Rennes.jpg" },
+    { title: "Wikimedia Commons: TGV 330.jpg", url: "https://commons.wikimedia.org/wiki/File:TGV_330.jpg" },
+    { title: "Wikimedia Commons: TGV Atlantique en gare de Quimper (avril 2009).JPG", url: "https://commons.wikimedia.org/wiki/File:TGV_Atlantique_en_gare_de_Quimper_(avril_2009).JPG" },
+  ],
   "proc-vehicle-up-big-boy": [
     { title: "Wikipedia: Union Pacific Big Boy", url: "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy" },
   ],

@@ -10,6 +10,7 @@ import { ICE1_DESIGNS, ICE1_PARAMS, ice1 } from "../generator/ice1";
 import { TGV_COACH_LENGTH, TGV_DESIGNS, TGV_END_LENGTH, TGV_LOD, TGV_PARAMS, TGV_POWER_LENGTH, tgv, tgvLod, tgvTrain } from "../generator/tgv";
 import { tractionCheckDigit, tractionNumber } from "../generator/emuParts";
 import { UNIT_TRANSFERS, readUnitLandmarks, unitComparison } from "../generator/unitComparison";
+import { readTriangles } from "../generator/renderGlbThumb";
 import { glbStats } from "../generator/glbStats";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
 import type { MeshBuilder } from "../generator/meshBuilder";
@@ -202,8 +203,8 @@ describe("the foreign multiple units", () => {
     }
     // the Atlantique's raised roof runs further back: more of its roof is high
     const high = (livery: string) => {
-      const n = built(tgv({ livery }), "x").nodes.filter((x) => /^body\/roof-band/.test(x.id) && x.max![1] > 4.05);
-      return Math.min(...n.map((x) => x.min![0]));
+      const n = readTriangles(tgv({ livery }).toGlb("x")).filter((t) => t.material === "roof").flatMap((t) => t.p).filter((q) => q[1] > 4.05);
+      return Math.min(...n.map((q) => q[0]));
     };
     expect(high("atlantique")).toBeLessThan(high("pse") - 1.5);
     for (const cars of [1, 2, 3, 6]) {
@@ -298,7 +299,7 @@ describe("the foreign multiple units", () => {
       expect(s.max[0]).toBeCloseTo(-s.min[0], 5);
       expect(s.triangles).toBeLessThanOrEqual(16_000 * n);
       // the rear power car is turned: both noses (their windscreens) at the train's ends
-      const screens = nodes.filter((x) => /\/cab\/windscreen\//.test(x.id) && x.tri[1] > 0);
+      const screens = nodes.filter((x) => /\/cab\/.*windscreen\//.test(x.id) && x.tri[1] > 0);
       expect(Math.max(...screens.map((x) => x.max![0]))).toBeGreaterThan(s.max[0] - 4);
       expect(Math.min(...screens.map((x) => x.min![0]))).toBeLessThan(s.min[0] + 4);
       // the end coaches' gangways stay under the train's bellows; their couplers stay
