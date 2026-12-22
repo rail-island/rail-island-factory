@@ -17,7 +17,18 @@ Not redrawn yet.
 
 ## bus-1
 
-Not redrawn yet.
+vlakosimdb's own invented coach (`generator/bus1.ts`): no real type and no photographs, so the native drawing
+(`assets/bus-1/native/bus_1`, 10 px/m) is the only source; `u` runs from its nose at 0.1 m.
+
+- **Front**: a blue roof edge, a black line, a screen (1.30 to 2.62 m) and a black panel under it (from 1.0 m), all
+  wrapped round the corners; the blue foot stands 4 cm ahead of the panel; slim white lamps low in the corners.
+- **Side**: the driver's pane drops to 1.18 m and the belt climbs in a curve to 1.5 m by u 2.8, behind the door
+  too; dividers at u 3.55, 5.55, 6.75 and 8.95; one straight diagonal from (5.8, 1.5) to the floor at u 10.8, blue
+  under mint; the roof mint from u 0.8, a hump over the engine (u 9.1 to 11.0).
+- **Tail**: all mint, in steps: the window and louvres stand 12 cm out over a recess with the lamps stacked on the
+  corners (amber, red, reversing), a small amber and red pair under the roof, the bumper out again.
+- **Designed beyond it**: the rake and rounding, the two-leaf door, the driver's door, the rear window, louvres,
+  luggage bays, roof hatches, wipers, plates. The lowest lamp is white (yellow in the drawing).
 
 ## bussing-d2u
 

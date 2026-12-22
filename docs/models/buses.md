@@ -1,7 +1,7 @@
 # Buses
 
 **Covers** - the buses transferred from vlakosimdb's `db/motocar`: the two parametric Karosa families (short and articulated), the Karosa-Renault City Bus 12M and 18M, the Mercedes-Benz Citaro (two liveries) and O 345 G, the Solaris Urbino 15 and Bus 1; how a bus is built (the clipped shell, the fittings, the detail, the assembly into parts), where every measure comes from, and the tests.
-**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/citybus.ts`, `generator/mercedesCity.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
+**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/citybus.ts`, `generator/mercedesCity.ts`, `generator/bus1.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
 **See also** - [world-buses.md](world-buses.md) (the world buses on the same builder), [vehicle-rig.md](vehicle-rig.md) (steered wheels, sections, the joint), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -25,7 +25,7 @@ cabin adds 370-620 within the interiors' own cap ([interiors.md](interiors.md)).
 | `veh-mb-citaro-blue` | Mercedes-Benz Citaro (blue) | `bus_mb_citarob` | the same bus in dark blue | 9,300 |
 | `veh-mb-o345-g` | Mercedes-Benz O 345 G | `bus_mb_o345` | articulated, 17.94 m, 2-2-2-2 doors, yellow and red | 14,400 |
 | `veh-solaris-urbino-15` | Solaris Urbino 15 | `solaris_urbino_15` | three axles, 14.59 m | 8,150 |
-| `veh-bus-1` | Bus 1 | `bus_1` | vlakosimdb's generic coach, 11.3 m | 5,900 |
+| `veh-bus-1` | Bus 1 | `bus_1` | vlakosimdb's generic coach, 11.3 m | 8,400 |
 
 The Karosa variants differ in series (front mask, rear, length), doors and livery:
 
@@ -186,16 +186,9 @@ runs, axles, and a `details` callback for the nose, the tail and the roof.
   a rubber bumper strip and reflectors; a tandem of the driven
   axle and a trailing axle on single tyres, the engine tower in the rear left corner
   (no window there), round rear lamps.
-- **Bus 1**: the source's generic coach: blue under a long window band, a mint sweep
-  falling from under the windows to the foot of a mint tail (the native sides' outline,
-  held above the rear arch's crown). Dressed beyond the native files as an intercity
-  coach: a two-leaf front door 1.15 m wide ahead of the front axle, headlamp clusters
-  with indicators in the corners, a louvred grille and a badge, fog lamps in the
-  bumper; three luggage-bay hatches a side between the axles with chrome handles;
-  amber side markers; a light air-conditioning unit and two hatches on the roof; a
-  rear window over seven engine louvres, and a dark rear bumper with the plate; twin
-  round headlamps in each cluster, a rubber bumper strip, a tow eye, and at the rear
-  the engine flap's seam, latches, badge, plate lamp and reflectors.
+- **Bus 1**: the source's generic coach, a 1990s regional bus with curved ends (`generator/bus1.ts`), drawn from
+  the native files alone and dressed where they are silent:
+  [recognisable-buses.md](recognisable-buses.md#bus-1).
 
 ## Tests
 
