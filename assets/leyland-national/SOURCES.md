@@ -12,6 +12,10 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 |---|---|---|---|---|---|
 | `photo-hague-bus-museum-bus-1975-leyland-national-27-69-gb-westnede.jpg` | Hague Bus Museum bus, 1975 Leyland National (27-69-GB), Westnederland 3114, Showbus UK 2002.jpg | https://commons.wikimedia.org/wiki/File:Hague_Bus_Museum_bus,_1975_Leyland_National_(27-69-GB),_Westnederland_3114,_Showbus_UK_2002.jpg | Chris Sampson | CC BY 2.0 | the body, the roof pod, the windows |
 | `photo-greater-manchester-pte-leyland-national-at-whitehaven-harbou.jpg` | Greater Manchester PTE Leyland National at Whitehaven Harbour (geograph 7167138).jpg | https://commons.wikimedia.org/wiki/File:Greater_Manchester_PTE_Leyland_National_at_Whitehaven_Harbour_(geograph_7167138).jpg | James T M Towill | CC BY-SA 2.0 | the body, the roof pod, the windows |
+| `photo-man-30n-nearside-leyland-national-53.jpg` | MAN 30N nearside, Leyland National 53.jpg | https://commons.wikimedia.org/wiki/File:MAN_30N_nearside,_Leyland_National_53.jpg | Uyo_eae | CC BY-SA 4.0 | front, door side, off side and rear |
+| `photo-man-30n-offside-rear-leyland-national-53.jpg` | MAN 30N offside rear, Leyland National 53.jpg | https://commons.wikimedia.org/wiki/File:MAN_30N_offside_rear,_Leyland_National_53.jpg | Uyo_eae | CC BY-SA 4.0 | front, door side, off side and rear |
+| `photo-man-30n-leyland-national-53.jpg` | MAN 30N, Leyland National 53.jpg | https://commons.wikimedia.org/wiki/File:MAN_30N,_Leyland_National_53.jpg | Uyo_eae | CC BY-SA 4.0 | front, door side, off side and rear |
+| `photo-ulsterbus-bus-1600-eoi-8060-1972-leyland-national-1980-bango.jpg` | Ulsterbus bus 1600 (EOI 8060) 1972 Leyland National, 1980 Bangor bus rally.jpg | https://commons.wikimedia.org/wiki/File:Ulsterbus_bus_1600_(EOI_8060)_1972_Leyland_National,_1980_Bangor_bus_rally.jpg | Aubrey Dale (original), cropped by User:Ultra7 | CC BY-SA 2.0 | front, door side, off side and rear |
 
 ## Published figures
 
