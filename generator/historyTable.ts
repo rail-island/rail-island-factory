@@ -46,8 +46,14 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-karosa-short": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (the flat 700 and wrapped 900 faces, window rhythm, tails)." },
   ],
+  "proc-vehicle-karosa-sm11": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (split wrapped panes at both ends, chrome grille, roof lights, folding doors)." },
+  ],
   "proc-vehicle-leyland-national": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (curved windscreen, three-pane dome, roof pod)." },
+  ],
+  "proc-vehicle-liaz-677": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked windscreen under a capped roof, mesh cheeks, tail glazed round its corners)." },
   ],
   "proc-vehicle-neoplan-skyliner": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked upper windscreen, diagonal side ribbons)." },

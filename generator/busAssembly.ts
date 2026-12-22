@@ -351,6 +351,8 @@ export interface DoorStyle {
   leaves?: number;
   /** Paint across each sliding leaf by height, [y0, y1, material], under its glass: the livery's bands carried over the door (none by default). */
   bands?: ReadonlyArray<readonly [number, number, string]>;
+  /** A wide rubber over each gap between sliding leaves, `w` across, riding on the leaf before it (none by default). */
+  rubber?: { mat: string; w: number };
   /** An open platform (a Routemaster's): the doorway and its frame, no leaves to open. */
   open?: boolean;
   /**
@@ -492,6 +494,7 @@ export class BusDraft {
               panel(low.glass ?? "glass", [[a1, at(a1) + 0.06], [b1, at(b1) + 0.06], [b1, top], [a1, top]], 0.026);
             } else if (st.lights) doorLights(mm, a, b, st.panes, st.lights, s, s * (hw + 0.02));
             else for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
+            if (st.rubber && l + 1 < leaves) block(mm, st.rubber.mat, b + 0.01 - st.rubber.w / 2, b + 0.01 + st.rubber.w / 2, st.bottom + 0.02, st.top - 0.02, ...onSide(s, hw + 0.007, hw + 0.032));
             // reaching 1 cm into the frame above and below, so no slit is left at either end
             if (l + 1 < leaves) block(mm, mat, b - 0.02, b + 0.04, st.bottom - 0.01, st.top + 0.01, ...onSide(s, hw - 0.022, hw + 0.002));
           });

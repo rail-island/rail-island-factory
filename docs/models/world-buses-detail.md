@@ -74,8 +74,8 @@ with two; [buses.md](buses.md)).
 | `veh-mb-o305` | 2,994 | 7,326 | the dark lamp band, the star on the nose and the tail, hatches in the red roof, gutters, the engine's louvres, service flaps |
 | `veh-skoda-14tr` | 3,152 | 7,356 | the trolley gear (converter box, rope reels, pole hooks), hatches, gutters, the motor's grille, service flaps |
 | `veh-adl-enviro400` | 3,020 | 7,292 | the staircase window behind the driver, the engine bay's louvres at both rear corners, the rear route box, hatches, gutters |
-| `veh-karosa-sm11` | 3,000 | 7,184 | the dark lamp band and the name, three hatches, gutters, the engine's grille behind the rear axle, service flaps |
-| `veh-liaz-677` | 2,908 | 7,552 | the glazed roof edge (skylights over every window, both sides), a chrome bar across the nose, hatches, the engine's louvres, service flaps; the rear door moved 10 cm back, clear of the rear arch's trim |
+| `veh-karosa-sm11` | 3,000 | 9,568 | curved ends and sides of its own (`karosaLiaz.ts`, [recognisable-buses.md](recognisable-buses.md)) |
+| `veh-liaz-677` | 2,908 | 9,674 | curved ends and sides of its own (`karosaLiaz.ts`, [recognisable-buses.md](recognisable-buses.md)), the doors behind the axles |
 | `veh-bristol-lodekka` | 3,030 | 9,908 | a body of its own (below) |
 | `veh-bussing-d2u` | 3,246 | 7,350 | the staircase window behind the driver, the engine's louvres, the rear route box, hatches, gutters |
 | `veh-tatra-500-hb` | 2,736 | 7,476 | chrome strips at the skirt, the rear engine's air intakes both sides, the roof rack and ladder, chrome bars across the nose, a hatch, service flaps |
@@ -96,6 +96,7 @@ must stay recognisable is:
 - **rear** - two curved panes in a tail that leans forward to the roof over a swollen boot, the boot
   lid's two seams, small upright lamps in chrome frames, the wrapping bumper.
 
+A door may show wide rubbers between its leaves (`DoorStyle.rubber`: the Karosa SM 11).
 The door's leaves carry the livery's bands (`DoorStyle.bands`, busAssembly.ts: paint by height on
 sliding leaves, none by default).
 

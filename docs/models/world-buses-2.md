@@ -38,7 +38,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-iveco-crossway` | Iveco Crossway | city | 12.1 x 2.55 x 3.18 | 2.7 / 8.75 | 2 | 2006 / 60 | 2,676 |
 | `veh-irizar-i8` | Irizar i8 | coach | 13 x 2.55 x 3.7 | 2.75 / 9.3 | 2 | 2014 / 55 | 2,684 |
 | `veh-solaris-urbino-12e` | Solaris Urbino 12 Electric | city | 12 x 2.55 x 2.9 | 2.7 / 8.6 | 3 | 2013 / 90 | 2,968 |
-| `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 7,184 |
+| `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 9,568 |
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.97 x 2.55 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | CN 2.3 / 8.8; BN 2.6 / 9.0 (12.3 m: rear +0.3) | CN 2; BN 3 | 2004 / 90 | about 7,700 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | about 6,600 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.37); 18.75 | 2.75 / 8.65; 2.75 / 7.9 / 15.1 | 3; 4 | 2017 / 95; 150 | 7,744 (NS 12 diesel) |
@@ -46,7 +46,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
-| `veh-liaz-677` | LiAZ-677 | city | 10.53 x 2.5 x 3 | 2.5 / 7.65 | 2 | 1967 / 110 | 7,552 |
+| `veh-liaz-677` | LiAZ-677 | city | 10.53 x 2.5 x 3 | 2.5 / 7.65 | 2 | 1967 / 110 | 9,674 |
 | `veh-liaz-5292` | LiAZ-5292 | city | 12 x 2.5 x 2.9 | 2.8 / 8.6 | 3 | 2004 / 108 | 2,956 |
 | `veh-ziu-9` | ZiU-9 | city, trolley | 11.83 x 2.5 x 3 | 2.4 / 8.4 | 3 | 1972 / 120 | 3,210 |
 

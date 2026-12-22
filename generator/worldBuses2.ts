@@ -9,6 +9,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
 import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
+import * as kl from "./karosaLiaz.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
@@ -367,16 +368,25 @@ export const SM11_PARAMS = liveryParam(["dpp", "DPP Praha"], ["csad", "\u010cSAD
 
 export function sm11Spec(p?: ParamValues): WorldBusSpec {
   const l = pick(SM11_PARAMS, {
-    dpp: { body: "#efe3c0", rub: "#3c3c3c", red: "#c42a26" },
+    dpp: { body: "#efe3c0", rub: "#3c3c3c", red: "#d8341f" },
     csad: { body: "#efe3c0", rub: "#3c3c3c", red: "#2a5aa8" },
   }, p);
-  return { ...highFloor({
-    length: 11.04, height: 2.9,
-    axles: [{ at: 2.35 }, { at: 7.65, drive: true }],
-    doors: [[0.3, 1.5], [4.4, 5.6], [8.9, 10.1]],
-    livery: l, rake: 0.05,
-    paint: [[-1, 12, 0.35, 0.86, "red"], [-1, 12, 0.78, 0.86, "rub"]],
-  }), detail: true, extras: refined.sm11 };
+  const eave = kl.SM11_EAVE;
+  return {
+    ...highFloor({
+      length: 11.04, height: 2.9,
+      axles: [{ at: 2.35 }, { at: 7.65, drive: true }],
+      doors: [[0.5, 1.6], [4.64, 6.08], [9.02, 10.42]],
+      livery: { ...l, archTrim: l.red!, seam: "#8c7f5e", plateYellow: "#e0b23a" }, paint: kl.sm11Bands(11.04),
+    }),
+    belt: 1.68, eave, tumble: 0.05, roofEdge: 0.42,
+    front: { from: 1.5, rake: 0.1, chamfer: [0.3, 0.3] }, rear: { from: 1.5, rake: 0.1, chamfer: [0.3, 0.3] },
+    pane: { glass: [1.71, 2.49], inset: 0.01, round: 0.09 }, windows: [[1.66, 8.96]], pitch: 1.46,
+    door: { bottom: 0.38, top: 2.5, leafMat: "body", panes: [[1.7, 2.42]], leafWidth: 0.37, rubber: { mat: "black", w: 0.048 }, bands: [[0.38, kl.SM11_PAINT.low, "red"], [...kl.SM11_PAINT.band, "red"]] },
+    screen: { y0: 1.6, y1: 2.5, half: 1.12 }, back: { window: [1.6, 2.5, 1.12], lamps: 0.7 },
+    mirrors: "none", displays: false, detail: true, extras: kl.sm11Extras,
+    faces: { front: kl.SM11_FRONT, rear: kl.SM11_REAR },
+  };
 }
 
 /**
@@ -697,16 +707,24 @@ export function laz695Spec(): WorldBusSpec {
 }
 
 export function liaz677Spec(): WorldBusSpec {
-  return { ...highFloor({
-    length: 10.53, height: 3.0,
-    axles: [{ at: 2.5 }, { at: 7.65, drive: true }],
-    // the rear door clear of the rear arch's trim
-    doors: [[0.4, 1.7], [8.4, 9.7]],
-    // the yellow city livery with a cream roof
-    livery: { body: "#f2b200", rub: "#3c3c3c", white: "#efe6c8" },
-    paint: [[-1, 11.6, 0.78, 0.86, "rub"], [-1, 11.6, 2.62, 3.0, "white"]],
-    rake: 0.15,
-  }), detail: true, extras: refined.liaz677 };
+  return {
+    ...highFloor({
+      length: 10.53, height: 3.0,
+      axles: [{ at: 2.5 }, { at: 7.65, drive: true }],
+      // behind each axle: the front overhang is the engine's and the driver's
+      doors: [[3.18, 4.46], [8.76, 10.04]],
+      // the works' cream and maroon, on the Moscow transport museum's bus
+      livery: { body: "#efd68a", maroon: "#781524", roof: "#efdba0", mesh: "#a08c55", seam: "#4c3a22", archTrim: "#c9ccd0", door: "#dcb75c", fogYellow: "#e6cf2e" },
+      paint: kl.liazBands(10.53),
+    }),
+    belt: 1.7, eave: kl.LIAZ_EAVE, tumble: 0.04, roofEdge: 0.4,
+    front: { from: 1.5, rake: 0.25, chamfer: [0.5, 0.4] }, rear: { from: 2.6, rake: 0.05, chamfer: [0.32, 0.45] },
+    pane: { glass: [1.75, 2.67], inset: 0.01, round: 0.08 }, windows: [[1.9, 10.13]], pitch: 1.372,
+    door: { bottom: 0.38, top: 2.54, leafMat: "door", panes: [[1.72, 2.44]], leafWidth: 0.35 },
+    screen: { y0: 1.64, y1: 2.48, half: 1.12 }, back: { window: [1.77, 2.6, 1.15], lamps: 0.9 },
+    mirrors: "none", displays: false, detail: true, extras: kl.liazExtras,
+    faces: { front: kl.LIAZ_FRONT, rear: kl.LIAZ_REAR },
+  };
 }
 
 export function liaz5292Spec(): WorldBusSpec {

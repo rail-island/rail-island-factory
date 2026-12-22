@@ -1025,39 +1025,6 @@ export const enviro400: Extras = (c, s) => {
   gutters(c, s, s.eave - 0.08);
 };
 
-/** Karosa SM 11: the dark lamp band and the name on the nose, three hatches, gutters, the engine's grille behind the rear axle on the left. */
-export const sm11: Extras = (c, s) => {
-  noseName(c, s, s.lamps.y1 + 0.22, true);
-  hatches(c, s, [2.5, 6.0, 9.5]);
-  gutters(c, s, s.eave - 0.1);
-  louvres(c, -1, 8.9, 10.4, 0.5, 0.8);
-  serviceFlaps(c, s);
-};
-
-/**
- * LiAZ-677: the glazed roof edge over the windows (skylights both sides), a chrome bar
- * across the nose under the lamps, hatches, the engine's louvres at the rear left.
- */
-export const liaz677: Extras = (c, s) => {
-  for (const [u0, u1] of s.windows) {
-    const n = Math.max(1, Math.round((u1 - u0) / s.pitch));
-    const w = (u1 - u0) / n;
-    for (let i = 0; i < n; i++) {
-      const [x0, x1] = [c.x(u0 + (i + 1) * w) + 0.08, c.x(u0 + i * w) - 0.08];
-      c.d.fit("skylights", (x0 + x1) / 2, () => {
-        for (const sd of [-1, 1]) {
-          sideSlab(c.m(), "frame", c.frame, sd, x0 - 0.03, x1 + 0.03, s.eave + 0.004, s.eave + 0.075, 0.008);
-          sideSlab(c.m(), "glassLight", c.frame, sd, x0, x1, s.eave + 0.014, s.eave + 0.065, 0.016);
-        }
-      });
-    }
-  }
-  c.d.fit("nose bar", c.nose, () => endSlab(c.m(), "chrome", c.frame, 1, -c.hw + 0.62, c.hw - 0.62, s.lamps.y0 - 0.02, s.lamps.y0 + 0.015, 0.02));
-  hatches(c, s, [3.0, 7.0], "white");
-  louvres(c, -1, 8.6, 9.9, 0.48, 0.78);
-  serviceFlaps(c, s);
-};
-
 /** Bussing D2U: the staircase window behind the driver, the engine's louvres at the rear left, the rear route box, hatches and gutters. */
 export const d2u: Extras = (c, s) => {
   staircase(c, s, -1, 1.4, 2.6, 0.9);
