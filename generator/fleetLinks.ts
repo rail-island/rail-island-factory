@@ -843,8 +843,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-irisbus-crossway-le": [
     { title: "Wikipedia: Iveco Crossway", url: "https://en.wikipedia.org/wiki/Iveco_Crossway" },
-    { title: "Wikimedia Commons: Iveco Crossway LE n\u00b01301 (vue avant droit) - TouGo (Voglans).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Crossway_LE_n%C2%B01301_(vue_avant_droit)_-_TouGo_(Voglans).jpg" },
-    { title: "Wikimedia Commons: Mark GR163711 Iveco Crossway LE Rhaezuens 250515.jpg", url: "https://commons.wikimedia.org/wiki/File:Mark_GR163711_Iveco_Crossway_LE_Rhaezuens_250515.jpg" },
+    { title: "Wikimedia Commons: Stenbus 1773, prav\u00e1 strana.jpg", url: "https://commons.wikimedia.org/wiki/File:Stenbus_1773,_prav%C3%A1_strana.jpg" },
+    { title: "Wikimedia Commons: Stenbus 1773, \u010delo a prav\u00e1 strana.jpg", url: "https://commons.wikimedia.org/wiki/File:Stenbus_1773,_%C4%8Delo_a_prav%C3%A1_strana.jpg" },
+    { title: "Wikimedia Commons: Jablonec nad Nisou, Doln\u00ed n\u00e1m\u011bst\u00ed, autobus Crossway.jpg", url: "https://commons.wikimedia.org/wiki/File:Jablonec_nad_Nisou,_Doln%C3%AD_n%C3%A1m%C4%9Bst%C3%AD,_autobus_Crossway.jpg" },
+    { title: "Wikimedia Commons: J\u00edlovi\u0161t\u011b, Pra\u017esk\u00e1, Crossway 1151, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:J%C3%ADlovi%C5%A1t%C4%9B,_Pra%C5%BEsk%C3%A1,_Crossway_1151,_zezadu.jpg" },
+    { title: "Wikimedia Commons: Irisbus Crossway LE 12M 7823, Brno, Rosick\u00e1 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Crossway_LE_12M_7823,_Brno,_Rosick%C3%A1_02.jpg" },
+    { title: "Wikimedia Commons: Brno, Bene\u0161ova, smy\u010dka Hlavn\u00ed n\u00e1dra\u017e\u00ed, Irisbus Crossway LE 12M \u010d. 7813 (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Bene%C5%A1ova,_smy%C4%8Dka_Hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD,_Irisbus_Crossway_LE_12M_%C4%8D._7813_(01).jpg" },
+    { title: "Wikimedia Commons: Crossway LE \u010d\u00edslo 1254 Veolia Transport Praha.jpg", url: "https://commons.wikimedia.org/wiki/File:Crossway_LE_%C4%8D%C3%ADslo_1254_Veolia_Transport_Praha.jpg" },
+    { title: "Wikimedia Commons: Iveco Crossway LE, -4504, DP Praha (41982013495).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Crossway_LE,_-4504,_DP_Praha_(41982013495).jpg" },
+    { title: "Wikimedia Commons: Praha, H\u00e1je, Crossway Veolia.JPG", url: "https://commons.wikimedia.org/wiki/File:Praha,_H%C3%A1je,_Crossway_Veolia.JPG" },
+    { title: "Wikimedia Commons: Liberec, F\u00fcgnerova, autobus 704 na lince 12.jpg", url: "https://commons.wikimedia.org/wiki/File:Liberec,_F%C3%BCgnerova,_autobus_704_na_lince_12.jpg" },
   ],
   "proc-vehicle-irisbus-citelis": [
     { title: "Wikipedia: Irisbus Citelis", url: "https://en.wikipedia.org/wiki/Irisbus_Citelis" },
