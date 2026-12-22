@@ -361,7 +361,7 @@ export interface DoorStyle {
    */
   swing?: "out";
   /** A sliding leaf's lower part in another material, up to a line that slopes along it, `line` its height at the leaf's tail and nose ends; the first pane's glass ("glass" unless named) stands 6 cm over it. */
-  lower?: { mat: string; line: readonly [number, number]; glass?: string };
+  lower?: { mat: string; line: readonly [number, number]; glass?: string; /** A low light in the panel, its height range. */ foot?: readonly [number, number] };
   /** A sliding leaf's panes as lights with rounded ends in black rubber: how far the glass stops short of the leaf's edges and its corner radius (square panes 6 cm in when absent). */
   lights?: { inset: number; round: number };
 }
@@ -492,6 +492,7 @@ export class BusDraft {
               const [a1, b1, top] = [a + 0.06, b - 0.06, st.panes[0]![1]];
               panel(low.mat, [[a + 0.004, st.bottom - 0.003], [b - 0.004, st.bottom - 0.003], [b - 0.004, at(b)], [a + 0.004, at(a)]], 0.024);
               panel(low.glass ?? "glass", [[a1, at(a1) + 0.06], [b1, at(b1) + 0.06], [b1, top], [a1, top]], 0.026);
+              if (low.foot) panel(low.glass ?? "glass", [[a1, low.foot[0]], [b1, low.foot[0]], [b1, low.foot[1]], [a1, low.foot[1]]], 0.028);
             } else if (st.lights) doorLights(mm, a, b, st.panes, st.lights, s, s * (hw + 0.02));
             else for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
             if (st.rubber && l + 1 < leaves) block(mm, st.rubber.mat, b + 0.01 - st.rubber.w / 2, b + 0.01 + st.rubber.w / 2, st.bottom + 0.02, st.top - 0.02, ...onSide(s, hw + 0.007, hw + 0.032));

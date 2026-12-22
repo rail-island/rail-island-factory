@@ -240,11 +240,30 @@ Not redrawn yet.
 
 ## sor-cn12
 
-Not redrawn yet.
+`generator/sorBuses.ts`; the CN 12 in Arriva's teal and cream. Side at 38 px/m, front at 86 px/m, tail at 114 px/m.
+
+- **Front**: a flat windscreen raked 0.5 m over its height under a long sloping brow with two small markers; the
+  bonnet's lid as a U with a thin slot dipping under the badge; clear corner lamps, amber outside; hung mirrors.
+- **Side**: the roof, the window heads and (on the left) the sills climb over the middle door to the raised rear;
+  the driver's window and the front door's light are cut on a slope; a thin black line at 1.0 m; the engine's
+  grille low on the left only. The CNG bus carries one rounded fairing 0.6 m high.
+- **Tail**: a wide window up under the roof, three louvres right across under it, stacked lamps round the corners,
+  a plain flap, red markers in the roof's corners.
+- **Differs**: the front door stays upright and 0.17 m further back (its real edge follows the pillar); the
+  Semily livery has no photograph.
 
 ## sor-ns
 
-Not redrawn yet.
+`generator/sorBuses.ts`; the NS 12 in Liberec's colours (approx.; Plzen's follow the photographs). Front and tail
+at 120 px/m, sides from Alba Iulia and Bratislava.
+
+- **Front**: a tall bowed windscreen to 1.2 m running into a black visor; a V across the nose between lamp pods
+  with a row of day lamps; the bowl under it on two legs; trunk-like mirrors from the roof's edge.
+- **Side**: a coloured hoop up the front pillars and over the roof's hump; the black glass band dropping to the
+  floor ahead of the front axle, an arch over the wheel; engine louvres on the left at the tail; the tail's cap.
+- **Tail**: the black window band dipping in a V over the flap, its louvre left and window right; three ringed
+  lamps a side in silver panels; black bumper corners; a camera hood under the cap.
+- **Differs**: the visor's and the mirrors' curves are faceted; the cab side's displays are left out.
 
 ## tatra-500-hb
 

@@ -17,6 +17,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-sor-ns-18-bratislava.jpg` | SOR NS 18 Bratislava.jpg | https://commons.wikimedia.org/wiki/File:SOR_NS_18_Bratislava.jpg | Mirec240 | CC BY-SA 4.0 | shape, doors, front, livery |
 | `photo-sornsg18-ba37.jpg` | SORNSG18 BA37.jpg | https://commons.wikimedia.org/wiki/File:SORNSG18_BA37.jpg | Johnathen2004 | CC BY-SA 4.0 | shape, doors, front, livery |
 | `photo-plzensky-autobus-sor-ns-18.jpg` | Plzeňský autobus SOR NS 18.png | https://commons.wikimedia.org/wiki/File:Plze%C5%88sk%C3%BD_autobus_SOR_NS_18.png | Plzen1234 | CC BY-SA 4.0 | shape, doors, front, livery |
+| `photo-sor-nsg-12-baska-u-cihelny.jpg` | SOR NSG 12 - Baška, u cihelny.jpg | https://commons.wikimedia.org/wiki/File:SOR_NSG_12_-_Ba%C5%A1ka,_u_cihelny.jpg | Daniel Ulčák | CC BY-SA 4.0 | the tail head-on |
+| `photo-sor-ns-12-alba-iulia-2.jpg` | SOR NS 12 - Alba Iulia (2).jpg | https://commons.wikimedia.org/wiki/File:SOR_NS_12_-_Alba_Iulia_(2).jpg | Kyah117 | CC BY 4.0 | the door side: door and window rhythm, the roof's humps |
 
 Supplied by the user in the chat (origin and author not stated; kept as modelling references only):
 
