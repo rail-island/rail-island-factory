@@ -9,7 +9,7 @@ One parametric model, `veh-cd-810`; the 812 / 912 photos are in [cd-812](../cd-8
 - Author: Saechsische IV K
 - Licence: CC0
 - Date: 2021-06-12
-- Shows: two 810s broadside, one in the blue and white RegioMouse paint, one red with the ivory band: the window and door layout, the band heights, the two-axle running gear and the underfloor engine.
+- Shows: two 810s broadside, one in the blue and white RegioMouse paint, one red with the ivory band: the window and door layout, the band heights, the two-axle running gear, the underfloor engine; in profile the raked windscreens under the overhanging roof peak. The main source of the side's measurements.
 
 ## photo-m152-0604-martinice.jpg
 
@@ -18,7 +18,7 @@ One parametric model, `veh-cd-810`; the 812 / 912 photos are in [cd-812](../cd-8
 - Author: Jiri Erben
 - Licence: CC BY-SA 3.0
 - Date: 2018-10-06
-- Shows: the preserved M 152.0604 in the original red and cream paint (the model's default livery and its illustrative number).
+- Shows: the preserved M 152.0604 in the original red and cream paint (the model's default livery and its number).
 
 ## photo-810-225-cicenice.jpg
 
@@ -54,4 +54,4 @@ One parametric model, `veh-cd-810`; the 812 / 912 photos are in [cd-812](../cd-8
 - Author: Tomas Sagner
 - Licence: CC BY-SA 3.0
 - Date: 2008-05-17
-- Shows: 810 563-7 in the blue and white paint: the yellow lamp band on the face, the white upper face and the blue lower one, the plough's yellow edge.
+- Shows: 810 563-7 in the blue and white paint: the yellow lamp band on the face, the white upper face and the blue lower one, the plough's yellow edge, the white cab sides, the grey roof peak. The blueWhite livery's number.

@@ -26,7 +26,29 @@ construction belongs in the model's own document.
 
 ## cd-810
 
-Not redrawn yet.
+CD 810 (CSD M 152.0), `generator/dmu810.ts` and `cd810Cab.ts`; photographs in `assets/cd-810/PHOTOS.md`.
+
+- **Front**: two big, nearly square windscreens (1.37 by 0.94 m) in rubber, 70 mm apart, under a deep arched roof
+  peak; the peak carries twin lamps in a 0.5 m oval with a bright rim. A box at each corner of the lamp band, 0.14 m
+  proud and running back round the corner, with two lamps in broad rims (outer red, inner white). A beam between
+  wide flat-sided buffers, a screw coupling, two hoses with red cocks, the arm beside the coupling, and an apron with
+  its lower corners cut away and (from CD's years) a yellow edge.
+- **Side**: in profile the screens lean back and the peak stands out over them, a notch at both ends of the car.
+  Six equal windows whose upper third is a light-rimmed hopper; one sliding leaf at each end with "2" on it, the long
+  handrail beside it, a step on brackets below, its edge yellow (grey on 810 225); the narrow rounded cab window; the floor line cut up between the doors.
+- **Below and on the roof**: two axles 8 m apart on long leaf springs; two leaning engine covers under windows 4 and
+  5; toward the -X end a flat ventilator, then the round exhaust stack. Both ends are the same.
+- **Measured**: side from `photo-810-cercany.jpg` (28.5 px/m; body 373 px): windows 2.04 to 11.06 m, pitch 1.52 m
+  (drawn 1.536), door 0.93 to 1.83 m, covers 6.3 to 9.5 m, sill line 1.95 m, eave 3.04 m, roof 3.42 m. Face from
+  `photo-810-545-front.jpg` (about 400 px/m at the near corner): lamps 0.29 m apart in rims of 0.25 m, box 0.34 m
+  high, band 1.27 to 1.95 m, apron from 0.7 m down to 0.26 m, cut at about 36 degrees.
+- **Liveries**, each its photographed car: M 152.0604 (`red`: red lamp boxes, black beam and apron, yellow
+  lettering, CSD crest), 810 225-3 (yellow band, dark apron), 810 563-7 (white cab sides, yellow face, grey peak),
+  810 545-4 (red doors), 810 290-7 (CD blue).
+- **Differs or guessed**: the peak stands near upright over the screens, where the side photograph suggests it leans out; the mirrors are folded
+  against the side (loading gauge); hopper lights are shut; the engine covers are drawn on both sides at the same
+  place, one side only being documented; 810 225's apron edge is lost in shadow and drawn plain; the small inscriptions,
+  the cab sun blinds and the red marker flags are left out.
 
 ## cd-y-coach
 
