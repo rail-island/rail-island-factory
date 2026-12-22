@@ -18,6 +18,7 @@ import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
 // the CabriO and the Ngong Ping cabin are built by their own modules; their specs state datums and ropes
 import { cabrioSpec, stanserhornCabrio, stanserhornCabrioLod } from "./stanserhornCabrio.ts";
 import { rooseveltTramSpec } from "./rooseveltTram.ts";
+import { peak2PeakCabinSpec } from "./peak2PeakCabin.ts";
 import { buildNgongPingCabin, buildNgongPingCabinLod } from "./ngongPingCabin.ts";
 
 const paint = (color: string, metallic = 0.25, roughness = 0.35): MaterialSpec => ({ color, metallic, roughness });
@@ -100,20 +101,9 @@ export const GLASS_FLOOR_PARAMS: readonly ParamSpec[] = [{
   values: [{ value: "standard", title: "Standard" }, { value: "glassFloor", title: "Glass floor" }],
 }];
 
-/** The Peak 2 Peak 3S cabin, Whistler: 28 places, two track ropes 0.8 m apart; red, the two glass-floor cabins of the 28 silver. */
+/** The Peak 2 Peak 3S cabin, Whistler: 28 places, two track ropes 0.8 m apart; red, the two glass-floor cabins of the 28 silver (peak2PeakCabin.ts). */
 export function peak2PeakSpec(params?: ParamValues): CabinSpec {
-  const p = resolveParams(GLASS_FLOOR_PARAMS, params);
-  return {
-    hx: 2.05, hz: 1.3, corner: 0.55, sill: 0.42,
-    stations: stations({ decks: [[0.92, 2.3]], roof: 2.65, lean: 0.08, dome: 0.32, body: "body", roofMat: "roof", bottom: p.variant === "glassFloor" ? "glass" : undefined, stripes: [[0.3, 0.42, "rubber"]] }),
-    glass: { y0: 0.92, y1: 2.3 },
-    posts: { xs: spread(1.35, 4), zs: [0], mat: "body" },
-    doors: { x: [[-0.6, 0.6]], y1: 2.22, mat: "frame", both: true },
-    hanger: { kind: "carriage", rope: 5.4, track: 0.4, length: 2.6, sheaves: 4, arm: { w: 0.5, d: 0.3, top: 0.3 } },
-    palette: p.variant === "glassFloor"
-      ? { body: paint("#bfc4c8", 0.45, 0.3), roof: paint("#bfc4c8", 0.45, 0.3) }
-      : { body: paint("#b81d24"), roof: paint("#b81d24") },
-  };
+  return peak2PeakCabinSpec(resolveParams(GLASS_FLOOR_PARAMS, params).variant === "glassFloor");
 }
 
 /** The Titlis Rotair: a round aerial tram cabin for 80 whose floor turns a full circle on the way up. */

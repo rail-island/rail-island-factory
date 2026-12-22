@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `generator/peak2PeakCabin.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -17,7 +17,7 @@ cars).
 |---|---|---|---|---|---|---|---|
 | `veh-doppelmayr-omega` | Doppelmayr Omega IV | 2.29 x 4.87 x 2.25 | grip (its own) | 4.45 / 0.9147 | 0.40 / 0.0822 | 4,982 | 98 |
 | `veh-poma-funitel` | Funitel Cabin | 3.10 x 4.20 x 3.63 | funitel | 3.55 / 0.8442 | 0.42 / 0.0999 | 2,168 | 94 |
-| `veh-peak-2-peak` | Peak 2 Peak Cabin | 4.16 x 5.95 x 2.72 | carriage | 5.40 / 0.9083 | 0.42 / 0.0706 | 2,308 | 74 |
+| `veh-peak-2-peak` | Peak 2 Peak Cabin | 3.25 x 5.95 x 2.85 | carriage, own drawing | 5.40 / 0.9083 | 0.42 / 0.0706 | 7,968 | 98 |
 | `veh-stanserhorn-cabrio` | Stanserhorn Cabrio | 8.45 x 5.10 x 4.98 | side (own module) | 3.45 / 0.6765 | 0.45 / 0.0882 | 7,965 | 88 |
 | `veh-titlis-rotair` | Titlis Rotair | 6.26 x 7.74 x 6.29 | carriage | 7.20 / 0.9296 | 0.45 / 0.0581 | 3,612 | 92 |
 | `veh-vanoise-express` | Vanoise Express | 9.26 x 10.15 x 4.72 | carriage | 9.60 / 0.9463 | 0.50 / 0.0493 | 4,108 | 100 |
@@ -81,7 +81,7 @@ range, and every variant at the same datums.
   designs build them with `stations()` in `worldCabins.ts`: a rounded belly to the outer line
   at 0.3 m, optional stripes (the rubber bumper, a belt), each glazed deck recessed 3 cm and
   leaning in by `lean`, the body between decks, the roof rounding in by `dome`. A glass
-  `bottom` paints the belly glass (the glass-floor variants). The window posts are bars laid on
+  `bottom` paints the belly glass. The window posts are bars laid on
   the glazing from `glass.y0` to `glass.y1`, following its lean; each door is two jambs, a
   header and the leaves' joint, as bars on the skin, and a steel sill plate whose top is the
   sill, on the platform side (+z) or, with `both`, on both sides.
@@ -120,6 +120,14 @@ Also drawn through `CabinSpec.own`. The **Roosevelt Island tram** (`generator/ro
 cabin: leaning ends, white lettering across the door leaves, grey ends with louvres, two A-frames with
 ladders, and two curved arms joining a carriage split over track ropes 3.6 m apart.
 
+### The Peak 2 Peak cabin
+
+Also drawn through `CabinSpec.own` (`generator/peak2PeakCabin.ts`, `test/face-peak-2-peak.test.ts`): four barrel sides in red
+rims, dark glass with black joints, vent flaps, horned corner bumpers, the logo and lettering on every face, doors on
++z only with the guide rail under them; two holed trusses on rubber mounts, and a beam across the roof that curves up into the
+arm on the door side, hung from a pin outside the eight sheaves. Proportions come from six photographs' cameras solved together;
+the game's rope and sill leave the cabin 2.2 m high and its hanger 5 % short. The `glassFloor` cabin is the photographed silver one.
+
 ## Ngong Ping 360
 
 Drawn by its own module, `ngongPingCabin.ts` (the spec states only the datums): the barrel-sided cabin
@@ -149,8 +157,8 @@ and marked approx. in each `SOURCES.md`; the hanger heights in particular are es
 - The Sugarloaf cabin follows the photographed current glass cabins (2008, approx.), not the
   1972 generation the list first named.
 - The Rotair's turning floor is not a part: the game has no clip for it yet.
-- Hangers are drawn straight and centred; several real ones are offset or curved (the Peak 2
-  Peak's); the redrawn cabins have their real arms.
+- Hangers are drawn straight and centred; several real ones are offset or curved; the redrawn
+  cabins have their real arms.
 - The glass is opaque tinted glass, as everywhere in the factory.
 
 ## Checking

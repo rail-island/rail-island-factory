@@ -5,7 +5,7 @@
 // and its parameters change what they say.
 
 import { describe, expect, it } from "vitest";
-import { buildCabin, cabinDatums, cabinRopes } from "../generator/cabinKit";
+import { cabinDatums, cabinRopes } from "../generator/cabinKit";
 import { cabinRopeFracs, WORLD_CABIN_SPECS, WORLD_CABINS } from "../generator/worldCabins";
 import { DESIGNS } from "../generator/generate";
 import { proceduralId } from "../generator/modelId";
@@ -74,15 +74,6 @@ describe("the world cable car cabins", () => {
       const tops = coverageCombinations(c.params, c.finishParams).map((p) => cabinDatums(c.spec(p)));
       for (const t of tops) expect(t).toEqual(tops[0]);
     }
-  });
-
-  it("paints the glass-floor variants' belly glass and the standard ones' in the body colour", () => {
-    const belly = (id: string, params: Record<string, string>): string[] => {
-      const c = WORLD_CABIN_SPECS.find((x) => x.id === id)!;
-      return [...new Set(tris(buildCabin(c.spec(params)).toGlb(id)).filter((t) => t.p.every((p) => p[1] < 0.06)).map((t) => t.material))];
-    };
-    expect(belly("veh-peak-2-peak", { variant: "glassFloor" })).toEqual(["glass"]);
-    expect(belly("veh-peak-2-peak", { variant: "standard" })).not.toContain("glass");
   });
 
   // the Ngong Ping 360 cabin is drawn by its own module (ngongPingCabin.ts), measured from photographs
