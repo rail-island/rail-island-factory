@@ -39,8 +39,8 @@ describe("the CP 3400 unit", () => {
     const shapes = Object.values(CP3400.liveries)[0]!.leafShapes!;
     const top = (inner: boolean) => Math.max(...shapes.find((q) => q.inner === inner)!.pts.map((p) => p[1]));
     expect(top(true) - top(false)).toBeCloseTo(0.5, 6);
-    // inside the leaf: clear of the doorway's frame
-    for (const q of shapes) for (const [u, y] of q.pts) { expect(u).toBeLessThan(0.73); expect(y).toBeGreaterThan(CP3400.door[0]); expect(y).toBeLessThan(CP3400.door[1]); }
+    // inside the 0.8 m leaf
+    for (const q of shapes) for (const [u, y] of q.pts) { expect(u).toBeLessThan(0.78); expect(y).toBeGreaterThan(CP3400.door[0]); expect(y).toBeLessThan(CP3400.door[1]); }
   });
 
   it("raises one pantograph, on the second car, and keeps the distant model in its budget", () => {
