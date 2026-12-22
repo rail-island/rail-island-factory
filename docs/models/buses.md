@@ -1,7 +1,7 @@
 # Buses
 
 **Covers** - the buses transferred from vlakosimdb's `db/motocar`: the two parametric Karosa families (short and articulated), the Karosa-Renault City Bus 12M and 18M, the Mercedes-Benz Citaro (two liveries) and O 345 G, the Solaris Urbino 15 and Bus 1; how a bus is built (the clipped shell, the fittings, the detail, the assembly into parts), where every measure comes from, and the tests.
-**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
+**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/mercedesCity.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
 **See also** - [world-buses.md](world-buses.md) (the world buses on the same builder), [vehicle-rig.md](vehicle-rig.md) (steered wheels, sections, the joint), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -21,9 +21,9 @@ cabin adds 370-620 within the interiors' own cap ([interiors.md](interiors.md)).
 | `veh-karosa-long` | Karosa Long | `variant`: `b741` (default), `b941`, `b941e`, `b961` | articulated, 17.355 / 17.615 / 17.59 m | 13,200-13,800 |
 | `veh-karosa-renault-citybus-12m` | Karosa Renault City Bus 12M | `bus_karrencity12m` | low floor, 11.99 m | 6,300 |
 | `veh-karosa-renault-citybus-18m` | Karosa Renault City Bus 18M | `bus_karrencity18m` | articulated low floor, 17.80 m | 9,800 |
-| `veh-mb-citaro` | Mercedes-Benz Citaro | `bus_mb_citaro` | O 530, 11.95 m, white and teal | 6,450 |
-| `veh-mb-citaro-blue` | Mercedes-Benz Citaro (blue) | `bus_mb_citarob` | the same bus in dark blue | 6,450 |
-| `veh-mb-o345-g` | Mercedes-Benz O 345 G | `bus_mb_o345` | articulated, 17.94 m, 2-2-2-2 doors | 9,850 |
+| `veh-mb-citaro` | Mercedes-Benz Citaro | `bus_mb_citaro` | O 530, first generation, 11.95 m, cream and aquamarine | 10,000 |
+| `veh-mb-citaro-blue` | Mercedes-Benz Citaro (blue) | `bus_mb_citarob` | the same bus in dark blue | 9,300 |
+| `veh-mb-o345-g` | Mercedes-Benz O 345 G | `bus_mb_o345` | articulated, 17.94 m, 2-2-2-2 doors, yellow and red | 14,400 |
 | `veh-solaris-urbino-15` | Solaris Urbino 15 | `solaris_urbino_15` | three axles, 14.59 m | 8,150 |
 | `veh-bus-1` | Bus 1 | `bus_1` | vlakosimdb's generic coach, 11.3 m | 5,900 |
 
@@ -64,7 +64,7 @@ resolve - the front masks, lamps, mirrors, grilles, the joint.
   source's 2.6 m; Bus 1, which is no real bus, keeps 2.40 m.
   Heights follow the sources: the Karosas' roof crown at the XML's 3.10 m, the
   hatches bringing them to the quoted 3.165 m; the City Bus at 2.924 m, its 18M's
-  joint fairings to 3.185 m; the Citaro's roof at 2.869 m, its pod to 3.1 m; the
+  joint fairings to 3.185 m; the Citaro's roof at 2.869 m, the blue one's cover to 3.1 m; the
   O 345 G's at 2.994 m; the Urbino's roof at 2.85 m without its pods.
 - The vlakosimdb side textures put each bus's door side on `z_inc`, which is the
   factory's right (+Z). The Citaro's source draws its doors on `z_dec`; the factory
@@ -182,20 +182,8 @@ runs, axles, and a `details` callback for the nose, the tail and the roof.
   the engine flap, the Renault and Karosa names under the rear window, the flap's
   latches, red and reversing lamps in the black band, a black bumper with reflectors. The 18M's joint ends
   ramp up on the roof, as the XML's `roof2` outlines and the photographs show.
-- **Citaro**: an upright box, its front corners curving round wide (0.42 m along the side,
-  0.26 m across) with the windscreen and the lamp clusters wrapped round them, a black glazing band ending short of the white tail
-  (which carries the rear window and the engine grille), the destination display in a
-  black panel over the windscreen, "rabbit ear" mirrors, a roof pod and the engine's
-  intake tower at the rear left; the star on the front grille, round lenses in the
-  corner clusters, the name, a black bumper foot; at the rear the name and the star
-  under the window, the engine flap's seam and latches, the plate lamp, reflectors.
-- **O 345 G** (photographs): a flat front with a one-piece windscreen to the roof,
-  the destination display in its top, over a black band; lamp clusters low in the
-  corners with fog lamps under them, indicators outside, the big star and louvres in
-  the white panel, a grey bumper on a rubber strip; at the rear the flap's seam, the
-  star and latches, the plate lamp and reflectors; black-framed windows, a dark
-  rubbing strip, four double doors 1.25 m wide (2-2-2-2, the last one in the trailer's tail), a
-  roof air-conditioning box, the engine grille at the trailer's rear right.
+- **Citaro** and **O 345 G**: curved ends (`generator/mercedesCity.ts`), drawn from photographs, not from the
+  textures: [recognisable-buses.md](recognisable-buses.md#mb-citaro).
 - **Urbino 15**: a big windscreen under a black visor into the roof, "cat's-eye"
   clusters of three chrome-ringed round lamps with an indicator outside, fog lamps, the
   Solaris badge and name, a long and a short wiper, a green skirt and roof band; at the

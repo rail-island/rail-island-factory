@@ -20,6 +20,15 @@ with any model.
   BKM Bialystok No. 660 (green/white) almost head-on: the front mask, windscreen split,
   headlamps, grille panel, bumper and mirrors.
 
+More photographs, downloaded by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-2665-77-1.jpg` | 2665 77-1.jpg | https://commons.wikimedia.org/wiki/File:2665_77-1.jpg | Qubal | CC BY 3.0 | a second bus of the default livery |
+| `photo-darzini-autobus-na-konecne-stanici.jpg` | Dārziņi, autobus na konečné stanici.jpg | https://commons.wikimedia.org/wiki/File:D%C4%81rzi%C5%86i,_autobus_na_kone%C4%8Dn%C3%A9_stanici.jpg | Dezidor | CC BY 3.0 | the door side at the tail: the window and the louvred grille behind the last door |
+| `photo-mercedes-benz-autobusy-haje-zezadu-01.jpg` | Mercedes-Benz autobusy, Háje, zezadu (01).jpg | https://commons.wikimedia.org/wiki/File:Mercedes-Benz_autobusy,_H%C3%A1je,_zezadu_(01).jpg | ŠJů (cs:ŠJů) | CC BY-SA 3.0 | the tail (of a rigid O 345): window, star, lamp blocks |
+| `photo-mercedes-benz-conecto-n12327-vue-arriere-buscool-chambery.jpg` | Mercedes-Benz Conecto n°12327 (vue arrière) - Buscool (Chambéry).jpg | https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Conecto_n%C2%B012327_(vue_arri%C3%A8re)_-_Buscool_(Chamb%C3%A9ry).jpg | Anthony Levrot | CC BY-SA 4.0 | the tail close (of a rigid Conecto), its heights |
+
 ## Dimensions
 
 | Item | Value |

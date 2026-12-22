@@ -1086,6 +1086,23 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-mb-arocs": [
     { title: "Wikimedia Commons: MERCEDES-BENZ Arocs 963-8-H, Aasloop.jpg", url: "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_Arocs_963-8-H,_Aasloop.jpg" },
   ],
+  "proc-vehicle-mb-citaro": [
+    { title: "Wikipedia: Mercedes-Benz Citaro", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_Citaro" },
+    { title: "Wikimedia Commons: Arriva 529.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_529.jpg" },
+    { title: "Wikimedia Commons: Arriva 531.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_531.jpg" },
+    { title: "Wikimedia Commons: Arriva 534.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_534.jpg" },
+    { title: "Wikimedia Commons: Arriva 536.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_536.jpg" },
+    { title: "Wikimedia Commons: Arriva 522.jpg", url: "https://commons.wikimedia.org/wiki/File:Arriva_522.jpg" },
+    { title: "Wikimedia Commons: Citaro Seite.jpg", url: "https://commons.wikimedia.org/wiki/File:Citaro_Seite.jpg" },
+    { title: "Wikimedia Commons: ELavoir 2Gareroutiere2.JPG", url: "https://commons.wikimedia.org/wiki/File:ELavoir_2Gareroutiere2.JPG" },
+    { title: "Wikimedia Commons: 351 EMT - Flickr - antoniovera1.jpg", url: "https://commons.wikimedia.org/wiki/File:351_EMT_-_Flickr_-_antoniovera1.jpg" },
+  ],
+  "proc-vehicle-mb-citaro-blue": [
+    { title: "Wikipedia: Mercedes-Benz Citaro", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_Citaro" },
+    { title: "Wikimedia Commons: SBG S\xfcdbadenBus, blau, Mercedes-Benz Citaro.jpg", url: "https://commons.wikimedia.org/wiki/File:SBG_S%C3%BCdbadenBus,_blau,_Mercedes-Benz_Citaro.jpg" },
+    { title: "Wikimedia Commons: ELavoir 2Gareroutiere2.JPG", url: "https://commons.wikimedia.org/wiki/File:ELavoir_2Gareroutiere2.JPG" },
+    { title: "Wikimedia Commons: 5. autobuss uz Me\u017eciema ielas.jpg", url: "https://commons.wikimedia.org/wiki/File:5._autobuss_uz_Me%C5%BEciema_ielas.jpg" },
+  ],
   "proc-vehicle-mb-ecitaro": [
     { title: "Wikipedia: Mercedes-Benz Citaro", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_Citaro" },
     { title: "Wikimedia Commons: Mercedes Benz eCitaro bvg Berlin (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes_Benz_eCitaro_bvg_Berlin_(cropped).jpg" },
@@ -1113,6 +1130,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Mercedes-Benz O305", url: "https://en.wikipedia.org/wiki/Mercedes-Benz_O305" },
     { title: "Wikimedia Commons: Mercedes-Benz O 305 Heppenheim 100 1915.JPG", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_O_305_Heppenheim_100_1915.JPG" },
     { title: "Wikimedia Commons: MBO305-307-Transperth.JPG", url: "https://commons.wikimedia.org/wiki/File:MBO305-307-Transperth.JPG" },
+  ],
+  "proc-vehicle-mb-o345-g": [
+    { title: "Wikipedia (German): Mercedes-Benz O 345", url: "https://de.wikipedia.org/wiki/Mercedes-Benz_O_345" },
+    { title: "Wikimedia Commons: Mercedes O345G MPK \u0141\xf3d\u017a.jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes_O345G_MPK_%C5%81%C3%B3d%C5%BA.jpg" },
+    { title: "Wikimedia Commons: MB Conecto.jpg", url: "https://commons.wikimedia.org/wiki/File:MB_Conecto.jpg" },
+    { title: "Wikimedia Commons: Bia\u0142ystok - Mercedes-Benz O345G Conecto - BKM660 - BI 78335 - 2016-09-09 13-08-31.jpg", url: "https://commons.wikimedia.org/wiki/File:Bia%C5%82ystok_-_Mercedes-Benz_O345G_Conecto_-_BKM660_-_BI_78335_-_2016-09-09_13-08-31.jpg" },
+    { title: "Wikimedia Commons: 2665 77-1.jpg", url: "https://commons.wikimedia.org/wiki/File:2665_77-1.jpg" },
+    { title: "Wikimedia Commons: D\u0101rzi\u0146i, autobus na kone\u010dn\xe9 stanici.jpg", url: "https://commons.wikimedia.org/wiki/File:D%C4%81rzi%C5%86i,_autobus_na_kone%C4%8Dn%C3%A9_stanici.jpg" },
+    { title: "Wikimedia Commons: Mercedes-Benz autobusy, H\xe1je, zezadu (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_autobusy,_H%C3%A1je,_zezadu_(01).jpg" },
+    { title: "Wikimedia Commons: Mercedes-Benz Conecto n\xb012327 (vue arri\xe8re) - Buscool (Chamb\xe9ry).jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Conecto_n%C2%B012327_(vue_arri%C3%A8re)_-_Buscool_(Chamb%C3%A9ry).jpg" },
   ],
   "proc-vehicle-mb-o3500": [
     { title: "Wikimedia Commons: Mercedes O3500 mit Anh\u00e4nger 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Mercedes_O3500_mit_Anh%C3%A4nger_1.jpg" },

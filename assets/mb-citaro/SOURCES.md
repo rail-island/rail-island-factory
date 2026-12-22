@@ -22,6 +22,18 @@ with any model.
   lamp clusters, the dark blue rear panel) and the left side; also the dark blue livery
   reference.
 
+More photographs, downloaded by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-arriva-531.jpg` | Arriva 531.jpg | https://commons.wikimedia.org/wiki/File:Arriva_531.jpg | Kevster | CC BY-SA 3.0 | the head-on front all of its heights and widths are measured on; the default livery |
+| `photo-arriva-534.jpg` | Arriva 534.jpg | https://commons.wikimedia.org/wiki/File:Arriva_534.jpg | Kevster | CC BY-SA 3.0 | the front close: mask, wipers, lamps, badges, bumper line |
+| `photo-arriva-536.jpg` | Arriva 536.jpg | https://commons.wikimedia.org/wiki/File:Arriva_536.jpg | Kevster | CC BY-SA 3.0 | the left side without advertising: the aquamarine sweeps, the driver's window |
+| `photo-arriva-522.jpg` | Arriva 522.jpg | https://commons.wikimedia.org/wiki/File:Arriva_522.jpg | Kevster | CC BY-SA 3.0 | the front and roof of the same batch |
+| `photo-citaro-seite.jpg` | Citaro Seite.jpg | https://commons.wikimedia.org/wiki/File:Citaro_Seite.jpg | Philipseeger at German Wikipedia | CC BY-SA 3.0 | the side: windows, doors, the glass band |
+| `photo-sbg-sudbadenbus-blau-mercedes-benz-citaro.jpg` | SBG SüdbadenBus, blau, Mercedes-Benz Citaro.jpg | https://commons.wikimedia.org/wiki/File:SBG_S%C3%BCdbadenBus,_blau,_Mercedes-Benz_Citaro.jpg | Latschari | CC BY-SA 3.0 | the blue model's livery, roof cover and mirrors; the door side |
+| `photo-elavoir-2gareroutiere2.jpg` | ELavoir 2Gareroutiere2.JPG | https://commons.wikimedia.org/wiki/File:ELavoir_2Gareroutiere2.JPG | Eole99 | CC BY-SA 3.0 | the tail and the door side: rear window, lamps, engine grille, two double doors |
+
 ## Dimensions
 
 | Item | Value |
