@@ -1,6 +1,6 @@
 // The line decoration kinds (docs/models/sets.md): what runs along a stretch of
 // railway or road -- a tree alley, a noise wall, a fence, a guardrail, an alpine
-// gallery. Each kind is an ENVELOPE (`TYPE_META`: how far apart its modules stand,
+// gallery, a street's lamps and its trees in pits. Each kind is an ENVELOPE (`TYPE_META`: how far apart its modules stand,
 // how far from the way, how tall, which ways and sides it takes, what it stands on)
 // and a function that draws one module of it (`buildPiece`). The game decides where
 // a decoration may stand -- the corridor, the clearance against everything near it,
@@ -9,7 +9,8 @@
 //
 // Pure data and functions, no imports: bundled into export/sets/decoration.js.
 
-export type DecorationMaterial = "concrete" | "wall" | "metal";
+/** "lamp" is what shines at night: the game lights it. */
+export type DecorationMaterial = "concrete" | "wall" | "metal" | "iron" | "soil" | "lamp";
 export type DecorationSide = "left" | "right" | "both" | "none";
 
 /** One kind's envelope: what the game's placement reserves room for. */
@@ -18,9 +19,12 @@ export interface DecorationEnvelope {
   spacing: number;
   /**
    * What the decoration stands on: "ground" beside the way, "shoulder" -- bolted to a
-   * road's shoulder strip, riding the deck -- or "corridor", spanning the whole way.
+   * road's shoulder strip, riding the deck --, "sidewalk" -- on a road's strip beside
+   * its kerb, riding the deck too -- or "corridor", spanning the whole way.
    */
-  anchor: "ground" | "shoulder" | "corridor";
+  anchor: "ground" | "shoulder" | "sidewalk" | "corridor";
+  /** One thing per station, `spacing` apart, rather than a module that fills the stretch. */
+  point?: boolean;
   /** Clearance from the way's edge (a tree alley: its crown's radius plus `margin`, at least `minMargin`). */
   margin: number;
   minMargin?: number;
@@ -51,7 +55,18 @@ export const TYPE_META: Record<string, DecorationEnvelope> = {
   // the way, what keeps the catenary clear -- and it climbs by RISE to the walled side
   gallery: { spacing: 4, anchor: "corridor", margin: 3, top: 14 + 2.4 + 0.8, maxStep: 5, domain: null, sides: ["both", "none", "left", "right"],
     section: { clearance: 14, rise: 2.4, slab: 0.8 } },
+  // street furniture: the stations of the two never meet (a lamp every second gap between trees)
+  street_lamp: { spacing: 20, anchor: "sidewalk", point: true, margin: 0, top: 8, maxStep: 5, domain: "road", sides: ["both", "left", "right"] },
+  street_tree: { spacing: 10, anchor: "sidewalk", point: true, margin: 0, top: 9, maxStep: 5, domain: "road", sides: ["both", "left", "right"] },
 };
+
+/** The lamp each city style stands; anything else, a road outside a city included, takes "arm". */
+export const LAMP_BY_STYLE: Record<string, "lantern" | "arm" | "mast"> = {
+  rural: "lantern", historic: "lantern", garden: "arm", modern: "mast", industrial: "mast",
+};
+/** A tree pit's outer side, and the frame round its soil. */
+const PIT = 1.3;
+const PIT_FRAME = 0.14;
 
 const GALLERY_CLEARANCE: number = TYPE_META.gallery!.section!.clearance!;
 const GALLERY_RISE: number = TYPE_META.gallery!.section!.rise!;
@@ -98,8 +113,10 @@ export interface DecorationContext {
   heightAt(x: number, z: number): number;
   /** "high" in the near tile (posts, members, slats); anything else is the far tile. */
   detail: string;
-  /** The shoulder a guardrail is bolted to, above the way. */
+  /** The strip a guardrail is bolted to and street furniture stands on, above the way. */
   shoulderY: number;
+  /** The city style of the street (the cityStyle set), which picks its lamps. */
+  style?: string;
 }
 
 /** What a module is drawn as, which the game batches. */
@@ -113,8 +130,43 @@ export interface DecorationOut {
     bottomA: number, topA: number, bottomB: number, topB: number, leftRise?: number, rightRise?: number): void;
   /** A box turned `angle` about +Y (+Z toward the way's tangent), its top sheared by `grade` along its depth. */
   box(material: DecorationMaterial, x: number, y: number, z: number, w: number, h: number, d: number, angle: number, grade?: number): void;
-  /** A tree of the alley's woods, standing on the ground at (x, z). */
-  tree(side: "left" | "right", x: number, z: number, ground: number): void;
+  /** A tree of the row's woods, standing at (x, z) on `ground`, no taller than `maxHeight`. */
+  tree(side: "left" | "right", x: number, z: number, ground: number, maxHeight?: number): void;
+}
+
+/** One lamp on the strip at (x, y, z), its arm reaching `inX, inZ` over the road. */
+function buildLamp(style: string | undefined, x: number, y: number, z: number, inX: number, inZ: number, high: boolean, out: DecorationOut): void {
+  const angle = Math.atan2(inX, inZ);
+  const type = LAMP_BY_STYLE[style ?? ""] ?? "arm";
+  const box = (m: DecorationMaterial, reach: number, bottom: number, top: number, w: number, d = w): void =>
+    out.box(m, x + inX * reach, y + (bottom + top) / 2, z + inZ * reach, w, top - bottom, d, angle);
+  if (type === "lantern") {
+    // a cast-iron post with a four-sided lantern under a cap
+    box("iron", 0, 0, 4.6, 0.2);
+    box("lamp", 0, 4.6, 5.35, 0.52);
+    box("iron", 0, 5.35, 5.5, 0.72);
+    if (high) {
+      box("iron", 0, 0, 0.75, 0.46);
+      box("iron", 0, 2.9, 3.05, 0.34);
+      box("iron", 0, 4.45, 4.6, 0.6);
+      box("iron", 0, 5.5, 5.8, 0.2);
+    }
+  } else if (type === "mast") {
+    // a straight steel mast, a flat head well out over the road
+    box("metal", 0, 0, 7.8, 0.22);
+    box("metal", 0.95, 7.62, 7.8, 0.16, 2.1);
+    box("lamp", 1.75, 7.52, 7.62, 0.42, 0.95);
+    if (high) box("concrete", 0, 0, 0.3, 0.5);
+  } else {
+    // a slender post, a short arm and a hanging bowl
+    box("metal", 0, 0, 6.6, 0.2);
+    box("metal", 0.6, 6.5, 6.64, 0.14, 1.3);
+    box("lamp", 1.1, 6.1, 6.5, 0.46);
+    if (high) {
+      box("metal", 0, 0, 0.6, 0.36);
+      box("metal", 1.1, 6.44, 6.56, 0.62);
+    }
+  }
 }
 
 /** Draws one module of `kind` (an unknown kind draws nothing). */
@@ -139,6 +191,21 @@ export function buildPiece(kind: string, p: DecorationPiece, ctx: DecorationCont
     if (kind !== "gallery" && !visible) continue;
     if (kind === "trees") {
       out.tree(side, sx, sz, ground);
+    } else if (kind === "street_lamp" || kind === "street_tree") {
+      const foot = wayY + ctx.shoulderY, inward = side === "left" ? 1 : -1;
+      if (kind === "street_lamp") buildLamp(ctx.style, sx, foot, sz, tz * inward, -tx * inward, high, out);
+      else {
+        // a square pit in the paving: a stone frame round the soil, the tree in the middle
+        if (high) {
+          const rim = PIT / 2 - PIT_FRAME / 2, y = foot + 0.02;
+          for (const e of [-1, 1]) {
+            out.box("concrete", sx + tx * rim * e, y, sz + tz * rim * e, PIT, 0.12, PIT_FRAME, angle, grade);
+            out.box("concrete", sx - tz * rim * e, y, sz + tx * rim * e, PIT_FRAME, 0.12, PIT - 2 * PIT_FRAME, angle, grade);
+          }
+        }
+        out.box("soil", sx, foot + 0.005, sz, PIT - 2 * PIT_FRAME, 0.08, PIT - 2 * PIT_FRAME, angle, grade);
+        out.tree(side, sx, sz, foot, TYPE_META.street_tree!.top as number);
+      }
     } else if (kind === "wall") {
       // a highway noise barrier: a concrete plinth, absorber cassettes stacked on it
       // with a seam between each, a steel coping and an H-post at every joint
