@@ -6,11 +6,13 @@ hitched on rail and on the road, the trailer, the budget, the distant model, gam
 sounds, OpenTTD, references, deviations and tests. The former horse tram is the double-deck car.
 **Code** - `generator/animalVehicleKit.ts` (`AnimalVehicleSpec`, `buildAnimalVehicle`,
 `buildAnimalVehicleLod`, `animalVehicleDesign`), `generator/animalTrams.ts`,
-`generator/animalRail.ts`, `generator/animalBuses.ts`, `generator/draftAnimals.ts` (the team),
+`generator/animalRail.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
+`generator/coachKit.ts` (the road coaches' wheels, fore-carriage and curved coachwork), `generator/draftAnimals.ts` (the team),
 `generator/rig.ts` (`VehicleRig.team`), `generator/soundMapping.ts` (`teamSounds`),
 `generator/openttdTable.ts`, `generator/factTable.ts`, `test/animalDrawn.test.ts`
 **See also** - [draft-animals.md](draft-animals.md), [vehicle-rig.md](vehicle-rig.md),
-[sounds.md](sounds.md), [world-trams.md](world-trams.md), [buses.md](buses.md); in the game,
+[sounds.md](sounds.md), [world-trams.md](world-trams.md), [buses.md](buses.md),
+[recognisable-buses.md](recognisable-buses.md) (what each road coach shows); in the game,
 `docs/gameplay/trams.md`, `docs/gameplay/trains.md`, `docs/gameplay/buses.md`
 
 ## The designs
@@ -65,11 +67,17 @@ with the rear axle, hinged at the turntable's king bolt (`kingpin`). The rig ste
 king bolt: the game steers the team on its quarter mark and drags the body behind it as it drags
 a semi-trailer. The rig's `team` is `{ section: 0, rehitchable: false }`.
 
+A coach's body side is a `Skin` (`coachKit.ts`): a half width by height plus one by length, so the
+side bulges both ways yet every cell between the breaks is flat, and `laid`, `panel`, `opening` and
+`letters` cut panels, reveals, scrolls and inscriptions along those breaks to lie on it exactly.
+Whatever hangs lower than the front wheels' tops stays outside the ring they sweep about the king bolt
+(the stagecoach excepted: its reaches run to the bolt and its large front wheels meet the body past about 30 degrees, as on the real coach).
+
 ## Budget
 
 At most **10,000 triangles for the vehicle and its team's budget on top** - 5,000 an animal alone or
 in a pair, a bigger team's animals 10,000 together (`animalBudget`; at most 20,000 in all) - at
-every species and team (`test/animalDrawn.test.ts`): the body keeps to about 6,000, the animals
+every species and team (`test/animalDrawn.test.ts`): the body keeps to about 6,000 (a road coach with its fore-carriage to 8,300), the animals
 are drawn lighter in a team of three to six (`detailFor`; [draft-animals.md](draft-animals.md)). The distant model is the body's
 boxes and the team's (`teamLod`), at most 500.
 
