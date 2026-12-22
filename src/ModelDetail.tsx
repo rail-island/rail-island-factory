@@ -3,10 +3,11 @@
 // next in what the visitor is looking at. Escape goes back; the arrow keys step,
 // unless a slider or a select has the focus (pageKey).
 //
-// The side panel has up to three tabs: the spec list, the procedural source tree
+// The side panel has up to four tabs: the spec list, the procedural source tree
 // (SourceTreePanel), fetched from tree/<id>.json only once that tab is open, and
 // the source images the model was made from (refs/<id>/..., listed in the catalog
-// record), shown only for a model that has any.
+// record), and the history of its modifications (historyTable.ts); the last two are
+// shown only for a model that has any.
 //
 // A rigged vehicle (steered wheels, an articulated body) gets a Pose block: a
 // slider for the steering and one per hinge, which pose the preview through the
@@ -49,6 +50,9 @@ import { modelFacts, modelSummary } from "./pageMeta";
 const ModelViewer = lazy(() => import("./ModelViewer").then((m) => ({ default: m.ModelViewer })));
 // the OpenTTD view and its sprite renderer, only once somebody switches to it
 const OpenttdPreview = lazy(() => import("./OpenttdPreview").then((m) => ({ default: m.OpenttdPreview })));
+
+/** A modification's kind as the History tab names it. */
+const HISTORY_KINDS = { created: "Created", rebuilt: "Rebuilt", changed: "Changed" } as const;
 
 async function loadTree(id: string): Promise<SourceTree> {
   const res = await fetch(`/tree/${encodeURIComponent(id)}.json`);
@@ -150,11 +154,14 @@ export function ModelDetail(props: {
   // An export built before source images existed has no list.
   const references = () => props.record.references ?? [];
   const links = () => props.record.links ?? [];
+  /** What was done to the model, newest first. */
+  const history = () => [...(props.record.history ?? [])].reverse();
   const tabs = () =>
-    ([["specs", "Specs"], ["source", "Source"], ["references", "Sources"]] as const).filter(
+    ([["specs", "Specs"], ["source", "Source"], ["references", "Sources"], ["history", "History"]] as const).filter(
       ([tab]) =>
         (tab !== "references" || references().length > 0 || links().length > 0 || props.tab === "references") &&
         // a city block ships no source tree (docs/models/source-tree.md)
+        (tab !== "history" || history().length > 0 || props.tab === "history") &&
         (tab !== "source" || !props.record.noSourceTree || props.tab === "source"),
     );
 
@@ -388,6 +395,24 @@ export function ModelDetail(props: {
                 )}
               </For>
             </dl>
+          </Match>
+          <Match when={props.tab === "history"}>
+            <Show when={history().length > 0} fallback={<p class="factory-muted">No modifications are recorded for this model.</p>}>
+              <ol class="factory-history">
+                <For each={history()}>
+                  {(h) => (
+                    <li>
+                      <p class="factory-history__head">
+                        <time dateTime={h.date}>{h.date}</time>
+                        <span class="factory-history__kind">{HISTORY_KINDS[h.kind]}</span>
+                        <span class="factory-muted">{h.by === "manual" ? "by hand" : h.by}</span>
+                      </p>
+                      <p class="factory-history__prompt">{h.prompt}</p>
+                    </li>
+                  )}
+                </For>
+              </ol>
+            </Show>
           </Match>
           <Match when={props.tab === "references"}>
             <Show when={links().length > 0}>

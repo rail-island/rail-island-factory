@@ -53,6 +53,7 @@ import { makerNativeOf, namesOf } from "./nativeNames.ts";
 import { isDraft, isInbox } from "./workshop.ts";
 import { ANIMAL_TOKEN_PRICES, PRICED_VEHICLE_CATEGORIES, STRUCTURE_TOKEN_PRICES, statedTokenPrice, vehicleTokenPrice } from "./tokenPrices.ts";
 import { linksOf, type ModelLink } from "./linkTable.ts";
+import { historyOf, type HistoryEntry } from "./historyTable.ts";
 import { LINE_COUNTS, LINE_PREVIEW_ID, LINE_STATIONS, lineCabinValue, lineStationValue } from "./cableCarLineIds.ts";
 import type { PassengerDoors } from "./passengerDoors.ts";
 
@@ -312,6 +313,11 @@ export interface CatalogRecord extends Omit<MetaEntry, "country"> {
    * tab only -- not part of the game's meta. Absent when it has none.
    */
   links?: ModelLink[];
+  /**
+   * What was done to the model, oldest first (historyTable.ts), for the site's History
+   * tab only -- not part of the game's meta. Absent when nothing is recorded.
+   */
+  history?: HistoryEntry[];
   /**
    * Set on a model not yet confirmed into the catalog (workshop.ts): a draft or an
    * inbox model. No game meta file carries it (docs/site/workshop.md). Absent for a
@@ -762,6 +768,7 @@ export function catalogRecord(entry: MetaEntry, facts: BuiltFacts, references: R
     ...(namesOf(entry.id).length ? { names: [...namesOf(entry.id)] } : {}),
     ...(blurbOf(entry.id) ? { blurb: blurbOf(entry.id)! } : {}),
     ...(linksOf(entry.id).length ? { links: linksOf(entry.id).map((l) => ({ ...l })) } : {}),
+    ...(historyOf(entry.id).length ? { history: historyOf(entry.id).map((h) => ({ ...h })) } : {}),
     ...(isDraft(entry.id) ? { draft: true as const } : {}),
     ...(isInbox(entry.id) ? { inbox: true as const } : {}),
   };

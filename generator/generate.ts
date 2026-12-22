@@ -206,6 +206,7 @@ import { yearOf } from "./factTable.ts";
 import { generateCards } from "./cards.ts";
 import { doublyListedIds, isDraft, unknownCatalogIds, unknownDraftIds } from "./workshop.ts";
 import { linkTableProblems } from "./linkTable.ts";
+import { historyTableProblems } from "./historyTable.ts";
 import { JS_DIR, bundleDesign, bundleFlags, gzipSize, writeIfChanged, type BundleFlags } from "./jsModel.ts";
 import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
 import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
@@ -1018,6 +1019,8 @@ export async function buildExport(
     if (orphans.length) throw new Error(`the supply chain has orphans:\n  ${orphans.join("\n  ")}`);
     const badLinks = linkTableProblems(DESIGNS.keys());
     if (badLinks.length) throw new Error(`generator/linkTable.ts: ${badLinks.join("; ")}`);
+    const badHistory = historyTableProblems(DESIGNS.keys());
+    if (badHistory.length) throw new Error(`generator/historyTable.ts: ${badHistory.join("; ")}`);
   }
   const catalog: ModelCatalog = {
     version: 1,

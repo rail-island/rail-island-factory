@@ -93,6 +93,13 @@ document that owns it in the same change.** Conventions:
   freely, a confirmed id never. No id is on both lists, and draftModels.json names only
   existing models (the build fails otherwise). A model's web links
   (sources beside its images) go in `generator/linkTable.ts`.
+- **Every change of a model is recorded** (docs/site/model-history.md): append an entry to
+  the model's history in `generator/historyTable.ts` in the same change - the date, whether
+  it was created, rebuilt or changed, the AI model that did it with its version
+  ("Claude Opus 5.6"; the model really used, not assumed), and the user's request reworded in
+  one short sentence. The site shows it publicly: no personal details. Never edit an old
+  entry and never backfill one. `pnpm models:older-than 5.6` lists models by the version
+  that last made them.
 - Every bug fix ships with a regression test in the suite that owns the behaviour.
 - Use ASCII in code and comments; no emoji.
 - **Source inspiration is stored in git.** Every reference a model is built
