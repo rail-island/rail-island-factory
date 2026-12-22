@@ -170,6 +170,10 @@ document that owns it in the same change.** Conventions:
   or its team drawing is added or changed: the 5,000-triangle budget (a team's animals 10,000
   together), a knee or hock and a fetlock on every leg, visible eyes and a recognizable face,
   the gait and headless checks. Not for the walk mode's character animals.
+- **`model-quality`** (`.agents/skills/model-quality/`) - use it when the user asks which models are weak
+  or what to improve next, or to check that a redrawn vehicle got better: scores confirmed vehicles from
+  0 to 100 against their photographs (`quality/scores.json`, docs/models/quality-score.md). Quality only,
+  never popularity.
 - **`vlakosimdb-transfer`** (`.agents/skills/vlakosimdb-transfer/`) - use it when
   reconstructing or correcting a vehicle from vlakosimdb: XML shapes, original
   BMP measurements, comparison-table optimization and presentation to the user.

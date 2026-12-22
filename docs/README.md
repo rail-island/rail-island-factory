@@ -20,6 +20,7 @@
 | [guide/cs-transpiler.md](guide/cs-transpiler.md) | the C# transpiler pilot (`pnpm cs:pilot`): the TypeScript a design reaches transpiled into C#, the runtime and the `MeshBuilder` seam, the exact comparison with the JS model, timing against Node and Jint, the whole-catalog survey |
 | [guide/cpp-transpiler.md](guide/cpp-transpiler.md) | the C++ transpiler (`pnpm cpp:transpile`): the TypeScript a design reaches transpiled into native C++ for rail-island-bgfx (phase one: the trees), the object model (doubles, the per-build arena, tuples as values), the `rif` runtime and the `MeshBuilder` seam, the design API, the bit-exact comparison and timing |
 | [models/lod.md](models/lod.md) | Low-detail JS variants, triangle budgets, structural silhouettes, flicker checks and preview toggle |
+| [models/quality-score.md](models/quality-score.md) | how much each confirmed vehicle looks like its photographs: the 0-100 score in `quality/scores.json`, its parts, how it is judged (the `model-quality` skill) and how to read it |
 | [models/skyscrapers.md](models/skyscrapers.md) | the ten skyscraper designs, their four sizes, the mesh builder, adding a design |
 | [models/village.md](models/village.md) | the eight parametric village houses in the Kenney and Quaternius styles and the alpine hut: plan families, the house builder, finish parameters, scale and tests |
 | [models/commercial-streets.md](models/commercial-streets.md) | eleven additional street and historic commercial families, the 82-object legacy inventory and provisional mapping |
