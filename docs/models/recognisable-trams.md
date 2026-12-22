@@ -9,7 +9,14 @@ the measurements they rest on and the known differences from the photographs.
 
 ## alstom-citadis
 
-Not redrawn yet.
+The Citadis 402 as built for **Bordeaux** (`generator/tramCitadisBordeaux.ts`), measured on a true side view (81 px/m) and a
+head-on photograph (268 px/m). Front and tail are the same (two cabs): one bowed windscreen from a smile-shaped dark
+bumper (foot 0.63 m) up into the roof, 2.6 m back at the crown; a single head lamp in a round boss at 0.86 m; slate
+pillars whose edges stand 0.9 m behind the tip; red and amber lamps low in the corners. Side: a leaf-shaped cab window,
+the slate arch rising round it from the chin to the roof, silver below 1.1 m, black round the glass, the slate cove above;
+seven sections of 7.55, 5.9, 4.4, 5.9, 4.4, 5.9 and 7.55 m; doors 1 + 2 + 1 + 2 + 1. **Dublin** and **Dubai** wear their
+colours on this nose, with the lettering painted out: their own cars have other noses. Simplified: no dark crest over the
+first door, no slate sill behind the nose, no route map lettering on the sides.
 
 ## blackpool-balloon
 
@@ -41,7 +48,14 @@ Not redrawn yet.
 
 ## skoda-15t
 
-Not redrawn yet.
+The **Prague** car (`generator/tramSkoda15t.ts`), 156 px/m on the front of 9203. Front: a tall, nearly upright bowed
+windscreen (0.45 m of rake over 2.3 m) wrapped round the corners in a thin red frame, the display inside its head and
+the red dashboard cover behind the glass; a black sill with spaced figures; the silver band (0.74-1.17 m) with slanted
+lamp units; the red bumper with its black slot; hanging mirrors. Side: one black glass ribbon under a white line and a
+dark coved roof, red bogie covers turning with the bogies, red-framed doors on the right only. Tail: the front's shape
+in a black frame, red lamps, no display, no mirrors. Three sections (10.8, 9.0, 10.8 m), a bogie under each end and a
+Jacobs bogie under each joint. **Riga** is the photographed blue, white and black; its number and route are painted out,
+and its own rounder lamp units and curved white band are not drawn. Simplified: no emblems on the sides.
 
 ## strasbourg-eurotram
 

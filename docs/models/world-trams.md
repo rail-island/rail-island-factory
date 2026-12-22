@@ -25,7 +25,7 @@ standing room); exterior triangles at the defaults.
 | `veh-tatra-k2` | Tatra K2 | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1966 / 157 | 9,602 | livery: classic, modern |
 | `veh-tatra-t5c5` | Tatra T5C5 | 1 | 14.7 x 2.5 x 3.15 | angular | BB | diamond | 1435 | 1979 / 116 | 5,152 | - |
 | `veh-skoda-14t` | Skoda 14T | 5 | 31.2 x 2.46 x 3.46 | bulb, 2 cabs | BBB | arm | 1435 | 2005 / 202 | 8,534 | - |
-| `veh-skoda-15t` | Skoda 15T ForCity | 4 | 31.6 x 2.46 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 210 | 15,620 | livery: prague, riga |
+| `veh-skoda-15t` | Skoda 15T ForCity | 3 | 31.6 x 2.46 x 3.5 | faces, 1 cab | BBJJ | arm | 1435 | 2009 / 210 | 18,274 | livery: prague, riga |
 | `veh-skoda-13t` | Skoda 13T | 5 | 32.4 x 2.46 x 3.47 | modern, 2 cabs | BBB | arm | 1435 | 2008 / 210 | 8,014 | - |
 | `veh-skoda-29t` | Skoda 29T | 5 | 31.6 x 2.46 x 3.55 | pointed | BBB | arm | 1435 | 2015 / 200 | 7,434 | - |
 | `veh-skoda-10t` | Skoda 10T | 3 | 20 x 2.46 x 3.5 | modern, 2 cabs | BB | arm | 1435 | 2001 / 157 | 6,366 | livery: portland, tacoma |
@@ -53,7 +53,7 @@ standing room); exterior triangles at the defaults.
 | `veh-lisbon-remodelado` | Lisbon Remodelado | 1 | 8.4 x 2.3 x 3.25 | retro, 2 cabs | T | pole | 900 | 1936 / 58 | 3,576 | - |
 | `veh-milan-ventotto` | Milan Ventotto | 1 | 13.6 x 2.35 x 3.35 | retro | BB | diamond | 1445 | 1928 / 130 | 5,018 | - |
 | `veh-florence-sirio` | AnsaldoBreda Sirio | 5 | 32.4 x 2.4 x 3.4 | modern, 2 cabs | BBB | arm | 1435 | 2002 / 190 | 8,884 | livery: florence, milan, gothenburg |
-| `veh-alstom-citadis` | Alstom Citadis 402 | 7 | 44 x 2.4 x 3.3 | modern, 2 cabs | BBBB | arm | 1435 | 2006 / 300 | 15,914 | livery: bordeaux, dublin, dubai |
+| `veh-alstom-citadis` | Alstom Citadis 402 | 7 | 44 x 2.4 x 3.3 | faces, 2 cabs | BBBB | arm | 1435 | 2006 / 300 | 22,748 | livery: bordeaux, dublin, dubai |
 | `veh-alstom-citadis-x05` | Alstom Citadis X05 | 5 | 33.6 x 2.65 x 3.3 | modern, 2 cabs | BBB | arm | 1435 | 2016 / 210 | 8,916 | livery: sydney, nice |
 | `veh-alstom-tfs` | Alstom TFS | 3 | 30.3 x 2.3 x 3.3 | modern, 2 cabs | BBBB | arm | 1435 | 1987 / 170 | 8,946 | - |
 | `veh-translohr` | Translohr STE3 | 5 | 29.8 x 2.2 x 2.89 | pointed, 2 cabs | GGGG | arm | 1435 | 2006 / 127 | 7,266 | - |
@@ -163,13 +163,10 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   screen band's foot and head (`noGasket` leaves it out), the wipers have arm and blade, the
   lamps a chrome reflector ring. A cab roof box takes a sixth figure, its `rake`: a fairing sloping down to
   the roof in two steps. The distant model keeps the shape but paints the cab in the body's
-  stack. These ten designs have their own noses (the reference photos in `assets/<name>/`):
-  - `veh-skoda-15t`: the ForCity's near-upright screen with leaning corners under a rounded hood,
-    the silver lamp band with paired head lamps, the red bumper with its black strip, the
-    Prague livery corrected to the photographed red, silver and black, one wiper, mirrors;
+  stack. These designs have their own noses (the reference photos in `assets/<name>/`):
   - `veh-siemens-combino`: the flat upright front, the screen from 1.25 m under the display's
     black band, the big round lamps in silver bezels, the black coupler cover;
-  - `veh-alstom-citadis` (and `veh-dubai-citadis`, the same 402): the rounded bumper bulging
+  - `veh-dubai-citadis` (the confirmed `veh-alstom-citadis` has curved faces instead): the rounded bumper bulging
     ahead of the raked screen, its corners leaning in, the lamps in a black band at its foot;
   - `veh-strasbourg-eurotram`: the glass bubble sweeping back and in to the roof over the green
     lamp panel, the white rim round the nose, CTS green, white and champagne silver;
@@ -185,8 +182,7 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     decks, the upper deck's two front windows;
   - `veh-hong-kong-tram`: the flat end with three windows on each deck, the display between
     them, one head lamp, the black fender and the route number box on the roof.
-  Each carries its route and fleet number as photographed where the font allows (15T "18" and
-  9203, Combino "8" and 326, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
+  Each carries its route and fleet number as photographed where the font allows (Combino "8" and 326, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
   3002, K2 1123 in gold, PCC 3318, Balloon 726, Hong Kong "1" and 103).
 - **Curved faces.** `faces: { front, rear }` draws an end as one painted surface instead, the buses'
   `BusFace` ([bus-faces.md](bus-faces.md): profile, bowed plan, panes and paint of any outline, pods,
@@ -207,7 +203,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
 - **Running gear** (`trucks`): `bogie` (an `m.bogie` node), `jacobs` (a bogie under a joint
   carrying both sections), `portal` (one pair of wheels under a joint, the ULF's), `truck` (two
   axles in the body's rigid frame: lone wheelsets) and `guided` (a rubber-tyred axle and its two
-  guide rollers on the central rail, the Translohr's). The side frames keep within a narrow body.
+  guide rollers on the central rail, the Translohr's). `cover` draws a bogie's side covers in the
+  paint it names, turning with it (the Skoda 15T's). The side frames keep within a narrow body.
 - **Collectors** (`collector`): a `diamond` or `single` arm pantograph (tramKit.ts) raised to
   `TRAM_COLLECTOR_TOP` as a `liftable` mechanism; a double-decker's `low` diamond stands sunk
   0.15 m on its insulators so it folds half a metre under the wire; a trolley `pole` trailing
@@ -246,7 +243,7 @@ with one joint, 20,000 with two, 30,000 for a five-section car (`tramTriangleBud
 `test/worldTrams.test.ts` and `test/trams.test.ts`, exterior triangles; the interior behind the
 doors has its own 2,000, [interiors.md](interiors.md)). Spend the room on the nose first. Every
 tram is within them today: the rigid cars up to 9,946, the articulated ones up
-to the Citadis 402's 15,914 (of its 40,000).
+to the Citadis 402's 22,748 (of its 40,000).
 
 ## The distant model
 

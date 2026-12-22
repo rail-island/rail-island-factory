@@ -83,6 +83,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-alstom-citadis": [
     { title: "Wikipedia: Citadis", url: "https://en.wikipedia.org/wiki/Citadis" },
     { title: "Wikimedia Commons: 15tenerife tram.jpg", url: "https://commons.wikimedia.org/wiki/File:15tenerife_tram.jpg" },
+    { title: "Wikimedia Commons: Tramway-bordeaux-face-avant.jpg", url: "https://commons.wikimedia.org/wiki/File:Tramway-bordeaux-face-avant.jpg" },
+    { title: "Wikimedia Commons: Citadis 402 Bordeaux 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Citadis_402_Bordeaux_1.jpg" },
+    { title: "Wikimedia Commons: Alstom Citadis 402 Bordeaux.jpg", url: "https://commons.wikimedia.org/wiki/File:Alstom_Citadis_402_Bordeaux.jpg" },
+    { title: "Wikimedia Commons: Citadis 402 LUAS green line.jpg", url: "https://commons.wikimedia.org/wiki/File:Citadis_402_LUAS_green_line.jpg" },
+    { title: "Wikimedia Commons: Bordeaux tram on bridge.jpg", url: "https://commons.wikimedia.org/wiki/File:Bordeaux_tram_on_bridge.jpg" },
   ],
   "proc-vehicle-alstom-citadis-x05": [
     { title: "Wikipedia: Citadis", url: "https://en.wikipedia.org/wiki/Citadis" },
@@ -1862,6 +1867,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: \u0160koda 15 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_15_T" },
     { title: "Wikimedia Commons: Karlovo n\u00e1m\u011bst\u00ed, \u0160koda 15T.jpg", url: "https://commons.wikimedia.org/wiki/File:Karlovo_n%C3%A1m%C4%9Bst%C3%AD,_%C5%A0koda_15T.jpg" },
     { title: "Wikimedia Commons: Palack\u00e9ho n\u00e1m\u011bst\u00ed, \u0160koda 15T.jpg", url: "https://commons.wikimedia.org/wiki/File:Palack%C3%A9ho_n%C3%A1m%C4%9Bst%C3%AD,_%C5%A0koda_15T.jpg" },
+    { title: "Wikimedia Commons: Tram 15T, Prague Michle.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_15T,_Prague_Michle.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 15T, Zborovsk\u00e1, st\u00e1n\u00ed.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_15T,_Zborovsk%C3%A1,_st%C3%A1n%C3%AD.jpg" },
+    { title: "Wikimedia Commons: 15T Riga.jpg", url: "https://commons.wikimedia.org/wiki/File:15T_Riga.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 15T, kryt podvozku.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_15T,_kryt_podvozku.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 15T, Zborovsk\u00e1, odjezd.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_15T,_Zborovsk%C3%A1,_odjezd.jpg" },
   ],
   "proc-vehicle-skoda-15tr": [
     { title: "Wikipedia: \u0160koda 15Tr", url: "https://en.wikipedia.org/wiki/%C5%A0koda_15Tr" },
