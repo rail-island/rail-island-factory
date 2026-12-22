@@ -215,7 +215,7 @@ export function setPinCases(): Record<string, PinCase[]> {
         name: `${type}.${kind}.${length}`,
         build: () => {
           const width = platform.platformWidth(type, kind);
-          return { build: platform.furnish(type, kind, length, width), walkways: platform.walkways(type, kind, length, width) };
+          return { build: platform.furnish(type, kind, length, width), walkways: platform.walkways(type, kind, length, width), exits: platform.exits(type, kind, length, width) };
         },
       })))),
     ],
