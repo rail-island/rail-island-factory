@@ -31,6 +31,8 @@ type Band = readonly [number, number, string];
 export interface SeriesCabFace {
   /** Where the face meets the body's own section, back from the tip. */
   dJoin: number;
+  /** The join by height, [y, d] (cabNose.ts `joinBack`; `dJoin` its largest d). */
+  joinBack?: Pt[];
   /** Where the cab side starts at the latest, back from the tip (default dJoin / 2). */
   dSide?: number;
   /** The face's centre line: [y, d back from the tip], from the body's bottom to its crown (d = dJoin there). */
@@ -111,6 +113,10 @@ export interface SeriesCabFace {
   texts?: ReadonlyArray<{ text: string; lat: number; y: number; h: number; mat: string }>;
   /** The face's depth reshaped across it (cabNose.ts `reshape`; the distant model keeps the plain slices): a canopy, grooves and wing edges. */
   reshape?: (lat: number, y: number, d: number) => number;
+  /** Paint of any outline, over everything else on the skin (cabNose.ts NoseLayer: one y-interval at each u): a windscreen lower on one side. */
+  layers?: readonly NoseLayer[];
+  /** Further fittings standing on the skin, drawn last with the nose's own tools (`plate`, `decal`, `lamp`, `frameAt`). */
+  fittings?: (m: MeshBuilder, n: CabNose) => void;
 }
 
 /** The body's half widths by height ([y, half width], ascending, crown last), from its own section at d. */
@@ -199,6 +205,7 @@ function layers(f: SeriesCabFace, p: FacePaint): NoseLayer[] {
   });
   (f.masks ?? []).forEach((r, i) => out.push({ mat: r.mat ?? "cabMask", name: `surround ${i + 1}`, where: { face: true, y: [r.y[0] - 1e-6, r.y[1] + 1e-6] }, inside: (q) => onFace(q) && inRect(q, r) }));
   f.panes.forEach((r, i) => out.push({ mat: r.mat ?? "cabGlass", name: `pane ${i + 1}`, where: { face: true, y: [r.y[0] - 1e-6, r.y[1] + 1e-6] }, inside: (q) => onFace(q) && inRect(q, r) }));
+  if (f.layers) out.push(...f.layers);
   // the wheel arch over the leading bogie: left open, over every other layer
   const wc = f.wheelCut;
   if (wc) out.push({ mat: NOSE_HOLE, name: "wheel cut", where: { y: [-10, wc.y] }, inside: (q) => q.d >= wc.d && q.y < wc.y });
@@ -300,7 +307,7 @@ export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: n
   const n = new CabNose(m, {
     ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
     base: p.face.length ? p.face[0]![2] : p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), capTop: p.roof, capBottom: p.skirt,
-    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
+    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.joinBack ? { joinBack: f.joinBack } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
   });
   if (NATIVE) m.scope("skin", () => new CabNose(m, { ...n.s, shared: { memo: new Map(), scanCols: new Map() } }).draw());
   else drawCachedSkin(m, f, e, xTip, half, p, n);
@@ -371,6 +378,7 @@ export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: n
       }
       n.decal("black", tris, 0.03);
     });
+  if (f.fittings) m.scope("fittings", () => f.fittings!(m, n));
 }
 
 /** The distant model's end of a cab face: its profile and plan, the face's bands and the panes as glass. */

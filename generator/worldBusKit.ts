@@ -20,6 +20,7 @@ import { arc, block, plate } from "./vehicleParts.ts";
 import type { Ring } from "./meshCore.ts";
 import { liftable } from "./liftable.ts";
 import { TRAM_COLLECTOR_TOP } from "./collector.ts";
+import { BUS_FACE_LIVERY, drawBusFace, joinAt, type BusFace } from "./busFace.ts";
 import { detailedGlazing, detailedNose, detailedRear, type EndFinish } from "./worldBusDetail.ts";
 
 export type BusKind = "city" | "coach" | "double" | "minibus";
@@ -110,7 +111,7 @@ export interface WorldBusSpec {
   back: { window?: [number, number, number]; lamps: number; grille?: [number, number] };
   /** Roof pods: metres from the nose, half width, top, material. */
   roof?: ReadonlyArray<readonly [number, number, number, number, string]>;
-  mirrors: "ear" | "arm";
+  mirrors: "ear" | "arm" | "none";
   /** A trolleybus's poles: where their bases stand, metres from the nose. */
   trolley?: { at: number };
   maxSteerDeg?: number;
@@ -127,6 +128,16 @@ export interface WorldBusSpec {
   detail?: boolean;
   /** A refined bus's choices for the detailed ends. */
   finish?: EndFinish;
+  /**
+   * Curved ends of the bus's own (busFace.ts) in place of the shell's clipped nose or tail and
+   * everything the kit draws there. `front`, `rear`, `screen` and `back` then shape the distant model alone.
+   */
+  faces?: { front?: BusFace; rear?: BusFace };
+  /** False: no lit route displays in the windows (a bus of the blind and board age). */
+  displays?: false;
+  /** How far the sides lean in from the belt to the eave (default 2 cm), and the roof edge's radius (default 12 cm). */
+  tumble?: number;
+  roofEdge?: number;
   /** A refined bus's own fittings - its nose, tail, roof and sides - drawn after the kit's. */
   extras?: (c: CityCtx, s: WorldBusSpec) => void;
 }
@@ -149,11 +160,11 @@ export function worldCitySpec(s: WorldBusSpec): CitySpec {
   // a bonnet: the shell starts behind it; u stays metres from the nose
   const bl = s.bonnet?.length ?? 0;
   return {
-    livery: { band: "#1d2023", bumper: "#2a2c30", pod: s.livery.body ?? "#eeeeee", pole: "#2b2d31", ...s.livery },
+    livery: { ...(s.faces ? BUS_FACE_LIVERY : {}), band: "#1d2023", bumper: "#2a2c30", pod: s.livery.body ?? "#eeeeee", pole: "#2b2d31", ...s.livery },
     nose: bl, tail: s.length, length: s.length - bl,
     bodies: (s.bodies ?? [[0, s.length]]).map(([a, b]) => [a, b]),
     axles: s.axles.map((a, i) => ({ ...(bl ? { u: a.at } : { at: a.at }), dual: a.dual ?? i > 0, ...(a.drive ? { drive: true } : {}) })),
-    wheelRadius: r, hw, bottom: s.floor, belt: s.belt, eave: s.eave, roof, tumble: 0.02, corner: 0.12,
+    wheelRadius: r, hw, bottom: s.floor, belt: s.belt, eave: s.eave, roof, tumble: s.tumble ?? 0.02, corner: s.roofEdge ?? 0.12,
     front: { from: s.front.from, rake: s.front.rake, cap: 0.12, low: 0.18, chamfer: s.front.chamfer ?? [0.3, 0.12] },
     rear: { from: s.rear.from, rake: s.rear.rake, cap: 0.14, low: 0.45, chamfer: s.rear.chamfer ?? [0.22, 0.1] },
     paint: s.paint.map(([u0, u1, y0, y1, mat]) => ({ u0, u1, y0, y1, mat })),
@@ -169,8 +180,39 @@ export function worldCitySpec(s: WorldBusSpec): CitySpec {
     maxSteerDeg: s.maxSteerDeg ?? (s.kind === "coach" ? 45 : 50),
     ...(articulated ? { maxBendDeg: s.maxBendDeg ?? 50 } : {}),
     ...(s.detail ? { detail: true } : {}),
+    ...(s.displays === false ? { displays: false as const } : {}),
+    ...(s.faces ? { cut: faceCuts(s) } : {}),
     details: (c) => details(c, s),
   };
+}
+
+/** Where the shell stops for the curved ends (CitySpec.cut), checked clear of the doorways and the wheel arches. */
+function faceCuts(s: WorldBusSpec): NonNullable<CitySpec["cut"]> {
+  const fr = s.faces?.front;
+  const re = s.faces?.rear;
+  if (fr && s.bonnet) throw new Error("a bonneted bus's shell starts behind its bonnet: draw its curved front in extras (busFace.ts drawFaceOn)");
+  const [y0, y1] = [s.floor, s.height];
+  for (const [f, name] of [[fr, "front"], [re, "rear"]] as const) {
+    if (!f) continue;
+    const from = (u: number): number => (name === "front" ? u : s.length - u);
+    for (const [a, b] of s.doors) {
+      const near = Math.min(from(a), from(b));
+      for (const y of [s.door.bottom, s.door.top]) if (joinAt(f, y) > near - 0.01) throw new Error(`the ${name} face reaches ${joinAt(f, y).toFixed(2)} m back at ${y.toFixed(2)} m, over a door ${near.toFixed(2)} m from the end`);
+    }
+    for (const [pane, runs] of [[s.pane, s.windows], [s.upper?.pane, s.upper?.windows]] as const) for (const [a, b] of pane && runs ? runs : []) {
+      const near = Math.min(from(a), from(b));
+      for (const y of pane!.surround ?? pane!.glass) if (joinAt(f, y) > near + 1e-6) throw new Error(`the ${name} face reaches ${joinAt(f, y).toFixed(2)} m back at ${y.toFixed(2)} m, under a side window ${near.toFixed(2)} m from the end`);
+    }
+    for (const a of s.axles) {
+      const near = from(a.at) - (s.wheelRadius + 0.12);
+      if (joinAt(f, s.floor + 0.1) > near - 0.06) throw new Error(`the ${name} face reaches over the wheel arch ${near.toFixed(2)} m from the end`);
+    }
+  }
+  const table = (f: BusFace): Array<[number, number]> => {
+    const ys = (f.face.joinBack ?? []).map(([y]) => y).filter((y) => y > y0 + 1e-6 && y < y1 - 1e-6);
+    return [y0, ...ys, y1].map((y): [number, number] => [y, joinAt(f, y)]);
+  };
+  return { ...(fr ? { front: table(fr) } : {}), ...(re ? { rear: table(re) } : {}) };
 }
 
 /** The parts every world bus draws from its spec. */
@@ -186,6 +228,7 @@ function details(c: CityCtx, s: WorldBusSpec): void {
   }
   c.d.fit("front", c.nose, () => {
     const m = c.m();
+    if (s.faces?.front) return drawBusFace(c, s.faces.front, 1);
     if (s.detail) {
       if (!halfCab) detailedGlazing(m, c.frame, s);
       if (!s.bonnet && s.finish?.nose !== false) detailedNose(c, s);
@@ -223,6 +266,7 @@ function details(c: CityCtx, s: WorldBusSpec): void {
   if (b.window) c.d.glaze(-1, -b.window[2], b.window[2], b.window[0], b.window[1]);
   c.d.fit("rear", c.tail, () => {
     const m = c.m();
+    if (s.faces?.rear) return drawBusFace(c, s.faces.rear, -1);
     if (s.detail) {
       if (s.finish?.tail !== false) detailedRear(c, s);
       return;
@@ -250,7 +294,7 @@ function details(c: CityCtx, s: WorldBusSpec): void {
   if (s.upper) for (const side of [-1, 1]) for (const [u0, u1] of s.upper.windows) c.d.run(side, x(u1), x(u0), s.upper.pane, s.upper.pitch);
   for (const [u0, u1, half, top, mat] of s.roof ?? []) roofBox(c, "roof", x(u1), x(u0), -half, half, top, mat, s.height - 0.08);
   if (s.mirrors === "ear") earMirrors(c, Math.min(s.eave, s.screen.y1 + 0.25), 0.18);
-  else armMirrors(c, Math.min(s.screen.y1 - 0.1, 2.5));
+  else if (s.mirrors === "arm") armMirrors(c, Math.min(s.screen.y1 - 0.1, 2.5));
   if (s.trolley) trolleyPoles(c, s);
   if (s.bonnet) bonnet(c, s);
   if (s.deck) deck(c, s);

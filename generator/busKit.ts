@@ -217,6 +217,24 @@ export function sideSlab(m: MeshBuilder, mat: string, f: BusFrame, s: number, x0
   } else bentSlab(m, mat, ys.map((y) => [sidePoint(f, s, x0, y, proud), sidePoint(f, s, x1, y, proud)]), [0, 0, -s * (proud + depth)]);
 }
 
+/**
+ * A side panel with rounded corners of radius `r` (sideSlab's place and depth), three
+ * straight pieces a corner. It must lie within one straight piece of the section.
+ */
+export function roundSideSlab(m: MeshBuilder, mat: string, f: BusFrame, s: number, x0: number, x1: number, y0: number, y1: number, r: number, proud: number, depth = backOf(proud)): void {
+  if (rowsAt(f.section, y0, y1).length > 2) throw new Error(`a rounded window over ${y0}..${y1} m crosses a corner of the section`);
+  const rr = Math.min(r, (x1 - x0) / 2 - 0.01, (y1 - y0) / 2 - 0.01);
+  const outline: Vec3[] = [];
+  const corners: Array<[number, number, number]> = [[x1 - rr, y1 - rr, 0], [x0 + rr, y1 - rr, 90], [x0 + rr, y0 + rr, 180], [x1 - rr, y0 + rr, 270]];
+  for (const [cx, cy, a0] of corners) {
+    for (let j = 0; j <= 3; j++) {
+      const a = ((a0 + 30 * j) * Math.PI) / 180;
+      outline.push(sidePoint(f, s, cx + rr * Math.cos(a), cy + rr * Math.sin(a), proud));
+    }
+  }
+  m.slab(mat, outline, [0, 0, -s * (proud + depth)]);
+}
+
 /** The point at (z, y) on an end (`end` +1 the nose, -1 the rear), `proud` out of it along x. */
 export function endPoint(f: BusFrame, end: 1 | -1, z: number, y: number, proud: number): Vec3 {
   let x = endAt(f.side, y, end);

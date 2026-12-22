@@ -11,7 +11,7 @@
 import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import { drawJoint, type JointRig, type SectionRig, type VehicleRig } from "./rig.ts";
 import { drawShell, halfWidth, type Arch, type Paint } from "./busBody.ts";
-import { AXLE_FACTOR, axleBeam, busWheel, onSide, sideSlab, type BusFrame } from "./busKit.ts";
+import { AXLE_FACTOR, axleBeam, busWheel, onSide, roundSideSlab, sideSlab, type BusFrame } from "./busKit.ts";
 import { block, steeredWheels } from "./vehicleParts.ts";
 import { rollWheels } from "./rolling.ts";
 import { BUS_DETAIL_PALETTE, detailedBusWheel, detailedJoint, drawBusDetail, drawRouteDisplays, jointCollar, turntable, type DetailBus } from "./busDetail.ts";
@@ -69,6 +69,8 @@ export interface BusSpec {
    * on the same builder keep the plain wheels.
    */
   detail?: boolean;
+  /** False: no lit route displays in the side and rear windows (a bus of the blind and board age, or a design drawing its own). */
+  displays?: false;
   /** The end glass (`end` +1 the nose), where the rear route display goes (BusDraft.glaze). */
   endGlass?: Array<{ end: number; z: [number, number]; y: [number, number] }>;
 }
@@ -259,7 +261,7 @@ export function assembleBus(spec: BusSpec, bind?: (m: MeshBuilder) => void): Mes
       drawFittings(m, spec.fittings, lo, hi);
       if (spec.detail) {
         drawBusDetail(m, detail, lo, hi);
-        drawRouteDisplays(m, detail, lo, hi);
+        if (spec.displays !== false) drawRouteDisplays(m, detail, lo, hi);
         if (articulated && spec.bellows) {
           // the bellows' frames on this section's ends, and under the hinge ahead of it the turntable
           const ends: Array<[number, number]> = [];
@@ -330,6 +332,8 @@ export interface PaneStyle {
   vent?: number;
   glassMat?: string;
   surroundMat?: string;
+  /** The glass's corner radius (its surround's a little more), within one straight piece of the section; square when absent. */
+  round?: number;
 }
 
 /** How a passenger door looks: leaves in a frame material, each with panes. */
@@ -384,8 +388,12 @@ export class BusDraft {
     const inset = st.inset ?? 0.06;
     this.lod.glass.push({ s, x: [x0 + inset, x1 - inset], y: [...st.glass] });
     this.fit(s > 0 ? "right windows" : "left windows", (x0 + x1) / 2, () => {
-      if (st.surround) sideSlab(this.m, st.surroundMat ?? "frame", this.frame, s, x0, x1, st.surround[0], st.surround[1], 0.012);
-      sideSlab(this.m, st.glassMat ?? "glass", this.frame, s, x0 + inset, x1 - inset, st.glass[0], st.glass[1], 0.022);
+      const slab = (mat: string, xa: number, xb: number, y: [number, number], proud: number, r: number): void => {
+        if (st.round) roundSideSlab(this.m, mat, this.frame, s, xa, xb, y[0], y[1], r, proud);
+        else sideSlab(this.m, mat, this.frame, s, xa, xb, y[0], y[1], proud);
+      };
+      if (st.surround) slab(st.surroundMat ?? "frame", x0, x1, st.surround, 0.012, (st.round ?? 0) + inset * 0.6);
+      slab(st.glassMat ?? "glass", x0 + inset, x1 - inset, st.glass, 0.022, st.round ?? 0);
       if (st.vent !== undefined && x1 - x0 > 0.9) sideSlab(this.m, st.surroundMat ?? "frame", this.frame, s, x0 + inset - 0.02, x1 - inset + 0.02, st.vent, st.vent + 0.04, 0.03);
     });
   }

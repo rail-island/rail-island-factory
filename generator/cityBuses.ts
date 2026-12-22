@@ -67,6 +67,14 @@ export interface CitySpec {
   details: (c: CityCtx) => void;
   /** The fine detail (busAssembly.ts BusSpec.detail) and a roof edge rounded in five pieces, not three. */
   detail?: boolean;
+  /** False: no lit route displays in the windows (BusSpec.displays). */
+  displays?: false;
+  /**
+   * The shell stopped short of an end whose curved face is drawn apart (busFace.ts): how far back
+   * from the nose, or forward of the tail, by height ([y, d], ascending, from `bottom` to `roof`).
+   * The distant model keeps the whole shell, its ends as `front` and `rear` describe them.
+   */
+  cut?: { front?: Array<[number, number]>; rear?: Array<[number, number]> };
 }
 
 /** Builds one city bus from its description. */
@@ -77,7 +85,9 @@ export function cityBus(sp: CitySpec): MeshBuilder {
 
 /** The city bus's distant model (lodRoad.ts busLod), from the same description. */
 export function cityBusLod(sp: CitySpec): MeshBuilder {
-  const { d, spec } = cityDraft(sp);
+  const { cut, ...whole } = sp;
+  void cut;
+  const { d, spec } = cityDraft(whole);
   return d.buildLod(spec);
 }
 
@@ -96,15 +106,18 @@ function cityDraft(sp: CitySpec): { d: BusDraft; spec: Omit<BusSpec, "fittings">
   const section: Array<[number, number]> = [[-hw, bottom], [hw, bottom], [hw, sp.belt], ...right, [0, sp.roof], ...left, [-hw, sp.belt]];
   const f = sp.front;
   const r = sp.rear;
-  const side: Array<[number, number]> = [
-    [tail + r.low, bottom], [nose - f.low, bottom], [nose, bottom + f.low * 0.6], [nose, f.from], [nose - f.rake, sp.eave], [nose - f.rake - f.cap, sp.roof],
-    [tail + r.rake + r.cap, sp.roof], [tail + r.rake, sp.eave], [tail, r.from], [tail, bottom + r.low * 0.6],
-  ];
+  const cut = sp.cut ?? {};
+  // each end bottom to roof: its own rake, or where a curved face takes over
+  const frontEnd: Array<[number, number]> = cut.front ? cut.front.map(([y, b]): [number, number] => [nose - b, y]) : [[nose - f.low, bottom], [nose, bottom + f.low * 0.6], [nose, f.from], [nose - f.rake, sp.eave], [nose - f.rake - f.cap, sp.roof]];
+  const rearEnd: Array<[number, number]> = cut.rear ? cut.rear.map(([y, b]): [number, number] => [tail + b, y]) : [[tail + r.low, bottom], [tail, bottom + r.low * 0.6], [tail, r.from], [tail + r.rake, sp.eave], [tail + r.rake + r.cap, sp.roof]];
+  const side: Array<[number, number]> = [rearEnd[0]!, ...frontEnd, ...rearEnd.slice(1).reverse()];
   // quarter arcs from the sides round onto the ends, in (x, z)
   const corner = (cx: number, sx: number, sz: number, c: [number, number]): Array<[number, number]> =>
     quarter(cx - sx * c[0], sz * (hw - c[1]), sx * c[0], sz * c[1], ROUND);
   const plan: Array<[number, number]> = [
-    ...corner(tail, -1, -1, r.chamfer), ...corner(nose, 1, -1, f.chamfer).reverse(), ...corner(nose, 1, 1, f.chamfer), ...corner(tail, -1, 1, r.chamfer).reverse(),
+    ...(cut.rear ? [[tail, -hw] as [number, number]] : corner(tail, -1, -1, r.chamfer)),
+    ...(cut.front ? [[nose, -hw] as [number, number], [nose, hw] as [number, number]] : [...corner(nose, 1, -1, f.chamfer).reverse(), ...corner(nose, 1, 1, f.chamfer)]),
+    ...(cut.rear ? [[tail, hw] as [number, number]] : corner(tail, -1, 1, r.chamfer).reverse()),
   ];
   const paint: Paint[] = sp.paint.map((p) => ({ x0: Math.min(x(p.u0), x(p.u1)), x1: Math.max(x(p.u0), x(p.u1)), y0: p.y0, y1: p.y1, mat: p.mat }));
   const axles: Axle[] = sp.axles.map((a, i) => ({ x: a.at !== undefined ? nose - a.at : x(a.u!), dual: a.dual, steer: i === 0, drive: a.drive ?? false }));
@@ -135,6 +148,7 @@ function cityDraft(sp: CitySpec): { d: BusDraft; spec: Omit<BusSpec, "fittings">
     ...(sp.bellows ? { bellows: sp.bellows } : {}),
     hingeY: 0.6,
     ...(sp.detail ? { detail: true } : {}),
+    ...(sp.displays === false ? { displays: false as const } : {}),
     maxSteerDeg: sp.maxSteerDeg,
     ...(sp.maxBendDeg ? { maxBendDeg: sp.maxBendDeg } : {}),
   } };
