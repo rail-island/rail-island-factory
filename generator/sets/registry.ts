@@ -35,6 +35,13 @@ export interface SetGroup {
   types: string[];
 }
 
+/** One value of a choice a type is composed of (a road type's kind, width, surface, tram). */
+export interface SetOption {
+  id: string;
+  label: string;
+  description?: string;
+}
+
 export interface SetDef {
   set: SetName;
   /** The game's collection kind when a type of this set is a collectible reward. */
@@ -54,6 +61,8 @@ export interface SetDef {
   /** In picker order. */
   types: SetType[];
   groups?: SetGroup[];
+  /** Names for the choices the game's picker composes a type from. */
+  options?: SetOption[];
 }
 
 export const SETS: readonly SetDef[] = [
@@ -190,6 +199,8 @@ export const SETS: readonly SetDef[] = [
       { id: "fence", label: "Fence" },
       { id: "guardrail", label: "Guardrail" },
       { id: "gallery", label: "Alpine gallery" },
+      { id: "street_lamp", label: "Street lamps" },
+      { id: "street_tree", label: "Trees in pits" },
     ],
   },
   {
@@ -232,7 +243,7 @@ export const SETS: readonly SetDef[] = [
       { id: "wide_asphalt", label: "Wide asphalt",
         description: "Two-lane asphalt road with center line." },
       { id: "wide_paved", label: "Wide paved",
-        description: "Two-lane cobblestone road with center line." },
+        description: "Two-lane cobblestone road." },
       { id: "narrow_asphalt_tram", label: "Narrow asphalt with tram",
         description: "Single-lane asphalt road with one embedded tram track." },
       { id: "wide_asphalt_tram", label: "Wide asphalt with tram",
@@ -252,6 +263,23 @@ export const SETS: readonly SetDef[] = [
       { id: "asphalt_tram", label: "Asphalt with tram", description: "Asphalt road with embedded tram track(s).", types: ["narrow_asphalt_tram","wide_asphalt_tram"] },
       { id: "paved_tram", label: "Paved with tram", description: "Cobblestone road with embedded tram track(s).", types: ["narrow_paved_tram","wide_paved_tram"] },
       { id: "tram", label: "Tram track only", description: "Tram track on ballast, with no road surface.", types: ["tram_single","tram_double"] },
+    ],
+    options: [
+      { id: "kind_road", label: "Road", description: "A country road with a gravel shoulder; asphalt has white lines along its edges." },
+      { id: "kind_street", label: "Street", description: "A city street with raised sidewalks, kerbs and zebra crossings." },
+      { id: "kind_boulevard", label: "Boulevard", description: "A broad avenue with a green median for trees or a tram line." },
+      { id: "kind_pedestrian", label: "Pedestrian zone", description: "Paving from wall to wall. Buses, trucks and trams pass at 20 km/h." },
+      { id: "kind_track", label: "Dirt track", description: "A narrow farm track with wheel ruts and grass down the middle." },
+      { id: "kind_tramway", label: "Tram track only", description: "Tram track on ballast, with no road surface." },
+      { id: "width_compactNarrow", label: "Compact narrow" },
+      { id: "width_compactWide", label: "Compact wide" },
+      { id: "width_narrow", label: "Narrow" },
+      { id: "width_wide", label: "Wide" },
+      { id: "surface_asphalt", label: "Asphalt" },
+      { id: "surface_paved", label: "Paved" },
+      { id: "surface_gravel", label: "Gravel" },
+      { id: "tram_yes", label: "With tram" },
+      { id: "tram_no", label: "Without tram" },
     ],
   },
   {

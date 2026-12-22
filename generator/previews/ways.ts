@@ -43,35 +43,81 @@ export function railTypePreview(values: ParamValues | undefined, type: string): 
 export function railTypePreviewLod(values: ParamValues | undefined, type: string): MeshBuilder { return railSketch(values, type, true).build("rail"); }
 
 /** The road surfaces by photo set (the game's road surfaces). */
-const ROAD_SURFACE: Record<string, SurfaceId> = { asphalt: "road-asphalt", cobblestone: "road-cobblestone", pavement: "road-pavement", gravel: "road-gravel" };
-/** The road deck's top above the ground, and how far a shoulder sits below the carriageway. */
-const DECK_TOP = 1.2, SHOULDER_DROP = 0.15;
+const ROAD_SURFACE: Record<string, SurfaceId> = {
+  asphalt: "road-asphalt", cobblestone: "road-cobblestone", pavement: "road-pavement", gravel: "road-gravel",
+  sidewalk: "road-sidewalk", dirt: "road-dirt", verge: "road-verge",
+};
+/** The road deck's top above the ground. */
+const DECK_TOP = 1.2;
 
-/** One road of `type` along +X; returns the shoulder's top (what a guardrail is bolted to). */
-function road(s: Sketch, length: number, type: string, lod: boolean): number {
-  const t = roadType.TYPE_META[type] ?? roadType.TYPE_META.narrow_asphalt!;
-  const carriage = t.width - 2 * t.shoulder.width;
-  const surfaceMat = s.mat("pavement", t.surface.color, ROAD_SURFACE[t.surface.texture]);
-  const shoulderMat = s.mat("kerb", t.shoulder.color, ROAD_SURFACE[t.shoulder.texture]);
-  s.box(surfaceMat, { cx: 0, cy: DECK_TOP / 2, cz: 0, sx: length, sy: DECK_TOP, sz: carriage });
-  for (const side of [-1, 1]) s.box(shoulderMat, { cx: 0, cy: (DECK_TOP - SHOULDER_DROP) / 2, cz: side * (carriage + t.shoulder.width) / 2, sx: length, sy: DECK_TOP - SHOULDER_DROP, sz: t.shoulder.width });
+/** One road of cross-section `t` along +X; returns the strip's top (what a guardrail is bolted to). */
+function roadOf(s: Sketch, length: number, t: roadType.RoadTypeData, lod: boolean): number {
+  const half = t.width / 2, carriage = half - t.shoulder.width, middle = t.median ? t.median.width / 2 : 0;
+  const strip = (name: string, color: Rgb, surface: SurfaceId | undefined, from: number, to: number, top: number): void =>
+    s.box(s.mat(name, color, surface), { cx: 0, cy: top / 2, cz: (from + to) / 2, sx: length, sy: top, sz: Math.abs(to - from) });
+  const stripTop = DECK_TOP + t.shoulder.rise;
+  if (!t.median) strip("pavement", t.surface.color, ROAD_SURFACE[t.surface.texture], -carriage, carriage, DECK_TOP);
+  for (const side of [-1, 1]) {
+    if (t.median) {
+      const kerb = t.median.kerb.width, top = DECK_TOP + Math.max(t.median.rise, 0.06);
+      strip("pavement", t.surface.color, ROAD_SURFACE[t.surface.texture], side * middle, side * carriage, DECK_TOP);
+      strip("median-kerb", t.median.kerb.color, "road-kerb", side * (middle - kerb), side * middle, top);
+      strip("verge", t.median.color, ROAD_SURFACE[t.median.texture], 0, side * (middle - kerb), top);
+    }
+    const kerb = t.shoulder.kerb?.width ?? 0;
+    if (t.shoulder.kerb) strip("kerb-stone", t.shoulder.kerb.color, "road-kerb", side * carriage, side * (carriage + kerb), stripTop);
+    strip("kerb", t.shoulder.color, ROAD_SURFACE[t.shoulder.texture], side * (carriage + kerb), side * half, stripTop);
+    if (!lod && t.edgeLine) {
+      const z = side * (carriage - t.edgeLine.inset - t.edgeLine.width / 2);
+      s.box(s.mat("paint", t.edgeLine.color), { cx: 0, cy: DECK_TOP + 0.02, cz: z, sx: length, sy: 0.04, sz: t.edgeLine.width });
+    }
+  }
   if (!lod && t.centerLine) {
     const line = s.mat("paint", t.centerLine.color);
     for (let x = -length / 2; x + t.centerLine.dash <= length / 2; x += t.centerLine.dash + t.centerLine.gap) s.box(line, { cx: x + t.centerLine.dash / 2, cy: DECK_TOP + 0.04, cz: 0, sx: t.centerLine.dash, sy: 0.08, sz: t.centerLine.width });
   }
   for (const z of t.tramTracks) {
     if (t.trackOnly) track(s, length, z, { color: [101, 67, 33], surface: "tram-tie" }, lod, DECK_TOP - 0.3, 4);
-    else if (!lod) for (const side of [-1, 1]) s.box(s.mat("steel", STEEL), { cx: 0, cy: DECK_TOP + 0.03, cz: z + side * GAUGE / 2, sx: length, sy: 0.06, sz: RAIL_W });
+    else if (!lod) for (const side of [-1, 1]) s.box(s.mat("steel", STEEL), { cx: 0, cy: DECK_TOP + 0.09, cz: z + side * GAUGE / 2, sx: length, sy: 0.18, sz: RAIL_W });
   }
-  return DECK_TOP - SHOULDER_DROP;
+  return stripTop;
 }
+const roadData = (type: string): roadType.RoadTypeData => roadType.TYPE_META[type] ?? roadType.TYPE_META.narrow_asphalt!;
 
 function roadSketch(values: ParamValues | undefined, type: string, lod: boolean): Sketch {
   const s = new Sketch();
-  road(s, lengthOf(values), type, lod);
+  roadOf(s, lengthOf(values), roadData(type), lod);
   return s;
 }
 export function roadTypePreview(values: ParamValues | undefined, type: string): MeshBuilder { return roadSketch(values, type, false).build("road"); }
+/** The road kinds the game's picker shows as cards, each with its own widths, surfaces and tram choice. */
+export const ROAD_KINDS: ReadonlyArray<{ id: roadType.RoadKind; label: string }> = [
+  { id: "street", label: "Street" }, { id: "boulevard", label: "Boulevard" },
+  { id: "pedestrian", label: "Pedestrian zone" }, { id: "track", label: "Dirt track" },
+];
+const WIDTH_TITLE: Record<roadType.RoadWidth, string> = { narrow: "Narrow", wide: "Wide", compactNarrow: "Compact narrow", compactWide: "Compact wide" };
+export function roadKindParams(kind: string): ParamSpec[] {
+  const k = roadType.KINDS[kind as roadType.RoadKind];
+  const choice = (name: string, title: string, values: Array<{ value: string; title: string }>): ParamSpec[] =>
+    values.length > 1 ? [{ name, title, default: values[0]!.value, preview: true, values }] : [];
+  return [
+    ...choice("width", "Width", k.widths.map((v) => ({ value: v, title: WIDTH_TITLE[v] }))),
+    ...choice("surface", "Surface", k.surfaces.map((v) => ({ value: v, title: v[0]!.toUpperCase() + v.slice(1) }))),
+    ...choice("tram", "Tram", k.tram === "either" ? [{ value: "no", title: "Without tram" }, { value: "yes", title: "With tram" }] : []),
+    ...WAY_PARAMS,
+  ];
+}
+function roadKindSketch(values: ParamValues | undefined, kind: string, lod: boolean): Sketch {
+  const k = roadType.KINDS[kind as roadType.RoadKind], v = resolveParams(roadKindParams(kind), values);
+  const s = new Sketch();
+  roadOf(s, lengthOf(values), roadType.crossSection({
+    kind: kind as roadType.RoadKind, width: (v.width ?? k.widths[0]) as roadType.RoadWidth, surface: (v.surface ?? k.surfaces[0]) as roadType.RoadSurface,
+    tram: k.tram === "either" ? v.tram === "yes" : k.tram,
+  }), lod);
+  return s;
+}
+export function roadKindPreview(values: ParamValues | undefined, kind: string): MeshBuilder { return roadKindSketch(values, kind, false).build("road"); }
+export function roadKindPreviewLod(values: ParamValues | undefined, kind: string): MeshBuilder { return roadKindSketch(values, kind, true).build("road"); }
 export function roadTypePreviewLod(values: ParamValues | undefined, type: string): MeshBuilder { return roadSketch(values, type, true).build("road"); }
 
 // --- line decorations: the kind along both sides of a wide road (a gallery walled on
@@ -81,15 +127,21 @@ const DECORATION_COLORS: Record<decoration.DecorationMaterial, { color: Rgb; sur
   concrete: { color: [190, 188, 180], surface: "gallery-concrete" },
   wall: { color: [146, 156, 135] },
   metal: { color: [98, 107, 104] },
+  iron: { color: [38, 42, 44] },
+  soil: { color: [84, 66, 50] },
+  lamp: { color: [255, 236, 190] },
 };
+/** The road under street furniture: a wide street, its sidewalk to stand on. */
+const FURNISHED = roadType.crossSection({ kind: "street", width: "wide", surface: "asphalt", tram: false });
 
 function decorationSketch(values: ParamValues | undefined, kind: string, lod: boolean): Sketch {
   const length = lengthOf(values);
   const s = new Sketch();
-  const shoulderY = road(s, length, "wide_asphalt", lod);
   const env = decoration.TYPE_META[kind];
+  const furniture = env?.anchor === "sidewalk";
+  const shoulderY = roadOf(s, length, furniture ? FURNISHED : roadData("wide_asphalt"), lod);
   // where the game stands the kind: a guardrail on the shoulder strip, the rest past the road's edge
-  const reach = env?.anchor === "shoulder" ? 8 - 0.7 : 8 + (env?.margin ?? 3) * 0.5;
+  const reach = furniture ? FURNISHED.width / 2 - FURNISHED.shoulder.width + 0.95 : env?.anchor === "shoulder" ? 8 - 0.7 : 8 + (env?.margin ?? 3) * 0.5;
   const spacing = env?.spacing ?? 4;
   const trunk = s.mat("wood", [96, 72, 48]), crown = s.mat("foliage", [72, 112, 58]);
   const out: decoration.DecorationOut = {

@@ -147,6 +147,10 @@ export const SURFACES = {
   "road-cobblestone": { texture: "cobblestone", tile: 4, tintLift: 0.6 },
   "road-pavement": { texture: "pavement", tile: 4, tintLift: 0.6 },
   "road-gravel": { texture: "gravel", tile: 6, tintLift: 0.6 },
+  "road-sidewalk": { texture: "pavement", tile: 3, tintLift: 0.75, gain: 1.25 },
+  "road-kerb": { texture: "concrete", tile: 5, tintLift: 0.92, gain: 1.65 },
+  "road-dirt": { texture: "ground", tile: 6, tintLift: 0.75 },
+  "road-verge": { texture: "grass", tile: 6, tintLift: 0, tint: [0.8, 1.3, 1.1] },
   // a stop's or road station's dressing boxes (BusStopMesh)
   "stop-wood": { texture: "wood", tile: 5, tintLift: 0.85 },
   "stop-concrete": { texture: "concrete", tile: 5, tintLift: 0.85 },

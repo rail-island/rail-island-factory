@@ -14,7 +14,7 @@ const SHIPPED: Record<SetName, readonly string[]> = {
   cableCarStation: ["open_gantry", "alpine_chalet", "glass_modern", "concrete_drive"],
   port: ["wooden_jetty", "concrete_quay", "passenger_terminal", "river_jetty", "river_quay", "river_terminal"],
   airport: ["grass_field", "regional", "international"],
-  decoration: ["trees", "wall", "fence", "guardrail", "gallery"],
+  decoration: ["trees", "wall", "fence", "guardrail", "gallery", "street_lamp", "street_tree"],
   tunnelPortal: ["stone"],
   railType: ["wooden_sleepers", "concrete_sleepers", "concrete_sleepers_wire"],
   roadType: ["narrow_asphalt", "narrow_paved", "wide_asphalt", "wide_paved", "narrow_asphalt_tram", "wide_asphalt_tram", "narrow_paved_tram", "wide_paved_tram", "tram_single", "tram_double"],

@@ -42,11 +42,11 @@ const BRIDGE_VALLEY = (x: number, z: number): number => 4 - 14 * Math.exp(-(((x 
 const BRIDGE_RIVER = (x: number, z: number): number | undefined => (BRIDGE_VALLEY(x, z) < 1 ? 1 : undefined);
 
 /** Everything one decoration module draws, recorded call by call. */
-function recordPiece(kind: string, side: decoration.DecorationSide, detail: string): unknown[] {
+function recordPiece(kind: string, side: decoration.DecorationSide, detail: string, style?: string): unknown[] {
   const calls: unknown[] = [];
   const a = { x: 0, y: 10, z: 0, tx: 0.98, tz: 0.2 }, b = { x: 3.92, y: 10.3, z: 0.8, tx: 0.98, tz: 0.2 };
   decoration.buildPiece(kind, { a, b, left: 7, right: -7, leftVisible: true, rightVisible: side !== "left", side },
-    { heightAt: (x, z) => 10 + x * 0.02 + z * 0.03, detail, shoulderY: 0.92 }, {
+    { heightAt: (x, z) => 10 + x * 0.02 + z * 0.03, detail, shoulderY: 0.92, ...(style ? { style } : {}) }, {
       sweep: (...args) => calls.push(["sweep", ...args]),
       box: (...args) => calls.push(["box", ...args]),
       tree: (...args) => calls.push(["tree", ...args]),
@@ -118,8 +118,9 @@ export function setPinCases(): Record<string, PinCase[]> {
     port: [{ name: "types", build: () => ({ types: port.TYPE_META, props: port.PROPS }) }],
     decoration: [
       { name: "types", build: () => decoration.TYPE_META },
-      ...["trees", "wall", "fence", "guardrail", "gallery"].flatMap((kind) => (kind === "gallery" ? ["both", "left", "none"] as const : ["both"] as const)
+      ...["trees", "wall", "fence", "guardrail", "gallery", "street_lamp", "street_tree"].flatMap((kind) => (kind === "gallery" ? ["both", "left", "none"] as const : ["both"] as const)
         .flatMap((side) => ["high", "low"].map((detail) => ({ name: `${kind}.${side}.${detail}`, build: () => recordPiece(kind, side, detail) })))),
+      ...Object.keys(decoration.LAMP_BY_STYLE).map((style) => ({ name: `street_lamp.${style}`, build: () => recordPiece("street_lamp", "both", "high", style) })),
     ],
     tunnelPortal: [
       { name: "types", build: () => tunnelPortal.TYPE_META },
@@ -186,7 +187,11 @@ export function setPinCases(): Record<string, PinCase[]> {
       ] },
     ],
     railType: [{ name: "types", build: () => railType.TYPE_META }],
-    roadType: [{ name: "types", build: () => roadType.TYPE_META }],
+    roadType: [
+      { name: "types", build: () => roadType.TYPE_META },
+      { name: "kinds", build: () => roadType.KINDS },
+      ...roadType.allSpecs().map((s) => ({ name: `${s.kind}.${s.width}.${s.surface}${s.tram ? ".tram" : ""}`, build: () => roadType.crossSection(s) })),
+    ],
     dam: [
       { name: "types", build: () => ({ types: dam.TYPE_META, colors: dam.COLORS }) },
       ...[false, true].map((simplified) => ({ name: `gravity.${simplified ? "far" : "near"}`, build: () => dam.gravityParts({ left: -20, right: 18, halfWidth: 3, base: -2, top: 12, height: 14, batter: 3.3 }, simplified) })),

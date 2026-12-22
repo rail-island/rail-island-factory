@@ -18,7 +18,7 @@ import {
   AIRPORT_PARAMS, DAM_PARAMS, PORTAL_PARAMS, PORT_PARAMS, airportPreview, airportPreviewLod, busStopPreview, busStopPreviewLod,
   CABLE_CAR_PARAMS, cableCarStationPreview, cableCarStationPreviewLod, damPreview, damPreviewLod, portPreview, portPreviewLod, tunnelPortalPreview, tunnelPortalPreviewLod,
 } from "./structures.ts";
-import { WAY_PARAMS, decorationPreview, decorationPreviewLod, railTypePreview, railTypePreviewLod, roadTypePreview, roadTypePreviewLod } from "./ways.ts";
+import { WAY_PARAMS, decorationPreview, decorationPreviewLod, railTypePreview, railTypePreviewLod, ROAD_KINDS, roadKindParams, roadKindPreview, roadKindPreviewLod, roadTypePreview, roadTypePreviewLod } from "./ways.ts";
 import { LINE_PARAMS, cableCarLinePreview, cableCarLinePreviewLod } from "./cableCarLine.ts";
 import { LINE_PREVIEW_ID } from "../cableCarLineIds.ts";
 import { MAST_PARAMS, PYLON_PARAMS, catenaryPreview, catenaryPreviewLod, pylonPreview, pylonPreviewLod } from "./props.ts";
@@ -107,6 +107,7 @@ export const PREVIEW_FAMILIES: readonly PreviewFamily[] = [
     designs: [
       ...designs({ category: "Rails and roads", group: "railType", prefix: "rail-type", build: railTypePreview, buildLod: railTypePreviewLod, params: WAY_PARAMS }, typesOf("railType")),
       ...designs({ category: "Rails and roads", group: "roadType", prefix: "road-type", build: roadTypePreview, buildLod: roadTypePreviewLod, params: WAY_PARAMS }, typesOf("roadType")),
+      ...designs({ category: "Rails and roads", group: "roadType", prefix: "road-kind", build: roadKindPreview, buildLod: roadKindPreviewLod, params: roadKindParams, setTypes: false }, ROAD_KINDS),
       ...designs({ category: "Rails and roads", group: "decoration", prefix: "decoration", build: decorationPreview, buildLod: decorationPreviewLod, params: WAY_PARAMS, lodTriangles: 12000 }, typesOf("decoration")),
     ],
   },
