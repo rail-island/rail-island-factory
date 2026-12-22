@@ -41,6 +41,14 @@ describe("the CP 3400 end car", () => {
     expect(Math.max(...xs(points(ts, "couplerG")))).toBeCloseTo(TIP, 1);
   });
 
+  it("ends its bumper in a rear edge leaning forward to a rounded foot, closed behind", () => {
+    const rear = (y0: number, y1: number) => TIP - 0.2 - Math.min(...xs(face.filter((t) => t.material === "skirtG").flatMap((t) => t.p).filter((p) => p[1]! >= y0 && p[1]! <= y1 && Math.abs(p[2]!) > 1.1)));
+    expect(rear(0.84, 0.87) - rear(0.35, 0.37)).toBeGreaterThan(0.1);
+    expect(rear(0.35, 0.37) - rear(0.16, 0.18)).toBeGreaterThan(0.08);
+    // the closing wall faces back between the two rear edges
+    expect(face.some((t) => t.material === "skirtD" && t.n[0]![0]! < -0.8 && t.p.some((p) => p[2]! > 1.1) && t.p.some((p) => p[2]! < -1.1))).toBe(true);
+  });
+
   it("lights two round head lamps outside two tail lamps, at the front only", () => {
     const [head, tail] = [points(ts, "lampHead"), points(ts, "lampRed")];
     for (const ps of [head, tail]) { expect(ps.length).toBeGreaterThan(0); expect(Math.min(...xs(ps))).toBeGreaterThan(TIP - 1); }

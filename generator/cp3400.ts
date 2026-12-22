@@ -60,15 +60,27 @@ const MID_BODY = CP3400_MID_LENGTH - 2 * GAP;
  * face leaning back from 10 to 30 degrees and rolling over the brow into the cab's roof.
  */
 const PROFILE: Pt[] = [
-  [FOOT, 0.3], [0.25, 0.17], [0.36, 0.1], [0.5, 0.05], [A, 0.02], [0.9, 0], [1.3, 0], [1.37, 0.03], [1.43, 0.1], [1.73, 0.15], [1.95, 0.2], [2.23, 0.31], [2.48, 0.41], [2.72, 0.52],
+  [FOOT, 0.27], [0.2, 0.2], [0.26, 0.14], [0.36, 0.09], [0.5, 0.05], [A, 0.02], [0.9, 0], [1.3, 0], [1.37, 0.03], [1.43, 0.1], [1.73, 0.15], [1.95, 0.2], [2.23, 0.31], [2.48, 0.41], [2.72, 0.52],
   [2.97, 0.63], [3.18, 0.73], [3.34, 0.81], [3.47, 0.91], [3.57, 1.03], [3.64, 1.17], [CAB_C, JOIN],
 ];
-const FACE_ROWS = [...new Set([...PROFILE.map(([y]) => y), 1.1, 1.58, 2.1])].sort((a, b) => a - b);
+/** The bumper's rear edge [y, t]: leaning forward from the floor down and rounding into the foot, ahead of the bogie. */
+export const CP3400_BUMPER_REAR: readonly Pt[] = [[FOOT, 0.62], [0.2, 0.68], [0.26, 0.715], [0.36, 0.735], [0.54, 0.78], [A, 0.87]];
+/** The skin's rows end at the floor: the bumper below it is a closed body of its own (faceFittings). */
+const FACE_ROWS = [...new Set([A - 0.08, ...PROFILE.map(([y]) => y).filter((y) => y >= A), 1.1, 1.58, 2.1])].sort((a, b) => a - b);
 const mirror = (half: readonly Pt[]): Pt[] => [...half.map(([l, y]): Pt => [-l, y]).reverse(), ...half].reverse();
 const flip = (sd: number, pts: readonly Pt[]): Pt[] => pts.map(([l, y]): Pt => [sd * l, y]);
 const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
 const fan = (pts: readonly Pt[]): Pt[] => pts.slice(1, -1).flatMap((p, i) => [pts[0]!, p, pts[i + 2]!]);
 const disc = (r: number, n = 12): Pt[] => Array.from({ length: n }, (_, i): Pt => [r * Math.cos((2 * Math.PI * i) / n), r * Math.sin((2 * Math.PI * i) / n)]);
+
+/** A convex outline with its corners rounded: [x, y, radius along the edges], three points a corner. */
+const rounded = (pts: ReadonlyArray<readonly [number, number, number?]>): Pt[] => pts.flatMap(([x, y, q], i) => {
+  if (!q) return [[x, y] as Pt];
+  const to = (p: readonly [number, number, number?]): Pt => { const l = Math.hypot(p[0] - x, p[1] - y); return [x + ((p[0] - x) * q) / l, y + ((p[1] - y) * q) / l]; };
+  const [a, b] = [to(pts[(i + pts.length - 1) % pts.length]!), to(pts[(i + 1) % pts.length]!)];
+  const at = (t: number): Pt => [0, 1].map((k) => (1 - t) ** 2 * a[k]! + 2 * t * (1 - t) * (k ? y : x) + t * t * b[k]!) as unknown as Pt;
+  return [a, at(1 / 3), at(2 / 3), b];
+});
 
 /** The black mask: flat at its foot, its sides sweeping out between the head lamps, widest at the display, its upper corners round. */
 const MASK = mirror([
@@ -113,20 +125,54 @@ function faceFittings(m: MeshBuilder, n: CabNose): void {
   const at = (mat: string, t0: number, t1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(t0), X(t1)), Math.max(X(t0), X(t1)), y0, y1, z0, z1);
   const { hw, y: [y0, y1] } = CP3400_RECESS;
   m.scope("coupler recess", () => {
-    const [a, e, w] = [0.075, 0.78, 0.03];
+    const [a, e, w] = [0.075, 0.68, 0.03];
     // the side walls follow the skin's own line, so that no gap opens beside it
     for (const sd of [1, -1]) m.slab("recess", ([[a, y0 - w], [0.03, 0.9], [0.026, y1 + w], [e, y1 + w], [e, y0 - w]] as Pt[]).map(([t, y]): Vec3 => [X(t), y, sd * hw]), [0, 0, sd * w]);
     at("recess", 0.014, e, y1, y1 + w, -hw, hw);
     at("skirtD", 0.058, e, y0 - w, y0 - 0.004, -hw, hw);
     at("recess", e - w, e, y0, y1, -hw, hw);
-    // the bumper's underside
-    m.slab("under", ([[0.32, 0.8], [0.5, 1.12], [0.8, 1.27], [0.8, -1.27], [0.5, -1.12], [0.32, -0.8]] as Pt[]).map(([t, z]): Vec3 => [X(t), FOOT + 0.015, z]), [0, 0.03, 0]);
     // the ledge behind the bumper, between the bogie's arch and the skin
-    for (const sd of [1, -1]) at("under", 0.8, JOIN, A + 0.004, A + 0.03, sd > 0 ? 1.4 : -1.5, sd > 0 ? 1.5 : -1.4);
+    for (const sd of [1, -1]) at("under", 0.7, JOIN, A + 0.004, A + 0.03, sd > 0 ? 1.4 : -1.5, sd > 0 ? 1.5 : -1.4);
     // the air pipes' loops behind the coupler
     for (const sd of [1, -1]) {
       m.rod("hose", [X(0.3), 1.2, sd * 0.5], [X(0.2), 0.72, sd * 0.42], 0.018, 6);
       m.rod("hose", [X(0.2), 0.72, sd * 0.42], [X(0.16), 0.66, sd * 0.2], 0.018, 6);
+    }
+  });
+  m.scope("bumper", () => {
+    // from the coupler's opening round the corner to the rear edge, closed behind and below
+    const ys = CP3400_BUMPER_REAR.map(([y]) => y);
+    const column = (i: number): Vec3[] => {
+      const [y, rear] = CP3400_BUMPER_REAR[i]!;
+      let [u0, u1] = [2, 3];
+      for (let q = 0; q < 24; q++) { const mid = (u0 + u1) / 2; if (n.at(mid, y).d < rear) u0 = mid; else u1 = mid; }
+      return [0, n.uAt(hw, y), n.uAt(hw + 0.06, y), 1, 1.25, 1.5, 1.75, 2, u0].map((u) => { const p = n.at(u, y).p; return [p[0], y, p[2] * 1.002]; });
+    };
+    const cols = ys.map((_, i) => column(i)), flipZ = (p: Vec3): Vec3 => [p[0], p[1], -p[2]];
+    const quad = (mat: string, a: Vec3, b: Vec3, d: Vec3, f: Vec3, normal: Vec3) => m.facets(mat, [a, b, d, a, d, f], normal);
+    for (let i = 0; i + 1 < ys.length; i++) {
+      const [lo, hi] = [cols[i]!, cols[i + 1]!], end = lo.length - 1;
+      for (let q = 0; q < end; q++) {
+        if (q === 0 && ys[i]! >= y0 - 1e-6) continue;
+        const [a, b, d, f] = [lo[q]!, lo[q + 1]!, hi[q + 1]!, hi[q]!];
+        // out of the face: across the column's own run
+        const [nx, nz] = [Math.abs(b[2] - a[2]) + 1e-6, Math.abs(b[0] - a[0])], sd = Math.sign(b[2]), lift = i < 3 ? -0.5 * (nx + nz) : 0;
+        // the opening's dark rim runs down into the bumper
+        const mat = q === 1 && ys[i]! >= y0 - 1e-6 ? "recess" : "skirtG";
+        quad(mat, a, b, d, f, [k * nx, lift, sd * nz]);
+        quad(mat, flipZ(a), flipZ(b), flipZ(d), flipZ(f), [k * nx, lift, -sd * nz]);
+      }
+      quad("skirtD", lo[end]!, flipZ(lo[end]!), flipZ(hi[end]!), hi[end]!, [-k, i < 3 ? -0.5 : -0.2, 0]);
+    }
+    const foot = [...cols[0]!, ...cols[0]!.slice(1).reverse().map(flipZ)];
+    m.facets("skirtD", foot.slice(1, -1).flatMap((p, i) => [foot[0]!, p, foot[i + 2]!]), [0, -1, 0]);
+  });
+  m.scope("creases", () => {
+    // the shade under the chin's fold and over the lamp, running back along the cab's side and out
+    const side = (t: number, y: number, sd: number): Vec3 => { let [u0, u1] = [1.6, 3.9]; for (let q = 0; q < 24; q++) { const mid = (u0 + u1) / 2; if (n.at(mid, y).d < t) u0 = mid; else u1 = mid; } const p = n.at(u0, y).p; return [p[0] + k * 0.002, y, -k * sd * (Math.abs(p[2]) + 0.009)]; };
+    for (const sd of [1, -1]) for (const [y, h, t0, t1] of [[1.385, 0.035, 0.52, 1.24], [1.955, 0.022, 0.6, 1.24]] as const) {
+      const cut = [0, 0.33, 0.66, 1].map((f): [Vec3, Vec3] => { const t = t0 + f * (t1 - t0); return [side(t, y, sd), side(t, y + h * (1 - f), sd)]; });
+      for (let q = 0; q < 3; q++) { const [[a, b], [d, f]] = [cut[q]!, cut[q + 1]!]; m.facets("yellowD", q === 2 ? [a, d, b] : [a, d, f, a, f, b], [0, 0, -k * sd]); }
     }
   });
   m.scope("coupler head", () => {
@@ -135,7 +181,7 @@ function faceFittings(m: MeshBuilder, n: CabNose): void {
     at("couplerG", -0.05, 0.14, 0.88, 1.2, -0.25, 0.25);
     at("steelD", -0.03, 0.2, 1.2, 1.225, -0.42, 0.42);
     for (const sd of [1, -1]) at("black", -0.02, 0.18, 0.9, 1.185, sd > 0 ? 0.28 : -0.42, sd > 0 ? 0.42 : -0.28);
-    at("steelD", 0.14, 0.75, 0.96, 1.12, -0.09, 0.09);
+    at("steelD", 0.14, 0.66, 0.96, 1.12, -0.09, 0.09);
     m.scope("cone", () => { m.rod("steelD", [X(-0.045), 1.045, z(-0.105)], [X(-0.12), 1.045, z(-0.105)], 0.105, 12); m.rod("couplerG", [X(-0.115), 1.045, z(-0.105)], [X(-REACH), 1.045, z(-0.1)], 0.058, 8); });
     m.scope("funnel", () => m.rod("black", [X(-0.04), 1.045, z(0.125)], [X(-0.056), 1.045, z(0.125)], 0.1, 12));
     m.rod("steelD", [X(-0.02), 0.89, z(0.03)], [X(-0.13), 0.7, z(0.14)], 0.022, 6);
@@ -196,16 +242,17 @@ const NUMBER = "3412";
 export const CP3400_FACE: SeriesCabFace = {
   dJoin: JOIN, dSide: 0.86, reach: REACH, first: 4.0, roofFrom: CAB_C + 1, bulge: 0.05, tolerance: 0.045, cols: [4, 4, 1, 1],
   profile: PROFILE,
-  corner: [[FOOT, 0.5], [0.5, 0.42], [A, 0.36], [1.3, 0.36], [1.43, 0.42], [1.95, 0.46], [2.6, 0.36], [3.1, 0.32], [3.47, 0.36], [CAB_C, 0.4]],
+  corner: [[FOOT, 0.6], [0.36, 0.5], [0.5, 0.42], [A, 0.36], [1.3, 0.36], [1.43, 0.42], [1.95, 0.46], [2.6, 0.36], [3.1, 0.32], [3.47, 0.36], [CAB_C, 0.4]],
   // the corners reach the full width ahead of the join, so that no face lies in the end wall's plane under the shoulder
-  cornerDepth: [[FOOT, 0.4], [0.5, 0.42], [1.3, 0.42], [1.43, 0.36], [1.95, 0.34], [2.6, 0.38], [3.1, 0.38], [3.34, 0.34], [3.47, 0.28], [3.57, 0.18], [3.64, 0.07], [CAB_C, 0]],
+  cornerDepth: [[FOOT, 0.2], [0.2, 0.27], [0.26, 0.33], [0.36, 0.4], [0.5, 0.42], [1.3, 0.42], [1.43, 0.36], [1.95, 0.34], [2.6, 0.38], [3.1, 0.38], [3.34, 0.34], [3.47, 0.28], [3.57, 0.18], [3.64, 0.07], [CAB_C, 0]],
   // the bumper tucked in under itself
-  planInset: [[FOOT, 0.12], [0.25, 0.05], [0.36, 0], [9, 0]],
+  planInset: [[FOOT, 0.22], [0.2, 0.14], [0.26, 0.07], [0.36, 0.02], [0.5, 0], [9, 0]],
   rows: FACE_ROWS,
   bands: () => [[0, A, "skirtG"], [A, 9, "yellow"]],
   wrap: true,
-  // the bumper ends short of the leading bogie, which stands open behind it
-  wheelCut: { d: 0.8, y: A },
+  // the leading bogie stands open behind the bumper; the skin itself ends at the floor all round
+  wheelCut: { d: 0.72, y: A },
+  layers: [{ mat: NOSE_HOLE, name: "below the floor", where: { y: [-10, A] }, inside: (q) => q.y < A }],
   lod: { profile: [[0.3, 0.08], [A, 0], [1.4, 0], [2.3, 0.32], [3.34, 0.82], [3.57, 1.03], [CAB_C, JOIN]], corner: [[0.3, 0.4], [CAB_C, 0.36]], cornerDepth: [[0.3, 0.4], [3.34, 0.34], [CAB_C, 0]], rows: [0.3, A, 1.45, 2.3, 3.34, CAB_C] },
   lodGlass: { hw: 1.1, y: [1.5, 3.5] },
   fields: [
@@ -266,8 +313,8 @@ const SIDE_FIELDS = {
 };
 
 /** The black field of the cab's side window, [t, y]: rounded and raked ahead, its lower rear corner cut; the drop window in it. */
-const CAB_WINDOW: readonly Pt[] = [[0.79, 2.055], [0.77, 2.08], [0.77, 2.44], [0.81, 2.6], [0.87, 2.74], [0.95, 2.88], [1.04, 3.01], [1.13, 3.1], [1.23, 3.145], [1.33, 3.16], [2.3, 3.16], [2.34, 3.12], [2.34, 2.44], [2.31, 2.41], [1.9, 2.055]];
-const DROP_WINDOW: readonly Pt[] = [[1.44, 2.1], [1.4, 2.14], [1.4, 3.03], [1.44, 3.07], [1.83, 3.07], [1.87, 3.03], [1.87, 2.14], [1.83, 2.1]];
+const CAB_WINDOW = rounded([[0.77, 2.055, 0.045], [0.77, 2.44], [0.81, 2.6], [0.87, 2.74], [0.95, 2.88], [1.04, 3.01], [1.13, 3.1], [1.23, 3.145], [1.33, 3.16], [2.34, 3.16, 0.09], [2.34, 2.43, 0.09], [1.9, 2.055, 0.09]]);
+const DROP_WINDOW = rounded([[1.4, 2.1, 0.09], [1.4, 3.07, 0.09], [1.87, 3.07, 0.09], [1.87, 2.1, 0.09]]);
 
 /** Half a disc standing on the leaves' meeting edge, its radius nearly the leaf's width. */
 const LENS_R = 0.745;
@@ -279,7 +326,7 @@ const halfDisc = (cy: number): Pt[] => Array.from({ length: 13 }, (_, i): Pt => 
 const LIVERY: ShinkansenLivery = {
   title: "CP Porto", number: NUMBER,
   palette: {
-    yellow: c("#f5b11a", 0.35), grey: c("#a6acb0", 0.4), band: c("#1b1f23", 0.25), red: c("#ad2430", 0.35), white: c("#f4f4f1", 0.4),
+    yellow: c("#f5b11a", 0.35), yellowD: c("#dc9d13", 0.4), grey: c("#a6acb0", 0.4), band: c("#1b1f23", 0.25), red: c("#ad2430", 0.35), white: c("#f4f4f1", 0.4),
     roofG: c("#5c6670", 0.55), roofD: c("#3a4046", 0.75), fairing: c("#666c70", 0.6), fairingD: c("#2c3034", 0.7), skirtG: c("#4c5661", 0.6), skirtD: c("#343b43", 0.7), recess: c("#14161a", 0.85),
     mask: c("#23262a", 0.3), maskRim: c("#3b4046", 0.35), slat: c("#6d7783", 0.5), lampPod: c("#2b323a", 0.12), lampRim: c("#15181b", 0.4), reflector: c("#c3c8cc", 0.2), cabMask: c("#23262a", 0.3), cabGlass: { color: "#2a3540", metallic: 0.25, roughness: 0.1, glass: true },
     couplerG: c("#8c8f8f", 0.45), steelD: c("#54585b", 0.5), hose: c("#303235", 0.8), damper: c("#8f979d", 0.45), blind: c("#5d6974", 0.3), desk: c("#2f3f7c", 0.4), led: c("#b9c64a", 0.4),
@@ -509,7 +556,7 @@ function cpFittings(lone: boolean, middle: RoofPlan) {
     });
     m.scope("cab side windows", () => {
       // the camera and mirror housing standing off the black field, its front upper corner cut
-      const ring: Pt[] = [[0.82, 2.24], [0.8, 2.3], [0.81, 2.5], [0.93, 2.77], [0.98, 2.81], [1.22, 2.81], [1.26, 2.77], [1.23, 2.24]];
+      const ring = rounded([[0.805, 2.24, 0.06], [0.81, 2.5, 0.06], [0.945, 2.81, 0.08], [1.26, 2.81, 0.07], [1.235, 2.24, 0.06]]);
       sides((sd) => {
         const put = (mat: string, pts: readonly Pt[], proud: number, depth: number) => m.slab(mat, pts.map(([t, y]): Vec3 => { const q = sideAt(b, 0.02, y, sd); return [X(T(t)), y, q.z + sd * proud]; }), [0, 0, -sd * depth]);
         // the seam of the cab's moulding, and its pillar across the black field
