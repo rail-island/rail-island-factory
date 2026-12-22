@@ -71,6 +71,14 @@ CD 810 (CSD M 152.0), `generator/dmu810.ts` and `cd810Cab.ts`; photographs in `a
 0.93 and 1.3); small lettering is lines; on red ends the lamps show mainly by their dark rims. Bnb has no photograph
 at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its diagonal only on the BMP.
 
+## cp-2500
+
+Not redrawn yet.
+
+## cp-3400
+
+Not redrawn yet.
+
 ## db-628
 
 `generator/db628.ts`, face `generator/db628Face.ts`; construction in [foreign-units.md](foreign-units.md) "DB 628".

@@ -105,6 +105,10 @@ seen only from the side. Simplified: the doors open on the right alone, with dar
   side's window count is read off Toronto 4500; the interurban cars' roof lamp is left out. Toronto and
   Philadelphia are colours on this body.
 
+## porto-eurotram
+
+Not redrawn yet.
+
 ## sf-cable-car
 
 `generator/usFreight.ts`; Powell car 24 (`powell`) and California Street car 55's layout (`california`).

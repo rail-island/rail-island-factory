@@ -176,6 +176,10 @@ Ostrava's No. 7015 (white, blue skirt and roof edge, yellow stripe).
 - **Differs**: No. 7015 is a diesel, the default is CNG; no fleet number or operator's name; the 18M's fourth door is
   placed as the Citybus 18M's; RATP's and ATM's colours are the earlier approximations.
 
+## irisbus-crossway-le
+
+Not redrawn yet.
+
 ## karosa-long
 
 `generator/karosaFaces.ts`, `generator/karosa.ts`. Default the B 741 in white and red; the ends
