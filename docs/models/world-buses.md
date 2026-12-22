@@ -26,7 +26,7 @@ introduction year and capacity (seats and standing room), exterior triangles at 
 | `veh-man-lions-city` | MAN Lion's City | city | 12.2 x 2.55 x 3 | 2.7 / 8.5 | 3 | 2018 / 90 | 2,968 |
 | `veh-mb-tourismo` | Mercedes-Benz Tourismo | coach | 12.14 x 2.55 x 3.68 | 2.75 / 8.75 | 2 | 1994 / 53 | 2,684 |
 | `veh-setra-s515` | Setra S 515 HD | coach | 12.2 x 2.55 x 3.73 | 2.65 / 8.85 | 2 | 2012 / 53 | 2,672 |
-| `veh-neoplan-skyliner` | Neoplan Skyliner | double | 13.8 x 2.55 x 4 | 2.8 / 9.3 / 10.65 | 2 | 2004 / 83 | 9,243 |
+| `veh-neoplan-skyliner` | Neoplan Skyliner | double | 13.8 x 2.55 x 4 | 2.8 / 9.3 / 10.65 | 2 | 2004 / 83 | 9,919 |
 | `veh-volvo-7900e` | Volvo 7900 Electric | city | 12 x 2.55 x 2.95 | 2.7 / 8.6 | 3 | 2018 / 85 | 2,968 |
 | `veh-scania-citywide` | Scania Citywide | city | 12 x 2.55 x 3 | 2.7 / 8.65 | 3 | 2011 / 95 | 2,956 |
 | `veh-van-hool-exquicity` | Van Hool Exqui.City | city, articulated | 18.6 x 2.55 x 3.05 | 3.3 / 9 / 15.3 | 4 | 2011 / 120 | 10,470 |

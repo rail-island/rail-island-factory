@@ -328,20 +328,6 @@ export const routemaster: Extras = (c, s) => {
   gutters(c, s, s.eave - 0.08);
 };
 
-/** Neoplan Skyliner: luggage bays both sides, the rear corners' engine louvres, a chrome strip, roof air conditioning and hatches. */
-export const skyliner: Extras = (c, s) => {
-  for (const sd of [-1, 1]) {
-    flaps(c, sd, [[3.55, 4.85], [4.95, 6.2]], 0.42, 1.0);
-    flaps(c, sd, [[7.35, 8.5]], 0.42, 1.0);
-    louvres(c, sd, 11.35, 13.3, 0.55, 1.0);
-    sideStrip(c, s, sd, 0.3, s.length - 0.3, 1.02, 1.045, "chrome", 0.016);
-  }
-  // the left side has a bay where the right has its middle door
-  flaps(c, -1, [[6.3, 7.2]], 0.42, 1.0);
-  roofBox(c, "roof", c.x(11.2), c.x(8.6), -0.95, 0.95, s.height + 0.22, "pod", s.height - 0.08);
-  hatches(c, s, [3.4, 6.4]);
-};
-
 /** Ikarus 280: rain gutters, three roof hatches, the underfloor engine's grille on the left, the maker's name on the nose. */
 export const ikarus280: Extras = (c, s) => {
   gutters(c, s, s.eave - 0.12);

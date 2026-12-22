@@ -1,7 +1,7 @@
 # Refined world buses
 
 **Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, roof racks, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
-**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
+**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/neoplanSkyliner.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `DoorStyle.lower`, `platformAlcove`), `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
 **See also** - [world-buses.md](world-buses.md) (the kit), [world-buses-2.md](world-buses-2.md), [buses.md](buses.md) (the detail layer of the confirmed buses: `busDetail.ts`, the end kit in `busKit.ts`), [doors.md](doors.md), [interiors.md](interiors.md), [animation.md](animation.md#rolling-wheels), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md)
 
 ## What `detail` turns on
@@ -61,7 +61,7 @@ with two; [buses.md](buses.md)).
 |---|---|---|---|
 | `veh-new-routemaster` | 3,174 | 7,298 | the two glazed staircases (1.25 m bands) rising diagonally from deck to deck (front left, rear right), the route number over the middle door, hatches, gutters |
 | `veh-aec-routemaster` | 2,706 | 5,924 | solid front wings and an apron under the bonnet (the kit's bonnet on a detailed bus), the lower saloon's front window over the bonnet, the chrome radiator surround and the maker's triangle, the route number box over the cab, the split upper front windows with their vents, the roof dome's vents, the rear route box, the open rear platform with its pole |
-| `veh-neoplan-skyliner` | 3,663 | 9,250 | luggage bays both sides with handles, the rear corners' engine louvres, a chrome strip, roof air conditioning, hatches |
+| `veh-neoplan-skyliner` | 3,663 | 9,919 | curved ends of its own, the "sharp cut" glazing, the doors and the louvres (below) |
 | `veh-ikarus-280` | 4,498 | 10,260 | rain gutters, three hatches, the underfloor engine's grille on the left, the dark lamp panel and the name on the nose |
 | `veh-skoda-15tr` | 4,520 | 10,312 | the trolley gear (converter box, rope reels, pole hooks), hatches, gutters, the traction motor's grille |
 | `veh-van-hool-exquicity` | 4,346 | 10,470 | the roof fairings ramped at their ends, a light strip across the nose, the chin spoiler, the rear wheels behind covers, the nose's plan rounded wide (0.95 m along the side, 0.55 m across), the driver's door and window on the left |
@@ -83,9 +83,27 @@ with two; [buses.md](buses.md)).
 The school bus's warning lamps are their own colours (`warnAmber`, `warnRed`) with no lamp
 role, so the game never blinks them as indicators.
 
+## Neoplan Skyliner
+
+`generator/neoplanSkyliner.ts`: the current body (the coaches photographed from 2011 to 2023), measured on
+the photographs with a projective fit over the three axles. What tells it from other coaches:
+
+- **front** - a dark upper windscreen leaning back about half a metre a metre into the roof, over an
+  upright lower one, a body-coloured band between them; a bowed bumper whose top edge dips in the middle
+  and rises into a wing at each corner; almond lamps sweeping up round the corners over black slits with
+  the fog lamps; the trapezoid emblem over the chrome name bar; mirrors hanging from the band;
+- **sides** - black glazing on both decks round two body-coloured ribbons climbing forward (`LOW_RIBBON`,
+  `HIGH_RIBBON`: edges as [y, u]), the lower glass ending in a slant, 0.7 m further back on the right,
+  where the middle door stands under it; closed panels over the two rear axles, louvres at the tail;
+- **rear** - a window field tapering down into the engine flap, five louvres, lamps wrapping the corners.
+
+The front door stands 0.84-1.74 m behind the nose and the middle one at 7.44-8.34 m, as on the
+photographs. The face's paint is a few panels laid on its skin along its own grid (`skin`), far cheaper
+than `layers`; a door's body-coloured lower part under its glass is `DoorStyle.lower` (busAssembly.ts).
+
 ## Tests
 
-`test/rolling.test.ts` lists the twenty with their rolling nodes; the door suite lists the two open-platform buses with the jeepney among those with no doors to open; the world bus suites check the
+`test/busFace.test.ts` checks the Skyliner's outline and paint. `test/rolling.test.ts` lists the twenty with their rolling nodes; the door suite lists the two open-platform buses with the jeepney among those with no doors to open; the world bus suites check the
 budget, the size (a refined bus's bumpers, plates, displays and badges stand proud of its
 ends, so they are left out of the length) and the rest as for every world bus; the shared
 flicker, rig and catalog suites cover the rest.
