@@ -107,7 +107,13 @@ seen only from the side. Simplified: the doors open on the right alone, with dar
 
 ## porto-eurotram
 
-Not redrawn yet.
+`generator/tramPortoEurotram.ts`, `test/face-porto-eurotram.test.ts`; MP 006 in Metro do Porto's yellow, silver and black.
+
+- **Front and tail** (two cabs, alike): one bowed windscreen (1.05-2.55 m, leaning back 1.1 m) in a black surround with rounded upper corners, under a silver hood with the display in a rounded black pane; a dark dash with "Metro do Porto" between clear lamp units, each a white and a red lamp; a jutting silver bumper with a coupler slot, two steel pads and red reflectors; the metro's blue mark and "MP 006" on the glass.
+- **Side**: the yellow belt sweeps up beside the screen into the cornice, round a cab window with a curved front edge; a round yellow camera fairing at its top; the number on the grey pillar; half moons and a slotted lens cut in the bogie skirts; long modules of two flush one-leaf doors and two panes, short ones of one pane under a small green side sign; grey ribbed joints flush with the side.
+- **Roof**: silver shoulders beside a flat dark deck, louvres at the hood's crown, the pantograph over the first long module.
+- **Measured** on four photographs (MP 006, 019, 032, 050) whose cameras were solved together to 1.6 px, scaled to the published 35 x 2.65 m; the model laid through those cameras covers them.
+- **Differs**: height (3.42 m), modules (3.18, 7.40, 1.94 m) and joints (0.43 m) are estimates from that fit; the roof deck's panels are simplified; both ends always show the same lamps and "E Aeroporto"; door stickers and the pillar's hatch are left out but for its seam.
 
 ## sf-cable-car
 
