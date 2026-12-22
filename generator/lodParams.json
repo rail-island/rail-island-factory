@@ -1400,6 +1400,10 @@
     "fuel",
     "livery"
   ],
+  "proc-vehicle-irisbus-crossway-le": [
+    "version",
+    "livery"
+  ],
   "proc-vehicle-irizar-i8": [
     "livery"
   ],

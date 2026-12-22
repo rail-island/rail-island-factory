@@ -42,6 +42,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.97 x 2.55 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | CN 2.3 / 8.8; BN 2.6 / 9.0 (12.3 m: rear +0.3) | CN 2; BN 3 | 2004 / 90 | about 7,700 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | about 6,600 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.37); 18.75 | 2.75 / 8.65; 2.75 / 7.9 / 15.1 | 3; 4 | 2017 / 95; 150 | 7,744 (NS 12 diesel) |
+| `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 12 x 2.55 x 3.08 | 2.65 / 8.7 | 2; 3 (LE City) | 2007 / 95 | 7,050 (LE) |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -113,7 +114,8 @@ Fourth batch, `worldBuses4.ts`:
 
 Every parameter of the batches is a finish (`finishParams`): it changes colours only, never
 the geometry, and each non-default value is an OpenTTD preset - except the Irisbus Citelis's,
-the SOR CN 12's and the SOR NS's `length` and `fuel` and the TEDOM C 12's `fuel` (below).
+the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel` and the Irisbus
+Crossway LE's `version` (below).
 
 - **Irisbus Citelis** (a workshop draft): `length` (title "Length") `12` ("12M", 11.99 m, three
   doors) or `18` ("18M", 17.83 m, articulated with one joint behind the middle axle, four
@@ -145,6 +147,18 @@ the SOR CN 12's and the SOR NS's `length` and `fuel` and the TEDOM C 12's `fuel`
   `worldBusRefined.ts`): the fairings and gutters. The kit's `Deck.ramp` (a low step's one
   straight slope instead of the split-level coach's raked front) is this design's.
 
+- **Irisbus Crossway LE** (a workshop draft, a player's request): Irisbus's low-entry bus of
+  2007 on (approx. figures read off the photographs in `assets/irisbus-crossway-le/`: 12.0 x
+  2.55 x 3.08 m, axles at 2.65 / 8.7 m), low floor to the middle door, the rear raised over the
+  engine under a level roof. Its doors are narrow: a single-leaf front door (0.95 m) ahead of the
+  front axle, the double middle door 1.2 m wide. `version` (title "Version") `le` ("Crossway
+  LE", default: two doors, the middle one just ahead of the rear axle) or `city` ("Crossway LE
+  City": three doors, the middle one mid-wheelbase and a single-leaf third behind the rear
+  axle); `livery` `dpmlj` ("DPMLJ Liberec", default: white, a blue skirt with a yellow line),
+  `dpmb` ("DPMB Brno": white over red), `dpp` ("DPP Praha": white over red with a grey line),
+  `veolia` ("Veolia Transport": white, a light grey skirt with a red line) - all approximate,
+  no photograph of them yet. Refined (`detail`, `extras: crosswayLe` in `worldBusRefined.ts`):
+  the air conditioner's fairing over the front saloon and gutters.
 - **SOR NS** (confirmed, a player's request): SOR's low-floor city bus of 2017 on
   (approx. figures read off the photographs: 12.0 x 2.55 x 3.05 m, axles at 2.75 / 8.65 m, three
   double doors). Its own face and tail (`finish.nose: false`, `finish.tail: false`;

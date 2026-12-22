@@ -758,6 +758,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-international-transtar": [
     { title: "Wikimedia Commons: International cabover (19546477232).jpg", url: "https://commons.wikimedia.org/wiki/File:International_cabover_(19546477232).jpg" },
   ],
+  "proc-vehicle-irisbus-crossway-le": [
+    { title: "Wikipedia: Iveco Crossway", url: "https://en.wikipedia.org/wiki/Iveco_Crossway" },
+    { title: "Wikimedia Commons: Iveco Crossway LE n\u00b01301 (vue avant droit) - TouGo (Voglans).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_Crossway_LE_n%C2%B01301_(vue_avant_droit)_-_TouGo_(Voglans).jpg" },
+    { title: "Wikimedia Commons: Mark GR163711 Iveco Crossway LE Rhaezuens 250515.jpg", url: "https://commons.wikimedia.org/wiki/File:Mark_GR163711_Iveco_Crossway_LE_Rhaezuens_250515.jpg" },
+  ],
   "proc-vehicle-irisbus-citelis": [
     { title: "Wikipedia: Irisbus Citelis", url: "https://en.wikipedia.org/wiki/Irisbus_Citelis" },
     { title: "Wikimedia Commons: VER Ennepetal Irisbus Citelis 100 8033.jpg", url: "https://commons.wikimedia.org/wiki/File:VER_Ennepetal_Irisbus_Citelis_100_8033.jpg" },
