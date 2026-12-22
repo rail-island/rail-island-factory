@@ -49,6 +49,7 @@ import { build as bundleRuntime } from "esbuild";
 import { proceduralId } from "./modelId.ts";
 import { lodParamsOf } from "./lodParams.ts";
 import { superlodSet } from "./superlod.ts";
+import { entranceSet } from "./entrances.ts";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
@@ -97,6 +98,7 @@ import { DT3_DESIGNS } from "./hhaDt3.ts";
 import { CP2300_DESIGNS } from "./cp2300.ts";
 import { CP2500_DESIGNS } from "./cp2500.ts";
 import { CP3500_DESIGNS } from "./cp3500.ts";
+import { CP3400_DESIGNS } from "./cp3400.ts";
 import { ML95_DESIGNS } from "./lisbonMetroMl95.ts";
 import { DB472_DESIGNS } from "./db472.ts";
 import { DT4_DESIGNS } from "./hhaDt4.ts";
@@ -363,6 +365,7 @@ const RAW_FAMILIES: ReadonlyArray<{ designs: readonly ProceduralDesign[]; source
   { designs: CP2300_DESIGNS, source: "cp2300.ts", meta: "vehicles" },
   { designs: CP2500_DESIGNS, source: "cp2500.ts", meta: "vehicles" },
   { designs: CP3500_DESIGNS, source: "cp3500.ts", meta: "vehicles" },
+  { designs: CP3400_DESIGNS, source: "cp3400.ts", meta: "vehicles" },
   { designs: ML95_DESIGNS, source: "lisbonMetroMl95.ts", meta: "vehicles" },
   { designs: DB472_DESIGNS, source: "db472.ts", meta: "vehicles" },
   { designs: DT4_DESIGNS, source: "hhaDt4.ts", meta: "vehicles" },
@@ -932,7 +935,8 @@ export function generateReferences(
  * A meta file with the LOD facts on each entry (docs/models/lod.md): every
  * model's `lodParams` (lodParams.ts, stated in lodParams.json) and every
  * building's `superlod` (superlod.ts), measured on its defaults' LOD and on the
- * LOD of each city size preset the entry lists.
+ * LOD of each city size preset the entry lists. A building whose street door is
+ * glazed carries its `entrances` too (entrances.ts).
  */
 export function withLodFacts<K extends "buildings" | "vehicles" | "props", M extends { [k in K]: MetaEntry[] }>(meta: M, key: K): M {
   const entries = meta[key].map((entry) => {
@@ -942,6 +946,8 @@ export function withLodFacts<K extends "buildings" | "vehicles" | "props", M ext
     if (key === "buildings") {
       const presets = (entry.game?.city?.variants ?? []).flatMap((v) => (v.params ? [v.params as ParamValues] : []));
       out.superlod = superlodSet(design, presets);
+      const entrances = entranceSet(design);
+      if (entrances) out.entrances = entrances;
     }
     return out;
   });

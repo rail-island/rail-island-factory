@@ -21,6 +21,7 @@
 // Neither carries a timestamp: the build is deterministic and so are these.
 
 import type { SuperlodSet } from "./superlod.ts";
+import type { EntranceSet } from "./entrances.ts";
 import { proceduralId } from "./modelId.ts";
 import { SKYSCRAPER_CATALOG } from "./skyscrapers.ts";
 import { VEHICLE_CATALOG } from "./vehicles.ts";
@@ -104,6 +105,8 @@ export interface MetaEntry {
   lodParams?: string[];
   /** A building's superlods (superlod.ts, docs/models/lod.md "Superlod"). */
   superlod?: SuperlodSet;
+  /** A building's street doors, where the game cannot read them off the model (entrances.ts, docs/models/entrances.md). */
+  entrances?: EntranceSet;
   /** File name within the export's thumbs/ folder. */
   thumb: string;
   /**

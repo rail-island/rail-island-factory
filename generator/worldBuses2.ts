@@ -7,9 +7,9 @@
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import * as refined from "./worldBusRefined.ts";
 import * as sor from "./sorBuses.ts";
 import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
+import { crosswayLeShape } from "./crosswayLe.ts";
 import * as citelis from "./irisbusCitelis.ts";
 import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
@@ -517,14 +517,9 @@ export function nsSpec(p?: ParamValues): WorldBusSpec {
 }
 
 /**
- * The Irisbus Crossway LE (assets/irisbus-crossway-le/): Irisbus's low-entry bus of 2007 on
- * (an Iveco Crossway LE after 2013), low floor from the nose to the middle door and the rear
- * raised over the engine under the same level roof. Its doors are narrow: a single-leaf door
- * ahead of the front axle and, on the city LE City, a single-leaf third door behind the rear
- * axle; the double middle door stands just ahead of the rear axle on the two-door LE and in
- * the middle of the wheelbase on the LE City. DPMLJ Liberec's white with the blue skirt and the
- * yellow line, DPMB Brno's and DPP Praha's white over red, Veolia Transport's white with the
- * red line - a player's request, the liveries approximate (no photograph of them yet).
+ * The Irisbus Crossway LE 12M of 2007 to 2013 (assets/irisbus-crossway-le/): Irisbus's low-entry
+ * bus, low floor from the nose to the middle door, the rear raised over the engine under the same
+ * level roof and window line. All its shape is its own (crosswayLe.ts).
  */
 export const CROSSWAY_LE_PARAMS: readonly ParamSpec[] = [
   { name: "version", title: "Version", default: "le", values: [{ value: "le", title: "Crossway LE" }, { value: "city", title: "Crossway LE City" }] },
@@ -533,51 +528,7 @@ export const CROSSWAY_LE_PARAMS: readonly ParamSpec[] = [
 
 export function crosswayLeSpec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(CROSSWAY_LE_PARAMS, p);
-  const city = v.version === "city";
-  // body: the sides; skirt: the lower sides; line: the stripe over the skirt; nose: under the lamps
-  const l = pick(CROSSWAY_LE_PARAMS, {
-    dpmlj: { body: "#f3f4f2", skirt: "#1d4f9e", line: "#f2c312", nose: "#1d4f9e", band: "#15181c", pod: "#f3f4f2" },
-    dpmb: { body: "#f4f4f1", skirt: "#d3252b", line: "#d3252b", nose: "#d3252b", band: "#15181c", pod: "#d9dde0" },
-    dpp: { body: "#f4f4f1", skirt: "#c42a26", line: "#8c9196", nose: "#c42a26", band: "#15181c", pod: "#f4f4f1" },
-    veolia: { body: "#f3f4f1", skirt: "#d3d6d8", line: "#e2001a", nose: "#e2001a", band: "#15181c", pod: "#f3f4f1" },
-  }, p);
-  // 12.0 x 2.55 x 3.08 m (3.3 over the air conditioner), axles at 2.65 / 8.7 m (approx.,
-  // read off the photographs' side views). Doors: the front one 0.95 m wide, the middle one
-  // 1.2 m, the LE City's third 0.95 m.
-  const length = 12.0;
-  const L = length + 1;
-  const height = 3.08;
-  const eave = height - 0.13;
-  const doors: Array<[number, number]> = city
-    ? [[0.45, 1.4], [5.0, 6.2], [9.75, 10.7]]
-    : [[0.45, 1.4], [6.6, 7.8]];
-  const base = lowFloor({
-    length, width: 2.55, height,
-    axles: [{ at: 2.65 }, { at: 8.7, drive: true }],
-    doors,
-    // the windscreen leans back a little, the front door behind its pillar
-    livery: l, rake: 0.35,
-    paint: [
-      [-1, 0.32, 0.27, 0.64, "nose"],
-      [0.32, L, 0.27, 0.62, "skirt"],
-      [0.32, L, 0.62, 0.7, "line"],
-      [0.3, length - 0.4, 1.12, eave - 0.06, "band"],
-      [-1, 0.3, 1.08, eave - 0.06, "band"],
-    ],
-  });
-  return {
-    ...base,
-    floor: 0.36, belt: 1.15,
-    front: { ...base.front, from: 1.05 },
-    pane: { ...base.pane, glass: [1.18, base.eave - 0.1] },
-    windows: [[0.5, length - 0.4]],
-    screen: { ...base.screen, y0: 1.04 },
-    lamps: { kind: "corner", y0: 0.6, y1: 0.84, w: 0.44 },
-    grille: [0.84, 0.92, 0.5],
-    back: { ...base.back, window: [1.95, eave - 0.35, 0.9] },
-    detail: true,
-    extras: refined.crosswayLe,
-  };
+  return crosswayLeShape(lowFloor({ length: 11.995, height: 3.052, axles: [], doors: [], livery: {} }), { version: v.version as string, livery: v.livery as string });
 }
 
 export function ikarus55Spec(): WorldBusSpec {
@@ -741,7 +692,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
   { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 210, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 213 }, { params: { length: "18" }, weight: 16.9, power: 243 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
-  { id: "veh-irisbus-crossway-le", title: "Irisbus Crossway LE", spec: crosswayLeSpec, build: irisbusCrosswayLe, buildLod: irisbusCrosswayLeLod, params: CROSSWAY_LE_PARAMS, finishParams: ["livery"], game: g(10.9, 213, 90), references: "irisbus-crossway-le" },
+  { id: "veh-irisbus-crossway-le", title: "Irisbus Crossway LE", spec: crosswayLeSpec, build: irisbusCrosswayLe, buildLod: irisbusCrosswayLeLod, params: CROSSWAY_LE_PARAMS, game: g(10.9, 213, 90), references: "irisbus-crossway-le" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },
   { id: "veh-laz-695", title: "LAZ-695", spec: laz695Spec, build: laz695, buildLod: laz695Lod, game: g(7.4, 110, 70), references: "laz-695" },
   { id: "veh-liaz-677", title: "LiAZ-677", spec: liaz677Spec, build: liaz677, buildLod: liaz677Lod, game: g(8.4, 132, 70), references: "liaz-677" },

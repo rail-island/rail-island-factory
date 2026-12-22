@@ -71,6 +71,49 @@ CD 810 (CSD M 152.0), `generator/dmu810.ts` and `cd810Cab.ts`; photographs in `a
 0.93 and 1.3); small lettering is lines; on red ends the lamps show mainly by their dark rims. Bnb has no photograph
 at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its diagonal only on the BMP.
 
+## cp-2500
+
+`generator/cp2500Face.ts` (cab end), `generator/cp2500.ts` (the rest); photographs of 2504, 2514 and 2501 in
+[SOURCES.md](../../assets/cp-2500/SOURCES.md), figures in [cp-2500.md](cp-2500.md).
+
+- **Front**: two flat halves meeting in a shallow crease, 0.38 by 0.54 m elliptic corners filled by curved quarter
+  windows; a bright sill rail running round to both cab doors; a full, rounded roof dome over a proud edge. Two windscreens
+  1.0 by 0.63 m; a drum headlight (0.44 m) hung over the roof's edge with two horns above it. Lamps in teardrop
+  housings: a big headlight (0.31 m) and a lower, smaller red lamp inside it. A ledge and hatch below them.
+- **Stripes** (orange): 45 degrees, 0.355 m white every 0.69 m, one centred on the crease at the sill rail. They start
+  on a vertical edge on the corner at the viewer's left and run on over the right corner to the cab door, at both ends.
+- **Under the face**: an apron with rounded corners whose rear edge slants up over the bogie; buffers of 0.48 m on bolted
+  plinths, the draw hook in a dark pocket, four hoses with red and yellow cocks and one thick ribbed hose.
+- **Side**: two groups of pane - tall brown grille in four bays - pane tight under the eaves; the roof line falling 0.09 m over
+  a dark door that ends 0.56 m above the side's foot, tall handrails beside it; CP's linked emblem (1.46 by 0.77 m) at the
+  reader's right; small square covers, the works plate; the middle panel with cut corners between the bogies.
+- **Roof and below**: tall ribbed red insulators, breaker, hood, a red drum behind each cab; bogie frames whose pedestals
+  straddle the axle boxes, with pointed arches between.
+- **Measured**: head-on 2501 (123 px/m); the side by a projective fit of eight point pairs on the near side-on 2514 (93 fitted
+  units a metre, set by the 14.28 m body): door 4.68 to 5.36, panes 1.0 to 1.68 and 2.55 to 3.21, grille 1.76 to 2.47 and
+  1.94 to 3.47 up, bogie centres +-3.66, wheelbase 3.2 m.
+- **Differs or guessed**: bogie dimensions are estimates; 2501's sides are inferred from its face; the original's roof drums
+  are not visible on its photograph; pipework, brake gear and roof wiring are simplified; no small lettering.
+
+## cp-3400
+
+`generator/cp3400.ts`, construction in [cp-3400.md](cp-3400.md); photographs in `assets/cp-3400/`, unit 3412.
+
+- **Front**: a black mask narrow at its foot and widening to the brow between the head lamps, its upper corners round;
+  the display in it over a wide screen, one wiper lying to the reader's left, emblem and number under the glass and a
+  tail lamp in each lower corner. Glazed teardrop lamp corners with a round lamp and a small amber one.
+- **Under the face**: a yellow chin 0.1 m proud of the mask that arches over the coupler, grey louvres either side, a
+  dark bumper tucked in under itself with a leaning rear edge, and a real opening 1.16 by 0.78 m with the automatic coupler in it.
+- **Side**: the cab's black window field, raked and round ahead, its lower rear corner cut, a mirror housing standing
+  off it; doors in full-height yellow modules with a red disc split in two halves half a metre apart; four panes between
+  the doors, two of them narrow, a destination display over one.
+- **Roof**: a trough between chunky raised grey edges, a visor rising out of the yellow brow, one long sloped air
+  conditioning box a car (the two end cars' stand at different places), the pantograph on the second car.
+- **Inner end**: a plain grey wall, bellows round nearly the whole section, a portal (guessed; no photograph of it).
+- **Measured on**: a square side at 78.5 px/m, a head-on view at 214.5 px/m; the published length, bogie base, width, height.
+- **Differs**: the two creases running back from the chin and the lamps are painted shade; the pictograms are plain
+  figures; the large emblem of the 2010s on the grey is left out, because 3412 did not carry it in 2022.
+
 ## db-628
 
 `generator/db628.ts`, face `generator/db628Face.ts`; construction in [foreign-units.md](foreign-units.md) "DB 628".

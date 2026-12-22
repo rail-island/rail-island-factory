@@ -208,6 +208,8 @@ export interface WorldTramSpec {
   nose?: NoseDress;
   /** The cab ends' own paint stack (a nose's lamp band, a screen's surround); default `paint`. */
   cabPaint?: Stack;
+  /** The distant model's ends, where their paint differs from the cab's sides (a silver hood between yellow arches); default the cab's stack. */
+  lodFace?: Stack;
   rear?: FrontKind;
   doubleEnded: boolean;
   /** The side windows' band, the panes' pitch; a double-decker's upper band. */
@@ -225,6 +227,7 @@ export interface WorldTramSpec {
   /** The sill and head of the doors; the leaves' paint. */
   doorSill?: number;
   doorTop?: number;
+  /** The leaves' paint; "bands" continues the body's own stack over them. */
   doorPaint?: string;
   /** A plug door's leaves (default two over a metre, one below): one wide sliding leaf. */
   doorLeaves?: 1 | 2;
@@ -268,6 +271,10 @@ export interface WorldTramSpec {
   sideWindows?: (side: 1 | -1) => readonly TramWindow[];
   /** No coupler at the ends (hidden behind a cover). */
   noCoupler?: boolean;
+  /** What every section carries beyond the kit's parts (skirt vents, marker lamps, side signs, roof decks), drawn into section `i`, front first. */
+  detail?: (k: TramCtx, i: number) => void;
+  /** The joints' bellows: how far inside the body's side (default 0.08 m), their folds (3) and the folds' depth (0.04 m), the height of their foot. */
+  joints?: { inset?: number; folds?: number; depth?: number; foot?: number };
   /** What the kit cannot say, drawn into the first section (a horse, a chimney, a cable grip), and its distant model. */
   extra?: (k: TramCtx) => void;
   extraLod?: (m: MeshBuilder, k: { s: WorldTramSpec; X: (u: number) => number }) => void;
@@ -1036,6 +1043,7 @@ function drawSection(k: TramCtx, sec: SectionLayout, n: number): void {
     m.scope(`${tr.kind} ${i + 1}`, () => truck(t, s, tr, x, yTop, underJoint(tr) && n > 1 ? [sec.i, sec.i + 1] : undefined));
   }));
   if (s.deck === "open") m.scope("top deck", () => openDeck(m, s, sec));
+  if (s.detail) m.scope("details", () => s.detail!(k, sec.i));
   if (sec.front) m.scope("extra", () => s.extra?.(k));
 }
 
@@ -1089,7 +1097,11 @@ export function checkSpec(s: WorldTramSpec): string[] {
   const secOf = (x: number) => secs.find((sec) => x >= sec.x0 - 1e-6 && x <= sec.x1 + 1e-6);
   for (const sec of secs) {
     const [a, b] = straight(s, sec);
-    if (b - a < 0.5) out.push(`section ${sec.i}: too short for its ends`);
+    // a cab module that is all face (its side windows painted on it, no window or door of its own) needs only a strip of body behind it
+    const joins = [sec.front ? faceOf(s, 1) : undefined, sec.rear ? faceOf(s, -1) : undefined].reduce((l, f) => l + (f?.face.dJoin ?? 0), 0);
+    const holds = (u: readonly [number, number]) => X(u[1]) >= sec.x0 - 1e-6 && X(u[0]) <= sec.x1 + 1e-6;
+    const allFace = joins > 0 && s.sideWindows && !s.doors.some(holds) && ![1, -1].some((sd) => s.sideWindows!(sd as 1 | -1).some((w) => holds(w.u)));
+    if (allFace ? sec.x1 - sec.x0 - joins < 0.1 : b - a < 0.5) out.push(`section ${sec.i}: too short for its ends`);
   }
   for (const [u0, u1] of s.open ? [] : s.doors) {
     const [x0, x1] = [X(u1), X(u0)];
@@ -1116,12 +1128,13 @@ const saloonAt = (vols: Volume[], x: number): Volume | undefined => vols.find((v
 
 /** A section's bellows: the cross-section 8 cm inside the body, from above the skirt to under the eave. */
 function bellowsProfile(s: WorldTramSpec): Array<[number, number]> {
-  const hw = s.width / 2 - 0.08;
-  const y0 = Math.max(s.floor + 0.1, 0.45);
+  const inset = s.joints?.inset ?? 0.08;
+  const hw = s.width / 2 - inset;
+  const y0 = s.joints?.foot ?? Math.max(s.floor + 0.1, 0.45);
   const y1 = s.eave - 0.02;
   if (s.section) {
     // inside the car's own cross-section all round
-    const right = [[hw, y0], ...s.section.filter(([, y]) => y > y0 + 0.1).map(([z, y]) => [Math.max(z - 0.08, 0.05), y - 0.05])] as Array<[number, number]>;
+    const right = [[hw, y0], ...s.section.filter(([, y]) => y > y0 + 0.1).map(([z, y]) => [Math.max(z - inset, 0.05), y - Math.min(inset, 0.05)])] as Array<[number, number]>;
     return [...right, ...[...right].reverse().map(([z, y]): [number, number] => [-z, y])];
   }
   return [[-hw, y0], [hw, y0], [hw, y1], [hw - 0.25, s.height - 0.08], [-hw + 0.25, s.height - 0.08], [-hw, y1]];
@@ -1146,7 +1159,7 @@ export function worldTram(s: WorldTramSpec): MeshBuilder {
     const j = s.trucks.find((tr) => underJoint(tr) && Math.abs(X(tr.at) - mid) < (s.gap ?? 0.5));
     return j ? X(j.at) : mid;
   });
-  articulate(t, sections, HINGE_Y, { profile: bellowsProfile(s), folds: 3, depth: 0.04 }, s.maxBendDeg ?? 30, hinges);
+  articulate(t, sections, HINGE_Y, { profile: bellowsProfile(s), folds: s.joints?.folds ?? 3, depth: s.joints?.depth ?? 0.04 }, s.maxBendDeg ?? 30, hinges);
   return t.m;
 }
 
@@ -1274,6 +1287,7 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
   // the cab's own paint (a lamp band, a screen frame) is too fine to see from afar: the body's stack
   const { cabPaint: _fine, ...plain } = s;
   const cab = cabBands(plain);
+  const end = s.lodFace ? bands(s, s.lodFace) : cab;
   const crowns: number[] = [];
   for (const sec of secs) {
     const { plan, top, bottom } = profiles(s, sec, X);
@@ -1299,7 +1313,7 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
     shells.push({
       y0: tab.y0, hw: tab.hw, front: tab.front, rear: tab.rear,
       side: glazed(main, tab.y0, tab.top),
-      end: glazed(cab, tab.y0, tab.top),
+      end: glazed(end, tab.y0, tab.top),
       ...(sec.front || sec.rear ? { cabs: [
         ...(sec.front ? [{ x0: sec.x1 - cl(1), x1: 1e3, side: glazed(cab, tab.y0, tab.top) }] : []),
         ...(sec.rear ? [{ x0: -1e3, x1: sec.x0 + cl(-1), side: glazed(cab, tab.y0, tab.top) }] : []),
@@ -1369,8 +1383,9 @@ export function worldTramLod(s: WorldTramSpec, budget: number): MeshBuilder {
 
 /** The distant bellows: a box of four sides. */
 function lodBellows(s: WorldTramSpec): Array<[number, number]> {
-  const hw = s.width / 2 - 0.08;
-  const y0 = Math.max(s.floor + 0.1, 0.45);
+  const inset = s.joints?.inset ?? 0.08;
+  const hw = s.width / 2 - inset;
+  const y0 = s.joints?.foot ?? Math.max(s.floor + 0.1, 0.45);
   return [[-hw, y0], [hw, y0], [hw, s.height - 0.1], [-hw, s.height - 0.1]];
 }
 
