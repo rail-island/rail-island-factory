@@ -1,7 +1,7 @@
 # World trams
 
-**Covers** - the 99 trams from around the world on the dimension-driven world tram kit: rigid cars on bogies or a single truck, two- and three-section articulated cars on Jacobs bogies, multi-articulated low-floor cars on floating modules, the ULF's portals, the rubber-tyred Translohr, double-deckers with a covered or open top deck, open cross-bench cars, the steam and cable trams; the kit's `WorldTramSpec`, its front library, shapes and extras, the collectors, the doors, the distant model, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/worldTramKit.ts`, `generator/worldTramShapes.ts`, `generator/worldTramsEurope.ts`, `generator/tramEurotram.ts`, `generator/tramCobra.ts`, `generator/worldTramsWorld.ts`, `generator/worldTrams.ts`, `generator/tramKit.ts` (`Tram`, `articulate`, the pantographs), `generator/csdCoachParts.ts` (volumes, windows, doors), `generator/lodTrams.ts` (`volumeShell`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldTrams.test.ts`, `test/worldFleet.test.ts`, `test/doorsSuite.ts`, `test/pantographs.test.ts`
+**Covers** - the 100 trams from around the world on the dimension-driven world tram kit: rigid cars on bogies or a single truck, two- and three-section articulated cars on Jacobs bogies, multi-articulated low-floor cars on floating modules, the ULF's portals, the rubber-tyred Translohr, double-deckers with a covered or open top deck, open cross-bench cars, the steam and cable trams; the kit's `WorldTramSpec`, its front library, shapes and extras, the collectors, the doors, the distant model, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
+**Code** - `generator/worldTramKit.ts`, `generator/worldTramShapes.ts`, `generator/worldTramsEurope.ts`, `generator/tramEurotram.ts`, `generator/tramPortoEurotram.ts`, `generator/tramCobra.ts`, `generator/worldTramsWorld.ts`, `generator/worldTrams.ts`, `generator/tramKit.ts` (`Tram`, `articulate`, the pantographs), `generator/csdCoachParts.ts` (volumes, windows, doors), `generator/lodTrams.ts` (`volumeShell`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldTrams.test.ts`, `test/worldFleet.test.ts`, `test/doorsSuite.ts`, `test/pantographs.test.ts`
 **See also** - [trams.md](trams.md) (the vlakosimdb trams the kit builds on), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [vehicle-rig.md](vehicle-rig.md), [doors.md](doors.md), [interiors.md](interiors.md), [loading-gauge.md](loading-gauge.md), [animation.md](animation.md) (liftable mechanisms, collector heights), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md)
 
 ## The designs
@@ -118,6 +118,7 @@ standing room); exterior triangles at the defaults.
 | `veh-sarajevo-k2yu` | Tatra K2YU | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1973 / 157 | 7,208 | - |
 | `veh-turin-2800` | Turin Series 2800 | 2 | 20.45 x 2.3 x 3.3 | duewag | BBJ | diamond | 1435 | 1958 / 150 | 6,700 | - |
 | `veh-dubai-citadis` | Dubai Tram | 7 | 44 x 2.65 x 3.3 | modern, 2 cabs | BBBB | none | 1435 | 2014 / 300 | 15,502 | - |
+| `veh-porto-eurotram` | Porto Eurotram | 7 | 35 x 2.65 x 3.42 | own, 2 cabs | BBBB | arm | 1435 | 2002 / 216 | 31,392 | - |
 
 Every parameter value title is in the 14 languages (`text/`): the city liveries with their own
 names in other languages (Prague, Munich, The Hague, ...) are translated, the others and every
@@ -147,6 +148,12 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   Porsche nose), `retro` (a bowed dash under the roof carried over the vestibule). Each is a plan
   taper, a top line (fractions from the windscreen's foot to the roof) and an apron. The cab
   volume paints the windscreen (`screen`) as glass and the destination display above it.
+- **Doors in the body's paint.** `doorPaint: "bands"` continues the paint stack over the leaves,
+  `doorLeaves` sets their number and `doorLights` their lights.
+- **What every section carries.** `detail(k, i)` draws into section `i` (skirt vents, marker lamps, side
+  signs, a roof deck: the Porto Eurotram), where `extra` draws into the first section only. `joints` sets
+  how far the bellows stand inside the body's side, their folds and the height of their foot.
+  `lodFace` paints the distant model's ends where they differ from the cab's sides.
 - **A design's own nose.** `frontShape` (and `rearShape`, defaulting to the front's) replaces the
   library's shape with one drawn from the design's photographs; an `EndShape` may add an `upper`
   plan, the plan at the eave, which the cab narrows to from the screen's foot up (the
@@ -167,7 +174,8 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
   stack. These designs have their own noses (the reference photos in `assets/<name>/`):
   - `veh-dubai-citadis` (the confirmed `veh-alstom-citadis` has curved faces instead): the rounded bumper bulging
     ahead of the raked screen, its corners leaning in, the lamps in a black band at its foot;
-  - `veh-strasbourg-eurotram`, `veh-zurich-cobra`,
+  - `veh-strasbourg-eurotram`, `veh-porto-eurotram` (its cabs are all face, windows and all: a faced
+    section with no door or window of its own needs only 0.1 m of body behind the face), `veh-zurich-cobra`,
     `veh-tatra-k2`, `veh-pcc-streamliner`, `veh-siemens-combino`, `veh-siemens-ulf`, `veh-blackpool-balloon` and
     `veh-hong-kong-tram`: curved faces (below), the last two over both decks.
   Each carries its route and fleet number as photographed where the font allows (Combino "8" and 325, Citadis "1", Eurotram "C" and 1004, ULF "J" and 25, Cobra "3" and

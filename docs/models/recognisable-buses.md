@@ -176,6 +176,24 @@ Ostrava's No. 7015 (white, blue skirt and roof edge, yellow stripe).
 - **Differs**: No. 7015 is a diesel, the default is CNG; no fleet number or operator's name; the 18M's fourth door is
   placed as the Citybus 18M's; RATP's and ATM's colours are the earlier approximations.
 
+## irisbus-crossway-le
+
+The Irisbus bus of 2007-2013, before the Iveco facelift (`generator/crosswayLe.ts`): Stenbus 1773 and Uher 1151 for
+the shape, DPMB 7813 and 7823, DPP 4504 and Veolia 1254 for the paint and the three-door body.
+
+- **Front:** a deep screen with rounded top corners, its black brow holding the display, in a body-coloured frame; a black
+  slot under the bonnet sagging like a smile, a crease climbing from each end to the corner; oblong clear lamp units let into
+  the coloured bumper with a round fog lamp under each; the round badge above the slot.
+- **Side:** a level window line at 1.48 m under one black field to the roof, a black corner dropping under the driver's
+  window; the double middle door just ahead of the rear axle; tall louvres behind it on the driver's side.
+- **Tail:** a black window up into the roof with round lamps in its head and round lower corners, a lip over a sunken flap
+  whose edges run in to its foot, five round lamps a side.
+- **Roof:** a low rounded air conditioner over the front saloon (3.21 m), a flat hatch behind.
+- **Measured:** 11.995 x 2.55 x 3.052 m, axles 2.673 and 8.703 m (published); doors at 0.47-1.88 and 5.96-7.31 m, the LE
+  City's third at 9.62-10.6 m, windows from 1.48 m, black field to 2.89 m, skirt 0.72 m (photographs).
+- **Differs:** the sagging bumper hollow is flat paint; the underside does not rise behind the rear axle; the lettering is
+  the kit's; the Liberec paint is taken from that operator's Citelis, no Crossway LE of it being found.
+
 ## karosa-long
 
 `generator/karosaFaces.ts`, `generator/karosa.ts`. Default the B 741 in white and red; the ends

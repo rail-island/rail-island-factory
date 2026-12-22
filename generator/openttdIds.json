@@ -172,6 +172,7 @@
     "proc-vehicle-convair-880": 535,
     "proc-vehicle-cp-2300": 899,
     "proc-vehicle-cp-2500": 908,
+    "proc-vehicle-cp-3400": 911,
     "proc-vehicle-cp-3500": 906,
     "proc-vehicle-cr-25t-coach": 305,
     "proc-vehicle-cr-blue-arrow": 867,
@@ -596,6 +597,7 @@
     "proc-vehicle-pioneer-zephyr": 135,
     "proc-vehicle-piper-cherokee": 605,
     "proc-vehicle-plaxton-panorama": 448,
+    "proc-vehicle-porto-eurotram": 910,
     "proc-vehicle-praga-rv": 61,
     "proc-vehicle-praga-v3s": 376,
     "proc-vehicle-prague-metro-81-71m": 890,
@@ -1788,6 +1790,21 @@
       },
       "proc-vehicle-cp-2500?livery=original": {
         "id": 363,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-3400?": {
+        "id": 367,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-3400?formation=4 cars": {
+        "id": 375,
+        "size": 10,
+        "page": 2
+      },
+      "proc-vehicle-cp-3400?unit=middleCar": {
+        "id": 371,
         "size": 4,
         "page": 2
       },
@@ -6641,6 +6658,10 @@
       "proc-vehicle-plaxton-panorama?livery=national": {
         "id": 1830,
         "size": 4
+      },
+      "proc-vehicle-porto-eurotram?": {
+        "id": 3594,
+        "size": 5
       },
       "proc-vehicle-praga-rv?": {
         "id": 336,

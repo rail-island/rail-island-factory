@@ -836,6 +836,10 @@
   "proc-vehicle-cp-2500": [
     "livery"
   ],
+  "proc-vehicle-cp-3400": [
+    "unit",
+    "cars"
+  ],
   "proc-vehicle-cp-3500": [
     "unit",
     "cars"
@@ -2272,6 +2276,7 @@
   ],
   "proc-vehicle-sor-ns": [
     "length",
+    "fuel",
     "livery"
   ],
   "proc-vehicle-stadler-tango": [

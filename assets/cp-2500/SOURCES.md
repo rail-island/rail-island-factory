@@ -25,5 +25,5 @@ wheels, 1,300 mm wheels (new), 15.38 m long, 3.00 m wide, 4.45 m high; in servic
 preserved at the Museu Nacional Ferroviario.
 
 Running numbers: `orange` shows 2504 (the plate on photo-portuguese-locomotive-type-2500), `original`
-2501 (photo-flickr-nmorao-locomotiva-2501). The bogie centres (7.7 m) and wheelbase (3.0 m) are estimated
+2501 (photo-flickr-nmorao-locomotiva-2501). The bogie centres (7.3 m) and wheelbase (3.2 m) are estimated
 from the side photograph; no drawing was found.
