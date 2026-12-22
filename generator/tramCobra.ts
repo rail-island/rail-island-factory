@@ -110,9 +110,9 @@ const oval = (w: number, h: number): P2[] => Array.from({ length: 10 }, (_, i) =
 const FACES = { front: face(true), rear: face(false) };
 
 /** A cab and four bays, three modules of three bays, four bays and the tail. */
-const SECTIONS = [9.0, 5.8, 5.8, 5.8, 9.0];
+const SECTIONS = [8.8, 5.6, 5.6, 5.6, 8.8];
 const GAP = 0.4;
-const L = 37;
+const L = 36;
 
 const COLORS = {
   skirt: "#2672b4", band: "#2672b4", body: "#eef0f1", cap: "#2b86c4", hood: "#1f222a", roof: "#c3c7c9", display: "#262b2d", route: "#d8dc4a", routeOff: "#454b4c", route3: "#1c9c84",
@@ -121,11 +121,11 @@ const COLORS = {
 
 export function cobraSpec(): WorldTramSpec {
   const l = lay(SECTIONS, GAP);
-  const doors: P2[] = [[2.02, 3.44], [l.at(1, 0.3), l.at(1, 1.7)], [l.at(1, 4.1), l.at(1, 5.5)], [l.at(2, 2.2), l.at(2, 3.6)], [l.at(3, 0.3), l.at(3, 1.7)], [l.at(3, 4.1), l.at(3, 5.5)], [L - 3.44, L - 2.02]];
+  const doors: P2[] = [[2.02, 3.44], [l.at(1, 0.3), l.at(1, 1.7)], [l.at(1, 3.9), l.at(1, 5.3)], [l.at(2, 2.1), l.at(2, 3.5)], [l.at(3, 0.3), l.at(3, 1.7)], [l.at(3, 3.9), l.at(3, 5.3)], [L - 3.44, L - 2.02]];
   const pane = (u: number): TramWindow => ({ u: [u - 0.7, u + 0.7], y: [1.12, 2.56], frame: "seal", fw: 0.04, round: 0.15, sash: 2.16 });
-  const ends = [4.42, 6.16, 7.9];
-  const right = [...ends, l.at(1, 2.9), l.at(2, 1.1), l.at(2, 4.7), l.at(3, 2.9), ...ends.map((u) => L - u)].map(pane);
-  const left = [2.75, ...ends, ...[1, 2, 3].flatMap((i) => [l.at(i, 1.12), l.at(i, 2.9), l.at(i, 4.68)]), ...[2.75, ...ends].map((u) => L - u)].map(pane);
+  const ends = [4.37, 6.06, 7.75];
+  const right = [...ends, l.at(1, 2.8), l.at(2, 1.05), l.at(2, 4.55), l.at(3, 2.8), ...ends.map((u) => L - u)].map(pane);
+  const left = [2.75, ...ends, ...[1, 2, 3].flatMap((i) => [l.at(i, 1.08), l.at(i, 2.8), l.at(i, 4.52)]), ...[2.75, ...ends].map((u) => L - u)].map(pane);
   return lowFloor({
     sections: SECTIONS, gap: GAP, width: 2 * HW, height: 3.6, front: "pointed", doubleEnded: false, gauge: 1000,
     doors,
@@ -136,7 +136,7 @@ export function cobraSpec(): WorldTramSpec {
     paint: [[BELT, "band"], [STRIPE0, "body"], [STRIPE1, "band"], [CANT, "body"]],
     roofBoxes: [
       [2.4, 4.4, 0.85, 0.09, "vent"], [6.9, 8.6, 0.75, 0.24, "vent", 0.2],
-      ...[1, 2, 3].flatMap((i): Array<readonly [number, number, number, number, string, number]> => [[l.at(i, 0.5), l.at(i, 2.0), 0.75, 0.24, "vent", 0.2], [l.at(i, 3.4), l.at(i, 5.2), 0.75, 0.18, "vent", 0.2]]),
+      ...[1, 2, 3].flatMap((i): Array<readonly [number, number, number, number, string, number]> => [[l.at(i, 0.5), l.at(i, 2.0), 0.75, 0.24, "vent", 0.2], [l.at(i, 3.3), l.at(i, 5.1), 0.75, 0.18, "vent", 0.2]]),
       [L - 8.5, L - 6.8, 0.75, 0.24, "vent", 0.2],
     ],
     over: {

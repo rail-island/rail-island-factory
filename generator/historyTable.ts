@@ -33,15 +33,22 @@ export const HISTORY_PROMPT_MAX = 240;
 export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = {
   "proc-vehicle-adl-enviro400": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (smile-shaped windscreen foot, curved upper windscreen, branch guards, shield-shaped rear window)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length to the photographed 10.1 m bus: the added bay taken out." },
   ],
   "proc-vehicle-alstom-citadis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it as Bordeaux's Citadis with its own front, side and rear shapes (egg-shaped nose, single lamp, slate arch)." },
   ],
-  "proc-vehicle-blackpool-balloon": [
-    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (streamlined ends, curved corner glasses, roof windows, centre door)." },
+  "proc-vehicle-animal-bus-knifeboard-omnibus": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with curved front quarters and rockers, street names on its boards, the rear door with iron rungs, the driver's apron." },
   ],
-  "proc-vehicle-blue-bird-vision": [
-    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (low hood with a silver grille, lamp caps, crossover mirrors, stop arm, emergency door)." },
+  "proc-vehicle-animal-bus-paris-omnibus": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with the bellied side, the rail sweeping up to the rear, the curving stair and the real route boards." },
+  ],
+  "proc-vehicle-animal-bus-stagecoach": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it as the egg-shaped Concord coach, slung on leather braces, with curved boots, gold scrolls and roll-up curtains." },
+  ],
+  "proc-vehicle-animal-bus-wagonette": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with waisted seat ends stepping up to the rear, a thin fringed canopy, big lamps and an upswept dash." },
   ],
   "proc-vehicle-animal-tram-bobtail": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Manchester's 1877 horsecar with its round yellow dash, curved lettered lower panel, red panels and hooded roof." },
@@ -54,6 +61,13 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-animal-tram-toastrack": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Douglas car 45 with its numbered red dash, scalloped canopy, curved posts, slatted benches and grey skirt." },
+  ],
+  "proc-vehicle-blackpool-balloon": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (streamlined ends, curved corner glasses, roof windows, centre door)." },
+  ],
+  "proc-vehicle-blue-bird-vision": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (low hood with a silver grille, lamp caps, crossover mirrors, stop arm, emergency door)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length to the photographed bus with twelve windows (11.3 m)." },
   ],
   "proc-vehicle-bristol-lodekka": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (half cab, bonnet, open rear platform)." },
@@ -72,6 +86,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-hong-kong-tram": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (three-window bowed ends, teak sashes, route box, platform gates)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the wheelbase to the published figures (9 m, 2.6 m)." },
   ],
   "proc-vehicle-ikarus-260": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (divided windscreen, black lamp panel, folding doors, full-width rear window)." },
@@ -155,13 +170,16 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-sor-cn12": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked windscreen, U-shaped bonnet lid, windows climbing to the raised rear)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the power, the weight and the wheelbase to the published figures (194 kW, 9.7 t, 6.18 m)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and width, and the BN 12's axles, doors and weights, to the published figures (11.79 x 2.525 m)." },
   ],
   "proc-vehicle-sor-ns": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (V across the nose, coloured hoop round the windscreen, louvred black rear window)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the NS 12's power to the published figures (210 kW, on CNG 213 kW)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the axles' places and the NS 18's power (243 kW) to the published figures." },
   ],
   "proc-vehicle-strasbourg-eurotram": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (one great domed glass over a green lamp panel, wide one-leaf doors, long and short modules)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the size and power to the published figures (33.1 x 3.0 m, 324 kW)." },
   ],
   "proc-vehicle-tatra-500-hb": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (rounded split windscreen, three axles, sloped tail with engine vents)." },
@@ -189,6 +207,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-zurich-cobra": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (slanted screen over a black hood, white and blue sweeps, doors on one side, single axles)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and the figures to the published ones (36 m, 39.2 t, 625 kW, 70 km/h)." },
   ],
 };
 

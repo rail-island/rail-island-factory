@@ -328,8 +328,8 @@ export function visionSpec(): WorldBusSpec {
   // 0.7 m over the road (the stepwell under the door lower); the hood, the ends, the
   // windows and the livery are the design's own (blueBirdVision.ts)
   return vision(bonneted({
-    length: 10.6, width: 2.44, height: 3.2,
-    axles: [{ at: 0.9 }, { at: 7.0, drive: true }],
+    length: 11.3, width: 2.44, height: 3.2,
+    axles: [{ at: 0.9 }, { at: 7.65, drive: true }],
     doors: [[1.75, 2.5]], livery: {},
     bonnet: { length: 1.6, top: [1.32, 1.62], half: 0.62, grille: [0.76, 1.28, 0.5], own: true },
     floor: 0.7,

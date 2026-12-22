@@ -16,14 +16,14 @@ import { doubleDeck, pole, truck } from "./worldTramShapes.ts";
 import type { EndShape, TramCtx, WorldTramSpec } from "./worldTramKit.ts";
 
 const [FLOOR, EAVE, CROWN] = [0.5, 4.4, 4.5];
-const [HW, LENGTH, JOIN] = [1.0, 11.98, 0.46];
+const [HW, LENGTH, JOIN] = [1.0, 9, 0.46];
 /** The foot of the platforms and their gates, under the body's. */
 const GATE = 0.24;
 
 /** Seven equal bays from the front corner post, then two narrow ones over the rear platform. */
-const BAY = 1.41;
-const bay = (i: number): Pt => (i < 7 ? [0.5 + i * BAY + 0.05, 0.5 + (i + 1) * BAY - 0.05] : i === 7 ? [10.42, 11.0] : [11.1, 11.58]);
-const DOORS = [[0.55, 1.86], [10.42, 11.12]] as const;
+const BAY = 1.0;
+const bay = (i: number): Pt => (i < 7 ? [0.5 + i * BAY + 0.05, 0.5 + (i + 1) * BAY - 0.05] : i === 7 ? [7.55, 8.02] : [8.12, 8.5]);
+const DOORS = [[0.55, 1.45], [7.55, 8.12]] as const;
 
 /** A row's heights: the sash's foot and head, the ventilator's over it. */
 type Row = readonly [y0: number, y1: number, v0: number, v1: number];
@@ -184,11 +184,11 @@ function extras(k: TramCtx): void {
     m.scope("upper windows", () => { for (let i = 0; i < 9; i++) m.scope(`window ${i + 1}`, () => wall(k, s, bayCells(bay(i), UPPER, UPPER_SHUT.includes(s > 0 ? i : 8 - i)), 0.01)); });
     m.scope("lower windows", () => {
       for (let i = 2; i < 7; i++) m.scope(`window ${i - 1}`, () => wall(k, s, bayCells(bay(i), LOWER, LOWER_SHUT.includes(s > 0 ? i : 8 - i)), 0.01));
-      m.scope("rear corner", () => wall(k, s, sash(11.22, 11.58, LOWER[0], LOWER[3], 1), 0.01));
+      m.scope("rear corner", () => wall(k, s, sash(8.2, 8.5, LOWER[0], LOWER[3], 1), 0.01));
     });
     m.scope("boards", () => {
-      wall(k, s, [[1.15, 11.2, 2.46, 3.28, "boardSide"]], 0.022);
-      wall(k, s, [[1.98, 10.3, 0.52, 1.46, "boardFoot"]], 0.022);
+      wall(k, s, [[1.0, 8.2, 2.46, 3.28, "boardSide"]], 0.022);
+      wall(k, s, [[1.56, 7.44, 0.52, 1.46, "boardFoot"]], 0.022);
     });
     // the left has the same platforms and gates; the model opens on the right alone
     if (s < 0) m.scope("gates", () => {
@@ -202,12 +202,12 @@ function extras(k: TramCtx): void {
       m.rod("black", [X(0.41), 2.28, s * (HW - 0.02)], [X(0.41), 2.2, s * (HW + 0.09)], 0.014, 4);
     });
     // the slatted guard between the wheels
-    m.scope("side guard", () => { for (const y of [0.16, 0.26, 0.36]) block(m, "underframe", X(7.05), X(4.95), y, y + 0.05, ...side(s, 0.86, 0.9)); });
+    m.scope("side guard", () => { for (const y of [0.16, 0.26, 0.36]) block(m, "underframe", X(5.45), X(3.55), y, y + 0.05, ...side(s, 0.86, 0.9)); });
   });
   m.scope("platforms", () => {
-    for (const [a, b] of [[JOIN, 1.94], [10.36, LENGTH - JOIN]] as const) block(m, "body", X(b), X(a), GATE, FLOOR + 0.02, 0.005 - HW, HW - 0.045);
+    for (const [a, b] of [[JOIN, 1.52], [7.48, LENGTH - JOIN]] as const) block(m, "body", X(b), X(a), GATE, FLOOR + 0.02, 0.005 - HW, HW - 0.045);
   });
-  m.scope("underbody", () => block(m, "underframe", X(10.3), X(2.0), 0.36, FLOOR + 0.02, -0.55, 0.55));
+  m.scope("underbody", () => block(m, "underframe", X(7.42), X(1.58), 0.36, FLOOR + 0.02, -0.55, 0.55));
   routeBox(k);
 }
 
@@ -222,7 +222,7 @@ const LIVERY: Record<"classic" | "advertising", Record<string, string>> = {
 export function hongKongTram(livery: "classic" | "advertising"): WorldTramSpec {
   return doubleDeck({
     sections: [LENGTH], width: 2 * HW, height: CROWN, doubleEnded: false, gauge: 1067,
-    doors: DOORS, trucks: truck(3.0, 6.0), collector: pole(6.1, 5.4),
+    doors: DOORS, trucks: truck(2.6, 4.5), collector: pole(4.6, 4.2),
     colors: {
       body: "#1d4c42", roof: "#4a524e", teak: "#b8621f", lettering: "#f4f4f2", black: "#1b1d1f", tag: "#127a5c", blind: "#b98a1c",
       routeBox: "#e9ebea", louvre: "#b4b9ba", amber: "#e07b1a", ...LIVERY[livery],
@@ -244,7 +244,7 @@ export function hongKongFarTram(livery: "classic" | "advertising"): WorldTramSpe
     ...s, paint: [[LOWER[0], "boardFoot"], [2.36, "body"], [UPPER[0], "boardSide"], [EAVE, "body"]],
     windows: [LOWER[0], 2.36], upper: [UPPER[0], 4.14], screen: [LOWER[0], 2.36],
     // the truck as two dark plates, for the route box's sake
-    trucks: truck(3.0, 6.0).map((t) => ({ ...t, shellLod: (m: MeshBuilder, x: number) => {
+    trucks: truck(2.6, 4.5).map((t) => ({ ...t, shellLod: (m: MeshBuilder, x: number) => {
       for (const z of [1, -1]) m.facets("bogie", [[x - 1.9, 0.5, 0.8 * z], [x - 1.7, 0.06, 0.8 * z], [x + 1.7, 0.06, 0.8 * z], [x - 1.9, 0.5, 0.8 * z], [x + 1.7, 0.06, 0.8 * z], [x + 1.9, 0.5, 0.8 * z]], [0, 0, z]);
     } })),
     extraLod: (m, { X }) => {

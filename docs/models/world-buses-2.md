@@ -39,9 +39,9 @@ Second batch, `worldBuses2.ts`:
 | `veh-irizar-i8` | Irizar i8 | coach | 13 x 2.55 x 3.7 | 2.75 / 9.3 | 2 | 2014 / 55 | 2,684 |
 | `veh-solaris-urbino-12e` | Solaris Urbino 12 Electric | city | 12 x 2.55 x 2.9 | 2.7 / 8.6 | 3 | 2013 / 90 | 2,968 |
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 9,568 |
-| `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.97 x 2.55 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | CN 2.3 / 8.48; BN 2.6 / 9.0 (12.3 m: rear +0.3) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
+| `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.79 x 2.525 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | 2.35 / 8.53 (12.3 m: rear +0.48) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
-| `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.75 / 8.65; 2.75 / 7.9 / 15.1 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
+| `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 12 x 2.55 x 3.08 | 2.65 / 8.7 | 2; 3 (LE City) | 2007 / 95 | 7,050 (LE) |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
@@ -66,7 +66,7 @@ Third batch, `worldBuses3.ts`:
 | `veh-gm-new-look` | GM New Look | city | 12.2 x 2.59 x 3.05 | 2.1 / 9.34 | 2 | 1959 / 70 | 3,056 |
 | `veh-gm-scenicruiser` | GM Scenicruiser | coach, raised deck | 12.2 x 2.44 x 2.95 (deck 3.4) | 1.67 / 8.38 / 9.69 | 1 | 1954 / 43 | 9,997 |
 | `veh-flxible-clipper` | Flxible Clipper | coach | 10.06 x 2.44 x 2.9 | 2.5 / 7.6 | 1 | 1937 / 29 | 2,590 |
-| `veh-blue-bird-vision` | Blue Bird Vision | city, bonnet | 10.6 x 2.44 x 3.2 | 0.9 / 7.0 | 1 | 2003 / 72 | 8,738 |
+| `veh-blue-bird-vision` | Blue Bird Vision | city, bonnet | 11.3 x 2.44 x 3.2 | 0.9 / 7.65 | 1 | 2003 / 72 | 8,738 |
 | `veh-thomas-saf-t-liner` | Thomas Saf-T-Liner C2 | city, bonnet | 11.9 x 2.44 x 3.2 | 1.2 / 7.3 | 1 | 2004 / 77 | 2,838 |
 | `veh-chicken-bus` | Guatemalan Camioneta | city, bonnet | 10.7 x 2.44 x 3.05 | 1.2 / 6.9 | 1 | 1990 / 70 | 2,767 |
 | `veh-toyota-coaster` | Toyota Coaster | minibus | 6.99 x 2.03 x 2.6 | 1.15 / 5.08 | 1 | 1969 / 29 | 2,608 |

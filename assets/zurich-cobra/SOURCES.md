@@ -18,6 +18,6 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 ## Published figures
 
-- Zurich Cobra Be 5/6 (Wikipedia "Be 5/6 Cobra" and the operators' published data): in service from 2001; 37 m long over the bodies in 5 sections, 2.4 m wide, 3.6 m to the roof (approx.); 230 passengers with standing room (approx.); 65 km/h, 600 kW, 39 t (approx.); track gauge 1000 mm.
+- Zurich Cobra Be 5/6 (Wikipedia "Be 5/6 Cobra" and the operators' published data): in service from 2001; 36 m long in 5 sections, 2.4 m wide, 3.6 m to the roof (approx.); 230 passengers with standing room (approx.); 70 km/h, 625 kW, 39.2 t (de.wikipedia "VBZ Be 5/6"); track gauge 1000 mm.
 - Estimates (approx.): the section lengths, door and truck positions, window and floor heights and the colours are read off the photographs; the model rides on standard-gauge wheelsets (docs/models/loading-gauge.md).
-- Checked for the redrawing of 2026-12: fleet lists give 36.0 m, 39.2 t and 625 kW; the model keeps its earlier 37 m. The class name Be 5/6 means five driven axles of six.
+- Checked for the redrawing of 2026-12: fleet lists give 36.0 m, 39.2 t and 625 kW; the model, first drawn at 37 m, was corrected to that. The class name Be 5/6 means five driven axles of six.

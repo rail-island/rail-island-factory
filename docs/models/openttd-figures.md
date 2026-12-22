@@ -93,7 +93,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `karosa-renault-citybus-18m` | Karosa Renault City Bus 18M | road | 2001 | 150 PASS | 94 / 47 | 1 | - |
 | `mb-citaro` | Mercedes-Benz Citaro | road | 1997 | 100 PASS | 73 / 37 | 1 | - |
 | `mb-citaro-blue` | Mercedes-Benz Citaro (blue) | road | 1997 | 100 PASS | 73 / 37 | 1 | - |
-| `mb-o345-g` | Mercedes-Benz O 345 G | road | 1994 | 140 PASS | 91 / 45 | 1 | - |
+| `mb-o345-g` | Mercedes-Benz O 345 G | road | 1996 | 140 PASS | 91 / 45 | 1 | - |
 | `solaris-urbino-15` | Solaris Urbino 15 | road | 1999 | 130 PASS | 102 / 51 | 1 | - |
 | `bus-1` | Bus 1 | road | 1990* | 80 PASS | 77 / 38 | 1 | - |
 | `mcdonnell-douglas-md11` | McDonnell Douglas MD-11 | aircraft | 1990 | 290 PASS | 177 / 113 | 4 | - |

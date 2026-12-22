@@ -166,11 +166,11 @@ const cnFront: BusFace = {
 
 /** The raised roof's cross-section over the shell at crown height `top`, feet first: [z, y] on the right. */
 const raised = (top: number): Pt[] => {
-  const z = 1.275 - 0.02 * ((CN.top - 0.012 - CN.sill) / (CN.eave - CN.sill)) + 0.004;
+  const z = 1.2625 - 0.02 * ((CN.top - 0.012 - CN.sill) / (CN.eave - CN.sill)) + 0.004;
   // its foot on the shell, then 4 mm proud of it
   return [[z - 0.0038, CN.top - 0.022], [z, CN.top - 0.012], [z - 0.008, top - 0.17], [z - 0.045, top - 0.085], [z - 0.12, top - 0.035], [z - 0.3, top - 0.012], [0, top]];
 };
-const cnTailSection: Pt[] = [[1.275, CN.floor], [1.275, CN.sill], ...raised(CN.tail)];
+const cnTailSection: Pt[] = [[1.2625, CN.floor], [1.2625, CN.sill], ...raised(CN.tail)];
 
 const cnRear: BusFace = {
   bands: [[CN.floor, 3.0, "body"]],
@@ -235,7 +235,7 @@ function boxMirrors(c: CityCtx): void {
       m.rod("frame", [c.x(0.85), 2.62, s * 1.2], [x + 0.03, 2.62, s * 1.25], 0.018, 5);
       m.rod("frame", [x + 0.03, 2.63, s * 1.25], [x + 0.03, 2.42, s * 1.25], 0.018, 5);
       block(m, "frame", x - 0.06, x + 0.1, 1.93, 2.44, ...(s > 0 ? [1.145, 1.343] : [-1.343, -1.145]) as [number, number]);
-      block(m, "marker", x + 0.09, x + 0.112, 1.99, 2.05, ...(s > 0 ? [1.18, 1.3] : [-1.3, -1.18]) as [number, number]);
+      block(m, "marker", x + 0.09, x + 0.112, 1.99, 2.05, ...(s > 0 ? [1.17, 1.287] : [-1.287, -1.17]) as [number, number]);
       block(m, "glass", x - 0.072, x - 0.05, 1.96, 2.41, ...(s > 0 ? [1.165, 1.325] : [-1.325, -1.165]) as [number, number]);
     }
   });
@@ -312,7 +312,7 @@ export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; d
         for (let i = 0; i < 9; i++) sideSlab(c.m(), "body", c.frame, -1, b, a, 0.69 + i * 0.06, 0.722 + i * 0.06, 0.016);
       });
       // the raised roof: one slope over the middle door, then level and falling a little to the tail
-      d.roofItem(x(rearEnd), x(step + 0.75), -1.27, 1.27, CN.eave - 0.05, 3.09, "body");
+      d.roofItem(x(rearEnd), x(step + 0.75), -1.2575, 1.2575, CN.eave - 0.05, 3.09, "body");
       d.fit("raised roof", x((crown + L) / 2), () => {
         const row = (u: number, top: number): Vec3[] => { const r = raised(top).map(([z, y]): Vec3 => [x(u), y, z]); return [...r.slice(0, -1).map(([a, y, z]): Vec3 => [a, y, -z]), ...[...r].reverse()]; };
         // at its foot sunk just under the low roof, its sides still off the body's

@@ -21,4 +21,4 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 ## Published figures
 
-- Alexander Dennis Enviro400 (Wikipedia "Alexander Dennis Enviro400"): a two-axle double-decker from 2005, 10.1 to 11.5 m; modelled at 10.8 m, 2.55 m wide, 4.3 m high (approx.), two doors, about 87 passengers (approx.); London red and Stagecoach's white, blue, orange and red.
+- Alexander Dennis Enviro400 (Wikipedia "Alexander Dennis Enviro400"): a two-axle double-decker from 2005, 10.1 to 11.5 m; modelled at 10.1 m, as the photographed bus, 2.55 m wide, 4.3 m high (approx.), two doors, about 87 passengers (approx.); London red and Stagecoach's white, blue, orange and red.

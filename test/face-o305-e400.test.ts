@@ -1,6 +1,7 @@
 // The O 305's and the Enviro400's own shapes (generator/mbO305.ts, generator/enviro400.ts,
 // docs/models/recognisable-buses.md): the windscreens, the lamps, the tails, the doors, the paint.
 
+import { enviro400Spec } from "../generator/worldBuses";
 import { describe, expect, it } from "vitest";
 import { DESIGNS, toGlb } from "../generator/generate";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
@@ -68,9 +69,15 @@ describe("the Enviro400", () => {
     expect([red.from(-1, 3.22, -0.29), red.from(-1, 3.22, 0.29)].sort()).toEqual(["black", "fan"]);
   });
 
+  it("is the short bus of the photographs: 10.1 m on a 5.2 m wheelbase", () => {
+    const s = enviro400Spec();
+    expect(s.length).toBe(10.1);
+    expect(s.axles[1]!.at - s.axles[0]!.at).toBeCloseTo(5.21, 2);
+  });
+
   it("changes only colours with the livery: the sweeps at the tail", () => {
-    // 10.15 m behind the nose, above and below the lower deck's last window
+    // 9.45 m behind the nose, above and below the lower deck's last window
     const x = red.tris.reduce((a, t) => Math.max(a, ...(t.material === "plate" ? t.p.map((p) => p[0]!) : [])), -Infinity) - 0.05;
-    expect([red.ray(2, 1, 2.6, x - 10.1), stage.ray(2, 1, 2.6, x - 10.1), stage.ray(2, 1, 0.45, x - 9.8)]).toEqual(["body", "orange", "blue"]);
+    expect([red.ray(2, 1, 2.6, x - 9.4), stage.ray(2, 1, 2.6, x - 9.4), stage.ray(2, 1, 0.45, x - 9.1)]).toEqual(["body", "orange", "blue"]);
   });
 });
