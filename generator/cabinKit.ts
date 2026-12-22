@@ -74,6 +74,8 @@ export interface CabinSpec {
   palette: Record<string, MaterialSpec>;
   /** A cabin drawn in its own shape (rooseveltTram.ts): it keeps the spec's datums and ropes, and draws itself instead of the kit's body, roof and hanger. */
   own?: { draw: (m: MeshBuilder) => void; lod: (palette: Record<string, MaterialSpec>) => MeshBuilder };
+  /** A cabin drawn by its own module (ngongPingCabin.ts): the spec then states only its datums and ropes. */
+  own?: { build: () => MeshBuilder; buildLod: () => MeshBuilder };
 }
 
 /** The top of the shell. */
@@ -287,6 +289,7 @@ function hanger(m: MeshBuilder, s: CabinSpec): void {
 
 /** Builds a cabin from its spec. */
 export function buildCabin(s: CabinSpec): MeshBuilder {
+  if (s.own) return s.own.build();
   const m = new MeshBuilder({ ...CABIN_KIT_PALETTE, ...s.palette });
   if (s.draw) {
     s.draw.full(m);
@@ -338,6 +341,7 @@ export function buildCabinLod(s: CabinSpec): MeshBuilder {
     const own = s.draw.lod;
     return cabinLod({ palette: { ...CABIN_KIT_PALETTE, ...s.palette }, parts: [{ draw: own }] });
   if (s.own) return s.own.lod({ ...CABIN_KIT_PALETTE, ...s.palette });
+  if (s.own) return s.own.buildLod();
   const h = s.hanger;
   const top = roofOf(s);
   const { y1 } = cabinDatums(s);

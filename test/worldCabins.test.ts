@@ -83,8 +83,30 @@ describe("the world cable car cabins", () => {
     };
     expect(belly("veh-peak-2-peak", { variant: "glassFloor" })).toEqual(["glass"]);
     expect(belly("veh-peak-2-peak", { variant: "standard" })).not.toContain("glass");
-    expect(belly("veh-ngong-ping-crystal", { variant: "crystal" })).toEqual(["glass"]);
-    expect(belly("veh-ngong-ping-crystal", {})).not.toContain("glass");
+  });
+
+  // the Ngong Ping 360 cabin is drawn by its own module (ngongPingCabin.ts), measured from photographs
+  const ngong = (params: Record<string, string> = {}): Tri[] => tris(WORLD_CABIN_SPECS.find((x) => x.id === "veh-ngong-ping-crystal")!.build(params).toGlb("x"));
+
+  it("gives the Crystal cabin of Ngong Ping 360 a glass floor and the standard one a tray", () => {
+    const floor = (params: Record<string, string>): string[] => [...new Set(ngong(params).filter((t) => Math.abs(t.p[0][0] - t.p[1][0]) > 1 && t.p.every((p) => Math.abs(p[1] - 0.32) < 0.001)).map((t) => t.material))];
+    expect(floor({ variant: "crystal" })).toEqual(["floorGlass"]);
+    expect(floor({})).toEqual(["tray"]);
+  });
+
+  it("bows the Ngong Ping 360 cabin's corner posts and cranks its arm to the door side", () => {
+    const ts = ngong();
+    const reach = (y: number, axis: 0 | 2): number => Math.max(...ts.filter((t) => t.material === "post").flatMap((t) => t.p).filter((p) => Math.abs(p[1] - y) < 0.03).map((p) => p[axis]));
+    for (const axis of [0, 2] as const) {
+      expect(reach(1.491, axis) - reach(0.29, axis)).toBeGreaterThan(0.15);
+      expect(reach(1.491, axis) - reach(2.6, axis)).toBeGreaterThan(0.2);
+    }
+    // halfway up, the arm stands well out to the platform side of the rope
+    const arm = ts.filter((t) => t.material === "arm" && t.p.some((p) => p[1] < 4) && t.p.some((p) => p[1] > 4)).flatMap((t) => t.p.map((p) => p[2]));
+    expect(Math.min(...arm)).toBeGreaterThan(0.5);
+    // one pane fills each end: nothing but the pane between the posts at eye level
+    const end = ts.filter((t) => t.p.every((p) => p[0] > 0.8 && Math.abs(p[2]) < 0.5 && p[1] > 1.2 && p[1] < 1.9));
+    expect(end.filter((t) => t.material !== "glass")).toHaveLength(0);
   });
 
   it("hangs the funitel between two haul ropes 3.2 m apart, the Cabrio between two track ropes and the trams under two", () => {
