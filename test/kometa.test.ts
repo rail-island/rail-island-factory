@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
-import { hydrofoilFerry, hydrofoilFerryLod, KOMETA_DRAFT_FRAC } from "../generator/kometa";
+import { hydrofoilFerry, hydrofoilFerryLod, KOMETA_DRAFT_FRAC, roofPaintEdge } from "../generator/kometa";
 import { SHIPS } from "../generator/ships";
 
 const m = hydrofoilFerry();
@@ -32,6 +32,24 @@ describe("the Kometa hydrofoil", () => {
     expect(maxOf(front, 2)).toBeGreaterThan(1);
     const roof = pts(/^(roofRed|hullWhite)$/);
     expect(maxOf(near(roof, 13.4, 0.3), 1)).toBeLessThan(maxOf(near(roof, 8.7, 0.3), 1) - 0.9);
+  });
+
+  it("ends the red roof over the bow saloon in one smooth curve, not a sawtooth", () => {
+    const curve = roofPaintEdge();
+    // every point where red meets white on the forward roof lies on the stated curve, and all of the curve is used
+    const key = (p: number[]) => `${p[0]!.toFixed(3)},${p[1]!.toFixed(3)},${Math.abs(p[2]!).toFixed(3)}`;
+    const roof = (mat: RegExp) => new Set(pts(mat).filter((p) => p[0]! > 9.95 && p[1]! > 5.951 && p[1]! < 6.4).map(key));
+    const white = roof(/^hullWhite$/);
+    const shared = [...roof(/^roofRed$/)].filter((k) => white.has(k));
+    expect(shared.sort()).toEqual(curve.filter((p) => p[0]! > 9.95 && p[1]! > 5.951).map(key).sort());
+    // in plan it turns one way, by small steps (the outline's window pillars bend it back 2 degrees at most)
+    for (let i = 1; i + 1 < curve.length; i++) {
+      const [a, b, c] = [curve[i - 1]!, curve[i]!, curve[i + 1]!];
+      const h = (p: number[], q: number[]) => Math.atan2(p[2]! - q[2]!, q[0]! - p[0]!);
+      const turn = ((h(b, c) - h(a, b)) * 180) / Math.PI;
+      expect(turn, `at x ${b[0]!.toFixed(2)}`).toBeGreaterThan(-3);
+      expect(turn, `at x ${b[0]!.toFixed(2)}`).toBeLessThan(35);
+    }
   });
 
   it("leans the cabin's walls in to the roof", () => {

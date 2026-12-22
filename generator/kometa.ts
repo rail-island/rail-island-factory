@@ -206,26 +206,50 @@ const OUTLINE: ReadonlyArray<{ x: number; z: number; lean: number; pane?: boolea
   { x: 14.6, z: 0.92, lean: 0.92, pane: true }, { x: 14.8, z: 0.6, lean: 0.98 }, { x: 14.84, z: 0.5, lean: 0.99, pane: true }, { x: 14.92, z: 0, lean: 1 },
 ];
 /** The roof's crown over its edge. */
-const CROWN: Table = [[-15.4, 0.24], [10, 0.27], [12.2, 0.25], [13.3, 0.18], [14.2, 0.09], [14.92, 0]];
+const CROWN: Table = [[-15.4, 0.24], [10, 0.27], [12.2, 0.27]];
 
 const wallHalf = (x: number): number => at(OUTLINE.map((o) => [o.x, o.z] as const), x);
 const wallZ = (x: number, y: number): number => wallHalf(x) * at(WALL, y);
-/** The roof's height at x (aft of the bow saloon's front), z. */
+/** The roof's height at x (aft of RIDGE_END), z. */
 const roofY = (x: number, z: number): number => {
   const f = Math.min(1, Math.abs(z) / (wallHalf(x) * 0.81));
   return EDGE + at(CROWN, x) * (1 - f * f);
 };
 
+/** How far the front's walls lean back at height y over the deck (`deck`), m. */
+const leanBack = (o: { lean: number }, deck: number, y: number): number => (o.lean * 1.05 * (y - deck)) / (EDGE - deck);
+const deckAt = (x: number): number => at(GUNWALE, x) - 0.04;
+/** The foremost point of the roof's ridge: the brow's rays fan out from it. */
+const RIDGE_END = 12.2;
+/** The white brow's width between the roof's edge and the red paint, by the outline's `lean`; none aft of the bow saloon. */
+const browWidth = (o: { x: number; lean: number }): number => 0.1 * Math.max(0, Math.min(1, (o.x - 9.9) / 2.4)) + 0.42 * o.lean;
+
+/** Column `o` of the roof: a point a fraction f of the way out from the ridge to the edge. */
+function roofPoint(o: { x: number; z: number; lean: number }, f: number): Vec3 {
+  const ex = o.x - leanBack(o, deckAt(o.x), EDGE);
+  const rx = Math.min(ex, RIDGE_END);
+  return [rx + (ex - rx) * f, EDGE + at(CROWN, rx) * (1 - f * f), o.z * 0.81 * f];
+}
+const browFraction = (o: { x: number; z: number; lean: number }): number => {
+  const [e, k] = [roofPoint(o, 1), roofPoint(o, 0)];
+  return 1 - browWidth(o) / Math.hypot(e[0] - k[0], e[2] - k[2]);
+};
+
+/** The edge of the roof's red paint on the starboard side, from the wheelhouse's door round to the middle of the bow. */
+export function roofPaintEdge(): Vec3[] {
+  return OUTLINE.filter((o) => o.x >= 9.9).map((o) => roofPoint(o, browFraction(o)));
+}
+
 function cabin(m: MeshBuilder): void {
   const cols = OUTLINE.map((o) => {
-    const deck = at(GUNWALE, o.x) - 0.04;
+    const deck = deckAt(o.x);
     const sill = Math.max(5.08, deck + 0.12);
     const ys = [deck, Math.max(deck, 4.58), sill, Math.max(sill + 0.02, 5.42), 5.78, EDGE];
     // at the front the walls lean back over a rounded brow
-    const back = (y: number): number => (o.lean * 1.05 * (y - deck)) / (EDGE - deck);
-    const p = ys.map((y): Vec3 => [o.x - back(y), y, o.z * at(WALL, y)]);
-    const crown = at(CROWN, o.x);
-    for (const f of [0.86, 0.6, 0.3, 0]) p.push([o.x - back(EDGE) - (1 - f) * 0.35 * o.lean, EDGE + crown * (1 - f * f), o.z * 0.81 * f]);
+    const p = ys.map((y): Vec3 => [o.x - leanBack(o, deck, y), y, o.z * at(WALL, y)]);
+    // the roof: its first row is the paint's edge
+    const fp = browFraction(o);
+    for (const f of [fp, fp * 0.7, fp * 0.35, 0]) p.push(roofPoint(o, f));
     return { ...o, p };
   });
   m.scope("shell", () => {
@@ -236,8 +260,15 @@ function cabin(m: MeshBuilder): void {
         const c = cols[i]!;
         for (let j = 0; j < 9; j++) {
           const roof = j >= 5;
-          const mat = roof ? (c.x >= (j === 5 ? 11 : j === 6 ? 14.2 : 14.7) ? "hullWhite" : "roofRed") : j === 4 && c.x < 9.9 ? "roofRed" : c.pane && (j === 2 || j === 3) ? "saloonGlass" : "hullWhite";
-          sk.poly(mat, [at3(i, j), at3(i + 1, j), at3(i + 1, j + 1), at3(i, j + 1)], roof ? [0, 1, 0] : [Math.max(0.01, c.lean), 0, s]);
+          const out: Vec3 = roof ? [0, 1, 0] : [Math.max(0.01, c.lean), 0, s];
+          if (j === 4 && cols[i + 1]!.x === 9.9) {
+            // the red band over the windows runs out along one slanting line
+            sk.poly("roofRed", [at3(i, j), at3(i + 1, j + 1), at3(i, j + 1)], out);
+            sk.poly("hullWhite", [at3(i, j), at3(i + 1, j), at3(i + 1, j + 1)], out);
+            continue;
+          }
+          const mat = roof ? (j === 5 ? "hullWhite" : "roofRed") : j === 4 && c.x < 9.9 ? "roofRed" : c.pane && (j === 2 || j === 3) ? "saloonGlass" : "hullWhite";
+          sk.poly(mat, [at3(i, j), at3(i + 1, j), at3(i + 1, j + 1), at3(i, j + 1)], out);
         }
       }
     }
@@ -297,7 +328,7 @@ function cabin(m: MeshBuilder): void {
   // the roof runs out over the after deck as a thin arched awning with its two upswept drip horns
   m.scope("awning", () => {
     const sk = new Skin();
-    const fs = [-1.04, -0.86, -0.6, -0.3, 0, 0.3, 0.6, 0.86, 1.04];
+    const fs = [-1.04, -0.7, -0.35, 0, 0.35, 0.7, 1.04];
     const row = (x: number, dy: number): Vec3[] => fs.map((f) => [x, EDGE + 0.24 * (1 - f * f) + dy, f * 2.36 * 0.81]);
     const [a0, a1, b0, b1] = [row(-15.4, 0), row(-15.4, -0.08), row(-16.25, 0), row(-16.25, -0.08)];
     for (let i = 0; i + 1 < fs.length; i++) {
