@@ -51,6 +51,11 @@ export interface Bonnet {
    * the bonnet on the left.
    */
   halfCab?: { from: number };
+  /**
+   * The design draws the bonnet, the cab and the body over them itself, in its extras (busFace.ts
+   * drawFaceOn): the kit only ends the shell square and upright at the bulkhead, `length` behind the nose.
+   */
+  own?: boolean;
 }
 
 /** A raised deck on the roof (a split-level coach's): metres from the nose, its roof's crown, its window runs. */
@@ -181,7 +186,7 @@ export function worldCitySpec(s: WorldBusSpec): CitySpec {
     ...(articulated ? { maxBendDeg: s.maxBendDeg ?? 50 } : {}),
     ...(s.detail ? { detail: true } : {}),
     ...(s.displays === false ? { displays: false as const } : {}),
-    ...(s.faces ? { cut: faceCuts(s) } : {}),
+    ...(s.faces || s.bonnet?.own ? { cut: faceCuts(s) } : {}),
     details: (c) => details(c, s),
   };
 }
@@ -212,7 +217,7 @@ function faceCuts(s: WorldBusSpec): NonNullable<CitySpec["cut"]> {
     const ys = (f.face.joinBack ?? []).map(([y]) => y).filter((y) => y > y0 + 1e-6 && y < y1 - 1e-6);
     return [y0, ...ys, y1].map((y): [number, number] => [y, joinAt(f, y)]);
   };
-  return { ...(fr ? { front: table(fr) } : {}), ...(re ? { rear: table(re) } : {}) };
+  return { ...(fr ? { front: table(fr) } : s.bonnet?.own ? { front: [[y0, 0], [y1, 0]] } : {}), ...(re ? { rear: table(re) } : {}) };
 }
 
 /** The parts every world bus draws from its spec. */
@@ -296,7 +301,7 @@ function details(c: CityCtx, s: WorldBusSpec): void {
   if (s.mirrors === "ear") earMirrors(c, Math.min(s.eave, s.screen.y1 + 0.25), 0.18);
   else if (s.mirrors === "arm") armMirrors(c, Math.min(s.screen.y1 - 0.1, 2.5));
   if (s.trolley) trolleyPoles(c, s);
-  if (s.bonnet) bonnet(c, s);
+  if (s.bonnet && !s.bonnet.own) bonnet(c, s);
   if (s.deck) deck(c, s);
   s.extras?.(c, s);
 }

@@ -106,7 +106,8 @@ describe("the later world buses", () => {
 
   // regression: a detailed bonneted bus showed holes round its front wheels (thin fender
   // arcs, an open gap under the hood) and an arch trim floating ahead of its shell
-  it.each(LATER.filter((b) => b.spec().bonnet && b.spec().detail).map((b) => [b.id, b] as const))("%s closes its front: solid wings and an apron, no trim ahead of the shell", (_id, b) => {
+  // (a bus that draws its own bonnet, `own`, is checked in test/busFace.test.ts)
+  it.each(LATER.filter((b) => b.spec().bonnet && !b.spec().bonnet!.own && b.spec().detail).map((b) => [b.id, b] as const))("%s closes its front: solid wings and an apron, no trim ahead of the shell", (_id, b) => {
     const s = b.spec();
     const m = b.build();
     const ts = collectTriangles(...(Object.values(parseGlb(m.toGlb(b.id))) as [never, never]));

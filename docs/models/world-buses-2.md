@@ -21,7 +21,7 @@ Second batch, `worldBuses2.ts`:
 | id | title | kind | size (m) | axles (m from the nose) | doors | OpenTTD year / capacity | triangles |
 |---|---|---|---|---|---|---|---|
 | `veh-leyland-atlantean` | Leyland Atlantean | double | 9.45 x 2.5 x 4.38 | 2.1 / 7.05 | 1 | 1958 / 78 | 2,958 |
-| `veh-bristol-lodekka` | Bristol Lodekka | double | 8.23 x 2.44 x 4.09 | 1.35 / 6.23 | 1 | 1949 / 60 | 7,104 |
+| `veh-bristol-lodekka` | Bristol Lodekka | double | 8.23 x 2.44 x 4.09 | 0.76 / 5.73 | 0 | 1949 / 60 | 9,908 |
 | `veh-plaxton-panorama` | Plaxton Panorama Elite | coach | 11 x 2.5 x 3.15 | 2.3 / 8 | 1 | 1968 / 49 | 2,616 |
 | `veh-mb-o302` | Mercedes-Benz O 302 | coach | 11 x 2.5 x 3.1 | 2.4 / 8.35 | 1 | 1965 / 50 | 2,652 |
 | `veh-man-sl200` | MAN SL 200 | city | 11.05 x 2.5 x 2.95 | 2.6 / 8.2 | 3 | 1973 / 100 | 3,154 |

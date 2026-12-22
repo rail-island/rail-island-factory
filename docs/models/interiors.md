@@ -150,7 +150,7 @@ above and below and rides on the leaf, so it moves with it.
 doors' level.
 
 
-An open bus platform (`DoorStyle.open`: the AEC Routemaster's, the Bristol Lodekka's) has no
+An open bus platform (`DoorStyle.open`: the AEC Routemaster's; the Bristol Lodekka draws its own) has no
 door clip to reveal a cabin, so none is drawn behind it: `platformAlcove` (busAssembly.ts)
 closes the doorway with a floor, a back wall 0.95 m in, its two ends and a ceiling, all part of
 the exterior and always seen.

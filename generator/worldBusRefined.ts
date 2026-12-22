@@ -1075,20 +1075,6 @@ export const liaz677: Extras = (c, s) => {
   serviceFlaps(c, s);
 };
 
-/**
- * Bristol Lodekka: the radiator in its chrome surround with the badge on it, the open
- * rear platform (DoorStyle.open) and its pole, the rear route box, the split upper
- * front windows, hatches and gutters.
- */
-export const lodekka: Extras = (c, s) => {
-  const [g0, g1, gh] = s.grille!;
-  c.d.fit("radiator", c.nose, () => endSlab(c.m(), "chrome", c.frame, 1, -gh - 0.06, gh + 0.06, g0 - 0.06, g1 + 0.05, 0.012));
-  platformPole(c, s);
-  rearRouteBox(c, 2.22, 2.48);
-  hatches(c, s, [2.5, 5.6]);
-  gutters(c, s, s.eave - 0.08);
-};
-
 /** Bussing D2U: the staircase window behind the driver, the engine's louvres at the rear left, the rear route box, hatches and gutters. */
 export const d2u: Extras = (c, s) => {
   staircase(c, s, -1, 1.4, 2.6, 0.9);
