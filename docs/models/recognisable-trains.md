@@ -10,7 +10,19 @@ construction belongs in the model's own document.
 
 ## cd-380
 
-Not redrawn yet.
+`generator/cd380.ts`, measured in [cd-380.md](cd-380.md); photographs of 380 002-6, 005-9, 012-5, 018-2 and 381 001-7.
+
+- **Front**: a bowed face leaning back 13 degrees in one line; a domed brow (0.39 m) with the top light in it, parted
+  from the cab by a seam; one windscreen in a black surround, wider at its arched head (2.3 m) than at its foot (1.88 m),
+  reaching round the corners, one tall wiper on the reader's right; framed lamp units (0.56 by 0.42 m) either side of a
+  hatch that widens upward and carries the emblem and the number; curved rails at the corners.
+- **Under the face**: a ledge with a tread, two box beams over buffers 0.58 by 0.34 m, a recess with red and yellow
+  cocks between them, cheeks with three steps, a pale split plough (dark on the ZSSK 381).
+- **Side**: 14 coarse louvres in a panel whose ends slant with the nose, the smooth emblem plate; the cab door with a
+  high rounded window, a half-round handle well and two long rails in dark slots; the solebar falling to the cab skirt.
+- **Roof**: glazed shoulders, 2 + 1 + a taller 5 + a hatch + 2, turned about on the other side; two horns behind each brow.
+- **Running gear**: a pair of tall coil springs outside each bogie's middle.
+- **Differs**: simplified roof gear, no small lettering, heights known to about 0.1 m.
 
 ## cd-810
 
