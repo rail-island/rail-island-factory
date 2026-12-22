@@ -21,6 +21,47 @@ London's LX12 buses in red, MX58 FUP in Stagecoach's white, blue, orange and red
 - **Differs**: mirrored, so that the doors are on the game's kerb side. The photographed bus is about 10.1 m long: a narrow
   bay is added for the model's 10.8 m. The Stagecoach bus had one door. Adverts and route branding are left out.
 
+## animal-bus-knifeboard-omnibus
+
+The London knifeboard omnibus on Holborn Viaduct (1869), 207 px/m on the 1.45 m rear wheel; `generator/animalBuses.ts` on `coachKit.ts`.
+
+- **Side**: five windows and a narrow one in the curved front quarter; a cream band of street names with the plate 6132 at
+  1.55 m; the panel under it hollowed 14 cm and tucked in at the foot (1.13 m), over both axles; the lettered board 2.3 m of 3.15.
+- **Front**: rounded quarters, the box seat on the roof's end, its leather apron falling over the footboard, a lamp a side.
+- **Rear**: a door, a doorstep and iron rungs, no platform; the bench end-on between the two boards.
+- **Inferred**: the whole rear and every colour (no photograph); street names stand where the photograph has advertising.
+
+## animal-bus-paris-omnibus
+
+The CGO omnibus La Villette - Saint-Sulpice in Atget's photograph of about 1898; `generator/animalBuses.ts` on `coachKit.ts`.
+
+- **Side**: six tall windows, a waist moulding standing out 13 cm over a belly that curves in to its foot, the foot rising to the
+  front over the wheels; cornice and route boards leaning out, lettered PLACE SAINT SULPICE and LA VILLETTE - ST SULPICE.
+- **Rear**: the stair turns a quarter from the platform's middle round its left corner between curved strings, over a round dash;
+  the canopy's rounded corner, the boarding step, the oval sign; the hand rail rises from 3.14 m at the driver to 3.6 m and curls down.
+- **Differs**: a pair, not three horses; the front is after the tram card and partly inferred, as are the colours; no accents.
+
+## animal-bus-stagecoach
+
+The Concord coach No. 251 (about 310 px/m); `generator/concordCoach.ts`.
+
+- **Side**: an egg: upright ends, a bottom curving from 1.42 m to 0.98 m, 16 cm of belly from foot to belt; a belt line sweeping up
+  to both ends, curved window sills, rolled leather curtains, small framed panes in the pillars, gold scrolls and lining.
+- **Front**: the leather boot behind a red toe board with its tip turned up, the red seat box, a square lantern a side.
+- **Rear**: a strapped leather boot sloping from the roof to 1.3 m; layered thoroughbraces between jacks over three yellow reaches.
+- **Differs**: STAGE LINE in place of the company's name; the door is shut (open in the photograph) and has no painting;
+  the boot's back and straps are after a side view only; the coach draws a pair by default, not four or six.
+
+## animal-bus-wagonette
+
+An excursion charabanc of the late 19th century with the canopy of the 1890 break; `generator/animalBuses.ts` on `coachKit.ts`.
+
+- **Side**: five varnished seat ends waisted by round cut-outs, each 9 cm higher than the one before, over a board climbing
+  to the rear; looped arm irons, leaning back boards; a thin canopy with rounded corners and a scalloped fringe on slender posts.
+- **Front**: the waisted box, a big lantern a side, the toe board and an upswept leather dash under its rail.
+- **Rear**: the last row over a tail board curved in from a gold-lined panel, the folding step.
+- **Differs**: no one photograph shows this vehicle: it joins the three carriages in its folder; the colours are chosen.
+
 ## blue-bird-vision
 
 `generator/blueBirdVision.ts`; the second generation (2008 on) with the silver grille and the round badge, as

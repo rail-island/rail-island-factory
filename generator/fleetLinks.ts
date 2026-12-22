@@ -743,6 +743,31 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Hong Kong Tram 88 & 120 on Hennessy Road.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tram_88_%26_120_on_Hennessy_Road.jpg" },
     { title: "Wikimedia Commons: Hong Kong Tramways 80 to Sai Wan Ho Depot(Rear) 04-07-2026.jpg", url: "https://commons.wikimedia.org/wiki/File:Hong_Kong_Tramways_80_to_Sai_Wan_Ho_Depot(Rear)_04-07-2026.jpg" },
   ],
+  "proc-vehicle-animal-bus-knifeboard-omnibus": [
+    { title: "Wikipedia: Horsebus", url: "https://en.wikipedia.org/wiki/Horsebus" },
+    { title: "Wikimedia Commons: First vehicle to cross Holborn Viaduct.jpg", url: "https://commons.wikimedia.org/wiki/File:First_vehicle_to_cross_Holborn_Viaduct.jpg" },
+    { title: "Wikimedia Commons: Copenhagen horse bus.jpg", url: "https://commons.wikimedia.org/wiki/File:Copenhagen_horse_bus.jpg" },
+    { title: "Wikimedia Commons: Hestetrukken omnibus på Strøget.jpg", url: "https://commons.wikimedia.org/wiki/File:Hestetrukken_omnibus_p%C3%A5_Str%C3%B8get.jpg" },
+  ],
+  "proc-vehicle-animal-bus-paris-omnibus": [
+    { title: "Wikipedia: Horsebus", url: "https://en.wikipedia.org/wiki/Horsebus" },
+    { title: "Wikimedia Commons: Omnibus place Saint-Sulpice, 6ème arrondissement, Paris, PH1174.jpg", url: "https://commons.wikimedia.org/wiki/File:Omnibus_place_Saint-Sulpice,_6%C3%A8me_arrondissement,_Paris,_PH1174.jpg" },
+    { title: "Wikimedia Commons: Tramway hippomobile CGO.jpg", url: "https://commons.wikimedia.org/wiki/File:Tramway_hippomobile_CGO.jpg" },
+  ],
+  "proc-vehicle-animal-bus-stagecoach": [
+    { title: "Wikipedia: Concord coach", url: "https://en.wikipedia.org/wiki/Concord_coach" },
+    { title: "Wikimedia Commons: Concord Coach no. 251.jpg", url: "https://commons.wikimedia.org/wiki/File:Concord_Coach_no._251.jpg" },
+    { title: "Wikimedia Commons: 1852 Concord stagecoach--detail of suspension (19501573013).jpg", url: "https://commons.wikimedia.org/wiki/File:1852_Concord_stagecoach--detail_of_suspension_(19501573013).jpg" },
+    { title: "Wikimedia Commons: Concord Coach No. 206, Abbot-Downing Company Carriage Works, Concord, NH, c. 1867 - Collings Foundation - Massachusetts - DSC06795.jpg", url: "https://commons.wikimedia.org/wiki/File:Concord_Coach_No._206,_Abbot-Downing_Company_Carriage_Works,_Concord,_NH,_c._1867_-_Collings_Foundation_-_Massachusetts_-_DSC06795.jpg" },
+    { title: "Wikimedia Commons: Old stagecoach at Wells Fargo in New York (9728314158).jpg", url: "https://commons.wikimedia.org/wiki/File:Old_stagecoach_at_Wells_Fargo_in_New_York_(9728314158).jpg" },
+  ],
+  "proc-vehicle-animal-bus-wagonette": [
+    { title: "Wikipedia: Wagonette", url: "https://en.wikipedia.org/wiki/Wagonette" },
+    { title: "Wikimedia Commons: Break wagonette, 1890.jpg", url: "https://commons.wikimedia.org/wiki/File:Break_wagonette,_1890.jpg" },
+    { title: "Wikimedia Commons: Charabanc horse drawn wagon late 19th century.jpg", url: "https://commons.wikimedia.org/wiki/File:Charabanc_horse_drawn_wagon_late_19th_century.jpg" },
+    { title: "Wikimedia Commons: Royal Charabanc (19th century) (26769741549).jpg", url: "https://commons.wikimedia.org/wiki/File:Royal_Charabanc_(19th_century)_(26769741549).jpg" },
+    { title: "Wikimedia Commons: Carriage - Sark.jpg", url: "https://commons.wikimedia.org/wiki/File:Carriage_-_Sark.jpg" },
+  ],
   "proc-vehicle-animal-tram-double-deck": [
     { title: "Wikipedia: Horsecar", url: "https://en.wikipedia.org/wiki/Horsecar" },
     { title: "Wikimedia Commons: 20040610 Victor Harbor Tramway.jpg", url: "https://commons.wikimedia.org/wiki/File:20040610_Victor_Harbor_Tramway.jpg" },
