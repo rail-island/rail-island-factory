@@ -1,14 +1,14 @@
 # North American carbody locomotives and the Acela
 
 **Covers** - the streamlined North American designs (`proc-vehicle-emd-f7`, `proc-vehicle-emd-f40ph`, `proc-vehicle-ge-p42dc`, `proc-vehicle-siemens-alc42`, `proc-vehicle-prr-gg1`, `proc-vehicle-amtrak-superliner`, `proc-vehicle-amtrak-acela`): measures, liveries, the carbody kit they are lofted with, the Acela's cars and train, deviations and tests.
-**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/seriesCab.ts` (the Acela's cab face), `test/usCarbodies.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
+**Code** - `generator/usCarbodies.ts` (`US_CARBODIES`), `generator/emdF7.ts`, `generator/emdF7Nose.ts`, `generator/carbodyKit.ts`, `generator/sliceBody.ts`, `generator/seriesCab.ts` (the Acela's cab face), `test/usCarbodies.test.ts`, `test/face-emd-f7.test.ts`, `assets/emd-f7/`, `assets/emd-f40ph/`, `assets/ge-p42dc/`, `assets/siemens-alc42/`, `assets/prr-gg1/`, `assets/amtrak-superliner/`, `assets/amtrak-acela/`
 **See also** - [us-diesels.md](us-diesels.md), [loading-gauge.md](loading-gauge.md), [shinkansen-0.md](shinkansen-0.md), [vehicles.md](vehicles.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
 
 | id | title | parameters (default first) | over couplers | triangles |
 |---|---|---|---|---|
-| `proc-vehicle-emd-f7` | EMD F7 | `livery`: `santaFe` (red warbonnet), `unionPacific`, `southernPacific` (Daylight); `unit`: `aUnit` (cab), `bUnit` (booster), `train` (`cars` 2 A-B, 3 A-B-A, 4 A-B-B-A) | 15.44 m A, 15.24 m B | about 11,000 - 13,000 a unit |
+| `proc-vehicle-emd-f7` | EMD F7 | `livery`: `santaFe` (red warbonnet), `unionPacific`, `southernPacific` (Daylight); `unit`: `aUnit` (cab), `bUnit` (booster), `train` (`cars` 2 A-B, 3 A-B-A, 4 A-B-B-A) | 15.44 m A, 15.24 m B | about 15,000 the A unit, 8,300 - 8,500 the B unit |
 | `proc-vehicle-emd-f40ph` | EMD F40PH (draft) | `livery`: `phaseIII`, `phaseII` | 17.12 m | about 11,000 |
 | `proc-vehicle-ge-p42dc` | GE P42DC Genesis | `livery`: `phaseV`, `phaseIII`, `via` | 21.03 m | 12,400 - 13,600 |
 | `proc-vehicle-siemens-alc42` | Siemens ALC-42 Charger | `livery`: `phaseVII`, `midwest` (the SC-44's Amtrak Midwest scheme) | 21.79 m | about 13,800 |
@@ -20,7 +20,7 @@ All are drawn at their real size to the US loading gauge ([loading-gauge.md](loa
 3.04 - 3.24 m wide. The F7, F40PH, P42DC and ALC-42 are diesel locomotives (`DIESEL_LOCO_CATALOG`),
 the GG1 an electric locomotive (`ELECTRIC_LOCO_CATALOG`), the Superliner a coach (`COACH_CATALOG`), the Acela an electric trainset
 (`EMU_CATALOG`). All have AAR knuckle couplers (`knuckleCoupler`, usHoodKit.ts) and US trucks
-(the diesel toolkit's bogie); the GG1 has its own 2-C+C-2 running gear.
+(the diesel toolkit's bogie; the F7 its own Blomberg truck); the GG1 has its own 2-C+C-2 running gear.
 
 ## The carbody kit (`carbodyKit.ts`)
 
@@ -38,38 +38,30 @@ edges). `carbody(spec)` turns it into a `SliceBody`
 painted by a `Painter` - a function of the face's d, its height and its region - so a livery is
 horizontal bands (`bandPainter`), a nose field and decals laid on the lofted surface
 (`sideDecal`, `stripDecal`: the warbonnet's band, the GG1's pinstripes). Windscreens are
-`crownPane`s, or shaped ones (`shapedCrownPane` over a `roundedPane` outline: the pane's inner
-and outer edge as functions of d, its corners rounded, its outer edge tapering toward the roof),
-cab windows and grilles `sidePanel`s, portholes `surfaceDisc`s; nose lamps stand where the centre
-line reaches their height (`noseLamps`), on the nose's flank (`flankLamp`) or on its crown,
-turned from the surface toward the front (`crownLamp`); a number board stands out of the
-nose along the surface's chord (`chordBox`).
+`crownPane`s or shaped ones (`shapedCrownPane`),
+cab windows and grilles `sidePanel`s, portholes `surfaceDisc`s; lamps on a nose's crown are turned
+from the surface toward the front (`crownLamp`).
 
 ## The models
 
-- **EMD F7** - the A unit: the bulldog nose rising to the low raked windscreen under the cab
-  roof's brow: two wide, low panes either side of the centre post (about 1.1 m wide and 0.48 m
-  up the rake, 3.96 - 4.3 m at the centre post, under a thin brow), their outer edge slanting in toward the roof
-  and its corners rounded, each in a rubber gasket and a frame of the cab's paint;
-  the headlight in its hood on top of the nose, the second light in the nose door,
-  red class lights on the nose's corners and the number boards standing out of its flanks; the
-  cab roof over the carbody's; along the top of the side a band of filter grilles (framed
-  vents of vertical slats in the metal's grey, not windows) and under it the round portholes
-  (two on the A unit, three on the B); three radiator fans, the dynamic brake fan and exhaust,
-  the pilot, a rear diaphragm. The B unit (`bUnit`, 50 ft) is the same engine room between
-  two flat ends with diaphragms, no cab and no lamps. `train` is a set of units (`f7Set`):
-  the A unit leading, B units behind, and with three or more units a second A unit turned at
-  the rear; drawn as an articulated vehicle (`articulate`, tramKit.ts) hinged at the coupling
-  planes with a diaphragm over each gap, each unit on its own two trucks.
-  **Santa Fe's warbonnet**: the red cab, its roof too; the red bonnet carried back under the
-  shoulder to its rounded tail, the silver tongue reaching forward into it over the red stripe
-  that runs the whole length (on the B unit too), every edge against the silver outlined in
-  yellow; on the nose the yellow stripe down its middle from the yellow headlight hood with
-  black pinstripes between the lamps, the yellow oval herald outlined in black and lettered
-  SANTA FE, and the yellow whiskers with black pinstripes running back along both flanks
-  (`santaFeNose`: decals laid on the lofted nose seen from the front, `frontDecal`, in one
-  layer of pieces side by side - the stripe cut round the herald, its black ring round its
-  yellow field - so none sinks into another where the blunt tip meets the rounded nose).
+- **EMD F7** - its own modules: `emdF7.ts` (units, sides, trucks, sets, liveries, distant model)
+  and `emdF7Nose.ts` (the cab end); what names the type is in
+  [recognisable-trains.md](recognisable-trains.md#emd-f7). The nose is a **depth map seen from the
+  front** (`noseDepth(z, y)`): the bulb and the raked cab front as two solids blended where they
+  meet and closed onto the lofted body 2.08 m behind the tip, drawn as one grid. Paint is given
+  as outlines in (z, y) and cut along that grid's triangles (`paintNose`), so it follows the
+  facets; lamps, number boards, anticlimber and pilot stand on the same map. The B unit
+  (`bUnit`, 50 ft) is the engine room between two flat ends with diaphragms, three portholes a
+  side and no cab. `train` is a set of units (`f7Set`): the A unit leading, B units behind, and
+  with three or more units a second A unit turned at the rear; drawn as an articulated vehicle
+  (`articulate`, tramKit.ts) hinged at the coupling planes with a diaphragm over each gap.
+  **Santa Fe's warbonnet**: the yellow stripe up the nose, the oval herald with its wings and four
+  red windows, the red bonnet back to its rounded tail behind the first porthole, the silver
+  tongue's round tip just behind the cab door, all edged in yellow and black.
+  **Union Pacific**: yellow with a red line at the foot and under the grey roof, the name either
+  side of the lamp, the winged shield, the anti-glare green before the windscreen.
+  **SP Daylight**: the orange band between white lines, the upper one sweeping down round the
+  door lamp, the lower one down to the anticlimber.
 - **EMD F40PH** - Amtrak's cowl unit of 1976: the tall short nose with chamfered corners and
   the twin headlight, the raked two-pane windscreen under the number boards and red markers,
   the cab's two side windows and door, the full-width body with vertical sides, the inertial
@@ -203,7 +195,7 @@ nose along the surface's chord (`chordBox`).
 ## Liveries
 
 Simplified schemes: colour fields, stripes and plain stroke letters, no heralds or logos
-(but the F40PH's Amtrak wordmark and the F7's Santa Fe nose herald).
+(but the F40PH's Amtrak wordmark and the F7's nose emblems).
 Running numbers are illustrative, but for the GG1's 4935, 4913 and 4879 (photographed units).
 
 ## Deviations
@@ -225,6 +217,7 @@ Running numbers are illustrative, but for the GG1's 4935, 4913 and 4879 (photogr
 `pnpm exec vitest run test/usCarbodies.test.ts` (ids, references, short value titles; every
 livery at its published length, inside the US gauge and 16,000 triangles, without coplanar
 faces, its axles and two supports, the fixed parts under the gauge's height; the GG1's two
-pantographs; the F7's low windscreen, grilles over the portholes, Santa Fe herald, B unit and sets (formations, lengths, sections, joints, supports, distant models); the Acela's formations, train lengths and sections, each car on two trucks;
-deterministic bytes and the distant models). The pantographs are also in
+pantographs; the F7's B unit and sets (formations, lengths, sections, joints, supports, distant models); the Acela's formations, train lengths and sections, each car on two trucks;
+deterministic bytes and the distant models) and `test/face-emd-f7.test.ts` (the F7's nose, lamps, number
+boards, pilot, sides and nose paint). The pantographs are also in
 `test/pantographs.test.ts`.

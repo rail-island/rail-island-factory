@@ -322,7 +322,26 @@ DB Regio "Dosto 94": the driving trailer DABpbzfa 762, the coaches DBpza 751 and
 
 ## emd-f7
 
-Not redrawn yet.
+Metres behind the nose tip (0.32 behind the coupler's face) and above the rail; `emdF7Nose.ts`, `emdF7.ts`.
+
+- **Front**: a short, tall, nearly upright bulldog nose: plumb to y 2.3, 0.15 back at y 2.7, 0.44 at y 3.28, then an
+  almost level crown to the windscreen's foot (1.55 back, y 3.56). Body 3.0 wide, crown y 4.28, no hump over the cab.
+- **Front**: a two-pane V windscreen under the cab roof's brow, y 3.5 - 4.04, z 0.08 - 1.23 a pane, raked and swept back.
+- **Front**: two large lamps in ringed cases in the nose: the upper (0.5 across, y 3.2) in a housing running back into
+  the crown, the lower (0.43, y 2.34, twin bulbs) in the nose door's outline (z 0.36, y 1.58 - 2.7).
+- **Front**: number boards in rounded housings on the shoulders, y 2.62, 0.84 x 0.36, turned about 50 degrees out,
+  white figures on black; class lights above them at y 2.95.
+- **Front**: a ribbed anticlimber (y 1.22 - 1.46) wrapping 1.2 back, a box over the coupler, a riveted strip, and a
+  curved pilot flaring to 0.24 ahead of the tip at y 0.17, open round the coupler, its lower corners cut away.
+- **Side**: cab window with a slanting front edge (2.11 - 2.97), door (3.17 - 3.74) with toe holes and full-height rails;
+  portholes at 5.05 and 11.38, y 2.73; bright-barred grille 3.88 - 14.42, y 3.13 - 3.74; louvres, hairline seams.
+- **Side**: Blomberg trucks 9.14 apart, the front one 3.0 back: arched frame, coils by each box, springs outside.
+- **Roof**: four low fans in a row and two stacks, air horns and brow rails over the cab.
+- **Rear and B unit**: a flat end with diaphragm, door, lamp and markers; three portholes a side on the B unit.
+- **Paint**: Santa Fe after 49, 309 and 315; Union Pacific after E9 960; SP Daylight after E9 6051 (the same nose).
+
+Known differences: panes, louvres and grille mesh are flat; the emblems' lettering is plain strokes; no steam
+generator fittings or winterization hatch; the pilot's multiple-unit hoses are simplified.
 
 ## iryo-s109
 
