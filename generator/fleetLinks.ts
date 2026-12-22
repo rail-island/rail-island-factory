@@ -846,6 +846,15 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-kamaz-54901": [
     { title: "Wikimedia Commons: \u041a\u0410\u041c\u0410\u0417-54901.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%90%D0%9C%D0%90%D0%97-54901.jpg" },
   ],
+  "proc-vehicle-karosa-long": [
+    { title: "Wikimedia Commons: Karosa b741 ta.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_b741_ta.jpg" },
+    { title: "Wikimedia Commons: Praha, V\u00edt\u011bzn\u00e9 n\u00e1m\u011bst\u00ed, Karosa B 941.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_V%C3%ADt%C4%9Bzn%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Karosa_B_941.jpg" },
+  ],
+  "proc-vehicle-karosa-short": [
+    { title: "Wikimedia Commons: Karosa B 731, 7246.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_B_731,_7246.jpg" },
+    { title: "Wikimedia Commons: Karosa B 931 number 7458 in Brno.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_B_931_number_7458_in_Brno.jpg" },
+    { title: "Wikimedia Commons: B931E.jpg", url: "https://commons.wikimedia.org/wiki/File:B931E.jpg" },
+  ],
   "proc-vehicle-karosa-sm11": [
     { title: "Wikipedia: Karosa \u0160M 11", url: "https://en.wikipedia.org/wiki/Karosa_%C5%A0M_11" },
     { title: "Wikimedia Commons: Bus \u0160M11 Brno(1).jpg", url: "https://commons.wikimedia.org/wiki/File:Bus_%C5%A0M11_Brno(1).jpg" },
