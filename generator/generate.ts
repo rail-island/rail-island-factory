@@ -49,6 +49,7 @@ import { build as bundleRuntime } from "esbuild";
 import { proceduralId } from "./modelId.ts";
 import { lodParamsOf } from "./lodParams.ts";
 import { superlodSet } from "./superlod.ts";
+import { entranceSet } from "./entrances.ts";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PNG } from "pngjs";
@@ -932,7 +933,8 @@ export function generateReferences(
  * A meta file with the LOD facts on each entry (docs/models/lod.md): every
  * model's `lodParams` (lodParams.ts, stated in lodParams.json) and every
  * building's `superlod` (superlod.ts), measured on its defaults' LOD and on the
- * LOD of each city size preset the entry lists.
+ * LOD of each city size preset the entry lists. A building whose street door is
+ * glazed carries its `entrances` too (entrances.ts).
  */
 export function withLodFacts<K extends "buildings" | "vehicles" | "props", M extends { [k in K]: MetaEntry[] }>(meta: M, key: K): M {
   const entries = meta[key].map((entry) => {
@@ -942,6 +944,8 @@ export function withLodFacts<K extends "buildings" | "vehicles" | "props", M ext
     if (key === "buildings") {
       const presets = (entry.game?.city?.variants ?? []).flatMap((v) => (v.params ? [v.params as ParamValues] : []));
       out.superlod = superlodSet(design, presets);
+      const entrances = entranceSet(design);
+      if (entrances) out.entrances = entrances;
     }
     return out;
   });

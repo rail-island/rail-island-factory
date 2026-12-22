@@ -188,6 +188,9 @@ Every building's entry also carries `superlod`, the stand-in the game draws befo
 its LOD is built. Both are described in [lod.md](lod.md) ("Shared LODs",
 "Superlod").
 
+A building whose street door is glazed also carries `entrances`, where its doors are for
+each facade variant ([entrances.md](entrances.md)).
+
 A **road or rail vehicle** (category `Road vehicles` or `Rail vehicles`,
 `SIDE_VIEW_CATEGORIES` in `catalog.ts`) also carries `thumbSide`: its thumbnail
 is a side view, and this is what it spans - `widthM` (the length and both
