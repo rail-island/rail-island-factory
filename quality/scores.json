@@ -1390,51 +1390,52 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-br-class-378": {
-   "score": 37,
+   "score": 82,
    "each": [
-    38,
-    36
+    82,
+    82
    ],
    "parts": {
-    "front": 1,
-    "proportions": 2,
-    "windowsDoors": 1.5,
-    "paint": 2,
-    "roofRunning": 1.3,
+    "front": 3,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3.5,
+    "roofRunning": 3,
     "rear": null
    },
    "faults": [
     {
      "part": "front",
-     "fault": "face is flat and boxy with small windows; photo has large raked screens round a black door"
+     "fault": "cab windows too small with wide black margins; photo glass nearly fills the space between door and corner"
     },
     {
      "part": "front",
-     "fault": "lamps are plain round discs; photo has big angular dark clusters at the corners, plus a roof headlight"
+     "fault": "gangway door framed by thick raised bars running down over the yellow; photo has only a fine joint"
     },
     {
      "part": "roofRunning",
-     "fault": "blue bumper ends high with bare bogie below; photo has a deep valance with coupler recess"
+     "fault": "underframe boxes are plain pale blocks with gaps; photo shows varied equipment cases with detail"
     },
     {
      "part": "front",
-     "fault": "Face is a flat box: rake and round it, add large slanted headlight clusters instead of small round lamps"
+     "fault": "cab windows too small with rounded separate panes: photo glass fills the black area from gangway door to corner pillar"
     },
     {
-     "part": "windowsDoors",
-     "fault": "Windscreens are small separate panes; make them tall, filling the black area down to the yellow panel"
+     "part": "front",
+     "fault": "gangway door edges are thick raised bars running down over the yellow: photo shows only fine, flush seams"
     },
     {
      "part": "roofRunning",
-     "fault": "Blue apron ends high with bogie exposed; extend it down round a recessed coupler, add the coupler"
+     "fault": "underframe boxes are plain pale blocks in one row: photo has varied cases, brackets and gaps"
     }
    ],
    "photos": [
-    "assets/br-class-378/photo-378135-at-wandsworth-road-21-09-18.jpg",
+    "assets/br-class-378/photo-class-378-204-brondesbury-park.jpg",
+    "assets/br-class-378/photo-c-378017-dmso-vehicle-38117.jpg",
     "assets/br-class-378/photo-unit-378146-near-hoxton.jpg"
    ],
    "paintSeen": true,
-   "model": "e41f599df049f123",
+   "model": "cdbdee8ac106867d",
    "date": "2026-12-22"
   },
   "proc-vehicle-br-class-390": {
@@ -1537,99 +1538,103 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-br-hst": {
-   "score": 40,
+   "score": 85,
    "each": [
-    43,
-    38
+    86,
+    84
    ],
    "parts": {
-    "front": 1.5,
-    "proportions": 1.8,
-    "windowsDoors": 1.8,
-    "paint": 1.5,
-    "roofRunning": 1.8,
-    "rear": null
+    "front": 3.5,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3.5,
+    "roofRunning": 2.8,
+    "rear": 3.3
    },
    "faults": [
     {
      "part": "front",
-     "fault": "nose is far too long with a low flat bonnet; photo has a short steep nose under the windscreen"
-    },
-    {
-     "part": "paint",
-     "fault": "blue starts behind the cab; photo carries blue round the windscreen and cab with yellow only below"
-    },
-    {
-     "part": "windowsDoors",
-     "fault": "large side radiator grille is missing or small; photo has a tall louvred grille towards the rear"
-    },
-    {
-     "part": "front",
-     "fault": "nose is far too long and beak-like; photo has a short, steep wedge ending just ahead of the cab"
-    },
-    {
-     "part": "paint",
-     "fault": "nose and cab all yellow; photo has dark blue round windscreen and cab side, yellow only below and on roof"
-    },
-    {
-     "part": "front",
-     "fault": "windscreen is wide, wraparound and split; photo has one flat framed pane with rounded corners"
-    }
-   ],
-   "photos": [
-    "assets/br-hst/photo-ic125-40-43002-at-the-nrm-on-the-turntable.jpg",
-    "assets/br-hst/photo-norton-fitzwarren-gwr-43093-on-the-west-somerset-railway.jpg"
-   ],
-   "paintSeen": true,
-   "model": "e154de583fcc2dad",
-   "date": "2026-12-22"
-  },
-  "proc-vehicle-br-ic225": {
-   "score": 40,
-   "each": [
-    34,
-    46
-   ],
-   "parts": {
-    "front": 1.3,
-    "proportions": 2,
-    "windowsDoors": 1.8,
-    "paint": null,
-    "roofRunning": 1.8,
-    "rear": null
-   },
-   "faults": [
-    {
-     "part": "front",
-     "fault": "nose is an upright yellow box under a curved canopy; photo has one flat raked wedge from windscreen to lamps"
-    },
-    {
-     "part": "front",
-     "fault": "lamps are small round discs; photo has a full-width band of rectangular lamp clusters beside a wide grille"
-    },
-    {
-     "part": "windowsDoors",
-     "fault": "cab side window is a tall rectangle by the door; photo has a triangular window following the windscreen slope"
-    },
-    {
-     "part": "front",
-     "fault": "front is a rounded dome; make flat raked planes with sharp edges and a wide flat two-pane windscreen"
-    },
-    {
-     "part": "front",
-     "fault": "small round lamps beside a small grille; make one full-width recessed band with rectangular lamps and grille"
+     "fault": "lower nose tapers too sharply to a narrow flat bottom; photo is fuller with rounded lower corners"
     },
     {
      "part": "roofRunning",
-     "fault": "bogies are thin and plain; add big coil springs, heavy cranked frames and the slatted underfloor equipment case"
+     "fault": "bogies and underframe too sparse, large gaps; photo shows springs, white dampers and equipment filling the space"
+    },
+    {
+     "part": "front",
+     "fault": "windscreen slightly too wide and lamp glasses with red dots; photo has narrower screen and clear lamps"
+    },
+    {
+     "part": "roofRunning",
+     "fault": "bogies too small and low in detail: photo shows deep frames, coil springs and white dampers filling the space"
+    },
+    {
+     "part": "rear",
+     "fault": "gangway is a flat black recess in a flat end: photo has a deep protruding frame with rounded corners"
+    },
+    {
+     "part": "front",
+     "fault": "two bare posts hang below the nose with nothing around them: photo shows bogie and brake gear there"
+    }
+   ],
+   "photos": [
+    "assets/br-hst/photo-st-philip-s-marsh-gwr-43002-sir-kenneth-grange.jpg",
+    "assets/br-hst/photo-ic125-40-43002-at-the-nrm-rear-view-92220.jpg",
+    "assets/br-hst/photo-hst-leamington-1992-47778069361.jpg",
+    "assets/br-hst/photo-st-philip-s-marsh-gwr-43002-front.jpg"
+   ],
+   "paintSeen": true,
+   "model": "c0c89d0446938214",
+   "date": "2026-12-22"
+  },
+  "proc-vehicle-br-ic225": {
+   "score": 86,
+   "each": [
+    86,
+    86
+   ],
+   "parts": {
+    "front": 3.5,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3.5,
+    "roofRunning": 3,
+    "rear": 3.5
+   },
+   "faults": [
+    {
+     "part": "front",
+     "fault": "lower valance flares into wide faceted pale panels; on the photo it is a narrow dark grey skirt"
+    },
+    {
+     "part": "roofRunning",
+     "fault": "bogie frame and springs too light and thin; photo shows deep frames with tall coil springs filling the space"
+    },
+    {
+     "part": "windowsDoors",
+     "fault": "coach windows all nearly equal and evenly spaced; photo alternates wide and narrow panes"
+    },
+    {
+     "part": "roofRunning",
+     "fault": "bogie frames too thin and light: photo has deep frames and large coil springs filling the space below the body"
+    },
+    {
+     "part": "windowsDoors",
+     "fault": "coach windows nearly equal and closely spaced: photo mixes short and long windows with wider gaps near the door"
+    },
+    {
+     "part": "front",
+     "fault": "lower side valance is angular and flares out: on the photo it is smooth, dark grey and drops nearly straight"
     }
    ],
    "photos": [
     "assets/br-ic225/photo-hugh-llewelyn-91-101-5631916483.jpg",
-    "assets/br-ic225/photo-91111-in-york-station-september-2017-geograph-org-uk-5539782.jpg"
+    "assets/br-ic225/photo-91119-lner-ic225-inter-city-swallow-livery-gasworks-tunnel-0.jpg",
+    "assets/br-ic225/photo-an-iconic-livery-returns-45865832271.jpg",
+    "assets/br-ic225/photo-br-mark-4-buffet-54451310373.jpg"
    ],
-   "paintSeen": false,
-   "model": "f57bd5cc10fc3ac2",
+   "paintSeen": true,
+   "model": "8bbb0cb515b762c9",
    "date": "2026-12-22"
   },
   "proc-vehicle-bristol-lodekka": {
@@ -2764,53 +2769,53 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-cd-742": {
-   "score": 37,
+   "score": 85,
    "each": [
-    39,
-    34
+    86,
+    84
    ],
    "parts": {
-    "front": 1,
-    "proportions": 1.5,
-    "windowsDoors": 1.3,
-    "paint": 2.3,
-    "roofRunning": 2.3,
-    "rear": null
+    "front": 3.5,
+    "proportions": 3.5,
+    "windowsDoors": 3,
+    "paint": 3.5,
+    "roofRunning": 3.3,
+    "rear": 3.5
    },
    "faults": [
     {
-     "part": "front",
-     "fault": "short hood is low with cab windows above; photo hood reaches full cab height, windowless, one large lamp on top"
+     "part": "windowsDoors",
+     "fault": "cab side has three or four narrow equal panes; photo has two wider panes and one narrow"
+    },
+    {
+     "part": "roofRunning",
+     "fault": "bogie frames too shallow and wheels too exposed; photo frame covers most of the wheels"
+    },
+    {
+     "part": "paint",
+     "fault": "Viamont lettering starts behind the cab, first letter cut off; photo shows it whole beside the cab"
     },
     {
      "part": "windowsDoors",
-     "fault": "cab side has three narrow slanted windows; photo has one wide two-pane window and a door at the hood corner"
+     "fault": "cab side has three equal narrow windows: photo 743 shows one wide pane pair and a narrower one, nearly joined"
+    },
+    {
+     "part": "roofRunning",
+     "fault": "bogie frames too shallow and wheels too exposed: photo shows deep frames covering most of each wheel"
     },
     {
      "part": "proportions",
-     "fault": "hoods as wide as the cab and smooth; photo has narrower hoods, cab projecting with overhanging sloped roof"
-    },
-    {
-     "part": "front",
-     "fault": "740 has a low hood with cab windows above; photo short hood is full height, windowless, with one top lamp"
-    },
-    {
-     "part": "windowsDoors",
-     "fault": "cab side has three narrow slanted windows; photo has a wide window pair and a door, under an overhanging roof"
-    },
-    {
-     "part": "windowsDoors",
-     "fault": "hood has one row of small framed grilles; photo has tall doors, large louvre panels and vertical seams"
+     "fault": "fuel tank is a narrow angular box: photo tank fills more of the space between the bogies, with cylinders above"
     }
    ],
    "photos": [
     "assets/cd-742/photo-740-550-viamont-livery.jpg",
+    "assets/cd-742/photo-740-534-long-hood-right.jpg",
     "assets/cd-742/photo-743-007-side.jpg",
-    "assets/cd-742/photo-742-516-side.jpg",
-    "assets/cd-742/photo-740-658-viamont-front.jpg"
+    "assets/cd-742/photo-743-002-front.jpg"
    ],
    "paintSeen": true,
-   "model": "26b9c89daa8fcd69",
+   "model": "a0a31bc7ef4be366",
    "date": "2026-12-22"
   },
   "proc-vehicle-cd-749": {
@@ -4740,53 +4745,53 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-cr-crh380a": {
-   "score": 41,
+   "score": 76,
    "each": [
-    42,
-    39
+    76,
+    76
    ],
    "parts": {
-    "front": 1.5,
-    "proportions": 1.8,
-    "windowsDoors": 1.8,
-    "paint": 1.8,
-    "roofRunning": 1.5,
+    "front": 3,
+    "proportions": 3,
+    "windowsDoors": 3,
+    "paint": 3.5,
+    "roofRunning": 2.5,
     "rear": null
    },
    "faults": [
     {
      "part": "front",
-     "fault": "windscreen is a black visor wrapping far back along the sides; photo: a compact oval canopy on the nose top"
+     "fault": "windscreen lacks the rounded oval outline: black surround too wide and pointed at its lower edge; photo has thin rim"
     },
     {
      "part": "roofRunning",
-     "fault": "leading bogie is fully exposed under a raised nose; photo: deep skirts cover it and reach down near the rail"
-    },
-    {
-     "part": "paint",
-     "fault": "nose is plain white; photo: a silver-grey field runs from the windscreen to the nose cap, edged by white sides"
+     "fault": "skirt ends in an abrupt step with exposed wheels; photo has a continuous low skirt blending into the nose"
     },
     {
      "part": "front",
-     "fault": "nose too long, flat and wide: make it shorter and higher, with a smaller round coupler cover"
+     "fault": "headlamps too long and flat; photo shows shorter, taller lamps under the windscreen"
     },
     {
-     "part": "paint",
-     "fault": "blue stripe breaks into two offset pieces and silver face is missing: draw one continuous sweep and silver-grey nose"
+     "part": "front",
+     "fault": "windscreen has a thick black surround: photo shows mostly clear glass with only a thin dark rim"
     },
     {
      "part": "roofRunning",
-     "fault": "leading bogie is fully exposed: carry the side skirts down over it to near the rail"
+     "fault": "skirt stops before the leading bogie and leaves a stepped open gap: photo skirt continues low to the nose"
+    },
+    {
+     "part": "proportions",
+     "fault": "nose underside rises too high above the plough: photo nose cap sits lower, almost touching the lower fairing"
     }
    ],
    "photos": [
     "assets/cr-crh380a/photo-crh380a-hexie-emu.jpg",
-    "assets/cr-crh380a/photo-crh380a-2670-bjx-20151217090702.jpg",
-    "assets/cr-crh380a/photo-crh380al.jpg",
-    "assets/cr-crh380a/photo-sifang-crh2-380a-at-shanghai-expo.jpg"
+    "assets/cr-crh380a/photo-20230526-crh380a-2849-on-g641-leaving-zzh-02.jpg",
+    "assets/cr-crh380a/photo-crh380a-2785-jox-20160120112940.jpg",
+    "assets/cr-crh380a/photo-crh380al.jpg"
    ],
    "paintSeen": true,
-   "model": "915c5dd90f074afc",
+   "model": "9396481cd08dfa43",
    "date": "2026-12-22"
   },
   "proc-vehicle-cr-crh380am": {
@@ -7267,51 +7272,53 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-db-dosto": {
-   "score": 38,
+   "score": 85,
    "each": [
-    38,
-    37
+    86,
+    84
    ],
    "parts": {
-    "front": 1,
-    "proportions": 1.5,
-    "windowsDoors": 2,
-    "paint": 2,
-    "roofRunning": 1.8,
+    "front": 3.5,
+    "proportions": 3.5,
+    "windowsDoors": 3.3,
+    "paint": 3.5,
+    "roofRunning": 3,
     "rear": null
    },
    "faults": [
     {
      "part": "front",
-     "fault": "windscreen is too small and low; photo has large two-pane glass with full-width destination display reaching the roof"
+     "fault": "windscreen and grey surround taper too strongly to the top; photo is squarer with more upright sides"
     },
     {
-     "part": "proportions",
-     "fault": "cab end is a stepped box with a sloped upper deck; photo has one smooth rounded nose"
+     "part": "windowsDoors",
+     "fault": "single window behind the door too wide; photo shows it nearly square or upright"
     },
     {
-     "part": "front",
-     "fault": "small round lamps and round buffers; photo has rectangular dark lamp clusters and big rectangular buffers"
+     "part": "roofRunning",
+     "fault": "bogies too light with open gaps; photo has deep frames and dense equipment around them"
     },
     {
-     "part": "front",
-     "fault": "windscreen small, at lower-deck height under a red hood; photo glass is tall and reaches nearly to the roof"
-    },
-    {
-     "part": "proportions",
-     "fault": "cab head is a sharply folded box with a stepped hood; photo is one smooth sloping, rounded nose"
+     "part": "windowsDoors",
+     "fault": "upper windows run in one even row: photo has a separate window above the front door, then a gap"
     },
     {
      "part": "front",
-     "fault": "lamps are small round dots and buffers plain discs; photo has rectangular lamp units and big rectangular buffers"
+     "fault": "windscreen surround tapers too narrow at the top: photo face stays wider and rounder up to the display"
+    },
+    {
+     "part": "roofRunning",
+     "fault": "bogies too light and open: photo shows dense dark frames and equipment around the wheels"
     }
    ],
    "photos": [
-    "assets/db-dosto/photo-driving-trailer-nienburg-2017.jpg",
+    "assets/db-dosto/photo-driving-trailer-giessen-2010.jpg",
+    "assets/db-dosto/photo-driving-trailer-side-hoellentalbahn.jpg",
+    "assets/db-dosto/photo-dbpza-751-4-side.jpg",
     "assets/db-dosto/photo-dbbzf-761-front-freiburg-2014.jpg"
    ],
    "paintSeen": true,
-   "model": "1875c711b58de38a",
+   "model": "1f4c9cba61c8c306",
    "date": "2026-12-22"
   },
   "proc-vehicle-db-e10": {
@@ -8450,51 +8457,52 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-emd-f7": {
-   "score": 38,
+   "score": 85,
    "each": [
-    34,
-    41
+    85,
+    85
    ],
    "parts": {
-    "front": 1.3,
-    "proportions": 1.5,
-    "windowsDoors": 1.8,
-    "paint": 2,
-    "roofRunning": 1.3,
+    "front": 3.5,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3.5,
+    "roofRunning": 2.5,
     "rear": null
    },
    "faults": [
     {
+     "part": "roofRunning",
+     "fault": "bogie side frames nearly missing: separate axle boxes hang alone; photo has heavy continuous frames with springs"
+    },
+    {
      "part": "front",
-     "fault": "nose slopes far forward like a beak; on the photo a short, bulbous, nearly upright bulldog nose"
+     "fault": "pilot flares out too wide and smooth; photo pilot is narrower, more upright, with flat faces"
+    },
+    {
+     "part": "front",
+     "fault": "lower headlamp too small with twin bulbs; photo lamp is almost as large as the upper one"
     },
     {
      "part": "roofRunning",
-     "fault": "pilot is a flat black box plate sticking out; on the photo a silver curved pilot blended under the nose"
+     "fault": "truck frames too thin and open: photo has deep Blomberg side frames with springs and hangers covering the wheels"
     },
     {
      "part": "front",
-     "fault": "headlamps are small and low, number boards blank flat plates; photo has large ringed lamps and lit boards in housings"
-    },
-    {
-     "part": "proportions",
-     "fault": "nose is stretched and droops low like a snout; photo has a tall, short, bulbous bulldog nose"
-    },
-    {
-     "part": "roofRunning",
-     "fault": "huge flat black plough plate in front; photo has a silver curved pilot blended into the body"
+     "fault": "pilot flares forward as a smooth pale scoop: photo pilot is steeper, more faceted and carries steps and brackets"
     },
     {
      "part": "front",
-     "fault": "headlamps are small balls on a ledge; photo has two large yellow-ringed lamps in the nose surface"
+     "fault": "lower headlight is too small with a thick ring: photo has it nearly as large as the upper one"
     }
    ],
    "photos": [
-    "assets/emd-f7/photo-f7-atsf-309.jpg",
-    "assets/emd-f7/photo-f7-atsf-49-fair-park.jpg"
+    "assets/emd-f7/photo-atsf-309l-f7a-with-train-23-the-grand-canyon-stopped-at-the-.jpg",
+    "assets/emd-f7/photo-emd-f7a-atsf-no-49.jpg",
+    "assets/emd-f7/photo-galveston-railroad-museum-march-2022-28-atchison-topeka-and-.jpg"
    ],
    "paintSeen": true,
-   "model": "0e627954e8f601b9",
+   "model": "392562aed613de77",
    "date": "2026-12-22"
   },
   "proc-vehicle-emd-gp9": {
@@ -9086,51 +9094,53 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-gwr-castle": {
-   "score": 32,
+   "score": 84,
    "each": [
-    32,
-    32
+    84,
+    84
    ],
    "parts": {
-    "front": 1,
-    "proportions": 1.5,
-    "windowsDoors": 1.5,
-    "paint": 1.5,
-    "roofRunning": 1,
-    "rear": 1.5
+    "front": 3.5,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3,
+    "roofRunning": 3,
+    "rear": 3.3
    },
    "faults": [
     {
-     "part": "roofRunning",
-     "fault": "Chimney is almost missing and brass safety valve cover absent: add tall copper-capped chimney and brass bonnet"
+     "part": "proportions",
+     "fault": "firebox lacks the square Belpaire shoulders: it reads as a continued round boiler"
+    },
+    {
+     "part": "paint",
+     "fault": "green too light and lining bands too thick; photo is darker green with fine orange lines"
     },
     {
      "part": "roofRunning",
-     "fault": "Splashers, running plate and outside steam pipes missing; wheels stand bare below a floating boiler, cylinders wrongly green"
+     "fault": "cylinder and motion too simple: small plain drum and thin rods; photo has larger cylinder, slide bars and crosshead"
+    },
+    {
+     "part": "paint",
+     "fault": "green too light and saturated: photo shows a darker bronze green on boiler, cab and splashers"
     },
     {
      "part": "rear",
-     "fault": "Tender is a plain box: add flared top, open coal space, GREAT WESTERN lettering, lining and outside frames"
-    },
-    {
-     "part": "front",
-     "fault": "chimney almost missing: a flat stub; photo has a tall chimney with a copper cap"
+     "fault": "tender coal plate runs level to the rear: photo has a high front part stepping down before the rear"
     },
     {
      "part": "roofRunning",
-     "fault": "brass safety valve bonnet, curved outside steam pipe and splashers with nameplate are missing; cylinder is green, should be black"
-    },
-    {
-     "part": "rear",
-     "fault": "tender is a plain box: add flared top edge, panel lining, GREAT WESTERN lettering, axleboxes and outside frames"
+     "fault": "area around the cylinder is a solid black slab: photo shows open frames, steps and brackets behind the leading wheels"
     }
    ],
    "photos": [
     "assets/gwr-castle/photo-at-didcot-railway-centre-2024-060-pendennis-cast.jpg",
-    "assets/gwr-castle/photo-gwr-4073-class-4079-pendennis-castle-severn-vall.jpg"
+    "assets/gwr-castle/photo-gwr-4073-class-4079-pendennis-castle-severn-valley-railway-1.jpg",
+    "assets/gwr-castle/photo-gwr-4073-class-4079-pendennis-castle-severn-vall.jpg",
+    "assets/gwr-castle/photo-gwr-4073-class-4079-pendennis-castle-locomotive-didcot-railw.jpg"
    ],
    "paintSeen": true,
-   "model": "80fcc9cfc310b98c",
+   "model": "a3e3ae72aa91cdf8",
    "date": "2026-12-22"
   },
   "proc-vehicle-habis-sliding-wall-wagon": {
@@ -9470,52 +9480,53 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-ice-1": {
-   "score": 40,
+   "score": 84,
    "each": [
-    41,
-    39
+    86,
+    82
    ],
    "parts": {
-    "front": 1.5,
-    "proportions": 1.5,
-    "windowsDoors": 1.5,
-    "paint": 2.2,
-    "roofRunning": 1.5,
+    "front": 3.3,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3.5,
+    "roofRunning": 3,
     "rear": null
    },
    "faults": [
     {
-     "part": "proportions",
-     "fault": "nose and roof are angular facets: round the whole profile into one continuous curve from roof to bumper"
+     "part": "front",
+     "fault": "nose cover outline is only a thin line and too angular; photo shows a rounded oval nose cap"
     },
     {
-     "part": "windowsDoors",
-     "fault": "cab side window is a small square: make it a large triangle following the windscreen slope"
+     "part": "front",
+     "fault": "lamp units too large and flat grey with red dots; photo has smaller clear glazed trapezoid lamps"
     },
     {
-     "part": "paint",
-     "fault": "red stripe runs level round the nose: let it dip down towards the front below the lamps"
+     "part": "roofRunning",
+     "fault": "leading bogie nearly empty behind the nose skirt; photo shows filled frames and side equipment"
     },
     {
-     "part": "proportions",
-     "fault": "nose is made of flat facets with sharp edges; photo curves smoothly from roof to a rounded low tip"
+     "part": "front",
+     "fault": "nose is too pointed and narrow in plan: photo has a broad, blunt, rounded coupler cover"
     },
     {
-     "part": "windowsDoors",
-     "fault": "cab side window is a small square; photo has a large triangle following the windscreen slope"
+     "part": "front",
+     "fault": "coupler cover shows only as thin loose lines crossing the lamps: photo seam follows a distinct bulged edge"
     },
     {
-     "part": "paint",
-     "fault": "red stripe stays level to the tip; photo dips down along the nose, narrowing towards the front"
+     "part": "roofRunning",
+     "fault": "bogies are bare wheels with small dark frames: photo shows deeper frames and equipment below the skirt"
     }
    ],
    "photos": [
+    "assets/ice-1/photo-db-ice1-401-585-dresden-hauptbahnhof-11-25.jpg",
     "assets/ice-1/photo-401-002-munich-2009.jpg",
-    "assets/ice-1/photo-401-584-side-offenburg-2007.jpg",
-    "assets/ice-1/photo-401-front-2010.jpg"
+    "assets/ice-1/photo-bordrestaurant.jpg",
+    "assets/ice-1/photo-j23-662-bf-leipzig-hbf-401-xxx.jpg"
    ],
    "paintSeen": true,
-   "model": "17f3031942da33a9",
+   "model": "32a169df41e20c91",
    "date": "2026-12-22"
   },
   "proc-vehicle-ikarus-260": {
@@ -10456,43 +10467,43 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-iryo-s109": {
-   "score": 39,
+   "score": 82,
    "each": [
-    41,
-    37
+    82,
+    82
    ],
    "parts": {
-    "front": 1.3,
-    "proportions": 1.5,
-    "windowsDoors": 2,
-    "paint": 2,
-    "roofRunning": 1.5,
+    "front": 3,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3.5,
+    "roofRunning": 3,
     "rear": null
    },
    "faults": [
     {
-     "part": "proportions",
-     "fault": "roof ends in an overhanging step above the windscreen; photo has one continuous rounded curve from roof to nose"
+     "part": "front",
+     "fault": "windscreen surround is a smooth oval; photo has an angular black mask with pointed rear corners"
     },
     {
      "part": "front",
-     "fault": "large swept headlamp units under the windscreen are missing; only small black slots sit on the nose tip"
+     "fault": "central lamp is a small flat white oval; photo has a big round lamp inside the black mask"
     },
     {
-     "part": "paint",
-     "fault": "lower nose is red; photo has silver-grey below the red band around the whole nose bottom"
-    },
-    {
-     "part": "front",
-     "fault": "roof ends in a sharp overhanging visor above the windscreen; photo curves smoothly from roof into glass"
+     "part": "roofRunning",
+     "fault": "bogies hang exposed below a high skirt; photo skirt reaches lower and hides more of the wheels"
     },
     {
      "part": "front",
-     "fault": "large slanted headlamps beside the hood are missing, only a grey sliver; photo has big dark glass units"
+     "fault": "windscreen mask is a smooth oval with small glass: photo mask is angular, pointed at the rear, with larger glass"
     },
     {
-     "part": "paint",
-     "fault": "nose underside is red; photo is silver from the lower red band down to the rail"
+     "part": "front",
+     "fault": "centre lamp is small and white: photo has a large round lamp in a dark ring inside the mask tip"
+    },
+    {
+     "part": "roofRunning",
+     "fault": "leading bogie hangs open and exposed: photo encloses it more deeply with the skirt and dark equipment"
     }
    ],
    "photos": [
@@ -10502,7 +10513,7 @@
     "assets/iryo-s109/photo-s109-de-iryo-realizando-un-trayecto-madrid-malaga.jpg"
    ],
    "paintSeen": true,
-   "model": "20199da334a911ec",
+   "model": "c354a6ebbee06447",
    "date": "2026-12-22"
   },
   "proc-vehicle-iveco-daily": {
@@ -11839,98 +11850,103 @@
    "date": "2026-12-22"
   },
   "proc-vehicle-lner-a3": {
-   "score": 30,
+   "score": 82,
    "each": [
-    32,
-    29
+    79,
+    84
    ],
    "parts": {
-    "front": 1,
-    "proportions": 1.3,
-    "windowsDoors": 1.5,
-    "paint": null,
-    "roofRunning": 1.5,
-    "rear": null
+    "front": 3.3,
+    "proportions": 3.5,
+    "windowsDoors": 3.5,
+    "paint": 3,
+    "roofRunning": 2.8,
+    "rear": 3.5
    },
    "faults": [
     {
      "part": "roofRunning",
-     "fault": "Chimney and dome nearly missing: add the low rimmed chimney and rounded dome above the boiler"
+     "fault": "valve gear nearly missing: only plain rods; photo shows expansion link, radius rod and return crank"
     },
     {
-     "part": "proportions",
-     "fault": "Curved running plate and splashers missing: boiler floats over a flat slab frame, with cab as a plain box"
-    },
-    {
-     "part": "front",
-     "fault": "Smokebox door lacks round rim, straps and dart handle; brown upright plates stand where curved front frames belong"
-    },
-    {
-     "part": "proportions",
-     "fault": "running board is one straight high shelf: curve it over cylinders and wheels, with splashers and nameplate"
+     "part": "paint",
+     "fault": "apple green too light and bright with heavy white boiler bands; photo is deeper green with fine lining"
     },
     {
      "part": "front",
-     "fault": "smokebox is a faceted black disc with bars: add round door, rim, tall chimney and curved front footplate"
+     "fault": "smokebox door flat with broad grey straps; photo has a domed door with slim hinge straps"
     },
     {
-     "part": "windowsDoors",
-     "fault": "cab is a long box with small windows: make it short and tall, side sheet down to the running board"
+     "part": "roofRunning",
+     "fault": "valve gear oversimplified: add the expansion link, radius rod and return crank visible between cylinder and middle driver"
+    },
+    {
+     "part": "paint",
+     "fault": "apple green too light and yellow: photo shows a deeper green on boiler, cab and wheels"
+    },
+    {
+     "part": "front",
+     "fault": "smoke deflectors sit too far back and too small: photo plates reach forward of the smokebox door and are taller"
     }
    ],
    "photos": [
-    "assets/lner-a3/photo-lner-pacific-4474-on-king-s-cross-turntable-cj-a.jpg",
-    "assets/lner-a3/photo-lner-class-a3-no-4472-flying-scotsman.jpg"
+    "assets/lner-a3/photo-4472-flying-scotsman-at-rainhill.jpg",
+    "assets/lner-a3/photo-60103-flying-scotsman-at-york-nrm-27371103453.jpg",
+    "assets/lner-a3/photo-flying-scotsman-at-drem-geograph-org-uk-4953666.jpg",
+    "assets/lner-a3/photo-lner-class-a3-4472-flying-scotsman-26120688025.jpg"
    ],
-   "paintSeen": false,
-   "model": "32f82c74fbe06b3d",
+   "paintSeen": true,
+   "model": "1b6c1273902d961c",
    "date": "2026-12-22"
   },
   "proc-vehicle-lner-a4": {
-   "score": 18,
+   "score": 77,
    "each": [
-    18,
-    18
+    78,
+    76
    ],
    "parts": {
-    "front": 0,
-    "proportions": 1,
-    "windowsDoors": 1.5,
-    "paint": null,
-    "roofRunning": 1.5,
+    "front": 3,
+    "proportions": 3.3,
+    "windowsDoors": 3.5,
+    "paint": 3,
+    "roofRunning": 2.5,
     "rear": null
    },
    "faults": [
     {
-     "part": "front",
-     "fault": "round smokebox door on an open front; photo has a full streamlined wedge casing sloping to the buffers"
-    },
-    {
-     "part": "proportions",
-     "fault": "plain exposed cylindrical boiler; photo has a smooth casing with flat sides rising to the wedge nose"
-    },
-    {
      "part": "roofRunning",
-     "fault": "no curved aerofoil valance; photo has a sweeping skirt arching over cylinders and driving wheels"
+     "fault": "valve gear reduced to plain rods and a bracket; photo shows expansion link, radius rod and detailed crosshead"
     },
     {
      "part": "front",
-     "fault": "round exposed smokebox and door: replace with the A4's sloping wedge casing down to the buffers"
+     "fault": "nose too narrow and pointed in plan; photo front is broad and full with rounded shoulders to the buffers"
     },
     {
-     "part": "proportions",
-     "fault": "bare cylindrical boiler: add streamlined casing with flat flanks and continuous roof line from cab to nose"
+     "part": "paint",
+     "fault": "wheel tyres are thick cream-white rings; photo shows thin bright steel tyres on dark red wheels"
+    },
+    {
+     "part": "front",
+     "fault": "nose too narrow and pointed at the bottom: photo front is a broad wedge, fuller beside the buffers"
     },
     {
      "part": "roofRunning",
-     "fault": "straight running plate and exposed cylinder: add curved aerofoil valance sweeping over wheels and covering the cylinders"
+     "fault": "valve gear reduced to a few bars: photo shows expansion link, radius rod and combination lever behind the casing"
+    },
+    {
+     "part": "paint",
+     "fault": "wheel rims too thick and white, spokes too bright red: photo has thin steel tyres and dark maroon wheels"
     }
    ],
    "photos": [
-    "assets/lner-a4/photo-up-capitals-limited-express-on-the-ecml-at-wymon.jpg"
+    "assets/lner-a4/photo-number-4468-mallard-in-york.jpg",
+    "assets/lner-a4/photo-ferryhill-turntable-may-2019.jpg",
+    "assets/lner-a4/photo-lner-gresley-class-a4-4-6-2-no-60009-14267947204.jpg",
+    "assets/lner-a4/photo-dominionofcanada4489.jpg"
    ],
-   "paintSeen": false,
-   "model": "3d0a3a20f53b5e7e",
+   "paintSeen": true,
+   "model": "e8a448f7e7fa9224",
    "date": "2026-12-22"
   },
   "proc-vehicle-lu-1938-stock": {

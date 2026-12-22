@@ -111,9 +111,12 @@ function word(m: MeshBuilder, b: SliceBody, X: XMap, s: number, mat: string, tex
   for (let i = 0; i < tris.length; i += 3) skin(m, b, X, s, mat, tris.slice(i, i + 3).map(([v, w]): Pt => [centre - s * v, w]), 0.008);
 }
 
+/** A handrail's centre stays this near the middle, so that the rail keeps inside the W6a gauge's 2.82 m. */
+const RAIL_Z = 1.386;
+
 /** A white handrail standing off side s at d, from y0 to y1, on a foot at each end. */
 function handrail(m: MeshBuilder, b: SliceBody, X: XMap, s: number, d: number, y0: number, y1: number, mat = "handrailWhite"): void {
-  const z = (y: number, o: number) => s * (halfAt(b, y) + o);
+  const z = (y: number, o: number) => s * Math.min(halfAt(b, y) + o, RAIL_Z);
   m.rod(mat, [X(d), y0, z(y0, 0.07)], [X(d), y1, z(y1, 0.07)], 0.022, 6);
   for (const y of [y0 + 0.03, y1 - 0.03]) m.rod(mat, [X(d), y, z(y, -0.01)], [X(d), y, z(y, 0.07)], 0.018, 5, false);
 }
