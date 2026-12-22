@@ -150,6 +150,7 @@
 | [models/bus-faces.md](models/bus-faces.md) | Curved bus fronts and tails: the face surface on a bus, its join, paint, fittings, period displays and mirrors |
 | [models/recognisable-buses.md](models/recognisable-buses.md) | what makes each confirmed bus recognisable: its front, side and tail features, measurements and simplifications |
 | [models/recognisable-trams.md](models/recognisable-trams.md) | the same for each confirmed tram |
+| [models/recognisable-trains.md](models/recognisable-trains.md) | the same for each redrawn locomotive, unit, coach and wagon |
 | [models/world-trams.md](models/world-trams.md) | the 99 trams from around the world on the world tram kit: rigid, articulated and multi-articulated low-floor cars, double-deckers, open cars, the steam and cable trams; the kit's sections, front library, running gear, collectors, doors, shapes and extras, LOD, parameters, OpenTTD figures, sounds, deviations |
 | [models/trucks.md](models/trucks.md) | the cistern semi-truck, the concrete mixer and the reefer semi-truck |
 | [models/emitters.md](models/emitters.md) | where models smoke, steam and flare, and a fountain's water: `emit`, `pool`, `jet`, the export |

@@ -1,6 +1,6 @@
 // Ten views and the geometry checks of one design (detailed-vehicle skill), from a checkout root:
 //   pnpm exec tsx .agents/skills/detailed-vehicle/scripts/check.mts <id> <outPrefix> [paramsJson]
-// Prints the triangle counts and road budget, the size, coplanar overlaps (flicker) and places where the
+// Prints the triangle counts and the budget (road, or 16,000 a rail car), the size, coplanar overlaps (flicker) and places where the
 // inside of a face is seen from outside (holes); writes -f34, -f34left, -front, -rear, -r34, -r34left,
 // -side, -sideleft, -top and -lod PNGs.
 import fs from "node:fs";
@@ -23,17 +23,18 @@ const glb = toGlb(id!, m), lod = toGlb(id!, low);
 const g = parseGlb(glb);
 const tris = collectTriangles(g.json, g.bin);
 const { min, max } = triBounds(tris);
-console.log(id, "exterior", m.exteriorTriangleCount(), "of", roadTriangleBudget(m.rig), "interior", m.interiorTriangleCount(), "lod", low.triangleCount());
+console.log(id, "exterior", m.exteriorTriangleCount(), "of", d.catalog?.category === "Rail vehicles" ? 16_000 * Math.max(1, m.rig?.sections?.length ?? 1) : roadTriangleBudget(m.rig), "interior", m.interiorTriangleCount(), "lod", low.triangleCount());
 console.log("length", (max[0] - min[0]).toFixed(3), "width", (max[2] - min[2]).toFixed(3), "top", max[1].toFixed(3));
 const flat = [...findCoplanarOverlaps(glb), ...findCoplanarOverlaps(lod)];
 console.log("coplanar overlaps", flat.length, JSON.stringify(flat.slice(0, 5)));
-let holes = 0;
+let holes = 0, low1 = 0;
 for (const dir of [[0, 0.4, 1], [0, 0.4, -1], [0.6, 0.4, 1], [-0.6, 0.4, -1], [0.6, 0.6, -1], [-0.6, 0.6, 1], [1, 0.1, 0.05], [-1, 0.1, 0.05]]) {
   const seen = insideSeen(tris.map((t: any) => t.p), dir, 0.04);
   holes += seen.length;
+  low1 += seen.filter((p: number[]) => p[1]! < 1.1).length;
   if (seen.length) console.log("  inside seen along", dir.join(","), seen.length, seen.slice(0, 3).map((p: number[]) => p.map((v) => v.toFixed(2)).join(",")).join(" ; "));
 }
-console.log("holes", holes);
+console.log("holes", holes, "of them below 1.1 m (running gear)", low1);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 const [x0, x1] = [min[0], max[0]];
 const near = Math.min(6.5, x1 - x0);

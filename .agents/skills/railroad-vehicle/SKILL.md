@@ -1,13 +1,13 @@
 ---
 name: railroad-vehicle
-description: Create or change procedural railway vehicles, including electric and diesel locomotives, multiple units and high-speed trainsets, railcars, coaches and wagons. Apply rail dimensions, triangle budgets, bogie and coupling conventions, pantograph operating poses and headless validation. Use for railway vehicle work in this repository; also use vlakosimdb-transfer when reconstructing a vehicle from that database.
+description: Create or change procedural railway vehicles, including electric and diesel locomotives, multiple units and high-speed trainsets, railcars, coaches and wagons. Make each one recognisable as its real type (front, side, rear) from measured photographs. Apply rail dimensions, triangle budgets, bogie and coupling conventions, pantograph operating poses and headless validation. Use for railway vehicle work in this repository; also use vlakosimdb-transfer when reconstructing a vehicle from that database.
 ---
 
 # Railroad vehicle
 
 **Covers** - railway vehicle geometry, operating poses and verification.
-**Code** - `generator/vehicles.ts`, `generator/cd150.ts`, `generator/cd163.ts`, `generator/cd163Family.ts`, `generator/csdCoaches.ts`, `generator/csdCoachParts.ts`, `generator/bmoCoach.ts`, `generator/cdGreenWhiteCoach.ts`, `generator/wagons.ts`, `generator/wagonParts.ts`, `generator/steamLocos.ts`, `generator/steamLoco.ts`, `generator/steamParts.ts`, `generator/steamGear.ts`, `generator/drVt1816.ts`, `generator/shinkansen0.ts`, `generator/tgvDuplex.ts`, `generator/sliceBody.ts`, `test/models.test.ts`, `test/steam.test.ts`, `test/cd150.test.ts`, `test/csdCoaches.test.ts`
-**See also** - [vehicle reference](../../../docs/models/vehicles.md), [detailed-vehicle](../detailed-vehicle/SKILL.md) (matching the photos; one subagent per vehicle), [road-vehicle](../road-vehicle/SKILL.md), [vlakosimdb-transfer](../vlakosimdb-transfer/SKILL.md)
+**Code** - `generator/vehicles.ts`, `generator/cd150.ts`, `generator/cd163.ts`, `generator/cd163Family.ts`, `generator/csdCoaches.ts`, `generator/csdCoachParts.ts`, `generator/bmoCoach.ts`, `generator/cdGreenWhiteCoach.ts`, `generator/wagons.ts`, `generator/wagonParts.ts`, `generator/steamLocos.ts`, `generator/steamLoco.ts`, `generator/steamParts.ts`, `generator/steamGear.ts`, `generator/drVt1816.ts`, `generator/shinkansen0.ts`, `generator/tgvDuplex.ts`, `generator/sliceBody.ts`, `test/models.test.ts`, `test/steam.test.ts`, `test/cd150.test.ts`, `test/csdCoaches.test.ts`, `test/face-*.test.ts`
+**See also** - [agent brief](agent-brief.md), [recognisable trains](../../../docs/models/recognisable-trains.md), [vehicle reference](../../../docs/models/vehicles.md), [detailed-vehicle](../detailed-vehicle/SKILL.md) (matching the photos; one subagent per vehicle), [road-vehicle](../road-vehicle/SKILL.md), [vlakosimdb-transfer](../vlakosimdb-transfer/SKILL.md)
 
 This skill follows the repository's road-vehicle workflow, with railway-specific
 geometry, dimensions and roof equipment. Keep skill text and repository
@@ -245,6 +245,60 @@ shinkansen-0.md, tgv-duplex.md):
    sections, hinges, joints and supports, deterministic bytes and the distant
    model of every car and train. Show the user the default car, each other car,
    a short train, and each livery (a contact sheet).
+
+## A rail vehicle must be recognisable
+
+A model that passes the budget and the tests can still look like every other box with two windscreens; that is a
+fault, not a style. With the paint removed one must still be able to name it from the front, the side and the rear.
+This holds for a locomotive, a unit, a coach and a wagon alike, whatever made the earlier version (a vlakosimdb
+transfer copies a 0.1 m/px drawing: right lengths, no face).
+
+1. **References**: at least three photographs of this very type, variant and livery: front, side, and the rear or
+   the other end or roof. Look at every old reference first: several showed another vehicle. A sister type, an
+   interior or a line view does not count towards the three.
+2. **Feature list first**, in the model's section of `docs/models/recognisable-trains.md`, before any code:
+   at least three features of the front, two of the side, two of the rear or roof.
+3. **Measure**: axles, doors, window widths and pitch, screen edges, lamp centres, paint lines, in px/m. Correct old
+   positions where the photograph disagrees; do not preserve an earlier model's mistake.
+4. **Its own module, its own face.** A curved, raked, domed or bowed end is a `SeriesCabFace` (`cabNose.ts`), drawn by
+   `drawCabFace`, or by `drawFaceOn` (`busFace.ts`) on any body section - never a box kit's front with other numbers.
+   Paint of any outline is a `layers` entry, a bumper or visor a `reshape`, anything standing off the skin a
+   `fittings`. The shell stops at the face's join (`joinBack` where a door stands close behind).
+5. **Triangles in this order**: the front (screen outline, curve and rake; brow or roof dome; lamp shape and panel;
+   grille; bumper, buffers, plough; destination display), the side (window rhythm, door type and place, paint
+   edges, grilles, corrugation), the rear or the coach end, the roof (real equipment in its real place), the running
+   gear as it shows between skirt and rail. Nothing that is invisible at game distance.
+6. **No kit default without evidence**: lamp pairs, handrails, buffers, plough, roof boxes, bogie type.
+7. **Compare** from the photographs' own angles, feature by feature, then head-on beside three other models of
+   its family. Repeat until each listed feature shows.
+
+What carries the identity, by family:
+
+| Family | Front or end | Side | Roof and below |
+|---|---|---|---|
+| Locomotive | screen outline and pillar, brow, rake above and below the waist, lamp units, plough | cab side window and door, grille or corrugated panel, paint sweep | pantograph type, fairings, bogie frames |
+| Unit, railcar | screen surround, display, lamp shape, bumper, coupler cover | window rhythm, door type and place, skirts | air conditioning, exhausts, engine boxes |
+| High-speed | nose profile in side view, screen canopy, lamp slits, coupler hatch | how the nose's paint runs back, cab side window, grilles | pantograph well, skirt cut over the bogie |
+| Coach | the end wall: gangway bellows, end doors, tail lamps, roof curve over it | window type (depth, bars, frosted), blank panels, door type | roof ribs and ventilators, bogie type, boxes under the floor |
+| Wagon | platform, ladder, buffer beam | the vessel or body: ends, seams, saddles, straps, valves, label boards | walkway, domes and hatches, bogie type, brake gear |
+
+### The recognition pass (repeatable)
+
+For "make these models more recognisable", in this order; `agent-brief.md` beside this file is the brief every
+vehicle's agent reads, so a later run works to the same rules:
+
+1. Start from the current `master`. List open branches that redraw the same models and leave those models alone.
+2. For each model run `check.mts <id> <scratch>/before/<id>` (detailed-vehicle/scripts) and keep the images; write
+   the base hashes: `KIT=<shared modules> hash.mts base.txt --kit`.
+3. Add a "Not redrawn yet" section per model to `docs/models/recognisable-trains.md`, commit, and only then branch.
+4. One agent per vehicle in its own worktree, from that commit: the brief, plus what is wrong with this model today
+   and which photographs show it. One vehicle alone is done by the same brief without an agent.
+5. The master looks at each comparison sheet beside the photographs and sends the vehicle back with measured points.
+6. Merge one by one. The hashes of every design not in the pass must equal the base.
+7. Master only, once: the history entries, `pnpm build:models` alone (it is heavy on memory), `build-cache/`,
+   `pnpm typecheck`, `pnpm test`, the touched suites by name, `pnpm build`.
+8. Send before/after and photo sheets, and list what still differs or was guessed. What the pass taught goes
+   into this section in the same change.
 
 ## Trams
 
