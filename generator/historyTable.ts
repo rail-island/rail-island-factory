@@ -34,11 +34,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-alstom-citadis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it as Bordeaux's Citadis with its own front, side and rear shapes (egg-shaped nose, single lamp, slate arch)." },
   ],
+  "proc-vehicle-blue-bird-vision": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (low hood with a silver grille, lamp caps, crossover mirrors, stop arm, emergency door)." },
+  ],
   "proc-vehicle-bristol-lodekka": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (half cab, bonnet, open rear platform)." },
   ],
   "proc-vehicle-bussing-d2u": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (visor over the windscreen, chrome grille bars, three-leaf rear door)." },
+  ],
+  "proc-vehicle-gm-scenicruiser": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raised deck with its own windscreen, fluted sides, tandem axles, greyhounds)." },
   ],
   "proc-vehicle-ikarus-260": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (divided windscreen, black lamp panel, folding doors, full-width rear window)." },

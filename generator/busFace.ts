@@ -31,6 +31,8 @@ export interface BusFace {
   bands: ReadonlyArray<readonly [number, number, string]>;
   /** The paint from `roofFrom` up. */
   roof: string;
+  /** The cross-section it closes, [z, y], where that is more than the shell's: a tail over two levels (default the shell's). */
+  section?: ReadonlyArray<readonly [number, number]>;
 }
 
 /** How far back from its tip the face meets the shell at height y. */
@@ -65,7 +67,7 @@ export function drawFaceOn(m: MeshBuilder, f: BusFace, end: 1 | -1, tip: number,
 
 /** A bus's face at its nose (`end` +1) or tail, on its own cross-section (worldBusKit.ts). */
 export function drawBusFace(c: CityCtx, f: BusFace, end: 1 | -1): void {
-  drawFaceOn(c.m(), f, end, end > 0 ? c.nose : c.tail, c.frame.section);
+  drawFaceOn(c.m(), f, end, end > 0 ? c.nose : c.tail, f.section ?? c.frame.section);
 }
 
 /**

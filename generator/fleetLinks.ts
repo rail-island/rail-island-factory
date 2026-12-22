@@ -193,6 +193,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Blue Bird Vision", url: "https://en.wikipedia.org/wiki/Blue_Bird_Vision" },
     { title: "Wikimedia Commons: 2008 blue bird vision.jpg", url: "https://commons.wikimedia.org/wiki/File:2008_blue_bird_vision.jpg" },
     { title: "Wikimedia Commons: 2020 Blue Bird Vision 142.jpg", url: "https://commons.wikimedia.org/wiki/File:2020_Blue_Bird_Vision_142.jpg" },
+    { title: "Wikimedia Commons: Back of Blue Bird Vision School Bus BGCS26.jpg", url: "https://commons.wikimedia.org/wiki/File:Back_of_Blue_Bird_Vision_School_Bus_BGCS26.jpg" },
+    { title: "Wikimedia Commons: 2020 Blue Bird Vision, front left, 11-07-2026.jpg", url: "https://commons.wikimedia.org/wiki/File:2020_Blue_Bird_Vision,_front_left,_11-07-2026.jpg" },
+    { title: "Wikimedia Commons: 2022-2024 BlueBird Vision.jpg", url: "https://commons.wikimedia.org/wiki/File:2022-2024_BlueBird_Vision.jpg" },
   ],
   "proc-vehicle-bn-islander": [
     { title: "Wikipedia: Britten-Norman BN-2 Islander", url: "https://en.wikipedia.org/wiki/Britten-Norman_BN-2_Islander" },
@@ -648,6 +651,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-gm-scenicruiser": [
     { title: "Wikipedia: PD-4501 Scenicruiser", url: "https://en.wikipedia.org/wiki/PD-4501_Scenicruiser" },
     { title: "Wikimedia Commons: Postcard Greyhound Scenicruiser (6186606307).jpg", url: "https://commons.wikimedia.org/wiki/File:Postcard_Greyhound_Scenicruiser_(6186606307).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 019 (10383698196).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_019_(10383698196).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 021 (10383683496).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_021_(10383683496).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 024 (10383621984).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_024_(10383621984).jpg" },
+    { title: "Wikimedia Commons: 1954 GM Scenicruiser (10383602123).jpg", url: "https://commons.wikimedia.org/wiki/File:1954_GM_Scenicruiser_(10383602123).jpg" },
+    { title: "Wikimedia Commons: 1954 GM Scenicruiser (10383455766).jpg", url: "https://commons.wikimedia.org/wiki/File:1954_GM_Scenicruiser_(10383455766).jpg" },
+    { title: "Wikimedia Commons: London Bus Museum Transportfest 2013 022 (10383676926).jpg", url: "https://commons.wikimedia.org/wiki/File:London_Bus_Museum_Transportfest_2013_022_(10383676926).jpg" },
   ],
   "proc-vehicle-gmunden-vario": [
     { title: "Wikimedia Commons: Gmunden Schloss Weyer Haltestelle.jpg", url: "https://commons.wikimedia.org/wiki/File:Gmunden_Schloss_Weyer_Haltestelle.jpg" },

@@ -1,7 +1,7 @@
 # Refined world buses
 
 **Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, wheel covers, service flaps), the triangle counts, and the tests.
-**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/neoplanSkyliner.ts`, `generator/worldBusRto.ts`, `generator/bristolLodekka.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `DoorStyle.lower`, `DoorStyle.bands`, `platformAlcove`), `test/busFace.test.ts`, `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
+**Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/neoplanSkyliner.ts`, `generator/worldBusRto.ts`, `generator/bristolLodekka.ts`, `generator/blueBirdVision.ts`, `generator/gmScenicruiser.ts`, `generator/usBusParts.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `DoorStyle.lower`, `DoorStyle.bands`, `platformAlcove`), `test/busFace.test.ts`, `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
 **See also** - [world-buses.md](world-buses.md) (the kit), [world-buses-2.md](world-buses-2.md), [buses.md](buses.md) (the detail layer of the confirmed buses: `busDetail.ts`, the end kit in `busKit.ts`), [doors.md](doors.md), [interiors.md](interiors.md), [animation.md](animation.md#rolling-wheels), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md)
 
 ## What `detail` turns on
@@ -60,8 +60,8 @@ with two; [buses.md](buses.md)).
 | `veh-ikarus-280` | 4,498 | 13,722 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-skoda-15tr` | 4,520 | 14,186 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-van-hool-exquicity` | 4,346 | 10,470 | the roof fairings ramped at their ends, a light strip across the nose, the chin spoiler, the rear wheels behind covers, the nose's plan rounded wide (0.95 m along the side, 0.55 m across), the driver's door and window on the left |
-| `veh-blue-bird-vision` | 2,938 | 8,646 | solid black front wings and an apron, the eight-way warning lamps (amber, red) and the SCHOOL BUS sign on both caps (the windscreen lowered under the front one), the stop arm folded on the left, the crossing arm on the bumper, cross-view mirrors on stalks, the rear emergency door, the district's name, clearance lamps, hatches |
-| `veh-gm-scenicruiser` | 3,686 | 9,190 | the fluted aluminium sides (chrome strips cut round the arches and the door), the windscreen's pillar, clearance lamps front and rear, a hatch |
+| `veh-blue-bird-vision` | 2,938 | 8,738 | a hood, ends and windows of its own ([recognisable-buses.md](recognisable-buses.md)) |
+| `veh-gm-scenicruiser` | 3,686 | 9,997 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
 | `veh-skoda-706-rto` | 3,520 | 9,958 | curved ends of its own (`worldBusRto.ts`, below), rounded side windows with vents, chrome mouldings, pale arch lips, side indicators, the roof rack between two long hatches |
 | `veh-curitiba-biarticulado` | 5,797 | 13,240 | the boarding flaps folded under the doors' high sills (the tube stations), three air-conditioning units, hatches, gutters, the name on the nose |
 | `veh-ikarus-260` | 3,118 | 9,948 | a body of its own ([recognisable-buses.md](recognisable-buses.md)) |
