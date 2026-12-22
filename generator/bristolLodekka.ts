@@ -33,7 +33,7 @@ export const LODEKKA = {
 // outlines
 
 /** A convex polygon moved `d` outward along its edges' normals. */
-function grown(pts: readonly Pt[], d: number): Pt[] {
+export function grown(pts: readonly Pt[], d: number): Pt[] {
   const n = pts.length;
   const turn = Math.sign(pts.reduce((s, [x, y], i) => s + x * pts[(i + 1) % n]![1] - pts[(i + 1) % n]![0] * y, 0));
   const edge = (i: number): [number, number, number] => {
@@ -51,7 +51,7 @@ function grown(pts: readonly Pt[], d: number): Pt[] {
 }
 
 /** A convex polygon with its corners rounded by about `r`, `k` pieces a corner. */
-function rounded(pts: readonly Pt[], r: number, k = 3): Pt[] {
+export function rounded(pts: readonly Pt[], r: number, k = 3): Pt[] {
   const n = pts.length;
   return pts.flatMap((p, i) => {
     const [a, b] = [pts[(i + n - 1) % n]!, pts[(i + 1) % n]!];
@@ -70,7 +70,7 @@ function rounded(pts: readonly Pt[], r: number, k = 3): Pt[] {
 }
 
 /** A one-sided flat polygon (convex, a fan) facing `n`. */
-function flat(m: MeshBuilder, mat: string, pts: readonly Vec3[], n: Vec3): void {
+export function flat(m: MeshBuilder, mat: string, pts: readonly Vec3[], n: Vec3): void {
   const tris: Vec3[] = [];
   for (let i = 1; i + 1 < pts.length; i++) tris.push(pts[0]!, pts[i]!, pts[i + 1]!);
   m.facets(mat, tris, n);
@@ -114,7 +114,7 @@ function skinOf(n: CabNose): { us: number[]; at: (u: number, y: number, out: num
  * triangles. Paint cut into the skin itself (masks, panes) would refine every row of the face; the round windows
  * here are too many for that.
  */
-function laid(m: MeshBuilder, n: CabNose, mat: string, pts: readonly Pt[], proud: number, edge = false): void {
+export function laid(m: MeshBuilder, n: CabNose, mat: string, pts: readonly Pt[], proud: number, edge = false): void {
   const { us, at } = skinOf(n);
   const rows = n.s.rows;
   const poly = pts.map(([lat, y]): Pt => [n.uAt(lat, y), y]);
@@ -137,7 +137,7 @@ function laid(m: MeshBuilder, n: CabNose, mat: string, pts: readonly Pt[], proud
 }
 
 /** The walls of an outline standing off a surface, down past its skin: `at(point, out)` the point `out` off it. */
-function walls(m: MeshBuilder, mat: string, pts: readonly Pt[], proud: number, at: (p: Pt, out: number) => Vec3): void {
+export function walls(m: MeshBuilder, mat: string, pts: readonly Pt[], proud: number, at: (p: Pt, out: number) => Vec3): void {
   const mid: Pt = [pts.reduce((t, p) => t + p[0], 0) / pts.length, pts.reduce((t, p) => t + p[1], 0) / pts.length];
   const c = at(mid, 0);
   pts.forEach((p, i) => {
@@ -148,22 +148,22 @@ function walls(m: MeshBuilder, mat: string, pts: readonly Pt[], proud: number, a
   });
 }
 
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
+export const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
 
 /** A round-cornered pane in its rim on a face. */
-function framed(m: MeshBuilder, n: CabNose, pts: readonly Pt[], r: number, mat = "glass", rim = 0.03, rimMat = "trim"): void {
+export function framed(m: MeshBuilder, n: CabNose, pts: readonly Pt[], r: number, mat = "glass", rim = 0.03, rimMat = "trim"): void {
   laid(m, n, rimMat, rounded(grown(pts, rim), r + rim * 0.6), 0.004, true);
   laid(m, n, mat, rounded(pts, r), 0.008, true);
 }
 
 /** Lettering on a face, about `lat`: thin strokes standing off the blind, closed behind so that none shows its inside from the side. */
-function lettered(m: MeshBuilder, n: CabNose, text: string, lat: number, y: number, h: number): void {
+export function lettered(m: MeshBuilder, n: CabNose, text: string, lat: number, y: number, h: number, mat = "blind"): void {
   const [w, gap] = [h * 0.58, h * 0.18];
   const { at } = skinOf(n);
   const pts = strokeText(text, lat - strokeWidth(text, w, gap) / 2, y, h, w, gap).map(([l, q]) => at(n.uAt(l, q), q, 0.013));
   const nn = n.normal(n.uAt(lat, y + h / 2), y + h / 2);
-  m.facets("blind", pts, nn);
-  m.facets("blind", pts, [-nn[0], -nn[1], -nn[2]]);
+  m.facets(mat, pts, nn);
+  m.facets(mat, pts, [-nn[0], -nn[1], -nn[2]]);
 }
 
 // ---------------------------------------------------------------------------
@@ -232,8 +232,8 @@ const BONNET: BusFace = {
 };
 
 const about = (lat: number, y: number, r: number): Pt[] => disc(r, r, 10).map(([a, b]): Pt => [lat + a, y + b]);
-const disc = (rx: number, ry: number, k: number): Pt[] => Array.from({ length: k }, (_, i): Pt => [rx * Math.cos((2 * Math.PI * i) / k), ry * Math.sin((2 * Math.PI * i) / k)]);
-const rect = (w: number, h: number): Pt[] => [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
+export const disc = (rx: number, ry: number, k: number): Pt[] => Array.from({ length: k }, (_, i): Pt => [rx * Math.cos((2 * Math.PI * i) / k), ry * Math.sin((2 * Math.PI * i) / k)]);
+export const rect = (w: number, h: number): Pt[] => [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
 
 function bonnetFittings(m: MeshBuilder, n: CabNose): void {
   // the tall grille: a broad silver frame, upright bars over the dark
@@ -390,7 +390,7 @@ function platform(m: MeshBuilder, n: CabNose): void {
 // the fittings
 
 /** A shaped, round-cornered side window on side `s`: its corners [u, y] within one piece of the section, in a rim 3 cm wide, a sliding vent's rail at height `vent`. */
-function shapedPane(c: CityCtx, s: number, pts: readonly Pt[], r: number, vent = 0): void {
+export function shapedPane(c: CityCtx, s: number, pts: readonly Pt[], r: number, vent = 0): void {
   const us = pts.map(([u]) => c.x(u));
   const ys = pts.map(([, y]) => y);
   const [x0, x1] = [Math.min(...us), Math.max(...us)];

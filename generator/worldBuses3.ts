@@ -13,6 +13,7 @@ import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign 
 import * as refined from "./worldBusRefined.ts";
 import { worldBus, worldBusLod, type Band, type Bonnet, type WorldBusSpec } from "./worldBusKit.ts";
 import { RTO_EAVE, RTO_FRONT, RTO_PAINT, RTO_REAR } from "./worldBusRto.ts";
+import { TATRA_500, TATRA_500_FACES, tatra500Extras } from "./tatra500.ts";
 import { doubleDeck, highFloor, lowFloor, runs, worldBusDesign, g, type Base, type WorldBus } from "./worldBuses.ts";
 import { liveryParam } from "./worldBuses2.ts";
 
@@ -530,20 +531,22 @@ export function sprinterSpec(p?: ParamValues): WorldBusSpec {
 }
 
 export function tatra500Spec(): WorldBusSpec {
+  const T = TATRA_500;
   const s = coachLike({
     length: 10.0, width: 2.5, height: 2.9,
-    axles: [{ at: 2.1 }, { at: 7.0, drive: true }],
-    doors: [[0.7, 1.45], [7.6, 8.5]],
-    // red and cream, the streamlined rear-engined body
-    livery: { body: "#efe6c8", skirt: "#b3202a", band: "#15181c" },
-    paint: [[-1, 11, 0.35, 1.3, "skirt"]],
-    rake: 0.6,
+    axles: [{ at: T.axles[0] }, { at: T.axles[1], drive: true, dual: false }, { at: T.axles[2], drive: true, dual: false }],
+    doors: [[T.door[0], T.door[1]]],
+    // the CSAD's olive grey and ivory with the orange band
+    livery: { body: "#969177", bumper: "#969177", cream: "#efe6d0", orange: "#fb6422", orangeDark: "#c9420f", band: "#15181c", trim: "#1c1e20", seam: "#6d6953", rim: "#a19c80", hub: "#2c2f33", mesh: "#77776f", blue: "#1f3f9c", red: "#cf1f26", fog: "#f0cc1c", marker: "#969177" },
+    paint: [[-1, 11, T.edge, 3, "cream"]],
   });
   return {
-    ...s, kind: "city", belt: 1.35, pane: { glass: [1.45, s.eave - 0.1], surround: [1.41, s.eave - 0.06], inset: 0.05 },
-    front: { from: 1.1, rake: 0.6, chamfer: [0.6, 0.4] }, rear: { from: 1.4, rake: 0.8, chamfer: [0.5, 0.35] },
-    screen: { ...s.screen, y0: 1.4 }, grille: undefined, back: { lamps: 0.62, grille: [0.8, 1.3] },
-    detail: true, extras: refined.tatra500,
+    ...s, kind: "city", floor: 0.4, belt: 1.75, eave: T.eave, tumble: 0.07, roofEdge: 0.65,
+    front: { from: 1.7, rake: 0.25, chamfer: [0.5, 0.55] }, rear: { from: 1.6, rake: 0.42, chamfer: [0.36, 0.45] },
+    windows: [],
+    door: { bottom: 0.44, top: 2.48, leafMat: "body", surround: "black", panes: [[1.77, 2.42]], leaves: 2 },
+    screen: { y0: 1.79, y1: 2.54, half: 1.12 }, grille: undefined, back: { window: [2.26, 2.6, 0.8], lamps: 0.62 },
+    faces: TATRA_500_FACES, displays: false, mirrors: "none", detail: true, extras: tatra500Extras,
   };
 }
 

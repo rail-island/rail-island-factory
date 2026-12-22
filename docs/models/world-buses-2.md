@@ -26,7 +26,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-mb-o302` | Mercedes-Benz O 302 | coach | 11 x 2.5 x 3.1 | 2.4 / 8.35 | 1 | 1965 / 50 | 2,652 |
 | `veh-man-sl200` | MAN SL 200 | city | 11.05 x 2.5 x 2.95 | 2.6 / 8.2 | 3 | 1973 / 100 | 3,154 |
 | `veh-neoplan-cityliner` | Neoplan Cityliner | coach | 12 x 2.5 x 3.55 | 2.65 / 8.65 | 2 | 1971 / 49 | 2,672 |
-| `veh-bussing-d2u` | Bussing D2U | double | 9.8 x 2.5 x 4.25 | 2.2 / 7.4 | 2 | 1951 / 100 | 7,350 |
+| `veh-bussing-d2u` | Bussing D2U | double | 9.8 x 2.5 x 4.25 | 1.82 / 6.47 | 2 | 1951 / 100 | 9,880 |
 | `veh-cobus-3000` | Cobus 3000 | city | 13.97 x 3 x 3 | 3.2 / 10.5 | 4 | 1999 / 110 | 3,128 |
 | `veh-volvo-9700` | Volvo 9700 | coach | 12.3 x 2.55 x 3.55 | 2.75 / 8.95 | 2 | 2001 / 55 | 2,672 |
 | `veh-van-hool-a330` | Van Hool A330 | city | 11.97 x 2.5 x 3.05 | 2.65 / 8.55 | 3 | 1995 / 100 | 2,968 |
@@ -76,7 +76,7 @@ Third batch, `worldBuses3.ts`:
 | `veh-matatu` | Matatu | minibus | 5.38 x 1.88 x 2.29 | 0.85 / 3.96 | 1 | 2000 / 14 | 2,712 |
 | `veh-danfo` | Lagos Danfo | minibus | 4.57 x 1.84 x 1.95 | 0.85 / 3.31 | 1 | 1990 / 14 | 2,650 |
 | `veh-mb-sprinter-minibus` | Mercedes-Benz Sprinter Minibus | minibus | 7 x 1.99 x 2.77 | 0.95 / 5.28 | 1 | 2006 / 20 | 2,334 |
-| `veh-tatra-500-hb` | Tatra 500 HB | city | 10 x 2.5 x 2.9 | 2.1 / 7 | 2 | 1953 / 45 | 7,476 |
+| `veh-tatra-500-hb` | Tatra 500 HB | city | 10 x 2.5 x 2.9 | 2.71 / 6.47 / 7.72 | 1 | 1953 / 45 | 9,898 |
 | `veh-otokar-kent` | Otokar Kent | city | 12 x 2.55 x 3.15 | 2.75 / 8.65 | 3 | 2008 / 100 | 2,944 |
 | `veh-buenos-aires-colectivo` | Buenos Aires Colectivo | city | 10.5 x 2.5 x 3 | 2.2 / 7.4 | 2 | 1990 / 60 | 3,088 |
 
@@ -331,8 +331,7 @@ trolleybuses the resistor one; the rest keep the derived bus diesel.
   (approx. in `SOURCES.md`).
 - **References from a sister type** where Commons has no free photograph of the type itself;
   each `SOURCES.md` row says what the photograph informs: the Saturn's round bonnet on a
-  Magirus-Deutz fire engine, a Buessing one-and-a-half decker for the D2U, the Irizar range for
-  the i8, the Paradiso G8 for the 1800 DD, the Yutong E10 for the E12, Tata Marcopolo and BEST
+  Magirus-Deutz fire engine, the Irizar range for the i8, the Paradiso G8 for the 1800 DD, the Yutong E10 for the E12, Tata Marcopolo and BEST
   buses for the Starbus, Ashok Leyland city buses of Chennai and Hyderabad for the Viking,
   DesignLine buses for the Olymbus, and Havana city buses for the camello (drawn from published
   descriptions). Several folders hold one photograph only.

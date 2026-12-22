@@ -1,6 +1,6 @@
 # Refined world buses
 
-**Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, roof racks, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
+**Covers** - the twenty world buses refined to the confirmed buses' level of detail (two batches of ten): what `WorldBusSpec.detail` turns on, the kit's detailed ends (`EndFinish`), each design's own fittings (`extras`) and the shared toolkit (staircases, open platforms, trolley gear, wheel covers, service flaps), the triangle counts, and the tests.
 **Code** - `generator/worldBusDetail.ts`, `generator/worldBusRefined.ts`, `generator/neoplanSkyliner.ts`, `generator/worldBusRto.ts`, `generator/bristolLodekka.ts`, `generator/worldBusKit.ts` (`detail`, `finish`, `extras`), `generator/worldBuses.ts`, `generator/worldBuses2.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/busAssembly.ts` (`DoorStyle.open`, `DoorStyle.lower`, `DoorStyle.bands`, `platformAlcove`), `test/busFace.test.ts`, `test/rolling.test.ts`, `test/worldBuses2.test.ts`, `test/doorsSuite.ts`
 **See also** - [world-buses.md](world-buses.md) (the kit), [world-buses-2.md](world-buses-2.md), [buses.md](buses.md) (the detail layer of the confirmed buses: `busDetail.ts`, the end kit in `busKit.ts`), [doors.md](doors.md), [interiors.md](interiors.md), [animation.md](animation.md#rolling-wheels), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md)
 
@@ -40,7 +40,6 @@ strips cut round the arches and doors, names read from afar, flat outlines on a 
   fixed alcove (floor, back wall, ends, ceiling) in place of the cabin, since no door clip
   can reveal one ([doors.md](doors.md), [interiors.md](interiors.md));
 - `rearRouteBox`, `noseName` (with the dark band the head lamps sit in);
-- `roofRack` - two rails on posts and a ladder up the tail;
 - `trolleyGear` - a trolleybus's converter box with grilles, the two rope retrievers' reels
   and the hooks the lowered poles rest in. The ropes themselves are not drawn: the poles'
   `trolleypole` clip moves rigid pieces only (liftable.ts), and a rope from a fixed reel to
@@ -77,8 +76,8 @@ with two; [buses.md](buses.md)).
 | `veh-karosa-sm11` | 3,000 | 7,184 | the dark lamp band and the name, three hatches, gutters, the engine's grille behind the rear axle, service flaps |
 | `veh-liaz-677` | 2,908 | 7,552 | the glazed roof edge (skylights over every window, both sides), a chrome bar across the nose, hatches, the engine's louvres, service flaps; the rear door moved 10 cm back, clear of the rear arch's trim |
 | `veh-bristol-lodekka` | 3,030 | 9,908 | a body of its own (below) |
-| `veh-bussing-d2u` | 3,246 | 7,350 | the staircase window behind the driver, the engine's louvres, the rear route box, hatches, gutters |
-| `veh-tatra-500-hb` | 2,736 | 7,476 | chrome strips at the skirt, the rear engine's air intakes both sides, the roof rack and ladder, chrome bars across the nose, a hatch, service flaps |
+| `veh-bussing-d2u` | 3,246 | 9,880 | a body of its own (`bussingD2u.ts`; [recognisable-buses.md](recognisable-buses.md)) |
+| `veh-tatra-500-hb` | 2,736 | 9,898 | a body of its own, on three axles (`tatra500.ts`; [recognisable-buses.md](recognisable-buses.md)) |
 
 ### The Skoda 706 RTO
 

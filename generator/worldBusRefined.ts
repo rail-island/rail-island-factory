@@ -10,7 +10,7 @@
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { endBadge, endBar, endLamp, endLettering, endPoint, endShape, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
+import { endBadge, endBar, endLamp, endLettering, endShape, endSlab, gridSlab, sidePoint, sideSlab, type BusFrame } from "./busKit.ts";
 import { roofBox, type CityCtx } from "./cityBuses.ts";
 import { block } from "./vehicleParts.ts";
 import type { WorldBusSpec } from "./worldBusKit.ts";
@@ -152,36 +152,6 @@ function noseName(c: CityCtx, s: WorldBusSpec, y: number, band = false): void {
     const m = c.m();
     endLettering(m, c.frame, 1, -0.3, 0.3, y, 0.05, 0.02);
     if (band) endSlab(m, "frame", c.frame, 1, -c.hw + 0.06, c.hw - 0.06, s.lamps.y0 - 0.06, s.lamps.y1 + 0.06, 0.004);
-  });
-}
-
-/**
- * A roof rack over u0..u1: two rails on posts and cross bars at its ends, and
- * (`ladder`) the ladder up the tail's right beside the rear window.
- */
-function roofRack(c: CityCtx, s: WorldBusSpec, u0: number, u1: number, ladder: boolean): void {
-  const [x0, x1] = [c.x(u1), c.x(u0)];
-  const yr = s.height + 0.16;
-  const zr = Math.min(0.88, c.hw - 0.37);
-  c.d.roofItem(x0, x1, -zr - 0.04, zr + 0.04, s.height - 0.1, yr + 0.02, "frame");
-  c.d.fit("roof rack", (x0 + x1) / 2, () => {
-    const m = c.m();
-    for (const z of [-zr, zr]) {
-      m.rod("frame", [x0, yr, z], [x1, yr, z], 0.018, 6);
-      for (let i = 0; i <= 5; i++) {
-        const x = x0 + ((x1 - x0) * i) / 5;
-        m.rod("frame", [x, s.height - 0.1, z * 0.95], [x, yr, z], 0.015, 6);
-      }
-    }
-    for (const x of [x0, x1]) m.rod("frame", [x, yr, -zr], [x, yr, zr], 0.018, 6);
-  });
-  if (ladder) c.d.fit("ladder", c.tail, () => {
-    const m = c.m();
-    const at = (z: number, y: number): Vec3 => endPoint(c.frame, -1, z, y, 0.05);
-    const [ya, yb] = [1.0, s.eave - 0.02];
-    const [za, zb] = [c.hw - 0.27, c.hw - 0.09];
-    for (const z of [za, zb]) m.rod("frame", at(z, ya), at(z, yb), 0.015, 6);
-    for (let y = ya + 0.15; y < yb - 0.05; y += 0.25) m.rod("frame", at(za, y), at(zb, y), 0.012, 6);
   });
 }
 
@@ -1072,35 +1042,6 @@ export const liaz677: Extras = (c, s) => {
   c.d.fit("nose bar", c.nose, () => endSlab(c.m(), "chrome", c.frame, 1, -c.hw + 0.62, c.hw - 0.62, s.lamps.y0 - 0.02, s.lamps.y0 + 0.015, 0.02));
   hatches(c, s, [3.0, 7.0], "white");
   louvres(c, -1, 8.6, 9.9, 0.48, 0.78);
-  serviceFlaps(c, s);
-};
-
-/** Bussing D2U: the staircase window behind the driver, the engine's louvres at the rear left, the rear route box, hatches and gutters. */
-export const d2u: Extras = (c, s) => {
-  staircase(c, s, -1, 1.4, 2.6, 0.9);
-  louvres(c, -1, 8.4, 9.4, 0.5, 0.95);
-  rearRouteBox(c, 2.22, 2.48);
-  hatches(c, s, [3.0, 6.8]);
-  gutters(c, s, s.eave - 0.08);
-};
-
-/**
- * Tatra 500 HB: chrome strips along the skirt's top and under the windows, the rear
- * engine's air intakes on both sides, the long-distance bus's roof rack and ladder, a hatch,
- * the chrome bars across the nose, the service flaps.
- */
-export const tatra500: Extras = (c, s) => {
-  for (const sd of [-1, 1]) {
-    sideStrip(c, s, sd, 0.5, s.length - 0.6, 1.29, 1.32, "chrome", 0.014);
-    louvres(c, sd, 8.7, 9.6, 0.55, 1.05);
-  }
-  roofRack(c, s, 2.0, 8.8, true);
-  hatches(c, s, [1.3]);
-  // the chrome bars swept across the nose between the lamps, and the badge over them
-  c.d.fit("nose chrome", c.nose, () => {
-    const m = c.m();
-    for (let i = 0; i < 3; i++) endSlab(m, "chrome", c.frame, 1, -0.62 + i * 0.06, 0.62 - i * 0.06, 0.56 + i * 0.09, 0.585 + i * 0.09, 0.024);
-  });
   serviceFlaps(c, s);
 };
 

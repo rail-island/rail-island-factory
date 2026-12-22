@@ -9,6 +9,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
 import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
+import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
@@ -137,14 +138,21 @@ export function cityliner1Spec(): WorldBusSpec {
 export function d2uSpec(): WorldBusSpec {
   const s = doubleDeck({
     length: 9.8, width: 2.5, height: 4.25,
-    axles: [{ at: 2.2 }, { at: 7.4, drive: true }],
-    doors: [[0.3, 1.4], [7.8, 8.9]],
-    // BVG Berlin's yellow, cream round the windows
-    livery: { body: "#f2c500", band: "#15181c", cream: "#efe6c8" },
-    paint: [[-1, 11, 0.3, 0.6, "band"], [-1, 9.55, 1.01, 2.16, "band"], [-1, 11, 2.17, 2.5, "cream"], [-1, 9.55, 2.51, 4.11, "band"]],
-    rake: 0.1,
+    axles: [{ at: D2U.axles[0] }, { at: D2U.axles[1], drive: true }],
+    doors: D2U.doors.map(([a, b]) => [a, b]),
+    // the BVG's ivory beige, all over; the kit's side markers painted out
+    livery: { body: "#e2c684", bumper: "#dcbf7c", band: "#15181c", trim: "#1c1e20", seam: "#b89d62", rim: "#8d7d62", marker: "#e2c684" },
+    paint: [],
   });
-  return { ...s, lamps: { kind: "round", y0: 0.7, y1: 0.9 }, detail: true, extras: refined.d2u };
+  return {
+    ...s, floor: 0.42, belt: D2U.crease, eave: D2U.eave, tumble: 0.06, roofEdge: 0.35,
+    front: { from: 2.43, rake: 0.28, chamfer: [0.24, 0.3] }, rear: { from: 2.83, rake: 0.18, chamfer: [0.3, 0.32] },
+    windows: [], upper: { ...s.upper!, windows: [] },
+    door: { ...s.door, bottom: 0.45, top: 2.48, leafMat: "body", surround: "black" },
+    screen: { y0: 1.76, y1: 2.34, half: 1.14, upper: [3.57, 3.98] },
+    back: { window: [3.58, 3.99, 0.86], lamps: 0.62 },
+    faces: D2U_FACES, displays: false, mirrors: "none", detail: true, extras: d2uExtras,
+  };
 }
 
 export const COBUS_PARAMS = liveryParam(["cobus", "Cobus"], ["fraport", "Fraport"]);

@@ -10,8 +10,11 @@ Downloaded from Wikimedia Commons as standard thumbnails, at most 1280 px on the
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-bssing-anderthalbdecker-von-1965-braunschweig-2015-brunswyk.jpg` | Büssing-Anderthalbdecker von 1965 Braunschweig 2015 (Brunswyk).jpg | https://commons.wikimedia.org/wiki/File:B%C3%BCssing-Anderthalbdecker_von_1965_Braunschweig_2015_(Brunswyk).jpg | de:Benutzer:Brunswyk | CC BY-SA 3.0 de | a Buessing bus of the period (a one-and-a-half decker): the maker's body style, glazing and colours; no free photograph of a D2U was found |
+| `photo-bussing-d2u-64-1629-001.jpg` | Büssing D2U 64 1629 001.jpg | https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_001.jpg | Sebastian Wallroth | Public domain | the front and the left side: the visor over the windscreen, chrome bars, bumper, blinds, driver's window, the BVG beige |
+| `photo-bussing-d2u-64-1629-002.jpg` | Büssing D2U 64 1629 002.jpg | https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_002.jpg | Sebastian Wallroth | Public domain | the tail and the right side: both decks' rear windows, the route box, lamps, the three-leaf door behind the axle, window pitch |
+| `photo-bussing-d2u-64-1629-003.jpg` | Büssing D2U 64 1629 003.jpg | https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_64_1629_003.jpg | Sebastian Wallroth | Public domain | the tail and the left side: rear windows, mouldings, lamps, the number plate |
+| `photo-bussing-d2u-dinklage.jpg` | Büssing D2U Dinklage.jpg | https://commons.wikimedia.org/wiki/File:B%C3%BCssing_D2U_Dinklage.jpg | Corradox | CC BY 4.0 | the nose and the front door close up (a repainted cafe bus): the grille's bars and shield, bumper rails, door leaves, the crease under the upper windows |
 
 ## Published figures
 
-- Bussing D2U: in service from 1951; 9.8 m long, 2.5 m wide, 4.25 m high; 2 axles, at 2.2, 7.4 m from the nose (approx., read off the photographs where not published); 2 doors on the modelled side; about 100 passengers (approx.); 10 t empty, 110 kW, 60 km/h (approx.). Source: Wikipedia "Büssing D2U" and the photographs.
+- Bussing D2U: in service from 1951; 9.8 m long, 2.5 m wide, 4.25 m high; 2 axles, at 1.82, 6.47 m from the nose (approx., from projective fits over the equal upper windows of photographs 001 and 002); 2 doors on the modelled side, the rear one behind the rear axle; about 100 passengers (approx.); 10 t empty, 110 kW, 60 km/h (approx.). Source: Wikipedia "Büssing D2U" and the photographs.
