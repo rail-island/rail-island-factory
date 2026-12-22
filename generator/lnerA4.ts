@@ -683,7 +683,7 @@ function cabFittings(t: Steam, l: A4Livery): void {
     }
     for (const s of [-1, 1]) {
       t.sideBox("black", s, 12.55, 13.05, 3.72, 3.84, 0.42, 0.74);
-      m.rod("roof", [t.X(CAB0), EAVE_Y, s * (CAB_HALF + 0.012)], [t.X(CAB1 + 0.2), EAVE_Y - 0.01, s * (CAB_HALF - 0.005)], 0.018, 5);
+      m.rod("roof", [t.X(CAB0), EAVE_Y, s * (CAB_HALF + 0.012)], [t.X(CAB1 + 0.2), EAVE_Y - 0.01, s * (CAB_HALF - 0.005)], 0.018, 6);
     }
   });
   m.scope("footplate", () => {

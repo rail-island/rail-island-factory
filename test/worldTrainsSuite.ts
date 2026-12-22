@@ -34,6 +34,8 @@ const COVERED = new Set([
   "proc-vehicle-sncf-cc6500", "proc-vehicle-sncf-bb22200", "proc-vehicle-sncf-bb27000", "proc-vehicle-sncf-bb67400", "proc-vehicle-sncf-cc72000",
   "proc-vehicle-br-class-55", "proc-vehicle-br-class-47", "proc-vehicle-cr-hxd1", "proc-vehicle-cr-hxd2", "proc-vehicle-ir-icf-coach", "proc-vehicle-ir-memu", "proc-vehicle-ns-plan-v",
   "proc-vehicle-cr-ss4",
+  // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck
+  "proc-vehicle-lner-a4",
   // the Renfe 354's cab door steps over its leading wheel
   "proc-vehicle-renfe-354",
   // a pilot ahead of the leading wheels
