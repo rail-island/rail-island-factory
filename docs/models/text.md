@@ -18,6 +18,7 @@ Every string the game shows from the factory, with its English where it is autho
 | `model.<id>.param.<name>`, `model.<id>.param.<name>.<value>` | its parameter and value titles |
 | `set.<set>.<id>`, `set.<set>.<id>.desc` | the set registry's type name and description |
 | `set.<set>.group.<id>`, `.desc` | a set group (a road family) |
+| `set.<set>.option.<id>`, `.desc` | a choice a type is composed of (a road's kind, width, surface, tram) |
 | `set.bridge.<type>.param.<name>`, `.<value>` | a bridge type's parameters (`TYPE_PARAMS` in `generator/sets/bridge.ts`) |
 | `set.cityWall.<type>.param.<name>`, `.<value>` | a city wall type's parameters (`TYPE_PARAMS` in `generator/sets/cityWall.ts`, [city-walls.md](city-walls.md)) |
 | `woods.<name>`, `woods.<name>.param...` | a woods type's label and parameters |

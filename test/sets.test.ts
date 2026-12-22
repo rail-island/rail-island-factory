@@ -9,12 +9,12 @@ import { setMeta } from "../generator/sets/setsExport.ts";
 /** Every id each set shipped with, in picker order: the game's lists when the registry was made. */
 const SHIPPED: Record<SetName, readonly string[]> = {
   blockType: ["village", "village_red", "comm_classic", "comm_large", "comm_small", "comm_low", "comm_oldtown", "comm_street", "comm_tenement", "skyscraper_a", "skyscraper_b", "industry", "tower", "historical", "landmark"],
-  busStop: ["shelter", "canopy", "cargo"],
+  busStop: ["shelter", "canopy", "historic", "walled", "cargo", "pole"],
   cityStyle: ["rural", "garden", "historic", "modern", "industrial"],
   cableCarStation: ["open_gantry", "alpine_chalet", "glass_modern", "concrete_drive"],
   port: ["wooden_jetty", "concrete_quay", "passenger_terminal", "river_jetty", "river_quay", "river_terminal"],
   airport: ["grass_field", "regional", "international"],
-  decoration: ["trees", "wall", "fence", "guardrail", "gallery"],
+  decoration: ["trees", "wall", "fence", "guardrail", "gallery", "street_lamp", "street_tree"],
   tunnelPortal: ["stone"],
   railType: ["wooden_sleepers", "concrete_sleepers", "concrete_sleepers_wire"],
   roadType: ["narrow_asphalt", "narrow_paved", "wide_asphalt", "wide_paved", "narrow_asphalt_tram", "wide_asphalt_tram", "narrow_paved_tram", "wide_paved_tram", "tram_single", "tram_double"],

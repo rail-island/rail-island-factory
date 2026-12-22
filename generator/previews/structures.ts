@@ -1,7 +1,7 @@
 // The site previews of the structure types whose world the game solves itself
 // (docs/models/previews.md): bus stops, cable-car stations, ports, airports, dams and
 // tunnel portals, one page per type. Each draws what its set module and props give a
-// type on a representative fixture: a stop on both kerbs of a short two-lane road, a
+// type on a representative fixture: a stop on both sidewalks of a short street, a
 // cable-car station on its levelled footprint, a port's quay with the props its grade is
 // furnished with, a whole airport on a layout the game's solver saved, a dam's wall
 // across a flat valley, a portal's masonry round a bore. The game's own layout of a
@@ -11,6 +11,7 @@ import { resolveParams, type ParamSpec, type ParamValues } from "../design.ts";
 import type { MeshBuilder } from "../meshBuilder.ts";
 import type { SurfaceId } from "../surfaces.ts";
 import * as busStop from "../sets/busStop.ts";
+import * as roadType from "../sets/roadType.ts";
 import * as cableCarStation from "../sets/cableCarStation.ts";
 import * as port from "../sets/port.ts";
 import * as airport from "../sets/airport.ts";
@@ -36,27 +37,38 @@ function props(s: Sketch, boxes: readonly PropBox[], x: number, z: number, yaw =
 
 // --- bus stops ---
 
-/** Half a two-lane road's width plus the kerb margin: where a stop's kerb stands. */
-const STOP_LATERAL = 4 + 1;
-const STOP_ROAD = 30;
+const STOP_ROAD = 24;
+/** What stands on each sidewalk: the fit the game picks there. */
+const STOP_FIT: Partial<Record<roadType.RoadSidewalk, busStop.StopFit>> = { wide: "full", normal: "slim", narrow: "pole" };
+export const BUS_STOP_PARAMS: ParamSpec[] = [
+  { name: "sidewalk", title: "Sidewalk", default: "wide", preview: true, values: [
+    { value: "narrow", title: "Narrow" }, { value: "normal", title: "Normal" }, { value: "wide", title: "Wide" },
+  ] },
+];
+const STOP_MATERIAL: Partial<Record<busStop.BusStopMaterial, string>> = { column: "steel", frame: "steel" };
 
-function busStopSketch(type: string, lod: boolean): Sketch {
+/** A stop on both sides of a two-lane street, on the street's own sidewalks. */
+function busStopSketch(values: ParamValues | undefined, type: string, lod: boolean): Sketch {
   const s = new Sketch();
-  s.box(s.mat("pavement", [60, 60, 64], "road-asphalt"), { cx: -4, cy: 0.2, cz: 0, sx: STOP_ROAD, sy: 0.4, sz: 2 * (STOP_LATERAL - 1) });
+  const sidewalk = resolveParams(BUS_STOP_PARAMS, values).sidewalk as roadType.RoadSidewalk, fit = STOP_FIT[sidewalk]!;
+  const road = roadType.crossSection({ kind: "street", width: "wide", sidewalk, surface: "asphalt", tram: false });
+  const outer = road.width / 2, inner = outer - road.shoulder.width, deck = 0.4, walk = deck + road.shoulder.rise, cx = -3.5;
+  s.box(s.mat("pavement", road.surface.color, "road-asphalt"), { cx, cy: deck / 2, cz: 0, sx: STOP_ROAD, sy: deck, sz: 2 * inner });
   for (const outward of [1, -1] as const) {
-    for (const b of busStop.buildSide(type, STOP_LATERAL).boxes) {
-      if (lod && b.detail !== false && b.material !== "pavement") continue;
-      // travel runs along +X on the +Z kerb, along -X on the -Z one; a sign faces along the road
-      const turned = b.axes === "sign";
-      s.box(s.mat(b.material, b.color, b.material === "pavement" ? "road-pavement" : undefined), {
-        cx: b.x * outward, cy: b.y + 0.4, cz: b.z * outward, sx: turned ? b.sz : b.sx, sy: b.sy, sz: turned ? b.sx : b.sz,
-      });
+    s.box(s.mat("kerb", road.shoulder.color, "road-pavement"), { cx, cy: walk / 2, cz: outward * (inner + outer) / 2, sx: STOP_ROAD, sy: walk, sz: outer - inner });
+    for (const b of busStop.buildSide(type, { fit, inner, outer, sign: "bus" }).boxes) {
+      if (lod && b.detail !== false) continue;
+      // travel runs along +X on the +Z kerb, along -X on the -Z one
+      const mat = s.mat(STOP_MATERIAL[b.material] ?? b.material, b.color);
+      const x = b.x * outward, y = b.y + walk, z = b.z * outward;
+      if (b.round && !lod) s.pole(mat, x, z, y - b.sy / 2, y + b.sy / 2, b.sx / 2, 10);
+      else s.box(mat, { cx: x, cy: y, cz: z, sx: b.sx, sy: b.sy, sz: b.sz, rotX: (b.roll ?? 0) * outward });
     }
   }
   return s;
 }
-export function busStopPreview(_values: ParamValues | undefined, type: string): MeshBuilder { return busStopSketch(type, false).build("stop"); }
-export function busStopPreviewLod(_values: ParamValues | undefined, type: string): MeshBuilder { return busStopSketch(type, true).build("stop"); }
+export function busStopPreview(values: ParamValues | undefined, type: string): MeshBuilder { return busStopSketch(values, type, false).build("stop"); }
+export function busStopPreviewLod(values: ParamValues | undefined, type: string): MeshBuilder { return busStopSketch(values, type, true).build("stop"); }
 
 // --- cable-car stations ---
 

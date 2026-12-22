@@ -32,7 +32,7 @@ cable-car pylon draw no set type and show no id.
 | Category (first chip) | Second chip | Pages |
 |---|---|---|
 | Structures | the set: bridges, bus stops, railway stations, rail platforms (a `rails` parameter: one or two), bus and truck stations, cable car stations (a `platform` parameter: rectangular or curved), ports, airports, dams, tunnel portals, city walls (a `crossing` preview parameter: the road or railway its gate serves; [city-walls.md](city-walls.md)) | one per type of the set, and the **Cable Car Line** (`proc-preview-cablecar-line`, with the cable car stations, bound to no type) |
-| Rails and roads | rail types, road types, line decorations | one per type |
+| Rails and roads | rail types, road types, road kinds (`road-kind-*`: street, boulevard, pedestrian zone, dirt track, with their width, surface and tram as parameters), line decorations | one per type or kind |
 | City blocks | the block's district (residential, commercial, industrial, historic, high-rise) | one per block type |
 | Props | - | the cable-car pylon and each catenary style's support, beside the fixed props |
 | Textures | - | one per photo set of the library |

@@ -136,7 +136,7 @@ function lanes(s: Sketch, f: Fixture): Array<{ z: number; top: number }> {
   const carriage = t.width - 2 * t.shoulder.width, top = deckTop + 0.2;
   s.box(s.mat("pavement", t.surface.color, "road-asphalt"), { cx: 0, cy: deckTop + 0.1, cz: f.deck.shift, sx: f.length, sy: 0.2, sz: carriage });
   for (const side of [-1, 1]) {
-    s.box(s.mat("kerb", t.shoulder.color, "road-pavement"), { cx: 0, cy: deckTop + 0.175, cz: f.deck.shift + side * (carriage + t.shoulder.width) / 2, sx: f.length, sy: 0.35, sz: t.shoulder.width });
+    s.box(s.mat("kerb", t.shoulder.color, "road-asphalt"), { cx: 0, cy: deckTop + 0.175, cz: f.deck.shift + side * (carriage + t.shoulder.width) / 2, sx: f.length, sy: 0.35, sz: t.shoulder.width });
   }
   if (t.centerLine) {
     const line = s.mat("paint", t.centerLine.color);
