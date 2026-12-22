@@ -39,7 +39,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `csd-bdmtee` | CSD Bdmtee | train RAIL | 1970 | 48 PASS | 42 / 11 | 1 | - |
 | `csd-be31` | CSD Be31 | train RAIL | 1931* | 72 PASS | 42 / 14 | 1 | - |
 | `csd-bi20` | CSD Bi20 | train RAIL | 1920* | 50 PASS | 35 / 11 | 1 | - |
-| `csd-dsk` | CSD Dsk | train RAIL | 1930* | 20 MAIL | 25 / 8 | 1 | - |
+| `csd-dsk` | CSD Dsk | train RAIL | 1948 | 20 MAIL | 25 / 8 | 1 | - |
 | `bmo-double-deck-coach` | Bmo Double-Deck Coach | train RAIL | 1976 | 126 PASS | 64 / 21 | 3 | - |
 | `cd-green-white-coach` | CD Green-White Coach | train RAIL | 1995 | 80 PASS | 51 / 15 | 7 | - |
 | `nas-flat-wagon` | Nas Flat Wagon | train RAIL | 1975* | 50 WOOD | 39 / 11 | 1 | - |
