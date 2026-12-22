@@ -1,7 +1,7 @@
 # World buses 2
 
 **Covers** - the buses from around the world of the later batches, 75 of the list's 100 (European city buses, coaches and double-deckers; bonneted buses, school buses, minibuses and van-based buses; BRT and double-articulated buses; Asian, African, Latin American and Oceanian types; the Havana camello): the kit's additions (the bonnet, the half cab, the raised deck, the minibus shape, three bodies), the camello's tractor and semi-trailer, parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/worldBuses2.ts`, `generator/irisbusCitelis.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/worldBusKit.ts` (`Bonnet`, `Deck`, `bonnet`, `deck`, `sectionOf`, `fenderRadius`), `generator/worldBuses.ts` (the four shapes, `worldBusDesign`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldBuses2.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/worldBuses2.ts`, `generator/irisbusCitelis.ts`, `generator/crosswayLe.ts`, `generator/worldBuses3.ts`, `generator/worldBuses4.ts`, `generator/worldBusKit.ts` (`Bonnet`, `Deck`, `bonnet`, `deck`, `sectionOf`, `fenderRadius`), `generator/worldBuses.ts` (the four shapes, `worldBusDesign`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `test/worldBuses2.test.ts`, `test/worldFleet.test.ts`
 **See also** - [world-buses.md](world-buses.md) (the first batch, the kit and its four shapes), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [buses.md](buses.md) (the shell builder), [vehicle-rig.md](vehicle-rig.md), [doors.md](doors.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md)
 
 ## The designs
@@ -42,7 +42,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.79 x 2.525 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | 2.35 / 8.53 (12.3 m: rear +0.48) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
-| `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 12 x 2.55 x 3.08 | 2.65 / 8.7 | 2; 3 (LE City) | 2007 / 95 | 7,050 (LE) |
+| `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,374 (LE); 9,584 (LE City) |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -115,7 +115,7 @@ Fourth batch, `worldBuses4.ts`:
 Every parameter of the batches is a finish (`finishParams`): it changes colours only, never
 the geometry, and each non-default value is an OpenTTD preset - except the Irisbus Citelis's,
 the SOR CN 12's and the SOR NS's `length` and `fuel`, the TEDOM C 12's `fuel` and the Irisbus
-Crossway LE's `version` (below).
+Crossway LE's `version` and `livery`, whose lettering and bands differ by operator (below).
 
 - **Irisbus Citelis**: `length` (title "Length") `12` ("12M", 11.99 m, three
   doors) or `18` ("18M", 17.83 m, articulated with one joint behind the middle axle, four
@@ -141,18 +141,16 @@ Crossway LE's `version` (below).
   game variant weighs 11.4 t at 200 kW. Its shape, sides and
   both ends are its own, `generator/sorBuses.ts`.
 
-- **Irisbus Crossway LE** (a workshop draft, a player's request): Irisbus's low-entry bus of
-  2007 on (approx. figures read off the photographs in `assets/irisbus-crossway-le/`: 12.0 x
-  2.55 x 3.08 m, axles at 2.65 / 8.7 m), low floor to the middle door, the rear raised over the
-  engine under a level roof. Its doors are narrow: a single-leaf front door (0.95 m) ahead of the
-  front axle, the double middle door 1.2 m wide. `version` (title "Version") `le` ("Crossway
-  LE", default: two doors, the middle one just ahead of the rear axle) or `city` ("Crossway LE
-  City": three doors, the middle one mid-wheelbase and a single-leaf third behind the rear
-  axle); `livery` `dpmlj` ("DPMLJ Liberec", default: white, a blue skirt with a yellow line),
-  `dpmb` ("DPMB Brno": white over red), `dpp` ("DPP Praha": white over red with a grey line),
-  `veolia` ("Veolia Transport": white, a light grey skirt with a red line) - all approximate,
-  no photograph of them yet. Refined (`detail`, `extras: crosswayLe` in `worldBusRefined.ts`):
-  the air conditioner's fairing over the front saloon and gutters.
+- **Irisbus Crossway LE** (a workshop draft, a player's request): Irisbus's low-entry bus as
+  built from 2007 to 2013 (published: 11.995 x 2.55 x 3.052 m, 3.21 m over the air
+  conditioner, wheelbase 6.03 m). Both ends, the sides and the roof are its own
+  (`crosswayLe.ts`, [recognisable-buses.md](recognisable-buses.md)). Every door has two leaves.
+  `version` (title "Version") `le` ("Crossway LE", default: the front door and one just ahead
+  of the rear axle) or `city` ("Crossway LE City": a narrow third behind the rear axle);
+  `livery` `dpmlj` ("DPMLJ Liberec", default: white over an orange band and a dark green
+  foot, from that operator's Citelis), `dpmb` ("DPMB Brno": white, a red skirt and a red band
+  under the windows), `dpp` ("DPP Praha": the same in cream and a darker red), `veolia`
+  ("Veolia Transport": red over a grey skirt, white rings over the rear wheel).
 - **SOR NS** (confirmed, a player's request): SOR's low-floor city bus of 2017 on
   (approx. figures read off the photographs: 12.0 x 2.55 x 3.05 m, axles at 2.75 / 8.65 m, three
   double doors). Its shape, sides, face
