@@ -97,7 +97,22 @@ at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its d
 
 ## cp-3400
 
-Not redrawn yet.
+`generator/cp3400.ts`, construction in [cp-3400.md](cp-3400.md); photographs in `assets/cp-3400/`, unit 3412.
+
+- **Front**: a black mask narrow at its foot and widening to the brow between the head lamps, its upper corners round;
+  the display in it over a wide screen, one wiper lying to the reader's left, emblem and number under the glass and a
+  tail lamp in each lower corner. Glazed teardrop lamp corners with a round lamp and a small amber one.
+- **Under the face**: a yellow chin 0.1 m proud of the mask that arches over the coupler, grey louvres either side, a
+  dark bumper tucked in under itself with a leaning rear edge, and a real opening 1.16 by 0.78 m with the automatic coupler in it.
+- **Side**: the cab's black window field, raked and round ahead, its lower rear corner cut, a mirror housing standing
+  off it; doors in full-height yellow modules with a red disc split in two halves half a metre apart; four panes between
+  the doors, two of them narrow, a destination display over one.
+- **Roof**: a trough between chunky raised grey edges, a visor rising out of the yellow brow, one long sloped air
+  conditioning box a car (the two end cars' stand at different places), the pantograph on the second car.
+- **Inner end**: a plain grey wall, bellows round nearly the whole section, a portal (guessed; no photograph of it).
+- **Measured on**: a square side at 78.5 px/m, a head-on view at 214.5 px/m; the published length, bogie base, width, height.
+- **Differs**: the two creases running back from the chin and the lamps are painted shade; the pictograms are plain
+  figures; the large emblem of the 2010s on the grey is left out, because 3412 did not carry it in 2022.
 
 ## db-628
 
