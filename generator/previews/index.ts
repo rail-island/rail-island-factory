@@ -15,7 +15,7 @@ import { bridgeParams, bridgePreview, bridgePreviewLod } from "./bridges.ts";
 import { cityWallParams, cityWallPreview, cityWallPreviewLod } from "./cityWalls.ts";
 import { ROAD_STATION_PARAMS, STATION_PARAMS, roadStationPreview, roadStationPreviewLod, stationPreview, stationPreviewLod } from "./stations.ts";
 import {
-  AIRPORT_PARAMS, DAM_PARAMS, PORTAL_PARAMS, PORT_PARAMS, airportPreview, airportPreviewLod, busStopPreview, busStopPreviewLod,
+  AIRPORT_PARAMS, BUS_STOP_PARAMS, DAM_PARAMS, PORTAL_PARAMS, PORT_PARAMS, airportPreview, airportPreviewLod, busStopPreview, busStopPreviewLod,
   CABLE_CAR_PARAMS, cableCarStationPreview, cableCarStationPreviewLod, damPreview, damPreviewLod, portPreview, portPreviewLod, tunnelPortalPreview, tunnelPortalPreviewLod,
 } from "./structures.ts";
 import { WAY_PARAMS, decorationPreview, decorationPreviewLod, railTypePreview, railTypePreviewLod, ROAD_KINDS, roadKindParams, roadKindPreview, roadKindPreviewLod, roadTypePreview, roadTypePreviewLod } from "./ways.ts";
@@ -94,7 +94,7 @@ export const PREVIEW_FAMILIES: readonly PreviewFamily[] = [
   {
     source: "previews/structures.ts",
     designs: [
-      ...structures("busStop", "bus-stop", busStopPreview, busStopPreviewLod),
+      ...structures("busStop", "bus-stop", busStopPreview, busStopPreviewLod, BUS_STOP_PARAMS),
       ...structures("cableCarStation", "cable-car-station", cableCarStationPreview, cableCarStationPreviewLod, CABLE_CAR_PARAMS),
       ...structures("port", "port", portPreview, portPreviewLod, PORT_PARAMS),
       ...structures("airport", "airport", airportPreview, airportPreviewLod, AIRPORT_PARAMS),

@@ -95,14 +95,15 @@ export const ROAD_KINDS: ReadonlyArray<{ id: roadType.RoadKind; label: string }>
   { id: "street", label: "Street" }, { id: "boulevard", label: "Boulevard" },
   { id: "pedestrian", label: "Pedestrian zone" }, { id: "track", label: "Dirt track" },
 ];
-const WIDTH_TITLE: Record<roadType.RoadWidth, string> = { narrow: "Narrow", wide: "Wide", compactNarrow: "Compact narrow", compactWide: "Compact wide" };
+const titled = (v: string): string => v[0]!.toUpperCase() + v.slice(1);
 export function roadKindParams(kind: string): ParamSpec[] {
   const k = roadType.KINDS[kind as roadType.RoadKind];
-  const choice = (name: string, title: string, values: Array<{ value: string; title: string }>): ParamSpec[] =>
-    values.length > 1 ? [{ name, title, default: values[0]!.value, preview: true, values }] : [];
+  const choice = (name: string, title: string, values: Array<{ value: string; title: string }>, first = values[0]?.value): ParamSpec[] =>
+    values.length > 1 ? [{ name, title, default: first!, preview: true, values }] : [];
   return [
-    ...choice("width", "Width", k.widths.map((v) => ({ value: v, title: WIDTH_TITLE[v] }))),
-    ...choice("surface", "Surface", k.surfaces.map((v) => ({ value: v, title: v[0]!.toUpperCase() + v.slice(1) }))),
+    ...choice("width", "Width", k.widths.map((v) => ({ value: v, title: titled(v) }))),
+    ...choice("sidewalk", "Sidewalk", k.sidewalks.map((v) => ({ value: v, title: titled(v) })), roadType.DEFAULT_SIDEWALK),
+    ...choice("surface", "Surface", k.surfaces.map((v) => ({ value: v, title: titled(v) }))),
     ...choice("tram", "Tram", k.tram === "either" ? [{ value: "no", title: "Without tram" }, { value: "yes", title: "With tram" }] : []),
     ...WAY_PARAMS,
   ];
@@ -111,7 +112,8 @@ function roadKindSketch(values: ParamValues | undefined, kind: string, lod: bool
   const k = roadType.KINDS[kind as roadType.RoadKind], v = resolveParams(roadKindParams(kind), values);
   const s = new Sketch();
   roadOf(s, lengthOf(values), roadType.crossSection({
-    kind: kind as roadType.RoadKind, width: (v.width ?? k.widths[0]) as roadType.RoadWidth, surface: (v.surface ?? k.surfaces[0]) as roadType.RoadSurface,
+    kind: kind as roadType.RoadKind, width: (v.width ?? k.widths[0]) as roadType.RoadWidth,
+    ...(k.sidewalks.length > 0 ? { sidewalk: (v.sidewalk ?? roadType.DEFAULT_SIDEWALK) as roadType.RoadSidewalk } : {}), surface: (v.surface ?? k.surfaces[0]) as roadType.RoadSurface,
     tram: k.tram === "either" ? v.tram === "yes" : k.tram,
   }), lod);
   return s;
