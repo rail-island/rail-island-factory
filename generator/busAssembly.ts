@@ -360,6 +360,24 @@ export interface DoorStyle {
   swing?: "out";
   /** A sliding leaf's lower part in another material, up to a line that slopes along it, `line` its height at the leaf's tail and nose ends; the first pane's glass ("glass" unless named) stands 6 cm over it. */
   lower?: { mat: string; line: readonly [number, number]; glass?: string };
+  /** A sliding leaf's panes as lights with rounded ends in black rubber: how far the glass stops short of the leaf's edges and its corner radius (square panes 6 cm in when absent). */
+  lights?: { inset: number; round: number };
+}
+
+/** A door leaf's rounded lights (DoorStyle.lights) on its face at `z`: the rubber and the glass on it. */
+function doorLights(m: MeshBuilder, a: number, b: number, panes: DoorStyle["panes"], o: NonNullable<DoorStyle["lights"]>, s: number, z: number): void {
+  const face = (mat: string, x0: number, x1: number, y0: number, y1: number, r: number, zz: number): void => {
+    const ring: Vec3[] = [];
+    for (const [cx, cy, from] of [[x1 - r, y1 - r, 0], [x0 + r, y1 - r, 1], [x0 + r, y0 + r, 2], [x1 - r, y0 + r, 3]] as const) for (let i = 0; i < 3; i++) {
+      const t = ((from + i / 2) * Math.PI) / 2;
+      ring.push([cx + r * Math.cos(t), cy + r * Math.sin(t), zz]);
+    }
+    m.facets(mat, ring.slice(1, -1).flatMap((p, i): Vec3[] => [ring[0]!, p, ring[i + 2]!]), [0, 0, s]);
+  };
+  for (const [y0, y1] of panes) {
+    face("frame", a + o.inset - 0.018, b - o.inset + 0.018, y0 - 0.018, y1 + 0.018, o.round + 0.012, z + s * 0.003);
+    face("glass", a + o.inset, b - o.inset, y0, y1, o.round, z + s * 0.006);
+  }
 }
 
 /**
@@ -472,7 +490,8 @@ export class BusDraft {
               const [a1, b1, top] = [a + 0.06, b - 0.06, st.panes[0]![1]];
               panel(low.mat, [[a + 0.004, st.bottom - 0.003], [b - 0.004, st.bottom - 0.003], [b - 0.004, at(b)], [a + 0.004, at(a)]], 0.024);
               panel(low.glass ?? "glass", [[a1, at(a1) + 0.06], [b1, at(b1) + 0.06], [b1, top], [a1, top]], 0.026);
-            } else for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
+            } else if (st.lights) doorLights(mm, a, b, st.panes, st.lights, s, s * (hw + 0.02));
+            else for (const [y0, y1] of st.panes) block(mm, "glass", a + 0.06, b - 0.06, y0, y1, ...onSide(s, hw + 0.014, hw + 0.026));
             // reaching 1 cm into the frame above and below, so no slit is left at either end
             if (l + 1 < leaves) block(mm, mat, b - 0.02, b + 0.04, st.bottom - 0.01, st.top + 0.01, ...onSide(s, hw - 0.022, hw + 0.002));
           });

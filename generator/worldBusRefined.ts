@@ -555,14 +555,6 @@ export const routemaster: Extras = (c, s) => {
   gutters(c, s, s.eave - 0.08);
 };
 
-/** Ikarus 280: rain gutters, three roof hatches, the underfloor engine's grille on the left, the maker's name on the nose. */
-export const ikarus280: Extras = (c, s) => {
-  gutters(c, s, s.eave - 0.12);
-  hatches(c, s, [3.6, 7.2, 13.0]);
-  louvres(c, -1, 5.0, 6.6, 0.45, 0.72);
-  noseName(c, s, s.lamps.y1 + 0.22, true);
-};
-
 /**
  * Skoda 15Tr: the trolleybus's roof gear (trolleyGear: the converter's box, the rope
  * retrievers' reels, the poles' hooks), hatches, gutters and the traction motor's grille.
@@ -796,15 +788,6 @@ export const biarticulado: Extras = (c, s) => {
 
 // ---------------------------------------------------------------------------
 // the second batch
-
-/** Ikarus 260: the 280's solo sister - gutters, hatches, the rear engine's grille on the left, the dark lamp panel and the name. */
-export const ikarus260: Extras = (c, s) => {
-  gutters(c, s, s.eave - 0.12);
-  hatches(c, s, [3.0, 7.0]);
-  louvres(c, -1, 9.4, 10.5, 0.48, 0.78);
-  noseName(c, s, s.lamps.y1 + 0.22, true);
-  serviceFlaps(c, s);
-};
 
 /** A rectangle's outline about its own centre, `w` by `h`. */
 const rectOf = (w: number, h: number): Ring => [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
