@@ -22,7 +22,7 @@ standing room); exterior triangles at the defaults.
 | `veh-tatra-t1` | Tatra T1 | 1 | 14.5 x 2.4 x 3.06 | pcc | BB | diamond | 1435 | 1952 / 95 | 5,086 | - |
 | `veh-tatra-t2` | Tatra T2 | 1 | 15.2 x 2.5 x 3.06 | pcc | BB | diamond | 1435 | 1955 / 100 | 5,862 | - |
 | `veh-tatra-t4` | Tatra T4D | 1 | 14 x 2.2 x 3.06 | tatra | BB | diamond | 1435 | 1968 / 105 | 5,558 | unit: motorCar, trailer |
-| `veh-tatra-k2` | Tatra K2 | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1966 / 157 | 9,602 | livery: classic, modern |
+| `veh-tatra-k2` | Tatra K2 | 2 | 20.4 x 2.5 x 3.15 | tatra | BBJ | diamond | 1435 | 1966 / 157 | 11,357 | livery: classic, modern |
 | `veh-tatra-t5c5` | Tatra T5C5 | 1 | 14.7 x 2.5 x 3.15 | angular | BB | diamond | 1435 | 1979 / 116 | 5,152 | - |
 | `veh-skoda-14t` | Skoda 14T | 5 | 31.2 x 2.46 x 3.46 | bulb, 2 cabs | BBB | arm | 1435 | 2005 / 202 | 8,534 | - |
 | `veh-skoda-15t` | Skoda 15T ForCity | 4 | 31.6 x 2.46 x 3.5 | pointed, 2 cabs | BBBB | arm | 1435 | 2009 / 210 | 15,620 | livery: prague, riga |
@@ -78,7 +78,7 @@ standing room); exterior triangles at the defaults.
 | `veh-helsinki-valmet` | Valmet Nr I | 2 | 20.05 x 2.3 x 3.3 | angular | BBJ | arm | 1000 | 1973 / 130 | 6,784 | - |
 | `veh-oslo-sl79` | Oslo SL79 | 2 | 21.65 x 2.5 x 3.3 | duewag | BBJ | arm | 1435 | 1982 / 170 | 6,780 | - |
 | `veh-gothenburg-m29` | Gothenburg M29 | 1 | 15 x 2.65 x 3.3 | duewag | BB | arm | 1435 | 1969 / 100 | 5,098 | - |
-| `veh-pcc-streamliner` | PCC Streamliner | 1 | 14.2 x 2.54 x 3.1 | pcc | BB | pole | 1435 | 1936 / 100 | 7,312 | livery: pittsburgh, toronto, philadelphia |
+| `veh-pcc-streamliner` | PCC Streamliner | 1 | 14.2 x 2.54 x 3.1 | pcc | BB | pole | 1435 | 1936 / 100 | 9,981 | livery: pittsburgh, toronto, philadelphia |
 | `veh-toronto-clrv` | Toronto CLRV | 1 | 15.2 x 2.54 x 3.4 | angular | BB | pole | 1435 | 1979 / 132 | 4,896 | - |
 | `veh-toronto-flexity` | Toronto Flexity Outlook | 5 | 30.6 x 2.54 x 3.84 | modern | BBB | arm | 1435 | 2014 / 251 | 8,002 | - |
 | `veh-birney-safety-car` | Birney Safety Car | 1 | 8.5 x 2.4 x 3.3 | retro, 2 cabs | T | pole | 1435 | 1916 / 40 | 3,624 | - |
@@ -177,23 +177,23 @@ the largest x), +Y up, +Z right, centred on x 0 and z 0, the treads on y 0.
     the white panel, Wiener Linien grey, red and white;
   - `veh-zurich-cobra`: the pointed blue jaw, the black lamp band, the screen leaning far back
     under the blue display cap, VBZ blue below and over the windows;
-  - `veh-tatra-k2`: the round front, the wide screen and its corner panes in a cream frame, the
-    big head lamps in the red apron, the bumper rail over the cream skirt, the route number box;
-  - `veh-pcc-streamliner`: the rounded vee, the screen in three lights round the corners under the
-    sign, one head lamp in the dash, the anticlimber;
+  - `veh-tatra-k2` and `veh-pcc-streamliner`: curved faces (below);
   - `veh-blackpool-balloon`: the driver's screen in three lights, the indicator box between the
     decks, the upper deck's two front windows;
   - `veh-hong-kong-tram`: the flat end with three windows on each deck, the display between
     them, one head lamp, the black fender and the route number box on the roof.
   Each carries its route and fleet number as photographed where the font allows (15T "18" and
   9203, Combino "8" and 326, Citadis "1", Eurotram "A" and 1003, ULF "J" and 25, Cobra "9" and
-  3002, K2 1123 in gold, PCC 3318, Balloon 726, Hong Kong "1" and 103).
+  3002, K2 1123 in gold, PCC 1711, Balloon 726, Hong Kong "1" and 103).
 - **Curved faces.** `faces: { front, rear }` draws an end as one painted surface instead, the buses'
   `BusFace` ([bus-faces.md](bus-faces.md): profile, bowed plan, panes and paint of any outline, pods,
   lamps, fittings). The saloon stops `dJoin` behind the end, at one plane (no `joinBack`), clear of the
   first door; the face draws its own lamps, and `nose` is left out. A double-ended car's rear takes the
   front's face. With it: `section` (the car's own cross-section), `sideWindows` (each window's place, size,
-  corner radius and paint, in place of the even row at `pitch`) and `noCoupler`. `frontShape`, `screen` and
+  corner radius and paint, in place of the even row at `pitch`; `thin` lays a rounded one on the skin without
+  walls, for a car of many small windows), `doorLights` (the panes of each door leaf by height) and `noCoupler`.
+  `generator/facePatch.ts` lays rounded panes, lettering and wrapped bumpers on a face's own grid, cheaper than
+  layers in its paint. `frontShape`, `screen` and
   `cabPaint` still describe the distant model. **A new or rebuilt tram uses it**; what each confirmed
   tram shows is in [recognisable-trams.md](recognisable-trams.md).
 - **Ends.** `doubleEnded` gives both ends a cab and head lamps; a single-ended car's rear end has
@@ -245,7 +245,7 @@ full detail, like a road vehicle; an articulated tram gets **5,000 more for each
 with one joint, 20,000 with two, 30,000 for a five-section car (`tramTriangleBudget`;
 `test/worldTrams.test.ts` and `test/trams.test.ts`, exterior triangles; the interior behind the
 doors has its own 2,000, [interiors.md](interiors.md)). Spend the room on the nose first. Every
-tram is within them today: the rigid cars up to 9,946, the articulated ones up
+tram is within them today: the rigid cars up to 9,981, the articulated ones up
 to the Citadis 402's 15,914 (of its 40,000).
 
 ## The distant model

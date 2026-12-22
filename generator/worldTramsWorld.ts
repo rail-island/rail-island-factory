@@ -13,6 +13,7 @@ import {
   type WorldTram,
 } from "./worldTramShapes.ts";
 import { citadis402 } from "./worldTramsEurope.ts";
+import { pccFarSpec, pccSpec, type PccLivery } from "./pccStreamliner.ts";
 
 const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s));
 
@@ -21,42 +22,8 @@ const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s))
 
 export const PCC_PARAMS: readonly ParamSpec[] = [liveryParam(["pittsburgh", "Pittsburgh"], ["toronto", "Toronto"], ["philadelphia", "Philadelphia"])];
 
-/** The PCC's streamlined end: a rounded vee, the screen leaning in a little under the domed roof. */
-const PCC_NOSE: EndShape = {
-  plan: [[0, 0.6], [0.2, 0.78], [0.5, 0.9], [0.9, 0.98], [1.2, 1]],
-  upper: [[0, 0.52], [0.3, 0.74], [0.65, 0.89], [1.0, 0.97], [1.25, 1]],
-  top: [[0, 0.64], [0.2, 0.82], [0.5, 0.93], [1.0, 1]],
-  apron: [[0, 0.62], [0.3, -1]],
-};
-
 export function pccStreamlinerSpec(p?: ParamValues): WorldTramSpec {
-  const v = resolveParams(PCC_PARAMS, p).livery;
-  const red = v === "philadelphia" ? "#2e5e3a" : v === "toronto" ? "#c8102e" : "#9e1b32";
-  return classic({
-    sections: [14.2], width: 2.54, height: 3.1, front: "pcc",
-    doors: [[1.4, 2.4], [7.5, 8.7]],
-    trucks: bogies(1.9, 3.9, 10.3),
-    collector: pole(10.3, 4.8),
-    colors: { skirt: red, body: red, upper: "#efe6c8" },
-    paint: [[1.55, "body"], [3.5, "upper"]],
-    over: {
-      pitch: 1.0,
-      // the streamlined end: the screen in three panes, the destination sign over it, one head lamp
-      // in the middle of the dash, the ribbed anticlimber over the apron
-      frontShape: PCC_NOSE, screen: [1.68, 2.52], sign: 0,
-      cabPaint: [[1.6, "body"], [3.5, "upper"]],
-      nose: {
-        heads: [[1.02, 0, 0.12]], tails: [[0.95, 0.98, 0.04]], housing: "steel",
-        // the screen round the corners, its pillars, the sign laid on over it
-        screenBand: true, pillars: [0.4, 0.98],
-        panes: [{ y: [2.6, 2.78], z: [-0.6, 0.6], mat: "display" }],
-        pillarPaint: "seam", wipers: [0.2, -0.6], wiperLength: 0.55,
-        route: "", display: 0, ledPaint: "lettering", number: ["3318", 0.62, 1.45, 0.13, "upper"],
-        grille: [0.66, 0.7, 0.75, 1, "steel"],
-        bumper: [0.62, 0.74, "steel", 0.07],
-      },
-    },
-  });
+  return pccSpec(resolveParams(PCC_PARAMS, p).livery as PccLivery);
 }
 
 export function torontoClrvSpec(): WorldTramSpec {
@@ -490,7 +457,7 @@ export function dunedinCableCarSpec(): WorldTramSpec {
 // design's builders by name from this module (jsModel.ts)
 
 export function pccStreamliner(p?: ParamValues): MeshBuilder { return worldTram(pccStreamlinerSpec(p)); }
-export function pccStreamlinerLod(p?: ParamValues): MeshBuilder { return lod(pccStreamlinerSpec(p)); }
+export function pccStreamlinerLod(p?: ParamValues): MeshBuilder { return lod(pccFarSpec(resolveParams(PCC_PARAMS, p).livery as PccLivery)); }
 export function torontoClrv(): MeshBuilder { return worldTram(torontoClrvSpec()); }
 export function torontoClrvLod(): MeshBuilder { return lod(torontoClrvSpec()); }
 export function torontoFlexity(): MeshBuilder { return worldTram(torontoFlexitySpec()); }

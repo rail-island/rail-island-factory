@@ -11,6 +11,7 @@ import {
   arm, bogies, classic, diamond, doorsAt, g, jacobs, lay, liveryParam, lowFloor, lrv, NO_COLLECTOR, pole, portals, pusherPlate, secDoors, tramDesign, guided, truck, vintage, doubleDeck,
   type WorldTram,
 } from "./worldTramShapes.ts";
+import { k2Spec, type K2Livery } from "./tatraK2.ts";
 
 const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s));
 
@@ -68,41 +69,8 @@ export function tatraT4Spec(p?: ParamValues): WorldTramSpec {
 
 export const K2_PARAMS: readonly ParamSpec[] = [liveryParam(["classic", "Classic"], ["modern", "Modern"])];
 
-/** The Tatra T3 and K2 front: a round plan, an upright screen, the roof domed over it. */
-const TATRA_K_NOSE: EndShape = {
-  plan: [[0, 0.72], [0.15, 0.84], [0.35, 0.93], [0.65, 0.98], [0.9, 1]],
-  upper: [[0, 0.66], [0.2, 0.8], [0.45, 0.91], [0.75, 0.98], [0.9, 1]],
-  top: [[0, 0.68], [0.1, 0.84], [0.3, 0.95], [0.7, 1]],
-  apron: [[0, 0.55], [0.12, -1]],
-};
-
 export function tatraK2Spec(p?: ParamValues): WorldTramSpec {
-  const modern = resolveParams(K2_PARAMS, p).livery === "modern";
-  return classic({
-    sections: [9.95, 9.95], gap: 0.5, width: 2.5, height: 3.15,
-    doors: [[1.05, 2.2], [6.0, 7.4], [12.9, 14.3], [18.2, 19.35]],
-    trucks: [...bogies(1.9, 3.7, 16.7), ...jacobs(1.9, 10.2)],
-    collector: diamond(4.3),
-    colors: modern
-      ? { skirt: "#c9242b", body: "#f2f2ee", upper: "#f2f2ee", band: "#5d6266", bumper: "#3b3d40", gold: "#3b3d40" }
-      : { skirt: "#c9242b", body: "#c9242b", upper: "#efe7cf", band: "#efe7cf", bumper: "#7a3b1e", gold: "#c9a23a" },
-    paint: [[1.0, "skirt"], [1.12, "upper"], [1.55, "body"], [2.8, "band"], [3.5, "upper"]],
-    // the route number box on the cab roof
-    roofBoxes: [[0.25, 0.95, 0.36, 0.3, "upper"]],
-    over: {
-      // the round front: the wide screen in a cream frame, its side panes round the corners, the big
-      // head lamps in the red apron, the bumper rail over the cream skirt
-      frontShape: TATRA_K_NOSE, screen: [1.66, 2.64], sign: 0,
-      cabPaint: [[0.62, "upper"], [1.58, "body"], [3.5, "upper"]],
-      nose: {
-        heads: [[0.9, 0.74, 0.1]], tails: [[0.9, 1.0, 0.035]], housing: "steel",
-        panes: [{ y: [1.66, 2.64], z: [-0.72, 0.72] }, { y: [1.66, 2.64], z: [0.8, 1.18] }, { y: [1.66, 2.64], z: [-1.18, -0.8] }],
-        wipers: [0.25, -0.45], wiperLength: 0.7, mirrors: "arm", mirrorY: 2.35,
-        bumper: [0.55, 0.68, "bumper", 0.07],
-        number: ["1123", -0.3, 1.06, 0.12, "gold"], indicators: [[1.25, 1.0]],
-      },
-    },
-  });
+  return k2Spec(resolveParams(K2_PARAMS, p).livery as K2Livery);
 }
 
 export function tatraT5c5Spec(): WorldTramSpec {
