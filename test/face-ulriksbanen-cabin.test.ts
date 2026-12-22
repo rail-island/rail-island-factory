@@ -61,6 +61,12 @@ describe("the Ulriksbanen car", () => {
     expect(grip.max[1]).toBeGreaterThan(y);
   });
 
+  it("boards at the door's sill, where the red band begins", () => {
+    const y = design.game!.boardFrac! * triBounds(tris).max[1]!;
+    const door = tris.filter((t) => t.p.every((p) => Math.abs(p[2]) < 1.1 && Math.abs(p[0]) > 1.1 && p[1] < 0.6));
+    expect(door.some((t) => t.p.some((p) => Math.abs(p[1] - y) < 0.04))).toBe(true);
+  });
+
   it("stays within the cabins' budget, without flicker, its panes marked as glass", () => {
     expect(model.triangleCount()).toBeLessThanOrEqual(8000);
     expect(findCoplanarOverlaps(glb)).toEqual([]);

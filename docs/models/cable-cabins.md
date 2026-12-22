@@ -29,7 +29,7 @@ the station's boarding platform is built to). The models are drawn so both stay 
 
 | design | height | rope | ropeFrac | sill | boardFrac |
 |---|---|---|---|---|---|
-| tramway car | y 0 .. 6.93 | 6.66 (the sheaves' tread) | 0.961 (meta 0.9603) | 0.70 | 0.101 (meta 0.1009) |
+| tramway car | y 0 .. 6.93 | 6.66 (the sheaves' tread) | 0.961 (meta 0.9603) | 0.25 | 0.036 (meta 0.0361) |
 | gondola | y -0.10 .. 4.795 | 4.14 (grip jaws) | 0.866 (meta 0.866) | 0.43 | 0.108 (meta 0.109) |
 
 The constants are `ULRIKSBANEN.rope` and `GON.rope` / `GON.sill`; change a
@@ -56,8 +56,8 @@ Car 2 of Ulriksbanen in Bergen (Garaventa, 2021, 50 places), measured from the p
 One skin runs over the roof and both bowed ends between two red hoops; each side has a red band under
 four panes, ULRIKEN and the number stand on the ends. One solid arm flares along the roof, leans out to a
 knee and stands beside the carriage (eight sheaves on the rope, the grip at the haul rope), with a ladder.
-Deviations: the real car rides two track ropes with the haul rope between them, the game one; the real door
-starts at y 0.25, under the 0.70 m boarding datum. `test/face-ulriksbanen-cabin.test.ts` checks the features.
+Deviations: the real car rides two track ropes with the haul rope between them, the game one.
+`test/face-ulriksbanen-cabin.test.ts` checks the features.
 
 ## Small gondola
 

@@ -12,7 +12,7 @@
 // in db/cablecar/cablecar.meta.json: ropeFrac (the sheave axis or grip) and
 // boardFrac (the door sill). Both designs are drawn so those numbers stay true:
 //
-//   cablecar-cabin  y 0 .. 6.93, track rope 6.66 (0.960), boarding height 0.70 (0.101); drawn in ulriksbanenCabin.ts
+//   cablecar-cabin  y 0 .. 6.93, track rope 6.66 (0.960), door sill 0.25 (0.036); drawn in ulriksbanenCabin.ts
 //   gondola-cabin   y -0.10 .. 4.795, rope 4.14 (0.866), door sill 0.43 (0.109)
 //
 // The chairlift chair is a new design with no webapp reference: its rope runs
@@ -591,7 +591,7 @@ const TRAMWAY_ROPES: CabinRopeFrac[] = [{ kind: "track", zFrac: 0, dyFrac: 0 }, 
 export const CABLE_CABINS: ProceduralDesign[] = [
   // Modelled long along Z; the game runs a cabin along X, so it is turned a quarter
   // (the old cablecar-cabin model carried the same yaw).
-  { id: "proc-vehicle-cablecar-cabin", game: { weight: null, power: null, maxspeed: 30, accel: null, scale: 0.9195, ropeFrac: 0.9603, boardFrac: 0.1009, ropes: TRAMWAY_ROPES, ropeway: "circulating" }, title: "Aerial Tramway Car", build: cablecarCabin, buildLod: cablecarCabinLod, references: "cablecar-cabin", catalog: { ...CABLE_CABIN_CATALOG, yaw: 90 } },
+  { id: "proc-vehicle-cablecar-cabin", game: { weight: null, power: null, maxspeed: 30, accel: null, scale: 0.9195, ropeFrac: 0.9603, boardFrac: 0.0361, ropes: TRAMWAY_ROPES, ropeway: "circulating" }, title: "Aerial Tramway Car", build: cablecarCabin, buildLod: cablecarCabinLod, references: "cablecar-cabin", catalog: { ...CABLE_CABIN_CATALOG, yaw: 90 } },
   { id: "proc-vehicle-gondola-cabin", game: { weight: null, power: null, maxspeed: 24, accel: null, scale: 1.4448, ropeFrac: 0.866, boardFrac: 0.109, ropes: ONE_HAUL_ROPE, ropeway: "circulating" }, title: "Small Gondola", build: gondolaCabin, buildLod: gondolaCabinLod, references: "gondola-cabin", catalog: CABLE_CABIN_CATALOG },
   {
     // a detachable chair at 5 m/s; rope and boarding platform as docs/models/cable-cabins.md states them
