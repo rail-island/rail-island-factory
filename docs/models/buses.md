@@ -1,7 +1,7 @@
 # Buses
 
 **Covers** - the buses transferred from vlakosimdb's `db/motocar`: the two parametric Karosa families (short and articulated), the Karosa-Renault City Bus 12M and 18M, the Mercedes-Benz Citaro (two liveries) and O 345 G, the Solaris Urbino 15 and Bus 1; how a bus is built (the clipped shell, the fittings, the detail, the assembly into parts), where every measure comes from, and the tests.
-**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/citybus.ts`, `generator/mercedesCity.ts`, `generator/bus1.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
+**Code** - `generator/buses.ts`, `generator/karosa.ts`, `generator/karosaFaces.ts`, `generator/cityBuses.ts`, `generator/citybus.ts`, `generator/mercedesCity.ts`, `generator/bus1.ts`, `generator/solarisUrbino15.ts`, `generator/busAssembly.ts`, `generator/busBody.ts`, `generator/busKit.ts`, `generator/busDetail.ts`, `test/buses.test.ts`
 **See also** - [world-buses.md](world-buses.md) (the world buses on the same builder), [vehicle-rig.md](vehicle-rig.md) (steered wheels, sections, the joint), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [../../.agents/skills/road-vehicle/SKILL.md](../../.agents/skills/road-vehicle/SKILL.md), [../../.agents/skills/vlakosimdb-transfer/SKILL.md](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -24,7 +24,7 @@ cabin adds 370-620 within the interiors' own cap ([interiors.md](interiors.md)).
 | `veh-mb-citaro` | Mercedes-Benz Citaro | `bus_mb_citaro` | O 530, first generation, 11.95 m, cream and aquamarine | 10,000 |
 | `veh-mb-citaro-blue` | Mercedes-Benz Citaro (blue) | `bus_mb_citarob` | the same bus in dark blue | 9,300 |
 | `veh-mb-o345-g` | Mercedes-Benz O 345 G | `bus_mb_o345` | articulated, 17.94 m, 2-2-2-2 doors, yellow and red | 14,400 |
-| `veh-solaris-urbino-15` | Solaris Urbino 15 | `solaris_urbino_15` | three axles, 14.59 m | 8,150 |
+| `veh-solaris-urbino-15` | Solaris Urbino 15 | `solaris_urbino_15` | three axles, 14.59 m, Mk3 | 9,900 |
 | `veh-bus-1` | Bus 1 | `bus_1` | vlakosimdb's generic coach, 11.3 m | 8,400 |
 
 The Karosa variants differ in series (front mask, rear, length), doors and livery:
@@ -65,7 +65,7 @@ resolve - the front masks, lamps, mirrors, grilles, the joint.
   Heights follow the sources: the Karosas' roof crown at the XML's 3.10 m, the
   hatches bringing them to the quoted 3.165 m; the City Bus at 2.924 m, its 18M's
   joint fairings to 3.185 m; the Citaro's roof at 2.869 m, the blue one's cover to 3.1 m; the
-  O 345 G's at 2.994 m; the Urbino's roof at 2.85 m without its pods.
+  O 345 G's at 2.994 m; the Urbino's roof at 2.85 m without its air conditioner.
 - The vlakosimdb side textures put each bus's door side on `z_inc`, which is the
   factory's right (+Z). The Citaro's source draws its doors on `z_dec`; the factory
   puts them on the right, as on the real bus.
@@ -179,13 +179,10 @@ runs, axles, and a `details` callback for the nose, the tail and the roof.
   hood rises over the front section to the joint ([recognisable-buses.md](recognisable-buses.md)).
 - **Citaro** and **O 345 G**: curved ends (`generator/mercedesCity.ts`), drawn from photographs, not from the
   textures: [recognisable-buses.md](recognisable-buses.md#mb-citaro).
-- **Urbino 15**: a big windscreen under a black visor into the roof, "cat's-eye"
-  clusters of three chrome-ringed round lamps with an indicator outside, fog lamps, the
-  Solaris badge and name, a long and a short wiper, a green skirt and roof band; at the
-  rear a second red and a reversing lamp in each lower cluster, the plate in a frame,
-  a rubber bumper strip and reflectors; a tandem of the driven
-  axle and a trailing axle on single tyres, the engine tower in the rear left corner
-  (no window there), round rear lamps.
+- **Urbino 15** (`solarisUrbino15.ts`, on the world bus kit): its curved ends, sides and roof
+  measured on photographs of the third generation, in Plzen's white and red instead of the native
+  files' green ([recognisable-buses.md](recognisable-buses.md)); a tandem of the driven axle and a
+  trailing axle on single tyres, the engine tower in the rear left corner.
 - **Bus 1**: the source's generic coach, a 1990s regional bus with curved ends (`generator/bus1.ts`), drawn from
   the native files alone and dressed where they are silent:
   [recognisable-buses.md](recognisable-buses.md#bus-1).

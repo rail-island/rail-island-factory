@@ -2160,6 +2160,7 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Tedom C 12 G Bratislava, Nov\u00fd most.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_C_12_G_Bratislava,_Nov%C3%BD_most.JPG" },
     { title: "Wikimedia Commons: Tedom C 12 G Bratislava, Nov\u00fd most - 2012.JPG", url: "https://commons.wikimedia.org/wiki/File:Tedom_C_12_G_Bratislava,_Nov%C3%BD_most_-_2012.JPG" },
     { title: "Wikimedia Commons: Back of a Tedom bus, Liberec - n\u00b0613.JPG", url: "https://commons.wikimedia.org/wiki/File:Back_of_a_Tedom_bus,_Liberec_-_n%C2%B0613.JPG" },
+    { title: "Wikimedia Commons: T\u0159eb\u00ed\u010d TEDOM C 12 backside in Charles Square.jpg", url: "https://commons.wikimedia.org/wiki/File:T%C5%99eb%C3%AD%C4%8D_TEDOM_C_12_backside_in_Charles_Square.jpg" },
   ],
   "proc-vehicle-tesla-semi": [
     { title: "Wikipedia: Tesla Semi", url: "https://en.wikipedia.org/wiki/Tesla_Semi" },

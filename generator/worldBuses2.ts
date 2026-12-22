@@ -13,6 +13,7 @@ import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
 import * as citelis from "./irisbusCitelis.ts";
 import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
+import { tedomC12Shape } from "./tedomC12.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
@@ -391,13 +392,11 @@ export function sm11Spec(p?: ParamValues): WorldBusSpec {
 }
 
 /**
- * The TEDOM C 12 (assets/tedom-c12/): TEDOM's low-floor city bus of 2007-2012, built in
- * Trebic on the Kronos 123: low floor the whole length, three double doors, the engine in
- * a tower in the right rear corner. The C 12 G (default) carries its CNG bottles on the
- * roof under one long fairing behind the air conditioner; the diesel C 12 D has the
- * conditioner alone. DPMLJ Liberec's cream with the green roof and the yellow and green
- * lines along the skirt, Jablonec's plain white and DPB Bratislava's red with the white
- * roof and the coloured squares over the wheels (the photographs).
+ * The TEDOM C 12 (assets/tedom-c12/): TEDOM's low-floor city bus of 2007-2012, built in Trebic on
+ * the Kronos 123: low floor the whole length, three double doors, the engine in a tower in the left
+ * rear corner. The C 12 G (default) carries its CNG bottles on the roof under one hood from the
+ * windscreen back; the diesel C 12 D has the air conditioner alone. Its ends, sides, hoods and
+ * liveries are tedomC12.ts.
  */
 export const C12_PARAMS: readonly ParamSpec[] = [
   { name: "livery", title: "Livery", default: "liberec", values: [{ value: "liberec", title: "DPMLJ Liberec" }, { value: "jablonec", title: "DPMLJ Jablonec" }, { value: "bratislava", title: "DPB Bratislava" }] },
@@ -406,51 +405,10 @@ export const C12_PARAMS: readonly ParamSpec[] = [
 
 export function c12Spec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(C12_PARAMS, p);
-  const cng = v.fuel === "cng";
-  const l = pick(C12_PARAMS, {
-    liberec: { body: "#eeece2", skirt: "#14725c", stripe: "#f2c21b", nose: "#5c6166", band: "#15181c", pod: "#14725c", cool: "#eeece2", sqA: "#eeece2", sqB: "#eeece2", sqC: "#eeece2" },
-    jablonec: { body: "#f3f4f2", skirt: "#f3f4f2", stripe: "#f3f4f2", nose: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", cool: "#f3f4f2", sqA: "#f3f4f2", sqB: "#f3f4f2", sqC: "#f3f4f2" },
-    bratislava: { body: "#d8262b", skirt: "#d8262b", stripe: "#d8262b", nose: "#d8262b", band: "#15181c", pod: "#ecebe6", cool: "#d8262b", sqA: "#3d8fd6", sqB: "#f4f4f2", sqC: "#e9b21c" },
-  }, p);
-  // 12.03 x 2.55 m, wheelbase 6.02 m, front overhang 2.61 m, 3.35 m high over the CNG
-  // fairing (Czech Wikipedia); the body about 3.0 m. Doors (side views): ahead of the front
-  // axle, in the middle and behind the rear axle, the engine tower behind the last.
-  const length = 12.03;
-  const L = length + 1;
-  const height = 3.0;
-  const eave = height - 0.13;
-  const base = lowFloor({
-    length, width: 2.55, height,
-    axles: [{ at: 2.61 }, { at: 8.63, drive: true }],
-    doors: [[0.25, 1.5], [4.75, 6.0], [9.25, 10.45]],
-    // the windscreen nearly upright, a little raked under the display's cap
-    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2" }, rake: 0.15,
-    // (photographs) Liberec: a green skirt with a yellow line over it, the nose dark grey
-    // under the lamps; every livery: the black window band, the windscreen's surround
-    // black up to the cap. Bratislava: coloured squares over the rear wheels' arches.
-    paint: [
-      [-1, 0.3, 0.27, 0.74, "nose"],
-      [0.3, L, 0.27, 0.46, "skirt"],
-      [0.3, L, 0.46, 0.56, "stripe"],
-      [0.3, length - 0.25, 1.08, eave - 0.06, "band"],
-      [-1, 0.3, 1.1, eave - 0.06, "band"],
-      // (body-coloured on the other liveries, so every livery paints the same bands)
-      [7.45, 7.7, 0.7, 0.95, "sqA"], [7.75, 7.95, 0.95, 1.15, "sqB"], [7.15, 7.4, 0.95, 1.15, "sqC"],
-      [9.95, 10.2, 0.6, 0.85, "sqB"], [10.6, 10.85, 0.75, 1.0, "sqA"], [10.9, 11.15, 0.5, 0.75, "sqC"],
-      [11.25, 11.5, 0.85, 1.05, "sqB"], [11.55, 11.8, 0.6, 0.85, "sqA"],
-    ],
-  });
-  return {
-    ...base,
-    pane: { ...base.pane, glass: [1.12, base.eave - 0.12] },
-    screen: { ...base.screen, y0: 1.0 },
-    lamps: { kind: "corner", y0: 0.58, y1: 0.78, w: 0.42 },
-    grille: [0.84, 0.92, 0.42],
-    back: { ...base.back, window: [1.95, base.eave - 0.35, 0.9] },
-    finish: { bumper: false, badge: { y: 0.66, r: 0.06 }, wipers: [[-1.0, 1.04, 6], [0.04, 1.04, 6]] },
-    detail: true,
-    extras: (c, s) => refined.tedomC12(c, s, { cng }),
-  };
+  // 12.03 x 2.55 m, wheelbase 6.02 m, front overhang 2.61 m, 3.35 m high over the gas bottles' hood
+  // (Czech Wikipedia); the body about 3.0 m
+  const base = lowFloor({ length: 12.03, width: 2.55, height: 3.0, axles: [{ at: 2.61 }, { at: 8.63, drive: true }], doors: [], livery: {} });
+  return { ...base, ...tedomC12Shape(v.livery as string, v.fuel === "cng") };
 }
 
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);

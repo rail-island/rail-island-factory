@@ -36,6 +36,9 @@ const LENGTH: Record<string, number> = {
   "proc-vehicle-bus-1": 11.3,
 };
 
+/** A section's shell, or the skin of a curved end. */
+const SHELL = /(^|\/)(shell|(front|rear)\/skin)$/;
+
 const BUSES = BUS_DESIGNS.map((d) => [d.id] as const);
 
 describe("the buses", () => {
@@ -57,8 +60,8 @@ describe("the buses", () => {
     for (const params of sample(paramCombinations(d.params))) {
       const want = params.variant ? KAROSA[params.variant]! : LENGTH[id]!;
       const tree = d.build(params).sourceTree(id, d.title);
-      // the shells alone: every section's body
-      const shells = walk(tree.root).filter((n) => !isLeaf(n) && /(^|\/)shell$/.test(n.id));
+      // the shells alone: every section's body, with the curved ends some have (busFace.ts)
+      const shells = walk(tree.root).filter((n) => !isLeaf(n) && SHELL.test(n.id));
       const lo = Math.min(...shells.map((n) => n.min![0]));
       const hi = Math.max(...shells.map((n) => n.max![0]));
       expect(hi - lo, JSON.stringify(params)).toBeCloseTo(want, 2);
@@ -70,7 +73,7 @@ describe("the buses", () => {
     const axlesOf = (id: string, params?: Record<string, string>): number[] => {
       const d = BUS_DESIGNS.find((x) => x.id === id)!;
       const nodes = walk(d.build(params).sourceTree(id, d.title).root);
-      const shells = nodes.filter((n) => !isLeaf(n) && /(^|\/)shell$/.test(n.id));
+      const shells = nodes.filter((n) => !isLeaf(n) && SHELL.test(n.id));
       const nose = Math.max(...shells.map((n) => n.max![0]));
       const centres = nodes.filter((n) => !isLeaf(n) && /(^|\/)(front-axle|axle-\d+)$/.test(n.id)).map((n) => (n.min![0] + n.max![0]) / 2);
       return centres.map((c) => Math.round((nose - c) * 1000) / 1000).sort((a, b) => a - b);

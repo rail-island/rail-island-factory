@@ -23,6 +23,16 @@ model.
   left: the full length with the tandem rear axles, window line and roof equipment. Mk3 has a
   redesigned front and rear compared with Mk1/Mk2.
 
+The model is the third generation (Mk3), as Plzen No. 501. Photographs of it added for the curved
+ends (docs/models/recognisable-buses.md), downloaded from Wikimedia Commons by `pnpm refs:fetch`:
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-chlumec-ul-ustecka-autobusove-stanoviste-autobus-dpmul.jpg` | Chlumec (UL), Ústecká, autobusové stanoviště, autobus DPMÚL.jpg | https://commons.wikimedia.org/wiki/File:Chlumec_(UL),_%C3%9Asteck%C3%A1,_autobusov%C3%A9_stanovi%C5%A1t%C4%9B,_autobus_DPM%C3%9AL.jpg | ŠJů | CC BY 4.0 | the right side of a white and red diesel Mk3: doors, windows, waistline |
+| `photo-solaris-urbino-15iii-309-pkm-sosnowiec-16992219839.jpg` | Solaris Urbino 15III, -309, PKM Sosnowiec (16992219839).jpg | https://commons.wikimedia.org/wiki/File:Solaris_Urbino_15III,_-309,_PKM_Sosnowiec_(16992219839).jpg | Janusz Jakubowski from Warsaw, Poland | CC BY-SA 2.0 | the Mk3's tail |
+| `photo-plzen-autobusove-nadrazi-solaris-urbino.jpg` | Plzeň, Autobusové nádraží, Solaris Urbino.jpg | https://commons.wikimedia.org/wiki/File:Plze%C5%88,_Autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_Solaris_Urbino.jpg | Aktron | CC BY-SA 3.0 | the tail |
+| `photo-solaris-urbino-15-cng-1205-dp-bratislava-27928996957.jpg` | Solaris Urbino 15 CNG, -1205, DP Bratislava (27928996957).jpg | https://commons.wikimedia.org/wiki/File:Solaris_Urbino_15_CNG,_-1205,_DP_Bratislava_(27928996957).jpg | Janusz Jakubowski from Warsaw, Poland | CC BY 2.0 | the Mk3's tail and right side |
+
 ## Dimensions
 
 | Item | Value |

@@ -178,6 +178,14 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-siemens-alc42": [
     { title: "Wikipedia: Siemens Charger", url: "https://en.wikipedia.org/wiki/Siemens_Charger" },
   ],
+  "proc-vehicle-solaris-urbino-15": [
+    { title: "Wikipedia (cs): Solaris Urbino 15", url: "https://cs.wikipedia.org/wiki/Solaris_Urbino_15" },
+    { title: "Wikimedia Commons: Bus SolarisUrbino15 Plzen.501.jpg", url: "https://commons.wikimedia.org/wiki/File:Bus_SolarisUrbino15_Plzen.501.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino 15III, -309, PKM Sosnowiec", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_15III,_-309,_PKM_Sosnowiec_(16992219839).jpg" },
+    { title: "Wikimedia Commons: Chlumec, autobus DPMUL", url: "https://commons.wikimedia.org/wiki/File:Chlumec_(UL),_%C3%9Asteck%C3%A1,_autobusov%C3%A9_stanovi%C5%A1t%C4%9B,_autobus_DPM%C3%9AL.jpg" },
+    { title: "Wikimedia Commons: Plzen, Autobusove nadrazi, Solaris Urbino.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_Autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_Solaris_Urbino.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino 15 CNG, -1205, DP Bratislava", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_15_CNG,_-1205,_DP_Bratislava_(27928996957).jpg" },
+  ],
   "proc-vehicle-up-big-boy": [
     { title: "Wikipedia: Union Pacific Big Boy", url: "https://en.wikipedia.org/wiki/Union_Pacific_Big_Boy" },
   ],
