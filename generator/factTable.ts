@@ -1445,7 +1445,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
     blurb: "The Pennsylvania Railroad's principal mainline passenger steam locomotive, a 4-6-2 Pacific. 425 were built between 1914 and 1928, and they hauled passenger trains across the whole PRR system until 1957.",
   },
   "proc-vehicle-rah-tank-wagon": { year: 1964, approx: true,
-    blurb: "Rah was a Czechoslovak national name for four-axle tank wagons, lettered Zaes under the UIC scheme (Z: tank wagon, a: four axles, e: heating equipment). Studenka built 400 hl versions in the 1960s for chemicals such as sodium hydroxide, toluene, benzene, solvents and acids.",
+    blurb: "A Czechoslovak four-axle pressure tank wagon for liquefied gas, lettered Zagkks under the UIC scheme (Z: tank wagon, a: four axles, g: gas). Vagonka Studenka built it from the 1960s to the early 1980s; the one modelled, of 1981, carried 39,000 litres of liquid chlorine for a chemical works in Novaky, Slovakia.",
   },
   "proc-vehicle-raj-hopper-wagon": { year: 1980, approx: true,
     blurb: "Raj was the Czechoslovak national name of a four-axle wagon carrying four 130 hl vessels that are emptied by compressed air, lettered Uacs under the UIC scheme (U: special wagon, c: compressed-air discharge). Poprad built the type 451 for CSD from 1967 to 1987.",

@@ -69,8 +69,8 @@ describe("the DB 628 full train", () => {
   it("turns the rear car: its cab at the train's -X end, the inner ends meeting under a gangway bellows", () => {
     const m = db628({ unit: "train" });
     // the windscreens: the first car's at +X, the turned car's at -X
-    expect(span(m, /^section0\/car-1\/cab\/windscreen/)[0]).toBeGreaterThan(20);
-    expect(span(m, /^section1\/car-2\/cab\/windscreen/)[1]).toBeLessThan(-20);
+    expect(span(m, /^section0\/car-1\/cab\/face\/skin\/windscreen/)[0]).toBeGreaterThan(20);
+    expect(span(m, /^section1\/car-2\/cab\/face\/skin\/windscreen/)[1]).toBeLessThan(-20);
     // the inner ends' gangway frames give way to the bellows; a lone car keeps its own
     expect(leaves(m.sourceTree("x", "x").root).some((n) => /\/rear-end\/gangway\//.test(n.id))).toBe(false);
     expect(leaves(db628().sourceTree("x", "x").root).some((n) => /^rear-end\/gangway\//.test(n.id))).toBe(true);

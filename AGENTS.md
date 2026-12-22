@@ -151,7 +151,7 @@ document that owns it in the same change.** Conventions:
   vehicle model is added or changed: triangle budget, steered front wheels, the
   truck/trailer split, an articulated bus's sections and joints, checks.
 - **`railroad-vehicle`** (`.agents/skills/railroad-vehicle/`) - use it whenever a
-  railway vehicle is added or changed: rail dimensions, running gear, one raised
+  railway vehicle is added or changed: a face, sides and rear that name the real type, rail dimensions, running gear, one raised
   pantograph on two-pantograph electric locomotives, and headless checks.
 - **`aircraft`** (`.agents/skills/aircraft/`) - use it whenever an aircraft or an
   airline livery is added or changed: the 10,000-triangle budget, bodies and decals,

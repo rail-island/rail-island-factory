@@ -38,7 +38,9 @@ describe("a model's history", () => {
     const meta = metaEntry(DESIGNS.get(id)!);
     expect("history" in meta).toBe(false);
     expect(catalogRecord(meta, facts).history).toEqual(MODEL_HISTORY[id]);
-    expect("history" in catalogRecord(metaEntry(DESIGNS.get("proc-vehicle-vectron")!), facts)).toBe(false);
+    // any model without an entry: a named one would gain its history one day
+    const bare = [...DESIGNS.values()].find((d) => !(d.id in MODEL_HISTORY))!;
+    expect("history" in catalogRecord(metaEntry(bare), facts)).toBe(false);
   });
 
   it("finds the models an older version made, a repair not making one newer", () => {
