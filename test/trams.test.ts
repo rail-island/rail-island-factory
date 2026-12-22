@@ -462,7 +462,9 @@ describe("the native comparison", () => {
     // the end BMP's canvas-wide windscreen and belt, whose widths the drawing does not measure;
     // its rear window curves as the drawing's side view shows, not in the XML's straight rake;
     // and its ends are curved surfaces, so the saloon's belt starts 2 px further in
-    const limits: Record<string, number> = { tram_ckd_t3: 1.95, tram_ckd_t6: 1.7, tram_ckd_kt8: 1.35, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
+    // the T6A5 and KT8D5: their raked faces and belts follow the photographs, the windscreen between
+    // its corner posts and the face narrower than the end BMP's canvas (docs/models/recognisable-trams.md)
+    const limits: Record<string, number> = { tram_ckd_t3: 1.95, tram_ckd_t6: 2.0, tram_ckd_kt8: 1.65, tram_ckd_kt4: 2.65, tram_kvag_gt4: 4.15, "m_mmz_81-71l": 1.75 };
     for (const t of TRAM_TRANSFERS) expect(meanAbsoluteError(tramComparison(t.key)), t.key).toBeLessThanOrEqual(limits[t.key]!);
   });
 

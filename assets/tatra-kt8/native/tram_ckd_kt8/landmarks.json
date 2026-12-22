@@ -96,7 +96,7 @@
     "section1/body/saloon/red-band"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "the belt stands 0.91..1.53 m as on the photographs of 9009 and 1512"
   },
   {
    "id": "d1",
@@ -337,7 +337,9 @@
     21
    ],
    "nodes": [
-    "section0/body/front-cab/glass-band"
+    "section0/body/front-cab/glass-band",
+    "section0/body/front-cab/left/glass-band",
+    "section0/body/front-cab/right/glass-band"
    ],
    "tolerancePixels": 2,
    "uncertainty": "the end BMP is projected over the tapered sides as well; rows match, the width is the canvas's"
@@ -353,7 +355,9 @@
     31
    ],
    "nodes": [
-    "section0/body/front-cab/red-band"
+    "section0/body/front-cab/red-band",
+    "section0/body/front-cab/left/red-band",
+    "section0/body/front-cab/right/red-band"
    ],
    "tolerancePixels": 2,
    "uncertainty": "the end BMP is projected over the tapered sides as well; rows match, the width is the canvas's"

@@ -1,6 +1,6 @@
 # Tatra T6A5 - reference photos
 
-One model (vlakosimdb tram_ckd_t6). The photograph of 8745 whose number the model carries could not be downloaded (Commons rate limit); its page is https://commons.wikimedia.org/wiki/File:Tatra_T6A5,_-8745,_DP_Praha_(28134245817).jpg .
+One model (vlakosimdb tram_ckd_t6). The number is 8745's (`photo-tatra-t6a5-8745-dp-praha-28134245817.jpg`). The photographs of 8745, 8652 and 8607 are listed in [SOURCES.md](SOURCES.md), "Photographs".
 
 All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px on the long side and saved as JPEG (quality 85). The page URL is the exact percent-encoded title. All licences require attribution (BY) and, for BY-SA, share-alike.
 

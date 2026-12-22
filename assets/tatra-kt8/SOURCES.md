@@ -14,7 +14,7 @@ From `janproch/vlakosimdb` revision `b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f`, 
 | `native/tram_ckd_kt8_2/` | `db/tram/tram_ckd_kt8#2` | Tram CKD Kt8 - Red | Vojtech Vohlidka | `livery` red |
 | `native/tram_ckd_kt8m/` | `db/tram/tram_ckd_kt8m` | Tram CKD Kt8 Modern | Vojtech Vohlidka | `livery` modern |
 
-All three share the body (their `alongx` / `alongy` and side layouts are identical); they differ in paint and, for the modern one, longer roof covers (3.1..10.3 m and 18..25.2 m). The modern drawing is **not** the KT8D5R.N2 low-floor rebuild: its middle section keeps the high floor, the original doors and bogies, so it is a livery (grey window band), not a variant. `3.bmp` is a 5 x 5 px material swatch.
+All three share the body (their `alongx` / `alongy` and side layouts are identical); they differ in paint and, for the modern one, longer roof covers (3.1..10.3 m and 18..25.2 m; the photographed Prague cars carry the short ones, so the model does). The modern drawing is **not** the KT8D5R.N2 low-floor rebuild: its middle section keeps the high floor, the original doors and bogies, so it is a livery (grey window band), not a variant. `3.bmp` is a 5 x 5 px material swatch.
 
 ## Coordinates and mapping
 
@@ -30,14 +30,14 @@ Three sections, `section0` 0.5..10.5 m, `section1` 11.2..17.1 m, `section2` 17.8
 
 ## Reconstruction
 
-- Paint: white with a red belt 0.9..1.8 m (rows 42..50), the cab fronts dark grey below the belt; all red for `red`; a grey window band 1.88..3.15 m for `modern`.
+- Paint, from the photographs: `redWhite` cream with a red belt 0.91..1.53 m over the rail (Ostrava 1512, 1992); `modern` white with the same belt, a white line and a grey window band (Prague 9009, 9003); `red` all red after its drawing, no photograph found.
 - Doors: five per side (columns 16, 66, 133, 199, 254), the outer two three-leaf, the others four-leaf; eight windows with a top transom at row 34.
 - Pantographs: the front section's diamond collector raised to the 5.5 m display wire; the rear section's second collector folded (the source draws it folded), so exactly one is raised.
-- Roof: equipment covers over the outer sections and the small route-number boxes over the cabs from the XML.
+- Roof: smooth equipment covers over the outer sections, a ribbed one over the middle section and a lit route-number box over each cab.
 
 ## Fleet number
 
-`9009`, painted on the middle section: Prague's KT8D5 9009 on `photo-kt8d5-9009-door-side.jpg`.
+`9009` on the ends and by the end doors (`modern`, `red`): Prague's KT8D5 9009 on `photo-kt8d5-9009-door-side.jpg`. `redWhite` wears `1512`, Ostrava's (`photo-ostrava-tatra-kt8d5-1992.jpg`).
 
 ## Measurement record
 
@@ -53,4 +53,17 @@ The vlakosimdb drawing shows no indicators; their places come from the photograp
 | `photo-kt8d5-9009-door-side.jpg` | https://commons.wikimedia.org/wiki/File:Praha%2C_Libe%C5%88%2C_k%C5%99i%C5%BEovatka_Sokolovsk%C3%A1-Zenklova%2C_Tatra_KT8D5_%C4%8D._9009.jpg | Harold | CC BY-SA 3.0 | the side repeater at the foot of the pier between the front section's two windows |
 | `photo-kt8d5rn2p-9074-modern.jpg` | https://commons.wikimedia.org/wiki/File:Malostransk%C3%A1%2C_Tatra_KT8D5R.N2P_na_lince_22.jpg | Honza Groh ( Jagro ) | CC BY-SA 3.0 | the same corner columns and repeater on the rebuilt car |
 
-The KT8D5 is double-ended: the rear cab and the rear section mirror the front. The model draws the amber lenses only (`indicators` and `indicator` scopes); see [trams.md](../../docs/models/trams.md).
+The KT8D5 is double-ended: the rear cab and the rear section mirror the front. The model draws the whole column, amber, clear and red (`indicators` and `indicator` scopes); see [trams.md](../../docs/models/trams.md).
+## The ends
+
+The T6A5's face (`generator/tatraAngularFace.ts`, `KT8_END`) at both ends, checked on 9048, 9009, 9003 and 1512, in metres over the rail: the windscreen 1.66..2.87, the crease 1.42, the white line 1.25..1.41 rising to 1.53..1.69 on the sides (the belt of 1512 tops at 1.39 on the face), the bumper 0.68..0.81 in two halves, the belt's foot 0.91 on the saloon and 0.66 on the cab.
+
+## Photographs
+
+Downloaded for the rebuilt ends, sides and roof:
+
+| file | title | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-ostrava-tatra-kt8d5-1992.jpg` | Ostrava, Tatra KT8D5 (1992).jpg | https://commons.wikimedia.org/wiki/File:Ostrava,_Tatra_KT8D5_(1992).jpg | Felix O | CC BY-SA 2.0 | 1512 in the delivery livery: the default `redWhite` colours, destination and route boxes, pantograph |
+| `photo-miskolc-tatra-kt8d5-02.jpg` | Miskolc, Tatra KT8D5, 02.jpg | https://commons.wikimedia.org/wiki/File:Miskolc,_Tatra_KT8D5,_02.jpg | Honza Groh (Jagro) | CC BY-SA 3.0 | 211 (Miskolc): the face and the middle section's ribbed roof cover |
+| `photo-krejcarek-9003.jpg` | Krejcárek, 9003.jpg | https://commons.wikimedia.org/wiki/File:Krejc%C3%A1rek,_9003.jpg | Tomáš Máca | CC BY-SA 3.0 | 9003: belt heights, roof covers, both pantographs |

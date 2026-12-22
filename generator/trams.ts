@@ -9,10 +9,12 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type CatalogFields, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { Volume } from "./csdCoachParts.ts";
-import type { MaterialSpec } from "./meshBuilder.ts";
+import { ngon, type MaterialSpec } from "./meshBuilder.ts";
 import { Tram, articulate, type Pt, type PxBox, type SourceVolume, type TramMap } from "./tramKit.ts";
 import { tramLod } from "./lodTrams.ts";
+import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { TRAM_COLLECTOR_TOP } from "./collector.ts";
+import { ANGULAR_PALETTE, AngularEnd, roofCover, type AngularPaint, type AngularShape } from "./tatraAngularFace.ts";
 import { T3_FACE_PALETTE, t3Bogie, T3_FRONT, T3_REAR, T3End, T3X_FRONT, T3X_REAR, VARIO_FRONT_END, VARIO_REAR_END, type T3EndPaint, type T3Shape } from "./tatraT3Face.ts";
 
 /** The game-catalog fields of the trams: rail vehicles in their own pool, electric unless stated. */
@@ -666,68 +668,132 @@ function varioLfLod(L: T3Livery, palette: Record<string, MaterialSpec>): MeshBui
  */
 export const T6_MAP: TramMap = { c: 8.0, kx: 14.7 / 15.2, ky: 3.165 / 3.5, kz: 2.5 / 2.4, side: 6, end: 6 };
 
-const T6_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3.4], [0.8, 3.5], [-0.8, 3.5], [-1.2, 3.4]];
-const T6_BODY: SourceVolume = {
-  plan: [[0.4, 0.8], [1.2, 1.0], [3.1, 1.2], [13, 1.2], [14.8, 1.0], [15.6, 0.8]],
-  top: [[0.4, 1.7], [0.8, 3.3], [1.1, 3.3], [2.8, 3.5], [13.5, 3.5], [15, 3.3], [15.2, 3.3], [15.6, 1.7]],
-  bottom: [[0.4, 0.7], [0.7, 0.7], [0.8, 0.4], [3.1, 0.4], [3.4, 0.7], [5.6, 0.7], [5.9, 0.4], [9.8, 0.4], [10.1, 0.7], [12.3, 0.7], [12.6, 0.4], [15.3, 0.4], [15.4, 0.7], [15.6, 0.7]],
+/** Upright sides to the cornice, then the roof's shallow camber to a flat top. */
+const T6_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3.32], [1.08, 3.41], [0.75, 3.5], [-0.75, 3.5], [-1.08, 3.41], [-1.2, 3.32]];
+/** The ends (tatraAngularFace.ts), measured on 8601, 8652 and 8745 (assets/tatra-t6/SOURCES.md, "The ends"). */
+const T6_END: AngularShape = {
+  join: 0.795, tip: 0.79, glass: [1.67, 2.9], crease: 1.43, rake: 0.3, chin: 0.06, bumper: [0.68, 0.81], skirt: [0.24, 0.29],
+  belt: [1.26, 1.42], sideBelt: [1.37, 1.53], beltFoot: 0.63, cornice: 2.93,
 };
-/** The fleet number: Prague's 8745, photographed (assets/tatra-t6/PHOTOS.md). */
+/** The plan: the cab sides narrow to the face, the first and last bay more gently; the kinks stand at the ends' joins and behind the end doors. */
+const T6_BODY: SourceVolume = {
+  plan: [[0.4, 0.758], [1.222, 1.01], [3.24, 1.2], [12.85, 1.2], [14.778, 1.01], [15.6, 0.758]],
+  bottom: [[0.4, 0.4], [3.1, 0.4], [3.4, 0.7], [5.6, 0.7], [5.9, 0.4], [9.8, 0.4], [10.1, 0.7], [12.3, 0.7], [12.6, 0.4], [15.6, 0.4]],
+};
+/** The far view's: one volume, so its elevation leans the faces. */
+const T6_LOD_BODY: SourceVolume = {
+  ...T6_BODY,
+  top: [[0.4, 1.58], [0.71, 3.21], [0.72, 3.32], [1.2, 3.5], [14.8, 3.5], [15.28, 3.32], [15.29, 3.21], [15.6, 1.58]],
+  bottom: [[0.4, 0.75], [0.65, 0.7], [0.7, 0.4], [15.3, 0.4], [15.35, 0.7], [15.6, 0.75]],
+};
+/** The fleet number: Prague's 8745 (assets/tatra-t6/photo-tatra-t6a5-8745-dp-praha-28134245817.jpg). */
 export const T6_NUMBER = "8745";
 
-const T6_RIGHT_WINDOWS: PxBox[] = [[32, 28, 51, 42], [51, 28, 71, 42], [89, 28, 108, 42], [108, 28, 129, 42]];
-const T6_LEFT_WINDOWS: PxBox[] = [[13, 28, 32, 42], [32, 28, 51, 42], [51, 28, 70, 42], [70, 28, 89, 42], [89, 28, 108, 42], [108, 28, 127, 42], [127, 28, 147, 42]];
-/** Three two-leaf plug doors (z_inc), a tall light per leaf. */
+/** The door side's windows; the second one, an emergency exit, has no opening lights. */
+const T6_RIGHT_WINDOWS: PxBox[] = [[32.6, 28, 50.4, 42], [51.6, 28, 70.4, 42], [89.6, 28, 107.8, 42], [108.6, 28, 128.4, 42]];
+/** Six on the blind side (photo-t6a5-pair-three-quarter.jpg, photo-praha-kobylisy-tramvaj-t6a5.jpg); the drawing has seven. */
+const T6_LEFT_WINDOWS: PxBox[] = [[13.4, 28, 32.2, 42], ...[0, 1, 2, 3].map((i): PxBox => [33.4 + 23.55 * i, 28, 55.75 + 23.55 * i, 42]), [128.8, 28, 146.6, 42]];
+/** Three two-leaf plug doors (z_inc), a tall narrow light per leaf. */
 const T6_DOORS: Array<{ box: PxBox; lights: PxBox[] }> = [14, 72, 130].map((u) => ({
   box: [u, 31, u + 17, 56],
-  lights: [[u + 2, 33, u + 7, 48], [u + 10, 33, u + 15, 48]],
+  lights: [[u + 2.4, 32.7, u + 6.6, 47.2], [u + 10.4, 32.7, u + 14.6, 47.2]],
 }));
 
-const T6_PALETTE = { cream: { color: "#ebe8dd", roughness: 0.5 }, red: { color: "#d2232a", roughness: 0.5 }, band: { color: "#68706d", roughness: 0.6 }, bumperGrey: { color: "#5d625d", roughness: 0.7 } };
-// the red belt 0.7..1.6, a white line, the grey window band 1.8..3.2 (z_inc rows 28..42), the roof
-const T6_MAIN: Band[] = [[0, 0.7, "cream"], [0.7, 1.6, "red"], [1.6, 1.8, "cream"], [1.8, 3.2, "band"], [3.2, 3.42, "cream"], [3.42, 3.9, "roof"]];
-const T6_CAB: Band[] = [[0, 0.72, "cream"], [0.72, 0.92, "bumperGrey"], [0.92, 1.58, "red"], [1.58, 1.7, "cream"], [1.7, 1.95, "band"], [1.95, 3.25, "glass"], [3.25, 3.42, "cream"], [3.42, 3.9, "roof"]];
+const T6_PALETTE = { ...ANGULAR_PALETTE, white: { color: "#eceeec", roughness: 0.5 }, red: { color: "#d8232a", roughness: 0.5 }, band: { color: "#4a4c4d", roughness: 0.6 }, doorDark: { color: "#636567", roughness: 0.55 }, pantograph: { color: "#cf8d2a", roughness: 0.55 } };
+const T6_PAINT: AngularPaint = { skirt: "white", belt: "red", line: "white", surround: "band", post: "band", cornice: "white", roof: "roof" };
+// the red belt 0.63..1.37 m, the white line to 1.53, the grey window band, the white cornice, the roof
+const T6_MAIN: Band[] = [[0, 0.697, "white"], [0.697, 1.515, "red"], [1.515, 1.692, "white"], [1.692, 3.24, "band"], [3.24, 3.32, "white"], [3.32, 3.9, "roof"]];
+const T6_CAB: Band[] = [[0, 0.752, "white"], [0.752, 0.896, "bumperGrey"], [0.896, 1.42, "red"], [1.42, 1.6, "white"], [1.6, 1.85, "band"], [1.85, 3.21, "glass"], [3.21, 3.32, "white"], [3.32, 3.9, "roof"]];
+
+/** The slatted vents low in the red belt: a panel and its slats on side s, centred at source x `at`. */
+function louvre(t: Tram, v: Volume, s: number, at: number, y0: number, y1: number, half = 0.13): void {
+  const x = t.fx(at), n = 5, p = (y1 - y0) / n;
+  for (let i = 0; i < n; i++) t.sidePanel(v, "slat", s, { x0: x - half, x1: x + half, y0: y0 + i * p, y1: y0 + i * p + 0.4 * p }, 0.006, 0.004);
+}
+
+/** A threshold just behind the foot of each closed leaf, so no light shows along its lower edge. */
+function sills(t: Tram, v: Volume, s: number, list: Array<{ box: PxBox }>): void {
+  for (const { box } of list) { const b = t.box(box); t.sidePanel(v, "seam", s, { x0: b.x0 + 0.04, x1: b.x1 - 0.04, y0: b.y0 - 0.001, y1: b.y0 + 0.05 }, 0.004, 0.03); }
+}
 
 export function tatraT6(): MeshBuilder {
-  const t = new Tram(T6_PALETTE, T6_MAP);
+  const t = new Tram({ ...T6_PALETTE, slat: { color: "#8e151b", roughness: 0.7 } }, T6_MAP);
   const m = t.m;
-  const [main, cab] = [T6_MAIN, T6_CAB];
-  const front = t.vol("front cab", T6_SECTION, T6_BODY, 0.4, 1.3, cab);
-  // the saloon's doorways, so the open plug doors show the interior (doors.ts)
-  const mid = { ...t.vol("saloon", T6_SECTION, T6_BODY, 1.3, 14.7, main), openings: t.doorOpenings(1, T6_DOORS) };
-  const rear = t.vol("rear cab", T6_SECTION, T6_BODY, 14.7, 15.6, cab);
+  // the saloon between the ends' surfaces; its doorways cut, so the open plug doors show the interior (doors.ts)
+  const mid = { ...t.vol("saloon", T6_SECTION, T6_BODY, 1.222, 14.778, T6_MAIN), openings: t.doorOpenings(1, T6_DOORS) };
+  const tip = (T6_MAP.kx * 15.2) / 2;
+  const ends = { front: new AngularEnd(m, 1, tip, mid, T6_END, T6_PAINT), rear: new AngularEnd(m, -1, tip, mid, T6_END, T6_PAINT) };
   m.scope("body", () => {
-    m.scope("front cab", () => t.volume(front));
+    m.scope("front cab", () => ends.front.draw());
     m.scope("saloon", () => t.volume(mid));
-    m.scope("rear cab", () => t.volume(rear));
+    m.scope("rear cab", () => ends.rear.draw());
   });
   for (const s of sides) m.scope(sideName(s), () => {
-    m.scope("windows", () => t.windows(mid, s, s > 0 ? T6_RIGHT_WINDOWS : T6_LEFT_WINDOWS, { frame: "band", sash: 2.68 }));
-    if (s > 0) m.scope("doors", () => t.doors(mid, s, T6_DOORS, "doorGrey", { frame: "band", sash: 1.8, opens: { kind: "plug", leaves: 2 } }));
-    m.scope("fleet number", () => t.inscription(mid, s, t.fx(s > 0 ? 6.2 : 2.4), [{ text: T6_NUMBER, y: t.fy(1.0), h: 0.16 }], 0.006, "white"));
+    const list = s > 0 ? T6_RIGHT_WINDOWS : T6_LEFT_WINDOWS;
+    m.scope("windows", () => t.windows(mid, s, list, { frame: "frame", fw: 0.025, round: 0.09 }));
+    m.scope("opening lights", () => list.forEach((b, i) => {
+      if (s > 0 && i === 1) return;
+      const w = t.box(b), xm = (w.x0 + w.x1) / 2;
+      t.sidePanel(mid, "frame", s, { x0: w.x0 + 0.02, x1: w.x1 - 0.02, y0: 2.59, y1: 2.62 }, 0.031, 0.008);
+      t.sidePanel(mid, "frame", s, { x0: xm - 0.014, x1: xm + 0.014, y0: 2.62, y1: w.y1 - 0.024 }, 0.029, 0.006);
+    }));
+    if (s > 0) m.scope("doors", () => t.doors(mid, s, T6_DOORS, "doorDark", { frame: "rubber", round: 0.09, opens: { kind: "plug", leaves: 2 } }));
+    if (s > 0) m.scope("sills", () => sills(t, mid, s, T6_DOORS));
+    m.scope("fleet number", () => t.inscription(mid, s, t.fx(s > 0 ? 3.75 : 3.95), [{ text: T6_NUMBER, y: 1.08, h: 0.16 }], 0.006, "numberGold"));
+    m.scope("vents", () => { for (const x of s > 0 ? [4.6, 9.4] : [5.4, 9.2, 13.4]) louvre(t, mid, s, x, 0.86, 1.22); });
   });
-  for (const e of [1, -1]) m.scope(endName(e), () => {
-    const v = e > 0 ? front : rear;
+  for (const e of [1, -1] as const) m.scope(endName(e), () => {
+    const v = e > 0 ? ends.front : ends.rear;
+    m.scope("bumper", () => v.bumper("bumperGrey"));
+    m.scope("cab windows", () => v.sideBars("frame"));
     m.scope("lamps", () => {
-      for (const u of [9.5, 21.5]) t.lamp(v, e, u, 48.5, e > 0 ? 0.08 : 0.06, e > 0 ? "lampHead" : "lampRed");
+      for (const sg of [-1, 1]) m.scope(sg < 0 ? "left" : "right", () => {
+        if (e > 0) return v.headlight(sg * 0.57, 1.05, 0.095, "lampHead");
+        // the rear's pair of oblong lamps
+        v.plate("bumperGrey", sg * 0.57, 1.02, 0.21, 0.1, 0.012, 0.03);
+        v.plate("lampClear", sg * 0.57, 1.02, 0.18, 0.07, 0.02, 0.012);
+      });
     });
-    // the direction indicators: the amber top of the lamp cluster at each corner of both ends
+    // the upright cluster on each cab side: amber over clear at the front, amber over red at the
+    // rear; and the repeater in a window pier of each side
     m.scope("indicators", () => {
-      for (const u of [7.7, 22.3]) m.scope(sideName(Math.sign(t.fz(u / 10 - 1.5))), () => t.lamp(v, e, u, 47, 0.045, "lampAmber"));
+      for (const sg of [-1, 1]) m.scope(sg * e < 0 ? "right side" : "left side", () => {
+        v.cluster(sg, 0.22, 1.21, e > 0 ? ["lampAmber", "lampClear"] : ["lampAmber", "lampRed"]);
+        if (e > 0) { const x = t.fx(sg < 0 ? 5.1 : 5.635); t.sideLamp(mid, -sg, { x0: x - 0.035, x1: x + 0.035, y0: 1.95, y1: 2.08 }); }
+      });
     });
+    if (e < 0) m.scope("reflectors", () => { for (const sg of [-1, 1]) v.bumperDisc("reflector", sg * 0.56, 0.042); });
+    m.scope("fleet number", () => v.text("numberGold", T6_NUMBER, 0, 0.98, 0.155));
+    if (e < 0) return;
+    m.scope("maker's plate", () => v.text("darkGrey", "CKD", 0.52, 1.305, 0.07));
+    m.scope("destination", () => {
+      v.plate("signGlass", 0, 2.75, 1.22, 0.25, 0.008, 0.01);
+      v.text("ledYellow", "1", -0.5, 2.67, 0.17, 0.014);
+      v.text("ledYellow", "PETRINY", 0.1, 2.69, 0.12, 0.014);
+    });
+    m.scope("wipers", () => v.wiper([0.06, 1.54], [0.44, 2.13], 0.6));
+    m.scope("mirrors", () => v.mirrors("rubber", "white", 0.795));
   });
   m.scope("roof equipment", () => {
     m.scope("pantographs", () => m.scope("pantograph", () => t.singleArm(t.fx(4.9), t.fx(4.4), -1, t.fy(3.5), TRAM_WIRE)));
-    m.scope("equipment box", () => t.roofBox("roofBox", 8.9, 12.4, 3.48, 3.8, 0.7, 0.1));
+    m.scope("equipment box", () => roofCover(m, "coverGrey", t.fx(12.4), t.fx(8.9), 3.15, 3.44, 0.72, 0.18, 6));
     m.scope("vents", () => {
-      for (const [a, b] of [[2.7, 3.7], [7.4, 8.4], [12.6, 13.6]] as const) t.roofBox("roofBox", a, b, 3.48, 3.6, 0.4, 0.03);
+      m.scope("front", () => roofCover(m, "coverGrey", t.fx(2.75), t.fx(1.55), 3.15, 3.29, 0.5, 0.05));
+      m.scope("rear", () => roofCover(m, "coverLight", t.fx(13.15), t.fx(12.85), 3.15, 3.38, 0.48, 0.07));
     });
   });
   m.scope("running gear", () => {
-    for (const [i, x] of [4.5, 11.2].entries()) m.scope(`bogie ${i + 1}`, () => t.tramBogie(x, 1.9, TRAM_WHEEL_R, t.fy(0.7)));
+    for (const [i, x] of [4.5, 11.2].entries()) m.scope(`bogie ${i + 1}`, () => t3Bogie(m, t.fx(x), 1.9, TRAM_WHEEL_R, t.fy(0.7)));
     m.scope("couplers", () => {
-      t.coupler(1, t.fx(0.7), t.fx(0), t.fy(0.6));
-      t.coupler(-1, t.fx(15.3), t.fx(16), t.fy(0.6));
+      for (const e of [1, -1] as const) {
+        const v = e > 0 ? ends.front : ends.rear, X = (d: number) => e * (tip - d);
+        t.coupler(e, X(0.5), X(-0.387), 0.47);
+        // the coupler's head and the cable drum over it
+        const box = (mat: string, d0: number, d1: number, y0: number, y1: number, hz: number) => m.slab(mat, [[X(d0), y0, -hz], [X(d0), y1, -hz], [X(d0), y1, hz], [X(d0), y0, hz]], [X(d1) - X(d0), 0, 0]);
+        m.scope("head", () => box("bogie", -0.36, -0.06, 0.34, 0.6, 0.23));
+        m.scope("drum", () => { const g = ngon(10, 0.075, 0, X(-0.12), 0.75); m.sweep("rubber", "z", g, -0.27, g, 0.27); });
+        m.scope("pilot", () => v.pilot(0.3));
+      }
     });
   });
   return m;
@@ -736,10 +802,10 @@ export function tatraT6(): MeshBuilder {
 /** The T6A5 from afar (lodTrams.ts). */
 export function tatraT6Lod(): MeshBuilder {
   return tramLod({
-    map: T6_MAP, palette: T6_PALETTE, section: T6_SECTION, body: T6_BODY,
-    bodies: [[0.4, 15.6]], cabs: [1.3, 14.7], main: T6_MAIN, cab: T6_CAB, glass: ["glass"],
+    map: T6_MAP, palette: T6_PALETTE, section: [[-1.2, 0], [1.2, 0], [1.2, 3.32], [0.75, 3.5], [-0.75, 3.5], [-1.2, 3.32]], body: T6_LOD_BODY,
+    bodies: [[0.4, 15.6]], cabs: [1.222, 14.778], main: T6_MAIN, cab: T6_CAB, glass: ["glass"],
     windows: { right: T6_RIGHT_WINDOWS, left: T6_LEFT_WINDOWS },
-    roofBoxes: [{ x: [8.9, 12.4], y: [3.48, 3.8], half: 0.7 }, ...([[2.7, 3.7], [7.4, 8.4], [12.6, 13.6]] as const).map(([a, b]) => ({ x: [a, b] as [number, number], y: [3.48, 3.6] as [number, number], half: 0.4, optional: true }))],
+    roofBoxes: [{ x: [8.9, 12.4], y: [3.48, 3.8], half: 0.7 }, { x: [1.55, 2.75], y: [3.48, 3.64], half: 0.5, optional: true }],
     bogies: [4.5, 11.2].map((x) => ({ x, wb: 1.9, r: TRAM_WHEEL_R, top: 0.7 })),
   }, 100);
 }
@@ -770,45 +836,84 @@ export const KT8_MAP: TramMap = { c: 14.15, kx: 30.3 / 27.3, ky: 3.145 / 3.4, kz
 const KT8_SECTION: Pt[] = [[-1.2, 0], [1.2, 0], [1.2, 3.2], [1.1, 3.3], [0.9, 3.4], [-0.9, 3.4], [-1.1, 3.3], [-1.2, 3.2]];
 /** The three bodies (source x), front first, and their profiles from the XML. */
 export const KT8_BODIES: Array<[number, number]> = [[0.5, 10.5], [11.2, 17.1], [17.8, 27.8]];
+/** The ends (tatraAngularFace.ts): the T6A5's face on the KT8D5's body, measured on 9048, 9003 and 1512 (assets/tatra-kt8/SOURCES.md, "The ends"). */
+const KT8_END: AngularShape = {
+  join: 0.9, tip: 0.79, glass: [1.66, 2.87], crease: 1.42, rake: 0.3, chin: 0.06, bumper: [0.68, 0.81], skirt: [0.13, 0.2],
+  belt: [1.25, 1.41], sideBelt: [1.53, 1.69], beltFoot: 0.66, cornice: 2.89,
+};
+const KT8_JOIN = 0.9 / KT8_MAP.kx;
 const KT8_BODY: SourceVolume = {
-  plan: [[0.5, 0.85], [1.3, 1.1], [2.9, 1.2], [25.4, 1.2], [27, 1.1], [27.8, 0.8]],
-  top: [[0.5, 1.9], [0.9, 3.4], [27.4, 3.4], [27.8, 1.8]],
-  bottom: [[0.5, 0.7], [0.7, 0.55], [1.1, 0.4], [3.1, 0.4], [3.4, 0.7], [5.6, 0.7], [5.9, 0.4], [9.4, 0.4], [9.7, 0.7], [11.9, 0.7], [12.2, 0.4], [16.0, 0.4], [16.3, 0.7],
-    [18.5, 0.7], [18.8, 0.4], [22.4, 0.4], [22.7, 0.7], [24.9, 0.7], [25.2, 0.4], [27.2, 0.4], [27.6, 0.55], [27.8, 0.7]],
+  plan: [[0.5, 0.7645], [0.5 + KT8_JOIN, 1.045], [2.92, 1.2], [25.38, 1.2], [27.8 - KT8_JOIN, 1.045], [27.8, 0.7645]],
+  bottom: [[0.5, 0.4], [3.1, 0.4], [3.4, 0.7], [5.6, 0.7], [5.9, 0.4], [9.4, 0.4], [9.7, 0.7], [11.9, 0.7], [12.2, 0.4], [16.0, 0.4], [16.3, 0.7],
+    [18.5, 0.7], [18.8, 0.4], [22.4, 0.4], [22.7, 0.7], [24.9, 0.7], [25.2, 0.4], [27.8, 0.4]],
+};
+/** The far view's: one volume a section, so its elevation leans the faces. */
+const KT8_LOD_BODY: SourceVolume = {
+  ...KT8_BODY,
+  top: [[0.5, 1.54], [0.77, 3.1], [0.78, 3.2], [1.2, 3.4], [27.1, 3.4], [27.52, 3.2], [27.53, 3.1], [27.8, 1.54]],
 };
 /** The bogies (source x): one under each outer section, two under the middle one at the joints. */
 export const KT8_BOGIES = [4.45, 10.85, 17.35, 23.85];
+/** Prague's 9009 (photo-kt8d5-9009-door-side.jpg); the red and white livery wears Ostrava's 1512 (photo-ostrava-tatra-kt8d5-1992.jpg). */
 export const KT8_NUMBER = "9009";
 
 /** Both sides alike (the native z_inc and z_dec agree): five doors, the outer two narrower. */
 const KT8_DOORS: Array<{ box: PxBox; lights: PxBox[] }> = [
   { u: 16, n: 3 }, { u: 66, n: 4 }, { u: 133, n: 4 }, { u: 199, n: 4 }, { u: 254, n: 3 },
-].map(({ u, n }) => ({ box: [u, 30, u + 4 * n + 1, 56], lights: Array.from({ length: n }, (_, k): PxBox => [u + 1 + 4 * k, 31, u + 4 + 4 * k, 51]) }));
+].map(({ u, n }) => ({ box: [u, 30, u + 4 * n + 1, 56], lights: Array.from({ length: n }, (_, k): PxBox[] => [[u + 1.2 + 4 * k, 31.1, u + 3.8 + 4 * k, 41], [u + 1.2 + 4 * k, 42, u + 3.8 + 4 * k, 52.1]]).flat() }));
 const KT8_WINDOWS: PxBox[] = [[34, 30, 48, 41], [49, 30, 63, 41], [85, 30, 99, 41], [117, 30, 131, 41], [152, 30, 166, 41], [183, 30, 197, 41], [219, 30, 233, 41], [234, 30, 248, 41]];
 
 interface Kt8Paint {
   skirt: string;
   belt: string;
-  upper: string;
+  /** The line over the belt, the window band and the cornice under the roof. */
+  line: string;
   band: string;
+  cornice: string;
   door: string;
   frame: string;
+  /** The belt's top on the face, where the livery's stands higher than Prague's (m). */
+  faceBelt?: number;
+  number: string;
+  marking: string;
+  /** The route box over the cab: the box and its number's ink. */
+  routeBox: string;
+  route: string;
+  /** The smooth equipment covers. */
+  cover: string;
+  /** The destination board behind the windscreen's head. */
+  board?: string;
+  mirrors: string;
+  pantograph: string;
   colors: Record<string, string>;
 }
 
+/** The delivery livery (Ostrava 1512, 1992), an all red car (vlakosimdb tram_ckd_kt8#2) and Prague's grey window band (9009). */
 const KT8_LIVERIES: Record<Kt8Livery, Kt8Paint> = {
-  redWhite: { skirt: "white", belt: "red", upper: "white", band: "white", door: "white", frame: "frame", colors: { red: "#d52128" } },
-  red: { skirt: "red", belt: "red", upper: "red", band: "red", door: "red", frame: "darkRed", colors: { red: "#cd1f27", darkRed: "#7e1015" } },
-  modern: { skirt: "white", belt: "red", upper: "white", band: "band", door: "white", frame: "frame", colors: { red: "#d52128", band: "#7b827b" } },
+  redWhite: {
+    skirt: "cream", belt: "red", line: "cream", band: "cream", cornice: "cream", door: "cream", frame: "rubber", faceBelt: 1.39, number: "1512", marking: "cream", routeBox: "coverGrey", route: "2", cover: "coverMid", board: "VYSKOVICE",
+    mirrors: "coverLight", pantograph: "#a8472c", colors: { cream: "#e8e2cd", red: "#c42b25", slat: "#7e1a17" },
+  },
+  red: {
+    skirt: "red", belt: "red", line: "red", band: "red", cornice: "red", door: "red", frame: "darkRed", number: KT8_NUMBER, marking: "white", routeBox: "darkRed", route: "1", cover: "coverMid",
+    mirrors: "rubber", pantograph: "#d9a21f", colors: { red: "#cd1f27", darkRed: "#7e1015", slat: "#7e1015" },
+  },
+  modern: {
+    skirt: "white", belt: "red", line: "white", band: "band", cornice: "white", door: "doorDark", frame: "rubber", number: KT8_NUMBER, marking: "numberGold", routeBox: "coverGrey", route: "1", cover: "coverGrey",
+    mirrors: "rubber", pantograph: "#d9a21f", colors: { white: "#eceeec", red: "#d8232a", band: "#4a4c4d", doorDark: "#636567", slat: "#8e151b" },
+  },
 };
 
-const kt8Palette = (P: Kt8Paint) => ({ ...colors(P.colors), darkGrey: { color: "#46494c", roughness: 0.7 } });
+const kt8Palette = (P: Kt8Paint) => ({ ...ANGULAR_PALETTE, ...colors(P.colors), pantograph: { color: P.pantograph, roughness: 0.55 }, coverMid: { color: "#868b8d", roughness: 0.6 }, routeInk: { color: "#23366e", roughness: 0.6 } });
 
-/** The KT8D5's paint bands in source heights: the belt 0.9..1.8, the window band 1.85..3.15 (grey in the modern livery). */
+/** The KT8D5's paint bands in source heights: the belt 0.91..1.53 m, the line to 1.69, the window band, the cornice. */
 function kt8Bands(P: Kt8Paint): { main: Band[]; cab: Band[] } {
+  const y = (h: number) => h / KT8_MAP.ky;
+  const top = P.faceBelt ?? KT8_END.belt[0];
   return {
-    main: [[0, 0.9, P.skirt], [0.9, 1.8, P.belt], [1.8, 1.88, P.upper], [1.88, 3.15, P.band], [3.15, 3.3, P.upper], [3.3, 3.6, "roof"]],
-    cab: [[0, 0.9, "darkGrey"], [0.9, 1.8, P.belt], [1.8, 1.9, P.upper], [1.9, 3.18, "glass"], [3.18, 3.3, P.upper], [3.3, 3.6, "roof"]],
+    main: P.band === P.line ? [[0, y(0.91), P.skirt], [y(0.91), y(1.53), P.belt], [y(1.53), 3.2, P.band], [3.2, 3.6, "roof"]]
+      : [[0, y(0.91), P.skirt], [y(0.91), y(1.53), P.belt], [y(1.53), y(1.69), P.line], [y(1.69), y(2.9), P.band], [y(2.9), 3.2, P.cornice], [3.2, 3.6, "roof"]],
+    cab: [[0, y(0.68), P.skirt], [y(0.68), y(0.81), "bumperGrey"], [y(0.81), y(top), P.belt], [y(top), y(1.41), P.line], [y(1.41), y(1.66), P.band], [y(1.66), y(2.87), "glass"], [y(2.87), 3.2, P.cornice], [3.2, 3.6, "roof"]],
   };
 }
 
@@ -829,56 +934,99 @@ export function tatraKt8(params?: ParamValues): MeshBuilder {
   const P = KT8_LIVERIES[livery];
   const t = new Tram(kt8Palette(P), KT8_MAP);
   const m = t.m;
-  const { main, cab } = kt8Bands(P);
+  const { main } = kt8Bands(P);
   const ranges = KT8_BODIES;
   const inside = (x: number, [a, b]: [number, number]) => x >= a - 0.05 && x <= b + 0.05;
+  const shape: AngularShape = P.faceBelt ? { ...KT8_END, belt: [P.faceBelt, KT8_END.belt[1]] } : KT8_END;
+  const paint: AngularPaint = { skirt: P.skirt, belt: P.belt, line: P.line, surround: P.band, post: P.band === "band" ? "band" : "darkGrey", cornice: P.cornice, roof: "roof" };
   const sectionDraw = (i: number) => () => {
     const [a, b] = ranges[i]!;
-    const vols: Volume[] = [];
-    if (i === 0) vols.push(t.vol("front cab", KT8_SECTION, KT8_BODY, a, 1.4, cab), t.vol("saloon", KT8_SECTION, KT8_BODY, 1.4, b, main));
-    else if (i === 2) vols.push(t.vol("saloon", KT8_SECTION, KT8_BODY, a, 26.9, main), t.vol("rear cab", KT8_SECTION, KT8_BODY, 26.9, b, cab));
-    else vols.push(t.vol("saloon", KT8_SECTION, KT8_BODY, a, b, main));
+    const e = i === 0 ? 1 : i === 2 ? -1 : 0;
     const own = (bx: PxBox) => inside(bx[0] / 10, [a, b]) && inside(bx[2] / 10, [a, b]);
     // the saloon's doorways on both sides, so the folding leaves show as they open (doors.ts)
     const mine = KT8_DOORS.filter((d) => own(d.box));
-    const saloon = { ...vols.find((v) => v.name === "saloon")!, openings: [...t.doorOpenings(1, mine), ...t.doorOpenings(-1, mine)] };
-    m.scope("body", () => vols.forEach((v) => m.scope(v.name, () => t.volume(v.name === "saloon" ? saloon : v))));
+    const saloon = {
+      ...t.vol("saloon", KT8_SECTION, KT8_BODY, e > 0 ? a + KT8_JOIN : a, e < 0 ? b - KT8_JOIN : b, main),
+      openings: [...t.doorOpenings(1, mine), ...t.doorOpenings(-1, mine)],
+    };
+    const end = e ? new AngularEnd(m, e as 1 | -1, e * t.fx(e > 0 ? a : b), saloon, shape, paint) : undefined;
+    m.scope("body", () => {
+      if (end && e > 0) m.scope("front cab", () => end.draw());
+      m.scope("saloon", () => t.volume(saloon));
+      if (end && e < 0) m.scope("rear cab", () => end.draw());
+    });
     for (const s of sides) m.scope(sideName(s), () => {
-      m.scope("windows", () => t.windows(saloon, s, KT8_WINDOWS.filter(own), { frame: P.frame, sash: 2.5 }));
-      m.scope("doors", () => t.doors(saloon, s, KT8_DOORS.filter((d) => own(d.box)), P.door, { frame: P.frame, sash: 1.82, opens: (d) => ({ kind: "fold", leaves: d.lights.length === 3 ? 3 : 4 }) }));
-      // a side repeater in the pier between the outer sections' two windows, at their foot
+      const list = KT8_WINDOWS.filter(own);
+      m.scope("windows", () => t.windows(saloon, s, list, { frame: "rubber", fw: 0.025, round: 0.08 }));
+      m.scope("opening lights", () => list.forEach((bx) => {
+        const w = t.box(bx);
+        t.sidePanel(saloon, "frame", s, { x0: w.x0 + 0.03, x1: w.x1 - 0.03, y0: 2.4, y1: 2.43 }, 0.031, 0.008);
+      }));
+      m.scope("doors", () => t.doors(saloon, s, mine, P.door, { frame: P.frame, opens: (d) => ({ kind: "fold", leaves: d.lights.length === 6 ? 3 : 4 }) }));
+      m.scope("sills", () => sills(t, saloon, s, mine));
+      // a side repeater in the pier between the outer sections' two windows
       if (i !== 1) m.scope("indicator", () => {
         const x = t.fx(i === 0 ? 4.85 : 23.35);
-        t.sideLamp(saloon, s, { x0: x - 0.03, x1: x + 0.03, y0: t.fy(1.95), y1: t.fy(2.13) });
+        t.sideLamp(saloon, s, { x0: x - 0.035, x1: x + 0.035, y0: 2.0, y1: 2.13 });
       });
-      if (i === 1) m.scope("fleet number", () => t.inscription(saloon, s, t.fx(12.4), [{ text: KT8_NUMBER, y: t.fy(1.05), h: 0.16 }], 0.006, livery === "red" ? "white" : "marking"));
+      m.scope("fleet number", () => {
+        // Ostrava's stands on the middle section, Prague's by the end doors
+        if (livery === "redWhite" ? i === 1 : i !== 1) t.inscription(saloon, s, t.fx([3.45, 15.9, 24.95][i]!), [{ text: P.number, y: livery === "redWhite" ? 1.15 : 1.27, h: livery === "redWhite" ? 0.11 : 0.18 }], 0.006, P.marking);
+      });
+      m.scope("vents", () => { for (const x of [[4.3], [12.6], [19.0, 24.1]][i]!) louvre(t, saloon, s, x, 1.08, 1.32); });
     });
-    for (const e of [1, -1]) {
-      if ((e > 0 && i !== 0) || (e < 0 && i !== 2)) continue;
-      const v = vols[e > 0 ? 0 : 1]!;
-      m.scope(endName(e), () => {
-        m.scope("lamps", () => {
-          for (const u of [9.5, 20.5]) t.lamp(v, e, u, 27.5, e > 0 ? 0.08 : 0.06, e > 0 ? "lampHead" : "lampRed");
-        });
-        // the amber top of the lamp column on each chamfered cab corner
-        m.scope("indicators", () => {
-          const [xa, xb] = e > 0 ? [0.62, 0.76] : [27.54, 27.68];
-          for (const s of sides) m.scope(sideName(s), () => t.sideLamp(v, s, { x0: t.fx(xb), x1: t.fx(xa), y0: t.fy(1.42), y1: t.fy(1.62) }));
-        });
-        m.scope("coupler", () => t.coupler(e, t.fx(e > 0 ? 0.9 : 27.4), t.fx(e > 0 ? 0 : 28.3), t.fy(0.6)));
+    if (end) m.scope(endName(e), () => {
+      m.scope("bumper", () => end.bumper("bumperGrey", 0.09));
+      m.scope("cab windows", () => end.sideBars("frame"));
+      m.scope("lamps", () => {
+        for (const sg of [-1, 1]) m.scope(sg < 0 ? "left" : "right", () => end.headlight(sg * 0.57, 1.04, 0.095, e > 0 ? "lampHead" : "lampClear"));
       });
-    }
+      // the lamp column on each cab side: amber, clear, red
+      m.scope("indicators", () => {
+        for (const sg of [-1, 1]) m.scope(sg * e < 0 ? "right side" : "left side", () => end.cluster(sg, 0.12, 1.31, ["lampAmber", "lampClear", e > 0 ? "reflector" : "lampRed"]));
+      });
+      m.scope("reflectors", () => { for (const sg of [-1, 1]) end.bumperDisc("reflector", sg * 0.56, 0.045); });
+      m.scope("fleet number", () => end.text(P.marking, P.number, 0, livery === "redWhite" ? 1.03 : 1.01, livery === "redWhite" ? 0.12 : 0.15));
+      if (livery === "modern") m.scope("maker's plate", () => end.text("darkGrey", "CKD", 0.42, 1.295, 0.07));
+      if (P.board) m.scope("destination", () => {
+        end.plate("white", 0, 2.73, 0.72, 0.16, 0.008, 0.01);
+        end.text("marking", P.board!, 0, 2.695, 0.075, 0.014);
+      });
+      m.scope("wipers", () => {
+        for (const lat of [-0.38, 0.38]) end.wiper([lat, 1.55], [lat - 0.1, 1.95], 0.5);
+      });
+      m.scope("mirrors", () => end.mirrors(P.mirrors, "white", livery === "modern" ? 0.6 : undefined));
+      m.scope("coupler", () => t.coupler(e, t.fx(e > 0 ? 0.9 : 27.4), t.fx(e > 0 ? 0 : 28.3), t.fy(0.6)));
+      m.scope("pilot", () => end.pilot(0.3));
+    });
+    // the lit number box over the cab, at the viewer's left of each end
+    const routeBox = () => m.scope("route box", () => {
+      const X = (d: number) => e * (e * t.fx(e > 0 ? a : b) - d), z = e * 0.5;
+      m.scope("box", () => m.box(P.routeBox, X(0.95), z, 0.4, 0.58, 3.1, 3.62));
+      for (const [k, x] of [[1, X(0.75)], [-1, X(1.15)]] as const) m.scope(k > 0 ? "front" : "back", () => {
+        const q = k * e;
+        m.slab("white", [[x + q * 0.008, 3.2, z - 0.23], [x + q * 0.008, 3.56, z - 0.23], [x + q * 0.008, 3.56, z + 0.23], [x + q * 0.008, 3.2, z + 0.23]], [-q * 0.02, 0, 0]);
+        m.facets("routeInk", strokeText(P.route, -strokeWidth(P.route, 0.15, 0.04) / 2, 3.25, 0.26, 0.15, 0.04, false, 0.045).map(([u, v]): [number, number, number] => [x + q * 0.013, v, z - q * u]), [q, 0, 0]);
+      });
+      for (const g of [-1, 1]) m.scope(g > 0 ? "left" : "right", () => {
+        const x = X(0.95), zs = z + g * 0.29;
+        m.slab("white", [[x - 0.15, 3.2, zs + g * 0.008], [x - 0.15, 3.56, zs + g * 0.008], [x + 0.15, 3.56, zs + g * 0.008], [x + 0.15, 3.2, zs + g * 0.008]], [0, 0, -g * 0.02]);
+        m.facets("routeInk", strokeText(P.route, -strokeWidth(P.route, 0.13, 0.04) / 2, 3.25, 0.26, 0.13, 0.04, false, 0.04).map(([u, v]): [number, number, number] => [x + g * u, v, zs + g * 0.013]), [0, 0, g]);
+      });
+    });
     m.scope("roof equipment", () => {
       if (i === 0) {
         m.scope("pantographs", () => m.scope("pantograph", () => t.diamond(t.fx(3.75), t.fy(3.4), TRAM_WIRE)));
-        m.scope("equipment box", () => t.roofBox("roofBox", livery === "modern" ? 3.1 : 5.8, 10.3, 3.38, 3.7, 0.7, 0.1));
-        m.scope("route box", () => t.roofBox("roofBox", 1.1, 1.6, 3.38, 3.8, 0.3, 0.03));
+        m.scope("equipment box", () => roofCover(m, P.cover, t.fx(10.3), t.fx(5.8), 3.13, 3.43, 0.75, 0.2));
+        routeBox();
       }
+      // the ribbed resistor cover along the middle section
+      if (i === 1) m.scope("resistor box", () => roofCover(m, "coverGrey", t.fx(16.9), t.fx(12.0), 3.13, 3.45, 0.7, 0.14, 16));
       if (i === 2) {
         // the second collector, folded down (one raised per tram)
         m.scope("pantographs", () => m.scope("pantograph (folded)", () => t.diamond(t.fx(24.55), t.fy(3.4), t.fy(3.4) + 0.62, { folded: true })));
-        m.scope("equipment box", () => t.roofBox("roofBox", 18, livery === "modern" ? 25.2 : 22.5, 3.38, 3.7, 0.7, 0.1));
-        m.scope("route box", () => t.roofBox("roofBox", 26.7, 27.2, 3.38, 3.8, 0.3, 0.03));
+        m.scope("equipment box", () => roofCover(m, P.cover, t.fx(22.5), t.fx(18), 3.13, 3.43, 0.75, 0.2));
+        routeBox();
       }
     });
     m.scope("running gear", () => {
@@ -886,7 +1034,7 @@ export function tatraKt8(params?: ParamValues): MeshBuilder {
         const own = i === 1 ? k === 1 || k === 2 : i === 0 ? k === 0 : k === 3;
         // the middle section draws the two bogies under the joints, each carrying both its neighbours
         const carries = k === 1 ? [0, 1] : k === 2 ? [1, 2] : undefined;
-        if (own) m.scope(`bogie ${k + 1}`, () => m.bogie(() => t.tramBogie(x, 1.9, TRAM_WHEEL_R, t.fy(0.7)), carries ? { sections: carries } : {}));
+        if (own) m.scope(`bogie ${k + 1}`, () => m.bogie(() => t3Bogie(m, t.fx(x), 1.9, TRAM_WHEEL_R, t.fy(0.7)), carries ? { sections: carries } : {}));
       });
     });
   };
@@ -901,12 +1049,13 @@ export function tatraKt8Lod(params?: ParamValues): MeshBuilder {
   const livery = resolveParams(KT8_PARAMS, params).livery as Kt8Livery;
   const P = KT8_LIVERIES[livery];
   return tramLod({
-    map: KT8_MAP, palette: kt8Palette(P), section: KT8_SECTION, body: KT8_BODY,
-    bodies: KT8_BODIES, cabs: [1.4, 26.9], ...kt8Bands(P), glass: ["glass"],
+    map: KT8_MAP, palette: kt8Palette(P), section: KT8_SECTION, body: KT8_LOD_BODY,
+    bodies: KT8_BODIES, cabs: [0.5 + KT8_JOIN, 27.8 - KT8_JOIN], ...kt8Bands(P), glass: ["glass"],
     windows: { right: KT8_WINDOWS, left: KT8_WINDOWS },
     roofBoxes: [
-      { x: [livery === "modern" ? 3.1 : 5.8, 10.3], y: [3.38, 3.7], half: 0.7 },
-      { x: [18, livery === "modern" ? 25.2 : 22.5], y: [3.38, 3.7], half: 0.7 },
+      { x: [5.8, 10.3], y: [3.38, 3.7], half: 0.7 },
+      { x: [12.0, 16.9], y: [3.38, 3.72], half: 0.65 },
+      { x: [18, 22.5], y: [3.38, 3.7], half: 0.7 },
       ...([[1.1, 1.6], [26.7, 27.2]] as const).map(([a, b]) => ({ x: [a, b] as [number, number], y: [3.38, 3.8] as [number, number], half: 0.3, optional: true })),
     ],
     // the two bogies under the joints ride with the middle section, as in full detail
