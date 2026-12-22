@@ -11,6 +11,8 @@ import {
   arm, bogies, classic, diamond, doorsAt, g, jacobs, lay, liveryParam, lowFloor, lrv, NO_COLLECTOR, pole, portals, pusherPlate, secDoors, tramDesign, guided, truck, vintage, doubleDeck,
   type WorldTram,
 } from "./worldTramShapes.ts";
+import { bordeauxCitadisSpec } from "./tramCitadisBordeaux.ts";
+import { forCitySpec } from "./tramSkoda15t.ts";
 
 const lod = (s: WorldTramSpec): MeshBuilder => worldTramLod(s, tramLodBudget(s));
 
@@ -134,43 +136,8 @@ export function skoda14tSpec(): WorldTramSpec {
 
 export const SKODA_15T_PARAMS: readonly ParamSpec[] = [liveryParam(["prague", "Prague"], ["riga", "Riga"])];
 
-/**
- * The ForCity's nose (the Porsche-designed front): an almost upright screen
- * whose corners lean in under a rounded hood, a silver lamp band under it and
- * the red bumper below.
- */
-const FORCITY_NOSE: EndShape = {
-  plan: [[0, 0.74], [0.15, 0.87], [0.4, 0.95], [0.75, 1]],
-  upper: [[0, 0.56], [0.35, 0.77], [0.75, 0.91], [1.1, 1]],
-  top: [[0, 0.05], [0.3, 0.76], [0.6, 0.93], [0.95, 1]],
-  apron: [[0, 0.45], [0.12, -1]],
-};
-
 export function skoda15tSpec(p?: ParamValues): WorldTramSpec {
-  const riga = resolveParams(SKODA_15T_PARAMS, p).livery === "riga";
-  const l = lay([7.6, 7.6, 7.6, 7.6], 0.4);
-  return lowFloor({
-    sections: [7.6, 7.6, 7.6, 7.6], width: 2.46, height: 3.5, front: "pointed",
-    doors: [[1.95, 3.15], ...secDoors(l, 1.3, [1, 0.3], [1, 5.35], [2, 0.3], [2, 5.35]), [l.at(3, 4.6), l.at(3, 5.8)]],
-    trucks: bogies(1.8, l.at(0, 4.6), l.mid(1), l.mid(2), l.at(3, 3.0)),
-    collector: arm(l.mid(1) + 1.6),
-    // Prague: red below, a silver band, the black window band, a red cant rail (the photographed 9203); Riga white
-    colors: riga
-      ? { skirt: "#d1222b", body: "#f2f2ef", band: "#1d1f22", top: "#d1222b", frame2: "#1d1f22" }
-      : { skirt: "#d2232a", band: "#b9bcbf", body: "#1c1d20", top: "#d2232a", frame2: "#1c1d20" },
-    paint: [[0.9, "skirt"], [1.18, "band"], [3.12, "body"], [3.6, "top"]],
-    roofBoxes: [[0.8, 6.8, 0.95, 0.38, "body", 0.9], [24.8, 30.6, 0.95, 0.38, "body", 0.9]],
-    over: {
-      frontShape: FORCITY_NOSE, screen: [1.32, 3.2], sign: 0.3,
-      cabPaint: [[0.62, "skirt"], [0.68, "frame2"], [0.98, "skirt"], [1.24, "band"], [1.32, "frame2"], [3.6, "top"]],
-      nose: {
-        heads: [[1.1, 0.74, 0.07], [1.1, 0.56, 0.05]], tails: [[0.8, 0.86, 0.035]],
-        wipers: [0.3], wiperLength: 1.05, mirrors: "arm", mirrorY: 2.85,
-        route: "18", number: ["9203", 0.4, 1.28, 0.075], badges: [[1.1, 0, 0.065, "frame2"]], indicators: [[1.1, 0.92]],
-        grille: [0.74, 0.86, 0.6, 2, "frame2"],
-      },
-    },
-  });
+  return forCitySpec(resolveParams(SKODA_15T_PARAMS, p).livery === "riga" ? "riga" : "prague");
 }
 
 export function skoda13tSpec(): WorldTramSpec {
@@ -660,7 +627,7 @@ export function florenceSirioSpec(p?: ParamValues): WorldTramSpec {
 
 export const CITADIS_PARAMS: readonly ParamSpec[] = [liveryParam(["bordeaux", "Bordeaux"], ["dublin", "Dublin"], ["dubai", "Dubai"])];
 
-/** The Citadis nose: a rounded bumper, the screen raked back from it, its corners leaning in under a hood. */
+/** The Dubai Tram's nose (worldTramsWorld.ts; the confirmed Citadis 402 has its own, tramCitadisBordeaux.ts): a rounded bumper, the screen raked back from it, its corners leaning in under a hood. */
 const CITADIS_NOSE: EndShape = {
   plan: [[0, 0.58], [0.3, 0.79], [0.7, 0.92], [1.2, 0.98], [1.7, 1]],
   upper: [[0, 0.44], [0.5, 0.68], [1.0, 0.86], [1.5, 0.96], [1.95, 1]],
@@ -695,10 +662,7 @@ export function citadis402(colors: Record<string, string>, paint: WorldTramSpec[
 }
 
 export function alstomCitadisSpec(p?: ParamValues): WorldTramSpec {
-  const v = resolveParams(CITADIS_PARAMS, p).livery;
-  if (v === "dublin") return citadis402({ skirt: "#5c6064", body: "#d9dcde", band: "#6d2077" }, [[0.62, "skirt"], [0.82, "band"], [3.6, "body"]]);
-  if (v === "dubai") return citadis402({ skirt: "#5c6064", body: "#e9ecef", band: "#1d5fae" }, [[0.62, "skirt"], [0.82, "band"], [3.6, "body"]], { width: 2.65 });
-  return citadis402({ skirt: "#4a4d51", body: "#d9dcde", band: "#a7aaad" }, [[0.62, "skirt"], [2.95, "body"], [3.6, "band"]]);
+  return bordeauxCitadisSpec(String(resolveParams(CITADIS_PARAMS, p).livery));
 }
 
 export const CITADIS_X05_PARAMS: readonly ParamSpec[] = [liveryParam(["sydney", "Sydney"], ["nice", "Nice"])];

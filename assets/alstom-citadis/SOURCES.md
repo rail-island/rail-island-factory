@@ -10,7 +10,12 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-15tenerife-tram.jpg` | 15tenerife tram.jpg | https://commons.wikimedia.org/wiki/File:15tenerife_tram.jpg | Espen Franck-Nielsen | CC BY-SA 4.0 | shape, proportions and colours |
+| `photo-15tenerife-tram.jpg` | 15tenerife tram.jpg | https://commons.wikimedia.org/wiki/File:15tenerife_tram.jpg | Espen Franck-Nielsen | CC BY-SA 4.0 | a sister Citadis (Tenerife): not used for the shape |
+| `photo-tramway-bordeaux-face-avant.jpg` | Tramway-bordeaux-face-avant.jpg | https://commons.wikimedia.org/wiki/File:Tramway-bordeaux-face-avant.jpg | Pline | CC BY-SA 3.0 | the head-on face: the oval dark mask, the single lamp, the display, the grey surround |
+| `photo-citadis-402-bordeaux-1.jpg` | Citadis 402 Bordeaux 1.jpg | https://commons.wikimedia.org/wiki/File:Citadis_402_Bordeaux_1.jpg | kallerna | CC BY-SA 4.0 | the whole side: sections, doors, windows, roof line |
+| `photo-alstom-citadis-402-bordeaux.jpg` | Alstom Citadis 402 Bordeaux.jpg | https://commons.wikimedia.org/wiki/File:Alstom_Citadis_402_Bordeaux.jpg | Maurits90 | CC0 | the nose three-quarter: the bulging screen, the arched side window |
+| `photo-citadis-402-luas-green-line.jpg` | Citadis 402 LUAS green line.jpg | https://commons.wikimedia.org/wiki/File:Citadis_402_LUAS_green_line.jpg | Kevin.B | CC BY-SA 4.0 | Dublin's livery (its nose is a different one) |
+| `photo-bordeaux-tram-on-bridge.jpg` | Bordeaux tram on bridge.jpg | https://commons.wikimedia.org/wiki/File:Bordeaux_tram_on_bridge.jpg | Smiley.toerist | CC BY-SA 3.0 | a true side view of the whole tram: section lengths, doors, the nose's profile, arch and cab window |
 
 ## Published figures
 

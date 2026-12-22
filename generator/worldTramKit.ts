@@ -153,6 +153,8 @@ export interface TruckSpec {
   kind: "bogie" | "truck" | "jacobs" | "portal" | "guided";
   /** Its wheelbase (a portal or guided axle: 0). */
   wb: number;
+  /** A bogie's side covers, turning with it over the wheels: their paint (none by default). */
+  cover?: string;
 }
 
 /** Whether a truck stands under a joint, carrying the sections either side. */
@@ -603,6 +605,15 @@ function truck(t: Tram, s: WorldTramSpec, k: TruckSpec, x: number, top: number, 
       if (k.wb > 1.2) {
         const motor = ngon(10, 0.16, 0, x, ay + 0.02);
         m.sweep("bogie", "z", motor, -0.4, motor, 0.4);
+      }
+    });
+    if (k.cover) m.scope("covers", () => {
+      // clear of the axle boxes, under the skirt's cut-out
+      const [a, y1] = [k.wb / 2 + r, 2 * r - 0.04];
+      const ring: Ring = [[x - a, 0.15], [x + a, 0.15], [x + a, y1 - 0.14], [x + a - 0.14, y1], [x - a + 0.14, y1], [x - a, y1 - 0.14]];
+      for (const sd of [-1, 1]) {
+        const [w0, w1] = side(sd, hz + 0.04, s.width / 2 - 0.015);
+        m.sweep(k.cover!, "z", ring, w0, ring, w1);
       }
     });
   };
