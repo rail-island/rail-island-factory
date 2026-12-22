@@ -37,6 +37,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-bristol-lodekka": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (half cab, bonnet, open rear platform)." },
   ],
+  "proc-vehicle-bus-1": [
+    { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it after its own drawing (dropped driver's window, unequal windows, one diagonal between blue and mint, stepped tail)." },
+  ],
   "proc-vehicle-bussing-d2u": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (visor over the windscreen, chrome grille bars, three-leaf rear door)." },
   ],

@@ -8,9 +8,9 @@
 import { ngon, type MeshBuilder } from "./meshBuilder.ts";
 import type { Arch, Paint } from "./busBody.ts";
 import { BusDraft, type Axle, type BusSpec, type DoorStyle, type PaneStyle } from "./busAssembly.ts";
-import { bentSlab, busPalette, endBadge, endLamp, endLettering, endShape, endSlab, mirror, sideSlab, wiper, type BusFrame } from "./busKit.ts";
-import type { Vec3 } from "./meshCore.ts";
+import { busPalette, endBadge, endLamp, endLettering, endShape, endSlab, mirror, sideSlab, wiper, type BusFrame } from "./busKit.ts";
 import { citybusSpec } from "./citybus.ts";
+import { bus1Spec } from "./bus1.ts";
 import { block } from "./vehicleParts.ts";
 import { CITARO, CITARO_JOIN, CITARO_LIVERY, citaroDetails, LINE, O345, O345_JOIN, O345_LIVERY, o345Details, type CitaroLivery } from "./mercedesCity.ts";
 
@@ -201,30 +201,6 @@ export function armMirrors(c: CityCtx, y: number): void {
   c.d.fit("mirrors", c.nose, () => {
     for (const s of [-1, 1]) mirror(c.m(), c.frame, s, c.nose, y, { h: 0.38, w: 0.18, drop: 0.06 });
   });
-}
-
-/** Square headlamps in a housing at the nose's lower corners. */
-function cornerLamps(c: CityCtx, y0: number, y1: number, w: number, inset: number, housing = "frame"): void {
-  for (const s of [-1, 1]) {
-    const z1 = s * (c.hw - inset);
-    const z0 = z1 - s * w;
-    endSlab(c.m(), housing, c.frame, 1, Math.min(z0, z1) - 0.02, Math.max(z0, z1) + 0.02, y0 - 0.02, y1 + 0.02, 0.008);
-    endSlab(c.m(), "lampHead", c.frame, 1, Math.min(z0, z1), Math.max(z0, z1) - w * 0.45, y0 + 0.01, y1 - 0.01, 0.016);
-    endSlab(c.m(), "lampAmber", c.frame, 1, Math.max(z0, z1) - w * 0.4, Math.max(z0, z1), y0 + 0.01, y1 - 0.01, 0.016);
-  }
-}
-
-/** Tail lamp columns at the rear corners: amber, red, red, reversing white, top down. */
-function tailLamps(c: CityCtx, y0: number, inset: number, w = 0.16): void {
-  for (const s of [-1, 1]) {
-    const zc = s * (c.hw - inset - w / 2);
-    const rows: Array<[string, number]> = [["lampHead", 0.1], ["lampRed", 0.14], ["lampRed", 0.14], ["lampAmber", 0.12]];
-    let y = y0;
-    for (const [mat, h] of rows) {
-      endSlab(c.m(), mat, c.frame, -1, zc - w / 2, zc + w / 2, y, y + h - 0.01, 0.015);
-      y += h;
-    }
-  }
 }
 
 /**
@@ -484,114 +460,7 @@ export function solarisUrbino15Lod(): MeshBuilder {
   return cityBusLod(urbinoSpec());
 }
 
-// --- Bus 1 -------------------------------------------------------------------------
-//
-// vlakosimdb's own generic coach: a plain box, a blue body under a long window
-// band, a mint sweep rising toward the rear, and a mint tail. Dressed as an
-// intercity coach: a wide two-leaf front door, headlamp clusters and a grille,
-// luggage bays between the axles, amber side markers, an air-conditioning unit
-// and hatches on the roof, a rear window over the engine's louvres.
-
-function bus1Spec(): CitySpec {
-  return {
-    livery: { body: "#3152a5", mint: "#42e8b0", band: "#1b1d20", bumper: "#26282c", pod: "#3152a5", roofUnit: "#c9ccd1", marker: "#ff9a2e" },
-    nose: 0.1, tail: 11.4, length: 11.3,
-    bodies: [[0.1, 11.4]],
-    axles: [{ u: 2.55, dual: false }, { u: 8.1, dual: true, drive: true }],
-    wheelRadius: 0.5, hw: 1.2, bottom: 0.32, belt: 1.6, eave: 2.86, roof: 3.0, tumble: 0.02, corner: 0.1,
-    front: { from: 1.3, rake: 0.18, cap: 0.15, low: 0.15, chamfer: [0.2, 0.08] },
-    rear: { from: 2.7, rake: 0.05, cap: 0.12, low: 0.4, chamfer: [0.2, 0.08] },
-    paint: [
-      { u0: -1, u1: 12, y0: 1.6, y1: 2.78, mat: "band" },
-      // after the band, so the tail is mint all over (native rear)
-      { u0: 10.9, u1: 12, y0: 0.32, y1: 3.1, mat: "mint" },
-      { u0: -1, u1: 0.35, y0: 0.32, y1: 0.6, mat: "bumper" },
-    ],
-    pane: { glass: [1.7, 2.7], surround: [1.64, 2.76], inset: 0.04, glassMat: "glassLight" },
-    pitch: 2.0,
-    door: { bottom: 0.36, top: 2.7, leafMat: "frame", panes: [[0.45, 2.62]], leafWidth: 0.6 },
-    // the front door, 1.15 m wide: two leaves ahead of the front axle
-    doors: [[0.25, 1.4]],
-    windows: [[0.25, 11.0]],
-    arch: { half: 0.6, side: 0.66, top: 1.12 },
-    tyres: { single: [0.92, 1.18], inner: [0.62, 0.88], outer: [0.91, 1.17] },
-    maxSteerDeg: 45,
-    detail: true,
-    details: (c) => {
-      const { x } = c;
-      // the mint sweep under the windows, its lower edge falling from u 5.75 to the
-      // tail as the native z_inc/z_dec draw it, held above the rear arch's crown
-      // (the texture paints over the wheel); one closed strip (bentSlab), both sides
-      // from afar: the sweep as two convex pieces, the mint tail's last half metre of the sides
-      for (const s of [-1, 1]) {
-        c.d.sideShape(s, "mint", [[x(5.75), 1.58], [x(5.75), 1.45], [x(7.3), 1.18], [x(8.8), 1.18], [x(8.8), 1.58]]);
-        c.d.sideShape(s, "mint", [[x(8.8), 1.58], [x(8.8), 1.18], [x(9.5), 0.6], [x(11.0), 0.32], [x(11.0), 1.58]]);
-        c.d.sidePaint(s, "mint", [c.tail, x(10.9)], [0.32, 3.1]);
-      }
-      c.d.fit("sweep", x(8), () => {
-        const lower: Array<[number, number]> = [[5.75, 1.45], [7.3, 1.18], [8.8, 1.18], [9.5, 0.6], [10.25, 0.45], [11.0, 0.32]];
-        for (const s of [-1, 1]) {
-          const z = s * (c.hw + 0.006);
-          bentSlab(c.m(), "mint", lower.map(([u, y]): [Vec3, Vec3] => [[x(u), 1.58, z], [x(u), y, z]]), [0, 0, -s * 0.03]);
-        }
-      });
-      // the luggage bays between the axles: three hatches a side, each a body panel
-      // over a dark recess (the seams), a chrome handle at its foot
-      c.d.fit("luggage hatches", x(5.35), () => {
-        const edges = [3.35, 4.68, 6.02, 7.35];
-        for (const s of [-1, 1]) {
-          sideSlab(c.m(), "frame", c.frame, s, x(edges[3]!), x(edges[0]!), 0.42, 1.12, 0.006);
-          for (let i = 0; i < 3; i++) {
-            const [x0, x1] = [x(edges[i + 1]!) + 0.015, x(edges[i]!) - 0.015];
-            sideSlab(c.m(), "body", c.frame, s, x0, x1, 0.435, 1.105, 0.012);
-            sideSlab(c.m(), "chrome", c.frame, s, (x0 + x1) / 2 - 0.12, (x0 + x1) / 2 + 0.12, 0.5, 0.54, 0.02);
-          }
-        }
-      });
-      // amber markers low on the sides, behind the door and behind the rear wheels
-      c.d.fit("side markers", x(5.4), () => {
-        for (const s of [-1, 1]) for (const u of [1.75, 9.2]) sideSlab(c.m(), "marker", c.frame, s, x(u) - 0.05, x(u) + 0.05, 0.5, 0.56, 0.016);
-      });
-      const ws = windscreen(c, 1.45, 2.68, 1.08, [2.42, 2.64], [[-0.98, 0.95, 7], [0.04, 0.95, 7]]);
-      c.d.fit("front", c.nose, () => {
-        ws();
-        // headlamp clusters in the corners, a grille between them, a badge over it
-        cornerLamps(c, 0.62, 0.8, 0.46, 0.08);
-        endSlab(c.m(), "grille", c.frame, 1, -0.5, 0.5, 0.66, 0.98, 0.008);
-        for (let i = 0; i < 4; i++) endSlab(c.m(), "chrome", c.frame, 1, -0.46, 0.46, 0.7 + i * 0.075, 0.72 + i * 0.075, 0.016);
-        endSlab(c.m(), "chrome", c.frame, 1, -0.16, 0.16, 1.08, 1.16, 0.014);
-        // fog lamps in the bumper, the plate between them
-        for (const s of [-1, 1]) endSlab(c.m(), "lampHead", c.frame, 1, s * 0.85 - 0.09, s * 0.85 + 0.09, 0.42, 0.5, 0.016);
-        // a coach's twin round headlamps in each cluster, the bumper's rubber strip, a tow eye
-        for (const s of [-1, 1]) for (const dz of [0.14, 0.26]) roundLamp(c, 1, "lampHead", s * (c.hw - 0.08 - dz), 0.71, 0.055, 0.024);
-        endSlab(c.m(), "rubber", c.frame, 1, -1.16, 1.16, 0.55, 0.58, 0.012);
-        endSlab(c.m(), "frame", c.frame, 1, 0.4, 0.55, 0.42, 0.5, 0.02);
-        endSlab(c.m(), "plate", c.frame, 1, -0.26, 0.26, 0.4, 0.52, 0.016);
-      });
-      c.d.glaze(-1, -0.95, 0.95, 2.05, 2.6);
-      c.d.endPaint(-1, 0.32, 0.6, "bumper");
-      c.d.fit("rear", c.tail, () => {
-        // the rear window, the engine's louvres under it, the lamps, the bumper and plate
-        endSlab(c.m(), "frame", c.frame, -1, -1.0, 1.0, 2.0, 2.65, 0.01);
-        endSlab(c.m(), "glassDark", c.frame, -1, -0.95, 0.95, 2.05, 2.6, 0.02);
-        for (let i = 0; i < 7; i++) endSlab(c.m(), "grille", c.frame, -1, -0.8, 0.8, 1.2 + i * 0.1, 1.25 + i * 0.1, 0.012);
-        tailLamps(c, 0.7, 0.04);
-        endSlab(c.m(), "bumper", c.frame, -1, -1.18, 1.18, 0.34, 0.6, 0.008);
-        endSlab(c.m(), "plate", c.frame, -1, -0.26, 0.26, 0.4, 0.52, 0.016);
-        // the engine flap's seam and latches, the badge, the plate lamp, the reflectors
-        for (const [z0, z1, y0, y1] of [[-0.9, 0.9, 1.92, 1.94], [-0.9, -0.88, 1.0, 1.94], [0.88, 0.9, 1.0, 1.94]] as const) endSlab(c.m(), "frame", c.frame, -1, z0, z1, y0, y1, 0.006);
-        for (const s of [-1, 1]) endSlab(c.m(), "chrome", c.frame, -1, s * 0.5 - 0.07, s * 0.5 + 0.07, 1.08, 1.11, 0.016);
-        endSlab(c.m(), "chrome", c.frame, -1, -0.16, 0.16, 1.02, 1.1, 0.014);
-        endSlab(c.m(), "chrome", c.frame, -1, -0.1, 0.1, 0.53, 0.55, 0.018);
-        reflectors(c, 0.47, 0.1, 0.022);
-      });
-      // the air-conditioning unit over the front half, two roof hatches behind it
-      roofBox(c, "roof", x(6.0), x(3.0), -0.8, 0.8, 3.16, "roofUnit", 2.95);
-      for (const [u0, u1] of [[7.2, 7.9], [9.2, 9.9]] as const) roofBox(c, "roof hatches", x(u1), x(u0), -0.38, 0.38, 3.04, "frame", 2.95);
-      armMirrors(c, 2.4);
-    },
-  };
-}
+// --- Bus 1 (bus1.ts) -----------------------------------------------------------------
 
 export function bus1(): MeshBuilder {
   return cityBus(bus1Spec());

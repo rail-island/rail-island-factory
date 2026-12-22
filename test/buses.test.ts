@@ -157,7 +157,8 @@ describe("the buses", () => {
     const wheels = tris.filter((t) => t.material === "hub").length / (2 * 32 + 16);
     expect(wheels).toBeGreaterThanOrEqual(4);
     expect(nuts).toBe(wheels * 10);
-    for (const scope of ["arch-trims", "mudflaps", "side-markers", "side-route-display", "rear-route-display"]) {
+    // Bus 1's drawing has no route displays
+    for (const scope of ["arch-trims", "mudflaps", "side-markers", ...(id === "proc-vehicle-bus-1" ? [] : ["side-route-display", "rear-route-display"])]) {
       expect(tris.some((t) => t.leaf.split("/").some((p) => p.startsWith(scope))), scope).toBe(true);
     }
   });
