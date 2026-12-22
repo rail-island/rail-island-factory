@@ -225,7 +225,26 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 
 ## lner-a3
 
-Not redrawn yet.
+`generator/lnerA3.ts`, held by `test/face-lner-a3.test.ts`. 60103 side-on gives 84 px/m by its axles (1.29, 3.195, 4.871,
+7.081, 9.291, 12.187 m from the front buffers); 4472's works photograph gives the state of the 1920s. One livery, one state:
+
+- **Front**: a round door 1.6 m wide in its rim on a smokebox of 1.86 m, two straps from the hinge on the engine's left;
+  4472's straps and centre plate are bright, 60103 has its number plate over the upper one and the 34A shed plate.
+- **Front**: a flat red beam between low side strips of the running board, two curved frame plates and a well behind it;
+  "No 4472" on 4472's white-edged beam, plain on 60103; two white lamps.
+- **Front**: steam pipes leaning from the smokebox out to the cylinders; German-type deflectors on 60103 only.
+- **Top**: the chimney at 2.6 m, single (4472) or long and double (60103); a round dome at 6.45 m (4472) or the long
+  low one from 7.1 to 8.9 m (60103); all below 3.99 m, on a boiler that grows from 1.83 to 2.0 m across.
+- **Side**: the running board rises from 1.36 m at the beam to 1.72 over the cylinders and 1.9 over the drivers, then
+  drops to 1.28 m before the cab; three low splashers, the curved FLYING SCOTSMAN plate on the middle one.
+- **Side**: the firebox sheet's leaning front edge; a cab 1.66 m long and 2.6 m tall, two windows a side at 2.6 - 3.2 m,
+  its rear edge cut in an S, the number on a lined panel below.
+- **Tender**: four axles, plain high sides turned in at the top (black on 4472), L N E R in gold shaded red or the lion
+  crest, arched plates over the coal.
+- **Rear**: the corridor connection 1.2 m wide to 3.45 m between green plates, a round window on the right.
+
+Known differences: the third cylinder and its valve gear are not drawn; the crest is a few flat shapes; the bogie has no
+frame of its own; the tender's front plate and the backhead are simplified.
 
 ## gwr-castle
 

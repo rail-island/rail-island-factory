@@ -26,6 +26,7 @@ import { JS_WORLD, jsLodSpec, jsSpec } from "./cnJs.ts";
 import { RENFE242F_WORLD, renfe242fLodSpec, renfe242fSpec } from "./es242f.ts";
 import { SNCF241P_WORLD, sncf241pLodSpec, sncf241pSpec } from "./fr241p.ts";
 import { GWR_CASTLE_WORLD, gwrCastleLodSpec, gwrCastleSpec } from "./gwrCastle.ts";
+import { lnerA3LodSpec, lnerA3Spec } from "./lnerA3.ts";
 import { SNCF141R_WORLD, sncf141rLodSpec, sncf141rSpec } from "./fr141r.ts";
 
 /** A design: its engine and, by livery, the paint and number. */
@@ -117,12 +118,14 @@ export function renfe242fLod(v?: ParamValues): MeshBuilder { return steamLocoLod
 const lnerA4Params = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lner-a4"]!, v);
 export function lnerA4(v?: ParamValues): MeshBuilder { const p = lnerA4Params(v); return buildLoco(a4Spec(p.unit!, p.livery!)); }
 export function lnerA4Lod(v?: ParamValues): MeshBuilder { const p = lnerA4Params(v); return a4Lod(p.unit!, p.livery!); }
-export function lnerA3(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lner-a3", v)); }
-export function lnerA3Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lner-a3", v)); }
 // the GWR Castle is drawn from its own spec (gwrCastle.ts)
 const gwrCastleUnit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-gwr-castle"]!, v).unit!;
 export function gwrCastle(v?: ParamValues): MeshBuilder { return buildLoco(gwrCastleSpec(gwrCastleUnit(v))); }
 export function gwrCastleLod(v?: ParamValues): MeshBuilder { return steamLocoLod(gwrCastleLodSpec(gwrCastleUnit(v))); }
+// the A3 is drawn with its own parts (lnerA3.ts); its WORLD_STEAM entry gives the title, the measures and the livery keys
+const lnerA3Params = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lner-a3"]!, v);
+export function lnerA3(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return buildLoco(lnerA3Spec(p.unit!, p.livery!)); }
+export function lnerA3Lod(v?: ParamValues): MeshBuilder { const p = lnerA3Params(v); return steamLocoLod(lnerA3LodSpec(p.unit!, p.livery!)); }
 export function lmsBlackFive(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-lms-black-five", v)); }
 export function lmsBlackFiveLod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-lms-black-five", v)); }
 export function br9f(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-br-9f", v)); }
