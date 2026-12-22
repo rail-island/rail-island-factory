@@ -1,7 +1,6 @@
-import { lodBox, lodLoft } from './lodPrimitives.ts';
 import { lodBar, lodStack } from './lodAir.ts';
 import { lodBlock, LOD_GLASS, LOD_PALETTE, lodPolygon } from './lodKit.ts';
-// The procedural ships: a Viking Line style cruise ferry, a Soviet Kometa
+// The procedural ships: a Baltic cruise ferry (drawn in cruiseFerry.ts), a Soviet Kometa
 // hydrofoil (drawn in kometa.ts) and a white lake passenger motor ship, modelled on the photos in
 // assets/<folder>/ and reproducing the hand-authored GLBs of the same names in
 // the webapp's model database (rail-island-webapp db/ships/glb). See
@@ -28,18 +27,12 @@ import type { CatalogFields, ProceduralDesign } from "./design.ts";
 import { block } from "./vehicleParts.ts";
 import { hydrofoilFerry, hydrofoilFerryLod } from "./kometa.ts";
 import { measureWaterRig } from "./waterRig.ts";
+import { cruiseFerry, cruiseFerryLod } from "./cruiseFerry.ts";
+
+// the JS model bundles take a design's builders from this module (jsModel.ts)
+export { cruiseFerry, cruiseFerryLod };
 
 const PALETTE: Record<string, MaterialSpec> = {
-  // the cruise ferry
-  bootTopping: { color: "#2f3338", roughness: 0.7 },
-  hullRed: { color: "#c42a1e", roughness: 0.5 },
-  whitePaint: { color: "#f2efe8", roughness: 0.6 },
-  deckGrey: { color: "#9aa0a2" },
-  glassDark: { color: "#232b31", metallic: 0.2, roughness: 0.15, glass: true },
-  funnelGreen: { color: "#1f7a4d", roughness: 0.5 },
-  blackTrim: { color: "#1b1e21" },
-  lifeboatOrange: { color: "#e2691f", roughness: 0.5 },
-  steelGrey: { color: "#b9bcbd", metallic: 0.2, roughness: 0.5 },
   // the passenger ferry
   lakeWhite: { color: "#f3f4f1", roughness: 0.6 },
   bootStripe: { color: "#33413f", roughness: 0.6 },
@@ -66,7 +59,6 @@ function lerpTable(table: ReadonlyArray<readonly [number, number]>, x: number): 
 
 /** Maps a hull's local (length, height, beam) to the model: the length runs along x or z. */
 type Frame = (s: number, y: number, b: number) => Vec3;
-const ALONG_X: Frame = (s, y, b) => [s, y, b];
 const ALONG_Z: Frame = (s, y, b) => [b, y, s];
 
 const sub3 = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -379,147 +371,6 @@ function spaced(a: number, b: number, pitch: number): number[] {
   return Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 }
 
-// --- the cruise ferry ----------------------------------------------------------------
-//
-// A Baltic cruise ferry in the Viking Line mould (assets/cruise-ferry): a red
-// hull over dark boot topping with a white waterline, a raked bow over a
-// bulbous forefoot, a long white superstructure with rows of windows, lifeboats
-// in davits along the boat deck, a stepped forward block topped by the bridge
-// and its wings, a radar mast, and the raked funnel aft - green, white with the
-// red emblem, red, black top. 155 m long, 24.4 m in the beam, 45.9 m to the
-// mast top; bow at +X.
-
-const CF_PLAN: Array<[number, number]> = [
-  [-77.5, 9.4], [-75, 9.7], [-70, 10.5], [-64, 11.0], [-60, 11.4], [-50, 11.85], [-40, 11.97], [-30, 12.0],
-  [10, 12.0], [20, 11.85], [30, 11.55], [40, 10.65], [45, 10.1], [50, 9.2], [55, 8.1], [60, 7.2], [65, 5.2],
-  [70, 3.7], [72, 2.6], [74, 1.9], [76, 0.9], [77.5, 0.12],
-];
-const CF_KEEL: Array<[number, number]> = [
-  [-77.5, 2.9], [-75, 2.4], [-70, 1.05], [-64, 0.4], [-60, 0.08], [-58, 0], [38, 0], [50, 0.6], [56, 1.4],
-  [60, 2.4], [64, 3.6], [68, 5.0], [72, 6.2], [74.3, 7.8], [76, 9.0], [77.5, 10.2],
-];
-const CF_DECK: Array<[number, number]> = [
-  [-77.5, 13.9], [-40, 13.5], [0, 13.35], [30, 13.6], [45, 14.1], [55, 14.6], [62, 15.2], [68, 16.0], [72, 16.7], [77.5, 17.6],
-];
-/** Midship section: half-breadth fraction by height above the keel (round bilge). */
-const CF_MID: Array<[number, number]> = [[0, 0.4], [0.5, 0.46], [1.2, 0.6], [2, 0.71], [3, 0.82], [4, 0.88], [6, 0.94], [8, 0.975], [10, 0.99], [12, 1]];
-/** Stern section: fuller still, over a raised transom. */
-const CF_STERN: Array<[number, number]> = [[0, 0.6], [0.8, 0.74], [1.6, 0.83], [3.6, 0.94], [5.6, 0.975], [8, 1]];
-/** How far a station has gone over to the bow's V section (0 midship, 1 at the stem). */
-const CF_BOWNESS: Array<[number, number]> = [[20, 0], [30, 0.15], [45, 0.4], [55, 0.6], [60, 0.95], [63, 1]];
-const CF_STERNNESS: Array<[number, number]> = [[-65, 0], [-72, 0.5], [-75, 1]];
-
-const cfPlan = (s: number): number => lerpTable(CF_PLAN, s);
-const cfKeel = (s: number): number => lerpTable(CF_KEEL, s);
-const cfDeck = (s: number): number => lerpTable(CF_DECK, s);
-
-function cfHalfBeam(s: number, y: number): number {
-  const keel = cfKeel(s);
-  const h = Math.max(0, y - keel);
-  const depth = Math.max(0.1, cfDeck(s) - keel);
-  const mid = lerpTable(CF_MID, h);
-  const stern = lerpTable(CF_STERN, h);
-  const vee = Math.pow(Math.min(1, h / depth), 0.6);
-  const ws = lerpTable(CF_STERNNESS, s);
-  const wb = lerpTable(CF_BOWNESS, s);
-  const g = (mid * (1 - ws) + stern * ws) * (1 - wb) + vee * wb;
-  return cfPlan(s) * g;
-}
-
-/** The superstructure's half-width at s: `hw`, held inside the hull's deck edge, with a rounded aft end. */
-function cfHouse(hw: number, s0: number, aftR: number, inset = 0.45): (s: number) => number {
-  return (s) => Math.min(roundEnd(hw, aftR, s - s0), cfPlan(s) - inset);
-}
-
-// the forward block's stepped decks: rounded aft, tapering to the front
-const CF_D5 = (s: number): number => Math.min(roundEnd(10.85, 1.5, s - 6.1), roundEnd(10.85, 7, 55 - s), cfPlan(s) - 1.9, 10.85 - Math.max(0, s - 40) * 0.42);
-const CF_D6 = (s: number): number => Math.min(roundEnd(9.9, 1.5, s - 10), roundEnd(9.9, 6.5, 50 - s), 9.9 - Math.max(0, s - 36) * 0.45);
-const CF_D7 = (s: number): number => Math.min(roundEnd(9.35, 1.5, s - 13.9), roundEnd(9.35, 6, 45 - s), 9.35 - Math.max(0, s - 33) * 0.45);
-const CF_BRIDGE = (s: number): number => Math.min(roundEnd(8.65, 1.5, s - 18), roundEnd(8.65, 5, 41 - s), 8.65 - Math.max(0, s - 31) * 0.5);
-const CF_MONKEY = (s: number): number => Math.min(roundEnd(5, 1.0, s - 21), roundEnd(5, 3, 38 - s), 5 - Math.max(0, s - 33) * 0.6);
-
-/** One deck of the superstructure: white walls from y0 to y1, the deck on top white unless an open deck. */
-function cfTier(m: MeshBuilder, name: string, s0: number, s1: number, y0: number, y1: number, w: (s: number) => number, n = 40, top = "whitePaint"): void {
-  m.scope(name, () => {
-    const ring = planRing(s0, s1, w, n, "x");
-    m.prism("whitePaint", ring, y0, y1, false);
-    m.cap(top, ring, y1);
-  });
-}
-
-/** A lifeboat in its davits, centred at x on the side `side`. */
-function cfLifeboat(m: MeshBuilder, x: number, side: number): void {
-  const zc = side * 10.85;
-  const yc = 24.7;
-  m.scope("hull", () => spindle(m, "lifeboatOrange", "x", zc, yc, [
-    [x - 4.15, 0.25, 0.5], [x - 3.6, 0.8, 1.05], [x - 2.6, 1.08, 1.3], [x + 2.6, 1.1, 1.32], [x + 3.6, 0.85, 1.1], [x + 4.15, 0.25, 0.55],
-  ], 10));
-  m.scope("canopy", () => block(m, "whitePaint", x - 2.4, x + 2.4, yc + 0.6, yc + 1.45, zc - 0.75, zc + 0.75));
-  m.scope("davits", () => {
-    for (const dx of [-3.0, 3.0]) {
-      bar(m, "steelGrey", [x + dx, 23.4, side * 10.1], [x + dx, 26.6, side * 10.4], 0.12, 6);
-      bar(m, "steelGrey", [x + dx, 26.6, side * 10.4], [x + dx, 26.6, side * 11.3], 0.1, 6);
-    }
-  });
-}
-
-/** The funnel's plan at a height: an egg from the vertical aft edge at xa to the raked front at xf. */
-function cfFunnelRing(xa: number, xf: number, hw: number): Ring {
-  const n = 20;
-  const cx = (xa + xf) / 2;
-  const rx = (xf - xa) / 2;
-  const ring: Ring = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2;
-    const c = Math.cos(a);
-    const sn = Math.sin(a);
-    // a superellipse, fuller aft than forward
-    const ex = c >= 0 ? 1.8 : 2.6;
-    const px = Math.sign(c) * Math.pow(Math.abs(c), 2 / ex);
-    const pz = Math.sign(sn) * Math.pow(Math.abs(sn), 2 / 2.6);
-    ring.push([cx + rx * px, hw * pz]);
-  }
-  return orient(ring);
-}
-
-function cfFunnel(m: MeshBuilder): void {
-  const xa = -27.1;
-  const front = (y: number): number => -17.5 - ((y - 26.4) / (40 - 26.4)) * 3.5;
-  const half = (y: number): number => 2.95 - ((y - 26.4) / (40 - 26.4)) * 0.98;
-  const ring = (y: number): Ring => cfFunnelRing(xa, front(y), half(y));
-  const bands: Array<[string, number, number]> = [
-    ["funnelGreen", 26.4, 30.9], ["whitePaint", 30.9, 33.1], ["hullRed", 33.1, 38.25], ["blackTrim", 38.25, 40.0],
-  ];
-  m.scope("casing", () => {
-    for (const [mat, y0, y1] of bands) m.loft(mat, ring(y0), y0, ring(y1), y1, mat === "blackTrim");
-  });
-  m.scope("exhaust pipes", () => {
-    for (const z of [-0.7, 0.7]) {
-      m.emit("smoke", [-24.4, 41.3, z], 0.42);
-      m.prism("blackTrim", ngon(10, 0.42, 0, -24.4, z), 39.8, 41.3);
-    }
-  });
-  m.scope("emblem", () => {
-    // a red diamond outline on the white band, both sides
-    const cx = -23.3;
-    const cy = 32.0;
-    const rx = 1.45;
-    const ry = 0.85;
-    const t = 0.22;
-    for (const side of [1, -1]) {
-      const z = side * (half(cy) + 0.04);
-      const batch = new TriBatch();
-      const outer: Array<[number, number]> = [[cx + rx, cy], [cx, cy + ry], [cx - rx, cy], [cx, cy - ry]];
-      const inner: Array<[number, number]> = [[cx + rx - t * 1.7, cy], [cx, cy + ry - t], [cx - rx + t * 1.7, cy], [cx, cy - ry + t]];
-      for (let i = 0; i < 4; i++) {
-        const j = (i + 1) % 4;
-        batch.quad([outer[i]![0], outer[i]![1], z], [outer[j]![0], outer[j]![1], z], [inner[j]![0], inner[j]![1], z], [inner[i]![0], inner[i]![1], z], [0, 0, side]);
-      }
-      batch.draw(m, "hullRed");
-    }
-  });
-}
-
 /**
  * Sets a ship's water rig (waterRig.ts) off the drawn model: the waterline at
  * `draftFrac` of its height (the game's own figure, in SHIPS), the outline
@@ -533,166 +384,6 @@ function withWater(m: MeshBuilder, draftFrac: number, along: "x" | "z"): void {
   const hull = measureWaterRig(pos, draft, along, []);
   const width = Math.round(Math.max(0.6, hull.halfBeam * 0.5) * 1000) / 1000;
   m.rig = { ...(m.rig ?? {}), water: { ...hull, churn: [{ kind: "screw", at: [...hull.stern], width }] } };
-}
-
-export function cruiseFerry(): MeshBuilder {
-  const m = new MeshBuilder(PALETTE);
-  const F = ALONG_X;
-  const stations = [
-    -77.5, -76.5, -75, -73, -70, -67, -64, -60, -55, -50, -40, -30, -10, 10, 20, 30, 36, 42, 46, 50, 53, 56, 58, 60,
-    62, 64, 66, 68, 70, 71.5, 73, 74.3, 75.5, 76.5, 77.5,
-  ];
-  m.scope("hull", () => {
-    hullShell(m, {
-      frame: F,
-      stations,
-      keel: cfKeel,
-      deck: cfDeck,
-      halfBeam: cfHalfBeam,
-      bands: [
-        { mat: "bootTopping", top: () => 7.6, cuts: [0.04, 0.1, 0.18, 0.28, 0.42, 0.6, 0.8, 1] },
-        { mat: "whitePaint", top: () => 8.1 },
-        { mat: "hullRed", top: (s) => cfDeck(s) - lerpTable([[45, 0.35], [62, 0.8], [77.5, 1.0]], s), cuts: [0.3, 0.6, 1] },
-        { mat: "whitePaint" },
-      ],
-      deckMat: "deckGrey",
-    });
-    m.scope("bulbous bow", () => spindle(m, "bootTopping", "x", 0, 3.5, [
-      [61.5, 0.5, 0.6], [64, 1.25, 1.6], [67, 1.5, 1.95], [70.5, 1.45, 1.9], [73, 1.15, 1.45], [74.4, 0.7, 0.85], [75, 0.1, 0.1],
-    ], 12));
-    m.scope("portholes", () => {
-      for (const side of [1, -1]) {
-        const batch = new TriBatch();
-        for (const x of spaced(-58, 52, 4.4)) {
-          const z = side * (cfHalfBeam(x, 11.6) + 0.03);
-          const ring = ngon(8, 0.3, 0, x, 11.6);
-          for (let i = 1; i + 1 < ring.length; i++) {
-            batch.add([ring[0]![0], ring[0]![1], z], [ring[i]![0], ring[i]![1], z], [ring[i + 1]![0], ring[i + 1]![1], z], [0, 0, side]);
-          }
-        }
-        batch.draw(m, "glassDark");
-      }
-    });
-    m.scope("anchor pockets", () => {
-      // dark recesses drawn as panes on the flared bow, 4 cm off its surface
-      for (const side of [1, -1]) {
-        const batch = new TriBatch();
-        const p = (x: number, y: number): Vec3 => [x, y, side * (cfHalfBeam(x, y) + 0.04)];
-        batch.quad(p(64.1, 11.7), p(66.6, 11.7), p(66.6, 12.8), p(64.6, 12.8), [0.3, 0, side]);
-        batch.draw(m, "blackTrim");
-      }
-    });
-  });
-
-  m.scope("superstructure", () => {
-    // held inside the flared bow below the deck, too
-    cfTier(m, "decks 1-2", -74, 66, 13.2, 20.4, (s) => Math.min(cfHouse(11.45, -74, 8)(s), cfHalfBeam(s, 13.2) - 0.2), 40, "deckGrey");
-    cfTier(m, "deck 3", -69.9, 62.9, 20.4, 23.4, cfHouse(11.0, -69.9, 8, 1.0), 40, "deckGrey");
-    cfTier(m, "boat deck", -66, 60, 23.4, 26.4, cfHouse(10.3, -66, 8, 1.5));
-    cfTier(m, "deck 5", 6.1, 55, 26.4, 29.4, CF_D5);
-    cfTier(m, "deck 6", 10, 50, 29.4, 32.4, CF_D6);
-    cfTier(m, "deck 7", 13.9, 45, 32.4, 35.4, CF_D7);
-    cfTier(m, "bridge deck", 18, 41, 35.4, 38.3, CF_BRIDGE);
-    cfTier(m, "monkey island", 21, 38, 38.3, 40.0, CF_MONKEY, 16);
-    cfTier(m, "aft sun deck", -60, -24, 26.4, 27.6, (s) => Math.min(roundEnd(7.6, 6, s + 60), 7.6), 24, "deckGrey");
-    m.scope("funnel house", () => {
-      m.prism("whitePaint", planRing(-28.5, -16.5, (s) => Math.min(roundEnd(4.2, 2, s + 28.5), 4.2 - Math.max(0, s + 19) * 0.6), 14, "x"), 26.4, 28.6);
-    });
-    m.scope("bridge wings", () => {
-      block(m, "whitePaint", 28, 34, 36.4, 38.25, -11.25, 11.25);
-      for (const side of [1, -1]) {
-        block(m, "glassDark", 28.6, 33.4, 36.7, 37.9, side > 0 ? 11.25 : -11.28, side > 0 ? 11.28 : -11.25);
-      }
-    });
-    m.scope("aft deckhouse", () => {
-      // the low house on the stern deck, below the first tier's rounded end
-      m.prism("whitePaint", planRing(-76.6, -73, (s) => Math.min(roundEnd(7.5, 3, s + 76.6), cfPlan(s) - 0.6), 12, "x"), 13.4, 15.1);
-    });
-  });
-
-  m.scope("windows", () => {
-    const pitch = 3.43;
-    const row = (name: string, a: number, b: number, y: number, hw: (s: number) => number, skip?: (s: number) => boolean): void => {
-      m.scope(name, () => {
-        const ss = spaced(a, b, pitch).filter((s) => !skip || !skip(s));
-        // panes follow the wall where it narrows towards the bow
-        const groups = new Map<number, number[]>();
-        for (const s of ss) {
-          const w = Math.round(Math.max(hw(s - 0.8), hw(s + 0.8)) * 100) / 100;
-          groups.set(w, [...(groups.get(w) ?? []), s]);
-        }
-        for (const [w, list] of [...groups.entries()].sort((p, q) => p[0] - q[0])) paneRow(m, "glassDark", F, list, 1.6, y - 0.72, y + 0.72, w);
-      });
-    };
-    const lower = cfHouse(11.45, -74, 8);
-    const d3 = cfHouse(11.0, -69.9, 8, 1.0);
-    const d4 = cfHouse(10.3, -66, 8, 1.5);
-    const boats = [-58, -47.6, -37, -26.6, -16, -5.6];
-    row("deck 1", -64.8, 42.5, 16.0, lower);
-    row("deck 2", -64.8, 42.5, 19.1, lower);
-    row("deck 3", -60.9, 39.6, 21.9, d3);
-    row("boat deck", -56, 40, 24.9, d4, (s) => s < 0 && boats.some((b) => Math.abs(s - b) < 4.6));
-    row("deck 5", 11.9, 47.7, 28.0, CF_D5);
-    row("deck 6", 12.4, 41.4, 30.9, CF_D6);
-    row("deck 7", 16.4, 38.6, 33.9, CF_D7);
-    m.scope("bridge", () => {
-      // the wheelhouse windows across the wings' fronts, and the monkey island's
-      paneEnd(m, "glassDark", F, 34, 1, [-10.4, -8.9, -7.4, 7.4, 8.9, 10.4], 1.25, 36.7, 37.9);
-      paneEnd(m, "glassDark", F, 41, 1, [-1.2, 0, 1.2], 1.0, 36.2, 37.6);
-      paneEnd(m, "glassDark", F, 38, 1, [-0.8, 0.8], 1.3, 38.7, 39.6);
-      paneRow(m, "glassDark", F, [24, 27, 30], 2.2, 38.65, 39.6, 5);
-    });
-  });
-
-  m.scope("lifeboats", () => {
-    [-58, -47.6, -37, -26.6, -16, -5.6].forEach((x, i) => {
-      for (const side of [1, -1]) m.scope(`boat ${i + 1} ${side > 0 ? "starboard" : "port"}`, () => cfLifeboat(m, x, side));
-    });
-  });
-
-  m.scope("funnel", () => cfFunnel(m));
-
-  m.scope("mast", () => {
-    m.scope("main mast", () => {
-      bar(m, "steelGrey", [26.6, 40, 0], [25.2, 45.9, 0], 0.22, 8);
-      block(m, "steelGrey", 25.35, 25.65, 43.8, 44.1, -4.5, 4.5);
-      block(m, "steelGrey", 25.9, 26.2, 41.6, 41.8, -2.5, 2.5);
-    });
-    m.scope("radar scanners", () => {
-      block(m, "steelGrey", 30.5, 31.0, 40.6, 40.8, -2.4, 2.4);
-      m.prism("steelGrey", ngon(8, 0.25, 0, 30.75, 0), 40.0, 40.6);
-      block(m, "steelGrey", 34.5, 35.0, 40.6, 40.8, -2.0, 2.0);
-      m.prism("steelGrey", ngon(8, 0.25, 0, 34.75, 0), 40.0, 40.6);
-    });
-    m.scope("satcom dome", () => {
-      m.prism("steelGrey", ngon(8, 0.25, 0, 22.0, 0), 40.0, 40.4);
-      ball(m, "whitePaint", 22.0, 41.05, 0, 0.75, 10);
-    });
-  });
-
-  m.scope("deck fittings", () => {
-    m.scope("foremast", () => bar(m, "steelGrey", [62.0, 23.4, 0], [62.0, 25.2, 0], 0.12, 6));
-    m.scope("windlass", () => {
-      for (const side of [1, -1]) {
-        m.prism("blackTrim", ngon(10, 0.55, 0, 69.5, side * 1.3), cfDeck(69.5) - 0.2, cfDeck(69.5) + 0.7);
-        block(m, "steelGrey", 69.1, 69.9, cfDeck(69.5) - 0.2, cfDeck(69.5) + 0.4, side > 0 ? 1.9 : -2.5, side > 0 ? 2.5 : -1.9);
-      }
-    });
-    m.scope("ensign staff", () => bar(m, "steelGrey", [-76.8, 15.1, 0], [-77.2, 18.6, 0], 0.07, 6));
-    m.scope("rails", () => {
-      const fwd: Array<[number, number]> = [];
-      for (const s of [66.5, 69, 71, 73, 75, 76.8]) fwd.push([s, cfPlan(s) - 0.15]);
-      const deckY = (x: number): number => cfDeck(x);
-      railing(m, "steelGrey", fwd, deckY, 1.0, 2.0);
-      railing(m, "steelGrey", fwd.map(([s, z]) => [s, -z]), deckY, 1.0, 2.0);
-      railing(m, "steelGrey", [[-58, 7.4], [-30, 7.4]], 27.6, 1.0, 3.0);
-      railing(m, "steelGrey", [[-58, -7.4], [-30, -7.4]], 27.6, 1.0, 3.0);
-      railing(m, "steelGrey", [[28.2, 11.1], [33.8, 11.1]], 38.3, 1.0, 2.0);
-      railing(m, "steelGrey", [[28.2, -11.1], [33.8, -11.1]], 38.3, 1.0, 2.0);
-    });
-  });
-  withWater(m, 0.17, "x");
-  return m;
 }
 
 // --- the passenger ferry ---------------------------------------------------------------
@@ -936,18 +627,6 @@ export const SHIPS: ProceduralDesign[] = [
   { id: "proc-vehicle-hydrofoil-ferry", game: { weight: 30, power: 600, maxspeed: 70, accel: 1.5, draftFrac: 0.28 }, title: "Hydrofoil Ferry", build: hydrofoilFerry, buildLod: hydrofoilFerryLod, references: "hydrofoil-ferry", catalog: { ...SHIP_CATALOG, yaw:180 } },
   { id: "proc-vehicle-passenger-ferry", game: { weight: 60, power: 400, maxspeed: 28, accel: 0.9, draftFrac: 0.15 }, title: "Passenger Ferry", build: passengerFerry, buildLod: passengerFerryLod, references: "passenger-ferry", catalog: { ...SHIP_CATALOG, yaw:270 } },
 ];
-
-/** Stepped decks keep the bow and bridge distinct, within the ordinary ship budget. */
-export function cruiseFerryLod(): MeshBuilder {
-  const m=new MeshBuilder(PALETTE);
-  const plan:Ring=[[-77.5,-8],[-77.5,8],[-55,12.5],[50,12.5],[77.5,0],[50,-12.5],[-55,-12.5]];
-  lodLoft(m,'hullRed',plan.map(([x,z])=>[x*.97,z*.75]),0,plan,13.2);
-  lodBox(m,'whitePaint',-4,0,140,22,13.2,26.4);
-  lodBox(m,'whitePaint',30,0,49,20,26.4,32.4);
-  lodBox(m,'whitePaint',30,0,30,17,32.4,40);
-  lodBox(m,'funnelGreen',-23,0,8,5,26.4,40);
-  return m;
-}
 
 // --- the distant passenger ferry ----------------------------------------------------------
 //
