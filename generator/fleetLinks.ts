@@ -1936,6 +1936,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Ostrava, SOR CNG12 \u010d. 24-1111.jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_SOR_CNG12_%C4%8D._24-1111.jpg" },
     { title: "Wikimedia Commons: Opava, SOR CNG 12 \u010d. 22-1038.jpg", url: "https://commons.wikimedia.org/wiki/File:Opava,_SOR_CNG_12_%C4%8D._22-1038.jpg" },
     { title: "Wikimedia Commons: SOR CN 12.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_12.jpg" },
+    { title: "Wikimedia Commons: P\u0159\u00edbram, autobusov\u00e9 n\u00e1dra\u017e\u00ed, SOR.jpg", url: "https://commons.wikimedia.org/wiki/File:P%C5%99%C3%ADbram,_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_SOR.jpg" },
+    { title: "Wikimedia Commons: Mil\u00edn, SOR CN 12.JPG", url: "https://commons.wikimedia.org/wiki/File:Mil%C3%ADn,_SOR_CN_12.JPG" },
+    { title: "Wikimedia Commons: Liberec, autobusov\u00e9 n\u00e1dra\u017e\u00ed, autobus (01).jpg", url: "https://commons.wikimedia.org/wiki/File:Liberec,_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_autobus_(01).jpg" },
+    { title: "Wikimedia Commons: Teplice, Bene\u0161ovo n\u00e1m\u011bst\u00ed, autobus 461, SOR CN 12, Arriva Teplice.jpg", url: "https://commons.wikimedia.org/wiki/File:Teplice,_Bene%C5%A1ovo_n%C3%A1m%C4%9Bst%C3%AD,_autobus_461,_SOR_CN_12,_Arriva_Teplice.jpg" },
   ],
   "proc-vehicle-sor-ns": [
     { title: "Wikipedia (cs): SOR NS 12", url: "https://cs.wikipedia.org/wiki/SOR_NS_12" },
@@ -1946,6 +1950,8 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: SOR NS12 back.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS12_back.jpg" },
     { title: "Wikimedia Commons: SORNSG18 BA37.jpg", url: "https://commons.wikimedia.org/wiki/File:SORNSG18_BA37.jpg" },
     { title: "Wikimedia Commons: Plze\u0148sk\u00fd autobus SOR NS 18.png", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88sk%C3%BD_autobus_SOR_NS_18.png" },
+    { title: "Wikimedia Commons: SOR NSG 12 - Ba\u0161ka, u cihelny.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NSG_12_-_Ba%C5%A1ka,_u_cihelny.jpg" },
+    { title: "Wikimedia Commons: SOR NS 12 - Alba Iulia (2).jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_NS_12_-_Alba_Iulia_(2).jpg" },
   ],
   "proc-vehicle-sor-nb12": [
     { title: "Wikipedia: SOR NB 12", url: "https://en.wikipedia.org/wiki/SOR_NB_12" },

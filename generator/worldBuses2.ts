@@ -8,6 +8,7 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import * as refined from "./worldBusRefined.ts";
+import * as sor from "./sorBuses.ts";
 import { LODEKKA, LODEKKA_TAIL, lodekkaExtras } from "./bristolLodekka.ts";
 import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
@@ -497,66 +498,30 @@ export function cn12Spec(p?: ParamValues): WorldBusSpec {
   const cng = v.fuel === "cng";
   const city = v.version === "bn";
   const x = v.length === "123" ? 0.3 : 0;
+  // body: the raised rear and the sides over the rubbing line; front: the roof, the door panel and the sweep behind it;
+  // hood, flap, nose: the bonnet's lid, its corners, the bumper; line, upper: two lines under the windows
   const l = pick(CN12_PARAMS, {
-    arriva: { body: "#ece5c8", skirt: "#00a3a8", stripe: "#f2c418", line: "#00a3a8", upper: "#ece5c8", band: "#15181c", pod: "#ece5c8", nose: "#00a3a8", cove: "#00a3a8" },
-    arrivaMorava: { body: "#d42a32", skirt: "#8c9196", stripe: "#3a3d40", line: "#8c9196", upper: "#d42a32", band: "#15181c", pod: "#d42a32", nose: "#8c9196", cove: "#d42a32" },
-    transdev: { body: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", line: "#f3f4f1", upper: "#f3f4f1", band: "#15181c", pod: "#f3f4f1", nose: "#9aa0a6", cove: "#f3f4f1" },
-    csadSemily: { body: "#eff0ee", skirt: "#d3d6d8", stripe: "#d3d6d8", line: "#2a4f9c", upper: "#1f8a4c", band: "#15181c", pod: "#f3f4f2", nose: "#d3d6d8", cove: "#eff0ee" },
+    arriva: { body: "#1cb0a7", front: "#f0e8cd", skirt: "#1cb0a7", stripe: "#f3b91c", line: "#1cb0a7", upper: "#1cb0a7", nose: "#1cb0a7", flap: "#f0e8cd", hood: "#f0e8cd", pod: "#1cb0a7", vent: "#e9ece8" },
+    arrivaMorava: { body: "#d42a32", front: "#d42a32", skirt: "#8c9196", stripe: "#8c9196", line: "#d42a32", upper: "#d42a32", nose: "#8c9196", flap: "#8c9196", hood: "#d42a32", pod: "#d42a32", vent: "#d42a32" },
+    transdev: { body: "#f3f4f1", front: "#f3f4f1", skirt: "#f3f4f1", stripe: "#f3f4f1", line: "#f3f4f1", upper: "#f3f4f1", nose: "#e9eae7", flap: "#f3f4f1", hood: "#f3f4f1", pod: "#f3f4f1", vent: "#e4e6e4" },
+    csadSemily: { body: "#eff0ee", front: "#eff0ee", skirt: "#d3d6d8", stripe: "#d3d6d8", line: "#2a4f9c", upper: "#1f8a4c", nose: "#d3d6d8", flap: "#eff0ee", hood: "#eff0ee", pod: "#f3f4f2", vent: "#e4e6e4" },
   }, p);
-  // 11.97 x 2.55 m (the 12,3 0.3 m longer between the axles; approx., read off side views).
-  // Low entry: the low front saloon 2.9 m high, the raised rear over the engine 3.12 m, its
-  // roof stepping up in one slope over the middle door (a deck on the roof) and its windows
-  // reaching higher; the windows stop 0.4 m short of the tail. The CN 12: axles at 2.3 and
-  // 8.8 m, doors at the nose and in the middle; the BN 12: axles at 2.6 and 9.0 m, its front
-  // door wider of the nose, the middle one further back, a third behind the rear axle.
+  // 11.97 x 2.55 m (the 12,3 0.3 m longer between the axles; approx., read off side views): the
+  // low front saloon 2.9 m high, the raised rear 3.12 m, the roof and the windows climbing over
+  // the middle door. The CN 12: axles at 2.3 and 8.8 m, doors behind the nose and in the middle; the
+  // BN 12: axles at 2.6 and 9.0 m, the middle door further back, a third behind the rear axle.
+  // Its shape, sides and ends: sorBuses.ts.
   const length = 11.97 + x;
-  const L = length + 1;
-  const height = 2.9;
-  const top = 3.12;
-  const eave = height - 0.13;
   const axles = city ? [2.6, 9.0 + x] : [2.3, 8.8 + x];
   const doors: Array<[number, number]> = city
-    ? [[0.6, 1.5], [6.65, 8.05], [9.65 + x, 10.9 + x]]
-    : [[0.55, 1.45], [6.2, 7.6]];
-  const step = doors[1]![0] + 0.05;
-  const crown = step + 1.4;
+    ? [[0.71, 1.58], [6.65, 8.05], [9.65 + x, 10.9 + x]]
+    : [[0.71, 1.56], [6.2, 7.6]];
   const base = lowFloor({
-    length, width: 2.55, height,
+    length, width: 2.55, height: 2.9,
     axles: [{ at: axles[0]! }, { at: axles[1]!, drive: true }],
-    doors,
-    // the windscreen leans back about 20 degrees: 0.55 m over its height (side views), the front door behind its pillar
-    livery: l, rake: 0.55,
-    // (photographs) Arriva: turquoise up to the sills behind the front door, the yellow
-    // line through it, and over the windows; across the nose turquoise under the head lamps
-    // only. CSAD Semily: a green line over a blue one under the windows. Behind the step's
-    // slope the window band runs up the raised rear's side, the cove over it.
-    paint: [
-      [-1, 0.32, 0.27, 0.64, "nose"],
-      [0.32, L, 0.27, 1.12, "skirt"],
-      [0.32, L, 0.8, 0.85, "stripe"],
-      [0.32, L, 1.06, 1.12, "line"],
-      [0.32, L, 1.12, 1.18, "upper"],
-      [0.3, crown, 1.22, eave - 0.06, "band"],
-      [crown, length - 0.4, 1.22, top - 0.18, "band"],
-      [-1, 0.3, 1.08, eave - 0.06, "band"],
-      [1.3, crown, eave - 0.06, eave + 0.04, "cove"],
-      [crown, L, top - 0.18, top - 0.1, "cove"],
-    ],
+    doors, livery: { ...sor.CN_TRIM, ...l },
   });
-  return {
-    ...base,
-    floor: 0.36, belt: 1.2,
-    front: { ...base.front, from: 1.05 },
-    pane: { ...base.pane, glass: [1.25, base.eave - 0.1] },
-    windows: [[0.5, length - 0.4]],
-    screen: { ...base.screen, y0: 1.08 },
-    lamps: { kind: "corner", y0: 0.6, y1: 0.82, w: 0.42 },
-    grille: [0.84, 0.9, 0.5],
-    back: { ...base.back, window: [1.9, top - 0.4, 0.9] },
-    deck: { from: step, to: length, height: top, windows: [], pitch: 1.4, ramp: 1.4 },
-    detail: true,
-    extras: (c, s) => refined.sorCn12(c, s, { cng, crown }),
-  };
+  return sor.sorCn12(base, { cng, length, doors });
 }
 
 /**
@@ -578,49 +543,27 @@ export function nsSpec(p?: ParamValues): WorldBusSpec {
   const v = resolveParams(NS_PARAMS, p);
   const long = v.length === "18";
   const cng = v.fuel === "cng";
-  // body: the sides; skirt: the lower sides; line: the stripe over the skirt; smile: the
-  // band across the nose; housing: the lamp pods; roofEdge: the cove over the windows
+  // body: the roof; waist, skirt, line: the sides under the windows, along the floor and between them; roofEdge:
+  // the cove over the windows; smile: the hoop round the front; vee, bowl, housing: the V across the
+  // nose, the bowl under it, the lamp pods; tailPost, cap: the tail's pillars and the cap on the roof
   const l = pick(NS_PARAMS, {
-    dpmlj: { body: "#f3f4f2", skirt: "#1d4f9e", line: "#f2c312", smile: "#1d4f9e", housing: "#c9cdd1", roofEdge: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
-    dpb: { body: "#d8261f", skirt: "#d8261f", line: "#d8261f", smile: "#c9cdd1", housing: "#c9cdd1", roofEdge: "#d8261f", band: "#15181c", pod: "#d8261f", face: "#15181c" },
-    dpmk: { body: "#f3f4f2", skirt: "#0a6cb4", line: "#0a6cb4", smile: "#0a6cb4", housing: "#c9cdd1", roofEdge: "#f3f4f2", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
-    pmdp: { body: "#f3f4f2", skirt: "#d6202b", line: "#d6202b", smile: "#d6202b", housing: "#c9cdd1", roofEdge: "#d6202b", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    dpmlj: { body: "#f3f4f2", waist: "#f3f4f2", skirt: "#1d4f9e", line: "#f2c312", smile: "#1d4f9e", vee: "#1d4f9e", bowl: "#f3f4f2", housing: "#c3c7cb", roofEdge: "#f3f4f2", tailPost: "#f3f4f2", cap: "#1d4f9e", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    dpb: { body: "#d8261f", waist: "#15181c", skirt: "#d8261f", line: "#15181c", smile: "#d8261f", vee: "#c3c7cb", bowl: "#d8261f", housing: "#c3c7cb", roofEdge: "#d8261f", tailPost: "#d8261f", cap: "#d8261f", band: "#15181c", pod: "#d8261f", face: "#15181c" },
+    dpmk: { body: "#f3f4f2", waist: "#f3f4f2", skirt: "#0a6cb4", line: "#0a6cb4", smile: "#0a6cb4", vee: "#c3c7cb", bowl: "#0a6cb4", housing: "#c3c7cb", roofEdge: "#f3f4f2", tailPost: "#f3f4f2", cap: "#0a6cb4", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
+    pmdp: { body: "#f3f4f2", waist: "#f3f4f2", skirt: "#d6202b", line: "#d6202b", smile: "#d6202b", vee: "#c3c7cb", bowl: "#d6202b", housing: "#c3c7cb", roofEdge: "#d6202b", tailPost: "#d6202b", cap: "#d6202b", band: "#15181c", pod: "#f3f4f2", face: "#15181c" },
   }, p);
-  // 12.0 x 2.55 x 3.05 m (CNG 3.35), axles 2.75 / 8.65; the NS 18 18.75 m, axles 2.75 /
+  // 12.0 x 2.55 x 3.05 m (CNG 3.42), axles 2.75 / 8.65; the NS 18 18.75 m, axles 2.75 /
   // 7.9 / 15.1 with the joint at 10.3 (approx., read off the photographs' side views).
+  // Its shape, sides and ends: sorBuses.ts.
   const length = long ? 18.75 : 12.0;
-  const L = length + 1;
-  const height = 3.05;
-  const eave = height - 0.13;
   const base = lowFloor({
-    length, width: 2.55, height,
+    length, width: 2.55, height: 3.05,
     axles: long ? [{ at: 2.75 }, { at: 7.9 }, { at: 15.1, drive: true }] : [{ at: 2.75 }, { at: 8.65, drive: true }],
-    doors: long ? [[0.3, 1.6], [5.1, 6.4], [11.4, 12.7], [16.4, 17.7]] : [[0.3, 1.6], [5.0, 6.3], [9.75, 11.05]],
+    doors: long ? [[0.46, 1.66], [5.1, 6.4], [11.4, 12.7], [16.4, 17.7]] : [[0.46, 1.66], [5.0, 6.3], [9.75, 11.05]],
     ...(long ? { bodies: twoBodies(length, 10.3) } : {}),
-    livery: { ...l, cngGreen: "#2f9a48", white: "#f4f4f2", marker: "#ff9a2e", panel: "#dfe1e0" },
-    rake: 0.3,
-    paint: [
-      // the black face (the chevron, the pods and the bowl stand on it: refined.sorNs)
-      [-1, 0.3, 0.27, eave - 0.06, "face"],
-      // the sides: the skirt, the line over it, the window band, the cove
-      [0.3, L, 0.27, 0.55, "skirt"],
-      [0.3, L, 0.93, 0.99, "line"],
-      [0.3, length - 0.2, 1.06, eave - 0.06, "band"],
-      [0.3, L, eave - 0.06, eave + 0.04, "roofEdge"],
-    ],
+    livery: { ...sor.NS_TRIM, ...l },
   });
-  return {
-    ...base,
-    pane: { ...base.pane, glass: [1.1, base.eave - 0.1] },
-    // the tall windscreen over the black face, the route display inside its top
-    screen: { ...base.screen, y0: 1.0, y1: eave - 0.1, sign: [eave - 0.42, eave - 0.16] },
-    lamps: { kind: "corner", y0: 0.5, y1: 0.8, w: 0.46 },
-    // the window and the louvre are drawn with the tail (refined.sorNs)
-    back: { lamps: 1.0 },
-    finish: { nose: false, tail: false, wipers: [[-1.0, 0.9, 6], [0.04, 0.9, 6]] },
-    detail: true,
-    extras: (c, s) => refined.sorNs(c, s, { long, cng }),
-  };
+  return sor.sorNs(base, { long, cng, length });
 }
 
 /**

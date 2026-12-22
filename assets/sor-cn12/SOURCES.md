@@ -15,6 +15,10 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-opava-sor-cng-12-c-22-1038.jpg` | Opava, SOR CNG 12 č. 22-1038.jpg | https://commons.wikimedia.org/wiki/File:Opava,_SOR_CNG_12_%C4%8D._22-1038.jpg | Oleksandr Dede | CC BY-SA 4.0 | shape, proportions and colours |
 | `photo-ostrava-sor-cng12-c-24-1111.jpg` | Ostrava, SOR CNG12 č. 24-1111.jpg | https://commons.wikimedia.org/wiki/File:Ostrava,_SOR_CNG12_%C4%8D._24-1111.jpg | Oleksandr Dede | CC BY-SA 4.0 | shape, proportions and colours |
 | `photo-sor-cn-12.jpg` | SOR CN 12.jpg | https://commons.wikimedia.org/wiki/File:SOR_CN_12.jpg | Rockiman | CC BY-SA 4.0 | shape, proportions and colours |
+| `photo-pribram-autobusove-nadrazi-sor.jpg` | Příbram, autobusové nádraží, SOR.jpg | https://commons.wikimedia.org/wiki/File:P%C5%99%C3%ADbram,_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_SOR.jpg | PatrikPaprika | CC BY-SA 4.0 | the tail and the left side in Arriva's colours |
+| `photo-milin-sor-cn-12.jpg` | Milín, SOR CN 12.JPG | https://commons.wikimedia.org/wiki/File:Mil%C3%ADn,_SOR_CN_12.JPG | PatrikPaprika | CC BY-SA 4.0 | the left side in Arriva's colours: windows, paint edges, the raised rear |
+| `photo-liberec-autobusove-nadrazi-autobus-01.jpg` | Liberec, autobusové nádraží, autobus (01).jpg | https://commons.wikimedia.org/wiki/File:Liberec,_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_autobus_(01).jpg | PatrikPaprika | CC BY-SA 4.0 | the door side and the roof line |
+| `photo-teplice-benesovo-namesti-autobus-461-sor-cn-12-arriva-teplic.jpg` | Teplice, Benešovo náměstí, autobus 461, SOR CN 12, Arriva Teplice.jpg | https://commons.wikimedia.org/wiki/File:Teplice,_Bene%C5%A1ovo_n%C3%A1m%C4%9Bst%C3%AD,_autobus_461,_SOR_CN_12,_Arriva_Teplice.jpg | ŠJů | CC BY 4.0 | the tail: window, louvre, lamps, markers |
 
 ## Published figures
 
