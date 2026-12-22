@@ -1088,38 +1088,6 @@ function roofFairing(c: CityCtx, s: WorldBusSpec, group: string, u0: number, u1:
 }
 
 /**
- * Irisbus Citelis: the air conditioner's fairing over the driver and the front doors, on
- * CNG the long fairing over the gas tanks behind it (to the joint on the 18M), the
- * 18M's rear section's conditioner, the CNG label on the tail, gutters.
- */
-export const citelis = (c: CityCtx, s: WorldBusSpec, o: { long: boolean; cng: boolean }): void => {
-  roofFairing(c, s, "air conditioning", 0.9, 2.6, 0.82, s.height + 0.2, 0.35, "pod");
-  if (o.cng) roofFairing(c, s, "gas tanks", 3.1, o.long ? 9.0 : 9.7, 1.1, s.height + 0.32, 0.5, "pod");
-  if (o.long) roofFairing(c, s, "air conditioning", 10.6, 12.4, 0.82, s.height + 0.2, 0.35, "pod");
-  gutters(c, s, s.eave - 0.14);
-  // (photographs) the head lamps' housings are silver, not dark: laid over the cluster's
-  // dark back, under its lenses and indicator
-  const l = s.lamps;
-  const w = l.w ?? 0.36;
-  c.d.fit("lamp housings", c.nose, () => {
-    for (const sd of [-1, 1]) {
-      const zo = sd * (c.hw - 0.07);
-      const zi = zo - sd * w;
-      endSlab(c.m(), "housing", c.frame, 1, Math.min(zi, zo) - 0.015, Math.max(zi, zo) + 0.015, l.y0 - 0.015, l.y1 + 0.015, 0.012);
-    }
-  });
-  if (o.cng) {
-    // the CNG label: a green diamond with its white lettering, right of the plate
-    c.d.fit("cng label", c.tail, () => {
-      const m = c.m();
-      const [zc, yc] = [0.6, 0.86];
-      endShape(m, "cngGreen", c.frame, -1, [[zc, yc - 0.1], [zc + 0.13, yc], [zc, yc + 0.1], [zc - 0.13, yc]], 0.016);
-      endLettering(m, c.frame, -1, zc - 0.07, zc + 0.07, yc - 0.018, 0.036, 0.022, "white");
-    });
-  }
-};
-
-/**
  * SOR CN 12 / BN 12: the air conditioner over the front door; on CNG (the CNG 12, the BNC 12
  * "Metan") the gas tanks under one big rounded fairing 0.6 m over the low saloon's roof, from
  * behind the conditioner to over the raised rear's step (photographs); gutters.

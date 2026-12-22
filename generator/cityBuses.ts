@@ -10,6 +10,7 @@ import type { Arch, Paint } from "./busBody.ts";
 import { BusDraft, type Axle, type BusSpec, type DoorStyle, type PaneStyle } from "./busAssembly.ts";
 import { bentSlab, busPalette, endBadge, endLamp, endLettering, endShape, endSlab, mirror, sideSlab, wiper, type BusFrame } from "./busKit.ts";
 import type { Vec3 } from "./meshCore.ts";
+import { citybusSpec } from "./citybus.ts";
 import { block } from "./vehicleParts.ts";
 
 /** What a fitting callback gets: the draft, the source-to-factory mapping and the body's measures. */
@@ -263,133 +264,22 @@ function reflectors(c: CityCtx, y: number, inset: number, proud = 0.02): void {
   for (const sd of [-1, 1]) endLamp(c.m(), "reflector", c.frame, -1, sd * (c.hw - inset), y, 0.035, proud, undefined, 8);
 }
 
-// --- the Karosa-Renault City Bus ---------------------------------------------------
-//
-// The low-floor Renault Agora that Karosa built from 1996 as the City Bus
-// (photographs in assets/karosa-renault-citybus-12m/): a black band from the deep
-// bonded windows up to the white roof edge, a white belt and a red skirt under a
-// black rubbing line, plug doors, a raked windscreen under a destination box that
-// stands proud of the roof, headlamps in the red lower front, big louvred grilles
-// on the rear corners and on the engine flap. The 18M is the articulated version,
-// the joint's ends faired up on the roof.
-
-const KR_LIVERY = { body: "#f4f4f1", red: "#d3252b", band: "#1f2326", bumper: "#d3252b", pod: "#eeefed", bellows: "#2c2d30" };
-const KR_PANE: PaneStyle = { glass: [1.3, 2.62], surround: [1.26, 2.66], inset: 0.03, surroundMat: "band" };
-const KR_DOOR: DoorStyle = { bottom: 0.3, top: 2.62, leafMat: "frame", panes: [[0.42, 2.54]], leaves: 2 };
-
-function karosaRenaultSpec(long: boolean): CitySpec {
-  const tail = long ? 19.3 : 12.8;
-  return {
-    livery: KR_LIVERY,
-    nose: 0.2, tail, length: long ? 17.8 : 11.99,
-    bodies: long ? [[0.2, 9.8], [11.7, 19.3]] : [[0.2, 12.8]],
-    // 2.71 + 6.12 + 3.16 m, and 2.71 + 5.355 + 6.575 + 3.16 m (cs.wikipedia)
-    axles: long
-      ? [{ at: 2.71, dual: false }, { at: 8.065, dual: true }, { at: 14.64, dual: true, drive: true }]
-      : [{ at: 2.71, dual: false }, { at: 8.83, dual: true, drive: true }],
-    wheelRadius: 0.48, hw: 1.25, bottom: 0.28, belt: 1.25, eave: 2.8, roof: 2.924, tumble: 0.05, corner: 0.12,
-    front: { from: 0.95, rake: 0.32, cap: 0.12, low: 0.25, chamfer: [0.35, 0.16] },
-    rear: { from: 2.55, rake: 0.1, cap: 0.28, low: 0.6, chamfer: [0.25, 0.12] },
-    paint: [
-      { u0: 0, u1: tail + 1, y0: 0.28, y1: 0.84, mat: "red" },
-      { u0: 0.4, u1: tail - 0.75, y0: 0.84, y1: 0.89, mat: "band" },
-      // the black band from the windows to the roof's edge, short of the rear corners
-      { u0: 0.4, u1: tail - 0.75, y0: 1.26, y1: 2.8, mat: "band" },
-    ],
-    pane: KR_PANE, pitch: 1.45, door: KR_DOOR,
-    doors: long ? [[0.6, 2.2], [5.5, 7.1], [12.7, 14.3], [16.9, 18.5]] : [[0.6, 2.2], [5.5, 7.1], [10.4, 12.0]],
-    windows: long ? [[0.6, 9.65], [11.85, tail - 0.8]] : [[0.6, tail - 0.8]],
-    arch: { half: 0.6, side: 0.62, top: 1.06 },
-    tyres: { single: [0.95, 1.21], inner: [0.64, 0.9], outer: [0.93, 1.19] },
-    bellows: { profile: [[-1.18, 0.4], [1.18, 0.4], [1.18, 2.62], [1.05, 2.84], [0, 2.88], [-1.05, 2.84], [-1.18, 2.62]], folds: 9, depth: 0.05 },
-    maxSteerDeg: 50,
-    detail: true,
-    maxBendDeg: 50,
-    details: (c) => {
-      const { x } = c;
-      // (photograph) two long wipers parked along the screen's foot
-      const ws = windscreen(c, 1.0, 2.5, 1.12, null, [[-1.0, 1.05, 5], [0.02, 1.05, 5]]);
-      c.d.roofItem(c.nose - 0.62, c.nose - 0.18, -1.16, 1.16, 2.5, 3.06, "band");
-      c.d.endPaint(-1, 0.7, 0.88, "band");
-      c.d.fit("front", c.nose, () => {
-        ws();
-        // the destination box, proud of the windscreen's top and the roof
-        block(c.m(), "band", c.nose - 0.62, c.nose - 0.18, 2.5, 3.06, -1.16, 1.16);
-        block(c.m(), "signText", c.nose - 0.185, c.nose - 0.165, 2.72, 2.84, -0.7, 0.7);
-        // headlamps in the red lower front, the plate between them, black bumper corners
-        // (photograph: twin round lenses under one glass in a dark cluster, the
-        // indicator outside, the Renault diamond in the middle, the Karosa name left)
-        for (const sd of [-1, 1]) {
-          endSlab(c.m(), "frame", c.frame, 1, sd * 0.88 - 0.25, sd * 0.88 + 0.25, 0.66, 0.8, 0.008);
-          endSlab(c.m(), "lampHead", c.frame, 1, sd * 0.88 - 0.2, sd * 0.88 + 0.12, 0.68, 0.78, 0.016);
-          for (const dz of [-0.11, 0.04]) roundLamp(c, 1, "lampHead", sd * 0.88 + sd * dz, 0.73, 0.04, 0.032);
-          endSlab(c.m(), "lampAmber", c.frame, 1, sd * 1.13 - 0.06, sd * 1.13 + 0.06, 0.68, 0.78, 0.016);
-          // the black corner pieces of the bumper
-          endSlab(c.m(), "band", c.frame, 1, Math.min(sd * 0.55, sd * 1.24), Math.max(sd * 0.55, sd * 1.24), 0.4, 0.5, 0.012);
-        }
-        endShape(c.m(), "chrome", c.frame, 1, [[0, 0.71], [0.07, 0.8], [0, 0.89], [-0.07, 0.8]], 0.016);
-        endShape(c.m(), "red", c.frame, 1, [[0, 0.75], [0.035, 0.8], [0, 0.85], [-0.035, 0.8]], 0.02);
-        lettering(c, 1, -0.95, -0.6, 0.9, 0.035, 0.012);
-        endSlab(c.m(), "plateYellow", c.frame, 1, -0.26, 0.26, 0.45, 0.57, 0.016);
-      });
-      c.d.glaze(-1, -0.95, 0.95, 2.16, 2.48);
-      c.d.fit("rear", c.tail, () => {
-        endSlab(c.m(), "frame", c.frame, -1, -1.0, 1.0, 2.12, 2.52, 0.01);
-        endSlab(c.m(), "glass", c.frame, -1, -0.95, 0.95, 2.16, 2.48, 0.02);
-        // the engine flap's grilles on the right, the lamps in a black band, the plate
-        for (let i = 0; i < 6; i++) endSlab(c.m(), "grille", c.frame, -1, 0.05, 1.05, 1.1 + i * 0.12, 1.16 + i * 0.12, 0.012);
-        endSlab(c.m(), "band", c.frame, -1, -1.22, 1.22, 0.7, 0.88, 0.008);
-        // (photograph) each cluster red outside, the reversing lamp inside
-        for (const sd of [-1, 1]) {
-          endSlab(c.m(), "lampRed", c.frame, -1, Math.min(sd * 0.82, sd * 1.17), Math.max(sd * 0.82, sd * 1.17), 0.73, 0.85, 0.016);
-          endSlab(c.m(), "lampHead", c.frame, -1, Math.min(sd * 0.73, sd * 0.8), Math.max(sd * 0.73, sd * 0.8), 0.73, 0.85, 0.016);
-          // the flap's two latches, the Renault and Karosa names under the window
-          endSlab(c.m(), "chrome", c.frame, -1, sd * 0.45 - 0.08, sd * 0.45 + 0.08, 0.95, 0.99, 0.016);
-          lettering(c, -1, Math.min(sd * 0.45, sd * 0.9), Math.max(sd * 0.45, sd * 0.9), 2.0, 0.04, 0.014);
-        }
-        endSlab(c.m(), "plateYellow", c.frame, -1, 0.02, 0.54, 0.73, 0.85, 0.022);
-        // the bumper: a black bar under the band, a tow hitch's cover, the reflectors
-        endSlab(c.m(), "band", c.frame, -1, -1.24, 1.24, 0.3, 0.5, 0.012);
-        endSlab(c.m(), "frame", c.frame, -1, -0.12, 0.12, 0.36, 0.46, 0.02);
-        reflectors(c, 0.4, 0.12, 0.022);
-      });
-      // the rear corners' big louvred grilles, both sides
-      c.d.fit("rear grilles", c.tail + 0.4, () => {
-        for (const sd of [-1, 1]) for (let i = 0; i < 7; i++) sideSlab(c.m(), "grille", c.frame, sd, c.tail + 0.12, c.tail + 0.62, 1.55 + i * 0.15, 1.62 + i * 0.15, 0.012);
-      });
-      roofBox(c, "roof", x(3.4), x(2.4), -0.45, 0.45, 3.02, "pod", 2.9);
-      roofBox(c, "roof", long ? x(18.2) : x(11.7), long ? x(17.2) : x(10.7), -0.45, 0.45, 3.02, "pod", 2.9);
-      if (long) {
-        // the joint's ends faired up on the roof to its 3.185 m (the XML's roof2 ramps)
-        const ramp = (group: string, at: number, end: number, start: number): void => {
-          c.d.roofItem(Math.min(end, (end + start) / 2), Math.max(end, (end + start) / 2), -1.05, 1.05, 2.86, 3.185, "pod");
-          c.d.fit(group, at, () => {
-          const profile: Array<[number, number]> = [[end, 2.86], [end, 3.185], [end + (start - end) * 0.2, 3.185], [start, 2.86]];
-          c.m().sweep("pod", "z", profile, -1.05, profile, 1.05);
-          });
-        };
-        ramp("joint fairing", x(9.0), x(9.8) + 0.03, x(7.9));
-        ramp("joint fairing", x(12.6), x(11.7) - 0.03, x(13.8));
-      }
-      armMirrors(c, 2.45);
-    },
-  };
-}
+// --- the Karosa-Renault City Bus (citybus.ts) ----------------------------------------
 
 export function karosaRenault12(): MeshBuilder {
-  return cityBus(karosaRenaultSpec(false));
+  return cityBus(citybusSpec(false));
 }
 
 export function karosaRenault12Lod(): MeshBuilder {
-  return cityBusLod(karosaRenaultSpec(false));
+  return cityBusLod(citybusSpec(false));
 }
 
 export function karosaRenault18(): MeshBuilder {
-  return cityBus(karosaRenaultSpec(true));
+  return cityBus(citybusSpec(true));
 }
 
 export function karosaRenault18Lod(): MeshBuilder {
-  return cityBusLod(karosaRenaultSpec(true));
+  return cityBusLod(citybusSpec(true));
 }
 
 // --- the Mercedes-Benz Citaro (O 530) -----------------------------------------------

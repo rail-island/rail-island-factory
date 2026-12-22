@@ -788,6 +788,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Irisbus Citelis 12M CNG 219, Pardubice, nábřeží Závodu míru.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_12M_CNG_219,_Pardubice,_n%C3%A1b%C5%99e%C5%BE%C3%AD_Z%C3%A1vodu_m%C3%ADru.jpg" },
     { title: "Wikimedia Commons: Irisbus Citelis 18 CNG in Strasbourg.jpg", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_18_CNG_in_Strasbourg.jpg" },
     { title: "Wikimedia Commons: Irisbus Citelis 18 of Arriva in Prague.JPG", url: "https://commons.wikimedia.org/wiki/File:Irisbus_Citelis_18_of_Arriva_in_Prague.JPG" },
+    { title: "Wikimedia Commons: T\u00e1bor autobusov\u00e9 n\u00e1dra\u017e\u00ed, m\u011bstsk\u00fd autobus, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:T%C3%A1bor_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD,_m%C4%9Bstsk%C3%BD_autobus,_zezadu.jpg" },
+    { title: "Wikimedia Commons: Aulnay-sous-Bois - 93600 - 2024.01.06 - RATP - RATP - Irisbus Citelis 18 n\u00b01982 (vue arri\u00e8re) \u00a9 Anthony Levrot.jpg", url: "https://commons.wikimedia.org/wiki/File:Aulnay-sous-Bois_-_93600_-_2024.01.06_-_RATP_-_RATP_-_Irisbus_Citelis_18_n%C2%B01982_(vue_arri%C3%A8re)_%C2%A9_Anthony_Levrot.jpg" },
+    { title: "Wikimedia Commons: Jacob-Bellecombette - 73000 - 2018.05.02 - Stac - Transdev Chamb\u00e9ry - Irisbus Citelis 18 n\u00b04005 (vue de face) \u00a9 Anthony Levrot.jpg", url: "https://commons.wikimedia.org/wiki/File:Jacob-Bellecombette_-_73000_-_2018.05.02_-_Stac_-_Transdev_Chamb%C3%A9ry_-_Irisbus_Citelis_18_n%C2%B04005_(vue_de_face)_%C2%A9_Anthony_Levrot.jpg" },
+    { title: "Wikimedia Commons: Brno, Autotec, Citelis CNG III.jpg", url: "https://commons.wikimedia.org/wiki/File:Brno,_Autotec,_Citelis_CNG_III.jpg" },
+    { title: "Wikimedia Commons: Bus Rubis profil.png", url: "https://commons.wikimedia.org/wiki/File:Bus_Rubis_profil.png" },
   ],
   "proc-vehicle-irizar-i8": [
     { title: "Wikimedia Commons: Irizar i4.jpg", url: "https://commons.wikimedia.org/wiki/File:Irizar_i4.jpg" },
@@ -863,6 +868,20 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-karosa-long": [
     { title: "Wikimedia Commons: Karosa b741 ta.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_b741_ta.jpg" },
     { title: "Wikimedia Commons: Praha, V\u00edt\u011bzn\u00e9 n\u00e1m\u011bst\u00ed, Karosa B 941.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_V%C3%ADt%C4%9Bzn%C3%A9_n%C3%A1m%C4%9Bst%C3%AD,_Karosa_B_941.jpg" },
+  ],
+  "proc-vehicle-karosa-renault-citybus-12m": [
+    { title: "Wikimedia Commons: DOD gar\u00e1\u017ee Vr\u0161ovice 2015, autobus Irisbus Citybus 12M, 3261 vy\u0159azen\u00fd, prav\u00fd bok.jpg", url: "https://commons.wikimedia.org/wiki/File:DOD_gar%C3%A1%C5%BEe_Vr%C5%A1ovice_2015,_autobus_Irisbus_Citybus_12M,_3261_vy%C5%99azen%C3%BD,_prav%C3%BD_bok.jpg" },
+    { title: "Wikimedia Commons: 20180717-DPP-3223 (cropped).jpg", url: "https://commons.wikimedia.org/wiki/File:20180717-DPP-3223_(cropped).jpg" },
+    { title: "Wikimedia Commons: Autobus 3212 zezadu, \u010ceskomoravsk\u00e1.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_3212_zezadu,_%C4%8Ceskomoravsk%C3%A1.jpg" },
+    { title: "Wikimedia Commons: Mod\u0159any, autobus 1240 v zast\u00e1vce Komo\u0159any, \u010delo.jpg", url: "https://commons.wikimedia.org/wiki/File:Mod%C5%99any,_autobus_1240_v_zast%C3%A1vce_Komo%C5%99any,_%C4%8Delo.jpg" },
+    { title: "Wikimedia Commons: Leti\u0161t\u011b Ruzyn\u011b, termin\u00e1l 1, Airport Express modr\u00fd, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:Leti%C5%A1t%C4%9B_Ruzyn%C4%9B,_termin%C3%A1l_1,_Airport_Express_modr%C3%BD,_zezadu.jpg" },
+    { title: "Wikimedia Commons: Hostavice, autobus 1025, zezadu.jpg", url: "https://commons.wikimedia.org/wiki/File:Hostavice,_autobus_1025,_zezadu.jpg" },
+  ],
+  "proc-vehicle-karosa-renault-citybus-18m": [
+    { title: "Wikimedia Commons: Bus line 197 Irisbus Agora L - Citybus 18M.JPG", url: "https://commons.wikimedia.org/wiki/File:Bus_line_197_Irisbus_Agora_L_-_Citybus_18M.JPG" },
+    { title: "Wikimedia Commons: DOD gar\u00e1\u017ee Vr\u0161ovice 2015, autobus Irisbus Citybus 18M.jpg", url: "https://commons.wikimedia.org/wiki/File:DOD_gar%C3%A1%C5%BEe_Vr%C5%A1ovice_2015,_autobus_Irisbus_Citybus_18M.jpg" },
+    { title: "Wikimedia Commons: Bus line 253 Irisbus Agora L - Citybus 18M.JPG", url: "https://commons.wikimedia.org/wiki/File:Bus_line_253_Irisbus_Agora_L_-_Citybus_18M.JPG" },
+    { title: "Wikimedia Commons: Praha, Kobylisy, Irisbus Citybus KL 6525 zep\u0159edu.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha,_Kobylisy,_Irisbus_Citybus_KL_6525_zep%C5%99edu.jpg" },
   ],
   "proc-vehicle-karosa-short": [
     { title: "Wikimedia Commons: Karosa B 731, 7246.jpg", url: "https://commons.wikimedia.org/wiki/File:Karosa_B_731,_7246.jpg" },

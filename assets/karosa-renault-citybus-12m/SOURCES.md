@@ -1,6 +1,6 @@
 # Renault / Karosa / Irisbus Citybus 12M references
 
-Photographs for the 12 m Citybus solo bus (generator/buses.ts). Not shipped with any model.
+Photographs for the 12 m Citybus solo bus (generator/citybus.ts). Not shipped with any model.
 
 - `photo-citybus12m-side-right.jpg` - "DOD garaze Vrsovice 2015, autobus Irisbus Citybus 12M, 3261
   vyrazeny, pravy bok.jpg" by SJu, Wikimedia Commons, CC BY 4.0,
@@ -19,6 +19,16 @@ Photographs for the 12 m Citybus solo bus (generator/buses.ts). Not shipped with
   https://commons.wikimedia.org/wiki/File:Autobus_3212_zezadu,_%C4%8Ceskomoravsk%C3%A1.jpg.
   DPP No. 3212 (all-over Zoo Praha advert) rear three-quarter from the right: the rear end with
   the window, lamp clusters, engine grilles, the RENAULT badge and the roof-level intake.
+
+## Further photographs
+
+Downloaded from Wikimedia Commons as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-modrany-autobus-1240-v-zastavce-komorany-celo.jpg` | Modřany, autobus 1240 v zastávce Komořany, čelo.jpg | https://commons.wikimedia.org/wiki/File:Mod%C5%99any,_autobus_1240_v_zast%C3%A1vce_Komo%C5%99any,_%C4%8Delo.jpg | ŠJů (cs:ŠJů) | CC BY-SA 3.0 | front, nearly head-on: screen, hood, lamps, bumper corners |
+| `photo-letiste-ruzyne-terminal-1-airport-express-modry-zezadu.jpg` | Letiště Ruzyně, terminál 1, Airport Express modrý, zezadu.jpg | https://commons.wikimedia.org/wiki/File:Leti%C5%A1t%C4%9B_Ruzyn%C4%9B,_termin%C3%A1l_1,_Airport_Express_modr%C3%BD,_zezadu.jpg | ŠJů (cs:ŠJů) | CC BY-SA 3.0 | tail and right side: corner louvres, rear window, engine flap, lamp band |
+| `photo-hostavice-autobus-1025-zezadu.jpg` | Hostavice, autobus 1025, zezadu.jpg | https://commons.wikimedia.org/wiki/File:Hostavice,_autobus_1025,_zezadu.jpg | ŠJů | CC BY 4.0 | tail and left side in white over red |
 
 ## Dimensions
 
