@@ -459,8 +459,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Native pixel edge estimate; the model follows the photographs (rollers 1.8 m over all, their heads at 3.39 m)."
   },
   {
    "id": "B02",
@@ -595,8 +595,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Native pixel edge estimate; the model follows the photographs (rollers 1.8 m over all, their heads at 3.39 m)."
   },
   {
    "id": "F02",

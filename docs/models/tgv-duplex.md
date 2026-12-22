@@ -126,8 +126,8 @@ change the figures.
 - The SNCF tile is a flat red without its gradient; the lettering is stroke lettering.
 - The trailers' bogies are the shared two-axle bogie with air springs; the
   bar car has no interior.
-- The single-deck TGV's design (`veh-tgv`) is separate and keeps its vlakosimdb
-  reconstruction.
+- The single-deck TGV's design (`veh-tgv`) is separate, drawn from its own
+  photographs.
 
 ## Checking
 

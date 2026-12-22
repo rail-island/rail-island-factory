@@ -18,7 +18,8 @@
     "body/right-side/cab-window/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "The raked cab window measured on photographs of 928 318 and 628 305."
   },
   {
    "id": "P02",
@@ -35,7 +36,8 @@
     "body/right-side/doors/door-1/outline"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "The door's edges and heights measured on photographs of 928 318 and 628 254."
   },
   {
    "id": "P03",
@@ -52,7 +54,8 @@
     "body/right-side/doors/door-1/window-1/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "The door's upper light measured on photographs of 928 318 and 628 254."
   },
   {
    "id": "P04",
@@ -69,7 +72,8 @@
     "body/right-side/doors/door-1/window-2/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "The door's lower light measured on photographs of 928 318 and 628 254."
   },
   {
    "id": "P05",
@@ -86,7 +90,8 @@
     "body/right-side/windows/window-1/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "Window heights and the first window's front edge measured on photographs of 928 318."
   },
   {
    "id": "P06",
@@ -103,7 +108,8 @@
     "body/right-side/windows/window-5/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "Window heights measured on photographs of 928 318."
   },
   {
    "id": "P07",
@@ -120,12 +126,13 @@
     "body/right-side/windows/window-9/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "Window heights measured on photographs of 928 318."
   },
   {
    "id": "P08",
    "view": "843_z_both",
-   "side": "right",
+   "side": "left",
    "element": "door 2 (outline)",
    "box": [
     205,
@@ -134,10 +141,11 @@
     44
    ],
    "nodes": [
-    "body/right-side/doors/door-2/outline"
+    "body/left-side/doors/door-2/outline"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "The inner door's heights measured on photographs; only the left side has this door (628 201), the BMP repeats one side."
   },
   {
    "id": "P09",
@@ -154,12 +162,13 @@
     "body/right-side/logo"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "The logo's height measured on photographs of 628 289."
   },
   {
    "id": "P10",
    "view": "843_z_both",
-   "side": "right",
+   "side": "left",
    "element": "fuel filler panel",
    "box": [
     59,
@@ -168,10 +177,11 @@
     41
    ],
    "nodes": [
-    "body/right-side/fuel-filler"
+    "body/left-side/fuel-filler"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "The hatch's size measured on photographs of 628 289 and 628 305; it is on the left side only."
   },
   {
    "id": "P11",
@@ -188,7 +198,8 @@
     "body/mint-band"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "Paint heights measured on photographs of 628 306 and 628 289; the front 0.2 m of the side belongs to the face."
   },
   {
    "id": "P12",
@@ -205,7 +216,8 @@
     "body/paleblue-band"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+   "constraint": "Paint heights measured on photographs of 628 306 and 628 289; the front 0.2 m of the side belongs to the face."
   },
   {
    "id": "P13",
@@ -223,7 +235,7 @@
    ],
    "tolerancePixels": 2.01,
    "uncertainty": "The roof's curve is shaded in three greys; the edge is +/- one pixel, the nose end two.",
-   "constraint": "The model's roof follows the XML elevation down to the cab front at 0.9 m; the BMP's grey starts 0.5 m further back."
+   "constraint": "The grey roof starts where the cab's smooth white dome ends (photographs of 628 928); the BMP's grey starts nearer the front."
   },
   {
    "id": "P14",
@@ -274,11 +286,12 @@
     35
    ],
    "nodes": [
-    "cab/windscreen"
+    "cab/face/skin/screen-frame"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel.",
-   "metresPerRow": 0.08333333333333333
+   "metresPerRow": 0.08333333333333333,
+   "constraint": "The windscreen measured on photographs of 628 305 and 628 306."
   },
   {
    "id": "F02",
@@ -292,11 +305,12 @@
     42
    ],
    "nodes": [
-    "body/nose/paleblue-band"
+    "cab/face/skin/paleblue-face"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel.",
-   "metresPerRow": 0.08333333333333333
+   "metresPerRow": 0.08333333333333333,
+   "constraint": "The published 2.85 m body, and a stripe that narrows to a line across the front (628 306)."
   },
   {
    "id": "F03",
@@ -310,11 +324,12 @@
     50
    ],
    "nodes": [
-    "body/nose/nosegrey-band"
+    "cab/face/skin/lightgrey-face"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel.",
-   "metresPerRow": 0.08333333333333333
+   "metresPerRow": 0.08333333333333333,
+   "constraint": "The published 2.85 m body; the light grey runs down into the corner skirts (628 306)."
   },
   {
    "id": "R01",

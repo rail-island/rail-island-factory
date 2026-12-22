@@ -30,9 +30,10 @@ export {
 } from "./lodClassic.ts";
 export { cdGreenWhiteCoach } from "./cdGreenWhiteCoach.ts";
 export {
-  nasFlatWagon, uaOpenWagon, easOpenWagon, rajHopperWagon, rahTankWagon,
-  nasFlatWagonLod, uaOpenWagonLod, easOpenWagonLod, rajHopperWagonLod, rahTankWagonLod,
+  nasFlatWagon, uaOpenWagon, easOpenWagon, rajHopperWagon,
+  nasFlatWagonLod, uaOpenWagonLod, easOpenWagonLod, rajHopperWagonLod,
 } from "./wagons.ts";
+export { rahTankWagon, rahTankWagonLod } from "./rahTankWagon.ts";
 
 // Chrome is only mildly metallic: the game and the site light models without an
 // environment map, so a fully metallic surface would render nearly black.

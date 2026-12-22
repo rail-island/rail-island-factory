@@ -10,31 +10,155 @@ construction belongs in the model's own document.
 
 ## cd-380
 
-Not redrawn yet.
+`generator/cd380.ts`, measured in [cd-380.md](cd-380.md); photographs of 380 002-6, 005-9, 012-5, 018-2 and 381 001-7.
+
+- **Front**: a bowed face leaning back 13 degrees in one line; a domed brow (0.39 m) with the top light in it, parted
+  from the cab by a seam; one windscreen in a black surround, wider at its arched head (2.3 m) than at its foot (1.88 m),
+  reaching round the corners, one tall wiper on the reader's right; framed lamp units (0.56 by 0.42 m) either side of a
+  hatch that widens upward and carries the emblem and the number; curved rails at the corners.
+- **Under the face**: a ledge with a tread, two box beams over buffers 0.58 by 0.34 m, a recess with red and yellow
+  cocks between them, cheeks with three steps, a pale split plough (dark on the ZSSK 381).
+- **Side**: 14 coarse louvres in a panel whose ends slant with the nose, the smooth emblem plate; the cab door with a
+  high rounded window, a half-round handle well and two long rails in dark slots; the solebar falling to the cab skirt.
+- **Roof**: glazed shoulders, 2 + 1 + a taller 5 + a hatch + 2, turned about on the other side; two horns behind each brow.
+- **Running gear**: a pair of tall coil springs outside each bogie's middle.
+- **Differs**: simplified roof gear, no small lettering, heights known to about 0.1 m.
 
 ## cd-810
 
-Not redrawn yet.
+CD 810 (CSD M 152.0), `generator/dmu810.ts` and `cd810Cab.ts`; photographs in `assets/cd-810/PHOTOS.md`.
+
+- **Front**: two big, nearly square windscreens (1.37 by 0.94 m) in rubber, 70 mm apart, under a deep arched roof
+  peak; the peak carries twin lamps in a 0.5 m oval with a bright rim. A box at each corner of the lamp band, 0.14 m
+  proud and running back round the corner, with two lamps in broad rims (outer red, inner white). A beam between
+  wide flat-sided buffers, a screw coupling, two hoses with red cocks, the arm beside the coupling, and an apron with
+  its lower corners cut away and (from CD's years) a yellow edge.
+- **Side**: in profile the screens lean back and the peak stands out over them, a notch at both ends of the car.
+  Six equal windows whose upper third is a light-rimmed hopper; one sliding leaf at each end with "2" on it, the long
+  handrail beside it, a step on brackets below, its edge yellow (grey on 810 225); the narrow rounded cab window; the floor line cut up between the doors.
+- **Below and on the roof**: two axles 8 m apart on long leaf springs; two leaning engine covers under windows 4 and
+  5; toward the -X end a flat ventilator, then the round exhaust stack. Both ends are the same.
+- **Measured**: side from `photo-810-cercany.jpg` (28.5 px/m; body 373 px): windows 2.04 to 11.06 m, pitch 1.52 m
+  (drawn 1.536), door 0.93 to 1.83 m, covers 6.3 to 9.5 m, sill line 1.95 m, eave 3.04 m, roof 3.42 m. Face from
+  `photo-810-545-front.jpg` (about 400 px/m at the near corner): lamps 0.29 m apart in rims of 0.25 m, box 0.34 m
+  high, band 1.27 to 1.95 m, apron from 0.7 m down to 0.26 m, cut at about 36 degrees.
+- **Liveries**, each its photographed car: M 152.0604 (`red`: red lamp boxes, black beam and apron, yellow
+  lettering, CSD crest), 810 225-3 (yellow band, dark apron), 810 563-7 (white cab sides, yellow face, grey peak),
+  810 545-4 (red doors), 810 290-7 (CD blue).
+- **Differs or guessed**: the peak stands near upright over the screens, where the side photograph suggests it leans out; the mirrors are folded
+  against the side (loading gauge); hopper lights are shut; the engine covers are drawn on both sides at the same
+  place, one side only being documented; 810 225's apron edge is lost in shadow and drawn plain; the small inscriptions,
+  the cab sun blinds and the red marker flags are left out.
 
 ## cd-y-coach
 
-Not redrawn yet.
+`cdYCoach.ts` (the four variants), `cdYCoachBody.ts` (the body). Photographs: [SOURCES.md](../../assets/cd-y-coach/SOURCES.md).
+
+- **End:** two upright rubber rollers and a head roll (1.8 m over all, top 3.39 m); a double door with two
+  tall rounded lights behind them; the bridge plate folded up; big round tail lamps low at the corners; the
+  high Y arch with a soft rounded rim. Measured at 160 px/m on `photo-y-b-70-bc-me-stirnwand.jpg`: half width
+  0.73 of the body at 0.44 of the rise, 0.48 at 0.70, 0.26 at 0.89; lamps 0.21 m. The WRRm's arch is
+  4.0 m high, with full shoulders and a flat crown.
+- **Side:** sunken windows in rounded alloy frames with a sash bar (a narrow toilet window at each end of ten
+  1.3 m bays); folding doors with a tall rounded light; the foot cut 0.14 m higher over three hanging steps.
+- **By variant:** Bcc red curtains and the blue band; Beer a red wedge across the door, dark blue and red carried
+  over the roof ends; Bnb cream over red under a lower grey roof; WRRm five dining windows with net curtains,
+  three kitchen windows, a blank panel and two more, knife-and-fork signs and no door at the closed end.
+- **Roof and below:** torpedo ventilators, louvres, the WRRm's kitchen cowls; Goerlitz V bogies (a 4.0 m arched
+  frame, paired coils, a hanging cradle; 379 px/m), battery and equipment boxes, air tanks.
+
+**Differs or guessed:** the tail lamps stand at 1.03 m from the centre and 1.4 m up (the BMP; the photograph gives
+0.93 and 1.3); small lettering is lines; on red ends the lamps show mainly by their dark rims. Bnb has no photograph
+at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its diagonal only on the BMP.
 
 ## db-628
 
-Not redrawn yet.
+`generator/db628.ts`, face `generator/db628Face.ts`; construction in [foreign-units.md](foreign-units.md) "DB 628".
+
+- **Front**: a smooth face raked back 0.3 m a metre from a crease at 1.68 m, its edges rounded into the sides
+  and a long dome into the roof; one windscreen 2.34 m wide (2.23 to 3.37 m) with rounded corners in a dark
+  (mint) or light grey (red) frame, the destination display behind its top strip, a thin bar in its middle; a
+  round third lamp touching its lower edge, a round lamp 0.90 m each side of the middle at 1.48 m, two black horn grilles
+  on the viewer's right; the lip ends at 1.25 m over an open hollow with 0.60 x 0.38 m rectangular buffers on
+  tapering boxes, a white folding plate, the hanging cable on the left corner.
+- **Paint**: red wears a grey mask from 1.80 m up into the roof between red corners, over a red and a white
+  strip; mint a white field round the screen, and a pastel stripe that is a line on the front and widens to the door.
+- **Sides**: a raked cab window, a black post and a gutter over the plug door behind it; one window, a gap, then eight
+  at 1.70 m, every other one with a bright-framed tilting top light. The inner door is on the left side only;
+  the right has a narrow frosted window there. The skirts drop to 0.57 m at the doors.
+- **Roof and inner end**: a smooth dome over the cab, lengthwise corrugation behind it, flat round
+  ventilators in a row, a black exhaust hood on the right of a motor car; folded bellows.
+- **The cars**: 628 second class; its partner has the "1" and the yellow line. Mint: 928 289, a driving trailer
+  without exhaust or engine. Red: 629 305, a second motor car.
+- **Measured on**: 628 305 and 628 306 (front), 928 318 (side), 628 254, 628 289 and 928 288 (paint, windows), 628 928 (roof).
+- **Differs**: a red segment shares each front lamp's glass (the game's tail light); tail lamps on the inner end; no handles, bicycle
+  signs or warning stickers; ventilators behind the first three and underfloor boxes guessed.
 
 ## dr-vt1816
 
-Not redrawn yet.
+Module `generator/drVt1816Nose.ts` (the nose, the cab) on `drVt1816.ts`; construction in [dr-vt1816.md](dr-vt1816.md).
+
+- **Front**: a full, round bonnet whose cream dome rises from a crease just over the red belt (2.25 m on the
+  centre line, the crease at 2.33 m); a grey bulb under the black band down to 0.31 m, round in front and behind;
+  a big headlight (0.51 by 0.42 m) under a small red lamp (0.31 by 0.24 m) each side in chrome housings turned
+  about 40 degrees with the nose; the number and the winged emblem (0.92 m) between them; the coupler in a black
+  opening under its cover; the raised trapezoid cab (2.30 m at its foot, 1.54 m at the roof) with two panes meeting
+  at a post under one round lamp.
+- **Side**: two creases falling to the nose with the flat sloped shoulder between them; two and three louvre panels
+  lying on it over four portholes; two raked cab windows and the red fairing narrowing to 10.3 m behind the
+  tip; tall narrow door windows; white, blue, white and black lines; white skirt plates over the bogies and the
+  rounded belly between them, cut by the dark step wells.
+- **Rear and joints**: the mansard section (upright to 3.25 m, shoulder to 3.72 m at 1.19 m, crown 4.05 m), the
+  skin framing a dark recessed end wall, so the cars of a train meet at one narrow dark seam.
+- **Roof**: light crown between cream shoulders, round cowl ventilators; the cab's light roof over its red sides.
+- **Measured** on `photo-vt1816-03-side.jpg` (129.5 px/m, portholes 1.10 m apart), `photo-vt1816-03-front.jpg`
+  (about 475 px/m at the lamps, enlarged three times), `photo-middle-car-end.jpg` (140 px/m) and the drawing (33.9 px/m).
+- **Differs**: no handrail recesses, tow eyes and class numerals on the middle cars, wire mesh over the louvres
+  (slats instead); the coupler's cover is a plain block; the hoses are simplified; the VMe's louvre is placed by guess.
 
 ## rah-tank-wagon
 
-Not redrawn yet.
+The CSD liquefied gas wagon Zagkks 33 56 7716 042-6 (Vagonka Studenka 1981), silver with an orange band;
+`generator/rahTankWagon.ts`, construction and sources in [wagons.md](wagons.md) "The Rah".
+
+- **Ends**: the full round dished end with the band running across it and a black belly; the sunshade's dark arch
+  overhanging it; big red crash buffers on black stocks; the skirts curling up round the dish; at +x only, a black
+  railing and hand brake, at -x the open frame's bare members.
+- **Side**: the band above the vessel's middle with "CHLOR-CL2-KVAPALNY" beside the cranked ladder, its foot
+  striped yellow and black; the sunshade's edge above the band; black number and maker's boards on
+  slanted saddle plates, the orange 265/1017 plate; daylight over a deckless frame; yellow rope hooks.
+- **Top**: the drum-shaped valve dome with its dark joint, gratings and rails on both sides, the hoop across at the ladder.
+- **Running gear**: plate frames 2.00 m between axles, leaf springs on splayed double links.
+- **Measured** (side photograph, camera fit, 95 px/m at the left bogie, 70 at the right): band 2.28-2.60 m, shade
+  edge 2.72 m, dome x = -0.12 m and 1.04 m across to 4.04 m, ladder -1.24..-0.82 m, boards -4.62..-2.42 and
+  1.98..4.18 m, solebar 0.94-1.25 m, rope hooks at +-4.92 m. Painted: 12.79 m, 7.20 m, 2.00 m, 39,000 l.
+- **Differs**: rust and small print left out, the sunshade's sheets are perfectly even, the frames'
+  curved edges are straight, only the last digits of the number stand on the solebar and bogies.
 
 ## tgv
 
-Not redrawn yet.
+`generator/tgvFace.ts` (nose, sides, hood), `generator/tgv.ts`; photographs in `assets/tgv/`. Metres behind the
+nose tip (d) and over the rail (y).
+
+- **Front.** The low wedge: the tip at y 1.3, the bonnet rising at 30 degrees to the cowl's lip (d 2.24, y 2.74),
+  its edges creased from the coupler cover's corners (1.04 m off the centre) to the cab windows' sill (1.29 m).
+  The hinged **coupler cover** (y 0.88 to 1.59) with its middle seam. Two **lamp panels** (0.27 to 1.16 m off the
+  centre, y 1.67 to 1.95), red lamp inside and white outside, either side of a ribbed intake, under an arched seam.
+  The raked two-pane **windscreen** (d 2.5 to 3.2) in a grey frame, a slanted pane round each corner, the
+  bonnet's rim as a visor along its foot. The chin curving in under the cover (y 0.88 to 0.72) and running out into the
+  flared **lip** that wraps it back along the skirt; the skirt down to y 0.3, its end slanting up ahead of the bogie.
+- **PSE and Atlantique.** PSE: a dark grille with SNCF across the cover, light lamp frames, the white band from the
+  cover's edge, an orange strip over the grey cab windows, a hood stepping up behind the cab (y 3.6 to 4.1, d 5 to 6).
+  Atlantique: a plain cover, the grey cab roof running into the hood in one line and slanting down to the sill.
+- **Side.** The cab door between two grab-rail slots (d 5.5 to 6.2); the band's slanted front behind it with its
+  white line; the ribbed machine-room panel (PSE d 8.2 to 17.2, Atlantique 7.1 to 19.6); the big TGV at the rear.
+- **Trailers.** The end coach: a fairing 3.89 m high by the power car, two doors, a narrow window and five wide ones
+  (1.47 m at 2.13 m); an intermediate coach: a door at its front end and six wide windows; dark skirt louvres.
+- **Roof and rear.** Ten grille bays in the hood's sides (d 6.6 to 13.1), the lamp behind its pane on the hood's front,
+  the pantograph's well between low walls (PSE from d 13.2, Atlantique d 17 to 20.3), a flat dark rear wall with a door.
+- **Not as the real one.** One pantograph instead of two; no clear covers standing off the lamps; the letters are
+  drawn in one stroke width; no bar car, and every trailer has the same windows. The skirt is drawn 5 cm lower than set 47's photograph measures,
+  to meet the body's skirts.
 
 ## tgv-duplex
 
@@ -57,4 +181,26 @@ Not redrawn yet.
 
 ## vectron
 
-Not redrawn yet.
+`generator/vectronFace.ts`, `generator/vectronBody.ts`; [vectron.md](vectron.md). Five photographs were fitted with
+their cameras (`assets/vectron/SOURCES.md`) and the model compared with them from the same standpoint.
+
+- **Front**: a waisted face, its foremost line a crease at 2.36 m; the lower face leans in 0.085 m to its foot at
+  1.4 m, the windscreen back 0.39 m between 2.6 and 3.575 m.
+- **Front**: one black windscreen surround 2.3 m wide, two panes, a 0.11 m pillar, a wiper folded up each side of it;
+  under it a three-part rail and two camera boxes on the ledge.
+- **Front**: the grille - three raised louvres between four black bars either side of a centre panel 0.4 m wide at
+  the foot and 0.58 m at the top - with the seamed hatch above it, which carries the emblem and the number.
+- **Front**: lamp units in a black frame at the corners (lat 1.085 - 1.44 m, 1.49 - 2.14 m high), a round lamp over a
+  round lamp; the top headlight in a glazed panel (0.57 x 0.26 m) in the dome.
+- **Front**: tread plates over square blocks, rectangular buffer heads (0.62 x 0.36 m at 1.05 m), a step box with two
+  recesses at each corner and a separate vee plough (0.15 - 0.44 m) with a notch either side of its point.
+- **Side**: smooth walls with one narrow cab door a cab (x 6.28 - 6.92 m, window 2.53 - 3.21 m, rails either side)
+  and nothing but paint between; the seam of the cab module at x 7.86 m.
+- **Side**: the paint's sweeps run on round the corner to the lamp units (Eurocity, RegioJet).
+- **Roof**: cab roofs raised over the bolted fairings (foot 3.28 m), their rear edges leaning; double louvres at both
+  ends of one side, a single one at each end of the other.
+- **Roof**: four pantographs on red carriers, the outer pair's knees over the cabs, the inner pair's to the middle.
+- **Rear**: the same face; the two ends of a Vectron differ only in the cab number (1, 2) beside the door.
+
+Known differences: the lamps are plain discs, not reflectors behind a glass; the skylines and the promotion artwork are
+not drawn; the raised collector is the rear outer one, where the photographs raise various ones.

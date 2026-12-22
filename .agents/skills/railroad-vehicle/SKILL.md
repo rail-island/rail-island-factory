@@ -300,6 +300,22 @@ vehicle's agent reads, so a later run works to the same rules:
 8. Send before/after and photo sheets, and list what still differs or was guessed. What the pass taught goes
    into this section in the same change.
 
+What the first pass (nine trains, 2026-12-22) taught; most of it was sent back by the master once:
+
+- **Compare a nose from the photographer's eye level** (`ZOOM=x0,x1,0.8,0.12,-0.6`). The standard three-quarter view
+  looks from above and hides a beak that is too thin or a chin that is too high.
+- **Seams are hairlines** in a darker shade of the paint under them, not black: a thick black seam reads as a gap.
+- **A brow, visor or peak keeps its shade.** A surface leaning outward turns muddy in the render; tilt its normal
+  or its slope until it reads as the same paint as its neighbours.
+- **Nothing floats.** Look along each plough, step, chin and number plate for a gap or a loose end.
+- **Numbers and emblems stay clear** of lamp boxes, seams and handrails, and are never clipped by an edge.
+- **One unit, one photograph.** The number, the lettering's colour and the livery come from the same photograph;
+  when an old drawing contradicts it (a misread word, a smaller vessel), the photograph wins, and the raster
+  comparison of the drawing is loosened or dropped on purpose, with the reason in the document.
+- **The type is checked before it is drawn.** A database name may name another vehicle (the "Rah" is a Zagkks).
+- **A licence is stated only when it was read** on the file's page; otherwise `SOURCES.md` says it was not checked.
+- **Changed defaults are reported.** A different default livery or number changes trains players already own.
+
 ## Trams
 
 - **Not one more generic tram.** Before modelling, list from the photographs at least three features of the
