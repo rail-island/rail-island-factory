@@ -143,12 +143,12 @@ between them; six windows 1.345 m wide at a 1.536 m pitch with a light rim round
 the upper hopper light; one outward sliding leaf at each door with its class
 numeral; the long handrail and the mirror (folded to 48 mm off the side, the
 loading gauge's room); the two leaning engine covers in the body's colour, the
-boxes, louvres and tanks beside them and the door steps; the axles 8.0 m apart
+boxes, louvres and tanks beside them and the door steps on their brackets (plate and edge coloured per livery); the axles 8.0 m apart
 (published) on 840 mm wheels with leaf springs.
 
 Each cab end (`cd810Cab.ts`, one `CabNose` over another): the face upright to
-the sill, the windscreens raked back 120 mm to a crease at 3.02 m, the roof peak
-leaning out again to 40 mm ahead of the face, 35 mm of vee, 0.12 m corners; the
+the sill, the windscreens raked back 115 mm to a crease at 2.98 m, the roof peak
+standing 60 mm out over it and near upright, 35 mm of vee, 0.12 m corners; the
 lamp boxes standing 0.14 m out and running back round the corners; the beam and
 the apron 70 mm behind the skin, the apron's lower corners cut from the full
 width at 0.7 m to 1.76 m at 0.26 m. A livery (`Paint810`) states the bands of

@@ -49,11 +49,13 @@ describe.each(Object.entries(LIVERIES))("the CD 810 in %s", (livery, [band, surr
     }
   });
 
-  it("rakes the screens back and leans the peak out over them again", () => {
+  it("rakes the screens back under a near upright peak standing out over them", () => {
     for (const e of ends) {
-      const [foot, head, crown] = [2.03, 3.03, 3.4].map((y) => hit(0, e, 0.02, y)[1]);
+      const [foot, head, brow, crown] = [2.03, 2.975, 3.05, 3.4].map((y) => hit(0, e, 0.02, y)[1]);
       expect(foot! - head!).toBeGreaterThan(0.09);
-      expect(crown! - head!).toBeGreaterThan(0.12);
+      expect(brow! - head!).toBeGreaterThan(0.045);
+      // never leaning out: a face turned down takes another shade than the paint round the screens
+      expect(brow! - crown!).toBeGreaterThan(0.01);
     }
   });
 
@@ -64,11 +66,25 @@ describe.each(Object.entries(LIVERIES))("the CD 810 in %s", (livery, [band, surr
       for (const s of [-1, 1]) {
         expect(hit(0, e, s * 0.965, 1.64)[0]).toBe("lampWhite");
         expect(hit(0, e, s * 1.255, 1.64)[0]).toBe("lampRed");
-        const box = hit(0, e, s * 1.11, 1.5);
+        const box = hit(0, e, s * 1.11, 1.53);
         expect(box[0]).toBe(band);
         expect(box[1] - face[1]).toBeGreaterThan(0.1);
       }
     }
+  });
+
+  it("shows the whole running number clear of the lamp boxes", () => {
+    const bounds = (ids: RegExp) => {
+      const nodes: Array<{ id: string; min?: readonly number[]; max?: readonly number[] }> = [];
+      const walk = (n: any): void => { if (n.children) n.children.forEach(walk); else nodes.push(n); };
+      walk(m.sourceTree("t", "t").root);
+      const own = nodes.filter((n) => n.max && ids.test(n.id));
+      return { low: Math.min(...own.map((n) => n.min![1]!)), top: Math.max(...own.map((n) => n.max![1]!)) };
+    };
+    // the CSD number stands beside the box; CD's below it, far enough down not to be hidden from above
+    if (livery !== "red")
+      for (const end of ["front-end", "rear-end"])
+        expect(bounds(new RegExp(`^${end}/lamps/left/housing`)).low - bounds(new RegExp(`^${end}/running-number`)).top).toBeGreaterThan(0.08);
   });
 
   it("has the apron with its corners cut away behind the wide buffers", () => {

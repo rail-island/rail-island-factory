@@ -1,7 +1,7 @@
 // The cab end of the CD 810 (dmu810.ts), measured from photographs
 // (docs/models/recognisable-trains.md, assets/cd-810/PHOTOS.md): the windscreens
-// raked back from the sill to a crease under the roof, the roof peak leaning out
-// over them to the arched crown with the twin top lamps in an oval housing, a
+// raked back from the sill to a crease under the roof, the roof peak standing near upright
+// out over them to the arched crown with the twin top lamps in an oval housing, a
 // slight vee in plan; on the lamp band a deep box at each corner with two round
 // lamps in broad rims; the recessed buffer beam with its wide buffers, screw
 // coupling and hoses, and the apron below it, its lower corners cut away.
@@ -49,15 +49,15 @@ export interface Paint810 {
 /** The body's crown and the crease between the windscreens and the roof peak. */
 export const CROWN = 3.42;
 export const EAVE = 3.04;
-/** The face upright to the sill, the screens raked back 120 mm, the peak leaning out 40 mm ahead of the sill. */
-export const PROFILE: Pt[] = [[0.7, 0], [1.98, 0], [3.02, 0.12], [EAVE, 0.12], [CROWN, -0.04]];
+/** The face upright to the sill, the screens raked back 115 mm, the peak standing 60 mm out over them, near upright. */
+export const PROFILE: Pt[] = [[0.7, 0], [1.98, 0], [2.98, 0.115], [EAVE, 0.055], [CROWN, 0.085]];
 export const HALF: Pt[] = [[0.7, 1.5], [EAVE, 1.5], [3.14, 1.44], [3.21, 1.3], [3.29, 1.0], [3.372, 0.6], [3.408, 0.3], [CROWN, 0]];
 export const CORNER: Pt[] = [[0.7, 0.12], [3.02, 0.12], [3.21, 0.06], [CROWN, 0.02]];
-export const ROWS = [0.7, 0.965, 0.98, 1.98, 3.02, EAVE, 3.14, 3.21, 3.29, 3.372, 3.408, CROWN];
+export const ROWS = [0.7, 0.965, 0.98, 1.98, 2.98, EAVE, 3.14, 3.21, 3.29, 3.372, 3.408, CROWN];
 /** Where the cab end meets the body, back from the face. */
 export const D_JOIN = 0.3;
 /** A windscreen's outer edge (its rubber): either side of a narrow post, almost to the corners. */
-export const PANE = { inner: 0.035, outer: 1.4, y0: 2.05, y1: 2.985, r: 0.12 };
+export const PANE = { inner: 0.035, outer: 1.4, y0: 2.05, y1: 2.965, r: 0.12 };
 
 /** The buffer beam and the apron stand back from the skin above them; the whole face has a slight vee. */
 const BEAM = 0.972;
@@ -67,8 +67,8 @@ const reshape = (lat: number, y: number, d: number): number => d + 0.035 * Math.
 const APRON: Pt[] = [[0.26, 0.88], [0.7, 1.5]];
 
 /** The lamps: outer red, inner white. */
-const LAMP = { y: 1.64, outer: 1.255, inner: 0.965, r: 0.125 };
-const BOX = { lat0: 0.79, y0: 1.47, y1: 1.81, out: 0.14 };
+const LAMP = { y: 1.65, outer: 1.255, inner: 0.965, r: 0.125 };
+const BOX = { lat0: 0.79, y0: 1.5, y1: 1.82, out: 0.14 };
 
 const inPane = (q: NoseQuery, s: number, inset: number): boolean => {
   const cx = (PANE.inner + PANE.outer) / 2;
@@ -83,7 +83,7 @@ function layers(p: Paint810): NoseLayer[] {
   out.push(
     { mat: p.apron, name: "beam", inside: (q) => front(q) && q.y < (Math.abs(q.lat) < 1.08 ? p.beamTop : BEAM) },
     { mat: p.roof, name: "roof", inside: (q) => q.y >= EAVE },
-    { mat: p.cap, name: "front peak", inside: (q) => Math.abs(q.u) <= 1.6 && q.y >= EAVE - 0.02 },
+    { mat: p.cap, name: "front peak", inside: (q) => Math.abs(q.u) <= 1.6 && q.y >= EAVE - 0.01 },
   );
   for (const [i, s] of [-1, 1].entries()) {
     out.push({ mat: p.rubber, name: `pane ${i + 1} frame`, inside: (q) => inPane(q, s, 0) });
@@ -159,7 +159,7 @@ export function cab810(car: Car, e: number, p: Paint810, xTip: number, xHead: nu
     };
     for (const s of [-1, 1]) {
       // a pair of thin arms from the crease toward the middle, the blade upright on them
-      for (const k of [0, 0.05]) m.rod("rubber", f(s * (0.72 - k), 2.99, 0.03), f(s * (0.31 - k * 0.4), 2.62 - k * 0.4, 0.03), 0.008, 4);
+      for (const k of [0, 0.05]) m.rod("rubber", f(s * (0.72 - k), 2.97, 0.03), f(s * (0.31 - k * 0.4), 2.62 - k * 0.4, 0.03), 0.008, 4);
       m.rod("rubber", f(s * 0.335, 2.84, 0.022), f(s * 0.29, 2.36, 0.022), 0.012, 4);
     }
   });

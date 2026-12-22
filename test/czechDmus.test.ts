@@ -112,8 +112,7 @@ describe("Czech diesel railcars from vlakosimdb", () => {
       const body = build(id, params).nodes.filter((n) => n.max && /^(front|rear)-end\/skin\//.test(n.id));
       return Math.max(...body.map((n) => n.max![0])) - Math.min(...body.map((n) => n.min![0]));
     };
-    // the 810's roof peaks lean 40 mm out over the faces at both ends of its 13.103 m body
-    for (const livery of ["red", "yellowBand", "blueWhite", "ivoryBand", "cdBlue"]) expect(length("proc-vehicle-cd-810", { livery })).toBeCloseTo(13.103 + 0.08, 2);
+    for (const livery of ["red", "yellowBand", "blueWhite", "ivoryBand", "cdBlue"]) expect(length("proc-vehicle-cd-810", { livery })).toBeCloseTo(13.103, 2);
     for (const unit of ["motorCar", "drivingTrailer"]) expect(length("proc-vehicle-cd-812", { unit })).toBeCloseTo(14.0 * K812, 2);
   });
 

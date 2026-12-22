@@ -59,8 +59,8 @@ interface Paint extends Paint810 {
   lightRims?: boolean;
   /** The engine's covers under the side. */
   covers: string;
-  /** The door steps' colour (default the safety yellow). */
-  step?: string;
+  /** The door steps: the plate's colour and its outer edge's. */
+  step: [string, string];
 }
 
 const c = (color: string, roughness = 0.5): MaterialSpec => ({ color, roughness });
@@ -77,16 +77,16 @@ const PAINTS: Record<Cd810Livery, Paint> = {
     face: [[0.7, SILL, "red"], [SILL, EAVE, "cream"]], cap: "cream", roof: "roofGrey",
     apron: "black", beamTop: 1.21, housing: "red", rubber: "frameGrey", bottle: "black", rail: "frameGrey",
     text: [{ text: "M152", lat: -0.73, y: 1.71, h: 0.14 }, { text: "0604", lat: -0.26, y: 1.71, h: 0.08 }], ink: "yellow",
-    classInk: "yellow", plate: ["red", "yellow"], crest: true, covers: "engine",
+    classInk: "yellow", plate: ["red", "yellow"], crest: true, covers: "engine", step: ["#cdb93a", "#dcc83c"],
   },
   // 810 225-3 (1996)
   yellowBand: {
     palette: { red: c("#b3221b"), yellow: c("#efc21c"), roofGrey: c("#80807c", 0.8) },
     bands: [[0.4, 1.32, "red"], [1.32, SILL, "yellow"], [SILL, EAVE, "red"], [EAVE, TOP, "roofGrey"]],
-    face: [[0.7, 1.3, "red"], [1.3, SILL, "yellow"], [SILL, EAVE, "red"]], cap: "red", roof: "roofGrey",
+    face: [[0.7, 1.27, "red"], [1.27, SILL, "yellow"], [SILL, EAVE, "red"]], cap: "red", roof: "roofGrey",
     apron: "red", beamTop: 1.21, housing: "yellow", rubber: "rubber", bottle: "black", rail: "red",
-    text: [{ text: "810 225-3", lat: -1.02, y: 1.335, h: 0.115 }], ink: "red",
-    classInk: "red", plate: ["red", "yellow"], crest: true, covers: "grey", step: "tank",
+    text: [{ text: "810 225-3", lat: -1.0, y: 1.3, h: 0.1 }], ink: "red",
+    classInk: "red", plate: ["red", "yellow"], crest: true, covers: "grey", step: ["#6d6963", "#7d7871"],
   },
   // 810 563-7 (2008): the blue stops at the doors, the cab's sides white, the peak in the roof's grey
   blueWhite: {
@@ -95,17 +95,17 @@ const PAINTS: Record<Cd810Livery, Paint> = {
     cabBands: [[0.4, 0.98, "blue"], [0.98, EAVE, "white"], [EAVE, TOP, "roofLight"]],
     face: [[0.7, 1.27, "white"], [1.27, SILL + 0.03, "yellow"], [SILL + 0.03, EAVE, "white"]], cap: "roofLight", roof: "roofLight",
     apron: "blue", beamTop: 0.98, edge: "ploughEdge", housing: "yellow", rubber: "rubber", bottle: "blue", rail: "white",
-    text: [{ text: "810 563-7", lat: -1.3, y: 1.3, h: 0.12 }], ink: "letteringDark", emblemH: 0.17,
-    classInk: "letteringDark", plate: ["blue", "lettering"], covers: "blue",
+    text: [{ text: "810 563-7", lat: -1.28, y: 1.3, h: 0.1 }], ink: "letteringDark", emblemH: 0.17,
+    classInk: "letteringDark", plate: ["blue", "lettering"], covers: "blue", step: ["#4a4845", "#9c8748"],
   },
   // 810 545-4 (2009): the doors all red
   ivoryBand: {
     palette: { red: c("#b71c26"), ivory: c("#efe8c8"), roofGrey: c("#8f918a", 0.75) },
     bands: [[0.4, 1.32, "red"], [1.32, SILL, "ivory"], [SILL, EAVE, "red"], [EAVE, TOP, "roofGrey"]],
-    face: [[0.7, 1.3, "red"], [1.3, SILL, "ivory"], [SILL, EAVE, "red"]], cap: "red", roof: "roofGrey",
+    face: [[0.7, 1.27, "red"], [1.27, SILL, "ivory"], [SILL, EAVE, "red"]], cap: "red", roof: "roofGrey",
     apron: "red", beamTop: 1.21, edge: "ploughEdge", housing: "ivory", rubber: "frameGrey", bottle: "red", rail: "red",
-    text: [{ text: "810 545-4", lat: -1.27, y: 1.335, h: 0.12 }], ink: "letteringDark", emblemH: 0.17,
-    door: "red", classInk: "lettering", plate: ["red", "ivory"], covers: "red",
+    text: [{ text: "810 545-4", lat: -1.28, y: 1.3, h: 0.1 }], ink: "letteringDark", emblemH: 0.17,
+    door: "red", classInk: "lettering", plate: ["red", "ivory"], covers: "red", step: ["#4a4c4a", "#a8923e"],
   },
   // CD's current blue (the Najbrt scheme): 810 290-7 and 810 641-1
   cdBlue: {
@@ -113,8 +113,8 @@ const PAINTS: Record<Cd810Livery, Paint> = {
     bands: [[0.4, 0.92, "navy"], [0.92, 1.86, "white"], [1.86, SILL, "navy"], [SILL, EAVE, "skyBlue"], [EAVE, 3.14, "white"], [3.14, TOP, "roofNavy"]],
     face: [[0.7, 1.86, "white"], [1.86, SILL, "navy"], [SILL, EAVE, "skyBlue"]], cap: "navy", roof: "roofNavy",
     apron: "navy", beamTop: 1.21, edge: "ploughEdge", housing: "white", rubber: "rubber", bottle: "hoseRed", rail: "skyBlue",
-    text: [{ text: "810 290-7", lat: -1.3, y: 1.31, h: 0.125 }], ink: "navy", emblemH: 0.24, emblemY: 1.64,
-    door: "navy", classInk: "white", logo: "navy", lightRims: true, covers: "navy",
+    text: [{ text: "810 290-7", lat: -1.28, y: 1.3, h: 0.1 }], ink: "navy", emblemH: 0.24, emblemY: 1.64,
+    door: "navy", classInk: "white", logo: "navy", lightRims: true, covers: "navy", step: ["#4a4c4e", "#e3a91c"],
   },
 };
 
@@ -284,9 +284,20 @@ function underframe(car: Car, paint: Paint): void {
     });
     m.scope("steps", () => {
       for (const s of [-1, 1])
-        for (const d of [1.34, LENGTH - 1.34]) {
-          block(m, paint.step ?? "ploughEdge", X(d - 0.52), X(d + 0.52), 0.5, 0.54, ...side(s, 1.12, 1.42));
-          for (const o of [-0.4, 0.4]) block(m, "black", X(d + o - 0.02), X(d + o + 0.02), 0.54, 0.8, ...side(s, 1.16, 1.2));
+        for (const e of [-1, 1]) {
+          // from under the cab to the door's far jamb, hung from the floor on two flat bars
+          const at = (d: number) => e * (X_TIP - d);
+          const plate = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) =>
+            block(m, mat, Math.min(at(d0), at(d1)), Math.max(at(d0), at(d1)), y0, y1, ...side(s, z0, z1));
+          plate("stepPlate", 0.54, 1.74, 0.535, 0.56, 1.12, 1.4);
+          m.scope("edge", () => plate("stepEdge", 0.54, 1.74, 0.53, 0.565, 1.4, 1.425));
+          m.scope("brackets", () => {
+            for (const d of [0.72, 1.56]) {
+              plate("black", d - 0.03, d + 0.03, 0.55, 0.74, 1.3, 1.325);
+              plate("black", d - 0.03, d + 0.03, 0.505, 0.54, 0.8, 1.39);
+              plate("black", d - 0.03, d + 0.03, 0.51, 0.85, 0.8, 0.86);
+            }
+          });
         }
     });
   });
@@ -295,7 +306,7 @@ function underframe(car: Car, paint: Paint): void {
 function cd810Car(livery: Cd810Livery): MeshBuilder {
   const paint = PAINTS[livery];
   const car = new Car({
-    ...paint.palette, ploughEdge: c("#f2c40f"), hoseRed: c("#b3251e", 0.6), buffer: c("#4c4f51", 0.7), frameGrey: c("#77797a", 0.6),
+    ...paint.palette, stepPlate: c(paint.step[0], 0.8), stepEdge: c(paint.step[1], 0.7), ploughEdge: c("#f2c40f"), hoseRed: c("#b3251e", 0.6), buffer: c("#4c4f51", 0.7), frameGrey: c("#77797a", 0.6),
     chrome: { color: "#c3c7ca", metallic: 0.5, roughness: 0.3 }, vent: c("#74746e", 0.8), silver: c("#dfe2e3", 0.45),
   }, FRAME_810);
   const m = car.m;
