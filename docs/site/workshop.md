@@ -82,6 +82,9 @@ The history below speaks of drafts in the old sense: models not confirmed.
   (docs/models/hha-dt3.md, docs/models/hha-dt4.md).
   The four city wall types' pages (docs/models/city-walls.md) and the four platform types'
   pages (docs/models/platform-types.md), 2026-12.
+  The inbox of 2026-12-22: the CP 2500 and CP 3400, the Porto Eurotram and the Irisbus
+  Crossway LE, and the pages of the four road kinds, the street lamps, the trees in pits
+  and the historic, waiting room and pole bus stops.
 The lists are kept apart from the designs, like `factTable.ts`: a design module is
 bundled into each of its models' JS files, so a flag stated there would rewrite them.
 
