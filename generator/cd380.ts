@@ -647,7 +647,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   groove: c("#4a4e52", 0.7), rim: c("#a7acae", 0.4), hatch: c("#a3a49c", 0.6), handleWell: c("#5f656a", 0.7), roofGloss: { color: "#2f3944", metallic: 0.3, roughness: 0.2 }, roofTop: c("#4e5357", 0.8),
   tailLamp: { color: "#9e1b1b", roughness: 0.3, lamp: { role: "tail" } }, lampFrame: c("#dadddf", 0.35), lampDark: { color: "#30363c", metallic: 0.3, roughness: 0.2 },
   bogie: c("#2c2d30", 0.8), steel: c("#5a5e62", 0.5), spring: c("#323436", 0.7), coilSpring: c("#26282b", 0.55), wheel: c("#36383b", 0.6), bufferPlate: c("#565a5e", 0.75),
-  black: c("#1e1f21", 0.7), recess: c("#191a1c", 0.85), skirtGrey: c("#3b3e42", 0.7), screen: { color: "#4a5966", metallic: 0.4, roughness: 0.1 }, railSilver: c("#d2d5d7", 0.35),
+  black: c("#1e1f21", 0.7), recess: c("#191a1c", 0.85), skirtGrey: c("#3b3e42", 0.7), screen: { color: "#4a5966", metallic: 0.4, roughness: 0.1, glass: true }, railSilver: c("#d2d5d7", 0.35),
   tapRed: c("#c9242b", 0.5), tapYellow: c("#e6b81e", 0.5), hose: c("#232427", 0.8), gear: c("#7c8184", 0.6), gearDark: c("#43474a", 0.7), copper: c("#8a5a3a", 0.5),
 };
 

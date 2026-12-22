@@ -28,6 +28,15 @@ describe("the CD 380's face", () => {
     expect(tip(3.3, 3.8, 0, 0.3) - tip(3.3, 3.8, 0.95, 1.2)).toBeGreaterThan(0.1);
   });
 
+  it("marks its windscreen and its cab doors' windows as glass in every livery", () => {
+    for (const livery of ["cd", "zssk"]) {
+      const { m, tris: all } = built(livery);
+      expect((m as unknown as { palette: Record<string, { glass?: boolean }> }).palette.screen!.glass, livery).toBe(true);
+      expect(all.some((t) => t.material === "screen" && t.p.every((q) => q[0] > 7)), livery).toBe(true);
+      expect(all.some((t) => t.material === "screen" && t.p.every((q) => Math.abs(q[2]) > 1.3 && Math.abs(q[0]) < 7.5)), livery).toBe(true);
+    }
+  });
+
   it("leans the face and the windscreen back in one line under a domed brow", () => {
     const at = (mat: string, y: number) => Math.max(...tris.filter((t) => t.material === mat).flatMap((t) => t.p).filter((q) => q[0] > 7 && Math.abs(q[1] - y) < 0.01 && Math.abs(q[2]) < 0.05).map((q) => q[0]));
     expect(at("silver", 1.5) - at("silver", 2.88)).toBeCloseTo(CD380_RAKE * 1.38, 1);
