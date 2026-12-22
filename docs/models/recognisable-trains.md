@@ -390,7 +390,26 @@ Not redrawn yet.
 
 ## br-ic225
 
-Not redrawn yet.
+`generator/brIc225.ts`, ends in `generator/brIc225Nose.ts`; measured on both cab ends of 91 120 (145 px/m) and 91 008
+(192 px/m); paint from 91 119 (InterCity), 91 114 and a Mark 4 buffet (LNER); the trailer from 82 201, 82 203, 82 219, 82 222 and 82 224.
+
+- **Front**: one flat wedge at about 45 degrees from the windscreen's head (3.35 m) to the lamp band (1.88 m), sharp edges
+  half a metre back to the sides, the chin cut back 0.37 m below; two flat panes; a full-width band (1.57 - 1.88 m) of
+  rectangular lamp units and a wide slatted grille; a rounded cab roof over an orange cantrail line; wide cut-cornered buffers.
+- **Side**: the cab window's front edge follows the wedge; the door between two tall handrails in dark recesses; louvred
+  panels, differently spaced on the two sides (right 5.0, 9.3, 10.0 and 14.1 m behind the tip); the panel's slanted front edge.
+- **Running gear**: bogies 10.5 m apart (wheelbase 3.35 m), cranked frames with a pair of 0.6 m coil springs in the middle,
+  coils at each axle box; a slatted case between them, 7.4 - 12.2 m behind the tip, down to 0.4 m.
+- **Blunt end**: an upright windscreen under a brow, the lamps in a yellow housing standing 0.34 m off the face; a well in
+  the roof with the raised pantograph beside this end.
+- **Mark 4**: sides leaning in from the waist (1.365 to 1.15 m half width), flush rounded windows, plug doors, slotted end
+  skirts and a closed underfloor case.
+- **Driving van trailer** (18.83 m): the same wedge with two hatches, narrower grille, round buffers, a two-part cab window,
+  two luggage doors a side, a pale roof housing, coach bogies.
+- **Changed**: the kit's upright nose, round lamps, square cab window, thin bogies and turned end car are gone; the LNER
+  paint is the oxblood scheme (it was red below white, which no photograph shows).
+- **Differs**: 91 101 and 91 111 are not photographed in these paints, nor is any trailer; its bogie positions and the
+  coach's window rhythm are read from oblique views; no nameplates or small lettering.
 
 ## ice-1
 

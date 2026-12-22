@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
 **Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar, at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -12,7 +12,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 | id | title | kit | parameters | figures (game) |
 |---|---|---|---|---|
 | `proc-vehicle-br-hst` | InterCity 125 | series, diesel, Mk3 cars | `unit`, `cars` 3 - 8, `livery` (`swallow`, `blueGrey`) | power car 17.79 m, Mk3 23.0 m; 200 km/h |
-| `proc-vehicle-br-ic225` | InterCity 225 | series, Mk4 cars | `unit`, `cars` 3 - 8, `livery` (`intercity`, `lner`) | the Class 91's end; 225 km/h |
+| `proc-vehicle-br-ic225` | InterCity 225 | its own cars (`brIc225.ts`) | `unit`, `cars` 3 - 8, `livery` (`intercity`, `lner`) | Class 91 19.4 m, Mk4 23.0 m, driving van trailer 18.83 m; 225 km/h |
 | `proc-vehicle-br-class-800` | Class 800 IET | series, its own cab face (`brClass800.ts`) | `unit`, `cars` 2 - 8, `livery` (`gwr`, `azuma`) | driving cars 25.85 m, intermediate 26.0 m, 2.7 m wide; 200 km/h |
 | `proc-vehicle-br-class-390` | Class 390 Pendolino | series, cab face (`brClass390.ts`) | `unit`, `cars` 2 - 8, `livery` (`virgin`, `avanti`) | tilting, 2.73 m wide; end car 24.8 m, middle 23.9 m; 225 km/h |
 | `proc-vehicle-eurostar-373` | Eurostar e300 | series, cab face, Jacobs trailers | `unit`, `cars` 3 - 8, `livery` (`eurostar`, `eurostar2011`) | power car 22.15 m, trailer 18.7 m; 300 km/h |
@@ -63,17 +63,19 @@ The catalog had no British train before; the archived webapp Eurostar is now the
   the yellow along the lower side under rail blue, and on the blue, behind the cab door,
   the white British Rail double arrow and "Inter-City 125" (the livery's `endLettering`,
   in the stroke font). The small intake grille once drawn behind the cab door is gone:
-  the photographs show none there, the emblem stands in its place. The IC225's Class 91 is drawn as a locomotive: its
-  short wedge No. 1 end with the yellow panel, lamps and grille on the front, buffers,
-  bogies 10.5 m apart under the middle of the body, plain sides with the cab doors and
-  four small windows (photographs in `assets/br-ic225/`). The driving van trailer is that
-  end car turned, its pantograph folded away (only the leading Class 91 raises one); its
-  own blunt van body is not drawn.
+  the photographs show none there, the emblem stands in its place.
 - **A4.** Its own module (`generator/lnerA4.ts`) on the steam kit's running gear: the casing is one
   skin through half sections (`a4Ring`), painted by cutting its triangles along the livery's line, so the
   black front ends in a smooth lined edge. A livery carries its engine's state: 4468 with the whole valance and
   a plain tender, 60022 with the valance cut away and the corridor tender. The middle cylinder is not
   drawn. What each part shows: [recognisable-trains.md](recognisable-trains.md), `test/face-lner-a4.test.ts`.
+- **InterCity 225.** The `IC225` spec keeps the parameters and figures; `brIc225.ts` draws the
+  cars on the railcar kit and `brIc225Nose.ts` their ends: the Class 91 with its raked No. 1
+  end and blunt No. 2 end, the Mark 4 coach, and the driving van trailer with its own body
+  (seen in the `train` unit only). The leading Class 91 alone raises a pantograph. No gangway
+  reaches the locomotive: that joint carries the coupler and its cables. Features and
+  measurements: [recognisable-trains.md](recognisable-trains.md#br-ic225); checks:
+  `test/face-br-ic225.test.ts`.
 - **Rocket.** Its own parts (`generator/rocket.ts`, on the steam kit's running gear): the
   level 6 ft boiler with its black smokebox, the white chimney with its bands, crown and
   four stays, the firebox at the rear, the bar frame with its springs, and the two

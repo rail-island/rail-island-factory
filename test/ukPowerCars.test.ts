@@ -1,11 +1,11 @@
 // The British power cars on the series kit (generator/ukUnits.ts): the InterCity
-// 225's Class 91, the InterCity 125's Class 43 and the Eurostar's are locomotives - bogies under
-// the middle of the body, plain sides, the yellow panel on the nose, no gangway
-// frame at the nose; only the IC225's leading car raises a pantograph. See
-// docs/models/uk-trains.md.
+// 125's Class 43 and the Eurostar's are locomotives - bogies under the middle of the
+// body, plain sides, the yellow panel on the nose, no gangway frame at the nose. The
+// InterCity 225's Class 91 is drawn by its own module (test/face-br-ic225.test.ts).
+// See docs/models/uk-trains.md.
 import { describe, expect, it } from "vitest";
 import { DESIGNS } from "../generator/generate";
-import { E300, HST, IC225 } from "../generator/ukUnits";
+import { E300, HST } from "../generator/ukUnits";
 import { shinkansenTrain, type ShinkansenSeries } from "../generator/shinkansen";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 
@@ -16,13 +16,12 @@ const tris = (id: string, v: Record<string, string> = {}) => {
 
 // [design, spec, bogie centres, the nose tip's x on the lone end car, the bogies' middle (x)]
 const CASES: Array<[string, ShinkansenSeries, number, number, number]> = [
-  ["proc-vehicle-br-ic225", IC225, 10.5, IC225.endLength / 2 - 0.65, 0],
   ["proc-vehicle-br-hst", HST, 10.29, HST.endLength / 2, 0],
   // the TGV power car's front bogie 5.1 m behind its nose, the rear one 3 m from its inner end
   ["proc-vehicle-eurostar-373", E300, 14.0, E300.endLength / 2 - 0.07, E300.endLength / 2 - 0.07 - 12.1],
 ];
 // the designs whose nose carries the yellow warning panel
-const PANEL = new Set(["proc-vehicle-br-ic225", "proc-vehicle-br-hst"]);
+const PANEL = new Set(["proc-vehicle-br-hst"]);
 
 describe("the British power cars", () => {
   for (const [id, s, centres, tip, mid] of CASES) {
@@ -141,12 +140,5 @@ describe("the British power cars", () => {
     const top = (v: Record<string, string>) => Math.max(...tris("proc-vehicle-eurostar-373", v).filter((t) => t.material !== "pantograph" && t.material !== "carbon").flatMap((t) => t.p.map((p) => p[1]!)));
     expect(top({ unit: "middleCar" })).toBeCloseTo(E300.trailerSection!.C, 1);
     expect(E300.trailerSection!.C).toBeLessThan(E300.C - 0.4);
-  });
-
-  it("raises a pantograph on the IC225's leading Class 91 only, not on the driving van trailer", () => {
-    for (const n of IC225.cars!) {
-      const t = shinkansenTrain(IC225, n);
-      expect(t.map((x) => x.pantograph)).toEqual(t.map((_, k) => k === 0));
-    }
   });
 });

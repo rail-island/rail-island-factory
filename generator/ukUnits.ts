@@ -1,6 +1,6 @@
 // British units on the series kit (shinkansen.ts), at their real size on the
 // W6a gauge ("uk", loadingGauge.ts): the InterCity 125 and InterCity 225 (their
-// power car and driving end as the end cars), the Class 800 and the Class 390
+// power car and driving end as the end cars; the latter's own cars, brIc225.ts), the Class 800 and the Class 390
 // Pendolino, the Eurostar e300, the Class 158 (its own cars, brClass158.ts) and
 // the Class 142 Pacer (its own two-axle cars, brClass142.ts), and London Underground's 1938 tube stock, and
 // London Overground's Class 378 Capitalstar (its series in brClass378.ts). See docs/models/uk-trains.md.
@@ -10,6 +10,7 @@ import { resolveParams, type ParamValues, type ProceduralDesign } from "./design
 import { class142, class142Lod, type C142Livery, type C142Unit } from "./brClass142.ts";
 import { class158, class158Lod, type C158Livery, type C158Unit } from "./brClass158.ts";
 import { C378 } from "./brClass378.ts";
+import { ic225, ic225Lod, type Ic225Livery, type Ic225Unit } from "./brIc225.ts";
 import { C390, C390_AVANTI } from "./brClass390.ts";
 import { C800 } from "./brClass800.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
@@ -67,6 +68,7 @@ export const HST: ShinkansenSeries = {
   weight: { end: 70, middle: 34 }, power: 1680, maxspeed: 200,
 };
 
+// the InterCity 225's parameters, liveries and figures; its cars are drawn by brIc225.ts
 export const IC225: ShinkansenSeries = {
   ...MK3, endLength: 19.4,
   // the Class 91's No. 1 end: a short wedge, its lower front nearly upright under
@@ -141,8 +143,8 @@ const P = { hst: seriesParams(HST), ic225: seriesParams(IC225), c800: seriesPara
 
 export function brHst(v?: ParamValues): MeshBuilder { return buildSeries(HST, P.hst, v); }
 export function brHstLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(HST, P.hst, v); }
-export function brIc225(v?: ParamValues): MeshBuilder { return buildSeries(IC225, P.ic225, v); }
-export function brIc225Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(IC225, P.ic225, v); }
+export function brIc225(v?: ParamValues): MeshBuilder { const p = resolveParams(P.ic225, v); return ic225(p.unit as Ic225Unit, Number(p.cars ?? 4), p.livery as Ic225Livery); }
+export function brIc225Lod(v?: ParamValues): MeshBuilder { const p = resolveParams(P.ic225, v); return ic225Lod(p.unit as Ic225Unit, Number(p.cars ?? 4), p.livery as Ic225Livery); }
 export function brClass800(v?: ParamValues): MeshBuilder { return buildSeries(C800, P.c800, v); }
 export function brClass800Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(C800, P.c800, v); }
 /** The Class 390 (brClass390.ts): the Avanti livery has its own face and paint on the cars. */
