@@ -1311,6 +1311,15 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-mil-mi8": [
     { title: "Wikipedia: Mil Mi-8", url: "https://en.wikipedia.org/wiki/Mil_Mi-8" },
     { title: "Wikimedia Commons: Mi-8T 12411 V i PVO VS, august 04, 2008.JPG", url: "https://commons.wikimedia.org/wiki/File:Mi-8T_12411_V_i_PVO_VS,_august_04,_2008.JPG" },
+    { title: "Wikimedia Commons: Mil Mi-8T two-view silhouette.png", url: "https://commons.wikimedia.org/wiki/File:Mil_Mi-8T_two-view_silhouette.png" },
+    { title: "Wikimedia Commons: Миль Ми-8-9-17-18-19-171-172 7962, Печора RP112850.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BB%D1%8C_%D0%9C%D0%B8-8-9-17-18-19-171-172_7962,_%D0%9F%D0%B5%D1%87%D0%BE%D1%80%D0%B0_RP112850.jpg" },
+    { title: "Wikimedia Commons: Миль Ми-8-9-17-18-19-171-172 7641, Печора RP113341.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BB%D1%8C_%D0%9C%D0%B8-8-9-17-18-19-171-172_7641,_%D0%9F%D0%B5%D1%87%D0%BE%D1%80%D0%B0_RP113341.jpg" },
+    { title: "Wikimedia Commons: Аэродромы и терминалы-терминал, Печора RP114172.jpg", url: "https://commons.wikimedia.org/wiki/File:%D0%90%D1%8D%D1%80%D0%BE%D0%B4%D1%80%D0%BE%D0%BC%D1%8B_%D0%B8_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8B-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB,_%D0%9F%D0%B5%D1%87%D0%BE%D1%80%D0%B0_RP114172.jpg" },
+    { title: "Wikimedia Commons: CCCP-25269 Mil Mi-8 Aeroflot (7723966630).jpg", url: "https://commons.wikimedia.org/wiki/File:CCCP-25269_Mil_Mi-8_Aeroflot_(7723966630).jpg" },
+    { title: "Wikimedia Commons: CCCP-25269 Mil Mi-8 Aeroflot (7723964214).jpg", url: "https://commons.wikimedia.org/wiki/File:CCCP-25269_Mil_Mi-8_Aeroflot_(7723964214).jpg" },
+    { title: "Wikimedia Commons: Green Mil Mi-8 front MW.JPG", url: "https://commons.wikimedia.org/wiki/File:Green_Mil_Mi-8_front_MW.JPG" },
+    { title: "Wikimedia Commons: Green Mil Mi-8 rear side MW.JPG", url: "https://commons.wikimedia.org/wiki/File:Green_Mil_Mi-8_rear_side_MW.JPG" },
+    { title: "Wikimedia Commons: CCCP-22190 Mil Mi-8 Aeroflot (7296604338).jpg", url: "https://commons.wikimedia.org/wiki/File:CCCP-22190_Mil_Mi-8_Aeroflot_(7296604338).jpg" },
   ],
   "proc-vehicle-milan-ventotto": [
     { title: "Wikipedia: ATM Class 1500", url: "https://en.wikipedia.org/wiki/ATM_Class_1500" },
