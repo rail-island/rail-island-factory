@@ -89,6 +89,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cd-380": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (split black mask, stepped cheeks, sloped roof edges)." },
+    { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Mark its windscreen and door windows as glass, so that they reflect the sky." },
   ],
   "proc-vehicle-cd-742": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its tall chamfered hoods, short cab with three windows, side doors and end boxes." },
