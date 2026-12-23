@@ -150,8 +150,8 @@ describe("German coaches transferred from vlakosimdb", () => {
 
   it("the DR driving trailer has the DBmq's flat cab end with two windscreens at x = 0", () => {
     const { nodes } = build("proc-vehicle-dr-sbahn-berlin", { variant: "drivingTrailer" });
-    const g1 = bounds(nodes, /^rear-end\/cab\/windscreen\/glass-1\//);
-    const g2 = bounds(nodes, /^rear-end\/cab\/windscreen\/glass-2\//);
+    const g1 = bounds(nodes, /^rear-end\/cab\/skin\/pane-2\//);
+    const g2 = bounds(nodes, /^rear-end\/cab\/skin\/pane-1\//);
     expect(g1.n).toBeGreaterThan(0);
     expect(g2.min[2]).toBeGreaterThan(g1.max[2]);
     expect(g1.max[0] - g1.min[0]).toBeLessThan(0.02);
