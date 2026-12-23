@@ -28,7 +28,7 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-crh380cl` | CRH380CL | series, a nose, skirts, doors and roof of its own (`generator/cnCrh380cl.ts`, `cnCrh380clNose.ts`, `cnCrh380clCar.ts`) on the CRH3C's lengths, UIC gauge | `unit`, `cars` 2 - 8 (real 16) | end 27.525 m (9.85 m nose), middle 24.775 m, 3.1 m wide (real 3.265 m), 3.89 m high; 350 km/h |
 | `proc-vehicle-cr-crh380d` | CRH380D | series, its own cab face (`cnCrh380d.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Zefiro 380's 10.5 m duck-bill nose; 27.85 / 26.6 m cars, 215.3 m for eight; 10,080 kW, 350 km/h |
 | `proc-vehicle-cr-crh1a` | CRH1A | series, its own cab face (`cnCrh1a.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Regina-derived blunt nose; 26.95 / 26.6 m, 4.04 m high; 5,300 kW, 200 km/h |
-| `proc-vehicle-cr-crh1e` | CRH1E | series, the CRH1A's body section with its own long cab face (`generator/cnCrh1e.ts`), Shinkansen gauge | `unit` (`endCar`, `middleCar` soft sleeper, `train`), `cars` 2 - 8 (real 16) | 28.25 m and 26.6 m cars, 428.9 m for sixteen; 11,000 kW (16 cars), 250 km/h |
+| `proc-vehicle-cr-crh1e` | CRH1E | series, its own short wedge nose, cars and bogies (`generator/cnCrh1e*.ts`), Shinkansen gauge | `unit` (`endCar`, `middleCar` soft sleeper, `train`), `cars` 2 - 8 (real 16) | 28.25 m and 26.6 m cars, 428.9 m for sixteen; 11,000 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2e` | CRH2E | series, the CRH2A's E2 cab face with its own eye lamps and crew door (`generator/cnCrh2e.ts`), Shinkansen gauge | `unit` (`middleCar` soft sleeper), `cars` 2 - 8 (real 16) | 25.7 / 25 m cars; 9,600 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2g` | CRH2G | series, its own long cab face (`generator/cnCrh2g.ts`) on the CRH2A body, Shinkansen gauge | `unit`, `cars` 2 - 8 | 25.7 m and 25 m cars, 201.4 m for eight; 6M2T 7,200 kW (assumed); 250 km/h |
 | `proc-vehicle-cr-crh3a` | CRH3A | series, its own nose, skirts and bogies (`generator/cnCrh3a*.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Changchun sets (5253); 27.75 / 25.65 m cars, 3.24 m wide (real 3.3 m); 5,120 kW, 250 km/h |
@@ -73,7 +73,7 @@ Railway's trains. Every design here is filed under China.
 first design, the catalog sweep; `test/cnJs.test.ts` pins the JS's length, wheelbase and bogie tender.
 The nose regression tests hold each unit's centre line to one smooth convex curve, with no knob, step or lip at the
 coupler hatch: `test/cnCr400bfNose.test.ts` (its tip at the hatch), `test/cnCrh380aNose.test.ts`,
-`test/crh5aNose.test.ts`, `test/cnCrh1aNose.test.ts`, `test/cnCrh1eNose.test.ts` (also the nose's length),
+`test/crh5aNose.test.ts`, `test/cnCrh1aNose.test.ts`, `test/cnCrh1eNose.test.ts` (also the CRH1E's lamps, mark and roof),
 `test/cnCr300bfNose.test.ts` (its tip on the snout), `test/cnCr450bfNose.test.ts` (silver at the tip),
 `test/cnCrh2gNose.test.ts`, `test/cnCrh380dNose.test.ts` (its tip at the coupler cover),
 `test/cnCrh3aNose.test.ts` (its tip on the coupler cover, over the skirt's lip), `test/crh5gNose.test.ts` and

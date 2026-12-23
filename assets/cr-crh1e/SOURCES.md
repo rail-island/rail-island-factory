@@ -10,15 +10,16 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-201906-crh1e-1061-at-wuxi-station.jpg` | 201906 CRH1E-1061 at Wuxi Station.jpg | https://commons.wikimedia.org/wiki/File:201906_CRH1E-1061_at_Wuxi_Station.jpg | MNXANL | CC BY-SA 4.0 | CRH1E-1061 (original batch), right side nearly side-on from above: projective fit through the tip and three joints (nose length 5.4 m to the crown, diamond window 5.0 - 5.9 m, band end 6.75 m, stripe point), continuous window band of the sleepers, door at each sleeper's rear end, pantograph cars |
+| `photo-201906-crh1e-1061-at-wuxi-station.jpg` | 201906 CRH1E-1061 at Wuxi Station.jpg | https://commons.wikimedia.org/wiki/File:201906_CRH1E-1061_at_Wuxi_Station.jpg | MNXANL | CC BY-SA 4.0 | CRH1E-1061 (original batch), right side nearly side-on from above: car proportions, openings, vents, doors at the joints, pantograph car, number |
 | `photo-201604-two-kinds-of-crh1b-emus-at-shq.jpg` | 201604 Two kinds of CRH1B EMUs at SHQ.JPG | https://commons.wikimedia.org/wiki/File:201604_Two_kinds_of_CRH1B_EMUs_at_SHQ.JPG | MNXANL | CC BY-SA 4.0 | CRH1B-1054 with the CRH1A nose beside a set with the original CRH1E nose (background): which nose is which |
 | `photo-crh1e-shanghai-hongqiao-railway-station2.jpg` | CRH1E shanghai Hongqiao Railway station2.JPG | https://commons.wikimedia.org/wiki/File:CRH1E_shanghai_Hongqiao_Railway_station2.JPG | Alob3 | CC BY-SA 3.0 | two original CRH1E (CRH1-067E) nearly head-on: hatch seams, lamp clusters, blue frame, dark area, glass, "Hexie hao" |
 | `photo-crh1e-beijing-nan.jpg` | CRH1E Beijing-nan.jpg | https://commons.wikimedia.org/wiki/File:CRH1E_Beijing-nan.jpg | Thyristorchopper | CC BY-SA 3.0 | an original CRH1E from above: end car door behind the cab, window band (not modelled from beyond that) |
 | `photo-crh1e-hexie-emu.jpg` | CRH1E Hexie EMU.jpg | https://commons.wikimedia.org/wiki/File:CRH1E_Hexie_EMU.jpg | Samson Ng . D201@EAL | CC BY-SA 4.0 | front three-quarter of the original nose: windscreen frame, lamps, hatch seam; end car side |
-| `photo-crh1e.jpg` | CRH1E.jpg | https://commons.wikimedia.org/wiki/File:CRH1E.jpg | 慕尼黑啤酒 | CC BY-SA 3.0 | an original CRH1E (CRH1-0x2E) front three-quarter, left side: stripe sweep, diamond window, door behind the CRH mark |
+| `photo-crh1e.jpg` | CRH1E.jpg | https://commons.wikimedia.org/wiki/File:CRH1E.jpg | 慕尼黑啤酒 | CC BY-SA 3.0 | an original CRH1E (CRH1-0x2E) front three-quarter, right side: stripe sweep, diamond window, door behind the CRH mark |
 
 The CRH1E-NG (CRH1E-1229 ... 1233, the Zefiro-style nose) is a different model: its photographs were
-looked at and not kept. The modelled unit and its number: CRH1E-1061.
+looked at and not kept. All six photographs show the train's right side; one camera each was fitted to them
+together (44 points on the train and the rails), and the model is measured through those. The modelled unit and its number: CRH1E-1061.
 
 ## Published figures
 

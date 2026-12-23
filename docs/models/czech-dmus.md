@@ -1,7 +1,7 @@
 # Czech diesel railcars
 
 **Covers** - the six Czech diesel railcar designs transferred from vlakosimdb: `veh-cd-810` (CD 810), `veh-cd-812` (CD 812 / 912 Esmeralda), `veh-cd-843` (CD 843 / 943 / 043), `veh-csd-m131` (CSD M 131.1 Hurvinek and its trailer), `veh-csd-m240` (CSD M 240.0) and `veh-csd-m296` (CSD M 296.1 / CD 853 / 854): what each parameter value builds, the railcar kit, the photographed cab faces (`cabNose.ts`), the scales to the published dimensions, CD's current blue (the Najbrt scheme) read from photographs, the measured comparison and the tests.
-**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/cd843Cab.ts`, `generator/cd843Under.ts`, `generator/dmuM131.ts`, `generator/m131Shape.ts`, `generator/m131End.ts`, `generator/m131Under.ts`, `generator/dmuM240.ts`, `generator/m240Cab.ts`, `generator/m240Under.ts`, `generator/dmuM296.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `test/face-csd-m131.test.ts`, `test/face-csd-m240.test.ts`, `test/face-cd-843.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
+**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/cd843Cab.ts`, `generator/cd843Under.ts`, `generator/dmuM131.ts`, `generator/m131Shape.ts`, `generator/m131End.ts`, `generator/m131Under.ts`, `generator/dmuM240.ts`, `generator/m240Cab.ts`, `generator/m240Under.ts`, `generator/dmuM296.ts`, `generator/m296Shape.ts`, `generator/m296End.ts`, `generator/m296Roof.ts`, `generator/m296Under.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `test/face-csd-m131.test.ts`, `test/face-csd-m240.test.ts`, `test/face-csd-m296.test.ts`, `test/face-cd-843.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [czech-emus.md](czech-emus.md) (the electric units and the same body builder), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), the source notes of [CD 810](../../assets/cd-810/SOURCES.md), [CD 812](../../assets/cd-812/SOURCES.md), [CD 843](../../assets/cd-843/SOURCES.md), [M 131.1](../../assets/csd-m131/SOURCES.md), [M 240.0](../../assets/csd-m240/SOURCES.md), [M 296.1](../../assets/csd-m296/SOURCES.md)
 
 ## The designs
@@ -29,8 +29,8 @@ centred between its buffer faces, so the cars of a set couple in any order.
 | `veh-csd-m240` "CSD M 240.0 Singrovka" | - | - | csd_m240 | the bogie railcar with a cab at each end |
 | `veh-csd-m296` "CSD M 296.1 / CD 853 / 854" | `variant` | `m296` (default) | csd_m296 | the express railcar in its CSD paint |
 | | | `cd853` | csd_853 | the same car renumbered 853 (vlakosimdb paints it in the same scheme) |
-| | | `cd854` | cd_854 | the rebuilt 854: its own window layout, its cab ends with two windscreens (photographs) and the CD red and cream |
-| | | `cd854Blue` | - (photographs) | the 854 in CD's current blue (854 023-9), on the 854's layout and cab ends |
+| | | `cd854` | cd_854 | the rebuilt 854: its rebuilt engine end (photographs) and the CD red and cream |
+| | | `cd854Blue` | - (photographs) | the 854 in CD's current blue (854 023-9), on the 854's body |
 
 Choices:
 
@@ -50,8 +50,7 @@ Choices:
 - **The M 296.1, 853 and 854 are one design.** The 853 is the renumbered M 296.1:
   vlakosimdb's side BMP repeats the M 296's layout six columns to the left, so
   `cd853` changes only the shades and the number. The 854 is the same body with
-  its own windows, cab ends and paint. vlakosimdb's 853 and 854 XML is a plain box of the
-  same size; all three take the M 296's XML shapes.
+  its engine end rebuilt and its own paint. vlakosimdb's 853 and 854 XML is a plain box.
 - **The M 031 is a `unit` of the Hurvinek,** as the steam locomotives' tenders are.
 
 | design, car | over the buffers | triangles |
@@ -61,7 +60,7 @@ Choices:
 | CD 843, 943, 043 | 25.20 m | about 15,900, 13,200 and 10,600 |
 | CSD M 131.1, M 031 | 12.10 m | about 15,200 and 13,900 |
 | CSD M 240.0 | 18.50 m | about 15,900 |
-| CSD M 296.1, 853, 854 | 24.79 m | about 6,300; 7,100 for the 854, 7,600 for the blue 854 |
+| CSD M 296.1, 853, 854 | 24.79 m | 15,300 to 15,900 |
 
 ## The railcar kit (`dmuKit.ts`)
 
@@ -208,27 +207,13 @@ door, at its left end as seen from outside; the toilet window is on +Z only.
 
 ## CSD M 296.1 / CD 853 / 854
 
-The XML section, the plan rounding the ends in to 1.6 m, the roof rounding down
-to 3.2 m at the ends; the radiator grille on the roof's side slope over the -X
-bogie (XML `roof` clip) under a low roof hump, the exhaust, the underfloor
-engine, transmission, tank and boxes. Lengths scaled to the published 24.79 m;
-bogies at the published 17.2 m pivots and 2.4 m wheelbase, the powered one under
-the radiator end. The M 296.1's and 853's fronts (x_dec) carry the side panes,
-the gangway door pair, the lamps and the headlamp in the roof dome.
-
-The 854 (`cd854`, `cd854Blue`) has its own cab ends, the 1990s rebuild's, read from
-photo-854-032-turnov.jpg and photo-854-023-cd-blue.jpg (`FRONT_854`, `cab854`): two
-large windscreens about 1 m wide either side of a 0.12 m pillar, from 2.15 to 3.1 m,
-a narrow pane on each rounded corner, all in black rubber; two pairs of round lamps
-in proud housings on the light band (cream, or white in the blue); the number and
-the emblem (black on the cream, or the number white on the navy line and the navy
-emblem on the white); the headlamp box standing 0.12 m out over the face's top
-(1.0 m wide, 3.24 to 3.6 m, in the roof's grey or navy, a black face round the
-lamp); behind it on the -X end the air conditioning on the roof; the deep apron
-under the buffer beam (red or navy) over a yellow edge. No gangway door, no
-coupling plate. The body's plan and roof ends stay the M 296's. The distant model
-(`m296Lod`) joins the windscreens and corner panes into its windscreen; the lamp
-box, the air conditioning and the aprons are below what its 100 triangles keep.
+Drawn from photographs through solved cameras (`m296Shape.ts`: measurements and the four liveries);
+the XML is a check only. The ends (`m296End.ts`) differ: the engine end (-X) has three windscreens,
+the other one the gangway with its bellows, bridge plate and rubber roll. Paired round lamps stand out
+in housings, the big headlight in a half-drum cowl; the 854 has a lamp box and air conditioning on its
+engine end instead. `m296Roof.ts` recesses the slatted air intakes in the roof's slopes under the hump
+with the fans and the exhaust; `m296Under.ts` has the driven and the trailing bogie. Test:
+`test/face-csd-m296.test.ts`.
 
 ## CD's current blue
 
@@ -241,7 +226,7 @@ light blue #3c97de and white #eef0f2, the logo is `cdSideLogo`.
 |---|---|---|---|
 | `veh-cd-810` `cdBlue` (CD 810 blue) | 810 290-7 | sides navy to 0.92 m, white to the navy line (1.86 m) under the windows, light blue to the eave, a white band on the roof's edge, the navy roof, navy doors; the face's navy cap over the windscreens in black rubber, light blue round them, the navy line at the sill, the white lamp band (from 1.21 m) with the navy emblem (0.25 m) and number, navy below; the logo near the -X end | `assets/cd-810/photo-810-290-cd-blue.jpg`, `photo-810-641-cd-blue.jpg` |
 | `veh-cd-843` `livery=cdBlue` (CD 843 blue) | 843 007-6, 943 010-9, 043 007-4 | every car white to 1.60 m, the navy line to 1.75 m, light blue to the eave, navy passenger doors and aprons, each car's own roof grey (the 943's dark over a white edge); the cab fronts light blue up over the hood, the number in white on the line, the emblem on the white; the logo as photographed, the trailer's without the wordmark | `assets/cd-843/photo-843-007-cd-blue.jpg`, `photo-943-010-cd-blue.jpg`, `photo-043-liberec-cd-blue.jpg` |
-| `veh-csd-m296` `cd854Blue` (CD 854 blue) | 854 023-9 | the 854's layout; white to 1.72 m, the deep navy line to 1.94 m, light blue to the eave, a white line round the roof's edge and over the ends, the navy roof and domes; navy passenger doors, the cab and luggage doors in the bands; the 854's cab ends (above) with the number in white on the navy line and the navy emblem on the white, the navy apron and lamp box; the logo behind the -X cab door | `assets/csd-m296/photo-854-023-cd-blue.jpg` |
+| `veh-csd-m296` `cd854Blue` (CD 854 blue) | 854 023-9 | the 854's layout; white to 1.72 m, the deep navy line to 1.94 m, light blue to the eave, a white line round the roof's edge and over the ends, the navy roof and domes; navy passenger doors, the cab and luggage doors in the bands; its engine end (above) with the number in white on the navy line and the navy emblem on the white, the navy apron and lamp box; the logo behind the -X cab door | `assets/csd-m296/photo-854-023-cd-blue.jpg` |
 
 Deviations: "Národní dopravce" and the UIC numbers' prefixes are left out. The 843's
 game figures repeat its trailers' variants in the blue (variants match the selection
@@ -257,8 +242,8 @@ folder (the first run recorded `baseline.json`); `--views <id> <dir> [k=v ...]`
 writes orthographic and three-quarter review views and prints the triangle count
 and any coplanar overlap. At the current revision: 810 0.95 -> 1.9 pp, 812
 1.16 -> 0.20 pp, 843 0.21 -> 2.9, M 131 0.59 -> 2.4, M 240 0.66 -> 2.1, M 296
-0.35 pp. The 810 moved away from its drawing on purpose: it follows photographs (roof
-height, door feet, windscreens), and its test limit is 2 pp; the M 131.1, the M 240 and the 843 did the same (limits 2.5, 2.2 and 3). The 810's and 812's baselines are the models before their cab faces were
+0.35 -> 2.0 pp. The 810 moved away from its drawing on purpose: it follows photographs (roof
+height, door feet, windscreens), and its test limit is 2 pp; the M 131.1, the M 240, the 843 and the M 296 did the same (limits 2.5, 2.2, 3 and 2.2). The 810's and 812's baselines are the models before their cab faces were
 redrawn, measured on the same annotations. The 812 is compared on its side only
 (11 boxes): its face follows photographs, not the BMP. The 810's windscreen rows
 (F01, F02) stand 0.2 m taller than the BMP's, as photographed; its F07 was
@@ -268,7 +253,7 @@ tolerance are deliberate and named in each table.
 
 ## Tests
 
-`test/face-cd810.test.ts`: what makes the 810 recognisable, in every livery; `test/face-cd-843.test.ts` the same for the 843 family, `test/face-csd-m131.test.ts` for the M 131.1.
+`test/face-cd810.test.ts`: what makes the 810 recognisable, in every livery; `test/face-cd-843.test.ts` the same for the 843 family, `test/face-csd-m131.test.ts` for the M 131.1, `test/face-csd-m296.test.ts` for the M 296.1 family.
 `test/czechDmus.test.ts`: the six designs and their parameters; every
 combination within 16,000 triangles, on the rail, centred, within 3.1 m and
 4.7 m, its length over the buffers and its axles' positions, gauge and wheel
@@ -277,8 +262,7 @@ trailers without engines and roof equipment; the 810 liveries sharing the body
 and the 812 / 912 their longer one; the cab faces' parts (the 810's apron, its
 foot 0.26 m over the rail and behind the face, and its two windscreen panes;
 the 812 / 912's apron to 0.24 m, the windscreen 2.4 m wide over the lamp mask);
-the 854's cab ends (two windscreens, no gangway door, the headlamp box standing
-out, the apron) while the M 296.1 and 853 keep the gangway front; the 843's and
+the M 296 family's gangway at +X and three windscreens at -X, the 854's lamp box there; the 843's and
 943's headlamp slot on every cab end in both liveries and none on a gangway end;
 the running numbers' check digits; CD's blue on the cars' own layouts, the logo with or
 without the wordmark, the cab fronts' number, emblem and light blue hood (from above, light blue across the whole width of every cab end's last 0.5 m); every

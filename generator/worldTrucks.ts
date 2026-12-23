@@ -15,6 +15,7 @@ import { mackGraniteCab } from "./mackGranite.ts";
 import { mackGraniteBin, mackGraniteUnderframe, mackGraniteWheel, rollGranite } from "./mackGraniteBody.ts";
 import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
 import { kenworthC500Cab } from "./kenworthC500.ts";
+import { kenworthC500Pole, kenworthC500Rear, kenworthC500Wheel, rollC500 } from "./kenworthC500Log.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
 import { transitMk1Shell } from "./fordTransitMk1.ts";
 import { rollTypeH, typeHWheel } from "./typeHVan.ts";
@@ -693,15 +694,16 @@ export function kenworthK100Spec(p?: ParamValues): TruckSpec {
 export function kenworthK100(p?: ParamValues): MeshBuilder { return buildTruck(kenworthK100Spec(p)); }
 export function kenworthK100Lod(p?: ParamValues): MeshBuilder { return lodOf(kenworthK100Spec(p)); }
 
+/** The C500 log truck: the cab and hood of kenworthC500.ts, the rear, pole trailer, logs and wheels of kenworthC500Log.ts. */
 export function kenworthC500LogSpec(): TruckSpec {
-  // the C500's own cab (kenworthC500.ts): the square hood and fenders, the 1.6 m day cab, 3.75 m bumper to back of cab
-  const cab = usHood("square", { width: 2.55, length: 1.6, hood: { length: 1.87, top: 2.12, hw: 0.66 }, sleeperLen: 0, top: 3.2, floor: 1.45, screen: [2.22, 2.97], rake: 0.05, corner: 0.08, split: true, cleaners: true, cabDrawer: kenworthC500Cab });
-  const ch = frame(7.6, 0.56, [steer(1.15), drive(5.75), drive(7.1)], { frame: 1.15, tanks: "round" });
+  const cab = usHood("square", { width: 2.0, length: 1.07, hood: { length: 1.73, top: 2.28, hw: 0.75 }, sleeperLen: 0, top: 2.96, floor: 1.1, screen: [2.31, 2.8], rake: 0.2, corner: 0.12, split: true, cleaners: true, cabDrawer: kenworthC500Cab });
+  const ch = frame(7.6, 0.56, [steer(1.6), drive(5.75), drive(7.1)], { frame: 1.15, tanks: "none", track: 1.255, noRearBlades: true });
   // the logs on the truck's swivel bunk over the tandem and on the pole trailer's bunk
-  const logs: TrailerSpec = { kind: "drawbar", length: 17.0, pin: 6.45, axles: [tag(13.2, true), tag(14.5, true)], wheel: 0.53, body: body("logs", 0, 17.0, 1.75, 3.6, { hw: 1.25 }) };
-  return rigid(cab, ch, body("none", 0, 0, 0, 0), { cab: "#d8c37a", cab2: "#2a2b2d", body: "#5a4a3a", load: "#6d5137", rim: "#d8dbe0" }, { trailers: [logs], bendDeg: 40 });
+  const logs: TrailerSpec = { kind: "drawbar", length: 17.0, pin: 6.45, axles: [tag(13.2, true), tag(14.5, true)], wheel: 0.56, body: body("logs", 0, 17.0, 1.75, 3.45, { hw: 1.18 }), poleRig: kenworthC500Pole };
+  return rigid(cab, ch, body("none", 0, 0, 0, 0), { cab: "#e2c23c", cab2: "#1f6cae", body: "#d99a24", body2: "#6f7f8d", rim: "#d8dbe0", art2: "#2a62b8" },
+    { trailers: [logs], bendDeg: 40, logRig: kenworthC500Rear, ownWheel: kenworthC500Wheel, ownTrailerWheel: kenworthC500Wheel });
 }
-export function kenworthC500Log(): MeshBuilder { return buildTruck(kenworthC500LogSpec()); }
+export function kenworthC500Log(): MeshBuilder { return rollC500(buildTruck(kenworthC500LogSpec()), 0.56); }
 export function kenworthC500LogLod(): MeshBuilder { return lodOf(kenworthC500LogSpec()); }
 
 export const T909_PARAMS = param("load", "Trailers", [["2", "2 trailers"], ["3", "3 trailers"]]);

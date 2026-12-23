@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
 **Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh1eNose.ts`, `generator/cnCrh1eCar.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -9,7 +9,7 @@
 `generator/cnCrh1a.ts`, matched to the photographs in `assets/cr-crh1a/` (SOURCES.md; CRH1A-1003, the
 former CRH1-003A, and CRH1A-1140 with the same original nose - not the CRH1A-A's Zefiro nose) and the
 published figures. Heights over the rail, d behind the nose's tip. Face and body constants are exported
-(`CRH1A_FACE`, `CRH1A_PROFILE`, `CRH1A_W`, ...) for the original CRH1E, which shares them.
+(`CRH1A_FACE`, `CRH1A_PROFILE`, `CRH1A_W`, ...); the original CRH1E has a body of its own.
 
 - **Cars.** End car 26.95 m and intermediate cars 26.6 m over the couplers (213.5 m for eight), 4.04 m
   high, 3.328 m wide drawn 3.27 m in the Shinkansen gauge; the cant rail 3.45 m, the side's lower edge
@@ -42,40 +42,13 @@ published figures. Heights over the rail, d behind the nose's tip. Face and body
 
 ## The CRH1E's body
 
-`generator/cnCrh1e.ts`, `proc-vehicle-cr-crh1e`: the original CRH1E sleeper sets (CRH1-061E ... 075E,
-CRH1E-1061 ... since 2012; Bombardier Sifang, 2009, on the Zefiro 250 platform), not the CRH1E-NG
-(1229 ...) with the Zefiro-style nose. It spreads the CRH1A (`cnCrh1a.ts`): the same stainless body
-section (3.27 m in the gauge, crown 4.04 m), window band 1.83 - 2.79 m and blue stripe 1.6 - 1.74 m,
-intermediate cars 26.6 m; its own end cars 28.25 m (428.9 m for sixteen cars) and its own cab face.
-
-- **The nose** (`CRH1E_FACE`): one smooth convex surface from the apron to the roof, the long "ECO" nose:
-  the hatch's front 1.0 m up is the tip; above the hatch's top (1.62 m, 0.19 m back) the nose leans
-  back at about 34 degrees, the windscreen at about 28 degrees from its foot (2.08 m, 0.88 m back) to
-  the dark area's top (3.78 m, 4.26 m back); the roof reaches its crown 5.4 m behind the tip (the
-  CRH1A's 2.5 m). The plan's corners 1.0 - 1.15 m round, swept back 2.4 - 2.8 m: a narrow lower nose
-  between turned flanks. `test/cnCrh1eNose.test.ts` holds the profile to one convex curve and the
-  nose's length (over 3 m behind the tip 3.5 m up).
-- **The coupler hatch is only a seam**: a 1.34 m wide outline from 0.62 m to its arched top, the cover's
-  centre split and the apron's seam, all flush decals - no knob or lip (the user's feedback).
-- **Paint on the face**: the dark area round the windscreen and its blue frame are `paint` fields by
-  their rear edge seen from the side (the foot 2.08 m on the centre line, rising back along the cab
-  side to its top corner at the shoulder 4.7 m back), so the round plan makes the foot a U head-on;
-  the glass a pane inside it (2.6 - 3.56 m), "Hexie hao" in white under it (the CRH3C's glyphs),
-  one parked wiper. The lamp clusters slant down inward on the flanks (dark lens, red tail lamp at
-  the outer end, two head lamps), a slatted grille under their inner end, a grey panel outline outboard.
-- **The cab side**: the diamond window (5.0 - 5.9 m behind the tip, 2.5 - 3.34 m up, a dark frame and
-  lighter glass, drawn as sweeps), "CRH" under it; the blue stripe falls forward from the body's level
-  near the door to a point 3.2 m behind the tip, 1.0 m up.
-- **Sides**: the end car's window band from 6.75 m behind the tip, one plug door 7.15 - 8.3 m back with
-  its window in the band, ten panes to the rear; the soft sleeper one continuous dark band of twelve
-  panes at a 1.96 m pitch (both sides alike within the photographs' detail) and one door at its rear end.
-- **Roof and running gear**: the pantographs on the Tp cars next to the end cars (cars 2 and 15 of
-  sixteen; zh.wikipedia), 3.0 m behind the car's front, the rear one raised and the other folded
-  (`pantographSlots`); the end car carries none. Air conditioning behind the cab and at a sleeper's
-  rear end; bogies 5.1 m behind the tip and 19.0 m apart.
-- **Units**: `endCar` (61 seats), `middleCar` (soft sleeper, 40 berths), `train` of 2 - 8 cars (default
-  4). 57 t / 55 t, 687.5 kW a car (11,000 kW from ten motor cars of sixteen), 250 km/h.
-- Triangles: end car 14,716, sleeper 9,622; LOD 94 / 92 (trains up to 500).
+`proc-vehicle-cr-crh1e` is the original sleeper batch (CRH1-061E ... 080E, CRH1E-1061 ... since 2012; 2009), not
+the CRH1E-NG (1229 ...). `generator/cnCrh1eNose.ts` draws the short blunt nose (upright coupler cover, 34 degree
+slope, cab shell 4.7 m deep, slanted lamp units, the swirl by "CRH") as one chart-cut skin, `cnCrh1eCar.ts` the
+skirts, sleeper band, doors, roof and bogies, `cnCrh1e.ts` the paint and the train: end cars 28.25 m, others 26.6 m
+(428.9 m for sixteen), a folded pantograph on car 2 and a raised one on the last but one. All was measured with
+cameras fitted to the six photographs together (1 - 3 px); they show the right side only, the left mirrors it.
+Triangles: end car 14,923, sleeper 9,296, distant 98 / 90. `test/cnCrh1eNose.test.ts` holds the face.
 
 ## The CRH2E's body
 
