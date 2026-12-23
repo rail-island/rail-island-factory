@@ -171,3 +171,5 @@ When the user asks for more than one vehicle (a list, a fleet, "each model from 
    byte-identically, rather than drop checks. Look at every model once more in one
    overview sheet, then push. Merge to `master` only when the user asks; fetch it first and merge it in
    (`pnpm cache:resolve` for build-cache conflicts).
+7. **A long queue** (the weakest vehicles one after another, in batches of six to `master`, beside other sessions):
+   follow [redraw-queue.md](redraw-queue.md); `scripts/queue.mts <min> <max>` lists what is left.
