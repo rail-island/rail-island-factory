@@ -1,40 +1,18 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/face-cr-cr400af.test.ts`, `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
 
-`generator/cnCr400af.ts`, measured on the line-scan side photograph (a true side view, 22.6 px/m
-both ways) and the three-quarter photographs in `assets/cr-cr400af/` (SOURCES.md).
-
-- **Lengths.** The end car 27.6 m from the nose's tip to its coupling plane, the intermediate cars
-  25.65 m: eight cars 209.0 m. Body 4.05 m high, narrowed from 3.36 m to the gauge's 3.27 m.
-- **Nose** (a cab face, `CR400AF_FACE`, joining the body 9.4 m behind the tip). The bullet coupler
-  cover's round front 1.0 m up, its seam (a dark ring 1.56 m wide) 0.62 m back; the nose rising at
-  about 25 degrees to the roof's full height 9 m back. Round in plan low down (full width about
-  5 m behind the centre line); over it a broad, gently bowed top under the gunmetal visor.
-- **Visor.** Gunmetal from a U across the face 1.95 m up over the windscreen and back over the cab
-  to a point on the roof 8.4 m back, edged in red on the `red` livery; China Railway's orange emblem
-  ahead of the windscreen. The windscreen one rounded pane 1.64 m wide, 2.36 - 3.0 m up.
-- **Lamps and cab side window.** The headlamp a long pointed lens 2.9 - 5.6 m back over the
-  dragon's arm; the cab side window a dark sliver from 4.0 m back, its head rising to 3.33 m.
-- **Livery (`red`).** Silver; the black window band 1.85 - 2.88 m over a white line and the red
-  stripe 1.64 - 1.77 m, both falling toward the nose, the band ending in a point 3.85 m back; the red
-  "dragon" from its point on the nose's cheek (1.55 m back, 1.17 m up) up along the band's front to
-  its tip 6.9 m back. "CR" on the band near the end car's inner end; the number CR400AF-2146.
-- **Livery (`smart`, "Smart Fuxing").** The CR400AF-C-2214's: the same band and stripe, no dragon;
-  a red, orange and yellow ribbon along the visor's edge from the U, leaving it to run back over the
-  band (2.93 - 3.24 m) along the whole end car. The intermediate cars carry only the band and stripe
-  (the real ribbon dips under the band on the second car); the C's door near the cab is not drawn.
-- **Sides.** The end car's one door 12.37 - 13.37 m behind the tip; panes 9.95 - 11.3 m and four from
-  15.6 m, 2.0 m apart; a destination display over the band at 15.45 m. An intermediate car's doors
-  at both ends, nine panes 1.96 m apart from 5.15 m, a display at each end. Plug doors with a narrow,
-  round-headed window. Bogies 5.35 m behind the tip and 18.15 m apart on the end car, 17.85 m on the
-  others; single-arm pantographs on the third and sixth cars (the kit's rule).
-- **Not drawn.** The business saloon's panes in the band on the nose (painted black), the Chinese "Fuxing Hao"
-  lettering, the roof's small fittings.
+`generator/cnCr400af.ts` (paint, layout), `cnCr400afNose.ts` (the nose to 11.9 m back) and
+`cnCr400afCar.ts` (skirts, fittings, lettering, roof, bogies), measured on a line scan and with cameras
+fitted together to five photographs (`assets/cr-cr400af/SOURCES.md`); the tables stand in the modules. The
+nose is a skin over ten folds (`noseChart.ts`) with the paint cut into it: the capped coupler, the visor in
+its thin red line, the large screen, the red wedge running into the stripe. `smart` is the CR400AF-C-2214's
+paint on the same nose (the real C has another one), its ribbon on the end cars only. The grille plate
+stands over a middle car's end toward the nearer nose, the pantograph (cars 3 and 6 of eight) over the other.
 
 ## The CR400BF's body
 
