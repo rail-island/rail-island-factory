@@ -24,7 +24,8 @@ import {
 } from "./worldTruckPresets.ts";
 import { volvoFmxCab } from "./worldTruckVolvoFmx.ts";
 import { rollFmx, volvoFmxBin, volvoFmxUnderframe, volvoFmxWheel } from "./volvoFmxTipper.ts";
-import { ws4900Cab, ws4900CabSpec, ws4900Trailer } from "./westernStar4900.ts";
+import { rollWs4900, WS4900, ws4900Cab, ws4900CabSpec, ws4900Tractor, ws4900Trailer } from "./westernStar4900.ts";
+import { tenHoleWheel } from "./usTruckParts.ts";
 import { sWayCurtain, sWayFace, sWayTank } from "./ivecoSWay.ts";
 
 /** The low detail's budget of a spec: 100 triangles a section, at most 300 (lod.ts lodBudget). */
@@ -768,12 +769,14 @@ export function internationalAccoLod(p?: ParamValues): MeshBuilder { return lodO
 
 export const WS4900_PARAMS = bodyParam(DRY_VAN, FLATBED);
 export function westernStar4900Spec(p?: ParamValues): TruckSpec {
-  // its own cab and trailer detail from the photographs (westernStar4900.ts)
-  return tractor(ws4900CabSpec(), usTrailer(pick(WS4900_PARAMS, p)),
-    { cab: "#22427a", cab2: "#c9ccd0", body: "#e2e4e7", rim: "#d8dbe0" },
-    { axles: "6x4", front: 1.05, wheel: 0.52, frameY: 1.05, tanks: "round", chassis: { track: 1.24 }, extra: { photoDraw: { cab: ws4900Cab, trailer: ws4900Trailer } } });
+  // the maroon 4900EX no. 102 of the photographs (westernStar4900.ts): cab, fittings, wheels and trailer detail its own
+  const kind = pick(WS4900_PARAMS, p);
+  // the flatbed's loads are its own (ws4900Trailer)
+  return tractor(ws4900CabSpec(), usTrailer(kind, kind === "flatbed" ? { load: "none" } : {}),
+    { cab: "#7c1229", cab2: "#131214", body: "#e2e4e7", rim: "#d8dbe0", art: "#dd2418", art2: "#d9b36a" },
+    { axles: "6x4", front: WS4900.axle, wheel: 0.52, frameY: 1.05, tanks: "none", chassis: { track: WS4900.track, noRearBlades: true }, extra: { photoDraw: { cab: ws4900Cab, trailer: ws4900Trailer }, ownWheel: tenHoleWheel, ownFittings: { truck: ws4900Tractor } } });
 }
-export function westernStar4900(p?: ParamValues): MeshBuilder { return buildTruck(westernStar4900Spec(p)); }
+export function westernStar4900(p?: ParamValues): MeshBuilder { return rollWs4900(buildTruck(westernStar4900Spec(p)), 0.52); }
 export function westernStar4900Lod(p?: ParamValues): MeshBuilder { return lodOf(westernStar4900Spec(p)); }
 
 export const VNL_PARAMS = bodyParam(DRY_VAN, REEFER);

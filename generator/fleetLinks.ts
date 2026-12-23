@@ -2507,6 +2507,7 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-western-star-4900": [
     { title: "Wikimedia Commons: Western Star 4900 dumpster truck.jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900_dumpster_truck.jpg" },
     { title: "Wikimedia Commons: Western Star 4900EX with Stratosphere sleeper, front left.jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900EX_with_Stratosphere_sleeper,_front_left.jpg" },
+    { title: "Wikimedia Commons: Western Star 4900EX with Stratosphere sleeper, front right.jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900EX_with_Stratosphere_sleeper,_front_right.jpg" },
     { title: "Wikimedia Commons: 2016 Western Star 4900SA conventional, Belmont.jpg", url: "https://commons.wikimedia.org/wiki/File:2016_Western_Star_4900SA_conventional,_Belmont.jpg" },
     { title: "Wikimedia Commons: Western Star 4900SF tractor, front right (Bethel, PA).jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900SF_tractor,_front_right_(Bethel,_PA).jpg" },
     { title: "Wikimedia Commons: Western Star 4900 (15066296554).jpg", url: "https://commons.wikimedia.org/wiki/File:Western_Star_4900_(15066296554).jpg" },
