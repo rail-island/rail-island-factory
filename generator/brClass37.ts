@@ -47,9 +47,9 @@ const BASE: Palette = {
 interface Paint extends C37Livery { title: string; palette: Palette }
 
 const GREEN: Palette = {
-  body: C("#34503f"), upper: C("#34503f"), roofPaint: C("#a9b0ae", 0.7), surround: C("#a2aba9"), bonnet: C("#9aa4a3"), frame: C("#a2aba9"),
-  roofDark: C("#7b8381", 0.8), gutter: C("#8c9492", 0.7), doorPaint: C("#2b4336"), stepPlate: C("#c9cdc6"), ribPaint: C("#b4bbb6"), bracePaint: C("#2b4336"),
-  slat: C("#4f6a5d"), noseSlat: C("#516b5e"), noseFrame: C("#34503f"), joint: C("#213529"), bufferPaint: C("#a63a30"), hornBox: C("#7b8381", 0.8), beam: C("#2a3f33"),
+  body: C("#34503f"), upper: C("#34503f"), roofPaint: C("#808785", 0.7), surround: C("#34503f"), bonnet: C("#34503f"), frame: C("#2b4336"),
+  roofDark: C("#626967", 0.8), gutter: C("#6d7472", 0.7), doorPaint: C("#2b4336"), stepPlate: C("#c9cdc6"), ribPaint: C("#8f9693"), bracePaint: C("#2b4336"),
+  slat: C("#4f6a5d"), noseSlat: C("#516b5e"), noseFrame: C("#34503f"), joint: C("#213529"), bufferPaint: C("#a63a30"), hornBox: C("#626967", 0.8), beam: C("#2a3f33"),
   crestCream: C("#d8cda0"), crestRed: C("#a83c2e"), crestDark: C("#5a5a3c"),
 };
 const BLUE: Palette = {

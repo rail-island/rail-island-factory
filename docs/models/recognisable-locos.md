@@ -44,7 +44,7 @@ with the nose of its time (`NoseForm`):
   windscreen; two louvred panels on each flank, a jumper socket in each corner.
 - **`green`, D6712.** Split headcode boxes standing at the nose's corners (3 and 45), the gangway doors
   between them, round ventilators, the small yellow panel, a cowl round the buffer beam, red buffer
-  shanks, light grey roof, nose top and windscreen surround, the 1956 roundel.
+  shanks, grey roof (the pale nose top in the photograph is sky glare on green paint), the 1956 roundel.
 - **`brBlue`, 37 263.** One centre panel with two marker lamps and no doors, a full yellow end, horns on
   the cab roof, a yellow snowplough, the double arrow.
 - **`railfreight`, 37 019.** The boxes taken off: the doors and two round lamps on a flush yellow end,
