@@ -65,6 +65,8 @@ on the track (below). An engine whose expansion link hangs further back than the
 kit's place close behind the slide bars states its `trunnion` (the LNER A3).
 The SNCF 241 P also states its `valve` position, draws its `ownCylinders` and saves unseen faces (`outerFacesOnly`).
 The Big Boy draws its wheels itself (`ownWheel`).
+The DHR B class moves the whole gear across the engine (`planes`: every layer's inner and outer z, `GearPlanes`)
+and hangs its valve linkage lower (`linkage` on the engine: the drop arm, the lever's top, the die).
 
 ## On curves
 
