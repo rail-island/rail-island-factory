@@ -1,6 +1,6 @@
 # Pao flat wagon - reference photos
 
-Prototype: the CSD Pao(v), later UIC class Smm: a four-axle flat wagon with a fishbelly frame, 15.3 m over buffers. Confidence: medium; only one free photograph of the class (with later sideboards) was found.
+Prototype: the CSD Pao(v), later UIC class Smm: a four-axle flat wagon with a fishbelly frame, 15.3 m over buffers. Two later finds, the Pao at Zdice and the bogie of a shorter Smmp, are listed with this one in [SOURCES.md](SOURCES.md).
 
 All files were downloaded from Wikimedia Commons (thumbnail of 1280 px, the longer side at most 1600 px), saved as JPEG (quality 85). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title. All licences require attribution (BY) and, for BY-SA, share-alike.
 
