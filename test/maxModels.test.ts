@@ -13,6 +13,9 @@ import { glbStats } from "../generator/glbStats";
 describe("max models", () => {
   for (const [id, max] of MAX_MODELS) {
     const design = DESIGNS.get(id)!;
+    // built once: a max model takes most of a second
+    let built: ReturnType<typeof max.build> | undefined;
+    const maxed = () => (built ??= max.build());
     const values = (max.params[0]?.values ?? []).map((v) => v.value);
     // the defaults, and the liveries with other cab paint, roof panels or intake
     const variants = [undefined, ...["cd363No009", "regiojet", "cdBlue"].filter((v) => values.includes(v)).map((v) => ({ [max.params[0]!.name]: v }))];
@@ -20,11 +23,11 @@ describe("max models", () => {
     it(`${id} keeps its budget and does not flicker`, () => {
       expect(max.triangles).toBeLessThanOrEqual(100_000);
       for (const v of variants) expect(maxProblems(id, v), JSON.stringify(v)).toEqual([]);
-      expect(max.build().triangleCount()).toBeGreaterThan(5 * design.build().triangleCount());
+      expect(maxed().triangleCount()).toBeGreaterThan(5 * design.build().triangleCount());
     });
 
     it(`${id} is the full model's vehicle: size, rig, parts and clips`, () => {
-      const [a, b] = [design.build(), max.build()];
+      const [a, b] = [design.build(), maxed()];
       const [sa, sb] = [glbStats(a.toGlb(id)), glbStats(b.toGlb(id))];
       // the length over buffers and the rail exactly; fittings may reach a little further
       expect(sb.max[0]! - sb.min[0]!).toBeCloseTo(sa.max[0]! - sa.min[0]!, 2);
@@ -48,7 +51,7 @@ describe("max models", () => {
         triangles += n.count / 3;
         for (let i = 0; i < n.count; i += 3) if (n.getX(i) !== n.getX(i + 1) || n.getY(i) !== n.getY(i + 1) || n.getZ(i) !== n.getZ(i + 1)) smooth++;
       });
-      expect(triangles).toBe(max.build().triangleCount());
+      expect(triangles).toBe(maxed().triangleCount());
       expect(smooth).toBeGreaterThan(triangles / 4);
       expect(group.userData.lod).toBe("max");
     });
