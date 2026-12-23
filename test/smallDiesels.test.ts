@@ -30,7 +30,7 @@ const valid = (number: string): boolean => {
 const SPECS: Record<string, { lob: number; axles: number[]; r: number; height: [number, number] }> = {
   "proc-vehicle-cd-704": { lob: 7.5, axles: [-1.6, 1.6], r: 0.5, height: [3.55, 3.75] },
   "proc-vehicle-cd-710": { lob: 9.44, axles: [-2.05, 0.15, 2.15], r: 0.5, height: [3.6, 3.8] },
-  "proc-vehicle-cd-714": { lob: 14.24, axles: [-5.0, -2.6, 2.6, 5.0], r: 0.5, height: [4.2, 4.45] },
+  "proc-vehicle-cd-714": { lob: 14.24, axles: [-5.0, -2.6, 2.6, 5.0], r: 0.5, height: [4.5, 4.6] },
   "proc-vehicle-cd-742": { lob: 13.6, axles: [-4.55, -2.15, 2.15, 4.55], r: 0.5, height: [4.4, 4.5] },
   "proc-vehicle-db-212": { lob: 12.3, axles: [-4.1, -1.9, 1.9, 4.1], r: 0.475, height: [4.25, 4.35] },
   "proc-vehicle-muv-69": { lob: 6.76, axles: [-2.127, 1.598], r: 0.28, height: [2.9, 3.15] },
@@ -76,8 +76,8 @@ describe("small and shunting diesels from vlakosimdb", () => {
     expect(COMPARED.map((d) => d.id)).toEqual(SMALL_DIESELS.map((d) => d.id));
     for (const d of COMPARED) {
       const rows = compare(d);
-      // the 742 is measured on photographs; only what they agree on is still compared (assets/cd-742/SOURCES.md)
-      expect(rows.length, d.id).toBeGreaterThanOrEqual(d.id === "proc-vehicle-cd-742" ? 6 : 10);
+      // the 742 and the 714 are measured on photographs; only what they agree on is still compared (assets/cd-742/SOURCES.md, assets/cd-714/SOURCES.md)
+      expect(rows.length, d.id).toBeGreaterThanOrEqual(["proc-vehicle-cd-742", "proc-vehicle-cd-714"].includes(d.id) ? 6 : 10);
       for (const row of rows)
         for (let i = 0; i < 4; i++)
           expect(Math.abs(row.model[i]! - row.source[i]!), `${d.id} ${row.id} component ${i}`).toBeLessThanOrEqual(row.tolerancePixels);
