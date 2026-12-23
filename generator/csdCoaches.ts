@@ -10,11 +10,12 @@ import { ngon, type MeshBuilder } from "./meshBuilder.ts";
 import { block, side } from "./vehicleParts.ts";
 import { Coach, px, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { BALM_NUMBER, csdBalm } from "./csdBalm.ts";
+import { BAM_NUMBER, csdBam } from "./csdBam.ts";
 import { csdDsk, DSK_NUMBER } from "./csdDsk.ts";
 import type { DoorMotion } from "./doors.ts";
 import { resolveParams, type CatalogFields, type ParamSpec, type ParamValues } from "./design.ts";
 
-export { csdBalm, csdDsk };
+export { csdBalm, csdBam, csdDsk };
 
 /** The game-catalog fields of the coaches: rail vehicles in their own pool. */
 export const COACH_CATALOG: CatalogFields = {
@@ -35,7 +36,7 @@ export const RUNNING_NUMBERS = {
   classA: { number: "51 54 19-41 068-0", source: "Commons description of photo-a-51-54-19-41-068-0-side-praha-2009.jpg (not legible in the photo)" },
   classB: { number: "51 54 20-41 866-4", source: "read from photo-b-y-side-praha-2014.jpg; the serial's first digit is blurred, 866 is the reading the printed check digit 4 confirms" },
   balm: BALM_NUMBER,
-  bam: { number: "Bam 5159", source: "legible on photo-bam-5159-side-praha-2014.jpg" },
+  bam: BAM_NUMBER,
   bdmtee: { number: "50 54 22-44 268-9", source: "legible on photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg (a later Bdmtee275 rebuild of the type)" },
   be31: { number: "Be 2-4157", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
   bi20: { number: "Bi 3-1820", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
@@ -364,91 +365,6 @@ export function csdBdmtee(): MeshBuilder {
   m.scope("roof equipment", () =>
     roofVents(c, [[0.8, 1.5], [3.9, 4.5], [9.7, 10.3], [12.9, 13.5], [16.1, 16.7], [21.9, 22.5], [25.0, 25.6]], 3.9, 4.1, 0.3, "steel"),
   );
-  return m;
-}
-
-// --- Bam (22.2 m trailer, red with a cream window band) -------------------------
-
-export function csdBam(): MeshBuilder {
-  const H = 4;
-  const c = new Coach(
-    {
-      red: { color: "#80291f", roughness: 0.55 },
-      cream: { color: "#d0cfaf", roughness: 0.55 },
-      roof: { color: "#5a545a", roughness: 0.75 },
-      frame: { color: "#4f484f", metallic: 0.2, roughness: 0.5 },
-    },
-    11.15,
-  );
-  const m = c.m;
-  const body: Volume = {
-    name: "body",
-    section: [[-1.4, 0.6], [-1.3, 0.5], [-1.1, 0.4], [1.1, 0.4], [1.3, 0.5], [1.4, 0.6], [1.5, 0.9], [1.5, 3.2], [1.4, 3.5], [1.3, 3.6], [1, 3.7], [0, 3.8], [-1, 3.7], [-1.3, 3.6], [-1.4, 3.5], [-1.5, 3.2], [-1.5, 0.9]],
-    plan: [[0.7, 1.1], [0.8, 1.3], [1.0, 1.4], [2.1, 1.5], [20.2, 1.5], [21.3, 1.4], [21.5, 1.3], [21.6, 1.1]],
-    top: [[0.7, 3.4], [0.8, 3.6], [1.0, 3.7], [1.6, 3.8], [20.7, 3.8], [21.3, 3.7], [21.5, 3.6], [21.6, 3.4]],
-    bottom: [[0.7, 0.9], [21.6, 0.9]],
-    bands: [[0.9, 2.0, "red"], [2.0, 3.2, "cream"], [3.2, 3.9, "roof"]],
-  };
-  const entrances = [
-    { box: [12, 8, 20, 31] as PxBox, glass: [[13, 9, 19, 19]] as PxBox[] },
-    { box: [203, 8, 211, 31] as PxBox, glass: [[204, 9, 210, 19]] as PxBox[] },
-  ];
-  doorways(c, body, H, entrances);
-  m.scope("body", () => {
-    c.volume(body);
-    onSides(
-      c,
-      windows(c, body, H, Array.from({ length: 12 }, (_, k): PxBox => [24 + 15 * k, 10, 34 + 15 * k, 19]), { fw: 0.07 }),
-      // one leaf each, swinging inward on the jamb toward the nearer end
-      doors(c, body, H, entrances, "bands", { fw: 0.04, opens: (i) => ({ kind: "swing", leaves: 1, from: i === 0 ? "low" : "high" }) }),
-      (s) =>
-        m.scope("class marks", () => {
-          for (const x of [4.35, 17.85]) c.numeral(body, s, "2", x, 1.45, 0.4);
-        }),
-      numberPlate(c, body, 11.15, 1.32, RUNNING_NUMBERS.bam.number),
-    );
-    m.scope("skirts", () => {
-      c.sideSweep("red", [[10.1, 0.4], [12.8, 0.4], [13.0, 0.9], [9.9, 0.9]], -1.45, 1.45);
-      c.sideSweep("red", [[1.1, 0.5], [1.2, 0.5], [1.2, 0.9], [0.7, 0.9], [0.9, 0.6]], -1.05, 1.05);
-      c.sideSweep("red", [[21.1, 0.5], [21.2, 0.5], [21.4, 0.6], [21.6, 0.9], [21.1, 0.9]], -1.05, 1.05);
-      for (const [a, b] of [[1.2, 2.0], [20.3, 21.1]])
-        for (const s of sides) for (const y of [0.45, 0.68]) block(m, "steel", c.X(a), c.X(b), y, y + 0.04, ...side(s, 1.15, 1.45));
-    });
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => {
-      const nose = e > 0 ? 21.6 : 0.7;
-      const head = e > 0 ? 22.25 : 0.05;
-      const fb = (b: PxBox) => (e > 0 ? mirror(fpx(b, H)) : fpx(b, H));
-      m.scope("end windows", () => {
-        for (const [k, b] of ([[4, 10, 10, 19], [20, 10, 26, 19]] as PxBox[]).entries())
-          m.scope(`window ${k + 1}`, () => c.window(body, e, fb(b), { end: true, fw: 0.06 }));
-      });
-      m.scope("end door", () => {
-        c.door(body, e, fb([11, 8, 19, 27]), "bands", { end: true });
-        m.scope("window", () => c.window(body, e, fb([12, 10, 18, 19]), { end: true, fw: 0.04 }));
-      });
-      m.scope("gangway", () => {
-        // a short box frame from the nose out to 0.3 m behind the buffer heads
-        const [a, b] = [c.X(nose) - e * 0.02, c.X(nose) + e * 0.4].sort((p, q) => p - q) as [number, number];
-        block(m, "steel", a, b, 1.2, 1.3, -0.4, 0.4);
-        for (const z of [-1, 1]) block(m, "underframe", a, b, 1.3, 2.4, ...side(z, 0.4, 0.45));
-      });
-      m.scope("lamps", () => {
-        for (const [k, z] of [-0.95, 0.95].entries()) m.scope(`lamp ${k + 1}`, () => lamp(c, body, e, z, 1.55, 0.08, "lampHead"));
-      });
-      m.scope("headstock", () => headstock(c, e, nose + e * 0.1, 0.8, 1.12, 1.15));
-      m.scope("buffers", () => c.buffers(e, head, nose - e * 0.3));
-      m.scope("coupling", () => c.coupling(e, head + -e * 0.02, nose - e * 0.3));
-    });
-  m.scope("underframe", () => {
-    block(m, "underframe", c.X(5.7), c.X(16.6), 0.7, 0.88, -1.1, 1.1);
-    for (const [a, b] of [[6.4, 7.8], [8.0, 9.6]]) block(m, "underframe", c.X(a), c.X(b), 0.4, 0.7, -1.0, 1.0);
-  });
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.bogie(3.75, 2.8, 0.42, 0.9));
-    m.scope("bogie 2", () => c.bogie(18.55, 2.8, 0.42, 0.9));
-  });
   return m;
 }
 

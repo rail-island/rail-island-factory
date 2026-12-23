@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.71,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.31,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R07",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/right-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R08",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.31,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.71,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/window-11/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.11,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R12",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/window-12/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.61,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "R13",
@@ -221,8 +221,8 @@
    "nodes": [
     "body/right-side/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 4.01,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "R14",
@@ -238,8 +238,8 @@
    "nodes": [
     "body/right-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 2.21,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "R15",
@@ -255,8 +255,8 @@
    "nodes": [
     "body/right-side/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 4.01,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "R16",
@@ -272,8 +272,8 @@
    "nodes": [
     "body/right-side/door-2/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 2.21,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "L01",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/left-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L02",
@@ -306,8 +306,8 @@
    "nodes": [
     "body/left-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.71,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L03",
@@ -323,8 +323,8 @@
    "nodes": [
     "body/left-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.31,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L04",
@@ -340,8 +340,8 @@
    "nodes": [
     "body/left-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L05",
@@ -357,8 +357,8 @@
    "nodes": [
     "body/left-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L06",
@@ -374,8 +374,8 @@
    "nodes": [
     "body/left-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L07",
@@ -391,8 +391,8 @@
    "nodes": [
     "body/left-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L08",
@@ -408,8 +408,8 @@
    "nodes": [
     "body/left-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.21,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L09",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.31,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L10",
@@ -442,8 +442,8 @@
    "nodes": [
     "body/left-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.71,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L11",
@@ -459,8 +459,8 @@
    "nodes": [
     "body/left-side/window-11/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.11,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L12",
@@ -476,8 +476,8 @@
    "nodes": [
     "body/left-side/window-12/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.61,
+   "uncertainty": "Followed the photographs: the windows are evenly spaced at the photographed pitch, lower under the ventilators than the raster."
   },
   {
    "id": "L13",
@@ -493,8 +493,8 @@
    "nodes": [
     "body/left-side/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 4.01,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "L14",
@@ -510,8 +510,8 @@
    "nodes": [
     "body/left-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 2.21,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "L15",
@@ -527,8 +527,8 @@
    "nodes": [
     "body/left-side/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 4.01,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "L16",
@@ -544,8 +544,8 @@
    "nodes": [
     "body/left-side/door-2/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door window frame fills the leaf width; +/- one pixel."
+   "tolerancePixels": 2.21,
+   "uncertainty": "Followed the photographs: the door is lower and its window shorter than the raster."
   },
   {
    "id": "B01",
@@ -561,8 +561,8 @@
    "nodes": [
     "rear-end/end-windows/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.31,
+   "uncertainty": "Followed the photographs: the end windows stand nearer the end door and are narrower than the raster."
   },
   {
    "id": "B02",
@@ -578,8 +578,8 @@
    "nodes": [
     "rear-end/end-windows/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.61,
+   "uncertainty": "Followed the photographs: the end windows stand nearer the end door and are narrower than the raster."
   },
   {
    "id": "B03",
@@ -595,8 +595,8 @@
    "nodes": [
     "rear-end/end-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 9.11,
+   "uncertainty": "Followed the photographs: the end door is hidden below the raised gangway plates, its outline stops there."
   },
   {
    "id": "B04",
@@ -612,8 +612,8 @@
    "nodes": [
     "rear-end/end-door/window/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.81,
+   "uncertainty": "Followed the photographs: the end door is hidden below the raised gangway plates, its outline stops there."
   },
   {
    "id": "B05",
@@ -697,8 +697,8 @@
    "nodes": [
     "front-end/end-windows/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.31,
+   "uncertainty": "Followed the photographs: the end windows stand nearer the end door and are narrower than the raster."
   },
   {
    "id": "F02",
@@ -714,8 +714,8 @@
    "nodes": [
     "front-end/end-windows/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.61,
+   "uncertainty": "Followed the photographs: the end windows stand nearer the end door and are narrower than the raster."
   },
   {
    "id": "F03",
@@ -731,8 +731,8 @@
    "nodes": [
     "front-end/end-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 9.11,
+   "uncertainty": "Followed the photographs: the end door is hidden below the raised gangway plates, its outline stops there."
   },
   {
    "id": "F04",
@@ -748,8 +748,8 @@
    "nodes": [
     "front-end/end-door/window/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.81,
+   "uncertainty": "Followed the photographs: the end door is hidden below the raised gangway plates, its outline stops there."
   },
   {
    "id": "F05",
