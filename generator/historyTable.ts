@@ -218,6 +218,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cistern-semi-truck": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as the photographed 2020 MAN TGS with a polished five-dome tank trailer; the year follows the cab." },
   ],
+  "proc-vehicle-cp-2240": [
+    { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "Add the CP 2240 three-car regional electric unit of Portugal." },
+  ],
   "proc-vehicle-cp-2300": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its raked face in a thick red frame, a cab door behind the front and two-leaf doors with tall windows." },
   ],
