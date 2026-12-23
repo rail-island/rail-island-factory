@@ -20,6 +20,22 @@ export interface ModelLink {
 
 /** Each model's web links, in the order the site lists them. */
 export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
+  "proc-vehicle-aero-a10": [
+    { title: "Wikipedia (cs): Aero A-10", url: "https://cs.wikipedia.org/wiki/Aero_A-10" },
+    { title: "Wikimedia Commons: Aero A.10 drawing.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A.10_drawing.jpg" },
+    { title: "Wikimedia Commons: Aero Ae 10 3-view Flight June 15, 1922.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_Ae_10_3-view_Flight_June_15,_1922.jpg" },
+    { title: "Wikimedia Commons: Letecke muzeum Kbely (161).jpg", url: "https://commons.wikimedia.org/wiki/File:Leteck%C3%A9_muzeum_Kbely_(161).jpg" },
+    { title: "Wikimedia Commons: Letecke muzeum Kbely (162).jpg", url: "https://commons.wikimedia.org/wiki/File:Leteck%C3%A9_muzeum_Kbely_(162).jpg" },
+    { title: "Wikimedia Commons: Aero A.10 (Kbely).JPG", url: "https://commons.wikimedia.org/wiki/File:Aero_A.10_(Kbely).JPG" },
+    { title: "Wikimedia Commons: Aero A-10 Kbely 131251.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A-10_Kbely_131251.jpg" },
+    { title: "Wikimedia Commons: Aero A-10 Kbely 131327.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A-10_Kbely_131327.jpg" },
+    { title: "Wikimedia Commons: Aero A-10 Replica (cn 3, L-BALB) 2013-04-30 Andre Gerwing Collection ID 000062.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A-10_Replica_(cn_3,_L-BALB)_2013-04-30_Andre_Gerwing_Collection_ID_000062.jpg" },
+    { title: "Wikimedia Commons: Aero A-10 Replica (cn 3, L-BALB) 2013-04-30 Andre Gerwing Collection ID 000063.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A-10_Replica_(cn_3,_L-BALB)_2013-04-30_Andre_Gerwing_Collection_ID_000063.jpg" },
+    { title: "Wikimedia Commons: Aero A-10 Replica (cn 3, L-BALB) 2013-04-30 Andre Gerwing Collection ID 000064.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A-10_Replica_(cn_3,_L-BALB)_2013-04-30_Andre_Gerwing_Collection_ID_000064.jpg" },
+    { title: "Wikimedia Commons: Aero A.10 - L-BALB (8235026715).jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A.10_-_L-BALB_(8235026715).jpg" },
+    { title: "Wikimedia Commons: Aero A-10.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A-10.jpg" },
+    { title: "Wikimedia Commons: Aero A.10.jpg", url: "https://commons.wikimedia.org/wiki/File:Aero_A.10.jpg" },
+  ],
   "proc-vehicle-american-440": [
     { title: "Wikipedia: Jupiter (locomotive)", url: "https://en.wikipedia.org/wiki/Jupiter_(locomotive)" },
     { title: "Wikipedia: Union Pacific No. 119", url: "https://en.wikipedia.org/wiki/Union_Pacific_No._119" },

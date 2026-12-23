@@ -26,7 +26,8 @@ const REFERENCE: Record<string, { min: number[]; max: number[]; triangles: numbe
   "proc-building-suburban-station": { min: [-12.6,0,-5.3], max: [12.6,13.88,8.3], triangles: 7424 },
   "proc-building-twin-tower-baroque-church": { min: [-16,0,-24], max: [16,58.01,24], triangles: 39364 },
   "proc-building-white-house": { min: [-54.6,0,-20.6], max: [54.6,20.04,21.5], triangles: 63236 },
-  "proc-vehicle-aero-a10": { min: [-7.34,0,-5.59], max: [7.34,3.99,4.64], triangles: 10852 },
+  // redrawn from the works drawing and photographs of L-BALB: the GLB was 3.99 m high, the aeroplane is 3.56 m (span 14.17 m)
+  "proc-vehicle-aero-a10": { min: [-7.085,0,-5.59], max: [7.085,3.56,4.64], triangles: 10852 },
   "proc-vehicle-airbus-a380": { min: [-39.43,0,-38], max: [39.43,23.5,36.3], triangles: 16748 },
   "proc-vehicle-light-jet": { min: [-8.8,-2.55,-7.65], max: [8.8,3.61,7.65], triangles: 15064 },
   "proc-vehicle-cruise-ferry": { min: [-77.5,0,-12.2], max: [77.5,45.9,12.2], triangles: 34486 },

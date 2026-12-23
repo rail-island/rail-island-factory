@@ -32,22 +32,17 @@ import type { Vec3 } from "./meshCore.ts";
 import { resolveParams, type CatalogFields, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { block } from "./vehicleParts.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
-import { airLod, lodAxleWheel, lodBar, type AirEngine, type AirFin, type AirLodSpec, type AirWing } from "./lodAir.ts";
+import { airLod, lodBar, type AirEngine, type AirFin, type AirLodSpec, type AirWing } from "./lodAir.ts";
 import { LOD_GLASS, lodPolygon } from "./lodKit.ts";
 import { A380_PARAMS, a380, a380Lod } from "./a380.ts";
+import { a10, a10Lod } from "./aeroA10.ts";
 import { BLUR_MATERIAL, BLUR_SPEC, blurDisc, lodBlurDisc, turnPropellers } from "./propellers.ts";
 
 // The colours are the reference models' own. Metal is only mildly metallic:
 // the game lights models without an environment map.
 const PALETTE: Record<string, MaterialSpec> = {
-  // the A.10
-  fabric: { color: "#e4d9a8", roughness: 0.8 },
-  aluminium: { color: "#c3c7cb", metallic: 0.3, roughness: 0.4 },
   steel: { color: "#6d7076", metallic: 0.2, roughness: 0.5 },
-  walnut: { color: "#8d6337", roughness: 0.55 },
   slot: { color: "#1e2529", roughness: 0.6 },
-  radiator: { color: "#1d1d20", roughness: 0.7 },
-  // the airliners
   white: { color: "#f3f2ef", roughness: 0.4 },
   paint: { color: "#f0f2f4", roughness: 0.35 },
   belly: { color: "#e2e4e7", roughness: 0.45 },
@@ -674,226 +669,10 @@ function finDisc(f: number, y: number, rf: number, ry: number, n = 16): P2[] {
 
 // --- the Aero A.10 ---------------------------------------------------------------------
 //
-// Czechoslovakia's first airliner (1922): a fabric-covered biplane, 10.0 m long
-// and 14.7 m across, nose at +Z. A boxy fuselage with a four-seat cabin (four
-// round-topped windows a side), an aluminium engine cowling with louvres,
-// radiators on the flanks, a two-blade walnut propeller, an open cockpit behind
-// the cabin, two straight wings on N-struts and wire bracing, a cruciform tail,
-// a fixed V-strut undercarriage and a tail skid. The aircraft stands level.
+// Drawn by its own module (aeroA10.ts).
 
-/** (z, half-width, bottom, top, height of the widest point). */
-const A10_FUSELAGE: Array<[number, number, number, number, number]> = [
-  [-5.45, 0.05, 2.21, 2.63, 2.42], [-4.7, 0.17, 2.09, 2.67, 2.38], [-3.4, 0.31, 1.88, 2.72, 2.3],
-  [-2.1, 0.43, 1.68, 2.74, 2.21], [-0.6, 0.53, 1.47, 2.78, 2.13], [0.6, 0.57, 1.36, 2.8, 2.08],
-  [1.9, 0.58, 1.35, 2.81, 2.08], [2.7, 0.565, 1.37, 2.77, 2.07], [3.1, 0.55, 1.4, 2.72, 2.06],
-];
-const A10_COWL: Array<[number, number, number, number, number]> = [
-  [3.04, 0.555, 1.39, 2.73, 2.06], [3.6, 0.52, 1.5, 2.66, 2.08], [4.15, 0.46, 1.63, 2.59, 2.11], [4.45, 0.35, 1.77, 2.49, 2.13],
-];
-/** The wings: (span, leading edge, chord, thickness, chord height) at the root and towards the rounded tip. */
-const A10_LOWER = { y: 1.48, lead: 1.1, chord: 2.1, thick: 0.36, span: 6.97 };
-const A10_UPPER = { y: 3.63, lead: 1.41, chord: 2.1, thick: 0.36, span: 7.34 };
-/** The interplane struts: span stations, and the front and rear spar positions (z at the lower, upper wing). */
-const A10_BAYS = [2.55, 5.3];
-const A10_PROP: Vec3 = [0, 2.13, 4.545];
-
-function a10Stations(rows: Array<[number, number, number, number, number]>, n: number, e: number): Station[] {
-  return rows.map(([z, hw, lo, hi, mw]) => ({ a: z, sec: oval(n, 0, mw, hw, hi - mw, mw - lo, e) }));
-}
-
-function a10WingStations(w: typeof A10_LOWER): WingStation[] {
-  // a straight wing whose last metre rounds off in plan: the chord shrinks
-  // from both edges, the leading edge more
-  const tip: Array<[number, number, number]> = [[0.62, 0, 0], [0.3, 0.06, 0.03], [0.12, 0.2, 0.08], [0, 0.42, 0.2]];
-  const st: WingStation[] = [];
-  for (const s of [-1, 1]) {
-    const half = tip.map(([d, le, te]): WingStation => ({
-      s: s * (w.span - d), lead: w.lead - le, chord: w.chord - le - te, thick: w.thick * (1 - (le + te) * 0.9), mid: w.y,
-    }));
-    st.push(...(s < 0 ? half.reverse() : half));
-  }
-  return st;
-}
-
-function a10Wing(m: MeshBuilder, w: typeof A10_LOWER): void {
-  wing(m, "fabric", "x", a10WingStations(w));
-}
-
-/** The tailplane (both halves, tip to tip) and the fin and rudder. */
-function a10Tailplane(): WingStation[] {
-  const st: WingStation[] = [];
-  for (const s of [-1, 1]) {
-    const half: WingStation[] = [
-      { s: s * 2.24, lead: -4.35, chord: 0.55, thick: 0.05, mid: 2.375 },
-      { s: s * 2.05, lead: -4.05, chord: 1.1, thick: 0.12, mid: 2.375 },
-      { s: s * 1.5, lead: -3.91, chord: 1.28, thick: 0.18, mid: 2.375 },
-    ];
-    st.push(...(s < 0 ? half : half.reverse()));
-  }
-  return st;
-}
-const A10_FIN: FinRing[] = [[2.4, -4.01, 1.44, 0.18, 0], [3.3, -4.45, 1.14, 0.16, 0], [3.75, -4.85, 0.74, 0.12, 0], [3.99, -5.12, 0.3, 0.06, 0]];
-
-/** The lower and upper wing's spar z at the strut stations: (front, rear). */
-const A10_SPARS = { lower: [0.81, -0.36], upper: [0.81, -0.36] };
-
-export function aeroA10(): MeshBuilder {
-  const m = new MeshBuilder({ ...PALETTE, [BLUR_MATERIAL]: BLUR_SPEC });
-  const fus = a10Stations(A10_FUSELAGE, 20, 3.2);
-  const cowl = a10Stations(A10_COWL, 20, 3.6);
-  const lowerTop = A10_LOWER.y + A10_LOWER.thick * 0.45;
-  const upperBot = A10_UPPER.y - A10_UPPER.thick * 0.4;
-
-  m.scope("fuselage", () => {
-    m.scope("skin", () => {
-      body(m, "fabric", "z", fus);
-      fan(m, "fabric", "z", fus[0]!.sec, fus[0]!.a, -1);
-    });
-    m.scope("cabin windows", () => {
-      // four round-topped windows a side (the photo), 0.44 wide
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        for (const z0 of [-0.05, 0.6, 1.25, 1.9]) {
-          const outline: P2[] = [[z0, 2.16], [z0 + 0.44, 2.16], [z0 + 0.44, 2.4], [z0 + 0.4, 2.5], [z0 + 0.3, 2.555], [z0 + 0.14, 2.555], [z0 + 0.04, 2.5], [z0, 2.4]];
-          pts.push(...skinDecal("z", fus, outline, s, 0.008));
-        }
-        m.facets("slot", pts, [s, 0, 0]);
-      }
-    });
-    m.scope("cockpit", () => {
-      // the pilot's open cockpit behind the cabin, a dark opening in the deck
-      m.facets("slot", gridTris((u, v) => skinAng("z", fus, lerp(-1.65, -1.05, u), lerp(0.95, 2.19, v), 0.008), 2, 4), [0, 1, 0]);
-      m.slab("glass", [[-0.33, 2.74, -0.97], [0.33, 2.74, -0.97], [0.3, 2.9, -1.04], [-0.3, 2.9, -1.04]], [0, 0, -0.025]);
-    });
-    m.scope("tail skid", () => rod(m, "walnut", [0, 2.12, -4.35], [0, 1.82, -5.1], 0.045, 4));
-  });
-
-  m.scope("engine", () => {
-    m.scope("cowling", () => {
-      body(m, "aluminium", "z", cowl);
-      fan(m, "aluminium", "z", cowl[cowl.length - 1]!.sec, 4.45, 1);
-    });
-    m.scope("louvres", () => {
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        for (let i = 0; i < 9; i++) {
-          const z = 3.2 + i * 0.116;
-          pts.push(...skinDecal("z", cowl, [[z, 2.1], [z + 0.035, 2.1], [z + 0.035, 2.4], [z, 2.4]], s, 0.006, 3));
-        }
-        m.facets("slot", pts, [s, 0, 0]);
-      }
-    });
-    m.scope("radiators", () => {
-      for (const s of [-1, 1]) block(m, "radiator", s > 0 ? 0.45 : -0.6, s > 0 ? 0.6 : -0.45, 2.04, 2.56, 2.32, 2.72);
-    });
-    m.scope("exhaust pipe", () => {
-      const p = circle(8, -0.53, 1.72, 0.05);
-      m.sweep("steel", "z", p, 2.7, p, 4.2);
-    });
-  });
-
-  // the propeller and spinner turn (the clip `propellers`, drive time) on the crankshaft's axis
-  m.spin("propeller", A10_PROP, () => {
-    const [px, py, pz] = A10_PROP;
-    blurDisc(m, "propeller-disc", A10_PROP, [0, 0, 1], 1.42, 0.12);
-    m.scope("spinner", () => {
-      const r = circle(12, px, py, 0.16);
-      body(m, "steel", "z", [{ a: 4.42, sec: r }, { a: 4.52, sec: r }]);
-      fan(m, "steel", "z", r, 4.52, 1, [px, py, 4.64]);
-    });
-    m.scope("blades", () => {
-      // two walnut blades, broadest at two thirds of the radius, twisted from
-      // 33 degrees of pitch at the root to 14 at the tip
-      const blade = (h: number, chord: number, thick: number): Ring => {
-        const pitch = 0.58 - 0.24 * h;
-        return ccw(foil(chord / 2, chord, thick, 0).map(([u, t]): [number, number] => [
-          px + u * Math.cos(pitch) - t * Math.sin(pitch), pz + u * Math.sin(pitch) + t * Math.cos(pitch),
-        ]));
-      };
-      const span: Array<[number, number, number]> = [[0.1, 0.12, 0.08], [0.55, 0.2, 0.06], [1.0, 0.22, 0.045], [1.3, 0.15, 0.035], [1.42, 0.06, 0.02]];
-      for (const s of [1, -1]) {
-        const rings = span.map(([h, c, t]): [number, Ring] => [py + s * h, blade(h, c, t)]);
-        if (s < 0) rings.reverse();
-        for (let i = 0; i + 1 < rings.length; i++) m.loft("walnut", rings[i]![1], rings[i]![0], rings[i + 1]![1], rings[i + 1]![0], s > 0 && i + 2 === rings.length);
-        if (s < 0) m.cap("walnut", rings[0]![1], rings[0]![0], false);
-      }
-    });
-  });
-
-  m.scope("wings", () => {
-    m.scope("lower wing", () => a10Wing(m, A10_LOWER));
-    m.scope("upper wing", () => a10Wing(m, A10_UPPER));
-    m.scope("interplane struts", () => {
-      for (const s of [-1, 1]) {
-        for (const x of A10_BAYS) {
-          for (const k of [0, 1]) {
-            const zl = A10_SPARS.lower[k]!;
-            const zu = A10_SPARS.upper[k]! + (k ? -0.1 : 0.05);
-            rod(m, "steel", [s * x, lowerTop - 0.05, zl], [s * x, upperBot + 0.05, zu], 0.05, 6);
-          }
-        }
-      }
-    });
-    m.scope("cabane struts", () => {
-      for (const s of [-1, 1]) {
-        rod(m, "steel", [s * 0.42, 2.7, 0.9], [s * 0.65, upperBot + 0.05, 1.5], 0.04, 6);
-        rod(m, "steel", [s * 0.42, 2.7, 0.9], [s * 0.65, upperBot + 0.05, 0.4], 0.04, 6);
-        rod(m, "steel", [s * 0.42, 2.66, -0.2], [s * 0.65, upperBot + 0.05, -0.2], 0.04, 6);
-      }
-    });
-    m.scope("bracing wires", () => {
-      // an X of wires in the front and rear plane of each bay, wires from the
-      // fuselage to the inner struts, and a wire out to each tip
-      const wire = (p: Vec3, q: Vec3): void => rod(m, "steel", p, q, 0.012, 4);
-      for (const s of [-1, 1]) {
-        for (const k of [0, 1]) {
-          const z = (A10_SPARS.lower[k]! + A10_SPARS.upper[k]!) / 2 + (k ? -0.04 : 0.02);
-          const bays: Array<[number, number]> = [[0.6, A10_BAYS[0]!], [A10_BAYS[0]!, A10_BAYS[1]!]];
-          for (const [x0, x1] of bays) {
-            wire([s * x0, lowerTop, z], [s * x1, upperBot, z]);
-            wire([s * x0, upperBot, z], [s * x1, lowerTop, z]);
-          }
-        }
-        wire([s * A10_BAYS[1]!, upperBot, 0.85], [s * 6.9, A10_UPPER.y, 0.6]);
-        wire([s * A10_BAYS[1]!, lowerTop, 0.7], [s * 6.5, A10_LOWER.y, 0.3]);
-      }
-    });
-  });
-
-  m.scope("tail", () => {
-    m.scope("tailplane", () => wing(m, "fabric", "x", a10Tailplane()));
-    m.scope("fin and rudder", () => fin(m, "fabric", "z", A10_FIN));
-    m.scope("tail bracing", () => {
-      for (const s of [-1, 1]) {
-        rod(m, "steel", [s * 1.6, 2.42, -4.6], [s * 0.06, 3.6, -4.65], 0.012, 4);
-        rod(m, "steel", [s * 1.05, 2.3, -4.45], [s * 0.2, 2.12, -4.45], 0.025, 4);
-      }
-    });
-  });
-
-  m.scope("undercarriage", () => {
-    const zc = 1.15;
-    const r = 0.46;
-    const yc = axleY(0, r);
-    m.scope("axle", () => {
-      const p = circle(8, zc, yc, 0.055);
-      m.sweep("steel", "x", p, -1.1, p, 1.1);
-    });
-    for (const s of [-1, 1]) {
-      m.scope(s > 0 ? "right leg" : "left leg", () => {
-        rod(m, "steel", [s * 0.46, 1.42, 1.93], [s * 0.98, yc, zc], 0.045, 6);
-        rod(m, "steel", [s * 0.46, 1.42, 0.37], [s * 0.98, yc, zc], 0.045, 6);
-        rod(m, "steel", [s * 0.4, 1.42, 1.15], [-s * 0.9, yc + 0.03, zc], 0.025, 4);
-      });
-      m.scope(s > 0 ? "right wheel" : "left wheel", () => {
-        const [a0, a1] = s > 0 ? [0.92, 1.14] : [-1.14, -0.92];
-        wheel(m, "x", a0, a1, [zc, yc], r, 0.33, "fabric", 20);
-      });
-    }
-  });
-  turnPropellers(m, [{ node: "propeller", axis: [0, 0, 1], dir: 1, disc: "propeller-disc" }]);
-  return m;
-}
+export function aeroA10(): MeshBuilder { return a10(); }
+export function aeroA10Lod(): MeshBuilder { return a10Lod(); }
 
 // --- the Airbus A380 ------------------------------------------------------------------
 //
@@ -2320,48 +2099,6 @@ const liveryFinLod = (chordAxis: "x" | "z", rings: FinRing[], l: Livery): AirFin
 /** A winglet on each side in the livery's winglet colour. */
 const wingletsLod = (rings: (s: number) => FinRing[], l: Livery, optional = 2): AirFin[] =>
   [-1, 1].map((s) => ({ chordAxis: "x", rings: rings(s), bands: [[-1e3, l.winglet]], optional }));
-
-export function aeroA10Lod(): MeshBuilder {
-  const fus = [...a10Stations(A10_FUSELAGE.filter(([z]) => z < 3), 20, 3.2), ...a10Stations(A10_COWL, 20, 3.6)];
-  const lowerTop = A10_LOWER.y + A10_LOWER.thick * 0.45;
-  const upperBot = A10_UPPER.y - A10_UPPER.thick * 0.4;
-  const [px, py, pz] = A10_PROP;
-  return airLod({
-    palette: { ...PALETTE, [BLUR_MATERIAL]: BLUR_SPEC }, axis: "z", fuselage: fus,
-    paint: (_s, a) => (a > 3.0 ? "aluminium" : "fabric"), noseMat: "aluminium", tailMat: "fabric",
-    // the open cockpit behind the cabin, a dark opening in the deck
-    windscreen: { a0: -1.65, a1: -1.05, s: 0.9 },
-    wings: [
-      { axis: "x", stations: a10WingStations(A10_LOWER), mirror: false, mat: "fabric" },
-      { axis: "x", stations: a10WingStations(A10_UPPER), mirror: false, mat: "fabric" },
-      { axis: "x", stations: a10Tailplane(), mirror: false, mat: "fabric" },
-    ],
-    fins: [{ chordAxis: "z", rings: A10_FIN, bands: [[0, "fabric"]] }],
-    engines: [],
-    parts: [
-      // the undercarriage: a leg and a wheel a side
-      { draw: (m) => {
-        const r = 0.46;
-        for (const s of [-1, 1]) {
-          lodAxleWheel(m, "slot", "x", 1.15, r, r, s * 0.92, s * 1.14, 6);
-          lodBar(m, "steel", [s * 0.46, 1.42, 1.15], [s * 0.98, r, 1.15], 0.06, 3);
-        }
-      } },
-      // the interplane struts, one post a bay
-      { optional: 2, draw: (m) => {
-        for (const s of [-1, 1]) for (const x of A10_BAYS) lodBar(m, "steel", [s * x, lowerTop - 0.05, 0.25], [s * x, upperBot + 0.05, 0.25], 0.07, 3);
-      } },
-      // the propeller standing still: a blade up and down, a thin slab
-      { optional: 3, draw: (m) => {
-        for (const [z, nz] of [[pz + 0.03, 1], [pz - 0.03, -1]] as const) {
-          lodPolygon(m, "walnut", [[px - 0.11, py - 1.42, z], [px + 0.11, py - 1.42, z], [px + 0.11, py + 1.42, z], [px - 0.11, py + 1.42, z]], [0, 0, nz]);
-        }
-      } },
-      // its blur disc (the full model's at full speed)
-      { optional: 4, draw: (m) => lodBlurDisc(m, A10_PROP, [0, 0, 1], 1.42, 0.12) },
-    ],
-  });
-}
 
 export function boeing737Lod(params?: ParamValues): MeshBuilder {
   const l = B737_LIVERIES[resolveParams(B737_PARAMS, params).livery!]!;
