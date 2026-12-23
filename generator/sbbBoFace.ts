@@ -44,6 +44,8 @@ export const LAMPS = { z: 0.88, y: 1.588, top: 3.216 } as const;
 export const SBB_PALETTE: Record<string, MaterialSpec> = {
   ...KIT_PALETTE,
   line: c("#ecebe4", 0.55), white: c("#efefea", 0.5), chrome: { color: "#d4d7d8", metallic: 0.35, roughness: 0.35 }, shield: c("#c3202b", 0.5),
+  // one lamp shines white or red: a core of the white lens is the tail lamp, pale at rest (docs/models/lamps.md)
+  lampTail: { ...KIT_PALETTE.lampHead!, lamp: { role: "tail" } },
   black: c("#1e1f21", 0.7), sillDark: c("#26282a", 0.8), steel: { color: "#7f8488", metallic: 0.3, roughness: 0.5 },
   tyre: { color: "#66696c", metallic: 0.25, roughness: 0.55 }, spoke: c("#55585b", 0.7), gap: c("#1b1c1e", 0.9), bogie: c("#3a3c3f", 0.75), bogieLight: c("#55585c", 0.7), spring: c("#4b4e52", 0.7),
   pantograph: { color: "#5d6165", metallic: 0.2, roughness: 0.6 }, insulator: c("#3b3330", 0.5),
@@ -52,12 +54,14 @@ export const SBB_PALETTE: Record<string, MaterialSpec> = {
 export interface SbbFace {
   /** |x| of the face's foot on the centre line. */
   tip: number;
-  /** The number under the shield: figures, foot, height. */
-  number: { text: string; y: number; h: number };
-  /** Round lamps in painted housings (as delivered) or rectangular pairs in black boxes (from the 1980s). */
-  lamps: "round" | "rect";
+  /** The number under the shield: figures, foot, height, and how wide a figure is (of its height). */
+  number: { text: string; y: number; h: number; width?: number };
+  /** Round lamps in painted housings (as delivered), or from the 1980s rectangular ones in black boxes: a white and red pair, or `wide`, one white lens. */
+  lamps: "round" | "rect" | "wide";
   /** The slanting handrail and the tread at the reader's left (later units). */
   handrail?: boolean;
+  /** A coarser skin and rail, for the longer body's triangle budget. */
+  lean?: boolean;
 }
 
 const onFace = (q: NoseQuery): boolean => Math.abs(q.u) <= 2;
@@ -92,9 +96,16 @@ function fittings(m: MeshBuilder, n: CabNose, f: SbbFace, e: number): void {
       m.scope(s > 0 ? "right" : "left", () => {
         const { z, y } = LAMPS;
         if (f.lamps === "round") {
-          drum("paint", s * z, y, 0.115, -0.32, -0.12);
-          drum("black", s * z, y, 0.122, -0.12, -0.085);
-          drum("lampHead", s * z, y, 0.078, -0.1, -0.07, 12);
+          const k = f.lean ? 10 : 14;
+          drum("paint", s * z, y, 0.115, -0.32, -0.12, k);
+          drum("black", s * z, y, 0.122, -0.12, -0.085, k);
+          drum("lampHead", s * z, y, 0.078, -0.1, -0.07, Math.min(k, 12));
+          m.scope("tail lamp", () => drum("lampTail", s * z, y, 0.045, -0.072, -0.066, f.lean ? 8 : 10));
+        } else if (f.lamps === "wide") {
+          crate("paint", s * (z - 0.19), s * (z + 0.19), y - 0.1, y + 0.1, -0.34, -0.17);
+          crate("black", s * (z - 0.185), s * (z + 0.185), y - 0.098, y + 0.098, -0.175, -0.095);
+          crate("lampHead", s * (z - 0.155), s * (z + 0.155), y - 0.07, y + 0.07, -0.11, -0.08);
+          m.scope("tail lamp", () => crate("lampTail", s * (z + 0.05), s * (z + 0.145), y - 0.06, y + 0.06, -0.085, -0.076));
         } else {
           m.scope("housing", () => {
             crate("paint", s * (z - 0.17), s * (z + 0.17), y - 0.09, y + 0.09, -0.34, -0.15);
@@ -106,7 +117,7 @@ function fittings(m: MeshBuilder, n: CabNose, f: SbbFace, e: number): void {
       });
     m.scope("top lamp", () => {
       drum("paint", 0, LAMPS.top, 0.12, -0.3, -0.155);
-      drum("black", 0, LAMPS.top, 0.095, -0.17, -0.145);
+      drum(f.lamps === "wide" ? "paint" : "black", 0, LAMPS.top, 0.095, -0.17, -0.145);
       drum("lampHead", 0, LAMPS.top, 0.075, -0.16, -0.135, 12);
     });
   });
@@ -116,12 +127,12 @@ function fittings(m: MeshBuilder, n: CabNose, f: SbbFace, e: number): void {
     for (const [a, b, w, h] of [[0, 0, 0.066, 0.21], [-0.069, 0, 0.072, 0.066], [0.069, 0, 0.072, 0.066]] as const) n.plate("white", a, 1.985 + b, box(w, h), 0.047, 0.02, { lat: 0, y: 1.974 });
   });
   m.scope("number", () => {
-    const { text, y, h } = f.number;
-    n.decal("trim", letters(text, -wordWidth(text, h, INK) / 2, y, h, false, INK) as Pt[], 0.012);
+    const { text, y, h } = f.number, ink = { ...INK, width: f.number.width ?? INK.width };
+    n.decal("trim", letters(text, -wordWidth(text, h, ink) / 2, y, h, false, ink) as Pt[], 0.012);
   });
   // the rail under the windows, round both corners to the corner panes' rear edges
   m.scope("belt rail", () => {
-    const lats = [0, 0.3, 0.75, 1.13, 1.28, 1.39, 1.455, 1.484];
+    const lats = f.lean ? [0, 0.2, 1.1, 1.32, 1.45, 1.484] : [0, 0.3, 0.75, 1.13, 1.28, 1.39, 1.455, 1.484];
     for (const s of [-1, 1]) {
       for (let i = 1; i < lats.length; i++) bar("paint", [s * lats[i - 1]!, 2.318], [s * lats[i]!, 2.318], 0.018, 0.018);
     }
@@ -138,7 +149,7 @@ function fittings(m: MeshBuilder, n: CabNose, f: SbbFace, e: number): void {
   if (f.handrail)
     m.scope("handrail", () => {
       const run: Pt[] = [[-0.67, 2.16], [-1.0, 1.86], [-1.17, 1.7], [-1.18, 1.44]];
-      for (let i = 1; i < run.length; i++) bar("paint", run[i - 1]!, run[i]!, 0.016, 0.06);
+      for (let i = 1; i < run.length; i++) bar(f.lean ? "paintDark" : "paint", run[i - 1]!, run[i]!, 0.016, 0.06);
       for (const p of [run[0]!, run[3]!]) bar("paint", p, [p[0], p[1] - 0.005], 0.015, 0.065, -0.02);
       n.plate("chrome", 0, 3.03, box(0.09, 0.075), 0.07, 0.1);
     });
@@ -166,8 +177,8 @@ export function sbbFace(f: SbbFace, e: number): SeriesCabFace {
     reshape: (lat, _y, d) => d + fold(lat),
     // no bottom cap: the beam's top closes it
     wheelCut: { d: 99, y: 0 },
-    cols: [4, 4, 1, 1], tolerance: 0.024,
-    rows: [FOOT, LINE, 1.97, 2.33, 2.85, 3.33, EAVE, 3.48, 3.58, 3.68, 3.76, 3.82, 3.86, CROWN],
+    cols: f.lean ? [3, 3, 1, 1] : [4, 4, 1, 1], tolerance: f.lean ? 0.034 : 0.024,
+    rows: f.lean ? [FOOT, LINE, 2.33, 3.33, EAVE, 3.56, 3.7, 3.8, 3.86, CROWN] : [FOOT, LINE, 1.97, 2.33, 2.85, 3.33, EAVE, 3.48, 3.58, 3.68, 3.76, 3.82, 3.86, CROWN],
     roofFrom: EAVE, wrap: true, panes: [], layers,
     fittings: (m, n) => fittings(m, n, f, e),
   };
@@ -203,17 +214,20 @@ export function drawSbbSill(m: MeshBuilder, tip: number): void {
 }
 const along = (e: number, a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
 
-/** Buffers, coupling, hoses and the deep plough under one end; `buffers` is |x| of the buffer heads. */
-export function drawSbbBeam(m: MeshBuilder, e: number, tip: number, buffers: number, tread = false): void {
+/** Buffers, coupling, hoses and the deep plough under one end; `buffers` is |x| of the buffer heads, round or, on the Re 6/6 (`wide`, with fewer facets), rectangular plates. */
+export function drawSbbBeam(m: MeshBuilder, e: number, tip: number, buffers: number, tread = false, wide = false): void {
   const F = tip + BEAM.out, Y = 1.03;
   const bx = (mat: string, q: Ring, a: number, b: number): void => { const [u, v] = along(e, a, b); m.sweep(mat, "x", q, u, q, v); };
   m.scope("buffers", () => {
     for (const z of [-0.875, 0.875])
       m.scope(z > 0 ? "right" : "left", () => {
         bx("bogie", rect(z - 0.2, Y - 0.17, z + 0.2, Y + 0.17), F - 0.02, F + 0.03);
-        bx("bogie", ngon(12, 0.13, 0, z, Y), F + 0.02, F + 0.2);
-        bx("bogie", ngon(12, 0.112, 0, z, Y), F + 0.2, buffers - 0.05);
-        m.scope("head", () => bx("bogie", ngon(16, 0.225, 0, z, Y), buffers - 0.05, buffers));
+        if (wide) bx("bogie", ngon(8, 0.13, Math.PI / 8, z, Y), F + 0.02, buffers - 0.045);
+        else {
+          bx("bogie", ngon(12, 0.13, 0, z, Y), F + 0.02, F + 0.2);
+          bx("bogie", ngon(12, 0.112, 0, z, Y), F + 0.2, buffers - 0.05);
+        }
+        m.scope("head", () => bx("bogie", wide ? roundRect(z - 0.32, z + 0.32, Y - 0.18, Y + 0.18, 0.07, 2) : ngon(16, 0.225, 0, z, Y), buffers - 0.05, buffers));
       });
   });
   m.scope("coupling", () => {
@@ -225,8 +239,8 @@ export function drawSbbBeam(m: MeshBuilder, e: number, tip: number, buffers: num
   });
   m.scope("hoses", () => {
     for (const s of [-1, 1]) for (const z of [0.3, 0.45, 0.58]) {
-      const p: Vec3[] = ([[0.02, 0.86], [0.13, 0.76], [0.17, 0.58], [0.1, 0.42], [-0.05, 0.36]] as const).map(([x, y], i) => [e * (F + x), y, s * (z + 0.012 * i)]);
-      for (let k = 1; k < p.length; k++) m.rod(z === 0.3 && k === 1 ? "shield" : "black", p[k - 1]!, p[k]!, 0.024, 5);
+      const p: Vec3[] = (wide ? [[0.02, 0.88], [0.16, 0.7], [0.12, 0.44], [-0.2, 0.35]] : [[0.02, 0.86], [0.13, 0.76], [0.17, 0.58], [0.1, 0.42], [-0.05, 0.36]]).map(([x, y], i) => [e * (F + x!), y!, s * (z + 0.012 * i)]);
+      for (let k = 1; k < p.length; k++) m.rod(z === 0.3 && k === 1 ? "shield" : "black", p[k - 1]!, p[k]!, 0.024, wide ? 4 : 5, !wide);
     }
   });
   if (tread) m.scope("tread", () => block(m, "sillDark", ...along(e, F - 0.05, F + 0.16), 1.33, 1.36, ...side(e, 0.1, 1.05)));
@@ -301,7 +315,7 @@ export function sbbCabWindow(m: MeshBuilder, s: number, tip: number, panel: bool
 }
 
 /** A ribbed grille lying on the roof's rounded edge from u0 to u1, in `parts` lengths; its lower edge droops between its clamps. */
-export function sbbRoofGrille(m: MeshBuilder, s: number, u0: number, u1: number, parts = 2, mats: readonly [string, string] = ["ribGap", "rib"]): void {
+export function sbbRoofGrille(m: MeshBuilder, s: number, u0: number, u1: number, parts = 2, mats: readonly [string, string] = ["ribGap", "rib"], pitch = 0.11): void {
   const pts = SECTION.slice(1, 5).map(([y, w], i): Pt => [w, i ? y : y + 0.014]);
   // the normal at each point of the section
   const nor = pts.map((_, i): Pt => { const [p, q] = [pts[Math.max(0, i - 1)]!, pts[Math.min(pts.length - 1, i + 1)]!], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[1] - p[1]) / l, (p[0] - q[0]) / l]; });
@@ -318,7 +332,7 @@ export function sbbRoofGrille(m: MeshBuilder, s: number, u0: number, u1: number,
         m.facets(mats[1], [at(a, 3, -0.01), at(b, 3, -0.01), at(b, 3, 0.03), at(a, 3, -0.01), at(b, 3, 0.03), at(a, 3, 0.03)], [0, 1, -s]);
         m.facets(mats[1], [at(a, 0, -0.01), at(b, 0, -0.01), at(b, 0, 0.03), at(a, 0, -0.01), at(b, 0, 0.03), at(a, 0, 0.03)], [0, -1, 0]);
       });
-      m.scope("ribs", () => { const N = Math.round((b - a) / 0.11), p = (b - a) / N; m.facets(mats[1], Array.from({ length: N }, (_, i) => strip(a + (i + 0.26) * p, a + (i + 0.74) * p, 0.036)).flat(), [0, 0.6, s]); });
+      m.scope("ribs", () => { const N = Math.round((b - a) / pitch), p = (b - a) / N; m.facets(mats[1], Array.from({ length: N }, (_, i) => strip(a + (i + 0.26) * p, a + (i + 0.74) * p, 0.036)).flat(), [0, 0.6, s]); });
       m.scope("clamp rail", () => m.rod("clamp", at(a, 0, 0.03), at(b, 0, 0.03), 0.02, 5));
     });
   }
@@ -348,7 +362,7 @@ const chunk = (t: ReadonlyArray<[number, number]>): Ring[] => { const r: Ring[] 
 
 // --- the bogie ---------------------------------------------------------------------------
 
-const WHEEL_R = 0.63;
+export const WHEEL_R = 0.63;
 /** A two-axle bogie: spoked wheels, round axle box caps between two coils each, and the body's coils in a low trough at the middle. */
 export function sbbBogie(m: MeshBuilder, xc: number, halfBase = 1.4): void {
   const N = 22, ay = WHEEL_R * Math.cos(Math.PI / N);
