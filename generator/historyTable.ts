@@ -715,6 +715,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-shinkansen-500": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its long round nose, slanted lamp units, side ledge, flared skirt, bogie fairings and slanted first door." },
   ],
+  "proc-vehicle-shinkansen-700": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the wide duck-bill nose with pinched flanks, three-part windscreen, glazed lamps, small rounded windows and the 923's own cars." },
+  ],
   "proc-vehicle-shinkansen-e4": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with almond lamps on a smooth nose, a higher windscreen, a full-width wall round the canopy, different middle cars, both logos, and new doors, skirts and pantographs." },
   ],
