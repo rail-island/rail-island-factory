@@ -14,8 +14,8 @@
    "nodes": [
     "body/body"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML base"
+   "tolerancePixels": 11,
+   "uncertainty": "XML base; the drawing shows the body to 8.1 m with a drawn-in end; the model counts the set-in side under the covers to the body"
   },
   {
    "id": "top",
@@ -30,8 +30,8 @@
    "nodes": [
     "body/tank-top"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML tel1, tel2, top"
+   "tolerancePixels": 5,
+   "uncertainty": "XML tel1, tel2, top; the drawing shows the covers as a cowl, two sliding covers and a fixed roof, the cowl measured apart"
   }
  ]
 }

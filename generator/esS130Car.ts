@@ -44,7 +44,7 @@ const foldAt = (sec: readonly Pt[], i: number): Pt => {
 };
 
 /** A convex polygon [d, y] painted on side s of a section, `proud` off it, cut where the section folds. */
-function paint(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
+export function paint(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
   for (let i = 0; i + 1 < sec.length; i++) {
     const [y0, z0] = sec[i]!, [y1, z1] = sec[i + 1]!;
     let p: Pt[] = [...poly];
@@ -70,15 +70,15 @@ function paint(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string
 }
 const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
 /** A rectangle with its corners cut. */
-const plaque = (d0: number, d1: number, y0: number, y1: number, r: number): Pt[] => [[d0 + r, y0], [d1 - r, y0], [d1, y0 + r], [d1, y1 - r], [d1 - r, y1], [d0 + r, y1], [d0, y1 - r], [d0, y0 + r]];
+export const plaque = (d0: number, d1: number, y0: number, y1: number, r: number): Pt[] => [[d0 + r, y0], [d1 - r, y0], [d1, y0 + r], [d1, y1 - r], [d1 - r, y1], [d0 + r, y1], [d0, y1 - r], [d0, y0 + r]];
 /** The outline of a plaque, w wide. */
-function outline(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, p: readonly Pt[], w: number, proud = 0.004): void {
+export function outline(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, p: readonly Pt[], w: number, proud = 0.004): void {
   const d = p.map((q) => q[0]), y = p.map((q) => q[1]), c: Pt = [(Math.min(...d) + Math.max(...d)) / 2, (Math.min(...y) + Math.max(...y)) / 2];
   const hd = Math.max(...d) - c[0], hy = Math.max(...y) - c[1], inner = p.map((q): Pt => [c[0] + ((q[0] - c[0]) * (hd - w)) / hd, c[1] + ((q[1] - c[1]) * (hy - w)) / hy]);
   p.forEach((a, k) => { const j = (k + 1) % p.length; paint(m, sec, X, s, mat, [a, p[j]!, inner[j]!, inner[k]!], proud); });
 }
 /** Loose painted triangles [d, y] on the flat side. */
-function decal(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, tris: readonly Pt[], proud: number): void {
+export function decal(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, tris: readonly Pt[], proud: number): void {
   m.facets(mat, tris.map((q): Vec3 => [X(q[0]), q[1], s * (edgeAt(sec, q[1]) + proud)]), [0, 0, s]);
 }
 /** "renfe" on side s from d0 to d1, its small letters standing on y; read left to right on both sides. */

@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
 **Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar, at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's layout and liveries), `generator/brClass800Nose.ts`, `generator/brClass800Car.ts`, `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/eurostar373.ts` and `generator/eurostar373*.ts` (the Eurostar's series, nose, cars and bogies), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-class-800.test.ts`, `test/face-br-hst.test.ts`, `test/face-lms-black-five.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's layout and liveries), `generator/brClass800Nose.ts`, `generator/brClass800Car.ts`, `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F and its tender), `generator/eurostar373.ts` and `generator/eurostar373*.ts` (the Eurostar's series, nose, cars and bogies), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/brClass37.ts`, `generator/brClass37Body.ts`, `generator/brClass37Nose.ts` and `generator/brClass37Under.ts` (the Class 37), `generator/brClass47.ts`, `generator/brClass47Body.ts` and `generator/brClass47Under.ts` (the Class 47), `generator/brClass55.ts`, `generator/brClass55Body.ts`, `generator/brClass55Nose.ts` and `generator/brClass55Under.ts` (the Class 55), `generator/brClass66.ts`, `generator/brClass66Body.ts` and `generator/brClass66Under.ts` (the Class 66), `generator/brClass86.ts`, `generator/brClass86Body.ts`, `generator/brClass86Roof.ts` and `generator/brClass86Under.ts` (the Class 86), `generator/loadingGauge.ts` (`uk`), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-hst.test.ts`, `test/face-br-class-37.test.ts`, `test/face-br-class-47.test.ts`, `test/face-br-class-55.test.ts`, `test/face-br-class-66.test.ts`, `test/face-lms-black-five.test.ts`, `test/face-br-9f.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -20,16 +20,16 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 | `proc-vehicle-br-class-142` | Class 142 Pacer | its own two-axle cars (`brClass142.ts`) | `unit`, `livery` (`provincial`, `northern`, `walesTeal`, `provincialBlue`, `metro`, `walesWrap`) | two cars of 15.45 m; 120 km/h |
 | `proc-vehicle-br-class-378` | Class 378 Capitalstar | series, cab face (`brClass378.ts`) | `unit`, `cars` 2 - 5 | Electrostar, 2.80 m wide, end car 20.4 m, middle 20.1 m; 2,400 kW a five-car unit; 121 km/h |
 | `proc-vehicle-lu-1938-stock` | London 1938 Stock | series, metro, flat domed cab | `unit`, `cars` 2 - 7 | tube profile, 2.62 m by 2.88 m; 72 km/h |
-| `proc-vehicle-br-class-55` | Class 55 Deltic | box locomotive, bonnets | `livery` (`twoToneGreen`, `brBlue`) | Co-Co, 21.18 m, 2,460 kW, 160 km/h |
-| `proc-vehicle-br-class-37` | Class 37 | box locomotive, bonnets | `livery` (`green`, `brBlue`, `railfreight`) | Co-Co, 18.75 m, 1,300 kW, 145 km/h |
-| `proc-vehicle-br-class-47` | Class 47 | box locomotive, raked | `livery` (`twoToneGreen`, `brBlue`, `intercity`) | Co-Co, 19.38 m, 1,925 kW, 153 km/h |
-| `proc-vehicle-br-class-66` | Class 66 | box locomotive, raked | `livery` (`ews`, `freightliner`, `gbrf`) | Co-Co, 21.35 m, 2,385 kW, 120 km/h |
-| `proc-vehicle-br-class-86` | Class 86 | box locomotive, flat | `livery` (`brBlue`, `intercity`) | Bo-Bo, 17.83 m, 3,010 kW, 160 km/h |
+| `proc-vehicle-br-class-55` | Class 55 Deltic | its own cab surfaces (`brClass55.ts`; [recognisable-locos.md](recognisable-locos.md)) | `livery` (`twoToneGreen`, `brBlue`) | Co-Co, 21.18 m, 2,460 kW, 160 km/h |
+| `proc-vehicle-br-class-37` | Class 37 | its own cab surfaces (`brClass37.ts`) | `livery` (`green`, `brBlue`, `railfreight`) | Co-Co, 18.745 m, 1,300 kW, 145 km/h |
+| `proc-vehicle-br-class-47` | Class 47 | its own body and bogies (`brClass47.ts`; [recognisable-locos.md](recognisable-locos.md)) | `livery` (`twoToneGreen`, `brBlue`, `intercity`) | Co-Co, 19.38 m, 1,925 kW, 153 km/h |
+| `proc-vehicle-br-class-66` | Class 66 | its own body and bogies (`brClass66.ts`; [recognisable-locos.md](recognisable-locos.md)) | `livery` (`ews`, `freightliner`, `gbrf`) | Co-Co, 21.35 m, 2,385 kW, 120 km/h |
+| `proc-vehicle-br-class-86` | Class 86 | its own body, roof and bogies (`brClass86.ts`; [recognisable-locos.md](recognisable-locos.md)) | `livery` (`brBlue`, `intercity`) | Bo-Bo, 17.83 m, 3,010 kW, 160 km/h |
 | `proc-vehicle-lner-a4` | LNER A4 | steam | `unit`, `livery` (`garterBlue`, `brGreen`) | 4-6-2, 2.03 m drivers |
 | `proc-vehicle-lner-a3` | LNER A3 | steam | `unit`, `livery` (`appleGreen`, `brGreen`) | 4-6-2, 2.03 m drivers, engine 13.6 m; 4472 as in the 1920s, 60103 with the double chimney and deflectors of 1961 (`lnerA3.ts`) |
 | `proc-vehicle-gwr-castle` | GWR Castle | steam, own spec (`gwrCastle.ts`) | `unit` | 4-6-0, 2.045 m drivers, Belpaire firebox, 19.86 m; 4079 Pendennis Castle |
 | `proc-vehicle-lms-black-five` | LMS Black Five | steam, own spec (`lmsBlackFive.ts`) | `unit` | 4-6-0, 1.83 m drivers, tapered boiler and Belpaire firebox, 19.40 m; 45407 in BR lined black with the lion and wheel crest |
-| `proc-vehicle-br-9f` | BR 9F | steam | `unit`, `livery` (`brBlack`, `eveningStar`) | 2-10-0, 1.52 m drivers |
+| `proc-vehicle-br-9f` | BR 9F | steam, own spec (`br9f.ts`) | `unit`, `livery` (`brBlack`, `eveningStar`) | 2-10-0, 1.52 m drivers, high boiler, double chimney, 20.17 m; 92203 Black Prince in black, 92220 Evening Star in lined green ([recognisable-steam.md](recognisable-steam.md)) |
 | `proc-vehicle-rocket` | Stephenson's Rocket | steam, no cab, no valve gear | `unit`, `version` (`rainhill`, `rebuilt`) | 0-2-2, 1.435 m drivers; 47 km/h |
 | `proc-vehicle-br-mk1-coach` | BR Mk1 coach | coach | `unit` (`tso`, `bsk`), `livery` (`crimsonCream`, `maroon`, `southernGreen`) | 19.66 m; 145 km/h |
 
@@ -137,22 +137,11 @@ strip along the side just under the roof's edge, and the roof's transverse panel
 `test/lu1938.test.ts` checks the profile, the domed cab, the layout, the body detail and
 the budget.
 
-## The diesels' cab fronts
+## The locomotives
 
-The box locomotive kit draws one shape per nose type, so the Class 55, 37 and 47 would read
-alike; `ukLocos.ts` (`FRONTS`, `withFront`) gives each its own end over the kit's spec:
-
-- **Class 55 Deltic.** A short nose (1.5 m) whose top slopes down from the cab to a front
-  rounded in plan, a headcode box on its brow, and the windscreen leaning well back (0.6 m
-  from the bonnet to the roof).
-- **Class 37.** A long bonnet (2.05 m), flat on top with a rounded front edge and squarer
-  corners, its centre headcode box at the front, and the windscreen almost upright.
-- **Class 47.** The raked end with the four-character headcode panel in the cab roof's dome
-  over the windscreens, in place of the kit's top headlight.
-
-Where a front sets the cab back, the cab door and side window move back with it so they stay
-on the side wall. `test/ukLocoFronts.test.ts` checks the bonnets, the rake, the headcode
-boxes and the cab doors in every livery.
+The Classes 37, 47, 55, 66 and 86 are drawn by their own modules, each livery after one photographed
+locomotive: [recognisable-locos.md](recognisable-locos.md). `ukLocos.ts` registers them and re-exports
+their build functions; none stands on the box locomotive kit any more.
 
 ## The Class 800 IET
 
@@ -272,6 +261,7 @@ distant models' budgets.
 a gangway frame, the warning panels, the Class 43's radiator grille, the IC225's leading
 and the Eurostar's trailing pantograph),
 `test/face-lms-black-five.test.ts` (the Black Five's door, taper, steam pipes, cylinder casings, curved platform and tender),
+`test/face-br-9f.test.ts` (the 9F's face, deflectors, high boiler, cab, tender and liveries),
 `test/face-gwr-castle.test.ts` (what makes the Castle recognisable, [recognisable-trains.md](recognisable-trains.md#gwr-castle)),
 `test/rocket.test.ts` (the Rocket's inclined cylinders, its chimney in the gauge, every
 parametric tender's wheels apart), `test/worldTrains.test.ts` (with the `uk` gauge: every British design within 2.82 m by

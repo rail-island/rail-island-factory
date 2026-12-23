@@ -214,7 +214,10 @@ plays the steam locomotives' clip name, `running`, by distance at `ROLLING_SPEED
 and jackshafts turn on their axles, and each side's coupling rods with the jackshaft's vertical
 link move as one part round the crank circle without turning, since every pin they hang on has
 the same radius and phase (parallel motion). It is drawn in its own module, not by `RunningGear`
-(tested in `test/obb1189.test.ts`).
+(tested in `test/obb1189.test.ts`). The SBB Ce 6/8 II (`generator/chCe68.ts`,
+`test/face-sbb-ce68.test.ts`) moves the same way: its triangular rod and coupling rods are one part
+a side, and its front shaft with the balance weight turns like the jackshaft. So do the slanted and coupling rods of
+the RhB Ge 6/6 I (`generator/chGe66.ts`, `test/face-rhb-ge66.test.ts`).
 
 ## Rolling wheels
 
