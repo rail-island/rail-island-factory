@@ -16,11 +16,10 @@
    ],
    "nodes": [
     "body/shell",
-    "body/roof",
-    "body/roof-ends"
+    "body/roof"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Rows 1..33; the XML roof ridge is at 4.3 m (row 0), the BMP paints from row 1."
+   "tolerancePixels": 10.2,
+   "uncertainty": "XML 16.2 m long, 4.3 m high; the photographs give 15.19 m and 3.99 m (camera fits, hadgsWagon.ts)."
   },
   {
    "id": "R02",
@@ -36,8 +35,8 @@
    "nodes": [
     "body/roof"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Rows 1..3 (3.9..4.2 m), columns 5..163: the roof ends at 0.3..0.5 and 16.4..16.5 m are body colour, as in the model."
+   "tolerancePixels": 7.2,
+   "uncertainty": "As the body: the photographed roof is 15.19 m long, its ridge 3.99 m up, its eaves at 3.5 m."
   },
   {
    "id": "R03",
@@ -51,10 +50,10 @@
     33
    ],
    "nodes": [
-    "body/right-side/ribs/rib-2"
+    "body/right-side/posts/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.0,
+   "uncertainty": "Painted at 1.6 m; photographed at 1.97 m, 3.43 m high."
   },
   {
    "id": "R04",
@@ -68,10 +67,10 @@
     32
    ],
    "nodes": [
-    "body/right-side/ribs/rib-4"
+    "body/right-side/posts/post-5"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.2,
+   "uncertainty": "Painted at 7.2 m; the nearest photographed post is the hatch post at 6.68 m."
   },
   {
    "id": "R05",
@@ -85,10 +84,10 @@
     32
    ],
    "nodes": [
-    "body/right-side/ribs/rib-8"
+    "body/right-side/posts/post-8"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.4,
+   "uncertainty": "Painted at 9.7 m; the nearest photographed post is the hatch post at 10.12 m."
   },
   {
    "id": "R06",
@@ -102,10 +101,10 @@
     33
    ],
    "nodes": [
-    "body/right-side/ribs/rib-10"
+    "body/right-side/posts/post-11"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.6,
+   "uncertainty": "Painted at 15.1 m; photographed at 14.83 m, 3.43 m high."
   },
   {
    "id": "R07",
@@ -119,10 +118,10 @@
     33
    ],
    "nodes": [
-    "body/right-side/door-1/frame/stiffener-1"
+    "body/right-side/door-1/frame/outer-upright"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.5,
+   "uncertainty": "Painted down to 1.0 m; the photographed door ends at 1.24 m over its discharge flaps, its edge at 3.03 m."
   },
   {
    "id": "R08",
@@ -136,10 +135,10 @@
     32
    ],
    "nodes": [
-    "body/right-side/door-2/frame/stiffener-1"
+    "body/right-side/door-2/frame/inner-upright"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.5,
+   "uncertainty": "Painted down to 1.1 m; the photographed door ends at 1.24 m over its discharge flaps, its edge at 11.17 m."
   },
   {
    "id": "L01",
@@ -154,11 +153,10 @@
    ],
    "nodes": [
     "body/shell",
-    "body/roof",
-    "body/roof-ends"
+    "body/roof"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Rows 1..33; the XML roof ridge is at 4.3 m (row 0), the BMP paints from row 1."
+   "tolerancePixels": 10.2,
+   "uncertainty": "XML 16.2 m long, 4.3 m high; the photographs give 15.19 m and 3.99 m (camera fits, hadgsWagon.ts)."
   },
   {
    "id": "L02",
@@ -174,8 +172,8 @@
    "nodes": [
     "body/roof"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Rows 1..3 (3.9..4.2 m), columns 5..163: the roof ends at 0.3..0.5 and 16.4..16.5 m are body colour, as in the model."
+   "tolerancePixels": 7.2,
+   "uncertainty": "As the body: the photographed roof is 15.19 m long, its ridge 3.99 m up, its eaves at 3.5 m."
   },
   {
    "id": "L03",
@@ -189,10 +187,10 @@
     33
    ],
    "nodes": [
-    "body/left-side/ribs/rib-2"
+    "body/left-side/posts/post-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.0,
+   "uncertainty": "Painted at 1.6 m; photographed at 1.97 m, 3.43 m high."
   },
   {
    "id": "L04",
@@ -206,10 +204,10 @@
     32
    ],
    "nodes": [
-    "body/left-side/ribs/rib-4"
+    "body/left-side/posts/post-5"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.2,
+   "uncertainty": "Painted at 7.2 m; the nearest photographed post is the hatch post at 6.68 m."
   },
   {
    "id": "L05",
@@ -223,10 +221,10 @@
     32
    ],
    "nodes": [
-    "body/left-side/ribs/rib-8"
+    "body/left-side/posts/post-8"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.4,
+   "uncertainty": "Painted at 9.7 m; the nearest photographed post is the hatch post at 10.12 m."
   },
   {
    "id": "L06",
@@ -240,10 +238,10 @@
     33
    ],
    "nodes": [
-    "body/left-side/ribs/rib-10"
+    "body/left-side/posts/post-11"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.6,
+   "uncertainty": "Painted at 15.1 m; photographed at 14.83 m, 3.43 m high."
   },
   {
    "id": "L07",
@@ -257,10 +255,10 @@
     33
    ],
    "nodes": [
-    "body/left-side/door-1/frame/stiffener-1"
+    "body/left-side/door-1/frame/outer-upright"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.5,
+   "uncertainty": "Painted down to 1.0 m; the photographed door ends at 1.24 m over its discharge flaps, its edge at 3.03 m."
   },
   {
    "id": "L08",
@@ -274,10 +272,10 @@
     32
    ],
    "nodes": [
-    "body/left-side/door-2/frame/stiffener-1"
+    "body/left-side/door-2/frame/inner-upright"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.5,
+   "uncertainty": "Painted down to 1.1 m; the photographed door ends at 1.24 m over its discharge flaps, its edge at 11.17 m."
   }
  ]
 }

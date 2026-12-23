@@ -27,9 +27,11 @@ import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, type Pt } from "./fr
 import { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod, FACCS_PARAMS, FALLS_PARAMS } from "./hopperWagons.ts";
 import { LOAD_PALETTE, cementLoadPart, itemLoadPart, loadLodPart, lumberLoadPart } from "./loadKit.ts";
 import { sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
+import { hadgsHopperWagon, hadgsHopperWagonLod } from "./hadgsWagon.ts";
 
 export { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod } from "./hopperWagons.ts";
 export { SQNS_PINS, sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
+export { hadgsHopperWagon, hadgsHopperWagonLod } from "./hadgsWagon.ts";
 
 export const HABIS_PARAMS: readonly ParamSpec[] = [
   { name: "livery", title: "Livery", default: "tw1", values: [{ value: "tw1", title: "Grey" }, { value: "tw2", title: "Brown" }] },
@@ -282,135 +284,6 @@ export function habisSlidingWallWagonLod(params?: ParamValues): MeshBuilder {
       roofBoxPart(C, "frame", 0.6, 22.6, 0.4, 0.4, 4.08, 4.3, 30),
       platesPart(C, "frame", [[5.2, 0.8], [6.1, 0.3], [17.0, 0.3], [18.0, 0.8]], 1.35),
       wagonBogies(C, [[2.85, 1.8], [20.45, 1.8]], 0.8),
-    ],
-  });
-}
-
-// --- the Hadgs covered hopper ----------------------------------------------------------
-
-const HADGS_PALETTE: Record<string, MaterialSpec> = {
-  ...FREIGHT_PALETTE,
-  body: { color: "#733929", roughness: 0.7 },
-  rib: { color: "#8c4231", roughness: 0.7 },
-  ribShade: { color: "#4a2118", roughness: 0.75 },
-  roof: { color: "#b5735a", roughness: 0.65 },
-  frame: { color: "#3a2a24", roughness: 0.8 },
-  handle: { color: "#e1e100", roughness: 0.5 },
-  wheelRed: { color: "#c42a20", roughness: 0.5 },
-};
-
-/** The Hadgs body (XML `base`, its notch under the sills left to the sills): section (z, y). */
-const HADGS_SECTION: Pt[] = [[-1.45, 1.0], [1.45, 1.0], [1.45, 3.7], [1.27, 3.9], [0.7, 4.2], [0.2, 4.3], [-0.2, 4.3], [-0.7, 4.2], [-1.27, 3.9], [-1.45, 3.7]];
-/** The side posts outside the doors (native z_both columns 3, 16, 66..103, 151, 164: a light and a dark column each), source x. */
-const HADGS_RIBS = [0.32, 1.6, 6.6, 7.2, 7.8, 8.5, 9.1, 9.7, 10.3, 15.1, 16.38];
-/** The two sliding doors (XML `door`, x0..x1). */
-const HADGS_DOORS: Pt[] = [[3.0, 6.0], [10.8, 13.8]];
-
-/** The Hadgs covered grain hopper with sliding doors (vlakosimdb n_hadgs). */
-export function hadgsHopperWagon(): MeshBuilder {
-  const c = new Wagon(HADGS_PALETTE, 8.4);
-  const m = c.m;
-  m.scope("body", () => {
-    // the body colour up to the roof's shoulder at 3.9 m, the roof colour above it (native rows 1..3)
-    const elevation: Pt[] = [[0.3, 1.0], [16.5, 1.0], [16.5, 4.3], [0.3, 4.3]];
-    m.scope("shell", () => clipSolid(c, "body", { section: HADGS_SECTION.filter(([, y]) => y <= 3.9), elevation }, (n) => n[1] < 0.999));
-    // the roof colour stops 0.2 m short of the -x end and 0.1 m of the +x end, as the BMP paints it
-    const roof = HADGS_SECTION.filter(([, y]) => y >= 3.9);
-    const piece = (x0: number, x1: number): Pt[] => [[x0, 3.9], [x1, 3.9], [x1, 4.3], [x0, 4.3]];
-    m.scope("roof", () => clipSolid(c, "roof", { section: roof, elevation: piece(0.5, 16.4) }, (n) => n[1] > -0.999 && Math.abs(n[0]) < 0.999));
-    m.scope("roof ends", () => {
-      clipSolid(c, "body", { section: roof, elevation: piece(0.3, 0.5) }, (n) => n[1] > -0.999 && n[0] < 0.999);
-      clipSolid(c, "body", { section: roof, elevation: piece(16.4, 16.5) }, (n) => n[1] > -0.999 && n[0] > -0.999);
-    });
-    m.scope("roof hatches", () => {
-      for (const x of [2.2, 5.6, 9.0, 12.4]) c.box("rib", x, x + 1.8, 4.27, 4.33, -0.35, 0.35);
-    });
-    for (const s of [1, -1])
-      m.scope(sideName(s), () => {
-        // the posts between the door rails stop at the rails
-        m.scope("ribs", () => HADGS_RIBS.forEach((x, i) => m.scope(`rib ${i + 1}`, () => (x >= 3.0 && x < 13.8 ? c.sideBox("rib", s, x, x + 0.1, 1.1, 3.6, 1.44, 1.48) : c.sideBox("rib", s, x, x + 0.1, 1.0, 3.7, 1.44, 1.48)))));
-        m.scope("sills", () => {
-          c.sideBox("body", s, 0.3, 16.5, 0.8, 1.0, 1.4, 1.5);
-          for (const [x0, x1] of [[3.0, 5.0], [11.8, 13.8]] as Pt[]) c.sideBox("body", s, x0, x1, 0.7, 0.8, 1.4, 1.5);
-        });
-        m.scope("door rails", () => {
-          c.sideBox("ribShade", s, 3.0, 13.8, 1.0, 1.1, 1.45, 1.54);
-          c.sideBox("ribShade", s, 3.0, 13.8, 3.6, 3.7, 1.45, 1.54);
-        });
-        HADGS_DOORS.forEach(([x0, x1], i) =>
-          m.scope(`door ${i + 1}`, () => {
-            m.scope("leaf", () => c.sideBox("body", s, x0, x1, 1.1, 3.6, 1.47, 1.52));
-            // the leaf's five stiffeners every 0.7 m (native columns 31..59, 109..137) and its top rail
-            m.scope("frame", () => {
-              for (let k = 0; k < 5; k++) m.scope(`stiffener ${k + 1}`, () => c.sideBox("rib", s, x0 + 0.08 + k * 0.7, x0 + 0.16 + k * 0.7, 1.1, 3.6, 1.52, 1.53));
-              c.sideBox("rib", s, x0, x1, 3.5, 3.6, 1.52, 1.53);
-            });
-            // the inverted-V braces of each leaf half (native columns 30..45 and 95..110)
-            m.scope("braces", () => {
-              const z = s * 1.526;
-              for (const [a, b] of [[x0 + 0.16, x0 + 1.48], [x0 + 1.56, x0 + 2.88]] as Pt[]) {
-                const mid = (a + b) / 2;
-                const bar = (xa: number, ya: number, xb: number, yb: number): Vec3[] => {
-                  const [dx, dy] = [xb - xa, yb - ya];
-                  const l = Math.hypot(dx, dy);
-                  const [nx, ny] = [(-dy / l) * 0.04, (dx / l) * 0.04];
-                  const q: Vec3[] = [[c.X(xa + nx), ya + ny, z], [c.X(xa - nx), ya - ny, z], [c.X(xb - nx), yb - ny, z], [c.X(xb + nx), yb + ny, z]];
-                  return [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!];
-                };
-                m.facets("ribShade", [...bar(a + 0.05, 1.2, mid, 3.4), ...bar(mid, 3.4, b - 0.05, 1.2)], [0, 0, s]);
-              }
-            });
-            m.scope("handle", () => c.sideBox("handle", s, x1 - 0.35, x1 - 0.25, 2.0, 2.3, 1.53, 1.545));
-          }),
-        );
-        m.scope("running number", () => c.letters(s, 1.481, s > 0 ? 1.0 : 15.8, numberLines(FREIGHT_NUMBERS.hadgs.number, "ČD", 2.0, 0.08)));
-      });
-    // the end walls' X braces (native x_both)
-    for (const e of [-1, 1])
-      m.scope(`${endName(e)} braces`, () => {
-        const x = e < 0 ? 0.3 - 0.02 : 16.5 + 0.02;
-        const bar = (za: number, ya: number, zb: number, yb: number): Vec3[] => {
-          const [dz, dy] = [zb - za, yb - ya];
-          const l = Math.hypot(dz, dy);
-          const [nz, ny] = [(-dy / l) * 0.05, (dz / l) * 0.05];
-          const q: Vec3[] = [[c.X(x), ya + ny, za + nz], [c.X(x), ya - ny, za - nz], [c.X(x), yb - ny, zb - nz], [c.X(x), yb + ny, zb + nz]];
-          return [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!];
-        };
-        m.facets("ribShade", [...bar(-1.3, 3.5, 0, 1.2), ...bar(0, 1.2, 1.3, 3.5)], [e, 0, 0]);
-        for (const z of [-0.85, 0.85]) c.box("rib", e < 0 ? 0.24 : 16.505, e < 0 ? 0.295 : 16.56, 1.0, 3.7, z - 0.05, z + 0.05);
-      });
-  });
-  m.scope("underframe", () => {
-    m.scope("frame", () => c.box("frame", 0.35, 16.45, 0.65, 1.0, -1.35, 1.35));
-    m.scope("brake gear", () => {
-      c.box("frame", 8.0, 8.8, 0.5, 0.65, -0.9, 0.9);
-      c.box("frame", 10.5, 11.2, 0.5, 0.65, -0.9, 0.9);
-      // the red handbrake wheel at the -x end of the +z side (native columns 63..67)
-      const wheel = ngon(12, 0.18, 0, c.X(6.6), 0.78);
-      m.sweep("wheelRed", "z", wheel, 1.505, wheel, 1.54);
-    });
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.2, 0.3, 0.8, 1.1, 1.45, "frame") : c.drawGear(1, 16.8, 16.6, 16.5, 0.8, 1.1, 1.45, "frame")));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.9, 1.8));
-    m.scope("bogie 2", () => c.freightBogie(13.8, 1.8));
-  });
-  return m;
-}
-
-/** The Hadgs from afar (lodSteam.ts): the body on its underframe, the roof colour above the shoulder, bogies and beams. */
-export function hadgsHopperWagonLod(): MeshBuilder {
-  const C = 8.4;
-  const hw: Array<readonly [number, number]> = [[0.65, 1.45], [3.7, 1.45], [3.9, 1.27], [4.2, 0.7], [4.3, 0.2]];
-  return freightWagonLod({
-    palette: { ...WAGON_PALETTE, ...HADGS_PALETTE },
-    shells: [wagonBox(C, 0.3, 16.5, hw, [[0.65, 0.8, "frame"], [0.8, 3.9, "body"], [3.9, 4.3, "roof"]], { roof: "roof" })],
-    parts: [
-      // the door rails, darker, framing the two sliding doors
-      platesPart(C, "ribShade", [[3.0, 3.6], [13.8, 3.6], [13.8, 3.7], [3.0, 3.7]], 1.5, 30),
-      wagonBogies(C, [[2.9, 1.8], [13.8, 1.8]], 0.65),
-      drawGearLod(C, [[0.2, 0.3], [16.5, 16.6]], 0.8, 1.1, 1.45, "frame"),
     ],
   });
 }
