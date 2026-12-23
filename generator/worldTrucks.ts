@@ -11,6 +11,8 @@ import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, t
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
 import { dailyShell } from "./ivecoDaily.ts";
+import { mackGraniteCab } from "./mackGranite.ts";
+import { mackGraniteBin, mackGraniteUnderframe, mackGraniteWheel, rollGranite } from "./mackGraniteBody.ts";
 import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
 import { kenworthC500Cab } from "./kenworthC500.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
@@ -731,20 +733,26 @@ export function mackAnthemSpec(p?: ParamValues): TruckSpec {
 export function mackAnthem(p?: ParamValues): MeshBuilder { return buildTruck(mackAnthemSpec(p)); }
 export function mackAnthemLod(p?: ParamValues): MeshBuilder { return lodOf(mackAnthemSpec(p)); }
 
+/** The Mack Granite GU813 6x4 dump truck, measured on its photographs (mackGranite.ts the cab, mackGraniteBody.ts the rest). */
 export function mackGraniteDumpSpec(): TruckSpec {
-  // measured on assets/mack-granite-dump (the side photograph at about 170 px/m): the set-forward
-  // front axle 1.05 m behind the bumper, the cowl 2.11 m and the cab's back 3.45 m back, the tandem
-  // 5.80 and 7.13 m back (5.46 m wheelbase), the dump body from 3.71 to 7.93 m, its rim 2.53 m and
-  // its cab protector 3.27 m above the road (truckGranite.ts draws the cab and the body)
   const cab = usHood("square", {
-    sleeperLen: 0, length: 1.34, width: 2.44, hood: { length: 1.81, top: 2.22, hw: 1.13 }, top: 2.93, floor: 1.34, screen: [2.25, 2.8], rake: 0.17, corner: 0.1,
-    grille: "chrome", lamps: "rect", mirrors: "post", stacks: false, granite: true,
+    sleeperLen: 0, length: 1.22, width: 2.2, hood: { length: 1.9, top: 2.2, hw: 1.16 }, top: 2.965, floor: 1.28, screen: [2.12, 2.75], rake: 0.17, corner: 0.1,
+    grille: "chrome", lamps: "rect", mirrors: "post", stacks: false,
   });
-  const ch = frame(7.95, 0.53, [steer(1.05), drive(5.8), drive(7.13)], { frame: 1.12, tanks: "none", track: 1.25, noRearBlades: true });
-  const bin = body("tipper", 3.71, 7.93, 1.37, 2.53, { load: "gravel", hw: 1.22, usDumpBin: { shieldTop: 3.27, shieldReach: 0.62, tarp: true } });
-  return rigid(cab, ch, bin, { cab: "#ecece8", cab2: "#2b2d31", body: "#1f2124", body2: "#2c2f33", rim: "#e2e0d6", load: "#9b8f7d" });
+  const ch = frame(7.9, 0.53, [steer(1.38), drive(5.87), drive(7.25)], { frame: 1.12, tanks: "none", track: 1.2, noRearBlades: true, ownTail: true });
+  const base = rigid(cab, ch, body("tipper", 3.8, 8.42, 1.33, 2.46, { load: "gravel", hw: 1.22 }),
+    { cab: "#ecece8", cab2: "#2b2d31", body: "#1f2124", body2: "#35393e", bumper: "#898c8f", rim: "#e2e0d6", art: "#2f6fc0", art2: "#8791a1", load: "#9b8f7d" });
+  return {
+    ...base,
+    ownCab: mackGraniteCab,
+    ownBody: (k, b, p) => {
+      mackGraniteBin(k, b, p);
+      mackGraniteUnderframe(k, base, p);
+    },
+    ownWheel: mackGraniteWheel,
+  };
 }
-export function mackGraniteDump(): MeshBuilder { return buildTruck(mackGraniteDumpSpec()); }
+export function mackGraniteDump(): MeshBuilder { return rollGranite(buildTruck(mackGraniteDumpSpec()), 0.53); }
 export function mackGraniteDumpLod(): MeshBuilder { return lodOf(mackGraniteDumpSpec()); }
 
 export const TRANSTAR_PARAMS = bodyParam(DRY_VAN, TANK);

@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/mackGranite.ts`, `generator/mackGraniteBody.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [world-trucks-detail.md](world-trucks-detail.md), [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -79,7 +79,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-freightliner-cascadia` | Freightliner Cascadia | hood/sloped, 6x4, semi | body: dryVan, reefer | 22.38 x 3.16 x 4.10 | 2007 / 20 GOOD | 3,432 |
 | `veh-mack-b61` | Mack B-61 | bonnet/round, 6x4, semi | body: box, tank | 15.37 x 2.84 x 3.80 | 1953 / 15 GOOD | 3,448 |
 | `veh-mack-anthem` | Mack Anthem | hood/aero, 6x4, semi | body: dryVan, tank | 22.23 x 3.16 x 4.10 | 2018 / 20 GOOD | 3,444 |
-| `veh-mack-granite-dump` | Mack Granite Dump Truck | hood/square (granite), 6x4 | - | 8.17 x 3.04 x 3.53 | 2002 / 14 COAL | 3,604 |
+| `veh-mack-granite-dump` | Mack Granite Dump Truck | hood (own cab), 6x4 | - | 8.44 x 2.96 x 3.29 | 2002 / 14 COAL | 9,962 |
 | `veh-international-transtar` | International Transtar Cabover | cabover, 6x4, semi | body: dryVan, tank | 16.86 x 3.16 x 4.10 | 1968 / 20 GOOD | 3,172 |
 | `veh-international-acco` | International ACCO | cabover, 6x4 | body: dropside, tipper | 7.60 x 2.89 x 2.89 | 1965 / 10 GOOD | 2,164 |
 | `veh-western-star-4900` | Western Star 4900 | own cab (photoDraw), 6x4, semi | body: dryVan, flatbed | 22.10 x 3.05 x 4.10 | 1990 / 20 GOOD | 4,260 |
@@ -162,8 +162,6 @@ aero), `oldBonnet`, `squareBonnet`; `euSemi`, `usSemi`, `drawbar`; `tractor`, `r
   and lamps on it, fenders arched over the wheels, the bumper; the cab box behind, a US
   sleeper (raised and faired in when taller), chrome stacks and air cleaners. A `bonnet`
   (historic) has round fenders with the lamps on them and running boards.
-- **granite** (`CabSpec.granite`, `truckGranite.ts` `graniteCab`): the Mack Granite's own
-  hood cab, drawn instead of the kit's ([world-trucks-detail.md](world-trucks-detail.md), "The Mack Granite").
 - **van**: bonnet, windscreen and box in one shell, cut round both axles' arches. A van may
   draw its own shell instead (see "A design's own drawing" below): `dailyShell` (the Iveco
   Daily's, which draws its tail too, so the chassis adds no van tail), `transitShell` (the
@@ -239,7 +237,7 @@ axles, so the rig's Ackermann angles turn the second axle less.
 `box`, `curtain`, `reefer` (unit on the front wall), `container`, `tank` (round or
 elliptical, bands, walkway, manholes, saddles), `tipper` (bin, headboard, ribs, ram; with
 `load: gravel` a coal, an iron ore, a grain, a stone and a sand heap, each a hidden load part on the bin's floor,
-[loads.md](loads.md)), a `tipper` with `usDumpBin` is the US dump body (`truckGranite.ts` `usDumpBin`: [world-trucks-detail.md](world-trucks-detail.md), "The Mack Granite"), `dump` (a mining body with its canopy), `flatbed` (with no `load`, bundles of
+[loads.md](loads.md)), `dump` (a mining body with its canopy), `flatbed` (with no `load`, bundles of
 lumber and pallets of cement, each a hidden stepped load part on the deck: a bundle or a pallet a step,
 the bottom layer first), `dropside`, `canvas` (dropside and
 tilt), `logs` (the logs a hidden `wood` load part on the bunks, stepped a log or two at a time, the bottom row first), `mixer` (the tilted drum, its stripe, water tank, hopper and chute), `refuse`
@@ -259,15 +257,13 @@ builds as before. Each hook is one design's, with that design's meaning:
 
 - **Whole cab or body** - `TruckSpec.ownCab(k, cab, place)` replaces the kit's cab of
   `cab.kind` (returning the same `CabResult`) and `TruckSpec.ownBody(k, body, place)` the truck
-  body of `body.kind`, whose kind still names the cargo (`OwnBodyPlace`; the Volvo FMX Tipper).
+  body of `body.kind`, whose kind still names the cargo (`OwnBodyPlace`; the Volvo FMX Tipper, the Mack Granite).
   `TruckSpec.photoDraw.cab(k, cab, place)` likewise replaces the cab, and
   `photoDraw.trailer(k, trailer, { ox, rear, frameTop, pivot })` adds to each trailer's part
   after the kit has drawn it (`PhotoTrailerPlace`); the cab spec still states the cab's sizes
   (hood, cab and sleeper lengths), which the layout uses to place the fifth wheel (the Western
-  Star 4900). `CabSpec.granite` draws the Mack Granite's hood cab (`truckGranite.ts`
-  `graniteCab`) in place of the kit's hood cab, `BodySpec.usDumpBin` its US dump body in place
-  of the kit's tipper bin, and `ChassisSpec.noRearBlades` leaves out the flat mudguard blades
-  over the rear axles (the Mack Granite, below). `CabSpec.cabDrawer(k, cab, place)` is a
+  Star 4900). `ChassisSpec.noRearBlades` leaves out the flat mudguard blades over the rear axles and
+  `ChassisSpec.ownTail` the kit's lamps, plate and underrun bar at the tail (the Mack Granite). `CabSpec.cabDrawer(k, cab, place)` is a
   design's own cab drawer, used in the truck's part instead of the kind's (returning the same
   `CabResult`), and `TrailerSpec.trailerExtras(k, trailer, { ox, rear, frameTop })` adds a
   design's own trailer detail, drawn last in the trailer's part (the Peterbilt 379; the Kenworth
