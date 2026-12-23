@@ -119,6 +119,8 @@ export interface SeriesCabFace {
   layers?: readonly NoseLayer[];
   /** Further fittings standing on the skin, drawn last with the nose's own tools (`plate`, `decal`, `lamp`, `frameAt`). */
   fittings?: (m: MeshBuilder, n: CabNose) => void;
+  /** A head of the vehicle's own drawn in place of the grid and all that stands on it (end e, its tip at model x e * xTip); the distant model still takes the face's slices (the ICM's hood over the gangway). */
+  own?: (m: MeshBuilder, e: number, xTip: number) => void;
 }
 
 /** The body's half widths by height ([y, half width], ascending, crown last), from its own section at d. */
@@ -306,6 +308,7 @@ function drawCachedSkin(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: numbe
 
 /** Draws a cab face on end e (+1 the +X end), its tip at model x e * xTip, joined to the body's section `half`. */
 export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: number, half: Pt[], p: FacePaint): void {
+  if (f.own) { f.own(m, e, xTip); return; }
   const n = new CabNose(m, {
     ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
     base: p.face.length ? p.face[0]![2] : p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), ...(f.rowCrossings ? { rowCrossings: true } : {}), capTop: p.roof, capBottom: p.skirt,

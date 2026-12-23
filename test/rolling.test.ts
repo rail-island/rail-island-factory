@@ -48,6 +48,16 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-reefer-semi-truck", d: 1,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right", "wheel-rear-3-left", "wheel-rear-3-right", "wheel-rear-4-left", "wheel-rear-4-right"],
   },
+  // the Mack Granite dump truck (mackGraniteBody.ts)
+  {
+    id: "proc-vehicle-mack-granite-dump", d: 1.06,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
+  },
+  // the American truck (americanTruck.ts): the same wheels
+  {
+    id: "proc-vehicle-american-truck", d: 1.04,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right", "wheel-rear-3-left", "wheel-rear-3-right", "wheel-rear-4-left", "wheel-rear-4-right"],
+  },
   // the Volvo FH16 (volvoFh16.ts): its tractor's wheels
   {
     id: "proc-vehicle-volvo-fh16", d: 1.1,
@@ -201,7 +211,7 @@ describe("rolling wheels", () => {
   });
 
   it("leave a plain wheel static: vehicles whose wheels are rings about the axle get no rolling clip", () => {
-    for (const id of ["proc-vehicle-cd-163", "proc-vehicle-cd-130", "proc-vehicle-cd-y-coach", "proc-vehicle-mb-o405", "proc-vehicle-american-truck", "proc-vehicle-boeing-737"]) {
+    for (const id of ["proc-vehicle-cd-163", "proc-vehicle-cd-130", "proc-vehicle-cd-y-coach", "proc-vehicle-mb-o405", "proc-vehicle-boeing-737"]) {
       const names = DESIGNS.get(id)!.build().animations().map((a) => a.name);
       expect(names, id).not.toContain(ROLLING_CLIP);
     }

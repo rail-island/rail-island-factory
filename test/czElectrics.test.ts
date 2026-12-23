@@ -118,7 +118,7 @@ describe("Czech electric locomotives from vlakosimdb", () => {
 
   it("carries valid running numbers", () => {
     for (const l of [...Object.values(CD110_LIVERIES), ...Object.values(CD130_LIVERIES)]) expect(valid(l.number), l.number).toBe(true);
-    expect(CD110_LIVERIES.cd110.number).toBe("110 046-0");
+    expect(CD110_LIVERIES.cd110.number).toBe("110 038-7");
     expect(CD130_LIVERIES.cd130.number).toBe("130 036-7");
     expect(CD130_LIVERIES.cd123No019.number).toBe("123 019-2");
     expect(CD140_NUMBER).toBe("140 040-7");

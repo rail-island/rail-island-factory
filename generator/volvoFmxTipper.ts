@@ -275,7 +275,7 @@ export function archBand(k: Kit, mat: string, outer: ReadonlyArray<readonly [num
 }
 
 /** Surfaces of revolution about a wheel's axle: `[d, r, mat]` rows, d outwards from the inner face; row i's material fills i-1 to i. */
-function lathe(k: Kit, x: number, y: number, zi: number, face: number, rows: ReadonlyArray<readonly [number, number, string?]>, n: number): void {
+export function lathe(k: Kit, x: number, y: number, zi: number, face: number, rows: ReadonlyArray<readonly [number, number, string?]>, n: number): void {
   const P = ([d, r]: readonly [number, number, string?], a: number): Vec3 => [x + r * Math.cos(a), y + r * Math.sin(a), zi + face * d];
   for (let i = 1; i < rows.length; i++) {
     const [p, q] = [rows[i - 1]!, rows[i]!];

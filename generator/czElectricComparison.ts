@@ -43,11 +43,11 @@ const front = (p: Vec3, rowsPerMetre = 10, top = 6): [number, number] => [10 * (
 
 export const COMPARED: readonly ComparedDesign[] = [
   {
-    id: "proc-vehicle-cd-110", title: "CD 110 046-0", folder: "cd-110", build: () => cd110(),
-    project: (v, p) => (v === "x_front" ? front(p) : [72 - 10 * p[0], 10 * (6 - p[1])]),
+    id: "proc-vehicle-cd-110", title: "CD 110 038-7 against the native 110 046-0", folder: "cd-110", build: () => cd110(),
+    project: (v, p) => (v === "x_front" ? front(p) : [72 + 10 * p[0], 10 * (6 - p[1])]),
     canvas: { x_front: [30, 60], z_right: [144, 60] },
     files: { x_front: "native/cd_110_046/x_both.bmp", z_right: "native/cd_110_046/z_both.bmp" },
-    mapping: "side column px = 72 - 10 x, row = 10 (6 - y); front column = 10 (1.5 - z)",
+    mapping: "side column px = 72 + 10 x (the drawing shows the +Z side from outside, as the photographs), row = 10 (6 - y); front column = 10 (1.5 - z)",
   },
   {
     id: "proc-vehicle-cd-130", title: "CD 130 036-7", folder: "cd-130", build: () => cd130(),

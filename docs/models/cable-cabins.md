@@ -1,7 +1,7 @@
 # Cable car cabins
 
 **Covers** - the procedural cable car cabins (the aerial tramway car, the small gondola and the parametric chairlift chair), the reference GLBs and photos they reproduce, their dimensions, the rope, door-sill and seat datums the webapp hangs them by, the ropes the game draws for them, the chair's parameters, the triangle budget and the deviations from the references.
-**Code** - `generator/cableCabins.ts`, `generator/ulriksbanenCabin.ts`, `test/face-ulriksbanen-cabin.test.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
+**Code** - `generator/cableCabins.ts`, `generator/chairliftChair.ts`, `generator/ulriksbanenCabin.ts`, `test/face-ulriksbanen-cabin.test.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
 **See also** - [world-cabins.md](world-cabins.md) (the ten world cabins on the cabin kit), [vehicles.md](vehicles.md) (the `sweep` primitive, `vehicleParts.ts`), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | `veh-cablecar-cabin` | Aerial Tramway Car | `db/cablecar/glb/cablecar-cabin.glb` | `assets/cablecar-cabin/` | 2.53 * 6.93 * 5.13 m | about 6,400 |
 | `veh-gondola-cabin` | Small Gondola | `db/cablecar/glb/gondola-cabin.glb` | `assets/gondola-cabin/` | 2.08 * 4.89 * 2.11 m | about 3,100 |
-| `veh-chairlift-chair` | Chairlift Chair | none (new design) | `assets/chairlift/` | 2.36-4.48 * 3.80 * 1.23 m (by seats) | 1,390-2,310 |
+| `veh-chairlift-chair` | Chairlift Chair | none (new design) | `assets/chairlift/` | 2.40-4.40 * 3.80 * 0.90 m (by seats; 1.10 with the bubble) | 4,500-7,400 |
 
 Both stand in for the hand-authored GLBs of the same names in the webapp's model
 database (`rail-island-webapp/db/cablecar/`), so they keep those models' axes and
@@ -85,43 +85,29 @@ interior benches and skid bars are left out (the glass is opaque).
 
 ## Chairlift chair
 
-A detachable chair of the kind in the user's photo (`assets/chairlift/`):
-orange tinted weather bubbles over six-seat chairs, a curved hanger, a grip
-running on small rollers. The rope runs along **x** (yaw 0, like the gondola)
-through the grip; the seats line up across it (along **z**) and the riders face
-**-x**, the travel, as the game carries a cabin with its +x along -travel. The
-chair and its hanger are drawn with the riders facing +z (the `CHAIR` datums)
-and turned a quarter by `CHAIR_TURN`; the grip is drawn in the model's frame.
+A detachable chair, redrawn from the photographs in `assets/chairlift/` (measurements in `chairliftChair.ts`). The rope
+runs along **x** (yaw 0) through the grip; the seats line up across it (along **z**) and the riders face **-x**, the travel, as
+the game carries a cabin with its +x along -travel. The chair is drawn with the riders facing +z and turned a quarter by
+`CHAIR_TURN`; the hanger bows out to the riders' left (+z), the side the game turns away from the line's centre.
 Parameters (defaults first), 36 variants:
 
 | parameter | values | what changes |
 |---|---|---|
-| `seats` | `6`, `4`, `8` | the chair's width: 0.53 m a place, 2.12 / 3.18 / 4.24 m of seats; the photo's six-seater is the default |
+| `seats` | `6`, `4`, `8` | the chair's width: 0.50 m a place, 2.0 / 3.0 / 4.0 m of seats; the photo's six-seater is the default |
 | `cover` | `none`, `bubble` | an open chair (the default), or the closed weather bubble of the photo; the frame, safety bar and footrest stay either way |
-| `color` | `orange`, `blue`, `red`, `yellow`, `green`, `grey` | finish only: the bubble and, a shade darker, the cushions |
+| `color` | `orange`, `blue`, `red`, `yellow`, `green`, `grey` | finish only: the bubble and, a shade darker, the cushions and the backrests' wings |
 
-- **Seat** - a dark seat pan between a front and a rear cross tube, a cushion
-  per place, a backrest per place leaning back about 9 degrees on a dark back
-  shell, a short armrest after every second place.
-- **Side frames** - at each end a bent tube from the top beam down past the
-  bubble's pivot hub to the seat and forward into an armrest loop; the steel
-  top beam joins the two over the backrest.
-- **Safety bar and footrest** - the bar lies along the bubble's lower edge
-  (y 0.90, 0.62 m ahead of the seats) on arms from the pivot hubs; links drop from it to the
-  footrest bar (underside at y 0) with a footplate per place.
-- **Bubble** - a 2.5 cm shell on an arc of radius 0.95 m about the pivot axis
-  (y 1.25, 0.30 m behind the seat front datum), from 100 degrees (just behind the top) to -20 degrees (the
-  riders' laps), straight across the seats and closing to the hubs in
-  superelliptic domes 0.42 m long. Opaque tinted colour, as the factory has no
-  transparent materials; it is drawn closed, as in the photo.
-- **Hanger and grip** - a steel tube straight down from the grip, curving back
-  over the riders' heads to the top beam (six straight lengths of a quadratic
-  curve), a number plate, the grip body under the rope, two jaws closing on the
-  game's haul rope and a head plate carrying four rollers above it.
+- **Hanger and carrier** - a box arm from the grip out to 0.55 m and in a flat sweep back to the bolt of a deep, tapered
+  plate carrier with holes, its number and a clamp on rubber at each end; the grip has jaws on the rope, two springs, rollers.
+- **Bail** - one bent tube with round corners, down behind the back and forward under the seat, bolted to a moulded side panel.
+- **Bench** - rolled cushions, shaped backrests with headrests, a pale back panel; the safety bar is down, a footrest a place
+  (their pads on y 0, the ground datum, hang 0.2 m lower than the real ones).
+- **Bubble** - closed: a see-through tinted shell (`seeThrough`, `glass`) from over the heads to the seat's front edge, with a
+  dark rim up to the pivots and ribs. The distant chair's bubble is opaque.
 
 The parts: one mesh, no rig. The LOD keeps the `body` scope (the chair and its
 bubble). The budget is the cabins' 8,000 triangles; the eight-seater with the
-bubble is the largest at about 2,310.
+bubble is the largest at about 7,400.
 
 ## Checking
 

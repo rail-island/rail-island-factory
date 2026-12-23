@@ -130,7 +130,7 @@ combinations hashed before and after):
 - `wheelbase: 0` - a single axle at each truck position (a two-axle railbus, a Talgo car);
 - `traction: "none"` - an unpowered set of coaches (the Talgo III), filed with the coaches.
 - `exhaustAt` - a diesel unit's exhaust stack d behind the body's +X end of every car, over its
-  engine, in place of the car's middle (the Desiro 642's behind the cab's cooler); its smoke is
+  engine, in place of the car's middle (the CD 844's); its smoke is
   emitted where a turned car draws the stack (`MeshCore.toModel`). Unset, the stack and its smoke
   stay as before.
 - `windscreenMask` - a black band (`cabMask`) round a nose's windscreen, under its rubber,
@@ -212,6 +212,8 @@ combinations hashed before and after):
   plain slices): the N700S's canopy, valleys and wing crests, the E6's canopy cab; a livery sweep's `face` paints it on the face's
   front and corners too, not only its cab sides (the N700S's black canopy for JR Kyushu);
   `pantographCover` - a streamlined cover round the pantograph's base, the arm standing on its top;
+  a cab face's `own` draws the whole head in the series' own module instead; the profile, plan and bands then
+  shape only the distant model (the ICM Koploper's `nlIcmFace.ts`);
 - `jacobsInset` - the set rides on Jacobs bogies: in the train one bogie under each joint carries both
   cars (its rig support names both sections) and the cars' skirts are cut open at their inner
   ends; a lone car stands on its own bogie `jacobsInset` inside each inner end (the Giruno; the
@@ -290,7 +292,7 @@ combinations hashed before and after):
   Iryo); `roofWells.endCarOnly` - the well on the end car only (the Z 20500's pantograph end);
   `leafEdgeStripe` - paint down each door leaf's meeting edge (the MI 09's jade); `lodRoof.centreZ` - the
   distant model's roof block off the centre line (the X 3800's turret); `endSection` - the end car's own
-  crown and shoulder tables (the Regio 2N's single-deck end car with its tall cab); `railcarUnderside` - a
+  crown and shoulder tables (no design uses it now: the Regio 2N's kinds of car are series of their own); `railcarUnderside` - a
   single railcar's belly and skirt lines by d, low under its cabs and between its bogies, high over them
   (the X 73500).
 - `noGangways` (off by default): no gangways between the cars - no bellows at the joints and no
@@ -474,7 +476,7 @@ No design uses them at present (the ICE 2's driving trailer did until it got its
 `drawSeriesCar`, `seriesCarPalette`, `seriesCarLod` and `drawSeriesJointBogie` do the same for any
 car of a series - an end or intermediate car, leading or rear, with its trucks and inner walls as the
 caller asks - and for a Jacobs bogie under a joint: the Regio 2N (`frRegio2n.ts`, [france-trains.md](france-trains.md))
-draws its four kinds of car from two series and hinges them on shared bogies itself.
+draws its four kinds of car, each a series of its own, and hinges them on shared bogies itself.
 
 ## Deviations
 

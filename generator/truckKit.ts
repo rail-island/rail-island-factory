@@ -116,8 +116,6 @@ export interface CabSpec {
    * of its grille, head lamps, bumper, sun visor and mirrors (the Volvo FH16's face).
    */
   ownFace?: (k: Kit, at: OwnFaceAt) => void;
-  /** The Mack Granite's own hood, face, flares, day cab and under-cab fittings (truckGranite.ts graniteCab) instead of the kit's hood cab. */
-  granite?: boolean;
   /**
    * A cab-over whose face the design draws itself (a maker's grille, lamps and
    * bumper): the kit then draws no grille, head lamps, bumper or sun visor and
@@ -213,6 +211,8 @@ export interface ChassisSpec {
   wheels?: "disc" | "spoke" | "lite";
   /** No flat mudguard blades over the rear axles (a US dump truck's bare tandem; its mud flaps hang behind). */
   noRearBlades?: boolean;
+  /** The design's own body or fittings draw the tail (lamps, plate): the kit then draws no underrun bar there (the Mack Granite). */
+  ownTail?: boolean;
 }
 
 export type BodyKind =
@@ -237,11 +237,6 @@ export interface BodySpec {
   load?: "cars" | "machine" | "gravel" | "flat" | "none";
   /** A tank's cross-section: round, or elliptical (wider than tall). */
   round?: boolean;
-  /**
-   * A tipper drawn as a US dump body (truckGranite.ts usDumpBin): a smooth bin with a rounded lower
-   * edge, the cab protector's top and how far it reaches forward of the headboard, tarp arms and roll.
-   */
-  usDumpBin?: { shieldTop: number; shieldReach: number; tarp?: boolean };
   /**
    * A design's own body drawing in place of the kit's body of `kind` (the Kenworth W900's
    * US dry van and petroleum tank, kenworthW900.ts); `kind` still says what it is to the
