@@ -29,8 +29,8 @@ describe.each(["green", "red"])("SBB Re 6/6, %s", (livery) => {
   });
 
   it("stands on three equal two-axle bogies, 19.31 m over the buffers", () => {
-    const m = sbbRe620({ livery }), all = box(/./);
-    expect(all.max[0]! - all.min[0]!).toBeCloseTo(19.31, 2);
+    const m = sbbRe620({ livery }), xs = tris.flatMap((t) => t.p.map((q) => q[0]!));
+    expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(19.31, 2);
     expect(m.triangleCount()).toBeLessThanOrEqual(16_000);
     for (const [name, x] of [["front", PIVOT], ["middle", 0], ["rear", -PIVOT]] as const) {
       const b = box(new RegExp(`^bogies/${name}-bogie`));
@@ -87,7 +87,7 @@ describe("a lamp that shines white or red through one lens", () => {
   it("has a tail lamp at both ends that looks like the white lens at rest", () => {
     for (const m of [sbbRe420({ livery: "green" }), sbbRe620({ livery: "green" }), sbbRe620({ livery: "red" })]) {
       expect(m.lamps()?.materials.lampTail?.role).toBe("tail");
-      expect(m.palette.lampTail!.color).toBe(m.palette.lampHead!.color);
+      expect(m.materials().lampTail!.color).toBe(m.materials().lampHead!.color);
       const lens = leaves(m.sourceTree("x", "x").root).filter((n) => /tail-lamp/.test(n.id));
       expect(lens.some((n) => n.min![0]! > 5) && lens.some((n) => n.max![0]! < -5)).toBe(true);
     }

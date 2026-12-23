@@ -39,7 +39,7 @@ const LIVERIES: Record<string, Livery> = {
     title: "SBB green", number: "11646", town: "BUSSIGNY", arms: "bussigny", lamps: "round",
     palette: {
       paint: c("#263a33", 0.45), paintDark: c("#141f1c", 0.7), sill: c("#45433f", 0.7), roof: c("#7d7a74", 0.7), rib: c("#5b5a58", 0.7), ribGap: c("#343434", 0.85),
-      trim: { color: "#c3c2ba", metallic: 0.3, roughness: 0.4 }, cornerRim: c("#1b2421", 0.8), windowRim: c("#8d918c", 0.6), rail: { color: "#cfd0cc", metallic: 0.35, roughness: 0.35 }, clamp: c("#6d6b66", 0.7), roofBox: c("#5e6062", 0.7), hoodPanel: c("#3a3c3f", 0.7),
+      trim: { color: "#c3c2ba", metallic: 0.3, roughness: 0.4 }, cornerRim: c("#1b2421", 0.8), sideRim: c("#8d918c", 0.6), rail: { color: "#cfd0cc", metallic: 0.35, roughness: 0.35 }, clamp: c("#6d6b66", 0.7), roofBox: c("#5e6062", 0.7), hoodPanel: c("#3a3c3f", 0.7),
       armsTop: c("#efeee6", 0.5), armsFoot: c("#c3202b", 0.5), charge: c("#77797f", 0.5),
     },
   },
@@ -47,7 +47,7 @@ const LIVERIES: Record<string, Livery> = {
     title: "SBB red", number: "11611", town: "RUTI ZH", arms: "rueti", lamps: "wide",
     palette: {
       paint: c("#d2262b", 0.45), paintDark: c("#7c1519", 0.7), sill: c("#6a6358", 0.7), roof: c("#8a8376", 0.75), rib: c("#4b3f3b", 0.75), ribGap: c("#2c2422", 0.85),
-      trim: { color: "#c9c9c4", metallic: 0.3, roughness: 0.4 }, cornerRim: { color: "#c9c9c4", metallic: 0.3, roughness: 0.4 }, windowRim: c("#a39a8f", 0.6), rail: { color: "#c9c9c4", metallic: 0.3, roughness: 0.4 }, clamp: c("#6d645c", 0.7), roofBox: c("#55504b", 0.75), hoodPanel: c("#332f2d", 0.75),
+      trim: { color: "#c9c9c4", metallic: 0.3, roughness: 0.4 }, cornerRim: { color: "#c9c9c4", metallic: 0.3, roughness: 0.4 }, sideRim: c("#a39a8f", 0.6), rail: { color: "#c9c9c4", metallic: 0.3, roughness: 0.4 }, clamp: c("#6d645c", 0.7), roofBox: c("#55504b", 0.75), hoodPanel: c("#332f2d", 0.75),
       armsTop: c("#e8c348", 0.5), armsFoot: c("#e8c348", 0.5), charge: c("#5b2a1b", 0.5),
       // brake dust on everything below
       bogie: c("#443e37", 0.8), bogieLight: c("#625a4e", 0.8), spring: c("#5a5248", 0.8), sillDark: c("#2b2824", 0.85),
@@ -138,7 +138,7 @@ function arms(m: MeshBuilder, s: number, l: Livery): void {
     surfaceDecal(m, "trim", at, n, polys, 0.012);
   });
   m.scope("number", () => sbbSideNumber(m, s, l.number, 0, 1.912));
-  m.scope("class plate", () => { surfacePanel(m, "windowRim", at, n, rect(-0.11, 1.62, 0.11, 1.72), -0.004, 0.008); surfaceDecal(m, "paint", at, n, [rect(-0.1, 1.63, 0.1, 1.71)], 0.012); });
+  m.scope("class plate", () => { surfacePanel(m, "sideRim", at, n, rect(-0.11, 1.62, 0.11, 1.72), -0.004, 0.008); surfaceDecal(m, "paint", at, n, [rect(-0.1, 1.63, 0.1, 1.71)], 0.012); });
 }
 
 /** The cooling unit's hinged cover behind the cab window: a plain plate with a dark joint, bolts along one edge and a yellow label. */
@@ -151,7 +151,7 @@ function coolingCover(m: MeshBuilder, s: number): void {
 
 function bodySide(m: MeshBuilder, s: number, l: Livery): void {
   const at = onWall(s), n: Vec3 = [0, 0, s];
-  m.scope("machine room", () => WINDOWS.x.forEach((x, i) => m.scope(`window ${i + 1}`, () => sbbWindow(m, s, x, WINDOWS.y, "windowRim"))));
+  m.scope("machine room", () => WINDOWS.x.forEach((x, i) => m.scope(`window ${i + 1}`, () => sbbWindow(m, s, x, WINDOWS.y, "sideRim"))));
   m.scope("cab door", () => { sbbCabDoor(m, s, TIP); m.scope("belt joint", () => surfaceDecal(m, "paintDark", at, n, [rect(7.12, 2.3, 7.67, 2.32)], 0.004)); });
   m.scope("cab", () => sbbCabWindow(m, s, TIP, false));
   m.scope("cooling cover", () => coolingCover(m, s));
@@ -165,7 +165,7 @@ function bodySide(m: MeshBuilder, s: number, l: Livery): void {
   m.scope("mirrors", () => {
     for (const e of [-1, 1]) {
       const u = e * (TIP - 0.89);
-      surfacePanel(m, "paint", at, n, rect(u - 0.03, 3.13, u + 0.03, 3.5), 0.02, 0.06);
+      block(m, "paint", u - 0.03, u + 0.03, 3.13, 3.5, ...side(s, 1.49, 1.545));
       m.rod("paint", at(u, 2.46, 0.04), at(u, 3.14, 0.04), 0.014, 4, false);
       for (const y of [2.5, 3.44]) m.rod("paint", at(u, y, -0.01), at(u, y, 0.04), 0.014, 4, false);
       for (const y of [2.634, 3.08]) m.rod("paint", at(u - e * 0.05, y, 0.03), at(u - e * 0.26, y, 0.03), 0.013, 3);

@@ -149,7 +149,7 @@ function fittings(m: MeshBuilder, n: CabNose, f: SbbFace, e: number): void {
   if (f.handrail)
     m.scope("handrail", () => {
       const run: Pt[] = [[-0.67, 2.16], [-1.0, 1.86], [-1.17, 1.7], [-1.18, 1.44]];
-      for (let i = 1; i < run.length; i++) bar("paint", run[i - 1]!, run[i]!, 0.016, 0.06);
+      for (let i = 1; i < run.length; i++) bar(f.lean ? "paintDark" : "paint", run[i - 1]!, run[i]!, 0.016, 0.06);
       for (const p of [run[0]!, run[3]!]) bar("paint", p, [p[0], p[1] - 0.005], 0.015, 0.065, -0.02);
       n.plate("chrome", 0, 3.03, box(0.09, 0.075), 0.07, 0.1);
     });
