@@ -1,333 +1,167 @@
-// The Class 390 Pendolino (Alstom, built 2001-2012 with Fiat's tilting technology) on the series kit
-// (shinkansen.ts): the narrow tilting body, tucked in under the waist and drawn in strongly above the
-// windows to the narrow roof; the rounded nose with its broad U-shaped plan, the black mask round the
-// raked windscreen with its two grilles, the teardrop lamp clusters at its corners and the coupler cover
-// under it; the cab door with its tall window behind the nose; small windows with rounded corners, a
-// door at each end of every car; the Virgin (2002) and Avanti West Coast (2019) liveries after the
-// photographs. Registered in ukUnits.ts. See docs/models/uk-trains.md and assets/br-class-390/SOURCES.md.
+// The Class 390 Pendolino (Alstom, built 2001-2012 with Fiat's tilting technology) on the series kit's
+// cars (shinkansen.ts): the nose of brClass390Nose.ts, the skirts, livery fields, roof and bogies of
+// brClass390Car.ts, the Virgin (2002) and Avanti West Coast (2019) paint here. The body is drawn to
+// the photographs' height, 3.87 m over the rail (eight cameras fitted together; the published 3.56 m is
+// lower than any of them shows). Registered in ukUnits.ts. See docs/models/uk-trains.md, "The Class 390
+// Pendolino", and assets/br-class-390/SOURCES.md.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
-import type { ShinkansenLivery, ShinkansenSeries } from "./shinkansen.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
+import type { SeriesLayout, ShinkansenLivery, ShinkansenSeries } from "./shinkansen.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import { sideDecal, surfacePoint, type SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
+import { BODY, CANT, drawClass390Nose, HEM, JOIN, markAt, NOSE_BOGIE, strokes, word, type NosePaint } from "./brClass390Nose.ts";
+import { BOGIE, carFittings, CROWN, DOOR_Y, drawBogie, END_DOORS, END_WINDOWS, MID_DOORS, MID_WINDOWS, pantographGear, REAR_WINDOWS, WINDOW_Y } from "./brClass390Car.ts";
 
-/** Where the cab face meets the body, behind the tip; the crown still rises behind it (`endCrown`). */
-const DJOIN = 4.5;
-/** The body's skirt top (the side's paint stops there, the grey valance under it) and shoulder. */
-const A = 1.0;
-const S = 3.12;
-/** The belly: the side leans in from here to the shoulder (below it the kit's side panels would stand off the tuck). */
-const Y = 1.25;
-/** The passenger windows' sill and head (Rugeley photograph, 66.6 px/m: 1.96 - 2.58 m over the rail). */
-const WINDOWS: readonly [number, number] = [1.92, 2.6];
-/** Avanti's cantrail line (on every car) and its dark window band. */
-const LINE: readonly [number, number] = [3.0, 3.04];
-const BAND: readonly [number, number] = [1.86, 2.66];
-
-const mirror = (pts: readonly Pt[]): Pt[] => pts.map(([l, y]): Pt => [-l, y]).reverse();
+const { W, Y, S, C, lean, B, A } = BODY;
+const VIRGIN_NUMBER = "390 013", AVANTI_NUMBER = "390 136";
 
 // ---------------------------------------------------------------------------
-// The cab face (head-on at Milton Keynes, 167 px/m at the lamps; side-on at Abington and Rugeley)
+// the nose's paint
 
-/** The black mask's foot (right half, from the centre): the smile's top over the coupler cover, rising over the lamps to the corners. */
-const MASK_FOOT: Pt[] = [[0, 1.36], [0.3, 1.38], [0.48, 1.43], [0.6, 1.52], [0.7, 1.66], [0.8, 1.82], [0.9, 1.97], [1.0, 2.1]];
-/** The mask's head over the windscreen (right half, from its side to the centre). */
-const HEAD: Pt[] = [[0.92, 2.96], [0.78, 3.08], [0.45, 3.14], [0, 3.16]];
-
-/** The yellow smile under the mask (Virgin): between its lower edge (right half, from the centre to lat 1.0) and the mask's foot. */
-const smile = (lower: readonly Pt[]): Pt[] => [...mirror(lower), ...lower.slice(1), ...[...mirror(MASK_FOOT), ...MASK_FOOT.slice(1)].reverse()];
-/** The mask's lower part over the smile, up to where the mask's paint round the windscreen takes over. */
-const MASK: Pt[] = [...mirror(MASK_FOOT), ...MASK_FOOT.slice(1), [1.0, 2.16], [-1.0, 2.16]];
-/** The thin line over the mask's head (Virgin's orange-red, Avanti's orange), as quads along the arc. */
-const HEAD_ARC: Pt[] = [...HEAD, ...mirror(HEAD).slice(1)];
-const TOP_LINE: Pt[][] = HEAD_ARC.slice(1).map((p, i): Pt[] => { const q = HEAD_ARC[i]!; return [q, p, [p[0], p[1] + 0.03], [q[0], q[1] + 0.03]]; });
-
-/** A lamp cluster (viewer's right): a teardrop of dark glass, its point toward the centre and down. */
-const LAMP: Pt[] = [[0.55, 1.45], [0.62, 1.39], [0.8, 1.37], [0.95, 1.42], [1.04, 1.55], [1.05, 1.68], [0.98, 1.8], [0.88, 1.84], [0.75, 1.78], [0.62, 1.62]];
-/** A rectangle [lat0, lat1] x [y0, y1]. */
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-
-/** The coupler cover's seams (its top is the mask's foot) and the coupler's slot; the lamp clusters, the grilles and the line over the mask. */
-const DECALS: Array<{ mat: string; pts: Pt[]; fine?: number }> = [
-  { mat: "rubber", pts: box(0.68, 0.7, 0.66, 1.36), fine: 1 }, { mat: "rubber", pts: box(-0.7, -0.68, 0.66, 1.36), fine: 1 },
-  { mat: "rubber", pts: box(-0.6, 0.6, 0.6, 0.62), fine: 1 },
-  { mat: "rubber", pts: [[0.6, 0.6], [0.7, 0.66], [0.68, 0.67], [0.6, 0.62]], fine: 1 }, { mat: "rubber", pts: [[-0.6, 0.62], [-0.68, 0.67], [-0.7, 0.66], [-0.6, 0.6]], fine: 1 },
-  { mat: "black", pts: box(-0.04, 0.04, 0.68, 0.8), fine: 1 },
-  { mat: "lampGlass", pts: LAMP, fine: 3 }, { mat: "lampGlass", pts: mirror(LAMP), fine: 3 },
-  { mat: "grilleG", pts: box(0.3, 0.54, 1.72, 1.92), fine: 1 }, { mat: "grilleG", pts: box(-0.54, -0.3, 1.72, 1.92), fine: 1 },
-  ...TOP_LINE.map((pts) => ({ mat: "topLine", pts, fine: 2 })),
+/** "Virgin" in its handwriting [u, y], u from the V's left arm (Stoke-on-Trent): the V's tall arm, the letters climbing behind it, the g's long tail. */
+const SCRIPT: ReadonlyArray<readonly [number, readonly Pt[]]> = [
+  [0.075, [[0, 2.42], [0.05, 2.16], [0.18, 1.95], [0.36, 1.82]]], [0.075, [[0.36, 1.82], [0.48, 2.2], [0.55, 2.6], [0.6, 2.99]]],
+  [0.055, [[0.66, 2.24], [0.63, 1.98]]], [0.05, [[0.78, 1.99], [0.85, 2.3]]], [0.05, [[0.82, 2.2], [0.92, 2.34], [1.0, 2.32]]],
+  [0.055, [[1.22, 2.42], [1.08, 2.3], [1.08, 2.12], [1.22, 2.18], [1.3, 2.42]]], [0.055, [[1.3, 2.42], [1.21, 1.95], [1.04, 1.58], [0.9, 1.36]]], [0.05, [[0.9, 1.36], [0.94, 1.66], [1.16, 1.98], [1.4, 2.16]]],
+  [0.055, [[1.44, 2.5], [1.4, 2.2]]], [0.055, [[1.48, 2.63], [1.49, 2.69]]], [0.055, [[1.53, 2.24], [1.59, 2.54]]], [0.05, [[1.56, 2.4], [1.68, 2.58], [1.7, 2.34]]],
 ];
-
-/** The yellow strip's rear edge on the corners above the lamps, [y, d behind the tip], rising to the roof's edge beside the mask. */
-const STRIP_BACK: Pt[] = [[2.13, 1.75], [2.4, 2.25], [2.7, 3.0], [3.0, 3.85], [3.1, 4.6]];
+const VIRGIN_NOSE: NosePaint = {
+  base: "vRed", yellow: "smile", sweep: { pale: "vPale", behind: "vSilver", over: "vRed" },
+  lettering: (p) => {
+    p.sides("vScript", 5.3, 1.72, SCRIPT.flatMap(([w, pts]) => strokes(pts, w * 1.25)));
+    p.sides("lettering", 3.0, 0.42, word(VIRGIN_NUMBER, 0.42, 0.075, 0.014, 0).map(([u, v]): Pt => [u, 1.42 + v]));
+    // the shield on the coupler cover, its white border and the name across it
+    const shield = (k: number): Pt[] => ([[-0.135, 1.435], [0, 1.45], [0.135, 1.435], [0.118, 1.32], [0.07, 1.235], [0, 1.18], [-0.07, 1.235], [-0.118, 1.32]] as Pt[]).map(([z, y]): Pt => [z * k, 1.335 + (y - 1.335) * k]);
+    const fan = (q: readonly Pt[]): Pt[] => q.slice(1, -1).flatMap((_, i): Pt[] => [q[0]!, q[i + 1]!, q[i + 2]!]);
+    p.front("vPale", fan(shield(1)), 0.008);
+    p.front("vRed", fan(shield(0.92)), 0.011);
+    p.front("vPale", [...strokes([[-0.085, 1.37], [-0.05, 1.3], [-0.02, 1.42]], 0.014), ...strokes([[-0.02, 1.33], [0.0, 1.36], [0.02, 1.33], [0.035, 1.37], [0.05, 1.34], [0.08, 1.38]], 0.011)], 0.014);
+  },
+};
+const AVANTI_NOSE: NosePaint = {
+  base: "avTeal", yellow: "front", brow: true,
+  lettering: (p) => {
+    p.sides("avWhite", 4.68, 1.02, word("AVANTI", 1.0, 0.175, 0.045).map(([u, v]): Pt => [u, 1.875 + v]));
+    p.sides("avWhite", 4.68, 1.88, word("WEST COAST", 1.85, 0.175, 0.03).map(([u, v]): Pt => [u, 1.62 + v]));
+    p.sides("avWhite", 2.56, 0.6, word(AVANTI_NUMBER, 0.6, 0.085, 0.016, 0).map(([u, v]): Pt => [u, 1.44 + v]));
+    p.both("avCoral", markAt(6.63, 1.63, 1));
+    // the name and the mark on the mask
+    p.front("avWhite", word("AVANTI", 0.42, 0.07, 0.018, 0.1).map(([u, v]): Pt => [u - 0.33, 1.925 + v]));
+    p.front("avWhite", word("WEST COAST", 0.52, 0.06, 0.01, 0.1).map(([u, v]): Pt => [u - 0.33, 1.835 + v]));
+    p.front("avWhite", strokes([[0.3, 1.99], [0.235, 1.9], [0.335, 1.85], [0.3, 1.99]], 0.014));
+  },
+};
 
 /**
- * The nose (head-on at Milton Keynes, side-on at Abington): the coupler cover's front 0.95 m over the
- * rail at the tip, the face rounding back over the lamps (1.37 - 1.84 m) to the windscreen's foot at
- * 2.13 m, 0.62 m behind the tip; the windscreen raked about 40 degrees to its head at 3.0 m, 1.7 m behind;
- * the dome over it reaching 3.48 m at the join 4.5 m behind the tip, the roof the body's 3.56 m 1.6 m
- * further back. In plan a broad U, as wide at the windscreen as at the lamps (2.3 m against the body's
- * 2.73 m): the face 0.55 - 0.6 m flat across, its corners swept back 1.4 - 1.9 m. The yellow is painted
- * round the corners up to its rear edge (`yellow`, [y, d] from its foot), the black mask over it from the
- * windscreen's foot, back along the cab's sides.
+ * The nose stands where the kit puts a cab face: the face itself is left open (a flat plane at the
+ * join, all of it a hole) and draws the nose as its fitting. The distant model keeps a face of its own.
  */
-function face390(o: { body: string; yellow: readonly Pt[]; smileLower?: readonly Pt[]; lodBands: SeriesCabFace["lodBands"]; extra: SeriesCabFace["decals"] }): SeriesCabFace {
-  const y0 = o.yellow[0]![0];
-  return {
-    dJoin: DJOIN, dSide: 3.9, first: 10.3, roofFrom: 3.1, cols: [4, 3, 1, 1], tolerance: 0.05, wrap: true,
-    profile: [[0.5, 0.42], [0.56, 0.2], [0.65, 0.06], [0.8, 0.01], [0.95, 0], [1.15, 0.02], [1.36, 0.08], [1.6, 0.2], [1.85, 0.38], [2.13, 0.62], [2.4, 0.9], [2.7, 1.25], [3.0, 1.7], [3.15, 2.15], [3.3, 2.85], [3.42, 3.7], [3.48, DJOIN]],
-    corner: [[0.5, 0.8], [0.95, 0.75], [1.36, 0.75], [1.85, 0.75], [2.13, 0.75], [2.4, 0.75], [3.0, 0.75], [3.2, 0.7], [3.35, 0.55], [3.48, 0.35]],
-    cornerDepth: [[0.5, 1.4], [0.95, 1.35], [1.36, 1.4], [1.85, 1.5], [2.13, 1.6], [2.4, 1.7], [3.0, 1.9], [3.2, 1.8], [3.35, 1.3], [3.48, 0.6]],
-    paint: [
-      // the body's colour down to the skirt ahead of the leading bogie (the cab sides' own skirt only behind it)
-      { mat: o.body, front: [[0.52, 0.3], [A, 0.3]], back: [[0.52, 3.6], [A, 4.2]] },
-      // the yellow over the front and round its corners, then the mask carried back beside the windscreen
-      { mat: "smile", front: [[y0, -1], [3.1, -1]], back: [...o.yellow, ...STRIP_BACK] },
-      { mat: "cabMask", front: [[2.13, -1], [3.1, -1]], back: [[2.13, 1.4], [2.4, 1.9], [2.7, 2.6], [3.0, 3.4], [3.1, 4.0]] },
-    ],
-    rows: [0.5, 0.65, 0.8, 0.95, 1.15, 1.36, 1.6, 1.85, 2.13, 2.4, 2.7, 3.0, 3.1, 3.2, 3.3, 3.42, 3.48],
-    bands: (l) => l.front ?? l.bands,
-    lodBands: o.lodBands,
-    fields: [...(o.smileLower ? [{ mat: "smile", pts: smile(o.smileLower) }] : []), { mat: "cabMask", pts: MASK }],
-    panes: [{ lat: [-0.77, 0.77], y: [2.13, 3.0], r: 0.22 }],
-    decals: [...DECALS, ...(o.extra ?? [])],
-    lamps: [[0.83, 1.6, 0.13, "lampHead"], [-0.83, 1.6, 0.13, "lampHead"], [0.65, 1.5, 0.045, "lampRed"], [-0.65, 1.5, 0.045, "lampRed"]],
-    roofLamp: [0, 3.3, 0.07],
-    // two wipers parked along the windscreen's foot
-    wipers: [[[-0.58, 2.2], [0.08, 2.34]], [[0.12, 2.2], [0.72, 2.32]]],
-  };
-}
-
-/** Virgin: the yellow over the lower face from the mask down to 0.7 m (a narrow red band under it), back along the lower nose side, round the lamps and up beside the mask; the red shield on the cover. */
-const VIRGIN_FACE = face390({
-  body: "vRed",
-  yellow: [[0.98, 0.6], [1.2, 1.1], [1.5, 1.3], [1.85, 1.15]],
-  smileLower: [[0, 0.7], [0.4, 0.72], [0.7, 0.8], [0.9, 0.9], [1.0, 0.98]],
-  lodBands: [[0, 0.52, "skirtG"], [0.52, 0.7, "vRed"], [0.7, 1.4, "smile"], [1.4, 3.1, "cabMask"]],
-  extra: [{ mat: "vRed", pts: [[-0.11, 1.31], [-0.11, 1.2], [0, 1.08], [0.11, 1.2], [0.11, 1.31]], fine: 1 }],
-});
-
-/** Avanti: the yellow over the whole lower front down to the bumper, round its corners (the name on the mask is not drawn). */
-const AVANTI_FACE = face390({
-  body: "avTeal",
-  yellow: [[0.52, 0.42], [0.9, 0.45], [1.36, 0.5], [1.6, 0.6], [1.85, 1.0]],
-  lodBands: [[0, 0.52, "skirtG"], [0.52, 1.4, "smile"], [1.4, 3.1, "cabMask"]],
-  extra: [],
+const face = (paint: NosePaint, lodBands: SeriesCabFace["lodBands"]): SeriesCabFace => ({
+  dJoin: JOIN, dSide: JOIN, first: JOIN + 1.6, reach: 0.07, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[B, JOIN], [C, JOIN]], corner: [[B, 0.5], [C, 0.5]], rows: [B, C],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 0.8, y: [2.42, 3.2] },
+  fittings: (m, n) => drawClass390Nose(m, (d) => n.s.e * (n.s.xTip - d), paint),
+  lodBands,
+  // the distant model's nose: the upright cover, the mask's rise, the windscreen, the dome
+  lod: { profile: [[HEM[2]![0], 0.9], [0.62, 0.03], [1.5, 0.06], [2.0, 0.38], [2.37, 0.7], [3.25, 1.88], [3.64, 2.7], [C, JOIN]], corner: [[HEM[2]![0], 0.75], [1.5, 0.85], [2.37, 0.85], [3.25, 0.85], [C, 0.6]], cornerDepth: [[HEM[2]![0], 1.2], [0.62, 1.4], [1.5, 1.5], [2.37, 1.9], [3.25, 2.2], [C, 0.02]], rows: [HEM[2]![0], 0.62, 1.5, 2.37, 3.25, 3.64, C] },
 });
 
 // ---------------------------------------------------------------------------
-// Liveries
+// liveries
 
-/** The cab side: the cab door's tall window (rounded, its head and sill raked) 5.3 - 6.1 m behind the tip, in a rubber frame. */
-const cabWindow = (grow: number): { front: Pt[]; back: Pt[] } => ({
-  front: [[2.3 - grow, 5.5 - grow], [2.45, 5.33 - grow], [2.9, 5.3 - grow], [3.04 + grow, 5.42 - grow]],
-  back: [[2.3 - grow, 5.95 + grow], [2.45, 6.1 + grow], [2.9, 6.12 + grow], [3.04 + grow, 6.02 + grow]],
-});
-const CAB_GLASS = [{ mat: "rubber", ...cabWindow(0.035) }, { mat: "cabGlass", ...cabWindow(0) }];
-/** The cab door's seams round the window. */
-const CAB_DOOR = [
-  { mat: "rubber", front: [[1.15, 5.08], [3.05, 5.08]] as Pt[], back: [[1.15, 5.1], [3.05, 5.1]] as Pt[] },
-  { mat: "rubber", front: [[1.15, 6.33], [3.05, 6.33]] as Pt[], back: [[1.15, 6.35], [3.05, 6.35]] as Pt[] },
-];
+const SHARED: ShinkansenLivery["palette"] = {
+  smile: c("#f3bd10", 0.38), cabMask: c("#1d1f22", 0.3), domeG: c("#34373b", 0.38), domeSeam: c("#24272a", 0.5), hoodSeam: c("#33363a", 0.4), cantLine: c("#e0592c", 0.4), panelSeam: c("#33383d", 0.5),
+  screenGlass: { color: "#39444c", metallic: 0.35, roughness: 0.08, glass: true }, screenRim: c("#0d0e10", 0.4), cabGlass: { color: "#1c2328", metallic: 0.35, roughness: 0.08, glass: true }, cabRim: c("#0c0e10", 0.4),
+  glass: { color: "#1b2126", metallic: 0.35, roughness: 0.1, glass: true }, paneRim: c("#101315", 0.35),
+  lampGlass: { color: "#2b333b", metallic: 0.3, roughness: 0.08, glass: true }, lampFrame: c("#0b0c0e", 0.4), lampBowl: c("#6b757e", 0.25), roofLamp: c("#8b9196", 0.3), lampHead: { color: "#f4f7fb", roughness: 0.15, lamp: { role: "head" } }, lampRed: { color: "#c5161c", roughness: 0.2, lamp: { role: "tail" } },
+  slot: c("#101214", 0.6), dam: c("#26272a", 0.75), skirtG: c("#55524e", 0.75), skirtSeam: c("#3f3d3a", 0.75), skirtPanel: c("#383633", 0.75), under: c("#1d1d1e", 0.85), bellows: c("#242628", 0.85), markPale: c("#c9c7c0", 0.5), wiperArm: c("#0e0f11", 0.5),
+  roofSeam: c("#45484c", 0.6), grille: c("#1a1c1e", 0.7), aerial: c("#d9dbdc", 0.45),
+  bogieFrame: c("#4b4742", 0.8), axleBox: c("#58534c", 0.75), spring: c("#2a2826", 0.8), damper: c("#6d675e", 0.65), brakeDisc: c("#5f5a53", 0.6), tread: c("#4c4a46", 0.5), rail: c("#8f8b83", 0.6), insulator: c("#6d4a40", 0.5),
+};
 
-const SHARED = { rubber: c("#1e2023", 0.6), lampGlass: c("#3a4552", 0.1), cabGlass: { color: "#3b4856", metallic: 0.3, roughness: 0.08, glass: true }, grilleG: c("#3a3d41", 0.7), cabMask: c("#17191c", 0.25), smile: c("#f2b200", 0.4) };
-
-/** Virgin's red over the end car's front, its rear edge leaning back, and the pale sweep behind it (d behind the tip). */
-const V_EDGE: Pt[] = [[0.9, 6.4], [1.6, 6.65], [2.3, 7.05], [2.8, 7.45], [3.2, 7.9]];
-type Sweep = { mat: string; front: Pt[]; back: Pt[]; top?: number };
-const VIRGIN_SWEEPS: Sweep[] = [
-  { mat: "vRed", front: [[0.9, -9], [3.2, -9]], back: V_EDGE },
-  { mat: "vPale", front: V_EDGE, back: V_EDGE.map(([y, d]): Pt => [y, d + 0.32]) },
-];
+/** A door leaf in one paint, bent with the side at the waist. */
+const leaf = (mat: string): Array<readonly [number, number, string]> => [[0, Y, mat], [Y, 9, mat]];
+/** The inner doors' lower pane under the tall one, on whichever edge the leaf closes [u from it, y]. */
+const LOW_PANE = (door?: number): Array<{ mat: string; inner: boolean; pts: Pt[]; door?: number }> => [true, false].map((inner) => ({ mat: "glass", inner, pts: [[0.37, 1.97], [0.73, 1.97], [0.73, 2.3], [0.37, 2.3]] as Pt[], ...(door === undefined ? {} : { door }) }));
 
 /**
- * Virgin Trains (2002, photographs of 390 013 at Stoke-on-Trent, 390 104 at Crewe, Milton Keynes): the
- * nose red with the yellow smile under the black mask and up its sides, the red carried back along the
- * end car to an edge leaning back 6.4 - 7.9 m behind the tip, a pale grey sweep behind it; the cars
- * silver with a red band under the dark grey roof; the windows apart on the silver.
+ * Virgin Trains (2002; 390 013 at Stoke-on-Trent, 390 104 at Crewe): the red end with the yellow smile
+ * under the black mask, sweeping up beside it to the roof's edge; the red's rear edge leans back behind
+ * the cab window to a pale sweep; the cars silver, all the windows in one dark panel, silver doors,
+ * a red cantrail and roof over the orange line.
  */
-function virgin(): ShinkansenLivery {
-  return {
-    title: "Virgin", number: "390 013",
-    palette: { ...SHARED, vRed: c("#cc1f2b"), vSilver: c("#a9adb1", 0.35), vPale: c("#dfe1e2", 0.4), topLine: c("#e2512a"), roofG: c("#3d4044", 0.5), skirtG: c("#55585c", 0.7), glass: c("#3a4651", 0.12) },
-    bands: [[0, 2.9, "vSilver"], [2.9, 9, "vRed"]],
-    front: [[0, 0.52, "skirtG"], [0.52, 9, "vRed"]],
-    roof: "roofG", skirt: "skirtG",
-    endSweeps: [
-      ...VIRGIN_SWEEPS,
-      // the yellow strip carried from the mask's side back along the cab's roof edge
-      { mat: "smile", front: [[2.96, -9], [3.1, -9]], back: [[2.96, 4.4], [3.1, 4.9]] },
-      ...CAB_DOOR, ...CAB_GLASS,
-    ],
-    // the distant model: the red over the end car's front
-    lodSideFields: { end: [{ d: [0, 7.2], bands: [[0, 9, "vRed"]] }] },
-  };
-}
+const VIRGIN: ShinkansenLivery = {
+  title: "Virgin", number: VIRGIN_NUMBER,
+  palette: { ...SHARED, vRed: c("#c4202b", 0.35), vSilver: c("#a4a9ae", 0.35), vPale: c("#e2e4e4", 0.4), vScript: c("#d4232f", 0.4), vPanel: c("#272c31", 0.2), roofG: c("#8d3a40", 0.55), roofSeam: c("#6b2d32", 0.6), lettering: c("#3a3e42") },
+  bands: [[0, CANT[0], "vSilver"], [CANT[0], CANT[1], "cantLine"], [CANT[1], 9, "vRed"]],
+  roof: "roofG", skirt: "skirtG", doors: leaf("vSilver"),
+  leafShapes: LOW_PANE(1), middleLeafShapes: LOW_PANE(),
+  // the distant model: the red end, the dark window panel
+  lodSides: [[0, A, "skirtG"], [A, 1.99, "vSilver"], [1.99, 2.83, "vPanel"], [2.83, CANT[0], "vSilver"], [CANT[0], 9, "vRed"]],
+};
 
-/** Avanti's end car: the teal, the darker field round the windows, the white panel at the inner end with the coral flash at its foot. */
-const AV_WHITE_FRONT: Pt[] = [[0.9, 18.4], [1.6, 18.95], [2.2, 19.8], [2.8, 20.7], [3.2, 21.4]];
-/** Laid in this order, each over the last (the white first: its third place would put it level with the window frames). */
-const AVANTI_SWEEPS: Sweep[] = [
-  { mat: "avWhite", front: AV_WHITE_FRONT, back: [[0.9, 24.47], [3.2, 24.47]], top: LINE[0] },
-  { mat: "avNavy", front: [[0.9, 15.3], [2.98, 11.9]], back: AV_WHITE_FRONT, top: LINE[0] },
-  { mat: "avCoral", front: [[0.9, 17.85], [1.65, 18.8]], back: [[0.9, 18.4], [1.65, 19.0]], top: LINE[0] },
-];
 /**
- * Avanti West Coast (2019, photographs of 390 155 at Euston, 390 130 at Rugeley, 390 044 at Searchlight
- * Lane): dark teal, the yellow lower front, the black mask with the thin yellow strips and the orange line
- * over the windscreen, carried back along every car at the cantrail; the end car teal with a darker field
- * round its windows and a white panel at its inner end, its front edge curving back with a coral flash at
- * its foot; the intermediate cars white with the windows in a dark band, teal over their rear quarter
- * behind a curved edge with a coral wedge at its head; the triangle and the name behind the cab.
+ * Avanti West Coast (2019; 390 136 at Rugeley, 390 155 at Euston, 390 044 at Searchlight Lane): dark
+ * teal, the lower front yellow between two upright edges, the teal meeting the black mask over the
+ * lamps; navy round the end car's windows, its inner end white behind a stepped edge with a coral wedge
+ * at its foot; the intermediate cars white with a dark window band, their rear teal behind a coral wedge
+ * at the head; dark doors on white ends, white doors on teal ones; the orange line along every cantrail.
  */
-function avanti(): ShinkansenLivery {
-  return {
-    title: "Avanti", number: "390 130",
-    palette: { ...SHARED, avTeal: c("#21495a"), avNavy: c("#1b2c3d"), avWhite: c("#e9ecec", 0.4), avCoral: c("#ec6438"), topLine: c("#e2763a"), avBand: c("#13171c", 0.2), roofG: c("#6d7177", 0.55), skirtG: c("#4c4f52", 0.7), glass: c("#3a4651", 0.12) },
-    bands: [[0, LINE[0], "avWhite"], [LINE[0], LINE[1], "topLine"], [LINE[1], 9, "avWhite"]],
-    endBands: [[0, LINE[0], "avTeal"], [LINE[0], LINE[1], "topLine"], [LINE[1], 9, "avTeal"]],
-    front: [[0, 0.52, "skirtG"], [0.52, 9, "avTeal"]],
-    roof: "roofG", skirt: "skirtG",
-    endSweeps: [...AVANTI_SWEEPS, ...CAB_DOOR, ...CAB_GLASS],
-    // the distant model: the end car's white inner end, the intermediate car's teal rear quarter
-    lodSideFields: {
-      end: [{ d: [20.0, 24.5], bands: [[0, LINE[0], "avWhite"], [LINE[0], LINE[1], "topLine"], [LINE[1], 9, "avWhite"]] }],
-      middle: [{ d: [18.9, 23.4], bands: [[0, LINE[0], "avTeal"], [LINE[0], LINE[1], "topLine"], [LINE[1], 9, "avTeal"]] }],
-    },
-    endLettering: [
-      { text: "AVANTI", d: 8.5 - DJOIN, y: 1.86, h: 0.17, mat: "avWhite" },
-      { text: "WEST COAST", d: 8.75 - DJOIN, y: 1.6, h: 0.15, mat: "avWhite" },
-    ],
-  };
-}
+const AVANTI: ShinkansenLivery = {
+  title: "Avanti", number: AVANTI_NUMBER,
+  palette: { ...SHARED, avTeal: c("#17495a", 0.35), avNavy: c("#232d3b", 0.35), avWhite: c("#e6eaea", 0.4), avCoral: c("#ea5a30", 0.4), avBand: c("#1f2529", 0.2), avGrey: c("#8f979c", 0.5), domeG: c("#4a4d51", 0.45), roofG: c("#77797c", 0.6), roofSeam: c("#5b5d60", 0.6), lettering: c("#8f979c") },
+  bands: [[0, CANT[0], "avWhite"], [CANT[0], CANT[1], "cantLine"], [CANT[1], 9, "avWhite"]],
+  endBands: [[0, CANT[0], "avTeal"], [CANT[0], CANT[1], "cantLine"], [CANT[1], 9, "avTeal"]],
+  roof: "roofG", skirt: "skirtG",
+  endCarDoorsEach: [leaf("avTeal"), leaf("avBand")],
+  middleDoorsEach: [leaf("avBand"), leaf("avWhite")],
+  leafShapes: LOW_PANE(1), middleLeafShapes: LOW_PANE(),
+  // the distant model: the end car's white inner end, the intermediate car's teal rear
+  lodSideFields: {
+    end: [{ d: [19.8, 24.5], bands: [[0, 9, "avWhite"]] }],
+    middle: [{ d: [15.0, 23.4], bands: [[0, 9, "avTeal"]] }],
+  },
+  lodSides: [[0, A, "skirtG"], [A, 2.02, "avWhite"], [2.02, 2.8, "avBand"], [2.8, 9, "avWhite"]],
+};
 
 // ---------------------------------------------------------------------------
-// Fittings
+// the series
 
-/**
- * Paint on both sides between a front and a back edge ([y, d] by height, d on the body) from y0 to y1
- * (default the edges' own heights), in strips about 0.1 m tall laid on the body's own section (the tuck
- * under the belly as well as the side).
- */
-function bodySweep(m: MeshBuilder, b: SliceBody, X: (d: number) => number, mat: string, front: readonly Pt[], back: readonly Pt[], proud: number, y0?: number, y1?: number): void {
-  const at = (pts: readonly Pt[], y: number): number => {
-    if (y <= pts[0]![0]) return pts[0]![1];
-    for (let i = 1; i < pts.length; i++) if (y <= pts[i]![0]) { const [ya, da] = pts[i - 1]!, [yb, db] = pts[i]!; return da + ((y - ya) / (yb - ya)) * (db - da); }
-    return pts[pts.length - 1]![1];
-  };
-  const lo = y0 ?? Math.max(front[0]![0], back[0]![0]), hi = y1 ?? Math.min(front[front.length - 1]![0], back[back.length - 1]![0]);
-  if (hi <= lo) return;
-  const n = Math.max(1, Math.ceil((hi - lo) / 0.1));
-  const tris: Pt[] = [];
-  const end = b.length + 0.03;
-  for (let i = 0; i < n; i++) {
-    const [ya, yb] = [lo + ((hi - lo) * i) / n, lo + ((hi - lo) * (i + 1)) / n];
-    const [fa, fb, ba, bb] = [at(front, ya), at(front, yb), at(back, ya), at(back, yb)].map((d) => Math.min(end, Math.max(-0.03, d))) as [number, number, number, number];
-    if (ba - fa < 0.005 && bb - fb < 0.005) continue;
-    tris.push([fa, ya], [ba, ya], [bb, yb], [fa, ya], [bb, yb], [fb, yb]);
-  }
-  const e = Math.sign(X(0) - X(1));
-  for (const sd of [1, -1]) {
-    const pts = tris.map(([d, y]): [number, number, number] => {
-      const q = surfacePoint(b, d, y, sd);
-      return [X(d) + e * q.n[0] * proud, y + q.n[1] * proud, sd * q.p[0] + q.n[2] * proud];
-    });
-    m.facets(mat, pts, [0, 0, sd]);
-  }
-}
-
-/** The end car's sweeps under the belly, where the kit's own sweeps stop: from the skirt's top up to the belly. */
-function lowSweeps(m: MeshBuilder, b: SliceBody, X: (d: number) => number, sweeps: readonly Sweep[]): void {
-  m.scope("low sweeps", () => sweeps.forEach((w, i) => bodySweep(m, b, X, w.mat, w.front.map(([y, d]): Pt => [y, d - DJOIN]), w.back.map(([y, d]): Pt => [y, d - DJOIN]), 0.003 + 0.0015 * i, A, Y + 0.01)));
-}
-
-/** The roof's air-conditioning housings with their grilles, and the equipment under the floor. */
-function roofAndUnder(m: MeshBuilder, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  const C = 3.56;
-  m.scope("roof equipment", () => {
-    // the end car's long housing behind the cab, the others' over their front end
-    const [d0, d1] = car.end ? [3.2, 10.6] : [0.9, 3.9];
-    block(m, "roofG", X(d1), X(d0), C - 0.06, C + 0.12, -0.5, 0.5);
-    for (const [g0, g1] of car.end ? [[3.6, 4.6], [8.8, 10.2]] : [[1.3, 2.6]]) block(m, "grilleG", X(g1!), X(g0!), C + 0.12, C + 0.135, -0.38, 0.38);
-  });
-  m.scope("underfloor", () => block(m, "under", X(car.trucks[1]! - 2.2), X(car.trucks[0]! + 2.2), 0.36, 0.52, -1.0, 1.0));
-}
-
-/** Avanti's paint on the cars: the dark band round the windows, the intermediate car's teal rear quarter and coral wedge, the end car's triangle. */
-function avantiFittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  const [w0, w1] = car.end ? [END_WINDOWS[0]![0] - 0.25, END_WINDOWS[END_WINDOWS.length - 1]![1] + 0.25] : [MID_WINDOWS[0]![0] - 0.25, MID_WINDOWS[MID_WINDOWS.length - 1]![1] + 0.25];
-  m.scope("window band", () => bodySweep(m, b, X, "avBand", [[BAND[0], w0], [BAND[1], w0]], [[BAND[0], w1], [BAND[1], w1]], 0.0053));
-  if (!car.end) m.scope("rear quarter", () => {
-    const L = car.length;
-    // the white's rear edge, curving back toward its foot; the coral wedge at its head
-    bodySweep(m, b, X, "avTeal", [[A - 0.1, L - 4.0], [1.6, L - 4.1], [2.3, L - 4.5], [BAND[1], L - 4.9], [LINE[0], L - 5.0]], [[A - 0.1, L + 0.2], [LINE[0], L + 0.2]], 0.003);
-    bodySweep(m, b, X, "avCoral", [[BAND[1], L - 4.95], [LINE[0], L - 5.35]], [[BAND[1], L - 4.85], [LINE[0], L - 4.6]], 0.0052);
-  });
-  else {
-    lowSweeps(m, b, X, AVANTI_SWEEPS);
-    m.scope("triangle", () => {
-    // the orange triangle's outline behind the cab: its point up, its long side leaning back to its foot
-    const P: Pt[] = [[9.55 - DJOIN, 2.88], [9.98 - DJOIN, 1.62], [9.42 - DJOIN, 2.02]];
-    const tris: Pt[] = [];
-    for (let i = 0; i < 3; i++) {
-      const [a, e] = [P[i]!, P[(i + 1) % 3]!];
-      const [dx, dy] = [e[0] - a[0], e[1] - a[1]], k = 0.03 / Math.hypot(dx, dy);
-      const [nx, ny] = [-dy * k, dx * k];
-      tris.push(a, e, [e[0] + nx, e[1] + ny], a, [e[0] + nx, e[1] + ny], [a[0] + nx, a[1] + ny]);
-    }
-    for (const sd of [1, -1]) sideDecal(m, b, X, sd, "avCoral", tris, 0.005);
-    });
-  }
-  roofAndUnder(m, X, car);
-}
-
-function virginFittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  if (car.end) lowSweeps(m, b, X, VIRGIN_SWEEPS);
-  roofAndUnder(m, X, car);
-}
-
-// ---------------------------------------------------------------------------
-// The series
-
-/** Windows n of them w wide, `pitch` apart, the first centred at d0 (body d). */
-const windowRow = (d0: number, n: number, pitch: number, w: number): Array<readonly [number, number]> =>
-  Array.from({ length: n }, (_, k) => [d0 + k * pitch - w / 2, d0 + k * pitch + w / 2] as const);
-
-/** The end car's windows (Rugeley and Abington, 1.25 m wide, 1.83 m apart from 12.72 m behind the tip): the first-class car's five, the standard car's six. */
-const END_WINDOWS = windowRow(12.72 - DJOIN, 5, 1.83, 1.25);
-const REAR_WINDOWS = windowRow(12.72 - DJOIN, 6, 1.83, 1.25);
-/** The intermediate car's eight (Abington: 1.35 m wide, 2.1 m apart, the first 5.15 m behind its front end). */
-const MID_WINDOWS = windowRow(5.15, 8, 2.1, 1.35);
-/** The end car's doors: behind the cab door (10.3 m behind the tip) and at the inner end. */
-const END_DOORS: ReadonlyArray<readonly [number, number, number]> = [[10.3 - DJOIN, 11.25 - DJOIN, -1], [23.1 - DJOIN, 24.05 - DJOIN, 1]];
+const slid = (t: readonly Pt[], ways: readonly number[]): SeriesLayout["doors"] => t.map(([a, b], i): readonly [number, number, number] => [a, b, ways[i]!]);
 
 const BASE: ShinkansenSeries = {
-  // 24.80 m end cars and 23.90 m intermediate cars over the couplers, 2.73 m wide, 3.56 m high (en.wikipedia
-  // "British Rail Class 390"); widest at the waist, tucked in under it and drawn in over the windows to the
-  // narrow roof (the head-on photograph at Milton Keynes)
-  endLength: 24.8, midLength: 23.9, W: 1.365, Y, S, C: 3.56, lean: 0.84, B: 0.5, A,
-  tiltSection: { wa: 0.985, wl: 0.88, roofPower: 2.2 },
+  // 24.80 m end cars and 23.90 m intermediate cars over the couplers, 2.73 m wide (en.wikipedia "British
+  // Rail Class 390"); widest at the waist, tucked in under it and drawn in over it to the narrow roof
+  endLength: 24.8, midLength: 23.9, W, Y, S, C, lean, B, A, arc: BODY.arc, tiltSection: { wa: BODY.wa, wl: BODY.wl, roofPower: BODY.roofPower, tucked: true },
   nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0],
-  endCrown: [[0, 3.48], [0.8, 3.53], [1.6, 3.56]],
+  endCrown: [...CROWN], endCrownStep: 0.7,
   layout: {
-    end: { doors: END_DOORS, windows: END_WINDOWS },
-    middle: { doors: [[0.35, 1.3, -1], [22.1, 23.05, 1]], windows: MID_WINDOWS },
+    end: { doors: slid(END_DOORS, [-1, -1]), windows: END_WINDOWS },
+    middle: { doors: slid(MID_DOORS, [1, -1]), windows: MID_WINDOWS },
   },
-  rearEnd: { layout: { doors: END_DOORS, windows: REAR_WINDOWS } },
-  windows: [WINDOWS], windowW: 1.25, pitch: 1.83, windowCornerRadius: 0.12,
-  door: [1.15, 3.0, 1.95, 2.72], doorW: 0.95, doorGlassW: 0.22, doorGlassR: 0.1,
-  // Fiat SIG tilting bogies, 2.7 m wheelbase, 0.85 m wheels; the end car's 6.3 and 21.3 m behind the tip
-  // (Rugeley), the intermediate car's 17.1 m apart
-  bogieCentres: 17.1, wheelR: 0.425, wheelbase: 2.7, endBogies: [6.3 - DJOIN, 21.3 - DJOIN], midBogies: [3.15, 20.25],
+  rearEnd: { layout: { doors: slid(END_DOORS, [-1, -1]), windows: REAR_WINDOWS } },
+  windows: [WINDOW_Y], windowW: 1.3, pitch: 2.05, windowCornerR: 0.13, windowFrameMat: "paneRim",
+  door: [DOOR_Y[0], DOOR_Y[1], 2.4, 3.03], doorW: 1.1, doorGlassW: 0.36, doorGlassR: 0.1,
+  // Fiat SIG tilting bogies, 2.7 m wheelbase, 0.85 m wheels, 17 m apart
+  bogieCentres: 17, wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, endBogies: [NOSE_BOGIE - JOIN, 21.35 - JOIN], midBogies: [3.2, 20.2], drawBogie, wholeSkirt: true,
+  pantographFittings: pantographGear,
+  // the dark bellows a hand's breadth inside the bodies' outline
+  jointShroudProfile: [[0.95, 1.2], [1.24, 1.8], [1.02, 3.25], [0.75, 3.58], [0, 3.78], [-0.75, 3.58], [-1.02, 3.25], [-1.24, 1.8], [-0.95, 1.2]],
+  numberAt: [6.5, 1.5, 0.08],
   cars: [4, 6, 8],
-  liveries: { virgin: virgin(), avanti: avanti() },
+  liveries: { virgin: VIRGIN, avanti: AVANTI },
   weight: { end: 57, middle: 50 }, power: 850, maxspeed: 225,
 };
 
-/** The design's series (its parameters and figures): the Virgin face and fittings. */
-export const C390: ShinkansenSeries = { ...BASE, cabFace: VIRGIN_FACE, fittings: virginFittings };
-/** The Avanti livery's own face (the yellow lower front, the name on the mask) and its paint on the cars. */
-export const C390_AVANTI: ShinkansenSeries = { ...BASE, cabFace: AVANTI_FACE, fittings: avantiFittings };
+/** The design's series (its parameters and figures): the Virgin nose and paint. */
+export const C390: ShinkansenSeries = { ...BASE, cabFace: face(VIRGIN_NOSE, [[0, 0.62, "dam"], [0.62, 0.9, "vRed"], [0.9, 1.68, "smile"], [1.68, 3.25, "cabMask"], [3.25, 9, "domeG"]]), fittings: (m, _b, X, car) => carFittings(m, X, car, "virgin") };
+/** The Avanti livery's own nose (the yellow lower front, the name on the mask) and its fields on the cars. */
+export const C390_AVANTI: ShinkansenSeries = { ...BASE, cabFace: face(AVANTI_NOSE, [[0, 0.62, "dam"], [0.62, 1.68, "smile"], [1.68, 3.25, "cabMask"], [3.25, 9, "domeG"]]), fittings: (m, _b, X, car) => carFittings(m, X, car, "avanti") };
+
+/** The distant model's series: its section goes down to the skirts' edge, over the bogies. */
+export const distant390 = (s: ShinkansenSeries): ShinkansenSeries => ({
+  ...s, B: HEM[2]![0], A: BODY.A, endCrown: undefined as unknown as Pt[], tiltSection: { wa: BODY.wa, wl: HEM[2]![1] / W, roofPower: BODY.roofPower },
+  jointShroudProfile: [[0.95, 0.5], [1.2, 1.8], [1.0, 3.25], [0, 3.75], [-1.0, 3.25], [-1.2, 1.8], [-0.95, 0.5]],
+});
