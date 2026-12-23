@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts`, `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deSteam01.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts`, `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -167,10 +167,9 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 
 ### Steam
 
-- **DRG 01** (`deSteam01.ts`). Measured on the DEWAG side drawing of 01 005: the axle pitch
-  (wheelbase 12.4 m), the boiler on 3.1 m with the feed-water heater across the smokebox,
-  three low domes, the large Wagner plates down the sloping running board, red frames,
-  wheels and reservoirs, and the T 32 tender with its narrower coal box.
+- **DRG 01** (`deSteam01.ts`, `deSteam01Tender.ts`). 01 118 with its original boiler, measured on the
+  DEWAG side drawing (axles, boiler on 3.1 m) and its photographs: the domed door, Wagner plates bent
+  in at the top, red wheels and rods, and the T 32 tender's cut corners, hatches and ladders.
 - **DR 52** (`deSteam52.ts`). The DR's rebuilt 52.80 as 52 8154 runs today: the 50E boiler
   with the curved deflectors standing off the smokebox, the preheater box ahead of the
   chimney, plate frames with red top edges, the plain cab with oval front windows, and the
