@@ -210,6 +210,8 @@ export interface ShinkansenSeries {
    * train each joint keeps its own axle, the skirt open over it as without this field.
    */
   loneJointAxleInset?: number;
+  /** With `jacobs`: the series' own single axle at x under a lone car's inner end, `k` the direction to the joint, in place of the kit's (the FLIRT's half bogie). */
+  drawLoneAxle?: (m: MeshBuilder, x: number, k: number) => void;
   /** The joints' bellows outline, [z, y] (default the door-sized one): the Talgo's rubber shroud closing the whole section between its cars; the DT4's coupler cover only, its cars having no gangway. */
   jointShroudProfile?: ReadonlyArray<readonly [number, number]>;
   /** The height the body rests on the bogies' secondary springs at (default the skirt's bottom B), for a skirt reaching below the bogie frames (the Iryo S-109's, the CRH380A's). */
