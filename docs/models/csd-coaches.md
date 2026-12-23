@@ -1,7 +1,7 @@
 # CSD coaches
 
 **Covers** - the nine CSD passenger coaches and vans transferred from vlakosimdb, as seven CSD designs (CSD A and B are one parametric model) plus the CSD livery of the Bmo double-deck coach: their sources and photographs, the shared coach builder, running numbers, the per-coach choices and deviations, the native-raster comparison and its tests.
-**Code** - `generator/csdCoaches.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
+**Code** - `generator/csdCoaches.ts`, `generator/csdGreenCoach.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
 **See also** - [vehicles.md](vehicles.md), [bmo-double-deck.md](bmo-double-deck.md), [cd-green-white.md](cd-green-white.md), [parameters.md](parameters.md), [skyscrapers.md](skyscrapers.md) ("Flicker"), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
@@ -22,7 +22,7 @@ vlakosimdb vehicles (each with its design, parameters, native folder and centre)
 
 | id | title | what it is | over buffers | running gear | triangles |
 |---|---|---|---|---|---|
-| `veh-csd-classic-green-coach` | CSD Classic Green Coach | Y-type corridor coach, green with a yellow cant line and grey roof: two toilets, drop-light sash bars, end doors and UIC gangways; `variant=classA` nine 1st class compartments (vlakosimdb CSD A), `classB` ten 2nd class (CSD B) | 24.50 m | bogies 17.10 m apart, 2.50 m wheelbase | about 5,900 (classA) |
+| `veh-csd-classic-green-coach` | CSD Classic Green Coach | Y-type corridor coach (body of [czsk-coaches.md](czsk-coaches.md)'s CD Y coach, own module `csdGreenCoach.ts`, `test/face-csd-classic-green-coach.test.ts`): green to the crown of its round ends, black sole bar, silver roof, rounded alloy window frames with drop lights, small yellow numerals beside the toilets, Goerlitz V bogies; `variant=classA` nine 1st class compartments under a yellow line from toilet to toilet (vlakosimdb CSD A), `classB` ten 2nd class without it (CSD B) | 24.50 m | bogies 17.10 m apart, 2.50 m wheelbase | about 15,600 |
 | `veh-csd-balm` | CSD Balm | railcar trailer with rounded ends, cream over red with a grey moulding, wrap-round cab windows, two side doors and a deep cream skirt between the bogies | 19.10 m | bogies 12.70 m apart, 2.10 m wheelbase | about 6,200 |
 | `veh-csd-bam` | CSD Bam | 22 m trailer coach, red with a cream window band and grey roof, twelve windows, end doors with steps and short end gangways | 22.20 m | bogies 14.80 m apart, 2.80 m wheelbase | about 5,700 |
 | `veh-csd-bdmtee` | CSD Bdmtee | 26.4 m green commuter coach with two pairs of double doors set in from the ends and seven roof ventilators | 26.40 m | bogies 19.00 m apart, 2.50 m wheelbase | about 6,200 |
@@ -123,7 +123,7 @@ sides, centred where its native BMP has the inscription, in yellow
 | Coach | Number | Source |
 |---|---|---|
 | classA | 51 54 19-41 068-0 | Commons description of a photographed A coach |
-| classB | 51 54 20-41 866-4 | photograph; the blurred serial digit is the reading the check digit confirms |
+| classB | 51 54 20-41 322-8 | photograph of a preserved Ba in this green, the class code under the number |
 | Balm | 70 54 28-05 676-0 | photograph of a Balm in the original livery |
 | Bam | Bam 5159 | photograph (older national numbering) |
 | Bdmtee | 50 54 22-44 268-9 | photograph (a later Bdmtee275 rebuild of the type) |
@@ -186,8 +186,8 @@ photographic accuracy. Mean absolute error over (left, top, width, height):
 
 | Coach | Boxes | Baseline (pp) | Final (pp) |
 |---|---:|---:|---:|
-| A (classic, classA) | 46 | 0.240 | 0.240 |
-| B (classic, classB) | 48 | 0.230 | 0.230 |
+| A (classic, classA) | 46 | 0.240 | 1.064 |
+| B (classic, classB) | 48 | 0.230 | 1.069 |
 | Balm | 44 | 0.442 | 0.442 |
 | Bam | 48 | 0.419 | 0.419 |
 | Bdmtee | 56 | 0.197 | 0.197 |
@@ -197,7 +197,7 @@ photographic accuracy. Mean absolute error over (left, top, width, height):
 | Dsk | 21 | 0.467 | 1.030 |
 
 The largest residuals are the buffer heads (the 1.75 m spacing) and the 1-pixel
-lamps; the Dsk stands further from its raster on purpose, where its photographs differ.
+lamps; the Dsk and the green A and B stand further from their rasters on purpose, where the photographs differ.
 Each coach's `COMPARISON.md` (the classic coach's `COMPARISON-class-a.md` and
 `COMPARISON-class-b.md`) lists every box with its signed deltas and the model
 revision. Regenerate them, with annotated orthographic views and a shaded

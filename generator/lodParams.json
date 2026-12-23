@@ -985,7 +985,9 @@
   "proc-vehicle-csd-636": [
     "unit"
   ],
-  "proc-vehicle-csd-classic-green-coach": [],
+  "proc-vehicle-csd-classic-green-coach": [
+    "variant"
+  ],
   "proc-vehicle-csd-m131": [
     "unit"
   ],
