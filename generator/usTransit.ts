@@ -72,6 +72,8 @@ export interface CarDef {
   truck: BogieSpec;
   /** A bogie of the car's own at xc, drawn in place of the kit's from `truck` (its wheelsets in scopes named "wheelset"). */
   drawTruck?: (m: MeshBuilder, xc: number) => void;
+  /** The car's own drawing of the door at `d0` - `d1` on side `s` in place of the kit's: false leaves it to the kit. */
+  drawDoor?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, i: number) => boolean;
   /** The coupler: AAR knuckle, a unit's centre coupler, or buffers and a screw coupling on a buffer beam (European stock). */
   coupler: "knuckle" | "centre" | "buffers";
   couplerY: number;
@@ -117,6 +119,7 @@ const leavesOf = (c: CarDef): SliceDoorway[] =>
 export interface LeafShape { mat: string; inner: boolean; pts: ReadonlyArray<Pt>; door?: number; proud?: number }
 
 function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, i: number): void {
+  if (c.drawDoor?.(m, b, X, s, d0, d1, i)) return;
   const [y0, y1] = c.doors.y;
   const k = LEAF_INSET;
   m.scope("outline", () => {
