@@ -10,8 +10,7 @@
 //   red from 0.91 to the moulding (1.737..1.80); the skirt's foot 0.47; the bogies' arches 4.7..8.08
 //   ten roof vents about 0.62 long, crown 3.70; pivots 12.63 m (lettered on the car), wheelbase 2.30 m
 //     (lettered on the bogie), wheels 0.84 m
-// The model keeps the length it shipped with, 19.10 m over the buffers, where the real car's body is that
-// of the 18.50 m railcar: `ax` spreads the 0.6 m evenly over the ends beyond the doors (5 %).
+// 18.50 m over the buffers, the published length of the railcar whose body it is.
 
 import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
@@ -60,14 +59,12 @@ const PALETTE: Record<string, MaterialSpec> = {
   grilleBar: c("#d8cda4", 0.7),
 };
 
-/** The model's x of a real one, metres from the middle of the car (see the head of the file). */
-const ax = (u: number): number => (Math.abs(u) <= 4 ? u : Math.sign(u) * (4 + (Math.abs(u) - 4) * 1.05));
-/** The source frame's middle (vlakosimdb x 0..19.1 over the buffers). */
+/** The source frame's middle (vlakosimdb x 0..19.1 over the buffers; the car is 0.3 m shorter at each end). */
 const C = 9.55;
 const SIDE_END = TIP - FACE_JOIN;
 const ROOF_END = TIP - DOME_JOIN;
 /** A side box from real x and heights in the coach builder's x. */
-const bx = (u0: number, u1: number, y0: number, y1: number): Box => ({ x0: ax(u0) + C, x1: ax(u1) + C, y0, y1 });
+const bx = (u0: number, u1: number, y0: number, y1: number): Box => ({ x0: u0 + C, x1: u1 + C, y0, y1 });
 
 const BODY: Volume = {
   name: "body",
@@ -101,11 +98,11 @@ const INNER: Record<number, number> = { [SKIRT]: 4.62, [FOOT]: 4.68, 0.62: 4.735
 function letters(k: Coach, s: number, text: string, u: number, y: number, h: number, wide = 0.5): void {
   const w = h * wide, gap = h * 0.15;
   const width = strokeWidth(text, w, gap);
-  k.m.facets("marking", strokeText(text, s * (ax(u) - width / 2), y, h, w, gap, s < 0, h * 0.14).map(([x, v]): Vec3 => [x, v, s * 1.505]), [0, 0, s]);
+  k.m.facets("marking", strokeText(text, s * (u - width / 2), y, h, w, gap, s < 0, h * 0.14).map(([x, v]): Vec3 => [x, v, s * 1.505]), [0, 0, s]);
 }
 /** A flat bar of paint on side s, u0..u1 to the reader's right. */
 function bar(k: Coach, s: number, u0: number, u1: number, y0: number, y1: number, out = 1.505): void {
-  const p = (u: number, y: number): Vec3 => [s * ax(u), y, s * out];
+  const p = (u: number, y: number): Vec3 => [s * u, y, s * out];
   k.m.facets("marking", [p(u0, y0), p(u1, y0), p(u1, y1), p(u0, y0), p(u1, y1), p(u0, y1)], [0, 0, s]);
 }
 /** Print too small to read, as a bar a word long: `text` at letters `h` high, its middle at u. */
@@ -249,7 +246,7 @@ function skirts(m: MeshBuilder): void {
 
 /** What hangs between the skirts: the floor, the oil heater, the air tanks, the batteries. */
 function underfloor(m: MeshBuilder): void {
-  m.scope("floor", () => block(m, "underframe", -8.05, 8.05, 0.83, 0.895, -1.42, 1.42));
+  m.scope("floor", () => block(m, "underframe", -7.85, 7.85, 0.83, 0.895, -1.42, 1.42));
   m.scope("frame", () => {
     for (const z of [-0.72, 0.62]) block(m, "underframe", -4.55, 4.55, 0.66, 0.835, z, z + 0.1);
     for (const x of [-4.5, -2.6, 1.1, 2.9, 4.4]) block(m, "underframe", x, x + 0.1, 0.7, 0.832, -1.3, 1.3);
@@ -290,7 +287,7 @@ export function csdBalm(): MeshBuilder {
       }));
   });
   m.scope("roof vents", () => VENTS.forEach(([u0, u1], i) => m.scope(`vent ${i + 1}`, () => {
-    const [a, b] = [ax(u0), ax(u1)];
+    const [a, b] = [u0, u1];
     const q = (g: number, z: number): Array<[number, number]> => [[a + g, z - g], [b - g, z - g], [b - g, -z + g], [a + g, -z + g]];
     m.loft("creamDark", q(0.05, 0.13), 3.67, q(0.05, 0.13), 3.72);
     m.loft("creamDark", q(0.05, 0.13), 3.72, q(0, 0.17), 3.725, false);
@@ -317,7 +314,7 @@ export function csdBalmLod(): MeshBuilder {
     plan: [[C - TIP, 1.5], [C + TIP, 1.5]],
     bands: [[RED0, CHROME0, "red"], [CHROME0, CROWN, "cream"]],
   };
-  const glass = WINDOWS.map(([u0, u1]) => ({ x0: ax(u0), x1: ax(u1), y0: SILL, y1: HEAD }));
+  const glass = WINDOWS.map(([u0, u1]) => ({ x0: u0, x1: u1, y0: SILL, y1: HEAD }));
   const body = coachBody([{ v: whole, X: (x) => x - C }], { y0: RED0, front: nose(1), rear: nose(-1), windows: sideGlass(glass, 2.4) });
   return fitUnit({
     palette: PALETTE,
@@ -325,7 +322,7 @@ export function csdBalmLod(): MeshBuilder {
     parts: [
       ...bogieParts([[-PIVOT, 1.5], [PIVOT, 1.5]], RED0),
       { draw: (m) => m.scope("skirt", () => lodSideBox(m, "cream", [[-4.95, RED0], [-4.65, SKIRT], [4.65, SKIRT], [4.95, RED0]], -1.42, 1.42, false)) },
-      ...[1, -1].map((e) => ({ optional: 20, draw: (m: MeshBuilder) => m.scope("apron", () => lodSideBox(m, "red", e > 0 ? [[8.3, FOOT], [8.68, FOOT], [8.82, RED0], [8.05, RED0]] : [[-8.68, FOOT], [-8.3, FOOT], [-8.05, RED0], [-8.82, RED0]], -1.2, 1.2, false)) })),
+      ...[1, -1].map((e) => ({ optional: 20, draw: (m: MeshBuilder) => m.scope("apron", () => lodSideBox(m, "red", e > 0 ? [[8.1, FOOT], [8.4, FOOT], [8.52, RED0], [7.85, RED0]] : [[-8.4, FOOT], [-8.1, FOOT], [-7.85, RED0], [-8.52, RED0]], -1.2, 1.2, false)) })),
     ],
   }, 100);
 }

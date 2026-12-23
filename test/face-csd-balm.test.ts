@@ -22,9 +22,9 @@ describe("CSD Balm, drawn from its photographs", () => {
   // regression: each end was a flat box with chamfered corners and flat corner windows
   it("rounds each end in plan, one curved pane filling each corner", () => {
     for (const [end, e] of ENDS) {
-      const skin = tris.filter((t) => t.material === "red").flatMap((t) => t.p).filter((p) => p[0]! * e > 8.05 && p[0]! * e < 9.1 && Math.abs(p[1]! - 1.1) < 0.01);
+      const skin = tris.filter((t) => t.material === "red").flatMap((t) => t.p).filter((p) => p[0]! * e > 7.8 && p[0]! * e < 8.8 && Math.abs(p[1]! - 1.1) < 0.01);
       const reach = (lat: number) => Math.max(...skin.filter((p) => Math.abs(Math.abs(p[2]!) - lat) < 0.13).map((p) => p[0]! * e));
-      expect(reach(0)).toBeGreaterThan(9.05);
+      expect(reach(0)).toBeGreaterThan(8.75);
       expect(reach(0) - reach(1.4)).toBeGreaterThan(0.3);
       for (const i of [1, 2]) {
         const glass = at(`${end}/skin/corner-window-${i}-glass`);
@@ -49,7 +49,7 @@ describe("CSD Balm, drawn from its photographs", () => {
         expect(y).toBeCloseTo(1.49, 1);
         expect(housing.hi[1]! - housing.lo[1]!).toBeGreaterThan(0.2);
         expect(y - (head.lo[1]! + head.hi[1]!) / 2).toBeLessThan(0.5);
-        expect(Math.max(e * head.lo[0]!, e * head.hi[0]!)).toBeCloseTo(9.55, 3);
+        expect(Math.max(e * head.lo[0]!, e * head.hi[0]!)).toBeCloseTo(9.25, 3);
         expect(head.hi[2]! - head.lo[2]!).toBeGreaterThan(head.hi[1]! - head.lo[1]! + 0.08);
       }
     }
@@ -77,7 +77,7 @@ describe("CSD Balm, drawn from its photographs", () => {
     const low = csdBalmLod();
     const far = leaves(low.sourceTree("x", "x").root).filter((n) => n.min);
     expect(low.triangleCount()).toBeLessThanOrEqual(100);
-    expect(Math.max(...far.map((n) => n.max![0]!))).toBeGreaterThan(8.9);
+    expect(Math.max(...far.map((n) => n.max![0]!))).toBeGreaterThan(8.6);
     expect(new Set(far.map((n) => n.material))).toEqual(expect.objectContaining(new Set(["red", "cream"])));
   });
 });

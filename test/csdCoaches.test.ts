@@ -41,7 +41,7 @@ const MECHANICS: Record<string, { length: number; axles: number[] }> = {
   "csd_a": { length: 24.5, axles: [-9.8, -7.3, 7.3, 9.8] },
   "csd_b": { length: 24.5, axles: [-9.8, -7.3, 7.3, 9.8] },
   // the wheelbase lettered on the bogie, 2.30 m; the XML has 2.10 m
-  "csd_balm": { length: 19.1, axles: [-7.5, -5.2, 5.2, 7.5] },
+  "csd_balm": { length: 18.5, axles: [-7.5, -5.2, 5.2, 7.5] },
   "csd_bam": { length: 22.2, axles: [-8.8, -6.0, 6.0, 8.8] },
   "csd_bdmtee": { length: 26.4, axles: [-10.75, -8.25, 8.25, 10.75] },
   "csd_be31": { length: 15.5, axles: [-4.7, 4.7] },

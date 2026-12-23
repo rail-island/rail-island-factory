@@ -19,7 +19,7 @@ import { strokeText } from "./strokeFont.ts";
 import { block, side } from "./vehicleParts.ts";
 
 /** |x| of the end's tip plane, and how far behind it the face and the roof's dome meet the body. */
-export const TIP = 9.08, FACE_JOIN = 0.97, DOME_JOIN = 2.33;
+export const TIP = 8.78, FACE_JOIN = 0.87, DOME_JOIN = 2.33;
 export const CROWN = 3.7;
 /** The moulding under the windows, from the foot up: a grey strip, a chrome one; the red below, the cream above. */
 export const GREY0 = 1.737, CHROME0 = 1.77, CREAM0 = 1.8;
@@ -29,10 +29,10 @@ export const CORNER_DEPTH: Pt[] = [[FOOT, 0.72], [1.1, 0.77], [GUTTER, 0.77]];
 export const DOME_PROFILE: Pt[] = [[GUTTER, 0.18], [3.1, 0.195], [3.2, 0.23], [3.3, 0.3], [3.4, 0.43], [3.5, 0.65], [3.58, 0.95], [3.64, 1.37], [CROWN, 2.3]];
 
 /** The arch over the bogie: its edge's |x| by height, and the red's edge beside it. */
-const ARCH: Pt[] = [[0.47, 8.35], [FOOT, 8.285], [0.62, 8.21], [0.69, 8.12], [0.73, 8.03], [0.755, 7.9]];
+const ARCH: Pt[] = [[0.47, 8.145], [FOOT, 8.08], [0.62, 8.01], [0.69, 7.925], [0.73, 7.84], [0.755, 7.715]];
 /** Where the red's edge leaves the straight line over the skirt: at the body's end. */
 const SIDE_BEND = TIP - FACE_JOIN;
-const CREAM: Pt[] = [[0.47, 8.51], [0.58, 8.42], [0.7, 8.32], [0.8, 8.225], [0.87, 8.16], [RED0, SIDE_BEND]];
+const CREAM: Pt[] = [[0.47, 8.295], [0.58, 8.21], [0.7, 8.115], [0.8, 8.025], [0.87, 7.965], [RED0, SIDE_BEND]];
 /** The strip of the skirt left over the bogies: its foot. */
 export const ARCH_TOP = 0.755;
 const at = (t: Pt[], y: number): number => {
@@ -238,7 +238,7 @@ function endGear(m: MeshBuilder, n: CabNose, e: number): void {
     // the row of points at height y, `off` inside the skin, its ends at the arches' edges
     const row = (y: number, off: number): Vec3[] => {
       const mid = LATS.map((lat): Vec3 => { const f = n.frameAt(lat, y); return [f.p[0] - f.n[0] * off, y, f.p[2] - f.n[2] * off]; });
-      const end = (z: number): Vec3 => [e * Math.max(balmArch(y) + 0.004, 8.06), y, Math.sign(z) * (at(TUCK, y) - off)];
+      const end = (z: number): Vec3 => [e * Math.max(balmArch(y) + 0.004, 7.865), y, Math.sign(z) * (at(TUCK, y) - off)];
       return [end(mid[0]![2]), ...mid, end(mid[mid.length - 1]![2])];
     };
     const rows = [row(0.55, -0.003), row(0.556, 0.02), row(0.62, 0.02), row(0.72, 0.02), row(0.88, 0.02)];

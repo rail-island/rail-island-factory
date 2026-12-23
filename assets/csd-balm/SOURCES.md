@@ -25,7 +25,7 @@ The raster gives the length over buffers, the section, the bogies' centres and t
 - door leaves ending at 1.16 m over a riser and an open step well; lamps at 1.49 m; buffers at 1.04 m;
 - a 2.30 m bogie wheelbase, as lettered on the bogie (the XML has 2.10 m).
 
-The pivots are lettered 12.63 m on the car, 12.70 m in the model. The railcar's body is 18.50 m over the buffers; the model keeps its 19.10 m, so the ends beyond the doors are spread by 5 %. Guessed: the underfloor between the skirts, the lettering too small to read, the colour of the lenses.
+The pivots are lettered 12.63 m on the car, 12.70 m in the model. The railcar's body is 18.50 m over the buffers; so is the model (the XML has 19.10 m). Guessed: the underfloor between the skirts, the lettering too small to read, the colour of the lenses.
 
 ## Running number
 

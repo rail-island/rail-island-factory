@@ -23,7 +23,7 @@ vlakosimdb vehicles (each with its design, parameters, native folder and centre)
 | id | title | what it is | over buffers | running gear | triangles |
 |---|---|---|---|---|---|
 | `veh-csd-classic-green-coach` | CSD Classic Green Coach | Y-type corridor coach, green with a yellow cant line and grey roof: two toilets, drop-light sash bars, end doors and UIC gangways; `variant=classA` nine 1st class compartments (vlakosimdb CSD A), `classB` ten 2nd class (CSD B) | 24.50 m | bogies 17.10 m apart, 2.50 m wheelbase | about 5,900 (classA) |
-| `veh-csd-balm` | CSD Balm | the M 240.0 railcar's trailer, drawn from photographs in a module of its own: the railcar's rounded, domed ends with one curved pane round each corner, cream skirts with open step wells | 19.10 m | bogies 12.70 m apart, 2.30 m wheelbase | about 15,600 |
+| `veh-csd-balm` | CSD Balm | the M 240.0 railcar's trailer, drawn from photographs in a module of its own: the railcar's rounded, domed ends with one curved pane round each corner, cream skirts with open step wells | 18.50 m | bogies 12.70 m apart, 2.30 m wheelbase | about 15,600 |
 | `veh-csd-bam` | CSD Bam | 22 m trailer coach, red with a cream window band and grey roof, twelve windows, end doors with steps and short end gangways | 22.20 m | bogies 14.80 m apart, 2.80 m wheelbase | about 5,700 |
 | `veh-csd-bdmtee` | CSD Bdmtee | 26.4 m green commuter coach with two pairs of double doors set in from the ends and seven roof ventilators | 26.40 m | bogies 19.00 m apart, 2.50 m wheelbase | about 6,200 |
 | `veh-csd-be31` | CSD Be31 | two-axle coach with narrower enclosed end vestibules (side and end doors), seven windows and a toilet | 15.50 m | two axles 9.40 m apart, leaf springs | about 3,900 |
@@ -149,8 +149,8 @@ the next multiple of ten), which the tests verify; the older national numbers
   boxes; the radii follow the native side textures and the body floors.
 - **Balm** (`csdBalm.ts`, `csdBalmEnd.ts`) follows its photographs, not the raster, and shares the
   end's surface and the bogies with the M 240.0 ([czech-dmus.md](czech-dmus.md)). Four equal windows
-  between the doors, the toilet outside them on one side only. The end doors stay shut. It keeps
-  its 19.10 m; the railcar's body is 18.50 m, so the ends beyond the doors are spread by 5 %.
+  between the doors, the toilet outside them on one side only. The end doors stay shut. It is
+  18.50 m over the buffers, the published length of the railcar whose body it is (the XML has 19.10 m).
 - **Bi20** has no buffers in its XML: the model adds standard buffers 0.3 m
   beyond each platform. Its platforms are a floor frame with three side steps
   each (the steps the native side BMP paints on the XML's solid block).

@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/window-1/frame"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "tolerancePixels": 2.7,
+   "uncertainty": "Followed the photographs: the measured window. The car is drawn at its published 18.50 m, 0.6 m shorter than the drawing."
   },
   {
    "id": "R02",
@@ -35,7 +35,7 @@
     "body/right-side/window-2/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/window-3/frame"
    ],
-   "tolerancePixels": 5.01,
-   "uncertainty": "Followed the photographs: the toilet's frosted window stands here, 0.8 m wide."
+   "tolerancePixels": 5.2,
+   "uncertainty": "Followed the photographs: the toilet's frosted window stands here, 0.8 m wide. The car is drawn at its published 18.50 m, 0.6 m shorter than the drawing."
   },
   {
    "id": "R04",
@@ -137,7 +137,7 @@
     "body/right-side/window-8/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "R09",
@@ -154,7 +154,7 @@
     "body/right-side/window-9/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "R10",
@@ -171,7 +171,7 @@
     "body/right-side/window-10/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "R11",
@@ -255,8 +255,8 @@
    "nodes": [
     "body/left-side/window-1/frame"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "tolerancePixels": 2.7,
+   "uncertainty": "Followed the photographs: the measured window. The car is drawn at its published 18.50 m, 0.6 m shorter than the drawing."
   },
   {
    "id": "L02",
@@ -273,7 +273,7 @@
     "body/left-side/window-2/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "L03",
@@ -290,7 +290,7 @@
     "body/left-side/window-3/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "L04",
@@ -375,7 +375,7 @@
     "body/left-side/window-8/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "L09",
@@ -392,7 +392,7 @@
     "body/left-side/window-9/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "L10",
@@ -409,7 +409,7 @@
     "body/left-side/window-10/frame"
    ],
    "tolerancePixels": 2.01,
-   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
+   "uncertainty": "Followed the photographs: the measured window."
   },
   {
    "id": "L11",
