@@ -1,14 +1,16 @@
 # DB 642 Desiro source references
 
 **Covers** - provenance of the DB 642 Desiro model (`proc-vehicle-db-642`): photographs and published figures.
-**Code** - `generator/deBr642.ts`
+**Code** - `generator/deBr642.ts`, `generator/deBr642Nose.ts`, `generator/deBr642Car.ts`
 **See also** - [the reference](../../docs/models/germany-trains.md)
 
 ## Photographs
 
-Downloaded from Wikimedia Commons at 1280 px wide. All show class 642 in DB Regio's traffic red;
-the Erzgebirgsbahn's units wear the same paint with the name behind the cab. Running numbers on the
-model: 642 620 (DB Regio, Augsburg) and 642 055 (Erzgebirgsbahn, Scharfenstein).
+Downloaded from Wikimedia Commons at 1280 px wide. All but the last show class 642 in DB Regio's traffic red;
+the Erzgebirgsbahn's units wear the same paint with their own name. Running numbers on the
+model: 642 620 (DB Regio, Augsburg) and 642 055-8 (Erzgebirgsbahn, Scharfenstein). Cameras fitted to the
+Scharfenstein (1.7 px rms), Paunsdorf (2.2), Annaberg (2.4) and Augsburg (4.6, a wide lens) photographs lie on the body shell of the
+sister OBB 5022 (`generator/atObb5022Nose.ts`), so both models share it.
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
@@ -20,6 +22,7 @@ model: 642 620 (DB Regio, Augsburg) and 642 055 (Erzgebirgsbahn, Scharfenstein).
 | `photo-br-642-713-der-sudostbayernbahn-bei-einer-uberfuhrung.jpg` | Br 642 713 der Südostbayernbahn bei einer Überführung.jpg | https://commons.wikimedia.org/wiki/File:Br_642_713_der_S%C3%BCdostbayernbahn_bei_einer_%C3%9Cberf%C3%BChrung.jpg | Pepe Deutsch | CC BY-SA 4.0 | three-quarter: the cab's black side band, the roof's cooler fairing |
 | `photo-dbag-642-rb-73-pfronten-2022.jpg` | DBAG-642-RB-73-Pfronten-2022.jpg | https://commons.wikimedia.org/wiki/File:DBAG-642-RB-73-Pfronten-2022.jpg | Tuxyso | CC BY-SA 4.0 | front: the DB logo and lamps |
 | `photo-dbag-class-642-control-panel.jpg` | DBAG Class 642-control panel.JPG | https://commons.wikimedia.org/wiki/File:DBAG_Class_642-control_panel.JPG | Masur | Public domain | the cab (not modelled) |
+| `photo-i12-576-hp-paunsdorf-642-847.jpg` | I12 576 Hp Paunsdorf, 642 847.jpg | https://commons.wikimedia.org/wiki/File:I12_576_Hp_Paunsdorf,_642_847.jpg | Falk2 | CC BY-SA 4.0 | the same type leased to the Mitteldeutsche Regiobahn: roof fairings, silencer and stack, cab window only; its paint and marks are not used |
 
 ## Published figures
 

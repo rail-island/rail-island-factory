@@ -28,7 +28,7 @@ export const HIGH_BAND: Pt = [2.05, 3.11];
 // tables
 
 /** Station by station from the recess up and back to the joint: the dividing curve [d, y, z], the front's centre line [d, y], the powers of the front's bow back and down across its half width. */
-const STATIONS: ReadonlyArray<{ edge: Vec3; mid: Pt; back: number; down: number }> = [
+export const STATIONS: ReadonlyArray<{ edge: Vec3; mid: Pt; back: number; down: number }> = [
   { edge: [0.62, 1.42, 0.9], mid: [0.43, 1.42], back: 2.4, down: 2 },
   { edge: [0.69, 1.56, 0.925], mid: [0.45, 1.56], back: 2.4, down: 2 },
   { edge: [0.87, 1.89, 0.985], mid: [0.54, 1.89], back: 2.4, down: 2 },
@@ -49,14 +49,14 @@ const STATIONS: ReadonlyArray<{ edge: Vec3; mid: Pt; back: number; down: number 
 /** The stations of the panel's foot, the Cityjet's red line, the bar's foot and top, the windscreen's head. */
 const PANEL = 1, LINE = 2, LINE_TOP = 3, BAR = 4, BAR_TOP = 5, HEAD = 9;
 /** Columns of the front by share of the half width. */
-const SHARES: readonly number[] = [0, 0.22, 0.44, 0.63, 0.79, 0.91, 0.965, 1];
+export const SHARES: readonly number[] = [0, 0.22, 0.44, 0.63, 0.79, 0.91, 0.965, 1];
 
 /** The dividing curve from the apron up: the recess's side below the stations. */
-const EDGE: Vec3[] = [[0.5, BODY.grey, 0.775], [0.56, 1.16, 0.835], ...STATIONS.map((s): Vec3 => s.edge)];
+export const EDGE: Vec3[] = [[0.5, BODY.grey, 0.775], [0.56, 1.16, 0.835], ...STATIONS.map((s): Vec3 => s.edge)];
 /** The half width where the flank has reached the body's own section, by height. */
-const fullHalf = (y: number): number => (y <= BODY.S ? BODY.W : y <= BODY.crease[0] ? BODY.W + ((y - BODY.S) * (BODY.crease[1] - BODY.W)) / (BODY.crease[0] - BODY.S) : BODY.crease[1] + ((y - BODY.crease[0]) * (BODY.edge[1] - BODY.crease[1])) / (BODY.edge[0] - BODY.crease[0]));
+export const fullHalf = (y: number): number => (y <= BODY.S ? BODY.W : y <= BODY.crease[0] ? BODY.W + ((y - BODY.S) * (BODY.crease[1] - BODY.W)) / (BODY.crease[0] - BODY.S) : BODY.crease[1] + ((y - BODY.crease[0]) * (BODY.edge[1] - BODY.crease[1])) / (BODY.edge[0] - BODY.crease[0]));
 /** The flank's half width d behind the coupler, on the row starting at p: an elliptic swelling to the full body 3 m back. */
-function swell(p: Vec3, d: number): number {
+export function swell(p: Vec3, d: number): number {
   const s = Math.max(0, Math.min(1, (d - p[0]) / Math.max(0.05, 3.05 - p[0]))), w = fullHalf(p[1]);
   return p[2] + (w - p[2]) * (1 - (1 - s) ** 3.1);
 }
@@ -81,14 +81,14 @@ const APRON_D: readonly number[] = [0.5, 0.6, 0.78, 1.05, 1.43, 1.95, 2.6, 3.15,
 // ---------------------------------------------------------------------------
 // drawing on grids
 
-type Grid = Vec3[][];
-interface Tri { mat: string; p: Vec3[]; n: Vec3 }
+export type Grid = Vec3[][];
+export interface Tri { mat: string; p: Vec3[]; n: Vec3 }
 const minus = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (u: Vec3, v: Vec3): Vec3 => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
 const length = (u: Vec3): number => Math.hypot(u[0], u[1], u[2]);
 
 /** The grid's cells in [d, y, z], each split along its shorter diagonal, facing `turn` times (along the rows x along the columns); `paint` names the cell's colour ("" leaves it open). */
-function cells(g: Grid, turn: number, paint: (i: number, j: number) => string): Tri[] {
+export function cells(g: Grid, turn: number, paint: (i: number, j: number) => string): Tri[] {
   const out: Tri[] = [];
   const add = (mat: string, a: Vec3, b: Vec3, c: Vec3): void => {
     const q = cross(minus(b, a), minus(c, a)), l = length(q);
@@ -104,7 +104,7 @@ function cells(g: Grid, turn: number, paint: (i: number, j: number) => string): 
   return out;
 }
 /** Triangles drawn on side s. */
-function put(m: MeshBuilder, X: At, e: number, tris: readonly Tri[], s: number): void {
+export function put(m: MeshBuilder, X: At, e: number, tris: readonly Tri[], s: number): void {
   for (const t of tris) m.facets(t.mat, t.p.map((p): Vec3 => [X(p[0]), p[1], s * p[2]]), [-e * t.n[0], t.n[1], s * t.n[2]]);
 }
 /** The part of a convex polygon on the left of a - b. */
@@ -124,7 +124,7 @@ function areaOf(p: readonly Pt[]): number {
   return sum / 2;
 }
 /** Convex polygons laid `proud` on a skin's triangles on side s, cut along its folds: [z, y] seen from ahead (`axis` 2, z positive) or [d, y] seen from the side (`axis` 0). */
-function lay(m: MeshBuilder, X: At, e: number, s: number, skin: readonly Tri[], axis: 0 | 2, mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number): void {
+export function lay(m: MeshBuilder, X: At, e: number, s: number, skin: readonly Tri[], axis: 0 | 2, mat: string, polys: ReadonlyArray<readonly Pt[]>, proud: number): void {
   for (const t of skin) {
     const flat = t.p.map((p): Pt => [p[axis], p[1]]);
     const whole = areaOf(flat);
@@ -147,11 +147,11 @@ function lay(m: MeshBuilder, X: At, e: number, s: number, skin: readonly Tri[], 
     }
   }
 }
-const threes = (t: readonly Pt[]): Pt[][] => { const out: Pt[][] = []; for (let i = 0; i + 2 < t.length; i += 3) out.push([t[i]!, t[i + 1]!, t[i + 2]!]); return out; };
-const disc = (u: number, v: number, a: number, b: number, n: number): Pt[] => Array.from({ length: n }, (_, i): Pt => [u + a * Math.cos((i / n) * 2 * Math.PI), v + b * Math.sin((i / n) * 2 * Math.PI)]);
-const rect = (u0: number, u1: number, v0: number, v1: number): Pt[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
+export const threes = (t: readonly Pt[]): Pt[][] => { const out: Pt[][] = []; for (let i = 0; i + 2 < t.length; i += 3) out.push([t[i]!, t[i + 1]!, t[i + 2]!]); return out; };
+export const disc = (u: number, v: number, a: number, b: number, n: number): Pt[] => Array.from({ length: n }, (_, i): Pt => [u + a * Math.cos((i / n) * 2 * Math.PI), v + b * Math.sin((i / n) * 2 * Math.PI)]);
+export const rect = (u0: number, u1: number, v0: number, v1: number): Pt[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
 /** The quads between two curves [d, y] over their common span, cut at the knots of both. */
-function between(low: readonly Pt[], high: readonly Pt[]): Pt[][] {
+export function between(low: readonly Pt[], high: readonly Pt[]): Pt[][] {
   const a = Math.max(low[0]![0], high[0]![0]), b = Math.min(low[low.length - 1]![0], high[high.length - 1]![0]);
   const ks = [...new Set([a, b, ...low.map((p) => p[0]), ...high.map((p) => p[0])])].filter((d) => d >= a - 1e-9 && d <= b + 1e-9).sort((p, q) => p - q), out: Pt[][] = [];
   for (let i = 0; i + 1 < ks.length; i++) {
@@ -195,7 +195,7 @@ export function obbMark(): Pt[] {
 
 const FRONT: Grid = STATIONS.map((s) => SHARES.map((f): Vec3 => [s.mid[0] + (s.edge[0] - s.mid[0]) * f ** s.back, s.mid[1] + (s.edge[1] - s.mid[1]) * f ** s.down, s.edge[2] * f]));
 /** The flank's columns by share of the way from the dividing curve to the joint. */
-const FLANK_T: readonly number[] = [0, 0.05, 0.12, 0.22, 0.35, 0.52, 0.74, 1];
+export const FLANK_T: readonly number[] = [0, 0.05, 0.12, 0.22, 0.35, 0.52, 0.74, 1];
 const FLANK: Grid = EDGE.map((p) => FLANK_T.map((t): Vec3 => { const d = p[0] + (JOIN - p[0]) * t; return [d, p[1], t === 1 ? fullHalf(p[1]) : swell(p, d)]; }));
 /** The apron, row by row from its top: LIP's columns, then the flank's. */
 const APRON_GRID: Grid = APRON.map(([y, inset, end]): Vec3[] => {
@@ -212,7 +212,7 @@ const APRON_GRID: Grid = APRON.map(([y, inset, end]): Vec3[] => {
 APRON_GRID[0]![LIP.length - 1] = [0.5, BODY.grey, 0.775];
 
 const FLANK_SKIN: readonly Tri[] = cells(FLANK, -1, () => "flank");
-const APRON_SKIN: readonly Tri[] = cells(APRON_GRID, 1, (i, j) => (i === 0 && j < LIP.length - 1 ? "" : "skirtG"));
+export const APRON_SKIN: readonly Tri[] = cells(APRON_GRID, 1, (i, j) => (i === 0 && j < LIP.length - 1 ? "" : "skirtG"));
 /** The number strip and the lamp panel, which the number, the letters and the lamps are laid on. */
 const PANEL_SKIN: readonly Tri[] = cells(FRONT.slice(0, BAR + 1), -1, () => "maskBlack");
 const SCREEN_SKIN: readonly Tri[] = cells(FRONT.slice(BAR_TOP, HEAD + 1), -1, () => "maskBlack");
@@ -324,7 +324,7 @@ function flank(m: MeshBuilder, X: At, e: number, cityjet: boolean, number: strin
   }
 }
 /** A convex polygon grown by g away from its middle, side by side. */
-function grown(q: readonly Pt[], g: number): Pt[] {
+export function grown(q: readonly Pt[], g: number): Pt[] {
   const c: Pt = [q.reduce((a, p) => a + p[0], 0) / q.length, q.reduce((a, p) => a + p[1], 0) / q.length];
   const lines = q.map((p, i): readonly [Pt, Pt] => {
     const r = q[(i + 1) % q.length]!, u: Pt = [r[0] - p[0], r[1] - p[1]], l = Math.hypot(u[0], u[1]);
@@ -391,7 +391,7 @@ function face(m: MeshBuilder, X: At, e: number, cityjet: boolean, number: string
 }
 
 /** The recess behind the panel, the automatic coupler in it, what closes the apron. */
-function frontGear(m: MeshBuilder, X: At, e: number): void {
+export function frontGear(m: MeshBuilder, X: At, e: number): void {
   const cube = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number): void => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, Math.min(z0, z1), Math.max(z0, z1));
   const BACK = 1.15;
   const quad = (mat: string, a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3): void => { const q = [a, b, c, a, c, d].map((p): Vec3 => [X(p[0]), p[1], p[2]]); m.facets(mat, q, n); };

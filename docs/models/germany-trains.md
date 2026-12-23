@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts`, `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deSteam01.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deSteam01.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -17,7 +17,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | `proc-vehicle-db-ice-t` | ICE T | series, cab face, tilting section (`deIceT.ts`) | `unit`, `cars`, `livery` (`dbIce`, `obb`) | 27.45 / 25.9 m, bogie centres 19.0 m; the end cars' pantographs; 230 km/h |
 | `proc-vehicle-db-ice2` | ICE 2 | ICE 1 builder (`ice2` option) + series cab face (`deIce2.ts`) | `unit` (`powerCar`, `coach`, `drivingTrailer`, `train`), `cars` (`2` .. `8`, `4`, with `train`) | power car and coaches in the ICE 2's paint, a 26.40 m driving trailer with the 402's face, the full push-pull train; 280 km/h |
 | `proc-vehicle-db-423` | DB 423 | series, cab face, Jacobs (`deBr423.ts`) | `unit`, `cars` 2 - 4, `livery` (`sBahn`) | Bo'(Bo')(2')(Bo')Bo', end cars 18.24 m to the joint, middle cars 15.46 m, 67.4 m; one pantograph; 140 km/h |
-| `proc-vehicle-db-642` | DB 642 Desiro | series, diesel, cab face, Jacobs (`deBr642.ts`) | `unit` (`endCar`, `train`), `cars` 2, `livery` (`dbRegio`, `erzgebirgsbahn`) | B'2'B', two cars, 41.7 m, 2 x 275 kW; 120 km/h |
+| `proc-vehicle-db-642` | DB 642 Desiro | series, diesel, own cab, Jacobs (`deBr642.ts`) | `unit` (`endCar`, `train`), `cars` 2, `livery` (`dbRegio`, `erzgebirgsbahn`) | B'2'B', two cars, 41.7 m, 2 x 275 kW; 120 km/h |
 | `proc-vehicle-db-650` | RegioShuttle RS1 | series, diesel, single, cab face (`deBr650.ts`) | `livery` (`dbRegio`, `odeg`) | 25.5 m over buffers, 2.9 m wide; 120 km/h |
 | `proc-vehicle-db-vt98` | Uerdingen railbus VT 98 | series, diesel, single, cab face (`deVt98.ts`) | `livery` (`dbRed`, `orientRed`) | 13.95 m over buffers, 2.92 m wide, two axles 6 m apart; 90 km/h |
 | `proc-vehicle-drg-svt877` | Fliegender Hamburger | series, diesel, cab face, Jacobs (`deSvt877.ts`) | `unit`, `cars` 2, `livery` (`drg`, `dbVt04`) | 2'Bo'2', two cars on three bogies, 41.92 m; 2 x 302 kW, 160 km/h |
@@ -79,11 +79,12 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   cars on five bogies (Jacobs bogies under the joints); three double plug doors a side on
   every car; S-Bahn red with the light grey band, light grey doors; the unit's single
   pantograph on the second car beside the middle joint; air conditioning on every car.
-- **Desiro 642** (`deBr642.ts`). The grey cap rolling down to the windscreen, which leans
-  back and wraps round deep corners as one lens with the display; the protruding lower
-  bumper with the coupler recess, the light grey stripe wrapping round it. Four high-floor
-  windows, one double door a side and five taller low-floor windows; the two cars share a
-  Jacobs bogie (`jacobsInset`). The Erzgebirgsbahn's units wear DB Regio red with their name.
+- **Desiro 642** (`deBr642.ts`, the cab in `deBr642Nose.ts`, sides, roof and hatch in `deBr642Car.ts`). The body
+  shell, window places and bogies are the OBB 5022's (`atObb5022Nose.ts`, `atObb5022Car.ts`): cameras fitted to
+  four photographs put the class on them. Its own: the grey dome, the lamp panel with the DB sign, the grey window arch,
+  the white stripe, the humped roof fairings, the hatch. DB Regio 642 620 has the first class (yellow line) behind the
+  leading cab, the Erzgebirgsbahn's 642 055-8 behind the far one, its large name on each car's left side only. The lamps
+  and the display lie on the panel's glass, not 0.25 m behind it. Test: `test/face-db642.test.ts`.
 - **RegioShuttle RS1** (`deBr650.ts`). The same cab face at both ends: upright to the lamps,
   leaning back past the windscreen in its black surround and rounding into the roof 1.2 m
   back; round headlights, buffers and screw coupling. Two 1.6 m double doors a side, the

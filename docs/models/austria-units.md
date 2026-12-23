@@ -190,7 +190,7 @@
 ## OBB 5022 Desiro (`proc-vehicle-obb-5022`)
 
 Series kit figures and paints in `atObb5022.ts`, the cab in `atObb5022Nose.ts`, sides, roof, skirt and bogies in
-`atObb5022Car.ts`; measurements are comments there, photographs in `assets/obb-5022/`. Its sister DB 642 shares nothing with it.
+`atObb5022Car.ts`; measurements are comments there, photographs in `assets/obb-5022/`. The DB 642 is drawn on its body shell and bogies: a change here moves both.
 `unit` endCar / train; `livery` obb (delivery paint, 5022 007-8) / cityjet (the repaint since 2017, 5022 056-3). 41.7 m, 2.83 m
 wide, B'2'B', 70.3 t, 2 x 315 kW (021 - 060 2 x 335 kW), 120 km/h, 117 seats. Triangles: 12,657 an end car (Cityjet 13,924), 22,606 a train (Cityjet 25,124); distant model under 100 a car.
 Test: `test/face-obb5022.test.ts`. Deviations: the advertising paints, the door leaves' lettering and most small
