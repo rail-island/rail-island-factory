@@ -362,7 +362,7 @@ export interface ShinkansenSeries {
   fittings?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[]; rearEndCar?: boolean }) => void;
   /** The series' own bogie at xc, drawn in place of the kit's under every car (not on Jacobs joints): the Vande Bharat's. */
   drawBogie?: (m: MeshBuilder, xc: number) => void;
-  /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
+  /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs`, `jacobsInset` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
   drawJacobsBogie?: (m: MeshBuilder, xc: number) => void;
   /** The skirt runs uncut over the bogies (default open over each): a hem above their frames, the Vande Bharat's. */
   wholeSkirt?: boolean;
@@ -1068,7 +1068,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
       x0: slot.lo + GAP, x1: slot.hi - (k === 0 ? 0 : GAP),
       draw: () => {
         m.scope(`car ${k + 1}`, () => (slot.turned ? m.turned(cx, () => drawCar(m, def, X, o)) : drawCar(m, def, X, o)));
-        if (s.jacobsInset !== undefined && k + 1 < slots.length) m.scope(`jacobs bogie ${k + 1}`, () => m.bogie(() => bogieGeometry(m, slot.lo, def.truck), { sections: [k, k + 1] }));
+        if (s.jacobsInset !== undefined && k + 1 < slots.length) m.scope(`jacobs bogie ${k + 1}`, () => m.bogie(() => (s.drawJacobsBogie ? s.drawJacobsBogie(m, slot.lo) : bogieGeometry(m, slot.lo, def.truck)), { sections: [k, k + 1] }));
       },
     };
   });
