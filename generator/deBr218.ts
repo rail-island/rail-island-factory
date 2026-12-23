@@ -1,270 +1,157 @@
-// The DB class 218, the B'B' diesel-hydraulic of the V 160 family (Krupp,
-// Henschel, Krauss-Maffei, MaK, 1968-1979), on the box locomotive kit
-// (boxLocoKit.ts) with its own profile tables, measured on the photographs in
-// assets/db-218 (docs/models/germany-trains.md). A one-piece body with a cab at
-// each end, not a centre cab:
-// - the frame's skirt down to 0.9 m over the bogies, its lower edge sweeping up
-//   behind the outer wheels to the buffer beam under each end;
-// - the end: the upright lower face with the black lamp housing (two headlights
-//   outside, two red lamps inside, the horn grille between) over the ledge, the
-//   face leaning back through the band to the raked two-pane windscreen, its
-//   corners rounded in plan, the roof's front edge rounded down to it, a lamp
-//   on top;
-// - per side: the cab's two-pane side window, the cab door behind it, the
-//   machine room's windows and radiator grilles in the band under the roof, and
-//   the radiator grilles, small windows and DB emblem below, the cooling group
-//   at the "2" end on both sides;
-// - the exhaust pair amidships, the bogies 8.6 m apart with a 2.8 m wheelbase
-//   and 1,000 mm wheels, the fuel tank between them.
+// The DB class 218, the last of the V 160 family's B'B' diesel-hydraulics (Krupp, Henschel, Krauss-Maffei, MaK, 1968-1979): its
+// liveries, each after a photographed engine with that engine's fittings and number, and the distant model. The body is
+// deBr218Body.ts on the skin of deBr218Skin.ts, everything below it deBr218Under.ts. Published figures: 16,400 mm over the
+// buffers, 3,000 mm wide, pivots 8,600 mm apart, 2,800 mm in a bogie, wheels of 1,000 mm; the rest is measured on photographs
+// (assets/db-218/SOURCES.md; docs/models/germany-trains.md). +X is the engine's "2" end.
+// Metres, +X forward, +Y up, +Z right, the rail top at y = 0. No `node:` imports.
 
-import type { MaterialSpec, MeshBuilder, Ring } from "./meshBuilder.ts";
-import { ngon } from "./meshBuilder.ts";
+import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
-import { boxLocoLod, buildBoxLoco, type EndItem, type LocoSpec, type SideItem } from "./boxLocoKit.ts";
-import type { Band } from "./cd163.ts";
-import { c } from "./czElectricKit.ts";
+import { KIT_PALETTE, c } from "./czElectricKit.ts";
 import { enumParam } from "./emuParts.ts";
-import { block } from "./vehicleParts.ts";
-import { exhaust } from "./dieselParts.ts";
+import { locoLod } from "./lodLocos.ts";
+import { BAND_END, BAND_Y, PEBBLE, SCREEN, SEAM, br218Body, type Look } from "./deBr218Body.ts";
+import { CROWN, EAVE, FOOT, HW, NOSE, ROOF_HW } from "./deBr218Skin.ts";
+import { BUFFERS, HALF_BASE, PIVOT, br218Bogie, br218End, br218Tank } from "./deBr218Under.ts";
 
-/** Length over the buffers (16.4 m), half of it, and the end face's |x| (the buffer beam). */
-export const BR218_LENGTH = 16.4;
-const HALF = BR218_LENGTH / 2;
-const N = HALF - 0.65;
-/** The body's half width (3.0 m over the sides). */
-const W = 1.5;
-/** The skirt's bottom, the ledge under the lamp housing (the frame's top), the band under the roof, the roof's edge and crown. */
-const SKIRT = 0.9;
-const LEDGE = [1.5, 1.58] as const;
-const BAND = 3.05;
-const EAVE = 3.9;
-const ROOF = 4.25;
-/** The bogies' centres (8.6 m apart), half their wheelbase (2.8 m) and the wheels' radius (1,000 mm). */
-const PIVOT = 4.3;
-const AXLE = 1.4;
-const WHEEL_R = 0.5;
-/** The lamp housing's height and half width, and how far it stands off the face. */
-const LAMPS = [1.64, 1.98] as const;
-const LAMP_HW = 1.12;
-const LAMP_OUT = 0.07;
-
-/**
- * The end's centre line [y, |x|], bottom first: the skirt's lower edge sweeping
- * up behind the outer wheel to the underside of the end, the upright face with
- * the lamps, the face leaning back to the windscreen, the raked windscreen and
- * the roof's rounded front edge.
- */
-const TIP: ReadonlyArray<readonly [number, number]> = [
-  [SKIRT, 5.95], [1.05, 6.32], [1.2, 6.62], [1.35, 6.84], [1.46, 6.95], [LEDGE[0], N],
-  [2.2, N - 0.01], [2.6, N - 0.05], [3.1, N - 0.17], [3.85, N - 0.48], [3.98, N - 0.6], [4.1, N - 0.78], [4.2, N - 1.02], [ROOF, N - 1.28],
-];
-/** The half width [y, hw]: upright to the band, leaning in under the roof, the roof's rounded edges. */
-const HW: ReadonlyArray<readonly [number, number]> = [[SKIRT, W], [BAND, W], [EAVE - 0.05, W - 0.08], [3.98, W - 0.14], [4.1, W - 0.28], [4.2, W - 0.52], [ROOF, W - 0.78]];
-/** The end in plan at height y and half width w: flat across the middle, the corners rounded 0.32 m back (flat under the face). */
-function plan(y: number, w: number): ReadonlyArray<readonly [number, number]> {
-  // the corners round further back above the waist, toward the windscreen and the roof
-  const k = y < LEDGE[0] - 0.01 ? 0.15 : 1 + 0.8 * Math.min(1, Math.max(0, (y - 2.8) / 1.1));
-  return [[0, 0], [w * 0.6, 0.012 * k], [w * 0.78, 0.05 * k], [w * 0.88, 0.11 * k], [w * 0.95, 0.2 * k], [w, 0.32 * k]];
-}
+export const BR218_LENGTH = 2 * BUFFERS;
 
 interface Livery {
   title: string;
   palette: Record<string, MaterialSpec>;
-  side: readonly Band[];
-  end: readonly Band[];
-  /** The grey band under the roof between the cabs (the machine room's windows). */
-  windowBand?: boolean;
-  /** The ledge's and the buffer beam's paint. */
-  ledge: string;
+  look: Look;
+  /** The buffer beam's paint. */
   beam: string;
-  /** Paint on the face: a band, the emblem, the number's place. */
-  face: EndItem[];
-  number: string;
 }
 
-/** The DB emblem on the face: a frame and its field, centred at height y. */
-const emblem = (y: number, frame: string, field: string): EndItem[] => [
-  { kind: "paint", name: "emblem", z: [-0.24, 0.24], y: [y - 0.2, y + 0.2], mat: frame, layer: 1 },
-  { kind: "paint", name: "emblem field", z: [-0.2, 0.2], y: [y - 0.16, y + 0.16], mat: field, layer: 2 },
-  { kind: "paint", name: "emblem letters", z: [-0.12, 0.12], y: [y - 0.09, y + 0.09], mat: frame, layer: 3 },
-];
-
-const GREY = c("#6a6d70", 0.65);
-const ROOF_GREY = c("#5b5e61", 0.75);
-const DARK = c("#2f3134", 0.75);
+const BASE: Record<string, MaterialSpec> = {
+  ...KIT_PALETTE,
+  underframe: c("#1c1d1e", 0.85),
+  hollow: c("#0f1011", 0.9),
+  rubber: c("#17181a", 0.7),
+  wiper: c("#141516", 0.7),
+  bogie: c("#2b2c2d", 0.8),
+  bogieLight: c("#3d3f41", 0.75),
+  sandbox: c("#353739", 0.75),
+  spring: c("#4a4d50", 0.6),
+  tank: c("#3a3c3e", 0.7),
+  tankSeam: c("#66696b", 0.7),
+  steel: c("#55504b", 0.6),
+  wheel: c("#3a3632", 0.8),
+  buffer: c("#242526", 0.7),
+  bufferRod: c("#4b4d4f", 0.55),
+  bufferHead: c("#6b6d6d", 0.6),
+  hose: c("#2a2b2c", 0.75),
+  hoseCock: c("#b3261e", 0.6),
+  label: c("#e4e4e0", 0.6),
+  ladder: c("#3a3c3e", 0.7),
+  stepEdge: c("#b9bab8", 0.6),
+  roof: c("#55575a", 0.75),
+  roofSeam: c("#2a2b2d", 0.8),
+  roofDark: c("#333537", 0.8),
+  roofDuct: c("#494b4e", 0.75),
+  whistle: c("#8d8a82", 0.6),
+  exhaust: c("#5e4a40", 0.85),
+  exhaustIn: c("#2b2523", 0.9),
+  band: c("#5f6469", 0.55),
+  bandSeam: c("#34373a", 0.7),
+  louvre: c("#1f2123", 0.8),
+  slat: c("#6b6f73", 0.6),
+  mesh: c("#34383c", 0.75),
+  meshLine: c("#4d5257", 0.75),
+  bandRim: c("#c4c7c8", 0.45),
+  lampPanel: c("#5d5f5e", 0.6),
+  lampEdge: c("#b2b4b3", 0.5),
+  lampRing: c("#d3d5d4", 0.4),
+  chrome: c("#c5c8c9", 0.4),
+  bracket: c("#9b9d9c", 0.6),
+  lampSide: c("#55585a", 0.65),
+  topRing: c("#4a4c4e", 0.6),
+  flash: c("#e5b72c", 0.6),
+  white: c("#f2f2ee", 0.5),
+  smallText: c("#c9cbc9", 0.6),
+};
 
 const LIVERIES: Record<string, Livery> = {
-  // 218 209-5 as delivered: purple red, the beige line over the grey frame, the beige emblem
+  // 218 209-5 in the seventies: purple red over a black frame with the cream line, no hoods on the exhausts yet
   purpleRed: {
     title: "Purple red",
-    palette: { body: c("#7e1a26"), frameGrey: c("#3c3e41", 0.7), cream: c("#e0cfa0"), roofGrey: ROOF_GREY, beam: DARK, plate: c("#7e1a26") },
-    side: [[0.4, LEDGE[0], "frameGrey"], [LEDGE[0], LEDGE[0] + 0.07, "cream"], [LEDGE[0] + 0.07, EAVE, "body"], [EAVE, 4.4, "roofGrey"]],
-    end: [[0.4, LEDGE[0], "frameGrey"], [LEDGE[0], EAVE, "body"], [EAVE, 4.4, "roofGrey"]],
-    ledge: "cream",
-    beam: "beam",
-    face: [...emblem(2.55, "cream", "body"), { kind: "plate", name: "number", z: [-0.45, 0.45], y: [2.2, 2.34] }],
-    number: "218 209-5",
+    palette: {
+      body: c("#8a1c25"), bodySeam: c("#5c1118", 0.7), bodyShade: c("#5e1219", 0.7), frameGrey: c("#33332f", 0.75), frameShade: c("#1e1e1c", 0.8), frameRail: c("#55544e", 0.6),
+      cream: c("#e3d5ae"), ledge: c("#e3d5ae"), shelf: c("#3b3b37", 0.75), bracket: c("#d8c79a", 0.6), topRing: c("#d9d4c6", 0.5), ledgeShade: c("#24241f", 0.8), bandRim: c("#ebe6d5"), roof: c("#4b4640", 0.8), roofDuct: c("#3f3b36", 0.8), grilleField: c("#4d1419", 0.75), cooling: c("#26100f", 0.8), grilleSlat: c("#3a0f13", 0.8),
+      lampPanel: c("#4a433b", 0.6), lampEdge: c("#8b857a", 0.5), band: c("#59554f", 0.55), mesh: c("#2b2826", 0.75),
+    },
+    beam: "frameGrey",
+    look: {
+      low: [[0, SEAM, "frameGrey"], [SEAM, 9, "body"]], bandFrame: "bandRim", mesh: "mesh", ledge: "ledge", line: "cream",
+      grille: { field: "grilleField", cooling: "cooling", slats: "grilleSlat" },
+      emblem: "keks", mark: { ink: "cream" }, digits: "cream", number: "218 209-5", numberOnFace: "under", numberOnWall: "under", hoods: false, screenRim: "rubber", brackets: [-0.36],
+    },
   },
-  // 218 137-8 (DB Museum Koblenz): orient red, the pebble grey band round the lamps and over the ledge
+  // 218 137-8, the museum's engine in the City-Bahn's orient red with the pebble grey field round the lamps and the grilles
   orientRed: {
     title: "Orient red",
-    palette: { body: c("#d9481f"), pebble: c("#b9bab3", 0.6), roofGrey: ROOF_GREY, band: c("#45484b", 0.6), beam: c("#d9481f"), white: c("#f2f2ee"), navy: c("#1d2a44"), plate: c("#d9481f") },
-    side: [[0.4, 1.3, "body"], [1.3, 2.02, "pebble"], [2.02, EAVE, "body"], [EAVE, 4.4, "roofGrey"]],
-    end: [[0.4, LEDGE[0], "body"], [LEDGE[0], 2.02, "pebble"], [2.02, EAVE, "body"], [EAVE, 4.4, "roofGrey"]],
-    windowBand: true,
-    ledge: "pebble",
-    beam: "beam",
-    face: [...emblem(2.5, "white", "navy"), { kind: "plate", name: "number", z: [-0.45, 0.45], y: [2.17, 2.3] }],
-    number: "218 137-8",
+    palette: {
+      body: c("#e8481c"), bodySeam: c("#a83211", 0.7), bodyShade: c("#a5310f", 0.7), pebble: c("#b7b8ad", 0.6), frameShade: c("#7d7e75", 0.75), frameRail: c("#c3c4b9", 0.6),
+      ledge: c("#b7b8ad", 0.6), shelf: c("#b7b8ad", 0.6), ledgeShade: c("#77786f", 0.75), lowSeam: c("#85867c", 0.7), roof: c("#5a504a", 0.8), roofDuct: c("#4d4540", 0.8), band: c("#5b5450", 0.55), grilleSlat: c("#94958b", 0.7),
+      navy: c("#16233f"), mesh: c("#a9a69c", 0.7), meshLine: c("#8b887f", 0.7), slat: c("#504b48", 0.7), louvre: c("#5f5955", 0.75), bogie: c("#4a3a2e", 0.85), bogieLight: c("#5e4a3a", 0.85), sandbox: c("#54422f", 0.85), spring: c("#6d5543", 0.8),
+      tank: c("#4b5157", 0.7), lampPanel: c("#4a4c49", 0.5), smallText: c("#4a4b47", 0.7), bracket: c("#e8481c"), topRing: c("#cfd1d0", 0.4), digitsBlack: c("#1b1c1e", 0.7),
+    },
+    beam: "body",
+    look: {
+      low: [[0, PEBBLE[0], "body"], [PEBBLE[0], PEBBLE[1], "pebble"], [PEBBLE[1], 9, "body"]], bandFrame: "bandRim", mesh: "mesh", ledge: "ledge",
+      grille: { frame: "pebble", field: "pebble", slats: "grilleSlat" },
+      emblem: "keks", mark: { field: "navy", ink: "white", edge: "white" }, digits: "digitsBlack", number: "218 137-8", numberOnFace: "under", numberOnWall: "under", hoods: true, screenRim: "rubber", brackets: [-0.33, 0.34], digitOnDoor: true,
+    },
   },
-  // 218 400-0 (Munich): traffic red, the grey frame, the light grey band with the DB emblem on the face
+  // 218 400-0 at Munich: traffic red over the grey frame, the white field with the DB AG's emblem, the number over the crease
   trafficRed: {
     title: "Traffic red",
-    palette: { body: c("#d4111e"), frameGrey: GREY, roofGrey: ROOF_GREY, band: c("#5d6063", 0.6), light: c("#dcdedc", 0.55), beam: GREY, white: c("#f4f4f2"), plate: c("#d4111e") },
-    side: [[0.4, LEDGE[0], "frameGrey"], [LEDGE[0], EAVE, "body"], [EAVE, 4.4, "roofGrey"]],
-    end: [[0.4, LEDGE[0], "frameGrey"], [LEDGE[0], EAVE, "body"], [EAVE, 4.4, "roofGrey"]],
-    windowBand: true,
-    ledge: "frameGrey",
-    beam: "beam",
-    face: [
-      { kind: "paint", name: "light band", z: [-1.3, 1.3], y: [2.2, 2.55], mat: "light" },
-      ...emblem(2.38, "white", "body"),
-      { kind: "plate", name: "number", z: [-1.2, -0.35], y: [2.88, 3.0] },
-    ],
-    number: "218 400-0",
+    palette: {
+      body: c("#d01a1e"), bodySeam: c("#8e1014", 0.7), bodyShade: c("#87151a", 0.7), frameGrey: c("#5b5d5e", 0.7), frameShade: c("#333536", 0.8), ledge: c("#6c6e6f", 0.65), shelf: c("#646667", 0.65), ledgeShade: c("#2c2d2e", 0.8), lowSeam: c("#3a3b3c", 0.8),
+      frameRail: c("#9a9c9c", 0.6), light: c("#dfe0db", 0.55), grilleField: c("#7d1216", 0.75), cooling: c("#64100f", 0.75), grilleSlat: c("#a81a1d", 0.7), bandRim: c("#a4a8aa", 0.5), band: c("#666b70", 0.55), lampPanel: c("#6f7170", 0.55),
+    },
+    beam: "frameGrey",
+    look: {
+      low: [[0, SEAM, "frameGrey"], [SEAM, 9, "body"]], bandFrame: "bandRim", mesh: "mesh", ledge: "ledge",
+      grille: { field: "grilleField", cooling: "cooling", slats: "grilleSlat" },
+      emblem: "ag", mark: { ink: "body" }, faceBand: "light", digits: "white", number: "218 400-0", numberOnFace: "over", numberOnWall: "frame", hoods: true, screenRim: "bandRim", brackets: [-0.31, 0.36],
+    },
   },
 };
 
 export const BR218_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(LIVERIES).map(([k, v]) => [k, v.title])))];
-
-/** Both z signs of an end item (the kit lays each item as listed, at both ends). */
-function pair(item: EndItem): EndItem[] {
-  return [{ ...item, name: `${item.name} left` }, { ...item, name: `${item.name} right`, z: [-item.z[1], -item.z[0]] }];
-}
-
-/** The face: the windscreen, the slots under it, the signal brackets, the roof lamp and the livery's paint. */
-function faceItems(l: Livery): EndItem[] {
-  return [
-    ...pair({ kind: "window", name: "windscreen", z: [0.07, 1.06], y: [3.15, 3.82], mat: "rim", wiper: true }),
-    ...pair({ kind: "paint", name: "screen slot", z: [0.25, 0.95], y: [3.04, 3.075], mat: "black", layer: 1 }),
-    ...pair({ kind: "paint", name: "signal bracket", z: [0.26, 0.34], y: [2.62, 2.74], mat: "black", layer: 4 }),
-    ...l.face,
-    { kind: "lamp", name: "top headlight", z: [-0.085, 0.085], y: [4.03, 4.2], r: 0.075 },
-  ];
-}
-
-/** The side, x toward the "2" end: the cab items mirrored to both ends, the machine room as photographed (the same on both sides). */
-function sideItems(l: Livery): SideItem[] {
-  const up = [3.15, 3.78] as const;
-  const low = [1.74, 2.56] as const;
-  const upper: Array<[number, number]> = [[-4.5, -3.6], [-3.5, -2.6], [-2.05, -1.05], [-0.95, 0.2], [0.28, 0.86], [3.72, 4.48]];
-  return [
-    { kind: "door", name: "cab door", x: [4.75, 5.35], y: [0.95, BAND], rails: true, mirror: true },
-    { kind: "window", name: "cab window rear", x: [5.8, 6.24], y: [3.15, 3.8], mat: "rim", r: 0.08, mirror: true },
-    { kind: "window", name: "cab window front", x: [6.26, 6.78], y: [3.15, 3.8], mat: "rim", r: 0.08, mirror: true },
-    ...(l.windowBand ? [{ kind: "paint", name: "window band", x: [-5.74, 5.74], y: [BAND, EAVE + 0.02], mat: "band", layer: 0 } as SideItem] : []),
-    { kind: "window", name: "door window", x: [4.86, 5.6], y: up, mat: "rim", r: 0.06, mirror: true },
-    ...upper.map(([a, b], i): SideItem => ({ kind: "window", name: `room window ${i + 1}`, x: [a, b], y: up, mat: "rim", r: 0.06 })),
-    { kind: "grille", name: "upper grille 1", x: [0.94, 2.12], y: up, slats: "v", pitch: 0.06, mat: "slat", r: 0.04 },
-    { kind: "grille", name: "upper grille 2", x: [2.22, 3.32], y: up, slats: "v", pitch: 0.06, mat: "slat", r: 0.04 },
-    { kind: "grille", name: "radiator grille 1", x: [0.8, 1.87], y: low, slats: "v", pitch: 0.055, mat: "slat", r: 0.04 },
-    { kind: "grille", name: "radiator grille 2", x: [2.1, 3.1], y: low, slats: "v", pitch: 0.055, mat: "slat", r: 0.04 },
-    { kind: "grille", name: "radiator grille 3", x: [3.69, 4.25], y: low, slats: "v", pitch: 0.055, mat: "slat", r: 0.04 },
-    { kind: "window", name: "small window 1", x: [-3.75, -3.27], y: [1.8, 2.5], mat: "rim", r: 0.06 },
-    { kind: "window", name: "small window 2", x: [-1.9, -1.42], y: [1.8, 2.5], mat: "rim", r: 0.06 },
-    { kind: "paint", name: "emblem", x: [-0.42, -0.08], y: [2.26, 2.56], mat: l.face.find((i) => i.name === "emblem")!.mat!, layer: 1 },
-    { kind: "paint", name: "emblem field", x: [-0.39, -0.11], y: [2.29, 2.53], mat: "body", layer: 2 },
-    { kind: "plate", name: "number", x: [-0.75, 0.25], y: [2.06, 2.18] },
-  ];
-}
-
-/** The locomotive's kit spec for a livery. */
-export function br218Spec(v?: ParamValues): LocoSpec {
-  const l = LIVERIES[resolveParams(BR218_PARAMS, v).livery!]!;
-  return {
-    palette: { exhaust: c("#2b2b2b", 0.9), ...l.palette },
-    y0: SKIRT,
-    tip: TIP,
-    hw: HW,
-    endPlan: plan,
-    corner: "end",
-    side: l.side,
-    end: l.end,
-    roof: "roofGrey",
-    buffers: HALF,
-    beam: N,
-    bufferY: 1.06,
-    // the floor inside the shell, over the wheels
-    frame: { y0: 1.02, y1: 1.06, half: 5.5, hw: W - 0.1, mat: "frame" },
-    bogies: [-PIVOT, PIVOT].map((xc) => ({ xc, axles: [-AXLE, AXLE], wheelR: WHEEL_R, frameTop: WHEEL_R + 0.25 })),
-    sideItems: sideItems(l),
-    endItems: faceItems(l),
-    roofItems: [{ name: "engine room hatch", x: [-4.6, 4.4], w: [0.95, 0.9], y: [ROOF - 0.02, ROOF + 0.05], mat: "roofGrey" }],
-    // the fuel tank (3,200 l) between the bogies
-    underItems: [[-2.15, 2.15, 0.42, SKIRT + 0.02, 1.2]],
-    number: l.number,
-  };
-}
-
-/** The shell's underside, so the open bottom does not show between the bogies. */
-function underside(m: MeshBuilder): void {
-  const tip = TIP[0]![1];
-  const pts = plan(SKIRT, W);
-  const front = [...pts].reverse().map(([z, b]) => [tip - b, -z] as [number, number]).concat(pts.slice(1).map(([z, b]) => [tip - b, z] as [number, number]));
-  const ring: Ring = [...front, ...front.map(([x, z]) => [-x, -z] as [number, number])];
-  m.scope("underside", () => m.cap("frame", ring, SKIRT, false));
-}
-
-/** A prism of the (z, y) section q along x from a to b. */
-const slab = (m: MeshBuilder, mat: string, q: Ring, [a, b]: [number, number]) => m.sweep(mat, "x", q, a, q, b);
-
-/** Under each end: the buffer beam, the ledge over it and the lamp housing standing off the face. */
-function ends(m: MeshBuilder, l: Livery): void {
-  for (const e of [-1, 1])
-    m.scope(e > 0 ? "front end" : "rear end", () => {
-      const along = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
-      m.scope("buffer beam", () => block(m, l.beam, ...along(6.9, N + 0.04), 0.78, 1.44, -1.42, 1.42));
-      m.scope("ledge", () => block(m, l.ledge, ...along(N - 0.2, N + 0.13), LEDGE[0], LEDGE[1], -1.4, 1.4));
-      m.scope("lamp housing", () => {
-        const [y0, y1] = LAMPS, h = LAMP_HW;
-        const q: Ring = [[-h, y0], [h, y0], [h + 0.04, y0 + 0.05], [h + 0.04, y1 - 0.05], [h, y1], [-h, y1], [-h - 0.04, y1 - 0.05], [-h - 0.04, y0 + 0.05]];
-        slab(m, "black", q, along(N - 0.06, N + LAMP_OUT));
-        const out = (d0: number, d1: number) => along(N + LAMP_OUT + d0, N + LAMP_OUT + d1);
-        const yc = (y0 + y1) / 2;
-        for (const z of [-1, 1]) {
-          m.scope("headlight", () => {
-            slab(m, "rim", ngon(16, 0.135, 0, z * 0.94, yc), out(0, 0.02));
-            slab(m, "lampHead", ngon(16, 0.1, 0, z * 0.94, yc), out(0.02, 0.035));
-          });
-          m.scope("tail lamp", () => {
-            slab(m, "rim", ngon(16, 0.125, 0, z * 0.69, yc), out(0, 0.02));
-            slab(m, "lampRed", ngon(16, 0.09, 0, z * 0.69, yc), out(0.02, 0.03));
-          });
-        }
-        m.scope("horn grille", () => {
-          slab(m, "rim", [[-0.5, yc - 0.09], [0.5, yc - 0.09], [0.5, yc + 0.09], [-0.5, yc + 0.09]], out(0, 0.012));
-          for (const dy of [-0.045, 0, 0.045]) slab(m, "louvre", [[-0.44, yc + dy - 0.013], [0.44, yc + dy - 0.013], [0.44, yc + dy + 0.013], [-0.44, yc + dy + 0.013]], out(0.012, 0.022));
-        });
-      });
-    });
-}
+const liveryOf = (v?: ParamValues): Livery => LIVERIES[resolveParams(BR218_PARAMS, v).livery!]!;
 
 export function dbBr218(v?: ParamValues): MeshBuilder {
-  const l = LIVERIES[resolveParams(BR218_PARAMS, v).livery!]!;
-  const m = buildBoxLoco(br218Spec(v));
-  m.scope("body", () => underside(m));
-  m.scope("ends", () => ends(m, l));
-  // the engine's two silencer stacks amidships, taller than the kit's
-  m.scope("roof equipment", () => { for (const x of [-0.4, 0.4]) exhaust(m, x, 0, ROOF - 0.03, ROOF + 0.3, 0.32, 0.44); });
+  const l = liveryOf(v), m = new MeshBuilder({ ...BASE, ...l.palette });
+  m.scope("body", () => br218Body(m, l.look));
+  m.scope("front end", () => br218End(m, l.beam));
+  m.scope("rear end", () => m.turned(0, () => br218End(m, l.beam)));
+  m.scope("underframe", () => br218Tank(m));
+  m.scope("bogies", () => {
+    for (const e of [1, -1]) m.scope(e > 0 ? "front bogie" : "rear bogie", () => m.bogie(() => br218Bogie(m, e * PIVOT)));
+  });
   return m;
 }
 
-/** The distant model: the kit's, from the same profile tables and paint. */
+/** The same locomotive for distant views (docs/models/lod.md): the raked face, the panes' band, the paint's fields, the grey roof. */
 export function dbBr218Lod(v?: ParamValues): MeshBuilder {
-  const l = LIVERIES[resolveParams(BR218_PARAMS, v).livery!]!;
-  const s = br218Spec(v);
-  if (!l.windowBand) return boxLocoLod(s);
-  // the grey band under the roof as a side band (the cabs' short red stretch left out)
-  const side = s.side.flatMap(([a, b, mat]): Band[] => (a < BAND && b > BAND ? [[a, BAND, mat], [BAND, b, "band"]] : [[a, b, mat]]));
-  return boxLocoLod({ ...s, side });
+  // the paint's two broad fields: the narrow red foot of the orient red livery is left to the near model
+  const l = liveryOf(v), fields = l.look.low.filter(([, b]) => b > 1.5), split = fields[0]![1];
+  const paint: Array<[number, number, string]> = [[FOOT, split, fields[0]![2]], [split, EAVE, "body"], [EAVE, CROWN, "roof"]];
+  return locoLod({
+    palette: { ...BASE, ...l.palette },
+    shells: [{
+      y0: FOOT, hw: [[FOOT, HW], [2.7, HW], [EAVE, ROOF_HW], [CROWN, 0.45]],
+      tip: [[FOOT, NOSE.foot], [2.7, NOSE.crease - 0.05], [EAVE, NOSE.eave], [CROWN, NOSE.eave - 1.2]],
+      side: paint, end: paint, roof: "roof",
+      endWindows: [{ u: [-SCREEN[1]![0], SCREEN[1]![0]], y: [SCREEN[0]![1], SCREEN[2]![1]], mat: "lodGlass" }],
+      sideWindows: [{ u: [-BAND_END.wide, BAND_END.wide], y: BAND_Y, mat: "band" }],
+    }],
+    gear: [-1, 1].map((e) => ({ xc: e * PIVOT, half: HALF_BASE + 0.6, top: FOOT })),
+    boxes: [
+      ...(l.look.hoods ? [{ name: "exhausts", mat: "exhaust", x: [-4.55, -2.85] as const, y: [4.1, 4.53] as const, w: [0.2, 0.28] as const, optional: 4 }] : []),
+    ],
+  });
 }
