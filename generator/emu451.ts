@@ -1,37 +1,36 @@
 // The CD 451 (CSD EM 475.1), the Studenka suburban electric unit of 1964 known
 // as the "zabotlam" (frog mouth) for its raked, lamp-podded nose: one design
 // `veh-cd-451` whose `unit` picks the 451 motor car with its cab (default) or
-// the 051 intermediate trailer, or the full train (`train`, `cars` 2 .. 8, four by
-// default: the 451's basic unit of a motor car at each end and two trailers; a
-// longer train one unit with more trailers; cd451Train, emuClassicTrain.ts).
+// the 051 intermediate trailer, or the full train (`train`, `cars` 2 .. 4, four by
+// default: the 451's basic unit of a motor car at each end and two trailers;
+// cd451Train, emuClassicTrain.ts).
 //
-// Reconstructed from the native vlakosimdb XML and BMPs in assets/cd-451/native
-// (db/train/emu/cd 451/cd_451 and cd_051): the XML `alongx` sections, the
-// `alongz` elevations (the raked nose over the lamp pods, the low floor between
-// the bogies, the roof's ventilator housing) and windows, doors, louvres and
-// paint laid from native pixel boxes, 0.1 m a pixel. The length is scaled to
-// the published 95.29 m of the four-car set; heights and widths are the XML's.
-// Every car faces +X: the motor car's cab is its +X end. See
-// docs/models/czech-emus-classic.md.
+// Drawn from photographs (assets/cd-451/SOURCES.md): the cab in cd451Face.ts, the bodies and their
+// sides in cd451Body.ts, the running gear and roof in cd451Under.ts; this module holds the
+// parameters, the paint, the train and the distant model. The native vlakosimdb cars stay the frame
+// (F: source x scaled to the published 95.29 m of the four-car set, `K_X`) and the motor car is
+// compared in assets/cd-451/COMPARISON.md. Every car faces +X: the motor car's cab is its +X end.
+// See docs/models/czech-emus-classic.md.
 //
-// The `livery` picks the paint: the CD blue and grey of the vlakosimdb BMPs
-// (`cd`, the default) or CD's current blue (`cdBlue`, the Najbrt scheme, 451 056
-// read from photographs).
+// The `livery` picks the paint: CD's light blue and white-grey with red doors (`cd`, the default)
+// or CD's current blue (`cdBlue`, the Najbrt scheme, 451 056).
 
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties } from "./design.ts";
-import { Coach, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
+import { Coach, type Volume } from "./csdCoachParts.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import { diamond } from "./czElectricKit.ts";
 import { articulateTrain, classicTrain, lodBudget, sectionSpans, TRAIN_PALETTE, type ClassicSlot } from "./emuClassicTrain.ts";
-import { centreCoupler, EMU_CATALOG, enumParam, slopePanel, tractionNumber } from "./emuParts.ts";
-import { block, side } from "./vehicleParts.ts";
-import { bogieParts, coachBody, fitUnit, roofPart, shiftBody, sideGlass, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
-import type { LodPart, LodSections } from "./lodKit.ts";
-import { bOf, CLASSIC_PALETTE, emuBogie, frontEmblem, frontNumber, gangwayEnd, lens, louvre, polyB, sb, sideNumber, toB, type CarFrame, type PxBox } from "./emuClassicKit.ts";
+import { EMU_CATALOG, enumParam, tractionNumber } from "./emuParts.ts";
+import { bogieParts, coachBody, fitUnit, roofPart, shiftBody, shifted, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
+import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
+import { CLASSIC_PALETTE, type CarFrame } from "./emuClassicKit.ts";
+import type { NoseScan } from "./cabNose.ts";
+import { body451, bt, bu, innerEnd451, volumes451, windows451, type BodyPaint451 } from "./cd451Body.ts";
+import { cabFittings451, cabShell451, coupler451, CROWN_451, CUT_451, EAVE_451, FOOT_451, HALF_451, K_451, LINE_CAB, LINE_LOW, LINE_SALOON, TIP_U, type CabPaint451 } from "./cd451Face.ts";
+import { CANOPY_451, CANOPY_TOP, roof451, under451 } from "./cd451Under.ts";
 
 /** The published 95.29 m of the set (two motor cars, two trailers) over the XML's 98.8 m. */
-export const K_X = 95.29 / 98.8;
+export const K_X = K_451;
 
 export type Unit451 = "motorCar" | "trailer";
 export type Livery451 = "cd" | "cdBlue";
@@ -62,77 +61,54 @@ export const CD451_PARAMS: readonly ParamSpec[] = [
 /** The set the running numbers name: 451 032 (photographed at Ricany in 2007) and its trailer. */
 export const NUMBERS_451: Record<Unit451, string> = { motorCar: tractionNumber("451", "032"), trailer: tractionNumber("051", "032") };
 
-/**
- * A livery: its colours over the base palette, the nose's and the bodies' bands
- * (the nose's edges are the face's stations), the paint laid over the saloon of
- * each car (the native panel under the windows, or the blue's window band), the
- * doors' and ends' paint, the front emblem's and the numbers' paint and the serial.
- */
-interface Paint451 {
+/** A livery: its colours over the base palette, the cab's and the bodies' paint, and the serial. */
+interface Paint451 extends BodyPaint451 {
   palette?: Record<string, MaterialSpec>;
-  nose: Array<[number, number, string]>;
-  motorBody: Array<[number, number, string]>;
-  trailerBody: Array<[number, number, string]>;
-  /** Panels over the motor car's passenger part, [y0, y1, mat], from the first door to the inner end. */
-  motorSaloon: Array<[number, number, string]>;
-  /** Panels over the trailer's end compartments (the higher window band over the bogies), [y0, y1, mat]. */
-  trailerEnds: Array<[number, number, string]>;
-  door: string;
-  machineDoor: string;
-  luggageDoor: string;
-  endPaint: string;
-  endDoor: string;
-  emblem: string;
-  number: string;
-  frontNumber: string;
-  /** The lamp pods. */
-  pods: string;
+  cab: CabPaint451;
   serial: string;
 }
 
 const PAINTS_451: Record<Livery451, Paint451> = {
+  // blue to y 1.14, white-grey, blue from the cab windows' foot; along the saloon the upper blue
+  // starts higher, over the windows, behind a slanting step (451 059, 079, 088, 093)
   cd: {
-    nose: [[0.4, 1.2, "blue"], [1.2, 2.2, "light"], [2.2, 2.5, "blue"], [2.5, 3.25, "glass"], [3.25, 3.4, "blue"], [3.4, 3.8, "roof"]],
-    motorBody: [[0.4, 1.2, "blue"], [1.2, 2.2, "light"], [2.2, 3.3, "blue"], [3.3, 3.72, "roof"], [3.72, 3.8, "roofTop"]],
-    trailerBody: [[0.2, 1.0, "blue"], [1.0, 2.5, "light"], [2.5, 3.1, "blue"], [3.1, 3.7, "roof"], [3.7, 3.9, "roofTop"]],
-    // the band under the windows: grey from the first door to the inner end
-    motorSaloon: [[2.2, 2.7, "light"]],
-    trailerEnds: [],
+    machine: [[FOOT_451, LINE_LOW, "blue"], [LINE_LOW, LINE_CAB, "light"], [LINE_CAB, EAVE_451, "blue"]],
+    saloon: [[FOOT_451, LINE_LOW, "blue"], [LINE_LOW, LINE_SALOON, "light"], [LINE_SALOON, EAVE_451, "blue"]],
+    slant: "blue",
     door: "doorRed",
-    machineDoor: "light",
-    luggageDoor: "light",
-    endPaint: "blue",
-    endDoor: "blue",
-    emblem: "blue",
-    number: "lettering",
-    frontNumber: "letteringDark",
-    pods: "light",
+    louvre: "louvreBlue",
+    endPaint: "endDark",
+    endDoor: "endDoor",
+    emblem: "letteringDark",
+    suburban: false,
+    number: "letteringDark",
+    cab: { face: "light", low: "blue", brow: "blue", emblem: "letteringDark" },
     serial: "032",
   },
-  // CD's current blue (the Najbrt scheme), read from photo-451-056-cd-blue-masarykovo-2014.jpg: the
-  // nose white under a navy band, navy round the windscreen; behind it white under a navy line
-  // and light blue to the eave over the machine room; over the saloons a light blue window band
-  // between a navy line under the windows and white above; navy doors
+  // CD's current blue (the Najbrt scheme, 451 056 and 096): white below, navy round the screens and
+  // the brow back past the cab door, light blue over a navy line at the machine room; along the
+  // saloons a navy line under a light blue window band, white to the eave, navy doors and the
+  // wall over them
   cdBlue: {
     palette: {
-      navy: { color: "#1f3a7a", roughness: 0.5 },
-      sky: { color: "#3c97de", roughness: 0.5 },
-      white: { color: "#eef0f2", roughness: 0.5 },
+      navy: { color: "#27408a", roughness: 0.5 },
+      sky: { color: "#3a8fdc", roughness: 0.5 },
+      white: { color: "#e4e6e6", roughness: 0.5 },
+      roof: { color: "#77787a", roughness: 0.75 },
+      roofLip: { color: "#626466", roughness: 0.8 },
+      canopy: { color: "#696b6e", roughness: 0.75 },
+      canopyPale: { color: "#7d7f80", roughness: 0.75 },
     },
-    nose: [[0.4, 1.2, "white"], [1.2, 2.2, "white"], [2.2, 2.5, "navy"], [2.5, 3.25, "glass"], [3.25, 3.4, "navy"], [3.4, 3.8, "roof"]],
-    motorBody: [[0.4, 2.2, "white"], [2.2, 2.35, "navy"], [2.35, 3.3, "sky"], [3.3, 3.72, "roof"], [3.72, 3.8, "roofTop"]],
-    trailerBody: [[0.2, 0.97, "white"], [0.97, 1.12, "navy"], [1.12, 2.32, "sky"], [2.32, 3.1, "white"], [3.1, 3.7, "roof"], [3.7, 3.9, "roofTop"]],
-    motorSaloon: [[1.22, 1.37, "navy"], [1.37, 2.52, "sky"], [2.52, 3.3, "white"]],
-    trailerEnds: [[0.97, 1.78, "white"], [1.78, 1.93, "navy"], [1.93, 3.0, "sky"]],
+    machine: [[FOOT_451, LINE_CAB, "white"], [LINE_CAB, 2.29, "navy"], [2.29, EAVE_451, "sky"]],
+    saloon: [[FOOT_451, 1.13, "white"], [1.13, 1.3, "navy"], [1.3, 2.52, "sky"], [2.52, EAVE_451, "white"]],
     door: "navy",
-    machineDoor: "bands",
-    luggageDoor: "navy",
-    endPaint: "white",
-    endDoor: "navy",
-    emblem: "navy",
+    overDoor: "navy",
+    louvre: "louvrePale",
+    endPaint: "endDark",
+    endDoor: "endDoor",
+    suburban: true,
     number: "letteringDark",
-    frontNumber: "letteringDark",
-    pods: "white",
+    cab: { face: "white", low: "white", brow: "navy", rear: { from: -1.86, line: 2.29, mat: "sky" }, emblem: "emblemBlue" },
     serial: "056",
   },
 };
@@ -146,15 +122,54 @@ const paletteOf = (paint: Paint451): Record<string, MaterialSpec> => (paint.pale
 
 const PALETTE: Record<string, MaterialSpec> = {
   ...CLASSIC_PALETTE,
-  // the native BMP colours (em475_z_both, z_both)
-  blue: { color: "#184abd", roughness: 0.5 },
-  light: { color: "#c6c6c6", roughness: 0.5 },
-  roof: { color: "#848484", roughness: 0.7 },
-  roofTop: { color: "#b9bbbb", roughness: 0.7 },
-  white: { color: "#f2f2f2", roughness: 0.5 },
-  doorRed: { color: "#e3120b", roughness: 0.5 },
-  frame: { color: "#ececec", roughness: 0.45 },
-  apron: { color: "#26282a", roughness: 0.8 },
+  blue: { color: "#348edb", roughness: 0.45 },
+  light: { color: "#dcdedd", roughness: 0.5 },
+  roof: { color: "#8c8375", roughness: 0.8 },
+  roofLip: { color: "#756d61", roughness: 0.8 },
+  roofGap: { color: "#292724", roughness: 0.95 },
+  canopy: { color: "#7b7367", roughness: 0.8 },
+  canopyPale: { color: "#958c7d", roughness: 0.8 },
+  doorRed: { color: "#cf2a20", roughness: 0.5 },
+  frame: { color: "#a7acae", metallic: 0.2, roughness: 0.45 },
+  glass: { color: "#39444b", metallic: 0.2, roughness: 0.15, glass: true },
+  cabGlass: { color: "#5b6b76", metallic: 0.2, roughness: 0.12, glass: true },
+  handrail: { color: "#9ea3a6", metallic: 0.2, roughness: 0.45 },
+  louvreBlue: { color: "#2b74b8", roughness: 0.55 },
+  louvrePale: { color: "#8fb2cf", roughness: 0.55 },
+  louvreSlat: { color: "#55544f", roughness: 0.8 },
+  louvreGap: { color: "#1c2226", roughness: 0.9 },
+  seam: { color: "#23272a", roughness: 0.8 },
+  opening: { color: "#17181a", roughness: 0.95 },
+  stepEdge: { color: "#b99a35", roughness: 0.7 },
+  tread: { color: "#8c8e8c", roughness: 0.7 },
+  podBoard: { color: "#c9cac6", roughness: 0.6 },
+  chrome: { color: "#b9bdbf", metallic: 0.4, roughness: 0.35 },
+  reflectorRed: { color: "#c0281f", roughness: 0.4 },
+  lampTail: { color: "#6b3a38", roughness: 0.25, lamp: { role: "tail", lit: "#e0202a" } },
+  lampDish: { color: "#3c3b38", roughness: 0.4 },
+  lampIron: { color: "#b4b3ad", roughness: 0.6 },
+  mesh: { color: "#1f1e1c", roughness: 0.95 },
+  couplingSteel: { color: "#35373a", metallic: 0.2, roughness: 0.6 },
+  coverGrey: { color: "#4f5051", roughness: 0.8 },
+  cockRed: { color: "#a93a30", roughness: 0.6 },
+  guardYellow: { color: "#e5b80e", roughness: 0.6 },
+  signWhite: { color: "#f1f2f2", roughness: 0.5 },
+  signNavy: { color: "#17325c", roughness: 0.5 },
+  signBlue: { color: "#3aa0d8", roughness: 0.5 },
+  emblemBlue: { color: "#4a63ac", roughness: 0.5 },
+  yellow: { color: "#e9b41c", roughness: 0.5 },
+  endDark: { color: "#30353a", roughness: 0.8 },
+  endDoor: { color: "#5c646a", roughness: 0.7 },
+  wheel: { color: "#4a433b", roughness: 0.75 },
+  steel: { color: "#6a645c", metallic: 0.3, roughness: 0.5 },
+  lampClear: { color: "#cdd3d3", roughness: 0.15, lamp: { role: "head" } },
+  bogieFrame: { color: "#443e37", roughness: 0.85 },
+  axleBox: { color: "#544c43", roughness: 0.75 },
+  spring: { color: "#575047", metallic: 0.1, roughness: 0.65 },
+  tank: { color: "#4e4f4e", roughness: 0.75 },
+  boxGrey: { color: "#56544e", roughness: 0.8 },
+  boxDark: { color: "#3b3a37", roughness: 0.85 },
+  underframe: { color: "#2c2b2a", roughness: 0.85 },
 };
 
 /** One car's mapping and its coupling faces (body metres). */
@@ -174,20 +189,18 @@ const CARS: Record<Unit451, Car> = {
 /** The length of a car over its coupling faces. */
 export const length451 = (unit: Unit451): number => CARS[unit].front - CARS[unit].rear;
 
-/** The motor car's section (XML alongx): vertical walls to 3.3 m, the roof's curve to 3.8 m. */
-const SECTION_451: Pt[] = [[-1.5, 0.4], [1.5, 0.4], [1.5, 3.3], [1.4, 3.5], [1.2, 3.7], [0.8, 3.8], [-0.8, 3.8], [-1.2, 3.7], [-1.4, 3.5], [-1.5, 3.3]];
-/** The trailer's: 3.2 m walls and a flat roof at 3.9 m. */
-const SECTION_051: Pt[] = [[-1.5, 0.2], [1.5, 0.2], [1.5, 3.2], [1.3, 3.6], [0.8, 3.9], [-0.8, 3.9], [-1.3, 3.6], [-1.5, 3.2]];
-
-/** The nose's face (XML alongz): from the tip at 1.2 m (source x 0.5) back to 3.3 m at x 1.1. */
-const noseAt = (y: number): Pt => [0.5 + (0.6 * (y - 1.2)) / 2.1, y];
+/**
+ * The bogies' centres, body metres, front first: 18.20 m apart on both cars, as lettered on them, at each
+ * car's scale (451 055 and its trailer: 24.60 m and 23.05 m long; the model's cars keep the native split).
+ */
+const PIVOTS: Record<Unit451, readonly [number, number]> = { motorCar: [bu(0), bu(18.2)], trailer: [bt(9.1), bt(-9.1)] };
 
 /** A car of the CD 451 set. */
 export function cd451(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD451_PARAMS, params);
   const livery = p.livery as Livery451;
   if (p.unit === "train") return train451(livery, Number(p.cars));
-  return p.unit === "motorCar" ? motorCar(livery) : trailer(livery);
+  return car(p.unit as Unit451, livery);
 }
 
 /**
@@ -218,212 +231,52 @@ function train451(livery: Livery451, n: number): MeshBuilder {
   const slots = cd451Train(n);
   const m = new Coach({ ...paletteOf(PAINTS_451[livery]), ...TRAIN_PALETTE }, 0).m;
   const spans = sectionSpans(slots, BELLOWS * K_X, CAB_JOINT);
+  const scan: NoseScan = { memo: new Map(), scanCols: new Map() };
   const sections = slots.map((s, k) => {
     const cx = (s.lo + s.hi) / 2;
-    const draw = () => m.moved(([x, y, z]) => [x + cx, y, z], () => (s.car === "motorCar" ? motorCar : trailer)(livery, m));
+    const draw = () => m.moved(([x, y, z]) => [x + cx, y, z], () => car(s.car, livery, m, scan));
     return { x0: spans[k]![0], x1: spans[k]![1], draw: () => m.scope(`car ${k + 1}`, () => (s.turned ? m.turned(cx, draw) : draw())) };
   });
   articulateTrain(m, slots, sections, HINGE_Y, TRAIN_BELLOWS, MAX_BEND_DEG);
   return m;
 }
 
-/** The side windows (native boxes): the motor car's saloon, the trailer's saloon and end compartments. */
-const WINDOWS_451: PxBox[] = [[93, 36, 101, 46], [105, 36, 117, 46], [121, 36, 133, 46], [137, 36, 149, 46], [153, 36, 165, 46], [169, 36, 177, 46], [207, 29, 213, 39], [216, 29, 228, 39]];
-const WINDOWS_051: PxBox[] = [[74, 28, 83, 38], [89, 28, 101, 38], [107, 28, 119, 38], [126, 28, 138, 38], [144, 28, 156, 38], [162, 28, 171, 38]];
-const END_WINDOWS_051: PxBox[] = [[6, 21, 18, 31], [22, 21, 34, 31], [37, 21, 44, 31], [202, 21, 208, 31], [211, 21, 223, 31], [227, 21, 239, 31]];
-
-/** The motor car's volumes: the nose and the body behind it. */
-function motorVolumes(paint: Paint451): { nose: Volume; body: Volume } {
-  const F = CARS.motorCar.F;
-  // the nose (source x 0.5 .. 2.4): rounded plan, the raked face; its bands from x_inc
-  const nose: Volume = {
-    name: "nose",
-    section: SECTION_451,
-    plan: toB(F, [[0.5, 0.4], [0.6, 0.75], [0.8, 1.1], [1.1, 1.3], [2.0, 1.5], [2.4, 1.5]]),
-    // the face carries a station at every band edge, so each band's clamped ring stays on it
-    top: toB(F, [noseAt(1.2), noseAt(2.2), noseAt(2.5), noseAt(3.25), [1.1, 3.3], [1.1 + 0.2 / 3, 3.4], [1.3, 3.6], [1.6, 3.8], [2.4, 3.9]]),
-    bottom: toB(F, [[0.5, 1.2], [0.6, 0.8], [2.4, 0.8]]),
-    bands: paint.nose,
-  };
-  const body: Volume = {
-    name: "body",
-    section: SECTION_451,
-    plan: toB(F, [[2.4, 1.5], [24.8, 1.5]]),
-    // the low floor between the bogies (XML 6.6 .. 20.4 m at 0.4 m)
-    bottom: toB(F, [[2.4, 0.8], [6.2, 0.8], [6.6, 0.4], [20.4, 0.4], [20.8, 0.8], [24.8, 0.8]]),
-    bands: paint.motorBody,
-    endPaint: paint.endPaint,
-  };
-  return { nose, body };
-}
-
-/**
- * A passenger door: two leaves swinging inward from both jambs through its doorway
- * (`Volume.openings`), a window riding on each (doors.ts).
- */
-function passengerDoor(c: Coach, body: Volume, s: number, b: Box, glass: Box[], paint: string): void {
-  c.door(body, s, b, paint, {
-    seam: 0.03,
-    opens: { kind: "swing", leaves: 2 },
-    // the side drawing runs against x: draw the leaves from that end, so the
-    // windows keep their order
-    fromHigh: true,
-    leafWork: (clip) => {
-      for (const g of glass) {
-        const w = clip(g);
-        if (w) c.window(body, s, w, { fw: 0.05 });
-      }
-    },
-  });
-}
-
-/** The motor car, centred between its coupling faces; into `train` (a train's builder) without its gangway frame. */
-function motorCar(livery: Livery451, train?: MeshBuilder): MeshBuilder {
+/** A car, centred between its coupling faces; into `train` (a train's builder) without its gangway frames. */
+function car(unit: Unit451, livery: Livery451, train?: MeshBuilder, scan: NoseScan = { memo: new Map(), scanCols: new Map() }): MeshBuilder {
   const paint = PAINTS_451[livery];
-  const number = number451(livery, "motorCar");
-  const car = CARS.motorCar;
-  const F = car.F;
-  const c = new Coach(paletteOf(paint), (car.front + car.rear) / 2, train);
+  const { rear, front } = CARS[unit];
+  const c = new Coach(paletteOf(paint), (rear + front) / 2, train);
   const m = c.m;
-  const box = (b: PxBox) => sb(F, b);
-  const X = (x: number) => c.X(bOf(F, x));
-  const { nose, body } = motorVolumes(paint);
-  const doors = [[[70, 31, 87, 55], [[72, 37, 77, 46], [80, 37, 85, 46]]], [[183, 31, 200, 55], [[185, 37, 190, 46], [193, 37, 198, 46]]]] as Array<[PxBox, PxBox[]]>;
-  body.openings = [1, -1].flatMap((s) => doors.map(([d]) => c.doorOpening(s, box(d), 0.03)));
-  m.scope("body", () => {
-    m.scope("nose", () => c.volume(nose));
-    c.volume(body);
-    for (const s of [1, -1])
-      m.scope(s > 0 ? "right side" : "left side", () => {
-        m.scope("cab windows", () => c.sidePanel(nose, "cabBlack", s, box([16, 28, 18, 35]), 0.01, 0.02));
-        // the saloon's paint from the first door to the inner end (the native grey band under the windows)
-        m.scope("paint lines", () => {
-          const b = box([66, 33, 248, 38]);
-          for (const [y0, y1, mat] of paint.motorSaloon) c.sidePanel(body, mat, s, { ...b, y0, y1 }, 0.004, 0.003);
-        });
-        m.scope("louvres", () => ([[26, 28, 34, 36], [35, 28, 43, 36], [44, 28, 52, 36]] as PxBox[]).forEach((b, i) => m.scope(`louvre ${i + 1}`, () => louvre(c, body, s, box(b), "roof", 6))));
-        m.scope("machine room door", () => c.door(body, s, box([35, 36, 52, 47]), paint.machineDoor, { seam: 0.03 }));
-        m.scope("windows", () => {
-          const ws: Array<[PxBox, string]> = [[[55, 28, 62, 36], "cab end window"], ...WINDOWS_451.map((b, i): [PxBox, string] => [b, `window ${i + 1}`])];
-          for (const [b, name] of ws) m.scope(name, () => c.window(body, s, box(b), { fw: 0.08 }));
-        });
-        m.scope("doors", () => {
-          doors.forEach(([d, glass], i) => m.scope(`door ${i + 1}`, () => passengerDoor(c, body, s, box(d), glass.map(box), paint.door)));
-          m.scope("luggage door", () => c.door(body, s, box([232, 28, 245, 49]), paint.luggageDoor, { seam: 0.03 }));
-        });
-        m.scope("running number", () => {
-          const b = box([30, 49, 58, 51]);
-          sideNumber(c, body, s, number, (b.x0 + b.x1) / 2, b.y0, 0.18, paint.number);
-        });
-      });
-  });
-  m.scope("cab", () => {
-    // the face's plane at z = 0 (the plan rounds it back toward the sides)
-    const plane = { x0: X(0.5), y0: 1.2, x1: X(1.1), y1: 3.3 };
-    const xAt = (y: number) => plane.x0 + ((y - plane.y0) / (plane.y1 - plane.y0)) * (plane.x1 - plane.x0);
-    m.scope("windscreen pillar", () => slopePanel(m, "cabBlack", 1, plane, -0.05, 0.05, 2.5, 3.25, 0.012, 0.01));
-    m.scope("emblem", () => frontEmblem(m, paint.emblem, 1.53, 0.33, xAt));
-    m.scope("running number", () => frontNumber(m, paint.frontNumber, number, 0, 1.36, 0.12, xAt));
-    // the lamp pods (XML `light`): z 0.95 .. 1.5, 1.0 .. 1.8 m, from source x 0.7 back into the nose
-    m.scope("lamp pods", () => {
-      for (const s of [1, -1])
-        m.scope(s > 0 ? "right" : "left", () => {
-          const ring: Array<[number, number]> = [[1.25, 1.0], [1.35, 1.05], [1.4, 1.1], [1.5, 1.7], [1.4, 1.8], [1.05, 1.8], [1.0, 1.7], [0.95, 1.2], [1.0, 1.1], [1.1, 1.0]].map(([z, y]) => [s * z, y] as [number, number]);
-          m.sweep(paint.pods, "x", ring, X(2.0), ring, X(0.7));
-          lens(m, "lampWhite", X(0.7), s * 1.22, 1.5, 0.15);
-          lens(m, "lampRed", X(0.7), s * 1.22, 1.15, 0.06, 0.03, 8);
-        });
+  const motor = unit === "motorCar";
+  const number = number451(livery, unit);
+  body451(c, motor, paint, number, () => { if (motor) cabShell451(m, paint.cab, scan); });
+  if (motor)
+    m.scope("cab", () => {
+      cabFittings451(m, paint.cab, number);
+      coupler451(m);
     });
-    // the roof lamp housing (XML `light`, x 1.1 .. 2.4) and its lamp
-    m.scope("top lamp", () => {
-      c.sideSweep("roof", polyB(F, [[1.1, 3.3], [2.35, 3.3], [2.35, 3.82], [1.5, 3.82], [1.1, 3.72]]), -0.45, 0.45);
-      lens(m, "lampWhite", X(1.1), 0, 3.55, 0.12);
-    });
-    // the apron under the nose (XML base 0.6 .. 2.6, 0.5 .. 0.8 m), black as x_inc paints it
-    m.scope("apron", () => c.sideSweep("apron", polyB(F, [[0.6, 0.8], [2.6, 0.8], [2.2, 0.5], [0.9, 0.5]]), -1.25, 1.25));
-    m.scope("coupler", () => centreCoupler(m, 1, X(1.2), c.X(car.front), 0.9));
-  });
-  m.scope("rear end", () => gangwayEnd(c, body, { wall: 0, e: -1, face: BELLOWS * K_X, door: { x0: -0.55, x1: 0.55, y0: 1.5, y1: 3.4 }, doorPaint: paint.endDoor, couplerY: 0.75, markerY: 1.65, markerZ: 0.8, ...(train ? { frame: false } : {}) }));
-  m.scope("roof equipment", () => {
-    // the ventilator housing over the passenger saloon (XML roof, 9.3 .. 18.1 m, to 4.2 m)
-    m.scope("ventilator", () => {
-      const ring = (top: number): Array<[number, number]> => [[-0.8, 3.78], [0.8, 3.78], [0.8, Math.max(3.82, top - 0.15)], [0.6, top], [-0.6, top], [-0.8, Math.max(3.82, top - 0.15)]];
-      m.sweep("roofTop", "x", ring(3.9), X(18.1), ring(4.2), X(17.8));
-      m.sweep("roofTop", "x", ring(4.2), X(17.8), ring(4.2), X(9.6));
-      m.sweep("roofTop", "x", ring(4.2), X(9.6), ring(3.9), X(9.3));
-      // its louvres (em475_z_both row 19)
-      m.scope("louvres", () => {
-        for (const u of [104, 117, 129, 141, 153, 165]) for (const s of [-1, 1]) block(m, "louvreSlat", X((u + 3) / 10), X(u / 10), 3.95, 4.03, ...side(s, 0.79, 0.815));
-      });
-    });
-    m.scope("pantographs", () => m.scope("pantograph", () => diamond(m, { xc: X(22.64), roofY: 3.8, baseY: 4.1, raised: true })));
-  });
-  m.scope("running gear", () => {
-    [4.4, 22.6].forEach((x, i) => m.scope(`bogie ${i + 1}`, () => emuBogie(c, bOf(F, x), 2.5, 0.5, 0.78, true)));
-  });
+  for (const e of motor ? [-1] : [-1, 1]) m.scope(e > 0 ? "front end" : "rear end", () => innerEnd451(c, motor, paint, e, train !== undefined));
+  const [p, q] = PIVOTS[unit];
+  under451(c, motor, [c.X(p), c.X(q)]);
+  if (motor) roof451(m, c.X(q));
   return m;
 }
 
-/** The trailer's body. */
-function trailerVolume(paint: Paint451): Volume {
-  const F = CARS.trailer.F;
-  return {
-    name: "body",
-    section: SECTION_051,
-    plan: toB(F, [[0.2, 1.5], [24.3, 1.5]]),
-    // the low floor between the bogies (XML 4.6 .. 19.9 m at 0.2 m)
-    bottom: toB(F, [[0.2, 0.6], [4.2, 0.6], [4.6, 0.2], [19.9, 0.2], [20.3, 0.6], [24.3, 0.6]]),
-    bands: paint.trailerBody,
-    endPaint: paint.endPaint,
-  };
-}
+/** The face's paint from afar. */
+const lodFace = (cab: CabPaint451): LodBand[] => [...(cab.low === cab.face ? [[CUT_451, LINE_CAB, cab.face] as LodBand] : [[CUT_451, LINE_LOW, cab.low] as LodBand, [LINE_LOW, LINE_CAB, cab.face] as LodBand]), [LINE_CAB, 3.35, cab.brow], [3.35, CROWN_451, "roof"]];
 
-/** The trailer, centred between its coupling faces; into `train` without its gangway frames. */
-function trailer(livery: Livery451, train?: MeshBuilder): MeshBuilder {
-  const paint = PAINTS_451[livery];
-  const car = CARS.trailer;
-  const F = car.F;
-  const c = new Coach(paletteOf(paint), (car.front + car.rear) / 2, train);
-  const m = c.m;
-  const box = (b: PxBox) => sb(F, b);
-  const body = trailerVolume(paint);
-  const doors = [[[50, 23, 67, 47], [[52, 29, 57, 38], [60, 29, 65, 38]]], [[178, 23, 195, 47], [[181, 29, 185, 38], [188, 29, 193, 38]]]] as Array<[PxBox, PxBox[]]>;
-  body.openings = [1, -1].flatMap((s) => doors.map(([d]) => c.doorOpening(s, box(d), 0.03)));
-  m.scope("body", () => {
-    c.volume(body);
-    for (const s of [1, -1])
-      m.scope(s > 0 ? "right side" : "left side", () => {
-        if (paint.trailerEnds.length) m.scope("paint lines", () => {
-          // the end compartments over the bogies: their higher window band
-          for (const [u0, u1] of [[2, 47], [197, 242]]) {
-            const b = box([u0, 30, u1, 31]);
-            for (const [y0, y1, mat] of paint.trailerEnds) c.sidePanel(body, mat, s, { ...b, y0, y1 }, 0.004, 0.003);
-          }
-        });
-        m.scope("end windows", () => END_WINDOWS_051.forEach((b, i) => m.scope(`window ${i + 1}`, () => c.window(body, s, box(b), { fw: 0.08, ...(b[2] - b[0] > 8 ? { sash: 2.47 } : {}) }))));
-        m.scope("windows", () => WINDOWS_051.forEach((b, i) => m.scope(`window ${i + 1}`, () => c.window(body, s, box(b), { fw: 0.08, sash: 1.77 }))));
-        m.scope("doors", () =>
-          doors.forEach(([d, glass], i) => m.scope(`door ${i + 1}`, () => passengerDoor(c, body, s, box(d), glass.map(box), paint.door))),
-        );
-        m.scope("running number", () => {
-          const b: Box = box([110, 45, 140, 47]);
-          sideNumber(c, body, s, number451(livery, "trailer"), (b.x0 + b.x1) / 2, b.y0, 0.18, paint.number);
-        });
-      });
-  });
-  for (const e of [1, -1])
-    m.scope(e > 0 ? "front end" : "rear end", () => gangwayEnd(c, body, { wall: e > 0 ? bOf(F, 0.2) : 0, e, face: BELLOWS * K_X, door: { x0: -0.45, x1: 0.45, y0: 1.2, y1: 2.8 }, doorPaint: paint.endDoor, couplerY: 0.7, markerY: 1.35, ...(train ? { frame: false } : {}) }));
-  m.scope("running gear", () => {
-    [2.4, 22.1].forEach((x, i) => m.scope(`bogie ${i + 1}`, () => emuBogie(c, bOf(F, x), 2.4, 0.46, 0.58, false)));
-  });
-  return m;
+/** The volumes the distant model is made of: the body, and the motor car's machine room and cab. */
+function lodVolumes(motor: boolean, paint: Paint451): Volume[] {
+  // from afar the red-door livery's step in the upper blue is given up for the paint of the face
+  const { body, bay } = volumes451(motor, paint.slant ? { ...paint, machine: paint.saloon } : paint);
+  if (!bay) return [body];
+  return [{ ...body, plan: [[0, HALF_451], [bu(2.6), HALF_451]] }, { ...bay, plan: [[bu(2.6), HALF_451], [bu(TIP_U), HALF_451]] }];
 }
 
 /**
  * A car of the 451 set for distant views (lodUnits.ts): the motor car's
- * raked, rounded nose over the lamp pods with its wrapped windscreen band and
- * paint, the bodies' sections and bands, the side window bands, the bogies,
- * the apron and the ventilator housing (no pantograph).
+ * raked, rounded nose with its screens and paint, the bodies' sections and
+ * bands, the side window bands, the bogies and the resistor canopy (no pantograph).
  */
 export function cd451Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD451_PARAMS, params);
@@ -452,33 +305,26 @@ export function cd451Lod(params?: ParamValues): MeshBuilder {
  * `turned`; in a train (`section` given) its gangway ends hidden.
  */
 function carLod(unit: Unit451, paint: Paint451, cx: number, turned: boolean, section?: number): { body: UnitBody; parts: LodPart[] } {
-  const car = CARS[unit];
-  const F = car.F;
-  const centre = (car.front + car.rear) / 2;
-  const P = (x: number) => (turned ? cx - x : cx + x);
-  const X = (x: number) => P(bOf(F, x) - centre);
+  const { rear, front } = CARS[unit];
+  const motor = unit === "motorCar";
+  const centre = (front + rear) / 2;
+  const P = (b: number) => (turned ? cx - b + centre : cx + b - centre);
   const place = (v: Volume) => ({ v, X: (b: number) => b - centre });
-  const glass = (boxes: PxBox[]) => sideGlass(boxes.map((b) => sb(F, b)).map((b) => ({ ...b, x0: b.x0 - centre, x1: b.x1 - centre })), 0.6);
-  const inTrain = (b: UnitBody, front: boolean): UnitBody => {
-    if (section === undefined) return b;
-    const hidden = { ...b, section, rear: { ...b.rear, hidden: true }, ...(front ? { front: { ...b.front, hidden: true } } : {}) };
-    const moved = shiftBody(hidden, cx);
-    return turned ? turnBody(moved, cx) : moved;
-  };
-  if (unit === "trailer") {
-    const body = coachBody([place(trailerVolume(paint))], { y0: 0.6, windows: glass([...WINDOWS_051, ...END_WINDOWS_051]) });
-    // in a train a trailer's bogies give way first: from afar the body hides them
-    const bogies = bogieParts([[X(2.4), 1.85, section], [X(22.1), 1.85, section]], 0.6);
-    return { body: inTrain(body, true), parts: section === undefined ? bogies : bogies.map((part) => ({ ...part, optional: 5 })) };
+  const windows = sideGlass(shifted(windows451(motor).map((w) => w.box), centre), 0.6);
+  let shell = coachBody(lodVolumes(motor, paint).map(place), {
+    y0: CUT_451, main: 0, windows, ...(motor ? { front: { tip: [[CUT_451, bu(TIP_U) - centre], [CROWN_451, bu(TIP_U) - 0.62 - centre]] }, frontPaint: lodFace(paint.cab), frontWindows: [{ u: [-1.0, 1.0], y: [2.28, 3.04], mat: LOD_GLASS }] } : {}),
+  });
+  if (section !== undefined) {
+    shell = shiftBody({ ...shell, section, rear: { ...shell.rear, hidden: true }, ...(motor ? {} : { front: { ...shell.front, hidden: true } }) }, cx);
+    if (turned) shell = turnBody(shell, cx);
   }
-  const { nose, body } = motorVolumes(paint);
-  const shell = coachBody([place(nose), place(body)], { y0: 0.8, main: 1, windows: glass(WINDOWS_451) });
+  const bogies = bogieParts(PIVOTS[unit].map((b) => [P(b), motor ? 1.95 : 1.85, section] as const), CUT_451);
   return {
-    body: inTrain(shell, false),
+    body: shell,
     parts: [
-      ...bogieParts([[X(4.4), 1.95, section], [X(22.6), 1.95, section]], 0.8),
-      underPart(X(2.6), X(0.6), 0.5, 0.8, 1.25, 30, section, "apron"),
-      roofPart("roofTop", X(18.1), X(9.3), 0.8, 0.6, 3.78, 4.2, section),
+      // in a train a trailer's bogies give way first: from afar the body hides them
+      ...bogies.map((part) => (!motor && section !== undefined ? { ...part, optional: 5 } : part)),
+      ...(motor ? [roofPart("canopy", P(bu(CANOPY_451[1])), P(bu(CANOPY_451[0])), 1.03, 0.7, 3.63, CANOPY_TOP, section)] : []),
     ],
   };
 }
