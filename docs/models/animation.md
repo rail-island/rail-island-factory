@@ -167,7 +167,7 @@ revolution of the reference wheel (the main driver; a tender's first axle) in
   A wheel with `box` (the JNR C62's Boxpok drivers) draws its spokes broad and
   waisted at mid radius, the openings between them ovals, on a tyre of four facets
   per spoke; with `ovals` (the SNCF 141 R) it is a cast disc pierced by `spokes` oval openings over a dark ground,
-  its tyre of two facets per opening; `couplingMat` on the gear paints the coupling rods (C62 2's red ones) and `mainMat` the main rods (D51 51's, red too).
+  its tyre of two facets per opening; `couplingMat` on the gear paints the coupling rods (C62 2's red ones) and `mainMat` the main rods (the DR 52.80's, red too).
   `leanWheels` on the gear (the Big Boy's sixteen drivers) draws a disc wheel's centre as its two faces only,
   its rim hidden inside the tyre, and hubs and crank pin bosses with 8 sides; off by default. `discOpenings`
   (the Big Boy's 6) draws that many dark lozenges round the hub on each coupled disc wheel's face, a Boxpok

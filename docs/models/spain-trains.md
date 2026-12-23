@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -162,14 +162,12 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
 
 ### Locomotives
 
-- **354 "Virgen"** (`es354.ts`). The Krauss-Maffei B'B' diesel-hydraulic "4000-T" of 1982 - 84,
-  354 001 "Virgen de Covadonga" in the Talgo Pendular's dark blue and cream: 19.92 m, a low 3.45 m
-  body, bogies 10.4 m apart. Its own lofted shell with a cab at each end (the rear one the front one
-  turned; both ends shown by the user's Arnold HN2504 model of 354 003): an upright cream bumper and
-  a bowed upper face leaning back over three aluminium-framed windows, a corner window wrapping each
-  rounded corner, the roof hump with the twin headlight pod. The side is symmetric about the middle:
-  14 upper grilles at 0.94 m between the doors, the big lower grille behind each door and four in
-  the middle, a cream bar either side; each cab's cream band wraps to its door. No Talgo script logo.
+- **354 "Virgen"** (`es354.ts`, `es354Body.ts`, `es354Gear.ts`). The Krauss-Maffei B'B' diesel-hydraulic "4000-T" of
+  1982 - 84, 354 001 "Virgen de Covadonga" in the Talgo's dark blue and cream, measured through five photographs' cameras
+  solved together: 19.92 m, a face of flat planes swept back over 1.1 m with five panes all but touching, the cream
+  bumper stepped out to large oblong buffer plates, blue aprons raked back over the leading wheels, bogies 11.24 m apart
+  (wheelbase 3.22 m) with bare wheels. The published 3.45 m is the top of the roof's spine, which runs level from headlight
+  to headlight; the cooler hump of 002, 003 and 006 came later and is not drawn. Same turned half round.
 - **252** (`es252.ts`). Siemens and Krauss-Maffei's Eurosprinter on the box kit, measured on 066
   side-on (75 px/m) and 024 head-on: 20.38 m, 3.0 m wide, bogie centres 10.5 m. The raked face from
   1.38 m to the windscreen (2.74 - 3.58 m, about 25 degrees), the twin top headlight, upright walls
