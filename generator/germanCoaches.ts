@@ -26,7 +26,7 @@ export const GERMAN_COACHES: readonly ProceduralDesign[] = [
 const GERMAN_DOC = {
   title: "German coaches (n-Wagen, DB Regio and DR double-deck coaches)",
   path: "docs/models/german-coaches.md",
-  code: ["generator/germanCoaches.ts", "generator/dbNWagen.ts", "generator/dbDoubleDeck.ts", "generator/drDoubleDeck.ts", "generator/germanCoachParts.ts"],
+  code: ["generator/germanCoaches.ts", "generator/dbNWagen.ts", "generator/dbDoubleDeck.ts", "generator/drDoubleDeck.ts", "generator/drDoubleDeckFace.ts", "generator/germanCoachParts.ts"],
   residuals:
     "the transfer onto the XML bodies and the deliberate mechanical choices (1.75 m buffer spacing, round lamps, the measured door and window boxes kept to whole pixels)",
 };

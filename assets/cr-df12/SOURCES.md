@@ -10,9 +10,9 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-china-railways-df12-0050.jpg` | China Railways DF12 0050.jpg | https://commons.wikimedia.org/wiki/File:China_Railways_DF12_0050.jpg | Alancrh | CC BY-SA 3.0 | side and three-quarter: layout, livery |
-| `photo-df12-0059-at-quanzhoudong-station-20201121160904.jpg` | DF12 0059 at Quanzhoudong Station (20201121160904).jpg | https://commons.wikimedia.org/wiki/File:DF12_0059_at_Quanzhoudong_Station_(20201121160904).jpg | Lhy123456 | CC BY-SA 4.0 | long hood end and side |
-| `photo-china-railways-df12-0004-20101229.jpg` | China Railways DF12 0004 20101229.jpg | https://commons.wikimedia.org/wiki/File:China_Railways_DF12_0004_20101229.jpg | Alancrh | CC BY-SA 4.0 | side, other end |
+| `photo-china-railways-df12-0050.jpg` | China Railways DF12 0050.jpg | https://commons.wikimedia.org/wiki/File:China_Railways_DF12_0050.jpg | Alancrh | CC BY-SA 3.0 | right side, short hood's face, cab, roof line; the `orange` livery and its number |
+| `photo-df12-0059-at-quanzhoudong-station-20201121160904.jpg` | DF12 0059 at Quanzhoudong Station (20201121160904).jpg | https://commons.wikimedia.org/wiki/File:DF12_0059_at_Quanzhoudong_Station_(20201121160904).jpg | Lhy123456 | CC BY-SA 4.0 | left side, long hood's face, bogies, end beam, script; the `blue` livery and its number |
+| `photo-china-railways-df12-0004-20101229.jpg` | China Railways DF12 0004 20101229.jpg | https://commons.wikimedia.org/wiki/File:China_Railways_DF12_0004_20101229.jpg | Alancrh | CC BY-SA 4.0 | left side with the short hood, roof, stripes |
 
 ## Published figures
 

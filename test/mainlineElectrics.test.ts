@@ -34,7 +34,7 @@ const axlesAt = (pivot: number, half: number, axles = [-half, half]) => [-pivot,
 // published dimensions (assets/<folder>/SOURCES.md): over the buffers, the axles' x, the wheel radius, the pantograph kind
 const SPECS: Record<string, { lob: number; axles: (p: ParamValues) => number[]; r: number; diamond: boolean }> = {
   "proc-vehicle-cd-180": { lob: 18.8, axles: () => axlesAt(4.1, 2.4, [-2.4, 0, 2.4]), r: 0.625, diamond: true },
-  "proc-vehicle-dnt-184-5": { lob: 20.346, axles: () => [...axlesAt(5.5, 1.55), -1.55, 1.55].sort((a, b) => a - b), r: 0.625, diamond: false },
+  "proc-vehicle-dnt-184-5": { lob: 20.346, axles: () => [...axlesAt(5.5, 1.6), -1.6, 1.6].sort((a, b) => a - b), r: 0.625, diamond: false },
   "proc-vehicle-db-111": { lob: 16.75, axles: () => axlesAt(3.95, 1.7), r: 0.625, diamond: false },
   "proc-vehicle-db-e10": { lob: 16.49, axles: () => axlesAt(3.95, 1.7), r: 0.625, diamond: true },
   "proc-vehicle-dr-243": { lob: 16.64, axles: (p) => axlesAt(p.livery === "db112" ? 4.2 : 4.25, 1.65), r: 0.625, diamond: false },

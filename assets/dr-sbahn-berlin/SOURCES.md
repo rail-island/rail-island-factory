@@ -1,7 +1,7 @@
 # DR double-deck coach (Berlin livery) source references
 
 **Covers** - provenance, coordinate conversion, measurements, dimensions and reconstruction choices of the parametric `veh-dr-sbahn-berlin` (two vlakosimdb coaches).
-**Code** - `generator/drDoubleDeck.ts`, `generator/germanCoachParts.ts`, `generator/germanCoaches.ts`, `native/<key>/landmarks.json`.
+**Code** - `generator/drDoubleDeck.ts`, `generator/drDoubleDeckFace.ts`, `generator/germanCoachParts.ts`, `generator/germanCoaches.ts`, `native/<key>/landmarks.json`.
 **See also** - [photos](PHOTOS.md), [German coaches](../../docs/models/german-coaches.md), [CSD coaches](../../docs/models/csd-coaches.md), [Bmo double-deck coach](../../docs/models/bmo-double-deck.md) (the same Goerlitz family).
 
 ## What the vehicles are
@@ -32,13 +32,25 @@ The model is source `(x - 13.5, y, z)`, so the DBmq's cab is at -X.
 
 From de.wikipedia.org "Doppelstockwagen" and "Bombardier-Doppelstockwagen": the Goerlitz double-deck coaches are 26.8 m long, 4.60 m high and 2,780 mm wide. The model follows the XML body: 27.0 m over buffers (0.2 m longer than published), 4.6 m high, 3.0 m wide; bogies at 3.5 and 23.5 m (20.0 m apart; the BMP paints 20.2 m), 2.5 m wheelbase and 900 mm wheels.
 
+## Measured from the photographs
+
+The model follows the photographs wherever they contradict the BMPs. One projective fit of the Calau and the second Industriegelaende picture together (shape points on both, the published 2.78 m width as scale, 0.7 px mean error) gave, in metres above the rail, widths real (the model draws them 8 % wider, as its body is 3.0 m):
+
+- Paint: grey foot, cream line at 1.17..1.26 over the bogies stepping down to 0.70..0.77 along the dropped floor, dark red to 2.09, cream to 3.11, dark red to the eave at 3.28, everything above cream.
+- Cab: windscreens 0.09..1.15 either side of the centre, 2.23..3.09, corner radius 0.13; dark red gable from 3.30 at the corners to 3.69; centre lamp 3.40; tail lamps 0.82 out at 1.77; head lamps 0.82 out at 1.47, rim 0.31 across; orange beam 1.29..1.61; plate buffer heads 0.88..1.21.
+- Sides: lower windows 1.17..2.03 and upper windows 3.29..3.89, 1.66 apart from x = 8.63; end windows 2.08..2.94; door lights 1.59..2.51; canopies 2.63..2.85 and 0.14 proud; the air grille on the +z slope only, x 0.9..1.75.
+
 ## Choices and deviations
 
-- Colours follow the native BMPs: the grey upper body and roof; the Calau photograph shows them cream in the delivered livery.
-- Lamps are round; buffers at the standard 1.75 m spacing; the shared UIC gangway frame is 0.1 m taller each way than the BMP's black field (its landmarks carry a 2-pixel tolerance).
-- The DBmq's front keeps the BMP's lamps (outer corners) rather than the photograph's large head lamps over the buffers.
-- Running numbers (`DR_DOUBLE_DECK_NUMBERS`) are illustrative UIC numbers with the DR's country code 50 and valid check digits: `50 50 26-17 052-0` and `50 50 86-17 104-6`.
+- Size: kept at 27.0 x 3.0 x 4.6 m from the drawing (published 26.8 x 2.78 x 4.60 m). The canopies stand 0.045 m proud instead of 0.14 m to stay in the 3.1 m gauge.
+- The landmarks the photographs contradict carry a wider tolerance with the reason in `uncertainty`; the driving trailer's small far window on the -z side (L15) is removed, as the Industriegelaende photograph shows none there.
+- Guessed: the passenger end in this livery (gangway, door height, lamps), the second roof hatch's length, the hatch below the end window (from the BMP only).
+- Running numbers (`DR_DOUBLE_DECK_NUMBERS`) are illustrative UIC numbers with the DR's country code 50 and valid check digits: `50 50 26-17 052-0` and `50 50 86-17 104-6`; no photograph shows a legible one.
 
-## Photo check
+## Photographs added for the redraw
 
-The Calau photograph (PHOTOS.md) confirms the livery split, the DR emblem's wings between the doors, the canopies over the doors, the dropped lower deck and the DBmq's flat two-window cab end; the Lichtenberg photograph shows the trial of the same scheme with a dark red end.
+| File | Commons title | Page | Author | Licence | Use |
+|---|---|---|---|---|---|
+| `photo-19950310a-konigs-wusterhausen.jpg` | 19950310a Königs Wusterhausen.jpg | https://commons.wikimedia.org/wiki/File:19950310a_K%C3%B6nigs_Wusterhausen.jpg | Roehrensee | CC BY-SA 3.0 | the cab in this livery head-on: gable, lamps, orange beam |
+| `photo-hp-industriegelande-ost-dbmq-2.jpg` | Hp Industriegelände Ost, DBmq (2).jpg | https://commons.wikimedia.org/wiki/File:Hp_Industriegel%C3%A4nde_Ost,_DBmq_(2).jpg | Falk2 | CC BY 3.0 | the camera fit: cab, dome, left side, bogie |
+| `photo-hp-industriegelande-ost-dbmq.jpg` | Hp Industriegelände Ost, DBmq.jpg | https://commons.wikimedia.org/wiki/File:Hp_Industriegel%C3%A4nde_Ost,_DBmq.jpg | Falk2 | CC BY 3.0 | roof hatch and dome from above |
