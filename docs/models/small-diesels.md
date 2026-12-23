@@ -1,7 +1,7 @@
 # Small and shunting diesels from vlakosimdb
 
 **Covers** - `veh-cd-704` (CD 704 / CSD T 234.0), `veh-cd-710` (CD 710 Rosnicka), `veh-cd-714` (CD 714), `veh-cd-742` (CD 740 / 742 / 743), `veh-db-212` (DB V 100 / 212) and `veh-muv-69` (MUV 69): what each design covers, the shared kit (boxes with tables by height, windows, grilles, railings, striped beams, rigid axles with rods), the native comparison, the deviations, what was left out and the tests.
-**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd710.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/db212Body.ts`, `generator/db212Under.ts`, `generator/muv69.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `test/face-db-212.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
+**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd710.ts`, `generator/cd710Body.ts`, `generator/cd710Under.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/db212Body.ts`, `generator/db212Under.ts`, `generator/muv69.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd-710.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `test/face-db-212.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the shell and panel kit these build on), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -14,7 +14,7 @@ functions for the JS models).
 |---|---|---|---|---|
 | `veh-cd-704` | `livery` `cd704` (default) | `cd_704` | 704 014-0 | dark blue, yellow band, grey frame |
 | | `t2380` | `csd_t238_0` | 704 518-0 | the same paint: the folder shares every BMP with cd_704 (the industrial T 238.0, later 704.5) |
-| `veh-cd-710` | - | `cd_710.620-6` | 710 620-6 | red, yellow band, red and white striped buffer beams, rods |
+| `veh-cd-710` | - | `cd_710.620-6` | 710 620-6 | dark red, a yellow band round the hood ends, light grey frame, red and white striped buffer beams |
 | `veh-cd-714` | - | `cd_714` | 714 017-1 | blue hoods, red cab, red hood ends with the white arrow |
 | `veh-cd-742` | `variant` `viamont742` (default) | `viamont_742.507` | 742 507-7 | Viamont yellow and black |
 | | `viamont740` | `viamont_740.627` | 740 627-5 | the same paint on the 740's plain cab, eight louvres and cut-away sill |
@@ -27,7 +27,7 @@ functions for the JS models).
 | id | over buffers | running gear | wheels | height | triangles |
 |---|---|---|---|---|---|
 | `veh-cd-704` | 7.50 m | two axles, 3.20 m | 1.00 m | 3.72 m (horn) | 5,300 to 5,400 |
-| `veh-cd-710` | 9.44 m | three rod-coupled axles, 2.2 + 2.0 m | 1.00 m | 3.78 m | 6,500 |
+| `veh-cd-710` | 9.44 m | three axles, 2.2 + 2.0 m | 1.00 m | 4.06 m (4.10 m the exhaust) | 14,900 |
 | `veh-cd-714` | 14.24 m | Bo'Bo', pivots 7.60 m, bogies 2.40 m | 1.00 m | 4.55 m (antenna) | 14,900 |
 | `veh-cd-742` | 13.60 m | Bo'Bo', pivots 6.70 m, bogies 2.40 m | 1.00 m | 4.48 m | 12,900 to 13,800 |
 | `veh-db-212` | 12.30 m | B'B', pivots 6.00 m, bogies 2.20 m | 0.95 m | 4.28 m | 14,400 to 14,500 |
@@ -56,12 +56,12 @@ It builds on [cz-electrics.md](cz-electrics.md)'s `shell`, `surfacePanel`,
 - **`tubeSeg`**, **`tubeRun`**, **`railing`** (posts, top and middle rails):
   handrails and deck railings; **`steps`**: treads with stringers.
 - **`hazardBeam`**: a buffer beam or plough painted with diagonal stripes
-  falling to the middle (the 710's red and white, the 742's black and yellow).
+  falling to the middle (the 742's black and yellow).
 - **`headlamp`**: a round lamp, rim and lens, on an end face.
 - **`axleGear`**: rigid wheelsets in a plate frame for the two- and three-axle
   shunters: wheels as the bogies draw them (treads at |z| 0.665..0.8 m),
   axle boxes with leaf springs and horn guides, the frame plates dipping
-  between the axles; optional cranks and coupling rods outside (the 710).
+  between the axles; optional cranks and coupling rods outside (no design uses them now).
 
 ## The bodies
 
@@ -70,10 +70,12 @@ It builds on [cz-electrics.md](cz-electrics.md)'s `shell`, `surfacePanel`,
   middle one the door's), two front and two rear windows, louvred hood doors,
   the hood-end grille with white over red lamps, a buffer beam with the yellow
   stripe, two axles with leaf springs.
-- **CD 710**: the hood arched on top with ends leaning back, the arched cab
-  with the grey sun roof over it, the tall door window, louvres above the
-  band, the big top lamp and two low lamps, the deep striped buffer beams,
-  three axles with cranks and coupling rods.
+- **CD 710**: redrawn from photographs, not from the native drawing (0.85 of the
+  real height over the deck): tall boxy hoods with louvred doors under a rounded
+  cover, the cab's window band leaning in under a thin roof whose ends stand out as
+  visors, the wide exhaust casing up its long-hood end, a door beside a different
+  hood on each side, step wells in the frame's corners, sprung axle boxes and no
+  rods outside. Its own modules: `cd710Body.ts`, `cd710Under.ts`.
 - **CD 714**: redrawn from photographs, not from the native drawing: low hoods
   1.76 m wide under a cab 3 m wide, the cab's tall windows and its door beside
   the hood, changing sides at the two ends, the flat red roof sloping down all
@@ -108,11 +110,11 @@ generator/smallDieselReport.ts` writes each folder's `COMPARISON.md` and
 review views and overlays into `export/review/<id>/`; `--views <id> <dir>
 [k=v]` renders any combination. The first complete run against the final
 annotations recorded `native/baseline.json`. Mean absolute errors at this
-revision: 704 0.33, 710 0.49, 714 1.16, 742 1.48, 212 1.16, MUV 69 0.47
+revision: 704 0.33, 710 1.50, 714 1.16, 742 1.48, 212 1.16, MUV 69 0.47
 percentage points; every box is within its stated tolerance. The 742 keeps only
-the 6 boxes, and the 714 and the 212 the 8, their photographs agree with: they
+the 6 boxes, the 710 11, and the 714 and the 212 the 8, their photographs agree with: they
 contradict the drawings' hoods, cabs and paint, and the photographs win
-([742](../../assets/cd-742/SOURCES.md), [714](../../assets/cd-714/SOURCES.md),
+([742](../../assets/cd-742/SOURCES.md), [714](../../assets/cd-714/SOURCES.md), [710](../../assets/cd-710/SOURCES.md),
 [212](../../assets/db-212/SOURCES.md)).
 
 ## Deviations
@@ -132,8 +134,8 @@ and was not converted.
 `test/smallDiesels.test.ts`: the ids, parameters and defaults; for every
 parameter combination the length over the buffers, the axle positions, wheel
 contact and gauge, the height, the 3.1 m width and the triangle budget; every
-native landmark within its tolerance; valid running numbers; the 710's
-coupling rods. `test/face-cd714.test.ts` and `test/face-cd742.test.ts`: the
-features of the 714 and of the 742 family. The catalog sweep (`test/catalogSweep.ts`)
+native landmark within its tolerance; valid running numbers.
+`test/face-cd-710.test.ts`, `test/face-cd714.test.ts` and `test/face-cd742.test.ts`: the
+features of the 710, the 714 and the 742 family. The catalog sweep (`test/catalogSweep.ts`)
 covers the designs with the others (determinism,
 flicker, the JS model).
