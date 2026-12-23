@@ -100,6 +100,8 @@ export interface NoseSpec {
   /** The grid's rows, ascending; the first is the bottom, the last the crown. */
   rows: number[];
   base: string;
+  /** The base paint of a row by the height of its middle, where it differs from `base`: level bands whose edges are rows, without a layer each. */
+  rowBase?: (y: number) => string;
   layers: NoseLayer[];
   /** Base columns per half: face, corner arc, straight run, side. */
   cols?: [number, number, number, number];
@@ -376,12 +378,17 @@ export class CabNose {
     return iv;
   }
 
-  private mat(id: number): string {
-    return id < 0 ? this.s.base : this.s.layers[id]!.mat;
+  /** The paint of a layer, or of the base (id < 0) in row j. */
+  private mat(id: number, j: number): string {
+    return id < 0 ? this.baseOf(j) : this.s.layers[id]!.mat;
   }
 
-  private scopeName(id: number): string {
-    return id < 0 ? this.s.base : (this.s.layers[id]!.name ?? this.s.layers[id]!.mat);
+  private baseOf(j: number): string {
+    return this.s.rowBase ? this.s.rowBase((this.s.rows[j]! + this.s.rows[j + 1]!) / 2) : this.s.base;
+  }
+
+  private scopeName(id: number, j: number): string {
+    return id < 0 ? this.baseOf(j) : (this.s.layers[id]!.name ?? this.s.layers[id]!.mat);
   }
 
   /** Draws the nose: the painted surface and the crown and bottom caps. */
@@ -465,7 +472,7 @@ export class CabNose {
   private piece(id: number, poly: Pt[], ua: number, ub: number, j: number, corners: ReadonlyArray<readonly [Vec3, Vec3]>): void {
     if (Math.abs(polyArea(poly)) < 1e-9) return;
     // an opening in the surface (NOSE_HOLE): nothing drawn
-    if (this.mat(id) === NOSE_HOLE) return;
+    if (this.mat(id, j) === NOSE_HOLE) return;
     const rows = this.s.rows;
     const [y0, y1] = [rows[j]!, rows[j + 1]!];
     const [a0, b0] = corners[j]!;
@@ -484,9 +491,9 @@ export class CabNose {
     const normal = this.outward(n, centre);
     const tris: Vec3[] = [];
     for (let i = 1; i + 1 < pts.length; i++) tris.push(pts[0]!, pts[i]!, pts[i + 1]!);
-    const key = this.scopeName(id);
+    const key = this.scopeName(id, j);
     if (!this.out.has(key)) this.out.set(key, []);
-    this.out.get(key)!.push([this.mat(id), tris, normal]);
+    this.out.get(key)!.push([this.mat(id, j), tris, normal]);
   }
 
   /** The crown and bottom caps: each slice outline closed along the join. */
