@@ -1671,9 +1671,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-ship-elbe-paddle": [
     { title: "Wikipedia: S\u00e4chsische Dampfschiffahrt", url: "https://en.wikipedia.org/wiki/S%C3%A4chsische_Dampfschiffahrt" },
-    { title: "Wikimedia Commons: Dresden-Kleinzschachwitz, der Raddampfer \"Mei\u00dfen\".jpg", url: "https://commons.wikimedia.org/wiki/File:Dresden-Kleinzschachwitz,_der_Raddampfer_%22Mei%C3%9Fen%22.jpg" },
     { title: "Wikimedia Commons: Dresden (1926).jpg", url: "https://commons.wikimedia.org/wiki/File:Dresden_(1926).jpg" },
     { title: "Wikimedia Commons: Schiff Dresden in Pillnitz 2010-09-15.jpg", url: "https://commons.wikimedia.org/wiki/File:Schiff_Dresden_in_Pillnitz_2010-09-15.jpg" },
+    { title: "Wikimedia Commons: PD DRESDEN am 1.4.2012.jpg", url: "https://commons.wikimedia.org/wiki/File:PD_DRESDEN_am_1.4.2012.jpg" },
+    { title: "Wikimedia Commons: Ship Dresden Labe 2012 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Ship_Dresden_Labe_2012_1.jpg" },
+    { title: "Wikimedia Commons: Dresden ENI 05801680 P K\u00f6nigstein 24-05-2016.jpg", url: "https://commons.wikimedia.org/wiki/File:Dresden_ENI_05801680_P_K%C3%B6nigstein_24-05-2016.jpg" },
+    { title: "Wikimedia Commons: Schiff Dresden - Bild 003.jpg", url: "https://commons.wikimedia.org/wiki/File:Schiff_Dresden_-_Bild_003.jpg" },
+    { title: "Wikimedia Commons: 20230406.Dresden (ship, 1926).-011.jpg", url: "https://commons.wikimedia.org/wiki/File:20230406.Dresden_(ship,_1926).-011.jpg" },
+    { title: "Wikimedia Commons: Dd-flottenparade 2024 pd dresden.jpg", url: "https://commons.wikimedia.org/wiki/File:Dd-flottenparade_2024_pd_dresden.jpg" },
   ],
   "proc-vehicle-ship-emma-maersk": [
     { title: "Wikipedia: Emma M\u00e6rsk", url: "https://en.wikipedia.org/wiki/Emma_M%C3%A6rsk" },
