@@ -238,7 +238,7 @@ combinations hashed before and after):
   `drawBogie` - a bogie of the series' own in place of the kit's, `drawJacobsBogie` - the same for the Jacobs bogies under the joints (the TGV M, the Talent 4024), `wholeSkirt` - the skirt uncut over the bogies (the Vande Bharat);
   `bolster` - the height the body rests on the bogies' springs at (default `B`), for a skirt reaching below the
   bogie frames (the Iryo S-109, the CRH380A);
-  `tiltSection` - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
+  `tiltSection` (its `tucked` lets doors and panels follow the side in below the belly: the CR200J) - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
   0.9) and the roof arc's superellipse power, the body tucked in under the belly (with a `lean` over 1 the side
   widening up to the shoulder) and drawn in over a flatter roof (the ICE T's); `doorGlassR` - the door leaf's
   single window rounded (half its `doorGlassW`: the ICE T's porthole);

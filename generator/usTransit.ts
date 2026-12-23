@@ -120,8 +120,12 @@ function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number,
   const [y0, y1] = c.doors.y;
   const k = LEAF_INSET;
   m.scope("outline", () => {
-    sidePanel(m, b, X, s, "rubber", d0, d0 + k, y0, y1, 0.004, 0.03);
-    sidePanel(m, b, X, s, "rubber", d1 - k, d1, y0, y1, 0.004, 0.03);
+    // on a body whose doors follow it in below the belly the jambs bend there too
+    const belly = b.Y((d0 + d1) / 2), bends = b.tucked === true && y0 < belly && belly < y1;
+    for (const [a, e] of [[d0, d0 + k], [d1 - k, d1]] as const) {
+      sidePanel(m, b, X, s, "rubber", a, e, y0, bends ? belly : y1, 0.004, 0.03);
+      if (bends) sidePanel(m, b, X, s, "rubber", a, e, belly, y1, 0.004, 0.03);
+    }
     sidePanel(m, b, X, s, "rubber", d0 + k, d1 - k, y0, y0 + k, 0.004, 0.03);
     sidePanel(m, b, X, s, "rubber", d0 + k, d1 - k, y1 - k, y1, 0.004, 0.03);
   });
