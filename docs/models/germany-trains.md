@@ -158,10 +158,12 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 - **DRG 01** (`deSteam01.ts`, `deSteam01Tender.ts`). 01 118 with its original boiler, measured on the
   DEWAG side drawing (axles, boiler on 3.1 m) and its photographs: the domed door, Wagner plates bent
   in at the top, red wheels and rods, and the T 32 tender's cut corners, hatches and ladders.
-- **DR 52** (`deSteam52.ts`). The DR's rebuilt 52.80 as 52 8154 runs today: the 50E boiler
-  with the curved deflectors standing off the smokebox, the preheater box ahead of the
-  chimney, plate frames with red top edges, the plain cab with oval front windows, and the
-  round-bottomed T 30 tub tender with pressed truck side frames.
+- **DR 52** (`deSteam52.ts`, `test/face-dr-52.test.ts`). The DR's rebuilt 52.80 as 52 8154, never the wartime
+  52: the preheater's flat-topped box ahead of the chimney, the bowed deflectors half a metre off the smokebox, the
+  domed door with clamps, handwheel and headlight, the apron, cylinder, valve and steam chest in one tall black
+  block (`cylinderDressing`) under slanted steam pipe casings, two square sand boxes round the steam dome, air
+  reservoir and pump to the right, feed pump and pipes to the left, red rods (`eccentricMat`), and the
+  round-bottomed T 30 tub tender on cast trucks. The tail lamps are guessed.
 - **Prussian P 8** (`deSteamP8.ts`). The pointed "Windschneide" cab, the long smokebox and
   tall chimney, the domes and sand box, the feed-water heater drums on the running board,
   and the T 21.5 tender with flared coal rails. KPEV green after 2455 Posen and 38 3199; DR
