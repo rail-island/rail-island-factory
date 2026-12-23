@@ -14,8 +14,8 @@
    "nodes": [
     "body/skirts"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML skirts"
+   "tolerancePixels": 4,
+   "uncertainty": "XML skirts; the skirt ends at 14.23 m on the side drawing of the real casing, the ledge lies at 2.36 m"
   },
   {
    "id": "casing",
@@ -30,8 +30,8 @@
    "nodes": [
     "body/boiler-casing"
    ],
-   "tolerancePixels": 3,
-   "uncertainty": "vlakosimdb top at 4.8 m, lowered to 4.62 m for the envelope"
+   "tolerancePixels": 14,
+   "uncertainty": "vlakosimdb top at 4.8 m, lowered to 4.62 m for the envelope; the model draws the casing down to the ledge of the skirt only (vlakosimdb runs it on hidden behind the skirt) and from 0.6 m, the cab beginning at 12.5 m as on the drawing and photographs"
   },
   {
    "id": "cab",
@@ -47,8 +47,8 @@
     "body/cab",
     "body/cab-overhang"
    ],
-   "tolerancePixels": 3,
-   "uncertainty": "top lowered as the casing"
+   "tolerancePixels": 6,
+   "uncertainty": "top lowered as the casing; the model follows the drawing and photographs: slanting front walls from 11.8 m, roof to 15.2 m"
   },
   {
    "id": "driver-1",

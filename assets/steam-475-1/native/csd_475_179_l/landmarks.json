@@ -14,8 +14,8 @@
    "nodes": [
     "wheelset-1/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 5,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "driver-1",
@@ -30,8 +30,8 @@
    "nodes": [
     "wheelset-3/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "red wheels blurred together; texture diameter kept"
+   "tolerancePixels": 11,
+   "uncertainty": "red wheels blurred together; texture diameter kept; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "trail-wheel",
@@ -46,8 +46,8 @@
    "nodes": [
     "wheelset-7/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 32,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "chimney",
@@ -62,8 +62,8 @@
    "nodes": [
     "body/chimney"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML k1"
+   "tolerancePixels": 9,
+   "uncertainty": "XML k1; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "domes",
@@ -78,8 +78,8 @@
    "nodes": [
     "body/domes"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML k2..k4"
+   "tolerancePixels": 20,
+   "uncertainty": "XML k2..k4; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "deflectors",
@@ -94,8 +94,8 @@
    "nodes": [
     "body/smoke-deflectors"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML air; Wagner plates leaning in, drawn upright"
+   "tolerancePixels": 13,
+   "uncertainty": "XML air; Wagner plates leaning in, drawn upright; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "cab",
@@ -110,8 +110,8 @@
    "nodes": [
     "body/cab"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "roof overhang not painted"
+   "tolerancePixels": 31,
+   "uncertainty": "roof overhang not painted; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   }
  ]
 }

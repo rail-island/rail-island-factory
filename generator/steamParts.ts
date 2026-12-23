@@ -84,8 +84,9 @@ export function mirrored(right: Pt[]): Pt[] {
 
 export class Steam {
   readonly m: MeshBuilder;
-  constructor(palette: Record<string, MaterialSpec>, readonly xc: number) {
-    this.m = new MeshBuilder({ ...STEAM_PALETTE, ...palette });
+  /** `on` draws into a builder that exists, on a placement of its own (a turning unit's casing). */
+  constructor(palette: Record<string, MaterialSpec>, readonly xc: number, on?: MeshBuilder) {
+    this.m = on ?? new MeshBuilder({ ...STEAM_PALETTE, ...palette });
   }
 
   /** Source x to Factory X. */
