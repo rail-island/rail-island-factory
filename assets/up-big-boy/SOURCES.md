@@ -30,28 +30,38 @@ graphite smokebox, black cylinder covers and running-board edge); 4012, 4018 and
   14.47 m); engine wheelbase 72 ft 5.5 in (22.08 m), with the tender 117 ft 7 in (35.84 m); 16 ft 2.5 in
   high, 11 ft 2 in wide (drawn 3.29 m, the US gauge's width); boiler 107 in outside at its largest; engine
   762,000 lb; 135,375 lbf tractive effort, about 6,290 hp, 80 mph; built 1941 - 1944.
+- **Axles and cylinders** - the dimensioned elevation in "Union Pacific Gets Heaviest Articulated Locomotives",
+  Railway Age, 4 October 1941, pp. 522 - 523, republished by the magazine
+  (https://www.railwayage.com/wp-content/uploads/2026/11/RailwayAge1941UPBigBoy.pdf; read, not stored here). From the
+  pilot's toe, in inches: 45.5 and 37 to the first axle, lead truck 44 + 44 (the front cylinders' centre in the middle),
+  54.5, drivers 73 + 73 + 73, 68 + 61 (the rear cylinders' centre between), drivers 73 + 73 + 73, 96, trailing truck 64,
+  63.5 + 7.875 to the end; main rods 138. They add up to its totals: each driver group 18 ft 3 in, both 47 ft 3 in,
+  engine 72 ft 5.5 in, over all 85 ft 3 3/8 in. Its table gives 117 ft 7 in for engine and tender.
 - **Running number** - 4014, the restored engine (its number boards read X4014).
 
 ## Measurements
 
 Stations along the engine and the tender come from the Pine Bluffs photograph, nearly square to the side:
 14.45 px/m, from the published 35.84 m between the first and the last axle. Heights and the front come from the
-head-on view (4014 at Pomona) and Cajon, scaled by the 68 in drivers and the 1.44 m gauge. The model's axles
-stand at the published wheelbase's ends but keep their earlier places between them, so what is fixed to the
-engine beds is drawn against the model's wheels, not at the photograph's station.
+head-on view (4014 at Pomona) and Cajon, scaled by the 68 in drivers and the 1.44 m gauge. The engine's axles and
+cylinders are the 1941 elevation's (above). No drawing of the tender was found: its axle spacing is measured on the
+bearing caps at Pine Bluffs, between the engine's trailing axles and the tender's last one, whose places the published
+figures fix (five axles 60.5 in apart, 66 in to the truck, 85.8 in truck; residuals under 0.15 px, 0.4 in), and agrees within 2 in
+with the side view of 4002 in the same article (64 and 84.5 in, taking 60 in apart).
 
 | what | photographs | drawn |
 |---|---|---|
-| second leading axle; first driver; rear engine behind the front one | 4.3 - 4.5 m; 5.7 - 5.9 m; 9.05 m | 3.55 m; 5.45 m; 9.05 m |
-| tender axles | 2.0, 4.3, then every 1.49 m to 11.9 m | 1.75, 3.55, then every 1.65 m to 11.89 m |
+| lead truck; drivers; trailing truck (1941 elevation) | 2.10, 4.33 m; 5.72 - 11.28, 14.55 - 20.12 m; 22.56, 24.18 m | the same |
+| cylinders' centres (1941 elevation) | 3.21, 13.0 m | the same |
+| tender axles | 86 in truck, 66 in, then every 60 in | 1.98, 4.16, 5.84, then every 1.524 m to 11.94 m |
 | pilot, beam | 0 - 1.1 m; 1.22 - 1.52 m high | the same |
 | pump shield, upper deck | 1.05 m back, 2.1 m wide, 1.6 - 2.6 m high | the same |
-| smokebox front, rear | about 4.2 m, 8.0 m | 3.85 m, 8.0 m (clear of the cylinders) |
+| smokebox front, rear | about 4.2 m, 8.0 m | 3.85 m, 8.0 m |
 | boiler axis, top | 3.3 m, 4.66 m | the same |
 | stack casing | 4.5 - about 7 m, 4.93 m high | the same |
 | sand domes, steam dome | 8.65 - 11.1 m, 15.1 - 17.7 m; 12.45 m | the same |
 | running board | 2.95 m | the same |
-| cylinder castings | 1.6 m long, 0.66 - 2.06 m high | the same |
+| cylinder castings | 1.6 m long over the covers, 0.66 - 2.06 m high | the same |
 | firebox side sheet | 17.6 - 22.9 m, 1.9 - 2.85 m high | 17.75 - 22.9 m |
 | cab | 23.45 - 25.7 m, roof 4.7 m | the same |
 | tender tank | 0.75 - 13.85 m, foot 1.15 m; 4.4 m high to 7.6 m, 4.2 m behind | the same |

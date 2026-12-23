@@ -19,7 +19,8 @@ import { knuckleCoupler } from "./usHoodKit.ts";
 import { BIG_BOY_PALETTE, bent, boss, endHeads, face, heads, onSideOf, ribbon, wheel } from "./upBigBoyParts.ts";
 
 export const TENDER_LENGTH = 14.47;
-const AXLES = [1.75, 3.55, 5.29, 6.94, 8.59, 10.24, 11.89];
+/** The truck's 86 in, 66 in to the bed's first axle, then 60 in apart (measured); the last by the published total wheelbase. */
+const AXLES = [1.978, 4.163, 5.839, 7.363, 8.887, 10.411, 11.935];
 const WHEEL = 1.067;
 /** The tank's ends, the end of its deep front, where the bunker's higher roof slopes to the water space's. */
 const TANK: Pt = [0.75, 13.85];
@@ -156,7 +157,7 @@ function underframe(t: Steam): void {
     for (const s of [-1, 1]) {
       // the ledge the foot stands on, its brackets
       t.sideBox("works", s, SKIRT, 13.8, 1.06, 1.156, 1.0, 1.42);
-      for (const x of AXLES.slice(2)) t.sideBox("works", s, x + 0.78, x + 0.86, 1.156, 1.32, 1.2, 1.44);
+      for (const x of AXLES.slice(2)) t.sideBox("works", s, x + 0.72, x + 0.8, 1.156, 1.32, 1.2, 1.44);
       t.sideBox("works", s, 0.95, 4.5, 1.02, 1.16, 1.1, 1.5);
       // the ladder to the footplate at the front corner
       for (const x of [0.32, 0.66]) t.sideBox("works", s, x - 0.02, x + 0.02, 0.5, 3.0, 1.46, 1.52);
@@ -221,7 +222,7 @@ export function bigBoyTenderSpec(): LocoSpec {
     heads: [0, TENDER_LENGTH],
     beams: { front: false, rear: false },
     frame: { x0: 0.5, x1: 13.9, top: 1.0 },
-    bogies: [{ x0: 1.1, x1: 4.2, y: 0.62, own: true }, { x0: 4.65, x1: 12.55, y: 0.62, own: true }],
+    bogies: [{ x0: 1.4, x1: 4.75, y: 0.62, own: true }, { x0: 5.0, x1: 12.6, y: 0.62, own: true }],
     drawOnTruckFrame: truck,
     gear: {
       wheels: AXLES.map((x) => ({ x, d: WHEEL, spokes: 0 })), engines: [], cylinderZ: 1.1, reference: 0,
