@@ -163,6 +163,10 @@ export interface RunningGearSpec {
   ownCylinders?: boolean;
   /** The carrying wheels' tyres' material (the Dreyfuss Hudson's black truck wheels); the bright "tyre" by default. */
   carryingTyreMat?: string;
+  /** The `cylinderDressing` draws the crosshead's guides and the bracket at their end itself (the K4s's guide over the crosshead). Off by default. */
+  ownGuides?: boolean;
+  /** Deeper rods (the K4s's): half depths of the coupling rod and of the main rod at the crosshead and at the crank; 0.06 and 0.055, 0.08 by default. */
+  rodHalf?: { coupling: number; main: [number, number] };
   /** The cylinder covers' material; the bright "steel" by default. */
   cylinderCoverMat?: string;
   /**
@@ -529,10 +533,10 @@ export class RunningGear {
         const xa = es.d > 0 ? near : near;
         const xb = near - es.d * (es.gap + 2 * engine.crank + 0.22);
         const [b0, b1] = [Math.min(xa, xb), Math.max(xa, xb)];
-        for (const dy of [0.115, -0.115]) block(m, "rod", b0, b1, y + dy - 0.025, y + dy + 0.025, ...side(s, Z.crosshead0 + 0.03, z + 0.06));
+        for (const dy of this.spec.ownGuides ? [] : [0.115, -0.115]) block(m, "rod", b0, b1, y + dy - 0.025, y + dy + 0.025, ...side(s, Z.crosshead0 + 0.03, z + 0.06));
         // the motion bracket closing the bars' far end
         const xm = xb - es.d * 0.04;
-        block(m, "black", Math.min(xm, xb), Math.max(xm, xb), y - 0.2, y + 0.6, ...side(s, 0.62, z + 0.07));
+        if (!this.spec.ownGuides) block(m, "black", Math.min(xm, xb), Math.max(xm, xb), y - 0.2, y + 0.6, ...side(s, 0.62, z + 0.07));
         if (engine.valveGear) {
           const [tx, ty] = es.trunnion;
           // the link's trunnion bracket hangs from the motion bracket
@@ -691,13 +695,14 @@ export class RunningGear {
           const a = crankAt(back, rest);
           const b = crankAt(front, rest);
           const mat = spec.couplingMat ?? "rod";
-          bar(m, mat, s, a, b, 0.06, 0.06, Z.coupling0, Z.coupling1, false, outer);
+          const half = spec.rodHalf?.coupling ?? 0.06;
+          bar(m, mat, s, a, b, half, half, Z.coupling0, Z.coupling1, false, outer);
           for (const x of xs) {
             if (outer) {
               stud(m, mat, s, crankAt(x, rest), 0.1, Z.coupling0, Z.coupling1 + 0.004, 10);
               continue;
             }
-            pin(m, mat, s, crankAt(x, rest), 0.1, Z.coupling0 - 0.004, Z.coupling1 + 0.004, 12);
+            pin(m, mat, s, crankAt(x, rest), Math.max(0.1, half * 1.5), Z.coupling0 - 0.004, Z.coupling1 + 0.004, 12);
           }
         }, false);
       }
@@ -728,7 +733,7 @@ export class RunningGear {
         }
       }, false);
       link("main-rod", (p) => p.crosshead, (p) => p.crank, () => {
-        bar(m, spec.mainMat ?? "rod", s, rest.crosshead, rest.crank, 0.055, 0.08, Z.main0, Z.main1, true, outer);
+        bar(m, spec.mainMat ?? "rod", s, rest.crosshead, rest.crank, spec.rodHalf?.main[0] ?? 0.055, spec.rodHalf?.main[1] ?? 0.08, Z.main0, Z.main1, true, outer);
       });
       if (engine.valveGear) {
         link("eccentric-rod", (p) => p.returnCrank!, (p) => p.linkFoot!, () => {
