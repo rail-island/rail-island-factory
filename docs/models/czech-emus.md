@@ -1,7 +1,7 @@
 # Czech electric units
 
 **Covers** - the parametric `veh-cd-471` (CD 471 CityElefant: three cars and the full train of 2 or 3, three variants, CD's current blue from a photograph) and `veh-cd-680` (CD 680 Pendolino: four cars and the full train of 3 to 7) from vlakosimdb: what each parameter value builds, the shared EMU parts, the scales from the XML to the published dimensions, the measured comparison and the tests.
-**Code** - `generator/emu471.ts`, `generator/emu680.ts`, `generator/cd680Face.ts` and `generator/cd680Body.ts` (the Pendolino's cab end and cars), `generator/emuParts.ts`, `generator/letters.ts` (the blue's wordmark), `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmus.test.ts`, `test/face-cd680.test.ts`, `test/cd471Train.test.ts`, `assets/cd-471/`, `assets/cd-680/`
+**Code** - `generator/emu471.ts`, `generator/emu680.ts`, `generator/cd680Face.ts` and `generator/cd680Body.ts` (the Pendolino's cab end and cars), `generator/cd471Face.ts` and `generator/cd471Body.ts` (the CityElefant's), `generator/emuParts.ts`, `generator/letters.ts` (the blue's wordmark), `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmus.test.ts`, `test/face-cd680.test.ts`, `test/face-cd471.test.ts`, `test/cd471Train.test.ts`, `assets/cd-471/`, `assets/cd-680/`
 **See also** - [czech-emus-classic.md](czech-emus-classic.md) (the CD 451, 460 and 470), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), [bmo-double-deck.md](bmo-double-deck.md), [CD 471 sources](../../assets/cd-471/SOURCES.md), [CD 680 sources](../../assets/cd-680/SOURCES.md)
 
 ## The designs
@@ -36,55 +36,32 @@ number ([sources](../../assets/cd-471/SOURCES.md)).
 
 | design, car | length over couplers | triangles |
 |---|---|---|
-| CD 471 motor car, driving trailer | 26.05 m | about 7,300 to 8,400 and 6,600 to 7,700 |
-| CD 471 trailer | 25.70 m | about 5,900 to 6,450 |
+| CD 471 motor car, driving trailer | 26.05 m | about 15,600 to 15,900 and 14,700 to 14,900 |
+| CD 471 trailer | 25.70 m | about 10,100 to 10,300 |
 | CD 680 end car | 27.70 m | about 15,900 |
 | CD 680 intermediate cars | 25.90 m | about 8,400 to 10,100 |
 | CD 680 full train of 3 / 4 / 7 cars | 81.30 / 107.20 / 184.90 m | about 41,900 / 50,200 / 77,000 |
 
 ## CD 471 CityElefant
 
-The double-deck body is lofted by the coach builder (`Coach.volume`) from the
-XML section - vertical walls to 3.8 m, the upper wall leaning in to the roof - and
-the elevation: the single-level ends over the bogies stand on 0.9 m and the floor
-between the bogies drops to 0.2 m, the low centre whose two decks carry the
-upper and lower windows. The ends' windows sit between the decks, in the blue
-band. Paint is horizontal bands (skirt, white, blue, white) with the stripes,
-the yellow line, the door canopies and the trim laid on as panels.
+The cars follow photographs ([sources](../../assets/cd-471/SOURCES.md)), measured in
+`cd471Body.ts` and `cd471Face.ts`: a vertical-walled double-deck body, its ends 0.95 m and
+its low centre 0.47 m over the rail, each side of each car with its own doors, windows,
+stripes and lettering. The cab is a smooth dome over one tall windscreen, with separate
+round lamps on the painted face, a mesh vent and an apron with a yellow edge. The motor
+car's pantograph stands raised in the roof well over its inner bogie.
 
-The cab nose leans back from the tip at 1.6 m to 4.1 m and rounds into the roof;
-its windscreen, top lamp, lamp housings and front stripe are panels on that
-plane (`slopePanel`), the undercut and the apron below it black over a yellow
-edge, with a centre coupler. The elevation carries extra stations where the
-slope crosses the paint bands' edges, so every band's clamped ring stays on the
-one plane. The motor car's pantograph stands in the roof well over its inner
-bogie, raised; the louvres of the well and of the roof over the cab are panels.
-
-Heights are scaled to the published 4.635 m (the XML roof is 4.8 m) and widths
-to 2.82 m; bogie pivots 19.0 m apart, 2.6 m wheelbase under the motor car, 2.4 m
+The body is 4.635 m high and 2.82 m wide as published; bogie pivots 19.0 m apart, 2.6 m wheelbase under the motor car, 2.4 m
 under the trailers. Running numbers 471 014-1, 071 014-5, 971 014-6 (the 675
 variant 675 001-2, 075 001-8, 975 001-9).
 
 ### CD 471 blue (Najbrt)
 
-`cdBlue` is CD's current blue (Studio Najbrt, from 2008) on the same body, read
-from `assets/cd-471/photo-471-079-cd-blue-2024.jpg` (471 079-4): a navy foot to
-1.0 m, white to the navy line under the end windows (2.15 - 2.32 m, source
-heights), light blue to the white line at 3.3 - 3.42 m, navy above and over the
-roof; the yellow line under the upper windows lowered 0.12 m, under the white
-line; navy doors and dark navy canopies; no red stripes or grey trim lines. The
-white CD emblem stands behind the cab of each cab car, "City Elefant" (the stroke
-font's capitals, [lettering.md](lettering.md)) in white on the navy upper wall
-over the cab end. The nose is light blue round the windscreen (panels on its
-slope, as wide as the nose tip, over 1.78 - 2.15 m and 3.42 - 4.1 m) with the
-number "471 079-4" and the emblem in white under the windscreen, white round the
-lamps and a bright yellow apron edge. Colours: navy #1f3a7a, light blue #3c97de,
-white #eef0f2. Numbers 471 079-4, 071 079 and 971 079 (the set's serial).
-
-Simplified: the trailer and the driving trailer are painted as the motor car (the
-photo shows the motor car); the wordmark is in capitals without the logo's
-elephant trunk; the motor car's window behind the cab (on the photo) is not in the
-vlakosimdb layout and is not drawn; the inner end walls and end doors stay white.
+`cdBlue` is CD's current blue (Studio Najbrt, from 2008) on the later units' face, read from
+photographs of 471 079-4, 471 080-2 and 971 076-5: navy skirt, white, a navy line, light blue,
+a white line, navy above and over the roof, navy doors; the windscreen is taller, with two
+lamps a side and a round top lamp. The white emblem and "City Elefant" stand behind the cabs.
+Numbers 471 079-4, 071 079 and 971 079 (the set's serial). The inner end walls are guessed.
 
 ### The CityElefant full train
 
@@ -156,14 +133,14 @@ presets never include the train.
 ## Measured comparison
 
 `emuComparison.ts` measures the default car of each design against native
-pixel boxes in `assets/<folder>/native/<key>/landmarks.json` (34 boxes for the
+pixel boxes in `assets/<folder>/native/<key>/landmarks.json` (32 boxes for the
 471 motor car, 23 for the 681 end car), orthographically from the GLB's
 vertices, on the physical canvas and with the documented scales undone (the
 471's height and width, the 680's length and width). `pnpm exec tsx
 generator/emuReport.ts` writes `COMPARISON.md` in each folder and review views
-to `export/review/<key>/`. At the current revision: the 471 motor car 1.28 pp
-physical, 0.42 pp with the scales undone; the 681, which follows its photographs instead of the
-drawing, 3.99 and 3.24 pp.
+to `export/review/<key>/`. At the current revision: the 471 motor car 2.04 pp
+physical, 1.39 pp with the scales undone, the 681 3.99 and 3.24 pp; both follow their photographs
+instead of the drawing.
 
 ## Tests
 

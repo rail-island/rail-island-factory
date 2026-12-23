@@ -54,7 +54,7 @@ describe("the CD 471 full train", () => {
   it("turns the driving trailer (its cab at -X), one pantograph on the motor car, no gangway frames inside the train while the lone cars keep theirs", () => {
     const n = nodes({ unit: "train" });
     const slots = cd471Train(3);
-    const cab = (k: number) => n.filter((x) => x.id.startsWith(`section${k}/car-${k + 1}/cab/windscreen`));
+    const cab = (k: number) => n.filter((x) => x.id.startsWith(`section${k}/car-${k + 1}/cab/mask/windscreen`));
     expect(Math.max(...cab(0).map((x) => x.max![0]))).toBeGreaterThan(slots[0]!.hi - 1.5);
     expect(Math.min(...cab(2).map((x) => x.min![0]))).toBeLessThan(slots[2]!.lo + 1.5);
     expect(n.filter((x) => x.id.includes("/pantographs/")).every((x) => x.id.startsWith("section0/"))).toBe(true);

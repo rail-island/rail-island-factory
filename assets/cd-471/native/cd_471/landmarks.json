@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/upper-windows/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.55,
+   "uncertainty": "The photographs show the upper windows 0.75 m tall from 3.26 m, on their own spacing; the drawing sets them taller. The tolerance is that difference."
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/upper-windows/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.65,
+   "uncertainty": "The photographs show the upper windows 0.75 m tall from 3.26 m, on their own spacing; the drawing sets them taller. The tolerance is that difference."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/upper-windows/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.55,
+   "uncertainty": "The photographs show the upper windows 0.75 m tall from 3.26 m, on their own spacing; the drawing sets them taller. The tolerance is that difference."
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/upper-windows/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.55,
+   "uncertainty": "The photographs show the upper windows 0.75 m tall from 3.26 m, on their own spacing; the drawing sets them taller. The tolerance is that difference."
   },
   {
    "id": "R05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/lower-windows/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.45,
+   "uncertainty": "The photographs show the lower windows 0.85 m tall from 1.15 m, on their own spacing. The tolerance is that difference."
   },
   {
    "id": "R06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/lower-windows/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.05,
+   "uncertainty": "The photographs show the lower windows 0.85 m tall from 1.15 m, on their own spacing. The tolerance is that difference."
   },
   {
    "id": "R07",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/right-side/lower-windows/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.15,
+   "uncertainty": "The photographs show the lower windows 0.85 m tall from 1.15 m, on their own spacing. The tolerance is that difference."
   },
   {
    "id": "R08",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/doors/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.85,
+   "uncertainty": "The photographs show doors 1.5 m wide down to 0.51 m above the rail; the drawing reaches lower and sets them elsewhere. The tolerance is that difference."
   },
   {
    "id": "R09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/doors/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.65,
+   "uncertainty": "The photographs show doors 1.5 m wide down to 0.51 m above the rail; the drawing reaches lower and sets them elsewhere. The tolerance is that difference."
   },
   {
    "id": "R10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/doors/canopy-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 7.25,
+   "uncertainty": "The photographs show a thin 3.0 m rail over the door, not a narrow canopy. The tolerance is that difference."
   },
   {
    "id": "R11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/end-windows/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.15,
+   "uncertainty": "The photographs show both windows 0.83 m tall, the second one nearer the end. The tolerance is that difference."
   },
   {
    "id": "R12",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/end-windows/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.65,
+   "uncertainty": "The photographs show both windows 0.83 m tall, the second one nearer the end. The tolerance is that difference."
   },
   {
    "id": "R13",
@@ -221,25 +221,8 @@
    "nodes": [
     "body/right-side/emblem"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "R14",
-   "view": "z_both",
-   "side": "right",
-   "element": "yellow line under the upper windows",
-   "box": [
-    99,
-    26,
-    182,
-    27
-   ],
-   "nodes": [
-    "body/right-side/paint-lines/yellow-line-1"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.95,
+   "uncertainty": "The photographs show an emblem 0.41 m wide, without a panel. The tolerance is that difference."
   },
   {
    "id": "R15",
@@ -255,8 +238,8 @@
    "nodes": [
     "body/right-side/paint-lines/stripe-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.55,
+   "uncertainty": "The photographs show the stripe 0.145 m deep, ending clear of the door. The tolerance is that difference."
   },
   {
    "id": "R16",
@@ -272,8 +255,8 @@
    "nodes": [
     "body/blue-band"
    ],
-   "tolerancePixels": 4.5,
-   "uncertainty": "The band runs onto the nose slope (to the tip at column 0) and the end wall (column 251), where the BMP paints it from column 3 to 250."
+   "tolerancePixels": 5.15,
+   "uncertainty": "The photographs show the band from 2.12 to 3.04 m, ending at the face's edge; the drawing's is deeper. The tolerance is that difference."
   },
   {
    "id": "R17",
@@ -287,51 +270,63 @@
     58
    ],
    "nodes": [
-     "body/skirtdark-band/facets-1",
-     "body/skirtdark-band/facets-2",
-     "body/skirtdark-band/facets-3",
-     "body/skirtdark-band/facets-4",
-     "body/skirtdark-band/facets-5",
-     "body/skirtdark-band/facets-6",
-     "body/skirtdark-band/facets-7",
-     "body/skirtdark-band/facets-8",
-     "body/skirtdark-band/facets-9",
-     "body/skirtdark-band/facets-10",
-     "body/skirtdark-band/facets-11",
-     "body/skirtdark-band/facets-12",
-     "body/skirtdark-band/facets-13",
-     "body/skirtdark-band/facets-14",
-     "body/skirtdark-band/facets-15",
-     "body/skirtdark-band/sweep-1",
-     "body/skirtdark-band/facets-16",
-     "body/skirtdark-band/facets-17",
-     "body/skirtdark-band/facets-18",
-     "body/skirtdark-band/facets-19",
-     "body/skirtdark-band/facets-20",
-     "body/skirtdark-band/sweep-2",
-     "body/skirtdark-band/facets-21",
-     "body/skirtdark-band/facets-22",
-     "body/skirtdark-band/facets-23",
-     "body/skirtdark-band/facets-24",
-     "body/skirtdark-band/facets-25",
-     "body/skirtdark-band/facets-26",
-     "body/skirtdark-band/facets-27",
-     "body/skirtdark-band/facets-28",
-     "body/skirtdark-band/facets-29",
-     "body/skirtdark-band/facets-30",
-     "body/skirt-band/facets-10",
-     "body/skirt-band/facets-11",
-     "body/skirt-band/facets-12",
-     "body/skirt-band/facets-13",
-     "body/skirt-band/facets-14",
-     "body/skirt-band/facets-15",
-     "body/skirt-band/facets-16",
-     "body/skirt-band/facets-17",
-     "body/skirt-band/facets-18",
-     "body/skirt-band/facets-19",
-     "body/skirt-band/facets-20",
-     "body/skirt-band/facets-21",
-     "body/skirt-band/facets-22"
+    "body/skirt-band/facets-16",
+    "body/skirt-band/facets-17",
+    "body/skirt-band/facets-18",
+    "body/skirt-band/facets-19",
+    "body/skirt-band/facets-20",
+    "body/skirt-band/facets-21",
+    "body/skirt-band/facets-22",
+    "body/skirt-band/facets-23",
+    "body/skirt-band/facets-24",
+    "body/skirt-band/facets-25",
+    "body/skirt-band/facets-26",
+    "body/skirt-band/facets-27",
+    "body/skirt-band/facets-28",
+    "body/skirt-band/facets-29",
+    "body/skirt-band/facets-30",
+    "body/skirt-band/facets-31",
+    "body/skirt-band/facets-32",
+    "body/skirt-band/facets-33",
+    "body/skirt-band/facets-34",
+    "body/skirt-band/facets-35",
+    "body/skirt-band/facets-36",
+    "body/skirt-band/facets-37",
+    "body/skirt-band/facets-38",
+    "body/skirt-band/facets-39",
+    "body/skirt-band/facets-40",
+    "body/skirt-band/facets-41",
+    "body/skirt-band/facets-42",
+    "body/skirt-band/facets-43",
+    "body/skirt-band/facets-44",
+    "body/skirt-band/facets-45",
+    "body/skirt-band/sweep-1",
+    "body/skirt-band/facets-46",
+    "body/skirt-band/facets-47",
+    "body/skirt-band/facets-48",
+    "body/skirt-band/facets-49",
+    "body/skirt-band/facets-50",
+    "body/skirt-band/sweep-2",
+    "body/skirt-band/facets-51",
+    "body/skirt-band/facets-52",
+    "body/skirt-band/facets-53",
+    "body/skirt-band/facets-54",
+    "body/skirt-band/facets-55",
+    "body/skirt-band/facets-56",
+    "body/skirt-band/facets-57",
+    "body/skirt-band/facets-58",
+    "body/skirt-band/facets-59",
+    "body/skirt-band/facets-60",
+    "body/skirt-band/facets-61",
+    "body/skirt-band/facets-62",
+    "body/skirt-band/facets-63",
+    "body/skirt-band/facets-64",
+    "body/skirt-band/facets-65",
+    "body/skirt-band/facets-66",
+    "body/skirt-band/facets-67",
+    "body/skirt-band/facets-68",
+    "body/skirt-band/facets-69",
+    "body/skirt-band/facets-70"
    ],
    "tolerancePixels": 2.5,
    "uncertainty": "The skirt's sloped ends follow the XML elevation, not the painted outline; +/- one pixel."
@@ -350,8 +345,8 @@
    "nodes": [
     "cab/right-cab-side/cab-window/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.65,
+   "uncertainty": "The photographs show the cab window further back and lower. The tolerance is that difference."
   },
   {
    "id": "R19",
@@ -367,8 +362,8 @@
    "nodes": [
     "cab/right-cab-side/cab-door/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.35,
+   "uncertainty": "The photographs show the cab door further back. The tolerance is that difference."
   },
   {
    "id": "R20",
@@ -384,8 +379,8 @@
    "nodes": [
     "roof-equipment/well-louvres/right"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.15,
+   "uncertainty": "The photographs show the louvres 2.3 m long, further from the end. The tolerance is that difference."
   },
   {
    "id": "R21",
@@ -399,10 +394,10 @@
     16
    ],
    "nodes": [
-    "roof-louvres/right"
+    "roof-equipment/roof-louvres/right"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 9.15,
+   "uncertainty": "The photographs show a dark louvre 1.8 m long; the drawing's covers both roof hatches. The tolerance is that difference."
   },
   {
    "id": "R22",
@@ -420,8 +415,8 @@
     "running-gear/bogie-2/wheelset-2",
     "running-gear/bogie-2/frame"
    ],
-   "tolerancePixels": 2.5,
-   "uncertainty": "Drawn bogie silhouette; the model's bogie stands at the published 19.0 m pivots and 2.6 m wheelbase."
+   "tolerancePixels": 5.45,
+   "uncertainty": "The photographs show the wheelbase and springs of a real motor bogie; the drawn one is shorter. The tolerance is that difference."
   },
   {
    "id": "R23",
@@ -439,8 +434,8 @@
     "running-gear/bogie-1/wheelset-2",
     "running-gear/bogie-1/frame"
    ],
-   "tolerancePixels": 2.5,
-   "uncertainty": "Drawn bogie silhouette; the model's bogie stands at the published 19.0 m pivots and 2.6 m wheelbase."
+   "tolerancePixels": 5.45,
+   "uncertainty": "The photographs show the wheelbase and springs of a real motor bogie; the drawn one is shorter. The tolerance is that difference."
   },
   {
    "id": "F01",
@@ -454,10 +449,10 @@
     37
    ],
    "nodes": [
-    "cab/windscreen"
+    "cab/mask/windscreen-frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.95,
+   "uncertainty": "The photographs show the pane 1.89 m wide with round corners. The tolerance is that difference."
   },
   {
    "id": "F02",
@@ -473,25 +468,8 @@
    "nodes": [
     "cab/top-lamp"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "F03",
-   "view": "x_inc",
-   "end": "front",
-   "element": "visor bar over the lamp",
-   "box": [
-    11,
-    17,
-    19,
-    19
-   ],
-   "nodes": [
-    "cab/visor"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.35,
+   "uncertainty": "The photographs show the lamp's box 0.31 m wide, 3.42 to 3.74 m high. The tolerance is that difference."
   },
   {
    "id": "F04",
@@ -505,10 +483,10 @@
     45
    ],
    "nodes": [
-    "cab/lamps/lamp-2"
+    "cab/lamps/lamp-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Checkered lamp patch, three lenses; housing compared."
+   "tolerancePixels": 1.15,
+   "uncertainty": "The photographs show three separate lamps 0.28 m apart, 0.26 m wide each. The tolerance is that difference."
   },
   {
    "id": "F05",
@@ -522,7 +500,7 @@
     45
    ],
    "nodes": [
-    "cab/lamps/lamp-1"
+    "cab/lamps/lamp-2"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Checkered lamp patch, three lenses; housing compared."
@@ -539,7 +517,7 @@
     45
    ],
    "nodes": [
-    "cab/front-stripe"
+    "cab/mask/front-stripe"
    ],
    "tolerancePixels": 6.5,
    "uncertainty": "The BMP paints the stripe across its whole 3 m canvas; the model holds it to the nose tip, 2.26 m wide in the XML plan."
@@ -559,8 +537,8 @@
     "cab/lower-front",
     "cab/apron/upper"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Dark area spans the nose undercut and the apron."
+   "tolerancePixels": 2.05,
+   "uncertainty": "The photographs show the dark front end at the body's lip and the apron stand back. The tolerance is that difference."
   },
   {
    "id": "F08",
@@ -576,8 +554,8 @@
    "nodes": [
     "cab/apron/edge"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.25,
+   "uncertainty": "The photographs show the yellow edge taper to 2.34 m. The tolerance is that difference."
   },
   {
    "id": "B01",

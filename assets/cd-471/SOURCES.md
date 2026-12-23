@@ -1,7 +1,7 @@
 # CD 471 CityElefant source references
 
 **Covers** - provenance, coordinate conversion, the three cars and the CD 675 variant, dimensions and reconstruction choices.
-**Code** - `generator/emu471.ts`, `generator/emuParts.ts`, `generator/csdCoachParts.ts`, `generator/emuComparison.ts`, `native/cd_471/landmarks.json`.
+**Code** - `generator/emu471.ts`, `generator/cd471Face.ts`, `generator/cd471Body.ts`, `generator/emuParts.ts`, `generator/csdCoachParts.ts`, `generator/emuComparison.ts`, `native/cd_471/landmarks.json`.
 **See also** - [comparison (471 motor car)](COMPARISON.md), [photos](PHOTOS.md), [Czech electric units](../../docs/models/czech-emus.md).
 
 ## Original evidence
@@ -54,6 +54,26 @@ The `cdBlue` variant (471 079-4 in CD's current blue, the Najbrt scheme) is read
 
 The set carries 471 079-4, 071 079 and 971 079 (`elefantNumber`; the motor car's number is legible on the photo). The trailer and the driving trailer are painted as the motor car; the driving trailer's emblem and wordmark mirror the motor car's behind its cab. See docs/models/czech-emus.md.
 
+## Redraw from photographs (2026)
+
+Where the photographs contradict the 0.1 m drawing, or the notes above that were read from it, the model now follows the photographs. Cameras were fitted to points shared by the pictures below, with the length and width tied to the published figures; the measurements are comments and tables in `generator/cd471Face.ts` and `generator/cd471Body.ts`. Changed: the whole cab end, the low floor (0.47 m over the rail, drawn 0.2 m), every door, window and stripe, each car's two different sides, the roof hatches and the bogies. A landmark whose drawing they contradict carries the difference as its tolerance and the reason in `uncertainty`. Two are gone: the yellow line under the upper windows, which no photograph of the first livery shows, and the bar over the top lamp, which is a mesh vent.
+
+The early face (cd471, cd675) has a windscreen 1.89 m wide and three lamps a side, the later one (cdBlue) a taller pane and two lamps a side.
+
+Guessed: the 071's and 971's running numbers in the modelled sets (the set's serial; photographed are 471 014-1 and 471 079-4), the cd675 paint (no such train exists), and the inner end walls. The centre coupler reaches 0.75 m ahead of the face as before, to keep the size of the cars.
+
+| file | Commons title | page | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-praha-smichov-vuz-471.jpg` | Praha-Smíchov, vůz 471.jpg | https://commons.wikimedia.org/wiki/File:Praha-Sm%C3%ADchov,_v%C5%AFz_471.jpg | cs:ŠJů | CC BY-SA 3.0 | 471 010-9 from the front left: the face, windscreen, lamps, vent, front end and apron |
+| `photo-cd471017-4.jpg` | CD471017-4.jpg | https://commons.wikimedia.org/wiki/File:CD471017-4.jpg | Radouch | CC BY 2.5 | 471 017-4, the side without a cab door: windows, doors, stripes, bogie, the lone emblem |
+| `photo-471vradotine.jpg` | 471vRadotine.jpg | https://commons.wikimedia.org/wiki/File:471vRadotine.jpg | Honza Groh (Jagro) | CC BY-SA 3.0 | 471 017-4, the cab door's side: wordmarks on the face and in the blue band, roof hatches |
+| `photo-praha-masarykovo-nadrazi-7509855476.jpg` | Praha - Masarykovo nádraží (7509855476).jpg | https://commons.wikimedia.org/wiki/File:Praha_-_Masarykovo_n%C3%A1dra%C5%BE%C3%AD_(7509855476).jpg | IngolfBLN | CC BY-SA 2.0 | a cab end square to the side: cab door, louvres, bogie and underframe (shapes only, a later paint) |
+| `photo-praha-masarykovo-nadrazi-cityelefant-4.jpg` | Praha Masarykovo nádraží, CityElefant (4).jpg | https://commons.wikimedia.org/wiki/File:Praha_Masarykovo_n%C3%A1dra%C5%BE%C3%AD,_CityElefant_(4).jpg | PatrikPaprika | CC BY-SA 3.0 | 971 017-9 and its trailers from the side: window rows, inner ends, numbers |
+| `photo-praha-smichov-souprava-971.jpg` | Praha-Smíchov, souprava 971.jpg | https://commons.wikimedia.org/wiki/File:Praha-Sm%C3%ADchov,_souprava_971.jpg | cs:ŠJů | CC BY-SA 3.0 | 971 002-1: the driving trailer's side without a cab door |
+| `photo-czech-raildays-2012-cd-471-471-076-5-01.jpg` | Czech Raildays 2012, ČD 471, 471 076-5 (01).jpg | https://commons.wikimedia.org/wiki/File:Czech_Raildays_2012,_%C4%8CD_471,_471_076-5_(01).jpg | Radim Holiš | CC BY-SA 3.0 cz | 971 076-5 in the blue livery: the later face with its taller windscreen, two lamps a side and round top lamp |
+| `photo-471-080-cz-cd-mosnov-ostrava-airport.jpg` | 471 080 CZ-CD Mosnov Ostrava Airport.jpg | https://commons.wikimedia.org/wiki/File:471_080_CZ-CD_Mosnov_Ostrava_Airport.jpg | Petr Štefek | CC BY-SA 3.0 cz | 471 080-2 in the blue livery: the motor car's bands, window rows, lettering |
+| `photo-471-vysehrad-2018-06-29.jpg` | 471 vysehrad 2018-06-29.jpg | https://commons.wikimedia.org/wiki/File:471_vysehrad_2018-06-29.jpg | PetrS. | CC BY-SA 4.0 | a set from above: roof hatches, air plants, the pantograph's well |
+
 ## Measurement record
 
-`native/cd_471/landmarks.json` holds 34 native pixel-edge boxes (23 side, 8 cab front, 3 inner end) with their model scopes, tolerances and uncertainty; `baseline.json` is the geometry's measurement when the annotations were fixed. [COMPARISON.md](COMPARISON.md) lists the normalized errors and the signed residual of every box at the model revision.
+`native/cd_471/landmarks.json` holds 32 native pixel-edge boxes (22 side, 7 cab front, 3 inner end) with their model scopes, tolerances and uncertainty; `baseline.json` is the geometry's measurement when the annotations were fixed. [COMPARISON.md](COMPARISON.md) lists the normalized errors and the signed residual of every box at the model revision.
