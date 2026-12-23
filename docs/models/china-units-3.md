@@ -89,7 +89,7 @@ E2-1000 nose; not the CRH2E "NG" (2461 - 2465) with the CRH2G's nose. Heights ov
   real). The real set has 16 cars (Tc M M Tp / T M M T / T M M T / Tp M M Tc: two ZE seat cars at the
   ends, 13 WR soft sleepers, a dining car); the kit offers 2 - 8 cars (at most eight): the seat car at
   each end and sleepers between. The dining car (car 8, a ZEC on later sets) is not drawn.
-- **The nose** is the CRH2A's cab face (`CRH2A.cabFace`, the oval cover, canopy and blue foot) with the
+- **The nose** is the older CRH2A cab face (`cnCrh2a.ts`, the oval cover, canopy and blue foot) with the
   CRH2B/2E's own fittings: the "phoenix eye" lamp on each flank of the bonnet, a dark almond with a pale
   lens rising toward the rear from 1.74 m up 1.25 m back to 1.97 m up 2.25 m back; no cab side window -
   the crew door (8.15 - 8.8 m, 1.3 - 3.12 m, a window high in it) stands on the face's cab side ahead of

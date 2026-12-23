@@ -1,7 +1,7 @@
 // Chinese units on the series kit (shinkansen.ts): the registry of the Fuxing
 // CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J "Green
 // Giant" and the CRH6A. Each unit's measured body lives in its own module
-// (cnCr400af.ts, cnCrh2a.ts, ...). The high-speed trains on the Shinkansen
+// (cnCr400af.ts, cnCrh2aTrain.ts, ...). The high-speed trains on the Shinkansen
 // gauge, narrowed from their real 3.36 - 3.38 m. See docs/models/china-trains.md.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
@@ -9,7 +9,7 @@ import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams } from "./shinkansen.ts";
 import { CRH3C } from "./cnCrh3c.ts";
 import { CRH5A } from "./cnCrh5a.ts";
-import { CRH2A } from "./cnCrh2a.ts";
+import { CRH2A_TRAIN, crh2aLod } from "./cnCrh2aTrain.ts";
 import { CR400BF } from "./cnCr400bf.ts";
 import { CR400AF } from "./cnCr400af.ts";
 import { CRH380A } from "./cnCrh380a.ts";
@@ -49,7 +49,7 @@ export { CRH380CL };
 export { CRH380D };
 
 
-const P = { af: seriesParams(CR400AF), bf: seriesParams(CR400BF), a380: seriesParams(CRH380A), c2a: seriesParams(CRH2A), c3c: seriesParams(CRH3C), c5a: seriesParams(CRH5A), j: seriesParams(CR200J), c6a: seriesParams(CRH6A) };
+const P = { af: seriesParams(CR400AF), bf: seriesParams(CR400BF), a380: seriesParams(CRH380A), c2a: seriesParams(CRH2A_TRAIN), c3c: seriesParams(CRH3C), c5a: seriesParams(CRH5A), j: seriesParams(CR200J), c6a: seriesParams(CRH6A) };
 const P380B = seriesParams(CRH380B);
 export { CRH2E };
 
@@ -90,8 +90,8 @@ export function crCr400bf(v?: ParamValues): MeshBuilder { return buildSeries(CR4
 export function crCr400bfLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CR400BF, P.bf, v); }
 export function crCrh380a(v?: ParamValues): MeshBuilder { return buildSeries(CRH380A, P.a380, v); }
 export function crCrh380aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH380A, P.a380, v); }
-export function crCrh2a(v?: ParamValues): MeshBuilder { return buildSeries(CRH2A, P.c2a, v); }
-export function crCrh2aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH2A, P.c2a, v); }
+export function crCrh2a(v?: ParamValues): MeshBuilder { return buildSeries(CRH2A_TRAIN, P.c2a, v); }
+export function crCrh2aLod(v?: ParamValues): MeshBuilder { return crh2aLod(P.c2a, v); }
 export function crCrh3c(v?: ParamValues): MeshBuilder { return buildSeries(CRH3C, P.c3c, v); }
 export function crCrh3cLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH3C, P.c3c, v); }
 export function crCrh5a(v?: ParamValues): MeshBuilder { return buildSeries(CRH5A, P.c5a, v); }
@@ -139,7 +139,7 @@ export const CN_UNITS: ProceduralDesign[] = [
   seriesDesign("proc-vehicle-cr-cr400af", "Fuxing CR400AF", CR400AF, P.af, crCr400af, crCr400afLod, "cr-cr400af"),
   seriesDesign("proc-vehicle-cr-cr400bf", "Fuxing CR400BF", CR400BF, P.bf, crCr400bf, crCr400bfLod, "cr-cr400bf"),
   seriesDesign("proc-vehicle-cr-crh380a", "CRH380A", CRH380A, P.a380, crCrh380a, crCrh380aLod, "cr-crh380a"),
-  seriesDesign("proc-vehicle-cr-crh2a", "CRH2A", CRH2A, P.c2a, crCrh2a, crCrh2aLod, "cr-crh2a"),
+  seriesDesign("proc-vehicle-cr-crh2a", "CRH2A", CRH2A_TRAIN, P.c2a, crCrh2a, crCrh2aLod, "cr-crh2a"),
   seriesDesign("proc-vehicle-cr-crh3c", "CRH3C", CRH3C, P.c3c, crCrh3c, crCrh3cLod, "cr-crh3c", "uic"),
   seriesDesign("proc-vehicle-cr-crh5a", "CRH5A", CRH5A, P.c5a, crCrh5a, crCrh5aLod, "cr-crh5a"),
   CR200J_DESIGN(crCr200j, crCr200jLod),

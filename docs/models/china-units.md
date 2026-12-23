@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -104,36 +104,13 @@ wide; 17.5 m bogie centres, 2.5 m wheelbase, 860 mm wheels. What it shows, with 
 
 ## The CRH2A's body
 
-`generator/cnCrh2a.ts`, measured on `assets/cr-crh2a/` (SOURCES.md; every photograph oblique, lengths
-from a projective fit along the side of CRH2A-2377 through the car joints, heights from the near
-head-on views scaled on the oval cover). Heights over the rail, d behind the nose's tip.
-
-- **Cars.** End car 25.7 m, intermediate cars 25.0 m over the couplers; 3.7 m high; drawn 3.27 m wide in
-  the Shinkansen gauge (3.38 m real). Bogie centres 17.5 m: the end car's leading bogie 4.45 m behind
-  the tip, under the nose.
-- **The nose** (the E2-1000's) is a cab face joining the body 9.2 m back: the oval coupler cover
-  standing forward at 1.05 m (0.78 m tall, 1.9 m wide, split down its middle), the skirt set back under
-  it and ending ahead of the leading wheels (a fitting); the bonnet rising to the canopy's foot about
-  2 m back, the canopy's raked windscreen to 3.15 m, the roof reaching 3.7 m at the join. In plan the
-  lower snout is broad (full width about 4 m back), the upper nose round the canopy up to 0.42 m
-  narrower than the body each side, flaring out to it at the join.
-- **The canopy**: grey-blue glass in a dark rim, its foot painted CRH blue - 0.16 m thick at the centre,
-  thinning back along its sides to the tail about 5 m behind the tip; the headlights (four) in a light
-  strip inside the top of the glass; two wipers.
-- **The livery**: white; the blue band 1.80 - 1.96 m just under the windows; on the end car it dips
-  from the door to a point 1.54 m up, 6.3 m behind the tip, under the cab's side window (6.2 - 7.0 m,
-  its top edge sloping down toward the front). Running number CRH2A-2377.
-- **Windows and doors**: large windows, one per two rows of seats, 1.5 m wide and 1.9 m apart, sills
-  2.0 m, heads 2.68 m. End car: the passenger door right behind the nose (9.45 - 10.35 m, a narrow
-  window high in the leaf), six windows from 10.9 m and a narrow one at the rear, a small window high
-  over the first; no rear door. Intermediate car: a door near each end (2.2 m and 21.95 m in), nine
-  windows between them.
-- **Roof**: on the end car a row of ten light equipment covers in a grey trough, from the door back to
-  2 m from the inner end. The single-arm pantographs stand on the E2-1000's dish-shaped cover, on the
-  fourth and sixth of eight cars (the third and fifth from the leading end; `pantographCars`), the kit's
-  rule for shorter trains.
-- **Not drawn**: the "Hexie Hao" characters and the CRH logo on the nose and sides (the stroke font has no
-  CJK); the later units' crew door in place of the cab side window.
+`generator/cnCrh2aTrain.ts` with its own nose (`cnCrh2aNose.ts`: a measured surface, its paint cut into
+it) and cars (`cnCrh2aCar.ts`), measured with cameras fitted to seven photographs in `assets/cr-crh2a/`.
+The nose is 8.2 m long: the oval coupler cover, one slope to the canopy (the tail 4.8 m back), a deep blue
+crescent under the glass, the hollow flank, the pointed apron under the cover, the cab's window at 5.1 - 5.9 m,
+the CRH swirl and letters ahead of the door at 8.3 m. The set is CRH2A-2377 (Motan 2019): a flat roof with two
+grey lines, pantographs on cars 3 and 5 of eight, the front one raised. The older drawing in `cnCrh2a.ts`
+(a cab face joining 9.2 m back) stays for the CRH2E and CRH2G, which take their body and layout from it.
 
 ## The CRH3C's body
 
