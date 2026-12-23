@@ -1,18 +1,16 @@
 // The open hopper wagons transferred from vlakosimdb (listed with the other
-// freight wagons in freightWagons.ts): the Falls coal hopper in its liveries,
-// and the older Wap (the CSD name of the same self-discharging type); the Faccs ballast
-// hopper is re-exported from its own module, faccsHopper.ts. Each body is the JT7 clip solid of its XML
-// `box`/`base` shapes (freightWagonParts.ts clipSolid), open at the top over an
+// freight wagons in freightWagons.ts): the older Wap (the CSD name of the Falls type); the
+// Faccs ballast hopper and the Falls coal hopper are re-exported from their own modules,
+// faccsHopper.ts and fallsHopper.ts. The Wap's body is the JT7 clip solid of its XML
+// `base` shapes (freightWagonParts.ts clipSolid), open at the top over an
 // inner tub, and its loads -- a heap of coal, iron ore, grain, stone or sand -- are hidden
 // load parts on the tub's floor (loadKit.ts, docs/models/loads.md). Source coordinates as in freightWagons.ts. See docs/models/freight-wagons.md.
 
 import { type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import type { ParamSpec, ParamValues } from "./design.ts";
-import { resolveParams } from "./design.ts";
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
-import { blockPart, clipShell, drawGearLod, freightWagonLod, joinSameColour, roofBoxPart, wagonBogies } from "./lodSteam.ts";
-import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, type Clip, type Pt } from "./freightWagonParts.ts";
+import { blockPart, clipShell, drawGearLod, freightWagonLod, roofBoxPart, wagonBogies } from "./lodSteam.ts";
+import { FREIGHT_NUMBERS, clipSolid, numberLines, type Clip, type Pt } from "./freightWagonParts.ts";
 import { BULK_LOOKS, LOAD_PALETTE, bulkLoads, loadLodPart } from "./loadKit.ts";
 
 const sideName = (s: number) => (s > 0 ? "right side" : "left side");
@@ -48,10 +46,6 @@ export interface HopperLivery {
   source: string;
   paint: Record<string, MaterialSpec>;
 }
-
-const liveryParam = (liveries: readonly HopperLivery[]): readonly ParamSpec[] => [
-  { name: "livery", title: "Livery", default: liveries[0]!.value, values: liveries.map((l) => ({ value: l.value, title: l.title })) },
-];
 
 /** An open-topped body: the faces of `clip` but its top, which the load fills. */
 function openTop(c: Wagon, mat: string, clip: Clip): void {
@@ -91,146 +85,19 @@ function hopperTub(c: Wagon, mat: string, rimMat: string, t: Tub): void {
   });
 }
 
-/** The loads of an open top (docs/models/loads.md): a heap per bulk look filling the opening, pivoted on the tub's floor. */
-function hopperLoads(c: Wagon, t: Tub, rise: number, mounds: number): void {
-  const [x0, x1, half, y] = t.top;
-  bulkLoads(c.m, [c.X((x0 + x1) / 2), t.tub[3], 0], (mat) => c.m.scope("heap", () => loadSurface(c, mat, x0, x1, half, y, rise, mounds)));
-}
-
 /** A hopper LOD's loads: a hipped roof box per bulk look over the opening, pivoted on the tub's floor. */
 function hopperLodLoads(C: number, t: Tub, rise: number, optional?: number) {
   const [x0, x1, half, f] = t.tub;
   return BULK_LOOKS.map((look) => loadLodPart(look.commodities, f, roofBoxPart(C, look.mat, x0, x1, half, half * 0.4, t.top[3], t.top[3] + rise, optional)));
 }
 
-/**
- * A bulk load filling an open top: a flat-shaded height field over the top's
- * rectangle x0..x1, -half..half, its edges on the rim at `y`, rising up to
- * `rise` above it in `mounds` mounds along the wagon.
- */
-function loadSurface(c: Wagon, mat: string, x0: number, x1: number, half: number, y: number, rise: number, mounds: number): void {
-  c.heap(mat, x0, x1, half, Math.max(8, Math.round((x1 - x0) / 0.6)), 6, (x, z) => {
-    const t = (x - x0) / (x1 - x0);
-    const along = 0.55 + 0.45 * Math.cos(t * mounds * 2 * Math.PI) ** 2;
-    const across = 1 - (z / half) ** 2;
-    const edge = Math.min(1, (x - x0) / 0.3, (x1 - x) / 0.3, (half - Math.abs(z)) / 0.2);
-    return y + rise * along * across * Math.max(0, edge);
-  });
-}
-
 // --- the Faccs ballast hopper: its own module, drawn from photographs --------------------
 
 export { FACCS_LIVERIES, FACCS_PARAMS, faccsHopperWagon, faccsHopperWagonLod } from "./faccsHopper.ts";
 
-// --- the Falls coal hopper --------------------------------------------------------
+// --- the Falls coal hopper: its own module, drawn from photographs ------------------------
 
-export const FALLS_LIVERIES: readonly HopperLivery[] = [
-  {
-    value: "cd", title: "CD", source: "n_falls",
-    paint: { upper: { color: "#7e3a12", roughness: 0.7 }, lower: { color: "#773711", roughness: 0.7 }, shade: { color: "#5f2d0e", roughness: 0.75 }, panel: { color: "#773711", roughness: 0.7 }, frame: { color: "#29242c", roughness: 0.8 }, letter2: { color: "#f2f2f2", roughness: 0.6 } },
-  },
-  {
-    value: "sd", title: "SD", source: "sd_falls",
-    paint: { upper: { color: "#008000", roughness: 0.6 }, lower: { color: "#007000", roughness: 0.6 }, shade: { color: "#005e00", roughness: 0.65 }, panel: { color: "#a8a8a8", roughness: 0.6 }, frame: { color: "#29242c", roughness: 0.8 }, letter2: { color: "#151515", roughness: 0.6 } },
-  },
-  {
-    value: "viamont", title: "Viamont", source: "viamont_falls",
-    paint: { upper: { color: "#adadad", roughness: 0.6 }, lower: { color: "#1a1a22", roughness: 0.7 }, shade: { color: "#959595", roughness: 0.65 }, panel: { color: "#1a1a22", roughness: 0.7 }, frame: { color: "#29242c", roughness: 0.8 }, letter2: { color: "#c0c0c0", roughness: 0.6 } },
-  },
-];
-export const FALLS_PARAMS = liveryParam(FALLS_LIVERIES);
-
-/** The Falls body: the lower box (XML `base`, two halves either side of the centre post) and the upper bulge (`box`). */
-const FALLS_LOWER_SECTION: Pt[] = [[-1.4, 0.9], [-1.5, 1.1], [-1.5, 2.9], [1.5, 2.9], [1.5, 1.1], [1.4, 0.9]];
-const FALLS_UPPER: Clip = {
-  section: [[-1.4, 3.0], [-1.5, 3.2], [-1.5, 3.5], [-1.4, 3.9], [-1.2, 4.3], [1.2, 4.3], [1.4, 3.9], [1.5, 3.5], [1.5, 3.2], [1.4, 3.0]],
-  elevation: [[0.1, 4.0], [0.4, 3.0], [12.6, 3.0], [12.9, 4.0], [12.9, 4.3], [0.1, 4.3]],
-};
-
-/** The Falls's open top over x 0.1..12.9, |z| 1.2 at 4.3 m, and its tub down to 3.1 m. */
-const FALLS_TUB: Tub = { top: [0.1, 12.9, 1.2, 4.3], tub: [0.45, 12.55, 1.15, 3.1] };
-
-/** The Falls self-discharging coal hopper (vlakosimdb n_falls, sd_falls, viamont_falls). */
-export function fallsHopperWagon(params?: ParamValues): MeshBuilder {
-  const { livery } = resolveParams(FALLS_PARAMS, params);
-  const L = FALLS_LIVERIES.find((l) => l.value === livery)!;
-  const c = new Wagon({ ...HOPPER_PALETTE, ...L.paint }, 6.75);
-  const m = c.m;
-  m.scope("body", () => {
-    m.scope("lower", () => {
-      ([[0.4, 6.1], [6.9, 12.6]] as Pt[]).forEach(([x0, x1], i) => m.scope(`half ${i + 1}`, () => clipSolid(c, "lower", { section: FALLS_LOWER_SECTION, elevation: [[x0, 0.9], [x1, 0.9], [x1, 2.9], [x0, 2.9]] })));
-      // the core across the centre post (XML `pod` 0.3..12.7, |z| 1.4, 0.9..3.0)
-      m.scope("centre post", () => c.box("shade", 6.1, 6.9, 0.92, 3.0, -1.4, 1.4));
-    });
-    m.scope("upper", () => openTop(c, "upper", FALLS_UPPER));
-    hopperTub(c, "inside", "upper", FALLS_TUB);
-    hopperLoads(c, FALLS_TUB, 0.12, 2);
-    if (livery !== "cd")
-      m.scope("panels", () => {
-        // the lower side panels inside their border (SD grey, Viamont black; native rows 31..48)
-        for (const s of [-1, 1]) for (const [x0, x1] of [[0.5, 6.0], [7.0, 12.5]] as Pt[]) c.sideBox("panel", s, x0, x1, 1.2, 2.88, 1.495, 1.505);
-      });
-  });
-  m.scope("underframe", () => {
-    m.scope("frame", () => c.box("frame", 0.3, 12.7, 0.88, 1.1, -1.38, 1.38));
-    m.scope("chutes", () => {
-      for (const s of [-1, 1]) for (const x of [2.6, 9.6]) c.sideBox("frame", s, x, x + 1.3, 0.55, 0.9, 0.6, 1.3);
-    });
-  });
-  // the brake platform at the +x end (XML `box` 12.7..13.2), its railing (`zab`) and the ladder up the end (`stairs`)
-  m.scope("brake platform", () => {
-    c.box("frame", 12.7, 13.2, 0.9, 0.95, -1.5, 1.5);
-    for (const s of [-1, 1]) c.sideBox("handrail", s, 13.2, 13.25, 1.15, 2.2, 1.2, 1.25);
-    c.box("handrail", 13.2, 13.25, 2.15, 2.2, -1.2, 1.2);
-    for (const z of [0.15, 0.8]) c.sideSweep("handrail", [[13.15, 1.2], [13.2, 1.2], [13.05, 3.8], [13.0, 3.8]], z, z + 0.05);
-    for (const y of [1.7, 2.4, 3.1, 3.8]) {
-      const x = 13.17 - ((y - 1.2) / 2.6) * 0.15;
-      c.box("handrail", x - 0.03, x + 0.03, y, y + 0.06, 0.2, 0.8);
-    }
-  });
-  for (const s of [1, -1])
-    m.scope(`${sideName(s)} lettering`, () => {
-      const x0 = s > 0 ? 3.3 : 10.0;
-      m.scope("running number", () => c.letters(s, 1.51, x0, numberLines(FREIGHT_NUMBERS.falls.number, livery === "cd" ? "\u010cD" : livery === "sd" ? "SD" : "VADS", 1.45, 0.09), "letter2"));
-      if (livery === "viamont") boldText(c, "yellowInk", s, 1.512, s > 0 ? 11.2 : 2.3, 1.35, "VIAMONT", 0.28, 0.2, 0.06, 0.05);
-      if (livery === "sd")
-        m.scope("logo", () => {
-          // the SD green triangle on the panel (native z_dec columns 61..75)
-          const xc = s > 0 ? 10.2 : 3.3;
-          const z = s * 1.512;
-          m.facets("upper", [[c.X(xc - 0.4), 2.6, z], [c.X(xc + 0.4), 2.6, z], [c.X(xc), 2.05, z]], [0, 0, s]);
-        });
-    });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.3, 0.4, 0.85, 1.2, 1.45, "frame") : c.drawGear(1, 13.5, 13.2, 12.7, 0.85, 0.95, 1.45, "frame")));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.45, 2.0));
-    m.scope("bogie 2", () => c.freightBogie(10.55, 2.0));
-  });
-  return m;
-}
-
-/** The Falls from afar (lodSteam.ts): the lower box with its panels, the upper bulge, the coal top, chutes, beams and bogies. */
-export function fallsHopperWagonLod(params?: ParamValues): MeshBuilder {
-  const { livery } = resolveParams(FALLS_PARAMS, params);
-  const L = FALLS_LIVERIES.find((l) => l.value === livery)!;
-  const C = 6.75;
-  const palette = { ...WAGON_PALETTE, ...HOPPER_PALETTE, ...L.paint };
-  const lower: Clip = { section: FALLS_LOWER_SECTION, elevation: [[0.4, 0.9], [12.6, 0.9], [12.6, 2.9], [0.4, 2.9]] };
-  const side = joinSameColour([[0.9, 1.2, "lower"], [1.2, 2.88, "panel"], [2.88, 2.95, "lower"], [2.95, 4.3, "upper"]], palette);
-  return freightWagonLod({
-    palette,
-    // the centre post between the two halves of the lower box
-    shells: [{ ...clipShell(C, [lower, FALLS_UPPER], side, { end: [[0.9, 2.95, "lower"], [2.95, 4.3, "upper"]], roof: "inside" }), sideWindows: [{ u: [6.1 - C, 6.9 - C] as const, y: [0.9, 2.95] as const, mat: "shade", optional: 35 }] }],
-    parts: [
-      blockPart(C, "frame", 2.6, 10.9, 0.55, 0.9, 1.3, 20),
-      roofBoxPart(C, "frame", 12.6, 13.2, 1.5, 1.5, 0.85, 0.95, 15),
-      drawGearLod(C, [[0.3, 0.4]], 0.85, 1.2, 1.45, "frame"),
-      wagonBogies(C, [[2.45, 2.0], [10.55, 2.0]], 0.9),
-      ...hopperLodLoads(C, FALLS_TUB, 0.15),
-    ],
-  });
-}
+export { FALLS_LIVERIES, FALLS_PARAMS, fallsHopperWagon, fallsHopperWagonLod } from "./fallsHopper.ts";
 
 // --- the Wap -----------------------------------------------------------------------
 
