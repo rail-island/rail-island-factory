@@ -24,7 +24,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | `proc-vehicle-sbb-ae66` | SBB Ae 6/6 | box locomotive, raked | `livery` (`green`, `red`) | Co-Co, 18.4 m, 4,300 kW, 125 km/h |
 | `proc-vehicle-sbb-ce68` | SBB Ce 6/8 II Krokodil | box locomotive centre body + own hoods and rod drive (`chCe68.ts`) | `livery` (`brown`, `green`) | 19.46 m, 2,700 kW, 65 km/h |
 | `proc-vehicle-sbb-ae814` | SBB Ae 8/14 Landi | box locomotive, raked | - | 34.0 m, 8,160 kW, 110 km/h |
-| `proc-vehicle-rhb-ge443` | RhB Ge 4/4 III | box locomotive, metre gauge | - | Bo-Bo, 16.0 m, 2,400 kW, 100 km/h |
+| `proc-vehicle-rhb-ge443` | RhB Ge 4/4 III | its own module, from photographs (`rhbGe443.ts`, [recognisable-locos.md](recognisable-locos.md)), metre gauge | - | Bo-Bo, 16.0 m, 2,400 kW, 100 km/h |
 | `proc-vehicle-rhb-ge66` | RhB Ge 6/6 I Krokodil | its own module, from photographs (`chGe66.ts`), metre gauge | `livery` (`brown`, `green`) | 13.3 m, 794 kW, 55 km/h |
 | `proc-vehicle-mgb-hge442` | MGB HGe 4/4 II | box locomotive kit, its own profiles (`mgbHge442.ts`), metre gauge | - | Bo-Bo rack, 14.776 m, 64 t, 1,932 kW, 90 km/h |
 | `proc-vehicle-sbb-ew4-coach` | SBB EW IV coach | coach | `unit` (`a`, `b`), `livery` (`redGrey`, `sbb`, `greenGrey`) | 26.4 m; 200 km/h |

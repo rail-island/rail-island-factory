@@ -92,7 +92,26 @@ Not redrawn yet.
 
 ## rhb-ge443
 
-Not redrawn yet.
+`generator/rhbGe443.ts`; photographs, the maker's cut-out sheet and figures: [SOURCES.md](../../assets/rhb-ge443/SOURCES.md). Drawn as 647 "Gruesch" in 2020-21, plain red.
+
+- **Front**: a folded wedge. A flat upright lower face 1.7 m wide with corners swept back to the side, whose upper edge
+  climbs to the fold along the body; a sloping apron; one raked plane for windscreen and brow. The one-piece windscreen
+  wraps round the soft corner folds in a black rubber. On the brow the lamp panel (left of it a white pane) and 647 at the right.
+- **On the face**: two twin-armed wipers, the red rail under the screen, two red jumper sockets, the jumper cable hanging in a
+  loop at the left, the arms of Graubuenden (black and white, blue and gold quarters, the ibex), two pairs of air hoses.
+- **Below**: dark lamp boxes at the corners, the white lamp outside the red one, a step under each; one centre buffer with a
+  jaw at the right, the screw coupling beside it, no side buffers; a plough low in the middle with higher swept wings.
+- **Side**: a cab door at the reader's left only, with a tall tapered window, long handrails and steps let into the skirt; the
+  right cab window has a top light. RhB arrow emblem, "Raetische Bahn" (with its umlaut) 0.56 m high, "Ferrovia retica" and
+  "Viafier retica"; arms and name of Gruesch by the door; "Ge 4/4 647" on the dark skirt. The other side is the same turned by 180 degrees.
+- **Roof**: silver, a sunk flat middle between two slopes, eight brown mesh grilles a slope, sloped ends over the cabs; two
+  single-arm pantographs with their knees inwards (the rear one raised), the busbar and the breaker between.
+- **Running gear**: Bo'Bo', pivots at 4.53 m, wheelbase 2.40 m, wheels 1.07 m; the battery box is on the right side only.
+- **Measured** by solving the cameras of six photographs over the sheet's panels (about 2 px): half width 1.40 m at the fold,
+  1.32 m at the eave, side ends 7.18 m, front 7.74 m, eave 3.08 m, roof ridge 3.64 m, 16.0 m over couplers.
+- **Gauge**: real body width on the game's standard-gauge wheelsets, like the other metre-gauge stock.
+- **Differs or guessed**: the bogie frames (mostly hidden in every photograph), the roof apparatus's exact places (about 0.2 m),
+  the coupling's depth and hoses are simplified; the raised collector is at the game's wire height, higher than the RhB's.
 
 ## rhb-ge66
 
