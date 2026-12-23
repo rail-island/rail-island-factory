@@ -426,6 +426,22 @@ at 120 px/m, sides from Alba Iulia and Bratislava.
 - **Differs**: No. 512's tail shows only at its corner, so its green is carried across; no photograph of a C 12 D was found:
   its short conditioner hood is inferred; advertisements are left out.
 
+## tedom-kronos-123
+
+`generator/tedomKronos.ts`; the Kronos 123 G, DPMLJ No. 610 by default. Tail head-on from the Pardubice demonstrator (298 px/m),
+front from the same bus and the Autotec pair, the door side from BusLine's (131 px/m).
+
+- **Front**: all in the body's colour: the display in a black trapezoid box over a windscreen of its own with round lower
+  corners; a smiling seam under it, a seam curving down each side of the lamps; three small round lamps rising outwards and
+  a fog lamp under them; a black wedge under each corner.
+- **Side**: the C 12's doors and windows; the yellow gas hood with a white upper step starts at the face, a slot in its slope;
+  the "cng" swirl round the last windows, dark below the sill; the engine's louvres and vents, left rear. The diesel's
+  roof is bare up to the cooler's hood.
+- **Tail**: a grey panel with the display, the louvred door on the left and the window beside it; a lid under a shadow line;
+  three round lamps a side in dark housings; a dark bumper; a black mesh across the cooler's hood.
+- **Differs**: the slogans over the windows and the advertisements are left out, and on the door side the swirl stops at the
+  third door; No. 506 was photographed at night, so its sides' orange is estimated; no photograph of the Lucenec buses was found.
+
 ## van-hool-exquicity
 
 `generator/exquiCity.ts`; the hybrid Exqui.City 18 as Belfast's Glider, purple, black and silver. Rear measured at

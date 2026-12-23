@@ -14,6 +14,7 @@ import * as citelis from "./irisbusCitelis.ts";
 import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
 import { tedomC12Shape } from "./tedomC12.ts";
+import { tedomKronosShape } from "./tedomKronos.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
@@ -411,6 +412,24 @@ export function c12Spec(p?: ParamValues): WorldBusSpec {
   return { ...base, ...tedomC12Shape(v.livery as string, v.fuel === "cng") };
 }
 
+/**
+ * The TEDOM Kronos 123 (assets/tedom-kronos-123/): TEDOM's first city bus, 17 built in Trebic in
+ * 2004-2006, the C 12's forerunner: low floor the whole length, three double doors, the engine in the
+ * left rear corner. The 123 G (default) carries its CNG bottles under a hood over the front half, the
+ * diesel 123 D has a bare roof. Its shape and liveries are tedomKronos.ts.
+ */
+export const KRONOS_PARAMS: readonly ParamSpec[] = [
+  { name: "livery", title: "Livery", default: "dpmlj", values: [{ value: "dpmlj", title: "DPMLJ Liberec" }, { value: "dpmljOrange", title: "DPMLJ 506" }, { value: "busline", title: "BusLine" }, { value: "mielec", title: "MKS Mielec" }, { value: "bardejov", title: "SAD Pre\u0161ov" }, { value: "praha", title: "Praha 1036" }] },
+  { name: "fuel", title: "Fuel", default: "cng", values: [{ value: "cng", title: "CNG" }, { value: "diesel", title: "Diesel" }] },
+];
+
+export function kronosSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(KRONOS_PARAMS, p);
+  // 11.99 x 2.55 m, 3.05 m high, 3.333 m over the gas bottles' hood (Czech Wikipedia); the axles as the C 12's
+  const base = lowFloor({ length: 11.99, width: 2.55, height: 3.0, axles: [{ at: 2.61 }, { at: 8.63, drive: true }], doors: [], livery: {} });
+  return { ...base, ...tedomKronosShape(v.livery as string, v.fuel === "cng") };
+}
+
 export const NB12_PARAMS = liveryParam(["dpp", "DPP Praha"], ["dpmb", "DPMB Brno"]);
 
 export function nb12Spec(p?: ParamValues): WorldBusSpec {
@@ -645,6 +664,8 @@ export function karosaSm11(p?: ParamValues): MeshBuilder { return worldBus(sm11S
 export function karosaSm11Lod(p?: ParamValues): MeshBuilder { return worldBusLod(sm11Spec(p)); }
 export function tedomC12(p?: ParamValues): MeshBuilder { return worldBus(c12Spec(p)); }
 export function tedomC12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(c12Spec(p)); }
+export function tedomKronos(p?: ParamValues): MeshBuilder { return worldBus(kronosSpec(p)); }
+export function tedomKronosLod(p?: ParamValues): MeshBuilder { return worldBusLod(kronosSpec(p)); }
 export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec(p)); }
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
 export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec(p)); }
@@ -689,6 +710,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-solaris-urbino-12e", title: "Solaris Urbino 12 Electric", spec: urbino12eSpec, build: solarisUrbino12e, buildLod: solarisUrbino12eLod, params: URBINO12E_PARAMS, finishParams: ["livery"], game: g(13.0, 160, 70), references: "solaris-urbino-12e" },
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
+  { id: "veh-tedom-kronos-123", title: "TEDOM Kronos 123", spec: kronosSpec, build: tedomKronos, buildLod: tedomKronosLod, params: KRONOS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.3, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.7 }]), references: "tedom-kronos-123" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
   { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 210, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 213 }, { params: { length: "18" }, weight: 16.9, power: 243 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },

@@ -28,7 +28,7 @@ export function onPiece(c: CityCtx, s: number, mat: string, pts: readonly Pt[], 
 }
 
 /** The part of a convex polygon [a, y] at or over y0 (`k` 1), or at or under it (-1). */
-function clip(poly: readonly Pt[], y0: number, k: 1 | -1): Pt[] {
+export function clip(poly: readonly Pt[], y0: number, k: 1 | -1): Pt[] {
   return poly.flatMap((p, i): Pt[] => {
     const q = poly[(i + 1) % poly.length]!;
     const [a, b] = [k * (p[1] - y0), k * (q[1] - y0)];

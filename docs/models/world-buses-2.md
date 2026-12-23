@@ -41,6 +41,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 9,568 |
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.79 x 2.525 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | 2.35 / 8.53 (12.3 m: rear +0.48) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
+| `veh-tedom-kronos-123` | TEDOM Kronos 123 | city | 11.99 x 2.55 x 3.0 (CNG 3.33) | 2.61 / 8.63 | 3 (BusLine 2) | 2004 / 116 | about 9,800 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
@@ -176,6 +177,15 @@ Crossway LE's `version` and `livery`, whose lettering and bands differ by operat
   the sides); `fuel` (title "Fuel") `cng` (default, the C 12 G: the bottles under the two-stepped
   hood over the front half, 0.35 m over the roof) or `diesel` (the C 12 D: a short conditioner's
   hood alone; 10.9 t against the C 12 G's 11.6 t, both 210 kW).
+
+- **TEDOM Kronos 123** (a player's request): the C 12's forerunner, 17 built in 2004-2006 (Czech
+  Wikipedia's figures: 11.99 m, 3.333 m over the CNG bottles, 27-29 seats and 88-95 standing, 210 kW). Its ends
+  and paint are its own (`tedomKronos.ts`, [recognisable-buses.md](recognisable-buses.md)); its doors, windows
+  and hoods are the C 12's (`tedomC12.ts`). `livery` (title "Livery") `dpmlj` ("DPMLJ Liberec", default: No. 610, yellow
+  with the "cng" swirl round the tail), `dpmljOrange` ("DPMLJ 506": orange), `busline` ("BusLine": yellow with
+  green lettering, no door behind the rear axle), `mielec` ("MKS Mielec": yellow with the swirl and CNG lettering),
+  `bardejov` ("SAD Prešov": plain yellow) or `praha` ("Praha 1036": the diesel tried in Prague, white and red);
+  `fuel` (title "Fuel") `cng` (default, the 123 G) or `diesel` (the 123 D: a bare roof, 10.7 t against 11.3 t).
 
 - `livery` (title "Livery"): two operators' colours, the default first, each value's title
   the operator's name, kept verbatim in every language (`text/verbatim.json`): Ribble /

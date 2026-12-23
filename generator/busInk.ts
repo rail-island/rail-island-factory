@@ -1,5 +1,5 @@
 // Lines, panels, lettering and lamps laid on a bus's curved face (busFace.ts), the panes of a
-// bonded window band and hanging mirrors: shared by tedomC12.ts and solarisUrbino15.ts.
+// bonded window band and hanging mirrors: shared by tedomC12.ts, tedomKronos.ts and solarisUrbino15.ts.
 
 import type { CityCtx } from "./cityBuses.ts";
 import type { CabNose, NoseLayer, NoseQuery, Pt } from "./cabNose.ts";
@@ -132,9 +132,9 @@ export function archBand(c: CityCtx, mat: string, axle: number, r: number, w: nu
 }
 
 /** The outline of a hatch on side `s`. */
-export function hatchLine(c: CityCtx, s: number, u0: number, u1: number, y0: number, y1: number): void {
-  for (const y of [y0, y1]) sidePaint(c, "hatches", "seam", s, u0, u1, y - 0.005, y + 0.005);
-  for (const u of [u0, u1]) sidePaint(c, "hatches", "seam", s, u - 0.005, u + 0.005, y0 + 0.005, y1 - 0.005);
+export function hatchLine(c: CityCtx, s: number, u0: number, u1: number, y0: number, y1: number, mat = "seam"): void {
+  for (const y of [y0, y1]) sidePaint(c, "hatches", mat, s, u0, u1, y - 0.005, y + 0.005);
+  for (const u of [u0, u1]) sidePaint(c, "hatches", mat, s, u - 0.005, u + 0.005, y0 + 0.005, y1 - 0.005);
 }
 
 /** Louvres over a panel on side `s`: `n` slats of `mat` on a panel of `back`. */

@@ -112,6 +112,7 @@ export const ROAD_WATER_AIR: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-tatra-500-hb": { seats: 45, source: "Tatra 500 HB: about 45 passengers (approx.)" },
   "proc-vehicle-tatra-815-tipper": { tonnes: 15, commodities: ["grain", "coal", "iron-ore", "stone", "sand"], source: "Tatra 815 S1 6x6 tipper: about 15 t payload (approx.)" },
   "proc-vehicle-tedom-c12": { seats: 100, source: "TEDOM C 12: about 100 passengers (Czech Wikipedia, approx.)" },
+  "proc-vehicle-tedom-kronos-123": { seats: 116, source: "TEDOM Kronos 123: 27-29 seats and 88-95 standing (Czech Wikipedia)" },
   "proc-vehicle-titlis-rotair": { seats: 80, source: "Titlis Rotair: 80 passengers per cabin (Titlis)" },
   "proc-vehicle-van-hool-exquicity": { seats: 120, source: "Van Hool Exqui.City 18: about 120 passengers (approx.)" },
   "proc-vehicle-vanoise-express": { seats: 200, source: "Vanoise Express: 200 passengers per double-deck cabin (Wikipedia)" },

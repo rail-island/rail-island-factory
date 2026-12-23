@@ -734,6 +734,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-tedom-c12": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (lamps in a white lid, two-stepped roof hood, louvred tail)." },
   ],
+  "proc-vehicle-tedom-kronos-123": [
+    { date: "2026-12-23", kind: "created", by: "Claude Opus 5.6", prompt: "A player asked for the TEDOM Kronos 123 G in the colours of Liberec and of the other places it ran." },
+  ],
   "proc-vehicle-tgv": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (creased wedge nose, wrapped lamp panels, coupler cover, roof hood)." },
   ],

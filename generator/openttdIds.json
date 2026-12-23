@@ -848,6 +848,7 @@
     "proc-vehicle-tatra-t5c5": 725,
     "proc-vehicle-tatra-t6": 92,
     "proc-vehicle-tedom-c12": 897,
+    "proc-vehicle-tedom-kronos-123": 912,
     "proc-vehicle-tesla-semi": 413,
     "proc-vehicle-tgv": 111,
     "proc-vehicle-tgv-duplex": 114,
@@ -7229,6 +7230,34 @@
       },
       "proc-vehicle-tedom-c12?livery=jablonec": {
         "id": 3462,
+        "size": 4
+      },
+      "proc-vehicle-tedom-kronos-123?": {
+        "id": 3599,
+        "size": 4
+      },
+      "proc-vehicle-tedom-kronos-123?fuel=diesel": {
+        "id": 3623,
+        "size": 4
+      },
+      "proc-vehicle-tedom-kronos-123?livery=bardejov": {
+        "id": 3615,
+        "size": 4
+      },
+      "proc-vehicle-tedom-kronos-123?livery=busline": {
+        "id": 3607,
+        "size": 4
+      },
+      "proc-vehicle-tedom-kronos-123?livery=dpmljOrange": {
+        "id": 3603,
+        "size": 4
+      },
+      "proc-vehicle-tedom-kronos-123?livery=mielec": {
+        "id": 3611,
+        "size": 4
+      },
+      "proc-vehicle-tedom-kronos-123?livery=praha": {
+        "id": 3619,
         "size": 4
       },
       "proc-vehicle-tesla-semi?": {

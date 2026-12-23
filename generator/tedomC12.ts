@@ -139,15 +139,15 @@ const rear = (cng: boolean): BusFace => ({
 
 // --- the sides and the roof ----------------------------------------------------------------
 
-const PANE: PaneStyle = { glass: [SILL + 0.06, HEAD - 0.05], inset: 0.015, glassMat: "glass" };
-const DOOR: DoorStyle = { bottom: 0.32, top: 2.44, leafMat: "frame", panes: [[0.44, 2.36]], leaves: 2 };
+export const PANE: PaneStyle = { glass: [SILL + 0.06, HEAD - 0.05], inset: 0.015, glassMat: "glass" };
+export const DOOR: DoorStyle = { bottom: 0.32, top: 2.44, leafMat: "frame", panes: [[0.44, 2.36]], leaves: 2 };
 /** The windows as photographed: the left with the driver's, the right between the doors; those with a vent's rail. */
-const LEFT: ReadonlyArray<readonly [number, number, boolean?]> = [[0.56, 1.92], [2.32, 3.53, true], [3.58, 4.93], [4.98, 6.28, true], [6.33, 7.75], [7.8, 9.15, true], [9.2, 10.5]];
-const RIGHT: ReadonlyArray<readonly [number, number, boolean?]> = [[2.05, 3.4], [3.45, 4.76, true], [6.32, 7.73], [7.78, 9.1, true], [9.15, 9.6], [11.2, 11.72]];
+export const LEFT: ReadonlyArray<readonly [number, number, boolean?]> = [[0.56, 1.92], [2.32, 3.53, true], [3.58, 4.93], [4.98, 6.28, true], [6.33, 7.75], [7.8, 9.15, true], [9.2, 10.5]];
+export const RIGHT: ReadonlyArray<readonly [number, number, boolean?]> = [[2.05, 3.4], [3.45, 4.76, true], [6.32, 7.73], [7.78, 9.1, true], [9.15, 9.6], [11.2, 11.72]];
 
 /** A roof hood over u0..u1: `tiers` of [half width at the foot, at the head, head height, ramp at the front, at the rear, their insets, material]. */
-type Tier = readonly [foot: number, head: number, top: number, front: number, rear: number, insetFront: number, insetRear: number, mat: string];
-function hood(c: CityCtx, group: string, u0: number, u1: number, tiers: readonly Tier[], slot: "front" | "rear"): void {
+export type Tier = readonly [foot: number, head: number, top: number, front: number, rear: number, insetFront: number, insetRear: number, mat: string];
+export function hood(c: CityCtx, group: string, u0: number, u1: number, tiers: readonly Tier[], slot: "front" | "rear"): void {
   let y0 = ROOF - 0.12;
   tiers.forEach(([foot, head, top, front, rear, insetFront, insetRear, mat], i) => {
     const [xa, xb] = [c.x(u1 - insetRear), c.x(u0 + insetFront)];
