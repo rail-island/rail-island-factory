@@ -39,7 +39,7 @@ const SLANT: Pt = [3.2, 3.58];
 export const SKIRT_W = { wl: 0.98, wa: 0.995 } as const;
 
 /** A smooth (monotone cubic) curve through a table [x, v], held past its ends. */
-function smooth(t: readonly Pt[]): (x: number) => number {
+export function smooth(t: readonly Pt[]): (x: number) => number {
   const n = t.length, xs = t.map((p) => p[0]), vs = t.map((p) => p[1]);
   const dl = xs.slice(1).map((x, i) => (vs[i + 1]! - vs[i]!) / (x - xs[i]!));
   const m = xs.map((_, i) => {
@@ -138,9 +138,9 @@ const COLUMNS: readonly number[] = [0, 0.06, 0.125, 0.25, 0.375, 0.5, 0.625, 0.7
 // the paint's outlines
 
 /** What a field is seen from: the side [d, y], above [z, d] or ahead [z, y]. */
-type View = "side" | "top" | "front";
+export type View = "side" | "top" | "front";
 const AXES: Record<View, readonly [0 | 1 | 2, 0 | 1 | 2]> = { side: [0, 1], top: [2, 0], front: [2, 1] };
-interface Part { view: View; poly: Pt[] }
+export interface Part { view: View; poly: Pt[] }
 interface Field { mat: string; parts: Part[] }
 
 /** The hatch's seams: over it from above [z, d], round its half circle from ahead [z, y]. */
@@ -184,14 +184,14 @@ export const STRIPES = { end: 4.49, upper: [1.25, 1.345], lower: [1.02, 1.18] } 
 const UPPER: ReadonlyArray<readonly [number, number, number]> = [[1.25, 0.965, 1.0], [1.9, 1.035, 1.08], [2.55, 1.1, 1.16], [3.5, 1.185, 1.26], [STRIPES.end, STRIPES.upper[0], STRIPES.upper[1]], [JOIN, STRIPES.upper[0], STRIPES.upper[1]]];
 const LOWER: ReadonlyArray<readonly [number, number, number]> = [[1.25, 0.845, 0.895], [1.9, 0.895, 0.97], [2.55, 0.945, 1.045], [3.5, 0.99, 1.125], [STRIPES.end, STRIPES.lower[0], STRIPES.lower[1]], [JOIN, STRIPES.lower[0], STRIPES.lower[1]]];
 
-const areaOf = (p: readonly Pt[]): number => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]!; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;
-const convex = (view: View, p: readonly Pt[]): Part => ({ view, poly: areaOf(p) < 0 ? [...p].reverse() : [...p] });
+export const areaOf = (p: readonly Pt[]): number => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]!; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;
+export const convex = (view: View, p: readonly Pt[]): Part => ({ view, poly: areaOf(p) < 0 ? [...p].reverse() : [...p] });
 /** Any outline cut into triangles from its middle (all of these are seen whole from there). */
-const star = (view: View, p: readonly Pt[], c: Pt = [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]): Part[] => p.map((a, i) => convex(view, [c, a, p[(i + 1) % p.length]!])).filter((q) => areaOf(q.poly) > 1e-6);
+export const star = (view: View, p: readonly Pt[], c: Pt = [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]): Part[] => p.map((a, i) => convex(view, [c, a, p[(i + 1) % p.length]!])).filter((q) => areaOf(q.poly) > 1e-6);
 /** Everything over (or under) a line that runs back. */
 const beyond = (line: readonly Pt[], limit: number): Part[] => line.slice(1).map((b, i) => { const a = line[i]!; return convex("side", [a, b, [b[0], limit], [a[0], limit]]); });
 /** A line `w` wide, mitred at its corners. */
-function line(view: View, p: readonly Pt[], w: number, closed = false): Part[] {
+export function line(view: View, p: readonly Pt[], w: number, closed = false): Part[] {
   const n = p.length, off = (i: number): Pt => {
     const a = p[closed ? (i + n - 1) % n : Math.max(0, i - 1)]!, b = p[i]!, c = p[closed ? (i + 1) % n : Math.min(n - 1, i + 1)]!;
     const unit = (q: Pt, r: Pt): Pt => { const l = Math.hypot(r[0] - q[0], r[1] - q[1]) || 1; return [-(r[1] - q[1]) / l, (r[0] - q[0]) / l]; };
@@ -244,15 +244,15 @@ function fieldsOf(): Field[] {
 // ---------------------------------------------------------------------------
 // the skin
 
-const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const cross = (u: Vec3, v: Vec3): Vec3 => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+export const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+export const cross = (u: Vec3, v: Vec3): Vec3 => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
 const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const seen = (p: Vec3, view: View): Pt => { const [i, j] = AXES[view]; return [p[i], p[j]]; };
-const seenArea = (p: readonly Vec3[], view: View): number => Math.abs(areaOf(p.map((q) => seen(q, view))));
-const size = (p: readonly Vec3[]): number => { let s: Vec3 = [0, 0, 0]; for (let k = 1; k + 1 < p.length; k++) { const c = cross(sub(p[k]!, p[0]!), sub(p[k + 1]!, p[0]!)); s = [s[0] + c[0], s[1] + c[1], s[2] + c[2]]; } return Math.hypot(s[0], s[1], s[2]) / 2; };
+export const seen = (p: Vec3, view: View): Pt => { const [i, j] = AXES[view]; return [p[i], p[j]]; };
+export const seenArea = (p: readonly Vec3[], view: View): number => Math.abs(areaOf(p.map((q) => seen(q, view))));
+export const size = (p: readonly Vec3[]): number => { let s: Vec3 = [0, 0, 0]; for (let k = 1; k + 1 < p.length; k++) { const c = cross(sub(p[k]!, p[0]!), sub(p[k + 1]!, p[0]!)); s = [s[0] + c[0], s[1] + c[1], s[2] + c[2]]; } return Math.hypot(s[0], s[1], s[2]) / 2; };
 
 /** A flat polygon's parts left and right of the line a -> b as seen in a view. */
-function split(poly: readonly Vec3[], view: View, a: Pt, b: Pt): [Vec3[], Vec3[]] {
+export function split(poly: readonly Vec3[], view: View, a: Pt, b: Pt): [Vec3[], Vec3[]] {
   const dx = b[0] - a[0], dy = b[1] - a[1], eps = 1e-7 * (Math.abs(dx) + Math.abs(dy));
   const side = poly.map((p) => { const q = seen(p, view); return dx * (q[1] - a[1]) - dy * (q[0] - a[0]); });
   const left: Vec3[] = [], right: Vec3[] = [];
@@ -270,7 +270,7 @@ function split(poly: readonly Vec3[], view: View, a: Pt, b: Pt): [Vec3[], Vec3[]
 }
 
 /** Flat convex pieces of one triangle joined along their shared edges while they stay convex (n the triangle's normal). */
-function joined(pieces: readonly Vec3[][], n: Vec3): Vec3[][] {
+export function joined(pieces: readonly Vec3[][], n: Vec3): Vec3[][] {
   const out = pieces.map((p) => [...p]);
   const same = (a: Vec3, b: Vec3): boolean => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 2e-6;
   const join = (p: readonly Vec3[], q: readonly Vec3[]): Vec3[] | null => {
