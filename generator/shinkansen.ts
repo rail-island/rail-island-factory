@@ -362,6 +362,8 @@ export interface ShinkansenSeries {
   drawBogie?: (m: MeshBuilder, xc: number) => void;
   /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
   drawJacobsBogie?: (m: MeshBuilder, xc: number) => void;
+  /** With `jacobs`: the series' own axle a lone car keeps at x for its half of a joint's bogie, in place of the kit's, k the way to the joint: the Regiolis'. */
+  drawLoneAxle?: (m: MeshBuilder, x: number, k: number) => void;
   /** The skirt runs uncut over the bogies (default open over each): a hem above their frames, the Vande Bharat's. */
   wholeSkirt?: boolean;
   /**
@@ -1021,7 +1023,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
     // a Jacobs set's lone car: one axle of its own at each inner end in place of the joint's bogie
     const lone = power ? [] : loneJointAxles(s, end);
     drawCar(m, def, X, { ...(inside.length ? { inside } : {}), ...(lone.length ? { trucks: def.trucks.map((_, i) => !lone.some((a) => a.i === i)) } : {}) });
-    if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck)))));
+    if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => (s.drawLoneAxle ? s.drawLoneAxle(m, X(a.d), a.i === 0 ? 1 : -1) : bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck))))));
     return m;
   }
   const slots = shinkansenTrain(s, carsIn(s, p));
@@ -2259,7 +2261,7 @@ export function drawSeriesEndCar(m: MeshBuilder, series: ShinkansenSeries, param
   const def = carDef(s, l, true, loneEndPantograph(s), l.number, false, undefined), X = (d: number) => s.endLength / 2 - frontGap(s, true) - d;
   const lone = loneJointAxles(s, true);
   drawCar(m, def, X, { ...(inside.length ? { inside } : {}), ...(lone.length ? { trucks: def.trucks.map((_, i) => !lone.some((a) => a.i === i)) } : {}) });
-  if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck)))));
+  if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => (s.drawLoneAxle ? s.drawLoneAxle(m, X(a.d), a.i === 0 ? 1 : -1) : bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck))))));
 }
 
 /** The end car's distant model in another design's train: facing +X about cx, turned about it when `turned`, its inner end hidden in `section`. */
