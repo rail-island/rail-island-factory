@@ -37,8 +37,8 @@ const FOOT = 2.78;
 const SIDE: Pt[] = [[FOOT, 1.24], [3.4, 1.24], [3.62, 1.22], [3.8, 1.175], [3.95, 1.105], [4.07, 1.01], [4.15, 0.88]];
 /** A path with a point where it crosses each fold of the side, to lie on it. */
 const folded = (path: readonly Pt[]): Pt[] => path.flatMap((p, i): Pt[] => {
-  const q = path[i + 1];
-  if (!q) return [p];
+  if (i + 1 >= path.length) return [p];
+  const q = path[i + 1]!;
   const cut = SIDE.map(([y]) => (y - p[1]) / (q[1] - p[1])).filter((k) => k > 0.02 && k < 0.98).sort((a, b) => a - b);
   return [p, ...cut.map((k): Pt => [p[0] + k * (q[0] - p[0]), p[1] + k * (q[1] - p[1])])];
 });

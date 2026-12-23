@@ -26,7 +26,7 @@ import { hoop, line, lying, onSide, panel, pipe, rounded, sheet, sideText, turne
 import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { LocoSpec } from "./steamLoco.ts";
-import { mirrored, type Pt, type Steam } from "./steamParts.ts";
+import { Steam, mirrored, type Pt } from "./steamParts.ts";
 
 /** What tells the two engines apart. */
 interface Look {
@@ -788,7 +788,7 @@ function dressing(look: Look) {
   return (m: MeshBuilder, s: number, c: { x0: number; x1: number; y: number; z: number; r: number }): void => {
     const X = (x: number) => c.x1 + CYL.x0 - x;
     const [a, b] = CASE;
-    const shim = { m, X } as unknown as Steam;
+    const shim = new Steam({}, c.x1 + CYL.x0, m);
     const sec: Ring = CASE_RING.map(([z, y]): [number, number] => [s * z, y]);
     m.scope("casing", () => {
       m.sweep("paint", "x", sec, X(b), sec, X(a));

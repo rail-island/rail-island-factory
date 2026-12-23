@@ -23,7 +23,7 @@ import { hoop, line, lying, onSide, panel, pipe, sheet, sideText, turned, type P
 import { ngon, type MaterialSpec, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { LocoSpec } from "./steamLoco.ts";
-import { mirrored, type Pt, type Steam } from "./steamParts.ts";
+import { Steam, mirrored, type Pt } from "./steamParts.ts";
 
 export const CSD475_NUMBER = "475.179";
 
@@ -571,7 +571,7 @@ function dressing(m: MeshBuilder, s: number, c: { x0: number; x1: number; y: num
   const [a, b] = CASE;
   const sec: Ring = CASE_RING.map(([z, y]): [number, number] => [s * z, y]);
   m.sweep("paint", "x", sec, X(b), sec, X(a));
-  const shim = { m, X } as unknown as Steam;
+  const shim = new Steam({}, c.x1 + CYL.x0, m);
   // the casing's seams, the maker's plate
   for (const x of [a + 0.07, b - 0.07]) line(shim, "strap", ([u, v]) => [X(u), v, s * 1.496], [0, 0, s], [[x, 1.0], [x, 1.4]], 0.018);
   makersPlate(shim, s, 3.05, 1.23, 1.488, 0.42, 0.25);

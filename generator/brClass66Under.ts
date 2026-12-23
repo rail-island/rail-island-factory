@@ -10,7 +10,7 @@ import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { block, side } from "./vehicleParts.ts";
 import { rect, roundRect, surfaceDecal, sweepZ, type Place } from "./czElectricKit.ts";
-import { DOOR, FOOT, HALF, face, order, type Class66Paint } from "./brClass66Body.ts";
+import { doorAt, FOOT, HALF, face, order, type Class66Paint } from "./brClass66Body.ts";
 
 /** Half the length over the buffers, the pivots, the axles from each, the wheel's radius. */
 export const BUFFERS = 10.675, PIVOT = 6.63, AXLE = 2.07, WHEEL = 0.533;
@@ -83,7 +83,7 @@ function endGear(m: MeshBuilder, p: Class66Paint, e: number): void {
 }
 
 function ladder(m: MeshBuilder, e: 1 | -1, s: number): void {
-  const [a, b] = order(e, DOOR[e][0], DOOR[e][1]), z = HALF - 0.015;
+  const [a, b] = order(e, doorAt(e)[0], doorAt(e)[1]), z = HALF - 0.015;
   // the upper pair of rungs hangs from the sill, the lower ladder from the bogie's side
   for (const x of [a + 0.0, b - 0.0]) m.rod("steel", [x, FOOT, s * (z - 0.02)], [x, 1.2, s * (z - 0.02)], 0.016, 4);
   for (const [y, w] of [[1.36, 0.0], [1.02, 0.09], [0.62, 0.09], [0.28, 0.09]] as const) {

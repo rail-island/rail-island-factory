@@ -24,7 +24,7 @@ import { hoop, line, lying, onSide, panel, pipe, rounded, sheet, sideText, turne
 import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { LocoSpec } from "./steamLoco.ts";
-import { mirrored, type Pt, type Steam } from "./steamParts.ts";
+import { Steam, mirrored, type Pt } from "./steamParts.ts";
 
 export const CSD456_NUMBER = "456.025";
 
@@ -531,7 +531,7 @@ const CASE_LINE: Pt[] = [[0.62, 0.42], [1.12, 0.4], [1.33, 0.47], [1.47, 0.64], 
 function dressing(m: MeshBuilder, s: number, c: { x0: number; x1: number; y: number; z: number; r: number }): void {
   const X = (x: number) => c.x1 + CYL.x0 - x;
   const [a, b] = CASE;
-  const shim = { m, X } as unknown as Steam;
+  const shim = new Steam({}, c.x1 + CYL.x0, m);
   // the sheet round chest and cylinder, its two ends in strips
   for (let i = 0; i + 1 < CASE_LINE.length; i++) {
     const [p, q] = [CASE_LINE[i]!, CASE_LINE[i + 1]!];

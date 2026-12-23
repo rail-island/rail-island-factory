@@ -25,7 +25,7 @@ import { hoop, line, lying, onSide, panel, pipe, sheet, turned, type Place } fro
 import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { LocoSpec } from "./steamLoco.ts";
-import { mirrored, type Pt, type Steam } from "./steamParts.ts";
+import { Steam, mirrored, type Pt } from "./steamParts.ts";
 
 export const CSD556_NUMBER = "556.0506";
 const TENDER_NUMBER = "935.2532";
@@ -586,7 +586,7 @@ const CASE_RING: Pt[] = [[0.6, 0.44], [1.4, 0.44], [1.5, 0.6], [1.505, 1.24], [1
 
 function dressing(m: MeshBuilder, s: number, c: { x0: number; x1: number; y: number; z: number; r: number }): void {
   const X = (x: number) => c.x1 + CYL.x0 - x;
-  const shim = { m, X } as unknown as Steam;
+  const shim = new Steam({}, c.x1 + CYL.x0, m);
   const [a, b] = CASE;
   const sec: Ring = CASE_RING.map(([z, y]): [number, number] => [s * z, y]);
   m.sweep("paint", "x", sec, X(b), sec, X(a));

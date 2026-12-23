@@ -50,7 +50,7 @@ export const RADIATOR = { x: [-5.43, -3.95], y: [1.8, 2.86] } as const;
 export const TALL = { x: [4.83, 5.35], y: [1.61, 2.455] } as const;
 export const PAIR = { x: [[-0.36, 0.53], [0.58, 1.46]], y: [2.32, 2.85] } as const;
 export const LOWER = { x: [0.58, 1.46], y: [1.68, 2.21] } as const;
-export const SIDE_WINDOWS = [{ x: [4.81, 5.25], y: [2.51, 2.87] }, { x: [-1.88, -1.41], y: [2.46, 2.86] }] as const;
+export const SIDE_WINDOWS: ReadonlyArray<{ x: readonly [number, number]; y: readonly [number, number] }> = [{ x: [4.81, 5.25], y: [2.51, 2.87] }, { x: [-1.88, -1.41], y: [2.46, 2.86] }];
 /** The cantrail louvres' edges by side: the right side has one more, next to the +X cab. */
 export const CANTRAIL = { right: [-0.35, 0.2, 1.32, 2.44, 3.57, 4.33, 5.42], left: [-0.46, 0.17, 1.3, 2.43, 3.57, 4.64], y: [3.04, 3.32] } as const;
 

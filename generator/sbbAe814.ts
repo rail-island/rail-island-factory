@@ -427,7 +427,7 @@ function wheelset(m: MeshBuilder, x: number, driven: boolean): void {
  * prototype's SLM bogies), between them the middle carrying axle with a driven one on each side (on the
  * prototype in the main frame, with side play), so that every wheel stays on the rails on the game's curves.
  */
-export const GROUPS = [["cab bogie", [0, 1]], ["middle group", [2, 3, 4]], ["joint bogie", [5, 6]]] as const;
+export const GROUPS: ReadonlyArray<readonly [string, readonly number[]]> = [["cab bogie", [0, 1]], ["middle group", [2, 3, 4]], ["joint bogie", [5, 6]]];
 function runningGear(m: MeshBuilder): void {
   for (const [name, axles] of GROUPS)
     m.scope(name, () => m.bogie(() => {

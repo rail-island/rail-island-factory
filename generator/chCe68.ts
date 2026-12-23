@@ -658,7 +658,8 @@ function driveUnit(m: MeshBuilder, e: number, n: number, tracks: AnimationTrack[
       }
       for (const x of [0.9, 5.7, 7.6]) block(m, "black", e * x - 0.06, e * x + 0.06, 0.8, 1.2, -0.52, 0.52);
     });
-    for (const [label, sh] of [["jackshaft", JACK], ["front-shaft", FRONT_SHAFT]] as const)
+    const shafts: Array<[string, { x: number; y: number }]> = [["jackshaft", JACK], ["front-shaft", FRONT_SHAFT]];
+    for (const [label, sh] of shafts)
       m.scope(label, () => {
         const name = `${label}-${half}`, x = e * sh.x;
         m.spin(name, [x, sh.y, 0], () => {

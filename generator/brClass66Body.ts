@@ -34,14 +34,15 @@ export const SCREEN: Pt[] = [[0.1, 2.36], [1.115, 2.36], [1.06, 3.125], [0.1, 3.
 /** The top of the yellow lower face. */
 export const WAIST = 2.32;
 /** The cab doors by end (+1, -1): |x| from and to. The -X one stands beside the radiators, nearer the cab. */
-export const DOOR = { 1: [6.95, 7.47], [-1]: [7.68, 8.28] } as const;
+export const doorAt = (s: number): readonly [number, number] => (s > 0 ? [6.95, 7.47] : [7.68, 8.28]);
 /** The cab's side window: the sliding part, then the raked quarter light. */
 export const WINDOW = { x: [8.7, 9.64, 9.93], y: [2.34, 3.03] } as const;
 /** The filter screen (left side only) and the two radiator screens (both sides). */
 export const FILTER = { x: [4.2, 6.73], y: [1.96, 3.0] } as const;
 export const RADIATOR = { x: [[-6.1, -4.82], [-7.5, -6.2]], y: [1.88, 2.8] } as const;
 /** The corrugated wall: from x to x by side, and its height; the plain panel behind it. */
-export const RIBS = { x: { [-1]: [-3.65, 4.12], 1: [-3.65, 6.88] }, y: [1.85, 3.0], n: 16 } as const;
+export const RIBS = { y: [1.85, 3.0], n: 16 } as const;
+const ribsAt = (s: number): readonly [number, number] => (s > 0 ? [-3.65, 6.88] : [-3.65, 4.12]);
 /** The bolted joints of the body's sections. */
 export const JOINTS = [1.47, -4.62] as const;
 /** The silencer's hood, x. */
@@ -145,7 +146,7 @@ export const grooves = (): number[] => Array.from({ length: RIBS.n }, (_, i) => 
 
 function walls(m: MeshBuilder, p: Class66Paint): void {
   for (const s of [-1, 1] as const) {
-    const [r0, r1] = RIBS.x[s];
+    const [r0, r1] = ribsAt(s);
     m.scope("side walls", () => {
       wallStrip(m, p, s, FOOT, EAVES, -CORNER, r0);
       wallStrip(m, p, s, FOOT, EAVES, r1, CORNER);
@@ -404,7 +405,7 @@ function sideDetails(m: MeshBuilder, p: Class66Paint, s: -1 | 1): void {
     for (const x of JOINTS) for (const row of p.wall) dec(p.shade(paintAt(p, x, (row.y[0] + row.y[1]) / 2)), [rect(x - 0.014, row.y[0], x + 0.014, row.y[1])], 0.008);
   });
   for (const e of [1, -1] as const) {
-    const [a, b] = order(e, DOOR[e][0], DOOR[e][1]);
+    const [a, b] = order(e, doorAt(e)[0], doorAt(e)[1]);
     m.scope("cab door", () => {
       for (const row of p.wall) for (const x of [a, b]) dec(p.shade(paintAt(p, (a + b) / 2, (row.y[0] + row.y[1]) / 2)), [rect(x - 0.009, row.y[0], x + 0.009, row.y[1])], 0.005);
       // two sunk handles at the inner edge

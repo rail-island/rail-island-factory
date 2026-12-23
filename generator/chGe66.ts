@@ -680,7 +680,7 @@ function driveUnit(m: MeshBuilder, e: number, n: number, tracks: AnimationTrack[
       const boss = (p: Pt, r: number, z0: number, z1: number, mat = "rod") => disc(m, mat, ngon(8, r, Math.PI / 8, p[0], p[1]), s, z0, z1, mat === "rod");
       m.scope("coupling rods", () => {
         for (const [a, b] of [[O, M], [M, I]] as const) bar(m, s, a, b, 0.04, 0.04, 0.955, 0.985);
-        for (const p of [O, M, I]) { boss(p, 0.085, 0.948, 0.992); boss(p, 0.05, 0.93, p === I ? 1.075 : 1.03, "pin"); }
+        [O, M, I].forEach((p, k) => { boss(p, 0.085, 0.948, 0.992); boss(p, 0.05, 0.93, k === 2 ? 1.075 : 1.03, "pin"); });
       });
       m.scope("slanted rod", () => {
         bar(m, s, J, I, 0.06, 0.04, 1.005, 1.04);

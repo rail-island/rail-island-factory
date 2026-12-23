@@ -75,7 +75,7 @@ function underframe(m: MeshBuilder): void {
   m.scope("battery box", () => {
     for (const s of [-1, 1]) {
       const [a, b] = s > 0 ? [-0.64, 0.74] : [-0.74, 0.64];
-      const q = (d: number, z: number): Ring => [[a + d, s * z], [b - d, s * z], [b - d, s * 0.7], [a + d, s * 0.7]].slice().sort(() => 0) as Ring;
+      const q = (d: number, z: number): Ring => [[a + d, s * z], [b - d, s * z], [b - d, s * 0.7], [a + d, s * 0.7]];
       const ring = (d: number, z: number): Ring => (s > 0 ? q(d, z) : [...q(d, z)].reverse());
       m.loft("bogie", ring(0.05, 1.3), 0.42, ring(0, 1.42), SILL + 0.01, false);
       m.cap("bogie", ring(0.05, 1.3), 0.42, false);

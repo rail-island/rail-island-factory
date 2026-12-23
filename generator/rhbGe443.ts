@@ -156,12 +156,13 @@ function endShell(m: MeshBuilder): void {
           const [k0, k1, y0, y1] = [COLS[i - 1]!, COLS[i]!, ROWS[j - 1]!, ROWS[j]!], mat = zone((k0 + k1) / 2, (y0 + y1) / 2);
           const P = (k: number, y: number): Vec3 => screenAt(s * k, y);
           // a cell at an outer corner of the glass or the rim: its outer half is the next zone's
-          const cut = [[GLASS, "glass", "rubber"], [RIM, "rubber", "paint"]].find(([z, a]) => mat === a && k1 === (z as typeof GLASS).k && (y0 === (z as typeof GLASS).y[0] || y1 === (z as typeof GLASS).y[1])) as [typeof GLASS, string, string] | undefined;
+          const edge = mat === "glass" ? GLASS : RIM, next = mat === "glass" ? "rubber" : "paint";
+          const cut = mat !== "paint" && k1 === edge.k && (y0 === edge.y[0] || y1 === edge.y[1]);
           if (!cut) out[mat]!.push(...tris([P(k0, y0), P(k1, y0), P(k1, y1), P(k0, y1)]));
           else {
-            const low = y0 === cut[0].y[0];
+            const low = y0 === edge.y[0];
             out[mat]!.push(P(k0, y0), P(k0, y1), P(k1, low ? y1 : y0));
-            out[cut[2]]!.push(P(k1, y0), P(k1, y1), P(k0, low ? y0 : y1));
+            out[next]!.push(P(k1, y0), P(k1, y1), P(k0, low ? y0 : y1));
           }
         }
     for (const mat of Object.keys(out)) {

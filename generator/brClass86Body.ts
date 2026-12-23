@@ -38,10 +38,8 @@ export const SCREEN = { y: [2.53, 3.155], outer: [0.39, 1.024], middle: 0.246 } 
 export const DOOR = { x: [6.3, 6.92], y: [1.31, 3.22], rails: [6.245, 7.0] } as const;
 export const CAB_WINDOW = { rear: [7.125, 7.565], front: [7.69, 8.14], y: [2.505, 3.165] } as const;
 /** The grilles and the windows in the walls, x from and to: the -Z side has nine grilles, the +Z side four. */
-export const GRILLES = {
-  [-1]: [[4.83, 5.61], [3.94, 4.72], [1.58, 2.39], [0.37, 1.45], [-0.27, 0.25], [-1.48, -0.4], [-2.41, -1.61], [-4.72, -3.94], [-5.61, -4.83]],
-  1: [[4.83, 5.61], [3.94, 4.72], [-4.72, -3.94], [-5.61, -4.83]],
-} as const;
+const GRILLES_LEFT: ReadonlyArray<readonly [number, number]> = [[4.83, 5.61], [3.94, 4.72], [1.58, 2.39], [0.37, 1.45], [-0.27, 0.25], [-1.48, -0.4], [-2.41, -1.61], [-4.72, -3.94], [-5.61, -4.83]];
+const GRILLES_RIGHT: ReadonlyArray<readonly [number, number]> = [[4.83, 5.61], [3.94, 4.72], [-4.72, -3.94], [-5.61, -4.83]];
 export const WINDOWS = [[1.59, 2.38], [-2.41, -1.64]] as const;
 const ROOM = [2.505, 3.02] as const;
 
@@ -340,7 +338,7 @@ function walls(m: MeshBuilder, p: Class86Paint): void {
     m.scope("panel joints", () => surfaceDecal(m, p.seam, at, n, [rect(-CAB, 2.455, CAB, 2.462), rect(-CAB, 3.068, CAB, 3.078)], 0.004));
     m.scope("grilles", () => {
       const [y0, y1] = ROOM;
-      for (const [x0, x1] of GRILLES[s]) {
+      for (const [x0, x1] of s < 0 ? GRILLES_LEFT : GRILLES_RIGHT) {
         const q = (d: number, r: number): Ring => rounded([[x0 - d, y0 - d], [x1 + d, y0 - d], [x1 + d, y1 + d], [x0 - d, y1 + d]], r, 2);
         surfaceDecal(m, p.frame, at, n, [q(0.012, 0.05)], 0.008);
         surfaceDecal(m, "deep", at, n, [rect(x0 + 0.012, y0 + 0.012, x1 - 0.012, y1 - 0.012)], 0.012);

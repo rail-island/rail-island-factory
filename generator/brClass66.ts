@@ -13,7 +13,7 @@ import { letters, wordWidth } from "./letters.ts";
 import { LOD_GLASS } from "./lodKit.ts";
 import { locoLod, planBodyLod, screen } from "./lodLocos.ts";
 import {
-  CROWN, DOOR, EAVES, FOOT, HALF, RADIATOR, ROOF, SCREEN, SILENCER, WAIST, class66Body, clip, grooves, onWall, surfaceText, visor, advance, word, wordFit,
+  CROWN, doorAt, EAVES, FOOT, HALF, RADIATOR, ROOF, SCREEN, SILENCER, WAIST, class66Body, clip, grooves, onWall, surfaceText, visor, advance, word, wordFit,
   type Class66Paint, type Row,
 } from "./brClass66Body.ts";
 import { PIVOT, TANK, class66Under } from "./brClass66Under.ts";
@@ -175,8 +175,8 @@ const LIVERIES: Record<Class66Livery, Livery> = {
       wall: [
         row(FOOT, SILL[0], ["body"]),
         row(SILL[0], SILL[1], ["gold"]),
-        row(SILL[1], 2.3, ["body", "gold", "body"], [[-DOOR[-1][1], -DOOR[-1][1]], [-1.73, -2.28]]),
-        row(2.3, 3.0, ["body", "gold", "body"], [[-3.03, -3.65], [DOOR[1][1], DOOR[1][1]]]),
+        row(SILL[1], 2.3, ["body", "gold", "body"], [[-doorAt(-1)[1], -doorAt(-1)[1]], [-1.73, -2.28]]),
+        row(2.3, 3.0, ["body", "gold", "body"], [[-3.03, -3.65], [doorAt(1)[1], doorAt(1)[1]]]),
         row(3.0, EAVES, ["body"]),
       ],
       roof: [row(EAVES, LINE[0], ["body"]), row(LINE[0], LINE[1], ["roofLine"]), row(LINE[1], CROWN, ["body"])],
@@ -239,11 +239,11 @@ const LIVERIES: Record<Class66Livery, Livery> = {
       number: "66701",
       wall: [
         row(FOOT, 1.725, ["amber"]),
-        row(1.725, EAVES, ["amber", "blue", "amber"], upright(-(DOOR[-1][0] - 0.03), DOOR[1][0] - 0.03)),
+        row(1.725, EAVES, ["amber", "blue", "amber"], upright(-(doorAt(-1)[0] - 0.03), doorAt(1)[0] - 0.03)),
       ],
       roof: [
         row(EAVES, 3.2, ["blue"]),
-        row(3.2, LINE[0], ["blue", "amber", "blue"], upright(-(DOOR[-1][0] - 0.03), DOOR[1][0] - 0.03)),
+        row(3.2, LINE[0], ["blue", "amber", "blue"], upright(-(doorAt(-1)[0] - 0.03), doorAt(1)[0] - 0.03)),
         row(LINE[0], LINE[1], ["roofLine"]),
         row(LINE[1], CROWN, ["blue"]),
       ],
@@ -309,7 +309,7 @@ export function brClass66Lod(v?: ParamValues, budget = 100): MeshBuilder {
     })],
     boxes: [
       // the gold band and its step down to the radiators, the coloured cabs: a sheet over the wall
-      ...(key === "ews" ? ([[[-3.3, DOOR[1][1]], [2.3, 3.0]], [[-DOOR[-1][1], -2.0], [SILL[1], 2.3]]] as const).map(([x, y]) => ({ name: "gold band", mat: "gold", x, y, w: [HALF + 0.01, HALF + 0.01] as [number, number], top: false as const })) : [-1, 1].map((e) => ({ name: "cab", mat: p.upper, x: (e > 0 ? [key === "gbrf" ? 6.95 : 8.72, 10.17] : [-10.17, key === "gbrf" ? -7.68 : -8.72]) as [number, number], y: [FOOT, EAVES] as const, w: HALF + 0.01, top: false as const }))),
+      ...(key === "ews" ? ([[[-3.3, doorAt(1)[1]], [2.3, 3.0]], [[-doorAt(-1)[1], -2.0], [SILL[1], 2.3]]] as const).map(([x, y]) => ({ name: "gold band", mat: "gold", x, y, w: [HALF + 0.01, HALF + 0.01] as [number, number], top: false as const })) : [-1, 1].map((e) => ({ name: "cab", mat: p.upper, x: (e > 0 ? [key === "gbrf" ? 6.95 : 8.72, 10.17] : [-10.17, key === "gbrf" ? -7.68 : -8.72]) as [number, number], y: [FOOT, EAVES] as const, w: HALF + 0.01, top: false as const }))),
       { name: "silencer", mat: "exhaust", x: [SILENCER[0], SILENCER[1]], y: [3.5, 3.95], w: 0.7 },
       { name: "fuel tank", mat: "tank", x: [TANK[0], TANK[1]], y: [0.3, 1.3], w: 1.2 },
     ],

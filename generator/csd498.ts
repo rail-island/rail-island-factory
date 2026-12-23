@@ -25,7 +25,7 @@ import { hoop, line, lying, onSide, panel, pipe, sheet, turned, type Place } fro
 import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { LocoSpec } from "./steamLoco.ts";
-import { mirrored, type Pt, type Steam } from "./steamParts.ts";
+import { Steam, mirrored, type Pt } from "./steamParts.ts";
 
 export const CSD498_NUMBER = "498.106";
 const PAINT = "#2a2c5a";
@@ -543,7 +543,7 @@ function dressing(m: MeshBuilder, s: number, c: { x0: number; x1: number; y: num
   for (const x of [a + 0.12, b - 0.12]) {
     m.rod("strap", [X(x), boss.y, s * 1.49], [X(x), boss.y, s * 1.53], 0.05, 6);
   }
-  const shim = { m, X } as unknown as Steam;
+  const shim = new Steam({}, c.x1 + CYL.x0, m);
   makersPlate(shim, s, (a + b) / 2, 1.15, 1.492, 0.46, 0.25);
   const drum = (mt: string, y: number, z: number, rows: readonly Pt[], n: number) => {
     for (let i = 0; i + 1 < rows.length; i++) m.sweep(mt, "x", ngon(n, rows[i]![0], Math.PI / n, s * z, y), X(rows[i]![1]), ngon(n, rows[i + 1]![0], Math.PI / n, s * z, y), X(rows[i + 1]![1]), i + 2 === rows.length);
@@ -571,7 +571,7 @@ function dressing(m: MeshBuilder, s: number, c: { x0: number; x1: number; y: num
 
 /** `line` on a placement of its own, for what is drawn in a turning unit without the Steam wrapper. */
 function lineOn(m: MeshBuilder, mt: string, at: Place, normal: Vec3, pts: readonly Pt[], w: number): void {
-  line({ m } as unknown as Steam, mt, at, normal, pts, w);
+  line(new Steam({}, 0, m), mt, at, normal, pts, w);
 }
 
 /** The bogie's frame inside its wheels: side plates, the bolster, brake rods. */

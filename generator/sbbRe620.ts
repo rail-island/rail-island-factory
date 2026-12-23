@@ -274,7 +274,7 @@ function post(m: MeshBuilder, x: number, z: number, y0: number, y1: number, n: n
 /** The hoods along the roof's middle, [base x0, x1, top x0, x1, top y], as seen from the right side. */
 export const HOODS = [[-5.24, -4.3, -5.1, -4.48, 4.24], [-4.15, -1.52, -4.03, -1.72, 4.25], [-1.22, 1.15, -1.06, 0.94, 4.28], [1.55, 3.0, 1.7, 2.88, 4.23], [4.12, 5.2, 4.46, 5.0, 4.24]] as const;
 /** The dark panels on the hoods' flanks, by hood. */
-const PANELS = [[[-5.0, -4.58]], [[-2.72, -1.86]], [[-0.86, -0.1], [0.04, 0.86]], [[1.88, 2.8]], [[4.55, 4.96]]] as const;
+const PANELS: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = [[[-5.0, -4.58]], [[-2.72, -1.86]], [[-0.86, -0.1], [0.04, 0.86]], [[1.88, 2.8]], [[4.55, 4.96]]];
 const HOOD = { z0: 0.68, z1: 0.55 } as const;
 
 function roof(m: MeshBuilder): void {

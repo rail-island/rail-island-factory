@@ -25,7 +25,7 @@ import { hoop, line, lying, onSide, panel, pipe, sheet, turned, type Place } fro
 import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { LocoSpec } from "./steamLoco.ts";
-import { mirrored, type Pt, type Steam } from "./steamParts.ts";
+import { Steam, mirrored, type Pt } from "./steamParts.ts";
 
 export const CSD636_NUMBER = "636.001";
 
@@ -518,7 +518,7 @@ function dressing(m: MeshBuilder, s: number, c: { x0: number; x1: number; y: num
   const e = low ? ENGINE.lp : ENGINE.hp;
   // x in the first engine's lengths, for both
   const X = (x: number) => c.x1 + LP.x0 - x;
-  const shim = { m, X } as unknown as Steam;
+  const shim = new Steam({}, c.x1 + LP.x0, m);
   const casing: Ring = e.ring.map(([z, y]): [number, number] => [s * z, y]);
   const small: Ring = e.ring.map(([z, y]): [number, number] => [s * (0.55 + (z - 0.55) * 0.965), e.y + (y - e.y) * 0.965]);
   const at = (x: number, y: number, z: number): Vec3 => [X(x), y, s * z];
