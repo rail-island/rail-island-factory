@@ -278,6 +278,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-cr450bf": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its bounded windscreen canopy, large headlamps, forward window wedge and deep skirts." },
   ],
+  "proc-vehicle-cr-crh1e": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the short blunt nose with a split coupler cover, slanted lamp units, the CRH swirl, an unbroken window band and a smooth roof." },
+  ],
   "proc-vehicle-cr-crh380a": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the round bullet nose, oval windscreen, silver field and deep skirts." },
   ],
