@@ -71,6 +71,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-alstom-citadis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it as Bordeaux's Citadis with its own front, side and rear shapes (egg-shaped nose, single lamp, slate arch)." },
   ],
+  "proc-vehicle-american-truck": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a streamlined high-roof sleeper, narrow grille in a rounded chrome shell, clear doors, chrome guards, deep rims and a new van." },
+  ],
   "proc-vehicle-amtrak-acela": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a steeper windscreen, the bulging nose cover over a hidden coupler, the teal leaf shapes, and detailed cars." },
   ],
