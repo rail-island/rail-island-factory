@@ -161,6 +161,8 @@ export interface RunningGearSpec {
   outerFacesOnly?: boolean;
   /** The `cylinderDressing` draws the cylinders and valve chests itself; the kit draws only the slide bars and brackets. Off by default. */
   ownCylinders?: boolean;
+  /** The carrying wheels' tyres' material (the Dreyfuss Hudson's black truck wheels); the bright "tyre" by default. */
+  carryingTyreMat?: string;
   /** The cylinder covers' material; the bright "steel" by default. */
   cylinderCoverMat?: string;
   /**
@@ -775,7 +777,7 @@ export class RunningGear {
     const mat = phi !== null && this.spec.driverMaterial ? this.spec.driverMaterial : this.spec.wheelMaterial;
     const outer = this.spec.outerFacesOnly === true;
     m.scope("tyre", () => {
-      if (!outer) return m.tube("tyre", "z", X, ay, R, ri, ...side(s, Z.tyre0, Z.tyre1), n, -Math.PI / 2 + Math.PI / n);
+      if (!outer) return m.tube(phi === null ? this.spec.carryingTyreMat ?? "tyre" : "tyre", "z", X, ay, R, ri, ...side(s, Z.tyre0, Z.tyre1), n, -Math.PI / 2 + Math.PI / n);
       const [a, b] = [ngon(n, R, -Math.PI / 2 + Math.PI / n, X, ay), ngon(n, ri, -Math.PI / 2 + Math.PI / n, X, ay)];
       const [z0, z1] = [s * Z.tyre0, s * Z.tyre1];
       for (let k = 0; k < n; k++) {

@@ -175,7 +175,7 @@ revolution of the reference wheel (the main driver; a tender's first axle) in
   (bright steel by default). `discOpeningSides` (the Dreyfuss Hudson's 8)
   draws each opening as a round hole of that many sides at mid radius instead (a Scullin disc's lightening
   holes). `driverMaterial` paints the coupled wheels' centres, counterweights and crank bosses apart from
-  the carrying wheels' `wheelMaterial` (the Hudson's aluminium drivers behind black truck wheels); the
+  the carrying wheels' `wheelMaterial` and `carryingTyreMat` (the Hudson's aluminium drivers behind black truck wheels); the
   steam distant model then draws the drivers' blocks in it too. Both unset by default. `cylinderDressing` (the 4-4-0's brass
   cylinders and steam chests) draws more parts in each horizontal cylinder's scope, so they ride its
   turning unit; none by default.
