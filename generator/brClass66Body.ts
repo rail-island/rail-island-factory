@@ -523,13 +523,15 @@ function roofGear(m: MeshBuilder, p: Class66Paint): void {
 
 /** A lower-case glyph's advance over the character width. */
 const NARROW: Record<string, number> = { i: 0.42, l: 0.42, t: 0.62, r: 0.72, f: 0.62, " ": 0.5, v: 0.6, F: 1.02, G: 1.08, B: 1.02, R: 1.05, W: 1.2 };
+/** How far a glyph `w` wide moves the pen. */
+export const advance = (c: string, w: number, weight: number): number => (NARROW[c] ?? 0.88) * w + weight * 0.55;
 /** The character width at which `word` spans `span`. */
 export const wordFit = (text: string, span: number, weight: number): number => (span - text.length * weight * 0.55) / [...text].reduce((a, c) => a + (NARROW[c] ?? 0.88), 0);
 /** Lower-case lettering of heavy strokes: each glyph with its own advance, `h` high, leaning by `slant`. */
 export function word(text: string, u: number, v: number, h: number, w: number, weight: number, slant: number, flip: boolean, align = 0.5): Pt[] {
   // the stroke font has no w: two joined v
   text = text.replace(/w/g, "vv");
-  const adv = (c: string) => (NARROW[c] ?? 0.88) * w + weight * 0.55, total = [...text].reduce((a, c) => a + adv(c), 0);
+  const adv = (c: string) => advance(c, w, weight), total = [...text].reduce((a, c) => a + adv(c), 0);
   let cu = -total * align;
   const out: Pt[] = [];
   for (const c of text) {

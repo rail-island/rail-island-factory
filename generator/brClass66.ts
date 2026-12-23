@@ -13,7 +13,7 @@ import { letters, wordWidth } from "./letters.ts";
 import { LOD_GLASS } from "./lodKit.ts";
 import { locoLod, planBodyLod, screen } from "./lodLocos.ts";
 import {
-  CROWN, DOOR, EAVES, FOOT, HALF, RADIATOR, ROOF, SCREEN, SILENCER, WAIST, class66Body, clip, grooves, onWall, surfaceText, visor, word, wordFit,
+  CROWN, DOOR, EAVES, FOOT, HALF, RADIATOR, ROOF, SCREEN, SILENCER, WAIST, class66Body, clip, grooves, onWall, surfaceText, visor, advance, word, wordFit,
   type Class66Paint, type Row,
 } from "./brClass66Body.ts";
 import { PIVOT, TANK, class66Under } from "./brClass66Under.ts";
@@ -106,6 +106,66 @@ function letterF(u: number, v: number, h: number, flip: boolean): Array<[number,
   return parts.flatMap((q) => q.slice(2).flatMap((_, i) => [q[0]!, q[i + 1]!, q[i + 2]!])).map(([a, b]): [number, number] => [u + (flip ? -a : a) * h, v + b * h]);
 }
 
+/** The logotype's other letters as strokes in a unit cell; the stroke font's square joints show teeth at this weight. */
+const LOGO: Record<string, Array<Array<[number, number]>>> = {
+  F: [[[0.85, 1], [0.15, 1], [0.15, 0]], [[0.15, 0.52], [0.7, 0.52]]],
+  r: [[[0.25, 0], [0.25, 0.65]], [[0.35, 0.55], [0.45, 0.65], [0.8, 0.65]]],
+  e: [[[0.18, 0.35], [0.82, 0.35], [0.82, 0.5], [0.68, 0.65], [0.32, 0.65], [0.18, 0.5], [0.18, 0.15], [0.32, 0], [0.75, 0]]],
+  g: [[[0.82, 0.65], [0.82, -0.12], [0.67, -0.25], [0.3, -0.25], [0.18, -0.15]], [[0.74, 0.58], [0.67, 0.65], [0.32, 0.65], [0.18, 0.51], [0.18, 0.18], [0.32, 0.04], [0.67, 0.04], [0.74, 0.105]]],
+  h: [[[0.2, 0], [0.2, 1]], [[0.3, 0.575], [0.38, 0.65], [0.65, 0.65], [0.8, 0.5], [0.8, 0]]],
+  n: [[[0.2, 0], [0.2, 0.65]], [[0.3, 0.575], [0.38, 0.65], [0.65, 0.65], [0.8, 0.5], [0.8, 0]]],
+};
+/** A stroke `t` thick: bars, square at the free ends, the bends filled to a point or a bevel. */
+function stroke(line: ReadonlyArray<readonly [number, number]>, t: number): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  const dir = (i: number): [number, number] => { const [a, b] = [line[i]!, line[i + 1]!], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [dx, dy] = dir(i), r = t / 2, a = i ? 0 : r, b = i + 2 < line.length ? 0 : r, [p, q] = [line[i]!, line[i + 1]!];
+    const c: Array<[number, number]> = [[p[0] - dx * a - dy * r, p[1] - dy * a + dx * r], [p[0] - dx * a + dy * r, p[1] - dy * a - dx * r], [q[0] + dx * b + dy * r, q[1] + dy * b - dx * r], [q[0] + dx * b - dy * r, q[1] + dy * b + dx * r]];
+    for (const k of [0, 1, 2, 0, 2, 3]) out.push(c[k]!);
+    if (b) continue;
+    // the open wedge outside the bend, mitred
+    const [ex, ey] = dir(i + 1), s = dx * ey - dy * ex > 0 ? 1 : -1, m = 1 + dx * ex + dy * ey;
+    const u: [number, number] = [q[0] + s * dy * r, q[1] - s * dx * r], w: [number, number] = [q[0] + s * ey * r, q[1] - s * ex * r];
+    const tip: [number, number] = [q[0] + (s * (dy + ey) * r) / m, q[1] - (s * (dx + ex) * r) / m];
+    out.push([q[0], q[1]], u, tip, [q[0], q[1]], tip, w);
+  }
+  return out;
+}
+
+/**
+ * The Freightliner logotype centred on u: plain upright stems for its i's and l, the dots clear of
+ * them, the t's bar running on into the l; the second i's dot is painted red, so it comes apart.
+ */
+export function freightliner(u: number, v: number, h: number, w: number, weight: number, slant: number, flip: boolean): { name: Array<[number, number]>; dot: Array<[number, number]> } {
+  const text = "Freightliner", t = weight, k = flip ? -1 : 1, low = -t / 2, x = 0.65 * h + t / 2, cap = h + t / 2;
+  const name: Array<[number, number]> = [], dot: Array<[number, number]> = [];
+  const quad = (out: Array<[number, number]>, q: Array<[number, number]>) => { for (const i of [0, 1, 2, 0, 2, 3]) { const [a, b] = q[i]!; out.push([u + k * (a + slant * b), v + b]); } };
+  const bar = (a: number, b: number, y0: number, y1: number) => quad(name, [[a, y0], [b, y0], [b, y1], [a, y1]]);
+  let pen = -[...text].reduce((a, c) => a + advance(c, w, t), 0) / 2, stem = 0, dots = 0;
+  for (const c of text) {
+    const d = advance(c, w, t), a = pen + (d - t) / 2;
+    if (c === "i") {
+      bar(a, a + t, low, x);
+      const y = x + 0.08 * h, lean = 0.05 * h;
+      quad(dots++ ? dot : name, [[a, y], [a + t, y], [a + t + lean, cap], [a + lean, cap]]);
+    } else if (c === "t") {
+      stem = a - 0.04 * w;
+      bar(stem, stem + t, low, cap - 0.04 * h);
+      bar(stem + t, stem + t + 0.12 * w, low, low + t * 0.8);
+    } else if (c === "l") {
+      bar(a, a + t, low, cap);
+      bar(stem - 0.18 * w, stem, x - t * 0.9, x);
+      bar(stem + t, a, x - t * 0.9, x);
+    } else {
+      const cw = c === "F" ? 1.02 * w : w, x0 = pen + (d - cw) / 2;
+      for (const line of LOGO[c]!) for (const [p, q] of stroke(line.map(([p, q]): [number, number] => [p * cw, q * h]), t)) name.push([u + k * (x0 + p + slant * q), v + q]);
+    }
+    pen += d;
+  }
+  return { name, dot };
+}
+
 const LIVERIES: Record<Class66Livery, Livery> = {
   // 66001: maroon, the gold band over the corrugated wall stepping down a slant to the radiators' lower half
   ews: {
@@ -157,13 +217,17 @@ const LIVERIES: Record<Class66Livery, Livery> = {
     },
     letter: (m, s) => {
       const at = onWall(s), n: Vec3 = [0, 0, s], flip = s < 0, k = flip ? -1 : 1, c = -1.15;
-      const name = (mat: string, du: number, dv: number, d: number) => surfaceText(m, mat, at, n, word("Freightliner", c - k * 0.05 + k * du, 2.19 + dv, 0.6, wordFit("Freightliner", 4.5, 0.135), 0.135, 0.16, flip), d);
-      name("red", 0.035, -0.03, 0.0035);
-      name("yellow", 0, 0, 0.006);
+      const logo = (du: number, dv: number) => freightliner(c - k * 0.05 + k * du, 2.19 + dv, 0.6, wordFit("Freightliner", 4.5, 0.135), 0.135, 0.16, flip);
+      const front = logo(0, 0);
+      surfaceText(m, "red", at, n, logo(0.035, -0.03).name, 0.0035);
+      surfaceText(m, "yellow", at, n, front.name, 0.006);
+      surfaceText(m, "red", at, n, front.dot, 0.006);
       for (const e of [-1, 1]) {
         const u = e * 9.2, plate: Array<[number, number]> = [[-0.36, 2.05], [0.34, 2.05], [0.36, 2.2], [-0.34, 2.2]];
         surfaceDecal(m, "green", at, n, [plate.map(([a, y]): [number, number] => [u + k * a, y])], 0.004);
-        surfaceText(m, "yellow", at, n, word("Freightliner", u, 2.085, 0.095, 0.058, 0.016, 0.16, flip), 0.008);
+        const logo = freightliner(u, 2.085, 0.095, 0.058, 0.016, 0.16, flip);
+        surfaceText(m, "yellow", at, n, logo.name, 0.008);
+        surfaceText(m, "red", at, n, logo.dot, 0.008);
         surfaceText(m, "black", at, n, letters("66501", u - k * 0.33, 1.83, 0.14, flip, { width: 0.62, weight: 0.14, gap: 0.16 }), 0.004);
       }
     },
@@ -206,7 +270,9 @@ function faceName(m: MeshBuilder, livery: Class66Livery, e: number): void {
   if (livery === "freightliner") {
     const plate: Array<[number, number]> = [[-0.36, 2.03], [0.34, 2.03], [0.36, 2.19], [-0.34, 2.19]];
     surfaceDecal(m, "green", at, n, [plate.map(([a, y]): [number, number] => [k * a, y])], 0.005);
-    surfaceText(m, "yellow", at, n, word("Freightliner", 0, 2.07, 0.095, 0.058, 0.016, 0.16, e > 0), 0.009);
+    const logo = freightliner(0, 2.07, 0.095, 0.058, 0.016, 0.16, e > 0);
+    surfaceText(m, "yellow", at, n, logo.name, 0.009);
+    surfaceText(m, "red", at, n, logo.dot, 0.009);
   } else if (livery === "gbrf") surfaceText(m, "black", at, n, word("GB Railfreight", 0, 2.06, 0.075, 0.038, 0.011, 0, e > 0), 0.005);
 }
 
