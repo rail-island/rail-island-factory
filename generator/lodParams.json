@@ -2265,6 +2265,11 @@
   "proc-vehicle-solaris-urbino-12e": [
     "livery"
   ],
+  "proc-vehicle-solaris-urbino-iv": [
+    "length",
+    "drive",
+    "livery"
+  ],
   "proc-vehicle-songthaew": [
     "colour"
   ],

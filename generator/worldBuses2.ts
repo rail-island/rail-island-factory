@@ -15,6 +15,7 @@ import * as kl from "./karosaLiaz.ts";
 import { D2U, D2U_FACES, d2uExtras } from "./bussingD2u.ts";
 import { tedomC12Shape } from "./tedomC12.ts";
 import { worldBus, worldBusLod, type WorldBusSpec } from "./worldBusKit.ts";
+import { urbinoIv, type UrbinoDrive, type UrbinoLength } from "./solarisUrbinoIv.ts";
 import { coach, doubleDeck, highFloor, lowFloor, twoBodies, worldBusDesign, type WorldBus, g } from "./worldBuses.ts";
 
 /** A livery parameter: its values (the default first), each an operator's name, a proper noun. */
@@ -366,6 +367,31 @@ export function urbino12eSpec(p?: ParamValues): WorldBusSpec {
   });
 }
 
+/**
+ * The Solaris Urbino 12 and 18 of the fourth generation (assets/solaris-urbino-iv/), 2014 on: low
+ * floor the whole length, as the diesel, on CNG with its tanks under a hump of the roof fairing, or
+ * as the battery-electric bus. Its shape is solarisUrbinoIv.ts. Liveries from the photographs: DPMB
+ * Brno, DPO Ostrava, MPK Czestochowa.
+ */
+export const URBINO_IV_PARAMS: readonly ParamSpec[] = [
+  { name: "length", title: "Length", default: "12", values: [{ value: "12", title: "Urbino 12" }, { value: "18", title: "Urbino 18" }] },
+  { name: "drive", title: "Drive", default: "diesel", values: [{ value: "diesel", title: "Diesel" }, { value: "cng", title: "CNG" }, { value: "electric", title: "Electric" }] },
+  ...liveryParam(["dpmb", "DPMB Brno"], ["dpo", "DPO Ostrava"], ["mpk", "MPK Cz\u0119stochowa"]),
+];
+
+export function urbinoIvSpec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(URBINO_IV_PARAMS, p);
+  const length = v.length as UrbinoLength;
+  // nose, strip, bumper: the front panel over the lamps, the line between them, below; skirt, waist, line: the
+  // sides; arch: the wheel surrounds; cove, edge, roof: over the windows, the roof fairing's flanks and top; lid: the tail's
+  const livery = pick(URBINO_IV_PARAMS, {
+    dpmb: { body: "#f1f2f0", nose: "#f1f2f0", crease: "#d4d7d8", strip: "#d3202a", bumper: "#d3202a", number: "#d3202a", skirt: "#d3202a", waist: "#f1f2f0", line: "#f1f2f0", arch: "#d3202a", cove: "#15181b", edge: "#f1f2f0", roof: "#e6e8e6", lid: "#f1f2f0", lidInk: "#d3202a", tailBumper: "#d3202a" },
+    dpo: { body: "#1ba3dc", nose: "#1ba3dc", crease: "#1690c4", strip: "#c9ced1", bumper: "#1ba3dc", number: "#f4f6f6", skirt: "#1ba3dc", waist: "#1ba3dc", line: "#c9ced1", arch: "#1ba3dc", cove: "#1ba3dc", edge: "#1ba3dc", roof: "#1894ca", lid: "#1ba3dc", lidInk: "#f4f6f6", tailBumper: "#1ba3dc" },
+    mpk: { body: "#eeefed", nose: "#eeefed", crease: "#cfd3d5", strip: "#cf2030", bumper: "#cf2030", number: "#2b2e31", skirt: "#cf2030", waist: "#eeefed", line: "#8f979d", arch: "#8f979d", cove: "#a3abb0", edge: "#cf2030", roof: "#c01d2c", lid: "#eeefed", lidInk: "#2b2e31", tailBumper: "#cf2030" },
+  }, p);
+  return urbinoIv({ length, drive: v.drive as UrbinoDrive, livery, cove: v.livery !== "dpmb", number: ({ dpmb: "2676", dpo: "7235", mpk: "066" } as Record<string, string>)[v.livery as string]!, name: `URBINO ${length}` });
+}
+
 export const SM11_PARAMS = liveryParam(["dpp", "DPP Praha"], ["csad", "\u010cSAD"]);
 
 export function sm11Spec(p?: ParamValues): WorldBusSpec {
@@ -640,6 +666,8 @@ export function ivecoCrosswayLod(p?: ParamValues): MeshBuilder { return worldBus
 export function irizarI8(p?: ParamValues): MeshBuilder { return worldBus(i8Spec(p)); }
 export function irizarI8Lod(p?: ParamValues): MeshBuilder { return worldBusLod(i8Spec(p)); }
 export function solarisUrbino12e(p?: ParamValues): MeshBuilder { return worldBus(urbino12eSpec(p)); }
+export function solarisUrbinoIv(p?: ParamValues): MeshBuilder { return worldBus(urbinoIvSpec(p)); }
+export function solarisUrbinoIvLod(p?: ParamValues): MeshBuilder { return worldBusLod(urbinoIvSpec(p)); }
 export function solarisUrbino12eLod(p?: ParamValues): MeshBuilder { return worldBusLod(urbino12eSpec(p)); }
 export function karosaSm11(p?: ParamValues): MeshBuilder { return worldBus(sm11Spec(p)); }
 export function karosaSm11Lod(p?: ParamValues): MeshBuilder { return worldBusLod(sm11Spec(p)); }
@@ -687,6 +715,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-iveco-crossway", title: "Iveco Crossway", spec: crosswaySpec, build: ivecoCrossway, buildLod: ivecoCrosswayLod, params: CROSSWAY_PARAMS, finishParams: ["livery"], game: g(11.5, 265, 100), references: "iveco-crossway" },
   { id: "veh-irizar-i8", title: "Irizar i8", spec: i8Spec, build: irizarI8, buildLod: irizarI8Lod, params: I8_PARAMS, finishParams: ["livery"], game: g(14.5, 375, 100), references: "irizar-i8" },
   { id: "veh-solaris-urbino-12e", title: "Solaris Urbino 12 Electric", spec: urbino12eSpec, build: solarisUrbino12e, buildLod: solarisUrbino12eLod, params: URBINO12E_PARAMS, finishParams: ["livery"], game: g(13.0, 160, 70), references: "solaris-urbino-12e" },
+  { id: "veh-solaris-urbino-iv", title: "Solaris Urbino IV", spec: urbinoIvSpec, build: solarisUrbinoIv, buildLod: solarisUrbinoIvLod, params: URBINO_IV_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(10.9, 209, 80, [{ params: { drive: "cng" }, weight: 11.6, power: 239 }, { params: { drive: "electric" }, weight: 13.3, power: 160 }, { params: { length: "18" }, weight: 16.4, power: 239 }, { params: { length: "18", drive: "cng" }, weight: 17.3, power: 239 }, { params: { length: "18", drive: "electric" }, weight: 19.0, power: 240 }]), references: "solaris-urbino-iv" },
   { id: "veh-karosa-sm11", title: "Karosa SM 11", spec: sm11Spec, build: karosaSm11, buildLod: karosaSm11Lod, params: SM11_PARAMS, finishParams: ["livery"], game: g(9.0, 154, 70), references: "karosa-sm11" },
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },

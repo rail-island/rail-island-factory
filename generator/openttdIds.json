@@ -816,6 +816,7 @@
     "proc-vehicle-solaris-trollino": 340,
     "proc-vehicle-solaris-urbino-12e": 463,
     "proc-vehicle-solaris-urbino-15": 70,
+    "proc-vehicle-solaris-urbino-iv": 912,
     "proc-vehicle-songthaew": 488,
     "proc-vehicle-sor-cn12": 898,
     "proc-vehicle-sor-nb12": 465,
@@ -6934,6 +6935,30 @@
       "proc-vehicle-solaris-urbino-15?": {
         "id": 592,
         "size": 16
+      },
+      "proc-vehicle-solaris-urbino-iv?": {
+        "id": 3599,
+        "size": 4
+      },
+      "proc-vehicle-solaris-urbino-iv?drive=cng": {
+        "id": 3607,
+        "size": 4
+      },
+      "proc-vehicle-solaris-urbino-iv?drive=electric": {
+        "id": 3611,
+        "size": 4
+      },
+      "proc-vehicle-solaris-urbino-iv?length=18": {
+        "id": 3603,
+        "size": 4
+      },
+      "proc-vehicle-solaris-urbino-iv?livery=dpo": {
+        "id": 3615,
+        "size": 4
+      },
+      "proc-vehicle-solaris-urbino-iv?livery=mpk": {
+        "id": 3619,
+        "size": 4
       },
       "proc-vehicle-songthaew?": {
         "id": 2090,
