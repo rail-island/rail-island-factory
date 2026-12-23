@@ -15,7 +15,10 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { buildLoco, type LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
+import { csd475LodSpec, csd475Spec } from "./csd475.ts";
+import { csd477LodSpec, csd477Spec } from "./csd477.ts";
 import { csd498LodSpec, csd498Spec } from "./csd498.ts";
+import { csd556LodSpec, csd556Spec } from "./csd556.ts";
 
 /** The catalog fields of the steam locomotives and tenders. */
 export const STEAM_CATALOG: CatalogFields = {
@@ -138,7 +141,6 @@ function csd433Spec(livery: string): LocoSpec {
 }
 
 
-const WHITE: Record<string, { color: string; roughness: number }> = { lining: { color: "#e8e6df", roughness: 0.6 } };
 
 /** A design with a `unit` parameter: the locomotive (default) or its tender. */
 function withTender(loco: () => LocoSpec, tender: () => LocoSpec, params?: ParamValues): MeshBuilder {
@@ -207,65 +209,7 @@ export function csd456(): MeshBuilder {
   return buildLoco(csd456Spec());
 }
 
-// --- CSD 477.0 "Papousek" --------------------------------------------------------
-//
-// A 2'D2' tank locomotive, 1625 mm drivers, 880 mm carrying wheels (vlakosimdb
-// csd_477_0). Boiler x 1.3..10.5 about y 3.05 under the continuous top casing
-// 1.5..10.5 to 4.4 (`base`), smoke deflectors 0.3..2.8 (`air`), side tanks
-// 3.4..10.5 to 2.9 and bunker 12.7..16.0 (`tendr`), cab 10.5..13.1 to 4.5; the
-// drivers at the XML's ground notches 4.8, 6.7, 8.6, 10.5.
-
-function csd477Spec(): LocoSpec {
-  return {
-    title: "CSD 477.0",
-    palette: {
-      paint: { color: "#24589a", roughness: 0.5 },
-      casing: { color: "#3f7fc2", roughness: 0.45 },
-      smokebox: { color: "#22334f", roughness: 0.8 },
-      wheel: { color: "#b02a35", roughness: 0.55 },
-      frame: { color: "#b02a35", roughness: 0.6 },
-      ...WHITE,
-    },
-    heads: [0.05, 16.92],
-    beams: { y0: 0.72, y1: 1.3 },
-    boiler: { x0: 0.6, x1: 10.5, y: 3.05, r: 0.95, smokebox: 1.5, band: "lining", bands: [4.2, 6.6, 9.0], paint: "casing" } as LocoSpec["boiler"],
-    chimney: { x: 2.2, top: 4.52, r: 0.28 },
-    valves: { x: 9.6, top: 4.52 },
-    runningBoard: { profile: [[0.67, 1.0], [0.8, 1.0], [1.55, 2.6], [3.4, 2.6], [3.4, 1.72], [16.3, 1.72]], half: 1.44, valance: 0.06, valanceMat: "lining" },
-    frame: { x0: 0.7, x1: 16.25, top: 1.65 },
-    cab: {
-      x0: 10.5, x1: 13.1, half: [[1.5, 1.72], [1.5, 2.9], [1.3, 3.8], [0.9, 4.2], [0.4, 4.45]], roofY: 4.05,
-      windows: [{ x0: 10.7, x1: 11.2, y0: 2.95, y1: 3.55 }, { x0: 11.3, x1: 11.8, y0: 2.95, y1: 3.55 }, { x0: 12.1, x1: 12.6, y0: 2.95, y1: 3.55 }],
-      front: [{ z0: 0.7, z1: 1.2, y0: 3.3, y1: 3.75 }, { z0: -1.2, z1: -0.7, y0: 3.3, y1: 3.75 }],
-    },
-    prisms: [
-      { name: "top casing", x0: 1.45, x1: 10.5, half: [[0.5, 3.75], [0.5, 4.25], [0.35, 4.4]], mat: "casing" },
-      { name: "side tanks", x0: 3.4, x1: 10.5, half: [[1.5, 1.72], [1.5, 2.9], [1.0, 3.0]] },
-      { name: "bunker", x0: 13.1, x1: 16.0, half: [[1.5, 1.72], [1.5, 2.9]] },
-      { name: "bunker top", x0: 13.1, x1: 15.7, half: [[1.0, 2.9], [0.8, 4.4]] },
-    ],
-    deflectors: { outlines: [[[0.3, 2.9], [0.4, 2.7], [1.8, 2.8], [2.8, 3.0], [2.8, 3.8], [2.6, 4.0], [0.6, 4.0], [0.3, 3.7]]], z: 1.3 },
-    bogies: [{ x0: 0.25, x1: 3.05, y: 0.62 }],
-    gear: {
-      wheels: [
-        { x: 0.75, d: 0.88, spokes: 10 },
-        { x: 2.55, d: 0.88, spokes: 10 },
-        { x: 4.8, d: 1.625, spokes: 16 },
-        { x: 6.7, d: 1.625, spokes: 16 },
-        { x: 8.6, d: 1.625, spokes: 16 },
-        { x: 10.5, d: 1.625, spokes: 16 },
-        { x: 13.1, d: 0.88, spokes: 10, outsideBoxes: true },
-        { x: 14.9, d: 0.88, spokes: 10, outsideBoxes: true },
-      ],
-      engines: [{ coupled: [2, 3, 4, 5], main: 3, cylinder: { x0: 1.55, x1: 2.7, y: 1.12, r: 0.32 }, crank: 0.34, phase: -0.6, valveGear: true }],
-      cylinderZ: 1.16,
-      reference: 2,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.67, 1.3, 0.85], [0.67, 1.3, -0.85]], rear: [[16.3, 1.3, 0.85], [16.3, 1.3, -0.85]] },
-    number: { text: "477.013", side: [11.4, 2.0, 1.5], front: [0.53, 2.42] },
-  };
-}
+// --- CSD 477.0 "Papousek" (csd477.ts) -------------------------------------------
 
 export function csd477(): MeshBuilder {
   return buildLoco(csd477Spec());
@@ -273,83 +217,7 @@ export function csd477(): MeshBuilder {
 
 // --- CSD 475.1 "Slechticna" --------------------------------------------------------
 //
-// A 2'D1' locomotive with a four-axle bogie tender (vlakosimdb csd_475_179#l and
-// #t). The vlakosimdb body is shorter than the class (12.8 m against 15.25 m)
-// and paints coupled wheels about 1.45 m across at 1.55 m centres where the class
-// has 1750 mm: the model keeps the vlakosimdb layout and the 1.45 m wheels it
-// has room for. Boiler x 1.5..10.1 about y 2.6, Wagner deflectors 1.1..4.2,
-// chimney 2.4..3.4 and domes at 4.5..5.4, 5.7..6.5, 6.8..7.8, cab 10.1..12.8.
-
-function csd475Spec(): LocoSpec {
-  return {
-    title: "CSD 475.1",
-    palette: {
-      paint: { color: "#3a383d", roughness: 0.55 },
-      wheel: { color: "#a8323a", roughness: 0.6 },
-      frame: { color: "#a8323a", roughness: 0.65 },
-    },
-    heads: [0, 13.0],
-    beams: { y0: 0.7, y1: 1.3, length: [0.5, 0.3] },
-    boiler: { x0: 1.5, x1: 10.1, y: 2.6, r: 0.98, smokebox: 1.5, bands: [4.1, 6.65, 8.6] },
-    chimney: { x: 2.9, top: 3.95, r: 0.32 },
-    domes: [{ x: 4.95, top: 3.92, r: 0.42 }, { x: 6.1, top: 3.9, r: 0.38 }, { x: 7.3, top: 3.92, r: 0.42 }],
-    valves: { x: 9.4, top: 3.85 },
-    handrail: { x0: 2.2, x1: 10.0, y: 2.9 },
-    runningBoard: { profile: [[0.66, 1.0], [1.52, 1.62], [1.8, 1.9], [12.4, 1.9]], half: 1.45, valance: 0.1 },
-    frame: { x0: 0.6, x1: 12.4, top: 1.55 },
-    cab: {
-      x0: 10.1, x1: 12.8, half: [[1.5, 1.6], [1.5, 1.9], [1.4, 3.0], [1.2, 3.5], [0.4, 3.9]], roofY: 3.45,
-      windows: [{ x0: 10.3, x1: 10.8, y0: 2.6, y1: 3.2 }, { x0: 11.0, x1: 11.7, y0: 2.6, y1: 3.2 }],
-      front: [{ z0: 0.75, z1: 1.2, y0: 2.9, y1: 3.3 }, { z0: -1.2, z1: -0.75, y0: 2.9, y1: 3.3 }],
-    },
-    deflectors: {
-      outlines: [[[1.1, 1.3], [1.4, 3.1], [1.8, 3.6], [2.2, 3.6], [2.2, 2.3]], [[2.2, 2.3], [2.2, 3.6], [4.2, 3.6], [3.9, 2.3]]],
-      z: 1.38,
-    },
-    bogies: [{ x0: 0.8, x1: 3.4, y: 0.62 }],
-    gear: {
-      wheels: [
-        { x: 1.4, d: 0.88, spokes: 10 },
-        { x: 2.8, d: 0.88, spokes: 10 },
-        { x: 4.75, d: 1.45, spokes: 16 },
-        { x: 6.3, d: 1.45, spokes: 16 },
-        { x: 7.85, d: 1.45, spokes: 16 },
-        { x: 9.4, d: 1.45, spokes: 16 },
-        { x: 11.0, d: 1.05, spokes: 12, outsideBoxes: true },
-      ],
-      engines: [{ coupled: [2, 3, 4, 5], main: 3, cylinder: { x0: 2.0, x1: 2.95, y: 1.1, r: 0.32 }, crank: 0.34, phase: -0.6, valveGear: true }],
-      cylinderZ: 1.15,
-      reference: 2,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.56, 1.3, 0.85], [0.56, 1.3, -0.85]], rear: [[12.75, 1.3, 0.7], [12.75, 1.3, -0.7]] },
-    number: { text: "475.179", side: [11.3, 2.05, 1.5], front: [1.43, 2.25] },
-  };
-}
-
-// The 475.1 tender (csd_475_179#t): tank 0..6.5 to 2.7, coal bunker 0.5..4.2 to
-// 3.8, toolboxes ahead of it, bogies with wheels at 0.8, 2.2, 4.4 and 5.7.
-function csd475TenderSpec(): LocoSpec {
-  return {
-    title: "CSD 475.1 tender",
-    palette: csd475Spec().palette,
-    heads: [-0.3, 7.12],
-    beams: { y0: 0.75, y1: 1.3, length: [0.3, 0.62] },
-    frame: { x0: 0.0, x1: 6.5, top: 0.95 },
-    prisms: [
-      { name: "tank", x0: 0.0, x1: 6.5, half: [[1.5, 0.95], [1.5, 2.5], [1.3, 2.7]] },
-      { name: "coal bunker", x0: 0.5, x1: 4.2, half: [[1.3, 2.7], [1.2, 3.3], [1.0, 3.8]] },
-      { name: "toolboxes", x0: 0.08, x1: 0.5, half: [[0.9, 2.7], [0.9, 3.3]] },
-    ],
-    coal: { x0: 0.6, x1: 4.1, y: 3.75, half: 0.85, rise: 0.25 },
-    bogies: [{ x0: 0.3, x1: 2.7, y: 0.6 }, { x0: 3.9, x1: 6.2, y: 0.6 }],
-    gear: {
-      wheels: [0.8, 2.2, 4.4, 5.7].map((x) => ({ x, d: 0.95, spokes: 10 })),
-      engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel",
-    },
-    lamps: { front: [], rear: [[6.55, 1.3, 0.7], [6.55, 1.3, -0.7]] },
-  };
-}
+// Redrawn from photographs in its own module (csd475.ts, csd475Tender.ts).
 
 // --- CSD 498.1 "Albatros" ----------------------------------------------------------
 //
@@ -358,78 +226,7 @@ function csd475TenderSpec(): LocoSpec {
 
 // --- CSD 556.0 "Stokr" ---------------------------------------------------------------
 //
-// A 1'E freight locomotive, 1400 mm drivers, 900 mm leading wheels (vlakosimdb
-// csd_556_0, its five-axle tender csd_556_0#t). Measured from the XML: boiler
-// x 1.1..11.9 about y 3.0, running board at 2.15 (`line`), deflectors 0.3..2.7
-// (`gear`), cylinders 2.4..3.5 (`cylinder`), chimney 1.6..2.5, domes 4.1..5.3 and
-// 7.4..8.6 with the sand box 5.9..6.8 (`other`), cab 11.9..14.7 to 4.2; coupled
-// wheels at the ground notches 4.65, 6.35, 8.05, 9.75, 11.45.
-
-function csd556Spec(): LocoSpec {
-  return {
-    title: "CSD 556.0",
-    palette: {
-      paint: { color: "#24282a", roughness: 0.55 },
-      wheel: { color: "#8e2a1e", roughness: 0.6 },
-      frame: { color: "#8e2a1e", roughness: 0.65 },
-      ...WHITE,
-    },
-    heads: [0, 14.95],
-    beams: { y0: 0.78, y1: 1.25, length: [0.5, 0.3] },
-    boiler: { x0: 1.1, x1: 11.9, y: 3.0, r: 1.0, smokebox: 1.6, bands: [4.0, 6.9, 9.4, 11.0] },
-    chimney: { x: 2.05, top: 4.45, r: 0.3 },
-    domes: [{ x: 4.7, top: 4.25, r: 0.45, len: 1.2 }, { x: 6.35, top: 4.2, r: 0.4, len: 0.9 }, { x: 8.0, top: 4.25, r: 0.45, len: 1.2 }],
-    valves: { x: 11.3, top: 4.25 },
-    handrail: { x0: 2.0, x1: 11.8, y: 3.25 },
-    runningBoard: { profile: [[0.66, 1.15], [0.95, 1.15], [1.65, 2.18], [11.9, 2.18]], half: 1.42, valance: 0.08, valanceMat: "lining" },
-    frame: { x0: 0.7, x1: 14.6, top: 2.1 },
-    cab: {
-      x0: 11.9, x1: 14.7, half: [[1.5, 1.3], [1.5, 2.8], [1.3, 3.7], [1.2, 3.9], [0.8, 4.1], [0.3, 4.2]], roofY: 3.85,
-      windows: [{ x0: 12.1, x1: 12.75, y0: 3.0, y1: 3.6 }, { x0: 12.95, x1: 13.6, y0: 3.0, y1: 3.6 }],
-      front: [{ z0: 0.75, z1: 1.25, y0: 3.2, y1: 3.65 }, { z0: -1.25, z1: -0.75, y0: 3.2, y1: 3.65 }],
-    },
-    deflectors: { outlines: [[[0.3, 3.4], [0.3, 2.7], [0.5, 2.5], [1.1, 2.5], [2.6, 2.8], [2.7, 2.9], [2.7, 3.8], [0.7, 3.8]]], z: 1.35 },
-    gear: {
-      wheels: [
-        { x: 1.95, d: 0.9, spokes: 10, outsideBoxes: true },
-        { x: 4.65, d: 1.4, spokes: 15 },
-        { x: 6.35, d: 1.4, spokes: 15 },
-        { x: 8.05, d: 1.4, spokes: 15 },
-        { x: 9.75, d: 1.4, spokes: 15 },
-        { x: 11.45, d: 1.4, spokes: 15 },
-      ],
-      engines: [{ coupled: [1, 2, 3, 4, 5], main: 3, cylinder: { x0: 2.4, x1: 3.5, y: 1.1, r: 0.33 }, crank: 0.33, phase: -0.6, valveGear: true }],
-      cylinderZ: 1.12,
-      reference: 1,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.56, 1.25, 0.95], [0.56, 1.25, -0.95]], rear: [[14.6, 1.25, 0.8], [14.6, 1.25, -0.8]] },
-    number: { text: "556.0510", side: [12.75, 2.12, 1.5], front: [1.03, 2.45] },
-  };
-}
-
-// The 556.0 tender (csd_556_0#t): tank 0.1..7.6 to 3.05, coal bunker 0.1..5.4 to
-// 4.2, five axles at the BMP's 0.7, 2.15, 3.65, 5.1 and 6.55.
-function csd556TenderSpec(): LocoSpec {
-  return {
-    title: "CSD 556.0 tender",
-    palette: csd556Spec().palette,
-    heads: [-0.2, 8.22],
-    beams: { y0: 0.75, y1: 1.3, length: [0.3, 0.62] },
-    frame: { x0: 0.1, x1: 7.6, top: 0.95 },
-    prisms: [
-      { name: "tank", x0: 0.1, x1: 7.6, half: [[1.45, 0.95], [1.5, 2.2], [1.5, 3.05]] },
-      { name: "coal bunker", x0: 0.1, x1: 5.4, half: [[1.3, 3.05], [1.25, 3.6], [1.0, 4.0], [0.8, 4.2]] },
-      { name: "toolbox", x0: 6.1, x1: 7.3, half: [[1.0, 3.05], [1.0, 3.3]] },
-    ],
-    coal: { x0: 0.3, x1: 5.2, y: 4.12, half: 0.7, rise: 0.2 },
-    gear: {
-      wheels: [0.7, 2.15, 3.65, 5.1, 6.55].map((x) => ({ x, d: 0.9, spokes: 10, outsideBoxes: true })),
-      engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel",
-    },
-    lamps: { front: [], rear: [[7.65, 1.3, 0.7], [7.65, 1.3, -0.7]] },
-  };
-}
+// Redrawn from photographs in its own module (csd556.ts).
 
 // --- CSD 636 Mallet ---------------------------------------------------------------------
 //
@@ -696,13 +493,13 @@ function csdM112Spec(): LocoSpec {
 
 // named functions: a design's JS bundle imports its builder by name
 export function csd475(params?: ParamValues): MeshBuilder {
-  return withTender(csd475Spec, csd475TenderSpec, params);
+  return withTender(() => csd475Spec("locomotive"), () => csd475Spec("tender"), params);
 }
 export function csd498(params?: ParamValues): MeshBuilder {
   return withTender(() => csd498Spec("locomotive"), () => csd498Spec("tender"), params);
 }
 export function csd556(params?: ParamValues): MeshBuilder {
-  return withTender(csd556Spec, csd556TenderSpec, params);
+  return withTender(() => csd556Spec("locomotive"), () => csd556Spec("tender"), params);
 }
 export function csd636(params?: ParamValues): MeshBuilder {
   return withTender(csd636Spec, csd636TenderSpec, params);
@@ -723,16 +520,16 @@ export function csd456Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-456-0", params));
 }
 export function csd475Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-475-1", params));
+  return steamLocoLod(csd475LodSpec(resolveParams([UNIT_PARAM], params).unit!));
 }
-export function csd477Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-477-0", params));
+export function csd477Lod(): MeshBuilder {
+  return steamLocoLod(csd477LodSpec());
 }
 export function csd498Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(csd498LodSpec(resolveParams([UNIT_PARAM], params).unit!));
 }
 export function csd556Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-556-0", params));
+  return steamLocoLod(csd556LodSpec(resolveParams([UNIT_PARAM], params).unit!));
 }
 export function csd636Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-636", params));
@@ -851,10 +648,10 @@ export function steamSpec(id: string, params?: ParamValues): LocoSpec {
   switch (id) {
     case "proc-vehicle-csd-433-0": return csd433Spec(resolveParams(CSD433_PARAMS, params).livery!);
     case "proc-vehicle-csd-456-0": return csd456Spec();
-    case "proc-vehicle-csd-475-1": return unit([csd475Spec, csd475TenderSpec]);
+    case "proc-vehicle-csd-475-1": return csd475Spec(resolveParams([UNIT_PARAM], params).unit!);
     case "proc-vehicle-csd-477-0": return csd477Spec();
     case "proc-vehicle-csd-498-1": return csd498Spec(resolveParams([UNIT_PARAM], params).unit!);
-    case "proc-vehicle-csd-556-0": return unit([csd556Spec, csd556TenderSpec]);
+    case "proc-vehicle-csd-556-0": return csd556Spec(resolveParams([UNIT_PARAM], params).unit!);
     case "proc-vehicle-csd-636": return unit([csd636Spec, csd636TenderSpec]);
     case "proc-vehicle-csd-386": return unit([csd386Spec, csd386TenderSpec]);
     case "proc-vehicle-csd-m112": return csdM112Spec();

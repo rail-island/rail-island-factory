@@ -19,17 +19,17 @@ locomotive, as coupled behind it.
 |---|---|---|---|---|---|
 | `veh-csd-433-0` | `csd_433_0`, `csd_433_0#2` (`csd_433`: same texture, simpler XML) | `livery`: `black`, `redLining` | 1'D1' tank, 12.06 m | - | 10,700 / 10,900 |
 | `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.95 m | - | 11,200 |
-| `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 13.0 m | 4 axles on bogies, 7.4 m | 11,900 / 3,500 |
-| `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 16.9 m | - | 12,200 |
+| `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 15.72 m | 4 axles on two bogies, 9.08 m | 15,800 / 8,050 |
+| `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 17.49 m | - | 15,990 |
 | `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
-| `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.95 m | 5 axles, 8.4 m | 11,400 / 4,500 |
+| `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.67 m | 5 axles on two bogies, 9.0 m | 15,950 / 7,400 |
 | `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | 1'C C Mallet, 15.1 m | 4 axles on bogies, 8.1 m | 14,400 / 3,000 |
 | `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.0 m | streamlined, 4 axles, 8.6 m | 9,500 / 3,300 |
 | `veh-csd-m112` | `csd_m112` | - | two-axle steam railcar, 8.4 m | - | 4,400 |
 
 Running numbers (`number` in each spec, on both cab sides and the smokebox
-door): `433.049`, `456.008` (illustrative), `475.179`, `477.013`, `498.106`,
-`556.0510`, `636.001` and `386.001` (illustrative: the vlakosimdb titles name no
+door): `433.049`, `456.008` (illustrative), `475.179`, `477.043`, `498.106`,
+`556.0506`, `636.001` and `386.001` (illustrative: the vlakosimdb titles name no
 unit) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
 number with a dot and no check digit; the stroke font gained `.` and `M`.
 
@@ -102,15 +102,23 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
 
 ## Deliberate deviations
 
-- **475.1**: the vlakosimdb body is 12.8 m (the class 15.25 m) and its texture
-  paints coupled wheels about 1.45 m across at 1.55 m centres; 1.75 m wheels
-  would overlap, so the model keeps 1.45 m.
+- **475.1**: redrawn from photographs of 475.179, which overrule vlakosimdb (an engine 2.7 m
+  too short with 1.45 m drivers, a tender 1.7 m too short, box-shaped deflectors); its
+  landmark tolerances are widened with the reason beside each
+  ([recognisable-steam.md](recognisable-steam.md#csd-475-1)).
 - **386**: the casing top above the 4.7 m envelope (4.8 m in vlakosimdb) is
   lowered to 4.62 m.
 - **498.1**: redrawn from a dimensioned drawing and photographs, which overrule
   vlakosimdb (an engine 1.5 m too long, a 5.0 m chimney, box-shaped deflectors, a
   four-axle tender); its landmark tolerances are widened with the reason beside
   each ([recognisable-steam.md](recognisable-steam.md#csd-498-1)).
+- **477.0**: redrawn from photographs of 477.043, which overrule vlakosimdb (0.6 m too
+  short, upright deflectors); its landmark tolerances are widened with the reason beside
+  each ([recognisable-steam.md](recognisable-steam.md#csd-477-0)).
+- **556.0**: redrawn from photographs of 556.0506, which overrule vlakosimdb (an
+  engine 0.3 m too long, a short round chimney, a coal body ending at 5.4 m); its
+  landmark tolerances are widened in the same way
+  ([recognisable-steam.md](recognisable-steam.md#csd-556-0)).
 - **456.0, 636**: 1.32 m / 1.3 m coupled wheels and the strokes are read from
   the texture and the XML notches; no class article could be checked.
 - **Articulation**: the 636's leading axle and both its engines are turning units
@@ -140,10 +148,10 @@ chimney feet buried in the boiler, and the deviations above.
 |---|---:|---:|
 | 433.0 / 433.0#2 | 9 / 9 | 0.672 / 0.672 |
 | 456.0 | 8 | 0.484 |
-| 475.179 L / T | 7 / 3 | 0.604 / 0.329 |
-| 477.0 | 8 | 0.228 |
+| 475.179 L / T | 7 / 3 | 5.657 / 4.130 |
+| 477.0 | 8 | 1.985 |
 | 498.1 / T | 7 / 3 | 2.647 / 3.894 |
-| 556.0 / T | 7 / 3 | 0.255 / 0.255 |
+| 556.0 / T | 7 / 3 | 1.518 / 3.819 |
 | 636 / tender | 6 / 3 | 0.427 / 0.436 |
 | 386 / tender | 4 / 2 | 0.984 / 0.000 |
 | M112 | 6 | 0.840 |

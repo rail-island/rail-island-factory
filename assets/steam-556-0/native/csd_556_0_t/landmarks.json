@@ -14,8 +14,8 @@
    "nodes": [
     "body/tank"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML base"
+   "tolerancePixels": 5,
+   "uncertainty": "XML base; vlakosimdb's tank is 0.4 m shorter and 0.2 m lower; the photographs of 556.0506 win (SOURCES.md)"
   },
   {
    "id": "bunker",
@@ -30,8 +30,8 @@
    "nodes": [
     "body/coal-bunker"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML base"
+   "tolerancePixels": 25,
+   "uncertainty": "XML base; vlakosimdb stops the coal body at 5.4 m; the photographs slope it down to the tender's rear; the photographs of 556.0506 win (SOURCES.md)"
   },
   {
    "id": "wheel-1",

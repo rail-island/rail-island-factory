@@ -14,8 +14,8 @@
    "nodes": [
     "wheelset-1/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 4,
+   "uncertainty": "vlakosimdb sets the axle 2.75 m before the first driver, the photographs 2.60 m; the photographs of 556.0506 win (SOURCES.md)"
   },
   {
    "id": "driver-1",
@@ -30,8 +30,8 @@
    "nodes": [
     "wheelset-2/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML ground notch"
+   "tolerancePixels": 4,
+   "uncertainty": "XML ground notch; vlakosimdb's drivers stand at 1.70 m, the photographs' at 1.65 m; the photographs of 556.0506 win (SOURCES.md)"
   },
   {
    "id": "driver-5",
@@ -62,8 +62,8 @@
    "nodes": [
     "body/chimney"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML other"
+   "tolerancePixels": 7,
+   "uncertainty": "vlakosimdb paints a short round chimney 0.7 m long; the double chimney is 1.05 m long and further back; the photographs of 556.0506 win (SOURCES.md)"
   },
   {
    "id": "cab",
@@ -78,8 +78,8 @@
    "nodes": [
     "body/cab"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "roof overhang not painted"
+   "tolerancePixels": 5,
+   "uncertainty": "vlakosimdb runs the cab sheets down to 1.3 m; the photographs end them at 1.76 m; the photographs of 556.0506 win (SOURCES.md)"
   },
   {
    "id": "deflectors",
@@ -94,8 +94,8 @@
    "nodes": [
     "body/smoke-deflectors"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML gear"
+   "tolerancePixels": 4,
+   "uncertainty": "XML gear; vlakosimdb hangs them 0.3 m further forward; the photographs of 556.0506 win (SOURCES.md)"
   },
   {
    "id": "barrel",
@@ -108,10 +108,10 @@
     40
    ],
    "nodes": [
-    "body/boiler/barrel"
+    "body/boiler"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML base"
+   "tolerancePixels": 14,
+   "uncertainty": "XML base; vlakosimdb counts the smokebox's front half out from 2.7 m, the model's scope starts behind the smokebox; the photographs of 556.0506 win (SOURCES.md)"
   }
  ]
 }

@@ -34,11 +34,52 @@ between the bogies, one hose bundle a side, no jumper sockets, no small letterin
 
 ## sbb-re620
 
-Not redrawn yet.
+`generator/sbbRe620.ts` on the cab end and side fittings of `generator/sbbBoFace.ts`, `test/face-sbb-re620.test.ts`, `assets/sbb-re620/`.
+Green is 11646 "Bussigny" (round lamps, dark corner frames); red is 11611 "Rueti ZH" (wide rectangular lamps, a painted rim round the
+top one, chrome corner frames). Both are series units, not the two prototypes with a divided body.
+
+- **Face**: the Re 4/4 II's to the centimetre (the photographs fit with 1 to 1.6 px), with the slanting handrail and the tread on both
+  units. Its own mark is below: buffers with **wide rectangular plates** (0.64 by 0.36 m).
+- **Side**: **four windows** 1.39 m wide in two pairs, lower than the Re 4/4 II's (y 2.35 - 3.08); between the inner two the
+  **town's arms with its name in an arc**, under them the number and the class plate; SBB and CFF in letters 0.80 m apart.
+  Behind the cab window the cooling unit's plain cover with its yellow label; at each corner a folded mirror and two rungs.
+- **Sill**: deep under the cabs, cut up 0.12 m between them (sloping from 6.5 to 7.1 m off the middle); round covers of the jacking
+  points across the white line, a hanging link over each gap between two bogies, an air tank below it.
+- **Roof**: **five ribbed grilles** a side with narrow roof strips between; along the middle five hoods of different lengths (the two
+  long ones with dark fans on top), tall switch insulators in the gap before the front hood, a line on posts along each side;
+  two single-arm pantographs with their knees toward the cabs; a ventilator pot and a pipe over each cab.
+- **Running gear**: **three equal two-axle bogies**, pivots 5.70 m apart, 2.90 m wheelbase. The body rests by a bracket on each
+  bogie's middle coil, in an open frame with a damper beside it; the middle bogie's bracket is wider. Its side play hardly shows.
+
+The lower lamps shine white or red through one lens, so the lens has a pale core with the `tail` role ([lamps.md](lamps.md)); so has the
+green Re 4/4 II.
+
+Simplified or guessed: the far side of the roof and body is drawn like the photographed one (all side views but one show the same
+side); the main switch is two pairs of insulators; the cock of Bussigny and the R of Rueti are plain shapes; the raised pantograph is
+the rear one by the catalog's rule (the photographs show either); no small lettering, cables or sand pipes.
 
 ## sbb-ae66
 
-Not redrawn yet.
+`generator/sbbAe66.ts`, `test/face-sbb-ae66.test.ts`, `assets/sbb-ae66/`. Lettering and window helpers come from
+`generator/sbbBoFace.ts`, the face does not. `green` is the cantonal engine 11411 "Zug", `red` is 11470 (Brugg) of the plain series.
+
+- **Face**: its own, wide and round: a soft vee (0.27 m per metre) with 0.33 m corners under a low domed roof, two windscreens and
+  a **slim curved pane in each corner** (0.22 m wide) under a small brow; lamps in round drums, the third high between the
+  windscreens with a white signal lamp and the number plate below it. A riveted hatch at the viewer's right, a slanting handrail at
+  the left, a belt rail in three lengths, a thin tread at the foot with the shunter's board at the left.
+- **Chrome** (green only): a winged shield, the **band** round the face and along both sides, and **two shorter wings** under it on
+  the face. The red unit has the bare shield with a metal rim, wipers from below instead of above, a white line over a grey-brown sill.
+- **Side**: louvre and window in turn, **four of each, mirrored about the arms** (Zug: a blue bar on silver, the name in an arc
+  above); the red unit's arms are off and only their holes are left. SBB and FFS, the number and the plates in the middle, the door
+  with two tall handrails and steps at the right end.
+- **Running gear**: two **three-axle bogies**, pivots 8.70 m apart, 2 x 2.15 m wheelbase, spoked wheels 1.26 m; round bolted cases on
+  the outer axles, in the middle a long leaf spring in a cast box with three holes. The deep apron folds back below the corners and
+  is cut up in an arc for the first axle.
+- **Roof**: two double-armed lozenge pantographs on ribbed insulators lying across the roof, two arched resistor hoods over open
+  grids, the main switch between them, a copper line on posts, a raised kerb along each edge.
+
+The lower lamps use the pale `lampTail` lens of the Re 6/6. Simplified or guessed: the brake resistors' and switch's small parts, the
+brake gear between the wheels, the far roof side; the apron follows the photographs where the type sketch shows its foot 0.2 m further forward.
 
 ## sbb-ce68
 
@@ -70,11 +111,50 @@ Not redrawn yet.
 
 ## rhb-ge443
 
-Not redrawn yet.
+`generator/rhbGe443.ts`; photographs, the maker's cut-out sheet and figures: [SOURCES.md](../../assets/rhb-ge443/SOURCES.md). Drawn as 647 "Gruesch" in 2020-21, plain red.
+
+- **Front**: a folded wedge. A flat upright lower face 1.7 m wide with corners swept back to the side, whose upper edge
+  climbs to the fold along the body; a sloping apron; one raked plane for windscreen and brow. The one-piece windscreen
+  wraps round the soft corner folds in a black rubber. On the brow the lamp panel (left of it a white pane) and 647 at the right.
+- **On the face**: two twin-armed wipers, the red rail under the screen, two red jumper sockets, the jumper cable hanging in a
+  loop at the left, the arms of Graubuenden (black and white, blue and gold quarters, the ibex), two pairs of air hoses.
+- **Below**: dark lamp boxes at the corners, the white lamp outside the red one, a step under each; one centre buffer with a
+  jaw at the right, the screw coupling beside it, no side buffers; a plough low in the middle with higher swept wings.
+- **Side**: a cab door at the reader's left only, with a tall tapered window, long handrails and steps let into the skirt; the
+  right cab window has a top light. RhB arrow emblem, "Raetische Bahn" (with its umlaut) 0.56 m high, "Ferrovia retica" and
+  "Viafier retica"; arms and name of Gruesch by the door; "Ge 4/4 647" on the dark skirt. The other side is the same turned by 180 degrees.
+- **Roof**: silver, a sunk flat middle between two slopes, eight brown mesh grilles a slope, sloped ends over the cabs; two
+  single-arm pantographs with their knees inwards (the rear one raised), the busbar and the breaker between.
+- **Running gear**: Bo'Bo', pivots at 4.53 m, wheelbase 2.40 m, wheels 1.07 m; the battery box is on the right side only.
+- **Measured** by solving the cameras of six photographs over the sheet's panels (about 2 px): half width 1.40 m at the fold,
+  1.32 m at the eave, side ends 7.18 m, front 7.74 m, eave 3.08 m, roof ridge 3.64 m, 16.0 m over couplers.
+- **Gauge**: real body width on the game's standard-gauge wheelsets, like the other metre-gauge stock.
+- **Differs or guessed**: the bogie frames (mostly hidden in every photograph), the roof apparatus's exact places (about 0.2 m),
+  the coupling's depth and hoses are simplified; the raised collector is at the game's wire height, higher than the RhB's.
 
 ## rhb-ge66
 
-Not redrawn yet.
+`generator/chGe66.ts`; photographs and figures: [SOURCES.md](../../assets/rhb-ge66/SOURCES.md) (402, 407, 411, 412, 414, 415).
+
+- **Front**: a hood 1.85 m wide with one hinged door and the number on it, a headlight on its brow, the pipe round its
+  shoulders; two round lamps with lifting loops on the walkway; one centre buffer between two screw couplings, a deep
+  curved snow plough. Over the hood the cab's end wall: two windows, a small red lamp between, a 1.3 m flat-arched visor.
+- **Side**: the machine room (4 m) stands proud of the cabs, with light sloped upper panels, two frosted windows, six
+  meshed grilles in two columns, the Rh.B. and number plates. The cab ends taper from 2.6 to 1.95 m: the left one has
+  its door on the taper, the right one a window there and the door behind it. Yellow handrails, ladders below the doors.
+- **Hoods**: a round motor cover over each jackshaft; louvres on the hood's left side, two meshed grilles and a two-leaf
+  hatch on its right. Either side of the engine is the other turned by 180 degrees.
+- **Running gear**: C'C', no carrying axles; outside frames and cranks, the jackshaft in a round gear case between the
+  first two axles, the slanted rod to the innermost axle, coupling rods ("running", [animation.md](animation.md)). Hood,
+  walkway, plough and buffer belong to the engine unit and turn with it on curves, as on the real engine.
+- **Roof**: two diamond pantographs at the ends (the rear one raised), the busbar on ribbed insulators between.
+- **Measured** by solving the cameras of five photographs together over the works sheet's axles: axles at 5.175, 3.18 and
+  1.90 m from the middle, wheels 1.07 m, jackshaft 4.16 m, end walls 3.34 m, hood fronts 5.98 m, over buffers 13.3 m.
+- **Gauge**: real body width on the game's standard-gauge wheelsets, like the other metre-gauge stock.
+- **Liveries**: `brown` 414 as in 2008. `green` 415 is **not documented**: every photograph found, 415's included, shows
+  brown (412 is said to have been blue from 2005/06 to 2008); it stays because saved maps store it.
+- **Differs or guessed**: the roof's slope and visor plan (about 0.05 m), the brake rigging, hoses and small lettering are
+  simplified or left out; the earlier single grilles (411) are not drawn.
 
 ## br-class-37
 
@@ -103,7 +183,15 @@ with the nose of its time (`NoseForm`):
 
 ## br-class-47
 
-Not redrawn yet.
+Own module (`brClass47.ts`, body `brClass47Body.ts`, gear `brClass47Under.ts`), test `test/face-br-class-47.test.ts`; liveries follow D1705 (two-tone green, headcode 2B32), 47 401 (BR blue) and 47 828 (InterCity Swallow).
+
+- **Front**: a flat lower face (|x| 9.30, waist 2.45) standing ahead of a rounded ledge; over it two big screens (|z| 0.07 - 1.045, y 2.575 - 3.185) in a shallow vee, leaning back 0.31 m a metre under a projecting gutter at 3.24. The cab roof is a dome; the louvred air intake rides on its brow (mouth at |x| 8.60, 1.1 m wide, up to 3.785) and runs back into it.
+- D1705 has the four-character headcode box (1.25 by 0.49 m) between the red lamps, its yellow panel ending at 1.67 over a dark green foot. 47 401 and 47 828 have the box plated over: two marker lights in a raised frame, the headlight under it on the driver's side, yellow down to the foot and round the corner; 47 828 adds the orange socket and warning signs.
+- The cowl narrows round a recessed buffer beam and sweeps up to the sill at |x| 7.84: body green with a red beam, black with a red beam, all black by livery.
+- **Sides** mirror each other: the cab stands in 0.1 m from the body over the waist; door 7.30 - 7.79 between long handrails, window 8.05 - 8.91 with a raked front edge, one porthole behind each cab, a tall door at 0.11 - 0.72 and three small vents beside it. No grille is in the wall.
+- **Roof**: in its shoulder (y 3.20 - 3.62) one grille alone at the +X end, three together, then the radiator's two shutters (to 3.74) at the -X end, straps between them; two round fans over the shutters, the lifted engine hatch with the exhaust in the middle.
+- **Under**: Co bogies (axles 2.21 m apart) with a plate frame arched over the boxes, coils on boat-shaped equalisers, the step box under the cab door; the white brake pipes are on one side of each bogie only (-Z at +X, +Z at -X). Two battery boxes with louvred lids between the bogies.
+- **Differs or guessed**: the exhaust's place in the hatch and the fans' to 0.2 m; the emblem, crests, plates and data panels are simplified; the blue is the one shared with the Class 37, lighter than 47 401 photographs; D1705's oval works plate is drawn on both sides, one is photographed; seat and cab interiors are not drawn.
 
 ## br-class-55
 
