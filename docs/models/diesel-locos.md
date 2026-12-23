@@ -1,7 +1,7 @@
 # Czech mainline diesel locomotives
 
 **Covers** - the six diesel designs transferred from vlakosimdb: the T 478 "Brejlovec" `veh-cd-750` (CD 750 / 753 / 754) and "Bardotka" `veh-cd-749` (CD 749), two bodies drawn by one builder, the M62 `veh-cd-781`, the T 679.0 `veh-csd-t679-0`, the T 499.0 `veh-csd-t499` and the hood unit `veh-cd-771`; the shared diesel toolkit (the carbody lofted in plan, panels on its ends and sides, Bo'Bo' and Co'Co' bogies), liveries, the native comparison, deviations and tests.
-**Code** - `generator/dieselLocos.ts` (`DIESEL_LOCOS`), `generator/dieselParts.ts`, `generator/cd750.ts`, `generator/t478Brejlovec.ts`, `generator/cdCargo7537.ts`, `generator/cd749.ts`, `generator/cd781.ts`, `generator/csdT679.ts`, `generator/csdT679Body.ts`, `generator/csdT679Under.ts`, `generator/csdT499.ts`, `generator/cd771.ts`, `generator/cd771Body.ts`, `generator/cd771Under.ts`, `generator/dieselComparison.ts`, `generator/dieselReport.ts`, `test/dieselLocos.test.ts`, `test/face-cd771.test.ts`, `test/face-csdT679.test.ts`, `assets/cd-750/`, `assets/cd-781/`, `assets/csd-t679/`, `assets/csd-t499/`, `assets/cd-771/`
+**Code** - `generator/dieselLocos.ts` (`DIESEL_LOCOS`), `generator/dieselParts.ts`, `generator/cd750.ts`, `generator/t478Brejlovec.ts`, `generator/cdCargo7537.ts`, `generator/cd749.ts`, `generator/cd781.ts`, `generator/cd781Body.ts`, `generator/cd781Under.ts`, `generator/csdT679.ts`, `generator/csdT679Body.ts`, `generator/csdT679Under.ts`, `generator/csdT499.ts`, `generator/cd771.ts`, `generator/cd771Body.ts`, `generator/cd771Under.ts`, `generator/dieselComparison.ts`, `generator/dieselReport.ts`, `test/dieselLocos.test.ts`, `test/face-cd771.test.ts`, `test/face-csdT679.test.ts`, `test/face-cd781.test.ts`, `assets/cd-750/`, `assets/cd-781/`, `assets/csd-t679/`, `assets/csd-t499/`, `assets/cd-771/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [loco-liveries.md](loco-liveries.md), [cd-230.md](cd-230.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `veh-cd-750` | CD 750 / 753 / 754 Brejlovec | `cd750` (default, `cd_750`), `cd750No308` (`cd_750_308`), `cd753` (`cd_753`), `cd754` (`cd_754`), `cd754No013` (`cd_754_013`), `cd754Blue` (photograph), `cdCargo7537` (the CD Cargo 753.7 rebuild, photographs; 16.66 m, 11,630 triangles) | 16.54 m | 10,500 .. 11,000 |
 | `veh-cd-749` | CD 749 Bardotka | `cd749` (default, `cd_749`), `cd749No264` and `cd749No121` (from photographs, on the `cd_749` body) | 16.50 m | 10,400 .. 10,600 |
-| `veh-cd-781` | CD 781 Sergej | `cd781` (default, `cd_781`), `cd781No462` (`cd_781_462`) | 17.55 m | 12,500 .. 12,700 |
+| `veh-cd-781` | CD 781 Sergej | `cd781` (default, `cd_781`), `cd781No462` (`cd_781_462`) | 17.55 m | 15,800 .. 16,000 |
 | `veh-csd-t679-0` | CSD T 679.0 Pomeranc | fixed (`csd_t_679`) | 18.00 m | 15,650 |
 | `veh-csd-t499` | CSD T 499.0 / CD 759 Kyklop | fixed (`csd_t499`) | 17.84 m | 9,700 |
 | `veh-cd-771` | CD 770 / 771 Cmelak | `cd771No235` (default, `cd_771.235`), `cd771` (`cd 771`), `cd771No421` (`cd_771.421`) | 17.25 m | 15,150 .. 15,730 |
@@ -159,6 +159,13 @@ round cab roof flared at both ends over the corner windows), the frame, bogies,
 tank and rails in `cd771Under.ts`. Each livery carries the number, sign and
 weathering of a photographed unit; `test/face-cd771.test.ts` holds these features.
 
+The CD 781 has geometry of its own too, measured on photographs of 781 529 and T 679.1600:
+`cd781Body.ts` (panes between wide red pillars under the arched roof, the hooded headlight,
+the belt pointed on the cab sides, seven windows and the tall grille, the shutter in three
+panels under two roof grilles, two sides that differ) and `cd781Under.ts` (skirt and plough,
+frames with an arched equaliser over each axle box, coils, reservoirs, tank);
+`test/face-cd781.test.ts` holds these features.
+
 ## Liveries
 
 Bands were read row by row from each model's `x_both` and `z_both` BMPs (a row r
@@ -183,7 +190,7 @@ model as `native/baseline.json`. Mean absolute error, baseline to final:
 | design | boxes | baseline MAE (pp) | final MAE (pp) |
 |---|---:|---:|---:|
 | `veh-cd-750` | 60 | 0.697 | 0.53 |
-| `veh-cd-781` | 35 | 1.408 | 0.86 |
+| `veh-cd-781` | 35 | 1.408 | 0.76 |
 | `veh-csd-t679-0` | 27 | 0.746 | 0.27 |
 | `veh-csd-t499` | 29 | 0.815 | 0.78 |
 | `veh-cd-771` | 14 | 1.524 | 0.74 |
@@ -195,7 +202,8 @@ The remaining larger rows are the deliberate departures below.
 - Published dimensions over the drawn ones: length over buffers, pivots,
   wheelbase and wheels; the standard 1.75 m buffer spacing and 1.0 .. 1.03 m
   buffer height.
-- The 781's tank hangs under its frame; its roof headlight is an oval on the slope.
+- The 781 follows photographs where they contradict its drawing (a yellow line, not a wide band;
+  larger windows, pillars, tank): those landmarks carry a `photoBox`.
 - The T 679.0 (`csdT679Body.ts`, `csdT679Under.ts`, `test/face-csdT679.test.ts`) is
   drawn from photographs of T 679.019: a bowed nose under two windscreens and two
   quarter panes round the corners, the cream cab with its whisker, the brown band
@@ -205,7 +213,7 @@ The remaining larger rows are the deliberate departures below.
   image; the model mirrors the left cab.
 - The CD 771 follows photographs where they contradict the drawing: those
   landmarks carry a `photoBox`, and each livery's paint is a photographed unit's.
-- Not modelled: printed data panels, the side ribs of the 749 and 781, emblems
+- Not modelled: printed data panels, the side ribs of the 749, emblems
   the BMPs do not show.
 - `cd754Blue` is painted on the Brejlovec body as built: the photographed,
   modernised 754 045 has oval machine-room windows, which the model does not
