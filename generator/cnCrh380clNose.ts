@@ -213,9 +213,9 @@ export function drawFloor(m: MeshBuilder, X: At, at: (v: number, t: number) => V
 // ---------------------------------------------------------------------------
 // lines and characters on the skin
 
-type Place = (q: Pt, s: number, lift: number) => Vec3;
+export type Place = (q: Pt, s: number, lift: number) => Vec3;
 /** A chart's place on side s, lifted off the surface. */
-function placed(X: At, at: (u: number, d: number) => Vec3): Place {
+export function placed(X: At, at: (u: number, d: number) => Vec3): Place {
   return (q, s, lift) => {
     const h = 0.01, p = at(q[0], q[1]), a = sub(at(q[0] + h, q[1]), at(q[0] - h, q[1])), b = sub(at(q[0], q[1] + h), at(q[0], Math.max(0, q[1] - h)));
     let n = cross(a, b);
@@ -225,7 +225,7 @@ function placed(X: At, at: (u: number, d: number) => Vec3): Place {
   };
 }
 /** A line of chart points drawn w wide on both sides. */
-function rule(m: MeshBuilder, put: Place, mat: string, pts: readonly Pt[], w: number, lift = 0.004, sides: readonly number[] = [1, -1]): void {
+export function rule(m: MeshBuilder, put: Place, mat: string, pts: readonly Pt[], w: number, lift = 0.004, sides: readonly number[] = [1, -1]): void {
   for (const s of sides) {
     const c = pts.map((p) => put(p, s, lift)), up = pts.map((p, i): Vec3 => sub(put(p, s, lift + 0.05), c[i]!));
     const edge = c.map((p, i): [Vec3, Vec3] => {

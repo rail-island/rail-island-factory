@@ -1,4 +1,4 @@
-// The Fuxing CR400BF's nose (generator/cnCr400bf.ts, docs/models/china-units.md "The CR400BF's body"):
+// The Fuxing CR400BF's nose (generator/cnCr400bfHull.ts, docs/models/china-units.md "The CR400BF's body"):
 // one smooth, continuous head from the skirt to the canopy, the coupler hatch only a seam outline flush
 // in it. A regression test: the hatch was once a fat half-ellipsoid bulb standing 1.25 m out at the tip
 // with the face 0.55 m behind it - a lump the real train does not have.
@@ -33,14 +33,15 @@ function frontAt(tris: ReadonlyArray<readonly [V, V, V]>, h: number, zMax: numbe
 describe("the CR400BF's nose", () => {
   const all = readTriangles(designGlb("proc-vehicle-cr-cr400bf", { unit: "endCar" }));
   const tipX = triBounds(all).max[0];
-  const tris = all.map((t) => t.p as readonly [V, V, V]);
+  // the wiper stands off the glass on the centre line: it is no part of the profile
+  const tris = all.filter((t) => t.material !== "wiperArm").map((t) => t.p as readonly [V, V, V]);
   // the centre line's profile: d behind the tip by height, 0.55 - 2.5 m over the rail
   const H = Array.from({ length: 40 }, (_, i) => 0.55 + i * 0.05);
   const D = H.map((h) => tipX - frontAt(tris, h, 0.3));
   const tipRow = D.indexOf(Math.min(...D));
 
-  it("has its tip low on the face, at the hatch (about 1 m up)", () => {
-    expect(H[tipRow]!).toBeGreaterThan(0.75);
+  it("has its tip low on the face, at the hatch (0.76 m up on the photographs)", () => {
+    expect(H[tipRow]!).toBeGreaterThan(0.7);
     expect(H[tipRow]!).toBeLessThan(1.3);
     expect(D[tipRow]!).toBeLessThan(0.05);
   });

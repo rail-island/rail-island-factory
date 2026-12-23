@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -38,40 +38,14 @@ both ways) and the three-quarter photographs in `assets/cr-cr400af/` (SOURCES.md
 
 ## The CR400BF's body
 
-`generator/cnCr400bf.ts`, measured from the photographs in `assets/cr-cr400bf/` (SOURCES.md) and the
-published figures; heights over the rail, d behind the nose's tip.
-
-- **Lengths.** End car 27.35 m and intermediate car 25.7 m over the couplers (27.09 m and 25.65 m
-  published), eight cars 208.9 m (209.06 m). 17.5 m bogie centres, 920 mm wheels; the leading bogie
-  7.05 m behind the tip, the others 3.85 m in from the body ends. Body 0.5 - 4.05 m, 3.24 m wide in the
-  gauge (3.36 m real); white skirts down to 0.5 m, no underfloor box below them.
-- **The nose** is a cab face joined to the body 9.4 m behind the tip: one smooth, continuous "phoenix"
-  head from the skirt to the canopy, measured on the B-5155 side view (22.4 px/m along the car). Its
-  centre line is a single convex curve with the tip 1.0 m up at the coupler hatch: 0.3 m back at the
-  skirt (0.5 m), 0.18 m at the hatch's top (1.45 m), 0.49 m at the canopy's chin (1.75 m), 1.1 m at
-  2.2 m, 1.75 m at 2.6 m, 4.55 m at 3.6 m, the crown 9.4 m back. Its plan is round at every height,
-  blunt at the hatch (elliptic corners 1.5 - 1.6 m deep below 1.0 m, the G-5167 from above) and longer
-  above (2.5 m at 1.8 m). The coupler hatch is no separate part: only its seam, a thin dark outline
-  flush in the surface (a rounded box 1.8 m wide from 0.56 to 1.57 m, its top arched) with the leaves'
-  joint down its middle. The distant model's end has the same profile and plan on fewer rows.
-  `test/cnCr400bfNose.test.ts` holds the centre line to one convex curve (an earlier model drew the
-  hatch as a bulb standing 1.25 m out of a face 0.55 m behind the tip, a lump the train does not have).
-- **The canopy.** Black from a rounded point on the chin (1.7 m) widening as a shield to the lamps
-  (1.0 m half width at 2.1 m, 1.44 m at 2.6 m), then running back on the sides over the cab window to
-  the crown 9.0 m behind the tip; outlined by a narrow border in the livery's colour (0.11 m wider head-on, 0.1 m on the sides), the face below it white. The windscreen glass
-  from 2.12 m (centre) to 3.6 m; a lamp strip and a round lamp at each lower corner of it, a red tail lamp
-  above, the China Railway emblem on the chin, one wiper, a roof lamp.
-- **The side's paint.** A charcoal window band 2.02 - 2.92 m; under it the upper line 1.875 - 1.95 m and
-  the lower line 1.675 - 1.75 m (gold, or red in the `red` livery). The upper line sweeps up from a point
-  2.6 m behind the tip to the band's top at 7.6 m as the "wing", which holds the teardrop cab window
-  (4.75 - 6.9 m, its point low at the front); the band starts behind the wing; the lower line runs on to a
-  point 2.85 m behind the tip.
-- **Windows and doors.** End car: windows 7.82 - 8.98 and 9.51 - 10.71 m (business), the door 11.93 -
-  12.88 m, four windows 1.24 m wide at a 1.95 m pitch from 15.58 m, a blank rear end. Intermediate car:
-  eleven windows 1.25 m wide at 1.956 m from 1.84 m, one door at its rear end (each car has one door a
-  side, paired at alternate joints). Plug doors 0.95 m, 1.28 - 3.2 m, a tall rounded window 0.42 m wide.
-- **Pantographs.** Single arm on the third and the third-from-last car (cars 3 and 6), as the kit's
-  default; the real sets raise one of them in single-set service, the kit raises both.
+Measured on the photographs in `assets/cr-cr400bf/` with a camera fitted to each; the figures stand in the modules.
+The base type only: the A, B, G and Z sub-types' own details are left out. Cars 27.35 and 25.7 m, bogies 17.5 m apart.
+`cnCr400bfHull.ts` is the nose's surface, 10.6 m long: an upright coupler hatch, one convex curve, skirts 0.3 m over the rail.
+`cnCr400bfNose.ts` lays the paint on it: the canopy and its border, the lamps, the wing, the drop-shaped cab window, the seams.
+`cnCr400bfCar.ts` holds the skirts with their bogie openings, the door windows, the lettering and the roof; every car stands
+with its air-conditioning grille toward the nearer end of the train, and in 7 and 8 cars the middle one is the dining car.
+Cars 3 and 6 carry the pantographs, the leading one raised; a short train has one. The `red` livery is illustrative
+(no photograph shows it). `test/face-cr-cr400bf.test.ts` guards these features, `test/cnCr400bfNose.test.ts` the profile.
 
 ## The CRH380A's body
 
