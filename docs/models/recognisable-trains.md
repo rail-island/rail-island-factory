@@ -266,6 +266,19 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 - **Differs**: the plain tender's rear is partly guessed (no photograph); rivets and access doors are left out; the crest
   is simplified; heights known to about 0.05 m.
 
+## nyc-hudson
+
+`generator/nycHudson.ts`; photographs of the ten Dreyfuss engines of 1938, 5453 among them.
+
+- **Nose**: a half ball 2.08 m across on the boiler's axis (3.05 m), the headlight on a drum before it; a fin 0.4 - 0.6 m
+  deep over it from the headlight to the top, a short one below; behind the ball the fin widens into a wedge with a dark
+  grille of seven slots each side and runs on as the low casing along the round boiler.
+- **Shroud**: 2 m wide, leaning back, the oval herald and three slots a side; at 0.92 - 1.17 m two ears flare to the full
+  width over the lead wheels, and open ladders climb from them to the running board (2.6 m).
+- **Side**: two polished covers stacked before each cylinder block, the valve gear's arched frame and hangers in the open;
+  a skirt from behind the second driver, arched down behind the third; the collar and the slanted front window ahead of the cab.
+- **Differs**: cab and collar shorter than the photographs (the length is fixed), simplified pipes and pumps, an assumed tender rear.
+
 ## lner-a3
 
 `generator/lnerA3.ts`, held by `test/face-lner-a3.test.ts`. 60103 side-on gives 84 px/m by its axles (1.29, 3.195, 4.871,

@@ -1,7 +1,7 @@
 # North American steam locomotives
 
 **Covers** - the four North American steam designs (`proc-vehicle-up-big-boy`, `proc-vehicle-prr-k4s`, `proc-vehicle-nyc-hudson`, `proc-vehicle-american-440`): their specs on the steam kit, the US pilots and couplers, liveries, deviations and tests.
-**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/american-440/`
+**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/nycHudson.ts`, `generator/usK4s.ts`, `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-prr-k4s.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/american-440/`
 **See also** - [steam-locomotives.md](steam-locomotives.md), [loading-gauge.md](loading-gauge.md), [us-diesels.md](us-diesels.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -9,8 +9,8 @@
 | id | title | arrangement | drivers | parameters | triangles (loco / tender) |
 |---|---|---|---|---|---|
 | `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 4,500 |
-| `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 12,400 / 3,900 |
-| `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 11,600 / 3,800 |
+| `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
+| `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
 | `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
 
 Each is a `LocoSpec` drawn by `buildLoco` (steamLoco.ts) in source x from the front coupler
@@ -40,13 +40,12 @@ box), the bell, the railroad's name on the tender sides.
 
 - **Big Boy** - black, 4014's graphite smokebox and stack casing, the running board's silver edge, "UNION PACIFIC"
   widely spaced on the tender; 4014 on the cab sides and the number box, X4014 on the number boards.
-- **K4s** - 1361 as preserved: Brunswick green, the smokebox, its door and the stack graphite, the
-  red keystone with its gold rim and number on the door, 1361 on the headlight's number boards and on
-  the gold-rimmed cab plates, "PENNSYLVANIA" in gold on the tender.
-- **J-3a Hudson** - Dreyfuss's grey casing and nose, the aluminium pilot, apron and drivers, black
-  truck wheels; the dark band between two aluminium stripes from the cab's middle along the tender,
-  "NEW YORK CENTRAL" in it; the dark blue NEW YORK CENTRAL SYSTEM herald on the pilot; number 5453
-  over the band on the cab sides.
+- **K4s** - 1361 as displayed at Horseshoe Curve: Brunswick green, the smokebox, its door and the stack
+  graphite, the red keystone with its gold rim and number, white numbers on the headlight, 1361 in gold
+  under the cab's red-framed windows, "PENNSYLVANIA" spaced wide in gold along the tender.
+- **J-3a Hudson** - Dreyfuss's grey casing and nose, a lighter shroud, aluminium fin, covers and drivers, black
+  truck wheels; the tender's dark band with two aluminium stripes that "NEW YORK CENTRAL" interrupts;
+  the dark blue NEW YORK CENTRAL SYSTEM herald on the shroud; number 5453 over a dark line on the cab sides.
 - **4-4-0** - both replicas have a dark Russian iron (blue-grey) boiler jacket with brass bands, a
   black smokebox and stack, brass-cased cylinders and steam chests, a brass steam dome and red drivers.
   `jupiter`: blue cab, sand dome (with 60), headlamp box, bracket, cowcatcher and tender, with red
@@ -90,64 +89,32 @@ published 132 ft 9.25 in over both, its last axle 117 ft 7 in behind the engine'
 
 ## The K4s's shape
 
-Measured on the dimensioned 1914 general arrangement and Baldwin's 1927 broadside of 5400, the front
-end, cab and tender as on the preserved 1361 and 3750 (`assets/prr-k4s/SOURCES.md`, "Measurements");
-source x from the coupler face, 0.17 m ahead of the pilot.
+Its own module, `usK4s.ts`: 1361 with the postwar front end, parts unreadable on it taken from 3750 with the
+same front, never from the prewar slatted pilot (`assets/prr-k4s/SOURCES.md`, "Measurements").
 
-- **Running gear** - the published wheelbase: lead truck 6 ft 10 in, drivers 6 ft 11 in apart, the
-  trailing axle 10 ft 6 in behind them (axles at 1.27 - 12.29 m), 48 ft 2 5/8 in to the drawbar
-  (14.86 m); 27 by 28 in cylinders, Walschaerts gear, spoked drivers as on 1361 and 3750.
-- **Boiler** - centre 2.99 m; the graphite smokebox 1.02 m in radius from 1.43 to 3.09 m, the conical
-  course rising to the rear rings' 1.1 m at 7.4 m (top 4.0 to 4.17 m), drawn over the kit's barrel;
-  the Belpaire firebox from 9.17 m to the cab, flat-sided and flat-topped with square shoulders
-  standing out beyond the round barrel. Stack 4.57 m, bell, sand dome and steam dome where the
-  drawing puts them; the safety valves and whistle on the firebox's front.
-- **Front** - the narrow cast steel pilot under a thin deck plate, leaning back to the rail; black cylinders and covers (the kit's `cylinderMat`, `cylinderCoverMat`);
-  the steps; the platform ahead of the smokebox at the running board's height (2.15 m,
-  clear of the drivers); the door's rim and dogs, its plain face over the kit's hinge straps, the
-  keystone; the electric headlight on top with its number boards, the turbo-generator behind it, the
-  marker lamps and the grab rail; the outside steam pipes down to the steam chests. Behind the rear
-  driver the frame is thin bars over the trailing truck and the ash pan, open as on 5400; the
-  running board has a thin valance.
-- **Sides** - handrails off the smokebox, the cone and the firebox's flat sides; the sand pipes down
-  from the sand dome; on the left the air pump on the running board with its pipe forward and the
-  reach rod, on the right the pumps hung under the running board ahead of the drivers and the box
-  on it.
-- **Cab** - 1.63 m long with its two-pane window and the number plate under it; its roof runs from
-  a rounded hood over the firebox's back (11.8 m) to 0.65 m behind the cab, the ventilator on top.
-- **Tender** - the 130-P-75 (13,475 gallons, 22 tons): flat sides tucked in at the foot, the coal
-  space's raised sides sloping down to the tank top, the water hatch, the ladders, "PENNSYLVANIA".
-  Its length is the model's earlier 13.4 m: no dimensioned source was found.
+- **Boiler** - the Belpaire firebox is a square box with a hard shoulder edge, its flat front plate leaning back
+  downward where the round barrel ends; its top, straps and rivet heads are lighter than the sides, and the green is
+  lighter than life, or the faces merge in the thumbnail. Bands on the barrel, the long sand dome, the turret's pipes.
+- **Front** - the small door on its ring with dogs, keystone and curved grab irons, a rivet ring, the headlight over
+  the turbo-generator's shelf, the platform, the braces, the solid cast pilot arched over the drop coupler.
+- **Gear** - cylinder and piston valve in one upright jacket under the ringed steam pipe, deep rods (the kit's
+  `rodHalf`), the link between the first drivers, an own guide (`ownGuides`); disc truck wheels, the lead truck framed
+  inside, the trailing truck an outside casting arched over its box (`bogies[].own`, drawn by `drawOnTruckFrame`).
+- **Tender** - the 130-P-75: raised coal sides with sloped coping, two four-wheel cast trucks. Its 13.4 m is the
+  model's earlier length; the photographs show it shorter (10 to 11 m).
 
 ## The Hudson's shape
 
-Measured on the 1938 Dreyfuss units (`assets/nyc-hudson/SOURCES.md`, "Measurements"): the axles to
-the published 14 ft driving and 40 ft 4 in engine wheelbases, the engine (16.3 m) and the tender
-(13.24 m) to the published 83 ft 7.5 in wheelbase and 97 ft 2 in over the couplers. Most of it is
-drawn in its own functions (usSteam.ts, `hudson*`) rather than by the kit, which has no boiler here.
+Drawn in its own module, `generator/nycHudson.ts` (the kit draws only the frames, wheels and rods), from
+measurements on four photographs whose cameras were solved together (`assets/nyc-hudson/SOURCES.md`,
+"Measurements"); the shape is described in [recognisable-trains.md](recognisable-trains.md), "nyc-hudson".
 
-- **Nose** - half an ellipsoid on the boiler's axis (3.2 m, radius 1.12 m) bulging 0.95 m ahead of
-  the casing; the headlight (0.6 m across) standing 0.3 m out of its tip on the axis; the crest, a
-  narrow aluminium fin standing proud from the casing's top down to the headlight, and a thin blade
-  under the headlight.
-- **Pilot** - a rounded plate front (a superellipse in plan at each height) leaning back 0.5 m from
-  its rolled foot to the deck's edge at 2.06 m, then a low cradle under the nose to 2.3 m;
-  the herald on its centre line, three slots up each cheek; no front coupler is drawn (it folds
-  away behind the closed face, as photographed). The
-  aluminium apron continues its sides back to the shelf, its rear edge slanting up from the foot past
-  the first lead wheel to the cylinders, with the ladder's steps and stringer behind it; the cowl
-  beside the nose is aluminium to 2.8 m, so the nose's lower half shows.
-- **Casing** - one section (a quarter-round shoulder to the flat top over the vent) from the nose to
-  the cab: its lower edge the shelf at 2.45 m over the drivers, with its aluminium edge, arching down
-  behind the last driver to the skirt over the trailing truck at 1.42 m; the louvred vent and the
-  stack's opening on top (the smoke leaves there), the handrail and the grab rail round the nose,
-  the access handles along the shoulder, pipes and the air pumps under the shelf.
-- **Cab** - the casing's sides with a taller crown, two windows each side, the band on its rear half.
+- **Lead truck** - its frames lie inside the wheels (`bogies[].z`), whose tyres are dark (`carryingTyreMat`).
 - **Drivers** - aluminium discs (the gear's `driverMaterial`) with six round holes (`discOpenings`
-  with `discOpeningSides`), the truck wheels black.
-- **Distant model** - its own LodSpec (`hudsonLocoLod`): the steam adapter would draw the skirt's
-  depth over the drivers along the whole casing. The casing, skirt, cab (band and windows), pilot and
-  nose as shells, each driver an aluminium disc; the tender is the adapter's with the band added.
+  with `discOpeningSides`).
+- **Length** - the photographs put the cab's rear about 1.1 m further back than this engine's fixed 16.3 m
+  allows (the tender would be shorter by as much), so everything behind the last driver is drawn at 0.78 of its length.
+- **Distant model** - its own parts (`hudsonLod`, 198 triangles; the tender 82).
 
 ## The 4-4-0's shape
 
@@ -180,7 +147,7 @@ cab roof at 3.2 m, Jupiter's funnel to 4.7 m and No. 119's stack to 4.25 m; the 
 - Wheels are the kit's spoked or disc wheels; the Big Boy's Boxpok drivers are discs with
   openings drawn on them, the Hudson's Scullin drivers discs with round holes drawn on them. Air pumps, feedwater heaters and pipework are reduced to
   a few cylinders (the Big Boy's air pumps stand behind their shield, its feedwater heater inside the
-  stack casing, its pipes are a few 8-sided rods); the K4s's air pumps are plain drums and its keystone has no lettering but the number.
+  stack casing, its pipes are a few 8-sided rods).
 - The Big Boy keeps the kit's smokebox door with its hinge straps and its cylinders' bright covers; it
   has no smoke deflectors (4014 has none); its trailing truck is the kit's truck frame, not the cast
   Delta truck.

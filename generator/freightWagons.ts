@@ -22,15 +22,14 @@ import type { GameProperties, ParamSpec, ParamValues, ProceduralDesign } from ".
 import { resolveParams } from "./design.ts";
 import { WAGON_CATALOG } from "./wagons.ts";
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
-import { drawGearLod, freightWagonLod, openBoxPart, platesPart, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
-import type { LodShell } from "./lodKit.ts";
-import { FREIGHT_NUMBERS, boldText, clipSolid, container40, maerskStar, numberLines, type Pt } from "./freightWagonParts.ts";
+import { drawGearLod, freightWagonLod, platesPart, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
+import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, type Pt } from "./freightWagonParts.ts";
 import { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod, FACCS_PARAMS, FALLS_PARAMS } from "./hopperWagons.ts";
-import { CONTAINER_COMMODITIES, LOAD_PALETTE, cementLoadPart, itemLoadPart, loadLodPart, lumberLoadPart } from "./loadKit.ts";
-import { loadPart } from "./loadPart.ts";
+import { LOAD_PALETTE, cementLoadPart, itemLoadPart, loadLodPart, lumberLoadPart } from "./loadKit.ts";
+import { sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
 
 export { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod } from "./hopperWagons.ts";
-
+export { SQNS_PINS, sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
 
 export const HABIS_PARAMS: readonly ParamSpec[] = [
   { name: "livery", title: "Livery", default: "tw1", values: [{ value: "tw1", title: "Grey" }, { value: "tw2", title: "Brown" }] },
@@ -49,88 +48,6 @@ const FREIGHT_PALETTE: Record<string, MaterialSpec> = {
   ink: { color: "#141414", roughness: 0.6 },
   tyre: { color: "#2a2a2c", roughness: 0.9 },
 };
-
-// --- the Sqns container wagon ----------------------------------------------------------
-
-const SQNS_PALETTE: Record<string, MaterialSpec> = {
-  ...FREIGHT_PALETTE,
-  frame: { color: "#6f2f20", roughness: 0.7 },
-  frameLight: { color: "#90473f", roughness: 0.7 },
-  frameDark: { color: "#50271f", roughness: 0.75 },
-};
-
-/** The container pins (XML base2 1.2..1.3 m): source x of each 0.2 m pin pair, end beams included. */
-export const SQNS_PINS = [0.5, 3.6, 6.7, 9.8, 12.9, 16.0, 19.1];
-/** The cross members (XML alongy base;base2): x0..x1 of each. */
-const SQNS_CROSS: Pt[] = [[2.0, 2.2], [3.6, 3.8], [6.7, 6.9], [9.8, 10.0], [12.9, 13.1], [16.0, 16.2], [17.6, 17.8]];
-
-/** The Sqns 60 ft container wagon (vlakosimdb n_sqns, n_sqns-full#1). */
-export function sqnsContainerWagon(): MeshBuilder {
-  const c = new Wagon(SQNS_PALETTE, 9.9);
-  const m = c.m;
-  m.scope("frame", () => {
-    for (const s of [1, -1])
-      m.scope(sideName(s), () => {
-        // the side beam 0.9..1.2 m, its lighter bottom flange, and the fishbelly 4.7..15.1 down to 0.5 m (XML alongz)
-        m.scope("side beam", () => c.sideBox("frame", s, 0.7, 19.1, 0.95, 1.2, 1.3, 1.5));
-        m.scope("flange", () => c.sideBox("frameLight", s, 0.7, 19.1, 0.9, 0.95, 1.3, 1.5));
-        m.scope("fishbelly", () => c.sideSweep("frame", [[4.7, 0.9], [6.3, 0.5], [13.4, 0.5], [15.1, 0.9]], ...(s > 0 ? [1.34, 1.42] : [-1.42, -1.34]) as [number, number]));
-        m.scope("lower flange", () => c.sideBox("frameLight", s, 6.3, 13.4, 0.49, 0.56, 1.3, 1.46));
-        m.scope("pins", () => SQNS_PINS.forEach((x, i) => m.scope(`pin ${i + 1}`, () => c.sideBox("pin", s, x, x + 0.2, 1.2, 1.3, 1.3, 1.5))));
-        // the yellow handbrake wheel on the fishbelly (native columns 60..64)
-        m.scope("handbrake", () => {
-          const wheel = ngon(10, 0.25, 0, c.X(6.25), 0.75);
-          m.sweep("pin", "z", wheel, s > 0 ? 1.43 : -1.47, wheel, s > 0 ? 1.47 : -1.43);
-        });
-        const x0 = s > 0 ? 8.3 : 11.5;
-        m.scope("running number", () => c.letters(s, 1.425, x0, numberLines(FREIGHT_NUMBERS.sqns.number, "\u010cD", 0.62, 0.08)));
-      });
-    m.scope("centre sill", () => c.box("frameDark", 0.7, 19.1, 0.8, 1.15, -0.12, 0.12));
-    m.scope("cross members", () => SQNS_CROSS.forEach(([a, b]) => c.box("frameDark", a, b, 1.0, 1.15, -1.3, 1.3)));
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.5, 0.7, 0.85, 1.2, 1.5, "frame") : c.drawGear(1, 19.8, 19.3, 19.1, 0.85, 1.2, 1.5, "frame")));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.75, 1.8));
-    m.scope("bogie 2", () => c.freightBogie(17.05, 1.8));
-  });
-  // the load on the pins at 1.3 m (docs/models/loads.md): a Maersk box, one unit, stepped in two so it
-  // never shrinks: the box itself from the first tonne, its Maersk livery with the second half
-  loadPart(m, CONTAINER_COMMODITIES, [c.X(9.9), 1.3, 0], (step) =>
-    m.scope("container", () => {
-      // a 40 ft Maersk box on the pins: the star square at the low-x end of the +z side, MAERSK beside it (native z_dec/z_inc)
-      let half = 0;
-      step(0, () => { half = container40(c, 9.9, 1.3).half; });
-      for (const s of [1, -1])
-        step(1, () => m.scope(`${sideName(s)} livery`, () => {
-          const face = half + 0.012;
-          maerskStar(c, s, face, s > 0 ? 5.45 : 14.25, 1.3 + 1.35, 1.45);
-          m.scope("lettering", () => boldText(c, "ink", s, face + 0.004, s > 0 ? 10.65 : 9.05, 2.1, "MAERSK", 0.97, 0.98, 0.29, 0.18));
-        }));
-    }),
-  { steps: 2 });
-  return m;
-}
-
-/** The Sqns from afar (lodSteam.ts): the open frame and fishbelly, bogies, beams, and the Maersk box with its star squares. */
-export function sqnsContainerWagonLod(): MeshBuilder {
-  const C = 9.9;
-  const shells: LodShell[] = [];
-  return freightWagonLod({
-    palette: { ...WAGON_PALETTE, ...SQNS_PALETTE },
-    shells,
-    parts: [
-      // the Maersk box on the pins, a hidden load part (docs/models/loads.md)
-      loadLodPart(CONTAINER_COMMODITIES, 1.3, roofBoxPart(C, "container", 9.9 - 6.096, 9.9 + 6.096, 1.219, 1.219, 1.3, 3.891)),
-      // the open frame: side and end beams round the centre sill, the track seen between them
-      openBoxPart(C, "frame", 0.7, 19.1, 1.5, 0.9, 1.2, 0.2, "frameDark"),
-      roofBoxPart(C, "frameDark", 0.9, 18.9, 0.12, 0.12, 0.8, 1.15),
-      platesPart(C, "frame", [[4.7, 0.9], [6.3, 0.5], [13.4, 0.5], [15.1, 0.9]], 1.42),
-      wagonBogies(C, [[2.75, 1.8], [17.05, 1.8]], 0.9),
-      drawGearLod(C, [[0.5, 0.7], [19.1, 19.3]], 0.85, 1.2, 1.5, "frame"),
-    ],
-  });
-}
 
 // --- the Pao flat wagon -------------------------------------------------------------
 

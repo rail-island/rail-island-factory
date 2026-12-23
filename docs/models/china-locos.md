@@ -387,26 +387,12 @@ heights from the eye-level three-quarter of 5458, the face layout from 5620, who
 
 ## The CR DF12 Dongfeng's body
 
-`proc-vehicle-cr-df12` (`generator/cnDf12.ts`, confirmed) is the Ziyang heavy shunting and transfer
-hood unit, drawn on its own like the CD 771 (`cd771.ts`) and measured from the photographs in
-`assets/cr-df12/` (SOURCES.md: DF12 0050 for the side and the short hood's face, 0059 for the long
-hood's face and the blue livery, 0004 for the far side) and the published figures: 19.9 m over the
-knuckle couplers, an 18.7 m frame, 4.58 m high, Co-Co on 9.2 m bogie centres with 2 x 1.8 m axles
-and 1.05 m wheels.
-
-- The frame with walkways all round (deck at 1.6 m, its side edged cream), the buffer beams'
-  yellow plates with black stripes leaning out from the middle, the red coupler pocket, the two
-  lamp boxes (white and red) and "12 <number>" between them; steps at the corners, handrails
-  along both sides and across both ends.
-- The long hood (-X, 11.2 m) and the short hood (+X, 3.3 m), 2.2 m wide with chamfered roofs to
-  4.1 m; each end the cream top band and "V" with "12" over it and the round headlight standing
-  on the roof's edge. Louvred doors along the sides, the radiator's tall grilles at the long
-  hood's end with its two roof fans, the exhaust, a small engine-room window. The long hood's
-  cream stripe runs high at both ends and low along the middle; the short hood's high.
-- The cab (2.7 m long, 3.0 m wide, its roof rounded to 4.35 m): per side a sliding window with a
-  sun visor and the door's narrow window, a window either side of each hood in its end walls,
-  two horns on the roof.
-- `livery`: `orange` (DF12 0050, cream stripes; the default) or `blue` (DF12 0059, white).
+`proc-vehicle-cr-df12` (`generator/cnDf12.ts`, helpers and running gear in `cnDf12Parts.ts`, `test/face-cr-df12.test.ts`),
+the Ziyang heavy shunting and transfer hood unit, is measured through cameras solved together from the three photographs
+in `assets/cr-df12/`; the measurements stand in the module. The wide cab stands 1.3 m behind the short hood's face; both
+ends carry an open V with the "Dongfeng" script and `<12>`; five tall shutters a side (open and black on `orange`, DF12
+0050; shut and blue on `blue`, 0059, with its rerailing ramp), louvres in the body's paint. The stripes differ by side: right
+as on 0050, left as on 0059 and 0004. Bogie centres are 11.1 m apart (measured; the first model had guessed 9.2 m).
 
 ## The QJ's body
 
