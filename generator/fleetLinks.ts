@@ -1295,6 +1295,12 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-medellin-metrocable": [
     { title: "Wikipedia: Metrocable (Medell\u00edn)", url: "https://en.wikipedia.org/wiki/Metrocable_(Medell%C3%ADn)" },
     { title: "Wikimedia Commons: Metrocablemed.jpg", url: "https://commons.wikimedia.org/wiki/File:Metrocablemed.jpg" },
+    { title: "Wikimedia Commons: L\u00ednea K (Medell\u00edn Metrocable) 02.jpg", url: "https://commons.wikimedia.org/wiki/File:L%C3%ADnea_K_(Medell%C3%ADn_Metrocable)_02.jpg" },
+    { title: "Wikimedia Commons: L\u00ednea K (Medell\u00edn Metrocable) 03.jpg", url: "https://commons.wikimedia.org/wiki/File:L%C3%ADnea_K_(Medell%C3%ADn_Metrocable)_03.jpg" },
+    { title: "Wikimedia Commons: Metrocable - L\u00ednea J (3208533784).jpg", url: "https://commons.wikimedia.org/wiki/File:Metrocable_-_L%C3%ADnea_J_(3208533784).jpg" },
+    { title: "Wikimedia Commons: 2018 Medell\u00edn , Metrocable estaci\u00f3n Villa Sierra de la L\u00ednea H.jpg", url: "https://commons.wikimedia.org/wiki/File:2018_Medell%C3%ADn_,_Metrocable_estaci%C3%B3n_Villa_Sierra_de_la_L%C3%ADnea_H.jpg" },
+    { title: "Wikimedia Commons: Estaci\u00f3n Santo Domingo, Medell\u00edn 03.jpg", url: "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Santo_Domingo,_Medell%C3%ADn_03.jpg" },
+    { title: "Wikimedia Commons: Metrocable - Reaching the least developed suburban areas of Medell\u00edn (5083096780).jpg", url: "https://commons.wikimedia.org/wiki/File:Metrocable_-_Reaching_the_least_developed_suburban_areas_of_Medell%C3%ADn_(5083096780).jpg" },
   ],
   "proc-vehicle-melbourne-b-class": [
     { title: "Wikipedia: B class Melbourne tram", url: "https://en.wikipedia.org/wiki/B_class_Melbourne_tram" },

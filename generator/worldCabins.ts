@@ -17,6 +17,7 @@ import { resolveParams, type CabinRopeFrac, type ParamSpec, type Ropeway, type P
 import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
 // the CabriO and the Ngong Ping cabin are built by their own modules; their specs state datums and ropes
 import { cabrioSpec, stanserhornCabrio, stanserhornCabrioLod } from "./stanserhornCabrio.ts";
+import { metrocableSpec } from "./medellinMetrocable.ts";
 import { rooseveltTramSpec } from "./rooseveltTram.ts";
 import { peak2PeakCabinSpec } from "./peak2PeakCabin.ts";
 import { pomaFunitelSpec } from "./pomaFunitel.ts";
@@ -130,19 +131,6 @@ export function rooseveltSpec(): CabinSpec { return rooseveltTramSpec(); }
 
 /** The Sugarloaf cable car (bondinho), Rio de Janeiro: the glass cabins of 2008 for 65 (sugarloafBondinho.ts). */
 export function sugarloafSpec(): CabinSpec { return sugarloafBondinhoSpec(); }
-
-/** A Medellin Metrocable gondola: a ten-place Poma cabin of Line K, Metro de Medellin's green on white. */
-export function metrocableSpec(): CabinSpec {
-  return {
-    hx: 1.05, hz: 1.0, corner: 0.45, sill: 0.4,
-    stations: stations({ decks: [[1.0, 2.25]], roof: 2.5, lean: 0.06, dome: 0.32, body: "body", stripes: [[0.3, 0.4, "rubber"], [0.55, 0.85, "stripe"]] }),
-    glass: { y0: 1.0, y1: 2.25 },
-    posts: { xs: [-0.6, 0.6], zs: [0], mat: "body", w: 0.07 },
-    doors: { x: [[-0.5, 0.5]], y1: 2.18, mat: "frame" },
-    hanger: { kind: "grip", rope: 4.35 },
-    palette: { body: paint("#eef0ef"), stripe: paint("#4a9b2f") },
-  };
-}
 
 export const CRYSTAL_PARAMS: readonly ParamSpec[] = [{
   name: "variant", title: "Variant", default: "standard",
