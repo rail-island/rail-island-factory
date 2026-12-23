@@ -6,7 +6,7 @@ two-seat airplane), the reference GLBs and photos they reproduce,
 their axes, datums, sizes and triangle budget, the airline liveries of the A380 and the
 737, the small airplane's colours, the retractable-gear parts, the body/decal technique they are built with, and where
 they deviate from the references.
-**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
+**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
 **See also** - [vehicles.md](vehicles.md) (the road and rail vehicles, `sweep`, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -21,13 +21,13 @@ saved maps: never rename one.**
 
 | id | reference GLB | photos | axes | size x / y / z (m) | triangles (reference) |
 |---|---|---|---|---|---|
-| `veh-aero-a10` | `aero-a10.glb` | `assets/aero-a10/` | fuselage on Z, nose +Z, wings on X | 14.68 / 3.99 / 10.23 | about 2 150 (10 852) |
+| `veh-aero-a10` | `aero-a10.glb` | `assets/aero-a10/` | fuselage on Z, nose +Z, wings on X | 14.17 / 3.57 / 10.23 | about 8 600 (10 852); `aeroA10.ts`, `test/face-aero-a10.test.ts` |
 | `veh-airbus-a380` | `airbus-a380.glb` | `assets/airbus-a380/` | fuselage on Z, nose +Z, wings on X | 78.86 / 23.50 / 74.30 | about 8 400, a livery up to 10 000 (16 748); `a380.ts`, `test/face-airbus-a380.test.ts` |
 | `veh-boeing-737` | (the earlier factory model) | - | fuselage on X, nose -X, wings on Z | 39.48 / 12.55 / 35.78 | about 4 500 |
 | `veh-light-jet` | `light-jet.glb` | `assets/light-jet/` | fuselage on X, nose +X, wings on Z | 17.60 / 6.16 / 15.30 | about 3 250 (15 064) |
 | `veh-small-airplane` | `assets/small-airplane/small-airplane.glb` (community model, not a game asset) | `assets/small-airplane/` | fuselage on Z, nose +Z, wings on X | 8.76 / 2.17 / 7.46 | about 3 050 (20 006) |
 
-The A.10, the A380 and the light jet match the reference bounds to the centimetre;
+The A380 and the light jet match the reference bounds to the centimetre;
 the small airplane is within 1% of its inspiration model's (`test/aircraft.test.ts`);
 the 737 has the real aircraft's size. The budget is **10 000 triangles per aircraft**,
 every livery included (`test/aircraft.test.ts`, `test/referenceModels.test.ts`, the
@@ -35,22 +35,13 @@ every livery included (`test/aircraft.test.ts`, `test/referenceModels.test.ts`, 
 
 ### Aero A.10
 
-The 1922 Czechoslovak four-seat airliner. A boxy fabric fuselage (superellipse
-sections, exponent 3.2) with four round-topped cabin windows a side, the open pilot's
-cockpit and its small windscreen behind the cabin, an angular aluminium engine cowling
-with nine louvre slots a side, black radiator blocks on the flanks, a left-hand
-exhaust pipe, a two-blade twisted walnut propeller on a steel spinner. Two straight
-wings with rounded tips (the chord closes from both edges over the last 0.6 m), steel
-N-pairs of interplane struts at 2.55 and 5.3 m, cabane struts, X wire bracing in
-the front and rear plane of each bay and out to the tips. A cruciform tail with
-rounded tailplane tips and fin, tail bracing wires, a walnut tail skid. The fixed
-undercarriage is two V-legs, a cross brace and an axle, with black tyres and cream
-wheel discs (the photo). It stands level on the wheels, y = 0, as the reference does.
-The gear is fixed; its one part is the propeller and spinner, `propeller` (`MeshCore.spin`,
-pivoted on the hub at (0, 2.13, 4.545)), with its blur disc `propeller-disc`, which the clip
-`propellers` (`propellers.ts`, drive `time`, 0.24 s a turn) turns and the clip `spin` spins
-up ([animation.md](animation.md#spin)). It stood still until the change that gave every
-propeller aircraft the spin treatment.
+Drawn by its own module, `generator/aeroA10.ts`, whose header holds the measurements: the works
+drawing and photographs of L-BALB in Kbely (`assets/aero-a10/`), the only ones in colour. A deep
+flat-sided plywood fuselage with an aluminium cowling, split nose radiator, big spinner, ribbed side
+radiators, three arched windows a side (and the starboard door), the open cockpit cut into the deck
+behind the cabin, ailerons with horns on the upper wing only, a rudder without a fin, and the
+registration on fuselage, wings, tailplane and rudder. Its one part is `propeller` (hub at
+(0, 1.97, 4.4)), turned by the clip `propellers`, with its blur disc ([animation.md](animation.md#spin)).
 
 ### Airbus A380
 
@@ -182,9 +173,8 @@ ever and has no parts.
 
 ## Deviations from the references
 
-- The A.10's struts and wires are thinner polygons than the reference's (4 to 6
-  sides), and its windows are round-topped as in the photo rather than rounded
-  rectangles.
+- The A.10 keeps the reference's length and axes but the real height and span (3.56 m and 14.17 m, not
+  3.99 m and 14.68 m); its wheels are between the drawing's (1.04 m) and L-BALB's (0.8 m).
 - The A380 keeps the reference's box but not its shapes: the real aircraft is 72.72 m long,
   79.75 m across and 24.09 m tall.
 - The light jet adds the photo's red cheatline and winglet band, a drooped nose and a
