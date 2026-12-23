@@ -30,8 +30,8 @@
    "nodes": [
     "wheelset-2/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 4,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; photographs put the first driver 0.35 m further back, and they win (SOURCES.md)"
   },
   {
    "id": "trail-wheel",
@@ -46,8 +46,8 @@
    "nodes": [
     "wheelset-6/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 4,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; photographs put the trailing axle 0.35 m further back, and they win (SOURCES.md)"
   },
   {
    "id": "chimney",
@@ -62,8 +62,8 @@
    "nodes": [
     "body/chimney"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "flare painted into the smokebox, +-1 px"
+   "tolerancePixels": 3,
+   "uncertainty": "flare painted into the smokebox, +-1 px; the flared chimney of the photographs is wider, and they win (SOURCES.md)"
   },
   {
    "id": "domes",
@@ -94,8 +94,8 @@
    "nodes": [
     "body/boiler/barrel"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "lower edge hidden by the tanks; XML kotel"
+   "tolerancePixels": 6,
+   "uncertainty": "lower edge hidden by the tanks; XML kotel; the photographed barrel runs on to the cab front at 7.78 m, and they win (SOURCES.md)"
   },
   {
    "id": "tanks",
@@ -110,8 +110,8 @@
    "nodes": [
     "body/side-tanks"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "lower edge at the running board"
+   "tolerancePixels": 6,
+   "uncertainty": "lower edge at the running board; the photographed tanks reach the cab front at 7.78 m, and they win (SOURCES.md)"
   },
   {
    "id": "cab",
@@ -126,8 +126,8 @@
    "nodes": [
     "body/cab"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "roof overhang not painted"
+   "tolerancePixels": 8,
+   "uncertainty": "roof overhang not painted; includes the photographed cab's rear wall at 10.42 m and its visors, which vlakosimdb draws 0.5 m further forward, and they win (SOURCES.md)"
   },
   {
    "id": "buffers",

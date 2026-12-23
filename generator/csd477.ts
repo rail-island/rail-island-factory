@@ -154,7 +154,7 @@ for (const e of [-1, 1]) for (const o of [[[1.41, 3.1], [1.46, 3.1], [1.46, 3.68
 }
 
 /** CKD's roundel on side s: a red disc in a bronze rim, the K and D inside the C, the caron over it. */
-function ckdRoundel(t: Steam, s: number, x: number, y: number, z: number, r: number): void {
+export function ckdRoundel(t: Steam, s: number, x: number, y: number, z: number, r: number): void {
   const at = (off: number): Place => ([u, v]) => [t.X(x) + s * u * r, y + v * r, s * (z + off)];
   const n: Vec3 = [0, 0, s];
   t.m.scope("roundel", () => {

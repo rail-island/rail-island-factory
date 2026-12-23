@@ -15,6 +15,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { buildLoco, type LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
+import { csd433LodSpec, csd433Spec } from "./csd433.ts";
 import { csd475LodSpec, csd475Spec } from "./csd475.ts";
 import { csd477LodSpec, csd477Spec } from "./csd477.ts";
 import { csd498LodSpec, csd498Spec } from "./csd498.ts";
@@ -55,13 +56,8 @@ function liningFrame(t: Steam, sec: Pt[], s: number, x0: number, x1: number, y0:
 
 // --- CSD 433.0 -----------------------------------------------------------------
 //
-// A 1'D1' tank locomotive, 12.12 m over buffers, 1150 mm drivers and 880 mm
-// carrying wheels (vlakosimdb csd_433_0, csd_433_0#2; csd_433 is the same
-// locomotive on the same texture with a simpler XML body). Measured: boiler
-// x 0.7..7.3 about y 2.85 (the XML `kotel` clip), chimney x 1.1..1.9, three domes
-// 1 m across at x 2.4..3.4, 3.9..4.9 and 5.5..6.5 (alongy `other`), side tanks
-// x 2.2..7.3 up to 2.7, cab 7.3..9.9 to 4.0 (+ roof vent), bunker 9.9..11.3;
-// wheels from the BMP: 1.5, 3.6, 5.05, 6.5, 7.95, 10.25.
+// Redrawn from photographs in csd433.ts: the default is 433.049 of the Luzna museum,
+// "redLining" 433.001 of Brno.
 
 export const CSD433_PARAMS: readonly ParamSpec[] = [
   {
@@ -75,71 +71,9 @@ export const CSD433_PARAMS: readonly ParamSpec[] = [
   },
 ];
 
-const CAB433: Pt[] = [[1.5, 1.4], [1.5, 2.7], [1.2, 3.7], [1.0, 3.9], [0.7, 4.0]];
-const TANK433: Pt[] = [[1.45, 1.76], [1.45, 2.66], [1.38, 2.72]];
-
 export function csd433(params?: ParamValues): MeshBuilder {
   return buildLoco(csd433Spec(resolveParams(CSD433_PARAMS, params).livery!));
 }
-
-function csd433Spec(livery: string): LocoSpec {
-  const tankSec = mirrored(TANK433);
-  const cabSec = mirrored(CAB433);
-  const spec: LocoSpec = {
-    title: "CSD 433.0",
-    palette: {
-      paint: { color: "#202123", roughness: 0.6 },
-      wheel: { color: "#4a4c50", roughness: 0.6 },
-      frame: { color: "#1c1c1e", roughness: 0.7 },
-    },
-    heads: [0, 12.06],
-    boiler: { x0: 0.7, x1: 7.3, y: 2.85, r: 0.76, smokebox: 1.3, bands: [3.55, 5.2, 6.8] },
-    chimney: { x: 1.5, top: 4.3, r: 0.25 },
-    domes: [{ x: 2.9, top: 4.1, r: 0.42 }, { x: 4.4, top: 4.1, r: 0.45 }, { x: 6.0, top: 4.1, r: 0.42 }],
-    valves: { x: 6.85, top: 3.8 },
-    handrail: { x0: 1.4, x1: 7.2, y: 3.05 },
-    runningBoard: { profile: [[0.78, 1.32], [1.1, 1.76], [11.22, 1.76]], half: 1.42, valance: 0.1, valanceMat: livery === "redLining" ? "lining" : "black" },
-    frame: { x0: 0.8, x1: 11.2, top: 1.72 },
-    cab: {
-      x0: 7.3, x1: 9.9, half: CAB433, roofY: 3.85,
-      windows: [{ x0: 7.6, x1: 8.1, y0: 2.75, y1: 3.3 }, { x0: 8.45, x1: 9.35, y0: 2.75, y1: 3.4 }],
-      front: [{ z0: 0.85, z1: 1.2, y0: 3.0, y1: 3.45 }, { z0: -1.2, z1: -0.85, y0: 3.0, y1: 3.45 }],
-      rearWindows: [{ z0: 0.75, z1: 1.15, y0: 2.95, y1: 3.4 }, { z0: -1.15, z1: -0.75, y0: 2.95, y1: 3.4 }],
-    },
-    prisms: [
-      { name: "side tanks", x0: 2.2, x1: 7.3, half: TANK433 },
-      { name: "bunker", x0: 9.9, x1: 11.3, half: [[1.5, 1.4], [1.5, 2.7]] },
-      { name: "coal box", x0: 9.95, x1: 11.25, half: [[1.0, 2.7], [1.0, 3.6]] },
-    ],
-    coal: { x0: 10.05, x1: 11.15, y: 3.55, half: 0.95, rise: 0.45 },
-    gear: {
-      wheels: [
-        { x: 1.5, d: 0.9, spokes: 10, outsideBoxes: true },
-        { x: 3.6, d: 1.15, spokes: 14 },
-        { x: 5.05, d: 1.15, spokes: 14 },
-        { x: 6.5, d: 1.15, spokes: 14 },
-        { x: 7.95, d: 1.15, spokes: 14 },
-        { x: 10.25, d: 0.9, spokes: 10, outsideBoxes: true },
-      ],
-      engines: [{ coupled: [1, 2, 3, 4], main: 3, cylinder: { x0: 1.95, x1: 2.9, y: 0.85, r: 0.3 }, crank: 0.285, phase: -0.6, valveGear: true }],
-      cylinderZ: 1.1,
-      reference: 1,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.66, 1.32, 0.7], [0.66, 1.32, -0.7]], rear: [[11.34, 1.32, 0.7], [11.34, 1.32, -0.7]] },
-    number: { text: "433.049", side: [7.95, 1.95, 1.5], front: [0.62, 2.3] },
-    extras: livery === "redLining"
-      ? (t) => t.m.scope("lining", () => {
-        for (const s of [-1, 1]) {
-          liningFrame(t, tankSec, s, 2.35, 7.15, 1.88, 2.55);
-          liningFrame(t, cabSec, s, 7.45, 11.15, 1.55, 2.55);
-        }
-      })
-      : undefined,
-  };
-  return spec;
-}
-
 
 
 /** A design with a `unit` parameter: the locomotive (default) or its tender. */
@@ -514,7 +448,7 @@ export function csdM112(): MeshBuilder {
 
 // the distant models (lodSteam.ts): one adapter reading each design's spec
 export function csd433Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-433-0", params));
+  return steamLocoLod(csd433LodSpec(resolveParams(CSD433_PARAMS, params).livery!));
 }
 export function csd456Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-456-0", params));

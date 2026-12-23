@@ -32,8 +32,8 @@ const t = (key: string, title: string, id: string, folder: string, heads: [numbe
 });
 
 export const STEAM_TRANSFERS: readonly SteamTransfer[] = [
-  t("csd_433_0", "CSD 433.0", "proc-vehicle-csd-433-0", "steam-433-0", [0, 12.06], { livery: "black" }),
-  t("csd_433_0_2", "CSD 433.0#2", "proc-vehicle-csd-433-0", "steam-433-0", [0, 12.06], { livery: "redLining" }),
+  t("csd_433_0", "CSD 433.0", "proc-vehicle-csd-433-0", "steam-433-0", [0, 12.12], { livery: "black" }),
+  t("csd_433_0_2", "CSD 433.0#2", "proc-vehicle-csd-433-0", "steam-433-0", [0, 12.12], { livery: "redLining" }),
   t("csd_456_0", "CSD 456.0", "proc-vehicle-csd-456-0", "steam-456-0", [0, 14.95]),
   t("csd_475_179_l", "CSD 475.179 L", "proc-vehicle-csd-475-1", "steam-475-1", [0, 15.72], { unit: "locomotive" }),
   t("csd_475_179_t", "CSD 475.179 T", "proc-vehicle-csd-475-1", "steam-475-1", [0, 9.08], { unit: "tender" }),

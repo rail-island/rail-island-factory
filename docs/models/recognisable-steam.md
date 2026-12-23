@@ -30,7 +30,27 @@ camera fitted to their wheels (references in `assets/br-9f/`; tests in `test/fac
 
 ## csd-433-0
 
-Not redrawn yet.
+The branch line "Skaredy dablik", 1'D1' tank (`generator/csd433.ts`, `test/face-csd-433-0.test.ts`), measured on five
+photographs whose cameras were solved together (`assets/steam-433-0/SOURCES.md`). Two preserved engines: `black` is
+433.049 of the CD museum at Luzna, `redLining` is 433.001 of Brno.
+
+- **Front**: a domed black door (radius 0.67 m) in a wide smokebox front, two flat hinge straps on the engine's left. 433.049
+  wears a big orange star under a red hand wheel, its plate over the star's foot and no headlight above; 433.001 has a
+  headlight and the plate over the door, a black wheel and no star. No deflectors. Two drum lamps stand on a sloping apron
+  with a climbing hole each side; marker posts at the beam's corners.
+- **Chimney**: 433.049's flat-sided one flares fore and aft to 4.34 m, 433.001's is round with a lip, 4.20 m.
+- **Boiler**: three round domes of nearly one size at 3.18, 4.60 and 6.02 m, crowns at 4.1; two ribbed safety valves; the
+  turbo generator behind the chimney on the left, the two-stage air pump below it, the lubricator on the right.
+- **Side tanks**: 2.10 - 7.78 m with an upright front and a level top (2.73), the foot at 1.785 m over the motion and a
+  rounded step down to 1.47 behind it. The red line runs round the front corner on 433.049 and stops before it on 433.001.
+- **Cab**: two panes, an open door recess between long rails under a rain hood, a high front wall over the
+  roof, and a round-topped window under a deep curved visor beside the boiler.
+- **Rear**: a bunker undercut below 2.10 m, sloping shoulders to a narrow coal box with plank boards to 3.90, tool
+  shelves; one great empty lamp hood, two small ones, the plate, a round bolted cover. No ladder: climbing holes in the sides.
+- **Wheels**: 0.88 m and four of 1.15 m, red with red main rods on 433.049, black on 433.001, whose running
+  board edge is bright red instead.
+- **Simplified**: the brake rigging and pipework are a selection; the lettering under the plates is bars, not words;
+  the rear lamp brackets are empty, as photographed.
 
 ## csd-456-0
 
