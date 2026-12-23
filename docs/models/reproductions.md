@@ -52,7 +52,7 @@ rest of the catalog.
 | `veh-cablecar-cabin` | `cablecar/cablecar-cabin` | `cablecar-cabin/` | `cableCabins.ts` |
 | `veh-gondola-cabin` | `cablecar/gondola-cabin` | `gondola-cabin/` | `cableCabins.ts` |
 | `veh-cistern-semi-truck` | `trucks/cistern-semi-truck` | `cistern-semi-truck/` | `trucks.ts` |
-| `veh-mixer-truck` | `trucks/mixer-truck` | `mixer-truck/` | `trucks.ts` |
+| `veh-mixer-truck` | `trucks/mixer-truck` | `mixer-truck/` | `manTgsMixer.ts` |
 | `veh-reefer-semi-truck` | `trucks/reefer-semi-truck` | `reefer-semi-truck/` | `trucks.ts` |
 
 The ocean liner and classic cabin are now covered by

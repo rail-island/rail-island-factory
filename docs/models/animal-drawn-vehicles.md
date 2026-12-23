@@ -6,7 +6,7 @@ hitched on rail and on the road, the trailer, the budget, the distant model, gam
 sounds, OpenTTD, references, deviations and tests. The former horse tram is the double-deck car.
 **Code** - `generator/animalVehicleKit.ts` (`AnimalVehicleSpec`, `buildAnimalVehicle`,
 `buildAnimalVehicleLod`, `animalVehicleDesign`), `generator/animalTrams.ts`,
-`generator/animalRail.ts`, `generator/animalRailMineTub.ts`, `generator/animalRailTrolley.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
+`generator/animalRail.ts`, `generator/animalRailBudweisWagon.ts`, `generator/animalRailMineTub.ts`, `generator/animalRailTrolley.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
 `generator/coachKit.ts` (the road coaches' wheels, fore-carriage and curved coachwork), `generator/draftAnimals.ts` (the team),
 `generator/rig.ts` (`VehicleRig.team`), `generator/soundMapping.ts` (`teamSounds`),
 `generator/openttdTable.ts`, `generator/factTable.ts`, `test/animalDrawn.test.ts`
@@ -24,7 +24,7 @@ sounds, OpenTTD, references, deviations and tests. The former horse tram is the 
 | `animal-tram-toastrack` | Toastrack Horsecar | tram | the Douglas Bay Horse Tramway's car 45 | 7.6 x 2.0 x 2.9 | 2.2 t, 15 km/h |
 | `animal-tram-bobtail` | Bobtail Horsecar | tram | the first car of Manchester, New Hampshire (1877), of the Stephenson pattern | 4.37 x 1.9 x 2.57 | 1.6 t, 12 km/h |
 | `animal-rail-budweis-coach` | Budweis-Linz Coach | rail, 1106 mm | the Ceske Budejovice - Linz horse railway's "Hannibal" (1832) | 4.24 x 1.6 x 3.35 | 1.8 t, 15 km/h |
-| `animal-rail-budweis-wagon` | Budweis-Linz Goods Wagon | rail, 1106 mm | the same railway's open salt wagon (the Kerschbaum replica) | 3.8 x 1.68 x 1.63 | 1.0 t, 12 km/h |
+| `animal-rail-budweis-wagon` | Budweis-Linz Goods Wagon | rail, 1106 mm | the same railway's open salt wagon (the Kerschbaum replica) | 3.86 x 2.05 x 1.68 | 1.0 t, 12 km/h |
 | `animal-rail-mine-tub` | Mine Tub | rail, 600 mm | a pit-pony hauled coal tub | 1.75 x 0.9 x 1.1 | 0.35 t, 10 km/h |
 | `animal-rail-trolley` | Platelayers' Trolley | rail, 1435 mm | the platelayers' hand trolleys of 502482 and 9036T, with benches for six | 2.48 x 1.68 x 1.53 | 0.45 t, 20 km/h |
 | `animal-bus-knifeboard-omnibus` | Knifeboard Omnibus | road | the London knifeboard horse buses (1850s-1880s) | 4.4 x 1.9 x 3.05 | 1.4 t, 15 km/h |
@@ -106,7 +106,12 @@ hand-pushed trolleys; its benches, handbrake and hitch are the model's own. The 
 (`animalRailMineTub.ts`, `test/face-animal-rail-mine-tub.test.ts`) follows the tubs of Bottrop and Lengede: upright sides turning
 into a trough-shaped bottom, a rim band, slanting handles, a deep riveted plate frame, a humped buffer plate with ring and hook,
 ribbed wheels; its frame plates stand wider than the 600 mm original's and stout axle housings reach out to the standard-gauge
-wheels. The Budweis-Linz coach is one closed compartment with a
+wheels. The Budweis-Linz goods wagon (`animalRailBudweisWagon.ts`, `test/face-animal-rail-budweis-wagon.test.ts`)
+is the salt wagon rebuilt at Kerschbaum: low sides of eleven stakes leaning outward to a round rail, two boards inside them, ends
+open but for an iron bar, four spoked wheels close together under the middle, cross beams, longitudinal beams and double bolsters
+between them and the deck, a long bent brake lever on the left. Its body is set out 0.12 m a side so that it overhangs the
+standard-gauge wheels as the original does its 1106 mm ones; the draw iron on the end chain is the model's own.
+The Budweis-Linz coach is one closed compartment with a
 hooded seat at each end, as "Hannibal" is. The paired horses' collars touch a little in the
 pair; any species may pull any vehicle, so some pairings are unhistorical by design.
 

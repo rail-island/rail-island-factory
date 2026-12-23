@@ -15,10 +15,10 @@
     26
    ],
    "nodes": [
-    "body/right-side/cab-window/frame"
+    "cab/side-windows/facets-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.6,
+   "uncertainty": "The photographs show the side window behind the face from 0.9 to 1.84 m; the drawing's lies on the raked front. The tolerance is that difference."
   },
   {
    "id": "S02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/cab-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.8,
+   "uncertainty": "The photographs (460 075, 071, 084) show the door's head at 3.06 m, under the eave at 3.09 m, and its foot at 1.2 m; the drawing's door is taller. The tolerance is that difference."
   },
   {
    "id": "S03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/windows/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.2,
+   "uncertainty": "The photographs show the windows from 2.0 to 3.0 m, 1.26 m wide and 1.72 m apart; the drawing's stand 0.1 m higher and are wider. The tolerance is that difference."
   },
   {
    "id": "S04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/luggage-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.2,
+   "uncertainty": "The photographs (460 075, 071, 084) show the door's head at 3.06 m, under the eave at 3.09 m, and its foot at 1.2 m; the drawing's door is taller and 0.3 m wider. The tolerance is that difference."
   },
   {
    "id": "S05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/doors/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.1,
+   "uncertainty": "The photographs (460 075, 071, 084) show the door's head at 3.06 m, under the eave at 3.09 m, and its foot at 1.2 m; the drawing's door is taller, 0.3 m wider and 0.45 m further forward. The tolerance is that difference."
   },
   {
    "id": "S06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/grille/panel"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.9,
+   "uncertainty": "The photographs show the grille from 10.88 to 11.49 m, 1.44 to 3.06 m high; the drawing's is wider and longer. The tolerance is that difference."
   },
   {
    "id": "S07",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/windows/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.4,
+   "uncertainty": "The photographs show the windows from 2.0 to 3.0 m, 1.26 m wide and 1.72 m apart; the drawing's stand 0.1 m higher and are wider. The tolerance is that difference."
   },
   {
    "id": "S09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/windows/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.1,
+   "uncertainty": "The photographs show the windows from 2.0 to 3.0 m, 1.26 m wide and 1.72 m apart; the drawing's stand 0.1 m higher and are wider. The tolerance is that difference."
   },
   {
    "id": "S10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/windows/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.4,
+   "uncertainty": "The photographs show the windows from 2.0 to 3.0 m, 1.26 m wide and 1.72 m apart; the drawing's stand 0.1 m higher and are wider. The tolerance is that difference."
   },
   {
    "id": "S11",
@@ -187,14 +187,14 @@
    "nodes": [
     "body/right-side/doors/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.5,
+   "uncertainty": "The photographs (460 075, 071, 084) show the door's head at 3.06 m, under the eave at 3.09 m, and its foot at 1.2 m; the drawing's door is taller. The tolerance is that difference."
   },
   {
    "id": "S12",
    "view": "z_inc",
    "side": "right",
-   "element": "CD emblem",
+   "element": "sign beside the cab (CD emblem in the BMP)",
    "box": [
     44,
     33,
@@ -202,10 +202,10 @@
     36
    ],
    "nodes": [
-    "body/right-side/emblem"
+    "body/right-side/suburban-sign"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "A 6 x 3 pixel emblem."
+   "tolerancePixels": 8.7,
+   "uncertainty": "On the photographs of 460 071 and 084 the round S of the Ostrava system stands here, 0.42 m across; the drawing has the CD emblem. The tolerance is that difference."
   },
   {
    "id": "S13",
@@ -221,8 +221,8 @@
    "nodes": [
     "underframe/equipment-skirt"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Grey on grey; bottom +/- one pixel."
+   "tolerancePixels": 2.1,
+   "uncertainty": "The photographs show the casing from 5.75 to 18.95 m, down to 0.23 m. The tolerance is that difference."
   },
   {
    "id": "F01",
@@ -236,7 +236,7 @@
     27
    ],
    "nodes": [
-    "cab/windscreen/slab-3"
+    "cab/windscreen/pane-1/rubber"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "The BMP paints the pane onto the chamfered corner; the model holds it on the flat face, 0.88 m from the centre line."
@@ -253,7 +253,7 @@
     27
    ],
    "nodes": [
-    "cab/windscreen/slab-2"
+    "cab/windscreen/pane-2/rubber"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "The BMP paints the pane onto the chamfered corner; the model holds it on the flat face, 0.88 m from the centre line."
@@ -272,8 +272,8 @@
    "nodes": [
     "cab/top-lamp"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "The photographs show a round lamp 0.42 m across in the dome. The tolerance is that difference."
   },
   {
    "id": "F04",
@@ -287,10 +287,10 @@
     32
    ],
    "nodes": [
-    "cab/grille-box"
+    "cab/hatch"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.8,
+   "uncertainty": "The photographs show the hatch from 1.66 to 2.02 m. The tolerance is that difference."
   },
   {
    "id": "F05",
@@ -306,8 +306,8 @@
    "nodes": [
     "cab/lower-grille"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.6,
+   "uncertainty": "The photographs show the grille from 1.335 to 1.645 m. The tolerance is that difference."
   },
   {
    "id": "F06",
@@ -321,7 +321,7 @@
     35
    ],
    "nodes": [
-    "cab/lamps/right/sweep-1"
+    "cab/lamps/right/tail"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "A 2 x 2 pixel lamp."
@@ -338,7 +338,7 @@
     35
    ],
    "nodes": [
-    "cab/lamps/right/sweep-2"
+    "cab/lamps/right/head"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "A 2 x 2 pixel lamp."

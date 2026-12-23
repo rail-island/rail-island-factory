@@ -1,7 +1,7 @@
 # CD 460 source references
 
 **Covers** - provenance, coordinate conversion, the cars and liveries, dimensions and reconstruction choices.
-**Code** - `generator/emu460.ts`, `generator/emuClassicKit.ts`, `generator/czElectricKit.ts` (`diamond`, `buffers`), `generator/csdCoachParts.ts`, `generator/emuComparison.ts`, `native/cd_460/landmarks.json`.
+**Code** - `generator/emu460.ts`, `generator/cd460Face.ts`, `generator/cd460Body.ts`, `generator/cd460Under.ts`, `generator/emuClassicKit.ts`, `generator/czElectricKit.ts` (`diamond`, `buffers`), `generator/csdCoachParts.ts`, `generator/emuComparison.ts`, `native/cd_460/landmarks.json`.
 **See also** - [comparison (460 motor car)](COMPARISON.md), [photos](PHOTOS.md), [older Czech electric units](../../docs/models/czech-emus-classic.md).
 
 ## Original evidence
@@ -27,7 +27,7 @@ Each holds `vehicle.xml` (the unchanged Windows-1250 metadata), `index.xml` (the
 - csd_460,045 and csd_460,052 are pixel-identical; 052 raises the cab pantograph where 045 raises the inner one. One `csd` value covers both, with the inner pantograph raised and the running number 460 045.
 - vlakosimdb has no trailer for 003 or 007: those liveries' trailer is the cd_060 paint with the set's number. The csd trailer is csd_060.045.
 - The csd motor car's side BMP is a separate tracing whose windows and doors sit within a pixel or two of the cd one; the model lays the cd layout (one body) and paints it cream over green with the doors in the body colours, as the csd BMPs show. Its trailer likewise keeps the cd_060 layout.
-- The real CSD livery of the class was red and cream with a yellow stripe (`photo-460-002-csd-ostrava-svinov-1991.jpg`); the green and cream is vlakosimdb's, kept as the source paints it.
+- The real CSD livery of the class was red and cream with a yellow stripe (`photo-460-002-csd-ostrava-svinov-1991.jpg`); the green and cream is vlakosimdb's, worn in reality by 460 079 (`photo-retro-460.jpg`), which the csd value now follows.
 
 ## Coordinates and reconstruction
 
@@ -40,7 +40,7 @@ Each holds `vehicle.xml` (the unchanged Windows-1250 metadata), `index.xml` (the
 
 ## Running numbers
 
-`number460()`: the default livery carries 460 071-4 (legible on `photo-460-071-three-quarter-ostrava-2009.jpg`), cd003 460 003-7 and cd007 460 007-8 (vlakosimdb writes "003-4" and "007-4"; those check digits are wrong, the CSD scheme gives 7 and 8), csd 460 045-8. The trailers carry the real class of the intermediate cars, 063, with the set's serial (illustrative: 063 071-5, 063 003-8, 063 007-9, 063 045-9). All check digits are valid (`tractionCheckDigit`).
+`number460()`: the default livery carries 460 071-4 (legible on `photo-460-071-three-quarter-ostrava-2009.jpg`), cd003 460 003-7 and cd007 460 007-8 (vlakosimdb writes "003-4" and "007-4"; those check digits are wrong, the CSD scheme gives 7 and 8), csd 460 079-7 (the photographed set in that paint; vlakosimdb's 460 045 is not photographed in it). The trailers carry the real class of the intermediate cars, 063, with the set's serial (illustrative: 063 071-5, 063 003-8, 063 007-9, 063 079). All check digits are valid (`tractionCheckDigit`).
 
 ## CD blue livery
 
@@ -55,3 +55,22 @@ The motor car carries 460 016-9 (legible on the photo's front), the trailer 063 
 ## Measurement record
 
 `native/cd_460/landmarks.json` holds 23 native pixel-edge boxes (13 side, 8 cab front, 2 inner end) with their model scopes, tolerances and uncertainty; `baseline.json` is the geometry's measurement when the annotations were fixed. [COMPARISON.md](COMPARISON.md) lists the normalized errors and the signed residual of every box at the model revision.
+
+## Photographs
+
+The geometry follows these photographs since the redraw; each camera was solved from known points and
+the places read back (cd460Face.ts, cd460Body.ts, cd460Under.ts). The sections above on the coordinates,
+the cab and the roof describe the native files, which now serve only the comparison. The landmarks'
+nodes were pointed at the redrawn parts; their native boxes are unchanged. No photograph of 460 007
+was found: `cd007` keeps its number in the photographed paint of its class.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-20230321-ceske-drahy-460075.jpg` | 20230321 České dráhy 460075.jpg | https://commons.wikimedia.org/wiki/File:20230321_%C4%8Cesk%C3%A9_dr%C3%A1hy_460075.jpg | Alex Noble | CC0 | the dimensions of cd460Face.ts and cd460Body.ts: windows, doors, casing, roof equipment |
+| `photo-pantograf-460-071-4-dana.jpg` | Pantograf 460 071 - 4. (Dana).jpg | https://commons.wikimedia.org/wiki/File:Pantograf_460_071_-_4._(Dana).jpg | Pohled 111 | CC BY-SA 4.0 | the cab end, its lamps, grille, hatch and plough; the cd livery and its number |
+| `photo-elektricka-jednotka-460-v-horni-lidci-02.jpg` | Elektrická jednotka 460 v Horní Lidči (02).jpg | https://commons.wikimedia.org/wiki/File:Elektrick%C3%A1_jednotka_460_v_Horn%C3%AD_Lid%C4%8Di_(02).jpg | Radim Holiš | CC BY-SA 3.0 cz | the right side of the motor car 460 084: bands and signs |
+| `photo-ostrava-svinov-souprava-cd-rady-460.jpg` | Ostrava-Svinov. souprava ČD řady 460.jpg | https://commons.wikimedia.org/wiki/File:Ostrava-Svinov._souprava_%C4%8CD_%C5%99ady_460.jpg | ŠJů (cs:ŠJů) | CC BY-SA 3.0 | the left side's cab end: bogie, ladders, casing, luggage door |
+| `photo-trinec-souprava-460-02.jpg` | Třinec, souprava 460 (02).jpg | https://commons.wikimedia.org/wiki/File:T%C5%99inec,_souprava_460_(02).jpg | ŠJů (cs:ŠJů) | CC BY-SA 3.0 | 460 003-7: the cd003 livery's front and left side |
+| `photo-trinec-souprava-460-sunuta-traktorem.jpg` | Třinec, souprava 460 sunutá traktorem.jpg | https://commons.wikimedia.org/wiki/File:T%C5%99inec,_souprava_460_sunut%C3%A1_traktorem.jpg | ŠJů (cs:ŠJů) | CC BY-SA 3.0 | the inner end of the right side: roof louvre, door, narrow window, emblem and plate |
+| `photo-retro-460.jpg` | RETRO 460.jpg | https://commons.wikimedia.org/wiki/File:RETRO_460.jpg | SisTheFirst | CC BY-SA 4.0 | 460 079-7: the csd livery's front, plough, twin lamp and number |
+| `photo-depo-v-malomericich-7.jpg` | Depo v Maloměřicích (7).jpg | https://commons.wikimedia.org/wiki/File:Depo_v_Malom%C4%9B%C5%99ic%C3%ADch_(7).jpg | Dezidor | CC BY 3.0 | the class 063 trailer: doors, windows, roof louvre, boxes under the floor |
