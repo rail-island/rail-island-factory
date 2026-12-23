@@ -190,16 +190,16 @@ function spec(l: Livery): LocoSpec {
 }
 
 /** A plate's face alone on a surface: two triangles a millimetre or more off it. */
-function flat(m: MeshBuilder, mat: string, at: Place, n: Vec3, u0: number, v0: number, u1: number, v1: number, d: number): void {
+export function flat(m: MeshBuilder, mat: string, at: Place, n: Vec3, u0: number, v0: number, u1: number, v1: number, d: number): void {
   const [a, b, cc, e] = [at(u0, v0, d), at(u1, v0, d), at(u1, v1, d), at(u0, v1, d)];
   m.facets(mat, [a, b, cc, a, cc, e], n);
 }
 
 /** One side of a thin convex sheet facing n. */
-const sheet = (m: MeshBuilder, mat: string, q: readonly Vec3[], n: Vec3) => m.facets(mat, q.slice(2).flatMap((p, k) => [q[0]!, q[k + 1]!, p]), n);
+export const sheet = (m: MeshBuilder, mat: string, q: readonly Vec3[], n: Vec3) => m.facets(mat, q.slice(2).flatMap((p, k) => [q[0]!, q[k + 1]!, p]), n);
 
 /** A flat part of the running gear on side s from |z| z0 to z1, its inner face left out where the frame hides it (`back` false). */
-function disc(m: MeshBuilder, mat: string, q: Ring, s: number, z0: number, z1: number, back = true): void {
+export function disc(m: MeshBuilder, mat: string, q: Ring, s: number, z0: number, z1: number, back = true): void {
   m.sweep(mat, "z", q, Math.min(s * z0, s * z1), q, Math.max(s * z0, s * z1), false);
   sheet(m, mat, q.map(([x, y]): Vec3 => [x, y, s * z1]), [0, 0, s]);
   if (back) sheet(m, mat, q.map(([x, y]): Vec3 => [x, y, s * z0]), [0, 0, -s]);
@@ -213,7 +213,7 @@ function post(m: MeshBuilder, x: number, z: number, y0: number, y1: number): voi
 }
 
 /** A text in the brass of the running numbers, its middle at (u, v). */
-function lettering(m: MeshBuilder, at: Place, n: Vec3, text: string, u: number, v: number, h: number, d: number, flip: boolean, weight = 0.16): void {
+export function lettering(m: MeshBuilder, at: Place, n: Vec3, text: string, u: number, v: number, h: number, d: number, flip: boolean, weight = 0.16): void {
   const w = wordWidth(text, h, { weight });
   m.facets("brass", letters(text, flip ? u + w / 2 : u - w / 2, v - h / 2, h, flip, { weight }).map(([a, b]) => at(a, b, d)), n);
 }
