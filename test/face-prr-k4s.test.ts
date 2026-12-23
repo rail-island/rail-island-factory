@@ -26,9 +26,13 @@ describe("the PRR K4s", () => {
   it("has a flat-topped firebox whose shoulders stand well outside the round barrel", () => {
     // at 45 degrees up the barrel's corner is 0.8 m out and 3.87 m high
     const corner = FIREBOX_FRONT.filter((p) => p[0] > 0.9 && p[1] > 4.1);
-    expect(corner.length).toBeGreaterThanOrEqual(3);
+    expect(corner.length).toBe(2);
     for (const p of corner) expect(Math.hypot(p[0], p[1] - 3.07)).toBeGreaterThan(1.135 + 0.25);
-    expect(FIREBOX_FRONT[2]![1]).toBeGreaterThan(FIREBOX_FRONT[0]![1] - 0.04);
+    // flat to 1 m either side of the centre, then a hard edge
+    expect(FIREBOX_FRONT[0]![0]).toBeGreaterThan(1);
+    // the crown and the joint's strap are painted apart from the sides, so that the box reads
+    const box0 = parts(m).filter((p) => p.id.includes("belpaire-firebox"));
+    for (const mat of ["crown", "hoop"]) expect(box0.some((p) => p.material === mat), mat).toBe(true);
     // it tapers down to the cab
     expect(FIREBOX_REAR[0]![1]).toBeLessThan(FIREBOX_FRONT[0]![1] - 0.1);
   });

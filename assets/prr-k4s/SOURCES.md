@@ -52,8 +52,10 @@ drawing's "length over all" starts; heights over the rail.
 - **Cylinder block** (drawing, front view): cylinder centre 1.13 m from the centre line at 1.03 m, the
   piston valve 6 in further out and 2 ft 2 in higher, one jacket round both 1.1 m long (5400, 1361).
 - **Domes**: 1361's long sand dome from 5.2 to 7.1 m, the low steam dome at 8.07 m.
-- **Belpaire firebox**: full section 1.17 m half width with a flat top at 4.29 m over the lagging,
-  4.13 m at the cab (drawing: 4.22 and 4.08 m without it), narrowing to 1.02 m at the shoulder there.
+- **Belpaire firebox**: flat top 4.29 m high and about 1.0 m either side of the centre over the lagging, 4.13 m at
+  the cab (drawing: 4.22 and 4.08 m without it), 1.2 m half width; its front leans back about 0.45 m from crown to
+  foot (3750's right side, the Altoona boiler). 1361's lagging hides the seams: the rivet rows follow 3750.
+- **Bands**: 1361 in 1969, one ahead of the sand dome, one between the domes, one behind the steam dome.
 - **Rods**: 0.17 m deep side rods, 0.19 to 0.23 m main rods; the expansion link at 5.72 m, 1.62 m high.
 - **Trailing truck** (5400): the frame's arch 1.33 m high over the axle box, its forward beam 0.36 to
   0.7 m over the rail.

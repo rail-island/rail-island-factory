@@ -9,7 +9,7 @@
 | id | title | arrangement | drivers | parameters | triangles (loco / tender) |
 |---|---|---|---|---|---|
 | `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 4,500 |
-| `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,600 / 4,300 |
+| `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
 | `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 11,600 / 3,800 |
 | `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
 
@@ -93,8 +93,9 @@ published 132 ft 9.25 in over both, its last axle 117 ft 7 in behind the engine'
 Its own module, `usK4s.ts`: 1361 with the postwar front end, parts unreadable on it taken from 3750 with the
 same front, never from the prewar slatted pilot (`assets/prr-k4s/SOURCES.md`, "Measurements").
 
-- **Boiler** - the conical course swells within 0.4 m into the lagged Belpaire firebox: flat top, square
-  shoulders 0.3 m outside the round barrel, tapering to the cab; the long sand dome, the steam turret's pipes.
+- **Boiler** - the Belpaire firebox is a square box with a hard shoulder edge, its flat front plate leaning back
+  downward where the round barrel ends; its top, straps and rivet heads are lighter than the sides, and the green is
+  lighter than life, or the faces merge in the thumbnail. Bands on the barrel, the long sand dome, the turret's pipes.
 - **Front** - the small door on its ring with dogs, keystone and curved grab irons, a rivet ring, the headlight over
   the turbo-generator's shelf, the platform, the braces, the solid cast pilot arched over the drop coupler.
 - **Gear** - cylinder and piston valve in one upright jacket under the ringed steam pipe, deep rods (the kit's

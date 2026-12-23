@@ -31,8 +31,8 @@ const TRAIL = 12.29;
 const SB = { x0: 1.43, x1: 3.09, y: 2.99, r: 1.05 };
 /** The rear rings the conical course widens to: from, centre height, radius. */
 const REAR = { x: 7.4, y: 3.07, r: 1.135 };
-/** The Belpaire firebox: where its front starts to swell out of the barrel, where it is full, the cab's front. */
-const BELPAIRE: Pt = [9.0, 9.36];
+/** The Belpaire firebox's front: its x at the crown, and at the foot (the throat leans back downward). */
+const BELPAIRE: Pt = [9.05, 9.5];
 const CAB: Pt = [12.97, 14.6];
 /** The running board: along the boiler, and the lower length ahead of the drivers. */
 const BOARD = 2.24;
@@ -46,14 +46,19 @@ const PALETTE: Record<string, MaterialSpec> = {
   knuckle: { color: "#3a3b3d", roughness: 0.7 },
   handrail: { color: "#6d7276", roughness: 0.5, metallic: 0.2 },
   // Brunswick green, near black; the smokebox and its front graphite
-  paint: { color: "#1f2c24", roughness: 0.5 },
+  // (the green a shade lighter than on the tin, as daylight shows it, so that the boiler's faces read)
+  paint: { color: "#27362d", roughness: 0.5 },
+  // the firebox's flat top and shoulder edge, which take the sky's light
+  crown: { color: "#3c4f45", roughness: 0.5 },
   band: { color: "#151d18", roughness: 0.6 },
+  // the boiler's bands and rivet heads, worn bright
+  hoop: { color: "#52625a", roughness: 0.45, metallic: 0.15 },
   wheel: { color: "#1c1d1f", roughness: 0.6 },
   frame: { color: "#1c1d1f", roughness: 0.65 },
   truck: { color: "#303437", roughness: 0.65 },
-  smokebox: { color: "#3b3e41", roughness: 0.7, metallic: 0.2 },
-  smokeboxRim: { color: "#4a4e52", roughness: 0.5, metallic: 0.3 },
-  door: { color: "#4b5053", roughness: 0.55, metallic: 0.25 },
+  smokebox: { color: "#474b4e", roughness: 0.7, metallic: 0.2 },
+  smokeboxRim: { color: "#5a5f63", roughness: 0.5, metallic: 0.3 },
+  door: { color: "#565b5e", roughness: 0.55, metallic: 0.25 },
   roof: { color: "#2a302c", roughness: 0.7 },
   gold: { color: "#d0a94f", roughness: 0.4, metallic: 0.2 },
   plateText: { color: "#d4b05a", roughness: 0.4 },
@@ -70,11 +75,14 @@ const PALETTE: Record<string, MaterialSpec> = {
 
 const at = (t: Steam, x: number, y: number, z: number): Vec3 => [t.X(x), y, z];
 
-/** A chain of rods through points in source coordinates. */
-function pipeRun(t: Steam, mat: string, pts: Vec3[], r: number, n = 6): void {
+/** A chain of rods through points in source coordinates, each running a little past its inner joints so that the bends close; only the ends are capped. */
+function pipeRun(t: Steam, mat: string, pts: Vec3[], r: number, n = 5): void {
   for (let i = 0; i + 1 < pts.length; i++) {
     const a = pts[i]!, b = pts[i + 1]!;
-    t.m.rod(mat, at(t, a[0], a[1], a[2]), at(t, b[0], b[1], b[2]), r, n, false);
+    const k = (r * 0.9) / Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    const ka = i === 0 ? 0 : -k, kb = i + 2 === pts.length ? 1 : 1 + k;
+    const on = (q: number): Vec3 => at(t, a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q, a[2] + (b[2] - a[2]) * q);
+    t.m.rod(mat, on(ka), on(kb), r, n, i === 0 || i + 2 === pts.length);
   }
 }
 
@@ -96,14 +104,16 @@ function ribbon(t: Steam, mat: string, s: number, outer: Pt[], inner: Pt[], a: n
 // ---------------------------------------------------------------------------
 // Boiler
 
-/** Angles from the crown (degrees) of the points the barrel's round and the firebox's square section share, right half. */
-const ANGLES = [10, 25, 36, 43, 50, 57, 75, 90, 110, 130, 155, 172];
-/** The firebox's right half [z, y] at its front: a flat top and square shoulders standing 0.3 m out of the round barrel. */
-export const FIREBOX_FRONT: Pt[] = [[0.33, 4.29], [0.7, 4.285], [0.95, 4.27], [1.07, 4.21], [1.14, 4.11], [1.16, 3.95], [1.17, 3.45], [1.17, 3.05], [1.15, 2.7], [1.13, 2.4], [1.1, 2.12], [0.5, 2.08]];
+/**
+ * The firebox's right half [z, y] at its front: a flat top to a hard shoulder edge standing 0.4 m out of the
+ * round barrel (radius 1.135 m about 3.07), upright sides.
+ */
+export const FIREBOX_FRONT: Pt[] = [[1.02, 4.29], [1.13, 4.2], [1.2, 3.2], [1.18, 2.6], [1.1, 2.12]];
 /** The same points at the cab: lower and narrower, the sides leaning in toward the top. */
-export const FIREBOX_REAR: Pt[] = [[0.3, 4.13], [0.6, 4.125], [0.83, 4.11], [0.94, 4.06], [1.0, 3.97], [1.02, 3.83], [1.04, 3.4], [1.06, 3.0], [1.08, 2.65], [1.09, 2.35], [1.09, 2.12], [0.5, 2.08]];
+export const FIREBOX_REAR: Pt[] = [[0.9, 4.13], [1.0, 4.05], [1.07, 3.2], [1.09, 2.6], [1.09, 2.12]];
+/** The front's slanted plane: the source x at a height. */
+const throatX = (y: number) => BELPAIRE[0] + ((BELPAIRE[1] - BELPAIRE[0]) * (4.29 - y)) / (4.29 - 2.12);
 
-const round = (r: number, y: number): Pt[] => ANGLES.map((a): Pt => [r * Math.sin((a * Math.PI) / 180), y + r * Math.cos((a * Math.PI) / 180)]);
 /** Between two half sections, point by point. */
 const between = (a: Pt[], b: Pt[], k: number): Pt[] => a.map((p, i): Pt => [p[0] + (b[i]![0] - p[0]) * k, p[1] + (b[i]![1] - p[1]) * k]);
 const closed = (half: Pt[]): Pt[] => [...half, ...[...half].reverse().map((p): Pt => [-p[0], p[1]])];
@@ -113,8 +123,8 @@ function dome(t: Steam, x: number, len: number, w: number, rows: Vec3[]): void {
   const ring = (k: number, dx: number): Pt[] => {
     const out: Pt[] = [];
     const straight = Math.max(0, len / 2 - w / 2);
-    for (let i = 0; i < 16; i++) {
-      const a = ((i + 0.5) / 16) * Math.PI * 2;
+    for (let i = 0; i < 14; i++) {
+      const a = ((i + 0.5) / 14) * Math.PI * 2;
       const c = Math.cos(a);
       out.push([t.X(x + dx) + k * ((c > 0 ? straight : -straight) + (w / 2) * c), -k * (w / 2) * Math.sin(a)]);
     }
@@ -134,27 +144,63 @@ function boiler(t: Steam): void {
   m.scope("saddle", () => t.section("cylinder", CYL.x0 + 0.04, CYL.x1 - 0.02, mirrored([[0.6, 0.95], [0.62, 1.6], [0.7, 2.0], [0.85, 2.4]])));
   m.scope("barrel", () => {
     m.sweep("paint", "x", ring(REAR.r, REAR.y), t.X(REAR.x), ring(SB.r - 0.02, SB.y), t.X(SB.x1), false);
-    t.cylX("paint", REAR.x, BELPAIRE[0], 0, REAR.y, REAR.r, n, false);
+    t.cylX("paint", REAR.x, BELPAIRE[1] + 0.02, 0, REAR.y, REAR.r, n);
     // the lagging's bands, and the smokebox's rear joint
-    for (const x of [3.12, 5.1, 7.3]) {
+    for (const x of [3.12, 5.1, 7.3, 8.72]) {
       const k = Math.min(1, (x - SB.x1) / (REAR.x - SB.x1));
-      t.cylX(x < 3.2 ? "smokeboxRim" : "band", x - 0.025, x + 0.025, 0, SB.y + k * (REAR.y - SB.y), SB.r + k * (REAR.r - SB.r + 0.02) + 0.006, n, false);
+      t.cylX(x < 3.2 ? "smokeboxRim" : "hoop", x - 0.03, x + 0.03, 0, SB.y + k * (REAR.y - SB.y), SB.r + k * (REAR.r - SB.r) + 0.02, n);
     }
   });
   m.scope("belpaire firebox", () => {
-    // the round barrel swells into the flat-topped firebox within 0.4 m, then tapers to the cab
-    const barrel = round(REAR.r + 0.02, REAR.y);
-    const steps: Pt[] = [[BELPAIRE[0] - 0.04, 0], [BELPAIRE[0] + 0.08, 0.16], [BELPAIRE[0] + 0.18, 0.62], [BELPAIRE[0] + 0.27, 0.93], [BELPAIRE[1], 1]];
-    for (let i = 0; i + 1 < steps.length; i++) {
-      const a = steps[i]!, b = steps[i + 1]!;
-      m.sweep("paint", "x", closed(between(barrel, FIREBOX_FRONT, b[1])), t.X(b[0]), closed(between(barrel, FIREBOX_FRONT, a[1])), t.X(a[0]), false);
+    // a square box whose front, a flat plate leaning back downward, meets the round barrel in a visible joint
+    const front = closed(FIREBOX_FRONT), rear = closed(FIREBOX_REAR);
+    const F = (i: number): Vec3 => at(t, throatX(front[i]![1]), front[i]![1], front[i]![0]);
+    const R = (i: number): Vec3 => at(t, CAB[0] + 0.05, rear[i]![1], rear[i]![0]);
+    const n = front.length;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const [p, q] = [front[i]!, front[j]!];
+      const mid: Vec3 = [0, (p[1] + q[1]) / 2 - 3.2, (p[0] + q[0]) / 2];
+      // the flat top and the shoulder edges, lighter
+      const top = p[1] > 4 && q[1] > 4;
+      m.facets(top ? "crown" : "paint", [F(i), F(j), R(j), F(i), R(j), R(i)], top && p[1] === q[1] ? [0, 1, 0] : mid);
     }
-    m.sweep("paint", "x", closed(FIREBOX_REAR), t.X(CAB[0] + 0.05), closed(FIREBOX_FRONT), t.X(BELPAIRE[1]), false);
-    // the band at the shoulder and one before the cab
-    for (const x of [9.56, 11.4]) {
-      const k = (x - BELPAIRE[1]) / (CAB[0] + 0.05 - BELPAIRE[1]);
-      const sec = closed(between(FIREBOX_FRONT, FIREBOX_REAR, k).map((p): Pt => [p[0] + 0.008, p[1] + 0.008]));
-      m.sweep("band", "x", sec, t.X(x + 0.025), sec, t.X(x - 0.025), false);
+    const plate: Vec3[] = [];
+    for (let i = 1; i + 1 < n; i++) plate.push(F(0), F(i), F(i + 1));
+    m.facets("paint", plate, [1, 0, 0]);
+    // the joint's strap round the front's edge, and the jacket's strap ahead of the cab
+    const strap = (k: number, w: number) => {
+      const edge = (e: number, d: number): Vec3[] => closed(between(FIREBOX_FRONT, FIREBOX_REAR, k).map((p): Pt => [p[0] + d, p[1] + (p[1] < 3 ? -d : d)])).map((p) => {
+        const x = throatX(p[1]);
+        return at(t, x + (CAB[0] + 0.05 - x) * k + e, p[1], p[0]);
+      });
+      const a = edge(-0.02, 0.018), b = edge(w, 0.018), c = edge(-0.02, -0.05), d = edge(w, -0.05);
+      for (let i = 0; i < a.length; i++) {
+        const j = (i + 1) % a.length;
+        const mid: Vec3 = [0, (a[i]![1] + a[j]![1]) / 2 - 3.2, (a[i]![2] + a[j]![2]) / 2];
+        m.facets("hoop", [a[i]!, a[j]!, b[j]!, a[i]!, b[j]!, b[i]!], mid);
+        m.facets("hoop", [a[i]!, a[j]!, c[j]!, a[i]!, c[j]!, c[i]!], [1, 0, 0]);
+        m.facets("hoop", [b[i]!, b[j]!, d[j]!, b[i]!, d[j]!, d[i]!], [-1, 0, 0]);
+      }
+    };
+    strap(0, 0.07);
+    strap(0.62, 0.05);
+    // rivet heads down the joint and along the shoulders
+    for (const s of [-1, 1]) {
+      const side = (k: number, y: number, x: number): Vec3 => {
+        const sec = between(FIREBOX_FRONT, FIREBOX_REAR, k);
+        const i = sec.findIndex((p) => p[1] <= y);
+        const [p, q] = [sec[i - 1]!, sec[i]!];
+        return at(t, x, y, s * (p[0] + ((q[0] - p[0]) * (p[1] - y)) / (p[1] - q[1]) + 0.012));
+      };
+      const head = (o: Vec3) => m.facets("hoop", [[-0.028, 0], [0, -0.028], [0.028, 0], [-0.028, 0], [0.028, 0], [0, 0.028]].map(([dx, dy]): Vec3 => [o[0] + dx!, o[1] + dy!, o[2]]), [0, 0, s]);
+      const kOf = (x: number, y: number) => (x - throatX(y)) / (CAB[0] + 0.05 - throatX(y));
+      for (let i = 0; i < 12; i++) { const y = 2.35 + i * 0.15, x = throatX(y) + 0.14; head(side(kOf(x, y), y, x)); }
+      for (const dy of [0.1, 0.24]) for (let i = 0; i < 16; i++) {
+        const x = 9.4 + i * 0.21;
+        const y = 4.2 - (0.15 * (x - BELPAIRE[0])) / 3.97 - dy;
+        head(side(kOf(x, y), y, x));
+      }
     }
     // its foot behind the rear driver, down to the ash pan
     t.box("paint", 10.2, CAB[0], 1.45, 2.14, -1.04, 1.04);
@@ -175,7 +221,7 @@ function boiler(t: Steam): void {
   m.scope("steam dome", () => dome(t, 8.07, 0.96, 0.96, [[4.05, 1.12, 0], [4.22, 1, 0], [4.36, 0.95, 0], [4.44, 0.8, 0], [4.47, 0.5, 0]]));
   m.scope("bell", () => {
     const x = 3.95;
-    t.cylY("bell", x, 0, 4.12, 4.16, 0.15, 10);
+    m.rod("bell", at(t, x, 4.12, 0), at(t, x, 4.17, 0), 0.15, 10);
     m.loft("bell", ngon(10, 0.14, 0, t.X(x), 0), 4.16, ngon(10, 0.085, 0, t.X(x), 0), 4.38, true);
     for (const s of [-1, 1]) t.sideBox("black", s, x - 0.03, x + 0.03, 4.0, 4.38, 0.17, 0.2);
     t.box("black", x - 0.03, x + 0.03, 4.38, 4.42, -0.2, 0.2);
@@ -190,15 +236,17 @@ function boiler(t: Steam): void {
     // the steam turret's casing ahead of the cab, its pipes over the firebox's shoulders
     t.section("black", 11.7, CAB[0], mirrored([[0.55, 4.05], [0.55, 4.24], [0.45, 4.31], [0, 4.33]]));
     for (const s of [-1, 1]) for (const x of [11.95, 12.5]) {
-      pipeRun(t, "pipe", [[x, 4.25, s * 0.5], [x, 4.19, s * 0.86], [x, 3.98, s * 1.07], [x, 3.4, s * 1.14], [x, BOARD, s * 1.16]], 0.05);
+      pipeRun(t, "pipe", [[x, 4.25, s * 0.5], [x, 4.21, s * 0.98], [x, 4.0, s * 1.11], [x, 3.2, s * 1.17], [x, BOARD, s * 1.17]], 0.05);
     }
   });
   m.scope("handrails", () => {
     const y = 3.52;
-    const pts: Pt[] = [[1.62, 1.0], [SB.x1, 1.0], [REAR.x, 1.13], [BELPAIRE[0], 1.14], [BELPAIRE[1], 1.25], [12.3, 1.12]];
+    const pts: Pt[] = [[1.62, 1.0], [SB.x1, 1.0], [REAR.x, 1.13], [9.0, 1.14], [9.3, 1.27], [12.3, 1.15]];
     for (const s of [-1, 1]) {
-      pipeRun(t, "handrail", pts.map((p): Vec3 => [p[0], y, s * p[1]]), 0.02);
-      for (const [x, z] of [[1.75, 1.0], [3.6, 1.015], [5.6, 1.075], [7.6, 1.13], [10.2, 1.22], [12.2, 1.125]] as const) t.sideBox("handrail", s, x - 0.015, x + 0.015, y - 0.015, y + 0.015, z - 0.13, z - 0.012);
+      pipeRun(t, "handrail", pts.map((p): Vec3 => [p[0], y, s * p[1]]), 0.02, 4);
+      // the coupling at its bend round the firebox's shoulder
+      t.sideBox("handrail", s, 9.27, 9.33, y - 0.024, y + 0.024, 1.245, 1.295);
+      for (const [x, z] of [[1.75, 1.0], [3.6, 1.015], [5.6, 1.075], [7.6, 1.13], [10.2, 1.235], [12.2, 1.155]] as const) t.sideBox("handrail", s, x - 0.015, x + 0.015, y - 0.015, y + 0.015, z - 0.13, z - 0.012);
     }
   });
   m.scope("sand pipes", () => {
@@ -206,7 +254,7 @@ function boiler(t: Steam): void {
       pipeRun(t, "pipe", [30, 60, 90, 115].map((deg, k): Vec3 => {
         const a = (deg * Math.PI) / 180;
         return [6.3 - k * 0.2, 3.045 + 1.125 * Math.cos(a), s * 1.125 * Math.sin(a)];
-      }), 0.025);
+      }), 0.025, 4);
     }
   });
 }
@@ -222,17 +270,12 @@ function smokeboxFront(t: Steam): void {
   m.scope("smokebox front ring", () => {
     m.tube("smokeboxRim", "x", 0, c, SB.r + 0.012, SB.r - 0.1, t.X(x0 + 0.05), t.X(x0 - 0.012), 24, Math.PI / 24);
     // rivet heads round the front ring, and round the smokebox ahead of the stack
-    const X = t.X(x0 - 0.012);
+    const X = t.X(x0 - 0.02);
     for (let k = 0; k < 36; k++) {
       const a = ((k + 0.5) / 36) * Math.PI * 2;
       const [z, y] = [Math.cos(a) * (SB.r - 0.045), c + Math.sin(a) * (SB.r - 0.045)];
       const q: Vec3[] = [[X, y - 0.02, z - 0.02], [X, y - 0.02, z + 0.02], [X, y + 0.02, z + 0.02], [X, y + 0.02, z - 0.02]];
-      const tip: Vec3 = [X + 0.018, y, z];
-      for (let i = 0; i < 4; i++) {
-        const p = q[i]!, r = q[(i + 1) % 4]!;
-        const mid: Vec3 = [0.03, (p[1] + r[1]) / 2 - y, (p[2] + r[2]) / 2 - z];
-        m.facets("steel", [p, r, tip], mid);
-      }
+      m.facets("steel", [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!], [1, 0, 0]);
     }
   });
   m.scope("smokebox door", () => {
@@ -401,11 +444,11 @@ function steamPipes(t: Steam): void {
   t.m.scope("steam pipes", () => {
     for (const s of [-1, 1]) {
       const P = (y: number, z: number): Vec3 => at(t, 2.46, y, s * z);
-      t.m.rod("smokebox", P(2.95, 0.93), P(2.42, 1.13), 0.215, 12, false);
-      t.m.rod("cover", P(2.42, 1.13), P(2.33, 1.165), 0.275, 12);
-      t.m.rod("cylinder", P(2.33, 1.165), P(2.26, 1.19), 0.24, 12, false);
-      t.m.rod("cover", P(2.26, 1.19), P(2.18, 1.22), 0.275, 12);
-      t.m.rod("cylinder", P(2.18, 1.22), P(1.85, 1.26), 0.235, 12, false);
+      t.m.rod("smokebox", P(2.95, 0.93), P(2.42, 1.13), 0.215, 10, false);
+      t.m.rod("cover", P(2.42, 1.13), P(2.33, 1.165), 0.275, 10);
+      t.m.rod("cylinder", P(2.33, 1.165), P(2.26, 1.19), 0.24, 10, false);
+      t.m.rod("cover", P(2.26, 1.19), P(2.18, 1.22), 0.275, 10);
+      t.m.rod("cylinder", P(2.18, 1.22), P(1.85, 1.26), 0.235, 10, false);
       // the relief valve's hand wheel ahead of it
       t.m.rod("cover", at(t, 2.5, 2.02, s * 1.5), at(t, 2.5, 2.02, s * 1.555), 0.12, 8);
     }
@@ -424,11 +467,11 @@ function sides(t: Steam): void {
   });
   m.scope("board pipes", () => {
     // the bundle of air and train pipes along the board's edge
-    for (const s of [-1, 1]) for (const dy of [0.1, 0.17, 0.24]) t.cylX("pipe", s > 0 ? 5.4 + dy : 9.9 + dy, CAB[0], s * 1.47, BOARD - dy, 0.022, 4, false);
+    for (const s of [-1, 1]) for (const dy of [0.1, 0.17, 0.24]) t.cylX("pipe", s > 0 ? 5.4 + dy : 9.9 + dy, CAB[0], s * 1.47, BOARD - dy, 0.022, 4);
   });
   const reservoir = (s: number, x0: number, x1: number) => {
     t.cylX("cylinder", x0, x1, s * 1.18, 1.88, 0.27, 14);
-    for (const k of [0.2, 0.5, 0.8]) t.cylX("band", x0 + (x1 - x0) * k - 0.02, x0 + (x1 - x0) * k + 0.02, s * 1.18, 1.88, 0.28, 14, false);
+    for (const k of [0.25, 0.75]) t.cylX("band", x0 + (x1 - x0) * k - 0.02, x0 + (x1 - x0) * k + 0.02, s * 1.18, 1.88, 0.276, 14);
   };
   m.scope("right side fittings", () => {
     // the air reservoir under the board, the power reverse on it, the tool box ahead of the drivers
@@ -451,10 +494,9 @@ function sides(t: Steam): void {
     t.sideBox("cover", -1, 7.98, 8.26, 2.68, 2.78, 1.2, 1.4);
     for (const x of [7.92, 8.34]) {
       t.cylY("cylinder", x, -1.27, 1.66, BOARD - 0.04, 0.2, 12, false);
-      t.cylY("cover", x, -1.27, 1.82, 1.86, 0.215, 12);
+      m.rod("cover", at(t, x, 1.82, -1.27), at(t, x, 1.86, -1.27), 0.215, 12);
+      m.rod("cover", at(t, x, 1.6, -1.27), at(t, x, 1.67, -1.27), 0.21, 12);
     }
-    t.m.prism("cover", ngon(12, 0.205, 0, t.X(7.92), -1.27), 1.6, 1.66, true);
-    t.m.prism("cover", ngon(12, 0.205, 0, t.X(8.34), -1.27), 1.6, 1.66, true);
     // its exhaust forward along the boiler
     pipeRun(t, "pipe", [[7.72, 2.45, -1.24], [4.6, 2.45, -1.12], [3.3, 2.3, -0.95]], 0.045);
     t.sideBox("cylinder", -1, 3.4, 4.15, BOARD_LOW, 2.4, 1.1, 1.46);
@@ -564,7 +606,7 @@ function trailingFrame(t: Steam): void {
   t.m.scope("trailing frame", () => {
     for (const s of [-1, 1]) t.sideBox("frame", s, 10.23, 14.45, 1.0, 1.5, 0.5, 0.64);
   });
-  t.m.scope("drawbar", () => t.box("black", 14.4, 14.86, 0.8, 1.0, -0.15, 0.15));
+  t.m.scope("drawbar", () => t.box("black", 13.9, 14.86, 0.92, 1.13, -0.15, 0.15));
 }
 
 /** The K4s, its number 1361. */
@@ -734,13 +776,15 @@ export function k4sTenderSpec(): LocoSpec {
  */
 export function k4sLod(tender: boolean, budget: number): MeshBuilder {
   if (tender) return steamLocoLod(k4sTenderSpec(), budget);
+  const full = k4sSpec();
   const spec: LocoSpec = {
-    ...k4sSpec(),
-    boiler: { x0: SB.x0, x1: BELPAIRE[0] + 0.2, y: 3.03, r: 1.06, smokebox: SB.x1 - SB.x0 },
+    ...full,
+    gear: { ...full.gear!, cylinderMat: "cylinder" },
+    boiler: { x0: SB.x0, x1: 9.2, y: 3.03, r: 1.06, smokebox: SB.x1 - SB.x0 },
     chimney: { x: 2.48, top: 4.57, r: 0.32 },
     domes: [{ x: 6.15, top: 4.55, r: 0.48, len: 1.9 }, { x: 8.07, top: 4.46, r: 0.46 }],
     runningBoard: { profile: [[SB.x0 + 0.1, 2.15], [CAB[0], 2.15]], half: 1.5, valance: 0.035 },
-    prisms: [{ name: "firebox", x0: BELPAIRE[0] + 0.15, x1: CAB[0] + 0.08, half: [[1.04, 1.5], [1.16, 2.2], [1.16, 3.95], [0.95, 4.22], [0, 4.23]] }],
+    prisms: [{ name: "firebox", x0: 9.15, x1: CAB[0] + 0.08, half: [[1.04, 1.5], [1.16, 2.2], [1.09, 4.21], [0, 4.21]] }],
   };
   const X = (x: number) => (spec.heads[0] + spec.heads[1]) / 2 - x;
   const lod = steamLodSpec(spec);
