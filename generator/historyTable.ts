@@ -469,6 +469,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ir-wap7": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 39342 and 31014 with caged windscreens, a leaning face, a raked cab window and a deep cattle guard." },
   ],
+  "proc-vehicle-ir-wdm2": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 16090 and 17182 with a rounded hood, a winged crest, a louvred grille, hooped corner rails and heavy three-axle bogies." },
+  ],
   "proc-vehicle-ir-wg": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as 10491 with a bolted silver smokebox front, stepped name board plates, a thicker boiler, tall maroon cylinder casings and full valve gear." },
   ],
