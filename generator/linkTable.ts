@@ -72,6 +72,18 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cta-5000": [
     { title: "Wikipedia: 5000-series (CTA)", url: "https://en.wikipedia.org/wiki/5000-series_(CTA)" },
   ],
+  "proc-vehicle-light-jet": [
+    { title: "Wikipedia: Learjet 45", url: "https://en.wikipedia.org/wiki/Learjet_45" },
+    { title: "Wikimedia Commons: Irish Air Corps, 258, Learjet 45 (37433216741).jpg", url: "https://commons.wikimedia.org/wiki/File:Irish_Air_Corps,_258,_Learjet_45_(37433216741).jpg" },
+    { title: "Wikimedia Commons: Bombardier Learjet 45XR - 33 - closeup portside door open.jpg", url: "https://commons.wikimedia.org/wiki/File:Bombardier_Learjet_45XR_-_33_-_closeup_portside_door_open.jpg" },
+    { title: "Wikimedia Commons: Bombardier Learjet 45 XR exterior.JPG", url: "https://commons.wikimedia.org/wiki/File:Bombardier_Learjet_45_XR_exterior.JPG" },
+    { title: "Wikimedia Commons: Bombardier Learjet 45 LN-AWF in Reykjavik.jpg", url: "https://commons.wikimedia.org/wiki/File:Bombardier_Learjet_45_LN-AWF_in_Reykjavik.jpg" },
+    { title: "Wikimedia Commons: Bombardier Learjet 45 M-ABEU (52049006625).jpg", url: "https://commons.wikimedia.org/wiki/File:Bombardier_Learjet_45_%E2%80%98M-ABEU%E2%80%99_(52049006625).jpg" },
+    { title: "Wikimedia Commons: Learjet 45 Rafael Luiz (15008584600).jpg", url: "https://commons.wikimedia.org/wiki/File:Learjet_45_Rafael_Luiz_(15008584600).jpg" },
+    { title: "Wikimedia Commons: Learjet 45 (561112136).jpg", url: "https://commons.wikimedia.org/wiki/File:Learjet_45_(561112136).jpg" },
+    { title: "Wikimedia Commons: Learjet-45-errachidia-01.jpg", url: "https://commons.wikimedia.org/wiki/File:Learjet-45-errachidia-01.jpg" },
+    { title: "Wikimedia Commons: Jetcall, D-CSOS, Learjet 45 (40659056593).jpg", url: "https://commons.wikimedia.org/wiki/File:Jetcall,_D-CSOS,_Learjet_45_(40659056593).jpg" },
+  ],
   "proc-vehicle-rah-tank-wagon": [
     { title: "Wikimedia Commons: W7716042-3356 stat Brniste2012.jpg", url: "https://commons.wikimedia.org/wiki/File:W7716042-3356_stat_Brniste2012.jpg" },
     { title: "Wikimedia Commons: W7716021-3354 stat Nymburk2012.jpg", url: "https://commons.wikimedia.org/wiki/File:W7716021-3354_stat_Nymburk2012.jpg" },
