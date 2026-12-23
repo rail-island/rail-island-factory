@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
 **Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar, at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-hst.test.ts`, `test/face-lms-black-five.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's cab face, layout and liveries), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts`, `generator/brClass158Face.ts` and `generator/brClass158Gear.ts` (the Class 158's cars, face and gear), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-hst.test.ts`, `test/face-lms-black-five.test.ts`, `test/face-br-class-158.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -276,37 +276,12 @@ real face, layout and paint, after the photographs in `assets/br-class-390/` (me
 
 ## The Class 158
 
-The Express Sprinter keeps the series kit's parameters and figures (the `C158` spec in
-`ukUnits.ts`), but its cars are drawn by `brClass158.ts` on the railcar kit the Class 142 uses
-(`dmuKit.ts`, `cabNose.ts`), after the photographs and the diagram in `assets/br-class-158/`.
-
-- **Body.** 21.9 m from the inner end wall to the cab front's foot, 22.57 m over the couplers,
-  2.70 m wide: the sides tucked in at the foot, upright to the cantrail, the roof's wide radius to
-  the 3.81 m crown. The cab-side window, a double plug door at each end of each side and nine
-  saloon windows between them (the diagram's layout); the side number at the inner end.
-- **Cab.** A flat face upright at the valance, then raked back as one plane from the lamps to the
-  top (0.2 m over 1.95 m) and rounding into the roof, its corners rounded in plan: the gangway
-  door in its black frame standing off the face, its leaf recessed (with a light in the Regional
-  Railways scheme); either side one black surround holding the windscreen, the running number
-  under the right one and the head, marker and tail lamps; the wipers; the valance sloping back
-  under the face with the coupler pocket and the BSI coupler at 0.9 m.
-- **Running gear.** Two air-sprung bogies 16.0 m apart about the car's centre (`unitBogie`),
-  2.6 m wheelbase on 0.84 m wheels; the engine, transmission, silencer, cooler, fuel and air tanks,
-  batteries and the air-conditioning plant between them; the air-conditioning unit with its grille
-  on the roof behind the cab, three vents and the exhaust stack at the inner end.
-- **Unit.** `train` couples two cars, the rear one turned, as two sections hinged at the coupling
-  plane under a bellows; a lone car keeps its gangway.
-- **Liveries.** `regional` (Regional Railways Express, 158 819, the default): light grey, the navy
-  window band and the navy and light blue lines under it, grey door leaves, the yellow end down to
-  the valance. `northern` (158 784): white, the blue panel over the cab end of each side back past
-  the first saloon window, its rear edge leaning, white door leaves, the yellow front over a dark
-  grey valance. Northern's emblem and circles are not drawn; the panel's curved edge is a straight,
-  leaning one.
-
-`test/brClass158.test.ts` checks the parameters, each livery's car (length over the couplers, the
-gauge, the budget, no coplanar faces), the raked face with the two windscreens and the gangway
-door, the doors and windows, the two bogies, the coupled unit's sections and supports and the
-distant models' budgets.
+The Express Sprinter keeps the series kit's parameters and figures (`C158` in `ukUnits.ts`); its cars are drawn on the railcar
+kit (`dmuKit.ts`) by `brClass158.ts` (body, layout, liveries, distant model), `brClass158Face.ts` (the nearly upright cab face,
+the gangway standing 0.32 m before it from the coupler to 3.49 m, the rectangular lamp units, the black recesses, the one-piece
+valance) and `brClass158Gear.ts` (bogies, underfloor equipment that differs by side, roof units); the measurements are comments
+there. A lone car shows its inner gangway; `train` couples two under a bellows. The destination text is not drawn, and the
+inner end wall and the exhaust's side are assumed. Tests: `test/brClass158.test.ts`, `test/face-br-class-158.test.ts`.
 
 ## Tests
 
