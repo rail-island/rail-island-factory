@@ -18,8 +18,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-cp-2277-lavradio-01-20.jpg` | CP 2277, Lavradio. 01-20.jpg | https://commons.wikimedia.org/wiki/File:CP_2277,_Lavradio._01-20.jpg | Rúdisicyon | CC BY-SA 4.0 | 2277 head on at 364 px/m: every height and half width of the face - windscreen, display cap, lamps, seams, bumper |
 | `photo-cp-2278-9735135683.jpg` | CP 2278 (9735135683).jpg | https://commons.wikimedia.org/wiki/File:CP_2278_(9735135683).jpg | Nelso Silva | CC BY-SA 2.0 | 2278: the yellow livery drawn with its chevrons, emblem and number; yellow doors, steps and window line |
 | `photo-cp-2240-rio-tinto-14935777950.jpg` | CP 2240 - Rio Tinto (14935777950).jpg | https://commons.wikimedia.org/wiki/File:CP_2240_-_Rio_Tinto_(14935777950).jpg | Tiago Miranda from Valongo, Portugal | CC BY 2.0 | a second view at Rio Tinto, cross-check |
-| `photo-cp-2264.jpg` | CP 2264.jpg | https://commons.wikimedia.org/wiki/File:CP_2264.jpg | Victor Brito | CC BY-SA 3.0 | shape, proportions and colours |
-| `photo-dupla-de-2240-s-em-souselas-5135504080.jpg` | Dupla de 2240's em Souselas (5135504080).jpg | https://commons.wikimedia.org/wiki/File:Dupla_de_2240%27s_em_Souselas_(5135504080).jpg | Nelso Silva | CC BY-SA 2.0 | shape, proportions and colours |
+| `photo-cp-2264.jpg` | CP 2264.jpg | https://commons.wikimedia.org/wiki/File:CP_2264.jpg | Victor Brito | CC BY-SA 3.0 | 2264 from above: the yellow livery's roof - grey air conditioning and walkway - and its yellow doors, cross-check |
+| `photo-dupla-de-2240-s-em-souselas-5135504080.jpg` | Dupla de 2240's em Souselas (5135504080).jpg | https://commons.wikimedia.org/wiki/File:Dupla_de_2240%27s_em_Souselas_(5135504080).jpg | Nelso Silva | CC BY-SA 2.0 | 2285 (Souselas): the red and blue front with its emblem and number, the corner column, cross-check |
 
 ## Published figures
 
