@@ -107,7 +107,27 @@ Not redrawn yet.
 
 ## br-class-55
 
-Not redrawn yet.
+Drawn by `brClass55.ts` (paint, LOD), `brClass55Body.ts`, `brClass55Nose.ts` and `brClass55Under.ts`, measured
+on eleven photographs (`assets/br-class-55/SOURCES.md`). Each livery is one photographed locomotive.
+
+- **Nose.** Big and bulky: 1.7 m long, as wide as the body, its crown only 0.65 m under the roof; the plan
+  one broad bow into the flanks, the top edge rolled over. The skirt hangs down round the buffers in round
+  casings and is cut away between them. A wide box stands on the face, with a lamp and a slot below it.
+- **Cab.** High, with **two** large curved windscreens and one pillar under an arched brow, swept back to a
+  point low on the side; horns on the nose's shoulders.
+- **Point symmetry.** Both sides read the same: the nose at the reader's left has the tall two-panel louvre,
+  the one at the right is plain (`brBlue`: a hatch).
+- **Sides.** The door behind each cab with rails, a steel sill and a foothole; three windows, a louvre over
+  the nameplate, three windows; two long grilles of seven bays rolled into the roof, a plain panel between.
+- **Roof.** Two engine rooms, each with two round radiator fans under mesh, between bulkhead bands.
+- **`twoToneGreen`, D9009 Alycidon.** Headcode 2A16 in its silver frame, small yellow panel, lime band, cream
+  cab with a quarter light, red buffer shanks, crest and number under each cab, grey crown. The nose top is
+  green (pale in photographs: sky glare).
+- **`brBlue`, 55 019 Royal Highland Fusilier.** The box plated over with two marker lamps, yellow end round the
+  corners, double arrows, the number once a side, a two-line nameplate, oval buffers.
+- **Running gear.** Co bogies 13.72 m apart, paired coils, brake cylinders over the frame; two tanks a side.
+
+`test/face-br-class-55.test.ts` checks these.
 
 ## br-class-66
 

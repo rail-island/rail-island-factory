@@ -44,7 +44,7 @@ const lerp = (t: readonly Pt[], y: number): number => {
 };
 
 /** Inside a convex counter-clockwise outline. */
-function within(pts: readonly Pt[], x: number, y: number): boolean {
+export function within(pts: readonly Pt[], x: number, y: number): boolean {
   for (let i = 0; i < pts.length; i++) {
     const a = pts[i]!, b = pts[(i + 1) % pts.length]!, dx = b[0] - a[0], dy = b[1] - a[1];
     if (dx * (y - a[1]) - dy * (x - a[0]) < 0) return false;
@@ -52,21 +52,21 @@ function within(pts: readonly Pt[], x: number, y: number): boolean {
   return true;
 }
 
-const off = (n: CabNose, lat: number, y: number, o: number): Vec3 => {
+export const off = (n: CabNose, lat: number, y: number, o: number): Vec3 => {
   const f = n.frameAt(lat, y);
   return [f.p[0] + f.n[0] * o, f.p[1] + f.n[1] * o, f.p[2] + f.n[2] * o];
 };
 /** A flat outline standing level (facing straight ahead) at x0 .. x1, lat seen from ahead. */
-function boss(m: MeshBuilder, mat: string, e: number, q: ReadonlyArray<readonly [number, number]>, x0: number, x1: number): void {
+export function boss(m: MeshBuilder, mat: string, e: number, q: ReadonlyArray<readonly [number, number]>, x0: number, x1: number): void {
   const r = q.map(([lat, y]): [number, number] => [-e * lat, y]);
   m.sweep(mat, "x", r, e * x0, r, e * x1, false);
   face(m, mat, e, q, x1);
 }
-function face(m: MeshBuilder, mat: string, e: number, q: ReadonlyArray<readonly [number, number]>, x: number): void {
+export function face(m: MeshBuilder, mat: string, e: number, q: ReadonlyArray<readonly [number, number]>, x: number): void {
   surfaceDecal(m, mat, (lat, y) => [e * x, y, -e * lat], [e, 0, 0], [q.map(([a, b]): [number, number] => [a, b])], 0);
 }
 /** Lettering facing straight ahead at x, centred at lat. */
-function ahead(m: MeshBuilder, mat: string, e: number, text: string, lat: number, y: number, h: number, x: number): void {
+export function ahead(m: MeshBuilder, mat: string, e: number, text: string, lat: number, y: number, h: number, x: number): void {
   const w = h * 0.5, gap = h * 0.24;
   m.facets(mat, strokeText(text, lat - strokeWidth(text, w, gap) / 2, y, h, w, gap, false, h * 0.13).map(([u, v]): Vec3 => [e * x, v, -e * u]), [e, 0, 0]);
 }
