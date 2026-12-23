@@ -107,6 +107,7 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     ["proc-vehicle-leyland-national", 1.0, 1, false],
     ["proc-vehicle-mb-o305", 1.0, 1, false],
     ["proc-vehicle-skoda-14tr", 1.0, 1, false],
+    ["proc-vehicle-skoda-24tr", 0.96, 1, false],
     ["proc-vehicle-adl-enviro400", 1.0, 1, false],
     ["proc-vehicle-karosa-sm11", 1.0, 1, false],
     ["proc-vehicle-liaz-677", 1.0, 1, false],

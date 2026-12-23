@@ -790,6 +790,7 @@
     "proc-vehicle-skoda-14tr": 336,
     "proc-vehicle-skoda-15t": 727,
     "proc-vehicle-skoda-15tr": 337,
+    "proc-vehicle-skoda-24tr": 912,
     "proc-vehicle-skoda-29t": 729,
     "proc-vehicle-skoda-706-rt": 377,
     "proc-vehicle-skoda-706-rto": 477,
@@ -6890,6 +6891,22 @@
       "proc-vehicle-skoda-15tr?": {
         "id": 862,
         "size": 6
+      },
+      "proc-vehicle-skoda-24tr?": {
+        "id": 3599,
+        "size": 4
+      },
+      "proc-vehicle-skoda-24tr?livery=marienbad": {
+        "id": 3607,
+        "size": 4
+      },
+      "proc-vehicle-skoda-24tr?livery=plzen": {
+        "id": 3603,
+        "size": 4
+      },
+      "proc-vehicle-skoda-24tr?livery=prototype": {
+        "id": 3611,
+        "size": 4
       },
       "proc-vehicle-skoda-29t?": {
         "id": 2396,

@@ -2141,6 +2141,17 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: \u00dast\u00ed nad Labem, V Rokli, trolejbus 521.jpg", url: "https://commons.wikimedia.org/wiki/File:%C3%9Ast%C3%AD_nad_Labem,_V_Rokli,_trolejbus_521.jpg" },
     { title: "Wikimedia Commons: D\u016flce, trolejbus 542.jpg", url: "https://commons.wikimedia.org/wiki/File:D%C5%AFlce,_trolejbus_542.jpg" },
   ],
+  "proc-vehicle-skoda-24tr": [
+    { title: "Wikipedia (cs): \u0160koda 24Tr", url: "https://cs.wikipedia.org/wiki/%C5%A0koda_24Tr" },
+    { title: "Wikimedia Commons: Trolej 24Tr.JPG", url: "https://commons.wikimedia.org/wiki/File:Trolej_24Tr.JPG" },
+    { title: "Wikimedia Commons: 24Tr-IRISBUS-Plzen.jpg", url: "https://commons.wikimedia.org/wiki/File:24Tr-IRISBUS-Plzen.jpg" },
+    { title: "Wikimedia Commons: Trolejbus \u0160KODA 24Tr prototyp MDML 51 (Mari\u00e1nsk\u00e9 L\u00e1zn\u011b - Reitenbergerova).jpg", url: "https://commons.wikimedia.org/wiki/File:Trolejbus_%C5%A0KODA_24Tr_prototyp_MDML_51_(Mari%C3%A1nsk%C3%A9_L%C3%A1zn%C4%9B_-_Reitenbergerova).jpg" },
+    { title: "Wikimedia Commons: Zl\u00edn, \u0160koda 24Tr Irisbus Citybus \u010d. 203.jpg", url: "https://commons.wikimedia.org/wiki/File:Zl%C3%ADn,_%C5%A0koda_24Tr_Irisbus_Citybus_%C4%8D._203.jpg" },
+    { title: "Wikimedia Commons: Zlin - DSZO - Skoda 24Tr Agora.jpg", url: "https://commons.wikimedia.org/wiki/File:Zlin_-_DSZO_-_Skoda_24Tr_Agora.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 24Tr Irisbus Citybus.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_24Tr_Irisbus_Citybus.jpg" },
+    { title: "Wikimedia Commons: \u0160koda 26Tr - 567 (DP Plze\u0148) a \u0160koda 24Tr Citybus - 501 (DP Plze\u0148).jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda_26Tr_-_567_(DP_Plze%C5%88)_a_%C5%A0koda_24Tr_Citybus_-_501_(DP_Plze%C5%88).jpg" },
+    { title: "Wikimedia Commons: Trolejbusy \u0160KODA 24Tr MDML 52 & 55 (Mari\u00e1nsk\u00e9 L\u00e1zn\u011b - City Service).jpg", url: "https://commons.wikimedia.org/wiki/File:Trolejbusy_%C5%A0KODA_24Tr_MDML_52_%26_55_(Mari%C3%A1nsk%C3%A9_L%C3%A1zn%C4%9B_-_City_Service).jpg" },
+  ],
   "proc-vehicle-skoda-29t": [
     { title: "Wikipedia: \u0160koda 29 T", url: "https://en.wikipedia.org/wiki/%C5%A0koda_29_T" },
     { title: "Wikimedia Commons: \u0160koda-29-T.jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%A0koda-29-T.jpg" },

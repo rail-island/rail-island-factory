@@ -356,6 +356,20 @@ The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red
 - **Differs**: car 542 wears an advertisement, so the tail's paint follows the sides' bands; the light hoop in the middle of
   the bellows is left out (a joint has one material).
 
+## skoda-24tr
+
+`generator/skoda24tr.ts` on the Citybus 12M's body (`citybus.ts`). Front head-on from Zlin No. 203 (98 px/m), the roof's
+layout by a projective fit over the axles of Marianske Lazne No. 52.
+
+- **Front**: the Citybus's, with the Skoda badge on a bumper without a registration plate (its bare recess stays), fog
+  lamps under the black corner bars, the operator's mark and number.
+- **Roof**: a white air conditioner behind the display; the traction container's bevelled hood, 1.3-6.0 m from the nose, with
+  a raised lid; the poles in the well at its end, silver below and yellow above; side boards over the rear half with the
+  brake resistors open between them.
+- **Side**: louvres down both rear corners, short under the roof and slanted below; Plzen's green roof rail.
+- **Differs**: no free photograph of the tail was found, so it is the Citybus's, and No. 52's white is carried across it;
+  the advertisements on the side boards and the small lettering are left out.
+
 ## solaris-urbino-15
 
 `generator/solarisUrbino15.ts`; the third generation (2005 on) as PMDP Plzen No. 501. Front fitted at about

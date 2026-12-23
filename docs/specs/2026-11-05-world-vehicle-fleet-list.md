@@ -284,6 +284,7 @@ and 18M, Mercedes-Benz Citaro, O 345 G, Solaris Urbino 15, Bus 1. Trolleybuses (
 | 43d | `veh-irisbus-crossway-le` | Irisbus Crossway LE | CZ | 2007 | low entry; a player's request | version: LE, LE City; livery |
 | 44 | `veh-skoda-14tr` | Skoda 14Tr | CZ | 1982 | trolley | livery |
 | 45 | `veh-skoda-15tr` | Skoda 15Tr | CZ | 1988 | articulated, trolley | livery |
+| 45b | `veh-skoda-24tr` | Skoda 24Tr | CZ | 2004 | low floor, trolley, Citybus body; a player's request | livery |
 | 46 | `veh-ikarus-55` | Ikarus 55 | HU | 1953 | coach, rear engine | - |
 | 47 | `veh-ikarus-260` | Ikarus 260 | HU | 1971 | city bus | livery |
 | 48 | `veh-ikarus-280` | Ikarus 280 | HU | 1973 | articulated | livery |

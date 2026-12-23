@@ -119,8 +119,12 @@ export interface WorldBusSpec {
   /** Roof pods: metres from the nose, half width, top, material. */
   roof?: ReadonlyArray<readonly [number, number, number, number, string]>;
   mirrors: "ear" | "arm" | "none";
-  /** A trolleybus's poles: where their bases stand, metres from the nose. */
-  trolley?: { at: number };
+  /**
+   * A trolleybus's poles: where their bases stand, metres from the nose; `hinge` how high they turn where
+   * not 0.3 m over the roof (the design then draws their base itself, in its extras), `tip` the colour of
+   * the poles' outer halves where it differs.
+   */
+  trolley?: { at: number; hinge?: number; tip?: string };
   maxSteerDeg?: number;
   maxBendDeg?: number;
   /** A bonnet ahead of the shell; the spec's lamps and grille are then on it. */
@@ -488,11 +492,12 @@ function deck(c: CityCtx, s: WorldBusSpec): void {
  */
 function trolleyPoles(c: CityCtx, s: WorldBusSpec): void {
   const xb = c.x(s.trolley!.at);
-  const yb = s.height + 0.3; // the poles' hinge, on the base frame
-  c.d.roofItem(xb - 0.7, xb + 0.5, -0.45, 0.45, s.height - 0.08, yb - 0.1, "pole");
+  const own = s.trolley!.hinge !== undefined;
+  const yb = s.trolley!.hinge ?? s.height + 0.3; // the poles' hinge, on the base frame
+  if (!own) c.d.roofItem(xb - 0.7, xb + 0.5, -0.45, 0.45, s.height - 0.08, yb - 0.1, "pole");
   c.d.fit("trolley poles", xb, () => {
     const m = c.m();
-    roofBase(m, xb, s.height - 0.08, yb);
+    if (!own) roofBase(m, xb, s.height - 0.08, yb);
     // the angle a pole lies at, and its raised angle whose shoe top touches the wire
     const shoe = 0.06;
     const shoeR = 0.035;
@@ -503,7 +508,10 @@ function trolleyPoles(c: CityCtx, s: WorldBusSpec): void {
       liftable(m, "trolleypole", (mm, lift) => {
         const a = down + (up - down) * lift;
         const tip: [number, number, number] = [xb - POLE_LENGTH * Math.cos(a), yb + POLE_LENGTH * Math.sin(a), z];
-        mm.rod("pole", [xb, yb, z], tip, 0.03, 6);
+        const at = (k: number): [number, number, number] => [xb - k * POLE_LENGTH * Math.cos(a), yb + k * POLE_LENGTH * Math.sin(a), z];
+        const outer = s.trolley!.tip;
+        mm.rod("pole", [xb, yb, z], outer ? at(0.45) : tip, outer ? 0.036 : 0.03, 6);
+        if (outer) mm.rod(outer, at(0.445), tip, 0.028, 6);
         // the shoe on the pole's end: it stays level as the pole swings (a piece of its own)
         mm.rod("frame", [tip[0] - 0.1, tip[1] + shoe, z], [tip[0] + 0.1, tip[1] + shoe, z], shoeR, 6);
       });

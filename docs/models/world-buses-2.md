@@ -43,6 +43,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |
+| `veh-skoda-24tr` | Skoda 24Tr | city, trolley | 11.99 x 2.5 x 2.92 (roof gear 3.5) | 2.71 / 8.83 | 3 | 2004 / 99 | about 9,700 |
 | `veh-sor-nb12` | SOR NB 12 | city | 12 x 2.55 x 3 | 2.8 / 8.7 | 3 | 2010 / 100 | 2,956 |
 | `veh-ikarus-55` | Ikarus 55 | coach | 9.5 x 2.5 x 3 | 2 / 6.7 | 1 | 1953 / 41 | 2,564 |
 | `veh-laz-695` | LAZ-695 | city | 9.19 x 2.5 x 3 | 2.3 / 6.5 | 2 | 1956 / 67 | 2,871 |
@@ -176,6 +177,13 @@ Crossway LE's `version` and `livery`, whose lettering and bands differ by operat
   the sides); `fuel` (title "Fuel") `cng` (default, the C 12 G: the bottles under the two-stepped
   hood over the front half, 0.35 m over the roof) or `diesel` (the C 12 D: a short conditioner's
   hood alone; 10.9 t against the C 12 G's 11.6 t, both 210 kW).
+
+- **Skoda 24Tr** (a player's request): the trolleybus on the Citybus 12M's body, the first 22 of the type; the
+  Citelis-bodied ones are not modelled. `skoda24tr.ts` draws the ends and sides through `citybus.ts`
+  (`Citybus.own`: its marks in place of the bus's) and the roof itself; the poles are the kit's, on a base of its own
+  (`WorldBusSpec.trolley` `hinge`, `tip`). `livery` (title "Livery") `zlin` ("DSZO Zlín", default: No. 203), `plzen`
+  ("PMDP Plzeň": No. 503), `marienbad` ("MDML 52": Marianske Lazne's, a white roof and rear corners on orange and blue) or
+  `prototype` ("MDML 51": the white prototype).
 
 - `livery` (title "Livery"): two operators' colours, the default first, each value's title
   the operator's name, kept verbatim in every language (`text/verbatim.json`): Ribble /
