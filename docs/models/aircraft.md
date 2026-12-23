@@ -6,7 +6,7 @@ two-seat airplane), the reference GLBs and photos they reproduce,
 their axes, datums, sizes and triangle budget, the airline liveries of the A380 and the
 737, the small airplane's colours, the retractable-gear parts, the body/decal technique they are built with, and where
 they deviate from the references.
-**Code** - `generator/aircraft.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
+**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
 **See also** - [vehicles.md](vehicles.md) (the road and rail vehicles, `sweep`, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -22,7 +22,7 @@ saved maps: never rename one.**
 | id | reference GLB | photos | axes | size x / y / z (m) | triangles (reference) |
 |---|---|---|---|---|---|
 | `veh-aero-a10` | `aero-a10.glb` | `assets/aero-a10/` | fuselage on Z, nose +Z, wings on X | 14.68 / 3.99 / 10.23 | about 2 150 (10 852) |
-| `veh-airbus-a380` | `airbus-a380.glb` | `assets/airbus-a380/` | fuselage on Z, nose +Z, wings on X | 78.86 / 23.50 / 74.30 | about 8 800 (16 748) |
+| `veh-airbus-a380` | `airbus-a380.glb` | `assets/airbus-a380/` | fuselage on Z, nose +Z, wings on X | 78.86 / 23.50 / 74.30 | about 8 400, a livery up to 10 000 (16 748); `a380.ts`, `test/face-airbus-a380.test.ts` |
 | `veh-boeing-737` | (the earlier factory model) | - | fuselage on X, nose -X, wings on Z | 39.48 / 12.55 / 35.78 | about 4 500 |
 | `veh-light-jet` | `light-jet.glb` | `assets/light-jet/` | fuselage on X, nose +X, wings on Z | 17.60 / 6.16 / 15.30 | about 3 250 (15 064) |
 | `veh-small-airplane` | `assets/small-airplane/small-airplane.glb` (community model, not a game asset) | `assets/small-airplane/` | fuselage on Z, nose +Z, wings on X | 8.76 / 2.17 / 7.46 | about 3 050 (20 006) |
@@ -54,18 +54,13 @@ propeller aircraft the spin treatment.
 
 ### Airbus A380
 
-Real size, nose at +Z. Its default livery is the reference's neutral one: white
-fuselage, alloy wings and tail, the navy fin and exhaust plugs; five airline liveries
-are a parameter (see Liveries). The fuselage is 21 stations of a 32-point oval
-(exponent 2.1) measured off the reference, closed by a cone at the nose. Two decks of
-windows every 1.05 m (the reference has one every 1.62 m; the photo shows them close
-set), broken by five main-deck and three upper-deck doors drawn as light grey panels,
-two cockpit side panes a side and a windscreen wrapping onto the nose. A belly fairing,
-wing-root fairings, an APU exhaust. The wing is cranked and swept with dihedral (six
-airfoil stations from the reference: root chord 17.7 m, tip 2.7 m), with wingtip
-fences and four flap-track fairings a side (the photo). Four nacelles (intake lip,
-dark fan face and spinner, alloy nozzle, navy plug) on pylons ahead of and under the
-leading edge, the tailplane and the fin.
+Drawn by its own module, `generator/a380.ts`, whose header holds the measurements: the
+three-view and photographs in `assets/airbus-a380/`, in the reference's box (nose +Z). A
+deep double-deck fuselage with the tall forehead over the low six-pane cockpit, both window
+rows and eight doors a side, the belly fairing, the gull-bent wing with fences and five
+flap-track fairings a side, four engines, the long swept fin and 22 wheels. `paint` cuts the
+faces of the hull and the fin along the exact edges of a livery's fields, so a field runs
+from one onto the other; windows, doors and titles are cut along the faces they lie on.
 
 ### Boeing 737-800
 
@@ -139,11 +134,11 @@ other aircraft's glazing, and there is no cabin interior.
 The A380, 737, MD-11 and 747 take a `livery` parameter (a finish parameter); its first value,
 `neutral`, is the default, so the exported GLB of the A380 is the same as before the
 liveries existed. The others reproduce the colour fields of the main carriers'
-schemes, with simplified tail emblems and no titles:
+schemes, with simplified tail emblems and (but for the A380) no titles:
 
 | design | liveries |
 |---|---|
-| A380 | `neutral`, `emirates` (UAE flag on the fin), `singapore` (blue fin, yellow bird, blue and yellow lower cheatline), `qantas` (red fin, white kangaroo, silver band onto the rear fuselage), `lufthansa` (2018: dark blue fin running onto the rear fuselage, crane ring), `britishAirways` (midnight blue belly, red speedmarque, Union flag fin) |
+| A380 | with title and registration as photographed: `neutral`, `emirates` (A6-EDY, UAE flag from the belly up the fin), `singapore` (9V-SKK, gold bird on navy, navy, orange and gold bands), `qantas` (VH-OQJ, red tail, white kangaroo, silver edge), `lufthansa` (D-AIMA, the crane's yellow disc on the navy fin, grey belly), `britishAirways` (G-XLEA, navy belly and engines, speedmarque, waving flag fin) |
 | 737 | `neutral` (navy fin and winglets), `ryanair` (blue belly, engines and fin, yellow harp), `southwest` (Heart: bold blue over silver, sunrise yellow and warm red stripes), `united` (2019: runway grey belly, rhapsody blue swoop, blue fin with globe, blue engines), `klm` (sky blue over white, dark blue cheatline, white crown), `turkish` (red fin with white roundel) |
 
 A `Livery` (`aircraft.ts`) gives the fuselage paint `skin(s, a)` by section height
@@ -191,9 +186,8 @@ ever and has no parts.
 - The A.10's struts and wires are thinner polygons than the reference's (4 to 6
   sides), and its windows are round-topped as in the photo rather than rounded
   rectangles.
-- The A380 has more, smaller-spaced windows than the reference, adds doors, flap-track
-  fairings and a windscreen on the nose, and colours the belly fairing light grey
-  instead of alloy.
+- The A380 keeps the reference's box but not its shapes: the real aircraft is 72.72 m long,
+  79.75 m across and 24.09 m tall.
 - The light jet adds the photo's red cheatline and winglet band, a drooped nose and a
   raked windscreen (the reference's fuselage is a plain body of revolution), and has
   twin nose wheels where the reference has one.

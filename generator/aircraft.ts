@@ -34,6 +34,7 @@ import { block } from "./vehicleParts.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { airLod, lodAxleWheel, lodBar, type AirEngine, type AirFin, type AirLodSpec, type AirWing } from "./lodAir.ts";
 import { LOD_GLASS, lodPolygon } from "./lodKit.ts";
+import { A380_PARAMS, a380, a380Lod } from "./a380.ts";
 import { BLUR_MATERIAL, BLUR_SPEC, blurDisc, lodBlurDisc, turnPropellers } from "./propellers.ts";
 
 // The colours are the reference models' own. Metal is only mildly metallic:
@@ -896,43 +897,10 @@ export function aeroA10(): MeshBuilder {
 
 // --- the Airbus A380 ------------------------------------------------------------------
 //
-// The double-deck airliner at its real size (72.7 m long here as in the
-// reference, 78.9 m span, 23.5 m tall), nose at +Z. A tall oval fuselage with
-// two rows of windows and the doors, the cockpit glazing below the upper deck,
-// a belly fairing, a cranked swept wing with dihedral, four engines with their
-// pylons, wingtip fences and flap-track fairings, the tailplane and the fin in
-// the reference's neutral navy livery (the photo's airline livery is not
-// copied). The gear -- a twin-wheel nose leg, two four-wheel wing bogies and two
-// six-wheel body bogies -- is the part "gear", the rest is "airframe".
+// Drawn by its own module (a380.ts).
 
-/** (z, half-width, bottom, top, height of the widest point), measured off the reference. */
-const A380_FUSELAGE: Array<[number, number, number, number, number]> = [
-  [-36.3, 0.16, 8.61, 8.99, 8.8], [-35.4, 0.54, 7.98, 9.24, 8.61], [-34, 0.96, 7.2, 9.46, 8.33],
-  [-32, 1.46, 6.24, 9.69, 7.96], [-30, 1.89, 5.41, 9.86, 7.64], [-28, 2.28, 4.66, 10.03, 7.35],
-  [-26, 2.64, 3.99, 10.2, 7.09], [-24, 2.93, 3.44, 10.33, 6.88], [-22, 3.18, 2.97, 10.45, 6.71],
-  [-20, 3.37, 2.6, 10.54, 6.57], [-18, 3.5, 2.36, 10.59, 6.48], [-16, 3.57, 2.22, 10.62, 6.42],
-  [23, 3.57, 2.2, 10.6, 6.4], [25.5, 3.53, 2.24, 10.56, 6.4], [28, 3.41, 2.39, 10.41, 6.4],
-  [30, 3.18, 2.61, 10.09, 6.35], [31.5, 2.89, 2.85, 9.65, 6.25], [33, 2.5, 3.15, 9.03, 6.09],
-  [34.3, 2.02, 3.54, 8.28, 5.91], [35.3, 1.43, 4.06, 7.42, 5.74], [36, 0.8, 4.67, 6.56, 5.61],
-];
-const A380_NOSE: Vec3 = [0, 5.6, 36.3];
-const A380_WING: WingStation[] = [
-  { s: 0, lead: 6.5, chord: 17.7, thick: 2.58, mid: 3.45 },
-  { s: 4.5, lead: 2.1, chord: 13.7, thick: 2.16, mid: 3.9 },
-  { s: 11.5, lead: -2.25, chord: 10.2, thick: 1.72, mid: 4.55 },
-  { s: 25.9, lead: -11.4, chord: 6.2, thick: 0.99, mid: 6.0 },
-  { s: 35.8, lead: -17.7, chord: 3.7, thick: 0.55, mid: 6.97 },
-  { s: 39.43, lead: -20.1, chord: 2.7, thick: 0.39, mid: 7.32 },
-];
-/** The tailplane's half, root to tip. */
-const A380_TAILPLANE: WingStation[] = [
-  { s: 0, lead: -24.4, chord: 7.8, thick: 1.14, mid: 7.45 },
-  { s: 15.15, lead: -35.0, chord: 3.0, thick: 0.3, mid: 8.82 },
-];
-const A380_FIN: FinRing[] = [[8.5, -22.8, 12.9, 1.5, 0], [16.0, -27.9, 8.6, 1.0, 0], [23.5, -32.9, 4.9, 0.5, 0]];
-/** The engines: x, height of the axis, intake z. */
-const A380_ENGINES: Array<[number, number, number]> = [[12.6, 2.45, 4.27], [22.6, 3.49, -2.05]];
-const A380_ENGINE_R = 1.68;
+export function airbusA380(params?: ParamValues): MeshBuilder { return a380(params); }
+export function airbusA380Lod(params?: ParamValues): MeshBuilder { return a380Lod(params); }
 
 /** A Union flag on a fin, filling (f0..f1, y0..y1): the base is the fin's own blue. */
 function unionFlag(f0: number, f1: number, y0: number, y1: number, white: string, red: string): Array<{ mat: string; polys: P2[][] }> {
@@ -953,56 +921,9 @@ function unionFlag(f0: number, f1: number, y0: number, y1: number, white: string
   ];
 }
 
-/** The A380's liveries; the first, the reference's own neutral scheme, is the default. */
-const A380_LIVERIES: Record<string, Livery> = {
+/** The liveries the MD-11 and the 747 take over: the neutral scheme and the bases of two 747 airlines. */
+const AIRLINER_LIVERIES: Record<string, Livery> = {
   neutral: { title: "Neutral", colors: {}, fin: [[0, "navy"]], cowl: "white", winglet: "alloy" },
-  emirates: {
-    // the UAE flag on the fin: green, white and black, the red bar at its leading edge
-    title: "Emirates",
-    colors: { aeRed: { color: "#d71a21", roughness: 0.4 }, aeGreen: { color: "#00843d", roughness: 0.4 }, aeBlack: { color: "#1c1c1c", roughness: 0.4 } },
-    fin: [[0, "aeBlack"], [15.4, "white"], [19.5, "aeGreen"]],
-    finArt: [{ mat: "aeRed", polys: [[[0, 9.8], [0.26, 9.8], [0.26, 23.5], [0, 23.5]]] }],
-    cowl: "white",
-    winglet: "alloy",
-  },
-  singapore: {
-    // the blue fin with the yellow bird, the blue and yellow line along the lower fuselage
-    title: "Singapore",
-    colors: { sqBlue: { color: "#1d2f6f", roughness: 0.4 }, sqYellow: { color: "#f5b335", roughness: 0.4 } },
-    stripes: [
-      { mat: "sqBlue", a0: -22, a1: 31, y0: 4.2, y1: 4.6 },
-      { mat: "sqYellow", a0: -22, a1: 31, y0: 4.02, y1: 4.16 },
-    ],
-    fin: [[0, "sqBlue"]],
-    finArt: [{
-      mat: "sqYellow",
-      polys: [
-        [[0.3, 16.2], [0.72, 14.6], [0.8, 15.0], [0.42, 16.7]],
-        [[0.44, 16.1], [0.62, 15.4], [0.8, 19.3], [0.7, 19.5]],
-        [[0.5, 15.8], [0.64, 15.3], [0.96, 17.6], [0.9, 17.9]],
-      ],
-    }],
-    cowl: "white",
-    winglet: "alloy",
-  },
-  qantas: {
-    // the red fin with the white kangaroo, a silver band from the fin onto the rear fuselage
-    title: "Qantas",
-    colors: { qfRed: { color: "#e2001a", roughness: 0.4 }, qfSilver: { color: "#b8bdc3", metallic: 0.3, roughness: 0.4 } },
-    skin: (s, a) => (s > 0.3 && a < -21 - (1 - s) * 7 ? "qfSilver" : "white"),
-    fin: [[0, "qfRed"]],
-    finArt: [{
-      mat: "white",
-      polys: [
-        [[0.32, 16.2], [0.5, 15.0], [0.66, 15.6], [0.62, 17.4], [0.45, 18.0], [0.33, 17.3]],
-        [[0.6, 15.3], [0.9, 13.2], [0.97, 13.5], [0.66, 15.9]],
-        [[0.5, 15.0], [0.56, 13.9], [0.75, 13.6], [0.66, 15.6]],
-        [[0.33, 17.3], [0.45, 18.0], [0.36, 19.6], [0.26, 19.8], [0.22, 19.1]],
-      ],
-    }],
-    cowl: "white",
-    winglet: "alloy",
-  },
   lufthansa: {
     // the 2018 scheme: the dark blue fin running down onto the rear fuselage, the crane's ring
     title: "Lufthansa",
@@ -1029,182 +950,6 @@ const A380_LIVERIES: Record<string, Livery> = {
     winglet: "alloy",
   },
 };
-const A380_PARAMS: readonly ParamSpec[] = [liveryParam(A380_LIVERIES)];
-
-/** The A380's fuselage stations. */
-function a380Fuselage(): Station[] {
-  return A380_FUSELAGE.map(([z, hw, lo, hi, mw]) => ({ a: z, sec: oval(32, 0, mw, hw, hi - mw, mw - lo, 2.1) }));
-}
-
-function a380Airframe(m: MeshBuilder, l: Livery): void {
-  const fus = a380Fuselage();
-  m.scope("fuselage", () => {
-    m.scope("skin", () => {
-      if (l.skin) paintedBody(m, "z", fus, l.skin);
-      else body(m, "white", "z", fus);
-      fan(m, "white", "z", fus[fus.length - 1]!.sec, 36, 1, A380_NOSE);
-      fan(m, "white", "z", fus[0]!.sec, -36.3, -1);
-    });
-    m.scope("cabin windows", () => {
-      // two decks of windows, every 1.05 m (the reference has one every 1.62,
-      // the photo shows them close-set), broken at the doors
-      const decks: Array<{ y: number; z0: number; z1: number; doors: number[] }> = [
-        { y: 5.85, z0: -27, z1: 29.6, doors: [-25.5, -14.5, 2.0, 17.5, 28.4] },
-        { y: 8.25, z0: -21, z1: 25.6, doors: [-17.5, 4.5, 24.3] },
-      ];
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        for (const d of decks) {
-          for (let z = d.z0; z <= d.z1; z += 1.05) {
-            if (d.doors.some((dz) => Math.abs(z - dz) < 1.3)) continue;
-            const outline = ovalOutline(z, d.y, 0.2, 0.27, 8);
-            pts.push(...skinDecal("z", fus, outline, s, 0.03, 2));
-          }
-        }
-        m.facets("glass", pts, [s, 0, 0]);
-      }
-    });
-    m.scope("doors", () => {
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        const door = (z: number, y0: number): void => {
-          pts.push(...gridTris((u, v) => skinY("z", fus, lerp(z - 0.55, z + 0.55, u), lerp(y0, y0 + 1.95, v), s, 0.025), 1, 2));
-        };
-        for (const z of [-25.5, -14.5, 2.0, 17.5, 28.4]) door(z, 4.75);
-        for (const z of [-17.5, 4.5, 24.3]) door(z, 7.3);
-        m.facets("door", pts, [s, 0, 0]);
-      }
-    });
-    m.scope("cockpit windows", () => {
-      // two side panes a side, then the windscreen wrapping onto the nose
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        for (const [z0, z1] of [[29.7, 30.75], [30.95, 32.0]] as Array<[number, number]>) {
-          pts.push(...gridTris((u, v) => skinY("z", fus, lerp(z0, z1, u), lerp(7.85, 8.5, v), s, 0.04), 2, 2));
-        }
-        m.facets("glass", pts, [s, 0, 0]);
-        const screen = gridTris((u, v) => skinEnd("z", fus, s * lerp(1.85, 0.1, u), lerp(7.8, 8.4, v), 30, 36.3, 0.05), 4, 2);
-        m.facets("glass", screen, [s * 0.5, 0.3, 0.8]);
-      }
-    });
-    m.scope("belly fairing", () => {
-      const st: Station[] = [
-        [-12.4, 0.2, 0.3], [-11, 1.6, 0.9], [-8, 2.7, 1.35], [-3.4, 3.1, 1.5], [1.5, 2.9, 1.45], [4.4, 2.0, 1.0], [5.6, 0.3, 0.3],
-      ].map(([z, hw, dy]) => ({ a: z!, sec: oval(16, 0, 2.95, hw!, dy!, dy!) }));
-      body(m, "belly", "z", st);
-      fan(m, "belly", "z", st[0]!.sec, -12.4, -1);
-      fan(m, "belly", "z", st[st.length - 1]!.sec, 5.6, 1);
-    });
-    m.scope("wing root fairings", () => {
-      for (const s of [-1, 1]) {
-        const st: Station[] = [
-          [-14.7, 0.3, 0.3], [-12, 0.95, 1.0], [-6, 1.2, 1.3], [2, 1.15, 1.25], [6.5, 0.8, 0.9], [8.3, 0.2, 0.2],
-        ].map(([z, hw, dy]) => ({ a: z!, sec: oval(12, s * 2.95, 4.2, hw!, dy!, dy!) }));
-        body(m, "white", "z", st);
-        fan(m, "white", "z", st[0]!.sec, -14.7, -1);
-        fan(m, "white", "z", st[st.length - 1]!.sec, 8.3, 1);
-      }
-    });
-    if (l.stripes) {
-      m.scope("cheatline", () => {
-        for (const st of l.stripes!) {
-          for (const s of [-1, 1]) m.facets(st.mat, skinStripe("z", fus, st.a0, st.a1, st.y0, st.y1, s, 0.015), [s, 0, 0]);
-        }
-      });
-    }
-    m.scope("APU exhaust", () => {
-      const r = circle(10, 0, 8.8, 0.4);
-      m.sweep("alloy", "z", r, -37.6, r, -36.0);
-    });
-  });
-
-  m.scope("wings", () => {
-    for (const s of [-1, 1]) {
-      m.scope(s > 0 ? "right wing" : "left wing", () => {
-        m.scope("wing", () => wing(m, "alloy", "x", A380_WING.map((w) => ({ ...w, s: s * w.s }))));
-        m.scope("wingtip fence", () => {
-          const outline: Array<[number, number]> = [[-20.12, 7.3], [-21.6, 6.63], [-22.68, 6.75], [-22.68, 8.66], [-21.9, 8.4]];
-          const x0 = s > 0 ? 38.98 : -39.24;
-          m.slab(l.winglet, outline.map(([z, y]): Vec3 => [x0, y, z]), [0.26, 0, 0]);
-        });
-        m.scope("flap track fairings", () => {
-          for (const x of [7.5, 16.5, 23.5, 30.5]) {
-            const w = wingAt(A380_WING, x);
-            const te = w.lead - w.chord;
-            const yb = w.mid - w.thick * 0.42;
-            const len = Math.min(6, w.chord * 0.75);
-            const st: Station[] = [
-              [te + len * 0.55, 0.12], [te + len * 0.3, 0.32], [te - len * 0.05, 0.36], [te - len * 0.45, 0.06],
-            ].map(([z, r]) => ({ a: z!, sec: oval(6, 0, yb - 0.25 * r! / 0.36, r! * 0.75, r!, r!) }));
-            const st2 = st.map((t) => ({ a: t.a, sec: t.sec.map(([u, y]): P2 => [u + s * x, y]) }));
-            body(m, "alloy", "z", st2);
-            fan(m, "alloy", "z", st2[0]!.sec, st2[0]!.a, 1);
-            fan(m, "alloy", "z", st2[3]!.sec, st2[3]!.a, -1);
-          }
-        });
-        A380_ENGINES.forEach(([x, y, z], i) => m.scope(`engine ${i + 1}`, () => {
-          nacelle(m, "z", 1, {
-            c: [s * x, y], front: z, back: z - 5.0, r: A380_ENGINE_R, nozzle: 2.5, plug: 1.4,
-            mats: { cowl: l.cowl, lip: "alloy", duct: "glass", fan: "glass", nozzle: "alloy", plug: "navy" },
-          }, 24);
-          m.scope("pylon", () => {
-            const w = wingAt(A380_WING, x);
-            const yb = w.mid - w.thick * 0.3;
-            const sec: Sec = [[z - 1.9, y + 1.5], [w.lead - w.chord * 0.6, yb - 0.1], [w.lead - w.chord * 0.6, yb + 0.25], [w.lead - 0.4, yb + 0.55]];
-            m.sweep("white", "x", sec, s * x - 0.25, sec, s * x + 0.25);
-          });
-        }));
-      });
-    }
-  });
-
-  m.scope("tail", () => {
-    m.scope("tailplane", () => {
-      for (const s of [-1, 1]) wing(m, "alloy", "x", A380_TAILPLANE.map((w) => ({ ...w, s: s * w.s })));
-    });
-    m.scope("fin", () => liveryFin(m, l, "z", A380_FIN));
-  });
-}
-
-function a380Gear(m: MeshBuilder): void {
-  const tyreN = 16;
-  m.scope("nose gear", () => {
-    const r = 0.62;
-    const yc = axleY(0, r, tyreN);
-    rod(m, "alloy", [0, 2.7, 25.0], [0, yc, 25.0], 0.2, 8);
-    const ax = circle(8, 25.0, yc, 0.1);
-    m.sweep("alloy", "x", ax, -0.3, ax, 0.3);
-    for (const s of [-1, 1]) wheel(m, "x", ...(s > 0 ? [0.3, 0.8] : [-0.8, -0.3]) as [number, number], [25.0, yc], r, 0.3, "alloy", tyreN);
-  });
-  const bogie = (name: string, x: number, top: number, axles: number[]): void => {
-    m.scope(name, () => {
-      const r = 0.72;
-      const yc = axleY(0, r, tyreN);
-      const zc = (axles[0]! + axles[axles.length - 1]!) / 2;
-      rod(m, "alloy", [x, top, zc], [x, yc + 0.3, zc], 0.3, 8);
-      block(m, "alloy", x - 0.18, x + 0.18, yc - 0.06, yc + 0.3, axles[axles.length - 1]! - 0.45, axles[0]! + 0.45);
-      for (const z of axles) {
-        const ax = circle(8, z, yc, 0.1);
-        m.sweep("alloy", "x", ax, x - 0.75, ax, x + 0.75);
-        wheel(m, "x", x - 0.97, x - 0.47, [z, yc], r, 0.32, "alloy", tyreN);
-        wheel(m, "x", x + 0.47, x + 0.97, [z, yc], r, 0.32, "alloy", tyreN);
-      }
-    });
-  };
-  for (const s of [-1, 1]) {
-    const side = s > 0 ? "right" : "left";
-    bogie(`${side} wing gear`, s * 10.6, 3.8, [-4.4, -6.0]);
-    bogie(`${side} body gear`, s * 4.1, 2.6, [-0.8, -2.4, -4.0]);
-  }
-}
-
-export function airbusA380(params?: ParamValues): MeshBuilder {
-  const l = A380_LIVERIES[resolveParams(A380_PARAMS, params).livery!]!;
-  const m = new MeshBuilder(liveryPalette(l));
-  m.part("airframe", [0, 0, 0], () => a380Airframe(m, l));
-  m.part("gear", [0, 0, 0], () => a380Gear(m));
-  return m;
-}
 
 // --- the Boeing 737-800 ------------------------------------------------------------------
 //
@@ -2050,7 +1795,7 @@ function belugaSpec(): WideSpec {
 }
 
 const MD11_LIVERIES: Record<string, Livery> = {
-  neutral: A380_LIVERIES.neutral!,
+  neutral: AIRLINER_LIVERIES.neutral!,
   klm: {
     // the 1990s scheme: sky blue over a white belly, the dark blue line between, the crown on the fin
     title: "KLM", colors: { klmBlue: { color: "#009cde", roughness: 0.4 }, klmDark: { color: "#003082", roughness: 0.4 } },
@@ -2072,9 +1817,9 @@ const MD11_LIVERIES: Record<string, Livery> = {
   },
 };
 const B747_LIVERIES: Record<string, Livery> = {
-  neutral: A380_LIVERIES.neutral!,
-  britishAirways: { ...A380_LIVERIES.britishAirways!, stripes: [], finArt: unionFlag(0.12, 0.95, 10, 18.8, "white", "baRed") },
-  lufthansa: { ...A380_LIVERIES.lufthansa!, skin: () => "white", finArt: [
+  neutral: AIRLINER_LIVERIES.neutral!,
+  britishAirways: { ...AIRLINER_LIVERIES.britishAirways!, stripes: [], finArt: unionFlag(0.12, 0.95, 10, 18.8, "white", "baRed") },
+  lufthansa: { ...AIRLINER_LIVERIES.lufthansa!, skin: () => "white", finArt: [
     { mat: "white", polys: Array.from({ length: 16 }, (_, i): P2[] => {
       const a = (i * Math.PI) / 8;
       const b = ((i + 1) * Math.PI) / 8;
@@ -2615,24 +2360,6 @@ export function aeroA10Lod(): MeshBuilder {
       // its blur disc (the full model's at full speed)
       { optional: 4, draw: (m) => lodBlurDisc(m, A10_PROP, [0, 0, 1], 1.42, 0.12) },
     ],
-  });
-}
-
-export function airbusA380Lod(params?: ParamValues): MeshBuilder {
-  const l = A380_LIVERIES[resolveParams(A380_PARAMS, params).livery!]!;
-  const engines = A380_ENGINES.flatMap(([x, y, z]) => [-1, 1].map((s): AirEngine => ({
-    axis: "z", c: [s * x, y], front: z, back: z - 6.2, r: A380_ENGINE_R, cowl: l.cowl, intake: "darkGrey", nozzle: "alloy",
-  })));
-  return airLod({
-    palette: liveryPalette(l), axis: "z", fuselage: a380Fuselage(), nose: A380_NOSE, paint: lodSkin(l),
-    windscreen: { a0: 33.4, a1: 35.0, s: 0.5 },
-    wings: [halfWing("x", A380_WING, "alloy"), halfWing("x", A380_TAILPLANE, "alloy")],
-    fins: [
-      liveryFinLod("z", A380_FIN, l),
-      // the wingtip fences
-      ...[-1, 1].map((s): AirFin => ({ chordAxis: "z", rings: [[6.7, -20.6, 2.1, 0.26, s * 39.11], [8.6, -21.8, 0.9, 0.26, s * 39.11]], bands: [[-1e3, l.winglet]], optional: 2 })),
-    ],
-    engines,
   });
 }
 
