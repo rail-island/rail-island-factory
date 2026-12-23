@@ -16,7 +16,7 @@
     "body"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "the XML's cab apron reaches down to 0.7 m, under the BMP's 1.0 m body line"
+   "uncertainty": "the XML's cab apron reaches down to 0.7 m, under the BMP's 1.0 m body line; the model's apron is a part of the front end"
   },
   {
    "id": "cabdoor",
@@ -29,10 +29,10 @@
     48
    ],
    "nodes": [
-    "right-side/cab-door"
+    "left-side/cab-door"
    ],
    "tolerancePixels": 1,
-   "uncertainty": "clear pixel edges"
+   "uncertainty": "clear pixel edges; photo-81-717-2-343-mytishchi.jpg shows the door 0.35 m further forward and on the left side only (the right side has a drop window, the wagon 2504 photograph), moved deliberately"
   },
   {
    "id": "d1",
@@ -207,10 +207,12 @@
     57
    ],
    "nodes": [
-    "underframe"
+    "underframe/equipment-box",
+    "underframe/resistors",
+    "underframe/air-tanks"
    ],
    "tolerancePixels": 2,
-   "uncertainty": "a row of boxes, outer ones only partly drawn"
+   "uncertainty": "a row of boxes, outer ones only partly drawn; photo-81-717-2-343-mytishchi.jpg shows the deep box standing right behind the front bogie, 1 m further forward, moved deliberately"
   },
   {
    "id": "windscreen",
@@ -226,7 +228,7 @@
     "front-end/windscreens"
    ],
    "tolerancePixels": 2,
-   "uncertainty": "the dark mask and the glass are one colour in the BMP; the two windscreens are drawn from the photographs (photo-81-71-head-car-front.jpg), moved deliberately"
+   "uncertainty": "the dark mask and the glass are one colour in the BMP; the three panes are drawn from the photographs (wagon 2504, photo-81-717-budapest-metro.jpg), moved deliberately"
   },
   {
    "id": "lamps",
@@ -242,7 +244,7 @@
     "front-end/lamps"
    ],
    "tolerancePixels": 2,
-   "uncertainty": "the light grey lamp strip; the model has four round lamps, raised onto the foot of the dark mask as the photographs show them, moved deliberately"
+   "uncertainty": "the light grey lamp strip; the head lamps are drawn on the foot of the mask as the photographs show them, moved deliberately"
   }
  ]
 }
