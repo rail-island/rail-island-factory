@@ -17,22 +17,24 @@
 //
 // The chairlift chair is a new design with no webapp reference: its rope runs
 // along x through the grip at y 3.60 and its seat top is at 0.62, whatever the
-// seat count or cover (CHAIR). Its seats run across the rope (along z), the
+// seat count or cover (CHAIR, chairliftChair.ts). Its seats run across the rope (along z), the
 // riders facing -x, the way the game carries a cabin (CHAIR_TURN).
 //
 // The tramway car is authored ACROSS its length (long axis z, the webapp's yaw
 // is 90); the gondola's rope runs along x (yaw 0). Units are metres; every
 // cabin is a single mesh (no parts). See docs/models/cable-cabins.md.
 
-import { MeshBuilder, rect, type MaterialSpec, type Ring } from "./meshBuilder.ts";
+import { MeshBuilder, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { block } from "./vehicleParts.ts";
 import { cabinLod, lodBar } from "./lodAir.ts";
-import { lodBlock, LOD_GLASS, lodPolygon } from "./lodKit.ts";
+import { lodBlock, LOD_GLASS } from "./lodKit.ts";
+import { CHAIR, CHAIR_TURN, CHAIRLIFT_PARAMS, chairliftChair, chairliftChairLod } from "./chairliftChair.ts";
 import { cablecarCabin, cablecarCabinLod } from "./ulriksbanenCabin.ts";
-import { resolveParams, type CabinRopeFrac, type CatalogFields, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
+import { type CabinRopeFrac, type CatalogFields, type ProceduralDesign } from "./design.ts";
 
 export { cablecarCabin, cablecarCabinLod };
+export { CHAIR, CHAIR_TURN, CHAIRLIFT_PARAMS, chairliftChair, chairliftChairLod };
 
 const PALETTE: Record<string, MaterialSpec> = {
   // the tramway car (the reference's colours)
@@ -251,240 +253,6 @@ export function gondolaCabin(): MeshBuilder {
 }
 
 // ---------------------------------------------------------------------------
-// the chairlift chair
-
-/**
- * The chair's datums and frame, metres, as the chair is drawn: the riders sit
- * facing +z on cushions whose top is `seat`, the seats side by side along x,
- * and CHAIR_TURN then turns it a quarter so they face the travel. The grip on
- * the rope is drawn in the model's own frame: the rope runs along x through it
- * at `rope`. `pitch`
- * is the width of one seat place. The bubble cover turns about the pivot axis
- * (y, z) = (`pivotY`, `pivotZ`) and reaches `bubbleR` from it.
- */
-export const CHAIR = {
-  rope: 3.6,
-  seat: 0.62,
-  pitch: 0.53,
-  pivotY: 1.25,
-  pivotZ: -0.3,
-  bubbleR: 0.95,
-  /** The bubble's arc about the pivot: from just behind the top (deg) down to the riders' laps. */
-  bubbleFrom: 100,
-  bubbleTo: -20,
-  beamY: 2.42,
-  beamZ: -0.42,
-  frameY: 0.5,
-  frontZ: 0.36,
-  backZ: -0.3,
-};
-
-/**
- * The chair's frame to the model's: a quarter turn about y that takes the riders'
- * +z to -x, so they face the travel (the game runs a cabin with its +x along
- * -travel) and the seats line up across the rope. A rotation: faces stay wound outward.
- */
-export const CHAIR_TURN = ([x, y, z]: Vec3): Vec3 => [-z, y, x];
-
-/** The cover and seat colours of each `color` value: the photo's orange first. */
-const CHAIR_COLOURS: Record<string, { cover: string; seat: string }> = {
-  orange: { cover: "#f0761c", seat: "#b8501a" },
-  blue: { cover: "#2f7fc8", seat: "#1f4f86" },
-  red: { cover: "#d42a26", seat: "#8e1d1b" },
-  yellow: { cover: "#f2c21b", seat: "#a8801a" },
-  green: { cover: "#3fa651", seat: "#276b35" },
-  grey: { cover: "#7d8a94", seat: "#3e454b" },
-};
-
-export const CHAIRLIFT_PARAMS: readonly ParamSpec[] = [
-  {
-    name: "seats", title: "Seats", default: "6",
-    values: [{ value: "6", title: "Six-seater" }, { value: "4", title: "Four-seater" }, { value: "8", title: "Eight-seater" }],
-  },
-  {
-    name: "cover", title: "Cover", default: "none",
-    values: [{ value: "none", title: "Open chair" }, { value: "bubble", title: "Weather bubble" }],
-  },
-  {
-    name: "color", title: "Colour", default: "orange",
-    values: Object.keys(CHAIR_COLOURS).map((value) => ({ value, title: value[0]!.toUpperCase() + value.slice(1) })),
-  },
-];
-
-/** A quad wound so its face looks along `n` (MeshCore's orientedQuad is protected). */
-function facing(m: MeshBuilder, mat: string, a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3): void {
-  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-  const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-  const f = [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
-  if (f[0]! * n[0] + f[1]! * n[1] + f[2]! * n[2] >= 0) m.quad(mat, a, b, c, d);
-  else m.quad(mat, a, d, c, b);
-}
-
-/**
- * The weather bubble, closed: a 2.5 cm shell on an arc about the pivot axis,
- * straight across the seats and closing to the pivot hubs at the ends in a
- * superelliptic dome, as the tinted hoods in the photo do.
- */
-function chairBubble(m: MeshBuilder, hw: number): void {
-  const re = 0.42; // the length of each rounded end
-  const x0 = hw - re;
-  const k = 6;
-  const end = (t: number): number => Math.pow(1 - Math.pow(t, 2.4), 1 / 2.4);
-  const cols: Array<[x: number, f: number]> = [];
-  for (let i = k; i >= 1; i--) cols.push([-(x0 + (re * i) / k), end(i / k)]);
-  cols.push([-x0, 1], [x0, 1]);
-  for (let i = 1; i <= k; i++) cols.push([x0 + (re * i) / k, end(i / k)]);
-  const rows = 14;
-  const ang = (j: number): number => ((CHAIR.bubbleFrom + ((CHAIR.bubbleTo - CHAIR.bubbleFrom) * j) / rows) * Math.PI) / 180;
-  const P = (c: [number, number], j: number, r: number): Vec3 => {
-    const a = ang(j);
-    return [c[0], CHAIR.pivotY + r * c[1] * Math.sin(a), CHAIR.pivotZ + r * c[1] * Math.cos(a)];
-  };
-  const out = CHAIR.bubbleR;
-  const inn = CHAIR.bubbleR - 0.025;
-  for (let i = 0; i + 1 < cols.length; i++) {
-    const ca = cols[i]!;
-    const cb = cols[i + 1]!;
-    const xm = (ca[0] + cb[0]) / 2;
-    // the outward normal: radial in (y, z), tilted out along x on the rounded ends
-    const tilt = Math.abs(xm) > x0 ? Math.sign(xm) * 0.8 : 0;
-    for (let j = 0; j < rows; j++) {
-      const am = (ang(j) + ang(j + 1)) / 2;
-      const n: Vec3 = [tilt, Math.sin(am), Math.cos(am)];
-      facing(m, "cover", P(ca, j, out), P(cb, j, out), P(cb, j + 1, out), P(ca, j + 1, out), n);
-      facing(m, "cover", P(ca, j, inn), P(cb, j, inn), P(cb, j + 1, inn), P(ca, j + 1, inn), [-n[0], -n[1], -n[2]]);
-    }
-    // the rims along the top and bottom edges
-    const top = ang(0) + Math.PI / 2;
-    const bot = ang(rows) - Math.PI / 2;
-    facing(m, "cover", P(ca, 0, out), P(cb, 0, out), P(cb, 0, inn), P(ca, 0, inn), [0, Math.sin(top), Math.cos(top)]);
-    facing(m, "cover", P(ca, rows, out), P(cb, rows, out), P(cb, rows, inn), P(ca, rows, inn), [0, Math.sin(bot), Math.cos(bot)]);
-  }
-}
-
-/** The chair: seat frame, cushions and backrests, side frames, safety bar with footrest, and the bubble. */
-function chairBody(m: MeshBuilder, seats: number, bubble: boolean): void {
-  const hw = (seats * CHAIR.pitch) / 2;
-  const sx = hw + 0.07; // the side frames, outside the seat places
-  const { frameY, frontZ, backZ, beamY, beamZ, pivotY, pivotZ } = CHAIR;
-  const place = (i: number): number => -hw + CHAIR.pitch * (i + 0.5);
-  m.scope("seat", () => {
-    m.scope("frame", () => {
-      bar(m, "frame", [-sx, frameY, backZ], [sx, frameY, backZ], 0.035, 8);
-      bar(m, "frame", [-sx, frameY, frontZ], [sx, frameY, frontZ], 0.035, 8);
-      block(m, "frame", -hw, hw, frameY - 0.02, frameY + 0.03, backZ + 0.02, frontZ - 0.01);
-    });
-    m.scope("cushions", () => {
-      const a = CHAIR.pitch / 2 - 0.022;
-      for (let i = 0; i < seats; i++) block(m, "seat", place(i) - a, place(i) + a, frameY + 0.04, CHAIR.seat, backZ + 0.035, frontZ - 0.02);
-    });
-    m.scope("backrests", () => {
-      // the back leans back about 9 degrees; the cushions lie on a dark shell
-      const b0: [number, number] = [CHAIR.seat + 0.03, backZ + 0.03];
-      const b1: [number, number] = [1.3, backZ - 0.08];
-      const len = Math.hypot(b1[0] - b0[0], b1[1] - b0[1]);
-      const nrm: [number, number] = [(b1[1] - b0[1]) / len, -(b1[0] - b0[0]) / len]; // (y, z), toward the back
-      const off = (p: [number, number], d: number): [number, number] => [p[0] + nrm[0] * d, p[1] + nrm[1] * d];
-      const a = CHAIR.pitch / 2 - 0.03;
-      for (let i = 0; i < seats; i++) {
-        const cx = place(i);
-        m.slab("seat", [[cx - a, b0[0], b0[1]], [cx + a, b0[0], b0[1]], [cx + a, b1[0], b1[1]], [cx - a, b1[0], b1[1]]], [0, nrm[0] * 0.08, nrm[1] * 0.08]);
-      }
-      const s0 = off([b0[0] - 0.04, b0[1]], 0.085);
-      const s1 = off([b1[0] + 0.03, b1[1]], 0.085);
-      m.slab("frame", [[-hw - 0.01, s0[0], s0[1]], [hw + 0.01, s0[0], s0[1]], [hw + 0.01, s1[0], s1[1]], [-hw - 0.01, s1[0], s1[1]]], [0, nrm[0] * 0.03, nrm[1] * 0.03]);
-    });
-    m.scope("armrests", () => {
-      // a divider between every second place
-      for (let i = 2; i < seats; i += 2) {
-        const x = -hw + CHAIR.pitch * i;
-        block(m, "frame", x - 0.025, x + 0.025, CHAIR.seat + 0.005, CHAIR.seat + 0.2, backZ + 0.06, frontZ - 0.12);
-      }
-    });
-  });
-  m.scope("side frames", () => {
-    for (const s of [-1, 1]) {
-      const x = s * sx;
-      const path: Vec3[] = [[x, beamY, beamZ], [x, pivotY, pivotZ], [x, frameY, backZ], [x, frameY, frontZ], [x, 0.84, frontZ], [x, 0.84, backZ + 0.02]];
-      for (let i = 0; i + 1 < path.length; i++) bar(m, "frame", path[i]!, path[i + 1]!, 0.03, 8);
-      disc(m, "trim", "x", pivotZ, pivotY, 0.075, x - 0.05, x + 0.05, 12);
-    }
-    bar(m, "steel", [-sx - 0.04, beamY, beamZ], [sx + 0.04, beamY, beamZ], 0.045, 8);
-  });
-  m.scope("safety bar", () => {
-    const bz = 0.62;
-    const by = 0.9;
-    const ax = hw + 0.015;
-    bar(m, "trim", [-ax, by, bz], [ax, by, bz], 0.028, 8);
-    for (const s of [-1, 1]) bar(m, "trim", [s * ax, pivotY, pivotZ], [s * ax, by, bz], 0.026, 6);
-    m.scope("footrest", () => {
-      const fy = 0.03 * Math.cos(Math.PI / 8); // the footrest bar's underside is the ground line, y 0
-      const fz = 0.66;
-      const links = [-hw + 0.12, hw - 0.12];
-      for (let i = 2; i < seats; i += 2) links.push(-hw + CHAIR.pitch * i);
-      for (const x of links) bar(m, "trim", [x, by, bz], [x, fy, fz], 0.022, 6);
-      bar(m, "trim", [-hw + 0.1, fy, fz], [hw - 0.1, fy, fz], 0.03, 8);
-      for (let i = 0; i < seats; i++) block(m, "gear", place(i) - 0.15, place(i) + 0.15, fy + 0.012, fy + 0.036, fz - 0.08, fz + 0.07);
-    });
-  });
-  if (bubble) m.scope("bubble", () => chairBubble(m, hw + 0.02));
-}
-
-/** The hanger from the beam over the chair up to the detachable grip on the rope. */
-function chairHanger(m: MeshBuilder): void {
-  const r = CHAIR.rope;
-  m.scope("arm", () => m.moved(CHAIR_TURN, () => {
-    // straight down from the grip, then bent back over the riders' heads to the beam
-    // (a quadratic curve from the vertical at y 3.0 to the beam, as six straight lengths)
-    const top: [number, number] = [3.0, 0];
-    const ctl: [number, number] = [2.62, 0];
-    const end: [number, number] = [CHAIR.beamY + 0.02, CHAIR.beamZ];
-    const path: Vec3[] = [[0, r - 0.14, 0]];
-    for (let i = 0; i <= 6; i++) {
-      const t = i / 6;
-      const w = [(1 - t) * (1 - t), 2 * t * (1 - t), t * t] as const;
-      path.push([0, w[0] * top[0] + w[1] * ctl[0] + w[2] * end[0], w[0] * top[1] + w[1] * ctl[1] + w[2] * end[1]]);
-    }
-    for (let i = 0; i + 1 < path.length; i++) {
-      // each length runs 2 cm into the next, so the bends close
-      const [p, q] = [path[i]!, path[i + 1]!];
-      const d = Math.hypot(q[1] - p[1], q[2] - p[2]);
-      const k = i + 2 < path.length ? 0.02 / d : 0;
-      bar(m, "steel", p, [0, q[1] + (q[1] - p[1]) * k, q[2] + (q[2] - p[2]) * k], 0.05, 8);
-    }
-    m.prism("steel", rect(0.16, 0.16, 0, CHAIR.beamZ), CHAIR.beamY - 0.06, CHAIR.beamY + 0.08);
-  }));
-  m.scope("number plate", () => m.moved(CHAIR_TURN, () => block(m, "white", -0.11, 0.11, 3.1, 3.22, 0.035, 0.055)));
-  m.scope("grip", () => {
-    m.scope("body", () => block(m, "trim", -0.34, 0.34, r - 0.17, r - 0.065, -0.11, 0.11));
-    m.scope("jaws", () => {
-      for (const s of [-1, 1]) disc(m, "steel", "x", 0, r, 0.062, s > 0 ? 0.08 : -0.3, s > 0 ? 0.3 : -0.08, 10);
-    });
-    m.scope("head", () => block(m, "steel", -0.42, 0.42, r - 0.1, r + 0.2, 0.07, 0.13));
-    m.scope("rollers", () => {
-      for (const x of [-0.3, -0.1, 0.1, 0.3]) {
-        disc(m, "trim", "z", x, r + 0.13, 0.07, 0.13, 0.19, 12);
-        disc(m, "steel", "z", x, r + 0.13, 0.025, 0.19, 0.215, 6);
-      }
-    });
-  });
-}
-
-export function chairliftChair(params?: ParamValues): MeshBuilder {
-  const p = resolveParams(CHAIRLIFT_PARAMS, params);
-  const colours = CHAIR_COLOURS[p.color!]!;
-  const m = new MeshBuilder({
-    ...PALETTE,
-    cover: { color: colours.cover, metallic: 0.2, roughness: 0.12 },
-    seat: { color: colours.seat, metallic: 0.02, roughness: 0.75 },
-    frame: { color: "#2b2d30", metallic: 0.3, roughness: 0.5 },
-  });
-  m.scope("body", () => m.moved(CHAIR_TURN, () => chairBody(m, Number(p.seats), p.cover === "bubble")));
-  m.scope("hanger", () => chairHanger(m));
-  return m;
-}
-
-// ---------------------------------------------------------------------------
 // the distant models
 //
 // Each cabin's low level of detail (docs/models/lod.md) is `cabinLod` fed with the
@@ -511,60 +279,6 @@ export function gondolaCabinLod(): MeshBuilder {
       // the grip, its carriage and the running wheels to their top
       lodBlock(m, -0.46, 0.46, 3.9, 4.795, -0.13, 0.3, { side: "trim", bottom: "trim" });
     } }],
-  });
-}
-
-export function chairliftChairLod(params?: ParamValues): MeshBuilder {
-  const p = resolveParams(CHAIRLIFT_PARAMS, params);
-  const colours = CHAIR_COLOURS[p.color!]!;
-  const hw = (Number(p.seats) * CHAIR.pitch) / 2;
-  const sx = hw + 0.07;
-  const { frameY, frontZ, backZ, beamY, beamZ, pivotY, pivotZ } = CHAIR;
-  return cabinLod({
-    palette: {
-      ...PALETTE,
-      cover: { color: colours.cover, metallic: 0.2, roughness: 0.12 },
-      seat: { color: colours.seat, metallic: 0.02, roughness: 0.75 },
-      frame: { color: "#2b2d30", metallic: 0.3, roughness: 0.5 },
-    },
-    parts: [
-      { draw: (m) => m.moved(CHAIR_TURN, () => {
-        // the seat and the backrest, the cushions' colour in front, the shell behind
-        lodBlock(m, -hw, hw, frameY - 0.02, CHAIR.seat, backZ, frontZ, { side: "seat", bottom: "seat" });
-        const b0: Vec3 = [0, CHAIR.seat + 0.03, backZ + 0.03];
-        const b1: Vec3 = [0, 1.3, backZ - 0.08];
-        for (const [mat, d, nz] of [["seat", 0, 1], ["frame", -0.09, -1]] as const) {
-          lodPolygon(m, mat, [[-hw, b0[1], b0[2] + d], [hw, b0[1], b0[2] + d], [hw, b1[1], b1[2] + d], [-hw, b1[1], b1[2] + d]], [0, 0.15, nz]);
-        }
-        // the side frames from the beam down to the seat, the beam and the hanger up to the grip
-        for (const s of [-1, 1]) lodBar(m, "frame", [s * sx, beamY, beamZ], [s * sx, frameY, backZ], 0.04, 3);
-        lodBar(m, "steel", [-sx - 0.04, beamY, beamZ], [sx + 0.04, beamY, beamZ], 0.06, 3);
-        lodBar(m, "steel", [0, CHAIR.rope - 0.14, 0], [0, 2.75, 0], 0.07, 3);
-        lodBar(m, "steel", [0, 2.8, 0.03], [0, beamY, beamZ], 0.07, 3);
-        // the footrest, its underside on the ground line
-        lodBar(m, "trim", [-hw + 0.1, 0.04 * Math.SQRT1_2, 0.66], [hw - 0.1, 0.04 * Math.SQRT1_2, 0.66], 0.04);
-      }) },
-      // the grip, along the rope in the model's own frame
-      { draw: (m) => lodBlock(m, -0.42, 0.42, CHAIR.rope - 0.17, CHAIR.rope + 0.2, -0.11, 0.13, { side: "trim", bottom: "trim" }) },
-      { optional: 1, draw: (m) => m.moved(CHAIR_TURN, () => {
-        // the safety bar across the laps and its arms to the pivots
-        lodBar(m, "trim", [-hw, 0.9, 0.62], [hw, 0.9, 0.62], 0.04, 3);
-        for (const s of [-1, 1]) lodBar(m, "trim", [s * hw, pivotY, pivotZ], [s * hw, 0.9, 0.62], 0.035, 3);
-      }) },
-      ...(p.cover === "bubble" ? [{ draw: (m: MeshBuilder) => m.moved(CHAIR_TURN, () => {
-        // the bubble: three facets of its arc about the pivot, outside and in, and its two ends
-        const angs = [100, 60, 20, -20].map((d) => (d * Math.PI) / 180);
-        const x = hw + 0.02;
-        for (const [r, sgn] of [[CHAIR.bubbleR, 1], [CHAIR.bubbleR - 0.025, -1]] as const) {
-          const pt = (a: number, px: number): Vec3 => [px, pivotY + r * Math.sin(a), pivotZ + r * Math.cos(a)];
-          for (let i = 0; i + 1 < angs.length; i++) {
-            const am = (angs[i]! + angs[i + 1]!) / 2;
-            lodPolygon(m, "cover", [pt(angs[i]!, -x), pt(angs[i]!, x), pt(angs[i + 1]!, x), pt(angs[i + 1]!, -x)], [0, sgn * Math.sin(am), sgn * Math.cos(am)]);
-          }
-          for (const s of [-1, 1]) lodPolygon(m, "cover", [[s * (x + 0.03 * sgn), pivotY, pivotZ], ...angs.map((a) => pt(a, s * (x + 0.03 * sgn)))], [s * sgn, 0, 0]);
-        }
-      }) }] : []),
-    ],
   });
 }
 

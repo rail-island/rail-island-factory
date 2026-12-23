@@ -1,11 +1,12 @@
 import { proceduralId } from "../generator/modelId.ts";
-// The parametric chairlift chair (cableCabins.ts): seat count, weather bubble and
+// The parametric chairlift chair (chairliftChair.ts): seat count, weather bubble and
 // colour. The parametric suite (params.test.ts) checks every combination against
 // the JS model; this file holds the chair's own contract: its budget, the rope
 // and seat datums the game would hang it by, and what each parameter changes.
 
 import { describe, expect, it } from "vitest";
 import { CABLE_CABIN_CATALOG, CHAIR, CHAIRLIFT_PARAMS, chairliftChair } from "../generator/cableCabins";
+import { chairliftChairLod } from "../generator/chairliftChair";
 import { DESIGNS } from "../generator/generate";
 import { coverageCombinations, paramCombinations, type ParamValues } from "../generator/design";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -48,7 +49,7 @@ describe("the chairlift chair", () => {
     for (const combo of sample(coverageCombinations(CHAIRLIFT_PARAMS, ["color"]))) {
       const g = glb(combo);
       expect(glbStats(g).triangles, JSON.stringify(combo)).toBeLessThanOrEqual(8000);
-      expect(findCoplanarOverlaps(g), JSON.stringify(combo)).toEqual([]);
+      expect(findCoplanarOverlaps(g, 1e-4), JSON.stringify(combo)).toEqual([]);
     }
   });
 
@@ -64,8 +65,8 @@ describe("the chairlift chair", () => {
       const jaws = ts.filter((t) => t.material === "steel" && t.p.every((p) => Math.hypot(p[1] - CHAIR.rope, p[2]) < 0.07 && Math.abs(p[0]) < 0.31));
       const [y0, y1] = span(jaws, 1);
       expect((y0 + y1) / 2).toBeCloseTo(CHAIR.rope, 3);
-      // the cushions' tops: the highest seat-coloured horizontal faces in front of the backrests (the riders face -x)
-      const cushions = ts.filter((t) => t.material === "seat" && t.p.every((p) => -p[0] > CHAIR.backZ + 0.03));
+      // the cushions' tops: the highest seat-coloured level faces, ahead of the backrests (the riders face -x)
+      const cushions = ts.filter((t) => t.material === "seat" && t.p.every((p) => -p[0] > 0.1));
       expect(span(cushions, 1)[1]).toBeCloseTo(CHAIR.seat, 3);
       // it hangs from the rope: the footrest reaches down to the ground line
       const all = span(ts, 1);
@@ -81,6 +82,7 @@ describe("the chairlift chair", () => {
     const [x0, x1] = span(seats, 0), [z0, z1] = span(seats, 2);
     expect(z1 - z0).toBeGreaterThan(8 * CHAIR.pitch - 0.1);
     expect(x1 - x0).toBeLessThan(1);
+    expect(ts.filter((t) => t.material === "cover")).toHaveLength(0);
     // the footrest and the safety bar lie ahead of the riders, the backrests behind them
     const foot = ts.filter((t) => t.material === "gear");
     expect(span(foot, 0)[0]).toBeLessThan(-0.3);
@@ -90,7 +92,7 @@ describe("the chairlift chair", () => {
     expect(span(jaws, 0)[1] - span(jaws, 0)[0]).toBeGreaterThan(0.4);
   });
 
-  it("grows across the rope with its seats; the bubble only adds the cover", () => {
+  it("grows across the rope with its seats; the bubble only adds the cover, its rim and its ribs", () => {
     const width = (combo: ParamValues): number => {
       const s = glbStats(glb(combo));
       return s.max[2] - s.min[2];
@@ -101,7 +103,8 @@ describe("the chairlift chair", () => {
     expect(tris({ cover: "none" }).some((t) => t.material === "cover")).toBe(false);
     const withCover = tris({ cover: "bubble" });
     expect(withCover.some((t) => t.material === "cover")).toBe(true);
-    expect(withCover.filter((t) => t.material !== "cover")).toHaveLength(tris({ cover: "none" }).length);
+    const rest = (ts: Tri[]): number => ts.filter((t) => t.material !== "cover" && t.material !== "trim").length;
+    expect(rest(withCover)).toBe(rest(tris({ cover: "none" })));
   });
 
   it("recolours with `color` without moving a vertex", () => {
@@ -111,5 +114,64 @@ describe("the chairlift chair", () => {
     const colourOf = (combo: ParamValues): string =>
       JSON.stringify(parseGlb(glb(combo)).json.materials!.find((m) => m.name === "cover")!.pbrMetallicRoughness!.baseColorFactor);
     expect(colourOf({ cover: "bubble", color: "blue" })).not.toEqual(colourOf({ cover: "bubble" }));
+  });
+
+  // what the photographs in assets/chairlift show and the first drawing had wrong
+  it("closes the bubble down to the seat's front edge, over the whole width of the seats", () => {
+    for (const seats of ["6", "4", "8"]) {
+      const ts = tris({ seats, cover: "bubble" });
+      const cover = ts.filter((t) => t.material === "cover");
+      const [y0, y1] = span(cover, 1);
+      expect(y0).toBeLessThan(CHAIR.seat);
+      expect(y1).toBeGreaterThan(CHAIR.seat + 0.9);
+      const cushions = ts.filter((t) => t.material === "seat");
+      expect(span(cover, 0)[0]).toBeLessThan(span(cushions, 0)[0] - 0.15); // ahead of the knees
+      expect(span(cover, 2)[1]).toBeGreaterThan(span(cushions, 2)[1]);
+      // see-through, and marked as glass for the game
+      const spec = chairliftChair({ seats, cover: "bubble" }).materials().cover!;
+      expect(spec.glass).toBe(true);
+      expect(spec.opacity).toBeLessThan(0.8);
+    }
+  });
+
+  it("hangs from a deep, tapered carrier with holes through it, on a hanger swept out to the riders' left", () => {
+    for (const seats of ["6", "4", "8"]) {
+      const ts = tris({ seats });
+      const plates = ts.filter((t) => t.material === "steel" && t.p.every((p) => p[1] > 2 && p[1] < 2.5));
+      const depthAt = (z: number): number => {
+        const near = plates.flatMap((t) => t.p).filter((p) => Math.abs(p[2]! - z) < 0.02).map((p) => p[1]!);
+        return Math.max(...near) - Math.min(...near);
+      };
+      const end = span(plates, 2)[1];
+      expect(depthAt(0)).toBeGreaterThan(0.25);
+      expect(depthAt(end)).toBeLessThan(0.7 * depthAt(0));
+      expect(end).toBeGreaterThan(0.6 * (Number(seats) * CHAIR.pitch) / 2);
+      // walls inside the holes look at the hole's own middle: the zinc faces square to the plates
+      expect(ts.filter((t) => t.material === "zinc" && t.p.every((p) => p[1] > 2.12 && p[1] < 2.36 && Math.abs(Math.abs(p[0]) - 0.064) < 0.0115)).length).toBeGreaterThan(100);
+      const arm = ts.filter((t) => t.material === "zinc" && t.p.every((p) => p[1] > 2.5 && p[1] < 3.4 && Math.abs(p[0]) < 0.05));
+      const [z0, z1] = span(arm, 2);
+      expect(z1).toBeGreaterThan(0.55);
+      expect(z0).toBeGreaterThan(0.3); // all of it on +z, the side away from the towers
+    }
+  });
+
+  it("bends the bail's corners in a large radius, and stays symmetric across the rope", () => {
+    const ts = tris({});
+    const hw = (6 * CHAIR.pitch) / 2;
+    const bail = ts.filter((t) => t.material === "frame" && t.p.every((p) => p[1] > 1.4));
+    // no tube near the square corner; the run is reached well inboard
+    expect(bail.flatMap((t) => t.p).some((p) => p[1]! > CHAIR.bailY - 0.05 && Math.abs(p[2]!) > hw - 0.05)).toBe(false);
+    const all = span(ts, 2);
+    expect(all[0]).toBeCloseTo(-all[1], 5);
+  });
+
+  it("keeps the distant chair to 100 triangles, the hanger on its side and the full height", () => {
+    for (const combo of coverageCombinations(CHAIRLIFT_PARAMS, ["color"])) {
+      const lod = chairliftChairLod(combo);
+      expect(lod.triangleCount()).toBeLessThanOrEqual(100);
+      const s = glbStats(lod.toGlb(ID));
+      expect(s.min[1]).toBeCloseTo(0, 5);
+      expect(s.max[1]).toBeCloseTo(3.8, 5);
+    }
   });
 });
