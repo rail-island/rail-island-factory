@@ -97,6 +97,7 @@ const bmo = (key: string, title: string, livery: string): CoachTransfer => ({
   native: `native/${key}`,
   centre: 13.4,
   report: `COMPARISON-${livery}.md`,
+  doc: { code: ["generator/bmoCoach.ts", "generator/bmoGear.ts"], title: "Bmo double-deck coach", path: "docs/models/bmo-double-deck.md" },
 });
 
 export const COACH_TRANSFERS: readonly CoachTransfer[] = [

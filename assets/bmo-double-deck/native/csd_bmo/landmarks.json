@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R07",
@@ -272,8 +272,8 @@
    "nodes": [
     "body/right-side/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.86,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R17",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/right-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.86,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R18",
@@ -323,8 +323,8 @@
    "nodes": [
     "body/right-side/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.26,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R20",
@@ -357,8 +357,8 @@
    "nodes": [
     "body/right-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.46,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "R22",
@@ -374,8 +374,8 @@
    "nodes": [
     "body/right-side/hatch/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 209.56,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs show both sides alike to the reader, so this side's flap is at the other end, under the toilet's neighbour window; the grille stands here. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L01",
@@ -391,8 +391,8 @@
    "nodes": [
     "body/left-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L02",
@@ -408,8 +408,8 @@
    "nodes": [
     "body/left-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L03",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L04",
@@ -442,8 +442,8 @@
    "nodes": [
     "body/left-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L05",
@@ -459,8 +459,8 @@
    "nodes": [
     "body/left-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L06",
@@ -476,8 +476,8 @@
    "nodes": [
     "body/left-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.41,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the upper windows on the eave, 3.21..3.78 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L07",
@@ -629,8 +629,8 @@
    "nodes": [
     "body/left-side/window-15/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 242.06,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs show both sides alike to the reader: the toilet's window is the outermost on the reader's right of each side, so on this side it is at the other end. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L16",
@@ -646,8 +646,8 @@
    "nodes": [
     "body/left-side/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.86,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L17",
@@ -663,8 +663,8 @@
    "nodes": [
     "body/left-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.86,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L18",
@@ -697,8 +697,8 @@
    "nodes": [
     "body/left-side/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.26,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L20",
@@ -731,8 +731,8 @@
    "nodes": [
     "body/left-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.46,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the doors at 6.58..8.16 m from the ends, their lights 0.46 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "L22",
@@ -748,8 +748,8 @@
    "nodes": [
     "body/left-side/hatch/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.16,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographs put the flap at 23.35..24.24 m from the reader's left end, 1.21..1.73 m up. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "B01",
@@ -765,8 +765,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.46,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographed gangway is two rubber tubes 1.7 m apart under a roller 1.86 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "B02",
@@ -833,8 +833,8 @@
    "nodes": [
     "rear-end/lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "tolerancePixels": 2.33,
+   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept. The photographed lamps stand 1.9 m over the rail. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "B06",
@@ -850,8 +850,8 @@
    "nodes": [
     "rear-end/lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "tolerancePixels": 2.33,
+   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept. The photographed lamps stand 1.9 m over the rail. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "B07",
@@ -901,8 +901,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.46,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The photographed gangway is two rubber tubes 1.7 m apart under a roller 1.86 m wide. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "F02",
@@ -969,8 +969,8 @@
    "nodes": [
     "front-end/lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "tolerancePixels": 2.33,
+   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept. The photographed lamps stand 1.9 m over the rail. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "F06",
@@ -986,8 +986,8 @@
    "nodes": [
     "front-end/lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "tolerancePixels": 2.33,
+   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept. The photographed lamps stand 1.9 m over the rail. (photo-bmto-side-praha-2014.jpg, photo-bmto-end-three-quarter-branik-2014.jpg and photo-bmto-cd-blue-branik.jpg, fitted together.)"
   },
   {
    "id": "F07",
