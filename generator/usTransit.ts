@@ -34,6 +34,8 @@ type Band = readonly [number, number, string];
 
 export interface CarDef {
   spec: CarbodySpec;
+  /** Reshapes the lofted body (default none): a section that changes along the car (the CP 3500's upper deck glass leaning into the roof between its doors). */
+  reshape?: (b: SliceBody) => SliceBody;
   /** Side paint bands (also the door leaves' paint), roof, skirt and underside. */
   bands: readonly Band[];
   roof: string;
@@ -102,7 +104,8 @@ export const carBody = (c: CarDef): SliceBody => {
   const edges = [...new Set([...c.bands.flatMap(([a, b]) => [a, b]), ...(c.front?.bands ?? []).flatMap(([a, b]) => [a, b]), ...(c.ends?.bands ?? []).flatMap(([a, b]) => [a, b]), ...c.windows.flatMap((w) => [w.y[0], w.y[1]])])]
     .filter((y) => y > c.spec.Y + 0.01 && y < c.spec.S - 0.01).sort((a, b) => a - b);
   const strips = (c.strips ?? []).flatMap((p) => [p.d[0], p.d[1]]);
-  return carbody({ ...c.spec, edges: [...new Set([...c.spec.edges, ...edges])].sort((a, b) => a - b), ...(strips.length ? { stations: [...(c.spec.stations ?? []), ...strips] } : {}) });
+  const b = carbody({ ...c.spec, edges: [...new Set([...c.spec.edges, ...edges])].sort((a, b) => a - b), ...(strips.length ? { stations: [...(c.spec.stations ?? []), ...strips] } : {}) });
+  return c.reshape ? c.reshape(b) : b;
 };
 
 /** The doors' leaf boxes on both sides: the doorways into the car's cabin. */

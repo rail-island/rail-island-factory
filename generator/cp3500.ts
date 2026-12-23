@@ -4,217 +4,120 @@
 // (1,668 mm). Thirty units were built, the first double-deck units in Portugal, an evolution of the
 // Renfe series 450: units 3501 - 3518 run for Fertagus, 3519 - 3530 for CP on the Azambuja line. The
 // formation is motor car - trailer - trailer - motor car (Bo'Bo' + 2'2' + 2'2' + Bo'Bo'), drawn on
-// the series kit (shinkansen.ts) with its own cab face (seriesCab.ts), the double deck as on the
-// SNCF Z 20500 (frZ20500.ts, the same family).
+// the series kit (shinkansen.ts) with a nose, cars and bogies of its own (cp3500Nose.ts, cp3500Car.ts).
 //
 // One design `proc-vehicle-cp-3500`: the motor car with the cab (the default), the trailer, or the
-// whole unit (2 .. 4 cars); one livery:
-// - `fertagus`: the Fertagus scheme (photo-3503-a-sair-de-corroios, photo-fertagus-3500-3478491422):
-//   the white cab - the face and the cab sides back to a red line slanting down and back behind the
-//   crew door - the blue cap over the face carrying the white "fertagus" lettering, the rest of the
-//   unit blue over a grey skirt and a grey roof.
+// whole unit (2 .. 4 cars; the second trailer is the first turned round); one livery:
+// - `fertagus`: the Fertagus scheme as unit 3503 wears it (photo-3503-a-sair-de-corroios): the white
+//   cab back to a red line that rises from the skirt over the first door into a stripe along the
+//   roof's edge, the blue cap over the face carrying the white "fertagus", the rest blue over a grey
+//   skirt under a grey roof.
 //
 // Published figures (pt.wikipedia "Serie 3500 da CP", assets/cp-3500/SOURCES.md): 140 km/h, 3,475 kW
 // at the wheels (eight 511 kW asynchronous motors), 306 kN, tare 225.2 t, doors 1,300 mm wide on the
 // motor cars and 1,800 mm on the trailers, two a side on every car, vestibules 1,010 mm over the rail,
 // wheels 920 mm (motor) and 850 mm (trailer), 476 seats (88 a motor car, 150 a trailer). Not
 // published (estimates): the car lengths (25.6 m motor cars, 26.4 m trailers), the width (2.90 m)
-// and the height (4.28 m). The face is measured on photo-fertagus-3500-3478491422 head-on (about
-// 120 px/m across the face): the coupler's recess to 1.25 m, the lamp boxes at 1.45 m, the windscreen
-// 2.3 - 3.05 m, the destination display over it, the blue cap from 3.45 m. See docs/models/cp-3500.md.
+// and the height (4.28 m). See docs/models/cp-3500.md.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties, ParamValues, ProceduralDesign } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
+import type { LeafShape } from "./usTransit.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import type { SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
+import { BODY, drawCp3500Nose, JOIN } from "./cp3500Nose.ts";
+import { BOGIE, carFittings, cp3500Body, DOOR_Y, drawBogie, END_BAND, END_BOGIES, END_DOORS, END_LENGTH, END_WINDOW, END_WINDOW_Y, GAP, LOWER_Y, MID_BAND, MID_BOGIES, MID_DOORS, MID_LENGTH, WELL } from "./cp3500Car.ts";
 
 /** Lengths over the couplers (estimates: 104.0 m for the unit). */
-export const CP3500_END_LENGTH = 25.6;
-export const CP3500_MID_LENGTH = 26.4;
-/** The face meets the body where its rounded cap reaches the crown; the coupling plane ahead of the tip. */
-const JOIN = 0.95;
-const REACH = 0.3;
-/** d behind the face's tip on the motor car's body. */
-const T = (t: number) => t - JOIN;
-const MOTOR_L = CP3500_END_LENGTH - 0.25 - JOIN - REACH;
-const TRAILER_L = CP3500_MID_LENGTH - 0.5;
-
-/** Half width (2.90 m), shoulder and crown (estimates). */
-export const CP3500_W = 1.45;
-const S = 3.92;
-const C = 4.28;
-/** Over the bogies and at the ends: belly, skirt top and bottom. */
-const Y_END = 1.08;
-const A_END = 1.0;
-const B_END = 0.95;
-
-/** The window rows: the lower deck (in the well), the upper deck, the end section's intermediate level. */
-const LOWER: readonly [number, number] = [0.98, 1.86];
-const UPPER: readonly [number, number] = [2.9, 3.68];
-const MID: readonly [number, number] = [1.92, 2.55];
-
-/** Face heights: the coupler's recess, the lamp boxes' centre, the windscreen, the display, the cap. */
-const RECESS: readonly [number, number] = [0.6, 1.25];
-const LAMP_Y = 1.45;
-const SCREEN: readonly [number, number] = [2.3, 3.05];
-const DISPLAY: readonly [number, number] = [3.12, 3.3];
-const CAP = 3.45;
+export const CP3500_END_LENGTH = END_LENGTH;
+export const CP3500_MID_LENGTH = MID_LENGTH;
+/** Half width (2.90 m, an estimate). */
+export const CP3500_W = BODY.W;
+/** The face's tip behind the coupling plane. */
+const TIP = 0.3;
+/** The set number of photo-3503-a-sair-de-corroios-3698928220.jpg. */
+const NUMBER = "3503";
 
 /**
- * The face's centre line [y, d behind the tip] (photo-3503 three-quarter, photo-3478491422 head-on):
- * the skirt slanting back at its foot, the lower face upright, the windscreen raked a little, the
- * blue cap rolling back over the cab roof to the crown.
+ * The nose stands where the kit puts a cab face: the face itself is left open (a flat plane at the
+ * join, all of it a hole) and draws the nose as its fitting. The distant model keeps a face of its own.
  */
-const PROFILE: Pt[] = [[0.45, 0.25], [0.7, 0.08], [1.0, 0], [2.25, 0], [SCREEN[1], 0.09], [3.4, 0.15], [3.7, 0.28], [3.95, 0.45], [4.15, 0.66], [C, JOIN]];
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), RECESS[1], 1.3, 1.6, SCREEN[0], DISPLAY[0], DISPLAY[1], CAP, 3.55, 3.75])].sort((a, b) => a - b);
-
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-
-/** The cap's "fertagus" lettering, eight lower-case letters as white strokes (x-height and the t, f and g). */
-const LETTERS: Array<{ mat: string; pts: Pt[]; fine: number }> = [-0.7, -0.5, -0.3, -0.1, 0.1, 0.3, 0.5, 0.7].map((l, i) => {
-  const tall = i === 0 || i === 4; // f, t
-  const desc = i === 5; // g
-  return { mat: "letter", pts: box(l - 0.065, l + 0.065, desc ? 3.55 : 3.6, tall ? 3.8 : 3.73), fine: 1 };
-});
-
 export const CP3500_FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 0.3, reach: REACH, first: 6.2, roofFrom: C + 1, bulge: 0.03, tolerance: 0.03, cols: [4, 3, 1, 1],
-  profile: PROFILE,
-  // square in plan with rounded corners, rounding more over the cap
-  corner: [[0.45, 0.2], [1.0, 0.22], [SCREEN[1], 0.26], [3.4, 0.32], [3.7, 0.4], [3.95, 0.34], [C, 0.06]],
-  rows: ROWS,
-  // the grey skirt, the white face, the blue cap
-  bands: () => [[0, A_END, "skirtG"], [A_END, CAP, "white"], [CAP, 9, "blue"]],
-  lodBands: [[0, A_END, "skirtG"], [A_END, SCREEN[0] - 0.05, "white"], [SCREEN[0] - 0.05, DISPLAY[1] + 0.05, "cabMask"], [DISPLAY[1] + 0.05, CAP, "white"], [CAP, 9, "blue"]],
-  lodGlass: { hw: 1.12, y: SCREEN },
-  masks: [
-    // the coupler's deep recess in the lower face
-    { lat: [-0.36, 0.36], y: RECESS, r: 0.04, mat: "recess" },
-    // the dark surround holding the windscreen and the destination display
-    { lat: [-1.2, 1.2], y: [SCREEN[0] - 0.05, DISPLAY[1] + 0.05], r: 0.08, mat: "cabMask" },
-  ],
-  panes: [
-    // the one wide windscreen and the destination display over it
-    { lat: [-1.12, 1.12], y: SCREEN, r: 0.05 },
-    { lat: [-0.72, 0.72], y: DISPLAY, r: 0.02, mat: "display" },
-  ],
-  decals: LETTERS,
-  pods: [
-    // the lamp boxes: a head lamp each side of the red tail lamp
-    ...[1, -1].map((sd) => ({ lat: sd * 0.88, y: LAMP_Y, w: 0.48, h: 0.18, r: 0.06, proud: 0.015, depth: 0.03, mat: "lampPod", lamps: [[sd * 0.15, 0.06, "lampHead"], [0, 0.05, "lampRed"], [-sd * 0.15, 0.06, "lampHead"]] as const })),
-  ],
-  // the running number low on the right
-  number: { lat: 0.85, y: 1.12, h: 0.08, mat: "numInk" },
-  wipers: [[[-0.55, 2.33], [-0.85, 2.95]], [[0.55, 2.33], [0.25, 2.95]]],
+  dJoin: JOIN, dSide: JOIN, first: JOIN + 4.5, reach: 0, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[BODY.B, JOIN], [BODY.C, JOIN]], corner: [[BODY.B, 0.5], [BODY.C, 0.5]], rows: [BODY.B, BODY.C],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 1.0, y: [2.17, 3.0] },
+  fittings: (m, n) => drawCp3500Nose(m, (d) => n.s.e * (n.s.xTip - d)),
+  lodBands: [[0, 3.24, "white"], [3.24, 9, "blue"]],
+  lod: { profile: [[BODY.B, 0.4], [1.2, 0.3], [2.1, 0.42], [3.24, 0.62], [3.75, 0.8], [BODY.C, 1.8]], corner: [[BODY.B, 0.4], [3.24, 0.4], [BODY.C, 0.3]], cornerDepth: [[BODY.B, 0.5], [3.24, 0.5], [BODY.C, 0.05]], rows: [BODY.B, 1.2, 2.1, 3.24, 3.75, BODY.C] },
 };
 
-/** A double door w wide centred at d, its leaves sliding apart. */
-const door = (dc: number, w: number): Array<readonly [number, number, number]> => [[dc - w / 2, dc, -1], [dc, dc + w / 2, 1]];
-/** n windows of width w centred on d at pitch p. */
-const row = (centre: number, n: number, w: number, p: number): Array<readonly [number, number]> =>
-  Array.from({ length: n }, (_, i) => { const m = centre + (i - (n - 1) / 2) * p; return [m - w / 2, m + w / 2] as const; });
+/** The doors, each of two leaves sliding apart, and the lower deck's one strip of glass, d behind the body's front end. */
+const layoutOf = (doors: readonly Pt[], rows: ReadonlyArray<readonly Pt[]>, d0: number): SeriesLayout => {
+  const spans = rows.map((w) => w.map(([a, b]): [number, number] => [a - d0, b - d0]));
+  return { doors: doors.flatMap(([a, b]): Array<[number, number, number]> => [[a - d0, (a + b) / 2 - d0, -1], [(a + b) / 2 - d0, b - d0, 1]]), windows: spans[0]!, rows: spans };
+};
+/** The motor car's doors, their middles behind the face's tip (photo-fertagus-3500-35610075761.jpg: 5.6 and 16.8 m, spread over the car's length). */
+export const CP3500_MOTOR_DOORS = END_DOORS.map(([a, b]) => Math.round(((a + b) / 2 - TIP) * 100) / 100);
 
-/** The motor car: the 1.3 m doors centred 7.3 and 18.2 m behind the tip, four wide windows a deck between them, the end section's two. */
-export const CP3500_MOTOR_DOORS = [7.3, 18.2] as const;
-const M_DOORS = CP3500_MOTOR_DOORS.map(T);
-const M_DD = row(T(12.75), 4, 1.65, 2.0);
-const M_MID: Array<readonly [number, number]> = [[T(19.4), T(20.1)], [T(20.9), T(21.6)]];
-const MOTOR_LAYOUT: SeriesLayout = { doors: [...door(M_DOORS[0]!, 1.3), ...door(M_DOORS[1]!, 1.3)], windows: [], rows: [M_DD, M_DD, M_MID] };
-/** The trailer: the 1.8 m doors over the bogies, eight wide windows a deck between them. */
-const R_DOORS = [3.3, TRAILER_L - 3.3] as const;
-const R_DD = row(TRAILER_L / 2, 8, 1.65, 2.0);
-const TRAILER_LAYOUT: SeriesLayout = { doors: [...door(R_DOORS[0], 1.8), ...door(R_DOORS[1], 1.8)], windows: [], rows: [R_DD, R_DD, []] };
+/**
+ * The white wedge low on every doorway, rising toward the unit's middle over both leaves: [u, y], u from
+ * the leaves' meeting edge, w a leaf's width. The first door's outer leaf, its inner one, the second door's likewise.
+ */
+const wedges = (rising: boolean): LeafShape[] => {
+  const w = 0.58, y0 = DOOR_Y[0] + 0.03, low = (door: number, inner: boolean): LeafShape => ({ mat: "white", door, inner, pts: [[0.03, y0], [w, y0], [w, 1.44], [w * 0.5, 1.59], [0.03, 1.71]] });
+  const high = (door: number, inner: boolean): LeafShape => ({ mat: "white", door, inner, pts: [[0.03, y0], [w, y0], [w, 1.9], [w * 0.5, 1.83], [0.03, 1.73]] });
+  return rising ? [low(0, false), high(1, true), low(2, true), high(3, false)] : [high(0, false), low(1, true), high(2, true), low(3, false)];
+};
 
-/** The red line behind the cab: from the shoulder behind the crew door down and back to the skirt. */
-const LINE_TOP = 4.0;
-const LINE_FOOT = 6.3;
-const LINE_W = 0.14;
-
+const glass = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.12, glass: true });
 const FERTAGUS: ShinkansenLivery = {
-  title: "Fertagus", number: "3503",
+  title: "Fertagus", number: NUMBER,
   palette: {
-    blue: c("#1f55b8", 0.4), white: c("#f3f4f2", 0.4), red: c("#d22630", 0.4), skirtG: c("#5d6266", 0.7), roofG: c("#8e9296", 0.6),
-    letter: c("#f5f6f4", 0.4), recess: c("#141618", 0.8), cabMask: c("#202326", 0.3), lampPod: c("#2a2d31", 0.4), numInk: c("#3a3d40", 0.5),
-    display: { color: "#1b1d1f", metallic: 0.2, roughness: 0.15, glass: true },
-    lampRed: { color: "#b3261e", metallic: 0, roughness: 0.2, lamp: { role: "tail" as const } },
-    black: c("#17191b", 0.5), grille: c("#2b2e32", 0.6), roofBox: c("#7d8286", 0.6),
+    glass: glass("#2c3133"), bandGlass: glass("#2c3133"), cabGlass: glass("#262c30"), screenGlass: glass("#2a3236"), displayGlass: glass("#24282b"),
+    blue: c("#1f55b8", 0.4), blueShade: c("#2a63c4", 0.45), white: c("#f0f1ef", 0.4), red: c("#c9202c", 0.4), skirtG: c("#8f8c80", 0.7), skirtJoint: c("#6f6c62", 0.7), stepG: c("#4c463d", 0.7),
+    roofG: c("#7b7f84", 0.6), roofJoint: c("#565a5f", 0.7), lidG: c("#9a9d9f", 0.6), roofBox: c("#5d6267", 0.6), frameBrown: c("#4a4742", 0.5), jointG: c("#121415", 0.6), rubberG: c("#1b1d1f", 0.6),
+    letter: c("#f5f6f4", 0.4), ledText: c("#6d5a2c", 0.5), seam: c("#5b6064", 0.6), crease: c("#c3c6c6", 0.5), slot: c("#1c1f22", 0.7), louvreW: c("#dcd9cb", 0.5), ribShade: c("#a9a697", 0.6), frameW: c("#e8e8e4", 0.4), gutter: c("#1b469c", 0.45), doorLamp: c("#8c2a22", 0.4),
+    rim: c("#aeb2b3", 0.5), bay: c("#0c0d0e", 0.9), bayPipe: c("#1d2022", 0.8), capGap: c("#101a33", 0.7), couplerG: c("#6d7072", 0.6), cover: c("#8a8d8e", 0.5), hose: c("#17191b", 0.8), plough: c("#484c50", 0.7), wiper: c("#101214", 0.6),
+    lampBay: c("#5d6263", 0.4), lampRing: c("#d3d7d8", 0.25), lampHead: { color: "#e6eae6", roughness: 0.2, lamp: { role: "head" as const } }, lampRed: { color: "#b01c1c", roughness: 0.2, lamp: { role: "tail" as const } }, lampAmber: c("#c98a2c", 0.25),
+    markRed: c("#c8202c", 0.4), markBlue: c("#1d2f5c", 0.4), endG: c("#26292c", 0.7), insulatorRed: c("#5c2a20", 0.5), pantographBar: c("#43474b", 0.6),
+    under: c("#1f2225", 0.85), underLid: c("#2f3336", 0.8), bogieG: c("#443d35", 0.8), bogieLight: c("#645a4d", 0.7), rubberSpring: c("#17181a", 0.9), brakeDisc: c("#6f6a63", 0.6), tread: c("#5b5a58", 0.5),
   },
-  bands: [[0, 0.62, "skirtG"], [0.62, 9, "blue"]], doors: [[0, 9, "blue"]], roof: "roofG", skirt: "skirtG",
-  front: [[0, A_END, "skirtG"], [A_END, CAP, "white"], [CAP, 9, "blue"]],
-  endSweeps: [
-    // the white cab sides back to the slanting line, the red line behind them
-    { mat: "white", front: [[A_END, -9], [S, -9]], back: [[A_END, LINE_FOOT], [S, LINE_TOP]] },
-    { mat: "red", front: [[A_END, LINE_FOOT], [S, LINE_TOP]], back: [[A_END, LINE_FOOT + LINE_W], [S, LINE_TOP + LINE_W]] },
-  ],
-  lodSides: [[0, 0.62, "skirtG"], [0.62, 9, "blue"]],
-  lodSideFields: { end: [{ d: [0.95, 5.0], bands: [[0, A_END, "skirtG"], [A_END, 9, "white"]] }] },
+  bands: [[0, BODY.A, "skirtG"], [BODY.A, 9, "blue"]], doors: [[0, 9, "blue"]], roof: "roofG", skirt: "skirtG", leafShapes: wedges(true),
+  lodSides: [[0, BODY.A, "skirtG"], [BODY.A, 9, "blue"]],
+  lodSideFields: { end: [{ d: [JOIN, 4.4], bands: [[0, 9, "white"]] }] },
 };
+/** The second trailer's doors: the car turned round, its wedges rising the other way. */
+const TURNED: ShinkansenLivery = { ...FERTAGUS, leafShapes: wedges(false) };
 
-/** The motor car's lowered roof over its end section (the pantograph's well). */
-const WELL = { C: 3.86, S: 3.78, ramp: 0.35, end: MOTOR_L - T(19.0), front: 0, rear: 0, step: 0.25, endCarOnly: true };
-
-/** The fittings: the snow plough and coupler under the face, the roof's air conditioning, the underfloor. */
-function cp3500Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  const at = (mat: string, t0: number, t1: number, y0: number, y1: number, z0: number, z1: number) => {
-    const [x0, x1] = [X(T(t0)), X(T(t1))];
-    block(m, mat, Math.min(x0, x1), Math.max(x0, x1), y0, y1, z0, z1);
-  };
-  if (!car.end) {
-    m.scope("roof equipment", () => {
-      // the trailer's two air-conditioning units over its ends
-      for (const [a, e] of [[1.2, 3.4], [TRAILER_L - 3.4, TRAILER_L - 1.2]] as const) block(m, "roofBox", Math.min(X(a), X(e)), Math.max(X(a), X(e)), C - 0.06, C + 0.12, -0.75, 0.75);
-    });
-    return;
-  }
-  m.scope("lower front", () => {
-    // the grey plough under the face
-    at("skirtG", 0.05, 1.0, 0.4, B_END + 0.02, -1.2, 1.2);
-    at("skirtG", -0.05, 0.3, 0.35, 0.62, -0.9, 0.9);
-  });
-  m.scope("coupler", () => {
-    // the Scharfenberg coupler in its recess
-    at("black", -REACH, 0.1, 0.86, 1.02, -0.1, 0.1);
-    at("black", -REACH - 0.05, -REACH + 0.12, 0.76, 1.12, -0.2, 0.2);
-  });
-  m.scope("roof box", () => at("roofBox", 1.6, 4.2, C - 0.06, C + 0.14, -0.75, 0.75));
-  m.scope("mirrors", () => {
-    for (const sd of [1, -1]) at("lampPod", 1.0, 1.12, 2.5, 2.9, sd > 0 ? CP3500_W - 0.02 : -CP3500_W - 0.05, sd > 0 ? CP3500_W + 0.05 : -CP3500_W + 0.02);
-  });
-  m.scope("underfloor", () => {
-    // the transformer and converters between the front bogie and the well, and ahead of the rear bogie
-    at("under", 5.2, 8.3, 0.5, B_END - 0.01, -1.15, 1.15);
-    at("under", 17.1, 19.6, 0.52, B_END - 0.01, -1.15, 1.15);
-  });
-}
+/** A car's fittings; the kit's X counts from the body's front end. */
+const fittingsOf = (turned: boolean): NonNullable<ShinkansenSeries["fittings"]> => (m, _b, X, car) => {
+  const d0 = car.end ? JOIN : GAP;
+  carFittings(m, (d) => X(d - d0), car.end, NUMBER, turned && !car.end);
+};
 
 export const CP3500: ShinkansenSeries = {
-  endLength: CP3500_END_LENGTH, midLength: CP3500_MID_LENGTH, W: CP3500_W, Y: Y_END, S, C, lean: 0.95, B: B_END, A: A_END,
+  endLength: END_LENGTH, midLength: MID_LENGTH, W: BODY.W, Y: BODY.Y, S: BODY.gutter, C: BODY.C, lean: 1, B: BODY.B, A: BODY.A, tiltSection: { wa: 1, wl: 1 }, reshape: cp3500Body,
   nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: CP3500_FACE,
-  windows: [LOWER, UPPER, MID], windowW: 1.65, pitch: 2.0,
-  // plug doors of two leaves, a narrow window in each leaf
-  door: [1.02, 3.05, 1.75, 2.85], doorW: 1.3, doorGlassW: 0.32,
-  layout: { end: MOTOR_LAYOUT, middle: TRAILER_LAYOUT },
-  // the cab side window and the crew door's window behind it
-  cabWindows: [[T(1.25), T(1.75), 2.2, 3.2], [T(2.55), T(3.15), 2.1, 2.95]],
-  sidePanels: {
-    end: [
-      // the crew door; the end section's grille
-      { d: [2.4, 3.3], y: [1.1, 3.1], kind: "seam" },
-      { d: [22.0, 23.6], y: [2.2, 2.88], kind: "panel", mat: "grille" },
-    ],
-  },
-  // the lower deck in the well between the bogies
-  lowWell: { end: [T(8.4), T(17.1)], middle: [4.2, TRAILER_L - 4.2], Y: 0.62, A: 0.56, B: 0.45, lodMat: "blue" },
-  // Bo'Bo' motor cars and 2'2' trailers, 18.0 m and 20.0 m between the bogie centres; 2.5 m wheelbase, 0.92 m wheels
-  endBogies: [CP3500_END_LENGTH / 2 - REACH - 9.0 - JOIN, CP3500_END_LENGTH / 2 - REACH + 9.0 - JOIN], midBogies: [3.3, TRAILER_L - 3.3],
-  bogieCentres: 18.0, wheelR: 0.46, wheelbase: 2.5,
+  // the lower deck's strip and the motor car's window behind its second door; the upper deck's strip leans into the roof (cp3500Car.ts)
+  windows: [LOWER_Y, END_WINDOW_Y], windowW: 1.65, pitch: 2.0, windowFrameMat: "frameBrown",
+  // plug doors of two leaves, a narrow round-ended window in each
+  door: [DOOR_Y[0], DOOR_Y[1], 1.88, 2.74], doorW: 1.3, doorGlassW: 0.27, doorGlassR: 0.13,
+  layout: { end: layoutOf(END_DOORS, [[END_BAND], [END_WINDOW]], JOIN), middle: layoutOf(MID_DOORS, [[MID_BAND], []], GAP) },
+  // the small running number under the gutter at the inner ends
+  numberAt: [10.95, 3.1, 0.06],
+  endBogies: [END_BOGIES[0] - JOIN, END_BOGIES[1] - JOIN], midBogies: [MID_BOGIES[0] - GAP, MID_BOGIES[1] - GAP],
+  bogieCentres: END_BOGIES[1] - END_BOGIES[0], wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, drawBogie,
   // a single-arm pantograph on each motor car, in the well over its end section; only the leading one raised
-  endPantograph: true, trailingLowered: true, pantographAt: T(21.8), roofWells: WELL,
-  fittings: cp3500Fittings,
+  endPantograph: true, trailingLowered: true, pantographAt: WELL.pantograph - JOIN,
+  roofWells: { C: WELL.C, S: BODY.gutter, ramp: 1.2, end: END_LENGTH - GAP - WELL.from, front: 0, rear: 0, step: 0.5, endCarOnly: true },
+  jointShroudProfile: [[-1.15, 1.02], [1.15, 1.02], [1.12, 3.42], [-1.12, 3.42]],
+  fittings: fittingsOf(false),
+  // the second trailer of a four-car unit is the first turned round
+  middleCarAt: (n, k) => (k >= n / 2 ? { fittings: fittingsOf(true), liveries: { fertagus: TURNED } } : undefined),
   cars: [4],
   liveries: { fertagus: FERTAGUS },
   // tare 225.2 t: 66 t a motor car, 46.6 t a trailer (split estimated); 3,475 kW from the two motor cars
