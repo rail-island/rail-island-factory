@@ -29,7 +29,8 @@ const REFERENCE: Record<string, { min: number[]; max: number[]; triangles: numbe
   // redrawn from the works drawing and photographs of L-BALB: the GLB was 3.99 m high, the aeroplane is 3.56 m (span 14.17 m)
   "proc-vehicle-aero-a10": { min: [-7.085,0,-5.59], max: [7.085,3.56,4.64], triangles: 10852 },
   "proc-vehicle-airbus-a380": { min: [-39.43,0,-38], max: [39.43,23.5,36.3], triangles: 16748 },
-  "proc-vehicle-light-jet": { min: [-8.8,-2.55,-7.65], max: [8.8,3.61,7.65], triangles: 15064 },
+  // redrawn as the Learjet 45XR of its picture: the GLB was 6.16 m high on stilted gear and 15.3 m across, the aircraft is 4.31 and 14.58 m
+  "proc-vehicle-light-jet": { min: [-8.78,-2.55,-7.29], max: [8.78,1.76,7.29], triangles: 15064 },
   "proc-vehicle-cruise-ferry": { min: [-77.5,0,-12.2], max: [77.5,45.9,12.2], triangles: 34486 },
   "proc-vehicle-hydrofoil-ferry": { min: [-17.25,0,-3.9], max: [17.25,8.63,3.9], triangles: 2478 },
   "proc-vehicle-passenger-ferry": { min: [-4.14,0,-18.67], max: [4.14,13.33,20.42], triangles: 27768 },

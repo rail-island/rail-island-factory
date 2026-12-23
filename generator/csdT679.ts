@@ -42,7 +42,8 @@ const PALETTE: Record<string, MaterialSpec> = {
   buffer: C("#33332f", 0.7),
   exhaustRust: C("#74483d", 0.8),
   lampRim: C("#b9b6ab", 0.4),
-  lampRibbed: C("#8f8d80", 0.45),
+  // the two ribbed marker lamps: grey glass that shows red at the tail of the train
+  lampRibbed: { ...C("#8f8d80", 0.45), lamp: { role: "tail" } },
   horn: { color: "#b99a5a", metallic: 0.4, roughness: 0.4 },
   cockRed: C("#c03325", 0.6),
   cockYellow: C("#d8b02a", 0.6),

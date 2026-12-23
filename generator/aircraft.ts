@@ -36,6 +36,7 @@ import { airLod, lodBar, type AirEngine, type AirFin, type AirLodSpec, type AirW
 import { LOD_GLASS, lodPolygon } from "./lodKit.ts";
 import { A380_PARAMS, a380, a380Lod } from "./a380.ts";
 import { a10, a10Lod } from "./aeroA10.ts";
+import { learjet, learjetLod } from "./lightJet.ts";
 import { BLUR_MATERIAL, BLUR_SPEC, blurDisc, lodBlurDisc, turnPropellers } from "./propellers.ts";
 
 // The colours are the reference models' own. Metal is only mildly metallic:
@@ -200,14 +201,6 @@ function skinY(axis: SweepAxis, st: Station[], a: number, y: number, side: numbe
   return at(axis, a, [p[0] + (du / l) * off, p[1] + (dy / l) * off]);
 }
 
-/** The skin of body `st` at `a`, in the direction `ang` (radians from +lateral) from the section's centre. */
-function skinAng(axis: SweepAxis, st: Station[], a: number, ang: number, off: number): Vec3 {
-  const sec = secAt(st, a);
-  const d: P2 = [Math.cos(ang), Math.sin(ang)];
-  const p = exitPoint(sec, centroid(sec), d);
-  return at(axis, a, [p[0] + d[0] * off, p[1] + d[1] * off]);
-}
-
 function insideSec(sec: Sec, p: P2): boolean {
   let sign = 0;
   for (let i = 0; i < sec.length; i++) {
@@ -351,15 +344,6 @@ function rod(m: MeshBuilder, mat: string, p0: Vec3, p1: Vec3, r: number, n = 6):
     outline.push([p0[0] + e1[0] * c + e2[0] * s, p0[1] + e1[1] * c + e2[1] * s, p0[2] + e1[2] * c + e2[2] * s]);
   }
   m.slab(mat, outline, d);
-}
-
-/** A flat convex plate `thick` thick: outline points (p, q) in the plane through `o` spanned by e1, e2. */
-function plate(m: MeshBuilder, mat: string, o: Vec3, e1: Vec3, e2: Vec3, outline: P2[], thick: number): void {
-  const u = unit(e1);
-  const v = unit(e2);
-  const n = unit(cross3(u, v));
-  const pts = outline.map(([p, q]): Vec3 => [o[0] + u[0] * p + v[0] * q, o[1] + u[1] * p + v[1] * q, o[2] + u[2] * p + v[2] * q]);
-  m.slab(mat, pts, [n[0] * thick, n[1] * thick, n[2] * thick]);
 }
 
 /** A ring in loft order (counter-clockwise from above, as `ngon` returns). */
@@ -1046,190 +1030,10 @@ export function boeing737(params?: ParamValues): MeshBuilder {
 
 // --- the light jet ------------------------------------------------------------------------
 //
-// A Learjet-like business jet, 17.6 m long and 15.3 m across, nose at +X and
-// wings along Z. A slender round fuselage with a drooped nose and a raked
-// windscreen, seven oval windows a side and a red cheatline (the photo), a low
-// swept wing with red-striped winglets, two engines on pylons on the rear
-// fuselage, a red T-tail with a bullet fairing, and ventral strakes. Its datum
-// is the reference's: the fuselage axis on y = 0, the tall gear (the part "gear")
-// reaching down to y = -2.55 under the airframe (the part "airframe").
+// Drawn by its own module (lightJet.ts).
 
-/** (x, radius) of the fuselage, measured off the reference. */
-const JET_FUSELAGE: Array<[number, number]> = [
-  [-8.62, 0.12], [-8.2, 0.26], [-7.4, 0.46], [-6.4, 0.64], [-5.2, 0.78], [-3.9, 0.87], [-2.7, 0.9],
-  [2.7, 0.9], [4.1, 0.86], [5.3, 0.79], [6.3, 0.7], [7.1, 0.62], [7.75, 0.51], [8.2, 0.4], [8.52, 0.28], [8.7, 0.16],
-];
-/** The nose droops: the section centre's height at x. */
-const jetDroop = (x: number): number => -0.2 * Math.pow(Math.max(0, (x - 4.5) / 4.3), 1.6);
-const JET_WING: WingStation[] = [
-  { s: 0, lead: -0.75, chord: 3.09, thick: 0.28, mid: -0.5 },
-  { s: 2.6, lead: -1.3, chord: 2.62, thick: 0.25, mid: -0.38 },
-  { s: 7.2, lead: -2.64, chord: 1.16, thick: 0.13, mid: -0.12 },
-];
-const JET_NACELLE = { x0: -3.05, x1: -5.9, y: 0.52, z: 1.72, r: 0.64 };
-const JET_FIN: FinRing[] = [[0.35, -4.4, 3.55, 0.4, 0], [1.1, -5.15, 2.87, 0.36, 0], [3.3, -6.7, 1.18, 0.26, 0]];
-const JET_TAILPLANE: WingStation[] = [
-  { s: 0, lead: -6.72, chord: 1.52, thick: 0.22, mid: 3.3 },
-  { s: 2.59, lead: -7.5, chord: 0.64, thick: 0.12, mid: 3.39 },
-];
-/** The winglet on side s, canted outward: its rings, painted white, red, white from the root. */
-const jetWinglet = (s: number): FinRing[] => [[-0.15, -2.58, 1.2, 0.16, s * 7.08], [0.5, -2.95, 0.74, 0.13, s * 7.37], [0.85, -3.13, 0.56, 0.11, s * 7.49], [1.17, -3.26, 0.47, 0.1, s * 7.6]];
-/** The tail bullet atop the fin: (x, radius) about its axis at y 3.32. */
-const JET_BULLET: Array<[number, number]> = [[-8.23, 0.06], [-7.95, 0.22], [-7.5, 0.29], [-6.95, 0.27], [-6.6, 0.15]];
-
-function jetFuselage(): Station[] {
-  return JET_FUSELAGE.map(([x, r]) => ({ a: x, sec: circle(24, 0, jetDroop(x), r) }));
-}
-
-function jetAirframe(m: MeshBuilder): void {
-  const fus = jetFuselage();
-  m.scope("fuselage", () => {
-    m.scope("skin", () => {
-      body(m, "paint", "x", fus);
-      fan(m, "paint", "x", fus[fus.length - 1]!.sec, 8.7, 1, [8.8, jetDroop(8.8), 0]);
-    });
-    m.scope("tailcone", () => fan(m, "darkGrey", "x", fus[0]!.sec, -8.62, -1, [-8.8, 0, 0]));
-    m.scope("windows", () => {
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        for (let i = 0; i < 7; i++) {
-          const x = 1.85 - i * 0.88;
-          pts.push(...skinDecal("x", fus, ovalOutline(x, 0.3, 0.14, 0.19, 10), s, 0.012, 3));
-        }
-        m.facets("glass", pts, [0, 0, s]);
-      }
-    });
-    m.scope("windscreen", () => {
-      for (const s of [-1, 1]) {
-        // the side pane, raked at the front, and the windscreen on the nose
-        const side: P2[] = [[4.72, 0.22], [5.62, 0.22], [5.45, 0.56], [4.72, 0.58]];
-        m.facets("glass", skinDecal("x", fus, side, s, 0.012, 3, 3), [0, 0, s]);
-        // up the nose from the side pane to a narrow centre post; the angle is
-        // measured from the side (+z for s = 1) towards the top
-        const deg = Math.PI / 180;
-        const screen = gridTris((u, v) => {
-          const ang = lerp(lerp(19, 34, u), lerp(84, 85, u), v) * deg;
-          return skinAng("x", fus, lerp(5.72, 6.55, u), s > 0 ? ang : Math.PI - ang, 0.012);
-        }, 4, 4);
-        m.facets("glass", screen, [0.5, 0.6, s * 0.6]);
-      }
-    });
-    m.scope("cheatline", () => {
-      // the photo's red line along the cabin, below the windows
-      const xs = [7.6, 7.1, 6.3, 5.3, 4.1, 2.7, -2.7, -3.9, -5.2, -6.4, -7.0];
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        for (let i = 0; i + 1 < xs.length; i++) {
-          const [a0, a1] = [xs[i]!, xs[i + 1]!];
-          const y0 = (x: number): number => -0.16 + jetDroop(x) * 0.5;
-          pts.push(...fanTris([skinY("x", fus, a0, y0(a0), s, 0.01), skinY("x", fus, a1, y0(a1), s, 0.01), skinY("x", fus, a1, y0(a1) + 0.07, s, 0.01), skinY("x", fus, a0, y0(a0) + 0.07, s, 0.01)]));
-        }
-        m.facets("red", pts, [0, 0, s]);
-      }
-    });
-    m.scope("wing fairing", () => {
-      const st: Station[] = [[-4.46, 0.2, 0.12], [-3.9, 1.2, 0.42], [-1.1, 1.25, 0.45], [-0.33, 0.25, 0.12]]
-        .map(([x, hw, dy]) => ({ a: x!, sec: oval(12, 0, -0.66, hw!, dy!, dy!) }));
-      body(m, "paint", "x", st);
-      fan(m, "paint", "x", st[0]!.sec, -4.46, -1);
-      fan(m, "paint", "x", st[3]!.sec, -0.33, 1);
-    });
-    m.scope("dorsal antenna", () => m.slab("paint", [[-0.95, 0.82, 0], [-1.25, 1.03, 0], [-1.55, 1.03, 0], [-1.6, 0.82, 0]], [0, 0, 0.04]));
-    m.scope("ventral strakes", () => {
-      for (const s of [-1, 1]) {
-        // a flat plate leaning out and down from the tailcone's underside
-        plate(m, "paint", [-6.37, -0.45, s * 0.3], [-1, 0, 0], [0, -0.6, s * 0.8], [[0, 0], [1.51, 0], [1.51, 0.18], [0.75, 0.5]], 0.04);
-      }
-    });
-  });
-
-  m.scope("wings", () => {
-    for (const s of [-1, 1]) {
-      m.scope(s > 0 ? "right wing" : "left wing", () => {
-        m.scope("wing", () => wing(m, "paint", "z", JET_WING.map((w) => ({ ...w, s: s * w.s }))));
-        m.scope("winglet", () => {
-          // canted outward, striped red as in the photo
-          const rings = jetWinglet(s);
-          const finRings = (rs: typeof rings, mat: string, top: boolean): void => {
-            for (let i = 0; i + 1 < rs.length; i++) {
-              const toRing = ([, lead, chord, thick, z]: [number, number, number, number, number]): Ring => ccw(foil(lead, chord, thick, z).map(([u, t]): [number, number] => [u, t]));
-              m.loft(mat, toRing(rs[i]!), rs[i]![0], toRing(rs[i + 1]!), rs[i + 1]![0], top && i + 2 === rs.length);
-            }
-          };
-          finRings([rings[0]!, rings[1]!], "paint", false);
-          finRings([rings[1]!, rings[2]!], "red", false);
-          finRings([rings[2]!, rings[3]!], "paint", true);
-        });
-      });
-    }
-  });
-
-  m.scope("engines", () => {
-    for (const s of [-1, 1]) {
-      m.scope(s > 0 ? "right engine" : "left engine", () => {
-        const n = JET_NACELLE;
-        nacelle(m, "x", 1, {
-          c: [s * n.z, n.y], front: n.x0, back: n.x1, r: n.r, nozzle: 0.55, plug: 0.25,
-          mats: { cowl: "paint", lip: "metalGrey", duct: "darkGrey", fan: "metalGrey", nozzle: "darkGrey", plug: "metalGrey" },
-        }, 20);
-        m.scope("pylon", () => {
-          const sec: Sec = [[-2.84, 0.5], [-3.4, 0.74], [-4.51, 0.68], [-4.51, 0.36], [-3.6, 0.34]];
-          m.sweep("paint", "z", sec, s * 0.6, sec, s * 1.4);
-        });
-      });
-    }
-  });
-
-  m.scope("tail", () => {
-    m.scope("fin", () => {
-      fin(m, "red", "x", JET_FIN);
-    });
-    m.scope("tail bullet", () => {
-      const st: Station[] = JET_BULLET.map(([x, r]) => ({ a: x, sec: circle(14, 0, 3.32, r) }));
-      body(m, "paint", "x", st);
-      fan(m, "paint", "x", st[0]!.sec, -8.23, -1);
-      fan(m, "paint", "x", st[4]!.sec, -6.6, 1, [-6.47, 3.32, 0]);
-    });
-    m.scope("tailplane", () => {
-      for (const s of [-1, 1]) wing(m, "paint", "z", JET_TAILPLANE.map((w) => ({ ...w, s: s * w.s })));
-    });
-  });
-}
-
-function jetGear(m: MeshBuilder): void {
-  const ground = -2.55;
-  m.scope("nose gear", () => {
-    const r = 0.27;
-    const yc = axleY(ground, r);
-    rod(m, "metalGrey", [5.35, -0.5, 0], [5.24, yc, 0], 0.06, 8);
-    rod(m, "darkGrey", [5.31, -1.04, 0], [5.29, -1.52, 0], 0.095, 8);
-    const ax = circle(8, 5.24, yc, 0.04);
-    m.sweep("metalGrey", "z", ax, -0.1, ax, 0.1);
-    for (const s of [-1, 1]) wheel(m, "z", ...(s > 0 ? [0.07, 0.21] : [-0.21, -0.07]) as [number, number], [5.24, yc], r, 0.13, "metalGrey");
-    m.scope("door", () => m.slab("paint", [[4.22, -0.86, 0.3], [5.65, -0.86, 0.3], [5.65, -0.3, 0.3], [4.22, -0.22, 0.3]], [0, 0, 0.03]));
-  });
-  for (const s of [-1, 1]) {
-    m.scope(s > 0 ? "right main gear" : "left main gear", () => {
-      const r = 0.35;
-      const yc = axleY(ground, r);
-      const z = s * 1.62;
-      rod(m, "metalGrey", [-1.76, -0.5, z], [-1.82, yc, z], 0.085, 8);
-      rod(m, "darkGrey", [-1.76, -1.16, z], [-1.77, -1.68, z], 0.13, 8);
-      rod(m, "metalGrey", [-1.75, -0.85, s * 1.1], [-1.76, -1.5, s * 1.58], 0.04, 6);
-      const ax = circle(8, -1.82, yc, 0.05);
-      m.sweep("metalGrey", "z", ax, s > 0 ? 1.45 : -1.79, ax, s > 0 ? 1.79 : -1.45);
-      wheel(m, "z", ...(s > 0 ? [1.5, 1.74] : [-1.74, -1.5]) as [number, number], [-1.82, yc], r, 0.17, "metalGrey");
-      m.scope("door", () => m.slab("paint", [[-2.93, -1.07, s * 1.92], [-1.34, -1.07, s * 1.92], [-1.34, -0.34, s * 1.92], [-2.93, -0.34, s * 1.92]], [0, 0, s * 0.03]));
-    });
-  }
-}
-
-export function lightJet(): MeshBuilder {
-  const m = new MeshBuilder(PALETTE);
-  m.part("airframe", [0, 0, 0], () => jetAirframe(m));
-  m.part("gear", [0, 0, 0], () => jetGear(m));
-  return m;
-}
+export function lightJet(): MeshBuilder { return learjet(); }
+export function lightJetLod(): MeshBuilder { return learjetLod(); }
 
 // --- the wide bodies: MD-11, 747-400 and Beluga A300-600ST ---------------------------
 //
@@ -2110,22 +1914,6 @@ export function boeing737Lod(params?: ParamValues): MeshBuilder {
     wings: [halfWing("z", B737_WING, "alloy"), halfWing("z", B737_TAILPLANE, "alloy")],
     fins: [liveryFinLod("x", B737_FIN, l), ...wingletsLod(b737Winglet, l)],
     engines: [-1, 1].map((s) => ({ axis: "x", c: [s * e.z, e.y], front: e.x, back: 0.6, r: e.r, cowl: l.cowl, intake: "darkGrey", nozzle: "alloy" })),
-  });
-}
-
-export function lightJetLod(): MeshBuilder {
-  const n = JET_NACELLE;
-  return airLod({
-    palette: PALETTE, axis: "x", fuselage: jetFuselage(),
-    nose: [8.8, jetDroop(8.8), 0], tail: [-8.8, 0, 0], tailMat: "darkGrey", paint: () => "paint",
-    windscreen: { a0: 5.72, a1: 6.55, s: 0.3 },
-    wings: [halfWing("z", JET_WING, "paint"), halfWing("z", JET_TAILPLANE, "paint")],
-    fins: [
-      { chordAxis: "x", rings: JET_FIN, bands: [[0, "red"]] },
-      ...[-1, 1].map((s): AirFin => ({ chordAxis: "x", rings: jetWinglet(s), bands: [[-1e3, "paint"], [0.5, "red"], [0.85, "paint"]], optional: 2 })),
-    ],
-    engines: [-1, 1].map((s) => ({ axis: "x", c: [s * n.z, n.y], front: n.x0, back: n.x1 - 0.3, r: n.r, cowl: "paint", intake: "darkGrey", nozzle: "darkGrey" })),
-    pods: [{ axis: "x", stations: JET_BULLET.map(([x, r]) => ({ a: x, sec: circle(12, 0, 3.32, r) })), mat: "paint", front: [-6.47, 3.32, 0], optional: 3 }],
   });
 }
 

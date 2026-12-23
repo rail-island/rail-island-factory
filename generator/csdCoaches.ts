@@ -9,12 +9,13 @@
 import { ngon, type MeshBuilder } from "./meshBuilder.ts";
 import { block, side } from "./vehicleParts.ts";
 import { Coach, px, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
+import { BALM_NUMBER, csdBalm } from "./csdBalm.ts";
 import { csdDsk, DSK_NUMBER } from "./csdDsk.ts";
 import { csdClassicGreenCoach } from "./csdGreenCoach.ts";
 import type { DoorMotion } from "./doors.ts";
 import { type CatalogFields, type ParamSpec } from "./design.ts";
 
-export { csdClassicGreenCoach, csdDsk };
+export { csdBalm, csdClassicGreenCoach, csdDsk };
 
 /** The game-catalog fields of the coaches: rail vehicles in their own pool. */
 export const COACH_CATALOG: CatalogFields = {
@@ -34,7 +35,7 @@ export const COACH_CATALOG: CatalogFields = {
 export const RUNNING_NUMBERS = {
   classA: { number: "51 54 19-41 068-0", source: "Commons description of photo-a-51-54-19-41-068-0-side-praha-2009.jpg (not legible in the photo)" },
   classB: { number: "51 54 20-41 322-8", source: "legible on photo-rd-250817-stanice-mseno-vlak-kzc-2.jpg, a preserved Ba in this very livery" },
-  balm: { number: "70 54 28-05 676-0", source: "legible on photo-balm-020-original-livery-side-2016.jpg (Balm in the original livery)" },
+  balm: BALM_NUMBER,
   bam: { number: "Bam 5159", source: "legible on photo-bam-5159-side-praha-2014.jpg" },
   bdmtee: { number: "50 54 22-44 268-9", source: "legible on photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg (a later Bdmtee275 rebuild of the type)" },
   be31: { number: "Be 2-4157", source: "illustrative: no photo of the type; the national format of the photographed Ddk 6-3777 and Bam 5159" },
@@ -266,87 +267,6 @@ export function csdBdmtee(): MeshBuilder {
   });
   m.scope("roof equipment", () =>
     roofVents(c, [[0.8, 1.5], [3.9, 4.5], [9.7, 10.3], [12.9, 13.5], [16.1, 16.7], [21.9, 22.5], [25.0, 25.6]], 3.9, 4.1, 0.3, "steel"),
-  );
-  return m;
-}
-
-// --- Balm (19.1 m railcar trailer, rounded ends) -------------------------------
-
-export function csdBalm(): MeshBuilder {
-  const H = 4;
-  const c = new Coach(
-    {
-      cream: { color: "#e9e6bd", roughness: 0.55 },
-      red: { color: "#8c1519", roughness: 0.5 },
-      moulding: { color: "#8f8780", roughness: 0.6 },
-      frame: { color: "#c0c7c0", metallic: 0.2, roughness: 0.45 },
-    },
-    9.55,
-  );
-  const m = c.m;
-  const body: Volume = {
-    name: "body",
-    section: [[-1.4, 0.5], [-1.3, 0.4], [1.3, 0.4], [1.4, 0.5], [1.5, 0.8], [1.5, 3.2], [1.4, 3.5], [1.2, 3.6], [0, 3.7], [-1.2, 3.6], [-1.4, 3.5], [-1.5, 3.2], [-1.5, 0.8]],
-    plan: [[0.4, 0.6], [0.5, 1.1], [0.7, 1.4], [1.2, 1.5], [17.9, 1.5], [18.4, 1.4], [18.6, 1.0], [18.7, 0.6]],
-    top: [[0.4, 1.9], [0.5, 3.2], [0.7, 3.4], [1.2, 3.6], [2.0, 3.7], [17.1, 3.7], [17.9, 3.6], [18.4, 3.4], [18.6, 3.2], [18.7, 1.9]],
-    bottom: [[0.4, 0.8], [18.7, 0.8]],
-    bands: [[0.8, 0.9, "cream"], [0.9, 1.7, "red"], [1.7, 1.8, "moulding"], [1.8, 3.8, "cream"]],
-  };
-  const entrances = [
-    { box: [55, 10, 63, 31] as PxBox, glass: [[57, 11, 61, 21]] as PxBox[] },
-    { box: [128, 10, 136, 31] as PxBox, glass: [[130, 11, 134, 21]] as PxBox[] },
-  ];
-  doorways(c, body, H, entrances);
-  m.scope("body", () => {
-    c.volume(body);
-    onSides(
-      c,
-      windows(c, body, H, [
-        [14, 10, 21, 21], [24, 10, 37, 21], [40, 10, 53, 21], [[69, 10, 74, 21], "frosted"], [81, 10, 94, 21],
-        [97, 10, 110, 21], [113, 10, 126, 21], [138, 10, 151, 21], [154, 10, 167, 21], [170, 10, 177, 21],
-      ], { fw: 0.07, sash: (b) => (b.x1 - b.x0 > 0.6 ? 2.42 : undefined) }),
-      // one leaf each, swinging inward on the jamb toward the nearer end
-      doors(c, body, H, entrances, "bands", { fw: 0.04, opens: (i) => ({ kind: "swing", leaves: 1, from: i === 0 ? "low" : "high" }) }),
-      (s) => m.scope("gutter", () => c.sidePanel(body, "frame", s, px([12, 8, 179, 9], H), 0.02, 0.05)),
-      (s) =>
-        m.scope("class marks", () => {
-          for (const x of [7.0, 12.25]) c.numeral(body, s, "2", x, 1.12, 0.48);
-        }),
-      numberPlate(c, body, 9.55, 1.15, RUNNING_NUMBERS.balm.number, 0.1),
-    );
-    m.scope("skirts", () => {
-      c.sideSweep("cream", [[5.0, 0.8], [14.1, 0.8], [13.8, 0.4], [5.3, 0.4]], -1.45, 1.45);
-      c.sideSweep("underframe", [[0.6, 0.5], [1.1, 0.5], [1.3, 0.8], [0.4, 0.8], [0.5, 0.6]], -0.95, 0.95);
-      c.sideSweep("underframe", [[18.0, 0.5], [18.5, 0.5], [18.6, 0.6], [18.7, 0.8], [17.8, 0.8]], -0.95, 0.95);
-    });
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => {
-      const nose = e > 0 ? 18.7 : 0.4;
-      const head = e > 0 ? 19.1 : 0;
-      const fb = (b: Box) => (e > 0 ? mirror(b) : b);
-      // the wrap-round cab windows: the native front boxes, trimmed to the
-      // facets behind the 0.1 m nose tip (|z| >= 0.62)
-      m.scope("front windows", () => {
-        for (const [k, b] of ([{ ...fpx([0, 10, 10, 21], H), x1: -0.62 }, { ...fpx([20, 10, 30, 21], H), x0: 0.62 }] as Box[]).entries())
-          m.scope(`window ${k + 1}`, () => c.window(body, e, fb(b), { end: true, fw: 0.07 }));
-      });
-      m.scope("end door", () => {
-        c.door(body, e, fb(fpx([11, 10, 19, 30], H)), "bands", { end: true });
-        m.scope("window", () => c.window(body, e, fb(fpx([13, 11, 17, 18], H)), { end: true, fw: 0.04 }));
-      });
-      m.scope("lamps", () => {
-        for (const [k, z] of [-0.95, 0.95].entries()) m.scope(`lamp ${k + 1}`, () => lamp(c, body, e, z, 1.45, 0.11, "lampHead"));
-      });
-      m.scope("buffers", () => c.buffers(e, head, nose + e * 0.05, 0.9));
-      m.scope("coupling", () => c.coupling(e, head + -e * 0.02, nose + e * 0.05, 0.9));
-    });
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.bogie(3.2, 2.1, 0.42, 0.8));
-    m.scope("bogie 2", () => c.bogie(15.9, 2.1, 0.42, 0.8));
-  });
-  m.scope("roof equipment", () =>
-    roofVents(c, [[2.5, 3.2], [4.4, 5.1], [6.3, 7.0], [8.2, 8.9], [10.1, 10.8], [12.0, 12.7], [13.9, 14.6], [15.8, 16.5]], 3.62, 3.8, 0.2, "cream"),
   );
   return m;
 }

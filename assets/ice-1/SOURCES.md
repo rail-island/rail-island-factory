@@ -29,7 +29,7 @@ lettering, the rear end) and `photo-401-front-2010.jpg` (head-on). The others we
 
 ## vlakosimdb
 
-The first version was reconstructed from `janproch/vlakosimdb` revision `b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f`, directory `db/train/emu/ice/`, all three by Paul Burton. The files stay in `native/`; the ICE 2's power car and coach (`generator/deIce2.ts`) are still drawn from their boxes.
+The first version was reconstructed from `janproch/vlakosimdb` revision `b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f`, directory `db/train/emu/ice/`, all three by Paul Burton. The files stay in `native/`; no model is drawn from them any more.
 
 | folder | vlakosimdb | title (index.xml) | `unit` |
 |---|---|---|---|

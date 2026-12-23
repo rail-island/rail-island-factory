@@ -168,7 +168,8 @@ describe("the world ships", () => {
       const spec = s.spec();
       const kinds = new Set(spec.items.map((it) => it.k));
       expect(spec.hull?.fine, s.id).toBe(true);
-      expect(kinds.has("anchors"), `${s.id} anchors`).toBe(true);
+      // the product tanker draws its own, in bolsters (face-product-tanker.test.ts)
+      expect(kinds.has("anchors") || s.id === "veh-ship-product-tanker", `${s.id} anchors`).toBe(true);
       expect(kinds.has("bulwark") || kinds.has("mooring"), `${s.id} bulwark or mooring gear`).toBe(true);
       // every house deck has its deck edge
       expect(spec.items.some((it) => it.k === "tier" && it.lip), `${s.id} deck edges`).toBe(true);

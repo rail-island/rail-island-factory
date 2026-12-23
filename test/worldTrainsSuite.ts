@@ -36,6 +36,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-ss4",
   // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck
   "proc-vehicle-lner-a4",
+  // the Railjet's half-round plate with the yaw damper hangs over each bogie, off its middle toward the car's
+  "proc-vehicle-obb-railjet",
   // the OBB 5047's skirt steps down over the outer wheel to the door behind the cab
   "proc-vehicle-obb-5047",
   // the Renfe 354's cab door steps over its leading wheel
@@ -164,9 +166,9 @@ describe("the eight countries' trains", () => {
           // unless it does on the prototype (COVERED)
           if (!COVERED.has(d.id)) expect(bogieCovers(glb, supports).filter(offGap), `${label} bogie off its gap`).toEqual([]);
           // doors open on a passenger car (a unit's cars, a coach), never on a locomotive - nor on a power car without passengers
-          // leading its unit (the ICE 2's, the Talgo Avril's: a cab door and a luggage room; the TGV M's and the S-130's: a crew door; the InterCity 225's Class 91: cab doors only)
+          // leading its unit (the ICE 2's, the Talgo Avril's: a cab door and a luggage room; the TGV M's, the S-130's and the CR200J's: a crew door; the InterCity 225's Class 91: cab doors only)
           const opens = m.animations().some((c) => c.drive.drive === "door");
-          const powerCarDefault = d.id === "proc-vehicle-db-ice2" || d.id === "proc-vehicle-br-ic225" || ((d.id === "proc-vehicle-renfe-s106" || d.id === "proc-vehicle-renfe-s130" || d.id === "proc-vehicle-sncf-tgv-m") && (v.unit ?? "endCar") === "endCar");
+          const powerCarDefault = d.id === "proc-vehicle-db-ice2" || d.id === "proc-vehicle-br-ic225" || ((d.id === "proc-vehicle-renfe-s106" || d.id === "proc-vehicle-renfe-s130" || d.id === "proc-vehicle-sncf-tgv-m" || d.id === "proc-vehicle-cr-cr200j") && (v.unit ?? "endCar") === "endCar");
           expect(opens, label).toBe(PASSENGER_GROUPS.has(d.catalog?.group ?? "") && !powerCarDefault);
           const want = LENGTHS[d.id];
           if (want) expect(Math.abs(s.max[0] - s.min[0] - want), `${d.id} length`).toBeLessThan(0.05 * want);

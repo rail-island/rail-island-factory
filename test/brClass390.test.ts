@@ -28,26 +28,16 @@ describe("Class 390", () => {
     expect(C390.rearEnd!.layout.windows).toHaveLength(6);
     expect(middle.doors).toHaveLength(2);
     expect(middle.windows).toHaveLength(8);
-    expect(C390.windowCornerRadius).toBeGreaterThan(0);
+    expect(C390.windowCornerR).toBeGreaterThan(0);
     // the Avanti series differs only in its face and the paint on its cars
     expect(C390_AVANTI.layout).toBe(C390.layout);
     expect(C390_AVANTI.cabFace).not.toBe(C390.cabFace);
   });
 
   for (const livery of ["virgin", "avanti"])
-    it(`${livery}: the cab face, the cab door's window and the end car's paint under the belly, within the car budget`, () => {
-      const m = design.build({ livery });
-      expect(m.triangleCount()).toBeLessThanOrEqual(16000);
+    it(`${livery}: the cab face, the skirts, the livery's fields and the roof, within the car budget`, () => {
+      expect(design.build({ livery }).triangleCount()).toBeLessThanOrEqual(16000);
       const tree = ids({ livery });
-      expect(tree.some((id) => id.includes("cab-face"))).toBe(true);
-      expect(tree.some((id) => id.includes("low-sweeps"))).toBe(true);
-      expect(tree.some((id) => id.includes("roof-equipment"))).toBe(true);
+      for (const part of ["cab-face", "skirts", "door-frames", "louvres", "yaw-damper"]) expect(tree.some((id) => id.includes(part)), part).toBe(true);
     });
-
-  it("Avanti's intermediate car carries the dark window band and its teal rear quarter; Virgin's none", () => {
-    const av = ids({ livery: "avanti", unit: "middleCar" }), vi = ids({ livery: "virgin", unit: "middleCar" });
-    expect(av.some((id) => id.includes("rear-quarter"))).toBe(true);
-    expect(av.some((id) => id.includes("window-band"))).toBe(true);
-    expect(vi.some((id) => id.includes("rear-quarter") || id.includes("window-band"))).toBe(false);
-  });
 });

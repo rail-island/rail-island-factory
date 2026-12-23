@@ -288,6 +288,8 @@ export interface TrailerSpec {
   trailerExtras?: (k: Kit, t: TrailerSpec, at: { ox: number; rear: number; frameTop: number }) => void;
   /** A semi-trailer without the kit's side guards between its landing gear and axles (false); drawn by default. */
   sideGuards?: boolean;
+  /** A trailer without the kit's flat mudguard blades over its axles (false): its own body draws round ones (the Iveco S-Way's). */
+  mudguards?: boolean;
 }
 
 /** Where a trailer's own body (`TrailerSpec.trailerOwnBody`) stands. */

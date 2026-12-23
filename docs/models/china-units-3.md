@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
 **Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -156,38 +156,12 @@ wheelbase and the 3.7 m roof; the front three-quarters of 0001 and 4072 for the 
 
 ## The CRH3A's body
 
-`generator/cnCrh3a.ts`, measured from `assets/cr-crh3a/` (CRH3A-5238 front three-quarter at Chengdu East,
-5253 near side-on at Guilin and at Chengjiayao, 5244 at Zhenjiang): the Changchun production sets
-5230 - 5257 (2017), the version with by far the most photographs; the CRH3A-A is not drawn. Its own Chinese
-cab face (`SeriesCabFace`), not the CRH3C's Velaro face, on the China standard shell: end car 27.35 m,
-intermediate car 25.7 m, 17.5 m bogie centres, 920 mm wheels; narrowed from 3.36 m to the Shinkansen
-gauge's 3.3 m (half width 1.62 m), crown 4.05 m, skirts down to 0.5 m.
-
-- **Profile.** One smooth convex curve from the skirt to the roof: the broad rounded snout's front nearly
-  upright from 0.85 to 1.5 m, its tip at 1.2 m, rounding back 0.42 m to the skirt and over its top (1.95 m,
-  0.4 m back) into the face, which leans back past the lamps to the windscreen's foot (2.68 m, 1.0 m back);
-  the windscreen ever more raked to its head (3.75 m, 3.0 m back), the roof at full height about 5.5 m and
-  the join 9.6 m behind the tip. Plan: round at every height, full width 1.9 m back at the skirt, 2.3 m at
-  the lamps, 2.0 m at 3.5 m.
-- **Snout.** The coupler hatch is only a dark seam outline flush in the surface, 1.7 m wide from 0.68 to
-  1.95 m with broadly rounded top corners - no lump or lip (`test/cnCrh3aNose.test.ts` holds the profile
-  to one convex curve, its tip at 0.75 - 1.3 m).
-- **Face.** The slanting almond lamp housings over the snout's top corners (inner pointed end 0.45 m out
-  at 2.0 m, outer end 1.27 m out at 2.5 m on the corner), the red tail light at the inner end and the white
-  headlight in the outer half; three grille slots between them (2.28 - 2.43 m) and an inspection hatch's
-  seam under the windscreen; the windscreen 2.3 m wide at its level foot, wrapping round the corners, its
-  lower edge on the sides rising to the rounded rear end 5.35 m back, its black frame 4 cm; one wiper; the
-  dark roof-light slot on the crown.
-- **Livery.** White; the navy window band 2.0 - 2.95 m, its front end leaning forward at its foot 8.55 m
-  behind the tip with the white CRH emblem on its blank front end ahead of the door; the royal blue line
-  1.74 - 1.87 m under it, its front point at 4.45 m and its flag leaning back up to a point 0.45 m over it
-  (5.2 m back); the gold eye round the cab side window (the face's paint, above the shoulder): front point
-  2.5 m up 5.7 m back, dipping to 2.38 m, its tail high at 3.6 m 9.0 m back; two square service hatches'
-  seams on each side of the nose (1.28 - 1.8 m). The band and the line run on over the door leaves.
-- **Layout.** End car: the door 10.65 - 11.6 m behind the tip, eight windows at a 1.956 m pitch behind it;
-  intermediate car: the door at its front end and eleven windows. Pantographs as the series kit's default.
-- **Figures.** 4M4T, 5,120 kW at the wheels (640 kW a car in the model), 250 km/h; weights 52 t / 50 t
-  estimated (none published); seats as the China standard 250 km/h layout (54 / 84).
+`generator/cnCrh3a.ts` (series, paint), `cnCrh3aNose.ts` (one painted surface, `noseChart.ts`) and `cnCrh3aCar.ts`
+(skirts, fittings, roof, bogies), the Changchun sets 5230 - 5257, measured with cameras fitted to the four photographs
+in `assets/cr-crh3a/`. The bulbous coupler cover hangs over a white skirt that hollows in and flares to a lip 0.2 m over
+the rail; the compact windscreen ends 4 m back, the gold panel round the cab side window runs from 2.9 to 6.3 m. White
+skirts reach down to 0.28 m, open over the bogies, with brown grilles (louvres on the left). The end cars differ: the
+rear one has a narrow pane ahead of its six windows (`rearEnd`). Tests: `test/cnCrh3aNose.test.ts`, `test/face-crCrh3a.test.ts`.
 
 ## The CRH5G's body
 
@@ -351,40 +325,9 @@ trailers and the power car turned. Unit values `endCar` "Power car" (the default
 
 ## The CRH380AM
 
-`generator/cnCrh380am.ts` (`proc-vehicle-cr-crh380am`), from the photographs in `assets/cr-crh380am/`
-(SOURCES.md): the CRH380AM-0204, built in Qingdao in December 2011 as the CIT500 "higher speed test
-train" for research into 500 km/h, now a high-speed inspection train. It is drawn on the CRH380A's body
-([china-units.md](china-units.md), "The CRH380A's body") - the same cars, bogies and cab face kit -
-with its own lead nose, livery and window layout:
-
-- **Nose.** The depth is a solid of its own (`a380mDepth`), the CRH380A's construction with other tables:
-  a wide, blunt duck bill at the tip (a rounded oblong seen head on, boxy superellipse powers, its face
-  near upright over the first metre, 0.36 - 1.5 m high), its crease the coupler cover's seam 1 m behind the
-  tip; a long, low hood behind it rising in a concave line to the crown at the 12 m join; the canopy with
-  its dark oval and windscreen set 1.8 m further back than the CRH380A's. The skin is **flat sheet
-  panels**, not a smooth round: the nose's own depth (without the canopy) is sampled on a coarse lattice
-  (`PANEL_LAT` half widths by `PANEL_Y` heights, a grid row on every panel crease) and each lattice cell
-  is two flat triangles (`panelDepth`), so the nose reads as facets meeting in straight creases; the
-  canopy stays round and is set into them, and the seam follows the panels. `test/cnCrh380amNose.test.ts`
-  holds the bill blunt (wider than tall, at least 0.65 m half width and 0.6 m high 0.25 m behind the tip),
-  with no neck behind it, silver to the tip, and panelled (at least 70% of the skin from 0.5 to 6 m behind
-  the tip in its 40 largest planes; the smooth nose had 58%).
-- **Livery.** Silver (metallic), the dark grey window band and the blue stripe of today's photographs
-  (2020 - 2026), the band's edges measured on the side view `photo-crh380am-0204-in-bengbu-20250713.jpg`
-  (42 px/m). The band keeps its full height (to 2.95 m) from the join forward to 11 m behind the tip,
-  then runs down the nose's flank under the canopy's dark oval as a wedge to a point 1.1 m behind the
-  tip; the blue stripe follows 0.12 m under it to its own point 0.9 m behind the tip. The white "CRH"
-  mark (`endLettering`, paint `mark`) sits on the band just ahead of the crew door. The material names
-  stay the CRH380A's (`white` is the silver).
-- **Windows and doors.** An inspection train's few windows, not the CRH380A's rows: on the end car the
-  crew door just behind the join (0.3 - 1.25 m), then four small windows 1.58 m apart from 4.1 m and a
-  blank band to the inner end; on the intermediate cars a group of six small windows mid car and the
-  one door at the inner end. The two small windows on the nose's flank ahead of the mark are not drawn.
-- **Train.** Six cars, every one motored (6M0T, 22,800 kW: 3,800 kW a car), 500 km/h; two pantographs,
-  on the second and fourth cars, only the rear one raised; no pantograph shields.
-- **Seats.** A test and inspection train carries no passengers; the capacity table seats it as the
-  CRH380A body it is built on, so it can run in service in the game.
-- **Not drawn yet.** The real train's rear end car wears a second, different nose (a long, pointed
-  "sword" nose with no bill): the series kit draws one cab face at both ends, so both ends carry the lead
-  nose.
-
+`generator/cnCrh380am.ts` with `cnCrh380amNose.ts` and `cnCrh380amCar.ts` (`proc-vehicle-cr-crh380am`): the CRH380AM-0204, the
+CIT500 of 2011, now an inspection train, measured with cameras fitted to `assets/cr-crh380am/`. A deep, full bullet nose 0.13 m
+over the rail with a tall oval windscreen, the lamps behind it and two cab side windows in the dark wedge; skirts to 0.2 m, open
+over the bogies only; windows that differ by side and car (`carLayout`), a door on the end cars and the fourth; pantographs on the
+second and fifth cars, the rear one raised. Its seats are the CRH380A's, so it can run in service. **Not drawn:** the other end's
+pointed nose, seen only from far away - both ends carry this one. Test: `test/face-cr-crh380am.test.ts`.

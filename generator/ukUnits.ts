@@ -11,7 +11,7 @@ import { class142, class142Lod, type C142Livery, type C142Unit } from "./brClass
 import { class158, class158Lod, type C158Livery, type C158Unit } from "./brClass158.ts";
 import { C378 } from "./brClass378.ts";
 import { ic225, ic225Lod, type Ic225Livery, type Ic225Unit } from "./brIc225.ts";
-import { C390, C390_AVANTI } from "./brClass390.ts";
+import { C390, C390_AVANTI, distant390 } from "./brClass390.ts";
 import { C800 } from "./brClass800.ts";
 import { HST, hstSeries } from "./brHst.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
@@ -114,7 +114,7 @@ export function brClass800Lod(v?: ParamValues): MeshBuilder { return buildSeries
 /** The Class 390 (brClass390.ts): the Avanti livery has its own face and paint on the cars. */
 const c390 = (v?: ParamValues) => (resolveParams(P.c390, v).livery === "avanti" ? C390_AVANTI : C390);
 export function brClass390(v?: ParamValues): MeshBuilder { return buildSeries(c390(v), P.c390, v); }
-export function brClass390Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(c390(v), P.c390, v); }
+export function brClass390Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(distant390(c390(v)), P.c390, v); }
 export function eurostar373(v?: ParamValues): MeshBuilder { return buildSeries(E300, P.e300, v); }
 export function eurostar373Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(E300, P.e300, v); }
 export function brClass158(v?: ParamValues): MeshBuilder { const p = resolveParams(P.c158, v); return class158(p.unit as C158Unit, p.livery as C158Livery); }

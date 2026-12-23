@@ -1,4 +1,4 @@
-// The NCRTC Namo Bharat (generator/inNamoBharat.ts): its cab face, budget and paint. See docs/models/india-trains.md.
+// The NCRTC Namo Bharat (generator/inNamoBharat.ts): its budget, width and distant model (its face: face-ncrtc-namo-bharat.test.ts). See docs/models/india-trains.md.
 import { describe, expect, it } from "vitest";
 import { IN_UNITS } from "../generator/inUnits";
 import { NAMO_BHARAT } from "../generator/inNamoBharat";
@@ -10,7 +10,7 @@ import { lodBudget } from "../generator/lod";
 const d = IN_UNITS.find((x) => x.id === "proc-vehicle-ncrtc-namo-bharat")!;
 
 describe("the Namo Bharat", () => {
-  it("draws its cab as a cab face with the red triangle, the cars 3.2 m wide, in budget, without z-fighting", () => {
+  it("draws its cab in place of a cab face, the cars 3.2 m wide, in budget, without z-fighting", () => {
     expect(NAMO_BHARAT.cabFace).toBeDefined();
     expect(NAMO_BHARAT.liveries.namoBharat).toBeDefined();
     for (const unit of ["endCar", "middleCar"]) {

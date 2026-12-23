@@ -33,7 +33,8 @@ import {
   type LodShell,
   type Table,
 } from "./lodKit.ts";
-import { csdBalm, csdBam, csdBdmtee, csdBe31, csdBi20 } from "./csdCoaches.ts";
+import { csdBam, csdBdmtee, csdBe31, csdBi20 } from "./csdCoaches.ts";
+import { csdBalmLod } from "./csdBalm.ts";
 import { csdDskFar } from "./csdDsk.ts";
 import { csdGreenCoachFar } from "./csdGreenCoach.ts";
 import { bmoCoach } from "./bmoCoach.ts";
@@ -430,7 +431,7 @@ export function coachLod(build: () => MeshBuilder, budget = 100): MeshBuilder {
 // The coaches' LOD builders, under the names the JS bundles import (vehicles.ts).
 export function csdClassicGreenCoachLod(params?: ParamValues): MeshBuilder { return csdGreenCoachFar(params); }
 export function csdBdmteeLod(): MeshBuilder { return coachLod(() => csdBdmtee()); }
-export function csdBalmLod(): MeshBuilder { return coachLod(() => csdBalm()); }
+export { csdBalmLod };
 export function csdBamLod(): MeshBuilder { return coachLod(() => csdBam()); }
 export function csdBe31Lod(): MeshBuilder { return coachLod(() => csdBe31()); }
 export function csdBi20Lod(): MeshBuilder { return coachLod(() => csdBi20()); }

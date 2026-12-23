@@ -133,6 +133,8 @@ export interface RunningGearSpec {
   wheelMaterial: string;
   /** The coupling rods' material (C62 2's are painted red); the bright "rod" steel by default. */
   couplingMat?: string;
+  /** The eccentric rods' material (the DR 52.80's are painted red like its other rods); the bright "rod" steel by default. */
+  eccentricMat?: string;
   /** The main rods' material (D51 51's are painted red like its coupling rods); the bright "rod" steel by default. */
   mainMat?: string;
   /**
@@ -166,6 +168,8 @@ export interface RunningGearSpec {
    * Off by default.
    */
   outerFacesOnly?: boolean;
+  /** With `outerFacesOnly`: the wheels' and coupling rods' flat backs after all, seen under the frames from across the track (the DR 52). Off by default. */
+  wheelBacks?: boolean;
   /**
    * Leaves out faces nothing can see: the spokes' two ends, buried in the hub and
    * the tyre, and the backs of the rods and their pins, which lie against the
@@ -733,6 +737,10 @@ export class RunningGear {
           const mat = spec.couplingMat ?? "rod";
           const half = spec.rodHalf?.coupling ?? 0.06;
           bar(m, mat, s, a, b, half, half, Z.coupling0, Z.coupling1, false, flat);
+          if (outer && spec.wheelBacks) {
+            const z = s * Z.coupling0;
+            m.facets(mat, [[a[0], a[1] - half, z], [b[0], b[1] - half, z], [b[0], b[1] + half, z], [a[0], a[1] - half, z], [b[0], b[1] + half, z], [a[0], a[1] + half, z]], [0, 0, -s]);
+          }
           for (const x of xs) {
             if (flat) {
               stud(m, mat, s, crankAt(x, rest), 0.1, Z.coupling0, Z.coupling1 + 0.004, 10);
@@ -777,7 +785,7 @@ export class RunningGear {
       if (engine.valveGear) {
         link("eccentric-rod", (p) => p.returnCrank!, (p) => p.linkFoot!, () => {
           if (spec.rodShape) return spec.rodShape(m, s, "eccentric-rod", [rest.returnCrank!, rest.linkFoot!], Z.eccentric0, Z.eccentric1);
-          bar(m, "rod", s, rest.returnCrank!, rest.linkFoot!, 0.035, 0.03, Z.eccentric0, Z.eccentric1, true, flat);
+          bar(m, spec.eccentricMat ?? "rod", s, rest.returnCrank!, rest.linkFoot!, 0.035, 0.03, Z.eccentric0, Z.eccentric1, true, flat);
         });
         link("expansion-link", () => es.trunnion, (p) => p.linkFoot!, () => {
           const T = es.trunnion;
@@ -836,6 +844,7 @@ export class RunningGear {
         m.facets(tread, [[p[0], p[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [p[0], p[1], z0], [q[0], q[1], z1], [p[0], p[1], z1]], [dx, dy, 0]);
         m.facets("tyre", [[v[0], v[1], z0], [u[0], u[1], z0], [u[0], u[1], z1], [v[0], v[1], z0], [u[0], u[1], z1], [v[0], v[1], z1]], [-dx, -dy, 0]);
         m.facets("tyre", [[p[0], p[1], z1], [q[0], q[1], z1], [u[0], u[1], z1], [p[0], p[1], z1], [u[0], u[1], z1], [v[0], v[1], z1]], [0, 0, s]);
+        if (this.spec.wheelBacks) m.facets("tyre", [[p[0], p[1], z0], [q[0], q[1], z0], [u[0], u[1], z0], [p[0], p[1], z0], [u[0], u[1], z0], [v[0], v[1], z0]], [0, 0, -s]);
       }
     });
     const hubR = Math.max(0.13, R * 0.2);
@@ -887,6 +896,7 @@ export class RunningGear {
           }
           const P = (i: number, z: number): Vec3 => [pts[i]![0], pts[i]![1], s * z];
           m.facets(mat, [P(0, Z.spoke1), P(1, Z.spoke1), P(2, Z.spoke1), P(0, Z.spoke1), P(2, Z.spoke1), P(3, Z.spoke1)], [0, 0, s]);
+          if (this.spec.wheelBacks) m.facets(mat, [P(0, Z.spoke0), P(1, Z.spoke0), P(2, Z.spoke0), P(0, Z.spoke0), P(2, Z.spoke0), P(3, Z.spoke0)], [0, 0, -s]);
           m.facets(mat, [P(0, Z.spoke0), P(1, Z.spoke0), P(1, Z.spoke1), P(0, Z.spoke0), P(1, Z.spoke1), P(0, Z.spoke1)], [-v[0], -v[1], 0]);
           m.facets(mat, [P(3, Z.spoke0), P(2, Z.spoke0), P(2, Z.spoke1), P(3, Z.spoke0), P(2, Z.spoke1), P(3, Z.spoke1)], [v[0], v[1], 0]);
           if (!outer) m.facets(mat, [P(0, Z.spoke0), P(1, Z.spoke0), P(2, Z.spoke0), P(0, Z.spoke0), P(2, Z.spoke0), P(3, Z.spoke0)], [0, 0, -s]);

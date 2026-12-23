@@ -1,44 +1,17 @@
 # China's units: bodies (2)
 
 **Covers** - how seven more of China's multiple units are drawn, measured from their photographs: the Fuxing CR300AF and CR300BF (250 km/h), the CR450AF and CR450BF prototypes (400 km/h), and the CRH380B, CRH380CL and CRH380D - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr300af.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units: CR400AF/BF, CRH380A, CRH2A, CRH3C, CRH5A, CR200J, CRH6A), [china-units-3.md](china-units-3.md) (the CRH1, CRH2, CRH3A, CRH5G and CRH6F variants, the DJJ1 and DJJ2), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR300AF's body
 
-`generator/cnCr300af.ts`, measured on the oblique photographs in `assets/cr-cr300af/` (SOURCES.md; no
-true side view exists on Commons, so positions along the nose come from their relative proportions and
-are good to about half a metre) and set to the published figures; heights over the rail, d behind the
-nose's tip.
-
-- **Lengths.** End car 27.525 m from the tip to its coupling plane, intermediate cars 25.65 m: eight
-  cars 208.8 m (208.95 m published). Body 4.05 m high, drawn 3.28 m wide in the Shinkansen gauge (3.36 m
-  real). 17.8 m bogie centres, 920 mm wheels: the leading bogie 5.8 m behind the tip.
-- **Nose** (a cab face, `CR300AF_FACE`, joining the body 9.6 m behind the tip): the CR400AF's family
-  look, blunter and shorter. Its centre line is one convex curve, its slope growing steadily from the
-  coupler cover up - no step, lip or knob at the tip: the coupler cover's round front 1.0 m up, the chin
-  1.97 - 2.5 m (1.0 - 1.6 m back), the windscreen 2.5 - 3.45 m (1.6 - 3.4 m back), the crown almost at
-  full height 7 m back. In plan a blunt front about 1 m wide with 1.15 m corners low down, the corners
-  reaching full width 3 - 4 m behind the centre line.
-- **Coupler cover** (the user's bulge rule): one surface with the nose; only its seam is drawn, a dark
-  line across the face 1.58 m up, down each side to the skirt 2.3 m back, and its split down the middle.
-- **Face paint.** The gunmetal visor over the windscreen and back over the cab to a point on the roof
-  9.55 m back, edged in red (also under the windscreen); a warm grey chin panel with China Railway's
-  orange emblem; slanted lamp strips at the chin's corners up to the windscreen's outer corners; a roof
-  lamp box; one wiper. The cab side window a lozenge 6.6 - 9.2 m back, 2.72 - 3.3 m up, under the visor.
-- **Livery (`blue`, "Blue", CR300AF-2038).** Sky blue ("blue sister"); the black window band
-  1.85 - 2.88 m over a white line and the red stripe 1.64 - 1.77 m. On the nose the red arrow: an upper
-  arm from its point on the cheek (4.8 m back, 1.5 m up) rising to the band's top 9.6 m back, 0.65 m deep
-  over the band's point, and a lower arm from the same point widening into the stripe 9 m back; between
-  them a white rim round the band's point (7.95 m back at the band's foot, its front edge rounding up to
-  the top 11.5 m back). "CR" on the band near the end car's rear; the number under the band 10.2 m back.
-- **Sides.** End car: the one door 12.3 - 13.3 m behind the tip, six panes 1.15 m wide at 1.85 m from
-  14.4 m (as counted on CR300AF-2013), a destination display over the band at 14.0 m, a blank rear end.
-  Intermediate cars: a door at each end (pairs at every joint, as photographed), nine panes 1.4 m wide.
-  Plug doors with a narrow, round-headed window. Single-arm pantographs on cars 3 and 6 (the kit's rule).
-- **Not drawn.** The panes in the band ahead of the door (painted black), the Chinese and Mongolian
-  "Fuxing Hao" lettering, the roof's small fittings; the visor's tail is a little shorter than the
-  photographs' (it ends on the face, 9.55 m back). Weights are estimates (no published figure).
+`generator/cnCr300af.ts` (series, paint) with `cnCr300afNose.ts` (the surface and its paint, d behind the tip, on the paint kit `noseChart.ts`) and `cnCr300afCar.ts` (skirts, fittings, roof, bogies), measured with cameras fitted together to seven photographs in `assets/cr-cr300af/` (SOURCES.md); places agree within about 5 cm.
+End car 27.525 m, intermediate cars 25.65 m (eight cars 208.8 m), 4.05 m high, 3.36 m wide drawn 3.24 m; the nose joins the body 8.75 m behind the tip. Tests: test/face-cr300af.test.ts.
+- **Nose**: a narrow round tip with one closed hatch over the coupler (0.6 - 1.55 m up, 1.55 m wide, split down the middle), creases running back from it that fade before the door, a pale lip low under it. A warm grey chin and flanks, the gunmetal visor edged by a thin red line, the windscreen 1.8 - 4.0 m back, almond headlamps 1.05 - 2.75 m back beside its foot, a lamp window on the crown 4.3 - 4.8 m back.
+- **Livery (`blue`, CR300AF-2038)**: the red arrow's point 1.8 m back, its arms parting 4.0 m back round the window band's point; the cab side window a long flat diamond over it, 3.6 - 5.9 m back.
+- **Cars**: the end car has one door 9.0 m back, six windows and a blank rear end with "CR"; an intermediate car a door at each end and nine windows. Dark skirts with leaning louvres, open over the bogies in bays raked forward.
+- **Still differs**: every intermediate car has the same layout; the underside and the pantograph gear are not visible in the photographs and follow the family; weights are estimates.
 
 ## The CR300BF's body
 
@@ -80,45 +53,11 @@ shell, with its own face and paint.
 
 ## The CR450AF's body
 
-`generator/cnCr450af.ts`, measured on the photographs of the prototype CR450AF-0201 in
-`assets/cr-cr450af/` (SOURCES.md; the near side-on photograph rectified by a projective fit through the
-tip and the first two joints, heights on the 3.85 m body) and the published figures (china-emu.cn,
-Wikipedia); heights over the rail, d behind the nose's tip.
-
-- **Lengths.** End car 28.725 m from the tip to its coupling plane, intermediate cars 25.65 m: eight cars
-  211.35 m. Body 3.85 m high (0.2 m lower than the CR400's), 3.36 m wide drawn 3.24 m in the gauge;
-  bogie centres 17.8 m, the leading bogie 7.0 m behind the tip, 920 mm wheels.
-- **The nose** is one smooth cab face joined to the body 8.45 m behind the tip, just ahead of the crew
-  door. The coupler hatch is a blunt, rounded bullet (measured at about 54 px/m on the side-on photograph):
-  0.77 - 1.32 m tall 0.24 m back, its round front 1.03 m up, its top 1.47 m up 0.54 m back, its underside
-  running back almost level (0.59 m at 0.6 m, 0.39 m at 1.8 m, the skirt's 0.25 m at 4.2 m); then the long
-  low rise (1.78 m at 1.8 m, 2.4 m at 3.4 m, 2.95 m at 4.6 m) to the full 3.85 m about 8 m back. No bulb
-  or lip: the hatch is only two thin dark seam arcs flush with its sides (about 1.25 m back). In plan a
-  broad "duck bill": a flat front 1.24 m wide bowed 0.28 m back at hatch height, its corners 1.0 m round
-  and 4.6 m deep, so the snout is about 2.5 m wide 1.25 m behind the tip; broad and gently bowed under
-  the canopy. The crease along the lower flank is a paint line: the flank under it in shade from the
-  hatch back to the skirt, its edge falling from 2.7 m back (1.0 m up) to the skirt at 5 m, the silver
-  "wing" above it pointing forward under the red chevron.
-- **The canopy.** Dark (near black) from the hatch's top over the windscreen (one broad rounded pane
-  1.8 m wide, 1.95 - 3.07 m, one wiper) and back over the cab to the join; China Railway's emblem in
-  gold just above the hatch. Its edge on each side is a red line rising from the hatch's top corner to
-  the roof; under the line the dark sliver holding the long headlamp (3.0 - 4.9 m back), ending 6.2 m
-  back; a small window high on the canopy 5.9 - 6.9 m back.
-- **Livery.** Silver; the warm grey window band 2.08 - 3.05 m over a silver gap, the orange line
-  1.94 - 2.04 m and the red line 1.79 - 1.94 m; the dark skirt 0.25 - 0.9 m from 5 m behind the tip. On
-  the nose the red chevron rises from its point 5.05 m back, 1.56 m up, to the band's top 7.5 m back,
-  the band's front leaning with it. At every car's ends the band is orange behind a red slash leaning
-  back (the end car's inner end with "CR450"); the intermediate cars' doors stand in the orange.
-- **Sides.** End car: the cab side window in the band's point (6.85 - 8.2 m), the crew door 8.53 -
-  9.2 m (a seam outline with its window: it opens onto the cab), three business panes 1.0 m wide from
-  10.2 m, the passenger door 14.95 - 15.95 m, four panes 1.35 m wide at a 1.95 m pitch from 17.95 m.
-  Intermediate car: a door at each end, nine panes 1.35 m at 1.95 m from 3.85 m. Panes 2.17 - 2.95 m.
-- **Running gear and roof.** The enclosed bogies: the skirt carried down over each bogie's cut to
-  0.4 m, only the wheels' feet showing; no underfloor box. Single-arm pantographs on the third and the
-  third from last car (the prototype's cars 3 and 6 in eight).
-- **Not drawn.** The "复兴号" characters over the band (no CJK in the stroke font), the gold joint
-  fairings, the canopy's tail on the roof behind the join (the canopy and its red line end at the join;
-  the kit's roof-edge paint stepped visibly), the grille behind the canopy window.
+`generator/cnCr450af.ts` (series, paint) with `cnCr450afNose.ts` (the surface and its paint, d behind the tip, on `noseChart.ts`) and `cnCr450afCar.ts` (skirts, slashes, fittings, roof, bogies), measured with cameras fitted together to five photographs in `assets/cr-cr450af/` (SOURCES.md); places agree within about 5 cm. End car 28.725 m, intermediate cars 25.65 m (eight cars 211.35 m), 3.85 m high, 3.36 m wide drawn 3.24 m; the nose joins the body 9.1 m behind the tip. Tests: test/face-cr450af.test.ts.
+- **Nose**: the chart's columns run along the real folds: the canopy's edge, the lamp panel, the sharp crease under the bright band, the arrow springing from its point 2.07 m back, whose lower edge runs on as the body's widest line. The hollow flank and the undercut face are painted a darker silver, as they stand in shade. A closed coupler cover, a low silver plough under the chin.
+- **Paint**: one red line from the cover to the crew door; under it the dark panel with the three-cornered lamp (2.2 - 4.6 m back), a dark window and a louvred one; canopy and panel run on over the roof to 12.5 m and 11.5 m. The red chevron starts 4.2 m back round the window band.
+- **Cars**: the end car three windows, a door, four windows; an intermediate car a door at each end in the orange, two windows and seven. Closed skirts to 0.2 m over the rail, ribbed bellows, pantographs on cars 3 and 6 (the rear one raised).
+- **Still differs**: every intermediate car has the same layout (the real cars differ); underside, bogies and pantograph gear follow the family; figures 48 / 52 t and 1,500 kW a car are averages.
 
 ## The CR450BF's body
 

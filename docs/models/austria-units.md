@@ -1,54 +1,17 @@
 # Austria's units and coaches
 
 **Covers** - the eleven Austrian units and coaches: what each is built on, its parameters, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts`, `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts` (with `atObb5047Body.ts`, `atObb5047Nose.ts`, `atObb5047Gear.ts`), `generator/atObb5022.ts` (with `atObb5022Nose.ts`, `atObb5022Car.ts`), `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts`; `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
+**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts` (with `atRailjetSkin.ts`, `atRailjetNose.ts`, `atRailjetCar.ts`), `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts` (with `atObb5047Body.ts`, `atObb5047Nose.ts`, `atObb5047Gear.ts`), `generator/atObb5022.ts` (with `atObb5022Nose.ts`, `atObb5022Car.ts`), `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts` (with `atNightjetNose.ts`, `atNightjetCar.ts`, `atNightjetMarks.ts`); `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-locos.md](austria-locos.md), [shinkansen.md](shinkansen.md) (the series kit), [switzerland-trains.md](switzerland-trains.md) (the KISS and the Allegra)
 
 ## OBB Railjet (`proc-vehicle-obb-railjet`)
 
-- **Built on** the series kit (`generator/atRailjet.ts`; shinkansen.ts, seriesCab.ts), unwired
-  (`traction: "none"`): the driving trailer Afmpz is the series' end car with a cab face, the
-  economy coach Bmpz its intermediate car, the restaurant car ARbmpz a copy of the series with its
-  own layout. The 1116 Taurus is its own design (`proc-vehicle-obb-1116`), not drawn here.
-- **Parameters**: `unit` `endCar` (driving trailer, default), `middleCar` (coach), `restaurant`,
-  `train`; `cars` 3 .. 7 (default 4) with `train`; `livery` `obb` (default), `cd`.
-- **Figures** (de.wikipedia "Railjet 1. Generation"): driving trailer 26.85 m, coaches 26.50 m
-  (the seven-car set 185.80 m; the model 185.85 m), 2.825 m wide, 4.05 m high, bogie centres 19.0 m,
-  2.5 m wheelbase, 920 mm wheels, 230 km/h; weights 61 / 59 / 60 t (417.2 t the set); seats 27 /
-  80 / 10, the set 404.
-- **The train** (`railjetTrain`): the driving trailer leading, then the first-class Ampz (drawn as a
-  coach), the restaurant car and coaches to the rear, where the locomotive couples (the 7-car set
-  Afmpz, Ampz, ARbmpz, 3 x Bmpz, Bmpvz); three cars: driving trailer, restaurant car, coach. One
-  articulated vehicle, each car on its own bogies, hinged at the coupling planes; the last coach's
-  rear coupler drawn.
-- **The nose**, measured on 80-90 728 (Wien Hbf), 80-90 721 (Landeck) and the set near
-  Pfarrwerfen: the dark grey buffer beam upright to 1.42 m with the dark rectangular buffers (0.35 m out)
-  and the beam's grey carried round the cab's lower corners; the red face set back 0.22 m and leaning
-  back about 12 degrees past the tall dark lamp housings (head lamp over tail lamp, 1.56 - 2.2 m) and
-  the grab rail; the wide windscreen in its dark frame, 2.47 - 3.45 m, raked about 45 degrees; the
-  dark grey cap with the roof lamp and the number, carried back over the cab roof. The cab side is one
-  black glass field (front following the windscreen's curve, rear raked, bottom falling forward) and
-  the small raked window behind it; the WC's small square window, then the door 6.45 - 7.45 m behind
-  the buffers.
-- **Sides**: single-leaf plug doors at both ends of every car with the narrow round-ended window;
-  ten 1.5 m panes 1.88 m apart in a black band (1.95 - 2.77 m) on the coach (projective fit along the
-  St. Valentin Bmpz), nine on the driving trailer, the reservation display beside the coach's first
-  door, each leaf in a dark frame with the class sign (1 or 2) beside it. OBB paint: red above the windows, a brighter red line
-  under them (1.84 - 1.95 m), the umbra grey band below to the floor with the big outlined
-  "railjet", the light grey skirt between the bogies, a light grey roof; on the driving trailer the
-  grey band ends in a rounded point 1.45 m up ahead of the door. CD paint: sky blue with the white
-  cant-rail line and the navy line under the band, light grey below, a navy roof, door leaves and
-  front, the front's back edge a white line from the cant rail down to the face's corners and a navy
-  sweep low along the flanks.
-- **References**: `assets/obb-railjet/` (eight Commons photographs, SOURCES.md).
-- **Deviations**: the restaurant car's windows (first-class panes, the wheelchair space, the
-  restaurant's wider-spaced panes, the kitchen's blank wall) are laid out from two distant views only;
-  the Ampz and the Bmpvz are drawn as the coach (the Bmpvz's buffered, gangway-less loco end is a
-  centre coupler); the brief's 27.3 m driving trailer is the German table's 26.85 m, which adds up to
-  the published set length.
-- **Triangles**: driving trailer 13,391 (CD 15,515), coach 8,846 (CD 9,012), restaurant car 8,678; the
-  distant model 78 - 100 a car, at most 500 a train. Text: the title verbatim; the lowercase `j` added to the
-  stroke font (strokeFont.ts) for "railjet".
+- **Built on** the series kit, unwired, for the body, doors and windows (`atRailjet.ts`); the cab is `atRailjetNose.ts`, paint, roof, skirts, underframe, bogies and gangways `atRailjetCar.ts`, both on `atRailjetSkin.ts`. The Nightjet starts from the figures in `RAILJET`. The 1116 Taurus is its own design.
+- **Parameters**: `unit` `endCar` (control car Afmpz, default), `middleCar` (coach), `restaurant`, `train` (`cars` 3 .. 7, default 4); `livery` `obb`, `cd`. In the train the OBB set runs control car, first class, restaurant car, coaches; the CD set has its restaurant car second.
+- **Figures** (de.wikipedia "Railjet 1. Generation"): 26.85 m control car, 26.50 m coaches, 2.825 m wide, 4.05 m high, bogie centres 19.0 m, 2.5 m wheelbase, 920 mm wheels, 230 km/h; 61 / 59 / 60 t; seats 27 / 80 / 10.
+- **Recognisable by** the tall face under a domed brow, the dark hood round the windscreen, the quarter-round cab window, the paint's smooth curve round the leading bogie and the half-round damper plate over each bogie; the paint fields are cut into the skin, no sheet lies on another. The measurements stand in the modules, taken from cameras fitted to four photographs.
+- **Deviations**: the restaurant car is laid out from distant views; the first-class car takes the coach's windows; the coupling car Bmpvz is drawn as a coach.
+- **Triangles**: control car 14,200, coach 10,600, restaurant car 9,900 (outside); the distant model 74 - 94 a car.
 
 ## OBB 4024 Talent (`proc-vehicle-obb-4024`)
 
@@ -287,40 +250,9 @@ Deviations: the door pictograms, "First" lettering and small inscriptions are le
 
 ## OBB Nightjet (`proc-vehicle-obb-nightjet`)
 
-| | |
-|---|---|
-| Built on | the series kit (`generator/atNightjet.ts`; shinkansen.ts, seriesCab.ts) on the Railjet's section, bogies and doors (`...RAILJET`, atRailjet.ts unchanged), unwired (`traction: "none"`); the couchette and sleeping cars copies of the series with their own layouts |
-| Parameters | `unit` `endCar` (the control car Bfmpz, default), `middleCar` (the multi-purpose car ABbmpvz), `couchette` (Bcmz), `sleeper` (WLAmz), `train`; `cars` 3 .. 7 (default 4) with `train` |
-| Figures | de.wikipedia "Nightjet": coaches 26.5 m, the control car taken as the Railjet's 26.85 m (the set 185.85 m), 2.825 m wide, 4.05 m high, bogie centres 19.0 m, 230 km/h; 70 / 30 / 40 / 20 places, 260 the set; 57 t the couchette car (its plate), the others estimated on the Railjet's |
-
-- **The set is push-pull**: the new Nightjet has a control car with a cab (not a coach train), so the
-  default unit is that control car (railroad-vehicle skill: the car leading the train). `nightjetTrain`:
-  the control car, the multi-purpose car (from four cars), couchette cars, the sleeping cars at the rear
-  where the locomotive couples (seven: Bfmpz, ABbmpvz, 3 x Bcmz, 2 x WLAmz; three: control car, couchette,
-  sleeper).
-- **The face** (80-91 721 side-on at Wien Hbf, 120 px/m; 80-91 713 head-on at Hamburg): the Vectron-like
-  face of the second Railjet generation. The dark grey beam upright to 1.38 m with the buffers 0.33 m out;
-  the blue face set back 0.38 m over it, leaning slightly forward to 2.3 m (0.31 m back), then back ever
-  more steeply to the cap (3.55 m, 0.93 m back) and rounding into the roof 2.3 m behind the tip. Head-on:
-  the black louvred panel (1.47 - 2.04 m) between the tall lamp housings (head lamp over tail lamp), the
-  blue band with "nightjet" to 2.39 m, then the black band, the two-pane windscreen (2.72 - 3.54 m) and
-  the black cap with "OBB", the roof lamp and the number, all between blue corner pillars.
-- **The control car's side**: the cab side window in a black field following the face's corner; the red
-  swoosh ahead of the door, its top falling from the side's red band (2.23 m at the door) to a point
-  1.5 m behind the tip low over the bogie, with the dark grey wedge in it (to 3.45 m behind the tip);
-  "OBB nightjet" at 3.05 m; the door 6.25 - 7.25 m behind the tip, nine panes from 8.1 m.
-- **Sides**: navy, the dark grey line 1.71 - 1.86 m, the red band 1.86 - 2.23 m reaching into the panes'
-  lower part, navy above, the light grey skirt between the bogies, a light grey roof; every door in a
-  light grey frame, its leaf's window as tall as the panes. Seats and sleeping cars: one black window
-  band; the big outlined "nightjet" low on the seats' cars. Couchette car: a narrow pane and the three
-  four-berth compartments' panes in their own frames behind the door, then seven columns of mini cabins,
-  each an upper (2.45 - 3.33 m) and a lower (1.5 - 2.29 m) black frame of two panes, the big "nightjet"
-  high near the door end. Sleeping car: a narrow pane and ten cabins' panes, two small low windows.
-- **References**: `assets/obb-nightjet/` (eight Commons photographs, SOURCES.md).
-- **Deviations**: no moon or star motif - the new generation's photographs show none; the multi-purpose
-  car's layout (seats, bicycle room, barrier-free compartment) is laid out from one close photograph and
-  the published figures; the sleeping car's panes from one oblique photograph; the control car's length
-  and the cars' order are not published (Railjet's 26.85 m; sleeping cars at the locomotive's end as
-  photographed); the lettering is the stroke font (c, g, h and p added to strokeFont.ts).
-- **Triangles**: control car 15,099, coach 9,296, couchette 10,040, sleeper 9,456; the distant model 90 - 94 a
-  car (the couchette's mini cabins do not fit its 100), at most 500 a train. Text: the title verbatim, "Couchette car" translated.
+- **Built on** the series kit, unwired, for the body, doors and windows (`atNightjet.ts`); the cab is `atNightjetNose.ts`, paint, window rows, roof, skirts, underframe and end walls `atNightjetCar.ts`, the lettering `atNightjetMarks.ts`, on the Railjet's surfaces and bogies. Its `NIGHTJET` series is the older face the CD ComfortJet starts from.
+- **Parameters**: `unit` `endCar` (control car Bfmpz, default), `middleCar` (multi-purpose car ABbmpvz), `couchette` (Bcmz), `sleeper` (WLAmz), `train` (`cars` 3 .. 7, default 4): the control car leads, the sleeping cars stand at the rear, their doors toward the locomotive.
+- **Figures** (de.wikipedia "Nightjet"): coaches 26.5 m, the control car taken as the Railjet's 26.85 m, 2.825 m wide, 4.05 m high, 230 km/h; 70 / 30 / 40 / 20 places; the couchette car's 57 t from its plate, the other weights estimated.
+- **Recognisable by** the flat, angular face with its crease under the black belt, the upright panes, slanted lamp clusters and louvred panel, the small framed cab window behind its black field, the red swoosh with the grey wedge; the plain grey end wall with its rubber tubes; each car's own windows (nine panes; a low-floor row; seven columns of mini cabins; ten cabins).
+- **Checked by** `test/face-obb-nightjet.test.ts`. The measurements stand in the modules, taken from cameras fitted to the eight photographs in `assets/obb-nightjet/`.
+- **Guessed**: the multi-purpose car between 7 and 12 m, the sleeping cabins' panes beyond 14 m, the sides no photograph shows (drawn as the others), and no number on the sleeping car, since none can be read.

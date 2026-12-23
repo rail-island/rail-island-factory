@@ -27,9 +27,12 @@ const values = (specs: readonly { values: Array<{ value: string }> }[]) => specs
 // bumpers and the wheel contact points of its geometry (see each SOURCES.md).
 const MECHANICS: Record<string, { length: number; axles: number[] }> = {
   "proc-vehicle-sqns-container-wagon": { length: 19.8, axles: [-8.05, -6.25, 6.25, 8.05] },
-  "proc-vehicle-pao-flat-wagon": { length: 15.3, axles: [-6.0, -4.1, 4.1, 6.0] },
+  // the photographed bogies carry "2.00 m" in paint: their wheelbase, not the XML's 1.9 m (assets/wagon-pao/SOURCES.md)
+  "proc-vehicle-pao-flat-wagon": { length: 15.3, axles: [-6.05, -4.05, 4.05, 6.05] },
   "proc-vehicle-habis-sliding-wall-wagon": { length: 23.2, axles: [-9.65, -7.85, 7.95, 9.75] },
-  "proc-vehicle-hadgs-hopper-wagon": { length: 16.8, axles: [-6.4, -4.6, 4.5, 6.3] },
+  // not the XML's 16.8 m and 1.8 m wheelbase: 16.52 m, 10.50 m between the pivots and 2.00 m are painted
+  // on the photographed wagon (assets/wagon-hadgs/SOURCES.md)
+  "proc-vehicle-hadgs-hopper-wagon": { length: 16.52, axles: [-6.25, -4.25, 4.25, 6.25] },
   // not the XML's 12.8 m and 2.0 m wheelbase: 12.54 m and 7.50 m between the pivots are painted on the
   // photographed wagon, which runs on Y25 bogies of 1.80 m (assets/wagon-faccs/SOURCES.md)
   "proc-vehicle-faccs-hopper-wagon": { length: 12.54, axles: [-4.65, -2.85, 2.85, 4.65] },
@@ -92,8 +95,8 @@ describe("container, flat, sliding-wall and hopper wagons transferred from vlako
       expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
       expect(s.min[2]).toBeCloseTo(-s.max[2], 5);
       expect(s.max[1]).toBeLessThanOrEqual(4.7);
-      // the Sqns, the Faccs and the Falls are drawn from photographs (sqnsWagon.ts, faccsHopper.ts, fallsHopper.ts), up to a rail vehicle's own cap
-      expect(mesh.budgetTriangleCount()).toBeLessThanOrEqual(/sqns|faccs|falls/.test(id) ? 16_000 : 8000);
+      // the Sqns, the Pao, the Hadgs, the Faccs and the Falls are drawn from photographs (sqnsWagon.ts, paoWagon.ts, hadgsWagon.ts, faccsHopper.ts, fallsHopper.ts), up to a rail vehicle's own cap
+      expect(mesh.budgetTriangleCount()).toBeLessThanOrEqual(/sqns|pao|hadgs|faccs|falls/.test(id) ? 16_000 : 8000);
       expect(findCoplanarOverlaps(glb)).toEqual([]);
       for (const l of mesh.loads() ?? []) expect(findCoplanarOverlaps(glb, undefined, { loads: l.commodities[0]! }), l.part).toEqual([]);
     },

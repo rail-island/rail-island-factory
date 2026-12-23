@@ -47,7 +47,7 @@ const HALF_BY_Y: Pt[] = [...APRON_HALF, ...ICE1_HALF].map(([z, y]): Pt => [y, z]
 export const ice1Half = (y: number): number => edgeAt(HALF_BY_Y, y);
 
 /** A smooth monotone curve through [x, v] points (Fritsch-Carlson slopes), held past its ends. */
-function smooth(pts: readonly Pt[]): (x: number) => number {
+export function smooth(pts: readonly Pt[]): (x: number) => number {
   const n = pts.length;
   const h = pts.slice(1).map((p, i) => p[0] - pts[i]![0]);
   const s = pts.slice(1).map((p, i) => (p[1] - pts[i]![1]) / h[i]!);
@@ -181,7 +181,7 @@ export function ice1Skin(tip: number): Ice1Skin {
 }
 
 /** A patch through four corners given in skin coordinates, cut n across, on the skin `at`, its edges sunk to `low`. */
-function patch(m: MeshBuilder, mat: string, at: (a: number, y: number) => Vec3, q: readonly [Pt, Pt, Pt, Pt], out: Vec3, n: number, low: (a: number, y: number) => Vec3): void {
+export function patch(m: MeshBuilder, mat: string, at: (a: number, y: number) => Vec3, q: readonly [Pt, Pt, Pt, Pt], out: Vec3, n: number, low: (a: number, y: number) => Vec3): void {
   const P = (i: number, j: number, on = at): Vec3 => {
     const [t, v] = [i / n, j];
     const mix = (c: 0 | 1) => (q[0][c] * (1 - t) + q[1][c] * t) * (1 - v) + (q[3][c] * (1 - t) + q[2][c] * t) * v;

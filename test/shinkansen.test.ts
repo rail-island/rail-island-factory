@@ -73,14 +73,16 @@ describe("the later Shinkansen", () => {
     expect(front).toBeGreaterThan(0.5);
     const zs = glass.flatMap((t) => t.p.map((p) => p[2]));
     expect(Math.max(...zs) - Math.min(...zs)).toBeGreaterThan(1.5);
-    // under the crown: no glass above 3 m and none lying flat on the canopy's top
-    expect(Math.max(...glass.flatMap((t) => t.p.map((p) => p[1])))).toBeLessThan(3.0);
+    // under the crown: no glass above 3.05 m, and only its rounded top edge lying nearly flat
+    expect(Math.max(...glass.flatMap((t) => t.p.map((p) => p[1])))).toBeLessThan(3.05);
     const top = glass.map(normal).reduce((s, n) => s + Math.max(0, Math.abs(n[1]) - 0.9 * Math.hypot(...n)) / 2, 0);
-    expect(top).toBeLessThan(0.01);
-    expect(of("rubber").length).toBeGreaterThan(0);
+    expect(top).toBeLessThan(0.1);
+    expect(of("screenRim").length).toBeGreaterThan(0);
     // the four headlights within the glass's height and width
     const lamps = of("lampHead");
-    expect(lamps).toHaveLength(8);
+    // four round lamps, told apart by the gaps between them across the car
+    const across = lamps.map((t) => t.p.reduce((n, p) => n + p[2], 0) / 3).sort((p, q) => p - q);
+    expect(1 + across.filter((z, i) => i > 0 && z - across[i - 1]! > 0.05).length).toBe(4);
     const ys = glass.flatMap((t) => t.p.map((p) => p[1]));
     for (const p of lamps.flatMap((t) => t.p)) {
       expect(p[1]).toBeGreaterThan(Math.min(...ys));

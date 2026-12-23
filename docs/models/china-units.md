@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400bf.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -205,44 +205,13 @@ the Shinkansen gauge as it is), the crown 4.05 m and the roof hoods 4.27 m up.
 
 ## The CR200J's body
 
-`generator/cnCr200j.ts`, matched to the photographs in `assets/cr-cr200j/` (power cars FXD1-J0009,
-FXD1-J0010, FXD3-J0271; sets CR200J-1009, CR200J-2039). The short sets run as Mc + 7T + Tc: one power
-car, the coaches and a driving trailer with the same nose at the other end. On the series kit the coaches
-and the driving trailer are one series (`CR200J`, unwired) and the power car is its lead car (`leadCar`,
-shinkansen.ts): a train is the power car, `cars` - 2 coaches and the driving trailer, turned. The unit
-values keep their keys: `endCar` is the power car (the default), `middleCar` a coach, the new
-`drivingTrailer` the control car.
-
-- **Size.** Power car 20.0 m, coach 25.5 m, driving trailer 27.955 m over the couplers (published);
-  3.1 m wide (3.105 m); the power car's roof 4.33 m, the coaches' 4.43 m (published 4.433 m), drawn to
-  the US gauge.
-- **Nose.** One cab face for both cab cars, its centre line measured on the side-on photograph (about
-  71 px/m): a broad, rounded bumper (its front 0.9 m up, its top lip 1.2 m), the chin rising at about
-  43 degrees to the windscreen's foot (2.56 m, 1.64 m behind the tip), the windscreen to 3.5 m, the
-  canopy rounding over to the roof 5.3 m behind the tip, where the crown still rises for 1.5 - 2.4 m.
-  In plan the face bows back (its edges up to 1.0 m behind its centre at the lamps), its corners
-  0.6 - 0.8 m round, so the lamps at its edges stand 1.3 m behind the chin and still face ahead.
-- **Face paint.** The plough black; the bumper in the body's paint, split down its middle; the chin
-  (dark grey, or deep green on the white sets) with the orange emblem, parted from the eyes by two
-  stripes of body paint; the eyes, the windscreen's frame and the canopy dark grey, the canopy running
-  back over the roof; the head lamps and the red tail lamps in the eyes, a lamp on the canopy.
-- **Power car.** The cab side window's two panes in a slanted dark frame (3.9 - 6.8 m behind the tip),
-  no passenger windows, one crew door 9.2 m behind the tip; louvres along both roof edges over 7.05 -
-  9.9 m and 15.4 - 18.5 m; two single-arm pantographs, the rear one (15.8 m) raised, the front one
-  (7.6 m) folded on its tall insulators, the breaker between them; Bo-Bo bogies 7.9 m apart (8.28 m
-  and 16.2 m behind the tip) on 1.25 m wheels, 2.8 m wheelbase.
-- **Coaches.** A door at each end with a tall rounded window, twelve 1.05 m windows 1.72 m apart in the
-  dark band, an air-conditioning unit over one end; bogies 18 m apart.
-- **Driving trailer.** The nose, the chevron's blank panel with "CR", a door 11.0 m behind the tip,
-  seven windows 1.7 m apart from 13.1 m, a small one and the rear door; no pantograph.
-- **Green Giant.** Bright green (`#3fae4b`); the dark window band 1.66 - 2.92 m and the yellow line
-  1.36 - 1.54 m under it on every car. On both cab cars the yellow chevron: the line running forward and
-  down to a point 4.05 m behind the tip at 1.12 m, its upper leg rising back to the band's top 8.2 -
-  8.6 m behind the tip, and the band's slanted front parallel to it. "CR" in white on the band, the
-  running number in yellow under the line.
-- **White and red.** White; a deep green window band and a red line (1.46 - 1.56 m) under it, a green
-  line low along every car; on the cab cars the green carried round the cab window, two red waves
-  rising from the line toward it, and the bumper white over a green line; the chin deep green.
+`generator/cnCr200j.ts` (series, liveries, unit choice), `cnCr200jNose.ts` and `cnCr200jCar.ts`, after `assets/cr-cr200j/`. The two liveries are two real versions,
+each with its own body and face: `green` the first, slab-sided one (CR200J-A, 3.105 m wide, FXD1-J0010), `whiteRed` the third, drum-shaped one
+(CR200J-C, FXD3-J0271; really 3.36 m wide, drawn 3.24 m so that the handrails stay in the gauge). A short set is the power car (`endCar`, the
+coaches' `leadCar`), coaches (`middleCar`) and the control car (`drivingTrailer`) with the power car's nose; 20.0, 25.5 and 27.955 m long, 4.33 and 4.43 m high.
+The noses, their paint, lamps and joints were followed with cameras fitted to seven photographs; the measurements are comments in the modules.
+**Still differs**: the white sets' control car, seen in no photograph, takes the green one's doors and windows; roof gear between the pantographs,
+the coach roofs and the bogies' insides are simplified; one running number is written on every coach.
 
 ## The CRH6A's body
 

@@ -1,17 +1,18 @@
 // The world's service ships (docs/models/world-ships-cargo.md): tugs and a
 // towboat, fishing vessels, icebreakers and research ships, a dredger, offshore
-// supply, anchor-handling, crane and drilling vessels, a cable layer, a fireboat,
+// supply, anchor-handling, crane and drilling vessels, a cable layer (cableLayer.ts), a fireboat,
 // a lifeboat and a pilot boat, each a ShipSpec on the hull kit (hullKit.ts) at its
 // real size, modelled on the photographs in assets/<references>/ and the
-// published figures in each folder's SOURCES.md. Metres from the stern (u),
+// published figures in each folder's SOURCES.md; the harbour tug in harbourTug.ts. Metres from the stern (u),
 // heights from the keel. The ids are stored in the game's saved maps: never
 // rename one.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
+import { cableLayerSpec, shipCableLayer, shipCableLayerLod } from "./cableLayer.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";
+import { HARBOUR_TUG_PARAMS, harbourTugSpec, shipHarbourTug, shipHarbourTugLod } from "./harbourTug.ts";
 import { shipLod, worldShip, type Item, type ShipSpec } from "./hullKit.ts";
 import { colourParam, deckhouse, detailed, exhausts, fittings, funnel, liveryParam, mast, pick, shipDesigns, type WorldShip } from "./worldShips.ts";
-import { hullGeometry, type HullForm } from "./hullKit.ts";
 
 /** A rod between two points (u, y, z). */
 const rod = (a: [number, number, number], b: [number, number, number], r: number, mat: string, name?: string): Item => ({ k: "rod", a, b, r, mat, ...(name ? { name } : {}) });
@@ -51,163 +52,6 @@ export function oceanTugSpec(p?: ParamValues): ShipSpec {
       { k: "fender", u: [L - 4, L], y: [D + 0.6, D + 2.4], out: 0.5, name: "bow fender" },
       ...fittings({ L, B, D, fc: [34, 2.6], aft: [], draft: 6.5, rail: false }),
     ],
-  };
-}
-
-export const HARBOUR_TUG_PARAMS: readonly ParamSpec[] = [/* @__PURE__ */ liveryParam(["red", "Red"], ["black", "Black"], ["green", "Green"])];
-// A Damen ASD 3212-type azimuth stern drive harbour tug (assets/ship-harbour-tug: Svitzer Tyr,
-// Svitzer Freja, VB Malabata, Multratug 32): a raised forecastle from the house forward with the
-// towing winch and the bow staple, the house on it with the wheelhouse glazed all round, the two
-// raked exhaust stacks out of casings at the house's after corners, the low aft deck with the
-// towing hook; the cylindrical bow fender over the ribbed block fenders, the sheer fender band,
-// the inclined side fenders and the block fender round the stern.
-export function harbourTugSpec(p?: ParamValues): ShipSpec {
-  const L = 32;
-  const D = 5.4;
-  const liv = pick(HARBOUR_TUG_PARAMS, p, "livery");
-  const side = liv === "black" ? "#1d2024" : liv === "green" ? "#2f6a45" : "#b02a22";
-  const hull: HullForm = { length: L, beam: 12.8, depth: D, draft: 3.6, bow: "raked", stern: "transom", section: "round", entry: 0.42, run: 0.3, transom: 0.82, rake: 0.05, sheer: [0.3, 0.8], forecastle: [17, 1.0], boot: 0.3, stripe: 0, screws: 2, fine: true };
-  const g = hullGeometry(hull);
-  const dk = (u: number): number => g.deck(Math.min(L, Math.max(0, u)));
-  const hb = (u: number, y: number): number => g.halfBeam(Math.min(L, Math.max(0, u)), y);
-  // where the raked stem stands at height y (the keel rises to the deck there)
-  const stem = (y: number): number => {
-    let a = L - 8;
-    let b = L;
-    if (g.keel(b) <= y) return L;
-    for (let k = 0; k < 40; k++) {
-      const m = (a + b) / 2;
-      if (g.keel(m) < y) a = m;
-      else b = m;
-    }
-    return a;
-  };
-  const r3 = (v: number): number => Math.round(v * 1000) / 1000;
-  const items: Item[] = [];
-  // --- the fenders, every piece on the shell (rods half sunk into it) ---
-  // the ribbed block fenders round the bow, under the cylinder: a rib every 0.55 m or so, each from its
-  // place along the waterline-side curve at `lo` to the same fraction along the curve under the deck edge
-  const lo = 4.45;
-  const bowAft = L - 6.6;
-  const curve = (y: (u: number) => number): { at: (f: number) => [number, number, number] } => {
-    const end = stem(y(L)) - 0.04;
-    const pts: Array<[number, number, number, number]> = [];
-    let s = 0;
-    for (let k = 0; k <= 80; k++) {
-      const u = bowAft + ((end - bowAft) * k) / 80;
-      const yy = y(u);
-      const z = hb(u, yy);
-      if (pts.length) { const q = pts[pts.length - 1]!; s += Math.hypot(u - q[0], z - q[2]); }
-      pts.push([u, yy, z, s]);
-    }
-    return {
-      at: (f: number) => {
-        const t = f * s;
-        const k = Math.max(1, pts.findIndex((q) => q[3] >= t));
-        const a = pts[k - 1]!;
-        const b = pts[k]!;
-        const w = (t - a[3]) / Math.max(1e-9, b[3] - a[3]);
-        return [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w];
-      },
-    };
-  };
-  const cLo = curve(() => lo);
-  const cHi = curve((u) => dk(u) - 0.15);
-  const nRib = 16;
-  for (const sd of [1, -1]) {
-    for (let k = 0; k <= nRib; k++) {
-      const [ua, ya, za] = cLo.at(k / nRib);
-      const [ub, yb, zb] = cHi.at(k / nRib);
-      items.push(rod([r3(ua), r3(ya), r3(sd * (za + 0.12))], [r3(ub), r3(yb), r3(sd * (zb + 0.12))], 0.3, "skirt", "bow block fender"));
-    }
-  }
-  items.push(rod([r3(stem(lo) + 0.05), lo, 0], [r3(stem(dk(L) - 0.15) + 0.05), r3(dk(L) - 0.15), 0], 0.3, "skirt", "stem block fender"));
-  // the cylindrical bow fender over them, round the stem along the forecastle's edge
-  {
-    const us = [L - 7.5, L - 6.2, L - 5, L - 3.9, L - 2.9, L - 2, L - 1.25, L - 0.6, L - 0.2];
-    const plan: Array<[number, number]> = [...us.map((u): [number, number] => [u, g.plan(u)]), [L, 0], ...[...us].reverse().map((u): [number, number] => [u, -g.plan(u)])];
-    const off = plan.map(([u, z], k) => {
-      const [ua, za] = plan[Math.max(0, k - 1)]!;
-      const [ub, zb] = plan[Math.min(plan.length - 1, k + 1)]!;
-      const tu = ub - ua;
-      const tz = zb - za;
-      const l = Math.hypot(tu, tz) || 1;
-      // outward: the run goes from starboard round the stem to port
-      return [u - (tz / l) * 0.3, z + (tu / l) * 0.3, dk(u) + 0.2] as const;
-    });
-    for (let k = 0; k + 1 < off.length; k++) {
-      const [ua, za, ya] = off[k]!;
-      const [ub, zb, yb] = off[k + 1]!;
-      const l = Math.hypot(ub - ua, zb - za, yb - ya) || 1;
-      const e = 0.22 / l;
-      items.push(rod([r3(ua - (ub - ua) * e), r3(ya - (yb - ya) * e), r3(za - (zb - za) * e)], [r3(ub + (ub - ua) * e), r3(yb + (yb - ya) * e), r3(zb + (zb - za) * e)], 0.5, "skirt", "bow cylinder fender"));
-    }
-  }
-  // the sheer fender band from the stern to the bow's blocks, the inclined fenders under it aft
-  items.push({ k: "fender", u: [0.05, bowAft], y: [4.6, 5.2], out: 0.32, name: "sheer fender" });
-  for (const sd of [1, -1]) for (const u of [3.6, 5.9, 8.2, 10.5]) items.push(rod([u, 3.95, r3(sd * (hb(u, 3.95) + 0.08))], [u + 0.9, 4.75, r3(sd * (hb(u + 0.9, 4.75) + 0.08))], 0.2, "skirt", "inclined side fender"));
-  // the block fender round the stern: ribs on the quarters and across the transom
-  const sLo = 3.95;
-  for (const sd of [1, -1]) {
-    for (const u of [0.05, 0.6, 1.15, 1.7, 2.25, 2.8]) items.push(rod([u, sLo, r3(sd * (hb(u, sLo) + 0.12))], [u, r3(dk(u) - 0.12), r3(sd * (hb(u, dk(u) - 0.12) + 0.12))], 0.28, "skirt", "stern block fender"));
-  }
-  const zt = hb(0, 4.8) - 0.3;
-  for (let k = 0, n = Math.round((2 * zt) / 0.55); k <= n; k++) {
-    const z = r3(-zt + (2 * zt * k) / n);
-    items.push(rod([-0.1, sLo, z], [-0.1, r3(dk(0) - 0.12), z], 0.28, "skirt", "stern block fender"));
-  }
-  // --- the bulwark, closed across the transom ---
-  const zb = hb(0, dk(0)) - 0.03;
-  items.push({ k: "bulwark", u: [0, L], h: 1.0, t: 0.3 });
-  items.push({ k: "box", u: [0.01, 0.31], z: [-r3(zb), r3(zb)], y: [r3(dk(0) - 0.08), r3(dk(0) + 1.03)], mat: "hull", name: "transom bulwark" });
-  // --- the house on the forecastle, its after end at the break ---
-  const yH = 9.7;
-  const yW = 12.9;
-  items.push(
-    { k: "tier", u: [15.1, 26.4], y: [6.3, yH], hw: 3.9, lip: 0.35, windows: [{ y: 1.15, h: 0.8, w: 0.9, pitch: 1.85, from: 18, to: 25.4 }], front: { y: 1.15, h: 0.8, w: 0.9, n: 4 }, name: "deckhouse" },
-    ...[1, -1].map((sd): Item => ({ k: "box", u: [16.1, 16.95], z: sd > 0 ? [3.87, 3.94] : [-3.94, -3.87], y: [6.5, 8.55], mat: "houseTrim", name: "deckhouse door" })),
-    { k: "rail", u: [15.3, 26.2], y: yH, hw: 4.1, h: 0.9, name: "house top rail" },
-    // the wheelhouse, glazed all round: the side and front bands, the after panes
-    { k: "tier", u: [18.8, 24.4], y: [yH - 0.05, yW], hw: 2.9, lip: 0.4, windows: [{ y: 1.0, h: 1.75, w: 1.05, pitch: 1.4, from: 19.5, to: 23.7 }], front: { y: 1.0, h: 1.75, w: 1.05, n: 4 }, name: "wheelhouse" },
-    ...[-1.55, 0, 1.55].map((z): Item => ({ k: "box", u: [18.76, 18.84], z: [z - 0.6, z + 0.6], y: [yH + 0.95, yH + 2.7], mat: "glass", name: "wheelhouse after window" })),
-    { k: "rail", u: [19, 24.2], y: yW, hw: 3.15, h: 0.9, name: "wheelhouse top rail" },
-    { k: "mast", u: 21.2, y: [yW - 0.25, yW + 6.5], r: 0.15, yards: [[yW + 3.4, 1.1], [yW + 5.1, 0.7]], radar: true },
-    { k: "box", u: [22.8, 23.6], z: [-0.4, 0.4], y: [yW - 0.05, yW + 0.55], mat: "red", name: "fire monitor pedestal" },
-    rod([23.2, yW + 0.4, 0], [24.4, yW + 0.95, 0], 0.14, "red", "fire monitor"),
-    ...[2.4, -2.4].map((z): Item => ({ k: "cyl", u: 23.9, z, y: [yW - 0.05, yW + 0.3], r: 0.18, mat: "black", name: "searchlight" })),
-    ...[3.1, -3.1].map((z): Item => ({ k: "cyl", u: 25.6, z, y: [yH - 0.05, yH + 0.55], r: 0.32, n: 8, mat: "white", name: "liferaft" })),
-    // the exhaust stacks, raked aft out of their casings at the house's after corners
-    ...[2.7, -2.7].flatMap((z): Item[] => [
-      { k: "box", u: [16, 18], z: [z - 0.7, z + 0.7], y: [yH - 0.05, yH + 1.5], mat: "house", name: "exhaust casing", top: false },
-      { k: "box", u: [16, 18], z: [z - 0.7, z + 0.7], y: [yH + 1.5, yH + 1.9], mat: "funnel", name: "exhaust casing top" },
-      { k: "funnel", u: [16.6, 17.4], hw: 0.32, y: [yH + 1.8, yW + 2.1], rake: 1.3, round: true, bands: [["black", 1]], z, name: "exhaust stack" },
-    ]),
-  );
-  // --- the forecastle: the towing winch before the house, the bow staple, bollards ---
-  const yWn = dk(28);
-  items.push(
-    { k: "box", u: [26.7, 29.3], z: [-2.1, 2.1], y: [r3(yWn - 0.1), r3(yWn + 0.45)], mat: "steel", name: "towing winch bed" },
-    { k: "rod", a: [28, r3(yWn + 1.05), -1.7], b: [28, r3(yWn + 1.05), 1.7], r: 0.65, n: 12, mat: "red", name: "towing winch drum" },
-    ...[1, -1].map((sd): Item => ({ k: "rod", a: [28, r3(yWn + 1.05), sd * 1.65], b: [28, r3(yWn + 1.05), sd * 1.85], r: 0.85, n: 12, mat: "steel", name: "towing winch flange" })),
-    { k: "gantry", u: 30.5, hw: 0.9, y: r3(dk(30.5) - 0.05), h: 1.5, t: 0.28, mat: "steel", name: "bow towing staple" },
-    { k: "mooring", at: [29.9], hw: 2.4, s: 0.45 },
-  );
-  // --- the aft deck: the towing hook on its pedestal, the towing bow over it, bollards ---
-  const yHk = dk(12.3);
-  items.push(
-    { k: "cyl", u: 12.3, y: [r3(yHk - 0.05), r3(yHk + 1.2)], r: 0.4, mat: "steel", name: "towing hook pedestal" },
-    rod([12.3, r3(yHk + 1.0), 0], [11.1, r3(yHk + 1.0), 0], 0.16, "black", "towing hook"),
-    rod([11.15, r3(yHk + 1.05), 0], [11.0, r3(yHk + 0.6), 0], 0.12, "black", "towing hook"),
-    { k: "gantry", u: 7, hw: 4.6, y: r3(dk(7) - 0.05), h: 2.2, t: 0.3, mat: "steel", name: "towing bow" },
-    { k: "mooring", at: [2, 11], hw: 5.4, s: 0.5 },
-    { k: "anchors", u: 24, y: 5.75, s: 0.8 },
-    { k: "marks", at: [23, 13], y: [2.4, 4.2], step: 0.5, s: 0.3 },
-  );
-  return {
-    kind: "service",
-    hull,
-    livery: { hull: side, stripe: "#1b1c1d", bottom: "#8f2a22", deck: "#6f7a77", house: "#f2f0ea", funnel: side },
-    items,
   };
 }
 
@@ -820,109 +664,6 @@ function oceanDrill(L: number, D: number) {
   return { length: L, beam: 42, depth: D, draft: 12, bow: "raked" as const, stern: "transom" as const, section: "round" as const, entry: 0.18, run: 0.12, transom: 0.9, rake: 0.04, boot: 1, stripe: 0, screws: 2 };
 }
 
-/**
- * The cable layer, after CS Cable Innovator (IMO 9101132; assets/ship-cable-layer/): 145.5 m
- * over its stern fairings, a tall red hull under a white sheer strake, the accommodation
- * forward of midships with a forward-looking cab and the bridge glazed aft over the working
- * deck, two teal casings with their exhausts, the cable tanks' hatches and the cable highway
- * with its linear engine on the after deck, two deck cranes, the A-frame, and the three stern
- * sheaves in their red fairings reaching 12.5 m beyond the transom. Positions are measured
- * off the side photograph at 6.1 px/m from the stem (`fb`, metres from the bow), heights
- * scaled 0.78 to the published draught.
- */
-export function cableLayerSpec(): ShipSpec {
-  const L = 133;
-  const D = 22;
-  const B = 24;
-  const T = 7.5;
-  const fb = (m: number): number => L - m;
-  // the house's decks: deck 1 on the weather deck, the bridge on top
-  const h = 2.9;
-  const y1 = D + h;
-  const y2 = D + 2 * h;
-  const y3 = D + 3 * h;
-  const y4 = D + 4 * h;
-  const top = D + 5 * h;
-  const sheave = { u: -9.8, y: D - 3.4, r: 2.4 };
-  return {
-    kind: "service",
-    hull: { length: L, beam: B, depth: D, draft: T, bow: "raked", stern: "transom", section: "round", entry: 0.3, run: 0.15, transom: 0.85, rake: 0.06, sheer: [0, 1.2], boot: 0.5, stripe: 3, screws: 2, fine: true },
-    livery: { hull: "#c73a2e", boot: "#c73a2e", bottom: "#7c2420", stripe: "#f2f2ee", deck: "#6b6f6c", house: "#f2f0ea", roof: "#c8cbc7", funnel: "#1e9aa5", teal: "#1e9aa5", crane: "#eceae4", hatch: "#7f8589", fairing: "#c73a2e" },
-    items: [
-      // the house: two full-width decks from 22 m to 82.5 m behind the stem, deck 3 under the cab and the bridge
-      { k: "tier", u: [fb(82.5), fb(22)], y: [D - 0.2, y1], hw: 11.4, lip: 0.35, windows: [{ y: 1.1, h: 0.8, w: 0.9, pitch: 3 }], front: { y: 1.1, h: 0.8, w: 0.9, n: 7 }, name: "accommodation deck 1" },
-      { k: "tier", u: [fb(82), fb(22.6)], y: [y1, y2], hw: 11.2, lip: 0.35, windows: [{ y: 1.1, h: 0.8, w: 0.9, pitch: 3 }], front: { y: 1.1, h: 0.8, w: 0.9, n: 7 }, name: "accommodation deck 2" },
-      { k: "tier", u: [fb(81.5), fb(33)], y: [y2, y3], hw: 10, lip: 0.35, windows: [{ y: 1.1, h: 0.8, w: 0.9, pitch: 3 }], front: { y: 1.1, h: 0.8, w: 0.9, n: 6 }, name: "accommodation deck 3" },
-      { k: "tier", u: [fb(81), fb(51.5)], y: [y3, y4], hw: 10, lip: 0.35, windows: [{ y: 1.1, h: 0.8, w: 0.9, pitch: 2.4 }], front: { y: 1.1, h: 0.8, w: 0.9, n: 6 }, name: "accommodation deck 4" },
-      { k: "tier", u: [fb(81), fb(51.5)], y: [y4, top], hw: 10, lip: 0.7, windows: [{ y: 0.8, h: 1.5, w: 1.5, pitch: 1.9 }], front: { y: 0.8, h: 1.5, w: 1.5, n: 9 }, wings: { hw: 12, h: 2.5 }, name: "bridge" },
-      // the cable machinery house aft of it, one deck a little lower, the deck crane on its roof
-      { k: "tier", u: [fb(100.5), fb(82.5) + 0.4], y: [D - 0.2, y1 - 0.4], hw: 11.4, lip: 0.35, windows: [{ y: 1.1, h: 0.8, w: 0.9, pitch: 4.5, to: fb(83.5) }], name: "cable machinery house" },
-      { k: "rail", u: [fb(100), fb(83)], y: y1 - 0.4, hw: 11.2, h: 1, name: "machinery house rail" },
-      // the after bridge's windows over the working deck
-      ...[-8, -6, -4, -2, 0, 2, 4, 6, 8].map((z): Item => ({ k: "box", u: [fb(81) - 0.1, fb(81) - 0.03], z: [z - 0.75, z + 0.75], y: [y4 + 0.8, y4 + 2.3], mat: "glass", name: "after bridge window" })),
-      // the forward cab on deck 3, looking over the forecastle
-      { k: "tier", u: [fb(45), fb(33.5)], y: [y3, y3 + 3.4], hw: 6, lip: 0.5, windows: [{ y: 1, h: 1.4, w: 1.3, pitch: 1.8 }], front: { y: 1, h: 1.4, w: 1.3, n: 6 }, name: "forward cab" },
-      { k: "rail", u: [fb(32.4), fb(23.4)], y: y2, hw: 10.9, h: 1, name: "deck 2 rail" },
-      { k: "rail", u: [fb(80), fb(52.5)], y: top, hw: 9.8, h: 1, name: "bridge top rail" },
-      // the forward casing: teal from deck 3 to its mouth, its side panels down to deck 2, the exhausts
-      { k: "box", u: [fb(58), fb(50)], z: [-3, 3], y: [y3 - 0.3, D + 20.2], mat: "teal", name: "forward casing" },
-      { k: "box", u: [fb(58), fb(50)], z: [-3, 3], y: [D + 20.2, D + 20.9], mat: "black", name: "forward casing top" },
-      ...[1, -1].map((sd): Item => ({ k: "box", u: [fb(57.5), fb(50.5)], z: sd > 0 ? [9.6, 10.6] : [-10.6, -9.6], y: [y2, y4 - 0.15], mat: "teal", name: "casing side panel" })),
-      ...[52, 54, 56].map((m): Item => ({ k: "cyl", u: fb(m), z: 0, y: [D + 20.5, D + 22.3], r: 0.45, mat: "black", name: "exhaust pipe" })),
-      // the after casing on the bridge roof
-      { k: "box", u: [fb(75.5), fb(69)], z: [-2.6, 2.6], y: [top - 0.3, D + 18.2], mat: "teal", name: "after casing" },
-      { k: "box", u: [fb(75.5), fb(69)], z: [-2.6, 2.6], y: [D + 18.2, D + 18.8], mat: "black", name: "after casing top" },
-      ...[70.8, 73.8].map((m): Item => ({ k: "cyl", u: fb(m), z: 0, y: [D + 18.4, D + 20], r: 0.45, mat: "black", name: "exhaust pipe" })),
-      mast(fb(67), top, D + 27, 0.3),
-      // the radomes on their posts
-      ...([[40, 3, y3 + 3.4], [78, -4, top]] as const).flatMap(([m, z, y]): Item[] => [
-        { k: "cyl", u: fb(m), z, y: [y, y + 1.6], r: 0.15, mat: "white", name: "radome post" },
-        { k: "domes", u: [fb(m), fb(m)], n: 1, r: 0.8, y: y + 1.6, h: 0.5, z, mat: "white", name: "radome" },
-      ]),
-      // the lifeboats in their davits on deck 2, beside the bridge
-      { k: "boats", at: [fb(68)], z: 11, y: y2 + 1.83, len: 8.5, r: 1.3, name: "lifeboat" },
-      ...[1, -1].flatMap((sd): Item[] => [-1, 1].flatMap((e): Item[] => [
-        { k: "box", u: [fb(68) + e * 2.5 - 0.3, fb(68) + e * 2.5 + 0.3], z: sd > 0 ? [10.1, 11.2] : [-11.2, -10.1], y: [y2 - 0.1, y2 + 0.55], mat: "steel", name: "boat chock" },
-        rod([fb(68) + e * 4.7, y2, sd * 9.9], [fb(68) + e * 4.7, y3 + 1.6, sd * 11.4], 0.2, "white", "davit arm"),
-        rod([fb(68) + e * 4.7, y3 + 1.6, sd * 11.4], [fb(68) + e * 3.6, y2 + 2.6, sd * 11], 0.05, "rope", "davit fall"),
-      ])),
-      // the forecastle: the foremast with its platform, a crane
-      mast(fb(6), D + 0.4, D + 12, 0.4),
-      { k: "box", u: [fb(7.1), fb(4.9)], z: [-1.1, 1.1], y: [D + 9, D + 9.3], mat: "mast", name: "foremast platform" },
-      { k: "rail", u: [fb(7), fb(5)], y: D + 9.3, hw: 1.05, h: 0.9, name: "foremast platform rail" },
-      { k: "crane", u: fb(17), z: -5, y: D + 0.3, h: 2.5, jib: 9, dir: 0.5, lift: 0.5, name: "forecastle crane" },
-      // the cable tanks' hatches on the after deck: coamings closed to the deck, covers with their hubs
-      ...[25].flatMap((u): Item[] => [
-        { k: "cyl", u, z: 0, y: [D - 0.3, D + 1.2], r: 5, n: 20, mat: "hatch", name: "cable tank hatch" },
-        { k: "cyl", u, z: 0, y: [D + 1.2, D + 1.6], r: 1.4, n: 10, mat: "grey", name: "cable tank hub" },
-      ]),
-      // the cable highway: the trough aft to the chute, the linear engine and its tensioner frames
-      { k: "box", u: [0.6, 25], z: [-0.45, 0.45], y: [D - 0.1, D + 0.9], mat: "steel", name: "cable highway" },
-      { k: "box", u: [8, 18], z: [-1.4, 1.4], y: [D - 0.1, D + 2], mat: "grey", name: "linear cable engine" },
-      ...[10, 13, 16].map((u): Item => ({ k: "box", u: [u - 0.5, u + 0.5], z: [-1.8, 1.8], y: [D - 0.1, D + 2.6], mat: "yellow", name: "tensioner frame" })),
-      { k: "plate", pts: [[0.8, D + 0.6], [0.8, D - 0.3], [sheave.u, sheave.y + sheave.r - 0.3], [sheave.u, sheave.y + sheave.r + 0.3]], z: 0, t: 2, mat: "steel", name: "stern chute" },
-      // the three stern sheaves in their fairings over the transom
-      ...[-3.2, 0, 3.2].flatMap((z): Item[] => [
-        { k: "plate", pts: [[8, D - 1.6], [-8.4, D - 1.6], [-11.4, D - 3.2], [-12.4, D - 4.8], [-12.5, D - 6.6], [-12, T + 5.6], [-10.4, T + 3.2], [-7, T + 1.8], [-1.5, T + 1.2], [4, T + 2], [8, T + 3.6]], z, t: 2.4, mat: "fairing", name: "sheave fairing" },
-        { k: "rod", a: [sheave.u, sheave.y, z - 1.3], b: [sheave.u, sheave.y, z + 1.3], r: sheave.r, n: 12, mat: "steel", name: "stern sheave" },
-        rod([sheave.u, sheave.y, z - 1.4], [sheave.u, sheave.y, z + 1.4], 0.5, "black", "sheave hub"),
-      ]),
-      // the A-frame over the stern, parked leaning inboard, on its foot blocks with its rams
-      { k: "gantry", u: 3, hw: 7, y: D - 0.3, h: 13, t: 0.9, lean: -3, mat: "crane", name: "stern A-frame" },
-      ...[1, -1].flatMap((sd): Item[] => [
-        { k: "box", u: [2, 4], z: sd > 0 ? [6.2, 7.8] : [-7.8, -6.2], y: [D - 0.2, D + 1.2], mat: "crane", name: "A-frame foot" },
-        rod([10, D + 0.4, sd * 7], [4.5, D + 6, sd * 7], 0.3, "steel", "A-frame ram"),
-        { k: "box", u: [9.4, 10.6], z: sd > 0 ? [6.4, 7.6] : [-7.6, -6.4], y: [D - 0.2, D + 0.8], mat: "steel", name: "ram foot" },
-      ]),
-      // the deck cranes over the working deck
-      { k: "crane", u: fb(94), z: 5, y: y1 - 0.4, h: 4.5, jib: 20, dir: Math.PI, lift: 0.35, name: "deck crane" },
-      { k: "crane", u: 16, z: -7.5, y: D, h: 6, jib: 15, dir: Math.PI * 0.85, lift: 0.4, name: "stern crane" },
-      // the forecastle bulwark white, as the sheer strake under it
-      ...fittings({ L, B, D, fc: [24, 0], aft: [1.5, 29.5], draft: T, rake: 0.08 }).map((it): Item => (it.k === "bulwark" ? { ...it, mat: "stripe" } : it)),
-    ],
-  };
-}
-
 // ---------------------------------------------------------------------------
 // fire, rescue and pilotage
 
@@ -1011,8 +752,6 @@ export function pilotBoatSpec(): ShipSpec {
 
 export function shipOceanTug(p?: ParamValues): MeshBuilder { return worldShip(oceanTugSpec(p)); }
 export function shipOceanTugLod(p?: ParamValues): MeshBuilder { return shipLod(oceanTugSpec(p)); }
-export function shipHarbourTug(p?: ParamValues): MeshBuilder { return worldShip(harbourTugSpec(p)); }
-export function shipHarbourTugLod(p?: ParamValues): MeshBuilder { return shipLod(harbourTugSpec(p)); }
 export function shipTowboat(): MeshBuilder { return worldShip(towboatSpec()); }
 export function shipTowboatLod(): MeshBuilder { return shipLod(towboatSpec()); }
 export function shipSternTrawler(p?: ParamValues): MeshBuilder { return worldShip(sternTrawlerSpec(p)); }
@@ -1065,8 +804,8 @@ export function shipCraneVesselLod(): MeshBuilder {
 }
 export function shipDrillship(): MeshBuilder { return worldShip(drillshipSpec()); }
 export function shipDrillshipLod(): MeshBuilder { return shipLod(drillshipSpec()); }
-export function shipCableLayer(): MeshBuilder { return worldShip(cableLayerSpec()); }
-export function shipCableLayerLod(): MeshBuilder { return shipLod(cableLayerSpec()); }
+export { shipCableLayer, shipCableLayerLod };
+export { shipHarbourTug, shipHarbourTugLod };
 export function shipFireboat(): MeshBuilder { return worldShip(fireboatSpec()); }
 export function shipFireboatLod(): MeshBuilder { return shipLod(fireboatSpec()); }
 export function shipRnliShannon(): MeshBuilder { return worldShip(shannonSpec()); }

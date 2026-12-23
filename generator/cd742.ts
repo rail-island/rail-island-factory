@@ -145,7 +145,7 @@ export const CD742_NUMBER = CD742_VARIANTS.viamont742.number;
 function paletteOf(v: Cd742Variant): Record<string, MaterialSpec> {
   const own: Record<string, MaterialSpec> = {
     white: c("#f2f2ee"), ...v.palette, bogieFrame: v.palette.bogie!, bogie: c("#26272a", 0.8),
-    slot: c("#17181a", 0.9), wheel: c("#36383a", 0.7), steel: c("#63676b", 0.55), spring: c("#3f4144", 0.7), lampRed: c("#8e1d20", 0.4), blackSlat: c("#3c3c43", 0.6), deck: c("#3b3d3f", 0.85), hose: c("#1a1b1c", 0.8), cock: c("#c22a28"),
+    slot: c("#17181a", 0.9), wheel: c("#36383a", 0.7), steel: c("#63676b", 0.55), spring: c("#3f4144", 0.7), lampRed: { ...c("#8e1d20", 0.4), lamp: { role: "tail" } }, blackSlat: c("#3c3c43", 0.6), deck: c("#3b3d3f", 0.85), hose: c("#1a1b1c", 0.8), cock: c("#c22a28"),
     buffer: c("#242528", 0.7), bufferWear: c("#4a4540", 0.8), lampRim: c("#1c1d1f", 0.6), lampPlate: c("#1e1e22", 0.7), lampDark: c("#2a2e33", 0.4),
     plateWhite: c("#e6e4de"), ploughBlack: c("#232428", 0.7), ploughWhite: c("#e8e4dc", 0.7), horn: c("#2a2b2d", 0.6), beacon: c("#2b62c0", 0.4),
   };
