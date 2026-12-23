@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/upper-deck/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.8,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/upper-deck/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.1,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/upper-deck/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R04",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/right-side/lower-deck/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.8,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R08",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/lower-deck/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.1,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/lower-deck/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/lower-deck/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/lower-deck/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R12",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/lower-deck/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "R13",
@@ -221,8 +221,8 @@
    "nodes": [
     "body/right-side/end-sections/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show these windows 0.14 m higher."
   },
   {
    "id": "R14",
@@ -238,8 +238,8 @@
    "nodes": [
     "body/right-side/end-sections/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show these windows 0.14 m higher."
   },
   {
    "id": "R15",
@@ -255,8 +255,8 @@
    "nodes": [
     "body/right-side/end-sections/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show these windows 0.14 m higher."
   },
   {
    "id": "R16",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/right-side/emblem"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.4,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show the emblem 0.13 m higher."
   },
   {
    "id": "L01",
@@ -442,8 +442,8 @@
    "nodes": [
     "body/left-side/upper-deck/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.8,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L02",
@@ -459,8 +459,8 @@
    "nodes": [
     "body/left-side/upper-deck/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.1,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L03",
@@ -476,8 +476,8 @@
    "nodes": [
     "body/left-side/upper-deck/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L04",
@@ -544,8 +544,8 @@
    "nodes": [
     "body/left-side/lower-deck/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.8,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L08",
@@ -561,8 +561,8 @@
    "nodes": [
     "body/left-side/lower-deck/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.1,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L09",
@@ -578,8 +578,8 @@
    "nodes": [
     "body/left-side/lower-deck/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L10",
@@ -595,8 +595,8 @@
    "nodes": [
     "body/left-side/lower-deck/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L11",
@@ -612,8 +612,8 @@
    "nodes": [
     "body/left-side/lower-deck/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L12",
@@ -629,8 +629,8 @@
    "nodes": [
     "body/left-side/lower-deck/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs space the six windows 1.66 m apart, not 1.6 m, and set the lower deck's 0.13 m higher."
   },
   {
    "id": "L13",
@@ -646,8 +646,8 @@
    "nodes": [
     "body/left-side/end-sections/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show these windows 0.14 m higher."
   },
   {
    "id": "L14",
@@ -663,8 +663,8 @@
    "nodes": [
     "body/left-side/end-sections/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show these windows 0.14 m higher."
   },
   {
    "id": "L15",
@@ -680,8 +680,8 @@
    "nodes": [
     "body/left-side/end-sections/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show these windows 0.14 m higher."
   },
   {
    "id": "L16",
@@ -850,8 +850,8 @@
    "nodes": [
     "body/left-side/emblem"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.4,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The photographs show the emblem 0.13 m higher."
   },
   {
    "id": "B01",
@@ -867,7 +867,7 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 2.0,
+   "tolerancePixels": 2,
    "uncertainty": "The black gangway field; the model's shared UIC gangway frame runs 0.1 m higher and lower."
   },
   {
@@ -884,8 +884,8 @@
    "nodes": [
     "rear-end/end-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door outline read from the seam and edge columns of the native BMP; +/- one pixel."
+   "tolerancePixels": 5,
+   "uncertainty": "Door outline read from the seam and edge columns of the native BMP; +/- one pixel. The end door is drawn at a real door's height within the taller gangway (the painted one is 1.3 m high)."
   },
   {
    "id": "B03",
@@ -901,8 +901,8 @@
    "nodes": [
     "rear-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.6,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The windows follow the taller end door."
   },
   {
    "id": "B04",
@@ -918,8 +918,8 @@
    "nodes": [
     "rear-end/end-door/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.6,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The windows follow the taller end door."
   },
   {
    "id": "B05",
@@ -1003,7 +1003,7 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 2.0,
+   "tolerancePixels": 2,
    "uncertainty": "The black gangway field; the model's shared UIC gangway frame runs 0.1 m higher and lower."
   },
   {
@@ -1020,8 +1020,8 @@
    "nodes": [
     "front-end/end-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door outline read from the seam and edge columns of the native BMP; +/- one pixel."
+   "tolerancePixels": 5,
+   "uncertainty": "Door outline read from the seam and edge columns of the native BMP; +/- one pixel. The end door is drawn at a real door's height within the taller gangway (the painted one is 1.3 m high)."
   },
   {
    "id": "F03",
@@ -1037,8 +1037,8 @@
    "nodes": [
     "front-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.6,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The windows follow the taller end door."
   },
   {
    "id": "F04",
@@ -1054,8 +1054,8 @@
    "nodes": [
     "front-end/end-door/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.6,
+   "uncertainty": "Connected component of the frame pixels on the native BMP; +/- one pixel. The windows follow the taller end door."
   },
   {
    "id": "F05",

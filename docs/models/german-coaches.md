@@ -1,7 +1,7 @@
 # German coaches
 
 **Covers** - the German passenger coaches transferred from vlakosimdb: the DB n-Wagen (six vlakosimdb coaches, built as the `unit` x `livery` coach cars of `veh-db-628`), the DB Regio double-deck coach (`veh-db-dosto`) and the DR double-deck coach in the Berlin livery (`veh-dr-sbahn-berlin`); their sources, builders, choices, the native comparison and tests.
-**Code** - `generator/germanCoaches.ts`, `generator/dbNWagen.ts`, `generator/db628.ts` (the n-Wagen's design), `generator/dbDoubleDeck.ts`, `generator/dbDostoFace.ts`, `generator/dbDostoParts.ts`, `generator/drDoubleDeck.ts`, `generator/germanCoachParts.ts`, `generator/csdCoachParts.ts`, `test/germanCoaches.test.ts`, `test/face-db-dosto.test.ts`, `assets/db-n-wagen/`, `assets/db-dosto/`, `assets/dr-sbahn-berlin/`
+**Code** - `generator/germanCoaches.ts`, `generator/dbNWagen.ts`, `generator/db628.ts` (the n-Wagen's design), `generator/dbDoubleDeck.ts`, `generator/dbDostoFace.ts`, `generator/dbDostoParts.ts`, `generator/drDoubleDeck.ts`, `generator/drDoubleDeckFace.ts`, `generator/germanCoachParts.ts`, `generator/csdCoachParts.ts`, `test/germanCoaches.test.ts`, `test/face-db-dosto.test.ts`, `assets/db-n-wagen/`, `assets/db-dosto/`, `assets/dr-sbahn-berlin/`
 **See also** - [foreign-units.md](foreign-units.md) (the DB 628 design the n-Wagen belong to), [csd-coaches.md](csd-coaches.md) (the shared `Coach` builder, coordinates, the comparison method), [bmo-double-deck.md](bmo-double-deck.md) (the CSD member of the Goerlitz double-deck family), [parameters.md](parameters.md), [vehicles.md](vehicles.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -44,9 +44,11 @@ Karola Meyer.
   761/762 at +X: a two-pane windscreen under a full-width destination display, square
   lamp units and boxed buffers, a deep plough.
 - **DR double-deck coach**: the Reichsbahn's Goerlitz double-deck single coach in the
-  1987 Berlin livery (cream and dark red under a grey upper body in the native
-  BMPs): the dropped lower deck, ochre canopies over the doors, the DR emblem's
-  wings; `drivingTrailer` the DBmq with its flat two-window cab at -X. vlakosimdb
+  1987 Berlin livery (cream and dark red, a cream roof), drawn from photographs: the
+  dropped lower deck, cream canopies over the doors, the DR emblem's dark red wings, the
+  raised roof hatches; `drivingTrailer` the DBmq with its upright cab at -X: two rounded
+  windscreens, a dark red gable round a centre lamp, an orange beam between large head
+  lamps, plate buffers. vlakosimdb
   names them "DR S-Bahn Berlin"; they are loco-hauled coaches in the S-Bahn's colours,
   not S-Bahn units (the design id keeps vlakosimdb's name).
 
@@ -100,12 +102,12 @@ windows, doors, lamps, buffers, couplings and bogies are its primitives.
 - Buffers keep the standard 1.75 m spacing; lamps are round lenses (the DB double-deck cab's in square units); the Karlsruher
   Kopf's lamps stay on its flat tip although the photographic end texture paints them
   on the rounded corners (those landmarks carry a 4.5-pixel tolerance).
-- The DR coach keeps the BMPs' grey upper body and roof; the 1997 photograph shows
-  them cream.
+- The DR coach takes only its places along the body from the BMPs; heights, paint, roof
+  and both ends are the photographs' (`assets/dr-sbahn-berlin/SOURCES.md`).
 - Running numbers: the n-Wagen's three are read from Commons file titles; the DB
   762's and 751's on a photograph and a file title, the 756's and the DR coaches' are
   illustrative (all check digits valid).
-- Not modelled: small inscriptions, the DR DBmq's grille over its cab windows, brake
+- Not modelled: small inscriptions, brake
   rigging; underframe boxes are generic.
 
 ## Measured comparison
@@ -126,10 +128,11 @@ percentage points of the canvas (`COMPARISON-*.md` in each folder):
 | db_bnvr | 64 | 0.315 | 0.321 |
 | db_abnvr | 64 | 0.303 | 0.223 |
 | db_bdnrf | 59 | 0.487 | 0.497 |
-| dr_sds_b | 66 | 0.290 | 0.290 |
-| dr_sds_s | 69 | 0.239 | 0.239 |
+| dr_sds_b | 66 | 0.290 | 1.280 |
+| dr_sds_s | 68 | 0.242 | 1.385 |
 
-The ABn improved when its painted numerals were drawn at their full 0.7 m height; the
+The DR coaches moved away from the drawing on purpose: the photographs contradict its
+heights and ends. The ABn improved when its painted numerals were drawn at their full 0.7 m height; the
 n-Wagen end doors' windows moved 1 cm down off the door's top edge (flicker), the
 Bdnrf's windscreen frames 5 mm up off the nose's corner. The largest residuals are
 the buffer heads and the end canvases' 1-pixel lamps (one end pixel is 3.3 pp).
