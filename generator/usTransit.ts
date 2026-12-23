@@ -70,6 +70,8 @@ export interface CarDef {
   /** Trucks at d, their spec; the coupler kind and height. */
   trucks: readonly number[];
   truck: BogieSpec;
+  /** A bogie of the car's own at xc, drawn in place of the kit's from `truck` (its wheelsets in scopes named "wheelset"). */
+  drawTruck?: (m: MeshBuilder, xc: number) => void;
   /** The coupler: AAR knuckle, a unit's centre coupler, or buffers and a screw coupling on a buffer beam (European stock). */
   coupler: "knuckle" | "centre" | "buffers";
   couplerY: number;
@@ -304,7 +306,7 @@ export function drawCar(m: MeshBuilder, c: CarDef, X: (d: number) => number, o: 
         });
     });
   m.scope("running gear", () => {
-    c.trucks.forEach((d, i) => { if (o.trucks?.[i] !== false) m.scope(`truck ${i + 1}`, () => m.bogie(() => bogieGeometry(m, X(d), c.truck))); });
+    c.trucks.forEach((d, i) => { if (o.trucks?.[i] !== false) m.scope(`truck ${i + 1}`, () => m.bogie(() => (c.drawTruck ? c.drawTruck(m, X(d)) : bogieGeometry(m, X(d), c.truck)))); });
   });
   c.extras?.(m, b, X);
   return b;
