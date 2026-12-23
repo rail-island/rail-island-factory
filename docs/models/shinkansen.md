@@ -235,7 +235,7 @@ combinations hashed before and after):
   front, height], a crown-only nose of the body's full plan): the 500's roof reaching full height behind its
   first door; `endCrownStep` - the body's slice spacing along that crown table (default 0.25 m; the ICE 4's
   1.0 m: its end car's roof rising 11 to 12 m behind the join would otherwise cost 2,000 triangles of slices);
-  `drawBogie` - a bogie of the series' own in place of the kit's, `wholeSkirt` - the skirt uncut over the bogies (the Vande Bharat);
+  `drawBogie` - a bogie of the series' own in place of the kit's, `drawJacobsBogie` - the same for the Jacobs bogies under the joints (the TGV M, the Talent 4024), `wholeSkirt` - the skirt uncut over the bogies (the Vande Bharat);
   `bolster` - the height the body rests on the bogies' springs at (default `B`), for a skirt reaching below the
   bogie frames (the Iryo S-109, the CRH380A);
   `tiltSection` - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
@@ -276,7 +276,7 @@ combinations hashed before and after):
   cars' own wheelbase and wheel radius (a Talgo's power cars on two-axle bogies ahead of coaches on single
   axles; two names for one idea, the S-102's and S-130's and the S-106's); `jacobsEndTrailerLayout` - with
   `jacobsTrailers`, the end trailers' own layout beside a power car, mirrored at the rear (the S-100's
-  vestibule); `loneJointAxleInset`, `jointShroudProfile`, `bufferHeadShape`, `bufferGap` and
+  vestibule); `loneJointAxleInset`, `drawLoneAxle` (a lone Jacobs car's axle drawn by the series: the SBB FLIRT, the Regiolis), `jointShroudProfile`, `bufferHeadShape`, `bufferGap` and
   `windowFrameMat` - a lone Talgo car's axle inside its end, the rubber shroud closing a whole joint, flat
   rectangular buffer plates and their distance ahead of the tip, bright window frames (the Talgo III);
   `pantographKneeForward` - a single arm's knee toward the car's +X end (the 440's inward-facing pair) and

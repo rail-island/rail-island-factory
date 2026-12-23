@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts`, `esS130.ts`, `esTalgoIii.ts`, `esS120.ts`, `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts`, `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts`, `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s130.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -14,7 +14,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 | `proc-vehicle-renfe-s103` | AVE S-103 | series, the ICE 3's cab face (`esS103.ts`) | `unit`, `cars` 2 - 8 | 200.32 m for eight; 425 t, 8,800 kW, 350 km/h |
 | `proc-vehicle-renfe-s102` | AVE S-102 Pato | series, own duck-bill face, Talgo coaches (`esS102.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 20.0 m, coaches 13.14 m; 72 / 15 t, 330 km/h |
 | `proc-vehicle-renfe-s106` | Talgo Avril S-106 | series, own cab face, Talgo cars (`esS106.ts`) | `unit`, `cars` 3 - 8, `livery` (`avlo`, `ave`) | power cars 19.37 m, cars 13.21 m; 68 / 16 t, 330 km/h |
-| `proc-vehicle-renfe-s130` | Alvia S-130 | series, own cab face, Talgo coaches (`esS130.ts`) | `unit`, `cars` 3 - 8 | power cars 20.0 m; 72 / 18 t, 250 km/h |
+| `proc-vehicle-renfe-s130` | Alvia S-130 | series, own nose, Talgo coaches (`esS130.ts`) | `unit`, `cars` 3 - 8 | power cars 20.0 m; 72 / 18 t, 250 km/h |
 | `proc-vehicle-talgo-iii` | Talgo III | series, unpowered, tail face, single axles at the joints (`esTalgoIii.ts`) | `unit`, `cars` 3 - 8 | 11.1 m boxes on an 11.6 m pitch; 160 km/h |
 | `proc-vehicle-renfe-s120` | Renfe S-120 | series, own cab face (`esS120.ts`) | `unit`, `cars` 2 - 4, `livery` (`alvia`, `mediaDistancia`) | 27.35 / 26.13 m (106.96 m for four); 1,000 kW a car, 250 km/h |
 | `proc-vehicle-renfe-civia` | Renfe Civia | series, cab face, Jacobs (`esCivia.ts`) | `unit`, `cars` 2 - 5 | end 22.4 m, middle 17.75 m (98.05 m for five); 440 kW a car, 120 km/h |
@@ -95,15 +95,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   over the cab door, orange doors on the cars) and AVE (pearl white, aubergine line, the big AVE
   and V). 3.02 m wide for the UIC gauge (3.2 m real); the 14.94 m end trailers are drawn like
   the others.
-- **S-130 Alvia** (`esS130.ts`). The Talgo 250 "Patito": a cab face on its own depth solid
-  (`s130Depth`) - the coupler-cover bill 0.55 - 1.45 m high under a short bonnet with a louvred
-  grille, wedge headlights round its corners, the grey canopy with a near-upright windscreen
-  2.8 - 3.62 m under a three-lamp strip, cab side windows sweeping 3.6 m back. Power cars 20.0 m,
-  4.0 m high, on two-axle bogies at 8.4 and 17.4 m (`endCarBogie`), two single arms mid-roof;
-  coaches 3.36 m high (`trailerSection`) on single axles shared at the joints, one door at the
-  front and five windows. White, grey canopy and power-car roof, two purple stripes dipping
-  toward the nose. The crew door has the coaches' door heights; the end coaches' ramped roof is
-  not drawn.
+- **S-130 Alvia** (`esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`; paint and formation `esS130.ts`). The Talgo 250
+  "Patito", measured with cameras fitted to six photographs: one skin with a ridge from the coupler hatch (half round
+  below, flush under the lamps) up the dark seam to the roof's edge, the paint cut into its triangles; the solid grey hood
+  round windscreen, lamp pane and teardrop side windows. Power cars 4.0 m high, bogies 5.72 and 16.42 m behind the tip,
+  a crew door that does not open, the two sides' roof panels different. Coaches 3.36 m high on single axles at the
+  joints: a plug door and five windows; the one beside a power car three windows, no door, an axle of its own 3.4 m in
+  and a raised roof end (`middleCarAt`); a lone coach stands on two axles (`s130Series`). `test/face-renfe-s130.test.ts`.
 - **Talgo III** (`esTalgoIii.ts`). The riveted aluminium set of 1964 - 2010: 11.1 m boxes on an
   11.6 m pitch, 3.4 m high on a 0.4 m skirt, one wheel pair per joint shared (Jacobs on single
   axles) and the tail car's own pair; a lone car stands on its own axles 0.85 m inside its ends

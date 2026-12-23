@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/mgbHge442.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/mgbHge442.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -15,7 +15,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | `proc-vehicle-sbb-icn` | SBB ICN | series | `unit` (seven cars) | tilting; 200 km/h |
 | `proc-vehicle-sbb-giruno` | SBB Giruno | series | `unit`, `cars` 2 - 8 | 250 km/h |
 | `proc-vehicle-sbb-fv-dosto` | SBB FV-Dosto | series, double-deck | `unit`, `cars` 2 - 8 | 200 km/h |
-| `proc-vehicle-sbb-flirt` | SBB FLIRT | series, Stadler FLIRT, cab face, Jacobs bogies | `unit`, `cars` 2 - 4 | RABe 523 021; 21.03 m end cars, 16.1 m middle cars; 160 km/h |
+| `proc-vehicle-sbb-flirt` | SBB FLIRT | series, own cab, sides and Jacobs bogies (`sbbFlirt.ts`) | `unit`, `cars` 2 - 4 | RABe 523 021; 21.03 m end cars, 16.1 m middle cars; 160 km/h |
 | `proc-vehicle-sbb-kiss` | SBB KISS | series, Stadler KISS | `unit`, `cars` 2 - 6 | double-deck; 160 km/h |
 | `proc-vehicle-rhb-allegra` | RhB Allegra | series, metre gauge | `unit` (three cars) | 2.65 m wide; 120 km/h |
 | `proc-vehicle-sbb-re460` | SBB Re 460 | box locomotive, its own profile (below) | - | Bo-Bo, 18.5 m, 6,100 kW, 230 km/h; 460 014-4 |
@@ -128,21 +128,14 @@ on the Commons photograph of FO 105 and a side view of the LGB model
   fairings beside the diamond pantograph over cab I. The distant model keeps the bonnet's
   step in its profile (the face's `lod`) and gives up the cab's glass; like every distant
   model it draws no pantograph ([lod.md](lod.md)).
-- **FLIRT.** A RABe 523 (assets/sbb-flirt/SOURCES.md) on its own spec, not the shared
-  `flirt()` base (the NS Flirt has its own too, `nlFlirt.ts`): a cab face (`FLIRT_FACE`) with the upright bumper, the
-  red lamp panel and pods, the windscreen raked about 43 degrees under a black dome, the
-  red rising either side of it to the roof stripe every car carries; the rounded cab side
-  window an `endSweeps` pane, the cab door's droplight and outline behind it. Its own
-  paint (`FLIRT_SBB`, key `sbbRegio`): white over a grey foot, red doors, the windows'
-  upper parts joined in a black band (1.5 - 2.72 m), white over it ahead of the
-  passenger room. The face is round in plan (corner radii 0.75 - 0.95 m) with a rounded
-  bumper; the red frames the windscreen as a band 0.2 - 0.35 m wide over the lamp panel.
-  Each car's doors and windows are laid out from the Yverdon photograph (two double
-  doors a car, tall windows from 1.05 m, the raised window behind the cab). The cars ride
-  on Jacobs bogies under the joints (kit `jacobs`), the motor bogie 5.3 m behind the
-  front; one pantograph on the second car over its leading bogie (`onePantograph`,
-  `pantographAt`). An end or middle car shown alone stands on one axle of its own at
-  each inner end, under its body (the joint bogie's half; the full train has the whole bogie). Not drawn: the side emblem, the grilles' slats; the distant model carries the black band over the cab too.
+- **FLIRT.** A RABe 523 in its own modules: `sbbFlirt.ts` (series, paint, distant model), `sbbFlirtNose.ts` (the cab:
+  upright front, raked windscreen, domed black crown with the display between its brows, the red band sweeping to the
+  roof, the pointed quarter-arch side window, almond lamps, buffer recesses, coupler, plough), `sbbFlirtCar.ts` (window
+  bands, door panels, the four roof panels in the red stripe, roof equipment, skirts, bogies). Measured with cameras
+  fitted to eight photographs (assets/sbb-flirt/SOURCES.md). The leading car is second class, the rear one has the first
+  class's yellow line (`rearEnd`). The motor bogie stands 4.5 m behind the front, 750 mm wheels on the Jacobs bogies
+  (`drawJacobsBogie`); a lone car keeps half of each (`drawLoneAxle`). Guessed: the roof seen from above, the middle cars'
+  vents. Tests: `test/face-sbb-flirt.test.ts`, `test/loneJacobsCars.test.ts`.
 - **KISS (RABe 511).** Its own layout (`layout` with per-row `rows`) from the photographs, the
   RABe 512 profile corrected for perspective: on every car the double deck lies between the two
   doors (end car 9.0 - 10.6 and 18.95 - 20.55 m behind the tip), five lower windows between them

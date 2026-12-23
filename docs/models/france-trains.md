@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts`, `frMi09.ts`, `frRegio2n.ts`, `frRegiolis.ts`, `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts`, `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-tgv-m.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts`, `frMi09.ts`, `frRegio2n.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts`, `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -91,14 +91,13 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   rims, the dark grey chin round the open coupler recess. `ter` (Hauts-de-France 003XL) and
   `transilien` (IDFM). The sides are mirror-symmetric (the real ones turn about); the TER art is
   simplified.
-- **Regiolis** (`frRegiolis.ts`). The Coradia Polyvalent: end car 20.1 m, intermediates 15.8 m on
-  Jacobs bogies, the end car's motor bogie under its 4.3 m cab section. The cab face: a white chin
-  box round the open coupler recess, headlights in black teardrop housings, the black-framed
-  windscreen leaning about 43 degrees under a black eyebrow into the black helmet. Every car: raised
-  windows over the bogies at its ends, one 1.3 m door a side; the pantograph on car 2. `ter` (Pays
-  de la Loire, B 84549: silver, magenta doors, cyan round the windscreen) and `grandEst` (Fluo, B
-  83559: white over a navy band, lime blocks beside blue doors). The six-car splitting cars are
-  drawn as ordinary intermediates (103.5 vs 109.98 m).
+- **Regiolis** (`frRegiolis.ts`, the cab `frRegiolisNose.ts`, sides, roof and bogies
+  `frRegiolisCar.ts`; `test/face-sncf-regiolis.test.ts`). The Coradia Polyvalent, measured on five
+  photographs by fitted cameras: a rounded dome over the raked windscreen, the dark maker's panel, lamp
+  clusters low at the corners, a tapering coupler opening. `ter` is B 84549 (cyan flank, sloped
+  glazed bands, one door a side), `grandEst` the suburban B 83559 (blue narrowing to the lamps, two
+  doors a side in the end cars). The pantograph is on car 2, whose roof differs from the other
+  intermediates'. The six-car splitting cars are ordinary intermediates (103.5 vs 109.98 m).
 - **X 3800 Picasso** (`frX3800.ts`). Matched to X 3817 and X 3853 (both sides), X 3998, X 4039, X 4042
   and a drawing of X 3896. The low wide body: crown 3.05 m, 3.04 m wide, the red sides down to
   0.5 m over the wheels' upper halves, bogies 14.2 m apart. The early cars' side: cab window,
