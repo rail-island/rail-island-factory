@@ -1,7 +1,7 @@
 # Metro 81-71 source references
 
 **Covers** - provenance, coordinate mapping, dimensions and reconstruction choices of `veh-metro-81-71`.
-**Code** - `generator/metro.ts` (`metro8171`, `METRO_MAP`), `generator/tramKit.ts`, `native/m_mmz_81-71l/landmarks.json`.
+**Code** - `generator/metro.ts` (`metro8171`, `METRO_MAP`), `generator/metro8171Face.ts`, `generator/metro8171Car.ts`, `generator/metro8171Under.ts`, `generator/tramKit.ts`, `native/m_mmz_81-71l/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [photos](PHOTOS.md), [trams and metro](../../docs/models/trams.md).
 
 ## Original evidence
@@ -25,14 +25,17 @@ c is the couplers' midpoint (10.0 m for the head car, 9.9 m for the middle car).
 
 ## Reconstruction
 
-- Body: the `alongx` section (sides to 3.1 m, the roof rounding to a 3.7 m crown), the plan's rounded corners, the elevation (the head car's cab apron reaching down to 0.7 m, the floor line at 1.0 m elsewhere).
-- Paint and sides, refined from the photographs: raised ribs over the lower side and in the piers between the windows, a sill moulding under the windows and a gutter under the roof's rounding (`photo-81-71-side.jpg`, `photo-81-71-head-car-front.jpg`); four sliding doors a side whose two leaves slide apart into pockets in the wall, two lights each; the head car's cab door and dark front mask above a light apron, a wide windscreen with the destination sign and the driver's window, four lamps on the mask's foot, a grey anticlimber; intercar ends with a gangway door and two windows; six roof ventilators.
-- Liveries (`livery`): `prague` (default) a silver body, a grey roof, red doors with a yellow band (rows 39..40); `budapest` blue all over with dark grey mouldings and window frames, no door band (`photo-budapest-metro-3-kobanya-kispest-58.jpg`, an Ev3 of the M3: the same Mytishchi body family, its paint applied to the 81-71's body).
-- Underframe: the equipment boxes from the XML between the bogies; third-rail current collector shoes on both bogies, each side (`photo-81-71-third-rail-shoe.jpg`). No pantograph.
+- Two sub-types, not mixed: `prague` is the 81-717.1 / 714.1, `budapest` the 81-717.2 / 714.2. Every photograph's camera was solved from known points of the car, and the model drawn at the same camera beside it.
+- Body: straight sides of 2.7 m between two curved ends, the roof rounding to a 3.65 m crown from a gutter at 3.17 m; the cab front upright with rounded corners, sloping back over the mask into the roof.
+- Drawing: the places of the four doors, the saloon windows and the end window are the BMP's, to the pixel. The cab door is the photographs': on the left side only (343), a drop window on the right (2504), 0.35 m further forward than drawn.
+- Prague front: black mask with beaded fields, three panes, sign, two lamps a side in a recess, white M in a triangle, red number on the skirt, mirrors. Budapest front: brown mask, one lamp a side, cast winged M, grab wires, flat mirrors, cast numerals on the sides.
+- Paint: `prague` a silver body, grey roof, red doors with a yellow band; `budapest` blue all over, dark mouldings and window frames. The Budapest colours are taken from two photographs that differ (a faded one, 343, and the depot's).
+- Underframe and bogies: the deep box behind the front bogie, resistor bank, sheet-metal boxes and air tanks as photograph 343 shows them, its far side taken as the same; third-rail shoes on both bogies, each side (`photo-81-71-third-rail-shoe.jpg`). No pantograph.
+- The middle car carries the head car's boxes in the same order, as photograph 3080 shows. Guessed: the roof's exact scoops and what stands between the two rows of underfloor boxes.
 
 ## Fleet numbers
 
-`3072` (head car) and `3172` (middle car), painted on the sides: illustrative Prague numbers in the fleet's four-digit format; no number is legible on the photographs.
+Prague head car 2504, Budapest head car 343 and middle car 3080, each photographed. No photograph found shows a legible number of a Prague middle car, so it carries none.
 
 ## Measurement record
 
@@ -42,4 +45,8 @@ c is the couplers' midpoint (10.0 m for the head car, 9.9 m for the middle car).
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-budapest-metro-3-kobanya-kispest-58.jpg` | Budapest, metró 3, Kőbánya-Kispest, 58.jpg | https://commons.wikimedia.org/wiki/File:Budapest,_metr%C3%B3_3,_K%C5%91b%C3%A1nya-Kispest,_58.jpg | Christo | CC BY-SA 4.0 | Budapest livery: the Ev3's blue paint |
+| `photo-81-717-budapest-metro.jpg` | 81-717, Budapest metro.JPG | https://commons.wikimedia.org/wiki/File:81-717,_Budapest_metro.JPG | Christo | CC BY-SA 4.0 | Budapest fronts: brown mask, single lamps, winged M, mirrors, boxes, paint |
+| `photo-metro-81-71-wagon-2504-at-open-days-of-depo-hostivar-in-depo.jpg` | Metro 81-71 (wagon 2504) at Open days of Depo Hostivař in Depo Hostivař in Strašnice, Prague.jpg | https://commons.wikimedia.org/wiki/File:Metro_81-71_(wagon_2504)_at_Open_days_of_Depo_Hostiva%C5%99_in_Depo_Hostiva%C5%99_in_Stra%C5%A1nice,_Prague.jpg | Jiří Sedláček | CC BY-SA 3.0 | Prague front and right side: mask, paired lamps, M emblem, number 2504, mirrors; camera solved |
+| `photo-souprava-81-71-depo-kacerov-odstavena.jpg` | Souprava 81-71, depo Kačerov, odstavená.jpg | https://commons.wikimedia.org/wiki/File:Souprava_81-71,_depo_Ka%C4%8Derov,_odstaven%C3%A1.jpg | Honza Groh (Jagro) | CC BY-SA 3.0 | Prague inner end: windows, door, ribs, dome, coupler; camera solved |
+| `photo-81-717-2-343-mytishchi.jpg` | 81-717-2-343-Mytishchi.jpg | https://commons.wikimedia.org/wiki/File:81-717-2-343-Mytishchi.jpg | Белов А.В. | CC BY-SA 4.0 | Budapest head car 343 from the left: cab door, doors, windows, ribs, skirt steps, bogies, underframe; camera solved |
+| `photo-81-714-2-3080-mytishchi.jpg` | 81-714-2-3080-Mytishchi.jpg | https://commons.wikimedia.org/wiki/File:81-714-2-3080-Mytishchi.jpg | Белов А.В. | CC BY-SA 4.0 | Budapest middle car 3080: side and number |

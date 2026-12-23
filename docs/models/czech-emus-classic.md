@@ -1,7 +1,7 @@
 # Older Czech electric units
 
 **Covers** - the parametric `veh-cd-451` (CD 451 "zabotlam": motor car, trailer, the full train of 2 to 4 cars; two liveries), `veh-cd-460` (CD 460: motor car, trailer, the full train of 2 to 5 cars; five liveries) and `veh-cd-470` (CD 470 double-deck prototype: motor car, trailer, the full train of 2 to 5 cars) from vlakosimdb, and CD's current blue on the 451 and 460 from photographs: what each parameter value builds, the shared kit, the scales from the XML to the published dimensions, the measured comparison and the tests.
-**Code** - `generator/emu451.ts`, `generator/emu460.ts`, `generator/emu470.ts`, `generator/emuClassicKit.ts`, `generator/emuClassicTrain.ts` (the 451's and 460's full train), `generator/letters.ts` (the 460's wordmark), `generator/emuParts.ts`, `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmusClassic.test.ts`, `test/cd470Train.test.ts`, `assets/cd-451/`, `assets/cd-460/`, `assets/cd-470/`
+**Code** - `generator/emu451.ts`, `generator/cd451Face.ts`, `generator/cd451Body.ts`, `generator/cd451Under.ts`, `generator/emu460.ts`, `generator/emu470.ts`, `generator/emuClassicKit.ts`, `generator/emuClassicTrain.ts` (the 451's and 460's full train), `generator/letters.ts` (the 460's wordmark), `generator/emuParts.ts`, `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmusClassic.test.ts`, `test/cd470Train.test.ts`, `assets/cd-451/`, `assets/cd-460/`, `assets/cd-470/`
 **See also** - [czech-emus.md](czech-emus.md) (the CD 471 and 680, the shared EMU parts), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), [CD 451 sources](../../assets/cd-451/SOURCES.md), [CD 460 sources](../../assets/cd-460/SOURCES.md), [CD 470 sources](../../assets/cd-470/SOURCES.md)
 
 ## The designs
@@ -43,7 +43,7 @@ list every file and choice.
 
 | design, car | length over couplings | triangles |
 |---|---|---|
-| CD 451 motor car, trailer | 24.11 m, 23.53 m | about 7,000 to 7,550 and 4,700 to 5,250 |
+| CD 451 motor car, trailer | 24.11 m, 23.53 m | about 15,700 and 7,550 |
 | CD 460 motor car, trailer | 24.5 m each | about 15,900 and 11,000 with the interior |
 | CD 470 motor car, trailer | 26.4 m each | about 15,700 and 10,000 |
 
@@ -56,18 +56,11 @@ list every file and choice.
 
 ## CD 451
 
-The nose is a volume of its own (source x 0.5 to 2.4): the plan rounds it from the
-tip to the full width, the elevation rakes the face from the tip at 1.2 m back to
-3.3 m and rounds it into the roof, with a station at every band edge so each band's
-ring stays on the face. Its bands are the front's: the windscreen is a glass band
-that wraps round to the cab side windows. The lamp pods are the XML's `light`
-sections swept out of the nose's lower corners. The body behind is blue, light grey
-and blue, with a grey panel narrowing the upper blue band over the passenger part,
-the machine room's louvres and door behind the cab, red double doors, the luggage
-door at the inner end. On the roof the ventilator housing over the saloon and the
-raised diamond pantograph over the inner bogie; a Scharfenberg coupler at the cab.
-Lengths are scaled to the published 95.29 m of the four-car set (`K_X = 0.9645`);
-heights and widths are the XML's.
+Drawn from photographs, not from the XML: `cd451Face.ts` (two screens and two corner windows with
+painted pillars under the brow, the tear-drop pods with two lamps and a red strip, the lamp scoop,
+the coupler and hoses), `cd451Body.ts` (each side's own doors, windows, louvres and roof grilles) and
+`cd451Under.ts` (U-plate bogies, the resistor canopy). Their headers hold the measurements. The cab door
+is on the motor car's right side only. `test/face-cd-451.test.ts` checks these features.
 
 ## CD 460
 
@@ -87,12 +80,9 @@ class:
 
 | design | value | unit | look | reference |
 |---|---|---|---|---|
-| `veh-cd-451` | `cdBlue` (CD 451 blue) | 451 056-6, trailer 051 056 | the nose white under a navy band, the windscreen band between navy, the navy CD emblem and the number on the nose, white lamp pods; behind the cab white to a navy line at 2.2 m and light blue to the eave over the machine room; from the first door to the inner end (the native grey panel's span) a light blue window band over a navy line under the windows, white above; the trailer's window band the same, stepping up over its end compartments; navy doors | `assets/cd-451/photo-451-056-cd-blue-masarykovo-2014.jpg` |
+| `veh-cd-451` | `cdBlue` (CD 451 blue) | 451 056-6, trailer 051 056 | the nose white under a navy band, the windscreen band between navy, the navy CD emblem and the number on the nose, white lamp pods; behind the cab white to a navy line at 2.2 m and light blue to the eave over the machine room; along the saloons of both cars, level to their ends, a light blue window band over a navy line, white above; navy doors and the wall over them | `assets/cd-451/photo-451-056-cd-blue-masarykovo-2014.jpg` |
 | `veh-cd-460` | `cdBlue` (CD 460 blue) | 460 016-9, trailer 063 016 | white to the navy line at 1.70 - 1.86 m, light blue to the white eave line at 3.0 m, the dark grey roof; the same bands on the cab, a navy brow, the white grille box with the emblem, the number in white under the windscreen, a navy plough with a yellow edge; navy passenger and end doors; the emblem and "České dráhy" in navy on the white near the inner end of both cars | `assets/cd-460/photo-460-016-cd-blue-ostrava-2022.jpg` |
 
-Deviations: the 451's cab door (the photo shows one behind the nose, the
-vlakosimdb layout has none) is not drawn, so the navy over the cab ends with the
-nose; its luggage door is navy (not seen on the photo).
 Both trailers are painted as the photographed
 motor cars' trailers appear behind them. Every older livery's GLB is unchanged:
 the blue is data on the same builders (`Paint451`, the 460's `Paint`).
@@ -156,8 +146,8 @@ car, 23 for the 460, 22 for the 470), orthographically from the GLB's vertices, 
 physical canvas and with the documented length scale undone (`classic()` in
 `emuComparison.ts`). `pnpm exec tsx generator/emuReport.ts cd_451 cd_460 cd_470`
 writes `COMPARISON.md` in each folder and review views to `export/review/<key>/`. At
-the current revision: the 451 motor car 0.98 pp physical, 0.70 pp with the scale
-undone; the 460 1.67 pp (it follows its photographs, which place some doors, bands and lamps elsewhere); the 470 0.72 and 0.06 pp. The remaining
+the current revision: the 451 motor car 2.23 pp physical, 2.05 pp with the scale
+undone; the 460 1.67 pp (both follow their photographs, which place some doors, bands and lamps elsewhere); the 470 0.72 and 0.06 pp. The remaining
 outliers are documented in the landmark files: the 451's Scharfenberg head (kept at
 its real size where the BMP paints the whole draw gear dark), the 460's windscreen
 panes (held on the flat face, not wrapped onto the chamfer).
