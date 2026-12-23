@@ -26,8 +26,8 @@ is never renamed; `test/trees.test.ts` pins the list.
 The trees were first ported from the game (`render/TreeGeometry.ts`); their
 per-species triangle counts at that time are kept as budgets
 (`test/fixtures/tree-baseline.json`). Every species has since been redrawn on the
-tree kit (below) inside those budgets; the oak's full detail has an explicit
-2,000-triangle allowance.
+tree kit (below) inside those budgets; the full detail of the oak, birch, aspen, hazel,
+orchard tree and Scots pine has an explicit 2,000-triangle allowance.
 
 A tree is **base-anchored at y = 0** and has exactly **two materials**, `trunk` and
 `foliage`: the game merges a species into one geometry with two groups and draws a
@@ -42,7 +42,7 @@ picks which of the species' five shapes each tree is ([woods.md](woods.md)).
 | Level | Built by | Exported as | Triangles |
 |---|---|---|---|
 | `max` | `buildMax` | `buildMax(THREE, params)` | 524-9,684 (at most 10,000) |
-| `high` | the design's `build` | `build(THREE, params)` | 232-2,454 |
+| `high` | the design's `build` | `build(THREE, params)` | 232-2,952 |
 | `low` | `buildLod` | `build(THREE, params, true)` | 52-268 |
 | `coarse` | `buildCoarse` | `buildCoarse(THREE, params)` | 10-20 |
 
@@ -86,7 +86,7 @@ arrays, so a tree's JS model needs no three.js geometry classes. `treeMesh` (in
   mass encloses, and optionally willow **strands**, palm **fronds**, conifer needle
   **sprays** and bark-coloured **knobs** (the palm's crown and coconuts).
 - **A style** (`BroadleafStyle`): material colours, a leaf and a bark palette,
-  optional bark marks, roots, tufts per clump and leaves per tuft at high and Max,
+  optional bark dashes and an older, darker foot (`barkDashes`, `barkFoot`), fruit, roots, tufts per clump and leaves per tuft at high and Max,
   leaf length, width and rise (narrow needles for conifers), the low mass shape
   (rounded or cone) and the coarse shape (dome, pyramid or bare wood).
 
@@ -94,10 +94,12 @@ From those every level is built the same way:
 
 - **High**: a dark closed core (icosahedron) per clump under tufts of folded
   pointed leaves (two faces each); leaf placement uses a stream per clump, so it
-  never moves the branches.
+  never moves the branches. At least twelve tufts a clump keep the dark core from showing
+  as a bare polyhedron (a test holds the redrawn species to it). Bark dashes are two-triangle
+  lenses wrapped round the stem's edges, a hair off the bark.
 - **Max**: rounder wood (more sides, every station), two seeded bulges per clump
   each with its own core, dense tufts of faceted leaves (a raised midrib, four
-  faces); birch and aspen get a finer-divided stem with dark bark marks.
+  faces); more bark dashes on birch and aspen.
 - **Low**: the stem (three stations), the limbs that serve a mass, each run into its
   mass's centre, and one closed mass per group: a 20- or 24-face rounded solid, or
   for a conifer one 12-face cone per tier of sprays, from the tier's lowest needles
@@ -105,7 +107,8 @@ From those every level is built the same way:
   conifers) or a stool rising into the mound (bush) holds the masses instead.
 - **Coarse**: a 16-face dome over the low foliage's box (a six-face pyramid for the
   conifers, bare spikes for the dead tree) and a tetrahedral trunk whose base lies
-  flat on the ground.
+  flat on the ground. A tint of the trunk's foot is weakened at low and coarse, whose
+  trunks have no station near the ground to end it at.
 
 Per-corner colours (`MeshCore.triShaded`: the GLB's `COLOR_0`, the JS model's
 `color` attribute) multiply the material colour: foliage is lit by height, by the
@@ -120,16 +123,16 @@ backfaces; cores and masses are closed.
 | Species | Shape | Max | High | Low | Coarse |
 |---|---|---:|---:|---:|---:|
 | oak | flared trunk forking into three limbs and two side boughs, a dome of 13 clumps | 9,374 | 1,886 | 204 | 20 |
-| birch | leaning white trunk through an oval crown of 8 clumps on rising branches | 9,020 | 752 | 64 | 20 |
-| aspen | tall pale trunk, narrow column of 11 small clumps on short shoots | 9,536 | 936 | 140 | 20 |
+| birch | white trunk with black dashes and a dark foot, an airy oval crown of 9 clumps, leafy twig tips hanging from the lower ones | 9,044 | 1,532 | 64 | 20 |
+| aspen | long grey-green trunk with a few dark knots under a pointed spindle of 11 small clumps, widest low in the crown | 9,388 | 1,576 | 140 | 20 |
 | willow | stout trunk, 4 arching limbs, dome of 9 clumps, 24 hanging leaf curtains | 9,370 | 1,402 | 268 | 20 |
 | bush | mound of 7 clumps on short stems from a low stool | 9,684 | 1,022 | 64 | 20 |
-| hazel | 4 crooked stems from a stool, each ending in a clump and carrying one more | 9,586 | 776 | 144 | 20 |
-| orchard | short trunk forking into 4 spreading limbs under 9 round clumps | 9,338 | 848 | 124-148 | 20 |
+| hazel | a sheaf of ten slender stems from the ground: 4 main ones to the high clumps, 3 thinner to the low ones, 3 young shoots | 9,682 | 1,366 | 144 | 20 |
+| orchard | short trunk forking into 4 spreading limbs under 9 round clumps; ripe apples, spring blossom or leaves only | 9,410 | 1,712 | 124-148 | 20 |
 | pine | irregular open crown on a bare trunk: 6 whorls of rising branches with bluish needle tufts at the tips | 8,838 | 2,324 | 68 | 10 |
-| spruce | 10 staggered tiers of rising wooden boughs carrying overlapping pointed, drooping foliage fingers; exposed trunk and a narrow leader | 8,004 | 2,528 | 80 | 10 |
-| larch | airy: 8 whorls of thin arching branches hung with soft needle plates (summer green, autumn gold) | 8,296 | 1,634 | 68 | 10 |
-| scotspine | tall bare crooked orange trunk, four boughs with flat pads: an umbrella crown | 9,140 | 992 | 168 | 20 |
+| spruce | 10 staggered tiers of three rising wooden boughs each, carrying overlapping pointed, drooping foliage fingers; exposed trunk, a small leader with a skirt | 9,302 | 2,952 | 80 | 10 |
+| larch | airy cone: 27 thin boughs up a golden angle, dipping and lifting at the tip, each a soft drooping feather with two side feathers (summer green, autumn gold) | 7,544 | 1,596 | 68 | 10 |
+| scotspine | tall crooked trunk, grey-brown at the foot and orange above, dead stubs, four boughs with rounded needle clumps: an open domed crown | 9,038 | 1,808 | 168 | 20 |
 | palm | curving ringed trunk, crown knob and coconuts, 13 arching fronds of leaflet pairs | 5,108 | 774 | 137 | 20 |
 | deadtree | leaning broken-topped trunk, roots, four bare limbs forking into twigs | 524 | 232 | 52 | 16 |
 
@@ -138,7 +141,8 @@ Notes per family:
 - **Leafy species** (`leafyTrees.ts`): each clump hangs on its own limb or twig;
   low merges a limb's clumps into one mass. The willow's curtains are chains of
   leaves at high and Max and three-segment ribbons at low (so its low level stays
-  double-sided).
+  double-sided); the birch's hanging twig tips are the same chains, short, and are left out
+  at low.
 - **Conifers** (`conifers.ts`): pine, spruce and larch carry **needle sprays**
   instead of leaf clumps -- closed volumes lofted along a bough (`Spray`), shaped by
   the style's spray settings: a thin plate whose sides droop (`droop`, a fan rather
@@ -148,24 +152,25 @@ Notes per family:
   and darkens what hangs below the point where the bough leaves its branch, so each
   tier has a light top and a dark underside, with a warm or cool cast per spray.
   They follow the branch structure: the spruce is built branch-first from the
-  [reference](../../assets/trees/spruce-reference.png), with three boughs per lower
-  tier and two per upper tier, staggered in height and rotated between tiers.
+  [reference](../../assets/trees/spruce-reference.png), with three boughs per tier,
+  staggered in height and rotated between tiers.
   Its warm, tapered trunk and rising branches are visible at both high and Max.
   Each bough carries a thick central pad and four swept, pointed side fingers on
   its outer portion; Max adds four overlapping fingers. These droop away
   from the branch into dark undersides, with brighter yellow-green tops, leaving
-  gaps between the tiers. The top finishes in a tapered leader rather than an
-  isolated needle tuft. Low retains five merged crown tiers; all levels preserve
+  gaps between the tiers. The top finishes in a small tapered leader with a skirt of three
+  drooping fingers rather than an isolated spike. Low retains five merged crown tiers; all levels preserve
   the high model's extents. Spruce regression tests check supporting wood up the
   crown, grounded foliage clearance, crown taper and substantial foliage depth
   across all five seeds, in addition to the family's topology and budget checks.
   The pine's thick visible branches rise and end in flattened tufts,
-  with two tufted side twigs (five at Max); the larch's thin arching branches carry
-  three hanging needle plates (ten, overlapping, at Max). Primary branches come from
+  with two tufted side twigs (five at Max); the larch's thin boughs climb the
+  stem one by one (no whorls), each carrying a needle feather along it and two side
+  feathers (seven at Max), their sides draped by the style's `droop`. Primary branches come from
   the structural stream and Max's extra shoots from their own, so Max never moves a
   branch; Max also draws each spray with more sides and stations. The two larch
-  seasons share the shape and differ only in palette; the Scots pine keeps flat
-  needle pads (clumps) on four boughs.
+  seasons share the shape and differ only in palette; the Scots pine keeps
+  needle clumps, a little flattened, on four boughs.
 - **Palm** (`palm.ts`): fronds are midribs of long leaflets swept toward the tip so
   they overlap (11 pairs at high, 44 at Max); low draws each as a drooping ribbon.
 - **Dead tree** (`deadTree.ts`): no leaves -- its limbs and twigs are the foliage
@@ -181,7 +186,9 @@ accepted aliases of seeds 1 and 2); leafy species 11, 29, 97, 211, 563; conifers
 13, 37, 101, 223, 577; palm 17, 41, 109, 239, 593; dead tree 19, 43, 113, 241, 599.
 `treeOptions(species, values)` resolves a design's values; `treeParts(species,
 detail, options)` also takes numeric `seed`, `height`, `width`, `spread` and
-`density` overrides. The larch also has `season`; the oak has four more controls:
+`density` overrides. The larch also has `season` (`summer`, `autumn`) and the orchard tree `crown` (`fruit`, the
+default: red apples, four a clump at high and six at Max; `blossom`; `leaves`), which changes
+colour and fruit, never the shape. The oak has four more controls:
 
 | Oak parameter | Values (default first) |
 |---|---|
@@ -227,7 +234,8 @@ For new or reworked trees, follow the [tree authoring skill](../../.agents/skill
 five deterministic seeds labelled `1` through `5`, the same seed at every level, and
 for new trees at most 2,000 full-detail, 300 low-detail and 20 coarse triangles, with
 Max at most 10,000. Existing species keep their fixture budgets: high and coarse not
-above the fixture (the oak's high 2,000), low at most 5% over it within 300 (the
+above the fixture (high 2,000 for the oak and for the birch, aspen, hazel, orchard tree and
+Scots pine, whose clumps the old allowance left half bare), low at most 5% over it within 300 (the
 oak's 218).
 
 `test/trees.test.ts`: the species list; the fixture budgets; light and shade baked at
@@ -240,10 +248,11 @@ level, Max included, with the designs' own triangle counts and a seed's own shap
 `test/treeSpecies.test.ts` checks every seed of every kit species but the oak at all
 four levels (budgets, two materials, grounding, matching bounds, determinism,
 normals, no coplanar flicker), five distinct shapes, leaves rooted in their cores
-(willow curtains hanging under a clump), every low limb ending in a mass and every
-low mass held, and the standalone JS including `buildMax`. `test/oak.test.ts` checks
+(willow curtains and birch twig tips hanging under a clump), every low limb ending in a mass and every
+low mass held, and the standalone JS including `buildMax`; also the leaf cover of the
+redrawn crowns, the bark dashes and the orchard tree's crowns. `test/oak.test.ts` checks
 every oak seed at its defaults and the fixed sample of its 80 combinations the same way, each control taking effect and the old seed
 aliases. The catalog sweep builds every tree in JS as in the generator.
 
-References: `assets/trees/SOURCES.md` (written descriptions and OpenTTD's sprites)
+References: `assets/trees/SOURCES.md` (written descriptions, photographs and OpenTTD's sprites)
 and `assets/oak/SOURCES.md` (the user brief and the stylised oak image).

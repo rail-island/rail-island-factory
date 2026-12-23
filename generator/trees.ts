@@ -13,7 +13,7 @@
 // `node:` imports.
 
 import { oakParts, oakOptions, OAK_COLORS, OAK_PARAMS } from "./oak.ts";
-import { isLeafy, leafyOptions, leafyParts, LEAFY_COLORS, LEAFY_PARAMS } from "./leafyTrees.ts";
+import { isLeafy, leafyOptions, leafyParts, LEAFY_COLORS, LEAFY_PARAMS, ORCHARD_PARAMS, orchardOptions } from "./leafyTrees.ts";
 import { coniferOptions, coniferParts, CONIFER_COLORS, isConifer } from "./conifers.ts";
 import { palmOptions, palmParts, PALM_COLORS, PALM_PARAMS } from "./palm.ts";
 import { deadtreeOptions, deadtreeParts, DEADTREE_COLORS, DEADTREE_PARAMS } from "./deadTree.ts";
@@ -68,6 +68,7 @@ export function treeOptions(species: Species, p?: ParamValues): BroadleafOptions
   if (species === "oak") return oakOptions(p);
   if (species === "palm") return palmOptions(p);
   if (species === "deadtree") return deadtreeOptions(p);
+  if (species === "orchard") return orchardOptions(p);
   if (isLeafy(species)) return leafyOptions(p);
   return coniferOptions(p, species === "larch" || species === "autumnlarch" ? LARCH_PARAMS : undefined);
 }
@@ -151,10 +152,10 @@ export const treeHazel = (p?: ParamValues) => treeMesh(LEAFY_COLORS.hazel, leafy
 export const treeHazelMax = (p?: ParamValues) => treeMesh(LEAFY_COLORS.hazel, leafyParts("hazel", "max", leafyOptions(p)));
 export const treeHazelLow = (p?: ParamValues) => treeMesh(LEAFY_COLORS.hazel, leafyParts("hazel", "low", leafyOptions(p)));
 export const treeHazelCoarse = (p?: ParamValues) => treeMesh(LEAFY_COLORS.hazel, leafyParts("hazel", "coarse", leafyOptions(p)));
-export const treeOrchard = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "high", leafyOptions(p)));
-export const treeOrchardMax = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "max", leafyOptions(p)));
-export const treeOrchardLow = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "low", leafyOptions(p)));
-export const treeOrchardCoarse = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "coarse", leafyOptions(p)));
+export const treeOrchard = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "high", orchardOptions(p)));
+export const treeOrchardMax = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "max", orchardOptions(p)));
+export const treeOrchardLow = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "low", orchardOptions(p)));
+export const treeOrchardCoarse = (p?: ParamValues) => treeMesh(LEAFY_COLORS.orchard, leafyParts("orchard", "coarse", orchardOptions(p)));
 export const treePalm = (p?: ParamValues) => treeMesh(PALM_COLORS, palmParts("high", palmOptions(p)));
 export const treePalmMax = (p?: ParamValues) => treeMesh(PALM_COLORS, palmParts("max", palmOptions(p)));
 export const treePalmLow = (p?: ParamValues) => treeMesh(PALM_COLORS, palmParts("low", palmOptions(p)));
@@ -182,7 +183,7 @@ const MODELS: ReadonlyArray<{ species: Species; builders: Builders; params: Para
   { species: "scotspine", builders: [treeScotspine, treeScotspineLow, treeScotspineCoarse, treeScotspineMax], params: SEEDED },
   { species: "larch", builders: [treeLarch, treeLarchLow, treeLarchCoarse, treeLarchMax], params: LARCH_PARAMS },
   { species: "hazel", builders: [treeHazel, treeHazelLow, treeHazelCoarse, treeHazelMax], params: LEAFY_PARAMS },
-  { species: "orchard", builders: [treeOrchard, treeOrchardLow, treeOrchardCoarse, treeOrchardMax], params: LEAFY_PARAMS },
+  { species: "orchard", builders: [treeOrchard, treeOrchardLow, treeOrchardCoarse, treeOrchardMax], params: ORCHARD_PARAMS },
 ];
 
 /** The catalog fields every tree shares. */

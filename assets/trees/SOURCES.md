@@ -15,3 +15,11 @@ table lists what the shapes draw on.
 `spruce-comparison.png` is a headless render of this repository, not an external
 reference. Left to right: the `trees2` high model, the rebuilt high model, and
 the rebuilt Max model, all in the same three-quarter view.
+
+## Photographs
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-betula-pendula-finland.jpg` | Betula pendula Finland.jpg | https://commons.wikimedia.org/wiki/File:Betula_pendula_Finland.jpg | Percita at Flickr | CC BY-SA 2.0 | `proc-tree-birch`: white bark with wide dark patches, hanging twig tips |
+| `photo-apfelbaum-winterrambour-hochstamm.jpg` | Apfelbaum Winterrambour Hochstamm.jpg | https://commons.wikimedia.org/wiki/File:Apfelbaum_Winterrambour_Hochstamm.jpg | Maseltov | CC BY-SA 2.0 de | `proc-tree-orchard`: broad low crown to near the ground, red apples all over it |
+| `photo-larch-in-guarda-crop.jpg` | Larch in Guarda (crop).jpg | https://commons.wikimedia.org/wiki/File:Larch_in_Guarda_(crop).jpg | Original: Christoph Strässler; this edit: MPF | CC BY-SA 2.0 | `proc-tree-larch`: long boughs dipping and lifting at the tip, a crown one sees through |
