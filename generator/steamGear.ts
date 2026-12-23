@@ -77,6 +77,13 @@ export interface SteamWheel {
    * has four facets per spoke. Off (plain spokes) by default.
    */
   box?: boolean;
+  /**
+   * With `box`: a cast disc pierced by `spokes` oval openings instead of the waisted
+   * spokes (the SNCF 141 R's Boxpok wheels): the openings' ends as shares of the
+   * tread's radius, their width as a share of the pitch at mid height. A dark
+   * ground ("coal") lies behind the openings, and the tyre has two facets per opening. None by default.
+   */
+  ovals?: { r0: number; r1: number; width: number };
 }
 
 /** One engine: a cylinder per side driving a group of coupled wheels. */
@@ -249,7 +256,7 @@ const polar = (r: number, a: number): P2 => [r * Math.cos(a), r * Math.sin(a)];
  * A tyre's facets: twice the spokes, so a turn by one spoke pitch maps the
  * whole wheel onto itself (see turnsPerCycle); 24 or 18 for a disc wheel.
  */
-export const tyreSides = (w: SteamWheel): number => (w.spokes > 0 ? (w.box ? 4 : 2) * w.spokes : w.d >= 1.2 ? 24 : 18);
+export const tyreSides = (w: SteamWheel): number => (w.spokes > 0 ? (w.box && !w.ovals ? 4 : 2) * w.spokes : w.d >= 1.2 ? 24 : 18);
 /** The axle height of a wheel standing on a flat facet. */
 export const axleHeight = (w: SteamWheel): number => (w.d / 2) * Math.cos(Math.PI / tyreSides(w));
 
@@ -858,7 +865,40 @@ export class RunningGear {
       m.facets(cap, face, [0, 0, s]);
     });
     const zo = s * Z.spoke1;
-    if (w.spokes > 0 && w.box) {
+    if (w.spokes > 0 && w.box && w.ovals) {
+      const o = w.ovals;
+      m.scope("pierced disc", () => {
+        const half = Math.PI / w.spokes;
+        const rim = [hubR - 0.02, (R * (o.r0 + o.r1)) / 2, ri + 0.015];
+        const [rm, h, b] = [rim[1]!, (R * (o.r1 - o.r0)) / 2, rim[1]! * Math.sin(half) * o.width];
+        // a sector's eight corners and middles, and the opening's eight points toward them
+        const way: P2[] = [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1]];
+        const face: Vec3[] = [];
+        for (let k = 0; k < w.spokes; k++) {
+          const a = ((k + 0.5) / w.spokes) * Math.PI * 2;
+          const [c, d] = [Math.cos(a), Math.sin(a)];
+          const outerAt = way.map(([u, v]): P2 => add([X, ay], polar(rim[u + 1]!, a + v * half)));
+          const hole = way.map(([u, v]): P2 => {
+            const l = Math.hypot(u, v);
+            const [r, q] = [rm + (h * u) / l, (b * v) / l];
+            return [X + r * c - q * d, ay + r * d + q * c];
+          });
+          for (let i = 0; i < 8; i++) {
+            const j = (i + 1) % 8;
+            const [p, q, u, v] = [outerAt[i]!, outerAt[j]!, hole[j]!, hole[i]!];
+            face.push([p[0], p[1], zo], [q[0], q[1], zo], [u[0], u[1], zo], [p[0], p[1], zo], [u[0], u[1], zo], [v[0], v[1], zo]);
+          }
+        }
+        m.facets(mat, face, [0, 0, s]);
+        // the dark behind the openings, and the wheel's flat back
+        for (const [z, dir, dark, r] of [[Z.spoke0, 1, "coal", ri + 0.01], [Z.tyre0, -1, mat, R]] as const) {
+          const back = ngon(n, r, -Math.PI / 2 + Math.PI / n, X, ay);
+          const pts: Vec3[] = [];
+          for (let k = 1; k + 1 < n; k++) for (const p of [back[0]!, back[k]!, back[k + 1]!]) pts.push([p[0], p[1], s * z]);
+          m.facets(dark, pts, [0, 0, s * dir]);
+        }
+      });
+    } else if (w.spokes > 0 && w.box) {
       m.scope("spokes", () => {
         // each spoke a pair of trapezoids meeting at mid radius: broad at the hub and
         // the rim, waisted between, so the openings are ovals across the middle
