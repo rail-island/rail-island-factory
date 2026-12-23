@@ -18,7 +18,7 @@ const ref = baseline as Record<string, { tris: number }>;
 const KIT = SPECIES.filter((s) => s !== "oak");
 
 // Redrawn with leaves over every clump: the 2,000 triangles of a new tree at full detail.
-const REDRAWN = ["birch", "aspen", "hazel", "orchard", "scotspine"];
+const REDRAWN = ["birch", "aspen", "hazel", "orchard", "scotspine", "willow"];
 
 describe.each(KIT)("the kit's %s", (species) => {
   // The shipped full and coarse allowances stay; low may grow 5%, within the family's 300.
@@ -132,7 +132,7 @@ describe.each(KIT)("the kit's %s", (species) => {
 });
 
 describe("the redrawn species' own marks", () => {
-  const leafy = ["birch", "aspen", "hazel", "orchard", "scotspine"] as const;
+  const leafy = ["birch", "aspen", "hazel", "orchard", "scotspine", "willow"] as const;
   // The bare dark cores these crowns once showed: at least twelve tufts of four leaves
   // cover every clump at full detail.
   it.each(leafy)("covers every clump of the %s with leaves", (species) => {
@@ -158,6 +158,27 @@ describe("the redrawn species' own marks", () => {
             }
           }
         }
+  });
+
+  // The five palms once differed only by a turn and a little jitter.
+  it("grows five palms of different habits, each with coconuts in sight", () => {
+    const palms = SEEDS.map((seed) => treeParts("palm", "high", treeOptions("palm", { seed })).trunk);
+    const tips = palms.map(([stem]) => {
+      const top = stem!.box()!.max[1];
+      const ring = Array.from({ length: stem!.count }, (_, i) => [stem!.x(i), stem!.y(i), stem!.z(i)]).filter((p) => p[1]! > top - 0.3);
+      return { height: top, lean: Math.hypot(...[0, 2].map((k) => ring.reduce((n, p) => n + p[k]!, 0) / ring.length)) };
+    });
+    const heights = tips.map((t) => t.height), leans = tips.map((t) => t.lean);
+    expect(Math.max(...heights) / Math.min(...heights)).toBeGreaterThan(1.5);
+    expect(Math.max(...leans)).toBeGreaterThan(2);
+    expect(Math.min(...leans)).toBeLessThan(0.6);
+    for (const trunk of palms) {
+      const nuts = trunk.slice(2);
+      expect(nuts.length).toBeGreaterThanOrEqual(3);
+      // golden, not bark: far more red than blue
+      for (const n of nuts) expect(n.box()!.max[1] - n.box()!.min[1]).toBeGreaterThan(0.4);
+      for (const n of nuts) expect(n.col![0]! / n.col![2]!).toBeGreaterThan(1.5);
+    }
   });
 
   it("dresses the orchard tree in apples, blossom or leaves without changing its shape", () => {

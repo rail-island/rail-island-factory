@@ -46,11 +46,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-tree-orchard": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trees should look better: rebuild it with a full leafy crown with a choice of ripe apples, spring blossom or leaves only." },
   ],
+  "proc-tree-palm": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The five palms look almost the same: give each seed a growth habit of its own, a layered crown and visible coconuts." },
+  ],
   "proc-tree-scotspine": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trees should look better: rebuild it with rounder needle clumps and a slimmer trunk, grey-brown at the foot and orange above." },
   ],
   "proc-tree-spruce": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trees should look better: rebuild it with a full crown up to the tip, a smaller leader with its own skirt." },
+  ],
+  "proc-tree-willow": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Bare facets show under the crown: rebuild it with leaves over every clump and slender leaves in its hanging curtains." },
   ],
   "proc-vehicle-adl-enviro400": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (smile-shaped windscreen foot, curved upper windscreen, branch guards, shield-shaped rear window)." },

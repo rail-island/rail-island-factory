@@ -244,8 +244,8 @@ const STYLES: Record<LeafySpecies, BroadleafStyle> = /* @__PURE__ */ (() => ({
     colors: LEAFY_COLORS.willow, top: 7.4,
     leaf: [[0.14, 0.3, 0.07], [0.42, 0.62, 0.2], [0.8, 0.9, 0.42]], bark: [[0.26, 0.19, 0.11], [0.6, 0.47, 0.3]],
     roots: { high: 5, max: 6, size: 0.9 },
-    tufts: { high: 7, highAiry: 7, max: 38, maxAiry: 38 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.62, max: 0.42 },
-    massSides: 6, strandLeaves: { high: 8, max: 14, lowSegments: 3 },
+    tufts: { high: 13, highAiry: 13, max: 38, maxAiry: 38 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.62, max: 0.42 },
+    massSides: 6, strandLeaves: { high: 10, max: 17, lowSegments: 3, width: 0.3 },
   },
   bush: {
     colors: LEAFY_COLORS.bush, top: 2.8,

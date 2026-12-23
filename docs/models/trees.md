@@ -27,7 +27,7 @@ The trees were first ported from the game (`render/TreeGeometry.ts`); their
 per-species triangle counts at that time are kept as budgets
 (`test/fixtures/tree-baseline.json`). Every species has since been redrawn on the
 tree kit (below) inside those budgets; the full detail of the oak, birch, aspen, hazel,
-orchard tree and Scots pine has an explicit 2,000-triangle allowance.
+orchard tree, Scots pine and willow has an explicit 2,000-triangle allowance.
 
 A tree is **base-anchored at y = 0** and has exactly **two materials**, `trunk` and
 `foliage`: the game merges a species into one geometry with two groups and draws a
@@ -125,7 +125,7 @@ backfaces; cores and masses are closed.
 | oak | flared trunk forking into three limbs and two side boughs, a dome of 13 clumps | 9,374 | 1,886 | 204 | 20 |
 | birch | white trunk with black dashes and a dark foot, an airy oval crown of 9 clumps, leafy twig tips hanging from the lower ones | 9,044 | 1,532 | 64 | 20 |
 | aspen | long grey-green trunk with a few dark knots under a pointed spindle of 11 small clumps, widest low in the crown | 9,388 | 1,576 | 140 | 20 |
-| willow | stout trunk, 4 arching limbs, dome of 9 clumps, 24 hanging leaf curtains | 9,370 | 1,402 | 268 | 20 |
+| willow | stout trunk, 4 arching limbs, dome of 9 clumps, 24 hanging curtains of slender leaves | 9,658 | 1,930 | 268 | 20 |
 | bush | mound of 7 clumps on short stems from a low stool | 9,684 | 1,022 | 64 | 20 |
 | hazel | a sheaf of ten slender stems from the ground: 4 main ones to the high clumps, 3 thinner to the low ones, 3 young shoots | 9,682 | 1,366 | 144 | 20 |
 | orchard | short trunk forking into 4 spreading limbs under 9 round clumps; ripe apples, spring blossom or leaves only | 9,410 | 1,712 | 124-148 | 20 |
@@ -133,7 +133,7 @@ backfaces; cores and masses are closed.
 | spruce | 10 staggered tiers of three rising wooden boughs each, carrying overlapping pointed, drooping foliage fingers; exposed trunk, a small leader with a skirt | 9,302 | 2,952 | 80 | 10 |
 | larch | airy cone: 27 thin boughs up a golden angle, dipping and lifting at the tip, each a soft drooping feather with two side feathers (summer green, autumn gold) | 7,544 | 1,596 | 68 | 10 |
 | scotspine | tall crooked trunk, grey-brown at the foot and orange above, dead stubs, four boughs with rounded needle clumps: an open domed crown | 9,038 | 1,808 | 168 | 20 |
-| palm | curving ringed trunk, crown knob and coconuts, 13 arching fronds of leaflet pairs | 5,108 | 774 | 137 | 20 |
+| palm | ringed trunk, crown knob and 3-4 golden coconuts, 13 fronds in three ranks (rising, arching, hanging); a growth habit per seed | 5,108-5,188 | 756-776 | 137 | 20 |
 | deadtree | leaning broken-topped trunk, roots, four bare limbs forking into twigs | 524 | 232 | 52 | 16 |
 
 Notes per family:
@@ -171,7 +171,10 @@ Notes per family:
   branch; Max also draws each spray with more sides and stations. The two larch
   seasons share the shape and differ only in palette; the Scots pine keeps
   needle clumps, a little flattened, on four boughs.
-- **Palm** (`palm.ts`): fronds are midribs of long leaflets swept toward the tip so
+- **Palm** (`palm.ts`): each seed is a habit (`HABITS`): 1 the classic curve, 2 tall and slim,
+  3 leaning far out, 4 short and stout under hanging fronds, 5 bent like an S. Trunk height
+  runs from 6.6 to 11 (the game scales each tree to its woods type's height, so it shows as
+  proportion). Coconuts are knobs with a `tint` of their own. Fronds are midribs of long leaflets swept toward the tip so
   they overlap (11 pairs at high, 44 at Max); low draws each as a drooping ribbon.
 - **Dead tree** (`deadTree.ts`): no leaves -- its limbs and twigs are the foliage
   group, in the bark colour, so the two-material layout holds.
@@ -234,8 +237,8 @@ For new or reworked trees, follow the [tree authoring skill](../../.agents/skill
 five deterministic seeds labelled `1` through `5`, the same seed at every level, and
 for new trees at most 2,000 full-detail, 300 low-detail and 20 coarse triangles, with
 Max at most 10,000. Existing species keep their fixture budgets: high and coarse not
-above the fixture (high 2,000 for the oak and for the birch, aspen, hazel, orchard tree and
-Scots pine, whose clumps the old allowance left half bare), low at most 5% over it within 300 (the
+above the fixture (high 2,000 for the oak and for the birch, aspen, hazel, orchard tree,
+Scots pine and willow, whose clumps the old allowance left half bare), low at most 5% over it within 300 (the
 oak's 218).
 
 `test/trees.test.ts`: the species list; the fixture budgets; light and shade baked at
@@ -250,7 +253,8 @@ four levels (budgets, two materials, grounding, matching bounds, determinism,
 normals, no coplanar flicker), five distinct shapes, leaves rooted in their cores
 (willow curtains and birch twig tips hanging under a clump), every low limb ending in a mass and every
 low mass held, and the standalone JS including `buildMax`; also the leaf cover of the
-redrawn crowns, the bark dashes and the orchard tree's crowns. `test/oak.test.ts` checks
+redrawn crowns, the bark dashes, the palm's five habits and the
+orchard tree's crowns. `test/oak.test.ts` checks
 every oak seed at its defaults and the fixed sample of its 80 combinations the same way, each control taking effect and the old seed
 aliases. The catalog sweep builds every tree in JS as in the generator.
 

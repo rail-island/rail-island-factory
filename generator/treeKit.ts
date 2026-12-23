@@ -94,7 +94,8 @@ export type Layout = {
   fronds?: Frond[];
   sprays?: Spray[];
   // Knobs in the bark's material (a palm's crown and coconuts), at high and Max only.
-  knobs?: { at: P3; r: number }[];
+  // A `tint` colours one apart from the bark (a coconut).
+  knobs?: { at: P3; r: number; tint?: P3 }[];
 };
 export type Palette = [dark: P3, mid: P3, light: P3];
 export interface BroadleafStyle {
@@ -116,7 +117,8 @@ export interface BroadleafStyle {
   // Sides of each low-detail mass (6: 24 faces, 5: 20 faces).
   massSides: number | ((group: number) => number);
   // `lowSegments` 0 leaves the curtains out of the low level (a birch's short twig tips).
-  strandLeaves?: { high: number; max: number; lowSegments: number };
+  // `width` is a leaf's width over its length (0.5).
+  strandLeaves?: { high: number; max: number; lowSegments: number; width?: number };
   // Fruit hanging in the lower half of every clump: small eight-faced solids in the foliage
   // material, coloured by their vertices.
   fruit?: { color: P3; high: number; max: number; r: number };
@@ -580,7 +582,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
       // Leaves alternate left and right of the strand, pointing down along it.
       const swing = (k % 2 ? 1 : -1) * (0.35 + 0.2 * Math.sin(i * 1.7 + k));
       const dir = unit(add(along, mul(side, swing)));
-      const leaf = leafBlade(length * (1 - 0.3 * t), length * 0.5, max)
+      const leaf = leafBlade(length * (1 - 0.3 * t), length * (style.strandLeaves!.width ?? 0.5), max)
         .rotateZ(0.6 * Math.sin(i + k * 1.3))
         .applyQuaternion(quatFromUnitVectors([0, 0, 1], dir)).translate(...at);
       shade(style, leaf, true, s.tone - 0.08 * t, top, facing, 0.5);
@@ -672,6 +674,14 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
   });
   const barked = high ? style : farBark(style);
   trunk.forEach((g) => shade(barked, g, false, 0, top));
+  if (high)
+    (plan.knobs ?? []).forEach((b, i) => {
+      if (!b.tint)
+        return;
+      const g = trunk[woodEnd + i]!, base = rgbOf(style.colors.trunk), tint = b.tint;
+      g.col = Array.from({ length: g.count }, (_, v) => tint.map((x, j) =>
+        linear(x * (0.72 + 0.28 * clamp(0.5 + (g.y(v) / o.height - b.at[1]) / b.r / 2))) / linear(base[j]!))).flat();
+    });
   if (dashes) {
     const base = rgbOf(style.colors.trunk);
     dashes.col = Array.from({ length: dashes.count }, () => [0.13, 0.12, 0.11].map((v, j) => linear(v) / linear(base[j]!))).flat();
