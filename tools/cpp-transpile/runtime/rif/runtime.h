@@ -42,7 +42,7 @@ namespace rif {
 // ---------------------------------------------------------------------------
 // The arena
 
-/** A bump allocator: blocks of 64 KiB and more, freed together. */
+/** A bump allocator: blocks of 64 KiB and more, freed together or rewound for the next build. */
 class Arena {
  public:
   Arena() = default;
@@ -68,6 +68,28 @@ class Arena {
     head_ = nullptr;
     cur_ = end_ = nullptr;
     bytes_ = 0;
+  }
+
+  /**
+   * Empties the arena for another build, keeping its memory as one block of the size this
+   * build took, so the next one neither asks the system for it nor faults its pages in again.
+   * More than `keep` bytes go back to the system.
+   */
+  void rewind(size_t keep) {
+    if (!head_) return;
+    if (bytes_ > keep) return release();
+    if (head_->next) {
+      const size_t size = bytes_;
+      release();
+      auto* b = static_cast<Block*>(std::malloc(size));
+      if (!b) return;  // the next build starts from nothing
+      b->next = nullptr;
+      b->size = size;
+      head_ = b;
+      bytes_ = size;
+      end_ = reinterpret_cast<char*>(b) + size;
+    }
+    cur_ = reinterpret_cast<char*>(head_ + 1);
   }
 
   /** Bytes taken from the system so far. */
@@ -133,16 +155,47 @@ class ArenaScope {
   Arena* prev_;
 };
 
-/** One build's arena, current on this thread while the scope lives. */
+/** The most memory a thread keeps for its next build (BuildScope); a larger build's goes back to the system. */
+inline constexpr size_t kKeepBuildBytes = 64u << 20;
+
+/**
+ * One build's arena, current on this thread while the scope lives: the thread's own, rewound
+ * for the next build when the scope ends, or a fresh one inside another build's scope.
+ */
 class BuildScope {
  public:
-  BuildScope() : scope_(arena_) {}
-  Arena& arena() { return arena_; }
+  BuildScope() : outer_(busy()), scope_(outer_ ? nested_ : pooled()) { busy() = true; }
+  ~BuildScope() {
+    if (outer_) return;
+    pooled().rewind(kKeepBuildBytes);
+    busy() = false;
+  }
+  BuildScope(const BuildScope&) = delete;
+  BuildScope& operator=(const BuildScope&) = delete;
+  Arena& arena() { return outer_ ? nested_ : pooled(); }
 
  private:
-  Arena arena_;
+  static Arena& pooled() {
+    static thread_local Arena a;
+    return a;
+  }
+  static bool& busy() {
+    static thread_local bool b = false;
+    return b;
+  }
+  bool outer_;
+  Arena nested_;
   ArenaScope scope_;
 };
+
+/**
+ * The arena of this thread's kept caches: number tables a build fills and the next one on the
+ * thread reads (Table::makeKept), as JavaScript keeps them. Freed with the thread.
+ */
+inline Arena& keptArena() {
+  static thread_local Arena a;
+  return a;
+}
 
 /** Whether module initialization (not a build) is running on this thread. */
 inline bool initializing() { return tlArena == &permanentArena(); }
@@ -481,6 +534,7 @@ struct Arr {
   double length() const { return double(n); }
   void setLength(double len) {
     uint32_t l = ix(len);
+    if (l < n && !initializing() && permanentArena().owns(this)) [[unlikely]] frozenWrite();
     if (l > n) {
       reserve(l);
       for (uint32_t i = n; i < l; i++) d[i] = undefinedOf<T>();
@@ -496,6 +550,13 @@ struct Arr {
   T* begin() { return d; }
   T* end() { return d + n; }
 };
+
+/** `a.length = n` */
+template <class T>
+inline double setLen(Arr<T>* a, double len) {
+  a->setLength(len);
+  return len;
+}
 
 template <class T>
 struct IsArr : std::false_type {};
@@ -881,6 +942,7 @@ struct Table {
   uint32_t cap = 0;
   uint32_t live = 0;
   bool perm = false;  // made by module initialization: frozen while a build runs
+  bool kept = false;  // a cache of plain numbers kept between this thread's builds: it grows in keptArena()
   int32_t* index = nullptr;  // open addressing over entry indices, when large
   uint32_t indexCap = 0;
 
@@ -889,6 +951,15 @@ struct Table {
     t->perm = initializing();
     return t;
   }
+  /** A cache kept from build to build on this thread; one module initialization makes is frozen like any other. */
+  static Table* makeKept() {
+    if (initializing()) return make();
+    ArenaScope scope(keptArena());
+    auto* t = rif::make<Table>();
+    t->kept = true;
+    return t;
+  }
+  void* room(size_t size, size_t align) { return kept ? keptArena().alloc(size, align) : allocRaw(size, align); }
 
   int32_t findSlot(const K& k) const {
     if (!index) {
@@ -906,7 +977,7 @@ struct Table {
   void rebuildIndex() {
     indexCap = 16;
     while (indexCap < n * 2 + 2) indexCap *= 2;
-    index = static_cast<int32_t*>(allocRaw(sizeof(int32_t) * indexCap, alignof(int32_t)));
+    index = static_cast<int32_t*>(room(sizeof(int32_t) * indexCap, alignof(int32_t)));
     for (uint32_t i = 0; i < indexCap; i++) index[i] = -1;
     uint32_t mask = indexCap - 1;
     for (uint32_t i = 0; i < n; i++) {
@@ -922,6 +993,9 @@ struct Table {
   bool has(const K& k) const { return findSlot(k) >= 0; }
   V& set(const K& k, const V& v) {
     if (perm && !initializing()) [[unlikely]] frozenWrite();
+    if constexpr (requires { v->kept; }) {
+      if (kept && v && !v->kept) [[unlikely]] throw std::logic_error("rif: a build's own table stored in a cache kept between builds");
+    }
     int32_t i = findSlot(k);
     if (i >= 0) {
       e[i].value = v;
@@ -929,7 +1003,7 @@ struct Table {
     }
     if (n == cap) {
       uint32_t c = cap ? cap * 2 : 8;
-      auto* ne = static_cast<Entry*>(allocRaw(sizeof(Entry) * c, alignof(Entry)));
+      auto* ne = static_cast<Entry*>(room(sizeof(Entry) * c, alignof(Entry)));
       if (n) std::memcpy(static_cast<void*>(ne), e, sizeof(Entry) * n);
       e = ne;
       cap = c;
@@ -964,6 +1038,12 @@ struct Table {
       if (e[i].live) f(e[i].key, e[i].value);
   }
 };
+
+/** A kept cache at the start of a build: this thread's from its last build, or a new one. */
+template <class K, class V>
+inline Table<K, V>* keptOr(Table<K, V>* t) {
+  return t && t->kept ? t : Table<K, V>::makeKept();
+}
 
 struct Unit {};
 

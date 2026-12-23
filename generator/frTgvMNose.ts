@@ -317,13 +317,22 @@ function skin(m: MeshBuilder, X: At): void {
 /** Places on the skin's flat facets: seen from the side at (d, y) or from above at (z, d), `proud` off them. */
 function placer(X: At): (view: "side" | "top", p: Pt, s: number, proud: number) => Vec3 {
   const tris = halfSkin().filter((q) => !q.under).map((q) => q.t);
+  // each triangle as a view sees it, with its box (a little over the edge tolerance below): 2,000 places are
+  // looked up among 1,000 triangles, and nearly every one is passed over by its box alone
+  const boxed = (view: View) => tris.map((t) => {
+    const A = seen(t[0], view), B = seen(t[1], view), C = seen(t[2], view), e = 1e-3;
+    return {
+      t, A, B, C, all: areaOf([A, B, C]),
+      a0: Math.min(A[0], B[0], C[0]) - e, a1: Math.max(A[0], B[0], C[0]) + e, b0: Math.min(A[1], B[1], C[1]) - e, b1: Math.max(A[1], B[1], C[1]) + e,
+    };
+  }).filter((q) => Math.abs(q.all) >= 1e-9);
+  const fromSide = boxed("side"), fromTop = boxed("top");
   return (view, p, s, proud) => {
     // from above the other half is the mirror of this one
     const flip = view === "top" && p[0] < 0, q: Pt = flip ? [-p[0], p[1]] : p, side = flip ? -s : s, height: 1 | 2 = view === "top" ? 1 : 2;
     let best: Vec3 = [view === "top" ? q[1] : q[0], 0, 0], n: Vec3 = [0, 1, 0], top = -9;
-    for (const [a, b, c] of tris) {
-      const A = seen(a, view), B = seen(b, view), C = seen(c, view), all = areaOf([A, B, C]);
-      if (Math.abs(all) < 1e-9) continue;
+    for (const { t: [a, b, c], A, B, C, all, a0, a1, b0, b1 } of view === "top" ? fromTop : fromSide) {
+      if (q[0] < a0 || q[0] > a1 || q[1] < b0 || q[1] > b1) continue;
       const k1 = areaOf([A, q, C]) / all, k2 = areaOf([A, B, q]) / all, k0 = 1 - k1 - k2;
       if (k0 < -1e-6 || k1 < -1e-6 || k2 < -1e-6) continue;
       const at: Vec3 = [a[0] * k0 + b[0] * k1 + c[0] * k2, a[1] * k0 + b[1] * k1 + c[1] * k2, a[2] * k0 + b[2] * k1 + c[2] * k2];
