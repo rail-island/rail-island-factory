@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
 **Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar, at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's layout and liveries), `generator/brClass800Nose.ts`, `generator/brClass800Car.ts`, `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F and its tender), `generator/eurostar373.ts` and `generator/eurostar373*.ts` (the Eurostar's series, nose, cars and bogies), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts`, `generator/brClass158Face.ts` and `generator/brClass158Gear.ts` (the Class 158's cars), `generator/brClass390.ts`, `generator/brClass390Nose.ts` and `generator/brClass390Car.ts` cars, face and gear), `generator/brClass390.ts` (the Class 390's series and paint, its nose, its cars), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/brClass37.ts`, `generator/brClass37Body.ts`, `generator/brClass37Nose.ts` and `generator/brClass37Under.ts` (the Class 37), `generator/brClass47.ts`, `generator/brClass47Body.ts` and `generator/brClass47Under.ts` (the Class 47), `generator/brClass55.ts`, `generator/brClass55Body.ts`, `generator/brClass55Nose.ts` and `generator/brClass55Under.ts` (the Class 55), `generator/brClass66.ts`, `generator/brClass66Body.ts` and `generator/brClass66Under.ts` (the Class 66), `generator/brClass86.ts`, `generator/brClass86Body.ts`, `generator/brClass86Roof.ts` and `generator/brClass86Under.ts` (the Class 86), `generator/loadingGauge.ts` (`uk`), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-br-class-390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-hst.test.ts`, `test/face-br-class-37.test.ts`, `test/face-br-class-47.test.ts`, `test/face-br-class-55.test.ts`, `test/face-br-class-66.test.ts`, `test/face-lms-black-five.test.ts`, `test/face-br-9f.test.ts`, `test/face-br-class-158.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's layout and liveries), `generator/brClass800Nose.ts`, `generator/brClass800Car.ts`, `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F and its tender), `generator/eurostar373.ts` and `generator/eurostar373*.ts` (the Eurostar's series, nose, cars and bogies), `generator/brClass142.ts`, `generator/brClass142Face.ts` and `generator/brClass142Gear.ts` (the Pacer's cars), `generator/brClass158.ts`, `generator/brClass158Face.ts` and `generator/brClass158Gear.ts` (the Class 158's cars), `generator/brClass390.ts`, `generator/brClass390Nose.ts` and `generator/brClass390Car.ts` cars, face and gear), `generator/brClass390.ts` (the Class 390's series and paint, its nose, its cars), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/brClass37.ts`, `generator/brClass37Body.ts`, `generator/brClass37Nose.ts` and `generator/brClass37Under.ts` (the Class 37), `generator/brClass47.ts`, `generator/brClass47Body.ts` and `generator/brClass47Under.ts` (the Class 47), `generator/brClass55.ts`, `generator/brClass55Body.ts`, `generator/brClass55Nose.ts` and `generator/brClass55Under.ts` (the Class 55), `generator/brClass66.ts`, `generator/brClass66Body.ts` and `generator/brClass66Under.ts` (the Class 66), `generator/brClass86.ts`, `generator/brClass86Body.ts`, `generator/brClass86Roof.ts` and `generator/brClass86Under.ts` (the Class 86), `generator/loadingGauge.ts` (`uk`), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-br-class-390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-hst.test.ts`, `test/face-br-class-37.test.ts`, `test/face-br-class-47.test.ts`, `test/face-br-class-55.test.ts`, `test/face-br-class-66.test.ts`, `test/face-lms-black-five.test.ts`, `test/face-br-9f.test.ts`, `test/face-br-class-158.test.ts`, `test/face-br-class-142.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -155,39 +155,13 @@ triangles, intermediate car 9,100; `test/face-br-class-800.test.ts`.
 
 ## The Class 142 Pacer
 
-The Pacer keeps the series kit's parameters and figures (the `C142` spec in `ukUnits.ts`), but
-its cars are drawn by `brClass142.ts` on the two-axle railcar kit the CD 810 uses (`dmuKit.ts`,
-`cabNose.ts`; docs/models/czech-dmus.md), after the photographs in `assets/br-class-142/`:
-
-- **Body.** The Leyland National bus body: straight sides tucked in at the foot, the shallow roof on
-  small shoulders, 14.65 m from the inner end wall to the cab face, 2.74 m wide (the real 2.80 m
-  narrowed so the window frames stay within the W6a gauge's 2.82 m). One cab-side window, the
-  double plug door behind it, seven saloon windows with their hoppers.
-- **Cab.** A flat face, upright to the windscreens' sill and leaning back over the blind into the
-  roof, its corners rounded: the yellow end wrapping round them, the black surround over the three
-  windscreens (the driver's, the centre one, the second man's) and the destination blind, the lamp clusters (head, marker, tail) low either side,
-  the horn grille, the number, the wipers; the buffer beam with buffers and a screw coupling, the
-  life guards and hoses.
-- **Running gear.** Two single axles 9.0 m apart (no bogies: the rig's two supports carry one
-  axle each), each axle box between horn guides with a coil spring up to the solebar, a damper
-  leaning in from the solebar and brake blocks on hangers either side of each wheel; the solebars,
-  cable conduits, the engine, gearbox, silencer, cooler, batteries, fuel and air tanks and brake
-  cylinders between the axles; the roof pod, its vents and the exhaust at the inner end.
-- **Unit.** `train` couples two cars, the rear one turned, as two sections hinged at the coupling
-  plane between them under a bellows; a lone car keeps its gangway and coupling bar.
-- **Liveries.** `provincial` (chocolate and cream, the default), `northern` (navy and silver),
-  `walesTeal` (Arriva Trains Wales: teal, the yellow line, the white panel from the door to the cab,
-  its foot sweeping down toward the cab, pale door leaves), `provincialBlue` (BR Provincial: light
-  blue at the windows, a white line, dark blue below), `metro` (West Yorkshire Metro: teal with lime
-  and leaf-green triangles along the saloon) and `walesWrap` (Transport for Wales: the teal with a
-  navy wrap under the saloon windows). A livery's panels, sweeps and triangles are convex polygons
-  laid on the flat of the sides (`Paint.shapes`). Every scheme has the full yellow cab end; the
-  three new ones have no OpenTTD preset yet.
-
-`test/brClass142.test.ts` checks the parameters, each livery's car (length over the buffers, the
-gauge, the budget, no coplanar faces), the three panes, the panel and each axle's spring, damper
-and brakes, the two axles, the coupled unit's sections and supports and
-the distant models' budgets.
+The series kit gives parameters and figures (`C142` in `ukUnits.ts`); `brClass142.ts` draws the cars on `dmuKit.ts`,
+`brClass142Face.ts` the cab end (visor, three framed panes, lamp housings, bumper, plough and coupler, no buffers),
+`brClass142Gear.ts` the two sprung axles, the underframe and the roof pod. Measured through cameras fitted to the photographs
+(`assets/br-class-142/SOURCES.md`). Each car has a door by the cab on both sides and one by the inner end on its right
+side; `provincial` and `provincialBlue` have the four folding leaves and round lamps as built, the Wales liveries the later
+diode clusters. Side paint is laid on the section's facets, clear of the doorways (`sidePaint`). Guessed: the left side's
+underframe and the exhaust's place. A car about 14,600 to 15,700 triangles; `test/brClass142.test.ts`, `test/face-br-class-142.test.ts`.
 
 ## The Class 390 Pendolino
 

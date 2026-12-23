@@ -38,14 +38,14 @@ describe("Class 142 Pacer", () => {
       expect(findCoplanarOverlaps(b.glb)).toEqual([]);
     });
 
-  it("draws three windscreen panes, the sweep of the white panel and each axle's spring and damper", () => {
+  it("draws three windscreen panes, the cream panel and each axle's spring and damper", () => {
     const tree = design.build({ livery: "walesTeal" }).sourceTree(design.id, design.title).root;
     const ids: string[] = [];
     const walk = (n: any) => { ids.push(n.id); for (const k of n.children ?? []) walk(k); };
     walk(tree);
     expect(ids.filter((id) => /^cab-end\/skin\/pane-\d$/.test(id))).toHaveLength(3);
-    expect(ids.some((id) => /^body\/right-side\/panel$/.test(id))).toBe(true);
-    for (const a of [1, 2]) for (const part of ["spring", "damper", "brakes"]) expect(ids.some((id) => id.startsWith(`running-gear/axle-${a}/suspension/${part}`)), `${a} ${part}`).toBe(true);
+    expect(ids.some((id) => /^body\/right-side\/paint\/cream-panel$/.test(id))).toBe(true);
+    for (const a of [1, 2]) for (const part of ["spring", "damper", "brakes"]) expect(ids.some((id) => id.startsWith(`running-gear/axle-${a}/suspension/right/${part}`)), `${a} ${part}`).toBe(true);
   });
 
   it("rides on two single axles 9.0 m apart, not on bogies", () => {
