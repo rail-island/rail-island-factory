@@ -1,7 +1,7 @@
 # NS SNG source references
 
 **Covers** - provenance of the NS SNG model (`proc-vehicle-ns-sng`): the photographs and the published figures.
-**Code** - `generator/nlSng.ts`, `generator/nlUnits.ts`
+**Code** - `generator/nlSng.ts`, `generator/nlSngFace.ts`, `generator/nlSngCar.ts`, `generator/nlUnits.ts`
 **See also** - [the reference](../../docs/models/netherlands-trains.md)
 
 ## Photographs

@@ -44,6 +44,8 @@ export interface SeriesCabFace {
   /** The grid's base columns per half (face, corner, run, side; default 8, 4, 1, 1) and a paint edge's straightness tolerance (m). */
   cols?: [number, number, number, number];
   tolerance?: number;
+  /** Where two paint edges cross within a sliver, only the rows holding the crossing take one paint (cabNose.ts; default the whole sliver). */
+  rowCrossings?: boolean;
   /** The face's bow: its edges this much behind its centre (by height, [y, bulge], for a vee that deepens or flattens). */
   bulge?: number | readonly Pt[];
   /** The distant model's end in place of the face's own profile, plan and rows: a face with a low bonnet ahead of it drawn apart (the series' fittings). */
@@ -306,7 +308,7 @@ function drawCachedSkin(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: numbe
 export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: number, half: Pt[], p: FacePaint): void {
   const n = new CabNose(m, {
     ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
-    base: p.face.length ? p.face[0]![2] : p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), capTop: p.roof, capBottom: p.skirt,
+    base: p.face.length ? p.face[0]![2] : p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), ...(f.rowCrossings ? { rowCrossings: true } : {}), capTop: p.roof, capBottom: p.skirt,
     ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.joinBack ? { joinBack: f.joinBack } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
   });
   if (NATIVE) m.scope("skin", () => new CabNose(m, { ...n.s, shared: { memo: new Map(), scanCols: new Map() } }).draw());

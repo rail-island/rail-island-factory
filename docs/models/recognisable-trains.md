@@ -486,6 +486,21 @@ InterCity 125, `generator/brHst.ts`; photographs of 43002 and of coaches M12043 
 - **Differs**: no trailer is photographed in these paints; its bogie positions and the
   coach's window rhythm are read from oblique views; no nameplates or small lettering.
 
+## br-class-800
+
+`generator/brClass800Nose.ts`, `generator/brClass800Car.ts`; photographs of 800 011, 022, 106, 108, 207 and others in
+[SOURCES.md](../../assets/br-class-800/SOURCES.md), measured with cameras fitted to them.
+
+- **Front**: one line rising from a tall blunt coupler cover (upright to 1.3 m, a dark joint round it) to the roof 3.4 m
+  back; the yellow panel through both; the screen 2.3 - 3.0 m up in a dark surround, one wiper, the lamp over it; slanted
+  four-cornered lamp units from the joint up to the screen's foot, two round lights in each; the grey valance below.
+- **Side**: the crew door between two long handrail recesses; GWR's small tapered window in a sheen of lighter green;
+  the Azuma's black window drawn out to a point in the red sweep, a white and a grey line arching under it, the red
+  cheek round the white flank's rounded front; the red window band between dark doors.
+- **Roof**: louvred silver covers level with the dome, the pantograph in fairings at the inner end; the Azuma's dark cap.
+- **Running gear**: cranked frames between the wheels, the white bracket, a level yaw damper, yellow steps.
+- **Differs**: the intermediate car's roof and the louvres' places are guessed; the lamps show no single diodes.
+
 ## ice-1
 
 `generator/ice1Face.ts` (nose), `generator/ice1Cars.ts` (cars), `generator/ice1.ts`; photographs in `assets/ice-1/`.
@@ -530,3 +545,9 @@ unnumbered set, 6068L, a viaduct side view, the Expo mock-up for the nose alone)
   pale bellows closing the whole section between the cars.
 - **Differs**: drawn 3.26 m wide (3.38 m real, the gauge); small lettering left out; doors with square corners; the
   skirts' foot and the roof gear's places known to about 0.1 m; the lamps' insides simplified.
+
+## Eurostar e300 (`eurostar-373`)
+
+`eurostar373Nose.ts`, held by `test/face-eurostar-373.test.ts`; measured and listed in
+[uk-trains.md](uk-trains.md#the-eurostar-e300). A short, tall nose: the bulging coupler hatch over a recess and a flaring
+plough, tall slanted lamps well above it with a punched grille between them, a small windscreen inside a dark oval cap.

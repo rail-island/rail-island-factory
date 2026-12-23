@@ -24,8 +24,8 @@ describe("the CP 2300 / 2400 unit", () => {
     const v = d.game!.variants!;
     expect(v.find((x) => x.params.unit === "middleCar" && !x.params.livery)!.power).toBe(0);
     expect(v.find((x) => x.params.unit === "train" && x.params.cars === "4" && !x.params.livery)?.power ?? 2 * CP2300.power).toBe(3100);
-    // three doors a side, the first 7.35 m behind the tip
-    expect(CP2300_MOTOR_DOORS).toEqual([7.35, 13.2, 19.1]);
+    // three doors a side 6.5 m apart, the first 5.45 m behind the tip
+    expect(CP2300_MOTOR_DOORS).toEqual([5.45, 11.95, 18.45]);
   });
 
   it("draws every car in both liveries within the gauge, in budget, without z-fighting", () => {
