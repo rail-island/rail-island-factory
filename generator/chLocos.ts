@@ -1,7 +1,7 @@
 // Swiss electric locomotives on the box locomotive kit (stated with
 // worldLocoKit.ts): the Re 460, Re 4/4 II, Re 6/6 and Ae 6/6, the Ce 6/8 II
 // "Krokodil" (its own module, chCe68.ts) and the Ae 8/14 "Landi"; on the metre gauge, the Rhaetian
-// Railway's Ge 4/4 III and Ge 6/6 I "Krokodil" and the Matterhorn Gotthard
+// Railway's Ge 4/4 III and Ge 6/6 I "Krokodil" (its own module, chGe66.ts) and the Matterhorn Gotthard
 // Bahn's rack HGe 4/4 II (its own profile tables, mgbHge442.ts). The
 // Re 4/4 II and the Re 6/6 are drawn from photographs in sbbRe420.ts and sbbRe620.ts. See docs/models/switzerland-trains.md.
 
@@ -14,11 +14,13 @@ import { liveryParams, liverySpec, locoGame, paramsOf, type Liveries } from "./f
 import type { WorldLoco } from "./worldLocoKit.ts";
 import { mgbHge442, mgbHge442Lod } from "./mgbHge442.ts";
 import { CE68_PARAMS, sbbCe68, sbbCe68Lod } from "./chCe68.ts";
+import { GE66_PARAMS, rhbGe66, rhbGe66Lod } from "./chGe66.ts";
 import { RE420_PARAMS, sbbRe420, sbbRe420Lod } from "./sbbRe420.ts";
 import { RE620_PARAMS, sbbRe620, sbbRe620Lod } from "./sbbRe620.ts";
 
 export { mgbHge442, mgbHge442Lod };
 export { sbbCe68, sbbCe68Lod };
+export { rhbGe66, rhbGe66Lod };
 export { sbbRe420, sbbRe420Lod };
 export { sbbRe620, sbbRe620Lod };
 
@@ -43,14 +45,12 @@ const RE460: Body = { length: 18.5, W: 1.48, y0: 1.3, roof: RE460_ROOF, nose: "s
 const AE66: Body = { length: 18.4, W: 1.48, y0: 1.35, roof: 3.95, nose: "raked", bogies: pair(5.0, 1.75, 0.63, 3), pantograph: "diamond", pantographX: 4.8, room: { kind: "windows", n: 4, y: [2.6, 3.2] } };
 const AE814: Body = { length: 34.0, W: 1.48, y0: 1.35, roof: 3.95, nose: "raked", bogies: [[-12.0, [-1.4, 1.4], 0.675], [-4.2, [-1.4, 1.4], 0.675], [4.2, [-1.4, 1.4], 0.675], [12.0, [-1.4, 1.4], 0.675]], pantograph: "diamond", pantographX: 13.0, room: { kind: "windows", n: 5, y: [2.6, 3.2] } };
 const GE443: Body = { length: 16.0, W: 1.32, y0: 1.2, roof: 3.75, nose: "raked", bogies: pair(4.0, 1.3, 0.53, 2), pantograph: "singleArm", pantographX: 4.0, room: { kind: "grilles", n: 3, y: [2.4, 3.2] } };
-const GE66: Body = { length: 13.3, W: 1.32, y0: 1.2, roof: 3.8, nose: "hoods", cabHalf: 2.2, hoodTop: 2.8, bogies: pair(3.1, 1.05, 0.54, 3), pantograph: "diamond", pantographX: 1.5, room: { kind: "windows", n: 2, y: [2.5, 3.2] } };
 
 const L: Record<string, Liveries> = {
   re460: { sbbRed: { title: "SBB red", loco: { ...painted(RE460, SBB_RED, RE460_NUMBER), palette: { paint: c(SBB_RED), white: WHITE, grey: c("#2a2c2e", 0.7), groove: c("#a80000"), roof: c("#4b4e52", 0.75) } } } },
   ae66: { green: { title: "SBB green", loco: painted(AE66, SBB_GREEN, "11401") }, red: { title: "SBB Cargo red", loco: painted(AE66, SBB_RED, "610 501-2") } },
   ae814: { green: { title: "SBB green", loco: painted(AE814, SBB_GREEN, "11852") } },
   ge443: { rhb: { title: "RhB red", loco: painted(GE443, RHB_RED, "641") } },
-  ge66: { brown: { title: "Brown", loco: painted(GE66, "#5a3a22", "414", false) }, green: { title: "RhB green", loco: painted(GE66, "#2f5e3a", "415", false) } },
 };
 
 const P = Object.fromEntries(Object.entries(L).map(([k, l]) => [k, liveryParams(l)]));
@@ -175,8 +175,6 @@ export function sbbAe814(v?: ParamValues): MeshBuilder { return b("ae814")(v); }
 export function sbbAe814Lod(v?: ParamValues): MeshBuilder { return lod("ae814")(v); }
 export function rhbGe443(v?: ParamValues): MeshBuilder { return b("ge443")(v); }
 export function rhbGe443Lod(v?: ParamValues): MeshBuilder { return lod("ge443")(v); }
-export function rhbGe66(v?: ParamValues): MeshBuilder { return b("ge66")(v); }
-export function rhbGe66Lod(v?: ParamValues): MeshBuilder { return lod("ge66")(v); }
 
 const E = ELECTRIC_LOCO_CATALOG;
 const d = (id: string, title: string, k: string, build: (v?: ParamValues) => MeshBuilder, buildLod: (v?: ParamValues) => MeshBuilder, weight: number, power: number, maxspeed: number): ProceduralDesign =>
@@ -192,7 +190,7 @@ export const CH_LOCOS: ProceduralDesign[] = [
   { id: "proc-vehicle-sbb-ce68", title: "SBB Ce 6/8 II Krokodil", build: sbbCe68, buildLod: sbbCe68Lod, params: CE68_PARAMS, game: locoGame(128, 2700, 65), catalog: E, references: "sbb-ce68" },
   d("sbb-ae814", "SBB Ae 8/14 Landi", "ae814", sbbAe814, sbbAe814Lod, 240, 8160, 110),
   d("rhb-ge443", "RhB Ge 4/4 III", "ge443", rhbGe443, rhbGe443Lod, 62, 2400, 100),
-  d("rhb-ge66", "RhB Ge 6/6 I Krokodil", "ge66", rhbGe66, rhbGe66Lod, 66, 794, 55),
+  { id: "proc-vehicle-rhb-ge66", title: "RhB Ge 6/6 I Krokodil", build: rhbGe66, buildLod: rhbGe66Lod, params: GE66_PARAMS, game: locoGame(66, 794, 55), catalog: E, references: "rhb-ge66" },
   // its own profile tables (mgbHge442.ts), no livery parameter
   { id: "proc-vehicle-mgb-hge442", title: "MGB HGe 4/4 II", build: mgbHge442, buildLod: mgbHge442Lod, game: locoGame(64, 1932, 90), catalog: E, references: "mgb-hge442" },
 ];
