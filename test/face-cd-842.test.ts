@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { BODY_842, cd842 } from "../generator/cd842.ts";
 import { findCoplanarOverlaps } from "../generator/coplanar.ts";
+import { expectEmittersOnMouths } from "./emitterCheck";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree.ts";
 
 const leaves = (n: TreeNode): LeafNode[] => (isLeaf(n) ? [n] : n.children.flatMap(leaves));
@@ -62,6 +63,11 @@ describe.each(["red", "cdBlue"] as const)("CD 842 %s", (livery) => {
       expect(of(new RegExp(`^${end}/cab/lamps-.*/lower-lamp`), lower)).toHaveLength(2);
       expect(of(new RegExp(`^${end}/cab/.*/mirror/`)).length > 0).toBe(livery === "cdBlue");
     }
+  });
+
+  it("smokes from its exhaust's edge, not beside it", () => {
+    expect(m.emitters().length).toBe(1);
+    expectEmittersOnMouths(m.emitters(), m.positions(), livery);
   });
 
   it("lays no face on another and stays under 15,000 triangles", () => {

@@ -354,7 +354,8 @@ function roof842(m: MeshBuilder, livery: Cd842Livery): void {
   } else
     m.scope("exhaust", () => {
       m.rod("coolerShell", [X0(5.8), 3.88, 0.2], [X0(6.6), 3.88, 0.2], 0.085, 8);
-      m.emit("smoke", [X0(6.2), 3.97, 0.2], 0.08);
+      // the outlet is at its end: an emitter sits on the edge it rises from (docs/models/emitters.md)
+      m.emit("smoke", [X0(6.6), 3.97, 0.2], 0.08);
     });
   m.scope("vent box", () => block(m, "coolerShell", ...span(X0(16.3), X0(17.8)), 3.78, 3.9, -0.42, 0.42));
 }
