@@ -132,7 +132,7 @@ export function coverSkin(k0 = 0, k1 = RINGS.length - 1): Tri[] {
 // ---------------------------------------------------------------------------
 // the paint's outlines
 
-interface Field { mat: string; parts: Part[] }
+export interface Field { mat: string; parts: Part[] }
 
 /** The headlight panel under the windscreen [z, y] (the half): its rounded lower corners, its upper edge dipping round the wiper. */
 export const PANEL: readonly Pt[] = [[0, 1.775], [0.5, 1.78], [0.66, 1.795], [0.75, 1.82], [0.82, 1.86], [0.87, 1.92], [0.91, 2.02], [0.922, 2.115], [0.72, 2.13], [0.3, 2.145], [0.2, 2.14], [0.12, 2.06], [0, 2.045]];
@@ -218,7 +218,7 @@ function coverFields(top: string, over: boolean): Field[] {
 // the skin
 
 /** Triangles of the +Z half painted by fields over a base colour, and their mirror image; `mid` the d of a place inside, ahead or behind. */
-function painted(m: MeshBuilder, X: At, tris: readonly Tri[], list: readonly Field[], base: string): void {
+export function painted(m: MeshBuilder, X: At, tris: readonly Tri[], list: readonly Field[], base: string): void {
   const fields = list.map((f) => ({
     mat: f.mat,
     parts: f.parts.map((p) => { const a = p.poly.map((q) => q[0]), b = p.poly.map((q) => q[1]); return { view: p.view, poly: p.poly, a0: Math.min(...a), a1: Math.max(...a), b0: Math.min(...b), b1: Math.max(...b) }; }),
@@ -275,7 +275,7 @@ function painted(m: MeshBuilder, X: At, tris: readonly Tri[], list: readonly Fie
 }
 
 /** Places on the skin's flat facets: seen from the side at (d, y) on side s, or from ahead at (z, y), `proud` off them. */
-function placer(X: At, tris: readonly Tri[]): (view: "side" | "front", p: Pt, s: number, proud: number) => Vec3 {
+export function placer(X: At, tris: readonly Tri[]): (view: "side" | "front", p: Pt, s: number, proud: number) => Vec3 {
   return (view, p, s, proud) => {
     const flip = view === "front" && p[0] < 0, q: Pt = flip ? [-p[0], p[1]] : p, on = flip ? -s : s;
     let best: Vec3 = [view === "side" ? q[0] : 0, q[1], view === "side" ? 0 : q[0]], n: Vec3 = [view === "side" ? 0 : -1, 0, view === "side" ? 1 : 0], top = -9;
