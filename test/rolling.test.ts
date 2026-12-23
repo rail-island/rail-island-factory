@@ -63,6 +63,11 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-volvo-fh16", d: 1.1,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
   },
+  // the Kenworth C500 log truck (kenworthC500Log.ts): its tandem and the pole trailer's
+  {
+    id: "proc-vehicle-kenworth-c500-log", d: 1.12,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right", "wheel-rear-3-left", "wheel-rear-3-right", "wheel-rear-4-left", "wheel-rear-4-right"],
+  },
   // the Iveco S-Way (ivecoSWay.ts): its tractor's wheels
   {
     id: "proc-vehicle-iveco-s-way", d: 1.06,

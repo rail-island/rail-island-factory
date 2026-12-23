@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/mackGranite.ts`, `generator/mackGraniteBody.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/mackGranite.ts`, `generator/mackGraniteBody.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthC500Log.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [world-trucks-detail.md](world-trucks-detail.md), [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -74,7 +74,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-kenworth-w900` | Kenworth W900 | hood/square (own: W900L), 6x4, semi | body: dryVan, tank | 22.44 x 2.72 x 4.10 | 1961 / 20 GOOD | 6,584 |
 | `veh-kenworth-t680` | Kenworth T680 | hood/aero, 6x4, semi | body: dryVan, flatbed | 22.33 x 3.16 x 4.10 | 2013 / 20 GOOD | 3,432 |
 | `veh-kenworth-k100` | Kenworth K100 | cabover, 6x4, semi | body: dryVan, tank | 17.91 x 3.16 x 4.10 | 1960 / 20 GOOD | 3,284 |
-| `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square (its own cab), 6x4, drawbar | - | 22.66 x 3.27 x 4.00 | 1970 / 30 WOOD | 6,840 |
+| `veh-kenworth-c500-log` | Kenworth C500 Log Truck | hood/square (its own cab), 6x4, drawbar | - | 21.07 x 3.27 x 4.00 | 1970 / 30 WOOD | 9,880 |
 | `veh-kenworth-t909-road-train` | Kenworth T909 Road Train | hood/square, 6x4, semi, drawbar+dolly | load: 2, 3 | 33.51 x 3.22 x 3.80 | 2009 / 75 COAL | 5,594 |
 | `veh-freightliner-cascadia` | Freightliner Cascadia | hood/sloped, 6x4, semi | body: dryVan, reefer | 22.38 x 3.16 x 4.10 | 2007 / 20 GOOD | 3,432 |
 | `veh-mack-b61` | Mack B-61 | bonnet/round, 6x4, semi | body: box, tank | 15.37 x 2.84 x 3.80 | 1953 / 15 GOOD | 3,448 |
@@ -273,7 +273,9 @@ builds as before. Each hook is one design's, with that design's meaning:
   body of its kind (`BodyPlace`), while its `kind` still tells the rest of the kit what it is
   (the trailer's swing radius, its cargo), and `TrailerSpec.sideGuards: false` leaves a
   semi-trailer's side guards out (a US trailer has none; a skirt or hose tubes stand there;
-  both the Kenworth W900).
+  both the Kenworth W900). `TruckSpec.logRig` draws everything behind a log truck's cab,
+  `TrailerSpec.poleRig` its pole trailer with the logs, and `TruckSpec.ownTrailerWheel` the trailers'
+  wheels as `ownWheel` does the truck's (the Kenworth C500).
 - **Van shells** (a `van` cab), each in place of the kit's `vanCab`: `CabSpec.dailyShell` (the
   Iveco Daily's; it draws its tail too, so the chassis adds no van tail), `CabSpec.transitShell`
   (the Ford Transit Mk1's; it sets `drewOwnBody` on its `CabResult` as it draws its wheel
