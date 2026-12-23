@@ -1,7 +1,7 @@
 # Habis sliding-wall wagon source references
 
 **Covers** - provenance, coordinate conversion and reconstruction choices.
-**Code** - `generator/freightWagons.ts`, `generator/hopperWagons.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `native/*/landmarks.json`.
+**Code** - `generator/habisWagon.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `native/*/landmarks.json`.
 **See also** - [photos](PHOTOS.md), [comparison (tw1)](COMPARISON.md), [freight wagons](../../docs/models/freight-wagons.md).
 
 ## Original evidence
@@ -20,17 +20,26 @@ All native files come from `janproch/vlakosimdb` revision `b170acfe6dbd1e8e6f17d
 Source `(x, y, z)` is Factory `(x - centre, y, z)` in metres; the BMP painted by the sixth colorize direction (z_dec, or z_both) is the right (+Z) side, the fifth the left; the side canvas starts at source x = 0, 0.1 m a pixel. See [freight-wagons.md](../../docs/models/freight-wagons.md) for the shared builder and deviations.
 
 - Centre 11.6 m (buffer heads 0 and 23.2 m); bogies at 2.85 and 20.45 m with a 1.8 m wheelbase (the XML wheel contacts 1.95, 3.75, 19.55, 21.35 m).
-- The body is the XML `base2` section: walls at |z| 1.5 from 1.1 to 3.2 m, the roof to 4.1 m, in two sliding walls 0.5..11.5 and 11.7..22.7 m with the centre post between; posts every 1.1 m (XML bars), the light top rail and the bottom rail; the end frames (`front`) narrowing to 0.8 m and the ridge up to 4.3 m.
-- The TRANSWAGGON plate, label board and black data panel follow the native z_dec / z_inc boxes (plate 8.7..14.6 m, 2.0..2.7 m on +z).
+- The XML and its BMPs gave the length, the bogies, the liveries and the first outline. The body, ends, sill, bogies and boards are measured from the photographs with a camera fitted to habis-kecskemet.jpg; the figures stand at the head of `generator/habisWagon.ts`.
+- The photographs show three sliding walls a side with joints 3.74 m from the middle, where the XML has two with one centre post; the model follows the photographs. The bogies stay at the XML centres (17.6 m apart; photographed 17.76 m).
+- The TRANSWAGGON plate, label board and white number board follow the photograph; `landmarks.json` allows for the difference from the BMPs.
+- The brown livery `tw2` is the photographed one. No photograph shows the grey `tw1`: its colours are the BMPs', on the same wagon.
 - The x_both (rear) and 2x_both (front) end BMPs differ only in paint; the ends are modelled alike.
 
 ## Running number
 
-`31 55 2763 185-9`: the Transwaggon Habis on the photograph habis-kecskemet.jpg (keeper painted MAV).
+`31 55 2763 185-9`: the Transwaggon Habis on the photograph habis-kecskemet.jpg (keeper painted H-MAVC, with an accent).
 
 ## Photographs
 
-Prototype: a Transwaggon Habis four-axle sliding-wall wagon, 23.2 m over buffers, two sliding walls per side. Confidence: high. See [PHOTOS.md](PHOTOS.md).
+Prototype: a Transwaggon Habis four-axle sliding-wall wagon, 23.2 m over buffers, three sliding walls per side. Confidence: high. See [PHOTOS.md](PHOTOS.md).
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `habis-kecskemet.jpg` | Kecskemet Habis teherkocsi 2010-08-25.JPG | https://commons.wikimedia.org/wiki/File%3AKecskem%C3%A9t_Habis_teherkocsi_2010-08-25.JPG | Beroesz | CC BY-SA 3.0 | every measurement: walls, roof, end, sill, bogies, boards, brown paint |
+| `photo-convoi-de-marchandises-transwaggon.jpg` | Convoi de marchandises - Transwaggon.jpg | https://commons.wikimedia.org/wiki/File:Convoi_de_marchandises_-_Transwaggon.jpg | Jean-Pierre from Cosne-Cours-sur-Loire (Nièvre, Burgundy region), France | CC BY-SA 2.0 | three walls and their joints, the right end, the end frame between two wagons, sill and bogies in sunlight |
+
+Commons holds no third photograph of this type. Its Transwaggon wagons with two walls a side (Habbiins, Habins; Cosne, Trollhattan, Orbe, Sankt Poelten) are another type and were not used.
 
 ## Measurement record
 

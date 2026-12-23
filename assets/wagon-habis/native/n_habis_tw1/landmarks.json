@@ -15,8 +15,7 @@
     18
    ],
    "nodes": [
-    "body/roof",
-    "body/right-side/top-rail"
+    "body/roof"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "The light band rows 9..17: roof slope and top rail (XML base2 3.2..4.1 m)."
@@ -35,12 +34,10 @@
    "nodes": [
     "body/wall-1",
     "body/wall-2",
-    "body/centre-post",
-    "body/right-side/posts",
-    "body/right-side/bottom-rail"
+    "body/wall-3"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Wall panels rows 18..36 and the bottom rail rows 37..38."
+   "uncertainty": "Wall panels rows 18..36 and the bottom rail rows 37..38. Both photographs show three sliding walls a side where the native draws two; the outline is the same."
   },
   {
    "id": "R03",
@@ -56,8 +53,8 @@
    "nodes": [
     "body/right-side/name-plate"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 10.01,
+   "uncertainty": "The photograph habis-kecskemet.jpg has the plate over the whole middle wall, 6.83 m long (native 5.9 m); widened for its ends."
   },
   {
    "id": "R04",
@@ -73,14 +70,14 @@
    "nodes": [
     "body/right-side/label-board"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "The light label board at the -x end (+z side), the +x end (-z side); rows 36..37 meet the data panel."
+   "tolerancePixels": 3.51,
+   "uncertainty": "The photographed board is 0.87 m wide and ends 1.57 m up; the native one is wider, longer and not the same on both sides. Widened for that."
   },
   {
    "id": "R05",
    "view": "z_dec",
    "side": "right",
-   "element": "black data panel",
+   "element": "data panel (the photographed number board)",
    "box": [
     18,
     34,
@@ -88,10 +85,10 @@
     38
    ],
    "nodes": [
-    "body/right-side/data-panel"
+    "body/right-side/number-board"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 11.01,
+   "uncertainty": "The native black panel is in no photograph; at its place stands the white number board, 0.73 m wide and 1.39..2.42 m up. Widened for that."
   },
   {
    "id": "R06",
@@ -122,8 +119,7 @@
     18
    ],
    "nodes": [
-    "body/roof",
-    "body/left-side/top-rail"
+    "body/roof"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "The light band rows 9..17: roof slope and top rail (XML base2 3.2..4.1 m)."
@@ -142,12 +138,10 @@
    "nodes": [
     "body/wall-1",
     "body/wall-2",
-    "body/centre-post",
-    "body/left-side/posts",
-    "body/left-side/bottom-rail"
+    "body/wall-3"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Wall panels rows 18..36 and the bottom rail rows 37..38."
+   "uncertainty": "Wall panels rows 18..36 and the bottom rail rows 37..38. Both photographs show three sliding walls a side where the native draws two; the outline is the same."
   },
   {
    "id": "L03",
@@ -163,8 +157,8 @@
    "nodes": [
     "body/left-side/name-plate"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 10.01,
+   "uncertainty": "The photograph habis-kecskemet.jpg has the plate over the whole middle wall, 6.83 m long (native 5.9 m); widened for its ends."
   },
   {
    "id": "L04",
@@ -180,14 +174,14 @@
    "nodes": [
     "body/left-side/label-board"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "The light label board at the -x end (+z side), the +x end (-z side); rows 36..37 meet the data panel."
+   "tolerancePixels": 6.51,
+   "uncertainty": "The photographed board is 0.87 m wide and ends 1.57 m up; the native one is wider, longer and not the same on both sides. Widened for that."
   },
   {
    "id": "L05",
    "view": "z_inc",
    "side": "left",
-   "element": "black data panel",
+   "element": "data panel (the photographed number board)",
    "box": [
     198,
     34,
@@ -195,10 +189,10 @@
     38
    ],
    "nodes": [
-    "body/left-side/data-panel"
+    "body/left-side/number-board"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 11.01,
+   "uncertainty": "The native black panel is in no photograph; at its place stands the white number board, 0.73 m wide and 1.39..2.42 m up. Widened for that."
   },
   {
    "id": "L06",
