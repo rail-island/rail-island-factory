@@ -210,6 +210,8 @@ export interface ShinkansenSeries {
    * train each joint keeps its own axle, the skirt open over it as without this field.
    */
   loneJointAxleInset?: number;
+  /** With `jacobs`: the series' own single axle at x under a lone car's inner end, `k` the direction to the joint, in place of the kit's (the FLIRT's half bogie). */
+  drawLoneAxle?: (m: MeshBuilder, x: number, k: number) => void;
   /** The joints' bellows outline, [z, y] (default the door-sized one): the Talgo's rubber shroud closing the whole section between its cars; the DT4's coupler cover only, its cars having no gangway. */
   jointShroudProfile?: ReadonlyArray<readonly [number, number]>;
   /** The height the body rests on the bogies' secondary springs at (default the skirt's bottom B), for a skirt reaching below the bogie frames (the Iryo S-109's, the CRH380A's). */
@@ -360,7 +362,7 @@ export interface ShinkansenSeries {
   fittings?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[]; rearEndCar?: boolean }) => void;
   /** The series' own bogie at xc, drawn in place of the kit's under every car (not on Jacobs joints): the Vande Bharat's. */
   drawBogie?: (m: MeshBuilder, xc: number) => void;
-  /** With `jacobsTrailers`: the series' own bogie under a joint, in place of the kit's: the TGV M's. */
+  /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
   drawJacobsBogie?: (m: MeshBuilder, xc: number) => void;
   /** The skirt runs uncut over the bogies (default open over each): a hem above their frames, the Vande Bharat's. */
   wholeSkirt?: boolean;
@@ -1021,7 +1023,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
     // a Jacobs set's lone car: one axle of its own at each inner end in place of the joint's bogie
     const lone = power ? [] : loneJointAxles(s, end);
     drawCar(m, def, X, { ...(inside.length ? { inside } : {}), ...(lone.length ? { trucks: def.trucks.map((_, i) => !lone.some((a) => a.i === i)) } : {}) });
-    if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck)))));
+    if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => (s.drawLoneAxle ? s.drawLoneAxle(m, X(a.d), a.i === 0 ? 1 : -1) : bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck))))));
     return m;
   }
   const slots = shinkansenTrain(s, carsIn(s, p));
@@ -1056,7 +1058,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
         draw: () => m.scope(`car ${k + 1}`, () => {
           if (slot.turned) m.turned(cx, () => drawCar(m, def, X, o));
           else drawCar(m, def, X, o);
-          if (k < slots.length - 1) m.scope("jacobs bogie", () => m.bogie(() => bogieGeometry(m, slot.lo, def.truck), { sections: [k, k + 1] }));
+          if (k < slots.length - 1) m.scope("jacobs bogie", () => m.bogie(() => (s.drawJacobsBogie ? s.drawJacobsBogie(m, slot.lo) : bogieGeometry(m, slot.lo, def.truck)), { sections: [k, k + 1] }));
         }),
       };
     }
@@ -2259,7 +2261,7 @@ export function drawSeriesEndCar(m: MeshBuilder, series: ShinkansenSeries, param
   const def = carDef(s, l, true, loneEndPantograph(s), l.number, false, undefined), X = (d: number) => s.endLength / 2 - frontGap(s, true) - d;
   const lone = loneJointAxles(s, true);
   drawCar(m, def, X, { ...(inside.length ? { inside } : {}), ...(lone.length ? { trucks: def.trucks.map((_, i) => !lone.some((a) => a.i === i)) } : {}) });
-  if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck)))));
+  if (lone.length) m.scope("joint axles", () => lone.forEach((a, k) => m.scope(`axle ${k + 1}`, () => (s.drawLoneAxle ? s.drawLoneAxle(m, X(a.d), a.i === 0 ? 1 : -1) : bogieGeometry(m, X(a.d), loneAxleSpec(s, def.truck))))));
 }
 
 /** The end car's distant model in another design's train: facing +X about cx, turned about it when `turned`, its inner end hidden in `section`. */
