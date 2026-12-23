@@ -31,6 +31,9 @@ measurements:
   width (2.45 m), the cab's (2.25 m), the radiator box, the posts, the lamps
   and the crane, and repeats the 023's windows and doors within 0.05 m.
 
+The game figures (8.5 t, 81 kW, 40 km/h) are the real car's, not the native
+file's 5 t, 5 kW and 15 km/h.
+
 ## Original evidence
 
 All native files come from `janproch/vlakosimdb` revision

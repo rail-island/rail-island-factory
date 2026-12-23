@@ -32,5 +32,5 @@ export const SMALL_DIESELS: readonly ProceduralDesign[] = [
   { id: "proc-vehicle-cd-714", game: { weight: 64, power: 1020, maxspeed: 90, accel: null }, title: "CD 714", build: cd714, buildLod: cd714Lod, catalog: DIESEL_LOCO_CATALOG, references: "cd-714" },
   { id: "proc-vehicle-cd-742", game: CD_742_GAME, title: "CD 740 / 742 / 743", build: cd742, buildLod: cd742Lod, params: CD742_PARAMS, catalog: DIESEL_LOCO_CATALOG, references: "cd-742" },
   { id: "proc-vehicle-db-212", game: { weight: 64, power: 1020, maxspeed: 90, accel: null }, title: "DB V 100 / 212", build: db212, buildLod: db212Lod, params: DB212_PARAMS, catalog: DIESEL_LOCO_CATALOG, references: "db-212" },
-  { id: "proc-vehicle-muv-69", game: { weight: 5, power: 5, maxspeed: 15, accel: null }, title: "MUV 69", build: muv69, buildLod: muv69Lod, catalog: DIESEL_LOCO_CATALOG, references: "muv-69" },
+  { id: "proc-vehicle-muv-69", game: { weight: 8.5, power: 81, maxspeed: 40, accel: null }, title: "MUV 69", build: muv69, buildLod: muv69Lod, catalog: DIESEL_LOCO_CATALOG, references: "muv-69" },
 ];

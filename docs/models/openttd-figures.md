@@ -80,7 +80,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `cd-714` | CD 714 | train RAIL | 1992 | 0 PASS | 64 / 30 | 1 | - |
 | `cd-742` | CD 740 / 742 / 743 | train RAIL | 1977 | 0 PASS | 101 / 60 | 3 | - |
 | `db-212` | DB V 100 / 212 | train RAIL | 1962 | 0 PASS | 64 / 30 | 3 | - |
-| `muv-69` | MUV 69 | train RAIL | 1971* | 6 PASS | 25 / 11 | 1 | - |
+| `muv-69` | MUV 69 | train RAIL | 1971* | 6 PASS | 32 / 13 | 1 | - |
 | `cistern-semi-truck` | Cistern Semi-Truck | road | 2020 | 30 OIL_ | 96 / 48 | 1 | - |
 | `mixer-truck` | Concrete Mixer Truck | road | 1985* | 10 GOOD | 83 / 42 | 1 | - |
 | `reefer-semi-truck` | Reefer Semi-Truck | road | 1995* | 25 GOOD | 94 / 47 | 1 | - |
