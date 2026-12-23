@@ -614,8 +614,8 @@ export const HINOTORI: ShinkansenSeries = {
 };
 
 // the E259 Narita Express: its own module, drawn from its photographs
-import { E259 } from "./jrE259.ts";
-export { E259 };
+import { E259, jrE259, jrE259Lod } from "./jrE259.ts";
+export { E259, jrE259, jrE259Lod };
 
 // the 485 series and its bonnet: generator/jnr485.ts
 import { S485 } from "./jnr485.ts";
@@ -825,8 +825,6 @@ export function odakyuGse(v?: ParamValues): MeshBuilder { return buildSeries(GSE
 export function odakyuGseLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(GSE, P.gse, v); }
 export function kintetsuHinotori(v?: ParamValues): MeshBuilder { return buildSeries(HINOTORI, P.hinotori, v); }
 export function kintetsuHinotoriLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(HINOTORI, P.hinotori, v); }
-export function jrE259(v?: ParamValues): MeshBuilder { return buildSeries(E259, P.e259, v); }
-export function jrE259Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(E259, P.e259, v); }
 export function jnr485(v?: ParamValues): MeshBuilder { return buildSeries(S485, P.s485, v); }
 export function jnr485Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S485, P.s485, v); }
 
