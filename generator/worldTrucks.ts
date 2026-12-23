@@ -17,7 +17,8 @@ import { TRUCK_CATALOG } from "./trucks.ts";
 import { transitMk1Shell } from "./fordTransitMk1.ts";
 import { fh16LowLoader, fh16Tractor, fh16Trailer, fh16Wheel, rollFh16 } from "./volvoFh16.ts";
 import { volvoFh16Cab } from "./volvoFh16Cab.ts";
-import { w900Cab, w900DryVan, w900Tank } from "./kenworthW900.ts";
+import { w900DryVan, w900Tank } from "./kenworthW900.ts";
+import { rollW900, w900Cab, w900Tractor, w900Wheel } from "./kenworthW900Cab.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
@@ -662,10 +663,10 @@ export function kenworthW900Spec(p?: ParamValues): TruckSpec {
   const trailer: TrailerSpec = kind === "tank"
     ? { ...usSemi("tank", { length: 12.8 }), sideGuards: false, body: body("tank", 0.3, 12.65, 1.3, 3.2, { hw: 1.22, round: false, bespokeBody: w900Tank }) }
     : { ...usSemi("box"), sideGuards: false, body: body("box", 0, 16.15, 1.36, 4.1, { hw: 1.29, bespokeBody: w900DryVan }) };
-  return tractor(cab, trailer, { cab: "#151719", cab2: "#c2a14a", body: "#e4e6e9", body2: "#b9bec5", rim: "#e2e5e9" },
-    { axles: "6x4", front: 0.85, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  return tractor(cab, trailer, { cab: "#151719", cab2: "#c2a14a", body: "#e4e6e9", body2: "#b9bec5", rim: "#e2e5e9", glass: "#4a6066", grille: "#5f6369" },
+    { axles: "6x4", front: 0.85, wheel: 0.52, frameY: 1.05, tanks: "none", chassis: { noRearBlades: true }, extra: { ownWheel: w900Wheel, ownFittings: { truck: w900Tractor } } });
 }
-export function kenworthW900(p?: ParamValues): MeshBuilder { return buildTruck(kenworthW900Spec(p)); }
+export function kenworthW900(p?: ParamValues): MeshBuilder { return rollW900(buildTruck(kenworthW900Spec(p)), 0.52); }
 export function kenworthW900Lod(p?: ParamValues): MeshBuilder { return lodOf(kenworthW900Spec(p)); }
 
 export const T680_PARAMS = bodyParam(DRY_VAN, FLATBED);

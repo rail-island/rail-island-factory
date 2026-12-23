@@ -46,6 +46,8 @@ export interface Livery {
   tint?: string;
   /** What the body carries: gravel, logs' bark, a car's paint. */
   load?: string;
+  /** The window glass, where the default would vanish in the paint (a black cab). */
+  glass?: string;
 }
 
 export type CabKind = "cabover" | "hood" | "bonnet" | "van" | "mining";
@@ -384,7 +386,7 @@ export function truckPalette(l: Livery): Record<string, MaterialSpec> {
     art2: { color: c(l.art2, "#2a8fd0"), roughness: 0.4 },
     seam: { color: "#18191b", roughness: 0.7 },
     plate: { color: "#e9ebee", roughness: 0.4 },
-    glass: { color: "#1f262f", metallic: 0.2, roughness: 0.15, glass: true },
+    glass: { color: c(l.glass, "#1f262f"), metallic: 0.2, roughness: 0.15, glass: true },
     ...(l.tint !== undefined ? { tint: { color: l.tint, metallic: 0.2, roughness: 0.2, glass: true } } : {}),
     lampHead: { color: "#f2f0e9", roughness: 0.2, lamp: { role: "head" } },
     lampTail: { color: "#b22521", roughness: 0.3, lamp: { role: "tail" } },

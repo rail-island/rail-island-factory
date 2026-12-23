@@ -1,42 +1,18 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/ivecoDailySkin.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthW900Cab.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/ivecoDailySkin.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
-**Kenworth W900** (`kenworthW900.ts`): the long-hood W900L with a 72 in raised-roof sleeper,
-from the six photographs in `assets/kenworth-w900/` (its `SOURCES.md` gives each one's use, the
-scales and the figures). Bumper to back of cab 3.31 m (130 in), the front axle 0.85 m behind the
-bumper, wheelbase 6.6 m (260 in), the fifth wheel 7.15 m back. Of the 130 in, the hood takes
-2.1 m from the grille face to the windscreen foot and the cab 0.95 m to the sleeper (the two
-W900L photographs give a hood about 2.2 times the cab). Modelled: the chrome bumper with
-its ends wrapped back, indicators, fog lamps and tow slots; the narrow grille (1.24 x 1.2 m) in
-its chrome surround with 13 vertical bars and the emblem rising over the crown (front photos);
-the flat-sided hood with a crowned top and its nameplate, widening back from 1.14 m at the
-grille to 1.44 m at the cowl, so the grille stands narrower than the hood and over its crown;
-the full swept fenders round the steered wheels from the hood's sides out to 2.44 m, starting
-at the bumper's top, wrapping forward of the wheel and running back in a long tail to the step
-box, a rolled outer edge, their inner arch widened rather than lifted for the clearance at full
-lock, the twin rectangular lamps in chrome pods on their fronts and an amber marker on top; the
-tall chrome air cleaners at the cab's front corners with their bands and intakes; the
-cab 2.08 m wide with its split flat windscreen, drop visor with five cab lamps, air horns, door
-seams, window and handle, chrome sill strip; the West Coast mirrors on two arms with a spot
-mirror; chrome step boxes with two treads; the sleeper rising 0.5 m over the cab's roof, its
-tall window with cut corners and luggage door; the twin stacks at the cab's back corners with
-perforated heat shields, their tops cut back. The kit's chassis adds the frame, the round
-chrome fuel tanks under the sleeper and the drive tandem. The **dry van** (default) is a 53 ft
-sheet-and-post van: 25 logistic posts a side, top and bottom rails with DOT tape, side markers,
-aero skirts in place of the side guards, the front wall's caps, two rear doors with hinges,
-four locking bars and the ICC guard's posts. The **tank** is a 42 ft DOT 406 petroleum trailer
-(the Loves and Haycock photographs): an elliptical barrel 2.44 x 1.9 m with dished heads and
-four compartments, the walkway with a manhole a compartment, low rollover rails and the
-fold-down hand rail, the rear ladder, side rails along the barrel's lower edge with their red and
-white tape, hose tubes either side, the valve cabinet on the left, the belly's product
-manifold, saddles front and rear. Triangles: dry van 6,584, tank 7,060 (the draft's 3,708 and
-4,290); the low detail 196 each, the tank as three stacked masses. The livery stays the draft's
-black; makers' lettering is left out.
-
+- **Kenworth W900** (`kenworthW900Cab.ts` the tractor, `kenworthW900.ts` the trailers;
+  `test/face-kenworth-w900.test.ts`): the black W900L no. 106 with the raised-roof studio sleeper
+  (Bakersfield photographs), measured with cameras fitted to it and on the side view of a sister truck.
+  A deep chrome grille frame with a peaked top under the KW emblem, seven vanes before the mesh, the hood
+  level behind it, twin lamps in chrome pods, a door with the low-cornered window, ten-hole polished wheels
+  that roll. The dry van is a 53 ft sheet-and-post van, the tank a 42 ft DOT 406 petroleum trailer.
+  9,875 triangles with either, 196 far. Differs: 106's own front rims have oval slots, the round holes are
+  the sister trucks'; the trailers are sister trailers, unlettered.
 - **Volvo FMX Tipper** (`worldTruckVolvoFmx.ts` the cab, `volvoFmxTipper.ts` the bin, running gear
   and wheels, `truckSkin.ts` curved painted skins; `test/face-volvo-fmx-tipper.test.ts`): the 2013 to
   2020 face - lamps swept round the corners with an L-shaped light strip, the stepped V grille running

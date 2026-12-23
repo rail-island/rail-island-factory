@@ -58,6 +58,11 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-volvo-fh16", d: 1.1,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
   },
+  // the Kenworth W900 (kenworthW900Cab.ts): its tractor's wheels
+  {
+    id: "proc-vehicle-kenworth-w900", d: 1.04,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
+  },
   // the Iveco S-Way (ivecoSWay.ts): its tractor's wheels
   {
     id: "proc-vehicle-iveco-s-way", d: 1.06,
