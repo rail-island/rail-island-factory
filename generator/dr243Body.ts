@@ -141,7 +141,11 @@ const ROWS = [FOOT, BAND[0], BAND[1], CREASE, 2.7, 3.12, 3.535, EAVES, 3.72, 3.8
 export const BIB = { hw: 1.16, head: 2.66, shoulder: 2.24, point: 1.97 } as const;
 
 function noseLayers(l: Dr243Look): NoseLayer[] {
-  const out: NoseLayer[] = l.bands.slice(1).map(([y0, y1, mat], i): NoseLayer => ({ mat, name: `paint ${i + 2}`, where: { y: [y0, y1] }, inside: (q) => q.y >= y0 && q.y <= y1 }));
+  const out: NoseLayer[] = l.bands.slice(1).map(([y0, top, mat], i): NoseLayer => {
+    // the uppermost paint runs past the crown: ending on it left slivers of the base paint without area
+    const y1 = top === CROWN ? CROWN + 0.02 : top;
+    return { mat, name: `paint ${i + 2}`, where: { y: [y0, y1] }, inside: (q) => q.y >= y0 && q.y <= y1 };
+  });
   const b = l.cabBand;
   if (b) out.push({ mat: b.mat, name: "band", where: { y: [BAND[0], BAND[1]] }, inside: (q) => q.y >= BAND[0] && q.y <= BAND[1] });
   if (l.front === "bib") out.push({

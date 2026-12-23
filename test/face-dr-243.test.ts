@@ -96,6 +96,11 @@ describe.each(Object.keys(DR243_LIVERIES) as Array<keyof typeof DR243_LIVERIES>)
     }
   });
 
+  it("draws no part without area (the paint's upper edge on the crown)", () => {
+    const m = dr243({ livery });
+    expect(leaves(m.sourceTree("x", "x").root).filter((n) => !n.max).map((n) => n.id)).toEqual([]);
+  });
+
   it("has a distant model in the same colours", () => {
     const lod = dr243Lod({ livery });
     expect(lod.triangleCount()).toBeLessThanOrEqual(100);
