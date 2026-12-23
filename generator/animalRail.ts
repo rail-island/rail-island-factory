@@ -21,9 +21,8 @@
 //                                  rim, end handles, wooden dumb buffers, hook and
 //                                  chain couplings, four small spoked wheels.
 //   veh-animal-rail-trolley        a platelayers' / estate trolley on standard gauge
-//                                  (assets/animal-rail-trolley): a plank deck on an
-//                                  inside frame, two benches back to back for six, the
-//                                  handbrake lever with its quadrant, lifting handles.
+//                                  (assets/animal-rail-trolley), drawn in
+//                                  animalRailTrolley.ts.
 //
 // Axes as every rail vehicle's: metres, +X forward (the team's end), +Y up, +Z to
 // the right, the vehicle centred on x 0, the treads on y 0. Symmetric ends are drawn
@@ -41,6 +40,7 @@ import { BULK_LOOKS, LOAD_PALETTE, bulkLoads } from "./loadKit.ts";
 const MINE_LOOKS = /* @__PURE__ */ BULK_LOOKS.filter((l) => !l.commodities.includes("grain"));
 import type { CatalogFields, ParamValues, ProceduralDesign } from "./design.ts";
 import { animalVehicleDesign, buildAnimalVehicle, buildAnimalVehicleLod, type AnimalVehicleSpec } from "./animalVehicleKit.ts";
+import { TROLLEY_HITCH, TROLLEY_PALETTE, TROLLEY_REINS, TROLLEY_WHEEL_D, trolleyBody, trolleyLod } from "./animalRailTrolley.ts";
 
 /** The horse railway's coach: a coach drawn by its team (the Animal chip and pill). */
 const ANIMAL_COACH_CATALOG: CatalogFields = { ...COACH_CATALOG, traction: "animal" };
@@ -73,9 +73,6 @@ const PALETTE = {
   tubSteel: { color: "#4d5154", metallic: 0.25, roughness: 0.6 },
   tubInside: { color: "#2b2a28", roughness: 0.9 },
   buffer: { color: "#5a4128", roughness: 0.85 },
-  oxide: { color: "#7a3424", roughness: 0.7 },
-  seatWood: { color: "#a8763f", roughness: 0.6 },
-  deckWood: { color: "#9b7a52", roughness: 0.85 },
 };
 
 // ---------------------------------------------------------------------------
@@ -554,103 +551,20 @@ export const animalRailMineTub = (p?: ParamValues) => buildAnimalVehicle(MINE_TU
 export const animalRailMineTubLod = (p?: ParamValues) => buildAnimalVehicleLod(MINE_TUB, p);
 
 // ---------------------------------------------------------------------------
-// 4. the platelayers' trolley
-
-const TR_WHEEL: WheelSpec = { gauge: 1.435, r: 0.27, sides: 18, spokes: 8, axleHalf: 0.86, k: 0.75 };
-const TR_AXLE_X = 0.6;
-const TR_HALF = 1.08; // the deck's half length
-const TR_HW = 0.92;
-const TR_DECK = 0.62;
-
-/** One bench, facing +x from the shared back at x 0: slats, iron ends. */
-function trolleyBench(m: MeshBuilder): void {
-  const y = TR_DECK + 0.42;
-  for (let k = 0; k < 3; k++) block(m, "seatWood", 0.06 + k * 0.13, 0.17 + k * 0.13, y - 0.035, y, -0.76, 0.76);
-  for (const z of [-0.72, 0, 0.72]) {
-    block(m, "oxide", 0.12, 0.16, TR_DECK, y - 0.035, z - 0.02, z + 0.02);
-    block(m, "oxide", 0.4, 0.44, TR_DECK, y - 0.035, z - 0.02, z + 0.02);
-    block(m, "oxide", 0.04, 0.44, y - 0.08, y - 0.035, z - 0.02, z + 0.02);
-  }
-  // the foot bar in front of the seat
-  m.rod("oxide", [0.66, TR_DECK + 0.08, -0.7], [0.66, TR_DECK + 0.08, 0.7], 0.018, 5);
-  for (const z of [-0.7, 0.7]) m.rod("oxide", [0.66, TR_DECK, z], [0.66, TR_DECK + 0.08, z], 0.018, 5);
-}
-
-/** One end, drawn at +x: the end beam, the hook, the lifting handles. */
-function trolleyEnd(m: MeshBuilder): void {
-  block(m, "deckWood", TR_HALF - 0.08, TR_HALF, 0.36, TR_DECK - 0.06, -TR_HW, TR_HW);
-  block(m, "iron", TR_HALF, TR_HALF + 0.008, 0.38, TR_DECK - 0.08, -0.3, 0.3);
-  drawHook(m, TR_HALF, TR_HALF + 0.14, 0.46, 0.025);
-  for (const z of [-0.7, 0.7]) rods(m, "iron", [[TR_HALF, 0.5, z - 0.08], [TR_HALF + 0.16, 0.5, z - 0.08], [TR_HALF + 0.16, 0.5, z + 0.08], [TR_HALF, 0.5, z + 0.08]], 0.016, 5);
-}
-
-function trolleyBody(m: MeshBuilder): void {
-  const y = axleY(TR_WHEEL);
-  m.scope("running gear", () => {
-    wheelset(m, "wheelset-1", TR_AXLE_X, TR_WHEEL);
-    wheelset(m, "wheelset-2", -TR_AXLE_X, TR_WHEEL);
-    m.scope("frame", () => {
-      for (const s of [-1, 1]) {
-        // the inside frame and its bearings round the axles
-        block(m, "oxide", -TR_HALF + 0.08, TR_HALF - 0.08, 0.4, 0.5, ...side(s, 0.52, 0.58));
-        for (const x of [-TR_AXLE_X, TR_AXLE_X]) block(m, "oxide", x - 0.08, x + 0.08, y - 0.06, 0.42, ...side(s, 0.5, 0.6));
-      }
-      for (const x of [-0.95, -0.25, 0.25, 0.95]) block(m, "deckWood", x - 0.04, x + 0.04, 0.5, TR_DECK - 0.06, -TR_HW + 0.02, TR_HW - 0.02);
-    });
-    m.scope("front end", () => trolleyEnd(m));
-    m.scope("rear end", () => m.turned(0, () => trolleyEnd(m)));
-    m.scope("brake", () => {
-      // the blocks ahead of the front wheels on a beam, the rod up to the lever
-      const xb = TR_AXLE_X + TR_WHEEL.r + 0.035;
-      for (const s of [-1, 1]) block(m, "iron", xb - 0.03, xb + 0.03, y - 0.09, y + 0.09, ...side(s, 0.68, 0.78));
-      m.rod("iron", [xb, y, -0.74], [xb, y, 0.74], 0.018, 5);
-      m.rod("iron", [xb, y, 0.62], [0.8, TR_DECK - 0.02, 0.84], 0.014, 4);
-    });
-  });
-  m.scope("deck", () => {
-    const n = 6;
-    const pw = (2 * TR_HW) / n;
-    for (let k = 0; k < n; k++) block(m, k % 2 ? "deckWood" : "plank", -TR_HALF, TR_HALF, TR_DECK - 0.06, TR_DECK, -TR_HW + k * pw + 0.006, -TR_HW + (k + 1) * pw - 0.006);
-  });
-  m.scope("benches", () => {
-    m.scope("front bench", () => trolleyBench(m));
-    m.scope("rear bench", () => m.turned(0, () => trolleyBench(m)));
-    // the shared back: three slats on posts
-    const y = TR_DECK + 0.42;
-    for (const h of [0.1, 0.24, 0.38]) block(m, "seatWood", -0.025, 0.025, y + h, y + h + 0.09, -0.76, 0.76);
-    for (const z of [-0.72, 0, 0.72]) block(m, "oxide", -0.02, 0.02, TR_DECK, y + 0.5, z - 0.025, z + 0.025);
-  });
-  m.scope("handbrake", () => {
-    // the lever at the front right corner, its toothed quadrant and the knob
-    const [px, pz] = [0.82, 0.84];
-    m.rod("iron", [px, TR_DECK, pz], [px - 0.16, TR_DECK + 0.78, pz], 0.02, 6);
-    m.rod("oxide", [px - 0.16, TR_DECK + 0.78, pz], [px - 0.17, TR_DECK + 0.88, pz], 0.03, 6);
-    const q = arcPts(px, TR_DECK, 0.34, 0.5 * Math.PI - 0.5, 0.5 * Math.PI + 0.35, 4).map(([x, yy]) => [x, yy, pz + 0.04] as Vec3);
-    rods(m, "iron", q, 0.014, 4);
-    for (const p of [q[0]!, q[q.length - 1]!]) m.rod("iron", [p[0], TR_DECK, pz + 0.04], p, 0.012, 4);
-    block(m, "iron", px - 0.06, px + 0.06, TR_DECK, TR_DECK + 0.03, pz - 0.04, pz + 0.07);
-  });
-}
-
-function trolleyLod(m: MeshBuilder): void {
-  lodBlock(m, -TR_HALF, TR_HALF, 0.4, TR_DECK, -TR_HW, TR_HW, { side: "deckWood" });
-  lodBlock(m, -0.45, 0.45, TR_DECK, TR_DECK + 0.42, -0.76, 0.76, { side: false, end: "oxide", top: "seatWood" });
-  lodBlock(m, -0.03, 0.03, TR_DECK + 0.42, TR_DECK + 0.92, -0.76, 0.76, { side: "seatWood" });
-  for (const x of [-TR_AXLE_X, TR_AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, TR_WHEEL.r, ...side(s, 0.67, 0.8), 8);
-}
+// 4. the platelayers' trolley (animalRailTrolley.ts)
 
 const TROLLEY: AnimalVehicleSpec = {
   id: "veh-animal-rail-trolley",
   title: "Platelayers' Trolley",
   kind: "rail",
   catalog: WAGON_CATALOG,
-  palette: PALETTE,
+  palette: TROLLEY_PALETTE,
   weight: 0.45,
   maxspeed: 20,
-  hitch: [TR_HALF + 0.14, 0.46, 0],
-  reins: [0.75, TR_DECK + 0.62, 0],
+  hitch: TROLLEY_HITCH,
+  reins: TROLLEY_REINS,
   body: trolleyBody,
-  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: 2 * TR_WHEEL.r }],
+  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: TROLLEY_WHEEL_D }],
   lod: trolleyLod,
   references: "animal-rail-trolley",
 };

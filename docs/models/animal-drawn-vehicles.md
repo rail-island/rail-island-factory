@@ -6,7 +6,7 @@ hitched on rail and on the road, the trailer, the budget, the distant model, gam
 sounds, OpenTTD, references, deviations and tests. The former horse tram is the double-deck car.
 **Code** - `generator/animalVehicleKit.ts` (`AnimalVehicleSpec`, `buildAnimalVehicle`,
 `buildAnimalVehicleLod`, `animalVehicleDesign`), `generator/animalTrams.ts`,
-`generator/animalRail.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
+`generator/animalRail.ts`, `generator/animalRailTrolley.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
 `generator/coachKit.ts` (the road coaches' wheels, fore-carriage and curved coachwork), `generator/draftAnimals.ts` (the team),
 `generator/rig.ts` (`VehicleRig.team`), `generator/soundMapping.ts` (`teamSounds`),
 `generator/openttdTable.ts`, `generator/factTable.ts`, `test/animalDrawn.test.ts`
@@ -26,7 +26,7 @@ sounds, OpenTTD, references, deviations and tests. The former horse tram is the 
 | `animal-rail-budweis-coach` | Budweis-Linz Coach | rail, 1106 mm | the Ceske Budejovice - Linz horse railway's "Hannibal" (1832) | 4.24 x 1.6 x 3.35 | 1.8 t, 15 km/h |
 | `animal-rail-budweis-wagon` | Budweis-Linz Goods Wagon | rail, 1106 mm | the same railway's open salt wagon (the Kerschbaum replica) | 3.8 x 1.68 x 1.63 | 1.0 t, 12 km/h |
 | `animal-rail-mine-tub` | Mine Tub | rail, 600 mm | a pit-pony hauled coal tub | 1.75 x 0.9 x 1.1 | 0.35 t, 10 km/h |
-| `animal-rail-trolley` | Platelayers' Trolley | rail, 1435 mm | a platelayers' trolley with benches for six | 2.45 x 1.84 x 1.54 | 0.45 t, 20 km/h |
+| `animal-rail-trolley` | Platelayers' Trolley | rail, 1435 mm | the platelayers' hand trolleys of 502482 and 9036T, with benches for six | 2.48 x 1.68 x 1.53 | 0.45 t, 20 km/h |
 | `animal-bus-knifeboard-omnibus` | Knifeboard Omnibus | road | the London knifeboard horse buses (1850s-1880s) | 4.4 x 1.9 x 3.05 | 1.4 t, 15 km/h |
 | `animal-bus-stagecoach` | Concord Stagecoach | road | Abbot-Downing Concord coaches | 4.2 x 1.8 x 2.8 | 1.1 t, 20 km/h |
 | `animal-bus-paris-omnibus` | Paris Omnibus | road | the Compagnie generale des omnibus cars with their imperiale | 5.35 x 2.0 x 3.6 | 2.6 t, 15 km/h |
@@ -99,7 +99,10 @@ and seat counts are estimates (approx.). What each tram shows of its prototype i
 `generator/horsecarParts.ts`. The trams all run on standard-gauge treads, the Douglas
 car's 914 mm gauge noted only in its sources. A road coach's front wheels are sized so the rear
 wheel's turn is a whole number of quarter turns of theirs (`rollAll`: one clip rolls both), so
-they differ slightly from the photographs. The Budweis-Linz coach is one closed compartment with a
+they differ slightly from the photographs. The platelayers' trolley (`animalRailTrolley.ts`,
+`test/face-animal-rail-trolley.test.ts`) is a thin flat platform - two plain sheets with one crosswise joint
+in a shallow steel edge - over black frame bars and eight-hole flanged wheels clear below its sides, after two
+hand-pushed trolleys; its benches, handbrake and hitch are the model's own. The Budweis-Linz coach is one closed compartment with a
 hooded seat at each end, as "Hannibal" is. The paired horses' collars touch a little in the
 pair; any species may pull any vehicle, so some pairings are unhistorical by design.
 
