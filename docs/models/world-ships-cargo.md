@@ -1,7 +1,7 @@
 # World ships: cargo and service
 
 **Covers** - the 49 cargo and service ships of the world fleet: container ships, tankers, gas and bulk carriers, ro-ro, heavy-lift and general cargo ships, river cargo, tugs, fishing vessels, icebreakers and research ships, offshore, rescue and pilot craft; their sizes, datums, parameters and deviations.
-**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
+**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/craneVessel.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
 **See also** - [loads.md](loads.md), [world-ships.md](world-ships.md) (the kit, datums, budgets, OpenTTD and checks), [world-ships-passenger.md](world-ships-passenger.md), [world-fleet.md](world-fleet.md)
 
 Sizes are the built model's: length over the hull (a bowsprit or a stern wheel aside), the
@@ -54,6 +54,13 @@ livery: three rounded chutes under the stern, the notched white strake over the 
 across the whole ship (one facing forward, one aft) with panes leaning out, two teal casings between them, the lattice
 mast, lifeboats on struts, two crane bays over the forecastle; aft the folded A-frame, two stowed cranes, the launching
 frame, the cable lines and the linear engine. No name or mark. Under water it is guessed; the ship has no rudder, the kit's is drawn.
+
+The crane vessel (`craneVessel.ts`, `test/face-crane-vessel.test.ts`) is SSCV Sleipnir, measured from ten photographs: two
+pontoons, eight columns (the middle ones waisted, the stern corners cut away) and a 182 m deck box; 220 m is the length from
+the crane houses' counterweights to the helideck over the bow. Two cranes on tubs at the stern, each with an A-frame leaning
+together to a small cap and a two-legged lattice boom with a plated head and a red jib; the house in nine levels on the port
+bow, its wheelhouse aft; nine freefall boats, funnel walls, the bow's auxiliary crane. No name, mark or emblem. The
+starboard boom stands at 52 degrees (the model's height), the port one at 38. The pontoons' under-water shape is guessed.
 
 Notes:
 
@@ -134,7 +141,7 @@ Notes:
 | `veh-ship-hopper-dredger` | Trailing Suction Hopper Dredger | 150.0 x 32.0 x 37.4 | 11.0 (0.2941) | bulbous / transom | 7048 (99) | - |
 | `veh-ship-supply-vessel` | Platform Supply Vessel | 89.0 x 19.0 x 30.0 | 6.3 (0.21) | raked / transom | 5427 (99) | livery: red, blue, orange |
 | `veh-ship-anchor-handler` | Anchor Handling Tug | 91.0 x 22.0 x 33.9 | 7.8 (0.2301) | raked / transom | 5591 (99) | - |
-| `veh-ship-crane-vessel` | Semi-Submersible Crane Vessel | 220.0 x 102.0 x 184.1 | 12.0 (0.0652) | barge / sternwheel, twin | 15012 (94) | - |
+| `veh-ship-crane-vessel` | Semi-Submersible Crane Vessel | 220.0 x 102.0 x 184.1 | 12.0 (0.0652) | barge / sternwheel, twin | 24998 (99) | - |
 | `veh-ship-drillship` | Drillship | 228.0 x 42.0 x 96.0 | 12.0 (0.125) | raked / transom | 9560 (93) | - |
 | `veh-ship-fireboat` | Fire Fighter | 40.5 x 9.1 x 14.5 | 3.0 (0.2062) | raked / cruiser | 4818 (99) | - |
 | `veh-ship-rnli-shannon` | RNLI Shannon Class | 13.6 x 4.5 x 5.8 | 0.9 (0.1552) | raked / transom | 2672 (93) | - |

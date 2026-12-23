@@ -1647,6 +1647,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: SLEIPNIR (50504958661).jpg", url: "https://commons.wikimedia.org/wiki/File:SLEIPNIR_(50504958661).jpg" },
     { title: "Wikimedia Commons: Sleipnir in Haugesund, Norway.jpg", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_in_Haugesund,_Norway.jpg" },
     { title: "Wikimedia Commons: Sleipnir2.jpg", url: "https://commons.wikimedia.org/wiki/File:Sleipnir2.jpg" },
+    { title: "Wikimedia Commons: SLEIPNIR (51089782223).jpg", url: "https://commons.wikimedia.org/wiki/File:SLEIPNIR_(51089782223).jpg" },
+    { title: "Wikimedia Commons: Sleipnir (ship, 2019) IMO 9781425 Calandkanaal pic5.JPG", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_(ship,_2019)_IMO_9781425_Calandkanaal_pic5.JPG" },
+    { title: "Wikimedia Commons: Sleipnir (ship, 2019) IMO 9781425 Calandkanaal pic11.JPG", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_(ship,_2019)_IMO_9781425_Calandkanaal_pic11.JPG" },
+    { title: "Wikimedia Commons: SLEIPNIR & KOLGA (49688119148).jpg", url: "https://commons.wikimedia.org/wiki/File:SLEIPNIR_%26_KOLGA_(49688119148).jpg" },
+    { title: "Wikimedia Commons: Sleipnir (ship, 2019) IMO 9781425 Calandkanaal pic13.JPG", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_(ship,_2019)_IMO_9781425_Calandkanaal_pic13.JPG" },
   ],
   "proc-vehicle-ship-cutty-sark": [
     { title: "Wikipedia: Cutty Sark", url: "https://en.wikipedia.org/wiki/Cutty_Sark" },
