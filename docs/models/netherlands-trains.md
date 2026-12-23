@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts`, `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts`, `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlIcng.ts`, `nlFlirt.ts`, `nlV250.ts`, `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts`, `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts`, `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts`, `nlV250.ts`, `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -119,12 +119,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   degrees under the light grey cap; the blue sweeping over the cab roof; the band starting in
   a point behind the cab door over the leading bogie. One single-arm pantograph on car 2 (the
   SLT-VI may carry a second). Jacobs bogies share the end bogies' 2.3 m wheelbase.
-- **SNG** (`nlSng.ts`). The CAF Civity front after 2302, 2324, 2340, 2348, 2710 and a Lelystad
-  unit: the grey bumper round the open recess, the slanted lamp housings, the windscreen raked
-  about 35 degrees, the big raked cab side window from the pillar to the white swoosh, the
-  yellow front worn since 2022. End cars 21.68 m, intermediate cars 16.2 m on Jacobs bogies;
-  two 1.3 m doors a side on every car; NS blue #2340a0 with the logo on every car's white band;
-  a pantograph over each end car's inner end. Not drawn: the yellow line's rise over the bogie.
+- **SNG** (`nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`). Measured with cameras fitted jointly to 2302,
+  2324, 2340, 2710 and a Lelystad unit: the grey bumper round the open coupler bay, wedge lamps from
+  1.6 to 2.08 m wrapped round the corners, the windscreen raked 38 degrees, the yellow front of 2022
+  running up its pillars, one white band round the pointed cab window, the blue wedge and the cab door
+  behind it. End cars 21.68 m, intermediate cars 16.2 m on Jacobs bogies; the white band over the
+  yellow line, both stepping up over every bogie; a pantograph over each end car's inner end.
+  Simplified: both ends of the three-car unit carry first class. Guessed: the covers on the roof's top.
 - **ICNG** (`nlIcng.ts`). Measured on 3146 side-on: the lower front upright round the rounded
   coupler opening, the black teardrop lamp housings on its corners, the windscreen raked about
   45 degrees in a thin black frame, the yellow cap reaching the crown 2.4 m back. The blue

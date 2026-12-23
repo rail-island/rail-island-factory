@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 2.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 4.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 6.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 8.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 10.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R07",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/right-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 12.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R08",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 14.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 16.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 18.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/window-11/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 18.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "R12",
@@ -202,7 +202,7 @@
     31
    ],
    "nodes": [
-    "body/right-side/window-12/frame"
+    "body/right-side/window-11/frame"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
@@ -221,8 +221,8 @@
    "nodes": [
     "body/right-side/door-1/outline"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door edges read from the seam columns and the leaf colour; +/- two pixels."
+   "tolerancePixels": 5,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "R14",
@@ -255,8 +255,8 @@
    "nodes": [
     "body/right-side/door-2/outline"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door edges read from the seam columns and the leaf colour; +/- two pixels."
+   "tolerancePixels": 5,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "R16",
@@ -323,8 +323,8 @@
    "nodes": [
     "body/left-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 2.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L03",
@@ -340,8 +340,8 @@
    "nodes": [
     "body/left-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 4.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L04",
@@ -357,8 +357,8 @@
    "nodes": [
     "body/left-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 6.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L05",
@@ -374,8 +374,8 @@
    "nodes": [
     "body/left-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 8.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L06",
@@ -391,8 +391,8 @@
    "nodes": [
     "body/left-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 10.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L07",
@@ -408,8 +408,8 @@
    "nodes": [
     "body/left-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 12.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L08",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 14.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L09",
@@ -442,8 +442,8 @@
    "nodes": [
     "body/left-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 16.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L10",
@@ -459,8 +459,8 @@
    "nodes": [
     "body/left-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 18.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L11",
@@ -476,8 +476,8 @@
    "nodes": [
     "body/left-side/window-11/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 18.5,
+   "uncertainty": "photo-praha-hlavni-nadrazi-vuz-apeer.jpg shows nine wide windows at 2.1 m between the toilets; the BMP has ten at 1.9 m."
   },
   {
    "id": "L12",
@@ -491,7 +491,7 @@
     31
    ],
    "nodes": [
-    "body/left-side/window-12/frame"
+    "body/left-side/window-11/frame"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
@@ -510,8 +510,8 @@
    "nodes": [
     "body/left-side/door-1/outline"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door edges read from the seam columns and the leaf colour; +/- two pixels."
+   "tolerancePixels": 5,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "L14",
@@ -544,8 +544,8 @@
    "nodes": [
     "body/left-side/door-2/outline"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door edges read from the seam columns and the leaf colour; +/- two pixels."
+   "tolerancePixels": 5,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "L16",
@@ -595,8 +595,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3,
+   "uncertainty": "The photographs show rubber rollers 1.8 m over all, their head roll above the BMP's frame."
   },
   {
    "id": "B02",
@@ -629,8 +629,8 @@
    "nodes": [
     "rear-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.5,
+   "uncertainty": "photo-aeer-61-56-19-70-044-1.jpg shows a single end door with one long slot of glass."
   },
   {
    "id": "B04",
@@ -644,10 +644,10 @@
     29
    ],
    "nodes": [
-    "rear-end/end-door/window-2/frame"
+    "rear-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6,
+   "uncertainty": "photo-aeer-61-56-19-70-044-1.jpg shows a single end door with one long slot of glass."
   },
   {
    "id": "B05",
@@ -663,8 +663,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show larger round lamps, lower and further out."
   },
   {
    "id": "B06",
@@ -680,8 +680,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show larger round lamps, lower and further out."
   },
   {
    "id": "B07",
@@ -731,8 +731,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3,
+   "uncertainty": "The photographs show rubber rollers 1.8 m over all, their head roll above the BMP's frame."
   },
   {
    "id": "F02",
@@ -765,8 +765,8 @@
    "nodes": [
     "front-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.5,
+   "uncertainty": "photo-aeer-61-56-19-70-044-1.jpg shows a single end door with one long slot of glass."
   },
   {
    "id": "F04",
@@ -780,10 +780,10 @@
     29
    ],
    "nodes": [
-    "front-end/end-door/window-2/frame"
+    "front-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6,
+   "uncertainty": "photo-aeer-61-56-19-70-044-1.jpg shows a single end door with one long slot of glass."
   },
   {
    "id": "F05",
@@ -799,8 +799,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show larger round lamps, lower and further out."
   },
   {
    "id": "F06",
@@ -816,8 +816,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show larger round lamps, lower and further out."
   },
   {
    "id": "F07",

@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edges of the door window; +/- one pixel."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "R12",
@@ -272,8 +272,8 @@
    "nodes": [
     "body/right-side/door-3/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edges of the door window; +/- one pixel."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "R17",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/right-side/class-marks"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Union of the class-mark patches; the numerals are drawn narrower than a plate."
+   "tolerancePixels": 2,
+   "uncertainty": "The numeral stands in a thin frame that reaches under it, as on photo-praha-hlavni-nadrazi-vuz-apeer.jpg."
   },
   {
    "id": "R18",
@@ -493,8 +493,8 @@
    "nodes": [
     "body/left-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edges of the door window; +/- one pixel."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "L12",
@@ -578,8 +578,8 @@
    "nodes": [
     "body/left-side/door-3/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edges of the door window; +/- one pixel."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "L17",
@@ -595,8 +595,8 @@
    "nodes": [
     "body/left-side/class-marks"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Union of the class-mark patches; the numerals are drawn narrower than a plate."
+   "tolerancePixels": 2,
+   "uncertainty": "The numeral stands in a thin frame that reaches under it, as on photo-praha-hlavni-nadrazi-vuz-apeer.jpg."
   },
   {
    "id": "L18",
@@ -629,8 +629,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3,
+   "uncertainty": "The photographs show rubber rollers 1.8 m over all, their head roll above the BMP's frame."
   },
   {
    "id": "B02",
@@ -765,8 +765,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3,
+   "uncertainty": "The photographs show rubber rollers 1.8 m over all, their head roll above the BMP's frame."
   },
   {
    "id": "F02",

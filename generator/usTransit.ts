@@ -48,7 +48,7 @@ export interface CarDef {
   /** Window rows: their sill and head, their d spans, frame paint; `onSide` (+1 or -1) a row on that side only (default both); `cornerR` rounds the frame's and the glass's corners (default square); `glass` the panes' paint (default "glass": a frosted toilet window). */
   windows: ReadonlyArray<{ y: readonly [number, number]; spans: ReadonlyArray<readonly [number, number]>; frame: string; onSide?: number; cornerR?: number; glass?: string }>;
   /** Passenger doors on both sides: d spans, sill and head, the leaf's window; `spanSides[i]` (+1 or -1) puts span i on that side only (default both); `glassCornerR` rounds a pair of narrow leaf windows (`glassW`, `glassPair`), or a single one (`glassW` alone: a porthole) (default square); `glassSurround` sets those rounded windows in a rubber surround with a bright rim (default none). */
-  doors: { spans: ReadonlyArray<readonly [number, number]>; y: readonly [number, number]; glass: readonly [number, number]; slides?: readonly number[]; glassW?: number; glassPair?: number; spanSides?: readonly number[]; glassCornerR?: number; glassSurround?: boolean; glassInward?: number; leafEdgeStripe?: { w: number; mat: string; glassShift?: number }; leafShapes?: ReadonlyArray<LeafShape> };
+  doors: { spans: ReadonlyArray<readonly [number, number]>; y: readonly [number, number]; glass: readonly [number, number]; /** Leaves without a window. */ blind?: boolean; slides?: readonly number[]; glassW?: number; glassPair?: number; spanSides?: readonly number[]; glassCornerR?: number; glassSurround?: boolean; glassInward?: number; leafEdgeStripe?: { w: number; mat: string; glassShift?: number }; leafShapes?: ReadonlyArray<LeafShape> };
   /** The door leaves' own paint bands (default the side's bands). */
   doorBands?: readonly Band[];
   /** Door leaf i's own paint bands, over `doorBands` (undefined keeps them): the WESTbahn KISS end car's blue and lime doors. */
@@ -124,7 +124,7 @@ function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number,
   const k = LEAF_INSET;
   m.scope("outline", () => {
     // on a body whose doors follow it in below the belly the jambs bend there too
-    const belly = b.Y((d0 + d1) / 2), bends = b.tucked === true && y0 < belly && belly < y1;
+    const belly = b.Y((d0 + d1) / 2), bends = b.foldLower === true && y0 < belly && belly < y1;
     for (const [a, e] of [[d0, d0 + k], [d1 - k, d1]] as const) {
       sidePanel(m, b, X, s, "rubber", a, e, y0, bends ? belly : y1, 0.004, 0.03);
       if (bends) sidePanel(m, b, X, s, "rubber", a, e, belly, y1, 0.004, 0.03);
@@ -157,7 +157,7 @@ function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number,
           sideDecal(mm, b, X, s, q.mat, tris, 0.0105);
         }
       });
-      mm.scope("glass", () => {
+      if (!c.doors.blind) mm.scope("glass", () => {
         // a narrow window centred on the leaf, or the leaf's full width
         // `glassInward` (default 0) moves a narrow window off the leaf's centre toward the car's middle (a folding door's inner leaf)
         const w = c.doors.glassW, pair = c.doors.glassPair;

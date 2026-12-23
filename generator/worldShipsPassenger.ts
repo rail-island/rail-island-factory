@@ -9,6 +9,7 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";
 import { hullGeometry, shipLod, worldShip, type HullForm, type Item, type ShipSpec, type Tier } from "./hullKit.ts";
+import { stadtLuzern, stadtLuzernLod, stadtLuzernSpec } from "./stadtLuzern.ts";
 import { colourParam, detailed, exhausts, fittings, funnel, liferafts, liveryParam, mast, passengerFittings, pick, shipDesigns, type WorldShip } from "./worldShips.ts";
 
 /** A rod between two points (u, y, z). */
@@ -409,64 +410,8 @@ export function jetfoilSpec(p?: ParamValues): ShipSpec {
 // ---------------------------------------------------------------------------
 // paddle steamers and river boats
 
-// DS Stadt Luzern (1928), Lake Lucerne: the shaft at 0.41 L (side photograph), the paddle boxes closed
-// in the sponson houses flush with the main deck's walls, 15.2 m over them; the saloon below the upper
-// deck aft, the upper saloon under a flat roof, the bridge-deck house with the wheelhouse on it ahead
-// of the white funnel with its black top and red cowls; the promenade deck forward over the open main
-// deck on stanchions, two tall masts, the plumb stem.
-export function swissPaddleSpec(): ShipSpec {
-  const L = 63.5;
-  const D = 3.9;
-  const U = D + 2.9; // the upper (promenade) deck
-  const wheel = 26;
-  const box: readonly [number, number] = [20.6, 31.4];
-  return {
-    kind: "passenger",
-    hull: { fine: true, length: L, beam: 7.8, depth: D, draft: 1.6, bow: "plumb", stern: "cruiser", section: "round", entry: 0.3, run: 0.22, sheer: [0.5, 1.4], boot: 0.25, stripe: 0.22, screws: 0 },
-    livery: { hull: "#f2f0ea", stripe: "#1d2024", bottom: "#5c2a22", boot: "#7a2e24", deck: "#8a5a33", house: "#f2f0ea", funnel: "#f2efe6", red: "#c23128", roof: "#e6e4de" },
-    items: detailed([
-      { k: "tier", u: [2.5, box[1]], y: [D - 0.1, U], inset: 0.2, round: [3, 0], top: "deck", windows: [{ y: 0.8, h: 1.3, w: 1.1, pitch: 1.75, to: box[0] - 0.8 }], name: "saloon" },
-      { k: "tier", u: [box[1], 44], y: [D - 0.1, U - 0.3], hw: 3, round: [0, 1.5], windows: [{ y: 0.8, h: 1.2, w: 1, pitch: 1.7 }], name: "forward saloon" },
-      { k: "tier", u: [box[1], 54.5], y: [U - 0.3, U], inset: -0.05, round: [0, 4], top: "deck", lip: 0, name: "promenade deck" },
-      ...[1, -1].flatMap((sd): Item[] => ([[34.5, 3.6], [38, 3.6], [41.5, 3.55], [45, 3.45], [48.5, 3.2], [52, 2.6]] as const).map(([u, z]): Item => ({ k: "cyl", u, z: sd * z, y: [D - 0.1, U - 0.3], r: 0.09, n: 6, mat: "house", name: "stanchion" }))),
-      { k: "box", u: box, z: [-7.65, 7.65], y: [U - 0.2, U], mat: "deck", name: "paddle bridge" },
-      {
-        k: "paddle", u: wheel, r: 2.3, w: 2.8, z: 5.75, y: 3.4, mat: "red", rays: "house",
-        casing: { u: box, y: [2.6, U - 0.2], out: 7.6, mat: "house", fan: "black", fanAt: [D + 0.25, 1.6], lights: { at: [22, 23.5, 29.5, 30.6], y: D + 1.6, r: 0.22 } },
-        sponson: { u: [15, 37.5], y: D, t: 0.4, taper: 4.5, mat: "house", deck: "deck", edge: "black" },
-      },
-      { k: "tier", u: [12, 23.4], y: [U, U + 2.4], hw: 3.5, lip: 0, windows: [{ y: 0.6, h: 1.2, w: 1.1, pitch: 1.6 }], name: "upper saloon" },
-      { k: "box", u: [3.6, 23.6], z: [-3.75, 3.75], y: [U + 2.4, U + 2.6], mat: "white", name: "upper deck roof" },
-      ...[1, -1].flatMap((sd): Item[] => [5.6, 8.8].map((u): Item => ({ k: "cyl", u, z: sd * 3.55, y: [U, U + 2.4], r: 0.06, n: 6, mat: "white", name: "roof post" }))),
-      { k: "tier", u: [26.6, 34.4], y: [U, U + 2.5], hw: 3.4, lip: 0, top: "roof", windows: [{ y: 0.6, h: 1.2, w: 1.1, pitch: 1.6 }], name: "bridge deck house" },
-      { k: "tier", u: [29.8, 34], y: [U + 2.5, U + 5.1], hw: 2, top: "white", front: { y: 1.1, h: 1, w: 0.7, n: 4 }, windows: [{ y: 1.1, h: 1, w: 0.8, pitch: 1.1 }], name: "wheelhouse" },
-      funnel([wheel - 2, wheel + 0.2], 1.05, [U, 16.4], [["funnel", 0.85], ["black", 1]], 0.15),
-      { k: "vents", at: [[27.5, 1.7], [27.5, -1.7]], y: U + 2.5, h: 1.5, r: 0.32, cowl: true, mat: "red", name: "funnel cowls" },
-      { k: "vents", at: [[35.2, 2.8], [35.2, -2.8]], y: U, h: 1.1, r: 0.28, cowl: true, mat: "red", name: "forward cowls" },
-      // the two masts, raked aft as on the photographs, with their shrouds and stays
-      { k: "rod", a: [13, U + 2.6, 0], b: [10.6, 22, 0], r: 0.13, n: 8, mat: "spar", name: "mainmast" },
-      { k: "rod", a: [39, U, 0], b: [36.4, 24.5, 0], r: 0.15, n: 8, mat: "spar", name: "foremast" },
-      ...[1, -1].flatMap((sd): Item[] => [
-        { k: "rod", a: [10.7, 21.4, 0], b: [8.5, U + 2.6, sd * 3.6], r: 0.025, mat: "rope", name: "mainmast shroud" },
-        { k: "rod", a: [36.5, 23.8, 0], b: [35, U, sd * 3.7], r: 0.025, mat: "rope", name: "foremast shroud" },
-      ]),
-      { k: "rod", a: [36.4, 24.2, 0], b: [L - 0.7, D + 6.3, 0], r: 0.025, mat: "rope", name: "forestay" },
-      { k: "rod", a: [10.6, 21.7, 0], b: [36.4, 24, 0], r: 0.025, mat: "rope", name: "masthead stay" },
-      { k: "rod", a: [10.6, 21.7, 0], b: [0.8, D + 5, 0], r: 0.025, mat: "rope", name: "backstay" },
-      { k: "boats", at: [23.2], z: 6.3, y: U + 0.6, len: 5, r: 0.6, mat: "white", name: "lifeboats" },
-      { k: "rail", u: [5.5, 11.3], y: U, hw: 3.7, h: 0.95, name: "upper deck rail aft" },
-      { k: "rail", u: [box[0] + 0.2, box[1] - 0.2], y: U, hw: 7.5, h: 0.95, name: "paddle bridge rail" },
-      { k: "rail", u: [34.2, 47], y: U, hw: 3.75, h: 0.95, name: "promenade rail" },
-      { k: "bulwark", u: [37.6, L], h: 1.15, t: 0.2, mat: "hull", name: "main deck bulwark" },
-      { k: "edgeRail", u: [0.3, 2.5], h: 0.9, name: "after deck rail" },
-      { k: "portholes", u: [36, 58], y: D - 1.1, pitch: 2.2, r: 0.2, name: "hull lights forward" },
-      { k: "portholes", u: [3, 13], y: D - 1.1, pitch: 2.2, r: 0.2, name: "hull lights aft" },
-      ...[0.8, L - 0.7].map((u): Item => ({ k: "cyl", u, z: 0, y: [D + 0.4, D + 5], r: 0.06, mat: "spar", name: "flagstaff" })),
-      ...[1, -1].flatMap((sd): Item[] => [38, 45].map((u): Item => ({ k: "cyl", u, z: sd * 3.78, y: [U + 0.3, U + 0.9], r: 0.3, n: 8, mat: "red", name: "lifebuoy" }))),
-      ...passengerFittings({ L, B: 7.8, D, T: 1.6, fender: 0.15 }),
-    ]),
-  };
-}
+// DS Stadt Luzern (1928), Lake Lucerne: measured, drawn and described in stadtLuzern.ts.
+export function swissPaddleSpec(): ShipSpec { return stadtLuzernSpec(); }
 
 export function sternwheelerSpec(): ShipSpec {
   const L = 116;
@@ -1043,8 +988,8 @@ export function shipRaketa(): MeshBuilder { return worldShip(raketaSpec()); }
 export function shipRaketaLod(): MeshBuilder { return shipLod(raketaSpec()); }
 export function shipJetfoil(p?: ParamValues): MeshBuilder { return worldShip(jetfoilSpec(p)); }
 export function shipJetfoilLod(p?: ParamValues): MeshBuilder { return shipLod(jetfoilSpec(p)); }
-export function shipSwissPaddle(): MeshBuilder { return worldShip(swissPaddleSpec()); }
-export function shipSwissPaddleLod(): MeshBuilder { return shipLod(swissPaddleSpec()); }
+export function shipSwissPaddle(): MeshBuilder { return stadtLuzern(); }
+export function shipSwissPaddleLod(): MeshBuilder { return stadtLuzernLod(); }
 export function shipSternwheeler(): MeshBuilder { return worldShip(sternwheelerSpec()); }
 export function shipSternwheelerLod(): MeshBuilder { return shipLod(sternwheelerSpec()); }
 export function shipElbePaddle(): MeshBuilder { return worldShip(elbePaddleSpec()); }

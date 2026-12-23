@@ -96,7 +96,7 @@ const COACH_C = 4.43;
 
 const body = (v: Version): Pick<ShinkansenSeries, "W" | "Y" | "S" | "lean" | "B" | "A" | "arc" | "tiltSection" | "nose" | "windscreen" | "lamps" | "cabFace" | "wholeSkirt"> => {
   const b = SECTION[v];
-  return { W: b.W, Y: b.Y, S: b.S, lean: b.lean, B: b.B, A: b.A, arc: b.arc, tiltSection: { wa: b.wa / b.W, wl: b.wl / b.W, roofPower: b.roofPower, tucked: true }, nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: v === "A" ? CR200J_FACE : FACE_C, wholeSkirt: true };
+  return { W: b.W, Y: b.Y, S: b.S, lean: b.lean, B: b.B, A: b.A, arc: b.arc, tiltSection: { wa: b.wa / b.W, wl: b.wl / b.W, roofPower: b.roofPower, foldLower: true }, nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: v === "A" ? CR200J_FACE : FACE_C, wholeSkirt: true };
 };
 
 /**

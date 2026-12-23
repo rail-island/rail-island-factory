@@ -85,12 +85,14 @@ combinations hashed before and after):
   its rear end slanted (the FV-Dosto's red);
 - `endBogies`, `endSides` - a locomotive end car: its bogies at given d behind the nose
   (centred under its body, not the coaches' rule) and its own side windows and doors in
-  place of the passenger layout (the IC225's Class 91, the HST's Class 43, the Eurostar's power cars); `endGrilles` -
+  place of the passenger layout (the IC225's Class 91, the HST's Class 43, the Eurostar's power cars),
+  `endCrewDoor` its windowless crew door's sill and head; `endGrilles` -
   its side grilles with vertical slats (the Class 43's radiator); `midBogies` - an
   intermediate car's bogies at given d behind its +X end (the Allegra's low-floor middle car,
   a bogie near each end); `pantographAt` - where the raised pantograph stands, d behind the
   body's +X end of the car raising it (default 1.5 m ahead of the rear bogie; the Allegra's
-  over the cab, the FLIRT's over its leading bogie), in the distant model too;
+  over the cab, the FLIRT's over its leading bogie), in the distant model too; `pantographSeat` - the
+  height it stands at without the plinth under it (the Eurostar's open roof well);
 - `jacobs` - Jacobs bogies: one bogie centred on each joint, carrying both cars (the cabin
   stops short of their skirt cuts), the end car's leading bogie at `endBogies[0]` (the SBB
   FLIRT, the DB 423, the SVT 877). A car shown alone keeps at each inner end only its own half
@@ -238,7 +240,7 @@ combinations hashed before and after):
   `drawBogie` - a bogie of the series' own in place of the kit's, `drawJacobsBogie` - the same for the Jacobs bogies under the joints (the TGV M, the Talent 4024), `wholeSkirt` - the skirt uncut over the bogies (the Vande Bharat);
   `bolster` - the height the body rests on the bogies' springs at (default `B`), for a skirt reaching below the
   bogie frames (the Iryo S-109, the CRH380A);
-  `tiltSection` (its `tucked` lets doors and panels follow the side in below the belly: the CR200J) - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
+  `tiltSection` (its `foldLower` lets doors and panels follow the side in below the belly: the CR200J, the Class 800) - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
   0.9) and the roof arc's superellipse power, the body tucked in under the belly (with a `lean` over 1 the side
   widening up to the shoulder) and drawn in over a flatter roof (the ICE T's); `doorGlassR` - the door leaf's
   single window rounded (half its `doorGlassW`: the ICE T's porthole);

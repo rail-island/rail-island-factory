@@ -1,7 +1,7 @@
 # Austria's units and coaches
 
 **Covers** - the eleven Austrian units and coaches: what each is built on, its parameters, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts` (with `atRailjetSkin.ts`, `atRailjetNose.ts`, `atRailjetCar.ts`), `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts`, `generator/atObb5022.ts`, `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts`; `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
+**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts` (with `atRailjetSkin.ts`, `atRailjetNose.ts`, `atRailjetCar.ts`), `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts` (with `atObb5047Body.ts`, `atObb5047Nose.ts`, `atObb5047Gear.ts`), `generator/atObb5022.ts` (with `atObb5022Nose.ts`, `atObb5022Car.ts`), `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts`; `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-locos.md](austria-locos.md), [shinkansen.md](shinkansen.md) (the series kit), [switzerland-trains.md](switzerland-trains.md) (the KISS and the Allegra)
 
 ## OBB Railjet (`proc-vehicle-obb-railjet`)
@@ -144,69 +144,20 @@
 
 ## OBB 5047 (`proc-vehicle-obb-5047`)
 
-| | |
-|---|---|
-| Built on | series kit, a `single` railcar with its own cab face at both ends (`atObb5047.ts`: `OBB5047`), `railcarUnderside` for the body low under the cabs and between the bogies, high over them; no kit change |
-| Parameters | `livery`: `trafficRed` (default, OBB red with the dark grey windscreen band, light grey body), `valousek` (the 1987 delivery paint: ivory, ultramarine and blood orange, the old emblem) |
-| Figures | Jenbacher Werke 1987 - 1995, 2'B', 25.42 m over the buffers (24.18 m tip to tip, buffers 0.62 m out), 2.9 m wide, 3.83 m high; bogies 4.1 m inside the tips, 2.2 m wheelbase, 840 mm wheels; 419 kW, 120 km/h, 43.7 t, 62 seats |
-| Number | 5047 011-1 (traffic red), 5047 001-2 (Valousek) |
-
-- **Face** (head-on photographs at about 142 and 180 px/m from the buffers): flat and upright to the lamps,
-  leaning back 0.1 m over the two windscreens (2.33 - 3.18 m, 1.02 m each either side of a 0.2 m pillar),
-  rounding into the roof from 3.45 m, the crown 0.75 m behind the tip; bevelled corners (0.25 m low, 0.12 m
-  beside the windscreens). Headlight and red tail lamp each side at 1.66 m, the roof lamp between two small
-  lamps at 3.62 m, the two grilles under the logo, the buffers out of the bodywork (no beam) over the plough.
-- **Side** (projective fits over the body ends and the windows' 2.0 m pitch on the 5047 011 and 5047 001
-  photographs, residuals 0.2 - 0.3 px): leading cab: the small cab window 0.34 - 0.65 m and the cab door's
-  window 0.8 - 1.25 m behind the tip, the passenger door 1.43 - 2.46 m; windows (2.02 - 2.87 m, alu frames
-  with a transom) 3.37 - 4.28, a narrow one 5.1 - 5.71, six on the pitch from 6.27, a narrow one at 17.6, two
-  more to 21.51 m; the rear door 22.2 - 23.25 m, next to the rear cab (no cab window there on this side).
-- **Paint**: traffic red - the red ends back to an edge slanting from 5.45 m at the foot to 3.55 m at the roof,
-  carried up the roof's edges, the dark grey band (1.95 - 3.27 m) from the face along the cab side to the door,
-  white doors. Valousek - ivory, a blood-orange stripe at 1.27 - 1.43 m, the ultramarine window band
-  (1.93 - 3.05 m) dropping to the stripe behind the orange door zone at each end, a blue roof edge; on the
-  face blue round the windscreens over the orange number band, the emblem on the ivory, the blue beam and
-  orange plough.
-- **Roof and gear**: the exhaust housing on the crown near the rear end (the engine is under the floor);
-  engine, cooler and tanks under the middle.
-- **Distant model**: the red (orange) end zones as side fields, the face's own bands.
-- **References**: `assets/obb-5047/` (eight Commons photographs, SOURCES.md).
-- **Deviations**: both sides carry the photographed side's layout (the cars differ side to side); the
-  delivery livery key is `valousek` (the photographs show ivory with blue and orange, not an all-orange
-  "blood orange" paint); width and height are estimates (no drawing found); the face's "OBB" is without
-  the umlaut; the Valousek face's blue band runs to the face's edges (an ivory rim on the prototype). Triangles: 15,764 (traffic red), 15,541 (Valousek); distant model 94 / 100.
+- **Built on** its own modules: `atObb5047Body.ts` (sides, chamfer, roof, doors, windows; the paint is cut into the surfaces, no layer lies on another), `atObb5047Nose.ts`, `atObb5047Gear.ts`; the liveries, the design and its own distant model in `atObb5047.ts`.
+- **Parameters**: `livery`: `trafficRed` (default, 5047 011-1), `valousek` (the 1987 delivery paint with the old emblem, 5047 001-2). 25.42 m over the buffers, 2'B', 840 mm wheels, 419 kW, 120 km/h, 43.7 t, 62 seats.
+- **Measured** in one adjustment of eight photographs (rms 1.2 px; tables in the modules): two flat face panels meeting in a sharp knee at 1.82 m, the upper raked back 0.4 m to the roof's edge, bevels closing to a point at the knee; one door behind the cab window at each end of each side; eleven windows 1.94 - 2.96 m on a 1.94 m pitch, the ninth narrow and frosted on the right side.
+- **References**: `assets/obb-5047/` (eleven Commons photographs, SOURCES.md).
+- **Deviations**: the leading end's roof fittings repeat the rear end's, the only end photographed from above; the underfloor behind the skirts is guessed; the wheelbase (1.95 m) is measured, not published. Triangles: 13,078 (traffic red), 13,302 (Valousek) with the cabin; distant model 98 / 100.
 
 ## OBB 5022 Desiro (`proc-vehicle-obb-5022`)
 
-| | |
-|---|---|
-| Built on | the series kit, spreading the DB 642's data (`generator/atObb5022.ts` on `BR642` from `deBr642.ts`): its body, face shape, Jacobs running gear, windows and doors; own face fields, liveries and fittings (the low window band split for the Cityjet); no kit change, DB 642 byte-identical |
-| Parameters | `unit` endCar / train; `livery` obb (the delivery "Schraegdesign", default) / cityjet (the repaint every unit wears since 2017) |
-| Figures | 41.7 m over the couplers, 2.83 m wide, B'2'B'; 70.3 t, 2 x 315 kW (5022 021 - 060 2 x 335 kW), 120 km/h; 117 seats (10 tip-up) |
-| Number | 5022 007-8 (delivery paint), 5022 051-6 (Cityjet) |
-
-- **Shape**: the DB 642's, unchanged (docs/models/germany-trains.md); the photographs show no difference
-  in body, face, windows, doors or roof equipment.
-- **Delivery paint** (Uebersbach photograph, scaled on the door 11.3 m behind the tip; Graz Hbf photograph):
-  silver sides over a dark grey skirt (0.82 m), no light stripe; the red front's rear edge leaning forward
-  from 6.45 m behind the tip at the skirt to 5.9 m at the window band's foot and 5.2 m at the roof (over the
-  first high-floor window's middle); the dark grey window bands (2.05 - 3.3 m over the high floor, 1.28 -
-  3.3 m over the low floor), light grey doors, the light grey cap; the red OBB letters (0.33 m) on the
-  silver ahead of the door.
-- **Face** (Graz Hbf and Graz Ostbahnhof photographs, about 230 px/m up the face): the white OBB letters
-  centred in the lamp panel (1.81 - 1.98 m) between the headlights, the display over them, the number on
-  the grey strip, the coupler's black recess across most of the face.
-- **Cityjet** (Pachern photograph): white over a red band to 2.02 m, the
-  low-floor windows reaching into it with red posts below 2.02 m; the red rising from 1.55 m at the face's
-  corners to the band's head behind the cab side window; no dark window band; the black cap, a red line
-  round the mask with white inside it, the white lamp panel under a red line with black lamp boxes and the
-  red OBB letters (the mask reaching down round the lamps as their boxes), the white number strip; dark
-  grey doors, a darker grey roof.
-- References: `assets/obb-5022/` (four Commons photographs). 14,784 triangles (end car, delivery paint;
-  Cityjet 15,966: the face's paint-edge tolerance 0.08 m), 27,052 the two-car train; distant model 100 a car.
-- Deviations: the S-Bahn Steiermark and other advertising paints are not drawn; the side's class figure
-  "2" and small markings are left out; the Cityjet's red shades are drawn as one, the white gap inside its
-  red line round the mask is left out and the red line runs under the lamp boxes (the face's budget).
+Series kit figures and paints in `atObb5022.ts`, the cab in `atObb5022Nose.ts`, sides, roof, skirt and bogies in
+`atObb5022Car.ts`; measurements are comments there, photographs in `assets/obb-5022/`. Its sister DB 642 shares nothing with it.
+`unit` endCar / train; `livery` obb (delivery paint, 5022 007-8) / cityjet (the repaint since 2017, 5022 056-3). 41.7 m, 2.83 m
+wide, B'2'B', 70.3 t, 2 x 315 kW (021 - 060 2 x 335 kW), 120 km/h, 117 seats. Triangles: 12,657 an end car (Cityjet 13,924), 22,606 a train (Cityjet 25,124); distant model under 100 a car.
+Test: `test/face-obb5022.test.ts`. Deviations: the advertising paints, the door leaves' lettering and most small
+inscriptions are left out; the underframe's middle and the inner ends are estimates (no photograph shows them).
 
 ## WESTbahn KISS (`proc-vehicle-westbahn-kiss`)
 

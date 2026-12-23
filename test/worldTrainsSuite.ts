@@ -38,6 +38,8 @@ const COVERED = new Set([
   "proc-vehicle-lner-a4",
   // the Railjet's half-round plate with the yaw damper hangs over each bogie, off its middle toward the car's
   "proc-vehicle-obb-railjet",
+  // the OBB 5047's skirt steps down over the outer wheel to the door behind the cab
+  "proc-vehicle-obb-5047",
   // the Renfe 354's cab door steps over its leading wheel
   "proc-vehicle-renfe-354",
   // a pilot ahead of the leading wheels

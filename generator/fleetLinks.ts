@@ -1960,6 +1960,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Paddle steamer", url: "https://en.wikipedia.org/wiki/Paddle_steamer" },
     { title: "Wikimedia Commons: Dampfschiff Stadt Luzern 1928.jpg", url: "https://commons.wikimedia.org/wiki/File:Dampfschiff_Stadt_Luzern_1928.jpg" },
     { title: "Wikimedia Commons: DS Stadt Luzern02.JPG", url: "https://commons.wikimedia.org/wiki/File:DS_Stadt_Luzern02.JPG" },
+    { title: "Wikimedia Commons: D S Stadt Luzern (9507701849).jpg", url: "https://commons.wikimedia.org/wiki/File:D_S_Stadt_Luzern_(9507701849).jpg" },
+    { title: "Wikimedia Commons: DS Stadt Luzern 11 09 2016 1611.jpg", url: "https://commons.wikimedia.org/wiki/File:DS_Stadt_Luzern_11_09_2016_1611.jpg" },
+    { title: "Wikimedia Commons: Dampfschiff Stadt Luzern volle Fahrt.jpg", url: "https://commons.wikimedia.org/wiki/File:Dampfschiff_Stadt_Luzern_volle_Fahrt.jpg" },
+    { title: "Wikimedia Commons: DS STADT LUZERN (29908754922).jpg", url: "https://commons.wikimedia.org/wiki/File:DS_STADT_LUZERN_(29908754922).jpg" },
   ],
   "proc-vehicle-ship-sydney-first-fleet": [
     { title: "Wikipedia: First Fleet-class ferry", url: "https://en.wikipedia.org/wiki/First_Fleet-class_ferry" },
