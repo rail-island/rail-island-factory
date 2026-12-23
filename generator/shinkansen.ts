@@ -260,6 +260,10 @@ export interface ShinkansenSeries {
   pantographAt?: number;
   /** A locomotive end car's sides: its windows (d spans, on the first window row) and doors in place of the passenger layout. */
   endSides?: { windows: ReadonlyArray<readonly [number, number]>; doors: ReadonlyArray<readonly [number, number]> };
+  /** A locomotive end car's own crew door (with `endSides`): its sill and head, the leaf without a window (the Eurostar e300's). */
+  endCrewDoor?: readonly [number, number];
+  /** The pantograph stands on the bare roof at this height, without the plinth under it: in a dark well drawn by the fittings (the Eurostar e300's). */
+  pantographSeat?: number;
   /** Headlights on the nose's front face (z, y, radius, lens) in place of the side lamps: a blunt nose. */
   faceLamps?: ReadonlyArray<readonly [number, number, number, string]>;
   /** A grille on the nose's front face between the face lamps: its half width, bottom and top, and its slats. */
@@ -618,7 +622,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
     windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
     ...(s.fluting ? { fluting: s.fluting } : {}),
-    doors: { spans: doors, y: [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(l.leafShapes ? { leafShapes: l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
+    doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(l.leafShapes ? { leafShapes: l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
     ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
     // a cab face draws its own panes and lamps: an empty cab keeps the gangway frame off its end
@@ -741,11 +745,11 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
         } else {
           // on a roof well's lowered roof where it stands in one
           const C = s.roofWells ? b.C(pantographAt(s, end, tr)) : s.C;
-          block(m, l.roof, x - 1.6, x + 1.6, C - 0.06, C + 0.05, -0.85, 0.85);
+          if (s.pantographSeat === undefined) block(m, l.roof, x - 1.6, x + 1.6, C - 0.06, C + 0.05, -0.85, 0.85);
           const kind = l.pantograph ?? s.pantograph;
           if (kind === "diamond") diamond(m, { xc: x, roofY: C + 0.05, baseY: C + 0.35, raised });
           else if (kind === "wing") wingPantograph(m, x, C + 0.05, raised, l.roofStripe?.mat ?? l.roof);
-          else singleArm(m, { xc: x, roofY: C + 0.05, baseY: C + 0.3, h: s.pantographKneeForward ? -1 : 1, raised });
+          else singleArm(m, { xc: x, roofY: s.pantographSeat ?? C + 0.05, baseY: C + 0.3, h: s.pantographKneeForward ? -1 : 1, raised });
           if (s.pantographFittings) m.scope("fittings", () => s.pantographFittings!(m, x, s.C));
         }
       });

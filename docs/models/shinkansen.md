@@ -85,12 +85,14 @@ combinations hashed before and after):
   its rear end slanted (the FV-Dosto's red);
 - `endBogies`, `endSides` - a locomotive end car: its bogies at given d behind the nose
   (centred under its body, not the coaches' rule) and its own side windows and doors in
-  place of the passenger layout (the IC225's Class 91, the HST's Class 43, the Eurostar's power cars); `endGrilles` -
+  place of the passenger layout (the IC225's Class 91, the HST's Class 43, the Eurostar's power cars),
+  `endCrewDoor` its windowless crew door's sill and head; `endGrilles` -
   its side grilles with vertical slats (the Class 43's radiator); `midBogies` - an
   intermediate car's bogies at given d behind its +X end (the Allegra's low-floor middle car,
   a bogie near each end); `pantographAt` - where the raised pantograph stands, d behind the
   body's +X end of the car raising it (default 1.5 m ahead of the rear bogie; the Allegra's
-  over the cab, the FLIRT's over its leading bogie), in the distant model too;
+  over the cab, the FLIRT's over its leading bogie), in the distant model too; `pantographSeat` - the
+  height it stands at without the plinth under it (the Eurostar's open roof well);
 - `jacobs` - Jacobs bogies: one bogie centred on each joint, carrying both cars (the cabin
   stops short of their skirt cuts), the end car's leading bogie at `endBogies[0]` (the SBB
   FLIRT, the DB 423, the SVT 877). A car shown alone keeps at each inner end only its own half

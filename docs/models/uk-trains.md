@@ -1,7 +1,7 @@
 # The United Kingdom's trains
 
 **Covers** - the twenty British designs of the eight-country plan and London Overground's Class 378 Capitalstar, at their real size on the W6a gauge (`uk`): the InterCity 125 and 225, the Class 800 IET and the Class 390 Pendolino, the Eurostar e300, the Class 158 and the Class 142 Pacer, London's 1938 tube stock; the Class 55 Deltic, 37, 47, 66 and 86; the LNER A4 and A3, the GWR Castle, the LMS Black Five, the BR 9F and Stephenson's Rocket; the BR Mk1 coach. Their kits, figures, deviations and tests.
-**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's layout and liveries), `generator/brClass800Nose.ts`, `generator/brClass800Car.ts`, `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/eurostar373.ts` (the Eurostar's power car face, sides and liveries), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-class-800.test.ts`, `test/face-br-hst.test.ts`, `test/face-lms-black-five.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
+**Code** - `generator/ukUnits.ts` (`UK_UNITS`), `generator/brClass800.ts` (the Class 800's layout and liveries), `generator/brClass800Nose.ts`, `generator/brClass800Car.ts`, `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/eurostar373.ts` and `generator/eurostar373*.ts` (the Eurostar's series, nose, cars and bogies), `generator/brClass142.ts` (the Pacer's cars), `generator/brClass158.ts` (the Class 158's cars), `generator/brClass390.ts` (the Class 390's face, layout and liveries), `generator/lu1938Parts.ts`, `generator/ukLocos.ts` (`UK_LOCOS`), `generator/loadingGauge.ts` (`uk`), `generator/worldLocoKit.ts` (the `bonnets` nose), `generator/worldSteamLocos.ts`, `generator/lnerA4.ts`, `generator/rocket.ts`, `generator/worldCoaches.ts`, `generator/lnerA3.ts` (the A3 and its corridor tender), `generator/brClass378.ts` (the Class 378's face, cars and livery), `generator/brIc225.ts` and `generator/brIc225Nose.ts` (the InterCity 225's cars and ends), `generator/brHst.ts` (the InterCity 125), `test/worldTrains.test.ts`, `test/lu1938.test.ts`, `test/ukPowerCars.test.ts`, `test/ukLocoFronts.test.ts`, `test/rocket.test.ts`, `test/brClass142.test.ts`, `test/brClass158.test.ts`, `test/brClass378.test.ts`, `test/brClass390.test.ts`, `test/face-lner-a3.test.ts`, `test/face-class378.test.ts`, `test/face-br-ic225.test.ts`, `test/face-br-class-800.test.ts`, `test/face-br-hst.test.ts`, `test/face-lms-black-five.test.ts`, `assets/br-*/`, `assets/lner-*/`, `assets/gwr-castle/`, `assets/lms-black-five/`, `assets/lu-1938-stock/`, `assets/eurostar-373/`, `assets/rocket/`, `assets/br-class-378/`
 **See also** - [loading-gauge.md](loading-gauge.md), [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 The catalog had no British train before; the archived webapp Eurostar is now the
@@ -88,41 +88,30 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 ## The Eurostar e300
 
 Measured on the photographs in `assets/eurostar-373/` (3104 and 3308 in the original scheme, 3211
-in the blue one) and the published figures there. `eurostar373.ts` holds the series; `ukUnits.ts`
-only registers it.
+and 3015 in the blue one) with cameras fitted to seven of them. `eurostar373.ts` holds the series,
+`eurostar373Shape.ts` the nose's surface, `eurostar373Skin.ts` its painting, `eurostar373Nose.ts` the
+nose, `eurostar373Car.ts` the sides and roofs, `eurostar373Bogie.ts` the bogies.
 
-- **Nose.** A cab face (`E300_FACE`, seriesCab.ts) 4.5 m long: the white bumper bulging to the tip
-  at 1.1 m with its seam over the top and down the corners and the coupler cover's centre seam,
-  the lamp band (two dark lamp housings, head and tail lamps, the perforated grille between them),
-  the long bonnet rising to the canopy's visor at 2.27 m, 2.2 m back, the wrap-round windscreen
-  raked back to 3.2 m, the roof lamp on the canopy and the crown (3.95 m) at the join. The plan is
-  round, the corners' depth growing from the blunt bumper to the bonnet. The dark plough under the
-  bumper is a fitting.
-- **Paint.** The yellow band across the lamps and over the bonnet climbs the canopy's sides and runs
-  on as a line along the cantrail of every car; the dark canopy covers the windscreen and the cab
-  roof; both edges are [y, d] tables (`YELLOW_FOOT`, `CANOPY_FOOT`) shared by the two schemes.
-  `eurostar` (original, 3104): white, a lower yellow band over the dark skirt on the power car and
-  the trailers, "eurostar" in yellow under the three navy waves. `eurostar2011` (the 2011 brand as
-  the refurbished sets carry it, 3211): the nose, its lamps and grille without a dark housing, the
-  plough and the skirts silver-grey, Eurostar blue above a
-  yellow line on both car types, the blue's front edge leaning on the cab side, the white "e" and
-  "EUROSTAR". The interim 2011 logo on the original paint is not drawn.
-- **Power car.** 22.15 m; the front bogie 5.1 m behind the tip (under the machine-room door, as the
-  photographs show; the TGV power car's 14 m bogie centres) and the rear one 3 m from its inner end;
-  outlines of the number hatch and the cab door on the nose's side, the porthole, the machine-room
-  door, then the long grille of three ribbed panels between lighter frames; roof air intakes behind
-  the canopy and over the machine room. Two single-arm pantographs over the rear bogie (25 kV and
-  DC): in a train the trailing power car raises the rear one, the other stays folded, and the
-  leading power car keeps both folded; a lone power car raises one.
-- **Trailers.** 18.7 m, lower than the power car (crown 3.45 m, the series kit's `trailerSection`),
-  one door at the front end and nine windows a side. In a train they ride on Jacobs bogies between
-  each other, and the first and last on a motor bogie of their own 3 m inside the end beside the
-  power car (`jacobsTrailers`); a lone trailer stands on two bogies 3 m inside its ends. The longer
-  end trailers (21.845 m), the bar car and the louvres over the motor bogie are not drawn.
-- **Not drawn.** The running number on the cab side (it is on the body near the inner end, as the
-  kit draws it), the canopy's red pinstripe, the third-rail shoes (removed in 2007).
+- **Nose** (5.05 m, one painted mesh behind an open cab face, as the TGV M's). The coupler hatch bulges
+  0.75 - 1.48 m up with its dark seam and centre seam; over it lamp panels slant back to 1.82 m either
+  side of the punched grille; the hood's seam arches over the bonnet 1.45 m back. The dark cap starts
+  1.74 m back at the visor's lip; its windscreen is a rounded trapeze 1.16 m wide, well inside it.
+  Under the bulge a recess, then the plough flaring forward and down to 0.2 m.
+- **Paint.** `eurostar` (3104): yellow from under the lamps to the cap, ending as a point 0.85 m behind
+  it, a red line over the cap and along the cantrail, yellow 1.07 - 1.33 m over the navy skirt, waves, star and
+  name. `eurostar2011` (3211): grey nose, yellow only over the lamps with a white edge that runs on as the
+  cantrail stripe, blue over a yellow line at 1.36 - 1.47 m that rises under the trailers' windows
+  behind the first door, silver doors. The interim 2011 logo on the original paint is not drawn.
+- **Power car.** 22.15 m; the front bogie 5.1 m behind the tip and the rear one 3 m from its inner end
+  (14 m centres); a windowless crew door between tall handrails, four ribbed grilles (7.2 - 21.4 m),
+  a ribbed roof with two dark intakes, the pantographs' open well. In a train the trailing power car
+  raises its rear pantograph, the others stay folded; a lone power car raises one.
+- **Trailers.** 18.7 m, lower than the power car (crown 3.45 m, the series kit's `trailerSection`; the
+  photographs show them level with it), three wide windows and a door; the one beside a power car has
+  a grille and stands on its own motor bogie 3 m inside that end (`jacobsTrailers`), the others on
+  Jacobs bogies. The end trailers' real length (21.845 m) and the bar car are not drawn.
 
-About 14,400 triangles the original power car, 15,300 the blue one, 7,100 a trailer.
+About 15,600 triangles the original power car, 16,000 the blue one, 7,900 a trailer.
 `test/ukPowerCars.test.ts` checks the bogies, the Jacobs rake and the lower trailers.
 
 ## London 1938 Stock

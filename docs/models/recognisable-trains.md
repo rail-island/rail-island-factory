@@ -532,3 +532,9 @@ unnumbered set, 6068L, a viaduct side view, the Expo mock-up for the nose alone)
   pale bellows closing the whole section between the cars.
 - **Differs**: drawn 3.26 m wide (3.38 m real, the gauge); small lettering left out; doors with square corners; the
   skirts' foot and the roof gear's places known to about 0.1 m; the lamps' insides simplified.
+
+## Eurostar e300 (`eurostar-373`)
+
+`eurostar373Nose.ts`, held by `test/face-eurostar-373.test.ts`; measured and listed in
+[uk-trains.md](uk-trains.md#the-eurostar-e300). A short, tall nose: the bulging coupler hatch over a recess and a flaring
+plough, tall slanted lamps well above it with a punched grille between them, a small windscreen inside a dark oval cap.
