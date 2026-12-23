@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/windows/window-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.9,
+   "uncertainty": "The photographs show nine even windows 1.96 m apart, 1.24 m wide, from 1.965 to 2.47 m; the drawing's are uneven, narrower and higher. The tolerance is that difference."
   },
   {
    "id": "P02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/windows/window-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 13.1,
+   "uncertainty": "The photographs show nine even windows 1.96 m apart, 1.24 m wide, from 1.965 to 2.47 m; the drawing's are uneven, narrower and higher. The tolerance is that difference."
   },
   {
    "id": "P03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/windows/window-5"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 14.1,
+   "uncertainty": "The photographs show nine even windows 1.96 m apart, 1.24 m wide, from 1.965 to 2.47 m; the drawing's are uneven, narrower and higher. The tolerance is that difference."
   },
   {
    "id": "P04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/windows/window-9"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 15.3,
+   "uncertainty": "The photographs show nine even windows 1.96 m apart, 1.24 m wide, from 1.965 to 2.47 m; the drawing's are uneven, narrower and higher. The tolerance is that difference."
   },
   {
    "id": "P05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/doors/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 11.2,
+   "uncertainty": "The photographs put the door's head at 2.99 m under the teal roof edge and its foot at the sill, below the drawing's. The tolerance is that difference."
   },
   {
    "id": "P06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/doors/door-1/window"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.8,
+   "uncertainty": "The photographs show the door's pane level with the windows, lower than drawn. The tolerance is that difference."
   },
   {
    "id": "P07",
@@ -119,8 +119,8 @@
    "nodes": [
     "cab/right-cab-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.2,
+   "uncertainty": "The photographs show the cab door from 1.19 to 2.86 m between its two rails. The tolerance is that difference."
   },
   {
    "id": "P08",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/emblem"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 14.6,
+   "uncertainty": "The photographs show a smaller emblem, 0.33 m high. The tolerance is that difference."
   },
   {
    "id": "P09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/skirt-panels"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.8,
+   "uncertainty": "The panels' ends are measured on the photographs, whose bogies stand 19.0 m apart. The tolerance is that difference."
   },
   {
    "id": "P10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/signs"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.7,
+   "uncertainty": "The photographs show the sign on the lower window band. The tolerance is that difference."
   },
   {
    "id": "P11",
@@ -187,8 +187,8 @@
    "nodes": [
     "roof-equipment/roof-cover-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.7,
+   "uncertainty": "The photographs show one hipped cover, longer and lower (3.84 m) than drawn. The tolerance is that difference."
   },
   {
    "id": "P12",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/band-band"
    ],
-   "tolerancePixels": 2.5,
-   "uncertainty": "The band's model scope runs under the door to the gangway; +/- one pixel."
+   "tolerancePixels": 4.8,
+   "uncertainty": "The photographs put the band from 1.74 to 2.53 m, the drawing from 1.9 to 3.0 m. The tolerance is that difference."
   },
   {
    "id": "P13",
@@ -222,8 +222,8 @@
     "cab/nose",
     "cab/plough"
    ],
-   "tolerancePixels": 2.5,
-   "uncertainty": "The nose's dark silhouette, including its roof edge; estimate."
+   "tolerancePixels": 21.2,
+   "uncertainty": "The model's nose is one smooth surface back to the window band's front edge (5.1 m), as photographed; the drawing's ends at the windscreen's head. Lower roof (3.36 m) and a skirt foot at 0.28 m on the photographs. The tolerance is that difference."
   },
   {
    "id": "P14",
@@ -241,8 +241,8 @@
     "running-gear/bogie-1/wheelset-2",
     "running-gear/bogie-1/frame"
    ],
-   "tolerancePixels": 2.5,
-   "uncertainty": "Drawn bogie silhouette; the model's bogie has the published 2.7 m wheelbase."
+   "tolerancePixels": 7.1,
+   "uncertainty": "Bogie centres 19.0 m apart as published and photographed, not the drawn 17.7 m. The tolerance is that difference."
   },
   {
    "id": "P15",
@@ -275,10 +275,10 @@
     30
    ],
    "nodes": [
-    "cab/windscreen"
+    "cab/nose/screen-surround"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.3,
+   "uncertainty": "The photographs show a windscreen 1.85 m wide between broad rounded corners, not the drawing's full width. The tolerance is that difference."
   },
   {
    "id": "Q02",
@@ -294,8 +294,8 @@
    "nodes": [
     "cab/lamps/lamp-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Two 2 px lenses; the housing compared."
+   "tolerancePixels": 2.9,
+   "uncertainty": "The photographs show almond lamp units inside the yellow band, 0.5 to 0.99 m from the centre line. The tolerance is that difference."
   },
   {
    "id": "Q03",
@@ -311,8 +311,8 @@
    "nodes": [
     "cab/lamps/lamp-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Two 2 px lenses; the housing compared."
+   "tolerancePixels": 2.5,
+   "uncertainty": "The photographs show almond lamp units inside the yellow band, 0.5 to 0.99 m from the centre line. The tolerance is that difference."
   },
   {
    "id": "Q04",
@@ -328,8 +328,8 @@
    "nodes": [
     "roof-equipment/roof-cover-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.7,
+   "uncertainty": "Cover top 3.84 m on the photographs. The tolerance is that difference."
   },
   {
    "id": "Q05",
@@ -343,11 +343,11 @@
     48
    ],
    "nodes": [
-    "cab/nose/teal-band",
+    "cab/nose/teal-foot",
     "cab/plough"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "The photographs show the nose's teal foot at 0.96 m in front, climbing along the flank to 1.14 m; the skirt's foot at 0.28 m. The tolerance is that difference."
   },
   {
    "id": "G01",
@@ -363,8 +363,8 @@
    "nodes": [
     "rear-end/door-frame/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.1,
+   "uncertainty": "No photograph shows the end wall; the frame fits under the photographed lower roof. The tolerance is that difference."
   },
   {
    "id": "G02",
@@ -380,8 +380,8 @@
    "nodes": [
     "rear-end/doors"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.5,
+   "uncertainty": "No photograph shows the end wall; the leaves fit the frame. The tolerance is that difference."
   },
   {
    "id": "G03",
@@ -397,8 +397,8 @@
    "nodes": [
     "roof-equipment/roof-cover-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.7,
+   "uncertainty": "Cover top 3.84 m on the photographs. The tolerance is that difference."
   }
  ]
 }

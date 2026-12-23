@@ -105,6 +105,8 @@ export interface NoseSpec {
   cols?: [number, number, number, number];
   /** How far (m) a layer boundary may depart from a straight line within a column. */
   tolerance?: number;
+  /** Where two boundaries cross within a sliver, only the rows holding the crossing take one paint (else the sliver's every row does). */
+  rowCrossings?: boolean;
   /** The material of the crown cap and the bottom cap. */
   capTop?: string;
   capBottom?: string;
@@ -421,16 +423,17 @@ export class CabNose {
           const [y0, y1] = [rows[j]!, rows[j + 1]!];
           const full = (sb - sa) * (y1 - y0);
           const pieces: Array<[number, Pt[]]> = [];
-          if (!same) {
+          const [a, b] = !same && this.s.rowCrossings ? [A, B].map((l) => l.filter((x) => Math.min(x.y1, y1) - Math.max(x.y0, y0) > 1e-6)) : [A, B];
+          if (!same && !(this.s.rowCrossings && a!.length === b!.length && a!.every((x, i) => x.id === b![i]!.id))) {
             // a crossing too narrow to resolve: the cell takes its centre's paint
             const M = this.paint(um, active, mid);
             const yc = (y0 + y1) / 2;
             const at = M.find((x) => x.y0 <= yc && yc <= x.y1) ?? M[0]!;
             pieces.push([at.id, [[sa, y0], [sb, y0], [sb, y1], [sa, y1]]]);
           } else
-            for (let i = 0; i < A.length; i++) {
-              const poly = clipSlab([[sa, A[i]!.y0], [sb, B[i]!.y0], [sb, B[i]!.y1], [sa, A[i]!.y1]], y0, y1);
-              if (poly.length >= 3 && Math.abs(polyArea(poly)) > 1e-9) pieces.push([A[i]!.id, poly]);
+            for (let i = 0; i < a!.length; i++) {
+              const poly = clipSlab([[sa, a![i]!.y0], [sb, b![i]!.y0], [sb, b![i]!.y1], [sa, a![i]!.y1]], y0, y1);
+              if (poly.length >= 3 && Math.abs(polyArea(poly)) > 1e-9) pieces.push([a![i]!.id, poly]);
             }
           const uniform = pieces.length === 1 && Math.abs(Math.abs(polyArea(pieces[0]![1])) - full) < full * 1e-6 ? pieces[0]![0] : undefined;
           perRow[j]!.push({ sa, sb, pieces, ...(uniform !== undefined ? { uniform } : {}) });
