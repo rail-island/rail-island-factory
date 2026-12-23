@@ -23,14 +23,14 @@ locomotive, as coupled behind it.
 | `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 17.49 m | - | 15,990 |
 | `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
 | `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.67 m | 5 axles on two bogies, 9.0 m | 15,950 / 7,400 |
-| `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | 1'C C Mallet, 15.1 m | 4 axles on bogies, 8.1 m | 14,400 / 3,000 |
+| `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | (1'C)C Mallet, 15.2 m | 4 axles on two bogies, 7.37 m | 15,950 / 6,350 |
 | `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.0 m | streamlined, 4 axles, 8.6 m | 9,500 / 3,300 |
 | `veh-csd-m112` | `csd_m112` | - | two-axle steam railcar, 8.4 m | - | 4,400 |
 
 Running numbers (`number` in each spec, on both cab sides and the smokebox
 door): `433.049`, `456.008` (illustrative), `475.179`, `477.043`, `498.106`,
-`556.0506`, `636.001` and `386.001` (illustrative: the vlakosimdb titles name no
-unit) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
+`556.0506`, `636.001` (a real number, but no photograph of it was found), `386.001`
+(illustrative: the vlakosimdb title names no unit) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
 number with a dot and no check digit; the stroke font gained `.` and `M`.
 
 ## Source and coordinates
@@ -119,8 +119,12 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
   engine 0.3 m too long, a short round chimney, a coal body ending at 5.4 m); its
   landmark tolerances are widened in the same way
   ([recognisable-steam.md](recognisable-steam.md#csd-556-0)).
-- **456.0, 636**: 1.32 m / 1.3 m coupled wheels and the strokes are read from
-  the texture and the XML notches; no class article could be checked.
+- **636**: redrawn from the MAV type drawing and photographs of the class in Hungary and
+  Yugoslavia, which overrule vlakosimdb (1.3 m drivers, a tender 0.7 m too long); its
+  landmark tolerances are widened in the same way
+  ([recognisable-steam.md](recognisable-steam.md#csd-636)).
+- **456.0**: 1.32 m coupled wheels and the stroke are read from the texture and the XML
+  notches; no class article could be checked.
 - **Articulation**: the 636's leading axle and both its engines are turning units
   ("On curves"), each turning about its own axles' mean rather than the real
   Mallet's hinge, where the rear engine is fixed to the boiler. Three-cylinder
@@ -152,7 +156,7 @@ chimney feet buried in the boiler, and the deviations above.
 | 477.0 | 8 | 1.985 |
 | 498.1 / T | 7 / 3 | 2.647 / 3.894 |
 | 556.0 / T | 7 / 3 | 1.518 / 3.819 |
-| 636 / tender | 6 / 3 | 0.427 / 0.436 |
+| 636 / tender | 6 / 3 | 1.284 / 3.725 |
 | 386 / tender | 4 / 2 | 0.984 / 0.000 |
 | M112 | 6 | 0.840 |
 

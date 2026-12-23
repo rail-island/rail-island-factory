@@ -19,6 +19,8 @@ import { csd475LodSpec, csd475Spec } from "./csd475.ts";
 import { csd477LodSpec, csd477Spec } from "./csd477.ts";
 import { csd498LodSpec, csd498Spec } from "./csd498.ts";
 import { csd556LodSpec, csd556Spec } from "./csd556.ts";
+import { csd636Engine, csd636EngineLod } from "./csd636.ts";
+import { csd636TenderLod, csd636TenderSpec } from "./csd636Tender.ts";
 
 /** The catalog fields of the steam locomotives and tenders. */
 export const STEAM_CATALOG: CatalogFields = {
@@ -230,84 +232,8 @@ export function csd477(): MeshBuilder {
 
 // --- CSD 636 Mallet ---------------------------------------------------------------------
 //
-// A 1'C C Mallet locomotive (vlakosimdb csd_636, its bogie tender
-// tender/csd_636tend): two engines of three coupled 1.3 m wheels, the front one
-// with the leading axle; each turns on the track (steamLoco.ts turningUnits). Measured: boiler 1.7..8.1
-// about y 3.2 and the firebox to 12.0, chimney 2.3..2.9, domes 3.3..4.1 and
-// 4.9..5.7, the drum on top 6.3..7.8, cylinders 2.1..3.1 and 8.4..9.3, coupled
-// wheels at the frame notches 4.1, 5.8, 7.5 and 10.25, 11.9, 13.6, cab 12.0..14.8.
-// The number is illustrative.
-
-function csd636Spec(): LocoSpec {
-  return {
-    title: "CSD 636",
-    palette: {
-      paint: { color: "#2b2c2f", roughness: 0.6 },
-      wheel: { color: "#3d3e42", roughness: 0.6 },
-      frame: { color: "#2b2c2f", roughness: 0.65 },
-    },
-    heads: [0, 15.1],
-    beams: { y0: 0.7, y1: 1.2, length: [0.4, 0.3] },
-    boiler: { x0: 1.7, x1: 12.0, y: 3.2, r: 1.0, smokebox: 1.5, bands: [4.5, 6.1, 8.0] },
-    chimney: { x: 2.6, top: 4.65, r: 0.3 },
-    domes: [{ x: 3.7, top: 4.65, r: 0.4 }, { x: 5.3, top: 4.65, r: 0.4 }],
-    valves: { x: 9.8, top: 4.6 },
-    handrail: { x0: 2.4, x1: 11.9, y: 3.45 },
-    runningBoard: { profile: [[0.56, 1.15], [1.6, 1.15], [2.4, 2.25], [12.0, 2.25]], half: 1.35, valance: 0.08 },
-    frame: { x0: 0.6, x1: 14.6, top: 2.2 },
-    cab: {
-      x0: 12.0, x1: 14.8, half: [[1.5, 1.7], [1.5, 3.7], [1.3, 3.9], [0.8, 4.2], [0, 4.4]], roofY: 3.95,
-      windows: [{ x0: 13.1, x1: 14.0, y0: 3.0, y1: 3.65 }, { x0: 12.25, x1: 12.7, y0: 3.0, y1: 3.4 }],
-      front: [{ z0: 0.75, z1: 1.2, y0: 3.0, y1: 3.4 }, { z0: -1.2, z1: -0.75, y0: 3.0, y1: 3.4 }],
-    },
-    prisms: [{ name: "firebox", x0: 8.1, x1: 12.0, half: [[1.0, 2.3], [1.0, 3.2], [0.9, 3.8], [0.6, 4.2], [0, 4.4]] }],
-    gear: {
-      wheels: [
-        { x: 1.45, d: 0.9, spokes: 10, outsideBoxes: true },
-        { x: 4.1, d: 1.3, spokes: 14 },
-        { x: 5.8, d: 1.3, spokes: 14 },
-        { x: 7.5, d: 1.3, spokes: 14 },
-        { x: 10.25, d: 1.3, spokes: 14 },
-        { x: 11.9, d: 1.3, spokes: 14 },
-        { x: 13.6, d: 1.3, spokes: 14 },
-      ],
-      engines: [
-        { coupled: [1, 2, 3], main: 2, cylinder: { x0: 2.1, x1: 3.1, y: 1.0, r: 0.33 }, crank: 0.32, phase: 0.2, valveGear: true, name: "front" },
-        { coupled: [4, 5, 6], main: 5, cylinder: { x0: 8.4, x1: 9.3, y: 1.0, r: 0.33 }, crank: 0.32, phase: -0.6, valveGear: true, name: "rear" },
-      ],
-      cylinderZ: 1.12,
-      reference: 1,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.45, 1.2, 0.75], [0.45, 1.2, -0.75]], rear: [[14.75, 1.2, 0.7], [14.75, 1.2, -0.7]] },
-    number: { text: "636.001", side: [13.1, 2.15, 1.5], front: [1.62, 2.6] },
-    extras: (t) => t.m.scope("drum", () => t.cylX("paint", 6.3, 7.8, 0, 4.38, 0.28, 12)),
-  };
-}
-
-// The 636 tender (tender/csd_636tend): tank 0..6.6 to 3.1, flared coal sides
-// 0.4..5.7, two bogies with wheels at 0.9, 2.6, 4.3, 6.0.
-function csd636TenderSpec(): LocoSpec {
-  return {
-    title: "CSD 636 tender",
-    palette: csd636Spec().palette,
-    heads: [-0.3, 7.8],
-    beams: { y0: 0.72, y1: 1.25, length: [0.3, 0.5] },
-    frame: { x0: 0.0, x1: 7.3, top: 1.0 },
-    prisms: [
-      { name: "tank", x0: 0.0, x1: 6.6, half: [[1.5, 1.0], [1.5, 3.1]] },
-      { name: "coal sides", x0: 0.4, x1: 5.7, half: [[1.5, 3.1], [1.3, 3.5], [1.3, 3.7]] },
-      { name: "rear deck", x0: 6.6, x1: 7.3, half: [[1.3, 1.0], [1.3, 1.8]] },
-    ],
-    coal: { x0: 0.6, x1: 5.5, y: 3.65, half: 1.2, rise: 0.5 },
-    bogies: [{ x0: 0.2, x1: 3.3, y: 0.62 }, { x0: 3.6, x1: 6.7, y: 0.62 }],
-    gear: {
-      wheels: [0.9, 2.6, 4.3, 6.0].map((x) => ({ x, d: 0.95, spokes: 8 })),
-      engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel",
-    },
-    lamps: { front: [], rear: [[7.25, 1.25, 0.7], [7.25, 1.25, -0.7]] },
-  };
-}
+// Redrawn from the class's drawing and photographs in its own modules (csd636.ts,
+// csd636Tender.ts).
 
 // --- CSD 386, streamlined ---------------------------------------------------------------
 //
@@ -502,7 +428,7 @@ export function csd556(params?: ParamValues): MeshBuilder {
   return withTender(() => csd556Spec("locomotive"), () => csd556Spec("tender"), params);
 }
 export function csd636(params?: ParamValues): MeshBuilder {
-  return withTender(csd636Spec, csd636TenderSpec, params);
+  return withTender(csd636Engine, csd636TenderSpec, params);
 }
 export function csd386(params?: ParamValues): MeshBuilder {
   return withTender(csd386Spec, csd386TenderSpec, params);
@@ -532,7 +458,7 @@ export function csd556Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(csd556LodSpec(resolveParams([UNIT_PARAM], params).unit!));
 }
 export function csd636Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-636", params));
+  return steamLocoLod(resolveParams([UNIT_PARAM], params).unit === "tender" ? csd636TenderLod() : csd636EngineLod());
 }
 export function csd386Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-386", params));
@@ -602,12 +528,12 @@ const CSD_556_0_GAME: GameProperties = {
 
 /** What the game needs of it beyond its geometry (design.ts GameProperties). */
 const CSD_636_GAME: GameProperties = {
-  weight: 200,
+  weight: 109,
   power: 2100,
   maxspeed: 60,
   accel: null,
   variants: [
-    { params: { unit: "tender" }, weight: 60, power: 0 },
+    { params: { unit: "tender" }, weight: 56, power: 0 },
   ],
 };
 
@@ -652,7 +578,7 @@ export function steamSpec(id: string, params?: ParamValues): LocoSpec {
     case "proc-vehicle-csd-477-0": return csd477Spec();
     case "proc-vehicle-csd-498-1": return csd498Spec(resolveParams([UNIT_PARAM], params).unit!);
     case "proc-vehicle-csd-556-0": return csd556Spec(resolveParams([UNIT_PARAM], params).unit!);
-    case "proc-vehicle-csd-636": return unit([csd636Spec, csd636TenderSpec]);
+    case "proc-vehicle-csd-636": return unit([csd636Engine, csd636TenderSpec]);
     case "proc-vehicle-csd-386": return unit([csd386Spec, csd386TenderSpec]);
     case "proc-vehicle-csd-m112": return csdM112Spec();
     default: throw new Error(`no steam design ${id}`);
