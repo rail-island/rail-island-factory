@@ -16,8 +16,7 @@
 // (x - centre, y, z) with the centre midway between the buffer heads.
 // See docs/models/freight-wagons.md.
 
-import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
-import type { Vec3 } from "./meshCore.ts";
+import { type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties, ParamSpec, ParamValues, ProceduralDesign } from "./design.ts";
 import { resolveParams } from "./design.ts";
 import { WAGON_CATALOG } from "./wagons.ts";
