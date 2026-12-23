@@ -1,244 +1,98 @@
-// The OBB class 5022 (Siemens Desiro Classic, 2004 - 2008, in service from 2005): the DB class 642's
-// sister on the series kit (shinkansen.ts), built on its body, face, running gear and window layout
-// (generator/deBr642.ts, `BR642`): two cars articulated on a Jacobs bogie (B'2'B'), 41.7 m over the
-// couplers, an engine under each car's high-floor end. What the OBB units differ in is paint: the
-// delivery "Schraegdesign" - silver grey sides, a red front whose rear edge leans forward from the skirt
-// to the roof behind the first window, the dark grey skirt and window bands, the white OBB letters in
-// the face's lamp panel and the red ones on the sides - and the Cityjet repaint every unit wears since
-// 2017 (white over a red band the low-floor windows reach into, a black cap, a red line round the mask,
-// a white lamp panel with the red OBB letters, dark grey doors). Matched to the photographs in
-// assets/obb-5022/ (SOURCES.md). See docs/models/austria-units.md.
-//
-// Heights over the rail; d behind the face's tip on the face and in the end car's sweeps, else d behind
-// the body's front end (the face's join, DJOIN behind the tip).
+// The OBB class 5022 (Siemens Desiro Classic, 2004 - 2008, in service from 2005): two cars on a shared Jacobs
+// bogie (B'2'B'), 41.7 m over the couplers, an engine under each car's high floor, on the series kit's cars
+// (shinkansen.ts): the cab of atObb5022Nose.ts, the sides, roof, skirt and bogies of atObb5022Car.ts, measured
+// on the photographs in assets/obb-5022/SOURCES.md. Two paints: the delivery's silver grey with the red front
+// (5022 007 at Graz) and the Cityjet's white over red every unit wears since 2017 (5022 056 at Graz).
+// Used by atUnits.ts. See docs/models/austria-units.md.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
-type Band = readonly [number, number, string];
+import { NOSE_HOLE } from "./cabNose.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
-import { c } from "./seriesHelpers.ts";
-import { crownPane, sidePanel, type SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
-import { BR642 } from "./deBr642.ts";
+import { c, NO_NOSE } from "./seriesHelpers.ts";
+import { BODY, drawDesiroNose, HIGH_BAND, JOIN } from "./atObb5022Nose.ts";
+import { carBogie, carFittings, DOOR, DOOR_Y, HIGH_GLASS, HIGH_WINDOWS, JOINT_HALF, jointBogie, LEAF_GLASS, LONE_BOGIE, LOW_GLASS, LOW_WINDOWS, WHEEL } from "./atObb5022Car.ts";
 
-/** The BR 642's face join behind the tip, the coupling plane's reach ahead of it (deBr642.ts). */
-const DJOIN = 2.9;
-const B0 = DJOIN;
-const REACH = 0.35;
-/** The skirt's top: dark grey below (the BR 642's light grey stripe is not there). */
-const SKIRT = 0.82;
-/** The black window band over the high floor (2.05 - 3.3 m) and the low floor's (1.28 - 3.3 m), as on the BR 642. */
-const HIGH_BAND: readonly [number, number] = [2.05, 3.3];
-const LOW_BAND: readonly [number, number] = [1.28, 3.3];
-/** Where the Cityjet's red band ends under the white (the high-floor windows' foot, Pachern photograph). */
-const CJ_RED = 2.02;
+/** The units the photographs show. */
+const NUMBER = "5022 007-8", CITYJET_NUMBER = "5022 056-3";
 
-const OBB_RED = "#d8261c";
+/** The kit's cab face left open: it draws the cab as its fitting. The distant model keeps a face of its own. */
+const face = (cityjet: boolean): SeriesCabFace => ({
+  dJoin: JOIN, dSide: JOIN, first: 7.4, reach: 0, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[BODY.B, JOIN], [3.7, JOIN]], corner: [[BODY.B, 0.5], [3.7, 0.5]], rows: [BODY.B, 3.7],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 0.98, y: [2.3, 3.05] },
+  fittings: (m, n) => drawDesiroNose(m, (d) => n.s.e * (n.s.xTip - d), cityjet, cityjet ? CITYJET_NUMBER : NUMBER),
+  lodBands: [[0, BODY.grey, "skirtG"], [BODY.grey, 1.42, "recess"], [1.42, 1.9, cityjet ? "white" : "maskBlack"], [1.9, 3.15, "maskBlack"], [3.15, 9, "capG"]],
+  lod: { profile: [[BODY.B, 0.5], [1.42, 0.45], [2.27, 0.75], [3.2, 1.75], [3.7, 2.9]], corner: [[BODY.B, 0.5], [3.7, 0.5]], cornerDepth: [[BODY.B, 1.3], [3.7, 1.0]], rows: [BODY.B, 1.42, 2.27, 3.2, 3.7] },
+});
 
-/** The door, tip d 10.62 - 12.0 (deBr642.ts). */
-const T_DOOR: readonly [number, number] = [10.62, 12.0];
-/** The red front's rear edge on the delivery paint (Uebersbach photograph): [y, d behind the tip]. */
-const RED_BACK: Pt[] = [[SKIRT, 6.45], [HIGH_BAND[0], 5.9], [HIGH_BAND[1], 5.35], [3.6, 5.2]];
-
-const mirror = (pts: readonly Pt[]): Pt[] => pts.map(([l, y]): Pt => [-l, y]).reverse();
-/** A rectangle [lat0, lat1] x [y0, y1]. */
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-/** A closed outline from a right half (foot's centre to head's centre). */
-const closed = (half: Pt[]): Pt[] => [...half, ...mirror(half).slice(1, -1)];
-
-/** The BR 642's black mask (head-on, right half), grown by g all round (deBr642.ts `maskHalf`). */
-function maskHalf(g: number): Pt[] {
-  return [[0, 1.68 - g], [1.1 + g, 1.68 - g], [1.18 + g, 2.0], [1.21 + g, 2.47], [1.2 + g, 2.8], [1.12 + g, 3.08], [0.94 + g * 0.8, 3.28 + g * 0.7], [0.6, 3.42 + g], [0, 3.47 + g]];
-}
-/** The Cityjet's mask: the BR 642's from the lamp panel's head (2.0 m) up, grown by g. */
-function cityjetMask(g: number): Pt[] {
-  return [[0, 2.0 - g], [1.18 + g, 2.0 - g], ...maskHalf(g).slice(3)];
-}
-/** The windscreen's glass inside the mask, above the bar at 2.47 - 2.53 m. */
-const SCREEN: Pt[] = closed([[0, 2.53], [1.15, 2.53], [1.15, 2.8], [1.08, 3.06], [0.9, 3.25], [0.58, 3.38], [0, 3.42]]);
-
-// (the BR 642's face takes its side bands; this one the livery's `front`)
-const { bands: _sideBands, ...BASE_FACE } = BR642.cabFace!;
-
-/**
- * The face: the BR 642's shape, wipers and lamps (Graz Hbf and Graz Ostbahnhof photographs, about 230 px/m
- * up the face): the coupler's black recess wider (most of the face's width), the number on the grey strip
- * over it, the white OBB letters centred in the lamp panel between the headlights (1.81 - 1.98 m), the
- * destination display over them. The mask, the lamp panel and the number strip are the livery's
- * (`faceFields`, under the face's own fields): the Cityjet's mask ends at the lamp panel's head (2.0 m), a
- * red line round it, the panel white with black boxes round the lamps; its cap black.
- */
-const FACE: SeriesCabFace = {
-  ...BASE_FACE,
-  // a coarser paint-edge tolerance than the BR 642's 0.035 m (still within 8 cm of every edge): this face carries more fields (the budget)
-  tolerance: 0.08,
-  lodBands: [[0, SKIRT, "skirtG"], [SKIRT, 1.55, "recess"], [1.55, 1.68, "numStrip"], [1.68, 2.0, "lowPanel"], [2.0, 3.44, "cabMask"]],
-  paint: [
-    // the cap's paint carried back over the cab sides, its edge rising from the windscreen's head to the shoulder
-    { mat: "capG", front: [[3.42, -9], [3.6, -9]], back: [[3.42, 1.2], [3.5, 2.4], [3.56, 3.0], [3.6, 3.5]], top: 3.6 },
-  ],
-  fields: [
-    // the coupler's black recess and the windscreen
-    { mat: "recess", pts: [[-0.95, 0.8], [0.95, 0.8], [1.0, 1.55], [-1.0, 1.55]] },
-    { mat: "screen", pts: SCREEN },
-    // the destination display
-    { mat: "recess", pts: box(-0.6, 0.6, 2.1, 2.36) },
-    // the roof lamp's housing on the cap
-    { mat: "cabMask", pts: box(-0.2, 0.2, 3.57, 3.7) },
-    { mat: "frameSilver", pts: box(-0.16, 0.16, 3.6, 3.67) },
-  ],
-  decals: [],
-  texts: [
-    { text: "WEIZ", lat: 0, y: 2.17, h: 0.1, mat: "display" },
-    { text: "OBB", lat: 0, y: 1.81, h: 0.15, mat: "logo" },
-  ],
-  // the headlights larger than the BR 642's (Graz Ostbahnhof photograph), the tail lamps inside them
-  lamps: [[-0.86, 1.88, 0.085, "lampHead"], [0.86, 1.88, 0.085, "lampHead"], [-0.68, 1.88, 0.045, "lampRed"], [0.68, 1.88, 0.045, "lampRed"]],
-  number: { lat: -0.33, y: 1.57, h: 0.09, mat: "numText" },
+const pane = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.1, glass: true });
+const PAINT: Record<string, MaterialSpec> = {
+  red: c("#d8261c", 0.35), silver: c("#bfc1c0", 0.4), white: c("#e9ebec", 0.35), band: c("#33383c", 0.35), skirtG: c("#5d6265", 0.55), skirtLow: c("#474b4e", 0.65), logoRed: c("#d8261c", 0.4),
+  capG: c("#646b72", 0.4), barGrey: c("#6f767b", 0.4), numStrip: c("#5d6469", 0.45), podPaint: c("#3a3f43", 0.45),
+  roofG: c("#60676c", 0.6), cowlG: c("#565d63", 0.6), cowlPale: c("#8b9195", 0.55), slotDark: c("#1b1d20", 0.8), exhaust: c("#8a8780", 0.5), endDark: c("#24272b", 0.8),
+  glass: pane("#22282d"), cabGlass: pane("#2a3238"), screenGlass: pane("#2f3d47"), panelGlass: pane("#191d21"),
+  maskBlack: c("#14171a", 0.25), frameBlack: c("#17191b", 0.45), shelf: c("#4a5054", 0.5), displayLit: c("#b9cf3c", 0.4),
+  lampUnit: c("#23282c", 0.3), lampRing: c("#8d9499", 0.3), lampHead: { color: "#f7f3e2", roughness: 0.2, lamp: { role: "head" } }, lampRed: { color: "#86403b", roughness: 0.25, lamp: { role: "tail" } }, roofLampPane: c("#3b444b", 0.2),
+  signWhite: c("#f2f3f1"), signPale: c("#c9cccb", 0.6), signBlue: c("#2b3f9a", 0.45), signYellow: c("#e6c21c"), plugYellow: c("#e0b420", 0.5), flankInk: c("#f0b9b2", 0.5), lettering: c("#c9cccb", 0.6),
+  doorPale: c("#dcdedc", 0.4), doorLine: c("#d9b21f", 0.4), frameSilver: c("#c4c8ca", 0.35),
+  seamDark: c("#2a2c2e", 0.7), rail: c("#c4c8ca", 0.35), rubber: c("#1c1d1f", 0.85), wiperBlack: c("#0d0e10", 0.6), steelPale: c("#a5a9ab", 0.45),
+  recess: c("#1a1c1e", 0.85), recessSide: c("#292c2f", 0.8), under: c("#26282a", 0.85), couplerDark: c("#1b1d1f", 0.8), couplerPlate: c("#5f5c57", 0.65), couplerSteel: c("#9a968d", 0.5), clothRed: c("#6b1b18", 0.8),
+  caseDark: c("#313437", 0.75), caseGrey: c("#54595d", 0.7), bogieFrame: c("#39342f", 0.8), bogieLight: c("#574d43", 0.75), damper: c("#3c3e40", 0.6), hose: c("#8f8c84", 0.7), rubberSpring: c("#1c1c1e", 0.9), tread: c("#46423e", 0.55), wheelPlate: c("#3f3b37", 0.7),
 };
 
-/** The two paints' shared colours. */
-const PALETTE = {
-  red: c(OBB_RED, 0.35), silver: c("#c6c9cb", 0.3), white: c("#eceeef", 0.35),
-  roofG: c("#a9aeb1", 0.5), skirtG: c("#55595d", 0.6), cabMask: c("#141618", 0.2), screen: c("#44515c", 0.06),
-  panelGlass: c("#1c2024", 0.1), recess: c("#1a1b1d", 0.7), display: c("#f0a83a", 0.3),
-  grille: c("#4a5055", 0.6), cooler: c("#8e9498", 0.55), numText: c("#f2f2f2", 0.4), letterW: c("#f2f2f2", 0.4),
+const DELIVERY: ShinkansenLivery = {
+  title: "OBB", number: NUMBER, palette: PAINT,
+  bands: [[0, BODY.grey, "skirtG"], [BODY.grey, 9, "silver"]], doors: [[0, 9, "doorPale"]], leafEdgeStripe: { w: 0.03, mat: "doorLine" }, roof: "roofG", skirt: "skirtG",
+  lodSideFields: { end: [
+    { d: [0, 5.4], bands: [[0, BODY.grey, "skirtG"], [BODY.grey, HIGH_BAND[0], "red"], [HIGH_BAND[0], 9, "band"]] },
+    { d: [5.4, DOOR[0]], bands: [[0, BODY.grey, "skirtG"], [BODY.grey, HIGH_BAND[0], "silver"], [HIGH_BAND[0], 9, "band"]] },
+  ] },
+};
+const CITYJET: ShinkansenLivery = {
+  title: "Cityjet", number: CITYJET_NUMBER,
+  palette: { ...PAINT, capG: c("#1c1f22", 0.3), barGrey: c("#1a1d20", 0.35), numStrip: c("#e9ebec", 0.35), podPaint: c("#e9ebec", 0.4), skirtG: c("#26292c", 0.55), skirtLow: c("#1d1f21", 0.7), band: c("#191c1f", 0.3), lampUnit: c("#17202c", 0.25), displayLit: c("#f0932a", 0.4), doorLine: c("#d4d7d8", 0.4), exhaust: c("#4b3d36", 0.6) },
+  bands: [[0, BODY.grey, "skirtG"], [BODY.grey, 1.97, "red"], [1.97, 9, "white"]], doors: [[0, 9, "band"]], leafEdgeStripe: { w: 0.04, mat: "doorLine" }, roof: "roofG", skirt: "skirtG",
+  lodSideFields: { end: [
+    { d: [1.7, DOOR[0]], bands: [[0, BODY.grey, "skirtG"], [BODY.grey, 1.97, "red"], [1.97, 2.95, "band"], [2.95, 9, "white"]] },
+  ] },
 };
 
-/** The delivery paint (2005 -): silver, the red front, dark grey skirt and window bands, light grey doors. */
-function deliveryLivery(): ShinkansenLivery {
-  const band = "#565b5f";
-  return {
-    title: "OBB", number: "5022 007-8",
-    palette: {
-      ...PALETTE, capG: c("#b3b8bb", 0.45), band: c(band, 0.2), bandLow: c(band, 0.2), doorG: c("#d3d6d7", 0.35),
-      numStrip: c("#55595d", 0.6), lowPanel: c("#1c2024", 0.1), logo: c("#f4f4f4", 0.4),
-    },
-    // the number's grey strip, the black mask and the lamp panel's dark glass
-    faceFields: [
-      { mat: "numStrip", pts: box(-1.06, 1.06, 1.55, 1.68) },
-      { mat: "cabMask", pts: closed(maskHalf(0)) },
-      { mat: "panelGlass", pts: [[-1.08, 1.71], [1.08, 1.71], [1.16, 2.44], [-1.16, 2.44]] },
-    ],
-    bands: [[0, SKIRT, "skirtG"], [SKIRT, 9, "silver"]], front: [[0, SKIRT, "skirtG"], [SKIRT, 9, "red"]],
-    doors: [[0, 9, "doorG"]], roof: "roofG", skirt: "skirtG",
-    lodSides: [[0, SKIRT, "skirtG"], [SKIRT, HIGH_BAND[0], "silver"], [HIGH_BAND[0], HIGH_BAND[1], "band"], [HIGH_BAND[1], 9, "silver"]],
-    lodSideFields: { end: [
-      { d: [0, 5.9], bands: [[0, SKIRT, "skirtG"], [SKIRT, HIGH_BAND[0], "red"], [HIGH_BAND[0], HIGH_BAND[1], "band"], [HIGH_BAND[1], 9, "red"]] },
-      { d: [5.9, T_DOOR[0]], bands: [[0, SKIRT, "skirtG"], [SKIRT, HIGH_BAND[0], "silver"], [HIGH_BAND[0], HIGH_BAND[1], "band"], [HIGH_BAND[1], 9, "silver"]] },
-    ] },
-    endSweeps: [
-      // the red front, its rear edge leaning forward from the skirt to the roof (Uebersbach photograph)
-      { mat: "red", front: [[SKIRT, -9], [3.6, -9]], back: RED_BACK, top: 3.6 },
-      // the cab's dark side band: its front edge raked back with the face, back to the door
-      { mat: "band", face: true, front: [[HIGH_BAND[0], 2.0], [HIGH_BAND[1], 2.62]], back: [[HIGH_BAND[0], 10.25], [HIGH_BAND[1], 10.25]] },
-      // the raked cab side window in it
-      { mat: "screen", face: true, front: [[2.15, 2.12], [3.14, 2.74]], back: [[2.15, 2.86], [3.14, 2.86]] },
-    ],
-    // the red OBB letters on the silver between the red front and the door
-    endLettering: [{ text: "OBB", d: 8.0 - B0, y: 1.38, h: 0.32, mat: "red", letterStroke: 0.06 }],
-  };
-}
+type Span = [number, number];
+const behind = (spans: ReadonlyArray<readonly [number, number]>): Span[] => spans.map((w): Span => [w[0] - JOIN, w[1] - JOIN]);
+const MIDDLE = (DOOR[0] + DOOR[1]) / 2;
+/** One doorway of two leaves sliding apart, the high floor's windows ahead of it, the low floor's behind it. */
+const LAYOUT = {
+  doors: [[DOOR[0] - JOIN, MIDDLE - JOIN, -1], [MIDDLE - JOIN, DOOR[1] - JOIN, 1]] as Array<[number, number, number]>,
+  windows: behind(LOW_WINDOWS), rows: [behind(LOW_WINDOWS), behind(HIGH_WINDOWS)],
+};
+const LOW: Pt = [LOW_GLASS[0], LOW_GLASS[1]], HIGH: Pt = [HIGH_GLASS[0], HIGH_GLASS[1]];
 
-/** The Cityjet repaint (2017 -): white over a red band, a black cap, a red line round the mask, dark grey doors. */
-function cityjetLivery(): ShinkansenLivery {
-  const sides: Band[] = [[0, SKIRT - 0.2, "skirtG"], [SKIRT - 0.2, CJ_RED, "red"], [CJ_RED, 9, "white"]];
-  return {
-    title: "Cityjet", number: "5022 051-6",
-    palette: {
-      ...PALETTE, capG: c("#1d1f22", 0.3), roofG: c("#646b70", 0.5), band: c("#eceeef", 0.35), bandLow: c(OBB_RED, 0.35),
-      doorG: c("#3b3e41", 0.35), numStrip: c("#eceeef", 0.35), numText: c("#3b3e41", 0.4), lowPanel: c("#eceeef", 0.35),
-      logo: c(OBB_RED, 0.35),
-    },
-    bands: sides, front: [[0, SKIRT - 0.2, "skirtG"], [SKIRT - 0.2, 9, "white"]],
-    // the red line round the mask (the thin white gap inside it left out: the budget), the mask from the
-    // lamp panel's head up reaching down round the lamps at the sides (their black boxes), the white panel between
-    faceFields: [
-      { mat: "red", pts: closed(cityjetMask(0.05)) },
-      { mat: "cabMask", pts: closed([[0, 2.0], [0.58, 2.0], [0.58, 1.76], [1.11, 1.76], ...cityjetMask(0).slice(2)]) },
-    ],
-    doors: [[0, 9, "doorG"]], roof: "roofG", skirt: "skirtG",
-    lodSides: sides,
-    lodSideFields: { end: [{ d: [0, 3.2], bands: [[0, SKIRT - 0.2, "skirtG"], [SKIRT - 0.2, 1.75, "red"], [1.75, 9, "white"]] }] },
-    endSweeps: [
-      // the red rising from the face's corners to the band's head behind the cab side window
-      { mat: "red", face: true, front: [[SKIRT - 0.2, -9], [1.55, -9], [CJ_RED, 2.2]], back: [[SKIRT - 0.2, 4.0], [CJ_RED, 4.0]] },
-      // the raked cab side window
-      { mat: "screen", face: true, front: [[2.15, 2.12], [3.14, 2.74]], back: [[2.15, 2.86], [3.14, 2.86]] },
-    ],
-  };
-}
-
-/** The window bands (the low band in two paints: the Cityjet's red under its white), the roof's cooler, exhaust and air conditioning, the skirt's grille and the engine. */
-function fittings5022(m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  const L = car.length;
-  const door: readonly [number, number] = [T_DOOR[0] - B0, T_DOOR[1] - B0];
-  m.scope("window band", () => {
-    for (const sd of [1, -1]) {
-      sidePanel(m, b, X, sd, "bandLow", door[1] + 0.4, Math.min(L - 0.65, 19.6 - B0), LOW_BAND[0], CJ_RED, 0.003, 0.003);
-      sidePanel(m, b, X, sd, "band", door[1] + 0.4, Math.min(L - 0.65, 19.6 - B0), CJ_RED, LOW_BAND[1], 0.003, 0.003);
-    }
-  });
-  const C = 3.85;
-  m.scope("cooler", () => {
-    // the cooler's long low fairing behind the cab (tip d 3.9 - 8.1), its grilles on top
-    const [d0, d1] = [3.9 - B0, 8.1 - B0];
-    for (const sd of [1, -1]) crownPane(m, b, X, sd, "cooler", [d0, d1], [0, 0.78], 0.006);
-    block(m, "cooler", Math.min(X(d0 + 0.25), X(d1 - 0.25)), Math.max(X(d0 + 0.25), X(d1 - 0.25)), C - 0.04, C + 0.12, -0.72, 0.72);
-    for (let k = 0; k < 4; k++) {
-      const a = d0 + 0.6 + k * 0.85;
-      block(m, "grille", Math.min(X(a), X(a + 0.6)), Math.max(X(a), X(a + 0.6)), C + 0.12, C + 0.13, -0.6, 0.6);
-    }
-  });
-  m.scope("air conditioning", () => {
-    // over the low floor (tip d 13.0 - 16.5)
-    const [d0, d1] = [13.0 - B0, 16.5 - B0];
-    block(m, "roofG", Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), C - 0.04, C + 0.16, -0.75, 0.75);
-    block(m, "grille", Math.min(X(d0 + 0.4), X(d0 + 1.4)), Math.max(X(d0 + 0.4), X(d0 + 1.4)), C + 0.16, C + 0.17, -0.55, 0.55);
-  });
-  m.scope("door foot", () => {
-    // the door leaves reach down past the skirt's top to the step at 0.5 m
-    for (const sd of [1, -1]) {
-      sidePanel(m, b, X, sd, "doorG", door[0], door[1], 0.5, 0.835, 0.009, 0.01);
-      sidePanel(m, b, X, sd, "recess", (door[0] + door[1]) / 2 - 0.008, (door[0] + door[1]) / 2 + 0.008, 0.5, 0.835, 0.013, 0.004);
-    }
-  });
-  m.scope("skirt grille", () => {
-    // the engine's air intake on the skirt ahead of the door (tip d 8.0 - 9.5)
-    for (const sd of [1, -1]) {
-      sidePanel(m, b, X, sd, "grille", 8.0 - B0, 9.5 - B0, 0.45, 0.76, 0.004, 0.02);
-      for (let k = 1; k < 6; k++) {
-        const y = 0.45 + (0.31 * k) / 6;
-        sidePanel(m, b, X, sd, "recess", 8.05 - B0, 9.45 - B0, y - 0.008, y + 0.008, 0.008, 0.004);
-      }
-    }
-  });
-  if (car.end) m.scope("coupler", () => {
-    // the Scharfenberg coupler in the face's recess: its shaft and head reaching to the coupling plane
-    const [a, e] = [X(-B0 - REACH + 0.08), X(-B0 + 0.1)];
-    block(m, "recess", Math.min(a, e), Math.max(a, e), 0.97, 1.07, -0.07, 0.07);
-    const [h0, h1] = [X(-B0 - REACH), X(-B0 - REACH + 0.18)];
-    block(m, "grille", Math.min(h0, h1), Math.max(h0, h1), 0.86, 1.18, -0.2, 0.2);
-  });
-  m.scope("underfloor", () => {
-    // the engine and gearbox under the high floor, behind the motor bogie
-    block(m, "under", X(car.trucks[0]! + 1.7), X(door[0] - 0.3), 0.3, 0.42, -1.0, 1.0);
-  });
-}
-
-export const OBB5022: ShinkansenSeries = {
-  // the BR 642's body and running gear: 41.7 m over the couplers, 2.83 m wide (de.wikipedia "OBB 5022")
-  ...BR642,
-  cabFace: FACE,
-  fittings: fittings5022,
-  liveries: { obb: deliveryLivery(), cityjet: cityjetLivery() },
+const series = (cityjet: boolean): ShinkansenSeries => ({
+  // 41.7 m over the couplers, 2.83 m wide (de.wikipedia "OBB 5022"): two cars of 20.85 m to the joint
+  endLength: 20.85, midLength: 20.85, W: BODY.W, Y: 1.0, S: BODY.S, C: 3.6, lean: 1, B: BODY.B, A: BODY.grey, arc: 2, tiltSection: { wa: 1, wl: 1 },
+  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: face(cityjet),
+  windows: [LOW, HIGH], windowW: 1.25, pitch: 1.45, windowFrameMat: "frameBlack", windowCornerR: 0.05,
+  door: [DOOR_Y[0], DOOR_Y[1], LEAF_GLASS[0], LEAF_GLASS[1]], doorW: DOOR[1] - DOOR[0], doorGlassW: LEAF_GLASS[2], doorGlassR: 0.04,
+  layout: { end: LAYOUT, middle: LAYOUT }, numberAt: [-4.65, 0.7, 0.085],
+  // the motor bogie 5.05 m behind the coupler, the Jacobs bogie under the joint 15.8 m behind it; a lone car on a bogie of its own
+  bogieCentres: 15.8, wheelR: WHEEL, wheelbase: 2 * JOINT_HALF, jacobsInset: 2.0, endBogies: [5.05 - JOIN, LONE_BOGIE - JOIN], drawBogie: carBogie, drawJacobsBogie: jointBogie,
+  traction: "diesel", cars: [2], exhaustInFittings: true,
+  fittings: (m, _b, X, at) => carFittings(m, X, cityjet, at.trucks),
+  liveries: { obb: DELIVERY, cityjet: CITYJET },
   // 70.3 t empty; 5022 001 - 020 2 x 315 kW (021 - 060 2 x 335 kW); 120 km/h
   weight: { end: 35, middle: 35 }, power: 315, maxspeed: 120,
-};
+});
 
+export const OBB5022: ShinkansenSeries = series(false);
+/** The same unit with the cab in the Cityjet's paint. */
+const OBB5022_CITYJET: ShinkansenSeries = series(true);
 const P = seriesParams(OBB5022);
-export function obb5022(v?: ParamValues): MeshBuilder { return buildSeries(OBB5022, P, v); }
-export function obb5022Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(OBB5022, P, v); }
+const of = (v?: ParamValues): ShinkansenSeries => (v?.livery === "cityjet" ? OBB5022_CITYJET : OBB5022);
+
+export function obb5022(v?: ParamValues): MeshBuilder { return buildSeries(of(v), P, v); }
+export function obb5022Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(of(v), P, v); }
 export const OBB5022_DESIGN: ProceduralDesign = seriesDesign("proc-vehicle-obb-5022", "OBB 5022 Desiro", OBB5022, P, obb5022, obb5022Lod, "obb-5022", "uic");
