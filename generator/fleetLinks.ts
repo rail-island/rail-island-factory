@@ -1717,6 +1717,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Svitzer Freja tug.jpg", url: "https://commons.wikimedia.org/wiki/File:Svitzer_Freja_tug.jpg" },
     { title: "Wikimedia Commons: MULTRATUG 32 & MARGRETHE MAERSK (48489922037).jpg", url: "https://commons.wikimedia.org/wiki/File:MULTRATUG_32_%26_MARGRETHE_MAERSK_(48489922037).jpg" },
     { title: "Wikimedia Commons: Remorqueur VB MALABATA port de Tanger KAUNAS.jpg", url: "https://commons.wikimedia.org/wiki/File:Remorqueur_VB_MALABATA_port_de_Tanger_KAUNAS.jpg" },
+    { title: "Wikimedia Commons: Svitzer Trym.1.ajb.jpg", url: "https://commons.wikimedia.org/wiki/File:Svitzer_Trym.1.ajb.jpg" },
+    { title: "Wikimedia Commons: Svitzer Trym.jpg", url: "https://commons.wikimedia.org/wiki/File:Svitzer_Trym.jpg" },
+    { title: "Wikimedia Commons: Svitzer Trym, IMO 9548354 in Fredericia harbor, pic1.JPG", url: "https://commons.wikimedia.org/wiki/File:Svitzer_Trym,_IMO_9548354_in_Fredericia_harbor,_pic1.JPG" },
+    { title: "Wikimedia Commons: Svitzer Trym, IMO 9548354 in Fredericia harbor, pic2.JPG", url: "https://commons.wikimedia.org/wiki/File:Svitzer_Trym,_IMO_9548354_in_Fredericia_harbor,_pic2.JPG" },
+    { title: "Wikimedia Commons: Svitzer Tyr 1.JPG", url: "https://commons.wikimedia.org/wiki/File:Svitzer_Tyr_1.JPG" },
+    { title: "Wikimedia Commons: Taurus Gdansk 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Taurus_Gdansk_01.jpg" },
+    { title: "Wikimedia Commons: Tug Marshall Foss off Des Moines, WA 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Tug_Marshall_Foss_off_Des_Moines,_WA_01.jpg" },
   ],
   "proc-vehicle-ship-heavy-lift": [
     { title: "Wikipedia: Heavy-lift ship", url: "https://en.wikipedia.org/wiki/Heavy-lift_ship" },
