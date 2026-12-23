@@ -324,7 +324,7 @@ function cabSide(m: MeshBuilder, p: Class47Paint, s: number, e: number): void {
   m.scope("door handrails", () => {
     for (const x of [7.19, 7.93]) {
       const P = (y: number, d: number): Vec3 => door(x, y, d);
-      m.rod(p.rail, P(1.6, 0.052), [e * x, 2.57, s * (halfAt(1.6) - taper(x) + 0.052)], 0.017, 5, false);
+      m.rod(p.rail, P(1.6, 0.052), [e * x, 2.57, s * (halfAt(1.6) - taper(x) + 0.052)], 0.017, 6, false);
       m.rod(p.rail, P(1.6, 0.052), P(1.55, -0.005), 0.017, 5);
       m.rod(p.rail, [e * x, 2.57, s * (halfAt(1.6) - taper(x) + 0.052)], [e * x, 2.61, s * (cabHalf(x, 2.61) - 0.005)], 0.017, 5);
     }
