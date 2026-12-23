@@ -52,12 +52,6 @@ function noseD(b: SliceBody, y: number, rear = false): number {
   return 0;
 }
 
-/** A window on the side: its rubber and its glass on the slice body. */
-function sideWindow(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, y0: number, y1: number, frame = "rubber", glass = "glass"): void {
-  sidePanel(m, b, X, s, frame, d0, d1, y0, y1, 0.006, 0.03);
-  sidePanel(m, b, X, s, glass, d0 + 0.04, d1 - 0.04, y0 + 0.04, y1 - 0.04, 0.012, 0.004);
-}
-
 /**
  * A round lamp on the crown of the nose at half width |z| (side sign(z)), where
  * the crown reaches height y, turned from the surface toward the front: its
