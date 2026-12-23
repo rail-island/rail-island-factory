@@ -3,9 +3,10 @@
 import { describe, expect, it } from "vitest";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { csd477Spec, CSD477_NUMBER } from "../generator/csd477";
-import { toGlb } from "../generator/generate";
+import { designTree, toGlb } from "../generator/generate";
 import { triBounds } from "../generator/glbTriangles";
 import { readTriangles } from "../generator/renderGlbThumb";
+import { isLeaf, type TreeNode } from "../generator/sourceTree";
 import { csd477, csd477Lod } from "../generator/steamLocos";
 import { insideSeen, type V3 } from "./collision";
 
@@ -86,6 +87,19 @@ describe("the CSD 477.0", () => {
     expect(box(on("paint", [13.4, 16.45], [3.02, 4.45], [-1.1, 1.1])).x1).toBeCloseTo(16.3, 1);
     expect(on("plate", [16.25, 16.4], [3.9, 4.35]).length).toBeGreaterThan(0);
     expect(CSD477_NUMBER).toBe("477.043");
+  });
+
+  it("is as wide on the left as on the right", () => {
+    const { z0, z1 } = box(tris);
+    expect(z0).toBeCloseTo(-z1, 5);
+    expect(z1 - z0).toBeLessThanOrEqual(3.1);
+  });
+
+  it("draws something in every part of its source tree", () => {
+    const empty: string[] = [];
+    const walk = (n: TreeNode): void => { if (isLeaf(n)) { if (!n.max) empty.push(n.id); } else n.children.forEach(walk); };
+    walk(designTree("proc-vehicle-csd-477-0").root);
+    expect(empty).toEqual([]);
   });
 
   it("stands on the published wheelbase, 2'D2'", () => {

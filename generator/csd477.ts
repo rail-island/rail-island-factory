@@ -458,7 +458,10 @@ function cab(t: Steam): void {
         const at = onSide(t, s, half + 0.004);
         line(t, "lining", at, [0, 0, s], [[11.36, 2.01], [12.86, 2.01], [12.86, 3.09], [11.36, 3.09]], 0.018, { closed: true });
         line(t, "seam", onSide(t, s, half - 0.016), [0, 0, s], [[12.95, 2.0], [13.49, 2.0], [13.49, 3.1], [12.95, 3.1]], 0.014, { closed: true });
-        for (const x of [12.93, 13.52]) rail(t, "black", [x, 1.95, s * (half + 0.035)], [x, 3.1, s * (half + 0.035)], [0, 0, -s * 0.04], 0.013);
+        // The widest parts: a three-sided rod turns a corner to the right and a flat side to the left, half
+        // its radius short, so the left one stands that much further out.
+        const zr = s * (half + 0.035 + (s < 0 ? 0.0065 : 0));
+        for (const x of [12.93, 13.52]) rail(t, "black", [x, 1.95, zr], [x, 3.1, zr], [0, 0, -s * 0.04], 0.013);
         // the state arms over the number
         m.slab("plateFrame", rounded(-0.08, 0.08, -0.085, 0.085, 0.015, 1).map(([u, v]): Vec3 => [t.X(12.1) + u, 2.69 + v, s * (half + 0.014)]), [0, 0, -s * 0.03]);
         const arms: Place = ([u, v]) => [t.X(12.1) + u, 2.69 + v, s * (half + 0.017)];

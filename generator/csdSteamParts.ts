@@ -117,7 +117,7 @@ export function smokeboxDoor(t: Steam, o: SmokeboxDoor): void {
       const q: Vec3[] = [[X - 0.002, by - d, bz - d], [X - 0.002, by - d, bz + d], [X - 0.002, by + d, bz + d], [X - 0.002, by + d, bz - d]];
       for (let k = 0; k < 4; k++) heads.push(q[k]!, q[(k + 1) % 4]!, [X + 0.02, by, bz]);
     }
-    m.facets("strap", heads, [1, 0, 0]);
+    if (heads.length > 0) m.facets("strap", heads, [1, 0, 0]);
   });
   m.scope("smokebox door", () => {
     const rows = [1, 0.94, 0.7, 0.35];
