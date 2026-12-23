@@ -11,7 +11,7 @@ Railway's trains. Every design here is filed under China.
 
 | id | title | kit | parameters | figures (game) |
 |---|---|---|---|---|
-| `proc-vehicle-cr-cr400af` | Fuxing CR400AF | series, its own cab face (`generator/cnCr400af.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`red`, `smart`) | 27.6 m and 25.65 m cars, 209 m for eight; 350 km/h |
+| `proc-vehicle-cr-cr400af` | Fuxing CR400AF | series, its own nose (`generator/cnCr400afNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`red`, `smart`) | 27.6 m and 25.65 m cars, 209 m for eight; 350 km/h |
 | `proc-vehicle-cr-cr400bf` | Fuxing CR400BF | series, its own nose (`generator/cnCr400bf.ts`, `cnCr400bfNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`gold`, `red`) | 27.35 / 25.7 m cars, 8 cars 208.9 m; 350 km/h |
 | `proc-vehicle-cr-crh380a` | CRH380A | series, its own nose (`generator/cnCrh380a.ts`, `cnCrh380aNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the silver bullet nose; 26.5 m + 25.0 m cars; 350 km/h |
 | `proc-vehicle-cr-crh380am` | CRH380AM | series, its own bullet nose, skirts and cars (`generator/cnCrh380am.ts`), Shinkansen gauge | `unit`, `cars` 2 - 6 | 6M0T test train; 500 km/h |
