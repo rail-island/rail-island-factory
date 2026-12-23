@@ -243,7 +243,7 @@ const PAINTED: ReadonlyArray<readonly Brush[]> = [
     [[[0.73, 0.95], [0.74, 0.61], [0.95, 0.6], [0.98, 0.7]], 0.1], [[[0.92, 0.88], [0.75, 0.76]], 0.09], [[[0.66, 0.54], [0.56, 0.43]], 0.09],
     [[[0.46, 0.41], [0.47, 0.03]], 0.1], [[[0.46, 0.39], [0.88, 0.39], [0.87, 0.03]], 0.09], [[[0.47, 0.22], [0.87, 0.22]], 0.07], [[[0.47, 0.05], [0.87, 0.05]], 0.08]],
 ];
-const painted = (i: number, u0: number, v0: number, w: number, h: number, flip: boolean): Pt[] =>
+export const painted = (i: number, u0: number, v0: number, w: number, h: number, flip: boolean): Pt[] =>
   PAINTED[i]!.flatMap(([line, t]) => glyphTris([line], u0, v0, w, h, t * h, flip));
 
 /** The class letters small with the D lowered, then the five figures, reading from u0 (toward -u when `flip`). */
@@ -258,7 +258,7 @@ function number(u0: number, v0: number, lh: number, fh: number, pitch: number, f
 }
 
 /** "Taiju Hu duan", the Taiyuan bureau's Hudong depot under the cab's side number, in thin strokes. */
-const DEPOT: ReadonlyArray<ReadonlyArray<readonly Pt[]>> = [
+export const DEPOT: ReadonlyArray<ReadonlyArray<readonly Pt[]>> = [
   [[[0.05, 0.68], [0.95, 0.68]], [[0.5, 0.98], [0.45, 0.5], [0.08, 0.05]], [[0.52, 0.55], [0.94, 0.05]], [[0.42, 0.2], [0.55, 0.06]]],
   [[[0.2, 0.92], [0.85, 0.92], [0.85, 0.7], [0.2, 0.7]], [[0.2, 0.92], [0.18, 0.4], [0.04, 0.02]], [[0.2, 0.52], [0.92, 0.52], [0.88, 0.05], [0.74, 0.08]], [[0.36, 0.36], [0.68, 0.36], [0.68, 0.14], [0.36, 0.14], [0.36, 0.36]]],
   [[[0.04, 0.88], [0.16, 0.78]], [[0.02, 0.6], [0.14, 0.52]], [[0.04, 0.06], [0.18, 0.34]], [[0.26, 0.72], [0.6, 0.72]], [[0.42, 0.95], [0.42, 0.45]], [[0.3, 0.45], [0.56, 0.45], [0.56, 0.1], [0.3, 0.1], [0.3, 0.45]], [[0.7, 0.05], [0.7, 0.92], [0.94, 0.92], [0.94, 0.05]], [[0.7, 0.62], [0.94, 0.62]], [[0.7, 0.36], [0.94, 0.36]]],
