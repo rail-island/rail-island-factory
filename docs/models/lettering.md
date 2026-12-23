@@ -55,7 +55,7 @@ returns the triangles per material, from `at` or centred on it.
 | `veh-cd-263` | `cd371Blue` (CD 371 blue) | "České dráhy" 0.15 m after the emblem | - |
 | `veh-cd-750` | `cd754Blue` (CD 754 blue) | "České dráhy" in mixed case, capitals 0.17 m, after the emblem | - |
 | `veh-vectron` | `regiojet` | "\|\| REGIO" red, "JET" navy, 0.72 m, behind the cab door at the reader's left | the same, 0.15 m, in the middle of the hatch |
-| `veh-uic-z-coach` | `operator=regiojet` | "\|\| REGIO" red, "JET" navy, 0.32 m, on the lower yellow 6 m left of the middle | - |
+| `veh-uic-z-coach` | `operator=regiojet` | "\|\| REGIO" red, "JET" navy, 0.32 m, on the lower yellow 5.6 m right of the middle | - |
 | `veh-cd-460` | `cdBlue` (CD 460 blue) | "České dráhy" navy, 0.12 m, after the emblem near the inner end of both cars | - |
 | `veh-cd-471` | every variant | the "City Elefant" logotype with its trunk: on the blue band and over the windscreen (`cd471`, `cd675`), white on the navy upper wall (`cdBlue`); drawn in `generator/cd471Face.ts` | - |
 

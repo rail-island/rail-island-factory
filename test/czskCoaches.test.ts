@@ -83,8 +83,8 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
   it.each(CZSK_COACHES.flatMap((d) => sample(paramCombinations(d.params)).map((p) => [d.id, JSON.stringify(p)] as const)))("%s %s builds inside the envelope and budget", (id, params) => {
     const d = design(id);
     const s = glbStats(d.build(JSON.parse(params) as Record<string, string>).toGlb(d.title));
-    // the CD Y and ZSR coaches have their own body (cdYCoachBody.ts), up to a rail vehicle's 16,000 and its cabin's 2,000
-    expect(s.triangles).toBeLessThan(id !== "proc-vehicle-uic-z-coach" ? 18_000 : 9000);
+    // each has its own body (cdYCoachBody.ts, uicZCoachBody.ts), up to a rail vehicle's 16,000 and its cabin's 2,000
+    expect(s.triangles).toBeLessThan(18_000);
     expect(s.min[1]).toBeCloseTo(0, 5);
     expect(s.max[1]).toBeLessThan(4.7);
     expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
@@ -168,13 +168,14 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
   // the DB IC and OBB coaches came in as the `operator` parameter: every CD
   // combination (and so the default build) keeps its GLB bytes (pinned again when
   // its entrance doors became opening leaves, docs/models/doors.md, and when they
-  // opened onto a cabin, docs/models/interiors.md)
+  // opened onto a cabin, docs/models/interiors.md, and when the coach was redrawn from
+  // photographs, uicZCoachBody.ts)
   it("keeps the CD UIC-Z coaches byte for byte under the operator parameter", () => {
     const d = design("proc-vehicle-uic-z-coach");
     const sha = (p?: Record<string, string>) => createHash("sha256").update(d.build(p).toGlb(d.title)).digest("hex");
-    expect(sha()).toBe("cbfc594508366199d71343a2cc258cd475185d5737a9288901d0b2efd46dc103");
-    expect(sha({ variant: "firstClass", operator: "cd" })).toBe("52dc8b0c0211a4a9476d19c9861dcb0e92bbf8e4cd753c8b0be984414ac1a029");
-    expect(sha({ variant: "restaurant" })).toBe("27cc9fc829387908f1b5f23fe109ae53f952910cf760bf6371e7fe537552f5c7");
+    expect(sha()).toBe("9ef681f3def28e346f5b3b4c1ebb12aa13f0fb86963d3ec75c3d9d53f8b99f6e");
+    expect(sha({ variant: "firstClass", operator: "cd" })).toBe("4d4dcfd217e52b37e55240a2e5931eed28ceaedb5e3b71bc92d70399a6eda950");
+    expect(sha({ variant: "restaurant" })).toBe("7619d8b1e4e061ec52babdbe24aa89024150aa7e18e1f71d2a97c25a98d09caa");
     expect(sha({ operator: "db" })).not.toBe(sha());
     expect(() => d.build({ operator: "sncf" })).toThrow(/no value "sncf"/);
   });
@@ -205,8 +206,8 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
     const bands = (p: Record<string, string>) => new Set(nodesOf(id, p).filter((n) => /^body\/[a-zA-Z]+-band\//.test(n.id)).map((n) => n.material));
     for (const variant of ["firstClass", "secondClass", "restaurant"]) {
       const p = { operator: "cdBlue", variant };
-      // the CD coach's windows and doors
-      for (const side of ["right", "left"]) expect(windowCount(id, p, side), `${variant} ${side}`).toBe(windowCount(id, { operator: "cd", variant }, side));
+      // the CD coach's windows and doors; the photographed blue Ampz has no toilet windows on one side
+      for (const side of ["right", "left"]) expect(windowCount(id, p, side), `${variant} ${side}`).toBe(windowCount(id, { operator: "cd", variant }, side) - (variant === "firstClass" && side === "right" ? 2 : 0));
       const ns = nodesOf(id, p);
       // white, the line under the windows, light blue (the dining car navy), the white eave line, the navy roof
       expect(bands(p)).toEqual(new Set(["cdWhite", "navy", "skyBlue", "roofNavy"]));
@@ -224,9 +225,9 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
       }
     }
     expect(bands({ operator: "cdBlue", variant: "restaurant" })).toEqual(bands({ operator: "cdBlue", variant: "secondClass" }));
-    // the grille on the white, no red-livery yellow line; the dining car's knife and fork
+    // the grille on the white, the Ampz's yellow first class line; the dining car's knife and fork
     const mats = (variant: string) => new Set(nodesOf(id, { operator: "cdBlue", variant }).filter((n) => n.id.includes("/paint/")).map((n) => n.material));
-    expect(mats("firstClass")).toEqual(new Set(["grille"]));
+    expect(mats("firstClass")).toEqual(new Set(["grille", "yellow"]));
     expect(mats("secondClass")).toEqual(new Set(["grille"]));
     expect(mats("restaurant")).toEqual(new Set(["cdWhite"]));
     expect(new Set(nodesOf(id, { operator: "cdBlue", variant: "secondClass" }).filter((n) => n.id.includes("/class-marks/")).map((n) => n.material))).toEqual(new Set(["cdWhite"]));
@@ -236,8 +237,8 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
   it("lays out the DB IC and OBB coaches as their native BMPs do", () => {
     const id = "proc-vehicle-uic-z-coach";
     const count = (operator: string, variant: string, side: string) => windowCount(id, { operator, variant }, side);
-    // DB: Ampz two toilets and nine bays, Bmpz two toilets and eleven, WRmz thirteen on the right and eight on the left
-    expect(["firstClass", "secondClass", "restaurant"].map((v) => [count("db", v, "right"), count("db", v, "left")])).toEqual([[11, 11], [13, 13], [13, 8]]);
+    // DB: Ampz two toilets and nine bays, Bmpz two toilets and eleven, WRmz ten on the right (photo-db-wrmz-2011.jpg) and eight on the left
+    expect(["firstClass", "secondClass", "restaurant"].map((v) => [count("db", v, "right"), count("db", v, "left")])).toEqual([[11, 11], [13, 13], [10, 8]]);
     // OBB: Ampz eleven, Bmpz twelve, WRmz eleven and ten
     expect(["firstClass", "secondClass", "restaurant"].map((v) => [count("obb", v, "right"), count("obb", v, "left")])).toEqual([[11, 11], [12, 12], [11, 10]]);
     const doors = (operator: string, variant: string, side: string) =>

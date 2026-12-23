@@ -1,7 +1,7 @@
 # UIC-Z Coach source references
 
 **Covers** - provenance, coordinate conversion, measurements and reconstruction choices of the UIC-Z coaches: CD (Ampz, Bmz, WRRmz), DB IC (Ampz, Bmpz, WRmz) and OBB (Ampz, Bmpz, WRmz).
-**Code** - `generator/uicZCoach.ts`, `generator/liveryCoach.ts`, `native/<key>/landmarks.json`.
+**Code** - `generator/uicZCoach.ts`, `generator/uicZCoachBody.ts`, `generator/uicZBogies.ts`, `native/<key>/landmarks.json`.
 **See also** - [photos](PHOTOS.md), [Czech and Slovak coaches](../../docs/models/czsk-coaches.md).
 
 ## Original evidence
@@ -26,7 +26,7 @@ Side canvases 270 by 40 pixels (27 x 4 m), end canvases 30 by 40.
 ## Choices and deviations
 
 - The parameter is the kind of coach (`firstClass`, `secondClass`, `restaurant`) rather than the class code, so each operator's coach of that kind (CD Bmz, DB Bmpz) is the same value; the `operator` parameter (default `cd`, then `db`, `obb`) picks the livery and layout.
-- Plug doors are leaves on the skin reaching 0.5 m with two steps in the skirt recess behind them.
+- Plug doors are leaves on the skin reaching 0.5 m over a folding step.
 
 ## Running numbers
 
@@ -46,7 +46,7 @@ Native files: `db/train/coach/db_ic_ampz`, `db_ic_bmpz`, `db_ic_wrmz`, `obb_ampz
 - OBB: roof to 3.4 m, a red line 3.1..3.4 m, the dark grey (64) window band 1.9..3.1 m, red (255, 0, 0) below to 0.9 m; doors in the same bands; white "1"/"2" numerals (2 to 3 px patches), blue pictograms; Ampz: the yellow first class line at 3.1..3.2 m; WRmz: one door at the front end only, three lower kitchen windows at the rear; the OBB mark is a simplified white patch of three slanted bars.
 - Windows, doors, signs, emblems and painted areas: connected runs of non-paint pixels in the window rows (`landmarks.json` of each key).
 
-Running numbers (`UIC_Z_NUMBERS.db`, `.obb`): OBB Bmpz 73 81 21-91 111-4 and OBB WRmz 61 81 88-90 203-4 from Commons file titles; the DB numbers and the OBB Ampz are illustrative numbers of their series with computed check digits.
+Running numbers (`UIC_Z_NUMBERS.db`, `.obb`): OBB Bmpz 73 81 21-91 111-4 and OBB WRmz 61 81 88-90 203-4 from Commons file titles; the DB Avmz 61 80 19-91 194-9 and Bpmz 61 80 20-91 513-7 are read on their photographs; the DB WRmz and the OBB Ampz are illustrative numbers of their series with computed check digits.
 
 Photos: [PHOTOS.md](PHOTOS.md); the DB ones show the BMPs' livery, the OBB ones later liveries of the same bodies.
 
@@ -64,8 +64,8 @@ spec's, the coaches being OBB's; only the paint and the lettering differ.
 The bands: yellow 0.9..1.9 m, anthracite 1.9..3.1 m, yellow 3.1..3.6 m, roof
 above; the ends anthracite. The "|| REGIO" (red) "JET" (navy) wordmark on the
 lower yellow is RegioJet's corporate mark as on its locomotives
-(docs/models/lettering.md); its place on the coach (6 m ahead of the middle as
-the reader sees it) is a choice, the photographs not showing the whole side.
+(docs/models/lettering.md); it stands 5.6 m right of the middle as the reader sees it
+(`photo-regiojet-vagon-02.jpg`), the small "STUDENT AGENCY" under it.
 
 Running numbers (`UIC_Z_NUMBERS.regiojet`) are illustrative Czech-registered
 (54) numbers of the 19-91, 21-91 and 88-91 series with computed check digits; no
@@ -86,15 +86,33 @@ spec's. Page URLs are the exact percent-encoded titles; titles in ASCII.
 | `photo-cd-blue-wrmz-bernau.jpg` | https://commons.wikimedia.org/wiki/File:EC_378_in_Bernau_station_with_restaurant_car.jpg | Smiley.toerist | CC BY-SA 4.0 | a CD dining car in the blue at Bernau (1 March 2015): the whole side, navy doors, the bands round the end |
 
 - Bands (all three): white 0.9..1.8 m, the line 1.8..1.92 m (navy; the dining car
-  light blue), the window band to 3.46 m (light blue; the dining car navy), a white
-  eave line to 3.56 m, the navy roof; the skirt navy; the ends in the bands; navy
+  light blue), the window band to 3.22 m (light blue; the dining car navy), a white
+  eave line to 3.33 m, the navy roof; the skirt dark blue; dark ends, the bands round their corners; navy
   side and end doors; white class numerals without plates.
 - The logo group: the emblem 0.36 m high from 1.24 m and the wordmark ("Ceske
   drahy"; the dining car "CD RESTAURANT", after its "CDRestaurant" lettering) in
-  navy, 9.3 m from the reader's left end on both sides; the number under them.
+  navy, 9.3 m from the reader's left end (the Ampz 5.4 m, the dining car's left side 17 m); the number under them.
   The "Narodni dopravce" line, the pictograms and the small inscriptions are left out.
-- No photograph of a blue Ampz was found on Commons: `firstClass` is the Bmz's
-  paint on the Ampz layout with its white "1", no yellow line (the photographs of
-  the scheme never show one); its number 73 54 19-91 004-8 is illustrative.
+- `firstClass` follows `photo-j37-232-bf-prag-hbf-ampz.jpg` (below): the yellow line under the
+  white one, light window frames, no toilet windows on that side, number 73 54 10-91 018-7.
 - `restaurant` keeps the vlakosimdb WRRmz layout (one door, 26.9 m); the
   photographed number is that of an ex-OBB WRmz 817 CD runs in this paint.
+
+## Photographs of the redrawn body
+
+The body, ends, lamps, bogies and roofs of every operator (`generator/uicZCoachBody.ts`,
+`generator/uicZBogies.ts`) are measured on the photographs above and on these.
+
+| File | Title | Page | Author | Licence | Use |
+|---|---|---|---|---|---|
+| `photo-j37-232-bf-prag-hbf-ampz.jpg` | J37 232 Bf Prag Hbf, Ampz.jpg | https://commons.wikimedia.org/wiki/File:J37_232_Bf_Prag_Hbf,_Ampz.jpg | Falk2 | CC BY-SA 4.0 | CD's blue Ampz 73 54 10-91: the end with its gangway, the yellow first class line in the blue scheme, the logo and number |
+| `photo-cd-ampz-73-54-10-91-008-8-ec-176-praha-hl-n-19-10-2005.jpg` | CD Ampz 73 54 10-91 008-8, EC 176, Praha hl.n., 19.10. 2005.jpeg | https://commons.wikimedia.org/wiki/File:%C4%8CD_Ampz_73_54_10-91_008-8,_EC_176,_Praha_hl.n.,_19.10._2005.jpeg | Original uploader was Jspetrak at cs.wikipedia | CC BY-SA 3.0 | the red and white Ampz 73 54 10-91 008-8 itself: door handles, class plate, logo, grilles |
+| `photo-regiojet-vagon-02.jpg` | RegioJet, vagon 02.jpg | https://commons.wikimedia.org/wiki/File:RegioJet,_vagon_02.jpg | Honza Groh (Jagro) | CC BY-SA 3.0 | RegioJet coach, whole side: the logo's place, the yellow eaves line, doors, bogie, end |
+| `photo-09-08-88-zurich-hb-sbb-re-4-411-11381-12684810715.jpg` | 09.08.88 Zurich HB SBB Re 4-411 11381 (12684810715).jpg | https://commons.wikimedia.org/wiki/File:09.08.88_Zurich_HB_SBB_Re_4-4%C2%B9%C2%B9_11381_(12684810715).jpg | Phil Richards from London, UK | CC BY-SA 2.0 | OBB's Eurofima coaches in red with the dark grey window band (1988), the livery the native drawing paints |
+| `photo-wien-meidling-wagon-bmz.jpg` | Wien Meidling wagon Bmz.JPG | https://commons.wikimedia.org/wiki/File:Wien_Meidling_wagon_Bmz.JPG | Andrzej Otrebski | CC BY-SA 3.0 | OBB Bmz, side: its windows, door and Fiat bogie with the pair of dampers |
+
+- Measured (metres over the rail): sides 2.84 apart, eave 3.2, crown 4.0, the paint's foot 0.87,
+  doors to 0.5, skirt to 0.4, the end wall 0.2 inside the coupling plane.
+- The DB WRmz's right side is laid out from `photo-db-wrmz-2011.jpg`, stretched to the 26.9 m body.
+- No photograph shows the CD dining car in red with the white diagonal, an OBB dining car in the
+  red and grey livery, or an OBB Ampz number: these follow the native drawings.
