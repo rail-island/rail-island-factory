@@ -141,6 +141,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cablecar-cabin": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as the Ulriken car, with a short rounded body, red hoops and a cranked hanger arm." },
   ],
+  "proc-vehicle-cd-163": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the model from the photographs with the current rules, and add a much more detailed max level of detail above it as a proof of concept." },
+  ],
+  "proc-vehicle-cd-263": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the body it shares with the CD 163 from the photographs: skirt, roof, cabs, doors, underframe and pantographs." },
+  ],
   "proc-vehicle-cd-380": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (split black mask, stepped cheeks, sloped roof edges)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Mark its windscreen and door windows as glass, so that they reflect the sky." },

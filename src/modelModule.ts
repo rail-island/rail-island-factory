@@ -13,7 +13,7 @@ export interface JsModule {
   default: JsBuild;
   /** A tree's third, coarsest level (docs/models/trees.md). */
   buildCoarse?: (three: object, params?: Record<string, string>) => Object3D;
-  /** Optional close-up detail level, currently every tree. */
+  /** Optional close-up detail level: in a tree's module, or alone in a vehicle's js-max module. */
   buildMax?: (three: object, params?: Record<string, string>) => Object3D;
   pose?: (root: Object3D, pose: { steer: number; bend: number[] }) => void;
 }
@@ -60,9 +60,14 @@ export async function jsModuleWithSource(url: string): Promise<{ mod: JsModule; 
  * animation clips (none for most models).
  */
 export async function loadModel(record: CatalogRecord, params: Record<string, string>, lod: PreviewLod = false): Promise<{ object: Object3D; clips: AnimationClip[] }> {
-  const mod = await jsModule(`/${record.jsUrl}`);
+  const mod = await jsModule(`/${previewUrl(record, lod)}`);
   const object = buildPreview(mod, params, lod);
   return { object, clips: object.animations };
+}
+
+/** The JS module a level is built from: a vehicle's Max detail has one of its own (js-max/<id>.js). */
+export function previewUrl(record: Pick<CatalogRecord, "jsUrl" | "maxJsUrl">, lod: PreviewLod): string {
+  return (lod === "max" && record.maxJsUrl) || record.jsUrl;
 }
 
 /** Build a selected level; unsupported Max detail falls back to full detail. */

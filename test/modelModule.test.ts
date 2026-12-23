@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { DoubleSide, Mesh, Group, type MeshStandardMaterial } from "three";
-import { THREE_SUBSET, buildPreview } from "../src/modelModule";
+import { THREE_SUBSET, buildPreview, previewUrl } from "../src/modelModule";
 import { bundleGame } from "../generator/woodsExport";
 
 describe("the site's three subset", () => {
@@ -42,5 +42,12 @@ describe("preview detail dispatch", () => {
     expect(buildPreview(mod, params, "coarse")).toBe(coarse);
     expect(buildPreview(mod, params, true)).toBe(full);
     expect(mod.default).toHaveBeenLastCalledWith(THREE_SUBSET, params, true);
+  });
+
+  it("loads a vehicle's Max detail from its own module, and nothing else from there", () => {
+    const record = { jsUrl: "js/a.js", maxJsUrl: "js-max/a.js" };
+    expect(previewUrl(record, "max")).toBe("js-max/a.js");
+    for (const lod of [false, true, "coarse"] as const) expect(previewUrl(record, lod)).toBe("js/a.js");
+    expect(previewUrl({ jsUrl: "js/oak.js" }, "max")).toBe("js/oak.js");
   });
 });
