@@ -14,8 +14,8 @@
    "nodes": [
     "body/tank"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML base"
+   "tolerancePixels": 4,
+   "uncertainty": "XML base; the model follows the class's type drawing and photographs, not the vlakosimdb body"
   },
   {
    "id": "coal",
@@ -30,8 +30,8 @@
    "nodes": [
     "body/coal"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML coal"
+   "tolerancePixels": 9,
+   "uncertainty": "XML coal; the model follows the class's type drawing and photographs, not the vlakosimdb body"
   },
   {
    "id": "wheel-1",

@@ -117,8 +117,26 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (low hood with a silver grille, lamp caps, crossover mirrors, stop arm, emergency door)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length to the photographed bus with twelve windows (11.3 m)." },
   ],
+  "proc-vehicle-br-9f": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 92203 and 92220 with their tenders." },
+  ],
+  "proc-vehicle-br-class-37": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as D6712, 37 263 and 37 019, with its bonnet noses and bogies." },
+  ],
   "proc-vehicle-br-class-378": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its black glass front with the emergency door, angular lamps, windows and doors." },
+  ],
+  "proc-vehicle-br-class-47": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as D1705, 47 401 and 47 828, with its own front, roof and bogies." },
+  ],
+  "proc-vehicle-br-class-55": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the Deltic from photographs as D9009 and 55 019, with its high bonnet noses and bogies." },
+  ],
+  "proc-vehicle-br-class-66": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 66001, 66501 and 66701, with its own front, ribbed sides and bogies." },
+  ],
+  "proc-vehicle-br-class-86": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 86 261 and 86228, with its domed cab roofs, one pantograph and spring bogies." },
   ],
   "proc-vehicle-br-class-800": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its blunt tall nose, slanted lamp units, small cab window and both liveries' sweeps." },
@@ -218,6 +236,30 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cruise-ferry": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as M/S Amorella, with one raked front, a full-width bridge, grouped windows and a raked funnel." },
+  ],
+  "proc-vehicle-csd-386": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the one-off streamliner 386.001 from its side drawing and period photographs, with its arrow stripes, open motion and tender." },
+  ],
+  "proc-vehicle-csd-433-0": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 433.049 and 433.001." },
+  ],
+  "proc-vehicle-csd-456-0": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from a dimensioned drawing and period photographs of 456.025; correct its size, weight, power, speed and year." },
+  ],
+  "proc-vehicle-csd-475-1": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 475.179 with its tender, at its real length." },
+  ],
+  "proc-vehicle-csd-477-0": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 477.043, at its real length." },
+  ],
+  "proc-vehicle-csd-498-1": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 498.106 with its tender." },
+  ],
+  "proc-vehicle-csd-556-0": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 556.0506 with its tender, at their real lengths." },
+  ],
+  "proc-vehicle-csd-636": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the Mallet from photographs of its Hungarian and Yugoslav sisters, with its four cylinders and tender; correct its weight." },
   ],
   "proc-vehicle-csd-dsk": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it from photographs of its own type, with its duckets, end platform, railings and stove chimney." },
@@ -438,11 +480,32 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-rhb-allegra": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its full-width windscreen, pillars sweeping up from the lamps, tall silver hood and each car's own layout." },
   ],
+  "proc-vehicle-rhb-ge443": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 647, with its own sloping front, roof and bogies." },
+  ],
+  "proc-vehicle-rhb-ge66": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the metre gauge Krokodil from photographs as 414, with its bonnets, rods and roof gear." },
+  ],
   "proc-vehicle-roosevelt-island-tram": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its leaning ends, lettering, two A-frames with ladders and the split carriage." },
   ],
+  "proc-vehicle-sbb-ae66": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 11411 (green) and 11470 (red), with its own front, chrome trim, roof and bogies." },
+  ],
+  "proc-vehicle-sbb-ae814": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from the type sheet and photographs of 11852, as two hinged halves with its bowed front and real wheels." },
+  ],
+  "proc-vehicle-sbb-ce68": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the Krokodil from photographs as 14253 (brown) and 14282 (green), with its long bonnets, rods and roof gear." },
+  ],
   "proc-vehicle-sbb-flirt": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its short domed cab, red band sweeping to the roof, pointed side window and each car's own layout." },
+  ],
+  "proc-vehicle-sbb-re420": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 11173 (green) and 11267 (red), with its own front, roof and bogies." },
+  ],
+  "proc-vehicle-sbb-re620": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 11646 (green) and 11611 (red), with its own front, roof and three bogies." },
   ],
   "proc-vehicle-sbb-icn": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with an even red band beside the black mask, a slim triangular cab window and wide red fields at the doors." },

@@ -617,7 +617,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-csd-433-0": { country: "cz", maker: "CKD", year: 1948,
     blurb: "Four-coupled tank locomotive for CSD branch lines, developed by CKD from the proven class 423.0 with an axle load of only 13 t. All 60 were delivered in 1948 and hauled both passenger and freight trains on local lines.",
   },
-  "proc-vehicle-csd-456-0": { country: "cz", maker: "CKD", year: 1925, approx: true,
+  "proc-vehicle-csd-456-0": { country: "cz", maker: "CKD", year: 1928,
     blurb: "Four-coupled 1'D2' passenger tank locomotive built by CKD from 1927 for heavy excursion trains out of Prague, notably on the steep line to Benesov. Railwaymen named the 27 engines 'Krasin' after the icebreaker of the 1928 Nobile rescue; the last retired in 1973.",
   },
   "proc-vehicle-csd-475-1": { country: "cz", maker: "Skoda", year: 1947,

@@ -426,7 +426,7 @@ export function steamLodSpec(spec: LocoSpec, ring: (y: number, r: number) => Tab
   }
   if (spec.deflectors) {
     const d = spec.deflectors;
-    parts.push({ optional: 50, draw: (m) => m.scope("smoke deflectors", () => { sidePlates(m, "paint", hullOf(d.outlines.flat().map(([x, y]): Pt => [X(x), y]), 5), d.z + 0.025); }) });
+    parts.push({ optional: 50, draw: (m) => m.scope("smoke deflectors", () => { sidePlates(m, d.lodMat ?? "paint", hullOf(d.outlines.flat().map(([x, y]): Pt => [X(x), y]), 5), d.z + 0.025); }) });
   }
   const beams = spec.beams ?? {};
   for (const e of [1, -1]) {

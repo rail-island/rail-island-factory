@@ -48,7 +48,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `raj-hopper-wagon` | Raj Hopper Wagon | train RAIL | 1980* | 55 COAL | 37 / 12 | 1 | - |
 | `rah-tank-wagon` | Rah Tank Wagon | train RAIL | 1964* | 39 OIL_ | 33 / 10 | 1 | - |
 | `csd-433-0` | CSD 433.0 | train RAIL | 1948 | 0 PASS | 45 / 20 | 2 | - |
-| `csd-456-0` | CSD 456.0 | train RAIL | 1925* | 0 PASS | 79 / 41 | 1 | - |
+| `csd-456-0` | CSD 456.0 | train RAIL | 1928 | 0 PASS | 66 / 34 | 1 | - |
 | `csd-475-1` | CSD 475.1 | train RAIL | 1947 | 0 PASS | 84 / 45 | 2 | with tender |
 | `csd-477-0` | CSD 477.0 | train RAIL | 1951 | 0 PASS | 79 / 41 | 1 | - |
 | `csd-498-1` | CSD 498.1 | train RAIL | 1954 | 0 PASS | 74 / 34 | 2 | with tender |
