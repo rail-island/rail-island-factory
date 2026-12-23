@@ -1833,9 +1833,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-ship-product-tanker": [
     { title: "Wikipedia: Oil tanker", url: "https://en.wikipedia.org/wiki/Oil_tanker" },
-    { title: "Wikimedia Commons: Iver Exact Leaving Sydney.jpg", url: "https://commons.wikimedia.org/wiki/File:Iver_Exact_Leaving_Sydney.jpg" },
+    { title: "Wikimedia Commons: Emerald Express in Panama Canal.jpg", url: "https://commons.wikimedia.org/wiki/File:Emerald_Express_in_Panama_Canal.jpg" },
+    { title: "Wikimedia Commons: Mariposa (IMO 9425540).jpg", url: "https://commons.wikimedia.org/wiki/File:Mariposa_(IMO_9425540).jpg" },
+    { title: "Wikimedia Commons: Oil Products Tanker Celsius Richmond departing Fremantle Outer Harbour, August 2021 06.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_Celsius_Richmond_departing_Fremantle_Outer_Harbour,_August_2021_06.jpg" },
+    { title: "Wikimedia Commons: Oil Products Tanker Celsius Richmond departing Fremantle Outer Harbour, August 2021 07.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_Celsius_Richmond_departing_Fremantle_Outer_Harbour,_August_2021_07.jpg" },
     { title: "Wikimedia Commons: Oil Products Tanker MP MR Tanker 2 at BP Oil Refinery Jetty, Kwinana, October 2023 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_MP_MR_Tanker_2_at_BP_Oil_Refinery_Jetty,_Kwinana,_October_2023_02.jpg" },
     { title: "Wikimedia Commons: Oil Products Tanker MP MR Tanker 2 at BP Oil Refinery Jetty, Kwinana, October 2023 03.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_MP_MR_Tanker_2_at_BP_Oil_Refinery_Jetty,_Kwinana,_October_2023_03.jpg" },
+    { title: "Wikimedia Commons: Oil products tanker Kanala entering Port of Los Angeles.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_products_tanker_Kanala_entering_Port_of_Los_Angeles.jpg" },
+    { title: "Wikimedia Commons: Tanker \"FPMC 26\" IMO 9433846 (16262740674).jpg", url: "https://commons.wikimedia.org/wiki/File:Tanker_%22FPMC_26%22_IMO_9433846_(16262740674).jpg" },
   ],
   "proc-vehicle-ship-purse-seiner": [
     { title: "Wikipedia: Seine fishing", url: "https://en.wikipedia.org/wiki/Seine_fishing" },
