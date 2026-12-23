@@ -179,8 +179,9 @@ function handles(m: MeshBuilder): void {
 function wheel(m: MeshBuilder, x: number, s: number): void {
   const n = 20;
   const rot = Math.PI / n;
-  // the flange no deeper than the tread, a groove telling them apart: nothing below the rail head
-  const rings: Array<[string, number, number, number]> = [["wheel", R, 0.664, 0.686], ["wheel", R - 0.014, 0.686, 0.698], ["tread", R, 0.698, 0.77]];
+  // the flange no deeper than the tread, a groove telling them apart: nothing below the rail head;
+  // the tread reaches past the outer edge of the game's rail head
+  const rings: Array<[string, number, number, number]> = [["wheel", R, 0.664, 0.686], ["wheel", R - 0.014, 0.686, 0.698], ["tread", R, 0.698, 0.7925]];
   for (const [mat, ro, a, b] of rings) m.tube(mat, "z", x, R, ro, 0.131, ...side(s, a, b), n, rot);
   const [w0, w1] = side(s, 0.69, 0.708);
   m.scope("centre", () => {
@@ -199,9 +200,9 @@ function wheel(m: MeshBuilder, x: number, s: number): void {
   });
   m.scope("boss", () => {
     const wide = ngon(12, 0.06, 0, x, R);
-    m.sweep("wheel", "z", wide, ...sweepTo(wide, side(s, 0.662, 0.77)));
+    m.sweep("wheel", "z", wide, ...sweepTo(wide, side(s, 0.662, 0.7925)));
     const cap = ngon(12, 0.044, 0, x, R);
-    const [z0, z1] = side(s, 0.77, 0.79);
+    const [z0, z1] = side(s, 0.7925, 0.8125);
     m.sweep("wheel", "z", s > 0 ? wide : cap, z0, s > 0 ? cap : wide, z1);
   });
 }
@@ -335,7 +336,7 @@ export function mineTubLod(m: MeshBuilder): void {
   lodBlock(m, -RIM_X, RIM_X, TOP - 0.001, TOP, -RIM_Z, RIM_Z, { side: false, top: "tubInside" });
   lodBlock(m, -FRAME_X, FRAME_X, 0.16, BOTTOM - 0.004, -FLANGE, FLANGE, { side: "iron", bottom: "iron" });
   for (const e of [-1, 1]) lodBlock(m, ...side(e, FRAME_X, BUFFER_X), 0.16, 0.39, -0.2, 0.2, { side: "iron" });
-  for (const x of [-AXLE_X, AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, R, ...side(s, 0.664, 0.77), 8);
+  for (const x of [-AXLE_X, AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, R, ...side(s, 0.664, 0.7925), 8);
   // the heaps over the rim, hidden load parts (docs/models/loads.md)
   bulkLoads(m, FLOOR, (mat) => m.scope("heap", () => m.loft(mat, HEAP_FOOT_LOD, TOP, HEAP_TOP_LOD, TOP + 0.18)), MINE_LOOKS);
 }

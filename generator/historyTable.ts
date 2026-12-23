@@ -58,12 +58,15 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-animal-rail-budweis-wagon": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with low staked sides leaning outward, open ends, close-set wheels and timber beams under the deck." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "Widen the wheel treads so the whole rail head lies under them." },
   ],
   "proc-vehicle-animal-rail-mine-tub": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the tub with its rounded bottom, riveted frame, humped ends and ribbed wheels." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "Widen the wheel treads so the whole rail head lies under them." },
   ],
   "proc-vehicle-animal-rail-trolley": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its thin sheet platform in a steel edge, black frame bars and eight-hole wheels." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "Widen the wheel treads so the whole rail head lies under them." },
   ],
   "proc-vehicle-animal-tram-bobtail": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Manchester's 1877 horsecar with its round yellow dash, curved lettered lower panel, red panels and hooded roof." },

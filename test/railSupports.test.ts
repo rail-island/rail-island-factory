@@ -16,6 +16,10 @@ import { checkedBySuites } from "./catalogCache";
 /** The rail vehicles it checks: the eight-country plan's families by one design a module (their supports are in test/worldTrainsSuite.ts). */
 const RAIL = ALL_VEHICLES.filter((d) => d.catalog?.category === "Rail vehicles" && checkedBySuites(d.id));
 
+/** The animal-drawn vehicles that run on rails: a category of their own, on the same track. */
+const ANIMAL_RAIL = ALL_VEHICLES.filter((d) => /^proc-vehicle-animal-(rail|tram)-/.test(d.id));
+const ON_RAILS = [...new Set([...RAIL, ...ANIMAL_RAIL])];
+
 function leaves(n: TreeNode): LeafNode[] {
   return isLeaf(n) ? [n] : n.children.flatMap(leaves);
 }
@@ -36,7 +40,7 @@ const DEFAULTS = new Map<string, { glb: Uint8Array; rig: NonNullable<MeshBuilder
 function defaultOf(id: string): { glb: Uint8Array; rig: NonNullable<MeshBuilder["rig"]>; wheelsets: number } {
   let v = DEFAULTS.get(id);
   if (!v) {
-    const m = RAIL.find((d) => d.id === id)!.build();
+    const m = ON_RAILS.find((d) => d.id === id)!.build();
     DEFAULTS.set(id, (v = { glb: toGlb(id, m), rig: m.rig!, wheelsets: wheelsets(m).length }));
   }
   return v;
@@ -215,7 +219,10 @@ describe("wheels on the rail type set's rails", () => {
   const rail = Object.values(RAIL_TYPES)[0]!.rail;
   const headIn = (rail.gauge - rail.headWidth) / 2 / STUDS_PER_M;
   const headOut = (rail.gauge + rail.headWidth) / 2 / STUDS_PER_M;
-  it.each(RAIL.map((d) => [d.id] as const))("%s runs with both rail heads under its wheel treads", (id) => {
+  it("covers the animal-drawn rail vehicles", () => {
+    expect(ANIMAL_RAIL.length).toBeGreaterThanOrEqual(8);
+  });
+  it.each(ON_RAILS.map((d) => [d.id] as const))("%s runs with both rail heads under its wheel treads", (id) => {
     const { json, bin } = parseGlb(defaultOf(id).glb);
     const low = collectTriangles(json, bin).flatMap((t) => t.p).filter((p) => Math.abs(p[1]) < 0.005);
     for (const side of [-1, 1]) {
