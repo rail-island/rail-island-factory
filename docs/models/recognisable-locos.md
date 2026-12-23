@@ -20,7 +20,27 @@ Not redrawn yet.
 
 ## sbb-ce68
 
-Not redrawn yet.
+`generator/chCe68.ts`; photographs and figures: [SOURCES.md](../../assets/sbb-ce68/SOURCES.md) (14253, 14282, 14270).
+
+- **Front**: a hood 2.0 m wide, its shoulders and corners rounded, on a black platform 2.7 m wide; a headlight with the
+  small hooded signal lamp on top of it, two round lamps standing on the platform; louvred doors and an upright
+  gangway plate (14253) or plain doors (14282); large round buffers, rail guards bent back ahead of the wheels. Over
+  the hood the cab's end wall: two windows, the number between them, the roof running 0.62 m out as an arched visor.
+- **Side**: a short body (5.4 m flat) with its corners cut off by a door with a narrow window; doors between long handrails
+  over ladders. The right side has a middle window, the number under it and two louvres; the left is plain, its number
+  high. Hoods level at 2.9 m, then falling to 2.3 m over the front third; three pairs of louvred doors, the recess with two
+  motor covers.
+- **Running gear**: leading wheel, then three spoked drivers; the jackshaft's gear case between the first two; the
+  triangular rod from it over the first driver's slide block to the front shaft with its fan-shaped weight; coupling
+  rods. The rods and weights move with the wheels ("running", [animation.md](animation.md)).
+- **Roof**: two wide diamond pantographs near the ends (the rear one raised), boards beside them, the main switch between.
+- **Measured** over the 16.5 m wheelbase on `photo-sbb-ce-6-8-ii.jpg` and `...-2019-10-19-03.jpg`: axles at 8.25, 6.3,
+  3.28 and 1.55 m from the middle, wheels 1.35 and 0.93 m, end walls at 3.2 m, hood fronts at 8.75 m.
+- **Liveries**: `brown` 14253 (SBB Historic: corner posts, dark rods); `green` 14282 (Sinsheim: red rod webs, weights and
+  hubs, yellow hoops and handrails; the model's earlier 14305 is a Ce 6/8 III's number).
+- **Differs or guessed**: the hoods stay in line with the body on curves, only the wheels turn under them (the real
+  engine is hinged at the hoods); 2,700 kW and 65 km/h are an uprated engine's; heights known to about 0.05 m; roof wiring,
+  the big air pipe of 14282 and the small lettering are left out.
 
 ## sbb-ae814
 
