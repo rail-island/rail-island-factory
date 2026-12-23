@@ -354,6 +354,14 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cr-ss4": [{ title: "Wikipedia: China Railways SS4", url: "https://en.wikipedia.org/wiki/China_Railways_SS4" }],
   "proc-vehicle-cr-ss8": [{ title: "Wikipedia: China Railways SS8", url: "https://en.wikipedia.org/wiki/China_Railways_SS8" }],
   "proc-vehicle-cr-sy": [{ title: "Wikipedia: China Railways SY", url: "https://en.wikipedia.org/wiki/China_Railways_SY" }, { title: "Wikimedia Commons: SY1721 at Tangshan Works.jpg", url: "https://commons.wikimedia.org/wiki/File:SY1721_at_Tangshan_Works.jpg" }],
+  "proc-vehicle-csd-433-0": [
+    { title: "Wikipedia (cs): Lokomotiva 433.0", url: "https://cs.wikipedia.org/wiki/Lokomotiva_433.0" },
+    { title: "Wikimedia Commons: Mouchnice - vlak 5.jpg", url: "https://commons.wikimedia.org/wiki/File:Mouchnice_-_vlak_5.jpg" },
+    { title: "Wikimedia Commons: Zeleznicni muzeum Luzna u Rakovnika (49).jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%BDelezni%C4%8Dn%C3%AD_muzeum_Lu%C5%BEn%C3%A1_u_Rakovn%C3%ADka_(49).jpg" },
+    { title: "Wikimedia Commons: Zeleznicni muzeum Luzna u Rakovnika (52).jpg", url: "https://commons.wikimedia.org/wiki/File:%C5%BDelezni%C4%8Dn%C3%AD_muzeum_Lu%C5%BEn%C3%A1_u_Rakovn%C3%ADka_(52).jpg" },
+    { title: "Wikimedia Commons: Locomotive 433 001 in Brno.jpg", url: "https://commons.wikimedia.org/wiki/File:Locomotive_433_001_in_Brno.jpg" },
+    { title: "Wikimedia Commons: Parni lokomotiva v Malomericich (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Parn%C3%AD_lokomotiva_v_Malom%C4%9B%C5%99ic%C3%ADch_(2).jpg" },
+  ],
   "proc-vehicle-csd-477-0": [
     { title: "Wikipedia (cs): Lokomotiva 477.0", url: "https://cs.wikipedia.org/wiki/Lokomotiva_477.0" },
     { title: "Wikimedia Commons: Locomotive 477 043 (9016).jpg", url: "https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9016).jpg" },
