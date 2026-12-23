@@ -112,9 +112,9 @@ const leavesOf = (c: CarDef): SliceDoorway[] =>
 /**
  * A painted convex polygon on one leaf of every double door: `inner` the leaf toward the car's middle, else
  * the one toward its end; points [u, y], u from the leaves' meeting edge outward (the CP 3400's red half lenses).
- * `door` keeps it to that door span (default every one).
+ * `door` keeps it to that door span (default every one); `proud` lifts it off the leaf (default 0.0105; over 0.012 it lies on the window).
  */
-export interface LeafShape { mat: string; inner: boolean; pts: ReadonlyArray<Pt>; door?: number }
+export interface LeafShape { mat: string; inner: boolean; pts: ReadonlyArray<Pt>; door?: number; proud?: number }
 
 function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, i: number): void {
   const [y0, y1] = c.doors.y;
@@ -147,7 +147,7 @@ function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number,
           if (q.inner !== (edge < b.length / 2 ? slide > 0 : slide < 0)) continue;
           const at = (p: Pt): Pt => [edge + slide * p[0], p[1]], tris: Pt[] = [];
           for (let k = 1; k + 1 < q.pts.length; k++) tris.push(at(q.pts[0]!), at(q.pts[k]!), at(q.pts[k + 1]!));
-          sideDecal(mm, b, X, s, q.mat, tris, 0.0105);
+          sideDecal(mm, b, X, s, q.mat, tris, q.proud ?? 0.0105);
         }
       });
       if (!c.doors.blind) mm.scope("glass", () => {
