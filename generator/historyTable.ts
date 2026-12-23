@@ -216,6 +216,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-crh380a": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the round bullet nose, oval windscreen, silver field and deep skirts." },
   ],
+  "proc-vehicle-cr-df12": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with open V stripes and Dongfeng script, the cab close behind the front, tall radiator shutters and full bogies." },
+  ],
   "proc-vehicle-cruise-ferry": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as M/S Amorella, with one raked front, a full-width bridge, grouped windows and a raked funnel." },
   ],
@@ -267,8 +270,14 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-db-dosto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild the double-deck coach and its driving trailer with the real section, window rows, doors and cab." },
   ],
+  "proc-vehicle-dnt-184-5": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its upright face and overhanging brow, paired lamps, louvred roof, sprung bogies and the photographed green livery." },
+  ],
   "proc-vehicle-doppelmayr-omega": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its barrel shell, one pane an end, two-leaf doors and bent hanger arm." },
+  ],
+  "proc-vehicle-dr-sbahn-berlin": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with two rounded windscreens, a red gable with its centre lamp, a rounded cream roof end and full bogies." },
   ],
   "proc-vehicle-dr-vt1816": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (round dome nose, tapered cockpit, winged emblem, portholes)." },
@@ -391,6 +400,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ngong-ping-crystal": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its barrel sides, bowed corner posts, glass floor and cranked arm." },
   ],
+  "proc-vehicle-nyc-hudson": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a round boiler and piping, a tall nose fin with its grille, a narrow shroud with ladders and stacked cylinder covers." },
+  ],
   "proc-vehicle-obb-1012": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its blunt nose, low windscreen under a dark brow, small lamps, slatted sides and deep skirt." },
   ],
@@ -412,6 +424,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-porto-eurotram": [
     { date: "2026-12-22", kind: "created", by: "Claude Opus 5.6", prompt: "Add the Porto Metro tram MP 026 (Eurotram)." },
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild the inbox models with the updated skills: its own bowed screen under a silver hood, yellow arch, projecting bumper, vents and ribbed joints." },
+  ],
+  "proc-vehicle-prr-k4s": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a square-shouldered firebox, a small smokebox door with its rivet ring, a large cylinder block and a framed trailing truck." },
   ],
   "proc-vehicle-rah-tank-wagon": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (round vessel with sunshade, valve dome, cranked ladder, leaf-sprung bogies)." },
@@ -499,6 +514,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (V across the nose, coloured hoop round the windscreen, louvred black rear window)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the NS 12's power to the published figures (210 kW, on CNG 213 kW)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the axles' places and the NS 18's power (243 kW) to the published figures." },
+  ],
+  "proc-vehicle-sqns-container-wagon": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a ribbed frame, sprung bogies, hinged container mounts and a corrugated box in bold lettering." },
   ],
   "proc-vehicle-stanserhorn-cabrio": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its two-deck glass cabin, open upper deck and white yoke between the ropes." },

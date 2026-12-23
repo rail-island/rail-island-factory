@@ -51,12 +51,10 @@ export interface LocoSpec {
   deflectors?: { outlines: Pt[][]; z: number; lodMat?: string };
   /** Streamlined volumes (Steam.volume). */
   volumes?: Array<{ name: string; sec: Pt[]; plan: Pt[]; top?: Pt[]; bottom?: Pt[]; bands: Array<[number, number, string]> }>;
-  /** Side frames of bogies and trucks: source x range at height y. */
-  bogies?: Array<{ x0: number; x1: number; y: number }>;
+  /** Side frames of bogies and trucks: source x range at height y; `z` their inner and outer faces where they lie inside the wheels (the Dreyfuss Hudson's lead truck); `own`: `drawOnTruckFrame` draws the whole frame, the kit no bars of its own (the K4s's). */
+  bogies?: Array<{ x0: number; x1: number; y: number; z?: [number, number]; own?: boolean }>;
   /** The truck frames' paint (the DRG 01's red); "black" by default. */
   bogieFrameMat?: string;
-  /** The kit draws no side bars for the truck frames: `drawOnTruckFrame` draws them whole (the CSD 498.1's inside frames). Off by default. */
-  ownTruckFrames?: boolean;
   /** More parts drawn with each truck frame (a tender's pressed side frames and springs), turning with it; none by default. */
   drawOnTruckFrame?: (t: Steam, frame: { x0: number; x1: number; y: number }) => void;
   gear: RunningGearSpec;
@@ -193,9 +191,9 @@ export function buildLoco(spec: LocoSpec, units: LocoUnit[] = turningUnits(spec)
   const bogieFrames = (list: NonNullable<LocoSpec["bogies"]>) => {
     if (!list.length) return;
     m.scope("bogie frames", () => {
-      if (!spec.ownTruckFrames) for (const b of list) for (const s of [-1, 1]) {
-        t.sideFrame(spec.bogieFrameMat ?? "black", s, b.x0, b.x1, b.y - 0.09, b.y + 0.09, 0.88, 0.97);
-        t.sideFrame("steel", s, (b.x0 + b.x1) / 2 - 0.35, (b.x0 + b.x1) / 2 + 0.35, b.y - 0.2, b.y - 0.09, 0.89, 0.96);
+      for (const b of list) for (const s of b.own ? [] : [-1, 1]) {
+        t.sideFrame(spec.bogieFrameMat ?? "black", s, b.x0, b.x1, b.y - 0.09, b.y + 0.09, b.z?.[0] ?? 0.88, b.z?.[1] ?? 0.97);
+        if (!b.z) t.sideFrame("steel", s, (b.x0 + b.x1) / 2 - 0.35, (b.x0 + b.x1) / 2 + 0.35, b.y - 0.2, b.y - 0.09, 0.89, 0.96);
       }
       if (spec.drawOnTruckFrame) for (const b of list) spec.drawOnTruckFrame(t, b);
     });

@@ -604,8 +604,7 @@ export function csd456Spec(): LocoSpec {
     heads: [0, LENGTH],
     beams: { front: false, rear: false },
     frame: { x0: 1.2, x1: 10.5, top: 1.43 },
-    bogies: [{ x0: 10.6, x1: 13.7, y: 0.5 }],
-    ownTruckFrames: true,
+    bogies: [{ x0: 10.6, x1: 13.7, y: 0.5, own: true }],
     drawOnTruckFrame: truck,
     gear: {
       wheels: [

@@ -623,8 +623,7 @@ function engine(): LocoSpec {
     heads: [0, CSD475_JOINT],
     beams: { front: false, rear: false },
     frame: { x0: 1.0, x1: 13.3, top: 1.5 },
-    bogies: [{ x0: 1.42, x1: 4.42, y: 0.55 }],
-    ownTruckFrames: true,
+    bogies: [{ x0: 1.42, x1: 4.42, y: 0.55, own: true }],
     drawOnTruckFrame: truck,
     gear: {
       wheels: [

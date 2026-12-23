@@ -172,8 +172,7 @@ export function csd636TenderSpec(): LocoSpec {
     },
     heads: [0, CSD636_TENDER_END],
     beams: { front: false, rear: false },
-    bogies: [{ x0: 0.12, x1: 3.0, y: 0.55 }, { x0: 3.36, x1: 6.24, y: 0.55 }],
-    ownTruckFrames: true,
+    bogies: [{ x0: 0.12, x1: 3.0, y: 0.55, own: true }, { x0: 3.36, x1: 6.24, y: 0.55, own: true }],
     drawOnTruckFrame: truck,
     gear: { wheels: AXLES.map((x) => ({ x, d: 0.95, spokes: 10 })), engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel", leanWheels: true, outerFacesOnly: true },
     extras: (t) => {

@@ -10,7 +10,7 @@ All files were downloaded from Wikimedia Commons (thumbnail of 1280 px, the long
 - Page: https://commons.wikimedia.org/wiki/File%3A21_80_4427_358-7_%2B_Container_MAERSK_MRKU_467274_8%2C_1%2C_Bad_Wilhelmsh%C3%B6he%2C_Kassel.jpg
 - Author: GeorgDerReisende
 - Licence: CC BY-SA 4.0
-- Shows: A container flat wagon (21 80 4427 358-7) with a Maersk 40 ft box (type 42G1, MRKU 467274 8) at Kassel-Wilhelmshoehe, 8 September 2021: the light grey corrugated box, the light blue star square at one end of the side, MAERSK in dark capitals.
+- Shows: A two-axle container flat wagon (21 80 4427 358-7; not the modelled type, only the box is used) with a Maersk 40 ft box (type 42G1, MRKU 467274 8) at Kassel-Wilhelmshoehe, 8 September 2021: the light grey corrugated box, the light blue star square at one end of the side, MAERSK in dark capitals.
 
 ## sgns-container-wagon-side.jpg
 

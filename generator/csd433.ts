@@ -895,14 +895,13 @@ export function csd433Spec(livery: string): LocoSpec {
     heads: [0, LENGTH],
     beams: { front: false, rear: false },
     frame: { x0: 2.0, x1: 9.0, top: 1.3 },
-    bogies: [{ x0: LEAD - 0.5, x1: LEAD + 0.5, y: 0.5 }, { x0: TRAIL - 0.5, x1: TRAIL + 0.5, y: 0.5 }],
-    ownTruckFrames: true,
+    bogies: [{ x0: LEAD - 0.5, x1: LEAD + 0.5, y: 0.5, own: true }, { x0: TRAIL - 0.5, x1: TRAIL + 0.5, y: 0.5, own: true }],
     drawOnTruckFrame: truck,
     gear: {
       wheels: [{ x: LEAD, d: 0.88, spokes: 8 }, ...COUPLED.map((x) => ({ x, d: 1.15, spokes: 10 })), { x: TRAIL, d: 0.88, spokes: 8 }],
       // at rest as 433.049 stands: the right cranks a little below their rear dead centre
       engines: [{ coupled: [1, 2, 3, 4], main: 3, cylinder: CYL, crank: 0.285, phase: 3.0, valveGear: true, trunnion: { x: 5.0, y: 1.14, foot: 0.37 }, valve: { x: 3.78, y: CHEST } }],
-      leanWheels: true, hubCap: "cap", outerFacesOnly: true, ownCylinders: true, ownSlideBars: true, mainWeightSpan: 1.15,
+      leanWheels: true, hubCap: "cap", outerFacesOnly: true, ownCylinders: true, ownGuides: true, mainWeightSpan: 1.15,
       mainMat: look.museum ? "rodRed" : "rod",
       cylinderZ: 1.08, reference: 1, wheelMaterial: "wheel",
       cylinderDressing: dressing(look), crossheadParts: crosshead,

@@ -256,8 +256,7 @@ export function csd475Tender(paint: string, colours: Record<string, MaterialSpec
     palette: palette(paint, colours),
     heads: [0, END],
     beams: { front: false, rear: false },
-    bogies: [{ x0: 0.06, x1: 2.97, y: 0.55 }, { x0: 4.36, x1: 7.31, y: 0.55 }],
-    ownTruckFrames: true,
+    bogies: [{ x0: 0.06, x1: 2.97, y: 0.55, own: true }, { x0: 4.36, x1: 7.31, y: 0.55, own: true }],
     drawOnTruckFrame: truck,
     gear: { wheels: AXLES.map((x) => ({ x, d: 1.0, spokes: 0 })), engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "black", leanWheels: true, outerFacesOnly: true },
     extras: (t) => {

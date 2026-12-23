@@ -402,6 +402,8 @@ export function insulator(m: MeshBuilder, x: number, z: number, y0: number, y1: 
 }
 
 export interface SingleArmSpec {
+  /** The design draws the four insulators under the base (at xc +- 0.5, z +- 0.45) itself. */
+  ownInsulators?: boolean;
   /** The base frame's centre along x. */
   xc: number;
   /** The roof the insulators stand on. */
@@ -454,7 +456,7 @@ function singleArmPose(p: SingleArmSpec, lift: number): { xh: number; hingeY: nu
 
 function singleArmAt(m: MeshBuilder, p: SingleArmSpec, lift: number): void {
   const { xc, baseY: y, h } = p;
-  m.scope("insulators", () => {
+  if (!p.ownInsulators) m.scope("insulators", () => {
     for (const dx of [-0.5, 0.5]) for (const z of [-0.45, 0.45]) insulator(m, xc + dx, z, p.roofY - 0.01, y);
   });
   m.scope("base", () => {

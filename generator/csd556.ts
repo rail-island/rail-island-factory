@@ -663,14 +663,13 @@ function engine(): LocoSpec {
     heads: [0, END],
     beams: { front: false, rear: false },
     frame: { x0: 2.7, x1: 11.9, top: 1.3 },
-    bogies: [{ x0: 1.7, x1: 2.9, y: 0.55 }],
-    ownTruckFrames: true,
+    bogies: [{ x0: 1.7, x1: 2.9, y: 0.55, own: true }],
     drawOnTruckFrame: truck,
     gear: {
       wheels: [{ x: LEAD, d: 0.9, spokes: 10 }, ...COUPLED.map((x) => ({ x, d: 1.4, spokes: 15 }))],
       // at rest as 556.0506 stood: the left cranks up, the right ones a quarter turn behind
       engines: [{ coupled: [1, 2, 3, 4, 5], main: 3, cylinder: CYL, crank: 0.33, phase: 0.06, valveGear: true, trunnion: { x: 6.2, y: 1.46, foot: 0.42 }, valve: { x: 4.5, y: CHEST } }],
-      leanWheels: true, hubCap: "cap", outerFacesOnly: true, ownCylinders: true, ownSlideBars: true, mainWeightSpan: 1.3,
+      leanWheels: true, hubCap: "cap", outerFacesOnly: true, ownCylinders: true, ownGuides: true, mainWeightSpan: 1.3,
       cylinderZ: 1.12, reference: 3, wheelMaterial: "wheel",
       cylinderDressing: dressing, crossheadParts: crosshead,
     },

@@ -178,8 +178,7 @@ export function csdTender(paint: string, o: CsdTenderOptions): LocoSpec {
     palette: csdPalette(paint, { coalLump: { color: "#303136", metallic: 0.1, roughness: 0.6 }, ...o.palette }),
     heads: [0, TENDER_END],
     beams: { front: false, rear: false },
-    bogies: [{ x0: 0.12, x1: 3.2, y: 0.55 }, { x0: 3.5, x1: 7.62, y: 0.55 }],
-    ownTruckFrames: true,
+    bogies: [{ x0: 0.12, x1: 3.2, y: 0.55, own: true }, { x0: 3.5, x1: 7.62, y: 0.55, own: true }],
     drawOnTruckFrame: truck,
     gear: { wheels: AXLES.map((x) => ({ x, d: D, spokes: 0 })), engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel", leanWheels: true, outerFacesOnly: true },
     extras: (t) => {

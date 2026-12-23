@@ -2,7 +2,7 @@
 // (freightWagons.ts, hopperWagons.ts): the JT7 clip solid -- the intersection
 // of an `alongx` section, an `alongz` elevation and an `alongy` plan, each a
 // convex polygon, which is how a vlakosimdb simplemodel shapes its bodies --
-// bold painted lettering, the Maersk star and a 40 ft container. Built on the wagons' Wagon (wagonParts.ts), in
+// bold painted lettering. Built on the wagons' Wagon (wagonParts.ts), in
 // source coordinates: x along the wagon from 0, y up from the rail, +z the
 // z_dec side. See docs/models/freight-wagons.md.
 
@@ -17,7 +17,7 @@ export type Pt = [number, number];
  * their check digit, and where the number came from. See each SOURCES.md.
  */
 export const FREIGHT_NUMBERS = {
-  sqns: { number: "31 54 4571 018-1", source: "illustrative: the native lettering is not legible; UIC format of a CD container wagon" },
+  sqns: { number: "31 54 4575 254-8", source: "the CD Cargo Sgnss on Commons photograph 2017-09-29 (136) at St. Poelten" },
   pao: { number: "84 54 4606 400-6", source: "the Smm (ex Pao) on Commons photograph smm-paov-flat-wagon.jpg (RYKO Decin, 2006)" },
   habis: { number: "31 55 2763 185-9", source: "the Transwaggon Habis (H-MAV) on Commons photograph habis-kecskemet.jpg" },
   hadgs: { number: "31 54 2604 769-4", source: "read from Commons photograph hadgs-praha-01.jpg (the file description misprints it as 796-4)" },
@@ -211,88 +211,4 @@ export function boldText(c: Wagon, mat: string, s: number, face: number, x: numb
 /** A flat panel on a side face (|z| = face, side s): source x0..x1, y0..y1, `depth` deep into the face. */
 export function sidePanel(c: Wagon, mat: string, s: number, face: number, x0: number, x1: number, y0: number, y1: number, depth = 0.01): void {
   c.sideBox(mat, s, x0, x1, y0, y1, face - depth, face);
-}
-
-/**
- * The Maersk seven-pointed star on its light blue square, on side s at |z| =
- * `face`: the square `size` across centred at (source x, y), the star a little
- * proud of it.
- */
-export function maerskStar(c: Wagon, s: number, face: number, x: number, y: number, size: number): void {
-  const m = c.m;
-  m.scope("star square", () => sidePanel(c, "maerskBlue", s, face + 0.004, x - size / 2, x + size / 2, y - size / 2, y + size / 2, 0.006));
-  m.scope("star", () => {
-    const r1 = size * 0.42;
-    const r0 = r1 * 0.42;
-    const z = s * (face + 0.008);
-    const pts: Vec3[] = [];
-    const P = (r: number, a: number): Vec3 => [c.X(x) + r * Math.cos(a), y + r * Math.sin(a), z];
-    for (let k = 0; k < 7; k++) {
-      const a = Math.PI / 2 + (2 * Math.PI * k) / 7;
-      const h = Math.PI / 7;
-      // each point is a triangle; the centre a heptagon of the inner corners
-      pts.push(P(r1, a), P(r0, a - h), P(r0, a + h));
-      pts.push([c.X(x), y, z], P(r0, a + h), P(r0, a - h));
-    }
-    m.facets("letter", pts, [0, 0, s]);
-  });
-}
-
-/**
- * An ISO 40 ft container (12.19 x 2.44 x 2.59 m) centred at source x `xc`, its
- * floor at y0: corrugated steel sides, end frames and corner castings, the doors
- * with four locking bars at the high-x end, and the corrugated front end.
- */
-export function container40(c: Wagon, xc: number, y0: number): { x0: number; x1: number; y1: number; half: number } {
-  const m = c.m;
-  const L = 12.192;
-  const half = 2.438 / 2;
-  const H = 2.591;
-  const [x0, x1, y1] = [xc - L / 2, xc + L / 2, y0 + H];
-  m.scope("box", () => c.box("container", x0, x1, y0 + 0.003, y1 - 0.003, -half, half));
-  m.scope("frame", () => {
-    // the bottom and top rails along both sides
-    for (const s of [-1, 1]) {
-      c.sideBox("containerFrame", s, x0, x1, y0, y0 + 0.12, half - 0.01, half + 0.02);
-      c.sideBox("containerFrame", s, x0, x1, y1 - 0.1, y1, half - 0.01, half + 0.02);
-    }
-    // the corner posts, proud of the ribs at both ends
-    for (const s of [-1, 1])
-      for (const [a, b] of [[x0 - 0.02, x0 + 0.14], [x1 - 0.14, x1 + 0.02]] as Array<[number, number]>) c.sideBox("containerFrame", s, a, b, y0, y1, half - 0.14, half + 0.03);
-    // the end rails across
-    for (const [a, b] of [[x0 - 0.02, x0 + 0.01], [x1 - 0.01, x1 + 0.02]] as Array<[number, number]>) {
-      c.box("containerFrame", a, b, y0, y0 + 0.15, -half + 0.14, half - 0.14);
-      c.box("containerFrame", a, b, y1 - 0.12, y1, -half + 0.14, half - 0.14);
-    }
-  });
-  m.scope("side ribs", () => {
-    // vertical corrugation: one rib every 0.278 m between the corner posts (the native z_dec's columns)
-    const n = 42;
-    const pitch = (L - 0.4) / n;
-    for (const s of [-1, 1])
-      for (let k = 0; k < n; k++) {
-        const x = x0 + 0.2 + (k + 0.5) * pitch;
-        c.sideBox("containerRib", s, x - 0.06, x + 0.06, y0 + 0.12, y1 - 0.1, half - 0.01, half + 0.012);
-      }
-  });
-  m.scope("front end ribs", () => {
-    for (let k = 0; k < 7; k++) {
-      const z = -half + 0.24 + k * ((2 * half - 0.48) / 6);
-      c.box("containerRib", x0 - 0.012, x0 + 0.01, y0 + 0.15, y1 - 0.12, z - 0.06, z + 0.06);
-    }
-  });
-  m.scope("doors", () => {
-    // two leaves, the seam between them, and four locking bars with their handles
-    c.box("containerRib", x1 + 0.005, x1 + 0.012, y0 + 0.15, y1 - 0.12, -0.012, 0.012);
-    for (const z of [-0.82, -0.42, 0.42, 0.82]) {
-      c.box("containerFrame", x1 + 0.012, x1 + 0.06, y0 + 0.16, y1 - 0.13, z - 0.022, z + 0.022);
-      c.box("containerFrame", x1 + 0.06, x1 + 0.09, y0 + 1.0, y0 + 1.08, z - 0.022, z + 0.18);
-    }
-  });
-  m.scope("corner castings", () => {
-    for (const x of [x0 - 0.03, x1 - 0.15])
-      for (const y of [y0 - 0.01, y1 - 0.11])
-        for (const s of [-1, 1]) c.sideBox("containerFrame", s, x, x + 0.18, y, y + 0.12, half - 0.15, half + 0.035);
-  });
-  return { x0, x1, y1, half };
 }

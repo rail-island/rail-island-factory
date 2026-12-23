@@ -622,7 +622,7 @@ export function csd636Engine(): LocoSpec {
     gear: {
       wheels: [{ x: LEAD, d: 0.95, spokes: 10 }, ...COUPLED.map((x) => ({ x, d: 1.44, spokes: 11 }))],
       engines: [engine(1, "front", LP, ENGINE.lp.chest.y, -2.0), engine(4, "rear", HP, ENGINE.hp.chest.y, -0.5)],
-      leanWheels: true, outerFacesOnly: true, ownCylinders: true, ownSlideBars: true, mainWeightSpan: 1.15,
+      leanWheels: true, outerFacesOnly: true, ownCylinders: true, ownGuides: true, mainWeightSpan: 1.15,
       cylinderZ: 1.08, reference: 1, wheelMaterial: "wheel",
       cylinderDressing: dressing, crossheadParts: crosshead,
     },
