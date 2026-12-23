@@ -31,7 +31,7 @@ export { chinaStar, chinaStarLod } from "./cnChinaStar.ts";
 import { CRH6F } from "./cnCrh6f.ts";
 import { CRH5G } from "./cnCrh5g.ts";
 import { CRH2G } from "./cnCrh2g.ts";
-import { CRH1E } from "./cnCrh1e.ts";
+import { CRH1E, crh1eLod } from "./cnCrh1e.ts";
 import { BLUE_ARROW_DESIGN, blueArrow, blueArrowLod } from "./cnBlueArrow.ts";
 
 export { CRH380A };
@@ -130,7 +130,7 @@ export function crCrh5gLod(v?: ParamValues): MeshBuilder { return buildSeriesLod
 export function crCrh2g(v?: ParamValues): MeshBuilder { return buildSeries(CRH2G, P_C2G, v); }
 export function crCrh2gLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH2G, P_C2G, v); }
 export function crCrh1e(v?: ParamValues): MeshBuilder { return buildSeries(CRH1E, P_C1E, v); }
-export function crCrh1eLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH1E, P_C1E, v); }
+export function crCrh1eLod(v?: ParamValues): MeshBuilder { return crh1eLod(P_C1E, v); }
 export function crBlueArrow(v?: ParamValues): MeshBuilder { return blueArrow(v); }
 export function crBlueArrowLod(v?: ParamValues): MeshBuilder { return blueArrowLod(v); }
 
