@@ -132,13 +132,12 @@ other aircraft's glazing, and there is no cabin interior.
 ## Liveries
 
 The A380, 737, MD-11 and 747 take a `livery` parameter (a finish parameter); its first value,
-`neutral`, is the default, so the exported GLB of the A380 is the same as before the
-liveries existed. The others reproduce the colour fields of the main carriers'
-schemes, with simplified tail emblems and (but for the A380) no titles:
+`neutral`, is the default. The others reproduce the colour fields of the main carriers'
+schemes, with simplified tail emblems and no titles:
 
 | design | liveries |
 |---|---|
-| A380 | with title and registration as photographed: `neutral`, `emirates` (A6-EDY, UAE flag from the belly up the fin), `singapore` (9V-SKK, gold bird on navy, navy, orange and gold bands), `qantas` (VH-OQJ, red tail, white kangaroo, silver edge), `lufthansa` (D-AIMA, the crane's yellow disc on the navy fin, grey belly), `britishAirways` (G-XLEA, navy belly and engines, speedmarque, waving flag fin) |
+| A380 | with the registration as photographed, no title: `neutral`, `emirates` (A6-EDY, UAE flag from the belly up the fin), `singapore` (9V-SKK, gold bird on navy, navy, orange and gold bands), `qantas` (VH-OQJ, red tail, white kangaroo, silver edge), `lufthansa` (D-AIMA, the crane's yellow disc on the navy fin, grey belly), `britishAirways` (G-XLEA, navy belly and engines, speedmarque, waving flag fin) |
 | 737 | `neutral` (navy fin and winglets), `ryanair` (blue belly, engines and fin, yellow harp), `southwest` (Heart: bold blue over silver, sunrise yellow and warm red stripes), `united` (2019: runway grey belly, rhapsody blue swoop, blue fin with globe, blue engines), `klm` (sky blue over white, dark blue cheatline, white crown), `turkish` (red fin with white roundel) |
 
 A `Livery` (`aircraft.ts`) gives the fuselage paint `skin(s, a)` by section height

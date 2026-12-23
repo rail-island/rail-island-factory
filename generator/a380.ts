@@ -281,7 +281,7 @@ function cockpit(): Region[] {
 // --- lettering --------------------------------------------------------------------------------------
 
 /** Letters on both sides, reading aft to port and forward to starboard: from d0 to d1, on the line y, h tall. */
-interface Letters { text: string; mat: string; d0: number; d1: number; y: number; h: number; bar: number; lean?: number; slope?: number }
+interface Letters { text: string; mat: string; d0: number; d1: number; y: number; h: number; bar: number; slope?: number }
 
 function lettering(m: MeshBuilder, on: Decal, l: Letters): void {
   const pitch = (l.d1 - l.d0) / l.text.length;
@@ -289,12 +289,12 @@ function lettering(m: MeshBuilder, on: Decal, l: Letters): void {
   const strokes: P2[][] = [];
   [...l.text].forEach((ch, i) => {
     const flat = strokeText(ch, i * pitch, 0, l.h, w, 0, false, l.bar);
-    // the airlines' titles are sans serif: an I is its stem alone
+    // the real lettering is sans serif: an I is its stem alone
     for (let k = 0; k < (ch === "I" ? 6 : flat.length); k += 6) strokes.push([flat[k]!, flat[k + 1]!, flat[k + 2]!, flat[k + 5]!]);
   });
   for (const side of [1, -1]) {
     on(m, l.mat, strokes.map((q) => q.map(([u, v]): P2 => {
-      const t = u + (l.lean ?? 0) * v;
+      const t = u;
       const d = side > 0 ? l.d0 + t : l.d1 - t;
       return [d, l.y + v + (l.slope ?? 0) * (d - l.d0)];
     })), l.h < 1 ? 0.05 : 0.02, [side], l.h < 1);
@@ -313,6 +313,7 @@ interface Livery {
   finBase: string;
   /** Emblems laid on the fin: convex outlines in (d, y), later ones over earlier ones. */
   art?: Array<{ mat: string; polys: P2[][] }>;
+  /** The registration only: the airliners carry no airline titles (the aircraft skill). */
   letters?: Letters[];
   /** Small flags on the hull: a field a colour. */
   flags?: Array<{ mat: string; at: [d0: number, d1: number, y0: number, y1: number] }>;
@@ -347,7 +348,6 @@ function emirates(): Livery {
     farHull: [],
     farFin: [area("aeRed", [[55.5, 9], [61, 9], [68.3, 18.7], [64, 17.4]]), area("aeGreen", [[65.5, 15.25], [68.3, 18.7], [74.4, 23], [72.6, 18.9]]), area("aeBlack", [[60.5, 9.4], [65, 13.8], [72.5, 16.8], [71.4, 14]])], cowl: "white", fence: "white",
     letters: [
-      { text: "Emirates", mat: "aeGold", d0: 10.2, d1: 25, y: 5.1, h: 3.3, bar: 0.46 },
       { text: "A6-EDY", mat: "slot", d0: 57.4, d1: 59.9, y: 4.75, h: 0.42, bar: 0.09 },
     ],
   };
@@ -387,8 +387,6 @@ function singapore(): Livery {
       [[65.77, 14.81], [66.87, 14.02], [68.61, 11.57], [67.52, 12.11]],
     ] }],
     letters: [
-      { text: "SINGAPORE", mat: "sqBlue", d0: 8.9, d1: 25.6, y: 6.75, h: 1.65, bar: 0.36, lean: 0.12 },
-      { text: "AIRLINES", mat: "sqBlue", d0: 27.6, d1: 42.4, y: 6.75, h: 1.65, bar: 0.36, lean: 0.12 },
       { text: "9V-SKK", mat: "sqBlue", d0: 57.6, d1: 60, y: 4.85, h: 0.42, bar: 0.09 },
     ],
     flags: [{ mat: "qfRed", at: [43.2, 45.2, 7.1, 7.6] }],
@@ -418,7 +416,6 @@ function qantas(): Livery {
     colors: { qfRed: { color: "#c8102e", roughness: 0.4 }, qfSilver: { color: "#a4a9ae", metallic: 0.2, roughness: 0.4 }, qfGrey: { color: "#3b3f45", roughness: 0.45 } },
     hull: [...mark, ...field], fin: mark, finBase: "qfRed", farHull: [area("qfRed", [[49, 0], [80, 0], [80, 12], [49, 12]])], farFin: [area("white", [[73, 20], [71.6, 17.1], [65.3, 11.4], [63.9, 13.6]])],
     letters: [
-      { text: "QANTAS", mat: "qfGrey", d0: 8.1, d1: 19.6, y: 6.55, h: 1.6, bar: 0.4 },
       { text: "VH-OQJ", mat: "slot", d0: 45, d1: 47.4, y: 7.35, h: 0.42, bar: 0.09 },
     ],
     cowl: "white", fence: "qfRed",
@@ -445,7 +442,6 @@ function lufthansa(): Livery {
       ].map((p) => from(p as P2[])) },
     ],
     letters: [
-      { text: "Lufthansa", mat: "lhBlue", d0: 8.1, d1: 20.1, y: 6.55, h: 1.8, bar: 0.42 },
       { text: "D-AIMA", mat: "lhBlue", d0: 49.4, d1: 51.8, y: 4.7, h: 0.5, bar: 0.11 },
     ],
     flags: [{ mat: "slot", at: [52.2, 53, 5.02, 5.18] }, { mat: "qfRed", at: [52.2, 53, 4.86, 5.02] }, { mat: "lhYellow", at: [52.2, 53, 4.7, 4.86] }],
@@ -476,8 +472,6 @@ function britishAirways(): Livery {
     farHull: belly,
     farFin: [area("baRed", [[60.9, 14], [64.5, 18], [74, 21.8], [72.4, 18.1]]), area("baBlue", [[64.1, 13.4], [71.8, 16.1], [70.4, 12.4]])],
     letters: [
-      { text: "BRITISH", mat: "baBlue", d0: 11.4, d1: 18, y: 6.32, h: 1.45, bar: 0.27 },
-      { text: "AIRWAYS", mat: "baBlue", d0: 19, d1: 26.8, y: 6.32, h: 1.45, bar: 0.27 },
       { text: "G-XLEA", mat: "slot", d0: 52.6, d1: 54.9, y: 4.75, h: 0.42, bar: 0.09 },
     ],
     cowl: "baBlue", fence: "white", fenceFoot: "baRed",
