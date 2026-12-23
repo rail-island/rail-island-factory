@@ -809,7 +809,9 @@ export function csd477LodSpec(): LocoSpec {
   const s = csd477Spec();
   return {
     ...s,
-    beams: { y0: 0.87, y1: 1.22, length: [BEAM, 0.63], half: 1.13 },
+    // the red beam ahead says more from afar than the plate frames behind the wheels
+    frame: undefined,
+    beams: { rear: false, y0: 0.87, y1: 1.22, length: [BEAM, 0.63], half: 1.13 },
     boiler: { x0: DOOR.x, x1: 11.3, y: DOOR.y, r: R, smokebox: BARREL0 - DOOR.x },
     prisms: [
       { name: "side tanks", x0: TANK.x0, x1: TANK.x1, half: [[1.5, 1.87], [1.5, 3.03]] },
@@ -817,7 +819,7 @@ export function csd477LodSpec(): LocoSpec {
       { name: "top casing", x0: 1.9, x1: CASING.x1, half: [[0.875, 3.94], [0.7, 4.44]] },
       { name: "bunker top", x0: CAB.post, x1: CROWN.x1, half: [[1.02, 3.03], [0.63, 4.43]] },
     ],
-    cab: { x0: TANK.x1, x1: CAB.x1, half: [[1.5, 1.87], [1.5, 3.13], [EAVE_Z, 3.87], [0.76, 4.25], [0.7, 4.43]], roofY: CAB.eave, windows: [{ x0: 11.42, x1: 13.4, y0: 3.24, y1: 3.8 }] },
-    deflectors: { outlines: [[[0.7, 3.1], [0.95, 2.88], [3.23, 3.12], [3.23, 4.06], [0.95, 4.06], [0.7, 3.68]]], z: 1.45 },
+    cab: { x0: TANK.x1, x1: CAB.x1, half: [[1.5, 1.87], [1.5, 3.4], [0.74, 4.43]], roofY: CAB.eave, windows: [{ x0: 11.42, x1: 13.4, y0: 3.24, y1: 3.8 }] },
+    deflectors: { outlines: [[[0.7, 2.92], [3.23, 3.12], [3.23, 4.08], [0.82, 4.08]]], z: 1.45 },
   };
 }
