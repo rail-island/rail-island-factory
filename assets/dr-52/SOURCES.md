@@ -5,9 +5,12 @@
 **See also** - [the reference](../../docs/models/germany-trains.md), [world-steam.md](../../docs/models/world-steam.md)
 
 The model is a DR **52.80** (the Reko rebuild: 50E boiler, IfS/DR mixing preheater, plate frames,
-oval cab front windows, curved smoke deflectors on the smokebox) with the 2'2' T 30 tub tender, as
+oval cab front windows, bowed smoke deflectors standing half a metre off the smokebox) with the 2'2' T 30 tub tender, as
 52 8154 runs today. 52 1360 (an unrebuilt DR engine with a box tender) and the tender of 52 4867 (DB
-museum engine) are sister vehicles, used only for what they share.
+museum engine) are sister vehicles, used only for what they share (the tender of 52 4867 for the truck castings, locker and end wall).
+The cameras of the photographs of 8177, 8131, 8134, 8079, 8154 and 4867 were solved from buffers, wheels and chimney, and
+the model compared through them. Head-on (8177) the deflectors are one curved sheet, 1.15 m out at the top, 1.43 m at mid
+height and curled in at the foot; they are not flat plates. 52 8154 has disc wheels on its pony truck, the others spokes.
 
 ## Photographs
 
