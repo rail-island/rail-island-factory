@@ -83,7 +83,7 @@ describe("OBB 1012", () => {
     for (const dir of [[0, 0.4, 1], [0, 0.4, -1], [0.6, 0.4, 1], [-0.6, 0.6, 1], [1, 0.1, 0.05], [-1, 0.1, 0.05]] as const)
       expect(insideSeen(tris as never, dir as never, 0.06).filter((p) => p[1]! < 4.3 && !sheet(p)), dir.join()).toEqual([]);
     const lod = obb1012Lod();
-    expect(lod.triangleCount()).toBeLessThanOrEqual(300);
+    expect(lod.triangleCount()).toBeLessThanOrEqual(100); // the build's own limit (lodBudget)
     const mats = new Set(leaves(lod.sourceTree("x", "x").root).map((n) => n.material));
     for (const m of ["red", "white", "brow", "lodGlass"]) expect(mats.has(m), m).toBe(true);
   });

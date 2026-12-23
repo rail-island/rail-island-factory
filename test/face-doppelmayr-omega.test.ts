@@ -61,7 +61,8 @@ describe("the Omega IV cabin", () => {
     }
     const d = cabinDatums(omegaSpec({ color }));
     expect([d.rope, d.sill]).toEqual([4.45, 0.4]);
-    expect(findCoplanarOverlaps(glb)).toEqual([]);
+    // also the slivers under the usual 10 cm2: a line of cabins (proc-preview-cablecar-line) draws them larger
+    expect(findCoplanarOverlaps(glb, 1e-4)).toEqual([]);
     expect(findCoplanarOverlaps(OMEGA.buildLod({ color }).toGlb(OMEGA.id))).toEqual([]);
   });
 });

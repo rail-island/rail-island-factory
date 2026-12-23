@@ -130,7 +130,8 @@ function shellFaces(m: MeshBuilder, fit: OmegaFit): void {
     const glazed = -0.018;
     // the frame's foot and head, and the ribbed panel between the foot and the panes
     strip(m, "body", f, u0, u1, floor, 0.235, 0);
-    strip(m, "groove", f, u0, u1, 0.235, LOW, -0.026);
+    // narrower than its slats, so that their side walls never share a plane
+    strip(m, "groove", f, (y) => u0(y) + 0.006, (y) => u1(y) - 0.006, 0.235, LOW, -0.026);
     for (let i = 0; i < 4; i++) strip(m, "panel", f, u0, u1, 0.262 + i * 0.066, 0.306 + i * 0.066, -0.005, -0.04);
     // the town cabins have a black band under the frame's head (the vent flaps)
     const head = fit.resort || f === "+z" ? HEAD : 2.19;

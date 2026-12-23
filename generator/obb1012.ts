@@ -90,20 +90,18 @@ export function obb1012Lod(): MeshBuilder {
       tip: [[FOOT, TIP], [2.17, TIP], [SHOULDER, TIP - 0.77], [4.25, TIP - 2.4]],
       setback: [[FOOT, 0.55], [2.17, 0.5], [SHOULDER, 0.45], [4.25, 0.2]],
       side: [[FOOT, SHOULDER, "white"], [SHOULDER, 4.25, "roofSide"]],
-      end: [[FOOT, 1.42, "white"], [1.42, 1.95, "red"], [1.95, 2.56, "white"], [2.56, 4.25, "brow"]],
+      end: [[FOOT, SHOULDER, "white"], [SHOULDER, 4.25, "brow"]],
       roof: "brow",
       endWindows: [{ u: [-SCREEN.hw, SCREEN.hw], y: SCREEN.y, mat: "lodGlass" }],
       sideWindows: [
-        { u: [-GRILLE.x, GRILLE.x], y: [1.945, SHOULDER - 0.01], mat: "red" },
-        ...[[GRILLE.x, 5.3], [5.3, 6.4], [6.4, 7.5], [7.5, 8.6]].map(([a, b]) => ({ u: [a!, b!] as const, y: mid(a!, b!), mat: "red", mirror: true })),
-        { u: X, y: CAB_WINDOW.y, mat: "lodGlass", mirror: true, optional: 1 },
+        { u: [-7.4, 7.4], y: mid(GRILLE.x, 7.4), mat: "red" },
+        { u: X, y: CAB_WINDOW.y, mat: "lodGlass", mirror: true },
       ],
     }],
     boxes: [
       { name: "skirt", mat: "skirt", x: [-9.15, 9.15], y: [0.95, FOOT], w: 1.49 },
       { name: "apron", mat: "skirt", x: [-CUTOUT.foot[0], CUTOUT.foot[0]], y: [0.43, 0.95], w: 1.49, top: false, optional: 30 },
-      ...[-1, 1].map((e) => ({ name: "cab apron", mat: "skirt", x: ends(e, 7.4, 9.0), y: [0.43, 0.95] as const, w: 1.45, top: false as const, optional: 60 })),
     ],
     gear: [-1, 1].map((e) => ({ xc: e * PIVOT, half: 2.05, top: 0.95 })),
-  }, 230);
+  });
 }
