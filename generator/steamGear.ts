@@ -113,6 +113,11 @@ export interface SteamEngine {
    * further behind its cylinder than the kit's own (the SNCF 241 P's).
    */
   valve?: { x: number; y: number };
+  /**
+   * How far the crosshead's travel starts behind the cylinder (0.3 m by default): more
+   * where a long piston rod sets the slide bars further back (the DRG 01's 0.68).
+   */
+  gap?: number;
   /** A suffix telling the engines of an articulated locomotive apart ("front", "rear"). */
   name?: string;
 }
@@ -187,7 +192,23 @@ export interface RunningGearSpec {
    * included), its model X from x0 to x1 (x0 < x1), radius r. None by default.
    */
   cylinderDressing?: (m: MeshBuilder, s: number, c: { x0: number; x1: number; y: number; z: number; r: number }) => void;
+  /** The `cylinderDressing` draws the slide bars, the motion and link brackets and the spindle's guide itself. Off by default. */
+  ownSlideBars?: boolean;
+  /**
+   * Draws one piece of the motion itself, in its moving part at rest: the rods with
+   * their ends, the expansion link, the combination lever or the crosshead's block
+   * (its piston rod and drop arm stay the kit's). `at` lists its joints (model x, y;
+   * the coupling rod's every crank pin, front to back; the expansion link's trunnion
+   * then foot), z0..z1 its planes outward of the centre line on side s. The kit's
+   * plain bars by default.
+   */
+  rodShape?: (m: MeshBuilder, s: number, name: RodName, at: ReadonlyArray<readonly [number, number]>, z0: number, z1: number) => void;
+  /** With `outerFacesOnly`: the tyres' treads in this material, where the tyre's face is painted (German engines' red wheels); the "tyre" paint by default. */
+  treadMat?: string;
 }
+
+/** The pieces of the motion a `rodShape` draws. */
+export type RodName = "coupling-rod" | "main-rod" | "crosshead" | "eccentric-rod" | "expansion-link" | "radius-rod" | "combination-lever" | "union-link";
 
 /**
  * One turning unit of the running gear: a group of wheelsets (indices into
@@ -245,7 +266,7 @@ class EngineSide {
   readonly mainRod: number;
   readonly crossheadMid: number;
   readonly pistonRod: number;
-  readonly gap = 0.3;
+  readonly gap: number;
   // valve gear
   readonly trunnion: P2 = [0, 0];
   readonly footR: number = 0.36;
@@ -266,6 +287,7 @@ class EngineSide {
 
   constructor(readonly e: SteamEngine, readonly sign: number, readonly phaseOffset: number, axle: P2, cylX0: number, cylX1: number, trunnionX?: number, valveX?: number) {
     this.axle = axle;
+    this.gap = e.gap ?? 0.3;
     const mid = (cylX0 + cylX1) / 2;
     this.d = Math.sign(mid - axle[0]);
     const near = this.d > 0 ? Math.min(cylX0, cylX1) : Math.max(cylX0, cylX1);
@@ -530,6 +552,7 @@ export class RunningGear {
         if (!own) m.sweep(paint, "x", chest, x0 + 0.08, chest, x1 - 0.08);
         if (!own) block(m, paint, x0 + 0.2, x1 - 0.2, y + r - 0.12, vy - 0.1, zc - 0.16, zc + 0.16);
         // the slide bars over and under the crosshead's travel
+        if (this.spec.ownSlideBars) return void this.spec.cylinderDressing?.(m, s, { x0, x1, y, z: zc, r });
         const xa = es.d > 0 ? near : near;
         const xb = near - es.d * (es.gap + 2 * engine.crank + 0.22);
         const [b0, b1] = [Math.min(xa, xb), Math.max(xa, xb)];
@@ -694,6 +717,7 @@ export class RunningGear {
         link("coupling-rod", (p) => crankAt(back, p), (p) => crankAt(front, p), () => {
           const a = crankAt(back, rest);
           const b = crankAt(front, rest);
+          if (spec.rodShape) return spec.rodShape(m, s, "coupling-rod", [...xs].sort((p, q) => q - p).map((x) => crankAt(x, rest)), Z.coupling0, Z.coupling1);
           const mat = spec.couplingMat ?? "rod";
           const half = spec.rodHalf?.coupling ?? 0.06;
           bar(m, mat, s, a, b, half, half, Z.coupling0, Z.coupling1, false, outer);
@@ -720,7 +744,8 @@ export class RunningGear {
           return;
         }
         const z = spec.cylinderZ;
-        block(m, "steel", cx - 0.17, cx + 0.17, cy - 0.085, cy + 0.085, ...side(s, Z.crosshead0, z + 0.035));
+        if (spec.rodShape) spec.rodShape(m, s, "crosshead", [[cx, cy]], Z.crosshead0, z + 0.035);
+        else block(m, "steel", cx - 0.17, cx + 0.17, cy - 0.085, cy + 0.085, ...side(s, Z.crosshead0, z + 0.035));
         // the piston rod into the cylinder
         const rod = ngon(8, 0.045, 0, s * z, cy);
         const x2 = cx + es.d * es.pistonRod;
@@ -733,14 +758,17 @@ export class RunningGear {
         }
       }, false);
       link("main-rod", (p) => p.crosshead, (p) => p.crank, () => {
+        if (spec.rodShape) return spec.rodShape(m, s, "main-rod", [rest.crosshead, rest.crank], Z.main0, Z.main1);
         bar(m, spec.mainMat ?? "rod", s, rest.crosshead, rest.crank, spec.rodHalf?.main[0] ?? 0.055, spec.rodHalf?.main[1] ?? 0.08, Z.main0, Z.main1, true, outer);
       });
       if (engine.valveGear) {
         link("eccentric-rod", (p) => p.returnCrank!, (p) => p.linkFoot!, () => {
+          if (spec.rodShape) return spec.rodShape(m, s, "eccentric-rod", [rest.returnCrank!, rest.linkFoot!], Z.eccentric0, Z.eccentric1);
           bar(m, "rod", s, rest.returnCrank!, rest.linkFoot!, 0.035, 0.03, Z.eccentric0, Z.eccentric1, true, outer);
         });
         link("expansion-link", () => es.trunnion, (p) => p.linkFoot!, () => {
           const T = es.trunnion;
+          if (spec.rodShape) return spec.rodShape(m, s, "expansion-link", [T, rest.linkFoot!], Z.link0, Z.link1);
           // the curved link, slotted for the die block, from just above the die to the foot
           const pts: P2[] = [];
           const top = engine.trunnion?.foot === undefined ? -1.2 : -(es.dieR + 0.08) / es.footR;
@@ -749,12 +777,15 @@ export class RunningGear {
           pin(m, "steel", s, T, 0.055, Z.link0 - 0.004, Z.link1 + 0.004, 10);
         });
         link("radius-rod", (p) => p.die!, (p) => p.leverTop!, () => {
+          if (spec.rodShape) return spec.rodShape(m, s, "radius-rod", [rest.die!, rest.leverTop!], Z.radius0, Z.radius1);
           bar(m, "rod", s, rest.die!, rest.leverTop!, 0.035, 0.03, Z.radius0, Z.radius1, true, outer);
         });
         link("combination-lever", (p) => p.leverTop!, (p) => p.leverFoot!, () => {
+          if (spec.rodShape) return spec.rodShape(m, s, "combination-lever", [rest.leverTop!, rest.leverFoot!], Z.lever0, Z.lever1);
           bar(m, "rod", s, rest.leverTop!, rest.leverFoot!, 0.035, 0.035, Z.lever0, Z.lever1, true, outer);
         });
         link("union-link", (p) => p.unionPin!, (p) => p.leverFoot!, () => {
+          if (spec.rodShape) return spec.rodShape(m, s, "union-link", [rest.unionPin!, rest.leverFoot!], Z.union0, Z.union1);
           bar(m, "rod", s, rest.unionPin!, rest.leverFoot!, 0.03, 0.03, Z.union0, Z.union1, true, outer);
         });
         link("valve-spindle", (p) => p.spindle!, (p) => p.spindle!, () => {
@@ -782,13 +813,14 @@ export class RunningGear {
     const mat = phi !== null && this.spec.driverMaterial ? this.spec.driverMaterial : this.spec.wheelMaterial;
     const outer = this.spec.outerFacesOnly === true;
     m.scope("tyre", () => {
+      const tread = this.spec.treadMat ?? "tyre";
       if (!outer) return m.tube(phi === null ? this.spec.carryingTyreMat ?? "tyre" : "tyre", "z", X, ay, R, ri, ...side(s, Z.tyre0, Z.tyre1), n, -Math.PI / 2 + Math.PI / n);
       const [a, b] = [ngon(n, R, -Math.PI / 2 + Math.PI / n, X, ay), ngon(n, ri, -Math.PI / 2 + Math.PI / n, X, ay)];
       const [z0, z1] = [s * Z.tyre0, s * Z.tyre1];
       for (let k = 0; k < n; k++) {
         const [p, q, u, v] = [a[k]!, a[(k + 1) % n]!, b[(k + 1) % n]!, b[k]!];
         const [dx, dy] = [(p[0] + q[0]) / 2 - X, (p[1] + q[1]) / 2 - ay];
-        m.facets("tyre", [[p[0], p[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [p[0], p[1], z0], [q[0], q[1], z1], [p[0], p[1], z1]], [dx, dy, 0]);
+        m.facets(tread, [[p[0], p[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [p[0], p[1], z0], [q[0], q[1], z1], [p[0], p[1], z1]], [dx, dy, 0]);
         m.facets("tyre", [[v[0], v[1], z0], [u[0], u[1], z0], [u[0], u[1], z1], [v[0], v[1], z0], [u[0], u[1], z1], [v[0], v[1], z1]], [-dx, -dy, 0]);
         m.facets("tyre", [[p[0], p[1], z1], [q[0], q[1], z1], [u[0], u[1], z1], [p[0], p[1], z1], [u[0], u[1], z1], [v[0], v[1], z1]], [0, 0, s]);
       }

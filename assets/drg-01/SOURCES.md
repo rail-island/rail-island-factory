@@ -17,6 +17,10 @@ at Koenigstein), black with red frames, wheels and trucks and the large Wagner d
 | `photo-01118-koenigstein.jpg` | 01118 Koenigstein.jpg | https://commons.wikimedia.org/wiki/File:01118_Koenigstein.jpg | Eva K. / Eva K. | CC BY-SA 2.5 | 01 118 itself: livery, Wagner deflectors, front and side |
 | `photo-01-118-koenigstein-28052007-02.jpg` | 01 118 Koenigstein 28052007 02.JPG | https://commons.wikimedia.org/wiki/File:01_118_Koenigstein_28052007_02.JPG | Total number of my uploaded files: 1116 | CC BY-SA 3.0 | tender top and rear: coal space, water fillers, rear platform and lamps, cab roof |
 | `photo-01-118-frontal.jpg` | 01 118 Frontal.jpg | https://commons.wikimedia.org/wiki/File:01_118_Frontal.jpg | Flibbertigibbet | CC BY 2.5 | head-on: smokebox door, deflectors, lamps, buffer beam |
+| `photo-2005-10-01-002-rader.jpg` | 2005 10 01 002 Räder.jpg | https://commons.wikimedia.org/wiki/File:2005_10_01_002_R%C3%A4der.jpg | Friedrich Haag | CC BY-SA 4.0 | a driver close up: red tyre and spokes, the red flute of the coupling rod, oil cups, brake hanger |
+| `photo-01-118-koenigstein-28052007-03.jpg` | 01 118 Koenigstein 28052007 03.JPG | https://commons.wikimedia.org/wiki/File:01_118_Koenigstein_28052007_03.JPG | Total number of my uploaded files: 1116 | CC BY-SA 3.0 | front from above: chimney, domes, deflectors bent in, pumps, apron and its steps, lamp hoops |
+| `photo-01-118-1.jpg` | 01 118 1.jpg | https://commons.wikimedia.org/wiki/File:01_118_1.jpg | MPW57 | Public domain | front three-quarter: domed door and handwheel, cylinder casing, valve gear carrier, window hoods, buffer beam |
+| `photo-01118-wasserkran-ddm.jpg` | 01118+Wasserkran DDM.jpg | https://commons.wikimedia.org/wiki/File:01118%2BWasserkran_DDM.jpg | Total number of my uploaded files: 1116 | CC BY-SA 3.0 | tender from the rear: cut corners, ladders, hatches, tool box, lamps, cast truck frames with coil springs |
 
 ## Published figures
 

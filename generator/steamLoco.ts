@@ -57,6 +57,8 @@ export interface LocoSpec {
   bogieFrameMat?: string;
   /** More parts drawn with each truck frame (a tender's pressed side frames and springs), turning with it; none by default. */
   drawOnTruckFrame?: (t: Steam, frame: { x0: number; x1: number; y: number }) => void;
+  /** Truck frames drawn by `drawOnTruckFrame` alone, without the kit's bars (the DRG 01's inside bar frames, its tender's cast ones); off by default. */
+  ownTruckFrames?: boolean;
   gear: RunningGearSpec;
   /** Lamps: (x, y, z) feet at each end, the lens looking out. */
   lamps?: { front: Array<[number, number, number]>; rear: Array<[number, number, number]> };
@@ -191,7 +193,7 @@ export function buildLoco(spec: LocoSpec, units: LocoUnit[] = turningUnits(spec)
   const bogieFrames = (list: NonNullable<LocoSpec["bogies"]>) => {
     if (!list.length) return;
     m.scope("bogie frames", () => {
-      for (const b of list) for (const s of b.own ? [] : [-1, 1]) {
+      if (!spec.ownTruckFrames) for (const b of list) for (const s of b.own ? [] : [-1, 1]) {
         t.sideFrame(spec.bogieFrameMat ?? "black", s, b.x0, b.x1, b.y - 0.09, b.y + 0.09, b.z?.[0] ?? 0.88, b.z?.[1] ?? 0.97);
         if (!b.z) t.sideFrame("steel", s, (b.x0 + b.x1) / 2 - 0.35, (b.x0 + b.x1) / 2 + 0.35, b.y - 0.2, b.y - 0.09, 0.89, 0.96);
       }
