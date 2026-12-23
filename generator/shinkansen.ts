@@ -54,6 +54,8 @@ export interface ShinkansenLivery {
   endCarDoors?: readonly Band[];
   /** The end car's door leaves' bands by door index (front first, on the car's own layout), over `endCarDoors` (undefined keeps it): the WESTbahn KISS's blue first and lime second door. */
   endCarDoorsEach?: ReadonlyArray<readonly Band[] | undefined>;
+  /** An intermediate car's door leaves' bands by door index, over `doors` (undefined keeps it): the Class 390's dark front and white rear door. */
+  middleDoorsEach?: ReadonlyArray<readonly Band[] | undefined>;
   /** The cab front's bands, over the nose (default the side's). */
   front?: readonly Band[];
   /** How far behind the tip the front's bands reach (default the nose's length and 5 cm): a cab roof painted with the nose. */
@@ -105,6 +107,8 @@ export interface ShinkansenLivery {
   leafEdgeStripe?: { w: number; mat: string; glassShift?: number };
   /** Painted polygons on the double doors' leaves (usTransit.ts `LeafShape`), sliding with them: the CP 3400's red half lenses. */
   leafShapes?: readonly LeafShape[];
+  /** The intermediate cars' own, in place of `leafShapes` (default the same). */
+  middleLeafShapes?: readonly LeafShape[];
   lodSideFields?: { end?: ReadonlyArray<{ d: readonly [number, number]; bands: readonly Band[] }>; middle?: ReadonlyArray<{ d: readonly [number, number]; bands: readonly Band[] }> };
 }
 
@@ -625,9 +629,9 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
     windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
     ...(s.fluting ? { fluting: s.fluting } : {}),
-    doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(l.leafShapes ? { leafShapes: l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
+    doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(!end && l.middleLeafShapes ? { leafShapes: l.middleLeafShapes } : l.leafShapes ? { leafShapes: l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
-    ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
+    ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(!end && l.middleDoorsEach ? { doorBandsEach: l.middleDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
     // a cab face draws its own panes and lamps: an empty cab keeps the gangway frame off its end
     ...(s.flatCab ? { cab: s.flatCab } : end && s.noseCab ? { cab: s.noseCab } : end && s.cabFace ? { cab: { panes: [], lamps: [] } } : {}), cabEnds: end && (s.flatCab || s.noseCab || s.cabFace) ? (twoCabs(s) ? [1, -1] : [1]) : [], diaphragm: s.noGangways ? null : [s.door[0], s.door[1] + 0.3], ...(s.endWindows ? { endWindows: s.endWindows } : {}),
     trucks: tr, truck: {
