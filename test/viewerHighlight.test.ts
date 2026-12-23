@@ -82,10 +82,15 @@ describe("a model with parts", () => {
       glowing++;
       // the glowing group is the range made local to this mesh
       const glow = p.mesh.geometry.groups.filter((g) => g.materialIndex === 1);
-      const local = ranges.get(p.name)!.map(([first, count]) => ({ start: (first - p.offset) * 3, count: count * 3, materialIndex: 1 }));
+      const tris = p.mesh.geometry.getAttribute("position").count / 3;
+      const local = ranges.get(p.name)!
+        .map(([first, count]) => [Math.max(0, first - p.offset), Math.min(tris, first + count - p.offset)] as const)
+        .filter(([a, b]) => b > a)
+        .map(([a, b]) => ({ start: a * 3, count: (b - a) * 3, materialIndex: 1 }));
+      expect(local.length).toBeGreaterThan(0);
       expect(glow).toEqual(local);
     }
-    expect(glowing).toBe(3); // rubber tyres, chrome rims and hubs, the dark axle beam
+    expect(glowing).toBe(12); // the rubber tyres, the dark axle beam, and five materials in each of the two rolling rims
   });
 
   it("maps a ray into a trailer tail light to that leaf, past the truck's red lamps", async () => {
