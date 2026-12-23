@@ -13,15 +13,13 @@
 //   funnel z -2.4 to -0.1, y 33.5 - 37.6; masts u 9.4 to 38.8 (z -3.7) and 41 (z 3.3);
 //   lifeboat 6.6 m long, z -7.4, nose at (-0.4, 18.3); boat deck 17.1; provision crane u 1.1, z 3.3, jib to z -10.6;
 //   cranes u 43.4 and 92.8, 2.2 m wide below the slewing ring (23.4 - 24.6), top 34.6; jib heads u 73 and 124;
-//   name 0.85 m high and 8.6 m long, port 0.63 x 4.2 m, IMO number 0.42 x 4.1 m.
 // Not photographed, so after BF Fortaleza or guessed: the house's front, the starboard side forward, the winches forward.
-// The house flag's letter on the funnel is a company mark and left off.
+// Her name, port and IMO number and the funnel's letter are left off (no lettering on ships).
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import { ngon } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { hullGeometry, shipLod, worldShip, type HullForm, type HullGeometry, type Item, type ShipSpec } from "./hullKit.ts";
-import { letters, wordWidth, type LetterStyle } from "./letters.ts";
 import { CONTAINER_COMMODITIES } from "./loadKit.ts";
 
 const L = 139.1;
@@ -175,14 +173,6 @@ function rail(m: MeshBuilder, mat: string, line: ReadonlyArray<readonly [number,
   }
 }
 
-/** Text `h` high over exactly `w` metres. */
-function fitted(text: string, h: number, w: number, flip: boolean, u0: number, v0: number, weight: number): Array<[number, number]> {
-  const style = (width: number): LetterStyle => ({ width, weight, gap: 0.2 });
-  const one = wordWidth(text, h, style(1));
-  const none = wordWidth(text, h, style(0));
-  return letters(text, u0, v0, h, flip, style((w - none) / (one - none)));
-}
-
 // --- the hull's own parts ----------------------------------------------------------------
 
 function drawHullDetail(m: MeshBuilder, hull: HullGeometry): void {
@@ -211,15 +201,8 @@ function drawHullDetail(m: MeshBuilder, hull: HullGeometry): void {
         pane(m, "white", P(ua, FC + ha, s * ta), P(ub, FC + hb, s * tb), P(ub - (ub >= L ? 0.2 : 0), FC + hb, inn(tb)), P(ua, FC + ha, inn(ta)), [0, 1, 0]);
       }
     });
-    // the name on the bow, read from aft forward to starboard
-    m.scope(`bow name ${s > 0 ? "S" : "P"}`, () => {
-      const pts = fitted("VEGA SCORPIO", 0.75, 7.2, s < 0, s > 0 ? 114.6 : 121.8, 13.7, 0.2);
-      m.facets("white", pts.map(([u, y]) => P(u, y, s * (side(u, y) + 0.15))), [0, 0, s]);
-    });
   }
   m.scope("transom", () => {
-    const rows: ReadonlyArray<readonly [string, number, number, number]> = [["VEGA SCORPIO", 0.86, 8.63, 12.64], ["MONROVIA", 0.63, 4.2, 11.55], ["IMO9491599", 0.42, 4.1, 10.87]];
-    for (const [text, h, w, y] of rows) m.facets("white", fitted(text, h, w, false, -w / 2, y, h > 0.8 ? 0.21 : 0.19).map(([z, v]) => P(-0.04, v, z)), [-1, 0, 0]);
     // the draught marks down the middle and the strake's ends round the quarters
     for (let k = 0; k < 6; k++) onEnd(m, "white", 0, -1, k % 2 ? -0.12 : -0.22, 0.1, 9 + k * 0.28, 9.12 + k * 0.28, 0.04);
     for (const s of [1, -1]) onEnd(m, "strake", 0, -1, s > 0 ? 8.9 : -10.6, s > 0 ? 10.6 : -8.9, 11.24, 11.37, 0.04);

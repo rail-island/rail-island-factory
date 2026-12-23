@@ -70,7 +70,7 @@ Notes:
   legs, crane, drill floor and derrick. The Triple E has its island bridge forward of midships and twin uptakes aft,
   Emma Maersk the bridge two-thirds forward, MSC Gulsun the bridge well forward.
   The feeder (`feederShip.ts`) is the Vega Scorpio (Zhejiang 950 type) with her own body plan: a flat transom of
-  the full beam with her name, port and IMO number, the poop and forecastle joined to the main deck by sloping
+  the full beam (no lettering), the poop and forecastle joined to the main deck by sloping
   topsides, the white bow bulwark. The house is a narrow blank tower, off centre, under a bridge deck of the
   whole beam; aft of it the engine casing with the funnel on its roof and an open stair trunk. Two 45 t cranes
   to port with their jibs stowed on rests, a green cell guide frame, and the forward bays on frames over the

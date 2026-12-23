@@ -1,6 +1,6 @@
 // The feeder container ship's recognisable features (generator/feederShip.ts, docs/models/world-ships-cargo.md): a
 // narrow, mostly blank tower under a bridge deck of the ship's whole width, the stair trunk beside the engine casing,
-// a wide flat transom with the name, port and IMO number, and the game's waterline.
+// a wide flat transom without lettering, and the game's waterline.
 import { describe, expect, it } from "vitest";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { shipFeeder, shipFeederLod } from "../generator/feederShip";
@@ -49,20 +49,12 @@ describe("the feeder container ship", () => {
     }
   });
 
-  it("carries the name, port and IMO number on a wide flat transom, centred and read from port", () => {
-    const flat = of("hull").filter((t) => t.p.every((p) => Math.abs(p[0] - AFT) < 0.01));
-    const z = xs(flat, 2);
+  it("has a wide flat transom without lettering", () => {
+    const z = xs(of("hull").filter((t) => t.p.every((p) => Math.abs(p[0] - AFT) < 0.01)), 2);
     expect(Math.max(...z) - Math.min(...z)).toBeGreaterThan(22.4);
-    const text = of("white").filter((t) => t.p.every((p) => p[0] < AFT - 0.02 && p[0] > AFT - 0.08));
-    for (const [lo, hi, w] of [[12.6, 13.55, 8.6], [11.5, 12.25, 4.2], [10.8, 11.35, 4.1]] as const) {
-      const row = xs(text.filter((t) => t.p.every((p) => p[1] > lo && p[1] < hi)), 2);
-      expect(Math.max(...row) - Math.min(...row)).toBeCloseTo(w, 0);
-      expect(Math.abs(Math.max(...row) + Math.min(...row))).toBeLessThan(0.6);
-    }
-    // the V stands at the port end: nothing at its foot where the word starts
-    const name = text.filter((t) => t.p.every((p) => p[1] > 12.6));
-    const foot = name.flatMap((t) => t.p).filter((p) => p[1] < 12.75).map((p) => p[2]);
-    expect(Math.min(...foot) - Math.min(...xs(name, 2))).toBeGreaterThan(0.15);
+    // only the draught marks stand on it, down the middle: no ship's name
+    const marks = xs(of("white").filter((t) => t.p.every((p) => p[0] < AFT - 0.02 && p[0] > AFT - 0.08)), 2);
+    expect(Math.max(...marks) - Math.min(...marks)).toBeLessThan(0.6);
   });
 
   it("floats at 8.8 m with the red paint up to the waterline", () => {
