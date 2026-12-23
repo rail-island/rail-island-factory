@@ -81,5 +81,5 @@ Five cameras (180 001, 180 002, 181 105, 182 099, 182 168) were fitted together,
 - 181 105-8: photographed in this livery (photo-181-105-side.jpg; its title
   writes the check digit as -6, the scheme gives -8).
 - 181 056-3: illustrative; OKD Doprava ran two ex-CD units from 1998.
-- 182 099-2: photo-182-099.jpg, there in a later blue livery and with rebuilt lamps; the
-  model keeps the original face of 182 168.
+- 182 168-5: photo-csd-182-168-5.jpg, whose face, two greens and red-edged stripes the model
+  wears (photo-182-099.jpg shows a later blue livery and rebuilt lamps, not modelled).

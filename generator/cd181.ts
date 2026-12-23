@@ -37,6 +37,13 @@ const LINE = c("#dcdcd8");
 const lined = (low: string, waist: string, high: string): Band[] => [[FOOT, 1.45, low], [1.45, 1.55, "line"], [1.55, 2.28, waist], [2.28, 2.4, "line"], [2.4, EAVES, high]];
 const PROTOTYPE_END: Band[] = [[FOOT, 2.225, "darkGreen"], [2.225, 2.4, "silver"], [2.4, EAVES, "paleGreen"]];
 const PROTOTYPE: Band[] = [[FOOT, 2.225, "darkGreen"], [2.225, 2.25, "lining"], [2.25, 2.375, "silver"], [2.375, 2.4, "lining"], [2.4, EAVES, "paleGreen"]];
+/** The 182 168's red lines along its two pale stripes, foot first, and the bands between them. */
+const RED_LINES = [[1.44, 1.452], [1.538, 1.55], [2.235, 2.25], [2.375, 2.39]] as const;
+const TWO_GREENS_END: Band[] = [[FOOT, 1.44, "darkGreen"], [1.44, 1.55, "silver"], [1.55, 2.235, "darkGreen"], [2.235, 2.39, "silver"], [2.39, EAVES, "paleGreen"]];
+const TWO_GREENS: Band[] = [
+  [FOOT, 1.44, "darkGreen"], [1.44, 1.452, "lining"], [1.452, 1.538, "silver"], [1.538, 1.55, "lining"],
+  [1.55, 2.235, "darkGreen"], [2.235, 2.25, "lining"], [2.25, 2.375, "silver"], [2.375, 2.39, "lining"], [2.39, EAVES, "paleGreen"],
+];
 /** The OKD's window band and the block round the cab door with its raked edge, half a side each. */
 const OKD_NAVY: Ring[] = [[[0, 2.5], [6.45, 2.5], [6.45, 3.4], [0, 3.4]], [[6.6, 1.6], [7.78, 1.6], [7.78, 3.4], [6.45, 3.4], [6.45, 2.5]]];
 
@@ -83,13 +90,13 @@ export const CD181_LIVERIES = {
     title: "CD 182",
     source: "cd_182",
     early: false,
-    number: runningNumber("182", "099"),
-    numberSource: "photo-182-099.jpg",
-    palette: { green: c("#14601f"), cream: c("#f6f2c0"), yellow: c("#e8b20a"), line: LINE, pantoLow: c("#c9a52c", 0.55) },
-    side: lined("green", "yellow", "cream"),
-    end: lined("green", "yellow", "cream"),
+    number: runningNumber("182", "168"),
+    numberSource: "photo-csd-182-168-5.jpg, in this livery",
+    palette: { darkGreen: c("#0f5a44"), paleGreen: c("#a6bf97"), silver: c("#d9dcd8", 0.5), lining: c("#b9452c"), pantoLow: c("#33383a", 0.6), pantoTop: c("#33383a", 0.6) },
+    side: TWO_GREENS,
+    end: TWO_GREENS_END,
     windows: WINDOWS_LATE,
-    gutter: "green", lining: "", foot: "green", waist: "yellow", plough: "ploughGrey", edge: "ploughGrey", frame: "white", emblem: false,
+    gutter: "lining", lining: "lining", lines: RED_LINES, foot: "darkGreen", waist: "darkGreen", plough: "darkGreen", edge: "darkGreen", frame: "white", emblem: false,
   },
 } as const satisfies Record<string, Livery>;
 
