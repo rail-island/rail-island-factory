@@ -363,15 +363,16 @@ describe("the vehicles", () => {
         expect(strip.max![1] - strip.min![1]).toBeCloseTo(0.05, 3);
       }
       const joints: number[] = [];
-      for (const [arm, length] of [["lower", Math.hypot(1.60, 0.11, 0.26)], ["upper", Math.hypot(1.20, 0.09, 0.28)]] as const) {
-        const tubes = nodes.filter((n): n is LeafNode => isLeaf(n) && n.id.startsWith(`${prefix}/arms/${arm}-arms/`));
-        expect(tubes).toHaveLength(2);
+      // one stout lower tube and two upper ones (photo-163-048-three-quarter.jpg)
+      for (const [arm, count, length] of [["lower-arm", 1, Math.hypot(1.60, 0.11)], ["upper-arms", 2, Math.hypot(1.20, 0.09, 0.28)]] as const) {
+        const tubes = nodes.filter((n): n is LeafNode => isLeaf(n) && n.id.startsWith(`${prefix}/arms/${arm}/`));
+        expect(tubes).toHaveLength(count);
         for (const tube of tubes) {
           const points = metal.slice(tube.tri[0], tube.tri[0] + tube.tri[1]).flatMap((t) => t.p);
           expect(tube.kind).toBe("rod");
           const centres = rodEnds(points, tube.args.a as number[], tube.args.b as number[]).sort((a, b) => a[1]! - b[1]!);
           expect(Math.hypot(...centres[1]!.map((v, i) => v - centres[0]![i]!))).toBeCloseTo(length, 5);
-          if (arm === "lower") {
+          if (arm === "lower-arm") {
             joints.push(centres[1]![1]!);
             // the hinge stands toward the middle, the knee points to the nearer cab end
             expect(Math.abs(centres[1]![0]!)).toBeGreaterThan(Math.abs(centres[0]![0]!) + 0.3);
@@ -410,15 +411,15 @@ describe("the vehicles", () => {
         const glass = (scope: string) => nodes.find((n): n is LeafNode => isLeaf(n) && n.id.startsWith(`${cab}/${side}/${scope}/`) && n.material === "glass")!;
         const window = glass("side-window");
         const door = glass("door");
-        // the photographed proportions (photo-162-114-regiojet-side.jpg): a 0.42 m side window
-        // 0.22 m behind the nose, the door's 0.52 m pane 0.9 - 1.6 m behind it
-        expect(window.max![1] - window.min![1]).toBeCloseTo(0.70, 2);
+        // the photographed proportions (photo-162-114-regiojet-side.jpg): a 0.42 m side window whose
+        // front edge leans with the face, 0.05 m behind it; the door's 0.48 m pane ends 6.84 m from the middle, 0.86 m behind the face there
+        expect(window.max![1] - window.min![1]).toBeCloseTo(0.68, 2);
         expect(window.max![0] - window.min![0]).toBeCloseTo(0.42, 2);
-        expect(door.max![1] - door.min![1]).toBeCloseTo(0.70, 2);
-        expect(door.max![0] - door.min![0]).toBeCloseTo(0.52, 2);
+        expect(door.max![1] - door.min![1]).toBeCloseTo(0.68, 2);
+        expect(door.max![0] - door.min![0]).toBeCloseTo(0.48, 2);
         const nose = 7.7; // the shell's end at the windows' height
-        expect(nose - Math.max(Math.abs(window.min![0]), Math.abs(window.max![0]))).toBeCloseTo(0.22, 1);
-        expect(nose - Math.max(Math.abs(door.min![0]), Math.abs(door.max![0]))).toBeGreaterThan(0.9);
+        expect(nose - Math.max(Math.abs(window.min![0]), Math.abs(window.max![0]))).toBeCloseTo(0.05, 1);
+        expect(nose - Math.max(Math.abs(door.min![0]), Math.abs(door.max![0]))).toBeCloseTo(0.86, 1);
         expect(Math.abs(window.max![1] - door.max![1])).toBeLessThan(0.06);
       }
     }
@@ -526,15 +527,15 @@ describe("the vehicles", () => {
           expect(lamp.min![1]).toBeGreaterThan(2.30 + 0.04);
         }
       }
-      const plates = nodes.filter((n): n is LeafNode => isLeaf(n) && n.id.startsWith(`${cab}/track-clearers/`) && n.material === "yellow");
+      const plates = nodes.filter((n): n is LeafNode => isLeaf(n) && n.id.startsWith(`${cab}/track-clearers/`) && n.material === "yellow" && n.max![1] - n.min![1] > 0.1); // not the step on one of them
       expect(plates).toHaveLength(2);
       for (const plate of plates) {
         expect(plate.min![1]).toBeCloseTo(0.10, 3);
-        expect(plate.max![1]).toBeCloseTo(0.50, 3);
+        expect(plate.max![1]).toBeCloseTo(0.56, 3);
         const vertices = yellow.slice(plate.tri[0], plate.tri[0] + plate.tri[1]).flatMap((t) => t.p);
         const e = cab === "front-cab" ? 1 : -1;
         const reach = (y: number) => Math.max(...vertices.filter((p) => Math.abs(p[1] - y) < 1e-5).map((p) => e * p[0]));
-        expect(reach(0.10) - reach(0.50)).toBeCloseTo(0.17, 4);
+        expect(reach(0.10) - reach(0.56)).toBeCloseTo(0.06, 4); // nearly upright (photo-163-048)
       }
     }
   });
@@ -567,10 +568,10 @@ describe("the vehicles", () => {
     const triangles = collectTriangles(json, bin);
     const materials = new Map([...new Set(triangles.map((t) => t.material))].map((mat) => [mat, triangles.filter((t) => t.material === mat)]));
     expect(reference.annotations).toHaveLength(50);
-    // the cab doors, side windows and shutter band follow the photographs, which the native BMP
+    // the cab doors, side windows, shutter band, cooler box and skirt follow the photographs, which the native BMP
     // contradicts by 0.3 m (each row names its photo); every other row still holds
     const superseded = reference.annotations.filter((r) => r.superseded).map((r) => r.id);
-    expect(superseded).toEqual(["D01", "D02", "D03", "D04", "D05", "D06", "I01", "I02", "I03", "I04", "I05", "I06", "I09"]);
+    expect(superseded).toEqual(["D01", "D02", "D03", "D04", "D05", "D06", "D13", "D14", "D15", "I01", "I02", "I03", "I04", "I05", "I06", "I09", "I13", "I14", "I15"]);
     for (const row of reference.annotations.filter((r) => !r.superseded)) {
       // Check both ends against x_both in the same texture-coordinate basis.
       for (const rear of row.view === "x_both" ? [false, true] : [false]) {

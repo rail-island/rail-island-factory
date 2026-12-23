@@ -342,8 +342,10 @@ export interface CatalogRecord extends Omit<MetaEntry, "country"> {
   airframe?: AirframeKind;
   /** Set when the JS model also exports buildCoarse (a tree's third level, docs/models/trees.md). */
   coarse?: boolean;
-  /** Set when the JS module exports buildMax, an optional close-up detail level. */
+  /** Set when the model has an optional close-up detail level: its JS module's buildMax, or the module of its own `maxJsUrl` names. */
   maxDetail?: boolean;
+  /** The JS module exporting a vehicle's buildMax (js-max/<id>.js, maxModels.ts), which the game does not read. */
+  maxJsUrl?: string;
   /** Set when the design ships no source tree (`sourceTree: false`, a city block): the site shows no Source tab. */
   noSourceTree?: boolean;
   /**

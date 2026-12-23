@@ -266,7 +266,7 @@ describe("CD 163 family low level of detail", () => {
       expect(s.max[1], livery).toBeLessThan(RAIL_COLLECTOR_TOP - 1);
       const { json, bin } = parseGlb(m.toGlb("t"));
       expect(collectTriangles(json, bin).some((f) => /pantograph/.test(f.material)), livery).toBe(false);
-      expect(s.max[2], livery).toBeCloseTo(1.51, 2);
+      expect(s.max[2], livery).toBeCloseTo(1.52, 2);
       expect(s.max[0], livery).toBeLessThanOrEqual(7.9 + 1e-6);
       expect(findCoplanarOverlaps(m.toGlb("t")), livery).toEqual([]);
     }
@@ -278,7 +278,7 @@ describe("CD 163 family low level of detail", () => {
       expect(faceAt(green, 0, 1.4, s * 1.47, [0, 0, s])).toBe("green");
       expect(faceAt(green, 0, 2.0, s * 1.47, [0, 0, s])).toBe("yellow");
       expect(faceAt(green, 0, 3.0, s * 1.47, [0, 0, s])).toBe("green");
-      expect(faceAt(green, 0, 3.6, s * 1.47, [0, 0, s])).toBe("roof"); // the grey side apron
+      expect(faceAt(green, 4, 3.4, s * 1.47, [0, 0, s])).toBe("green"); // the green runs up to the gutter
     }
     for (const e of [-1, 1]) expect(faceAt(green, e * 7.85, 2.0, 0, [e, 0, 0])).toBe("yellow");
     // the windscreens: one dark band across each end
@@ -294,7 +294,8 @@ describe("CD 163 family low level of detail", () => {
     expect(faceAt(m, 0, 2.8, 1.47, [0, 0, 1])).toBe("charcoal");
     expect(faceAt(m, 7.0, 2.8, 1.47, [0, 0, 1])).toBe("red");
     expect(faceAt(m, 7.85, 2.5, 0, [1, 0, 0])).toBe("red");
-    // the dark solebar under every livery's body (it takes the bottom of the old charcoal band)
-    expect(faceAt(m, 0, 1.1, -1.47, [0, 0, -1])).toBe("underframe");
+    // the skirt is painted with the body, as on every photographed engine but the RegioJet ones
+    expect(faceAt(m, 0, 1.1, -1.47, [0, 0, -1])).toBe("charcoal");
+    expect(faceAt(cd163Lod({ livery: "regiojet" }), 0, 1.1, -1.47, [0, 0, -1])).toBe("underframe");
   });
 });

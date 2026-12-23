@@ -10,8 +10,8 @@
 // of the rail), centred on x = 0 and z = 0. Standard gauge. Rigid: one node.
 //
 // The body is lofted in plan: horizontal octagons (the cab ends' corners are
-// chamfered) stacked in colour bands, the front raked back above and below its nose, the roof a
-// hip over the whole body. Windows, lamps and plates are slabs laid on those
+// chamfered) stacked in colour bands, the front raked back above and below its nose, down to the
+// painted skirt; the roof slopes in from the gutter and ramps down over each cab. Windows, lamps and plates are slabs laid on those
 // faces, sunk a centimetre into them and standing a centimetre or more proud;
 // the lettering and the CD emblem are one-sided decals a few millimetres off
 // the plate or the band (docs/models/skyscrapers.md, "Flicker").
@@ -63,6 +63,9 @@ export const CD163_PALETTE: Record<string, MaterialSpec> = {
   insulator: { color: "#8a4a26", roughness: 0.4 },
   pantograph: { color: "#4b4f55", metallic: 0.2, roughness: 0.6 },
   carbon: { color: "#2f3033", roughness: 0.7 },
+  roofSeam: { color: "#5a5e5b", roughness: 0.8 },
+  hoseYellow: { color: "#d8b02a", roughness: 0.6 },
+  hatch: { color: "#8d9198", roughness: 0.6 },
   copper: { color: "#b0733f", metallic: 0.4, roughness: 0.4 },
 };
 
@@ -143,6 +146,10 @@ export interface Cd163Livery {
   frontLogo?: string;
   /** The running numbers' material, on the plates front and side ("white"). */
   numberInk?: string;
+  /** The roof slope's panels: pressed ribs (the 163s as delivered, default) or two rounded covers either side of the cooler. */
+  roofPanels?: "ribs" | "covers";
+  /** The intake louvres' material behind their slats, where a livery paints them ("louvre"). */
+  intake?: string;
   /** Where the sides carry the number: on a plate in the machine room (default), or lettered small on the lower band. */
   sideNumber?: "plate" | "lowerBand";
 }
@@ -166,57 +173,54 @@ export const CD163_GREEN: Cd163Livery = {
   frontEmblem: true,
 };
 
-/** A livery's bands with the dark solebar under them: Y_BOTTOM .. Y_APRON is the frame's, not the paint's. */
-export function withSolebar(bands: readonly Band[]): Band[] {
-  const clip = (b: Band): Band => (b[3] === undefined ? [Y_APRON, b[1], b[2]] : [Y_APRON, b[1], b[2], b[3]]);
-  return [[Y_BOTTOM, Y_APRON, "underframe"], ...bands.filter((b) => b[1] > Y_APRON).map((b) => (b[0] < Y_APRON ? clip(b) : b))];
-}
-
 /** What one build draws: the livery and the side layout. */
-interface Style {
+export interface Style {
   livery: Cd163Livery;
   layout: Cd163Layout;
 }
 
 // --- dimensions -------------------------------------------------------------------
 
-const HALF = 7.9; // the projecting nose at the yellow band's upper edge; buffers reach 8.40
+export const HALF = 7.9; // the projecting nose at the yellow band's upper edge; buffers reach 8.40
 const RAKE = 0.20; // upper setback, from the vlakosimdb side profile
 const LOWER_RAKE = 0.10; // lower setback to the apron above the buffer beam
-const CH = 0.08; // the cab ends' corner chamfer, in plan
-const HW = 1.47; // half the body's width (2.94 m)
+export const CH = 0.11; // the cab ends' corner chamfer, in plan
+export const HW = 1.47; // half the body's width (2.94 m)
 
-const Y_BOTTOM = 1.03; // the body's lower edge
-const Y_NOSE = 2.30; // both slopes meet here, at the top of the yellow band
-const Y_APRON = 1.20; // the lower slope meets the upright chassis skirt
-const Y_EAVE = 3.70; // the upper cab profile and structural roof spring
-const Y_SIDE_EAVE = 3.50; // grey roof paint extends lower along the sides
-const Y_CANT = 3.94;
-const Y_ROOF = 4.06;
-const CANT_HW = 1.22; // half the width at the top of the cant
-const ROOF_HW = 1.0;
-// The roof over each cab is a long ramp, not a brow: from the eave at the windscreen's top it
-// rises to the cant 0.90 m back and to the roof 1.75 m back (photo-162-114-regiojet-side.jpg,
-// both ends; the native BMP's 0.42 m roll-over is superseded).
-const RAMP_CANT = 0.90;
-const RAMP_ROOF = 1.75;
-// A dark solebar runs under the painted body the whole length: the shell's lowest band
-// (to the apron kink, so no extra loft) and a strip below the body down to 0.88 m.
-const Y_SOLEBAR = 0.88;
-const COOLER_X = 2.15; // the raised cooler box over the middle of the machine room
-const Y_COOLER = 4.25;
-const COOLER_FOOT = 3.30; // the cooler skirt overlaps the upper side wall
-const Y_WINDOW0 = 2.58; // the cab's side windows and the door window
-const Y_WINDOW1 = 3.32;
+export const Y_BOTTOM = 0.85; // the painted skirt's lower edge (photo-162-114-regiojet-side.jpg)
+export const Y_FLOOR = 1.28; // the underside behind the skirt, over the wheels
+export const Y_NOSE = 2.30; // both slopes meet here, at the top of the yellow band
+export const Y_APRON = 1.20; // the lower slope meets the upright skirt, under the ledge
+export const Y_EAVE = 3.70; // the top of the cab face
+export const Y_GUTTER = 3.48; // the side wall's top: the roof slopes in from here
+export const Y_ROOF = 4.02;
+export const ROOF_HW = 0.98; // half the flat of the roof
+// The roof over each cab is a long ramp, not a brow: from the top of the cab face to the roof 1.8 m
+// back (photo-162-114-regiojet-side.jpg, both ends; the native BMP's 0.42 m roll-over is superseded).
+export const X_RAMP = 5.92;
+const FACE_HW = 1.34; // half the cab face's width at its top: the corners lean in above the gutter
+const FACE_CH = 0.09;
+// The cooler over the middle of the machine room, measured on the same photograph.
+export const COOLER_X0 = -1.97;
+export const COOLER_X1 = 1.90;
+export const Y_COOLER = 4.20;
+/** The cooler's grille plane: from its foot at the gutter to its top edge, just proud of the roof slope. */
+export const COOLER_FOOT: readonly [z: number, y: number] = [1.52, 3.46];
+export const COOLER_TOP: readonly [z: number, y: number] = [1.04, 4.16];
+/** The cooler's four grille bays. */
+export const COOLER_BAYS = [[-1.85, -1.05], [-0.99, -0.19], [0.08, 0.88], [0.94, 1.75]] as const;
+/** The cab's side windows and the door window. */
+export const Y_WINDOW0 = 2.59;
+export const Y_WINDOW1 = 3.29;
 
-const WHEEL_R = 0.625; // 1250 mm wheels
+export const WHEEL_R = 0.625; // 1250 mm wheels
 const WHEEL_N = 24;
 /** The axle height: a wheel is a 24-gon with a flat side, not a vertex, on the rail. */
-const AXLE_Y = WHEEL_R * Math.cos(Math.PI / WHEEL_N);
-const BOGIE_X = 4.15; // 8.30 m between the pivots
-const HALF_BASE = 1.6; // 3.20 m bogie wheelbase
-const PANTO_X = 4.15; // the pantographs stand over the bogies
-const PANTO_Y = Y_ROOF + 0.18; // the pantographs' base frames, on their insulators
+export const AXLE_Y = WHEEL_R * Math.cos(Math.PI / WHEEL_N);
+export const BOGIE_X = 4.15; // 8.30 m between the pivots
+export const HALF_BASE = 1.6; // 3.20 m bogie wheelbase
+export const PANTO_X = 4.15; // the pantographs stand over the bogies
+export const PANTO_Y = Y_ROOF + 0.22; // the pantographs' base frames, on their insulators
 
 // --- helpers ----------------------------------------------------------------------
 
@@ -240,36 +244,30 @@ function plan(xEnd: number, hw: number, c: number): Ring {
 }
 
 /** Both cab ends project at the band, with upper and lower setbacks. */
-function frontX(y: number): number {
+export function frontX(y: number): number {
   if (y <= Y_APRON) return HALF - LOWER_RAKE;
   if (y <= Y_NOSE) return HALF - LOWER_RAKE * (Y_NOSE - y) / (Y_NOSE - Y_APRON);
   return HALF - RAKE * (y - Y_NOSE) / (Y_EAVE - Y_NOSE);
 }
 
-/** The cab roof's height on the centre line at |x| (the eave, the cant and the roof rings' ends). */
-function rampY(x: number): number {
+/** The roof's height on the centre line at |x|: flat, then the ramp down to the cab face. */
+export function rampY(x: number): number {
   const eave = frontX(Y_EAVE);
-  const pts: Array<[number, number]> = [[eave - RAMP_ROOF, Y_ROOF], [eave - RAMP_CANT, Y_CANT], [eave, Y_EAVE]];
-  if (x <= pts[0]![0]) return Y_ROOF;
-  for (let i = 1; i < pts.length; i++) {
-    const [[xa, ya], [xb, yb]] = [pts[i - 1]!, pts[i]!];
-    if (x <= xb) return ya + ((yb - ya) * (x - xa)) / (xb - xa);
-  }
-  return Y_EAVE;
+  return x <= X_RAMP ? Y_ROOF : Y_ROOF + ((Y_EAVE - Y_ROOF) * (x - X_RAMP)) / (eave - X_RAMP);
 }
 
 /** The x range a..b (both >= 0) at the end `e` (+1 front, -1 rear), low end first. */
-function ex(e: number, a: number, b: number): [number, number] {
+export function ex(e: number, a: number, b: number): [number, number] {
   return e > 0 ? [a, b] : [-b, -a];
 }
 
 /** Fixed buffer-beam coordinates, independent of the sloping cab skin. */
-function face(e: number, d0: number, d1: number): [number, number] {
+export function face(e: number, d0: number, d1: number): [number, number] {
   return ex(e, HALF + d0, HALF + d1);
 }
 
 /** A rectangle u0..u1 x v0..v1 with its corners rounded by r (two segments each). */
-function rrect(u0: number, u1: number, v0: number, v1: number, r: number): Array<[number, number]> {
+export function rrect(u0: number, u1: number, v0: number, v1: number, r: number): Array<[number, number]> {
   const out: Array<[number, number]> = [];
   const corners: Array<[number, number, number]> = [[u1 - r, v1 - r, 0], [u0 + r, v1 - r, 90], [u0 + r, v0 + r, 180], [u1 - r, v0 + r, 270]];
   for (const [cu, cv, a0] of corners) {
@@ -282,7 +280,7 @@ function rrect(u0: number, u1: number, v0: number, v1: number, r: number): Array
 }
 
 /** A thin bar from (u0, v0) to (u1, v1), w wide: four corners. */
-function bar(u0: number, v0: number, u1: number, v1: number, w: number): Array<[number, number]> {
+export function bar(u0: number, v0: number, u1: number, v1: number, w: number): Array<[number, number]> {
   const l = Math.hypot(u1 - u0, v1 - v0);
   const [pu, pv] = [(-(v1 - v0) / l) * (w / 2), ((u1 - u0) / l) * (w / 2)];
   return [[u0 + pu, v0 + pv], [u1 + pu, v1 + pv], [u1 - pu, v1 - pv], [u0 - pu, v0 - pv]];
@@ -292,13 +290,13 @@ function bar(u0: number, v0: number, u1: number, v1: number, w: number): Array<[
  * A surface of the body to lay panels and decals on: `at(u, v, d)` is the point
  * at (u, v) on it, d out along its normal; `n` is that normal.
  */
-interface Surface {
+export interface Surface {
   at: (u: number, v: number, d: number) => Vec3;
   n: Vec3;
 }
 
 /** The side wall on the side `s`: u is x, v is y. */
-function sideWall(s: number): Surface {
+export function sideWall(s: number): Surface {
   return { at: (u, v, d) => [u, v, s * (HW + d)], n: [0, 0, s] };
 }
 
@@ -313,29 +311,51 @@ function cabFace(e: number, slope: number): Surface {
 }
 
 /** The lower cab face slopes inward toward the apron. */
-function endFace(e: number): Surface {
+export function endFace(e: number): Surface {
   return cabFace(e, LOWER_RAKE / (Y_NOSE - Y_APRON));
 }
 
 /** The upper cab face slopes inward toward the eave. */
-function windscreenFace(e: number): Surface {
+export function windscreenFace(e: number): Surface {
   return cabFace(e, -RAKE / (Y_EAVE - Y_NOSE));
 }
 
 /** Buffer heads remain upright, attached to the chassis rather than the cab. */
-function bufferFace(e: number): Surface {
+export function bufferFace(e: number): Surface {
   return { at: (u, v, d) => [e * (HALF + d), v, u], n: [e, 0, 0] };
 }
 
 /** A convex panel `ring` (u, v) on `f`, from d0 (sunk into it) to d1 (proud of it). */
-function panel(m: MeshBuilder, mat: string, f: Surface, ring: Array<[number, number]>, d0: number, d1: number): void {
+export function panel(m: MeshBuilder, mat: string, f: Surface, ring: Array<[number, number]>, d0: number, d1: number): void {
   const t = d1 - d0;
   m.slab(mat, ring.map(([u, v]) => f.at(u, v, d1)), [-f.n[0] * t, -f.n[1] * t, -f.n[2] * t]);
 }
 
+/** A convex outline as triangles for decal(). */
+export const fan = (ring: ReadonlyArray<[number, number]>): Array<[number, number]> => ring.slice(1, -1).flatMap((q, i) => [ring[0]!, q, ring[i + 2]!]);
+
 /** Triangles (u, v), three points each, as a one-sided decal on `f`, d off it. */
-function decal(m: MeshBuilder, mat: string, f: Surface, tris: Array<[number, number]>, d: number): void {
+export function decal(m: MeshBuilder, mat: string, f: Surface, tris: Array<[number, number]>, d: number): void {
   m.facets(mat, tris.map(([u, v]) => f.at(u, v, d)), f.n);
+}
+
+/**
+ * A pressed ridge on `f` over u0..u1 x v0..v1, `d` proud: a rib or a louvre blade as its visible
+ * faces only -- two flanks and, with `flat` (the crest's share of the width), a crest. `up` runs it along v.
+ */
+export function ridge(m: MeshBuilder, mat: string, f: Surface, u0: number, u1: number, v0: number, v1: number, d: number, flat = 0, up = false): void {
+  const [a, b, p, q] = up ? [v0, v1, u0, u1] : [u0, u1, v0, v1];
+  const P = (t: number, w: number, h: number): Vec3 => (up ? f.at(w, t, h) : f.at(t, w, h));
+  const c = ((q - p) * (1 - flat)) / 2;
+  const steps: Array<[number, number]> = flat > 0 ? [[p, 0], [p + c, d], [q - c, d], [q, 0]] : [[p, 0], [p + c, d], [q, 0]];
+  const tris: Vec3[] = [];
+  for (let i = 1; i < steps.length; i++) {
+    const [w0, h0] = steps[i - 1]!;
+    const [w1, h1] = steps[i]!;
+    const k = [P(a, w0, h0), P(b, w0, h0), P(b, w1, h1), P(a, w1, h1)] as const;
+    tris.push(k[0], k[1], k[2], k[0], k[2], k[3]);
+  }
+  m.facets(mat, tris, f.n);
 }
 
 // The photographed green/yellow locomotives carry the older, upright badge.
@@ -363,7 +383,7 @@ export function emblem(u0: number, v0: number, h: number, flipU: boolean): Array
 }
 
 /** The emblem's width at height h. */
-const emblemWidth = (h: number): number => EMBLEM_ASPECT * h;
+export const emblemWidth = (h: number): number => EMBLEM_ASPECT * h;
 
 // Condensed painted numerals: connected strokes, curved bowls and diagonal
 // legs. Seven-segment digits read as a digital display on the real cast plates.
@@ -459,18 +479,24 @@ function insulator(m: MeshBuilder, x: number, z: number, y0: number, y1: number,
 
 // --- the body ---------------------------------------------------------------------
 
+/** The portholes' centres along the right side. */
+export const PORTHOLES = [-4.95, -3.45, 3.35, 4.85] as const;
+
 /** The CD 163's machine room: portholes on the right (+z), continuous intake shutters on the left. */
-function portholesAndShutters(m: MeshBuilder): void {
+function portholesAndShutters(m: MeshBuilder, st: Style): void {
+  // the louvres are dark behind grey slats, or painted with the body (RegioJet)
+  const intake = st.livery.intake ?? "louvre";
+  const frame = bandAt(st.livery.bands, 3)[2];
+  const slat = st.livery.intake ? frame : "slat";
   m.scope("portholes", () => {
-    for (const x of [-4.95, -3.45, 3.35, 4.85]) {
-      for (const s of [1]) {
-        const rim = ngon(16, 0.375, 0, x, 2.85);
-        const pane = ngon(16, 0.35, 0, x, 2.85);
-        const [r0, r1] = side(s, HW - 0.02, HW + 0.024);
-        const [p0, p1] = side(s, HW - 0.005, HW + 0.036);
-        m.sweep("rubber", "z", rim, r0, rim, r1);
-        m.sweep("glass", "z", pane, p0, pane, p1);
-      }
+    for (const x of PORTHOLES) {
+      // the rubber surround standing on the wall, the pane just proud of its face
+      const rim = ngon(18, 0.375, 0, x, 2.85);
+      m.sweep("rubber", "z", rim, HW - 0.01, rim, HW + 0.026, false);
+      const wall = sideWall(1);
+      const disc = (r: number) => fan(ngon(18, r, 0, x, 2.85));
+      decal(m, "rubber", wall, disc(0.375), 0.026);
+      decal(m, "glass", wall, disc(0.35), 0.031);
     }
   });
 
@@ -478,17 +504,30 @@ function portholesAndShutters(m: MeshBuilder): void {
   m.scope("machine room intake", () => {
     const wall = sideWall(-1);
     // the band ends 0.17 m short of the cab seams (the photographs; the native BMP's -5.8 .. 5.7 is superseded)
-    panel(m, "roof", wall, [[-5.38, 2.40], [5.38, 2.40], [5.38, 3.30], [-5.38, 3.30]], -0.018, 0.022);
-    panel(m, "louvre", wall, [[-5.32, 2.46], [5.32, 2.46], [5.32, 3.24], [-5.32, 3.24]], 0.008, 0.029);
+    panel(m, frame, wall, [[-5.38, 2.40], [5.38, 2.40], [5.38, 3.22], [-5.38, 3.22]], -0.018, 0.022);
+    panel(m, intake, wall, [[-5.34, 2.44], [5.34, 2.44], [5.34, 3.18], [-5.34, 3.18]], 0.008, 0.029);
     for (let i = 0; i < 82; i++) {
-      const x = -5.24 + i * 0.129;
-      panel(m, "slat", wall, [[x, 2.48], [x + 0.035, 2.48], [x + 0.035, 3.22], [x, 3.22]], 0.016, 0.043);
-    }
-    for (const x of [-3.95, -1.98, 0, 1.98, 3.95]) {
-      block(m, "roof", x - 0.025, x + 0.025, 2.44, 3.26, ...side(-1, HW + 0.01, HW + 0.049));
+      const x = -5.26 + i * 0.1295;
+      ridge(m, slat, wall, x - 0.01, x + 0.05, 2.45, 3.17, 0.045, 0.25, true);
     }
   });
 }
+
+/** The machine room's access hatch in the lower side, a shallow framed door (x -0.90 .. 0.77 m). */
+function sideHatch(m: MeshBuilder, bands: readonly Band[]): void {
+  m.scope("side hatches", () => {
+    for (const s of [-1, 1]) {
+      const wall = sideWall(s);
+      const [x0, x1] = SIDE_HATCH;
+      panel(m, "underframe", wall, rrect(x0, x1, 1.215, 1.665, 0.04), -0.01, 0.022);
+      panel(m, bandAt(bands, 1.4)[2], wall, rrect(x0 + 0.012, x1 - 0.012, 1.227, 1.653, 0.035), -0.005, 0.03);
+      for (const x of [-0.55, -0.065, 0.42]) block(m, "steel", x - 0.03, x + 0.03, 1.42, 1.47, ...side(s, HW + 0.02, HW + 0.036));
+    }
+  });
+}
+
+/** The access hatch's ends along the side. */
+export const SIDE_HATCH = [-0.90, 0.77] as const;
 
 /** A grille bank row: a grey housing, a dark louvre and three slats, on the right side wall. */
 function grillePanel(m: MeshBuilder, x0: number, x1: number, y0: number, y1: number): void {
@@ -543,22 +582,34 @@ function grillesAndWindows(m: MeshBuilder, layout: Cd163Layout): void {
  * native BMP's 1.7 m cab is superseded): where the machine room's ribs end and the cab paint of a
  * livery with `cabBands` begins.
  */
-const CAB_X = 5.52;
-/** The cab door, 0.9 to 1.6 m behind the nose, and the narrower side window ahead of it. */
-const DOOR_X0 = 6.11;
-const DOOR_X1 = 6.83;
-const WINDOW_X0 = 7.08;
-const WINDOW_X1 = 7.5;
+export const CAB_X = 5.52;
+/** The cab door, 1.0 to 1.65 m behind the nose, and the raked side window ahead of it (its lower front corner further forward). */
+export const DOOR_X0 = 6.25;
+export const DOOR_X1 = 6.93;
+export const WINDOW_X0 = 7.235;
+export const WINDOW_X1 = 7.655;
+export const WINDOW_RAKE = 0.10;
+
+/** The cab side window's outline (|x|, y), grown by g: upright at the back, raked with the face in front, its corners cut. */
+export function sideWindowOutline(g: number): Array<[number, number]> {
+  const [x0, x1, y0, y1, c] = [WINDOW_X0 - g, WINDOW_X1 + g, Y_WINDOW0 + 0.01 - g, Y_WINDOW1 - 0.01 + g, 0.05];
+  return [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1 - WINDOW_RAKE, y1 - c], [x1 - WINDOW_RAKE - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]];
+}
+
+/** The side ribs' lower edges along the machine room, and on the cab panel ahead of the door. */
+export const RIB_YS: readonly number[] = Array.from({ length: 17 }, (_, k) => 1.24 + k * 0.133).filter((y) => y < Y_GUTTER - 0.08);
+export const CAB_RIB_YS: readonly number[] = Array.from({ length: 9 }, (_, k) => 1.36 + k * 0.128);
+export const RIB_H = 0.04;
 
 /**
  * A livery's cab paint (`cabBands`): a one-sided skin 3 mm off the shell over
  * the cab section of both sides, the chamfers and the end at `e`, split where the
- * profile kinks and where the colours change. It stops 10 mm under the grey side
- * apron so the two never share a face. With `zones` the sides' rear panel (to
+ * profile kinks and where the colours change. It stops 10 mm under the
+ * gutter so the two never share a face. With `zones` the sides' rear panel (to
  * `rearTo`) and the end with its chamfers take their own bands.
  */
 function cabPaint(m: MeshBuilder, e: number, bands: readonly Band[], zones?: CabZones): void {
-  const top = Y_SIDE_EAVE - 0.01;
+  const top = Y_GUTTER - 0.01;
   const line = (y: number): Vec3[] => {
     const fx = frontX(y);
     const pts: Array<[number, number]> = zones
@@ -592,122 +643,176 @@ function cabPaint(m: MeshBuilder, e: number, bands: readonly Band[], zones?: Cab
 }
 
 
-function body(m: MeshBuilder, st: Style): void {
-  const bands = withSolebar(st.livery.bands);
+/** The body's walls from the skirt to the gutter, the cab faces' tops, and the dark underside behind the skirt. */
+export function shell(m: MeshBuilder, st: Style): void {
+  const { bands } = st.livery;
   m.scope("shell", () => {
     const at = (y: number) => plan(frontX(y), HW, CH);
-    m.cap("underframe", at(Y_BOTTOM), Y_BOTTOM, false);
     // Split at the apron, colour boundaries and nose: every band follows the
     // same profile, without flattening the lower face into a vertical wall.
-    const hs = splitHeights(bands, Y_BOTTOM, Y_EAVE, [Y_APRON, Y_NOSE]);
+    const hs = splitHeights(bands, Y_BOTTOM, Y_GUTTER, [Y_APRON, Y_NOSE]);
     for (let i = 1; i < hs.length; i++) {
       const [y0, y1] = [hs[i - 1]!, hs[i]!];
       m.loft(bandAt(bands, (y0 + y1) / 2)[2], at(y0), y0, at(y1), y1, false);
     }
+    underside(m);
+    for (const e of [-1, 1]) m.scope(e > 0 ? "front brow" : "rear brow", () => faceTop(m, e, st));
   });
+}
+
+/** The skirt's lip and inner face, and the underside over the wheels. */
+export function underside(m: MeshBuilder): void {
+  // the skirt is a plate: its lower lip, its dark inner face and the underside over the wheels
+  const inner = plan(frontX(Y_BOTTOM) - 0.05, HW - 0.05, CH);
+  const outer = plan(frontX(Y_BOTTOM), HW, CH);
+  for (let i = 0; i < outer.length; i++) {
+    const j = (i + 1) % outer.length;
+    const P = (r: Ring, k: number, y: number): Vec3 => [r[k]![0], y, r[k]![1]];
+    const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3) => m.facets("underframe", [a, b, c, a, c, d], n);
+    quad(P(outer, i, Y_BOTTOM), P(outer, j, Y_BOTTOM), P(inner, j, Y_BOTTOM), P(inner, i, Y_BOTTOM), [0, -1, 0]);
+    const mid: Vec3 = [-(inner[i]![0] + inner[j]![0]), 0, -(inner[i]![1] + inner[j]![1])];
+    // a side's middle lies at x = 0, an end's at z = 0: toward the axis either way
+    quad(P(inner, i, Y_BOTTOM), P(inner, j, Y_BOTTOM), P(inner, j, Y_FLOOR), P(inner, i, Y_FLOOR), mid);
+  }
+  m.cap("underframe", inner, Y_FLOOR, false);
+}
+
+/** The corners of the cab face's top edge at the end e, on the side s: on the face, and behind its chamfer. */
+function faceCorners(e: number, s: number): [Vec3, Vec3] {
+  const x = frontX(Y_EAVE);
+  return [[e * x, Y_EAVE, s * (FACE_HW - FACE_CH)], [e * (x - FACE_CH), rampY(x - FACE_CH), s * FACE_HW]];
+}
+
+/** The cab face above the gutter: its corners lean in to the roof, in the cab's top colour. */
+export function faceTop(m: MeshBuilder, e: number, st: Style): void {
+  const mat = bandAt(st.livery.cabZones?.end ?? st.livery.cabBands ?? st.livery.bands, Y_GUTTER)[2];
+  const x = frontX(Y_GUTTER);
+  const low = (s: number): [Vec3, Vec3] => [[e * x, Y_GUTTER, s * (HW - CH)], [e * (x - CH), Y_GUTTER, s * HW]];
+  const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3) => m.facets(mat, [a, b, c, a, c, d], n);
+  quad(low(-1)[0], low(1)[0], faceCorners(e, 1)[0], faceCorners(e, -1)[0], [e, 0.1, 0]);
+  for (const s of [-1, 1]) quad(low(s)[0], low(s)[1], faceCorners(e, s)[1], faceCorners(e, s)[0], [e, 0.3, s]);
+}
+
+/** The roof's slope on the side s: u is x, v runs from the gutter (0) to the flat of the roof (1). */
+export function roofSlope(s: number): Surface {
+  return slope(s, [HW, Y_GUTTER], [ROOF_HW, Y_ROOF]);
+}
+
+/** The cooler's leaning grille face on the side s, u along x, v from its foot (0) to its top edge (1). */
+export function coolerFace(s: number): Surface {
+  return slope(s, COOLER_FOOT, COOLER_TOP);
+}
+
+function slope(s: number, [z0, y0]: readonly [number, number], [z1, y1]: readonly [number, number]): Surface {
+  const l = Math.hypot(z1 - z0, y1 - y0);
+  const n: Vec3 = [0, (z0 - z1) / l, (s * (y1 - y0)) / l];
+  return { at: (u, v, d) => [u, y0 + (y1 - y0) * v + n[1] * d, s * (z0 + (z1 - z0) * v) + n[2] * d], n };
+}
+
+/** The roof's skin: the flat, its side slopes from the gutter, and the ramps over the cabs. */
+export function roofShell(m: MeshBuilder): void {
+  const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3) => m.facets("roof", [a, b, c, a, c, d], n);
+  quad([-X_RAMP, Y_ROOF, -ROOF_HW], [X_RAMP, Y_ROOF, -ROOF_HW], [X_RAMP, Y_ROOF, ROOF_HW], [-X_RAMP, Y_ROOF, ROOF_HW], [0, 1, 0]);
+  const x = frontX(Y_GUTTER) - CH;
+  for (const s of [-1, 1]) {
+    quad([-X_RAMP, Y_GUTTER, s * HW], [X_RAMP, Y_GUTTER, s * HW], [X_RAMP, Y_ROOF, s * ROOF_HW], [-X_RAMP, Y_ROOF, s * ROOF_HW], [0, 1, s]);
+    for (const e of [-1, 1]) quad([e * X_RAMP, Y_GUTTER, s * HW], [e * x, Y_GUTTER, s * HW], faceCorners(e, s)[1], [e * X_RAMP, Y_ROOF, s * ROOF_HW], [0, 1, s]);
+  }
+  for (const e of [-1, 1]) {
+    const pts: Vec3[] = [[e * X_RAMP, Y_ROOF, -ROOF_HW], faceCorners(e, -1)[1], faceCorners(e, -1)[0], faceCorners(e, 1)[0], faceCorners(e, 1)[1], [e * X_RAMP, Y_ROOF, ROOF_HW]];
+    m.facets("roof", [0, 1, 2, 3].flatMap((i) => [pts[0]!, pts[i + 1]!, pts[i + 2]!]), [0, 1, 0]);
+  }
+}
+
+/** The rounded covers of the later roofs (x, over the slope 0.12 .. 0.56). */
+export const ROOF_COVERS = [[-5.35, -4.38], [-3.86, -2.90], [2.81, 3.76], [4.29, 5.26]] as const;
+
+function body(m: MeshBuilder, st: Style): void {
+  const { bands } = st.livery;
+  shell(m, st);
   m.scope("roof", () => {
-    const eave = plan(frontX(Y_EAVE), HW, CH);
-    const cant = plan(frontX(Y_EAVE) - RAMP_CANT, CANT_HW, 0.1);
-    m.loft("roof", eave, Y_EAVE, cant, Y_CANT, false);
-    m.loft("roof", cant, Y_CANT, plan(frontX(Y_EAVE) - RAMP_ROOF, ROOF_HW, 0.1), Y_ROOF);
-    // The native front retains green above the glazing to 3.70 m, while
-    // both side elevations paint the lower roof apron grey from 3.50 m.
-    m.scope("side aprons", () => {
-      const low = frontX(Y_SIDE_EAVE) - CH;
-      const high = frontX(Y_EAVE) - CH;
-      for (const s of [-1, 1]) panel(m, "roof", sideWall(s), [
-        [-low, Y_SIDE_EAVE], [low, Y_SIDE_EAVE], [high, Y_EAVE], [-high, Y_EAVE],
-      ], -0.003, 0.003);
-    });
+    roofShell(m);
     m.scope("gutters", () => {
-      for (const s of [-1, 1]) block(m, "roof", -7.45, 7.45, Y_SIDE_EAVE - 0.035, Y_SIDE_EAVE - 0.005, ...side(s, HW - 0.01, HW + 0.012));
-    });
-    m.scope("solebar", () => {
-      // the frame's side member under the painted body, from the buffer beam to the buffer beam
-      for (const s of [-1, 1]) block(m, "underframe", -(HALF - 0.14), HALF - 0.14, Y_SOLEBAR, Y_BOTTOM, ...side(s, HW - 0.06, HW - 0.005));
+      for (const s of [-1, 1]) block(m, "roof", -7.5, 7.5, Y_GUTTER - 0.03, Y_GUTTER + 0.004, ...side(s, HW - 0.01, HW + 0.02));
     });
     m.scope("hatch seams", () => {
       for (const x of [-5.4, -3.0, 3.0, 5.4]) block(m, "underframe", x - 0.015, x + 0.015, Y_ROOF - 0.01, Y_ROOF + 0.012, -ROOF_HW + 0.12, ROOF_HW - 0.12);
     });
-  });
-
-  // the side walls are ribbed: horizontal pressings at approximately 145 mm pitch, in the colour
-  // of the band they sit in, along the machine room and under the cab windows
-  m.scope("ribs", () => {
-    for (let k = 0; k < 17; k++) {
-      const y = Y_BOTTOM + 0.12 + k * 0.145;
-      if (y + 0.026 >= Y_SIDE_EAVE - 0.04) continue; // leave the gutter clear
-      if (y < Y_APRON + 0.02) continue; // the solebar is smooth
-      const rib = (b: Band) => b[3] ?? b[2];
-      const mat = rib(bandAt(bands, y));
-      const cabMat = rib(bandAt(st.livery.cabBands ?? bands, y));
+    m.scope("roof panels", () => {
       for (const s of [-1, 1]) {
-        const z = side(s, HW - 0.01, HW + 0.018);
-        block(m, mat, -(CAB_X - 0.02), CAB_X - 0.02, y, y + 0.026, ...z);
-        if (y < Y_WINDOW0 - 0.1) {
-          const end = Math.min(frontX(y), frontX(y + 0.026)) - CH - 0.015;
-          for (const e of [-1, 1]) block(m, cabMat, ...ex(e, DOOR_X1 + 0.03, end), y, y + 0.026, ...z);
+        const f = roofSlope(s);
+        // (u, v) on the slope, v in fractions of its 0.73 m
+        if (st.livery.roofPanels === "covers") for (const [a, b] of ROOF_COVERS) {
+          decal(m, "roofSeam", f, fan(rrect(a, b, 0.14, 0.58, 0.07)), 0.006);
+          decal(m, "hatch", f, fan(rrect(a + 0.02, b - 0.02, 0.165, 0.555, 0.06)), 0.012);
+        }
+        else for (const [a, b] of [[-5.5, -2.15], [2.1, 5.5]] as const) for (const v of [0.24, 0.42, 0.6]) {
+          ridge(m, "roofSeam", f, a, b, v, v + 0.022, 0.01);
         }
       }
-    }
+    });
   });
 
-  if (st.layout === "163") portholesAndShutters(m);
-  else grillesAndWindows(m, st.layout);
-  if (st.livery.cabBands) m.scope("cab paint", () => {
-    const z = st.livery.cabZones;
-    const zones = z ? { rearTo: z.rearTo, rear: withSolebar(z.rear), end: withSolebar(z.end) } : undefined;
-    for (const e of [-1, 1]) cabPaint(m, e, withSolebar(st.livery.cabBands!), zones);
-  });
-
-  m.scope("cant grilles", () => {
-    // long grille strips in the roof's cant, between the cooler box and the cabs
-    const dz = CANT_HW - HW;
-    const dy = Y_CANT - Y_EAVE;
-    const l = Math.hypot(dz, dy);
-    const [nz, ny] = [dy / l, -dz / l];
-    for (const [x0, x1] of [[2.25, 3.85], [4.05, 5.65], [-3.85, -2.25], [-5.65, -4.05]] as const) {
-      for (const s of [-1, 1]) {
-        // a strip t0..t1 of the way up the slope, d0..d1 off it
-        const onCant = (mat: string, t0: number, t1: number, a: number, b: number, d0: number, d1: number) => {
-          const p = (t: number, d: number): [number, number] => [s * (HW + dz * t + nz * d), Y_EAVE + dy * t + ny * d];
-          const q: Ring = [p(t0, d0), p(t1, d0), p(t1, d1), p(t0, d1)];
-          m.sweep(mat, "x", q, a, q, b);
-        };
-        onCant("louvre", 0.25, 0.75, x0, x1, -0.01, 0.012);
-        onCant("slat", 0.42, 0.58, x0 + 0.04, x1 - 0.04, 0.005, 0.028);
+  // the side walls are ribbed: horizontal pressings at 133 mm pitch, in the colour of the band they
+  // sit in, along the machine room and on the cab panel ahead of the door
+  m.scope("ribs", () => {
+    const rib = (b: Band) => b[3] ?? b[2];
+    for (const s of [-1, 1]) {
+      const wall = sideWall(s);
+      const row = (mat: string, x0: number, x1: number, y: number) => ridge(m, mat, wall, x0, x1, y, y + RIB_H, 0.017, 0.4);
+      for (const y of RIB_YS) {
+        const mat = rib(bandAt(bands, y));
+        // the intake covers the middle rows of its side, the hatch cuts the lowest ones
+        if (st.layout === "163" && s < 0 && y > 2.36 && y < 3.22) continue;
+        if (st.layout === "163" && y < 1.68) {
+          row(mat, -(CAB_X - 0.02), SIDE_HATCH[0] - 0.05, y);
+          row(mat, SIDE_HATCH[1] + 0.05, CAB_X - 0.02, y);
+        } else row(mat, -(CAB_X - 0.02), CAB_X - 0.02, y);
+      }
+      for (const y of CAB_RIB_YS) {
+        const end = Math.min(frontX(y), frontX(y + RIB_H)) - CH - 0.03;
+        for (const e of [-1, 1]) row(rib(bandAt(st.livery.cabBands ?? bands, y)), ...ex(e, DOOR_X1 + 0.12, end), y);
       }
     }
   });
+
+  if (st.layout === "163") {
+    portholesAndShutters(m, st);
+    sideHatch(m, bands);
+  } else grillesAndWindows(m, st.layout);
+  cabPaints(m, st);
 
   m.scope("cooler box", () => {
-    // raised over the middle of the roof: an upright skirt to the eave, then sides of grille
-    // leaning in steeply to its top (photo-163-048-three-quarter.jpg)
-    const foot = HW + 0.04;
-    // the grille's inset from its foot at the eave to its top edge: it stays just proud of the
-    // body's cant (0.25 m in over 0.24 m) all the way up
-    const lean = 0.55;
-    const sec: Ring = [[-foot, COOLER_FOOT], [foot, COOLER_FOOT], [foot, Y_EAVE], [foot - lean, Y_COOLER - 0.04], [foot - 0.07 - lean, Y_COOLER], [-foot + 0.07 + lean, Y_COOLER], [-foot + lean, Y_COOLER - 0.04], [-foot, Y_EAVE]];
-    m.sweep("roof", "x", sec, -COOLER_X - 0.05, sec, COOLER_X - 0.05);
+    // raised over the middle of the roof: its grilles lean in from the gutter (both side photographs)
+    const [fz, fy] = COOLER_FOOT;
+    const [tz, ty] = COOLER_TOP;
+    const sec: Ring = [[-fz, 3.38], [fz, 3.38], [fz, fy], [tz, ty], [tz - 0.07, Y_COOLER], [-tz + 0.07, Y_COOLER], [-tz, ty], [-fz, fy]];
+    m.sweep("roof", "x", sec, COOLER_X0, sec, COOLER_X1);
     for (const s of [-1, 1]) {
-      // the leaning grille face, u along x, v from its foot (0) to its top edge (1)
-      const [z0, y0, z1, y1] = [s * foot, Y_EAVE, s * (foot - lean), Y_COOLER - 0.04];
-      const l = Math.hypot(z1 - z0, y1 - y0);
-      const n: Vec3 = [0, Math.abs(z1 - z0) / l, s * (y1 - y0) / l];
-      const wall: Surface = { at: (u, v, d) => [u, y0 + (y1 - y0) * v + n[1] * d, z0 + (z1 - z0) * v + n[2] * d], n };
-      for (const [x0, x1] of [[-2.12, -0.11], [0.01, 2.02]] as const) {
-        panel(m, "louvre", wall, [[x0, 0.12], [x1, 0.12], [x1, 0.92], [x0, 0.92]], -0.01, 0.012);
+      const wall = coolerFace(s);
+      for (const [x0, x1] of COOLER_BAYS) {
+        panel(m, "louvre", wall, [[x0, 0.12], [x1, 0.12], [x1, 0.94], [x0, 0.94]], -0.01, 0.008);
         for (let i = 0; i < 6; i++) {
-          const v = 0.18 + i * 0.125;
-          panel(m, "slat", wall, [[x0 + 0.03, v], [x1 - 0.03, v], [x1 - 0.03, v + 0.035], [x0 + 0.03, v + 0.035]], 0.004, 0.03);
+          const v = 0.17 + i * 0.13;
+          ridge(m, "slat", wall, x0 + 0.01, x1 - 0.01, v, v + 0.05, 0.032);
         }
-        // the frame's middle post
-        const xm = (x0 + x1) / 2;
-        panel(m, "roof", wall, [[xm - 0.03, 0.12], [xm + 0.03, 0.12], [xm + 0.03, 0.92], [xm - 0.03, 0.92]], 0.004, 0.035);
       }
     }
   });
 
+  sideMarkings(m, st);
+}
+
+/** A livery's cab paint over both ends, where it has one. */
+export function cabPaints(m: MeshBuilder, st: Style): void {
+  if (!st.livery.cabBands) return;
+  m.scope("cab paint", () => {
+    for (const e of [-1, 1]) cabPaint(m, e, st.livery.cabBands!, st.livery.cabZones);
+  });
+}
+
+/** The number plates, emblems and lettering on both sides. */
+export function sideMarkings(m: MeshBuilder, st: Style): void {
   m.scope("side markings", () => {
     const number = st.livery.number;
     for (const s of [-1, 1]) {
@@ -717,12 +822,12 @@ function body(m: MeshBuilder, st: Style): void {
       if (st.livery.sideNumber === "lowerBand") m.scope("number", () => {
         // lettered in white on the lower band under the middle of the machine room (the 371's)
         const w = letteringWidth(number, 0.045, 0.014);
-        decal(m, "white", wall, lettering(number, flip ? w / 2 : -w / 2, 1.23, 0.10, 0.045, 0.014, flip), 0.024);
+        decal(m, "white", wall, lettering(number, flip ? w / 2 : -w / 2, 1.0, 0.10, 0.045, 0.014, flip), 0.024);
       });
       else m.scope("number plate", () => {
-        panel(m, "plate", wall, [[-0.60, 1.90], [0.50, 1.90], [0.50, 2.20], [-0.60, 2.20]], 0.005, 0.026);
-        const w = letteringWidth(number, 0.080, 0.025);
-        decal(m, st.livery.numberInk ?? "white", wall, lettering(number, -0.05 + (flip ? w / 2 : -w / 2), 1.95, 0.20, 0.080, 0.025, flip), 0.03);
+        panel(m, "plate", wall, [[-0.55, 1.935], [0.45, 1.935], [0.45, 2.165], [-0.55, 2.165]], 0.005, 0.026);
+        const w = letteringWidth(number, 0.072, 0.024);
+        decal(m, st.livery.numberInk ?? "white", wall, lettering(number, -0.05 + (flip ? w / 2 : -w / 2), 1.97, 0.16, 0.072, 0.024, flip), 0.03);
       });
       if (st.livery.sideEmblem) m.scope("emblem", () => {
         const h = 0.40;
@@ -747,38 +852,38 @@ function body(m: MeshBuilder, st: Style): void {
 
 // --- the cabs ---------------------------------------------------------------------
 
-function cab(m: MeshBuilder, e: number, st: Style): void {
+export function cab(m: MeshBuilder, e: number, st: Style): void {
   const { livery } = st;
   const front = endFace(e);
   const screen = windscreenFace(e);
-  // the reader's right on this end: -z on the front, +z on the rear
-  const flip = e > 0;
 
   m.scope("windscreen", () => {
     for (const s of [-1, 1]) {
-      const [f0, f1] = side(s, 0.025, 1.39);
-      const [g0, g1] = side(s, 0.070, 1.33);
-      const [z0, z1] = side(s, 0.100, 1.30);
-      panel(m, livery.frame, screen, rrect(f0, f1, 2.63, 3.50, 0.075), -0.01, 0.015);
-      panel(m, "rubber", screen, rrect(g0, g1, 2.67, 3.43, 0.060), 0.006, 0.023);
-      panel(m, "glass", screen, rrect(z0, z1, 2.70, 3.40, 0.050), 0.012, 0.03);
-      // Bottom-mounted wipers: spindle, arm and separate blade.
-      panel(m, "rubber", screen, bar(s * 0.42, 2.64, s * 0.62, 3.05, 0.018), 0.035, 0.046);
-      panel(m, "rubber", screen, bar(s * 0.38, 2.84, s * 0.96, 3.26, 0.026), 0.035, 0.049);
-      panel(m, "steel", screen, bar(s * 0.46, 2.65, s * 1.20, 2.65, 0.022), 0.02, 0.037);
+      const [f0, f1] = side(s, 0.025, 1.35);
+      const [g0, g1] = side(s, 0.070, 1.32);
+      const [z0, z1] = side(s, 0.095, 1.295);
+      panel(m, livery.frame, screen, rrect(f0, f1, SCREEN_Y0 - 0.075, SCREEN_Y1 + 0.075, 0.09), -0.01, 0.015);
+      panel(m, "rubber", screen, rrect(g0, g1, SCREEN_Y0 - 0.03, SCREEN_Y1 + 0.03, 0.065), 0.006, 0.023);
+      panel(m, "glass", screen, rrect(z0, z1, SCREEN_Y0, SCREEN_Y1, 0.050), 0.012, 0.03);
+      // Bottom-mounted wipers, both leaning toward the middle: arm and separate blade.
+      panel(m, "rubber", screen, bar(s * 0.78, 2.63, s * 0.50, 3.06, 0.018), 0.035, 0.046);
+      panel(m, "rubber", screen, bar(s * 0.62, 2.86, s * 0.34, 3.32, 0.026), 0.035, 0.049);
+      // the grab rail under each screen's outer half
+      panel(m, "steel", screen, bar(s * 0.88, 2.645, s * 1.30, 2.645, 0.024), 0.02, 0.05);
     }
+    // and the upright one on the pillar between them
+    panel(m, "steel", screen, bar(0, 2.74, 0, 3.42, 0.022), 0.03, 0.05);
   });
 
   m.scope("lamps", () => {
     // the twin headlight in the green between the band and the windscreen
-    panel(m, "rubber", screen, rrect(-0.30, 0.30, 2.40, 2.60, 0.040), -0.01, 0.05);
+    panel(m, "rubber", screen, rrect(-0.30, 0.30, 2.40, 2.60, 0.050), -0.01, 0.05);
     for (const s of [-1, 1]) {
-      panel(m, "steel", screen, ngon(12, 0.09, 0, s * 0.11, 2.50), 0.035, 0.060);
       panel(m, "lampHead", screen, ngon(12, 0.085, 0, s * 0.11, 2.50), 0.048, 0.070);
     }
     // a white and a red lamp low on each side, at the number plate's height
     for (const s of [-1, 1]) {
-      for (const [z, mat] of [[s * 0.85, "lampHead"], [s * 1.25, "lampRed"]] as const) {
+      for (const [z, mat] of [[s * 0.85, "lampHead"], [s * 1.21, "lampRed"]] as const) {
         // Both marker colours use the same housing and lens. Leave a green
         // margin below the band, and only a small gap above the buffer heads.
         const rim = ngon(12, 0.15, 0, z, 1.50);
@@ -790,12 +895,127 @@ function cab(m: MeshBuilder, e: number, st: Style): void {
   });
 
   m.scope("front handrails", () => {
+    // one tall rail a face, at the reader's left over the band (photo-163-048, photo-163-244-front)
+    const z = e * 1.43;
+    panel(m, "steel", front, bar(z, 1.38, z, 2.24, 0.026), 0.05, 0.075);
+    for (const y of [1.393, 2.227]) panel(m, "steel", front, bar(z - e * 0.013, y, z - e * 0.10, y, 0.026), -0.01, 0.075);
+  });
+
+  frontMarkings(m, e, st);
+  for (const s of [-1, 1]) m.scope(s > 0 ? "right side" : "left side", () => cabSide(m, e, s, st));
+
+  m.scope("roof box", () => {
+    // the hood on the cab roof's ramp, two grilles in its end face, its foot sunk into the ramp
+    const [a, b] = CAB_HOOD;
+    const top = Y_CAB_HOOD;
+    block(m, "roof", ...ex(e, a, b), rampY(b) - 0.03, top, -0.62, 0.62);
+    const endX = e * b;
+    const out = (d0: number, d1: number): [number, number] => (e > 0 ? [endX + d0, endX + d1] : [endX - d1, endX - d0]);
     for (const s of [-1, 1]) {
-      panel(m, "steel", front, bar(s * 1.24, 1.79, s * 1.24, 2.20, 0.025), 0.035, 0.06);
-      panel(m, "steel", front, bar(s * 1.24, 2.20, s * 1.12, 2.23, 0.025), 0.035, 0.06);
+      const [z0, z1] = side(s, 0.04, 0.56);
+      block(m, "louvre", ...out(-0.01, 0.012), rampY(b) + 0.04, top - 0.04, z0, z1);
+      for (let i = 0; i < 4; i++) {
+        const y = rampY(b) + 0.075 + i * 0.075;
+        block(m, "slat", ...out(0.005, 0.03), y, y + 0.02, z0 + 0.02, z1 - 0.02);
+      }
+    }
+  });
+  m.scope("horns", () => {
+    // a pair on the roof behind the hood, on the locomotive's left (seen from this cab)
+    for (const d of [0.40, 0.58]) {
+      const z = -e * d;
+      const y = Y_ROOF + 0.14;
+      block(m, "underframe", ...ex(e, 5.72, 5.8), Y_ROOF - 0.01, y, z - 0.03, z + 0.03);
+      const [a, b] = ex(e, 5.62, 5.9);
+      const narrow = ngon(8, 0.025, 0, z, y);
+      const bell = ngon(8, 0.075, 0, z, y);
+      m.sweep("underframe", "x", e > 0 ? narrow : bell, a, e > 0 ? bell : narrow, b);
     }
   });
 
+  const skirt = bandAt(livery.cabZones?.end ?? livery.cabBands ?? livery.bands, 1.0)[2];
+  m.scope("ledge", () => {
+    // the step along the whole face under the lamps, over the buffers
+    block(m, bandAt(livery.cabZones?.end ?? livery.cabBands ?? livery.bands, 1.3)[2], ...ex(e, frontX(1.3) - 0.02, 8.08), 1.295, 1.32, -1.36, 1.36);
+    for (const z of [-1.0, 0, 1.0]) block(m, skirt, ...ex(e, frontX(1.2) - 0.02, 7.98), 1.24, 1.30, z - 0.012, z + 0.012);
+  });
+  m.scope("buffer beam", () => {
+    m.scope("buffers", () => {
+      for (const z of [-0.875, 0.875]) {
+        const housing = ngon(10, 0.12, Math.PI / 10, z, 1.00);
+        const plunger = ngon(8, 0.085, Math.PI / 8, z, 1.00);
+        const [h0, h1] = face(e, -0.12, 0.32);
+        const [p0, p1] = face(e, 0.31, 0.44);
+        m.sweep("underframe", "x", housing, h0, housing, h1);
+        m.sweep("steel", "x", plunger, p0, plunger, p1);
+        panel(m, "underframe", bufferFace(e), rrect(z - 0.35, z + 0.35, 0.80, 1.20, 0.065), 0.43, 0.5);
+      }
+    });
+    m.scope("coupling", () => {
+      // the draw hook out of its dark opening in the skirt, and the screw coupling hanging from it
+      const beam: Surface = { at: (u, v, d) => [e * (frontX(1) + d), v, u], n: [e, 0, 0] };
+      panel(m, "underframe", beam, ngon(10, 0.17, 0, 0, 1.01), -0.02, 0.012);
+      block(m, "bogie", ...face(e, -0.1, 0.24), 0.97, 1.05, -0.035, 0.035);
+      block(m, "bogie", ...face(e, 0.22, 0.32), 0.95, 1.12, -0.035, 0.035);
+      for (const s of [-1, 1]) m.rod("bogie", [e * 8.10, 0.98, s * 0.06], [e * 8.0, 0.58, s * 0.05], 0.018, 5);
+      m.rod("bogie", [e * 8.0, 0.58, -0.1], [e * 8.0, 0.58, 0.1], 0.03, 5);
+    });
+    m.scope("hoses", () => {
+      // brake hoses with their red and yellow cocks, hanging in loops either side of the hook
+      for (const s of [-1, 1]) for (const [z, mat] of [[0.30, "lampRed"], [0.44, "hoseYellow"]] as const) {
+        block(m, mat, ...ex(e, 7.78, 7.9), 0.98, 1.05, s * z - 0.025, s * z + 0.025);
+        hose(m, [[e * 7.88, 1.0, s * z], [e * 7.98, 0.72, s * (z + 0.02)], [e * 7.94, 0.5, s * (z - 0.04)], [e * 7.86, 0.52, s * (z - 0.14)]], 0.024, 5);
+      }
+      // the jumper cable's loop at the corner on the locomotive's left
+      const z = -e * 1.34;
+      block(m, "rubber", ...ex(e, 7.78, 7.88), 0.92, 1.14, z - 0.05, z + 0.05);
+      hose(m, [[e * 7.87, 0.95, z], [e * 7.93, 0.55, z], [e * 7.96, 0.36, z + e * 0.12], [e * 7.96, 0.40, z + e * 0.28], [e * 7.94, 0.70, z + e * 0.36]], 0.026, 5);
+    });
+  });
+
+  m.scope("track clearers", () => {
+    // broad plates hung from the skirt behind the buffers (photo-163-048, photo-162-039-cd-blue)
+    const q: Ring = [[e * 7.86, 0.10], [e * 7.89, 0.10], [e * 7.83, 0.56], [e * 7.80, 0.56]];
+    for (const s of [-1, 1]) {
+      const [z0, z1] = side(s, 0.36, 1.40);
+      m.sweep("yellow", "z", q, z0, q, z1);
+      for (const z of [0.6, 1.2]) block(m, "underframe", ...ex(e, 7.70, 7.81), 0.40, 0.92, s * z - 0.04, s * z + 0.04);
+    }
+    // the shunter's step on top of the one at the reader's left
+    block(m, "yellow", ...ex(e, 7.80, 8.04), 0.56, 0.58, ...side(e, 0.86, 1.46));
+  });
+
+  m.scope("air reservoir", () => {
+    // across the frame behind the skirt, its domed ends showing below it (photo-162-114-regiojet-side.jpg)
+    const [x, y] = RESERVOIR;
+    const tank = ngon(12, 0.25, 0, e * x, y);
+    const dome = ngon(12, 0.14, 0, e * x, y);
+    m.sweep("bogie", "z", tank, -1.22, tank, 1.22, false);
+    for (const s of [-1, 1]) m.sweep("bogie", "z", s > 0 ? tank : dome, s > 0 ? 1.22 : -1.32, s > 0 ? dome : tank, s > 0 ? 1.32 : -1.22);
+    for (const z of [-0.9, 0.9]) block(m, "underframe", e * x - 0.03, e * x + 0.03, y + 0.2, Y_FLOOR + 0.01, z - 0.03, z + 0.03);
+  });
+}
+
+/** The windscreens' glass, from its foot to its head (photo-163-048-three-quarter.jpg, photo-162-120-regiojet-front.jpg). */
+export const SCREEN_Y0 = 2.775;
+export const SCREEN_Y1 = 3.475;
+/** The hood on the cab roof: its ends along |x| and its top. */
+export const CAB_HOOD = [6.02, 6.78] as const;
+export const Y_CAB_HOOD = 4.24;
+/** The main air reservoir's axis under each cab: |x| and y. */
+export const RESERVOIR = [7.07, 0.50] as const;
+
+/** A hanging hose through `pts` as open rods. */
+function hose(m: MeshBuilder, pts: Vec3[], r: number, n: number): void {
+  for (let i = 1; i < pts.length; i++) m.rod("rubber", pts[i - 1]!, pts[i]!, r, n, i === pts.length - 1);
+}
+
+/** The number plate, emblem and lettering on the face at the end e. */
+export function frontMarkings(m: MeshBuilder, e: number, st: Style): void {
+  const { livery } = st;
+  const front = endFace(e);
+  // the reader's right on this end: -z on the front, +z on the rear
+  const flip = e > 0;
   m.scope("front markings", () => {
     m.scope("number plate", () => {
       panel(m, "steel", front, rrect(-0.52, 0.52, 1.38, 1.72, 0.018), -0.016, 0.014);
@@ -814,117 +1034,58 @@ function cab(m: MeshBuilder, e: number, st: Style): void {
       for (const r of wordmarkAt(wm.runs, flip ? -u : u, v, h, flip, wm.style, "centre")) decal(m, r.mat, front, r.tris, 0.006);
     });
   });
+}
 
-  for (const s of [-1, 1]) {
-    m.scope(s > 0 ? "right side" : "left side", () => {
-      const wall = sideWall(s);
-      const z = (d0: number, d1: number) => side(s, HW + d0, HW + d1);
-      const xs = (a: number, b: number): [number, number] => ex(e, a, b);
-      m.scope("side window", () => {
-        // 0.42 m wide, 0.22 m behind the nose's corner, a ribbed panel between it and the door
-        const quad = (a: number, b: number, y0: number, y1: number): Array<[number, number]> => { const [u0, u1] = xs(a, b); return [[u0, y0], [u1, y0], [u1, y1], [u0, y1]]; };
-        panel(m, "rubber", wall, quad(WINDOW_X0 - 0.03, WINDOW_X1 + 0.03, Y_WINDOW0 - 0.01, Y_WINDOW1 + 0.01), -0.01, 0.012);
-        panel(m, "glass", wall, quad(WINDOW_X0, WINDOW_X1, Y_WINDOW0 + 0.02, Y_WINDOW1 - 0.02), -0.005, 0.024);
-      });
-      m.scope("door", () => {
-        block(m, "rubber", ...xs(DOOR_X0, DOOR_X1), 1.40, 3.40, ...z(-0.01, 0.012)); // the gap around it
-        for (const [y0, y1, mat] of bandPieces(livery.cabZones?.rear ?? livery.cabBands ?? livery.bands, 1.43, 3.37)) block(m, mat, ...xs(DOOR_X0 + 0.03, DOOR_X1 - 0.03), y0, y1, ...z(-0.005, 0.024));
-        panel(m, "rubber", wall, rrect(...xs(DOOR_X0 + 0.07, DOOR_X1 - 0.07), Y_WINDOW0 - 0.01, Y_WINDOW1 + 0.01, 0.025), 0.01, 0.034);
-        panel(m, "glass", wall, rrect(...xs(DOOR_X0 + 0.1, DOOR_X1 - 0.1), Y_WINDOW0 + 0.02, Y_WINDOW1 - 0.02, 0.015), 0.015, 0.046);
-        block(m, "steel", ...xs(DOOR_X1 - 0.14, DOOR_X1 - 0.06), 1.97, 2.01, ...z(0.02, 0.05)); // the handle
-        block(m, "underframe", ...xs(DOOR_X0 + 0.12, DOOR_X1 - 0.12), 1.21, 1.3, ...z(-0.01, 0.012)); // the foothold below it
-      });
-      m.scope("cab number", () => {
-        // the cab's number, low on the smooth panel behind the door
-        const xc = (DOOR_X0 - 0.14) * e;
-        decal(m, "white", wall, lettering(e > 0 ? "2" : "1", s < 0 ? xc + 0.04 : xc - 0.04, 1.62, 0.14, 0.08, 0, s < 0), 0.016);
-      });
-      m.scope("handrails", () => {
-        for (const x of [DOOR_X0 - 0.07, DOOR_X1 + 0.07]) {
-          m.prism("steel", ngon(6, 0.018, 0, e * x, s * (HW + 0.055)), 1.4, 3.38);
-          for (const y of [1.43, 3.31]) block(m, "steel", ...xs(x - 0.015, x + 0.015), y, y + 0.026, ...z(-0.01, 0.06));
-        }
-      });
-      m.scope("steps", () => {
-        for (const x of [DOOR_X0 + 0.08, DOOR_X1 - 0.11]) block(m, "underframe", ...xs(x, x + 0.03), 0.42, Y_SOLEBAR + 0.02, ...z(-0.17, -0.11));
-        for (const y of [0.45, 0.76]) {
-          block(m, "steel", ...xs(DOOR_X0 + 0.11, DOOR_X1 - 0.11), y, y + 0.035, ...z(-0.25, -0.07));
-          block(m, "yellow", ...xs(DOOR_X0 + 0.11, DOOR_X1 - 0.11), y - 0.005, y + 0.04, ...z(-0.07, -0.055));
-        }
-      });
-    });
-  }
+/** The bands over the cab door: the livery's cab paint where it has one. */
+export const doorBands = (l: Cd163Livery): readonly Band[] => l.cabZones?.rear ?? l.cabBands ?? l.bands;
 
-  m.scope("roof box", () => {
-    // the hood on the cab roof's ramp, two grilles in its end face, its foot sunk into the ramp
-    const [a, b] = [6.05, 6.75];
-    const [x0, x1] = ex(e, a, b);
-    const top = Y_ROOF + 0.12;
-    block(m, "roof", x0, x1, rampY(b) - 0.03, top, -0.62, 0.62);
-    const endX = e * b;
-    for (const s of [-1, 1]) {
-      const [z0, z1] = side(s, 0.08, 0.52);
-      block(m, "louvre", ...(e > 0 ? [endX - 0.01, endX + 0.012] : [endX - 0.012, endX + 0.01]) as [number, number], rampY(b) + 0.04, top - 0.04, z0, z1);
-      for (let i = 0; i < 3; i++) {
-        const y = rampY(b) + 0.06 + i * 0.05;
-        block(m, "slat", ...(e > 0 ? [endX + 0.005, endX + 0.03] : [endX - 0.03, endX - 0.005]) as [number, number], y, y + 0.016, z0 + 0.02, z1 - 0.02);
-      }
-    }
-  });
-  m.scope("horns", () => {
-    const top = Y_ROOF + 0.12;
-    for (const z of [-0.3, 0.3]) {
-      block(m, "underframe", ...ex(e, 6.3, 6.38), top - 0.01, top + 0.06, z - 0.04, z + 0.04);
-      const [a, b] = ex(e, 6.32, 6.5);
-      const narrow = ngon(8, 0.025, 0, z, top + 0.09);
-      const bell = ngon(8, 0.06, 0, z, top + 0.09);
-      m.sweep("steel", "x", e > 0 ? narrow : bell, a, e > 0 ? bell : narrow, b);
-    }
-  });
-
-  m.scope("buffer beam", () => {
-    block(m, "underframe", ...face(e, -0.12, 0.1), 0.8, Y_BOTTOM + 0.02, -1.32, 1.32);
-    m.scope("buffers", () => {
-      for (const z of [-0.875, 0.875]) {
-        const housing = ngon(8, 0.12, Math.PI / 8, z, 1.00);
-        const plunger = ngon(8, 0.085, Math.PI / 8, z, 1.00);
-        const [h0, h1] = face(e, 0.09, 0.32);
-        const [p0, p1] = face(e, 0.31, 0.44);
-        m.sweep("underframe", "x", housing, h0, housing, h1);
-        m.sweep("steel", "x", plunger, p0, plunger, p1);
-        panel(m, "underframe", bufferFace(e), rrect(z - 0.35, z + 0.35, 0.80, 1.20, 0.065), 0.43, 0.5);
-      }
-    });
-    m.scope("coupling", () => {
-      block(m, "underframe", ...face(e, 0.1, 0.48), 1.0, 1.12, -0.045, 0.045);
-      block(m, "steel", ...face(e, 0.36, 0.46), 0.82, 1.0, -0.1, 0.1);
-    });
-    m.scope("hoses", () => {
-      for (const [z, mat] of [[-0.32, "lampRed"], [0.32, "lampRed"], [-0.55, "yellow"], [0.55, "yellow"]] as const) {
-        m.prism("rubber", ngon(6, 0.025, 0, e * (HALF + 0.2), z), 0.7, 1.0);
-        block(m, mat, ...face(e, 0.17, 0.23), 0.98, 1.04, z - 0.03, z + 0.03);
-      }
-    });
-  });
-
-  m.scope("track clearers", () => {
-    // Low snow ploughs: the cutting edge leads the top by 170 mm, giving
-    // a visible rearward lean of about 24 degrees from vertical.
-    const q: Ring = [[e * 7.95, 0.10], [e * 7.99, 0.10], [e * 7.82, 0.50], [e * 7.78, 0.50]];
-    for (const s of [-1, 1]) {
-      const [z0, z1] = side(s, 0.40, 1.40);
-      m.sweep("yellow", "z", q, z0, q, z1);
-      block(m, "underframe", ...face(e, -0.1, -0.04), 0.46, 0.82, ...side(s, 0.68, 0.78));
-    }
-  });
-
-  m.scope("air reservoir", () => {
-    const tank = ngon(10, 0.25, 0, e * 7.0, 0.66);
-    m.sweep("steel", "z", tank, -1.15, tank, 1.15);
-    const strap = ngon(10, 0.262, 0, e * 7.0, 0.66);
-    for (const z of [-0.7, 0.7]) m.sweep("underframe", "z", strap, z - 0.03, strap, z + 0.03);
+/** The cab's number, by the door on both sides: 1 at the +X end, 2 at the other (photo-162-114-regiojet-side.jpg, the intake side). */
+export function cabNumber(m: MeshBuilder, e: number, s: number): void {
+  m.scope("cab number", () => {
+    const xc = (DOOR_X0 - 0.16) * e;
+    decal(m, "white", sideWall(s), lettering(e > 0 ? "1" : "2", s < 0 ? xc + 0.04 : xc - 0.04, 1.62, 0.14, 0.08, 0, s < 0), 0.016);
   });
 }
+
+function cabSide(m: MeshBuilder, e: number, s: number, st: Style): void {
+  const wall = sideWall(s);
+  const z = (d0: number, d1: number) => side(s, HW + d0, HW + d1);
+  const xs = (a: number, b: number): [number, number] => ex(e, a, b);
+  m.scope("side window", () => {
+    const at = (g: number) => sideWindowOutline(g).map(([x, y]): [number, number] => [e * x, y]);
+    panel(m, "rubber", wall, at(0.03), -0.01, 0.012);
+    panel(m, "glass", wall, at(0), -0.005, 0.024);
+  });
+  m.scope("door", () => {
+    block(m, "rubber", ...xs(DOOR_X0, DOOR_X1), 1.34, 3.40, ...z(-0.01, 0.012)); // the gap around it
+    for (const [y0, y1, mat] of bandPieces(doorBands(st.livery), 1.36, 3.38)) block(m, mat, ...xs(DOOR_X0 + 0.025, DOOR_X1 - 0.025), y0, y1, ...z(-0.005, 0.024));
+    panel(m, "rubber", wall, rrect(...xs(DOOR_X0 + 0.09, DOOR_X1 - 0.05), Y_WINDOW0 - 0.01, Y_WINDOW1 + 0.01, 0.025), 0.01, 0.034);
+    panel(m, "glass", wall, rrect(...xs(DOOR_X0 + 0.12, DOOR_X1 - 0.08), Y_WINDOW0 + 0.01, Y_WINDOW1 - 0.01, 0.015), 0.015, 0.046);
+    block(m, "steel", ...xs(DOOR_X0 + 0.05, DOOR_X0 + 0.13), 2.04, 2.08, ...z(0.02, 0.05)); // the handle, at the edge away from the cab's front
+    // the two footholds let into the door's foot and the skirt, each with its yellow edge
+    for (const [y0, y1] of STEP_HOLES) {
+      panel(m, "underframe", wall, rrect(...xs(DOOR_X0 + 0.12, DOOR_X1 - 0.11), y0, y1, 0.035), 0.01, 0.028);
+      block(m, "hoseYellow", ...xs(DOOR_X0 + 0.15, DOOR_X1 - 0.14), y0 + 0.004, y0 + 0.024, ...z(0.02, 0.036));
+    }
+  });
+  cabNumber(m, e, s);
+  m.scope("handrails", () => {
+    for (const x of [DOOR_X0 - 0.05, DOOR_X1 + 0.05]) {
+      m.prism("steel", ngon(6, 0.018, 0, e * x, s * (HW + 0.055)), 1.4, 3.38);
+      for (const y of [1.43, 3.31]) block(m, "steel", ...xs(x - 0.015, x + 0.015), y, y + 0.026, ...z(-0.01, 0.06));
+    }
+  });
+  m.scope("steps", () => {
+    for (const x of [6.40, 6.81]) block(m, "underframe", ...xs(x, x + 0.03), 0.38, 0.90, ...z(-0.13, -0.07));
+    for (const y of [0.42, 0.67]) {
+      block(m, "steel", ...xs(6.43, 6.81), y, y + 0.03, ...z(-0.24, -0.06));
+      block(m, "hoseYellow", ...xs(6.43, 6.81), y - 0.005, y + 0.035, ...z(-0.06, -0.045));
+    }
+  });
+}
+
+/** The footholds under each cab door, in the door's foot and in the skirt. */
+export const STEP_HOLES = [[1.37, 1.49], [1.03, 1.15]] as const;
 
 // --- the running gear ---------------------------------------------------------------
 
@@ -946,10 +1107,11 @@ function bogieGeometry(m: MeshBuilder, xb: number): void {
           const [z0, z1] = side(s, a, b);
           m.sweep(mat, "z", ring, z0, ring, z1);
         };
-        sweepZ("steel", tread, 0.665, 0.8);
-        sweepZ("wheel", disc, 0.7, 0.812);
+        sweepZ("wheel", tread, 0.665, 0.8);
+        sweepZ("bogie", disc, 0.7, 0.812);
         // the axle box outside the wheel, from its hub, with its arms and primary springs
         sweepZ("bogie", box, 0.79, 1.05);
+        sweepZ("steel", ngon(8, 0.13, 0, ax, AXLE_Y), 1.04, 1.10); // its bright round cover
         block(m, "bogie", ax - 0.2, ax + 0.2, AXLE_Y + 0.05, AXLE_Y + 0.2, ...side(s, 0.88, 1.03));
         block(m, "bogie", ax - 0.44, ax + 0.44, AXLE_Y - 0.1, AXLE_Y - 0.02, ...side(s, 0.9, 1.02));
         for (const sx of [-0.34, 0.34]) coil(m, "spring", ax + sx, s * 0.96, AXLE_Y - 0.02, 0.86, 0.075, 2, 6);
@@ -963,15 +1125,15 @@ function bogieGeometry(m: MeshBuilder, xb: number): void {
     for (const s of [-1, 1]) {
       block(m, "bogie", xb - 2.05, xb + 2.05, 0.84, 0.98, ...side(s, 0.9, 1.08)); // the side frame
       block(m, "bogie", xb - 0.5, xb + 0.5, 0.36, 0.85, ...side(s, 0.92, 1.06)); // its dropped centre
-      block(m, "bogie", xb - 0.5, xb + 0.5, 0.29, 0.37, ...side(s, 0.95, 1.36)); // the spring plank
+      block(m, "bogie", xb - 0.5, xb + 0.45, 0.22, 0.29, ...side(s, 0.95, 1.40)); // the spring plank
     }
     for (const x of [xb - 0.45, xb + 0.45]) block(m, "bogie", x - 0.08, x + 0.08, 0.68, 0.88, -0.92, 0.92); // transoms
     for (const x of [xb - 2.0, xb + 2.0]) block(m, "bogie", x - 0.05, x + 0.05, 0.72, 0.92, -1.0, 1.0); // headstocks
   });
   m.scope("secondary suspension", () => {
     for (const s of [-1, 1]) {
-      for (const sx of [-0.3, 0.3]) coil(m, "spring", xb + sx, s * 1.2, 0.37, 0.97, 0.13, 3);
-      block(m, "underframe", xb - 0.55, xb + 0.55, 0.96, Y_BOTTOM + 0.02, ...side(s, 1.0, 1.42)); // the body's bracket
+      for (const sx of [-0.2, 0.2]) coil(m, "spring", xb + sx, s * 1.22, 0.29, 0.66, 0.165, 3);
+      block(m, "bogie", xb - 0.33, xb + 0.33, 0.62, Y_FLOOR + 0.02, ...side(s, 1.0, 1.46)); // the body's bracket
     }
   });
   m.scope("sandboxes", () => {
@@ -985,21 +1147,16 @@ function bogieGeometry(m: MeshBuilder, xb: number): void {
   });
 }
 
+/** The equipment case slung between the bogies: its section (x, y), the lower corners cut (photo-162-114-regiojet-side.jpg). */
+export const CASE: Ring = [[-1.40, Y_FLOOR + 0.02], [1.36, Y_FLOOR + 0.02], [1.36, 0.56], [1.18, 0.38], [-1.22, 0.38], [-1.40, 0.56]];
+
 function underframe(m: MeshBuilder): void {
-  m.scope("air tanks", () => {
-    for (const z of [-0.5, 0.5]) {
-      const tank = ngon(10, 0.21, 0, z, 0.7);
-      m.sweep("steel", "x", tank, -1.5, tank, 1.5);
-      const strap = ngon(10, 0.222, 0, z, 0.7);
-      for (const x of [-1.0, 1.0]) m.sweep("underframe", "x", strap, x - 0.03, strap, x + 0.03);
-    }
-  });
-  m.scope("equipment boxes", () => {
-    for (const s of [-1, 1]) {
-      for (const [x0, x1] of [[-1.45, -0.15], [0.15, 1.45]] as const) {
-        block(m, "underframe", x0, x1, 0.52, Y_BOTTOM + 0.02, ...side(s, 0.85, 1.38));
-        block(m, "bogie", x0 + 0.05, x1 - 0.05, 0.58, 0.98, ...side(s, 1.37, 1.395)); // the lid
-      }
+  m.scope("equipment case", () => {
+    m.sweep("underframe", "z", CASE, -1.24, CASE, 1.24);
+    // its side sheets are stiffened by upright pressings
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {
+      const x = -1.18 + i * 0.29;
+      block(m, "bogie", x - 0.03, x + 0.03, 0.50, 0.98, ...side(s, 1.23, 1.262));
     }
   });
 }
@@ -1017,7 +1174,7 @@ function pantograph(m: MeshBuilder, xc: number, h: number, raised: boolean): voi
 }
 
 /** The knee of cd163's single-arm pantograph at `lift` (0 folded, 1 raised): circles about the hinge and the head. */
-function pantographKnee(xc: number, h: number, lift: number): { kx: number; ky: number; headY: number; hx: number } {
+export function pantographKnee(xc: number, h: number, lift: number): { kx: number; ky: number; headY: number; hx: number } {
   const y = PANTO_Y;
   const xh = xc + h * 0.55; // the hinge
   const hx = xc + h * 0.15; // keep the collector centred above its base
@@ -1054,10 +1211,8 @@ function pantographAt(m: MeshBuilder, xc: number, h: number, lift: number): void
     for (const s of [-1, 1]) block(m, "pantograph", xh - 0.04, xh + 0.04, y + 0.04, y + 0.14, ...side(s, 0.36, 0.44));
     const shaft = ngon(8, 0.035, 0, xh, y + 0.11);
     m.sweep("pantograph", "z", shaft, -0.42, shaft, 0.42);
-    // the lower arm: an A-frame from the hinge shaft to the knee
-    m.scope("lower arms", () => {
-      for (const s of [-1, 1]) m.rod("pantograph", [xh, y + 0.11, s * 0.3], [kx, ky, s * 0.04], 0.04);
-    });
+    // the lower arm: one stout tube from the hinge shaft to the knee (photo-163-048-three-quarter.jpg)
+    m.scope("lower arm", () => m.rod("pantograph", [xh, y + 0.11, 0], [kx, ky, 0], 0.052));
     // the push rod, from the drive to the lower arm by the knee
     pushRod(m, "pantograph", 0.016, [xc + h * 0.68, y + 0.08], (l) => {
       const k = pantographKnee(xc, h, l);
@@ -1092,7 +1247,7 @@ function roofEquipment(m: MeshBuilder): void {
   m.scope("high-voltage line", () => {
     // from pantograph to pantograph along one side of the roof, clear of the
     // folded arms, over the cooler box on post insulators
-    const y = Y_COOLER + 0.19;
+    const y = Y_COOLER + 0.21;
     const z = -0.62;
     for (const x of [-2.9, 2.9]) insulator(m, x, z, Y_ROOF - 0.01, y - 0.02, 2);
     for (const x of [-1.2, 1.2]) insulator(m, x, z, Y_COOLER - 0.01, y - 0.02, 2);
@@ -1129,8 +1284,8 @@ export const CD163_LOD_TRIANGLES = 100;
 
 /**
  * The CD 163 body in `livery` for distant views (the shared kit, lodKit.ts): the
- * raked ends without the 17 cm upright apron, the roof as one hip, sides and
- * ends painted in the livery's bands and cab paint, the grey side apron, the
+ * raked ends without the upright skirt, the roof as one hip from the gutter, sides
+ * and ends painted in the livery's bands and cab paint, the
  * windscreens, the cooler box, a block per bogie and one for the equipment
  * between them (no pantograph). Every
  * machine-room layout looks the same from afar.
@@ -1140,19 +1295,19 @@ export function cd163LodBody(livery: Cd163Livery, budget = CD163_LOD_TRIANGLES):
   const cab = livery.cabBands ?? livery.bands;
   const shell: LodShell = {
     y0: Y_BOTTOM,
-    tip: [[Y_BOTTOM, HALF - LOWER_RAKE], [Y_NOSE, HALF], [Y_EAVE, frontX(Y_EAVE)], [Y_ROOF, frontX(Y_EAVE) - RAMP_ROOF]],
-    hw: [[Y_BOTTOM, HW], [Y_EAVE, HW], [Y_ROOF, ROOF_HW]],
-    side: roofTop(withSolebar(livery.bands), Y_SIDE_EAVE),
-    end: roofTop(withSolebar(livery.cabZones?.end ?? cab), Y_EAVE),
-    ...(livery.cabBands ? { cab: { x: CAB_X, side: roofTop(withSolebar(livery.cabBands), Y_SIDE_EAVE) } } : {}),
+    tip: [[Y_BOTTOM, HALF - LOWER_RAKE], [Y_NOSE, HALF], [Y_EAVE, frontX(Y_EAVE)], [Y_ROOF, X_RAMP]],
+    hw: [[Y_BOTTOM, HW], [Y_GUTTER, HW], [Y_ROOF, ROOF_HW]],
+    side: roofTop(livery.bands, Y_GUTTER),
+    end: roofTop(livery.cabZones?.end ?? cab, Y_EAVE),
+    ...(livery.cabBands ? { cab: { x: CAB_X, side: roofTop(livery.cabBands, Y_GUTTER) } } : {}),
     roof: "roof",
-    endWindows: [{ u: [-1.3, 1.3], y: [2.7, 3.4], mat: LOD_GLASS }],
+    endWindows: [{ u: [-1.3, 1.3], y: [SCREEN_Y0, SCREEN_Y1], mat: LOD_GLASS }],
   };
   const parts: LodPart[] = [
-    { draw: (m) => m.scope("cooler box", () => lodRoofBox(m, "roof", -COOLER_X - 0.05, COOLER_X - 0.05, HW + 0.04, HW + 0.04 - 0.62, COOLER_FOOT, Y_COOLER)) },
+    { draw: (m) => m.scope("cooler box", () => lodRoofBox(m, "roof", COOLER_X0, COOLER_X1, COOLER_FOOT[0], COOLER_TOP[0], COOLER_FOOT[1], Y_COOLER)) },
     { draw: (m) => m.scope("running gear", () => {
       for (const xb of [-BOGIE_X, BOGIE_X]) lodBogie(m, xb, 2.1, Y_BOTTOM);
-      lodSideBox(m, "underframe", [[-1.45, 0.5], [1.45, 0.5], [1.45, Y_BOTTOM], [-1.45, Y_BOTTOM]], -1.38, 1.38);
+      lodSideBox(m, "underframe", [[-1.4, 0.38], [1.36, 0.38], [1.36, Y_BOTTOM], [-1.4, Y_BOTTOM]], -1.24, 1.24);
     }) },
   ];
   return fitLod({ palette: { ...CD163_PALETTE, ...livery.palette }, shells: [shell], parts }, budget);
