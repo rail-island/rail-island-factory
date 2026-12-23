@@ -33,7 +33,7 @@ const SPECS: Record<string, { lob: number; axles: number[]; r: number; height: [
   "proc-vehicle-cd-714": { lob: 14.24, axles: [-5.0, -2.6, 2.6, 5.0], r: 0.5, height: [4.5, 4.6] },
   "proc-vehicle-cd-742": { lob: 13.6, axles: [-4.55, -2.15, 2.15, 4.55], r: 0.5, height: [4.4, 4.5] },
   "proc-vehicle-db-212": { lob: 12.3, axles: [-4.1, -1.9, 1.9, 4.1], r: 0.475, height: [4.25, 4.35] },
-  "proc-vehicle-muv-69": { lob: 6.76, axles: [-2.127, 1.598], r: 0.28, height: [2.9, 3.15] },
+  "proc-vehicle-muv-69": { lob: 6.76, axles: [-2.33, 1.87], r: 0.36, height: [3.35, 3.45] },
 };
 
 describe("small and shunting diesels from vlakosimdb", () => {
@@ -77,7 +77,7 @@ describe("small and shunting diesels from vlakosimdb", () => {
     for (const d of COMPARED) {
       const rows = compare(d);
       // the 742, the 714 and the 212 are measured on photographs; only what they agree on is still compared
-      // (assets/cd-742/SOURCES.md, assets/cd-714/SOURCES.md, assets/db-212/SOURCES.md)
+      // (assets/cd-742/SOURCES.md, assets/cd-714/SOURCES.md, assets/db-212/SOURCES.md); the MUV 69 has 10 left
       const least: Record<string, number> = { "proc-vehicle-cd-742": 6, "proc-vehicle-cd-714": 8, "proc-vehicle-db-212": 8 };
       expect(rows.length, d.id).toBeGreaterThanOrEqual(least[d.id] ?? 10);
       for (const row of rows)

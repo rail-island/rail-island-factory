@@ -13,7 +13,7 @@ import { cd710 } from "./cd710.ts";
 import { cd714 } from "./cd714.ts";
 import { cd742 } from "./cd742.ts";
 import { db212 } from "./db212.ts";
-import { muv69, nativeY as muvY } from "./muv69.ts";
+import { muv69 } from "./muv69.ts";
 
 /**
  * x_front: the end BMP at the +X end, seen from ahead; x_rear: at the -X end;
@@ -93,13 +93,10 @@ export const COMPARED: readonly ComparedDesign[] = [
   },
   {
     id: "proc-vehicle-muv-69", title: "MUV 69", folder: "muv-69", build: () => muv69(), depth,
-    project: (v, p) => {
-      const q: Vec3 = [p[0], muvY(p[1]), p[2]];
-      return v.startsWith("x") ? end(v, q, 30, 5) : [(62 / 6) * (3.05 - p[0]), 10 * (5 - q[1])];
-    },
+    project: (v, p) => (v.startsWith("x") ? end(v, p, 30, 5) : [(62 / 6) * (3.22 - p[0]), 10 * (5 - p[1])]),
     canvas: { x_front: [30, 50], z_left: [62, 50] },
     files: { x_front: "native/x_inc.bmp", z_left: "native/z_dec.bmp" },
-    mapping: "the source's x flipped (its +z side, z_dec, is the model's -Z side): side column px = (62 / 6) (3.05 - x); native y = 0.8 + (y - 1.05) / 1.1875 above the 1.05 m deck and 0.8 y / 1.05 below it, row = 10 (5 - native y); end column = 15 - 10 z",
+    mapping: "the source's x flipped (its +z side, z_dec, is the model's -Z side): side column px = (62 / 6) (3.22 - x), row = 10 (5 - y); end column = 15 - 10 z",
   },
 ];
 
