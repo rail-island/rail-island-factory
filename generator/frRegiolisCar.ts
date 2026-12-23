@@ -369,7 +369,7 @@ function wheelset(m: MeshBuilder, x: number, ay: number): void {
     const axle = ngon(8, 0.08, 0, x, ay);
     m.sweep("steel", "z", axle, -0.95, axle, 0.95);
     for (const s of [-1, 1]) {
-      extrude(m, "tread", "z", ngon(20, WHEEL_R, 0, x, ay), side(s, 0.665, 0.8));
+      extrude(m, "tread", "z", ngon(20, WHEEL_R, Math.PI / 20, x, ay), side(s, 0.665, 0.8));
       extrude(m, "wheelPlate", "z", ngon(14, WHEEL_R * 0.8, 0, x, ay), side(s, 0.8, 0.818));
       extrude(m, "wheel", "z", ngon(8, 0.13, 0, x, ay), side(s, 0.818, 0.86));
     }
