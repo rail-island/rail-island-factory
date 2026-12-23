@@ -1,18 +1,18 @@
 {
   "source": "janproch/vlakosimdb db/train/loco/electric/obb_1040/model (x_both 30 x 60, z_both 170 x 60, 0.1 m a pixel; x scaled by 1.0504)",
   "annotations": [
-    {"id": "F01", "view": "x_front", "box": [2, 23, 14, 33], "nodes": ["front-cab/windscreen-right/frame"], "tolerancePixels": 1.5, "uncertainty": "Left windscreen seen from ahead, dark red frame."},
-    {"id": "F02", "view": "x_front", "box": [16, 23, 28, 33], "nodes": ["front-cab/windscreen-left/frame"], "tolerancePixels": 1.5, "uncertainty": "Right windscreen seen from ahead."},
-    {"id": "F03", "view": "x_front", "box": [23, 38, 26, 42], "nodes": ["front-cab/headlight-left"], "tolerancePixels": 1.01, "uncertainty": "Headlight."},
-    {"id": "F04", "view": "x_front", "box": [13, 38, 18, 42], "nodes": ["front-cab/emblem"], "tolerancePixels": 1.01, "uncertainty": "The OBB emblem."},
-    {"id": "F05", "view": "x_front", "box": [0, 33, 30, 34], "nodes": ["body/shell/front/band-1", "body/shell/side-right/band-1", "body/shell/side-left/band-1"], "tolerancePixels": 1.01, "uncertainty": "The yellow line; the corners of the V carry the side bands."},
-    {"id": "S01", "view": "z_right", "box": [41, 27, 48, 32], "nodes": ["sides/right-side/window-1/frame"], "tolerancePixels": 1.01, "uncertainty": "Window."},
-    {"id": "S02", "view": "z_right", "box": [83, 27, 90, 32], "nodes": ["sides/right-side/window-2/frame"], "tolerancePixels": 1.01, "uncertainty": "Window."},
-    {"id": "S03", "view": "z_right", "box": [32, 26, 39, 33], "nodes": ["sides/right-side/louvre-1"], "tolerancePixels": 1.01, "uncertainty": "Louvre panel."},
-    {"id": "S04", "view": "z_right", "box": [92, 26, 99, 33], "nodes": ["sides/right-side/louvre-6"], "tolerancePixels": 1.01, "uncertainty": "Louvre panel."},
-    {"id": "S05", "view": "z_right", "box": [101, 24, 108, 44], "nodes": ["sides/right-side/door-front/seams"], "tolerancePixels": 2.0, "uncertainty": "Cab door between the handrails; top and bottom estimated."},
-    {"id": "S06", "view": "z_right", "box": [11, 33, 121, 34], "nodes": ["body/shell/side-right/band-1"], "tolerancePixels": 2.5, "uncertainty": "The yellow line, round the corners of the V."},
-    {"id": "S07", "view": "z_right", "box": [8, 44, 123, 50], "nodes": ["body/frame"], "tolerancePixels": 1.5, "uncertainty": "The grey frame."},
-    {"id": "S08", "view": "z_right", "box": [95, 38, 100, 42], "nodes": ["sides/right-side/emblem"], "tolerancePixels": 1.01, "uncertainty": "The OBB emblem."}
+    {"id": "F01", "view": "x_front", "box": [2, 23, 14, 33], "nodes": ["body/front-cab/skin/windscreen-left-frame"], "tolerancePixels": 3.3, "uncertainty": "Left windscreen seen from ahead. The drawing fills each half of the end with glass; on photo-1040-selzthal-2.jpg the frame is 0.91 m wide, stops 0.45 m short of the side and leaves a body-coloured post."},
+    {"id": "F02", "view": "x_front", "box": [16, 23, 28, 33], "nodes": ["body/front-cab/skin/windscreen-right-frame"], "tolerancePixels": 3.0, "uncertainty": "Right windscreen seen from ahead; as F01 (photo-1040-selzthal-2.jpg)."},
+    {"id": "F03", "view": "x_front", "box": [23, 38, 26, 42], "nodes": ["body/front-cab/fittings/lamps/right"], "tolerancePixels": 2.8, "uncertainty": "Headlight, drawn as a small disc near the corner; on photo-1040-selzthal-2.jpg a drum 0.48 m across, 0.77 m from the middle."},
+    {"id": "F04", "view": "x_front", "box": [13, 38, 18, 42], "nodes": ["body/front-cab/fittings/emblem"], "tolerancePixels": 2.3, "uncertainty": "The OBB emblem; larger, higher and nearly in the middle on photo-1040-selzthal-2.jpg."},
+    {"id": "F05", "view": "x_front", "box": [0, 33, 30, 34], "nodes": ["body/front-cab/skin/cream-face"], "tolerancePixels": 1.8, "uncertainty": "The stripe, cream on every photograph; the cab is narrower (2.84 m) than the drawn end (photo-1040-selzthal-2.jpg)."},
+    {"id": "S01", "view": "z_right", "box": [41, 27, 48, 32], "nodes": ["body/sides/right-side/rear-window/frame"], "tolerancePixels": 2.1, "uncertainty": "Window; the glass is 0.2 m taller on photo-1040-selzthal-1.jpg."},
+    {"id": "S02", "view": "z_right", "box": [83, 27, 90, 32], "nodes": ["body/sides/right-side/front-window/frame"], "tolerancePixels": 2.1, "uncertainty": "Window; as S01 (photo-1040-selzthal-1.jpg)."},
+    {"id": "S03", "view": "z_right", "box": [32, 26, 39, 33], "nodes": ["body/sides/right-side/rear-louvre-3"], "tolerancePixels": 1.01, "uncertainty": "Louvre panel."},
+    {"id": "S04", "view": "z_right", "box": [92, 26, 99, 33], "nodes": ["body/sides/right-side/front-louvre-3"], "tolerancePixels": 1.01, "uncertainty": "Louvre panel."},
+    {"id": "S05", "view": "z_right", "box": [101, 24, 108, 44], "nodes": ["body/sides/right-side/cab-front/door/seams"], "tolerancePixels": 2.0, "uncertainty": "Cab door between the handrails; top and bottom estimated."},
+    {"id": "S06", "view": "z_right", "box": [11, 33, 121, 34], "nodes": ["body/front-cab/skin/cream-face", "body/rear-cab/skin/cream-face", "body/machine-room/right/band-1-2"], "tolerancePixels": 2.5, "uncertainty": "The stripe, round the corners of the cabs."},
+    {"id": "S07", "view": "z_right", "box": [8, 44, 123, 50], "nodes": ["body/frame/beam", "body/frame/flange", "body/front-end/deck", "body/rear-end/deck"], "tolerancePixels": 1.5, "uncertainty": "The grey frame: the sill between the headstocks and their decks."},
+    {"id": "S08", "view": "z_right", "box": [95, 38, 100, 42], "nodes": ["body/sides/right-side/emblem"], "tolerancePixels": 3.4, "uncertainty": "The OBB emblem; 0.34 m nearer the middle, larger and higher on photo-1040-selzthal-1.jpg."}
   ]
 }
