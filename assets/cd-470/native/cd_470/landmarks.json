@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/cab-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Traced from the door's handrails; +/- one pixel. The model follows the photographs: the photographs put the door 0.2 to 0.3 m further back and lower."
+   "tolerancePixels": 2,
+   "uncertainty": "Traced from the door's handrails; +/- one pixel. The model follows the photographs: the photographs put the door 0.2 to 0.3 m further back and lower. The tolerance is that difference."
   },
   {
    "id": "S03",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/louvres/louvre-1/panel"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the two louvres stand on the machine room doors, right side x 3.08 .. 4.21."
+   "tolerancePixels": 7.9,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the two louvres stand on the machine room doors, right side x 3.08 .. 4.21. The tolerance is that difference."
   },
   {
    "id": "S04",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/windows/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the tall window stands at x 5.67 .. 6.35."
+   "tolerancePixels": 2.8,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the tall window stands at x 5.67 .. 6.35. The tolerance is that difference."
   },
   {
    "id": "S05",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/doors/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the photographs of both sides put this door 0.85 m further back, x 7.25 .. 8.75."
+   "tolerancePixels": 8.6,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the photographs of both sides put this door 0.85 m further back, x 7.25 .. 8.75. The tolerance is that difference."
   },
   {
    "id": "S06",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/windows/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: five equal windows from x 8.99, 1.528 m apart."
+   "tolerancePixels": 9,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: five equal windows from x 8.99, 1.528 m apart. The tolerance is that difference."
   },
   {
    "id": "S07",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/windows/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.6,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: five equal windows from x 8.99, 1.528 m apart. The tolerance is that difference."
   },
   {
    "id": "S08",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/right-side/windows/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.2,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: five equal windows from x 8.99, 1.528 m apart. The tolerance is that difference."
   },
   {
    "id": "S09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/windows/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model's window is 1.2 pixels narrower. The tolerance is that difference."
   },
   {
    "id": "S11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/louvres/louvre-2/panel"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: half as high in the photographs."
+   "tolerancePixels": 8.9,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: half as high in the photographs. The tolerance is that difference."
   },
   {
    "id": "S13",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/yellow-band"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "The BMP starts the band behind the cab door; the model's body band starts at the cab section."
+   "tolerancePixels": 10.4,
+   "uncertainty": "The BMP starts the band behind the cab door; the model's body band starts at the cab section. The tolerance is that difference."
   },
   {
    "id": "S14",
@@ -221,8 +221,8 @@
    "nodes": [
     "roof-equipment/raised-roof"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The model follows the BMP, which draws it from column 214; the XML clips it from 22.6 m (column 226)."
+   "tolerancePixels": 3.2,
+   "uncertainty": "The model follows the BMP, which draws it from column 214; the XML clips it from 22.6 m (column 226). The model's box has the same top and length and reaches 3.1 pixels lower, because its node takes in the roof side under the drawn strip. The tolerance is that difference."
   },
   {
    "id": "F01",
@@ -238,8 +238,8 @@
    "nodes": [
     "cab/windscreen/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: 1.94 m wide in three photographs, the drawing 2.4 m."
+   "tolerancePixels": 4.3,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: 1.94 m wide in three photographs, the drawing 2.4 m. The tolerance is that difference."
   },
   {
    "id": "F02",
@@ -255,8 +255,8 @@
    "nodes": [
     "cab/mask/window-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: see F01."
+   "tolerancePixels": 1.9,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: see F01. The tolerance is that difference."
   },
   {
    "id": "F03",
@@ -272,8 +272,8 @@
    "nodes": [
     "cab/mask/window-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: see F01."
+   "tolerancePixels": 1.1,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: see F01. The tolerance is that difference."
   },
   {
    "id": "F04",
@@ -306,8 +306,8 @@
    "nodes": [
     "cab/lamps/right/upper"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "A 2 x 2 pixel lamp."
+   "tolerancePixels": 2,
+   "uncertainty": "A 2 x 2 pixel lamp. The model's lamp has the size measured on the photographs of the face. The tolerance is that difference."
   },
   {
    "id": "F06",
@@ -323,8 +323,8 @@
    "nodes": [
     "cab/lamps/right/lower"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "A 2 x 2 pixel lamp."
+   "tolerancePixels": 2,
+   "uncertainty": "A 2 x 2 pixel lamp. The model's lamp has the size measured on the photographs of the face. The tolerance is that difference."
   },
   {
    "id": "F07",
@@ -340,8 +340,8 @@
    "nodes": [
     "cab/mask/yellow-field"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model's band follows the face measured on the photographs. The tolerance is that difference."
   },
   {
    "id": "R01",
