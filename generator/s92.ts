@@ -242,7 +242,7 @@ const palette = (s: RotorSpec): Record<string, MaterialSpec> => {
   // the colours of the photographed helicopters
   const own: Record<string, MaterialSpec> = s.schemeKey === "rescue"
     ? { s92Red: { color: "#c41f2d", roughness: 0.4 }, s92Blue: { color: "#22489c", roughness: 0.4 }, tipPaint: { color: "#eaa91f", roughness: 0.45 } }
-    : { s92Red: { color: "#c22031", roughness: 0.4 }, s92Yellow: { color: "#edc51c", roughness: 0.4 }, shell: { color: "#f6c31c", roughness: 0.45 }, tipPaint: { color: "#d98a22", roughness: 0.45 } };
+    : { s92Red: { color: "#c22031", roughness: 0.4 }, s92Yellow: { color: "#edc51c", roughness: 0.4 }, tipPaint: { color: "#d98a22", roughness: 0.45 } };
   return {
     ...p, ...own, glass: { ...p.glass!, color: "#2b3640" }, s92Black: { color: "#25272c", roughness: 0.4 }, s92Grey: { color: "#a4aab0", roughness: 0.5 },
     seam: { color: "#868c92", roughness: 0.6 }, rim: { color: "#1d1f22", roughness: 0.5 }, walkway: { color: "#33363a", roughness: 0.8 },
@@ -440,15 +440,8 @@ export function s92(s: RotorSpec): MeshBuilder {
       m.scope("letters", () => {
         for (const l of lv.letters) lettering(m, l);
         if (!lv.rescue) {
-          // the registration's last letters over the windscreens, the shell on the sponsons
+          // the registration's last letters over the windscreens (no operator's emblem: plain titles only)
           for (const q of letterStrokes("AS", 0.16, 0.13, 0.12, 0.028)) m.facets("s92Black", fanTris(q.map(([u, v]): Vec3 => { const d = 1.81 + v * 0.95; return [X(d), curve(CABIN.top, d) + 0.015, 0.19 - u]; })), [0.5, 1, 0]);
-          for (const side of [-1, 1]) {
-            const z = side * (1.95 + 0.01);
-            const fans = (r: number, off: number): Vec3[] => fanTris([[0.32, -0.5], [0.42, -0.3], [0.52, 0], [0.42, 0.36], [0.2, 0.55], [-0.2, 0.55], [-0.42, 0.36], [-0.52, 0], [-0.42, -0.3], [-0.32, -0.5]].map(([a, b]): Vec3 => [X(7.33) + a! * r, 1.22 + b! * r, z + side * off]));
-            m.facets("s92Red", fans(0.4, 0), [0, 0, side]);
-            m.facets("shell", fans(0.345, 0.006), [0, 0, side]);
-            for (const t of [-0.5, 0, 0.5]) m.facets("s92Red", fanTris([[t * 0.12 - 0.006, -0.12], [t * 0.12 + 0.006, -0.12], [t * 0.42 + 0.006, 0.16 - Math.abs(t) * 0.08], [t * 0.42 - 0.006, 0.16 - Math.abs(t) * 0.08]].map(([a, b]): Vec3 => [X(7.33) + a!, 1.22 + b!, z + side * 0.012])), [0, 0, side]);
-          }
         }
       });
       m.scope("sponsons", () => drawSponsons(m, lv));
