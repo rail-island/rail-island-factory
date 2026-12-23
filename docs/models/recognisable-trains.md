@@ -95,6 +95,20 @@ at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its d
 - **Differs or guessed**: bogie dimensions are estimates; 2501's sides are inferred from its face; the original's roof drums
   are not visible on its photograph; pipework, brake gear and roof wiring are simplified; no small lettering.
 
+## cp-2240
+
+`generator/cp2240.ts`, face `generator/cp2240Face.ts`; construction in [cp-2240.md](cp-2240.md); photographs in
+`assets/cp-2240/`, units 2278 (yellow) and 2257 (red and blue).
+
+- **Front**: broad corner columns round an upright front; a wide windscreen of three panes sunk in a bevelled frame; a dark
+  cap with the destination display rolling over the brow; a smile-shaped line over the lamp panel, three round lamps a
+  side stepping down to the middle; a deep stainless bumper with the automatic coupler in its gap.
+- **Side**: long window strips broken only by single-leaf doors in bright posts, ribbed stainless steel below, the corner
+  column's tongue running back over the cab's shoulder.
+- **Roof**: a wedge-fronted air conditioner on every car, a small one over the cab, the pantograph on the middle car.
+- **Measured on**: a head-on view at 364 px/m; both sides by one projective fit of two photographs.
+- **Differs**: bogies from the CP 2300, simplified underfloor, both sides alike.
+
 ## cp-3400
 
 `generator/cp3400.ts`, construction in [cp-3400.md](cp-3400.md); photographs in `assets/cp-3400/`, unit 3412.

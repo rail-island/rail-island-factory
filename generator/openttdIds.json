@@ -170,6 +170,7 @@
     "proc-vehicle-comac-c919": 569,
     "proc-vehicle-concorde": 544,
     "proc-vehicle-convair-880": 535,
+    "proc-vehicle-cp-2240": 912,
     "proc-vehicle-cp-2300": 899,
     "proc-vehicle-cp-2500": 908,
     "proc-vehicle-cp-3400": 911,
@@ -1766,6 +1767,26 @@
       "proc-vehicle-ciwl-car?unit=sleeping": {
         "id": 6484,
         "size": 6
+      },
+      "proc-vehicle-cp-2240?": {
+        "id": 385,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-2240?formation=3 cars": {
+        "id": 397,
+        "size": 9,
+        "page": 2
+      },
+      "proc-vehicle-cp-2240?livery=original": {
+        "id": 393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-cp-2240?unit=middleCar": {
+        "id": 389,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-cp-2300?": {
         "id": 12234,
