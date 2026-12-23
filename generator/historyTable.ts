@@ -219,6 +219,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cruise-ferry": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as M/S Amorella, with one raked front, a full-width bridge, grouped windows and a raked funnel." },
   ],
+  "proc-vehicle-csd-386": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the one-off streamliner 386.001 from its side drawing and period photographs, with its arrow stripes, open motion and tender." },
+  ],
   "proc-vehicle-csd-433-0": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 433.049 and 433.001." },
   ],

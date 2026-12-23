@@ -202,4 +202,25 @@ Yugoslav 32 engines, the red plates assumed after CSD practice (`assets/steam-63
 
 ## csd-386
 
-Not redrawn yet.
+The one-off 386.001 "Fricek" (Skoda 1927), cased in 1938, with its tender 923.003, as it ran from 1939 with the casing
+over the motion cut away (`generator/csd386.ts`, `generator/csd386Tender.ts`, `test/face-csd-386.test.ts`). No free
+photograph exists: measured on a side drawing and three photographs that are named, not stored
+(`assets/steam-386/SOURCES.md`).
+
+- **Nose**: a skirt round in plan from 0.27 m behind the buffer heads, a ledge at 2.36 m, on it a leaning cone with a
+  door joint and a dome to 4.38 m. One headlight at 3.66 m, two glazed lamps in broad white rings at 1.5 m, buffers in
+  cased sleeves.
+- **Chimney**: sunk between two plates that lean in to the crown (4.66 m), black inside, open from 1.8 to 4.7 m.
+- **Stripes**: five orange ones a side - a broad one at 3.27 - 3.46 m ending at the cab, three thin ones over casing and
+  cab, one on the skirt run on along the tender - that bend down on the nose into an arrow on the centreline; red
+  between them on the nose, ending in steps behind it.
+- **Sides**: cut-out with round corners from 3.98 to 11.27 m up to 2.10 m over 1.85 m drivers 1.98 m apart, the second
+  driven; an open louvre ahead of it; a black grille behind the nose, drop-shaped covers, a slot near the cab, long
+  handrails. On the right only the compressor's sloping lid and the reversing rod with its box.
+- **Cab**: front walls slanting out from the casing with a big oval window each, two side windows, a black vent box on
+  the roof, the plate over the skirt's stripe.
+- **Tender**: the same skirt with four openings, a cowl to the cab's height, two sliding covers and a fixed roof stepping
+  down to a drawn-in rear.
+- **Assumed**: the tender's rear fittings (no photograph), shades of the colours (text and vlakosimdb only), red wheels
+  (sisters of class 387.0). **Simplified**: 3.05 m wide and 4.66 m high for the game's gauge (really about 3.3 and
+  4.75 m); rivets are left out; the inside cylinder is not drawn.

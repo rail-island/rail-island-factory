@@ -24,13 +24,13 @@ locomotive, as coupled behind it.
 | `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
 | `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.67 m | 5 axles on two bogies, 9.0 m | 15,950 / 7,400 |
 | `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | (1'C)C Mallet, 15.2 m | 4 axles on two bogies, 7.37 m | 15,950 / 6,350 |
-| `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.0 m | streamlined, 4 axles, 8.6 m | 9,500 / 3,300 |
+| `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.22 m | streamlined, 4 axles, 8.59 m | 12,100 / 4,100 |
 | `veh-csd-m112` | `csd_m112` | - | two-axle steam railcar, 8.4 m | - | 4,400 |
 
 Running numbers (`number` in each spec, on both cab sides and the smokebox
 door): `433.049`, `456.025`, `475.179`, `477.043`, `498.106`,
 `556.0506`, `636.001` (a real number, but no photograph of it was found), `386.001`
-(illustrative: the vlakosimdb title names no unit) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
+(the only one of its class) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
 number with a dot and no check digit; the stroke font gained `.` and `M`.
 
 ## Source and coordinates
@@ -106,8 +106,10 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
   too short with 1.45 m drivers, a tender 1.7 m too short, box-shaped deflectors); its
   landmark tolerances are widened with the reason beside each
   ([recognisable-steam.md](recognisable-steam.md#csd-475-1)).
-- **386**: the casing top above the 4.7 m envelope (4.8 m in vlakosimdb) is
-  lowered to 4.62 m.
+- **386**: redrawn from a side drawing and photographs of 386.001, which overrule vlakosimdb
+  (shutters closed, no plates beside the chimney); the casing is lowered to 4.66 m for the 4.7 m
+  envelope; its landmark tolerances are widened with the reason beside each
+  ([recognisable-steam.md](recognisable-steam.md#csd-386)).
 - **433.0**: redrawn from photographs of 433.049 and 433.001, which overrule vlakosimdb (its
   cab and trailing axle stand 0.35 - 0.5 m too far forward); tolerances widened with the reason
   ([recognisable-steam.md](recognisable-steam.md#csd-433-0)).
@@ -133,9 +135,7 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
 - **Articulation**: the 636's leading axle and both its engines are turning units
   ("On curves"), each turning about its own axles' mean rather than the real
   Mallet's hinge, where the rear engine is fixed to the boiler. Three-cylinder
-  classes (477.0, 498.1) show only their outside cylinders.
-- **386**: the skirts reach 0.2 m above the rail as in the XML, so most of the
-  motion is hidden; it is drawn and animated without valve gear.
+  classes (386, 477.0, 498.1) show only their outside cylinders.
 - Smoke deflector plates that lean inward in the XML are drawn upright; a
   concave plate is drawn as two convex slabs.
 
@@ -162,7 +162,7 @@ chimney feet buried in the boiler, and the deviations above.
 | 498.1 / T | 7 / 3 | 2.647 / 3.894 |
 | 556.0 / T | 7 / 3 | 1.518 / 3.819 |
 | 636 / tender | 6 / 3 | 1.284 / 3.725 |
-| 386 / tender | 4 / 2 | 0.984 / 0.000 |
+| 386 / tender | 4 / 2 | 3.200 / 3.856 |
 | M112 | 6 | 0.840 |
 
 These are the first authored geometry's measurements; no landmark was moved to

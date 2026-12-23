@@ -15,6 +15,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { buildLoco, type LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
+import { csd386Far, csd386Spec } from "./csd386.ts";
 import { csd433LodSpec, csd433Spec } from "./csd433.ts";
 import { csd475LodSpec, csd475Spec } from "./csd475.ts";
 import { csd456LodSpec, csd456Spec } from "./csd456.ts";
@@ -114,122 +115,6 @@ export function csd477(): MeshBuilder {
 // Redrawn from the class's drawing and photographs in its own modules (csd636.ts,
 // csd636Tender.ts).
 
-// --- CSD 386, streamlined ---------------------------------------------------------------
-//
-// A streamlined 2'C1' express locomotive and its streamlined tender (vlakosimdb
-// csd_386, tender/csd_386tend): the body is three volumes of the XML -- the
-// skirts to 0.2 m above the rail, the boiler casing with its round nose, the cab
-// -- in green with the orange stripes of the BMP. The casing tops 4.8 m in
-// vlakosimdb and is lowered to the 4.7 m envelope. Wheels at the XML's skirt
-// openings 2.25, 4.55, 6.2, 8.2, 10.2 and 13.15; the skirts hide most of the
-// motion. The number is illustrative.
-
-const STRIPES_386: Array<[number, number]> = [[2.4, 2.52], [2.85, 2.9], [3.05, 3.1], [3.3, 3.35]];
-
-function bands(y0: number, y1: number, stripes: Array<[number, number]>): Array<[number, number, string]> {
-  const out: Array<[number, number, string]> = [];
-  let y = y0;
-  for (const [a, b] of stripes) {
-    if (b <= y0 || a >= y1) continue;
-    out.push([y, a, "paint"], [a, b, "lining"]);
-    y = b;
-  }
-  out.push([y, y1, "paint"]);
-  return out;
-}
-
-const PALETTE_386 = {
-  paint: { color: "#3e6b3a", roughness: 0.5 },
-  lining: { color: "#e0a030", roughness: 0.5 },
-  wheel: { color: "#2a2a2c", roughness: 0.6 },
-  frame: { color: "#2a2a2c", roughness: 0.65 },
-};
-
-function csd386Spec(): LocoSpec {
-  const skirt: Pt[] = [[-1.2, 0], [1.2, 0], [1.4, 0.3], [1.5, 0.6], [1.5, 5], [-1.5, 5], [-1.5, 0.6], [-1.4, 0.3]];
-  const casing: Pt[] = [[-1.1, 1.1], [1.1, 1.1], [1.1, 3.5], [1.0, 4.0], [0.6, 4.45], [0, 4.62], [-0.6, 4.45], [-1.0, 4.0], [-1.1, 3.5]];
-  const cab: Pt[] = [[1.5, 1.4], [1.5, 3.9], [1.3, 4.35], [0.7, 4.62]];
-  return {
-    title: "CSD 386",
-    palette: PALETTE_386,
-    heads: [0.1, 15.1],
-    beams: { y0: 0.75, y1: 1.3, length: [0.5, 0.3] },
-    volumes: [
-      {
-        name: "skirts", sec: skirt,
-        plan: [[0.3, 0.05], [0.5, 0.7], [1.0, 1.2], [1.5, 1.4], [2.0, 1.5], [14.0, 1.5]],
-        top: [[0.3, 1.1], [0.6, 1.6], [1.1, 2.0], [1.9, 2.3], [14.0, 2.3]],
-        bottom: [[0.3, 0.6], [0.7, 0.3], [1.2, 0.2], [14.0, 0.2]],
-        bands: bands(0.2, 2.3, STRIPES_386),
-      },
-      {
-        name: "boiler casing", sec: casing,
-        plan: [[0.3, 0.05], [0.5, 0.7], [1.1, 1.0], [2.0, 1.1], [11.4, 1.1]],
-        top: [[0.3, 1.1], [1.3, 4.1], [1.8, 4.45], [2.3, 4.62], [11.4, 4.62]],
-        bands: bands(1.1, 4.62, STRIPES_386),
-      },
-    ],
-    cab: {
-      x0: 11.4, x1: 14.0, half: cab, roofY: 4.3,
-      windows: [{ x0: 11.6, x1: 12.15, y0: 3.55, y1: 4.0 }, { x0: 12.4, x1: 12.95, y0: 3.55, y1: 4.0 }],
-      front: [{ z0: 0.75, z1: 1.2, y0: 3.7, y1: 4.1 }, { z0: -1.2, z1: -0.75, y0: 3.7, y1: 4.1 }],
-    },
-    prisms: [
-      { name: "cab overhang", x0: 14.0, x1: 14.8, half: [[1.5, 3.7], [1.5, 3.9], [1.3, 4.35], [0.7, 4.62]] },
-      { name: "cab rear wall", x0: 13.95, x1: 14.7, half: [[1.3, 0.45], [1.3, 3.75]] },
-    ],
-    chimney: { x: 3.1, top: 4.68, r: 0.25, base: 4.5 },
-    gear: {
-      wheels: [
-        { x: 2.25, d: 1.0, spokes: 10 },
-        { x: 4.55, d: 1.0, spokes: 10 },
-        { x: 6.2, d: 1.85, spokes: 18 },
-        { x: 8.2, d: 1.85, spokes: 18 },
-        { x: 10.2, d: 1.85, spokes: 18 },
-        { x: 13.15, d: 1.1, spokes: 12 },
-      ],
-      engines: [{ coupled: [2, 3, 4], main: 3, cylinder: { x0: 3.0, x1: 4.1, y: 1.15, r: 0.32 }, crank: 0.35, phase: -0.6 }],
-      cylinderZ: 1.14,
-      reference: 2,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[1.1, 3.62, 0]], rear: [[14.75, 1.3, 0.7], [14.75, 1.3, -0.7]] },
-    number: { text: "386.001", side: [12.8, 2.6, 1.5] },
-    extras: (t) => t.m.scope("cab stripes", () => {
-      for (const s of [-1, 1]) for (const [a, b] of STRIPES_386) t.sidePanel(cab.length ? [...cab, ...[...cab].reverse().map(([z, y]): Pt => [-z, y])] : [], "lining", s, 11.42, 13.98, a, b, 0.006, 0.01);
-    }),
-  };
-}
-
-function csd386TenderSpec(): LocoSpec {
-  const skirt: Pt[] = [[-1.2, 0], [1.2, 0], [1.4, 0.3], [1.5, 0.6], [1.5, 5], [-1.5, 5], [-1.5, 0.6], [-1.4, 0.3]];
-  const top: Pt[] = [[-1.5, 3.5], [1.5, 3.5], [1.5, 3.7], [1.3, 4.2], [0.7, 4.6], [-0.7, 4.6], [-1.3, 4.2], [-1.5, 3.7]];
-  const stripes: Array<[number, number]> = [[2.35, 2.47], [2.6, 2.65], [2.8, 2.85], [3.05, 3.1]];
-  return {
-    title: "CSD 386 tender",
-    palette: PALETTE_386,
-    heads: [-0.3, 8.3],
-    beams: { y0: 0.75, y1: 1.3, length: [0.3, 0.9] },
-    volumes: [
-      { name: "body", sec: skirt, plan: [[0.0, 1.5], [7.1, 1.5]], top: [[0.0, 3.5], [7.1, 3.5]], bottom: [[0.0, 0.2], [7.1, 0.2]], bands: bands(0.2, 3.5, stripes) },
-      {
-        name: "tank top", sec: top, plan: [[0.1, 1.5], [7.0, 1.5]],
-        top: [[0.1, 4.6], [2.6, 4.6], [2.62, 4.5], [4.6, 4.5], [4.62, 4.4], [7.0, 4.2]], bands: [[3.5, 4.6, "paint"]],
-      },
-    ],
-    gear: {
-      wheels: [0.75, 2.55, 4.55, 6.55].map((x) => ({ x, d: 1.0, spokes: 0 })),
-      engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel",
-    },
-    lamps: { front: [], rear: [[7.75, 1.3, 0.6], [7.75, 1.3, -0.6]] },
-    extras: (t) => t.m.scope("rear fairing", () => {
-      const q: Pt[] = [[7.0, 0.5], [7.7, 0.5], [7.8, 0.8], [7.8, 3.3], [7.0, 4.0]];
-      const ring = q.map(([x, y]): [number, number] => [t.X(x), y]);
-      t.m.sweep("paint", "z", ring, -0.5, ring, 0.5);
-    }),
-  };
-}
-
 // --- CSD M 112.0 -------------------------------------------------------------------------
 //
 // A two-axle steam railcar (vlakosimdb csd_m112): a small boiler 0.4..3.9 about
@@ -310,7 +195,7 @@ export function csd636(params?: ParamValues): MeshBuilder {
   return withTender(csd636Engine, csd636TenderSpec, params);
 }
 export function csd386(params?: ParamValues): MeshBuilder {
-  return withTender(csd386Spec, csd386TenderSpec, params);
+  return withTender(() => csd386Spec("locomotive"), () => csd386Spec("tender"), params);
 }
 
 export function csdM112(): MeshBuilder {
@@ -340,7 +225,7 @@ export function csd636Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(resolveParams([UNIT_PARAM], params).unit === "tender" ? csd636TenderLod() : csd636EngineLod());
 }
 export function csd386Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-386", params));
+  return csd386Far(resolveParams([UNIT_PARAM], params).unit!);
 }
 export function csdM112Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-m112", params));
@@ -458,7 +343,7 @@ export function steamSpec(id: string, params?: ParamValues): LocoSpec {
     case "proc-vehicle-csd-498-1": return csd498Spec(resolveParams([UNIT_PARAM], params).unit!);
     case "proc-vehicle-csd-556-0": return csd556Spec(resolveParams([UNIT_PARAM], params).unit!);
     case "proc-vehicle-csd-636": return unit([csd636Engine, csd636TenderSpec]);
-    case "proc-vehicle-csd-386": return unit([csd386Spec, csd386TenderSpec]);
+    case "proc-vehicle-csd-386": return csd386Spec(resolveParams([UNIT_PARAM], params).unit!);
     case "proc-vehicle-csd-m112": return csdM112Spec();
     default: throw new Error(`no steam design ${id}`);
   }
