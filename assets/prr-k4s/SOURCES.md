@@ -1,7 +1,7 @@
 # PRR K4s source references
 
 **Covers** - provenance of the PRR K4s model (`proc-vehicle-prr-k4s`): photographs, the general arrangement drawing, published dimensions, measurements and running numbers.
-**Code** - `generator/usSteam.ts`
+**Code** - `generator/usK4s.ts`
 **See also** - [the reference](../../docs/models/us-steam.md)
 
 ## Photographs and drawings
@@ -18,6 +18,9 @@ Downloaded from Wikimedia Commons at 1920 px and scaled to 1600 px on the long s
 | `photo-pennsylvania-rr-3750-k4s-4-6-2-pacific-prr-juniata-1920.jpg` | Pennsylvania RR -3750 K4s, 4-6-2 "Pacific", PRR (Juniata), 1920.jpg | https://commons.wikimedia.org/wiki/File:Pennsylvania_RR_-3750_K4s,_4-6-2_%22Pacific%22,_PRR_(Juniata),_1920.jpg | Gary Lee Todd, Ph.D. | CC0 | 3750 from the left: cab, firebox, domes, tender's coal space |
 | `photo-pennsylvania-railroad-locomotive-1361-displayed-at-horseshoe.jpg` | Pennsylvania Railroad locomotive 1361 displayed at Horseshoe Curve, circa 1980-1985.jpg | https://commons.wikimedia.org/wiki/File:Pennsylvania_Railroad_locomotive_1361_displayed_at_Horseshoe_Curve,_circa_1980-1985.jpg | Ron Shawley | CC BY 3.0 | 1361 with its 130-P-75 tender: proportions of tender and engine, paint |
 | `photo-altoona-railroaders-memorial-museum-panoramio-28.jpg` | Altoona Railroaders Memorial Museum - panoramio (28).jpg | https://commons.wikimedia.org/wiki/File:Altoona_Railroaders_Memorial_Museum_-_panoramio_(28).jpg | Ron Shawley | CC BY 3.0 | 1361's boiler stripped at Altoona: the Belpaire firebox's flat top, flat sides and square shoulders against the round barrel |
+| `photo-k4-1361-16sept1985.jpg` | K4 1361 16Sept1985.png | https://commons.wikimedia.org/wiki/File:K4_1361_16Sept1985.png | Blue Riband | CC BY 4.0 | 1361 leaving Horseshoe Curve in 1985, right rear three-quarter: the tender's four-wheel cast trucks, its raised coal sides with sloped coping, the wide-spaced PENNSYLVANIA, the red window frames, the pipes and reservoir along the running board |
+| `photo-prr-3750-2.jpg` | PRR 3750 2.JPG | https://commons.wikimedia.org/wiki/File:PRR_3750_2.JPG | Ad Meskens | CC BY-SA 3.0 | 3750 nearly head-on: the front end's layout and proportions (door, dogs, grab irons, turbo-generator shelf, marker lamps, platform, braces, cylinder and valve covers, the cast pilot with its recesses) |
+| `photo-prr-3750.jpg` | PRR 3750.JPG | https://commons.wikimedia.org/wiki/File:PRR_3750.JPG | Ad Meskens | CC BY-SA 3.0 | 3750 from the right side: the lengths along the boiler, bell, steam dome, safety valves, tool box, power reverse, reservoir |
 
 ## Measurements
 
@@ -41,9 +44,21 @@ drawing's "length over all" starts; heights over the rail.
   from 1.2 m ahead of the cab side (a hood over the firebox's back) to 1.0 m behind it, crown 4.3 m.
   Its front overhang reads 0.45 m longer than the drawing's (perspective at the ends of a broadside):
   the drawing's lengths are used.
-- **1361 and 3750**: the electric headlight on top of the smokebox front with the number boards on
-  its sides, the keystone (red field, gold rim and number) on the door, the platform ahead of the
-  smokebox at the running board's height, the cast steel pilot, spoked drivers on both.
+- **1361 and 3750** share the postwar front end; everything is drawn as on 1361 in its Horseshoe Curve
+  years, parts too dark there from 3750. Head-on (`photo-prr-3750-2.jpg`, scaled by the smokebox's
+  2.1 m): door 0.9 m across on a ring of 1.4 m, 14 dogs, keystone 0.48 m high, platform 0.58 m under
+  the centre and 1.8 m wide, generator shelf 0.68 m over it, headlight centre 4.3 m; the pilot about
+  2.05 m wide and 1.25 m high, its top arched over the coupler, a triangular recess in each cheek.
+- **Cylinder block** (drawing, front view): cylinder centre 1.13 m from the centre line at 1.03 m, the
+  piston valve 6 in further out and 2 ft 2 in higher, one jacket round both 1.1 m long (5400, 1361).
+- **Domes**: 1361's long sand dome from 5.2 to 7.1 m, the low steam dome at 8.07 m.
+- **Belpaire firebox**: full section 1.17 m half width with a flat top at 4.29 m over the lagging,
+  4.13 m at the cab (drawing: 4.22 and 4.08 m without it), narrowing to 1.02 m at the shoulder there.
+- **Rods**: 0.17 m deep side rods, 0.19 to 0.23 m main rods; the expansion link at 5.72 m, 1.62 m high.
+- **Trailing truck** (5400): the frame's arch 1.33 m high over the axle box, its forward beam 0.36 to
+  0.7 m over the rail.
+- **Tender**: two four-wheel trucks (1985 photograph). The model keeps its earlier 13.4 m length;
+  measured along the photographs against the engine it is nearer 10 to 11 m.
 
 ## Published figures
 
