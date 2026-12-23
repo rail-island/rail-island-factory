@@ -15,7 +15,7 @@ export function drawCrh6fBogie(m: MeshBuilder, xc: number): void {
     const x = xc + dx, axle = ngon(8, 0.09, 0, x, ay);
     m.sweep("steel", "z", axle, -0.95, axle, 0.95);
     for (const s of [-1, 1]) {
-      extrude(m, "tread", "z", ngon(N, r, 0, x, ay), side(s, 0.665, 0.8));
+      extrude(m, "tread", "z", ngon(N, r, Math.PI / N, x, ay), side(s, 0.665, 0.8));
       extrude(m, "brakeDisc", "z", ngon(10, r * 0.8, 0, x, ay), side(s, 0.8, 0.825));
       extrude(m, "wheel", "z", ngon(8, r * 0.42, 0, x, ay), side(s, 0.825, 0.86));
       extrude(m, "brakeDisc", "z", ngon(7, 0.3, 0, x, ay), side(s, 0.2, 0.28));
