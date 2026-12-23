@@ -43,7 +43,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | `proc-vehicle-dr-52` | Germany | 1'E | 1.4 m | curved, on the smokebox | four axles (tub) |
 | `proc-vehicle-kpev-p8` | Germany | 2'C | 1.75 m | none (small Wagner in DR black) | four axles |
 | `proc-vehicle-sncf-241p` | France | 2'D1' | 2.02 m | Wagner | four axles |
-| `proc-vehicle-sncf-141r` | France | 1'D1' | 1.65 m | none | four axles |
+| `proc-vehicle-sncf-141r` | France | 1'D1' | 1.65 m | folded in over the smokebox | four axles |
 | `proc-vehicle-ns-3700` | the Netherlands | 2'C | 1.85 m | none | three axles (own spec, `nl3700.ts`) |
 | `proc-vehicle-renfe-141f` | Spain | 1'D1' | 1.56 m | none | four axles |
 | `proc-vehicle-renfe-242f` | Spain | 2'D2' | 1.9 m | Wagner | four axles |
