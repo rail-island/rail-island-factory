@@ -94,7 +94,8 @@ export type Layout = {
   fronds?: Frond[];
   sprays?: Spray[];
   // Knobs in the bark's material (a palm's crown and coconuts), at high and Max only.
-  knobs?: { at: P3; r: number }[];
+  // A `tint` colours one apart from the bark (a coconut).
+  knobs?: { at: P3; r: number; tint?: P3 }[];
 };
 export type Palette = [dark: P3, mid: P3, light: P3];
 export interface BroadleafStyle {
@@ -102,8 +103,11 @@ export interface BroadleafStyle {
   colors: { trunk: string; foliage: string };
   leaf: Palette;
   bark: [dark: P3, light: P3];
-  // Dark bark marks (birch): true for a wood face whose centre is at `y` on side `k`.
-  barkMark?: (y: number, k: number) => boolean;
+  // Thin dark dashes lying on the stem's faces (birch, aspen), up to `top`, each
+  // reaching `length` across the faces beside its edge and `height` tall, at high and Max.
+  barkDashes?: { high: number; max: number; top: number; length: number; height: number };
+  // Older bark at the foot of the stem: `tint` up to `from`, blending into the bark by `to`.
+  barkFoot?: { tint: P3; from: number; to: number };
   // The height the shading measures from the ground (the tree's nominal top).
   top: number;
   roots?: { high: number; max: number; size: number };
@@ -112,7 +116,12 @@ export interface BroadleafStyle {
   leafLength: { high: number; max: number };
   // Sides of each low-detail mass (6: 24 faces, 5: 20 faces).
   massSides: number | ((group: number) => number);
-  strandLeaves?: { high: number; max: number; lowSegments: number };
+  // `lowSegments` 0 leaves the curtains out of the low level (a birch's short twig tips).
+  // `width` is a leaf's width over its length (0.5).
+  strandLeaves?: { high: number; max: number; lowSegments: number; width?: number };
+  // Fruit hanging in the lower half of every clump: small eight-faced solids in the foliage
+  // material, coloured by their vertices.
+  fruit?: { color: P3; high: number; max: number; r: number };
   // The oak's fixed coarse crown (scale and centre height before fitting); others derive it from low.
   coarseCrown?: { scale: P3; y: number };
   // Leaf blade width (a fraction of its length; 0.6) and how far it rises out of
@@ -121,6 +130,8 @@ export interface BroadleafStyle {
   leafRise?: [base: number, range: number];
   // The low-detail mass: a rounded solid (default) or a cone (conifer tiers).
   lowMass?: "round" | "cone";
+  // The top low-detail cone peaks over the stem's own tip, so a leaning leader stays inside it.
+  apexOnStem?: boolean;
   // The coarse crown: a 16-face dome (default), a square pyramid, or bare branches (dead tree).
   coarse?: "dome" | "cone" | "wood";
   // Limbs and twigs are drawn in the foliage material (a leafless tree).
@@ -233,6 +244,32 @@ function limb(stations: Station[], sides: number, phase = 0): Geo {
     indices.push(0, k + 1, k, top, top + k, top + k + 1);
   return fromIndexed(points, indices);
 }
+// Short dark lens-shaped dashes, each wrapped round one edge of the stem and lifted a
+// hair off the bark so nothing is coplanar: two triangles, one on either face.
+function barkDashes(stem: Station[], sides: number, seed: number, count: number, d: { top: number; length: number; height: number }): Geo {
+  const rng = random(seed * 613 + 7), pos: number[] = [], g = limb(stem, sides);
+  for (let i = 0; i < count; i++) {
+    // Even heights with a jitter and a golden-angle walk round the stem: scattered, never stacked.
+    const y = 0.35 + (i + 0.2 + rng() * 0.6) / count * (d.top - 0.35), k = Math.floor(i * sides * 0.618 + rng()) % sides;
+    const s = Math.max(0, stem.findIndex((st) => st.at[1] > y) - 1);
+    // A point `u` across the loft's face k between stations s and s + 1, and the face's normal.
+    const face = (f: number) => {
+      const o = (s * sides + f % sides) * 6, at = (j: number): P3 => [g.x(o + j), g.y(o + j), g.z(o + j)];
+      const a = at(0), b = at(1), c = at(2), e = at(4), t = clamp((y - a[1]) / (c[1] - a[1]));
+      return { n: unit(cross(sub(b, a), sub(c, a))), on: (u: number) => mix(mix(a, c, t), mix(b, e, t), u), up: unit(sub(e, b)) };
+    };
+    const A = face(k), B = face(k + 1), ridge = mul(unit(add(A.n, B.n)), 0.022);
+    const h = d.height * (0.7 + rng() * 0.6) / 2, edge = add(A.on(1), ridge);
+    const T = add(edge, mul(A.up, h)), F = add(edge, mul(A.up, -h));
+    const out = (p: P3, q: P3, w: P3, n: P3) => {
+      const c = cross(sub(q, p), sub(w, p));
+      pos.push(...p, ...(c[0] * n[0] + c[1] * n[1] + c[2] * n[2] > 0 ? [...q, ...w] : [...w, ...q]));
+    };
+    out(add(A.on(1 - d.length * (0.6 + rng() * 0.4)), mul(A.n, 0.018)), F, T, A.n);
+    out(add(B.on(d.length * (0.6 + rng() * 0.4)), mul(B.n, 0.018)), F, T, B.n);
+  }
+  return new Geo(pos);
+}
 // Closed crown mass for the low-detail model: a solid with two rings of `sides`
 // corners, 4 * sides faces, rounded enough to read as foliage rather than a gem.
 function leafVolume(rx: number, ry: number, rz: number, spin: number, sides = 6): Geo {
@@ -266,6 +303,12 @@ function tetraBranch(from: P3, to: P3, radius: number, flat = false): Geo {
   const axis = flat ? [0, 1, 0] as P3 : unit(sub(to, from)), u = unit(cross(Math.abs(axis[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], axis)), v = cross(axis, u);
   const ring = [0, 1, 2].map((k) => add(from, add(mul(u, radius * Math.cos(k * Math.PI * 2 / 3)), mul(v, radius * Math.sin(k * Math.PI * 2 / 3)))));
   return fromIndexed([...ring, to], [0, 2, 1, 0, 1, 3, 1, 2, 3, 2, 0, 3]);
+}
+// The far levels have no station near the foot, so a short dark foot would grey the whole
+// trunk: there the tint weakens with how little of the trunk it covers.
+function farBark(style: BroadleafStyle): BroadleafStyle {
+  const f = style.barkFoot;
+  return f ? { ...style, barkFoot: { tint: f.tint, from: Math.min(1, f.to / 5) - 1, to: Math.min(1, f.to / 5) } } : style;
 }
 // Two edge lines joined as a strip of triangles (low-detail curtains and fronds).
 function ribbonOf(left: P3[], right: P3[]): Geo {
@@ -343,14 +386,13 @@ const rgbOf = (hex: string): P3 => [1, 3, 5].map((i) => parseInt(hex.slice(i, i 
 // Per-corner colours. Foliage light comes from height, from the direction the
 // leaves face (`facing`, the outward direction of their tuft) and from how far
 // they stand out of the crown (`exposure`), with the face normal adding facets.
-function shade(style: BroadleafStyle, g: Geo, foliage: boolean, tone: number, top: number, facing?: P3, exposure = 0, sides = 0): void {
+function shade(style: BroadleafStyle, g: Geo, foliage: boolean, tone: number, top: number, facing?: P3, exposure = 0): void {
   g.col = [];
   const base = rgbOf(foliage ? style.colors.foliage : style.colors.trunk);
   const [dark, mid, light] = style.leaf;
   for (let i = 0; i < g.count; i += 3) {
     const a: P3 = [g.x(i), g.y(i), g.z(i)], b: P3 = [g.x(i + 1), g.y(i + 1), g.z(i + 1)], c: P3 = [g.x(i + 2), g.y(i + 2), g.z(i + 2)];
     const n = unit(cross(sub(b, a), sub(c, a)));
-    const mark = !foliage && sides > 0 && style.barkMark?.((a[1] + b[1] + c[1]) / 3, Math.floor(i / 6) % sides);
     for (let k = 0; k < 3; k++) {
       const h = clamp(g.y(i + k) / top);
       let rgb: P3;
@@ -360,8 +402,10 @@ function shade(style: BroadleafStyle, g: Geo, foliage: boolean, tone: number, to
         rgb = lit < 0.6 ? mix(dark, mid, lit / 0.6) : mix(mid, light, (lit - 0.6) / 0.4);
       } else
         rgb = mix(style.bark[0], style.bark[1], clamp(0.3 + 0.28 * h + 0.22 * n[0] + 0.1 * n[2] + 0.12 * n[1] + tone));
-      if (mark)
-        rgb = mix(rgb, [0.12, 0.11, 0.1], 0.85);
+      if (!foliage && style.barkFoot) {
+        const f = style.barkFoot;
+        rgb = mix(mul(f.tint, 0.75 + 0.35 * clamp(0.5 + 0.4 * n[0])), rgb, clamp((g.y(i + k) - f.from) / (f.to - f.from)));
+      }
       g.col.push(...rgb.map((v, j) => linear(v) / linear(base[j]!)));
     }
   }
@@ -394,15 +438,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
   const sides = ([hi, mx, lo]: Sides) => max ? mx : high ? hi : lo;
   const stations = (s: Station[]) => high ? s : [s[0]!, s[s.length - 1]!];
   const stemSides = sides(plan.stemSides);
-  // Bark marks are painted per face, so only Max, whose marked stem is divided
-  // into short rings, carries them.
-  const markable = (n: number) => max ? n : 0;
-  const stem = max && style.barkMark ? plan.stem.flatMap((s, i) => i === 0 ? [s] : [1, 2, 3].map((k) => {
-    const a = plan.stem[i - 1]!;
-    return { at: mix(a.at, s.at, k / 3), r: a.r + (s.r - a.r) * k / 3 };
-  })) : plan.stem;
-  const trunk = [limb(high ? stem : [plan.stem[0]!, plan.stem[Math.floor(plan.stem.length / 2)]!, plan.stem[plan.stem.length - 1]!], stemSides)];
-  const marks = [markable(stemSides)];
+  const trunk = [limb(high ? plan.stem : [plan.stem[0]!, plan.stem[Math.floor(plan.stem.length / 2)]!, plan.stem[plan.stem.length - 1]!], stemSides)];
   // Low detail merges clumps into the layout's masses and runs each limb that
   // serves one into its centre, so no branch ends in the air and no clump floats.
   const masses = high ? [] : plan.groups.map((m) => {
@@ -422,18 +458,15 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
     const mass = l.mass === undefined ? undefined : masses[l.mass];
     const path = mass ? [l.stations[0]!, { at: mass.at, r: 0.06 }] : stations(l.stations);
     trunk.push(limb(path, sides(l.sides), l.phase ?? 0));
-    marks.push(markable(sides(l.sides)));
   });
   if (high)
     plan.twigs.forEach((s) => {
       trunk.push(limb(max ? s : [s[0]!, s[s.length - 1]!], max ? 5 : 3));
-      marks.push(0);
     });
   const woodEnd = trunk.length;
   if (high)
     (plan.knobs ?? []).forEach((k, i) => {
       trunk.push(icosahedronGeo(k.r, max ? 1 : 0).scale(1, 0.9, 1).rotateY(i * 1.3).translate(...k.at));
-      marks.push(0);
     });
   // Root buttresses: a ridge from the trunk down to a tip on the ground, open
   // underneath (never seen) so nothing lies in the ground plane.
@@ -447,9 +480,10 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
       trunk.push(max
         ? fromIndexed([T, at(0.72, 0.42), P, L, R], [0, 1, 3, 1, 2, 3, 0, 4, 1, 1, 4, 2])
         : fromIndexed([T, P, L, R], [0, 1, 2, 0, 3, 1]));
-      marks.push(0);
     }
   }
+  const dashes = high && style.barkDashes
+    ? barkDashes(plan.stem, stemSides, o.seed, max ? style.barkDashes.max : style.barkDashes.high, style.barkDashes) : undefined;
   const foliage: Geo[] = [];
   const airy = o.density < 0.9;
   plan.clumps.forEach((c, p) => {
@@ -486,7 +520,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
       // Lift the distribution: more tufts on the lit top than underneath.
       const d = unit([ring * Math.cos(az), y * 0.8 + 0.2, ring * Math.sin(az)]);
       // A stretched pad's tufts sit a little deeper, so its long ends stay rooted in the core.
-      const deep = c.scale ? 0.88 : 1;
+      const deep = c.scale && (c.scale[1] < 0.6 || c.scale[1] > 1) ? 0.88 : 1;
       const centre = add(c.at, padOffset(c, [d[0] * c.r * bump(d) * 0.66 * deep, d[1] * c.r * bump(d) * 0.6 * deep, d[2] * c.r * bump(d) * 0.66 * deep]));
       // A flattened pad's surface faces along the inverse-scaled direction.
       const facing = unit(add(c.scale ? unit(padOffset({ ...c, scale: [1 / c.scale[0], 1 / c.scale[1], 1 / c.scale[2]] }, d)) : d, [0, 0.25, 0]));
@@ -504,12 +538,32 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
       }
     }
   });
+  // Fruit among the outer leaves of each clump's lower half, a seeded walk round it.
+  if (high && style.fruit) {
+    const f = style.fruit, n = max ? f.max : f.high;
+    plan.clumps.forEach((c, p) => {
+      const rng = random(o.seed * 4421 + p * 97 + 5), spin = rng() * Math.PI * 2;
+      for (let i = 0; i < n; i++) {
+        const a = spin + i * Math.PI * 2 / n + (rng() - 0.5) * 0.6, y = -0.35 + rng() * 0.75, ring = Math.sqrt(1 - y * y);
+        const at = add(c.at, mul([Math.cos(a) * ring, y, Math.sin(a) * ring], c.r * 0.92));
+        const apple = fromIndexed([[0, 1, 0], [1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 0, -1], [0, -1, 0]],
+          [0, 2, 1, 0, 3, 2, 0, 4, 3, 0, 1, 4, 5, 1, 2, 5, 2, 3, 5, 3, 4, 5, 4, 1]).scale(f.r, f.r, f.r).rotateY(a).translate(...at);
+        const base = rgbOf(style.colors.foliage);
+        apple.col = [];
+        for (let v = 0; v < apple.count; v++)
+          apple.col.push(...f.color.map((x, j) => linear(x * (0.8 + 0.2 * clamp(0.5 + (apple.y(v) - at[1]) / f.r / 2))) / linear(base[j]!)));
+        foliage.push(apple);
+      }
+    });
+  }
   // Hanging curtains: chains of leaves down a falling curve (a ribbon at low detail).
   (plan.strands ?? []).forEach((s, i) => {
     const point = (t: number): P3 => add(s.at, add(mul(s.out, s.reach * Math.sin(t * Math.PI / 2)), [0, -s.length * t, 0]));
     const side = unit(cross([0, 1, 0], s.out));
     const facing = unit(add(s.out, [0, 0.4, 0]));
     if (!high) {
+      if (!style.strandLeaves!.lowSegments)
+        return;
       const segments = style.strandLeaves!.lowSegments, left: P3[] = [], right: P3[] = [];
       for (let k = 0; k <= segments; k++) {
         const t = k / segments, w = 0.22 * Math.sin(Math.PI * Math.min(1, 0.15 + t * 0.85)) * (s.length / 3);
@@ -528,7 +582,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
       // Leaves alternate left and right of the strand, pointing down along it.
       const swing = (k % 2 ? 1 : -1) * (0.35 + 0.2 * Math.sin(i * 1.7 + k));
       const dir = unit(add(along, mul(side, swing)));
-      const leaf = leafBlade(length * (1 - 0.3 * t), length * 0.5, max)
+      const leaf = leafBlade(length * (1 - 0.3 * t), length * (style.strandLeaves!.width ?? 0.5), max)
         .rotateZ(0.6 * Math.sin(i + k * 1.3))
         .applyQuaternion(quatFromUnitVectors([0, 0, 1], dir)).translate(...at);
       shade(style, leaf, true, s.tone - 0.08 * t, top, facing, 0.5);
@@ -566,7 +620,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
       const next = boxes[j + 1];
       const apex = next ? Math.max(hi[1]!, next.lo[1]! + (next.hi[1]! - next.lo[1]!) * 0.6) : Math.max(hi[1]!, plan.stem[plan.stem.length - 1]!.at[1]);
       const n = typeof style.massSides === "number" ? style.massSides : style.massSides(j);
-      const centre = mix(lo, hi, 0.5), points: P3[] = [[centre[0], apex, centre[2]], [centre[0], lo[1], centre[2]]], indices: number[] = [];
+      const centre = mix(lo, hi, 0.5), tip = !next && style.apexOnStem ? plan.stem[plan.stem.length - 1]!.at : centre, points: P3[] = [[tip[0], apex, tip[2]], [centre[0], lo[1], centre[2]]], indices: number[] = [];
       const ring = lo[1] + (hi[1] - lo[1]) * 0.3;
       for (let k = 0; k < n; k++) {
         const a = k * Math.PI * 2 / n + j * 0.7;
@@ -618,7 +672,21 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
     shade(style, mass, true, lead.tone, top, [0, 0.3, 0], out);
     foliage.push(mass);
   });
-  trunk.forEach((g, i) => shade(style, g, false, 0, top, undefined, 0, marks[i]));
+  const barked = high ? style : farBark(style);
+  trunk.forEach((g) => shade(barked, g, false, 0, top));
+  if (high)
+    (plan.knobs ?? []).forEach((b, i) => {
+      if (!b.tint)
+        return;
+      const g = trunk[woodEnd + i]!, base = rgbOf(style.colors.trunk), tint = b.tint;
+      g.col = Array.from({ length: g.count }, (_, v) => tint.map((x, j) =>
+        linear(x * (0.72 + 0.28 * clamp(0.5 + (g.y(v) / o.height - b.at[1]) / b.r / 2))) / linear(base[j]!))).flat();
+    });
+  if (dashes) {
+    const base = rgbOf(style.colors.trunk);
+    dashes.col = Array.from({ length: dashes.count }, () => [0.13, 0.12, 0.11].map((v, j) => linear(v) / linear(base[j]!))).flat();
+    trunk.push(dashes);
+  }
   // A leafless tree carries its limbs and twigs in the foliage material.
   if (style.woodFoliage)
     foliage.push(...trunk.splice(1, woodEnd - 1));
@@ -626,7 +694,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
     g.scale(o.width, o.height, o.width);
   // Single-layer leaves, curtains and fronds are drawn double-sided.
   const ribbons = high ? plan.clumps.length > 0 || !!plan.strands?.length || !!plan.fronds?.length
-    : !!plan.strands?.length || !!plan.fronds?.length;
+    : (!!plan.strands?.length && !!style.strandLeaves!.lowSegments) || !!plan.fronds?.length;
   return { trunk, foliage, ...(ribbons ? { ribbons: true } : {}) };
 }
 // Fit simplified silhouettes to the high model's exact extents; all transforms
@@ -697,7 +765,7 @@ export function broadleafParts(detail: "max" | "high" | "low" | "coarse", o: Bro
     }
   }
   const coarse = fit({ trunk: [wood], foliage: [crown] }, low);
-  shade(style, wood, false, 0, boxOf(coarse.foliage).max[1]);
+  shade(farBark(style), wood, false, 0, boxOf(coarse.foliage).max[1]);
   shade(style, crown, true, 0, boxOf(coarse.foliage).max[1]);
   return coarse;
 }
