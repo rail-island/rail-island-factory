@@ -82,6 +82,37 @@ describe("the CD 230 family", () => {
     for (const v of LAMINATE) expect(under(v, "sides/right-side/front-cab/porthole").length).toBeGreaterThan(0);
   });
 
+  // the lamps once stood as cylinders on an almost flat face
+  it.each(STEEL)("%s: a raised moulding across the face carries both lamp pairs", (v) => {
+    for (const end of ["front", "rear"]) {
+      const e = end === "front" ? 1 : -1;
+      const pod = under(v, `${end}-cab/face/lamp-moulding`), rims = under(v, `${end}-cab/face/lamps`).filter((n) => n.material === "rim");
+      const out = (ns: LeafNode[]) => Math.max(...range(ns, 0).map((x) => x * e));
+      const z = range(pod, 2), y = range(pod, 1);
+      expect(z[1] - z[0]).toBeGreaterThan(2.4);
+      expect(y[1] - y[0]).toBeGreaterThan(0.35);
+      expect(y[1] - y[0]).toBeLessThan(0.45);
+      // 0.1 m proud of the nose's centre line (7.51 m there)
+      expect(out(pod)).toBeGreaterThan(7.61);
+      expect(rims).toHaveLength(4);
+      for (const r of rims) {
+        // only the rim shows: it neither floats off the moulding nor stands out of it as a cylinder
+        expect(Math.min(Math.abs(r.min![0]!), Math.abs(r.max![0]!))).toBeLessThan(out(pod));
+        expect(out([r]) - out(pod)).toBeLessThan(0.03);
+        expect(r.min![1]!).toBeGreaterThan(y[0]);
+        expect(r.max![1]!).toBeLessThan(y[1]);
+      }
+    }
+    expect(under(v, "front-cab/face/sockets").length > 0).toBe(v === "cd242");
+  });
+
+  it.each(LIVERIES)("%s: the louvres' ribs are only a shade lighter than the gaps", (v) => {
+    const t = built[v]!.m.sourceTree(ID, "x");
+    const rgb = (mat: string) => [1, 3, 5].map((i) => parseInt(t.colors[t.materials.indexOf(mat)]!.slice(i, i + 2), 16));
+    const a = rgb("grille"), b = rgb("grilleRib");
+    for (let i = 0; i < 3; i++) expect(Math.abs(a[i]! - b[i]!)).toBeLessThan(20);
+  });
+
   it.each(LIVERIES)("%s: has no overlapping faces and no open backs, within the budgets", (v) => {
     expect(findCoplanarOverlaps(built[v]!.glb)).toEqual([]);
     const seen = [[0, 0.4, 1], [0.6, 0.4, 1], [1, 0.1, 0.05]].flatMap((d) => insideSeen(built[v]!.tris.map((t) => t.p), d as [number, number, number], 0.06));

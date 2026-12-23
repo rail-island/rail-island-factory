@@ -40,9 +40,9 @@ const PALETTE: Record<string, MaterialSpec> = {
   wheel: { color: "#57524d", metallic: 0.2, roughness: 0.7 },
   steel: { color: "#8a8b8b", metallic: 0.4, roughness: 0.5 },
   lampCover: { color: "#77766c", metallic: 0.1, roughness: 0.3 },
-  // the louvred bands, dark with soot; `grilleRib` is their ribs' edge
-  grille: { color: "#2c2825", roughness: 0.85 },
-  grilleRib: { color: "#4b443d", roughness: 0.8 },
+  // the louvred bands, dark with soot; `grilleRib` is their ribs, a shade lighter only: more contrast shimmers in small pictures
+  grille: { color: "#35302c", roughness: 0.85 },
+  grilleRib: { color: "#3e3833", roughness: 0.8 },
   grilleFrame: c("#3a3633", 0.7),
   tread: c("#c9a93a", 0.6),
   tank: { color: "#7c7a69", roughness: 0.7 },
@@ -136,7 +136,7 @@ export const CD230_LIVERIES = {
     palette: {
       blue: c("#1f59a6"), cream: c("#e3dcb8"), dullRed: c("#b23b38"), red: c("#c4322f"), lipRed: c("#d4524d"),
       surround: c("#c6cacb", 0.45), porthole: c("#2a66b2"), roof: { color: "#4f4a47", roughness: 0.85 }, gutter: { color: "#2b2f38", roughness: 0.8 },
-      grille: { color: "#7d7264", roughness: 0.85 }, grilleRib: { color: "#c0b5a2", roughness: 0.75 }, grilleFrame: c("#cfcabb"), lightRim: c("#b9bdbd"),
+      grille: { color: "#a59a8b", roughness: 0.85 }, grilleRib: { color: "#b2a796", roughness: 0.75 }, grilleFrame: c("#cfcabb"), lightRim: c("#b9bdbd"),
       drive: { color: "#5a5f62", metallic: 0.2, roughness: 0.6 },
     },
     side: stripes("blue", "cream", "dullRed", "silver", "cream", "blue"),
@@ -159,7 +159,7 @@ export const CD230_LIVERIES = {
     numberSource: "242 214-5, photographed in this livery (photo-242-214-side.jpg)",
     palette: {
       red: c("#c23420"), cream: c("#e6e0bd"), yellow: c("#dfbb22"), logo: c("#dcc58c"), plate: c("#2b2a2b"),
-      reservoir: { color: "#9fa29a", metallic: 0.1, roughness: 0.6 }, grille: { color: "#25262a", roughness: 0.85 }, grilleRib: { color: "#43444a", roughness: 0.8 },
+      reservoir: { color: "#9fa29a", metallic: 0.1, roughness: 0.6 }, grille: { color: "#303136", roughness: 0.85 }, grilleRib: { color: "#393a3f", roughness: 0.8 },
       pantograph: { color: "#a8882c", metallic: 0.2, roughness: 0.6 },
     },
     side: [[0, 2.1, "red"], [2.1, 3.4, "cream"]],
@@ -184,7 +184,7 @@ export const CD230_LIVERIES = {
     palette: {
       navy: c("#233f7c"), skyBlue: c("#3c97de"), silverGrey: c("#d3d7d9", 0.45), darkGrey: c("#5a5c60", 0.6),
       logo: c("#eef0f2"), screenFrame: c("#3c97de"), ventStrip: c("#6b7075", 0.6), slat: { color: "#3f4347", roughness: 0.7 }, rim: c("#3d4043", 0.5), lampIron: c("#e0b01c"),
-      reservoir: { color: "#8d9294", metallic: 0.1, roughness: 0.6 }, grille: { color: "#343b49", roughness: 0.85 }, grilleRib: { color: "#4f5b72", roughness: 0.8 },
+      reservoir: { color: "#8d9294", metallic: 0.1, roughness: 0.6 }, grille: { color: "#3e4656", roughness: 0.85 }, grilleRib: { color: "#485267", roughness: 0.8 },
       roof: { color: "#5c5450", roughness: 0.8 },
     },
     side: [[0, 1.52, "darkGrey"], [1.52, 1.72, "navy"], [1.72, 3.4, "skyBlue"]],

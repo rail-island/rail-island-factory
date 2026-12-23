@@ -4,7 +4,7 @@
 **Code** - `generator/cd230.ts`, `generator/cd230Comparison.ts`, `generator/cd230Report.ts`.
 **See also** - [source notes](SOURCES.md), [the model's reference](../../docs/models/cd-230.md).
 
-Model geometry revision (SHA-256 of comparison GLB): `3206f329a060cbecbd9f41d1240ff04e55477d155783ef67c7e12192ad62c117`.
+Model geometry revision (SHA-256 of comparison GLB): `3f4ede90ccae5df6fc43eb495dcb78cb81238c412c825a345786ec73736500e7`.
 
 Regenerate with `pnpm build:models && pnpm exec tsx generator/cd230Report.ts`.
 The initial authored model is the baseline: this is a new model, so no prior factory CD 230 existed. Baseline and final use the same annotations. Before the baseline was captured, four annotation errors were corrected (rear-end left/right selectors, window numbering, the side rails' rows, the lip's native outline); after it, R17/L17 were changed from the frame-and-glass box to the glass rows, like F04/F05, and the baseline was recomputed from the initial model with that correction.

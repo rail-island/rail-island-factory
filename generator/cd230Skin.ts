@@ -58,6 +58,11 @@ function noseCurve(sk: Skin, y: number): { pts: Array<[number, number]>; arc: nu
   }
   return { pts, arc };
 }
+/** How far out along x the nose stands at (z, y). */
+export function noseX(sk: Skin, z: number, y: number): number {
+  const t = Math.min(1, Math.abs(z) / lerpTable(sk.half, y));
+  return lerpTable(sk.tip, y) - sk.setback * (1 - Math.sqrt(Math.max(0, 1 - Math.pow(t, PLAN_POWER))));
+}
 /** The arc length from the nose's centre line to the start of the straight side, at height y. */
 export function noseArc(sk: Skin, y: number): number {
   const { arc } = noseCurve(sk, y);
@@ -171,8 +176,6 @@ function split(tris: readonly Vec3[]): Array<[Vec3, Vec3[]]> {
 export interface PanelOptions {
   /** false leaves the edge walls out: a pane inside its frame, whose edge nobody sees. */
   walls?: boolean;
-  /** How far the face stands off the skin at s, in place of `d1` (a fairing that runs out). */
-  swell?: (s: number) => number;
 }
 /**
  * A panel laid on the nose: the convex (s, y) outline from `d0` (sunk into the skin) out to
@@ -192,7 +195,6 @@ export function nosePanel(m: MeshBuilder, sk: Skin, mat: string, e: number, poly
   all.sort((a, b) => a - b);
   const ss = all.filter((s, i) => i === 0 || s - all[i - 1]! > 1e-3);
   const spans = ss.map((s) => spanAt(poly, s));
-  const off = (s: number): number => (o.swell ? o.swell(s) : d1);
   const at = (s: number, y: number, d: number): Vec3 => onFacet(sk, e, s, y, d);
   const front: Vec3[] = [], edges: Vec3[] = [];
   const quad = (out: Vec3[], a: Vec3, b: Vec3, c: Vec3, d: Vec3): void => { out.push(a, b, c, a, c, d); };
@@ -203,7 +205,7 @@ export function nosePanel(m: MeshBuilder, sk: Skin, mat: string, e: number, poly
     const rows: Array<[number, number]> = [[la, lb], ...ys.map((h): [number, number] => [h, h]), [ha, hb]];
     for (let r = 1; r < rows.length; r++) {
       const q0 = rows[r - 1]!, q1 = rows[r]!;
-      quad(front, at(a, q0[0], off(a)), at(b, q0[1], off(b)), at(b, q1[1], off(b)), at(a, q1[0], off(a)));
+      quad(front, at(a, q0[0], d1), at(b, q0[1], d1), at(b, q1[1], d1), at(a, q1[0], d1));
     }
     if (o.walls === false) continue;
     // each wall faces away from the outline within the surface: up or down, and along the nose
@@ -211,7 +213,7 @@ export function nosePanel(m: MeshBuilder, sk: Skin, mat: string, e: number, poly
     const wall = (ya: number, yb: number, sign: number): void => {
       const n: Vec3 = [t[2] * e * (yb - ya) * sign, (b - a) * sign, -t[0] * e * (yb - ya) * sign];
       const w: Vec3[] = [];
-      quad(w, at(a, ya, d0), at(b, yb, d0), at(b, yb, off(b)), at(a, ya, off(a)));
+      quad(w, at(a, ya, d0), at(b, yb, d0), at(b, yb, d1), at(a, ya, d1));
       edges.push(...facing(w[0]!, w[1]!, w[2]!, n), ...facing(w[3]!, w[4]!, w[5]!, n));
     };
     wall(la, lb, -1);
@@ -230,7 +232,7 @@ export function nosePanel(m: MeshBuilder, sk: Skin, mat: string, e: number, poly
     const s = ss[i]!;
     const p = at(s, (lo + hi) / 2, 0), q = at(s + 0.01, (lo + hi) / 2, 0);
     const wall: Vec3[] = [];
-    quad(wall, at(s, lo, d0), at(s, hi, d0), at(s, hi, off(s)), at(s, lo, off(s)));
+    quad(wall, at(s, lo, d0), at(s, hi, d0), at(s, hi, d1), at(s, lo, d1));
     m.facets(mat, wall, [(q[0] - p[0]) * dir, 0, (q[2] - p[2]) * dir]);
   }
 }

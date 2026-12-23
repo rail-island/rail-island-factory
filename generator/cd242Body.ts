@@ -1,6 +1,6 @@
 // The steel body of the CD 242 (S 499.02, Skoda 73E), the laminatka's sister with a cab of its own:
 // two framed flat windscreens under a round roof with the headlight in a hump, paired round lamps
-// in one bulge across the nose, upright walls, windows in pairs, no lip and no portholes. Measured
+// in one raised moulding across the nose, upright walls, windows in pairs, no lip and no portholes. Measured
 // on photo-cz-class-242-238-4-obr-01 and -obr-04 and photo-cd-242-205-3-karlovy-vary through
 // cameras fitted together (assets/cd-230/SOURCES.md).
 
@@ -9,7 +9,7 @@ import type { Vec3 } from "./meshCore.ts";
 import { block, side } from "./vehicleParts.ts";
 import { bandAt, emblem, lettering, letteringWidth, type Band } from "./cd163.ts";
 import {
-  drawShell, makeSkin, mirrored, nosePanel, onNose, roundRect, sideDecal, sidePanel, sideZ,
+  drawShell, makeSkin, mirrored, nosePanel, noseX, onNose, roundRect, sideDecal, sidePanel, sideZ,
   type Paint, type Profile, type Region,
 } from "./cd230Skin.ts";
 import { beamFittings, rect, switchgear, type Cd230Livery } from "./cd230Gear.ts";
@@ -54,11 +54,40 @@ function sole(m: MeshBuilder, l: Cd230Livery): void {
 
 // --- the face -----------------------------------------------------------------------------
 
-/** The bulge that carries the lamps: 0.12 m proud between them, running out round the corners. */
-const bulge = (s: number): number => {
-  const a = Math.abs(s);
-  return a <= 0.9 ? 0.12 : Math.max(0.006, 0.12 * Math.cos(((a - 0.9) / 0.42) * (Math.PI / 2)));
-};
+const LAMP_Y = 1.87;
+/**
+ * The lamp moulding's outline, the +z half from the top middle round to the bottom: where it leaves
+ * the skin [z, y] and its front's edge [z, y]. It stands 2 cm higher over the lamp pairs and runs
+ * out toward the corner outside them.
+ */
+const POD: ReadonlyArray<readonly [number, number, number, number]> = [
+  [0, 2.06, 0, 1.98], [0.3, 2.06, 0.3, 1.98], [0.54, 2.075, 0.54, 1.995], [0.82, 2.085, 0.8, 1.995], [1.06, 2.065, 0.9, 1.975], [1.22, 1.99, 0.955, 1.93],
+  [1.29, 1.875, 0.972, 1.87], [1.22, 1.775, 0.955, 1.81], [1.06, 1.715, 0.9, 1.765], [0.82, 1.7, 0.8, 1.745], [0.54, 1.705, 0.54, 1.745], [0.3, 1.715, 0.3, 1.755], [0, 1.715, 0, 1.755],
+];
+/** The moulding's front, almost straight across: 0.11 m off the nose in the middle, 0.24 m at its ends. */
+const podX = (z: number): number => 7.635 - 0.06 * (z / 0.97) * (z / 0.97);
+
+function lampMoulding(m: MeshBuilder, e: number, mat: string): void {
+  const inner: Vec3 = [e * 7.0, LAMP_Y, 0];
+  const quad = (a: Vec3, b: Vec3, c: Vec3, d: Vec3): void => {
+    const u: Vec3 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], v: Vec3 = [d[0] - b[0], d[1] - b[1], d[2] - b[2]];
+    const n: Vec3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const k = n[0] * (a[0] - inner[0]) + n[1] * (a[1] - inner[1]) + n[2] * (a[2] - inner[2]) < 0 ? -1 : 1;
+    m.facets(mat, [a, b, c, a, c, d], [n[0] * k, n[1] * k, n[2] * k]);
+  };
+  for (const s of [-1, 1]) {
+    // from the skin out and over the rounded shoulder to the front
+    const rings = POD.map(([zo, yo, zi, yi]): Vec3[] => {
+      const x0 = noseX(WALL, zo, yo) - 0.02, x1 = podX(zi);
+      const mix = (t: number, u: number): Vec3 => [e * (x0 + (x1 - x0) * u), yo + (yi - yo) * t, s * (zo + (zi - zo) * t)];
+      return [mix(0, 0), mix(0.4, 0.6), mix(0.75, 0.9), mix(1, 1)];
+    });
+    for (let i = 0; i + 1 < rings.length; i++)
+      for (let k = 0; k < 3; k++) quad(rings[i]![k]!, rings[i + 1]![k]!, rings[i + 1]![k + 1]!, rings[i]![k + 1]!);
+    const last = rings.length - 1;
+    for (let i = 0; i < last / 2; i++) quad(rings[i]![3]!, rings[i + 1]![3]!, rings[last - i - 1]![3]!, rings[last - i]![3]!);
+  }
+}
 
 function face(m: MeshBuilder, e: number, l: Cd230Livery): void {
   const sk = WALL;
@@ -80,21 +109,30 @@ function face(m: MeshBuilder, e: number, l: Cd230Livery): void {
         });
       });
   });
-  m.scope("lamp bulge", () => nosePanel(m, sk, bandAt(l.face, 1.95)[2], e, roundRect(-1.32, 1.32, 1.69, 2.05, 0.12, 3), -0.01, 0.12, { swell: bulge }));
+  m.scope("lamp moulding", () => lampMoulding(m, e, bandAt(l.face, 1.95)[2]));
   m.scope("lamps", () => {
-    const x = 7.645;
     for (const s of [-1, 1])
       m.scope(s > 0 ? "right" : "left", () => {
-        for (const [z, dx] of [[0.54, 0], [0.8, -0.06]] as const) {
-          const ring = ngon(12, 0.11, 0, s * z, 1.87), lens = ngon(12, 0.088, 0, s * z, 1.87);
-          m.sweep("rim", "x", ring, e * (x + dx - 0.16), ring, e * (x + dx + 0.015));
-          m.sweep("lampHead", "x", lens, e * (x + dx), lens, e * (x + dx + 0.024));
+        for (const z of [0.54, 0.8]) {
+          const x = podX(z), ring = ngon(12, 0.112, 0, s * z, LAMP_Y), lens = ngon(12, 0.088, 0, s * z, LAMP_Y);
+          m.sweep("rim", "x", ring, e * (x - 0.03), ring, e * (x + 0.02));
+          m.sweep("lampHead", "x", lens, e * (x + 0.005), lens, e * (x + 0.027));
         }
-        // the multiple-unit socket's cover, given up for the emblem in the blue livery
-        if (l.frontEmblem) return;
-        const c0 = Math.min(e * (x - 0.02), e * (x + 0.05)), c1 = Math.max(e * (x - 0.02), e * (x + 0.05));
-        block(m, bandAt(l.face, 1.87)[2], c0, c1, 1.82, 1.92, ...side(s, 0.1, 0.34));
       });
+  });
+  // the two multiple-unit sockets lying between the pairs; the blue 236 wears the emblem there
+  if (!l.frontEmblem) m.scope("sockets", () => {
+    for (const s of [-1, 1]) {
+      const x = podX(0.21), along = (a: number, b: number): [number, number] => [Math.min(e * a, e * b), Math.max(e * a, e * b)];
+      const h = along(x - 0.01, x + 0.008), c = along(x - 0.005, x + 0.035);
+      block(m, "louvre", h[0], h[1], 1.895, 1.955, ...side(s, 0.075, 0.345));
+      block(m, bandAt(l.face, LAMP_Y)[2], c[0], c[1], 1.925, 1.94, ...side(s, 0.1, 0.32));
+      const q = ngon(8, 0.05, Math.PI / 8, e * (x + 0.02), 1.862), end = ngon(8, 0.025, Math.PI / 8, e * (x + 0.02), 1.862);
+      const [z0, z1] = side(s, 0.12, 0.3), mat = bandAt(l.face, LAMP_Y)[2];
+      m.sweep(mat, "z", end, z0 - 0.03, q, z0);
+      m.sweep(mat, "z", q, z0, q, z1, false);
+      m.sweep(mat, "z", q, z1, end, z1 + 0.03);
+    }
   });
   m.scope("handrail", () => {
     const n = 8;
@@ -116,7 +154,7 @@ function face(m: MeshBuilder, e: number, l: Cd230Livery): void {
   if (l.frontEmblem) m.scope("emblem", () => {
     const us = emblem(0, 0, 0.2, false).map(([u]) => u);
     const w = Math.max(...us) - Math.min(...us);
-    m.facets(l.frontEmblem!, emblem(e > 0 ? -w / 2 : w / 2, 1.77, 0.2, e < 0).map(([u, v]) => onNose(sk, e, -u, v, 0.126).p), [e, 0, 0]);
+    m.facets(l.frontEmblem!, emblem(e > 0 ? -w / 2 : w / 2, 1.77, 0.2, e < 0).map(([u, v]) => [e * (podX(u) + 0.007), v, -u] as Vec3), [e, 0, 0]);
   });
   m.scope("headlight", () => headlight(m, e));
 }
