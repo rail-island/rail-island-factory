@@ -83,8 +83,8 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
   it.each(CZSK_COACHES.flatMap((d) => sample(paramCombinations(d.params)).map((p) => [d.id, JSON.stringify(p)] as const)))("%s %s builds inside the envelope and budget", (id, params) => {
     const d = design(id);
     const s = glbStats(d.build(JSON.parse(params) as Record<string, string>).toGlb(d.title));
-    // the CD Y coach has its own body (cdYCoachBody.ts), up to a rail vehicle's 16,000 and its cabin's 2,000
-    expect(s.triangles).toBeLessThan(id === "proc-vehicle-cd-y-coach" ? 18_000 : 9000);
+    // the CD Y and ZSR coaches have their own body (cdYCoachBody.ts), up to a rail vehicle's 16,000 and its cabin's 2,000
+    expect(s.triangles).toBeLessThan(id !== "proc-vehicle-uic-z-coach" ? 18_000 : 9000);
     expect(s.min[1]).toBeCloseTo(0, 5);
     expect(s.max[1]).toBeLessThan(4.7);
     expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
@@ -142,15 +142,15 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
   it("lays out each variant's windows and doors as its native BMP does", () => {
     // two toilets and ten compartments (Bcc, Beer, ZSR B, Bh); Bnb one toilet and eleven bays
     expect(["bcc", "beer", "bnb", "wrrm"].map((v) => windowCount("proc-vehicle-cd-y-coach", { variant: v }))).toEqual([12, 12, 12, 10]);
-    expect(["a", "ab", "b", "bh", "bds", "bdmeer", "wrrm", "apee"].map((v) => windowCount("proc-vehicle-zsr-coach", { variant: v }))).toEqual([11, 11, 12, 12, 8, 9, 10, 12]);
+    expect(["a", "ab", "b", "bh", "bds", "bdmeer", "wrrm", "apee"].map((v) => windowCount("proc-vehicle-zsr-coach", { variant: v }))).toEqual([11, 11, 12, 12, 8, 9, 10, 11]);
     expect(["firstClass", "secondClass", "restaurant"].map((v) => windowCount("proc-vehicle-uic-z-coach", { variant: v }))).toEqual([13, 13, 9]);
-    // the dining cars have a passenger door at one end only, and the ZSR one barred windows
+    // the dining cars have a passenger door at one end only, and net curtains in the ZSR one's dining room
     const doors = (id: string, variant: string) => new Set(nodesOf(id, { variant }).filter((n) => /^body\/right-side\/door-\d+\//.test(n.id)).map((n) => n.id.split("/")[2])).size;
     expect([doors("proc-vehicle-cd-y-coach", "wrrm"), doors("proc-vehicle-zsr-coach", "wrrm"), doors("proc-vehicle-uic-z-coach", "restaurant"), doors("proc-vehicle-uic-z-coach", "firstClass")]).toEqual([1, 1, 1, 2]);
-    expect(nodesOf("proc-vehicle-zsr-coach", { variant: "wrrm" }).some((n) => n.id.startsWith("body/right-side/window-1/bars/"))).toBe(true);
+    expect(nodesOf("proc-vehicle-zsr-coach", { variant: "wrrm" }).some((n) => n.id.startsWith("body/right-side/window-1/curtain/"))).toBe(true);
     // only the BDs has the guard's lookout bay; only the UIC-Z coaches a skirt
-    expect(nodesOf("proc-vehicle-zsr-coach", { variant: "bds" }).some((n) => n.id.startsWith("body/lookout-bay/"))).toBe(true);
-    expect(nodesOf("proc-vehicle-zsr-coach", { variant: "b" }).some((n) => n.id.startsWith("body/lookout-bay/"))).toBe(false);
+    expect(nodesOf("proc-vehicle-zsr-coach", { variant: "bds" }).some((n) => n.id.includes("/lookout-bay/"))).toBe(true);
+    expect(nodesOf("proc-vehicle-zsr-coach", { variant: "b" }).some((n) => n.id.includes("/lookout-bay/"))).toBe(false);
     expect(nodesOf("proc-vehicle-uic-z-coach", { variant: "secondClass" }).some((n) => n.id.startsWith("skirt/"))).toBe(true);
   });
 

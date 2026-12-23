@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edges of the door window; +/- one pixel."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "R13",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edges of the door window; +/- one pixel."
+   "tolerancePixels": 2,
+   "uncertainty": "The photographs show the leaf reaching further down and a taller, narrower round-ended light."
   },
   {
    "id": "L13",
@@ -459,8 +459,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3,
+   "uncertainty": "The photographs show rubber rollers 1.8 m over all, their head roll above the BMP's frame."
   },
   {
    "id": "B02",
@@ -595,8 +595,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3,
+   "uncertainty": "The photographs show rubber rollers 1.8 m over all, their head roll above the BMP's frame."
   },
   {
    "id": "F02",
