@@ -11,8 +11,8 @@ Railway's trains. Every design here is filed under China.
 
 | id | title | kit | parameters | figures (game) |
 |---|---|---|---|---|
-| `proc-vehicle-cr-cr400af` | Fuxing CR400AF | series, its own cab face (`generator/cnCr400af.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`red`, `smart`) | 27.6 m and 25.65 m cars, 209 m for eight; 350 km/h |
-| `proc-vehicle-cr-cr400bf` | Fuxing CR400BF | series, its own cab face (`generator/cnCr400bf.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`gold`, `red`) | 27.35 / 25.7 m cars, 8 cars 208.9 m; 350 km/h |
+| `proc-vehicle-cr-cr400af` | Fuxing CR400AF | series, its own nose (`generator/cnCr400afNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`red`, `smart`) | 27.6 m and 25.65 m cars, 209 m for eight; 350 km/h |
+| `proc-vehicle-cr-cr400bf` | Fuxing CR400BF | series, its own nose (`generator/cnCr400bf.ts`, `cnCr400bfNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8, `livery` (`gold`, `red`) | 27.35 / 25.7 m cars, 8 cars 208.9 m; 350 km/h |
 | `proc-vehicle-cr-crh380a` | CRH380A | series, its own nose (`generator/cnCrh380a.ts`, `cnCrh380aNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the silver bullet nose; 26.5 m + 25.0 m cars; 350 km/h |
 | `proc-vehicle-cr-crh380am` | CRH380AM | series, its own bullet nose, skirts and cars (`generator/cnCrh380am.ts`), Shinkansen gauge | `unit`, `cars` 2 - 6 | 6M0T test train; 500 km/h |
 | `proc-vehicle-cr-crh2a` | CRH2A | series, Shinkansen gauge, its own E2 cab face (`generator/cnCrh2a.ts`) | `unit`, `cars` 2 - 8 | 25.7 / 25 m cars, 9.2 m E2 nose; 250 km/h |
@@ -32,8 +32,8 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-crh2e` | CRH2E | series, the CRH2A's E2 cab face with its own eye lamps and crew door (`generator/cnCrh2e.ts`), Shinkansen gauge | `unit` (`middleCar` soft sleeper), `cars` 2 - 8 (real 16) | 25.7 / 25 m cars; 9,600 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2g` | CRH2G | series, its own long cab face (`generator/cnCrh2g.ts`) on the CRH2A body, Shinkansen gauge | `unit`, `cars` 2 - 8 | 25.7 m and 25 m cars, 201.4 m for eight; 6M2T 7,200 kW (assumed); 250 km/h |
 | `proc-vehicle-cr-crh3a` | CRH3A | series, its own nose, skirts and bogies (`generator/cnCrh3a*.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Changchun sets (5253); 27.75 / 25.65 m cars, 3.24 m wide (real 3.3 m); 5,120 kW, 250 km/h |
-| `proc-vehicle-cr-crh5g` | CRH5G | series, the CRH5A's body with its own cab face (`cnCrh5g.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the enhanced sets' new nose and dark window band; 27.6 / 25.0 m, 3.2 m wide; 5,500 kW, 250 km/h |
-| `proc-vehicle-cr-crh6f` | CRH6F | series, its own cab face (`cnCrh6f.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the short suburban nose; 25.7 / 25.0 m, 3.86 m high, three bi-parting doors a side; 5,152 kW, 160 km/h |
+| `proc-vehicle-cr-crh5g` | CRH5G | series, its own body and nose (`cnCrh5g.ts`, `cnCrh5gNose.ts`, `cnCrh5gCar.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the enhanced sets' new nose and dark window band; 27.6 / 25.0 m, 3.2 m wide; 5,500 kW, 250 km/h |
+| `proc-vehicle-cr-crh6f` | CRH6F | series, its own nose (`cnCrh6fNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the long slope to an upright coupler cover; 25.7 / 25.0 m, 3.86 m high, three bi-parting doors a side; 5,152 kW, 160 km/h |
 | `proc-vehicle-cr-blue-arrow` | DJJ1 Blue Arrow | series: the power car as the coaches' lead car (`leadCar`), one cab face for it and the driving trailer (`cnBlueArrow.ts`), US gauge | `unit` (`endCar` power car, `middleCar` coach, `drivingTrailer`, `train`), `cars` 3 - 7 | power car 20.5 m, coach 25.5 m, driving trailer 25.325 m; 78 t, 4,800 kW, 200 km/h |
 | `proc-vehicle-cr-china-star` | DJJ2 China Star | series: the power car as the end car at both ends (`endSides`, `endPantograph`), its own "platypus" cab face (`cnChinaStar.ts`), Shinkansen gauge | `unit` (`endCar` power car, `middleCar` coach, `train`), `cars` 3 - 8 | power car 21.7 m, trailer 26.6 m; 78 t, 4,800 kW each, 270 km/h |
 | `proc-vehicle-cr-hxn5` | CR HXN5 | its own (`cnHxn5.ts`): GE Evolution hood, full-width Chinese cab | - | 22.295 m, Co-Co, 150 t, 4,660 kW, 120 km/h |

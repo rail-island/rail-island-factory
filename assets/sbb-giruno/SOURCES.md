@@ -1,7 +1,7 @@
 # SBB Giruno source references
 
 **Covers** - provenance of the SBB Giruno model (`proc-vehicle-sbb-giruno`): photographs and the published figures.
-**Code** - `generator/chUnits.ts` (`GIRUNO`, `GIRUNO_FACE`, `GIRUNO_SBB`)
+**Code** - `generator/sbbGiruno.ts`, `generator/sbbGirunoNose.ts`, `generator/sbbGirunoCar.ts`
 **See also** - [the reference](../../docs/models/switzerland-trains.md)
 
 ## Photographs
@@ -17,6 +17,10 @@ The model carries the running number 501 029, the unit in the Zurich photograph.
 | `photo-stadler-ec250-innotrans-2016-3.jpg` | Stadler EC250 - innoTrans 2016 (3).jpg | https://commons.wikimedia.org/wiki/File:Stadler_EC250_-_innoTrans_2016_(3).jpg | ubahnverleih | CC0 | front view: the plan's bow, the white chin under the red muzzle, the windscreen's shape and its black field |
 | `photo-sbb-rabe501.jpg` | SBB RABe501.jpg | https://commons.wikimedia.org/wiki/File:SBB_RABe501.jpg | Silesia711 | CC BY-SA 4.0 | the train: end and intermediate cars, the doors, the red stripe along every car, the dark roof |
 | `photo-sbb-giruno-by-stadler-47824067432.jpg` | SBB Giruno by Stadler (47824067432).jpg | https://commons.wikimedia.org/wiki/File:SBB_Giruno_by_Stadler_(47824067432).jpg | Kecko from Rural area of Eastern Switzerland | CC BY 2.0 | a door close up: the red leaf and its window |
+| `photo-3-ffs-b7-501-93-85-6-501-201-1-erstfeld-250617.jpg` | 3 FFS B7 501 93 85 6 501 201-1 Erstfeld 250617.jpg | https://commons.wikimedia.org/wiki/File:3_FFS_B7_501_93_85_6_501_201-1_Erstfeld_250617.jpg | NAC | CC BY-SA 4.0 | car F square from the side: its low and its high door, class strips, windows, lettering, the joint and its Jacobs bogie |
+| `photo-sbb-rabe-501-004-erlen.jpg` | SBB RABe 501 004 Erlen.jpg | https://commons.wikimedia.org/wiki/File:SBB_RABe_501_004_Erlen.jpg | Plutowiki | CC0 | the leading cars square from the side: windows, doors, the nose's profile, the roof's paint |
+| `photo-2-ffs-wr6-501-93-85-5-501-201-3-erstfeld-250617.jpg` | 2 FFS WR6 501 93 85 5 501 201-3 Erstfeld 250617.jpg | https://commons.wikimedia.org/wiki/File:2_FFS_WR6_501_93_85_5_501_201-3_Erstfeld_250617.jpg | NAC | CC BY-SA 4.0 | the restaurant car G: its red band, seven windows, loading door, lettering, a Jacobs bogie with its dampers, a raised pantograph on the next car |
+| `photo-goschenen-stadler-giruno-46805722755.jpg` | Göschenen - Stadler Giruno (46805722755).jpg | https://commons.wikimedia.org/wiki/File:G%C3%B6schenen_-_Stadler_Giruno_(46805722755).jpg | Kecko from Rural area of Eastern Switzerland | CC BY 2.0 | the nose from its other side: the chin, the paint's edges, the cab window and door, the leading bogie |
 
 ## Published figures
 

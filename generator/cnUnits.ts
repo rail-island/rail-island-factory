@@ -10,8 +10,8 @@ import { buildSeries, buildSeriesLod, seriesDesign, seriesParams } from "./shink
 import { CRH3C } from "./cnCrh3c.ts";
 import { CRH5A } from "./cnCrh5a.ts";
 import { CRH2A } from "./cnCrh2a.ts";
-import { CR400BF } from "./cnCr400bf.ts";
-import { CR400AF } from "./cnCr400af.ts";
+import { CR400BF, cr400bf, cr400bfLod } from "./cnCr400bf.ts";
+import { CR400AF, cr400af, cr400afLod } from "./cnCr400af.ts";
 import { CRH380A } from "./cnCrh380a.ts";
 import { CRH380AM, crh380amLod } from "./cnCrh380am.ts";
 import { CRH6A } from "./cnCrh6a.ts";
@@ -28,8 +28,8 @@ import { CRH1A } from "./cnCrh1a.ts";
 import { CRH3A, crh3aLod } from "./cnCrh3a.ts";
 import { CHINA_STAR_DESIGN } from "./cnChinaStar.ts";
 export { chinaStar, chinaStarLod } from "./cnChinaStar.ts";
-import { CRH6F } from "./cnCrh6f.ts";
-import { CRH5G } from "./cnCrh5g.ts";
+import { CRH6F, crh6f, crh6fLod } from "./cnCrh6f.ts";
+import { CRH5G, crh5g, crh5gLod } from "./cnCrh5g.ts";
 import { CRH2G } from "./cnCrh2g.ts";
 import { CRH1E, crh1eLod } from "./cnCrh1e.ts";
 import { BLUE_ARROW_DESIGN, blueArrow, blueArrowLod } from "./cnBlueArrow.ts";
@@ -84,10 +84,10 @@ export { CRH1E };
 
 const P_C1E = seriesParams(CRH1E);
 
-export function crCr400af(v?: ParamValues): MeshBuilder { return buildSeries(CR400AF, P.af, v); }
-export function crCr400afLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CR400AF, P.af, v); }
-export function crCr400bf(v?: ParamValues): MeshBuilder { return buildSeries(CR400BF, P.bf, v); }
-export function crCr400bfLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CR400BF, P.bf, v); }
+export function crCr400af(v?: ParamValues): MeshBuilder { return cr400af(P.af, v); }
+export function crCr400afLod(v?: ParamValues): MeshBuilder { return cr400afLod(P.af, v); }
+export function crCr400bf(v?: ParamValues): MeshBuilder { return cr400bf(P.bf, v); }
+export function crCr400bfLod(v?: ParamValues): MeshBuilder { return cr400bfLod(P.bf, v); }
 export function crCrh380a(v?: ParamValues): MeshBuilder { return buildSeries(CRH380A, P.a380, v); }
 export function crCrh380aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH380A, P.a380, v); }
 export function crCrh2a(v?: ParamValues): MeshBuilder { return buildSeries(CRH2A, P.c2a, v); }
@@ -123,10 +123,10 @@ export function crCrh1a(v?: ParamValues): MeshBuilder { return buildSeries(CRH1A
 export function crCrh1aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH1A, P_C1A, v); }
 export function crCrh3a(v?: ParamValues): MeshBuilder { return buildSeries(CRH3A, P_CRH3A, v); }
 export function crCrh3aLod(v?: ParamValues): MeshBuilder { return crh3aLod(P_CRH3A, v); }
-export function crCrh6f(v?: ParamValues): MeshBuilder { return buildSeries(CRH6F, P_CRH6F, v); }
-export function crCrh6fLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH6F, P_CRH6F, v); }
-export function crCrh5g(v?: ParamValues): MeshBuilder { return buildSeries(CRH5G, P_CRH5G, v); }
-export function crCrh5gLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH5G, P_CRH5G, v); }
+export function crCrh6f(v?: ParamValues): MeshBuilder { return crh6f(P_CRH6F, v); }
+export function crCrh6fLod(v?: ParamValues): MeshBuilder { return crh6fLod(P_CRH6F, v); }
+export function crCrh5g(v?: ParamValues): MeshBuilder { return crh5g( P_CRH5G, v); }
+export function crCrh5gLod(v?: ParamValues): MeshBuilder { return crh5gLod( P_CRH5G, v); }
 export function crCrh2g(v?: ParamValues): MeshBuilder { return buildSeries(CRH2G, P_C2G, v); }
 export function crCrh2gLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH2G, P_C2G, v); }
 export function crCrh1e(v?: ParamValues): MeshBuilder { return buildSeries(CRH1E, P_C1E, v); }

@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts` (with `esCiviaNose.ts`, `esCiviaCar.ts`), `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -17,7 +17,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 | `proc-vehicle-renfe-s130` | Alvia S-130 | series, own nose, Talgo coaches (`esS130.ts`) | `unit`, `cars` 3 - 8 | power cars 20.0 m; 72 / 18 t, 250 km/h |
 | `proc-vehicle-talgo-iii` | Talgo III | series, unpowered, tail face, single axles at the joints (`esTalgoIii.ts`) | `unit`, `cars` 3 - 8 | 11.1 m boxes on an 11.6 m pitch; 160 km/h |
 | `proc-vehicle-renfe-s120` | Renfe S-120 | series, own cab face (`esS120.ts`) | `unit`, `cars` 2 - 4, `livery` (`alvia`, `mediaDistancia`) | 27.35 / 26.13 m (106.96 m for four); 1,000 kW a car, 250 km/h |
-| `proc-vehicle-renfe-civia` | Renfe Civia | series, cab face, Jacobs (`esCivia.ts`) | `unit`, `cars` 2 - 5 | end 22.4 m, middle 17.75 m (98.05 m for five); 440 kW a car, 120 km/h |
+| `proc-vehicle-renfe-civia` | Renfe Civia | series, own nose, Jacobs (`esCivia.ts`) | `unit`, `cars` 3 - 5 | end 22.4 m, middle 17.75 m (98.05 m for five); 440 kW a car, 120 km/h |
 | `proc-vehicle-renfe-446` | Renfe 446 | series, cab face (`es446.ts`) | `unit`, `cars` 2 - 3 | M-R-M 75.99 m; 59 / 48.6 t, 2,400 kW, 100 km/h |
 | `proc-vehicle-renfe-440` | Renfe 440 | series, cab face (`es440.ts`) | `unit`, `cars` 2 - 3, `livery` (`regional`, `cercanias`) | 80.16 m; 150.4 t, 1,160 kW, 140 km/h |
 | `proc-vehicle-renfe-592` | Renfe 592 | series, cab face, diesel (`es592.ts`) | `unit`, `cars` 2 - 3, `livery` (`regional`, `mediaDistancia`) | 23.66 / 22.9 m (70.22 m); 47 / 36 t, 120 km/h |
@@ -118,13 +118,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   the band. The grey roof rises over the door and drops into the pantograph's well (its own cover on a low
   kit body); the distant model takes a taller body instead (`FAR`). Alvia (stripes end at the cover, set
   61) and Media Distancia (orange over purple across it, set 20) differ in the nose: one series each.
-- **Civia** (`esCivia.ts`). Two to five cars (A1, A5, A3, A4, A2): end cars 22.4 m, intermediates
-  17.75 m on Jacobs bogies, a trailer bogie under each cab. The face raked about 45 degrees: a dark
-  shield round a big windscreen holding the cap with "076 M", the headlight, markers and display;
-  the red frame drops round the corner lamps to the coupler cover between white cheeks. Cercanias
-  sides: a red line over the purple band sweeping into the red wedge; white double doors, two a
-  side per car (the Commons side drawing). Light grey roof with dark louvred fairings; both single
-  arms on the A3's ends. One intermediate layout (no low-floor A3); no renfe lettering.
+- **Civia** (`esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`). CAF's front, set 076, fitted on cameras
+  recovered from four photographs. Two to five cars (A1, A5, A3, A4, A2): end cars 22.4 m, intermediates
+  17.75 m on Jacobs bogies. The nose leans back about 45 degrees: a wide oval grey shield in a red hood
+  that stands over the roof's edge, almond lamps, the round coupler cover between boxy cheeks; on the side
+  a narrow crew door and a quarter pane on a dark panel. One flush dark band of glass from door to door.
+  The A3 (second car of three, third of four and five; the lone middle car) steps its band down round the
+  low-floor door and carries both pantographs. The middle cars' "076 R" follows 206's pattern.
 - **446** (`es446.ts`). The three-car Cercanias unit M-R-M of 1989, 75.99 m, 2.94 m wide, with its
   own cab face: the flat front slightly raked, the one-pane windscreen in a black surround, the red
   cap with number, display, twin headlight and markers, the white lower face with the C emblem,

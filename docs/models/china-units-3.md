@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
 **Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh1eNose.ts`, `generator/cnCrh1eCar.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh1eNose.ts`, `generator/cnCrh1eCar.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -138,83 +138,20 @@ rear one has a narrow pane ahead of its six windows (`rearEnd`). Tests: `test/cn
 
 ## The CRH5G's body
 
-`generator/cnCrh5g.ts`, measured from the photographs in `assets/cr-crh5g/` (SOURCES.md) and the
-published figures. The model is one of the twelve enhanced sets (CRH5G-5218 - 5229, 2017) with the new
-nose and the dark window band; the earlier CRH5G kept the CRH5A's nose and livery. The body, the
-section, the cars' lengths (27.6 m and 25.0 m over the couplers), the running gear and the fittings are
-the CRH5A's.
-
-- **Snout** (a cab face, `CRH5G_FACE`, 7.0 m long): one smooth convex profile, no step, lip or knob. The
-  tip is the big coupler cover's round front 1.15 m up; below it the underside tucks back to the spoiler
-  0.75 m behind the tip; above it the face leans back ever more steeply over the cover's top (1.78 m up,
-  0.3 m back), the lamps and the grille to the windscreen's foot (2.45 m up, 1.17 m back), the glass
-  leaning back at about 25 degrees to its head (3.35 m up, 3.1 m back), the white cab roof over it to the
-  crown. In plan one elliptic corner over the whole half width, reaching full width 2.6 m back low down.
-  The **coupler cover** is the snout's own lower part: only its seam is drawn (a thin dark line flush
-  with the face, seen head-on a rounded square 2.84 m wide, 0.58 - 1.78 m up, its top just under the
-  lamps' inner ends) and its split down the middle; `test/crh5gNose.test.ts` keeps the side profile
-  convex.
-- **Paint on the face**: a separate dark windscreen (2.45 - 3.35 m, a dark rim, a lighter pane, two
-  wipers) under the white cab roof, its rear corner 4.85 m back on the side; a light grille with two
-  slots between the lamps just under it; two lamp lozenges slanting up to the corners (black housing,
-  clear lens, a head lamp outside and a red lamp inside).
-- **Livery** `crh` (one, so no `livery` parameter): white; the dark band 1.97 - 3.08 m along every car,
-  its front on the nose a straight edge leaning forward (1.97 m up 4.75 m behind the tip, 2.44 m up
-  4.19 m back), its head curving back to the band's top at 6.4 m, the cab side window (5.2 - 6.1 m back,
-  2.36 - 2.95 m up) inside it; two dark chevrons ahead (a parallelogram and a triangle, rear edges
-  parallel to the band's front, the triangle's point 3.07 m back, 1.86 m up); a white line, then the blue
-  stripe 1.72 - 1.84 m thinning to a point 2.2 m behind the tip; white doors with the stripe over them;
-  the passenger windows a lighter glass in the band; "CRH" in white ahead of the first door; number
-  CRH5G-5228 (photographed). The distant model keeps the nose white ahead of the band (`lodSideFields`).
-- **Sides**: the end car's single door 9.0 - 9.9 m behind the tip, a narrow pane, six windows 1.2 m wide
-  1.85 m apart, the rear blank (no rear door, as on photo-crh5g-5227); the intermediate cars as the
-  CRH5A's.
-- **Running gear and roof**: the leading bogie 6.2 m behind the tip (under the face's skirt, listed in
-  `COVERED` in test/worldTrainsSuite.ts as the CRH5A), 19.0 m bogie centres; an air-conditioning hood on
-  the cab roof just behind the face (6.6 - 9.4 m) and one at the end car's rear, one on each intermediate
-  car; single-arm pantographs on the Tp cars (third and third from last), as the CRH5A.
-- **Figures**: 613 seats (48 / 90 / 90 / 77 / 63 / 90 / 90 / 65; the end car 56, an intermediate car 83
-  on average), 5,500 kW, 250 km/h, 59 / 56 t a car (about 460 t; the CRH5A's 451 t plus the cold and sand
-  equipment, no published figure).
-- **Still differs**: no true side-on photograph of an enhanced set was found, so the nose's lengths come
-  from a projective fit on an oblique photograph and rendering the model in the same view (about +-0.3 m);
-  the 和谐号 lettering under the windscreen is left out; the distant model drops the thin blue stripe.
+One of the twelve enhanced sets (CRH5G-5218 - 5229, 2017), with its own nose and body, not the CRH5A's.
+`generator/cnCrh5gNose.ts` draws the nose as two cut skins (hull and skirt) with the paint cut into them, traced with
+cameras fitted together to four photographs (`assets/cr-crh5g/SOURCES.md`; about 3 cm); its measurements stand
+beside the tables. `generator/cnCrh5gCar.ts` draws the skirts, doors, lettering and roof, `cnCrh5g.ts` the paint and
+the train: pantographs on the third car and the third from last, the front one raised. 27.6 / 25.0 m over the
+couplers, 5,500 kW, 250 km/h, 59 / 56 t a car (about 460 t, estimated from the CRH5A's 451 t). Guessed: the roofs of
+the cars no photograph shows. Tests: `test/face-cr-crh5g.test.ts`, `test/crh5gNose.test.ts` (the convex side profile).
 
 ## The CRH6F's body
 
-`generator/cnCrh6f.ts`, measured on the side-on photograph of CRH6F-0475 in `assets/cr-crh6f/` (SOURCES.md;
-40 px/m along the side, 39.4 px/m up) and the three-quarter photographs of 0477, 0418 and 0411, set to the
-published figures: end car 25.7 m and intermediate cars 25.0 m over the couplers (201.4 m for eight),
-3.86 m high, 3.3 m wide (drawn 3.24 m, as the CRH6A), 0.86 m wheels on a 2.5 m wheelbase, 17.9 m bogie centres.
-
-- **Nose** (a cab face, `CRH6F_FACE`, 3.4 m to the join): shorter and blunter than the CRH6A's. One smooth
-  convex curve from the coupler cover's front (the tip, 1.22 m up) through 2.0 m up 0.35 m back, 2.6 m up
-  0.9 m back, 3.5 m up 2.1 m back to the crown 3.4 m behind the tip; the cover is one surface with the
-  nose, its seam (flat top 2.0 m up, sides down to 0.75 m, a split down its middle) only a thin dark line.
-  In plan a round snout low down (an elliptic corner over the whole half width, 2.2 m deep), a broad face
-  with 0.65 m corners over the windscreen.
-- **Face paint**: the dark grey canopy across the face (1.14 m either side of the centre) from the lamp
-  housing over the windscreen and the cab roof; the windscreen 2.53 - 3.6 m up in a thin light frame, one
-  wiper; the dark lamp housing 2.03 - 2.44 m with a grey lens strip, six headlamps and a red tail line; the
-  slanted cab side window 1.33 - 2.59 m back, 2.63 - 3.31 m up; grey under the cover below 0.8 m.
-- **Livery** `jinshan` (the Jinshan Railway's CRH6F-0475): white; the dark band 1.93 - 2.94 m ending in a point
-  2.58 m up 2.69 m behind the tip, framed 0.04 - 0.21 m ahead by a blue chevron and 0.27 - 0.44 m ahead by an
-  orange one, their arms running on to 3.07 m; the blue line 1.79 - 1.85 m under the band, which the lower
-  blue arm becomes; a blue swoosh low on the nose from 1.4 m up 0.4 m back, cresting 1.72 m up 1.5 m back, to
-  a point 5.2 m back; the grey skirt below 0.98 m. Each chevron is two sweeps (its lower and upper arm): a
-  face paint layer may cover only one interval up any column of the face.
-- **Sides**: wide bi-parting plug doors 1.7 m wide (1.15 - 3.27 m, the real sill 1.05 m raised so that the
-  step plate stays in the gauge), a narrow round-cornered window in each leaf; equally spaced for platform
-  screen doors: on the end car at 12.0 and 20.65 m behind the tip (the second over the rear bogie), the
-  narrow cab door 3.42 m back; on the intermediate cars three, centred 4.25, 12.5 and 20.75 m behind the
-  coupling plane. Windows 1.36 m wide, 2.07 m apart: two between the cab door and the first door, three
-  between the doors, a narrow 0.73 m pane at each end of an intermediate car; the end car's rear end blank.
-- **Running gear and roof**: the end car's bogies 3.9 m (under the cab door) and 21.8 m behind the tip; the
-  long low equipment fairing 6.4 - 19.4 m on the end car, 4 - 16 m on the others; single-arm pantographs on
-  the kit's cars (cars 3 and 6 of eight, as the real Tp cars).
-- **Still differs**: the swoosh's thin orange underline is left out (the face's triangle budget); the real
-  cover stands a little proud of the face round its seam, drawn flush (one smooth surface); the empty
-  weights are estimates.
+`generator/cnCrh6f.ts` (paint, layout), `cnCrh6fNose.ts` (nose to 5.95 m back, skirt chart) and `cnCrh6fCar.ts` (skirts, roof, fittings); the measurements stand in the modules.
+Measured with cameras fitted together to the five photographs in `assets/cr-crh6f/` (0475, 0477, 0418 twice, 0411), 3.3 m wide drawn 3.24 m; livery `jinshan` is CRH6F-0475's.
+The nose is a chart cut along its paint, technique and cutter from the CRH380CL ([china-units-2.md](china-units-2.md)); the kit's cab face stays open behind it.
+**Still differs**: the intermediate cars' roofs and skirts are read from two oblique views, the pantograph's own car only from afar; the coach numbers (ZE 0475xx) are left out; the empty weights are estimates.
 
 ## The DJJ1 Blue Arrow's body
 
@@ -226,31 +163,11 @@ CR200J: the coaches and the driving trailer are one series (`BLUE_ARROW`, unwire
 car (`leadCar`); a train is the power car, `cars` - 2 coaches and the driving trailer, turned. Unit values
 `endCar` (power car, the default), `middleCar`, `drivingTrailer`, `train` (`cars` 3 - 7, 4 the default).
 
-- **Size.** Power car 20.5 m, coach 25.5 m, driving trailer 25.325 m over the couplers (published; the
-  set 173.33 m); 3.1 m wide (3.104 m); roofs 3.95 m (power car) and 4.0 m, drawn to the US gauge.
-- **Nose.** One cab face for both cab cars, its centre line measured on the side-on photograph of 0001A
-  (about 44.5 px/m): a rounded bumper (its front 1.0 m up) tucking under to the skirt, the face rising at
-  about 45 degrees past the lamp windows (2.5 m, 0.85 m back) to the windscreen's foot (2.92 m, 1.4 m
-  back), the windscreen raked about 30 degrees to its head (3.48 m, 2.4 m back), the canopy rounding over to
-  the roof 4.4 m behind the tip. In plan big corners (1.15 - 1.25 m radius, 1.2 - 1.3 m deep) and almost no
-  vee (bulge 0.05 m): one smooth convex surface; the coupler hatch is only a seam (a thin line arching over
-  the bumper from the teal line, its top at 1.6 m), never a lump.
-- **Face paint.** White; the grey canopy from under the windscreens over the crown and back past the cab
-  side window; two windscreens either side of a broad pillar in dark frames; three lamp windows (the head
-  lamps' clear covers at the sides, a dark marker window in the middle); the navy arrow and "ARROW" under
-  the right lamp; the teal line (0.92 - 1.02 m) along the bumper's lower edge, grey under it.
-- **Livery.** White over a navy line (1.45 - 1.62 m) along every car with grey under it; on both cab cars
-  the line sweeps down the nose's flank (from 4.9 m behind the tip) to the bumper's teal line.
-- **Power car.** The cab side window 2.2 - 2.9 m behind the tip (2.2 - 2.9 m up), one crew door 5.1 m behind
-  the tip, plain sides ("GUANGSHEN RAILWAY", DJJ1-0007A); louvres along both roof edges over 4.0 - 17.6 m;
-  two single-arm pantographs, the rear one (14.8 m) raised, the front one (6.2 m) folded, the breaker and roof
-  line between them; Bo-Bo bogies 10.5 m apart (estimated) on 1.05 m wheels, 2.8 m wheelbase, the leading one
-  showing through a wheel cut in the nose's skirt. 78 t, 4,800 kW, 200 km/h.
-- **Coaches.** A door at each end, thirteen 1.1 m windows 1.62 m apart in a dark band, an air-conditioning
-  unit over each end; bogies 18 m apart. 45 t (estimated), 67 seats on average.
-- **Driving trailer.** The nose, the cab side window, a crew door 5.15 m behind the tip, two small windows,
-  a door 10.8 m behind the tip, six windows 1.75 m apart from 12.3 m and the rear door; bogies 17.5 m apart.
-  47 t (estimated), 78 seats.
+- **Measured** with cameras fitted together to four photographs: `cnBlueArrowNose.ts` (surface, paint; `cnBlueArrowMarks.ts` the marks) and `cnBlueArrowCar.ts` (sides, roofs, skirts, bogies) hold the numbers as comments.
+- **Nose.** A round bumper with the hatch's joints and a teal line, a straight face with two lamp windows and the emblem, upright windscreens low in a grey canopy that dips round them in a bowl 0.45 m below the panes.
+- **Paint.** A navy band (1.38 - 1.70 m) along every car, sweeping down the nose; the Guangshen name 0.48 m high behind its red logo; the red number under the cab's window.
+- **Cars.** Power car roof 3.95 m, twelve louvres a side, bogies 10.75 m apart (from their bays); coach roof 4.05 m, one 21 m window band with nine 1.33 m windows; deep skirts between the bogies, slanting at the rear.
+- **Differs.** The driving trailer's windows and number, the weights and the axles' places are estimates.
 
 ## The DJJ2 China Star's body
 
