@@ -107,7 +107,7 @@ export const CLASSIC_GREEN_PARAMS: readonly ParamSpec[] = [
 ];
 export function csdClassicGreenCoach(params?: ParamValues): MeshBuilder {
   const { variant } = resolveParams(CLASSIC_GREEN_PARAMS, params);
-  return yCoach(variant === "classA" ? "A" : "B");
+  return buildYCoach(greenSpec(variant).spec, greenSpec(variant).details);
 }
 ```
 

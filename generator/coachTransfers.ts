@@ -100,8 +100,8 @@ const bmo = (key: string, title: string, livery: string): CoachTransfer => ({
 });
 
 export const COACH_TRANSFERS: readonly CoachTransfer[] = [
-  { key: "csd_a", title: "CSD A", id: "proc-vehicle-csd-classic-green-coach", params: { variant: "classA" }, folder: "csd-classic-green", native: "native/csd_a", centre: 12.25, report: "COMPARISON-class-a.md" },
-  { key: "csd_b", title: "CSD B", id: "proc-vehicle-csd-classic-green-coach", params: { variant: "classB" }, folder: "csd-classic-green", native: "native/csd_b", centre: 12.25, report: "COMPARISON-class-b.md" },
+  { key: "csd_a", title: "CSD A", id: "proc-vehicle-csd-classic-green-coach", params: { variant: "classA" }, folder: "csd-classic-green", native: "native/csd_a", centre: 12.25, report: "COMPARISON-class-a.md", doc: { code: ["generator/csdGreenCoach.ts", "generator/cdYCoachBody.ts"], title: "CSD coaches", path: "docs/models/csd-coaches.md" } },
+  { key: "csd_b", title: "CSD B", id: "proc-vehicle-csd-classic-green-coach", params: { variant: "classB" }, folder: "csd-classic-green", native: "native/csd_b", centre: 12.25, report: "COMPARISON-class-b.md", doc: { code: ["generator/csdGreenCoach.ts", "generator/cdYCoachBody.ts"], title: "CSD coaches", path: "docs/models/csd-coaches.md" } },
   { key: "csd_balm", title: "CSD Balm", id: "proc-vehicle-csd-balm", folder: "csd-balm", native: "native", centre: 9.55, report: "COMPARISON.md" },
   { key: "csd_bam", title: "CSD Bam", id: "proc-vehicle-csd-bam", folder: "csd-bam", native: "native", centre: 11.15, report: "COMPARISON.md" },
   { key: "csd_bdmtee", title: "CSD Bdmtee", id: "proc-vehicle-csd-bdmtee", folder: "csd-bdmtee", native: "native", centre: 13.2, report: "COMPARISON.md" },

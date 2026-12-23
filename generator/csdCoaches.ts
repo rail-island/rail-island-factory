@@ -10,10 +10,11 @@ import { ngon, type MeshBuilder } from "./meshBuilder.ts";
 import { block, side } from "./vehicleParts.ts";
 import { Coach, px, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { csdDsk, DSK_NUMBER } from "./csdDsk.ts";
+import { csdClassicGreenCoach } from "./csdGreenCoach.ts";
 import type { DoorMotion } from "./doors.ts";
-import { resolveParams, type CatalogFields, type ParamSpec, type ParamValues } from "./design.ts";
+import { type CatalogFields, type ParamSpec } from "./design.ts";
 
-export { csdDsk };
+export { csdClassicGreenCoach, csdDsk };
 
 /** The game-catalog fields of the coaches: rail vehicles in their own pool. */
 export const COACH_CATALOG: CatalogFields = {
@@ -32,7 +33,7 @@ export const COACH_CATALOG: CatalogFields = {
  */
 export const RUNNING_NUMBERS = {
   classA: { number: "51 54 19-41 068-0", source: "Commons description of photo-a-51-54-19-41-068-0-side-praha-2009.jpg (not legible in the photo)" },
-  classB: { number: "51 54 20-41 866-4", source: "read from photo-b-y-side-praha-2014.jpg; the serial's first digit is blurred, 866 is the reading the printed check digit 4 confirms" },
+  classB: { number: "51 54 20-41 322-8", source: "legible on photo-rd-250817-stanice-mseno-vlak-kzc-2.jpg, a preserved Ba in this very livery" },
   balm: { number: "70 54 28-05 676-0", source: "legible on photo-balm-020-original-livery-side-2016.jpg (Balm in the original livery)" },
   bam: { number: "Bam 5159", source: "legible on photo-bam-5159-side-praha-2014.jpg" },
   bdmtee: { number: "50 54 22-44 268-9", source: "legible on photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg (a later Bdmtee275 rebuild of the type)" },
@@ -161,100 +162,9 @@ export function roofVents(c: Coach, list: Array<[number, number]>, y0: number, y
   });
 }
 
-// --- the Y-type coaches A and B (24.5 m) ---------------------------------------
+// --- the Y-type coaches A and B (24.5 m), drawn by csdGreenCoach.ts -------------
 
 export const Y_SECTION: Pt[] = [[1.5, 0.9], [-1.5, 0.9], [-1.5, 3.2], [-1.3, 3.6], [-1, 3.9], [-0.6, 4.1], [0, 4.2], [0.6, 4.1], [1, 3.9], [1.3, 3.6], [1.5, 3.2]];
-
-function yCoach(kind: "A" | "B"): MeshBuilder {
-  const H = 5;
-  const c = new Coach(
-    {
-      green: { color: "#1b4529", roughness: 0.55 },
-      yellow: { color: "#c7bd2a", roughness: 0.5 },
-      roof: { color: "#7d7f80", roughness: 0.75 },
-      frame: { color: "#b0b0b0", metallic: 0.2, roughness: 0.45 },
-    },
-    12.25,
-  );
-  const m = c.m;
-  const body: Volume = {
-    name: "body",
-    section: Y_SECTION,
-    plan: [[0.2, 1.4], [1.6, 1.5], [22.9, 1.5], [24.3, 1.4]],
-    top: [[0.2, 4.0], [0.4, 4.2], [24.1, 4.2], [24.3, 4.0]],
-    bands: [[0.9, 3.1, "green"], [3.1, 3.2, "yellow"], [3.2, 4.3, "roof"]],
-    endPaint: "green",
-  };
-  const entrances = [
-    { box: [3, 19, 14, 38] as PxBox, glass: [[9, 20, 13, 29]] as PxBox[] },
-    { box: [231, 19, 242, 38] as PxBox, glass: [[232, 20, 236, 29]] as PxBox[] },
-  ];
-  doorways(c, body, H, entrances);
-  m.scope("body", () => {
-    c.volume(body);
-    const compartments: PxBox[] =
-      kind === "A"
-        ? Array.from({ length: 9 }, (_, k): PxBox => [32 + 21 * k, 19, 45 + 21 * k, 30])
-        : Array.from({ length: 10 }, (_, k): PxBox => [30 + 19 * k, 19, 43 + 19 * k, 30]);
-    onSides(
-      c,
-      windows(c, body, H, [[[18, 19, 26, 30], "frosted"], ...compartments, [[219, 19, 227, 30], "frosted"]], { fw: 0.08, sash: () => 2.5 }),
-      // one leaf each, swinging inward on the jamb toward the nearer end
-      doors(c, body, H, entrances, "green", { fw: 0.04, opens: (i) => ({ kind: "swing", leaves: 1, from: i === 0 ? "low" : "high" }) }),
-      (s) =>
-        m.scope("class marks", () => {
-          c.numeral(body, s, kind === "A" ? "1" : "2", kind === "A" ? 2.85 : 2.75, 2.35, 0.55);
-          c.numeral(body, s, kind === "A" ? "1" : "2", kind === "A" ? 21.4 : 21.6, 2.35, 0.55);
-        }),
-      (s) =>
-        m.scope("handrails", () => {
-          for (const x of [1.57, 22.87]) c.handrail(body, s, x, 1.3, 2.05);
-        }),
-      // native rows 30..35 carry the centre inscription
-      numberPlate(c, body, 12.25, 1.45, RUNNING_NUMBERS[kind === "A" ? "classA" : "classB"].number),
-    );
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => {
-      const wall = e > 0 ? 24.3 : 0.2;
-      const head = e > 0 ? 24.5 : 0;
-      const fb = (b: PxBox) => (e > 0 ? mirror(fpx(b, H)) : fpx(b, H));
-      m.scope("gangway", () => gangway(c, e, wall, head + -e * 0.01, H));
-      m.scope("end door", () => {
-        c.door(body, e, fb([9, 19, 21, 37]), "green", { end: true });
-        for (const [k, b] of ([[10, 20, 13, 29], [17, 20, 20, 29]] as PxBox[]).entries())
-          m.scope(`window ${k + 1}`, () => c.window(body, e, fb(b), { end: true, fw: 0.04 }));
-      });
-      m.scope("tail lamps", () => {
-        for (const [k, z] of [-1, 1].entries()) m.scope(`lamp ${k + 1}`, () => lamp(c, body, e, z * 1.0, 1.5, 0.09, "lampRed"));
-      });
-      m.scope("headstock", () => headstock(c, e, wall, 0.66, 0.92, 1.4));
-      m.scope("buffers", () => c.buffers(e, head, wall));
-      m.scope("coupling", () => c.coupling(e, head + -e * 0.02, wall));
-      m.scope("steps", () => {
-        const [x0, x1] = e > 0 ? [23.0, 24.1] : [0.4, 1.5];
-        for (const s of sides) {
-          for (const y of [0.5, 0.74]) block(m, "steel", c.X(x0), c.X(x1), y, y + 0.04, ...side(s, 1.06, 1.42));
-          for (const x of [x0 + 0.03, x1 - 0.07]) block(m, "underframe", c.X(x), c.X(x + 0.04), 0.46, 0.9, ...side(s, 1.08, 1.36));
-        }
-      });
-    });
-  m.scope("underframe", () => {
-    block(m, "underframe", c.X(1.0), c.X(23.5), 0.72, 0.9, -1.2, 1.2);
-    for (const poly of [
-      [[6.3, 0.3], [10.9, 0.3], [10.9, 0.9], [6.3, 0.9]],
-      [[11.4, 0.6], [13.1, 0.6], [13.1, 0.9], [11.4, 0.9]],
-      [[14.2, 0.4], [18.5, 0.4], [18.5, 0.9], [14.2, 0.9]],
-    ] as Pt[][])
-      c.sideSweep("underframe", poly, -1.15, 1.15);
-  });
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.bogie(3.7, 2.5, 0.45, 0.9));
-    m.scope("bogie 2", () => c.bogie(20.8, 2.5, 0.45, 0.9));
-  });
-  m.scope("roof equipment", () => roofVents(c, [[2.2, 2.8], [21.7, 22.3]], 4.1, 4.27, 0.3));
-  return m;
-}
 
 /** The classic green Y-type coach's one parameter: the 1st class A or the 2nd class B. */
 export const CLASSIC_GREEN_PARAMS: readonly ParamSpec[] = [
@@ -268,12 +178,6 @@ export const CLASSIC_GREEN_PARAMS: readonly ParamSpec[] = [
     ],
   },
 ];
-
-/** CSD A and CSD B as one parametric design (vlakosimdb csd_a, csd_b): `variant` picks the class. */
-export function csdClassicGreenCoach(params?: ParamValues): MeshBuilder {
-  const { variant } = resolveParams(CLASSIC_GREEN_PARAMS, params);
-  return yCoach(variant === "classA" ? "A" : "B");
-}
 
 // --- Bdmtee (26.4 m, two pairs of double doors) ---------------------------------
 

@@ -70,6 +70,8 @@ export interface YDetails {
   crown?: number;
   /** Draws a door that does not open (a luggage door) in place of the entrance door's leaf. */
   wideDoor?: (c: Coach, body: Volume, s: number, d: DoorSpec, paint: Paint[]) => void;
+  /** Draws the side's lettering in place of the number with the type under it (csdGreenCoach.ts). */
+  lettering?: (c: Coach, body: Volume, s: number) => void;
   /** Draws more on side s after the shared fittings (a lookout bay, a louvre). */
   sideExtras?: (c: Coach, body: Volume, s: number) => void;
 }
@@ -403,7 +405,8 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
             // read left to right from outside: toward +x on the +z side, toward -x on the -z side
             m.facets(spec.emblem!.mat, emblem(s > 0 ? c.X(x0) : c.X(x0 + w), (b.y0 + b.y1) / 2 - h / 2, h, s < 0).map(([u, vv]): Vec3 => [u, vv, s * (hw0 + 0.007)]), [0, 0, s]);
           });
-        m.scope("running number", () => {
+        if (det.lettering) det.lettering(c, body, s);
+        else m.scope("running number", () => {
           const x = sp.numberAt / 10;
           c.inscription(body, s, x, det.type ? [{ text: spec.number, y: spec.numberY, h: 0.1 }, { text: det.type, y: spec.numberY - 0.19, h: 0.1 }] : [{ text: spec.number, y: spec.numberY, h: 0.1 }], 0.006, spec.numberMat);
           decal(c, body, spec.numberMat, s, boxPoly({ x0: x - 0.3, x1: x + 0.3, y0: spec.numberY - 0.035, y1: spec.numberY - 0.02 }), 0.006);
