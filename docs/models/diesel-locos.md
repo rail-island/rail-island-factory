@@ -1,14 +1,14 @@
 # Czech mainline diesel locomotives
 
-**Covers** - the six diesel designs transferred from vlakosimdb: the T 478 "Brejlovec" `veh-cd-750` (CD 750 / 753 / 754) and "Bardotka" `veh-cd-749` (CD 749), two bodies drawn by one builder, the M62 `veh-cd-781`, the T 679.0 `veh-csd-t679-0`, the T 499.0 `veh-csd-t499` and the hood unit `veh-cd-771`; the shared diesel toolkit (the carbody lofted in plan, panels on its ends and sides, Bo'Bo' and Co'Co' bogies), liveries, the native comparison, deviations and tests.
-**Code** - `generator/dieselLocos.ts` (`DIESEL_LOCOS`), `generator/dieselParts.ts`, `generator/cd750.ts`, `generator/t478Brejlovec.ts`, `generator/cdCargo7537.ts`, `generator/cd749.ts`, `generator/cd781.ts`, `generator/csdT679.ts`, `generator/csdT679Body.ts`, `generator/csdT679Under.ts`, `generator/csdT499.ts`, `generator/cd771.ts`, `generator/cd771Body.ts`, `generator/cd771Under.ts`, `generator/dieselComparison.ts`, `generator/dieselReport.ts`, `test/dieselLocos.test.ts`, `test/face-cd771.test.ts`, `test/face-csdT679.test.ts`, `assets/cd-750/`, `assets/cd-781/`, `assets/csd-t679/`, `assets/csd-t499/`, `assets/cd-771/`
+**Covers** - the six diesel designs transferred from vlakosimdb: the T 478 "Brejlovec" `veh-cd-750` (CD 750 / 753 / 754) and "Bardotka" `veh-cd-749` (CD 749), two bodies with a builder each, the M62 `veh-cd-781`, the T 679.0 `veh-csd-t679-0`, the T 499.0 `veh-csd-t499` and the hood unit `veh-cd-771`; the shared diesel toolkit (the carbody lofted in plan, panels on its ends and sides, Bo'Bo' and Co'Co' bogies), liveries, the native comparison, deviations and tests.
+**Code** - `generator/dieselLocos.ts` (`DIESEL_LOCOS`), `generator/dieselParts.ts`, `generator/cd750.ts`, `generator/cd750Body.ts`, `generator/cd750Under.ts`, `generator/cd750Loco.ts`, `generator/cd750Letters.ts`, `generator/cdCargo7537.ts`, `generator/cd749.ts`, `generator/cd781.ts`, `generator/csdT679.ts`, `generator/csdT679Body.ts`, `generator/csdT679Under.ts`, `generator/csdT499.ts`, `generator/cd771.ts`, `generator/cd771Body.ts`, `generator/cd771Under.ts`, `generator/dieselComparison.ts`, `generator/dieselReport.ts`, `test/dieselLocos.test.ts`, `test/face-cd-750.test.ts`, `test/face-cd771.test.ts`, `test/face-csdT679.test.ts`, `assets/cd-750/`, `assets/cd-781/`, `assets/csd-t679/`, `assets/csd-t499/`, `assets/cd-771/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [loco-liveries.md](loco-liveries.md), [cd-230.md](cd-230.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
 
 | id | title | `livery` values (vlakosimdb model) | over buffers | triangles |
 |---|---|---|---|---|
-| `veh-cd-750` | CD 750 / 753 / 754 Brejlovec | `cd750` (default, `cd_750`), `cd750No308` (`cd_750_308`), `cd753` (`cd_753`), `cd754` (`cd_754`), `cd754No013` (`cd_754_013`), `cd754Blue` (photograph), `cdCargo7537` (the CD Cargo 753.7 rebuild, photographs; 16.66 m, 11,630 triangles) | 16.54 m | 10,500 .. 11,000 |
+| `veh-cd-750` | CD 750 / 753 / 754 Brejlovec | `cd750` (default, `cd_750`), `cd750No308` (`cd_750_308`), `cd753` (`cd_753`), `cd754` (`cd_754`), `cd754No013` (`cd_754_013`), `cd754Blue` (photograph), `cdCargo7537` (the CD Cargo 753.7 rebuild, photographs; 16.66 m, 15,116 triangles) | 16.54 m | 14,180 .. 15,650 |
 | `veh-cd-749` | CD 749 Bardotka | `cd749` (default, `cd_749`), `cd749No264` and `cd749No121` (from photographs, on the `cd_749` body) | 16.50 m | 10,400 .. 10,600 |
 | `veh-cd-781` | CD 781 Sergej | `cd781` (default, `cd_781`), `cd781No462` (`cd_781_462`) | 17.55 m | 12,500 .. 12,700 |
 | `veh-csd-t679-0` | CSD T 679.0 Pomeranc | fixed (`csd_t_679`) | 18.00 m | 15,650 |
@@ -28,16 +28,18 @@ webapp's `db/archived.json`. The vlakosimdb model `csd_t_679` turned out not to
 be the T 679.1 (M62, `veh-cd-781`) but the T 679.0 "Pomeranc"
 (`assets/csd-t679/SOURCES.md`), so it is its own design.
 
-### Two designs, one builder
+### Two designs, two builders
 
 The T 478.3 / 478.4 "Brejlovec" (753, 750, 754) and the T 478.1 "Bardotka" (749)
-share the frame, bogies and machine room but not the cab: the Brejlovec has a
-square face with a 0.1 m V and the roof sloping down to a headlight housing; the
-Bardotka's nose leans out 0.4 m under the windscreen and the roof's brow
-overhangs it. A different body makes a different model, so they are two designs:
-`veh-cd-750` (`cd750.ts`) and `veh-cd-749` (`cd749.ts`), each with its own
-`livery` parameter. Both are drawn by `buildT478` in `cd750.ts`; each livery
-names its body (`Cd750Livery.body`). The ids and values are contract.
+differ in the cab: the Bardotka's nose leans out 0.4 m under the windscreen and the
+roof's brow overhangs it. They are two designs, `veh-cd-750` (`cd750.ts`) and
+`veh-cd-749` (`cd749.ts`), each with its own `livery` parameter; the ids and values
+are contract. `buildT478` in `cd750.ts` draws the Bardotka. The Brejlovec is measured
+on photographs (`cd750Body.ts`, `cd750Under.ts`): the overhanging "spectacles" frame
+round the windscreen, a round top lamp on it between two horns, six round portholes over
+the ribbed side, tall louvres by cab 2, the raised hood with its louvres. `cd750Loco.ts`
+adds the class's own: one square exhaust and flush fans (750, 753), twin stacks and fan
+domes (754).
 
 The CD 749 was once a `cd749` livery of `veh-cd-750`; the legacy models
 `train-loco-diesel-cd-749` and `cd-751` now map to `veh-cd-749` with its default
@@ -47,12 +49,12 @@ is the vlakosimdb `cd_749`; `cd749No264` (green and cream with the maroon roof,
 photographs (`assets/cd-750/SOURCES.md`, `PHOTOS.md`). On `veh-cd-750`,
 `cd754Blue` (CD 754 blue, 754 045-3, the 754's power) is CD's current blue (the
 Najbrt scheme) read from `photo-754-045-cd-blue.jpg`: light blue over a white
-band from the frame to 1.9 m (round the noses too), a white line under the
-machine room's cant (3.5 - 3.6 m), the navy frame, ploughs, roof and headlight
+band from the frame to 1.95 m (round the noses too), a white gutter over the
+machine room's windows (3.3 - 3.4 m), the navy frame, ploughs, roof and headlight
 housings, the white windscreen surround, white emblems on the noses and, with
 the "České dráhy" lettering (`wordmark`, [lettering.md](lettering.md)) after it,
-on the sides behind the radiator (`emblemX`), white plates with navy figures
-(`numberInk`).
+on the sides, white front plates with navy figures
+and the number on the frame.
 
 ## CD Cargo 753.7 (`livery: cdCargo7537`)
 
@@ -79,10 +81,8 @@ cabs. What the rebuild changed is in the roof and the machine room's sides, and 
 
 The value `cdCargo7537` of `veh-cd-750`'s `livery` (title "CD Cargo 753.7"; it was a draft design of its
 own, `proc-vehicle-cd-cargo-753-7`, before it was folded in here). `cd750` and `cd750Lod` hand it to
-`cdCargo7537` / `cdCargo7537Lod` (`cdCargo7537.ts`) rather than `buildT478`: the body geometry is the
-750's (`BREJLOVEC`, moved to `t478Brejlovec.ts` so the two modules do not import each other; every
-other livery is byte-identical), with its frame section, bogie spec and windscreen panes; everything
-else is that module's own. Its game figures are a variant of the design's (72 t, 1,455 kW), its
+`cdCargo7537` / `cdCargo7537Lod` (`cdCargo7537.ts`), which draws the 750's body and running gear
+(`cd750Body.ts`, `cd750Under.ts`) with its own roof gear, sides and paint. Its game figures are a variant of the design's (72 t, 1,455 kW), its
 year 2010, its OpenTTD preset one more `livery` preset, its photographs in `assets/cd-750/`
 (SOURCES.md, "CD Cargo 753.7"). Source x `s` runs 0 .. 15.3 m from cab 1
 (-X) to cab 2 (+X), X = s - 7.65; cab 2 is the end by the cooler, which the default three-quarter view
@@ -115,18 +115,14 @@ surround, twin lamps at |z| 0.68 and 0.95 m beside the red plate (1.42 m), squar
 16.66 m over them, the plough white with thirteen black stripes and a yellow foot (head-on
 photo-cdc-753752-novybor.jpg). Colours were sampled on the photographs.
 
-Triangles: 11,630 full, 98 in the distant model (the 750's distant body in CD Cargo paint, the hood,
+Triangles: 15,116 full, 94 in the distant model (the 750's distant body in CD Cargo paint, the hood,
 headlight housings, frame, ploughs, tank and bogies).
 
 ### What still differs
 
-- The lettering font has capitals only: "Cargo" reads CARGO, and the ING and CZ LOKO signs are plain
-  text (no lion, no oval).
-- The side ribbing is nine painted lines, not pressed ribs; the cooler's slats are painted gaps.
-- The body's profile is the 750's (vertical sides to 3.6 m); on the side photograph the side wall's top
-  line and the frame's top read about 0.1 m lower and higher respectively. The shared geometry is kept.
-- Small fittings left out: the cab-number "1" / "2", the step plates on the buffer beams, the sanding
-  boxes and the hoses' detail, the remote-control socket labels.
+- The ING sign has no lion.
+- Small fittings left out: the cab-number "1" / "2", the frame's data panels, the sanding boxes, the
+  remote-control socket labels.
 
 ## The diesel toolkit (`dieselParts.ts`)
 
@@ -182,7 +178,7 @@ model as `native/baseline.json`. Mean absolute error, baseline to final:
 
 | design | boxes | baseline MAE (pp) | final MAE (pp) |
 |---|---:|---:|---:|
-| `veh-cd-750` | 60 | 0.697 | 0.53 |
+| `veh-cd-750` | 60 | 0.697 | 0.72 |
 | `veh-cd-781` | 35 | 1.408 | 0.86 |
 | `veh-csd-t679-0` | 27 | 0.746 | 0.27 |
 | `veh-csd-t499` | 29 | 0.815 | 0.78 |
@@ -209,9 +205,7 @@ The remaining larger rows are the deliberate departures below.
   the BMPs do not show.
 - `cd754Blue` is painted on the Brejlovec body as built: the photographed,
   modernised 754 045 has oval machine-room windows, which the model does not
-  draw; its emblem and lettering stand at the same place on both sides (the
-  photo shows the left side), the front emblem centred (the photo: left of the
-  middle), the side plate on the body (the photo: the number on the frame).
+  draw; its emblem is centred on the nose (the photo: left of the middle).
 
 ## Tests
 
@@ -221,5 +215,5 @@ length over buffers, pivots, axle positions, wheel size and gauge; the
 Bardotka's nose and brow against its windscreen in every 749 livery and the
 Brejlovec body in every 750 one; the 749 liveries' nose and side colours; every native landmark within
 its stated pixel tolerance and each design's MAE under 1.1 pp; valid running
-numbers. The catalog sweep (`test/catalogSweep.ts`) covers the designs with
+numbers. `test/face-cd-750.test.ts` holds the Brejlovec's features in every livery. The catalog sweep (`test/catalogSweep.ts`) covers the designs with
 the other models (determinism, flicker, envelope, the JS model).

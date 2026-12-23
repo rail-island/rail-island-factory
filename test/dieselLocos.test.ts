@@ -161,15 +161,16 @@ describe("Czech mainline diesel locomotives", () => {
     const { tris } = built("proc-vehicle-cd-750", { livery: "cd754Blue" });
     const centroid = (t: (typeof tris)[number]) => [0, 1, 2].map((i) => (t.p[0]![i]! + t.p[1]![i]! + t.p[2]![i]!) / 3);
     const mats = (keep: (p: number[]) => boolean) => new Set(tris.filter((t) => keep(centroid(t))).map((t) => t.material));
-    // the side wall's strips by height: triangles on the wall (|z| = 1.5) crossing x = -1, clear of windows and plates
+    // the side wall's strips by height: triangles on the wall (|z| = 1.475) crossing x = -1, clear of windows and plates
     const side = (y0: number, y1: number) => new Set(tris.filter((t) => {
       const xs = t.p.map((p) => p[0]!), c = centroid(t);
-      return Math.min(...xs) < -1 && Math.max(...xs) > -1 && c[1]! > y0 && c[1]! < y1 && t.p.every((p) => Math.abs(Math.abs(p[2]!) - 1.5) < 0.001);
+      return Math.min(...xs) < -1 && Math.max(...xs) > -1 && c[1]! > y0 && c[1]! < y1 && t.p.every((p) => Math.abs(Math.abs(p[2]!) - 1.475) < 0.03);
     }).map((t) => t.material));
-    expect(side(1.62, 1.88)).toEqual(new Set(["cdWhite"]));
-    expect(side(2.3, 2.6)).toEqual(new Set(["skyBlue"]));
-    expect(side(3.51, 3.59)).toEqual(new Set(["cdWhite"]));
-    // the nose under the windscreen and the white band round it, the navy frame
+    expect(side(1.7, 1.9)).toContain("cdWhite");
+    expect(side(1.7, 1.9)).not.toContain("skyBlue");
+    expect(side(2.5, 2.75)).toEqual(new Set(["skyBlue"]));
+    expect(side(3.33, 3.39)).toContain("cdWhite");
+    // the gutter over the portholes is the white line; the nose under the windscreen and the white band round it, the navy frame
     const face = (y0: number, y1: number) => mats((p) => p[0]! > 7.2 && p[1]! > y0 && p[1]! < y1 && Math.abs(p[2]!) > 0.6 && Math.abs(p[2]!) < 1.2);
     expect(face(2.2, 2.5)).toContain("skyBlue");
     expect(face(1.65, 1.85)).toContain("cdWhite");
