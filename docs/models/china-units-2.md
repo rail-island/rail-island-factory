@@ -1,44 +1,17 @@
 # China's units: bodies (2)
 
 **Covers** - how seven more of China's multiple units are drawn, measured from their photographs: the Fuxing CR300AF and CR300BF (250 km/h), the CR450AF and CR450BF prototypes (400 km/h), and the CRH380B, CRH380CL and CRH380D - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr300af.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units: CR400AF/BF, CRH380A, CRH2A, CRH3C, CRH5A, CR200J, CRH6A), [china-units-3.md](china-units-3.md) (the CRH1, CRH2, CRH3A, CRH5G and CRH6F variants, the DJJ1 and DJJ2), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR300AF's body
 
-`generator/cnCr300af.ts`, measured on the oblique photographs in `assets/cr-cr300af/` (SOURCES.md; no
-true side view exists on Commons, so positions along the nose come from their relative proportions and
-are good to about half a metre) and set to the published figures; heights over the rail, d behind the
-nose's tip.
-
-- **Lengths.** End car 27.525 m from the tip to its coupling plane, intermediate cars 25.65 m: eight
-  cars 208.8 m (208.95 m published). Body 4.05 m high, drawn 3.28 m wide in the Shinkansen gauge (3.36 m
-  real). 17.8 m bogie centres, 920 mm wheels: the leading bogie 5.8 m behind the tip.
-- **Nose** (a cab face, `CR300AF_FACE`, joining the body 9.6 m behind the tip): the CR400AF's family
-  look, blunter and shorter. Its centre line is one convex curve, its slope growing steadily from the
-  coupler cover up - no step, lip or knob at the tip: the coupler cover's round front 1.0 m up, the chin
-  1.97 - 2.5 m (1.0 - 1.6 m back), the windscreen 2.5 - 3.45 m (1.6 - 3.4 m back), the crown almost at
-  full height 7 m back. In plan a blunt front about 1 m wide with 1.15 m corners low down, the corners
-  reaching full width 3 - 4 m behind the centre line.
-- **Coupler cover** (the user's bulge rule): one surface with the nose; only its seam is drawn, a dark
-  line across the face 1.58 m up, down each side to the skirt 2.3 m back, and its split down the middle.
-- **Face paint.** The gunmetal visor over the windscreen and back over the cab to a point on the roof
-  9.55 m back, edged in red (also under the windscreen); a warm grey chin panel with China Railway's
-  orange emblem; slanted lamp strips at the chin's corners up to the windscreen's outer corners; a roof
-  lamp box; one wiper. The cab side window a lozenge 6.6 - 9.2 m back, 2.72 - 3.3 m up, under the visor.
-- **Livery (`blue`, "Blue", CR300AF-2038).** Sky blue ("blue sister"); the black window band
-  1.85 - 2.88 m over a white line and the red stripe 1.64 - 1.77 m. On the nose the red arrow: an upper
-  arm from its point on the cheek (4.8 m back, 1.5 m up) rising to the band's top 9.6 m back, 0.65 m deep
-  over the band's point, and a lower arm from the same point widening into the stripe 9 m back; between
-  them a white rim round the band's point (7.95 m back at the band's foot, its front edge rounding up to
-  the top 11.5 m back). "CR" on the band near the end car's rear; the number under the band 10.2 m back.
-- **Sides.** End car: the one door 12.3 - 13.3 m behind the tip, six panes 1.15 m wide at 1.85 m from
-  14.4 m (as counted on CR300AF-2013), a destination display over the band at 14.0 m, a blank rear end.
-  Intermediate cars: a door at each end (pairs at every joint, as photographed), nine panes 1.4 m wide.
-  Plug doors with a narrow, round-headed window. Single-arm pantographs on cars 3 and 6 (the kit's rule).
-- **Not drawn.** The panes in the band ahead of the door (painted black), the Chinese and Mongolian
-  "Fuxing Hao" lettering, the roof's small fittings; the visor's tail is a little shorter than the
-  photographs' (it ends on the face, 9.55 m back). Weights are estimates (no published figure).
+`generator/cnCr300af.ts` (series, paint) with `cnCr300afNose.ts` (the surface and its paint, d behind the tip, on the paint kit `noseChart.ts`) and `cnCr300afCar.ts` (skirts, fittings, roof, bogies), measured with cameras fitted together to seven photographs in `assets/cr-cr300af/` (SOURCES.md); places agree within about 5 cm.
+End car 27.525 m, intermediate cars 25.65 m (eight cars 208.8 m), 4.05 m high, 3.36 m wide drawn 3.24 m; the nose joins the body 8.75 m behind the tip. Tests: test/face-cr300af.test.ts.
+- **Nose**: a narrow round tip with one closed hatch over the coupler (0.6 - 1.55 m up, 1.55 m wide, split down the middle), creases running back from it that fade before the door, a pale lip low under it. A warm grey chin and flanks, the gunmetal visor edged by a thin red line, the windscreen 1.8 - 4.0 m back, almond headlamps 1.05 - 2.75 m back beside its foot, a lamp window on the crown 4.3 - 4.8 m back.
+- **Livery (`blue`, CR300AF-2038)**: the red arrow's point 1.8 m back, its arms parting 4.0 m back round the window band's point; the cab side window a long flat diamond over it, 3.6 - 5.9 m back.
+- **Cars**: the end car has one door 9.0 m back, six windows and a blank rear end with "CR"; an intermediate car a door at each end and nine windows. Dark skirts with leaning louvres, open over the bogies in bays raked forward.
+- **Still differs**: every intermediate car has the same layout; the underside and the pantograph gear are not visible in the photographs and follow the family; weights are estimates.
 
 ## The CR300BF's body
 
