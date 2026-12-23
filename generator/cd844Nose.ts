@@ -31,7 +31,7 @@ export const REACH = 0.5;
 /** The running number: 844 003-4, the unit at the Brno and Hulin photographs (2012). */
 export const NUMBER = "844 003-4";
 
-type Row = readonly [t: number, d: number, y: number, z: number];
+export type Row = readonly [t: number, d: number, y: number, z: number];
 
 /** A smooth (monotone cubic) curve through a table's column c, held past its ends. */
 function smooth(k: readonly Row[], c: 1 | 2 | 3): (t: number) => number {
@@ -54,7 +54,7 @@ function smooth(k: readonly Row[], c: 1 | 2 | 3): (t: number) => number {
     return (2 * s3 - 3 * s2 + 1) * vs[i]! + (s3 - 2 * s2 + s) * h * m[i]! + (3 * s2 - 2 * s3) * vs[i + 1]! + (s3 - s2) * h * m[i + 1]!;
   };
 }
-const curve = (k: readonly Row[]): ((t: number) => Vec3) => { const d = smooth(k, 1), y = smooth(k, 2), z = smooth(k, 3); return (t) => [d(t), y(t), z(t)]; };
+export const curve = (k: readonly Row[]): ((t: number) => Vec3) => { const d = smooth(k, 1), y = smooth(k, 2), z = smooth(k, 3); return (t) => [d(t), y(t), z(t)]; };
 
 /** The hood's lower edge, the silver line: over the lamps, up the cheek, along under the roof. */
 export const EDGE: readonly Row[] = [[0, -0.05, 1.55, 0], [1, -0.02, 1.57, 0.4], [2, 0.08, 1.69, 0.82], [3, 0.29, 1.86, 1.1], [4, 0.63, 2.13, 1.235], [5, 1.17, 2.46, 1.33], [6, 1.7, 2.72, 1.37], [7, 2.32, 2.93, 1.39], [8, 3.05, 3.05, 1.405], [9, JOIN, BODY.S, BODY.W * BODY.lean]];
@@ -124,9 +124,9 @@ function hoodPaint(t: number, v: number): string {
 // the paint cut into the cheeks
 
 /** What a field is seen from: the side [d, y] or ahead [z, y]. */
-type View = "side" | "front";
-interface Part { view: View; poly: Pt[] }
-interface Field { mat: string; parts: Part[] }
+export type View = "side" | "front";
+export interface Part { view: View; poly: Pt[] }
+export interface Field { mat: string; parts: Part[] }
 const seen = (p: Vec3, view: View): Pt => (view === "side" ? [p[0], p[1]] : [p[2], p[1]]);
 
 /** The cab side window's glass: long, raked, its lower edge a curve (Cerhenice, from the side), and the vent in it. */
@@ -147,13 +147,13 @@ const SEAM_SIDE: readonly Pt[] = [[0.69, 1.455], [0.77, 1.42], [0.84, 1.34], [0.
 const CREASE: readonly Pt[] = [[1.26, 1.92], [1.13, 1.84], [0.94, 1.77], [0.87, 1.73], [0.91, 1.64], [0.99, 1.42], [1.05, 1.21], [1.1, 1.08], [1.2, 1.01], [1.31, 0.995], [1.47, 1.01], [1.85, 1.07], [2.24, 1.11]];
 
 const areaOf = (p: readonly Pt[]): number => p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]!; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;
-const convex = (view: View, p: readonly Pt[]): Part => ({ view, poly: areaOf(p) < 0 ? p.map((_, i) => p[p.length - 1 - i]!) : [...p] });
+export const convex = (view: View, p: readonly Pt[]): Part => ({ view, poly: areaOf(p) < 0 ? p.map((_, i) => p[p.length - 1 - i]!) : [...p] });
 /** An outline cut into triangles from a middle point it is all seen from. */
-const star = (view: View, p: readonly Pt[], c: Pt): Part[] => p.map((a, i) => convex(view, [c, a, p[(i + 1) % p.length]!])).filter((q) => areaOf(q.poly) > 1e-6);
+export const star = (view: View, p: readonly Pt[], c: Pt): Part[] => p.map((a, i) => convex(view, [c, a, p[(i + 1) % p.length]!])).filter((q) => areaOf(q.poly) > 1e-6);
 /** Everything over a line that runs back, up to a height. */
-const above = (l: readonly Pt[], top: number): Part[] => l.slice(1).map((b, i) => { const a = l[i]!; return convex("side", [a, b, [b[0], top], [a[0], top]]); });
+export const above = (l: readonly Pt[], top: number): Part[] => l.slice(1).map((b, i) => { const a = l[i]!; return convex("side", [a, b, [b[0], top], [a[0], top]]); });
 /** A line `w` wide, mitred at its corners. */
-function line(view: View, p: readonly Pt[], w: number, closed = false): Part[] {
+export function line(view: View, p: readonly Pt[], w: number, closed = false): Part[] {
   const n = p.length;
   const off = (i: number): Pt => {
     const a = p[closed ? (i + n - 1) % n : Math.max(0, i - 1)]!, b = p[i]!, c = p[closed ? (i + 1) % n : Math.min(n - 1, i + 1)]!;
@@ -168,7 +168,7 @@ function line(view: View, p: readonly Pt[], w: number, closed = false): Part[] {
   }
   return out;
 }
-const ellipse = (c: Pt, r: Pt, n: number): Pt[] => Array.from({ length: n }, (_, i): Pt => { const a = ((i + 0.5) / n) * 2 * Math.PI; return [c[0] + r[0] * Math.cos(a), c[1] + r[1] * Math.sin(a)]; });
+export const ellipse = (c: Pt, r: Pt, n: number): Pt[] => Array.from({ length: n }, (_, i): Pt => { const a = ((i + 0.5) / n) * 2 * Math.PI; return [c[0] + r[0] * Math.cos(a), c[1] + r[1] * Math.sin(a)]; });
 
 /** The white cant line's lower edge under the hood's. */
 const CANT: readonly Pt[] = [[2.31, 2.86], [2.7, 2.93], [3.05, 2.98], [3.45, 3.025], [JOIN + 0.01, 3.05]];
@@ -200,9 +200,9 @@ const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2
 const size = (p: readonly Vec3[]): number => { let s: Vec3 = [0, 0, 0]; for (let k = 1; k + 1 < p.length; k++) { const c = cross(sub(p[k]!, p[0]!), sub(p[k + 1]!, p[0]!)); s = [s[0] + c[0], s[1] + c[1], s[2] + c[2]]; } return Math.hypot(s[0], s[1], s[2]) / 2; };
 
 /** A triangle of the +Z half in (d, y, z) with its paint; `out` its outward normal. */
-interface Tri { p: readonly [Vec3, Vec3, Vec3]; mat: string; out: Vec3; cut: boolean }
+export interface Tri { p: readonly [Vec3, Vec3, Vec3]; mat: string; out: Vec3; cut: boolean }
 /** A net's cells between stations and rows as triangles; `up` when the rows climb. */
-function net(ts: readonly number[], rows: number, at: (t: number, r: number) => Vec3, up: boolean, paint: (t: number, r: number) => string | null, cut: boolean): Tri[] {
+export function net(ts: readonly number[], rows: number, at: (t: number, r: number) => Vec3, up: boolean, paint: (t: number, r: number) => string | null, cut: boolean): Tri[] {
   const out: Tri[] = [];
   const add = (a: Vec3, b: Vec3, c: Vec3, mat: string): void => {
     if (size([a, b, c]) < 2e-6) return;
@@ -280,24 +280,24 @@ function joined(pieces: readonly Vec3[][], n: Vec3): Vec3[][] {
 /** Up to here back a triangle takes the paint seen from ahead, from here back the paint seen from the side. */
 const FRONT_END = 0.62;
 
-/** The net painted: one-sided triangles on both halves. */
-function skin(m: MeshBuilder, X: At): void {
+/** A net painted with fields cut into its `cut` triangles, the first field over the later ones: one-sided triangles on both halves. `frontEnd`: how far back a triangle takes the paint seen from ahead, from there on the paint seen from the side. */
+export function paintNet(m: MeshBuilder, X: At, tris: readonly Tri[], paint: readonly Field[], frontEnd: number): void {
   const e = Math.sign(X(0) - X(1));
-  const fields = fieldsOf().map((f) => ({ mat: f.mat, parts: f.parts.map((p) => { const a = p.poly.map((q) => q[0]), b = p.poly.map((q) => q[1]); return { view: p.view, poly: p.poly, a0: Math.min(...a), a1: Math.max(...a), b0: Math.min(...b), b1: Math.max(...b) }; }) }));
+  const fields = paint.map((f) => ({ mat: f.mat, parts: f.parts.map((p) => { const a = p.poly.map((q) => q[0]), b = p.poly.map((q) => q[1]); return { view: p.view, poly: p.poly, a0: Math.min(...a), a1: Math.max(...a), b0: Math.min(...b), b1: Math.max(...b) }; }) }));
   const found = new Map<string, Array<{ p: readonly [Vec3, Vec3, Vec3]; out: Vec3 }>>();
   const put = (mat: string, poly: readonly Vec3[], out: Vec3): void => {
     const list = found.get(mat) ?? [];
     for (let k = 1; k + 1 < poly.length; k++) if (size([poly[0]!, poly[k]!, poly[k + 1]!]) > 4e-7) list.push({ p: [poly[0]!, poly[k]!, poly[k + 1]!], out });
     found.set(mat, list);
   };
-  for (const t of [...hoodTris(), ...cheekTris()]) {
+  for (const t of tris) {
     if (!t.cut) { put(t.mat, t.p, t.out); continue; }
     const n0 = cross(sub(t.p[1], t.p[0]), sub(t.p[2], t.p[0])), l = Math.hypot(n0[0], n0[1], n0[2]), n: Vec3 = [n0[0] / l, n0[1] / l, n0[2] / l];
     const back = Math.min(t.p[0][0], t.p[1][0], t.p[2][0]), last = Math.max(t.p[0][0], t.p[1][0], t.p[2][0]);
     let rest: Vec3[][] = [[...t.p]];
     for (const f of fields) {
       const near = f.parts.filter((p) => {
-        if (p.view === "front" ? back > FRONT_END : last < FRONT_END) return false;
+        if (p.view === "front" ? back > frontEnd : last < frontEnd) return false;
         const q = t.p.map((v) => seen(v, p.view)), u = q.map((v) => v[0]), w = q.map((v) => v[1]);
         return Math.min(...u) < p.a1 && Math.max(...u) > p.a0 && Math.min(...w) < p.b1 && Math.max(...w) > p.b0;
       });
@@ -337,9 +337,9 @@ function skin(m: MeshBuilder, X: At): void {
 }
 
 /** Places on the net seen from the side at (d, y) or from ahead at (z, y), `proud` off its facet, on side s (from ahead z carries its sign). */
-type Place = (view: View, p: Pt, s: number, proud: number) => Vec3;
-function placer(X: At): Place {
-  const e = Math.sign(X(0) - X(1)), tris = [...hoodTris(), ...cheekTris()];
+export type Place = (view: View, p: Pt, s: number, proud: number) => Vec3;
+export function placer(X: At, tris: readonly Tri[]): Place {
+  const e = Math.sign(X(0) - X(1));
   return (view, p, s, proud) => {
     const front = view === "front", q: Pt = front ? [Math.abs(p[0]), p[1]] : p, sd = front ? (p[0] < 0 ? -1 : 1) : s;
     let best: Vec3 = front ? [0, q[1], q[0]] : [q[0], q[1], BODY.W], n: Vec3 = [0, 0, 1], score = -99;
@@ -375,7 +375,7 @@ export const CD_MARK: ReadonlyArray<readonly Pt[]> = [
 export const CD_STROKE = 0.034;
 
 function details(m: MeshBuilder, X: At): void {
-  const on = placer(X), e = Math.sign(X(0) - X(1));
+  const on = placer(X, [...hoodTris(), ...cheekTris()]), e = Math.sign(X(0) - X(1));
   /** Triangles seen from ahead [z, y], or from the side s [d, y], laid on the net. */
   const lay = (mat: string, view: View, tris: readonly Pt[], s: number, proud: number): void => {
     m.facets(mat, tris.map((p) => on(view, p, s, proud)), view === "front" ? [e, 0.4, 0] : [0, 0, s]);
@@ -536,7 +536,7 @@ function front(m: MeshBuilder, X: At): void {
 /** The nose from its lip to the seam behind the cab, X the place of d. */
 export function drawSharkNose(m: MeshBuilder, X: At): void {
   m.scope("nose", () => {
-    m.scope("skin", () => skin(m, X));
+    m.scope("skin", () => paintNet(m, X, [...hoodTris(), ...cheekTris()], fieldsOf(), FRONT_END));
     front(m, X);
     details(m, X);
   });
