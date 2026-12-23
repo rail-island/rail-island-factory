@@ -152,6 +152,8 @@ export interface RunningGearSpec {
   cylinderMat?: string;
   /** A round cap over every wheel's hub in this material (the SNCF 241 P's worn steel); none by default. */
   hubCap?: string;
+  /** The hub cap's radius as a share of the hub's (the Renfe 242F's small red centres); 0.88 by default. */
+  hubCapShare?: number;
   /**
    * For an engine whose budget has no room for faces nobody sees: spokes without
    * their backs and buried ends, tyres without their back faces, rods, pins and
@@ -791,7 +793,7 @@ export class RunningGear {
     m.scope("hub", () => outer ? stud(m, mat, s, [X, ay], hubR, Z.tyre0 + 0.01, Z.hub1, 10) : pin(m, mat, s, [X, ay], hubR, Z.tyre0 + 0.01, Z.hub1, lean ? 8 : w.spokes >= 8 ? w.spokes : 12));
     const cap = this.spec.hubCap;
     if (cap) m.scope("hub cap", () => {
-      const ring = ngon(10, hubR * 0.88, Math.PI / 10, X, ay);
+      const ring = ngon(10, hubR * (this.spec.hubCapShare ?? 0.88), Math.PI / 10, X, ay);
       const face: Vec3[] = [];
       for (let k = 1; k < 9; k++) for (const p of [ring[0]!, ring[k]!, ring[k + 1]!]) face.push([p[0], p[1], s * (Z.hub1 + 0.006)]);
       m.facets(cap, face, [0, 0, s]);
