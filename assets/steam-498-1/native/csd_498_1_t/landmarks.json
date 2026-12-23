@@ -15,8 +15,8 @@
     "body/coal-bunker",
     "body/coal"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "coal heap outline"
+   "tolerancePixels": 23,
+   "uncertainty": "vlakosimdb stops the coal body at 5.6 m; the drawing carries it to 6.27 m and slopes it to the tender's rear; the drawing wins"
   },
   {
    "id": "tank",

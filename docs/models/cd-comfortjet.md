@@ -17,14 +17,15 @@ Bdmpz with room for twelve bicycles, where the locomotive couples: a CD class 38
 
 ## Built on
 
-The series kit (`shinkansen.ts`, `seriesCab.ts`), unwired (`traction: "none"`), spread from the OBB
-Nightjet's control car (`NIGHTJET` in `atNightjet.ts`): the same Siemens cab car, so the face's profile,
-plan, lamp housings, windscreen, the body section, doors and bogies come from there. Its own:
+The series kit (`shinkansen.ts`, `seriesCab.ts`), unwired (`traction: "none"`), spread from the
+`NIGHTJET` series in `atNightjet.ts` (the kit's drawing of the same Siemens cab car, kept for this model; the
+Nightjet itself has its own cab now): the face's profile, plan, lamp housings, the body section, doors and
+bogies come from there. Its own:
 
 - **The cab face's paint** (`COMFORTJET_FACE`): the grey beam, the sky blue panel with four dark louvre
   slats in two groups between the lamp housings, the white band (2.06 - 2.44 m) with the CD emblem
   (`cdLogo.ts`, triangulated into convex decals) and the number, navy round the windscreen's dark frame
-  and over the cap. The face's grid is coarser than the Nightjet's (rows only at the profile's and the
+  and over the cap. The face's grid is coarse (rows only at the profile's and the
   paint's heights, `tolerance` 0.1) to hold the budget with the CD paint's extra boundaries.
 - **The cab sides** (`endSweeps`): sky blue ahead of the door, the navy swoosh rising from the face's
   lower corner into the navy line at the door with the white wedge in it (pointed 2.95 m behind the
@@ -87,7 +88,7 @@ distant model 100 a car (500 for the longest trains).
 
 ## What still differs
 
-- The buffer beam is the Nightjet's plain block: the yellow plough under it, the hoses and the big
+- The buffer beam is a plain block: the yellow plough under it, the hoses and the big
   rectangular buffer heads are not drawn.
 - The Bmpz window layout is the Railjet coach's, not measured on a side-on photograph; the Bbmpz is
   not drawn separately.

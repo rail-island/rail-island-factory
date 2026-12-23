@@ -17,20 +17,20 @@ locomotive, as coupled behind it.
 
 | id | vlakosimdb | parameters | locomotive | tender | triangles |
 |---|---|---|---|---|---|
-| `veh-csd-433-0` | `csd_433_0`, `csd_433_0#2` (`csd_433`: same texture, simpler XML) | `livery`: `black`, `redLining` | 1'D1' tank, 12.06 m | - | 10,700 / 10,900 |
-| `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.95 m | - | 11,200 |
-| `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 13.0 m | 4 axles on bogies, 7.4 m | 11,900 / 3,500 |
-| `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 16.9 m | - | 12,200 |
-| `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 18.05 m | 4 axles on bogies, 8.9 m | 12,400 / 3,500 |
-| `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.95 m | 5 axles, 8.4 m | 11,400 / 4,500 |
-| `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | 1'C C Mallet, 15.1 m | 4 axles on bogies, 8.1 m | 14,400 / 3,000 |
-| `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.0 m | streamlined, 4 axles, 8.6 m | 9,500 / 3,300 |
+| `veh-csd-433-0` | `csd_433_0`, `csd_433_0#2` (`csd_433`: same texture, simpler XML) | `livery`: `black`, `redLining` | 1'D1' tank, 12.12 m | - | 15,850 / 15,890 |
+| `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.91 m | - | 15,990 |
+| `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 15.72 m | 4 axles on two bogies, 9.08 m | 15,800 / 8,050 |
+| `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 17.49 m | - | 15,990 |
+| `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
+| `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.67 m | 5 axles on two bogies, 9.0 m | 15,950 / 7,400 |
+| `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | (1'C)C Mallet, 15.2 m | 4 axles on two bogies, 7.37 m | 15,950 / 6,350 |
+| `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.22 m | streamlined, 4 axles, 8.59 m | 12,100 / 4,100 |
 | `veh-csd-m112` | `csd_m112` | - | two-axle steam railcar, 8.4 m | - | 4,400 |
 
 Running numbers (`number` in each spec, on both cab sides and the smokebox
-door): `433.049`, `456.008` (illustrative), `475.179`, `477.013`, `498.106`,
-`556.0510`, `636.001` and `386.001` (illustrative: the vlakosimdb titles name no
-unit) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
+door): `433.049`, `456.025`, `475.179`, `477.043`, `498.106`,
+`556.0506`, `636.001` (a real number, but no photograph of it was found), `386.001`
+(the only one of its class) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
 number with a dot and no check digit; the stroke font gained `.` and `M`.
 
 ## Source and coordinates
@@ -102,20 +102,40 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
 
 ## Deliberate deviations
 
-- **475.1**: the vlakosimdb body is 12.8 m (the class 15.25 m) and its texture
-  paints coupled wheels about 1.45 m across at 1.55 m centres; 1.75 m wheels
-  would overlap, so the model keeps 1.45 m.
-- **498.1, 386**: chimney and casing tops above the 4.7 m envelope (5.0 and
-  4.8 m in vlakosimdb) are lowered to 4.65 and 4.62 m. The 498.1 cab follows the
-  XML clip to 17.8 m where the BMP paints it to 16.9 m.
-- **456.0, 636**: 1.32 m / 1.3 m coupled wheels and the strokes are read from
-  the texture and the XML notches; no class article could be checked.
+- **475.1**: redrawn from photographs of 475.179, which overrule vlakosimdb (an engine 2.7 m
+  too short with 1.45 m drivers, a tender 1.7 m too short, box-shaped deflectors); its
+  landmark tolerances are widened with the reason beside each
+  ([recognisable-steam.md](recognisable-steam.md#csd-475-1)).
+- **386**: redrawn from a side drawing and photographs of 386.001, which overrule vlakosimdb
+  (shutters closed, no plates beside the chimney); the casing is lowered to 4.66 m for the 4.7 m
+  envelope; its landmark tolerances are widened with the reason beside each
+  ([recognisable-steam.md](recognisable-steam.md#csd-386)).
+- **433.0**: redrawn from photographs of 433.049 and 433.001, which overrule vlakosimdb (its
+  cab and trailing axle stand 0.35 - 0.5 m too far forward); tolerances widened with the reason
+  ([recognisable-steam.md](recognisable-steam.md#csd-433-0)).
+- **498.1**: redrawn from a dimensioned drawing and photographs, which overrule
+  vlakosimdb (an engine 1.5 m too long, a 5.0 m chimney, box-shaped deflectors, a
+  four-axle tender); its landmark tolerances are widened with the reason beside
+  each ([recognisable-steam.md](recognisable-steam.md#csd-498-1)).
+- **477.0**: redrawn from photographs of 477.043, which overrule vlakosimdb (0.6 m too
+  short, upright deflectors); its landmark tolerances are widened with the reason beside
+  each ([recognisable-steam.md](recognisable-steam.md#csd-477-0)).
+- **556.0**: redrawn from photographs of 556.0506, which overrule vlakosimdb (an
+  engine 0.3 m too long, a short round chimney, a coal body ending at 5.4 m); its
+  landmark tolerances are widened in the same way
+  ([recognisable-steam.md](recognisable-steam.md#csd-556-0)).
+- **456.0**: redrawn from a dimensioned drawing and photographs of 456.025 and its sisters,
+  which overrule vlakosimdb (0.8 m too low, 1.32 m coupled wheels instead of 1.625); its
+  landmark tolerances are widened with the reason beside each
+  ([recognisable-steam.md](recognisable-steam.md#csd-456-0)).
+- **636**: redrawn from the MAV type drawing and photographs of the class in Hungary and
+  Yugoslavia, which overrule vlakosimdb (1.3 m drivers, a tender 0.7 m too long); its
+  landmark tolerances are widened in the same way
+  ([recognisable-steam.md](recognisable-steam.md#csd-636)).
 - **Articulation**: the 636's leading axle and both its engines are turning units
   ("On curves"), each turning about its own axles' mean rather than the real
   Mallet's hinge, where the rear engine is fixed to the boiler. Three-cylinder
-  classes (477.0, 498.1) show only their outside cylinders.
-- **386**: the skirts reach 0.2 m above the rail as in the XML, so most of the
-  motion is hidden; it is drawn and animated without valve gear.
+  classes (386, 477.0, 498.1) show only their outside cylinders.
 - Smoke deflector plates that lean inward in the XML are drawn upright; a
   concave plate is drawn as two convex slabs.
 
@@ -135,14 +155,14 @@ chimney feet buried in the boiler, and the deviations above.
 
 | vehicle | boxes | MAE (pp) |
 |---|---:|---:|
-| 433.0 / 433.0#2 | 9 / 9 | 0.672 / 0.672 |
-| 456.0 | 8 | 0.484 |
-| 475.179 L / T | 7 / 3 | 0.604 / 0.329 |
-| 477.0 | 8 | 0.228 |
-| 498.1 / T | 7 / 3 | 0.963 / 0.829 |
-| 556.0 / T | 7 / 3 | 0.255 / 0.255 |
-| 636 / tender | 6 / 3 | 0.427 / 0.436 |
-| 386 / tender | 4 / 2 | 0.984 / 0.000 |
+| 433.0 / 433.0#2 | 9 / 9 | 1.491 / 1.487 |
+| 456.0 | 8 | 3.785 |
+| 475.179 L / T | 7 / 3 | 5.657 / 4.130 |
+| 477.0 | 8 | 1.985 |
+| 498.1 / T | 7 / 3 | 2.647 / 3.894 |
+| 556.0 / T | 7 / 3 | 1.518 / 3.819 |
+| 636 / tender | 6 / 3 | 1.284 / 3.725 |
+| 386 / tender | 4 / 2 | 3.200 / 3.856 |
 | M112 | 6 | 0.840 |
 
 These are the first authored geometry's measurements; no landmark was moved to

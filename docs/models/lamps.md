@@ -1,7 +1,7 @@
 # Lamps: what a vehicle lights
 
 **Covers** - the lamps of the vehicles: how a palette entry marks a material as a lamp lens with a role (head, tail, brake, indicator), its lit colour and intensity, the `lamps` table the export carries (`userData.lamps`, the GLB's `extras.lamps`), how a consumer tells the front end from the rear and the left indicator from the right, the marker materials that look like lamps but never light, the site's Lights button and the tests.
-**Code** - `generator/meshCore.ts` (`LampSpec`, `LampRole`, `LAMP_LIT`, `Lamps`, `lamps`), `generator/threeBuilder.ts`, `generator/meshBuilder.ts`, the vehicle palettes (`busKit.ts`, `vehicles.ts`, `trucks.ts`, `photoTrucks.ts`, `tramKit.ts`, `cd163.ts`, `csdCoachParts.ts`, `dieselParts.ts`, `steamParts.ts`, `dmuKit.ts`, `dmu812.ts`, `drVt1816.ts`, `db628.ts`, `emu471.ts`, `emu680.ts`, `emuClassicKit.ts`, `ice1.ts`, `mavMdmot.ts`, `obb1040.ts`, `shinkansen0.ts`, `tgv.ts`, `tgvDuplex.ts`), `src/viewerLamps.ts`, `src/ModelViewer.tsx`, `test/liftable.test.ts`, `test/pantographs.test.ts`, `test/viewerLamps.test.ts`, `test/trams.test.ts`, `test/lod.test.ts`
+**Code** - `generator/meshCore.ts` (`LampSpec`, `LampRole`, `LAMP_LIT`, `Lamps`, `lamps`), `generator/threeBuilder.ts`, `generator/meshBuilder.ts`, the vehicle palettes (`busKit.ts`, `vehicles.ts`, `trucks.ts`, `photoTrucks.ts`, `tramKit.ts`, `cd163.ts`, `csdCoachParts.ts`, `dieselParts.ts`, `steamParts.ts`, `dmuKit.ts`, `dmu812.ts`, `drVt1816.ts`, `db628.ts`, `emu471.ts`, `emu680.ts`, `emuClassicKit.ts`, `ice1.ts`, `mavMdmot.ts`, `obb1040.ts`, `sbbBoFace.ts`, `shinkansen0.ts`, `tgv.ts`, `tgvDuplex.ts`), `src/viewerLamps.ts`, `src/ModelViewer.tsx`, `test/liftable.test.ts`, `test/pantographs.test.ts`, `test/viewerLamps.test.ts`, `test/trams.test.ts`, `test/lod.test.ts`
 **See also** - [animation.md](animation.md), [js-format.md](js-format.md), [emitters.md](emitters.md), [vehicles.md](vehicles.md), [../site/catalog-site.md](../site/catalog-site.md)
 
 ## A lamp is a material
@@ -30,6 +30,11 @@ Which vehicles draw `indicator` lenses: the buses (`cityBuses.ts`, `karosa.ts`),
 the road vehicles (`vehicles.ts`, `trucks.ts`, `photoTrucks.ts`) and the five trams (`tramKit.ts`: the
 Tatra T3, T6A5, KT8D5 and KT4 and the GT4, at both ends and on both sides, placed
 from photographs - [trams.md](trams.md)). Trains draw none.
+
+Some lamps shine white or red through one clear lens (the EMD F7's class lamps, the R160's
+markers, the SBB Re 4/4 II's and Re 6/6's lower lamps): the red one is then a pale lens, or a
+pale core of the white lens, in a material of its own with the `tail` role
+(`classLamp`, `r160Marker`, `lampTail` in `sbbBoFace.ts`). At rest it looks like the white lens.
 
 No design draws a separate brake lamp yet: the game brightens a tail lamp when a
 vehicle brakes (the webapp's `docs/rendering/vehicle-lights.md`). A design with no

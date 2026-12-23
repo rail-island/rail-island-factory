@@ -1,7 +1,7 @@
 # Steam locomotives in a few measures
 
 **Covers** - the parametric steam generator (`steamEngineSpec`, `steamTenderSpec`) and the steam designs of the eight-country plan drawn with it: the layout it derives, its couplers and tenders, its guards, and the designs.
-**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts`, `generator/deSteam01Parts.ts`, `generator/deSteam01Tender.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
+**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts`, `generator/deSteam01Parts.ts`, `generator/deSteam01Tender.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
 **See also** - [steam-locomotives.md](steam-locomotives.md) (the kit), [jnr-locos.md](jnr-locos.md), [germany-trains.md](germany-trains.md)
 
 The steam kit draws a locomotive from a `LocoSpec`: boiler, chimney, domes, running
@@ -40,7 +40,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | id | country | wheels | drivers | deflectors | tender |
 |---|---|---|---|---|---|
 | `proc-vehicle-drg-01` | Germany | 2'C1' | 2.0 m | Wagner | four axles |
-| `proc-vehicle-dr-52` | Germany | 1'E | 1.4 m | curved, on the smokebox | four axles (tub) |
+| `proc-vehicle-dr-52` | Germany | 1'E | 1.4 m | bowed, off the smokebox | four axles (tub) |
 | `proc-vehicle-kpev-p8` | Germany | 2'C | 1.75 m | none (small Wagner in DR black) | four axles |
 | `proc-vehicle-sncf-241p` | France | 2'D1' | 2.02 m | Wagner | four axles |
 | `proc-vehicle-sncf-141r` | France | 1'D1' | 1.65 m | none | four axles |
@@ -51,7 +51,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | `proc-vehicle-lner-a3` | the United Kingdom | 2'C1' | 2.03 m | none; German type in BR green (own parts, `lnerA3.ts`) | four axles |
 | `proc-vehicle-gwr-castle` | the United Kingdom | 2'C | 2.045 m | none | three axles (own spec, `gwrCastle.ts`) |
 | `proc-vehicle-lms-black-five` | the United Kingdom | 2'C | 1.83 m | none | three axles (own spec, `lmsBlackFive.ts`) |
-| `proc-vehicle-br-9f` | the United Kingdom | 1'E | 1.52 m | Wagner | three axles |
+| `proc-vehicle-br-9f` | the United Kingdom | 1'E | 1.52 m | BR's own | three axles (own spec, `br9f.ts`) |
 | `proc-vehicle-rocket` | the United Kingdom | A1 | 1.435 m | none | two axles |
 | `proc-vehicle-ir-wp` | India | 2'C1' | 1.7 m | none | four axles |
 | `proc-vehicle-ir-wg` | India | 1'D1' | 1.56 m | none | four axles |
@@ -69,15 +69,9 @@ bars, rods and truck frames itself through the kit's `extras`, `ownSlideBars`, `
 `ownTruckFrames`; the distant model reads a plain spec (`drg01LodSpec`).
 
 The DR 52 is not derived either: `generator/deSteam52.ts` states the DR's rebuilt 52.80 (52 8154 as it runs
-today) and its 2'2' T 30 tender from a side-on photograph measured at 49.9 px/m against the published 22.975 m
-over buffers and 19.0 m wheelbase - the 50E boiler on 3.15 m with its long smokebox, the curved smoke
-deflectors standing off the smokebox's flanks (thin sheets with a round rear end and a turned-in top), the
-mixing preheater's box ahead of the chimney and its vessels on the running board, the feed dome, two sand boxes
-either side of the round steam dome, the dark plate frames with red top edges and horn guides, the plain cab
-with its open entrance and oval front windows, and the tub tender: a round-bottomed tank whose ends round up
-in side view and whose rear corners round in plan, the coal box on its front half, pressed red truck side
-frames outside the wheels (`drawOnTruckFrame`). Its distant model draws the deflectors as flat plates and the
-tub as a prism of its middle section.
+today) and its 2'2' T 30 tub tender, measured in seven photographs whose cameras were solved together; the
+kit draws its running gear, board and cab, the module everything else ([germany-trains.md](germany-trains.md)).
+Its distant model draws the deflectors as flat plates and the tub as a prism of its middle section.
 
 The Prussian P 8 is not derived either: `generator/deSteamP8.ts` states the engine and its Prussian 2'2' T 21.5
 tender from 38 3650's side-on photograph (52.8 px/m) and the published figures (18.585 m over buffers, axles

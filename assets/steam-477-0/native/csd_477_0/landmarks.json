@@ -14,8 +14,8 @@
    "nodes": [
     "wheelset-1/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 10,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   },
   {
    "id": "driver-1",
@@ -30,8 +30,8 @@
    "nodes": [
     "wheelset-3/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML ground notch 4.1..5.5"
+   "tolerancePixels": 7,
+   "uncertainty": "XML ground notch 4.1..5.5; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   },
   {
    "id": "driver-4",
@@ -46,8 +46,8 @@
    "nodes": [
     "wheelset-6/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML ground notch 9.8..11.2"
+   "tolerancePixels": 8,
+   "uncertainty": "XML ground notch 9.8..11.2; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   },
   {
    "id": "casing",
@@ -62,8 +62,8 @@
    "nodes": [
     "body/top-casing"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML base"
+   "tolerancePixels": 8,
+   "uncertainty": "XML base; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   },
   {
    "id": "tanks",
@@ -78,8 +78,8 @@
    "nodes": [
     "body/side-tanks"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML tendr"
+   "tolerancePixels": 8,
+   "uncertainty": "XML tendr; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   },
   {
    "id": "cab",
@@ -94,8 +94,8 @@
    "nodes": [
     "body/cab"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "roof overhang not painted"
+   "tolerancePixels": 10,
+   "uncertainty": "roof overhang not painted; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   },
   {
    "id": "bunker",
@@ -111,8 +111,8 @@
     "body/bunker",
     "body/bunker-top"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML tendr"
+   "tolerancePixels": 9,
+   "uncertainty": "XML tendr; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   },
   {
    "id": "deflectors",
@@ -127,8 +127,8 @@
    "nodes": [
     "body/smoke-deflectors"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML air, drawn upright"
+   "tolerancePixels": 5,
+   "uncertainty": "XML air, drawn upright; vlakosimdb's engine is drawn 0.6 m too short with its first axle 0.9 m too far forward, the photographs win (SOURCES.md)"
   }
  ]
 }

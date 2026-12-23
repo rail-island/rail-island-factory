@@ -333,6 +333,20 @@ What the second pass (the twelve weakest by `quality/scores.json`, 2026-12-22) t
 - **Tests in small batches** while other agents work: a few files a run, independent runs side by side; a large batch
   loses its workers ("Channel closed") and proves nothing.
 
+What the third pass (twenty-one locomotives drawn without photographs, 2026-12-23) taught:
+
+- **One photographed unit a livery.** Old models mixed a number with another unit's paint, bogies or lamps: choose the unit
+  first, then take number, plates, lamps and roof gear from its photographs, and say what a sister unit fills in.
+- **Old facts can be wrong too**: wheel diameters, lengths, the bogie count, even the year, weight and power. Check them against
+  a dimensioned drawing, and report every changed game figure: trains that players own change with it.
+- **Paint is read in shade, not in glare.** A sky reflection makes black look blue and a roof look white: compare several photographs.
+- **A unit nobody photographed is drawn from its sisters**, and the document lists which feature comes from which. A photograph
+  under copyright may be measured and named in `SOURCES.md`, never stored.
+- **A small part's material is checked at its own size**: a plate in a bright material reads as a hole in a black engine.
+- **When a module moves out of a registry file, the registry keeps re-exporting its build functions** (`test/designSourceExports.test.ts`).
+- **Write for the C++ export from the start** (docs/guide/cpp-transpiler.md): no objects cast to a class (`new Steam({}, xc, m)` draws
+  into a builder that exists), no numeric object keys, typed `ReadonlyArray` tables rather than uneven `as const` tuples.
+
 ## Trams
 
 - **Not one more generic tram.** Before modelling, list from the photographs at least three features of the

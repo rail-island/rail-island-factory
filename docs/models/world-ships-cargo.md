@@ -1,7 +1,7 @@
 # World ships: cargo and service
 
 **Covers** - the 49 cargo and service ships of the world fleet: container ships, tankers, gas and bulk carriers, ro-ro, heavy-lift and general cargo ships, river cargo, tugs, fishing vessels, icebreakers and research ships, offshore, rescue and pilot craft; their sizes, datums, parameters and deviations.
-**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
+**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/harbourTug.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
 **See also** - [loads.md](loads.md), [world-ships.md](world-ships.md) (the kit, datums, budgets, OpenTTD and checks), [world-ships-passenger.md](world-ships-passenger.md), [world-fleet.md](world-fleet.md)
 
 Sizes are the built model's: length over the hull (a bowsprit or a stern wheel aside), the
@@ -54,6 +54,11 @@ livery: three rounded chutes under the stern, the notched white strake over the 
 across the whole ship (one facing forward, one aft) with panes leaning out, two teal casings between them, the lattice
 mast, lifeboats on struts, two crane bays over the forecastle; aft the folded A-frame, two stowed cranes, the launching
 frame, the cable lines and the linear engine. No name or mark. Under water it is guessed; the ship has no rudder, the kit's is drawn.
+
+The harbour tug (`harbourTug.ts`, its own body plan, `test/face-harbour-tug.test.ts`) is the azimuth stern drive tug Svitzer
+Tyr (2010), measured by one fit of eight photographs of her and her sister: a wheelhouse of eight walls with panes leaning
+out all round, a tall mast with radars and monitors, bent exhausts, a rounded stern with a roller let into the bulwark, and
+ribbed and round fenders. Each livery is another tug's whole paint scheme: hull, house, casings, roof edge, mast, deck and gear.
 
 Notes:
 
@@ -122,7 +127,7 @@ Notes:
 |---|---|---|---|---|---|---|
 | `veh-ship-cable-layer` | Cable Layer | 145.5 x 24.0 (27.0 over the bridge wings) x 39.6 | 7.5 (0.1894) | raked / three chutes | 14659 (100) | - |
 | `veh-ship-ocean-tug` | Ocean-Going Tug | 80.0 x 18.0 x 30.4 | 6.5 (0.2138) | bulbous / transom | 6142 (99) | livery: black, red, blue |
-| `veh-ship-harbour-tug` | Harbour Tug | 32.0 x 12.8 x 19.8 | 3.6 (0.1818) | raked / transom | 6754 (99) | livery: red, black, green |
+| `veh-ship-harbour-tug` | Harbour Tug | 31.8 x 12.9 (33.2 x 13.2 over the fenders) x 24.1 | 5.3 (0.2199) | raked / rounded, a stern roller | 13966 (94) | livery: red, black, green |
 | `veh-ship-towboat` | Mississippi Towboat | 60.0 x 16.0 x 20.8 | 2.7 (0.1298) | barge / transom | 5550 (94) | - |
 | `veh-ship-stern-trawler` | Stern Trawler | 70.0 x 15.0 x 27.4 | 6.5 (0.2372) | bulbous / transom | 5588 (99) | livery: red, blue, green |
 | `veh-ship-purse-seiner` | Tuna Purse Seiner | 80.0 x 14.0 x 33.5 | 6.0 (0.1791) | raked / transom | 5345 (99) | - |
@@ -143,9 +148,7 @@ Notes:
 All 19 are detailed ships:
 fine hulls, detailed houses with radomes, monkey-island rails and fire monitors, the
 fittings, and their working gear - the tugs' winch drums, towing pins and staples and their
-rubber fenders (the harbour tug - an ASD tug of the Damen 3212 kind with its forecastle, towing winch
-forward and hook aft - has its cylindrical bow fender over ribbed blocks, a sheer band, inclined side
-fenders and a ribbed stern fender, all on the shell), the
+rubber fenders, the
 trawlers' net drums, trawl doors and winches, the seiner's helideck, power block and net
 pile, the research ships' laboratory containers and deep-sea winches, the dredger's drag
 heads, hopper beams and rainbow nozzle, the offshore vessels' crash rails, cargo and

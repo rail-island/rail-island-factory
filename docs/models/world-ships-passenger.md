@@ -1,7 +1,7 @@
 # World ships: passenger ships and small craft
 
 **Covers** - the 51 passenger ships, sailing ships and small craft of the world fleet: city and car ferries, fast craft, paddle steamers and river boats, coastal and cruise ships, liners, tall ships, traditional craft, yachts and runabouts; their sizes, datums, parameters and deviations.
-**Code** - `generator/worldShipsPassenger.ts`, `generator/worldShipsSmall.ts` (on `generator/hullKit.ts`)
+**Code** - `generator/worldShipsPassenger.ts`, `generator/elbePaddle.ts`, `generator/worldShipsSmall.ts` (on `generator/hullKit.ts`)
 **See also** - [world-ships.md](world-ships.md) (the kit, datums, budgets, OpenTTD and checks), [world-ships-cargo.md](world-ships-cargo.md), [world-fleet.md](world-fleet.md)
 
 Sizes are the built model's: length over the hull (a bowsprit or a stern wheel aside), the
@@ -31,7 +31,7 @@ in `assets/ship-<name>/SOURCES.md`.
 | `veh-ship-jetfoil` | Boeing Jetfoil | 27.4 x 8.5 x 11.8 | 2.6 (0.2203) | raked / transom, on foils | 3203 (99) | livery: blue, red, green |
 | `veh-ship-swiss-paddle` | Swiss Lake Paddle Steamer | 63.5 x 7.8 x 23.4 | 1.6 (0.0683) | plumb / cruiser, counter | 13932 (100) | - |
 | `veh-ship-sternwheeler` | Mississippi Sternwheeler | 116.0 x 21.0 x 28.4 | 2.6 (0.0915) | raked / sternwheel | 8187 (93) | - |
-| `veh-ship-elbe-paddle` | Elbe Paddle Steamer | 68.7 x 6.9 x 10.6 | 1.0 (0.0943) | plumb / cruiser | 6073 (99) | - |
+| `veh-ship-elbe-paddle` | Elbe Paddle Steamer | 68.7 x 6.9 x 11.6 | 1.0 (0.0866) | plumb / cruiser | 13594 (93) | - |
 | `veh-ship-bateau-mouche` | Bateau-Mouche | 55.0 x 10.0 x 6.6 | 1.3 (0.197) | raked / transom | 4433 (93) | - |
 | `veh-ship-nile-cruiser` | Nile Cruise Boat | 72.0 x 14.4 x 15.2 | 1.6 (0.1053) | raked / transom | 6767 (93) | - |
 | `veh-ship-amazon-riverboat` | Amazon Riverboat | 30.0 x 7.0 x 10.8 | 1.8 (0.1667) | raked / transom | 3941 (93) | colour: blue, green, red, yellow |
@@ -54,13 +54,11 @@ Notes:
   bow as a tier between the hulls), the SR.N4 on its skirt with its four propeller pylons, the
   Raketa and the Jetfoil lifted on their foils.
 - **Paddle steamers** carry side wheels in their boxes, the sternwheeler a stern wheel on its
-  beams behind the transom (the model's length then exceeds the hull's). The Elbe steamer closes
-  its wheels in the paddle item's `casing` (flat outer face, end walls and top, its foot over the
-  water) and widens the main deck with its `sponson` guards fore and aft; the deck over the
-  casings ("paddle bridge") lies flush with the sun deck. The Elbe
-  steamer follows the Dresden (1926): the shaft at 0.67 L, the varnished wheelhouse on the sun
-  deck ahead of the white funnel, the funnel mast forward of the casings, the awning over the
-  sun deck, green boot-topping.
+  beams behind the transom (the model's length then exceeds the hull's).
+- **The Elbe steamer** (`elbePaddle.ts`, `test/face-elbe-paddle.test.ts`) is the Dresden (1926), measured off six photographs:
+  the tall white paddle boxes with their swept fore end, fan grille under a plain arch and apron over the open
+  wheel, a row of arched hull windows fore and aft, saloons inside open side decks, the sun deck under its
+  awning, the wheelhouse ahead of a funnel rising 4.3 m over it, the funnel mast, a boat to starboard only.
 - **The Swiss steamer** is the Stadt Luzern (1928) in a module of its own (`stadtLuzern.ts`): the
   kit draws the hull, the wheels and the masts, the module all the rest, measured with a camera
   fitted to five photographs. The shaft stands at u 37 m, ahead of amidships, the raked funnel

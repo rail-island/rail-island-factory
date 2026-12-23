@@ -512,6 +512,8 @@ export interface DiamondSpec {
   /** The collector strips' top when raised (the game's contact wire unless given). */
   raisedTop?: number;
   arm?: number;
+  /** false: no insulator posts under the base frame (a design drawing its own mount). */
+  posts?: boolean;
 }
 /**
  * The diamond (rhombic) pantograph (cd230.ts's): four lower and four upper arms of
@@ -529,7 +531,7 @@ function diamondAt(m: MeshBuilder, p: DiamondSpec, lift: number): void {
   const hgt = 0.2 + ((p.raisedTop ?? RAIL_COLLECTOR_TOP) - 0.05 - baseY - 0.2) * lift;
   const w = A + Math.sqrt(ARM * ARM - (hgt / 2) * (hgt / 2) - 0.01);
   const top = baseY + hgt;
-  m.scope("insulators", () => {
+  if (p.posts !== false) m.scope("insulators", () => {
     for (const d of [-0.6, 0.6]) for (const z of [-0.42, 0.42]) insulator(m, xc + d, z, p.roofY - 0.01, baseY - 0.06);
   });
   m.scope("base", () => {

@@ -972,7 +972,9 @@
   "proc-vehicle-csd-386": [
     "unit"
   ],
-  "proc-vehicle-csd-433-0": [],
+  "proc-vehicle-csd-433-0": [
+    "livery"
+  ],
   "proc-vehicle-csd-475-1": [
     "unit"
   ],
