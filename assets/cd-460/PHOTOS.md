@@ -41,3 +41,5 @@ All files were downloaded from Wikimedia Commons (rendered by `w/thumb.php`), do
 - Licence: CC BY-SA 4.0
 - Date: 2022-06-07
 - Shows: unit 460 016-9 in CD's current blue (the Najbrt scheme), three-quarter from above: the navy foot, white to the navy line under the windows, light blue to the white eave line, the dark grey roof, navy passenger doors, the white grille box under the windscreen, the emblem and "Ceske drahy" in navy near the inner end, the trailers behind in the same paint. The `cdBlue` livery.
+
+The photographs added for the redraw (460 075, 071, 084, 003, 004, 079, the left side at Ostrava-Svinov and trailer 063 353) are listed with their licences in [SOURCES.md](SOURCES.md), "Photographs".
