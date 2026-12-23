@@ -107,7 +107,29 @@ brake gear between the wheels, the far roof side; the apron follows the photogra
 
 ## sbb-ae814
 
-Not redrawn yet.
+`generator/sbbAe814.ts`, `test/face-sbb-ae814.test.ts`, `assets/sbb-ae814/`. No. 11852 "Landilok" of 1939, the streamlined one of the
+three Ae 8/14, **as it stands in the Swiss Museum of Transport**: green, pale roof, rectangular buffer plates, round lamps. The other
+two (11801, 11851) have box cabs and are not this model.
+
+- **Halves**: two bodies back to back, hinged at the middle over a dark recessed gangway (the model bends there, up to 14 deg in all);
+  34.01 m over buffers. Each body is 2.98 m wide and narrows to 2.86 m at the joint; five raised bands run up its sides and over the roof.
+- **Face**: bowed and **leaning back** 0.62 m from chin to gutter, rounded at the foot; a narrow screen (0.42 m) between two wide
+  ones (0.72 m); two hinged doors below with a drum headlamp in each, plate digits between them. **On the brow a housing with the
+  white lamp over the red one**; the roof behind it is a blunt dome. A brass whistle at the viewer's left.
+- **Buffers**: rectangular plates (0.60 by 0.33 m) on casings in **square green boxes** with treads on top.
+- **Side**: slanted cab window, door with three arched steps let into the skirt, then louvre, window, louvre, window, a plain panel with
+  the number between two makers' plates, and the same four openings mirrored about the middle axle.
+- **Running gear**: **seven axles a half**, 1.35 m drivers and 0.95 m carriers, spoked, in the open: the skirt is deep under the cab
+  only and sweeps up over the first driver. Two long rounded oil coolers hang under each side.
+- **Roof**: a pantograph with a pale spindle-shaped drive cover near the joint of each half, tall green insulators outside them; the
+  isolators and the main switch's round tank on the front half only.
+
+The type sheet gives the dimensions; three places follow the photographs instead: the roof's brow and shoulders are fuller, the headlamps
+stand 0.1 m further out, and a long bar the sheet draws on the cab roof is on no photograph.
+
+Simplified or guessed: the axles turn in three groups a half (the prototype's middle driven axles sit in the main frame with side play);
+the rear pantograph is raised by the catalog's rule; the underframe between the wheels, the hoses at the joint and the small lettering
+are plain shapes. The game weight stays 240 t (published: 236 t).
 
 ## rhb-ge443
 

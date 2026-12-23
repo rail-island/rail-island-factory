@@ -1,9 +1,9 @@
-// Swiss electric locomotives on the box locomotive kit (stated with
-// worldLocoKit.ts): the Re 460, Re 4/4 II, Re 6/6 and Ae 6/6, the Ce 6/8 II
-// "Krokodil" (its own module, chCe68.ts) and the Ae 8/14 "Landi"; on the metre gauge, the Rhaetian
-// Railway's Ge 4/4 III (its own module, rhbGe443.ts) and Ge 6/6 I "Krokodil" (its own module, chGe66.ts) and the Matterhorn Gotthard
-// Bahn's rack HGe 4/4 II (its own profile tables, mgbHge442.ts). The
-// Re 4/4 II, the Re 6/6 and the Ae 6/6 are drawn from photographs in sbbRe420.ts, sbbRe620.ts and sbbAe66.ts. See docs/models/switzerland-trains.md.
+// Swiss electric locomotives (stated with worldLocoKit.ts). Only the Re 460 is still on the box
+// locomotive kit; the others each have their own module: the Re 4/4 II (sbbRe420.ts), the Re 6/6
+// (sbbRe620.ts), the Ae 6/6 (sbbAe66.ts), the Ce 6/8 II "Krokodil" (chCe68.ts), the Ae 8/14 "Landi"
+// (sbbAe814.ts), and on the metre gauge the Rhaetian Railway's Ge 4/4 III (rhbGe443.ts) and Ge 6/6 I
+// "Krokodil" (chGe66.ts) and the Matterhorn Gotthard Bahn's rack HGe 4/4 II (mgbHge442.ts).
+// See docs/models/switzerland-trains.md.
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
@@ -19,6 +19,7 @@ import { rhbGe443, rhbGe443Lod } from "./rhbGe443.ts";
 import { RE420_PARAMS, sbbRe420, sbbRe420Lod } from "./sbbRe420.ts";
 import { RE620_PARAMS, sbbRe620, sbbRe620Lod } from "./sbbRe620.ts";
 import { AE66_PARAMS, sbbAe66, sbbAe66Lod } from "./sbbAe66.ts";
+import { sbbAe814, sbbAe814Lod } from "./sbbAe814.ts";
 
 export { mgbHge442, mgbHge442Lod };
 export { sbbCe68, sbbCe68Lod };
@@ -27,6 +28,7 @@ export { rhbGe443, rhbGe443Lod };
 export { sbbRe420, sbbRe420Lod };
 export { sbbRe620, sbbRe620Lod };
 export { sbbAe66, sbbAe66Lod };
+export { sbbAe814, sbbAe814Lod };
 
 type Body = Omit<WorldLoco, "palette" | "side" | "number">;
 const GREY = c("#5a5d60", 0.6);
@@ -42,14 +44,10 @@ const painted = (body: Body, colour: string, number: string, line = true): World
 const SBB_RED = "#eb0000";
 const RE460_ROOF = 4.15;
 export const RE460_NUMBER = "460 014-4";
-const SBB_GREEN = "#2e5d3d";
 
 const RE460: Body = { length: 18.5, W: 1.48, y0: 1.3, roof: RE460_ROOF, nose: "streamlined", bogies: pair(5.5, 1.4, 0.55, 2), pantograph: "singleArm", pantographX: 4.6 };
-const AE814: Body = { length: 34.0, W: 1.48, y0: 1.35, roof: 3.95, nose: "raked", bogies: [[-12.0, [-1.4, 1.4], 0.675], [-4.2, [-1.4, 1.4], 0.675], [4.2, [-1.4, 1.4], 0.675], [12.0, [-1.4, 1.4], 0.675]], pantograph: "diamond", pantographX: 13.0, room: { kind: "windows", n: 5, y: [2.6, 3.2] } };
-
 const L: Record<string, Liveries> = {
   re460: { sbbRed: { title: "SBB red", loco: { ...painted(RE460, SBB_RED, RE460_NUMBER), palette: { paint: c(SBB_RED), white: WHITE, grey: c("#2a2c2e", 0.7), groove: c("#a80000"), roof: c("#4b4e52", 0.75) } } } },
-  ae814: { green: { title: "SBB green", loco: painted(AE814, SBB_GREEN, "11852") } },
 };
 
 const P = Object.fromEntries(Object.entries(L).map(([k, l]) => [k, liveryParams(l)]));
@@ -159,8 +157,6 @@ function re460Aprons(m: MeshBuilder): void {
       });
   });
 }
-const b = (k: string) => (v?: ParamValues): MeshBuilder => buildBoxLoco(liverySpec(L[k]!, P[k]!, v));
-const lod = (k: string) => (v?: ParamValues): MeshBuilder => boxLocoLod(liverySpec(L[k]!, P[k]!, v));
 
 export function sbbRe460(v?: ParamValues): MeshBuilder {
   const m = buildBoxLoco(re460Spec(v));
@@ -168,8 +164,6 @@ export function sbbRe460(v?: ParamValues): MeshBuilder {
   return m;
 }
 export function sbbRe460Lod(v?: ParamValues): MeshBuilder { return boxLocoLod(re460Spec(v)); }
-export function sbbAe814(v?: ParamValues): MeshBuilder { return b("ae814")(v); }
-export function sbbAe814Lod(v?: ParamValues): MeshBuilder { return lod("ae814")(v); }
 
 const E = ELECTRIC_LOCO_CATALOG;
 const d = (id: string, title: string, k: string, build: (v?: ParamValues) => MeshBuilder, buildLod: (v?: ParamValues) => MeshBuilder, weight: number, power: number, maxspeed: number): ProceduralDesign =>
@@ -184,7 +178,8 @@ export const CH_LOCOS: ProceduralDesign[] = [
   // likewise, in sbbAe66.ts
   { id: "proc-vehicle-sbb-ae66", title: "SBB Ae 6/6", build: sbbAe66, buildLod: sbbAe66Lod, params: AE66_PARAMS, game: locoGame(120, 4300, 125), catalog: E, references: "sbb-ae66" },
   { id: "proc-vehicle-sbb-ce68", title: "SBB Ce 6/8 II Krokodil", build: sbbCe68, buildLod: sbbCe68Lod, params: CE68_PARAMS, game: locoGame(128, 2700, 65), catalog: E, references: "sbb-ce68" },
-  d("sbb-ae814", "SBB Ae 8/14 Landi", "ae814", sbbAe814, sbbAe814Lod, 240, 8160, 110),
+  // a double locomotive hinged at its middle; its own module (sbbAe814.ts), from SBB's type sheet and photographs
+  { id: "proc-vehicle-sbb-ae814", title: "SBB Ae 8/14 Landi", build: sbbAe814, buildLod: sbbAe814Lod, game: locoGame(240, 8160, 110), catalog: E, references: "sbb-ae814" },
   // no livery parameter; its own module (rhbGe443.ts), from the maker's cut-out sheet and photographs
   { id: "proc-vehicle-rhb-ge443", title: "RhB Ge 4/4 III", build: rhbGe443, buildLod: rhbGe443Lod, game: locoGame(62, 2400, 100), catalog: E, references: "rhb-ge443" },
   { id: "proc-vehicle-rhb-ge66", title: "RhB Ge 6/6 I Krokodil", build: rhbGe66, buildLod: rhbGe66Lod, params: GE66_PARAMS, game: locoGame(66, 794, 55), catalog: E, references: "rhb-ge66" },
