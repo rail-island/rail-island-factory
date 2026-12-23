@@ -10,7 +10,7 @@ import type { Tri } from "../generator/glbTriangles";
 
 const ID = "proc-vehicle-cr-cr450bf";
 
-/** The silhouette at the plane x = X: the top, the bottom (above the rail's 0.25 m) and the half width of the triangles cut there. */
+/** The silhouette at the plane x = X: the top, the bottom (over the rail: the skirts' edge is 0.22 m up) and the half width of the triangles cut there. */
 function cut(tris: Tri[], X: number): { top: number; bot: number; hw: number } {
   let [top, bot, hw] = [-Infinity, Infinity, 0];
   for (const t of tris) {
@@ -19,7 +19,7 @@ function cut(tris: Tri[], X: number): { top: number; bot: number; hw: number } {
       if ((a[0] - X) * (b[0] - X) > 0 || a[0] === b[0]) continue;
       const s = (X - a[0]) / (b[0] - a[0]);
       const [y, z] = [a[1] + s * (b[1] - a[1]), a[2] + s * (b[2] - a[2])];
-      if (y < 0.25) continue;
+      if (y < 0.1) continue;
       top = Math.max(top, y);
       bot = Math.min(bot, y);
       hw = Math.max(hw, Math.abs(z));

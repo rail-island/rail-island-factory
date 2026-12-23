@@ -1,7 +1,7 @@
 # China's units: bodies (2)
 
 **Covers** - how seven more of China's multiple units are drawn, measured from their photographs: the Fuxing CR300AF and CR300BF (250 km/h), the CR450AF and CR450BF prototypes (400 km/h), and the CRH380B, CRH380CL and CRH380D - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr300af.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af.ts`, `generator/cnCr450bf.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCr300af.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units: CR400AF/BF, CRH380A, CRH2A, CRH3C, CRH5A, CR200J, CRH6A), [china-units-3.md](china-units-3.md) (the CRH1, CRH2, CRH3A, CRH5G and CRH6F variants, the DJJ1 and DJJ2), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR300AF's body
@@ -122,41 +122,11 @@ Wikipedia); heights over the rail, d behind the nose's tip.
 
 ## The CR450BF's body
 
-`generator/cnCr450bf.ts`, measured on the photographs in `assets/cr-cr450bf/` (SOURCES.md; the only
-unit, prototype CR450BF-0501, all views oblique: lengths from 1-D projective fits along the end car
-through its tip, its joint and the body's height at two places) and the published figures.
-
-- **Lengths.** End car 28.75 m, intermediate cars 25.65 m over the couplers: eight cars 211.4 m (the
-  published train length). 3.85 m high (the CR400BF's 4.05 m less the 0.2 m the press quoted; not
-  published as a figure), 3.36 m wide drawn 3.24 m in the Shinkansen gauge. 17.5 m bogie centres, 2.5 m
-  wheelbase, 920 mm wheels; the leading bogie 7.6 m behind the tip, the rear one 3.65 m from the end.
-- **The nose** is a cab face (seriesCab.ts) whose depth is a solid of the module's own (`bfDepth`),
-  joining the body 11.5 m behind the tip: superellipse sections round their widest height, their half
-  width, top, bottom and powers smooth (monotone cubic) tables of d, drawn into the body's section over
-  the last 4 m. The tip is a rounded point 1.12 m up, one surface with the nose: the top rises 1.8 m 1 m
-  back, 2.6 m at 3 m, 3.25 m at 5 m, the crown 3.85 m 10 m back, its slope only easing; the bottom falls
-  to the skirt 3 m back; 1.8 m wide 1 m back. The coupler cover is only a thin grey seam ring flush with
-  the skin (its top 1.0 m, its sides 1.9 m, its foot 1.6 m behind the tip). test/cnCr450bfNose.test.ts
-  holds the tip to this: no knob, neck, step or lip, silver at the tip.
-- **The canopy.** Dark navy glass over the whole upper nose, its front a rounded point 1.52 m up just
-  over the cover, edged in red (running out along the sides 5.5 m back), the gold China Railway emblem
-  on the point; its lower edge rises along the side (1.76 m 2.6 m back, 2.05 m at 4.5 m, 2.6 m at 7.8 m)
-  to the crown 11.3 m back. The windscreen a lighter pane in it (2.45 - 3.55 m up), one wiper; white lamp
-  strips inside the glass at its lower front corners.
-- **The side's paint.** Silver; the gunmetal lower body under 1.05 m (on the nose its edge rising from
-  under the cover); the red stripe 1.80 - 1.93 m under the charcoal window band 1.93 - 2.95 m. On the end
-  car a black line sweeps from the flank 2.2 m behind the tip up into the band's foot 8.8 m back; the band
-  starts there with a raked front, the red stripe in a point 10.4 m back; the raked cab side window in the
-  band 9.45 - 11.35 m. "CR450" on the band near the end car's inner end; number CR450BF-0501.
-- **Windows and doors.** End car: the crew door 11.7 - 12.45 m behind the tip (the left side; the right
-  side has a window there - drawn on both), three windows 13.0 - 17.4 m, the passenger door 17.85 - 18.9
-  m, three windows 20.9 - 25.7 m, 1.2 m wide. Intermediate car: one door a side at its front end, eleven
-  windows 1.8 m apart from 3.6 m. Plug doors 1.25 - 3.2 m with a narrow rounded window.
-- **Pantographs.** Single arms on the trailers 3 and 6 of eight (the kit's third and third from last),
-  only the rear one raised.
-- **Still differs**: the intermediate cars' layout is generic (no clear photograph of one); the
-  "复兴号" characters and the white stripes round the CR mark are left out; the distant model's nose is
-  a rounded wedge with the canopy as a band above 2.2 m.
+`generator/cnCr450bf.ts` (series, paint) with `cnCr450bfNose.ts` (the surface and its paint, d behind the tip) and `cnCr450bfCar.ts` (skirts, fittings, bogies): the only unit, prototype CR450BF-0501, measured with cameras fitted to four photographs in `assets/cr-cr450bf/` (SOURCES.md).
+End car 28.75 m, intermediate cars 25.65 m (eight cars 211.4 m), 3.85 m high (estimated), 3.36 m wide drawn 3.24 m; the nose joins the body 9.75 m behind the tip. Tests: test/face-cr450bf.test.ts, test/cnCr450bfNose.test.ts (a smooth silver tip, no lip or cover of its own).
+- **Nose**: a navy canopy with a red-edged point over the coupler cover and silver on both sides; in it a rimmed windscreen 3.1 - 5.9 m back standing slightly proud, a lamp window on the crown, pointed headlamps 1.6 m long at its lower corners. The window band runs forward as a wedge from the driver's window to the cover; the gunmetal lower body rises to a shoulder 4.9 m back.
+- **Cars**: crew door at 8.1 m, six windows and one passenger door on the end car; a door at each end and nine windows (2 + 7) on an intermediate car; white lines across band and doors at the joints, "CR 450" and the gold name on the end car. Skirts down to 0.22 m hide the bogies, which stand in bays of their own under the floor.
+- **Still differs**: every intermediate car has the second car's layout; the cars' own numbers and small notices are left out; the underside, the bogies and the roof gear are not visible in the photographs and follow the family.
 
 ## The CRH380B's body
 

@@ -1,7 +1,7 @@
 # cr-cr450bf references
 
 **Covers** - provenance of the `cr-cr450bf` model's references: photographs and published figures.
-**Code** - see the design that names `references: "cr-cr450bf"` (`generator/cnCr450bf.ts`)
+**Code** - see the design that names `references: "cr-cr450bf"` (`generator/cnCr450bf.ts`, `cnCr450bfNose.ts`, `cnCr450bfCar.ts`)
 **See also** - [docs/models/world-fleet.md](../../docs/models/world-fleet.md), [docs/models/china-trains.md](../../docs/models/china-trains.md)
 
 ## Photographs
@@ -10,18 +10,20 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-cr450bf-0501-at-dongguantou-nanqiao-20250704143455.jpg` | CR450BF-0501 at Dongguantou Nanqiao (20250704143455).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_Dongguantou_Nanqiao_(20250704143455).jpg | N509FZ | CC BY-SA 4.0 | right side from the front three-quarter, close (July 2025): the nose profile, the coupler cover's seam ring, the canopy's red edge and lower edge, the black line up the flank, the cab side window, the window and door layout (projective fit along the end car: tip, joint 28.75 m back, body height at two places) |
-| `photo-cr450bf-0501-at-cars-testing-track-20250225144545.jpg` | CR450BF-0501 at CARS Testing Track (20250225144545).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_CARS_Testing_Track_(20250225144545).jpg | N509FZ | CC BY-SA 4.0 | front three-quarter in sun (February 2025): the canopy's navy colour, the red point, the black line meeting the window band, the red stripe's point, the gunmetal lower body |
-| `photo-cr450bf-0501-at-jinanxi-railway-station-26-jul-2026.jpg` | CR450BF-0501 at Jinanxi Railway Station (26 Jul 2026).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_Jinanxi_Railway_Station_(26_Jul_2026).jpg | F1.2 | CC BY 4.0 | left side from the front three-quarter in a station: the coupler cover's seam (its top under the canopy's point, its sides 1.9 m back), the gold emblem on the canopy, the crew door right behind the cab side window, the number CR450BF-0501 |
-| `photo-cr450bf-0501-at-dongguantou-nanqiao-20251219151437.jpg` | CR450BF-0501 at Dongguantou Nanqiao (20251219151437).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_Dongguantou_Nanqiao_(20251219151437).jpg | N509FZ | CC BY-SA 4.0 | near side-on from a bridge, overcast (December 2025): the side in true colours, the end car's lengths and heights (projective fit, height ratio), the window band, the red stripe, the lower body's edge at 1.05 m |
+| `photo-cr450bf-0501-at-dongguantou-nanqiao-20250704143455.jpg` | CR450BF-0501 at Dongguantou Nanqiao (20250704143455).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_Dongguantou_Nanqiao_(20250704143455).jpg | N509FZ | CC BY-SA 4.0 | left side from the front three-quarter, close (July 2025): the nose profile, the coupler cover's seam ring, the canopy's red edge and lower edge, the black line up the flank, the cab side window, the window and door layout; the intermediate cars' windows and louvres. Fitted camera |
+| `photo-cr450bf-0501-at-cars-testing-track-20250225144545.jpg` | CR450BF-0501 at CARS Testing Track (20250225144545).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_CARS_Testing_Track_(20250225144545).jpg | N509FZ | CC BY-SA 4.0 | right side, front three-quarter in sun (February 2025). Fitted camera: the canopy's navy colour, the red point, the black line meeting the window band, the red stripe's point, the gunmetal lower body |
+| `photo-cr450bf-0501-at-jinanxi-railway-station-26-jul-2026.jpg` | CR450BF-0501 at Jinanxi Railway Station (26 Jul 2026).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_Jinanxi_Railway_Station_(26_Jul_2026).jpg | F1.2 | CC BY 4.0 | right side from the front three-quarter in a station, fitted camera: the coupler cover's seam (its top under the canopy's point, the headlamps), the gold emblem on the canopy, the crew door right behind the cab side window, the number CR450BF-0501 |
+| `photo-cr450bf-0501-at-dongguantou-nanqiao-20251219151437.jpg` | CR450BF-0501 at Dongguantou Nanqiao (20251219151437).jpg | https://commons.wikimedia.org/wiki/File:CR450BF-0501_at_Dongguantou_Nanqiao_(20251219151437).jpg | N509FZ | CC BY-SA 4.0 | near side-on from a bridge, overcast (December 2025): the side in true colours, the end car's lengths and heights (fitted camera), the window band, the red stripe, the lower body's edge at 0.97 m, the white lines at the joints, the wordmark, the intermediate cars' doors |
 | `photo-cr450bf-0501-and-fxd1d-j0001-20241229.jpg` | CR450BF-0501 and FXD1D-J0001 20241229.png | https://commons.wikimedia.org/wiki/File:CR450BF-0501_and_FXD1D-J0001_20241229.png | 中国新闻社 | CC BY 4.0 | the unveiling (December 2024): the nose and the canopy from the front side, checking the livery |
 | `photo-cr450-models-in-ciie-2025.jpg` | CR450 models in CIIE 2025.jpg | https://commons.wikimedia.org/wiki/File:CR450_models_in_CIIE_2025.jpg | Bechology | CC BY 4.0 | scale models at CIIE 2025, the CR450BF in front seen from above: the nose's plan and the canopy's outline over the crown (a model, for the shape only) |
 
 Only one CR450BF exists (the prototype CR450BF-0501, livery "Light of Technology", 科技之光), so every
-photograph shows it. Commons holds no true side-on or head-on view of it: lengths come from
-projective fits on the oblique views, the face from the three-quarter ones. Its two sides differ: the
-left side (Jinanxi) has a crew door right behind the cab side window, the right side (Dongguantou) a
-window there; the model draws the door on both sides.
+photograph shows it (the CIIE one a scale model of it, in front of the CR450AF's). Commons holds no
+true side-on or head-on view: the measurements come from cameras fitted to the four Dongguantou,
+Jinanxi and CARS photographs (the tip, the joint, the rails and shared points; the two bridge views
+are full size on Commons) and from curves followed in both bridge views. Both sides have the crew
+door behind the driver's window. The bogies, the underside and the pantographs' gear are not seen
+clearly in any of them.
 
 ## Published figures
 
