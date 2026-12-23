@@ -33,6 +33,8 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-volvo-fmx-tipper", d: 1.1,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-front-2-left-spin", "wheel-front-2-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
   },
+  // the Citroen H van (typeHVan.ts): its rims show their nuts
+  { id: "proc-vehicle-citroen-h-van", d: 0.7, nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"] },
   // the concrete mixer (manTgsMixer.ts): the same axles
   {
     id: "proc-vehicle-mixer-truck", d: 1.076,

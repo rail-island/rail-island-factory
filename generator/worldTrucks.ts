@@ -15,6 +15,7 @@ import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
 import { kenworthC500Cab } from "./kenworthC500.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
 import { transitMk1Shell } from "./fordTransitMk1.ts";
+import { rollTypeH, typeHWheel } from "./typeHVan.ts";
 import { fh16LowLoader, fh16Tractor, fh16Trailer, fh16Wheel, rollFh16 } from "./volvoFh16.ts";
 import { volvoFh16Cab } from "./volvoFh16Cab.ts";
 import { w900Cab, w900DryVan, w900Tank } from "./kenworthW900.ts";
@@ -318,14 +319,19 @@ export function berlietT100(): MeshBuilder { return buildTruck(berlietT100Spec()
 export function berlietT100Lod(): MeshBuilder { return lodOf(berlietT100Spec()); }
 
 export const CITROEN_H_PARAMS = colourParam(["grey", "Grey"], ["red", "Red"], ["blue", "Blue"]);
-const CITROEN_H_COLOURS: Record<string, string> = { grey: "#9a9e9f", red: "#a4282b", blue: "#2c4c7a" };
+/** The body, the meshes in it, the bumpers: the factory's grey-beige painted right through, the others over black bumpers (assets/citroen-h-van/). */
+const CITROEN_H_COLOURS: Record<string, { cab: string; cab2: string; bumper: string }> = {
+  grey: { cab: "#bbb2a7", cab2: "#69645c", bumper: "#aba398" },
+  red: { cab: "#a4282b", cab2: "#4d1719", bumper: "#26272a" },
+  blue: { cab: "#2c4c7a", cab2: "#182a44", bumper: "#26272a" },
+};
 export function citroenHVanSpec(p?: ParamValues): TruckSpec {
   const c = CITROEN_H_COLOURS[pick(CITROEN_H_PARAMS, p)]!;
-  // the corrugated shell of its own (typeHVan.ts); front-wheel drive, the low floor between 16-inch wheels
-  return rigid({ kind: "van", typeHShell: true, length: 4.18, width: 1.99, floor: 0.32, top: 2.22, screen: [1.36, 1.88], rake: 0.14, corner: 0.06, bonnet: { length: 0.4, y: 1.34 }, grille: "bars", lamps: "round", mirrors: "small" },
-    frame(4.26, 0.35, [steerDrive(1.1), { at: 3.63 }], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }), body("none", 0, 0, 0, 0), { cab: c, rim: "#c9ccce" });
+  // its own body and wheels (typeHVan.ts); front-wheel drive, the low floor between 16-inch wheels
+  return rigid({ kind: "van", typeHShell: true, length: 4.18, width: 1.99, floor: 0.32, top: 2.22, screen: [1.46, 1.83], rake: 0.14, corner: 0.06, bonnet: { length: 0.6, y: 1.38 }, grille: "bars", lamps: "round", mirrors: "small" },
+    frame(4.26, 0.35, [steerDrive(1.145), { at: 3.675 }], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }), body("none", 0, 0, 0, 0), { ...c, rim: "#ebe5d5" }, { ownWheel: typeHWheel });
 }
-export function citroenHVan(p?: ParamValues): MeshBuilder { return buildTruck(citroenHVanSpec(p)); }
+export function citroenHVan(p?: ParamValues): MeshBuilder { return rollTypeH(buildTruck(citroenHVanSpec(p)), 0.35); }
 export function citroenHVanLod(p?: ParamValues): MeshBuilder { return lodOf(citroenHVanSpec(p)); }
 
 export const PEGASO_COMET_PARAMS = bodyParam(DROPSIDE, BOX);
