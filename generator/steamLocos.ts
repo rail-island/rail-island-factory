@@ -15,6 +15,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { buildLoco, type LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
+import { csd477LodSpec, csd477Spec } from "./csd477.ts";
 import { csd498LodSpec, csd498Spec } from "./csd498.ts";
 
 /** The catalog fields of the steam locomotives and tenders. */
@@ -207,65 +208,7 @@ export function csd456(): MeshBuilder {
   return buildLoco(csd456Spec());
 }
 
-// --- CSD 477.0 "Papousek" --------------------------------------------------------
-//
-// A 2'D2' tank locomotive, 1625 mm drivers, 880 mm carrying wheels (vlakosimdb
-// csd_477_0). Boiler x 1.3..10.5 about y 3.05 under the continuous top casing
-// 1.5..10.5 to 4.4 (`base`), smoke deflectors 0.3..2.8 (`air`), side tanks
-// 3.4..10.5 to 2.9 and bunker 12.7..16.0 (`tendr`), cab 10.5..13.1 to 4.5; the
-// drivers at the XML's ground notches 4.8, 6.7, 8.6, 10.5.
-
-function csd477Spec(): LocoSpec {
-  return {
-    title: "CSD 477.0",
-    palette: {
-      paint: { color: "#24589a", roughness: 0.5 },
-      casing: { color: "#3f7fc2", roughness: 0.45 },
-      smokebox: { color: "#22334f", roughness: 0.8 },
-      wheel: { color: "#b02a35", roughness: 0.55 },
-      frame: { color: "#b02a35", roughness: 0.6 },
-      ...WHITE,
-    },
-    heads: [0.05, 16.92],
-    beams: { y0: 0.72, y1: 1.3 },
-    boiler: { x0: 0.6, x1: 10.5, y: 3.05, r: 0.95, smokebox: 1.5, band: "lining", bands: [4.2, 6.6, 9.0], paint: "casing" } as LocoSpec["boiler"],
-    chimney: { x: 2.2, top: 4.52, r: 0.28 },
-    valves: { x: 9.6, top: 4.52 },
-    runningBoard: { profile: [[0.67, 1.0], [0.8, 1.0], [1.55, 2.6], [3.4, 2.6], [3.4, 1.72], [16.3, 1.72]], half: 1.44, valance: 0.06, valanceMat: "lining" },
-    frame: { x0: 0.7, x1: 16.25, top: 1.65 },
-    cab: {
-      x0: 10.5, x1: 13.1, half: [[1.5, 1.72], [1.5, 2.9], [1.3, 3.8], [0.9, 4.2], [0.4, 4.45]], roofY: 4.05,
-      windows: [{ x0: 10.7, x1: 11.2, y0: 2.95, y1: 3.55 }, { x0: 11.3, x1: 11.8, y0: 2.95, y1: 3.55 }, { x0: 12.1, x1: 12.6, y0: 2.95, y1: 3.55 }],
-      front: [{ z0: 0.7, z1: 1.2, y0: 3.3, y1: 3.75 }, { z0: -1.2, z1: -0.7, y0: 3.3, y1: 3.75 }],
-    },
-    prisms: [
-      { name: "top casing", x0: 1.45, x1: 10.5, half: [[0.5, 3.75], [0.5, 4.25], [0.35, 4.4]], mat: "casing" },
-      { name: "side tanks", x0: 3.4, x1: 10.5, half: [[1.5, 1.72], [1.5, 2.9], [1.0, 3.0]] },
-      { name: "bunker", x0: 13.1, x1: 16.0, half: [[1.5, 1.72], [1.5, 2.9]] },
-      { name: "bunker top", x0: 13.1, x1: 15.7, half: [[1.0, 2.9], [0.8, 4.4]] },
-    ],
-    deflectors: { outlines: [[[0.3, 2.9], [0.4, 2.7], [1.8, 2.8], [2.8, 3.0], [2.8, 3.8], [2.6, 4.0], [0.6, 4.0], [0.3, 3.7]]], z: 1.3 },
-    bogies: [{ x0: 0.25, x1: 3.05, y: 0.62 }],
-    gear: {
-      wheels: [
-        { x: 0.75, d: 0.88, spokes: 10 },
-        { x: 2.55, d: 0.88, spokes: 10 },
-        { x: 4.8, d: 1.625, spokes: 16 },
-        { x: 6.7, d: 1.625, spokes: 16 },
-        { x: 8.6, d: 1.625, spokes: 16 },
-        { x: 10.5, d: 1.625, spokes: 16 },
-        { x: 13.1, d: 0.88, spokes: 10, outsideBoxes: true },
-        { x: 14.9, d: 0.88, spokes: 10, outsideBoxes: true },
-      ],
-      engines: [{ coupled: [2, 3, 4, 5], main: 3, cylinder: { x0: 1.55, x1: 2.7, y: 1.12, r: 0.32 }, crank: 0.34, phase: -0.6, valveGear: true }],
-      cylinderZ: 1.16,
-      reference: 2,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.67, 1.3, 0.85], [0.67, 1.3, -0.85]], rear: [[16.3, 1.3, 0.85], [16.3, 1.3, -0.85]] },
-    number: { text: "477.013", side: [11.4, 2.0, 1.5], front: [0.53, 2.42] },
-  };
-}
+// --- CSD 477.0 "Papousek" (csd477.ts) -------------------------------------------
 
 export function csd477(): MeshBuilder {
   return buildLoco(csd477Spec());
@@ -725,8 +668,8 @@ export function csd456Lod(params?: ParamValues): MeshBuilder {
 export function csd475Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-475-1", params));
 }
-export function csd477Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-477-0", params));
+export function csd477Lod(): MeshBuilder {
+  return steamLocoLod(csd477LodSpec());
 }
 export function csd498Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(csd498LodSpec(resolveParams([UNIT_PARAM], params).unit!));

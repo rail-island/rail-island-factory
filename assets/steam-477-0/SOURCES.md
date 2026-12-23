@@ -34,3 +34,15 @@ Wikimedia Commons answered HTTP 429 (rate limited) to every image download from 
 | `photo-locomotive-477-043-9018.jpg` | Locomotive 477 043 (9018).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9018).jpg | gampe | CC BY-SA 3.0 | tbd |
 | `photo-locomotive-477-043-9023.jpg` | Locomotive 477 043 (9023).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9023).jpg | gampe | CC BY-SA 3.0 | tbd |
 | `photo-locomotive-477-043-9019.jpg` | Locomotive 477 043 (9019).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9019).jpg | gampe | CC BY-SA 3.0 | tbd |
+| `photo-dresden-10-loktreffen-2018-cs-477-043-029.jpg` | Dresden, 10.Loktreffen 2018 CS 477.043, 029.jpg | https://commons.wikimedia.org/wiki/File:Dresden,_10.Loktreffen_2018_CS_477.043,_029.jpg | Bybbisch94, Christian Gebhardt | CC BY-SA 4.0 | tbd |
+| `photo-locomotive-477-043-9020.jpg` | Locomotive 477 043 (9020).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9020).jpg | gampe | CC BY-SA 3.0 | tbd |
+| `photo-locomotive-477-043-9015.jpg` | Locomotive 477 043 (9015).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9015).jpg | gampe | CC BY-SA 3.0 | tbd |
+| `photo-locomotive-477-043-9026.jpg` | Locomotive 477 043 (9026).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9026).jpg | gampe | CC BY-SA 3.0 | tbd |
+| `photo-tenderlokomotive-csd-477-043.jpg` | Tenderlokomotive ČSD 477.043.jpg | https://commons.wikimedia.org/wiki/File:Tenderlokomotive_%C4%8CSD_477.043.jpg | Herbert Ortner | CC BY 4.0 | tbd |
+| `photo-locomotive-477-043-9012.jpg` | Locomotive 477 043 (9012).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9012).jpg | gampe | CC BY-SA 3.0 | tbd |
+| `photo-dresden-10-loktreffen-2018-cs-477-043-027.jpg` | Dresden, 10.Loktreffen 2018 CS 477.043, 027.jpg | https://commons.wikimedia.org/wiki/File:Dresden,_10.Loktreffen_2018_CS_477.043,_027.jpg | Bybbisch94, Christian Gebhardt | CC BY-SA 4.0 | tbd |
+| `photo-dresden-10-loktreffen-2018-cs-477-043-031.jpg` | Dresden, 10.Loktreffen 2018 CS 477.043, 031.jpg | https://commons.wikimedia.org/wiki/File:Dresden,_10.Loktreffen_2018_CS_477.043,_031.jpg | Bybbisch94, Christian Gebhardt | CC BY-SA 4.0 | tbd |
+| `photo-luzna-museum-csd-477-043-1-2017-06-25.jpg` | Luzna museum CSD 477-043 1 2017-06-25.jpg | https://commons.wikimedia.org/wiki/File:Luzna_museum_CSD_477-043_1_2017-06-25.jpg | Herbert Ortner | CC BY 4.0 | tbd |
+| `photo-01-113a-477-060-tenderseite.jpg` | 01 113a 477 060, Tenderseite.jpg | https://commons.wikimedia.org/wiki/File:01_113a_477_060,_Tenderseite.jpg | Falk2 | CC BY-SA 3.0 | tbd |
+| `photo-locomotive-477-043-9007.jpg` | Locomotive 477 043 (9007).jpg | https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9007).jpg | gampe | CC BY-SA 3.0 | tbd |
+| `photo-477-farbe.jpg` | 477 Farbe.jpeg | https://commons.wikimedia.org/wiki/File:477_Farbe.jpeg | Rainerhaufe at German Wikipedia | CC BY-SA 3.0 | tbd |
