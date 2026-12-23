@@ -279,6 +279,8 @@ export interface TrailerSpec {
    * gear, axles, mudguards, guards and rear end.
    */
   trailerOwnBody?: (k: Kit, b: BodySpec, p: TrailerBodyPlace) => void;
+  /** The trailer's own body draws its tail too (lamps, plate, underrun bar): the kit then draws none (the Volvo FH16's low loader). */
+  ownTail?: boolean;
   /**
    * A design's own extra trailer detail, drawn last in the trailer's part (a US
    * flatbed's tapered main beams, a dry van's posts; peterbilt379.ts). Unset for every other design.

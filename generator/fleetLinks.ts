@@ -2470,12 +2470,13 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-volvo-fh16": [
     { title: "Wikipedia: Volvo FH", url: "https://en.wikipedia.org/wiki/Volvo_FH" },
     { title: "Wikimedia Commons: Volvo FH16 750 mit Saugbaggeraufbau.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_750_mit_Saugbaggeraufbau.jpg" },
-    { title: "Wikimedia Commons: Volvo FH16 tow truck, Nufam 2023, Rheinstetten (P1130808).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_tow_truck,_Nufam_2023,_Rheinstetten_(P1130808).jpg" },
-    { title: "Wikimedia Commons: Volvo FH16 (2024).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_(2024).jpg" },
-    { title: "Wikimedia Commons: Volvo FH16 780 Euro6 IAA Transportation 2024 (DSC03967).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_780_Euro6_IAA_Transportation_2024_(DSC03967).jpg" },
     { title: "Wikimedia Commons: Sattel-Tieflader.jpg", url: "https://commons.wikimedia.org/wiki/File:Sattel-Tieflader.jpg" },
     { title: "Wikimedia Commons: Volvo FH 460 Euro 6 Globetrotter Biotta.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH_460_Euro_6_Globetrotter_Biotta.jpg" },
     { title: "Wikimedia Commons: Volvo FH12 Modell 1993 Volumen-Gardinenplsattelzug rot Plane hellgrau.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH12_Modell_1993_Volumen-Gardinenplsattelzug_rot_Plane_hellgrau.jpg" },
+    { title: "Wikimedia Commons: Volvo FH 16 8x4 2014. Spielvogel 5.JPG", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH_16_8x4_2014._Spielvogel_5.JPG" },
+    { title: "Wikimedia Commons: Volvo FH 16 8x4 2014. Spielvogel 3.JPG", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH_16_8x4_2014._Spielvogel_3.JPG" },
+    { title: "Wikimedia Commons: Volvo FH16 750 (55055899190).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_750_(55055899190).jpg" },
+    { title: "Wikimedia Commons: Volvo FH16 750 Globetrotter XL - Mapima - Kysucké Nové Mesto, SK.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FH16_750_Globetrotter_XL_-_Mapima_-_Kysuck%C3%A9_Nov%C3%A9_Mesto,_SK.jpg" },
   ],
   "proc-vehicle-volvo-fmx-tipper": [
     { title: "Wikimedia Commons: Volvo FMX 420 Tipper.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_420_Tipper.jpg" },

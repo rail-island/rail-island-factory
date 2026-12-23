@@ -398,7 +398,7 @@ function deckBody(k: Kit, b: BodySpec, p: BodyPlace, sides: number, tilt: boolea
  * bundles of sawn lumber on bearers and pallets of cement bags six tiers high, as
  * many as the deck holds; the low detail keeps each load as one mass.
  */
-function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number, more = true): void {
+export function flatbedLoads(k: Kit, x0: number, x1: number, hw: number, floor: number, more = true): void {
   const len = x1 - x0;
   const high = len > 5 ? 2 : 1;
   const top = floor + high * 0.8;
@@ -939,7 +939,7 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
   if (guardY + 0.06 < b.floor && b.kind !== "lowLoader" && !pole) for (const a of t.axles) mudguards(k, u.ox - a.at, g, !!a.dual, guardY);
   if (t.kind === "semi" && b.kind !== "lowLoader" && t.sideGuards !== false) sideGuards(k, u.ox - (t.axles[0]?.at ?? 0) + 0.7, u.ox - (t.legs ?? t.pin + 2.3) - 0.3, 1.22, wheelZones(t.axles, u.ox, g));
   if (t.hitch !== undefined) k.blk("chassis", x0 - 0.2, x0 + 0.1, t.hitch - 0.12, t.hitch + 0.12, -0.18, 0.18);
-  if (!pole) rearEnd(k, x0, 1.25, Math.max(0.45, Math.min(0.6, (t.frame ?? frameTop) - 0.45)));
+  if (!pole && !t.ownTail) rearEnd(k, x0, 1.25, Math.max(0.45, Math.min(0.6, (t.frame ?? frameTop) - 0.45)));
   s.photoDraw?.trailer?.(k, t, { ox: u.ox, rear: u.rear, frameTop, pivot: u.pivot });
   t.trailerExtras?.(k, t, { ox: u.ox, rear: x0, frameTop });
   void last;

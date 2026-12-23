@@ -15,7 +15,8 @@ import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
 import { kenworthC500Cab } from "./kenworthC500.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
 import { transitMk1Shell } from "./fordTransitMk1.ts";
-import { fh16Face, fh16Tractor, fh16Trailer } from "./volvoFh16.ts";
+import { fh16LowLoader, fh16Tractor, fh16Trailer, fh16Wheel, rollFh16 } from "./volvoFh16.ts";
+import { volvoFh16Cab } from "./volvoFh16Cab.ts";
 import { w900Cab, w900DryVan, w900Tank } from "./kenworthW900.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
@@ -97,13 +98,15 @@ export const VOLVO_FH16_PARAMS = bodyParam(["lowLoader", "Low loader"], CURTAIN)
 export function volvoFh16Spec(p?: ParamValues): TruckSpec {
   const kind = pick(VOLVO_FH16_PARAMS, p);
   const low = kind === "lowLoader";
-  // the Globetrotter XL cab with the FH's own face (volvoFh16.ts); a 3-axle semi-low-loader with a 6 m well, or a curtainsider
-  const cab = euCab("high", { top: 3.98, floor: 1.32, screen: [2.22, 3.12], rake: 0.24, corner: 0.2, grille: "none", lamps: "slim", beacon: "amber", ownFace: fh16Face });
-  return tractor(cab, euTrailer(kind, low ? { axles: 3, length: 15.5, rear: 1.3, floor: 1.21 } : { axles: 3 }),
-    { cab: "#1f4e9c", cab2: "#c8cdd3", body: low ? "#33373d" : "#e8eaec", canvas: "#c3c7cc", load: "#e9b11c", art: "#e0b02a" },
-    { axles: "6x4", wheel: 0.55, fifth: 4.85, extra: { ownFittings: { truck: fh16Tractor, trailer: fh16Trailer } } });
+  // the Globetrotter XL cab with the 2013 to 2020 face (volvoFh16Cab.ts); a 3-axle semi-low-loader with a 6 m well, or a curtainsider
+  const cab = euCab("high", { top: 3.98, floor: 1.32, screen: [2.46, 3.25], grille: "none", lamps: "slim", beacon: "amber" });
+  const trailer = euTrailer(kind, low ? { axles: 3, length: 15.5, rear: 1.3, floor: 1.21 } : { axles: 3 });
+  // the blue of the cab and its low loader, the curtain's weathered grey: photo-sattel-tieflader's and the FH12 curtainsider's
+  return tractor(cab, low ? { ...trailer, trailerOwnBody: fh16LowLoader, ownTail: true } : trailer,
+    { cab: "#1f5fbe", cab2: "#3f4246", body: low ? "#1f5fbe" : "#dfe1e2", ...(low ? { body2: "#4a78b4" } : {}), canvas: "#b4b5b1", load: "#e9b11c", art: "#e0b02a" },
+    { axles: "6x4", wheel: 0.55, fifth: 4.85, tanks: "none", chassis: { noRearBlades: true }, extra: { ownCab: volvoFh16Cab, ownWheel: fh16Wheel, ownFittings: { truck: fh16Tractor, trailer: fh16Trailer } } });
 }
-export function volvoFh16(p?: ParamValues): MeshBuilder { return buildTruck(volvoFh16Spec(p)); }
+export function volvoFh16(p?: ParamValues): MeshBuilder { return rollFh16(buildTruck(volvoFh16Spec(p)), 0.55); }
 export function volvoFh16Lod(p?: ParamValues): MeshBuilder { return lodOf(volvoFh16Spec(p)); }
 
 export const VOLVO_F88_PARAMS = bodyParam(BOX, TANK);

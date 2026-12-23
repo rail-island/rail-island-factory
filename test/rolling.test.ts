@@ -33,6 +33,11 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-volvo-fmx-tipper", d: 1.1,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-front-2-left-spin", "wheel-front-2-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
   },
+  // the Volvo FH16 (volvoFh16.ts): its tractor's wheels
+  {
+    id: "proc-vehicle-volvo-fh16", d: 1.1,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
+  },
   ...[
     ["proc-vehicle-tatra-815-tipper", 1.14, 2],
     ["proc-vehicle-praga-rv", 1.02, 2],
