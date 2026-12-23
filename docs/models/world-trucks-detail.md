@@ -1,7 +1,7 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
@@ -71,31 +71,13 @@ black; makers' lettering is left out.
   the ladder up the rear head); 15.36 m over everything. Triangles: 4,766 with the curtain,
   4,940 with the tank (LOD 176 and 186; before the pass 3,018 and 3,302, LOD 166 and 176).
 
-- **Volvo FH16** (`veh-volvo-fh16`, `generator/volvoFh16.ts`): the current FH (2021 on), FH16
-  Globetrotter XL cab (2.49 x 2.3 m, roof 3.98 m, windscreen 2.22-3.12 m) on a 6x4 tractor
-  (front axle 1.45 m back of the nose, drive axles at 4.5 and 5.82 m: 3.7 m to the bogie's centre,
-  tyres 1.1 m, fifth wheel 1.2 m high at 4.85 m). Its face (`fh16Face`), from the IAA 2024 FH16 780
-  and the 2024 FH16 photographs (heights scaled to the published roof): the lower front with the dark
-  air dam (0.3-0.5 m) and the plate, the lower grille's chrome frame (1.6 m wide, 0.5-1.14 m)
-  narrowing at its foot round two dark insets with their bars and its comb, the upper grille's
-  vertical slats (1.2-1.52 m) in a dark surround, the tall V-shaped head lamps at the corners (lens,
-  the running light down the inner edge and along the foot, fog lamp, the housing wrapping onto the
-  side with its indicator), the iron mark (ring, dark centre, arrow) with its diagonal across the panel
-  under the wiper cowl (1.98-2.2 m, two vents), the windscreen's black frame and wipers, the dark sign
-  band with its light and the sun visor's lip over the windscreen, and the big mirrors (main and
-  wide-angle glass) on arms from the door's top. Its fittings (`fh16Tractor`): the step casings behind
-  the front wheels, the side deflectors back of the cab's rear corners, and side skirts over the tanks
-  from the steps to the drive axles (the Globetrotter and the tow truck photographs). The
-  `lowLoader` trailer (`fh16Trailer`; the Langendorf semi-low-loader photographed behind an FH) is a
-  3-axle semi-low-loader of 15.5 m: the gooseneck rests on the fifth wheel (floor 1.21 m, top 1.66 m)
-  with a wooden deck, the **well deck flat at 0.92 m**, 2.54 m wide, from 4.5 to 10.65 m back of the
-  trailer's front (6.15 m, where the loads stand), the deck over the axles (1.43 m) with its wooden
-  deck, lashing points, side marker lamps and cross-members along the well, and the red-and-white
-  warning boards on the rear corners; the `curtain` trailer (the FH12 curtainsider photograph) has a
-  light grey curtain with its straps and buckles along the foot. The low loader carries the flat
-  loads (`load: "flat"`, [loads.md](loads.md)): the excavator as goods, logs, steel tubes, lumber
-  and cement. 4,920 triangles (low loader with the excavator, counted before the flat loads) and
-  5,856 (curtain), the low detail 144 and 114.
+- **Volvo FH16** (`veh-volvo-fh16`; `volvoFh16Cab.ts` the cab on `truckSkin.ts`, `volvoFh16.ts` the 6x4 tractor, wheels and
+  trailers; `test/face-volvo-fh16.test.ts`): the 2013 to 2020 face under the Globetrotter XL roof (3.98 m) - silver honeycomb
+  grilles with two chrome-framed inlets, L light strips, the iron mark on a dark panel, black visor and sign, tall mirrors.
+  `lowLoader` is the blue Langendorf photographed behind a blue FH (cupboards and tank behind the cab; neck frame with wooden
+  boards, plank well flat at 0.92 m where the flat loads stand, [loads.md](loads.md), two-beam deck at 1.43 m with its trough,
+  arched sides); `curtain` a grey curtainsider behind the same tractor in skirts. 9,995 triangles with the largest load, 8,417
+  with the curtain, LOD 174 and 144. Guessed: the blue tractor before a grey curtain, the well's height (published configuration).
 
 
 ## The Peterbilt 379 in detail

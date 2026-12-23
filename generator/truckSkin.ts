@@ -2,8 +2,8 @@
 // a surface given by rows of heights and columns of a lateral parameter, painted by
 // cutting its triangles along the exact edges of convex fields (a windscreen, a lamp, a
 // grille), and raised panels that follow the same surface with closed edges (a grille's
-// shelf, a bumper's hoop). Used by the Volvo FMX (worldTruckVolvoFmx.ts); nothing in it
-// is that truck's own.
+// shelf, a bumper's hoop). Used by the Volvo FMX (worldTruckVolvoFmx.ts) and the Volvo
+// FH16 (volvoFh16Cab.ts, with the cab fronts at the end); nothing in it is one truck's own.
 //
 // `t` grows from the truck's left (-z) to its right (+z), `y` upwards; the surface looks
 // ahead at t = 0 and outwards along the sides.
@@ -157,4 +157,95 @@ export function stroke(mat: string, pts: readonly Pt[], w: number): Field[] {
     const a = pts[i]!;
     return { mat, pts: [[a[0], a[1] - w / 2], [b[0], b[1] - w / 2], [b[0], b[1] + w / 2], [a[0], a[1] + w / 2]] as Pt[] };
   });
+}
+
+// ---------------------------------------------------------------------------
+// a cab's front as a skin
+
+/** [height, value] pairs, ascending; the value between them is linear, the ends carried on. */
+export type Knots = ReadonlyArray<readonly [number, number]>;
+export function knotAt(k: Knots, y: number): number {
+  let i = 0;
+  while (i + 2 < k.length && y > k[i + 1]![0]) i++;
+  const [a, b] = [k[i]!, k[i + 1]!];
+  return a[1] + ((b[1] - a[1]) * (y - a[0])) / (b[0] - a[0]);
+}
+
+/**
+ * A cab's front, corners and sides by height, `u` metres back from the nose: the centre line, the
+ * half width and where the corner has come round into the side; the sides run on to `back`. `t` is
+ * the lateral metre on the flat front to `flat`, the quarter-ellipse corner over the next `corner`,
+ * then the side over the last `SIDE_LENGTH` (sideT); a narrower height draws the whole front in.
+ */
+export interface CabFront { u: Knots; hw: Knots; round: Knots; back: number; bow: number; flat: number; corner: number; ys: readonly number[] }
+const SIDE_LENGTH = 1.5;
+
+/** `t` of the side's point at u and height y (on the right; negate it for the left). */
+export function sideT(f: CabFront, u: number, y: number): number {
+  const r = knotAt(f.round, y);
+  return f.flat + f.corner + (SIDE_LENGTH * (u - r)) / (f.back - r);
+}
+
+export function cabFrontSkin(ox: number, f: CabFront): Skin {
+  const side = f.flat + f.corner;
+  const wide = Math.max(...f.hw.map((h) => h[1]));
+  const right = [f.flat * 0.52, f.flat, side - (f.corner * 2) / 3, side - f.corner / 3, side, side + SIDE_LENGTH];
+  const left = right.map((_, i) => -right[right.length - 1 - i]!);
+  return {
+    ts: [...left, 0, ...right],
+    ys: f.ys,
+    at: (t, y) => {
+      const a = Math.abs(t);
+      const hw = knotAt(f.hw, y);
+      const flat = (f.flat * hw) / wide;
+      const u0 = knotAt(f.u, y);
+      const round = knotAt(f.round, y);
+      let u = u0 + f.bow * (a / f.flat) ** 2;
+      let z = (a * hw) / wide;
+      if (a > side) {
+        u = round + ((a - side) / SIDE_LENGTH) * (f.back - round);
+        z = hw;
+      } else if (a > f.flat) {
+        const w = ((a - f.flat) / f.corner) * (Math.PI / 2);
+        u = u0 + f.bow + (round - u0 - f.bow) * (1 - Math.cos(w));
+        z = flat + (hw - flat) * Math.sin(w);
+      }
+      return [ox - u, y, Math.sign(t) * z];
+    },
+  };
+}
+
+/** Closes a cab front behind: a wall between its two rear edges. */
+export function closeSkin(k: Kit, mat: string, s: Skin): void {
+  const e = s.ts[s.ts.length - 1]!;
+  for (let j = 0; j + 1 < s.ys.length; j++) k.m.quad(mat, s.at(-e, s.ys[j]!), s.at(e, s.ys[j]!), s.at(e, s.ys[j + 1]!), s.at(-e, s.ys[j + 1]!));
+}
+
+/** The flat cap over (or under) a cab front at height y. */
+export function capSkin(k: Kit, mat: string, s: Skin, y: number, up: boolean): void {
+  const n = s.ts.length;
+  k.m.cap(mat, s.ts.map((_, i): [number, number] => {
+    const p = s.at(s.ts[n - 1 - i]!, y);
+    return [p[0], p[2]];
+  }), y, up);
+}
+
+/** A thin convex marking laid `by` metres over a skin, one-sided and without edges: a shut line, a grille's hole. */
+export function layOn(k: Kit, mat: string, s: Skin, pts: readonly Pt[], by = 0.004): void {
+  const o = offsetSkin(s, by);
+  const [t, y] = [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+  const a = offsetSkin(s, 0).at(t, y);
+  const b = offsetSkin(s, 1).at(t, y);
+  const v = pts.map((p) => o.at(p[0], p[1]));
+  const tris: Vec3[] = [];
+  for (let i = 1; i + 1 < v.length; i++) tris.push(v[0]!, v[i]!, v[i + 1]!);
+  k.m.facets(mat, tris, [b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
+}
+
+/** A marking of any extent laid `by` metres over a skin, following its bends, one-sided and without edges; the skin under it stays uncut. */
+export function decal(k: Kit, mat: string, s: Skin, pts: readonly Pt[], by = 0.004): void {
+  for (const x of pieces(offsetSkin(s, by), mat, [], pts)) {
+    const v = x.pts.map(x.lift);
+    for (let i = 1; i + 1 < v.length; i++) k.m.tri(mat, v[0]!, v[i + 1]!, v[i]!);
+  }
 }

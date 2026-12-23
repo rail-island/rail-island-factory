@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [world-trucks-detail.md](world-trucks-detail.md), [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -20,7 +20,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-scania-r` | Scania R 500 | cabover, 4x2, semi | body: curtain, box, tank | 16.55 x 3.21 x 4.00 | 2004 / 25 GOOD | 3,054 |
 | `veh-scania-s-v8` | Scania S 730 V8 | cabover, 6x2, semi | body: curtain, reefer | 16.70 x 3.21 x 4.14 | 2016 / 25 GOOD | 3,314 |
 | `veh-scania-lb141` | Scania LB 141 | cabover, 4x2, semi | body: box, tank | 14.70 x 2.84 x 4.00 | 1976 / 22 GOOD | 2,730 |
-| `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 18.76 x 3.21 x 4.12 | 1993 / 45 STEL | 4,920 |
+| `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 18.76 x 3.21 x 4.11 | 1993 / 45 STEL | 9,995 |
 | `veh-volvo-f88` | Volvo F88 | cabover, 4x2, semi | body: box, tank | 13.60 x 2.84 x 4.00 | 1965 / 18 GOOD | 2,730 |
 | `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.39 x 3.12 x 3.49 | 2010 / 18 COAL | 9,927 |
 | `veh-mb-actros` | Mercedes-Benz Actros | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.17 x 4.00 | 2018 / 25 GOOD | 2,994 |
@@ -286,7 +286,7 @@ builds as before. Each hook is one design's, with that design's meaning:
 - **Cab-over faces** - `CabSpec.ownFace(k, at)` is called in place of the kit's grille, head
   lamps, bumper, sun visor and mirrors, with the shell's levels, front, back, bottom, half width
   and the cab's placement (`OwnFaceAt`); the kit still draws the shell, windscreen, side glass,
-  steps, fenders and roof equipment (the Volvo FH16). `CabSpec.caboverFace(k, face)`: the kit
+  steps, fenders and roof equipment. `CabSpec.caboverFace(k, face)`: the kit
   draws no grille, head lamps, bumper or sun visor (it keeps the mirrors) and calls the hook
   last in `caboverCab`, inside the truck's part, with the shell's levels, front, back, half
   width and bottom and the front axle's place and sweep (`CaboverFace`); the hook may draw
@@ -300,7 +300,8 @@ builds as before. Each hook is one design's, with that design's meaning:
   trailer's body in place of the kit's body kind; the kit still draws the underframe, landing
   gear, axles, mudguards, side guards and rear end (`TrailerBodyPlace`: the trailer's front and
   rear, the underframe's top, the tyres and the axles' x), and the body kind stays what the
-  parameters and OpenTTD read (the Iveco S-Way).
+  parameters and OpenTTD read (the Iveco S-Way). `TrailerSpec.ownTail`: that body draws its lamps,
+  plate and underrun bar too, and the kit no rear end (the Volvo FH16's low loader).
 
 Masses drawn with `Kit.mass`/`keep` in a hook join the low detail like the kit's own.
 
