@@ -1,7 +1,7 @@
 # CD 110 / 111 / 210 source references
 
 **Covers** - provenance of the centre-cab shunters' native files, dimensions, the coordinate conversion and reconstruction choices.
-**Code** - `generator/cd110.ts`, `generator/czElectricKit.ts`, `generator/czElectricComparison.ts`, `native/landmarks.json`.
+**Code** - `generator/cd110.ts`, `generator/cd110Body.ts`, `generator/cd110Under.ts`, `generator/cd110Roof.ts`, `generator/czElectricKit.ts`, `generator/czElectricComparison.ts`, `native/landmarks.json`.
 **See also** - [photographs](PHOTOS.md), [comparison](COMPARISON.md), [the model's reference](../../docs/models/cz-electrics.md).
 
 ## Original evidence
@@ -11,7 +11,7 @@ All native files come from `janproch/vlakosimdb` revision
 (`vehicle.xml` is each model's top-level `index.xml`, `index.xml` its
 `model/index.xml` with the clip profiles, baked polygons and texture mappings):
 
-| Folder | vlakosimdb model | Author (index.xml) | Livery value |
+| Folder | vlakosimdb model | Author (index.xml) | Livery value compared |
 |---|---|---|---|
 | `native/cd_110_046/` | `cd_110 046-0` | Borek Hudak | `cd110` (default) |
 | `native/cd_111/` | `cd_111` | Vojtech Vohlidka | `cd111` |
@@ -24,50 +24,55 @@ out on request. No `_4x` or other enhanced texture was used or shipped.
 
 From atlaslokomotiv.net (Lokomotiva 110, 111, 210) and cs.wikipedia:
 
-- 14.40 m over the buffers, a 13.16 m frame, 3.00 m wide;
-- 6.30 m between the bogie pivots, 2.80 m bogie wheelbase, 1.05 m wheels;
-- 4.65 m (110, 111) and 4.625 m (210) high with the collector down;
+- 14.40 m over the buffers, 6.30 m between the bogie pivots, 2.80 m bogie
+  wheelbase, 1.05 m wheels; 4.65 m (110, 111) and 4.625 m (210) high with the
+  collector down;
 - one single-arm half pantograph on the cab roof (the first Czechoslovak series
-  locomotives with one), the 210 with its AC breaker beside it (photographs).
+  locomotives with one), the 210 with its AC breaker before it (photographs).
 
-## Coordinates and profiles
+## Measured on the photographs
 
-`cd_110 046-0` is the detailed source (a 14.4 x 6 m canvas, 0.1 m a pixel; its
-XML is the only one with the frame, hoods, ramps and cab as separate clips).
-Source `(x, y, z)` maps to Factory `(7.2 - x, y, z)`. `cd_111` and `cd_210` are
-simple boxes on a 16 m canvas and give the liveries only; the three classes
-share the mechanical part, so one body serves all.
+The model is drawn from the photographs, not from the native files. The cameras
+of `photo-110-017-side.jpg`, `photo-110-038-three-quarter.jpg`,
+`photo-111-033-three-quarter.jpg`, `photo-111-011-three-quarter.jpg` and
+`photo-110-019-side.jpg` were solved together from the published length, axles
+and the evenly spaced ribs of the sill (1 to 2 px of error); `photo-111-006-cd-blue.jpg`
+and `photo-210-021-three-quarter.jpg` were fitted to the result (3 px). Points
+were then read back on the planes they lie in. The values stand as comments and
+constants in the generator's modules: sill 0.915 to 1.482 m, hoods 1.90 m wide
+and 2.94 m high, the cabinets' tops at 2.41 m falling to 1.88 m, the cab's waist
+at 2.90 m and its roof at 4.02 m. The bogie was read at 249 px/m on
+`photo-111-010-bogie-side.jpg`. The arrangement of the 110's and 111's roof is
+that of 111 035-2; the positions on it are estimated to about 0.1 m.
 
-- **Frame**: 0.9 to 1.4 m (the XML's 0.9..1.3..1.5 m deck simplified to one
-  level), 13.16 m long with 0.2 m corner chamfers.
-- **Hoods** (`box` clip): 2.2 m wide, 1.4 to 3.1 m with a cambered top to 3.22 m,
-  their ends leaning out from 5.80 m at the deck to 5.95 m at the roof.
-- **Cabinets** (`roof` clips): full width beside the cab: below 2.6 m out to
-  5.1 m with the ramp falling from 2.6 m at 3.6 m to 2.0 m at 5.1 m, and a block
-  to 3.2 m whose face leans from 2.55 m to 2.23 m (XML 4.65..5.0 m).
-- **Cab** (`cab` clip): 2.8 m long and 3.0 m wide to 3.2 m, leaning in to 2.4 x
-  2.6 m at the roof. The native cab roof stands at 4.4 m; the model keeps it at
-  4.3 m so the folded collector stays near the published 4.65 m.
-- **Paint**: rows read from each model's `z_both` / `x_both` (row r spans
-  6.0 - (r + 1) / 10 to 6.0 - r / 10 m): the 110's red with a cream band at 2.3 to
-  2.6 m on the hoods and a cream upper cab; the 111's green with orange hood
-  ends; the 210's blue with a cream band at 2.1 to 2.5 m.
+## The native drawings
 
-## Running numbers
+`cd_110 046-0` (14.4 x 6 m canvas, 0.1 m a pixel) is kept for comparison: source
+column `px` is Factory x = (px - 72) / 10 on the +Z side seen from outside. It
+draws the hoods 2.2 m wide and the cab and its windows 0.25 to 0.4 m higher than
+the photographs show; [COMPARISON.md](COMPARISON.md) states each difference.
 
-- 110 046-0: the vlakosimdb model's name.
-- 111 006-3: illustrative, a unit of the class photographed in 2011
-  (`photo-111-006-three-quarter.jpg`, in a later livery).
-- 111 006-3 (`cd111Blue`): the unit photographed in CD's current blue
-  (`photo-111-006-cd-blue.jpg`).
-- 210 021-2: illustrative, the unit of `photo-210-021-three-quarter.jpg`.
+## Liveries and running numbers
 
-## CD blue livery
+- `cd110`: 110 038-7 (`photo-110-038-three-quarter.jpg`), red with a cream band
+  and bars on the hoods only. No photograph of 110 046-0, the native model's
+  number, was found.
+- `cd111`: 111 011-3 (`photo-111-011-three-quarter.jpg`), all green, its red
+  plates carrying the first number E 458.1011 and its sill 111 011-3. The native
+  model's green with orange ends was not found on a photograph.
+- `cd210`: 210 021-2 (`photo-210-021-three-quarter.jpg`).
+- `cd111Blue`: 111 006-3 (`photo-111-006-cd-blue.jpg`), CD's blue from 2008:
+  white to 1.89 m, light blue to 2.64 m, white to 2.78 m, navy above.
 
-The `cd111Blue` livery (111 006-3 in CD's current blue, the Najbrt scheme, from
-2008) is read from `photo-111-006-cd-blue.jpg` (PHOTOS.md), not from vlakosimdb:
-on the hoods, the cabinets and the lower cab white to 1.88 m, light blue to
-2.78 m, a white band to 3.03 m and navy to the hoods' tops; the upper cab, its
-roof and the frame navy; the white emblem with "Ceske drahy" and the running
-number on the frame's sides, the emblem on the hood ends. See
-docs/models/cz-electrics.md.
+## Photographs
+
+| File | Commons title | Page | Author | Licence | Use |
+|---|---|---|---|---|---|
+| `photo-110-038-three-quarter.jpg` | Lok Bügeleisen.jpg | https://commons.wikimedia.org/wiki/File:Lok_B%C3%BCgeleisen.jpg | Rainerhaufe at German Wikipedia | CC BY-SA 3.0 | the red 110 038-7: the cd110 livery, the hood's end, lamps, bars, plate, buffers |
+| `photo-111-011-three-quarter.jpg` | Praha, hlavní nádraží, elektrická lokomotiva E458.1011.jpg | https://commons.wikimedia.org/wiki/File:Praha,_hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD,_elektrick%C3%A1_lokomotiva_E458.1011.jpg | Jan_Polák | CC BY-SA 3.0 | 111 011-3 as E 458.1011: the cd111 livery, end and headstock |
+| `photo-110-017-side.jpg` | Depo dolní nádraží, lokomotivy 12.jpg | https://commons.wikimedia.org/wiki/File:Depo_doln%C3%AD_n%C3%A1dra%C5%BE%C3%AD,_lokomotivy_12.jpg | Michal Gregor | CC BY-SA 4.0 | 110 017-1 from the side: louvres, ramp, sill, bogies, roof |
+| `photo-111-033-three-quarter.jpg` | Cd111-033-7b.jpg | https://commons.wikimedia.org/wiki/File:Cd111-033-7b.jpg | Radouch | CC BY 2.5 | 111 033-7: the hood's end with paired lamps, the rear end of the roof |
+| `photo-110-019-side.jpg` | 18.05.13 Hradec Králové hl.n. 110.019 (9021015444).jpg | https://commons.wikimedia.org/wiki/File:18.05.13_Hradec_Kr%C3%A1lov%C3%A9_hl.n._110.019_(9021015444).jpg | Phil Richards from London, UK | CC BY-SA 2.0 | 110 019-7 square to the side: lengths, doors, bogies |
+| `photo-111-010-bogie-side.jpg` | 111010 bogie2.jpg | https://commons.wikimedia.org/wiki/File:111010_bogie2.jpg | PetrS. | CC BY-SA 3.0 | 111 010-5: the bogie, the louvred doors and the ramp square on |
+| `photo-111-035-roof.jpg` | 111 035 Praha Vrsovice 2.jpg | https://commons.wikimedia.org/wiki/File:111_035_Praha_Vrsovice_2.jpg | PetrS. | CC BY-SA 3.0 | 111 035-2 from above: the DC roof equipment |
+| `photo-110-039-three-quarter.jpg`, `photo-111-006-three-quarter.jpg`, `photo-111-006-bogie.jpg`, `photo-210-021-three-quarter.jpg`, `photo-111-006-cd-blue.jpg` | see [PHOTOS.md](PHOTOS.md) | see PHOTOS.md | see PHOTOS.md | see PHOTOS.md | 110 039 for colour, 111 006 for details, 210 021 for the cd210 livery, 111 006 for the cd111Blue livery |
