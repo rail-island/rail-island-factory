@@ -42,7 +42,27 @@ Not redrawn yet.
 
 ## csd-477-0
 
-Not redrawn yet.
+The "Papousek" 477.043 of the CD museum at Luzna (`generator/csd477.ts`, `test/face-csd-477-0.test.ts`),
+measured on four photographs whose cameras were solved together (`assets/steam-477-0/SOURCES.md`).
+
+- **Front**: a blue domed door (radius 0.88 m) in a black ring; the large headlight stands on its middle, not
+  over it, with the red plate right below. No star: 477.043 wears none. White C-shaped strap on the engine's
+  left, a white rail on its right. Two blue drum lamps with chromed rims on the platform, three ladders with
+  white stiles, broad oval buffers and a red and white striped guard bowed forward under both beams.
+- **Deflectors**: x 0.70 - 3.23, 1.49 m out up to a crease at 3.68, folded in twice to 1.18 at 4.10; a big rounding at
+  the lower front, a notch over the air pump; blue with a red line and CKD's roundel outside, black inside.
+- **Casing**: one flat blue ridge at 4.42 m from the chimney, which stands sunk between two plates, to the cab
+  and on into the bunker, so the whole crown is one line. Black smokebox, blue barrel, no domes.
+- **Sides**: side tanks (3.92 - 11.27 m) that stop behind the smokebox, over a white edge, with a red frame and
+  three black slots; before them the white-edged board and its slanting ladder, the blue lined cylinder casing
+  with light grey covers, the blue steam pipe and, on the left only, the grey air pump.
+- **Cab**: panes on posts leaning in, a curved eave under a strip of vent flaps, a tall round-ended front window, a
+  recessed door between long black rails; state arms over the number plate.
+- **Rear**: the bunker is a box with round corners to 3.03 m, reaching lower than the tanks, and a steep hipped top to
+  4.43 set back from it; plate, slot, two arched ladders, a double door, two blue lamps; an open bogie under it.
+- **Paint**: one bright blue. No photograph shows the two-tone livery sometimes named for the class.
+- **Simplified**: the inside cylinder shows only its covers, its eccentric rod from the third driver is left out;
+  the pipework is a selection.
 
 ## csd-498-1
 

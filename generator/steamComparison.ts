@@ -37,7 +37,7 @@ export const STEAM_TRANSFERS: readonly SteamTransfer[] = [
   t("csd_456_0", "CSD 456.0", "proc-vehicle-csd-456-0", "steam-456-0", [0, 14.95]),
   t("csd_475_179_l", "CSD 475.179 L", "proc-vehicle-csd-475-1", "steam-475-1", [0, 13.0], { unit: "locomotive" }),
   t("csd_475_179_t", "CSD 475.179 T", "proc-vehicle-csd-475-1", "steam-475-1", [-0.3, 7.12], { unit: "tender" }),
-  t("csd_477_0", "CSD 477.0", "proc-vehicle-csd-477-0", "steam-477-0", [0.05, 16.92], undefined, "steam1_z_both"),
+  t("csd_477_0", "CSD 477.0", "proc-vehicle-csd-477-0", "steam-477-0", [0, 17.49], undefined, "steam1_z_both"),
   t("csd_498_1", "CSD 498.1", "proc-vehicle-csd-498-1", "steam-498-1", [0, 16.56], { unit: "locomotive" }),
   t("csd_498_1_t", "CSD 498.1 T", "proc-vehicle-csd-498-1", "steam-498-1", [0, 9.009], { unit: "tender" }),
   t("csd_556_0", "CSD 556.0", "proc-vehicle-csd-556-0", "steam-556-0", [0, 14.95], { unit: "locomotive" }),
