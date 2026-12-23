@@ -1,7 +1,7 @@
 # CSD Bam source references
 
 **Covers** - provenance, coordinate conversion and reconstruction choices.
-**Code** - `generator/csdCoaches.ts`, `generator/csdCoachParts.ts`, `native/landmarks.json`.
+**Code** - `generator/csdBam.ts`, `generator/csdBamEnd.ts`, `generator/csdCoachParts.ts`, `native/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [photos](PHOTOS.md), [CSD coaches](../../docs/models/csd-coaches.md).
 
 ## Original evidence
@@ -18,9 +18,10 @@ The model is the trailer coach, red with a cream window band. It uses procedural
 
 Source `(x, y, z)` is Factory `(x - centre, y, z)`, metres, with `centre` the midpoint between the buffer heads; `z_dec` paints the right (+Z) side, `z_inc` the left. Side canvases keep increasing source x, so the left elevation is mirrored relative to an outside observer. See [csd-coaches.md](../../docs/models/csd-coaches.md) for the mapping, the builder and the choices every coach shares (1.75 m buffers, round lamps, wheel radii).
 
-- Section `alongx` with a lower tumblehome to 0.4 m; the body is 0.9 to 3.8 m high. Plan `alongy`: half widths 1.1, 1.3, 1.4, 1.5 m at x 0.7, 0.8, 1.0, 2.1 (mirrored at 20.2..21.6). Elevation `alongz`: roof from 3.4 m at the ends to 3.8 m by x 1.6.
-- Twelve windows from column 24 at a 15-pixel pitch, rows 10..19; doors at columns 12..20 and 203..211. Short end gangways from the XML `box` shape (x 0.3..0.7, |z| 0.4..0.45, y 1.2..2.4).
-- Axles at source x 2.35, 5.15, 17.15, 19.95 m; buffer heads at x 0.05 and 22.25.
+The body, ends, roof, doors and running gear follow the photographs, not the raster (the measurements are at the head of `generator/csdBam.ts` and `generator/csdBamEnd.ts`); from the XML stay the length over the buffers, the full width and the axles, which the photographs bear out (the crown is 3.72 m, from the photographs):
+
+- Buffer heads at source x 0.05 and 22.25 (22.20 m), half width 1.5 m, crown 3.8 m in the XML (the model has 3.72 m).
+- Axles at source x 2.35, 5.15, 17.15, 19.95 m.
 
 ## Running number
 
@@ -28,7 +29,17 @@ Source `(x, y, z)` is Factory `(x - centre, y, z)`, metres, with `centre` the mi
 
 ## Photo check
 
-The photographs confirm the red body, the cream window band, the grey roof, the yellow class numerals and the door window filling the leaf above a red lower door; the door leaves were corrected from all-red to the body's bands. They show a large black gangway diaphragm on the end, where the model keeps the XML's short gangway frame. See [PHOTOS.md](PHOTOS.md) for every photograph's source, author and licence.
+One body and the cameras of all six photographs were solved together from the windows, doors, end panes and buffers (1 to 2 px rms at 1280 px). They show the sides drawn in over the doors, the broad rounded ends with flat windows and a blind recessed panel round each corner (no curved pane), the deep grey apron, and the roof rounded down on all sides. Bam 5159 is lettered with 88 seats, 30.9 t and 25 t braked weight.
+
+## Photographs
+
+The three older photographs are in [PHOTOS.md](PHOTOS.md); these three were added for the redrawing.
+
+| File | Commons title | Page | Author | Licence | Use |
+|---|---|---|---|---|---|
+| `photo-i19-878-bf-eger-bam-5112.jpg` | I19 878 Bf Eger, Bam 5112.jpg | https://commons.wikimedia.org/wiki/File:I19_878_Bf_Eger,_Bam_5112.jpg | Falk2 | CC BY-SA 4.0 | the end nearly straight on: windows, gangway plates, buffers, coupling, the apron and a bogie from close by |
+| `photo-vagony-v-havlickove-brode.jpg` | Vagóny v Havlíčkově Brodě.jpg | https://commons.wikimedia.org/wiki/File:Vag%C3%B3ny_v_Havl%C3%AD%C4%8Dkov%C4%9B_Brod%C4%9B.jpg | Dezidor | CC BY 3.0 | Bam 5110 from the front right in the older paint with a red apron: the whole side, the belly, the roof's rounding |
+| `photo-calm-4-2013-luzna.jpg` | Calm 4 2013 Luzna.JPG | https://commons.wikimedia.org/wiki/File:Calm_4_2013_Luzna.JPG | Rainerhaufe (Diskussion) 18:11, 13. Okt. 2013 (CEST) | CC BY-SA 3.0 de | Bam 5159 itself, its other side and an end: tail lamps, apron, bogie, underframe boxes, lettering |
 
 ## Measurement record
 
