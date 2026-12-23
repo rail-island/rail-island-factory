@@ -1,6 +1,6 @@
 # DB V 100 / 212 - reference photos
 
-One design, three liveries: old red (default), ocean blue and beige, traffic red.
+One design, three liveries: old red (default), ocean blue and beige, traffic red. Later photographs are listed in [SOURCES.md](SOURCES.md).
 
 All files were downloaded from Wikimedia Commons (1280 px thumbnails, or the original where it is smaller, saved as JPEG quality 85). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title.
 
@@ -11,7 +11,7 @@ All files were downloaded from Wikimedia Commons (1280 px thumbnails, or the ori
 - Author: Photographs by Radoslaw Drozdzewski (User:Zwiadowca21)
 - Licence: CC BY-SA 4.0
 - Date: 16 April 2019, 13:26:22
-- Shows: 212 325-5 in the old red with cream lines: the hood end with the grille, the lamps, the cab with the overhanging roof; the model's default number.
+- Shows: 212 325-5 in the old red with cream lines: the door end with its two low louvres, the lamps, the cab with the overhanging roof; the model's default number.
 
 ## photo-212-364-ocean-blue.jpg
 

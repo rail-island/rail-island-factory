@@ -22,7 +22,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 
 const API = "https://en.wikipedia.org/w/api.php";
-const UA = "RailIslandFactory/0.1 (https://factory.railisland.com; reference photographs)";
+const UA = "reference-photo-lookup/1.0";
 /** The longest side a stored photograph keeps, px. */
 export const REF_MAX_SIDE = 1280;
 /** The size a stored photograph aims under, bytes. */

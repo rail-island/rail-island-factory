@@ -1,7 +1,7 @@
 # Small and shunting diesels from vlakosimdb
 
 **Covers** - `veh-cd-704` (CD 704 / CSD T 234.0), `veh-cd-710` (CD 710 Rosnicka), `veh-cd-714` (CD 714), `veh-cd-742` (CD 740 / 742 / 743), `veh-db-212` (DB V 100 / 212) and `veh-muv-69` (MUV 69): what each design covers, the shared kit (boxes with tables by height, windows, grilles, railings, striped beams, rigid axles with rods), the native comparison, the deviations, what was left out and the tests.
-**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd710.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/muv69.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
+**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd710.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/db212Body.ts`, `generator/db212Under.ts`, `generator/muv69.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `test/face-db-212.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the shell and panel kit these build on), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -21,7 +21,7 @@ functions for the JS models).
 | | `cd743` | `cd_743_002` | 743 002-8 | dark blue over white and light blue, changing places across leaning bars, the red line, a green frame |
 | `veh-db-212` | `livery` `oldRed` (default) | `db_212` | 212 325-5 | old red, cream lines |
 | | `oceanBlue` | `db_212bb` | 212 364-4 | ocean blue, beige lines |
-| | `trafficRed` | `db_212nr` | 212 376-8 | traffic red, white lines |
+| | `trafficRed` | `db_212nr` | 212 260-4 | traffic red, white lines |
 | `veh-muv-69` | - | `muv_69` | none | red and cream cab, black frame, empty deck |
 
 | id | over buffers | running gear | wheels | height | triangles |
@@ -30,7 +30,7 @@ functions for the JS models).
 | `veh-cd-710` | 9.44 m | three rod-coupled axles, 2.2 + 2.0 m | 1.00 m | 3.78 m | 6,500 |
 | `veh-cd-714` | 14.24 m | Bo'Bo', pivots 7.60 m, bogies 2.40 m | 1.00 m | 4.55 m (antenna) | 14,900 |
 | `veh-cd-742` | 13.60 m | Bo'Bo', pivots 6.70 m, bogies 2.40 m | 1.00 m | 4.48 m | 12,900 to 13,800 |
-| `veh-db-212` | 12.30 m | B'B', pivots 6.00 m, bogies 2.20 m | 0.95 m | 4.30 m | 8,800 to 8,900 |
+| `veh-db-212` | 12.30 m | B'B', pivots 6.00 m, bogies 2.20 m | 0.95 m | 4.28 m | 14,400 to 14,500 |
 | `veh-muv-69` | 6.76 m (couplers) | two axles, 3.73 m | 0.56 m | 3.10 m (beacon) | 3,700 |
 
 Dimensions are the published ones (atlaslokomotiv.net, cs.wikipedia,
@@ -87,10 +87,11 @@ It builds on [cz-electrics.md](cz-electrics.md)'s `shell`, `surfacePanel`,
   three classes apart ([recognisable-trains.md](recognisable-trains.md#cd-742)).
   Its paint is a list of fields, so the slats of a louvre take the colour of the
   paint they lie in. Its own modules: `cd742Body.ts`, `cd742Under.ts`.
-- **DB V 100 / 212**: the centre cab off the middle with the leaning window
-  band and the flared roof, hoods with rolled tops and doors with louvres, the
-  radiator grille on each hood end, the lamps, the light lines along the hoods
-  and the frame, two B'B' bogies, the tanks between them.
+- **DB V 100 / 212**: redrawn from photographs, not from the native drawing:
+  hoods nearly the full width without handrails, the ribbed radiator on the
+  long end only and two louvred doors on the short one, red lamps over white,
+  the cab under a thin arched roof with drooping eaves and two stacks, wide
+  rounded panes, trailing-arm bogies. Its own modules: `db212Body.ts`, `db212Under.ts`.
 - **MUV 69**: the cab with the raked windscreen, red under cream, roof lamps
   and the yellow beacon, the black frame with stake pockets and the loading
   deck, two small axles, buffers.
@@ -107,18 +108,18 @@ generator/smallDieselReport.ts` writes each folder's `COMPARISON.md` and
 review views and overlays into `export/review/<id>/`; `--views <id> <dir>
 [k=v]` renders any combination. The first complete run against the final
 annotations recorded `native/baseline.json`. Mean absolute errors at this
-revision: 704 0.33, 710 0.49, 714 1.16, 742 1.48, 212 0.24, MUV 69 0.47
+revision: 704 0.33, 710 0.49, 714 1.16, 742 1.48, 212 1.16, MUV 69 0.47
 percentage points; every box is within its stated tolerance. The 742 keeps only
-the 6 boxes and the 714 the 8 its photographs agree with: they contradict the
-drawings' hoods, cabs and paint, and the photographs win
-([742](../../assets/cd-742/SOURCES.md), [714](../../assets/cd-714/SOURCES.md)).
+the 6 boxes, and the 714 and the 212 the 8, their photographs agree with: they
+contradict the drawings' hoods, cabs and paint, and the photographs win
+([742](../../assets/cd-742/SOURCES.md), [714](../../assets/cd-714/SOURCES.md),
+[212](../../assets/db-212/SOURCES.md)).
 
 ## Deviations
 
 - Published dimensions over native ones where they differ: wheelbases and
   pivots (704, 710, 714, 742, 212), the 710's longer buffers.
-- Not modelled: the ocean blue 212's beige hood-end edges, the 212's lower
-  hood-end step (XML), the MUV 69's crane, cab interiors, cables and hoses. Each folder's `SOURCES.md` lists its
+- Not modelled: the MUV 69's crane, cab interiors, cables and hoses. Each folder's `SOURCES.md` lists its
   own.
 
 ## Left out

@@ -76,8 +76,10 @@ describe("small and shunting diesels from vlakosimdb", () => {
     expect(COMPARED.map((d) => d.id)).toEqual(SMALL_DIESELS.map((d) => d.id));
     for (const d of COMPARED) {
       const rows = compare(d);
-      // the 742 and the 714 are measured on photographs; only what they agree on is still compared (assets/cd-742/SOURCES.md, assets/cd-714/SOURCES.md)
-      expect(rows.length, d.id).toBeGreaterThanOrEqual(["proc-vehicle-cd-742", "proc-vehicle-cd-714"].includes(d.id) ? 6 : 10);
+      // the 742, the 714 and the 212 are measured on photographs; only what they agree on is still compared
+      // (assets/cd-742/SOURCES.md, assets/cd-714/SOURCES.md, assets/db-212/SOURCES.md)
+      const least: Record<string, number> = { "proc-vehicle-cd-742": 6, "proc-vehicle-cd-714": 8, "proc-vehicle-db-212": 8 };
+      expect(rows.length, d.id).toBeGreaterThanOrEqual(least[d.id] ?? 10);
       for (const row of rows)
         for (let i = 0; i < 4; i++)
           expect(Math.abs(row.model[i]! - row.source[i]!), `${d.id} ${row.id} component ${i}`).toBeLessThanOrEqual(row.tolerancePixels);
@@ -98,7 +100,7 @@ describe("small and shunting diesels from vlakosimdb", () => {
     expect(CD742_VARIANTS.viamont740.number).toBe("740 627-5");
     expect(CD742_VARIANTS.cd743.number).toBe("743 002-8");
     expect(DB212_LIVERIES.oldRed.number).toBe("212 325-5");
-    expect(DB212_LIVERIES.trafficRed.number).toBe("212 376-8");
+    expect(DB212_LIVERIES.trafficRed.number).toBe("212 260-4");
   });
 
   it("gives the 710 its coupling rods", () => {
