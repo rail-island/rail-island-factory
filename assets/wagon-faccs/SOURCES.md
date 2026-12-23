@@ -1,7 +1,7 @@
 # Faccs hopper wagon source references
 
 **Covers** - provenance, coordinate conversion and reconstruction choices.
-**Code** - `generator/freightWagons.ts`, `generator/hopperWagons.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `native/*/landmarks.json`.
+**Code** - `generator/freightWagons.ts`, `generator/faccsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `native/*/landmarks.json`.
 **See also** - [photos](PHOTOS.md), [comparison (cd)](COMPARISON.md), [freight wagons](../../docs/models/freight-wagons.md).
 
 ## Original evidence
@@ -19,20 +19,29 @@ All native files come from `janproch/vlakosimdb` revision `b170acfe6dbd1e8e6f17d
 
 Source `(x, y, z)` is Factory `(x - centre, y, z)` in metres; the BMP painted by the sixth colorize direction (z_dec, or z_both) is the right (+Z) side, the fifth the left; the side canvas starts at source x = 0, 0.1 m a pixel. See [freight-wagons.md](../../docs/models/freight-wagons.md) for the shared builder and deviations.
 
-- Centre 6.4 m (buffer heads 0 and 12.8 m); bogies at 2.25 and 10.55 m with a 2.0 m wheelbase (axles 1.25, 3.25, 9.55, 11.55 m).
-- The hopper is the XML `box`: its section (|z| 0.3 at 1.2 m out to 1.5 m at 2.5..3.0 m, in to 0.8 m at 4.2 m) and its elevation, which flares outward and is concave, so it is two convex clip solids split at 2.1 m. The top is open over the ballast (native y_dec: grey stones over 2.2..10.6 m).
-- Underframe 0.2..12.6 m, 0.9..1.2 m; the two discharge chutes (`unload` 4.4..6.2 and 6.6..8.4 m); the end walls and rails (`zab`, `zab2`), the diagonal braces up to the hopper ends (`zeb`) with their steps (`stairs`).
-- The stiffeners at 4.0, 6.2, 6.5 and 8.7 m are laid on the hopper's facets (native columns 40, 62, 65, 87).
-- Viamont: a black board with VIAMONT in yellow capitals on the upper side (native z_inc columns 67..98 on +z, z_dec 30..61 on -z); the BMP letters are mixed case, the stroke font paints capitals.
+- Centre 6.4 m for the comparison only. The geometry is no longer the XML's: it is drawn from the photographs below (`generator/faccsHopper.ts`, whose header lists every measured figure).
+- What the photographs correct: 12.54 m over buffers and 7.50 m between pivots (both painted on the wagon) for the XML's 12.8 m and 8.3 m; a 1.80 m bogie wheelbase for 2.0 m; the hopper's faceted section and flared ends; end plates with cut-outs, posts, open bays and the operating shaft, which the XML lacks; no end walls and no stiffeners, but weld seams at the middle and 1.85 m from it.
+- Lettering is at the reader's left on both sides, the lever end at +x.
 
-## Running number
+## Running numbers
 
-`31 54 6990 999-0`: the Faccs on the photograph faccs-suchdol.jpg.
+- `cd`: `31 54 6990 999-0`, legible on faccs-suchdol.jpg.
+- `viamont`: `83 54 6992 107-5` with the keeper mark CZ-VIA, legible on faccs-viamont.jpg, as is the navy board "viamont cargo".
 
 ## Photographs
 
-Prototype: the CD Faccs (ex CSD Sas) self-discharging ballast hopper, 12.8 m over buffers, end platforms and discharge chutes under the hopper. Confidence: high. See [PHOTOS.md](PHOTOS.md).
+Prototype: the CD Faccs (ex CSD Sas) self-discharging ballast hopper. Every file was checked to show this type; confidence: high. Suchdol, Praha and Viamont show the lever end, Smichov (compressor end), Cerhenice, Luzna and Nymburk the other. Pages, authors and licences: [PHOTOS.md](PHOTOS.md).
+
+| file | use |
+|---|---|
+| `faccs-suchdol.jpg` | main reference: camera fit of all proportions, CD lettering, Y25 bogies, colours |
+| `faccs-praha.jpg` | second camera fit, the platform from above, levers, chutes, the ballast heap |
+| `faccs-viamont.jpg` | the Viamont livery: all yellow with its frame, black lettering, board, number |
+| `faccs-smichov-side.jpg` | near side-on: 193 px/m, posts, shaft height, painted lengths |
+| `faccs-smichov-compressor-end.jpg` | the compressor end and the empty interior from above |
+| `faccs-nymburk.jpg`, `faccs-luzna.jpg`, `faccs-cerhenice.jpg` | the compressor end and its emblem, railings, cocks |
+| `faccs-lever-end.jpg` | the lever end: ladder, railings, lever stands |
 
 ## Measurement record
 
-Each compared `native/<key>/landmarks.json` holds the native pixel-edge boxes with their model scopes, tolerances and uncertainty; `baseline.json` is the measurement of the geometry the boxes were first checked against. The annotations were measured after the geometry had been laid out from the XML and the BMP columns, so baseline and final coincide. The `COMPARISON*.md` files list the normalized errors and the signed residual of every box with the model revision. Liveries that share the default's geometry are not measured apart.
+Each compared `native/<key>/landmarks.json` holds the native pixel-edge boxes with their model scopes, tolerances and uncertainty; `baseline.json` is the measurement of the geometry the boxes were first checked against. The baseline is the first geometry, laid out from the XML and the BMP columns; the final one follows the photographs, so its residuals are the differences listed above. The end walls (R05, R06) and stiffeners (R07-R09, and their L rows) were dropped with the parts, which the wagon does not have. The `COMPARISON*.md` files list the normalized errors and the signed residual of every box with the model revision. Liveries that share the default's geometry are not measured apart.

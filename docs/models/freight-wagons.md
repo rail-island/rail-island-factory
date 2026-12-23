@@ -1,7 +1,7 @@
 # Freight wagons: container, flat, sliding-wall and hopper
 
 **Covers** - the seven freight wagons transferred from vlakosimdb after the first five (Sqns, Pao, Habis, Hadgs, Faccs, Falls, Wap), their loads as hidden load parts, their `livery` parameters, the JT7 clip solid, the shared parts, the native-raster comparison and the tests.
-**Code** - `generator/freightWagons.ts`, `generator/hopperWagons.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`
+**Code** - `generator/freightWagons.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-faccs-hopper-wagon.test.ts`
 **See also** - [loads.md](loads.md), [wagons.md](wagons.md) (the first five wagons, the `Wagon` builder and the comparison method), [vehicles.md](vehicles.md), [parameters.md](parameters.md), the sources under `assets/wagon-<name>/` (`SOURCES.md`, `PHOTOS.md`, `COMPARISON*.md`)
 
 ## The designs
@@ -18,7 +18,7 @@ The vlakosimdb wagons the game has archived are not transferred (below).
 | `veh-pao-flat-wagon` | `n_pao`, `n_pao-full#1` | loads, each stepped ([loads.md](loads.md)): nine steel tubes 0.7 m across on two bolsters (`steel`, 9 steps), 18 logs between stakes (`wood`, 9), four cable reels (`goods`, 4), lumber bundles (`lumber`, 12), cement pallets (`cement`, 10) | 15.3 m | 3,800 at rest / 7,400 with the cement |
 | `veh-habis-sliding-wall-wagon` | `n_habis_tw1`, `n_habis_tw2` | `livery`: `tw1` (default, grey), `tw2` (weathered brown) | 23.2 m | 4,100 |
 | `veh-hadgs-hopper-wagon` | `n_hadgs` | - | 16.8 m | 4,000 |
-| `veh-faccs-hopper-wagon` | `n_faccs`, `viamont_faccs` | `livery`: `cd` (default), `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 12.8 m | 3,900 / 4,000 |
+| `veh-faccs-hopper-wagon` | `n_faccs`, `viamont_faccs` | `livery`: `cd` (default), `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 12.54 m | 15,340 / 15,330 |
 | `veh-falls-hopper-wagon` | `n_falls`, `sd_falls`, `viamont_falls` | `livery`: `cd` (default), `sd`, `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 3,700 to 3,900 |
 | `veh-wap-hopper-wagon` | `n_wap-full#2` | loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 3,800 |
 
@@ -66,10 +66,9 @@ correctly); `x_dec` paints the x = 0 end, `x_inc` the other.
   planes of each convex view polygon, faces as outward loops; a `keep` filter
   drops faces another part covers (the open top over a load, the seam between
   two pieces). A concave view throws: the caller splits it into convex pieces
-  (the Faccs elevation flares outward and is two pieces split at 2.1 m; the
-  Habis end frame is a trapezoid under a rectangle).
-- `surfaceStrip` - a painted strip laid on the facets of a section (the Faccs
-  stiffeners on its sloped hopper); `boldText` - stroke-font capitals with a
+  (the Habis end frame is a trapezoid under a rectangle).
+- `surfaceStrip` - a painted strip laid on the facets of a sloped section (no wagon
+  uses it at present); `boldText` - stroke-font capitals with a
   chosen stroke, reading from outside; `maerskStar` - the light blue square with
   a seven-pointed star; `container40` - an ISO 40 ft box with corrugated sides,
   corner posts and castings, end ribs and the door end's locking bars;
@@ -87,8 +86,7 @@ logs between stakes set in the pockets, cable reels as goods, lumber and cement)
 roof, the end frames, the TRANSWAGGON plate, label board and data panel) and the
 Hadgs (body and curved roof, the two sliding doors with stiffeners and inverted-V
 braces on their rails, posts, X-braced ends, roof hatches). `hopperWagons.ts`
-builds the Faccs (the hopper over the frame, discharge chutes, end frames,
-braces and steps), the Falls (two lower halves, the centre post, the
+builds the Falls (two lower halves, the centre post, the
 overhanging upper bulge, the brake platform with ladder and railing) and the
 Wap (lower body with side flaps, upper bulge, the platform at the -x end).
 
@@ -98,6 +96,14 @@ floor. The loads (`hopperLoads`) are a height field each of coal, iron ore,
 grain, stone and sand spanning the opening, its edges on the rim, pivoted on the tub's floor so a
 heap scaled down sinks into the tub (the Wap's heaped to the XML `load` hull).
 
+The Faccs has its own module, `faccsHopper.ts`, drawn from photographs (measurements in
+its header): the hopper on end plates with rounded cut-outs, open discharge bays between
+the posts, the operating shaft from the lever stands (+x end) along both sides, tube
+railings, the compressor at the -x end, Y25 bogies, one paint over body and frame.
+It keeps only the vlakosimdb boxes of the hopper, frame and chutes, with the photographed
+differences as tolerances (12.54 m over buffers, not 12.8 m; no end walls or stiffeners).
+Guard: `test/face-faccs-hopper-wagon.test.ts`.
+
 ## Deliberate deviations
 
 - The Maersk box is an ISO 40 ft container (12.192 x 2.438 x 2.591 m) on the
@@ -105,7 +111,7 @@ heap scaled down sinks into the tub (the Wap's heaped to the XML `load` hull).
 - The Hadgs is 3.09 m over its doors, not the XML 3.2 m: the rail envelope is 3.1 m.
 - Buffers use the standard 1.75 m spacing and heads, wheels are 920 mm, bogies
   the generic Y25 shapes at the XML axle positions ([wagons.md](wagons.md)).
-- Stroke-font capitals stand in for mixed-case painted words (Viamont) and the
+- Stroke-font capitals stand in for mixed-case painted words (the Falls's Viamont) and the
   bold painted MAERSK; logos are simplified (the SD triangle, the Maersk star).
 - Load and paint colours are chosen from the native BMPs; the material bitmaps
   the XML names (`metal005`, ...) do not ship with vlakosimdb.
@@ -127,13 +133,14 @@ the inline placement onto the wagon canvas (rows above the canvas are negative).
 | Pao + Tubes | 12 | 0.476 |
 | Habis Transwaggon 1 | 12 | 0.042 |
 | Hadgs | 16 | 0.306 |
-| N_Faccs | 18 | 0.086 |
+| N_Faccs | 8 | 4.984 |
 | N_Falls | 10 | 0.017 |
 | Wap - full#2 | 8 | 0.067 |
 
 The annotations were measured once the geometry had been laid out from the XML
 and the BMP columns, so each `baseline.json` equals the final measurement. The
-largest residuals are the deliberate ones: the ISO container (up to 3.5 px),
+largest residuals are the deliberate ones: the Faccs redrawn from photographs (its
+baseline is the first geometry), the ISO container (up to 3.5 px),
 the bus's 11.8 m body against the painted 11.9 m and its 1 m wheels against
 1.1 m.
 

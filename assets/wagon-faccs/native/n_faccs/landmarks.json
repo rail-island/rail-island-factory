@@ -15,10 +15,11 @@
     30
    ],
    "nodes": [
-    "hopper/body"
+    "hopper/body",
+    "supports"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "XML `box` 2.0..10.8 m at the top, down to 1.2 m; braces and end frames paint the same brown."
+   "tolerancePixels": 3.01,
+   "uncertainty": "XML `box` 2.0..10.8 m and 4.2 m high, painted down to the frame; the photographs give 8.54 m and 3.97 m (camera fits, faccsHopper.ts). Below the hopper stand its end plates and posts, so they are measured with it."
   },
   {
    "id": "R02",
@@ -32,10 +33,12 @@
     33
    ],
    "nodes": [
-    "underframe/frame"
+    "underframe/frame",
+    "front-end/buffer-beam",
+    "rear-end/buffer-beam"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 11.51,
+   "uncertainty": "XML 0.1..12.6 m; the photographed wagon is 12.54 m over buffers (painted on it) and 11.35 m over the headstocks."
   },
   {
    "id": "R03",
@@ -51,8 +54,8 @@
    "nodes": [
     "underframe/chutes/chute-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML `unload` 4.4..6.2 m, 0.1..0.9 m."
+   "tolerancePixels": 6.51,
+   "uncertainty": "From the XML `unload` 4.4..6.2 m, 0.1..0.9 m; photographed 0.37 m over the rail, its floor rising to 1.55 m in the open bay behind the solebar, which the BMP hides."
   },
   {
    "id": "R04",
@@ -68,93 +71,8 @@
    "nodes": [
     "underframe/chutes/chute-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML `unload` 6.6..8.4 m, 0.1..0.9 m."
-  },
-  {
-   "id": "R05",
-   "view": "z_both",
-   "side": "right",
-   "element": "rear end wall",
-   "box": [
-    2,
-    19,
-    3,
-    30
-   ],
-   "nodes": [
-    "underframe/rear-end-frame/end-wall"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "R06",
-   "view": "z_both",
-   "side": "right",
-   "element": "front end wall",
-   "box": [
-    125,
-    19,
-    126,
-    30
-   ],
-   "nodes": [
-    "underframe/front-end-frame/end-wall"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "R07",
-   "view": "z_both",
-   "side": "right",
-   "element": "stiffener at 4.0 m",
-   "box": [
-    40,
-    0,
-    41,
-    17
-   ],
-   "nodes": [
-    "hopper/right-side-stiffeners/stiffener-1"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "R08",
-   "view": "z_both",
-   "side": "right",
-   "element": "stiffener at 6.2 m",
-   "box": [
-    62,
-    0,
-    63,
-    29
-   ],
-   "nodes": [
-    "hopper/right-side-stiffeners/stiffener-2"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "R09",
-   "view": "z_both",
-   "side": "right",
-   "element": "stiffener at 8.7 m",
-   "box": [
-    87,
-    0,
-    88,
-    17
-   ],
-   "nodes": [
-    "hopper/right-side-stiffeners/stiffener-4"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.51,
+   "uncertainty": "From the XML `unload` 6.6..8.4 m, 0.1..0.9 m; photographed 0.37 m over the rail, its floor rising to 1.55 m in the open bay behind the solebar, which the BMP hides."
   },
   {
    "id": "L01",
@@ -168,10 +86,11 @@
     30
    ],
    "nodes": [
-    "hopper/body"
+    "hopper/body",
+    "supports"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "XML `box` 2.0..10.8 m at the top, down to 1.2 m; braces and end frames paint the same brown."
+   "tolerancePixels": 3.01,
+   "uncertainty": "XML `box` 2.0..10.8 m and 4.2 m high, painted down to the frame; the photographs give 8.54 m and 3.97 m (camera fits, faccsHopper.ts). Below the hopper stand its end plates and posts, so they are measured with it."
   },
   {
    "id": "L02",
@@ -185,10 +104,12 @@
     33
    ],
    "nodes": [
-    "underframe/frame"
+    "underframe/frame",
+    "front-end/buffer-beam",
+    "rear-end/buffer-beam"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 11.51,
+   "uncertainty": "XML 0.1..12.6 m; the photographed wagon is 12.54 m over buffers (painted on it) and 11.35 m over the headstocks."
   },
   {
    "id": "L03",
@@ -204,8 +125,8 @@
    "nodes": [
     "underframe/chutes/chute-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML `unload` 4.4..6.2 m, 0.1..0.9 m."
+   "tolerancePixels": 6.51,
+   "uncertainty": "From the XML `unload` 4.4..6.2 m, 0.1..0.9 m; photographed 0.37 m over the rail, its floor rising to 1.55 m in the open bay behind the solebar, which the BMP hides."
   },
   {
    "id": "L04",
@@ -221,93 +142,8 @@
    "nodes": [
     "underframe/chutes/chute-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML `unload` 6.6..8.4 m, 0.1..0.9 m."
-  },
-  {
-   "id": "L05",
-   "view": "z_both",
-   "side": "left",
-   "element": "rear end wall",
-   "box": [
-    2,
-    19,
-    3,
-    30
-   ],
-   "nodes": [
-    "underframe/rear-end-frame/end-wall"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "L06",
-   "view": "z_both",
-   "side": "left",
-   "element": "front end wall",
-   "box": [
-    125,
-    19,
-    126,
-    30
-   ],
-   "nodes": [
-    "underframe/front-end-frame/end-wall"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "L07",
-   "view": "z_both",
-   "side": "left",
-   "element": "stiffener at 4.0 m",
-   "box": [
-    40,
-    0,
-    41,
-    17
-   ],
-   "nodes": [
-    "hopper/left-side-stiffeners/stiffener-1"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "L08",
-   "view": "z_both",
-   "side": "left",
-   "element": "stiffener at 6.2 m",
-   "box": [
-    62,
-    0,
-    63,
-    29
-   ],
-   "nodes": [
-    "hopper/left-side-stiffeners/stiffener-2"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
-  },
-  {
-   "id": "L09",
-   "view": "z_both",
-   "side": "left",
-   "element": "stiffener at 8.7 m",
-   "box": [
-    87,
-    0,
-    88,
-    17
-   ],
-   "nodes": [
-    "hopper/left-side-stiffeners/stiffener-4"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.51,
+   "uncertainty": "From the XML `unload` 6.6..8.4 m, 0.1..0.9 m; photographed 0.37 m over the rail, its floor rising to 1.55 m in the open bay behind the solebar, which the BMP hides."
   }
  ]
 }

@@ -1,7 +1,7 @@
 // The open hopper wagons transferred from vlakosimdb (listed with the other
-// freight wagons in freightWagons.ts): the Faccs ballast hopper and the Falls
-// coal hopper in their liveries, and the older Wap (the CSD name of the same
-// self-discharging type). Each body is the JT7 clip solid of its XML
+// freight wagons in freightWagons.ts): the Falls coal hopper in its liveries,
+// and the older Wap (the CSD name of the same self-discharging type); the Faccs ballast
+// hopper is re-exported from its own module, faccsHopper.ts. Each body is the JT7 clip solid of its XML
 // `box`/`base` shapes (freightWagonParts.ts clipSolid), open at the top over an
 // inner tub, and its loads -- a heap of coal, iron ore, grain, stone or sand -- are hidden
 // load parts on the tub's floor (loadKit.ts, docs/models/loads.md). Source coordinates as in freightWagons.ts. See docs/models/freight-wagons.md.
@@ -11,9 +11,8 @@ import type { Vec3 } from "./meshCore.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";
 import { resolveParams } from "./design.ts";
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
-import { blockPart, clipShell, drawGearLod, freightWagonLod, joinSameColour, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
-import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, surfaceStrip, type Clip, type Pt } from "./freightWagonParts.ts";
-import { strokeText as strokeLetters } from "./strokeFont.ts";
+import { blockPart, clipShell, drawGearLod, freightWagonLod, joinSameColour, roofBoxPart, wagonBogies } from "./lodSteam.ts";
+import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, type Clip, type Pt } from "./freightWagonParts.ts";
 import { BULK_LOOKS, LOAD_PALETTE, bulkLoads, loadLodPart } from "./loadKit.ts";
 
 const sideName = (s: number) => (s > 0 ? "right side" : "left side");
@@ -119,150 +118,9 @@ function loadSurface(c: Wagon, mat: string, x0: number, x1: number, half: number
   });
 }
 
-// --- the Faccs ballast hopper --------------------------------------------------------
+// --- the Faccs ballast hopper: its own module, drawn from photographs --------------------
 
-export const FACCS_LIVERIES: readonly HopperLivery[] = [
-  {
-    value: "cd", title: "CD", source: "n_faccs",
-    paint: { upper: { color: "#622500", roughness: 0.7 }, shade: { color: "#481c00", roughness: 0.75 }, lower: { color: "#2f1300", roughness: 0.8 }, frame: { color: "#3c3c3c", roughness: 0.8 } },
-  },
-  {
-    value: "viamont", title: "Viamont", source: "viamont_faccs",
-    paint: { upper: { color: "#e8e201", roughness: 0.6 }, shade: { color: "#c8c301", roughness: 0.65 }, lower: { color: "#b5b001", roughness: 0.7 }, frame: { color: "#3c3c3c", roughness: 0.8 } },
-  },
-];
-export const FACCS_PARAMS = liveryParam(FACCS_LIVERIES);
-
-/** The Faccs hopper body (XML `box`): its section (z, y), and its elevation (x, y) -- concave, so as two convex pieces split at 2.1 m. */
-const FACCS_SECTION: Pt[] = [[-1.3, 3.8], [-0.8, 4.2], [0.8, 4.2], [1.3, 3.8], [1.5, 3.0], [1.5, 2.5], [0.3, 1.2], [-0.3, 1.2], [-1.5, 2.5], [-1.5, 3.0]];
-const FACCS_LOWER: Clip = { section: FACCS_SECTION, elevation: [[3.6, 1.2], [3.3, 2.1], [9.5, 2.1], [9.2, 1.2]] };
-const FACCS_UPPER: Clip = { section: FACCS_SECTION, elevation: [[3.3, 2.1], [2.0, 3.9], [2.1, 4.2], [10.7, 4.2], [10.8, 3.9], [9.5, 2.1]] };
-
-/** The Faccs's open top over x 2.1..10.7, |z| 0.8 at 4.2 m, and its tub down to 3.6 m. */
-const FACCS_TUB: Tub = { top: [2.1, 10.7, 0.8, 4.2], tub: [2.25, 10.55, 0.75, 3.6] };
-
-/** The Faccs self-discharging ballast hopper (vlakosimdb n_faccs, viamont_faccs). */
-export function faccsHopperWagon(params?: ParamValues): MeshBuilder {
-  const { livery } = resolveParams(FACCS_PARAMS, params);
-  const L = FACCS_LIVERIES.find((l) => l.value === livery)!;
-  const c = new Wagon({ ...HOPPER_PALETTE, ...L.paint }, 6.4);
-  const m = c.m;
-  m.scope("hopper", () => {
-    m.scope("body", () => {
-      clipSolid(c, "upper", FACCS_LOWER, (n) => n[1] < 0.999);
-      clipSolid(c, "upper", FACCS_UPPER, (n) => Math.abs(n[1]) < 0.999);
-    });
-    // the tub in the open top and its loads (native y_dec: the load over x 2.2..10.6, |z| < 0.7)
-    hopperTub(c, "inside", "upper", FACCS_TUB);
-    hopperLoads(c, FACCS_TUB, 0.08, 3);
-    // the darker lower slopes under the side's crease at 2.5 m (native rows 20..27)
-    m.scope("lower slopes", () => {
-      for (const s of [-1, 1]) {
-        const pts: Vec3[] = [];
-        const P = (x: number, y: number): Vec3 => [c.X(x), y, s * (0.3 + ((y - 1.2) / 1.3) * 1.2 + 0.01)];
-        for (const [a, b, d, e] of [[3.6, 9.2, 9.5, 3.3]] as Array<[number, number, number, number]>) {
-          // the trapezoid between y 1.2 (x 3.6..9.2) and y 2.1 (x 3.3..9.5) on the sloped side
-          pts.push(P(a, 1.2), P(b, 1.2), P(d, 2.1), P(a, 1.2), P(d, 2.1), P(e, 2.1));
-        }
-        m.facets("lower", pts, [0, -1.2 / Math.hypot(1.2, 1.3), (s * 1.3) / Math.hypot(1.2, 1.3)]);
-      }
-    });
-    // the stiffeners the native z_both paints: columns 40 and 87 down to 2.5 m, 62 and 65 down to 1.3 m
-    for (const s of [1, -1])
-      m.scope(`${sideName(s)} stiffeners`, () =>
-        ([[4.0, 2.5], [6.2, 1.3], [6.5, 1.3], [8.7, 2.5]] as Pt[]).forEach(([x, y0], i) => m.scope(`stiffener ${i + 1}`, () => surfaceStrip(c, "shade", FACCS_SECTION, s, x, x + 0.1, y0, 4.2, 0.012))),
-      );
-  });
-  m.scope("underframe", () => {
-    m.scope("frame", () => c.box("frame", 0.2, 12.6, 0.9, 1.2, -1.45, 1.45));
-    // the discharge chutes under the hopper (XML `unload` 4.4..6.2 and 6.6..8.4, 0.1..0.9 m)
-    m.scope("chutes", () => {
-      ([[4.4, 6.2], [6.6, 8.4]] as Pt[]).forEach(([x0, x1], i) =>
-        m.scope(`chute ${i + 1}`, () => {
-          const elevation: Pt[] = [[x0, 0.1], [x1, 0.1], [x1, 0.9], [x0, 0.9]];
-          clipSolid(c, "lower", { section: [[-1.5, 0.9], [-1.4, 0.1], [-0.5, 0.9]], elevation });
-          clipSolid(c, "lower", { section: [[1.5, 0.9], [0.5, 0.9], [1.4, 0.1]], elevation });
-        }),
-      );
-    });
-    // the end frames on the frame, their posts (XML `zab2` at 1.8 and 10.9) and the diagonal braces up to the hopper's ends (`zeb`)
-    for (const e of [-1, 1])
-      m.scope(`${endName(e)} frame`, () => {
-        const [xp, xw] = e < 0 ? [1.8, 0.2] : [10.9, 12.5];
-        m.scope("end wall", () => c.box("upper", xw, xw + 0.1, 1.2, 2.3, -1.5, 1.5));
-        m.scope("rails", () => {
-          for (const s of [-1, 1]) {
-            c.sideBox("upper", s, Math.min(xw, xp), Math.max(xw + 0.1, xp + 0.1), 2.2, 2.3, 1.4, 1.5);
-            c.sideBox("upper", s, xp, xp + 0.1, 1.2, 2.3, 1.4, 1.5);
-          }
-        });
-        m.scope("braces", () => {
-          const [xa, xb] = e < 0 ? [1.15, 2.05] : [11.65, 10.75];
-          for (const z of [-0.35, 0.35]) c.sideSweep("upper", [[xa - 0.05, 1.2], [xa + 0.05, 1.2], [xb + 0.05, 3.9], [xb - 0.05, 3.9]], z - 0.05, z + 0.05);
-        });
-        m.scope("steps", () => {
-          for (const y of [1.7, 2.3, 2.9, 3.5]) {
-            const x = e < 0 ? 1.3 + (y - 1.7) / 3 : 11.5 - (y - 1.7) / 3;
-            c.box("steelwork", x - 0.05, x + 0.05, y, y + 0.06, -0.3, 0.3);
-          }
-        });
-      });
-    for (const s of [1, -1])
-      m.scope(`${sideName(s)} number`, () => c.letters(s, 1.456, s > 0 ? 3.0 : 9.8, numberLines(FREIGHT_NUMBERS.faccs.number, "\u010cD", 0.93, 0.08)));
-  });
-  if (livery === "viamont")
-    m.scope("viamont board", () => {
-      // the black board with yellow VIAMONT on the upper side (native z_inc columns 67..98 on +z, z_dec 30..61 on -z, rows 1..9)
-      for (const s of [1, -1]) {
-        const [x0, x1] = s > 0 ? [6.7, 9.9] : [3.0, 6.2];
-        const zAt = (y: number) => 1.5 - ((y - 3.0) / 0.8) * 0.2;
-        const pts: Vec3[] = [[c.X(x0), 3.1, s * (zAt(3.1) + 0.01)], [c.X(x1), 3.1, s * (zAt(3.1) + 0.01)], [c.X(x1), 3.75, s * (zAt(3.75) + 0.01)], [c.X(x0), 3.75, s * (zAt(3.75) + 0.01)]];
-        m.slab("ink", pts, [0, 0, -s * 0.02]);
-        const word = "VIAMONT";
-        const pts2: Vec3[] = [];
-        const h = 0.42;
-        const w = 0.32;
-        const gap = 0.1;
-        const width = word.length * w + (word.length - 1) * gap;
-        // the letters lie on the slightly inclined board: z follows y
-        const u0 = c.X((x0 + x1) / 2) + (s > 0 ? -width / 2 : width / 2);
-        for (const [u, v] of strokeLetters(word, u0, 3.22, h, w, gap, s < 0, 0.07)) pts2.push([u, v, s * (zAt(v) + 0.016)]);
-        m.facets("yellowInk", pts2, [0, 0.24, s]);
-      }
-    });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.2, 0.3, 0.88, 1.2, 1.45, "frame") : c.drawGear(1, 12.8, 12.6, 12.5, 0.88, 1.2, 1.45, "frame")));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.25, 2.0));
-    m.scope("bogie 2", () => c.freightBogie(10.55, 2.0));
-  });
-  return m;
-}
-
-/** The Faccs from afar (lodSteam.ts): the hopper with its darker lower slopes and the ballast top, frame, end frames, chutes and bogies. */
-export function faccsHopperWagonLod(params?: ParamValues): MeshBuilder {
-  const { livery } = resolveParams(FACCS_PARAMS, params);
-  const L = FACCS_LIVERIES.find((l) => l.value === livery)!;
-  const C = 6.4;
-  // the VIAMONT board on the upper side
-  const board = (s: number) => ({ u: [(s > 0 ? 6.7 : 3.0) - C, (s > 0 ? 9.9 : 6.2) - C] as const, y: [3.1, 3.75] as const, mat: "ink", sides: [s], optional: 40 });
-  const hopper = clipShell(C, [FACCS_LOWER, FACCS_UPPER], [[1.2, 2.1, "lower"], [2.1, 4.2, "upper"]], { end: [[1.2, 4.2, "upper"]], roof: "inside" });
-  return freightWagonLod({
-    palette: { ...WAGON_PALETTE, ...HOPPER_PALETTE, ...L.paint },
-    shells: [
-      livery === "viamont" ? { ...hopper, sideWindows: [board(1), board(-1)] } : hopper,
-      wagonBox(C, 0.2, 12.6, [[0.9, 1.45], [1.2, 1.45]], [[0.9, 1.2, "frame"]]),
-    ],
-    parts: [
-      // the end frames: the end wall and its top rails at each end
-      roofBoxPart(C, "upper", 0.2, 0.3, 1.5, 1.5, 1.2, 2.3, 30),
-      roofBoxPart(C, "upper", 12.5, 12.6, 1.5, 1.5, 1.2, 2.3, 30),
-      blockPart(C, "lower", 4.4, 8.4, 0.1, 0.9, 1.4, 20),
-      wagonBogies(C, [[2.25, 2.0], [10.55, 2.0]], 0.9),
-      ...hopperLodLoads(C, FACCS_TUB, 0.1),
-    ],
-  });
-}
+export { FACCS_LIVERIES, FACCS_PARAMS, faccsHopperWagon, faccsHopperWagonLod } from "./faccsHopper.ts";
 
 // --- the Falls coal hopper --------------------------------------------------------
 
