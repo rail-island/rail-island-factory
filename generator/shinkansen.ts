@@ -164,8 +164,8 @@ export interface ShinkansenSeries {
   windowFrameMat?: string;
   /** The door leaf's window rounded at this corner radius (with `doorGlassW`; half its width makes a porthole: the ICE T's). */
   doorGlassR?: number;
-  /** A tilting train's section: the skirt top's and the bottom's half widths over W (default 0.97 and 0.9: the side tucked in under the belly) and the roof arc's superellipse power (default 2). */
-  tiltSection?: { wa: number; wl: number; roofPower?: number; foldLower?: boolean };
+  /** A tilting train's section: the skirt top's and the bottom's half widths over W (default 0.97 and 0.9: the side tucked in under the belly) and the roof arc's superellipse power (default 2), or `roof`: its own points [half width, y] between the shoulder and the crown (the ComfortJet's flat flanks). */
+  tiltSection?: { wa: number; wl: number; roofPower?: number; foldLower?: boolean; roof?: readonly Pt[] };
   bogieCentres: number;
   wheelR: number;
   wheelbase: number;
@@ -604,7 +604,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
   return {
     spec: {
       length: L, W: s.W, Y: s.Y, S: s.S, C: s.C, lean: s.lean, arc: s.arc ?? 8, B: s.B, wl: s.W * (s.tiltSection?.wl ?? 0.9), A: s.A, wa: s.W * (s.tiltSection?.wa ?? 0.97),
-      ...(s.tiltSection?.roofPower !== undefined ? { roofPower: s.tiltSection.roofPower } : {}), ...(s.tiltSection?.foldLower ? { foldLower: true } : {}),
+      ...(s.tiltSection?.roofPower !== undefined ? { roofPower: s.tiltSection.roofPower } : {}), ...(s.tiltSection?.foldLower ? { foldLower: true } : {}), ...(s.tiltSection?.roof ? { roofPoints: s.tiltSection.roof } : {}),
       ...(end && !s.flatCab && !s.cabFace ? { front: s.nose, ...(s.single ? { rear: s.nose } : {}) } : {}),
       ...(end && s.flatCab && s.cabNose ? { front: s.cabNose, ...(s.single ? { rear: s.cabNose } : {}) } : {}),
       // a crown rising behind a cab face: a nose of the body's full plan whose crown table ends past the join
@@ -1097,7 +1097,7 @@ function carLod(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, X: (d: n
   const ys = [s.B, s.Y, (s.Y + s.S) / 2, s.S, (s.S + s.C) / 2, s.C - 0.02];
   const spans = def.windows[0]!.spans;
   let body: UnitBody = {
-    y0: s.B, hw: [[s.B, s.W * (s.tiltSection?.wl ?? 0.9)], [s.A, s.W * (s.tiltSection?.wa ?? 0.97)], [s.Y, s.W], [s.S, s.W * s.lean], [s.C, 0.4]], side, roof,
+    y0: s.B, hw: [[s.B, s.W * (s.tiltSection?.wl ?? 0.9)], [s.A, s.W * (s.tiltSection?.wa ?? 0.97)], [s.Y, s.W], [s.S, s.W * s.lean], [s.C, s.tiltSection?.roof ? Math.max(...s.tiltSection.roof.filter((p) => p[1] > s.C - 0.1).map((p) => p[0])) : 0.4]], side, roof,
     front: end && s.cabFace ? cabFaceLod(s.cabFace, 1, X(-s.cabFace.dJoin), bodyHalf(b, 0), facePaint(s, l, l.number), s.C) : end ? { tip: ys.map((y) => [y, X(at(y))] as const), setback: [[s.B, 2.0], [s.C, 1.0]] } : { tip: [[s.B, X(0)]], ...(section !== undefined ? { hidden: true } : {}) },
     rear: end && twoCabs(s) && s.cabFace ? cabFaceLod(s.cabFace, -1, -X(b.length + s.cabFace.dJoin), bodyHalf(b, 0), facePaint(s, l, l.number), s.C) : { tip: [[s.B, X(b.length)]], ...(section !== undefined ? { hidden: true } : {}) },
     // a power car without side windows (`endSides` with none) has no glass band

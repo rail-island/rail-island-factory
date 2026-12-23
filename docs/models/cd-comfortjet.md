@@ -1,8 +1,8 @@
 # CD ComfortJet
 
 **Covers** - the CD ComfortJet push-pull set (`proc-vehicle-cd-comfortjet`): what it is built on, its parameters and formation, the published figures, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/cdComfortJet.ts` (registered in `generator/czModern.ts`), `generator/strokeFont.ts` (the glyphs d, e-acute and a-acute for "Ceske drahy"); `assets/cd-comfortjet/`; tables `generator/capacity/railUnitsB.ts`, `generator/openttdTable.ts`, `generator/factTable.ts`, `generator/linkTable.ts`
-**See also** - [austria-units.md](austria-units.md) (the Railjet and the Nightjet, the same Viaggio Comfort body), [shinkansen.md](shinkansen.md) (the series kit), [cz-electrics.md](cz-electrics.md), [vehicles.md](vehicles.md) (the Vectron that hauls it)
+**Code** - `generator/cdComfortJet.ts` (registered in `generator/czModern.ts`), `generator/cdComfortJetNose.ts` (the cab face and the gear under it), `generator/cdComfortJetCar.ts` (sides, roof, ends, skirts, bogies), `generator/strokeFont.ts` (the glyphs d, e-acute and a-acute for "Ceske drahy"); `assets/cd-comfortjet/`; tables `generator/capacity/railUnitsB.ts`, `generator/openttdTable.ts`, `generator/factTable.ts`, `generator/linkTable.ts`
+**See also** - [austria-units.md](austria-units.md) (the Railjet and the Nightjet, the same family with other faces), [shinkansen.md](shinkansen.md) (the series kit), [cz-electrics.md](cz-electrics.md), [vehicles.md](vehicles.md) (the Vectron that hauls it)
 
 ## The prototype
 
@@ -17,26 +17,16 @@ Bdmpz with room for twelve bicycles, where the locomotive couples: a CD class 38
 
 ## Built on
 
-The series kit (`shinkansen.ts`, `seriesCab.ts`), unwired (`traction: "none"`), spread from the OBB
-Nightjet's control car (`NIGHTJET` in `atNightjet.ts`): the same Siemens cab car, so the face's profile,
-plan, lamp housings, windscreen, the body section, doors and bogies come from there. Its own:
+The series kit (`shinkansen.ts`, `seriesCab.ts`), unwired (`traction: "none"`), with its own body figures,
+cab face and bogies; nothing is shared with the OBB Nightjet's control car.
 
-- **The cab face's paint** (`COMFORTJET_FACE`): the grey beam, the sky blue panel with four dark louvre
-  slats in two groups between the lamp housings, the white band (2.06 - 2.44 m) with the CD emblem
-  (`cdLogo.ts`, triangulated into convex decals) and the number, navy round the windscreen's dark frame
-  and over the cap. The face's grid is coarser than the Nightjet's (rows only at the profile's and the
-  paint's heights, `tolerance` 0.1) to hold the budget with the CD paint's extra boundaries.
-- **The cab sides** (`endSweeps`): sky blue ahead of the door, the navy swoosh rising from the face's
-  lower corner into the navy line at the door with the white wedge in it (pointed 2.95 m behind the
-  tip), the white stripe running from the face's band round the corner up to the cant rail, the black
-  field round the cab side window and the small raked wedge behind it.
-- **The sides' bands**: white below 1.84 m, the navy line to 1.98 m, sky blue round the window band, the
-  white line at the cant rail (3.27 - 3.42 m), a navy roof; on the first-class cars (the driving trailer
-  from its window band back, `endBands`, and the Ampz) a yellow line under the white one.
-- **Lettering**: "Comfort" in sky blue and "Jet" in navy, the CD emblem with "Ceske drahy" (with its
-  diacritics), both reading left to right on either side (`inline`).
-- **Layouts** for each car (below), the windowless catering door of the restaurant car painted over
-  its leaf's window, and the leading bogie 3.55 m behind the tip (the Nightjet's 4.15 m did not match).
+- **The cab face** (`COMFORTJET_FACE`): the nearly rectangular two-pane windscreen, the white panel with
+  the emblem and the number, the V-shaped grille between the tall lamp units, the head lamp's panel, and
+  as separate parts the buffers, screw coupling, brake hoses, steps and yellow snowplough.
+- **The sides** (`carFittings`): the navy swoosh with the white wedge, the cab side window in its dark
+  field, displays, plates, lettering reading left to right on either side, the yellow first-class line.
+- **The roof** (`ROOF`): flat slatted flanks up to a corner and a nearly flat crown, passed to the kit as
+  `tiltSection.roof`; the louvred air-conditioning panel. **The doors**' pictograms are `leafShapes`.
 
 ## Parameters
 
@@ -64,35 +54,17 @@ first-class coach 50, coach 49.5, bicycle coach 49; power 0.
 
 ## Measurements
 
-- **Driving trailer, side** (Praha-Sedlec, CC0; near-affine, 65 px/m along the side between the doors,
-  which are the Nightjet control car's 6.25 - 7.25 m and its rear door): the WC's small window 4.65 -
-  5.25 m behind the tip (2.36 - 2.72 m high), the window band from 7.95 m - a 1.1 m pane, then seven
-  1.75 m panes 1.85 m apart to 22.05 m; the bogies 3.5 and 22.7 m behind the tip (19.2 m apart, the
-  published 19.0 m kept); the cab side field 1.0 - 3.0 m, the wedge 3.0 - 4.4 m; "ComfortJet" 9.0 - 11.0 m,
-  the emblem and "Ceske drahy" about 19.9 - 21.7 m.
-- **Face** (Decin, 80-90 009, about 162 px/m at the windscreen's foot): the white band 2.06 - 2.44 m,
-  the navy under the windscreen 2.44 - 2.72 m, the louvre slats at 1.52, 1.67, 1.83 and 1.98 m, the head
-  lamp over the tail lamp at 1.98 / 1.68 m (the Nightjet's 1.93 / 1.7 m kept).
-- **Coaches**: the Bdmpz at Decin (projective fit on its end, door and far end): door 0.55 - 1.73 m,
-  windows from 4.4 m, 1.5 m panes about 1.88 m apart; the door's window 0.32 m wide, 1.65 - 2.87 m; the
-  navy line 1.86 - 2.0 m. The Ampz (Sedlec): band from 2.7 m, a short pane and 1.75 m panes 1.85 m
-  apart. The BRmpz (InnoTrans 2024, projective fit): catering door 0.45 - 1.6 m, panes 3.1 - 4.9,
-  5.45 - 7.2, 7.75 - 9.35, blank 9.4 - 11.9, 11.95 - 13.5, 13.65 - 15.45, then 1.5 m panes from 16.15 to
-  22.75 m. The Bmpz keeps the Railjet coach's ten 1.5 m panes 1.88 m apart (no side-on photograph).
+Three cameras (Decin, InnoTrans, Praha-Sedlec) are solved together on the driving trailer and one each on
+the BRmpz (InnoTrans) and the Bdmpz (Decin); the tables with every figure are the constants and comments of
+the two modules. The Bmpz and the Ampz share the pane rhythm read at Sedlec and Copenhagen.
 
 ## Triangles
 
-Driving trailer 15,460 (cap 16,000), coaches 9,650 - 9,870, a four-car train 43,086, an eight-car train 79,558; the
-distant model 100 a car (500 for the longest trains).
+Driving trailer 15,626 (cap 16,000), coaches 10,260 - 10,460, a four-car train 45,158; the
+distant model under 100 a car (500 for the longest trains).
 
 ## What still differs
 
-- The buffer beam is the Nightjet's plain block: the yellow plough under it, the hoses and the big
-  rectangular buffer heads are not drawn.
-- The Bmpz window layout is the Railjet coach's, not measured on a side-on photograph; the Bbmpz is
-  not drawn separately.
-- The restaurant car's service paint is assumed to be the coaches' (the only photograph of the car
-  shows the InnoTrans exhibition wrap).
-- The cab side window's own frame inside the black field and the bicycle pictogram on the Bdmpz are
-  not drawn.
-- The texts are not yet translated (the master pass adds them to `text/`).
+- The Bbmpz is not drawn separately; the BRmpz's service paint is assumed to be the coaches' (its only
+  photographs show the InnoTrans exhibition wrap).
+- The bogies are drawn from the parts the photographs show under the skirts; the frame's inside is assumed.
