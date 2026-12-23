@@ -157,6 +157,13 @@ export function pushesIntoCopy(inside: LoadInside, core: CoreParts): number {
   return parts.length + core.parts.length;
 }
 
+/** Cuts a converted array: the original would keep its length. */
+export function cutsCopy(inside: LoadInside): number {
+  const parts: CoreParts["parts"] = inside.parts;
+  parts.length = 0;
+  return inside.parts.length;
+}
+
 /** A face's material, `null` for none and absent for the default: C++ cannot tell them apart. */
 export function blockFaces(mats: { side?: string | null; top?: string | null }): number {
   const { side = null, top = side } = mats;
@@ -269,4 +276,100 @@ export function keptAlive(x: number): number {
   void x;
   void undefined;
   return keptPole(x, 1);
+}
+
+/** A surface's depths by row, kept from build to build (`DEPTH`, cnCrh380am.ts). */
+const DEPTHS = new Map<number, Map<number, number>>();
+export function depthAt(x: number, y: number): number {
+  let row = DEPTHS.get(y);
+  if (!row) DEPTHS.set(y, (row = new Map()));
+  let v = row.get(x);
+  if (v === undefined) { v = Math.sqrt(x * x + y * y); row.set(x, v); }
+  return v;
+}
+
+/** Rows made elsewhere than where they are stored: not kept, but reset by every build. */
+const LOOSE = new Map<number, Map<number, number>>();
+export function looseAt(x: number, y: number): number {
+  const row = LOOSE.get(y) ?? new Map<number, number>();
+  LOOSE.set(y, row);
+  row.set(x, x + y);
+  return row.size;
+}
+
+/** An array cut back to a length it had (sets/busStop.ts `level`). */
+export function cutBack(a: number[], add: () => void): number {
+  const n = a.length;
+  add();
+  a.length = n;
+  return a.length;
+}
+
+/** `x!` of a type parameter is `T & {}` (oldTownHouses.ts `thin`). */
+function everyOther<T>(all: readonly T[]): T[] {
+  return Array.from({ length: Math.ceil(all.length / 2) }, (_, k) => all[k * 2]!);
+}
+export function halfOf(ring: Array<[number, number]>): Array<[number, number]> {
+  return everyOther(ring);
+}
+
+/** A tuple taken apart into an object's fields (previews/blockKit.ts `layout`). */
+function windowOf(n: number): [number, number] {
+  return [n, n + 1];
+}
+export function heights(n: number): { min?: number; max?: number } {
+  const o: { min?: number; max?: number } = {};
+  [o.min, o.max] = windowOf(n);
+  return o;
+}
+
+/** A spread call after another call: evaluated in order (westernStar4900.ts). */
+let steps = 0;
+const step = (by: number): number => (steps += by);
+const pairOf = (n: number): [number, number] => [step(n), step(n)];
+function four(a: number, b: number, c: number, d: number): number {
+  return a * 1000 + b * 100 + c * 10 + d;
+}
+export function inOrder(): number {
+  return four(step(1), 0, ...pairOf(1));
+}
+
+/** Short arrays of numbers only read by index (MeshCore.tri), and ones used otherwise. */
+export function crossX(a: number[], b: number[]): number {
+  const u = [a[0]! + 1, a[1]!, a[2]!];
+  const v = [b[0]!, b[1]!, b[2]!];
+  const written = [1, 2];
+  written[0] = 5;
+  const whole = [3, 4];
+  const list: number[][] = [whole];
+  return u[1]! * v[2]! - u[2]! * v[1]! + written[0]! + list.length;
+}
+
+/** A type guard on `unknown` (sets/blockType.ts `rollBlockParams`). */
+export function heightOr(o: { min?: number }, other: number): number {
+  const ok = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
+  return ok(o.min) ? o.min : other;
+}
+
+/** A new object passed as a narrower shape (CabNose.atSlice's query), and one that is held. */
+interface Asked { u: number }
+function asked(u: number): { u: number; p: number } {
+  if (u < 0) return { u: 0 } as { u: number; p: number };
+  return { u, p: u * 2 };
+}
+const answer = (q: Asked): number => q.u;
+export function askNew(u: number): number {
+  return answer(asked(u));
+}
+export function askHeld(u: number): number {
+  const q = asked(u);
+  return answer(q);
+}
+
+/** A downcast of a list handed on as its base (previews/blockKit.ts `middle`). */
+interface Lot { key: string }
+interface FullLot extends Lot { width: number }
+const lots = (all: readonly Lot[]): Lot[] => all.filter((l) => l.key !== "");
+export function firstWidth(all: FullLot[]): number {
+  return (lots(all) as FullLot[])[0]!.width;
 }

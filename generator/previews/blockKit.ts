@@ -236,7 +236,7 @@ export function layout(designs: readonly ProceduralDesign[], type: string, value
   const keyOf = (c: blockType.FillCandidate, colours: Readonly<Record<string, string>>): string => `${c.key}|${JSON.stringify(colours)}`;
   // a single building (a landmark) or a centrepiece (a tower), in the middle, facing the first street
   const middle = (role: "center" | "solo", pickLargest: boolean): void => {
-    const list = (blockType.roleCandidates(type, role, all) as Variant[]).sort((a, b) => (pickLargest ? b.w * b.d - a.w * a.d : 0) || (a.key < b.key ? -1 : 1));
+    const list = blockType.roleCandidates(type, role, all).map((c) => variantOf.get(c.key)!).sort((a, b) => (pickLargest ? b.w * b.d - a.w * a.d : 0) || (a.key < b.key ? -1 : 1));
     if (!pickLargest) for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [list[i], list[j]] = [list[j]!, list[i]!]; }
     const c = centre();
     const f0 = block.frontages[0]!.place(0, 1, 1);
