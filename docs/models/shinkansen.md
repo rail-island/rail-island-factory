@@ -1,7 +1,7 @@
 # The later Shinkansen series
 
 **Covers** - the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
-**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
+**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
 **See also** - [shinkansen-0.md](shinkansen-0.md), [us-transit.md](us-transit.md), [us-carbodies.md](us-carbodies.md), [loading-gauge.md](loading-gauge.md)
 
 ## The designs
@@ -14,7 +14,7 @@
 | `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a cab face (below) |
 | `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m cab face ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
 | `proc-vehicle-shinkansen-100` | Shinkansen 100 series | `jnr`, `jrWest` | 26.05 / 25.0 m | the "shark" cab face, 5.9 m to the join |
-| `proc-vehicle-shinkansen-e4` | Shinkansen E4 Max | `max`, `toki` | 25.7 / 25.0 m | 11.5 m cab face: beak, eye windscreen, double-deck, 4.485 m high |
+| `proc-vehicle-shinkansen-e4` | Shinkansen E4 Max | `max`, `toki` | 25.7 / 25.0 m | 11.5 m own skin: round snout, canopy, double-deck wall, 4.485 m high |
 
 Each design's `unit` is the end car (the default: the car with the nose, a motor car),
 `middleCar` (raising its single-arm pantograph to the game's wire) or `train` with `cars`
@@ -474,21 +474,12 @@ seen head-on, under the face's own fields). The pantograph stands on a streamlin
 
 ## The E4 Max
 
-Drawn from photographs (assets/shinkansen-e4/SOURCES.md, with the measurements): the end car's 11.5 m
-nose is a cab face (`E4_FACE`, `dJoin` 11.5, its coupling plane at the tip): a rounded beak 2.1 m wide
-standing out at the bottom (tip 1.18 m, a bow of 1.1 m in plan, its outline a light crease painted head on),
-the shelf over it at 2.0 - 2.3 m with the oval lamp housings on its broad corners, the eye-shaped
-windscreen high on the head (2.6 - 3.1 m, 4.0 - 5.1 m behind the tip), the dome to the roof. The line
-(yellow on `max`, pink on `toki`: one place, only the colour changed in 2014) runs at 2.08 - 2.37 m and
-falls along the nose's sides to the beak's rim (`paint` edges `E4_LINE_TOP`/`E4_LINE_BOTTOM`). Two windows
-rows on every car, by photo (`layout`): the end car's four a deck behind the nose and its one door near the
-rear, two narrow crew doors on the nose's sides (`e4Fittings`; the small window first on the left side, the
-tall one first on the right); the intermediate car's toilet windows across the line, two doors, six windows
-a deck and the two-leaf hatch at its rear end (`sidePanels`). The leading bogie stands under the nose
-(`endBogies` -6.64 m behind the body), 17.5 m ahead of the rear one. The distant model has its own coarse
-nose (`lod` with `cornerDepth`) without the face's glass, so that the line stays within its 100 triangles.
-Deviations: the hollow beside the head is shallower than the real one (the nose's doors need the flat side
-from 8 m back); every intermediate car is the E455 type; the roof's raised covers are not drawn.
+Its own modules on the kit's cars, as the 500's: `shinkansenE4.ts` (paint, layout, numbers), `shinkansenE4Nose.ts` (the
+nose as one skin with its paint cut into it) and `shinkansenE4Car.ts` (skirts, bogies, doors, end sections, logos, the
+crossed-arm pantograph through the series' `drawPantograph`). The nose is measured with cameras fitted to photographs
+(assets/shinkansen-e4/SOURCES.md): low round snout, lamps on the cheeks, the canopy running back into a full-width wall.
+The intermediate cars differ as the real ones do (`FORMATION`: which of the eight run in a shorter train; pantographs on
+cars 4 and 6). Guessed: car 5's plain ends, car 7 as car 3, the number on the Max livery's sides (set P3 by its front).
 
 ## An end car in another design's train
 
@@ -526,7 +517,7 @@ leaves out:
 - **100** - the cab canopy's side panes sit on the nose's corners (the real canopy is set in from the sides);
   the blue apron along the cars is shallower than the real one; the pantograph shroud, the small toilet
   windows and the Grand Hikari scheme are not drawn (`jrWest` is the Kodama renewal).
-- **E4** - see its section above (the hollow beside the head, the intermediate cars, the roof covers).
+- **E4** - see its section above (the guessed cars and numbers).
 
 ## Checking
 

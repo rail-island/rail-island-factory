@@ -200,6 +200,9 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-shinkansen-e4": [
     { title: "Wikipedia: E4 Series Shinkansen", url: "https://en.wikipedia.org/wiki/E4_Series_Shinkansen" },
+    { title: "Wikimedia Commons: Series-E4-P13.jpg", url: "https://commons.wikimedia.org/wiki/File:Series-E4-P13.jpg" },
+    { title: "Wikimedia Commons: E4 P2 Omiya 20110206.jpg", url: "https://commons.wikimedia.org/wiki/File:E4_P2_Omiya_20110206.jpg" },
+    { title: "Wikimedia Commons: E453-113 Kumagaya 20210918.JPG", url: "https://commons.wikimedia.org/wiki/File:E453-113_Kumagaya_20210918.JPG" },
   ],
   "proc-vehicle-shinkansen-e5": [
     { title: "Wikipedia: E5 and H5 Series Shinkansen", url: "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen" },
