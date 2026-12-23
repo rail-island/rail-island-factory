@@ -40,7 +40,8 @@ function built(key: string) {
 const MECHANICS: Record<string, { length: number; axles: number[] }> = {
   "csd_a": { length: 24.5, axles: [-9.8, -7.3, 7.3, 9.8] },
   "csd_b": { length: 24.5, axles: [-9.8, -7.3, 7.3, 9.8] },
-  "csd_balm": { length: 19.1, axles: [-7.4, -5.3, 5.3, 7.4] },
+  // the wheelbase lettered on the bogie, 2.30 m; the XML has 2.10 m
+  "csd_balm": { length: 19.1, axles: [-7.5, -5.2, 5.2, 7.5] },
   "csd_bam": { length: 22.2, axles: [-8.8, -6.0, 6.0, 8.8] },
   "csd_bdmtee": { length: 26.4, axles: [-10.75, -8.25, 8.25, 10.75] },
   "csd_be31": { length: 15.5, axles: [-4.7, 4.7] },
@@ -137,17 +138,6 @@ describe("CSD coaches transferred from vlakosimdb", () => {
     expect(lowest(-7.5, 7.5)).toBeCloseTo(0.5025, 3);
     expect(lowest(-13.2, -8)).toBeCloseTo(0.9, 4);
     expect(lowest(8, 13.2)).toBeCloseTo(0.9, 4);
-  });
-
-  it("rounds the Balm's ends in plan as the XML does", () => {
-    const { tris } = built("csd_balm");
-    const skin = tris.filter((t) => ["red", "cream"].includes(t.material)).flatMap((t) => t.p);
-    const halfAt = (x: number) => Math.max(...skin.filter((p) => Math.abs(p[0] - x) < 1e-4 && p[1] > 0.85 && p[1] < 1.75).map((p) => Math.abs(p[2])));
-    // source (0.4, 0.6) (0.5, 1.1) (0.7, 1.4) (1.2, 1.5); the model's x is source - 9.55
-    expect(halfAt(-9.15)).toBeCloseTo(0.6, 4);
-    expect(halfAt(-9.05)).toBeCloseTo(1.1, 4);
-    expect(halfAt(-8.85)).toBeCloseTo(1.4, 4);
-    expect(halfAt(-8.35)).toBeCloseTo(1.5, 4);
   });
 
   it("builds CSD A and CSD B as the two variants of the classic green coach", () => {

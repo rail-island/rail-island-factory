@@ -1,7 +1,7 @@
 # CSD coaches
 
 **Covers** - the nine CSD passenger coaches and vans transferred from vlakosimdb, as seven CSD designs (CSD A and B are one parametric model) plus the CSD livery of the Bmo double-deck coach: their sources and photographs, the shared coach builder, running numbers, the per-coach choices and deviations, the native-raster comparison and its tests.
-**Code** - `generator/csdCoaches.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
+**Code** - `generator/csdCoaches.ts`, `generator/csdBalm.ts`, `generator/csdBalmEnd.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
 **See also** - [vehicles.md](vehicles.md), [bmo-double-deck.md](bmo-double-deck.md), [cd-green-white.md](cd-green-white.md), [parameters.md](parameters.md), [skyscrapers.md](skyscrapers.md) ("Flicker"), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
@@ -23,7 +23,7 @@ vlakosimdb vehicles (each with its design, parameters, native folder and centre)
 | id | title | what it is | over buffers | running gear | triangles |
 |---|---|---|---|---|---|
 | `veh-csd-classic-green-coach` | CSD Classic Green Coach | Y-type corridor coach, green with a yellow cant line and grey roof: two toilets, drop-light sash bars, end doors and UIC gangways; `variant=classA` nine 1st class compartments (vlakosimdb CSD A), `classB` ten 2nd class (CSD B) | 24.50 m | bogies 17.10 m apart, 2.50 m wheelbase | about 5,900 (classA) |
-| `veh-csd-balm` | CSD Balm | railcar trailer with rounded ends, cream over red with a grey moulding, wrap-round cab windows, two side doors and a deep cream skirt between the bogies | 19.10 m | bogies 12.70 m apart, 2.10 m wheelbase | about 6,200 |
+| `veh-csd-balm` | CSD Balm | the M 240.0 railcar's trailer, drawn from photographs in a module of its own: the railcar's rounded, domed ends with one curved pane round each corner, cream skirts with open step wells | 19.10 m | bogies 12.70 m apart, 2.30 m wheelbase | about 15,600 |
 | `veh-csd-bam` | CSD Bam | 22 m trailer coach, red with a cream window band and grey roof, twelve windows, end doors with steps and short end gangways | 22.20 m | bogies 14.80 m apart, 2.80 m wheelbase | about 5,700 |
 | `veh-csd-bdmtee` | CSD Bdmtee | 26.4 m green commuter coach with two pairs of double doors set in from the ends and seven roof ventilators | 26.40 m | bogies 19.00 m apart, 2.50 m wheelbase | about 6,200 |
 | `veh-csd-be31` | CSD Be31 | two-axle coach with narrower enclosed end vestibules (side and end doors), seven windows and a toilet | 15.50 m | two axles 9.40 m apart, leaf springs | about 3,900 |
@@ -81,8 +81,7 @@ designs, the Bmo and the CD green and white coach).
 
 - **Volumes.** A `Volume` is an XML section, scaled across by the plan's half
   width at each station and clamped by the elevation's top and bottom: the
-  Y-coaches' ends taper 3.0 to 2.8 m and drop their roof 0.2 m, the Balm's ends
-  round in plan and slope down to a 1.9 m nose tip, the Bmo's floor drops from
+  Y-coaches' ends taper 3.0 to 2.8 m and drop their roof 0.2 m, the Bmo's floor drops from
   0.9 m to 0.2 m between the bogies. Each paint band of the section is one open
   sweep per station segment, closed only by end-cap slabs (`trimCaps` leaves out
   the caps of bands a sloped nose clips away at its tip; the German coaches' cabs,
@@ -94,7 +93,7 @@ designs, the Bmo and the CD green and white coach).
 - **Panels.** `sidePanel` lays a box from a side BMP on the skin, split at plan
   stations and section corners, so windows follow tapered ends and the Bmo's
   sloped upper wall. `endPanel` lays a box from an end BMP on the end cap and on
-  the plan's end facets (the Balm's wrap-round windows). Windows are a frame
+  the plan's end facets. Windows are a frame
   slab with a thin glass layer in front (and an optional sash bar); a side window
   with `round` draws both with rounded corners (`roundPanel`: corner arcs of that
   radius, the glass's `fw` smaller, each outline point laid on the skin, the face a
@@ -124,7 +123,7 @@ sides, centred where its native BMP has the inscription, in yellow
 |---|---|---|
 | classA | 51 54 19-41 068-0 | Commons description of a photographed A coach |
 | classB | 51 54 20-41 866-4 | photograph; the blurred serial digit is the reading the check digit confirms |
-| Balm | 70 54 28-05 676-0 | photograph of a Balm in the original livery |
+| Balm | 70 54 28-05 676-0 | four photographs of the car in the original livery |
 | Bam | Bam 5159 | photograph (older national numbering) |
 | Bdmtee | 50 54 22-44 268-9 | photograph (a later Bdmtee275 rebuild of the type) |
 | Bmo | 50 54 26-18 134-1 | photograph (now Bmto292); the large "CSD" sits between the emblem wings |
@@ -140,7 +139,7 @@ the next multiple of ten), which the tests verify; the older national numbers
 ## Choices and deviations
 
 - **Buffers** keep the standard 1.75 m spacing, heads at the XML buffer planes
-  (y = 1.0 m; 0.9 m on the Balm). The coarse end BMPs put the heads 2.0 to
+  (y = 1.0 m; 1.04 m on the Balm, from its photographs). The coarse end BMPs put the heads 2.0 to
   2.1 m apart; their annotations carry a 2.5-pixel tolerance for that.
 - **Lamps** are round 0.2 m lenses (red tail lamps on A, B, Bdmtee; white with a
   red centre on Bmo; white on the railcar trailers and Be31) where the BMPs paint
@@ -148,9 +147,10 @@ the next multiple of ten), which the tests verify; the older national numbers
 - **Wheels** are 0.90 m on the bogie coaches and Be31/Bi20 (0.84 m on Balm and
   Bam, whose bodies sit lower, 1.00 m on the Dsk, from its photographs). The XML wheels are flat
   boxes; the radii follow the native side textures and the body floors.
-- **Balm cab windows** keep to the facets behind the 0.1 m sloped nose tip
-  (|z| from 0.62 m) instead of starting at 0.5 m, so no glass floats ahead of the
-  XML nose; about one pixel narrower than the end BMP.
+- **Balm** (`csdBalm.ts`, `csdBalmEnd.ts`) follows its photographs, not the raster, and shares the
+  end's surface and the bogies with the M 240.0 ([czech-dmus.md](czech-dmus.md)). Four equal windows
+  between the doors, the toilet outside them on one side only. The end doors stay shut. It keeps
+  its 19.10 m; the railcar's body is 18.50 m, so the ends beyond the doors are spread by 5 %.
 - **Bi20** has no buffers in its XML: the model adds standard buffers 0.3 m
   beyond each platform. Its platforms are a floor frame with three side steps
   each (the steps the native side BMP paints on the XML's solid block).
@@ -188,7 +188,7 @@ photographic accuracy. Mean absolute error over (left, top, width, height):
 |---|---:|---:|---:|
 | A (classic, classA) | 46 | 0.240 | 0.240 |
 | B (classic, classB) | 48 | 0.230 | 0.230 |
-| Balm | 44 | 0.442 | 0.442 |
+| Balm | 44 | 0.442 | 2.340 (follows its photographs) |
 | Bam | 48 | 0.419 | 0.419 |
 | Bdmtee | 56 | 0.197 | 0.197 |
 | Be31 | 36 | 0.524 | 0.524 |
@@ -207,10 +207,11 @@ when its annotations change).
 
 ## Tests
 
+`test/face-csd-balm.test.ts` holds the Balm to its photographs.
 `test/csdCoaches.test.ts` checks, for every coach: each native box within its
 tolerance; the length over buffers and the axle positions from the XML; wheels
 on y = 0 at standard gauge; the XML section's height and width; the Bmo's
-dropped floor; the Balm's rounded plan; that class numerals and the "CSD" and
+dropped floor; that class numerals and the "CSD" and
 running-number inscriptions read correctly from outside on both sides; valid UIC
 check digits; the Balm and Bam two-tone door leaves; and the classic coach's two
 variants (11 and 12 side windows, an invalid variant rejected).

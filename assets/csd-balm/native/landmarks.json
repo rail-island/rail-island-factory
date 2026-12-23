@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.01,
+   "uncertainty": "Followed the photographs: the toilet's frosted window stands here, 0.8 m wide."
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.01,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "R05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "R06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "R07",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/right-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "R08",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "R09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "R10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "R11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Followed the photographs: the leaf ends at 1.16 m over a dark red riser; the native drawing runs it to 0.9 m."
   },
   {
    "id": "R12",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured door light."
   },
   {
    "id": "R13",
@@ -221,8 +221,8 @@
    "nodes": [
     "body/right-side/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Followed the photographs: the leaf ends at 1.16 m over a dark red riser; the native drawing runs it to 0.9 m."
   },
   {
    "id": "R14",
@@ -238,8 +238,8 @@
    "nodes": [
     "body/right-side/door-2/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured door light."
   },
   {
    "id": "L01",
@@ -255,8 +255,8 @@
    "nodes": [
     "body/left-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "L02",
@@ -272,8 +272,8 @@
    "nodes": [
     "body/left-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "L03",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/left-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "L04",
@@ -306,8 +306,8 @@
    "nodes": [
     "body/left-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 6.01,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "L05",
@@ -323,8 +323,8 @@
    "nodes": [
     "body/left-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "L06",
@@ -340,8 +340,8 @@
    "nodes": [
     "body/left-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "L07",
@@ -357,8 +357,8 @@
    "nodes": [
     "body/left-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: four equal wide windows stand between the doors on both sides; the native drawing has a narrow frosted one and three wide ones there."
   },
   {
    "id": "L08",
@@ -374,8 +374,8 @@
    "nodes": [
     "body/left-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "L09",
@@ -391,8 +391,8 @@
    "nodes": [
     "body/left-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "L10",
@@ -408,8 +408,8 @@
    "nodes": [
     "body/left-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured window, spread with the ends to the model's length."
   },
   {
    "id": "L11",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Followed the photographs: the leaf ends at 1.16 m over a dark red riser; the native drawing runs it to 0.9 m."
   },
   {
    "id": "L12",
@@ -442,8 +442,8 @@
    "nodes": [
     "body/left-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured door light."
   },
   {
    "id": "L13",
@@ -459,8 +459,8 @@
    "nodes": [
     "body/left-side/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Followed the photographs: the leaf ends at 1.16 m over a dark red riser; the native drawing runs it to 0.9 m."
   },
   {
    "id": "L14",
@@ -476,8 +476,8 @@
    "nodes": [
     "body/left-side/door-2/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the measured door light."
   },
   {
    "id": "B01",
@@ -491,10 +491,10 @@
     21
    ],
    "nodes": [
-    "rear-end/front-windows/window-1/frame"
+    "rear-end/skin/corner-window-1-rubber"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Wrap-round cab window; the model keeps it to the facets behind the 0.1 m nose tip (|z| >= 0.62 m)."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: one curved pane from beside the door round the corner to the side."
   },
   {
    "id": "B02",
@@ -508,10 +508,10 @@
     21
    ],
    "nodes": [
-    "rear-end/front-windows/window-2/frame"
+    "rear-end/skin/corner-window-2-rubber"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Wrap-round cab window; the model keeps it to the facets behind the 0.1 m nose tip (|z| >= 0.62 m)."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: one curved pane from beside the door round the corner to the side."
   },
   {
    "id": "B03",
@@ -525,10 +525,12 @@
     30
    ],
    "nodes": [
-    "rear-end/end-door/outline"
+    "rear-end/end-door/frame-joint",
+    "rear-end/end-door/leaf-1",
+    "rear-end/end-door/leaf-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the leaves end at 1.17 m, under a frame to 2.97 m."
   },
   {
    "id": "B04",
@@ -542,10 +544,10 @@
     18
    ],
    "nodes": [
-    "rear-end/end-door/window/frame"
+    "rear-end/skin/middle-window-rubber"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Followed the photographs: the small window over the leaves, 0.46 x 0.44 m."
   },
   {
    "id": "B05",
@@ -559,10 +561,10 @@
     27
    ],
    "nodes": [
-    "rear-end/lamps/lamp-1"
+    "rear-end/lamp-1/rim"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the lamps stand at 1.49 m, 0.86 m from the centre line."
   },
   {
    "id": "B06",
@@ -576,10 +578,10 @@
     27
    ],
    "nodes": [
-    "rear-end/lamps/lamp-2"
+    "rear-end/lamp-2/rim"
    ],
    "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "uncertainty": "Followed the photographs: the lamps stand at 1.49 m, 0.86 m from the centre line."
   },
   {
    "id": "B07",
@@ -593,7 +595,7 @@
     33
    ],
    "nodes": [
-    "rear-end/buffers/buffer-1/sweep-1"
+    "rear-end/buffers/buffer-1/head"
    ],
    "tolerancePixels": 2.51,
    "uncertainty": "Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider."
@@ -610,7 +612,7 @@
     33
    ],
    "nodes": [
-    "rear-end/buffers/buffer-2/sweep-1"
+    "rear-end/buffers/buffer-2/head"
    ],
    "tolerancePixels": 2.51,
    "uncertainty": "Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider."
@@ -627,10 +629,10 @@
     21
    ],
    "nodes": [
-    "front-end/front-windows/window-1/frame"
+    "front-end/skin/corner-window-1-rubber"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Wrap-round cab window; the model keeps it to the facets behind the 0.1 m nose tip (|z| >= 0.62 m)."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: one curved pane from beside the door round the corner to the side."
   },
   {
    "id": "F02",
@@ -644,10 +646,10 @@
     21
    ],
    "nodes": [
-    "front-end/front-windows/window-2/frame"
+    "front-end/skin/corner-window-2-rubber"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Wrap-round cab window; the model keeps it to the facets behind the 0.1 m nose tip (|z| >= 0.62 m)."
+   "tolerancePixels": 2.51,
+   "uncertainty": "Followed the photographs: one curved pane from beside the door round the corner to the side."
   },
   {
    "id": "F03",
@@ -661,10 +663,12 @@
     30
    ],
    "nodes": [
-    "front-end/end-door/outline"
+    "front-end/end-door/frame-joint",
+    "front-end/end-door/leaf-1",
+    "front-end/end-door/leaf-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the leaves end at 1.17 m, under a frame to 2.97 m."
   },
   {
    "id": "F04",
@@ -678,10 +682,10 @@
     18
    ],
    "nodes": [
-    "front-end/end-door/window/frame"
+    "front-end/skin/middle-window-rubber"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Followed the photographs: the small window over the leaves, 0.46 x 0.44 m."
   },
   {
    "id": "F05",
@@ -695,10 +699,10 @@
     27
    ],
    "nodes": [
-    "front-end/lamps/lamp-2"
+    "front-end/lamp-2/rim"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Followed the photographs: the lamps stand at 1.49 m, 0.86 m from the centre line."
   },
   {
    "id": "F06",
@@ -712,10 +716,10 @@
     27
    ],
    "nodes": [
-    "front-end/lamps/lamp-1"
+    "front-end/lamp-1/rim"
    ],
    "tolerancePixels": 1.51,
-   "uncertainty": "One-to-three-pixel lamp patch; a round lens of the stated size is kept."
+   "uncertainty": "Followed the photographs: the lamps stand at 1.49 m, 0.86 m from the centre line."
   },
   {
    "id": "F07",
@@ -729,7 +733,7 @@
     33
    ],
    "nodes": [
-    "front-end/buffers/buffer-2/sweep-1"
+    "front-end/buffers/buffer-2/head"
    ],
    "tolerancePixels": 2.51,
    "uncertainty": "Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider."
@@ -746,7 +750,7 @@
     33
    ],
    "nodes": [
-    "front-end/buffers/buffer-1/sweep-1"
+    "front-end/buffers/buffer-1/head"
    ],
    "tolerancePixels": 2.51,
    "uncertainty": "Standard 1.75 m buffer spacing kept; the coarse raster places the heads wider."
