@@ -164,6 +164,8 @@ export interface ShinkansenSeries {
   windowFrameMat?: string;
   /** The door leaf's window rounded at this corner radius (with `doorGlassW`; half its width makes a porthole: the ICE T's). */
   doorGlassR?: number;
+  /** The distance between the body's cross-sections along its straight sides, m (default 1.0): a flat-sided body needs few (the RegioPanter). */
+  bodyStep?: number;
   /** A tilting train's section: the skirt top's and the bottom's half widths over W (default 0.97 and 0.9: the side tucked in under the belly) and the roof arc's superellipse power (default 2). */
   tiltSection?: { wa: number; wl: number; roofPower?: number; foldLower?: boolean };
   bogieCentres: number;
@@ -459,6 +461,8 @@ export interface SeriesLayout {
   windows: ReadonlyArray<readonly [number, number]>;
   /** Each window row's own spans (by the series' `windows` index), in place of `windows` for that row. */
   rows?: ReadonlyArray<ReadonlyArray<readonly [number, number]> | undefined>;
+  /** The side each window row stands on: 1 the car's right (+z), -1 its left, 0 or none both (the RegioPanter's toilet side). */
+  rowSides?: ReadonlyArray<number>;
 }
 
 /** A car's layout turned end for end over its body of length L (the doors sliding the other way). */
@@ -468,6 +472,7 @@ function mirrorLayout(l: SeriesLayout, L: number): SeriesLayout {
     doors: l.doors.map((d): readonly [number, number, number] => [...flip(d[0], d[1]), -d[2]!]).reverse(),
     windows: l.windows.map((w) => flip(w[0], w[1])).reverse(),
     ...(l.rows ? { rows: l.rows.map((r) => r?.map((w) => flip(w[0], w[1])).reverse()) } : {}),
+    ...(l.rowSides ? { rowSides: l.rowSides } : {}),
   };
 }
 
@@ -608,7 +613,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       ...(end && !s.flatCab && !s.cabFace ? { front: s.nose, ...(s.single ? { rear: s.nose } : {}) } : {}),
       ...(end && s.flatCab && s.cabNose ? { front: s.cabNose, ...(s.single ? { rear: s.cabNose } : {}) } : {}),
       // a crown rising behind a cab face: a nose of the body's full plan whose crown table ends past the join
-      ...(end && s.cabFace && s.endCrown ? { front: { len: 1e-3, tip: 1, power: 2, C: s.endCrown, S: [[0, s.S]] } } : {}), cuts: s.wholeSkirt ? [] : jacobsCuts(s, end, L, tr, reach, joint), edges: [], step: 1.0, noseStep: end && s.cabFace && s.endCrown ? (s.endCrownStep ?? 0.25) : s.roofWells && !power ? s.roofWells.step : 0.25,
+      ...(end && s.cabFace && s.endCrown ? { front: { len: 1e-3, tip: 1, power: 2, C: s.endCrown, S: [[0, s.S]] } } : {}), cuts: s.wholeSkirt ? [] : jacobsCuts(s, end, L, tr, reach, joint), edges: [], step: s.bodyStep ?? 1.0, noseStep: end && s.cabFace && s.endCrown ? (s.endCrownStep ?? 0.25) : s.roofWells && !power ? s.roofWells.step : 0.25,
       // a double-deck car's well: the belly, skirt top and bottom by d along the whole car (stations at the body's step)
       ...(s.lowWell && !power ? { front: wellNose(s, s.lowWell, end, L), noseStep: 1.0 } : {}),
       // the roof wells: a nose of the body's full plan at each inner end whose crown and shoulder tables rise to the roof
@@ -620,7 +625,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     },
     bands: (end && l.endBands) || l.bands, roof: l.roof, skirt: l.skirt, under: "under",
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
-    windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
+    windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(own?.rowSides?.[r] ? { onSide: own.rowSides[r]! } : {}), ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
     ...(s.fluting ? { fluting: s.fluting } : {}),
     doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(l.leafShapes ? { leafShapes: l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
