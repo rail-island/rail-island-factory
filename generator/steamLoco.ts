@@ -51,8 +51,8 @@ export interface LocoSpec {
   deflectors?: { outlines: Pt[][]; z: number };
   /** Streamlined volumes (Steam.volume). */
   volumes?: Array<{ name: string; sec: Pt[]; plan: Pt[]; top?: Pt[]; bottom?: Pt[]; bands: Array<[number, number, string]> }>;
-  /** Side frames of bogies and trucks: source x range at height y. */
-  bogies?: Array<{ x0: number; x1: number; y: number }>;
+  /** Side frames of bogies and trucks: source x range at height y; `z` their inner and outer faces where they lie inside the wheels (the Dreyfuss Hudson's lead truck). */
+  bogies?: Array<{ x0: number; x1: number; y: number; z?: [number, number] }>;
   /** The truck frames' paint (the DRG 01's red); "black" by default. */
   bogieFrameMat?: string;
   /** More parts drawn with each truck frame (a tender's pressed side frames and springs), turning with it; none by default. */
@@ -192,8 +192,8 @@ export function buildLoco(spec: LocoSpec, units: LocoUnit[] = turningUnits(spec)
     if (!list.length) return;
     m.scope("bogie frames", () => {
       for (const b of list) for (const s of [-1, 1]) {
-        t.sideFrame(spec.bogieFrameMat ?? "black", s, b.x0, b.x1, b.y - 0.09, b.y + 0.09, 0.88, 0.97);
-        t.sideFrame("steel", s, (b.x0 + b.x1) / 2 - 0.35, (b.x0 + b.x1) / 2 + 0.35, b.y - 0.2, b.y - 0.09, 0.89, 0.96);
+        t.sideFrame(spec.bogieFrameMat ?? "black", s, b.x0, b.x1, b.y - 0.09, b.y + 0.09, b.z?.[0] ?? 0.88, b.z?.[1] ?? 0.97);
+        if (!b.z) t.sideFrame("steel", s, (b.x0 + b.x1) / 2 - 0.35, (b.x0 + b.x1) / 2 + 0.35, b.y - 0.2, b.y - 0.09, 0.89, 0.96);
       }
       if (spec.drawOnTruckFrame) for (const b of list) spec.drawOnTruckFrame(t, b);
     });

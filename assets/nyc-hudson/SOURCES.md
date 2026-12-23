@@ -1,7 +1,7 @@
 # NYC J-3a Hudson source references
 
 **Covers** - provenance of the NYC J-3a Hudson model (`proc-vehicle-nyc-hudson`): photographs, published dimensions, measurements and running numbers.
-**Code** - `generator/usSteam.ts`
+**Code** - `generator/nycHudson.ts` (registered in `generator/usSteam.ts`)
 **See also** - [the reference](../../docs/models/us-steam.md)
 
 ## Photographs
@@ -26,20 +26,20 @@ Downloaded from Wikimedia Commons (`pnpm refs:fetch`). All show the 1938 Dreyfus
 
 ## Measurements
 
-Photo scales from the 79 in (2.01 m) drivers, the published heights and the axles' published spacing
-(source x from the front coupler face, as in the code):
+The cameras of four photographs (Richie's, NYC Hudson2, the test run, the World's Fair) were solved together
+from the wheels' published places and the points they share, about 1 px off; heights are anchored on the
+published 15 ft 1 in. Source x from the front, y from the rail, z from the centre line, in metres:
 
-- **Axles** - lead 2.5 / 4.85 m, drivers 6.8 / 8.93 / 11.07 m (14 ft), trailing 13.07 / 14.79 m: the 40 ft 4 in
-  engine wheelbase; the near-side photo (about 44 px/m at the drivers, 1-D perspective fit over the three
-  driver centres) puts the lead truck's 2.35 m wheelbase and 1.95 m to the first driver.
-- **Lengths** - engine 16.3 m to the drawbar end, tender 13.24 m (axles 1.94 - 11.69 m): the published 25.49 m
-  wheelbase and 29.6 m over the couplers.
-- **Heights** - the casing's top 4.55 m (15 ft 1 in overall with the vent), the nose's axis 3.2 m, its radius
-  1.12 m (the smokebox's), the shelf 2.45 m (0.45 m over the drivers; 0.52 of the height in the side photo),
-  the skirt's foot over the trailing truck 1.42 m, the pilot's deck edge 2.06 m.
-- **Nose** - the headlight about 0.6 m across (0.29 of the nose's width in the World's Fair photo), on the
-  axis; the herald 0.9 x 0.5 m on the pilot's centre line at 1.66 m; three slots per cheek at 0.42, 0.83 and
-  1.32 m; the apron's rear edge from the pilot's foot ahead of the first lead wheel to the shelf over the
-  cylinders' front.
-- **Cab and tender** - two cab windows (0.8 and 1.05 m), the dark band 2.15 - 2.75 m with two aluminium
-  stripes from the cab's middle along the tender, NEW YORK CENTRAL over about half the tender's length.
+- **Axles** - lead 2.5 / 4.85, drivers 6.8 / 8.93 / 11.07 (14 ft), trailing 13.07 / 14.79: the 40 ft 4 in
+  engine wheelbase. Engine 16.3 to the drawbar, tender 13.24 (axles 1.94 - 11.69): the published 25.49 m
+  wheelbase and 29.6 m over the couplers. The photographs put the cab's rear at about 17.3; the model keeps its 16.2.
+- **Nose** - a half ball, axis y 3.05, radius 1.04, centre x 2.2; headlight lens at x 0.76, 0.5 across; the
+  fin's edge from (0.87, 3.4) over (1.2, 4.2) to (1.85, 4.53); grille x 2.3 - 2.98, y 4.15 - 4.4.
+- **Boiler** - radius 1.04 at the front to 1.12 at the firebox; the casing on it 1.14 wide at y 4.13; running board y 2.6,
+  x 2.7 - 8.58, out to z 1.47; skirt's edge y 2.13 to x 10.9, down to 1.24 at 12.35, up to 1.72 at the cab's rear.
+- **Shroud** - half width 0.98 at the rail, 1.0 above y 1.17; ears to 1.55 at y 0.92 - 1.17, x 1.81; its top edge from
+  y 2.12 (x 1.42) to 2.44 (x 2.2); slots at y 1.22, 0.78, 0.39 (z 0.69 - 0.81); herald 0.62 x 0.4 at y 1.59.
+- **Cylinders** - covers at y 1.02 (radius 0.35) and 1.67 (0.29), z 1.18, x 3.2; valve gear frame x 5.97 - 7.5, y to 2.26.
+- **Cab and tender** - windows y 2.72 - 3.3, cab side z 1.49, crown 4.42; tender sides z 1.55 from y 0.72 to 3.45, crown
+  4.28 (falling over the last 1.6), band y 2.06 - 2.7, stripes at 2.26 - 2.35 and 2.42 - 2.51 with the name between them.
+- **Not shown by any photograph** - the tender's rear (ladder, lamp and steps are assumed) and the coal space.

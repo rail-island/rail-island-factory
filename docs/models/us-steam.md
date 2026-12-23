@@ -1,7 +1,7 @@
 # North American steam locomotives
 
 **Covers** - the four North American steam designs (`proc-vehicle-up-big-boy`, `proc-vehicle-prr-k4s`, `proc-vehicle-nyc-hudson`, `proc-vehicle-american-440`): their specs on the steam kit, the US pilots and couplers, liveries, deviations and tests.
-**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/american-440/`
+**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/nycHudson.ts`, `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/american-440/`
 **See also** - [steam-locomotives.md](steam-locomotives.md), [loading-gauge.md](loading-gauge.md), [us-diesels.md](us-diesels.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 4,500 |
 | `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 12,400 / 3,900 |
-| `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 11,600 / 3,800 |
+| `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
 | `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
 
 Each is a `LocoSpec` drawn by `buildLoco` (steamLoco.ts) in source x from the front coupler
@@ -43,10 +43,9 @@ box), the bell, the railroad's name on the tender sides.
 - **K4s** - 1361 as preserved: Brunswick green, the smokebox, its door and the stack graphite, the
   red keystone with its gold rim and number on the door, 1361 on the headlight's number boards and on
   the gold-rimmed cab plates, "PENNSYLVANIA" in gold on the tender.
-- **J-3a Hudson** - Dreyfuss's grey casing and nose, the aluminium pilot, apron and drivers, black
-  truck wheels; the dark band between two aluminium stripes from the cab's middle along the tender,
-  "NEW YORK CENTRAL" in it; the dark blue NEW YORK CENTRAL SYSTEM herald on the pilot; number 5453
-  over the band on the cab sides.
+- **J-3a Hudson** - Dreyfuss's grey casing and nose, a lighter shroud, aluminium fin, covers and drivers, black
+  truck wheels; the tender's dark band with two aluminium stripes that "NEW YORK CENTRAL" interrupts;
+  the dark blue NEW YORK CENTRAL SYSTEM herald on the shroud; number 5453 over a dark line on the cab sides.
 - **4-4-0** - both replicas have a dark Russian iron (blue-grey) boiler jacket with brass bands, a
   black smokebox and stack, brass-cased cylinders and steam chests, a brass steam dome and red drivers.
   `jupiter`: blue cab, sand dome (with 60), headlamp box, bracket, cowcatcher and tender, with red
@@ -121,33 +120,16 @@ source x from the coupler face, 0.17 m ahead of the pilot.
 
 ## The Hudson's shape
 
-Measured on the 1938 Dreyfuss units (`assets/nyc-hudson/SOURCES.md`, "Measurements"): the axles to
-the published 14 ft driving and 40 ft 4 in engine wheelbases, the engine (16.3 m) and the tender
-(13.24 m) to the published 83 ft 7.5 in wheelbase and 97 ft 2 in over the couplers. Most of it is
-drawn in its own functions (usSteam.ts, `hudson*`) rather than by the kit, which has no boiler here.
+Drawn in its own module, `generator/nycHudson.ts` (the kit draws only the frames, wheels and rods), from
+measurements on four photographs whose cameras were solved together (`assets/nyc-hudson/SOURCES.md`,
+"Measurements"); the shape is described in [recognisable-trains.md](recognisable-trains.md), "nyc-hudson".
 
-- **Nose** - half an ellipsoid on the boiler's axis (3.2 m, radius 1.12 m) bulging 0.95 m ahead of
-  the casing; the headlight (0.6 m across) standing 0.3 m out of its tip on the axis; the crest, a
-  narrow aluminium fin standing proud from the casing's top down to the headlight, and a thin blade
-  under the headlight.
-- **Pilot** - a rounded plate front (a superellipse in plan at each height) leaning back 0.5 m from
-  its rolled foot to the deck's edge at 2.06 m, then a low cradle under the nose to 2.3 m;
-  the herald on its centre line, three slots up each cheek; no front coupler is drawn (it folds
-  away behind the closed face, as photographed). The
-  aluminium apron continues its sides back to the shelf, its rear edge slanting up from the foot past
-  the first lead wheel to the cylinders, with the ladder's steps and stringer behind it; the cowl
-  beside the nose is aluminium to 2.8 m, so the nose's lower half shows.
-- **Casing** - one section (a quarter-round shoulder to the flat top over the vent) from the nose to
-  the cab: its lower edge the shelf at 2.45 m over the drivers, with its aluminium edge, arching down
-  behind the last driver to the skirt over the trailing truck at 1.42 m; the louvred vent and the
-  stack's opening on top (the smoke leaves there), the handrail and the grab rail round the nose,
-  the access handles along the shoulder, pipes and the air pumps under the shelf.
-- **Cab** - the casing's sides with a taller crown, two windows each side, the band on its rear half.
+- **Lead truck** - its frames lie inside the wheels (`bogies[].z`), whose tyres are dark (`carryingTyreMat`).
 - **Drivers** - aluminium discs (the gear's `driverMaterial`) with six round holes (`discOpenings`
-  with `discOpeningSides`), the truck wheels black.
-- **Distant model** - its own LodSpec (`hudsonLocoLod`): the steam adapter would draw the skirt's
-  depth over the drivers along the whole casing. The casing, skirt, cab (band and windows), pilot and
-  nose as shells, each driver an aluminium disc; the tender is the adapter's with the band added.
+  with `discOpeningSides`).
+- **Length** - the photographs put the cab's rear about 1.1 m further back than this engine's fixed 16.3 m
+  allows (the tender would be shorter by as much), so everything behind the last driver is drawn at 0.78 of its length.
+- **Distant model** - its own parts (`hudsonLod`, 198 triangles; the tender 82).
 
 ## The 4-4-0's shape
 
