@@ -165,7 +165,7 @@ export interface ShinkansenSeries {
   /** The door leaf's window rounded at this corner radius (with `doorGlassW`; half its width makes a porthole: the ICE T's). */
   doorGlassR?: number;
   /** A tilting train's section: the skirt top's and the bottom's half widths over W (default 0.97 and 0.9: the side tucked in under the belly) and the roof arc's superellipse power (default 2). */
-  tiltSection?: { wa: number; wl: number; roofPower?: number };
+  tiltSection?: { wa: number; wl: number; roofPower?: number; foldLower?: boolean };
   bogieCentres: number;
   wheelR: number;
   wheelbase: number;
@@ -260,6 +260,10 @@ export interface ShinkansenSeries {
   pantographAt?: number;
   /** A locomotive end car's sides: its windows (d spans, on the first window row) and doors in place of the passenger layout. */
   endSides?: { windows: ReadonlyArray<readonly [number, number]>; doors: ReadonlyArray<readonly [number, number]> };
+  /** A locomotive end car's own crew door (with `endSides`): its sill and head, the leaf without a window (the Eurostar e300's). */
+  endCrewDoor?: readonly [number, number];
+  /** The pantograph stands on the bare roof at this height, without the plinth under it: in a dark well drawn by the fittings (the Eurostar e300's). */
+  pantographSeat?: number;
   /** Headlights on the nose's front face (z, y, radius, lens) in place of the side lamps: a blunt nose. */
   faceLamps?: ReadonlyArray<readonly [number, number, number, string]>;
   /** A grille on the nose's front face between the face lamps: its half width, bottom and top, and its slats. */
@@ -362,7 +366,7 @@ export interface ShinkansenSeries {
   fittings?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[]; rearEndCar?: boolean }) => void;
   /** The series' own bogie at xc, drawn in place of the kit's under every car (not on Jacobs joints): the Vande Bharat's. */
   drawBogie?: (m: MeshBuilder, xc: number) => void;
-  /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
+  /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs`, `jacobsInset` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
   drawJacobsBogie?: (m: MeshBuilder, xc: number) => void;
   /** The skirt runs uncut over the bogies (default open over each): a hem above their frames, the Vande Bharat's. */
   wholeSkirt?: boolean;
@@ -600,7 +604,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
   return {
     spec: {
       length: L, W: s.W, Y: s.Y, S: s.S, C: s.C, lean: s.lean, arc: s.arc ?? 8, B: s.B, wl: s.W * (s.tiltSection?.wl ?? 0.9), A: s.A, wa: s.W * (s.tiltSection?.wa ?? 0.97),
-      ...(s.tiltSection?.roofPower !== undefined ? { roofPower: s.tiltSection.roofPower } : {}),
+      ...(s.tiltSection?.roofPower !== undefined ? { roofPower: s.tiltSection.roofPower } : {}), ...(s.tiltSection?.foldLower ? { foldLower: true } : {}),
       ...(end && !s.flatCab && !s.cabFace ? { front: s.nose, ...(s.single ? { rear: s.nose } : {}) } : {}),
       ...(end && s.flatCab && s.cabNose ? { front: s.cabNose, ...(s.single ? { rear: s.cabNose } : {}) } : {}),
       // a crown rising behind a cab face: a nose of the body's full plan whose crown table ends past the join
@@ -618,7 +622,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
     windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
     ...(s.fluting ? { fluting: s.fluting } : {}),
-    doors: { spans: doors, y: [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(l.leafShapes ? { leafShapes: l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
+    doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(l.leafShapes ? { leafShapes: l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
     ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
     // a cab face draws its own panes and lamps: an empty cab keeps the gangway frame off its end
@@ -741,11 +745,11 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
         } else {
           // on a roof well's lowered roof where it stands in one
           const C = s.roofWells ? b.C(pantographAt(s, end, tr)) : s.C;
-          block(m, l.roof, x - 1.6, x + 1.6, C - 0.06, C + 0.05, -0.85, 0.85);
+          if (s.pantographSeat === undefined) block(m, l.roof, x - 1.6, x + 1.6, C - 0.06, C + 0.05, -0.85, 0.85);
           const kind = l.pantograph ?? s.pantograph;
           if (kind === "diamond") diamond(m, { xc: x, roofY: C + 0.05, baseY: C + 0.35, raised });
           else if (kind === "wing") wingPantograph(m, x, C + 0.05, raised, l.roofStripe?.mat ?? l.roof);
-          else singleArm(m, { xc: x, roofY: C + 0.05, baseY: C + 0.3, h: s.pantographKneeForward ? -1 : 1, raised });
+          else singleArm(m, { xc: x, roofY: s.pantographSeat ?? C + 0.05, baseY: C + 0.3, h: s.pantographKneeForward ? -1 : 1, raised });
           if (s.pantographFittings) m.scope("fittings", () => s.pantographFittings!(m, x, s.C));
         }
       });
@@ -1068,7 +1072,7 @@ export function buildSeries(series: ShinkansenSeries, params: readonly ParamSpec
       x0: slot.lo + GAP, x1: slot.hi - (k === 0 ? 0 : GAP),
       draw: () => {
         m.scope(`car ${k + 1}`, () => (slot.turned ? m.turned(cx, () => drawCar(m, def, X, o)) : drawCar(m, def, X, o)));
-        if (s.jacobsInset !== undefined && k + 1 < slots.length) m.scope(`jacobs bogie ${k + 1}`, () => m.bogie(() => bogieGeometry(m, slot.lo, def.truck), { sections: [k, k + 1] }));
+        if (s.jacobsInset !== undefined && k + 1 < slots.length) m.scope(`jacobs bogie ${k + 1}`, () => m.bogie(() => (s.drawJacobsBogie ? s.drawJacobsBogie(m, slot.lo) : bogieGeometry(m, slot.lo, def.truck)), { sections: [k, k + 1] }));
       },
     };
   });
