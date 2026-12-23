@@ -1,7 +1,7 @@
 # Mainline electric locomotives from vlakosimdb
 
 **Covers** - `veh-cd-180` (CD 180 / 181 / 182), `veh-dnt-184-5` (DNT 184.5), `veh-db-111` (DB 111), `proc-vehicle-db-e10` (DB E 10 / 110, built from photographs), `veh-dr-243` (DR 243 / DB 143 / 112), `veh-obb-1012` and `veh-obb-1040`: what each design covers, the data-driven box-cab builder they share, the native comparison, deviations, what was left out and the tests. The DB 180 is a livery of `veh-cd-263` ([loco-liveries.md](loco-liveries.md)).
-**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/dnt184.ts`, `generator/db111.ts`, `generator/dbE10.ts`, `generator/dr243.ts`, `generator/obb1012.ts`, `generator/obb1040.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/db-e10/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
+**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/dnt184.ts`, `generator/db111.ts`, `generator/dbE10.ts`, `generator/dr243.ts`, `generator/obb1012.ts`, `generator/obb1012Body.ts`, `generator/obb1012Under.ts`, `generator/obb1040.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `test/face-obb-1012.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/db-e10/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the kit this builds on), [loco-liveries.md](loco-liveries.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -29,7 +29,7 @@ build functions for the JS models). A `livery` value names its vlakosimdb model;
 | | `db143` | `db_143` | 143 617-9 | S-Bahn orange, white and yellow |
 | | `db143vr` | `db_143vr` | 143 837-3 | verkehrsrot, grey frame, the white band across the ends |
 | | `db112` | `db_112` | 112 139-1 | red, the white chevron under the windscreens; 8.4 m pivots |
-| `veh-obb-1012` | - | `obb 1012` | 1012.001 | white, the red machine room and cab sweeps |
+| `veh-obb-1012` | - | `obb 1012` | 1012 001-2 | white, the red machine room and cab sweeps |
 | `veh-obb-1040` | - | `obb_1040` | 1040 013-3 | blood-orange red with the yellow line |
 
 The DNT 184.5 is the Skoda 93E of Doly Nastup Tusimice (now SD - Kolejova
@@ -44,7 +44,7 @@ whose bogie pivots stand 8.4 m apart instead of 8.5 m.
 | `veh-db-111` | 16.75 m | 15.5 m | 7.9 m | 3.4 m | 1.25 m | single-arm | 11,700 to 12,100 |
 | `proc-vehicle-db-e10` | 16.49 m | 15.2 m | 7.9 m | 3.4 m | 1.25 m | diamond (SBS 54) | 12,200 to 12,800 |
 | `veh-dr-243` | 16.64 m | 15.4 m | 8.5 / 8.4 m | 3.3 m | 1.25 m | single-arm | 12,900 to 13,100 |
-| `veh-obb-1012` | 19.30 m | 18.3 m | 9.9 m | 2.8 m | 1.15 m | single-arm | 11,900 |
+| `veh-obb-1012` | 19.30 m | 18.4 m | 10.3 m | 2.8 m | 1.15 m | single-arm | 15,500 |
 | `veh-obb-1040` | 12.92 m | 11.8 m | 7.6 m | 2.4 m | 1.30 m | diamond | 10,200 |
 
 Every design has two collectors: the rear (-X) raised to the game's contact wire
@@ -108,8 +108,12 @@ the native mapping.
   ("Bugelfalte") front is not drawn.
 - **DR 243 / DB 143 / 112**: the LEW body with rounded corners, the ribbed
   machine room, three grilles along each roof edge, cab doors and windows.
-- **OBB 1012**: the long rake to a narrow roof fairing, one wide windscreen, the
-  upper sides leaning in, the red machine room and the sweeps down the cabs.
+- **OBB 1012**: built from photographs, not by `buildBoxLoco` (`obb1012Body.ts`,
+  `obb1012Under.ts`): a blunt nose with rounded corners, a low windscreen under a
+  deep dark brow, the emblem and number on the nose, small lamp clusters in the red
+  band, slatted sides with the white emblem, one door a side, a deep skirt and coil
+  sprung bogies. The native drawing's wedge nose is wrong; its landmarks carry wide
+  tolerances with the photograph that contradicts each.
 - **OBB 1040**: the blunt V ends, six louvre panels and two windows a side,
   cab doors, the deep grey frame.
 
@@ -122,7 +126,7 @@ on the native BMPs (`assets/<folder>/native/landmarks.json`; the front at the
 +X end and the +Z side). `pnpm exec tsx generator/mainlineReport.ts` writes each
 folder's `COMPARISON.md`; the first run recorded `native/baseline.json`. Mean
 absolute errors at this revision: CD 181 0.34, DNT 184.5 0.32, DB 111 0.49,
-DR 243 0.63, OBB 1012 0.49, OBB 1040 0.58 percentage points; every box is
+DR 243 0.63, OBB 1012 4.95 (drawn from photographs, see above), OBB 1040 0.58 percentage points; every box is
 within its stated tolerance. A band seen on the end includes the side bands of
 the corners where the corners carry the side's paint.
 
@@ -133,9 +137,7 @@ the corners where the corners carry the side's paint.
   only, as the native draws it.
 - The DNT prototypes `#1` and `#2` draw the grilles on the other side and a
   slightly longer rake; the design keeps one body and changes the paint.
-- The OBB 1012's asymmetric sweeps are drawn alike at both ends (the native's
-  front one), cut where the side meets the rounded nose.
-- Emblems are plain panels (the 1012's a slanted one); lettering other than the running number, cab
+- Emblems are plain panels (not the 1012's); lettering other than the running number, cab
   interiors, cables and hoses are not modelled.
 
 ## Left out

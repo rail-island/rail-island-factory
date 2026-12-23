@@ -1,14 +1,14 @@
 {
   "source": "janproch/vlakosimdb db/train/loco/electric/obb 1012/model (x_both 30 x 60 on 3 x 6 m; z_both 193 x 58 on 18 x 6 m, x scaled by 1.064)",
   "annotations": [
-    {"id": "F01", "view": "x_front", "box": [1, 23, 29, 35], "nodes": ["front-cab/windscreen/frame"], "tolerancePixels": 1.5, "uncertainty": "The wide windscreen."},
-    {"id": "F02", "view": "x_front", "box": [0, 39, 30, 46], "nodes": ["body/shell/front/band-1"], "tolerancePixels": 1.5, "uncertainty": "The red band across the nose."},
-    {"id": "F03", "view": "x_front", "box": [17, 41, 29, 44], "nodes": ["front-cab/lamp-cluster-left"], "tolerancePixels": 1.5, "uncertainty": "Right lamp cluster seen from ahead."},
-    {"id": "F04", "view": "x_front", "box": [1, 41, 13, 44], "nodes": ["front-cab/lamp-cluster-right"], "tolerancePixels": 1.5, "uncertainty": "Left lamp cluster seen from ahead."},
-    {"id": "S01", "view": "z_right", "box": [51, 24, 142, 39], "nodes": ["sides/right-side/machine-room"], "tolerancePixels": 1.01, "uncertainty": "The red machine room."},
-    {"id": "S02", "view": "z_right", "box": [55, 40, 138, 41], "nodes": ["sides/right-side/line"], "tolerancePixels": 1.01, "uncertainty": "The light grey line under it."},
-    {"id": "S03", "view": "z_right", "box": [23, 25, 28, 32], "nodes": ["sides/right-side/cab-window-front"], "tolerancePixels": 1.01, "uncertainty": "Cab side window."},
-    {"id": "S04", "view": "z_right", "box": [55, 17, 138, 21], "nodes": ["sides/right-side/roof-grille"], "tolerancePixels": 1.5, "uncertainty": "Grilles on the leaning upper side."},
-    {"id": "S05", "view": "z_right", "box": [5, 44, 188, 49], "nodes": ["body/frame"], "tolerancePixels": 2.0, "uncertainty": "The grey skirt."}
+    {"id": "F01", "view": "x_front", "box": [1, 23, 29, 35], "nodes": ["body/front-cab/skin/windscreen-frame"], "tolerancePixels": 6.2, "uncertainty": "The windscreen. The photographs show a lower and narrower pane under a deep brow (photo-1012-001-front.jpg)."},
+    {"id": "F02", "view": "x_front", "box": [0, 39, 30, 46], "nodes": ["body/front-cab/skin/red-sweep"], "tolerancePixels": 6.8, "uncertainty": "The red band across the nose. The model's box also counts the sweep's rise along the cab side."},
+    {"id": "F03", "view": "x_front", "box": [17, 41, 29, 44], "nodes": ["body/front-cab/fittings/lamps/right"], "tolerancePixels": 6.3, "uncertainty": "Right lamp cluster seen from ahead. The photographs show a cluster half as wide (photo-1012-001-front.jpg)."},
+    {"id": "F04", "view": "x_front", "box": [1, 41, 13, 44], "nodes": ["body/front-cab/fittings/lamps/left"], "tolerancePixels": 6.3, "uncertainty": "Left lamp cluster seen from ahead. As F03."},
+    {"id": "S01", "view": "z_right", "box": [51, 24, 142, 39], "nodes": ["body/sides/right-side/machine-room/red-slats"], "tolerancePixels": 5.6, "uncertainty": "The red machine room. The photographs put its slats at |x| 4.24 m (photo-hectorrail-141-003-side.jpg)."},
+    {"id": "S02", "view": "z_right", "box": [55, 40, 138, 41], "nodes": ["body/sides/right-side/machine-room/white-slats"], "tolerancePixels": 4.2, "uncertainty": "The light line under it: five white slats in the photographs (photo-1012-002-front34.jpg)."},
+    {"id": "S03", "view": "z_right", "box": [23, 25, 28, 32], "nodes": ["body/sides/right-side/cab-front/window"], "tolerancePixels": 2.6, "uncertainty": "Cab side window: nearer the nose in the photographs (photo-1012-001-cab-side.jpg)."},
+    {"id": "S04", "view": "z_right", "box": [55, 17, 138, 21], "nodes": ["body/sides/right-side/roof-grilles"], "tolerancePixels": 2.6, "uncertainty": "Grilles on the leaning upper side: 0.2 m lower in the photographs."},
+    {"id": "S05", "view": "z_right", "box": [5, 44, 188, 49], "nodes": ["body/frame"], "tolerancePixels": 5.0, "uncertainty": "The grey skirt: hangs to 0.42 m between the bogies and under the cabs in the photographs."}
   ]
 }

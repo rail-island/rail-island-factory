@@ -1,7 +1,7 @@
 # OBB 1012 source references
 
-**Covers** - provenance of the native vlakosimdb files, dimensions and their sources, the coordinate conversion and reconstruction choices.
-**Code** - `generator/obb1012.ts`, `generator/boxLocoKit.ts`, `generator/mainlineComparison.ts`, `native/landmarks.json`.
+**Covers** - the photographs and what was measured on them, provenance of the native vlakosimdb files, dimensions and their sources, the coordinate conversion and reconstruction choices.
+**Code** - `generator/obb1012.ts`, `generator/obb1012Body.ts`, `generator/obb1012Under.ts`, `generator/mainlineComparison.ts`, `native/landmarks.json`.
 **See also** - [photographs](PHOTOS.md), [comparison](COMPARISON.md), [the model's reference](../../docs/models/mainline-electrics.md).
 
 ## Original evidence
@@ -18,8 +18,8 @@ enhanced texture was used or shipped.
 
 From de.wikipedia (OBB 1012): 19.30 m over the buffers, 2.8 m bogie wheelbase;
 three prototypes of 1996 (SGP, Siemens, ELIN, ABB), sold to Hector Rail in 2007.
-Pivots (9.9 m) and wheels (1.15 m) assumed from the contemporary OBB 1016 data
-sheet; not published for the 1012.
+Wheels (1.15 m) assumed from the contemporary OBB 1016 data sheet; the pivots
+(10.3 m apart) are measured, see below.
 
 ## Coordinates and profiles
 
@@ -28,12 +28,46 @@ m, 17.2 m against the real one's 18.3 m, so x is scaled by 1.064: column px ->
 x = (96.5 - px) * 0.09923, row r -> y = 6.0 - r * 0.10345. The end BMP is 30 x
 60 on 3 x 6 m.
 
-- **Elevation** (alongz): the skirt, the nose upright 1.5 to 1.9 m, the rake 1.0
-  m back by 3.7 m, the roof's fairing from 3.9 to 4.2 m.
-- **Section** (alongx): 3.0 m wide to 2.9 m, the upper sides leaning in to 2.2 m
-  at 3.8 m, the fairing 1.5 m wide.
-- **Plan** (alongy): rounded ends, 0.5 m back at the side.
+These are the native drawing's coordinates only (`native/landmarks.json`). Its long
+sloping wedge of a nose, wide lamp boxes and tall windscreen disagree with every
+photograph, so the model follows the photographs and the landmark tolerances state
+by how much each native box is off.
+
+## Photographs
+
+All from Wikimedia Commons, the licence read on each file's page. All show the
+three locomotives of the class: 1012 001 and 002 in OBB service, and Hector Rail
+141 003, the former 1012 003 (same body, other paint).
+
+| File | Title | Page | Author | Licence | Use |
+|---|---|---|---|---|---|
+| `photo-1012-001-front34.jpg` | Eisenbahnfoto sl 00111.jpg | https://commons.wikimedia.org/wiki/File:Eisenbahnfoto_sl_00111.jpg | Stefan.lefnaer | CC BY-SA 3.0 | three-quarter view: livery, number 1012 001-2 |
+| `photo-1012-001-front.jpg` | Eisenbahnfoto sl 00227.jpg | https://commons.wikimedia.org/wiki/File:Eisenbahnfoto_sl_00227.jpg | Stefan.lefnaer | CC BY-SA 3.0 | the front: brow, screen, emblem, number, lamps, plough |
+| `photo-1012-001-cab-side.jpg` | Eisenbahnfoto sl 00112.jpg | https://commons.wikimedia.org/wiki/File:Eisenbahnfoto_sl_00112.jpg | Stefan.lefnaer | CC BY-SA 3.0 | the nose's profile, red sweep, window, skirt, bogie, pantograph |
+| `photo-1012-rear-cab-side.jpg` | Eisenbahnfoto sl 00113.jpg | https://commons.wikimedia.org/wiki/File:Eisenbahnfoto_sl_00113.jpg | Stefan.lefnaer | CC BY-SA 3.0 | the other end's side with the door |
+| `photo-1012-002-front34.jpg` | Eisenbahnfoto sl 00228.jpg | https://commons.wikimedia.org/wiki/File:Eisenbahnfoto_sl_00228.jpg | Stefan.lefnaer | CC BY-SA 3.0 | slats, side emblem, roof grilles, folded pantograph, coupling |
+| `photo-1012-line.jpg` | Eisenbahnfoto sl 00711.jpg | https://commons.wikimedia.org/wiki/File:Eisenbahnfoto_sl_00711.jpg | Stefan.lefnaer | CC BY-SA 3.0 | the whole locomotive on the line |
+| `photo-hectorrail-141-003-front34.jpg` | Hectorrail 141 003-4 2010-05-19 Hallsberg.jpg | https://commons.wikimedia.org/wiki/File:Hectorrail_141_003-4_2010-05-19_Hallsberg.jpg | Peter Rabijns | CC BY 2.0 | the front in even light: corners, plough, buffers |
+| `photo-hectorrail-141-003-side.jpg` | S - HR - 3.1. 141 003-4 - 2010-05-19 - Hallsberg (2) (15616190410).jpg | https://commons.wikimedia.org/wiki/File:S_-_HR_-_3.1._141_003-4_-_2010-05-19_-_Hallsberg_(2)_(15616190410).jpg | BB.12069 | CC BY 2.0 | the whole side: every station along it |
+
+## Measurements
+
+One set of stations and five cameras were fitted together to 80 points of the five
+sharpest photographs, held by the published 19.30 m over the buffers; the residuals
+are 1 to 3 px on 1280 px wide pictures. Metres from the middle and over the rail.
+
+- **Nose**: tip 9.22 at 1.95 up; 0.19 back at the screen's foot (2.56), 0.77 at
+  the shoulder (3.425), 1.68 at the ridge (4.02): blunt below, about 32 degrees back above.
+- **Front**: screen 2.09 wide, 2.64 to 3.365; lamp clusters 0.455 to 1.01 from the
+  middle, 1.72 to 1.858 up; red band 1.42 to 1.94.
+- **Side**: white over grey at 1.285; slats to |x| 4.24; door 5.62 to 6.21 at the
+  end on the viewer's left only; cab window 7.0 to 7.54, 2.6 to 3.25.
+- **Running gear**: pivots at 5.15, jacking points at 5.15 and 7.68, skirt openings
+  2.86 to 7.32, the skirt's bottom 0.42.
+
+Guessed: the bogies' inner faces, the roof between the pantographs (seen only from
+the side) and the number on the second end (taken as the first's).
 
 ## Running number
 
-1012.001, the first of the three, in OBB style (no check digit is shown).
+1012 001-2, as painted on the nose and sides in the 1997 photographs.

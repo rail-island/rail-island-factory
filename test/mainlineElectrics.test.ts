@@ -38,7 +38,8 @@ const SPECS: Record<string, { lob: number; axles: (p: ParamValues) => number[]; 
   "proc-vehicle-db-111": { lob: 16.75, axles: () => axlesAt(3.95, 1.7), r: 0.625, diamond: false },
   "proc-vehicle-db-e10": { lob: 16.49, axles: () => axlesAt(3.95, 1.7), r: 0.625, diamond: true },
   "proc-vehicle-dr-243": { lob: 16.64, axles: (p) => axlesAt(p.livery === "db112" ? 4.2 : 4.25, 1.65), r: 0.625, diamond: false },
-  "proc-vehicle-obb-1012": { lob: 19.3, axles: () => axlesAt(4.95, 1.4), r: 0.575, diamond: false },
+  // pivots measured on photographs (assets/obb-1012/SOURCES.md); no published figure
+  "proc-vehicle-obb-1012": { lob: 19.3, axles: () => axlesAt(5.15, 1.4), r: 0.575, diamond: false },
   "proc-vehicle-obb-1040": { lob: 12.92, axles: () => axlesAt(3.8, 1.2), r: 0.65, diamond: true },
 };
 
@@ -119,7 +120,7 @@ describe("mainline electric locomotives from vlakosimdb", () => {
     expect(new Set(all).size).toBe(all.length);
     expect(CD181_LIVERIES.cd181.number).toBe("181 105-8");
     expect(DR243_LIVERIES.dr243.number).toBe("243 864-6");
-    expect(OBB1012_NUMBER).toBe("1012.001");
+    expect(OBB1012_NUMBER).toBe("1012 001-2");
     expect(OBB1040_NUMBER).toBe("1040 013-3");
   });
 
