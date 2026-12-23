@@ -61,7 +61,7 @@ describe('road vehicle LODs', () => {
     expect([...mats('proc-vehicle-karosa-long', { variant: 'b941e' })]).toContain('roofGrey');
     expect([...mats('proc-vehicle-mb-citaro')]).toEqual(expect.arrayContaining(['body', 'skirt', 'band']));
     expect([...mats('proc-vehicle-bus-1')]).toContain('mint');
-    expect([...mats('proc-vehicle-cistern-semi-truck')]).toEqual(expect.arrayContaining(['copper', 'steel']));
+    expect([...mats('proc-vehicle-cistern-semi-truck')]).toEqual(expect.arrayContaining(['cab', 'body']));
     expect([...mats('proc-vehicle-reefer-semi-truck')]).toEqual(expect.arrayContaining(['white', 'blue', 'alloy']));
   });
 });

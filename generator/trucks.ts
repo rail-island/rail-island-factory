@@ -1,6 +1,6 @@
-// The procedural European trucks: a MAN cistern semi-truck in copper with a
-// polished steel tank trailer and a white cab-over tractor with a reefer box
-// semi-trailer; the concrete mixer is in manTgsMixer.ts. See docs/models/trucks.md.
+// The procedural European trucks: a white cab-over tractor with a reefer box
+// semi-trailer; the concrete mixer is in manTgsMixer.ts, the MAN cistern
+// semi-truck in manTgsTanker.ts. See docs/models/trucks.md.
 //
 // Each design reproduces the hand-authored GLB of the same name in the webapp's
 // model database (rail-island-webapp db/trucks/glb/), procedurally: the same
@@ -15,7 +15,7 @@
 // steered wheel is a part of its own inside the tractor's node,
 // named in the rig the game turns them by (rig.ts, docs/models/vehicle-rig.md).
 //
-// The cabs are cab-overs drawn as a stack of lofts over a rounded plan ring
+// The reefer's cab is a cab-over drawn as a stack of lofts over a rounded plan ring
 // (`cabShell`): the front rakes back level by level and the roof edge rounds
 // in, and the glass and the grille are slabs laid a centimetre proud of the
 // shell's flat front and sides. The ids are stored in the game's saved maps,
@@ -27,20 +27,18 @@ import type { CatalogFields, ProceduralDesign } from "./design.ts";
 import { arc, block, plate, side, steeredWheels } from "./vehicleParts.ts";
 import { mixerTruck, mixerTruckLod } from "./manTgsMixer.ts";
 export { mixerTruck, mixerTruckLod } from "./manTgsMixer.ts";
-import { blockPart, levelCab, lodTube, sectionBody, truckLod } from "./lodRoad.ts";
+import { cisternSemiTruck, cisternSemiTruckLod } from "./manTgsTanker.ts";
+export { cisternSemiTruck, cisternSemiTruckLod } from "./manTgsTanker.ts";
+import { blockPart, levelCab, sectionBody, truckLod } from "./lodRoad.ts";
 import type { LodSections } from "./lodKit.ts";
 
 // Metals are only mildly metallic: the game and the site light models without
 // an environment map, so a fully metallic surface would render nearly black.
 const PALETTE: Record<string, MaterialSpec> = {
-  copper: { color: "#b6774f", metallic: 0.25, roughness: 0.4 },
   white: { color: "#f0efea", roughness: 0.45 },
-  steel: { color: "#d2d6dc", metallic: 0.45, roughness: 0.22 },
-  steelBand: { color: "#a9b0b8", metallic: 0.45, roughness: 0.3 },
   alloy: { color: "#cfd2d7", metallic: 0.35, roughness: 0.35 },
   chassis: { color: "#2e2f32" },
   trim: { color: "#27282b", roughness: 0.7 },
-  greyPlastic: { color: "#3f4246", roughness: 0.75 },
   rubber: { color: "#1e1e1f", roughness: 0.95 },
   glass: { color: "#1f262f", metallic: 0.2, roughness: 0.15, glass: true },
   visorTint: { color: "#4b4e71", metallic: 0.2, roughness: 0.2, glass: true },
@@ -49,7 +47,6 @@ const PALETTE: Record<string, MaterialSpec> = {
   lampRed: { color: "#b22521", roughness: 0.3, lamp: { role: "tail" } },
   // beacons, roof clearance lamps and side markers: amber, but never blinking
   marker: { color: "#ffa01f", roughness: 0.3 },
-  plateOrange: { color: "#df791f", roughness: 0.5 },
   plateWhite: { color: "#e9ebee", roughness: 0.4 },
   blue: { color: "#3269a6", roughness: 0.45 },
 };
@@ -187,249 +184,6 @@ function mirror(m: MeshBuilder, s: number, x: number, armY: number, z0: number, 
   block(m, "glass", x - 0.075, x - 0.055, head.y0 + 0.04, head.y1 - 0.04, ...side(s, head.z0 + 0.02, head.z1 - 0.02));
 }
 
-// --- the cistern semi-truck -------------------------------------------------------
-//
-// A MAN TGX day-cab tractor in copper (the photo's colour), its black
-// trapezoid grille under a chrome bar, LED headlights in the bumper corners,
-// a copper side skirt between the axles -- pulling a polished stainless tank
-// semi-trailer on three axles: a cylinder with dished heads, six stiffening
-// bands, four manholes under a railed walkway, a bottom discharge manifold and
-// side guards. 15.7 m over all.
-
-const C_FRONT_AXLE = 6.2;
-const C_DRIVE_AXLE = 2.6;
-const C_WHEEL_R = 0.5;
-const C_CAB_X0 = 5.25;
-const C_CAB: Level[] = [
-  { y: 1.15, xf: 7.7, hw: 1.2, rf: 0.24 },
-  { y: 2.36, xf: 7.79, hw: 1.22, rf: 0.24 },
-  { y: 2.44, xf: 7.78, hw: 1.22, rf: 0.16 },
-  { y: 3.4, xf: 7.62, hw: 1.22, rf: 0.16 },
-  { y: 3.57, xf: 7.52, hw: 1.19, rf: 0.18 },
-  { y: 3.67, xf: 7.36, hw: 1.1, rf: 0.16 },
-];
-/** The rotation point: the king pin, on the fifth wheel's top, on the centre line. */
-const C_PIVOT: Vec3 = [3.1, 1.15, 0];
-/**
- * How far from the king pin, in plan, the tractor reaches below the fifth wheel's
- * top (its rear light bar's corners, 1.85 m) plus a margin: the trailer keeps
- * whatever hangs that low outside this circle, so it swings clear.
- */
-const C_SWING = 1.95;
-
-function cisternTractor(m: MeshBuilder): void {
-  m.scope("chassis", () => {
-    m.scope("frame rails", () => {
-      for (const s of [-1, 1]) block(m, "chassis", 1.65, 7.4, 0.72, 1.02, ...side(s, 0.38, 0.46));
-    });
-    m.scope("crossmembers", () => {
-      for (const x of [1.8, 3.7, 5.1]) block(m, "chassis", x - 0.05, x + 0.05, 0.78, 0.98, -0.38, 0.38);
-    });
-    // between the front wheels, clear of the tyres swung to full lock (inner face 0.89)
-    m.scope("engine", () => block(m, "chassis", 5.4, 7.45, 0.62, 1.14, -0.55, 0.55));
-    m.scope("fifth wheel", () => {
-      const [x, y] = C_PIVOT;
-      block(m, "chassis", x - 0.5, x + 0.5, 1.02, 1.07, -0.42, 0.42);
-      m.prism("trim", ngon(14, 0.48, 0, x, 0), 1.07, y);
-      block(m, "rubber", x - 0.48, x, y - 0.01, y + 0.004, -0.06, 0.06); // the slot the king pin rides in
-    });
-    m.scope("rear light bar", () => {
-      block(m, "chassis", 1.58, 1.66, 0.74, 0.92, -1.05, 1.05);
-      for (const s of [-1, 1]) block(m, "lampRed", 1.555, 1.585, 0.78, 0.9, ...side(s, 0.75, 1.0));
-    });
-    m.scope("air tanks", () => {
-      for (const s of [-1, 1]) {
-        const t = ngon(10, 0.14, 0, s * 0.7, 0.8);
-        m.sweep("chassis", "x", t, 3.75, t, 4.9);
-      }
-    });
-  });
-
-  // the front wheels steer: parts of their own (cisternSemiTruck), only the beam is here
-  m.scope("front axle", () => axle(m, C_FRONT_AXLE, C_WHEEL_R, 0.95, false));
-  m.scope("drive axle", () => {
-    axle(m, C_DRIVE_AXLE, C_WHEEL_R, 0.95, true);
-    for (const s of [-1, 1]) {
-      m.scope(s > 0 ? "left duals" : "right duals", () => {
-        wheel(m, C_DRIVE_AXLE, C_WHEEL_R, ...side(s, 0.61, 0.92), null);
-        wheel(m, C_DRIVE_AXLE, C_WHEEL_R, ...side(s, 0.94, 1.25), s);
-      });
-    }
-  });
-
-  m.scope("cab", () => {
-    cabShell(m, C_CAB_X0, C_CAB, ["copper"]);
-    m.scope("windscreen", () => frontSlab(m, "glass", C_CAB, span(1.03, 2.52, 3.33), 0.01));
-    m.scope("sun visor", () => {
-      const v: Ring = [[7.34, 3.5], [7.66, 3.47], [7.66, 3.52], [7.34, 3.56]];
-      m.sweep("trim", "z", v, -1.12, v, 1.12);
-    });
-    m.scope("side windows", () => {
-      for (const s of [-1, 1]) {
-        const xb = frontAt(C_CAB, 2.52) - 0.24;
-        const xt = frontAt(C_CAB, 3.26) - 0.24;
-        sideSlab(m, "glass", s, 1.22, [[6.66, 2.52], [xb, 2.52], [xt, 3.26], [6.66, 3.26]]);
-        sideSlab(m, "glass", s, 1.22, [[5.86, 2.66], [6.5, 2.66], [6.5, 3.2], [5.86, 3.2]]);
-        sideSlab(m, "trim", s, 1.22, [[6.56, 1.95], [6.7, 1.95], [6.7, 2.0], [6.56, 2.0]], 0.012); // door handle
-      }
-    });
-    m.scope("roof markers", () => {
-      for (const z of [-0.9, -0.3, 0.3, 0.9]) block(m, "plateOrange", 7.36, 7.44, 3.62, 3.7, z - 0.05, z + 0.05);
-    });
-    m.scope("mirrors", () => {
-      for (const s of [-1, 1]) mirror(m, s, 7.46, 3.2, 1.2, { y0: 2.55, y1: 3.28, z0: 1.43, z1: 1.55 });
-    });
-  });
-
-  m.scope("front", () => {
-    m.scope("grille", () => {
-      frontSlab(m, "trim", C_CAB, [[-0.56, 1.36], [0.56, 1.36], [0.72, 2.2], [-0.72, 2.2]], 0.01, 0.04);
-      frontSlab(m, "steel", C_CAB, span(0.74, 2.2, 2.29), 0.03, 0.06); // the chrome bar
-      frontSlab(m, "steel", C_CAB, [[-0.09, 1.93], [0.09, 1.93], [0.06, 2.12], [-0.06, 2.12]], 0.022); // the lion
-      for (const y of [1.55, 1.75, 1.95]) frontSlab(m, "greyPlastic", C_CAB, span(0.55 + (y - 1.36) * 0.2, y, y + 0.03), 0.016);
-    });
-    m.scope("bumper", () => {
-      const lvl = (y: number): Level => ({ y, xf: 7.79, hw: 1.22, rf: 0.28 });
-      m.loft("copper", planRing(7.42, lvl(0.44)), 0.44, planRing(7.42, lvl(1.17)), 1.17);
-      m.cap("copper", planRing(7.42, lvl(0.44)), 0.44, false);
-      block(m, "trim", 7.6, 7.81, 0.36, 0.5, -1.16, 1.16); // the lip
-      block(m, "trim", 7.78, 7.805, 0.62, 0.86, -0.62, 0.62); // the lower intake
-      block(m, "plateWhite", 7.79, 7.815, 0.66, 0.78, -0.26, 0.26); // number plate
-      for (const s of [-1, 1]) {
-        block(m, "trim", 7.77, 7.8, 0.9, 1.12, ...side(s, 0.62, 0.94));
-        block(m, "lampClear", 7.785, 7.81, 0.93, 1.09, ...side(s, 0.65, 0.92));
-        block(m, "lampClear", 7.785, 7.81, 0.56, 0.64, ...side(s, 0.72, 0.9));
-      }
-    });
-    for (const s of [-1, 1]) {
-      m.scope(s > 0 ? "left fender" : "right fender", () => {
-        archFender(m, "copper", C_FRONT_AXLE, C_WHEEL_R, 0.6, 0.66, 12, 168, ...side(s, 0.98, 1.215));
-        block(m, "copper", 6.82, 7.5, 0.58, 1.16, ...side(s, 0.98, 1.215)); // the front corner below the cab
-        block(m, "trim", 5.3, 5.6, 0.45, 1.13, ...side(s, 0.95, 1.2)); // the step well
-        for (const y of [0.55, 0.86]) block(m, "alloy", 5.32, 5.58, y, y + 0.04, ...side(s, 0.98, 1.22));
-      });
-    }
-  });
-
-  m.scope("side skirts", () => {
-    for (const s of [-1, 1]) block(m, "copper", 3.65, 5.3, 0.5, 1.12, ...side(s, 1.12, 1.2));
-  });
-  m.scope("mudguards", () => {
-    for (const s of [-1, 1]) archFender(m, "trim", C_DRIVE_AXLE, C_WHEEL_R, 0.58, 0.62, 0, 180, ...side(s, 0.55, 1.29));
-  });
-}
-
-const TANK_R = 1.15;
-const TANK_Y = 2.5;
-const TANK_X0 = -7.45;
-const TANK_X1 = 4.6;
-const C_TRAILER_AXLES = [-4.35, -5.65, -6.95];
-
-function cisternTrailer(m: MeshBuilder): void {
-  const ring = (r: number): Ring => ngon(32, r, 0, 0, TANK_Y);
-  m.scope("tank", () => {
-    m.sweep("steel", "x", ring(TANK_R), TANK_X0, ring(TANK_R), TANK_X1, false);
-    m.scope("front head", () => {
-      m.sweep("steel", "x", ring(TANK_R), TANK_X1, ring(TANK_R * 0.86), TANK_X1 + 0.22, false);
-      m.sweep("steel", "x", ring(TANK_R * 0.86), TANK_X1 + 0.22, ring(TANK_R * 0.35), TANK_X1 + 0.37);
-    });
-    m.scope("rear head", () => {
-      m.sweep("steel", "x", ring(TANK_R), TANK_X0, ring(TANK_R * 0.86), TANK_X0 - 0.22, false);
-      m.sweep("steel", "x", ring(TANK_R * 0.86), TANK_X0 - 0.22, ring(TANK_R * 0.35), TANK_X0 - 0.37);
-    });
-    m.scope("bands", () => {
-      for (const x of [4.3, 2.0, -0.3, -2.6, -4.9, -7.2]) m.sweep("steelBand", "x", ring(TANK_R + 0.04), x - 0.045, ring(TANK_R + 0.04), x + 0.045);
-    });
-  });
-  m.scope("top", () => {
-    m.scope("walkway", () => block(m, "chassis", -6.7, 4.0, 3.6, 3.68, -0.45, 0.45));
-    m.scope("manholes", () => {
-      for (const x of [2.9, 0.05, -2.85, -5.75]) {
-        m.prism("steel", ngon(12, 0.27, 0, x, 0), 3.55, 3.82);
-        m.prism("steelBand", ngon(12, 0.3, 0, x, 0), 3.82, 3.86);
-      }
-    });
-    m.scope("handrails", () => {
-      for (const s of [-1, 1]) {
-        for (let i = 0; i < 8; i++) {
-          const x = -6.6 + i * 1.5;
-          block(m, "steel", x - 0.02, x + 0.02, 3.66, 4.0, ...side(s, 0.48, 0.52));
-        }
-        block(m, "steel", -6.62, 3.92, 4.0, 4.04, ...side(s, 0.475, 0.525));
-      }
-    });
-  });
-  m.scope("underframe", () => {
-    m.scope("saddle", () => block(m, "chassis", 1.9, 4.3, 1.16, 1.52, -0.55, 0.55));
-    m.scope("king pin", () => m.prism("chassis", ngon(8, 0.05, 0, C_PIVOT[0], 0), 1.08, 1.16));
-    m.scope("subframe", () => {
-      for (const s of [-1, 1]) block(m, "chassis", -7.8, -3.1, 1.05, 1.5, ...side(s, 0.45, 0.56));
-    });
-    m.scope("discharge manifold", () => {
-      // it hangs below the fifth wheel's top, so it stops behind the tractor's swing (C_SWING)
-      const pipe = ngon(8, 0.06, Math.PI / 8, 0, 1.13);
-      m.sweep("steel", "x", pipe, -5.9, pipe, C_PIVOT[0] - C_SWING);
-      for (const x of [C_PIVOT[0] - C_SWING - 0.06, 0.05, -2.85, -5.75]) m.prism("steel", ngon(8, 0.06, 0, x, 0), 1.13, 1.45);
-    });
-    m.scope("landing gear", () => {
-      // outside the circle the tractor's rear corners swing through (C_SWING)
-      const x = C_PIVOT[0] - C_SWING - 0.06;
-      for (const s of [-1, 1]) {
-        block(m, "chassis", x - 0.16, x, 0.2, 1.56, ...side(s, 0.5, 0.62));
-        block(m, "chassis", x - 0.23, x + 0.07, 0.06, 0.2, ...side(s, 0.46, 0.66));
-      }
-      block(m, "chassis", x - 0.11, x - 0.05, 0.77, 0.83, -0.5, 0.5);
-    });
-  });
-  C_TRAILER_AXLES.forEach((x, i) => m.scope(`axle ${i + 1}`, () => {
-    axle(m, x, C_WHEEL_R, 0.85, false);
-    for (const s of [-1, 1]) {
-      block(m, "chassis", x - 0.12, x + 0.12, 0.55, 1.05, ...side(s, 0.45, 0.6)); // the hanger
-      m.scope(s > 0 ? "left wheel" : "right wheel", () => wheel(m, x, C_WHEEL_R, ...side(s, 0.83, 1.22), s));
-    }
-  }));
-  m.scope("fenders", () => {
-    for (const s of [-1, 1]) {
-      block(m, "trim", -7.52, -3.78, 1.07, 1.11, ...side(s, 0.6, 1.28));
-      block(m, "trim", -7.52, -3.78, 0.96, 1.07, ...side(s, 1.25, 1.28));
-    }
-  });
-  m.scope("side guards", () => {
-    for (const s of [-1, 1]) {
-      // the front post stands behind the landing gear
-      for (const y of [0.6, 0.9]) block(m, "steel", -3.65, 0.9, y - 0.03, y + 0.03, ...side(s, 1.14, 1.22));
-      for (const x of [-3.5, -1.3, 0.75]) {
-        block(m, "steel", x - 0.03, x + 0.03, 0.55, 1.24, ...side(s, 1.1, 1.18));
-        block(m, "steel", x - 0.03, x + 0.03, 1.24, 1.3, ...side(s, 0.5, 1.18));
-      }
-      block(m, "steelBand", -2.2, -0.5, 0.85, 1.36, ...side(s, 0.55, 1.08)); // the equipment cabinet
-    }
-  });
-  m.scope("rear", () => {
-    block(m, "chassis", -7.88, -7.76, 0.5, 0.7, -1.1, 1.1);
-    for (const s of [-1, 1]) {
-      block(m, "chassis", -7.85, -7.78, 0.7, 1.1, ...side(s, 0.45, 0.55));
-      block(m, "lampRed", -7.9, -7.86, 0.72, 0.86, ...side(s, 0.75, 1.1));
-    }
-    block(m, "plateOrange", -7.9, -7.865, 0.72, 0.88, -0.22, 0.22);
-  });
-}
-
-const C_FRONT_TYRE: [number, number] = [0.89, 1.21];
-
-export function cisternSemiTruck(): MeshBuilder {
-  const m = new MeshBuilder(PALETTE);
-  m.part("truck", [0, 0, 0], () => cisternTractor(m));
-  const nodes = steered(m, "truck", C_FRONT_AXLE, C_WHEEL_R, C_FRONT_TYRE);
-  m.part("trailer", C_PIVOT, () => cisternTrailer(m));
-  m.rig = {
-    steer: { axles: [{ nodes, wheelbase: C_FRONT_AXLE - C_DRIVE_AXLE }], maxAngleDeg: 40, track: C_FRONT_TYRE[0] + C_FRONT_TYRE[1] },
-    sections: [{ node: "truck", pivot: [0, 0, 0] }, { node: "trailer", pivot: C_PIVOT }],
-    maxBendDeg: 75,
-  };
-  return m;
-}
-
 /**
  * The semi-truck's sections from afar: the tractor and the trailer about the
  * king pin, as in the full rig, and no joint (a semi-trailer's hitch has none).
@@ -439,38 +193,6 @@ const semiSections = (pivot: Vec3): LodSections => ({
   joints: [],
   maxBendDeg: 75,
 });
-
-/**
- * The cistern semi-truck from afar (lodRoad.ts truckLod): the copper cab down to
- * its bumper with the windscreen, side windows and grille, the chassis and the
- * copper side skirt; the polished tank as an octagonal tube with pointed heads
- * on its saddle and subframe, the walkway, the fenders over the trailer's axles.
- */
-export function cisternSemiTruckLod(): MeshBuilder {
-  const T = { section: 1 };
-  return truckLod({
-    palette: PALETTE,
-    cab: {
-      body: levelCab(C_CAB_X0, C_CAB, { y: 0.44, top: 1.17, xf: 7.79 }, { side: [[0.44, 3.67, "copper"]], roof: "copper" }),
-      windscreen: { half: 1.03, y: [2.52, 3.33] },
-      sideWindows: [{ x: [5.86, frontAt(C_CAB, 2.9) - 0.24], y: [2.52, 3.26] }],
-      front: [{ half: 0.64, y: [1.36, 2.2], mat: "trim" }, { half: 0.74, y: [2.2, 2.29], mat: "steel", optional: 15 }],
-    },
-    parts: [
-      blockPart("chassis", "chassis", [1.58, 3.65], [0.7, 1.07], [-0.6, 0.6]),
-      blockPart("mudguards", "trim", [2.0, 3.2], [1.07, 1.13], [-1.29, 1.29], { optional: 13 }),
-      blockPart("side skirts", "copper", [3.65, 5.24], [0.5, 1.12], [-1.2, 1.2]),
-      { ...T, draw: (m) => m.scope("tank", () => lodTube(m, "steel", [[TANK_X1, TANK_R, TANK_Y], [TANK_X0, TANK_R, TANK_Y]], 8, ["cone", "cone"], 0.37)) },
-      blockPart("walkway", "chassis", [-6.7, 4.0], [3.54, 3.68], [-0.45, 0.45], { ...T, optional: 12 }),
-      blockPart("saddle", "chassis", [1.9, 4.3], [1.16, 1.52], [-0.55, 0.55], T),
-      blockPart("subframe", "chassis", [-7.8, -3.1], [1.05, 1.5], [-0.56, 0.56], T),
-      blockPart("fenders", "trim", [-7.52, -3.78], [0.96, 1.11], [-1.28, 1.28], T),
-      blockPart("equipment cabinet", "steelBand", [-2.2, -0.5], [0.85, 1.36], [-1.08, 1.08], { ...T, optional: 14 }),
-    ],
-    wheels: { mat: "chassis", r: C_WHEEL_R, axles: [{ x: C_FRONT_AXLE, z: 1.23 }, { x: C_DRIVE_AXLE, z: 1.27 }, ...C_TRAILER_AXLES.map((x) => ({ x, z: 1.24, section: 1 }))] },
-    sections: semiSections(C_PIVOT),
-  }, 200);
-}
 
 // --- the reefer semi-truck ----------------------------------------------------------
 //
@@ -494,7 +216,7 @@ const R_CAB: Level[] = [
   { y: 4.0, xf: 7.8, hw: 1.04, rf: 0.24 },
 ];
 const R_PIVOT: Vec3 = [3.73, 1.14, 0];
-/** As C_SWING: the reefer tractor's mudflap corners reach 1.55 m from the king pin. */
+/** How far from the king pin the tractor reaches below the fifth wheel (as SWING in manTgsTanker.ts): the reefer tractor's mudflap corners reach 1.55 m from the king pin. */
 const R_SWING = 1.65;
 
 function reeferTractor(m: MeshBuilder): void {

@@ -395,7 +395,7 @@ function chassis(k: Kit): void {
 }
 
 /** Surfaces of revolution about a wheel's axle: `[d, r]` rows outwards from the inner face, each band in the later row's material. */
-function lathe(k: Kit, x: number, y: number, zi: number, face: number, rows: ReadonlyArray<{ d: number; r: number; mat: string }>, n: number): void {
+export function lathe(k: Kit, x: number, y: number, zi: number, face: number, rows: ReadonlyArray<{ d: number; r: number; mat: string }>, n: number): void {
   const P = (p: { d: number; r: number }, a: number): Vec3 => [x + p.r * Math.cos(a), y + p.r * Math.sin(a), zi + face * p.d];
   for (let i = 1; i < rows.length; i++) {
     const [p, q] = [rows[i - 1]!, rows[i]!];
