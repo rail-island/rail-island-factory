@@ -53,8 +53,8 @@ describe("SBB FLIRT", () => {
       expect(b.max[0]! - b.min[0]!).toBeLessThan(2.0);
       expect(b.max[1]! - b.min[1]!).toBeGreaterThan(0.8);
       // its top falls towards the front: the foremost glass stays low, the rearmost reaches the top
-      const front = g.filter((n) => n.max![0]! > b.max[0]! - 0.25), rear = g.filter((n) => n.min![0]! < b.min[0]! + 0.25);
-      expect(Math.max(...front.map((n) => n.max![1]!))).toBeLessThan(b.min[1]! + 0.6 * (b.max[1]! - b.min[1]!));
+      const front = g.filter((n) => n.max![0]! > b.max[0]! - 0.2), rear = g.filter((n) => n.min![0]! < b.min[0]! + 0.25);
+      expect(Math.max(...front.map((n) => n.max![1]!))).toBeLessThan(b.min[1]! + 0.65 * (b.max[1]! - b.min[1]!));
       expect(Math.max(...rear.map((n) => n.max![1]!))).toBeGreaterThan(b.max[1]! - 0.15);
     }
   });

@@ -367,10 +367,15 @@ function frontGear(m: MeshBuilder, X: At, e: number): void {
       const ring: Vec3[] = [p(c[1]![0], c[1]![1]), p(c[2]![0], c[2]![1]), p(c[3]![0], c[3]![1]), p(0.75, 1.322), p(0.75, c[1]![1])];
       for (let i = 1; i + 1 < ring.length; i++) cheek.push(ring[0]!, ring[i]!, ring[i + 1]!);
       m.facets("couplerDark", cheek, [0, 0, -s]);
+      // its outer face, seen in the buffer's recess
+      m.facets("couplerDark", cheek.map((q): Vec3 => [q[0], q[1], q[2] + s * 0.012]), [0, 0, s]);
     });
     m.scope("cab floor", () => {
       const fan: Vec3[] = [];
       for (let i = POCKET; i + 1 < LOWER.length; i++) { const a = LOWER[i]![0]!, b = LOWER[i + 1]![0]!; fan.push([X(a[0]), a[1], s * a[2]], [X(b[0]), b[1], s * b[2]], [X(JOIN), BODY.B, s * zp]); }
+      // the strip behind the coupler's pocket
+      const y = LOWER[POCKET]![0]![1], p0: Vec3 = [X(0.8), y, 0], p1: Vec3 = [X(0.8), y, s * zp], p2: Vec3 = [X(JOIN), BODY.B, s * zp], p3: Vec3 = [X(JOIN), BODY.B, 0];
+      fan.push(p0, p1, p2, p0, p2, p3);
       m.facets("under", fan, [0, -1, 0]);
     });
     m.scope("snowplough", () => {
@@ -388,7 +393,14 @@ function frontGear(m: MeshBuilder, X: At, e: number): void {
       cube("underGrey", 0.62, 1.9, 0.33, 0.52, s * 0.5, s * 0.68);
     });
   }
+  // the bulkhead between the cab and the motor bogie's well
+  m.scope("bulkhead", () => cube("under", JOIN - 0.03, JOIN - 0.01, BODY.B + 0.01, 2.1, -1.41, 1.41));
   m.scope("pocket", () => {
+    // the pocket's ceiling runs out to the white's foot
+    for (const s of [1, -1]) for (let i = 0; i < POCKET; i++) {
+      const a = LOWER[i]![3]!, b = LOWER[i + 1]![3]!, a0: Vec3 = [X(a[0]), a[1], s * a[2]], b0: Vec3 = [X(b[0]), b[1], s * b[2]], a1: Vec3 = [X(0.12), 1.322, s * a[2]], b1: Vec3 = [X(0.12), 1.322, s * b[2]];
+      m.facets("couplerDark", [a0, b0, b1, a0, b1, a1], [0, -1, 0]);
+    }
     cube("couplerDark", 0.75, 0.85, 0.5, 1.4, -zp, zp);
     cube("couplerDark", 0.12, 0.75, 1.322, 1.36, -zp, zp);
     cube("couplerDark", 0.12, 0.8, 0.5, 0.56, -zp, zp);
