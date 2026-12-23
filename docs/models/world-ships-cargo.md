@@ -1,7 +1,7 @@
 # World ships: cargo and service
 
 **Covers** - the 49 cargo and service ships of the world fleet: container ships, tankers, gas and bulk carriers, ro-ro, heavy-lift and general cargo ships, river cargo, tugs, fishing vessels, icebreakers and research ships, offshore, rescue and pilot craft; their sizes, datums, parameters and deviations.
-**Code** - `generator/worldShipsCargo.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
+**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
 **See also** - [loads.md](loads.md), [world-ships.md](world-ships.md) (the kit, datums, budgets, OpenTTD and checks), [world-ships-passenger.md](world-ships-passenger.md), [world-fleet.md](world-fleet.md)
 
 Sizes are the built model's: length over the hull (a bowsprit or a stern wheel aside), the
@@ -16,7 +16,7 @@ in `assets/ship-<name>/SOURCES.md`.
 | `veh-ship-emma-maersk` | Emma Maersk | 397.7 x 56.4 x 71.6 | 15.5 (0.2165) | bulbous / transom | 17827 (99) | - |
 | `veh-ship-msc-gulsun` | MSC Gulsun Class | 399.9 x 61.5 x 78.6 | 16.0 (0.2036) | bulbous / transom | 19433 (99) | - |
 | `veh-ship-panamax-container` | Panamax Container Ship | 294.0 x 32.2 x 51.5 | 12.0 (0.2331) | bulbous / transom | 11907 (99) | livery: orange, green, blue |
-| `veh-ship-feeder-container` | Feeder Container Ship | 139.1 x 22.6 x 41.5 | 8.8 (0.2118) | bulbous / transom | 9821 (99) | - |
+| `veh-ship-feeder-container` | Feeder Container Ship | 139.1 x 22.6 x 41.5 | 8.8 (0.2118) | bulbous / transom | 13878 (93) | - |
 | `veh-ship-ideal-x` | Ideal X | 159.6 x 20.7 x 30.6 | 9.2 (0.3007) | raked / cruiser | 5840 (99) | - |
 | `veh-ship-vlcc` | Very Large Crude Carrier | 330.0 x 60.0 x 64.6 | 21.0 (0.3252) | bulbous / transom | 9930 (99) | livery: navy, green, black |
 | `veh-ship-seawise-giant` | Seawise Giant | 458.4 x 68.8 x 70.6 | 24.6 (0.3484) | raked / transom | 11115 (99) | - |
@@ -69,12 +69,12 @@ Notes:
   rig is one unit in two steps (`stepOf`): its hull, accommodation and helideck, then its
   legs, crane, drill floor and derrick. The Triple E has its island bridge forward of midships and twin uptakes aft,
   Emma Maersk the bridge two-thirds forward, MSC Gulsun the bridge well forward.
-  The feeder is the Vega Scorpio (Zhejiang 950 type): seven 40 ft bays on green coamings, the
-  lashing bridges and the cell guides at the house standing on the deck between the covers, two
-  45 t cranes on the port side (green pedestal, column with its slewing collar and cab) with
-  their box jibs stowed forward in the cradles of tall rests (the after one in a bay gap, the
-  forward one on the forecastle), the house on a raised poop with the funnel on its roof, a
-  freefall boat aft, rescue boats in cradles with their davits, a provision crane and a foremast.
+  The feeder (`feederShip.ts`) is the Vega Scorpio (Zhejiang 950 type) with her own body plan: a flat transom of
+  the full beam with her name, port and IMO number, the poop and forecastle joined to the main deck by sloping
+  topsides, the white bow bulwark. The house is a narrow blank tower, off centre, under a bridge deck of the
+  whole beam; aft of it the engine casing with the funnel on its roof and an open stair trunk. Two 45 t cranes
+  to port with their jibs stowed on rests, a green cell guide frame, and the forward bays on frames over the
+  forecastle. The funnel's house flag letter is left off; the starboard side and the house's front are guessed.
 - **Tankers** share the deck (`tankDeck`): cargo lines on their supports, the red fire main,
   the catwalk on its posts, the manifold with its crossovers, the hose cranes, the tank hatches,
   the vent risers and the foam monitor platform; liveries recolour the hull. The Seawise Giant is at her lengthened 458.45 m.

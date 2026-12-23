@@ -77,6 +77,25 @@ export interface HullForm {
    * sternpost and the rudder hangs on that post. Unset: the stern's own counter.
    */
   counter?: readonly [number, number, number];
+  /** The ship's own body plan in place of the bow, stern and section shapes (a wide flat transom, a flared bow). */
+  lines?: HullLines;
+}
+
+/** One cross-section of a body plan: its half-breadths [y, b] from the keel up, u metres from the stern. */
+export interface HullSection { u: number; half: ReadonlyArray<readonly [number, number]> }
+
+/** A hull's body plan: sections from the stern (u = 0) to the bow, joined smoothly; the deck still comes from the depth and the raised decks. */
+export interface HullLines {
+  /** The keel's (and the stem's) height by u. */
+  keel: ReadonlyArray<readonly [number, number]>;
+  sections: readonly HullSection[];
+  /** Where the hull is drawn, metres from the stern (the sections' places among them). */
+  stations: readonly number[];
+  /** Where the topsides are cut between the boot top and the deck, fractions (default half way). */
+  cuts?: readonly number[];
+  /** The bulb of a bulbous bow: [u, half-breadth, half-height] along its axis at height `bulbY`. */
+  bulb?: ReadonlyArray<readonly [number, number, number]>;
+  bulbY?: number;
 }
 
 /** A row of windows on a tier: height above its base, pane height and width, pitch; along u from..to (default the tier's length). */
@@ -499,6 +518,29 @@ export interface HullGeometry {
   centres: number[];
 }
 
+/** The hull's functions from its own body plan: between two sections at the same fraction of the height from keel to top. */
+function linesGeometry(f: HullForm, l: HullLines, deck: (u: number) => number): HullGeometry {
+  const L = f.length;
+  const keel = (u: number): number => lerpTable(l.keel, u);
+  const at = (sec: HullSection, t: number): number => {
+    const lo = sec.half[0]![0];
+    const hi = sec.half[sec.half.length - 1]![0];
+    return lerpTable(sec.half, lo + (hi - lo) * t);
+  };
+  const top = l.sections[0]!.half[l.sections[0]!.half.length - 1]![0];
+  const halfBeam = (u: number, y: number): number => {
+    const k = keel(u);
+    const t = clamp01((y - k) / Math.max(0.05, top - k));
+    let i = 1;
+    while (i + 1 < l.sections.length && l.sections[i]!.u < u) i++;
+    const a = l.sections[i - 1]!;
+    const b = l.sections[i]!;
+    const w = clamp01((u - a.u) / (b.u - a.u));
+    return at(a, t) * (1 - w) + at(b, t) * w;
+  };
+  return { form: f, L, plan: (u) => halfBeam(u, deck(u)), keel, deck, halfBeam, stations: [...l.stations], centres: [0] };
+}
+
 export function hullGeometry(f: HullForm): HullGeometry {
   const L = f.length;
   const bd = BOW[f.bow];
@@ -518,6 +560,7 @@ export function hullGeometry(f: HullForm): HullGeometry {
     if (f.poop) d += f.poop[1] * clamp01((f.poop[0] - u) / 0.6 + 1);
     return d;
   };
+  if (f.lines) return linesGeometry(f, f.lines, deck);
   const plan = (u: number): number => {
     const ub = L * (1 - entry);
     if (u > ub) {
@@ -669,7 +712,7 @@ function drawHull(c: ShipCtx): void {
   const bands: ShellBand[] = [
     { mat: "bottom", top: () => f.draft, cuts: small ? [0.3, 0.65, 1] : [0.06, 0.16, 0.32, 0.55, 0.8, 1] },
     ...(boot > 0 ? [{ mat: "boot", top: () => f.draft + boot }] : []),
-    { mat: "hull", top: (u: number) => hull.deck(u) - stripe, cuts: small ? [1] : [0.5, 1] },
+    { mat: "hull", top: (u: number) => hull.deck(u) - stripe, cuts: f.lines?.cuts ? [...f.lines.cuts, 1] : small ? [1] : [0.5, 1] },
     ...(stripe > 0 ? [{ mat: "stripe" }] : []),
   ];
   hull.centres.forEach((zc, i) => {
@@ -691,6 +734,11 @@ function drawHull(c: ShipCtx): void {
 
 function drawBulb(c: ShipCtx, f: HullForm): void {
   const L = f.length;
+  const own = f.lines?.bulb;
+  if (own) {
+    c.m.scope("bulbous bow", () => spindle(c.m, "bottom", 0, f.lines!.bulbY ?? f.draft * 0.5, own.map(([u, rz, ry]) => [c.x(u), rz, ry] as const), 12));
+    return;
+  }
   const r = (f.bulb ?? 0.16) * f.beam / 2;
   const cy = f.draft * 0.5;
   const ry = Math.min(r * 1.3, f.draft * 0.42);
