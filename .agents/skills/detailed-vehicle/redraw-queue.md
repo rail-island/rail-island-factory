@@ -82,6 +82,7 @@ limits are for rail). Do the work yourself, without subagents.
    tuples, `.reverse()` on tuples, assigning `array.length`, generic arrow functions, `String.normalize`.
 3. Every test that can see the model: `grep -rlE "<name>|<module>|<comparison module>" test/`, also the full-only ones;
    and `test/models.test.ts -t "<id>"`, which names nobody and refuses a body that is not exactly centred across.
+   When it reports every test as skipped (ships, aircraft, trainsets), nothing was checked: run the whole file.
 4. No overlapping faces, also with each load shown (`loadCommodities`, `findCoplanarOverlaps` in `generator/glbTriangles.ts`).
 5. Final sheets: for each main photograph photo left, model right, same angle and eye level; and one before/after image.
    Ask as a stranger: why is this not it? Fix that first.
