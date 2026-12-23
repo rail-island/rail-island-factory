@@ -64,6 +64,7 @@ wheelbase is split into turning units, each drawn as a rail bogie the game turns
 on the track (below). An engine whose expansion link hangs further back than the
 kit's place close behind the slide bars states its `trunnion` (the LNER A3).
 The SNCF 241 P also states its `valve` position, draws its `ownCylinders` and saves unseen faces (`outerFacesOnly`).
+The Big Boy draws its wheels itself (`ownWheel`).
 
 ## On curves
 
