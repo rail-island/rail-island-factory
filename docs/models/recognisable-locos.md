@@ -254,4 +254,13 @@ Own module (`brClass66.ts`, body `brClass66Body.ts`, gear `brClass66Under.ts`), 
 
 ## br-class-86
 
-Not redrawn yet.
+Own module (`brClass86.ts`, body `brClass86Body.ts`, roof `brClass86Roof.ts`, gear `brClass86Under.ts`), test `test/face-br-class-86.test.ts`; both liveries are 86/2s: 86 261 "Driver John Axon G.C." (BR blue, 1987) and 86228 "Vulcan Heritage" (InterCity, 2002). +X is the end away from the pantograph.
+
+- **Front**: a flat upright lower face (|x| 8.46) with a level top edge at 2.45; over it three screens (the middle 0.49 m wide, the outer |z| 0.39 - 1.02, y 2.53 - 3.155) leaning back 0.24 m a metre under a thin projecting gutter at 3.25.
+- The headcode box is plated over: two marker lights in a framed panel, a full-width handrail above it, red tail lamps low at the corners, orange cable plates with a cable down to a socket. 86 261 has orange sockets and no headlight; 86228 has striped sockets, a headlight box in the middle and warning signs.
+- **Cab roof**: a dome (crown 3.80) higher than the body, a louvre in its slope over the middle screen; it ends at |x| 6.07 in an open arch over the roof well.
+- **Sides**: two cab windows, the front one with a raked edge, then the door between two long handrails; the upper cab stands in 0.1 m. The **-Z side** has nine grilles (a pair, five, a pair), the **+Z side** two pairs and two plain windows between them, all at y 2.5 - 3.02.
+- The number is at the reader's left cab; on blue the double arrow is at the right one. Blue: yellow face and round the cab windows, plate in the middle. InterCity: yellow on the lower face only, red band 1.78 - 1.99 between white, orange cantrail line, plate at the pantograph's end.
+- **Roof**: an open well (floor 3.22) between the shoulders. One single-arm pantograph over the -X end, hinge at -4.0, knee to the middle: one thick lower tube, a braced upper frame, a head with long horns. 86 261 has a long flat-lidded box and the breaker on brown insulators; 86228 the red cable along a row of insulators and an air reservoir behind the +X cab.
+- **Under**: Bo bogies (axles at 3.35 and 6.63) with three tall flexicoil springs side by side on a tray, a deep lower bar, brake cylinders beyond the axles, the step frame under the cab door; a dark skirt slants up behind the buffers. Between them an open frame with the compressor on the -Z side, the battery box and two blowers on the +Z side.
+- **Differs or guessed**: the pantograph is drawn raised, no photograph shows it above the knee's low position, so the arms' lengths are measured near the folded pose; the roof gear's places are good to 0.2 m; the +Z side of 86 261 follows 86258 and the -Z side of 86228 follows 86213; cable runs and pipes are simplified; the blue is the one shared with the Classes 37 and 47.

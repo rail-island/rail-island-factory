@@ -294,7 +294,13 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-br-class-66": [{ title: "Wikipedia: British Rail Class 66", url: "https://en.wikipedia.org/wiki/British_Rail_Class_66" }],
   "proc-vehicle-br-class-800": [{ title: "Wikipedia: British Rail Class 800", url: "https://en.wikipedia.org/wiki/British_Rail_Class_800" }],
-  "proc-vehicle-br-class-86": [{ title: "Wikipedia: British Rail Class 86", url: "https://en.wikipedia.org/wiki/British_Rail_Class_86" }],
+  "proc-vehicle-br-class-86": [
+    { title: "Wikipedia: British Rail Class 86", url: "https://en.wikipedia.org/wiki/British_Rail_Class_86" },
+    { title: "Wikimedia Commons: 86 261 at Wolverhampton", url: "https://commons.wikimedia.org/wiki/File:86261_%22Driver_John_Axon_G.C.%22_at_Wolverhampton.jpg" },
+    { title: "Wikimedia Commons: 86228 at Stafford", url: "https://commons.wikimedia.org/wiki/File:86228_%22Vulcan_Heritage%22_at_Stafford_-_51230115644.jpg" },
+    { title: "Wikimedia Commons: 86228 at Stafford, the pantograph end", url: "https://commons.wikimedia.org/wiki/File:86228_%22Vulcan_Heritage%22_at_Stafford.jpg" },
+    { title: "Wikimedia Commons: 86213 at Crewe Works", url: "https://commons.wikimedia.org/wiki/File:86213_%27Lancashire_Witch%27_at_Crewe_Works.JPG" },
+  ],
   "proc-vehicle-br-hst": [
     { title: "Wikipedia: InterCity 125", url: "https://en.wikipedia.org/wiki/InterCity_125" },
     { title: "Wikimedia Commons: St Philip's Marsh - GWR 43002 Sir Kenneth Grange.JPG", url: "https://commons.wikimedia.org/wiki/File:St_Philip%27s_Marsh_-_GWR_43002_Sir_Kenneth_Grange.JPG" },
