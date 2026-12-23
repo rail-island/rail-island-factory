@@ -4,9 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { ICE1_DESIGNS, ice1, ice1Length, ice1Train } from "../generator/ice1";
-import { dbIce2, dbIce2Train, ICE2_DESIGN, ICE2_DT, ICE2_PARAMS } from "../generator/deIce2";
-import { MeshBuilder } from "../generator/meshBuilder";
-import { buildSeries, drawSeriesEndCar, seriesEndCarPalette, seriesParams } from "../generator/shinkansen";
+import { dbIce2, dbIce2Train, ICE2_DESIGN, ICE2_PARAMS } from "../generator/deIce2";
 import { glbStats } from "../generator/glbStats";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import type { ParamValues, ProceduralDesign } from "../generator/design";
@@ -118,11 +116,14 @@ describe("ICE 2 full train", () => {
   for (const n of [2, 3, 4, 5, 6, 7, 8])
     it(`${n} cars: one articulated vehicle, a section a car on its own bogies, in budget, its distant model`, () => checkTrain(ICE2_DESIGN, n, dbIce2Train(n), n <= 4));
 
-  it("draws the driving trailer as its lone car, byte for byte, and the train deterministically", () => {
-    const params = seriesParams(ICE2_DT);
-    const m = new MeshBuilder(seriesEndCarPalette(ICE2_DT, params, { unit: "endCar" }));
-    drawSeriesEndCar(m, ICE2_DT, params, { unit: "endCar" });
-    expect(hash(m.toGlb("x"))).toBe(hash(buildSeries(ICE2_DT, params, { unit: "endCar" }).toGlb("x")));
+  it("turns the driving trailer (its cab at -X), leaves the gangway frames to the bellows and is deterministic", () => {
+    const ids: Array<{ id: string; min?: number[]; max?: number[] }> = [];
+    const walk = (n: any) => { if (n.children) n.children.forEach(walk); else ids.push(n); };
+    walk(dbIce2(train(4)).sourceTree(ICE2_DESIGN.id, ICE2_DESIGN.title).root);
+    const screens = ids.filter((n) => /\/cab\/skin\/pane-/.test(n.id));
+    expect(Math.max(...screens.map((n) => n.max![0]))).toBeGreaterThan(40);
+    expect(Math.min(...screens.map((n) => n.min![0]))).toBeLessThan(-40);
+    expect(ids.some((n) => /gangway/.test(n.id))).toBe(false);
     expect(hash(dbIce2(train(3)).toGlb("x"))).toBe(hash(dbIce2(train(3)).toGlb("x")));
   });
 
