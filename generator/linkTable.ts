@@ -354,6 +354,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cr-ss4": [{ title: "Wikipedia: China Railways SS4", url: "https://en.wikipedia.org/wiki/China_Railways_SS4" }],
   "proc-vehicle-cr-ss8": [{ title: "Wikipedia: China Railways SS8", url: "https://en.wikipedia.org/wiki/China_Railways_SS8" }],
   "proc-vehicle-cr-sy": [{ title: "Wikipedia: China Railways SY", url: "https://en.wikipedia.org/wiki/China_Railways_SY" }, { title: "Wikimedia Commons: SY1721 at Tangshan Works.jpg", url: "https://commons.wikimedia.org/wiki/File:SY1721_at_Tangshan_Works.jpg" }],
+  "proc-vehicle-csd-456-0": [
+    { title: "Wikipedia (de): CSD-Baureihe 456.0", url: "https://de.wikipedia.org/wiki/%C4%8CSD-Baureihe_456.0" },
+    { title: "parniloko.wz.cz: 456.0", url: "http://parniloko.wz.cz/web/loko/rady/400/4560/4560.html" },
+  ],
   "proc-vehicle-csd-477-0": [
     { title: "Wikipedia (cs): Lokomotiva 477.0", url: "https://cs.wikipedia.org/wiki/Lokomotiva_477.0" },
     { title: "Wikimedia Commons: Locomotive 477 043 (9016).jpg", url: "https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9016).jpg" },

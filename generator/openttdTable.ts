@@ -155,7 +155,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-animal-rail-trolley": pax(6, RAIL, { presets: presets({ team: "none" }) }), // approx.
   // --- steam locomotives -----------------------------------------------------------
   "proc-vehicle-csd-433-0": loco(RAIL, { presets: presets({ livery: "redLining" }) }), // approx.
-  "proc-vehicle-csd-456-0": loco(RAIL, { presets: presets() }), // approx.
+  "proc-vehicle-csd-456-0": loco(RAIL, { presets: presets() }),
   "proc-vehicle-csd-475-1": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-csd-477-0": loco(RAIL, { presets: presets() }),
   "proc-vehicle-csd-498-1": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),

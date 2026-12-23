@@ -16,6 +16,7 @@ import { buildLoco, type LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
 import { csd475LodSpec, csd475Spec } from "./csd475.ts";
+import { csd456LodSpec, csd456Spec } from "./csd456.ts";
 import { csd477LodSpec, csd477Spec } from "./csd477.ts";
 import { csd498LodSpec, csd498Spec } from "./csd498.ts";
 import { csd556LodSpec, csd556Spec } from "./csd556.ts";
@@ -147,63 +148,7 @@ function withTender(loco: () => LocoSpec, tender: () => LocoSpec, params?: Param
   return buildLoco(resolveParams([UNIT_PARAM], params).unit === "tender" ? tender() : loco());
 }
 
-// --- CSD 456.0 -----------------------------------------------------------------
-//
-// A 1'D2' tank locomotive (vlakosimdb csd_456_0). Boiler x 1.0..9.8 about
-// y 2.55 (`kotel`), a box under the smokebox (`pr`), side tanks 3.3..9.8 to 2.4
-// (`pas`), cab 9.8..12.4 to 3.6, bunker 12.4..14.3 with coal to 3.8, chimney
-// x 2.0..2.8 and one long dome casing 4.1..6.1 (`k1`, `k2`). The texture blurs
-// the coupled wheels: four at 1.55 m spacing between the BMP's 3.8 and 9.8 m,
-// the carrying wheels at 1.7, 10.85 and 12.8.
-
-function csd456Spec(): LocoSpec {
-  return {
-    title: "CSD 456.0",
-    palette: {
-      paint: { color: "#2b3530", roughness: 0.6 },
-      wheel: { color: "#8a2a24", roughness: 0.6 },
-      frame: { color: "#8a2a24", roughness: 0.65 },
-    },
-    heads: [0, 14.95],
-    beams: { y0: 0.62, y1: 1.18, length: [0.6, 0.62] },
-    boiler: { x0: 1.0, x1: 9.8, y: 2.55, r: 0.8, smokebox: 1.6, bands: [4.0, 6.6, 8.6] },
-    chimney: { x: 2.4, top: 3.8, r: 0.28 },
-    domes: [{ x: 5.1, top: 3.8, r: 0.4, len: 2.0 }],
-    valves: { x: 8.1, top: 3.72 },
-    handrail: { x0: 1.6, x1: 9.7, y: 2.75 },
-    runningBoard: { profile: [[0.76, 1.2], [3.3, 1.2], [3.3, 1.47], [14.18, 1.47]], half: 1.38, valance: 0.08 },
-    frame: { x0: 0.8, x1: 14.2, top: 1.15 },
-    cab: {
-      x0: 9.8, x1: 12.4, half: [[1.4, 1.47], [1.4, 3.0], [1.0, 3.4], [0.3, 3.6]], roofY: 3.3,
-      windows: [{ x0: 10.05, x1: 10.45, y0: 2.35, y1: 2.9 }, { x0: 10.85, x1: 11.8, y0: 2.3, y1: 2.9 }],
-      front: [{ z0: 0.85, z1: 1.25, y0: 2.75, y1: 3.15 }, { z0: -1.25, z1: -0.85, y0: 2.75, y1: 3.15 }],
-    },
-    prisms: [
-      { name: "smokebox casing", x0: 1.1, x1: 3.3, half: [[0.9, 1.2], [0.9, 2.2]] },
-      { name: "side tanks", x0: 3.3, x1: 9.8, half: [[1.4, 1.47], [1.4, 2.4]] },
-      { name: "bunker", x0: 12.4, x1: 14.3, half: [[1.4, 1.47], [1.4, 2.6]] },
-      { name: "coal box", x0: 12.45, x1: 14.25, half: [[1.0, 2.6], [0.9, 3.3]] },
-    ],
-    coal: { x0: 12.55, x1: 14.15, y: 3.25, half: 0.85, rise: 0.45 },
-    gear: {
-      wheels: [
-        { x: 1.7, d: 0.88, spokes: 10, outsideBoxes: true },
-        { x: 4.55, d: 1.32, spokes: 14 },
-        { x: 6.1, d: 1.32, spokes: 14 },
-        { x: 7.65, d: 1.32, spokes: 14 },
-        { x: 9.2, d: 1.32, spokes: 14 },
-        { x: 10.85, d: 0.88, spokes: 10, outsideBoxes: true },
-        { x: 12.8, d: 0.88, spokes: 10, outsideBoxes: true },
-      ],
-      engines: [{ coupled: [1, 2, 3, 4], main: 3, cylinder: { x0: 2.4, x1: 3.3, y: 0.85, r: 0.28 }, crank: 0.32, phase: -0.6, valveGear: true }],
-      cylinderZ: 1.1,
-      reference: 1,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.62, 1.18, 0.75], [0.62, 1.18, -0.75]], rear: [[14.34, 1.18, 0.75], [14.34, 1.18, -0.75]] },
-    number: { text: "456.008", side: [10.3, 1.9, 1.4], front: [0.93, 1.95] },
-  };
-}
+// --- CSD 456.0 "Krasin" (csd456.ts) ---------------------------------------------
 
 export function csd456(): MeshBuilder {
   return buildLoco(csd456Spec());
@@ -516,8 +461,8 @@ export function csdM112(): MeshBuilder {
 export function csd433Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-433-0", params));
 }
-export function csd456Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-456-0", params));
+export function csd456Lod(): MeshBuilder {
+  return steamLocoLod(csd456LodSpec());
 }
 export function csd475Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(csd475LodSpec(resolveParams([UNIT_PARAM], params).unit!));
@@ -624,7 +569,7 @@ const CSD_386_GAME: GameProperties = {
 
 export const STEAM_DESIGNS: readonly SteamDesign[] = [
   { id: "proc-vehicle-csd-433-0", game: CSD_433_0_GAME, title: "CSD 433.0", folder: "steam-433-0", build: csd433, buildLod: csd433Lod, params: CSD433_PARAMS },
-  { id: "proc-vehicle-csd-456-0", game: { weight: 135, power: 1550, maxspeed: 100, accel: null }, title: "CSD 456.0", folder: "steam-456-0", build: csd456, buildLod: csd456Lod },
+  { id: "proc-vehicle-csd-456-0", game: { weight: 110, power: 1215, maxspeed: 80, accel: null }, title: "CSD 456.0", folder: "steam-456-0", build: csd456, buildLod: csd456Lod },
   { id: "proc-vehicle-csd-475-1", game: CSD_475_1_GAME, title: "CSD 475.1", folder: "steam-475-1", build: csd475, buildLod: csd475Lod, params: [UNIT_PARAM] },
   { id: "proc-vehicle-csd-477-0", game: { weight: 129, power: 1540, maxspeed: 100, accel: null }, title: "CSD 477.0", folder: "steam-477-0", build: csd477, buildLod: csd477Lod },
   { id: "proc-vehicle-csd-498-1", game: CSD_498_1_GAME, title: "CSD 498.1", folder: "steam-498-1", build: csd498, buildLod: csd498Lod, params: [UNIT_PARAM] },
