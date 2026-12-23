@@ -7,7 +7,7 @@
 //
 // One design `proc-vehicle-db-474`: the end car (the default), the middle car, or the whole unit
 // (always three cars); its `system`:
-// - `single`: the 474.0 / 474.1 / 474.2 of the conductor rail alone, as unit 014 (474 014-8, 874 014-4);
+// - `single`: the 474.0 / 474.1 / 474.2 of the conductor rail alone, as unit 054 (474 554-3 leading, 874 054-0);
 // - `dual`: the 474.3 (2006 - 2007, nine new and 33 rebuilt units) for the line to Stade, as unit 126
 //   (photo-27-06-15-stade-474-126-...), its middle car carrying a single-arm pantograph in a well over
 //   one end and the 15 kV equipment in a well over the other (photo-phb-dt-8160-s-bahn, photo-sbahnpantograph).
@@ -88,10 +88,11 @@ const END_BOGIES: readonly [number, number] = [3.4 - JOIN, 19.59 - JOIN];
 const shoulder = (L: number): ReadonlyArray<{ d: readonly [number, number]; hw: number; y: readonly [number, number]; mat: string }> => [{ d: [0.02, L - 0.02], hw: 1.3, y: [3.2, 3.445], mat: "body" }];
 
 function series474(dual: boolean): ShinkansenSeries {
-  const [no, digit, mid] = dual ? ["126", "0", "6"] : ["014", "8", "4"];
+  // photographed: 474 126 on the S 3; 474 554, the second end car of unit 054, on the S 1
+  const [no, digit, midNo, mid] = dual ? ["126", "0", "126", "6"] : ["554", "3", "054", "0"];
   // the middle car's own number and unpowered bogies
   const middle: Partial<ShinkansenSeries> = {
-    liveries: { red: livery(`94 80 0 874 ${no}-${mid} D-DB`) }, numberAt: [MID_BODY / 2 - 0.95, 1.1, 0.1], drawBogie: (m, xc) => db474Bogie(m, xc, false),
+    liveries: { red: livery(`94 80 0 874 ${midNo}-${mid} D-DB`) }, numberAt: [MID_BODY / 2 - 0.95, 1.1, 0.1], drawBogie: (m, xc) => db474Bogie(m, xc, false),
   };
   return {
     endLength: DB474_END_LENGTH, midLength: DB474_MID_LENGTH, W: BODY.W, Y: BODY.Y, S: BODY.S, C: BODY.C, lean: 1.0, B: BODY.B, A: BODY.A, tiltSection: { wa: 1, wl: 1 },

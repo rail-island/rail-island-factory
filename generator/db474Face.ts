@@ -227,7 +227,7 @@ function fittings(m: MeshBuilder, n: CabNose, sign: string, place: string, line:
 }
 
 /** The face with its running number and the train's destination, both photographed, and the line's colour. */
-export function db474Face(number = "4014", place = "Poppenb.", sign = "S 1", line = "signGreen"): SeriesCabFace {
+export function db474Face(number = "4554", place = "Poppenb.", sign = "S 1", line = "signGreen"): SeriesCabFace {
   const ys = [BODY.B, 1.03, RED_FOOT, 1.374, 1.6, 1.755, SCREEN.foot, SCREEN.hump, 2.6, 3.24, 3.3, SCREEN.head, 3.43, 3.51, 3.6, 3.66, 3.7, 3.715, BODY.C];
   return {
     dJoin: JOIN, dSide: JOIN - 0.01, reach: REACH, first: 2.9, roofFrom: BODY.C + 1, bulge: BULGE, tolerance: 0.012, cols: [3, 4, 1, 1],
