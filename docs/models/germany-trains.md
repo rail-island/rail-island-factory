@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts`, `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts`, `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -21,7 +21,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | `proc-vehicle-db-650` | RegioShuttle RS1 | series, diesel, single, cab face (`deBr650.ts`) | `livery` (`dbRegio`, `odeg`) | 25.5 m over buffers, 2.9 m wide; 120 km/h |
 | `proc-vehicle-db-vt98` | Uerdingen railbus VT 98 | series, diesel, single, cab face (`deVt98.ts`) | `livery` (`dbRed`, `orientRed`) | 13.95 m over buffers, 2.92 m wide, two axles 6 m apart; 90 km/h |
 | `proc-vehicle-drg-svt877` | Fliegender Hamburger | series, diesel, cab face, Jacobs (`deSvt877.ts`) | `unit`, `cars` 2, `livery` (`drg`, `dbVt04`) | 2'Bo'2', two cars on three bogies, 41.92 m; 2 x 302 kW, 160 km/h |
-| `proc-vehicle-db-103` | DB 103 | box locomotive, own profile (`deBr103.ts`) | `livery` (`tee`, `orientRed`, `trafficRed`) | Co'Co', 20.2 m (103 216 - 245), 7,440 kW, 200 km/h |
+| `proc-vehicle-db-103` | DB 103 | own body and bogies (`deBr103.ts`) | `livery` (`tee`, `orientRed`, `trafficRed`) | Co'Co', 20.2 m (103 216 - 245), 7,440 kW, 200 km/h |
 | `proc-vehicle-db-101` | DB 101 | box locomotive, own profile (`deBr101.ts`) | `livery` (`trafficRed`, `intercity`) | Bo'Bo', 19.1 m, 6,400 kW, 220 km/h |
 | `proc-vehicle-db-120` | DB 120 | box locomotive, own profile (`deBr120.ts`) | `livery` (`orientRed`, `trafficRed`) | Bo'Bo', 19.2 m, bogies 10.2 m apart, 5,600 kW, 200 km/h |
 | `proc-vehicle-drg-e18` | DRG E 18 | box locomotive, own profile and running gear (`deE18.ts`) | - | 1'Do1', 16.92 m, 1.6 m drivers, 3,040 kW, 150 km/h |
@@ -112,15 +112,13 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 
 ### Locomotives
 
-- **BR 103** (`deBr103.ts`). Upright below the waist, the lower face leaning only 6 - 8
-  degrees to the windscreen sill, the windscreen about 30 degrees, the roof reached 1.4 m
-  behind the sill (after the user's side view of 103 113). Elliptic corners so the windscreen
-  wraps; the large raked cab window; lower headlights in teardrop housings standing out of
-  the face; buffers out of the red front, no beam. Five bays of tall grey louvred panes; a
-  grey hood with louvres; red single-arm pantographs near the cabs. TEE: beige over purple
-  red down to the skirt's edge, the cream line in the red; orient red with the light grey
-  bib; traffic red with the white front band and grey skirt. Only the long-cab locomotives
-  (103 216 - 245) are drawn.
+- **BR 103** (`deBr103.ts`: liveries, roof, distant model; `deBr103Body.ts`, `deBr103Under.ts`). Only the long-cab
+  batch 103 216 - 245, from cameras fitted to its photographs. An egg: foremost at the waist, falling back in
+  plan and profile, the wide framed windscreen wrapped round it; the short cab window with a slanted front edge and
+  a divider; two rows of louvres with upright slats; lamps in bullet housings; a squarer skirt under a ledge; bogies
+  9.6 m apart with axle beams, coils, cylinders and sand boxes under the skirt. TEE is 103 237-4 as delivered
+  (black emblem, buffer fairings, apron), orient red 103 228-3 (light panel), traffic red 103 233-3 (white band,
+  grey skirt), the last two with the open buffer beam.
 - **BR 101** (`deBr101.ts`). The nearly flat face leaning about 15 degrees below the
   windscreen and 27 degrees across it; the black-framed windscreen widening as it wraps;
   below 1.3 m the open headstock between red corner fairings; rectangular twin-lens lamps.
