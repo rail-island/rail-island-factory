@@ -64,6 +64,8 @@ export interface CarbodySpec {
   noseStep?: number;
   /** Extra stations along the body (default none): where a painter's colour changes along the car. */
   stations?: readonly number[];
+  /** Doors and panels below the belly follow the lower side (SliceBody.foldLower). */
+  foldLower?: boolean;
   /** The roof arc's superellipse exponent (SliceBody.arcPower); default a quarter ellipse. */
   roofPower?: number;
 }
@@ -153,7 +155,7 @@ export function carbody(s: CarbodySpec): SliceBody {
     Y, w, S, C,
     edges: (d) => s.edges.map((y) => Math.min(S(d), Math.max(Y(d), y))),
     lean: s.lean, arc: s.arc, stations,
-    ...(s.roofPower !== undefined ? { arcPower: s.roofPower } : {}),
+    ...(s.roofPower !== undefined ? { arcPower: s.roofPower } : {}), ...(s.foldLower ? { foldLower: true } : {}),
   };
 }
 
