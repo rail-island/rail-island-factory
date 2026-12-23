@@ -41,7 +41,7 @@ const COVERED = new Set([
   // a pilot ahead of the leading wheels
   "proc-vehicle-ir-wap5", "proc-vehicle-ir-wag12b",
   // aprons and nose skirts over the bogies (the Fliegender Hamburger's almost to the rail)
-  "proc-vehicle-drg-svt877", "proc-vehicle-db-ice4", "proc-vehicle-ns-v250", "proc-vehicle-sbb-roter-pfeil", "proc-vehicle-cr-crh5a",
+  "proc-vehicle-sncf-tgv-m", "proc-vehicle-drg-svt877", "proc-vehicle-db-ice4", "proc-vehicle-ns-v250", "proc-vehicle-sbb-roter-pfeil", "proc-vehicle-cr-crh5a",
   "proc-vehicle-cr-crh5g",
   // the CR450AF's enclosed bogies, the leading one under the nose's skirt
   "proc-vehicle-cr-cr450af",
@@ -162,9 +162,9 @@ describe("the eight countries' trains", () => {
           // unless it does on the prototype (COVERED)
           if (!COVERED.has(d.id)) expect(bogieCovers(glb, supports).filter(offGap), `${label} bogie off its gap`).toEqual([]);
           // doors open on a passenger car (a unit's cars, a coach), never on a locomotive - nor on a power car without passengers
-          // leading its unit (the ICE 2's, the Talgo Avril's: a cab door and a luggage room; the InterCity 225's Class 91: cab doors only)
+          // leading its unit (the ICE 2's, the Talgo Avril's: a cab door and a luggage room; the TGV M's: a crew door; the InterCity 225's Class 91: cab doors only)
           const opens = m.animations().some((c) => c.drive.drive === "door");
-          const powerCarDefault = d.id === "proc-vehicle-db-ice2" || d.id === "proc-vehicle-br-ic225" || (d.id === "proc-vehicle-renfe-s106" && (v.unit ?? "endCar") === "endCar");
+          const powerCarDefault = d.id === "proc-vehicle-db-ice2" || d.id === "proc-vehicle-br-ic225" || ((d.id === "proc-vehicle-renfe-s106" || d.id === "proc-vehicle-sncf-tgv-m") && (v.unit ?? "endCar") === "endCar");
           expect(opens, label).toBe(PASSENGER_GROUPS.has(d.catalog?.group ?? "") && !powerCarDefault);
           const want = LENGTHS[d.id];
           if (want) expect(Math.abs(s.max[0] - s.min[0] - want), `${d.id} length`).toBeLessThan(0.05 * want);
