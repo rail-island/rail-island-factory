@@ -257,7 +257,7 @@ function wheelset(m: MeshBuilder, x: number, r: number, discs: readonly number[]
   m.scope("wheelset", () => {
     m.sweep("axleBox", "z", ngon(8, 0.09, 0, x, ay), -0.95, ngon(8, 0.09, 0, x, ay), 0.95);
     for (const s of [-1, 1]) {
-      extrude(m, "tyre", "z", ngon(N, r, Math.PI / N, x, ay), side(s, 0.665, 0.8));
+      extrude(m, "tyre", "z", ngon(N, r, 0, x, ay), side(s, 0.665, 0.8));
       extrude(m, "wheelDisc", "z", ngon(14, r * 0.82, 0, x, ay), side(s, 0.8, 0.815));
       extrude(m, "axleBox", "z", ngon(8, r * 0.4, 0, x, ay), side(s, 0.815, 0.86));
     }
