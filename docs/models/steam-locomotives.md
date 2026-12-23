@@ -20,7 +20,7 @@ locomotive, as coupled behind it.
 | `veh-csd-433-0` | `csd_433_0`, `csd_433_0#2` (`csd_433`: same texture, simpler XML) | `livery`: `black`, `redLining` | 1'D1' tank, 12.06 m | - | 10,700 / 10,900 |
 | `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.95 m | - | 11,200 |
 | `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 13.0 m | 4 axles on bogies, 7.4 m | 11,900 / 3,500 |
-| `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 16.9 m | - | 12,200 |
+| `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 17.49 m | - | 15,990 |
 | `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
 | `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.95 m | 5 axles, 8.4 m | 11,400 / 4,500 |
 | `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | 1'C C Mallet, 15.1 m | 4 axles on bogies, 8.1 m | 14,400 / 3,000 |
@@ -28,7 +28,7 @@ locomotive, as coupled behind it.
 | `veh-csd-m112` | `csd_m112` | - | two-axle steam railcar, 8.4 m | - | 4,400 |
 
 Running numbers (`number` in each spec, on both cab sides and the smokebox
-door): `433.049`, `456.008` (illustrative), `475.179`, `477.013`, `498.106`,
+door): `433.049`, `456.008` (illustrative), `475.179`, `477.043`, `498.106`,
 `556.0510`, `636.001` and `386.001` (illustrative: the vlakosimdb titles name no
 unit) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
 number with a dot and no check digit; the stroke font gained `.` and `M`.
@@ -111,6 +111,9 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
   vlakosimdb (an engine 1.5 m too long, a 5.0 m chimney, box-shaped deflectors, a
   four-axle tender); its landmark tolerances are widened with the reason beside
   each ([recognisable-steam.md](recognisable-steam.md#csd-498-1)).
+- **477.0**: redrawn from photographs of 477.043, which overrule vlakosimdb (0.6 m too
+  short, upright deflectors); its landmark tolerances are widened with the reason beside
+  each ([recognisable-steam.md](recognisable-steam.md#csd-477-0)).
 - **456.0, 636**: 1.32 m / 1.3 m coupled wheels and the strokes are read from
   the texture and the XML notches; no class article could be checked.
 - **Articulation**: the 636's leading axle and both its engines are turning units
