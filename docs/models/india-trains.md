@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inNamoBharat`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWag12b`, `inWp`, `inWg`, `inFairyQueen`, `inDhrB`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWag12b`, `inWp`, `inWg`, `inFairyQueen`, `inDhrB`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -10,7 +10,7 @@ The catalog had no Indian train before. Every design is filed under India.
 
 | id | title | kit | parameters | figures (game) |
 |---|---|---|---|---|
-| `proc-vehicle-ir-vande-bharat` | Vande Bharat | series, cab face (`inVandeBharat.ts`) | `unit`, `cars` 2 - 8, `livery` (`whiteBlue`, `saffron`) | 23 m cars, 3.24 m wide; 180 km/h |
+| `proc-vehicle-ir-vande-bharat` | Vande Bharat | series, own nose (`inVandeBharat.ts`) | `unit`, `cars` 2 - 8, `livery` (`whiteBlue`, `saffron`) | 23 m cars, 3.24 m wide; 180 km/h |
 | `proc-vehicle-ncrtc-namo-bharat` | Namo Bharat | series, cab face (`inNamoBharat.ts`) | `unit`, `cars` 2 - 6 | 22.5 m end and 22.0 m cars, 3.2 m wide, three doors a side; 180 km/h |
 | `proc-vehicle-ir-mumbai-emu` | Mumbai suburban EMU | series, cab face (`generator/inMumbaiEmu.ts`) | `unit`, `cars` 2 - 6, `livery` (`std`, `alt`) | 20.75 m cars, four wide doorways a side; 100 km/h |
 | `proc-vehicle-ir-memu` | IR MEMU | series, cab face (`generator/inMemu.ts`) | `unit`, `cars` 2 - 8, `livery` (`std`, `alt`) | 21.3 m cars, buffers; pantograph on the motor coaches; 110 km/h |
@@ -33,15 +33,14 @@ The catalog had no Indian train before. Every design is filed under India.
 
 ## Deviations
 
-- **Vande Bharat.** The end car's cab is a cab face (`generator/inVandeBharat.ts`) measured from the
-  photographs in `assets/ir-vande-bharat/`: the bulbous coupler cover (about 45 % of the face over the
-  skirt) with its centre seam, the emblem plate, long slanted lamp slots along the cover's edges (tail
-  and head lamp), the windscreen raked about 64 degrees in a black surround, the display in a narrower
-  black band over it, the dome lamp; the blue (or saffron) swoosh up the corners into the roof band,
-  also on the distant model's face (`lodPaint`; dropped from the 8-car train's 500 triangles); the
-  dark skirt under the cover, curving with it. Plug doors at both ends of every car, the crew door, big
-  panes; pantographs on the third and third-from-last cars (the transformer trailers). The nose's lengths
-  come from a slightly oblique photo (about 10 % uncertain); the IR roundel is a plain two-colour disc.
+- **Vande Bharat.** The 2022 shape in both liveries (`generator/inVandeBharat.ts`): its nose
+  (`inVandeBharatNose.ts`) is one skin measured with cameras fitted to nine views, the paint cut
+  along smooth edges: the deep black forehead with display, dome lamp and markers over a trapezoid
+  windscreen, pointed lamp units, the slim band beside them (blue, or saffron with a taupe strip and the
+  arch over the train's name), emblem plate, cover and deflector. `inVandeBharatCar.ts`: crew door,
+  slants and marks, doors down to the hem, air conditioners, underfloor cases, the bogie (kit fields
+  `drawBogie`, `wholeSkirt`). Pantographs on the third and third-from-last cars; photographed numbers.
+  Test: `test/face-ir-vande-bharat.test.ts`.
 - **Namo Bharat.** Its own module, `generator/inNamoBharat.ts`, the cab a cab face read from three
   front three-quarter photographs (`assets/ncrtc-namo-bharat/SOURCES.md`): the rounded bumper standing
   out at the bottom with the NCRTC lettering, the black windscreen from the lamps at 2.2 m to the crown,

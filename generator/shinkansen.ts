@@ -358,6 +358,10 @@ export interface ShinkansenSeries {
   powerCar?: SeriesPowerCar;
   /** Fittings of the series' own, drawn in place of the plain underfloor box (`rearEndCar`: a train's rear end car, drawn with the series' `rearEnd` layout). */
   fittings?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[]; rearEndCar?: boolean }) => void;
+  /** The series' own bogie at xc, drawn in place of the kit's under every car (not on Jacobs joints): the Vande Bharat's. */
+  drawBogie?: (m: MeshBuilder, xc: number) => void;
+  /** The skirt runs uncut over the bogies (default open over each): a hem above their frames, the Vande Bharat's. */
+  wholeSkirt?: boolean;
   /**
    * The leading end car's own fields over the series' (a lone end car is the leading one): a unit whose
    * motor car differs from its driving trailer at the other end (the DDZ's short mBk on three bogies
@@ -596,7 +600,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       ...(end && !s.flatCab && !s.cabFace ? { front: s.nose, ...(s.single ? { rear: s.nose } : {}) } : {}),
       ...(end && s.flatCab && s.cabNose ? { front: s.cabNose, ...(s.single ? { rear: s.cabNose } : {}) } : {}),
       // a crown rising behind a cab face: a nose of the body's full plan whose crown table ends past the join
-      ...(end && s.cabFace && s.endCrown ? { front: { len: 1e-3, tip: 1, power: 2, C: s.endCrown, S: [[0, s.S]] } } : {}), cuts: jacobsCuts(s, end, L, tr, reach, joint), edges: [], step: 1.0, noseStep: end && s.cabFace && s.endCrown ? (s.endCrownStep ?? 0.25) : s.roofWells && !power ? s.roofWells.step : 0.25,
+      ...(end && s.cabFace && s.endCrown ? { front: { len: 1e-3, tip: 1, power: 2, C: s.endCrown, S: [[0, s.S]] } } : {}), cuts: s.wholeSkirt ? [] : jacobsCuts(s, end, L, tr, reach, joint), edges: [], step: 1.0, noseStep: end && s.cabFace && s.endCrown ? (s.endCrownStep ?? 0.25) : s.roofWells && !power ? s.roofWells.step : 0.25,
       // a double-deck car's well: the belly, skirt top and bottom by d along the whole car (stations at the body's step)
       ...(s.lowWell && !power ? { front: wellNose(s, s.lowWell, end, L), noseStep: 1.0 } : {}),
       // the roof wells: a nose of the body's full plan at each inner end whose crown and shoulder tables rise to the roof
@@ -621,6 +625,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       frameTop: s.wheelbase > 0 ? wheelR + 0.4 : s.A + 0.03, frameBottom: wheelR + 0.08,
       frameZ: [0.92, 1.04], primary: s.wheelbase > 0 ? "coil" : "leaf", secondary: [-0.42, 0.42], secondaryZ: 1.1, bolster: s.bolster ?? s.B,
     },
+    ...(s.drawBogie ? { drawTruck: s.drawBogie } : {}),
     coupler: s.endCoupler === "buffers" ? "buffers" : "centre", couplerY: couplerOf(s), ...(s.bufferBeam === false ? { bufferBeam: false } : {}), ...(s.bufferHeadShape ? { bufferHeadShape: s.bufferHeadShape } : {}),
     gap: [end ? frontGap(s, true) : GAP, twoCabs(s) ? frontGap(s, true) : GAP],
     // a Jacobs bogie's skirt cut reaches in from the joint: the cabin stops short of it

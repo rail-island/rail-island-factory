@@ -204,7 +204,7 @@ combinations hashed before and after):
 
   `lodGlass` gives the distant model's windscreen (half width, heights) where the windscreen is
   `paint`, not a pane (the E6); `lodPaint` adds painted fields to the distant model's face (lateral
-  span, heights, paint) after its glass, a livery's corners (the Vande Bharat's swoosh; none by default);
+  span, heights, paint) after its glass, a livery's corners (the Vande Bharat's band; none by default);
 
 - a cab face's `reshape` - its depth reshaped across the face (`cabNose.ts`; the distant model keeps the
   plain slices): the N700S's canopy, valleys and wing crests, the E6's canopy cab; a livery sweep's `face` paints it on the face's
@@ -235,6 +235,7 @@ combinations hashed before and after):
   front, height], a crown-only nose of the body's full plan): the 500's roof reaching full height behind its
   first door; `endCrownStep` - the body's slice spacing along that crown table (default 0.25 m; the ICE 4's
   1.0 m: its end car's roof rising 11 to 12 m behind the join would otherwise cost 2,000 triangles of slices);
+  `drawBogie` - a bogie of the series' own in place of the kit's, `wholeSkirt` - the skirt uncut over the bogies (the Vande Bharat);
   `bolster` - the height the body rests on the bogies' springs at (default `B`), for a skirt reaching below the
   bogie frames (the Iryo S-109, the CRH380A);
   `tiltSection` - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and

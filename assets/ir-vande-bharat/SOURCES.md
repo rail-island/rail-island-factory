@@ -10,12 +10,16 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-vande-bharat-express-around-mumbai.jpg` | Vande Bharat Express around Mumbai.jpg | https://commons.wikimedia.org/wiki/File:Vande_Bharat_Express_around_Mumbai.jpg | Harshul12345 | CC BY-SA 4.0 | white-blue unit (Vande Bharat 2.0) front three-quarter: the face (coupler cover, emblem plate, lamp slots, windscreen, display, dome lamp), the blue swoosh and roof band, the end car's side (cab window, crew door, narrow window, first door about 9 m behind the tip), doors at both ends of every car, bogie positions; about 86 px/m across the face |
-| `photo-indian-railways-orange-vande-bharat-at-bengaluru.jpg` | Indian Railways Orange Vande Bharat at Bengaluru.jpg | https://commons.wikimedia.org/wiki/File:Indian_Railways_Orange_Vande_Bharat_at_Bengaluru.jpg | ActStuffOGWiki | CC BY 4.0 | saffron and grey livery head on: saffron coupler cover, grey band across at the lamps, black windscreen surround, saffron corners, grey dome |
-| `photo-new-jalpaiguri-patna-saffron-grey-mini-vande-bharat-transet-.jpg` | New Jalpaiguri Patna Saffron Grey Mini Vande Bharat Transet 2024-03-04-061128.jpg | https://commons.wikimedia.org/wiki/File:New_Jalpaiguri_Patna_Saffron_Grey_Mini_Vande_Bharat_Transet_2024-03-04-061128.jpg | Arjun Arvind (Brother) | CC BY-SA 4.0 | saffron and grey livery three-quarter: grey sides, saffron stripe under the windows and saffron above them to the roof, saffron doors, the nose's saffron running back along the cab's lower side |
-| `photo-vande-bharat-express-coaches.jpg` | Vande Bharat Express coaches.jpg | https://commons.wikimedia.org/wiki/File:Vande_Bharat_Express_coaches.jpg | Ravi Dwivedi | CC BY-SA 4.0 | intermediate car side-on (coach 235371): big panes with thin pillars, sill about 2.0 m and head about 3.0 m (about 215 px/m), the blue line under the windows, the blue roof band |
-| `photo-vb-express-in-lonavala.jpg` | VB Express in Lonavala.jpg | https://commons.wikimedia.org/wiki/File:VB_Express_in_Lonavala.jpg | Hexatron93 | CC BY-SA 4.0 | end car nearly side-on: nose profile and rake (about 97 px/m along the nose, 131 px/m in height; windscreen foot 2.4 m at 1.0 m behind the tip, head 3.55 m at 3.0 m, roof at full height about 4.6 m), the swoosh about 0.75 m wide, the cab side window's raked front edge |
-| `photo-vande-bharat-express-at-anand-vihar-terminal.jpg` | Vande Bharat Express at Anand Vihar Terminal.jpg | https://commons.wikimedia.org/wiki/File:Vande_Bharat_Express_at_Anand_Vihar_Terminal.jpg | Ravi Dwivedi | CC BY-SA 4.0 | white-blue unit (Vande Bharat 1.0) close front three-quarter: the coupler cover's centre seam and width, the emblem plate, the lamp slot with head and tail lamp, the white strip between the windscreen surround and the blue |
+| `photo-mini-vande-bharat-blue-white-livery.jpg` | Mini Vande Bharat Blue-White livery.jpg | https://commons.wikimedia.org/wiki/File:Mini_Vande_Bharat_Blue-White_livery.jpg | Sameer2905 | CC BY-SA 4.0 | MAIN, white and blue, three-quarter from the left: every paint edge of the nose (panel, band, lamp unit, name), crew door, badge, lone window, doors, window band (car IR 232995) |
+| `photo-blue-white-and-saffron-grey-vande-bharat-express-trains.jpg` | Blue-White and Saffron-Grey Vande Bharat Express trains.jpg | https://commons.wikimedia.org/wiki/File:Blue-White_and_Saffron-Grey_Vande_Bharat_Express_trains.jpg | Sameer2905 | CC BY-SA 4.0 | MAIN, both liveries' cab ends in true side elevation: the nose's outline, hem, joint, cab window, horns and ventilators |
+| `photo-mini-vande-bharat-saffron-grey-livery.jpg` | Mini Vande Bharat Saffron-Grey livery.jpg | https://commons.wikimedia.org/wiki/File:Mini_Vande_Bharat_Saffron-Grey_livery.jpg | Sameer2905 | CC BY-SA 4.0 | MAIN, saffron, the whole car from the right: the arch, slants and slashes, the bogies and underfloor, the number IR 241555 (read on the original at 3840 px) |
+| `photo-kalaburagi-smvt-bengaluru-vande-bharat-express.jpg` | Kalaburagi - SMVT Bengaluru Vande Bharat Express.jpg | https://commons.wikimedia.org/wiki/File:Kalaburagi_-_SMVT_Bengaluru_Vande_Bharat_Express.jpg | Sameer2905 | CC BY-SA 4.0 | MAIN, saffron front three-quarter: forehead with display, dome lamp and markers, wipers, emblem plate, lamp unit, deflector |
+| `photo-mini-vande-bharat-express-at-yesvantpur-jn.jpg` | Mini Vande Bharat Express at Yesvantpur Jn.jpg | https://commons.wikimedia.org/wiki/File:Mini_Vande_Bharat_Express_at_Yesvantpur_Jn.jpg | Sameer2905 | CC BY-SA 4.0 | white and blue set: the number IR 235557 (read on the original at 3840 px), roof gear, joints, deflector |
+| `photo-vande-bharat-express-at-anand-vihar-terminal.jpg` | Vande Bharat Express at Anand Vihar Terminal.jpg | https://commons.wikimedia.org/wiki/File:Vande_Bharat_Express_at_Anand_Vihar_Terminal.jpg | Ravi Dwivedi | CC BY-SA 4.0 | white and blue from ahead: emblem plate and its catches, lamp unit with the red lamp lit, the band on the cover's corner, deflector |
+| `photo-indian-railways-orange-vande-bharat-at-bengaluru.jpg` | Indian Railways Orange Vande Bharat at Bengaluru.jpg | https://commons.wikimedia.org/wiki/File:Indian_Railways_Orange_Vande_Bharat_at_Bengaluru.jpg | ActStuffOGWiki | CC BY 4.0 | saffron head on, checks the front's widths |
+| `photo-new-jalpaiguri-patna-saffron-grey-mini-vande-bharat-transet-.jpg` | New Jalpaiguri Patna Saffron Grey Mini Vande Bharat Transet 2024-03-04-061128.jpg | https://commons.wikimedia.org/wiki/File:New_Jalpaiguri_Patna_Saffron_Grey_Mini_Vande_Bharat_Transet_2024-03-04-061128.jpg | Arjun Arvind (Brother) | CC BY-SA 4.0 | saffron set, three-quarter: the intermediate cars' paint |
+| `photo-vande-bharat-express-coaches.jpg` | Vande Bharat Express coaches.jpg | https://commons.wikimedia.org/wiki/File:Vande_Bharat_Express_coaches.jpg | Ravi Dwivedi | CC BY-SA 4.0 | intermediate car (235371): panes and pillars, display, roundel, the blue line, the tucked lower side |
+| `photo-vande-bharat-express-around-mumbai.jpg` | Vande Bharat Express around Mumbai.jpg | https://commons.wikimedia.org/wiki/File:Vande_Bharat_Express_around_Mumbai.jpg | Harshul12345 | CC BY-SA 4.0 | an earlier paint with a white forehead: used for the running gear and underfloor only |
 
 ## Figures
 
@@ -23,9 +27,12 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 - Wheels 952 mm; bogie centres 14.9 m (LHB-derived bogies); the end car's leading bogie under the crew door.
 - Pantographs on the intermediate trailer cars that carry the transformers (DTC-MC-TC-MC units), never on
   the driving cars: in the 8-car train the third and the sixth car.
-- Running numbers: train numbers 22436 (Varanasi - New Delhi, white and blue) and 20901 (saffron), unchanged.
+- Coach numbers photographed: IR 235557 (white and blue), IR 241555 (saffron).
 
 ## Notes
 
-- No orthographic side photograph of the end car was found: the nose's profile comes from the Lonavala
-  photo (taken at a slight angle; lengths about 10 % uncertain), checked against the three-quarter views.
+- The model shows the 2022 shape with the deep black forehead, which every photograph of both liveries
+  here has but the Mumbai one (the same shape, earlier paint).
+- Measured by cameras fitted at once to nine views in eight photographs (points seen in several of them,
+  wheels on the rail, 23 m cars): 1 to 2.5 px rms, 3.6 px in the blurred Lonavala one (File:VB_Express_in_Lonavala.jpg),
+  no longer kept here. The nose is 3.5 m from its tip to the joint.
