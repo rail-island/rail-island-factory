@@ -1,7 +1,7 @@
 # World trucks
 
 **Covers** - the 100 trucks and lorries from around the world on the world truck kit: the kit's `TruckSpec` (cab library, chassis and axle layouts, bodies, trailers), the chain of trailers in the rig and its clearances, the steered axles, the low detail, the parameters, game properties, OpenTTD figures and sounds, references, deviations and tests.
-**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/truckKit.ts`, `generator/truckBodies.ts`, `generator/worldTruckPresets.ts`, `generator/worldTrucks.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `generator/westernStar4900.ts`, `generator/usTruckParts.ts`, `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/truckGranite.ts`, `generator/ivecoSWay.ts`, `generator/peterbilt379.ts`, `generator/kenworthC500.ts`, `generator/kenworthW900.ts`, `generator/rig.ts`, `generator/vehicleParts.ts` (`steeredWheels`, `plate`, `arc`), `generator/lodKit.ts` (`fitLod`), `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts` (`truckFeatures`), `test/worldTrucks.test.ts`, `test/rig.test.ts`, `test/worldFleet.test.ts`
 **See also** - [world-trucks-detail.md](world-trucks-detail.md), [loads.md](loads.md), [trucks.md](trucks.md) (the reproduced trucks and their cab shell, which the kit's shell follows), [vehicles.md](vehicles.md) (the American truck), [vehicle-rig.md](vehicle-rig.md), [world-fleet.md](world-fleet.md) (references, data checks, the sweep sample), [lod.md](lod.md), [openttd-figures.md](openttd-figures.md), [sounds.md](sounds.md), [../specs/2026-11-05-world-vehicle-fleet-list.md](../specs/2026-11-05-world-vehicle-fleet-list.md)
 
 ## The designs
@@ -82,7 +82,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-mack-granite-dump` | Mack Granite Dump Truck | hood/square (granite), 6x4 | - | 8.17 x 3.04 x 3.53 | 2002 / 14 COAL | 3,604 |
 | `veh-international-transtar` | International Transtar Cabover | cabover, 6x4, semi | body: dryVan, tank | 16.86 x 3.16 x 4.10 | 1968 / 20 GOOD | 3,172 |
 | `veh-international-acco` | International ACCO | cabover, 6x4 | body: dropside, tipper | 7.60 x 2.89 x 2.89 | 1965 / 10 GOOD | 2,164 |
-| `veh-western-star-4900` | Western Star 4900 | own cab (photoDraw), 6x4, semi | body: dryVan, flatbed | 22.10 x 3.05 x 4.10 | 1990 / 20 GOOD | 4,260 |
+| `veh-western-star-4900` | Western Star 4900 | own cab (photoDraw), 6x4, semi | body: dryVan, flatbed | 22.10 x 2.79 x 4.10 | 1990 / 20 GOOD | 8,864 |
 | `veh-volvo-vnl` | Volvo VNL 860 | hood/aero, 6x4, semi | body: dryVan, reefer | 22.73 x 3.16 x 4.10 | 2018 / 20 GOOD | 3,444 |
 | `veh-tesla-semi` | Tesla Semi | cabover, 6x4, semi | body: dryVan, reefer | 20.61 x 3.18 x 4.10 | 2022 / 19 GOOD | 3,052 |
 | `veh-ford-model-tt` | Ford Model TT | bonnet/square, 4x2 | body: stake, box | 4.70 x 2.09 x 2.29 | 1917 / 1 GOOD | 1,874 |
@@ -118,21 +118,14 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-man-cla` | MAN CLA | cabover, 6x4 | body: tipper, dropside | 8.60 x 3.17 x 3.09 | 2006 / 18 COAL | 2,282 |
 | `veh-mb-econic` | Mercedes-Benz Econic | cabover, 6x2 | body: refuse, sweeper | 9.00 x 3.22 x 3.52 | 1998 / 10 GOOD | 1,958 |
 
-**Western Star 4900** (`generator/westernStar4900.ts`, drawn through the kit's `photoDraw` hook) is
-modelled on the 4900EX/SA/SF and dump truck photographs in `assets/western-star-4900/`: the
-set-back front axle 1.05 m behind the bumper's face under deep fenders arched over the wheel (the
-arch 4 cm outside the steered tyre's sweep), the twin rectangular head lamps in a chrome bezel low in
-the fender noses and the indicator above them, the hood tapering from 2.04 m at the cowl to 1.6 m at
-the grille and falling from 2.09 m to 1.93 m, the 1.32 x 1.04 m chrome grille surround with its fine
-vertical bars, centre bar and emblem, the wrap-round chrome bumper (0.42-0.88 m), the chrome air
-cleaners with their lamp strips on the cowl, the split flat windscreen under the chrome visor and its
-five lamps, the West Coast and the fender-stalk convex mirrors, the cab 1.2 m long (BBC 3.1 m), the
-72 in high-roof (Stratosphere) sleeper whose crown rises from the cab roof to 3.9 m, the stacks
-with their heat shields beside the sleeper's front (held to 4.08 m), the step box under the door.
-Its flatbed (deck 16.15 m long, its top 1.44 m, 2.5 m wide, as the kit's) adds the deep main beams
-dropping behind the king pin and rising over the tandem and the strap winches; its dry van the
-slider over the tandem and side markers. The flatbed is 4,560 triangles without its load; LOD 176
-(van) and 196 (flatbed, with its two load masses).
+**Western Star 4900** (`generator/westernStar4900.ts`, the kit's `photoDraw`, `ownFittings.truck` and `ownWheel` hooks): one
+truck, the maroon 4900EX no. 102 with the Stratosphere sleeper, measured from two photographs of it solved together (1 to 3 cm).
+The tall ridged grille under its raked cap, the deep straight bumper, the wide low twin lamps in the box of each flared fender, canister
+air cleaners, stacks in slotted shields with curved tips, the drop visor, the crowned roof, step boxes, tanks and ten-hole rolling wheels.
+The haulier's name and permit numbers are left out. The rear axles stand 0.18 m ahead of the photograph's, so that the trailer keeps
+its coupling point. Parts another US tractor can use are in `generator/usTruckParts.ts`. The flatbed's lumber,
+cement and logs are drawn here too, lighter than the kit's: the truck and its largest load come to 9,980 triangles; LOD 196.
+
 ## The kit
 
 A truck is a `TruckSpec` (`truckKit.ts`): its `livery` (colours by role: cab, cab2, body,
