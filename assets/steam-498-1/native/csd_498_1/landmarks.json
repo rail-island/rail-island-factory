@@ -14,8 +14,8 @@
    "nodes": [
     "wheelset-1/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 4,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 1.5 m too long, the model follows the dimensioned drawing (SOURCES.md)"
   },
   {
    "id": "driver-1",
@@ -30,8 +30,8 @@
    "nodes": [
     "wheelset-3/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 4,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 1.5 m too long, the model follows the dimensioned drawing (SOURCES.md)"
   },
   {
    "id": "driver-4",
@@ -46,8 +46,8 @@
    "nodes": [
     "wheelset-6/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 5,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 1.5 m too long, the model follows the dimensioned drawing (SOURCES.md)"
   },
   {
    "id": "trail-wheel",
@@ -62,8 +62,8 @@
    "nodes": [
     "wheelset-7/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 5,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 1.5 m too long, the model follows the dimensioned drawing (SOURCES.md)"
   },
   {
    "id": "chimney",
@@ -78,8 +78,8 @@
    "nodes": [
     "body/chimney"
    ],
-   "tolerancePixels": 4,
-   "uncertainty": "vlakosimdb top at 5.0 m, lowered to the 4.7 m envelope (deliberate)"
+   "tolerancePixels": 6,
+   "uncertainty": "vlakosimdb's chimney tops at 5.0 m, the drawing's at 4.49 m; the drawing wins"
   },
   {
    "id": "deflectors",
@@ -94,8 +94,8 @@
    "nodes": [
     "body/smoke-deflectors"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML pas"
+   "tolerancePixels": 13,
+   "uncertainty": "vlakosimdb paints upright plates down to the running board; the photographs show curved ones hung beside the smokebox, foot at 2.86 m; the photographs win"
   },
   {
    "id": "cab",
