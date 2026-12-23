@@ -1,7 +1,7 @@
 # Small and shunting diesels from vlakosimdb
 
 **Covers** - `veh-cd-704` (CD 704 / CSD T 234.0), `veh-cd-710` (CD 710 Rosnicka), `veh-cd-714` (CD 714), `veh-cd-742` (CD 740 / 742 / 743), `veh-db-212` (DB V 100 / 212) and `veh-muv-69` (MUV 69): what each design covers, the shared kit (boxes with tables by height, windows, grilles, railings, striped beams, rigid axles with rods), the native comparison, the deviations, what was left out and the tests.
-**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd710.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/db212Body.ts`, `generator/db212Under.ts`, `generator/muv69.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `test/face-db-212.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
+**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd704Body.ts`, `generator/cd704Under.ts`, `generator/cd710.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/db212Body.ts`, `generator/db212Under.ts`, `generator/muv69.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd704.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `test/face-db-212.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the shell and panel kit these build on), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -12,7 +12,7 @@ functions for the JS models).
 
 | id | parameter value | vlakosimdb model | number | look |
 |---|---|---|---|---|
-| `veh-cd-704` | `livery` `cd704` (default) | `cd_704` | 704 014-0 | dark blue, yellow band, grey frame |
+| `veh-cd-704` | `livery` `cd704` (default) | `cd_704` | 704 014-0 | blue, yellow band, grey frame |
 | | `t2380` | `csd_t238_0` | 704 518-0 | the same paint: the folder shares every BMP with cd_704 (the industrial T 238.0, later 704.5) |
 | `veh-cd-710` | - | `cd_710.620-6` | 710 620-6 | red, yellow band, red and white striped buffer beams, rods |
 | `veh-cd-714` | - | `cd_714` | 714 017-1 | blue hoods, red cab, red hood ends with the white arrow |
@@ -26,7 +26,7 @@ functions for the JS models).
 
 | id | over buffers | running gear | wheels | height | triangles |
 |---|---|---|---|---|---|
-| `veh-cd-704` | 7.50 m | two axles, 3.20 m | 1.00 m | 3.72 m (horn) | 5,300 to 5,400 |
+| `veh-cd-704` | 7.50 m | two axles, 3.20 m | 1.00 m | 3.74 m (exhaust) | 15,500 |
 | `veh-cd-710` | 9.44 m | three rod-coupled axles, 2.2 + 2.0 m | 1.00 m | 3.78 m | 6,500 |
 | `veh-cd-714` | 14.24 m | Bo'Bo', pivots 7.60 m, bogies 2.40 m | 1.00 m | 4.55 m (antenna) | 14,900 |
 | `veh-cd-742` | 13.60 m | Bo'Bo', pivots 6.70 m, bogies 2.40 m | 1.00 m | 4.48 m | 12,900 to 13,800 |
@@ -65,11 +65,13 @@ It builds on [cz-electrics.md](cz-electrics.md)'s `shell`, `surfacePanel`,
 
 ## The bodies
 
-- **CD 704**: the deck, a 2.0 m hood over the whole frame, the 2.8 m cab with
-  its flared, overhanging roof (the XML cab clips), three side windows (the
-  middle one the door's), two front and two rear windows, louvred hood doors,
-  the hood-end grille with white over red lamps, a buffer beam with the yellow
-  stripe, two axles with leaf springs.
+- **CD 704**: redrawn from photographs, not from the native drawing: square
+  hoods 2.1 m wide with tall horizontal louvres, one radiator grille off the
+  middle of the long end, two louvred doors in the short one, white over red
+  lamps in upright boxes and a big lamp on the hood's edge at both ends, the
+  sheet roof far over the 2.8 m cab; below, deep end plates with cut-out
+  yellow-edged steps, air tanks, sand boxes, axle arms and coil springs. Its own
+  modules: `cd704Body.ts`, `cd704Under.ts`; `test/face-cd704.test.ts` checks these.
 - **CD 710**: the hood arched on top with ends leaning back, the arched cab
   with the grey sun roof over it, the tall door window, louvres above the
   band, the big top lamp and two low lamps, the deep striped buffer beams,
@@ -99,7 +101,7 @@ It builds on [cz-electrics.md](cz-electrics.md)'s `shell`, `surfacePanel`,
 ## Comparison
 
 `smallDieselComparison.ts` measures the default build of each design (actual
-GLB vertices of named scopes, orthographically projected) against 6 to 17
+GLB vertices of named scopes, orthographically projected) against 6 to 16
 boxes per design annotated on the native BMPs
 (`assets/<folder>/native/landmarks.json`): the end at +X seen from ahead, and
 the side the native side texture is painted on (+Z; -Z for the 742 and the
@@ -108,9 +110,9 @@ generator/smallDieselReport.ts` writes each folder's `COMPARISON.md` and
 review views and overlays into `export/review/<id>/`; `--views <id> <dir>
 [k=v]` renders any combination. The first complete run against the final
 annotations recorded `native/baseline.json`. Mean absolute errors at this
-revision: 704 0.33, 710 0.49, 714 1.16, 742 1.48, 212 1.16, MUV 69 0.47
+revision: 704 1.39, 710 0.49, 714 1.16, 742 1.48, 212 1.16, MUV 69 0.47
 percentage points; every box is within its stated tolerance. The 742 keeps only
-the 6 boxes, and the 714 and the 212 the 8, their photographs agree with: they
+the 6 boxes, the 714 and the 212 the 8 and the 704 the 13 their photographs agree with: they
 contradict the drawings' hoods, cabs and paint, and the photographs win
 ([742](../../assets/cd-742/SOURCES.md), [714](../../assets/cd-714/SOURCES.md),
 [212](../../assets/db-212/SOURCES.md)).

@@ -1,7 +1,7 @@
 # CD 704 / CSD T 234.0 source references
 
 **Covers** - provenance of the CKD two-axle shunter's native files, its dimensions, the coordinate conversion and the reconstruction choices.
-**Code** - `generator/cd704.ts`, `generator/smallDieselKit.ts`, `generator/smallDieselComparison.ts`, `native/landmarks.json`
+**Code** - `generator/cd704.ts`, `generator/cd704Body.ts`, `generator/cd704Under.ts`, `generator/smallDieselComparison.ts`, `native/landmarks.json`
 **See also** - [photographs](PHOTOS.md), [comparison](COMPARISON.md), [the model's reference](../../docs/models/small-diesels.md)
 
 ## Original evidence
@@ -59,6 +59,14 @@ Both check digits by the 1988 scheme.
 
 ## Deviations
 
+- The model is redrawn from the photographs (PHOTOS.md), measured in
+  `generator/cd704Body.ts` and `generator/cd704Under.ts`. Against the native
+  profiles above: 6.2 m over the end plates and 6.1 m of hood instead of 6.5 m,
+  hoods 2.1 m wide with square edges, panes from 2.41 m, a red number plate
+  0.22 m high, the yellow bar 2.2 m wide under the end plate. The landmarks of
+  the hood's length, the plate and the bar were dropped for that.
+- Neither number is photographed in this paint: 704 014-0 is blue and white
+  (2025) and 704 518-0 green, white and black; the T 238.0 in the blue and
+  yellow has an illegible number.
+
 - The native wheels stand 3.4 m apart; the model uses the published 3.20 m.
-- Louvred doors on the hood sides and the hood-end grille follow the
-  photographs; the native texture only hints at them.
