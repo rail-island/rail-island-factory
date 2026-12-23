@@ -33,7 +33,36 @@ export const RUNNING_SPEED = 5;
 export const RUNNING_CLIP = "running";
 
 /** The z planes of the gear, outward from the wheel's back face (metres from the centre line). */
-const Z = {
+export interface GearPlanes {
+  tyre0: number;
+  tyre1: number;
+  spoke0: number;
+  spoke1: number;
+  hub1: number;
+  weight0: number;
+  weight1: number;
+  boss1: number;
+  coupling0: number;
+  coupling1: number;
+  main0: number;
+  main1: number;
+  crosshead0: number;
+  returnCrank0: number;
+  returnCrank1: number;
+  eccentric0: number;
+  eccentric1: number;
+  link0: number;
+  link1: number;
+  radius0: number;
+  radius1: number;
+  lever0: number;
+  lever1: number;
+  union0: number;
+  union1: number;
+}
+
+/** The kit's own planes. */
+const Z: GearPlanes = {
   tyre0: 0.68,
   tyre1: 0.815,
   spoke0: 0.71,
@@ -118,6 +147,13 @@ export interface SteamEngine {
    * where a long piston rod sets the slide bars further back (the DRG 01's 0.68).
    */
   gap?: number;
+  /**
+   * Where the valve gear's joints sit, for a linkage of other proportions than the kit's (the DHR B
+   * class's small one): how far the crosshead's drop arm hangs below it (0.3 m by default), the radius
+   * rod's pin over the valve spindle (0.14; negative below it), the die block over the link's trunnion
+   * (0.17; negative below it).
+   */
+  linkage?: { armDrop: number; leverTop: number; die: number };
   /** A suffix telling the engines of an articulated locomotive apart ("front", "rear"). */
   name?: string;
 }
@@ -125,6 +161,8 @@ export interface SteamEngine {
 export interface RunningGearSpec {
   wheels: SteamWheel[];
   engines: SteamEngine[];
+  /** The gear's own z planes, for an engine whose motion stands closer in than the kit's (the DHR B class). The kit's by default. */
+  planes?: GearPlanes;
   /** The z of the cylinders' axes (right side; mirrored left). */
   cylinderZ: number;
   /** The wheel the cycle is one turn of: the main driver, or a tender's first axle. */
@@ -291,17 +329,17 @@ class EngineSide {
   // valve gear
   readonly trunnion: P2 = [0, 0];
   readonly footR: number = 0.36;
-  readonly dieR = 0.17;
+  readonly dieR: number = 0.17;
   readonly eccentricR: number;
   readonly eccentricRod: number = 0;
   readonly valveY: number = 0;
-  readonly leverTopA = 0.14;
+  readonly leverTopA: number = 0.14;
   readonly leverFootB: number = 0;
   readonly radiusRod: number = 0;
   readonly unionLink: number = 0;
   /** The combination lever's model x with the valve at mid stroke. */
   readonly leverX: number = 0;
-  readonly armDrop = 0.3;
+  readonly armDrop: number = 0.3;
   private last: { psi: number; xs: number; lam: number } | null = null;
   /** An inclined cylinder: the unit axis from the driving axle out to the cylinder, its ends' distances along it. */
   readonly incline: { u: P2; near: number; far: number } | null = null;
@@ -330,6 +368,11 @@ class EngineSide {
     this.mainRod = Math.hypot(this.crossheadMid - axle[0], e.cylinder.y - axle[1]);
     this.pistonRod = Math.min(this.gap + 2 * e.crank + 0.08, this.gap + Math.abs(far - near) - 0.05);
     this.eccentricR = 0.45 * e.crank;
+    if (e.linkage) {
+      this.dieR = e.linkage.die;
+      this.leverTopA = e.linkage.leverTop;
+      this.armDrop = e.linkage.armDrop;
+    }
     if (e.valveGear) {
       this.valveY = e.valve?.y ?? e.cylinder.y + e.cylinder.r + 0.17;
       if (e.trunnion?.foot !== undefined) this.footR = e.trunnion.foot;
@@ -483,6 +526,8 @@ function stud(m: MeshBuilder, mat: string, s: number, p: P2, r: number, z0: numb
 export class RunningGear {
   readonly sides: Array<{ engine: SteamEngine; index: number; s: number; side: EngineSide }> = [];
   readonly duration: number;
+  /** The planes this gear is drawn in: the kit's, or the spec's own. */
+  private readonly Z: GearPlanes;
   readonly times: number[];
   private readonly tracks: AnimationTrack[] = [];
   /** Per turning unit, the bogie node `drawUnit` drew it into and the moving parts it drew there. */
@@ -490,6 +535,7 @@ export class RunningGear {
 
   constructor(readonly spec: RunningGearSpec, readonly X: (x: number) => number, readonly units: readonly TurningUnit[] = []) {
     this.unitBogies = units.map(() => null);
+    this.Z = spec.planes ?? Z;
     units.forEach((u, k) => {
       for (const e of u.engines) for (const i of spec.engines[e]!.coupled) if (!u.wheels.includes(i)) throw new Error(`turning unit ${k}: engine ${e}'s wheel ${i} is not in it`);
     });
@@ -577,7 +623,7 @@ export class RunningGear {
         const xa = es.d > 0 ? near : near;
         const xb = near - es.d * (es.gap + 2 * engine.crank + 0.22);
         const [b0, b1] = [Math.min(xa, xb), Math.max(xa, xb)];
-        for (const dy of this.spec.ownGuides ? [] : [0.115, -0.115]) block(m, "rod", b0, b1, y + dy - 0.025, y + dy + 0.025, ...side(s, Z.crosshead0 + 0.03, z + 0.06));
+        for (const dy of this.spec.ownGuides ? [] : [0.115, -0.115]) block(m, "rod", b0, b1, y + dy - 0.025, y + dy + 0.025, ...side(s, this.Z.crosshead0 + 0.03, z + 0.06));
         // the motion bracket closing the bars' far end
         const xm = xb - es.d * 0.04;
         if (!this.spec.ownGuides) block(m, "black", Math.min(xm, xb), Math.max(xm, xb), y - 0.2, y + 0.6, ...side(s, 0.62, z + 0.07));
@@ -586,10 +632,10 @@ export class RunningGear {
           // the link's trunnion bracket hangs from the motion bracket
           if (engine.trunnion) {
             // a link set back over a driver: a hanger from the running board, clear of the wheel's face
-            block(m, "black", tx - 0.06, tx + 0.06, ty - 0.07, ty + 0.2, ...side(s, 1.02, Z.link0 - 0.004));
+            block(m, "black", tx - 0.06, tx + 0.06, ty - 0.07, ty + 0.2, ...side(s, 1.02, this.Z.link0 - 0.004));
           } else {
-            block(m, "black", tx - 0.06, tx + 0.06, ty - 0.07, ty + 0.07, ...side(s, 0.62, Z.link0 - 0.004));
-            block(m, "black", Math.min(tx, xm) , Math.max(tx, xm), ty + 0.07, ty + 0.15, ...side(s, 0.62, Z.link0 - 0.004));
+            block(m, "black", tx - 0.06, tx + 0.06, ty - 0.07, ty + 0.07, ...side(s, 0.62, this.Z.link0 - 0.004));
+            block(m, "black", Math.min(tx, xm) , Math.max(tx, xm), ty + 0.07, ty + 0.15, ...side(s, 0.62, this.Z.link0 - 0.004));
           }
           // the valve spindle's guide behind the chest
           const gx = near - es.d * 0.05;
@@ -690,7 +736,7 @@ export class RunningGear {
         m.axleAt(X, ay);
         m.scope("axle", () => {
           const axle = ngon(outer ? 6 : 8, 0.085, 0, X, ay);
-          m.sweep("steel", "z", axle, -Z.tyre0 - 0.004, axle, Z.tyre0 + 0.004, !outer);
+          m.sweep("steel", "z", axle, -this.Z.tyre0 - 0.004, axle, this.Z.tyre0 + 0.004, !outer);
         });
         for (const s of [1, -1]) {
           m.scope(s > 0 ? "right wheel" : "left wheel", () => {
@@ -739,20 +785,20 @@ export class RunningGear {
         link("coupling-rod", (p) => crankAt(back, p), (p) => crankAt(front, p), () => {
           const a = crankAt(back, rest);
           const b = crankAt(front, rest);
-          if (spec.rodShape) return spec.rodShape(m, s, "coupling-rod", [...xs].sort((p, q) => q - p).map((x) => crankAt(x, rest)), Z.coupling0, Z.coupling1);
+          if (spec.rodShape) return spec.rodShape(m, s, "coupling-rod", [...xs].sort((p, q) => q - p).map((x) => crankAt(x, rest)), this.Z.coupling0, this.Z.coupling1);
           const mat = spec.couplingMat ?? "rod";
           const half = spec.rodHalf?.coupling ?? 0.06;
-          bar(m, mat, s, a, b, half, half, Z.coupling0, Z.coupling1, false, flat);
+          bar(m, mat, s, a, b, half, half, this.Z.coupling0, this.Z.coupling1, false, flat);
           if (outer && spec.wheelBacks) {
-            const z = s * Z.coupling0;
+            const z = s * this.Z.coupling0;
             m.facets(mat, [[a[0], a[1] - half, z], [b[0], b[1] - half, z], [b[0], b[1] + half, z], [a[0], a[1] - half, z], [b[0], b[1] + half, z], [a[0], a[1] + half, z]], [0, 0, -s]);
           }
           for (const x of xs) {
             if (flat) {
-              stud(m, mat, s, crankAt(x, rest), 0.1, Z.coupling0, Z.coupling1 + 0.004, 10);
+              stud(m, mat, s, crankAt(x, rest), 0.1, this.Z.coupling0, this.Z.coupling1 + 0.004, 10);
               continue;
             }
-            pin(m, mat, s, crankAt(x, rest), Math.max(0.1, half * 1.5), Z.coupling0 - 0.004, Z.coupling1 + 0.004, 12);
+            pin(m, mat, s, crankAt(x, rest), Math.max(0.1, half * 1.5), this.Z.coupling0 - 0.004, this.Z.coupling1 + 0.004, 12);
           }
         }, false);
       }
@@ -770,8 +816,8 @@ export class RunningGear {
           return;
         }
         const z = spec.cylinderZ;
-        if (spec.rodShape) spec.rodShape(m, s, "crosshead", [[cx, cy]], Z.crosshead0, z + 0.035);
-        else block(m, "steel", cx - 0.17, cx + 0.17, cy - 0.085, cy + 0.085, ...side(s, Z.crosshead0, z + 0.035));
+        if (spec.rodShape) spec.rodShape(m, s, "crosshead", [[cx, cy]], this.Z.crosshead0, z + 0.035);
+        else block(m, "steel", cx - 0.17, cx + 0.17, cy - 0.085, cy + 0.085, ...side(s, this.Z.crosshead0, z + 0.035));
         // the piston rod into the cylinder
         const rod = ngon(8, 0.045, 0, s * z, cy);
         const x2 = cx + es.d * es.pistonRod;
@@ -780,46 +826,46 @@ export class RunningGear {
         if (engine.valveGear) {
           // the drop arm for the union link
           const [ux, uy] = rest.unionPin!;
-          block(m, "steel", ux - 0.04, ux + 0.04, uy - 0.03, cy - 0.085, ...side(s, Z.union0 - 0.04, Z.union0 - 0.002));
-          pin(m, "steel", s, [ux, uy], 0.035, Z.union0 - 0.04, Z.union1 + 0.006);
+          block(m, "steel", ux - 0.04, ux + 0.04, uy - 0.03, cy - 0.085, ...side(s, this.Z.union0 - 0.04, this.Z.union0 - 0.002));
+          pin(m, "steel", s, [ux, uy], 0.035, this.Z.union0 - 0.04, this.Z.union1 + 0.006);
         }
       }, false);
       link("main-rod", (p) => p.crosshead, (p) => p.crank, () => {
-        if (spec.rodShape) return spec.rodShape(m, s, "main-rod", [rest.crosshead, rest.crank], Z.main0, Z.main1);
-        bar(m, spec.mainMat ?? "rod", s, rest.crosshead, rest.crank, spec.rodHalf?.main[0] ?? 0.055, spec.rodHalf?.main[1] ?? 0.08, Z.main0, Z.main1, true, flat);
+        if (spec.rodShape) return spec.rodShape(m, s, "main-rod", [rest.crosshead, rest.crank], this.Z.main0, this.Z.main1);
+        bar(m, spec.mainMat ?? "rod", s, rest.crosshead, rest.crank, spec.rodHalf?.main[0] ?? 0.055, spec.rodHalf?.main[1] ?? 0.08, this.Z.main0, this.Z.main1, true, flat);
       });
       if (engine.valveGear) {
         link("eccentric-rod", (p) => p.returnCrank!, (p) => p.linkFoot!, () => {
-          if (spec.rodShape) return spec.rodShape(m, s, "eccentric-rod", [rest.returnCrank!, rest.linkFoot!], Z.eccentric0, Z.eccentric1);
-          bar(m, spec.eccentricMat ?? "rod", s, rest.returnCrank!, rest.linkFoot!, 0.035, 0.03, Z.eccentric0, Z.eccentric1, true, flat);
+          if (spec.rodShape) return spec.rodShape(m, s, "eccentric-rod", [rest.returnCrank!, rest.linkFoot!], this.Z.eccentric0, this.Z.eccentric1);
+          bar(m, spec.eccentricMat ?? "rod", s, rest.returnCrank!, rest.linkFoot!, 0.035, 0.03, this.Z.eccentric0, this.Z.eccentric1, true, flat);
         });
         link("expansion-link", () => es.trunnion, (p) => p.linkFoot!, () => {
           const T = es.trunnion;
-          if (spec.rodShape) return spec.rodShape(m, s, "expansion-link", [T, rest.linkFoot!], Z.link0, Z.link1);
+          if (spec.rodShape) return spec.rodShape(m, s, "expansion-link", [T, rest.linkFoot!], this.Z.link0, this.Z.link1);
           // the curved link, slotted for the die block, from just above the die to the foot
           const pts: P2[] = [];
           const top = engine.trunnion?.foot === undefined ? -1.2 : -(es.dieR + 0.08) / es.footR;
           for (const k of [top, top / 2, 0, 0.6, 1.0]) pts.push([T[0] + k * 0.02 * es.d, T[1] - k * es.footR]);
-          for (let i = 0; i + 1 < pts.length; i++) bar(m, "rod", s, pts[i]!, pts[i + 1]!, 0.05, 0.05, Z.link0, Z.link1, false, flat);
-          pin(m, "steel", s, T, 0.055, Z.link0 - 0.004, Z.link1 + 0.004, 10);
+          for (let i = 0; i + 1 < pts.length; i++) bar(m, "rod", s, pts[i]!, pts[i + 1]!, 0.05, 0.05, this.Z.link0, this.Z.link1, false, flat);
+          pin(m, "steel", s, T, 0.055, this.Z.link0 - 0.004, this.Z.link1 + 0.004, 10);
         });
         link("radius-rod", (p) => p.die!, (p) => p.leverTop!, () => {
-          if (spec.rodShape) return spec.rodShape(m, s, "radius-rod", [rest.die!, rest.leverTop!], Z.radius0, Z.radius1);
-          bar(m, "rod", s, rest.die!, rest.leverTop!, 0.035, 0.03, Z.radius0, Z.radius1, true, flat);
+          if (spec.rodShape) return spec.rodShape(m, s, "radius-rod", [rest.die!, rest.leverTop!], this.Z.radius0, this.Z.radius1);
+          bar(m, "rod", s, rest.die!, rest.leverTop!, 0.035, 0.03, this.Z.radius0, this.Z.radius1, true, flat);
         });
         link("combination-lever", (p) => p.leverTop!, (p) => p.leverFoot!, () => {
-          if (spec.rodShape) return spec.rodShape(m, s, "combination-lever", [rest.leverTop!, rest.leverFoot!], Z.lever0, Z.lever1);
-          bar(m, "rod", s, rest.leverTop!, rest.leverFoot!, 0.035, 0.035, Z.lever0, Z.lever1, true, flat);
+          if (spec.rodShape) return spec.rodShape(m, s, "combination-lever", [rest.leverTop!, rest.leverFoot!], this.Z.lever0, this.Z.lever1);
+          bar(m, "rod", s, rest.leverTop!, rest.leverFoot!, 0.035, 0.035, this.Z.lever0, this.Z.lever1, true, flat);
         });
         link("union-link", (p) => p.unionPin!, (p) => p.leverFoot!, () => {
-          if (spec.rodShape) return spec.rodShape(m, s, "union-link", [rest.unionPin!, rest.leverFoot!], Z.union0, Z.union1);
-          bar(m, "rod", s, rest.unionPin!, rest.leverFoot!, 0.03, 0.03, Z.union0, Z.union1, true, flat);
+          if (spec.rodShape) return spec.rodShape(m, s, "union-link", [rest.unionPin!, rest.leverFoot!], this.Z.union0, this.Z.union1);
+          bar(m, "rod", s, rest.unionPin!, rest.leverFoot!, 0.03, 0.03, this.Z.union0, this.Z.union1, true, flat);
         });
         link("valve-spindle", (p) => p.spindle!, (p) => p.spindle!, () => {
           const [sx, sy] = rest.spindle!;
           const z = spec.cylinderZ;
           // the spindle crosshead pinned to the lever, the spindle into the chest
-          block(m, "steel", sx - 0.06, sx + 0.06, sy - 0.05, sy + 0.05, ...side(s, z - 0.05, Z.lever0 - 0.003));
+          block(m, "steel", sx - 0.06, sx + 0.06, sy - 0.05, sy + 0.05, ...side(s, z - 0.05, this.Z.lever0 - 0.003));
           const rod = ngon(8, 0.03, 0, s * z, sy);
           const x2 = sx + es.d * (engine.valve ? Math.abs(es.cyl.near - es.leverX) + 0.15 : 0.3);
           m.sweep("rod", "x", rod, Math.min(sx, x2), rod, Math.max(sx, x2));
@@ -837,9 +883,9 @@ export class RunningGear {
     const outer = this.spec.outerFacesOnly === true;
     m.scope("tyre", () => {
       const tread = this.spec.treadMat ?? "tyre";
-      if (!outer) return m.tube(phi === null ? this.spec.carryingTyreMat ?? "tyre" : "tyre", "z", X, ay, R, ri, ...side(s, Z.tyre0, Z.tyre1), n, -Math.PI / 2 + Math.PI / n);
+      if (!outer) return m.tube(phi === null ? this.spec.carryingTyreMat ?? "tyre" : "tyre", "z", X, ay, R, ri, ...side(s, this.Z.tyre0, this.Z.tyre1), n, -Math.PI / 2 + Math.PI / n);
       const [a, b] = [ngon(n, R, -Math.PI / 2 + Math.PI / n, X, ay), ngon(n, ri, -Math.PI / 2 + Math.PI / n, X, ay)];
-      const [z0, z1] = [s * Z.tyre0, s * Z.tyre1];
+      const [z0, z1] = [s * this.Z.tyre0, s * this.Z.tyre1];
       for (let k = 0; k < n; k++) {
         const [p, q, u, v] = [a[k]!, a[(k + 1) % n]!, b[(k + 1) % n]!, b[k]!];
         const [dx, dy] = [(p[0] + q[0]) / 2 - X, (p[1] + q[1]) / 2 - ay];
@@ -851,15 +897,15 @@ export class RunningGear {
     });
     const hubR = Math.max(0.13, R * 0.2);
     const lean = this.spec.leanWheels === true;
-    m.scope("hub", () => outer ? stud(m, mat, s, [X, ay], hubR, Z.tyre0 + 0.01, Z.hub1, 10) : pin(m, mat, s, [X, ay], hubR, Z.tyre0 + 0.01, Z.hub1, lean ? 8 : w.spokes >= 8 ? w.spokes : 12));
+    m.scope("hub", () => outer ? stud(m, mat, s, [X, ay], hubR, this.Z.tyre0 + 0.01, this.Z.hub1, 10) : pin(m, mat, s, [X, ay], hubR, this.Z.tyre0 + 0.01, this.Z.hub1, lean ? 8 : w.spokes >= 8 ? w.spokes : 12));
     const cap = this.spec.hubCap;
     if (cap) m.scope("hub cap", () => {
       const ring = ngon(10, hubR * (this.spec.hubCapShare ?? 0.88), Math.PI / 10, X, ay);
       const face: Vec3[] = [];
-      for (let k = 1; k < 9; k++) for (const p of [ring[0]!, ring[k]!, ring[k + 1]!]) face.push([p[0], p[1], s * (Z.hub1 + 0.006)]);
+      for (let k = 1; k < 9; k++) for (const p of [ring[0]!, ring[k]!, ring[k + 1]!]) face.push([p[0], p[1], s * (this.Z.hub1 + 0.006)]);
       m.facets(cap, face, [0, 0, s]);
     });
-    const zo = s * Z.spoke1;
+    const zo = s * this.Z.spoke1;
     if (w.spokes > 0 && w.box) {
       m.scope("spokes", () => {
         // each spoke a pair of trapezoids meeting at mid radius: broad at the hub and
@@ -876,7 +922,7 @@ export class RunningGear {
           const at = (r: number, h: number): P2 => add(c, add(scale(u, r), scale(v, h)));
           for (const [ra, wa, rb, wb] of [[r0, r0 * half * 0.92, rm, rm * half * 0.3], [rm, rm * half * 0.3, r1, r1 * half * 0.92]] as const) {
             const pts: P2[] = [at(ra, -wa), at(rb, -wb), at(rb, wb), at(ra, wa)];
-            m.slab(mat, pts.map(([x, y]): Vec3 => [x, y, zo]), [0, 0, -s * (Z.spoke1 - Z.spoke0)]);
+            m.slab(mat, pts.map(([x, y]): Vec3 => [x, y, zo]), [0, 0, -s * (this.Z.spoke1 - this.Z.spoke0)]);
           }
         }
       });
@@ -893,21 +939,21 @@ export class RunningGear {
           const r1 = ri + 0.015;
           const pts: P2[] = [add(c, add(scale(u, r0), scale(v, -w0))), add(c, add(scale(u, r1), scale(v, -w1))), add(c, add(scale(u, r1), scale(v, w1))), add(c, add(scale(u, r0), scale(v, w0)))];
           if (!outer && !this.spec.noBuriedFaces) {
-            m.slab(mat, pts.map(([x, y]): Vec3 => [x, y, zo]), [0, 0, -s * (Z.spoke1 - Z.spoke0)]);
+            m.slab(mat, pts.map(([x, y]): Vec3 => [x, y, zo]), [0, 0, -s * (this.Z.spoke1 - this.Z.spoke0)]);
             continue;
           }
           const P = (i: number, z: number): Vec3 => [pts[i]![0], pts[i]![1], s * z];
-          m.facets(mat, [P(0, Z.spoke1), P(1, Z.spoke1), P(2, Z.spoke1), P(0, Z.spoke1), P(2, Z.spoke1), P(3, Z.spoke1)], [0, 0, s]);
-          if (this.spec.wheelBacks) m.facets(mat, [P(0, Z.spoke0), P(1, Z.spoke0), P(2, Z.spoke0), P(0, Z.spoke0), P(2, Z.spoke0), P(3, Z.spoke0)], [0, 0, -s]);
-          m.facets(mat, [P(0, Z.spoke0), P(1, Z.spoke0), P(1, Z.spoke1), P(0, Z.spoke0), P(1, Z.spoke1), P(0, Z.spoke1)], [-v[0], -v[1], 0]);
-          m.facets(mat, [P(3, Z.spoke0), P(2, Z.spoke0), P(2, Z.spoke1), P(3, Z.spoke0), P(2, Z.spoke1), P(3, Z.spoke1)], [v[0], v[1], 0]);
-          if (!outer) m.facets(mat, [P(0, Z.spoke0), P(1, Z.spoke0), P(2, Z.spoke0), P(0, Z.spoke0), P(2, Z.spoke0), P(3, Z.spoke0)], [0, 0, -s]);
+          m.facets(mat, [P(0, this.Z.spoke1), P(1, this.Z.spoke1), P(2, this.Z.spoke1), P(0, this.Z.spoke1), P(2, this.Z.spoke1), P(3, this.Z.spoke1)], [0, 0, s]);
+          if (this.spec.wheelBacks) m.facets(mat, [P(0, this.Z.spoke0), P(1, this.Z.spoke0), P(2, this.Z.spoke0), P(0, this.Z.spoke0), P(2, this.Z.spoke0), P(3, this.Z.spoke0)], [0, 0, -s]);
+          m.facets(mat, [P(0, this.Z.spoke0), P(1, this.Z.spoke0), P(1, this.Z.spoke1), P(0, this.Z.spoke0), P(1, this.Z.spoke1), P(0, this.Z.spoke1)], [-v[0], -v[1], 0]);
+          m.facets(mat, [P(3, this.Z.spoke0), P(2, this.Z.spoke0), P(2, this.Z.spoke1), P(3, this.Z.spoke0), P(2, this.Z.spoke1), P(3, this.Z.spoke1)], [v[0], v[1], 0]);
+          if (!outer) m.facets(mat, [P(0, this.Z.spoke0), P(1, this.Z.spoke0), P(2, this.Z.spoke0), P(0, this.Z.spoke0), P(2, this.Z.spoke0), P(3, this.Z.spoke0)], [0, 0, -s]);
         }
       });
     } else {
       m.scope("disc", () => {
         const disc = ngon(n, ri + 0.01, -Math.PI / 2 + Math.PI / n, X, ay);
-        const [a, b] = side(s, Z.spoke0 + 0.02, Z.spoke1 - 0.02);
+        const [a, b] = side(s, this.Z.spoke0 + 0.02, this.Z.spoke1 - 0.02);
         if (!lean) m.sweep(mat, "z", disc, a, disc, b);
         else {
           // the two faces; the rim between them is inside the tyre
@@ -924,7 +970,7 @@ export class RunningGear {
     if (w.spokes === 0 && holes > 0) {
       m.scope("openings", () => {
         // on the disc's outer face, 3 mm proud: radial lozenges between hub and rim
-        const z = s * (Z.spoke1 - 0.02 + 0.003);
+        const z = s * (this.Z.spoke1 - 0.02 + 0.003);
         const [r0, r1] = [hubR + 0.04, ri - 0.04];
         const rm = (r0 + r1) / 2;
         const half = Math.min(0.42, (Math.PI / holes) * 0.62);
@@ -977,29 +1023,29 @@ export class RunningGear {
         // its face and the chord toward the hub
         const face: Vec3[] = [];
         const at = (i: number, z: number): Vec3 => [pts[i]![0], pts[i]![1], s * z];
-        for (let k = 1; k < 6; k++) face.push(at(0, Z.weight1), at(k, Z.weight1), at(k + 1, Z.weight1));
+        for (let k = 1; k < 6; k++) face.push(at(0, this.Z.weight1), at(k, this.Z.weight1), at(k + 1, this.Z.weight1));
         m.facets(mat, face, [0, 0, s]);
-        m.facets(mat, [at(0, Z.weight0), at(6, Z.weight0), at(6, Z.weight1), at(0, Z.weight0), at(6, Z.weight1), at(0, Z.weight1)], [Math.cos(phi), Math.sin(phi), 0]);
+        m.facets(mat, [at(0, this.Z.weight0), at(6, this.Z.weight0), at(6, this.Z.weight1), at(0, this.Z.weight0), at(6, this.Z.weight1), at(0, this.Z.weight1)], [Math.cos(phi), Math.sin(phi), 0]);
         return;
       }
-      m.slab(mat, pts.map(([x, y]): Vec3 => [x, y, s * Z.weight1]), [0, 0, -s * (Z.weight1 - Z.weight0)]);
+      m.slab(mat, pts.map(([x, y]): Vec3 => [x, y, s * this.Z.weight1]), [0, 0, -s * (this.Z.weight1 - this.Z.weight0)]);
     });
     m.scope("crank pin", () => {
       // the boss on the wheel, and the pin through the rods outside it
-      const end = main ? Z.main1 + 0.012 : Z.coupling1 + 0.012;
+      const end = main ? this.Z.main1 + 0.012 : this.Z.coupling1 + 0.012;
       if (outer || this.spec.noBuriedFaces) {
-        if (!this.spec.ownWheel) stud(m, mat, s, crank, 0.13, Z.spoke0, Z.boss1, 8);
-        stud(m, "steel", s, crank, 0.05, Z.boss1 - 0.01, end, 6);
+        if (!this.spec.ownWheel) stud(m, mat, s, crank, 0.13, this.Z.spoke0, this.Z.boss1, 8);
+        stud(m, "steel", s, crank, 0.05, this.Z.boss1 - 0.01, end, 6);
         return;
       }
-      pin(m, mat, s, crank, 0.13, Z.spoke0, Z.boss1, lean ? 8 : 12);
-      pin(m, "steel", s, crank, 0.05, Z.boss1 - 0.01, end);
+      pin(m, mat, s, crank, 0.13, this.Z.spoke0, this.Z.boss1, lean ? 8 : 12);
+      pin(m, "steel", s, crank, 0.05, this.Z.boss1 - 0.01, end);
     });
     if (main?.e.valveGear) {
       m.scope("return crank", () => {
         const E = add([X, ay], polar(main.eccentricR, phi + main.d * Math.PI / 2));
-        bar(m, "steel", s, crank, E, 0.06, 0.04, Z.returnCrank0, Z.returnCrank1, true, outer || this.spec.noBuriedFaces === true);
-        pin(m, "steel", s, E, 0.03, Z.returnCrank1 - 0.005, Z.eccentric1 + 0.006);
+        bar(m, "steel", s, crank, E, 0.06, 0.04, this.Z.returnCrank0, this.Z.returnCrank1, true, outer || this.spec.noBuriedFaces === true);
+        pin(m, "steel", s, E, 0.03, this.Z.returnCrank1 - 0.005, this.Z.eccentric1 + 0.006);
       });
     }
   }
