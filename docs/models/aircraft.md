@@ -6,7 +6,7 @@ two-seat airplane), the reference GLBs and photos they reproduce,
 their axes, datums, sizes and triangle budget, the airline liveries of the A380 and the
 737, the small airplane's colours, the retractable-gear parts, the body/decal technique they are built with, and where
 they deviate from the references.
-**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
+**Code** - `generator/aircraft.ts`, `generator/a380.ts`, `generator/aeroA10.ts`, `generator/lightJet.ts`, `generator/strokeFont.ts` (the Beluga's titles), `generator/meshCore.ts` (`sweep`, `loft`, `slab`, `facets`, `part`), `generator/vehicleParts.ts` (`block`), `test/referenceModels.test.ts`, `test/aircraft.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`, `.agents/skills/aircraft/SKILL.md`
 **See also** - [vehicles.md](vehicles.md) (the road and rail vehicles, `sweep`, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -24,10 +24,11 @@ saved maps: never rename one.**
 | `veh-aero-a10` | `aero-a10.glb` | `assets/aero-a10/` | fuselage on Z, nose +Z, wings on X | 14.17 / 3.57 / 10.23 | about 8 600 (10 852); `aeroA10.ts`, `test/face-aero-a10.test.ts` |
 | `veh-airbus-a380` | `airbus-a380.glb` | `assets/airbus-a380/` | fuselage on Z, nose +Z, wings on X | 78.86 / 23.50 / 74.30 | about 8 400, a livery up to 10 000 (16 748); `a380.ts`, `test/face-airbus-a380.test.ts` |
 | `veh-boeing-737` | (the earlier factory model) | - | fuselage on X, nose -X, wings on Z | 39.48 / 12.55 / 35.78 | about 4 500 |
-| `veh-light-jet` | `light-jet.glb` | `assets/light-jet/` | fuselage on X, nose +X, wings on Z | 17.60 / 6.16 / 15.30 | about 3 250 (15 064) |
+| `veh-light-jet` | `light-jet.glb` | `assets/light-jet/` | fuselage on X, nose +X, wings on Z | 17.56 / 4.31 / 14.58 | about 8 700 (15 064); `lightJet.ts`, `test/face-light-jet.test.ts` |
 | `veh-small-airplane` | `assets/small-airplane/small-airplane.glb` (community model, not a game asset) | `assets/small-airplane/` | fuselage on Z, nose +Z, wings on X | 8.76 / 2.17 / 7.46 | about 3 050 (20 006) |
 
-The A380 and the light jet match the reference bounds to the centimetre;
+The A380 matches the reference bounds to the centimetre; the light jet has the real
+Learjet 45XR's size (the reference stood 6.16 m high);
 the small airplane is within 1% of its inspiration model's (`test/aircraft.test.ts`);
 the 737 has the real aircraft's size. The budget is **10 000 triangles per aircraft**,
 every livery included (`test/aircraft.test.ts`, `test/referenceModels.test.ts`, the
@@ -73,15 +74,11 @@ fillet. The gear part has a twin-wheel nose leg and two twin-wheel main legs (tr
 
 ### Light jet
 
-A Learjet-like business jet, nose at +X. A round 24-point fuselage measured off the
-reference, with the nose drooped by up to 0.2 m and a dark tailcone tip; seven oval
-windows a side, a side pane and a raked two-piece windscreen on the nose, the photo's
-red cheatline below the windows. A low swept wing over a ventral wing fairing, canted
-winglets with a red band (the photo), two rear-fuselage engines on pylons, the red
-fin with a dorsal fillet, the T-tailplane and its bullet fairing, ventral strakes and
-a dorsal antenna. Its datum is the reference's: the fuselage axis on y = 0 and the
-(tall) gear reaching y = -2.55, the twin nose wheels and the two main legs with
-their doors.
+A Learjet 45XR, drawn by its own module, `generator/lightJet.ts`, whose header holds the measurements
+(photographs in `assets/light-jet/`). A deep round fuselage with a drooping nose, the two-piece wraparound
+windscreen cut into the skin, eight windows a side, the port door and the starboard escape hatch; a low wing
+curving up into winglets striped on their inner side, engines on pylons, T-tail and two delta fins. The works
+paint without names or numbers. Wheels on y = -2.55 as in the reference; part `gear`: one nose wheel, twin main wheels.
 
 ### Small airplane
 
@@ -177,9 +174,8 @@ ever and has no parts.
   3.99 m and 14.68 m); its wheels are between the drawing's (1.04 m) and L-BALB's (0.8 m).
 - The A380 keeps the reference's box but not its shapes: the real aircraft is 72.72 m long,
   79.75 m across and 24.09 m tall.
-- The light jet adds the photo's red cheatline and winglet band, a drooped nose and a
-  raked windscreen (the reference's fuselage is a plain body of revolution), and has
-  twin nose wheels where the reference has one.
+- The light jet keeps the reference's length, axes and datum, not its shapes: the real aircraft is
+  4.31 m high and 14.58 m across, not 6.16 m and 15.30 m.
 
 
 ## New wide-body aircraft
