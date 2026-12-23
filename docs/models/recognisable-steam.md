@@ -179,7 +179,26 @@ on nine photographs whose cameras were solved together on the wheels (`assets/st
 
 ## csd-636
 
-Not redrawn yet.
+The Mallet 636.001 with tender 526.001: the Hungarian class 601 (MAVAG, 1914 - 1921), of which six stayed in
+Czechoslovakia (`generator/csd636.ts`, `generator/csd636Tender.ts`, `test/face-csd-636.test.ts`). **No photograph of
+one under its CSD number was found**: lengths are from the MAV type drawing, shapes from photographs of MAV 601 and
+Yugoslav 32 engines, the red plates assumed after CSD practice (`assets/steam-636/SOURCES.md` lists each source).
+
+- **Front** (MAV): a wide dished door (radius 0.84 m at 3.12 m) held by handled dogs all round, two riveted hinge
+  straps on the engine's left; a low platform far ahead of the smokebox with two tall lamps standing on it.
+- **Roof line**: chimney, sand dome and steam dome close together and equally high (4.65 m), then the twin drums of
+  the Pecz-Rejto feed water purifier under one hood; the crown rises to a broad firebox and the cab roof.
+- **Two engines** (MAV): 1.44 m drivers 1.70 m apart, 6.05 m between the engines; the front low-pressure cylinders
+  (850 mm) stand far larger than the rear high-pressure ones (520), each cased with its valve chest, with peep holes
+  and bolted covers. The front cylinders, motion and exhaust column to the smokebox turn with the front engine.
+- **Sides**: the board high along the boiler (2.30 m) over open wheels, the thick steam pipe on it; two reservoirs on
+  the right (MAV); the compressor and lagged pipes on the left (JZ 32-015).
+- **Cab**: a low side with an open window under a deep round roof with a ventilator (JZ 32, Split).
+- **Tender** (type S): a flat riveted tank with sloping shelves beside a narrow bunker, high coal walls behind; at the
+  rear (JZ 32, Split) a tool chest, folded steps and two lamps at the upper corners.
+- **Paint**: black throughout, bare rods: the photographs show no lining and no CSD paint is documented.
+- **Simplified**: the tender's bogies and spokes are partly guessed (always in shadow); the pipework is a selection;
+  the domes and barrel are faceted to stay in the budget.
 
 ## csd-386
 

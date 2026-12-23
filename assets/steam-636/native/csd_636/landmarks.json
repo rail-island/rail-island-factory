@@ -62,8 +62,8 @@
    "nodes": [
     "body/chimney"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML funnel 2.3..2.9 to 4.7; corrected: its foot below the boiler top (4.2 m, v 8) is hidden, the box ends at the model's foot inside the boiler"
+   "tolerancePixels": 3,
+   "uncertainty": "XML funnel 2.3..2.9 to 4.7; corrected: its foot below the boiler top (4.2 m, v 8) is hidden, the box ends at the model's foot inside the boiler; the model follows the class's type drawing and photographs, not the vlakosimdb body"
   },
   {
    "id": "domes",
@@ -78,8 +78,8 @@
    "nodes": [
     "body/domes"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML domes; corrected like the chimney: the feet below the boiler top are hidden"
+   "tolerancePixels": 3,
+   "uncertainty": "XML domes; corrected like the chimney: the feet below the boiler top are hidden; the model follows the class's type drawing and photographs, not the vlakosimdb body"
   },
   {
    "id": "cab",
@@ -94,8 +94,8 @@
    "nodes": [
     "body/cab"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "roof overhang not painted"
+   "tolerancePixels": 4,
+   "uncertainty": "roof overhang not painted; the model follows the class's type drawing and photographs, not the vlakosimdb body"
   }
  ]
 }
