@@ -1,23 +1,28 @@
 // The CSD M 131.1 "Hurvinek", the Tatra two-axle railcar of 1948-56, and the
 // M 031 trailer vlakosimdb pairs it with: one design `veh-csd-m131` whose `unit`
-// picks the motor car (default) or the trailer. Both share the rounded body; the
-// trailer lacks the roof radiator, the exhausts and the engine.
+// picks the motor car (default) or the trailer. Both share the body; the trailer
+// lacks the exhausts, the cooling pipes, the tank and the engine.
 //
-// Reconstructed from the native vlakosimdb XML and BMPs in assets/csd-m131/native
-// (db/train/dmu/m131/csd_m131 and csd_m031): the XML section, the plan that
-// rounds both ends in to 1.8 m and the elevation, windows, doors and lamps from
-// native pixel boxes, 0.1 m a pixel, the length scaled to the published 12.1 m
-// over the buffers. See docs/models/czech-dmus.md.
+// Drawn from photographs of M 131.1238 (its paint, lettering and number), .1228 (both sides, the roof,
+// the axles), .1463 and .1116 (the end) through five cameras solved together (m131Shape.ts,
+// assets/csd-m131/SOURCES.md). The native vlakosimdb drawing (0.1 m a pixel, its length scaled to the
+// published 12.1 m over the buffers) is kept as a check only (dmuComparison.ts). The body's shape and roof
+// are m131Shape.ts, the ends m131End.ts, the axles and what hangs below the floor m131Under.ts.
+//
+// Along the +Z side, model x, m (the -Z side is the same turned half round):
+//   lone door -5.27..-4.51, its light -5.094..-4.623; five windows 0.983 wide from -3.434, -1.972, -0.511,
+//   0.974, 2.452; door 3.945..4.67, its light 4.032..4.499; end window 4.771..5.238
+//   lights y 1.94..2.72, the white line 1.840..1.913 but not over the doors, the gutter 2.905
 
-import type { DoorMotion } from "./doors.ts";
+import type { Box, Volume } from "./csdCoachParts.ts";
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties } from "./design.ts";
-import type { Pt } from "./csdCoachParts.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import { block } from "./vehicleParts.ts";
-import { Car, DMU_CATALOG, DMU_PALETTE, buffersBoth, endItems, enumParam, exhaust, sideItems, sideNumber, underBoxes, type CarFrame, type EndItem, type SideItem } from "./dmuKit.ts";
-import type { Volume } from "./csdCoachParts.ts";
-import { axleParts, dmuBody, fitUnit, roofPart, underPart } from "./lodUnits.ts";
+import { Car, DMU_CATALOG, DMU_PALETTE, enumParam, loft, type CarFrame, type EndItem, type SideItem } from "./dmuKit.ts";
+import { axleParts, dmuBody, fitUnit, underPart } from "./lodUnits.ts";
+import { m131End } from "./m131End.ts";
+import { CROWN, END_HALF, FOOT, GUTTER, HALF, JOIN, LINE0, LINE1, TAPER, TIP, box, halfAt, m131Cowls, m131Roof, m131Vents, rod, sideText } from "./m131Shape.ts";
+import { AXLE, WHEEL_R, m131Under } from "./m131Under.ts";
 
 export type M131Unit = "motorCar" | "trailer";
 
@@ -28,7 +33,7 @@ export const M131_PARAMS: readonly ParamSpec[] = [
   }),
 ];
 
-/** The published 12.1 m over the buffers over the XML's 11.5 m. */
+/** The published 12.1 m over the buffers over the XML's 11.5 m (the comparison's scale). */
 export const K131 = 12.1 / 11.5;
 
 /** M 131.1238 is preserved at Luzna u Rakovnika (assets/csd-m131/PHOTOS.md); the trailer's number follows vlakosimdb's M 031 label. */
@@ -36,124 +41,191 @@ export const M131_NUMBERS: Record<M131Unit, string> = { motorCar: "M 131.1238", 
 
 const c = (color: string, roughness = 0.5): MaterialSpec => ({ color, roughness });
 const PALETTE: Record<string, MaterialSpec> = {
-  red: c("#770000"),
-  roofGrey: c("#a2a2a2", 0.7),
-  doorRed: c("#550000"),
-  yellow: c("#d9d900"),
-  frameGrey: c("#808080", 0.5),
+  red: c("#b01020", 0.4),
+  redShade: c("#7d0b17", 0.6),
+  redSeam: c("#64101a", 0.7),
+  seam: c("#5a0f18", 0.8),
+  redSide: c("#940c1a", 0.45),
+  lineWhite: c("#f6f5f0", 0.5),
+  lineShade: c("#d5d2ca", 0.5),
+  roofGrey: c("#a9b5ba", 0.6),
+  roofLight: c("#bcc6ca", 0.55),
+  roofJoint: c("#8d999e", 0.7),
+  gutterShade: c("#4a3a3c", 0.8),
+  silver: { color: "#d3d7d8", metallic: 0.2, roughness: 0.4 },
+  chrome: { color: "#c3c8ca", metallic: 0.35, roughness: 0.3 },
+  reflector: { color: "#7d8589", metallic: 0.3, roughness: 0.3 },
+  lampWhite: { color: "#e9ebe4", roughness: 0.2, lamp: { role: "head" } },
+  brass: { color: "#c9a55c", metallic: 0.35, roughness: 0.4 },
+  yellow: c("#f2d22e"),
+  letterWhite: c("#f4f2ea"),
+  railRed: c("#e2401f", 0.5),
+  cockRed: c("#d4232b", 0.5),
+  handle: { color: "#3c3e40", metallic: 0.2, roughness: 0.55 },
+  wiper: { color: "#c4c8ca", metallic: 0.3, roughness: 0.4 },
+  tailLens: { color: "#54121a", roughness: 0.2, lamp: { role: "tail" } },
+  glass: { color: "#2f383c", metallic: 0.2, roughness: 0.15, glass: true },
+  bufferBlack: c("#2f3234", 0.65),
+  steelDark: { color: "#404345", metallic: 0.2, roughness: 0.6 },
+  hose: c("#3d3f41", 0.9),
+  steel: { color: "#5f5751", metallic: 0.2, roughness: 0.6 },
+  wheel: c("#3a3430", 0.8),
+  underframe: c("#2b2a2a", 0.85),
+  frameIron: c("#33302e", 0.8),
+  axleIron: c("#443e3a", 0.7),
+  springIron: c("#4d4540", 0.7),
+  brakeIron: c("#574339", 0.8),
+  boxGrey: c("#3a3a3b", 0.8),
+  boxEdge: c("#56575a", 0.7),
+  tankGrey: c("#665c57", 0.7),
+  tank: c("#35363a", 0.7),
+  pipe: c("#3a3b3e", 0.5),
+  engine: c("#323334", 0.8),
+  stepEdge: c("#38393b", 0.7),
+  stepBar: c("#5c5e61", 0.7),
 };
 
-const SECTION: Pt[] = [[-1.4, 0.5], [1.4, 0.5], [1.5, 0.9], [1.5, 2.8], [1.4, 3.0], [1.3, 3.1], [1.1, 3.2], [0.4, 3.3], [-0.4, 3.3], [-1.1, 3.2], [-1.3, 3.1], [-1.4, 3.0], [-1.5, 2.8], [-1.5, 0.9]];
-const PLAN: Pt[] = [[0.5, 0.9], [0.6, 1.1], [0.7, 1.2], [0.9, 1.3], [2.2, 1.5], [9.85, 1.5], [10.8, 1.3], [11.0, 1.2], [11.1, 1.1], [11.2, 0.9]];
-const TOP: Pt[] = [[0.5, 2.8], [0.6, 3.0], [0.7, 3.1], [0.9, 3.2], [2.4, 3.3], [9.2, 3.3], [10.8, 3.2], [11.0, 3.1], [11.1, 3.0], [11.2, 2.8]];
-const BOTTOM: Pt[] = [[0.5, 0.8], [0.6, 0.6], [1.0, 0.5], [1.1, 0.8], [10.6, 0.8], [10.7, 0.5], [11.1, 0.6], [11.2, 0.8]];
+/** The car is laid out in model x: the coach builder's x starts at the -X buffers. */
+const CENTRE = 6.05;
+const FRAME_131: CarFrame = { kx: 1, ky: 1, kz: 1, centre: CENTRE, sideH: 5, frontH: 5 };
 
-/** z_both, 140 x 50 px (14 x 5 m). */
-const WINDOWS: SideItem[] = [
-  ...[21, 35, 49, 63, 77].map((u): SideItem => ({ kind: "window", box: [u, 23, u + 9, 32], mat: "frameGrey" })),
-  { kind: "window", box: [100, 23, 107, 32], mat: "frameGrey", name: "end window" },
-];
-const DOORS: Array<{ door: [number, number, number, number]; glass: [number, number, number, number] }> = [
-  { door: [10, 23, 18, 42], glass: [12, 25, 16, 32] },
-  { door: [90, 23, 98, 42], glass: [92, 25, 96, 32] },
-];
+const BODY_131: Volume = {
+  name: "body",
+  section: [[-HALF, FOOT], [HALF, FOOT], [HALF, GUTTER], [-HALF, GUTTER]],
+  plan: [[CENTRE - JOIN, halfAt(JOIN)], [CENTRE - TAPER, HALF], [CENTRE + TAPER, HALF], [CENTRE + JOIN, halfAt(JOIN)]],
+  bands: [[FOOT, LINE0, "red"], [LINE0, LINE1, "lineWhite"], [LINE1, GUTTER, "red"]],
+};
 
-/** x_both, 30 x 50 px: two windows, the end door with its window, a top lamp and the lamps either side. */
-const FRONT: EndItem[] = [
-  { kind: "window", box: [3, 23, 11, 32], mat: "frameGrey", name: "window" },
-  { kind: "window", box: [19, 23, 27, 32], mat: "frameGrey", name: "window" },
-  { kind: "lamp", box: [3.5, 36.5, 6.5, 39.5], name: "lamp" },
-  { kind: "lamp", box: [23.5, 36.5, 26.5, 39.5], name: "lamp" },
-  { kind: "lamp", box: [4, 34.5, 6, 36.2], name: "tail lamp", mat: "lampRed" },
-  { kind: "lamp", box: [24, 34.5, 26, 36.2], name: "tail lamp", mat: "lampRed" },
-  { kind: "panel", box: [5, 33.6, 10, 34.4], mat: "yellow", name: "stripe" },
-  { kind: "panel", box: [20, 33.6, 25, 34.4], mat: "yellow", name: "stripe" },
+type Span = readonly [number, number];
+const [SILL, HEAD] = [1.936, 2.72];
+const WINDOWS: readonly Span[] = [-3.434, -1.972, -0.511, 0.974, 2.452].map((x): Span => [x, x + 0.983]);
+const END_WINDOW: Span = [4.771, 5.238];
+/** The doors of the +Z side: the leaf, its light, the jamb it hangs on (the car's end), its handles' and handrail's x. */
+const DOORS: ReadonlyArray<{ x: Span; light: Span; out: number; handle: number; rail: number }> = [
+  { x: [-5.27, -4.51], light: [-5.094, -4.623], out: -1, handle: -4.575, rail: -4.38 },
+  { x: [3.945, 4.67], light: [4.032, 4.499], out: 1, handle: 3.985, rail: 3.76 },
 ];
+const DOOR_Y: Span = [0.812, 2.85];
+const SEAM = 0.014;
 
-/** The frame of the native canvases and the body (both cars share them). */
-const FRAME_131: CarFrame = { kx: K131, ky: 1, kz: 1, centre: 5.85, sideH: 5, frontH: 5 };
-const BODY_131: Volume = { name: "body", section: SECTION, plan: PLAN, top: TOP, bottom: BOTTOM, bands: [[0.5, 2.9, "red"], [2.9, 3.3, "roofGrey"]] };
+/** A box of the +Z side's layout on side s, in the coach builder's x. */
+const sideBox = (s: number, x: Span, y: Span): Box => (s > 0 ? { x0: x[0] + CENTRE, x1: x[1] + CENTRE, y0: y[0], y1: y[1] } : { x0: CENTRE - x[1], x1: CENTRE - x[0], y0: y[0], y1: y[1] });
+
+function sideOf(car: Car, body: Volume, s: number, unit: M131Unit): void {
+  const m = car.m;
+  const k = car.c;
+  const lights = (x: Span) => k.window(body, s, sideBox(s, x, [SILL, HEAD]), { frame: "silver", fw: 0.026 });
+  m.scope("windows", () => {
+    WINDOWS.forEach((w, i) => m.scope(`window ${i + 1}`, () => lights(w)));
+    m.scope("end window 1", () => lights(END_WINDOW));
+  });
+  m.scope("doors", () =>
+    DOORS.forEach((d, i) =>
+      m.scope(`door ${i + 1}`, () =>
+        k.door(body, s, sideBox(s, d.x, DOOR_Y), "red", {
+          seam: SEAM,
+          opens: { kind: "swing", leaves: 1, from: s * d.out > 0 ? "high" : "low" },
+          leafWork: (clip) => {
+            const w = clip(sideBox(s, d.light, [1.925, 2.712]));
+            if (w) m.scope("glass", () => k.window(body, s, w, { frame: "silver", fw: 0.026 }));
+          },
+        }),
+      ),
+    ),
+  );
+  m.scope("door fittings", () => {
+    for (const d of DOORS) {
+      const z = (x: number, out: number) => halfAt(x) + out;
+      m.scope("handrail", () => {
+        const x = d.rail;
+        rod(m, "railRed", s, [x, 1.05, z(x, 0.047)], [x, 2.255, z(x, 0.047)], 0.017, 8);
+        for (const [y, dy] of [[1.015, 0.04], [2.29, -0.04]] as const) {
+          rod(m, "railRed", s, [x, y, z(x, -0.005)], [x, y, z(x, 0.045)], 0.015, 6);
+          rod(m, "railRed", s, [x, y, z(x, 0.04)], [x, y + dy, z(x, 0.047)], 0.016, 6);
+        }
+      });
+      m.scope("handles", () => {
+        const x = d.handle;
+        box(m, "silver", s, x - 0.02, x + 0.02, 1.57, 1.82, z(x, 0.005), z(x, 0.024));
+        for (const y of [1.72, 1.63]) rod(m, "silver", s, [x, y, z(x, 0.035)], [x + d.out * 0.1, y, z(x + d.out * 0.1, 0.045)], 0.011, 6);
+        box(m, "silver", s, x - 0.015, x + 0.015, 1.41, 1.5, z(x, 0.005), z(x, 0.022));
+        rod(m, "silver", s, [x, 1.455, z(x, 0.03)], [x + d.out * 0.07, 1.455, z(x + d.out * 0.07, 0.04)], 0.009, 6);
+      });
+      m.scope("hinges", () => {
+        const x = d.out > 0 ? d.x[1] + 0.025 : d.x[0] - 0.025;
+        const at = Math.min(halfAt(x - 0.03), halfAt(x + 0.03));
+        for (const y of [0.9, 2.74]) box(m, "red", s, x - 0.03, x + 0.03, y, y + 0.08, at - 0.02, at + 0.03);
+      });
+    }
+  });
+  m.scope("louvres", () => {
+    const [x0, x1, y0, y1] = [2.05, 2.38, 0.94, 1.355];
+    box(m, "redShade", s, x0, x1, y0, y1, HALF - 0.01, HALF + 0.004);
+    for (let i = 0; i < 11; i++) { const y = y0 + 0.012 + i * 0.0365; box(m, "louvre", s, x0 + 0.012, x1 - 0.012, y, y + 0.021, HALF - 0.005, HALF + 0.012); }
+  });
+  m.scope("lettering", () => {
+    sideText(m, "yellow", s, "\u010cSD", 0.74, 1.625, 0.135, 0.006, 0.62);
+    for (const x of [-3.0, 2.99]) m.scope("class", () => sideText(m, "yellow", s, "2", x, 1.17, 0.25, 0.006, 0.55));
+    for (const [t, y] of [["PRI ODSTAVENI", 1.05], ["ZAJISTETE KLINEM", 0.975]] as const) sideText(m, "yellow", s, t, 4.29, y, 0.045, 0.015, 0.4);
+    for (const [t, x] of [["M 45 V", 2.62]] as const) sideText(m, "yellow", s, t, x, 0.835, 0.034, 0.006, 0.5);
+  });
+  m.scope("running number", () => {
+    // the plate: a white rim, the class large and the car's own number small
+    const [x0, x1, y0, y1] = [0.4, 1.075, 1.335, 1.525];
+    const [cls, own] = M131_NUMBERS[unit].replace(" ", "").split(".") as [string, string];
+    box(m, "letterWhite", s, x0, x1, y0, y1, HALF - 0.01, HALF + 0.01);
+    box(m, "red", s, x0 + 0.012, x1 - 0.012, y0 + 0.012, y1 - 0.012, HALF, HALF + 0.014);
+    sideText(m, "letterWhite", s, cls, x0 + 0.205, 1.362, 0.135, 0.018, 0.5);
+    sideText(m, "letterWhite", s, own, x0 + 0.51, 1.362, 0.1, 0.018, own.length > 3 ? 0.44 : 0.6);
+  });
+}
 
 export function m131(params?: ParamValues): MeshBuilder {
-  const p = resolveParams(M131_PARAMS, params);
-  const unit = p.unit as M131Unit;
+  const unit = resolveParams(M131_PARAMS, params).unit as M131Unit;
   const motor = unit === "motorCar";
-  const car = new Car(PALETTE, FRAME_131);
+  const car = new Car({ ...PALETTE, louvre: c("#d8b9b4", 0.6) }, FRAME_131);
   const m = car.m;
-  // both doors swing inward through doorways, one leaf each (doors.ts)
-  const body = car.volume(BODY_131, car.doorways(DOORS.map((d) => d.door), 0.025));
-  m.scope("body", () => {
-    for (const s of [1, -1])
-      m.scope(s > 0 ? "right side" : "left side", () => {
-        m.scope("windows", () => sideItems(car, body, s, WINDOWS));
-        m.scope("doors", () =>
-          DOORS.forEach((d, i) =>
-            m.scope(`door ${i + 1}`, () => {
-              const motion: DoorMotion = { kind: "swing", leaves: 1, from: i === 0 ? "low" : "high" };
-              car.openingDoor(body, s, d.door, [d.glass], "doorRed", 0.025, motion, () => "glass", { fw: 0.04, frame: "frameGrey" });
-            }),
-          ),
-        );
-        m.scope("running number", () => sideNumber(car, body, s, [44, 33.5, 66, 35.5], M131_NUMBERS[unit], "yellow"));
-      });
-  });
-  for (const e of [1, -1])
-    m.scope(e > 0 ? "front end" : "rear end", () => {
-      m.scope("end door", () => {
-        // the end door stands 0.1 m proud of the rounded end (XML `dve`)
-        const x = car.X(e > 0 ? 11.2 : 0.5);
-        block(m, "doorRed", Math.min(x - e * 0.05, x + e * 0.1), Math.max(x - e * 0.05, x + e * 0.1), 0.9, 2.75, -0.3, 0.3);
-      });
-      m.scope("fittings", () => endItems(car, body, e, FRONT));
-      m.scope("door window", () => {
-        const x = car.X(e > 0 ? 11.2 : 0.5) + e * 0.1;
-        block(m, "glass", Math.min(x, x + e * 0.01), Math.max(x, x + e * 0.01), 2.15, 2.6, -0.22, 0.22);
-      });
-      m.scope("top lamp", () => {
-        const x = car.X(e > 0 ? 11.15 : 0.55);
-        block(m, "lampWhite", Math.min(x, x + e * 0.08), Math.max(x, x + e * 0.08), 2.9, 3.15, -0.1, 0.1);
-      });
-    });
-  m.scope("buffers", () => buffersBoth(car, [0.1, 11.6], [0.5, 11.2], 0.9));
-  m.scope("running gear", () => {
-    for (const [i, x] of [2.3, 9.0].entries()) m.scope(`axle ${i + 1}`, () => car.c.axle(car.sx(x), 0.45, 0.8));
-  });
-  if (motor) {
-    m.scope("underframe", () =>
-      underBoxes(car, [
-        { name: "engine", x0: 3.7, x1: 6.0, y0: 0.3, y1: 0.79, hw: 0.9 },
-        { name: "gearbox", x0: 7.1, x1: 7.7, y0: 0.25, y1: 0.79, hw: 0.5 },
-      ]),
-    );
-    m.scope("roof equipment", () => {
-      m.scope("radiator", () => block(m, "roofDark", car.X(2.6), car.X(9.5), 3.28, 3.5, -0.4, 0.4));
-      for (const z of [-1.05, 1.05]) m.scope(z > 0 ? "right exhaust" : "left exhaust", () => exhaust(car, 1.75, z, 3.0, 3.5, 0.05));
-    });
-  } else m.scope("underframe", () => underBoxes(car, [{ name: "battery box", x0: 4.6, x1: 6.6, y0: 0.4, y1: 0.79, hw: 0.7, mat: "tank" }]));
+  // the doors swing inward through doorways, one leaf each (doors.ts)
+  const body: Volume = { ...BODY_131, openings: [1, -1].flatMap((s) => DOORS.map((d) => car.c.doorOpening(s, sideBox(s, d.x, DOOR_Y), SEAM))) };
+  m.scope("shell", () => loft(car.c, body));
+  m.scope("roof", () => { m131Roof(m); m131Vents(m); });
+  m.scope("body", () => { for (const s of [1, -1]) m.scope(s > 0 ? "right side" : "left side", () => sideOf(car, body, s, unit)); });
+  for (const e of [1, -1]) m.scope(e > 0 ? "front end" : "rear end", () => m131End(m, e, M131_NUMBERS[unit]));
+  m131Under(car.c, motor);
+  if (motor) m.scope("roof equipment", () => m131Cowls(m));
   return m;
 }
 
-/** What the game needs of it beyond its geometry (design.ts GameProperties). */
+/** What the distant model lays out in pixel boxes of 0.1 m, as the family's adapter takes them (lodUnits.ts). */
+const LOD_BODY: Volume = {
+  name: "body",
+  section: [[-1.36, 0.74], [1.36, 0.74], [HALF, 0.8], [HALF, GUTTER], [1.42, 3.05], [0.95, 3.27], [0.2, CROWN], [-0.2, CROWN], [-0.95, 3.27], [-1.42, 3.05], [-HALF, GUTTER], [-HALF, 0.8]],
+  plan: [[CENTRE - TIP, END_HALF], [CENTRE - TAPER, HALF], [CENTRE + TAPER, HALF], [CENTRE + TIP, END_HALF]],
+  top: [[CENTRE - TIP, 3.08], [CENTRE - 5.1, 3.2], [CENTRE - TAPER, CROWN], [CENTRE + TAPER, CROWN], [CENTRE + 5.1, 3.2], [CENTRE + TIP, 3.08]],
+  bands: [[0.74, LINE0, "red"], [LINE0, LINE1, "lineWhite"], [LINE1, GUTTER, "red"], [GUTTER, CROWN, "roofGrey"]],
+};
+const pxBox = (x: Span, y: Span): [number, number, number, number] => [(x[0] + CENTRE) * 10, (5 - y[1]) * 10, (x[1] + CENTRE) * 10, (5 - y[0]) * 10];
+const LOD_WINDOWS: SideItem[] = WINDOWS.map((w) => ({ kind: "window", box: pxBox(w, [SILL, HEAD]) }));
+const LOD_FRONT: EndItem[] = [[5.4, 11.3], [18.7, 24.6]].map(([a, b]) => ({ kind: "window", box: [a!, 22.7, b!, 30.6] }));
+
 /**
- * The M 131.1 or its trailer for distant views (lodUnits.ts): the body with
- * its rounded plan and roof ends, the end windows, the side window band, the
- * two axles, the underframe equipment and the motor car's radiator.
+ * The M 131.1 or its trailer for distant views (lodUnits.ts): the body with its sides drawn in to the ends,
+ * the arched grey roof, the white line, the end windows, the side window band, the two axles and what hangs
+ * between them.
  */
 export function m131Lod(params?: ParamValues): MeshBuilder {
   const motor = resolveParams(M131_PARAMS, params).unit === "motorCar";
-  const X = (x: number) => (x - FRAME_131.centre) * K131;
-  const body = dmuBody(FRAME_131, BODY_131, { y0: 0.8, items: WINDOWS, cabs: [-1, 1], cabItems: FRONT });
   return fitUnit({
     palette: { ...DMU_PALETTE, ...PALETTE },
-    bodies: [body],
+    bodies: [dmuBody(FRAME_131, LOD_BODY, { y0: 0.74, items: LOD_WINDOWS, cabs: [-1, 1], cabItems: LOD_FRONT })],
     parts: [
-      axleParts([[X(2.3), 0.45], [X(9.0), 0.45]], 0.8),
-      motor ? underPart(X(3.7), X(7.7), 0.3, 0.8, 0.9) : underPart(X(4.6), X(6.6), 0.4, 0.8, 0.7),
-      ...(motor ? [roofPart("roofDark", X(2.6), X(9.5), 0.4, 0.4, 3.28, 3.5)] : []),
+      axleParts([[-AXLE, WHEEL_R], [AXLE, WHEEL_R]], 0.74),
+      motor ? underPart(-2.2, 1.9, 0.25, 0.74, 1.15) : underPart(-2.2, -0.98, 0.21, 0.74, 1.15),
     ],
   }, 100);
 }
 
+/** What the game needs of it beyond its geometry (design.ts GameProperties). */
 const CSD_M131_GAME: GameProperties = {
   weight: 25,
   power: 155,
