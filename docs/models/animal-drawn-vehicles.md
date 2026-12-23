@@ -6,7 +6,7 @@ hitched on rail and on the road, the trailer, the budget, the distant model, gam
 sounds, OpenTTD, references, deviations and tests. The former horse tram is the double-deck car.
 **Code** - `generator/animalVehicleKit.ts` (`AnimalVehicleSpec`, `buildAnimalVehicle`,
 `buildAnimalVehicleLod`, `animalVehicleDesign`), `generator/animalTrams.ts`,
-`generator/animalRail.ts`, `generator/animalRailTrolley.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
+`generator/animalRail.ts`, `generator/animalRailMineTub.ts`, `generator/animalRailTrolley.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
 `generator/coachKit.ts` (the road coaches' wheels, fore-carriage and curved coachwork), `generator/draftAnimals.ts` (the team),
 `generator/rig.ts` (`VehicleRig.team`), `generator/soundMapping.ts` (`teamSounds`),
 `generator/openttdTable.ts`, `generator/factTable.ts`, `test/animalDrawn.test.ts`
@@ -102,7 +102,11 @@ wheel's turn is a whole number of quarter turns of theirs (`rollAll`: one clip r
 they differ slightly from the photographs. The platelayers' trolley (`animalRailTrolley.ts`,
 `test/face-animal-rail-trolley.test.ts`) is a thin flat platform - two plain sheets with one crosswise joint
 in a shallow steel edge - over black frame bars and eight-hole flanged wheels clear below its sides, after two
-hand-pushed trolleys; its benches, handbrake and hitch are the model's own. The Budweis-Linz coach is one closed compartment with a
+hand-pushed trolleys; its benches, handbrake and hitch are the model's own. The mine tub
+(`animalRailMineTub.ts`, `test/face-animal-rail-mine-tub.test.ts`) follows the tubs of Bottrop and Lengede: upright sides turning
+into a trough-shaped bottom, a rim band, slanting handles, a deep riveted plate frame, a humped buffer plate with ring and hook,
+ribbed wheels; its frame plates stand wider than the 600 mm original's and stout axle housings reach out to the standard-gauge
+wheels. The Budweis-Linz coach is one closed compartment with a
 hooded seat at each end, as "Hannibal" is. The paired horses' collars touch a little in the
 pair; any species may pull any vehicle, so some pairings are unhistorical by design.
 
