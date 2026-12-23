@@ -209,7 +209,7 @@ export function underfloor(m: MeshBuilder, X: At, end: boolean): void {
 export const WHEELBASE = 2.63;
 export const WHEEL_R = 0.425;
 const HALF = WHEELBASE / 2;
-const AY = WHEEL_R * Math.cos(Math.PI / 16);
+const AY = WHEEL_R; // the sixteen-sided wheels stand on a corner
 
 function wheelset(m: MeshBuilder, x: number, discs: boolean): void {
   m.scope("wheelset", () => {
