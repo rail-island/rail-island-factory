@@ -1,183 +1,131 @@
-// The Fuxing CR400AF (CRRC Qingdao Sifang), drawn on the series kit (shinkansen.ts) with its own
-// cab face (seriesCab.ts): the long "dragon" nose with its bullet coupler cover, the gunmetal
-// visor round the windscreen edged in red, the long pointed headlamps and cab side windows, the
-// red sweep rising from the nose into the cab's window band, and the silver body with its black
-// window band over a red stripe. Measured on the line-scan side photograph and the photographs in
-// assets/cr-cr400af/ (SOURCES.md). See docs/models/china-units.md, "The CR400AF's body".
-//
-// Heights over the rail, d behind the nose's tip (the coupler cover's front, 1.0 m up). The line
-// scan's scale is 22.6 px/m both ways (its intermediate car 25.65 m between the joints, its body
-// 4.05 m over the rail).
+// The Fuxing CR400AF (CRRC Qingdao Sifang, the red-striped "Red Dolphin") on the series kit's cars
+// (shinkansen.ts): the nose of cnCr400afNose.ts, the skirts, fittings, roof and bogies of
+// cnCr400afCar.ts, the paint here. Measured on a line scan of the train and on photographs with
+// cameras fitted to them, in assets/cr-cr400af/ (SOURCES.md); its real 3.36 m width is narrowed to
+// the Shinkansen gauge. See docs/models/china-units.md, "The CR400AF's body".
 
+import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
+import type { ParamSpec, ParamValues } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
-import type { ShinkansenLivery, ShinkansenSeries } from "./shinkansen.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
+import { buildSeries, buildSeriesLod, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
+import { curve } from "./noseChart.ts";
+import { BODY, drawCr400afNose, HEM, JOIN, NOSE_BOGIE, SIDES, type NosePaint } from "./cnCr400afNose.ts";
+import { BOGIE, carFittings, DOOR, DOOR_RIBBON, drawBogie, END_DOOR, END_WINDOWS, MID_BODY, MID_DOORS, MID_WINDOWS, PANTOGRAPH, pantographGear } from "./cnCr400afCar.ts";
 
-/** Where the face meets the body: the crown reaches its full 4.05 m there. */
-const JOIN = 9.4;
-
-const SILVER = "#c4c7ca";
-const CR_RED = "#d0202e";
-const BAND = "#2b2a2c";
-const VISOR = "#4a4f55";
+type Band = readonly [number, number, string];
+const { W, Y, S, C, lean, B, A } = BODY;
+/** Bogie centres: both end cars' and the intermediate cars' wheels on the line scan. */
+const BOGIES = 17.8;
 
 /**
- * The nose's centre line: the plough's foot 0.55 m up and 0.75 m back, the bullet coupler cover's
- * round front at 1.0 m, its top seam 1.58 m up and 0.62 m back, then the nose rising at about 25
- * degrees past the visor's red edge (1.95 m), the windscreen's foot (2.36 m, 2.6 m back) and its
- * head (3.0 m, 4.1 m back), the roof reaching its full height 9 m back.
+ * The smart livery's ribbon over the nose, by d behind the tip: red, orange and yellow from a point
+ * low on the cheek up between the headlamp and the window band to the door, where it runs out under
+ * the second ribbon that comes up over the band from the rear (cnCr400afCar.ts RIBBON). Measured on CR400AF-C-2214, laid over this nose's own folds.
  */
-const PROFILE: Pt[] = [
-  [0.55, 0.75], [0.7, 0.37], [0.85, 0.13], [1.0, 0], [1.18, 0.08], [1.38, 0.27], [1.58, 0.62],
-  [1.68, 1.05], [1.86, 1.5], [2.07, 2.0], [2.3, 2.5], [2.52, 3.0], [2.96, 4.0], [3.36, 5.0],
-  [3.7, 6.0], [3.92, 7.0], [4.02, 8.1], [4.05, JOIN],
+const HEAD_ON: readonly Pt[] = [[1.7, 1.3], [3, 1.9], [4, 2.2], [5.4, 2.56], [6.6, 2.85], [7.4, 3.1], [8.3, 3.32], [9.2, 3.45], [10.35, 3.52]];
+/** The rear ribbon's orange over the front one's red, from its point down to the door. */
+const REAR: readonly Pt[] = [[10.35, 3.52], [11.2, 3.46], [JOIN, 3.37]];
+const R0: readonly Pt[] = [...HEAD_ON, ...REAR.slice(1)];
+const R1: readonly Pt[] = [[1.7, 1.3], [3, 1.82], [4, 2.09], [5.4, 2.45], [6.6, 2.74], [7.4, 2.95], [8.3, 3.16], [9.2, 3.29], [10.4, 3.32], [11.2, 3.225], [11.75, 3.135]];
+const R2: readonly Pt[] = [[1.9, 1.37], [3, 1.73], [4, 1.97], [5.4, 2.33], [6.6, 2.61], [7.4, 2.79], [8.3, 2.99], [9.2, 3.12], [10.4, 3.17], [11.2, 3.16], [11.75, 3.13]];
+const R3: readonly Pt[] = [[1.9, 1.37], [3, 1.68], [4, 1.89], [5.4, 2.24], [6.6, 2.52], [7.4, 2.69], [8.3, 2.88], [9.2, 3.01], [10.4, 3.05], [11.2, 3.05], [JOIN, 3.03]];
+const NOSE_RIBBON = [
+  { mat: "red", top: curve(R0), low: curve([...R1, [JOIN, 3.12]]) }, { mat: "orange", top: curve([[10.35, 3.521], [11.2, 3.515], [JOIN, 3.5]]), low: curve(REAR) },
+  { mat: "orange", top: curve(R1), low: curve(R2) }, { mat: "yellow", top: curve([...R2, [JOIN, 3.12]]), low: curve(R3) },
 ];
 
-/** How far behind the centre line the plan reaches the body's width, by height: a nose tapering to its bullet. */
-const DEPTH: Pt[] = [[0.55, 5.0], [1.0, 5.0], [1.6, 5.2], [2.0, 5.0], [2.5, 4.6], [3.0, 4.0], [3.5, 3.2], [3.9, 2.0], [4.05, 0.05]];
-const edge = (pts: readonly Pt[], y: number): number => {
-  if (y <= pts[0]![0]) return pts[0]![1];
-  for (let i = 1; i < pts.length; i++) if (y <= pts[i]![0]) { const [a, b] = [pts[i - 1]!, pts[i]!]; return a[1] + ((y - a[0]) / (b[0] - a[0])) * (b[1] - a[1]); }
-  return pts[pts.length - 1]![1];
-};
-const CORNER_DEPTH: Pt[] = PROFILE.map(([y, d]): Pt => [y, Math.max(0.05, Math.min(JOIN - d - 0.02, edge(DEPTH, y)))]);
+/**
+ * The nose stands where the kit puts a cab face: the face itself is left open (a flat plane at the
+ * join, all of it a hole) and draws the nose as its fitting. The distant model keeps a face of its own.
+ */
+const face = (paint: NosePaint): SeriesCabFace => ({
+  dJoin: JOIN, dSide: JOIN, first: 12.39, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[B, JOIN], [C, JOIN]], corner: [[B, 0.5], [C, 0.5]], rows: [B, C],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 0.7, y: [2.36, 3.4] },
+  fittings: (m, n) => drawCr400afNose(m, (d) => n.s.e * (n.s.xTip - d), paint),
+  // the distant model's nose: the round cap, the long rise with the grey visor, the red wedge's height
+  lodBands: [[0, 0.7, "skirtG"], [0.7, 1.42, "silver"], [1.42, 1.96, "red"], [1.96, 9, "gunmetal"]],
+  lod: { profile: [[0.3, 1.1], [0.7, 0.1], [0.94, 0], [1.42, 0.46], [1.96, 1.57], [2.6, 3.2], [3.4, 5.36], [3.92, 7.4], [C, JOIN]], corner: [[0.3, 1.4], [0.94, 1.6], [C, 1.2]], cornerDepth: [[0.3, 4], [0.94, 5.2], [1.42, 5.4], [1.96, 5], [2.6, 4.6], [3.4, 4], [3.92, 3], [C, 0.02]], rows: [0.3, 0.7, 0.94, 1.42, 1.96, 2.6, 3.4, 3.92, C] },
+});
+const NOSE: NosePaint = { number: "CR400AF-2146" };
+const SMART: NosePaint = { number: "CR400AF-C-2214", ribbon: NOSE_RIBBON };
 
-/** The visor's edge seen from the side ([y, d]: the gunmetal ahead of it), from the face's front up over the cab to the roof; its red edge 0.15 m behind it. */
-const VISOR_BACK: Pt[] = [[1.95, 1.75], [2.15, 2.45], [2.45, 3.05], [2.75, 3.75], [3.0, 4.45], [3.2, 4.95], [3.45, 5.5], [3.7, 6.3], [3.95, 7.4], [4.06, 8.4]];
-const shift = (pts: readonly Pt[], dd: number): Pt[] => pts.map(([y, d]): Pt => [y, d + dd]);
+const pane = (color: string): MaterialSpec => ({ color, metallic: 0.35, roughness: 0.1, glass: true });
+const SILVER: MaterialSpec = { color: "#c3c7cb", metallic: 0.35, roughness: 0.32 };
+const PALETTE = {
+  silver: SILVER, roofG: { color: "#bcc2c7", metallic: 0.3, roughness: 0.42 }, skirtG: { color: "#8d8f91", metallic: 0.3, roughness: 0.45 }, plough: { color: "#a4a8ac", metallic: 0.35, roughness: 0.35 },
+  gunmetal: { color: "#5b5f68", metallic: 0.35, roughness: 0.28 }, white: c("#f4f4f2"), orange: c("#e8722a", 0.4),
+  screenGlass: pane("#28394a"), cabGlass: pane("#161d28"), glass: pane("#15181c"), screenRim: c("#24262a", 0.4), paneRim: c("#6d7177", 0.4),
+  lampLens: pane("#dbe3ea"), lampHead: { color: "#f6f9fd", roughness: 0.15, lamp: { role: "head" } }, lampTail: { color: "#c0565c", roughness: 0.2, lamp: { role: "tail" } }, lampBed: c("#a3aeb8", 0.25),
+  seam: c("#2f3337", 0.5), seamThin: c("#80858a", 0.5), slot: c("#1b1d20", 0.55), grille: c("#303234", 0.7), display: c("#3a3a2c", 0.3), lettering: c("#1c1e21"), legend: c("#777b80", 0.5), gold: { color: "#c9982c", metallic: 0.55, roughness: 0.35 },
+  wiperArm: c("#121417", 0.5), aerial: c("#5d6267", 0.5), screenPale: c("#e3e6e6", 0.45), insulator: c("#8a4a38", 0.5), bellows: c("#cfc7b4", 0.75),
+  under: c("#232527", 0.85), bogieFrame: c("#686c70", 0.65), axleBox: c("#7e8387", 0.55), rubberSpring: c("#17181a", 0.9), damper: c("#9aa0a5", 0.45), brakeDisc: c("#3c3d3f", 0.6), tread: c("#5a5b5c", 0.45),
+} satisfies Record<string, MaterialSpec>;
 
-/** The headlamp: a long pointed lens over the dragon's arm, 2.9 - 5.6 m back, under the cab side window's front. */
-const LAMP_FRONT: Pt[] = [[2.12, 2.9], [2.45, 4.0], [2.64, 5.6]];
-const LAMP_BACK: Pt[] = [[2.12, 2.9], [2.24, 4.4], [2.58, 5.6], [2.64, 5.6]];
-/** The cab side window: a dark sliver behind the windscreen, its point 4.0 m back, its head rising to 3.33 m. */
-const CABWIN_FRONT: Pt[] = [[2.65, 4.0], [3.33, 6.5]];
-const CABWIN_BACK: Pt[] = [[2.65, 4.0], [2.85, 5.7], [3.33, 6.5]];
-const grow = (front: readonly Pt[], back: readonly Pt[], k: number) => ({ front: front.map(([y, d], i): Pt => [y + (i === 0 ? -k : i === front.length - 1 ? k : 0), d - k]), back: back.map(([y, d], i): Pt => [y + (i === 0 ? -k : i === back.length - 1 ? k : 0), d + k]) });
-
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), 0.72])].sort((a, b) => a - b);
-
-export const CR400AF_FACE: SeriesCabFace = {
-  dJoin: JOIN, reach: 0.07, first: 12.37, roofFrom: 9, cols: [1, 8, 1, 1], tolerance: 0.05, wrap: true,
-  profile: PROFILE,
-  // a round bullet low down (the corner the whole half width), a broad, gently bowed top over it under the visor,
-  // its elliptic corners reaching full width about 6 m behind the centre line
-  corner: [[0.55, 2.0], [1.6, 2.0], [1.85, 1.2], [2.1, 0.95], [2.45, 0.8], [3.0, 0.8], [3.4, 0.85], [3.8, 1.5], [4.05, 2.0]],
-  cornerDepth: CORNER_DEPTH,
-  bulge: [[0.55, 0], [1.6, 0], [1.85, 0.1], [2.45, 0.16], [3.2, 0.16], [3.6, 0.08], [4.05, 0]],
-  rows: ROWS,
-  // silver, the plough dark grey; the visor, lamps and windows are painted below, the livery's sweeps under them
-  bands: () => [[0, 0.72, "skirtG"], [0.72, 9, "silver"]],
-  lodBands: [[0, 0.72, "skirtG"], [0.72, 2.3, "silver"], [2.3, 9, "gunmetal"]],
-  lod: { profile: PROFILE.filter((_, i) => i % 3 === 0 || i === PROFILE.length - 1), corner: [[0.55, 2.0], [4.05, 2.0]], rows: [0.55, 0.85, 1.0, 1.3, 1.58, 2.07, 2.52, 2.96, 3.36, 3.7, 3.92, 4.05], cornerDepth: [[0.55, 6.0], [1.0, 6.3], [1.58, 6.3], [2.07, 5.9], [2.52, 5.6], [2.96, 4.8], [3.36, 3.5], [3.7, 2.4], [3.92, 1.6], [4.05, 0.05]] },
-  lodGlass: { hw: 0.82, y: [2.36, 3.0] },
-  paint: [
-    // the gunmetal visor over the windscreen, from the face's front over the cab to the roof
-    { mat: "gunmetal", front: [[1.85, -9], [4.1, -9]], back: VISOR_BACK },
-    // the headlamps and the cab side windows, each in a silver rim
-    { mat: "frameSilver", ...grow(LAMP_FRONT, LAMP_BACK, 0.04) },
-    { mat: "lampHead", front: LAMP_FRONT, back: LAMP_BACK },
-    { mat: "frameSilver", ...grow(CABWIN_FRONT, CABWIN_BACK, 0.04) },
-    { mat: "cabGlass", front: CABWIN_FRONT, back: CABWIN_BACK },
-  ],
-  // the windscreen: one rounded pane on the visor, in a thin silver rim
-  masks: [{ lat: [-0.87, 0.87], y: [2.32, 3.04], r: 0.3, mat: "frameSilver" }],
-  panes: [{ lat: [-0.82, 0.82], y: [2.36, 3.0], r: 0.26 }],
-  wipers: [[[0.12, 2.42], [0.5, 2.95]]],
-  // the seam round the bullet coupler cover, seen head-on an ellipse 1.56 m wide and 1.0 m high
-  decals: [
-    ...Array.from({ length: 14 }, (_, i) => {
-      const at = (a: number, k: number): Pt => [Math.cos(a) * 0.78 * k, 1.08 + Math.sin(a) * 0.5 * k];
-      const [a0, a1] = [(2 * Math.PI * i) / 14, (2 * Math.PI * (i + 1)) / 14];
-      return { mat: "under", pts: [at(a0, 0.97), at(a1, 0.97), at(a1, 1.0), at(a0, 1.0)], fine: 2 };
-    }),
-    // China Railway's emblem on the visor ahead of the windscreen: an orange ring over a rail's foot
-    ...Array.from({ length: 10 }, (_, i) => {
-      const at = (a: number, k: number): Pt => [Math.cos(a) * 0.17 * k, 2.2 + Math.sin(a) * 0.075 * k];
-      const [a0, a1] = [(2 * Math.PI * i) / 10, (2 * Math.PI * (i + 1)) / 10];
-      return { mat: "orange", pts: [at(a0, 0.72), at(a1, 0.72), at(a1, 1.0), at(a0, 1.0)], fine: 1 };
-    }),
-    { mat: "orange", pts: [[-0.025, 2.1], [0.025, 2.1], [0.025, 2.2], [-0.025, 2.2]], fine: 1 },
-    { mat: "orange", pts: [[-0.1, 2.1], [0.1, 2.1], [0.1, 2.12], [-0.1, 2.12]], fine: 1 },
-  ],
-};
-
-/** The window band's top and bottom edges on the nose ([y, d] seen from the side): its point 3.85 m back, 1.6 m up. */
-const BAND_FRONT: Pt[] = [[1.6, 3.85], [1.68, 4.0], [1.9, 4.5], [2.12, 5.0], [2.26, 5.5], [2.39, 6.0], [2.48, 6.5], [2.53, 7.0], [2.61, 7.5], [2.74, 8.5], [2.88, JOIN + 0.05]];
-const BAND_BACK: Pt[] = [[1.6, 3.85], [1.64, 5.0], [1.66, 6.0], [1.72, 6.5], [1.77, 7.5], [1.81, 8.5], [1.85, JOIN + 0.05], [2.88, JOIN + 0.05]];
-/** The red stripe under the band, falling toward the nose to meet the sweep 3.65 m back. */
-const STRIPE_FRONT: Pt[] = [[1.36, 3.65], [1.44, 3.65], [1.55, 5.0], [1.59, 6.0], [1.64, 6.5], [1.72, 8.0], [1.77, JOIN + 0.05]];
-const STRIPE_BACK: Pt[] = [[1.36, 3.65], [1.37, 4.0], [1.46, 5.0], [1.5, 6.0], [1.55, 6.5], [1.57, 8.0], [1.64, JOIN + 0.05], [1.77, JOIN + 0.05]];
-/** The red dragon: from its point on the nose's cheek (1.55 m back, 1.17 m up) up along the band's front to its tip 6.9 m back. */
-const DRAGON_FRONT: Pt[] = [[1.17, 1.55], [1.37, 2.0], [1.55, 2.5], [1.77, 3.0], [1.9, 3.5], [2.08, 4.0], [2.21, 4.5], [2.35, 5.0], [2.43, 5.5], [2.52, 6.0], [2.6, 6.5], [2.66, 6.9]];
-const DRAGON_BACK: Pt[] = [[1.17, 1.55], [1.19, 2.5], [1.28, 3.0], [1.45, 3.5], [1.6, 3.85], [1.9, 5.0], [2.66, 6.9]];
-
-const bodyBands = (extra: Array<[number, number, string]> = []): Array<[number, number, string]> => [
-  [0, 0.72, "skirtG"], [0.72, 1.64, "silver"], [1.64, 1.77, "red"], [1.77, 1.85, "white"], [1.85, 2.88, "band"], ...extra,
-];
-
-function cr400afLivery(title: string, number: string, smart: boolean): ShinkansenLivery {
-  // the band's white rim, the band and the red stripe under it, on the nose
-  const band = [
-    { mat: "white", front: shift(BAND_FRONT, -0.06), back: BAND_BACK.map(([y, d]): Pt => [y, Math.min(d + 0.06, JOIN + 0.05)]), face: true },
-    { mat: "red", front: STRIPE_FRONT, back: STRIPE_BACK, face: true },
-    { mat: "band", front: BAND_FRONT, back: BAND_BACK, face: true },  ];
-  // the smart Fuxing's ribbon: red, orange and yellow strips along the visor's edge from the U across the face,
-  // leaving it 2.9 - 3.2 m up to run back along the side over the band (the end car's own bands)
-  const ribbon = (mat: string, off: number, yLow: number, top: number) => ({
-    mat, front: [[1.75, -9], [top, -9]] as Pt[], top, face: true,
-    back: [...VISOR_BACK.filter(([y]) => y < yLow).map(([y, d]): Pt => [y, d + off]), [yLow - 1e-3, edge(VISOR_BACK, yLow) + off], [yLow, JOIN + 0.05], [top, JOIN + 0.05]] as Pt[],
-  });
+function livery(title: string, number: string, smart: boolean): ShinkansenLivery {
+  const stripe: Band[] = smart ? [[SIDES.red[0], SIDES.band[0], "red"]] : [[...SIDES.red, "red"], [...SIDES.white, "white"]];
+  const bands: Band[] = [[0, SIDES.red[0], "silver"], ...stripe, [...SIDES.band, "band"], [SIDES.band[1], 9, "silver"]];
   return {
     title, number,
-    palette: {
-      silver: c(SILVER, 0.3), red: c(CR_RED), white: c("#f2f2ef"), band: c(BAND, 0.3), gunmetal: c(VISOR, 0.25),
-      orange: c("#ee7d1e"), yellow: c("#f5c518"),
-      roofG: c("#b9bcbf", 0.45), skirtG: c("#6f7377", 0.7), cabMask: c("#1d1f22", 0.3),
-    },
-    bands: bodyBands([[2.88, 9, "silver"]]),
-    ...(smart ? { endBands: bodyBands([[2.88, 2.93, "silver"], [2.93, 3.0, "yellow"], [3.0, 3.07, "orange"], [3.07, 3.24, "red"], [3.24, 9, "silver"]]) } : {}),
-    roof: "roofG", skirt: "skirtG",
-    endSweeps: smart
-      ? [ribbon("yellow", 0.5, 2.93, 3.0), ribbon("orange", 0.36, 3.0, 3.07), ribbon("red", 0.22, 3.07, 3.24), ...band]
-      : [
-          { mat: "white", front: shift(DRAGON_FRONT, -0.05), back: shift(DRAGON_BACK, 0.05), face: true },
-          { mat: "red", front: DRAGON_FRONT, back: DRAGON_BACK, face: true },
-          ...band,
-          // the visor's red edge (the visor is painted over it)
-          { mat: "red", front: [[1.75, -9], [4.1, -9]], back: shift(VISOR_BACK, 0.15), top: 9, face: true },
-        ],
-    endLettering: [{ text: "CR", d: 24.6 - JOIN, y: 2.18, h: 0.3, mat: "white" }],
+    palette: { ...PALETTE, red: c(smart ? "#b8192b" : "#cb1c33", 0.32), band: c(smart ? "#25262b" : "#34343a", 0.25), ...(smart ? { orange: c("#e8412b", 0.35), yellow: c("#f6ab1c", 0.35) } : {}) },
+    bands, roof: "roofG", skirt: "silver",
+    ...(smart ? { endCarLeafShapes: DOOR_RIBBON } : {}),
+    // far away the stripe and the white line stand as one
+    lodSides: [[0, 0.75, "skirtG"], [0.75, SIDES.red[0], "silver"], [SIDES.red[0], SIDES.band[0], "red"], [...SIDES.band, "band"], [SIDES.band[1], 9, "silver"]],
   };
 }
 
-/** Panes along a car (d from the body's front): n of width w from d0, `pitch` apart. */
-const panes = (d0: number, n: number, w: number, pitch: number): Array<readonly [number, number]> => Array.from({ length: n }, (_, i) => [d0 + i * pitch, d0 + i * pitch + w] as const);
-const J = (d: number) => d - JOIN;
+/** The pantographs of the third car and the third from the end (3 and 6 of eight), only the rear one raised; a shorter train's on one car. */
+const slotsOf = (n: number): Array<{ k: number; lowered?: boolean }> => {
+  const rear = Math.max(1, n - 3);
+  return rear > 2 ? [{ k: 2, lowered: true }, { k: rear }] : [{ k: rear }];
+};
+const layouts = { end: { doors: [[END_DOOR[0], END_DOOR[1], -1]] as Array<[number, number, number]>, windows: END_WINDOWS }, middle: { doors: [[MID_DOORS[0]![0], MID_DOORS[0]![1], 1], [MID_DOORS[1]![0], MID_DOORS[1]![1], -1]] as Array<[number, number, number]>, windows: MID_WINDOWS } };
+/** A car's fields by which end its roof grille stands over: the pantograph over the other one, its knee toward the car's middle. */
+const middle = (turned: boolean, smart: boolean): Partial<ShinkansenSeries> => ({
+  pantographAt: turned ? PANTOGRAPH : MID_BODY - PANTOGRAPH, pantographKneeForward: !turned,
+  pantographFittings: (m, x, top) => pantographGear(m, x, top, turned ? 1 : -1),
+  fittings: (m, _b, X, car) => carFittings(m, X, car, smart, { turned, pantograph: true }),
+});
 
 export const CR400AF: ShinkansenSeries = {
-  // 209 m for eight cars: the end cars 27.6 m from the tip to the coupling plane (the line scan), the others 25.65 m
-  endLength: 27.6, midLength: 25.65, W: 1.62, Y: 1.35, S: 3.25, C: 4.05, lean: 0.96, B: 0.55, A: 0.72,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: CR400AF_FACE,
-  // the panes inside the black band; plug doors with a narrow, round-headed window
-  windows: [[1.95, 2.78]], windowW: 1.4, pitch: 2.0, door: [1.12, 3.36, 2.3, 3.0], doorW: 1.0, doorGlassW: 0.42, doorGlassR: 0.2,
-  layout: {
-    // the end car: the business saloon behind the cab, the one door 12.4 m behind the tip, the first-class saloon behind it
-    end: { doors: [[J(12.37), J(13.37), -1]], windows: [[J(9.95), J(11.3)], ...panes(J(15.6), 4, 1.35, 2.0)] },
-    // the intermediate cars: a door at each end, nine panes 1.96 m apart between the vestibules
-    middle: { doors: [[0.35, 1.35, -1], [23.8, 24.8, 1]], windows: panes(5.15, 9, 1.4, 1.9625) },
-  },
-  // the leading bogie 5.35 m behind the tip, 18.15 m bogie centres on the end car, 17.85 m on the others
-  endBogies: [J(5.35), J(23.5)], midBogies: [3.65, 21.5],
-  bogieCentres: 17.85, wheelR: 0.46, wheelbase: 2.5,
-  sidePanels: {
-    end: [{ d: [15.45, 16.2], y: [2.93, 3.08], kind: "panel", mat: "black" }],
-    middle: [{ d: [5.15, 5.85], y: [2.93, 3.08], kind: "panel", mat: "black" }, { d: [21.35, 22.05], y: [2.93, 3.08], kind: "panel", mat: "black" }],
-  },
-  numberAt: [-9.3, 1.38, 0.12],
+  // 209 m for eight cars: the end cars 27.6 m from the tip to the coupling plane, the others 25.65 m
+  endLength: 27.6, midLength: 25.65, W, Y, S, C, lean, B, A, arc: BODY.arc, tiltSection: { wa: BODY.wa, wl: BODY.wl, roofPower: BODY.roofPower },
+  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: face(NOSE),
+  // rounded panes in thin rims in the dark band; plug doors with an oval window
+  windows: [[1.99, 2.67]], windowW: 1.42, pitch: 1.957, windowFrameMat: "paneRim", windowCornerR: 0.09,
+  door: DOOR, doorW: 1.0, doorGlassW: 0.52, doorGlassR: 0.25,
+  layout: layouts,
+  endBogies: [NOSE_BOGIE - JOIN, NOSE_BOGIE + BOGIES - JOIN], midBogies: [3.65, 21.5], bogieCentres: BOGIES, wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, drawBogie, wholeSkirt: true,
+  // the pale bellows close the whole section, just inside the sides
+  jointShroudProfile: [[1.2, 0.28], [1.42, 0.5], [1.51, 0.76], [1.56, 1.0], [1.58, 1.35], [1.49, 3.25], [1.3, 3.72], [0.95, 3.93], [0.5, 4.01], [0, 4.02], [-0.5, 4.01], [-0.95, 3.93], [-1.3, 3.72], [-1.49, 3.25], [-1.58, 1.35], [-1.56, 1.0], [-1.51, 0.76], [-1.42, 0.5], [-1.2, 0.28]],
+  numberAt: [2.4, 1.3, 0.07],
+  pantographSlots: slotsOf, pantographSeat: C + 0.02,
+  ...middle(true, false),
+  middleCarAt: (n, k) => middle(k >= n / 2, false),
   liveries: {
-    red: cr400afLivery("Fuxing red", "CR400AF-2146", false),
-    smart: cr400afLivery("Smart Fuxing", "CR400AF-C-2214", true),
+    red: livery("Fuxing red", NOSE.number, false),
+    smart: livery("Smart Fuxing", SMART.number, true),
   },
   weight: { end: 52, middle: 50 }, power: 1250, maxspeed: 350,
 };
+
+/** The smart livery's number, ribbon and gold name stand on the nose and the fittings, so its series draws its own. */
+const CR400AF_SMART: ShinkansenSeries = { ...CR400AF, cabFace: face(SMART), ...middle(true, true), middleCarAt: (n, k) => middle(k >= n / 2, true) };
+/** Two end cars back to back have no intermediate car: the rear one's pantograph stands clear of its aerials and grille. */
+const paired = (s: ShinkansenSeries): ShinkansenSeries => ({ ...s, pantographAt: 21.6 - JOIN });
+export function cr400af(params: readonly ParamSpec[], v?: ParamValues): MeshBuilder {
+  const s = v?.livery === "smart" ? CR400AF_SMART : CR400AF;
+  return buildSeries(v?.cars === "2" ? paired(s) : s, params, v);
+}
+
+/** The distant model: its section goes down to the skirts' edge, over the bogies; its bellows a plain outline, so eight cars fit. */
+const DISTANT: ShinkansenSeries = {
+  ...CR400AF, jointShroudProfile: [[1.42, 0.4], [1.48, 3.2], [0.9, 3.92], [-0.9, 3.92], [-1.48, 3.2], [-1.42, 0.4]],
+  B: HEM[3]![0], A: HEM[1]![0], tiltSection: { wa: HEM[1]![1] / W, wl: HEM[3]![1] / W, roofPower: BODY.roofPower },
+};
+export const cr400afLod = (params: readonly ParamSpec[], v?: ParamValues): MeshBuilder => buildSeriesLod(DISTANT, params, v);

@@ -15,7 +15,7 @@ build functions for the JS models). A `livery` value names its vlakosimdb model;
 | `veh-cd-180` | `cd180` | `cd_180` | 180 001-0 | two greens, silver panoramic screens; five windows on one side, louvre banks on the other |
 | | `cd181` (default) | `cd_181` | 181 105-8 | cream over green, pale lines, six windows a side |
 | | `cd181Okd` | `cd_181-okd` | 181 056-3 | OKD Doprava: cream, a navy window band, the navy cab band |
-| | `cd182` | `cd_182` | 182 099-2 | cream, yellow and green; the 182's window order |
+| | `cd182` | `cd_182` | 182 168-5 | two greens, a silver waist stripe and a narrow lower one, both edged red; the 182's window order |
 | `veh-dnt-184-5` | `dnt1845` (default) | `dnt_184.5` | 184 503-1 | SD - Kolejova doprava green, white V over black, white-edged buffers |
 | | `dnt1845No1` | `dnt_184_5#1` | 184 501-5 | brighter green, light roof, yellow pantograph arm |
 | | `dnt1845No2` | `dnt_184_5#2` | 184 502-3 | navy instead of black, brown roof |
@@ -141,8 +141,9 @@ the corners where the corners carry the side's paint.
 
 ## Deviations
 
-- The OKD livery and the 182's yellow one are photographed on no freely licensed picture;
-  their paint is the native drawings', on the photographed body.
+- The OKD livery is photographed on no freely licensed picture; its paint is the native
+  drawing's, on the photographed body. The 182 wears the photographed 182 168's two greens,
+  not the native drawing's cream, yellow and green.
 - The DNT's three liveries are the photographed 184 503, 501 and 502 on one body; the natives' dark green
   with a cream band is on no photograph and is not drawn.
 - Emblems are plain panels (not the 1012's); lettering other than the running number, cab

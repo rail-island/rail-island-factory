@@ -593,3 +593,7 @@ plough, tall slanted lamps well above it with a punched grille between them, a s
   To the reader: grille, flap and one window at the left; label box, flap, window and the frosted toilet window at the right.
 - **Bogie** (Goerlitz VI K): a drooping pressed beam, two coils at each axle box, a swing plank with two springs and dampers.
 - **Differs**: the original livery's yellow trim is the vlakosimdb raster's; no usable photograph of it was found.
+
+## DJJ1 Blue Arrow (`cr-blue-arrow`)
+
+Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-units-3.md#the-djj1-blue-arrows-body).

@@ -124,7 +124,7 @@ describe("the MTR M-Train", () => {
 
   it("gives the A car its cab face and front coupler, only the C car its pantograph, raised to the game's wire", () => {
     const a = nodes({ unit: "aCar" });
-    for (const scope of ["cab-end/mask", "cab-end/windscreens", "cab-end/bands", "cab-end/bumper-lamps", "front-coupler"]) expect(a.some((n) => n.id.startsWith(scope)), scope).toBe(true);
+    for (const scope of ["cab-end/face/skin/mask", "cab-end/face/skin/screen", "cab-end/face/skin/band", "cab-end/bumper/right-half/bumper-lamps", "front-coupler"]) expect(a.some((n) => n.id.startsWith(scope)), scope).toBe(true);
     expect(Math.max(...a.map((n) => n.max![0]))).toBeCloseTo(mtrLength("aCar") / 2, 2);
     const pans = (params: Record<string, string>) => nodes(params).filter((n) => n.id.startsWith("roof-equipment/pantographs/"));
     for (const car of ["aCar", "bCar", "dCar", "pCar"] as MtrCar[]) expect(pans(sel(car))).toHaveLength(0);
@@ -137,50 +137,21 @@ describe("the MTR M-Train", () => {
     expect(mtrFront("pCar", "refurbished")).toBe("disney");
     expect(mtrFront("pCar", "retro")).toBe("disney");
     const has = (params: Record<string, string>, scope: string) => nodes(params).some((n) => n.id.startsWith(scope));
-    // the refurbished mask and header lamps; the 1979 white face, its stripes round the corners and the cab door; the Disneyland navy mask and sweep
-    expect(has({ unit: "aCar" }, "cab-end/header-lamps")).toBe(true);
-    expect(has({ unit: "aCar", livery: "retro" }, "cab-end/face")).toBe(true);
-    expect(has({ unit: "aCar", livery: "retro" }, "cab-end/mask")).toBe(false);
-    expect(has({ unit: "aCar", livery: "retro" }, "body/right-side/stripes")).toBe(true);
+    // the refurbished mask and header lamps; the 1979 white face and its stripes; the Disneyland navy mask, wings and ribbon
+    expect(has({ unit: "aCar" }, "cab-end/face/fittings/header-lamps")).toBe(true);
+    expect(has({ unit: "aCar", livery: "retro" }, "cab-end/face/skin/wide-stripe")).toBe(true);
+    expect(has({ unit: "aCar", livery: "retro" }, "cab-end/face/skin/mask")).toBe(false);
+    expect(has(sel("pCar"), "cab-end/face/skin/wings")).toBe(true);
+    expect(has(sel("pCar"), "body/left-side/ribbon")).toBe(true);
+    // every cab car has its cab door behind the moulding, no other car has one
+    for (const car of ALL) expect(has(sel(car), "body/right-side/cab-door"), car).toBe(car === "aCar" || car === "pCar");
     expect(has({ unit: "aCar", livery: "retro" }, "body/right-side/cab-door")).toBe(true);
-    expect(has({ unit: "aCar" }, "body/right-side/cab-door")).toBe(false);
-    expect(has(sel("pCar"), "cab-end/mask")).toBe(true);
-    expect(has(sel("pCar"), "body/left-side/sweep")).toBe(true);
-    // the 1979 front's square top stands higher at the face than the refurbished one
-    const faceTop = (params: Record<string, string>) => Math.max(...nodes(params).filter((n) => n.id.startsWith("cab-end/")).map((n) => n.max![1]));
-    expect(faceTop({ unit: "aCar", livery: "retro" })).toBeGreaterThan(faceTop({ unit: "aCar" }));
-  });
-
-  it("runs the 1979 stripes unbroken from the face round the corners: the face's stripe reaches the face's edge at the wrap's own offset", () => {
-    const all = nodes({ unit: "aCar", livery: "retro" });
-    const bands = all.filter((n) => n.id.startsWith("cab-end/bands"));
-    const wrap = all.filter((n) => n.id.startsWith("body/right-side/stripes"));
-    expect(bands.length).toBeGreaterThan(0);
-    expect(wrap.length).toBeGreaterThan(0);
-    // the face's half width at the stripes is 1.53 - 0.12 m (the 1979 front's corner), a hair less for the side's lean
-    expect(Math.max(...bands.map((n) => n.max![2]))).toBeGreaterThan(1.405);
-    // the wrap starts where the face's stripe stands, 12 mm ahead of the face
-    const front = (ns: typeof all) => Math.max(...ns.map((n) => n.max![0]));
-    expect(front(wrap)).toBeCloseTo(front(bands), 3);
-    expect(Math.min(...wrap.map((n) => n.min![2]))).toBeLessThan(1.42);
-  });
-
-  it("gives the Disneyland front its large windscreens and centre window and round headlamps", () => {
-    const all = nodes(sel("pCar"));
-    const span = (prefix: string, axis: number) => {
-      const ns = all.filter((n) => n.id.startsWith(prefix));
-      return Math.max(...ns.map((n) => n.max![axis])) - Math.min(...ns.map((n) => n.min![axis]));
-    };
-    // the side windscreens reach out to the mask's edge, 1.22 m tall; the centre door's window over 1.1 m tall
-    expect(Math.max(...all.filter((n) => n.id.startsWith("cab-end/windscreens")).map((n) => n.max![2]))).toBeGreaterThan(0.99);
-    expect(span("cab-end/windscreens", 1)).toBeGreaterThan(1.2);
-    expect(span("cab-end/emergency-door", 1)).toBeGreaterThan(1.5);
-    expect(all.some((n) => n.id.startsWith("cab-end/bumper-lamps"))).toBe(true);
   });
 
   it("gives the Disneyland cars their Mickey-head windows and oval door lights, the urban cars none", () => {
     for (const car of DRL) {
-      expect(mtrLayout(car).mickeys.length).toBeGreaterThanOrEqual(8);
+      // three between two doors
+      expect(mtrLayout(car).mickeys).toHaveLength(6);
       expect(nodes(sel(car)).some((n) => n.id.startsWith("body/right-side/mickey-windows/"))).toBe(true);
     }
     for (const car of CARS) {

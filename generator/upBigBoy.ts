@@ -5,11 +5,13 @@
 // Source x in metres from the front of the pilot, y up from the rail top, z across, +z the engine's right. Published:
 // 85 ft 3.4 in over the engine, 68 in drivers 73 in apart, 16 ft 2.5 in high, 11 ft 2 in wide (3.29 m here, the US
 // gauge), boiler 107 in. Measured on 4014 side-on at Pine Bluffs (14.45 px/m between the first and the last axle) and
-// in the three-quarter views (assets/up-big-boy/SOURCES.md, "Measurements"):
+// in the three-quarter views (assets/up-big-boy/SOURCES.md, "Measurements"); the axles and cylinders from the dimensioned
+// elevation in Railway Age, 4 October 1941 (inches from the pilot's toe: 45.5, 37, 88 lead truck, 54.5, three of 73, 129,
+// three of 73, 96, 64 trailing truck, 71.4 to the drawbar face; the cylinders' centres at 126.5 and 512):
 // - pilot 0 to 1.1, its beam 1.22 to 1.52 m high; pump shield at 1.05, 1.6 to 2.6 m; upper deck 2.6 m
 // - smokebox 3.85 to 8.0, its front standing over the front cylinders' rear end; stack casing 4.5 to 6.95, 4.93 m
 // - boiler axis 3.3 m, top 4.66 m; sand domes 8.65 to 11.1 and 15.1 to 17.7; steam dome 12.45; turret 19.5 to 20.2
-// - running board 2.95 m; cylinder blocks 1.6 m long, 0.66 to 2.06 m; steam pipes falling from 2.6 to 2.25 m
+// - running board 2.95 m; cylinder blocks 1.6 m long over their covers, 0.66 to 2.06 m; steam pipes falling from 2.6 to 2.25 m
 // - firebox sheet 17.6 to 22.9, 1.95 to 2.85 m; cab 23.45 to 25.7, over the rear trailing axle; its roof 4.7 m
 
 import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
@@ -27,13 +29,20 @@ const ft = (feet: number, inches = 0) => Math.round((feet * 0.3048 + inches * 0.
 export const BIG_BOY_NUMBER = "4014";
 
 const LENGTH = 26.0;
-const LEAD: Pt = [2.05, 3.55];
-const DRIVERS = [5.45, 7.3, 9.15, 11.0, 14.5, 16.35, 18.2, 20.05];
-const TRAIL: Pt = [22.7, 24.13];
-/** How far the rear engine stands behind the front one. */
-const ENGINES = 9.05;
-/** The front engine's cylinders and valve chests; the rear engine's are ENGINES further back. */
-export const BIG_BOY_CYLINDER = { x0: 3.0, x1: 4.6, y: 1.12, valve: 1.78, half: 1.635, foot: 0.66, top: 2.06 };
+/** Inches from the pilot's toe in the 1941 elevation, as source x. */
+const inches = (v: number) => Math.round(v * 25.4) / 1000;
+const LEAD: Pt = [inches(82.5), inches(170.5)];
+const DRIVERS = [225, 298, 371, 444, 573, 646, 719, 792].map(inches);
+const TRAIL: Pt = [inches(888), inches(952)];
+/** The front engine's cylinder and valve chest castings, between the lead truck's wheels. */
+export const BIG_BOY_CYLINDER = { x0: 2.543, x1: 3.883, y: 1.12, valve: 1.78, half: 1.635, foot: 0.66, top: 2.06 };
+/** The rear engine's stand 385.5 in further back: 37.5 in nearer to its first driver than the front engine's. */
+const REAR_CYLINDER = BIG_BOY_CYLINDER.x0 + inches(385.5);
+/** The main rods are 138 in long on both engines. */
+const MAIN_ROD = inches(138);
+const CRANK = 0.41;
+/** From an engine's first driver back to its expansion link. */
+const LINK = 1.77;
 
 /** The boiler's axis and its rings' radii: smokebox, the jacket's first ring, its widest, at the cab. */
 const BY = 3.3;
@@ -233,7 +242,7 @@ function pilot(t: Steam): void {
       heads(t, "bolt", s, [[0.98, 1.86], [1.24, 1.86], [1.5, 1.86], [0.86, 1.56], [0.8, 1.28], [0.92, 1.08], [1.12, 1.24], [1.32, 1.44]], 1.284);
     }
     bent(t, "handrail", [[0.42, 1.12, 1.5], [0.42, 1.64, 1.47], [0.34, 1.66, 1.3], [0.24, 1.66, 0], [0.34, 1.66, -1.3], [0.42, 1.64, -1.47], [0.42, 1.12, -1.5]], 0.018);
-    t.box("deck", 0.8, 3.0, DECK - 0.07, DECK - 0.004, -1.2, 1.2);
+    t.box("deck", 0.8, 2.5, DECK - 0.07, DECK - 0.004, -1.2, 1.2);
   });
 }
 
@@ -380,7 +389,7 @@ function sides(t: Steam): void {
       for (const x of [8.14, 10.6, 12.55]) clip(t, "band", x - 0.04, x + 0.04, s * (x < 9 ? 1.38 : 1.4), x < 9 ? 2.58 : 2.24, 0.205, 8);
       // the front engine's pipe, ahead to its own cylinders
       pipe(t, "pipe", onSideOf(s, [[7.3, 2.4, 0.95], [7.1, 2.34, 1.16], [6.7, 2.34, 1.2]]), 0.17, 7);
-      pipe(t, "pipe", onSideOf(s, [[6.7, 2.34, 1.2], [4.5, 2.34, 1.22], [4.1, 2.26, 1.24], [4.0, 1.95, 1.24]]), 0.19, 7);
+      pipe(t, "pipe", onSideOf(s, [[6.7, 2.34, 1.2], [3.95, 2.34, 1.22], [3.55, 2.26, 1.24], [3.45, 1.95, 1.24]]), 0.19, 7);
     }
     // the left side's smaller pipes under the board, the right side's heater pipe
     bent(t, "pipe", [[4.6, 2.78, -1.46], [6.9, 2.74, -1.48], [7.3, 2.72, -1.48], [7.45, 2.86, -1.4]], 0.045);
@@ -486,8 +495,10 @@ function boxTop(t: Steam, x0: number, x1: number, y0: number, y1: number, s: num
 function cylinderBlock(m: MeshBuilder, s: number, front: number): void {
   const t = new Steam({}, LENGTH / 2, m);
   const C = BIG_BOY_CYLINDER;
-  const x = (v: number) => front - C.x0 + v;
-  const [a, b] = [x(C.x0), x(C.x1)];
+  const first = front < DRIVERS[0]! ? 0 : 4;
+  const [a, b] = [front, front + C.x1 - C.x0];
+  // the motion stands by the engine's own first driver, the cylinders by the drawing
+  const g = (v: number) => DRIVERS[first]! + v;
   const h = C.half;
   // one block round the cylinder below and the piston valve above it
   const sec: Ring = ([[0.66, C.foot], [1.3, C.foot], [1.49, 0.73], [1.61, 0.93], [h, 1.2], [h, 1.6], [1.58, 1.85], [1.44, 2.01], [1.22, C.top], [0.66, C.top]] as Pt[]).map((p): [number, number] => [s * p[0], p[1]]);
@@ -505,28 +516,33 @@ function cylinderBlock(m: MeshBuilder, s: number, front: number): void {
   flange(t, "cover", -1, s * 1.12, C.y, [[0.13, b + 0.12], [0.4, b], [0.4, b - 0.09]], 10);
   flange(t, "cover", -1, s * 1.12, C.valve, [[0.08, b + 0.08], [0.22, b - 0.09]], 8);
   // the relief valve and lubricator on top
-  boxTop(t, x(3.35), x(3.65), C.top, C.top + 0.2, s, 1.18, 1.42);
-  boxTop(t, x(3.8), x(4.3), C.top, C.top + 0.08, s, 0.9, 1.2);
+  boxTop(t, a + 0.33, a + 0.63, C.top, C.top + 0.2, s, 1.18, 1.42);
+  boxTop(t, a + 0.76, a + 1.22, C.top, C.top + 0.08, s, 0.9, 1.2);
   // the multiple-bearing guide over the crosshead, its bolts in a row
-  t.sideBox("guide", s, x(4.66), x(6.9), 1.37, 1.55, 0.95, 1.13);
-  heads(t, "inside", s, [4.9, 5.2, 5.5, 5.8, 6.1, 6.4, 6.7].map((v): Pt => [x(v), 1.46]), 1.134, 0.02);
-  t.sideBox("works", s, x(4.56), x(4.9), 1.55, 1.68, 0.95, 1.13);
+  t.sideBox("guide", s, g(-0.79), g(1.45), 1.37, 1.55, 0.95, 1.13);
+  heads(t, "inside", s, [-0.55, -0.25, 0.05, 0.35, 0.65, 0.95, 1.25].map((v): Pt => [g(v), 1.46]), 1.134, 0.02);
+  t.sideBox("works", s, g(-0.89), g(-0.55), 1.55, 1.68, 0.95, 1.13);
   // the frame the valve spindle's crosshead slides in
-  boxTop(t, x(4.6), x(5.5), 1.64, 1.94, s, 0.86, 1.045);
+  boxTop(t, g(-0.85), g(0.05), 1.64, 1.94, s, 0.86, 1.045);
+  if (first === 0) {
+    // the front cylinders stand further ahead: a bearer carries the guide's end, the spindle runs in a tube
+    t.sideBox("works", s, g(-0.86), g(-0.8), 1.0, 2.0, 0.6, 0.94);
+    t.cylX("cover", b - 0.05, g(-0.84), s * 0.96, C.valve, 0.085, 8);
+  }
   // the guide yoke across the frames, the valve gear's bearer behind it
-  t.sideBox("works", s, x(6.9), x(6.98), 0.72, 2.1, 0.6, 0.93);
-  t.sideBox("works", s, x(6.82), x(6.975), 1.38, 2.09, 0.63, 1.12);
-  t.sideBox("works", s, x(6.98), x(9.0), 1.96, 2.12, 0.62, 1.06);
-  m.slab("works", [[8.05, 1.5], [8.05, 2.04], [9.3, 2.04], [9.3, 1.88], [8.4, 1.5]].map((p): Vec3 => [t.X(x(p[0]!)), p[1]!, s * 1.07]), [0, 0, -s * 0.1]);
-  for (const p of [[8.72, 1.93, 0.05], [8.36, 1.88, 0.07]]) face(m, "inside", ngon(6, p[2]!, 0, t.X(x(p[0]!)), p[1]!).map((q): Vec3 => [q[0], q[1], s * 1.074]), [0, 0, s]);
-  boss(m, "steel", s, t.X(x(8.18)), 1.68, 0.1, 1.05, 1.08, 8);
+  t.sideBox("works", s, g(1.45), g(1.53), 0.72, 2.1, 0.6, 0.93);
+  t.sideBox("works", s, g(1.37), g(1.525), 1.38, 2.09, 0.63, 1.12);
+  t.sideBox("works", s, g(1.53), g(3.0), 1.96, 2.12, 0.62, 1.06);
+  m.slab("works", [[0.05, 1.5], [0.05, 2.04], [1.3, 2.04], [1.3, 1.88], [0.4, 1.5]].map((p): Vec3 => [t.X(g(LINK + p[0]!)), p[1]!, s * 1.07]), [0, 0, -s * 0.1]);
+  for (const p of [[0.72, 1.93, 0.05], [0.36, 1.88, 0.07]]) face(m, "inside", ngon(6, p[2]!, 0, t.X(g(LINK + p[0]!)), p[1]!).map((q): Vec3 => [q[0], q[1], s * 1.074]), [0, 0, s]);
+  boss(m, "steel", s, t.X(g(LINK + 0.18)), 1.68, 0.1, 1.05, 1.08, 8);
   // the reverse shaft's arm and the lifting link outside the radius rod
-  boss(m, "steel", s, t.X(x(7.05)), 2.14, 0.09, 1.0, 1.3, 6);
-  bar(m, "guide", s, [t.X(x(7.05)), 2.14], [t.X(x(7.62)), 1.98], 0.07, 0.045, 1.24, 1.28, false, true);
-  bar(m, "guide", s, [t.X(x(7.62)), 2.02], [t.X(x(7.62)), 1.7], 0.03, 0.03, 1.2, 1.235, false, true);
+  boss(m, "steel", s, t.X(g(LINK + 0.48)), 2.14, 0.09, 1.0, 1.3, 6);
+  bar(m, "guide", s, [t.X(g(LINK + 0.48)), 2.14], [t.X(g(LINK - 0.27)), 1.98], 0.07, 0.045, 1.24, 1.28, false, true);
+  bar(m, "guide", s, [t.X(g(LINK - 0.27)), 2.02], [t.X(g(LINK - 0.27)), 1.7], 0.03, 0.03, 1.2, 1.235, false, true);
   // sand pipes to the wheels
-  for (const v of [5.45, 7.3, 9.15, 11.0]) {
-    bent(t, "pipe", onSideOf(s, [[x(v - 0.93), 1.9, 0.86], [x(v - 0.95), 0.8, 0.78], [x(v - 0.78), 0.2, 0.75]]), 0.02, 3);
+  for (const v of DRIVERS.slice(first, first + 4)) {
+    bent(t, "pipe", onSideOf(s, [[v - 0.93, 1.9, 0.86], [v - 0.95, 0.8, 0.78], [v - 0.78, 0.2, 0.75]]), 0.02, 3);
   }
 }
 
@@ -581,7 +597,7 @@ function truckFrame(t: Steam, b: { x0: number; x1: number; y: number }): void {
       t.sideBox("works", s, b.x0, b.x1, 0.42, 0.66, 0.5, 0.62);
       for (const x of LEAD) t.sideBox("works", s, x - 0.2, x + 0.2, 0.28, 0.86, 0.44, 0.63);
     }
-    t.box("works", 2.5, 3.1, 0.6, 1.2, -0.45, 0.45);
+    t.box("works", (LEAD[0] + LEAD[1]) / 2 - 0.3, (LEAD[0] + LEAD[1]) / 2 + 0.3, 0.6, 1.2, -0.45, 0.45);
     return;
   }
   const [a, c] = TRAIL;
@@ -598,7 +614,7 @@ function truckFrame(t: Steam, b: { x0: number; x1: number; y: number }): void {
     }
     // the equalizer in relief between the boxes, the booster's pipe curling over
     ribbon(t, "cover", s, [[a + 0.26, 0.74], [(a + c) / 2, 0.92], [c - 0.26, 0.74]], [[a + 0.26, 0.6], [(a + c) / 2, 0.74], [c - 0.26, 0.6]], 1.15, 1.19);
-    bent(t, "pipe", onSideOf(s, [[21.9, 0.8, 1.2], [22.05, 1.42, 1.22], [22.4, 1.52, 1.22], [24.4, 1.5, 1.22], [24.75, 1.3, 1.22], [24.8, 0.7, 1.2]]), 0.032);
+    bent(t, "pipe", onSideOf(s, [[a - 0.8, 0.8, 1.2], [a - 0.65, 1.42, 1.22], [a - 0.3, 1.52, 1.22], [c + 0.27, 1.5, 1.22], [c + 0.62, 1.3, 1.22], [c + 0.67, 0.7, 1.2]]), 0.032);
   }
   t.box("works", 21.35, 21.6, 0.95, 1.2, -1.0, 1.0);
   t.box("works", 24.85, 25.0, 0.8, 1.2, -1.0, 1.0);
@@ -607,18 +623,22 @@ function truckFrame(t: Steam, b: { x0: number; x1: number; y: number }): void {
 /** The engine. */
 export function bigBoySpec(): LocoSpec {
   const C = BIG_BOY_CYLINDER;
-  const engine = (name: string, first: number, off: number, phase: number) => ({
-    coupled: [first, first + 1, first + 2, first + 3], main: first + 2, crank: 0.41, phase, valveGear: true, name,
-    cylinder: { x0: C.x0 + off, x1: C.x1 + off, y: C.y, r: 0.42 }, gap: 0.7,
-    trunnion: { x: 8.0 + off, y: 1.68, foot: 0.5 }, valve: { x: 5.0 + off, y: C.valve },
-  });
+  const engine = (name: string, first: number, x0: number, phase: number) => {
+    const x1 = x0 + C.x1 - C.x0;
+    const driver = DRIVERS[first - 2]!;
+    return {
+      coupled: [first, first + 1, first + 2, first + 3], main: first + 2, crank: CRANK, phase, valveGear: true, name,
+      cylinder: { x0, x1, y: C.y, r: 0.42 }, gap: DRIVERS[first]! - MAIN_ROD - CRANK - x1,
+      trunnion: { x: driver + LINK, y: 1.68, foot: 0.5 }, valve: { x: driver - 0.45, y: C.valve },
+    };
+  };
   return {
     title: "UP Big Boy",
     palette: BIG_BOY_PALETTE,
     heads: [0, LENGTH],
     beams: { front: false, rear: false },
     frame: { x0: 1.0, x1: 24.8, top: 2.0 },
-    bogies: [{ x0: 1.4, x1: 4.2, y: 0.55, own: true }, { x0: 22.0, x1: 24.75, y: 0.7, own: true }],
+    bogies: [{ x0: 1.75, x1: 4.68, y: 0.55, own: true }, { x0: 22.0, x1: 24.75, y: 0.7, own: true }],
     drawOnTruckFrame: truckFrame,
     gear: {
       wheels: [
@@ -627,7 +647,7 @@ export function bigBoySpec(): LocoSpec {
         // the published 72 ft 5.5 in engine wheelbase
         ...TRAIL.map((x) => ({ x, d: ft(0, 42), spokes: 0 })),
       ],
-      engines: [engine("front", 2, 0, 0.3), engine("rear", 6, ENGINES, -0.5)],
+      engines: [engine("front", 2, C.x0, 0.3), engine("rear", 6, REAR_CYLINDER, -0.5)],
       cylinderZ: 1.1, reference: 4, wheelMaterial: "wheel", outerFacesOnly: true, mainWeightSpan: 1.05,
       ownWheel: (m, s, w, X, ay, phi) => wheel(m, s, w.d, X, ay, phi),
       ownCylinders: true, ownGuides: true, ownSlideBars: true, rodShape,
@@ -671,7 +691,7 @@ export function bigBoyLod(unit: string, budget: number): MeshBuilder {
   lod.parts.push({ draw: (m) => m.scope("stack casing", () => side(m, "smokebox", [[7.0, 4.55], [4.5, 4.55], [4.5, 4.92], [6.75, 4.92]], 0.5)) });
   lod.parts.push({ draw: (m) => m.scope("air pump shield", () => side(m, "casting", [[2.9, DECK], [1.05, DECK], [1.05, UPPER], [2.9, UPPER]], 1.05)) });
   lod.parts.push({ draw: (m) => m.scope("pilot", () => side(m, "casting", [[1.1, 0.12], [0.05, 0.12], [0.35, DECK], [1.1, DECK]], 1.1)) });
-  for (const off of [0, ENGINES]) lod.parts.push({ draw: (m) => m.scope("cylinders", () => side(m, "casting", [[4.6 + off, 0.66], [3.0 + off, 0.66], [3.0 + off, 2.06], [4.6 + off, 2.06]], 1.62)) });
+  for (const c of [BIG_BOY_CYLINDER.x0, REAR_CYLINDER]) lod.parts.push({ draw: (m) => m.scope("cylinders", () => side(m, "casting", [[c + 1.34, 0.66], [c, 0.66], [c, 2.06], [c + 1.34, 2.06]], 1.62)) });
   lod.parts.push({ optional: 30, draw: (m) => m.scope("headlight", () => lodPolygon(m, LOD_GLASS, [[X(1.04), 2.62, -0.2], [X(1.04), 2.62, 0.2], [X(1.04), 2.98, 0.2], [X(1.04), 2.98, -0.2]], [1, 0, 0])) });
   return fitLod(lod, budget);
 }

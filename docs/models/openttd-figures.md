@@ -35,7 +35,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `cd-263` | CD 263 / 371 / 372 | train ELRL | 1984 | 0 PASS | 121 / 71 | 5 | - |
 | `csd-classic-green-coach` | CSD Classic Green Coach | train RAIL | 1960 | 54 PASS | 42 / 12 | 2 | - |
 | `csd-balm` | CSD Balm | train RAIL | 1928* | 64 PASS | 43 / 13 | 1 | - |
-| `csd-bam` | CSD Bam | train RAIL | 1928* | 60 PASS | 40 / 13 | 1 | - |
+| `csd-bam` | CSD Bam | train RAIL | 1928* | 88 PASS | 49 / 16 | 1 | - |
 | `csd-bdmtee` | CSD Bdmtee | train RAIL | 1970 | 48 PASS | 42 / 11 | 1 | - |
 | `csd-be31` | CSD Be31 | train RAIL | 1931* | 72 PASS | 42 / 14 | 1 | - |
 | `csd-bi20` | CSD Bi20 | train RAIL | 1920* | 50 PASS | 35 / 11 | 1 | - |

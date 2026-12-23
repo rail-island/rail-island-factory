@@ -70,7 +70,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
     variants: [{ params: { unit: "covered" }, tonnes: 70, commodities: ["goods", "lumber", "cement"] }],
   },
   "proc-vehicle-csd-balm": { seats: 64, source: "CSD Balm: about 64 seats (approx.)" },
-  "proc-vehicle-csd-bam": { seats: 60, source: "CSD Bam: about 60 seats (approx.)" },
+  "proc-vehicle-csd-bam": { seats: 88, source: "CSD Bam: 88 seats, painted on the side of Bam 5159 (assets/csd-bam)" },
   "proc-vehicle-csd-bdmtee": { seats: 48, tonnes: 5, commodities: ["mail"], source: "CSD Bdmtee: 48 seats plus a baggage room (seats published; luggage size-judged)" },
   "proc-vehicle-csd-be31": { seats: 72, source: "CSD Be31: about 72 seats (approx.)" },
   "proc-vehicle-csd-bi20": { seats: 50, source: "CSD Bi20: about 50 seats (approx.)" },
