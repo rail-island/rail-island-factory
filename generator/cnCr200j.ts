@@ -52,7 +52,7 @@ const pane = (color: string, roughness = 0.08): MaterialSpec => ({ color, metall
 /** The palette both liveries share: glass, lamps, joints, the grey running gear, the roof gear. */
 const common = (): ShinkansenLivery["palette"] => ({
   cabGlass: pane("#0e1419"), clearPane: pane("#5f7280"), cabPane: pane("#4a5963"), glass: pane("#43515b", 0.1),
-  lampLens: c("#59636c", 0.1), lampRim: c("#17191b", 0.4), roofLamp: c("#c9d0d5", 0.12), lampCore: c("#a9b5c0", 0.15), lampHead: { color: "#f3f6fb", roughness: 0.12, lamp: { role: "head" } },
+  lampLens: c("#59636c", 0.1), lampRim: c("#17191b", 0.4), roofLamp: c("#c9d0d5", 0.12), lampCore: { ...c("#a9b5c0", 0.15), lamp: { role: "tail" } }, lampHead: { color: "#f3f6fb", roughness: 0.12, lamp: { role: "head" } },
   seam: c("#1d2422", 0.5), roofSeam: c("#5c6165", 0.6), slot: c("#141618", 0.6), steel: c("#b4b9bc", 0.35), wiperArm: c("#101214", 0.5), crWhite: c("#f6f6f4", 0.4), white: c("#fbfbfa"),
   skirtG: c("#666d71", 0.6), chinG: c("#454a4e", 0.5), fairing: c("#b9bbb7", 0.55), skirtSeam: c("#33373a", 0.6), plough: c("#8b9297", 0.45), under: c("#26292c", 0.85), bogieFrame: c("#4c5155", 0.7), axleBox: c("#62686c", 0.65), spring: c("#3a3e41", 0.7), rubberSpring: c("#17181a", 0.9), damper: c("#7d8387", 0.5), wheel: c("#5f5a52", 0.6), tread: c("#4a4743", 0.5),
   equipment: c("#8b9194", 0.5), busbar: c("#b08a5a", 0.4), pantograph: c("#8e2a2d", 0.5), insulator: c("#6b2a2a", 0.4), louvreDark: c("#1f2523", 0.7), display: c("#120f0d", 0.3), displayText: c("#f07a1e", 0.4), bellows: c("#1f2224", 0.85), rubber: c("#17191b", 0.7),

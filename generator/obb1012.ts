@@ -28,7 +28,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   white: c("#e9e8e3", 0.45), whiteDark: c("#8f908d", 0.7), red: c("#ca271c", 0.45), redDark: c("#7d1413", 0.7),
   brow: c("#54575a", 0.6), roofSide: c("#6d7275", 0.65), mesh: c("#34373a", 0.85), meshFrame: c("#a9adae", 0.5), seam: c("#4a4c4e", 0.8),
   skirt: c("#46494b", 0.7), skirtLight: c("#8b8f90", 0.6), skirtDark: c("#26282a", 0.8), black: c("#17181a", 0.75), light: c("#d8d8d2", 0.6),
-  reflector: c("#5f666b", 0.35), lampHead: c("#aab0b2", 0.3), lampRed: c("#cf3a22", 0.4), rail: c("#b4b8ba", 0.4), bolt: c("#7c8083", 0.5), plough: c("#a8241d", 0.6),
+  reflector: c("#5f666b", 0.35), lampHead: { ...c("#aab0b2", 0.3), lamp: { role: "head" } }, lampRed: { ...c("#cf3a22", 0.4), lamp: { role: "tail" } }, rail: c("#b4b8ba", 0.4), bolt: c("#7c8083", 0.5), plough: c("#a8241d", 0.6),
   buffer: c("#8a8e90", 0.55), bufferHead: c("#2b2d2f", 0.7), bufferWear: c("#4c4f51", 0.6),
   bogie: c("#2b2d2f", 0.8), bogieLight: c("#4a4d4f", 0.75), spring: c("#3c3f41", 0.7), damper: c("#7b8082", 0.6), yellow: c("#d2a51f", 0.6), orange: c("#c9552a", 0.6),
   pantoRed: c("#a93424", 0.55), pantograph: { color: "#7f8487", metallic: 0.2, roughness: 0.55 }, roofBox: c("#a3a8a9", 0.6), roofDark: c("#3f4244", 0.75),
