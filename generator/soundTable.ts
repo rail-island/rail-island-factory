@@ -114,6 +114,10 @@ export const SOUND_TABLE: Readonly<Record<string, DeclaredSounds>> = {
   // The world buses, later batches (worldBuses2.ts): the battery buses on inverters, the
   // ZiU-9 trolleybus on resistor control.
   "proc-vehicle-solaris-urbino-12e": { sounds: { engine: { id: "electric-engine-converter" } } },
+  "proc-vehicle-solaris-urbino-iv": { variants: [
+    { params: { drive: "electric" }, sounds: { engine: { id: "electric-engine-converter" } } },
+    { params: { length: "18", drive: "electric" }, sounds: { engine: { id: "electric-engine-converter" } } },
+  ] },
   "proc-vehicle-ziu-9": { sounds: { engine: { id: "electric-engine-resistor" } } },
   "proc-vehicle-kyiv-12": { sounds: { engine: { id: "electric-engine-resistor" } } },
   "proc-vehicle-hess-lightram": { sounds: { engine: { id: "electric-engine-converter" } } },

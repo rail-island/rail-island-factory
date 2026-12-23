@@ -2172,6 +2172,18 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Songthaew", url: "https://en.wikipedia.org/wiki/Songthaew" },
     { title: "Wikimedia Commons: Isuzu N-Series songthaew 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Isuzu_N-Series_songthaew_01.jpg" },
   ],
+  "proc-vehicle-solaris-urbino-iv": [
+    { title: "Wikipedia: Solaris Urbino", url: "https://en.wikipedia.org/wiki/Solaris_Urbino" },
+    { title: "Wikimedia Commons: Solaris Urbino IV boczny rzut.jpg", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_IV_boczny_rzut.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino 18 IV 2676, Brno, Rosick\u00e1 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_18_IV_2676,_Brno,_Rosick%C3%A1_02.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino 18 IV 2676, Brno, Rosick\u00e1 03.jpg", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_18_IV_2676,_Brno,_Rosick%C3%A1_03.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino 18 IV 2683, Brno, Rosick\u00e1 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_18_IV_2683,_Brno,_Rosick%C3%A1_02.jpg" },
+    { title: "Wikimedia Commons: Ostrava, Solaris Urbino IV 12 Electric \u010d. 5009.jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Solaris_Urbino_IV_12_Electric_%C4%8D._5009.jpg" },
+    { title: "Wikimedia Commons: Ostrava, Solaris Urbino IV 12 CNG \u010d. 7235.jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Solaris_Urbino_IV_12_CNG_%C4%8D._7235.jpg" },
+    { title: "Wikimedia Commons: Ostrava, Solaris Urbino IV 18 CNG \u010d. 7888.jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava,_Solaris_Urbino_IV_18_CNG_%C4%8D._7888.jpg" },
+    { title: "Wikimedia Commons: TLT Solaris Urbino 12 CNG 1157 21-09-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:TLT_Solaris_Urbino_12_CNG_1157_21-09-2022.jpg" },
+    { title: "Wikimedia Commons: Solaris Urbino IV 18 GNV n\u00b09532 (RATP - Ligne 393) - (Pointe du Lac) - (Cr\u00e9teil, FR94) - 13-11-2024 4.jpg", url: "https://commons.wikimedia.org/wiki/File:Solaris_Urbino_IV_18_GNV_n%C2%B09532_(RATP_-_Ligne_393)_-_(Pointe_du_Lac)_-_(Cr%C3%A9teil,_FR94)_-_13-11-2024_4.jpg" },
+  ],
   "proc-vehicle-sor-cn12": [
     { title: "Wikipedia (cs): SOR CN 12", url: "https://cs.wikipedia.org/wiki/SOR_CN_12" },
     { title: "Wikimedia Commons: SOR CN 12 Arriva St\u0159edn\u00ed \u010cechy.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_12_Arriva_St%C5%99edn%C3%AD_%C4%8Cechy.jpg" },

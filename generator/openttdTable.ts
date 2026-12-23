@@ -674,6 +674,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-sor-cn12": pax(90, null, { presets: presets(...each("version", "bn"), ...each("length", "123"), ...each("fuel", "cng"), ...each("livery", "arrivaMorava", "transdev", "csadSemily")) }), // approx.
   "proc-vehicle-tedom-c12": pax(100, null, { presets: presets(...each("livery", "jablonec", "bratislava"), ...each("fuel", "diesel")) }), // approx.
   "proc-vehicle-irisbus-crossway-le": pax(95, null, { presets: presets(...each("version", "city"), ...each("livery", "dpmb", "dpp", "veolia")) }), // approx.
+  "proc-vehicle-solaris-urbino-iv": pax(95, null, { variants: [at({ length: "18" }, { capacity: 145 })], presets: presets(...each("length", "18"), ...each("drive", "cng", "electric"), ...each("livery", "dpo", "mpk")) }), // approx.
   "proc-vehicle-sor-ns": pax(95, null, { variants: [at({ length: "18" }, { capacity: 150 })], presets: presets(...each("length", "18"), ...each("fuel", "cng"), ...each("livery", "dpb", "dpmk", "pmdp")) }), // approx.
   "proc-vehicle-sor-nb12": pax(100, null, { presets: presets(...each("livery", "dpmb")) }), // approx.
   "proc-vehicle-ikarus-55": pax(41, null, { presets: presets() }), // approx.

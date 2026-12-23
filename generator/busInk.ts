@@ -1,5 +1,5 @@
 // Lines, panels, lettering and lamps laid on a bus's curved face (busFace.ts), the panes of a
-// bonded window band and hanging mirrors: shared by tedomC12.ts and solarisUrbino15.ts.
+// bonded window band and hanging mirrors: shared by tedomC12.ts, solarisUrbino15.ts and solarisUrbinoIv.ts.
 
 import type { CityCtx } from "./cityBuses.ts";
 import type { CabNose, NoseLayer, NoseQuery, Pt } from "./cabNose.ts";

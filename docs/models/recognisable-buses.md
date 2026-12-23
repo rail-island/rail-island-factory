@@ -371,6 +371,24 @@ The 14Tr made articulated (`generator/skodaTr.ts`), in Plzen 465's cream and red
 - **Differs**: Plzen's own tail was photographed only in an advertisement, so its red frame is Sosnowiec's; the lamps'
   reflectors and the glass cover of the cluster are flat lenses.
 
+## solaris-urbino-iv
+
+`generator/solarisUrbinoIv.ts`; the fourth generation (2014 on) as the Urbino 12 and the articulated Urbino 18, with three
+drives. Front, side and plan from Solaris's dimensioned views (333 px/m), the 12's right side at 145 px/m (Czestochowa), the
+tail from Creteil's 9532.
+
+- **Front**: a creased panel whose head climbs from 0.95 m by the kerb to 1.15 m at the driver's side; angular lamp housings
+  with a blade of the body's colour through each; black corner pillars to the floor; the display in a black cap under the
+  faceted roof.
+- **Side**: angular surrounds over the window line round every wheel, black inside; a black cove leaning in over the windows,
+  with a slanted colour field in Ostrava's and Czestochowa's paint; the black dropping under the driver's window. Doors at 0.42,
+  4.76 and 9.64 m; the 18's at 0.42, 6.17, 12.18 and 15.6 m, the joint from 9.55 to 11.18 m.
+- **Roof**: tells the drives apart. Diesel: raised behind the nose, a step down, up again at the tail. CNG: a hump over the tanks to
+  3.33 m. Electric: a tall fairing with the batteries standing in it, and no louvres in the left rear corner.
+- **Tail**: black, a coloured lid with cut upper corners, a black strip of four round lamps a side, the bumper rising between them.
+- **Differs**: the lid's colour is estimated on all three liveries (the photographed tail is Ile-de-France's, its lid behind an advertisement's frame); the
+  diesel and electric buses wear liveries some of these cities run with another drive; pantograph rails are left out.
+
 ## sor-cn12
 
 `generator/sorBuses.ts`; the CN 12 in Arriva's teal and cream. Side at 38 px/m, front at 86 px/m, tail at 114 px/m.
