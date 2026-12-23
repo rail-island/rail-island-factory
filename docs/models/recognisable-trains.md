@@ -567,3 +567,7 @@ unnumbered set, 6068L, a viaduct side view, the Expo mock-up for the nose alone)
 `eurostar373Nose.ts`, held by `test/face-eurostar-373.test.ts`; measured and listed in
 [uk-trains.md](uk-trains.md#the-eurostar-e300). A short, tall nose: the bulging coupler hatch over a recess and a flaring
 plough, tall slanted lamps well above it with a punched grille between them, a small windscreen inside a dark oval cap.
+
+## DJJ1 Blue Arrow (`cr-blue-arrow`)
+
+Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-units-3.md#the-djj1-blue-arrows-body).
