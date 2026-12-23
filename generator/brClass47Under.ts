@@ -63,7 +63,7 @@ function endGear(m: MeshBuilder, g: Class47Gear, e: number): void {
       m.scope("head", () => {
         const q = ngon(18, 0.255, 0, z, y);
         X("buffer", q, BUFFERS - 0.04, BUFFERS - 0.012);
-        m.sweep("bufferWorn", "x", ngon(14, 0.17, 0, z, y), e * (BUFFERS - 0.013), ngon(14, 0.13, 0, z, y), e * BUFFERS);
+        m.sweep("bufferWorn", "x", ngon(10, 0.17, 0, z, y), e * (BUFFERS - 0.013), ngon(10, 0.13, 0, z, y), e * BUFFERS);
       });
     }
   });
@@ -105,8 +105,7 @@ function bogie(m: MeshBuilder, g: Class47Gear, e: number): void {
         surfaceDecal(m, "wheel", onPlane(s, 0.8), [0, 0, s], [ngon(12, WHEEL * 0.88, 0, x, ay)], 0.004);
         m.scope("axle box", () => {
           sweepZ(m, "bogieEdge", X([[u - 0.2, 0.33], [u + 0.2, 0.33], [u + 0.2, 0.69], [u + 0.13, 0.8], [u - 0.13, 0.8], [u - 0.2, 0.69]]), side(s, 0.84, 1.03));
-          boss(m, "fitting", 8, 0.15, x, ay, s, 1.03, 1.055);
-          boss(m, g.cover, 10, 0.118, x, ay, s, 1.055, 1.1);
+          boss(m, g.cover, 10, 0.118, x, ay, s, 1.03, 1.1);
           B("fitting", u - 0.24, u + 0.24, 0.27, 0.33, side(s, 0.86, 1.06));
         });
       }
@@ -127,9 +126,9 @@ function bogie(m: MeshBuilder, g: Class47Gear, e: number): void {
         [[2.53, 0.52], [3.06, 0.54], [3.06, 0.66], [2.53, 0.69]],
       ];
       for (const q of parts) sweepZ(m, "bogie", X(q), z);
-      B("bogieEdge", -1.23, 1.55, 1.07, 1.1, wide);
-      B("bogieEdge", -1.23, -0.56, 0.835, 0.862, wide);
-      B("bogieEdge", 0.56, 1.55, 0.835, 0.862, wide);
+      B("bogieEdge", -1.22, 1.54, 1.07, 1.1, wide);
+      B("bogieEdge", -1.22, -0.56, 0.835, 0.862, wide);
+      B("bogieEdge", 0.56, 1.54, 0.835, 0.862, wide);
       // the bosses the outer springs' hangers turn on, the beam's lightening holes
       for (const u of [-1.28, 1.2]) sweepZ(m, "bogieEdge", X([[u - 0.13, 0.87], [u + 0.13, 0.87], [u + 0.06, 1.065], [u - 0.06, 1.065]]), side(s, 1.05, 1.13));
       for (const u of [-0.74, 0.76]) surfaceDecal(m, "deep", onPlane(s, 1.06), [0, 0, s], [ngon(10, 0.07, 0, xc + e * u, 0.97).map(([x, y]): [number, number] => [x + (x - (xc + e * u)) * 0.5, y])], 0.004);
@@ -140,6 +139,8 @@ function bogie(m: MeshBuilder, g: Class47Gear, e: number): void {
         for (const q of [[[0.3, 0.44], [1.98, 0.44], [1.98, 0.47], [0.3, 0.47]], [[0.33, 0.44], [0.61, 0.21], [0.62, 0.24], [0.38, 0.44]], [[0.61, 0.21], [1.45, 0.16], [1.45, 0.19], [0.62, 0.24]], [[1.45, 0.16], [1.99, 0.44], [1.94, 0.44], [1.45, 0.19]]] as Ring[]) sweepZ(m, "bogieEdge", E(q), side(s, 0.9, 1.05));
         for (const [u, zc] of [[1.36, 0.99], [0.84, 0.86]] as const) {
           coil(m, "spring", xc + e * k * u, s * zc, 0.47, 0.84, 0.125, u > 1 ? 4 : 3, u > 1 ? 7 : 6);
+          const foot = ngon(u > 1 ? 7 : 6, 0.125, 0, xc + e * k * u, s * zc);
+          for (let i = 2; i < foot.length; i++) m.facets("spring", [foot[0]!, foot[i - 1]!, foot[i]!].map(([x, q]): Vec3 => [x, 0.468, q]), [0, -1, 0]);
           if (u < 1) B("bogie", k * u - 0.15, k * u + 0.15, 0.7, 0.85, side(s, zc - 0.13, 0.99));
         }
       }
@@ -161,7 +162,8 @@ function bogie(m: MeshBuilder, g: Class47Gear, e: number): void {
         sweepZ(m, "bogieEdge", X([[3.07, 0.68], [3.14, 0.68], [3.18, 0.3], [3.12, 0.3]]), side(s, 0.78, 0.975));
         chain(m, g.pipe, [[xc + e * 3.17, 0.5, s * 0.99], [xc + e * 3.19, 0.14, s * 0.99], [xc + e * 3.3, 0.09, s * 0.93]], 0.02, 3);
       });
-      m.scope("brake pipes", () => {
+      // the white pipes run on one side of each bogie only
+      if (s === -e) m.scope("brake pipes", () => {
         const P = (u: number, y: number): Vec3 => [xc + e * u, y, s * 1.125];
         chain(m, g.pipe, [P(1.3, 1.02), P(0.4, 0.99), P(-1.05, 1.0), P(-1.2, 1.15), P(-1.62, 1.13), P(-2.15, 0.96), P(-2.3, 0.76), P(-2.62, 0.72)], 0.016, 3);
         chain(m, g.pipe, [P(-0.62, 1.17), P(-0.6, 1.08), P(0.55, 1.08), P(0.75, 1.2), P(1.0, 1.24)], 0.016, 3);
@@ -209,8 +211,8 @@ function underframe(m: MeshBuilder): void {
     for (const s of [-1, 1]) {
       m.rod("cockOrange", [1.78, 1.27, s * 1.18], [3.2, 1.27, s * 1.18], 0.022, 5);
       for (const x of [1.8, 3.1]) m.rod("cockOrange", [x, 1.27, s * 1.18], [x, 1.33, s * 1.1], 0.018, 4);
-      block(m, "cockRed", 2.84, 3.0, 1.0, 1.23, ...side(s, 0.98, 1.1));
-      surfaceDecal(m, "white", onPlane(s, 1.1), [0, 0, s], [rect(2.87, 1.04, 2.97, 1.19)], 0.005);
+      block(m, "cockRed", 2.84, 3.0, 1.03, 1.23, ...side(s, 0.98, 1.1));
+      surfaceDecal(m, "white", onPlane(s, 1.1), [0, 0, s], [rect(2.87, 1.06, 2.97, 1.2)], 0.005);
     }
   });
 }

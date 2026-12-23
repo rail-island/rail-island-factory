@@ -12,7 +12,7 @@ import { lerpTable, rect, surfaceDecal, type Place } from "./czElectricKit.ts";
 import { letters, wordWidth } from "./letters.ts";
 import { LOD_GLASS } from "./lodKit.ts";
 import { locoLod, planBodyLod, screen } from "./lodLocos.ts";
-import { rounded, surfaceText, word, wordFit } from "./brClass66Body.ts";
+import { clip, rounded, surfaceText, word, wordFit } from "./brClass66Body.ts";
 import { CROWN, EAVES, FOOT, ROOF, SCREEN, WAIST, class47Body, halfAt, onWall, type Class47Paint } from "./brClass47Body.ts";
 import { PIVOT, class47Under, type Class47Gear } from "./brClass47Under.ts";
 
@@ -31,7 +31,8 @@ const BASE: Record<string, MaterialSpec> = {
   fin: C("#3c4142", 0.8),
   fitting: C("#2f3132", 0.7),
   yellow: C("#eab91f"),
-  faceShade: C("#b78f16"),
+  faceShade: C("#cfa21a"),
+  chequer: C("#9b9a90", 0.6),
   chrome: C("#c3c5c1", 0.4),
   ventLip: C("#c9ccc6", 0.6),
   lampTail: { ...C("#7c1d1f", 0.3), lamp: { role: "tail" } },
@@ -40,10 +41,10 @@ const BASE: Record<string, MaterialSpec> = {
   blindWhite: C("#e9ebe6", 0.6),
   warning: C("#efc71e"),
   under: C("#242526", 0.9),
-  tank: C("#38393a", 0.8),
+  tank: C("#414243", 0.8),
   tankEdge: C("#565856", 0.7),
-  bogie: C("#33332f", 0.85),
-  bogieEdge: C("#413f3a", 0.8),
+  bogie: C("#3a3935", 0.85),
+  bogieEdge: C("#4a4843", 0.8),
   spring: C("#3d3b37", 0.8),
   tyre: { color: "#55514b", metallic: 0.2, roughness: 0.6 },
   wheel: C("#383531", 0.8),
@@ -70,14 +71,25 @@ function filling(text: string, u0: number, u1: number, v: number, h: number, wei
   return letters(text, u0, v, h, false, { width, weight, gap, slant }).map(([u, y]): Pt => [flip ? -u : u, y]);
 }
 
+/** The side folds at the waist: paint that crosses it is cut there, or it would sink into the wall. */
+const crosses = (q: ReadonlyArray<Pt>): boolean => q.some(([, v]) => v < WAIST - 1e-6) && q.some(([, v]) => v > WAIST + 1e-6);
+const folded = (q: Pt[]): Ring[] => {
+  if (!crosses(q)) return [q];
+  const turned = q.map(([u, v]): Pt => [v, u]);
+  return [clip(turned, 0, WAIST), clip(turned, WAIST, 9)].map((p) => p.map(([v, u]): Pt => [u, v]));
+};
 /** What a side's lettering is drawn with: positions from the reader's left, 0 the middle of the locomotive. */
 interface Side { at: Place; n: Vec3; flip: boolean; put: (mat: string, polys: ReadonlyArray<ReadonlyArray<readonly [number, number]>>, d: number) => void; text: (mat: string, tris: Pt[], d: number) => void }
 const sideOf = (m: MeshBuilder, s: -1 | 1): Side => {
   const at = onWall(s), n: Vec3 = [0, 0, s], flip = s < 0;
   return {
     at, n, flip,
-    put: (mat, polys, d) => surfaceDecal(m, mat, at, n, polys.map((q): Ring => q.map(([u, v]): Pt => [flip ? -u : u, v])), d),
-    text: (mat, tris, d) => surfaceText(m, mat, at, n, tris, d),
+    put: (mat, polys, d) => surfaceDecal(m, mat, at, n, polys.flatMap((q) => folded(q.map(([u, v]): Pt => [flip ? -u : u, v]))), d),
+    text: (mat, tris, d) => {
+      const whole = tris.filter((_, i) => !crosses(tris.slice(i - (i % 3), i - (i % 3) + 3)));
+      surfaceText(m, mat, at, n, whole, d);
+      for (let i = 0; i < tris.length; i += 3) if (crosses(tris.slice(i, i + 3))) surfaceDecal(m, mat, at, n, folded(tris.slice(i, i + 3)), d);
+    },
   };
 };
 const oval = (n: number, a: number, b: number, u: number, v: number): Ring => ngon(n, 1, Math.PI / n, 0, 0).map(([x, y]): Pt => [u + x * a, v + y * b]);
@@ -129,7 +141,7 @@ const LIVERIES: Record<Class47Livery, Livery> = {
     gear: { cowl: "under", beam: "beamRed", housing: "fitting", cover: "fitting", pipe: "whitePipe", jumpers: false },
     letter: (m, s) => {
       const { put, text, flip } = sideOf(m, s);
-      text("white", filling("47 401", -6.86, -6.12, 2.255, 0.145, 0.16, 0.16, flip), 0.006);
+      text("white", [...filling("47", -6.87, -6.6, 2.255, 0.15, 0.2, 0.12, flip), ...filling("401", -6.51, -6.15, 2.255, 0.15, 0.2, 0.12, flip)], 0.006);
       put("white", [rect(-6.68, 1.99, -6.4, 2.19)], 0.004);
       put("blue", [rect(-6.672, 1.998, -6.408, 2.182)], 0.007);
       put("white", [2.16, 2.13, 2.1, 2.07, 2.04, 2.015].map((y, i) => rect(-6.655, y - 0.006, -6.655 + (i % 2 ? 0.18 : 0.23), y + 0.006)), 0.01);
@@ -162,7 +174,9 @@ const LIVERIES: Record<Class47Livery, Livery> = {
     gear: { cowl: "under", beam: "under", housing: "fitting", cover: "yellow", pipe: "whitePipe", jumpers: true },
     letter: (m, s) => {
       const { put, text, flip } = sideOf(m, s);
-      text("ink", filling("47 828", -8.93, -8.11, 1.5, 0.155, 0.15, 0.14, flip), 0.006);
+      text("ink", [...filling("47", -8.93, -8.63, 1.5, 0.155, 0.17, 0.12, flip), ...filling("828", -8.56, -8.11, 1.5, 0.155, 0.17, 0.12, flip)], 0.006);
+      // the chequer plate under every cab door
+      for (const e of [-1, 1]) put("chequer", [rect(e * 7.57 - 0.21, 1.37, e * 7.57 + 0.21, 1.545)], 0.006);
       // the swallow, cut into bars
       const bird: Pt[][] = [
         [[-6.816, 2.941], [-6.734, 2.688], [-6.842, 2.631], [-6.828, 2.763]],
@@ -172,7 +186,7 @@ const LIVERIES: Record<Class47Livery, Livery> = {
       ];
       put("bird", bird, 0.005);
       put("grey", Array.from({ length: 22 }, (_, i) => rect(-6.95, 2.165 + i * 0.036, -6.15, 2.175 + i * 0.036)), 0.008);
-      text("bird", filling("INTERCITY", -4.87, -1.42, 2.255, 0.55, 0.125, 0.1, flip, 0.12), 0.005);
+      text("bird", filling("INTERCITY", -4.87, -1.42, 2.255, 0.55, 0.15, 0.1, flip, 0.12), 0.005);
       put("bird", [[-4.86, 2.255], [-4.47, 2.255], [-3.77, 2.255]].map(([u, v]) => rect(u! - 0.05, v!, u! + 0.12, v! + 0.03)), 0.008);
       // data panel behind the cab, the overhead line warning at the cantrail
       put("ink", [2.1, 2.07, 2.04].map((y, i) => rect(-6.96, y - 0.47, -6.8 - i * 0.02, y - 0.462)), 0.006);
@@ -195,7 +209,7 @@ export function brClass47(v?: ParamValues): MeshBuilder {
 /** The Class 47 for distant views (docs/models/lod.md, lodLocos.ts): the cab's lean and dome, the screens, the paint's bands. */
 export function brClass47Lod(v?: ParamValues, budget = 100): MeshBuilder {
   const l = LIVERIES[liveryOf(v)], p = l.paint;
-  const bands: Band[] = p.bands.map(([top, mat], i): Band => [i ? p.bands[i - 1]![0] : 1, top, mat]);
+  const bands: Band[] = [...p.bands.map(([top, mat], i): Band => [i ? p.bands[i - 1]![0] : 1, Math.min(top, 3.2), mat]), [3.2, 5, p.roof]];
   const low = p.bands.length > 1 && !p.wrap ? p.bands[0]![0] : 1;
   const half = (y: number): number => (y <= EAVES ? halfAt(y) : lerpTable(ROOF, y));
   const body: PlanBody = {

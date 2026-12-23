@@ -138,7 +138,7 @@ function cabShell(m: MeshBuilder, p: Class47Paint, e: number): void {
         const onFront = i > front, corner = i > round;
         let mat = bandAt(p, mid);
         if (upper) mat = corner ? p.surround : i > 1 && p.cabTop ? p.cabTop : mat;
-        else if (y0 >= WAIST - 1e-9) mat = onFront ? p.face : corner ? (p.wrap ? p.face : bandAt(p, WAIST - 0.02)) : i > 1 && p.cabTop ? p.cabTop : bandAt(p, i === round ? WAIST - 0.02 : 2.6);
+        else if (y0 >= WAIST - 1e-9) mat = onFront || (p.wrap && i > round + 1) ? p.face : corner ? bandAt(p, WAIST - 0.02) : i > 1 && p.cabTop ? p.cabTop : bandAt(p, i === round ? WAIST - 0.02 : 2.6);
         else if (p.wrap ? i > round + 1 : onFront && mid > p.bands[0]![0]) mat = p.face;
         const [a, b, c, d] = [rings[r - 1]![i - 1]!, rings[r - 1]![i]!, rings[r]![i]!, rings[r]![i - 1]!];
         const q = [[a, y0], [b, y0], [c, y1], [d, y1]].map(([g, y]): Vec3 => [e * (g as Pt)[0], y as number, s * (g as Pt)[1]]);
@@ -237,7 +237,7 @@ function face(m: MeshBuilder, p: Class47Paint, e: number): void {
   for (const s of [-1, 1]) {
     m.scope("grab rail", () => {
       const z = s * 1.0, P = (y: number, d: number): Vec3 => at(z, y, d);
-      m.rod(p.grab, P(1.56, 0.07), P(1.98, 0.07), 0.015, 5);
+      m.rod(p.grab, P(1.56, 0.07), P(1.98, 0.07), 0.015, 5, false);
       m.rod(p.grab, P(1.56, 0.07), P(1.53, 0), 0.015, 5);
       m.rod(p.grab, P(1.98, 0.07), P(2.01, 0), 0.015, 5);
     });
@@ -247,11 +247,11 @@ function face(m: MeshBuilder, p: Class47Paint, e: number): void {
       surfaceDecal(m, "rubber", (z, y, d) => [e * (9.283 + d), y, z], N, [ring(0.083)], 0.004);
       m.sweep("lampTail", "x", ring(0.066, 10), e * 9.28, ring(0.05, 10), e * 9.305);
     });
-    m.scope("lamp iron", () => {
+    if (!p.signs || s === -e) m.scope("lamp iron", () => {
       box("fitting", rect(s * 0.86 - 0.025, 1.306, s * 0.86 + 0.025, 1.56), 9.28, 9.3);
       box("fitting", rect(s * 0.86 - 0.025, 1.306, s * 0.86 + 0.025, 1.33), 9.2, 9.28);
     });
-    m.scope("footstep", () => {
+    if (!p.signs) m.scope("footstep", () => {
       const c = s * 0.45;
       box("fitting", rect(c - 0.18, 1.356, c + 0.18, 1.374), 9.25, 9.4);
       for (const k of [-1, 1]) m.rod("fitting", [e * 9.4, 1.362, c + k * 0.17], [e * 9.29, 1.42, c + k * 0.13], 0.011, 4);
@@ -283,6 +283,11 @@ function face(m: MeshBuilder, p: Class47Paint, e: number): void {
       surfaceDecal(m, "white", at, N, [rect(s * 0.86 - 0.06, 2.07, s * 0.86 + 0.06, 2.27)], 0.012);
       surfaceDecal(m, "warning", at, N, [[[s * 0.86 - 0.05, 2.15], [s * 0.86 + 0.05, 2.15], [s * 0.86, 2.25]], rect(s * 0.86 - 0.05, 2.085, s * 0.86 + 0.05, 2.13)], 0.017);
       surfaceDecal(m, "rubber", at, N, [[[s * 0.86 - 0.012, 2.165], [s * 0.86 + 0.01, 2.195], [s * 0.86 + 0.012, 2.225], [s * 0.86 - 0.01, 2.2]]], 0.021);
+    }
+    // the push-pull socket of the InterCity units
+    if (p.signs) {
+      box("jumper", rect(-0.075, 1.95, 0.075, 2.12), 9.29, 9.36);
+      m.rod("jumper", [e * 9.34, 2.05, 0], [e * 9.43, 1.93, 0], 0.062, 8);
     }
     const c = -e * 0.2;
     box(p.face, rect(c - 0.125, 1.47, c + 0.125, 1.7), 9.27, 9.375);
@@ -319,7 +324,7 @@ function cabSide(m: MeshBuilder, p: Class47Paint, s: number, e: number): void {
   m.scope("door handrails", () => {
     for (const x of [7.19, 7.93]) {
       const P = (y: number, d: number): Vec3 => door(x, y, d);
-      m.rod(p.rail, P(1.6, 0.052), [e * x, 2.57, s * (halfAt(1.6) - taper(x) + 0.052)], 0.017, 5);
+      m.rod(p.rail, P(1.6, 0.052), [e * x, 2.57, s * (halfAt(1.6) - taper(x) + 0.052)], 0.017, 5, false);
       m.rod(p.rail, P(1.6, 0.052), P(1.55, -0.005), 0.017, 5);
       m.rod(p.rail, [e * x, 2.57, s * (halfAt(1.6) - taper(x) + 0.052)], [e * x, 2.61, s * (cabHalf(x, 2.61) - 0.005)], 0.017, 5);
     }
@@ -431,7 +436,7 @@ function roof(m: MeshBuilder, p: Class47Paint): void {
     for (const s of [-1, 1])
       for (const [x0, x1] of SHUTTERS) {
         onRoof(m, "deep", s, rect(x0, lo, x1, 3.74), 0.004);
-        for (const [y0, y1, n] of [[lo, 3.4, 3], [3.4, hi, 3], [hi, 3.74, 2]] as const) for (let i = 0; i < n; i++) { const h = (y1 - y0) / n, y = y0 + h * i; onRoof(m, p.slat, s, rect(x0 + 0.03, y + 0.005, x1 - 0.03, y + h - 0.006), 0.01); }
+        for (const [y0, y1, n] of [[lo, 3.4, 3], [3.4, hi, 3], [hi, 3.74, 2]] as const) for (let i = 0; i < n; i++) { const h = (y1 - y0) / n, y = y0 + h * i; onRoof(m, p.slat, s, rect(x0 + 0.03, y + 0.005, x1 - 0.03, y + h - 0.006), 0.006); }
         for (const x of [x0, x1 - 0.03]) onRoof(m, "roofShade", s, rect(x, lo, x + 0.03, 3.74), 0.007);
       }
   });

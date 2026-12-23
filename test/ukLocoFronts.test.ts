@@ -1,7 +1,7 @@
 // The British diesels' own cab fronts (generator/ukLocos.ts FRONTS): the Class 55
 // Deltic's short sloping nose and raked windscreen, the Class 37's long square
-// bonnet, both with headcode boxes, and the Class 47's raked end with the headcode
-// panel over its windscreen; the cab door and side window stay on the side wall.
+// bonnet, both with headcode boxes (the Class 47 has its own module and test,
+// face-br-class-47.test.ts); the cab door and side window stay on the side wall.
 // See docs/models/uk-trains.md.
 import { describe, expect, it } from "vitest";
 import { ukLocoSpec } from "../generator/ukLocos";
@@ -17,7 +17,7 @@ const wallAt = (s: LocoSpec, y: number) => {
 };
 
 describe("British diesel cab fronts", () => {
-  const c55 = ukLocoSpec("c55"), c37 = ukLocoSpec("c37"), c47 = ukLocoSpec("c47");
+  const c55 = ukLocoSpec("c55"), c37 = ukLocoSpec("c37");
 
   it("gives the Class 37 a longer bonnet than the Deltic, and the Deltic the more raked windscreen", () => {
     const cab = (s: LocoSpec) => back(s, 3.1);
@@ -35,17 +35,15 @@ describe("British diesel cab fronts", () => {
     expect(back(c37, 2.82)).toBeGreaterThan(2.0);
   });
 
-  it("puts a headcode box on each bonnet at both ends, and the panel over the Class 47's windscreens", () => {
+  it("puts a headcode box on each bonnet at both ends", () => {
     for (const s of [c55, c37]) {
       const boxes = s.roofItems.filter((r) => r.name.startsWith("headcode box"));
       expect(boxes.map((r) => Math.sign(r.x[0])).sort()).toEqual([-1, 1]);
     }
-    expect(c47.endItems.some((i) => i.name === "headcode panel")).toBe(true);
-    expect(c47.endItems.some((i) => i.name === "top headlight")).toBe(false);
   });
 
   it("keeps the cab door and side window on the side wall in every livery", () => {
-    for (const [k, liveries] of [["c55", ["twoToneGreen", "brBlue"]], ["c37", ["green", "brBlue", "railfreight"]], ["c47", ["twoToneGreen", "brBlue", "intercity"]]] as const)
+    for (const [k, liveries] of [["c55", ["twoToneGreen", "brBlue"]], ["c37", ["green", "brBlue", "railfreight"]]] as const)
       for (const livery of liveries) {
         const s = ukLocoSpec(k, { livery });
         for (const it of s.sideItems.filter((i) => i.name === "cab door" || i.name === "cab window"))

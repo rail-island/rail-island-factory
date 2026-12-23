@@ -82,7 +82,15 @@ Not redrawn yet.
 
 ## br-class-47
 
-Not redrawn yet.
+Own module (`brClass47.ts`, body `brClass47Body.ts`, gear `brClass47Under.ts`), test `test/face-br-class-47.test.ts`; liveries follow D1705 (two-tone green, headcode 2B32), 47 401 (BR blue) and 47 828 (InterCity Swallow).
+
+- **Front**: a flat lower face (|x| 9.30, waist 2.45) standing ahead of a rounded ledge; over it two big screens (|z| 0.07 - 1.045, y 2.575 - 3.185) in a shallow vee, leaning back 0.31 m a metre under a projecting gutter at 3.24. The cab roof is a dome; the louvred air intake rides on its brow (mouth at |x| 8.60, 1.1 m wide, up to 3.785) and runs back into it.
+- D1705 has the four-character headcode box (1.25 by 0.49 m) between the red lamps, its yellow panel ending at 1.67 over a dark green foot. 47 401 and 47 828 have the box plated over: two marker lights in a raised frame, the headlight under it on the driver's side, yellow down to the foot and round the corner; 47 828 adds the orange socket and warning signs.
+- The cowl narrows round a recessed buffer beam and sweeps up to the sill at |x| 7.84: body green with a red beam, black with a red beam, all black by livery.
+- **Sides** mirror each other: the cab stands in 0.1 m from the body over the waist; door 7.30 - 7.79 between long handrails, window 8.05 - 8.91 with a raked front edge, one porthole behind each cab, a tall door at 0.11 - 0.72 and three small vents beside it. No grille is in the wall.
+- **Roof**: in its shoulder (y 3.20 - 3.62) one grille alone at the +X end, three together, then the radiator's two shutters (to 3.74) at the -X end, straps between them; two round fans over the shutters, the lifted engine hatch with the exhaust in the middle.
+- **Under**: Co bogies (axles 2.21 m apart) with a plate frame arched over the boxes, coils on boat-shaped equalisers, the step box under the cab door; the white brake pipes are on one side of each bogie only (-Z at +X, +Z at -X). Two battery boxes with louvred lids between the bogies.
+- **Differs or guessed**: the exhaust's place in the hatch and the fans' to 0.2 m; the emblem, crests, plates and data panels are simplified; the blue is the one shared with the Class 37, lighter than 47 401 photographs; D1705's oval works plate is drawn on both sides, one is photographed; seat and cab interiors are not drawn.
 
 ## br-class-55
 
