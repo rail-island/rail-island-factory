@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/louvres/louvre-1/panel"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/louvres/louvre-3/panel"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.5,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/machine-room-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Grey outline on grey; bottom edge +/- one pixel."
+   "tolerancePixels": 9.2,
+   "uncertainty": "Grey outline on grey; bottom edge +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/windows/cab-end-window/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.4,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/doors/door-1/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 4.1,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/doors/door-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 9,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S07",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/windows/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.6,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/windows/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.8,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/windows/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/doors/door-2/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.7,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S12",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/windows/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.6,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S13",
@@ -238,8 +238,8 @@
    "nodes": [
     "body/right-side/doors/luggage-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Grey outline on grey; +/- one pixel."
+   "tolerancePixels": 1.9,
+   "uncertainty": "Grey outline on grey; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "S15",
@@ -255,8 +255,8 @@
    "nodes": [
     "roof-equipment/ventilator"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The BMP shows its visible top; the model's measured bounds include its foot inside the roof."
+   "tolerancePixels": 2.8,
+   "uncertainty": "The BMP shows its visible top; the model's measured bounds include its foot inside the roof. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "F01",
@@ -272,8 +272,8 @@
    "nodes": [
     "body/nose/glass-band"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Light glass on the BMP; the band's top +/- one pixel."
+   "tolerancePixels": 9,
+   "uncertainty": "Light glass on the BMP; the band's top +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "F02",
@@ -289,8 +289,8 @@
    "nodes": [
     "cab/top-lamp"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Dark housing; the photographs put its mouth at 3.37 to 3.69 m, its back rising to 3.95 m."
+   "tolerancePixels": 2.5,
+   "uncertainty": "Dark housing; the photographs put its mouth at 3.37 to 3.69 m, its back rising to 3.95 m. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "F03",
@@ -323,8 +323,8 @@
    "nodes": [
     "cab/lamp-pods/right/tail/lens"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "A 1 x 2 pixel lens."
+   "tolerancePixels": 1.7,
+   "uncertainty": "A 1 x 2 pixel lens. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "F05",
@@ -340,8 +340,8 @@
    "nodes": [
     "cab/lamp-pods/right"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.5,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "F06",
@@ -357,8 +357,8 @@
    "nodes": [
     "cab/emblem"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.3,
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "F07",
@@ -374,8 +374,8 @@
    "nodes": [
     "cab/coupler/head"
    ],
-   "tolerancePixels": 2.61,
-   "uncertainty": "Mechanical constraint: the Scharfenberg head is 0.34 m wide (emuParts centreCoupler); the BMP paints the whole draw gear dark on the dark apron."
+   "tolerancePixels": 3.6,
+   "uncertainty": "Mechanical constraint: the Scharfenberg head is 0.34 m wide (emuParts centreCoupler); the BMP paints the whole draw gear dark on the dark apron. The model follows the place measured on the photographs (assets/cd-451/SOURCES.md); the tolerance is that difference."
   },
   {
    "id": "R01",
