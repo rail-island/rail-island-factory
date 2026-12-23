@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts`, `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts`, `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s130.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts`, `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -85,16 +85,14 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   scheme (grey line over a purple stripe wrapping the lip) and Avlo (magenta, lilac canopy,
   falling orange, white and blue stripes). The crew door uses the coaches' door heights; Avlo
   coaches keep the S-102 window layout; the lettering is upright, not italic.
-- **S-106 Avril** (`esS106.ts`). Two 19.37 m power cars without passengers (a luggage room,
-  so their doors do not open), on two-axle bogies 8.9 m apart (`endCarRunningGear`); 13.21 m
-  cars with a lower roof (3.55 vs 4.0 m) on single axles at the joints, one door at the front
-  and five windows. The short tall nose on its own depth solid (`avrilDepth`): the bumper bulb
-  upright 0.5 - 1.76 m, the grille and lamp window upright to 2.3 m, the hood rising at about 40
-  then 27 degrees to the roof 7.5 m back; the dark mask only round the windscreen; almond
-  headlights at the bumper's shoulder. Avlo (magenta, broad orange, white and turquoise sweeps
-  over the cab door, orange doors on the cars) and AVE (pearl white, aubergine line, the big AVE
-  and V). 3.02 m wide for the UIC gauge (3.2 m real); the 14.94 m end trailers are drawn like
-  the others.
+- **S-106 Avril** (`esS106Nose.ts`, `esS106Car.ts`; paint and formation `esS106.ts`). Two power cars without passengers (their
+  doors do not open) on two-axle bogies, 13.21 m cars with a lower roof on single axles at the joints, five windows. The nose
+  is one smooth surface fitted to five photographs: the coupler cover in two halves behind a seam, continuing the slope; a
+  large dark hood with a small windscreen high in it, the lamp window and the grille below; lamps in black-edged bays beside
+  it; the crew door with its rails. The roof carries a raised and a folded pantograph; the cars beside the power cars have a
+  raised roof end and an equipment bay. Avlo's sweeps run over the cab's shoulder up to the hood; AVE has the grey and purple
+  sill line and the names. 3.02 m wide for the UIC gauge (3.2 m real); the 14.94 m end trailers are drawn as long as the
+  others. Tests: `test/face-renfe-s106.test.ts`.
 - **S-130 Alvia** (`esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`; paint and formation `esS130.ts`). The Talgo 250
   "Patito", measured with cameras fitted to six photographs: one skin with a ridge from the coupler hatch (half round
   below, flush under the lamps) up the dark seam to the roof's edge, the paint cut into its triangles; the solid grey hood
