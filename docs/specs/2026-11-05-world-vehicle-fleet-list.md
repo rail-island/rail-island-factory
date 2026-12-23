@@ -557,6 +557,7 @@ San Francisco cable car. Light-rail vehicles appear only where they run as trams
 | 99 | `veh-turin-2800` | Turin Series 2800 | IT | 1958 | articulated | - |
 | 100 | `veh-dubai-citadis` | Dubai Tram | AE | 2014 | multi-section, ground power | - |
 | + | `veh-porto-eurotram` | Porto Eurotram | PT | 2002 | seven modules, raked nose; added 2026-12 on request | - |
+| + | `veh-tatra-t2r` | Tatra T2R | CZ | 1976 | the T2 rebuilt with two head lamps, own faces; added 2026-12 on request | livery |
 
 ## Cable car cabins (10)
 

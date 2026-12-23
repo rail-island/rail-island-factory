@@ -202,6 +202,16 @@ and its own rounder lamp units and curved white band are not drawn. Simplified: 
 - **Measured** on 9048, 9009, 9003, 9090 and 1512.
 - **Differs**: opaque dark glass, no advertising or crests, the door lights' corners are square.
 
+## tatra-t2r
+
+`generator/tatraT2r.ts`, `test/face-tatra-t2r.test.ts`; Liberec's 18 as rebuilt in 2001-2006 (`liberec`), 21 of the late 1990s (`liberec90`), Brno's 4122 (`brno`).
+
+- **Front**: a screen of two panes (1.66-2.35 m) leaning back under a brow that stands out over it; a rounded, leaning quarter window round each corner behind a painted post; two round lamps 1.44 m apart; the bumper over a skirt open in the middle. 18 has the LED box, the corner lamps and the great mirror on an ochre arm; 21 the belt's green running down the dash to a point and a white blind.
+- **Side**: a four-leaf front door 1.56 m wide, two-leaf doors amidships and at the tail, three windows and two between them; eight windows on the blind side. Green round the glass, white below and above, an ochre stripe over the green skirt; 21's ochre runs up over its doors.
+- **Tail**: upright, a wide pane, a narrow one and a corner window each side, reflectors on the skirt.
+- **Measured** on 18 (235 px/m at the front), on 21's set by a projective fit along the side, and on the T2 681 for the tail.
+- **Differs**: standard-gauge wheelsets under Liberec's metre-gauge cars; the tail's lamps and number are inferred; opaque dark glass; no advertising.
+
 ## tatra-t3
 
 `generator/tatraT3Face.ts` (`T3End`), `test/face-tatra-t3.test.ts`; body, variants, liveries: [trams.md](trams.md).

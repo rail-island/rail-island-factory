@@ -2328,6 +2328,17 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Historical Tatra T2 tram in Prague.jpg", url: "https://commons.wikimedia.org/wiki/File:Historical_Tatra_T2_tram_in_Prague.jpg" },
     { title: "Wikimedia Commons: Plze\u0148, N\u00e1m\u011bst\u00ed Republiky, Tatra T2 cropped.jpg", url: "https://commons.wikimedia.org/wiki/File:Plze%C5%88,_N%C3%A1m%C4%9Bst%C3%AD_Republiky,_Tatra_T2_cropped.jpg" },
   ],
+  "proc-vehicle-tatra-t2r": [
+    { title: "Wikipedia: Tatra T2R", url: "https://cs.wikipedia.org/wiki/Tatra_T2R" },
+    { title: "Wikimedia Commons: T2 v Liberci.jpg", url: "https://commons.wikimedia.org/wiki/File:T2_v_Liberci.jpg" },
+    { title: "Wikimedia Commons: Tatra T2 v Liberci (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T2_v_Liberci_(2).jpg" },
+    { title: "Wikimedia Commons: Tatra T2 v Liberci (3).jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T2_v_Liberci_(3).jpg" },
+    { title: "Wikimedia Commons: Tatra T2 v Liberci.jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T2_v_Liberci.jpg" },
+    { title: "Wikimedia Commons: Tatra T2R \u010d. 18, Zelen\u00e9 \u00dadol\u00ed.jpg", url: "https://commons.wikimedia.org/wiki/File:Tatra_T2R_%C4%8D._18,_Zelen%C3%A9_%C3%9Adol%C3%AD.jpg" },
+    { title: "Wikimedia Commons: V\u016fz P.JPG", url: "https://commons.wikimedia.org/wiki/File:V%C5%AFz_P.JPG" },
+    { title: "Wikimedia Commons: Ostrava - Flickr - Infodad (24).jpg", url: "https://commons.wikimedia.org/wiki/File:Ostrava_-_Flickr_-_Infodad_(24).jpg" },
+    { title: "Wikimedia Commons: Tram T2R Brno.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_T2R_Brno.jpg" },
+  ],
   "proc-vehicle-tatra-t3": [
     { title: "Wikipedia: Tatra T3", url: "https://en.wikipedia.org/wiki/Tatra_T3" },
     { title: "Wikimedia Commons: Praha, Tatra T3SUCS \u010d. 7290.jpg", url: "https://commons.wikimedia.org/wiki/File:Praha%2C_Tatra_T3SUCS_%C4%8D._7290.jpg" },

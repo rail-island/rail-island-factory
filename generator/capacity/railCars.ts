@@ -229,6 +229,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
   "proc-vehicle-tatra-k2": { seats: 157, source: "Tatra K2: 157 seated and standing (Wikipedia)" },
   "proc-vehicle-tatra-kt4": { seats: 120, source: "Tatra KT4: about 120 seated and standing (Wikipedia)" },
   "proc-vehicle-tatra-kt8": { seats: 230, source: "Tatra KT8D5: about 230 seated and standing (Wikipedia)" },
+  "proc-vehicle-tatra-t2r": { seats: 100, source: "Tatra T2R: 25 seated and 75 standing (Wikipedia)" },
   "proc-vehicle-tatra-t3": {
     seats: 110,
     source: "Tatra T3: 110 seated and standing (Wikipedia); Vario LF: 20 + 3 seats and 79 standing at 4 a square metre (VKV Praha type drawing)",

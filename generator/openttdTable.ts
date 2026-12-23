@@ -497,6 +497,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   // the world trams (worldTramsEurope.ts, worldTramsWorld.ts, docs/models/world-trams.md): seats and standing room
   "proc-vehicle-tatra-t1": pax(95, null, { presets: presets() }),
   "proc-vehicle-tatra-t2": pax(100, null, { presets: presets() }),
+  "proc-vehicle-tatra-t2r": pax(100, null, { presets: presets(...each("livery", "liberec90", "brno")) }),
   "proc-vehicle-tatra-t4": pax(105, null, { variants: [at({ unit: "trailer" }, { capacity: 110 })], presets: presets(...each("unit", "trailer")) }),
   "proc-vehicle-tatra-k2": pax(157, null, { presets: presets(...each("livery", "modern")) }),
   "proc-vehicle-tatra-t5c5": pax(116, null, { presets: presets() }),
