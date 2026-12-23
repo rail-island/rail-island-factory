@@ -1,7 +1,7 @@
 # Czech diesel railcars
 
 **Covers** - the six Czech diesel railcar designs transferred from vlakosimdb: `veh-cd-810` (CD 810), `veh-cd-812` (CD 812 / 912 Esmeralda), `veh-cd-843` (CD 843 / 943 / 043), `veh-csd-m131` (CSD M 131.1 Hurvinek and its trailer), `veh-csd-m240` (CSD M 240.0) and `veh-csd-m296` (CSD M 296.1 / CD 853 / 854): what each parameter value builds, the railcar kit, the photographed cab faces (`cabNose.ts`), the scales to the published dimensions, CD's current blue (the Najbrt scheme) read from photographs, the measured comparison and the tests.
-**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/dmuM131.ts`, `generator/dmuM240.ts`, `generator/dmuM296.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
+**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/dmuM131.ts`, `generator/dmuM240.ts`, `generator/m240Cab.ts`, `generator/m240Under.ts`, `generator/dmuM296.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `test/face-csd-m240.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [czech-emus.md](czech-emus.md) (the electric units and the same body builder), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), the source notes of [CD 810](../../assets/cd-810/SOURCES.md), [CD 812](../../assets/cd-812/SOURCES.md), [CD 843](../../assets/cd-843/SOURCES.md), [M 131.1](../../assets/csd-m131/SOURCES.md), [M 240.0](../../assets/csd-m240/SOURCES.md), [M 296.1](../../assets/csd-m296/SOURCES.md)
 
 ## The designs
@@ -62,7 +62,7 @@ Choices:
 | CD 812, 912 | 14.47 m | about 14,700 and 14,400 |
 | CD 843, 943, 043 | 25.20 m | about 6,800, 6,000 and 5,400; in CD's blue 7,700, 6,500 and 5,400 |
 | CSD M 131.1, M 031 | 12.10 m | about 4,000 and 3,900 |
-| CSD M 240.0 | 18.50 m | about 6,400 |
+| CSD M 240.0 | 18.50 m | about 15,900 |
 | CSD M 296.1, 853, 854 | 24.79 m | about 6,300; 7,100 for the 854, 7,600 for the blue 854 |
 
 ## The railcar kit (`dmuKit.ts`)
@@ -213,12 +213,13 @@ Kryspin designation M 131.1238.
 
 ## CSD M 240.0
 
-The XML section, the plan rounding both ends in to 1.2 m, the roof rounding and
-the central skirt down to 0.4 m; the XML's 0.1 m rake of the ends above 1.9 m is
-left out, so the end windows lie on the end's own plan. Cream over red with the
-cream skirt and roof, eight roof ventilators, the headlamp on each roof dome.
-Lengths scaled to the published 18.5 m; bogies at the XML's pivots (12.4 m apart),
-the powered one (B') at +X.
+Drawn from photographs of M 240.0113 and M 240.0100 through solved cameras; the XML and its
+raster are a check only (seven rows of the comparison differ on purpose, each with its reason
+in `landmarks.json`). The ends (`m240Cab.ts`) are two `CabNose` surfaces, the face and the
+roof's longer dome: half an ellipse in plan, wrapping windscreens, a small window over the
+luggage door, domed round lamps. The skirts, step wells and bogies (`m240Under.ts`): pivots
+12.7 m, wheelbase 2.3 m, the driven one under the luggage room at -X. Each side has one cab
+door, at its left end as seen from outside; the toilet window is on +Z only.
 
 ## CSD M 296.1 / CD 853 / 854
 
@@ -276,9 +277,9 @@ undone. `pnpm exec tsx generator/dmuReport.ts` writes `COMPARISON.md` in each
 folder (the first run recorded `baseline.json`); `--views <id> <dir> [k=v ...]`
 writes orthographic and three-quarter review views and prints the triangle count
 and any coplanar overlap. At the current revision: 810 0.95 -> 1.9 pp, 812
-1.16 -> 0.20 pp, 843 0.21 -> 0.01, M 131 0.59 -> 0.22, M 240 0.66 -> 0.33, M 296
+1.16 -> 0.20 pp, 843 0.21 -> 0.01, M 131 0.59 -> 0.22, M 240 0.66 -> 2.1, M 296
 0.35 pp. The 810 moved away from its drawing on purpose: it follows photographs (roof
-height, door feet, windscreens), and its test limit is 2 pp. The 810's and 812's baselines are the models before their cab faces were
+height, door feet, windscreens), and its test limit is 2 pp; the M 240 did the same (its limit 2.2). The 810's and 812's baselines are the models before their cab faces were
 redrawn, measured on the same annotations. The 812 is compared on its side only
 (11 boxes): its face follows photographs, not the BMP. The 810's windscreen rows
 (F01, F02) stand 0.2 m taller than the BMP's, as photographed; its F07 was
