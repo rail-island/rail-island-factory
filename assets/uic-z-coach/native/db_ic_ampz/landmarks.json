@@ -2,6 +2,7 @@
  "source": "janproch/vlakosimdb@b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f:db/train/coach/db_ic_ampz/model",
  "pixelMetres": 0.1,
  "convention": "Pixel edges [left, top, right, bottom] on the native BMP; origin top left, x right, y down.",
+ "photographs": "R17, R18, L17 and L18 (the stripe's gap and the DB logo) are left out: the photographs have both beside the first toilet at the reader's left, the drawing at the other end.",
  "annotations": [
   {
    "id": "R01",
@@ -276,40 +277,6 @@
    "uncertainty": "Union of the class-mark patches; the numerals are drawn narrower than a plate."
   },
   {
-   "id": "R17",
-   "view": "z_dec",
-   "side": "right",
-   "element": "painted areas",
-   "box": [
-    137,
-    24,
-    152,
-    27
-   ],
-   "nodes": [
-    "body/right-side/paint"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Union of the painted patches (stripe gaps, first class line, pictograms); +/- one pixel."
-  },
-  {
-   "id": "R18",
-   "view": "z_dec",
-   "side": "right",
-   "element": "emblem",
-   "box": [
-    232,
-    24,
-    238,
-    27
-   ],
-   "nodes": [
-    "body/right-side/emblem"
-   ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The emblem patch; the drawn emblem keeps its own proportions."
-  },
-  {
    "id": "L01",
    "view": "z_inc",
    "side": "left",
@@ -582,40 +549,6 @@
    "uncertainty": "Union of the class-mark patches; the numerals are drawn narrower than a plate."
   },
   {
-   "id": "L17",
-   "view": "z_inc",
-   "side": "left",
-   "element": "painted areas",
-   "box": [
-    112,
-    24,
-    127,
-    27
-   ],
-   "nodes": [
-    "body/left-side/paint"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Union of the painted patches (stripe gaps, first class line, pictograms); +/- one pixel."
-  },
-  {
-   "id": "L18",
-   "view": "z_inc",
-   "side": "left",
-   "element": "emblem",
-   "box": [
-    26,
-    24,
-    32,
-    27
-   ],
-   "nodes": [
-    "body/left-side/emblem"
-   ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The emblem patch; the drawn emblem keeps its own proportions."
-  },
-  {
    "id": "B01",
    "view": "x_dec",
    "end": "rear",
@@ -629,8 +562,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.51,
+   "uncertainty": "Native pixel edge estimate; the photographs (assets/uic-z-coach/SOURCES.md) show round tubes 1.95 m apart over their outsides under a roller 2.1 m wide, wider than the drawn frame."
   },
   {
    "id": "B02",
@@ -697,8 +630,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "B06",
@@ -714,8 +647,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "B07",
@@ -765,8 +698,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.51,
+   "uncertainty": "Native pixel edge estimate; the photographs (assets/uic-z-coach/SOURCES.md) show round tubes 1.95 m apart over their outsides under a roller 2.1 m wide, wider than the drawn frame."
   },
   {
    "id": "F02",
@@ -833,8 +766,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "F06",
@@ -850,8 +783,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "F07",

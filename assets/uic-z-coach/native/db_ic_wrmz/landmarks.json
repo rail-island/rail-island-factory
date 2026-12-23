@@ -2,6 +2,7 @@
  "source": "janproch/vlakosimdb@b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f:db/train/coach/db_ic_wrmz/model",
  "pixelMetres": 0.1,
  "convention": "Pixel edges [left, top, right, bottom] on the native BMP; origin top left, x right, y down.",
+ "photographs": "R14 to R17 and L12 (a door at the kitchen's end, the service door's place and one gap in the stripe) are left out: photo-db-wrmz-2011.jpg shows no door there, the service door's joint in the middle, and a second gap round the DB logo.",
  "annotations": [
   {
    "id": "R01",
@@ -15,10 +16,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-1/frame"
+    "body/right-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 7.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R02",
@@ -32,10 +33,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-2/frame"
+    "body/right-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 6.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R03",
@@ -49,10 +50,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-3/frame"
+    "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 5.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R04",
@@ -68,8 +69,8 @@
    "nodes": [
     "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 14.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R05",
@@ -83,10 +84,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-5/frame"
+    "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 32.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R06",
@@ -100,10 +101,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-6/frame"
+    "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 48.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R07",
@@ -117,10 +118,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-7/frame"
+    "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 30.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R08",
@@ -134,10 +135,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-8/frame"
+    "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 10.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R09",
@@ -151,10 +152,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-9/frame"
+    "body/right-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 7.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R10",
@@ -168,10 +169,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-10/frame"
+    "body/right-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R11",
@@ -185,10 +186,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-11/frame"
+    "body/right-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 5.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R12",
@@ -202,10 +203,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-12/frame"
+    "body/right-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R13",
@@ -219,78 +220,10 @@
     20
    ],
    "nodes": [
-    "body/right-side/window-13/frame"
+    "body/right-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of the non-paint pixels in the window rows; +/- one pixel."
-  },
-  {
-   "id": "R14",
-   "view": "z_dec",
-   "side": "right",
-   "element": "door 1 outline",
-   "box": [
-    5,
-    9,
-    14,
-    34
-   ],
-   "nodes": [
-    "body/right-side/door-1/outline"
-   ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door edges read from the seam columns and the leaf colour; +/- two pixels."
-  },
-  {
-   "id": "R15",
-   "view": "z_dec",
-   "side": "right",
-   "element": "door 1 window 1 frame",
-   "box": [
-    7,
-    11,
-    12,
-    20
-   ],
-   "nodes": [
-    "body/right-side/door-1/window-1/frame"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edges of the door window; +/- one pixel."
-  },
-  {
-   "id": "R16",
-   "view": "z_dec",
-   "side": "right",
-   "element": "service door seams",
-   "box": [
-    241,
-    9,
-    251,
-    29
-   ],
-   "nodes": [
-    "body/right-side/seams"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Service door seams painted over by the livery; +/- one pixel."
-  },
-  {
-   "id": "R17",
-   "view": "z_dec",
-   "side": "right",
-   "element": "painted areas",
-   "box": [
-    101,
-    24,
-    131,
-    27
-   ],
-   "nodes": [
-    "body/right-side/paint"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Union of the painted patches (stripe gaps, first class line, pictograms); +/- one pixel."
+   "tolerancePixels": 18.01,
+   "uncertainty": "Nearest window of the photographed side (photo-db-wrmz-2011.jpg): the kitchen's end has no door, a tall frosted window, three wide ones and a blank wall, then six windows; the drawing has thirteen in even rows."
   },
   {
    "id": "R18",
@@ -306,8 +239,8 @@
    "nodes": [
     "body/right-side/emblem"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The emblem patch; the drawn emblem keeps its own proportions."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The emblem patch; the logo has its photographed size."
   },
   {
    "id": "L01",
@@ -497,23 +430,6 @@
    "uncertainty": "Service door seams painted over by the livery; +/- one pixel."
   },
   {
-   "id": "L12",
-   "view": "z_inc",
-   "side": "left",
-   "element": "painted areas",
-   "box": [
-    152,
-    24,
-    182,
-    27
-   ],
-   "nodes": [
-    "body/left-side/paint"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Union of the painted patches (stripe gaps, first class line, pictograms); +/- one pixel."
-  },
-  {
    "id": "L13",
    "view": "z_inc",
    "side": "left",
@@ -527,8 +443,8 @@
    "nodes": [
     "body/left-side/emblem"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The emblem patch; the drawn emblem keeps its own proportions."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The emblem patch; the logo has its photographed size."
   },
   {
    "id": "B01",
@@ -544,8 +460,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.51,
+   "uncertainty": "Native pixel edge estimate; the photographs (assets/uic-z-coach/SOURCES.md) show round tubes 1.95 m apart over their outsides under a roller 2.1 m wide, wider than the drawn frame."
   },
   {
    "id": "B02",
@@ -612,8 +528,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "B06",
@@ -629,8 +545,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "B07",
@@ -680,8 +596,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.51,
+   "uncertainty": "Native pixel edge estimate; the photographs (assets/uic-z-coach/SOURCES.md) show round tubes 1.95 m apart over their outsides under a roller 2.1 m wide, wider than the drawn frame."
   },
   {
    "id": "F02",
@@ -748,8 +664,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "F06",
@@ -765,8 +681,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 3.11,
+   "uncertainty": "Two-pixel lamp patch; the photographs show a rectangular lamp in the corner's rounding, further out and a little lower than drawn."
   },
   {
    "id": "F07",

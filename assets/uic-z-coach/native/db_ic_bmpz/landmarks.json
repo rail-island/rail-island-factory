@@ -2,6 +2,7 @@
  "source": "janproch/vlakosimdb@b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f:db/train/coach/db_ic_bmpz/model",
  "pixelMetres": 0.1,
  "convention": "Pixel edges [left, top, right, bottom] on the native BMP; origin top left, x right, y down.",
+ "photographs": "R19 and L19 (the DB logo) are left out: the photographs have it at the reader's left end, the drawing at the other.",
  "annotations": [
   {
    "id": "R01",
@@ -310,23 +311,6 @@
    "uncertainty": "Union of the class-mark patches; the numerals are drawn narrower than a plate."
   },
   {
-   "id": "R19",
-   "view": "z_dec",
-   "side": "right",
-   "element": "emblem",
-   "box": [
-    231,
-    24,
-    237,
-    27
-   ],
-   "nodes": [
-    "body/right-side/emblem"
-   ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The emblem patch; the drawn emblem keeps its own proportions."
-  },
-  {
    "id": "L01",
    "view": "z_inc",
    "side": "left",
@@ -633,23 +617,6 @@
    "uncertainty": "Union of the class-mark patches; the numerals are drawn narrower than a plate."
   },
   {
-   "id": "L19",
-   "view": "z_inc",
-   "side": "left",
-   "element": "emblem",
-   "box": [
-    27,
-    24,
-    33,
-    27
-   ],
-   "nodes": [
-    "body/left-side/emblem"
-   ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "The emblem patch; the drawn emblem keeps its own proportions."
-  },
-  {
    "id": "B01",
    "view": "x_dec",
    "end": "rear",
@@ -663,8 +630,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.51,
+   "uncertainty": "Native pixel edge estimate; the photographs (assets/uic-z-coach/SOURCES.md) show round tubes 1.95 m apart over their outsides under a roller 2.1 m wide, wider than the drawn frame."
   },
   {
    "id": "B02",
@@ -731,8 +698,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Two-pixel lamp patch; photo-db-bpmz-berlin-2009.jpg shows a round lamp on the end wall beside the gangway, a little lower than drawn."
   },
   {
    "id": "B06",
@@ -748,8 +715,8 @@
    "nodes": [
     "rear-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Two-pixel lamp patch; photo-db-bpmz-berlin-2009.jpg shows a round lamp on the end wall beside the gangway, a little lower than drawn."
   },
   {
    "id": "B07",
@@ -799,8 +766,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.51,
+   "uncertainty": "Native pixel edge estimate; the photographs (assets/uic-z-coach/SOURCES.md) show round tubes 1.95 m apart over their outsides under a roller 2.1 m wide, wider than the drawn frame."
   },
   {
    "id": "F02",
@@ -867,8 +834,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-2"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Two-pixel lamp patch; photo-db-bpmz-berlin-2009.jpg shows a round lamp on the end wall beside the gangway, a little lower than drawn."
   },
   {
    "id": "F06",
@@ -884,8 +851,8 @@
    "nodes": [
     "front-end/tail-lamps/lamp-1"
    ],
-   "tolerancePixels": 1.51,
-   "uncertainty": "Two-pixel lamp patch; a round lens is kept."
+   "tolerancePixels": 2.01,
+   "uncertainty": "Two-pixel lamp patch; photo-db-bpmz-berlin-2009.jpg shows a round lamp on the end wall beside the gangway, a little lower than drawn."
   },
   {
    "id": "F07",
