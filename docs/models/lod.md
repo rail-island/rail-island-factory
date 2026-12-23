@@ -137,7 +137,7 @@ like a pantograph.
 - **Trams, CZ/SK and German coaches** (`lodTrams.ts`): `volumeShell` reads the
   coach builder's volumes one end at a time into kit shells with two ends of
   their own; `tramLod` (the KT8, KT4 and GT4 keep their
-  sections and bellows; the 81-71 metro uses it too), `liveryCoachLod`,
+  sections and bellows), `liveryCoachLod`,
   `doubleDeckLod` (two window decks, the dropped belly, driving trailers).
 - **Steam locomotives and freight wagons** (`lodSteam.ts`): `steamLocoLod` reads
   the steam LocoSpec - an octagonal boiler, smokebox, chimney, domes, cab, tanks,

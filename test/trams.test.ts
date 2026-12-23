@@ -463,8 +463,8 @@ describe("the native comparison", () => {
   });
 
   it("holds the recorded mean absolute errors", () => {
-    // the 81-71's cab front follows the photographs, not its drawing: two windscreens in the
-    // dark mask, the lamps raised onto its foot (assets/metro-81-71/COMPARISON.md)
+    // the 81-71's cab front follows the photographs, not its drawing: three panes in the
+    // dark mask, the lamps raised onto its foot, the cab door further forward (assets/metro-81-71/COMPARISON.md)
     // the T3: its nose follows the type drawing's plan (assets/tatra-t3/drawing-t3r-type-plan.png), so the cab is narrower than
     // the end BMP's canvas-wide windscreen and belt, whose widths the drawing does not measure;
     // its rear window curves as the drawing's side view shows, not in the XML's straight rake;
@@ -485,6 +485,7 @@ describe("the native comparison", () => {
     expect(Math.abs(belt.model[1]! + belt.model[3]! - belt.source[1]! - belt.source[3]!)).toBeLessThan(0.6);
     expect(worstTramPixels(belt)).toBeLessThan(2);
     expect(worstTramPixels(row("tram_ckd_kt8", "bodyB"))).toBeLessThanOrEqual(1);
-    for (const d of ["d1", "d2", "d3", "d4", "cabdoor"]) expect(worstTramPixels(row("m_mmz_81-71l", d))).toBeLessThan(0.1);
+    // (its cab door stands where the photographs show it: assets/metro-81-71/COMPARISON.md)
+    for (const d of ["d1", "d2", "d3", "d4"]) expect(worstTramPixels(row("m_mmz_81-71l", d))).toBeLessThan(0.1);
   });
 });
