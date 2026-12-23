@@ -47,8 +47,8 @@ export interface LocoSpec {
   /** Side tanks, bunkers and other prisms. */
   prisms?: Array<Prism & { name: string }>;
   coal?: { x0: number; x1: number; y: number; half: number; rise: number };
-  /** Smoke deflector plates: convex (x, y) outlines (a concave plate is several) at |z| = z. */
-  deflectors?: { outlines: Pt[][]; z: number };
+  /** Smoke deflector plates: convex (x, y) outlines (a concave plate is several) at |z| = z; `lodMat` paints them on the distant model ("paint" by default). */
+  deflectors?: { outlines: Pt[][]; z: number; lodMat?: string };
   /** Streamlined volumes (Steam.volume). */
   volumes?: Array<{ name: string; sec: Pt[]; plan: Pt[]; top?: Pt[]; bottom?: Pt[]; bands: Array<[number, number, string]> }>;
   /** Side frames of bogies and trucks: source x range at height y. */
