@@ -1,7 +1,7 @@
 # The later Shinkansen series
 
 **Covers** - the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
-**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
+**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-700.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
 **See also** - [shinkansen-0.md](shinkansen-0.md), [us-transit.md](us-transit.md), [us-carbodies.md](us-carbodies.md), [loading-gauge.md](loading-gauge.md)
 
 ## The designs
@@ -11,7 +11,7 @@
 | `proc-vehicle-shinkansen-n700s` | Shinkansen N700S | `jrCentral`, `jrKyushu` | 27.35 / 25.0 m | 10.7 m "dual supreme wing", a cab face (below) |
 | `proc-vehicle-shinkansen-e5` | Shinkansen E5 / H5 | `hayabusa` (E5), `h5` | 26.5 / 25.0 m | 15 m, a chart of its own (below) |
 | `proc-vehicle-shinkansen-500` | Shinkansen 500 series | `original` (Nozomi), `kodama` | 27.0 / 25.0 m | 15 m needle on its own skin, the canopy, round body, pantograph fairings |
-| `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a cab face (below) |
+| `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a chart of its own (below) |
 | `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m cab face ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
 | `proc-vehicle-shinkansen-100` | Shinkansen 100 series | `jnr`, `jrWest` | 26.05 / 25.0 m | the "shark" cab face, 5.9 m to the join |
 | `proc-vehicle-shinkansen-e4` | Shinkansen E4 Max | `max`, `toki` | 25.7 / 25.0 m | 11.5 m own skin: round snout, canopy, double-deck wall, 4.485 m high |
@@ -364,30 +364,11 @@ photographs of 123-1 and G49. Drawn as a cab face (`S100_FACE`, `cabFace`), d be
 
 ## The 700
 
-The 700 (and the 923 on its body) is drawn with a `cabFace` (`S700_FACE`), measured from the
-photographs in `assets/shinkansen-700/` (the side of 724-54 by a projective fit over its fifteen
-windows at 1.04 m pitch, the camera at the sill's height; the fronts of C1 and C37 for widths):
-
-- **Nose** - 9.5 m to the full section (published 9.2 m), its tip on the coupling plane. The
-  beak's tip at 1.05 - 1.25 m, over a
-  grey lip rising back to the skirt's top; its top climbs gently to the slit headlights
-  (2.12 - 2.23 m, lat 0.13 - 0.82 m, two lamps each), 1.2 - 1.5 m behind the tip; the windscreen
-  from 2.47 to 2.95 m, its front pane 1.48 m wide 2.0 - 3.15 m behind the tip and its side panes
-  wrapped round the corners to 3.9 - 5.0 m, in one dark surround. The plan: tight corners on the
-  broad beak, elliptic corners up to 4.5 m deep at the windscreen; over the beak's cheeks the cab
-  hump stands up to 0.32 m inside the body's sides (`planInset`, from the C1 head-on at 229 px/m:
-  2.79 m wide at the lamps, 2.69 m at the windscreen's foot, the beak 3.38 m), the waist flaring
-  out to the sides by 9.1 m. The face's 32 rows keep its faceting below a thumbnail's notice.
-- **Bands** - the thick blue band under the windows (1.64 - 1.93 m) and the thin one under it
-  (1.47 - 1.56 m), over the doors on every car; on the nose the thick band ends in a point 7.24 m
-  behind the tip (its top corner 7.8 m, bottom 8.43 m), the thin band in a slanted cut at
-  8.97 - 9.45 m. Both liveries (the 923 yellow with the same blue bands, a grey skirt and its
-  black hatch on the beak's top; the hatch is in the body's colour on the 700).
-- **Sides** - windows 0.68 m wide, 2.0 - 2.55 m, 1.04 m pitch; doors 0.78 m wide with a 0.32 m
-  window (2.36 - 2.88 m); on the end car the crew door with its narrow window (9.52 - 10.02 m)
-  ahead of the passenger door (10.2 - 10.98 m).
-- **Bogies** - the leading bogie under the nose, 6.1 m behind the tip, 17.5 m ahead of the rear one.
-
+Drawn by its own modules: the nose `generator/shinkansen700Nose.ts` (a chart with its measurements), doors, skirts,
+roof and bogies `shinkansen700Car.ts`, paints and series `shinkansen700.ts`; tested in `test/face-shinkansen-700.test.ts`.
+A broad rounded bill flares under flanks pinched beside the cab; a centre glass with two side panes swept up and back;
+glazed lamps (on the 923 the tail lamps stand in its camera hatch). The blue bands end on the nose, and the skirts cover
+the leading bogie. The 923 has its own windows on each side, wide equipment doors and longer pantograph shields.
 
 ## The E6
 
@@ -482,9 +463,8 @@ leaves out:
   fins are not drawn; the windows have square ends.
 - **E5** - the tail lamps' place beside the headlights is a guess (no photograph shows them lit); the hatch's
   the green hood; the pantographs lack their noise shields; the doors' green edge lines are not drawn.
-- **700 / 923** - the beak is no wider than the body, and the hump's waist is one straight flare at each
-  height; the distant model ignores `planInset` and carries the side bands on to the nose's tip; the 923's
-  measurement dome and observation windows are not drawn; the middle cars' pantograph has no fairing.
+- **700 / 923** - the bill is no wider than the body (3.3 m gauge); the distant model carries the side bands on to
+  the nose's tip; the 923's measurement dome is not drawn, and its middle car is car 2 for every car.
 - **E6** - the crown reaches full height at 11.95 m instead of about 13 m (the door's position); the upper
   arc of the coupler-cover seam is not drawn; the pilot is a flat-sided slab; the pantograph has no noise
   shields; the `akita` livery has no photographed prototype.

@@ -66,10 +66,15 @@ function holes(tris: readonly Tri[], e: number): string[] {
   return out;
 }
 
+/** The windscreens' glasses (the 700's crew door windows, out at the car's sides, share its own). */
+const SCREENS = ["cabGlass", "s700Glass"];
+/** What may lie over a windscreen: its glass and rubber, the wiper and the set number on it. */
+const ON_SCREEN = [...SCREENS, "rubber", "wiperArm", "mark"];
+
 /** The +X windscreen's glass triangles whose middle the body hides from straight ahead. */
 function coveredGlass(tris: readonly Tri[]): number {
   const maxX = Math.max(...tris.flatMap((t) => t.p.map((p) => p[0])));
-  const glass = tris.filter((t) => t.material === "cabGlass" && t.p.every((p) => p[0] > maxX - 8));
+  const glass = tris.filter((t) => SCREENS.includes(t.material) && t.p.every((p) => p[0] > maxX - 8 && (t.material === "cabGlass" || Math.abs(p[2]) < 1.5)));
   const front = glass.filter((t) => !turnedAway(t, 1));
   const cell = bins(tris);
   expect(front.length).toBeGreaterThan(0);
@@ -77,7 +82,7 @@ function coveredGlass(tris: readonly Tri[]): number {
   for (const t of front) {
     const y = (t.p[0][1] + t.p[1][1] + t.p[2][1]) / 3, z = (t.p[0][2] + t.p[1][2] + t.p[2][2]) / 3;
     const h = firstHit(cell(y, z), 1, y, z);
-    if (h && h.material !== "cabGlass" && h.material !== "rubber") covered++;
+    if (h && !ON_SCREEN.includes(h.material)) covered++;
   }
   return covered;
 }
