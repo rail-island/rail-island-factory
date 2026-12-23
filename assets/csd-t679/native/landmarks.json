@@ -11,11 +11,19 @@
         30,
         15
       ],
+      "photoBox": [
+        3.7,
+        11.0,
+        26.3,
+        17.9
+      ],
+      "photoNote": "Both windscreen panes with their rubber. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "front-cab/face/windscreen/surround"
+        "body/front-cab/nose/skin/left-seal",
+        "body/front-cab/nose/skin/right-seal"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The blue frame round both panes."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B01",
@@ -26,11 +34,19 @@
         30,
         15
       ],
+      "photoBox": [
+        3.7,
+        11.0,
+        26.3,
+        17.9
+      ],
+      "photoNote": "Both windscreen panes with their rubber. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "rear-cab/face/windscreen/surround"
+        "body/rear-cab/nose/skin/left-seal",
+        "body/rear-cab/nose/skin/right-seal"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The blue frame round both panes."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F02",
@@ -41,11 +57,18 @@
         14,
         14
       ],
-      "nodes": [
-        "front-cab/face/windscreen/left-pane"
+      "photoBox": [
+        3.9,
+        11.2,
+        14.5,
+        17.7
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "photoNote": "The windscreen pane on the viewer's left. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/front-cab/nose/skin/left-pane"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B02",
@@ -56,11 +79,18 @@
         14,
         14
       ],
-      "nodes": [
-        "rear-cab/face/windscreen/left-pane"
+      "photoBox": [
+        3.9,
+        11.2,
+        14.5,
+        17.7
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "photoNote": "The windscreen pane on the viewer's left. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/rear-cab/nose/skin/left-pane"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F03",
@@ -71,11 +101,18 @@
         30,
         14
       ],
-      "nodes": [
-        "front-cab/face/windscreen/right-pane"
+      "photoBox": [
+        15.5,
+        11.2,
+        26.1,
+        17.7
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "photoNote": "The windscreen pane on the viewer's right. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/front-cab/nose/skin/right-pane"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B03",
@@ -86,11 +123,18 @@
         30,
         14
       ],
-      "nodes": [
-        "rear-cab/face/windscreen/right-pane"
+      "photoBox": [
+        15.5,
+        11.2,
+        26.1,
+        17.7
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "photoNote": "The windscreen pane on the viewer's right. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/rear-cab/nose/skin/right-pane"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F04",
@@ -101,11 +145,19 @@
         16,
         3
       ],
+      "photoBox": [
+        13.1,
+        4.7,
+        16.9,
+        8.5
+      ],
+      "photoNote": "The headlight on the forehead. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "front-cab/face/headlight"
+        "body/front-cab/headlight/lens",
+        "body/front-cab/headlight/barrel"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The headlight on the roof's front edge (XML 'light')."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B04",
@@ -116,11 +168,19 @@
         16,
         3
       ],
+      "photoBox": [
+        13.1,
+        4.7,
+        16.9,
+        8.5
+      ],
+      "photoNote": "The headlight on the forehead. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "rear-cab/face/headlight"
+        "body/rear-cab/headlight/lens",
+        "body/rear-cab/headlight/barrel"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The headlight on the roof's front edge (XML 'light')."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F05",
@@ -131,11 +191,18 @@
         30,
         25
       ],
+      "photoBox": [
+        0.2,
+        4.5,
+        29.8,
+        21.6
+      ],
+      "photoNote": "The cream cab from the waist to the crown. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "body/shell/front/band-4"
+        "body/front-cab/nose/skin/cream"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.9 .. 2.5 m (cream)."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B05",
@@ -146,11 +213,18 @@
         30,
         25
       ],
+      "photoBox": [
+        0.2,
+        4.5,
+        29.8,
+        21.6
+      ],
+      "photoNote": "The cream cab from the waist to the crown. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "body/shell/rear/band-4"
+        "body/rear-cab/nose/skin/cream"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.9 .. 2.5 m (cream)."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F06",
@@ -161,11 +235,18 @@
         30,
         31
       ],
+      "photoBox": [
+        0.0,
+        21.6,
+        30.0,
+        27.5
+      ],
+      "photoNote": "The orange between the upper rail and the waist. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "body/shell/front/band-3"
+        "body/front-cab/nose/skin/orange"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.3 .. 1.9 m (orange)."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B06",
@@ -176,11 +257,18 @@
         30,
         31
       ],
+      "photoBox": [
+        0.0,
+        21.6,
+        30.0,
+        27.5
+      ],
+      "photoNote": "The orange between the upper rail and the waist. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "body/shell/rear/band-3"
+        "body/rear-cab/nose/skin/orange"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.3 .. 1.9 m (orange)."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F07",
@@ -191,11 +279,18 @@
         30,
         34
       ],
-      "nodes": [
-        "body/shell/front/band-1"
+      "photoBox": [
+        0.0,
+        27.5,
+        30.0,
+        32.0
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.0 .. 1.2 m (olive)."
+      "photoNote": "The brown band with its two steel rails. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/front-cab/nose/fittings/brown-band"
+      ],
+      "tolerancePixels": 1.5,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B07",
@@ -206,11 +301,18 @@
         30,
         34
       ],
-      "nodes": [
-        "body/shell/rear/band-1"
+      "photoBox": [
+        0.0,
+        27.5,
+        30.0,
+        32.0
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.0 .. 1.2 m (olive)."
+      "photoNote": "The brown band with its two steel rails. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/rear-cab/nose/fittings/brown-band"
+      ],
+      "tolerancePixels": 1.5,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F08",
@@ -221,11 +323,18 @@
         7,
         34
       ],
-      "nodes": [
-        "front-cab/face/lamps/head-lamp"
+      "photoBox": [
+        5.1,
+        28.8,
+        7.3,
+        31.0
       ],
-      "tolerancePixels": 4.0,
-      "uncertainty": "The lamp in the olive band; moved 0.35 m inboard of the standard buffers, which the BMP draws 0.2 m lower (deliberate)."
+      "photoNote": "The round lamp in the brown band. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/front-cab/nose/fittings/lamps/left-lamp"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B08",
@@ -236,11 +345,18 @@
         7,
         34
       ],
-      "nodes": [
-        "rear-cab/face/lamps/head-lamp"
+      "photoBox": [
+        5.1,
+        28.8,
+        7.3,
+        31.0
       ],
-      "tolerancePixels": 4.0,
-      "uncertainty": "The lamp in the olive band; moved 0.35 m inboard of the standard buffers, which the BMP draws 0.2 m lower (deliberate)."
+      "photoNote": "The round lamp in the brown band. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/rear-cab/nose/fittings/lamps/left-lamp"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "F09",
@@ -251,11 +367,18 @@
         30,
         44
       ],
-      "nodes": [
-        "front-cab/lower-end/skirt"
+      "photoBox": [
+        0.3,
+        32.1,
+        29.7,
+        40.2
       ],
-      "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The cream skirt under the cab (XML base clip)."
+      "photoNote": "The grey apron under the cab. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "front-end-gear/apron"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "B09",
@@ -266,11 +389,18 @@
         30,
         44
       ],
-      "nodes": [
-        "rear-cab/lower-end/skirt"
+      "photoBox": [
+        0.3,
+        32.1,
+        29.7,
+        40.2
       ],
-      "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The cream skirt under the cab (XML base clip)."
+      "photoNote": "The grey apron under the cab. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "rear-end-gear/apron"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R01",
@@ -281,11 +411,18 @@
         11,
         14
       ],
-      "nodes": [
-        "sides/right-side/left-cab/cab-windows/window-1"
+      "photoBox": [
+        7.3,
+        11.2,
+        10.4,
+        17.7
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The cab side window ahead (columns 7..10)."
+      "photoNote": "The quarter pane, round the corner. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/rear-cab/nose/skin/right-quarter-pane"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R09",
@@ -296,11 +433,18 @@
         17,
         14
       ],
-      "nodes": [
-        "sides/right-side/left-cab/cab-windows/window-2"
+      "photoBox": [
+        11.5,
+        11.3,
+        17.6,
+        18.0
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The second cab window (columns 12..16)."
+      "photoNote": "The drop window ahead of the door. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/rear-cab/nose/fittings/right-cab-window/glass"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R02",
@@ -311,11 +455,18 @@
         26,
         14
       ],
-      "nodes": [
-        "sides/right-side/left-cab/door/window"
+      "photoBox": [
+        19.9,
+        11.5,
+        24.4,
+        17.9
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The door's window."
+      "photoNote": "The door's window. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/sides/right-side/rear-end/door/window"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R03",
@@ -326,11 +477,18 @@
         51,
         25
       ],
+      "photoBox": [
+        28.4,
+        12.6,
+        52.1,
+        24.9
+      ],
+      "photoNote": "The radiator shutters, two leaves. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "sides/right-side/intake"
+        "body/sides/right-side/shutters"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The louvred intake, two panels."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R04",
@@ -341,11 +499,18 @@
         131,
         19
       ],
+      "photoBox": [
+        59.7,
+        11.5,
+        135.7,
+        20.5
+      ],
+      "photoNote": "The machine room's long filter window. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
-        "sides/right-side/machine-room-window/frame"
+        "body/sides/right-side/filter-window/frame"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The machine room's long window."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R05",
@@ -356,11 +521,18 @@
         161,
         31
       ],
-      "nodes": [
-        "sides/right-side/ladder"
+      "photoBox": [
+        155.0,
+        6.5,
+        161.0,
+        27.0
       ],
-      "tolerancePixels": 1.2,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The ladder to the roof."
+      "photoNote": "The ladder to the roof. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/sides/ladder"
+      ],
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R06",
@@ -371,11 +543,18 @@
         99,
         27
       ],
-      "nodes": [
-        "sides/right-side/number-plate"
+      "photoBox": [
+        90.4,
+        22.9,
+        98.1,
+        25.6
       ],
-      "tolerancePixels": 2.0,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The model's plate is as wide as T 679.001."
+      "photoNote": "The number plate. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/sides/right-side/number-plate"
+      ],
+      "tolerancePixels": 1.5,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R07",
@@ -386,14 +565,20 @@
         184,
         34
       ],
-      "nodes": [
-        "body/shell/side-right/band-1",
-        "body/shell/cab-right/band-1",
-        "body/shell/front/band-1",
-        "body/shell/rear/band-1"
+      "photoBox": [
+        3.4,
+        27.5,
+        185.6,
+        32.0
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.0 .. 1.2 m (olive)."
+      "photoNote": "The brown band with its two steel rails. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
+      "nodes": [
+        "body/shell/right-wall/brown-band",
+        "body/front-cab/nose/fittings/brown-band",
+        "body/rear-cab/nose/fittings/brown-band"
+      ],
+      "tolerancePixels": 1.5,
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     },
     {
       "id": "R08",
@@ -404,11 +589,18 @@
         115,
         42
       ],
+      "photoBox": [
+        77.5,
+        33.0,
+        111.1,
+        41.1
+      ],
+      "photoNote": "The fuel tank. Heights from the photographs of T 679.019 (SOURCES.md, \"Measured on photographs\"): the drawing stands about 0.5 m too tall over the waist.",
       "nodes": [
         "underframe/fuel-tank"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The fuel tank (XML 'box' 7.4 .. 11.5)."
+      "uncertainty": "Photograph, about 5 cm; the native box is kept for the record."
     }
   ]
 }
