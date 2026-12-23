@@ -1,7 +1,7 @@
 # CD 169 source references
 
 **Covers** - provenance of the Skoda 85E "Asynchron" prototype's native files, dimensions, the coordinate conversion and reconstruction choices.
-**Code** - `generator/cd169.ts`, `generator/czElectricKit.ts`, `generator/czElectricComparison.ts`, `native/landmarks.json`.
+**Code** - `generator/cd169.ts`, `generator/cd169Body.ts`, `generator/cd169Under.ts`, `generator/czElectricKit.ts`, `generator/czElectricComparison.ts`, `native/landmarks.json`.
 **See also** - [photographs](PHOTOS.md), [comparison](COMPARISON.md), [the model's reference](../../docs/models/cz-electrics.md).
 
 ## Original evidence
@@ -41,8 +41,21 @@ raised `zadni` pantograph is at -X), row r -> y = 6.0 - r / 10.
   the white-blue-white stripe from 1.5 to 1.9 m between the cabs; horizontal
   ribs on the side panels (native z_both rows 27-40).
 
-Photographs of the unit at the 1987 Brno fair (`photo-169-001-front-1987.jpg`)
-place the number plate in the dark band between the four lamps (red outside,
-white inside) and a twin headlight under the windscreen, and show the
-rectangular buffer heads; the model follows them where the native front is
-ambiguous.
+The list above describes the native files; since the redraw of 2026-12 the model
+follows the type drawing and the photographs instead, and the native boxes are
+compared with wider tolerances (`native/landmarks.json`).
+
+## Measured, not stored
+
+https://www.atlaslokomotiv.net/loko-169.html ("(c) SKODA Plzen"; no free licence,
+so nothing of it is kept here) shows the dimensioned type drawing (side, front
+and plan) and three photographs of 169.001 in service, one nearly side-on. From
+them: the nose profile and its plan, the arches of the lower edge, windows,
+door, hatches, roof grilles, resistor box, collectors, reservoirs, buffer plates
+and plough. The page's text states that both cabs are entered from the left and
+that one of the two bogie types had spoked wheels.
+
+The free photographs (`PHOTOS.md`) give the paint, the lettering, the lamps, the
+hoses and the bogies. Red number plates and white-edged black buffer plates are
+those of 1987. Not photographed: the roof from above (from the drawing), and the
+running gear of 1987 (the wheels' white tyres are the preserved shell's).

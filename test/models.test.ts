@@ -611,12 +611,15 @@ describe("the vehicles", () => {
   it("splits the articulated truck into a truck and a trailer node, the trailer's at the king pin", () => {
     const { json } = parseGlb(designGlb(proceduralId("proc-vehicle-american-truck")));
     const nodes = (json as { nodes: Array<{ name: string; translation?: number[]; children?: number[] }> }).nodes;
-    // the steered front wheels are children of the truck's node
-    expect(nodes.map((n) => n.name)).toEqual(["truck", "wheel-front-left", "wheel-front-right", "trailer"]);
-    expect((json as { scenes: Array<{ nodes: number[] }> }).scenes[0]!.nodes).toEqual([0, 3]);
-    expect(nodes[0]!.children).toEqual([1, 2]);
+    const trailer = nodes.findIndex((n) => n.name === "trailer");
+    expect((json as { scenes: Array<{ nodes: number[] }> }).scenes[0]!.nodes).toEqual([0, trailer]);
+    // the steered front wheels are children of the truck's node, each part's rolling wheels of its own node
+    const under = (i: number): string[] => nodes[i]!.children!.map((c) => nodes[c]!.name).sort();
+    expect(nodes[0]!.name).toBe("truck");
+    expect(under(0)).toEqual(["wheel-front-left", "wheel-front-right", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"]);
+    expect(under(trailer)).toEqual(["wheel-rear-3-left", "wheel-rear-3-right", "wheel-rear-4-left", "wheel-rear-4-right"]);
     expect(nodes[0]!.translation).toEqual([0, 0, 0]);
-    const pivot = nodes[3]!.translation!;
+    const pivot = nodes[trailer]!.translation!;
     expect(pivot[2]).toBe(0); // on the centre line
     const tree = designTree(proceduralId("proc-vehicle-american-truck"));
     expect(tree.root.children.map((c) => c.id)).toEqual(["truck", "wheel-front-left", "wheel-front-right", "trailer"]);

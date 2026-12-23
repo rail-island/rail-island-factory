@@ -60,6 +60,8 @@ export interface CabLook {
   gutter: string;
   /** The paint of the waist stripe's edges on the cab ends, or none. */
   lining: string;
+  /** The heights of those edges, when they are not the 180's. */
+  lines?: ReadonlyArray<readonly [number, number]>;
   foot: string;
   /** The plough and the line along its foot. */
   plough: string;
@@ -221,8 +223,8 @@ function fittings(m: MeshBuilder, n: CabNose, e: number, look: CabLook): void {
   });
   if (look.lining !== "") m.scope("lining", () => {
     // thin lines along both edges of the waist stripe, round to the box
-    const mat = look.lining, l = [0, 0.3, 0.6, 0.85, 1.05, 1.17, 1.27, 1.35, 1.41, 1.45], round = [...l.slice(1).map((v) => -v).reverse(), ...l];
-    for (const [y0, y1] of LINING) {
+    const mat = look.lining, l = early ? [0, 0.3, 0.6, 0.85, 1.05, 1.17, 1.27, 1.35, 1.41, 1.45] : [0, 0.55, 0.98, 1.2, 1.33, 1.41, 1.45], round = [...l.slice(1).map((v) => -v).reverse(), ...l];
+    for (const [y0, y1] of look.lines ?? LINING) {
       const ribbon = (y: number): Vec3[] => [[e * JOIN, y, e * (HALF + 0.003)], ...round.map((v) => at(v, y, 0.014)), [e * JOIN, y, -e * (HALF + 0.003)]];
       const [lo, hi] = [ribbon(y0), ribbon(y1)], half = (lo.length - 1) / 2;
       for (let i = 1; i < lo.length; i++) m.facets(mat, [lo[i - 1]!, lo[i]!, hi[i]!, lo[i - 1]!, hi[i]!, hi[i - 1]!], [e, 0, i <= half ? e : -e]);

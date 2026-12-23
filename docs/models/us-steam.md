@@ -60,7 +60,9 @@ box), the bell, the railroad's name on the tender sides.
 
 Measured on 4014 (`assets/up-big-boy/SOURCES.md`, "Measurements"), its body in modules of its own (`upBigBoy.ts`, `upBigBoyTender.ts`):
 a sloping slotted pilot and beam, the louvred pump shield and the decks stepping up to a smokebox that stands
-back over the front cylinders; cylinder and valve in one black casting on each engine; the steam pipes,
+back over the front cylinders; cylinder and valve in one black casting on each engine, the front one between the lead
+truck's wheels, further from its drivers than the rear one; every axle by the dimensioned elevation in Railway Age,
+4 October 1941 (the tender's measured, its last axle by the published wheelbase); the steam pipes,
 reservoirs and pumps under the running board; a multiple-bearing guide, fluted rods and Boxpok drivers drawn by the
 gear kit's `rodShape` and `ownWheel` options. What belongs to an engine rides its turning unit; the pipes,
 which flex on the real one, stay on the body. The tender is the centipede: a four-wheel truck and five axles in one bed.
@@ -125,8 +127,7 @@ cab roof at 3.2 m, Jupiter's funnel to 4.7 m and No. 119's stack to 4.25 m; the 
 - Wheels are the kit's spoked or disc wheels; the Hudson's Scullin drivers and the Big Boy's Boxpok drivers are
   discs with their openings drawn on them. The K4s's and the Hudson's air pumps, feedwater heaters and pipework
   are reduced to a few cylinders.
-- The Big Boy's second leading axle, first driver and tender axles stand up to 0.9 m from their real places
-  (kept with its wheel layout), its drop coupler is folded behind its cover, and it has no smoke deflectors (4014 has none).
+- The Big Boy's drop coupler is folded behind its cover, and it has no smoke deflectors (4014 has none).
 - The tenders' lengths are their published lengths over the drawbar end and rear coupler;
   the 4-4-0's tender carries no tool boxes. The 4-4-0's ornate scrollwork, painted vignettes and the
   bell's cast scroll yoke are reduced to gold ovals and plain rods; its Stephenson gear is inside and
