@@ -9,6 +9,8 @@
 | `photo-1997-original-front.jpg` | [Wikimedia Commons: HongKong 1997. (11907358906).jpg](https://commons.wikimedia.org/wiki/File:HongKong_1997._(11907358906).jpg), from Flickr, downscaled | MIKI Yoshihito | CC BY 2.0 | the 1979 original front before the refurbishment (the `retro` livery's front): the flat white glass-fibre face with tight corners, the narrow windscreen with its destination display, the wide emergency door, the wide red stripe and the thin one under it wrapping round the corner to the cab door, the round lamp over the door, the unpainted aluminium sides |
 | `photo-drl-p503-three-quarter.jpg` | [Wikimedia Commons: P503-P504(2) MTR Disneyland Resort Line 29-05-2015(1).jpg](https://commons.wikimedia.org/wiki/File:P503-P504(2)_MTR_Disneyland_Resort_Line_29-05-2015(1).jpg), downscaled | LN9267 | CC BY-SA 4.0 | the Disneyland Resort Line's P car: the navy front edged in yellow, the red band with the roundel, the white body, the navy roof, the Mickey-head windows, the doors' oval lights, the navy and yellow sweep along the lower side |
 | `photo-drl-p505-front.jpg` | [Wikimedia Commons: P505-P506 MTR Disneyland Resort Line(Close doors) 22-06-2020.jpg](https://commons.wikimedia.org/wiki/File:P505-P506_MTR_Disneyland_Resort_Line(Close_doors)_22-06-2020.jpg), downscaled | LN9267 | CC BY-SA 4.0 | the P car's front closer: the windscreens and the centre door's window, the round lamps, the three doors a side and their spacing |
+| `photo-drltrain.jpg` | [Wikimedia Commons: DRLtrain.jpg](https://commons.wikimedia.org/wiki/File:DRLtrain.jpg), downscaled | RE2303 | CC BY-SA 4.0 | the Disneyland front almost head-on, measured at 380 px/m on an enlargement: the mask's curves, the door and its window, the smile, the lamps in their navy discs, the rolled bumper; the navy lower sides with the yellow ribbon |
+| `photo-20231210-train-on-disneyland-resort-line-leaving-sunny-bay-s.jpg` | [Wikimedia Commons: 20231210 Train on Disneyland Resort Line leaving Sunny Bay Station.jpg](https://commons.wikimedia.org/wiki/File:20231210_Train_on_Disneyland_Resort_Line_leaving_Sunny_Bay_Station.jpg), downscaled | Windmemories | CC BY-SA 4.0 | the same front with its red tail lamps lit, the joints of the bumper's corner pieces, the wings running back to the side |
 
 Published figures (Wikipedia, "MTR Metro Cammell EMU (DC)"): A cars 22.85 m and
 B, C and D cars 22.0 m long, 3.11 m wide, 3.7 m high without the pantograph, floor
@@ -33,5 +35,7 @@ Estimates and deviations:
   train is P503-Q503+Q504-P504 (the photographed set). MTR numbers have no check digit.
 - The Disneyland Resort Line's cars (Wikipedia: P cars 22.85 m with the cab, Q cars
   22.0 m with the pantograph, three doors a side) keep the urban cars' bogies,
-  height and roof; their door spacing and the number of Mickey-head windows (as many
-  as fit at 1.45 m) are scaled from the photographs.
+  height and roof; their doors are the urban first, third and fifth, with three
+  Mickey-head windows between two doors, from the photographs.
+- Not visible in any photograph and guessed: the roof seen from above away from the
+  decks, the underframe's cases, the inner ends behind the bellows.

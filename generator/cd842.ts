@@ -200,7 +200,7 @@ function cabDoor(car: Car, body: Volume, e: number): void {
     const X = (d: number): number => L / 2 - D(d);
     const z = s * (HW + 0.055);
     // before the door on the cab's taper, behind it with the bend at its head
-    const rail = (p: readonly Vec3[]): void => { for (let i = 1; i < p.length; i++) m.rod("rail842", p[i - 1]!, p[i]!, 0.014, 5, i === 1 || i === p.length - 1); };
+    const rail = (p: readonly Vec3[]): void => { for (let i = 1; i < p.length; i++) m.rod("rail842", p[i - 1]!, p[i]!, 0.014, 6, i === 1 || i === p.length - 1); };
     rail([[X(0.5), 1.25, s * 1.4], [X(0.5), 1.27, z], [X(0.5), 2.06, z], [X(0.5), 2.08, s * 1.4]]);
     rail([[X(1.31), 1.29, s * 1.435], [X(1.31), 1.31, z], [X(1.31), 2.1, z], [X(1.27), 2.38, z], [X(1.27), 2.4, s * 1.435]]);
   });

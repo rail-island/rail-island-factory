@@ -70,6 +70,11 @@ describe.each(["red", "cdBlue"] as const)("CD 842 %s", (livery) => {
     expectEmittersOnMouths(m.emitters(), m.positions(), livery);
   });
 
+  it("reaches as far to one side as to the other", () => {
+    const z = m.positions().filter((_, i) => i % 3 === 2).reduce((r, v) => [Math.min(r[0]!, v), Math.max(r[1]!, v)], [0, 0]);
+    expect(z[0]).toBeCloseTo(-z[1]!, 5);
+  });
+
   it("lays no face on another and stays under 15,000 triangles", () => {
     expect(findCoplanarOverlaps(m.toGlb("x"))).toEqual([]);
     expect(m.exteriorTriangleCount()).toBeLessThan(15_000);

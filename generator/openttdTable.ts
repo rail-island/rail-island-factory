@@ -106,7 +106,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
     presets: presets({ variant: "classB" }),
   }),
   "proc-vehicle-csd-balm": pax(64, RAIL, { presets: presets() }), // approx.
-  "proc-vehicle-csd-bam": pax(60, RAIL, { presets: presets() }), // approx.
+  "proc-vehicle-csd-bam": pax(88, RAIL, { presets: presets() }),
   "proc-vehicle-csd-bdmtee": pax(48, RAIL, { presets: presets() }),
   "proc-vehicle-csd-be31": pax(72, RAIL, { presets: presets() }), // approx.
   "proc-vehicle-csd-bi20": pax(50, RAIL, { presets: presets() }), // approx.
