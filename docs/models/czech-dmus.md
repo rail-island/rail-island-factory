@@ -1,7 +1,7 @@
 # Czech diesel railcars
 
 **Covers** - the six Czech diesel railcar designs transferred from vlakosimdb: `veh-cd-810` (CD 810), `veh-cd-812` (CD 812 / 912 Esmeralda), `veh-cd-843` (CD 843 / 943 / 043), `veh-csd-m131` (CSD M 131.1 Hurvinek and its trailer), `veh-csd-m240` (CSD M 240.0) and `veh-csd-m296` (CSD M 296.1 / CD 853 / 854): what each parameter value builds, the railcar kit, the photographed cab faces (`cabNose.ts`), the scales to the published dimensions, CD's current blue (the Najbrt scheme) read from photographs, the measured comparison and the tests.
-**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/cd843Cab.ts`, `generator/cd843Under.ts`, `generator/dmuM131.ts`, `generator/dmuM240.ts`, `generator/m240Cab.ts`, `generator/m240Under.ts`, `generator/dmuM296.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `test/face-csd-m240.test.ts`, `test/face-cd-843.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
+**Code** - `generator/czDmus.ts` (the family), `generator/dmuKit.ts`, `generator/cabNose.ts`, `generator/dmu810.ts`, `generator/cd810Cab.ts`, `generator/dmu812.ts`, `generator/dmu843.ts`, `generator/cd843Cab.ts`, `generator/cd843Under.ts`, `generator/dmuM131.ts`, `generator/m131Shape.ts`, `generator/m131End.ts`, `generator/m131Under.ts`, `generator/dmuM240.ts`, `generator/m240Cab.ts`, `generator/m240Under.ts`, `generator/dmuM296.ts`, `generator/dmuComparison.ts`, `generator/dmuReport.ts`, `generator/csdCoachParts.ts` (the coach builder), `test/czechDmus.test.ts`, `test/face-csd-m131.test.ts`, `test/face-csd-m240.test.ts`, `test/face-cd-843.test.ts`, `assets/cd-810/`, `assets/cd-812/`, `assets/cd-843/`, `assets/csd-m131/`, `assets/csd-m240/`, `assets/csd-m296/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [czech-emus.md](czech-emus.md) (the electric units and the same body builder), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), the source notes of [CD 810](../../assets/cd-810/SOURCES.md), [CD 812](../../assets/cd-812/SOURCES.md), [CD 843](../../assets/cd-843/SOURCES.md), [M 131.1](../../assets/csd-m131/SOURCES.md), [M 240.0](../../assets/csd-m240/SOURCES.md), [M 296.1](../../assets/csd-m296/SOURCES.md)
 
 ## The designs
@@ -25,7 +25,7 @@ centred between its buffer faces, so the cars of a set couple in any order.
 | | `livery` | `red` (default) | the three above | vlakosimdb's red and cream on every car |
 | | | `cdBlue` | - (photographs) | CD's current blue on every car (843 007-6, 943 010-9, 043 007-4) |
 | `veh-csd-m131` "CSD M 131.1 Hurvinek" | `unit` | `motorCar` (default) | m131/csd_m131 | the Tatra two-axle railcar |
-| | | `trailer` | m131/csd_m031 | vlakosimdb's "M 031" trailer, the same body without the engine, radiator and exhausts |
+| | | `trailer` | m131/csd_m031 | vlakosimdb's "M 031" trailer, the same body without the engine, tank and exhausts |
 | `veh-csd-m240` "CSD M 240.0 Singrovka" | - | - | csd_m240 | the bogie railcar with a cab at each end |
 | `veh-csd-m296` "CSD M 296.1 / CD 853 / 854" | `variant` | `m296` (default) | csd_m296 | the express railcar in its CSD paint |
 | | | `cd853` | csd_853 | the same car renumbered 853 (vlakosimdb paints it in the same scheme) |
@@ -59,7 +59,7 @@ Choices:
 | CD 810 (each livery) | 13.97 m | about 14,000 to 14,800; 15,100 in CD's blue (the wordmarks) |
 | CD 812, 912 | 14.47 m | about 14,700 and 14,400 |
 | CD 843, 943, 043 | 25.20 m | about 15,900, 13,200 and 10,600 |
-| CSD M 131.1, M 031 | 12.10 m | about 4,000 and 3,900 |
+| CSD M 131.1, M 031 | 12.10 m | about 15,200 and 13,900 |
 | CSD M 240.0 | 18.50 m | about 15,900 |
 | CSD M 296.1, 853, 854 | 24.79 m | about 6,300; 7,100 for the 854, 7,600 for the blue 854 |
 
@@ -189,14 +189,12 @@ end of their coach number, as photographed. The 943 and 043 keep the 843's lengt
 
 ## CSD M 131.1 Hurvinek
 
-The XML section and the plan that rounds both ends in to 1.8 m (the right end's
-full-width station moved from 9.4 to 9.85 m so the +X door does not straddle a
-plan station), the roof rounding into the ends, the end doors standing 0.1 m
-proud (XML `dve`, carried up to 2.75 m as the BMP frames them). Lengths scaled to
-the published 12.1 m over the buffers; the axles where the XML has them (7.05 m
-apart, 0.35 m off centre). The motor car's roof radiator (to 9.5 m, as the BMP
-draws it), two exhausts at the roof edge, engine and gearbox; the number is the
-Kryspin designation M 131.1238.
+Drawn from photographs of M 131.1238, .1228, .1463 and .1116 through five solved cameras; the
+XML is a check only (each departure has its reason in `landmarks.json`). The car is the same
+turned end for end, so `m131Shape.ts` lays one side out and turns it. The ends (`m131End.ts`)
+are flat, with round headlamps, marker lamps over them, the gangway plate's two leaves and a drum
+headlamp on the roof's edge; the roof is clean but for four ventilators and, on the motor car,
+two exhausts and two small cowls. `m131Under.ts` hangs the axles, 6.5 m apart, on leaf and coil springs.
 
 ## CSD M 240.0
 
@@ -258,9 +256,9 @@ undone. `pnpm exec tsx generator/dmuReport.ts` writes `COMPARISON.md` in each
 folder (the first run recorded `baseline.json`); `--views <id> <dir> [k=v ...]`
 writes orthographic and three-quarter review views and prints the triangle count
 and any coplanar overlap. At the current revision: 810 0.95 -> 1.9 pp, 812
-1.16 -> 0.20 pp, 843 0.21 -> 2.9, M 131 0.59 -> 0.22, M 240 0.66 -> 2.1, M 296
+1.16 -> 0.20 pp, 843 0.21 -> 2.9, M 131 0.59 -> 2.4, M 240 0.66 -> 2.1, M 296
 0.35 pp. The 810 moved away from its drawing on purpose: it follows photographs (roof
-height, door feet, windscreens), and its test limit is 2 pp; the M 240 and the 843 did the same (limits 2.2 and 3). The 810's and 812's baselines are the models before their cab faces were
+height, door feet, windscreens), and its test limit is 2 pp; the M 131.1, the M 240 and the 843 did the same (limits 2.5, 2.2 and 3). The 810's and 812's baselines are the models before their cab faces were
 redrawn, measured on the same annotations. The 812 is compared on its side only
 (11 boxes): its face follows photographs, not the BMP. The 810's windscreen rows
 (F01, F02) stand 0.2 m taller than the BMP's, as photographed; its F07 was
@@ -270,7 +268,7 @@ tolerance are deliberate and named in each table.
 
 ## Tests
 
-`test/face-cd810.test.ts`: what makes the 810 recognisable, in every livery; `test/face-cd-843.test.ts` the same for the 843 family.
+`test/face-cd810.test.ts`: what makes the 810 recognisable, in every livery; `test/face-cd-843.test.ts` the same for the 843 family, `test/face-csd-m131.test.ts` for the M 131.1.
 `test/czechDmus.test.ts`: the six designs and their parameters; every
 combination within 16,000 triangles, on the rail, centred, within 3.1 m and
 4.7 m, its length over the buffers and its axles' positions, gauge and wheel

@@ -1,17 +1,17 @@
 {
   "source": "janproch/vlakosimdb db/train/dmu/m131/csd_m131/model (z_both 140 x 50, x_both 30 x 50, 0.1 m a pixel; the side's x scaled by 1.05217 to the published 12.1 m over the buffers)",
   "annotations": [
-    {"id": "S01", "view": "side", "box": [21, 23, 30, 32], "nodes": ["body/right-side/windows/window-1/frame"], "tolerancePixels": 1.5, "uncertainty": "First saloon window, grey frame."},
-    {"id": "S02", "view": "side", "box": [49, 23, 58, 32], "nodes": ["body/right-side/windows/window-3/frame"], "tolerancePixels": 1.5, "uncertainty": "Third window."},
-    {"id": "S03", "view": "side", "box": [77, 23, 86, 32], "nodes": ["body/right-side/windows/window-5/frame"], "tolerancePixels": 1.5, "uncertainty": "Fifth window."},
-    {"id": "S04", "view": "side", "box": [100, 23, 107, 32], "nodes": ["body/right-side/windows/end-window-1/frame"], "tolerancePixels": 1.5, "uncertainty": "Window beyond the +X door."},
-    {"id": "S05", "view": "side", "box": [10, 23, 18, 42], "nodes": ["body/right-side/doors/door-1/outline"], "tolerancePixels": 1.5, "uncertainty": "Door near the -X end, dark red outline."},
-    {"id": "S06", "view": "side", "box": [90, 23, 98, 42], "nodes": ["body/right-side/doors/door-2/outline"], "tolerancePixels": 1.5, "uncertainty": "Door near the +X end."},
-    {"id": "S07", "view": "side", "box": [12, 25, 16, 32], "nodes": ["body/right-side/doors/door-1/glass/frame"], "tolerancePixels": 1.5, "uncertainty": "Door window."},
-    {"id": "S08", "view": "side", "box": [26, 15, 95, 17], "nodes": ["roof-equipment/radiator"], "tolerancePixels": 1.5, "uncertainty": "Roof radiator, seen over the roof edge; the BMP draws it to 9.5 m, the XML `str` clip to 9.0 m (the model follows the BMP)."},
-    {"id": "F01", "view": "front", "box": [3, 23, 11, 32], "nodes": ["front-end/fittings/window-1"], "tolerancePixels": 1.5, "uncertainty": "Left end window, wrapping round the rounded end."},
-    {"id": "F02", "view": "front", "box": [19, 23, 27, 32], "nodes": ["front-end/fittings/window-2"], "tolerancePixels": 1.5, "uncertainty": "Right end window."},
-    {"id": "F03", "view": "front", "box": [12, 23, 18, 41], "nodes": ["front-end/end-door"], "tolerancePixels": 1.5, "uncertainty": "End door standing proud of the rounded end (XML `dve` clip, 0.9 to 2.3 m), carried up to the BMP frame at 2.75 m."},
-    {"id": "F04", "view": "front", "box": [4, 37, 6, 39], "nodes": ["front-end/fittings/lamp-1"], "tolerancePixels": 1.5, "uncertainty": "White lamp, a 2 x 2 px patch; the model's housing is 0.3 m."}
+    {"id": "S01", "view": "side", "box": [21, 23, 30, 32], "nodes": ["body/right-side/windows/window-1/frame"], "tolerancePixels": 5.5, "uncertainty": "First saloon window. Contradicted by the photographs (photo-m-131-1228-praha-smichov-2018-03.jpg): the five windows stand 0.5 m nearer the +X end."},
+    {"id": "S02", "view": "side", "box": [49, 23, 58, 32], "nodes": ["body/right-side/windows/window-3/frame"], "tolerancePixels": 5.5, "uncertainty": "Third window; 0.5 m nearer the +X end in the photographs."},
+    {"id": "S03", "view": "side", "box": [77, 23, 86, 32], "nodes": ["body/right-side/windows/window-5/frame"], "tolerancePixels": 5.5, "uncertainty": "Fifth window; 0.5 m nearer the +X end in the photographs."},
+    {"id": "S04", "view": "side", "box": [100, 23, 107, 32], "nodes": ["body/right-side/windows/end-window-1/frame"], "tolerancePixels": 4.5, "uncertainty": "Window beyond the +X door; photographed narrower and 0.3 m nearer the end."},
+    {"id": "S05", "view": "side", "box": [10, 23, 18, 42], "nodes": ["body/right-side/doors/door-1/outline"], "tolerancePixels": 3, "uncertainty": "Door near the -X end; photographed 0.2 m nearer the end, to 2.85 m."},
+    {"id": "S06", "view": "side", "box": [90, 23, 98, 42], "nodes": ["body/right-side/doors/door-2/outline"], "tolerancePixels": 6.5, "uncertainty": "Door near the +X end; photographed 0.6 m nearer the end, its light clear of the fifth window."},
+    {"id": "S07", "view": "side", "box": [12, 25, 16, 32], "nodes": ["body/right-side/doors/door-1/glass/frame"], "tolerancePixels": 3, "uncertainty": "Door window; 0.2 m nearer the end in the photographs."},
+    {"id": "S08", "view": "side", "box": [26, 15, 95, 17], "nodes": ["roof/ventilator-1", "roof/ventilator-2", "roof/ventilator-3", "roof/ventilator-4"], "tolerancePixels": 9, "uncertainty": "The strip along the roof is no radiator: photographs from above (photo-m-131-1228-praha-smichov-2018-01.jpg) show four flat ventilators in a row on a clean roof, spanning nearly the strip's length."},
+    {"id": "F01", "view": "front", "box": [3, 23, 11, 32], "nodes": ["front-end/windows/window-1/reveal"], "tolerancePixels": 3, "uncertainty": "Left end window; photographed flat in the end wall, 0.59 m wide, not wrapping round (photo-zeleznicni-muzeum-rosice-06.jpg)."},
+    {"id": "F02", "view": "front", "box": [19, 23, 27, 32], "nodes": ["front-end/windows/window-2/reveal"], "tolerancePixels": 3, "uncertainty": "Right end window, as the left."},
+    {"id": "F03", "view": "front", "box": [12, 23, 18, 41], "nodes": ["front-end/end-door", "front-end/gangway-plate/right-leaf", "front-end/gangway-plate/left-leaf"], "tolerancePixels": 2.5, "uncertainty": "End door and the gangway plate's two leaves before it; photographed to 1.15 m, the drawing to 0.9 m."},
+    {"id": "F04", "view": "front", "box": [4, 37, 6, 39], "nodes": ["front-end/headlamp-1/rim"], "tolerancePixels": 4, "uncertainty": "Headlamp, a 2 x 2 px patch; photographed 0.25 m across, 0.2 m nearer the middle and higher."}
   ]
 }
