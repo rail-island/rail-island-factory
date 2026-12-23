@@ -318,16 +318,16 @@ function mirrors(m: MeshBuilder, X: At): void {
       const a = pod[i]!, b = pod[i + 1]!, ra = ring(a[1], a[2]), rb = ring(b[1], b[2]);
       if (s > 0) m.sweep("white", "z", ra, a[0], rb, b[0]); else m.sweep("white", "z", rb, -b[0], ra, -a[0]);
     }
-    const arm: Vec3[] = [[0.82, 2.9, 1.39], [0.82, 2.78, 1.42], [0.86, 2.73, 1.45], [1.0, 2.69, 1.5], [1.02, 2.6, 1.52]];
+    const arm: Vec3[] = [[0.82, 2.9, 1.39], [0.82, 2.78, 1.42], [0.86, 2.73, 1.445], [1.0, 2.71, 1.45], [1.02, 2.6, 1.445]];
     for (let i = 0; i + 1 < arm.length; i++) { const a = arm[i]!, b = arm[i + 1]!; m.rod("rail", [X(a[0]), a[1], s * a[2]], [X(b[0]), b[1], s * b[2]], 0.014, 6); }
     const x0 = Math.min(X(0.96), X(1.06)), x1 = Math.max(X(0.96), X(1.06)), r = housing(s);
     m.sweep("mirrorBlack", "x", r, x0, r, x1);
     const back = Math.sign(X(1) - X(0)), xb = X(1.064);
-    m.facets("mirrorFace", [[xb, 2.36, s * 1.44], [xb, 2.36, s * 1.6], [xb, 2.66, s * 1.6], [xb, 2.36, s * 1.44], [xb, 2.66, s * 1.6], [xb, 2.66, s * 1.44]], [back, 0, 0]);
+    m.facets("mirrorFace", [[xb, 2.36, s * 1.37], [xb, 2.36, s * 1.515], [xb, 2.66, s * 1.515], [xb, 2.36, s * 1.37], [xb, 2.66, s * 1.515], [xb, 2.66, s * 1.37]], [back, 0, 0]);
   });
 }
 function housing(s: number): Array<[number, number]> {
-  const z0 = 1.415, z1 = 1.625, y0 = 2.33, y1 = 2.69, c = 0.04;
+  const z0 = 1.345, z1 = 1.54, y0 = 2.33, y1 = 2.69, c = 0.04;
   const r: Array<[number, number]> = [[z0 + c, y0], [z1 - c, y0], [z1, y0 + c], [z1, y1 - c], [z1 - c, y1], [z0 + c, y1], [z0, y1 - c], [z0, y0 + c]];
   return s > 0 ? r : r.map((_, i): [number, number] => { const q = r[7 - i]!; return [-q[0], q[1]]; });
 }
