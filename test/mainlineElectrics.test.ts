@@ -126,14 +126,16 @@ describe("mainline electric locomotives from vlakosimdb", () => {
   });
 
   it("lays each side's own equipment", () => {
-    // DNT 184.5: windows on the right (+z), grille bays on the left; the CD 180 its louvre banks
+    // DNT 184.5: windows on the right (+z), grille bays on the left; the CD 180 five windows on the right, its louvre banks on the left
     const dnt = build("proc-vehicle-dnt-184-5").nodes;
     expect(dnt.some((n) => n.id.startsWith("sides/right-side/window-1/"))).toBe(true);
     expect(dnt.some((n) => n.id.startsWith("sides/left-side/window-1/"))).toBe(false);
     expect(dnt.filter((n) => n.id.startsWith("sides/left-side/grille-") && n.id.endsWith("/louvre/facets-1")).length).toBe(10);
     const cd180 = build("proc-vehicle-cd-180", { livery: "cd180" }).nodes;
-    expect(cd180.some((n) => n.id.startsWith("sides/right-side/louvre-4/"))).toBe(true);
-    expect(build("proc-vehicle-cd-180").nodes.some((n) => n.id.startsWith("sides/right-side/louvre-"))).toBe(false);
+    expect(cd180.some((n) => n.id.startsWith("body/sides/left-side/louvre-8/"))).toBe(true);
+    expect(cd180.some((n) => n.id.startsWith("body/sides/right-side/louvre-"))).toBe(false);
+    expect(cd180.some((n) => n.id.startsWith("body/sides/right-side/window-5/"))).toBe(true);
+    expect(build("proc-vehicle-cd-180").nodes.some((n) => /^body\/sides\/.*\/louvre-/.test(n.id))).toBe(false);
     // the DB 112's pivots 8.4 m apart against the 243's 8.5 m
     const pivots = (p: ParamValues) => build("proc-vehicle-dr-243", p).nodes.filter((n) => n.id.startsWith("bogies/front-bogie/frame/")).map((n) => (n.min![0] + n.max![0]) / 2);
     expect(Math.max(...pivots({ livery: "dr243" })) - Math.max(...pivots({ livery: "db112" }))).toBeCloseTo(0.05, 3);

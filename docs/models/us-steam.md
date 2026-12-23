@@ -1,14 +1,14 @@
 # North American steam locomotives
 
 **Covers** - the four North American steam designs (`proc-vehicle-up-big-boy`, `proc-vehicle-prr-k4s`, `proc-vehicle-nyc-hudson`, `proc-vehicle-american-440`): their specs on the steam kit, the US pilots and couplers, liveries, deviations and tests.
-**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/nycHudson.ts`, `generator/usK4s.ts`, `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-prr-k4s.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/american-440/`
+**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/upBigBoy.ts`, `generator/upBigBoyTender.ts`, `generator/upBigBoyParts.ts`, `generator/nycHudson.ts`, `generator/usK4s.ts`, `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-prr-k4s.test.ts`, `test/face-up-big-boy.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/american-440/`
 **See also** - [steam-locomotives.md](steam-locomotives.md), [loading-gauge.md](loading-gauge.md), [us-diesels.md](us-diesels.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
 
 | id | title | arrangement | drivers | parameters | triangles (loco / tender) |
 |---|---|---|---|---|---|
-| `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 4,500 |
+| `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 6,700 |
 | `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
 | `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
 | `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
@@ -25,7 +25,7 @@ source x 12.0 (`bogie1`), the rear engine (`bogie2`) and the trailing truck (`bo
 the body resting on the two trucks. The real Big Boy's rear engine is fixed to the boiler; here
 it turns too, so its drivers stay on the rails (they stood two studs off them on a 40-stud
 curve). The K4s, the Hudson and the 4-4-0 ride their trucks and their engine the same way.
-The front pilots reach back to the frames (`pilot`'s `depth`), so no gap shows between the
+The front pilots reach back to the frames, so no gap shows between the
 pilot and the frames behind it. All are on the US loading
 gauge: the Big Boy is 3.29 m over its cylinders and 4.93 m high over its sand domes (the real engine is 11 ft 2 in
 wide over its cab: narrowed to the gauge's 3.3 m), the others 2.7 - 3.13 m.
@@ -38,8 +38,9 @@ box), the bell, the railroad's name on the tender sides.
 
 ## Liveries
 
-- **Big Boy** - black, 4014's graphite smokebox and stack casing, the running board's silver edge, "UNION PACIFIC"
-  widely spaced on the tender; 4014 on the cab sides and the number box, X4014 on the number boards.
+- **Big Boy** - 4014 as it ran in October 2019, restored and oil fired: black to the cylinder covers and the
+  running board's edge, graphite smokebox and stack casing, "UNION PACIFIC" on the tender; 4014 on the cab
+  sides, the headlight's number boxes and the shield, X4014 on the number boards.
 - **K4s** - 1361 as displayed at Horseshoe Curve: Brunswick green, the smokebox, its door and the stack
   graphite, the red keystone with its gold rim and number, white numbers on the headlight, 1361 in gold
   under the cab's red-framed windows, "PENNSYLVANIA" spaced wide in gold along the tender.
@@ -57,35 +58,12 @@ box), the bell, the railroad's name on the tender sides.
 
 ## The Big Boy's shape
 
-Measured on 4014 and its preserved sisters (`assets/up-big-boy/SOURCES.md`, "Measurements"): 85 ft 3.4 in
-over the engine, its axles to the published 72 ft 5.5 in wheelbase, the tender 14.47 m to the
-published 132 ft 9.25 in over both, its last axle 117 ft 7 in behind the engine's first.
-
-- **Boiler** - centre 3.2 m; the front ring 1.2 m in radius under the 4.55 m graphite smokebox, a
-  conical course from 7.3 to 9.5 m to the rear rings' 1.3 m (drawn over the kit's barrel), into the cab.
-- **Top** - the feedwater heater and the two stacks in tandem under one flat-topped casing (3.1 - 6.2 m),
-  two long round-topped sand domes (`bbSandDome`) either side of the round steam dome, the safety
-  valves, and the turret with the whistle under its angled shield ahead of the cab. The distant model
-  draws all three domes (`BB_DOMES`) and gets 200 triangles (`lodTriangles`) for the deck shield and
-  the stack casing.
-- **Front** - the slotted pilot with its corners cut back, the pilot beam and the deck on it; on the
-  deck the louvred shield over the air pumps, the headlight on it on the centre line, the number box on
-  the engine's right of it and the Union Pacific shield below it on the left (seen from ahead: box left, shield right); the smokebox door's lighter ring and dogs, the grab rails up to the smokebox and the steps up to the running board; on the
-  smokebox's front ring the two number boards turned outward either side of the bell, and the marker
-  lamps.
-- **Sides** - the running board at 3.15 m along the boiler's widest part, the boiler's lower half and
-  the pipes under it: on the right the front engine's flexible pipe down and forward to its cylinders
-  under a long pipe, on the left the rear engine's steam pipe down from the smokebox and back to its
-  cylinders under a reservoir drum, the front engine's steam pipe and the feedwater pump, the main
-  reservoirs over the rear engine, all in a glossy pipe black that reads against the boiler; the firebox's sides
-  down to the trailing truck.
-- **Cab** - its crown level with the boiler's top (4.6 m), a small window ahead of the big one, 4014
-  under it, the ladder at its rear corners.
-- **Tender** - flat sides with the top edge rounded and the lower edge tucked in behind a full-depth
-  front, the coal space's raised sides with railings, the water hatch, the rear ladders.
-- **Drivers** - dark grey discs with six dark Boxpok openings each (the kit's `discOpenings`).
-- **Triangles** - the sixteen 68 in disc drivers use the kit's `leanWheels` (their rims, hidden in
-  the tyres, left out; 8-sided hubs and crank bosses), about 1,500 triangles spent on the above.
+Measured on 4014 (`assets/up-big-boy/SOURCES.md`, "Measurements"), its body in modules of its own (`upBigBoy.ts`, `upBigBoyTender.ts`):
+a sloping slotted pilot and beam, the louvred pump shield and the decks stepping up to a smokebox that stands
+back over the front cylinders; cylinder and valve in one black casting on each engine; the steam pipes,
+reservoirs and pumps under the running board; a multiple-bearing guide, fluted rods and Boxpok drivers drawn by the
+gear kit's `rodShape` and `ownWheel` options. What belongs to an engine rides its turning unit; the pipes,
+which flex on the real one, stay on the body. The tender is the centipede: a four-wheel truck and five axles in one bed.
 
 ## The K4s's shape
 
@@ -144,13 +122,11 @@ cab roof at 3.2 m, Jupiter's funnel to 4.7 m and No. 119's stack to 4.25 m; the 
 
 ## Deviations
 
-- Wheels are the kit's spoked or disc wheels; the Big Boy's Boxpok drivers are discs with
-  openings drawn on them, the Hudson's Scullin drivers discs with round holes drawn on them. Air pumps, feedwater heaters and pipework are reduced to
-  a few cylinders (the Big Boy's air pumps stand behind their shield, its feedwater heater inside the
-  stack casing, its pipes are a few 8-sided rods).
-- The Big Boy keeps the kit's smokebox door with its hinge straps and its cylinders' bright covers; it
-  has no smoke deflectors (4014 has none); its trailing truck is the kit's truck frame, not the cast
-  Delta truck.
+- Wheels are the kit's spoked or disc wheels; the Hudson's Scullin drivers and the Big Boy's Boxpok drivers are
+  discs with their openings drawn on them. The K4s's and the Hudson's air pumps, feedwater heaters and pipework
+  are reduced to a few cylinders.
+- The Big Boy's second leading axle, first driver and tender axles stand up to 0.9 m from their real places
+  (kept with its wheel layout), its drop coupler is folded behind its cover, and it has no smoke deflectors (4014 has none).
 - The tenders' lengths are their published lengths over the drawbar end and rear coupler;
   the 4-4-0's tender carries no tool boxes. The 4-4-0's ornate scrollwork, painted vignettes and the
   bell's cast scroll yoke are reduced to gold ovals and plain rods; its Stephenson gear is inside and

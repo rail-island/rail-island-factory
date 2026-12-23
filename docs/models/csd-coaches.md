@@ -1,7 +1,7 @@
 # CSD coaches
 
 **Covers** - the nine CSD passenger coaches and vans transferred from vlakosimdb, as seven CSD designs (CSD A and B are one parametric model) plus the CSD livery of the Bmo double-deck coach: their sources and photographs, the shared coach builder, running numbers, the per-coach choices and deviations, the native-raster comparison and its tests.
-**Code** - `generator/csdCoaches.ts`, `generator/csdBalm.ts`, `generator/csdBalmEnd.ts`, `generator/csdGreenCoach.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
+**Code** - `generator/csdCoaches.ts`, `generator/csdBalm.ts`, `generator/csdBalmEnd.ts`, `generator/csdGreenCoach.ts`, `generator/csdBam.ts`, `generator/csdBamEnd.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
 **See also** - [vehicles.md](vehicles.md), [bmo-double-deck.md](bmo-double-deck.md), [cd-green-white.md](cd-green-white.md), [parameters.md](parameters.md), [skyscrapers.md](skyscrapers.md) ("Flicker"), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
@@ -24,7 +24,7 @@ vlakosimdb vehicles (each with its design, parameters, native folder and centre)
 |---|---|---|---|---|---|
 | `veh-csd-classic-green-coach` | CSD Classic Green Coach | Y-type corridor coach (body of [czsk-coaches.md](czsk-coaches.md)'s CD Y coach, own module `csdGreenCoach.ts`, `test/face-csd-classic-green-coach.test.ts`): green to the crown of its round ends, black sole bar, silver roof, rounded alloy window frames with drop lights, small yellow numerals beside the toilets, Goerlitz V bogies; `variant=classA` nine 1st class compartments under a yellow line from toilet to toilet (vlakosimdb CSD A), `classB` ten 2nd class without it (CSD B) | 24.50 m | bogies 17.10 m apart, 2.50 m wheelbase | about 15,600 |
 | `veh-csd-balm` | CSD Balm | the M 240.0 railcar's trailer, drawn from photographs in a module of its own: the railcar's rounded, domed ends with one curved pane round each corner, cream skirts with open step wells | 18.50 m | bogies 12.70 m apart, 2.30 m wheelbase | about 15,600 |
-| `veh-csd-bam` | CSD Bam | 22 m trailer coach, red with a cream window band and grey roof, twelve windows, end doors with steps and short end gangways | 22.20 m | bogies 14.80 m apart, 2.80 m wheelbase | about 5,700 |
+| `veh-csd-bam` | CSD Bam | 22 m trailer coach, red with a cream window band, rounded ends, a grey apron and a domed grey roof, twelve large windows between the end doors | 22.20 m | bogies 14.80 m apart, 2.80 m wheelbase | about 15,800 |
 | `veh-csd-bdmtee` | CSD Bdmtee | 26.4 m green commuter coach with two pairs of double doors set in from the ends and seven roof ventilators | 26.40 m | bogies 19.00 m apart, 2.50 m wheelbase | about 6,200 |
 | `veh-csd-be31` | CSD Be31 | two-axle coach with narrower enclosed end vestibules (side and end doors), seven windows and a toilet | 15.50 m | two axles 9.40 m apart, leaf springs | about 3,900 |
 | `veh-csd-bi20` | CSD Bi20 | short two-axle compartment coach: a door to each of six compartments, brass window frames, open end platforms with railings and side steps | 12.60 m | two axles 7.90 m apart, a queen-post truss | about 3,700 |
@@ -144,13 +144,17 @@ the next multiple of ten), which the tests verify; the older national numbers
 - **Lamps** are round 0.2 m lenses (red tail lamps on A, B, Bdmtee; white with a
   red centre on Bmo; white on the railcar trailers and Be31) where the BMPs paint
   1 to 3 pixel patches.
-- **Wheels** are 0.90 m on the bogie coaches and Be31/Bi20 (0.84 m on Balm and
-  Bam, whose bodies sit lower, 1.00 m on the Dsk, from its photographs). The XML wheels are flat
+- **Wheels** are 0.90 m on the bogie coaches and Be31/Bi20 (0.84 m on Balm, 0.94 m on
+  Bam, from its photographs, 1.00 m on the Dsk, from its photographs). The XML wheels are flat
   boxes; the radii follow the native side textures and the body floors.
 - **Balm** (`csdBalm.ts`, `csdBalmEnd.ts`) follows its photographs, not the raster, and shares the
   end's surface and the bogies with the M 240.0 ([czech-dmus.md](czech-dmus.md)). Four equal windows
   between the doors, the toilet outside them on one side only. The end doors stay shut. It is
   18.50 m over the buffers, the published length of the railcar whose body it is (the XML has 19.10 m).
+- **Bam** (`csdBam.ts`, `csdBamEnd.ts`) follows its photographs too: the sides draw in over the end
+  doors to a rounded end with a blind panel round each corner, the roof (crown 3.72 m, not the
+  XML's 3.8 m) rounds down to it, and a grey apron runs round the end and is cut away over the
+  bogie. The end doors stay shut. The length, full width and axles are the XML's.
 - **Bi20** has no buffers in its XML: the model adds standard buffers 0.3 m
   beyond each platform. Its platforms are a floor frame with three side steps
   each (the steps the native side BMP paints on the XML's solid block).
@@ -189,7 +193,7 @@ photographic accuracy. Mean absolute error over (left, top, width, height):
 | A (classic, classA) | 46 | 0.240 | 1.064 |
 | B (classic, classB) | 48 | 0.230 | 1.069 |
 | Balm | 44 | 0.442 | 2.340 (follows its photographs) |
-| Bam | 48 | 0.419 | 0.419 |
+| Bam | 48 | 0.419 | 2.584 (follows its photographs) |
 | Bdmtee | 56 | 0.197 | 0.197 |
 | Be31 | 36 | 0.524 | 0.524 |
 | Bi20 | 32 | 0.215 | 0.215 |
@@ -207,7 +211,7 @@ when its annotations change).
 
 ## Tests
 
-`test/face-csd-balm.test.ts` holds the Balm to its photographs.
+`test/face-csd-balm.test.ts` and `test/face-csd-bam.test.ts` hold the Balm and the Bam to their photographs.
 `test/csdCoaches.test.ts` checks, for every coach: each native box within its
 tolerance; the length over buffers and the axle positions from the XML; wheels
 on y = 0 at standard gauge; the XML section's height and width; the Bmo's

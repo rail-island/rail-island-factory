@@ -1,7 +1,7 @@
 # Regio 2N source references
 
 **Covers** - provenance of the Regio 2N model (`proc-vehicle-sncf-regio2n`): the photographs, Bombardier's data sheet and the published figures.
-**Code** - `generator/frRegio2n.ts`
+**Code** - `generator/frRegio2n.ts`, `generator/frRegio2nNose.ts`, `generator/frRegio2nCar.ts`
 **See also** - [the reference](../../docs/models/france-trains.md)
 
 ## Photographs
@@ -19,6 +19,11 @@ number of each photographed set is in the `use` column; the model's TER scheme c
 | `photo-regio2n-n057l-au-ter16769-par-cramos.jpg` | Regio2N n°057L au TER16769 par Cramos.JPG | https://commons.wikimedia.org/wiki/File:Regio2N_n%C2%B0057L_au_TER16769_par_Cramos.JPG | Cramos | CC BY-SA 4.0 | set 057L, 8 cars, side-on: the formation (double-deck end car leading, the single-deck end car at the rear), the double-deck intermediate car's windows (six a deck, the stairs' panel, the mezzanine window), the single-deck car's layout; about 9.7 px/m along the train, 86 px/m up the double-deck car on a 4x crop |
 | `photo-z-57000-livree-ile-de-france-mobilites-regio2n.jpg` | Z 57000, Livrée Île-de-France Mobilités Regio2n.jpg | https://commons.wikimedia.org/wiki/File:Z_57000,_Livr%C3%A9e_%C3%8Ele-de-France_Mobilit%C3%A9s_Regio2n.jpg | Adnane | CC BY-SA 4.0 | set 050R: the Transilien side - anthracite to the upper deck's sill, the light blue line, white above, the doors' blue frames |
 | `photo-z-55500-ter-paca-a-quai-voie-1-en-gare-de-cannes.jpg` | Z 55500 TER PACA à quai voie 1 en gare de Cannes.jpg | https://commons.wikimedia.org/wiki/File:Z_55500_TER_PACA_%C3%A0_quai_voie_1_en_gare_de_Cannes.jpg | Remontees | CC BY-SA 4.0 | set 070L: the TER mask sweeping back over the cab side into the upper band, the nose three-quarter, the cab side's door and window |
+
+Redraw of 2026-12: one camera was fitted to each of 003XL, 050R, 008R, 070L, 117M and Z 55503, all six
+jointly, on some thirty landmarks of the one nose moulding (most within 3 px, 2 - 5 cm); every height and
+station in the two modules is read through them. Not photographed here: the single-deck end car in the
+Hauts-de-France or the Ile-de-France scheme (drawn after Z 55503 and the access cars of 003XL and 050R).
 
 ## Published figures
 

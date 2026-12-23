@@ -1148,6 +1148,8 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: MackDumpTruck.jpg", url: "https://commons.wikimedia.org/wiki/File:MackDumpTruck.jpg" },
     { title: "Wikimedia Commons: Mack Granite.JPG", url: "https://commons.wikimedia.org/wiki/File:Mack_Granite.JPG" },
     { title: "Wikimedia Commons: 2011 Mack GU813 Dump in Mack White, Front Left, 04-03-2022.jpg", url: "https://commons.wikimedia.org/wiki/File:2011_Mack_GU813_Dump_in_Mack_White,_Front_Left,_04-03-2022.jpg" },
+    { title: "Wikimedia Commons: Walnut St blocked BM2023.agr.jpg", url: "https://commons.wikimedia.org/wiki/File:Walnut_St_blocked_BM2023.agr.jpg" },
+    { title: "Wikimedia Commons: HWY 2024-06-11 Div 3 Hurricane prep -451-103.jpg", url: "https://commons.wikimedia.org/wiki/File:HWY_2024-06-11_Div_3_Hurricane_prep_-451-103.jpg" },
   ],
   "proc-vehicle-magirus-ladder": [
     { title: "Wikimedia Commons: DSC06050 DL, Iveco Magirus 160E30, Feuerwehr der Stadt Wien, Front Right, 2023-10.jpg", url: "https://commons.wikimedia.org/wiki/File:DSC06050_DL,_Iveco_Magirus_160E30,_Feuerwehr_der_Stadt_Wien,_Front_Right,_2023-10.jpg" },
