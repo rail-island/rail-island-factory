@@ -36,7 +36,10 @@ const REFERENCE: Record<string, { min: number[]; max: number[]; triangles: numbe
   // redrawn from photographs of Ulriksbanen: the GLB (3.24 x 6.93 x 10.14) was twice too long; its height and rope stay
   "proc-vehicle-cablecar-cabin": { min: [-1.27,0,-2.56], max: [1.27,6.93,2.56], triangles: 4132 },
   "proc-vehicle-gondola-cabin": { min: [-1.04,-0.1,-1.05], max: [1.04,4.79,1.1], triangles: 3392 },
-  "proc-vehicle-cistern-semi-truck": { min: [-7.9,0,-1.55], max: [7.83,4.04,1.55], triangles: 10280 },
+  // redrawn from a photograph of a MAN TGS 18.480 with its tank trailer: the GLB was 15.73 x 4.04 x 3.10 m with 10,280 triangles;
+  // the real one, through the photograph's solved camera (3.60 m wheelbase, 1.31 m trailer axles), is 14.85 m long, 3.66 m high
+  // over the dome boxes and 2.86 m wide over its camera arms
+  "proc-vehicle-cistern-semi-truck": { min: [-7.13,0,-1.43], max: [7.71,3.66,1.43], triangles: 9953 },
   // redrawn from photographs of a MAN TGS 32.430 8x4: the GLB was 10.15 x 4.57 x 3.40 m with 26,510 triangles; the real cab is
   // 3.2 m high, the hopper 3.9 m and the mirrors 2.96 m across, measured by its 1795 + 2505 + 1400 mm axle spacing
   "proc-vehicle-mixer-truck": { min: [-4.69,0,-1.48], max: [4.79,3.93,1.48], triangles: 9992 },
