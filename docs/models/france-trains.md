@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts`, `frZ20500.ts`, `frMi09.ts`, `frRegio2n.ts`, `frRegiolis.ts`, `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts`, `fr141r.ts`, `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts`, `frZ20500.ts`, `frMi09.ts`, `frRegio2n.ts`, `frRegiolis.ts`, `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts`, `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -169,12 +169,12 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
 
 ### Steam
 
-- **241 P** (`fr241p.ts`). The de Glehn compound Mountain as preserved, 241 P 17 at Le Creusot: dark
-  green with red lining, black smokebox, deflectors and wheels. Fitted along the coupled wheels
-  (2.10 m pitch) to the published wheelbases (13.46 m engine, 23.50 m with tender): tall deflectors
-  with folded tops, the stepped valance with round headlamps and the Le Creusot crest, the studded
-  smokebox ring, the double chimney's oblong casing, the ACFI drum, outside LP cylinders over the
-  bogie's rear axle driving the second coupled axle, the red beam "241.P" "17".
+- **241 P** (`fr241p.ts`, tender `fr241pTender.ts`). 241 P 17 as preserved at Le Creusot with tender 34 P 325:
+  dark green lined in red, black front end. Smoke deflectors stand clear of the smokebox, upright to 3.12 m
+  and folded in above; the domed door carries the SNCF roundel at its centre between the two feed water
+  drums and the pump. The outside low-pressure cylinder and its chest share a green casing (the high-pressure
+  pair is inside); reversing gear, lubricators and pumps stand on the low board, right and left as photographed.
+  Tender: raised coal hopper, tank step at 6.9 m, cast bogie frames. Measurements are in the modules.
 - **141 R** (`fr141r.ts`). 141 R 1199 as preserved (Baldwin 1947, oil-fired), green with red lining;
   photographs of 1199, 568, 840, 1108 and 1244: 14.64 m engine, 24.13 m with the 30 R tender, Boxpok
   drivers. The boiler on 2.97 m with the conical course, sand and steam domes, the Kylchap chimney

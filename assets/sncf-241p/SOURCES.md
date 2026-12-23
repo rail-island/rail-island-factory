@@ -1,7 +1,7 @@
 # SNCF 241 P source references
 
 **Covers** - provenance of the SNCF 241 P model (`proc-vehicle-sncf-241p`, drawn as the preserved 241 P 17): photographs of the class and of the preserved 241 P 16, 17 and 30, and the published figures.
-**Code** - `generator/fr241p.ts` (registered in `generator/worldSteamLocos.ts`)
+**Code** - `generator/fr241p.ts`, `fr241pParts.ts`, `fr241pTender.ts` (registered in `generator/worldSteamLocos.ts`)
 **See also** - [the reference](../../docs/models/france-trains.md)
 
 ## Photographs
@@ -16,7 +16,13 @@ Downloaded from Wikimedia Commons at 1280 px wide.
 | `photo-241p17-a-dole.jpg` | 241P17 à Dole.JPG | https://commons.wikimedia.org/wiki/File:241P17_%C3%A0_Dole.JPG | VincentdeMorteau | CC BY-SA 3.0 | 241 P 17 at Dole in 2008, right three-quarter: the dark green of boiler, cab and tender against the black front end, the cab's curved front and windows, the red plates, the tender side |
 | `photo-hugh-llewelyn-241p-16-5375366692.jpg` | Hugh llewelyn 241P.16 (5375366692).jpg | https://commons.wikimedia.org/wiki/File:Hugh_llewelyn_241P.16_(5375366692).jpg | Hugh Llewelyn | CC BY-SA 2.0 | 241 P 16 in the Cite du Train, Mulhouse, front three-quarter: the stepped valance's red lining (beam - apron - ledge - step up to the board), the deflectors' lining and folded tops, the cylinder cladding |
 | `photo-sncf-241p5-nantes-1969.jpg` | SNCF 241P5 Nantes 1969.jpg | https://commons.wikimedia.org/wiki/File:SNCF_241P5_Nantes_1969.jpg | 8474tim | CC BY-SA 3.0 | 241 P 5 at Nantes in 1969, rear three-quarter: the cab, the trailing axle under it, the tender front |
+| `photo-festival-vapeur-2023-ajecta-74.jpg` | Festival Vapeur 2023 AJECTA-74.jpg | https://commons.wikimedia.org/wiki/File:Festival_Vapeur_2023_AJECTA-74.jpg | Didier Duforest | CC BY-SA 4.0 | 241 P 17 head-on: deflectors standing clear of the smokebox, the domed door, roundel, feed pump, sloping plates, crest, lamps, beam lettering |
+| `photo-festival-vapeur-2023-ajecta-37.jpg` | Festival Vapeur 2023 AJECTA-37.jpg | https://commons.wikimedia.org/wiki/File:Festival_Vapeur_2023_AJECTA-37.jpg | Didier Duforest | CC BY-SA 4.0 | 241 P 17 right front three-quarter: the green cylinder casing, stepped board, motion, boiler fittings, deflector lining |
+| `photo-34p325-52913815697.jpg` | 34P325 - 52913815697.jpg | https://commons.wikimedia.org/wiki/File:34P325_-_52913815697.jpg | hugh llewelyn | CC BY-SA 2.0 | The tender 34 P 325 from its right: tank outline, lining, coal hopper, bogie frames, rear lettering, ladders, lamps |
+| `photo-241-p-17-8996826433.jpg` | 241 P 17 (8996826433).jpg | https://commons.wikimedia.org/wiki/File:241_P_17_(8996826433).jpg | Alexandre Prévot from Nancy, France | CC BY-SA 2.0 | Tender 34 P 325 from the rear left: rounded corners, rivets, ladder, bogie castings |
+| `photo-sncf-241p17-a-aix-les-bains-detail-des-bielles-1-2017-08-27.jpg` | SNCF 241P17 à Aix-les-Bains - détail des bielles (1) - 2017-08-27.jpg | https://commons.wikimedia.org/wiki/File:SNCF_241P17_%C3%A0_Aix-les-Bains_-_d%C3%A9tail_des_bielles_(1)_-_2017-08-27.jpg | Jvillafruela | CC BY-SA 4.0 | Close-up of the right motion: slide bars, crosshead, combination lever, valve chest, the board's step |
+| `photo-festival-vapeur-2023-ajecta-73.jpg` | Festival Vapeur 2023 AJECTA-73.jpg | https://commons.wikimedia.org/wiki/File:Festival_Vapeur_2023_AJECTA-73.jpg | Didier Duforest | CC BY-SA 4.0 | 241 P 17 and tender 34 P 325 from their right side at Longueville in 2023: the paint as drawn, the lining, boiler bands, pipes and the lengths along the side |
 
 ## Published figures
 
-- **Figures** - Wikipedia, [241 P](https://fr.wikipedia.org/wiki/241_P) and [SNCF 241 P](https://de.wikipedia.org/wiki/SNCF_241_P): engine 17.17 m, engine and tender 27.12 m, width 2.97 m, height 4.28 m, fixed wheelbase 6.30 m, engine wheelbase 13.46 m, engine and tender 23.50 m, wheels 1,020 / 2,020 / 1,350 mm, smokebox 3 m, 131.4 t engine, 84.8 t tender 34 P, 4,000 hp indicated (2,940 kW), 120 km/h (`generator/fr241p.ts`, `generator/worldSteamLocos.ts`, `generator/openttdTable.ts`, [france-trains.md](../../docs/models/france-trains.md)).
+- **Figures** - Wikipedia, [241 P](https://fr.wikipedia.org/wiki/241_P) and [SNCF 241 P](https://de.wikipedia.org/wiki/SNCF_241_P): engine 17.17 m, engine and tender 27.12 m, width 2.97 m, height 4.28 m, fixed wheelbase 6.30 m, engine wheelbase 13.46 m, engine and tender 23.50 m, wheels 1,020 / 2,020 / 1,350 mm, smokebox 3 m, 131.4 t engine, 84.8 t tender 34 P, 4,000 hp indicated (2,940 kW), 120 km/h The tender wheels measure 1.20 m on the photographs from its side (`generator/fr241p.ts`, `generator/worldSteamLocos.ts`, `generator/openttdTable.ts`, [france-trains.md](../../docs/models/france-trains.md)).
