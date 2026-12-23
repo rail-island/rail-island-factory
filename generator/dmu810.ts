@@ -253,7 +253,7 @@ function sideOf(car: Car, body: Volume, s: number, paint: Paint, number: string)
   m.scope("running number", () => {
     const b = car.side(seen(s, 6.2, 6.86, 1.4, 1.62));
     car.c.sidePanel(body, ground, s, b, 0.014, 0.012);
-    car.c.inscription(body, s, (b.x0 + b.x1) / 2, [{ text: number.replace(" ", number.startsWith("M") ? "" : " "), y: 1.455, h: 0.11 }], 0.018, ink);
+    car.c.inscription(body, s, (b.x0 + b.x1) / 2, [{ text: number.startsWith("M") ? number.replace(" ", "") : number, y: 1.455, h: 0.11 }], 0.018, ink);
   });
 }
 

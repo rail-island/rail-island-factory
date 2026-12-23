@@ -81,7 +81,7 @@ function pane(m: MeshBuilder, n: CabNose, mat: string, s: 1 | -1, c: { r: number
   // the inner and the outer outline, point by point: round each corner, and where the skin's columns cross the foot and the head
   const pts: Array<[Pt, Pt]> = [];
   const corners = [[0, 0, 180, 2], [1, 0, 270, 3], [1, 1, 0, 3], [0, 1, 90, 2]] as const;
-  const cross = COLS.slice(1).flatMap((u) => [u, -u]).concat(0);
+  const cross = [...COLS.slice(1).flatMap((u) => [u, -u]), 0];
   for (const [out, top, a0, k] of corners) {
     const r = out ? p.ro : p.ri;
     const cy = top ? p.y[1] - r : p.y[0] + r;
@@ -140,7 +140,7 @@ const LIAZ_NAME: ReadonlyArray<readonly [Pt, Pt]> = [
 
 /** u stations from -to to to across an end: the flat face in two pieces a side, the corners in four, the cab side to `to`. */
 const stations = (to: number): number[] => {
-  const half = [0.5, 1, 1.25, 1.5, 1.75, 2, 4].filter((u) => u < to - 1e-6).concat(to);
+  const half = [...[0.5, 1, 1.25, 1.5, 1.75, 2, 4].filter((u) => u < to - 1e-6), to];
   return [...half.map((u) => -u).reverse(), 0, ...half];
 };
 
@@ -396,7 +396,8 @@ export function sm11Extras(c: CityCtx, s: WorldBusSpec): void {
   };
   for (let k = 0; k < 5; k++) lights(-1, k);
   for (const k of [0, 1, 3, 4]) lights(1, k);
-  for (const [sd, ks] of [[1, [0, 3]], [-1, [0, 2, 4]]] as const) for (const k of ks) vent(c, sd, first + k * bay + 0.1, first + (k + 1) * bay - 0.1, 2.24, s.pane.glass[1] - 0.01);
+  const vented: ReadonlyArray<readonly [number, readonly number[]]> = [[1, [0, 3]], [-1, [0, 2, 4]]];
+  for (const [sd, ks] of vented) for (const k of ks) vent(c, sd, first + k * bay + 0.1, first + (k + 1) * bay - 0.1, 2.24, s.pane.glass[1] - 0.01);
   vent(c, -1, 0.6, 1.56, 2.24, s.pane.glass[1] - 0.01);
   for (const sd of [-1, 1]) {
     strips(c, sd, clear(s, sd, 0.5, s.length - 0.5, false), SM11_PAINT.sill, SM11_PAINT.sill + 0.03, "chrome", 0.016);
@@ -404,7 +405,8 @@ export function sm11Extras(c: CityCtx, s: WorldBusSpec): void {
   }
   jambs(c, s);
   // the flaps' seams in the lower red, the fuel filler, the city's arms on the left
-  for (const [sd, us] of [[-1, [3.25, 4.4, 5.6, 6.75, 9.3]], [1, [3.1, 4.5]]] as const) for (const u of us) {
+  const flapSeams: ReadonlyArray<readonly [number, readonly number[]]> = [[-1, [3.25, 4.4, 5.6, 6.75, 9.3]], [1, [3.1, 4.5]]];
+  for (const [sd, us] of flapSeams) for (const u of us) {
     c.d.fit("flaps", c.x(u), () => sideSlab(c.m(), "seam", c.frame, sd, c.x(u) - 0.006, c.x(u) + 0.006, 0.36, SM11_PAINT.low - 0.015, 0.008));
   }
   c.d.fit("fuel filler", c.x(6.35), () => sideSlab(c.m(), "chrome", c.frame, -1, c.x(6.4), c.x(6.3), 0.6, 0.7, 0.014));

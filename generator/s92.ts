@@ -126,7 +126,7 @@ interface Letters { text: string; mat: string; on: "cabin" | "boom" | "sponson" 
 
 /** The engine cowls: their axis, stations (d, radius), and the black intake ring ahead. */
 const COWL = { z: 0.84, y: 3.26 };
-const COWL_AT = [[6.42, 0.35], [6.65, 0.385], [7.4, 0.385], [7.85, 0.345], [8.15, 0.325]] as const;
+const COWL_AT: ReadonlyArray<readonly [number, number]> = [[6.42, 0.35], [6.65, 0.385], [7.4, 0.385], [7.85, 0.345], [8.15, 0.325]];
 
 /** Lettering on both sides from d0 to d1, read from the nose aft to port and from the tail forward to starboard. */
 function lettering(m: MeshBuilder, l: Letters): void {

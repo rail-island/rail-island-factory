@@ -72,9 +72,10 @@ function noseRows(b: NoseBody): Row[] {
       const y = j === b.redRow ? RED_TOP : end[1];
       return [{ q: [lerp(FACE, y), y], end, mat }];
     }
-    const next = b.rows[j + 1];
     const row: Row = { q: crown(j - crease), end, mat };
-    return next ? [row, { q: crown(j - crease + 0.5), end: [(end[0] + next[0]) / 2, (end[1] + next[1]) / 2], mat }] : [row];
+    if (j + 1 >= b.rows.length) return [row];
+    const next = b.rows[j + 1]!;
+    return [row, { q: crown(j - crease + 0.5), end: [(end[0] + next[0]) / 2, (end[1] + next[1]) / 2], mat }];
   });
 }
 

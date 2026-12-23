@@ -125,17 +125,17 @@ export function volvoF88Lod(p?: ParamValues): MeshBuilder { return lodOf(volvoF8
 export function volvoFmxTipperSpec(): TruckSpec {
   const cab = euCab("day", { length: 1.75, top: 3.15, floor: 1.3, screen: [2.15, 2.9], visor: false, beacon: "amber" });
   const ch = { ...frame(9.3, 0.55, [steer(1.5), steer(3.4), drive(6.4), drive(7.77)], { frame: 1.15, tanks: "none" }), noRearBlades: true };
-  const spec: TruckSpec = rigid(cab, ch, behindCab("tipper", cab, ch, 3.0, { gap: 0.43, floor: 1.4, load: "gravel" }),
-    { cab: "#0f74c6", cab2: "#2c2e31", body: "#0f6fbd", body2: "#0b5a9e", bumper: "#4a4c50", grille: "#303236", chassis: "#1e1f22", rim: "#0f74c6", art: "#f2a21c", load: "#8d8273" },
-    {
-      ownCab: volvoFmxCab,
-      ownBody: (k, b, p) => {
-        volvoFmxBin(k, b, p);
-        volvoFmxUnderframe(k, spec, p);
-      },
-      ownWheel: volvoFmxWheel,
-    });
-  return spec;
+  const base = rigid(cab, ch, behindCab("tipper", cab, ch, 3.0, { gap: 0.43, floor: 1.4, load: "gravel" }),
+    { cab: "#0f74c6", cab2: "#2c2e31", body: "#0f6fbd", body2: "#0b5a9e", bumper: "#4a4c50", grille: "#303236", chassis: "#1e1f22", rim: "#0f74c6", art: "#f2a21c", load: "#8d8273" });
+  return {
+    ...base,
+    ownCab: volvoFmxCab,
+    ownBody: (k, b, p) => {
+      volvoFmxBin(k, b, p);
+      volvoFmxUnderframe(k, base, p);
+    },
+    ownWheel: volvoFmxWheel,
+  };
 }
 export function volvoFmxTipper(): MeshBuilder { return rollFmx(buildTruck(volvoFmxTipperSpec()), 0.55); }
 export function volvoFmxTipperLod(): MeshBuilder { return lodOf(volvoFmxTipperSpec()); }

@@ -498,14 +498,14 @@ export function jetRanger(s: RotorSpec): MeshBuilder {
         m.facets("lens", [p(0.14, -0.06), p(0.14, 0.06), p(0.27, 0.06), p(0.14, -0.06), p(0.27, 0.06), p(0.27, -0.06)], [1, -1, 0]);
       });
       m.scope("cowling", () => {
-        for (const part of [FRONT_COWL, REAR_COWL]) {
+        [FRONT_COWL, REAR_COWL].forEach((part, i) => {
           const cs = part.map((c) => ({ d: c[0], sec: cowlSection(c) }));
           const front = cs[0]!;
           for (const side of [-1, 1]) {
             paint(m, [...SCREENS, ...lv.cowl], "white", shell(cs), side, ([, y, z]) => [0, y - 1.8, z * 1.5]);
-            paint(m, [], part === REAR_COWL ? "darkGrey" : "white", [[[front.d, COWL_FOOT, 0], ...front.sec.map(([z, y]): Vec3 => [front.d, y, z])]], side, () => [-1, 0, 0]);
+            paint(m, [], i === 1 ? "darkGrey" : "white", [[[front.d, COWL_FOOT, 0], ...front.sec.map(([z, y]): Vec3 => [front.d, y, z])]], side, () => [-1, 0, 0]);
           }
-        }
+        });
       });
       m.scope("mast fairing", () => {
         // a waisted pillar under an overhanging lip, open to the intakes behind

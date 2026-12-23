@@ -20,7 +20,7 @@ import { coupledTrain, type CoupledJoint } from "./unitParts.ts";
 import { insulator, pantograph } from "./emuParts.ts";
 import { coil } from "./cd163.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, fitUnit, noseEnd, roofPart, shiftBody, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, fitUnit, noseEnd, roofPart, shiftBody, turnBody, underPart, type UnitBody, type UnitEnd } from "./lodUnits.ts";
 import { BLUNT_FACE, BLUNT_JOIN, bluntEnd, CANTRAIL, HALF, interp, onSide, WEDGE, WEDGE_JOIN, wedgeEnd, type EndPaint } from "./brIc225Nose.ts";
 
 export type Ic225Livery = "intercity" | "lner";
@@ -678,7 +678,7 @@ export function ic225Lod(unit: Ic225Unit, cars: number, livery: Ic225Livery): Me
     const cx = (s.lo + s.hi) / 2;
     const b = shiftBody(bodyOf[s.kind](p), cx);
     const body = s.kind === "dvt" ? turnBody(b, cx) : b;
-    const hide = <E extends UnitBody["front"]>(e: E, on: boolean): E => (on ? { ...e, hidden: true } : e);
+    const hide = (e: UnitEnd, on: boolean): UnitEnd => (on ? { ...e, hidden: true } : e);
     return { ...body, front: hide(body.front, k > 0), rear: hide(body.rear, k > 0 && k < slots.length - 1), section: k };
   });
   return fitUnit({ palette, bodies, parts: slots.flatMap((s, k) => lodParts(s.kind, p, (s.lo + s.hi) / 2, s.kind === "dvt", k)), sections }, Math.min(500, 100 * slots.length));

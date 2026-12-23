@@ -200,7 +200,7 @@ function louvre(c: CityCtx, sd: number, u: readonly [number, number], y: readonl
 
 /** Stagecoach's sweeps between two edges by height, [y, u], cut into pieces, each convex and within one plane of the side. */
 function sweep(c: CityCtx, sd: number, mat: string, fore: readonly Pt[], aft: readonly Pt[], proud: number): void {
-  const ys = [...new Set([...fore, ...aft].map((p) => p[0]).concat(2.25))].filter((y) => y >= fore[0]![0] && y <= fore[fore.length - 1]![0]).sort((a, b) => a - b);
+  const ys = [...new Set([...[...fore, ...aft].map((p) => p[0]), 2.25])].filter((y) => y >= fore[0]![0] && y <= fore[fore.length - 1]![0]).sort((a, b) => a - b);
   for (let i = 0; i + 1 < ys.length; i++) {
     const [a, b] = [ys[i]!, ys[i + 1]!];
     const pts: Pt[] = [[edgeAt(fore, a), a], [edgeAt(aft, a), a], [edgeAt(aft, b), b], [edgeAt(fore, b), b]];

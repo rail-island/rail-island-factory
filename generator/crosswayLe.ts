@@ -317,11 +317,11 @@ function sides(c: CityCtx, b: SideBus, v: Livery, city: boolean): void {
   onSide(c, "window rails", "seam", -1, 0.47, 1.9, SILL + 0.004, SILL + 0.018, 0.03);
   // the side display at the head of the first window behind the door
   onSide(c, "side route display", "sign", 1, 2.06, 3.26, 2.3, 2.6, 0.034);
-  const [no, ...to] = v.route.split(" ");
+  const route = v.route.split(" ");
   c.d.fit("side route display", c.x(2.66), () => {
     const put = (text: string, x: number, y: number, h: number): void => c.m().facets("signText", strokeText(text, 0, y, h, h * 0.56, h * 0.16, false, h * 0.17).map(([a, b2]): Vec3 => sidePoint(c.frame, 1, c.x(x) + a, b2, 0.038)), [0, 0, 1]);
-    put(no!, 3.2, 2.36, 0.18);
-    put(to.join(" "), 2.8, 2.4, 0.085);
+    put(route[0]!, 3.2, 2.36, 0.18);
+    put(route.slice(1).join(" "), 2.8, 2.4, 0.085);
   });
   // the engine's louvres: a tall panel on the driver's side, five short slots on the door side
   for (let i = 0; i < 13; i++) strip(c, "engine louvres", "ventBar", -1, 10.79, 11.6, 0.43 + i * 0.062, 0.447 + i * 0.062, 0.006);

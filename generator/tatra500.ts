@@ -165,7 +165,7 @@ export function tatra500Extras(c: CityCtx, s: WorldBusSpec): void {
   mirrors(c);
   roof(c, s);
   // from afar the door is only its panes in the window band
-  c.d.lod.doors.length = 0;
+  c.d.lod.doors.splice(0);
   c.d.lod.glass.push({ s: 1, x: [c.x(1.93), c.x(0.92)], y: [y0, y1] });
 }
 

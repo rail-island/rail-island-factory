@@ -183,7 +183,7 @@ function strokeQuads(p: readonly Pt[], w: number): Ring[] {
     return [[q[0] + s[0] * k, q[1] + s[1] * k], [q[0] - s[0] * k, q[1] - s[1] * k]];
   });
   // the ends' two points in the order of the normals beside them
-  if (nrm(p[0]!, p[1]!)[1] < 0) edge[0]!.reverse();
+  if (nrm(p[0]!, p[1]!)[1] < 0) edge[0] = [edge[0]![1], edge[0]![0]];
   return p.slice(1).map((_, i) => [edge[i]![0], edge[i + 1]![0], edge[i + 1]![1], edge[i]![1]]);
 }
 

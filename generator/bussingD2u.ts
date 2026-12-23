@@ -210,7 +210,7 @@ export function d2uExtras(c: CityCtx, s: WorldBusSpec): void {
   for (const u of D2U.axles) axleHousing(c, u, 0.6, 0.62, 1.07);
   mirrors(c);
   // from afar: the doors are body-coloured with panes, the lower deck a second window band
-  c.d.lod.doors.length = 0;
+  c.d.lod.doors.splice(0);
   for (const sd of [-1, 1]) c.d.sidePaint(sd, "glass", [c.x(sd < 0 ? 9.0 : 9.3), c.x(0.44)], LOWER);
   c.d.glaze(-1, -0.85, 0.85, 1.88, 2.42);
 }

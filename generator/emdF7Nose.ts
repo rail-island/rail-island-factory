@@ -217,8 +217,9 @@ export function line(path: readonly Pt[], w: number, closed = false): Pt[][] {
   const N = path.length;
   const dir = (a: Pt, b: Pt): Pt => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
   const sides = path.map((p, i): [Pt, Pt] => {
-    const prev = closed ? path[(i + N - 1) % N] : path[i - 1], next = closed ? path[(i + 1) % N] : path[i + 1];
-    const a = prev ? dir(prev, p) : dir(p, next!), b = next ? dir(p, next) : a;
+    // an open path's ends have one neighbour
+    const prev = path[(i + N - 1) % N]!, next = path[(i + 1) % N]!;
+    const a = closed || i > 0 ? dir(prev, p) : dir(p, next), b = closed || i + 1 < N ? dir(p, next) : a;
     const nx = -(a[1] + b[1]), ny = a[0] + b[0];
     const l = Math.hypot(nx, ny) || 1;
     const k = (w / 2) / Math.max(0.5, (nx / l) * -a[1] + (ny / l) * a[0]);

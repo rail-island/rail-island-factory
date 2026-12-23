@@ -49,6 +49,10 @@ const REGRESSIONS = [
   "proc-vehicle-cd-169",
   "proc-vehicle-ns-ddz",
   "proc-vehicle-irisbus-citelis",
+  // accepted by the transpiler, but wrong when run: a palette spread into a table without a stated type
+  // lost its colours, and a tuple parameter with a null default was never null
+  "proc-vehicle-cd-771",
+  "proc-vehicle-hydrofoil-ferry",
 ];
 
 it.skipIf(!hasCompiler)("builds the designs that once differed in C++ exactly as in TypeScript", async () => {

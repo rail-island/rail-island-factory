@@ -92,7 +92,7 @@ function strip(m: MeshBuilder, mat: string, f: Face, u0: Edge, u1: Edge, h0: num
   if (back === undefined) return;
   const n = normal(f);
   for (const [u, s] of [[u0, -1], [u1, 1]] as const) {
-    pts.length = 0;
+    pts.splice(0);
     for (let i = 0; i + 1 < hs.length; i++) {
       const [a, b] = [hs[i]!, hs[i + 1]!];
       quad([at(f, edge(u, a), a, back), at(f, edge(u, a), a, out), at(f, edge(u, b), b, out), at(f, edge(u, b), b, back)]);
@@ -100,7 +100,7 @@ function strip(m: MeshBuilder, mat: string, f: Face, u0: Edge, u1: Edge, h0: num
     m.facets(mat, pts, [n[2] * s, 0, -n[0] * s]);
   }
   for (const [h, s] of [[h0, -1], [h1, 1]] as const) {
-    pts.length = 0;
+    pts.splice(0);
     quad([at(f, edge(u0, h), h, out), at(f, edge(u1, h), h, out), at(f, edge(u1, h), h, back), at(f, edge(u0, h), h, back)]);
     m.facets(mat, pts, [0, s, 0]);
   }
@@ -151,8 +151,8 @@ const SWIRL: ReadonlyArray<readonly [number, number, number]> = [
 
 /** The swirl's points with one more eased in between each pair (Catmull-Rom). */
 const SMOOTH = SWIRL.flatMap((p, i): Array<readonly [number, number, number]> => {
-  const [a, c, d] = [SWIRL[Math.max(0, i - 1)]!, SWIRL[i + 1], SWIRL[Math.min(SWIRL.length - 1, i + 2)]!];
-  if (!c) return [p];
+  if (i + 1 >= SWIRL.length) return [p];
+  const [a, c, d] = [SWIRL[Math.max(0, i - 1)]!, SWIRL[i + 1]!, SWIRL[Math.min(SWIRL.length - 1, i + 2)]!];
   const on = (k: 0 | 1 | 2): number => (9 * (p[k] + c[k]) - a[k] - d[k]) / 16;
   return [p, [on(0), on(1), on(2)]];
 });
@@ -174,7 +174,7 @@ function endFace(m: MeshBuilder, f: Face, number?: string): void {
     for (const k of [-1, 1]) {
       const inner = k * 0.017;
       const outer = (h: number): number => k * o(h);
-      const [a, b]: [Edge, Edge] = k > 0 ? [inner, outer] : [outer, inner];
+      const a: Edge = k > 0 ? inner : outer, b: Edge = k > 0 ? outer : inner;
       strip(m, "glass", f, a, b, G + 0.035, 0.862, -0.014);
       // the vent flap in its silver frame under the roof, the rail behind the pane
       const inset = (e: Edge, d: number) => (h: number): number => edge(e, h) + d;

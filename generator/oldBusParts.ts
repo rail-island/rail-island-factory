@@ -73,8 +73,8 @@ export function rail(m: MeshBuilder, n: CabNose, prof: readonly Pt[], mats: read
   };
   for (let i = 0; i + 1 < us.length; i++) {
     const [a, b] = [us[i]!, us[i + 1]!];
-    const o1 = n.normal((a + b) / 2, ym);
-    if (Math.abs(a + b) > 3.99) o1[0] = 0, o1[2] = Math.sign(at(a, 0)[2]);
+    const mid = n.normal((a + b) / 2, ym);
+    const o1: Vec3 = Math.abs(a + b) > 3.99 ? [0, mid[1], Math.sign(at(a, 0)[2])] : mid;
     const l = Math.hypot(o1[0], o1[2]);
     for (let k = 0; k + 1 < prof.length; k++) {
       const [dy, dout] = [prof[k + 1]![0] - prof[k]![0], prof[k + 1]![1] - prof[k]![1]];

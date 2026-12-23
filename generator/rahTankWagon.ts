@@ -180,7 +180,7 @@ function onVessel(m: MeshBuilder, mat: string, s: number, tris: P2[], proud: num
 /** Text as flat triangles starting at x0 as read from side s; "\u00d3" and "\u00dd" get their acutes here. */
 function text(line: string, s: number, x0: number, y: number, h: number, w = h * 0.6, stroke = h * 0.12): P2[] {
   const gap = h * 0.17;
-  const plain = line.replace(/\u00d3/g, "O").replace(/\u00dd/g, "Y");
+  const plain = [...line].map((ch) => (ch === "\u00d3" ? "O" : ch === "\u00dd" ? "Y" : ch)).join("");
   const out = strokeText(plain, x0, y, h, w, gap, s < 0, stroke);
   [...line].forEach((ch, i) => {
     if (ch !== "\u00d3" && ch !== "\u00dd") return;
@@ -209,7 +209,8 @@ function markings(m: MeshBuilder, s: number): void {
   m.scope("hazard labels", () => {
     const y = 1.93;
     const lozenge = (x: number, r: number): P2[] => [[x - r, y], [x, y - r], [x + r, y], [x - r, y], [x + r, y], [x, y + r]];
-    for (const [d, mat, r, inner] of [[0, "letter", 0.16, "ink"], [0.39, "letter", 0.16, "seam"], [0.78, "letter", 0.16, "ink"], [1.17, "yellow", 0.16, "ink"], [1.44, "letter", 0.07, null]] as const) {
+    const labels: ReadonlyArray<readonly [number, string, number, string | null]> = [[0, "letter", 0.16, "ink"], [0.39, "letter", 0.16, "seam"], [0.78, "letter", 0.16, "ink"], [1.17, "yellow", 0.16, "ink"], [1.44, "letter", 0.07, null]];
+    for (const [d, mat, r, inner] of labels) {
       const x = s > 0 ? -0.85 + d : 1.8 - d;
       onVessel(m, mat, s, lozenge(x, r), 0.009);
       if (inner) onVessel(m, inner, s, inner === "ink" && mat === "letter" ? [[x - r * 0.72, y - r * 0.1], [x, y - r * 0.82], [x + r * 0.72, y - r * 0.1]] : lozenge(x, r * 0.4), 0.013);

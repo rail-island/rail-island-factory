@@ -190,9 +190,9 @@ function drawBottom(m: MeshBuilder): void {
   const rows = [0, 0.05, 0.13, 0.25, 0.42, 0.65, 1];
   const plan: Array<[number, number]> = [];
   hullPlan(WL).forEach((p, i, all) => {
-    const q = all[i - 1];
+    const q = all[Math.max(0, i - 1)]!;
     // more stations along the run and the forefoot than the flat side needs
-    if (q && p[0] - q[0] > 9) for (const x of spread(q[0], p[0], 5).slice(1, 4)) plan.push([x, lerp([[q[0], q[1]], [p[0], p[1]]], x)]);
+    if (p[0] - q[0] > 9) for (const x of spread(q[0], p[0], 5).slice(1, 4)) plan.push([x, lerp([[q[0], q[1]], [p[0], p[1]]], x)]);
     plan.push(p);
   });
   const shape = (x: number, t: number, h: number): number => {

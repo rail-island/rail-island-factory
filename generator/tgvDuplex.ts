@@ -109,8 +109,8 @@ interface Livery {
   /** The trailers' paint edges, and the seven bands between them, bottom up. */
   edges: [number, number, number, number, number, number];
   trailer: [string, string, string, string, string, string, string];
-  /** The trailers' doors by class; with `slab`, the leaning field of the same colour round the leaf. */
-  door: { 1: string; 2: string };
+  /** The trailers' doors, first class then second; with `slab`, the leaning field of the same colour round the leaf. */
+  door: readonly [string, string];
   slab: boolean;
   /** The white TGV on the end trailer's flank by the power car. */
   tgv: boolean;
@@ -130,7 +130,7 @@ const SILVER_BLUE: Omit<Livery, "number" | "letter"> = {
   numberMat: "white",
   edges: [1.07, 1.27, 2.4, 2.77, 2.95, 3.72],
   trailer: ["skirt", "white", "blue", "blue", "white", "silver", "silver"],
-  door: { 1: "rose", 2: "mint" }, slab: true, tgv: true, numeral: "white",
+  door: ["rose", "mint"], slab: true, tgv: true, numeral: "white",
 };
 
 const LIVERIES: Record<DuplexLivery, Livery> = {
@@ -157,7 +157,7 @@ const LIVERIES: Record<DuplexLivery, Livery> = {
     },
     edges: [1.07, 1.21, 2.0, 2.78, 2.88, 3.72],
     trailer: ["skirt", "white", "anthracite", "anthracite", "carmine", "silver", "silver"],
-    door: { 1: "carmine", 2: "carmine" }, slab: false, tgv: false, numeral: "white",
+    door: ["carmine", "carmine"], slab: false, tgv: false, numeral: "white",
   },
   // Ouigo (2013): sky blue all over, the dark canopy, the red disc with the white name round the cab window
   ouigo: {
@@ -171,7 +171,7 @@ const LIVERIES: Record<DuplexLivery, Livery> = {
     letter: (pen) => pen.text("OUiGO", 4.05, 1.74, 0.58, "white", 0.1),
     edges: [1.07, 1.27, 2.4, 2.77, 2.95, 3.72],
     trailer: ["skirt", "sky", "sky", "sky", "sky", "sky", "sky"],
-    door: { 1: "magenta", 2: "magenta" }, slab: false, tgv: false, numeral: "white",
+    door: ["magenta", "magenta"], slab: false, tgv: false, numeral: "white",
   },
 };
 
@@ -498,7 +498,7 @@ function drawTrailer(coach: Coach, L: Livery, f: TrailerFrame, X: (d: number) =>
     for (const s of [1, -1])
       m.scope(s > 0 ? "right side" : "left side", () => {
         const door = lay.door;
-        const paint = L.door[cls];
+        const paint = L.door[cls === 1 ? 0 : 1];
         if (door)
           m.scope("door", () => {
             const [a, q] = door;

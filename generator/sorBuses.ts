@@ -247,7 +247,7 @@ export function sorCn12(base: WorldBusSpec, o: { cng: boolean; length: number; d
   const mid = o.doors[1]!;
   const [step, crown] = [mid[0], mid[1]];
   const front = o.doors[0]!;
-  const third = o.doors[2];
+  const third = o.doors.length > 2 ? o.doors[2] : undefined;
   const rearEnd = L - CN_TAIL;
   return {
     ...base,

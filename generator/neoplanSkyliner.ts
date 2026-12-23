@@ -345,7 +345,7 @@ function mirrors(c: CityCtx): void {
 /** What the distant model keeps of the glazing: the bands and the two diagonals; its doors would only cross them. */
 function notes(c: CityCtx): void {
   const lod = c.d.lod;
-  lod.doors.length = 0;
+  lod.doors.splice(0);
   const shape = (sd: number, pts: Pt[]): void => c.d.sideShape(sd, DARK, pts.map(([u, y]) => [c.x(u), y]));
   for (const sd of [-1, 1]) {
     const end = sd > 0 ? 8.85 : 8.15;
