@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `generator/peak2PeakCabin.ts`, `generator/pomaFunitel.ts`, `generator/sugarloafBondinho.ts`, `generator/medellinMetrocable.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`, `test/face-poma-funitel.test.ts`, `test/face-sugarloaf-bondinho.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `generator/peak2PeakCabin.ts`, `generator/pomaFunitel.ts`, `generator/sugarloafBondinho.ts`, `generator/medellinMetrocable.ts`, `generator/titlisRotair.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`, `test/face-poma-funitel.test.ts`, `test/face-sugarloaf-bondinho.test.ts`, `test/face-titlis-rotair.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -19,7 +19,7 @@ cars).
 | `veh-poma-funitel` | Funitel Cabin | 3.08 x 4.20 x 3.35 | funitel, own drawing | 3.55 / 0.8442 | 0.42 / 0.0999 | 4,376 | 98 |
 | `veh-peak-2-peak` | Peak 2 Peak Cabin | 3.25 x 5.95 x 2.85 | carriage, own drawing | 5.40 / 0.9083 | 0.42 / 0.0706 | 7,968 | 98 |
 | `veh-stanserhorn-cabrio` | Stanserhorn Cabrio | 8.45 x 5.10 x 4.98 | side (own module) | 3.45 / 0.6765 | 0.45 / 0.0882 | 7,965 | 88 |
-| `veh-titlis-rotair` | Titlis Rotair | 6.26 x 7.74 x 6.29 | carriage | 7.20 / 0.9296 | 0.45 / 0.0581 | 3,612 | 92 |
+| `veh-titlis-rotair` | Titlis Rotair | 4.32 x 7.74 x 4.42 | carriage, own drawing | 7.20 / 0.9296 | 0.45 / 0.0581 | 7,950 | 92 |
 | `veh-vanoise-express` | Vanoise Express | 9.26 x 10.15 x 4.72 | carriage | 9.60 / 0.9463 | 0.50 / 0.0493 | 4,108 | 100 |
 | `veh-roosevelt-island-tram` | Roosevelt Island Tramway | 6.86 x 7.95 x 3.92 | carriage, own drawing | 7.40 / 0.9314 | 0.48 / 0.0604 | 5,780 | 98 |
 | `veh-sugarloaf-bondinho` | Sugarloaf Cable Car | 6.02 x 7.14 x 3.55 | carriage, own drawing | 6.60 / 0.9237 | 0.45 / 0.0630 | 7,506 | 100 |
@@ -141,6 +141,14 @@ Drawn through `CabinSpec.own` by `generator/sugarloafBondinho.ts` (`test/face-su
 glazed ends with an open vent, separate panes between bowed posts, a white hull and roof rail, two black A-frames whose
 four legs stand on the roof's edges, railed platforms, eight red wheels a track rope (the ropes 0.34 m apart) and six
 guide wheels under the floor. The photographs hang those 0.3 m deeper than the 0.45 m sill leaves room for.
+
+### The Titlis Rotair
+
+Drawn through `CabinSpec.own` by `generator/titlisRotair.ts` (`test/face-titlis-rotair.test.ts`): the first generation's
+cabin 8, 4.3 m across (two photographs' cameras solved together; the 6.2 m of before was a guess). Its paint is cut along the
+round shell's facets: the snowy ridge, ROTAIR TITLIS on both ends, the ringed floor. Doors on both sides between bent guard
+loops over a grating; on the roof a frame of two beams on four posts, the parallel mast bent beside the ropes with its ladder,
+and a carriage of two hooded groups, four wheels a rope each. The floor is 0.1 m high, for the guide bars under it.
 
 ### The Medellin Metrocable
 
