@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
 **Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -191,47 +191,13 @@ gauge's 3.3 m (half width 1.62 m), crown 4.05 m, skirts down to 0.5 m.
 
 ## The CRH5G's body
 
-`generator/cnCrh5g.ts`, measured from the photographs in `assets/cr-crh5g/` (SOURCES.md) and the
-published figures. The model is one of the twelve enhanced sets (CRH5G-5218 - 5229, 2017) with the new
-nose and the dark window band; the earlier CRH5G kept the CRH5A's nose and livery. The body, the
-section, the cars' lengths (27.6 m and 25.0 m over the couplers), the running gear and the fittings are
-the CRH5A's.
-
-- **Snout** (a cab face, `CRH5G_FACE`, 7.0 m long): one smooth convex profile, no step, lip or knob. The
-  tip is the big coupler cover's round front 1.15 m up; below it the underside tucks back to the spoiler
-  0.75 m behind the tip; above it the face leans back ever more steeply over the cover's top (1.78 m up,
-  0.3 m back), the lamps and the grille to the windscreen's foot (2.45 m up, 1.17 m back), the glass
-  leaning back at about 25 degrees to its head (3.35 m up, 3.1 m back), the white cab roof over it to the
-  crown. In plan one elliptic corner over the whole half width, reaching full width 2.6 m back low down.
-  The **coupler cover** is the snout's own lower part: only its seam is drawn (a thin dark line flush
-  with the face, seen head-on a rounded square 2.84 m wide, 0.58 - 1.78 m up, its top just under the
-  lamps' inner ends) and its split down the middle; `test/crh5gNose.test.ts` keeps the side profile
-  convex.
-- **Paint on the face**: a separate dark windscreen (2.45 - 3.35 m, a dark rim, a lighter pane, two
-  wipers) under the white cab roof, its rear corner 4.85 m back on the side; a light grille with two
-  slots between the lamps just under it; two lamp lozenges slanting up to the corners (black housing,
-  clear lens, a head lamp outside and a red lamp inside).
-- **Livery** `crh` (one, so no `livery` parameter): white; the dark band 1.97 - 3.08 m along every car,
-  its front on the nose a straight edge leaning forward (1.97 m up 4.75 m behind the tip, 2.44 m up
-  4.19 m back), its head curving back to the band's top at 6.4 m, the cab side window (5.2 - 6.1 m back,
-  2.36 - 2.95 m up) inside it; two dark chevrons ahead (a parallelogram and a triangle, rear edges
-  parallel to the band's front, the triangle's point 3.07 m back, 1.86 m up); a white line, then the blue
-  stripe 1.72 - 1.84 m thinning to a point 2.2 m behind the tip; white doors with the stripe over them;
-  the passenger windows a lighter glass in the band; "CRH" in white ahead of the first door; number
-  CRH5G-5228 (photographed). The distant model keeps the nose white ahead of the band (`lodSideFields`).
-- **Sides**: the end car's single door 9.0 - 9.9 m behind the tip, a narrow pane, six windows 1.2 m wide
-  1.85 m apart, the rear blank (no rear door, as on photo-crh5g-5227); the intermediate cars as the
-  CRH5A's.
-- **Running gear and roof**: the leading bogie 6.2 m behind the tip (under the face's skirt, listed in
-  `COVERED` in test/worldTrainsSuite.ts as the CRH5A), 19.0 m bogie centres; an air-conditioning hood on
-  the cab roof just behind the face (6.6 - 9.4 m) and one at the end car's rear, one on each intermediate
-  car; single-arm pantographs on the Tp cars (third and third from last), as the CRH5A.
-- **Figures**: 613 seats (48 / 90 / 90 / 77 / 63 / 90 / 90 / 65; the end car 56, an intermediate car 83
-  on average), 5,500 kW, 250 km/h, 59 / 56 t a car (about 460 t; the CRH5A's 451 t plus the cold and sand
-  equipment, no published figure).
-- **Still differs**: no true side-on photograph of an enhanced set was found, so the nose's lengths come
-  from a projective fit on an oblique photograph and rendering the model in the same view (about +-0.3 m);
-  the 和谐号 lettering under the windscreen is left out; the distant model drops the thin blue stripe.
+One of the twelve enhanced sets (CRH5G-5218 - 5229, 2017), with its own nose and body, not the CRH5A's.
+`generator/cnCrh5gNose.ts` draws the nose as two cut skins (hull and skirt) with the paint cut into them, traced with
+cameras fitted together to four photographs (`assets/cr-crh5g/SOURCES.md`; about 3 cm); its measurements stand
+beside the tables. `generator/cnCrh5gCar.ts` draws the skirts, doors, lettering and roof, `cnCrh5g.ts` the paint and
+the train: pantographs on the third car and the third from last, the front one raised. 27.6 / 25.0 m over the
+couplers, 5,500 kW, 250 km/h, 59 / 56 t a car (about 460 t, estimated from the CRH5A's 451 t). Guessed: the roofs of
+the cars no photograph shows. Tests: `test/face-cr-crh5g.test.ts`, `test/crh5gNose.test.ts` (the convex side profile).
 
 ## The CRH6F's body
 
