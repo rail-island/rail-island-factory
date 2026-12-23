@@ -77,8 +77,9 @@ const LIVERIES: Record<string, Livery> = {
   redWhite: { title: "Red and white", number: "39342", goods: false, shed: true, body: "#f3f2ee", stripe: "#d81e34", cabStripe: "#dc4a30", skirt: "#8b8f88", roof: "#a3abb3", letter: "#26262e", gear: "#84877c", arm: "#d9a21c" },
   // no photograph of a blue WAP-7 was found: the scheme is kept, on the photographed 30262's fittings
   blue: { title: "IR blue", number: "30262", goods: false, shed: false, body: "#1d3f80", stripe: "#e8dcc0", cabStripe: "#e8dcc0", skirt: "#4b5157", roof: "#8f979c", letter: "#e8dcc0", gear: "#5d5a54", arm: "#d9a21c" },
-  // the early 31014, its face from the sister 31054
-  wag9: { title: "WAG-9 brown", number: "31014", goods: true, shed: false, body: "#0f8f4d", stripe: "#f0cb22", cabStripe: "#f0b52a", skirt: "#596064", roof: "#a9b0b4", letter: "#f0f0ea", gear: "#5b5048", arm: "#565b60" },
+  // the early 31014, its face from the sister 31054. Both are photographed in green (#0f8f4d) with this
+  // yellow stripe; no brown WAG-9 was found, but the livery's title and paint are kept
+  wag9: { title: "WAG-9 brown", number: "31014", goods: true, shed: false, body: "#6b3a22", stripe: "#f0cb22", cabStripe: "#f0b52a", skirt: "#596064", roof: "#a9b0b4", letter: "#f0f0ea", gear: "#5b5048", arm: "#565b60" },
 };
 
 export const WAP7_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(LIVERIES).map(([k, v]) => [k, v.title])))];

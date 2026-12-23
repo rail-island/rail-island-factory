@@ -125,8 +125,9 @@ The catalog had no Indian train before. Every design is filed under India.
 - **WAP-7 / WAG-9.** Drawn from its own tables (`generator/inWap7.ts`), read off cameras fitted to eight photographs
   (`assets/ir-wap7/SOURCES.md`): the leaning face under a sloping hood, rounded windscreens in bulging bar cages, the
   raked cab window close to the door, the framed cattle guard under the buffer beam, Co-Co bogies and underframe cases.
-  `redWhite` is Vijayawada's 39342. `wag9` is the green and yellow 31014 with its sister 31054's face: a V, a sheet
-  cattle guard, no louvre pairs and no air conditioner (its title still says "brown": no brown WAG-9 was found).
+  `redWhite` is Vijayawada's 39342. `wag9` is 31014 with its sister 31054's face: a V, a sheet
+  cattle guard, no louvre pairs and no air conditioner (it keeps its brown paint, though both
+  photographs are green and yellow and no brown WAG-9 was found).
   `blue` keeps the earlier scheme on the WAP-7's fittings: no photograph of a blue one was found. The sides are drawn
   point-symmetric. Tests: `test/face-ir-wap7.test.ts`.
 - **WDG-4G.** Drawn by its own module (`generator/inWdg4g.ts`) from photographs (`assets/ir-wdg4g/`):
