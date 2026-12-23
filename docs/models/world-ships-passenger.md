@@ -108,7 +108,7 @@ ventilators, well-deck cranes and aerials; the Amazon boat's canoe on the roof a
 | `veh-ship-sedov` | Sedov | 108.0 x 14.6 x 58.0 | 6.3 (0.1086) | clipper / cruiser | 6107 (100) | - |
 | `veh-ship-cutty-sark` | Cutty Sark | 64.7 x 11.0 x 46.8 | 6.1 (0.1305) | clipper / cruiser | 8590 (98) | - |
 | `veh-ship-bluenose` | Bluenose | 43.6 x 8.2 x 40.2 | 4.8 (0.1194) | clipper / transom | 3977 (81) | - |
-| `veh-ship-ss-great-britain` | SS Great Britain | 98.0 x 15.4 x 44.8 | 5.5 (0.1228) | clipper / cruiser | 8561 (100) | - |
+| `veh-ship-ss-great-britain` | SS Great Britain | 98.0 x 15.4 x 44.8 | 5.5 (0.1228) | clipper / gallery | 14984 (99) | - |
 | `veh-ship-viking-longship` | Viking Longship | 23.0 x 5.2 x 12.6 | 1.0 (0.0794) | canoe / canoe | 1872 (96) | - |
 | `veh-ship-voyaging-canoe` | Polynesian Voyaging Canoe | 18.7 x 5.4 x 13.0 | 0.8 (0.0578) | canoe / canoe, twin | 2378 (98) | - |
 | `veh-ship-gondola` | Venetian Gondola | 11.0 x 1.4 x 2.3 | 0.3 (0.1087) | canoe / canoe | 1060 (98) | - |
@@ -133,15 +133,17 @@ Notes:
   line, the bow and counter scrollwork, Nannie; white-lined bulwarks with a teak cap, open
   rails on the forecastle and the short poop, two teak deckhouses, the boats on the after one
   under davits), Bluenose's
-  two gaff masts with topsails and jibs, SS Great Britain's six masts of 1843 as preserved in Bristol (the second
-  square-rigged and painted white with black bands, the others gaff-rigged, jibs on the steep
-  bowsprit), the round funnel on its casing between masts 2 and 3, the band of painted gunports
-  and the gilt trailboards, buff companionways and saloon skylights on the flush deck and boats
-  hanging in davits outboard of the bulwark.
+  two gaff masts with topsails and jibs, and SS Great Britain (below).
+- **SS Great Britain** as preserved in Bristol, in a module of its own (`ssGreatBritain.ts`): a black
+  hull over red oxide with the white band of painted ports, the overhanging stern with its glazed and
+  gilded gallery, the lion, the unicorn and the arms at the bow before white and gold trailboards,
+  six bare masts (the second white with black bands and square-rigged), the tall funnel, buff
+  hatches and companionways with hollow white roofs, no sails and no boats, the signal flags she
+  is dressed with. Her bowsprit is drawn longer than the real one to keep the model's length.
 - **Traditional craft**: the Thames barge's spritsail, topsail, foresail and mizzen with its
   leeboards; the dhow's and felucca's lateens, the junk's battened sails, the Viking longship's
   square sail and shields, the voyaging canoe's crab-claws on its twin hulls.
-- **Detailed tall ships and small craft**: Sedov, Cutty Sark, Bluenose and SS Great Britain
+- **Detailed tall ships and small craft**: Sedov, Cutty Sark and Bluenose
   carry their shrouds, bulwarks, boats, wheels and anchors (the Cutty Sark her figurehead, the
   Bluenose her dories); the longship its clinker lands, oars and sea chests; the voyaging canoe
   its lashings, deck rail and provisions; the houseboat, gondola, longtail, sampan, Riva,
