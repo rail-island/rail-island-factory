@@ -83,6 +83,10 @@ export interface SmokeboxDoor {
   /** Bolts round the ring, dogs round the door's rim. */
   bolts?: number;
   dogs?: number;
+  /** Closes the dogs' outer ends too; the 498.1 leaves them open. */
+  dogEnds?: boolean;
+  /** The grab rail's own place: how far right of the middle, its foot and head about the middle's height. */
+  grab?: [number, number, number];
 }
 
 /** Source x of the door's skin at radius d from its middle. */
@@ -131,7 +135,7 @@ export function smokeboxDoor(t: Steam, o: SmokeboxDoor): void {
     }
     m.rod("strap", [t.X(x - 0.05), y - 0.44 * k, -0.86 * k], [t.X(x - 0.05), y + 0.44 * k, -0.86 * k], 0.035, 6);
     // the grab rail
-    const [g0, g1, gz] = [-0.2 * k, 0.29 * k, 0.67 * k];
+    const [gz, g0, g1] = o.grab ?? [0.67 * k, -0.2 * k, 0.29 * k];
     grabRail(t, "white", [x - 0.14, y + g0, gz], [x - 0.14, y + g1, gz], [0.08, 0, 0], 0.018);
     // the dogs round the rim, but where the hinge is
     const n = o.dogs ?? 11;
@@ -144,18 +148,18 @@ export function smokeboxDoor(t: Steam, o: SmokeboxDoor): void {
       const low = q.map((v): Vec3 => [v[0] - 0.05, v[1], v[2]]);
       const out = (dy: number, dz: number): Vec3 => [0, dy, dz];
       m.facets("strap", [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!], [1, 0, 0]);
-      for (const [i, j, n3] of [[0, 1, out(-Math.cos(a), Math.sin(a))], [2, 3, out(Math.cos(a), -Math.sin(a))], [3, 0, out(-Math.sin(a), -Math.cos(a))]] as const) m.facets("strap", [q[i]!, q[j]!, low[j]!, q[i]!, low[j]!, low[i]!], n3);
+      for (const [i, j, n3] of [[0, 1, out(-Math.cos(a), Math.sin(a))], [2, 3, out(Math.cos(a), -Math.sin(a))], [3, 0, out(-Math.sin(a), -Math.cos(a))], ...(o.dogEnds ? [[1, 2, out(Math.sin(a), Math.cos(a))] as const] : [])] as const) m.facets("strap", [q[i]!, q[j]!, low[j]!, q[i]!, low[j]!, low[i]!], n3);
     }
   });
 }
 
-/** The red star, folded along its ridges, in a thin gilt edge: its middle at (x, y, z), radius r to the points. */
-export function redStar(t: Steam, e: number, x: number, y: number, z: number, r: number): void {
+/** The red star, folded along its ridges, in a thin edge (gilt unless `rim` says otherwise): its middle at (x, y, z), radius r to the points. */
+export function redStar(t: Steam, e: number, x: number, y: number, z: number, r: number, rim = "gilt"): void {
   const X = t.X(x);
   const P = (k: number, i: number, off: number): Vec3 => { const a = Math.PI / 2 + (i * Math.PI) / 5; const d = (i % 2 ? 0.4 : 1) * r * k; return [X + e * off, y + d * Math.sin(a), z + d * Math.cos(a)]; };
   const tri = (k: number, off: number, peak: number) => Array.from({ length: 10 }, (_, i): Vec3[] => [[X + e * peak, y, z], P(k, i, off), P(k, i + 1, off)]);
   t.m.scope("star", () => {
-    t.m.facets("gilt", tri(1.09, 0, 0.004).flat(), [e, 0, 0]);
+    t.m.facets(rim, tri(1.09, 0, 0.004).flat(), [e, 0, 0]);
     tri(1, 0.006, 0.05).forEach((f, i) => t.m.facets(i % 2 ? "star" : "starDark", f, [e, 0, 0]));
   });
 }
@@ -343,17 +347,17 @@ export function sandBox(t: Steam, mt: string, o: { x0: number; x1: number; foot:
   });
 }
 
-/** Skoda's winged arrow in a roundel on side s, its beak forward: on the plane |z| = z about (x, y), radius r. */
-export function skodaRoundel(t: Steam, s: number, x: number, y: number, z: number, r: number): void {
+/** Skoda's winged arrow in a roundel on side s, its beak forward: on the plane |z| = z about (x, y), radius r; `metalMat` its rim and wing. */
+export function skodaRoundel(t: Steam, s: number, x: number, y: number, z: number, r: number, metalMat = "plateFrame"): void {
   const at = (off: number): Place => ([u, v]) => [t.X(x - u * r), y + v * r, s * (z + off)];
   const put = (mt: string, off: number, o: readonly Pt[]) => sheet(t, mt, at(off), o, [0, 0, s]);
   t.m.scope("roundel", () => {
     const rim = ngon(16, 1, 0, 0, 0) as Pt[];
-    t.m.slab("plateFrame", rim.map(at(0.012)), [0, 0, -s * 0.03]);
+    t.m.slab(metalMat, rim.map(at(0.012)), [0, 0, -s * 0.03]);
     put("plate", 0.016, ngon(16, 0.8, 0, 0, 0) as Pt[]);
     // the wing, its feathers cut by two red strokes, the body with the eye, the shaft
-    put("plateFrame", 0.02, [[0.28, 0.74], [-0.25, 0.75], [-0.62, 0.48], [-0.78, 0.12], [-0.45, 0.02], [-0.3, -0.26], [0.44, -0.24], [0.42, 0.3]]);
-    put("plateFrame", 0.02, [[0.74, -0.24], [0.44, -0.24], [-0.3, -0.26], [-0.7, -0.32], [-0.62, -0.5], [-0.2, -0.36], [0.35, -0.36], [0.6, -0.5]]);
+    put(metalMat, 0.02, [[0.28, 0.74], [-0.25, 0.75], [-0.62, 0.48], [-0.78, 0.12], [-0.45, 0.02], [-0.3, -0.26], [0.44, -0.24], [0.42, 0.3]]);
+    put(metalMat, 0.02, [[0.74, -0.24], [0.44, -0.24], [-0.3, -0.26], [-0.7, -0.32], [-0.62, -0.5], [-0.2, -0.36], [0.35, -0.36], [0.6, -0.5]]);
     put("plate", 0.024, ngon(8, 0.1, 0, 0.2, -0.08) as Pt[]);
     line(t, "plate", at(0.024), [0, 0, s], [[-0.1, 0.42], [-0.3, 0.66]], 0.05);
     line(t, "plate", at(0.024), [0, 0, s], [[-0.3, 0.2], [-0.64, 0.42]], 0.05);
@@ -385,4 +389,52 @@ export function handWheel(t: Steam, s: number, x: number, y: number, z: number, 
   line(t, "rodRed", at, [0, 0, s], ngon(10, r, 0, 0, 0) as Pt[], r * 0.3, { closed: true });
   line(t, "rodRed", at, [0, 0, s], [[-r, 0], [r, 0]], r * 0.25);
   t.m.rod("fitting", [t.X(x), y, s * (z - 0.25)], [t.X(x), y, s * (z - 0.004)], 0.014, 4);
+}
+
+// --- parts of the freight engines (csd556.ts) and of the tender behind them ---------------------
+
+/** Wide flat-sided buffers with rounded corners on a beam whose face stands at source x `face`, the heads at `head`: a stepped black sleeve, the head's worn round middle. */
+export function wideBuffers(t: Steam, e: number, face: number, head: number, o: { w?: number; h?: number; y?: number; sleeve?: string } = {}): void {
+  const { w = 0.45, h = 0.355, y = 1.055, sleeve = "black" } = o;
+  const D = Math.abs(face - head);
+  const out = (d: number) => face - e * d;
+  t.m.scope("buffers", () => {
+    for (const z of [-0.875, 0.875]) {
+      t.box(sleeve, face + e * 0.01, out(0.035), y - 0.16, y + 0.16, z - 0.17, z + 0.17);
+      const c = (k: number, n = 10) => ngon(n, k, 0, z, y);
+      hoop(t, sleeve, out(0.035), c(0.135), out(D * 0.55), c(0.115));
+      sheet(t, sleeve, onEnd(t, e, out(D * 0.55)), c(0.115).map(([u, v]): Pt => [u, v]), [e, 0, 0]);
+      hoop(t, "black", out(D * 0.55), c(0.08, 6), out(D - 0.07), c(0.08, 6));
+      // [z, y] rings: a rectangle whose corners are cut twice, its face a little crowned
+      const plate = (k: number): Pt[] => {
+        const [a, b, q] = [(w / 2) * k, (h / 2) * k, 0.09 * k];
+        const one: Pt[] = [[a, b - q], [a - q * 0.3, b - q * 0.3], [a - q, b]];
+        const up: Pt[] = [...one, ...one.map(([u, v]): Pt => [-u, v]).reverse()];
+        return [...up, ...up.map(([u, v]): Pt => [-u, -v])].map(([u, v]): Pt => [z + u, y + v]);
+      };
+      hoop(t, "headMetal", out(D - 0.075), plate(0.93), out(D - 0.03), plate(1));
+      hoop(t, "headMetal", out(D - 0.03), plate(1), head, plate(0.86));
+      sheet(t, "headMetal", onEnd(t, e, out(D - 0.075)), plate(0.93), [-e, 0, 0]);
+      sheet(t, "headMetal", onEnd(t, e, head), plate(0.86), [e, 0, 0]);
+      sheet(t, "steel", onEnd(t, e, head, 0.003), ngon(12, h * 0.3, 0, z, y) as Pt[], [e, 0, 0]);
+    }
+  });
+}
+
+/** The railwaymen's winged emblem, gilt, on a face looking along e at source x `at(z)`: `w` across the wings about (y, z). */
+export function wingedEmblem(t: Steam, e: number, at: (z: number) => number, y: number, z: number, w: number): void {
+  const P: Place = ([u, v]) => [t.X(at(z + u * w)) + e * 0.012, y + v * w, z + u * w];
+  t.m.scope("winged emblem", () => {
+    for (const s of [-1, 1]) sheet(t, "gilt", P, ([[0, -0.03], [0.1, 0.05], [0.5, 0.13], [0.42, -0.05], [0.2, -0.13], [0, -0.3]] as Pt[]).map(([u, v]): Pt => [s * u, v]), [e, 0, 0]);
+  });
+}
+
+/** An air reservoir lying across the engine, its domed end seen from the side: middle at source x and y, reaching |z| = `half`. */
+export function crossReservoir(t: Steam, mt: string, x: number, y: number, r: number, half: number): void {
+  t.m.scope("cross reservoir", () => {
+    const c = (k: number) => ngon(12, k, 0, t.X(x), y);
+    t.m.sweep(mt, "z", c(r), -half + 0.07, c(r), half - 0.07, false);
+    for (const s of [-1, 1]) t.m.sweep(mt, "z", c(r), s * (half - 0.07), c(r * 0.72), s * half, false);
+    for (const s of [-1, 1]) sheet(t, mt, ([u, v]) => [u, v, s * half], c(r * 0.72).map(([u, v]): Pt => [u, v]), [0, 0, s]);
+  });
 }

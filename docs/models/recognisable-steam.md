@@ -93,7 +93,27 @@ that engine at 46.7 px/m and, across it, on a head-on photograph (`assets/steam-
 
 ## csd-556-0
 
-Not redrawn yet.
+The freight "Stokr" 556.0506 with tender 935.2532 as it runs today (`generator/csd556.ts`, tender
+`generator/csd498Tender.ts`, `test/face-csd-556-0.test.ts`). No dimensioned drawing is free, so it is measured
+on nine photographs whose cameras were solved together on the wheels (`assets/steam-556-0/SOURCES.md`).
+
+- **Front**: a black door (radius 0.85 m) in a ring of 1.03, a red star at 3.09 m over the red plate (2.57), the
+  white hinge strap on the engine's left; the headlight stands on the ring at 3.70 m. On the platform two black
+  drums with gilt bands and the winged emblem, two lamps behind hoops on white legs with red arches, red marker rods.
+- **Deflectors**: long flat plates hung high and well ahead of the smokebox (x 0.61 - 3.05, 2.60 - 3.84 m), leaning
+  in to 1.31 m at the crown, black with a red line, Skoda's gilt roundel on them; daylight below.
+- **Roof line**: one long low chimney for the double Kylchap (1.05 x 0.59 m, top 4.49), two low round domes with the
+  square sand box and its fan of pipes between them, whistle, the hood running into the cab roof.
+- **Sides**: a white-edged board under a red line (2.34 m) with a white ladder down to the platform; five coupled
+  1.40 m drivers 1.65 m apart, red spokes under bare steel rods, the third driven; a red-lined cylinder casing;
+  crosswise air reservoirs behind the motion girder, lagged pipes under the firebox.
+- **Cab**: two large panes, a slotted strip over a red-lined panel with lion and plate, white foot, red grab rails.
+- **Tender**: the 498.1's tank and 2 + 3 axles with the rear photographed on this engine: plate high on the coal
+  body over a grille, a middle ladder, a red signal panel, two white-ringed lamps, a red beam with wide buffers.
+- **Shared parts**: the door, star, plates, domes, sand box and roundel of `generator/csdSteamParts.ts`, which gains
+  wide buffers, the winged emblem and the cross reservoir.
+- **Simplified**: counterweights are chord segments, not crescents; the expansion link is shorter than the real
+  one; the data lettering is left out; the pipework is a selection.
 
 ## csd-636
 
