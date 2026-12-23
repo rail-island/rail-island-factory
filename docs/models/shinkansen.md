@@ -212,6 +212,8 @@ combinations hashed before and after):
   plain slices): the N700S's canopy, valleys and wing crests, the E6's canopy cab; a livery sweep's `face` paints it on the face's
   front and corners too, not only its cab sides (the N700S's black canopy for JR Kyushu);
   `pantographCover` - a streamlined cover round the pantograph's base, the arm standing on its top;
+  a cab face's `own` draws the whole head in the series' own module instead; the profile, plan and bands then
+  shape only the distant model (the ICM Koploper's `nlIcmFace.ts`);
 - `jacobsInset` - the set rides on Jacobs bogies: in the train one bogie under each joint carries both
   cars (its rig support names both sections) and the cars' skirts are cut open at their inner
   ends; a lone car stands on its own bogie `jacobsInset` inside each inner end (the Giruno; the

@@ -12,7 +12,7 @@ import { MAT46 } from "./nlMat46.ts";
 import { MAT54 } from "./nlMat54.ts";
 import { PLAN_V } from "./nlPlanV.ts";
 import { DE1 } from "./nlDe1.ts";
-import { ICM } from "./nlIcm.ts";
+import { ICM, icmSeries } from "./nlIcm.ts";
 import { VIRM } from "./nlVirm.ts";
 import { DDZ, nsDdz, nsDdzLod } from "./nlDdz.ts";
 import { SGM, sgmGame, sgmSeries } from "./nlSgm.ts";
@@ -52,8 +52,8 @@ export function nsPlanV(v?: ParamValues): MeshBuilder { return buildSeries(PLAN_
 export function nsPlanVLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(PLAN_V, P.planV, v); }
 export function nsDe1(v?: ParamValues): MeshBuilder { return buildSeries(DE1, P.de1, v); }
 export function nsDe1Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(DE1, P.de1, v); }
-export function nsIcm(v?: ParamValues): MeshBuilder { return buildSeries(ICM, P.icm, v); }
-export function nsIcmLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICM, P.icm, v); }
+export function nsIcm(v?: ParamValues): MeshBuilder { return buildSeries(icmSeries(v), P.icm, v); }
+export function nsIcmLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(icmSeries(v), P.icm, v); }
 export function nsVirm(v?: ParamValues): MeshBuilder { return buildSeries(VIRM, P.virm, v); }
 export function nsVirmLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(VIRM, P.virm, v); }
 export function nsSgm(v?: ParamValues): MeshBuilder { return buildSeries(sgmSeries(v), P.sgm, v); }

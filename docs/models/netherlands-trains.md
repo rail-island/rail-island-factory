@@ -14,7 +14,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-mat54` | NS Mat '54 Hondekop | series, cab face (`nlMat54.ts`) | `unit`, `cars` 2 - 4, `livery` (`green`, `yellowGrey`) | 25.56 / 24.07 m (51.12 / 99.26 m); 140 km/h |
 | `proc-vehicle-ns-plan-v` | NS Plan V | series, cab face, centre coupler (`nlPlanV.ts`) | `unit`, `livery` (`yellowGrey`, `yellowBlue`) | two cars of 26.05 m; 140 km/h |
 | `proc-vehicle-ns-de1` | NS DE-I Blauwe Engel | series, diesel, single, cab face at the front only (`nlDe1.ts`) | - | 27.05 m; 57 t, 120 km/h |
-| `proc-vehicle-ns-icm` | NS ICM Koploper | series, cab face, raised cab (`nlIcm.ts`) | `unit`, `cars` 2 - 4, `livery` (`yellowBlue`, `yellowGrey`) | 27.05 / 26.5 m (80.6 / 107.1 m); 160 km/h |
+| `proc-vehicle-ns-icm` | NS ICM Koploper | series, own head and sides (`nlIcm.ts`, `nlIcmFace.ts`, `nlIcmCar.ts`) | `unit`, `cars` 2 - 4, `livery` (`yellowBlue`, `yellowGrey`) | 27.05 / 26.5 m (80.6 / 107.1 m); 160 km/h |
 | `proc-vehicle-ns-virm` | NS VIRM | series, double-deck, cab face, roof wells (`nlVirm.ts`) | `unit`, `cars` 2 - 6, `livery` (`yellowBlue`, `yellowGrey`) | 27.28 / 27.0 m, 4.67 m high; 1,608 / 2,412 kW, 160 km/h |
 | `proc-vehicle-ns-ddz` | NS DDZ | series, double-deck well, cab face, own lead car (`nlDdz.ts`) | `unit`, `cars` 3 - 6, `livery` (`yellowBlue`, `yellowGrey`) | mBk 21.39 m Bo'Bo'Bo', coaches 26.4 m, ABvk 26.9 m; 140 km/h |
 | `proc-vehicle-ns-sgm` | NS SGM Sprinter | series, cab face, centre coupler (`nlSgm.ts`) | `unit`, `cars` 2 - 3, `livery` (`yellowGrey`, `sprinter`) | 26.1 / 26.5 m cars; 1,280 kW a unit; 125 km/h |
@@ -85,14 +85,14 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   headlights, the silver apron's arch with the red Scharfenberg coupler. The rear end is
   square with the gangway (`cabFaceFrontOnly`), as 41 coupled to DE2 186 shows; its face is
   not photographed. The side's asymmetric luggage room from a projective fit. 57 t, 73 seats.
-- **ICM** (`nlIcm.ts`). ICMm 4011, 4012, 4013 and 4237, prototype 4002 and an unmodernised
-  unit; 80.6 / 107.1 m, 2.844 m, 4.65 m. The upright yellow front is the gangway door (two
-  leaves in a rubber frame as built, a closed seam on the ICMm), the lamp housings
-  0.24 x 0.32 m at 1.9 m wrapping the corners, the grilles, the Scharfenberg head in the chin's
-  recess. The cab stands on the roof as a narrow hump with a raked windscreen under a visor.
-  End cars 27.05 m and intermediate cars 26.5 m, two doors a side on each. The ICMm's blue
-  band ends in a half round 2 m behind the front (`lodEndPatches` keeps it in the distant
-  model). The single-arm pantograph is on the second car. The windscreen's rake is estimated.
+- **ICM** (`nlIcm.ts`). Cameras fitted to seven photographs give the head (`nlIcmFace.ts`): one
+  skin of matched rows for the tapering yellow front, the skirt scooped back to the bogie round
+  a wide coupler recess, and the grey hood with the raised cab, falling to the roof 10 m back.
+  `yellowBlue` is the rebuilt ICMm (4011, four cars 4237: closed panel, two round lamps, the
+  band's half round, displays); `yellowGrey` the unit as built (4064, four cars 4201: two gangway
+  leaves, one lamp glass, square band end, roller blind). A four-car unit's end car has other
+  roof grilles and no narrow window behind its door, so `icmSeries` picks the series by livery
+  and length. Both pantographs stand at the second car's rear end, one up.
 - **VIRM** (`nlVirm.ts`). NS's side drawings of the cars (20.85 px/m) and 9553, 8632, 9585 and
   a unit at Culemborg. End car 27.28 m, intermediate cars 27.0 m, 3.02 m wide, 4.67 m high.
   The yellow front upright to the four lamps, the coupler's black recess, the dark grey hood

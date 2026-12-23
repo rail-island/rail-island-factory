@@ -1,7 +1,7 @@
 # NS ICM Koploper source references
 
 **Covers** - provenance of the NS ICM Koploper model (`proc-vehicle-ns-icm`): the photographs and the published figures.
-**Code** - `generator/nlIcm.ts`
+**Code** - `generator/nlIcm.ts`, `generator/nlIcmFace.ts`, `generator/nlIcmCar.ts`
 **See also** - [the reference](../../docs/models/netherlands-trains.md)
 
 ## Photographs
@@ -18,6 +18,12 @@ Downloaded from Wikimedia Commons at 1280 px wide (`pnpm refs:fetch`), from the 
 | `photo-icm-bij-diepenveen.jpg` | ICM bij Diepenveen.jpg | https://commons.wikimedia.org/wiki/File:ICM_bij_Diepenveen.jpg | Martijnvanvulpen | CC BY-SA 3.0 | an unmodernised ICM-III: the two-leaf gangway door in its rubber frame, the grey-blue window band ending square behind the face (`yellowGrey`), the single-arm pantograph on the middle car |
 | `photo-ns-4002.jpg` | NS 4002.JPG | https://commons.wikimedia.org/wiki/File:NS_4002.JPG | Spoorjan | CC BY-SA 3.0 | prototype 4002 in 1977: the as-built front and its door, the band ending square |
 | `photo-duivendrecht-station-in-2005-met-icm-trein-langs-perron.jpg` | Duivendrecht station in 2005 met ICM trein langs perron.jpg | https://commons.wikimedia.org/wiki/File:Duivendrecht_station_in_2005_met_ICM_trein_langs_perron.jpg | Picture taken by MartinD (Martin van Dalen) | CC BY-SA 2.5 nl | head-on with the gangway door (2005): its two leaves, the lamps, the marker lamp on the cap |
+| `photo-deventer-4084-end-car.jpg` | 20240528 Niederlande Nederlandse Spoorwegen NS Koploper ICM Deventer Treinstel 4084 Endwagen.jpg | https://commons.wikimedia.org/wiki/File:20240528_Niederlande_Nederlandse_Spoorwegen_NS_Koploper_ICM_Deventer_Treinstel_4084_Endwagen.jpg | Bvcmz248.5 | CC0 | 4084 broadside: the underfloor (tanks, boxes, treads) and the bogies at the inner end |
+| `photo-deventer-4084-gangway-pantograph.jpg` | 20240528 Niederlande Nederlandse Spoorwegen NS Koploper ICM Deventer Treinstel 4084 Wagenübergang Stromabnehmer.jpg | https://commons.wikimedia.org/wiki/File:20240528_Niederlande_Nederlandse_Spoorwegen_NS_Koploper_ICM_Deventer_Treinstel_4084_Wagen%C3%BCbergang_Stromabnehmer.jpg | Bvcmz248.5 | CC0 | 4084: the car ends, the two pantographs at the second car's rear end, the louvre over the rear door |
+| `photo-hengelo-2024-end-car.jpg` | 20240726 Niederlande Hengelo Koploper NS Nederlandse Spoorwegen.jpg | https://commons.wikimedia.org/wiki/File:20240726_Niederlande_Hengelo_Koploper_NS_Nederlandse_Spoorwegen.jpg | Bvcmz248.5 | CC0 | a four-car unit's end car from the driver's side, camera fitted: the crew's door and its rails, the door frames, the three roof grilles, the hump's slope |
+| `photo-gouda-2013-169.jpg` | 13-06-27-gouda-by-RalfR-169.jpg | https://commons.wikimedia.org/wiki/File:13-06-27-gouda-by-RalfR-169.jpg | Ralf Roletschek | CC BY 3.0 | ICMm 4035 nearly head-on, camera fitted: the panel, the windscreen and visor, the headlight, the skirt's opening and the coupler |
+| `photo-gouda-2013-164.jpg` | 13-06-27-gouda-by-RalfR-164.jpg | https://commons.wikimedia.org/wiki/File:13-06-27-gouda-by-RalfR-164.jpg | Ralf Roletschek | CC BY 3.0 | ICMm at Gouda, camera fitted: the front and the left side's windows |
+| `photo-icm-koploper-4064-utrecht-centraal.jpg` | ICM Koploper 4064 Utrecht Centraal.JPG | https://commons.wikimedia.org/wiki/File:ICM_Koploper_4064_Utrecht_Centraal.JPG | Maurits90 | CC BY-SA 3.0 | 4064 as built (the running number of `yellowGrey`), camera fitted: the gangway leaves, one lamp glass, the band's square end, the destination box |
 
 ## Published figures
 
