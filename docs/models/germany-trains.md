@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts`, `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts`, `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deV200.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -27,7 +27,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | `proc-vehicle-drg-e18` | DRG E 18 | box locomotive, own profile and running gear (`deE18.ts`) | - | 1'Do1', 16.92 m, 1.6 m drivers, 3,040 kW, 150 km/h |
 | `proc-vehicle-drg-e94` | DRG E 94 | box locomotive centre body + own hood shells (`deE94.ts`) | - | Co'Co' crocodile, 18.6 m, 3,300 kW, 90 km/h |
 | `proc-vehicle-db-v200` | DB V 200 | box locomotive, own profile (`deV200.ts`), diesel | `livery` (`dbRed`, `orientRed`) | B'B', 18.53 m, 4.16 m high, bogies 11.5 m apart, 2 x 810 kW, 140 km/h |
-| `proc-vehicle-db-218` | DB 218 | box locomotive, own profile (`deBr218.ts`), diesel | `livery` (`purpleRed`, `orientRed`, `trafficRed`) | B'B', 16.4 m, bogies 8.6 m apart, 1,840 kW, 140 km/h |
+| `proc-vehicle-db-218` | DB 218 | own skin and body (`deBr218.ts`), diesel | `livery` (`purpleRed`, `orientRed`, `trafficRed`) | B'B', 16.4 m, bogies 8.6 m apart, 1,840 kW, 140 km/h |
 | `proc-vehicle-drg-01` | DRG 01 | steam, own spec (`deSteam01.ts`) | `unit` | 2'C1' h2, 2.0 m drivers, Wagner deflectors, 2'2' T 32 tender, 23.94 m; 1,670 kW, 130 km/h |
 | `proc-vehicle-dr-52` | DR 52 | steam, own spec (`deSteam52.ts`) | `unit` | 1'E, 1.4 m drivers, the 52.80 rebuild with the T 30 tub tender, 22.975 m; 1,192 kW, 80 km/h |
 | `proc-vehicle-kpev-p8` | Prussian P 8 | steam, own spec (`deSteamP8.ts`) | `unit`, `livery` (`kpev`, `drBlack`) | 2'C, 1.75 m drivers, T 21.5 tender, 18.585 m; 868 kW, 100 km/h |
@@ -159,11 +159,11 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   upper trim sweeping down to a V at the nose door; the raked windscreen with corner panes;
   oval headlights; per side the cab door, a louvred window and two large windows, the cab
   windows and radiator louvres above the waist; roof fans and silencers.
-- **BR 218** (`deBr218.ts`). A one-piece body with a cab at each end (the old model's centre
-  cab between two hoods was wrong). The skirt sweeping up to the beam, the lamp housing
-  standing proud, the grey apron, the raked two-pane windscreen; the side's cab window and
-  door, machine-room windows and grilles; two exhaust stacks. Purple red (218 209), orient
-  red with the pebble grey band (218 137), traffic red with the face band (218 400).
+- **BR 218** (`deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`). Measured through the solved cameras of
+  five photographs. One skin over three plan curves carries the family's crease, level across the face and rising along
+  the cab to the window band; the band's panes and grilles lie flush in it, its two sides differ, and each cab has a wide
+  window on the driver's side and a narrow one opposite. The top lamp stands in its own housing on the dome. Each livery
+  follows its engine: 218 209 has no exhaust hoods, 218 137 and 218 400 have the pair; lettering and brackets differ too.
 
 ### Steam
 
