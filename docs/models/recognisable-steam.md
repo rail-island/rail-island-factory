@@ -38,7 +38,28 @@ Not redrawn yet.
 
 ## csd-475-1
 
-Not redrawn yet.
+The "Slechticna" 475.179 of Decin with its tender 932.394, in the state of 2007 with the red star
+(`generator/csd475.ts`, `generator/csd475Tender.ts`, `test/face-csd-475-1.test.ts`). No free dimensioned drawing was
+found: measured on photographs whose cameras were solved together (`assets/steam-475-1/SOURCES.md`).
+
+- **Front**: a wide domed door (radius 0.88 m) with a white ring in its middle; on it a red star 1.1 m from point to
+  point with the locking wheel's five holes, below it the red plate with brass figures. A long white rail bent round the
+  engine's right side of the door, two white hinge straps on its left. The headlight at 4.10 m with the number in its
+  lit side windows, two white-ringed lamps between white hoop rails. On the engine's left only a tall box with
+  two brass bands and the depot's badge, on its right the turbo generator.
+- **Deflectors**: from a toe on the platform (x 1.5, y 1.22) along a slanting lower edge to the board, upright at 1.48 m
+  out to a crease at 3.47 m, then leaning in over the boiler to 0.87 m out at 4.34 m, so that the chimney
+  hardly shows. Black, red line inside the edges, Skoda's roundel, a red rail slanting down inside; ladders behind the toes.
+- **Sides**: red wheels in grey tyres, drivers of 1.75 m 1.90 m apart, plain grey rods, the second driven. The white edge
+  (2.57 - 2.68 m) under a red line from the deflectors to the cab, daylight between frames and boiler, four brass bands,
+  three low round domes, the middle one with four sand pipes a side, red handrails in two lengths.
+- **Cab**: panes on posts leaning in, two red rails in a slot, red-lined panel with state arms and plate, two long roof
+  openings a side, a sheet standing across the roof's rear edge, a red bar and red-edged steps below.
+- **Tender**: straight tank with rounded rear corners on two two-axle plate-framed bogies; the coal body rises to a
+  bulkhead with the white-lettered plate, its sides sweeping down in a hollow curve and running on as fins. Rear with
+  a hooped ladder, two maker's plates, two long red rails, three white-ringed lamps, red beam.
+- **Simplified**: the units part at x 15.72; the real cab roof laps about 0.2 m further over the tender. The chimney's place
+  (hidden on every photograph) and the crew's side of the backhead are assumed.
 
 ## csd-477-0
 
