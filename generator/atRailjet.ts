@@ -1,295 +1,121 @@
 // The OBB Railjet (Siemens Viaggio Comfort, 2008 -): a push-pull set of seven coaches - the driving
 // trailer Afmpz with its business and first class, the first-class Ampz, the restaurant car ARbmpz,
 // the economy coaches Bmpz and the coupling car Bmpvz - hauled by a 1116 / 1216 Taurus (its own design,
-// not drawn here). Drawn on the series kit (shinkansen.ts), unwired (`traction: "none"`): the driving
-// trailer is the series' end car with a cab face (seriesCab.ts) matched to the photographs in
-// assets/obb-railjet/ (SOURCES.md) - the buffer beam with the rectangular buffers, the red face leaning
-// back past the tall lamp housings to the big raked windscreen in its frame, the dark grey cap over it
-// carrying the roof lamp and the number, the cab side's black glass field (its front following the
-// windscreen's curve, its rear raked) and the small raked window behind it; the dark grey band's
-// rounded point ahead of the door. The coaches are the series' intermediate car (doors at both ends, the
-// display beside the first, ten panes in the black band) and the restaurant car its own series with
-// the restaurant's window pattern and the loading door. `unit` `train` is the set the driving trailer
-// leads (railjetTrain): 3 .. 7 cars, the restaurant car third (second in three), coaches to the rear.
+// not drawn here); CD's set has its restaurant car right behind the driving trailer. The series kit
+// (shinkansen.ts) gives the plain body, its windows and doors, unwired (`traction: "none"`); the cab is
+// drawn by atRailjetNose.ts, the paint, roof, skirts, underframe, bogies and gangways by atRailjetCar.ts,
+// on the surfaces of atRailjetSkin.ts, measured on the photographs in assets/obb-railjet/SOURCES.md.
+// `unit` `train` is the set the driving trailer leads (railjetTrain): 3 .. 7 cars, coaches to the rear.
 // Registered in atUnits.ts. See docs/models/austria-units.md.
-//
-// Heights over the rail. On the face, d behind its tip (the buffer beam's front); elsewhere d behind
-// the body's front end (the face's join, JOIN behind the tip). Positions along the driving trailer were
-// measured behind the buffer heads (0.45 m ahead of the tip) and are written as `dt(p)`.
 
-import { MeshBuilder } from "./meshBuilder.ts";
-import type { Pt } from "./sliceLoft.ts";
-import { sideLettering, sidePanel, type SliceBody } from "./sliceBody.ts";
+import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import { buildSeries, buildSeriesLod, drawSeriesCar, SERIES_GAP, seriesCarLod, seriesCarPalette, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
+import { buildSeriesLod, drawSeriesCar, SERIES_GAP, seriesCarLod, seriesCarPalette, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
 import { enumParam } from "./emuParts.ts";
 import { articulate } from "./tramKit.ts";
-import { block } from "./vehicleParts.ts";
 import { fitUnit } from "./lodUnits.ts";
 import type { LodSections } from "./lodKit.ts";
-
-/** Where the face meets the body: the cap has rounded down to the full 4.05 m roof. */
-const JOIN = 3.0;
-/** The buffer heads ahead of the tip (the beam's front). */
-const BUFFERS = 0.35;
-/** A position measured behind the driving trailer's buffer heads, as d behind its body's front end. */
-const dt = (p: number): number => p - BUFFERS - JOIN;
+import { BODY } from "./atRailjetSkin.ts";
+import { drawRailjetNose, JOIN as CAB_JOIN, REACH, type RailjetPaint } from "./atRailjetNose.ts";
+import { BOGIE, COACH_BODY, CONTROL_END, DOOR, DOOR_W, freeEnds, layoutOf, railjetBogie, railjetFittings, WINDOW_Y, type RailjetCar } from "./atRailjetCar.ts";
 
 /** Published figures (de.wikipedia "Railjet 1. Generation"): 26.85 m driving trailer, 26.50 m coaches, 2.825 m wide, 4.05 m high, bogie centres 19.0 m, 2.5 m wheelbase. */
 const DT_LENGTH = 26.85;
 const COACH_LENGTH = 26.5;
-const W = 2.825 / 2;
-const C = 4.05;
-const S = 3.5;
-/**
- * The side's paint: the dark grey ("umbra") band from the floor to just under the windows, red above;
- * the light grey skirt between the bogies up to the floor (1.25 m), the body's own skirt (cut open
- * over the bogies) reaching up to A, the strip above it a side field.
- */
-const A = 1.0;
-const FLOOR = 1.25;
-const BAND_TOP = 1.84;
-/** The window band (sill, head; St. Valentin's Bmpz photograph, about 88 px/m at its near end). */
-const WIN: readonly [number, number] = [1.95, 2.77];
 
-/**
- * The face's centre line (the side-on photograph near Pfarrwerfen and Wien Hbf's 80-90 728): the buffer
- * beam upright from the plough to 1.42 m, the red face set back 0.22 m over it and leaning back about 12
- * degrees past the lamps to the windscreen's foot (2.47 m, 0.48 m behind the tip), the windscreen raked
- * about 45 degrees to its head (3.45 m, 1.42 m back), the dark grey cap rounding over to the roof.
- */
-const PROFILE: Pt[] = [
-  [0.55, 0.06], [0.7, 0], [1.42, 0], [1.46, 0.22], [1.6, 0.25], [2.0, 0.33], [2.38, 0.43], [2.47, 0.48], [2.95, 0.95], [3.45, 1.42],
-  [3.6, 1.7], [3.75, 2.0], [3.88, 2.3], [3.97, 2.58], [4.02, 2.8], [C, JOIN],
-];
-/** The plan's corners: tight round the beam, rounder over the face and the windscreen, the cap rolling into the roof. */
-const CORNER: Pt[] = [[0.55, 0.2], [1.42, 0.22], [1.46, 0.3], [2.0, 0.34], [2.47, 0.4], [3.45, 0.55], [3.78, 0.7], [3.98, 0.6], [C, 0.3]];
-const DEPTH_TABLE: Pt[] = [[0.55, 0.25], [1.42, 0.3], [1.46, 0.5], [2.0, 0.6], [2.47, 0.8], [3.45, 1.0], [3.78, 0.9], [3.98, 0.5], [C, 0.05]];
-const edge = (pts: readonly Pt[], y: number): number => {
-  if (y <= pts[0]![0]) return pts[0]![1];
-  for (let i = 1; i < pts.length; i++) {
-    const [ya, da] = pts[i - 1]!, [yb, db] = pts[i]!;
-    if (y <= yb) return da + ((y - ya) / (yb - ya)) * (db - da);
-  }
-  return pts[pts.length - 1]![1];
-};
-/** The corner's depth by height, kept ahead of the join. */
-const CORNER_DEPTH: Pt[] = PROFILE.map(([y, d]): Pt => [y, Math.max(0.05, Math.min(JOIN - d - 0.02, edge(DEPTH_TABLE, y)))]);
-
-const mirror = (pts: readonly Pt[]): Pt[] => pts.map(([l, y]): Pt => [-l, y]).reverse();
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-
-/** The head lamp housing (viewer's right): a tall dark rectangle at the face's lower corner, its outer edge following the corner. */
-const HOUSING: Pt[] = [[0.88, 1.56], [1.2, 1.56], [1.23, 1.6], [1.23, 2.16], [1.2, 2.2], [0.88, 2.2], [0.86, 2.16], [0.86, 1.6]];
-
-const ROWS = [0.55, 0.62, 0.7, 1.42, 1.44, 1.46, 1.56, 2.2, 2.47, 3.45, 3.47, 3.6, 3.75, 3.88, 3.97, 4.02, C];
-
-/** The driving trailer's cab face. */
-const RAILJET_FACE: SeriesCabFace = {
-  // the skirt's cut over the leading bogie (4.3 m behind the buffers, reach 1.96 m) runs on into the face
-  wheelCut: { d: dt(4.3) + JOIN - 1.96, y: A },
-  dJoin: JOIN, dSide: 2.2, first: dt(6.45) + JOIN, roofFrom: 9, cols: [4, 2, 1, 1], tolerance: 0.06, wrap: false, reach: BUFFERS,
-  profile: PROFILE, corner: CORNER, cornerDepth: CORNER_DEPTH, rows: ROWS,
-  // the livery's own face bands (`front`)
-  bands: (l) => l.front ?? l.bands,
-  lodBands: [[0, 0.62, "face"], [0.62, 1.44, "beam"], [1.44, 2.47, "face"], [2.47, 3.45, "cabMask"], [3.45, 9, "cap"]],
-  lod: {
-    profile: [[0.55, 0.06], [0.7, 0], [1.42, 0], [1.46, 0.22], [2.47, 0.48], [3.45, 1.42], [3.75, 2.0], [3.97, 2.58], [C, JOIN]],
-    corner: [[0.55, 0.2], [1.46, 0.3], [2.47, 0.4], [3.45, 0.55], [3.78, 0.7], [C, 0.3]],
-    rows: [0.55, 0.7, 1.42, 1.46, 2.0, 2.47, 3.0, 3.45, 3.78, 3.98, C],
-    cornerDepth: [[0.55, 0.25], [1.46, 0.5], [2.47, 0.8], [3.45, 1.0], [3.78, 0.9], [3.98, 0.5], [C, 0.05]],
-  },
-  lodGlass: { hw: 1.15, y: [2.5, 3.42] },
-  // the windscreen: one wide pane in a dark frame
-  masks: [{ lat: [-1.22, 1.22], y: [2.46, 3.47], r: 0.1, mat: "cabMask" }],
-  panes: [{ lat: [-1.17, 1.17], y: [2.51, 3.42], r: 0.08, mat: "screen" }],
-  fields: [{ mat: "lampG", pts: HOUSING }, { mat: "lampG", pts: mirror(HOUSING) }],
-  // the beam's dark grey round the cab's lower corners and sides, over the skirt's paint
-  paint: [{ mat: "beam", front: [[0.63, -9], [A, -9]], back: [[0.63, 9], [A, 9]] }],
-  decals: [
-    // the grab rail across the face under the windscreen
-    { mat: "rubber", pts: box(-1.0, 1.0, 2.36, 2.39), fine: 1 },
-  ],
-  // the head lamp over the tail lamp in each housing
-  lamps: [[1.05, 1.98, 0.12, "lampHead"], [1.05, 1.7, 0.07, "lampRed"], [-1.05, 1.98, 0.12, "lampHead"], [-1.05, 1.7, 0.07, "lampRed"]],
-  roofLamp: [0, 3.7, 0.08],
-  number: { lat: 0.2, y: 3.56, h: 0.08, mat: "faceText" },
-  texts: [{ text: "railjet", lat: 0.62, y: 2.12, h: 0.1, mat: "faceText" }],
-  // the wipers parked at the screen's foot, rising toward the centre pillar
-  wipers: [[[0.05, 2.56], [-0.25, 3.3]], [[-0.45, 2.56], [-0.75, 3.3]]],
+/** The body family's figures the new Nightjet's own series (atNightjet.ts) starts from: the section, the buffers, the SF 400 bogies. */
+export const RAILJET = {
+  W: 2.825 / 2, Y: 1.15, S: 3.5, C: 4.05, lean: 0.96, B: 0.58, A: 1.0,
+  nose: NO_NOSE, windscreen: [0, 0, 0, 0] as [number, number, number, number], lamps: [0, 0] as [number, number],
+  endCoupler: "buffers" as const, bufferHeadShape: "rect" as const, couplerY: 1.05,
+  bogieCentres: 19.0, wheelR: 0.46, wheelbase: 2.5, traction: "none" as const,
 };
 
 // ---------------------------------------------------------------------------
-// Liveries
+// Liveries and series. The kit's own cab face is left open; it serves the distant model.
 
-const RED = "#cf1220";
-const UMBRA = "#4a4b4a";
-const SILVER = "#c5c8ca";
-const CAP = "#3e4043";
+const NUMBER: Record<RailjetPaint, string> = { obb: "80-90 728", cd: "80-91 005" };
+const glassOf = (color: string): MaterialSpec => ({ color, metallic: 0.3, roughness: 0.1, glass: true });
+const lampOf = (color: string, role: "head" | "tail"): MaterialSpec => ({ color, roughness: 0.22, lamp: { role } });
 
-/** The cab side: one black glass field (its front following the windscreen's curve, its rear raked) and the small raked window behind it. */
-const CAB_FIELD = { front: [[2.51, 1.15], [2.8, 1.25], [3.1, 1.55], [3.35, 2.05]] as Pt[], back: [[2.51, 2.2], [2.69, 3.3], [3.35, 3.52]] as Pt[] };
-const CAB_SMALL = { front: [[2.83, 3.62], [3.26, 3.62]] as Pt[], back: [[2.83, 3.8], [3.26, 4.2]] as Pt[] };
-/** The dark grey band's rounded point ahead of the door, 1.45 m up (Wien Hbf, 80-90 728): everything ahead of it red down to the skirt. */
-const BAND_POINT: Pt[] = [[A, 6.0], [FLOOR, 5.0], [1.3, 4.6], [1.38, 3.9], [1.45, 3.6], [1.52, 3.8], [1.62, 4.4], [1.74, 5.3], [BAND_TOP, 6.2]];
+const SHARED: Record<string, MaterialSpec> = {
+  glass: glassOf("#232a31"), cabGlass: glassOf("#2b343d"), screenGlass: glassOf("#56666f"), lampPane: glassOf("#66727a"), roofLampPane: glassOf("#8a9499"),
+  cabBlack: c("#121417", 0.25), band: c("#1d2023", 0.25), paneFrame: c("#53585b", 0.45), frameThin: c("#8b9093", 0.45), mask: c("#26282b", 0.35), lampFrame: c("#33373a", 0.4), lampRim: c("#c3c8ca", 0.3),
+  lampHead: lampOf("#f6f1de", "head"), lampRed: lampOf("#8e2a26", "tail"), display: c("#d9b566", 0.4), seamDark: c("#232527", 0.7), faceText: c("#f3f3f1", 0.4),
+  beamDark: c("#3f4346", 0.6), beamPlate: c("#5c6063", 0.6), bufferPlate: c("#55595b", 0.55), bufferPad: c("#3c4043", 0.7), hook: c("#2a2c2e", 0.7), hose: c("#5a5d5f", 0.6), cavity: c("#141517", 0.9), boxGrey: c("#77797a", 0.6), railMat: c("#7d8184", 0.45),
+  rubberDark: c("#1b1c1e", 0.75), cockRed: c("#c3202a", 0.5), cockYellow: c("#e3b31c", 0.5), ploughEdge: c("#dca01d", 0.55),
+  skirtG: c("#c9cccd", 0.4), skirtFoot: c("#8b8574", 0.75), skirtSeam: c("#8d9193", 0.6), slat: c("#8f9391", 0.6), signRed: c("#dd2027", 0.45), signDark: c("#3a1214", 0.6), buttonPale: c("#d8dbdc", 0.45), aerialPale: c("#d5d6cf", 0.5),
+  under: c("#232527", 0.85), caseGrey: c("#63676a", 0.6), caseDark: c("#33373a", 0.75), bogieFrame: c("#50524f", 0.7), bogieLight: c("#707168", 0.65), damper: c("#7b8184", 0.5), damperPale: c("#7f919c", 0.45), caliper: c("#a5aaac", 0.4), rubberSpring: c("#1a1b1d", 0.85), tread: c("#6c6761", 0.45), wheelPlate: c("#4c4a47", 0.7),
+  gangway: c("#2b2d2f", 0.85), gangwayRib: c("#44484a", 0.75),
+};
 
-/** The light grey skirt's top between the bogies, from the skirt's cut (reach 1.96 m) up to the floor: the driving trailer's from its door back. */
-const quad = (d0: number, d1: number): Pt[] => [[d0, A - 0.01], [d1, A - 0.01], [d1, FLOOR], [d0, FLOOR]];
-const skirtTop = (mat: string): ShinkansenLivery["sideFields"] => ({
-  end: [{ mat, pts: quad(dt(7.5), dt(4.3) + 19.0 - 1.96) }],
-  middle: [{ mat, pts: quad(3.5 + 1.96, 22.5 - 1.96) }],
+/** OBB: two reds, two greys, the light grey ribbed roof, the dark grey cap over the windscreen. */
+const OBB_PAINT: ShinkansenLivery = {
+  title: "OBB", number: "",
+  palette: {
+    ...SHARED, face: c("#c8161f", 0.35), plain: c("#c8161f", 0.35), red: c("#c8161f", 0.35), redB: c("#ea2a2c", 0.35), greyL: c("#57686f", 0.4), greyD: c("#41474a", 0.4), roofG: c("#b4babb", 0.55), groove: c("#6b7071", 0.7), grooveSide: c("#7e0f16", 0.6),
+    cap: c("#474c51", 0.4), capText: c("#e6e7e6", 0.4), letterRed: c("#f03a36", 0.4), outlinePale: c("#a4a9aa", 0.45), orange: c("#f08a1d", 0.45), plough: c("#8f3a34", 0.65),
+  },
+  bands: [[0, 1.81, "greyD"], [1.81, 1.955, "greyL"], [1.955, 2.25, "redB"], [2.25, 9, "red"]], endCarDoorsEach: [[[0, 1.72, "greyD"], [1.72, 1.955, "greyL"], [1.955, 2.25, "redB"], [2.25, 9, "red"]], undefined],
+  roof: "roofG", skirt: "greyD",
+  lodSides: [[0, 1.955, "greyD"], [1.955, 9, "red"]], lodSideFields: { end: [{ d: [0, 4.2], bands: [[0, 9, "red"]] }] },
+};
+/** CD: sky blue between a white line and a navy one, light grey below, a navy roof; navy doors and cab behind the white arch; the yellow first-class line. */
+const CD_PAINT: ShinkansenLivery = {
+  title: "CD", number: "",
+  palette: {
+    ...SHARED, face: c("#203a80", 0.35), plain: c("#2a8ad6", 0.35), sky: c("#2a8ad6", 0.35), navy: c("#1f3672", 0.35), white: c("#eff1f2", 0.35), greyS: c("#c6cacc", 0.4), roofG: c("#33508f", 0.5), groove: c("#182a5c", 0.65), grooveSide: c("#182a5c", 0.65),
+    cap: c("#203a80", 0.35), letterNavy: c("#1f3672", 0.4), letterSky: c("#2a8ad6", 0.4), yellow: c("#e9c21d", 0.45), plough: c("#22386f", 0.5),
+  },
+  bands: [[0, 1.78, "greyS"], [1.78, 1.92, "navy"], [1.92, 9, "sky"]], doors: [[0, 9, "navy"]], roof: "roofG", skirt: "greyS",
+  lodSides: [[0, 1.85, "greyS"], [1.85, 9, "sky"]], lodSideFields: { end: [{ d: [0, 0.75], bands: [[0, 9, "navy"]] }] },
+};
+
+/** The kit's face: open, the cab its fitting; the distant model's on the measured centre line. */
+const OPEN_FACE = (paint: RailjetPaint): SeriesCabFace => ({
+  dJoin: CAB_JOIN - REACH, dSide: CAB_JOIN - REACH, first: 6.345 - REACH, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[BODY.B, CAB_JOIN - REACH], [BODY.C, CAB_JOIN - REACH]], corner: [[BODY.B, 0.5], [BODY.C, 0.5]], rows: [BODY.B, BODY.C],
+  bands: () => [[0, 9, NOSE_HOLE]], panes: [], lodGlass: { hw: 0.95, y: [2.6, 3.36] },
+  fittings: (m, n) => drawRailjetNose(m, (d) => n.s.xTip - (d - REACH), paint, NUMBER[paint]),
+  lodBands: paint === "obb" ? [[0, 1.37, "beamDark"], [1.37, 2.4, "red"], [2.4, 9, "cap"]] : [[0, 1.37, "beamDark"], [1.37, 9, "navy"]],
+  lod: { profile: [[BODY.B, 0], [1.37, 0], [2.41, 0.27], [3.42, 0.71], [3.77, 1.14], [BODY.C, 1.9]], corner: [[BODY.B, 0.35], [3.42, 0.4], [BODY.C, 0.4]], cornerDepth: [[BODY.B, 0.7], [3.42, 0.6], [BODY.C, 0.15]], rows: [BODY.B, 1.37, 2.41, 3.42, 3.77, BODY.C] },
 });
 
-/** The palette both liveries share: glass, lamps, the beam. */
-const common: ShinkansenLivery["palette"] = {
-  cabMask: c("#1b1c1e", 0.3), screen: c("#2f3a43", 0.08), lampG: c("#2a2c2f", 0.3), beam: c("#45474a", 0.6), under: c("#2a2c2f", 0.85),
-  band: c("#141516", 0.25), display: c("#d8a84a", 0.3), faceText: c("#f2f2f2", 0.4), lettering: c("#e8e8e8", 0.4),
-  // the buffers, coupling and running gear dark, as on the photographs (not bright steel)
-  steel: c("#4a4c4f", 0.5),
-};
-
-/**
- * OBB: red above the windows and in the black band's pillars, the umbra grey band under the windows
- * from the floor, the light grey skirt between the bogies, a light grey roof; the driving trailer's red
- * face over the dark grey beam, its dark grey cap over the windscreen carried back over the cab roof.
- */
-function obbLivery(number: string): ShinkansenLivery {
+const paintOf = (key: string): RailjetPaint => (key === "cd" ? "cd" : "obb");
+/** One kind of car in one livery on the kit; the control car is its series' end car, whose intermediate car is the coach. */
+function drawnSeries(paint: RailjetPaint, car: RailjetCar): ShinkansenSeries {
+  const kind = (k: RailjetCar, off: number): { doors: Array<readonly [number, number, number]>; windows: Array<readonly [number, number]> } => {
+    const l = layoutOf(k, paint), mid = (k === "control" ? CONTROL_END : COACH_BODY) / 2;
+    return { doors: l.doors.map((d): readonly [number, number, number] => [d[0] - off, d[1] - off, d[0] < mid ? 1 : -1]), windows: l.windows.map((d): readonly [number, number] => [d[0] - off, d[1] - off]) };
+  };
+  const middle: RailjetCar = car === "control" ? "economy" : car;
   return {
-    title: "OBB", number,
-    palette: { ...common, bigText: c("#9a9c9d", 0.4), red: c(RED), redLine: c("#e4232c"), umbra: c(UMBRA, 0.45), skirtG: c(SILVER, 0.35), roofG: c("#b3b7ba", 0.55), cap: c(CAP, 0.4), face: c(RED) },
-    // the brighter red line between the grey band and the windows
-    bands: [[0, BAND_TOP, "umbra"], [BAND_TOP, WIN[0], "redLine"], [WIN[0], 9, "red"]],
-    front: [[0, 0.62, "red"], [0.62, 1.44, "beam"], [1.44, 3.47, "red"], [3.47, 9, "cap"]],
-    roof: "roofG", skirt: "skirtG", sideFields: skirtTop("skirtG"),
-    frontRoof: "cap", capSlope: { y: S - 0.05, d: [0, 0.2, 0.7] },
-    endSweeps: [
-      { mat: "red", front: [[A, -9], [BAND_TOP, -9]], back: BAND_POINT },
-      { mat: "cabMask", face: true, ...CAB_FIELD },
-      { mat: "cabMask", face: true, ...CAB_SMALL },
-    ],
-    endLettering: [{ text: "railjet", d: dt(4.9), y: 3.05, h: 0.13, mat: "faceText" }],
+    endLength: DT_LENGTH, midLength: COACH_LENGTH, W: BODY.W, Y: BODY.Y, S: BODY.S, C: BODY.C, lean: BODY.lean, B: BODY.B, A: BODY.A, arc: BODY.arc, tiltSection: { wa: 0.997, wl: 0.9947, roofPower: BODY.power },
+    nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: OPEN_FACE(paint), endCoupler: "buffers", bufferGap: REACH, couplerY: 1.05,
+    windows: [WINDOW_Y], windowW: 1.45, pitch: 1.87, windowCornerR: 0.09, windowFrameMat: "paneFrame", door: DOOR, doorW: DOOR_W, doorGlassW: 0.38, doorGlassR: 0.17,
+    layout: { end: kind("control", CAB_JOIN), middle: kind(middle, 0) },
+    bogieCentres: 19.0, wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, endBogies: [4.1 - CAB_JOIN, 23.1 - CAB_JOIN], drawBogie: railjetBogie, wholeSkirt: true,
+    // the number stands on the cab alone, drawn with it
+    traction: "none", cars: [4, 7], numberAt: [0, 1.2, 0.1],
+    fittings: (m, _b, X, at) => railjetFittings(m, (d) => X(at.end ? d - CAB_JOIN : d), at.end ? "control" : middle, paint),
+    liveries: { obb: OBB_PAINT, cd: CD_PAINT }, weight: { end: 61, middle: car === "restaurant" ? 60 : 59 }, power: 0, maxspeed: 230,
   };
 }
+const CAR_KINDS: RailjetCar[] = ["control", "first", "economy", "restaurant"];
+const seriesSet = (paint: RailjetPaint): Record<RailjetCar, ShinkansenSeries> => ({ control: drawnSeries(paint, "control"), first: drawnSeries(paint, "first"), economy: drawnSeries(paint, "economy"), restaurant: drawnSeries(paint, "restaurant") });
+/** The cars of both sets, by livery and kind. */
+export const RAILJET_SETS: Record<RailjetPaint, Record<RailjetCar, ShinkansenSeries>> = { obb: seriesSet("obb"), cd: seriesSet("cd") };
 
-const SKY = "#2b86d1";
-/** The CD front's back edge on the driving trailer's sides: from the cant rail behind the cab side window down to the face's lower corners. */
-const CD_LINE: Pt[] = [[A, 0.45], [1.6, 0.6], [2.2, 0.95], [2.8, 1.35], [3.2, 1.75], [3.48, 2.2]];
-const NAVY = "#1f3d7a";
-
-/**
- * CD: sky blue round the windows with a white line at the cant rail and a navy line under the band,
- * light grey below, a navy roof; the driving trailer's navy front and cap, swept back behind the cab
- * side window to a white line that runs down to the face's lower corners.
- */
-function cdLivery(number: string): ShinkansenLivery {
-  return {
-    title: "CD", number,
-    palette: { ...common, bigText: c("#c9cdd0", 0.4), sky: c(SKY), navy: c(NAVY, 0.4), white: c("#f3f4f4", 0.4), greyL: c("#d6d9db", 0.4), skirtG: c("#b9bdc0", 0.4), roofG: c(NAVY, 0.5), cap: c(NAVY, 0.4), face: c(NAVY, 0.4) },
-    bands: [[0, BAND_TOP, "greyL"], [BAND_TOP, 1.92, "navy"], [1.92, 3.42, "sky"], [3.42, 9, "white"]],
-    front: [[0, 0.62, "navy"], [0.62, 1.44, "beam"], [1.44, 9, "navy"]],
-    roof: "roofG", skirt: "skirtG", sideFields: skirtTop("skirtG"), doors: [[0, 9, "navy"]],
-    frontRoof: "cap", capSlope: { y: S - 0.05, d: [0, 0.2, 0.7] },
-    endSweeps: [
-      // the navy front swept back over the cab sides behind a white line from the cant rail down to the face's corners
-      { mat: "navy", front: [[A, -9], [3.48, -9]], back: CD_LINE },
-      { mat: "white", front: CD_LINE, back: CD_LINE.map(([y, d]): Pt => [y, d + 0.14]) },
-      // the navy sweep low along the driving trailer's flanks, tapering back under the band
-      { mat: "navy", front: [[A, 0.6], [1.6, 0.75], [BAND_TOP, 0.95]], back: [[A, 3.6], [1.3, 5.2], [1.5, 7.0], [1.7, 8.8], [BAND_TOP, 10.4]] },
-      { mat: "cabMask", face: true, ...CAB_FIELD },
-      { mat: "cabMask", face: true, ...CAB_SMALL },
-    ],
-    endLettering: [{ text: "railjet", d: dt(6.0), y: 3.05, h: 0.13, mat: "white" }],
-  };
+/** One car centred on x = 0, its ends `front` and `rear` standing free or against a neighbour. */
+function drawRailjetCar(m: MeshBuilder, paint: RailjetPaint, car: RailjetCar, front: boolean, rear: boolean): void {
+  const end = car === "control", at = end ? DT_LENGTH / 2 : COACH_LENGTH / 2 - SERIES_GAP;
+  drawSeriesCar(m, RAILJET_SETS[paint][car], paint, { end, pantograph: false });
+  freeEnds(m, (d) => at - d, car, front, rear);
 }
-
-// ---------------------------------------------------------------------------
-// Layouts and fittings
-
-/** The driving trailer's body behind the join and an intermediate car's. */
-const DT_BODY = DT_LENGTH - SERIES_GAP - BUFFERS - JOIN;
-const COACH_BODY = COACH_LENGTH - 2 * SERIES_GAP;
-
-/** A row of n panes w wide and `pitch` apart, the first from d0. */
-const row = (d0: number, n: number, w: number, pitch: number): Array<readonly [number, number]> =>
-  Array.from({ length: n }, (_, i) => [d0 + i * pitch, d0 + i * pitch + w] as const);
-
-/**
- * The driving trailer (80-90 728 at Wien Hbf, 80-90 727 at Guntramsdorf; a projective fit along the car
- * on its bogie centres): the door 6.45 - 7.45 m behind the buffers, nine panes in the black band
- * from 8.4 m, the rear door at the inner end; the small dark square (the WC's) 5.2 - 5.7 m back.
- */
-const DT_LAYOUT = {
-  doors: [[dt(6.45), dt(7.45), -1], [DT_BODY - 1.4, DT_BODY - 0.4, 1]] as Array<readonly [number, number, number]>,
-  windows: row(dt(8.6), 9, 1.55, 1.8),
-};
-/** The economy coach (Bmpz 73 81 22-90 553-7 at St. Valentin): a door at each end, the reservation display beside the first, ten 1.5 m panes 1.88 m apart. */
-const COACH_LAYOUT = {
-  doors: [[0.6, 1.6, -1], [COACH_BODY - 1.6, COACH_BODY - 0.6, 1]] as Array<readonly [number, number, number]>,
-  windows: row(3.75, 10, 1.5, 1.88),
-};
-/**
- * The restaurant car (ARbmpz; seen only far off at Guntramsdorf and Pfarrwerfen): the passenger door at
- * its front end, the first-class section's three panes, a short pane at the wheelchair space, the
- * restaurant's four wider-spaced panes, the kitchen's blank wall and the catering loading door at the rear.
- */
-const REST_LAYOUT = {
-  doors: [[0.6, 1.6, -1], [COACH_BODY - 1.6, COACH_BODY - 0.6, 1]] as Array<readonly [number, number, number]>,
-  windows: [...row(3.4, 3, 1.5, 1.9), [9.6, 10.4] as const, ...row(11.6, 4, 1.5, 2.15)],
-};
-
-/** The black band behind every car's panes, from the first pane to the last; the display beside the coach's first door. */
-function fittings(layout: { doors: ReadonlyArray<readonly [number, number, number]>; windows: ReadonlyArray<readonly [number, number]> }, display: boolean, cls: string) {
-  return (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void => {
-    const own = car.end ? DT_LAYOUT : layout;
-    const w = own.windows;
-    m.scope("window band", () => { for (const sd of [1, -1]) sidePanel(m, b, X, sd, "band", w[0]![0] - 0.12, w[w.length - 1]![1] + 0.12, WIN[0] - 0.03, WIN[1] + 0.03, 0.003, 0.003); });
-    if (car.end) m.scope("wc window", () => { for (const sd of [1, -1]) { sidePanel(m, b, X, sd, "cabMask", dt(5.2), dt(5.7), 2.3, 2.8, 0.004, 0.03); sidePanel(m, b, X, sd, "display", dt(5.28), dt(5.62), 2.38, 2.72, 0.01, 0.004); } });
-    else if (display) m.scope("display", () => { for (const sd of [1, -1]) { sidePanel(m, b, X, sd, "cabMask", 2.7, 3.3, 2.3, 2.65, 0.004, 0.03); sidePanel(m, b, X, sd, "display", 2.76, 3.24, 2.36, 2.59, 0.01, 0.004); } });
-    // each door leaf's dark frame in the body, and the class sign (a dark plate with the white numeral) beside it toward the car's middle
-    m.scope("door frames", () => {
-      const [y0, y1] = [RAILJET.door[0], RAILJET.door[1]], t = 0.035, mid = (car.end ? DT_BODY : car.length) / 2;
-      for (const sd of [1, -1]) for (const [d0, d1] of own.doors) {
-        sidePanel(m, b, X, sd, "cabMask", d0 - t, d0, y0, y1 + t, 0.004, 0.003);
-        sidePanel(m, b, X, sd, "cabMask", d1, d1 + t, y0, y1 + t, 0.004, 0.003);
-        sidePanel(m, b, X, sd, "cabMask", d0, d1, y1, y1 + t, 0.004, 0.003);
-        const e = (d0 + d1) / 2 < mid ? d1 + 0.1 : d0 - 0.36;
-        sidePanel(m, b, X, sd, "cabMask", e, e + 0.26, 2.42, 2.74, 0.004, 0.003);
-        sideLettering(m, b, X, sd, car.end ? "1" : cls, e + 0.13, 2.47, 0.22, "faceText", 0.008, 0.035);
-      }
-    });
-    // the big outlined "railjet" on the grey band (OBB; the CD paint keeps it in the band's own grey)
-    m.scope("railjet lettering", () => { for (const sd of [1, -1]) sideLettering(m, b, X, sd, "railjet", car.end ? DT_BODY / 2 + 1.5 : car.length / 2, 1.3, 0.5, "bigText", 0.004, 0.045); });
-    // the underfloor equipment between the bogies, behind the skirt
-    m.scope("underfloor", () => {
-      const [t0, t1] = [Math.min(car.trucks[0]!, car.trucks[1]!), Math.max(car.trucks[0]!, car.trucks[1]!)];
-      const [x0, x1] = [X(t0 + 2.0), X(t1 - 2.0)];
-      block(m, "under", Math.min(x0, x1), Math.max(x0, x1), 0.62, A - 0.02, -W * 0.8, W * 0.8);
-    });
-  };
-}
-
-/** The driving trailer and the coaches. */
-export const RAILJET: ShinkansenSeries = {
-  endLength: DT_LENGTH, midLength: COACH_LENGTH, W, Y: 1.15, S, C, lean: 0.96, B: 0.58, A,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: RAILJET_FACE,
-  endCoupler: "buffers", bufferGap: BUFFERS, bufferHeadShape: "rect", couplerY: 1.05,
-  windows: [WIN], windowW: 1.5, pitch: 1.88,
-  // the single-leaf plug doors: sill at the lowest step, the leaf's narrow window rounded at both ends
-  door: [1.02, 2.98, 1.25, 2.68], doorW: 1.0, doorGlassW: 0.26, doorGlassR: 0.13,
-  layout: { end: DT_LAYOUT, middle: COACH_LAYOUT },
-  // the SF 400 bogies: 19.0 m apart, 2.5 m wheelbase, 920 mm wheels; the driving trailer's leading one 4.3 m behind its buffers
-  bogieCentres: 19.0, wheelR: 0.46, wheelbase: 2.5, endBogies: [dt(4.3), dt(4.3) + 19.0],
-  traction: "none", cars: [4, 7],
-  numberAt: [DT_BODY / 2 - 4.0, 1.38, 0.09],
-  fittings: fittings(COACH_LAYOUT, true, "2"),
-  liveries: { obb: obbLivery("80-90 728"), cd: cdLivery("80-91 005") },
-  weight: { end: 61, middle: 59 }, power: 0, maxspeed: 230,
-};
-/** The restaurant car: the coaches' series with its own layout. */
-const RAILJET_REST: ShinkansenSeries = { ...RAILJET, layout: { end: DT_LAYOUT, middle: REST_LAYOUT }, fittings: fittings(REST_LAYOUT, false, "1"), weight: { end: 61, middle: 60 } };
 
 // ---------------------------------------------------------------------------
 // The train
@@ -304,11 +130,12 @@ export const RAILJET_CARS = [3, 4, 5, 6, 7];
  * The cars of an n-car set (3 .. 7), front first, centred on x = 0: the driving trailer leading, then
  * (from four cars) the first-class coach, the restaurant car and economy coaches to the rear, where
  * the locomotive couples (the seven-car set: Afmpz, Ampz, ARbmpz, Bmpz, Bmpz, Bmpz, Bmpvz); three cars
- * the driving trailer, the restaurant car and a coach.
+ * the driving trailer, the restaurant car and a coach. CD's sets have no first-class coach: the
+ * restaurant car follows the driving trailer (80-91 005 at Graz Hbf).
  */
-export function railjetTrain(n: number): RailjetSlot[] {
+export function railjetTrain(n: number, paint: RailjetPaint = "obb"): RailjetSlot[] {
   if (!RAILJET_CARS.includes(n)) throw new Error(`Railjet: no ${n}-car set`);
-  const rest = n === 3 ? 1 : 2;
+  const rest = n === 3 || paint === "cd" ? 1 : 2;
   const kinds = Array.from({ length: n }, (_, k): RailjetKind => (k === 0 ? "drivingTrailer" : k === rest ? "restaurant" : "coach"));
   let hi = kinds.reduce((a, kd) => a + LENGTH[kd], 0) / 2;
   return kinds.map((kind) => {
@@ -319,39 +146,38 @@ export function railjetTrain(n: number): RailjetSlot[] {
   });
 }
 
-const seriesOf = (kind: RailjetKind): ShinkansenSeries => (kind === "restaurant" ? RAILJET_REST : RAILJET);
-/** The gangways' bellows: the wide pressure-tight gangway. */
-const BELLOWS: Array<[number, number]> = [[-0.8, 0.6], [0.8, 0.6], [0.8, 3.2], [-0.8, 3.2]];
+/** The car drawn in slot k: the coach ahead of the restaurant car is the first-class one. */
+const carIn = (slot: RailjetSlot, k: number): RailjetCar => (slot.kind === "drivingTrailer" ? "control" : slot.kind === "restaurant" ? "restaurant" : k === 1 ? "first" : "economy");
+/** The gangways close the whole section, a little inside the sides. */
+const HOOD: Array<[number, number]> = [[-1.34, 0.72], [1.34, 0.72], [1.34, 3.2], [1.17, 3.7], [0.88, 3.91], [-0.88, 3.91], [-1.17, 3.7], [-1.34, 3.2]];
 const MAX_BEND = 10;
 
-const trainPalette = (key: string) => ({ ...seriesCarPalette(RAILJET, key), ...seriesCarPalette(RAILJET_REST, key) });
+const drawnPalette = (paint: RailjetPaint): Record<string, MaterialSpec> => { const out: Record<string, MaterialSpec> = {}; for (const k of CAR_KINDS) Object.assign(out, seriesCarPalette(RAILJET_SETS[paint][k], paint)); return out; };
 
-function drawTrain(key: string, n: number): MeshBuilder {
-  const m = new MeshBuilder(trainPalette(key));
-  const slots = railjetTrain(n);
+function drawTrain(paint: RailjetPaint, n: number): MeshBuilder {
+  const m = new MeshBuilder(drawnPalette(paint));
+  const slots = railjetTrain(n, paint);
   const sections = slots.map((slot, k) => {
     const cx = (slot.lo + slot.hi) / 2;
-    const end = slot.kind === "drivingTrailer";
-    // the driving trailer's buffers at the front, the last coach's coupler at the rear (the locomotive's end)
-    const inside = end ? [-1] : k === slots.length - 1 ? [1] : [1, -1];
     return {
       x0: slot.lo + SERIES_GAP, x1: slot.hi - (k === 0 ? 0 : SERIES_GAP),
-      draw: () => m.scope(`car ${k + 1}`, () => m.moved(([x, y, z]) => [x + cx, y, z], () => drawSeriesCar(m, seriesOf(slot.kind), key, { end, pantograph: false, inside }))),
+      // the control car's buffers at the front, the last coach's gangway free at the rear (the locomotive's end)
+      draw: () => m.scope(`car ${k + 1}`, () => m.moved(([x, y, z]) => [x + cx, y, z], () => drawRailjetCar(m, paint, carIn(slot, k), false, k === slots.length - 1))),
     };
   });
-  articulate({ m }, sections, RAILJET.couplerY!, { profile: BELLOWS, folds: 4, depth: 0.03 }, MAX_BEND, slots.slice(0, -1).map((x) => x.lo));
+  articulate({ m }, sections, 1.05, { profile: HOOD, folds: 4, depth: 0.03 }, MAX_BEND, slots.slice(0, -1).map((x) => x.lo));
   return m;
 }
 
-function trainLod(key: string, n: number): MeshBuilder {
-  const slots = railjetTrain(n);
-  const built = slots.map((slot, k) => seriesCarLod(seriesOf(slot.kind), key, { end: slot.kind === "drivingTrailer", cx: (slot.lo + slot.hi) / 2, turned: false, section: k }));
+function trainLod(paint: RailjetPaint, n: number): MeshBuilder {
+  const slots = railjetTrain(n, paint);
+  const built = slots.map((slot, k) => seriesCarLod(RAILJET_SETS[paint][carIn(slot, k)], paint, { end: slot.kind === "drivingTrailer", cx: (slot.lo + slot.hi) / 2, turned: false, section: k }));
   const sections: LodSections = {
-    pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, RAILJET.couplerY!, 0])),
-    joints: slots.slice(0, -1).map((slot, i) => ({ sections: [i, i + 1] as [number, number], front: slot.lo + SERIES_GAP, rear: slots[i + 1]!.hi - SERIES_GAP, profile: BELLOWS })),
+    pivots: slots.map((_, i): [number, number, number] => (i === 0 ? [0, 0, 0] : [slots[i - 1]!.lo, 1.05, 0])),
+    joints: slots.slice(0, -1).map((slot, i) => ({ sections: [i, i + 1] as [number, number], front: slot.lo + SERIES_GAP, rear: slots[i + 1]!.hi - SERIES_GAP, profile: HOOD })),
     maxBendDeg: MAX_BEND,
   };
-  return fitUnit({ palette: trainPalette(key), bodies: built.map((x) => x.body), parts: built.flatMap((x) => x.parts), sections }, Math.min(500, 100 * n));
+  return fitUnit({ palette: drawnPalette(paint), bodies: built.map((x) => x.body), parts: built.flatMap((x) => x.parts), sections }, Math.min(500, 100 * n));
 }
 
 // ---------------------------------------------------------------------------
@@ -363,23 +189,24 @@ export const RAILJET_PARAMS: ParamSpec[] = [
   enumParam("livery", "Livery", { obb: "OBB", cd: "CD" }),
 ];
 
-/** The kit's parameters a lone car is built with. */
-const KIT_PARAMS = seriesParams(RAILJET);
-const lone = (unit: string, key: string): { s: ShinkansenSeries; v: ParamValues } =>
-  unit === "restaurant" ? { s: RAILJET_REST, v: { unit: "middleCar", livery: key } } : { s: RAILJET, v: { unit, livery: key } };
+const carOf = (unit: string): RailjetCar => (unit === "endCar" ? "control" : unit === "restaurant" ? "restaurant" : "economy");
+
+/** The kit's parameters a lone car's distant model is built with. */
+const KIT_PARAMS = seriesParams(RAILJET_SETS.obb.control);
 
 export function obbRailjet(v?: ParamValues): MeshBuilder {
-  const p = resolveParams(RAILJET_PARAMS, v);
-  if (p.unit === "train") return drawTrain(p.livery!, Number(p.cars));
-  const { s, v: values } = lone(p.unit!, p.livery!);
-  return buildSeries(s, KIT_PARAMS, values);
+  const p = resolveParams(RAILJET_PARAMS, v), paint = paintOf(p.livery!);
+  if (p.unit === "train") return drawTrain(paint, Number(p.cars));
+  const car = carOf(p.unit!), m = new MeshBuilder(seriesCarPalette(RAILJET_SETS[paint][car], paint));
+  drawRailjetCar(m, paint, car, true, true);
+  return m;
 }
 
 export function obbRailjetLod(v?: ParamValues): MeshBuilder {
-  const p = resolveParams(RAILJET_PARAMS, v);
-  if (p.unit === "train") return trainLod(p.livery!, Number(p.cars));
-  const { s, v: values } = lone(p.unit!, p.livery!);
-  return buildSeriesLod(s, KIT_PARAMS, values);
+  const p = resolveParams(RAILJET_PARAMS, v), paint = paintOf(p.livery!);
+  if (p.unit === "train") return trainLod(paint, Number(p.cars));
+  const car = carOf(p.unit!), s = RAILJET_SETS[paint][car];
+  return buildSeriesLod(s, KIT_PARAMS, { unit: car === "control" ? "endCar" : "middleCar", livery: paint });
 }
 
 /** Weights (t; 417.2 t empty for the seven-car set): the driving trailer 61, a coach 59, the restaurant car 60. */

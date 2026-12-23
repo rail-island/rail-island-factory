@@ -27,3 +27,5 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 - Running numbers: the OBB driving trailer carries 80-90 728 (photographed at Wien Hbf), the CD one 80-91 005
   (photographed at Graz Hbf), as on the cab cap.
 - The restaurant car ARbmpz was seen only far off (Guntramsdorf, Pfarrwerfen): its window layout is approximate.
+- Cameras were fitted to 80-90 728 (Wien Hbf), 80-91 005-9 (Graz Hbf), 80-90 721 (Landeck), RJ 596 (Pfarrwerfen) and the coach
+  22-90 553-7 (St. Valentin); the face, the paint's curves, doors, windows and skirts were measured through them.
