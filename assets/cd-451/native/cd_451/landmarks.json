@@ -290,7 +290,7 @@
     "cab/top-lamp"
    ],
    "tolerancePixels": 1.51,
-   "uncertainty": "Dark housing; the XML raises it to 3.9 m, the model keeps it at 3.82 m so it still stands over the 3.8 m cab roof behind it."
+   "uncertainty": "Dark housing; the photographs put its mouth at 3.37 to 3.69 m, its back rising to 3.95 m."
   },
   {
    "id": "F03",
@@ -304,7 +304,7 @@
     46
    ],
    "nodes": [
-    "cab/lamp-pods/right/sweep-2"
+    "cab/lamp-pods/right/head/lens"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "A 2 x 2 pixel lens; the model's round lens is 0.3 m across."
@@ -321,7 +321,7 @@
     49
    ],
    "nodes": [
-    "cab/lamp-pods/right/sweep-3"
+    "cab/lamp-pods/right/tail/lens"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "A 1 x 2 pixel lens."
@@ -338,7 +338,7 @@
     49
    ],
    "nodes": [
-    "cab/lamp-pods/right/sweep-1"
+    "cab/lamp-pods/right"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
