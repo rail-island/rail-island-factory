@@ -1,7 +1,7 @@
 # Small and shunting diesels from vlakosimdb
 
 **Covers** - `veh-cd-704` (CD 704 / CSD T 234.0), `veh-cd-710` (CD 710 Rosnicka), `veh-cd-714` (CD 714), `veh-cd-742` (CD 740 / 742 / 743), `veh-db-212` (DB V 100 / 212) and `veh-muv-69` (MUV 69): what each design covers, the shared kit (boxes with tables by height, windows, grilles, railings, striped beams, rigid axles with rods), the native comparison, the deviations, what was left out and the tests.
-**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd710.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/db212Body.ts`, `generator/db212Under.ts`, `generator/muv69.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `test/face-db-212.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
+**Code** - `generator/smallDiesels.ts` (`SMALL_DIESELS`), `generator/smallDieselKit.ts`, `generator/cd704.ts`, `generator/cd710.ts`, `generator/cd714.ts`, `generator/cd714Under.ts`, `generator/cd742.ts`, `generator/cd742Body.ts`, `generator/cd742Under.ts`, `generator/db212.ts`, `generator/db212Body.ts`, `generator/db212Under.ts`, `generator/muv69.ts`, `generator/muv69Crane.ts`, `generator/smallDieselComparison.ts`, `generator/smallDieselReport.ts`, `test/smallDiesels.test.ts`, `test/face-cd714.test.ts`, `test/face-cd742.test.ts`, `test/face-db-212.test.ts`, `test/face-muv-69.test.ts`, `assets/cd-704/`, `assets/cd-710/`, `assets/cd-714/`, `assets/cd-742/`, `assets/db-212/`, `assets/muv-69/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the shell and panel kit these build on), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -22,7 +22,7 @@ functions for the JS models).
 | `veh-db-212` | `livery` `oldRed` (default) | `db_212` | 212 325-5 | old red, cream lines |
 | | `oceanBlue` | `db_212bb` | 212 364-4 | ocean blue, beige lines |
 | | `trafficRed` | `db_212nr` | 212 260-4 | traffic red, white lines |
-| `veh-muv-69` | - | `muv_69` | none | red and cream cab, black frame, empty deck |
+| `veh-muv-69` | - | `muv_69` | 960 | red and white cab, black frame, green crane |
 
 | id | over buffers | running gear | wheels | height | triangles |
 |---|---|---|---|---|---|
@@ -31,12 +31,12 @@ functions for the JS models).
 | `veh-cd-714` | 14.24 m | Bo'Bo', pivots 7.60 m, bogies 2.40 m | 1.00 m | 4.55 m (antenna) | 14,900 |
 | `veh-cd-742` | 13.60 m | Bo'Bo', pivots 6.70 m, bogies 2.40 m | 1.00 m | 4.48 m | 12,900 to 13,800 |
 | `veh-db-212` | 12.30 m | B'B', pivots 6.00 m, bogies 2.20 m | 0.95 m | 4.28 m | 14,400 to 14,500 |
-| `veh-muv-69` | 6.76 m (couplers) | two axles, 3.73 m | 0.56 m | 3.10 m (beacon) | 3,700 |
+| `veh-muv-69` | 6.76 m (couplers) | two axles, 4.20 m | 0.72 m | 3.41 m (crane), roof 2.44 m | 13,000 |
 
 Dimensions are the published ones (atlaslokomotiv.net, cs.wikipedia,
 de.wikipedia; each folder's `SOURCES.md`). Where a native body disagrees, the
 mapping says how: the 742's heights above the deck are scaled to the published
-height, the MUV 69's to the photographs.
+height.
 
 ## The kit (`smallDieselKit.ts`)
 
@@ -92,9 +92,10 @@ It builds on [cz-electrics.md](cz-electrics.md)'s `shell`, `surfacePanel`,
   long end only and two louvred doors on the short one, red lamps over white,
   the cab under a thin arched roof with drooping eaves and two stacks, wide
   rounded panes, trailing-arm bogies. Its own modules: `db212Body.ts`, `db212Under.ts`.
-- **MUV 69**: the cab with the raked windscreen, red under cream, roof lamps
-  and the yellow beacon, the black frame with stake pockets and the loading
-  deck, two small axles, buffers.
+- **MUV 69**: MUV 69.960 from photographs, its cameras solved ([SOURCES](../../assets/muv-69/SOURCES.md)):
+  the radiator box with its mesh and number, the flat roof plate, sliding doors, lashing posts and no
+  buffers, open wheels on leaf springs, the blue hydraulic unit, and the crane folded over the steel deck
+  (`muv69Crane.ts`). Tested by `test/face-muv-69.test.ts`.
 
 ## Comparison
 
@@ -108,7 +109,7 @@ generator/smallDieselReport.ts` writes each folder's `COMPARISON.md` and
 review views and overlays into `export/review/<id>/`; `--views <id> <dir>
 [k=v]` renders any combination. The first complete run against the final
 annotations recorded `native/baseline.json`. Mean absolute errors at this
-revision: 704 0.33, 710 0.49, 714 1.16, 742 1.48, 212 1.16, MUV 69 0.47
+revision: 704 0.33, 710 0.49, 714 1.16, 742 1.48, 212 1.16, MUV 69 3.26
 percentage points; every box is within its stated tolerance. The 742 keeps only
 the 6 boxes, and the 714 and the 212 the 8, their photographs agree with: they
 contradict the drawings' hoods, cabs and paint, and the photographs win
@@ -119,7 +120,7 @@ contradict the drawings' hoods, cabs and paint, and the photographs win
 
 - Published dimensions over native ones where they differ: wheelbases and
   pivots (704, 710, 714, 742, 212), the 710's longer buffers.
-- Not modelled: the MUV 69's crane, cab interiors, cables and hoses. Each folder's `SOURCES.md` lists its
+- Not modelled: cab interiors, cables and hoses. Each folder's `SOURCES.md` lists its
   own.
 
 ## Left out
