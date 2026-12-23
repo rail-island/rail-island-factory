@@ -3,7 +3,7 @@
 **Covers** - the procedural European trucks that replace the webapp's hand-authored truck GLBs: the
 MAN cistern semi-truck, the 8x4 concrete mixer and the white reefer semi-truck - their references,
 dimensions, datums, articulation, budget and deviations, and the cab-over shell they share.
-**Code** - `generator/trucks.ts`, `generator/photoTrucks.ts`, `generator/vehicleParts.ts` (`steeredWheels`), `generator/rig.ts`, `generator/meshCore.ts` (`loft`, `sweep`, `slab`, `facets`, `part`), `test/referenceModels.test.ts`, `test/models.test.ts`, `.agents/skills/road-vehicle/SKILL.md`
+**Code** - `generator/trucks.ts`, `generator/manTgsMixer.ts`, `generator/manTgsCab.ts` (the mixer), `generator/photoTrucks.ts`, `generator/vehicleParts.ts` (`steeredWheels`), `generator/rig.ts`, `generator/meshCore.ts` (`loft`, `sweep`, `slab`, `facets`, `part`), `test/referenceModels.test.ts`, `test/face-mixer-truck.test.ts`, `test/models.test.ts`, `.agents/skills/road-vehicle/SKILL.md`
 **See also** - [world-trucks.md](world-trucks.md) (the 100 world trucks on the truck kit), [vehicles.md](vehicles.md) (the American truck, articulation, `sweep`), [vehicle-rig.md](vehicle-rig.md) (steered wheels and the trailer hinge), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -11,7 +11,7 @@ dimensions, datums, articulation, budget and deviations, and the cab-over shell 
 | id | title | reference GLB / photos | look | size (L x H x W) | triangles |
 |---|---|---|---|---|---|
 | `veh-cistern-semi-truck` | Cistern Semi-Truck | `cistern-semi-truck.glb` / `assets/cistern-semi-truck/` | articulated: a copper MAN TGX day cab (black trapezoid grille under a chrome bar, LED headlights in the bumper corners, copper side skirts) and a polished stainless tank trailer on three axles (dished heads, six bands, four manholes, railed walkway, discharge manifold, side guards and cabinets) | 15.72 x 4.04 x 3.10 m | about 7,100 |
-| `veh-mixer-truck` | Concrete Mixer Truck | `mixer-truck.glb` / `assets/mixer-truck/` | rigid: a white MAN TGS 8x4 cab with a grey lower band, grey corner covers, bumper and step wells, two steered front axles under grey arches, a tandem drive; the tilted double-cone drum with a yellow and green stripe, emblems and a roller track, the water tank, the hopper, the chute and its orange-banded extensions, the ladder | 10.14 x 4.57 x 3.40 m | about 8,000 |
+| `veh-mixer-truck` | Concrete Mixer Truck | `mixer-truck.glb` / `assets/mixer-truck/` | rigid: a white MAN TGS 32.430 8x4 of the 2013 to 2020 face ("The mixer" below) | 9.48 x 3.93 x 2.96 m | about 10,000 |
 | `veh-reefer-semi-truck` | Reefer Semi-Truck | `reefer-semi-truck.glb` / `assets/reefer-semi-truck/` | articulated: a white high-roof cab-over tractor (tinted visor band, black slatted grille, black window frames, blue skirts, aluminium fuel tank) and a white refrigerated box trailer (aluminium rails and corner posts, the refrigeration unit on the front wall, a red reflector stripe, side guards, three axles) | 16.94 x 4.07 x 3.00 m | about 6,000 |
 
 The reference GLBs live in the webapp at `db/trucks/glb/`, with their catalog entries (yaw 180,
@@ -23,13 +23,13 @@ designs with `TRUCK_CATALOG` (Road vehicles, group `truck`).
 As every factory vehicle: metres, **+X forward** (the nose at max X, which is what the webapp's
 yaw 180 expects), +Y up, centred on z = 0, the wheels standing on y = 0 - a tyre is a 20-gon with a
 flat side down, its axle at `r * cos(pi / 20)`. Each bounding box matches the reference's to within
-2 cm per axis; the widths include the mirrors (the mixer's wide-angle mirrors reach z = +-1.70, as in
-the reference).
+2 cm per axis; the widths include the mirrors. The mixer follows its photographs
+instead of its GLB.
 
 | | front axle(s) | rear axle(s) | wheel radius | king pin (trailer pivot) |
 |---|---|---|---|---|
 | cistern | 6.20 | drive 2.60; trailer -4.35, -5.65, -6.95 | 0.50 | (3.10, 1.15, 0) |
-| mixer | 3.87, 2.02 | -1.53, -2.93 | 0.535 | - |
+| mixer | 3.23, 1.435 | -1.07, -2.47 | 0.538 | - |
 | reefer | 7.18 | drive 3.58; trailer -4.82, -6.13, -7.44 | 0.50 | (3.73, 1.14, 0) |
 
 ## Articulation
@@ -61,7 +61,7 @@ wheel triangle. The webapp's current `articulation` entries name the reference G
 Every truck's steered wheels are parts of their own inside the tractor's (or the mixer's) node,
 each turning about its centre ([vehicle-rig.md](vehicle-rig.md)): the semis' front axle, and both
 front axles of the 8x4 mixer, whose wheels aim at one turning centre on the line midway along the
-rear tandem (wheelbases 6.10 and 4.25 m), the second axle turning less. The mixer is therefore
+rear tandem (wheelbases 5.00 and 3.205 m), the second axle turning less. The mixer is therefore
 a `body` part with its four steered wheels inside, no longer a single node. Whatever this file's
 comments call +Z, the steered nodes are named as on every road vehicle, in the factory's frame:
 `wheel-front-left` at -Z (which the rig lists first), and a positive steering angle turns the
@@ -71,23 +71,27 @@ reefer's 1.20 m); the semis' trailers swing 75 degrees either way.
 
 ## The cab-over shell
 
-All three cabs are `cabShell`: a stack of lofts between `Level`s, each a plan ring
+Both semi-trucks' cabs are `cabShell`: a stack of lofts between `Level`s, each a plan ring
 (`planRing`: rear wall at x0, front at `xf`, half-width `hw`, front corners rounded by `rf` in three
 segments). The levels rake the front back toward the windscreen's top and round the roof edge in,
-and a band may take its own material (the mixer's grey lower band). Between two levels the front
+and a band may take its own material. Between two levels the front
 and the sides are planes, so the glass, visors, grilles and stripes are slabs laid a centimetre
-proud of them (`frontSlab`, `sideSlab`, `frontAt`); `cornerSkin` wraps one band's rounded corners
-in a second material (the mixer's grey corner covers). Keep a slab inside one level band, or it
-leaves the plane.
+proud of them (`frontSlab`, `sideSlab`, `frontAt`). Keep a slab inside one level band, or it leaves the plane.
+
+## The mixer
+
+`manTgsMixer.ts` (body, chassis, wheels, distant model) and `manTgsCab.ts` draw the truck of
+`mixer-1.png`: the raked, rounded screen, the window sill stepping down to the tall black mirrors,
+the grille with its chrome wing between slotted corners, the three-part grey bumper with guarded
+lamps, the blunt drum rising 11 degrees to its roller ring and mouth, the SEMIX water tank, hopper,
+discharge V, folded chute, ladder and platform. The measurements are in the modules' comments; the
+cab is painted skins ([world-trucks-detail.md](world-trucks-detail.md)). `test/face-mixer-truck.test.ts`.
 
 ## Deviations
 
 - **Cistern**: the photo's hazard placards and the MAN lettering are left out; the lion badge is a
   small chrome plate. The tank and the drum are 32-gons.
-- **Mixer**: the drum's yellow and green stripe is a band round its belly (the brief and the cab's
-  stripes), with the reference's yellow emblems kept on both sides. The rear dual tyres reach
-  z = +-1.31 (the reference's 1.34). The water tank is a little slimmer (0.34 m radius) so it clears
-  the cab's back wall, which the reference's runs into.
+- **Mixer**: smaller than its GLB (4.57 m high, 3.40 m wide), as measured on the photographs.
 - **Reefer**: the tractor's roof is a raised high roof as in the photo, not the reference's separate
   deflector; the trailer lines between cab and trailer are left out (they would cross the swing
   radius). The reference's lettered panels are plain white.
