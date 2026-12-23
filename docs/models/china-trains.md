@@ -58,7 +58,7 @@ Railway's trains. Every design here is filed under China.
 - **Width.** The high-speed trains' 3.36 - 3.38 m bodies are narrowed to the Shinkansen
   gauge's 3.3 m, as the Shinkansen are.
 - **Couplers.** Every Chinese locomotive, coach and wagon carries a knuckle (automatic) coupler, no buffers.
-- **HXD1.** Drawn in its original blue and silver livery under the plan's `red` livery key (the class never ran in red); the model has one livery and no parameter.
+- **HXD1.** Drawn as HXD1 0151 of the first batch in the original blue and silver livery under the plan's `red` livery key (the class never ran in red); the model has one livery and no parameter.
 - **Livery keys.** Where the photographs show another livery than the plan guessed, the key stays and the paint follows the photographs: the HXN5's `orange` is CR green, the SS8's `redWhite` and the DF11's `redWhite` are blue and cream, the HXD3D's `redGrey` is red with maroon cabs, the DF4's `orangeWhite` (retitled "Orange") has no white, the CR400AF's `smart` (retitled "Smart Fuxing") is silver with a ribbon.
 - **Sixteen-car sets.** The series kit caps a train at 8 cars, so the 16-car CRH2E, CRH1E and CRH380CL are
   offered with 2 - 8 cars; their power is stated per car, so a shorter train has its share.
