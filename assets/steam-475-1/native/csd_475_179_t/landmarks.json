@@ -14,8 +14,8 @@
    "nodes": [
     "body/tank"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML base"
+   "tolerancePixels": 17,
+   "uncertainty": "XML base; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "bunker",
@@ -30,8 +30,8 @@
    "nodes": [
     "body/coal-bunker"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML tendr"
+   "tolerancePixels": 37,
+   "uncertainty": "XML tendr; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   },
   {
    "id": "wheel-1",
@@ -46,8 +46,8 @@
    "nodes": [
     "wheelset-1/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 3,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; the vlakosimdb body is shortened, the model follows photographs and published lengths"
   }
  ]
 }

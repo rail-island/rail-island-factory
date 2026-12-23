@@ -19,7 +19,7 @@ locomotive, as coupled behind it.
 |---|---|---|---|---|---|
 | `veh-csd-433-0` | `csd_433_0`, `csd_433_0#2` (`csd_433`: same texture, simpler XML) | `livery`: `black`, `redLining` | 1'D1' tank, 12.06 m | - | 10,700 / 10,900 |
 | `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.95 m | - | 11,200 |
-| `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 13.0 m | 4 axles on bogies, 7.4 m | 11,900 / 3,500 |
+| `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 15.72 m | 4 axles on two bogies, 9.08 m | 15,800 / 8,050 |
 | `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 17.49 m | - | 15,990 |
 | `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
 | `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.95 m | 5 axles, 8.4 m | 11,400 / 4,500 |
@@ -102,9 +102,10 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
 
 ## Deliberate deviations
 
-- **475.1**: the vlakosimdb body is 12.8 m (the class 15.25 m) and its texture
-  paints coupled wheels about 1.45 m across at 1.55 m centres; 1.75 m wheels
-  would overlap, so the model keeps 1.45 m.
+- **475.1**: redrawn from photographs of 475.179, which overrule vlakosimdb (an engine 2.7 m
+  too short with 1.45 m drivers, a tender 1.7 m too short, box-shaped deflectors); its
+  landmark tolerances are widened with the reason beside each
+  ([recognisable-steam.md](recognisable-steam.md#csd-475-1)).
 - **386**: the casing top above the 4.7 m envelope (4.8 m in vlakosimdb) is
   lowered to 4.62 m.
 - **498.1**: redrawn from a dimensioned drawing and photographs, which overrule
@@ -143,7 +144,7 @@ chimney feet buried in the boiler, and the deviations above.
 |---|---:|---:|
 | 433.0 / 433.0#2 | 9 / 9 | 0.672 / 0.672 |
 | 456.0 | 8 | 0.484 |
-| 475.179 L / T | 7 / 3 | 0.604 / 0.329 |
+| 475.179 L / T | 7 / 3 | 5.657 / 4.130 |
 | 477.0 | 8 | 1.985 |
 | 498.1 / T | 7 / 3 | 2.647 / 3.894 |
 | 556.0 / T | 7 / 3 | 0.255 / 0.255 |
