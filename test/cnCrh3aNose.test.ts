@@ -1,7 +1,7 @@
-// The CRH3A's nose (generator/cnCrh3a.ts, docs/models/china-units.md "The CRH3A's body"): one smooth,
-// continuous head from the skirt over the broad rounded snout to the windscreen, the coupler hatch only
-// a seam outline flush in it - never a lump standing out at the tip (the user's complaint about the
-// CR400BF's hatch bulb, which the CRH3A's big snout must not bring back).
+// The CRH3A's nose (generator/cnCrh3aNose.ts, docs/models/china-units-3.md "The CRH3A's body"): the
+// rounded coupler cover runs on into the bonnet and the windscreen without a neck or a step (the user's
+// complaint about the CR400BF's hatch bulb), and hangs over a skirt that stands back under it, as on the
+// photographs of CRH3A-5238 and 5253.
 import { describe, expect, it } from "vitest";
 import { designGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
@@ -33,29 +33,34 @@ function frontAt(tris: ReadonlyArray<readonly [V, V, V]>, h: number, zMax: numbe
 describe("the CRH3A's nose", () => {
   const all = readTriangles(designGlb("proc-vehicle-cr-crh3a", { unit: "endCar" }));
   const tipX = triBounds(all).max[0];
-  const tris = all.map((t) => t.p as readonly [V, V, V]);
-  // the centre line's profile: d behind the tip by height, 0.55 - 2.5 m over the rail
-  const H = Array.from({ length: 40 }, (_, i) => 0.55 + i * 0.05);
+  // the skin alone: the wiper stands proud of the windscreen
+  const tris = all.filter((t) => t.material !== "wiperArm").map((t) => t.p as readonly [V, V, V]);
+  // the centre line's profile: d behind the tip by height, 0.25 - 2.5 m over the rail
+  const H = Array.from({ length: 46 }, (_, i) => 0.25 + i * 0.05);
   const D = H.map((h) => tipX - frontAt(tris, h, 0.3));
   const tipRow = D.indexOf(Math.min(...D));
+  const at = (h: number): number => D[Math.round((h - 0.25) / 0.05)]!;
 
-  it("has its tip low on the face, on the snout (about 1.2 m up)", () => {
+  it("has its tip low on the face, on the coupler cover (about 1 m up)", () => {
     expect(H[tipRow]!).toBeGreaterThan(0.75);
-    expect(H[tipRow]!).toBeLessThan(1.3);
+    expect(H[tipRow]!).toBeLessThan(1.15);
     expect(D[tipRow]!).toBeLessThan(0.05);
   });
 
-  it("is one smooth convex curve: never steps forward again above or below the tip", () => {
-    // above the tip the face only ever recedes going up, below it only going down (no lump, neck or lip)
-    for (let i = tipRow + 1; i < H.length; i++) expect(D[i]!, `d at ${H[i]!.toFixed(2)} m`).toBeGreaterThanOrEqual(D[i - 1]! - 0.02);
-    for (let i = tipRow - 1; i >= 0; i--) expect(D[i]!, `d at ${H[i]!.toFixed(2)} m`).toBeGreaterThanOrEqual(D[i + 1]! - 0.02);
-    // no jump: the face recedes at most 0.15 m per 5 cm of height up the snout's front (to 1.7 m)
-    for (let i = 1; i < H.length; i++) if (H[i]! <= 1.7) expect(D[i]! - D[i - 1]!, `step at ${H[i]!.toFixed(2)} m`).toBeLessThan(0.15);
-    // convex above the tip: it leans back ever more going up, never steep and then flat again (the
-    // bulb's neck: 0.21 m and then 0.03 m per 5 cm over its top)
-    for (let i = tipRow + 2; i < H.length; i++) {
-      const [a, b] = [D[i - 1]! - D[i - 2]!, D[i]! - D[i - 1]!];
-      expect(b, `bend at ${H[i]!.toFixed(2)} m`).toBeGreaterThanOrEqual(a - 0.03);
-    }
+  it("runs back from the tip without a neck: never forward again, no jump over the cover's top", () => {
+    for (let i = tipRow + 1; i < H.length; i++) expect(D[i]!, `d at ${H[i]!.toFixed(2)} m`).toBeGreaterThanOrEqual(D[i - 1]! - 0.005);
+    for (let i = tipRow + 1; i < H.length; i++) expect(D[i]! - D[i - 1]!, `step at ${H[i]!.toFixed(2)} m`).toBeLessThan(0.16);
+    // leaning back ever more up to the cover's seam, and nowhere upright again after it
+    for (let i = tipRow + 2; H[i]! <= 1.6; i++) expect(D[i]! - 2 * D[i - 1]! + D[i - 2]!, `bend at ${H[i]!.toFixed(2)} m`).toBeGreaterThanOrEqual(-0.03);
+    for (let i = tipRow + 1; i < H.length; i++) if (H[i]! > 1.65) expect(D[i]! - D[i - 1]!, `slope at ${H[i]!.toFixed(2)} m`).toBeGreaterThan(0.04);
+  });
+
+  it("hangs its rounded cover over the skirt, whose lip stands back under it", () => {
+    expect(at(0.6)).toBeLessThan(0.3);
+    expect(at(0.7)).toBeLessThan(0.15);
+    expect(at(0.4)).toBeGreaterThan(0.7);
+    expect(at(0.25)).toBeGreaterThan(0.7);
+    // the lip flares: its foot ahead of its top
+    expect(at(0.25)).toBeLessThan(at(0.4));
   });
 });

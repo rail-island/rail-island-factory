@@ -13,7 +13,7 @@ import { cd710 } from "./cd710.ts";
 import { cd714 } from "./cd714.ts";
 import { cd742 } from "./cd742.ts";
 import { db212 } from "./db212.ts";
-import { muv69, nativeY as muvY } from "./muv69.ts";
+import { muv69 } from "./muv69.ts";
 
 /**
  * x_front: the end BMP at the +X end, seen from ahead; x_rear: at the -X end;
@@ -48,6 +48,9 @@ export interface ComparedDesign {
 /** The native drawing of the 742 is taller: 4.6 m where the published 4.47 m includes the horn; heights over the 1.8 m deck are scaled. */
 const y742 = (y: number): number => (y <= 1.8 ? y : 1.8 + (y - 1.8) / 0.9286);
 
+/** The native drawing of the 710 is 0.85 of the real height over the deck (1.265 m, drawn at 1.2 m); its lengths agree. */
+const y710 = (y: number): number => (y <= 1.265 ? (y * 1.2) / 1.265 : 1.2 + (y - 1.265) * 0.85);
+
 const depth = (v: View, p: Vec3): number => (v === "x_front" ? p[0] : v === "x_rear" ? -p[0] : v === "z_right" ? p[2] : -p[2]);
 /** An end BMP of width w px (0.1 m a pixel, centred) and top `top` m: seen from ahead, +Z is on the left. */
 const end = (v: View, p: Vec3, w: number, top: number): [number, number] => [v === "x_front" ? w / 2 - 10 * p[2] : w / 2 + 10 * p[2], 10 * (top - p[1])];
@@ -62,10 +65,13 @@ export const COMPARED: readonly ComparedDesign[] = [
   },
   {
     id: "proc-vehicle-cd-710", title: "CD 710 620-6", folder: "cd-710", build: () => cd710(), depth,
-    project: (v, p) => (v.startsWith("x") ? end(v, p, 30, 4.2) : [10 * (p[0] + 4.5), 10 * (4.2 - p[1])]),
+    project: (v, p) => {
+      const q: Vec3 = [p[0], y710(p[1]), p[2]];
+      return v.startsWith("x") ? end(v, q, 30, 4.2) : [10 * (p[0] + 4.5), 10 * (4.2 - q[1])];
+    },
     canvas: { x_front: [30, 42], z_right: [100, 42] },
     files: { x_front: "native/x_both.bmp", z_right: "native/z_both.bmp" },
-    mapping: "side column px = 10 (x + 4.5), row = 10 (4.2 - y); end column = 15 - 10 z, row = 10 (4.2 - y)",
+    mapping: "side column px = 10 (x + 4.5); native y = 1.2 + 0.85 (y - 1.265) above the 1.265 m deck and 1.2 y / 1.265 below it, row = 10 (4.2 - native y); end column = 15 - 10 z",
   },
   {
     id: "proc-vehicle-cd-714", title: "CD 714 017-1", folder: "cd-714", build: () => cd714(), depth,
@@ -93,13 +99,10 @@ export const COMPARED: readonly ComparedDesign[] = [
   },
   {
     id: "proc-vehicle-muv-69", title: "MUV 69", folder: "muv-69", build: () => muv69(), depth,
-    project: (v, p) => {
-      const q: Vec3 = [p[0], muvY(p[1]), p[2]];
-      return v.startsWith("x") ? end(v, q, 30, 5) : [(62 / 6) * (3.05 - p[0]), 10 * (5 - q[1])];
-    },
+    project: (v, p) => (v.startsWith("x") ? end(v, p, 30, 5) : [(62 / 6) * (3.22 - p[0]), 10 * (5 - p[1])]),
     canvas: { x_front: [30, 50], z_left: [62, 50] },
     files: { x_front: "native/x_inc.bmp", z_left: "native/z_dec.bmp" },
-    mapping: "the source's x flipped (its +z side, z_dec, is the model's -Z side): side column px = (62 / 6) (3.05 - x); native y = 0.8 + (y - 1.05) / 1.1875 above the 1.05 m deck and 0.8 y / 1.05 below it, row = 10 (5 - native y); end column = 15 - 10 z",
+    mapping: "the source's x flipped (its +z side, z_dec, is the model's -Z side): side column px = (62 / 6) (3.22 - x), row = 10 (5 - y); end column = 15 - 10 z",
   },
 ];
 

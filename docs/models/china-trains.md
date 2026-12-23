@@ -31,7 +31,7 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-crh1e` | CRH1E | series, the CRH1A's body section with its own long cab face (`generator/cnCrh1e.ts`), Shinkansen gauge | `unit` (`endCar`, `middleCar` soft sleeper, `train`), `cars` 2 - 8 (real 16) | 28.25 m and 26.6 m cars, 428.9 m for sixteen; 11,000 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2e` | CRH2E | series, the CRH2A's E2 cab face with its own eye lamps and crew door (`generator/cnCrh2e.ts`), Shinkansen gauge | `unit` (`middleCar` soft sleeper), `cars` 2 - 8 (real 16) | 25.7 / 25 m cars; 9,600 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2g` | CRH2G | series, its own long cab face (`generator/cnCrh2g.ts`) on the CRH2A body, Shinkansen gauge | `unit`, `cars` 2 - 8 | 25.7 m and 25 m cars, 201.4 m for eight; 6M2T 7,200 kW (assumed); 250 km/h |
-| `proc-vehicle-cr-crh3a` | CRH3A | series, its own Chinese cab face (`generator/cnCrh3a.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Changchun sets (5253); 27.35 / 25.7 m cars, 3.3 m wide (real 3.36 m); 5,120 kW, 250 km/h |
+| `proc-vehicle-cr-crh3a` | CRH3A | series, its own nose, skirts and bogies (`generator/cnCrh3a*.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Changchun sets (5253); 27.75 / 25.65 m cars, 3.24 m wide (real 3.3 m); 5,120 kW, 250 km/h |
 | `proc-vehicle-cr-crh5g` | CRH5G | series, the CRH5A's body with its own cab face (`cnCrh5g.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the enhanced sets' new nose and dark window band; 27.6 / 25.0 m, 3.2 m wide; 5,500 kW, 250 km/h |
 | `proc-vehicle-cr-crh6f` | CRH6F | series, its own cab face (`cnCrh6f.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the short suburban nose; 25.7 / 25.0 m, 3.86 m high, three bi-parting doors a side; 5,152 kW, 160 km/h |
 | `proc-vehicle-cr-blue-arrow` | DJJ1 Blue Arrow | series: the power car as the coaches' lead car (`leadCar`), one cab face for it and the driving trailer (`cnBlueArrow.ts`), US gauge | `unit` (`endCar` power car, `middleCar` coach, `drivingTrailer`, `train`), `cars` 3 - 7 | power car 20.5 m, coach 25.5 m, driving trailer 25.325 m; 78 t, 4,800 kW, 200 km/h |
@@ -76,5 +76,5 @@ coupler hatch: `test/cnCr400bfNose.test.ts` (its tip at the hatch), `test/cnCrh3
 `test/crh5aNose.test.ts`, `test/cnCrh1aNose.test.ts`, `test/cnCrh1eNose.test.ts` (also the nose's length),
 `test/cnCr300bfNose.test.ts` (its tip on the snout), `test/cnCr450bfNose.test.ts` (silver at the tip),
 `test/cnCrh2gNose.test.ts`, `test/cnCrh380dNose.test.ts` (its tip at the coupler cover),
-`test/cnCrh3aNose.test.ts` (its tip on the snout, 0.75 - 1.3 m up), `test/crh5gNose.test.ts` and
+`test/cnCrh3aNose.test.ts` (its tip on the coupler cover, over the skirt's lip), `test/crh5gNose.test.ts` and
 `test/face-cr-crh380am.test.ts` (the full bullet nose).

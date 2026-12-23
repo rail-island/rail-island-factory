@@ -11,7 +11,7 @@ All files were downloaded from Wikimedia Commons (1280 px thumbnails, or the ori
 - Author: Technickykrouzek
 - Licence: CC BY-SA 4.0
 - Date: 14 July 2009
-- Shows: 710 433-4 in green: the hood with its louvres, the arched cab with the sun roof, the railings, the striped buffer beam, the rods.
+- Shows: 710 433-4 in green: the hood with its louvres, the cab under its overhanging roof, the exhaust casing, the railings, the striped buffer beam, the axle boxes.
 
 ## photo-710-front.jpg
 

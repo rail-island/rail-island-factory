@@ -36,6 +36,8 @@ const COVERED = new Set([
   "proc-vehicle-cr-ss4",
   // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck
   "proc-vehicle-lner-a4",
+  // the Railjet's half-round plate with the yaw damper hangs over each bogie, off its middle toward the car's
+  "proc-vehicle-obb-railjet",
   // the Renfe 354's cab door steps over its leading wheel
   "proc-vehicle-renfe-354",
   // a pilot ahead of the leading wheels

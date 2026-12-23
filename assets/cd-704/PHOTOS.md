@@ -1,8 +1,8 @@
 # CD 704 / CSD T 212.1 - reference photos
 
-Two liveries share one body in the model: `cd704` (704 014-0) and `t2380` (704 518, the industrial T 238.0); the vlakosimdb paint (blue with a yellow band) is drawn from its BMPs, the photographs give the body, the cab roof, the louvres and the running gear.
+Two liveries share one body in the model: `cd704` (704 014-0) and `t2380` (704 518, the industrial T 238.0); the blue with the yellow band is vlakosimdb's paint, its shades and edges taken from A 31 002 and the T 238.0 below; the photographs give the body, the lamps, the louvres and the running gear.
 
-All files were downloaded from Wikimedia Commons (1280 px thumbnails, or the original where it is smaller, saved as JPEG quality 85). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title.
+All files were downloaded from Wikimedia Commons (standard thumbnails of at most 1280 px). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title.
 
 ## photo-704-001-csd-livery.jpg
 
@@ -39,3 +39,51 @@ All files were downloaded from Wikimedia Commons (1280 px thumbnails, or the ori
 - Licence: CC BY 4.0
 - Date: Taken on 7 October 2021
 - Shows: A 704 at Rakovnik: side view of the hoods, the cab and the frame.
+
+## photo-motorova-lokomotiva-704-007-4-obrazek-02.jpg
+
+- Commons title: File:Motorova lokomotiva 704 007 - 4 obrazek 02.jpg
+- Page: https://commons.wikimedia.org/wiki/File:Motorov%C3%A1_lokomotiva_704_007_-_4_obr%C3%A1zek_02.jpg
+- Author: Pohled 111
+- Licence: CC BY-SA 4.0
+- Shows: 704 007-4 square from its -Z side: all lengths and heights are measured here (172 px/m at the frame's side): hoods, louvres, panes, end plates, steps, arms, springs, tanks.
+
+## photo-lokomotiva-704-007-4.jpg
+
+- Commons title: File:Lokomotiva 704 007-4.jpg
+- Page: https://commons.wikimedia.org/wiki/File:Lokomotiva_704_007-4.jpg
+- Author: cs:SJu
+- Licence: CC BY-SA 3.0
+- Shows: 704 007-4, the long hood's end: the grille off the middle, the lamp boxes, the big top lamp, the exhaust duct between the cab panes, the end plate with oblong buffers, hoses and the yellow bar.
+
+## photo-cz-idslc-92-542-704-518-0-obr-01.jpg
+
+- Commons title: File:CZ - IDSLC 92 542 704 518 -0 obr. 01.jpg
+- Page: https://commons.wikimedia.org/wiki/File:CZ_-_IDSLC_92_542_704_518_-0_obr._01.jpg
+- Author: Pohled 111
+- Licence: CC BY-SA 4.0
+- Shows: 704 518-0, the `t2380` number, in green, white and black: the -Z side, the arms, springs and boxes in detail.
+
+## photo-cz-idslc-92-542-704-518-0-obr-04.jpg
+
+- Commons title: File:CZ - IDSLC 92 542 704 518 -0 obr. 04.jpg
+- Page: https://commons.wikimedia.org/wiki/File:CZ_-_IDSLC_92_542_704_518_-0_obr._04.jpg
+- Author: Pohled 111
+- Licence: CC BY-SA 4.0
+- Shows: 704 518-0, the short hood's end: two louvred doors, white over red lamps, the small pane beside the hood.
+
+## photo-lokomotiva-704c.jpg
+
+- Commons title: File:Lokomotiva 704c.jpg
+- Page: https://commons.wikimedia.org/wiki/File:Lokomotiva_704c.jpg
+- Author: Vit Javurek
+- Licence: public domain
+- Shows: a T 238.0 (red plate, last digits illegible) in the blue with the yellow band: the photographed livery of both values, with the red number plate and the maker's roundel.
+
+## photo-a-31-002.jpg
+
+- Commons title: File:A 31 002.JPG
+- Page: https://commons.wikimedia.org/wiki/File:A_31_002.JPG
+- Author: Joliet Jake
+- Licence: public domain
+- Shows: the works engine A 31 002 of the same type in the same blue and yellow: the shades, the paint's edges, the brown louvres.

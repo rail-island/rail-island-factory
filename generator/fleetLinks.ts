@@ -1619,8 +1619,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-ship-cable-layer": [
     { title: "Wikipedia: Cable layer", url: "https://en.wikipedia.org/wiki/Cable_layer" },
     { title: "Wikimedia Commons: 2024-11-26 03 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-11-26_03_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
-    { title: "Wikimedia Commons: Cable Ship - Global Sentinel - Tyco Telecom.jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Ship_-_Global_Sentinel_-_Tyco_Telecom.jpg" },
     { title: "Wikimedia Commons: Port Side of CS Cable Innovator.jpg", url: "https://commons.wikimedia.org/wiki/File:Port_Side_of_CS_Cable_Innovator.jpg" },
+    { title: "Wikimedia Commons: Cable Innovator, 5 June 2016 (1).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator,_5_June_2016_(1).jpg" },
+    { title: "Wikimedia Commons: 2024-12-18 04 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-12-18_04_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
+    { title: "Wikimedia Commons: 2024-10-22 01 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-10-22_01_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
+    { title: "Wikimedia Commons: 2024-10-22 02 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-10-22_02_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
+    { title: "Wikimedia Commons: Cable Innovator, 5 June 2016 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator,_5_June_2016_(2).jpg" },
+    { title: "Wikimedia Commons: Cable Innovator, 5 June 2016 (3).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator,_5_June_2016_(3).jpg" },
+    { title: "Wikimedia Commons: Cable Innovator (23 July 2015).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator_(23_July_2015).jpg" },
+    { title: "Wikimedia Commons: Cable Innovator (C-Power).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator_(C-Power).jpg" },
+    { title: "Wikimedia Commons: Cable-laying ship Cable Innovator, whilst docked at the Royal Naval Dockyard in Bermuda.jpg", url: "https://commons.wikimedia.org/wiki/File:Cable-laying_ship_Cable_Innovator,_whilst_docked_at_the_Royal_Naval_Dockyard_in_Bermuda.jpg" },
   ],
   "proc-vehicle-ship-capesize": [
     { title: "Wikipedia: Capesize", url: "https://en.wikipedia.org/wiki/Capesize" },
@@ -1833,9 +1841,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-ship-product-tanker": [
     { title: "Wikipedia: Oil tanker", url: "https://en.wikipedia.org/wiki/Oil_tanker" },
-    { title: "Wikimedia Commons: Iver Exact Leaving Sydney.jpg", url: "https://commons.wikimedia.org/wiki/File:Iver_Exact_Leaving_Sydney.jpg" },
+    { title: "Wikimedia Commons: Emerald Express in Panama Canal.jpg", url: "https://commons.wikimedia.org/wiki/File:Emerald_Express_in_Panama_Canal.jpg" },
+    { title: "Wikimedia Commons: Mariposa (IMO 9425540).jpg", url: "https://commons.wikimedia.org/wiki/File:Mariposa_(IMO_9425540).jpg" },
+    { title: "Wikimedia Commons: Oil Products Tanker Celsius Richmond departing Fremantle Outer Harbour, August 2021 06.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_Celsius_Richmond_departing_Fremantle_Outer_Harbour,_August_2021_06.jpg" },
+    { title: "Wikimedia Commons: Oil Products Tanker Celsius Richmond departing Fremantle Outer Harbour, August 2021 07.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_Celsius_Richmond_departing_Fremantle_Outer_Harbour,_August_2021_07.jpg" },
     { title: "Wikimedia Commons: Oil Products Tanker MP MR Tanker 2 at BP Oil Refinery Jetty, Kwinana, October 2023 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_MP_MR_Tanker_2_at_BP_Oil_Refinery_Jetty,_Kwinana,_October_2023_02.jpg" },
     { title: "Wikimedia Commons: Oil Products Tanker MP MR Tanker 2 at BP Oil Refinery Jetty, Kwinana, October 2023 03.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_Products_Tanker_MP_MR_Tanker_2_at_BP_Oil_Refinery_Jetty,_Kwinana,_October_2023_03.jpg" },
+    { title: "Wikimedia Commons: Oil products tanker Kanala entering Port of Los Angeles.jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_products_tanker_Kanala_entering_Port_of_Los_Angeles.jpg" },
+    { title: "Wikimedia Commons: Tanker \"FPMC 26\" IMO 9433846 (16262740674).jpg", url: "https://commons.wikimedia.org/wiki/File:Tanker_%22FPMC_26%22_IMO_9433846_(16262740674).jpg" },
   ],
   "proc-vehicle-ship-purse-seiner": [
     { title: "Wikipedia: Seine fishing", url: "https://en.wikipedia.org/wiki/Seine_fishing" },

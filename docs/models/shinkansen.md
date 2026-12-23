@@ -168,7 +168,7 @@ combinations hashed before and after):
 - the cab face's `wheelCut` (`{ d, y }`, `generator/seriesCab.ts`) - the skirt's cut over a leading bogie
   that stands partly under the face, carried into it: behind d (behind the tip) and below y (the skirt's
   top) the face's corners and cab sides are left open (`cabNose.ts` `NOSE_HOLE`, no bottom cap), the
-  kit closing the arch with a dark roof and front wall (the VIRM, the ICE 2's driving trailer, the
+  kit closing the arch with a dark roof and front wall (the VIRM, the
   CRH6A; default none). Every family design's bogies are checked to stand in their gaps
   (`test/bogieGap.ts`, `test/worldTrainsSuite.ts`, `test/bogieGaps.test.ts`).
 - `noseCab` - an upright cab on the nose's flat front face: its panes and lamps drawn there
@@ -501,7 +501,7 @@ from 8 m back); every intermediate car is the E455 type; the roof's raised cover
 byte for byte as `buildSeries` draws it, centred between its coupling planes facing +X, for
 the caller to move and turn into its place; `seriesEndCarPalette` gives its materials,
 `seriesEndCarLod` its distant model in a section and `SERIES_GAP` its inner wall's inset.
-The ICE 2's train uses them for its driving trailer (deIce2.ts, germany-trains.md).
+No design uses them at present (the ICE 2's driving trailer did until it got its own builder).
 
 `drawSeriesCar`, `seriesCarPalette`, `seriesCarLod` and `drawSeriesJointBogie` do the same for any
 car of a series - an end or intermediate car, leading or rear, with its trucks and inner walls as the

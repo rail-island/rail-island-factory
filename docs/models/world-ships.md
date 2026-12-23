@@ -1,7 +1,7 @@
 # World ships
 
 **Covers** - the hull kit the 100 ships of the world fleet are built on: the spec record, the hull forms (bows, sterns, sections, sheer, raised decks, twin hulls, a lifted hydrofoil hull), the paint bands and the waterline, the deck furniture, the detail items and the sailing rigs, the distant model, budgets, axes and datums, game properties, OpenTTD cargo, sounds, references and checks. The designs themselves are listed in [world-ships-cargo.md](world-ships-cargo.md) and [world-ships-passenger.md](world-ships-passenger.md).
-**Code** - `generator/hullKit.ts`, `generator/worldShips.ts`, `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/worldShipsService.ts`, `generator/worldShipsPassenger.ts`, `generator/worldShipsSmall.ts`, `test/worldShips.test.ts`, the ships' blocks of `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts`
+**Code** - `generator/hullKit.ts`, `generator/worldShips.ts`, `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/worldShipsService.ts`, `generator/worldShipsPassenger.ts`, `generator/worldShipsSmall.ts`, `test/worldShips.test.ts`, the ships' blocks of `generator/openttdTable.ts`, `generator/soundTable.ts`, `generator/worldFleet.ts`
 **See also** - `.agents/skills/ship/SKILL.md` (the checklist), [ships.md](ships.md) (the three older ships and the station-and-band hull the kit copies), [world-fleet.md](world-fleet.md) (the harness), [game-properties.md](game-properties.md) (`draftFrac`), [sounds.md](sounds.md), [lod.md](lod.md), [../specs/2026-11-05-world-vehicle-fleet.md](../specs/2026-11-05-world-vehicle-fleet.md)
 
 ## The family
@@ -71,7 +71,7 @@ stations:
 | `lift` | a hydrofoil's or fin-keel yacht's hull raised on its foils |
 | `fine` | twice the stations along the hull: a smoother entry, run and flare (the detailed ships) |
 | `counter` | an old liner's counter stern: its overhang aft of the sternpost and its underside's height at the post and the tip; the run fines down to the upright post below it and the rudder hangs on the post (Olympic) |
-| `lines` | the ship's own body plan in place of the bow, stern and section shapes: measured half-breadths by height at stations from the stern, the keel's and stem's profile, the bulb (the feeder container ship) |
+| `lines` | the ship's own body plan in place of the bow, stern and section shapes: measured half-breadths by height at stations from the stern, the keel's and stem's profile, the bulb (the feeder container ship, the product tanker, the cable layer) |
 
 The section blends from the midship shape to a V towards a pointed end. The paint bands
 are `bottom` (keel to draft), `boot`, `hull`, `stripe`; the deck is drawn in `deck`.

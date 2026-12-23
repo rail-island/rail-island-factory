@@ -1,7 +1,7 @@
 # World ships: cargo and service
 
 **Covers** - the 49 cargo and service ships of the world fleet: container ships, tankers, gas and bulk carriers, ro-ro, heavy-lift and general cargo ships, river cargo, tugs, fishing vessels, icebreakers and research ships, offshore, rescue and pilot craft; their sizes, datums, parameters and deviations.
-**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
+**Code** - `generator/worldShipsCargo.ts`, `generator/feederShip.ts`, `generator/productTanker.ts`, `generator/cableLayer.ts`, `generator/worldShipsService.ts` (on `generator/hullKit.ts`)
 **See also** - [loads.md](loads.md), [world-ships.md](world-ships.md) (the kit, datums, budgets, OpenTTD and checks), [world-ships-passenger.md](world-ships-passenger.md), [world-fleet.md](world-fleet.md)
 
 Sizes are the built model's: length over the hull (a bowsprit or a stern wheel aside), the
@@ -21,7 +21,7 @@ in `assets/ship-<name>/SOURCES.md`.
 | `veh-ship-vlcc` | Very Large Crude Carrier | 330.0 x 60.0 x 64.6 | 21.0 (0.3252) | bulbous / transom | 9930 (99) | livery: navy, green, black |
 | `veh-ship-seawise-giant` | Seawise Giant | 458.4 x 68.8 x 70.6 | 24.6 (0.3484) | raked / transom | 11115 (99) | - |
 | `veh-ship-aframax` | Aframax Tanker | 245.0 x 42.0 x 50.9 | 14.8 (0.2909) | bulbous / transom | 9074 (99) | livery: red, navy, black |
-| `veh-ship-product-tanker` | Product Tanker | 183.0 x 32.2 x 47.4 | 12.0 (0.2532) | bulbous / transom | 10451 (99) | livery: red, navy, green |
+| `veh-ship-product-tanker` | Product Tanker | 183.0 x 32.2 x 47.4 | 12.0 (0.2532) | bulbous / transom | 20046 (99) | livery: red, navy, green |
 | `veh-ship-lng-moss` | Moss LNG Carrier | 290.0 x 48.0 x 60.8 | 11.5 (0.1891) | bulbous / transom | 16260 (99) | - |
 | `veh-ship-lng-qmax` | Q-Max LNG Carrier | 345.0 x 53.8 x 63.0 | 12.0 (0.1905) | bulbous / transom | 9130 (99) | - |
 | `veh-ship-lpg-carrier` | LPG Carrier | 120.0 x 19.6 x 32.6 | 7.2 (0.2209) | bulbous / transom | 7071 (99) | - |
@@ -48,6 +48,12 @@ hull, houses with deck edges and front windows, the fittings at bow and stern, d
 and the cargo gear of their type. The river ships share `riverFittings` (bollards along both
 sides, bow anchor, rubbing strake, draft marks) and `riverAft` (the accommodation, the
 wheelhouse on its lift, the car on the roof, the radar mast).
+
+The cable layer (`cableLayer.ts`, its own body plan, `test/face-cable-layer.test.ts`) is CS Cable Innovator in her red
+livery: three rounded chutes under the stern, the notched white strake over the red side, a long low house, two bridges
+across the whole ship (one facing forward, one aft) with panes leaning out, two teal casings between them, the lattice
+mast, lifeboats on struts, two crane bays over the forecastle; aft the folded A-frame, two stowed cranes, the launching
+frame, the cable lines and the linear engine. No name or mark. Under water it is guessed; the ship has no rudder, the kit's is drawn.
 
 Notes:
 
@@ -78,14 +84,13 @@ Notes:
 - **Tankers** share the deck (`tankDeck`): cargo lines on their supports, the red fire main,
   the catwalk on its posts, the manifold with its crossovers, the hose cranes, the tank hatches,
   the vent risers and the foam monitor platform; liveries recolour the hull. The Seawise Giant is at her lengthened 458.45 m.
-  The MR product tanker draws its own deck from the MP MR Tanker 2 and Iver Exact photographs: the house
-  from 0.07 to 0.235 of the length (four full decks, the funnel casing on their after part, a deck
-  and a narrower wheelhouse forward with closed wings to the sides), the freefall lifeboat on a
-  platform off the house with its ramp legs to the deck, the rescue boat in cradles under davits,
-  the cargo lines in one bundle on supports under the catwalk (which enters the house and lands on
-  the forecastle), the manifold amidships with crossovers on supports, valves and drip trays, a hose
-  crane each side on its pedestal with the jib on a rest post, pump heads, P/V risers, foam monitor
-  towers and a tripod mast forward; its liveries also paint the deck and the lines (red, green, white).
+  The product tanker (`productTanker.ts`, its own body plan) is the Onomichi Dockyard 50,000 dwt type: an upright stem
+  to a level knuckle, over it the bow flared 8 m forward with the anchors in round bolsters and no forecastle step; a
+  white house with few small windows, a narrower wheelhouse between long open wings, a tall funnel with louvres and two
+  bent uptakes, a plated radar mast, the freefall boat to port of the casing; on deck the catwalk, eleven cargo lines,
+  the manifold, one hose crane on the centre line, two deck tanks with light masts and an A-shaped foremast. Red is
+  painted after Celsius Richmond, navy after MP MR Tanker 2; no photograph of a green sister was found. It carries no
+  name or mark. The hull under water is guessed.
 - **Gas carriers**: the Moss carrier is drawn after the photographed Gulf Energy: five tank
   covers nearly touching at a 40 m pitch, each a skirt from the deck to the walkway round the
   sphere's equator (4 m up, closed, railed) and a dome 12 m over it (`spheres` with `cap` and
@@ -115,7 +120,7 @@ Notes:
 
 | id | title | L x B x H (m) | draft (draftFrac) | bow / stern | triangles (LOD) | params |
 |---|---|---|---|---|---|---|
-| `veh-ship-cable-layer` | Cable Layer | 133.0 (145.5 over the stern sheaves) x 24.0 x 49.4 | 7.5 (0.1518) | raked / transom | 9791 (99) | - |
+| `veh-ship-cable-layer` | Cable Layer | 145.5 x 24.0 (27.0 over the bridge wings) x 39.6 | 7.5 (0.1894) | raked / three chutes | 14659 (100) | - |
 | `veh-ship-ocean-tug` | Ocean-Going Tug | 80.0 x 18.0 x 30.4 | 6.5 (0.2138) | bulbous / transom | 6142 (99) | livery: black, red, blue |
 | `veh-ship-harbour-tug` | Harbour Tug | 32.0 x 12.8 x 19.8 | 3.6 (0.1818) | raked / transom | 6754 (99) | livery: red, black, green |
 | `veh-ship-towboat` | Mississippi Towboat | 60.0 x 16.0 x 20.8 | 2.7 (0.1298) | barge / transom | 5550 (94) | - |
@@ -144,8 +149,7 @@ fenders and a ribbed stern fender, all on the shell), the
 trawlers' net drums, trawl doors and winches, the seiner's helideck, power block and net
 pile, the research ships' laboratory containers and deep-sea winches, the dredger's drag
 heads, hopper beams and rainbow nozzle, the offshore vessels' crash rails, cargo and
-tuggers, the crane vessel's lattice booms, hook blocks, grillage and fairleads, the cable
-layer's (after CS Cable Innovator) cable tank hatch, cable highway, linear engine and tensioner frames, A-frame on its feet and rams and three stern sheaves in their fairings, lifeboats in davits; the drillship's braced derrick,
+tuggers, the crane vessel's lattice booms, hook blocks, grillage and fairleads, the drillship's braced derrick,
 drill pipe and risers; the fireboat's hose reels and searchlight; the Shannon's fender collar and
 the pilot boat's heavy fenders and boarding deck rail.
 
