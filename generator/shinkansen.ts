@@ -24,11 +24,11 @@ import { DMU_CATALOG, EMU_CATALOG, enumParam } from "./emuParts.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
 import { METRO_CATALOG } from "./metro.ts";
 import { articulate } from "./tramKit.ts";
+import { E5, E5_DISTANT, e5Of } from "./shinkansenE5.ts";
 import { LOD_GLASS, lodBlock, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { bogieParts, fitUnit, roofPart, turnBody, type UnitBody } from "./lodUnits.ts";
 import { carbody } from "./carbodyKit.ts";
 import { bodyHalf, cabFaceLod, drawCabFace, edgeAt, type FacePaint, type SeriesCabFace } from "./seriesCab.ts";
-import type { Vec3 } from "./meshCore.ts";
 import { S500 } from "./shinkansen500.ts";
 import { wingPantograph } from "./shinkansen500Car.ts";
 
@@ -1400,220 +1400,6 @@ export const N700S: ShinkansenSeries = {
   weight: { end: 44, middle: 42 }, power: 1220, maxspeed: 300,
 };
 
-/**
- * The E5's paint on its nose (photo-e5-s11-sendai-20090725.jpg near side-on, 46 - 53 px/m; the
- * E514-1, H514-1, U2, U15 and U44 photographs): the tokiwa green sweeps down from the roof over the
- * whole nose to the tip, where its edge crosses the coupler hatch at mid height; along the nose's
- * sides the edge runs level back to 4.5 m and then climbs over the white cheek to meet the stripe at
- * the body. The pink (the H5's purple) stripe runs forward from the body below that edge and dies
- * out on it 9 m behind the tip. Edges are [y, d behind the tip].
- */
-const E5_GREEN_EDGE: Pt[] = [[1.27, 4.5], [1.32, 6.0], [1.45, 6.7], [1.68, 7.4], [1.9, 9.0], [2.06, 11.0], [2.17, 13.0], [2.22, 15.0]];
-const E5_STRIPE_FOOT: Pt[] = [[1.88, 9.0], [1.95, 11.0], [2.03, 13.0], [2.079, 15.0], [2.08, 99]];
-const E5_STRIPE: readonly [number, number] = [2.08, 2.22];
-
-/** The coupler hatch's seam on the nose's tip: an ellipse across the front, [lat, y] corners of short bars. */
-function e5HatchSeam(): Array<{ mat: string; pts: Pt[]; fine: number }> {
-  const [cy, a, b, t, n] = [1.25, 0.98, 0.38, 0.022, 28];
-  return Array.from({ length: n }, (_, i) => {
-    const [p, q] = [(2 * Math.PI * i) / n, (2 * Math.PI * (i + 1)) / n];
-    const o = (th: number, k: number): Pt => [(a + k) * Math.cos(th), cy + (b + k) * Math.sin(th)];
-    return { mat: "rubber", pts: [o(p, -t), o(q, -t), o(q, t), o(p, t)], fine: 2 };
-  });
-}
-
-/**
- * The E5's 15 m nose (the photographs above, the published 15 m): long and low, its tip at the coupler
- * (1.15 m) under a rounded hatch, the top rising in a gentle line (1.94 m 2.3 m back, 2.27 m at 6 m),
- * staying low under the canopy and then rising to the roof at the join. The white lower jaw (up to
- * the hatch's middle, about two thirds of the tip's height head on) is a blunt spatula reaching full
- * width 2.2 - 3.1 m back; the green hood over it is narrower, its elliptic corners reaching full
- * width 5 - 8 m back, so the jaw shows round its cheeks. The canopy cab stands out of it as its own
- * bubble (`e5Canopy`).
- */
-const E5_FACE: SeriesCabFace = {
-  dJoin: 15.0, dSide: 2.0, first: 17.4, roofFrom: 3.0, reach: 0, cols: [2, 12, 1, 3], tolerance: 0.02,
-  profile: [[0.5, 0.45], [0.6, 0.18], [0.75, 0.05], [0.9, 0.01], [1.05, 0], [1.15, 0], [1.27, 0.01], [1.35, 0.03], [1.5, 0.15], [1.62, 0.4], [1.72, 0.8], [1.82, 1.45], [1.94, 2.3], [2.03, 3.2], [2.15, 4.1], [2.2, 5.1], [2.27, 6.0], [2.35, 7.3], [2.45, 8.6], [2.6, 9.9], [2.85, 11.0], [3.2, 11.9], [3.5, 12.8], [3.62, 13.8], [3.65, 15.0]],
-  corner: [[0.5, 1.0], [1.27, 1.1], [1.35, 1.45], [3.0, 1.4], [3.65, 1.0]],
-  cornerDepth: [[0.5, 2.2], [0.75, 2.4], [0.95, 2.6], [1.15, 2.9], [1.27, 3.1], [1.35, 5.0], [1.55, 7.0], [1.72, 7.8], [1.94, 8.0], [2.15, 7.6], [2.27, 6.0], [2.35, 5.0], [2.45, 4.0], [2.6, 3.1], [2.85, 2.4], [3.2, 2.0], [3.5, 1.6], [3.62, 1.15], [3.65, 0.02]],
-  rows: [0.5, 0.6, 0.75, 0.9, 1.05, 1.15, 1.27, 1.35, 1.5, 1.62, 1.72, 1.82, 1.94, 2.03, 2.15, 2.27, 2.35, 2.45, 2.6, 2.85, 3.2, 3.5, 3.62, 3.65],
-  bands: () => [[0, 1.27, "white"], [1.27, 9, "green"]],
-  paint: [
-    // the white lower nose round the tip and along its sides, ahead of the grey skirt
-    { mat: "white", front: [[0.5, -9], [1.27, -9]], back: [[0.5, 3.5], [1.27, 4.5]], top: 1.27 },
-    { mat: "white", front: E5_GREEN_EDGE, back: [[1.27, 99], [2.08, 99]], top: 2.08 },
-    { mat: "stripe", front: E5_GREEN_EDGE.filter(([y]) => y >= 1.88), back: E5_STRIPE_FOOT, top: E5_STRIPE[1] },
-    { mat: "green", front: [[1.27, -9], [2.22, -9]], back: E5_GREEN_EDGE, top: E5_STRIPE[1] },
-  ],
-  decals: e5HatchSeam(),
-  panes: [],
-};
-
-/** The canopy's crown behind its rounded front (d behind the tip, height), out to where it sinks under the roof. */
-const E5_CANOPY_TOP: Pt[] = [[7.4, 3.06], [8.4, 3.14], [9.5, 3.2], [10.1, 3.25], [11.0, 3.33], [12.0, 3.42], [12.6, 3.46], [13.2, 3.49]];
-/** The nose's own centre line under it (the face's profile, d to height). */
-const E5_NOSE_TOP: Pt[] = [[5.1, 2.2], [6.0, 2.27], [7.3, 2.35], [8.6, 2.45], [9.9, 2.6], [11.0, 2.85], [11.9, 3.2], [12.8, 3.5], [13.8, 3.62], [15.0, 3.65]];
-
-/**
- * The E5's canopy cab (photo-h514-1-omiya-20160327.jpg, photo-e5-s11-sendai-20090725.jpg,
- * photo-series-e5-u15-yamabiko-50.jpg, photo-e5-u2.jpg): a green bubble 1.7 - 1.9 m wide rising out
- * of the nose 6 m behind the tip and sinking under the roof by 13 m, its front a quarter ellipsoid
- * (round in plan and in profile). Its windscreen is one dark glass on the front, seen head-on a wide
- * trapezoid: a level top edge (2.94 m, falling to the rear so that it reads level from slightly
- * above) under the green crown, a level foot (2.5 m), the sides the canopy's own flanks narrowing to
- * the top; it wraps round the front corners into the side windows (a thin pillar between), their
- * foot rising to meet the top 9.7 m behind the tip. A thin black seal rings it; the four headlights
- * stand inside the glass under its top edge. Every edge is a height line laid on fixed section
- * angles (with a section where an edge crosses the crown or the window closes), so the paint follows
- * the surface without steps. Drawn on its own, sunk into the nose.
- */
-function e5Canopy(m: MeshBuilder, X: (d: number) => number, dJoin: number): void {
-  // the canopy from its front foot (d0, buried in the nose) over its rounded front (to dFront) to under the roof (d1)
-  const [d0, dFront, d1] = [5.85, 7.4, 13.0];
-  // the crown: a quarter ellipse up the front (piercing the nose 6 m back, 3.06 m at dFront), then the table
-  const top = (d: number) => (d < dFront ? 2.05 + 1.01 * Math.sqrt(Math.max(0, 1 - ((dFront - d) / (dFront - d0)) ** 2)) : edgeAt(E5_CANOPY_TOP, d));
-  const base = (d: number) => edgeAt(E5_NOSE_TOP, d) - 0.55;
-  const hgt = (d: number) => Math.max(0, top(d) - base(d));
-  // the half width: round in plan over the front metre, widest 10.5 m back
-  const W = (d: number) => {
-    const w = d < 10.5 ? 0.86 + (Math.max(0, d - 7.3) / 3.2) * 0.1 : 0.96 - Math.min(1, (d - 10.5) / 2.5) * 0.12;
-    const t = Math.min(1, Math.max(0, d - d0) / 1.0);
-    return w * Math.sqrt(1 - (1 - t) * (1 - t));
-  };
-  // a section's shape: angle ph from the foot (0) to the crown (pi/2), a rounded superellipse
-  const [PZ, PY] = [0.75, 0.7];
-  const phOf = (d: number, y: number) => {
-    const h = hgt(d), f = h > 1e-9 ? (y - base(d)) / h : 1;
-    return f >= 1 ? Math.PI / 2 : f <= 0 ? 0 : Math.asin(Math.pow(f, 1 / PY));
-  };
-  // the surface's height over lateral z on the section at d
-  const yAt = (d: number, z: number) => {
-    const c = Math.pow(Math.min(1, Math.abs(z) / Math.max(W(d), 1e-6)), 1 / PZ);
-    return base(d) + hgt(d) * Math.pow(Math.sqrt(Math.max(0, 1 - c * c)), PY);
-  };
-  // the glass between its foot (ybot, level on the front) and its top edge (ytop), the seal SEAL wide
-  // round it and across it at the pillar (dPillar); past dEnd the foot overtakes the top and the side
-  // window closes
-  const SEAL = 0.03;
-  const [yFoot, dLow, dEnd, dPillar] = [2.5, 6.7, 9.7, 7.6];
-  const ytop = (d: number) => 2.94 - 0.1 * (d - 7.0);
-  const ybot = (d: number) => yFoot + (ytop(dEnd) - yFoot) * Math.pow(Math.max(0, d - dLow) / (dEnd - dLow), 1.6);
-  const edges = (d: number): [number, number, number, number] => {
-    const mid = (ytop(d) + ybot(d)) / 2, half = (ytop(d) - ybot(d)) / 2;
-    const [g, s] = [Math.max(0, half), Math.max(0, half + SEAL)];
-    return [mid - s, mid - g, mid + g, mid + s];
-  };
-  const bisect = (f: (d: number) => number, a: number, b: number) => {
-    let [lo, hi] = [a, b];
-    for (let i = 0; i < 60; i++) { const md = (lo + hi) / 2; if ((f(lo) < 0) === (f(md) < 0)) lo = md; else hi = md; }
-    return (lo + hi) / 2;
-  };
-  // the sections where an edge crosses the crown at the front, and where the side window closes
-  const keys = [0, 1, 2, 3].map((i) => bisect((d) => top(d) - edges(d)[i]!, d0, dFront));
-  const dShut = bisect((d) => ytop(d) - ybot(d) + 2 * SEAL, dLow, 12);
-  const grid: number[] = [];
-  for (let d = d0; d < d1 - 1e-9; d += d < 6.6 - 1e-9 ? 0.05 : d < 8 - 1e-9 ? 0.1 : 0.25) grid.push(d);
-  const special = [...keys, dPillar, dPillar + SEAL, dEnd, dShut];
-  const ds = [...grid.filter((d) => special.every((k) => Math.abs(d - k) > 0.02)), ...special, d1].sort((a, b) => a - b);
-  // a half section's knots: the foot, the seal, the glass, the seal and the crown at fixed indices, so
-  // that each edge runs along one line of facets; a knot above the crown sits on it (no facet), and
-  // behind the closed side window the knots spread out evenly again over the crown
-  const K = 22, KN = [0, 7, 8, 15, 16, K];
-  const angles = (d: number): number[] => {
-    const e = edges(d);
-    const knots = [0, ...e.map((y) => phOf(d, y)), Math.PI / 2];
-    const half = Array.from({ length: K + 1 }, (_, k) => {
-      let i = 1;
-      while (KN[i]! < k) i++;
-      const [ka, kb] = [KN[i - 1]!, KN[i]!];
-      return knots[i - 1]! + ((knots[i]! - knots[i - 1]!) * (k - ka)) / (kb - ka);
-    });
-    const w = d <= dShut ? 0 : Math.min(1, (d - dShut) / 0.8);
-    const sm = w * w * (3 - 2 * w);
-    return half.map((a, k) => a + (((Math.PI / 2) * k) / K - a) * sm);
-  };
-  // a section: from the left foot over the crown to the right foot (lat, y)
-  const sec = (d: number): Array<[number, number]> => {
-    const half = angles(d), all = [...half, ...half.slice(0, -1).reverse().map((a) => Math.PI - a)];
-    return all.map((ph) => {
-      const c = Math.cos(ph), s = Math.sin(ph);
-      return [W(d) * Math.sign(c) * Math.pow(Math.abs(c), PZ), base(d) + hgt(d) * Math.pow(s, PY)];
-    });
-  };
-  // a facet column's paint between two sections (dm between them): the glass and its seal, else green
-  const column = (k: number, dm: number) => {
-    const j = k < K ? k : 2 * K - 1 - k;
-    if (dm > dShut || j < 7) return "green";
-    if (j === 7 || j === 15) return "rubber";
-    if (j < 15) return dm > dPillar && dm < dPillar + SEAL ? "rubber" : "e5Glass";
-    return "green";
-  };
-  const P = (d: number, [z, y]: [number, number]): Vec3 => [X(d - dJoin), y, z];
-  // each triangle wound to face away from the canopy's axis; a collapsed one (a knot on the crown) left out
-  const out = (a: Vec3, b: Vec3, c: Vec3, ax: Vec3, mat: string) => {
-    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-    if (n[0] * n[0] + n[1] * n[1] + n[2] * n[2] < 1e-14) return;
-    const g = [(a[0] + b[0] + c[0]) / 3 - ax[0], (a[1] + b[1] + c[1]) / 3 - ax[1], (a[2] + b[2] + c[2]) / 3 - ax[2]];
-    if (n[0] * g[0] + n[1] * g[1] + n[2] * g[2] >= 0) m.tri(mat, a, b, c);
-    else m.tri(mat, a, c, b);
-  };
-  m.scope("skin", () => {
-    for (let i = 0; i + 1 < ds.length; i++) {
-      const [da, db] = [ds[i]!, ds[i + 1]!], [sa, sb] = [sec(da), sec(db)];
-      const dm = (da + db) / 2, ax: Vec3 = [X(dm - dJoin), base(dm), 0];
-      for (let k = 0; k < 2 * K; k++) {
-        const mat = column(k, dm);
-        out(P(da, sa[k]!), P(db, sb[k]!), P(db, sb[k + 1]!), ax, mat);
-        out(P(da, sa[k]!), P(db, sb[k + 1]!), P(da, sa[k + 1]!), ax, mat);
-      }
-    }
-  });
-  // the four headlights in a row inside the glass under its top edge, standing just off its surface
-  m.scope("headlights", () => {
-    const dOn = (z: number, y: number) => bisect((d) => yAt(d, z) - y, d0 + 0.05, dFront);
-    const Q = (z: number, y: number): Vec3 => P(dOn(z, y) - 0.012, [z, y + 0.004]);
-    const [y0, y1, w] = [2.855, 2.91, 0.06];
-    for (const z of [-0.29, -0.1, 0.1, 0.29]) {
-      const ax: Vec3 = [X(dFront - dJoin), base(dFront), 0];
-      out(Q(z - w, y0), Q(z + w, y0), Q(z + w, y1), ax, "lampHead");
-      out(Q(z - w, y0), Q(z + w, y1), Q(z - w, y1), ax, "lampHead");
-    }
-  });
-}
-
-/** The E5's own fittings: the canopy on the end car, the plain underfloor box on every car. */
-function e5Fittings(m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  if (car.end) m.scope("canopy", () => e5Canopy(m, X, E5_FACE.dJoin));
-  m.scope("underfloor", () => block(m, "under", X(car.trucks[1]! - 2.6), X(car.trucks[0]! + 2.6), E5.B - 0.35, E5.B, -E5.W * 0.8, E5.W * 0.8));
-}
-
-/** The E5's tokiwa green, sampled from the photographs in diffuse light. */
-const E5_GREEN = "#0f8676";
-/** The canopy's windscreen: a very dark navy, glossy glass, the cab barely seen through it (the photographs). */
-const E5_GLASS: MaterialSpec = { color: "#141c28", metallic: 0.2, roughness: 0.05, glass: true };
-
-export const E5: ShinkansenSeries = {
-  endLength: 26.5, midLength: 25.0, W: 1.62, Y: 1.45, S: 3.0, C: 3.65, lean: 0.95, B: 0.5, A: 1.05,
-  // the 15 m nose with its canopy cab, drawn as a cab face (E5_FACE) and the canopy (e5Fittings)
-  nose: nose(0.1, 1, 2, [[0, 3.65]], [[0, 3.0]], [[0, 1.45]], [[0, 1.05]], [[0, 0.75]]),
-  windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: E5_FACE, fittings: e5Fittings,
-  // the distant canopy: its glass visor
-  lodRoof: { d: [6.0, 9.4], hw: 0.82, y: [2.3, 2.95], mat: LOD_GLASS },
-  // the windows standing on the stripe; the door's narrow window high in the leaf; the crew door
-  // ahead of the passenger door behind the nose
-  windows: [[2.25, 2.72]], windowW: 0.66, pitch: 1.04, door: [1.3, 3.2, 2.45, 3.0], doorW: 1.0, doorGlassW: 0.3,
-  sidePanels: { end: [{ d: [15.3, 16.25], y: [1.35, 3.2], kind: "seam" }, { d: [15.62, 15.93], y: [2.45, 3.0], kind: "window" }] },
-  // the leading bogie under the nose: 17.5 m bogie centres, the rear bogie 3.5 m from the inner end
-  endBogies: [5.25 - 15.0, 22.75 - 15.0],
-  bogieCentres: 17.5, wheelR: 0.43, wheelbase: 2.5,
-  liveries: {
-    hayabusa: { title: "E5 Hayabusa", palette: { green: c(E5_GREEN), white: c("#eff0ee"), stripe: c("#e2509a"), roofG: c(E5_GREEN, 0.5), skirtG: c("#d9d9d6"), e5Glass: E5_GLASS }, bands: [[0, E5_STRIPE[0], "white"], [E5_STRIPE[0], E5_STRIPE[1], "stripe"], [E5_STRIPE[1], 9, "green"]], roof: "roofG", skirt: "skirtG", number: "E514-1" },
-    h5: { title: "H5 Hokkaido", palette: { green: c(E5_GREEN), white: c("#eff0ee"), stripe: c("#7a4a9e"), roofG: c(E5_GREEN, 0.5), skirtG: c("#d9d9d6"), e5Glass: E5_GLASS }, bands: [[0, E5_STRIPE[0], "white"], [E5_STRIPE[0], E5_STRIPE[1], "stripe"], [E5_STRIPE[1], 9, "green"]], roof: "roofG", skirt: "skirtG", number: "H514-1" },
-  },
-  weight: { end: 46, middle: 45 }, power: 1200, maxspeed: 320,
-};
-
 // The 700's cab face (assets/shinkansen-700/SOURCES.md; docs/models/shinkansen.md, "The 700"): the
 // "duck bill" (aero-stream) nose, 9.5 m to the full section. A broad, low beak with its tip at 1.1 m
 // rounds forward of the cab, its top rising gently to the slit headlights; the cab stands up behind it,
@@ -2090,8 +1876,8 @@ const P = { n700s: seriesParams(N700S), e5: seriesParams(E5), s500: seriesParams
 
 export function shinkansenN700s(v?: ParamValues): MeshBuilder { return buildSeries(N700S, P.n700s, v); }
 export function shinkansenN700sLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(N700S, P.n700s, v); }
-export function shinkansenE5(v?: ParamValues): MeshBuilder { return buildSeries(E5, P.e5, v); }
-export function shinkansenE5Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(E5, P.e5, v); }
+export function shinkansenE5(v?: ParamValues): MeshBuilder { return buildSeries(e5Of(v), P.e5, v); }
+export function shinkansenE5Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(E5_DISTANT, P.e5, v); }
 export function shinkansen500(v?: ParamValues): MeshBuilder { return buildSeries(S500, P.s500, v); }
 export function shinkansen500Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S500, P.s500, v); }
 export function shinkansen700(v?: ParamValues): MeshBuilder { return buildSeries(S700, P.s700, v); }
