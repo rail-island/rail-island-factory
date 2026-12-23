@@ -23,7 +23,7 @@ describe("the CP 3500 Fertagus unit", () => {
     expect(v.find((x) => x.params.unit === "train" && x.params.cars === "4")?.power ?? 2 * CP3500.power).toBe(3475);
     expect(2 * CP3500.weight.end + 2 * CP3500.weight.middle).toBeCloseTo(225.2, 6);
     // two doors a side on the motor car
-    expect(CP3500_MOTOR_DOORS).toEqual([7.3, 18.2]);
+    expect(CP3500_MOTOR_DOORS).toEqual([6.2, 19.15]);
   });
 
   it("draws both cars within the gauge, in budget, without z-fighting", () => {

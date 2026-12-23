@@ -407,6 +407,8 @@ export interface ShinkansenSeries {
    * series' Y, A and B are the bogies' heights for the rest of the kit (the distant model, the bolster).
    */
   railcarUnderside?: { Y: Pt[]; A: Pt[]; B: Pt[] };
+  /** Reshapes the body the kit lofts (usTransit.ts `CarDef.reshape`), the end car's or an intermediate car's: the CP 3500's section, its upper deck glass leaning into the roof between the doors. */
+  reshape?: (b: SliceBody, end: boolean) => SliceBody;
 }
 
 /** The leading end car's series: the series with its `leadEnd` fields. */
@@ -612,6 +614,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       // a railcar's own underside by d (railcarUnderside): a nose of the body's full plan whose tables run the car's length
       ...(end && !power && s.railcarUnderside ? { front: { len: 1e-3, tip: 1, power: 2, C: [[0, s.C]], S: [[0, s.S]], Y: s.railcarUnderside.Y, A: s.railcarUnderside.A, B: s.railcarUnderside.B }, noseStep: 1.0 } : {}),
     },
+    ...(s.reshape ? { reshape: (b: SliceBody): SliceBody => s.reshape!(b, end) } : {}),
     bands: (end && l.endBands) || l.bands, roof: l.roof, skirt: l.skirt, under: "under",
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
     windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
