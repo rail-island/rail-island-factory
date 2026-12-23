@@ -1,7 +1,7 @@
 # Ships
 
-**Covers** - the three procedural ships (a cruise ferry, a hydrofoil and a lake passenger ferry) that reproduce the webapp's hand-authored ship GLBs: their references, axes and datums, the station-and-band hull builder, budgets and deviations.
-**Code** - `generator/ships.ts`, `generator/kometa.ts`, `generator/cruiseFerry.ts`, `test/kometa.test.ts`, `test/face-cruise-ferry.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
+**Covers** - the three procedural ships (a cruise ferry, a hydrofoil and a lake passenger ferry) that reproduce the webapp's hand-authored ship GLBs: their references, axes and datums, how they are drawn, budgets and deviations.
+**Code** - `generator/ships.ts`, `generator/kometa.ts`, `generator/cruiseFerry.ts`, `generator/seegold.ts`, `test/kometa.test.ts`, `test/face-cruise-ferry.test.ts`, `test/face-passenger-ferry.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
 **See also** - [reproductions.md](reproductions.md) (the reproduced reference models), [vehicles.md](vehicles.md) (the `sweep` primitive, parts), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [source-tree.md](source-tree.md), [export.md](export.md)
 
 ## The designs
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | `veh-cruise-ferry` | Cruise Ferry | `cruise-ferry.glb` | `assets/cruise-ferry/` | 155.0 x 46.2 x 24.9 m | about 14,000 |
 | `veh-hydrofoil-ferry` | Hydrofoil Ferry | `hydrofoil-ferry.glb` | `assets/hydrofoil-ferry/` | 34.5 x 9.45 x 8.5 m | about 5,900 |
-| `veh-passenger-ferry` | Passenger Ferry | `passenger-ferry.glb` | `assets/passenger-ferry/` | 39.09 x 13.33 x 8.22 m | about 4,400 |
+| `veh-passenger-ferry` | Passenger Ferry | `passenger-ferry.glb` | `assets/passenger-ferry/` | 35.97 x 13.78 x 8.95 m | about 9,400 |
 
 The reference GLBs live in the webapp's `db/ships/glb/`; each procedural design
 stands in for the one of the same name, so the webapp's `db/ships/ships.meta.json`
@@ -30,7 +30,7 @@ meta entry was measured off them:
 |---|---|---|---|---|---|---|
 | cruise ferry | +X | +X | 180 | 0.17 | y 7.8 | the white boot-top line, y 7.6 - 8.1 |
 | hydrofoil | +X | +X | 180 | 0.28 | y 2.65 | 0.18 m under the top of the blue bottom paint; foils and struts below |
-| passenger ferry | +Z | +Z | 270 | 0.15 | y 2.0 | the dark boot stripe, y 1.7 - 2.2 |
+| passenger ferry | +Z | +Z | 270 | 0.15 | y 2.07 | the foot of the red line over the dark bottom |
 
 Every model stands on y = 0 (the cruise ferry's flat keel, the hydrofoil's stern
 foil, the passenger ferry's keel bar) and is centred on its beam. The bow
@@ -38,37 +38,17 @@ fittings the meta notes use to read the yaw are where the notes say: the cruise
 ferry's bulbous bow, windlasses, foremast and anchor pockets forward (x 60 - 76),
 its ensign staff aft (x -76); the hydrofoil's wheelhouse (x 5.7 - 10.9) and bow
 foil (x 7.2 - 8.75) forward, the rudders (x -15.7) and propellers (x -14.7) aft;
-the passenger ferry's windlass (z 14.6), bollards and bridge glass (z 5.15)
-forward, rudder (z -16.5), propeller (z -15.6) and flag staff (z -18) aft.
+the passenger
+ferry's twin bollards (z 13.5), flag staff (z 17.5) and windscreen (z 7) forward,
+its propellers and rudders (z -15.5) and ensign (z -16) aft.
 
-## How a hull is built
+## How they are drawn
 
-`hullShell` draws a hull from cross-sections at stations along its length. Per
-ship there are four functions of the station `s`: the plan half-breadth at the
-deck, the keel height (which rises into a raked stem or a transom), the deck
-(sheer) height, and the half-breadth at any height `y` (the section shape - a
-round bilge midships, blending into a V at the bow). The section runs from the
-keel to the deck edge and is cut at the **paint bands** (`HullBand`): each band
-is a material with a top height that may follow the keel or the sheer, and
-optional cuts inside it so a bilge reads round. Adjacent stations are joined
-strip by strip, so every paint line is a real edge and no two materials ever
-share a face. The shell also draws the bottom, the deck and the transom; a bow
-whose half-breadth reaches zero closes itself. The hull's local frame
-(length, height, beam) maps onto x or z (`ALONG_X`, `ALONG_Z`).
-
-The triangles of one band on one side are a single `facets` call (one source
-tree leaf) through `TriBatch`, which orients each triangle outward from the way
-it was built and passes their average normal as the hint; a triangle that leans
-too far from it gets its own call, so none is flipped.
-
-Deckhouses are prisms over `planRing` plans: a half-width function along the
-length (rounded ends from `roundEnd`, held inside the hull's deck edge), sampled
-finely near the ends. Windows are flat panes 3 cm proud of their wall
-(`paneRow`, `paneEnd`), one leaf per row and side. `spindle` makes bodies of
-revolution (lifeboats, the bulbous bow, nacelles, liferafts) from chained
-`sweep`s; `ball`, `bar` (a round bar between two points) and `railing` (top and
-mid rails and posts along a polyline, optionally following the sheer) do the
-rest.
+Each ship has its own module: outlines of the hull (plans at a few heights, stern to
+stem) joined strip by strip, so every paint line is a real edge and no two materials
+share a face; decks and houses on the same outlines; panes a few centimetres proud of
+their wall. Triangles are gathered per paint and turned outward before they are drawn
+as `facets`. `ships.ts` holds only the family's list and catalog fields.
 
 ## Cruise ferry
 
@@ -91,21 +71,12 @@ Tested by `test/kometa.test.ts`. Deviations: `draftFrac` 0.28 and the old boundi
 
 ## Passenger ferry
 
-A white lake motor ship, authored along +Z: a full hull with a flat floor and
-round bilges (half-breadth 4.14 m, deck at 4.55 - 5.1 m), square stern with
-rounded quarters, a pointed bow over a near-plumb stem, a dark boot stripe at
-y 1.7 - 2.2 and a steel rubbing band under the gunwale; the glazed saloon
-(z -15.5 to 11.9, glass 5.47 - 7.0 m with white mullions every 2 m, a tapered
-glazed front, side doors and four lifebuoys), the railed upper deck on its roof
-with benches, liferafts and the exhaust stack, the small glazed upper house
-(z -6.97 to 5.15, roof 9.95 m) with the bridge windows and wings, and the mast
-with its yard, radar bar and the green masthead ball topping out at 13.33 m.
-Foredeck and afterdeck carry rails, the windlass, bollards and the flag staff;
-the keel bar, skeg, rudder and four-bladed propeller sit under the stern.
-
-Deviation: the boot stripe is drawn on the hull side as on the photo (the
-reference keeps its stripe material inside the hull, invisible); fenders and the
-stairs are left out.
+MS Seegold of 2015 (Lux-Werft; 32 x 7.8 m), the Lake Constance boat, in `generator/seegold.ts` at 1.12 of her size
+(measurements in its header; `test/face-passenger-ferry.test.ts`): a low white hull with a green strake and a stepped sill,
+the glazed saloon with a faceted front and sliding doors, the overhanging solid bulwark with her name, the forward-raked
+windscreen under a rounded roof, the raked white pillars and the covered open deck behind them, benches, mast and green ball.
+Deviations: the game's draught is 0.75 m more than the real one, taken up by the box keel; the propellers, rudders and
+after bulkhead are not on any photograph. The exhaust is in the raked casing behind the mast.
 
 ## Checking a change
 

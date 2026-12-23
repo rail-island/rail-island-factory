@@ -1,7 +1,7 @@
 # Vehicle rig
 
 **Covers** - what of a vehicle the game may move after loading it, and where a ship meets the water (its water rig): the steered front wheels, an articulated vehicle's sections and the joints (bellows) between them, a rail vehicle's supports and turning bogies; how they are laid out as GLB nodes, the `rig` that names them in the GLB, the meta entry and the JS model, the pose and joint functions the JS model exports, and the model page's Pose sliders.
-**Code** - `generator/rig.ts`, `generator/waterRig.ts`, `generator/hullKit.ts` (`shipWaterRig`), `generator/ships.ts` (`withWater`), `generator/trucks.ts` (`steered`), `generator/meshCore.ts` (`part` with a parent, `bogie`, `axleAt`, the `rig` accessor), `generator/meshBuilder.ts` (`toGlb`), `generator/threeBuilder.ts` (`toGroup`), `generator/vehicleParts.ts` (`steeredWheels`), `generator/busAssembly.ts`, `generator/tramKit.ts` (`articulate`), `generator/jsModel.ts`, `generator/catalog.ts` (`MetaEntry.rig`), `generator/tgv.ts` (the articulated trailer set), `src/catalogQuery.ts` (`poseControls`, `poseOf`, `steerLockDeg`, `posePreview`, `previewKey`, `pageKey`), `src/ModelDetail.tsx`, `src/ModelViewer.tsx`, `test/rig.test.ts`, `test/railSupports.test.ts`, `test/collision.ts`
+**Code** - `generator/rig.ts`, `generator/waterRig.ts`, `generator/hullKit.ts` (`shipWaterRig`), `generator/kometa.ts`, `generator/cruiseFerry.ts`, `generator/seegold.ts`, `generator/trucks.ts` (`steered`), `generator/meshCore.ts` (`part` with a parent, `bogie`, `axleAt`, the `rig` accessor), `generator/meshBuilder.ts` (`toGlb`), `generator/threeBuilder.ts` (`toGroup`), `generator/vehicleParts.ts` (`steeredWheels`), `generator/busAssembly.ts`, `generator/tramKit.ts` (`articulate`), `generator/jsModel.ts`, `generator/catalog.ts` (`MetaEntry.rig`), `generator/tgv.ts` (the articulated trailer set), `src/catalogQuery.ts` (`poseControls`, `poseOf`, `steerLockDeg`, `posePreview`, `previewKey`, `pageKey`), `src/ModelDetail.tsx`, `src/ModelViewer.tsx`, `test/rig.test.ts`, `test/railSupports.test.ts`, `test/collision.ts`
 **See also** - [vehicles.md](vehicles.md), [buses.md](buses.md), [js-format.md](js-format.md), [export.md](export.md), [../site/catalog-site.md](../site/catalog-site.md)
 
 ## The idea
@@ -101,8 +101,8 @@ interface WaterRig {
   wheels' shafts; a stern wheel's one; the wheel's width) and every air propeller of a
   hovercraft (behind it); all on the waterline. The waterline is the hull form's
   `draft`, 0 without a hull.
-- The three older ships (`ships.ts` `withWater`) take the waterline at their `draftFrac`
-  of the model's height and one screw's churn at the stern, half the half-breadth wide.
+- The three older ships (`ships.ts`) take the waterline at their `draftFrac` of the
+  model's height and the churn of their screws at the stern (the passenger ferry has two).
 
 Tested in `test/worldShips.test.ts`.
 
