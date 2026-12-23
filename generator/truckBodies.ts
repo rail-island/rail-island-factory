@@ -99,7 +99,9 @@ function axleSet(k: Kit, a: AxleSpec, x: number, g: Gear, steered: boolean): voi
   if (a.drive) k.m.prism("chassis", ngon(8, 0.2, Math.PI / 8, x, 0), ay - 0.2, ay + 0.2);
   for (const s of [-1, 1]) k.wheels.push({ x, r: g.r, z: s * (g.zo + 0.005), sec: k.sec });
   if (steered) return;
-  for (const s of [-1, 1]) tyreSpans(g.zo, g.w, !!a.dual).forEach(([z0, z1], i) => tyre(k, x, g.r, ...ord(s * z0, s * z1), i === 0 ? s : null, g.style));
+  const own = k.spec.ownWheel;
+  const nth = k.spec.chassis.axles.filter((b) => !b.steer).indexOf(a) + 1;
+  for (const s of [-1, 1]) tyreSpans(g.zo, g.w, !!a.dual).forEach(([z0, z1], i) => own && nth ? own(k, x, g.r, ...ord(s * z0, s * z1), { steer: false, nth, side: s, outer: i === 0 }) : tyre(k, x, g.r, ...ord(s * z0, s * z1), i === 0 ? s : null, g.style));
 }
 
 /** Mudguards over a non-steered axle's tyres: flat blades `y` above the road. */
@@ -1026,7 +1028,7 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
   const turn = fixed.reduce((a, x) => a + x.at, 0) / Math.max(1, fixed.length);
   const axles: SteerAxle[] = steered.map((a, i) => {
     const x = ox - a.at;
-    const nodes = steeredWheels(k.m, "truck", x, axleY(r), (sd, z0, z1) => tyre(k, x, r, z0, z1, sd, g.style), [g.zo - g.w, g.zo], [`wheel-front${i ? `-${i + 1}` : ""}-left`, `wheel-front${i ? `-${i + 1}` : ""}-right`]);
+    const nodes = steeredWheels(k.m, "truck", x, axleY(r), (sd, z0, z1) => s.ownWheel ? s.ownWheel(k, x, r, z0, z1, { steer: true, nth: i + 1, side: sd, outer: true }) : tyre(k, x, r, z0, z1, sd, g.style), [g.zo - g.w, g.zo], [`wheel-front${i ? `-${i + 1}` : ""}-left`, `wheel-front${i ? `-${i + 1}` : ""}-right`]);
     return { nodes, wheelbase: turn - a.at };
   });
   const d = deferred as Deferred | null;

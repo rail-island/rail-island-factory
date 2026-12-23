@@ -2472,6 +2472,7 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Volvo FMX (2. Gen.) Kipper.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_(2._Gen.)_Kipper.jpg" },
     { title: "Wikimedia Commons: Blue Volvo FMX truck for gravel transport.jpg", url: "https://commons.wikimedia.org/wiki/File:Blue_Volvo_FMX_truck_for_gravel_transport.jpg" },
     { title: "Wikimedia Commons: Volvo FMX 10x4 dump truck 2014. Spielvogel 2.JPG", url: "https://commons.wikimedia.org/wiki/File:Volvo_FMX_10x4_dump_truck_2014._Spielvogel_2.JPG" },
+    { title: "Wikimedia Commons: Volvo truck with gravel (Minsk).jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_truck_with_gravel_(Minsk).jpg" },
   ],
   "proc-vehicle-volvo-vnl": [
     { title: "Wikimedia Commons: Volvo VNL 860 transporting a Chevrolet Silverado, Essex, Ontario, 2025-08-30 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Volvo_VNL_860_transporting_a_Chevrolet_Silverado,_Essex,_Ontario,_2025-08-30_01.jpg" },

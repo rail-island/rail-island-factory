@@ -336,7 +336,12 @@ export interface TruckSpec {
    * (`truck`, after its chassis and body) and on each trailer (`trailer`, after it).
    */
   ownFittings?: { truck?: (k: Kit, at: OwnFittingsAt) => void; trailer?: (k: Kit, at: OwnFittingsAt) => void };
+  /** A design's own wheels on the truck's axles, in place of the kit's `tyre` (the Volvo FMX's, volvoFmxTipper.ts). */
+  ownWheel?: (k: Kit, x: number, r: number, z0: number, z1: number, at: WheelPlace) => void;
 }
+
+/** Which wheel `TruckSpec.ownWheel` draws: the nth steered or fixed axle from the front (1 on), its side, the outer tyre or a pair's inner one. */
+export interface WheelPlace { steer: boolean; nth: number; side: number; outer: boolean }
 
 /** Where a trailer stands, for a design's own trailer drawing: its front's and rear's x, its frame's top, its hinge. */
 export interface PhotoTrailerPlace { ox: number; rear: number; frameTop: number; pivot: Vec3 }

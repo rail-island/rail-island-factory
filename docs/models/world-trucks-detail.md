@@ -1,7 +1,7 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/ivecoSWay.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
@@ -37,27 +37,13 @@ manifold, saddles front and rear. Triangles: dry van 6,584, tank 7,060 (the draf
 4,290); the low detail 196 each, the tank as three stacked masses. The livery stays the draft's
 black; makers' lettering is left out.
 
-- **Volvo FMX Tipper** (`worldTruckVolvoFmx.ts`, detail pass): the current FMX (2013 on) day cab
-  measured on `assets/volvo-fmx-tipper/` - the face (from the head-on photo, scaled on the 2.49 m
-  cab): the shell from 1.30 m (over the front wheels' sweep) leaning 5 cm back to the windscreen's
-  foot at 2.17 m, the screen raked 0.25 m to its head at 2.93 m, roof 3.15 m, plan corners 0.25 m;
-  the black upper panel (1.74 m to the screen) with its chrome strip, the diagonal iron mark and the
-  logo, the VOLVO grille band (1.40-1.66 m) with lettering and the FMX badge; the lower front of
-  cab-coloured lamp corners (0.84-1.34 m) with the tall head lamps behind four-bar guards and the
-  black lower grille, the three-piece steel bumper (0.53-0.88 m) with tow eye, fog lamps and the
-  silver skid plate; the steps ahead of the front wheel under a cab-coloured door corner (the 2.Gen
-  side photo), the thick black arch flares, the door and window outline (cab back 0.35 m behind
-  the front axle), the black sun visor with its orange stripe, the main and wide-angle mirrors and
-  the kerb mirror, two beacons. The chassis: two steered axles 1.9 m apart, the bogie 1.37 m (the
-  460 8x4 photo), the fuel and AdBlue tanks on the left, the battery box on the right, the stack
-  behind the cab's right corner; rims in the cab's blue (the 20200507 photo). The half-pipe bin
-(the 420, 460 and gravel photos): a U section swept along the truck, 2.45 m over the top rails and
-1.15 m deep (floor 1.45 m, rails 2.60 m), its 1.2 m flat bottom curving up into the sides, the rear
-end raked 0.35 m; the straight top rail with a reflective strip, the headboard rising 0.5 m into a
-cab protector, the tailgate following the U, the ram; its five bulk heaps are the kit tipper's load
-parts (`heap`, coal, iron ore, grain, stone, sand) with a section fitted 3 cm inside the U. The
-door window reaches back to the B-pillar, 0.12 m short of the cab's back. 4,098 triangles with the
-largest heap (2,746 before); the low detail 98 (100).
+- **Volvo FMX Tipper** (`worldTruckVolvoFmx.ts` the cab, `volvoFmxTipper.ts` the bin, running gear
+  and wheels, `truckSkin.ts` curved painted skins; `test/face-volvo-fmx-tipper.test.ts`): the 2013 to
+  2020 face - lamps swept round the corners with an L-shaped light strip, the stepped V grille running
+  into the bumper's hoop, black panel and visor with its orange stripe - on an 8x4 with two steered
+  axles. The bin is 1.6 m tall with steep sides, sunk panels between leaning ribs and a canopy over the
+  cab; five bulk heaps. The wheels roll (`ownWheel` on the spec). 9,927 triangles with the largest heap,
+  98 far. Guessed: blue is photographed on an 8x4 with one steered front axle, this bin on a red one.
 
 - **`veh-iveco-s-way`** (`generator/ivecoSWay.ts`, `assets/iveco-s-way/`). The AS high-roof
   cab (2.30 m, roof 3.95 m) on a 3.80 m wheelbase, the fifth wheel 4.55 m back of the nose, so
