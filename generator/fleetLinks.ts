@@ -1016,6 +1016,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Kenworth W900 in pink and white (Garten Trucking, CT).jpg", url: "https://commons.wikimedia.org/wiki/File:Kenworth_W900_in_pink_and_white_(Garten_Trucking,_CT).jpg" },
     { title: "Wikimedia Commons: Loves Freightliner tanker truck, southern Oklahoma.jpg", url: "https://commons.wikimedia.org/wiki/File:Loves_Freightliner_tanker_truck,_southern_Oklahoma.jpg" },
     { title: "Wikimedia Commons: KenworthTruckRed.jpg", url: "https://commons.wikimedia.org/wiki/File:KenworthTruckRed.jpg" },
+    { title: "Wikimedia Commons: Tweed Transport Kenworth W900L Right-Side.jpg", url: "https://commons.wikimedia.org/wiki/File:Tweed_Transport_Kenworth_W900L_Right-Side.jpg" },
+    { title: "Wikimedia Commons: Tweed Transport Kenworth W900L Front.jpg", url: "https://commons.wikimedia.org/wiki/File:Tweed_Transport_Kenworth_W900L_Front.jpg" },
+    { title: "Wikimedia Commons: Tweed Transport Kenworth W900L Right-Quarter.jpg", url: "https://commons.wikimedia.org/wiki/File:Tweed_Transport_Kenworth_W900L_Right-Quarter.jpg" },
+    { title: "Wikimedia Commons: Bakersfield, (CA) Truck Kenworth at Flying J Travel Plaza (5).jpg", url: "https://commons.wikimedia.org/wiki/File:Bakersfield,_(CA)_Truck_Kenworth_at_Flying_J_Travel_Plaza_(5).jpg" },
+    { title: "Wikimedia Commons: Haycock Petroleum Kenworth W900L tanker (3).jpg", url: "https://commons.wikimedia.org/wiki/File:Haycock_Petroleum_Kenworth_W900L_tanker_(3).jpg" },
   ],
   "proc-vehicle-king-long-coach": [
     { title: "Wikipedia: King Long", url: "https://en.wikipedia.org/wiki/King_Long" },
