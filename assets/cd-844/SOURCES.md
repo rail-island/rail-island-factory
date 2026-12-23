@@ -32,5 +32,9 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | speed, seats | 120 km/h; 9 + 96 + 15 folding seats | en.wikipedia |
 | floor | 600 mm at the doors | en.wikipedia |
 
+The six photographs of class 844 units (Hulin, Brno, both Cerhenice, Plasy, Rumburk) carry the
+fitted cameras behind the nose and the side layout. The sister SA139 gives shape data only (its data
+panel); no paint, lettering or detail comes from it or from any other PESA Link (class 847, DB 632/633).
+
 The running number 844 003-4 (check digit 4) is the unit on the Hulin and Brno photographs. The
 wheel diameter is not published; 840 mm is assumed.

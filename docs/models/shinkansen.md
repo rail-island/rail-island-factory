@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `proc-vehicle-shinkansen-n700s` | Shinkansen N700S | `jrCentral`, `jrKyushu` | 27.35 / 25.0 m | 10.7 m "dual supreme wing", a cab face (below) |
 | `proc-vehicle-shinkansen-e5` | Shinkansen E5 / H5 | `hayabusa` (E5), `h5` | 26.5 / 25.0 m | 15 m, the canopy cab |
-| `proc-vehicle-shinkansen-500` | Shinkansen 500 series | `original` (Nozomi), `kodama` | 27.0 / 25.0 m | 15 m needle as a cab face, the domed canopy, round body |
+| `proc-vehicle-shinkansen-500` | Shinkansen 500 series | `original` (Nozomi), `kodama` | 27.0 / 25.0 m | 15 m needle on its own skin, the canopy, round body, pantograph fairings |
 | `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a cab face (below) |
 | `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m cab face ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
 | `proc-vehicle-shinkansen-100` | Shinkansen 100 series | `jnr`, `jrWest` | 26.05 / 25.0 m | the "shark" cab face, 5.9 m to the join |
@@ -274,7 +274,8 @@ combinations hashed before and after):
   the VIRM's, `generator/nlVirm.ts`).
 - The Spanish and French detail pass ([spain-trains.md](spain-trains.md), [france-trains.md](france-trains.md))
   added, each off by default: a livery's `endCarDoors` - the end car's own door bands over `doors` (the
-  TGV M's white cab door between carmine trailer doors); `endCarBogie` and `endCarRunningGear` - the end
+  TGV M's white cab door between carmine trailer doors) and `endCarLeafShapes` over `leafShapes` (the ICN's
+  bicycle), a leaf shape's `proud` lifting it over the door's window; `endCarBogie` and `endCarRunningGear` - the end
   cars' own wheelbase and wheel radius (a Talgo's power cars on two-axle bogies ahead of coaches on single
   axles; two names for one idea, the S-102's and S-130's and the S-106's); `jacobsEndTrailerLayout` - with
   `jacobsTrailers`, the end trailers' own layout beside a power car, mirrored at the rear (the S-100's
@@ -307,20 +308,12 @@ module ([spain-trains.md](spain-trains.md)); the shared `velaro()` and `talgo()`
 
 ## The 500 series
 
-Matched to five photographs (assets/shinkansen-500/SOURCES.md; the side-on V5 end car at Himeji at
-84 px/m gives the profile). The end is a cab face (`S500_FACE`, d behind the tip): the tip 0.79 m up, the
-top rising at a third to the canopy's foot 2.75 m back at 1.92 m, the canopy (glass to about 6.7 m, a
-dark hood to 8.6 m) domed on top, the join 9.65 m back at a 3.49 m crown that `endCrown` lifts to the full
-3.69 m 14 m behind the tip. In plan the snout is a blunt spatula: elliptic corners, the lower half at
-full width 6.5 m behind its centre line, the top at the join. Its underside comes down to 0.3 m (the
-chin), the side skirt and the bogie fairings (three capsules each side, 3.25 - 7.5 m) to 0.3 m too. The
-paint: a tongue over the top from the tip round the canopy into the roof's stripe (lavender-grey on the
-`original` W sets, blue on the `kodama` V sets, whose roof stripe is a greyer blue), silver sides, a
-crease round the snout at 1.0 m, the dark window band (2.14 - 2.77 m) with the blue band under it
-(1.83 - 2.14 m) from 10.86 m behind the tip, silver round the first door (9.8 - 10.45 m). Windows 0.69 m
-wide, 1.01 m apart (`layout`); narrow doors with a narrow window. The headlights and tail lamps sit in
-the canopy's dark foot. The W sets raise T-shaped wing pantographs, the V sets single arms.
-
+Its own modules on the kit's cars: `shinkansen500.ts` (paint, layout, numbers), `shinkansen500Nose.ts` (the
+nose as one skin with its paint cut into it, over an open `cabFace`) and `shinkansen500Car.ts` (the moulding,
+the skirts cut open over the bogies, the doors through `drawDoor`, the pantograph fairings). Measured with
+cameras fitted to eight photographs (assets/shinkansen-500/SOURCES.md). The W sets carry the lavender-grey top
+and the wing pantograph, the V sets a deeper blue and a single arm in the same fairing. The cars letter their
+own numbers, all photographed: 521-1, 522-1, 525-3 and 521-7002, 522-7005, 526-7004, 525-7004.
 
 ## The E5's nose and canopy
 
@@ -522,10 +515,8 @@ leaves out:
   fins are not drawn; the windows have square ends.
 - **E5** - the sculpted white cheek is painted, not shaped; the hatch seam kinks where the white jaw meets
   the green hood; the pantographs lack their noise shields; the doors' green edge lines are not drawn.
-- **500** - the canopy is paint on the nose's own surface, not a separate bubble; the lower snout's lip under
-  the crease does not stand proud; the "JR500 WEST JAPAN" lettering is not drawn; the W sets' pantograph
-  shroud is two low walls, not the full noise screen; the bogies show through the kit's skirt cuts on the
-  rear bogie and the middle cars, where the real cars carry bogie covers.
+- **500** - 3.29 m wide against the real 3.38 m; every W intermediate car is numbered 525-3; the seat rows of a
+  525 (18 windows) stand on every intermediate car; the tail lamps' place in the lamp units is a guess.
 - **700 / 923** - the beak is no wider than the body, and the hump's waist is one straight flare at each
   height; the distant model ignores `planInset` and carries the side bands on to the nose's tip; the 923's
   measurement dome and observation windows are not drawn; the middle cars' pantograph has no fairing.

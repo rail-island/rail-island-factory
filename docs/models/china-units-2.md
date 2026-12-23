@@ -1,7 +1,7 @@
 # China's units: bodies (2)
 
 **Covers** - how seven more of China's multiple units are drawn, measured from their photographs: the Fuxing CR300AF and CR300BF (250 km/h), the CR450AF and CR450BF prototypes (400 km/h), and the CRH380B, CRH380CL and CRH380D - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units: CR400AF/BF, CRH380A, CRH2A, CRH3C, CRH5A, CR200J, CRH6A), [china-units-3.md](china-units-3.md) (the CRH1, CRH2, CRH3A, CRH5G and CRH6F variants, the DJJ1 and DJJ2), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR300AF's body
@@ -96,36 +96,15 @@ units and pantograph cars. The design therefore spreads the CRH3C's series, cab 
 
 ## The CRH380CL's body
 
-`generator/cnCrh380cl.ts`, references in `assets/cr-crh380cl/` (unit CRH380CL-5603). CNR Changchun's
-16-car 380 km/h train (2012) keeps the Velaro CN's cars and gives them a nose of its own, designed
-with Hitachi. Behind the face the design is the CRH3C's body (cnCrh3c.ts): the same doors, window band,
-roof units, pantograph cars and the CRH livery's thin blue band; only the cab face and the end car's
-nose sweeps are its own.
+`generator/cnCrh380cl.ts` (series, paint, distant model), `cnCrh380clNose.ts`, `cnCrh380clCar.ts` (sides, skirts, roof) and
+`cnCrh380clSkin.ts` (paint cut into a curved skin), unit CRH380CL-5603; the places come from cameras fitted to the photographs in
+`assets/cr-crh380cl/` (SOURCES.md). CNR Changchun's 2012 train keeps the Velaro CN's running gear under a nose of its own.
 
-- **Length**: 403 m over 16 cars against the CRH380BL's 399.27 m, drawn as 1.85 m more nose at each
-  end: the face joins the body 8.85 m behind the tip (the CRH3C's 7.0 m), the end car is 27.525 m and
-  everything behind the join (door 10.3 m behind the tip, bogies, windows) is the CRH3C's.
-- **Profile** (photo-crh380cl-5603, about 180 px/m at the nose): one smooth convex curve, no step or
-  bulb. The tip 1.05 m up (the Velaro's 1.24 m), the coupler hatch's seam to 1.53 m 0.3 m back, the
-  grille's foot 1.88 m 0.77 m back, the glass's foot 2.35 m 1.5 m back, the canopy rising at about 22
-  degrees to the roof 8.85 m back. The plan's round corner reaches full width 2.9 m behind the centre
-  line low down, deeper over the lamps and the canopy.
-- **Face** (photo-crh380cl-5606 head-on): the coupler hatch is a dark seam only (half width 0.8 m,
-  0.68 - 1.53 m, a centre split); the "Hexie hao" characters at 1.62 m, 0.5 m apart; a silver grille
-  with dark louvres 7.5 cm apart under the canopy, its foot curving up to the corners and its tail running
-  back under the canopy's side edge; the oval canopy (half width 1.07 m) with its dark rim, the clearer
-  windscreen in its lower part (2.4 - 3.0 m) under the tinted roof glass, which reaches 6.3 m back.
-- **Lamps**: a slim teardrop on each flank under the canopy's edge (livery sweeps, `face: true`): its
-  rounded foot 1.8 m behind the tip at 1.97 - 2.1 m, rising to a point 3.75 m back at 2.56 m; a dark
-  rim, a clear lens, the headlamp in its middle and a small red lamp at its foot.
-- **Side**: a small leaning cab window (1.66 - 2.05 m, 3.65 - 4.5 m back) ahead of the lounge window
-  (4.75 - 9.1 m back, its top falling from 2.73 m to 2.19 m at the front, two black frames); the blue
-  band leaves the body's level just ahead of the join and dives to its point 1.5 m up, 2.6 m behind the
-  tip, under the lamp.
-- **Train**: 2 - 8 cars (the series kit's longest train; the real one has 16), the CRH3C's pantograph
-  cars. Triangles: end car 15,330, intermediate car 8,834; distant model 86 / 92.
-- Not drawn: the nose module's panel joint on the flanks, the plough's separate lip under the hatch,
-  the 16-car formation's extra pantographs.
+- **Nose**: a round tip about 1 m up, no knob; the coupler hatch is a seam in the same surface. Under it the skirt flares forward to
+  a lip and sweeps down to the rail, up over the bogie and on into the cars' skirts. Body joined 9.85 m back.
+- **Sides**: plug doors with a 0.51 x 0.95 m oval window, panes in one dark field, the blue band falling to a point under the lamp.
+- **Roof**: the second and next-to-last cars carry a 4.39 m high smooth dome beside the pantograph (only the front one raised);
+  a two-car train has no such car, its rear end car carries the pantograph. Kept: 27.525 m end car (the photographs suggest about 26.8 m).
 
 ## The CRH380D's body
 
