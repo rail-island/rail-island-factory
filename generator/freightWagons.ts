@@ -19,21 +19,18 @@
 import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { GameProperties, ParamSpec, ParamValues, ProceduralDesign } from "./design.ts";
-import { resolveParams } from "./design.ts";
 import { WAGON_CATALOG } from "./wagons.ts";
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
 import { drawGearLod, freightWagonLod, platesPart, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
-import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, type Pt } from "./freightWagonParts.ts";
+import { FREIGHT_NUMBERS, clipSolid, numberLines, type Pt } from "./freightWagonParts.ts";
 import { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod, FACCS_PARAMS, FALLS_PARAMS } from "./hopperWagons.ts";
 import { LOAD_PALETTE, cementLoadPart, itemLoadPart, loadLodPart, lumberLoadPart } from "./loadKit.ts";
 import { sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
+import { HABIS_PARAMS, habisSlidingWallWagon, habisSlidingWallWagonLod } from "./habisWagon.ts";
 
 export { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod } from "./hopperWagons.ts";
+export { HABIS_PARAMS, habisSlidingWallWagon, habisSlidingWallWagonLod } from "./habisWagon.ts";
 export { SQNS_PINS, sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
-
-export const HABIS_PARAMS: readonly ParamSpec[] = [
-  { name: "livery", title: "Livery", default: "tw1", values: [{ value: "tw1", title: "Grey" }, { value: "tw2", title: "Brown" }] },
-];
 
 const sideName = (s: number) => (s > 0 ? "right side" : "left side");
 const endName = (e: number) => (e > 0 ? "front end" : "rear end");
@@ -178,112 +175,6 @@ export function paoFlatWagonLod(): MeshBuilder {
   parts.push(loadLodPart(["lumber"], 1.2, roofBoxPart(C, "loadLumber", 0.9, 14.4, 1.3, 1.3, 1.2, 3.0)));
   parts.push(loadLodPart(["cement"], 1.2, roofBoxPart(C, "loadCement", 0.7, 14.6, 1.3, 1.3, 1.2, 2.18)));
   return freightWagonLod({ palette: { ...WAGON_PALETTE, ...PAO_PALETTE }, shells, parts });
-}
-
-// --- the Habis sliding-wall wagon -----------------------------------------------------
-
-/** The Habis liveries: walls, the light top band and roof, posts, the underframe and the name plate. */
-const HABIS_LIVERIES: Record<string, Record<string, MaterialSpec>> = {
-  tw1: {
-    wall: { color: "#6f5f5f", roughness: 0.6 },
-    post: { color: "#8f7f70", roughness: 0.6 },
-    band: { color: "#b0a99f", roughness: 0.6 },
-    roof: { color: "#909080", roughness: 0.65 },
-    frame: { color: "#6f3730", roughness: 0.75 },
-    frameDark: { color: "#50282f", roughness: 0.8 },
-    plate: { color: "#c0b060", roughness: 0.55 },
-    label: { color: "#cfc0b0", roughness: 0.6 },
-  },
-  tw2: {
-    wall: { color: "#4a3929", roughness: 0.75 },
-    post: { color: "#5a4a39", roughness: 0.75 },
-    band: { color: "#735242", roughness: 0.75 },
-    roof: { color: "#634a31", roughness: 0.8 },
-    frame: { color: "#522929", roughness: 0.8 },
-    frameDark: { color: "#3a1c1c", roughness: 0.85 },
-    plate: { color: "#9c8c84", roughness: 0.7 },
-    label: { color: "#b8b0a8", roughness: 0.7 },
-  },
-};
-
-/** The Habis section: the sliding walls at |z| 1.5 from 1.1 to 3.2 m, then the roof to 4.1 m (XML `base2`). */
-const HABIS_WALLS: Pt[] = [[-1.5, 1.1], [1.5, 1.1], [1.5, 3.2], [-1.5, 3.2]];
-const HABIS_ROOF: Pt[] = [[-1.5, 3.2], [1.5, 3.2], [1.3, 3.6], [0.5, 4.1], [-0.5, 4.1], [-1.3, 3.6]];
-/** The wall posts (XML `base2` 0.1 m bars): source x of each, both halves. */
-const HABIS_POSTS = [1.6, 2.7, 3.8, 4.9, 6.0, 7.1, 8.2, 9.3, 10.4, 12.7, 13.8, 14.9, 16.0, 17.1, 18.2, 19.3, 20.4, 21.5];
-
-/** The Habis two-part sliding-wall wagon (vlakosimdb n_habis_tw1, n_habis_tw2). */
-export function habisSlidingWallWagon(params?: ParamValues): MeshBuilder {
-  const { livery } = resolveParams(HABIS_PARAMS, params);
-  const c = new Wagon({ ...FREIGHT_PALETTE, ...HABIS_LIVERIES[livery]! }, 11.6);
-  const m = c.m;
-  m.scope("body", () => {
-    // the two halves of each side are one sliding wall each: 0.5..11.5 and 11.7..22.7, the centre post between them
-    for (const [i, [x0, x1]] of ([[0.5, 11.5], [11.7, 22.7]] as Pt[]).entries())
-      m.scope(`wall ${i + 1}`, () => clipSolid(c, "wall", { section: HABIS_WALLS, elevation: [[x0, 1.1], [x1, 1.1], [x1, 3.2], [x0, 3.2]] }, (n) => n[1] < 0.999));
-    m.scope("centre post", () => c.box("frameDark", 11.5, 11.7, 1.1, 3.2, -1.46, 1.46));
-    m.scope("roof", () => clipSolid(c, "roof", { section: HABIS_ROOF, elevation: [[0.5, 3.2], [22.7, 3.2], [22.7, 4.1], [0.5, 4.1]] }, (n) => n[1] > -0.999));
-    m.scope("ridge", () => c.box("frame", 0.6, 22.6, 4.1, 4.3, -0.4, 0.4));
-    for (const s of [1, -1])
-      m.scope(sideName(s), () => {
-        // the light top rail and the bottom rail of the walls (native rows 14..17 and 37..38)
-        m.scope("top rail", () => c.sideBox("band", s, 0.52, 22.68, 3.2, 3.32, 1.49, 1.52));
-        m.scope("bottom rail", () => c.sideBox("post", s, 0.52, 22.68, 1.12, 1.3, 1.49, 1.52));
-        m.scope("posts", () => HABIS_POSTS.forEach((x) => c.sideBox("post", s, x, x + 0.1, 1.3, 3.2, 1.49, 1.515)));
-        // TRANSWAGGON on its plate mid-wagon (native columns 87..143, rows 23..29)
-        m.scope("name plate", () => {
-          c.sideBox("plate", s, s > 0 ? 8.7 : 8.6, s > 0 ? 14.6 : 14.5, 2.0, 2.7, 1.5, 1.525);
-          boldText(c, "ink", s, 1.529, s > 0 ? 11.65 : 11.55, 2.12, "TRANSWAGGON", 0.44, 0.37, 0.13, 0.07);
-        });
-        // the label boards and the black data panel at the -x end of the +z side, the +x end of the -z side
-        m.scope("label board", () => {
-          const [a, b] = s > 0 ? [0.7, 1.9] : [21.0, 22.5];
-          c.sideBox("label", s, a, b, 1.33, 3.1, 1.5, 1.522);
-        });
-        m.scope("data panel", () => {
-          const [d0, d1] = s > 0 ? [1.8, 3.4] : [19.8, 21.4];
-          c.sideBox("ink", s, d0, d1, 1.22, 1.6, 1.505, 1.527);
-        });
-        m.scope("running number", () => c.letters(s, 1.523, s > 0 ? 4.4 : 18.8, numberLines(FREIGHT_NUMBERS.habis.number, "MAV", 1.42, 0.08)));
-      });
-    // the end frames (XML `front`: 0.3..0.6 and 22.6..22.9 up to 4.3 m), narrowing above
-    for (const e of [-1, 1])
-      m.scope(`${endName(e)} frame`, () => {
-        const [x0, x1] = e < 0 ? [0.3, 0.5] : [22.7, 22.9];
-        // the section narrows to 0.8 m at 3.6 m and runs up straight: two convex pieces
-        clipSolid(c, "frame", { section: [[-0.7, 1.1], [0.7, 1.1], [0.4, 3.6], [-0.4, 3.6]], elevation: [[x0, 1.1], [x1, 1.1], [x1, 3.6], [x0, 3.6]] }, (n) => n[1] < 0.999);
-        clipSolid(c, "frame", { section: [[-0.4, 3.6], [0.4, 3.6], [0.4, 4.3], [-0.4, 4.3]], elevation: [[x0, 3.6], [x1, 3.6], [x1, 4.3], [x0, 4.3]] }, (n) => n[1] > -0.999);
-      });
-  });
-  m.scope("underframe", () => {
-    m.scope("frame", () => c.box("frame", 0.5, 22.7, 0.8, 1.1, -1.45, 1.45));
-    for (const s of [1, -1]) m.scope(`${sideName(s)} fishbelly`, () => c.sideSweep("frame", [[5.2, 0.8], [6.1, 0.3], [17.0, 0.3], [18.0, 0.8]], ...(s > 0 ? [1.3, 1.4] : [-1.4, -1.3]) as [number, number]));
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.5, 0.6, 0.8, 1.1, 1.45, "frame") : c.drawGear(1, 23.2, 22.7, 22.6, 0.8, 1.1, 1.45, "frame")));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.85, 1.8));
-    m.scope("bogie 2", () => c.freightBogie(20.45, 1.8));
-  });
-  return m;
-}
-
-/** The Habis from afar (lodSteam.ts): walls, light top rail and roof over the underframe, the name plate, fishbelly and bogies. */
-export function habisSlidingWallWagonLod(params?: ParamValues): MeshBuilder {
-  const { livery } = resolveParams(HABIS_PARAMS, params);
-  const C = 11.6;
-  const hw: Array<readonly [number, number]> = [[0.8, 1.5], [3.2, 1.5], [3.6, 1.3], [4.1, 0.5]];
-  const side: Array<[number, number, string]> = [[0.8, 1.1, "frame"], [1.1, 1.3, "post"], [1.3, 3.2, "wall"], [3.2, 3.32, "band"], [3.32, 4.1, "roof"]];
-  const plate = (s: number) => ({ u: [(s > 0 ? 8.7 : 8.6) - C, (s > 0 ? 14.6 : 14.5) - C] as const, y: [2.0, 2.7] as const, mat: "plate", sides: [s], optional: 35 });
-  return freightWagonLod({
-    palette: { ...WAGON_PALETTE, ...FREIGHT_PALETTE, ...HABIS_LIVERIES[livery]! },
-    shells: [wagonBox(C, 0.5, 22.7, hw, side, { end: [[0.8, 1.1, "frame"], [1.1, 3.2, "wall"], [3.2, 4.1, "roof"]], roof: "roof", sideWindows: [plate(1), plate(-1)] })],
-    parts: [
-      roofBoxPart(C, "frame", 0.6, 22.6, 0.4, 0.4, 4.08, 4.3, 30),
-      platesPart(C, "frame", [[5.2, 0.8], [6.1, 0.3], [17.0, 0.3], [18.0, 0.8]], 1.35),
-      wagonBogies(C, [[2.85, 1.8], [20.45, 1.8]], 0.8),
-    ],
-  });
 }
 
 // --- the Hadgs covered hopper ----------------------------------------------------------

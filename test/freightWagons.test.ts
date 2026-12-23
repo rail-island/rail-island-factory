@@ -92,8 +92,8 @@ describe("container, flat, sliding-wall and hopper wagons transferred from vlako
       expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
       expect(s.min[2]).toBeCloseTo(-s.max[2], 5);
       expect(s.max[1]).toBeLessThanOrEqual(4.7);
-      // the Sqns, the Faccs and the Falls are drawn from photographs (sqnsWagon.ts, faccsHopper.ts, fallsHopper.ts), up to a rail vehicle's own cap
-      expect(mesh.budgetTriangleCount()).toBeLessThanOrEqual(/sqns|faccs|falls/.test(id) ? 16_000 : 8000);
+      // the Sqns, Habis, Faccs and Falls are drawn from photographs (sqnsWagon.ts, habisWagon.ts, faccsHopper.ts, fallsHopper.ts), up to a rail vehicle's own cap
+      expect(mesh.budgetTriangleCount()).toBeLessThanOrEqual(/sqns|habis|faccs|falls/.test(id) ? 16_000 : 8000);
       expect(findCoplanarOverlaps(glb)).toEqual([]);
       for (const l of mesh.loads() ?? []) expect(findCoplanarOverlaps(glb, undefined, { loads: l.commodities[0]! }), l.part).toEqual([]);
     },
