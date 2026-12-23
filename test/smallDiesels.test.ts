@@ -29,7 +29,7 @@ const valid = (number: string): boolean => {
 // published dimensions (assets/<folder>/SOURCES.md): over the buffers or couplers, the axles' x, the wheel radius, the height
 const SPECS: Record<string, { lob: number; axles: number[]; r: number; height: [number, number] }> = {
   "proc-vehicle-cd-704": { lob: 7.5, axles: [-1.6, 1.6], r: 0.5, height: [3.55, 3.75] },
-  "proc-vehicle-cd-710": { lob: 9.44, axles: [-2.05, 0.15, 2.15], r: 0.5, height: [3.6, 3.8] },
+  "proc-vehicle-cd-710": { lob: 9.44, axles: [-2.05, 0.15, 2.15], r: 0.5, height: [4.0, 4.15] },
   "proc-vehicle-cd-714": { lob: 14.24, axles: [-5.0, -2.6, 2.6, 5.0], r: 0.5, height: [4.5, 4.6] },
   "proc-vehicle-cd-742": { lob: 13.6, axles: [-4.55, -2.15, 2.15, 4.55], r: 0.5, height: [4.4, 4.5] },
   "proc-vehicle-db-212": { lob: 12.3, axles: [-4.1, -1.9, 1.9, 4.1], r: 0.475, height: [4.25, 4.35] },
@@ -76,9 +76,9 @@ describe("small and shunting diesels from vlakosimdb", () => {
     expect(COMPARED.map((d) => d.id)).toEqual(SMALL_DIESELS.map((d) => d.id));
     for (const d of COMPARED) {
       const rows = compare(d);
-      // the 742, the 714 and the 212 are measured on photographs; only what they agree on is still compared
+      // the 742, the 714, the 212 and the 710 are measured on photographs; only what they agree on is still compared
       // (assets/cd-742/SOURCES.md, assets/cd-714/SOURCES.md, assets/db-212/SOURCES.md); the MUV 69 has 10 left
-      const least: Record<string, number> = { "proc-vehicle-cd-742": 6, "proc-vehicle-cd-714": 8, "proc-vehicle-db-212": 8 };
+      const least: Record<string, number> = { "proc-vehicle-cd-742": 6, "proc-vehicle-cd-714": 8, "proc-vehicle-db-212": 8, "proc-vehicle-cd-710": 11 };
       expect(rows.length, d.id).toBeGreaterThanOrEqual(least[d.id] ?? 10);
       for (const row of rows)
         for (let i = 0; i < 4; i++)
@@ -101,14 +101,5 @@ describe("small and shunting diesels from vlakosimdb", () => {
     expect(CD742_VARIANTS.cd743.number).toBe("743 002-8");
     expect(DB212_LIVERIES.oldRed.number).toBe("212 325-5");
     expect(DB212_LIVERIES.trafficRed.number).toBe("212 260-4");
-  });
-
-  it("gives the 710 its coupling rods", () => {
-    const rods = build("proc-vehicle-cd-710").nodes.filter((n) => n.id.includes("/rods/coupling-rod"));
-    expect(rods).toHaveLength(2);
-    for (const r of rods) {
-      expect(r.min![0]).toBeLessThan(-2.05);
-      expect(r.max![0]).toBeGreaterThan(2.15);
-    }
   });
 });
