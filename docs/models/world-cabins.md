@@ -1,7 +1,7 @@
 # World cable car cabins
 
 **Covers** - the ten cable car cabins from around the world (detachable gondolas, a funitel, 3S and bicable cabins, aerial tramways among them a double-decker, a rotating one and an open-top one), the cabin kit they are built on (`CabinSpec`: shell stations, glazing, doors, roof, top deck, the four hanger kinds), their datums, the ropes the game draws for them and how their lines run (`game.ropes`, `game.ropeway`), their LOD, budgets, references and deviations.
-**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
+**Code** - `generator/cabinKit.ts`, `generator/worldCabins.ts`, `generator/stanserhornCabrio.ts`, `generator/cableCabins.ts` (the shared `shell`, `roundRect`, `bar`, `disc`), `generator/lodAir.ts` (`cabinLod`), `generator/doppelmayrOmega.ts`, `generator/rooseveltTram.ts`, `generator/ngongPingCabin.ts`, `generator/medellinMetrocable.ts`, `test/worldCabins.test.ts`, `test/face-stanserhorn-cabrio.test.ts`, `test/worldFleet.test.ts`
 **See also** - [cable-cabins.md](cable-cabins.md) (the first three cabins), [world-fleet.md](world-fleet.md) (the fleet's references, data checks and sweep sample), [cable-car-stations.md](cable-car-stations.md), [game-properties.md](game-properties.md), [lod.md](lod.md)
 
 ## The designs
@@ -23,7 +23,7 @@ cars).
 | `veh-vanoise-express` | Vanoise Express | 9.26 x 10.15 x 4.72 | carriage | 9.60 / 0.9463 | 0.50 / 0.0493 | 4,108 | 100 |
 | `veh-roosevelt-island-tram` | Roosevelt Island Tramway | 6.86 x 7.95 x 3.92 | carriage, own drawing | 7.40 / 0.9314 | 0.48 / 0.0604 | 5,780 | 98 |
 | `veh-sugarloaf-bondinho` | Sugarloaf Cable Car | 5.46 x 7.14 x 3.42 | carriage | 6.60 / 0.9237 | 0.45 / 0.0630 | 3,584 | 84 |
-| `veh-medellin-metrocable` | Medellin Metrocable | 2.15 x 5.00 x 2.08 | grip | 4.35 / 0.8691 | 0.40 / 0.0799 | 1,132 | 80 |
+| `veh-medellin-metrocable` | Medellin Metrocable | 1.60 x 4.74 x 1.95 | grip (its own) | 4.35 / 0.9177 | 0.40 / 0.0844 | 5,282 | 100 |
 | `veh-ngong-ping-crystal` | Ngong Ping 360 Cabin | 1.93 x 5.45 x 1.95 | carriage (one track rope) | 4.90 / 0.8999 | 0.42 / 0.0771 | 6,136 | 93 |
 
 Parameters (defaults first):
@@ -119,6 +119,13 @@ Paz (solar panels, black panels), green and blue the Skyliner. Test: `test/face-
 Also drawn through `CabinSpec.own`. The **Roosevelt Island tram** (`generator/rooseveltTram.ts`, `test/rooseveltTram.test.ts`) is the 2010 Poma
 cabin: leaning ends, white lettering across the door leaves, grey ends with louvres, two A-frames with
 ladders, and two curved arms joining a carriage split over track ropes 3.6 m apart.
+
+### The Medellin Metrocable
+
+Also drawn through `CabinSpec.own` (`generator/medellinMetrocable.ts`, `test/face-medellin-metrocable.test.ts`): Line K's
+cabin 18, 1.88 m across the rope and 1.49 m along it, widest at the waist and 0.7 of that at the open roof frame between
+the corner posts' tops. One pane an end over the yellow and green lines and a ribbed panel, a rain lip, wedge bumpers, two door leaves with
+upright rack bars, a solar panel, and the arm curving from the roof's middle to an upright on the door side.
 
 ## Ngong Ping 360
 

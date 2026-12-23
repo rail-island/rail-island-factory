@@ -17,6 +17,7 @@ import { resolveParams, type CabinRopeFrac, type ParamSpec, type Ropeway, type P
 import { CABLE_CABIN_CATALOG } from "./cableCabins.ts";
 // the CabriO and the Ngong Ping cabin are built by their own modules; their specs state datums and ropes
 import { cabrioSpec, stanserhornCabrio, stanserhornCabrioLod } from "./stanserhornCabrio.ts";
+import { metrocableSpec } from "./medellinMetrocable.ts";
 import { rooseveltTramSpec } from "./rooseveltTram.ts";
 import { buildNgongPingCabin, buildNgongPingCabinLod } from "./ngongPingCabin.ts";
 
@@ -156,19 +157,6 @@ export function sugarloafSpec(): CabinSpec {
     doors: { x: [[-0.7, 0.7]], y1: 2.5, mat: "frame", both: true },
     hanger: { kind: "carriage", rope: 6.6, track: 0.45, length: 3.4, sheaves: 8, arm: { w: 1.0, d: 0.4, top: 0.45 }, yoke: { hx: 1.1, hz: 0.5, h: 0.3 } },
     palette: { body: paint("#3b3f44", 0.35, 0.35), roof: paint("#d3d6d8") },
-  };
-}
-
-/** A Medellin Metrocable gondola: a ten-place Poma cabin of Line K, Metro de Medellin's green on white. */
-export function metrocableSpec(): CabinSpec {
-  return {
-    hx: 1.05, hz: 1.0, corner: 0.45, sill: 0.4,
-    stations: stations({ decks: [[1.0, 2.25]], roof: 2.5, lean: 0.06, dome: 0.32, body: "body", stripes: [[0.3, 0.4, "rubber"], [0.55, 0.85, "stripe"]] }),
-    glass: { y0: 1.0, y1: 2.25 },
-    posts: { xs: [-0.6, 0.6], zs: [0], mat: "body", w: 0.07 },
-    doors: { x: [[-0.5, 0.5]], y1: 2.18, mat: "frame" },
-    hanger: { kind: "grip", rope: 4.35 },
-    palette: { body: paint("#eef0ef"), stripe: paint("#4a9b2f") },
   };
 }
 
