@@ -360,7 +360,7 @@ export interface ShinkansenSeries {
   fittings?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[]; rearEndCar?: boolean }) => void;
   /** The series' own bogie at xc, drawn in place of the kit's under every car (not on Jacobs joints): the Vande Bharat's. */
   drawBogie?: (m: MeshBuilder, xc: number) => void;
-  /** With `jacobsTrailers` or `jacobs`: the series' own bogie under a joint, in place of the kit's: the TGV M's, the Regiolis'. */
+  /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
   drawJacobsBogie?: (m: MeshBuilder, xc: number) => void;
   /** With `jacobs`: the series' own axle a lone car keeps at x for its half of a joint's bogie, in place of the kit's, k the way to the joint: the Regiolis'. */
   drawLoneAxle?: (m: MeshBuilder, x: number, k: number) => void;

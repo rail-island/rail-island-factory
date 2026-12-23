@@ -1,7 +1,7 @@
 # Freight wagons: container, flat, sliding-wall and hopper
 
 **Covers** - the seven freight wagons transferred from vlakosimdb after the first five (Sqns, Pao, Habis, Hadgs, Faccs, Falls, Wap), their loads as hidden load parts, their `livery` parameters, the JT7 clip solid, the shared parts, the native-raster comparison and the tests.
-**Code** - `generator/freightWagons.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-faccs-hopper-wagon.test.ts`
+**Code** - `generator/freightWagons.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/fallsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-faccs-hopper-wagon.test.ts`, `test/face-falls-hopper-wagon.test.ts`
 **See also** - [loads.md](loads.md), [wagons.md](wagons.md) (the first five wagons, the `Wagon` builder and the comparison method), [vehicles.md](vehicles.md), [parameters.md](parameters.md), the sources under `assets/wagon-<name>/` (`SOURCES.md`, `PHOTOS.md`, `COMPARISON*.md`)
 
 ## The designs
@@ -19,7 +19,7 @@ The vlakosimdb wagons the game has archived are not transferred (below).
 | `veh-habis-sliding-wall-wagon` | `n_habis_tw1`, `n_habis_tw2` | `livery`: `tw1` (default, grey), `tw2` (weathered brown) | 23.2 m | 4,100 |
 | `veh-hadgs-hopper-wagon` | `n_hadgs` | - | 16.8 m | 4,000 |
 | `veh-faccs-hopper-wagon` | `n_faccs`, `viamont_faccs` | `livery`: `cd` (default), `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 12.54 m | 15,340 / 15,330 |
-| `veh-falls-hopper-wagon` | `n_falls`, `sd_falls`, `viamont_falls` | `livery`: `cd` (default), `sd`, `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 3,700 to 3,900 |
+| `veh-falls-hopper-wagon` | `n_falls`, `sd_falls`, `viamont_falls` | `livery`: `cd` (default), `sd`, `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 15,750 / 13,520 / 15,710 |
 | `veh-wap-hopper-wagon` | `n_wap-full#2` | loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 3,800 |
 
 The Sqns's two vlakosimdb folders (empty, with the Maersk box) and the Pao's
@@ -86,13 +86,11 @@ logs between stakes set in the pockets, cable reels as goods, lumber and cement)
 roof, the end frames, the TRANSWAGGON plate, label board and data panel) and the
 Hadgs (body and curved roof, the two sliding doors with stiffeners and inverted-V
 braces on their rails, posts, X-braced ends, roof hatches). `hopperWagons.ts`
-builds the Falls (two lower halves, the centre post, the
-overhanging upper bulge, the brake platform with ladder and railing) and the
-Wap (lower body with side flaps, upper bulge, the platform at the -x end).
+builds the Wap (lower body with side flaps, upper bulge, the platform at the -x end).
 
-An open top shows an inner tub (`hopperTub`): the body is drawn without its top
+The Wap's open top shows an inner tub (`hopperTub`): the body is drawn without its top
 face, a rim runs from the opening in to the tub, whose walls face in down to its
-floor. The loads (`hopperLoads`) are a height field each of coal, iron ore,
+floor. The loads (`bulkLoads`, loadKit.ts) are a height field each of coal, iron ore,
 grain, stone and sand spanning the opening, its edges on the rim, pivoted on the tub's floor so a
 heap scaled down sinks into the tub (the Wap's heaped to the XML `load` hull).
 
@@ -104,6 +102,14 @@ It keeps only the vlakosimdb boxes of the hopper, frame and chutes, with the pho
 differences as tolerances (12.54 m over buffers, not 12.8 m; no end walls or stiffeners).
 Guard: `test/face-faccs-hopper-wagon.test.ts`.
 
+The Falls has its own module too, `fallsHopper.ts` (measurements in its header): the folded
+hopper with slanted ends on its hinge rail, two flaps a side with a seam and a fold, the
+recessed centre post with its locks, end walls open under the hopper, the platform with
+ladder and handbrake, 26-2.8 bogies. Inside, a saddle runs between the gates. It keeps the
+XML's axle positions; the painted pivot distance is 7.20 m, not 8.10 m. The SD wagon shows
+its fleet number 279, the Viamont one a number read from a model maker's picture.
+Guard: `test/face-falls-hopper-wagon.test.ts`.
+
 ## Deliberate deviations
 
 - The Maersk box is an ISO 40 ft container (12.192 x 2.438 x 2.591 m) on the
@@ -111,7 +117,7 @@ Guard: `test/face-faccs-hopper-wagon.test.ts`.
 - The Hadgs is 3.09 m over its doors, not the XML 3.2 m: the rail envelope is 3.1 m.
 - Buffers use the standard 1.75 m spacing and heads, wheels are 920 mm, bogies
   the generic Y25 shapes at the XML axle positions ([wagons.md](wagons.md)).
-- Stroke-font capitals stand in for mixed-case painted words (the Falls's Viamont) and the
+- Stroke-font capitals stand in for the
   bold painted MAERSK; logos are simplified (the SD triangle, the Maersk star).
 - Load and paint colours are chosen from the native BMPs; the material bitmaps
   the XML names (`metal005`, ...) do not ship with vlakosimdb.
@@ -139,8 +145,8 @@ the inline placement onto the wagon canvas (rows above the canvas are negative).
 
 The annotations were measured once the geometry had been laid out from the XML
 and the BMP columns, so each `baseline.json` equals the final measurement. The
-largest residuals are the deliberate ones: the Faccs redrawn from photographs (its
-baseline is the first geometry), the ISO container (up to 3.5 px),
+largest residuals are the deliberate ones: the Faccs and Falls redrawn from photographs (their
+baselines are the first geometry), the ISO container (up to 3.5 px),
 the bus's 11.8 m body against the painted 11.9 m and its 1 m wheels against
 1.1 m.
 

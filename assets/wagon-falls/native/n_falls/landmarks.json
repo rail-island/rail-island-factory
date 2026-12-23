@@ -17,8 +17,8 @@
    "nodes": [
     "body/upper"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.21,
+   "uncertainty": "XML 4.3 m high, 12.8 m long; the photographs give 3.93 m and 12.28 m (camera fits, fallsHopper.ts)."
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/lower/half-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.31,
+   "uncertainty": "Painted 5.7 m long up to 2.9 m; the photographed flap is 5.25 m, its top 2.57 m up under the hinge rail."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/lower/half-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.31,
+   "uncertainty": "Painted 5.7 m long up to 2.9 m; the photographed flap is 5.25 m, its top 2.57 m up under the hinge rail."
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/lower/centre-post"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML gap between the lower halves (6.1..6.9 m)."
+   "tolerancePixels": 3.31,
+   "uncertainty": "From the XML gap between the lower halves (6.1..6.9 m); photographed 2.67 m high, up to the hinge rail."
   },
   {
    "id": "L01",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/upper"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.21,
+   "uncertainty": "XML 4.3 m high, 12.8 m long; the photographs give 3.93 m and 12.28 m (camera fits, fallsHopper.ts)."
   },
   {
    "id": "L02",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/lower/half-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.31,
+   "uncertainty": "Painted 5.7 m long up to 2.9 m; the photographed flap is 5.25 m, its top 2.57 m up under the hinge rail."
   },
   {
    "id": "L03",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/lower/half-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.31,
+   "uncertainty": "Painted 5.7 m long up to 2.9 m; the photographed flap is 5.25 m, its top 2.57 m up under the hinge rail."
   },
   {
    "id": "L04",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/lower/centre-post"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML gap between the lower halves (6.1..6.9 m)."
+   "tolerancePixels": 3.31,
+   "uncertainty": "From the XML gap between the lower halves (6.1..6.9 m); photographed 2.67 m high, up to the hinge rail."
   },
   {
    "id": "E01",
@@ -154,8 +154,8 @@
     "body/lower",
     "body/upper"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "x_dec rows 17..51."
+   "tolerancePixels": 3.71,
+   "uncertainty": "x_dec rows 17..51 (4.3 m high); the photographed rim is 3.93 m up."
   },
   {
    "id": "E02",
@@ -172,8 +172,8 @@
     "body/lower",
     "body/upper"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "x_inc rows 17..51; the ladder and railing are in front of it."
+   "tolerancePixels": 3.71,
+   "uncertainty": "x_inc rows 17..51 (4.3 m high); the photographed rim is 3.93 m up."
   }
  ]
 }
