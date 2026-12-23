@@ -364,8 +364,6 @@ export interface ShinkansenSeries {
   drawBogie?: (m: MeshBuilder, xc: number) => void;
   /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
   drawJacobsBogie?: (m: MeshBuilder, xc: number) => void;
-  /** With `jacobs`: the series' own axle a lone car keeps at x for its half of a joint's bogie, in place of the kit's, k the way to the joint: the Regiolis'. */
-  drawLoneAxle?: (m: MeshBuilder, x: number, k: number) => void;
   /** The skirt runs uncut over the bogies (default open over each): a hem above their frames, the Vande Bharat's. */
   wholeSkirt?: boolean;
   /**

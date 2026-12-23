@@ -276,7 +276,7 @@ combinations hashed before and after):
   cars' own wheelbase and wheel radius (a Talgo's power cars on two-axle bogies ahead of coaches on single
   axles; two names for one idea, the S-102's and S-130's and the S-106's); `jacobsEndTrailerLayout` - with
   `jacobsTrailers`, the end trailers' own layout beside a power car, mirrored at the rear (the S-100's
-  vestibule); `loneJointAxleInset`, `drawLoneAxle` (a lone Jacobs car's axle drawn by the series, the SBB FLIRT), `jointShroudProfile`, `bufferHeadShape`, `bufferGap` and
+  vestibule); `loneJointAxleInset`, `drawLoneAxle` (a lone Jacobs car's axle drawn by the series: the SBB FLIRT, the Regiolis), `jointShroudProfile`, `bufferHeadShape`, `bufferGap` and
   `windowFrameMat` - a lone Talgo car's axle inside its end, the rubber shroud closing a whole joint, flat
   rectangular buffer plates and their distance ahead of the tip, bright window frames (the Talgo III);
   `pantographKneeForward` - a single arm's knee toward the car's +X end (the 440's inward-facing pair) and
