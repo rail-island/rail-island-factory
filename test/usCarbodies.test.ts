@@ -92,11 +92,11 @@ describe("the US carbodies", () => {
     expect(f7.some((n) => n.startsWith("nose/headlights/hood/"))).toBe(true);
     expect(f7.filter((n) => n.startsWith("nose/class-lights/")).length).toBe(4);
     expect(f7.filter((n) => n.startsWith("nose/number-boards/")).length).toBe(6);
-    // the Acela: one cab face - the blue band and line, the mask, the side windows, the windscreen's surround and two panes, wipers and four headlights
+    // the Acela: one cab face - its paints, the side glazing, the windscreen's surround and two panes, wipers and four headlights (more: test/face-amtrak-acela.test.ts)
     const ac = scopes("proc-vehicle-amtrak-acela");
-    for (const part of ["paint-1", "paint-2", "paint-3", "paint-4", "surround-1", "pane-1", "pane-2"]) expect(ac.filter((n) => n.startsWith(`nose/cab-face/skin/${part}/`)).length).toBeGreaterThan(0);
-    expect(new Set(ac.filter((n) => n.startsWith("nose/cab-face/lamps/")).map((n) => n.split("/")[3])).size).toBe(4);
-    expect(ac.filter((n) => n.startsWith("nose/cab-face/wipers/")).length).toBeGreaterThan(0);
+    for (const part of ["blue-band", "cab-roof", "side-glazing", "side-pane-1", "surround-1", "pane-1", "pane-2"]) expect(ac.filter((n) => n.startsWith(`nose/cab-face/skin/${part}/`)).length).toBeGreaterThan(0);
+    expect(new Set(ac.filter((n) => n.startsWith("nose/cab-face/fittings/lamps/")).map((n) => n.split("/")[4])).size).toBe(4);
+    expect(ac.filter((n) => n.startsWith("nose/cab-face/fittings/wipers/")).length).toBeGreaterThan(0);
   });
 
   it("forms the F7 sets A-B, A-B-A and A-B-B-A at their lengths, the rear A unit turned", () => {
