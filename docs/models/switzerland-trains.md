@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -15,7 +15,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | `proc-vehicle-sbb-icn` | SBB ICN | series | `unit` (seven cars) | tilting; 200 km/h |
 | `proc-vehicle-sbb-giruno` | SBB Giruno | series | `unit`, `cars` 2 - 8 | 250 km/h |
 | `proc-vehicle-sbb-fv-dosto` | SBB FV-Dosto | series, double-deck | `unit`, `cars` 2 - 8 | 200 km/h |
-| `proc-vehicle-sbb-flirt` | SBB FLIRT | series, Stadler FLIRT, cab face, Jacobs bogies | `unit`, `cars` 2 - 4 | RABe 523 021; 21.03 m end cars, 16.1 m middle cars; 160 km/h |
+| `proc-vehicle-sbb-flirt` | SBB FLIRT | series, own cab, sides and Jacobs bogies (`sbbFlirt.ts`) | `unit`, `cars` 2 - 4 | RABe 523 021; 21.03 m end cars, 16.1 m middle cars; 160 km/h |
 | `proc-vehicle-sbb-kiss` | SBB KISS | series, Stadler KISS | `unit`, `cars` 2 - 6 | double-deck; 160 km/h |
 | `proc-vehicle-rhb-allegra` | RhB Allegra | series, metre gauge | `unit` (three cars) | 2.65 m wide; 120 km/h |
 | `proc-vehicle-sbb-re460` | SBB Re 460 | box locomotive, its own profile (below) | - | Bo-Bo, 18.5 m, 6,100 kW, 230 km/h; 460 014-4 |
@@ -131,21 +131,14 @@ on the Commons photograph of FO 105 and a side view of the LGB model
   fairings beside the diamond pantograph over cab I. The distant model keeps the bonnet's
   step in its profile (the face's `lod`) and gives up the cab's glass; like every distant
   model it draws no pantograph ([lod.md](lod.md)).
-- **FLIRT.** A RABe 523 (assets/sbb-flirt/SOURCES.md) on its own spec, not the shared
-  `flirt()` base (the NS Flirt has its own too, `nlFlirt.ts`): a cab face (`FLIRT_FACE`) with the upright bumper, the
-  red lamp panel and pods, the windscreen raked about 43 degrees under a black dome, the
-  red rising either side of it to the roof stripe every car carries; the rounded cab side
-  window an `endSweeps` pane, the cab door's droplight and outline behind it. Its own
-  paint (`FLIRT_SBB`, key `sbbRegio`): white over a grey foot, red doors, the windows'
-  upper parts joined in a black band (1.5 - 2.72 m), white over it ahead of the
-  passenger room. The face is round in plan (corner radii 0.75 - 0.95 m) with a rounded
-  bumper; the red frames the windscreen as a band 0.2 - 0.35 m wide over the lamp panel.
-  Each car's doors and windows are laid out from the Yverdon photograph (two double
-  doors a car, tall windows from 1.05 m, the raised window behind the cab). The cars ride
-  on Jacobs bogies under the joints (kit `jacobs`), the motor bogie 5.3 m behind the
-  front; one pantograph on the second car over its leading bogie (`onePantograph`,
-  `pantographAt`). An end or middle car shown alone stands on one axle of its own at
-  each inner end, under its body (the joint bogie's half; the full train has the whole bogie). Not drawn: the side emblem, the grilles' slats; the distant model carries the black band over the cab too.
+- **FLIRT.** A RABe 523 in its own modules: `sbbFlirt.ts` (series, paint, distant model), `sbbFlirtNose.ts` (the cab:
+  upright front, raked windscreen, domed black crown with the display between its brows, the red band sweeping to the
+  roof, the pointed quarter-arch side window, almond lamps, buffer recesses, coupler, plough), `sbbFlirtCar.ts` (window
+  bands, door panels, the four roof panels in the red stripe, roof equipment, skirts, bogies). Measured with cameras
+  fitted to eight photographs (assets/sbb-flirt/SOURCES.md). The leading car is second class, the rear one has the first
+  class's yellow line (`rearEnd`). The motor bogie stands 4.5 m behind the front, 750 mm wheels on the Jacobs bogies
+  (`drawJacobsBogie`); a lone car keeps half of each (`drawLoneAxle`). Guessed: the roof seen from above, the middle cars'
+  vents. Tests: `test/face-sbb-flirt.test.ts`, `test/loneJacobsCars.test.ts`.
 - **KISS (RABe 511).** Its own layout (`layout` with per-row `rows`) from the photographs, the
   RABe 512 profile corrected for perspective: on every car the double deck lies between the two
   doors (end car 9.0 - 10.6 and 18.95 - 20.55 m behind the tip), five lower windows between them
@@ -184,25 +177,13 @@ on the Commons photograph of FO 105 and a side view of the LGB model
   the trailing one folded (`trailingLowered`). The sides are white up to the upper deck's window tops,
   the dark grey roof band starting at the shoulder just above them, as the photographs show. The distant model draws only the lower window
   row's span, now short on the end car.
-- **Allegra.** Its own cab face (`ALLEGRA_FACE`) and livery (`ALLEGRA_RHB`, key `rhb`; the
-  shared `chLivery("rhb")` is unchanged), read from four photographs (assets/rhb-allegra/):
-  the upright glass-fibre front under the silver hood, tapering in plan (a flat face about
-  1.35 m wide; elliptic corners 0.62 - 0.68 m across reach the full 2.65 m about 1.0 m behind
-  the tip low down and 1.45 m at the windscreen's top, the kit's `cornerDepth`), the black
-  mask (1.72 m wide) with the 1.2 m tall windscreen and destination display between the
-  broad red corner panels, the lamps low in black pods on the corners, the
-  Graubuenden arms, the camera box, sockets, coupler and snowplough; the white line low on
-  the sides (12 cm lower on the face, a step at the corner where the real one ramps down);
-  the cab side window behind the pillar, the cab door, the first class's yellow line, white
-  door leaves; silver roof fairings over a dark equipment well. End cars 17.75 m and the
-  middle car 14.0 m (49.5 m); the layout of each car comes from a projective fit along the
-  photographed sides. Of the three pantographs each end car raises its DC one over the cab
-  (the Bernina line, as photographed) and the middle car's AC one lies folded. The middle
-  car's bogies stand near its ends with no underfloor box between them (the lowered floor),
-  its low-floor bay has a double door and one window reaching down to the white line. The
-  number 3502 stands under the cab door's window, lower than on the real car, because the
-  kit puts it on every car at one height. The kit's single wheel radius (0.4 m) serves the
-  middle car's smaller trailer wheels too.
+- **Allegra.** Its own modules, measured with six solved cameras: a full-width windscreen between
+  red pillars sweeping from the lamps up to the roof, the quarter-round cab side window under them,
+  the tall silver hood with its boxed headlamp, silver fairings over a roof well. The leading end
+  car has three second-class windows, the rear one two and a blank wall; the middle car a double
+  door, a window down to the line, a blank panel on one side and smaller wheels. The cars' lengths
+  (17.75 + 14.0 + 17.75 m) are kept, so what stands behind the first door is respaced. Both DC
+  pantographs are raised, the AC one lies folded. Unit 3507 "Benedetg Fontana" in the plain red.
 - **ICN.** A cab face (`ICN_FACE`, four photographs in `assets/sbb-icn/`) in place of the lofted
   nose, tapering strongly in plan: its corners are elliptical (the cab face's `cornerDepth`, a kit
   option: 0.7 - 0.9 m across, up to 2.5 m deep), so the white cab sides curve in to a face much

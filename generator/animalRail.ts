@@ -13,9 +13,8 @@
 //                                  railing and trunks on the roof, the outside frame on
 //                                  four spoked wheels, 1106 mm gauge.
 //   veh-animal-rail-budweis-wagon  the same railway's open four-wheel goods wagon for
-//                                  salt and timber (assets/animal-rail-budweis-wagon):
-//                                  plank sides and ends on outside stanchions, iron
-//                                  bands and braces, a lever brake.
+//                                  salt and timber (assets/animal-rail-budweis-wagon),
+//                                  drawn in animalRailBudweisWagon.ts.
 //   veh-animal-rail-mine-tub       a 600 mm gauge pit tub (assets/animal-rail-mine-tub):
 //                                  a steel body with a trough-shaped bottom on a deep
 //                                  plate frame, drawn in animalRailMineTub.ts.
@@ -35,6 +34,7 @@ import { TAU } from "./characterKit.ts";
 import { lodBlock, lodSideBox, lodWheel } from "./lodKit.ts";
 import type { CatalogFields, ParamValues, ProceduralDesign } from "./design.ts";
 import { animalVehicleDesign, buildAnimalVehicle, buildAnimalVehicleLod, type AnimalVehicleSpec } from "./animalVehicleKit.ts";
+import { WAGON_HITCH, WAGON_PALETTE, WAGON_WHEEL_D, budweisWagonBody, budweisWagonLod } from "./animalRailBudweisWagon.ts";
 import { TUB_HITCH, TUB_PALETTE, TUB_WHEEL_D, mineTubBody, mineTubLod } from "./animalRailMineTub.ts";
 import { TROLLEY_HITCH, TROLLEY_PALETTE, TROLLEY_REINS, TROLLEY_WHEEL_D, trolleyBody, trolleyLod } from "./animalRailTrolley.ts";
 
@@ -63,9 +63,6 @@ const PALETTE = {
   trunk: { color: "#6a4527", roughness: 0.7 },
   trunkDark: { color: "#3c2a1c", roughness: 0.7 },
   canvas: { color: "#8c8262", roughness: 0.9 },
-  wheelWood: { color: "#6e6a62", roughness: 0.85 },
-  plank: { color: "#8a6a45", roughness: 0.85 },
-  plankDark: { color: "#6b5034", roughness: 0.85 },
 };
 
 // ---------------------------------------------------------------------------
@@ -97,8 +94,6 @@ interface WheelSpec {
   axleHalf: number;
   /** The scale of the tyre, hub and spoke sections (1 = a main-line wheel). */
   k: number;
-  /** The hub's and spokes' material (wooden wheels), the tyre's always `wheel`. */
-  centre?: string;
 }
 
 // the tyre polygon stands on a vertex: its axle a full radius over the rail head
@@ -121,12 +116,12 @@ function wheelset(m: MeshBuilder, name: string, x: number, w: WheelSpec): void {
       m.tube("wheel", "z", x, y, w.r, w.r - 0.05 * w.k, f0, f1, w.sides, Math.PI / w.sides);
       const hub = ngon(8, 0.09 * w.k, 0, x, y);
       const [h0, h1] = side(s, g - 0.02 * w.k, g + 0.1 * w.k);
-      m.sweep(w.centre ?? "wheel", "z", hub, h0, hub, h1);
+      m.sweep("wheel", "z", hub, h0, hub, h1);
       const zc = s * (g + 0.025 * w.k);
       for (let k = 0; k < w.spokes; k++) {
         const a = (TAU * (k + 0.5)) / w.spokes;
         const [c, sn] = [Math.cos(a), Math.sin(a)];
-        m.rod(w.centre ?? "wheel", [x + 0.08 * w.k * c, y + 0.08 * w.k * sn, zc], [x + (w.r - 0.05 * w.k) * c, y + (w.r - 0.05 * w.k) * sn, zc], 0.022 * w.k, 4, false);
+        m.rod("wheel", [x + 0.08 * w.k * c, y + 0.08 * w.k * sn, zc], [x + (w.r - 0.05 * w.k) * c, y + (w.r - 0.05 * w.k) * sn, zc], 0.022 * w.k, 4, false);
       }
     }
   }));
@@ -355,76 +350,19 @@ export const animalRailBudweisCoach = (p?: ParamValues) => buildAnimalVehicle(BU
 export const animalRailBudweisCoachLod = (p?: ParamValues) => buildAnimalVehicleLod(BUDWEIS_COACH, p);
 
 // ---------------------------------------------------------------------------
-// 2. the Budweis-Linz goods wagon
-
-const GW_WHEEL: WheelSpec = { gauge: 1.106, r: 0.45, sides: 22, spokes: 12, axleHalf: 0.72, k: 1, centre: "wheelWood" };
-const GW_AXLE_X = 0.8;
-const GW_HALF = 1.62; // the body's half length
-const GW_HW = 0.78;
-const GW_FLOOR = 1.12;
-const GW_TOP = 1.6;
-const GW_FRAME = 1.76;
-
-function budweisWagonBody(m: MeshBuilder): void {
-  m.scope("running gear", () => {
-    wheelset(m, "wheelset-1", GW_AXLE_X, GW_WHEEL);
-    wheelset(m, "wheelset-2", -GW_AXLE_X, GW_WHEEL);
-    coachFrame(m, GW_FRAME, GW_WHEEL, GW_AXLE_X, GW_FLOOR - 0.12);
-    m.scope("front end", () => drawHook(m, GW_FRAME, GW_FRAME + 0.15, 0.88, 0.03));
-    m.scope("rear end", () => m.turned(0, () => drawHook(m, GW_FRAME, GW_FRAME + 0.15, 0.88, 0.03)));
-  });
-  m.scope("body", () => {
-    m.scope("floor", () => block(m, "plankDark", -GW_HALF, GW_HALF, GW_FLOOR - 0.06, GW_FLOOR, -GW_HW, GW_HW));
-    const planks = 4;
-    const ph = (GW_TOP - GW_FLOOR) / planks;
-    m.scope("sides", () => {
-      for (const s of [-1, 1]) for (let k = 0; k < planks; k++) {
-        const y = GW_FLOOR + k * ph;
-        block(m, k % 2 ? "plankDark" : "plank", -GW_HALF, GW_HALF, y + 0.006, y + ph - 0.006, ...side(s, GW_HW - 0.04, GW_HW));
-      }
-    });
-    m.scope("ends", () => {
-      for (const e of [-1, 1]) for (let k = 0; k < planks; k++) {
-        const y = GW_FLOOR + k * ph;
-        block(m, k % 2 ? "plankDark" : "plank", ...side(e, GW_HALF - 0.04, GW_HALF), y + 0.006, y + ph - 0.006, -GW_HW + 0.04, GW_HW - 0.04);
-      }
-    });
-    m.scope("stanchions", () => {
-      for (const s of [-1, 1]) {
-        for (const x of [-GW_HALF + 0.03, -0.55, 0.55, GW_HALF - 0.03]) block(m, "plankDark", x - 0.05, x + 0.05, GW_FLOOR - 0.2, GW_TOP + 0.03, ...side(s, GW_HW, GW_HW + 0.06));
-        // the braces from the middle stanchions down to the corners
-        for (const e of [-1, 1]) m.rod("plankDark", [e * 0.62, GW_TOP - 0.05, s * (GW_HW + 0.03)], [e * (GW_HALF - 0.1), GW_FLOOR + 0.05, s * (GW_HW + 0.03)], 0.028, 4);
-      }
-      for (const e of [-1, 1]) for (const z of [-0.3, 0.3]) block(m, "plankDark", ...side(e, GW_HALF, GW_HALF + 0.06), GW_FLOOR - 0.2, GW_TOP + 0.03, z - 0.05, z + 0.05);
-    });
-    m.scope("ironwork", () => {
-      // the top bands round the body, the corner plates, the bolt heads along the stanchions
-      for (const s of [-1, 1]) block(m, "iron", -GW_HALF - 0.065, GW_HALF + 0.065, GW_TOP - 0.05, GW_TOP, ...side(s, GW_HW + 0.06, GW_HW + 0.07));
-      for (const e of [-1, 1]) block(m, "iron", ...side(e, GW_HALF + 0.06, GW_HALF + 0.07), GW_TOP - 0.05, GW_TOP, -GW_HW - 0.07, GW_HW + 0.07);
-      for (const s of [-1, 1]) for (const x of [-0.55, 0.55]) for (const y of [GW_FLOOR + 0.1, GW_FLOOR + 0.3, GW_FLOOR + 0.48]) {
-        block(m, "iron", x - 0.02, x + 0.02, y - 0.02, y + 0.02, ...side(s, GW_HW + 0.06, GW_HW + 0.075));
-      }
-    });
-  });
-}
-
-function budweisWagonLod(m: MeshBuilder): void {
-  lodBlock(m, -GW_HALF - 0.06, GW_HALF + 0.06, GW_FLOOR - 0.2, GW_TOP, -GW_HW - 0.06, GW_HW + 0.06, { side: "plank", top: "plankDark" });
-  lodBlock(m, -GW_FRAME, GW_FRAME, 0.8, GW_FLOOR - 0.2, -0.74, 0.74, { side: "frameWood" });
-  for (const x of [-GW_AXLE_X, GW_AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, GW_WHEEL.r, ...side(s, 0.5, 0.62), 8);
-}
+// 2. the Budweis-Linz goods wagon (animalRailBudweisWagon.ts)
 
 const BUDWEIS_WAGON: AnimalVehicleSpec = {
   id: "veh-animal-rail-budweis-wagon",
   title: "Budweis-Linz Goods Wagon",
   kind: "rail",
   catalog: WAGON_CATALOG,
-  palette: PALETTE,
+  palette: WAGON_PALETTE,
   weight: 1.0,
   maxspeed: 12,
-  hitch: [GW_FRAME + 0.15, 0.88, 0],
+  hitch: WAGON_HITCH,
   body: budweisWagonBody,
-  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: 2 * GW_WHEEL.r }],
+  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: WAGON_WHEEL_D }],
   lod: budweisWagonLod,
   references: "animal-rail-budweis-wagon",
 };

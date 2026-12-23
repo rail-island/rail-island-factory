@@ -93,18 +93,19 @@ describe("the older Czech electric units", () => {
       expect(s.max[0] - s.min[0]).toBeCloseTo(length451(unit), 3);
       const body = bounds(nodes, /^body\/[a-z-]*band\//);
       expect(body.max[2] - body.min[2]).toBeCloseTo(3.0, 3);
-      // the motor car's roof at 3.8 m (XML), the trailer's at 3.9 m
-      expect(body.max[1]).toBeCloseTo(unit === "motorCar" ? 3.8 : 3.9, 3);
-      // the low floor between the bogies: 0.4 m under the motor car, 0.2 m under the trailer
-      expect(body.min[1]).toBeCloseTo(unit === "motorCar" ? 0.4 : 0.2, 3);
+      // as solved from the photographs (assets/cd-451/SOURCES.md), not the XML: one roof height, 3.88 m, and one
+      // low body edge, 0.57 m, on both cars; the motor car's chin reaches down to 0.31 m
+      expect(body.max[1]).toBeCloseTo(3.88, 3);
+      expect(body.min[1]).toBeCloseTo(0.572, 3);
+      expect(bounds(nodes, /^body\//).min[1]).toBeCloseTo(unit === "motorCar" ? 0.31 : 0.54, 1);
       const a = axles(nodes);
       expect(a.length).toBe(4);
       const wb = unit === "motorCar" ? 2.5 : 2.4;
       expect(a[1]! - a[0]!).toBeCloseTo(wb, 3);
       expect(a[3]! - a[2]!).toBeCloseTo(wb, 3);
-      // the XML's bogie centres (4.4 and 22.6 m; 2.4 and 22.1 m), scaled with the length
+      // the bogie centres lettered on both cars, 18.20 m, at each car's scale (the XML's trailer has 19.7 m)
       const pivots = (a[2]! + a[3]!) / 2 - (a[0]! + a[1]!) / 2;
-      expect(pivots).toBeCloseTo((unit === "motorCar" ? 18.2 : 19.7) * K_X_451, 3);
+      expect(pivots).toBeCloseTo(18.2 * (unit === "motorCar" ? K_X_451 : (24.1 * K_X_451) / 22.71), 3);
     }
   });
 
@@ -120,24 +121,26 @@ describe("the older Czech electric units", () => {
     expect(heads(built(cd451({ unit: "trailer" }), "t").nodes).length).toBe(0);
   });
 
-  it("CD 460: five 24.5 m cars make the published 122.5 m set; the cab's windscreen leans forward over the lower front", () => {
+  it("CD 460: five 24.5 m cars make the published 122.5 m set; the lamp box stands ahead of the cab's face", () => {
     expect(2 * length460("motorCar") + 3 * length460("trailer")).toBeCloseTo(122.5, 3);
     const { stats: s, nodes } = built(cd460(), "proc-vehicle-cd-460");
     expect(s.max[0] - s.min[0]).toBeCloseTo(24.5, 3);
     const body = bounds(nodes, /^body\/[a-z-]*band\//);
     expect(body.max[1]).toBeCloseTo(4.0, 3);
-    expect(body.max[2] - body.min[2]).toBeCloseTo(3.0, 3);
-    // the cab's upper face stands 0.3 m further forward at 3.6 m than at 1.8 m, over the lower front
+    // 2.82 m wide, as measured on the photograph of 460 075 (the XML's square 3.0 m is not)
+    expect(body.max[2] - body.min[2]).toBeCloseTo(2.82, 3);
+    // the lamp box stands ahead of the cab's face (460 071, 460 079); the XML had them reversed
     const cab = bounds(nodes, /^body\/cab\//);
     const lower = bounds(nodes, /^body\/lower-front\//);
-    expect(cab.max[0] - lower.max[0]).toBeCloseTo(0.1, 3);
+    expect(lower.max[0]! - cab.max[0]!).toBeGreaterThan(0.05);
+    expect(lower.max[0]! - cab.max[0]!).toBeLessThan(0.25);
     // buffers at the cab, 1.75 m apart
     const right = bounds(nodes, /^cab\/buffers\/buffers\/right\/head\//);
     const left = bounds(nodes, /^cab\/buffers\/buffers\/left\/head\//);
     expect((right.min[2]! + right.max[2]!) / 2 - (left.min[2]! + left.max[2]!) / 2).toBeCloseTo(1.75, 3);
     expect(right.max[0]).toBeCloseTo(s.max[0], 3);
-    // the trailer's centre door well drops to 0.3 m
-    expect(bounds(built(cd460({ unit: "trailer" }), "t").nodes, /^body\/[a-z-]*band\//).min[1]).toBeCloseTo(0.3, 3);
+    // the trailer's sill runs straight past its centre door (063 353), without the XML's well
+    expect(bounds(built(cd460({ unit: "trailer" }), "t").nodes, /^body\/[a-z-]*band\//).min[1]).toBeCloseTo(0.95, 3);
   });
 
   it("CD 460: the motor car has two pantographs, exactly one raised: the inner one, or the cab one on 460 007", () => {
@@ -164,8 +167,8 @@ describe("the older Czech electric units", () => {
       const tree = cd460({ livery }).sourceTree("x", "x");
       return tree.colors[tree.materials.indexOf("band")];
     };
-    expect(colour("cd")).toBe("#7195ea");
-    expect(colour("csd")).toBe("#2b5238");
+    expect(colour("cd")).toBe("#2b82d2");
+    expect(colour("csd")).toBe("#1c7f63");
     expect(CARS_460.length).toBe(10);
   });
 
@@ -233,7 +236,7 @@ describe("the older Czech electric units", () => {
     expect(number460("cd", "motorCar")).toBe("460 071-4");
     expect(number460("cd003", "motorCar")).toBe("460 003-7");
     expect(number460("cd007", "motorCar")).toBe("460 007-8");
-    expect(number460("csd", "motorCar")).toBe("460 045-8");
+    expect(number460("csd", "motorCar")).toBe("460 079-7"); // the photographed set in this paint
     expect(number460("cd", "trailer")).toBe(`063 071-${tractionCheckDigit("063071")}`);
     expect(NUMBERS_470.motorCar).toBe("470 001-9");
   });
@@ -243,8 +246,13 @@ describe("the older Czech electric units", () => {
     const rows = emuComparison(key, true);
     expect(rows.length).toBeGreaterThanOrEqual(20);
     // a few landmarks: the doors, a window and the front, each within a pixel of its native box
-    // (the CD 470's first door and windscreen follow its photographs instead: assets/cd-470/SOURCES.md)
-    for (const id of (key === "cd_470" ? ["S09", "S11", "R01"] : ["S05", "S11", "F01", "R01"]).filter((x) => rows.some((r) => r.id === x))) {
+    // (the CD 470's first door and windscreen follow its photographs instead: assets/cd-470/SOURCES.md; on the 460's
+    // door 1 stands 0.45 m further back than in the XML, and its doors end under the eave at 3.09 m where the XML's
+    // reach 3.2 m: window 2 stands in for both)
+    // the CD 451's sides, roof and screens follow its photographs, whose doors and windows stand up to 0.4 m from the
+    // XML's (assets/cd-451/SOURCES.md): a low and a high window, the lamp and the end door stand for the native ones
+    const landmarks = key === "cd_451" ? ["S07", "S13", "F03", "R01"] : key === "cd_470" ? ["S09", "S11", "R01"] : [...(key === "cd_460" ? ["S07"] : ["S05", "S11"]), "F01", "R01"];
+    for (const id of landmarks.filter((x) => rows.some((r) => r.id === x))) {
       const r = rows.find((x) => x.id === id)!;
       for (let i = 0; i < 4; i++) expect(Math.abs(r.model[i]! - r.source[i]!), `${key} ${id} ${r.element} ${i}`).toBeLessThanOrEqual(r.tolerancePixels);
     }

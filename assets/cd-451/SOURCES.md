@@ -1,7 +1,7 @@
 # CD 451 source references
 
 **Covers** - provenance, coordinate conversion, the two cars, dimensions and reconstruction choices.
-**Code** - `generator/emu451.ts`, `generator/emuClassicKit.ts`, `generator/emuParts.ts`, `generator/csdCoachParts.ts`, `generator/emuComparison.ts`, `native/cd_451/landmarks.json`.
+**Code** - `generator/emu451.ts`, `generator/cd451Face.ts`, `generator/cd451Body.ts`, `generator/cd451Under.ts`, `generator/emuClassicKit.ts`, `generator/emuParts.ts`, `generator/csdCoachParts.ts`, `generator/emuComparison.ts`, `native/cd_451/landmarks.json`.
 **See also** - [comparison (451 motor car)](COMPARISON.md), [photos](PHOTOS.md), [older Czech electric units](../../docs/models/czech-emus-classic.md).
 
 ## Original evidence
@@ -17,14 +17,13 @@ Each holds `vehicle.xml` (the unchanged Windows-1250 metadata), `index.xml` (the
 
 ## Coordinates and reconstruction
 
-- vlakosimdb draws both cars with the cab (or the first end) at low source x; the colorize `em475_x_inc` paints the faces looking toward -x, the cab front. Body metres run from the inner end wall: `b = K_X * (srcEnd - x)` with `srcEnd` 24.8 m (451) and 24.3 m (051); the Factory frame centres the car between its coupling faces and puts the cab at +X.
-- Length: the published 95.29 m of the four-car set over the couplers (cs.wikipedia) against the XML's 98.8 m (two motor cars of 24.3 m body plus the coupler 0.55 m ahead of the nose and the bellows 0.15 m, two trailers of 24.1 m plus two bellows): `K_X = 95.29 / 98.8 = 0.9645` scales every length. The motor car is 24.11 m, the trailer 23.53 m over the coupling faces. Heights and widths are the XML's (3.0 m wide; the published height is not known to us).
-- Motor car section (`alongx`): vertical walls to 3.3 m, the roof curving in to 1.6 m wide at 3.8 m. Elevation (`alongz`): the floor at 0.8 m over the bogies drops to 0.4 m between source x 6.6 and 20.4 m; the nose face runs straight from the tip at 1.2 m (x 0.5) back to 3.3 m (x 1.1) and rounds into the roof by x 1.6; under the tip it falls back to 0.8 m at x 0.6. Plan (`alongy`): the nose rounds from 0.4 m half-width at the tip to the full 1.5 m at x 2.0 (the XML's tip is a point; the model keeps 0.4 m so the loft has a ring there).
-- The nose is its own volume (source x 0.5 .. 2.4) painted in the front's bands from `em475_x_inc`: blue to 1.2 m, light grey, blue 2.2 .. 2.5 m, the windscreen as a glass band 2.5 .. 3.25 m that wraps round to the cab side windows, blue, roof grey. The body behind it is blue to 1.2 m, light grey to 2.2 m, blue to 3.3 m, then the roof; a light grey panel 2.2 .. 2.7 m from the first door to the inner end gives the passenger part its narrower band, as the side BMP paints it.
-- The lamp pods are the XML `light` sections (z 0.95 .. 1.5 m, 1.0 .. 1.8 m) swept from source x 0.7 back into the nose, with a white and a red lens each as `em475_x_inc` shows; the roof lamp housing is the XML `light` polygon over the cab (x 1.1 .. 2.35 m), kept at 3.82 m instead of the XML's 3.9 m.
-- Roof: the ventilator housing over the saloon is the XML roof box (x 9.3 .. 18.1 m, to 4.2 m) with the louvres of `em475_z_both` row 19; the diamond pantograph (the XML's `/pantdbl` inline at x 22.64 m) stands raised over the inner bogie, its head at 5.75 m.
-- Bogies at the XML's centres (motor car 4.4 and 22.6 m, trailer 2.4 and 22.1 m, scaled), 2.5 m wheelbase with traction motors and 1000 mm wheels under the motor car, 2.4 m and 920 mm under the trailer.
-- Windows, doors, louvres, the machine-room and luggage doors are native pixel boxes from each car's own side BMP; the cab front from `em475_x_inc`, the inner end from `em475_x_dec` (the 051's `x_both`). The Scharfenberg coupler head keeps its 0.34 m size (`emuParts.centreCoupler`) where the BMP paints the whole draw gear dark.
+The shapes come from the photographs below; vlakosimdb gives the frame (which end is which, the car lengths) and the measured comparison.
+
+- Length: the published 95.29 m of the four-car set over the couplers (cs.wikipedia) against the XML's 98.8 m: `K_X = 95.29 / 98.8 = 0.9645` scales every length. The motor car is 24.11 m, the trailer 23.53 m over the coupling faces, the native split; the cars themselves are lettered 24.60 m and 23.05 m. Body metres run from the inner end wall, the cab stands at +X.
+- Photographs: six views (451 088 head on and at three quarters, both sides of the cab, the saloon, the inner end) were solved together as cameras round one set of points, 0.8 to 2.5 px rms, scaled by the bogie centres lettered on the cars (18.20 m) and the 1.435 m gauge. The measured places stand in the headers of `cd451Face.ts` (u, metres behind the front bogie's centre) and `cd451Body.ts`; the trailer's from two side views.
+- Against the XML: the roof is 3.88 m high on both cars (XML 3.8 and 3.9 m), the body's lower edge 0.57 m between the bogies and 0.71 m over them (0.4 or 0.2 m and 0.8 m), the chin 0.31 m; the doors are 1.30 m wide and 2.77 m high at the top (1.7 and 2.9 m); the windows stand up to 0.4 m from their native boxes; the trailer's bogies are 18.20 m apart as on the motor car (19.7 m); the motor car has a cab door on its right side and a window in its place on the left.
+- Bogies: 2.5 m wheelbase and 1000 mm wheels under the motor car, 2.4 m and 920 mm under the trailer, drawn after the two bogie photographs.
+- Guessed: the inner end wall (its door is the native box, 0.1 m lower), the boxes under the floor, the roof over the canopy.
 
 ## Running numbers
 
@@ -38,8 +37,22 @@ The `cdBlue` livery (451 056-6 in CD's current blue, the Najbrt scheme) is read 
 |---|---|---|---|---|
 | `photo-451-056-cd-blue-masarykovo-2014.jpg` | https://commons.wikimedia.org/wiki/File:Masarykovo_n%C3%A1dra%C5%BE%C3%AD,_pan%C5%A5%C3%A1k_v_najbrtu.jpg | PatrikPaprika | CC BY-SA 4.0 | the paint boundaries, the doors, the front emblem and the running number 451 056-6 |
 
-The motor car carries 451 056-6 (legible on the photo), the trailer the illustrative 051 056 of the same unit (`number451`). The trailer's paint is read from the trailers behind the motor car in the photo; its end compartments repeat the motor car's step, which the photo does not show clearly. See docs/models/czech-emus-classic.md.
+The motor car carries 451 056-6 (legible on the photo), the trailer the illustrative 051 056 of the same unit (`number451`). The trailer's paint is read from the trailers behind the motor car in the photo; its bands run level to its ends. See docs/models/czech-emus-classic.md.
+
+## Photographs
+
+| file | original | page | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-1-eelektricka-jednotka-451088-9-zepredu-bubenske-nadrazi.jpg` | 1.Eelektrická jednotka 451088-9 zepředu Bubenské nádraží.JPG | https://commons.wikimedia.org/wiki/File:1.Eelektrick%C3%A1_jednotka_451088-9_zep%C5%99edu_Bubensk%C3%A9_n%C3%A1dra%C5%BE%C3%AD.JPG | Elektracentrum | CC BY-SA 4.0 | head on: screens and corner windows, pods, lamp scoop, coupler and hoses, paint lines |
+| `photo-451059-60-praha-hlavni-nadrazi.jpg` | 451059-60 Praha hlavní nádraží.jpg | https://commons.wikimedia.org/wiki/File:451059-60_Praha_hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD.jpg | PetrS. | CC BY-SA 3.0 | right side of a whole set 451 059: both cars' doors and windows, the trailer's roof grille |
+| `photo-bogie-cd-class-051.jpg` | Bogie CD Class 051.jpg | https://commons.wikimedia.org/wiki/File:Bogie_CD_Class_051.jpg | PetrS. | CC BY-SA 3.0 | trailer bogie standing free: U plate, coil springs, leaf pack, axle boxes |
+| `photo-hlavni-nadrazi-jednotka-451-3.jpg` | Hlavní nádraží, jednotka 451 (3).jpg | https://commons.wikimedia.org/wiki/File:Hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD,_jednotka_451_(3).jpg | Dezidor | CC BY 3.0 | left side of the cab and machine room: louvres, cab window, shoulder line, wedge and grilles on the roof, lettered 24.60 m and 18.20 m |
+| `photo-hlavni-nadrazi-jednotka-451-4.jpg` | Hlavní nádraží, jednotka 451 (4).jpg | https://commons.wikimedia.org/wiki/File:Hlavn%C3%AD_n%C3%A1dra%C5%BE%C3%AD,_jednotka_451_(4).jpg | Dezidor | CC BY 3.0 | left side of the saloon: doors, windows, the step in the upper paint, canopy vents, place of the running number |
+| `photo-kralupy-nad-vltavou-elektricka-jednotka-451-3.jpg` | Kralupy nad Vltavou, elektrická jednotka 451 (3).JPG | https://commons.wikimedia.org/wiki/File:Kralupy_nad_Vltavou,_elektrick%C3%A1_jednotka_451_(3).JPG | PatrikPaprika | CC BY-SA 3.0 | right side of the cab: cab door, handrails, steps, corner window |
+| `photo-roztoky-u-prahy-jednotka-451-02.jpg` | Roztoky u Prahy, jednotka 451 (02).jpg | https://commons.wikimedia.org/wiki/File:Roztoky_u_Prahy,_jednotka_451_(02).jpg | PatrikPaprika | CC BY-SA 4.0 | right side at the inner end: pantograph, tall doors with louvres, high windows |
+
+The older photographs are listed in [PHOTOS.md](PHOTOS.md).
 
 ## Measurement record
 
-`native/cd_451/landmarks.json` holds 24 native pixel-edge boxes (15 side, 7 cab front, 2 inner end) with their model scopes, tolerances and uncertainty; `baseline.json` is the geometry's measurement when the annotations were fixed. [COMPARISON.md](COMPARISON.md) lists the normalized errors and the signed residual of every box at the model revision.
+`native/cd_451/landmarks.json` holds 24 native pixel-edge boxes (15 side, 7 cab front, 2 inner end) with their model scopes, tolerances and uncertainty; `baseline.json` is the geometry's measurement when the annotations were fixed. [COMPARISON.md](COMPARISON.md) lists the normalized errors and the signed residual of every box at the model revision. The model follows the photographs where they differ, so the residual (2.2 pp) is the native drawing's distance from them.

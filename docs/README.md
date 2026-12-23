@@ -19,6 +19,7 @@
 | [guide/build-cache.md](guide/build-cache.md) | the committed `build-cache/`: build facts and thumbnails per design, cache keys, the deploy's export cache |
 | [guide/cs-transpiler.md](guide/cs-transpiler.md) | the C# transpiler pilot (`pnpm cs:pilot`): the TypeScript a design reaches transpiled into C#, the runtime and the `MeshBuilder` seam, the exact comparison with the JS model, timing against Node and Jint, the whole-catalog survey |
 | [guide/cpp-transpiler.md](guide/cpp-transpiler.md) | the C++ transpiler (`pnpm cpp:transpile`): the TypeScript a design reaches transpiled into native C++ for rail-island-bgfx (phase one: the trees), the object model (doubles, the per-build arena, tuples as values), the `rif` runtime and the `MeshBuilder` seam, the design API, the bit-exact comparison and timing |
+| [models/max-detail.md](models/max-detail.md) | The vehicles' max level (up to 100,000 triangles) above full detail: its files, budget, the kit, the CD 163 |
 | [models/lod.md](models/lod.md) | Low-detail JS variants, triangle budgets, structural silhouettes, flicker checks and preview toggle |
 | [models/quality-score.md](models/quality-score.md) | how much each confirmed vehicle looks like its photographs: the 0-100 score in `quality/scores.json`, its parts, how it is judged (the `model-quality` skill) and how to read it |
 | [models/skyscrapers.md](models/skyscrapers.md) | the ten skyscraper designs, their four sizes, the mesh builder, adding a design |

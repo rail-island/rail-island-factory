@@ -187,6 +187,56 @@ describe("cpp transpiler: module rules", () => {
     // two-element list read false in C++, and the NS DDZ's distant mBk lost its middle bogie
     expect(transpileFixtures(["keptTrucks"], "modules.ts")).toContain("return !rif::optEq(rif::atOpt(trucks, i), false);");
   });
+  it("keeps a cache of plain numbers from build to build, with the rows made where they are stored", () => {
+    // cnCrh380am.ts recomputed every depth of its nose at every build, which JavaScript does once
+    const src = transpileFixtures(["depthAt", "looseAt", "cached"], "modules.ts");
+    expect(src).toContain("  DEPTHS = rif::keptOr(DEPTHS);");
+    expect(src).toMatch(/DEPTHS->set\(y, \(row = rif::Map<double, double>::makeKept\(\)\)\)/);
+    // a row made elsewhere, a key that is a string: each dies with the build's arena
+    expect(src).toMatch(/  LOOSE = rif::Map<double, rif::Map<double, double>\*>::make\(\);/);
+    expect(src).toMatch(/  CACHE = rif::Map<rif::Str, rif::Arr<double>\*>::make\(\);/);
+  });
+  it("writes an array's length, and refuses it on an array C++ copied", () => {
+    // sets/busStop.ts: `o.level.length = groups` came out as a write to a member function
+    expect(transpileFixtures(["cutBack"], "modules.ts")).toContain("rif::setLen(a, n);");
+    expect(() => transpileFixtures(["cutsCopy"], "modules.ts")).toThrow(/a length write into parts, an array converted from inside\.parts/);
+  });
+  it("takes `x!` of a type parameter as that parameter", () => {
+    // oldTownHouses.ts `thin`: `T & {}` became an empty struct, which did not compile
+    const src = transpileFixtures(["halfOf"], "modules.ts");
+    expect(src).not.toContain("S_empty");
+    expect(src).toMatch(/double k\) -> T_T \{/);
+  });
+  it("assigns a call's tuple to several targets", () => {
+    expect(transpileFixtures(["heights"], "modules.ts")).toMatch(/auto (_da\d+) = m_modules::windowOf\(n\); o->min_? = rif::Opt<double>\(\1\.d\[0\]\); o->max_? = rif::Opt<double>\(\1\.d\[1\]\);/);
+  });
+  it("evaluates a spread call after the arguments before it", () => {
+    expect(transpileFixtures(["inOrder"], "modules.ts")).toMatch(/double (_a\d+) = [^;]*step\(1\.0\); double (_a\d+) = 0\.0; auto (_sp\d+) = [^;]*pairOf\(1\.0\); return [^;]*four\(\1, \2, \3\.d\[0\], \3\.d\[1\]\)/);
+  });
+  it("holds a short array of numbers only read by index on the stack", () => {
+    const src = transpileFixtures(["crossX"], "modules.ts");
+    expect(src).toMatch(/rif::Tup<double, 3> u = rif::Tup<double, 3>\{\{/);
+    expect(src).toContain("u.d[1] * v.d[2] - u.d[2] * v.d[1]");
+    // written, or used whole: still an array
+    expect(src).toContain("rif::Arr<double>* written");
+    expect(src).toContain("rif::Arr<double>* whole");
+  });
+  it("takes the `unknown` a type guard tests as the guard's type, or absent", () => {
+    // sets/blockType.ts `okH`: the value was dropped as an `unknown`, and the test refused
+    const src = transpileFixtures(["heightOr"], "modules.ts");
+    expect(src).toMatch(/\(rif::Opt<double> n\) -> bool \{\s*return .*\(n\)\.has.*rif::isFinite\(/);
+    expect(src).toMatch(/ok\(o->min_?\)/);
+  });
+  it("converts an object a call just made without the memo, and one that is held with it", () => {
+    // cabNose.ts put 300,000 of its scan's queries in the memo for one TGV M, a third of the build
+    const src = transpileFixtures(["askNew", "askHeld"], "modules.ts");
+    expect(src).toMatch(/answer\(conv_\d+_\d+_fresh\(m_modules::asked\(u\)\)\)/);
+    expect(src).toMatch(/answer\(conv_\d+_\d+\(q\)\)/);
+  });
+  it("refuses a downcast to a type with fields the value's struct does not hold", () => {
+    // blockKit.ts `middle`: the tower and landmark blocks' candidates lost their design, and the build crashed
+    expect(() => transpileFixtures(["firstWidth"], "modules.ts")).toThrow(/unsupported constructs \(1\):\n.*a downcast to FullLot: C\+\+ holds the value as Lot, without width/);
+  });
   it("refuses `this` cast to a structural type, which C++ would copy", () => {
     expect(() => transpileFixtures(["castsThis"], "modules.ts")).toThrow(/unsupported constructs \(1\):\n.*`this` cast to a structural type: C\+\+ copies the object/);
   });
@@ -253,7 +303,7 @@ describe("cpp runtime: tables (a container made at module load is frozen during 
     execFileSync(process.env.CXX ?? "g++", ["-std=c++20", "-O0", "-ffp-contract=off", "-fno-fast-math", "-Wall", "-Wextra", "-I", runtime,
       "-o", exe, path.join(FIXTURES, "frozen_main.cpp"), path.join(runtime, "rif", "runtime.cpp"), path.join(runtime, "rif", "jsmath.cpp")]);
     const out = execFileSync(exe, { encoding: "utf8" }).trim().split("\n");
-    expect(out).toEqual(["ok", "ok", "frozen", "frozen", "frozen", "frozen", "frozen", "ok", "ok", "plus0 1"]);
+    expect(out).toEqual(["ok", "ok", "frozen", "frozen", "frozen", "frozen", "frozen", "frozen", "ok", "ok", "plus0 1", "kept 200 199.5", "frozen", "reused", "nested 7"]);
   }, 120_000);
 });
 

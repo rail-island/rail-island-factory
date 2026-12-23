@@ -6,6 +6,8 @@ Prototype: Skoda 1Ev "CityElefant", CD class 471 + 071 + 971, 83 three-car sets 
 
 All files were downloaded from Wikimedia Commons (rendered by `w/thumb.php`), downscaled to at most 1600 px on the long side and saved as JPEG (quality 85). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title. All licences require attribution (BY) and share-alike (SA).
 
+The photographs added for the redraw of 2026 are listed in [SOURCES.md](SOURCES.md).
+
 ## photo-471-014-front-three-quarter-srbsko-2010.jpg
 
 - Commons title: File:Srbsko, City Elefant 471 014-1.jpg

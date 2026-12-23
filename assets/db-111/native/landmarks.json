@@ -1,20 +1,20 @@
 {
   "source": "janproch/vlakosimdb db/train/loco/electric/db_111/model (x_both 30 x 60, z_dec 170 x 60, 0.1 m a pixel)",
   "annotations": [
-    {"id": "F01", "view": "x_front", "box": [2, 26, 14, 33], "nodes": ["front-cab/windscreen-right/frame"], "tolerancePixels": 1.5, "uncertainty": "Left windscreen seen from ahead."},
-    {"id": "F02", "view": "x_front", "box": [16, 26, 28, 33], "nodes": ["front-cab/windscreen-left/frame"], "tolerancePixels": 1.5, "uncertainty": "Right windscreen seen from ahead."},
-    {"id": "F03", "view": "x_front", "box": [20, 37, 30, 40], "nodes": ["front-cab/white-band-left"], "tolerancePixels": 1.5, "uncertainty": "White band right of the emblem."},
-    {"id": "F04", "view": "x_front", "box": [0, 37, 10, 40], "nodes": ["front-cab/white-band-right"], "tolerancePixels": 1.5, "uncertainty": "White band left of the emblem."},
-    {"id": "F05", "view": "x_front", "box": [22, 43, 25, 46], "nodes": ["front-cab/headlight-left"], "tolerancePixels": 1.5, "uncertainty": "Headlight, a few pixels: position only."},
-    {"id": "F06", "view": "x_front", "box": [26, 44, 29, 46], "nodes": ["front-cab/tail-lamp-left"], "tolerancePixels": 1.5, "uncertainty": "Red tail lamp, a few pixels: position only."},
-    {"id": "S01", "view": "z_right", "box": [33, 25, 65, 32], "nodes": ["sides/right-side/grille-bank-front"], "tolerancePixels": 1.01, "uncertainty": "Front grille bank."},
-    {"id": "S02", "view": "z_right", "box": [103, 25, 135, 32], "nodes": ["sides/right-side/grille-bank-rear"], "tolerancePixels": 1.5, "uncertainty": "Rear grille bank; the native texture is centred half a pixel off."},
-    {"id": "S03", "view": "z_right", "box": [65, 25, 77, 33], "nodes": ["sides/right-side/window-1/frame"], "tolerancePixels": 1.5, "uncertainty": "Window, the frames of neighbours shared."},
-    {"id": "S04", "view": "z_right", "box": [77, 25, 90, 33], "nodes": ["sides/right-side/window-2/frame"], "tolerancePixels": 1.5, "uncertainty": "Window."},
-    {"id": "S05", "view": "z_right", "box": [90, 25, 103, 33], "nodes": ["sides/right-side/window-3/frame"], "tolerancePixels": 1.5, "uncertainty": "Window."},
-    {"id": "S06", "view": "z_right", "box": [17, 26, 22, 32], "nodes": ["sides/right-side/cab-window-front"], "tolerancePixels": 1.01, "uncertainty": "Cab side window."},
-    {"id": "S07", "view": "z_right", "box": [23, 25, 32, 47], "nodes": ["sides/right-side/door-front/seams"], "tolerancePixels": 1.5, "uncertainty": "Cab door between its seams at columns 23 and 31."},
-    {"id": "S08", "view": "z_right", "box": [81, 37, 86, 41], "nodes": ["sides/right-side/emblem"], "tolerancePixels": 1.01, "uncertainty": "The DB emblem."},
-    {"id": "S09", "view": "z_right", "box": [79, 46, 89, 48], "nodes": ["sides/right-side/number"], "tolerancePixels": 1.5, "uncertainty": "Painted running number."}
+    {"id": "F01", "view": "x_front", "box": [2, 26, 14, 33], "nodes": ["body/front-cab/fittings/windscreen-left"], "tolerancePixels": 2.7, "uncertainty": "Left windscreen seen from ahead. Two large panes share one thin post on the photographs (photo-111-143-4-auf-werksprobeahrt-im-bw-gieenscan-140123-0075.jpg), a metre wide each and 0.14 m higher; the drawing parts them."},
+    {"id": "F02", "view": "x_front", "box": [16, 26, 28, 33], "nodes": ["body/front-cab/fittings/windscreen-right"], "tolerancePixels": 2.0, "uncertainty": "Right windscreen seen from ahead. As F01."},
+    {"id": "F03", "view": "x_front", "box": [20, 37, 30, 40], "nodes": ["body/front-cab/fittings/white-field-right"], "tolerancePixels": 2.7, "uncertainty": "White field right of the badge. Photographed from 0.24 to 1.14 m off the middle, not to the corner (photo-br-111-147-imgp7151.jpg)."},
+    {"id": "F04", "view": "x_front", "box": [0, 37, 10, 40], "nodes": ["body/front-cab/fittings/white-field-left"], "tolerancePixels": 3.8, "uncertainty": "White field left of the badge. As F03."},
+    {"id": "F05", "view": "x_front", "box": [22, 43, 25, 46], "nodes": ["body/front-cab/fittings/right-lamp"], "tolerancePixels": 1.5, "uncertainty": "Headlight, a few pixels: position only."},
+    {"id": "F06", "view": "x_front", "box": [26, 44, 29, 46], "nodes": ["body/front-cab/fittings/right-lamp/tail-glass"], "tolerancePixels": 2.9, "uncertainty": "Red tail lamp. On the photographs it shares the round lamp with the headlight (photo-br-111-147-imgp7151.jpg); the model reddens the foot of its glass."},
+    {"id": "S01", "view": "z_right", "box": [33, 25, 65, 32], "nodes": ["body/sides/right-side/grille-bank-front"], "tolerancePixels": 7.6, "uncertainty": "Front grille bank. Two panels 2.45 m long together with paint on both sides, measured on photo-111-224.jpg and photo-111-174-blue-beige.jpg; the drawing runs them to the windows."},
+    {"id": "S02", "view": "z_right", "box": [103, 25, 135, 32], "nodes": ["body/sides/right-side/grille-bank-rear"], "tolerancePixels": 7.6, "uncertainty": "Rear grille bank. As S01."},
+    {"id": "S03", "view": "z_right", "box": [65, 25, 77, 33], "nodes": ["body/sides/right-side/window-1/frame"], "tolerancePixels": 1.5, "uncertainty": "Window, the frames of neighbours shared."},
+    {"id": "S04", "view": "z_right", "box": [77, 25, 90, 33], "nodes": ["body/sides/right-side/window-2/frame"], "tolerancePixels": 1.8, "uncertainty": "Window."},
+    {"id": "S05", "view": "z_right", "box": [90, 25, 103, 33], "nodes": ["body/sides/right-side/window-3/frame"], "tolerancePixels": 1.8, "uncertainty": "Window."},
+    {"id": "S06", "view": "z_right", "box": [17, 26, 22, 32], "nodes": ["body/sides/right-side/cab-front/cab-window"], "tolerancePixels": 1.01, "uncertainty": "Cab side window."},
+    {"id": "S07", "view": "z_right", "box": [23, 25, 32, 47], "nodes": ["body/sides/right-side/cab-front/door/joint"], "tolerancePixels": 6.8, "uncertainty": "Cab door. The drawing takes the two handrails for the leaf; the photographs show its joint 0.61 m wide from 1.86 to 3.40 m (photo-db-111-017-0.jpg)."},
+    {"id": "S08", "view": "z_right", "box": [81, 37, 86, 41], "nodes": ["body/sides/right-side/badge"], "tolerancePixels": 1.01, "uncertainty": "The DB emblem."},
+    {"id": "S09", "view": "z_right", "box": [79, 46, 89, 48], "nodes": ["body/sides/right-side/number"], "tolerancePixels": 4.0, "uncertainty": "Painted running number. 0.6 m wide on photo-111-224.jpg."}
   ]
 }

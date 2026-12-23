@@ -8,27 +8,25 @@
 // paint and class (assets/cd-471/SOURCES.md says why it is no separate design),
 // or CD's current blue (`cdBlue`, 471 079, read from a photograph).
 //
-// Reconstructed from the native vlakosimdb XML and BMPs in assets/cd-471/native
-// (db/train/emu/cd 471/cd_471, cd_071, cd_971) and assets/cd-675/native (cd 675):
-// the XML `alongx` section, the `alongz` elevation (the low-floor centre between
-// the bogies, the cab nose, the motor car's pantograph well) and windows, doors
-// and paint laid from native pixel boxes, 0.1 m a pixel, with the height scaled
-// to the published 4.635 m and the width to 2.82 m. Every car faces +X: a cab
-// car's cab is its +X end. See docs/models/czech-emus.md.
+// Drawn from photographs (assets/cd-471/SOURCES.md): the cab end in cd471Face.ts, the bodies, sides,
+// roofs and running gear in cd471Body.ts. The native vlakosimdb XML and BMPs in assets/cd-471/native
+// (db/train/emu/cd 471 and cd 675) gave the first model and still state the published height and width
+// it was scaled to. Every car faces +X: a cab car's cab is its +X end. See docs/models/czech-emus.md.
 
 import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties } from "./design.ts";
-import type { Vec3 } from "./meshCore.ts";
-import { Coach, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
+import { Coach, type Pt, type Volume } from "./csdCoachParts.ts";
 import { LOD_GLASS, type LodPart, type LodSections } from "./lodKit.ts";
 import { bogieParts, coachBody, fitUnit, shiftBody, shifted, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 import { articulate } from "./tramKit.ts";
-import { emblem } from "./cd163.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { block, side } from "./vehicleParts.ts";
-import { wordmarkAt, type Wordmark } from "./letters.ts";
-import { frontDecal, frontNumber } from "./emuClassicKit.ts";
-import { blockX, centreCoupler, EMU_CATALOG, enumParam, pantograph, slopePanel, tractionNumber } from "./emuParts.ts";
+import { EMU_CATALOG, enumParam, pantograph, tractionNumber } from "./emuParts.ts";
+import { cab471, type FacePaint } from "./cd471Face.ts";
+import {
+  bogie471, boxOf, cabSide471, DOOR_Y, END_Y, endRails471, flank471, joinWall471, LENGTH_471, LOWER_Y, PIVOTS_471, roof471, SECTION_471, side471, SIDES_471,
+  underframe471, UPPER_Y, volume471, WELL_FLOOR, type SidePaint471,
+} from "./cd471Body.ts";
 
 /** The published height (4.635 m) over the XML's 4.8 m roof: every source height is scaled by it. */
 export const K_Y = 4.635 / 4.8;
@@ -79,111 +77,109 @@ export function elefantNumber(variant: ElefantVariant, unit: ElefantUnit): strin
 
 interface Paint {
   palette: Record<string, MaterialSpec>;
-  /** The band between the decks. */
-  band: string;
-  /** The stripe along the single-level ends. */
-  stripe: string;
-  /** The door leaves. */
-  door: string;
-  /** The apron's lower edge. */
-  apron: string;
-  /** The body's bands in source heights (skirt, white, `band`, white when absent). */
-  bands?: Array<[number, number, string]>;
-  /** The cab doors' paint ("white" when absent; "bands" paints a door in the body's bands). */
-  cabDoor?: string;
-  /** Whether the side stripes, the cab doors' and the front stripe are drawn, and the trim lines (both by default). */
-  stripes?: boolean;
-  trim?: boolean;
-  /** How far the yellow line under the upper windows is lowered (source metres, 0 when absent). */
-  yellowDrop?: number;
-  /** The side emblem's paint (`band` when absent) and, per car, its native box where it moves. */
-  emblemMat?: string;
-  emblemBox?: Partial<Record<ElefantUnit, PxBox>>;
-  /** The operator's lettered wordmark on the upper side wall: cap height and baseline (source metres), centre per car (body metres). */
-  wordmark?: { runs: Wordmark["runs"]; h: number; v: number; at: Partial<Record<ElefantUnit, number>> };
-  /** The front: panels on the nose's slope (source heights, across the nose tip), the running number and the emblem (reader's u, foot and height in model metres). */
-  front?: {
-    panels: Array<[number, number, string]>;
-    number: { mat: string; u: number; y: number; h: number };
-    emblem: { mat: string; u: number; y: number; h: number };
+  /** The end walls and the roof over the upper wall's slope. */
+  end: string;
+  wall: string;
+  roof: string;
+  side: SidePaint471;
+  face: FacePaint;
+}
+
+/** The older units' scheme: a band between the decks, a stripe round the single-level ends, coloured doors. */
+function classic(band: string, stripe: string, door: string): Pick<Paint, "end" | "wall" | "roof" | "side" | "face"> {
+  return {
+    end: "white", wall: "white", roof: "roofGrey",
+    side: { bands: [[0.47, 0.95, "skirt"], [0.95, 2.12, "white"], [2.12, 3.04, band], [3.04, 4.49, "white"], [4.49, 4.635, "roofGrey"]], door, stripe, crease: "crease", canopy: "canopy", lettering: "lettering", emblem: "lettering" },
+    face: { later: false, field: "faceGrey", bands: [[2.12, 3.04, band]], base: "white", stripe, number: "letteringDark", emblem: "letteringDark", wordmark: ["cityBlue", "elefantBlue"], apron: "apronYellow", skirt: "skirt" },
   };
 }
 
-// the native BMP colours (z_both, x_inc) of each variant
+// each livery's colours, read from the photographs (the red "CD 675" from vlakosimdb's BMPs: it never ran)
 const PAINTS: Record<ElefantVariant, Paint> = {
   cd471: {
     palette: {
-      white: { color: "#f4f5f4", roughness: 0.5 },
-      blue: { color: "#394a8c", roughness: 0.5 },
-      stripeRed: { color: "#c63131", roughness: 0.5 },
-      doorRed: { color: "#ce0800", roughness: 0.5 },
-      canopy: { color: "#18215a", roughness: 0.5 },
-      yellow: { color: "#ffce10", roughness: 0.5 },
-      apronYellow: { color: "#b58c08", roughness: 0.6 },
+      white: { color: "#e3e5e6", roughness: 0.5 },
+      blue: { color: "#3588d6", roughness: 0.5 },
+      crease: { color: "#73ade2", roughness: 0.6 },
+      stripeRed: { color: "#d8322f", roughness: 0.5 },
+      doorRed: { color: "#d9402c", roughness: 0.5 },
+      canopy: { color: "#24589a", roughness: 0.5 },
+      cityBlue: { color: "#2f9bdc", roughness: 0.5 },
+      elefantBlue: { color: "#2b3f97", roughness: 0.5 },
     },
-    band: "blue",
-    stripe: "stripeRed",
-    door: "doorRed",
-    apron: "apronYellow",
+    ...classic("blue", "stripeRed", "doorRed"),
   },
   cd675: {
     palette: {
-      white: { color: "#f4f5f4", roughness: 0.5 },
+      white: { color: "#e3e5e6", roughness: 0.5 },
       red: { color: "#ce0800", roughness: 0.5 },
+      crease: { color: "#9c1008", roughness: 0.6 },
       stripeGreen: { color: "#284748", roughness: 0.5 },
       canopy: { color: "#840000", roughness: 0.5 },
-      yellow: { color: "#ffce10", roughness: 0.5 },
-      apronYellow: { color: "#b08f0f", roughness: 0.6 },
+      cityBlue: { color: "#c8463c", roughness: 0.5 },
+      elefantBlue: { color: "#8c0f0a", roughness: 0.5 },
     },
-    band: "red",
-    stripe: "stripeGreen",
-    door: "red",
-    apron: "apronYellow",
+    ...classic("red", "stripeGreen", "red"),
   },
-  // CD's current blue (the Najbrt scheme), read from photo-471-079-cd-blue-2024.jpg: a navy foot,
-  // white to the navy line under the end windows, light blue to the white line under the upper
-  // windows, navy above and over the roof; navy doors; the white emblem behind the cab and
-  // "City Elefant" in white on the navy; the nose light blue round the windscreen
+  // CD's current blue (the Najbrt scheme): a navy skirt, light grey to the navy line under the end
+  // windows, light blue to the white line at the gutter, navy above and over the roof; navy door
+  // columns; the later face with its light blue field
   cdBlue: {
     palette: {
-      white: { color: "#eef0f2", roughness: 0.5 },
-      navy: { color: "#1f3a7a", roughness: 0.5 },
-      sky: { color: "#3c97de", roughness: 0.5 },
-      canopy: { color: "#18275a", roughness: 0.5 },
+      white: { color: "#f1f3f4", roughness: 0.5 },
+      bodyGrey: { color: "#d3d5d4", roughness: 0.5 },
+      navy: { color: "#273f78", roughness: 0.5 },
+      sky: { color: "#3b9ce2", roughness: 0.5 },
+      crease: { color: "#2c7fc0", roughness: 0.6 },
       yellow: { color: "#f2c418", roughness: 0.5 },
-      apronYellow: { color: "#e8bf16", roughness: 0.6 },
-      emblemBack: { color: "#3c97de", roughness: 0.5 },
+      gutter: { color: "#f1f3f4", roughness: 0.5 },
+      ventGrey: { color: "#42547f", roughness: 0.6 },
+      louvreDark: { color: "#2b344f", roughness: 0.7 },
+      ventShade: { color: "#1b2947", roughness: 0.7 },
     },
-    band: "sky",
-    stripe: "sky",
-    door: "navy",
-    apron: "apronYellow",
-    bands: [[0.2, 1.0, "navy"], [1.0, 2.15, "white"], [2.15, 2.32, "navy"], [2.32, 3.3, "sky"], [3.3, 3.42, "white"], [3.42, 4.8, "navy"]],
-    cabDoor: "bands",
-    stripes: false,
-    trim: false,
-    yellowDrop: 0.12,
-    emblemMat: "white",
-    emblemBox: { motorCar: [33, 30, 42, 35], drivingTrailer: [205, 30, 214, 35] },
-    wordmark: { runs: [["City Elefant", "white"]], h: 0.22, v: 3.54, at: { motorCar: 20.6, drivingTrailer: 20.4 } },
-    front: {
-      panels: [[1.78, 2.15, "sky"], [3.42, 4.1, "sky"]],
-      number: { mat: "white", u: -0.62, y: 1.98, h: 0.085 },
-      emblem: { mat: "white", u: -0.02, y: 1.84, h: 0.24 },
+    end: "bodyGrey", wall: "navy", roof: "navy",
+    side: {
+      bands: [[0.47, 0.95, "navy"], [0.95, 1.95, "bodyGrey"], [1.95, 2.12, "navy"], [2.12, 3.12, "sky"], [3.12, 3.24, "white"], [3.24, 4.635, "navy"]],
+      door: "navy", crease: "crease", canopy: "navy", lettering: "lettering", emblem: "lettering", blue: true,
+    },
+    face: {
+      later: true, field: "sky", bands: [[1.95, 2.12, "navy"], [2.12, 3.12, "sky"], [3.12, 3.24, "white"], [3.24, 4.635, "navy"]], base: "bodyGrey",
+      number: "lettering", emblem: "lettering", apron: "apronYellow", skirt: "navy",
     },
   },
 };
 
 const PALETTE: Record<string, MaterialSpec> = {
-  frame: { color: "#bdbdbd", metallic: 0.2, roughness: 0.45 },
-  glass: { color: "#3c4248", metallic: 0.2, roughness: 0.15, glass: true },
-  skirt: { color: "#737373", roughness: 0.7 },
-  skirtDark: { color: "#424242", roughness: 0.8 },
-  cabBlack: { color: "#202020", roughness: 0.6 },
-  trim: { color: "#bdbdbd", roughness: 0.5 },
-  louvre: { color: "#a9adb0", roughness: 0.6 },
-  lettering: { color: "#f2f2f2", roughness: 0.5 },
-  emblemBack: { color: "#f4f5f4", roughness: 0.5 },
+  frame: { color: "#c3c7c9", metallic: 0.15, roughness: 0.45 },
+  glass: { color: "#262c31", metallic: 0.2, roughness: 0.15, glass: true },
+  skirt: { color: "#5f6469", roughness: 0.7 },
+  roofGrey: { color: "#c3c6c8", roughness: 0.65 },
+  faceGrey: { color: "#b7b9bf", roughness: 0.5 },
+  cabBlack: { color: "#1f2123", roughness: 0.7 },
+  jointGrey: { color: "#8c9095", roughness: 0.7 },
+  meshGrey: { color: "#93979b", roughness: 0.6 },
+  ringGrey: { color: "#a9aeb3", metallic: 0.2, roughness: 0.4 },
+  lensRing: { color: "#8d959b", metallic: 0.2, roughness: 0.25 },
+  lampBox: { color: "#e9ebec", roughness: 0.4 },
+  pocketGrey: { color: "#a4a7a8", roughness: 0.6 },
+  gripRed: { color: "#cf2a24", roughness: 0.5 },
+  gutter: { color: "#a9adb0", roughness: 0.6 },
+  ventGrey: { color: "#a3a7aa", roughness: 0.6 },
+  louvreDark: { color: "#3b3e41", roughness: 0.7 },
+  ventShade: { color: "#707579", roughness: 0.7 },
+  spring: { color: "#4b4d50", metallic: 0.2, roughness: 0.7 },
+  lettering: { color: "#f4f5f5", roughness: 0.5 },
+  letteringDark: { color: "#34383d", roughness: 0.5 },
+  lettersGrey: { color: "#7b8085", roughness: 0.6 },
+  apronYellow: { color: "#eab414", roughness: 0.6 },
+  stepYellow: { color: "#e2b01c", roughness: 0.6 },
+  bufferGrey: { color: "#65696d", metallic: 0.15, roughness: 0.6 },
+  couplingSteel: { color: "#777a7c", metallic: 0.3, roughness: 0.5 },
+  wellGrey: { color: "#5b5f63", roughness: 0.8 },
+  wellBlack: { color: "#24272b", roughness: 0.85 },
+  bogieFrame: { color: "#3c3e40", roughness: 0.8 },
+  bogieLight: { color: "#5d6163", roughness: 0.7 },
+  damper: { color: "#8b8f92", metallic: 0.2, roughness: 0.5 },
   pantograph: { color: "#4b4f55", metallic: 0.2, roughness: 0.6 },
   carbon: { color: "#2b2b2b", roughness: 0.8 },
   insulator: { color: "#8a4a26", roughness: 0.4 },
@@ -196,136 +192,23 @@ const PALETTE: Record<string, MaterialSpec> = {
 
 export type PxBox = [number, number, number, number];
 
-/**
- * One car's layout: native side-view pixel boxes on its own z_both BMP (260 x 60,
- * 0.1 m a pixel) and the column-to-body mapping. Body metres `b` run from the
- * inner end wall (0) to the cab tip or the other end wall.
- */
+/** One car: its body metres `b` run from the inner end wall (0) to the tip of its face or the other end wall. */
 interface CarLayout {
   key: string;
-  /** Native column to body metres. */
-  u2b: (u: number) => number;
-  /** Body length, end wall to end wall (a cab car: to the nose tip). */
   length: number;
   cab: boolean;
   motor: boolean;
-  /** The floor drop to 0.2 m: [b of the 0.9 m edge, b of the 0.2 m edge] at each end of the low centre. */
-  low: [number, number, number, number];
-  upper: PxBox[];
-  /** Upper windows with a transom bar (an opening top light): their indices in `upper`. */
-  transom: number[];
-  lower: PxBox[];
-  /** The windows of the single-level ends, in the band between the decks. */
-  ends: PxBox[];
-  doors: PxBox[];
-  doorGlass: PxBox[];
-  canopies: PxBox[];
-  stripes: PxBox[];
-  yellow: PxBox[];
-  /** The light grey trim line under the upper windows on the single-level ends. */
-  trim: PxBox[];
-  emblem: PxBox;
-  number: PxBox;
-  /** Grey louvres on the roof's side slope. */
-  louvres: PxBox[];
-  /** A cab car's side: window, door, its window, the handrail columns and the step. */
-  cabSide?: { window: PxBox; door: PxBox; doorGlass: PxBox; rails: [number, number]; step: PxBox; stripe: PxBox };
 }
-
-const NOSE_TIP = 25.1;
-
-/** The cab cars' nose (the 471 XML, both cab cars): plan and elevation in body metres, source heights. */
-const NOSE_PLAN: Pt[] = [[24.4, 1.5], [24.9, 1.4], [25.1, 1.2]];
-// the slope's points at the paint bands' edges (3.3 and 2.2 m) keep each band's clamped ring on the one plane
-const noseAt = (y: number): Pt => [25.1 - (0.6 * (y - 1.6)) / 2.5, y];
-const noseTop = (edges: number[]): Pt[] => [[23.5, 4.8], [24.5, 4.1], ...edges.filter((y) => y > 1.6 && y < 4.1).sort((a, b) => b - a).map(noseAt), [25.1, 1.6]];
-const NOSE_BOTTOM: Pt[] = [[24.8, 0.9], [25.1, 1.6]];
-
-/** vlakosimdb's 971 body is 24.4 m against the 471's 25.1 m: its columns are stretched to the 471's length. */
-const S971 = 25.1 / 24.4;
 
 const LAYOUTS: Record<ElefantUnit, CarLayout> = {
-  motorCar: {
-    key: "cd_471",
-    u2b: (u) => NOSE_TIP - u / 10,
-    length: NOSE_TIP,
-    cab: true,
-    motor: true,
-    low: [5.0, 5.4, 19.5, 19.9],
-    upper: [[90, 17, 96, 24], [99, 17, 113, 26], [116, 17, 130, 26], [134, 17, 148, 26], [151, 17, 165, 26], [168, 17, 182, 26]],
-    transom: [1, 5],
-    lower: [[67, 40, 74, 49], [99, 39, 113, 49], [116, 39, 130, 49], [134, 39, 148, 49], [151, 39, 165, 49]],
-    ends: [[196, 28, 210, 37], [223, 28, 237, 37]],
-    doors: [[76, 33, 92, 57], [166, 33, 182, 57]],
-    doorGlass: [[77, 35, 83, 49], [85, 35, 91, 49], [167, 35, 173, 49], [175, 35, 181, 49]],
-    canopies: [[73, 32, 96, 33], [163, 32, 186, 33]],
-    stripes: [[28, 43, 64, 45], [186, 43, 250, 45]],
-    yellow: [[99, 26, 182, 27]],
-    trim: [[30, 25, 98, 26], [183, 25, 250, 26]],
-    emblem: [212, 30, 221, 35],
-    number: [124, 52, 139, 54],
-    louvres: [[23, 13, 31, 16], [32, 13, 41, 16], [42, 13, 50, 16]],
-    cabSide: { window: [6, 28, 16, 37], door: [18, 27, 27, 49], doorGlass: [20, 29, 25, 38], rails: [17.5, 27.5], step: [20, 49, 25, 51], stripe: [19, 43, 26, 45] },
-  },
-  trailer: {
-    key: "cd_071",
-    u2b: (u) => u / 10 - 0.2,
-    length: 25.3,
-    cab: false,
-    motor: false,
-    low: [5.1, 5.3, 20.0, 20.2],
-    upper: [[62, 17, 76, 26], [79, 17, 93, 26], [97, 17, 110, 26], [113, 17, 127, 26], [130, 17, 144, 26], [147, 17, 161, 26], [164, 17, 178, 26], [181, 17, 195, 26]],
-    transom: [0, 7],
-    lower: [[80, 39, 93, 49], [97, 39, 110, 49], [113, 39, 127, 49], [130, 39, 144, 49], [147, 39, 161, 49], [164, 39, 178, 49]],
-    ends: [[17, 28, 31, 37], [36, 28, 50, 37], [207, 28, 221, 37], [225, 28, 239, 37], [244, 31, 250, 37]],
-    doors: [[61, 33, 77, 57], [179, 33, 195, 57]],
-    doorGlass: [[62, 35, 68, 49], [70, 35, 76, 49], [180, 35, 186, 49], [188, 35, 194, 49]],
-    canopies: [[58, 32, 81, 33], [176, 32, 199, 33]],
-    stripes: [[3, 43, 58, 45], [199, 43, 254, 45]],
-    yellow: [[80, 26, 178, 27]],
-    trim: [[3, 25, 61, 26], [196, 25, 254, 26]],
-    emblem: [100, 31, 109, 36],
-    number: [124, 52, 139, 54],
-    louvres: [],
-  },
-  drivingTrailer: {
-    key: "cd_971",
-    u2b: (u) => (u / 10 - 0.2) * S971,
-    length: NOSE_TIP,
-    cab: true,
-    motor: false,
-    low: [5.0 * S971, 5.4 * S971, 18.8 * S971, 19.2 * S971],
-    upper: [[64, 17, 76, 26], [80, 17, 92, 26], [95, 17, 107, 26], [109, 17, 122, 26], [125, 17, 137, 26], [140, 17, 152, 26], [155, 17, 168, 26], [173, 17, 185, 26]],
-    transom: [0, 7],
-    lower: [[79, 39, 92, 49], [95, 39, 107, 49], [110, 39, 123, 49], [125, 39, 137, 49], [139, 39, 152, 49], [173, 40, 179, 49]],
-    ends: [[18, 28, 32, 37], [36, 28, 50, 37]],
-    doors: [[61, 33, 77, 57], [153, 33, 169, 57]],
-    doorGlass: [[62, 35, 68, 49], [70, 35, 76, 49], [154, 35, 160, 49], [162, 35, 168, 49]],
-    canopies: [[58, 32, 81, 33], [149, 32, 173, 33]],
-    stripes: [[3, 43, 58, 45], [182, 43, 218, 45]],
-    yellow: [[80, 26, 168, 27]],
-    trim: [[3, 25, 60, 26], [173, 25, 215, 26]],
-    emblem: [2, 30, 11, 35],
-    number: [124, 52, 139, 54],
-    louvres: [[206, 20, 211, 22], [212, 20, 217, 22]],
-    cabSide: { window: [229, 28, 240, 37], door: [218, 27, 227, 48], doorGlass: [220, 28, 226, 37], rails: [217.5, 227.5], step: [221, 49, 225, 51], stripe: [219, 43, 226, 45] },
-  },
+  motorCar: { key: "cd_471", length: LENGTH_471.motorCar, cab: true, motor: true },
+  trailer: { key: "cd_071", length: LENGTH_471.trailer, cab: false, motor: false },
+  drivingTrailer: { key: "cd_971", length: LENGTH_471.drivingTrailer, cab: true, motor: false },
 };
 
-/** The section of the XML alongx at published size: lower deck down to 0.2 m, upper wall sloping in above 3.8 m. */
-const SRC_SECTION: Pt[] = [[-1.3, 0.2], [1.3, 0.2], [1.5, 0.4], [1.5, 3.8], [1.2, 4.4], [0.7, 4.8], [-0.7, 4.8], [-1.2, 4.4], [-1.5, 3.8], [-1.5, 0.4]];
-export const ELEFANT_SECTION: Pt[] = SRC_SECTION.map(([z, y]) => [z * K_Z, y * K_Y]);
-const HALF = 1.5 * K_Z;
-const ys = (pts: Pt[]): Pt[] => pts.map(([x, y]) => [x, y * K_Y]);
+/** The body's section at published size, [z, y]. */
+export const ELEFANT_SECTION: Pt[] = SECTION_471;
 
-/** The native side box [left, top, right, bottom] as a body box (metres along the body, height). */
-function sb(L: CarLayout, b: PxBox): Box {
-  const [x0, x1] = [L.u2b(b[0]), L.u2b(b[2])].sort((p, q) => p - q) as [number, number];
-  return { x0, x1, y0: K_Y * (6 - b[3] / 10), y1: K_Y * (6 - b[1] / 10) };
-}
-
-/** Front-view pixel columns (30 px across 3 m, seen from outside the +X end) to z. */
-const fz = (u: number) => (1.5 - u / 10) * K_Z;
 /** Native row to height. */
 const fy = (v: number) => K_Y * (6 - v / 10);
 
@@ -337,8 +220,11 @@ function centreOf(L: CarLayout): number {
   return (far - BELLOWS) / 2;
 }
 
-/** The bogie pivots: 19.0 m apart (published), centred on the source's bogie midpoint. */
-const BOGIES: [number, number] = [3.15, 22.15];
+/** The bogie pivots as body metres, the inner one first. */
+const bogiesOf = (unit: ElefantUnit): [number, number] => {
+  const [front, rear] = PIVOTS_471[unit];
+  return [LENGTH_471[unit] - rear, LENGTH_471[unit] - front];
+};
 
 /** A car of the CD 471 CityElefant (or the vlakosimdb CD 675) set. */
 export function cd471(params?: ParamValues): MeshBuilder {
@@ -349,26 +235,20 @@ export function cd471(params?: ParamValues): MeshBuilder {
   return elefantCar(unit, variant);
 }
 
-/** A car's body: the cab cars' nose, the motor car's pantograph well, the low floor between the bogies. */
-function volume471(unit: ElefantUnit, paint: Paint): Volume {
-  const L = LAYOUTS[unit];
-  const bands = paint.bands ?? [[0.2, 0.4, "skirtDark"], [0.4, 0.9, "skirt"], [0.9, 2.2, "white"], [2.2, 3.3, paint.band], [3.3, 4.8, "white"]];
-  const NOSE_TOP = noseTop(bands.map((b) => b[0]));
-  const [l0, l1, l2, l3] = L.low;
-  const plan: Pt[] = L.cab ? [[0, HALF], ...NOSE_PLAN.map(([x, h]): Pt => [x, h * K_Z])] : [[0, HALF], [L.length, HALF]];
-  const top: Pt[] | undefined = unit === "motorCar"
-    // the pantograph well over the inner bogie (XML x 19.5..23.4 -> body 1.7..5.6)
-    ? ys([[0, 4.8], [1.7, 4.8], [2.2, 4.2], [5.0, 4.2], [5.6, 4.8], ...NOSE_TOP])
-    : L.cab ? ys([[0, 4.8], ...NOSE_TOP]) : undefined;
-  const bottom: Pt[] = ys([[0, 0.9], [l0, 0.9], [l1, 0.2], [l2, 0.2], [l3, 0.9], ...(L.cab ? NOSE_BOTTOM : [[L.length, 0.9] as Pt])]);
+/** The distant body: the same section with fewer corners, the leaning face and the dome in a few steps. */
+function farVolume(unit: ElefantUnit, paint: Paint): Volume {
+  const len = LENGTH_471[unit], cab = unit !== "trailer", b = (d: number): number => len - d;
+  const half: Pt[] = [[1.41, 0.47], [1.41, 3.15], [1.19, 4.2], [0.6, 4.635]];
+  // the slope's points at the bands' edges keep each band's clamped ring on the one plane
+  const slope = paint.side.bands.map((q) => q[0]).filter((y) => y > 1.3 && y < 4.1).sort((p, q) => q - p).map((y): Pt => [b(0.08 + 0.3 * (y - 1.3)), y]);
   return {
     name: "body",
-    section: ELEFANT_SECTION,
-    plan,
-    ...(top ? { top } : {}),
-    bottom,
-    bands: bands.map(([y0, y1, mat]): [number, number, string] => [y0 * K_Y, y1 * K_Y, mat]),
-    endPaint: "white",
+    section: [...half, ...half.map(([z, y]): Pt => [-z, y]).reverse()],
+    plan: cab ? [[0, 1.41], [b(0.5), 1.41], [b(0.08), 1.1]] : [[0, 1.41], [len, 1.41]],
+    ...(cab ? { top: [[0, 4.635], [b(1.6), 4.635], [b(0.95), 4.2], ...slope, [b(0.08), 1.3]] } : {}),
+    bottom: [[0, 0.95], [5, 0.95], [5.4, 0.47], [19.6, 0.47], [20, 0.95], [cab ? b(0.08) : len, 0.95]],
+    bands: paint.side.bands,
+    endPaint: cab ? paint.face.field : paint.end,
   };
 }
 
@@ -378,45 +258,29 @@ function elefantCar(unit: ElefantUnit, variant: ElefantVariant, into?: MeshBuild
   const paint = PAINTS[variant];
   const c = new Coach({ ...PALETTE, ...paint.palette }, centreOf(L), into);
   const m = c.m;
-  const body = volume471(unit, paint);
-  const box = (b: PxBox) => sb(L, b);
+  const body = volume471(unit, paint.side.bands, paint.end);
   const number = elefantNumber(variant, unit);
+  const S = SIDES_471[unit];
   // the plug doors open through doorways, so an open one shows the interior (doors.ts)
-  body.openings = [1, -1].flatMap((s) => L.doors.map((b) => c.doorOpening(s, box(b), 0.03)));
+  body.openings = [1, -1].flatMap((s) => (s > 0 ? S.right : S.left).doors.map((d) => c.doorOpening(s, boxOf(L.length, d[0], d[1], DOOR_Y[0], DOOR_Y[1]), 0.03)));
+  const flanks = [1, -1].map((s) => flank471(c, body, L.length, s));
   m.scope("body", () => {
     c.volume(body);
-    for (const s of [1, -1]) m.scope(s > 0 ? "right side" : "left side", () => sideWork(c, body, L, paint, s, number));
+    for (const f of flanks) m.scope(f.s > 0 ? "right side" : "left side", () => side471(f, f.s > 0 ? S.right : S.left, unit, paint.side, number));
   });
-  if (L.cab) m.scope("cab", () => cab(c, body, L, paint, number));
-  for (const e of L.cab ? [-1] : [-1, 1]) m.scope(e > 0 ? "front end" : "rear end", () => innerEnd(c, body, L, e, !into));
-  if (unit === "motorCar")
-    m.scope("roof equipment", () => {
-      m.scope("pantographs", () => m.scope("pantograph", () => pantograph(m, { x: c.X(3.25), roof: 4.2 * K_Y, hinge: -1, raised: true })));
-      m.scope("well louvres", () => {
-        for (const s of [1, -1])
-          m.scope(s > 0 ? "right" : "left", () => {
-            for (const b of [[209, 19, 217, 24], [218, 19, 226, 24], [227, 19, 235, 24]] as PxBox[]) c.sidePanel(body, "louvre", s, box(b), 0.012, 0.02);
-          });
-      });
-    });
-  if (L.louvres.length)
-    m.scope("roof louvres", () => {
-      for (const s of [1, -1])
-        m.scope(s > 0 ? "right" : "left", () => {
-          for (const b of L.louvres) c.sidePanel(body, "louvre", s, box(b), 0.012, 0.02);
-        });
-    });
+  if (L.cab) m.scope("cab", () => {
+    cab471(m, c.X(L.length), CAB_COUPLER, number, paint.face);
+    m.scope("join", () => { for (const f of flanks) joinWall471(f, unit); });
+    for (const f of flanks) m.scope(f.s > 0 ? "right cab side" : "left cab side", () => cabSide471(f, f.s > 0, paint.side.stripe));
+  });
+  for (const e of L.cab ? [-1] : [-1, 1]) m.scope(e > 0 ? "front end" : "rear end", () => innerEnd(c, body, L, e, !into, paint.end));
+  m.scope("roof equipment", () => {
+    if (unit === "motorCar") m.scope("pantographs", () => m.scope("pantograph", () => pantograph(m, { x: c.X(3.25), roof: WELL_FLOOR + 0.006, hinge: -1, raised: true })));
+    roof471(c, unit, flanks, paint.wall, paint.roof);
+  });
   m.scope("running gear", () => {
-    BOGIES.forEach((bc, i) =>
-      m.scope(`bogie ${i + 1}`, () => {
-        const wb = L.motor ? 2.6 : 2.4;
-        c.bogie(bc, wb, 0.46, 0.85);
-        if (L.motor)
-          m.scope("traction motors", () => {
-            for (const d of [-0.62, 0.62]) block(m, "motor", c.X(bc) + d - 0.28, c.X(bc) + d + 0.28, 0.3, 0.68, -0.5, 0.5);
-          });
-      }),
-    );
+    bogiesOf(unit).forEach((bc, i) => m.scope(`bogie ${i + 1}`, () => bogie471(c, c.X(bc), L.motor, i === 0 ? -1 : 1)));
+    m.scope("underframe", () => underframe471(flanks, unit));
   });
   return m;
 }
@@ -440,16 +304,18 @@ function elefantLodCar(unit: ElefantUnit, paint: Paint, train?: { T: (x: number)
   const L = LAYOUTS[unit];
   const centre = centreOf(L);
   const T = train?.T ?? ((x: number) => x);
-  const windows = sideGlass(shifted([...L.upper, ...L.lower, ...L.ends].map((b) => sb(L, b)), centre), 0.6, 2);
-  const body = coachBody([{ v: volume471(unit, paint), X: (b) => b - centre }], {
-    y0: 0.9 * K_Y, windows, ...(L.cab ? { frontWindows: [{ u: [fz(26), fz(4)], y: [fy(36.9), fy(27)], mat: LOD_GLASS }] } : {}),
+  const S = SIDES_471[unit].right;
+  const rows: Array<[Pt[], Pt]> = [[S.upper, UPPER_Y], [S.lower, LOWER_Y], [S.ends, END_Y]];
+  const windows = sideGlass(shifted(rows.flatMap(([list, y]) => list.map((w) => boxOf(L.length, w[0], w[1], y[0], y[1]))), centre), 0.6, 2);
+  const body = coachBody([{ v: farVolume(unit, paint), X: (b) => b - centre }], {
+    y0: 0.95, windows, ...(L.cab ? { frontWindows: [{ u: [-0.95, 0.95], y: [2.15, 3.15], mat: LOD_GLASS }] } : {}),
   });
   const half = (L.motor ? 1.3 : 1.2) + 0.66;
   const sec = train ? [train.section] as const : ([] as const);
   return {
     body,
     parts: [
-      ...bogieParts(BOGIES.map((b) => [T(b - centre), half, ...sec] as const), 0.9 * K_Y),
+      ...bogieParts(bogiesOf(unit).map((b) => [T(b - centre), half, ...sec] as const), 0.95),
     ],
   };
 }
@@ -551,146 +417,8 @@ function elefantTrainLod(n: number, variant: ElefantVariant): MeshBuilder {
   return fitUnit({ palette: { ...PALETTE, ...paint.palette }, bodies: built.map((b) => b.body), parts: built.flatMap((b) => b.parts), sections }, Math.min(CD471_LOD, 100 * n));
 }
 
-/** Windows, doors, paint lines and markings on side s. */
-function sideWork(c: Coach, v: Volume, L: CarLayout, paint: Paint, s: number, number: string): void {
-  const m = c.m;
-  const box = (b: PxBox) => sb(L, b);
-  m.scope("paint lines", () => {
-    if (paint.stripes ?? true) L.stripes.forEach((b, i) => m.scope(`stripe ${i + 1}`, () => c.sidePanel(v, paint.stripe, s, box(b), 0.004, 0.003)));
-    const drop = (paint.yellowDrop ?? 0) * K_Y;
-    L.yellow.forEach((b, i) => m.scope(`yellow line ${i + 1}`, () => {
-      const y = box(b);
-      c.sidePanel(v, "yellow", s, drop ? { ...y, y0: y.y0 - drop, y1: y.y1 - drop } : y, 0.004, 0.003);
-    }));
-    if (paint.trim ?? true) L.trim.forEach((b, i) => m.scope(`trim ${i + 1}`, () => c.sidePanel(v, "trim", s, box(b), 0.004, 0.003)));
-  });
-  m.scope("upper windows", () =>
-    L.upper.forEach((b, i) => {
-      const bb = box(b);
-      m.scope(`window ${i + 1}`, () => c.window(v, s, bb, { fw: 0.08, ...(L.transom.includes(i) ? { sash: fy(21) } : {}) }));
-    }),
-  );
-  m.scope("lower windows", () => L.lower.forEach((b, i) => m.scope(`window ${i + 1}`, () => c.window(v, s, box(b), { fw: 0.08 }))));
-  m.scope("end windows", () => L.ends.forEach((b, i) => m.scope(`window ${i + 1}`, () => c.window(v, s, box(b), { fw: 0.08 }))));
-  m.scope("doors", () => {
-    L.doors.forEach((b, i) =>
-      m.scope(`door ${i + 1}`, () => {
-        // two-leaf sliding plug doors, the lights riding on the leaves (doors.ts)
-        c.door(v, s, box(b), paint.door, {
-          seam: 0.03,
-          opens: { kind: "plug", leaves: 2 },
-          leafWork: (clip) => {
-            for (const g of L.doorGlass.slice(2 * i, 2 * i + 2)) {
-              const w = clip(box(g));
-              if (w) c.window(v, s, w, { fw: 0.05 });
-            }
-          },
-        });
-      }),
-    );
-    L.canopies.forEach((b, i) => m.scope(`canopy ${i + 1}`, () => c.sidePanel(v, "canopy", s, box(b), 0.03, 0.04)));
-  });
-  m.scope("emblem", () => {
-    const e = box(paint.emblemBox?.[L.key === "cd_471" ? "motorCar" : L.key === "cd_971" ? "drivingTrailer" : "trailer"] ?? L.emblem);
-    c.sidePanel(v, "emblemBack", s, e, 0.006, 0.004);
-    const h = (e.y1 - e.y0) * 0.62;
-    const w = h * 1.5385;
-    const cx = c.X((e.x0 + e.x1) / 2);
-    const u0 = s > 0 ? cx - w / 2 : cx + w / 2;
-    const y0 = (e.y0 + e.y1) / 2 - h / 2;
-    m.facets(paint.emblemMat ?? paint.band, emblem(u0, y0, h, s < 0).map(([u, vv]): Vec3 => [u, vv, s * (HALF + 0.011)]), [0, 0, s]);
-  });
-  const wm = paint.wordmark;
-  const at = wm?.at[L.key === "cd_471" ? "motorCar" : L.key === "cd_971" ? "drivingTrailer" : "trailer"];
-  // centred on the car's upper wall, read from either side
-  if (wm && at !== undefined) m.scope("wordmark", () => {
-    for (const r of wordmarkAt(wm.runs, c.X(at), wm.v * K_Y, wm.h * K_Y, s < 0, {}, "centre"))
-      m.facets(r.mat, r.tris.map(([x, y]): Vec3 => [x, y, s * (HALF + 0.006)]), [0, 0, s]);
-  });
-  m.scope("running number", () => {
-    const n = box(L.number);
-    c.inscription(v, s, (n.x0 + n.x1) / 2, [{ text: number, y: n.y0, h: n.y1 - n.y0 }], 0.006, "lettering");
-  });
-}
-
-/** The cab: windscreen, lamps, the apron and the coupler on the nose (x_inc of the 471). */
-function cab(c: Coach, v: Volume, L: CarLayout, paint: Paint, number: string): void {
-  const m = c.m;
-  const X = (b: number) => c.X(b);
-  // the nose's upper plane (XML 0.6 m back at 4.1 m) and its undercut (0.3 m back at 0.9 m)
-  const upper = { x0: X(25.1), y0: 1.6 * K_Y, x1: X(24.5), y1: 4.1 * K_Y };
-  const roof = { x0: X(24.5), y0: 4.1 * K_Y, x1: X(23.5), y1: 4.8 * K_Y };
-  const under = { x0: X(24.8), y0: 0.9 * K_Y, x1: X(25.1), y1: 1.6 * K_Y };
-  m.scope("windscreen", () => {
-    slopePanel(m, "cabBlack", 1, upper, fz(4), fz(26), fy(36.9), fy(27), 0.006, 0.01);
-    slopePanel(m, "glass", 1, upper, fz(5), fz(25), fy(35.9), fy(28), 0.016, 0.008);
-    // the centre pillar
-    slopePanel(m, "cabBlack", 1, upper, fz(15.4), fz(14.6), fy(35.9), fy(28), 0.022, 0.004);
-  });
-  m.scope("top lamp", () => {
-    slopePanel(m, "cabBlack", 1, upper, fz(13), fz(17), fy(24), fy(20), 0.008, 0.01);
-    slopePanel(m, "lampWhite", 1, upper, fz(13.6), fz(16.4), fy(23.4), fy(20.6), 0.018, 0.008);
-  });
-  m.scope("visor", () => slopePanel(m, "trim", 1, roof, fz(11), fz(19), fy(18.8), fy(17.2), 0.006, 0.01));
-  // the stripe the BMP paints across its full 3 m canvas, held to the 2.26 m nose tip
-  if (paint.stripes ?? true) m.scope("front stripe", () => slopePanel(m, paint.stripe, 1, upper, fz(3.1), fz(26.9), fy(44.9), fy(42.9), 0.004, 0.003));
-  const fr = paint.front;
-  if (fr) {
-    // the front's own paint over the bands, as wide as the nose tip, under the lamps and the windscreen
-    m.scope("front paint", () => fr.panels.forEach(([y0, y1, mat]) => slopePanel(m, mat, 1, upper, fz(3.1), fz(26.9), y0 * K_Y, y1 * K_Y, 0.003, 0.002)));
-    const xAt = (y: number) => upper.x0 + ((y - upper.y0) / (upper.y1 - upper.y0)) * (upper.x1 - upper.x0);
-    m.scope("running number", () => frontNumber(m, fr.number.mat, number, fr.number.u, fr.number.y, fr.number.h, xAt));
-    m.scope("emblem", () => {
-      const e = fr.emblem;
-      frontDecal(m, e.mat, emblem(e.u - (e.h * 1.5385) / 2, e.y, e.h, false), xAt, 0.012);
-    });
-  }
-  m.scope("lamps", () => {
-    // x_inc columns 2..11 and 19..28, rows 42..45: a housing of three lenses each side
-    for (const [k, z] of [-0.85 * K_Z, 0.85 * K_Z].entries())
-      m.scope(`lamp ${k + 1}`, () => {
-        // a lamp housing at the nose tip, its lenses facing +X
-        const x = X(25.1);
-        blockX(m, "cabBlack", x - 0.12, x + 0.04, fy(45), fy(42), z - 0.45 * K_Z, z + 0.45 * K_Z);
-        for (const [j, dz] of [-0.25, 0, 0.25].entries()) {
-          const lens = ngon(10, 0.055, 0, z + dz, fy(43.5));
-          m.sweep(j === (z > 0 ? 0 : 2) ? "lampRed" : "lampWhite", "x", lens, x + 0.04, lens, x + 0.055);
-        }
-      });
-  });
-  m.scope("lower front", () => slopePanel(m, "cabBlack", 1, under, -fz(1.5), fz(1.5), 0.9 * K_Y + 0.01, fy(45.6), 0.006, 0.01));
-  // the apron under the nose (XML x 0.3..0.7, 0.2..0.9 m): black over a yellow edge
-  m.scope("apron", () => {
-    m.scope("upper", () => c.sideSweep("cabBlack", [[24.4, 0.6 * K_Y], [24.74, 0.6 * K_Y], [24.7, 0.9 * K_Y], [24.4, 0.9 * K_Y]], -1.27, 1.27));
-    m.scope("edge", () => c.sideSweep(paint.apron, [[24.4, 0.2 * K_Y], [24.8, 0.2 * K_Y], [24.74, 0.6 * K_Y], [24.4, 0.6 * K_Y]], -1.27, 1.27));
-  });
-  m.scope("coupler", () => centreCoupler(m, 1, X(24.3), X(L.length + CAB_COUPLER), 0.78));
-  // the cab side: window, door, handrails and step, on both sides
-  for (const s of [1, -1])
-    m.scope(s > 0 ? "right cab side" : "left cab side", () => {
-      const cs = L.cabSide!;
-      const cb = (b: PxBox) => sb(L, b);
-      m.scope("cab window", () => c.window(v, s, cb(cs.window), { fw: 0.06 }));
-      m.scope("cab door", () => {
-        c.door(v, s, cb(cs.door), paint.cabDoor ?? "white", { seam: 0.03 });
-        c.window(v, s, cb(cs.doorGlass), { fw: 0.05 });
-        if (paint.stripes ?? true) m.scope("stripe", () => c.sidePanel(v, paint.stripe, s, cb(cs.stripe), 0.013, 0.002));
-      });
-      m.scope("handrails", () => {
-        for (const u of cs.rails) {
-          const b = cb([u - 0.5, 33, u + 0.5, 46]);
-          c.handrail(v, s, (b.x0 + b.x1) / 2, b.y0, b.y1);
-        }
-      });
-      m.scope("step", () => {
-        const b = cb(cs.step);
-        block(m, "skirtDark", c.X(b.x0), c.X(b.x1), b.y0 - 0.03, b.y1 - 0.02, ...side(s, HALF - 0.25, HALF - 0.02));
-      });
-    });
-}
-
 /** The inner end e: gangway bellows, its door and marker lamps (x_dec of the 471, x_both of the 071). */
-function innerEnd(c: Coach, v: Volume, L: CarLayout, e: number, frame: boolean): void {
+function innerEnd(c: Coach, v: Volume, L: CarLayout, e: number, frame: boolean, paint: string): void {
   const m = c.m;
   const wall = e > 0 ? L.length : 0;
   const face = wall + e * BELLOWS;
@@ -703,13 +431,14 @@ function innerEnd(c: Coach, v: Volume, L: CarLayout, e: number, frame: boolean):
     block(m, "rubber", a, b, fy(48), fy(46), -0.46, 0.46);
   });
   // the end door inside the bellows, x_dec columns 11..19, rows 26..44
-  m.scope("end door", () => c.door(v, e, { x0: -0.4 * K_Z, x1: 0.4 * K_Z, y0: fy(44), y1: fy(26) }, "white", { end: true, seam: 0.03 }));
+  m.scope("end door", () => c.door(v, e, { x0: -0.4 * K_Z, x1: 0.4 * K_Z, y0: fy(44), y1: fy(26) }, paint, { end: true, seam: 0.03 }));
   m.scope("marker lamps", () => {
     for (const z of [-1.05, 1.05]) {
       const lens = ngon(8, 0.05, 0, z * K_Z, fy(43));
       m.sweep("lampRed", "x", lens, X(wall) + e * 0.002, lens, X(wall) + e * 0.03);
     }
   });
+  m.scope("grab rails", () => endRails471(c, L.length, e));
   m.scope("coupler", () => {
     const bar = ngon(8, 0.08, Math.PI / 8, 0, 0.72);
     const [a, b] = [X(wall - e * 0.6), X(face) - e * 0.01].sort((p, q) => p - q) as [number, number];

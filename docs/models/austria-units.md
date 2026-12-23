@@ -1,7 +1,7 @@
 # Austria's units and coaches
 
 **Covers** - the eleven Austrian units and coaches: what each is built on, its parameters, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts`, `generator/atObb4024.ts`, `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts`, `generator/atObb5022.ts`, `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts`; `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
+**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts`, `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts`, `generator/atObb5022.ts`, `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts`; `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-locos.md](austria-locos.md), [shinkansen.md](shinkansen.md) (the series kit), [switzerland-trains.md](switzerland-trains.md) (the KISS and the Allegra)
 
 ## OBB Railjet (`proc-vehicle-obb-railjet`)
@@ -54,36 +54,17 @@
 
 | | |
 |---|---|
-| Built on | the series kit (`generator/shinkansen.ts`) with its own cab face (`seriesCab.ts`), `generator/atObb4024.ts`; no kit change |
+| Built on | the series kit (`generator/shinkansen.ts`): `generator/atObb4024.ts`, the cab in `atObb4024Nose.ts`, sides, roof, underframe and bogies in `atObb4024Car.ts`; test `test/face-obb-4024.test.ts` |
 | Parameters | `unit` endCar / middleCar / train; `cars` 4 (default) or 3 (the 4023's length); `livery` obb (the delivery paint, default) / cityjet |
-| Figures | 66.87 m over the couplers (end cars 18.685 m coupler to joint, intermediate cars 14.75 m joint to joint, from the 4023's 52.12 m), 2.925 m wide, crown 3.85 m (the cab roof's hump 4.02 m); Bo'2'2'2'Bo', Jacobs bogies at the joints; 116 t, 1,520 kW, 140 km/h; 199 seats + 252 standing |
+| Figures | 66.87 m over the couplers (end cars 18.685 m coupler to joint, intermediate cars 14.75 m joint to joint, from the 4023's 52.12 m), 2.925 m wide, crown 3.85 m (the hood over the cab 4.12 m, the roof boxes 4.28 m); Bo'2'2'2'Bo', Jacobs bogies at the joints; 116 t, 1,520 kW, 140 km/h; 199 seats + 252 standing |
 
-- **Running gear**: the motor bogie 4.05 m behind the face's tip (Ennstal photograph), 760 mm wheels.
-- **Window bands** (Ennstal photograph, 28 px/m up the side at the door): over the low floor 1.36 - 2.64 m,
-  over the end car's high floor from the cab side window to the door 1.96 - 3.25 m. Doors (projective fit
-  over the three joints): the end car's 11.4 - 12.9 m behind the tip; an intermediate car's centred 4.5 and
-  10.25 m behind its front joint. Windows: four ahead of the end car's door, two behind it; one between
-  joint and door, two between the doors on an intermediate car.
-- **Face** (the Ennstal photograph's silhouette, 251 px/m up and 208 px/m along at the tip): foremost at
-  the coupler (0.85 m), leaning back ever more steeply - 0.1 m behind the tip at the mask's foot (1.6 m),
-  0.3 m at 2.35 m, 0.74 m at 3.05 m, 1.3 m at the display's head (3.58 m) - and rounding over into the cab
-  roof's hump (4.02 m) 2.4 m behind the tip, about 2.75 m from the coupling plane; bowed up to 0.16 m, the
-  corners swept back 1.0 - 1.45 m. The black mask wraps round the corners; the black plough.
-- **Cab cap**: part of the roof, not a box - the end car's crown (`endCrown`) rises to a 4.02 m hump over
-  the cab and falls back to 3.85 m 5.3 m behind the tip; the dark grey cap is paint, on the face from the
-  display's head up and over the hump, with the lamp slot over the display and grilles on its flanks.
-- **Roof**: the single-arm pantograph 7.6 m behind the leading end car's tip (the "Triebwagen", Graz and
-  MAV photographs) with the high-voltage module behind it; the rear end car (`rearEnd`, the
-  "Steuerwagen") and every intermediate car an air-conditioning unit (`endPantograph: "lead"`, so the
-  shortest train is three cars).
-- **Delivery paint**: white, the red front back to 6.7 m behind the tip, red joint panels 1.5 m each side
-  of a joint above and below the black window band, white doors, the number and the red OBB letters on the
-  end car. **Cityjet**: white, a red band 0.62 - 1.36 m rising to 1.75 m under the high band, the face's
-  red lower front, white above it and a red line round the mask, black doors.
-- References: `assets/obb-4024/` (six Commons photographs, the Ennstal one the side reference; the MAV 425
-  for the shared body only). 13,698 triangles (end car; Cityjet 15,178), 5,496 (intermediate car).
-- Deviations: the side heights rest on one near side-on photograph's scale (no works drawing found); the
-  regional liveries and adverts are not drawn; a lone end car always raises its pantograph.
+- **Cab**: glass-fibre to a seam 3.62 m behind the tip; one mask (lamp panel, windscreen, display) in a U, a pillar
+  sweeping round it to the roof, the triangular side window under it, the open coupler recess, the hollow plough.
+- **Hood**: stands on the cab roof over the display with its lamp slot; slotted flanks fall back to 6.4 m.
+- **Cars**: four, each with its own boxes, louvres and paint; high windows ahead of the end cars' door, low ones elsewhere; the
+  first car carries the pantograph. Motor bogies under the cabs, own Jacobs bogies (`drawJacobsBogie`) under the joints.
+- **Liveries**: delivery paint of 4024 103-6 (the red edges lean toward the last car), Cityjet of 4024 039-1. 12,800 / 13,400
+  triangles (end car), 6,200 / 6,400 (intermediate car). Measurements are in the modules, photographs in `assets/obb-4024/`.
 
 ## OBB 4744 Cityjet (`proc-vehicle-obb-4744`)
 
@@ -266,39 +247,13 @@
 
 ## WESTbahn KISS (`proc-vehicle-westbahn-kiss`)
 
-| | |
-|---|---|
-| Built on | the series kit from Stadler's KISS base (`seriesHelpers.ts` `kiss()`, unchanged) with its own cab face, layout and paint (`atWestbahnKiss.ts`: `WESTBAHN_KISS`); one additive kit field, `endCarDoorsEach` (shinkansen.ts) and `doorBandsEach` (usTransit.ts): an end car's door leaves painted one by one |
-| Parameters | `unit` endCar (default) / middleCar / train; `cars` 2 - 6 (default 4; the class 4010's six cars the longest); one livery (WESTbahn) |
-| Figures | Stadler KISS class 4010, Bo'Bo' + 2'2' + ... + Bo'Bo', 150.0 m over the couplers as six cars and 100.36 m as four (end cars 25.36 m tip to coupling plane, middle cars 24.82 m), 2.8 m wide, 4.595 m high, wheels 920 mm, wheelbase 2.5 m; 6,000 kW (1,000 kW a car for the game, as the SBB KISS), 200 km/h, 296 t (end 62 t, middle 43 t); 501 seats (end car 70, middle car 90) |
-| Number | 4010 008 (the Melk photograph's six-car set) |
-
-- **Face** (head-on photo at about 189 px/m at the lamps): the KISS's face (the SBB KISS's profile and plan),
-  painted white: the light blue apron to 1.58 m with two big black grilles beside the coupler and a plate over
-  it, the white band with two silver-rimmed lamp pods (0.68 x 0.27 m, a round lamp inboard and an LED bar
-  outboard, 0.87 m either side) and the WESTbahn mark between them; the dark dome from 2.05 m (2.0 m wide at
-  its foot, widening to 2.36 m) to the roof with white wedges at the corners, the KISS 2's smaller
-  rectangular windscreen (1.36 x 1.1 m) and the roof lamp.
-- **Side** (a projective fit along the near side-on Wien photo, the Melk photo for the middle cars): the end
-  car's raked cab window in a dark surround, a tall cab-section window 4.0 - 4.8 m behind the tip and a
-  mid-floor one at 6.45 - 7.05 m, the first door 8.7 - 10.2 m, four lower-deck windows 11.0 - 17.7 m, six
-  upper ones 8.9 - 19.5 m, the second door 18.2 - 19.7 m, a mid-floor and a tall window over the rear bogie.
-  The middle car: a narrow window over each bogie, doors 5.5 - 7.0 and 17.3 - 18.8 m behind its end, five
-  lower and seven upper windows. Lower deck 1.36 - 2.15 m, upper 3.2 - 4.0 m, doors 0.68 - 2.8 m with a narrow
-  window (the KISS 2's single leaf). Bogies 5.5 m and 22.5 m behind the tip, the middle cars' 18.7 m apart.
-- **Paint** (the KISS 2 scheme of 2017, which the 4010 and the third series carry): light blue below 1.5 m on
-  every car; on the end car a light blue sweep rising from behind the cab to the upper deck, which stays blue
-  to the end, white ahead of it, a dark wedge under the cab's roof fairing, a white wedge over the lower
-  windows, lime behind them; a blue first door and a lime second one. The middle cars: a lime band at the
-  lower windows, white above, a lime and a blue diagonal behind the first door. Dark window bands round each
-  deck, orange door frames, a light roof. The distant end car is blue behind the white cab section.
-- **Roof**: one single-arm pantograph on each end car (the leading one raised), as the SBB KISS.
-- **References**: `assets/westbahn-kiss/` (six Commons photographs: 4010 003, 008, 023, a 4110 and the third
-  series head on; SOURCES.md). 14,424 triangles (end car), 9,078 (middle car); the six-car train 64,480.
-- **Deviations**: the windows are square (the KISS 2's rounded corners cost 1,800 triangles); the
-  "westbahn.at" name is a blue bar (the stroke font has no lower case); the roof fairings, the small slot
-  windows between the decks, the "First" lettering and the middle cars' varying diagonals (car 2 has none)
-  are not drawn; the 2011 delivery paint (white with a narrower blue sweep) is not offered.
+The KISS 2 of 2017 as set 4010 008 (Melk photograph), not the 2011 sets' face and paint: series kit figures in
+`atWestbahnKiss.ts`, nose in `atWestbahnKissNose.ts`, sides, roof, underframe and bogies in `atWestbahnKissCar.ts`,
+paint fields in `atWestbahnKissPaint.ts`; measurements are comments there, photographs in `assets/westbahn-kiss/`.
+`unit` endCar / middleCar / train, `cars` 2 - 6: 150.0 m as six cars, 100.36 m as four, 2.8 m wide, 4.595 m high,
+6,000 kW, 200 km/h, 296 t, 501 seats. Only a long set's third and fourth cars carry the stripes (car 3 from five cars on).
+15,403 triangles (end car), 10,936 (middle car); distant models 98 a car. Test: `test/face-westbahn-kiss.test.ts`.
+Deviations: the door pictograms, "First" lettering and small inscriptions are left out.
 
 ## Himmelstreppe (`proc-vehicle-noevog-himmelstreppe`)
 

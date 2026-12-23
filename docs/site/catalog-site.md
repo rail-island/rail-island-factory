@@ -582,7 +582,8 @@ See [../models/lod.md](../models/lod.md) for budgets, geometry and verification.
 ## Optional Max detail
 
 The model's level selector offers **Max detail** only when its catalog record
-carries `maxDetail` (currently oak). The preview calls the JS module's `buildMax`
+carries `maxDetail` (every tree, and the vehicles whose record names a `maxJsUrl`,
+[max-detail.md](../models/max-detail.md)). The preview calls the JS module's `buildMax`
 with the current parameter values and displays its actual triangle count.
 Stepping to a model without that capability falls back to full detail. Source-tree
 highlighting stays disabled outside full detail, since its triangle ranges belong

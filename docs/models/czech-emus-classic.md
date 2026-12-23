@@ -1,7 +1,7 @@
 # Older Czech electric units
 
 **Covers** - the parametric `veh-cd-451` (CD 451 "zabotlam": motor car, trailer, the full train of 2 to 4 cars; two liveries), `veh-cd-460` (CD 460: motor car, trailer, the full train of 2 to 5 cars; five liveries) and `veh-cd-470` (CD 470 double-deck prototype: motor car, trailer, the full train of 2 to 5 cars) from vlakosimdb, and CD's current blue on the 451 and 460 from photographs: what each parameter value builds, the shared kit, the scales from the XML to the published dimensions, the measured comparison and the tests.
-**Code** - `generator/emu451.ts`, `generator/emu460.ts`, `generator/emu470.ts`, `generator/emuClassicKit.ts`, `generator/emuClassicTrain.ts` (the 451's and 460's full train), `generator/letters.ts` (the 460's wordmark), `generator/emuParts.ts`, `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmusClassic.test.ts`, `test/cd470Train.test.ts`, `assets/cd-451/`, `assets/cd-460/`, `assets/cd-470/`
+**Code** - `generator/emu451.ts`, `generator/cd451Face.ts`, `generator/cd451Body.ts`, `generator/cd451Under.ts`, `generator/emu460.ts`, `generator/emu470.ts`, `generator/emuClassicKit.ts`, `generator/emuClassicTrain.ts` (the 451's and 460's full train), `generator/letters.ts` (the 460's wordmark), `generator/emuParts.ts`, `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmusClassic.test.ts`, `test/cd470Train.test.ts`, `assets/cd-451/`, `assets/cd-460/`, `assets/cd-470/`
 **See also** - [czech-emus.md](czech-emus.md) (the CD 471 and 680, the shared EMU parts), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), [CD 451 sources](../../assets/cd-451/SOURCES.md), [CD 460 sources](../../assets/cd-460/SOURCES.md), [CD 470 sources](../../assets/cd-470/SOURCES.md)
 
 ## The designs
@@ -18,21 +18,21 @@ facing +X - a motor car with its cab at +X - centred between its coupling faces.
 | | `cars` (only with `train`) | `2` .. `8`, `4` (default) | - | its length in vehicles |
 | | `livery` | `cd` (default) | cd_451, cd_051 | the BMPs' CD blue and grey, red doors, 451 032 |
 | | | `cdBlue` | - (photograph) | CD's current blue (Najbrt), 451 056, see [CD blue](#cd-blue-najbrt) |
-| `veh-cd-460` "CD 460" | `unit` | `motorCar` (default) | cd 460/cd_460 and its liveries | motor car 460: the leaning windscreen, two diamond pantographs, buffers |
+| `veh-cd-460` "CD 460" | `unit` | `motorCar` (default) | cd 460/cd_460 and its liveries | motor car 460: two upright windscreen panes, two single-arm pantographs, buffers |
 | | | `trailer` | cd 460/cd_060, csd 460/csd_060.045 | trailer, CD class 063 (vlakosimdb "CD 060") |
 | | | `train` | - | the full train, see [the 451's and 460's full trains](#the-451s-and-460s-full-trains) |
 | | `cars` (only with `train`) | `2` .. `8`, `4` (default) | - | its length in vehicles |
 | | `livery` | `cd` (default) | cd_460, cd_060 | CD grey and blue, 460 071, inner pantograph raised |
 | | | `cd003` | cd_460,003-4 (trailer: cd_060) | the same paint, 460 003, inner pantograph raised |
 | | | `cd007` | cd_460,007-4 (trailer: cd_060) | the same paint, 460 007, cab pantograph raised |
-| | | `csd` | csd_460,045, csd_460,052, csd_060.045 | vlakosimdb's CSD cream and green, 460 045 |
+| | | `csd` | csd_460,045, csd_460,052, csd_060.045 | the cream and green restored on 460 079 |
 | | | `cdBlue` | - (photograph) | CD's current blue (Najbrt), 460 016, inner pantograph raised, see [CD blue](#cd-blue-najbrt) |
 | `veh-cd-470` "CD 470" | `unit` | `motorCar` (default) | cd 470/cd_470 | single-deck motor car 470, dark green and yellow (the set 470 001/002) |
 | | | `trailer` | cd 470/cd_070 | double-deck trailer 070 |
 | | | `train` | - | the full train, see [the 470's full train](#the-full-train) |
 | | `cars` (only with `train`) | `2` .. `8`, `4` (default) | - | its length in vehicles |
 
-The CD 460 liveries are paint and data: one body and layout (the cd BMPs'), the
+The CD 460 liveries are paint and data: one body and layout (photographed), the
 band colours, the door paint, the emblem, the running number and which of the two
 pantographs is raised. vlakosimdb has no trailer for 460 003 and 460 007; those
 liveries' trailer wears the cd_060 paint. csd_460,045 and 052 are pixel-identical
@@ -43,8 +43,8 @@ list every file and choice.
 
 | design, car | length over couplings | triangles |
 |---|---|---|
-| CD 451 motor car, trailer | 24.11 m, 23.53 m | about 7,000 to 7,550 and 4,700 to 5,250 |
-| CD 460 motor car, trailer | 24.5 m each | about 7,700 to 8,750 and 5,000 to 6,000 |
+| CD 451 motor car, trailer | 24.11 m, 23.53 m | about 15,700 and 7,550 |
+| CD 460 motor car, trailer | 24.5 m each | about 15,900 and 11,000 with the interior |
 | CD 470 motor car, trailer | 26.4 m each | about 15,700 and 10,000 |
 
 ## Shared kit (`emuClassicKit.ts`)
@@ -56,31 +56,20 @@ list every file and choice.
 
 ## CD 451
 
-The nose is a volume of its own (source x 0.5 to 2.4): the plan rounds it from the
-tip to the full width, the elevation rakes the face from the tip at 1.2 m back to
-3.3 m and rounds it into the roof, with a station at every band edge so each band's
-ring stays on the face. Its bands are the front's: the windscreen is a glass band
-that wraps round to the cab side windows. The lamp pods are the XML's `light`
-sections swept out of the nose's lower corners. The body behind is blue, light grey
-and blue, with a grey panel narrowing the upper blue band over the passenger part,
-the machine room's louvres and door behind the cab, red double doors, the luggage
-door at the inner end. On the roof the ventilator housing over the saloon and the
-raised diamond pantograph over the inner bogie; a Scharfenberg coupler at the cab.
-Lengths are scaled to the published 95.29 m of the four-car set (`K_X = 0.9645`);
-heights and widths are the XML's.
+Drawn from photographs, not from the XML: `cd451Face.ts` (two screens and two corner windows with
+painted pillars under the brow, the tear-drop pods with two lamps and a red strip, the lamp scoop,
+the coupler and hoses), `cd451Body.ts` (each side's own doors, windows, louvres and roof grilles) and
+`cd451Under.ts` (U-plate bogies, the resistor canopy). Their headers hold the measurements. The cab door
+is on the motor car's right side only. `test/face-cd-451.test.ts` checks these features.
 
 ## CD 460
 
-The body is the XML section at 3.0 m and 4.0 m; the cab is a lower front standing
-vertical at source x 0.4 with chamfered corners and, above 1.8 m, the windscreen face
-leaning 0.3 m forward to 3.6 m, each its own volume in the front's bands. The front:
-two panes, the grille box and the lower grille, a red and a white lamp each side,
-the top lamp, buffers at 1.75 m with the screw coupling, the plough. The side: cab
-window and door, the luggage double door, single-leaf passenger doors, the grille,
-the window row with drop lights; under the motor car the equipment skirt, on its
-roof the resistor box, the walkway and two diamond pantographs, one raised. The
-trailer has three doors (the centre one double, over a door well down to 0.3 m) and
-twelve windows. No scale: five cars of 24.5 m are the published 122.5 m set.
+Drawn from photographs, not from the XML: `cd460Face.ts` (the cab: two upright panes flush with
+the face and level with the side windows, the lamp box with paired round lamps beside the grille,
+the lamp dome, the plough), `cd460Body.ts` (the 2.82 m body, each side's own doors, windows, signs
+and roof louvres) and `cd460Under.ts` (sprung bogies, the motor car's barrel casing, the trailer's
+boxes, steps, the roof equipment). Their headers hold the measurements. The seventh, narrow window
+is on the motor car's right side only. `test/face-cd-460.test.ts` checks these features.
 
 ## CD blue (Najbrt)
 
@@ -91,17 +80,10 @@ class:
 
 | design | value | unit | look | reference |
 |---|---|---|---|---|
-| `veh-cd-451` | `cdBlue` (CD 451 blue) | 451 056-6, trailer 051 056 | the nose white under a navy band, the windscreen band between navy, the navy CD emblem and the number on the nose, white lamp pods; behind the cab white to a navy line at 2.2 m and light blue to the eave over the machine room; from the first door to the inner end (the native grey panel's span) a light blue window band over a navy line under the windows, white above; the trailer's window band the same, stepping up over its end compartments; navy doors | `assets/cd-451/photo-451-056-cd-blue-masarykovo-2014.jpg` |
-| `veh-cd-460` | `cdBlue` (CD 460 blue) | 460 016-9, trailer 063 016 | a navy foot to 1.15 m, white to the navy line at 1.75 - 1.9 m, light blue to the white eave line at 3.12 m, the dark grey roof; the same bands on the cab, the white grille box, the number in white on the navy foot; navy passenger and end doors; the emblem and "České dráhy" in navy on the white near the inner end of both cars | `assets/cd-460/photo-460-016-cd-blue-ostrava-2022.jpg` |
+| `veh-cd-451` | `cdBlue` (CD 451 blue) | 451 056-6, trailer 051 056 | the nose white under a navy band, the windscreen band between navy, the navy CD emblem and the number on the nose, white lamp pods; behind the cab white to a navy line at 2.2 m and light blue to the eave over the machine room; along the saloons of both cars, level to their ends, a light blue window band over a navy line, white above; navy doors and the wall over them | `assets/cd-451/photo-451-056-cd-blue-masarykovo-2014.jpg` |
+| `veh-cd-460` | `cdBlue` (CD 460 blue) | 460 016-9, trailer 063 016 | white to the navy line at 1.70 - 1.86 m, light blue to the white eave line at 3.0 m, the dark grey roof; the same bands on the cab, a navy brow, the white grille box with the emblem, the number in white under the windscreen, a navy plough with a yellow edge; navy passenger and end doors; the emblem and "České dráhy" in navy on the white near the inner end of both cars | `assets/cd-460/photo-460-016-cd-blue-ostrava-2022.jpg` |
 
-Deviations: the 451's cab door (the photo shows one behind the nose, the
-vlakosimdb layout has none) is not drawn, so the navy over the cab ends with the
-nose; its luggage door is navy (not seen on the photo). The 460's front number
-stays on the navy foot under the grille where the cd liveries carry it (the photo
-shows it on the light blue under the left windscreen, where the grille box leaves
-no room), its grille box stands 1 cm clear of the lower front, the CD emblem on the
-grille box and the regional "S" logo are left out, and its plough keeps the
-underframe grey (the photo: yellow). Both trailers are painted as the photographed
+Both trailers are painted as the photographed
 motor cars' trailers appear behind them. Every older livery's GLB is unchanged:
 the blue is data on the same builders (`Paint451`, the 460's `Paint`).
 
@@ -164,11 +146,11 @@ car, 23 for the 460, 22 for the 470), orthographically from the GLB's vertices, 
 physical canvas and with the documented length scale undone (`classic()` in
 `emuComparison.ts`). `pnpm exec tsx generator/emuReport.ts cd_451 cd_460 cd_470`
 writes `COMPARISON.md` in each folder and review views to `export/review/<key>/`. At
-the current revision: the 451 motor car 0.98 pp physical, 0.70 pp with the scale
-undone; the 460 0.50 pp (no scale); the 470 0.72 and 0.06 pp. The remaining
+the current revision: the 451 motor car 2.23 pp physical, 2.05 pp with the scale
+undone; the 460 1.67 pp (both follow their photographs, which place some doors, bands and lamps elsewhere); the 470 0.72 and 0.06 pp. The remaining
 outliers are documented in the landmark files: the 451's Scharfenberg head (kept at
 its real size where the BMP paints the whole draw gear dark), the 460's windscreen
-panes (held on the flat face where the BMP wraps them onto the chamfer).
+panes (held on the flat face, not wrapped onto the chamfer).
 
 ## Tests
 
@@ -177,7 +159,7 @@ within 3.1 m, 16,000 triangles and the 4.7 m fixed envelope (the single cars); t
 lengths (95.29, 122.5 and 132 m) from the cars', the bodies' heights, widths and low
 floors, the bogie pivots and wheelbases; the 451's single raised pantograph over the
 inner bogie and its coupler at +X; the 460's two pantographs with exactly one raised
-(the cab one on 460 007), its leaning windscreen, its buffers at 1.75 m, its liveries
+(the cab one on 460 007), its lamp box ahead of the cab's face, its buffers at 1.75 m, its liveries
 sharing one body; the CD blue 451 and 460 on their unchanged bodies, the 460's emblem and
 wordmark near the inner end, read after the emblem on both sides; the 470's raised rear and folded cab pantograph, its raised inner
 roof, its two rows of trailer windows and buffers at every end; the running numbers'

@@ -36,7 +36,7 @@ what they were before the liveries existed (the 263 is new).
 
 A livery (`Cd163Livery`, `Cd150Livery`) is data, not code:
 
-- **`bands`** - the body's colour bands from the bottom of the body (1.03 m on
+- **`bands`** - the body's colour bands from the bottom of the body (0.85 m on
   the 163, 1.2 m on the 150) to the eave (3.7 m), low first, as
   `[y0, y1, material, ribMaterial?]`. The shell is lofted once per interval
   between the profile's kinks (the apron and the nose) and the band edges
@@ -45,7 +45,7 @@ A livery (`Cd163Livery`, `Cd150Livery`) is data, not code:
 - **`cabBands`** (optional) - the cab sections' own bands, where a livery paints
   the cabs differently (the 363 037's silver cab ends, the ZSR 350's yellow cab
   stripes). `cabPaint` lays them as a one-sided skin 3 mm off the shell over
-  both cab sides (from x = 6.07 m on the 163, 5.85 m on the 150), the corner
+  both cab sides (from x = 5.52 m on the 163, 5.85 m on the 150), the corner
   chamfers and the end, split at the same kinks; on the 163 it stops 10 mm under
   the grey side apron so the two never share a plane. The cab doors and the ribs
   under the cab windows follow the cab bands.
@@ -60,6 +60,9 @@ A livery (`Cd163Livery`, `Cd150Livery`) is data, not code:
   repaints, `pantograph` for the 363 037's red collectors, `logo` for a white
   emblem on dark paint).
 - **`frame`** - the 163 family's windscreen frame material.
+- **`roofPanels`, `intake`** (163 family, optional) - `"ribs"` (the default) or `"covers"`,
+  the later engines' bolted roof slopes; and the material behind the shutter blades where
+  they are painted with the body (RegioJet's).
 - **`sideEmblem`, `frontEmblem`** - whether the CD monogram is painted (the 362
   carries none, the 362 054 only on the ends, the ZSR 350 none).
 - **`number`** - the running number on every plate, built by
@@ -124,7 +127,7 @@ reference, `source` is absent): the units are the photographed ones.
 
 | design | value | unit | look | references |
 |---|---|---|---|---|
-| `veh-cd-163` | `regiojet` (RegioJet 162) | 162 120-0, one of RegioJet's 162 112 - 120 | yellow all over, the dark grey roof, the dark machine-room shutters, no CD emblems; "\|\| REGIO" red and "JET" navy along the lower side and small on the noses | `assets/cd-163/photo-162-120-regiojet.jpg`, `photo-162-114-regiojet-side.jpg`, `photo-162-120-regiojet-front.jpg` |
+| `veh-cd-163` | `regiojet` (RegioJet 162) | 162 120-0, one of RegioJet's 162 112 - 120 | yellow all over, the dark grey roof and skirt, the shutters painted yellow, no CD emblems; "\|\| REGIO" red and "JET" navy along the lower side and small on the noses | `assets/cd-163/photo-162-120-regiojet.jpg`, `photo-162-114-regiojet-side.jpg`, `photo-162-120-regiojet-front.jpg` |
 | `veh-cd-163` | `cdBlue` (CD 162 blue) | 162 039-2 | CD's current blue (the Najbrt scheme, from 2008): navy to 1.2 m, a white band to 1.92 m, light blue above, the light grey roof, the white emblem raised to 1.98 m and "České dráhy" after it, red plates | `assets/cd-163/photo-162-039-cd-blue.jpg` |
 | `veh-cd-150` | `cdBlue` (CD 150 blue) | 150 226-9 | the same scheme on the 150: navy to 1.87 m, the white line to 2.02 m, light blue to the eave, the blue-grey roof, the emblem and "České dráhy" in white | `assets/cd-150/photo-150-226-side.jpg`, `photo-150-203-side.jpg` |
 | `veh-cd-263` | `cd263Blue` (CD 263 blue) | 263 001-0, the prototype "Mája" | not the 162's drawing: the ribbed machine room mid blue (`#2a6cbf`) from 1.45 m over a silver lower band; behind each cab a navy panel with the door, ahead of it silver-grey cab sides and noses; the light blue windscreen band on the noses from 2.30 m; the light grey roof; red plates, the white emblem on the side, the navy one on the noses | `assets/cd-263/photo-263-001-cd-blue.jpg` |

@@ -23,7 +23,7 @@ how to add one.
 | `veh-cd-169` | CD 169 | the Skoda 85E prototype 169 001-5: the long raked windscreen over a dark buffer band with four lamps, ribbed sides with the white-blue-white stripe, roof-edge grilles, two single-arm pantographs (rear raised, front folded); 18.00 m over buffers, about 9,700 triangles ([cz-electrics.md](cz-electrics.md)). [Source notes](../../assets/cd-169/SOURCES.md), [measured comparison](../../assets/cd-169/COMPARISON.md) |
 | `veh-cd-180` | CD 180 / 181 / 182 | parametric (`livery`: cd180, cd181, the default, cd181Okd, cd182, [mainline-electrics.md](mainline-electrics.md)): the Skoda Co'Co' "sestikolak" 181 105 on two three-axle bogies: rounded ends, six machine-room windows (the 180's louvre banks), cab doors, the roof headlight, two diamond pantographs (rear raised, front folded); 18.80 m over buffers, about 13,200 to 13,500 triangles. [Source notes](../../assets/cd-181/SOURCES.md), [measured comparison](../../assets/cd-181/COMPARISON.md) |
 | `veh-dnt-184-5` | DNT 184.5 | parametric (`livery`: dnt1845, the default, dnt1845No1, dnt1845No2, [mainline-electrics.md](mainline-electrics.md)): the Skoda 93E Bo'Bo'Bo' coal-line locomotive 184 503: raked windscreens, ribbed sides, windows on one side and ten grille bays on the other, three roof covers, single-arm pantographs; 20.35 m over buffers, about 12,300 to 12,400 triangles. [Source notes](../../assets/dnt-184/SOURCES.md), [measured comparison](../../assets/dnt-184/COMPARISON.md) |
-| `veh-db-111` | DB 111 | parametric (`livery`: db111, the default, db111Bb, db111S, [mainline-electrics.md](mainline-electrics.md)): the DB 111 024 in verkehrsrot (ozeanblau-beige, S-Bahn): pointed ends, sides leaning in above the waist, two grille banks and three windows, the roof cover, single-arm pantographs; 16.75 m over buffers, about 11,700 to 12,100 triangles. [Source notes](../../assets/db-111/SOURCES.md), [measured comparison](../../assets/db-111/COMPARISON.md) |
+| `veh-db-111` | DB 111 | parametric (`livery`: db111, the default, db111Bb, db111S, [mainline-electrics.md](mainline-electrics.md)): the DB 111 147-5 in verkehrsrot (ozeanblau-beige 111 174-9, S-Bahn 111 143-4): a wide flat face with two panes, sides leaning in above the waist, two grille banks and three windows, the roof cover, single-arm pantographs; 16.75 m over buffers, about 15,900 to 16,000 triangles. [Source notes](../../assets/db-111/SOURCES.md), [measured comparison](../../assets/db-111/COMPARISON.md) |
 | `veh-dr-243` | DR 243 / DB 143 / 112 | parametric (`livery`: dr243, the default, db143, db143vr, db112, [mainline-electrics.md](mainline-electrics.md)): the LEW body of the DR 243 864: the ribbed machine room, roof-edge grilles, cab doors and windows; the 112 on 8.4 m pivots; 16.64 m over buffers, about 12,900 to 13,100 triangles. [Source notes](../../assets/dr-243/SOURCES.md), [measured comparison](../../assets/dr-243/COMPARISON.md) |
 | `veh-obb-1012` | OBB 1012 | the 1996 prototype 1012 001-2: blunt nose, a low windscreen under a dark brow, emblem and number on the nose, slatted red machine room and cab sweeps on white, single-arm pantographs; 19.30 m over buffers, about 15,500 triangles ([mainline-electrics.md](mainline-electrics.md)). [Source notes](../../assets/obb-1012/SOURCES.md), [measured comparison](../../assets/obb-1012/COMPARISON.md) |
 | `veh-obb-1040` | OBB 1040 | the Floridsdorf 1040 013 in red with the yellow line: the V-shaped ends, louvre panels and two windows, cab doors, the grey frame, two diamond pantographs; 12.92 m over buffers, about 10,200 triangles ([mainline-electrics.md](mainline-electrics.md)). [Source notes](../../assets/obb-1040/SOURCES.md), [measured comparison](../../assets/obb-1040/COMPARISON.md) |
@@ -42,7 +42,7 @@ how to add one.
 | `veh-uic-z-coach` | UIC-Z Coach | parametric (`variant` firstClass/secondClass/restaurant x `operator` cd/db/obb = vlakosimdb CD Ampz, Bmz, WRRmz, DB IC Ampz, Bmpz, WRmz, OBB Ampz, Bmpz, WRmz; cdBlue = CD's current blue and regiojet from photographs): the 26.4 m Eurofima-type coach with its skirt and plug doors; about 5,300 to 7,200 triangles. See [czsk-coaches.md](czsk-coaches.md) |
 | `veh-nas-flat-wagon`, `veh-ua-open-wagon`, `veh-eas-open-wagon` | Nas Flat Wagon, Ua Open Wagon, Eas Open Wagon | the vlakosimdb load variants as hidden load parts (Nas wood/steel/goods, Ua and Eas coal/iron ore/grain/wood, [loads.md](loads.md)): a 20.9 m flat wagon with stakes and two high-sided open wagons, about 4,000 to 10,300 triangles. See [wagons.md](wagons.md) |
 | `veh-csd-433-0`, `veh-csd-456-0`, `veh-csd-475-1`, `veh-csd-477-0`, `veh-csd-498-1`, `veh-csd-556-0`, `veh-csd-636`, `veh-csd-386`, `veh-csd-m112` | CSD 433.0 ... CSD M 112.0 | the steam locomotives from vlakosimdb, their own family (`steamLocos.ts`): tank engines, tender engines with a `unit` parameter (`locomotive`, `tender`), a Mallet, a streamliner and a steam railcar, every wheelset and rod a part moved by the `running` animation clip; 3,000 to 14,400 triangles. See [steam-locomotives.md](steam-locomotives.md) and [animation.md](animation.md) |
-| `veh-cd-471`, `veh-cd-680` | CD 471 CityElefant, CD 680 Pendolino | parametric electric units from vlakosimdb, one car per `unit` value: the Skoda double-deck set (motorCar 471, the default, trailer 071, drivingTrailer 971; `variant` cd471, vlakosimdb's repainted cd675, or cdBlue, CD's current blue after a photograph) with the low-floor centre between the bogies and both decks' windows, and the Alstom tilting train (endCar 681, the default, car683, car685, car686) with its tapered body; 25.7 to 27.7 m, about 5,900 to 8,100 triangles. See [czech-emus.md](czech-emus.md) |
+| `veh-cd-471`, `veh-cd-680` | CD 471 CityElefant, CD 680 Pendolino | parametric electric units from vlakosimdb, one car per `unit` value: the Skoda double-deck set (motorCar 471, the default, trailer 071, drivingTrailer 971; `variant` cd471, vlakosimdb's repainted cd675, or cdBlue, CD's current blue after a photograph) with the low-floor centre between the bogies and both decks' windows, and the Alstom tilting train (endCar 681, the default, car683, car685, car686) with its tapered body; 25.7 to 27.7 m, about 8,400 to 15,900 triangles. See [czech-emus.md](czech-emus.md) |
 | `veh-cd-750`, `veh-cd-749`, `veh-cd-781`, `veh-csd-t679-0`, `veh-csd-t499`, `veh-cd-771` | CD 750 / 753 / 754 Brejlovec, CD 749 Bardotka, CD 781 Sergej, CSD T 679.0 Pomeranc, CSD T 499.0 / CD 759 Kyklop, CD 770 / 771 Cmelak | the Czech mainline diesels from vlakosimdb, their own family (`dieselLocos.ts`): the T 478 Brejlovec and Bardotka, two designs on one builder (`livery`), the M62 and the hood unit (`livery`), the T 679.0 and T 499.0 prototypes; Bo'Bo' and Co'Co' bogies, 16.5 to 18.0 m over the buffers, 9,100 to 15,800 triangles. See [diesel-locos.md](diesel-locos.md) |
 | `proc-vehicle-emd-gp9`, `proc-vehicle-emd-sd40-2`, `proc-vehicle-ge-es44ac`, `proc-vehicle-emd-sd70ace` | EMD GP9, EMD SD40-2, GE ES44AC, EMD SD70ACe | the North American hood units at their real size on the US loading gauge, their own family (`usDiesels.ts`, `usHoodKit.ts`), each with a `livery` of railroad schemes; B-B and C-C trucks, 17.1 to 22.6 m over the couplers, 6,900 to 9,100 triangles. See [us-diesels.md](us-diesels.md) |
 | `proc-vehicle-emd-f7`, `proc-vehicle-emd-f40ph`, `proc-vehicle-ge-p42dc`, `proc-vehicle-siemens-alc42`, `proc-vehicle-prr-gg1`, `proc-vehicle-amtrak-acela` | EMD F7, EMD F40PH, GE P42DC Genesis, Siemens ALC-42 Charger, PRR GG1, Acela Express | the North American streamliners on the US gauge, their own family (`usCarbodies.ts`), lofted by the carbody kit (`carbodyKit.ts`); the Acela with its coaches and articulated train (`unit`, `cars`). See [us-carbodies.md](us-carbodies.md) |
@@ -65,11 +65,11 @@ how to add one.
 | `veh-cd-810`, `veh-cd-812`, `veh-cd-843`, `veh-csd-m131`, `veh-csd-m240`, `veh-csd-m296` | CD 810, CD 812 / 912 Esmeralda, CD 843 / 943 / 043, CSD M 131.1 Hurvinek, CSD M 240.0 Singrovka, CSD M 296.1 / CD 853 / 854 | Czech diesel railcars from vlakosimdb, bodies lofted from the XML and laid out from the native BMPs: the two-axle 810 (`livery` red, yellowBand, blueWhite, ivoryBand, cdBlue) and its rebuilt sister the 812 Esmeralda (`unit` motorCar, drivingTrailer), both with cab faces drawn from photographs, the 843 family (`unit` motorCar, drivingTrailer, trailer; `livery` red, cdBlue), the two-axle Hurvinek (`unit` motorCar, trailer), the M 240.0 and the M 296.1 (`variant` m296, cd853, cd854, cd854Blue); 12.1 to 25.2 m over the buffers, about 3,900 to 14,700 triangles. See [czech-dmus.md](czech-dmus.md) |
 | `veh-db-628`, `veh-mav-mdmot`, `veh-ice-1`, `veh-tgv` | DB 628, MAV MDmot, ICE 1, TGV | parametric foreign units from vlakosimdb (the ICE 1's and the TGV's shape, paint and windows from photographs), one car per build: the DB 628 (motorCar, the default: the 628.2 motor car, 22.70 m to the short coupling; bn, abn, bdnrf: the set's 26.4 m n-Wagen coaches; `livery` mint, the default, or red; about 15,000 triangles a motor car), the MAV MDmot set (motorCar, the default, trailerAx, trailerBx, drivingTrailer; 15.52 to 22.40 m over buffers), the ICE 1 (powerCar, the default, coach, restaurant with its raised roof; 20.56 and 26.40 m) and the TGV (powerCar, the default, endCoach, coach; `livery` pse, the default, or atlantique; 22.15, 21.845 and 18.7 m, the coaches carrying half a Jacobs bogie at each joint); about 2,700 to 8,000 triangles, the TGV's power car 12,000. See [foreign-units.md](foreign-units.md) |
 | `veh-dr-vt1816` | DR VT 18.16 Delfin | the Deutsche Reichsbahn's diesel-hydraulic express unit from its sectional drawing and photographs: `unit` powerCar (the default: the rounded nose, the raised cockpit, the portholes; 25.51 m over the couplers), the intermediate cars dining (VMc), firstClass (VMd) and trailer (VMe; 23.52 m), or train: the whole train articulated, `cars` 2 .. 8 (default 4), each car a section on its own bogies; bodies lofted through vertical slices so the hood and the red sweep are exact; about 8,400 to 14,400 triangles a car. See [dr-vt1816.md](dr-vt1816.md) |
-| `veh-shinkansen-0` | Shinkansen 0 series | the JNR's first high-speed train from photographs and published figures: `unit` endCar (the default, a motor car: the bullet nose, the light-nose cap, the plough; 25.15 m), motorCar, pantographCar (the diamond pantograph), greenCar, buffetCar (25.0 m), or train: articulated, `cars` 2 .. 8 (default 4), each car on its own bogies; `livery` jnr, freshGreen, doctorYellow; bodies lofted by the shared slice body; about 5,000 to 7,700 triangles a car. See [shinkansen-0.md](shinkansen-0.md) |
+| `veh-shinkansen-0` | Shinkansen 0 series | the JNR's first high-speed train from photographs and published figures: `unit` endCar (the default, a motor car: the round bullet nose, the framed cab, the plough with its V vane; 25.15 m), motorCar, pantographCar (the diamond pantograph), greenCar, buffetCar (25.0 m), or train: articulated, `cars` 2 .. 8 (default 4), each car on its own bogies; `livery` jnr, freshGreen, doctorYellow; a nose module of its own on the shared slice body; about 10,000 to 16,000 triangles a car. See [shinkansen-0.md](shinkansen-0.md) |
 | `veh-mtr-m-train` | MTR M-Train | the Metro-Cammell units of Hong Kong's urban lines from photographs and published figures: `unit` aCar (the default: the cab car, a motor car; 22.85 m body), bCar (motor), cCar (motor, the diamond pantograph), dCar (trailer; 22.0 m), or train: articulated, `cars` 3 .. 8 (default 4) from the A-C+D+B-C+D+C-A formation; five double-leaf sliding doors a side; `livery` refurbished (the 1998 mask), retro (the 1979 front) or disneyland - offered only on aCar, cCar and the train (any length), drawn as the Disneyland Resort Line's P and Q cars and P-Q..Q-P (three doors, Mickey-head windows, the navy front); bodies lofted by the shared slice body; about 5,000 to 7,300 triangles a car. See [mtr-m-train.md](mtr-m-train.md) |
 | `veh-tgv-duplex` | TGV Duplex | SNCF's double-deck TGV from photographs and published figures: `unit` powerCar (the default: the beak, one raised and one folded pantograph; 22.15 m), endTrailer, trailer, bar (21.845 and 18.70 m, two decks of windows), or train: `cars` 4 .. 8 (default 4), the trailers articulated on Jacobs bogies; `livery` carmillon, original, inoui, ouigo; about 5,400 to 15,800 triangles a car. See [tgv-duplex.md](tgv-duplex.md) |
 | `veh-raj-hopper-wagon`, `veh-rah-tank-wagon` | Raj Hopper Wagon, Rah Tank Wagon | rigid: the Raj with four yellow pressure-discharge hoppers and the silver chlorine tank wagon with its orange band, about 4,200 and 15,800 triangles. See [wagons.md](wagons.md) |
-| `veh-sqns-container-wagon`, `veh-pao-flat-wagon`, `veh-habis-sliding-wall-wagon`, `veh-hadgs-hopper-wagon`, `veh-faccs-hopper-wagon`, `veh-falls-hopper-wagon`, `veh-wap-hopper-wagon` | Sqns Container Wagon, Pao Flat Wagon, Habis Sliding-Wall Wagon, Hadgs Covered Hopper Wagon, Faccs, Falls and Wap Hopper Wagon | their own family (`freightWagons.ts`, `hopperWagons.ts`): the Sqns (a Maersk box) and Pao (steel tubes, plus the kit's lumber and cement) with their loads as hidden load parts, the Habis (`livery` tw1/tw2), Faccs (`livery` cd/viamont) and Falls (`livery` cd/sd/viamont) in their paints, the Hadgs and the Wap, the open hoppers' coal, iron ore, grain, stone and sand heaps load parts; 12.8 to 23.2 m, about 3,500 to 5,100 triangles. See [freight-wagons.md](freight-wagons.md) |
+| `veh-sqns-container-wagon`, `veh-pao-flat-wagon`, `veh-habis-sliding-wall-wagon`, `veh-hadgs-hopper-wagon`, `veh-faccs-hopper-wagon`, `veh-falls-hopper-wagon`, `veh-wap-hopper-wagon` | Sqns Container Wagon, Pao Flat Wagon, Habis Sliding-Wall Wagon, Hadgs Covered Hopper Wagon, Faccs, Falls and Wap Hopper Wagon | their own family (`freightWagons.ts`, `hopperWagons.ts`, `faccsHopper.ts`, `fallsHopper.ts`): the Sqns (a Maersk box) and Pao (steel tubes, plus the kit's lumber and cement) with their loads as hidden load parts, the Habis (`livery` tw1/tw2), Faccs (`livery` cd/viamont) and Falls (`livery` cd/sd/viamont) in their paints, the Hadgs and the Wap, the open hoppers' coal, iron ore, grain, stone and sand heaps load parts; 12.8 to 23.2 m, about 3,500 to 5,100 triangles (the Faccs and Falls, drawn from photographs, up to 16,000). See [freight-wagons.md](freight-wagons.md) |
 | `veh-tatra-t3`, `veh-tatra-t6`, `veh-tatra-kt8`, `veh-tatra-kt4`, `veh-kvag-gt4`, `veh-metro-81-71` | Tatra T3, Tatra T6A5, Tatra KT8D5, Tatra KT4, GT4, Metro 81-71 | the trams and the metro car from vlakosimdb (`trams.ts`, `metro.ts`, `tramKit.ts`): the T3 (`variant` t3, t3m, t3prototype), the T6A5, the KT8D5 (`livery` redWhite, red, modern), the KT4 and the GT4 - the last three articulated, sections and joints in a rig without steering - and the 81-71 (`unit` headCar, middleCar; `livery` prague, budapest) with third-rail shoes and doors sliding into the wall; one raised pantograph per tram; 6,600 to 12,000 triangles. See [trams.md](trams.md) |
 
 `VEHICLES` in `vehicles.ts` lists them as `{ id, title, build }`, the same
@@ -136,38 +136,32 @@ so each native pixel represents 0.10 m. The old 4x images are not measurement
 sources. Photographs still establish mechanical dimensions, including buffer
 spacing, wheel diameter and overall length.
 
-The body runs from 1.03 to 3.70 m, with a yellow band at 1.70 to 2.30 m; its
-lowest 0.17 m (to the apron at 1.20 m) is the dark solebar under every livery's
-paint (`withSolebar`), and a solebar strip continues below the body to 0.88 m,
-as every photograph shows.
-Grey roof aprons start at 3.50 m on the sides; the front stays green to 3.70 m,
-matching the different paint boundaries in the native front and side BMPs.
-The projecting nose is at the band's upper edge: the face recedes 0.20 m toward
-the eave and 0.10 m toward the apron at 1.20 m. Below that apron the chassis
-skirt is upright. Each colour band follows this same double-raked profile.
-Each front glass is 1.20 m wide and approximately 0.70 m high (aspect 1.71),
-from 2.70 to 3.40 m above rail, inside a metal surround and rubber gasket.
-The 80 mm corner chamfers leave room for frames extending to 1.39 m either
-side of the centreline.
+The heights and lengths follow `photo-162-114-regiojet-side.jpg`, a near-orthogonal
+side at 80.8 px a metre, wherever it and the BMPs disagree. The body runs from
+0.85 to 3.70 m, with a yellow band at 1.70 to 2.30 m. The skirt (below 1.20 m) is
+painted with the lowest band, as on every photographed engine; only the RegioJet
+livery gives it a dark grey band of its own. The grey roof starts at the gutter
+(3.48 m) on the sides, while the front stays green to 3.70 m. The projecting nose
+is at the band's upper edge: the face recedes 0.20 m toward the eave and 0.10 m
+toward the skirt. A body-coloured step (1.30 m) runs across the face over the
+buffers. Each front glass is 1.20 by 0.70 m, inside a painted surround and a
+rubber gasket; the 110 mm corner chamfers leave room for frames extending to
+1.35 m either side of the centreline.
 
-The cab sections follow the photographs rather than the native BMPs, which
-draw them 0.5 m short (`photo-162-114-regiojet-side.jpg`, measured at both ends
-on a near-orthogonal side at 80.8 px a metre): each cab is 2.2 m long, its seam
-at 5.52 m where the machine room's ribs end; the side window is 0.42 by 0.70 m,
-0.22 m behind the nose's corner; the door stands 0.9 to 1.6 m behind the nose
-(6.11 to 6.83 m), its glazing 0.52 by 0.70 m at 2.60 to 3.30 m, a ribbed panel
-between it and the window and a smooth one, with the cab's number, behind it.
-Handles, steps and handrails move with the door. The roof over each cab is a
-long ramp, not a brow: from the eave at the windscreen's top it reaches the cant
-0.90 m back and the roof 1.75 m back (`RAMP_CANT`, `RAMP_ROOF`), and the hood
-with the horns sits on it. The intake shutters end at 5.38 m, 0.17 m short of the
-cab seams. The cooler's grille sides lean in from the eave to its top, 0.55 m in,
-just proud of the body's cant, as on the three-quarter photograph.
-Bottom-mounted wipers and front handrails stand proud of the shell.
+Each cab is 2.2 m long, its seam at 5.52 m where the machine room's ribs end. The
+side window's front edge leans with the face, 0.05 m behind it; the door stands
+6.25 to 6.93 m from the middle, with its handle at the edge toward the middle, two
+footholds with yellow edges in and under it and a two-rung ladder below. The +X
+cab is number 1, the other 2, on the smooth panel behind the door. One tall
+handrail stands on each face, at the reader's left. The roof ramps up from the
+windscreen's top to the full height 5.92 m from the middle; a hood with two
+grilles sits on the ramp and the horns behind it. The intake shutters end at
+5.38 m. The cooler box (-1.97 to 1.90 m) leans in from 3.46 to 4.16 m. `roofPanels`
+chooses the roof slope's pressed ribs or the later engines' bolted covers.
 
 Both red and white lower marker lenses are circular, 200 mm across, in equal
 300 mm housings centred at 1.50 m above rail. Their lateral centres are 0.85
-and 1.25 m either side of the centreline. The 1 by 2 pixel lens patches do not
+and 1.21 m either side of the centreline. The 1 by 2 pixel lens patches do not
 justify stretching a circular lens to a narrow rectangle. Housings stay below
 the yellow band, with about 150 mm above the buffer heads. The front number
 plate's red field is 1,000 by 300 mm, inside a 1,040 by 340 mm surround; the
@@ -178,21 +172,18 @@ height rather than copying the pixel stair steps.
 Buffer heads are rounded 700 by 400 mm plates at the standard 1,750 mm spacing,
 with separate housings and plungers; the locomotive stays 16.80 m long. The
 coarse bitmap head outlines are ambiguous, so they do not override the standard
-spacing. Broad, tilted snow ploughs span 0.10 to 0.50 m above rail and 0.40 to
-1.40 m either side of the centreline. Their cutting edges project 170 mm ahead
-of their tops, a rearward lean of approximately 23 degrees from vertical.
-Horizontal corrugations use approximately 145 mm pitch and stop below the
+spacing. Broad, nearly upright yellow track clearers span 0.10 to 0.56 m above rail and
+0.36 to 1.40 m either side of the centreline, hung on brackets, with a shunter's
+step on one of them. Horizontal corrugations use a 133 mm pitch and stop below the
 gutters. Four 700 mm porthole panes sit at 2.85 m on the +Z side. The opposite
 intake frame extends from 2.40 to 3.30 m, matching `z_inc`. The central cooler
-has a skirt overlapping the upper side wall at 3.30 m and reaches 4.25 m, the
-midpoint of the two side textures' half-pixel disagreement in its top edge.
-Its grille sides lean in from the eave (see above).
+reaches 4.20 m (see above).
 
 `assets/cd-163/native/landmarks.json` records 50 independently annotated
-native-pixel boxes and their model scopes; 13 of them (the cab doors and side
-windows, D01-D06 and I01-I06, and the intake band I09) carry a `superseded` note
-naming the photograph that contradicts the BMP by 0.3 m or more, and the test
-checks the other 37. Regression checks project the actual
+native-pixel boxes and their model scopes; 19 of them (the cab doors and side
+windows, D01-D06 and I01-I06, the intake band I09, the cooler box D13 and I13,
+and the buffers seen from the side D14-D15 and I14-I15) carry a `superseded` note
+naming the photograph that contradicts the BMP, and the test checks the other 31. Regression checks project the actual
 GLB vertices onto the same canvases: front `u = 1.5 - Z`, side `u = X + 8.5`,
 vertical `v = 6 - Y`. Both side comparisons follow the bitmap's longitudinal
 axis; the intake side is mirrored relative to a normal outside view. Tests
@@ -225,7 +216,8 @@ Coil springs (`coil`, shared with the CD 150's bogies) are one lofted tube whose
 radius swells and narrows once per turn, capped only on top; insulators are a
 core with a few sheds. Round parts use as few sides as their size allows
 (portholes 16, lamps 12, tanks and axle boxes 8-10): the model was trimmed
-from about 22,400 to about 15,600 triangles this way. The intake shutters keep
+from about 22,400 to about 15,500 triangles this way; ribs and shutter blades are
+`ridge`s, drawn as their visible faces only. The intake shutters keep
 their fine slats at the same pitch (82 over the photographed, shorter band):
 thinning them made the side read worse.
 
@@ -233,7 +225,8 @@ The rear (-X) pantograph is raised to the game's 5.88 m contact wire
 ([animation.md](animation.md)); the front one
 remains folded at 4.64 m. On both locomotives the lower arm hinges toward the
 middle of the roof and the knee points to the nearer cab end, as on the
-photographs; the tests check this in both poses. This is a static operating pose in the rigid model,
+photographs; the tests check this in both poses. The lower arm is one stout tube,
+the upper arm two thin ones. This is a static operating pose in the rigid model,
 not an animation. The raised linkage is solved from the folded arm lengths:
 the knee moves at the intersection of hinge/head distance circles, preserving
 both arm lengths while lifting the contact head 1.24 m. The collector strips
@@ -249,6 +242,9 @@ clearances to the band, plate and buffers, snow-plough height and lean, buffer
 head sizes, upright
 badge proportions, and the different machine-room sides, alongside the overall
 dimensions, axle positions, triangle budget and coplanar-overlap checks.
+
+The CD 163 / 363 also has a max level of about 92,000 triangles on the same body:
+[max-detail.md](max-detail.md).
 
 **The ids are stored in the game's saved maps**: never rename one that has
 shipped. Vehicle ids start with `veh-`.

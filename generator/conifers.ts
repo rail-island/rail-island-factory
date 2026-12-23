@@ -57,22 +57,22 @@ function spruceLayout(o: BroadleafOptions): Layout {
   const sprays: Spray[] = [], limbs: Limb[] = [];
   const phase = rng() * Math.PI * 2;
   for (let tier = 0; tier < 10; tier++) {
-    const t = tier / 9, n = tier < 6 ? 3 : 2;
+    const t = tier / 9, n = 3;
     for (let b = 0; b < n; b++) {
       // Offset the heights as well as the bearings: no horizontal discs or skirts.
-      const y = 1.5 + (1 - Math.pow(1 - t, 1.22)) * 7.85 + b * 0.17 + jit(0.09);
+      const y = 1.5 + (1 - Math.pow(1 - t, 1.18)) * 8.0 + b * 0.17 + jit(0.09);
       const base = stationAt(stem, y);
       const dir = bearing(phase + tier * 2.39996 + b * Math.PI * 2 / n + jit(0.16));
-      const reach = (2.3 * Math.pow(1 - t, 0.9) + 0.62) * (0.88 + rng() * 0.24);
+      const reach = (2.2 * Math.pow(1 - t, 0.85) + 0.72) * (0.88 + rng() * 0.24);
       const at = (s: number): P3 => add(base, add(mul(dir, reach * s), up(reach * (0.38 * s - 0.29 * s * s))));
       const radius = 0.115 * (1 - t * 0.78);
       limbs.push({ stations: [{ at: base, r: radius }, { at: at(0.48), r: radius * 0.58 },
         { at: at(0.9), r: radius * 0.16 }], sides: [3, 5, 3], skipLow: true });
       const tone = 0.08 + jit(0.06), seed = tier * 31 + b;
-      // A ridged central pad overlaps the swept side fingers; the inner third
+      // A ridged central pad overlaps the swept side fingers; the inner fifth
       // stays bare so the ochre trunk and branch junctions remain legible.
-      sprays.push(spray([add(at(0.3), up(0.1 * reach)), add(at(0.63), up(0.12 * reach)),
-        add(at(1.08), up(-0.13 * reach))], reach * 0.30, 0.5, tone, Math.floor(tier / 2), seed, 0));
+      sprays.push(spray([add(at(0.2), up(0.08 * reach)), add(at(0.6), up(0.12 * reach)),
+        add(at(1.08), up(-0.13 * reach))], reach * 0.33, 0.5, tone, Math.floor(tier / 2), seed, 0));
       const shoots = random(o.seed * 977 + seed);
       for (let k = 0; k < 8; k++) {
         const s = [0.42, 0.42, 0.67, 0.67, 0.3, 0.3, 0.56, 0.56][k]!;
@@ -87,9 +87,14 @@ function spruceLayout(o: BroadleafOptions): Layout {
     }
   }
   const top = stem[5]!.at;
-  sprays.push({ path: [{ at: add(top, up(-1.3)), w: 0.36, h: 0.36 },
-    { at: add(top, up(-0.75)), w: 0.24, h: 0.24 }, { at: add(top, up(0.18)), w: 0, h: 0 }],
+  sprays.push({ path: [{ at: add(top, up(-0.85)), w: 0.27, h: 0.27 },
+    { at: add(top, up(-0.5)), w: 0.17, h: 0.17 }, { at: add(top, up(0.18)), w: 0, h: 0 }],
     tone: 0.16, tier: 4, seed: 1001, rank: 0 });
+  // A skirt of three short drooping fingers closes the leader into the top tier.
+  for (let k = 0; k < 3; k++) {
+    const d = bearing(phase + 0.5 + k * Math.PI * 2 / 3), from = add(top, up(-0.5));
+    sprays.push(spray([from, add(from, add(mul(d, 0.24), up(-0.12))), add(from, add(mul(d, 0.46), up(-0.44)))], 0.2, 0.6, 0.12, 4, 1003 + k, 1));
+  }
   return { stem, stemSides: [6, 10, 4], limbs, twigs: [], clumps: [], groups: [], sprays };
 }
 
@@ -131,47 +136,46 @@ function pineLayout(o: BroadleafOptions): Layout {
   return { stem, stemSides: [6, 10, 4], limbs, twigs, clumps: [], groups: [], sprays };
 }
 
-// Larch: a light, airy crown; thin branches arch out and down, carrying small
-// soft needle puffs that hang from them (three each, six at Max).
+// Larch: a light, airy cone; long thin branches dip and turn up again at the tip,
+// each a slim feather of soft needles with two narrower side feathers hanging from it.
 function larchLayout(o: BroadleafOptions): Layout {
   const rng = random(o.seed), jit = jitterOf(rng), H = 10.6;
-  const stem = stemOf(rng, H, 0.34, 0.2);
+  const stem = stemOf(rng, H, 0.32, 0.2);
   const limbs: Limb[] = [], sprays: Spray[] = [];
-  const counts = [4, 4, 4, 3, 3, 3, 2, 2];
-  counts.forEach((n, w) => {
-    const t = w / (counts.length - 1), y = 2.6 + (9.6 - 2.6) * (1 - Math.pow(1 - t, 1.2)) + jit(0.15), base = stationAt(stem, y);
-    const phase = w * 2.4 + rng() * Math.PI;
-    for (let b = 0; b < n; b++) {
-      const dir = bearing(phase + (b + jit(0.35)) * Math.PI * 2 / n), reach = (2.0 * Math.pow(1 - t, 0.8) + 0.5) * (0.8 + rng() * 0.4);
-      const tip = add(base, add(mul(dir, reach), up(-0.12 * reach)));
-      const branch = bough(base, tip, 0.06 * (1 - 0.4 * t), 0.02, 0.22 * reach);
-      limbs.push({ stations: branch, sides: [3, 5, 3], phase: b, skipLow: true });
-      const tone = jit(0.06), seed = w * 31 + b, puffs = random(o.seed * 977 + seed);
-      const along = (s: number): P3 => {
-        const i = s < 0.5 ? 0 : 1, u = s < 0.5 ? s * 2 : (s - 0.5) * 2;
-        return mix(branch[i]!.at, branch[i + 1]!.at, u);
-      };
-      // Three hanging plates at high detail, ten overlapping ones at Max.
-      for (let k = 0; k < 10; k++) {
-        const s = k < 3 ? [0.45, 0.72, 0.97][k]! : 0.25 + 0.72 * ((k * 0.618) % 1), from = along(s), size = (0.36 + 0.1 * (1 - t)) * (0.85 + puffs() * 0.3);
-        const d = unit(add(turn(dir, (puffs() - 0.5) * 1.4), up(-0.6)));
-        sprays.push(spray([from, add(from, mul(d, size * 0.9)), add(from, mul(d, size * 1.9))], size, 0.5, tone + (puffs() - 0.5) * 0.08,
-          Math.floor(w / 2), seed * 7 + k, 1, k >= 3));
-      }
+  const phase = rng() * Math.PI * 2, count = 27;
+  for (let b = 0; b < count; b++) {
+    // Branches walk up the stem one by one round a golden angle: no whorled discs, no bare side.
+    const t = b / (count - 1), y = 2.15 + 7.6 * (1 - Math.pow(1 - t, 1.25)) + jit(0.1), base = stationAt(stem, y);
+    const dir = bearing(phase + b * 2.39996 + jit(0.25)), reach = (2.0 * Math.pow(1 - t, 0.8) + 0.5) * (0.86 + rng() * 0.28);
+    // The branch's line: out and down, the tip lifted.
+    const at = (s: number): P3 => add(base, add(mul(dir, reach * s), up(reach * (-0.62 * s + 0.4 * s * s))));
+    const r = 0.06 * (1 - 0.45 * t);
+    limbs.push({ stations: [{ at: base, r }, { at: at(0.5), r: 0.02 }], sides: [3, 5, 3], phase: b, skipLow: true });
+    const tone = 0.1 + jit(0.06), shoots = random(o.seed * 977 + b), w = 0.17 + 0.13 * reach;
+    sprays.push(spray([at(0.16), at(0.5), at(0.8), add(at(1.06), up(0.06))], w, 0.75, tone + 0.03, Math.floor(t * 3.99), b * 11, 0));
+    // Two side feathers at high detail, seven (some of them hanging twigs) at Max.
+    for (let k = 0; k < 7; k++) {
+      const s = [0.34, 0.56, 0.24, 0.46, 0.68, 0.38, 0.78][k]!, from = at(s), side = k % 2 ? 1 : -1;
+      const len = reach * (0.86 - 0.5 * s) * (0.85 + shoots() * 0.3), d = turn(dir, side * (0.62 + shoots() * 0.3));
+      const end = add(from, add(mul(d, len), up(-len * (k < 4 ? 0.5 : 0.95))));
+      sprays.push(spray([from, add(mix(from, end, 0.5), up(-len * 0.1)), end], w * (k < 2 ? 1 : 0.62), 0.75, tone - 0.03 + (shoots() - 0.5) * 0.08,
+        Math.floor(t * 3.99), b * 11 + k + 1, 1, k >= 2));
     }
-  });
+  }
   const top = stem[5]!.at;
-  sprays.push(spray([add(top, up(-0.8)), add(top, up(-0.2)), add(top, up(0.2))], 0.3, 1, 0.05, 3, 3, 1));
+  sprays.push({ path: [{ at: add(top, up(-0.9)), w: 0.15, h: 0.15 }, { at: add(top, up(-0.45)), w: 0.11, h: 0.11 }, { at: add(top, up(0.2)), w: 0, h: 0 }],
+    tone: 0.08, tier: 3, seed: 3, rank: 1 });
   return { stem, stemSides: [6, 10, 4], limbs, twigs: [], clumps: [], groups: [], sprays };
 }
 // Mature Scots pine: a tall bare crooked trunk, four boughs spreading above its
-// middle, each carrying two flat pads, and a flat top pad -- an umbrella crown.
+// middle, each carrying two rounded needle clumps, and a top clump -- an open, domed
+// crown. The bark is grey-brown at the foot and orange above; dead stubs show below the crown.
 function scotspineLayout(o: BroadleafOptions): Layout {
   const rng = random(o.seed), jit = jitterOf(rng), bend = leaning(rng, 0.5);
-  const ys = [0, 0.5, 2.5, 4.8, 6.6, 8.2], rs = [0.5, 0.42, 0.36, 0.3, 0.2, 0.09];
+  const ys = [0, 0.5, 2.5, 4.8, 6.6, 8.2], rs = [0.42, 0.33, 0.28, 0.23, 0.16, 0.08];
   const stem: Station[] = ys.map((y, i) => ({ at: add(bend(y / 8.2), [i > 2 ? jit(0.25) : 0, y, i > 2 ? jit(0.25) : 0]), r: rs[i]! }));
-  const flat: P3 = [1.3, 0.48, 1.3];
-  const clumps: Clump[] = [{ at: add(stem[5]!.at, [0, 0.15, 0]), r: 1.0, out: [0, 0, 0], tone: 0.05, scale: flat }];
+  const flat: P3 = [1.2, 0.76, 1.2];
+  const clumps: Clump[] = [{ at: add(stem[5]!.at, [0, 0.15, 0]), r: 1.15, out: [0, 0, 0], tone: 0.05, scale: flat }];
   const limbs: Limb[] = [], twigs: Station[][] = [], groups: number[][] = [[0]];
   const phase = rng() * Math.PI * 2;
   for (let k = 0; k < 4; k++) {
@@ -181,11 +185,15 @@ function scotspineLayout(o: BroadleafOptions): Layout {
     const first = clumps.length;
     for (const [t, lift] of [[1, 0.1], [0.55, 0.55]] as const) {
       const at = add(mix(start, tip, t), [jit(0.15), lift, jit(0.15)]);
-      clumps.push({ at, r: (t === 1 ? 0.95 : 0.85) * (0.9 + rng() * 0.2), out: dir, tone: jit(0.05), scale: flat, yaw: rng() * Math.PI });
+      clumps.push({ at, r: (t === 1 ? 1.06 : 1.0) * (0.9 + rng() * 0.2), out: dir, tone: jit(0.05), scale: flat, yaw: rng() * Math.PI });
       twigs.push(bough(mix(stations[1]!.at, tip, t === 1 ? 0.7 : 0.25), add(at, [0, -0.15, 0]), 0.07, 0.03, 0.1));
     }
     groups.push([first, first + 1]);
     limbs.push({ stations, sides: [5, 8, 3], phase: k, mass: groups.length - 1 });
+  }
+  for (let k = 0; k < 3; k++) {
+    const y = 3.1 + k * 0.62 + jit(0.15), start = stationAt(stem, y), dir = bearing(phase + 0.9 + k * 2.4 + jit(0.3));
+    limbs.push({ stations: bough(start, add(start, add(mul(dir, 0.55 + rng() * 0.35), up(0.12 + rng() * 0.15))), 0.06, 0.02, 0.05), sides: [3, 5, 3], phase: k, skipLow: true });
   }
   return { stem, stemSides: [6, 10, 4], limbs, twigs, clumps, groups };
 }
@@ -203,24 +211,24 @@ const STYLES: Record<ConiferSpecies, BroadleafStyle> = /* @__PURE__ */ (() => ({
     colors: CONIFER_COLORS.spruce, top: 10.8,
     leaf: [[0.035, 0.18, 0.12], [0.19, 0.46, 0.16], [0.57, 0.78, 0.24]], bark: [[0.3, 0.17, 0.08], [0.62, 0.4, 0.22]],
     tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 4], [5, 4]], ragged: 0.09, droop: 0.18, scallop: 0.13, under: 0.75, facet: 0.2 },
+    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 4], [5, 4]], ragged: 0.09, droop: 0.18, scallop: 0.13, under: 0.75, facet: 0.2 }, apexOnStem: true,
   },
   larch: {
     colors: CONIFER_COLORS.larch, top: 10.8,
     leaf: [[0.16, 0.32, 0.1], [0.45, 0.66, 0.24], [0.78, 0.9, 0.46]], bark: [[0.28, 0.2, 0.13], [0.6, 0.46, 0.32]],
     tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 4], [5, 4]], ragged: 0.12, scallop: 0.15, facet: 0.5 },
+    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 5], [5, 4]], ragged: 0.12, droop: 0.4, scallop: 0.15, under: 0.8, facet: 0.4 }, apexOnStem: true,
   },
   autumnlarch: {
     colors: CONIFER_COLORS.autumnlarch, top: 10.8,
     leaf: [[0.4, 0.22, 0.06], [0.84, 0.6, 0.18], [0.98, 0.86, 0.45]], bark: [[0.28, 0.2, 0.13], [0.6, 0.46, 0.32]],
     tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 4], [5, 4]], ragged: 0.12, scallop: 0.15, facet: 0.5 },
+    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 5], [5, 4]], ragged: 0.12, droop: 0.4, scallop: 0.15, under: 0.8, facet: 0.4 }, apexOnStem: true,
   },
   scotspine: {
-    colors: CONIFER_COLORS.scotspine, top: 9.0, leafWidth: 0.2, leafRise: [0.2, 0.35],
-    leaf: [[0.05, 0.17, 0.08], [0.2, 0.42, 0.22], [0.5, 0.68, 0.36]], bark: [[0.38, 0.19, 0.08], [0.86, 0.52, 0.29]],
-    tufts: { high: 8, highAiry: 8, max: 45, maxAiry: 45 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.6, max: 0.42 },
+    colors: CONIFER_COLORS.scotspine, top: 9.0, leafWidth: 0.3, leafRise: [0.3, 0.4],
+    leaf: [[0.05, 0.17, 0.08], [0.2, 0.42, 0.22], [0.5, 0.68, 0.36]], bark: [[0.42, 0.24, 0.13], [0.84, 0.53, 0.31]], barkFoot: { tint: [0.4, 0.33, 0.27], from: 1.6, to: 5.4 },
+    tufts: { high: 15, highAiry: 15, max: 44, maxAiry: 44 }, leaves: { high: 5, max: 5 }, leafLength: { high: 0.55, max: 0.42 },
     massSides: (j) => j === 0 ? 5 : 6,
   },
 }))();

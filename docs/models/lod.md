@@ -137,7 +137,7 @@ like a pantograph.
 - **Trams, CZ/SK and German coaches** (`lodTrams.ts`): `volumeShell` reads the
   coach builder's volumes one end at a time into kit shells with two ends of
   their own; `tramLod` (the KT8, KT4 and GT4 keep their
-  sections and bellows; the 81-71 metro uses it too), `liveryCoachLod`,
+  sections and bellows), `liveryCoachLod`,
   `doubleDeckLod` (two window decks, the dropped belly, driving trailers).
 - **Steam locomotives and freight wagons** (`lodSteam.ts`): `steamLocoLod` reads
   the steam LocoSpec - an octagonal boiler, smokebox, chimney, domes, cab, tanks,
@@ -245,8 +245,8 @@ lands.
 The model detail panel has a **Level of detail** select: *Full detail* (initially),
 *Low (LOD)*, and for a model whose record carries `coarse` (the trees) *Coarse
 (distant forest)*, which builds its `buildCoarse`. A model with `maxDetail`
-(currently every tree) also offers *Max detail*, calling its `buildMax` and capped
-at 10,000 triangles. Switching to a model without Max detail shows full detail.
+(every tree, and the vehicles of [max-detail.md](max-detail.md)) also offers *Max detail*,
+calling its `buildMax`, a tree's capped at 10,000 triangles and a vehicle's at 100,000. Switching to a model without Max detail shows full detail.
 The choice persists while stepping
 between models; a model without a coarse level shows its LOD while *Coarse* is chosen. Enabling it loads
 the model's JS export even at default parameters. Switching resolution keeps the

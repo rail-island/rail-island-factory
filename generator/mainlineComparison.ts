@@ -31,7 +31,7 @@ export const MAINLINE_COMPARED: readonly ComparedDesign[] = [
   design("proc-vehicle-dnt-184-5", "DNT 184 503", "dnt-184", () => dnt184(), side(101.5, 10), 204,
     { x_front: "native/dnt_184.5/x_both.bmp", z_right: "native/dnt_184.5/z_dec.bmp" },
     "side column px = 101.5 - 10 x, row = 10 (6 - y); front column = 10 (1.5 - z)"),
-  design("proc-vehicle-db-111", "DB 111 024", "db-111", () => db111(), side(83.65, 10), 170,
+  design("proc-vehicle-db-111", "DB 111 147", "db-111", () => db111(), side(83.65, 10), 170,
     { x_front: "native/db_111/x_both.bmp", z_right: "native/db_111/z_dec.bmp" },
     "side column px = 83.65 - 10 x, row = 10 (6 - y); front column = 10 (1.5 - z)"),
   design("proc-vehicle-dr-243", "DR 243 864", "dr-243", () => dr243(), side(84, 10), 170,
