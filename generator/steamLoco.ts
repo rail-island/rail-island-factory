@@ -55,6 +55,8 @@ export interface LocoSpec {
   bogies?: Array<{ x0: number; x1: number; y: number }>;
   /** The truck frames' paint (the DRG 01's red); "black" by default. */
   bogieFrameMat?: string;
+  /** The kit draws no side bars for the truck frames: `drawOnTruckFrame` draws them whole (the CSD 498.1's inside frames). Off by default. */
+  ownTruckFrames?: boolean;
   /** More parts drawn with each truck frame (a tender's pressed side frames and springs), turning with it; none by default. */
   drawOnTruckFrame?: (t: Steam, frame: { x0: number; x1: number; y: number }) => void;
   gear: RunningGearSpec;
@@ -191,7 +193,7 @@ export function buildLoco(spec: LocoSpec, units: LocoUnit[] = turningUnits(spec)
   const bogieFrames = (list: NonNullable<LocoSpec["bogies"]>) => {
     if (!list.length) return;
     m.scope("bogie frames", () => {
-      for (const b of list) for (const s of [-1, 1]) {
+      if (!spec.ownTruckFrames) for (const b of list) for (const s of [-1, 1]) {
         t.sideFrame(spec.bogieFrameMat ?? "black", s, b.x0, b.x1, b.y - 0.09, b.y + 0.09, 0.88, 0.97);
         t.sideFrame("steel", s, (b.x0 + b.x1) / 2 - 0.35, (b.x0 + b.x1) / 2 + 0.35, b.y - 0.2, b.y - 0.09, 0.89, 0.96);
       }
