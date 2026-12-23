@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { DB474, DB474_DESIGNS, DB474_DUAL, DB474_END_DOORS, DB474_END_LENGTH, DB474_MID_DOORS, DB474_MID_LENGTH, DB474_WHITE_STRIPE, DB474_WINDOWS } from "../generator/db474";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { glbStats } from "../generator/glbStats";
+import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { buildLodModel } from "../generator/lodModel";
 import { lodBudget } from "../generator/lod";
 
@@ -62,7 +63,8 @@ describe("the DB 474 / 874 unit", () => {
       expect(white![0]).toBeCloseTo(DB474_WHITE_STRIPE[0], 6);
       expect(sides.find((b) => b[0] === DB474_WHITE_STRIPE[1])![2]).toBe("body");
     }
-    expect(DB474.roofRibs).toMatchObject({ mat: "roofRib" });
+    const { json, bin } = parseGlb(d.build().toGlb("e"));
+    expect(collectTriangles(json, bin).some((t) => t.material === "roofRib")).toBe(true);
     expect(red.palette.roofRib).toBeDefined();
   });
 });
