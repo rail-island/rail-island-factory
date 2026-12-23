@@ -350,6 +350,10 @@ export interface ShinkansenSeries {
   exhaustInFittings?: boolean;
   /** The side number: d behind the body's centre, its foot and height (default 3 m from the rear, just above the belly). */
   numberAt?: readonly [number, number, number];
+  /** No dark step under the doors, where the body side below them turns under (the CRH5G's). */
+  noDoorStep?: boolean;
+  /** The number stands on the end cars alone (the intermediate cars' own numbers, where drawn, are the series' `fittings`). */
+  endNumberOnly?: boolean;
   /**
    * A block on the end car's roof in the distant model (d span behind the tip, half width, heights, paint): a cab turret's silhouette.
    * `centreZ` stands it off the centre line, its middle at that z (the X 3800's turret to the right of the crown; default on the centre line).
@@ -641,7 +645,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
     windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(own?.rowSides?.[r] ? { onSide: own.rowSides[r]! } : {}), ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
     ...(s.fluting ? { fluting: s.fluting } : {}),
-    doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(((end ? l.endCarLeafShapes : l.middleLeafShapes) ?? l.leafShapes) ? { leafShapes: (end ? l.endCarLeafShapes : l.middleLeafShapes) ?? l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
+    doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.noDoorStep ? { noStep: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...(((end ? l.endCarLeafShapes : l.middleLeafShapes) ?? l.leafShapes) ? { leafShapes: (end ? l.endCarLeafShapes : l.middleLeafShapes) ?? l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
     ...((end && l.endCarDoors) || l.doors ? { doorBands: (end && l.endCarDoors) || l.doors } : {}), ...(end && l.endCarDoorsEach ? { doorBandsEach: l.endCarDoorsEach } : {}), ...(!end && l.middleDoorsEach ? { doorBandsEach: l.middleDoorsEach } : {}), ...(end && l.front && !s.flatCab ? { front: { d: l.frontD ?? s.nose.len + 0.05, bands: l.front, ...(l.frontRoof ? { roof: l.frontRoof } : {}) } } : {}),
     // a cab face draws its own panes and lamps: an empty cab keeps the gangway frame off its end
@@ -658,7 +662,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     gap: [end ? frontGap(s, true) : GAP, twoCabs(s) ? frontGap(s, true) : GAP],
     // a Jacobs bogie's skirt cut reaches in from the joint: the cabin stops short of it
     ...(s.jacobs ? { cabin: [end ? first - 1.2 : reach - GAP + 0.05, L - (reach - GAP) - 0.05] as const } : end ? { cabin: [first - 1.2, twoCabs(s) ? L - first + 1.2 : L] as const } : {}),
-    lettering: [s.numberAt ? { text: number, d: L / 2 + s.numberAt[0], y: s.numberAt[1], h: s.numberAt[2], mat: "lettering" } : { text: number, d: L - 3.0, y: s.Y + 0.1, h: 0.1, mat: "lettering" }, ...(end ? (l.endLettering ?? []) : [])],
+    lettering: [...(s.endNumberOnly && !end ? [] : [s.numberAt ? { text: number, d: L / 2 + s.numberAt[0], y: s.numberAt[1], h: s.numberAt[2], mat: "lettering" } : { text: number, d: L - 3.0, y: s.Y + 0.1, h: 0.1, mat: "lettering" }]), ...(end ? (l.endLettering ?? []) : [])],
     extras: (m, b, X) => {
       if (end && s.cabFace) {
         const f = s.cabFace, half = bodyHalf(b, 0), fp = facePaint(s, l, number);
