@@ -275,7 +275,7 @@ function bogie(m: MeshBuilder, xc: number, motor: boolean): void {
       m.rod("damper", [xc - 0.6, 0.5, s * 1.245], [xc + 0.02, 0.5, s * 1.245], 0.055, 8);
       m.rod("steel", [xc + 0.02, 0.5, s * 1.245], [xc + 0.42, 0.5, s * 1.245], 0.03, 8);
       block(m, "bogieLight", xc + 0.38, xc + 0.5, 0.4, 0.62, ...side(s, 1.14, 1.29));
-      block(m, "bogieLight", xc - 0.7, xc - 0.56, 0.44, 1.035, ...side(s, 1.14, 1.29));
+      block(m, "bogieLight", xc - 0.7, xc - 0.56, 0.44, 1.029, ...side(s, 1.14, 1.29));
       m.rod("hose", [xc + 0.62, 0.86, s * 1.18], [xc + 0.86, 0.6, s * 1.24], 0.018, 5);
       m.rod("hose", [xc - 0.62, 0.86, s * 1.18], [xc - 0.86, 0.6, s * 1.24], 0.018, 5);
     }
