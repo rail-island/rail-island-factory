@@ -19,7 +19,11 @@ function build(id: string, params?: ParamValues) {
   const d = CZ_ELECTRICS.find((x) => x.id === id)!;
   const mesh = d.build(params);
   const { json, bin } = parseGlb(mesh.toGlb("test"));
-  return { mesh, tris: collectTriangles(json, bin), nodes: leaves(mesh.sourceTree(id, d.title).root) };
+  return {
+    mesh, tris: collectTriangles(json, bin),
+    // a cab nose's zero-area slivers are recorded without triangles
+    nodes: leaves(mesh.sourceTree(id, d.title).root).filter((n) => n.triangles > 0),
+  };
 }
 const valid = (number: string): boolean => {
   const digits = [...number.replace(/\D/g, "")].map(Number);
