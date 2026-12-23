@@ -27,7 +27,7 @@ import { RAIL_COLLECTOR_TOP } from "./collector.ts";
 import { enumParam } from "./emuParts.ts";
 import { liftable } from "./liftable.ts";
 import { block, side } from "./vehicleParts.ts";
-import { fitParts, lodPolygon, lodPrism, lodSideBox, type LodPart } from "./lodKit.ts";
+import { fitParts, lodPolygon, lodPrism, type LodPart } from "./lodKit.ts";
 import { RUNNING_CLIP } from "./steamGear.ts";
 import { ROLLING_SAMPLES, ROLLING_SPEED } from "./rolling.ts";
 
@@ -47,7 +47,7 @@ const EAVE = 3.22;
 /** The machine room standing proud of the cabs: its half length and width, the slope of its upper panels. */
 const ROOM = { x: 2.0, w: 1.36, slope: 2.94, top: 3.2, topW: 1.19 };
 /** The roof's arch over a half width w: [fraction of w, y]. */
-const ARCH: readonly Pt[] = [[1, 3.24], [0.93, 3.3], [0.74, 3.38], [0.44, 3.45], [0.15, 3.48]];
+const ARCH: readonly Pt[] = [[1, 3.24], [0.93, 3.28], [0.74, 3.34], [0.44, 3.4], [0.15, 3.42]];
 /** The roof's visor ahead of the end wall: its tip and half width. */
 const VISOR = { x: 4.64, w: 0.92 };
 
@@ -77,7 +77,7 @@ export const GE66_CRANK = 0.265;
 const PHI = (207 * Math.PI) / 180;
 
 const PANTO_X = 3.1;
-const PANTO_Y = 3.68;
+const PANTO_Y = 3.66;
 
 // --- liveries -------------------------------------------------------------------------
 
@@ -86,7 +86,7 @@ interface Livery { title: string; number: string; palette: Record<string, Materi
 const COMMON: Record<string, MaterialSpec> = {
   black: c("#222326", 0.75), casing: c("#313236", 0.75), steel: c("#3a3b3d", 0.5), wheel: c("#2b2b2d", 0.7), tyre: c("#55514d", 0.5), deck: c("#45464a", 0.8), plough: c("#3b3c42", 0.7),
   roof: c("#3a3b3e", 0.8), crank: c("#a19d95", 0.5), rod: c("#b7b4ad", 0.35), rodFill: c("#6a6865", 0.6), pin: c("#26272a", 0.5),
-  pantograph: { color: "#c3c5c4", metallic: 0.25, roughness: 0.5 }, frame: c("#d2d4d2", 0.6), copper: c("#a8452f", 0.5),
+  pantograph: { color: "#c3c5c4", metallic: 0.25, roughness: 0.5 }, frame: c("#d2d4d2", 0.6), copper: c("#a8452f", 0.5), insulator: c("#6a3b33", 0.4),
   plate: c("#1a1a1b", 0.5), brass: c("#e0c48e", 0.5), letter: c("#eeeae0"), yellow: c("#f0c800", 0.45), mesh: c("#322b2e", 0.85), louvre: c("#2a2220", 0.85),
   // the frosted machine-room windows
   frosted: { color: "#cfd4d8", roughness: 0.6, glass: true } as MaterialSpec,
@@ -97,7 +97,7 @@ const COMMON: Record<string, MaterialSpec> = {
 
 const LIVERIES: Record<string, Livery> = {
   // 414 as photographed at Untervaz in 2008
-  brown: { title: "Brown", number: "414", palette: { paint: c("#8f5b3b"), upper: c("#ad7e67", 0.6), seam: c("#69412b"), slat: c("#c39a82") } },
+  brown: { title: "Brown", number: "414", palette: { paint: c("#935f42"), upper: c("#ad8472", 0.6), seam: c("#674633"), slat: c("#c39a82") } },
   // 415: its details are 414's; the paint is not documented on any engine of the class
   green: { title: "RhB green", number: "415", palette: { paint: c("#2f5e3a"), upper: c("#416f4b", 0.6), seam: c("#1f432a"), slat: c("#7fa085") } },
 };
@@ -232,6 +232,9 @@ function bodySide(m: MeshBuilder, l: Livery): void {
     lettering(m, room, n, "6", 1.17, 1.495, 0.065, 0.005, false, 0.18);
     lettering(m, room, n, "6", 1.25, 1.485, 0.065, 0.005, false, 0.18);
     lettering(m, room, n, "I", 1.32, 1.49, 0.075, 0.005, false, 0.18);
+    // the small e and the fraction's bar
+    lines(m, room, n, [[1.075, 1.454, 1.115, 1.462], [1.075, 1.47, 1.115, 1.478], [1.075, 1.486, 1.115, 1.494], [1.075, 1.462, 1.083, 1.486], [1.107, 1.478, 1.115, 1.486]], 0.005, "brass");
+    m.facets("brass", [room(1.2, 1.45, 0.005), room(1.21, 1.45, 0.005), room(1.225, 1.53, 0.005), room(1.2, 1.45, 0.005), room(1.225, 1.53, 0.005), room(1.215, 1.53, 0.005)], n);
     lines(m, room, n, [...outline([1.0, 1.88], [1.33, 1.42], 0.008), [1.13, 1.36, 1.28, 1.39], [1.36, 1.36, 1.62, 1.39], [1.68, 1.36, 1.8, 1.39]], 0.004, "letter");
   });
   m.scope("cab windows", () => {
@@ -292,8 +295,9 @@ function bodyEnd(m: MeshBuilder): void {
     m.sweep("black", "x", r, END.x - 0.01, r, HOOD_REAR - 0.03);
   });
   m.scope("visor", () => {
-    const row = (w: number, dy: number, x: (f: number) => number): Vec3[] => [...ARCH.map(([f, y]): Vec3 => [x(f), y + dy, f * w]), ...ARCH.map(([f, y]): Vec3 => [x(f), y + dy, -f * w]).reverse()];
-    const [a, b] = [row(END.w + 0.085, 0.004, () => END.x - 0.02), row(VISOR.w, -0.045, (f) => VISOR.x - 0.12 * Math.max(0, f - 0.5))];
+    // the visor flattens toward its tip
+    const row = (w: number, h: (y: number) => number, x: (f: number) => number): Vec3[] => [1, -1].flatMap((s) => { const half = ARCH.map(([f, y]): Vec3 => [x(f), h(y), s * f * w]); return s > 0 ? half : half.reverse(); });
+    const [a, b] = [row(END.w + 0.085, (y) => y + 0.004, () => END.x - 0.02), row(VISOR.w, (y) => 3.25 + (y - 3.24) * 0.5, (f) => VISOR.x - 0.12 * Math.max(0, f - 0.5))];
     for (let i = 0; i + 1 < a.length; i++) m.slab("roof", [a[i]!, b[i]!, b[i + 1]!, a[i + 1]!], [0, -0.035, 0]);
   });
 }
@@ -311,14 +315,13 @@ function underBody(m: MeshBuilder): void {
       m.sweep("casing", "z", q(0.29), 1.0, q(0.15), 1.07);
     });
     m.scope("drain", () => { block(m, "black", -1.3, -1.24, 0.8, 1.16, 1.1, 1.16); });
-    ladder(m, [2.17, 2.66]);
   });
 }
 
 // --- the roof's equipment ---------------------------------------------------------------------
 
 /** The pantograph's arms: the lower ones turn on shafts at +-A, the upper ones end at +-T under the head. */
-const ARM = { a: 0.45, lower: 1.35, t: 0.12, upper: 1.72, fold: 0.42 };
+const ARM = { a: 0.42, lower: 1.33, t: 0.06, upper: 1.74, fold: 0.42 };
 
 /** The knee over +x at head height h above the shafts: where the two arms' circles meet, the outer point. */
 function kneeAt(h: number): Pt {
@@ -349,17 +352,18 @@ function pantograph(m: MeshBuilder, lift: number): void {
     }
   });
   m.scope("spring box", () => {
-    const q: Ring = [[PANTO_X - 0.3, 3.54], [PANTO_X + 0.3, 3.54], [PANTO_X + 0.33, 3.68], [PANTO_X + 0.2, 3.84], [PANTO_X - 0.2, 3.84], [PANTO_X - 0.33, 3.68]];
+    const q: Ring = [[PANTO_X - 0.35, 3.54], [PANTO_X + 0.35, 3.54], [PANTO_X + 0.4, 3.64], [PANTO_X + 0.28, 3.8], [PANTO_X - 0.28, 3.8], [PANTO_X - 0.4, 3.64]];
     m.sweep("frame", "z", q, -0.2, q, 0.2);
   });
   m.scope("arms", () => {
     for (const k of [-1, 1]) {
       for (const s of [-1, 1]) {
-        const knee: Vec3 = [PANTO_X + k * kx, PANTO_Y + ky, s * 0.44];
-        m.rod("pantograph", [PANTO_X + k * ARM.a, PANTO_Y, s * 0.4], knee, 0.033, 6);
-        m.rod("pantograph", knee, [PANTO_X + k * ARM.t, top - 0.02, s * 0.3], 0.02, 5);
+        const knee: Vec3 = [PANTO_X + k * kx, PANTO_Y + ky, s * 0.54];
+        m.rod("pantograph", [PANTO_X + k * ARM.a, PANTO_Y, s * 0.44], knee, 0.036, 6);
+        m.rod("pantograph", knee, [PANTO_X + k * ARM.t, top - 0.02, s * 0.4], 0.02, 5);
+        // the diagonal brace to the head's other end
+        m.rod("pantograph", knee, [PANTO_X + k * ARM.t, top - 0.02, -s * 0.4], 0.011, 3, false);
       }
-      m.rod("pantograph", [PANTO_X + k * kx, PANTO_Y + ky, -0.44], [PANTO_X + k * kx, PANTO_Y + ky, 0.44], 0.014, 5);
     }
   });
   m.scope("head", () => {
@@ -371,8 +375,8 @@ function pantograph(m: MeshBuilder, lift: number): void {
         m.rod("pantograph", [x, top - 0.02, s * 0.74], [x, top - 0.16, s * 0.82], 0.018, 5);
       }
     }
-    block(m, "pantograph", PANTO_X - 0.15, PANTO_X + 0.15, top - 0.035, top + 0.002, -0.33, -0.27);
-    block(m, "pantograph", PANTO_X - 0.15, PANTO_X + 0.15, top - 0.035, top + 0.002, 0.27, 0.33);
+    block(m, "pantograph", PANTO_X - 0.15, PANTO_X + 0.15, top - 0.035, top + 0.002, -0.43, -0.37);
+    block(m, "pantograph", PANTO_X - 0.15, PANTO_X + 0.15, top - 0.035, top + 0.002, 0.37, 0.43);
   });
 }
 
@@ -502,9 +506,9 @@ function hood(m: MeshBuilder): void {
 
 function hoodFront(m: MeshBuilder): void {
   const at: Place = (u, y, d) => [HOOD_FRONT + d, y, -u], n: Vec3 = [1, 0, 0];
-  m.scope("front doors", () => {
+  m.scope("front door", () => {
     surfacePanel(m, "seam", at, n, rect(-0.42, 1.29, 0.42, 1.96), -0.004, 0.006);
-    for (const [a, b] of [[-0.405, -0.007], [0.007, 0.405]] as const) surfacePanel(m, "paint", at, n, rect(a, 1.305, b, 1.945), -0.003, 0.018);
+    surfacePanel(m, "paint", at, n, rect(-0.405, 1.305, 0.405, 1.945), -0.003, 0.018);
     for (const u of [-0.42, 0.42]) for (const y of [1.42, 1.82]) surfacePanel(m, "seam", at, n, rect(u - 0.03, y - 0.04, u + 0.03, y + 0.04), 0, 0.028);
     block(m, "steel", HOOD_FRONT + 0.01, HOOD_FRONT + 0.06, 1.5, 1.62, -0.025, 0.025);
   });
@@ -549,15 +553,17 @@ function platform(m: MeshBuilder): void {
       pipe(m, "black", [[6.05, 1.93, -s * 0.72], [6.14, 1.93, -s * 0.72], [6.14, 1.5, -s * 0.72], [6.1, 1.24, -s * 0.6]], 0.014, 4);
     }
     pipe(m, "black", [[6.08, 1.78, 0.86], [6.2, 1.5, 0.92], [6.36, 0.98, 0.94], [6.34, 0.84, 0.86], [6.16, 0.98, 0.74]], 0.024, 4);
-    m.rod("copper", [6.02, 1.86, 0.84], [6.1, 1.72, 0.87], 0.04, 6);
+    m.rod("seam", [6.02, 1.86, 0.84], [6.1, 1.72, 0.87], 0.04, 6);
   });
 }
 
-function numberPlates(m: MeshBuilder, l: Livery): void {
+/** The number on the hood's door and the end's mark (I ahead, II behind) on the gangway plate. */
+function numberPlates(m: MeshBuilder, l: Livery, end: 1 | 2): void {
   const at: Place = (u, y, d) => [HOOD_FRONT + d, y, -u], n: Vec3 = [1, 0, 0];
   m.scope("number plate", () => {
     surfacePanel(m, "plate", at, n, rect(-0.225, 1.67, 0.225, 1.9), 0.012, 0.034);
     lettering(m, at, n, l.number, 0, 1.785, 0.175, 0.038, false, 0.2);
+    lines(m, at, n, (end === 1 ? [0] : [-0.02, 0.02]).map((u) => [u - 0.006, 1.13, u + 0.006, 1.2] as const), 0.108, "yellow");
   });
 }
 
@@ -582,7 +588,7 @@ function drawgear(m: MeshBuilder): void {
   });
   m.scope("snow plough", () => {
     // the blade's plan from the notch out: ahead, then curving back along the engine: [z, x, its top]
-    const plan = [[0, 6.54, 0.44], [0.36, 6.36, 0.46], [0.36, 6.36, 0.62], [0.8, 6.08, 0.68], [1.1, 5.8, 0.73], [1.26, 5.46, 0.78]] as const;
+    const plan = [[0, 6.54, 0.44], [0.36, 6.36, 0.46], [0.36, 6.36, 0.66], [0.8, 6.08, 0.7], [1.1, 5.8, 0.73], [1.26, 5.46, 0.78]] as const;
     for (const s of [-1, 1]) {
       const p = (i: number, top: boolean): Vec3 => { const [z, x, h] = plan[i]!; const v = top ? h : 0.11; return [x - 0.09 * v, v, s * z]; };
       for (const i of [0, 2, 3, 4]) m.slab("plough", [p(i, false), p(i + 1, false), p(i + 1, true), p(i, true)], [-0.03, 0, 0]);
@@ -668,7 +674,7 @@ function driveUnit(m: MeshBuilder, e: number, n: number, tracks: AnimationTrack[
     tracks.push(spinTrack(name));
   });
   for (const s of [-1, 1]) {
-    const phi = phiOf(s), [O, M, I] = GE66_AXLES.map((d) => pinAt(e * d, AXLE_Y, phi)) as [Pt, Pt, Pt], J = pinAt(e * JACK.x, JACK.y, phi);
+    const phi = phiOf(s), [O, M, I] = [pinAt(e * GE66_AXLES[0], AXLE_Y, phi), pinAt(e * GE66_AXLES[1], AXLE_Y, phi), pinAt(e * GE66_AXLES[2], AXLE_Y, phi)] as const, J = pinAt(e * JACK.x, JACK.y, phi);
     const name = `rods-${half}-${s > 0 ? "right" : "left"}`;
     m.spin(name, [O[0], O[1], 0], () => {
       const boss = (p: Pt, r: number, z0: number, z1: number, mat = "rod") => disc(m, mat, ngon(8, r, Math.PI / 8, p[0], p[1]), s, z0, z1, mat === "rod");
@@ -704,11 +710,11 @@ export function rhbGe66(v?: ParamValues): MeshBuilder {
     for (const e of [1, -1])
       m.scope(e > 0 ? "front unit" : "rear unit", () => m.bogie(() => {
         const draw = () => {
-          m.scope("hood", () => { hood(m); numberPlates(m, l); });
+          m.scope("hood", () => { hood(m); numberPlates(m, l, e > 0 ? 1 : 2); });
           m.scope("platform", () => platform(m));
           m.scope("drawgear", () => drawgear(m));
-          // the steps under the door on the taper hang from the walkway
-          m.scope("steps", () => m.turned(0, () => ladder(m, [-3.16, -2.68])));
+          // the ladders under the cab's two doors stand over the wheels and turn with them
+          m.scope("ladders", () => { ladder(m, [2.17, 2.66]); m.turned(0, () => ladder(m, [-3.16, -2.68])); });
         };
         if (e > 0) draw();
         else m.turned(0, draw);
@@ -726,24 +732,29 @@ export function rhbGe66Lod(v?: ParamValues): MeshBuilder {
   const [Z, X0, X1, W1] = [ROOM.w, TAPER.x, END.x, END.w];
   const half: Pt[] = [[X1, -W1], [X1, W1], [X0, Z], [-X0, Z]];
   const plan: Pt[] = [...half, ...half.map(([x, z]): Pt => [-x, -z])];
-  const wall = (mat: string, y0: number, y1: number, k: number) => (m: MeshBuilder) => {
-    // the sides and ends, then the roof's slope in to the crown
-    plan.forEach(([x, z], i) => {
-      const [u, w] = plan[(i + 1) % plan.length]!;
-      lodPolygon(m, mat, [[x, y0, z], [u, y0, w], [u, y1, w * k], [x, y1, z * k]], [Math.abs(x + u) > 0.1 ? (x + u) / 2 : 0, mat === "roof" ? 3 : 0, (z + w) * 0.8]);
-    });
-    if (mat === "roof") lodPolygon(m, mat, plan.map(([x, z]): Vec3 => [x, y1, z * k]), [0, 1, 0]);
-  };
-  const parts: LodPart[] = [{ draw: (m) => m.scope("body", () => { wall("paint", Y0, EAVE, 1)(m); wall("roof", EAVE, 3.46, 0.55)(m); }) }];
-  const pane2 = (mat: string, x: Span, y: Span, optional?: number) => parts.push({
-    ...(optional === undefined ? {} : { optional }),
-    draw: (m) => m.scope("side panes", () => { for (const e of [-1, 1]) lodPolygon(m, mat, [[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]].map(([a, b]): Vec3 => [e * a!, b!, e * (Z + 0.015)]), [0, 0, e]); }),
+  const walls = (m: MeshBuilder) => plan.forEach(([x, z], i) => {
+    const [u, w] = plan[(i + 1) % plan.length]!;
+    lodPolygon(m, "paint", [[x, Y0, z], [u, Y0, w], [u, EAVE, w], [x, EAVE, z]], [Math.abs(x + u) > 0.1 ? (x + u) / 2 : 0, 0, (z + w) * 0.8]);
   });
-  pane2("mesh", [-1.1, 0.8], [1.24, 2.4]);
-  pane2("glass", [2.25, 2.57], [2.27, 3.02], 3);
-  pane2("glass", [-2.6, -2.27], [2.28, 3.0], 3);
-  pane2("frosted", [-1.72, -1.42], [2.28, 2.8], 2);
-  pane2("frosted", [1.46, 1.76], [2.28, 2.8], 2);
+  const roofOver = (m: MeshBuilder) => {
+    // the flat crown, the slopes along the sides, and at each end one over the wall and one over each taper
+    const [TX, TZ, TY] = [3.2, 0.75, 3.46];
+    const top = (e: number, s: number): Vec3 => [e * TX, TY, s * TZ];
+    lodPolygon(m, "roof", [top(1, 1), top(-1, 1), top(-1, -1), top(1, -1)], [0, 1, 0]);
+    for (const s of [-1, 1]) lodPolygon(m, "roof", [[X0, EAVE, s * Z], [-X0, EAVE, s * Z], top(-1, s), top(1, s)], [0, 1, s]);
+    for (const e of [-1, 1]) {
+      lodPolygon(m, "roof", [[e * X1, EAVE, -W1], [e * X1, EAVE, W1], top(e, 1), top(e, -1)], [e, 1, 0]);
+      for (const s of [-1, 1]) lodPolygon(m, "roof", [[e * X0, EAVE, s * Z], [e * X1, EAVE, s * W1], top(e, s)], [e, 1, s]);
+    }
+  };
+  const parts: LodPart[] = [{ draw: (m) => m.scope("body", () => { walls(m); roofOver(m); }) }];
+  const panes = (mat: string, spans: ReadonlyArray<readonly [Span, Span]>, optional?: number) => parts.push({
+    ...(optional === undefined ? {} : { optional }),
+    draw: (m) => m.scope("side panes", () => { for (const [x, y] of spans) for (const e of [-1, 1]) lodPolygon(m, mat, [[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]].map(([a, b]): Vec3 => [e * a!, b!, e * (Z + 0.015)]), [0, 0, e]); }),
+  });
+  panes("mesh", [[[-1.1, 0.8], [1.24, 2.4]]]);
+  panes("glass", [[[-2.6, -2.27], [2.28, 3.0]], [[2.25, 2.57], [2.27, 3.02]]], 3);
+  panes("frosted", [[[-1.72, -1.42], [2.28, 2.8]], [[1.46, 1.76], [2.28, 2.8]]], 2);
   for (const e of [-1, 1]) {
     parts.push({ optional: 4, draw: (m) => m.scope("end panes", () => lodPolygon(m, "glass", [[-0.83, 2.66], [0.83, 2.66], [0.83, 3.16], [-0.83, 3.16]].map(([z, y]): Vec3 => [e * (X1 + 0.015), y!, z!]), [e, 0, 0])) });
     parts.push({ draw: (m) => m.scope(e > 0 ? "front hood" : "rear hood", () => {
@@ -755,7 +766,10 @@ export function rhbGe66Lod(v?: ParamValues): MeshBuilder {
       lodPolygon(m, "paint", [[e * X1, 2.52, -t], [e * F, 2.3, -t], [e * F, 2.3, t], [e * X1, 2.52, t]], [0, 1, 0]);
       lodPolygon(m, "paint", [[e * F, y0, -w], [e * F, y0, w], [e * F, 2.12, w], [e * F, 2.3, t], [e * F, 2.3, -t], [e * F, 2.12, -w]], [e, 0, 0]);
     }) });
-    parts.push({ draw: (m) => m.scope("running gear", () => lodSideBox(m, "black", (e > 0 ? [[1.4, 0.1], [6.4, 0.1], [GE66_HALF, 0.9], [1.4, 0.9]] : [[-6.4, 0.1], [-1.4, 0.1], [-1.4, 0.9], [-GE66_HALF, 0.9]]), -0.9, 0.9)) });
+    parts.push({ draw: (m) => m.scope("running gear", () => {
+      for (const s of [-1, 1]) lodPolygon(m, "black", [[1.4, 0.1], [6.4, 0.1], [GE66_HALF, 0.9], [1.4, 0.9]].map(([x, y]): Vec3 => [e * x!, y!, s * 0.9]), [0, 0, s]);
+      lodPolygon(m, "black", [[e * 6.4, 0.1, -0.9], [e * 6.4, 0.1, 0.9], [e * GE66_HALF, 0.9, 0.9], [e * GE66_HALF, 0.9, -0.9]], [e, 0, 0]);
+    }) });
   }
   parts.push({ draw: (m) => m.scope("walkway", () => lodPrism(m, "black", [[6.5, -DECK_W], [6.5, DECK_W], [-6.5, DECK_W], [-6.5, -DECK_W]], 0.9, DECK_Y[1], "deck")) });
   return fitParts(paletteOf(liveryOf(v)), parts, 100);

@@ -74,7 +74,27 @@ Not redrawn yet.
 
 ## rhb-ge66
 
-Not redrawn yet.
+`generator/chGe66.ts`; photographs and figures: [SOURCES.md](../../assets/rhb-ge66/SOURCES.md) (402, 407, 411, 412, 414, 415).
+
+- **Front**: a hood 1.85 m wide with one hinged door and the number on it, a headlight on its brow, the pipe round its
+  shoulders; two round lamps with lifting loops on the walkway; one centre buffer between two screw couplings, a deep
+  curved snow plough. Over the hood the cab's end wall: two windows, a small red lamp between, a 1.3 m flat-arched visor.
+- **Side**: the machine room (4 m) stands proud of the cabs, with light sloped upper panels, two frosted windows, six
+  meshed grilles in two columns, the Rh.B. and number plates. The cab ends taper from 2.6 to 1.95 m: the left one has
+  its door on the taper, the right one a window there and the door behind it. Yellow handrails, ladders below the doors.
+- **Hoods**: a round motor cover over each jackshaft; louvres on the hood's left side, two meshed grilles and a two-leaf
+  hatch on its right. Either side of the engine is the other turned by 180 degrees.
+- **Running gear**: C'C', no carrying axles; outside frames and cranks, the jackshaft in a round gear case between the
+  first two axles, the slanted rod to the innermost axle, coupling rods ("running", [animation.md](animation.md)). Hood,
+  walkway, plough and buffer belong to the engine unit and turn with it on curves, as on the real engine.
+- **Roof**: two diamond pantographs at the ends (the rear one raised), the busbar on ribbed insulators between.
+- **Measured** by solving the cameras of five photographs together over the works sheet's axles: axles at 5.175, 3.18 and
+  1.90 m from the middle, wheels 1.07 m, jackshaft 4.16 m, end walls 3.34 m, hood fronts 5.98 m, over buffers 13.3 m.
+- **Gauge**: real body width on the game's standard-gauge wheelsets, like the other metre-gauge stock.
+- **Liveries**: `brown` 414 as in 2008. `green` 415 is **not documented**: every photograph found, 415's included, shows
+  brown (412 is said to have been blue from 2005/06 to 2008); it stays because saved maps store it.
+- **Differs or guessed**: the roof's slope and visor plan (about 0.05 m), the brake rigging, hoses and small lettering are
+  simplified or left out; the earlier single grilles (411) are not drawn.
 
 ## br-class-37
 
