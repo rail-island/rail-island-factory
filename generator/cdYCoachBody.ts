@@ -13,7 +13,7 @@ import { block, side } from "./vehicleParts.ts";
 import { Coach, halfWidth, lerp, px, sectionHalf, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { coachWindow } from "./coachCabin.ts";
 import { emblem } from "./cd163.ts";
-import type { LiveryCoachSpec } from "./liveryCoach.ts";
+import { zsrMark, type DoorSpec, type LiveryCoachSpec, type Paint } from "./liveryCoach.ts";
 import { endName, fpx, headstock, mirror, sides, sideName, type PxBox } from "./csdCoaches.ts";
 
 /** A painted area as an outline in source metres (x, y), on both sides alike. */
@@ -40,7 +40,7 @@ export interface YDetails {
   drip?: string;
   /** The class sign's frame colour. */
   signFrame?: string;
-  /** The type's code under the running number. */
+  /** The type's code under the running number; empty when the number's own line names it. */
   type: string;
   /** Curtains behind the glass: `sides` drawn to both edges, `net` over the lower half of the windows listed (from 1). */
   curtains?: { sides?: number[]; net?: number[]; mat: string };
@@ -57,6 +57,21 @@ export interface YDetails {
   under: UnderItem[];
   /** The step edges' colour. */
   stepEdge: string;
+  // What follows is optional: the ZSR coaches (zsrCoach.ts) use it, the CD ones leave it out.
+  /** Windows without an opening upper light, by number from 1. */
+  fixed?: number[];
+  /** The opening light's bar as a fraction of the glass height from its foot (half without it). */
+  barAt?: number;
+  /** The toilets' windows are frosted below the bar only. */
+  halfFrosted?: boolean;
+  /** The entrance doors are one smooth leaf, without the folding leaf's hinge line. */
+  oneLeaf?: boolean;
+  /** How far the roof's edge is drawn in at the end wall, metres (0.1 without it, as the sides' corner). */
+  crown?: number;
+  /** Draws a door that does not open (a luggage door) in place of the entrance door's leaf. */
+  wideDoor?: (c: Coach, body: Volume, s: number, d: DoorSpec, paint: Paint[]) => void;
+  /** Draws more on side s after the shared fittings (a lookout bay, a louvre). */
+  sideExtras?: (c: Coach, body: Volume, s: number) => void;
 }
 
 const lampR = 0.115;
@@ -72,7 +87,7 @@ export const archSection = (foot: Pt[], arch: Pt[]): Pt[] => {
 };
 
 /** Rounded-rectangle outline of `b`, counter-clockwise in (x, y), `n` steps a corner. */
-function rounded(b: Box, r: number, n = 3): Pt[] {
+export function rounded(b: Box, r: number, n = 3): Pt[] {
   const rr = Math.min(r, (b.x1 - b.x0) / 2 - 1e-4, (b.y1 - b.y0) / 2 - 1e-4);
   const c: Array<[number, number, number]> = [[b.x1 - rr, b.y0 + rr, -Math.PI / 2], [b.x1 - rr, b.y1 - rr, 0], [b.x0 + rr, b.y1 - rr, Math.PI / 2], [b.x0 + rr, b.y0 + rr, Math.PI]];
   return c.flatMap(([x, y, a0]) => Array.from({ length: n + 1 }, (_, k): Pt => {
@@ -81,10 +96,10 @@ function rounded(b: Box, r: number, n = 3): Pt[] {
   }));
 }
 
-const inset = (b: Box, d: number): Box => ({ x0: b.x0 + d, y0: b.y0 + d, x1: b.x1 - d, y1: b.y1 - d });
+export const inset = (b: Box, d: number): Box => ({ x0: b.x0 + d, y0: b.y0 + d, x1: b.x1 - d, y1: b.y1 - d });
 
 /** The convex polygon `poly` cut to lo <= axis value <= hi. */
-function clip(poly: Pt[], axis: 0 | 1, lo: number, hi: number): Pt[] {
+export function clip(poly: Pt[], axis: 0 | 1, lo: number, hi: number): Pt[] {
   const cut = (ring: Pt[], h: number, sign: number): Pt[] => ring.flatMap((a, i): Pt[] => {
     const b = ring[(i + 1) % ring.length]!;
     const [da, db] = [sign * (a[axis] - h), sign * (b[axis] - h)];
@@ -109,17 +124,17 @@ function clipLevel(poly: Vec3[], lo: number, hi: number): Vec3[] {
   return cut(cut(poly, lo, 1), hi, -1);
 }
 
-const fan = (p: Vec3[]): Vec3[] => p.slice(1, -1).flatMap((_, i): Vec3[] => [p[0]!, p[i + 1]!, p[i + 2]!]);
+export const fan = (p: Vec3[]): Vec3[] => p.slice(1, -1).flatMap((_, i): Vec3[] => [p[0]!, p[i + 1]!, p[i + 2]!]);
 
 /** The skin of volume v on side s at (x, y), `proud` off it. */
-const skin = (c: Coach, v: Volume, s: number, x: number, y: number, proud: number): Vec3 => {
+export const skin = (c: Coach, v: Volume, s: number, x: number, y: number, proud: number): Vec3 => {
   const ys = v.section.map((p) => p[1]);
   const yy = Math.min(Math.max(...ys) - 1e-6, Math.max(Math.min(...ys) + 1e-6, y));
   return [c.X(x), y, s * ((sectionHalf(v.section, yy) * lerp(v.plan, x)) / halfWidth(v) + proud)];
 };
 
 /** A one-sided painted outline on the skin, split where the plan or the section bends. */
-function decal(c: Coach, v: Volume, mat: string, s: number, poly: Pt[], proud: number): void {
+export function decal(c: Coach, v: Volume, mat: string, s: number, poly: Pt[], proud: number): void {
   const cuts = (vals: number[], k: number): number[] => {
     const own = poly.map((p) => p[k]!);
     const [lo, hi] = [Math.min(...own), Math.max(...own)];
@@ -135,10 +150,10 @@ function decal(c: Coach, v: Volume, mat: string, s: number, poly: Pt[], proud: n
   if (out.length) c.m.facets(mat, out, [0, 0, s]);
 }
 
-const boxPoly = (b: Box): Pt[] => [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]];
+export const boxPoly = (b: Box): Pt[] => [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]];
 
 /** A window: a rounded alloy frame standing 2 cm round glass sunk to the skin, and the bar of its opening upper light. */
-function sunkWindow(c: Coach, v: Volume, s: number, b: Box, glass: string, bar: boolean, curtain?: { kind: "sides" | "net"; mat: string }): void {
+function sunkWindow(c: Coach, v: Volume, s: number, b: Box, glass: string, bar: boolean, curtain?: { kind: "sides" | "net"; mat: string }, barAt?: number, foot = false): void {
   const m = c.m;
   const fw = 0.055;
   const outer = rounded(b, 0.13);
@@ -167,7 +182,9 @@ function sunkWindow(c: Coach, v: Volume, s: number, b: Box, glass: string, bar: 
         : Array.from({ length: 7 }, (_, k): Pt[] => boxPoly({ x0: g.x0 + 0.04 + (k * (w - 0.08)) / 7, x1: g.x0 + 0.04 + ((k + 0.88) * (w - 0.08)) / 7, y0: g.y0 + 0.04, y1: (g.y0 + g.y1) / 2 - 0.02 }));
       for (const p of strips) decal(c, v, curtain.mat, s, p, 0.0065);
     });
-  if (bar) m.scope("sash", () => c.sidePanel(v, "frame", s, { x0: g.x0 - 0.01, x1: g.x1 + 0.01, y0: (g.y0 + g.y1) / 2 - 0.005, y1: (g.y0 + g.y1) / 2 + 0.045 }, 0.015, 0.012));
+  const by = barAt === undefined ? (g.y0 + g.y1) / 2 : g.y0 + (g.y1 - g.y0) * barAt;
+  if (foot) m.scope("frosted foot", () => decal(c, v, "frosted", s, boxPoly({ x0: g.x0 + 0.02, x1: g.x1 - 0.02, y0: g.y0 + 0.03, y1: by }), 0.0065));
+  if (bar) m.scope("sash", () => c.sidePanel(v, "frame", s, { x0: g.x0 - 0.01, x1: g.x1 + 0.01, y0: by - 0.005, y1: by + 0.045 }, 0.015, 0.012));
 }
 
 /** The torpedo ventilator: a round body lying along the roof with drawn-in ends. */
@@ -232,7 +249,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
   // the body proper stops where the corner's rounding begins
   const plan: Pt[] = [[RIM, lerp(geo.plan, RIM)], ...geo.plan.filter((p) => p[0] > RIM && p[0] < L - RIM), [L - RIM, lerp(geo.plan, L - RIM)]];
   const body: Volume = { name: "body", section: geo.section, plan, ...(geo.bottom ? { bottom: geo.bottom } : {}), bands: spec.bands };
-  const doorways = sides.flatMap((s) => (s > 0 ? spec.right : spec.left).doors.map((d) => c.doorOpening(s, px(d.box, H))));
+  const doorways = sides.flatMap((s) => (s > 0 ? spec.right : spec.left).doors.filter((d) => d.opens || !det.wideDoor).map((d) => c.doorOpening(s, px(d.box, H))));
   body.openings = doorways;
   const hw0 = halfWidth(body);
   const roofMat = spec.bands[spec.bands.length - 1]![2];
@@ -241,11 +258,12 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
   const roofLine = geo.section.filter((p) => p[1] >= eave - 1e-9).sort((a, b) => b[0] - a[0]);
   const roofY = (z: number): number => lerp([...roofLine].reverse(), z);
   /** The outline at source x, drawn in by d (the foot keeps its height). */
-  const outline = (x: number, d: number): Pt[] => {
+  const outline = (x: number, d0: number): Pt[] => {
     const k = lerp(body.plan, x) / hw0;
     const r = geo.section.map(([z, y]): Pt => [z * k, Math.max(y, notch)]);
     const n = r.length;
     return r.map(([z, y], i) => {
+      const d = det.crown === undefined ? d0 : d0 * (1 + (det.crown / 0.1 - 1) * Math.min(1, Math.max(0, (y - eave) / 0.5)));
       const [p, q] = [r[(i + n - 1) % n]!, r[(i + 1) % n]!];
       if (y <= notch + 1e-9 || p[1] <= notch + 1e-9 && q[1] <= notch + 1e-9) return [z - Math.sign(z) * d, y];
       const t: Pt = [q[0] - p[0], q[1] - p[1]];
@@ -309,7 +327,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
           const n = i + 1;
           const cur = det.curtains;
           const curtain = kind === "frosted" || !cur ? undefined : cur.net?.includes(n) ? { kind: "net" as const, mat: cur.mat } : cur.sides?.includes(n) ? { kind: "sides" as const, mat: cur.mat } : undefined;
-          m.scope(`window ${n}`, () => sunkWindow(c, body, s, px(bx, H), kind === "frosted" ? "frosted" : "glass", true, curtain));
+          m.scope(`window ${n}`, () => sunkWindow(c, body, s, px(bx, H), kind === "frosted" && !det.halfFrosted ? "frosted" : "glass", !det.fixed?.includes(n), curtain, det.barAt, kind === "frosted" && det.halfFrosted));
         });
         if (sp.seams?.length)
           m.scope("seams", () => {
@@ -321,6 +339,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
           });
         sp.doors.forEach((d, i) =>
           m.scope(`door ${i + 1}`, () => {
+            if (det.wideDoor && !d.opens) return det.wideDoor(c, body, s, d, sp.paint ?? []);
             const b = px(d.box, H);
             const near = b.x0 < L / 2 ? 1 : -1; // toward the car's middle
             const v = typeof d.paint === "string" ? body : { ...body, bands: d.paint };
@@ -333,7 +352,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
               }
               // the hinge line of the folding leaf's narrow half, toward the car's end
               const hx = near > 0 ? bb.x0 + 0.27 : bb.x1 - 0.27;
-              c.sidePanel(body, "seam", s, { x0: hx - 0.008, x1: hx + 0.008, y0: bb.y0 + 0.02, y1: bb.y1 - 0.02 }, 0.0135, 0.003);
+              if (!det.oneLeaf) c.sidePanel(body, "seam", s, { x0: hx - 0.008, x1: hx + 0.008, y0: bb.y0 + 0.02, y1: bb.y1 - 0.02 }, 0.0135, 0.003);
               const kx = near > 0 ? bb.x1 - 0.1 : bb.x0 + 0.1;
               c.sidePanel(body, "steel", s, { x0: kx - 0.025, x1: kx + 0.025, y0: 1.72, y1: 1.92 }, 0.02, 0.009);
               c.sidePanel(body, "steel", s, { x0: kx - (near > 0 ? 0.13 : 0.02), x1: kx + (near > 0 ? 0.02 : 0.13), y0: 1.84, y1: 1.875 }, 0.05, 0.029);
@@ -371,6 +390,12 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
         if (sp.emblem)
           m.scope("emblem", () => {
             const b = px(sp.emblem!, H);
+            if (spec.emblem!.kind === "zsr") {
+              const hh = b.y1 - b.y0;
+              const zw = Math.max(hh * 1.3, b.x1 - b.x0);
+              m.facets(spec.emblem!.mat, zsrMark(c.X((b.x0 + b.x1) / 2 - zw / 2), b.y0, hh, zw).map(([u, vv]): Vec3 => [u, vv, s * (hw0 + 0.007)]), [0, 0, s]);
+              return;
+            }
             const h = Math.min(0.4, b.y1 - b.y0);
             const us = emblem(0, 0, h, false).map((q) => q[0]);
             const w = Math.max(...us) - Math.min(...us);
@@ -380,7 +405,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
           });
         m.scope("running number", () => {
           const x = sp.numberAt / 10;
-          c.inscription(body, s, x, [{ text: spec.number, y: spec.numberY, h: 0.1 }, { text: det.type, y: spec.numberY - 0.19, h: 0.1 }], 0.006, spec.numberMat);
+          c.inscription(body, s, x, det.type ? [{ text: spec.number, y: spec.numberY, h: 0.1 }, { text: det.type, y: spec.numberY - 0.19, h: 0.1 }] : [{ text: spec.number, y: spec.numberY, h: 0.1 }], 0.006, spec.numberMat);
           decal(c, body, spec.numberMat, s, boxPoly({ x0: x - 0.3, x1: x + 0.3, y0: spec.numberY - 0.035, y1: spec.numberY - 0.02 }), 0.006);
         });
         for (const [x0, y0, x1, y1] of det.grilles ?? [])
@@ -408,6 +433,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
               for (let k = 0; k < n; k++) c.sidePanel(body, roofMat, s, { x0: x0 + 0.03 + (k * (x1 - x0 - 0.06)) / n, x1: x0 + 0.03 + ((k + 0.55) * (x1 - x0 - 0.06)) / n, y0: y0 + 0.02, y1: y1 - 0.02 }, 0.034, 0.026);
             }
           });
+        det.sideExtras?.(c, body, s);
       });
   });
 
@@ -474,8 +500,9 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
             m.scope("frame", () => put("rubber", wb, 0.09, 0.013));
             m.scope("glass", () => put("glass", inset(wb, 0.03), 0.07, 0.0145));
           });
-        patch("seam", -0.012, 0.012, b.y0 + 0.03, b.y1 - 0.03, 0.0125);
-        for (const z of [-0.055, 0.055]) patch("steel", z - 0.014, z + 0.014, 2.18, 2.44, 0.045, 0.03);
+        const pair = spec.end.doorWindows.length > 1;
+        if (pair) patch("seam", -0.012, 0.012, b.y0 + 0.03, b.y1 - 0.03, 0.0125);
+        for (const z of pair ? [-0.055, 0.055] : [rightHand * 0.3]) patch("steel", z - 0.014, z + 0.014, 2.18, 2.44, 0.045, 0.03);
       });
       m.scope("bridge plate", () => {
         block(m, "steel", ...X0(0.03, WALL), 1.17, 1.2, -0.66, 0.66);
@@ -563,7 +590,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
         }
     }
   });
-  m.scope("running gear", () => geo.bogies.forEach((x, i) => m.scope(`bogie ${i + 1}`, () => goerlitzV(c, x))));
+  m.scope("running gear", () => geo.bogies.forEach((x, i) => m.scope(`bogie ${i + 1}`, () => (spec.bogie ?? goerlitzV)(c, x))));
   m.scope("roof equipment", () => {
     m.scope("roof vents", () => {
       for (const [x, z] of det.torpedoes) torpedo(m, c.X(x), roofY(z) + 0.05, z, 0.34, 0.1);

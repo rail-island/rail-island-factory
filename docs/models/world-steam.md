@@ -1,7 +1,7 @@
 # Steam locomotives in a few measures
 
 **Covers** - the parametric steam generator (`steamEngineSpec`, `steamTenderSpec`) and the steam designs of the eight-country plan drawn with it: the layout it derives, its couplers and tenders, its guards, and the designs.
-**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
+**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts`, `generator/deSteam01Parts.ts`, `generator/deSteam01Tender.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
 **See also** - [steam-locomotives.md](steam-locomotives.md) (the kit), [jnr-locos.md](jnr-locos.md), [germany-trains.md](germany-trains.md)
 
 The steam kit draws a locomotive from a `LocoSpec`: boiler, chimney, domes, running
@@ -46,7 +46,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | `proc-vehicle-sncf-141r` | France | 1'D1' | 1.65 m | none | four axles |
 | `proc-vehicle-ns-3700` | the Netherlands | 2'C | 1.85 m | none | three axles (own spec, `nl3700.ts`) |
 | `proc-vehicle-renfe-141f` | Spain | 1'D1' | 1.56 m | none | four axles |
-| `proc-vehicle-renfe-242f` | Spain | 2'D1' | 1.9 m | Wagner | four axles |
+| `proc-vehicle-renfe-242f` | Spain | 2'D2' | 1.9 m | Wagner | four axles |
 | `proc-vehicle-lner-a4` | the United Kingdom | 2'C1' | 2.03 m | none | four axles (own spec, `lnerA4.ts`) |
 | `proc-vehicle-lner-a3` | the United Kingdom | 2'C1' | 2.03 m | none; German type in BR green (own parts, `lnerA3.ts`) | four axles |
 | `proc-vehicle-gwr-castle` | the United Kingdom | 2'C | 2.045 m | none | three axles (own spec, `gwrCastle.ts`) |
@@ -61,11 +61,12 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | `proc-vehicle-cr-sy` | China | 1'D1' | 1.37 m | none | four axles (narrowed rear) |
 | `proc-vehicle-cr-js` | China | 1'D1' | 1.37 m | none (its own module, `generator/cnJs.ts`; [china-trains.md](china-trains.md)) | four axles, two bogies |
 
-The DRG 01 is not derived: `generator/deSteam01.ts` states its engine and tender `LocoSpec` directly from the
-dimensioned DEWAG drawing (its row in `WORLD_STEAM` gives only the title and the table's measures) - the long
-smokebox with the feed-water heater across it, three low domes, the Wagner plates reaching down to the buffer
-beam, the bar frames (dark plates with red top bars and horn guides), red trucks (`bogieFrameMat`), the
-2'2' T 32 tender with its narrower coal box.
+The DRG 01 is not derived: `generator/deSteam01.ts` draws the engine and `deSteam01Tender.ts` its 2'2' T 32 tender
+from the dimensioned DEWAG drawing and photographs of 01 118 with its original boiler: the domed door with its
+handwheel and eight dogs, the Wagner plates bent in at the top, one-piece cylinder casings, red wheels and fluted
+rods under the red link carrier, and the tender's cut rear corners with their hatches. It draws its body, slide
+bars, rods and truck frames itself through the kit's `extras`, `ownSlideBars`, `rodShape`, `treadMat` and
+`ownTruckFrames`; the distant model reads a plain spec (`drg01LodSpec`).
 
 The DR 52 is not derived either: `generator/deSteam52.ts` states the DR's rebuilt 52.80 (52 8154 as it runs
 today) and its 2'2' T 30 tender from a side-on photograph measured at 49.9 px/m against the published 22.975 m

@@ -219,12 +219,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   stepped boiler with six brass bands; red rods driving the third coupled axle; the closed cab. The
   bogie tender's tall tank with its rounded foot and shoulder. The distant model keeps the
   deflectors and the running board's slope.
-- **242F** (`es242f.ts`). The preserved 242F 2009 at Madrid Delicias, a 2'D2' with a two-bogie tender,
-  by a projective fit over six axles (70.5 px/m) and head-on (281 px/m): engine 17.48 m, 1.9 m
-  drivers. The black lengthened smokebox with its grey front ring and dished door, the brass
-  headlamp with the "2009" box behind; big deflectors, green outside and black inside; the red beam
-  "RENFE 242F 2009"; the red S-edged running board; red hubs and rods. The green tender's top slopes
-  down over its last 2 m. 15,536 triangles. Plain deck, flat deflectors, no monograms.
+- **242F** (`es242f.ts`, `es242fParts.ts`). The preserved 242F 2009, a 2'D2' with a two-bogie oil tender,
+  measured with cameras fitted together to the photographs: engine 17.48 m, 1.9 m drivers 2.08 m
+  apart. The red footplate edge drops steeply, then slopes to the beam over cut-out plates; the flat
+  steam chest casing over the cylinder; the domed graphite door; deflectors that lean in at the top;
+  an inside-framed bogie; dark tyres, red hubs and rods. The tender steps down to a low rear part.
+  15,800 triangles. Buffers at the game's spacing (the real ones stand wider); no beam between
+  engine and tender; the published wheelbases do not fit the photographs and are not used.
 
 ## Deviations
 
