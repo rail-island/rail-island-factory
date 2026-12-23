@@ -14,8 +14,8 @@
    "nodes": [
     "wheelset-1/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 3,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 0.8 m too low (chimney top 3.8 m instead of 4.63) with a shorter cab and 0.9 m carrying wheels, the drawing and photographs win (SOURCES.md)"
   },
   {
    "id": "trail-wheel-1",
@@ -30,8 +30,8 @@
    "nodes": [
     "wheelset-6/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 4,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 0.8 m too low (chimney top 3.8 m instead of 4.63) with a shorter cab and 0.9 m carrying wheels, the drawing and photographs win (SOURCES.md)"
   },
   {
    "id": "trail-wheel-2",
@@ -46,8 +46,8 @@
    "nodes": [
     "wheelset-7/right-wheel/tyre"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px"
+   "tolerancePixels": 4,
+   "uncertainty": "wheel tyre; blurred low-resolution spokes, edges +-1 px; vlakosimdb's engine is drawn 0.8 m too low (chimney top 3.8 m instead of 4.63) with a shorter cab and 0.9 m carrying wheels, the drawing and photographs win (SOURCES.md)"
   },
   {
    "id": "chimney",
@@ -62,8 +62,8 @@
    "nodes": [
     "body/chimney"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML k1"
+   "tolerancePixels": 9,
+   "uncertainty": "XML k1; vlakosimdb's engine is drawn 0.8 m too low (chimney top 3.8 m instead of 4.63) with a shorter cab and 0.9 m carrying wheels, the drawing and photographs win (SOURCES.md)"
   },
   {
    "id": "dome",
@@ -76,10 +76,10 @@
     17
    ],
    "nodes": [
-    "body/domes"
+    "body/dome-casing"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML k2"
+   "tolerancePixels": 8,
+   "uncertainty": "XML k2; vlakosimdb's engine is drawn 0.8 m too low (chimney top 3.8 m instead of 4.63) with a shorter cab and 0.9 m carrying wheels, the drawing and photographs win (SOURCES.md)"
   },
   {
    "id": "tanks",
@@ -94,8 +94,8 @@
    "nodes": [
     "body/side-tanks"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "XML pas"
+   "tolerancePixels": 4,
+   "uncertainty": "XML pas; vlakosimdb's engine is drawn 0.8 m too low (chimney top 3.8 m instead of 4.63) with a shorter cab and 0.9 m carrying wheels, the drawing and photographs win (SOURCES.md)"
   },
   {
    "id": "cab",
@@ -110,8 +110,8 @@
    "nodes": [
     "body/cab"
    ],
-   "tolerancePixels": 2,
-   "uncertainty": "roof overhang not painted"
+   "tolerancePixels": 9,
+   "uncertainty": "roof overhang not painted; vlakosimdb's engine is drawn 0.8 m too low (chimney top 3.8 m instead of 4.63) with a shorter cab and 0.9 m carrying wheels, the drawing and photographs win (SOURCES.md)"
   },
   {
    "id": "rear-buffers",

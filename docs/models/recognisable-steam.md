@@ -54,7 +54,28 @@ photographs whose cameras were solved together (`assets/steam-433-0/SOURCES.md`)
 
 ## csd-456-0
 
-Not redrawn yet.
+The "Krasin", CKD's 27 engines of 1928-1932 (class 446.0 until 1930), all scrapped: 456.025 as it ran its last year at
+Louny in 1971-72 (`generator/csd456.ts`, `test/face-csd-456-0.test.ts`). No photograph is free, so none is stored: a
+dimensioned drawing and photographs were measured and are named in `assets/steam-456-0/SOURCES.md`.
+
+- **Front** (456.025): a dished door (radius 0.82 m) with a pierced hand wheel and no dogs or white strap, two short
+  hinge straps on the engine's left, the red plate under the wheel. A small red star on the empty headlight shelf.
+  Below, a closed apron sweeps from the smokebox forward to the beam, with a box step on its slope; white bent rails on both
+  sides, two lamps on the platform, black beam, round buffers, plates with two openings beside the wheel. No deflectors.
+- **Cylinders** (446.001, 456.017): one casing over chest and cylinder, 1.52 m out below and waisted to 1.24 above, two
+  round covers and a long tail rod tube; the lubricators' box and pipes stand on it.
+- **Boiler**: axis 3.20 m, radius 0.945; flared chimney to 4.63, one long casing over sand boxes and dome (x 4.05 - 6.42,
+  top 4.55) with four sand pipes a side, a cone with the safety valves at 8.36. Blue-black, smokebox duller.
+- **Tanks**: 1.44 - 2.67 m, raised ahead of the second driver; the right one starts at 3.3 m, the left at 4.85 behind
+  the compressor.
+- **Cab**: side up to 3.55, roof bent in to a box with four slots a side; doorway with round shoulders, a small arched
+  light ahead of it, hooded end windows beside boiler and bunker, plate and lettering low on the side.
+- **Bunker** (456.025, 1971): overhangs the rear wall from 2.5 m, slopes in to a narrow box 0.95 m out with a raised rim to 4.3,
+  fillers on the slopes, plate high on the rear, fire irons' rack under the overhang.
+- **Paint**: black without lining. The wheels' red follows a report of a colour photograph of 456.021 and the HO
+  models; on every view of 456.025 they are too dirty to tell.
+- **Simplified**: rivet rows are thin lines; the compressor (hidden on most views), the backhead, the brake
+  gear and the frames between the bogie wheels are assumed.
 
 ## csd-475-1
 

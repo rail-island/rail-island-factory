@@ -18,7 +18,7 @@ locomotive, as coupled behind it.
 | id | vlakosimdb | parameters | locomotive | tender | triangles |
 |---|---|---|---|---|---|
 | `veh-csd-433-0` | `csd_433_0`, `csd_433_0#2` (`csd_433`: same texture, simpler XML) | `livery`: `black`, `redLining` | 1'D1' tank, 12.12 m | - | 15,850 / 15,890 |
-| `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.95 m | - | 11,200 |
+| `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.91 m | - | 15,990 |
 | `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 15.72 m | 4 axles on two bogies, 9.08 m | 15,800 / 8,050 |
 | `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 17.49 m | - | 15,990 |
 | `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
@@ -28,7 +28,7 @@ locomotive, as coupled behind it.
 | `veh-csd-m112` | `csd_m112` | - | two-axle steam railcar, 8.4 m | - | 4,400 |
 
 Running numbers (`number` in each spec, on both cab sides and the smokebox
-door): `433.049` (`433.001` in `redLining`), `456.008` (illustrative), `475.179`, `477.043`, `498.106`,
+door): `433.049` (`433.001` in `redLining`), `456.025`, `475.179`, `477.043`, `498.106`,
 `556.0506`, `636.001` and `386.001` (illustrative: the vlakosimdb titles name no
 unit) and `M 112.001` (illustrative). Steam locomotives carry the pre-1988 class
 number with a dot and no check digit; the stroke font gained `.` and `M`.
@@ -122,8 +122,12 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
   engine 0.3 m too long, a short round chimney, a coal body ending at 5.4 m); its
   landmark tolerances are widened in the same way
   ([recognisable-steam.md](recognisable-steam.md#csd-556-0)).
-- **456.0, 636**: 1.32 m / 1.3 m coupled wheels and the strokes are read from
-  the texture and the XML notches; no class article could be checked.
+- **456.0**: redrawn from a dimensioned drawing and photographs of 456.025 and its sisters,
+  which overrule vlakosimdb (0.8 m too low, 1.32 m coupled wheels instead of 1.625); its
+  landmark tolerances are widened with the reason beside each
+  ([recognisable-steam.md](recognisable-steam.md#csd-456-0)).
+- **636**: 1.3 m coupled wheels and the stroke are read from the texture and the XML
+  notches; no class article could be checked.
 - **Articulation**: the 636's leading axle and both its engines are turning units
   ("On curves"), each turning about its own axles' mean rather than the real
   Mallet's hinge, where the rear engine is fixed to the boiler. Three-cylinder
@@ -150,7 +154,7 @@ chimney feet buried in the boiler, and the deviations above.
 | vehicle | boxes | MAE (pp) |
 |---|---:|---:|
 | 433.0 / 433.0#2 | 9 / 9 | 1.491 / 1.487 |
-| 456.0 | 8 | 0.484 |
+| 456.0 | 8 | 3.785 |
 | 475.179 L / T | 7 / 3 | 5.657 / 4.130 |
 | 477.0 | 8 | 1.985 |
 | 498.1 / T | 7 / 3 | 2.647 / 3.894 |

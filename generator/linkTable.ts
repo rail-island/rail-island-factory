@@ -368,6 +368,9 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Locomotive 433 001 in Brno.jpg", url: "https://commons.wikimedia.org/wiki/File:Locomotive_433_001_in_Brno.jpg" },
     { title: "Wikimedia Commons: Parni lokomotiva v Malomericich (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Parn%C3%AD_lokomotiva_v_Malom%C4%9B%C5%99ic%C3%ADch_(2).jpg" },
   ],
+  "proc-vehicle-csd-456-0": [
+    { title: "Wikipedia (de): CSD-Baureihe 456.0", url: "https://de.wikipedia.org/wiki/%C4%8CSD-Baureihe_456.0" },
+  ],
   "proc-vehicle-csd-477-0": [
     { title: "Wikipedia (cs): Lokomotiva 477.0", url: "https://cs.wikipedia.org/wiki/Lokomotiva_477.0" },
     { title: "Wikimedia Commons: Locomotive 477 043 (9016).jpg", url: "https://commons.wikimedia.org/wiki/File:Locomotive_477_043_(9016).jpg" },
