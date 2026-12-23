@@ -37,7 +37,7 @@ import { csdBam, csdBdmtee, csdBe31, csdBi20 } from "./csdCoaches.ts";
 import { csdBalmLod } from "./csdBalm.ts";
 import { csdDskFar } from "./csdDsk.ts";
 import { csdGreenCoachFar } from "./csdGreenCoach.ts";
-import { bmoCoach } from "./bmoCoach.ts";
+import { bmoCoachFar } from "./bmoCoach.ts";
 import { cdGreenWhiteCoach } from "./cdGreenWhiteCoach.ts";
 import { loadPart } from "./loadPart.ts";
 
@@ -436,7 +436,7 @@ export function csdBamLod(): MeshBuilder { return coachLod(() => csdBam()); }
 export function csdBe31Lod(): MeshBuilder { return coachLod(() => csdBe31()); }
 export function csdBi20Lod(): MeshBuilder { return coachLod(() => csdBi20()); }
 export function csdDskLod(): MeshBuilder { return coachLod(() => csdDskFar()); }
-export function bmoCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => bmoCoach(params)); }
+export function bmoCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => bmoCoachFar(params)); }
 export function cdGreenWhiteCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => cdGreenWhiteCoach(params)); }
 
 /** Every coach design's LOD builder, by design id. */

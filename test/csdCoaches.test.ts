@@ -126,7 +126,7 @@ describe("CSD coaches transferred from vlakosimdb", () => {
     expect(Math.max(...bands.map((n) => Math.max(Math.abs(n.min![2]), Math.abs(n.max![2]))))).toBeCloseTo(SECTIONS[folder]!.half, 4);
   });
 
-  it("drops the Bmo's lower deck between the bogies to 0.2 m and keeps its ends at 0.9 m", () => {
+  it("drops the Bmo's body between the bogies and keeps its ends over them, as photographed", () => {
     const { tris, nodes } = built("csd_bmo");
     const byMat = (mat: string) => tris.filter((t) => t.material === mat);
     const blue = nodes
@@ -134,10 +134,13 @@ describe("CSD coaches transferred from vlakosimdb", () => {
       .flatMap((n) => byMat(n.material).slice(n.tri[0], n.tri[0] + n.tri[1]))
       .flatMap((t) => t.p);
     const lowest = (x0: number, x1: number) => Math.min(...blue.filter((p) => p[0] >= x0 && p[0] <= x1).map((p) => p[1]));
-    // XML alongz: source x 6.0..20.8 reaches y = 0.2; the blue paint starts at the 0.5 m underframe band
-    expect(lowest(-7.5, 7.5)).toBeCloseTo(0.5025, 3);
-    expect(lowest(-13.2, -8)).toBeCloseTo(0.9, 4);
-    expect(lowest(8, 13.2)).toBeCloseTo(0.9, 4);
+    // the photographs' foot: the doors' sill, the well between them, the apron by the ends (the XML's 0.2 and 0.9 m);
+    // the black underframe box goes on down to 0.2
+    expect(lowest(-7.5, 7.5)).toBeCloseTo(0.55, 3);
+    expect(lowest(-4.765, 4.765)).toBeCloseTo(0.67, 3);
+    expect(lowest(-13.2, -8)).toBeCloseTo(0.96, 4);
+    expect(lowest(8, 13.2)).toBeCloseTo(0.96, 4);
+    expect(Math.min(...byMat("underframe").flatMap((t) => t.p.map((p) => p[1])))).toBeCloseTo(0.2, 3);
   });
 
   it("builds CSD A and CSD B as the two variants of the classic green coach", () => {
@@ -309,11 +312,11 @@ describe("CSD coaches transferred from vlakosimdb", () => {
     for (const l of ["cdBlue", "cdBlueGrey", "cdRedDoors", "cdNajbrt"]) expect(bounds(l)).toEqual(bounds("csd"));
   });
 
-  // CD's current blue came in as a new livery: the four vlakosimdb ones keep their GLB bytes
-  it("paints the Bmo in CD's Najbrt blue from the photographs, the other liveries unchanged", () => {
+  // the liveries' GLB bytes, pinned: one moves only when the coach is redrawn on purpose
+  it("paints the Bmo in CD's Najbrt blue from the photographs, the other liveries pinned", () => {
     const d = VEHICLES.find((v) => v.id === "proc-vehicle-bmo-double-deck-coach")!;
     const sha = (livery: string) => createHash("sha256").update(d.build({ livery }).toGlb(d.title)).digest("hex").slice(0, 16);
-    expect(["csd", "cdBlue", "cdBlueGrey", "cdRedDoors"].map(sha)).toEqual(["931dadeb395c072a", "da2124e07926f410", "080a11f5504c76b9", "eb0bc72d2afe62db"]);
+    expect(["csd", "cdBlue", "cdBlueGrey", "cdRedDoors"].map(sha)).toEqual(["6d1e471e608ddca7", "2273a08624672cf0", "d674a79bfc15a714", "377c46cf53c4de92"]);
     const nodes = leaves(d.build({ livery: "cdNajbrt" }).sourceTree(d.id, d.title).root);
     // the navy foot, white, the navy line, light blue, the white eave line, the navy roof
     const bands = nodes.filter((n) => /^body\/[a-zA-Z]+-band(-\d+)?\//.test(n.id)).map((n) => n.material);

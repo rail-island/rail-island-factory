@@ -566,3 +566,14 @@ plough, tall slanted lamps well above it with a punched grille between them, a s
 - **Roof**: the grey hipped cap with a trapezoid top light and grilles, a leaning joint behind it, 19 dark louvres, a
   ridged cover split along its middle for the pantographs, whose knees point to the middle.
 - **Differs**: the cover's inside and the bogies' hidden parts are simplified; the small signs are plain marks.
+
+## bmo-double-deck-coach
+
+`generator/bmoCoach.ts`, `generator/bmoGear.ts`; photographs of 134, 141, 109, 146 in `assets/bmo-double-deck/`. Metres from the coupling plane.
+
+- **Shape**: one curve from the eave (3.2) to a narrow top; the end's removable cover over a gangway of two rubber tubes under a
+  roller, one red lamp a side at 1.9, square buffers; roof panels with latched feet over both ends, no ventilators.
+- **Side**: foot 1.05 over the bogies, a slope down to the doors, six windows a deck, the upper ones on the eave under a rain strip.
+  To the reader: grille, flap and one window at the left; label box, flap, window and the frosted toilet window at the right.
+- **Bogie** (Goerlitz VI K): a drooping pressed beam, two coils at each axle box, a swing plank with two springs and dampers.
+- **Differs**: the original livery's yellow trim is the vlakosimdb raster's; no usable photograph of it was found.

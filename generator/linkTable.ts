@@ -66,6 +66,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia (de): CD-Baureihe 814", url: "https://de.wikipedia.org/wiki/%C4%8CD-Baureihe_814" },
     { title: "Wikipedia: CD Class 814", url: "https://en.wikipedia.org/wiki/%C4%8CD_Class_814" },
   ],
+  "proc-vehicle-bmo-double-deck-coach": [{ title: "Wikipedia (cs): Vuz Bmto292 CD", url: "https://cs.wikipedia.org/wiki/V%C5%AFz_Bmto292_%C4%8CD" }],
   "proc-vehicle-cd-y-coach": [
     { title: "Tillig: dining car WRRm of the CSD", url: "https://shop.tillig.com/en/tt-model-railways/tt-passenger-coaches/4-axle/dining-car-wrrm-csd.html" },
   ],
