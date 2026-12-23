@@ -10,7 +10,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
-import { dailyShell } from "./ivecoDaily.ts";
+import { dailyShell, dailyWheel, rollDaily } from "./ivecoDaily.ts";
 import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
 import { kenworthC500Cab } from "./kenworthC500.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
@@ -275,9 +275,9 @@ export function ivecoDailySpec(p?: ParamValues): TruckSpec {
   };
   const ch = frame(van ? 5.99 : 6.25, 0.355, [steer(0.99), drive(van ? 4.51 : 4.44, false)], { frame: 0.75, tanks: "none" });
   return rigid(cab, ch, van ? body("none", 0, 0, 0, 0) : behindCab("dropside", cab, ch, 2.25, { floor: 0.92, hw: 1.0, gap: 0.08 }),
-    { cab: "#f1f2f0", cab2: "#26272b", bumper: "#26272b", grille: "#141518", body: "#c4c7ca" });
+    { cab: "#f1f2f0", cab2: "#26272b", bumper: "#26272b", grille: "#141518", body: "#c4c7ca" }, { ownWheel: dailyWheel });
 }
-export function ivecoDaily(p?: ParamValues): MeshBuilder { return buildTruck(ivecoDailySpec(p)); }
+export function ivecoDaily(p?: ParamValues): MeshBuilder { return rollDaily(buildTruck(ivecoDailySpec(p)), 0.355); }
 export function ivecoDailyLod(p?: ParamValues): MeshBuilder { return lodOf(ivecoDailySpec(p)); }
 
 export const FIAT_682_PARAMS = bodyParam(DROPSIDE, TANK);

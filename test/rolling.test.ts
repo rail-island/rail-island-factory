@@ -63,6 +63,8 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-iveco-s-way", d: 1.06,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"],
   },
+  // the Iveco Daily (ivecoDaily.ts): steel wheels with a ring of holes
+  { id: "proc-vehicle-iveco-daily", d: 0.71, nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"] },
   ...[
     ["proc-vehicle-tatra-815-tipper", 1.14, 2],
     ["proc-vehicle-praga-rv", 1.02, 2],

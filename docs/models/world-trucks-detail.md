@@ -1,7 +1,7 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/ivecoDailySkin.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
@@ -90,28 +90,13 @@ the list does not state: `veh-lohr-car-transporter` is a generic Lohr-style car 
 semi-trailer behind a European day-cab tractor, and `veh-magirus-ladder` is a Magirus
 M32-class ladder on a generic crew cab.
 
-**The Iveco Daily** (`generator/ivecoDaily.ts`) is the sixth generation (2014) 35S13 MWB and
-is drawn by its own shell on the van cab's `dailyShell` hook, not the generic `vanCab`. The
-`van` (default, the parcel and post van: 5.99 m, 3.52 m wheelbase, the H2 high roof at
-2.65 m, single 225/65 R16 rear tyres) is lofted between levels of a plan with big rounded
-front corners: the upright face, the bonnet's front edge at 1.32 m, its slope to the
-windscreen's foot (1.52 m, 0.92 m behind the nose), the windscreen raked 0.55 m to 2.06 m and
-the high roof's cap rising another 0.6 m behind it. Laid on that surface a centimetre proud
-(`skin`): the black upper grille with its smile and its ends under the lamps, the swept head
-lamps (chrome reflectors, two lamp units, the indicator at the tip running back along the
-wing), the badge, the windscreen wrapping into the corners in its black surround. Below: the
-white panel under the grille and the black bumper wrapping round to the arches with its
-lower grille, fog lamp pods and day-running strips. The sides carry the black lower band to
-0.86 m, wide black arch flares, the cab door's window with its black frame and front
-quarter, the tall black mirrors on two arms, the sliding door (to 3.5 m) and its rail cover,
-the pressed panels' beads; the rear the two doors with their pressings, the tall pillar lamp
-clusters, the third brake lamp and the stepped bumper. The `dropside` is the single-cab
-chassis cab (back wall 2.40 m behind the nose, roof 2.30 m, a small rear window), 3.45 m
-wheelbase, the frame rails behind the cab and an aluminium dropside body 3.7 m long with a
-headboard to 2.02 m (3,354 triangles). Modelled from the four photographs in
-`assets/iveco-daily/` (the 35S13 side three-quarter and the Mk6 front for the face and sides,
-a facelift van's rear for the doors and lamps, the 35-150 chassis cab for the dropside's cab).
-
+**The Iveco Daily** (`generator/ivecoDaily.ts`) is the sixth generation (2014) 35S13 MWB with the 2014 face, drawn by its own
+shell on the van cab's `dailyShell` hook: one painted skin (`generator/ivecoDailySkin.ts` on `truckSkin.ts`, whose `HOLE` field
+opens the wheel arches) measured through the solved cameras of the photographs in `assets/iveco-daily/`. Front: the honeycomb smile
+rising to both lamps under the metal letters, the white panel, the bumper's stepped brow. Side: the dropped sill and rounded rear
+corner of the cab window, the black pillar running to the lamp's tip, the band stepping up behind the door, sides leaning in 0.18 m a
+side to the high roof. Rear: tall lamps round the corners, stepped door gap, white hinges, step. The `dropside` is the chassis cab
+(back wall 2.40 m behind the nose, 3.45 m wheelbase). The steel wheels roll.
 
 ## The Kenworth C500's cab
 
