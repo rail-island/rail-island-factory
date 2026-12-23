@@ -253,31 +253,11 @@ CR200J: the coaches and the driving trailer are one series (`BLUE_ARROW`, unwire
 car (`leadCar`); a train is the power car, `cars` - 2 coaches and the driving trailer, turned. Unit values
 `endCar` (power car, the default), `middleCar`, `drivingTrailer`, `train` (`cars` 3 - 7, 4 the default).
 
-- **Size.** Power car 20.5 m, coach 25.5 m, driving trailer 25.325 m over the couplers (published; the
-  set 173.33 m); 3.1 m wide (3.104 m); roofs 3.95 m (power car) and 4.0 m, drawn to the US gauge.
-- **Nose.** One cab face for both cab cars, its centre line measured on the side-on photograph of 0001A
-  (about 44.5 px/m): a rounded bumper (its front 1.0 m up) tucking under to the skirt, the face rising at
-  about 45 degrees past the lamp windows (2.5 m, 0.85 m back) to the windscreen's foot (2.92 m, 1.4 m
-  back), the windscreen raked about 30 degrees to its head (3.48 m, 2.4 m back), the canopy rounding over to
-  the roof 4.4 m behind the tip. In plan big corners (1.15 - 1.25 m radius, 1.2 - 1.3 m deep) and almost no
-  vee (bulge 0.05 m): one smooth convex surface; the coupler hatch is only a seam (a thin line arching over
-  the bumper from the teal line, its top at 1.6 m), never a lump.
-- **Face paint.** White; the grey canopy from under the windscreens over the crown and back past the cab
-  side window; two windscreens either side of a broad pillar in dark frames; three lamp windows (the head
-  lamps' clear covers at the sides, a dark marker window in the middle); the navy arrow and "ARROW" under
-  the right lamp; the teal line (0.92 - 1.02 m) along the bumper's lower edge, grey under it.
-- **Livery.** White over a navy line (1.45 - 1.62 m) along every car with grey under it; on both cab cars
-  the line sweeps down the nose's flank (from 4.9 m behind the tip) to the bumper's teal line.
-- **Power car.** The cab side window 2.2 - 2.9 m behind the tip (2.2 - 2.9 m up), one crew door 5.1 m behind
-  the tip, plain sides ("GUANGSHEN RAILWAY", DJJ1-0007A); louvres along both roof edges over 4.0 - 17.6 m;
-  two single-arm pantographs, the rear one (14.8 m) raised, the front one (6.2 m) folded, the breaker and roof
-  line between them; Bo-Bo bogies 10.5 m apart (estimated) on 1.05 m wheels, 2.8 m wheelbase, the leading one
-  showing through a wheel cut in the nose's skirt. 78 t, 4,800 kW, 200 km/h.
-- **Coaches.** A door at each end, thirteen 1.1 m windows 1.62 m apart in a dark band, an air-conditioning
-  unit over each end; bogies 18 m apart. 45 t (estimated), 67 seats on average.
-- **Driving trailer.** The nose, the cab side window, a crew door 5.15 m behind the tip, two small windows,
-  a door 10.8 m behind the tip, six windows 1.75 m apart from 12.3 m and the rear door; bogies 17.5 m apart.
-  47 t (estimated), 78 seats.
+- **Measured** with cameras fitted together to four photographs: `cnBlueArrowNose.ts` (surface, paint; `cnBlueArrowMarks.ts` the marks) and `cnBlueArrowCar.ts` (sides, roofs, skirts, bogies) hold the numbers as comments.
+- **Nose.** A round bumper with the hatch's joints and a teal line, a straight face with two lamp windows and the emblem, upright windscreens low in a grey canopy that dips round them in a bowl 0.45 m below the panes.
+- **Paint.** A navy band (1.38 - 1.70 m) along every car, sweeping down the nose; the Guangshen name 0.48 m high behind its red logo; the red number under the cab's window.
+- **Cars.** Power car roof 3.95 m, twelve louvres a side, bogies 10.75 m apart (from their bays); coach roof 4.05 m, one 21 m window band with nine 1.33 m windows; deep skirts between the bogies, slanting at the rear.
+- **Differs.** The driving trailer's windows and number, the weights and the axles' places are estimates.
 
 ## The DJJ2 China Star's body
 
