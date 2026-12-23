@@ -459,7 +459,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-rhb-ge443": [{ title: "Wikipedia: Rhaetian Railway Ge 4/4 III", url: "https://en.wikipedia.org/wiki/Rhaetian_Railway_Ge_4/4_III" }],
   "proc-vehicle-rhb-ge66": [{ title: "Wikipedia: Rhaetian Railway Ge 6/6 I", url: "https://en.wikipedia.org/wiki/Rhaetian_Railway_Ge_6/6_I" }],
   "proc-vehicle-rocket": [{ title: "Wikipedia: Stephenson's Rocket", url: "https://en.wikipedia.org/wiki/Stephenson%27s_Rocket" }, { title: "Wikimedia Commons: Stephenson's Rocket drawing.jpg", url: "https://commons.wikimedia.org/wiki/File:Stephenson%27s_Rocket_drawing.jpg" }],
-  "proc-vehicle-sbb-ae66": [{ title: "Wikipedia: SBB Ae 6/6", url: "https://en.wikipedia.org/wiki/SBB_Ae_6/6" }],
+  "proc-vehicle-sbb-ae66": [{ title: "Wikipedia: SBB Ae 6/6", url: "https://en.wikipedia.org/wiki/SBB_Ae_6/6" }, { title: "Wikimedia Commons: Ae 6-6 Portrait.jpg", url: "https://commons.wikimedia.org/wiki/File:Ae_6-6_Portrait.jpg" }],
   "proc-vehicle-sbb-ae814": [{ title: "Wikipedia: SBB Ae 8/14", url: "https://en.wikipedia.org/wiki/SBB_Ae_8/14" }],
   "proc-vehicle-sbb-ce68": [{ title: "Wikipedia: SBB Ce 6/8 II", url: "https://en.wikipedia.org/wiki/SBB_Ce_6/8_II" }, { title: "Wikimedia Commons: SBB Ce 6-8 II.JPG", url: "https://commons.wikimedia.org/wiki/File:SBB_Ce_6-8_II.JPG" }, { title: "Wikimedia Commons: Elektrolokomotive Ce 6-8 II der Schweizerischen Bundesbahnen pic1.jpg", url: "https://commons.wikimedia.org/wiki/File:Elektrolokomotive_Ce_6-8_II_der_Schweizerischen_Bundesbahnen_pic1.jpg" }],
   "proc-vehicle-sbb-ew4-coach": [{ title: "Wikipedia (de): Einheitswagen (Schweiz, Normalspur)", url: "https://de.wikipedia.org/wiki/Einheitswagen_(Schweiz,_Normalspur)" }],

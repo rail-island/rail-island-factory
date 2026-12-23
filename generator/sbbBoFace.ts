@@ -261,7 +261,8 @@ export function drawSbbBeam(m: MeshBuilder, e: number, tip: number, buffers: num
 
 // --- the sides, laid out in the reader's u ---------------------------------------------
 
-export const onWall = (s: number): Place => (u, y, d) => [s * u, y, s * (HALF + d)];
+/** A place on a side wall, `half` its half width (the Ae 6/6's is its own). */
+export const onWall = (s: number, half = HALF): Place => (u, y, d) => [s * u, y, s * (half + d)];
 const out = (s: number): Vec3 => [0, 0, s];
 /** A thin closed line round a rounded rectangle, w wide, inside it. */
 export function outline(x0: number, x1: number, y0: number, y1: number, r: number, w: number): Ring[] {
@@ -270,9 +271,9 @@ export function outline(x0: number, x1: number, y0: number, y1: number, r: numbe
 }
 
 /** A framed side window with rounded corners. */
-export function sbbWindow(m: MeshBuilder, s: number, x: readonly [number, number], y: readonly [number, number], frame = "trim", w = 0.028, r = 0.1): void {
-  m.scope("frame", () => surfacePanel(m, frame, onWall(s), out(s), roundRect(x[0], x[1], y[0], y[1], r, 2), -0.01, 0.012));
-  m.scope("glass", () => surfacePanel(m, "glass", onWall(s), out(s), roundRect(x[0] + w, x[1] - w, y[0] + w, y[1] - w, r - w, 2), -0.005, 0.018));
+export function sbbWindow(m: MeshBuilder, s: number, x: readonly [number, number], y: readonly [number, number], frame = "trim", w = 0.028, r = 0.1, half = HALF): void {
+  m.scope("frame", () => surfacePanel(m, frame, onWall(s, half), out(s), roundRect(x[0], x[1], y[0], y[1], r, 2), -0.01, 0.012));
+  m.scope("glass", () => surfacePanel(m, "glass", onWall(s, half), out(s), roundRect(x[0] + w, x[1] - w, y[0] + w, y[1] - w, r - w, 2), -0.005, 0.018));
 }
 
 /** The cab door at the reader's right, between its long handrails, the steps let into the sill and the stirrup under them. */
@@ -346,17 +347,17 @@ const GLYPH: Record<string, ReadonlyArray<readonly [number, number, number, numb
   F: [[0, 1, 1, 1], [0, 0.55, 0.8, 0.55], [0, 0, 0, 1]],
 };
 /** "SBB" or "CFF" from u0, the letters 0.70 m apart, their foot at y. */
-export function sbbLetters(m: MeshBuilder, s: number, text: string, u0: number, y: number): void {
+export function sbbLetters(m: MeshBuilder, s: number, text: string, u0: number, y: number, half = HALF): void {
   const W = 0.38 - 0.03, H = 0.19 - 0.03, t = 0.015;
   [...text].forEach((ch, i) => m.scope(`${ch} ${i + 1}`, () => {
     const u = u0 + i * 0.7;
-    for (const [a, b, c1, d] of GLYPH[ch]!) surfacePanel(m, "trim", onWall(s), out(s), a === c1 ? rect(u + a * W, y + b * H + 2 * t, u + a * W + 2 * t, y + d * H) : rect(u + a * W, y + b * H, u + c1 * W + 2 * t, y + d * H + 2 * t), -0.004, 0.016);
+    for (const [a, b, c1, d] of GLYPH[ch]!) surfacePanel(m, "trim", onWall(s, half), out(s), a === c1 ? rect(u + a * W, y + b * H + 2 * t, u + a * W + 2 * t, y + d * H) : rect(u + a * W, y + b * H, u + c1 * W + 2 * t, y + d * H + 2 * t), -0.004, 0.016);
   }));
 }
 /** The running number in metal figures on the side, centred at u. */
-export function sbbSideNumber(m: MeshBuilder, s: number, text: string, u: number, y: number, h = 0.19): void {
+export function sbbSideNumber(m: MeshBuilder, s: number, text: string, u: number, y: number, h = 0.19, half = HALF): void {
   const ink = { width: 0.48, weight: 0.14, gap: 0.1 };
-  surfaceDecal(m, "trim", onWall(s), out(s), chunk(letters(text, u - wordWidth(text, h, ink) / 2, y, h, false, ink)), 0.008);
+  surfaceDecal(m, "trim", onWall(s, half), out(s), chunk(letters(text, u - wordWidth(text, h, ink) / 2, y, h, false, ink)), 0.008);
 }
 const chunk = (t: ReadonlyArray<[number, number]>): Ring[] => { const r: Ring[] = []; for (let i = 0; i + 2 < t.length; i += 3) r.push([t[i]!, t[i + 1]!, t[i + 2]!]); return r; };
 
