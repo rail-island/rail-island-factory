@@ -34,7 +34,29 @@ between the bogies, one hose bundle a side, no jumper sockets, no small letterin
 
 ## sbb-re620
 
-Not redrawn yet.
+`generator/sbbRe620.ts` on the cab end and side fittings of `generator/sbbBoFace.ts`, `test/face-sbb-re620.test.ts`, `assets/sbb-re620/`.
+Green is 11646 "Bussigny" (round lamps, dark corner frames); red is 11611 "Rueti ZH" (wide rectangular lamps, a painted rim round the
+top one, chrome corner frames). Both are series units, not the two prototypes with a divided body.
+
+- **Face**: the Re 4/4 II's to the centimetre (the photographs fit with 1 to 1.6 px), with the slanting handrail and the tread on both
+  units. Its own mark is below: buffers with **wide rectangular plates** (0.64 by 0.36 m).
+- **Side**: **four windows** 1.39 m wide in two pairs, lower than the Re 4/4 II's (y 2.35 - 3.08); between the inner two the
+  **town's arms with its name in an arc**, under them the number and the class plate; SBB and CFF in letters 0.80 m apart.
+  Behind the cab window the cooling unit's plain cover with its yellow label; at each corner a folded mirror and two rungs.
+- **Sill**: deep under the cabs, cut up 0.12 m between them (sloping from 6.5 to 7.1 m off the middle); round covers of the jacking
+  points across the white line, a hanging link over each gap between two bogies, an air tank below it.
+- **Roof**: **five ribbed grilles** a side with narrow roof strips between; along the middle five hoods of different lengths (the two
+  long ones with dark fans on top), tall switch insulators in the gap before the front hood, a line on posts along each side;
+  two single-arm pantographs with their knees toward the cabs; a ventilator pot and a pipe over each cab.
+- **Running gear**: **three equal two-axle bogies**, pivots 5.70 m apart, 2.90 m wheelbase. The body rests by a bracket on each
+  bogie's middle coil, in an open frame with a damper beside it; the middle bogie's bracket is wider. Its side play hardly shows.
+
+The lower lamps shine white or red through one lens, so the lens has a pale core with the `tail` role ([lamps.md](lamps.md)); so has the
+green Re 4/4 II.
+
+Simplified or guessed: the far side of the roof and body is drawn like the photographed one (all side views but one show the same
+side); the main switch is two pairs of insulators; the cock of Bussigny and the R of Rueti are plain shapes; the raised pantograph is
+the rear one by the catalog's rule (the photographs show either); no small lettering, cables or sand pipes.
 
 ## sbb-ae66
 

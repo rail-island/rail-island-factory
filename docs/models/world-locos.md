@@ -23,7 +23,7 @@ those tables from native XML; the eight-country families state them with
 
 ## Nose types
 
-- `flat` - upright, the roof's edge rounded (Re 6/6, Class 86).
+- `flat` - upright, the roof's edge rounded (Class 86).
 - `raked` - the windscreen leaning back above the waist (BR 120, 101, E 18).
 - `streamlined` - rounded in plan and elevation, low at the beam (BR 103, V 200, Re 460).
 - `nezCasse` - Paul Arzens's broken nose: the windscreen leaning forward to a visor.
