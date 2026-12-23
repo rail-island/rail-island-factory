@@ -243,7 +243,8 @@ describe("the older Czech electric units", () => {
     const rows = emuComparison(key, true);
     expect(rows.length).toBeGreaterThanOrEqual(20);
     // a few landmarks: the doors, a window and the front, each within a pixel of its native box
-    for (const id of ["S05", "S11", "F01", "R01"].filter((x) => rows.some((r) => r.id === x))) {
+    // (the CD 470's first door and windscreen follow its photographs instead: assets/cd-470/SOURCES.md)
+    for (const id of (key === "cd_470" ? ["S09", "S11", "R01"] : ["S05", "S11", "F01", "R01"]).filter((x) => rows.some((r) => r.id === x))) {
       const r = rows.find((x) => x.id === id)!;
       for (let i = 0; i < 4; i++) expect(Math.abs(r.model[i]! - r.source[i]!), `${key} ${id} ${r.element} ${i}`).toBeLessThanOrEqual(r.tolerancePixels);
     }

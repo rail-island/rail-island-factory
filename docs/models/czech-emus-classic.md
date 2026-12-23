@@ -45,7 +45,7 @@ list every file and choice.
 |---|---|---|
 | CD 451 motor car, trailer | 24.11 m, 23.53 m | about 7,000 to 7,550 and 4,700 to 5,250 |
 | CD 460 motor car, trailer | 24.5 m each | about 7,700 to 8,750 and 5,000 to 6,000 |
-| CD 470 motor car, trailer | 26.4 m each | about 7,600 and 6,000 |
+| CD 470 motor car, trailer | 26.4 m each | about 15,700 and 10,000 |
 
 ## Shared kit (`emuClassicKit.ts`)
 
@@ -107,14 +107,13 @@ the blue is data on the same builders (`Paint451`, the 460's `Paint`).
 
 ## CD 470
 
-The motor car is single-deck with a low floor between the bogies: its cab is two
-volumes (the windscreen raked back over a lower face leaning forward), its body green
-with the yellow band, louvres behind the cab and at the inner end, two red doors.
-At the inner end the roof rises to the trailer's double-deck profile. Two single-arm
-pantographs, the cab one folded and the inner one raised. The trailer is the
-double-deck body to 4.7 m with nine upper and seven lower windows between the doors
-and the intermediate-level windows over the bogies. Every end has rectangular buffers.
-Lengths are scaled to the published 132 m of the five-car set (`K_X = 1.0776`).
+Drawn from photographs over the vlakosimdb sections ([sources](../../assets/cd-470/SOURCES.md)), as 470 001-9
+ran in 1991. `cd470Face.ts` holds the cab: a face folded at the lamps, two round lamps in pockets at each
+corner, a double headlamp in a rounded recess, wide buffer plates and a parted plough. `cd470Body.ts` holds
+the ribbed cant, the machine room doors with their louvres (each side its own), the roof gear and the
+bogies. Two single-arm pantographs, the cab one folded, the inner one raised; at the inner end the roof rises
+to the double-deck trailer's 4.7 m, which has nine upper and seven lower windows. Lengths are scaled to the
+published 132 m of the five-car set (`K_X = 1.0776`).
 
 ### The full train
 
