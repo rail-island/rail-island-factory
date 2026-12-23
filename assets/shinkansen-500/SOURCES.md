@@ -28,4 +28,4 @@ Downloaded from Wikimedia Commons (the first two at 1920 px, scaled to 1600 px; 
 
 - **Dimensions** - Wikipedia "500 Series Shinkansen": end car 27.0 m, intermediate 25.0 m, 3.38 m wide, 3.69 m high, 300 km/h, 1997 - 2010 on the Nozomi, then the 8-car Kodama sets.
 - **Measured** - cameras fitted together to eight of the photographs over 27 points of the nose and the first car (mostly within 3 px of 1280 px): the tables in `shinkansen500Nose.ts` and `shinkansen500Car.ts`; the leading bogie 5.75 m behind the tip, the windows 1.003 m apart.
-- **Width** - narrowed to 3.2 m over the sides, 3.22 m over the ledge (the Shinkansen gauge's 3.3 m; the E6 keeps its own).
+- **Width** - narrowed to 3.2 m over the sides, 3.29 m over the bogie fairings (the Shinkansen gauge's 3.3 m; the E6 keeps its own).

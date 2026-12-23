@@ -50,9 +50,12 @@ const palette = (top: string, stripe: string, band: string, cowl: string): Recor
   cowl: c(cowl, 0.4), cowlIn: c("#4a4d55", 0.7), cable: c("#33363b", 0.7), wiper: c("#1b1d20", 0.5), rail: c("#33373b", 0.4),
   setNumber: c("#dfe6ea", 0.5), lettering: c("#2a2c30"), jrBlue: c("#2f63b5", 0.4), nameGrey: c("#6f7a92", 0.5), sign: c("#4a5057", 0.4), signText: c("#f2f3f4", 0.5), display: c("#23262a", 0.2),
 });
-// plain silver round the first door
 const SIDES = BANDS.map((q): [number, number, string] => [q[0], q[1], q[2]]);
-const SWEEPS: ShinkansenLivery["endSweeps"] = [{ mat: "silver", front: [[1.6, -9], [2.795, -9]], back: [[1.6, 11.23], [2.795, 11.27]] }];
+// plain silver round the first door, on either side of its opening
+const SWEEPS: ShinkansenLivery["endSweeps"] = [
+  { mat: "silver", front: [[1.6, -9], [2.795, -9]], back: [[1.6, JOIN + FIRST_DOOR[0] - 0.005], [2.795, JOIN + FIRST_DOOR[0] - 0.005]] },
+  { mat: "silver", front: [[1.6, JOIN + FIRST_DOOR[1] + 0.005], [2.795, JOIN + FIRST_DOOR[1] + 0.005]], back: [[1.6, 11.23], [2.795, 11.27]] },
+];
 /** The blue-grey roof's half width. */
 const STRIPE = 1.28;
 
@@ -93,7 +96,7 @@ export const S500: ShinkansenSeries = {
     // the W sets: a lavender-grey top and roof, the T-shaped wing pantographs
     original: { title: "Nozomi", palette: palette("#7f8cb4", "#7f88ac", "#3450a0", "#8b92ad"), bands: SIDES, roof: "roofG", skirt: "skirtG", number: "", endSweeps: SWEEPS, roofStripe: { z: STRIPE, mat: "stripe" }, pantograph: "wing" },
     // the V sets: a deeper blue top over a grey roof, single-arm pantographs in the same fairings
-    kodama: { title: "Kodama", palette: palette(V_TOP, "#5f779f", "#3a5fa6", "#8d939d"), bands: SIDES, roof: "roofG", skirt: "skirtG", number: "", endSweeps: SWEEPS, roofStripe: { z: STRIPE, mat: "stripe" }, pantograph: "single" },
+    kodama: { title: "Kodama", palette: palette(V_TOP, "#6a7b9d", "#3a5fa6", "#8d939d"), bands: SIDES, roof: "roofG", skirt: "skirtG", number: "", endSweeps: SWEEPS, roofStripe: { z: STRIPE, mat: "stripe" }, pantograph: "single" },
   },
   weight: { end: 41, middle: 40 }, power: 1140, maxspeed: 300,
 };

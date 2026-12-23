@@ -512,7 +512,7 @@ leaves out:
   fins are not drawn; the windows have square ends.
 - **E5** - the sculpted white cheek is painted, not shaped; the hatch seam kinks where the white jaw meets
   the green hood; the pantographs lack their noise shields; the doors' green edge lines are not drawn.
-- **500** - 3.22 m wide against the real 3.38 m; every W intermediate car is numbered 525-3; the seat rows of a
+- **500** - 3.29 m wide against the real 3.38 m; every W intermediate car is numbered 525-3; the seat rows of a
   525 (18 windows) stand on every intermediate car; the tail lamps' place in the lamp units is a guess.
 - **700 / 923** - the beak is no wider than the body, and the hump's waist is one straight flare at each
   height; the distant model ignores `planInset` and carries the side bands on to the nose's tip; the 923's
