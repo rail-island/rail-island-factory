@@ -11,7 +11,7 @@ import { TALGO_III } from "./esTalgoIii.ts";
 import { S103 } from "./esS103.ts";
 import { S102, s102Series } from "./esS102.ts";
 import { renfeS100, renfeS100Lod, S100, S100_PARAMS } from "./esS100.ts";
-import { S106 } from "./esS106.ts";
+import { S106, s106Series } from "./esS106.ts";
 import { S120, renfeS120, renfeS120Lod } from "./esS120.ts";
 import { S130, s130Series } from "./esS130.ts";
 import { R446, r446Game } from "./es446.ts";
@@ -35,8 +35,8 @@ export function renfeS103(v?: ParamValues): MeshBuilder { return buildSeries(S10
 export function renfeS103Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S103, P.s103, v); }
 export function renfeS102(v?: ParamValues): MeshBuilder { return buildSeries(s102Series(v), P.s102, v); }
 export function renfeS102Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S102, P.s102, v); }
-export function renfeS106(v?: ParamValues): MeshBuilder { return buildSeries(S106, P.s106, v); }
-export function renfeS106Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S106, P.s106, v); }
+export function renfeS106(v?: ParamValues): MeshBuilder { return buildSeries(s106Series(v), P.s106, v); }
+export function renfeS106Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(s106Series(v), P.s106, v); }
 export function renfeS130(v?: ParamValues): MeshBuilder { return buildSeries(s130Series(v), P.s130, v); }
 export function renfeS130Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(s130Series(v), P.s130, v); }
 export function talgoIii(v?: ParamValues): MeshBuilder { return buildSeries(TALGO_III, P.talgo3, v); }

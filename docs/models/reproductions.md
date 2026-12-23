@@ -53,7 +53,7 @@ rest of the catalog.
 | `veh-gondola-cabin` | `cablecar/gondola-cabin` | `gondola-cabin/` | `cableCabins.ts` |
 | `veh-cistern-semi-truck` | `trucks/cistern-semi-truck` | `cistern-semi-truck/` | `manTgsTanker.ts` |
 | `veh-mixer-truck` | `trucks/mixer-truck` | `mixer-truck/` | `manTgsMixer.ts` |
-| `veh-reefer-semi-truck` | `trucks/reefer-semi-truck` | `reefer-semi-truck/` | `trucks.ts` |
+| `veh-reefer-semi-truck` | `trucks/reefer-semi-truck` | `reefer-semi-truck/` | `manTgaReefer.ts` |
 
 The ocean liner and classic cabin are now covered by
 [remaining-models.md](remaining-models.md), the Boeing 737 by [aircraft.md](aircraft.md).
