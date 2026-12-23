@@ -73,7 +73,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `db-111` | DB 111 | train ELRL | 1974 | 0 PASS | 121 / 71 | 3 | - |
 | `dr-243` | DR 243 / DB 143 / 112 | train ELRL | 1984 | 0 PASS | 137 / 84 | 4 | - |
 | `obb-1012` | OBB 1012 | train ELRL | 1996 | 0 PASS | 152 / 90 | 1 | - |
-| `obb-1040` | OBB 1040 | train ELRL | 1953 | 0 PASS | 119 / 72 | 1 | - |
+| `obb-1040` | OBB 1040 | train ELRL | 1953 | 0 PASS | 97 / 57 | 1 | - |
 | `vectron` | Siemens Vectron | train ELRL | 2011 | 0 PASS | 220 / 138 | 3 | - |
 | `cd-704` | CD 704 / CSD T 234.0 | train RAIL | 1988* | 0 PASS | 38 / 15 | 2 | - |
 | `cd-710` | CD 710 Rosnicka | train RAIL | 1958 | 0 PASS | 40 / 16 | 1 | - |

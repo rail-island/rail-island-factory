@@ -46,5 +46,5 @@ export const MAINLINE_ELECTRICS: readonly ProceduralDesign[] = [
   { id: "proc-vehicle-db-e10", game: { weight: 86, power: 3620, maxspeed: 150, accel: null }, title: "DB E 10 / 110", build: dbE10, buildLod: dbE10Lod, params: DBE10_PARAMS, catalog: ELECTRIC_LOCO_CATALOG, references: "db-e10" },
   { id: "proc-vehicle-dr-243", game: { weight: 82, power: 3700, maxspeed: 120, accel: null }, title: "DR 243 / DB 143 / 112", build: dr243, buildLod: dr243Lod, params: DR243_PARAMS, catalog: ELECTRIC_LOCO_CATALOG, references: "dr-243" },
   { id: "proc-vehicle-obb-1012", game: { weight: 85, power: 4000, maxspeed: 160, accel: null }, title: "OBB 1012", build: obb1012, buildLod: obb1012Lod, catalog: ELECTRIC_LOCO_CATALOG, references: "obb-1012" },
-  { id: "proc-vehicle-obb-1040", game: { weight: 85, power: 3080, maxspeed: 110, accel: null }, title: "OBB 1040", build: obb1040, buildLod: obb1040Lod, catalog: ELECTRIC_LOCO_CATALOG, references: "obb-1040" },
+  { id: "proc-vehicle-obb-1040", game: { weight: 80.2, power: 2360, maxspeed: 90, accel: null }, title: "OBB 1040", build: obb1040, buildLod: obb1040Lod, catalog: ELECTRIC_LOCO_CATALOG, references: "obb-1040" },
 ];

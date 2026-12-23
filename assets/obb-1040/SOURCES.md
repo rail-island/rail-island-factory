@@ -70,3 +70,5 @@ together, held by the 12.92 m over the buffers. Metres from the middle and over 
   2.00-2.62, door windows 3.91-4.33, handrails 3.85 and 4.50.
 - **Running gear**: sill 1.20-1.55, axle boxes 0.5 across, coil springs 0.585 either side
   of each axle, three holes in each bogie's plate, headstock plate 0.14-1.18 up at x 6.05.
+
+Weight, hourly power and top speed (80.2 t, 2360 kW, 90 km/h): https://de.wikipedia.org/wiki/%C3%96BB_1040 (infobox).
