@@ -192,7 +192,7 @@ describe("Czech mainline diesel locomotives", () => {
     for (const l of [...Object.values(CD750_LIVERIES), ...Object.values(CD749_LIVERIES), ...Object.values(CD781_LIVERIES), ...Object.values(CD771_LIVERIES)]) expect(validNumber(l.number), l.number).toBe(true);
     expect(CD750_NUMBER).toBe("750 330-3");
     expect(CD781_NUMBER).toBe("781 529-3");
-    expect(CD771_NUMBER).toBe("771 235-9");
+    expect(CD771_NUMBER).toBe("771 172-4");
     expect(CD749_NUMBER).toBe("749 107-9");
     expect(CD749_LIVERIES.cd749No264.number).toBe("749 264-8");
     expect(CD749_LIVERIES.cd749No121.number).toBe("749 121-0");
