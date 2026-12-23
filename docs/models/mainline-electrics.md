@@ -1,7 +1,7 @@
 # Mainline electric locomotives from vlakosimdb
 
 **Covers** - `veh-cd-180` (CD 180 / 181 / 182), `veh-dnt-184-5` (DNT 184.5), `veh-db-111` (DB 111), `proc-vehicle-db-e10` (DB E 10 / 110, built from photographs), `veh-dr-243` (DR 243 / DB 143 / 112), `veh-obb-1012` and `veh-obb-1040`: what each design covers, the data-driven box-cab builder they share, the native comparison, deviations, what was left out and the tests. The DB 180 is a livery of `veh-cd-263` ([loco-liveries.md](loco-liveries.md)).
-**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/dnt184.ts`, `generator/dnt184Body.ts`, `generator/dnt184Under.ts`, `generator/db111.ts`, `generator/db111Body.ts`, `generator/db111Under.ts`, `generator/dbE10.ts`, `generator/dbE10Body.ts`, `generator/dbE10Under.ts`, `generator/dr243.ts`, `generator/obb1012.ts`, `generator/obb1012Body.ts`, `generator/obb1012Under.ts`, `generator/obb1040.ts`, `generator/obb1040Body.ts`, `generator/obb1040Under.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `test/face-obb-1012.test.ts`, `test/face-obb-1040.test.ts`, `test/face-db111.test.ts`, `test/face-db-e10.test.ts`, `test/face-dnt184.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/db-e10/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
+**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/cd181Body.ts`, `generator/cd181Under.ts`, `generator/dnt184.ts`, `generator/dnt184Body.ts`, `generator/dnt184Under.ts`, `generator/db111.ts`, `generator/db111Body.ts`, `generator/db111Under.ts`, `generator/dbE10.ts`, `generator/dbE10Body.ts`, `generator/dbE10Under.ts`, `generator/dr243.ts`, `generator/obb1012.ts`, `generator/obb1012Body.ts`, `generator/obb1012Under.ts`, `generator/obb1040.ts`, `generator/obb1040Body.ts`, `generator/obb1040Under.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `test/face-cd-180.test.ts`, `test/face-obb-1012.test.ts`, `test/face-obb-1040.test.ts`, `test/face-db111.test.ts`, `test/face-db-e10.test.ts`, `test/face-dnt184.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/db-e10/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the kit this builds on), [loco-liveries.md](loco-liveries.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -12,8 +12,8 @@ build functions for the JS models). A `livery` value names its vlakosimdb model;
 
 | id | `livery` | vlakosimdb model | number | look |
 |---|---|---|---|---|
-| `veh-cd-180` | `cd180` | `cd_180` | 180 001-0 | two greens, louvre banks and two divided windows a side |
-| | `cd181` (default) | `cd_181` | 181 105-8 | cream over green, grey lines, six windows a side |
+| `veh-cd-180` | `cd180` | `cd_180` | 180 001-0 | two greens, silver panoramic screens; five windows on one side, louvre banks on the other |
+| | `cd181` (default) | `cd_181` | 181 105-8 | cream over green, pale lines, six windows a side |
 | | `cd181Okd` | `cd_181-okd` | 181 056-3 | OKD Doprava: cream, a navy window band, the navy cab band |
 | | `cd182` | `cd_182` | 182 099-2 | cream, yellow and green; the 182's window order |
 | `veh-dnt-184-5` | `dnt1845` (default) | `dnt_184.5` | 184 503-1 | SD - Kolejova doprava green, white V over black, white-edged buffers |
@@ -39,7 +39,7 @@ whose bogie pivots stand 8.4 m apart instead of 8.5 m.
 
 | id | over buffers | body | pivots | wheelbase | wheels | collectors | triangles |
 |---|---|---|---|---|---|---|---|
-| `veh-cd-180` | 18.80 m | 17.6 m | 8.2 m | 2 x 2.4 m (Co'Co') | 1.25 m | diamond | 13,200 to 13,500 |
+| `veh-cd-180` | 18.80 m | 17.6 m | 8.2 m | 2 x 2.4 m (Co'Co') | 1.25 m | diamond | 15,500 to 15,800 |
 | `veh-dnt-184-5` | 20.346 m | 19.3 m | 2 x 5.5 m (Bo'Bo'Bo') | 3.2 m | 1.25 m | single-arm | 15,800 |
 | `veh-db-111` | 16.75 m | 15.5 m | 7.9 m | 3.4 m | 1.25 m | single-arm | 15,900 to 16,000 |
 | `proc-vehicle-db-e10` | 16.49 m | 15.2 m | 7.9 m | 3.4 m | 1.25 m | diamond (DBS 54) | 15,400 to 15,900 |
@@ -74,7 +74,7 @@ the native mapping.
   height it spans, and paint is cut into slabs at the profile's kinks so a
   slanted edge (the 112's chevron, the 1012's sweeps) stays on the skin;
 - **running gear** - the kit's two-axle `bogie`, or `bogie3` (three wheelsets on
-  a long dipping plate frame) for the Co'Co' 180; the kit's `buffers`, or a centre coupler at
+  a long dipping plate frame) for a Co'Co' car; the kit's `buffers`, or a centre coupler at
   `centreCoupler`'s height in their place (the metre-gauge MGB HGe 4/4 II,
   [switzerland-trains.md](switzerland-trains.md)), with the optional `knuckle` an
   AAR-type knuckle coupler (`usHoodKit.ts`) in place of the plain head (the CR
@@ -87,12 +87,12 @@ the native mapping.
 
 ## The bodies
 
-- **CD 180 / 181 / 182**: the 181's rounded ends (1.0 m back at the sides in
-  plan), the windscreens raked 0.2 m, the roof rolling over with the roof
-  headlight, the resistor cover between the collectors, hatches on the cant.
-  A livery picks its machine-room side: the 181's six windows (two divided),
-  the 182's order, or the 180's two divided windows and four louvre banks over
-  dark intakes (from `cd_180`, whose own body is cruder and is not used).
+- **CD 180 / 181 / 182**: built from photographs, not by `buildBoxLoco` (`cd181Body.ts`,
+  `cd181Under.ts`): a bowed end over a ledge and a wide plough, two faces. The 180: a silver
+  frame with two broad panes and a corner pane each side, a drum lamp and two scoops on the
+  brow, lamps on pods, three narrowing silver bars. The 181 and 182: two pale-framed screens
+  with vent strips, a large roof lamp between two vents, a bar with the lamps and the number.
+  Their two sides are the same turned half round; closed bogies with coil and leaf springs.
 - **DNT 184.5**: built from photographs and the type drawing, not by `buildBoxLoco` (`dnt184Body.ts`,
   `dnt184Under.ts`): an upright waist with paired lamps set inboard, screens leaning 26 degrees under a rounded
   brow; ribbed sides, four windows right, five grille banks left; the louvred hood; three bogies with tall coils.
@@ -130,16 +130,15 @@ vertices of named scopes, orthographically projected) with
 on the native BMPs (`assets/<folder>/native/landmarks.json`; the front at the
 +X end and the +Z side). `pnpm exec tsx generator/mainlineReport.ts` writes each
 folder's `COMPARISON.md`; the first run recorded `native/baseline.json`. Mean
-absolute errors at this revision: CD 181 0.34, DNT 184.5 2.62 (from photographs), DB 111 2.22 (also from photographs),
+absolute errors at this revision: CD 181 2.05 (from photographs), DNT 184.5 2.62 (from photographs), DB 111 2.22 (also from photographs),
 DR 243 0.63, OBB 1012 4.95 (drawn from photographs, see above), OBB 1040 2.09 (also from photographs) percentage points; every box is
 within its stated tolerance. A band seen on the end includes the side bands of
 the corners where the corners carry the side's paint.
 
 ## Deviations
 
-- The CD 180 is drawn on the 181's body (the real E 669.0 has larger
-  windscreens); the OKD livery's navy window band is laid over the machine room
-  only, as the native draws it.
+- The OKD livery and the 182's yellow one are photographed on no freely licensed picture;
+  their paint is the native drawings', on the photographed body.
 - The DNT's three liveries are the photographed 184 503, 501 and 502 on one body; the natives' dark green
   with a cream band is on no photograph and is not drawn.
 - Emblems are plain panels (not the 1012's); lettering other than the running number, cab
@@ -158,6 +157,6 @@ contact and gauge, the 3.1 m x 4.7 m envelope and 6.5 m operating height, the
 triangle budget, and the collectors (the rear raised to 5.88 m and the front
 folded, level strips, the diamond's eight arms or the single arm's A-frame);
 every native landmark within its tolerance; valid running numbers; each side's
-own equipment (the DNT's windows and grille bays, the 180's louvres) and the
+own equipment (the DNT's windows and grille bays, the 180's windows and louvres) and the
 112's pivots. The catalog sweep (`test/catalogSweep.ts`) covers the designs
 with the others (determinism, flicker, the JS model).
