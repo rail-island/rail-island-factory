@@ -467,7 +467,7 @@ export const FACTS: Readonly<Record<string, ModelFacts>> = {
   "proc-vehicle-chausson-aph": { country: "fr", maker: "Chausson", year: 1950, approx: true },
   "proc-vehicle-chicken-bus": { country: "gt", year: 1990, approx: true },
   "proc-vehicle-christchurch-boon": { country: "nz", year: 1906, approx: true },
-  "proc-vehicle-cistern-semi-truck": { year: 1990, approx: true,
+  "proc-vehicle-cistern-semi-truck": { year: 2020,
     blurb: "A tanker semi-truck is a tractor unit hauling a tank semi-trailer that carries liquids or gases such as fuel by road. Tanks may be insulated or pressurised and split into compartments for several loads, and their high centre of gravity and sloshing contents make them prone to rollover.",
   },
   "proc-vehicle-citroen-h-van": { country: "fr", maker: "Citroen", year: 1947,
