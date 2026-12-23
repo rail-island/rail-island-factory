@@ -1,7 +1,7 @@
 # Czech electric locomotives from vlakosimdb
 
 **Covers** - `veh-cd-110` (CD 110 / 111 / 210), `veh-cd-130` (CD 123 / 130), `veh-cd-140` (CD 140 040) and `veh-cd-169` (CD 169 001): what each design covers, the shared kit (the lofted shell, panels laid on it, bogies, buffers, both pantograph kinds), the native comparison, deviations, what was left out and the tests. The CD 242 is a livery of `veh-cd-230` ([cd-230.md](cd-230.md)).
-**Code** - `generator/czElectrics.ts` (`CZ_ELECTRICS`), `generator/czElectricKit.ts`, `generator/cd110.ts`, `generator/cd130.ts`, `generator/cd140.ts`, `generator/cd169.ts`, `generator/czElectricComparison.ts`, `generator/czElectricReport.ts`, `test/czElectrics.test.ts`, `assets/cd-110/`, `assets/cd-130/`, `assets/cd-140/`, `assets/cd-169/`
+**Code** - `generator/czElectrics.ts` (`CZ_ELECTRICS`), `generator/czElectricKit.ts`, `generator/cd110.ts`, `generator/cd130.ts`, `generator/cd130Body.ts`, `generator/cd130Under.ts`, `generator/cd140.ts`, `generator/cd169.ts`, `generator/czElectricComparison.ts`, `generator/czElectricReport.ts`, `test/czElectrics.test.ts`, `assets/cd-110/`, `assets/cd-130/`, `assets/cd-140/`, `assets/cd-169/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cd-230.md](cd-230.md), [loco-liveries.md](loco-liveries.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -18,14 +18,14 @@ their build functions for the JS models).
 | | `cd111Blue` | - (photograph) | 111 006-3 | CD's current blue (Najbrt): white, light blue, white and navy hood bands, navy upper cab and frame, emblems, "České dráhy" and the number on the frame |
 | `veh-cd-130` | `cd130` (default) | `cd_130` | 130 036-7 | cream over green, yellow nose band; single-arm pantographs, 3.20 m bogies |
 | | `cd123` | `cd_123` | 123 008-5 | pale and dark green, yellow lines; diamond pantographs, 3.33 m bogies |
-| | `cd123No019` | `cd_123-019-2` | 123 019-2 | two greens, salmon line; diamond pantographs, 3.33 m bogies |
+| | `cd123No019` | `cd_123-019-2` | 123 019-2 | two greens, white stripe edged red; diamond pantographs, 3.33 m bogies |
 | `veh-cd-140` | - | `cd_140_040` | 140 040-7 | blue and light blue with stripes, the white "whiskers" on the noses |
 | `veh-cd-169` | - | `cd_169` | 169 001-5 | red, white-blue-white stripe, ribbed sides |
 
 | id | over buffers | body | pivots | wheelbase | wheels | collectors | triangles |
 |---|---|---|---|---|---|---|---|
 | `veh-cd-110` | 14.40 m | 13.16 m frame | 6.30 m | 2.80 m | 1.05 m | one half pantograph, raised to 5.88 m | 9,700 to 10,600 |
-| `veh-cd-130` | 17.21 m | 15.97 m | 8.17 m | 3.20 / 3.33 m | 1.25 m | rear raised to 5.88 m, front folded | 11,100 to 11,300 |
+| `veh-cd-130` | 17.21 m | 15.97 m | 8.17 m | 3.20 / 3.33 m | 1.25 m | rear raised to 5.88 m, front folded | 15,700 to 15,850 |
 | `veh-cd-140` | 15.74 m | 14.50 m | 8.17 m | 3.33 m | 1.25 m | diamond, rear raised, front folded | 11,200 |
 | `veh-cd-169` | 18.00 m | 16.70 m | 8.70 m | 2.50 m | 1.25 m | single-arm, rear raised, front folded | 9,700 |
 
@@ -39,13 +39,13 @@ part of the native mapping.
 - **`shell(spec)`** lofts a body in plan, as the CD 230's shell does: at every
   height of the profile tables a ring whose sides stand `hw(y)` off the centre
   line and whose ends follow `endPlan(y)` from `tip(y)` - a flat face with
-  chamfered corners (169, 110), rounded corners (130) or the 140's bowed nose.
+  chamfered corners (169, 110) or the 140's bowed nose.
   The XML's `alongz` gives `tip(y)` (the raked windscreens, the roofs rolling
   over), `alongx` gives `hw(y)` (tumblehome, roof curves) and `alongy` the end
   plan. Each strip between band edges is one leaf per region and band
   (`front`, `rear`, `side right|left`, `band <i>`); a design picks whether the
   corner segment takes the side's or the end's bands (the 140's stripes wrap
-  round its nose, the 130's yellow nose band wraps round its corners). `ends`
+  round its nose). `ends`
   draws one end only (the 110's hoods, whose inner ends hide in the cab).
 - **`surfacePanel(at, n, outline, d0, d1, uBreaks, vBreaks)`** lays a convex
   (u, v) outline on a surface - `onSide` (u = x) or `onEnd` (u = z) - cut into
@@ -93,11 +93,11 @@ and the small UIC lettering are left out, the hood-end plate stays at the
 model's 1.6 m (the photo: on the frame), the headlamp housings keep the grey
 rim. Some units (111 019-6) wear a variant with a white frame, white cab and
 hood ends and a darker blue sweep; it is not modelled.
-- **CD 123 / 130**: the Skoda box body with a nearly flat raked end and rounded
-  corners, the roof curving to a narrow crown and the raised louvred middle,
-  four machine-room windows a side, cab doors with windows, the round roof
-  headlight, the row of six lamps and the plough. A livery picks the
-  pantograph kind and the bogie wheelbase.
+- **CD 123 / 130**: drawn from photographs in modules of its own (`cd130Body.ts`,
+  `cd130Under.ts`): the bowed end (the series' cab nose), its lamp moulding, headlamp hood,
+  wide buffers and sprung bogies. The 130 has four windows, roof grilles that reach into the
+  left wall, single-arm pantographs and a low apron; the 123 three windows and a hatch, planks
+  on the roof, diamonds, a winged plough and longer bogies. test/face-cd-130.test.ts guards these.
 - **CD 140**: the bowed nose, six portholes a side, cab doors, the long resistor
   box on the roof between the diamond pantographs, the white V on the noses.
 - **CD 169**: the long raked windscreen above a vertical dark buffer band, the
@@ -113,16 +113,17 @@ per design annotated on the native BMPs (`assets/<folder>/native/landmarks.json`
 the front at the +X end and the +Z side). `pnpm exec tsx
 generator/czElectricReport.ts` writes each folder's `COMPARISON.md`; the first
 run recorded `native/baseline.json`. Mean absolute errors at this revision:
-110 0.65, 130 0.86, 140 0.57, 169 0.43 percentage points; every box is within
+110 0.65, 130 1.28, 140 0.57, 169 0.43 percentage points; every box is within
 its stated tolerance.
 
 ## Deviations
 
 - The 110's cab roof at 4.3 m (native 4.4 to 4.5 m) so the folded collector
   stays near the published 4.65 m; its deck is one level (the XML steps it).
-- Standard buffers (0.4 m heads at 1.75 m) where the natives draw them wider.
-- The 130's roof headlight 0.5 m across (photographs; the native box includes
-  the dome around it).
+- Standard buffers (0.4 m heads at 1.75 m) where the natives draw them wider
+  (not on the 130, whose photographs show 0.67 m plates).
+- The 130 follows its photographs where they contradict the native drawing (nose band,
+  screens, lamps, grilles); the widened tolerances give the reason.
 - The 169's front: plate between the lamps, twin headlight, rectangular buffer
   heads, from the 1987 photograph where the native front is ambiguous.
 - Not modelled: emblems and lettering other than the running number (except
