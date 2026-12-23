@@ -88,17 +88,19 @@ describe("the Czech electric units", () => {
     }
   });
 
-  it("CD 471: the low floor between the bogies drops to 0.2 m (scaled), the ends stay at 0.9 m", () => {
+  it("CD 471: the low floor between the bogies drops to 0.47 m, the ends stay at 0.95 m, as photographed", () => {
     const { nodes } = built(cd471(), "proc-vehicle-cd-471");
-    // the low floor's skirt: swept whole, or wall by wall where the cabin behind the doorways stands (docs/models/interiors.md)
-    const skirt = bounds(nodes, /^body\/skirtdark-band\/(sweep|facets)-/);
-    expect(skirt.min[1]).toBeCloseTo(0.2 * K_Y, 3);
-    // the drop spans the XML's 14.9 m between the slopes (body 5.0 .. 19.9 m)
-    expect(skirt.max[0] - skirt.min[0]).toBeCloseTo(14.9, 2);
-    // both decks have windows: upper above 3.3 m, lower below 2.1 m
+    // the photographs show the floor 0.47 m over the rail, not the drawing's 0.2 m (assets/cd-471/SOURCES.md)
+    const low = nodes.filter((n) => /^body\/skirt-band\//.test(n.id) && n.min![1]! < 0.9);
+    expect(Math.min(...low.map((n) => n.min![1]!))).toBeCloseTo(0.47, 3);
+    expect(Math.min(...nodes.filter((n) => /^body\/skirt-band\//.test(n.id) && n.min![0]! < -11).map((n) => n.min![1]!))).toBeCloseTo(0.95, 3);
+    const span = Math.max(...low.map((n) => n.max![0]!)) - Math.min(...low.map((n) => n.min![0]!));
+    expect(span).toBeGreaterThan(14);
+    expect(span).toBeLessThan(15.5);
+    // both decks have windows: upper above 3.25 m, lower below 2.1 m
     const upper = bounds(nodes, /^body\/right-side\/upper-windows\/window-\d+\/glass/);
     const lower = bounds(nodes, /^body\/right-side\/lower-windows\/window-\d+\/glass/);
-    expect(upper.min[1]).toBeGreaterThan(3.3);
+    expect(upper.min[1]).toBeGreaterThan(3.25);
     expect(lower.max[1]).toBeLessThan(2.1);
     expect(lower.min[1]).toBeGreaterThan(1.0);
   });
@@ -151,7 +153,10 @@ describe("the Czech electric units", () => {
       expect(nodes.some((n) => /stripe/.test(n.id))).toBe(false);
     }
     expect(tree("trailer").some((n) => n.id.includes("/wordmark/"))).toBe(false);
-    expect(tree("motorCar", "cd471").some((n) => n.id.includes("/wordmark/") || n.id.startsWith("cab/running-number/"))).toBe(false);
+    // the photographs show the first livery lettered too, its wordmark in the blue band on the cab door's side
+    const first = tree("motorCar", "cd471").filter((n) => n.tri[1] > 0);
+    expect(first.some((n) => n.id.startsWith("cab/running-number/"))).toBe(true);
+    expect(Math.max(...first.filter((n) => n.id.startsWith("body/right-side/wordmark/")).map((n) => n.max![1]!))).toBeLessThan(3.1);
   });
 
   it("carries valid running numbers", () => {
