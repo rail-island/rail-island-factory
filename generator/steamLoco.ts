@@ -51,7 +51,7 @@ export interface LocoSpec {
   deflectors?: { outlines: Pt[][]; z: number };
   /** Streamlined volumes (Steam.volume). */
   volumes?: Array<{ name: string; sec: Pt[]; plan: Pt[]; top?: Pt[]; bottom?: Pt[]; bands: Array<[number, number, string]> }>;
-  /** Side frames of bogies and trucks: source x range at height y; `z` their inner and outer faces where they lie inside the wheels (the Dreyfuss Hudson's lead truck); `own`: `drawOnTruckFrame` draws the whole frame, the kit no bars of its own (the K4s's). */
+  /** Side frames of bogies and trucks: source x range at height y; `z` their inner and outer faces where they lie inside the wheels (the Dreyfuss Hudson's lead truck, the Renfe 242F's leading bogie); `own`: `drawOnTruckFrame` draws the whole frame, the kit no bars of its own (the K4s's). */
   bogies?: Array<{ x0: number; x1: number; y: number; z?: [number, number]; own?: boolean }>;
   /** The truck frames' paint (the DRG 01's red); "black" by default. */
   bogieFrameMat?: string;
