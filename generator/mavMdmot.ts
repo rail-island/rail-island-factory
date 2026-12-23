@@ -5,25 +5,25 @@
 // or the driving trailer Btx with its baggage room. A four-car set is MDmot,
 // Bx, Ax, Btx (82.38 m); a six-car set adds two Bx (127.18 m).
 //
-// Reconstructed from the native vlakosimdb XML and BMPs in assets/mav-mdmot/native
-// (db/train/dmu/mav_mdmot, mav_ax, mav_bx, mav_btx; these folders have no
-// image.bmp): the XML `alongx` sections (symmetric about the centre line, which
-// vlakosimdb draws 0.1 m off), the `alongz` elevations (the cab fronts that lean
-// forward to the windscreen and back to the roof, the motor car's roof hump),
-// and the windows, doors, grilles and paint laid from native pixel boxes, 0.1 m
-// a pixel. Lengths over buffers are the published ones (15.52 m, 22.40 m, 22.06 m),
-// widths 2.85 m. Every car faces +X: the motor car's first cab (the BMP's left
-// end) and the driving trailer's cab are at +X. See docs/models/foreign-units.md.
+// Drawn from photographs of every car (assets/mav-mdmot/SOURCES.md), measured with solved cameras
+// (mdmotCab.ts); the native vlakosimdb XML and BMPs (assets/mav-mdmot/native) agree with them on the
+// side layouts within a decimetre and are kept as the measured comparison (unitComparison.ts).
+// Lengths over buffers are the published ones (15.52 m, 22.40 m, 22.06 m), widths 2.85 m. The motor
+// car is MDmot 3038, the driving trailer Btx 039. Every car faces +X: the motor car's leading cab is
+// the one away from the radiator hump, whose end couples to the coaches on the photographs of trains,
+// and the driving trailer's cab is at +X. See docs/models/foreign-units.md.
 
 import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties } from "./design.ts";
-import { Coach, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
+import { Coach, sectionHalf, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { block, side } from "./vehicleParts.ts";
-import { blockX, DMU_CATALOG, enumParam, slopePanel } from "./emuParts.ts";
-import { bOf, coupledTrain, sideBox, unitBogie, type CoupledJoint, type PxBox, type SideMap } from "./unitParts.ts";
+import { DMU_CATALOG, enumParam } from "./emuParts.ts";
+import { coupledTrain, type CoupledJoint, type SideMap } from "./unitParts.ts";
 import { LOD_GLASS, type LodPart, type LodSections } from "./lodKit.ts";
-import { bogieParts, coachBody, fitUnit, roofPart, shiftBody, sideGlass, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
+import { bogieParts, coachBody, fitUnit, noseEnd, roofPart, shiftBody, sideGlass, turnBody, underPart, type UnitBody } from "./lodUnits.ts";
+import { CAB_JOIN, DOME_JOIN, EndFrame, GUTTER, HALF_W, MOTOR_ROOF, SOLE, TRAILER_ROOF, TRAILER_SOLE, cabSpec, domeSpec, mdmotBuffers, mdmotCab, mdmotCabFoot, mdmotCoupling } from "./mdmotCab.ts";
+import { WHEEL_R, ladder, mdmotBogie, motorUnderframe, stepPod, trailerUnderframe } from "./mdmotUnder.ts";
 
 export type MdmotUnit = "motorCar" | "trailerAx" | "trailerBx" | "drivingTrailer";
 
@@ -50,223 +50,162 @@ export const MDMOT_PARAMS: readonly ParamSpec[] = [
 export const MDMOT_WIDTH = 2.85;
 
 const PALETTE: Record<string, MaterialSpec> = {
-  red: { color: "#f00000", roughness: 0.5 },
-  darkRed: { color: "#a00000", roughness: 0.55 },
-  roof: { color: "#a0a0a0", roughness: 0.7 },
-  roofDark: { color: "#7a7a7a", roughness: 0.75 },
-  sill: { color: "#a0a0a0", roughness: 0.6 },
-  beam: { color: "#303030", roughness: 0.8 },
-  cream: { color: "#ffc000", roughness: 0.5 },
-  orange: { color: "#ff6000", roughness: 0.5 },
-  yellow: { color: "#ffe000", roughness: 0.5 },
-  frame: { color: "#808080", roughness: 0.5 },
-  glass: { color: "#303030", metallic: 0.2, roughness: 0.15, glass: true },
-  frosted: { color: "#8c8c8c", roughness: 0.4, glass: true },
-  cabGlass: { color: "#4b5862", metallic: 0.2, roughness: 0.15, glass: true },
-  doorGrey: { color: "#c0c0c0", roughness: 0.5 },
-  grille: { color: "#606060", roughness: 0.7 },
-  louvre: { color: "#3c3c3c", roughness: 0.7 },
-  plate: { color: "#101010", roughness: 0.6 },
-  marking: { color: "#ffffff", roughness: 0.5 },
-  lampWhite: { color: "#f3f5f6", roughness: 0.2, lamp: { role: "head" } },
-  lampRed: { color: "#c8202c", roughness: 0.3, lamp: { role: "tail" } },
+  red: { color: "#c43a24", roughness: 0.5 },
+  redDark: { color: "#a22c18", roughness: 0.55 },
+  seamRed: { color: "#7a2214", roughness: 0.7 },
+  roof: { color: "#6f7282", roughness: 0.7 },
+  roofSeam: { color: "#4d505c", roughness: 0.75 },
+  roofDark: { color: "#3c3e46", roughness: 0.8 },
+  sill: { color: "#565865", roughness: 0.7 },
+  beam: { color: "#434758", roughness: 0.75 },
+  shade: { color: "#2a2c36", roughness: 0.85 },
+  steel: { color: "#64605d", metallic: 0.2, roughness: 0.6 },
+  wheel: { color: "#43403e", roughness: 0.7 },
+  plough: { color: "#4a4e60", roughness: 0.75 },
+  facePanel: { color: "#e6ad60", roughness: 0.5 },
+  lampRim: { color: "#b9843f", roughness: 0.5 },
+  trim: { color: "#d2a23c", roughness: 0.5 },
+  rail: { color: "#dfae3e", roughness: 0.5 },
+  stripe: { color: "#ecc27a", roughness: 0.5 },
+  frame: { color: "#77747a", roughness: 0.5 },
+  glass: { color: "#2b303c", metallic: 0.2, roughness: 0.15, glass: true },
+  frosted: { color: "#8c8f94", roughness: 0.4, glass: true },
+  cabGlass: { color: "#5b6475", metallic: 0.2, roughness: 0.15, glass: true },
+  doorGrey: { color: "#9a9290", roughness: 0.55 },
+  grille: { color: "#454650", roughness: 0.7 },
+  louvre: { color: "#1f2025", roughness: 0.8 },
+  plate: { color: "#17171a", roughness: 0.6 },
+  black: { color: "#1b1b1e", roughness: 0.8 },
+  marking: { color: "#f2f0ea", roughness: 0.5 },
+  ring: { color: "#55565c", metallic: 0.2, roughness: 0.5 },
+  lampWhite: { color: "#e2e5e6", roughness: 0.2, lamp: { role: "head" } },
+  lampRed: { color: "#7d1a17", roughness: 0.3, lamp: { role: "tail" } },
   rubber: { color: "#1c1c1e", roughness: 0.95 },
-  motor: { color: "#2e3033", roughness: 0.8 },
-  engine: { color: "#3b3d40", roughness: 0.8 },
+  bufferRim: { color: "#dcd8cc", roughness: 0.6 },
+  bufferDark: { color: "#2c2d31", roughness: 0.6 },
+  couplingSteel: { color: "#6b6c72", metallic: 0.2, roughness: 0.6 },
+  bogieFrame: { color: "#403d3b", roughness: 0.85 },
+  axleBox: { color: "#55514d", roughness: 0.7 },
+  springDark: { color: "#5b5753", roughness: 0.7 },
+  underframe: { color: "#2c2a29", roughness: 0.9 },
+  underframeBox: { color: "#4b4744", roughness: 0.85 },
+  engine: { color: "#33312f", roughness: 0.85 },
+  tank: { color: "#575450", roughness: 0.8 },
 };
 
-interface Window {
-  box: PxBox;
-  /** Frosted glass (a toilet). */
-  frosted?: boolean;
-  /** A drop light's sash bar, its lower edge as a native row. */
-  sash?: number;
+/** A span [d0, d1] behind the front buffers' faces. */
+type Span = readonly [number, number];
+interface Window { d: Span; y?: Span; kind?: "frosted" | "blind" | "cab" | "narrow" }
+interface Door {
+  d: Span;
+  /** Its leaves' windows. */
+  lights: readonly Span[];
+  /** The motor car's and the baggage room's red double leaves, which stay shut; else a coach's one grey leaf. */
+  baggage?: boolean;
+  /** Its steps: a rung ladder, or a coach's pod (the Btx's front one between wide cheeks). */
+  steps: "ladder" | "pod" | "widePod";
 }
 
 interface CarLayout {
-  key: string;
-  map: SideMap;
   /** Length over buffers. */
   length: number;
-  /** Half the XML section's width, scaled to the published 2.85 m. */
-  kZ: number;
-  section: Pt[];
-  /** The body's ends (source x), the cab ends' profiles and the bands. */
-  plan: Pt[];
-  top: Pt[];
-  bottom: Pt[];
-  bands: Array<[number, number, string]>;
-  /** Cab ends: the nose volume's span (source x) and its front-view canvas. */
-  cabs: Array<{ x0: number; x1: number; top: Pt[]; bottom: Pt[]; plan: Pt[]; e: number; face: { lean: [number, number, number, number]; screen: [number, number, number, number] } }>;
-  windows: Window[];
-  /** The doors; a baggage room's or a crew door (narrower than 0.8 m of native width) stays shut. */
-  doors: Array<{ box: PxBox; glass: PxBox; rails: number[]; baggage?: boolean }>;
-  grilles: PxBox[];
-  louvres: PxBox[];
-  lines: Array<{ box: PxBox; mat: string }>;
-  numerals: Array<{ text: string; u: number }>;
-  bogies: { x: [number, number]; wb: number; motor: boolean };
-  /** Gangway ends (e = +1 the +X end). */
-  gangways: number[];
-  /** The buffer beams' inner faces (source x) at each end. */
-  beams: { front: number; rear: number };
+  /** The body's foot. */
+  foot: number;
+  roof: Pt[];
+  /** Cab ends (+1 the +X end); the others are flat, with a gangway. */
+  cabs: readonly number[];
+  gangways: readonly number[];
+  windows: readonly Window[];
+  windowY: Span;
+  /** Drop lights: the sash bar's lower edge. */
+  sash?: number;
+  doors: readonly Door[];
+  /** Louvred openings in the side. */
+  grilles: readonly Span[];
+  /** The first-class car's yellow line over the windows. */
+  line?: Span;
+  numerals: ReadonlyArray<{ text: string; d: number }>;
+  bogies: { d: readonly [number, number]; wb: number; motor: boolean };
+  /** The boxes under a trailer's floor: d0, d1, foot. */
+  boxes: ReadonlyArray<readonly [number, number, number]>;
 }
 
-/**
- * Heights: vlakosimdb's roof (3.5 m on the motor car, 3.6 m on the trailers) is
- * low against photographs (the motor car's roof 3.7 m, scaled from the buffers'
- * 1.75 m spacing on photo-mdmot-3038-front-mateszalka-1996.jpg, its lamp band 1.3
- * to 1.9 m against the XML's 1.2 to 1.7 m): every source height is scaled by
- * 1.07; buffers, bogies and the underframe keep their mechanical heights.
- */
+/** vlakosimdb's heights against the photographs: its roofs and windows are 1.07 times too low (the comparison undoes it). */
 export const MDMOT_K_Y = 1.07;
-const K_Y = MDMOT_K_Y;
-const K_Z_MOTOR = MDMOT_WIDTH / 2.8;
 /** The motor car's width scale (its XML section is 2.8 m wide), for the comparison. */
-export const MDMOT_K_Z = K_Z_MOTOR;
-const K_Z_TRAILER = MDMOT_WIDTH / 2.9;
+export const MDMOT_K_Z = MDMOT_WIDTH / 2.8;
 
-/** The motor car's XML section, centred (vlakosimdb's is 0.1 m off), at the published width. */
-const MOTOR_SECTION: Pt[] = ([[-1.0, 0.2], [1.0, 0.2], [1.4, 0.6], [1.4, 3.0], [1.3, 3.2], [1.1, 3.4], [0.9, 3.5], [0.7, 3.7], [0.6, 3.9], [-0.6, 3.9], [-0.7, 3.7], [-0.9, 3.5], [-1.1, 3.4], [-1.3, 3.2], [-1.4, 3.0], [-1.4, 0.6]] as Pt[]).map(([z, y]): Pt => [z * K_Z_MOTOR, y * K_Y]);
-/** The trailers' XML section (Ax), centred, at the published width. */
-const TRAILER_SECTION: Pt[] = ([[-0.95, 0.2], [0.95, 0.2], [1.45, 0.7], [1.45, 3.2], [0.95, 3.5], [0, 3.6], [-0.95, 3.5], [-1.45, 3.2], [-1.45, 0.7]] as Pt[]).map(([z, y]): Pt => [z * K_Z_TRAILER, y * K_Y]);
+/** The end walls of the coaches stand 0.70 m behind the buffer faces. */
+const END_WALL = 0.7;
+/** The red ring round a coach's end, and where its roof reaches the crown. */
+const END_RING = 0.96;
 
-/** The cab front's paint (x_both of the MDmot, x_dec of the Btx): beam, the cream lamp band, red, the roof. */
-const NOSE_BANDS: Array<[number, number, string]> = ([[0.4, 1.2, "beam"], [1.2, 1.7, "cream"], [1.7, 1.8, "orange"], [1.8, 2.9, "red"], [2.9, 3.9, "roof"]] as Array<[number, number, string]>).map(([a, b, m]) => [a * K_Y, b * K_Y, m]);
-
-/**
- * A cab front of the MDmot type at source x `xf` (the face at buffer-beam
- * height), facing direction d (-1: the cab is at the BMP's left, x decreasing).
- * The XML profile: vertical to 1.2 m, leaning forward 0.1 m to 1.9 m, back to
- * the windscreen's top at 2.9 m (0.2 m behind the face) and to the roof.
- */
-function cabFront(xf: number, d: number, roofY: number) {
-  const at = (dx: number) => xf - d * dx;
-  const lean = (y: number) => (y <= 1.9 ? -0.1 * ((y - 1.2) / 0.7) : -0.1 + 0.3 * ((y - 1.9) / 1.0));
-  const roofX = 0.1 + ((roofY - 2.9) / 0.6) * 0.3;
-  // stations at the bands' edges keep each band's clamped ring on its plane
-  const top: Pt[] = [[at(-0.1), 1.9], [at(0.1), 2.9], [at(roofX), roofY], [at(0.5), roofY]];
-  const bottom: Pt[] = [[at(-0.1), 1.85], [at(lean(1.8)), 1.8], [at(lean(1.7)), 1.7], [at(0), 1.2], [at(0.001), 0.4], [at(0.5), 0.4]];
-  const plan: Pt[] = [[at(-0.1), 1.25], [at(0.05), 1.36], [at(0.3), 1.4], [at(0.5), 1.4]];
-  const sort = (p: Pt[]) => [...p].sort((a, b) => a[0] - b[0]);
-  return {
-    x0: Math.min(at(-0.1), at(0.5)),
-    x1: Math.max(at(-0.1), at(0.5)),
-    top: sort(top),
-    bottom: sort(bottom),
-    plan: sort(plan),
-    // the lower face leaning forward (y 1.2..1.9) and the windscreen's plane (1.9..2.9)
-    face: { lean: [at(0), 1.2, at(-0.1), 1.9] as [number, number, number, number], screen: [at(-0.1), 1.9, at(0.1), 2.9] as [number, number, number, number] },
-  };
-}
-
-/** The motor car: 15.52 m over buffers, the BMP's x -0.26 .. 15.26 m (body 0.6 .. 14.4 m). */
-const MOTOR_MAP: SideMap = { x0: 15.26, H: 4, kY: K_Y };
-/** Ax and Bx: 22.40 m over buffers, x -0.2 .. 22.2 m. */
-const TRAILER_MAP: SideMap = { x0: 22.2, H: 4, kY: K_Y };
-/** Btx: its cab at the BMP's right; 22.06 m over buffers, x -0.1 .. 21.96 m, mirrored so the cab is at +X. */
-const BTX_MAP: SideMap = { x0: -0.1, H: 4, k: -1, kY: K_Y };
-
-const motorCabs = () => {
-  const a = cabFront(0.7, -1, 3.5);
-  const b = cabFront(14.3, 1, 3.5);
-  return [{ ...a, e: 1 }, { ...b, e: -1 }];
-};
-
-/** Ax and Bx z_both: the window frames' columns, rows 9..20, the drop lights' sash bars at row 15. */
-const TRAILER_WINDOW_COLUMNS: Array<[number, number]> = [[21, 30], [34, 44], [49, 60], [65, 76], [81, 92], [97, 108], [112, 123], [128, 139], [144, 155], [160, 171], [176, 186], [190, 199]];
-const trailerWindows = (frostedFirst: boolean): Window[] =>
-  TRAILER_WINDOW_COLUMNS.map(([a, b], i) => ({ box: [a, 9, b, 20] as PxBox, sash: 15, ...(frostedFirst && i === 0 ? { frosted: true } : {}) }));
-
-const trailerDoors = (): CarLayout["doors"] => [
-  { box: [10, 8, 18, 28], glass: [11, 9, 17, 20], rails: [9.5, 18.5] },
-  { box: [202, 8, 210, 28], glass: [203, 9, 209, 20], rails: [201.5, 210.5] },
-];
-
-function trailer(key: string, frosted: boolean, cls: string): CarLayout {
-  return {
-    key,
-    map: TRAILER_MAP,
-    length: 22.4,
-    kZ: K_Z_TRAILER,
-    section: TRAILER_SECTION,
-    plan: [[0.5, 1.45 * K_Z_TRAILER], [21.5, 1.45 * K_Z_TRAILER]],
-    top: [],
-    bottom: [[0.5, 1.0], [21.5, 1.0]],
-    bands: [[1.0, 3.3, "red"], [3.3, 3.6, "roof"]],
-    cabs: [],
-    windows: trailerWindows(frosted),
-    doors: trailerDoors(),
-    grilles: [],
-    louvres: [],
-    lines: [{ box: [21, 7, 199, 8], mat: "yellow" }],
-    numerals: [{ text: cls, u: 32.5 }, { text: cls, u: 188.5 }],
-    bogies: { x: [3.25, 18.75], wb: 2.5, motor: false },
-    gangways: [1, -1],
-    beams: { front: 0.5, rear: 21.5 },
-  };
-}
+/** Ax and Bx, alike end for end: twelve windows, a door at each end. */
+const trailer = (cls: string, first: boolean): CarLayout => ({
+  length: 22.4,
+  foot: TRAILER_SOLE,
+  roof: TRAILER_ROOF,
+  cabs: [],
+  gangways: [1, -1],
+  windows: ([[2.3, 3.2], [3.6, 4.62], [5.12, 6.16], [6.67, 7.71], [8.28, 9.32], [9.88, 10.92], [11.48, 12.52], [13.08, 14.12], [14.69, 15.73], [16.24, 17.28], [17.78, 18.8], [19.2, 20.1]] as const).map((d, i): Window => ({ d, ...(!first && i === 0 ? { kind: "frosted" } : {}) })),
+  windowY: [2.0, 2.95],
+  sash: 2.48,
+  doors: [{ d: [1.2, 2.0], lights: [[1.36, 1.84]], steps: "pod" }, { d: [20.4, 21.2], lights: [[20.56, 21.04]], steps: "pod" }],
+  grilles: [],
+  ...(first ? { line: [2.06, 20.34] as Span } : {}),
+  numerals: [{ text: cls, d: 3.4 }, { text: cls, d: 19.0 }],
+  bogies: { d: [3.45, 18.95], wb: 2.5, motor: false },
+  boxes: [[6.9, 8.5, 0.45], [9.2, 11.3, 0.4], [13.6, 14.7, 0.55]],
+});
 
 const LAYOUTS: Record<MdmotUnit, CarLayout> = {
   motorCar: {
-    key: "mav_mdmot",
-    map: MOTOR_MAP,
     length: 15.52,
-    kZ: K_Z_MOTOR,
-    section: MOTOR_SECTION,
-    plan: [[1.2, 1.4 * K_Z_MOTOR], [13.8, 1.4 * K_Z_MOTOR]],
-    // the roof hump over the radiators (XML x 4.6 .. 6.3, 3.8 m)
-    top: [[1.2, 3.5], [4.6, 3.5], [4.9, 3.8], [6.0, 3.8], [6.3, 3.5], [13.8, 3.5]],
-    bottom: [[1.2, 0.4], [1.5, 0.4], [1.6, 0.9], [13.4, 0.9], [13.5, 0.4], [13.8, 0.4]],
-    bands: [[0.4, 1.0, "sill"], [1.0, 2.9, "red"], [2.9, 3.9, "roof"]],
-    cabs: motorCabs(),
-    // z_both: the cab windows, the compartment windows by the cab doors, the machine room's windows
-    windows: [12, 30, 48, 72, 95, 117, 133].map((u, i): Window => ({ box: [u, 12, [17, 33, 55, 78, 102, 120, 138][i]!, 19] as PxBox })),
-    doors: [
-      { box: [23, 11, 28, 29], glass: [24, 12, 27, 19], rails: [28.5] },
-      { box: [122, 11, 127, 29], glass: [123, 12, 126, 19], rails: [121.5] },
-    ],
-    grilles: [[58, 12, 69, 19], [81, 12, 92, 19]],
-    // the radiator louvres on the hump's and the roof's sides
-    louvres: [[46, 5.3, 54, 10], [55, 5.3, 63, 10], [67, 5.3, 74, 10]],
-    lines: [],
-    numerals: [],
-    bogies: { x: [3.475, 11.525], wb: 2.4, motor: true },
+    foot: SOLE,
+    roof: MOTOR_ROOF,
+    cabs: [1, -1],
     gangways: [],
-    beams: { front: 1.2, rear: 13.8 },
-  },
-  trailerAx: trailer("mav_ax", false, "1"),
-  trailerBx: trailer("mav_bx", true, "2"),
-  drivingTrailer: {
-    key: "mav_btx",
-    map: BTX_MAP,
-    length: 22.06,
-    kZ: K_Z_TRAILER,
-    section: TRAILER_SECTION,
-    plan: [[0.6, 1.45 * K_Z_TRAILER], [20.8, 1.45 * K_Z_TRAILER]],
-    top: [],
-    bottom: [[0.6, 1.0], [20.4, 1.0], [20.5, 0.4], [20.8, 0.4]],
-    bands: [[1.0, 3.3, "red"], [3.3, 3.6, "roof"]],
-    cabs: [{ ...cabFront(21.3, 1, 3.6), e: 1 }],
+    // cab windows, and the machine room's three; the two wide ones between are blinds
     windows: [
-      ...[22, 35, 51, 67, 83, 99, 115, 131].map((u, i): Window => ({ box: [u, 9, u + (i === 0 ? 9 : 10), 20] as PxBox, sash: 15, ...(i === 0 ? { frosted: true } : {}) })),
-      // the baggage room's window and the cab's side window
-      { box: [173, 12, 180, 19] },
-      { box: [203, 10, 208, 20] },
+      { d: [1.175, 1.945], kind: "cab" },
+      { d: [5.12, 5.73], kind: "narrow" }, { d: [6.05, 7.16], kind: "blind" }, { d: [7.45, 8.06], kind: "narrow" }, { d: [8.38, 9.48], kind: "blind" }, { d: [9.8, 10.41], kind: "narrow" },
+      { d: [13.575, 14.345], kind: "cab" },
     ],
+    windowY: [2.271, 2.927],
     doors: [
-      { box: [11, 8, 19, 28], glass: [12, 9, 18, 20], rails: [10.5, 19.5] },
-      { box: [147, 8, 155, 28], glass: [148, 9, 154, 20], rails: [146.5, 155.5] },
-      // the baggage room's double door
-      { box: [184, 9, 195, 28], glass: [185, 12, 188, 19], rails: [189.5], baggage: true },
+      { d: [2.48, 3.67], lights: [[2.66, 2.95], [3.23, 3.53]], baggage: true, steps: "ladder" },
+      { d: [11.85, 13.04], lights: [[11.99, 12.29], [12.57, 12.86]], baggage: true, steps: "ladder" },
     ],
-    grilles: [[164, 10, 171, 20]],
-    louvres: [],
-    lines: [{ box: [22, 7, 146, 8], mat: "yellow" }],
-    numerals: [{ text: "2", u: 32.5 }, { text: "2", u: 143.5 }],
-    bogies: { x: [3.1, 18.6], wb: 2.5, motor: false },
+    grilles: [],
+    numerals: [],
+    bogies: { d: [3.735, 11.785], wb: 2.4, motor: true },
+    boxes: [],
+  },
+  trailerAx: trailer("1", true),
+  trailerBx: trailer("2", false),
+  drivingTrailer: {
+    length: 22.06,
+    foot: TRAILER_SOLE,
+    roof: TRAILER_ROOF,
+    cabs: [1],
     gangways: [-1],
-    beams: { front: 21.3, rear: 0.6 },
+    windows: [
+      { d: [1.175, 2.03], kind: "cab" },
+      { d: [3.98, 4.61], y: [2.23, 2.96], kind: "narrow" },
+      ...[7.84, 9.505, 11.17, 12.835, 14.5, 16.165, 17.83].map((d): Window => ({ d: [d, d + 1.04] })),
+      { d: [19.2, 20.05], kind: "frosted" },
+    ],
+    windowY: [2.0, 2.95],
+    sash: 2.48,
+    doors: [
+      { d: [2.56, 3.72], lights: [[2.7, 3.0], [3.29, 3.59]], baggage: true, steps: "ladder" },
+      { d: [6.55, 7.37], lights: [[6.72, 7.2]], steps: "widePod" },
+      { d: [20.21, 21.03], lights: [[20.38, 20.86]], steps: "pod" },
+    ],
+    grilles: [[4.84, 5.47]],
+    numerals: [{ text: "2", d: 7.6 }, { text: "2", d: 19.03 }],
+    bogies: { d: [3.46, 18.96], wb: 2.5, motor: false },
+    boxes: [[9.28, 11.46, 0.4], [13.8, 14.81, 0.55]],
   },
 };
 
@@ -275,22 +214,41 @@ export function mdmotLength(unit: MdmotUnit): number {
   return LAYOUTS[unit].length;
 }
 
-export const MDMOT_MAPS: Record<MdmotUnit, SideMap> = { motorCar: MOTOR_MAP, trailerAx: TRAILER_MAP, trailerBx: TRAILER_MAP, drivingTrailer: BTX_MAP };
+/**
+ * The native side BMP's columns for the comparison: the motor car's left end, 0.26 m off its canvas,
+ * is the hump's, at -X (the photographs' leading cab is the other one).
+ */
+export const MDMOT_MAPS: { motorCar: SideMap } = { motorCar: { x0: -0.26, H: 4, k: -1, kY: MDMOT_K_Y } };
 
-/** A car's volumes in body metres: the body, then each cab's nose. */
+/** A box over d behind the front buffers and y, in the coach's source metres. */
+const boxOf = (L: CarLayout, d: Span, y: Span): Box => ({ x0: L.length - d[1], x1: L.length - d[0], y0: y[0], y1: y[1] });
+
+/** A car's body: side walls and roof between its cabs, the roof starting behind each dome; then a coach's red end rings. */
 function volumesMdmot(L: CarLayout): Volume[] {
-  const B = (x: number) => bOf(L.map, x);
-  const asc = (pts: Pt[]) => pts.map(([x, y]): Pt => [B(x), y * K_Y]).sort((a, b) => a[0] - b[0]);
-  const ascPlan = (pts: Pt[]) => pts.map(([x, h]): Pt => [B(x), h]).sort((a, b) => a[0] - b[0]);
+  const crown = L.roof[L.roof.length - 1]![0];
+  const half: Pt[] = [[-HALF_W, L.foot], [HALF_W, L.foot], ...L.roof.map(([y, z]): Pt => [z, y])];
+  const section: Pt[] = [...half, ...[...L.roof].reverse().map(([y, z]): Pt => [-z, y])];
+  const front = L.cabs.includes(1), rear = L.cabs.includes(-1);
+  const [x0, x1] = [rear ? CAB_JOIN : END_RING, L.length - (front ? CAB_JOIN : END_RING)];
+  const shut = GUTTER + 0.001;
+  // a coach's roof falls over its last half metre
+  const fall: Pt[] = [[END_WALL, crown - 0.24], [0.78, crown - 0.13], [END_RING, crown - 0.035], [1.2, crown]];
+  const cabTop: Pt[] = [[CAB_JOIN, shut], [DOME_JOIN - 0.001, shut], [DOME_JOIN, crown]];
+  const mirror = (p: Pt[]): Pt[] => p.map(([x, y]): Pt => [L.length - x, y]).reverse();
+  const inside = fall.slice(2);
   const body: Volume = {
     name: "body",
-    section: L.section,
-    plan: ascPlan(L.plan),
-    ...(L.top.length ? { top: asc(L.top) } : {}),
-    bottom: asc(L.bottom),
-    bands: L.bands.map(([a, b, mat]): [number, number, string] => [a * K_Y, b * K_Y, mat]),
+    section,
+    plan: [[x0, HALF_W], [x1, HALF_W]],
+    top: [...(rear ? cabTop : inside), ...mirror(front ? cabTop : inside)],
+    bands: [...(L.foot === SOLE ? [[SOLE, 1.148, "sill"] as [number, number, string]] : []), [L.foot === SOLE ? 1.148 : L.foot, GUTTER, "red"], [GUTTER, crown, "roof"]],
   };
-  return [body, ...L.cabs.map((cab): Volume => ({ name: "nose", section: L.section, plan: ascPlan(cab.plan.map(([x, h]): Pt => [x, h * L.kZ])), top: asc(cab.top), bottom: asc(cab.bottom), bands: NOSE_BANDS }))];
+  const ring = (e: number): Volume => {
+    const plan: Pt[] = [[END_WALL, 1.375], [0.76, 1.415], [0.83, HALF_W], [END_RING, HALF_W]];
+    const top = fall.slice(0, 3);
+    return { name: "end", section, plan: e < 0 ? plan : mirror(plan), top: e < 0 ? top : mirror(top), bands: [[L.foot, crown, "red"]] };
+  };
+  return [body, ...L.gangways.map(ring)];
 }
 
 /** A car of the MAV MDmot set, or the full train. */
@@ -307,43 +265,42 @@ export function mavMdmot(params?: ParamValues): MeshBuilder {
 function drawCar(c: Coach, unit: MdmotUnit, covered: readonly number[]): void {
   const L = LAYOUTS[unit];
   const m = c.m;
-  const B = (x: number) => bOf(L.map, x);
-  const vols = volumesMdmot(L);
-  const body = vols[0]!;
-  const noses = vols.slice(1);
+  const tip = L.length / 2;
+  const btx = unit === "drivingTrailer";
+  const [body, ...rings] = volumesMdmot(L) as [Volume, ...Volume[]];
   // the passenger doors open through doorways, so an open one shows the interior (doors.ts)
-  body.openings = [1, -1].flatMap((s) => L.doors.filter((d) => !passengerDoorShut(d)).map((d) => c.doorOpening(s, sideBox(L.map, d.box), 0.025)));
+  body.openings = [1, -1].flatMap((s) => L.doors.filter((d) => !d.baggage).map((d) => c.doorOpening(s, boxOf(L, d.d, DOOR_Y), DOOR_SEAM)));
   m.scope("body", () => {
     c.volume(body);
-    noses.forEach((nose, i) => m.scope(L.cabs.length > 1 ? `cab ${i + 1}` : "cab", () => c.volume(nose)));
-    for (const s of [1, -1]) m.scope(s > 0 ? "right side" : "left side", () => sideWork(c, body, L, s));
+    rings.forEach((v, i) => m.scope(`end ${i + 1}`, () => c.volume(v)));
+    for (const s of [1, -1]) m.scope(s > 0 ? "right side" : "left side", () => sideWork(c, body, L, unit, s));
   });
-  L.cabs.forEach((cab, i) => m.scope(i === 0 ? "front end" : "rear end", () => cabEnd(c, L, cab)));
-  for (const e of L.gangways) m.scope(e > 0 ? "front end" : "rear end", () => gangwayEnd(c, body, L, e, !covered.includes(e)));
+  for (const e of [1, -1]) m.scope(e > 0 ? "front end" : "rear end", () => {
+    if (L.cabs.includes(e)) {
+      mdmotCab(m, { e, tip, btx });
+      mdmotCabFoot(m, { e, tip, btx });
+    } else gangwayEnd(m, L, e, !covered.includes(e));
+  });
   m.scope("buffers", () => {
-    for (const e of [1, -1]) {
-      const ends = [B(L.beams.front), B(L.beams.rear)];
-      const beam = e > 0 ? Math.max(...ends) : Math.min(...ends);
-      const head = e > 0 ? L.length : 0;
-      m.scope(e > 0 ? "front" : "rear", () => {
-        m.scope("buffer beam", () => blockX(m, "beam", c.X(head) - e * 0.62, c.X(beam) - e * 0.05, 0.78, 1.28, -1.3, 1.3));
-        c.buffers(e, head, head - e * 0.62, 1.04);
-        c.coupling(e, head, head - e * 0.62, 1.04);
-      });
-    }
+    for (const e of [1, -1]) m.scope(e > 0 ? "front" : "rear", () => {
+      const beam = L.cabs.includes(e) ? 0.69 : 0.62;
+      mdmotBuffers(m, e, tip, beam, unit === "motorCar", btx && e > 0);
+      mdmotCoupling(m, e, tip, beam);
+    });
   });
-  if (unit === "motorCar") m.scope("roof equipment", () => motorRoof(c, L));
+  m.scope("roof equipment", () => (unit === "motorCar" ? motorRoof(c, body) : trailerRoof(m, L)));
   m.scope("running gear", () => {
-    L.bogies.x.forEach((x, i) => m.scope(`bogie ${i + 1}`, () => unitBogie(c, c.X(B(x)), { wb: L.bogies.wb, r: 0.46, motor: L.bogies.motor, top: unit === "motorCar" ? 0.9 : 1.0, frame: 1.0 })));
+    const top = L.foot;
+    L.bogies.d.forEach((d, i) => m.scope(`bogie ${i + 1}`, () => mdmotBogie(c, tip - d, { wb: L.bogies.wb, motor: L.bogies.motor, top })));
     m.scope("underframe", () => {
-      const mid = L.length / 2;
-      if (unit === "motorCar") {
-        // the engine and transmission under the machine room, the fuel tank
-        m.scope("transmission", () => block(m, "engine", c.X(mid - 1.4), c.X(mid + 1.4), 0.35, 0.9, -0.9, 0.9));
-        m.scope("fuel tank", () => block(m, "engine", c.X(mid - 1.0), c.X(mid + 1.0), 0.4, 0.9, -1.3, -0.95));
-      } else {
-        m.scope("battery boxes", () => block(m, "beam", c.X(mid - 2.6), c.X(mid - 0.8), 0.45, 1.0, -1.25, 1.25));
-        m.scope("water tank", () => m.sweep("engine", "x", ngon(10, 0.32, 0, 0, 0.66), c.X(mid + 0.6), ngon(10, 0.32, 0, 0, 0.66), c.X(mid + 3.0)));
+      if (unit === "motorCar") motorUnderframe(m, top);
+      else trailerUnderframe(m, top, tip - L.length + 1.0, tip - (btx ? 1.2 : 1.0), L.boxes.map(([d0, d1, y]) => [tip - d1, tip - d0, y] as const));
+    });
+    m.scope("steps", () => {
+      for (const s of [1, -1]) for (const door of L.doors) {
+        const [x0, x1] = [tip - door.d[1], tip - door.d[0]];
+        if (door.steps === "ladder") ladder(m, "underframeBox", s, x0 + 0.2, x1 - 0.2, 0.45, top - 0.004, 3);
+        else stepPod(m, s, x0, x1, top, door.steps === "widePod");
       }
     });
   });
@@ -387,7 +344,7 @@ const gangwayJoint = (slots: readonly MdmotSlot[], k: number): boolean => gangwa
 const COUPLER_Y = 1.04;
 /** Between two gangway ends the bellows spans the end walls, 0.70 m behind the buffer faces. */
 const WALL = 0.7;
-const GANGWAY_BELLOWS: Array<[number, number]> = [[-0.8, 1.3], [0.8, 1.3], [0.8, 3.7], [-0.8, 3.7]];
+const GANGWAY_BELLOWS: Array<[number, number]> = [[-0.76, 1.12], [0.76, 1.12], [0.76, 3.44], [-0.76, 3.44]];
 /** Where a cab is coupled, a small bellows round the screw couplings. */
 const COUPLER_BELLOWS: Array<[number, number]> = [[-0.2, 0.9], [0.2, 0.9], [0.2, 1.15], [-0.2, 1.15]];
 const MAX_BEND_DEG = 10;
@@ -432,159 +389,247 @@ function train(n: number): MeshBuilder {
   return m;
 }
 
+/** The doors' height, sill to head, and the width of the seam round a coach's. */
+const DOOR_Y: Span = [1.16, 3.06];
+const DOOR_SEAM = 0.022;
+
+/** A bent handrail standing off side s at source x. */
+function pipeRail(c: Coach, s: number, x: number, y0: number, y1: number): void {
+  const z = s * (HALF_W + 0.065), w = s * (HALF_W - 0.01), X = c.X(x);
+  c.m.rod("rail", [X, y0, z], [X, y1, z], 0.015, 6);
+  for (const y of [y0 + 0.01, y1 - 0.01]) c.m.rod("rail", [X, y, w], [X, y, z], 0.015, 5, false);
+}
+
 /** Windows, doors, grilles, lines and markings on side s. */
-/** A door that stays shut: the baggage room's, or one narrower than 0.8 m (a crew door). */
-function passengerDoorShut(d: CarLayout["doors"][number]): boolean {
-  return !!d.baggage || d.box[2] - d.box[0] < 8;
-}
-
-function sideWork(c: Coach, v: Volume, L: CarLayout, s: number): void {
+function sideWork(c: Coach, v: Volume, L: CarLayout, unit: MdmotUnit, s: number): void {
   const m = c.m;
-  const box = (b: PxBox) => sideBox(L.map, b);
-  m.scope("windows", () =>
-    L.windows.forEach((w, i) =>
-      m.scope(`window ${i + 1}`, () => c.window(v, s, box(w.box), { fw: 0.08, ...(w.frosted ? { glass: "frosted" } : {}), ...(w.sash !== undefined ? { sash: L.map.H - w.sash / 10 } : {}) })),
-    ),
-  );
-  m.scope("doors", () =>
-    L.doors.forEach((d, i) =>
-      m.scope(`door ${i + 1}`, () => {
-        // a passenger door: one sliding plug leaf toward the car's middle, its window
-        // riding on it (doors.ts); the baggage room's and the crew doors stay shut
-        const b = box(d.box);
-        if (passengerDoorShut(d)) {
-          c.door(v, s, b, "doorGrey", { seam: 0.025 });
-          m.scope("window", () => c.window(v, s, box(d.glass), { fw: 0.05 }));
-          return;
-        }
-        c.door(v, s, b, "doorGrey", {
-          seam: 0.025,
-          opens: { kind: "plug", leaves: 1, toward: c.X((b.x0 + b.x1) / 2) < 0 ? "high" : "low" },
-          leafWork: (clip) => {
-            const w = clip(box(d.glass));
-            if (w) c.m.scope("window", () => c.window(v, s, w, { fw: 0.05 }));
-          },
-        });
-        m.scope("handrails", () => {
-          for (const u of d.rails) {
-            const b = box([u - 0.5, 13, u + 0.5, 28]);
-            c.handrail(v, s, (b.x0 + b.x1) / 2, b.y0, b.y1);
+  const box = (d: Span, y: Span) => boxOf(L, d, y);
+  const motor = unit === "motorCar";
+  const blinds = L.windows.filter((w) => w.kind === "blind");
+  m.scope("windows", () => {
+    L.windows.filter((w) => w.kind !== "blind").forEach((w, i) => m.scope(`window ${i + 1}`, () => {
+      const y = w.y ?? L.windowY;
+      if (w.kind === "cab") {
+        // two lights, the post at a third from the front
+        const b = box(w.d, [2.274, 3.055]);
+        const front = L.length - (w.d[0] + w.d[1]) / 2 > L.length / 2;
+        const post = front ? b.x1 - (b.x1 - b.x0) * 0.36 : b.x0 + (b.x1 - b.x0) * 0.36;
+        c.window(v, s, b, { frame: "rubber", glass: "cabGlass", fw: 0.02, round: 0.05, thin: true });
+        m.scope("post", () => c.sidePanel(v, "frame", s, { x0: post - 0.018, x1: post + 0.018, y0: b.y0 + 0.02, y1: b.y1 - 0.02 }, 0.02, 0.018));
+        return;
+      }
+      const narrow = w.kind === "narrow";
+      c.window(v, s, box(w.d, y), {
+        frame: motor ? "rubber" : "frame", fw: motor ? 0.022 : 0.032, round: 0.075, thin: true,
+        ...(w.kind === "frosted" ? { glass: "frosted" } : {}), ...(!narrow && L.sash ? { sash: L.sash } : {}),
+      });
+    }));
+  });
+  if (blinds.length || L.grilles.length) m.scope("grilles", () => {
+    [...blinds.map((w) => box(w.d, L.windowY)), ...L.grilles.map((d) => box(d, [2.2, 2.97]))].forEach((b, i) => m.scope(`grille ${i + 1}`, () => {
+      c.roundPanel(v, "rubber", s, b, 0.06, 0.004, 0, 2, true);
+      c.sidePanel(v, "grille", s, { x0: b.x0 + 0.03, x1: b.x1 - 0.03, y0: b.y0 + 0.03, y1: b.y1 - 0.03 }, 0.009, 0.004);
+      // the machine room's blinds have upright slats, the baggage room's grille level ones
+      const upright = blinds.length > 0, n = upright ? 11 : 9;
+      for (let k = 0; k < n; k++) {
+        const t = (k + 0.5) / n;
+        const [x, y] = [b.x0 + 0.03 + (b.x1 - b.x0 - 0.06) * t, b.y0 + 0.03 + (b.y1 - b.y0 - 0.06) * t];
+        const q = upright ? { x0: x - 0.016, x1: x + 0.016, y0: b.y0 + 0.04, y1: b.y1 - 0.04 } : { x0: b.x0 + 0.04, x1: b.x1 - 0.04, y0: y - 0.016, y1: y + 0.016 };
+        const z = s * (HALF_W + 0.012);
+        m.facets("louvre", [[c.X(q.x0), q.y0, z], [c.X(q.x1), q.y0, z], [c.X(q.x1), q.y1, z], [c.X(q.x0), q.y0, z], [c.X(q.x1), q.y1, z], [c.X(q.x0), q.y1, z]], [0, 0, s]);
+      }
+    }));
+  });
+  m.scope("doors", () => L.doors.forEach((d, i) => m.scope(`door ${i + 1}`, () => (d.baggage ? doubleDoor(c, v, L, d, s) : coachDoor(c, v, L, d, s)))));
+  if (motor) m.scope("roof louvres", () => {
+    for (const [i, [d0, d1]] of ([[9.94, 10.78], [8.99, 9.83], [7.91, 8.7]] as const).entries()) m.scope(`louvre ${i + 1}`, () => {
+      const b = box([d0, d1], [3.16, 3.7]);
+      const zAt = (y: number, out: number) => s * (sectionHalf(v.section, y) + out);
+      const strip = (mat: string, x0: number, x1: number, y0: number, y1: number, out: number, wall?: number) => {
+        const ys = [y0, ...MOTOR_ROOF.map(([y]) => y).filter((y) => y > y0 + 0.01 && y < y1 - 0.01), y1];
+        for (let k = 0; k + 1 < ys.length; k++) {
+          const [p, q] = [ys[k]!, ys[k + 1]!].map((y) => [y, zAt(y, out)] as const) as [readonly [number, number], readonly [number, number]];
+          m.facets(mat, [[x0, ...p], [x1, ...p], [x1, ...q], [x0, ...p], [x1, ...q], [x0, ...q]], [0, 0.4, s]);
+          if (wall !== undefined) for (const [x, n] of [[x0, -1], [x1, 1]] as const) {
+            const [pi, qi] = [zAt(p[0], wall), zAt(q[0], wall)];
+            m.facets(mat, [[x, ...p], [x, ...q], [x, q[0], qi], [x, ...p], [x, q[0], qi], [x, p[0], pi]], [n, 0, 0]);
           }
-        });
-        m.scope("step", () => {
-          const b = box(d.box);
-          for (const y of [0.6, 0.85]) block(m, "beam", c.X(b.x0) + 0.05, c.X(b.x1) - 0.05, y - 0.03, y, ...side(s, 1.15, 1.4));
-          for (const x of [b.x0 + 0.05, b.x1 - 0.08]) block(m, "beam", c.X(x), c.X(x) + 0.03, 0.5, 1.0, ...side(s, 1.15, 1.4));
-        });
-      }),
-    ),
-  );
-  m.scope("grilles", () => L.grilles.forEach((g, i) => m.scope(`grille ${i + 1}`, () => louvred(c, v, s, box(g), "grille"))));
-  m.scope("roof louvres", () => L.louvres.forEach((g, i) => m.scope(`louvre ${i + 1}`, () => c.sidePanel(v, "louvre", s, box(g), 0.008, 0.02))));
-  m.scope("lines", () => L.lines.forEach((l, i) => m.scope(`line ${i + 1}`, () => c.sidePanel(v, l.mat, s, box(l.box), 0.004, 0.003))));
-  m.scope("class numerals", () =>
-    L.numerals.forEach((n) => {
-      const b = box([n.u - 1, 10, n.u + 1, 16]);
-      c.numeral(v, s, n.text, (b.x0 + b.x1) / 2, b.y0, b.y1 - b.y0, 0.006, "marking");
-    }),
-  );
+          if (wall !== undefined && k === 0) m.facets(mat, [[x0, ...p], [x1, ...p], [x1, p[0], zAt(p[0], wall)], [x0, ...p], [x1, p[0], zAt(p[0], wall)], [x0, p[0], zAt(p[0], wall)]], [0, -1, 0]);
+          if (wall !== undefined && k + 2 === ys.length) m.facets(mat, [[x0, ...q], [x1, ...q], [x1, q[0], zAt(q[0], wall)], [x0, ...q], [x1, q[0], zAt(q[0], wall)], [x0, q[0], zAt(q[0], wall)]], [0, 1, 0]);
+        }
+      };
+      strip("louvre", c.X(b.x0), c.X(b.x1), b.y0, b.y1, 0.008);
+      // the slats stand off the opening between the posts
+      for (let k = 0; k < 5; k++) {
+        const [y0, y1] = [3.225 + k * 0.098, 3.252 + k * 0.098];
+        const ring: Pt[] = [[zAt(y0, 0), y0], [zAt(y0, 0.035), y0], [zAt(y1, 0.035), y1], [zAt(y1, 0), y1]];
+        m.sweep("roof", "x", ring, c.X(b.x0) + 0.02, ring, c.X(b.x1) - 0.02, false);
+      }
+      for (const x of [c.X(b.x0), c.X(b.x1) - 0.03]) strip("roof", x, x + 0.03, 3.15, 3.71, 0.04, -0.01);
+    });
+  });
+  if (L.line) m.scope("lines", () => c.sidePanel(v, "stripe", s, box(L.line!, [2.98, 3.05]), 0.004, 0.003));
+  m.scope("gutter", () => { const [a, b] = [c.X(v.plan[0]![0]), c.X(v.plan[1]![0])]; block(m, motor ? "roofSeam" : "seamRed", a + 0.01, b - 0.01, 3.082, 3.112, ...side(s, HALF_W - 0.01, HALF_W + 0.016)); });
+  m.scope("class numerals", () => L.numerals.forEach((n) => c.numeral(v, s, n.text, L.length - n.d, 2.42, 0.42, 0.006, "marking")));
+  m.scope("lettering", () => {
+    const mid = L.length - (motor ? 7.76 : unit === "drivingTrailer" ? 12.9 : 11.2);
+    const lines = motor
+      ? [{ text: "MAV", y: 1.78, h: 0.11 }, { text: "3038", y: 1.6, h: 0.11 }, { text: "MDmot", y: 1.42, h: 0.11 }]
+      : unit === "drivingTrailer" ? [{ text: "MAV", y: 1.66, h: 0.1 }, { text: "50 55 27-05 039-5", y: 1.5, h: 0.1 }, { text: "Btx", y: 1.34, h: 0.1 }]
+        : [{ text: "MAV", y: 1.6, h: 0.12 }];
+    c.inscription(v, s, mid, lines, 0.006, "marking");
+  });
+  if (motor) m.scope("fittings", () => {
+    // the filler's box on the sole bar and the round hatch over it
+    const x = c.X(L.length - 4.88);
+    block(m, "redDark", x - 0.16, x + 0.16, 1.152, 1.43, ...side(s, HALF_W - 0.01, HALF_W + 0.05));
+    const cx = c.X(L.length - 6.57), z = s * (HALF_W + 0.004);
+    const [o, r] = [ngon(16, 0.175, 0, cx, 1.6), ngon(16, 0.16, 0, cx, 1.6)];
+    m.facets("seamRed", o.flatMap((p, i) => { const j = (i + 1) % 16; return ([p, o[j]!, r[j]!, p, r[j]!, r[i]!] as Pt[]).map(([a, b]): [number, number, number] => [a, b, z]); }), [0, 0, s]);
+  });
+  if (unit === "drivingTrailer") m.scope("notice", () => c.sidePanel(v, "stripe", s, box([8.05, 8.42], [1.42, 1.86]), 0.004, 0.003));
 }
 
-/** A grille: a frame and horizontal slats. */
-function louvred(c: Coach, v: Volume, s: number, b: Box, mat: string): void {
-  c.sidePanel(v, "beam", s, b, 0.006, 0.02);
-  const n = Math.max(2, Math.round((b.y1 - b.y0) / 0.12));
-  for (let i = 0; i < n; i++) {
-    const y0 = b.y0 + 0.05 + ((b.y1 - b.y0 - 0.1) * i) / n;
-    c.sidePanel(v, mat, s, { x0: b.x0 + 0.05, x1: b.x1 - 0.05, y0, y1: y0 + ((b.y1 - b.y0 - 0.1) / n) * 0.55 }, 0.014, 0.006);
+/** The red double doors of the motor car and the baggage room: hairline seams, two narrow windows, a bent rail and handles. */
+function doubleDoor(c: Coach, v: Volume, L: CarLayout, d: Door, s: number): void {
+  const m = c.m;
+  const b = boxOf(L, d.d, DOOR_Y);
+  c.door(v, s, b, "red", { seam: 0.014 });
+  const mid = (b.x0 + b.x1) / 2;
+  m.scope("seam", () => c.sidePanel(v, "seamRed", s, { x0: mid - 0.008, x1: mid + 0.008, y0: b.y0 + 0.014, y1: b.y1 - 0.014 }, 0.013, 0.004));
+  d.lights.forEach((l, i) => m.scope(i ? `window ${i + 1}` : "window", () => {
+    const w = boxOf(L, l, [2.274, 2.94]), g = 0.02;
+    m.scope("frame", () => c.roundPanel(v, "rubber", s, w, 0.06, 0.014, 0, 2, true));
+    m.scope("glass", () => c.roundPanel(v, "glass", s, { x0: w.x0 + g, x1: w.x1 - g, y0: w.y0 + g, y1: w.y1 - g }, 0.04, 0.018, 0, 2, true));
+  }));
+  m.scope("handrail", () => pipeRail(c, s, mid + 0.07, 1.3, 2.26));
+  m.scope("handles", () => {
+    for (const y of [1.55, 2.12]) block(m, "rail", c.X(mid) - 0.12, c.X(mid) - 0.02, y, y + 0.03, ...side(s, HALF_W + 0.008, HALF_W + 0.045));
+    for (const x of [b.x0 - 0.02, b.x1 - 0.01]) for (const y of [1.3, 2.85]) block(m, "red", c.X(x), c.X(x) + 0.03, y, y + 0.09, ...side(s, HALF_W + 0.002, HALF_W + 0.025));
+  });
+}
+
+/** A coach's door: one grey leaf sliding toward the car's middle, its tall window riding on it, a yellow rail on each side. */
+function coachDoor(c: Coach, v: Volume, L: CarLayout, d: Door, s: number): void {
+  const m = c.m;
+  const b = boxOf(L, d.d, DOOR_Y);
+  c.door(v, s, b, "doorGrey", {
+    seam: DOOR_SEAM,
+    opens: { kind: "plug", leaves: 1, toward: c.X((b.x0 + b.x1) / 2) < 0 ? "high" : "low" },
+    leafWork: (clip) => {
+      const w = clip(boxOf(L, d.lights[0]!, [1.98, 2.92]));
+      if (w) c.m.scope("window", () => c.window(v, s, w, { frame: "rubber", fw: 0.022, round: 0.06, thin: true }));
+    },
+  });
+  m.scope("handrails", () => { for (const x of [b.x0 - 0.07, b.x1 + 0.07]) pipeRail(c, s, x, 1.25, 2.4); });
+}
+
+/** A coach's flat end: the gangway's rubber tubes round its door, tail lamps, the headstock. */
+function gangwayEnd(m: MeshBuilder, L: CarLayout, e: number, frame: boolean): void {
+  const f = new EndFrame(m, e, L.length / 2);
+  const W = END_WALL;
+  if (frame) m.scope("gangway", () => {
+    // three fat rubber tubes, and the footplate between them
+    const t = (l0: number, l1: number, y0: number, y1: number) => {
+      const r: Pt[] = [[l0 + 0.05, y0], [l1 - 0.05, y0], [l1, y0 + 0.05], [l1, y1 - 0.05], [l1 - 0.05, y1], [l0 + 0.05, y1], [l0, y1 - 0.05], [l0, y0 + 0.05]];
+      f.bar("rubber", 0.3, W + 0.02, r);
+    };
+    t(0.5, 0.74, 1.16, 3.18);
+    t(-0.74, -0.5, 1.16, 3.18);
+    t(-0.74, 0.74, 3.185, 3.42);
+    f.box("underframe", 0.3, W + 0.02, 1.13, 1.19, -0.49, 0.49);
+  });
+  m.scope("end door", () => {
+    f.box("seamRed", W - 0.012, W + 0.03, 1.2, 3.15, -0.47, 0.47);
+    f.box("doorGrey", W - 0.022, W + 0.02, 1.215, 3.135, -0.455, 0.455);
+  });
+  m.scope("end door window", () => {
+    f.box("rubber", W - 0.028, W + 0.01, 2.0, 2.9, -0.27, 0.27);
+    f.box("glass", W - 0.034, W + 0.005, 2.03, 2.87, -0.24, 0.24);
+  });
+  m.scope("tail lamps", () => {
+    for (const l of [-1.12, 1.12]) {
+      f.bar("ring", W - 0.05, W + 0.02, ngon(12, 0.085, 0, l, 1.5));
+      f.bar("lampRed", W - 0.062, W - 0.04, ngon(12, 0.068, 0, l, 1.5));
+    }
+  });
+  m.scope("end fittings", () => {
+    for (const l of [-1.0, 1.0]) f.pipe("rail", [[W + 0.01, 1.3, l], [W - 0.06, 1.3, l], [W - 0.06, 2.3, l], [W + 0.01, 2.3, l]], 0.014, 5);
+    f.box("beam", 0.62, 1.0, 0.8, 1.08, -1.36, 1.36);
+  });
+}
+
+/** The motor car's roof: the raised hatch along its crown, the exhaust, two ventilators, the radiator's hump. */
+function motorRoof(c: Coach, v: Volume): void {
+  const m = c.m;
+  void v;
+  const slab = (mat: string, x0: number, x1: number, ring0: Pt[], ring1 = ring0) => m.sweep(mat, "x", ring0, x0, ring1, x1);
+  m.scope("hatch", () => {
+    slab("roof", -1.3, 2.4, [[-0.56, 3.8], [0.56, 3.8], [0.56, 4.0], [0.5, 4.045], [-0.5, 4.045], [-0.56, 4.0]]);
+    slab("roofSeam", -1.29, 2.42, [[-0.6, 3.82], [0.6, 3.82], [0.6, 3.965], [-0.6, 3.965]]);
+  });
+  m.scope("exhaust", () => {
+    const y = 4.31;
+    m.prism("roofDark", ngon(12, 0.17, Math.PI / 12, 0.15, 0), 3.95, y);
+    m.prism("black", ngon(12, 0.14, Math.PI / 12, 0.15, 0), y, y + 0.006);
+    m.emit("smoke", [0.15, y, 0], 0.15);
+  });
+  m.scope("ventilators", () => {
+    for (const x of [-0.45, -0.95]) {
+      m.prism("roofDark", ngon(8, 0.08, 0, x, 0), 4.0, 4.16);
+      m.loft("roofDark", ngon(12, 0.23, 0, x, 0), 4.15, ngon(12, 0.12, 0, x, 0), 4.21);
+    }
+  });
+  m.scope("radiator hump", () => {
+    // a low pent house: steep toward the exhaust, sloping down to the coach end
+    const base = (k: number): Pt[] => [[-0.82 * k, 3.7], [0.82 * k, 3.7], [0.82 * k, 3.82], [-0.82 * k, 3.82]];
+    const at = (w: number, y: number): Pt[] => [[-0.82, 3.7], [0.82, 3.7], [w, y], [-w, y]];
+    slab("roof", -1.62, -1.3, at(0.5, 4.27), base(0.99));
+    slab("roof", -2.75, -1.62, at(0.5, 4.24), at(0.5, 4.27));
+    slab("roof", -3.7, -2.75, base(0.99), at(0.5, 4.24));
+    slab("roofSeam", -2.7, -1.7, [[-0.52, 4.2], [0.52, 4.2], [0.52, 4.295], [-0.52, 4.295]]);
+    slab("louvre", -2.63, -1.77, [[-0.42, 4.25], [0.42, 4.25], [0.42, 4.3], [-0.42, 4.3]]);
+  });
+  m.scope("seams", () => roofSeams(m, MOTOR_ROOF, [4.4, 3.4, -4.9]));
+}
+
+/** Hairline sheet joints over the roof at model x. */
+function roofSeams(m: MeshBuilder, roof: Pt[], xs: readonly number[]): void {
+  const half = roof.map(([y, z]): Pt => [z, y]);
+  for (const x of xs) for (const s of [-1, 1]) for (let i = 0; i + 1 < half.length; i++) {
+    const [[za, ya], [zb, yb]] = [half[i]!, half[i + 1]!];
+    const l = Math.hypot(yb - ya, za - zb), [ny, nz] = [((za - zb) / l) * 0.003, ((yb - ya) / l) * 0.003];
+    const [a, b] = [[ya + ny, s * (za + nz)], [yb + ny, s * (zb + nz)]] as const;
+    m.facets("roofSeam", [[x - 0.01, a[0], a[1]], [x + 0.01, a[0], a[1]], [x + 0.01, b[0], b[1]], [x - 0.01, a[0], a[1]], [x + 0.01, b[0], b[1]], [x - 0.01, b[0], b[1]]], [0, ny, s * nz]);
   }
 }
 
-/** Front-view columns (30 px across 3 m, seen from ahead of the cab) to z, and rows to height (4 m canvas). */
-const fz = (u: number) => (1.5 - u / 10) * K_Z_MOTOR;
-const fy = (v: number) => K_Y * (4 - v / 10);
-
-/** A cab end: windscreens, the top lamp, the lamps and number plate in the cream band. */
-function cabEnd(c: Coach, L: CarLayout, cab: CarLayout["cabs"][number]): void {
-  const m = c.m;
-  const B = (x: number) => bOf(L.map, x);
-  const e = cab.e;
-  const P = (q: [number, number, number, number]) => ({ x0: c.X(B(q[0])), y0: q[1] * K_Y, x1: c.X(B(q[2])), y1: q[3] * K_Y });
-  const screen = P(cab.face.screen);
-  const lean = P(cab.face.lean);
-  // x_both: two windscreens, rows 12..18, columns 4..15 and 17..28
-  m.scope("windscreens", () => {
-    slopePanel(m, "beam", e, screen, e * fz(3.6), e * fz(28.4), fy(18.4), fy(11.6), 0.006, 0.01);
-    for (const [a, b] of [[4, 15], [17, 28]] as const) slopePanel(m, "cabGlass", e, screen, e * fz(a), e * fz(b), fy(18), fy(12), 0.014, 0.006);
-  });
-  m.scope("lamps", () => {
-    for (const [k, u] of [9.5, 22.5].entries())
-      m.scope(`lamp ${k + 1}`, () => {
-        slopePanel(m, "beam", e, lean, e * fz(u - 1.6), e * fz(u + 1.6), fy(26.4), fy(23.6), 0.006, 0.01);
-        slopePanel(m, "lampWhite", e, lean, e * fz(u - 1), e * fz(u + 1), fy(26), fy(24), 0.014, 0.006);
-      });
-    for (const u of [5.5, 26.5]) slopePanel(m, "lampRed", e, lean, e * fz(u - 0.6), e * fz(u + 0.6), fy(25.6), fy(24.4), 0.012, 0.006);
-  });
-  m.scope("number plate", () => slopePanel(m, "plate", e, lean, e * fz(12), e * fz(21), fy(26), fy(23), 0.008, 0.006));
-  // the roof headlight in its housing over the windscreens (x_both columns 14..18, rows 4..10)
-  // its face stands at the windscreen's top edge, its housing reaches back over the roof's slope
-  m.scope("top lamp", () => {
-    const x = c.X(B(cab.face.screen[2]));
-    blockX(m, "darkRed", x - e * 0.37, x + e * 0.02, 3.0 * K_Y, 3.6 * K_Y, -0.2, 0.2);
-    const lens = ngon(10, 0.13, 0, 0, 3.3 * K_Y);
-    m.sweep("lampWhite", "x", lens, x + e * 0.02, lens, x + e * 0.035);
-  });
-}
-
-/** A gangway end: the bellows, the end door and the tail lamps (x_both of Ax/Bx, x_inc of Btx). */
-function gangwayEnd(c: Coach, v: Volume, L: CarLayout, e: number, frame: boolean): void {
-  const m = c.m;
-  const wall = e > 0 ? v.plan[v.plan.length - 1]![0] : v.plan[0]![0];
-  const face = e > 0 ? L.length - 0.25 : 0.25;
-  const X = (b: number) => c.X(b);
-  const gz = (u: number) => (1.5 - u / 10) * K_Z_TRAILER;
-  if (frame) m.scope("gangway", () => {
-    const [a, b] = [X(wall) - e * 0.02, X(face)].sort((p, q) => p - q) as [number, number];
-    for (const z of [-1, 1]) block(m, "rubber", a, b, fy(28), fy(5), ...side(z, 0.42, 0.95));
-    block(m, "rubber", a, b, fy(7), fy(5), -0.42, 0.42);
-    block(m, "rubber", a, b, fy(28), fy(26.5), -0.42, 0.42);
-  });
-  m.scope("end door", () => c.door(v, e, { x0: gz(19), x1: gz(12), y0: fy(26), y1: fy(4.5) }, "doorGrey", { end: true, seam: 0.025 }));
-  m.scope("end door window", () => c.window(v, e, { x0: gz(18), x1: gz(13), y0: fy(20), y1: fy(9) }, { end: true, fw: 0.05 }));
-  m.scope("tail lamps", () => {
-    for (const z of [-1.15, 1.15]) {
-      const lens = ngon(8, 0.06, 0, z, 1.45);
-      m.sweep("lampRed", "x", lens, X(wall) + e * 0.002, lens, X(wall) + e * 0.03);
+/** A coach's roof: low flat ventilators on the crown; the Btx's long hatch behind its cab. */
+function trailerRoof(m: MeshBuilder, L: CarLayout): void {
+  const tip = L.length / 2;
+  const btx = L.cabs.length > 0;
+  m.scope("ventilators", () => {
+    for (const d of btx ? [8.4, 14.29, 17.61] : [4.2, 8.6, 13.8, 18.2]) {
+      const x = tip - d;
+      const ring = (w: number, y: number): Pt[] => [[x - 0.26, y], [x + 0.26, y], [x + 0.26, w], [x - 0.26, w]];
+      const foot: Pt[] = [[x - 0.2, 3.79], [x + 0.2, 3.79], [x + 0.2, 3.93], [x - 0.2, 3.93]];
+      m.sweep("roofSeam", "z", foot, -0.16, foot, 0.16);
+      m.sweep("roof", "z", ring(3.965, 3.925), -0.24, ring(3.965, 3.925), 0.24);
     }
   });
-}
-
-/** The motor car's roof: the radiator hump's top grille, the exhaust stacks and the horns. */
-function motorRoof(c: Coach, L: CarLayout): void {
-  const m = c.m;
-  const X = (x: number) => c.X(bOf(L.map, x));
-  m.scope("radiator fans", () => {
-    for (const x of [5.15, 5.75]) {
-      const fan = ngon(12, 0.24, 0, X(x), 0);
-      m.prism("louvre", fan, 3.79 * K_Y, 3.83 * K_Y);
-    }
+  if (btx) m.scope("hatch", () => {
+    const [a, b] = [tip - 5.75, tip - 2.95];
+    const ring = (w: number, y0: number, y1: number): Pt[] => [[-w, y0], [w, y0], [w, y1], [-w, y1]];
+    m.sweep("roofSeam", "x", ring(0.56, 3.7, 3.825), a, ring(0.56, 3.7, 3.825), b);
+    m.sweep("roof", "x", ring(0.5, 3.8, 3.89), a + 0.03, ring(0.5, 3.8, 3.89), b - 0.03);
   });
-  m.scope("exhaust stacks", () => {
-    for (const [x0, x1] of [[7.2, 7.5], [7.7, 8.0], [8.2, 8.5]] as const) {
-      m.emit("smoke", [(X(x0) + X(x1)) / 2, 3.72 * K_Y, 0], 0.15);
-      block(m, "roofDark", X(x1), X(x0), 3.45 * K_Y, 3.72 * K_Y, -0.18, 0.18);
-    }
-  });
-  m.scope("horns", () => {
-    for (const x of [2.2, 12.8]) m.sweep("roofDark", "x", ngon(8, 0.05, 0, 0.35, 3.58 * K_Y), X(x) - 0.2, ngon(8, 0.09, 0, 0.35, 3.58 * K_Y), X(x) + 0.2);
-  });
+  m.scope("seams", () => roofSeams(m, TRAILER_ROOF, (btx ? [6.2, 9.9, 13.1, 16.3, 19.8] : [2.9, 6.2, 9.6, 12.8, 16.2, 19.5]).map((d) => tip - d)));
 }
 
 /**
  * A car of the MDmot set for distant views (lodUnits.ts): the cab noses
- * leaning forward to the windscreens with their cream and orange bands, the
- * bodies' sections and bands, the side window band, the bogies and the
- * underframe equipment.
+ * with their domes, lamp panels and windscreens, the bodies' sections and
+ * bands, the side window band, the bogies and the underframe equipment.
  */
 export function mavMdmotLod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(MDMOT_PARAMS, params);
@@ -596,23 +641,39 @@ export function mavMdmotLod(params?: ParamValues): MeshBuilder {
 /** A car's distant body and parts, facing +X, centred on x = 0. */
 function carLod(unit: MdmotUnit): { body: UnitBody; parts: LodPart[] } {
   const L = LAYOUTS[unit];
-  const centre = L.length / 2;
-  const X = (x: number) => bOf(L.map, x) - centre;
-  const place = (v: Volume) => ({ v, X: (b: number) => b - centre });
-  const vols = volumesMdmot(L);
+  const tip = L.length / 2;
   const motor = unit === "motorCar";
-  const glass = [...L.windows.map((w) => w.box), ...L.doors.map((d) => d.glass)].map((b) => sideBox(L.map, b)).map((b) => ({ ...b, x0: b.x0 - centre, x1: b.x1 - centre }));
-  const screen = [{ u: [fz(28.4), fz(3.6)] as const, y: [fy(18.4), fy(11.6)] as const, mat: LOD_GLASS }];
-  const ends = (e: number) => (L.cabs.some((c) => (X(c.x0) + X(c.x1)) * e > 0) ? screen : undefined);
-  const [fw, rw] = [ends(1), ends(-1)];
-  const shell = coachBody(vols.map(place), { y0: motor ? 0.9 * K_Y : 1.0 * K_Y, main: 0, windows: sideGlass(glass, 0.6), ...(fw ? { frontWindows: fw } : {}), ...(rw ? { rearWindows: rw } : {}) });
+  const [body, ...rings] = volumesMdmot(L) as [Volume, ...Volume[]];
+  const crown = L.roof[L.roof.length - 1]![0];
+  const place = (v: Volume) => ({ v, X: (b: number) => b - tip });
+  const span = (d: Span, y: Span) => ({ x0: tip - d[1], x1: tip - d[0], y0: y[0], y1: y[1] });
+  // the motor car's window row as one level band; the coaches' windows and door lights
+  const glass = motor
+    ? [...L.windows.filter((w) => w.kind !== "cab").map((w) => span(w.d, L.windowY)), ...L.windows.filter((w) => w.kind === "cab").map((w) => span(w.d, [2.27, 3.05]))]
+    : L.windows.map((w) => span(w.d, w.kind === "cab" ? [2.27, 3.05] : L.windowY));
+  const nose = (e: number) => {
+    const s = { e, tip, btx: !motor };
+    const [cab, dome] = [cabSpec(s), domeSpec(s)];
+    const coarse = dome.profile.filter((_, i) => i > 0 && (i % 3 === 0 || i === dome.profile.length - 1));
+    return noseEnd(
+      { e, xTip: tip, profile: [[L.foot, 0.72], [2.24, 0.72], [GUTTER, 0.85], ...coarse], half: [[L.foot, HALF_W], ...L.roof], corner: [[L.foot, 0.11], [GUTTER, 0.12], [3.6, 0.6], [crown, 0.02]], bulge: 0.24, rows: [cab.rows[0]!, crown] },
+      [[L.foot, 1.277, "red"], [1.277, 1.908, "facePanel"], [1.908, GUTTER, "red"], [GUTTER, crown, "roof"]],
+      [{ u: [-1.3, 1.3], y: [2.28, 3.07], mat: LOD_GLASS }],
+    );
+  };
+  const vols = [body, ...rings].map((v): Volume => ({ ...v, top: undefined }));
+  const shell = coachBody(vols.map(place), {
+    y0: L.foot, main: 0, windows: sideGlass(glass, 0.7),
+    ...(L.cabs.includes(1) ? { front: nose(1) } : {}), ...(L.cabs.includes(-1) ? { rear: nose(-1) } : {}),
+  });
+  delete shell.cabs;
   return {
     body: shell,
     parts: [
-      ...bogieParts(L.bogies.x.map((x) => [X(x), L.bogies.wb / 2 + 0.46 + 0.2] as const), shell.y0),
-      motor ? underPart(-1.4, 1.4, 0.35, shell.y0, 0.9) : underPart(-2.6, 3.0, 0.45, shell.y0, 1.25),
-      // the motor car's roof hump over the radiators
-      ...(motor ? [{ ...roofPart("roof", X(6.3), X(4.6), 0.6 * K_Z_MOTOR, 0.6 * K_Z_MOTOR, 3.45 * K_Y, 3.8 * K_Y), optional: undefined }] : []),
+      ...bogieParts(L.bogies.d.map((d) => [tip - d, L.bogies.wb / 2 + WHEEL_R + 0.1] as const), L.foot),
+      motor ? underPart(-2.1, 2.2, 0.4, L.foot, 1.25) : underPart(tip - L.boxes[L.boxes.length - 1]![1], tip - L.boxes[0]![0], 0.45, L.foot, 1.2),
+      // the motor car's radiator hump, and the headlights' boxes on the domes
+      ...(motor ? [{ ...roofPart("roof", -3.6, -1.35, 0.8, 0.45, 3.75, 4.25), optional: undefined }] : []),
     ],
   };
 }

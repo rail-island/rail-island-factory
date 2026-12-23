@@ -32,3 +32,48 @@ All files were downloaded from Wikimedia Commons (rendered by `w/thumb.php`), do
 - Licence: CC BY-SA 2.0
 - Date: 1996-09-16
 - Shows: MDmot 3040 three-quarter front with its set: the cab side, the cab door, the machine room's windows and the roof's radiator hump; MDmot 3026 beyond.
+
+## photo-mdmot-3021-szeged-1998.jpg
+
+- Commons title: File:03.02.98 Szeged MDmot 3031 (8222525526).jpg
+- Page: https://commons.wikimedia.org/wiki/File:03.02.98_Szeged_MDmot_3031_(8222525526).jpg
+- Author: Phil Richards
+- Licence: CC BY-SA 2.0
+- Date: 1998-02-03
+- Shows: an MDmot in the red livery (the title says 3031, the plate reads 3021): the cab's side, double door, roof and running gear.
+
+## photo-btx-009-front-istvantelek-2023.jpg
+
+- Commons title: File:Budapest, Istvantelek, 222.jpg (a with acute)
+- Page: https://commons.wikimedia.org/wiki/File:Budapest,_Istv%C3%A1ntelek,_222.jpg
+- Author: Random photos 1989
+- Licence: CC BY-SA 4.0
+- Date: 2023-03-21
+- Shows: the withdrawn Btx 009 head-on: the dome, the lamp boxes, the plate, the wide buffer heads, the plough. Saved at JPEG quality 72.
+
+## photo-btx-009-side-istvantelek-2014.jpg
+
+- Commons title: File:Istvantelki Fomuhely4 2014.jpg (accents dropped)
+- Page: https://commons.wikimedia.org/wiki/File:Istv%C3%A1ntelki_F%C5%91m%C5%B1hely4_2014.jpg
+- Author: 12akd
+- Licence: CC BY-SA 4.0
+- Date: 2014-03-15
+- Shows: Btx 009's side: window and door places, the lettering. Saved at JPEG quality 70.
+
+## photo-mda-3017-budapest-2010.jpg
+
+- Commons title: File:MDa Budapest 2010.jpg
+- Page: https://commons.wikimedia.org/wiki/File:MDa_Budapest_2010.jpg
+- Author: Rainerhaufe
+- Licence: CC BY-SA 3.0
+- Date: 2010-12-04
+- Shows: MDa 3017 preserved in the original crimson and cream: shape only (doors, hump, louvres, underframe).
+
+## photo-mda-3017-hump-end-2022.jpg
+
+- Commons title: File:Mda 3017.jpg
+- Page: https://commons.wikimedia.org/wiki/File:Mda_3017.jpg
+- Author: Pelenczei Balazs (a with acute)
+- Licence: CC BY-SA 4.0
+- Date: 2022-09-17
+- Shows: the same car's hump end: shape only.
