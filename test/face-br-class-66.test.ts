@@ -92,6 +92,19 @@ describe("the Class 66", () => {
     expect(Math.max(...tank.filter((p) => p[1] < 0.3).map((p) => p[2]))).toBeLessThan(0.7);
   });
 
+  it("writes Freightliner with the i's dots clear of their stems, the second dot red", () => {
+    const all = tris(brClass66({ livery: "freightliner" })), slant = 0.16;
+    for (const s of [1, -1] as const) {
+      const dot = all.filter((t) => t.material === "red" && t.p.every((p) => Math.abs(p[0]) < 5 && p[2] * s > 1.3205)).flatMap((t) => t.p);
+      const foot = Math.min(...dot.map((p) => p[1])), low = dot.filter((p) => p[1] < foot + 0.01), x = (Math.min(...low.map((p) => p[0])) + Math.max(...low.map((p) => p[0]))) / 2;
+      // straight down the slant: green or shadow in the gap, then the yellow stem to the foot
+      const at = (y: number): string => wall(s, x - s * slant * (foot - y), y, all).material;
+      expect(at(foot + 0.08)).toBe("red");
+      expect(at(foot - 0.024)).not.toBe("yellow");
+      for (const y of [2.6, 2.4, 2.2]) expect(at(y)).toBe("yellow");
+    }
+  });
+
   it("keeps within budget in every livery, without overlapping faces", () => {
     for (const livery of LIVERIES) {
       const m = brClass66({ livery });

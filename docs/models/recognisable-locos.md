@@ -57,7 +57,7 @@ Own module (`brClass66.ts`, body `brClass66Body.ts`, gear `brClass66Under.ts`), 
 - **EWS paint**: gold band 2.30 - 3.00 over maroon, ending in a slant from x -3.03 to -3.65; the gold of the lower half begins on a parallel slant (-1.73 at the sill, -2.28 at 2.30) and runs under the radiators to the -X door. "66001" and "EWS" keep their places on the body, so they trade order from side to side.
 - **Roof**: the brown silencer drum (x 2.93 - 5.11) in its dark trough with an oval mouth right of the middle, the smaller casing behind it, two hatches, the radiator mesh over x -7.83 - -4.72.
 - **Running gear**: radial Co bogies 13.26 m apart on 2.07 m axle spacing, frame high over the outer axles, bellied between, with links and dampers outside; a round-sided tank (x -2.73 - 1.73), battery boxes ahead of it, two louvred hoppers under the sill each side.
-- **Simplified**: the roof is clean, not sooty; the body side's joints are lines; the EWS lion, on the cab at the viewer's right on either side, is a silhouette; the Freightliner name on the right side is placed as on the left (no photograph of that side).
+- **Simplified**: the roof is clean, not sooty; the body side's joints are lines; the EWS lion, on the cab at the viewer's right on either side, is a silhouette; the Freightliner logotype (its second i dotted in red, its t joined to the l) keeps a red shadow the photographs hardly show; the name on the right side is placed as on the left (no photograph of that side).
 
 ## br-class-86
 
