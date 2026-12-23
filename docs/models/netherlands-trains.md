@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts`, `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts`, `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts`, `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts`, `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts`, `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -21,7 +21,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-slt` | NS SLT | series, cab face, Jacobs (`nlSlt.ts`) | `unit`, `cars` 2 - 6 | end car 19.09 m, intermediate 15.59 m (69.36 / 100.54 m); 160 km/h |
 | `proc-vehicle-ns-sng` | NS SNG | series, cab face, Jacobs (`nlSng.ts`) | `unit`, `cars` 2 - 4 | end 21.68 m, middle 16.2 m (59.56 / 75.76 m); 160 km/h |
 | `proc-vehicle-ns-icng` | NS ICNG | series, cab face, Jacobs (`nlIcng.ts`) | `unit`, `cars` 2 - 8 | end 24.45 m, intermediate 19.85 m, 4.2 m high; 200 km/h |
-| `proc-vehicle-ns-flirt` | NS Flirt | series, own cab face, Jacobs (`nlFlirt.ts`) | `unit`, `cars` 2 - 4, `livery` (`sprinter`) | Bo'(2)'(2)'Bo', end 22.85 m, middle 17.5 m (63.2 / 80.7 m); 160 km/h |
+| `proc-vehicle-ns-flirt` | NS Flirt | series, own cab and cars, Jacobs (`nlFlirt.ts`) | `unit`, `cars` 2 - 4, `livery` (`sprinter`) | Bo'(2)'(2)'Bo', end 22.85 m, middle 17.5 m (63.2 / 80.7 m); 160 km/h |
 | `proc-vehicle-ns-v250` | Fyra V250 | series, own nose and cars (`nlV250.ts`) | `unit`, `cars` 2 - 8 | 26.95 / 24.5 m (200.9 m for eight); 250 km/h |
 | `proc-vehicle-ns-1700` | NS 1600 / 1700 | box locomotive, own profile (`nl1700.ts`) | `livery` (`yellowGrey`, `railion`) | B'B', 17.64 m, bogies 9.694 m apart, 4,540 kW, 160 km/h |
 | `proc-vehicle-ns-1100` | NS 1100 | box locomotive (`nl1100.ts`) | `livery` (`blue`, `yellowGrey`) | B-B, 12.98 m (14.18 m with the nose), 2,030 kW, 135 km/h |
@@ -133,13 +133,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   sides. End cars 24.45 m, intermediate 19.85 m on Jacobs bogies. Deviations: the coupled
   joint with two bogies is drawn as a Jacobs joint, and every intermediate car takes the
   two-door layout (eight doors a side over five cars, six on the real unit).
-- **NS FLIRT** (`nlFlirt.ts`). Its own series and cab face (the Swiss FLIRTs keep `flirt()`).
-  End cars 22.85 m, middle cars 17.5 m, on Jacobs bogies. The FLIRT 3 front measured head-on
-  and on 2220: the grey apron with the coupler and louvred boxes, the white band with the
-  0.55 m lamp housings wrapping the corners, the yellow front of 2023 running up the
-  windscreen's pillars, the black cap with the display. The sides from fits on 2504 and 2218.
-  One single-arm pantograph on the middle car (its place along the car is uncertain); the
-  four-car units wear the yellow front too.
+- **NS FLIRT** (`nlFlirt.ts`, the cab `nlFlirtNose.ts`, the cars `nlFlirtCar.ts`; `test/face-ns-flirt.test.ts`).
+  Measured with cameras fitted together to five photographs: the low windscreen coming to a point, the yellow
+  hanging under it in a bow and climbing the pillars, slanting lamp units in dark grey corners, ribbed crash
+  absorbers either side of the open coupler pocket, the plough. The blue field's round front, the closed cowl
+  over the first 12 m, then the equipment in a well between low fairings; the four-car units' second middle car
+  has a window more in place of the toilet. The bogies are the FLIRT family's (`sbbFlirtCar.ts`). Guessed: the
+  middle of the roof, seen in no photograph from above, and the vehicle numbers' check digits.
 - **Fyra V250** (`nlV250.ts`, the nose `nlV250Nose.ts`, the cars `nlV250Car.ts`; `test/face-ns-v250.test.ts`).
   Measured with cameras fitted together to five of nine photographs: the bonnet breaking sharply into the
   windscreen 3 m back, the lens-shaped cab side window, four round lamps standing out of their scoops, the wide
