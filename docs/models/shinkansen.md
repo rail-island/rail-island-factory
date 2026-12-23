@@ -195,9 +195,9 @@ combinations hashed before and after):
   ([switzerland-trains.md](switzerland-trains.md)). Its `cornerDepth` makes the corner arcs
   elliptic by stating their depth back from the face ([y, depth]: a face tapering in plan, the
   Allegra's and the ICN's), `cornerRatio` by stating the depth over the radius ([y, k]: a nose
-  rounded to a point in plan, the Giruno's); its `paint` lays colour fields over the whole
+  rounded to a point in plan); its `paint` lays colour fields over the whole
   surface, face and cab sides alike, between front and back edges in [y, d] (a field that runs
-  from the front round the corners and back along a long nose: the Giruno's red and black);
+  from the front round the corners and back along a long nose);
   its `planInset` ([y, inset], cabNose.ts) stands the face and its corners that far inside the
   body's half width, the straight run behind them flaring out to the body's side by `dSide`: a
   cab hump narrower than the beak under it (the 700's); unset, the face is as before; a `paint`
@@ -216,7 +216,8 @@ combinations hashed before and after):
   shape only the distant model (the ICM Koploper's `nlIcmFace.ts`);
 - `jacobsInset` - the set rides on Jacobs bogies: in the train one bogie under each joint carries both
   cars (its rig support names both sections) and the cars' skirts are cut open at their inner
-  ends; a lone car stands on its own bogie `jacobsInset` inside each inner end (the Giruno; the
+  ends; a lone car stands on its own bogie `jacobsInset` inside each inner end, its skirts open
+  to the end wall with `jacobsOpenEnds` (the Giruno; the
   FLIRT's `jacobs` stands a lone car on one axle at each inner end instead);
 - `jacobsTrailers` - a power-car train's articulated rake (the Eurostar's): the intermediate cars
   share a Jacobs bogie under each joint between two of them, the power cars keep both of their own

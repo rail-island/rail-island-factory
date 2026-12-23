@@ -306,6 +306,8 @@ export interface ShinkansenSeries {
    * (the Giruno; `jacobs` is the FLIRT's set, whose lone car stands on its joint bogies instead).
    */
   jacobsInset?: number;
+  /** With `jacobsInset`: a lone car's skirts stay open over its inner ends' bogies out to the end wall, as in the train (the Giruno). */
+  jacobsOpenEnds?: true;
   /**
    * A power-car train's articulated rake (the TGV's, the Eurostar's): the intermediate cars share a
    * Jacobs bogie under each joint between them, the end cars (power cars) keep both of their own
@@ -815,6 +817,7 @@ function jacobsCuts(s: ShinkansenSeries, end: boolean, L: number, tr: readonly n
     const lone = s.loneJointAxleInset + s.wheelR + 0.1;
     return tr.map((d, i) => (i === 1 ? [Math.min(d - reach, L - lone), d + reach] as const : !end ? [d - reach, Math.max(d + reach, lone)] as const : [d - reach, d + reach] as const));
   }
+  if (s.jacobsOpenEnds && !joint) return tr.map((d, i) => [i === 0 && !end ? -0.01 : d - reach, i === 1 ? L + 0.01 : d + reach] as const);
   if (s.jacobsInset === undefined || !joint) return tr.map((d) => [d - reach, d + reach] as const);
   const over = s.jacobsReach ?? reach;
   return [end ? [tr[0]! - reach, tr[0]! + reach] : [-0.01, over - GAP], [L + GAP - over, L + 0.01]];
