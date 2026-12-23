@@ -111,7 +111,7 @@ defaults (budget 10,000, LOD 200). Parameters list their values, the default fir
 | `veh-canadair-cl415` | Canadair CL-415 | boat nose, high wing, turboprop x2, T tail, tricycle | 19.82 x 28.6 x 8.98 | livery: firefighter, coastGuard | 1994 / 8 | 3,416 |
 | `veh-shinmaywa-us2` | ShinMaywa US-2 | boat nose, high wing, turboprop x4, T tail, tricycle | 33.46 x 33.15 x 9.8 | - | 2007 / 20 | 4,500 |
 | `veh-boeing-314` | Boeing 314 Clipper | boat nose, high wing, radial x4, triple tail, none (fixed) | 32.31 x 46.36 x 8.41 | - | 1939 / 74 | 3,944 |
-| `veh-sikorsky-s92` | Sikorsky S-92 | rotor kit: 4-blade rotor, tail rotor, wheels | 17.1 x 17.16 (rotor) x 4.95 | livery: offshore, rescue | 2004 / 19 | 2,278 |
+| `veh-sikorsky-s92` | Sikorsky S-92 | own module (`s92.ts`): 4-blade rotor, canted tail rotor, retractable wheels | 17.1 x 17.16 (rotor) x 4.95 | livery: offshore, rescue | 2004 / 19 | 9,193 |
 | `veh-airbus-h145` | Airbus Helicopters H145 | rotor kit: 5-blade rotor, fenestron, skids | 11.64 x 11 (rotor) x 3.96 | livery: airAmbulance, police | 2014 / 9 | 1,814 |
 | `veh-mil-mi8` | Mil Mi-8 | own module (`mi8.ts`): 5-blade rotor, tail rotor, wheels | 18.17 x 21.3 (rotor) x 5.65 (over the tail rotor) | livery: aeroflot, utair | 1967 / 24 | 9,842 |
 | `veh-bell-206` | Bell 206 JetRanger | own module (`bell206.ts`): 2-blade teetering rotor, tail rotor, skids | 9.5 x 10.16 (rotor) x 3.27 | colour: blue, red, green, gold, black | 1967 / 4 | 8,981 |
@@ -232,9 +232,8 @@ helicopters' painted glazing has a centre post and a sill in the body colour.
 
 `rotorcraft(spec)` builds a helicopter from a `RotorSpec`: the cabin pod and the tail boom as
 one fuselage of stations (the nose closing to the wrap-round glazing), the engine deck,
-sponsons (the S-92's gear housings), the fin, the
-stabilizer, skids or wheels (the S-92's retract, the part `gear`), windows, doors and a
-`Scheme`. The main rotor is the part `rotor` (pivot on the mast at the hub), the tail rotor
+sponsons, the fin, the stabilizer, skids or wheels (a retractable gear is the part `gear`),
+windows, doors and a `Scheme`. The main rotor is the part `rotor` (pivot on the mast at the hub), the tail rotor
 or the fenestron's fan the part `tailrotor` (pivot on its hub, turning about Z); the clip
 **`rotor`** (drive `time`, `ROTOR_PERIOD` = 0.48 s, 12 samples) turns the main rotor once,
 anticlockwise seen from above on the US designs and clockwise on the Airbus and Mil ones,
@@ -259,6 +258,13 @@ doors under the slim boom, the stepped engine housing with two intakes and the f
 five-blade head on it, the sliding door to port, the heater's long fairing on the starboard tank, the
 tail rotor to starboard. Its liveries are photographed Mi-8Ts: CCCP-25269 (white and blue) and RA-22841
 (UTair's yellow, black and red). The main head stands at 4.73 m, below the tail rotor's published 5.65 m.
+
+The **Sikorsky S-92** is drawn by `generator/s92.ts` (measurements in its comments, test
+`test/face-sikorsky-s92.test.ts`) with the skin helpers of `generator/heliSkin.ts`: two windscreens, side and
+chin windows in a coloured nose, deep sponsons to the window line, the wedge of the rear ramp, the domed head
+low over the housing, blades with swept and drooped tips, the canted tail rotor and the stabilizer both to
+starboard, a small door to port and the sliding door to starboard. Its liveries are photographed: V8-GAS
+(offshore, Brunei Shell Petroleum) and G-MCGK (rescue, HM Coastguard).
 
 `airship(spec)` builds the Zeppelin NT: a body of revolution, three fins in a Y (one on top),
 the gondola with its wheel on the ground, the two side propellers on outriggers and the stern
