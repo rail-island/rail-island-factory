@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts`, `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts`, `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlIcng.ts`, `nlFlirt.ts`, `nlV250.ts`, `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts`, `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts`, `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlIcng.ts`, `nlFlirt.ts`, `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -22,7 +22,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-sng` | NS SNG | series, cab face, Jacobs (`nlSng.ts`) | `unit`, `cars` 2 - 4 | end 21.68 m, middle 16.2 m (59.56 / 75.76 m); 160 km/h |
 | `proc-vehicle-ns-icng` | NS ICNG | series, cab face, Jacobs (`nlIcng.ts`) | `unit`, `cars` 2 - 8 | end 24.45 m, intermediate 19.85 m, 4.2 m high; 200 km/h |
 | `proc-vehicle-ns-flirt` | NS Flirt | series, own cab face, Jacobs (`nlFlirt.ts`) | `unit`, `cars` 2 - 4, `livery` (`sprinter`) | Bo'(2)'(2)'Bo', end 22.85 m, middle 17.5 m (63.2 / 80.7 m); 160 km/h |
-| `proc-vehicle-ns-v250` | Fyra V250 | series, own cab face (`nlV250.ts`) | `unit`, `cars` 2 - 8 | 26.95 / 24.5 m (200.9 m for eight); 250 km/h |
+| `proc-vehicle-ns-v250` | Fyra V250 | series, own nose and cars (`nlV250.ts`) | `unit`, `cars` 2 - 8 | 26.95 / 24.5 m (200.9 m for eight); 250 km/h |
 | `proc-vehicle-ns-1700` | NS 1600 / 1700 | box locomotive, own profile (`nl1700.ts`) | `livery` (`yellowGrey`, `railion`) | B'B', 17.64 m, bogies 9.694 m apart, 4,540 kW, 160 km/h |
 | `proc-vehicle-ns-1100` | NS 1100 | box locomotive (`nl1100.ts`) | `livery` (`blue`, `yellowGrey`) | B-B, 12.98 m (14.18 m with the nose), 2,030 kW, 135 km/h |
 | `proc-vehicle-ns-1300` | NS 1300 | box locomotive, own profile (`nl1300.ts`) | `livery` (`blue`, `yellowGrey`) | Co-Co, 18.95 m, 3,159 kW, 130 km/h |
@@ -139,12 +139,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   windscreen's pillars, the black cap with the display. The sides from fits on 2504 and 2218.
   One single-arm pantograph on the middle car (its place along the car is uncertain); the
   four-car units wear the yellow front too.
-- **Fyra V250** (`nlV250.ts`). Nine photographs of 4806 and its sisters: the blunt nose cone
-  (tip 1.65 m up) with the black coupler opening, four lamps in pale scoops, the bonnet rising
-  to the raked windscreen, the dark "eye" round the small cab side window. End cars 26.95 m,
-  intermediate 24.5 m, each on its own two bogies. The Fyra scheme is white with the red sweep
-  from the nose cone to the roof, magenta and pink fields; every intermediate car shares one
-  pattern. Single-arm pantographs on cars 2 and 7; bogie positions estimated.
+- **Fyra V250** (`nlV250.ts`, the nose `nlV250Nose.ts`, the cars `nlV250Car.ts`; `test/face-ns-v250.test.ts`).
+  Measured with cameras fitted together to five of nine photographs: the bonnet breaking sharply into the
+  windscreen 3 m back, the lens-shaped cab side window, four round lamps standing out of their scoops, the wide
+  coupler opening, the red running out in a point at the front bogie. Every car wears its own fields (red;
+  magenta into pink; white with FYRA; two striped ones), the rear half turned round, one door a side at the
+  outer end, pantographs over the outer ends of cars 2 and 7. Guessed: the far middle cars' stripes (seen only
+  at a distance) and the roof fairings' width. The makers' lettering of the test runs is left out.
 
 ### Locomotives, steam and coach
 

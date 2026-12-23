@@ -20,7 +20,7 @@ import { SLT_SERIES } from "./nlSlt.ts";
 import { SNG } from "./nlSng.ts";
 import { ICNG } from "./nlIcng.ts";
 import { NS_FLIRT } from "./nlFlirt.ts";
-import { V250 } from "./nlV250.ts";
+import { V250, v250Lod } from "./nlV250.ts";
 
 export { DE1, MAT46, NS_FLIRT, VIRM, nsDdz, nsDdzLod };
 
@@ -67,7 +67,7 @@ export function nsIcngLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(
 export function nsFlirt(v?: ParamValues): MeshBuilder { return buildSeries(NS_FLIRT, P.flirt, v); }
 export function nsFlirtLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(NS_FLIRT, P.flirt, v); }
 export function nsV250(v?: ParamValues): MeshBuilder { return buildSeries(V250, P.v250, v); }
-export function nsV250Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(V250, P.v250, v); }
+export function nsV250Lod(v?: ParamValues): MeshBuilder { return v250Lod(P.v250, v); }
 
 export const NL_UNITS: ProceduralDesign[] = [
   seriesDesign("proc-vehicle-ns-mat46", "NS Mat '46", MAT46, P.mat46, nsMat46, nsMat46Lod, "ns-mat46", "uic"),
