@@ -408,7 +408,7 @@ function acelaTruck(m: MeshBuilder, xc: number, r: number, power: boolean): void
         m.sweep("steel", "z", axle, -0.98, axle, 0.98);
         for (const s of [-1, 1]) {
           const at = (n: number, rr: number, a: number, z0: number, z1: number, mat: string) => { const q = ngon(n, rr, a, x, ay); const [p0, p1] = side(s, z0, z1); m.sweep(mat, "z", q, p0, q, p1); };
-          at(N, r, Math.PI / N, 0.68, 0.8, "acTread");
+          at(N, r, 0, 0.68, 0.8, "acTread"); // a flat foot on the rail, no corner under it
           at(16, r * 0.84, 0, 0.8, 0.82, "wheel");
           at(8, 0.2, Math.PI / 8, 0.82, 0.86, "underframe");
           m.scope("axle box", () => at(8, 0.17, Math.PI / 8, 0.86, 1.13, "bogie"));
