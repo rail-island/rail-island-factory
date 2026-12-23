@@ -292,6 +292,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-hxd1": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as HXD1 0151 with a folded cab, open lower front, chevron plough, large silver side panels and deep bogies." },
   ],
+  "proc-vehicle-cr-hxd2": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild HXD2 0021 with slanted roof grilles, headlights sunk in the brow, a curved lamp panel, an open front beam and wider bogie spacing." },
+  ],
   "proc-vehicle-cruise-ferry": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as M/S Amorella, with one raked front, a full-width bridge, grouped windows and a raked funnel." },
   ],
@@ -374,6 +377,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-doppelmayr-omega": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its barrel shell, one pane an end, two-leaf doors and bent hanger arm." },
+  ],
+  "proc-vehicle-dr-243": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with big round lamps in the band, one frame round both windscreens, open buffer beam, spring bogies and roof insulators." },
   ],
   "proc-vehicle-dr-52": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the domed smokebox door, preheater box, bowed smoke deflectors, tall cylinder blocks, pipes and pumps, and the tub tender's bogies." },
