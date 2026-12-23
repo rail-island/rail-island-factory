@@ -534,6 +534,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-mixer-truck": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as the photographed MAN TGS 32.430, with its raked cab, blunt drum, water tank, hopper and chute." },
   ],
+  "proc-vehicle-mtr-airport-express": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the dark mask with a taller centre pane, wide lamps, slanted side windows, the fan of white rays and a blank-sided luggage car." },
+  ],
   "proc-vehicle-mtr-m-train": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the wide dark mask, the 1979 front's stripes, the Disneyland front with its navy ribbon sides, folded sides and new roofs." },
   ],
