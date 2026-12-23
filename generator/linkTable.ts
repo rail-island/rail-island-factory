@@ -456,7 +456,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-sbb-icn": [{ title: "Wikipedia: SBB RABDe 500", url: "https://en.wikipedia.org/wiki/SBB_RABDe_500" }, { title: "Wikimedia Commons: RABDe 500 ICN EMU - 54826117727.jpg", url: "https://commons.wikimedia.org/wiki/File:RABDe_500_ICN_EMU_-_54826117727.jpg" }],
   "proc-vehicle-sbb-kiss": [{ title: "Wikipedia: Stadler KISS", url: "https://en.wikipedia.org/wiki/Stadler_KISS" }, { title: "Wikimedia Commons: SŽ 313 018 (53348571407).jpg", url: "https://commons.wikimedia.org/wiki/File:S%C5%BD_313_018_(53348571407).jpg" }],
   "proc-vehicle-sbb-rae-tee": [{ title: "Wikipedia: SBB RAe TEE II", url: "https://en.wikipedia.org/wiki/SBB_RAe_TEE_II" }],
-  "proc-vehicle-sbb-re420": [{ title: "Wikipedia: SBB Re 420", url: "https://en.wikipedia.org/wiki/SBB_Re_420" }],
+  "proc-vehicle-sbb-re420": [{ title: "Wikipedia: SBB Re 420", url: "https://en.wikipedia.org/wiki/SBB_Re_420" }, { title: "Wikimedia Commons: DSF Re 4 4 II 11173.jpg", url: "https://commons.wikimedia.org/wiki/File:DSF_Re_4_4_II_11173.jpg" }],
   "proc-vehicle-sbb-re460": [{ title: "Wikipedia: SBB Re 460", url: "https://en.wikipedia.org/wiki/SBB_Re_460" }, { title: "Wikimedia Commons: SBB CFF FFS Re 460 014-4 (16486409645).jpg", url: "https://commons.wikimedia.org/wiki/File:SBB_CFF_FFS_Re_460_014-4_(16486409645).jpg" }],
   "proc-vehicle-sbb-re620": [{ title: "Wikipedia: SBB Re 620", url: "https://en.wikipedia.org/wiki/SBB_Re_620" }],
   "proc-vehicle-sbb-roter-pfeil": [{ title: "Wikipedia: Red Arrow (Swiss train)", url: "https://en.wikipedia.org/wiki/Red_Arrow_(Swiss_train)" }, { title: "Wikimedia Commons: Churchill-Red-Arrow.JPG", url: "https://commons.wikimedia.org/wiki/File:Churchill-Red-Arrow.JPG" }],

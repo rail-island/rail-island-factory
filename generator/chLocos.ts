@@ -2,7 +2,8 @@
 // worldLocoKit.ts): the Re 460, Re 4/4 II, Re 6/6 and Ae 6/6, the Ce 6/8 II
 // "Krokodil" and the Ae 8/14 "Landi"; on the metre gauge, the Rhaetian
 // Railway's Ge 4/4 III and Ge 6/6 I "Krokodil" and the Matterhorn Gotthard
-// Bahn's rack HGe 4/4 II (its own profile tables, mgbHge442.ts). See docs/models/switzerland-trains.md.
+// Bahn's rack HGe 4/4 II (its own profile tables, mgbHge442.ts). The
+// Re 4/4 II is drawn from photographs in sbbRe420.ts. See docs/models/switzerland-trains.md.
 
 import type { MeshBuilder, Ring } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
@@ -12,8 +13,10 @@ import { ELECTRIC_LOCO_CATALOG } from "./cd163.ts";
 import { liveryParams, liverySpec, locoGame, paramsOf, type Liveries } from "./frLocos.ts";
 import type { WorldLoco } from "./worldLocoKit.ts";
 import { mgbHge442, mgbHge442Lod } from "./mgbHge442.ts";
+import { RE420_PARAMS, sbbRe420, sbbRe420Lod } from "./sbbRe420.ts";
 
 export { mgbHge442, mgbHge442Lod };
+export { sbbRe420, sbbRe420Lod };
 
 type Body = Omit<WorldLoco, "palette" | "side" | "number">;
 const GREY = c("#5a5d60", 0.6);
@@ -33,7 +36,6 @@ const SBB_GREEN = "#2e5d3d";
 const RHB_RED = "#c8102e";
 
 const RE460: Body = { length: 18.5, W: 1.48, y0: 1.3, roof: RE460_ROOF, nose: "streamlined", bogies: pair(5.5, 1.4, 0.55, 2), pantograph: "singleArm", pantographX: 4.6 };
-const RE420: Body = { length: 15.41, W: 1.48, y0: 1.3, roof: 3.95, nose: "flat", bogies: pair(3.8, 1.35, 0.63, 2), pantograph: "singleArm", pantographX: 3.6, room: { kind: "grilles", n: 3, y: [2.6, 3.4] } };
 const RE620: Body = { length: 19.31, W: 1.48, y0: 1.3, roof: 3.95, nose: "flat", bogies: [[-5.9, [-1.35, 1.35], 0.63], [0, [-1.35, 1.35], 0.63], [5.9, [-1.35, 1.35], 0.63]], pantograph: "singleArm", pantographX: 5.6, room: { kind: "grilles", n: 5, y: [2.6, 3.4] } };
 const AE66: Body = { length: 18.4, W: 1.48, y0: 1.35, roof: 3.95, nose: "raked", bogies: pair(5.0, 1.75, 0.63, 3), pantograph: "diamond", pantographX: 4.8, room: { kind: "windows", n: 4, y: [2.6, 3.2] } };
 const CE68: Body = { length: 19.46, W: 1.45, y0: 1.4, roof: 4.0, nose: "hoods", cabHalf: 3.4, hoodTop: 3.05, bogies: pair(4.6, 1.4, 0.675, 3), pantograph: "diamond", pantographX: 2.2, room: { kind: "windows", n: 2, y: [2.75, 3.4] } };
@@ -43,7 +45,6 @@ const GE66: Body = { length: 13.3, W: 1.32, y0: 1.2, roof: 3.8, nose: "hoods", c
 
 const L: Record<string, Liveries> = {
   re460: { sbbRed: { title: "SBB red", loco: { ...painted(RE460, SBB_RED, RE460_NUMBER), palette: { paint: c(SBB_RED), white: WHITE, grey: c("#2a2c2e", 0.7), groove: c("#a80000"), roof: c("#4b4e52", 0.75) } } } },
-  re420: { green: { title: "SBB green", loco: painted(RE420, SBB_GREEN, "11161") }, red: { title: "SBB red", loco: painted(RE420, SBB_RED, "420 161-9") } },
   re620: { green: { title: "SBB green", loco: painted(RE620, SBB_GREEN, "11601") }, red: { title: "SBB red", loco: painted(RE620, SBB_RED, "620 001-5") } },
   ae66: { green: { title: "SBB green", loco: painted(AE66, SBB_GREEN, "11401") }, red: { title: "SBB Cargo red", loco: painted(AE66, SBB_RED, "610 501-2") } },
   ce68: { brown: { title: "Brown", loco: painted(CE68, "#5a3a22", "14253", false) }, green: { title: "SBB green", loco: painted(CE68, SBB_GREEN, "14305", false) } },
@@ -168,8 +169,6 @@ export function sbbRe460(v?: ParamValues): MeshBuilder {
   return m;
 }
 export function sbbRe460Lod(v?: ParamValues): MeshBuilder { return boxLocoLod(re460Spec(v)); }
-export function sbbRe420(v?: ParamValues): MeshBuilder { return b("re420")(v); }
-export function sbbRe420Lod(v?: ParamValues): MeshBuilder { return lod("re420")(v); }
 export function sbbRe620(v?: ParamValues): MeshBuilder { return b("re620")(v); }
 export function sbbRe620Lod(v?: ParamValues): MeshBuilder { return lod("re620")(v); }
 export function sbbAe66(v?: ParamValues): MeshBuilder { return b("ae66")(v); }
@@ -189,7 +188,8 @@ const d = (id: string, title: string, k: string, build: (v?: ParamValues) => Mes
 
 export const CH_LOCOS: ProceduralDesign[] = [
   d("sbb-re460", "SBB Re 460", "re460", sbbRe460, sbbRe460Lod, 84, 6100, 230),
-  d("sbb-re420", "SBB Re 4/4 II", "re420", sbbRe420, sbbRe420Lod, 80, 4700, 140),
+  // measured from photographs in its own module (sbbRe420.ts, with the face in sbbBoFace.ts)
+  { id: "proc-vehicle-sbb-re420", title: "SBB Re 4/4 II", build: sbbRe420, buildLod: sbbRe420Lod, params: RE420_PARAMS, game: locoGame(80, 4700, 140), catalog: E, references: "sbb-re420" },
   d("sbb-re620", "SBB Re 6/6", "re620", sbbRe620, sbbRe620Lod, 120, 7850, 140),
   d("sbb-ae66", "SBB Ae 6/6", "ae66", sbbAe66, sbbAe66Lod, 120, 4300, 125),
   d("sbb-ce68", "SBB Ce 6/8 II Krokodil", "ce68", sbbCe68, sbbCe68Lod, 128, 2700, 65),
