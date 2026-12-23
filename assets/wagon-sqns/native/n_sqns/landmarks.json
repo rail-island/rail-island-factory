@@ -37,8 +37,8 @@
    "nodes": [
     "frame/right-side/fishbelly"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML alongz outline (4.7..15.1 m down to 0.5 m); the BMP paints its lighter lower flange rows 33..34 from column 57 to 140."
+   "tolerancePixels": 1.81,
+   "uncertainty": "The XML outline (4.7..15.1 m) reaches down to 0.5 m; the photographs of the type (assets SOURCES.md) show a belly 0.84 m deep under the frame top, 0.36 m over the rail in the model."
   },
   {
    "id": "R03",
@@ -122,8 +122,8 @@
    "nodes": [
     "frame/right-side/handbrake"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Yellow 0.4 m wheel, a 10-gon in the model."
+   "tolerancePixels": 10.01,
+   "uncertainty": "The BMP paints a yellow wheel at 6.25 m; the photographs of the CD Cargo Sgnss (both sides) show a red one at 7.15 m, beside the first stiffener."
   },
   {
    "id": "R08",
@@ -193,8 +193,8 @@
    "nodes": [
     "frame/left-side/fishbelly"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "From the XML alongz outline (4.7..15.1 m down to 0.5 m); the BMP paints its lighter lower flange rows 33..34 from column 57 to 140."
+   "tolerancePixels": 1.81,
+   "uncertainty": "The XML outline (4.7..15.1 m) reaches down to 0.5 m; the photographs of the type (assets SOURCES.md) show a belly 0.84 m deep under the frame top, 0.36 m over the rail in the model."
   },
   {
    "id": "L03",
@@ -278,8 +278,8 @@
    "nodes": [
     "frame/left-side/handbrake"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Yellow 0.4 m wheel, a 10-gon in the model."
+   "tolerancePixels": 10.01,
+   "uncertainty": "The BMP paints a yellow wheel at 6.25 m; the photographs of the CD Cargo Sgnss (both sides) show a red one at 7.15 m, beside the first stiffener."
   },
   {
    "id": "L08",
