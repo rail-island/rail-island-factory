@@ -249,8 +249,9 @@ const D51_PARAMS: ParamSpec[] = [UNIT_PARAM, enumParam("variant", "Type", { stan
 const c62 = (v?: ParamValues) => (resolveParams([UNIT_PARAM], v).unit === "tender" ? c62Tender() : c62Spec());
 const d51 = (v?: ParamValues, far = false): LocoSpec => {
   const p = resolveParams(D51_PARAMS, v);
-  if (p.unit === "tender") return far ? d51TenderLod() : d51Tender();
-  return (far ? d51Lod : d51Spec)(p.variant as D51Variant);
+  const variant = p.variant as D51Variant;
+  if (p.unit === "tender") return far ? d51TenderLod(variant) : d51Tender(variant);
+  return far ? d51Lod(variant) : d51Spec(variant);
 };
 export function jnrC62(v?: ParamValues): MeshBuilder { return buildLoco(c62(v)); }
 // the distant C62 draws its rounded dome casing as one of the kit's domes (a volume shell would not fit 100 triangles)

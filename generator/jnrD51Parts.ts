@@ -14,6 +14,8 @@ import type { Pt, Steam } from "./steamParts.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 
 export type D51Variant = "standard" | "namekuji";
+/** The plates as they read: D51 200's figures evenly spaced, D51 51's with a gap. */
+export const NUMBERS: Record<D51Variant, string> = { standard: "D51200", namekuji: "D51 51" };
 
 const mat = (color: string, roughness: number): MaterialSpec => ({ color, roughness });
 const metal = (color: string, roughness: number, metallic: number): MaterialSpec => ({ color, roughness, metallic });

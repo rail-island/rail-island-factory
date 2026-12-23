@@ -9,7 +9,7 @@ import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { ngon } from "./meshBuilder.ts";
 import { pipe, sidePlate, turned } from "./deSteam01Parts.ts";
-import { ENGINE, coupler, d51Palette, endPlate, endRail, headlamp } from "./jnrD51Parts.ts";
+import { ENGINE, NUMBERS, coupler, d51Palette, endPlate, endRail, headlamp, type D51Variant } from "./jnrD51Parts.ts";
 
 const L = 19.73 - ENGINE;
 const AXLES = [1.25, 2.75, 4.65, 6.15];
@@ -87,7 +87,7 @@ function frame(t: Steam): void {
   });
 }
 
-function rear(t: Steam): void {
+function rear(t: Steam, number: string): void {
   const m = t.m;
   const X1 = TANK[1];
   m.scope("rear beam", () => {
@@ -120,7 +120,7 @@ function rear(t: Steam): void {
     t.box("black", X1, X1 + 0.05, 2.5, 2.72, -0.07, 0.07);
     pipe(t, "pipe", [[X1 + 0.025, 2.72, 0.2], [X1 + 0.025, 2.66, 0.45], [X1 + 0.025, 2.5, 0.56], [X1 + 0.025, 1.62, 0.56], [X1 + 0.025, 1.6, -0.35]], 0.019, 4);
   });
-  endPlate(t, -1, X1, 2.3, "D51200", 0.145);
+  endPlate(t, -1, X1, 2.3, number, 0.145);
   m.scope("rear fittings", () => {
     t.box("seam", X1, X1 + 0.012, 1.98, 2.04, -0.09, 0.09);
     // the grab irons and the ladder's rungs
@@ -156,20 +156,20 @@ function truck(t: Steam, b: { x0: number; x1: number }): void {
 
 const GEAR: LocoSpec["gear"] = { wheels: AXLES.map((x) => ({ x, d: 0.86, spokes: 8 })), engines: [], cylinderZ: 1.0, reference: 0, wheelMaterial: "wheel", outerFacesOnly: true, treadMat: "tread" };
 
-export function d51Tender(): LocoSpec {
+export function d51Tender(v: D51Variant): LocoSpec {
   return {
-    title: "JNR D51 tender", palette: d51Palette("standard"), heads: [0, L],
+    title: "JNR D51 tender", palette: d51Palette(v), heads: [0, L],
     beams: { front: false, rear: false },
     bogies: [{ x0: 0.72, x1: 3.28, y: 0.55 }, { x0: 4.12, x1: 6.68, y: 0.55 }],
     ownTruckFrames: true, drawOnTruckFrame: truck, gear: GEAR,
-    extras: (t) => { body(t); frame(t); rear(t); },
+    extras: (t) => { body(t); frame(t); rear(t, NUMBERS[v]); },
   };
 }
 
 /** The tender as the distant model's adapter (lodSteam.ts) reads it. */
-export function d51TenderLod(): LocoSpec {
+export function d51TenderLod(v: D51Variant): LocoSpec {
   return {
-    title: "JNR D51 tender", palette: d51Palette("standard"), heads: [0, L],
+    title: "JNR D51 tender", palette: d51Palette(v), heads: [0, L],
     beams: { front: false, rear: false },
     frame: { x0: 0.3, x1: 6.84, top: 1.2 },
     prisms: [

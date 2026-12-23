@@ -75,7 +75,8 @@ measurements). `jnrD51.ts` holds the body, `jnrD51Parts.ts` the paints, motion a
   compressor left) and comes down again before the cab; cooler pipes and reservoirs under it, the link in a
   cast bracket, the ash pan and its pipes over the trailing truck.
 - **Deviations** - the tyres have 16 facets (two per opening); no plough, as on D51 200, 1 and 95; the cab is
-  closed behind its panes; both types share D51 200's tender. The distant model has a 120-triangle budget
+  closed behind its panes; both types pull D51 200's tender, each with
+  its own number and paint. The distant model has a 120-triangle budget
   (`lodTriangles: 200`) so that the casing, which tells the types apart, survives as a dome block (`d51Lod`).
 
 ## The EF66

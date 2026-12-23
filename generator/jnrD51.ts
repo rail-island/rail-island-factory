@@ -12,7 +12,7 @@ import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { ngon } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { annulus, disc, pipe, sideField, sidePlate, turned } from "./deSteam01Parts.ts";
-import { D51_ENGINE, D51_WHEELS, DRIVERS, ENGINE, HALF, LEAD, RB, TRAIL, coupler, d51Gear, d51Palette, endPlate, endRail, engineTruck, flankPlate, headlamp, type D51Variant } from "./jnrD51Parts.ts";
+import { D51_ENGINE, D51_WHEELS, ENGINE, HALF, NUMBERS, RB, coupler, d51Gear, d51Palette, endPlate, endRail, engineTruck, flankPlate, headlamp, type D51Variant } from "./jnrD51Parts.ts";
 
 type P3 = readonly [number, number, number];
 
@@ -23,15 +23,14 @@ const FOOT = { x: 0.49, y: 1.13 };
 const BEND = 1.4;
 
 interface Look {
-  number: string;
   /** The board's rise over the pumps: foot, top, top, foot. */
   hump: [number, number, number, number];
   humpY: number;
   cab: { x0: number; x1: number; windows: Array<[number, number]> };
 }
 const LOOKS: Record<D51Variant, Look> = {
-  standard: { number: "D51200", hump: [7.15, 7.75, 8.6, 8.98], humpY: 2.42, cab: { x0: 10.88, x1: 12.26, windows: [[11.2, 11.58], [11.6, 11.98]] } },
-  namekuji: { number: "D51 51", hump: [7.42, 7.73, 8.63, 8.95], humpY: 2.34, cab: { x0: 10.46, x1: 11.66, windows: [[10.72, 11.18], [11.24, 11.46]] } },
+  standard: { hump: [7.15, 7.75, 8.6, 8.98], humpY: 2.42, cab: { x0: 10.88, x1: 12.26, windows: [[11.2, 11.58], [11.6, 11.98]] } },
+  namekuji: { hump: [7.42, 7.73, 8.63, 8.95], humpY: 2.34, cab: { x0: 10.46, x1: 11.66, windows: [[10.72, 11.18], [11.24, 11.46]] } },
 };
 
 const board = (k: Look): Pt[] => [[FOOT.x, FOOT.y], [BEND, RB], [k.hump[0], RB], [k.hump[1], k.humpY], [k.hump[2], k.humpY], [k.hump[3], RB], [k.cab.x0 - 0.004, RB]];
@@ -108,7 +107,7 @@ function boiler(t: Steam, v: D51Variant, k: Look): void {
     }
     m.rod("brass", [t.X(f - 0.04), y + 0.03, 0.0], [t.X(f - 0.04), y - 0.27, 0.03], 0.016, 5);
   });
-  endPlate(t, 1, x0 - 0.135, y + 0.36, k.number, 0.155);
+  endPlate(t, 1, x0 - 0.135, y + 0.36, NUMBERS[v], 0.155);
   m.scope("door rails", () => {
     for (const s of [-1, 1]) {
       const pts = [18, 32, 46, 60, 72].map((a): P3 => [x0 - 0.085, y + 0.835 * Math.sin((a * Math.PI) / 180), s * 0.835 * Math.cos((a * Math.PI) / 180)]);
@@ -408,7 +407,7 @@ function cab(t: Steam, v: D51Variant, k: Look): void {
   m.scope("cab plates", () => {
     for (const s of [-1, 1]) {
       const x = std ? 11.36 : 10.98;
-      flankPlate(t, s, x, 2.38, z, k.number, 0.125);
+      flankPlate(t, s, x, 2.38, z, NUMBERS[v], 0.125);
       t.sideBox("plate", s, x - (std ? 0.1 : 0.13), x + (std ? 0.1 : 0.13), std ? 2.1 : 2.03, 2.2, z - 0.004, z + 0.012);
       // the white line along the cab's foot
       t.sideBox("lining", s, x0, x1, 1.783, 1.845, z - 0.004, z + 0.012);
@@ -498,4 +497,3 @@ export function d51Lod(v: D51Variant): LocoSpec {
     gear: { wheels: D51_WHEELS, engines: [D51_ENGINE], cylinderZ: 1.05, reference: 3, wheelMaterial: "wheel" },
   };
 }
-export { DRIVERS, LEAD, TRAIL };
