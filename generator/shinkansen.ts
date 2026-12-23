@@ -165,6 +165,8 @@ export interface ShinkansenSeries {
   windowFrameMat?: string;
   /** The door leaf's window rounded at this corner radius (with `doorGlassW`; half its width makes a porthole: the ICE T's). */
   doorGlassR?: number;
+  /** The distance between the body's cross-sections along its straight sides, m (default 1.0): a flat-sided body needs few (the RegioPanter). */
+  bodyStep?: number;
   /** A tilting train's section: the skirt top's and the bottom's half widths over W (default 0.97 and 0.9: the side tucked in under the belly) and the roof arc's superellipse power (default 2). */
   tiltSection?: { wa: number; wl: number; roofPower?: number; foldLower?: boolean };
   bogieCentres: number;
@@ -464,7 +466,7 @@ export interface SeriesLayout {
   windows: ReadonlyArray<readonly [number, number]>;
   /** Each window row's own spans (by the series' `windows` index), in place of `windows` for that row. */
   rows?: ReadonlyArray<ReadonlyArray<readonly [number, number]> | undefined>;
-  /** With `rows`: the side each row is on alone (+1 the +Z side, -1 the other; 0 or absent both): a toilet's windows on one side (the CD 847's). */
+  /** With `rows`: the side each row is on alone (+1 the +Z side, -1 the other; 0 or absent both): a toilet's windows on one side (the CD 847's, the RegioPanter's). */
   rowSides?: readonly number[];
 }
 
@@ -475,6 +477,7 @@ function mirrorLayout(l: SeriesLayout, L: number): SeriesLayout {
     doors: l.doors.map((d): readonly [number, number, number] => [...flip(d[0], d[1]), -d[2]!]).reverse(),
     windows: l.windows.map((w) => flip(w[0], w[1])).reverse(),
     ...(l.rows ? { rows: l.rows.map((r) => r?.map((w) => flip(w[0], w[1])).reverse()) } : {}),
+    ...(l.rowSides ? { rowSides: l.rowSides } : {}),
   };
 }
 
@@ -615,7 +618,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
       ...(end && !s.flatCab && !s.cabFace ? { front: s.nose, ...(s.single ? { rear: s.nose } : {}) } : {}),
       ...(end && s.flatCab && s.cabNose ? { front: s.cabNose, ...(s.single ? { rear: s.cabNose } : {}) } : {}),
       // a crown rising behind a cab face: a nose of the body's full plan whose crown table ends past the join
-      ...(end && s.cabFace && s.endCrown ? { front: { len: 1e-3, tip: 1, power: 2, C: s.endCrown, S: [[0, s.S]] } } : {}), cuts: s.wholeSkirt ? [] : jacobsCuts(s, end, L, tr, reach, joint), edges: [], step: 1.0, noseStep: end && s.cabFace && s.endCrown ? (s.endCrownStep ?? 0.25) : s.roofWells && !power ? s.roofWells.step : 0.25,
+      ...(end && s.cabFace && s.endCrown ? { front: { len: 1e-3, tip: 1, power: 2, C: s.endCrown, S: [[0, s.S]] } } : {}), cuts: s.wholeSkirt ? [] : jacobsCuts(s, end, L, tr, reach, joint), edges: [], step: s.bodyStep ?? 1.0, noseStep: end && s.cabFace && s.endCrown ? (s.endCrownStep ?? 0.25) : s.roofWells && !power ? s.roofWells.step : 0.25,
       // a double-deck car's well: the belly, skirt top and bottom by d along the whole car (stations at the body's step)
       ...(s.lowWell && !power ? { front: wellNose(s, s.lowWell, end, L), noseStep: 1.0 } : {}),
       // the roof wells: a nose of the body's full plan at each inner end whose crown and shoulder tables rise to the roof
