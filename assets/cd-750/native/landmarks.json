@@ -15,7 +15,14 @@
         "front-cab/face/windscreen/surround"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The white surround of the windscreens (the 'glasses')."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The white surround of the windscreens (the 'glasses').",
+      "photoBox": [
+        1.3,
+        12.7,
+        28.8,
+        22.4
+      ],
+      "photoNote": "The frame round the windscreens, 2.75 m wide and 0.97 m tall on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px): it hangs over the nose, higher than drawn."
     },
     {
       "id": "B01",
@@ -30,7 +37,14 @@
         "rear-cab/face/windscreen/surround"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The white surround of the windscreens (the 'glasses')."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The white surround of the windscreens (the 'glasses').",
+      "photoBox": [
+        1.3,
+        12.7,
+        28.8,
+        22.4
+      ],
+      "photoNote": "The frame round the windscreens, 2.75 m wide and 0.97 m tall on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px): it hangs over the nose, higher than drawn."
     },
     {
       "id": "F02",
@@ -45,7 +59,14 @@
         "front-cab/face/windscreen/left-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Rubber and glass of the viewer's left pane."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Rubber and glass of the viewer's left pane.",
+      "photoBox": [
+        2.5,
+        14.1,
+        14.5,
+        21.3
+      ],
+      "photoNote": "The pane on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px)."
     },
     {
       "id": "B02",
@@ -60,7 +81,14 @@
         "rear-cab/face/windscreen/left-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Rubber and glass of the viewer's left pane."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Rubber and glass of the viewer's left pane.",
+      "photoBox": [
+        2.5,
+        14.1,
+        14.5,
+        21.3
+      ],
+      "photoNote": "The pane on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px)."
     },
     {
       "id": "F03",
@@ -75,7 +103,14 @@
         "front-cab/face/windscreen/right-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        15.5,
+        14.1,
+        27.5,
+        21.3
+      ],
+      "photoNote": "The pane on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px)."
     },
     {
       "id": "B03",
@@ -90,7 +125,14 @@
         "rear-cab/face/windscreen/right-pane"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        15.5,
+        14.1,
+        27.5,
+        21.3
+      ],
+      "photoNote": "The pane on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px)."
     },
     {
       "id": "F04",
@@ -105,7 +147,14 @@
         "front-cab/face/headlight/rim"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "The white ring of the headlight on the housing; +/- one pixel, a 9 px circle drawn square."
+      "uncertainty": "The white ring of the headlight on the housing; +/- one pixel, a 9 px circle drawn square.",
+      "photoBox": [
+        13.0,
+        9.0,
+        17.1,
+        13.1
+      ],
+      "photoNote": "The round lamp, 0.41 m across, on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px); the BMP draws its housing as a square."
     },
     {
       "id": "B04",
@@ -120,7 +169,14 @@
         "rear-cab/face/headlight/rim"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "The white ring of the headlight on the housing; +/- one pixel, a 9 px circle drawn square."
+      "uncertainty": "The white ring of the headlight on the housing; +/- one pixel, a 9 px circle drawn square.",
+      "photoBox": [
+        13.0,
+        9.0,
+        17.1,
+        13.1
+      ],
+      "photoNote": "The round lamp, 0.41 m across, on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px); the BMP draws its housing as a square."
     },
     {
       "id": "F05",
@@ -195,7 +251,14 @@
         "front-cab/face/lamps/head-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp (2 by 2 px)."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp (2 by 2 px).",
+      "photoBox": [
+        5.1,
+        34.5,
+        7.2,
+        36.6
+      ],
+      "photoNote": "The clear lamp stands outside the red one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "B07",
@@ -210,7 +273,14 @@
         "rear-cab/face/lamps/head-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp (2 by 2 px)."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp (2 by 2 px).",
+      "photoBox": [
+        5.1,
+        34.5,
+        7.2,
+        36.6
+      ],
+      "photoNote": "The clear lamp stands outside the red one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "F08",
@@ -225,7 +295,14 @@
         "front-cab/face/lamps/head-lamp-2"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        22.8,
+        34.5,
+        24.9,
+        36.6
+      ],
+      "photoNote": "The clear lamp stands outside the red one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "B08",
@@ -240,7 +317,14 @@
         "rear-cab/face/lamps/head-lamp-2"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        22.8,
+        34.5,
+        24.9,
+        36.6
+      ],
+      "photoNote": "The clear lamp stands outside the red one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "F09",
@@ -255,7 +339,14 @@
         "front-cab/face/lamps/tail-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp.",
+      "photoBox": [
+        7.7,
+        34.5,
+        9.8,
+        36.6
+      ],
+      "photoNote": "The red lamp stands inside the clear one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "B09",
@@ -270,7 +361,14 @@
         "rear-cab/face/lamps/tail-lamp"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Red lamp.",
+      "photoBox": [
+        7.7,
+        34.5,
+        9.8,
+        36.6
+      ],
+      "photoNote": "The red lamp stands inside the clear one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "F10",
@@ -285,7 +383,14 @@
         "front-cab/face/lamps/tail-lamp-2"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        20.2,
+        34.5,
+        22.3,
+        36.6
+      ],
+      "photoNote": "The red lamp stands inside the clear one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "B10",
@@ -300,7 +405,14 @@
         "rear-cab/face/lamps/tail-lamp-2"
       ],
       "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        20.2,
+        34.5,
+        22.3,
+        36.6
+      ],
+      "photoNote": "The red lamp stands inside the clear one on 750 330 in this livery (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP has the usual order, red outside."
     },
     {
       "id": "F11",
@@ -434,8 +546,8 @@
       "nodes": [
         "front-cab/lower-end/plough"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The plough's face, 0.2 .. 0.8 m."
+      "tolerancePixels": 1.3,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The plough's face, 0.2 .. 0.8 m. The photographs put the frame's deep end 0.1 m lower (tolerance 1.3)."
     },
     {
       "id": "B15",
@@ -449,8 +561,8 @@
       "nodes": [
         "rear-cab/lower-end/plough"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The plough's face, 0.2 .. 0.8 m."
+      "tolerancePixels": 1.3,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The plough's face, 0.2 .. 0.8 m. The photographs put the frame's deep end 0.1 m lower (tolerance 1.3)."
     },
     {
       "id": "R01",
@@ -464,8 +576,8 @@
       "nodes": [
         "sides/right-side/windows/window-1"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "R02",
@@ -479,8 +591,8 @@
       "nodes": [
         "sides/right-side/windows/window-2"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "R03",
@@ -494,8 +606,8 @@
       "nodes": [
         "sides/right-side/windows/window-3"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "R04",
@@ -509,8 +621,8 @@
       "nodes": [
         "sides/right-side/windows/window-4"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "R05",
@@ -524,8 +636,8 @@
       "nodes": [
         "sides/right-side/windows/window-5"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "R06",
@@ -539,8 +651,8 @@
       "nodes": [
         "sides/right-side/windows/window-6"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.6,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square and past its last column (tolerance 1.6)."
     },
     {
       "id": "R07",
@@ -555,7 +667,14 @@
         "sides/right-side/radiator"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Two radiator shutter panels."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Two radiator shutter panels.",
+      "photoBox": [
+        107.8,
+        17.1,
+        129.5,
+        30.5
+      ],
+      "photoNote": "The two tall louvres reach from the ledge under the eaves to 1.95 m on photo-mezimesti-750-333-3-6-2006.jpg; the BMP draws the upper half only."
     },
     {
       "id": "R08",
@@ -569,8 +688,8 @@
       "nodes": [
         "sides/right-side/left-cab/window-1"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Cab windows at the left end; the right end is drawn 2 px off its mirror image and is not annotated."
+      "tolerancePixels": 1.5,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Cab windows at the left end; the right end is drawn 2 px off its mirror image and is not annotated. Photographed 0.34 m wide against the drawn 2 px (tolerance 1.5)."
     },
     {
       "id": "R09",
@@ -629,8 +748,8 @@
       "nodes": [
         "sides/right-side/emblem"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "tolerancePixels": 1.4,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Photographed 0.1 m nearer the cab (tolerance 1.4)."
     },
     {
       "id": "R13",
@@ -645,7 +764,14 @@
         "body/frame"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The frame, 1.1 .. 1.6 m, over the body's length."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The frame, 1.1 .. 1.6 m, over the body's length.",
+      "photoBox": [
+        -0.7,
+        33.5,
+        153.7,
+        40.8
+      ],
+      "photoNote": "The frame, its ends 0.73 m deep, over the buffer beams on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px)."
     },
     {
       "id": "R14",
@@ -660,7 +786,14 @@
         "body/roof/hatch"
       ],
       "tolerancePixels": 1.4,
-      "uncertainty": "XML roof clip 5.0 .. 10.6, its crest at 4.3 m; one row."
+      "uncertainty": "XML roof clip 5.0 .. 10.6, its crest at 4.3 m; one row.",
+      "photoBox": [
+        48.7,
+        7.1,
+        106.8,
+        15.8
+      ],
+      "photoNote": "The raised hood with its louvred sides on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px); the BMP row is its crest only."
     },
     {
       "id": "R15",
@@ -675,7 +808,14 @@
         "underframe/fuel-tank"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "XML base clip 5.4 .. 9.9, 0.2 .. 1.1 m: the fuel tank."
+      "uncertainty": "XML base clip 5.4 .. 9.9, 0.2 .. 1.1 m: the fuel tank.",
+      "photoBox": [
+        60.4,
+        39.0,
+        93.2,
+        47.5
+      ],
+      "photoNote": "The box tank between the reservoirs lying across on photo-cd-class-754-detail-side-view.jpg; the BMP clip holds the reservoirs too."
     },
     {
       "id": "L01",
@@ -689,8 +829,8 @@
       "nodes": [
         "sides/left-side/windows/window-1"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "L02",
@@ -704,8 +844,8 @@
       "nodes": [
         "sides/left-side/windows/window-2"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "L03",
@@ -719,8 +859,8 @@
       "nodes": [
         "sides/left-side/windows/window-3"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "L04",
@@ -734,8 +874,8 @@
       "nodes": [
         "sides/left-side/windows/window-4"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "L05",
@@ -749,8 +889,8 @@
       "nodes": [
         "sides/left-side/windows/window-5"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.2,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square (tolerance 1.2)."
     },
     {
       "id": "L06",
@@ -764,8 +904,8 @@
       "nodes": [
         "sides/left-side/windows/window-6"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass."
+      "tolerancePixels": 1.6,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window, frame and glass. Photographed as a round porthole 0.47 m across at a 1.465 m pitch, over the drawn 4 px square and past its last column (tolerance 1.6)."
     },
     {
       "id": "L07",
@@ -780,7 +920,14 @@
         "sides/left-side/radiator"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Two radiator shutter panels."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Two radiator shutter panels.",
+      "photoBox": [
+        107.8,
+        17.1,
+        129.5,
+        30.5
+      ],
+      "photoNote": "The two tall louvres reach from the ledge under the eaves to 1.95 m on photo-mezimesti-750-333-3-6-2006.jpg; the BMP draws the upper half only."
     },
     {
       "id": "L08",
@@ -794,8 +941,8 @@
       "nodes": [
         "sides/left-side/left-cab/window-1"
       ],
-      "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Cab windows at the left end; the right end is drawn 2 px off its mirror image and is not annotated."
+      "tolerancePixels": 1.5,
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. Cab windows at the left end; the right end is drawn 2 px off its mirror image and is not annotated. Photographed 0.34 m wide against the drawn 2 px (tolerance 1.5)."
     },
     {
       "id": "L09",
@@ -855,7 +1002,14 @@
         "sides/left-side/emblem"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        99.4,
+        26.2,
+        103.6,
+        29.5
+      ],
+      "photoNote": "On the left side the emblem stands by the louvres of cab 2 (photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg); the BMP is shared by both sides."
     },
     {
       "id": "L13",
@@ -870,7 +1024,14 @@
         "body/frame"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The frame, 1.1 .. 1.6 m, over the body's length."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel. The frame, 1.1 .. 1.6 m, over the body's length.",
+      "photoBox": [
+        -0.7,
+        33.5,
+        153.7,
+        40.8
+      ],
+      "photoNote": "The frame, its ends 0.73 m deep, over the buffer beams on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px)."
     },
     {
       "id": "L14",
@@ -885,7 +1046,14 @@
         "body/roof/hatch"
       ],
       "tolerancePixels": 1.4,
-      "uncertainty": "XML roof clip 5.0 .. 10.6, its crest at 4.3 m; one row."
+      "uncertainty": "XML roof clip 5.0 .. 10.6, its crest at 4.3 m; one row.",
+      "photoBox": [
+        48.7,
+        7.1,
+        106.8,
+        15.8
+      ],
+      "photoNote": "The raised hood with its louvred sides on photo-dieselova-lokomotiva-750-330-3-liberec.jpg (camera fit, rms 2 px); the BMP row is its crest only."
     },
     {
       "id": "L15",
@@ -900,7 +1068,14 @@
         "underframe/fuel-tank"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "XML base clip 5.4 .. 9.9, 0.2 .. 1.1 m: the fuel tank."
+      "uncertainty": "XML base clip 5.4 .. 9.9, 0.2 .. 1.1 m: the fuel tank.",
+      "photoBox": [
+        60.4,
+        39.0,
+        93.2,
+        47.5
+      ],
+      "photoNote": "The box tank between the reservoirs lying across on photo-cd-class-754-detail-side-view.jpg; the BMP clip holds the reservoirs too."
     }
   ]
 }
