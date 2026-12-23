@@ -3,30 +3,34 @@
 // trailer. One design `veh-cd-843` whose `unit` picks the car: the 843 motor car
 // with a cab at each end (default), the 943 driving trailer (cab at +X, gangway
 // at -X) or the 043 trailer (gangways at both ends); `livery` paints every car in
-// vlakosimdb's red and cream (default) or CD's current blue, read from photographs.
+// the red and cream they were built in (default) or CD's current blue.
 //
-// Reconstructed from the native vlakosimdb XML and BMPs in assets/cd-843/native
-// (db/train/dmu/cd_843, dmu/843/cd_943 and cd_btn753-043): the 943's detailed
-// XML section for all three (its roof raised to the 4.0 m roof line every native
-// side view draws), the 843's own 24.1 m body and cab elevation, and windows,
-// doors and paint from native pixel boxes, 0.1 m a pixel. vlakosimdb draws the
-// 943 and 043 only 19.3 / 19.4 m long; their side layouts are stretched along x
-// to the 843's 24.1 m body, which is the real cars' common length (25.2 m over
-// the buffers). See docs/models/czech-dmus.md.
+// First transferred from vlakosimdb (assets/cd-843/native: the 24.1 m body, the 17.2 m
+// pivots, the order of the windows), then redrawn from photographs (assets/cd-843/
+// SOURCES.md): the ends in cd843Cab.ts, what hangs below the floor in cd843Under.ts and,
+// here, the sides - different left and right on every car - and the roofs. Heights over
+// the rail: windows 1.81 to 2.80 m, passenger doors 0.48 to 2.96, the motor car's eave
+// 3.12, its ribbed roof panel to 3.55, the smooth one above to 3.94 round an open well;
+// the trailers' eave 3.16 and arched crown 3.74. The real trailers are shorter than the
+// motor car (about 19 m); here they keep its 25.2 m over the buffers, the length the game's
+// trains are coupled at, the extra length spread between their windows.
+// See docs/models/czech-dmus.md.
 
 import type { MaterialSpec, MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties } from "./design.ts";
-import type { Pt, Volume } from "./csdCoachParts.ts";
+import type { Box, Pt, Volume } from "./csdCoachParts.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { DoorMotion } from "./doors.ts";
-import { block } from "./vehicleParts.ts";
-import {
-  Car, DMU_CATALOG, buffersBoth, cdSideLogo, clipY, endItems, endMarks, enumParam, exhaust, sideEmblem, sideItems, sideNumber, tankX, tractionNumber, underBoxes,
-  DMU_PALETTE, type CarFrame, type EndItem, type PxBox, type SideItem,
-} from "./dmuKit.ts";
-import { lodSideBox } from "./lodKit.ts";
+import { block, side } from "./vehicleParts.ts";
+import { ngon } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { bogieParts, dmuBody, fitUnit, roofPart, underPart } from "./lodUnits.ts";
+import { Car, DMU_CATALOG, DMU_PALETTE, cdSideLogo, enumParam, sideEmblem, tractionNumber, type PxBox } from "./dmuKit.ts";
+import {
+  CAB_JOIN_843, EAVE_843, FOOT_843, HALF_843, MOTOR_HALF, TIP_843, TRAILER_HALF, apron843, buffers843, cab843, cabSpec843, drawgear843, gangway843, type EndPaint,
+} from "./cd843Cab.ts";
+import { PIVOT_843, WHEELBASE_843, MOTOR_WHEEL, TRAILER_WHEEL, under843 } from "./cd843Under.ts";
+import { LOD_GLASS, lodSideBox } from "./lodKit.ts";
+import { bogieParts, coachBody, fitUnit, noseEnd, sideGlass, underPart } from "./lodUnits.ts";
 
 export type Cd843Unit = "motorCar" | "drivingTrailer" | "trailer";
 /** The paint of every car: vlakosimdb's red and cream (default) or CD's current blue (the Najbrt scheme). */
@@ -48,411 +52,459 @@ export const CD843_PARAMS: readonly ParamSpec[] = [
 export const BODY_843 = 24.1;
 export const LOB_843 = 25.2;
 
-/** The running numbers: 843 024 and 943 002 are photographed (assets/cd-843/PHOTOS.md); 043 001 is the first of the class. */
+/** The running numbers, every one photographed (assets/cd-843/SOURCES.md): 843 024, 943 002 and 043 001 in red, 843 007, 943 010 and 043 007 in blue. */
+const NUMBERS: Record<Cd843Livery, Record<Cd843Unit, [string, string]>> = {
+  red: { motorCar: ["843", "024"], drivingTrailer: ["943", "002"], trailer: ["043", "001"] },
+  cdBlue: { motorCar: ["843", "007"], drivingTrailer: ["943", "010"], trailer: ["043", "007"] },
+};
+
 export function cd843Number(unit: Cd843Unit, livery: Cd843Livery = "red"): string {
-  if (livery === "cdBlue") return tractionNumber(...BLUE_NUMBERS[unit]);
-  return unit === "motorCar" ? tractionNumber("843", "024") : unit === "drivingTrailer" ? tractionNumber("943", "002") : tractionNumber("043", "001");
+  return tractionNumber(...NUMBERS[livery][unit]);
 }
 
-/**
- * The blue cars' numbers, after their photographs (assets/cd-843/SOURCES.md): 843 007 and 943 010
- * (lettered 80-29 010); the trailer's "...29 007" is read as 043 007.
- */
-const BLUE_NUMBERS: Record<Cd843Unit, [string, string]> = { motorCar: ["843", "007"], drivingTrailer: ["943", "010"], trailer: ["043", "007"] };
+/** What the car is lettered with: the 943s carry the end of their coach number, as photographed on both. */
+export function cd843Lettering(unit: Cd843Unit, livery: Cd843Livery = "red"): string {
+  if (unit !== "drivingTrailer") return cd843Number(unit, livery);
+  return livery === "cdBlue" ? "80-29 010-3" : "80-29 002-0";
+}
 
 const c = (color: string, roughness = 0.5): MaterialSpec => ({ color, roughness });
 const PALETTE: Record<string, MaterialSpec> = {
-  red: c("#d60000"),
-  cream: c("#ffffce"),
-  roofGrey: c("#c6c6c6", 0.7),
-  doorRed: c("#a11f1f"),
-  darkRed: c("#840000"),
-  skirtGrey: c("#848484", 0.7),
-  yellow: c("#f2c40f"),
+  cabGlass: { color: "#2b343b", metallic: 0.2, roughness: 0.15, glass: true },
+  silver: { color: "#b9bec0", metallic: 0.3, roughness: 0.4 },
+  black: c("#1c1d1f", 0.6),
+  doorFrame: c("#3a3d41", 0.5),
+  bufferPlate: c("#2b2d2f", 0.75),
+  bellows: c("#232426", 0.85),
+  beam: c("#2c2e30", 0.8),
+  couplingSteel: { color: "#4c4e50", metallic: 0.3, roughness: 0.6 },
+  bogieFrame: c("#4b4844", 0.85),
+  axleBox: c("#5b5752", 0.8),
+  spring: c("#6a655e", 0.7),
+  steel: { color: "#66655f", metallic: 0.3, roughness: 0.5 },
+  tank: c("#56524c", 0.85),
+  engine: c("#3b3936", 0.85),
+  underframe: c("#302f2d", 0.85),
+  yellow: c("#e9b81c"),
+  reflector: c("#d3202a", 0.35),
+  wellFloor: c("#6d7072", 0.85),
+  roofGear: c("#4e5254", 0.8),
+  red: c("#b51f30"),
 };
 
-/** The 943's XML section, its roof above 3.2 m raised 1.5 times to the 3.95 m crown. */
-const SECTION: Pt[] = [[-1.45, 0.8], [1.45, 0.8], [1.5, 0.9], [1.5, 3.2], [1.4, 3.5], [1.3, 3.65], [1.0, 3.8], [0.2, 3.95], [-0.2, 3.95], [-1.0, 3.8], [-1.3, 3.65], [-1.4, 3.5], [-1.5, 3.2], [-1.5, 0.9]];
-const BANDS: Array<[number, number, string]> = [[0.8, 1.0, "red"], [1.0, 1.6, "cream"], [1.6, 3.2, "red"], [3.2, 4.0, "roofGrey"]];
-
-/** A livery: its colours, the sides' bands, the doors', aprons' and markings' paint and the cab front. */
+/** A livery: its colours, the sides' bands (bottom first), the doors, the lettering and each car's roof. */
 interface Paint843 {
   palette: Record<string, MaterialSpec>;
   bands: Array<[number, number, string]>;
-  /** The side doors' paint, the apron under a cab and the lettering (emblem, number) on the sides. */
+  /** The passenger doors' paint, the cab and luggage doors' (`bands`: the body's own), the louvres. */
   door: string;
-  apron: string;
+  luggage: string;
+  louvre: string;
   ink: string;
-  /** The cab front's items on the 843 canvas, for the motor car or a driving trailer. */
-  front: (motor: boolean) => readonly EndItem[];
-  /** The roof headlamp box's housing over the cab windows: the paint of the end around it. */
-  lampBox: string;
-  /** CD's blue: the emblem with the wordmark (`Layout.logo`), the number under it and on the cab fronts. */
-  logo?: true;
+  /** Aprons by unit: the plate and its lower lip. */
+  apron: Partial<Record<Cd843Unit, [string, string]>>;
+  roof: Record<Cd843Unit, string>;
 }
 
 const PAINTS: Record<Cd843Livery, Paint843> = {
-  red: { palette: PALETTE, bands: BANDS, door: "doorRed", apron: "red", ink: "letteringDark", front: () => CAB_FRONT, lampBox: "roofGrey" },
-  // CD's current blue, read from photo-843-007-cd-blue.jpg, photo-943-010-cd-blue.jpg and
-  // photo-043-liberec-cd-blue.jpg: white to the navy line under the windows, light blue to the eave
-  // and over the cab fronts, the grey roof, navy doors and aprons
+  red: {
+    palette: { ...PALETTE, cream: c("#efdfb6"), doorRed: c("#a01b2a"), creamDark: c("#cdbd92"), apronRed: c("#7d1a24", 0.6), khaki: c("#b9ab84", 0.7), khakiDark: c("#8c7d5b", 0.7) },
+    bands: [[FOOT_843, 1.12, "red"], [1.12, 1.69, "cream"], [1.69, EAVE_843, "red"]],
+    door: "doorRed", luggage: "doorRed", louvre: "creamDark", ink: "letteringDark",
+    apron: { motorCar: ["apronRed", "yellow"], drivingTrailer: ["khaki", "khakiDark"] },
+    roof: { motorCar: "#b9bcb6", drivingTrailer: "#c9cecf", trailer: "#b1ae9e" },
+  },
   cdBlue: {
-    palette: {
-      ...PALETTE,
-      navy: c("#1f3a7a"),
-      skyBlue: c("#3c97de"),
-      white: c("#eef0f2"),
-      roofGrey: c("#9a9ea2", 0.7),
-    },
-    bands: [[0.8, 1.58, "white"], [1.58, 1.74, "navy"], [1.74, 3.2, "skyBlue"], [3.2, 4.0, "roofGrey"]],
-    door: "navy", apron: "navy", ink: "navy", front: (motor) => cabFrontBlue(motor), lampBox: "skyBlue", logo: true,
+    palette: { ...PALETTE, navy: c("#1e2f66"), skyBlue: c("#2f92dc"), white: c("#eceef0"), whiteDark: c("#bfc3c6") },
+    bands: [[FOOT_843, 1.6, "white"], [1.6, 1.75, "navy"], [1.75, EAVE_843, "skyBlue"]],
+    door: "navy", luggage: "bands", louvre: "whiteDark", ink: "navy",
+    apron: { motorCar: ["navy", "yellow"], drivingTrailer: ["navy", "yellow"] },
+    roof: { motorCar: "#83888a", drivingTrailer: "#3c4350", trailer: "#7f8587" },
   },
 };
 
-interface Layout {
-  key: string;
-  kx: number;
-  /** Body ends in source x and the canvas heights. */
-  x0: number;
-  x1: number;
-  sideH: number;
-  frontH: number;
-  /** Which ends carry a cab: +1 the +X end. */
-  cabs: number[];
-  windows: SideItem[];
-  doors: Array<{ door: PxBox; glass: PxBox[] }>;
-  emblem: PxBox;
-  number: PxBox;
-  motor: boolean;
-  /**
-   * In CD's blue the emblem's box instead (near the -X end, as photographed), the "Ceske drahy"
-   * wordmark after it where the car carries one, the running number small under them.
-   */
-  logo: { box: PxBox; wordmark: boolean };
-}
+/** A side's window, model x: `sash` a drop light, `flap` a tilting top light, else one pane. */
+interface Win { x0: number; x1: number; kind?: "sash" | "flap"; name?: string; y0?: number }
+interface Door { x0: number; x1: number; leaves: 1 | 2; kind: "passenger" | "luggage" }
+interface SidePlan { windows: Win[]; doors: Door[]; louvres: Array<[number, number, number, number]>; emblem: number; plate?: number }
 
-/** A row offset: the 943/043 canvases are 6 m tall, the 843's 5 m - the same heights sit 10 rows lower. */
-const LAYOUTS: Record<Cd843Unit, Layout> = {
+const row = (kind: Win["kind"], ...xs: Array<[number, number]>): Win[] => xs.map(([x0, x1]) => ({ x0, x1, ...(kind ? { kind } : {}) }));
+const [SILL, HEAD] = [1.81, 2.8];
+const DOOR_FOOT: Record<Cd843Unit, number> = { motorCar: 0.48, drivingTrailer: 0.66, trailer: 0.66 };
+
+const MOTOR_DOORS: Door[] = [
+  { x0: -10.235, x1: -8.955, leaves: 2, kind: "luggage" },
+  { x0: -5.78, x1: -4.99, leaves: 1, kind: "passenger" },
+  { x0: 3.59, x1: 5.11, leaves: 2, kind: "passenger" },
+];
+const MOTOR_ROW = row("sash", [-4.45, -3.25], [-2.85, -1.65], [-1.25, -0.05], [0.33, 1.53]);
+const MOTOR_REAR = row("sash", [7.27, 8.49], [8.88, 10.09]);
+// the trailers' windows 1.38 m wide, their order as photographed
+const TRAILER_DOORS: Door[] = [{ x0: -5.21, x1: -4.11, leaves: 1, kind: "passenger" }, { x0: 4.11, x1: 5.21, leaves: 1, kind: "passenger" }];
+const TRAILER_WINDOWS: Win[] = [
+  ...row("sash", [-11.14, -9.76], [-9.13, -7.75], [-7.12, -5.74]),
+  { x0: -3.71, x1: -3.17, name: "narrow window" },
+  ...row("sash", [-1.99, -0.61], [-0.02, 1.36]),
+  ...row(undefined, [1.96, 3.34]),
+];
+const mirror = (w: Win[]): Win[] => w.map((q) => ({ ...q, x0: -q.x1, x1: -q.x0 })).reverse();
+const DRIVING: Win[] = [...TRAILER_WINDOWS, ...row("sash", [5.72, 7.1], [7.72, 9.1])];
+
+/** Each car's sides, +Z then -Z, read from photographs of both sides of every type. */
+const SIDES: Record<Cd843Unit, Record<1 | -1, SidePlan>> = {
   motorCar: {
-    key: "cd_843", kx: 1, x0: 0, x1: 24.1, sideH: 5, frontH: 5, cabs: [-1, 1], motor: true,
-    windows: [
-      ...[0, 234].map((u): SideItem => ({ kind: "window", box: [u, 20, u + 6, 29], name: "cab window" })),
-      { kind: "window", box: [44, 22, 51, 33], name: "toilet window" },
-      ...[74, 90, 106, 122, 138, 192, 208].map((u): SideItem => ({ kind: "window", box: [u, 22, u + 13, 33], sash: 28 })),
-      { kind: "window", box: [182, 26, 189, 33], name: "high window" },
-    ],
-    doors: [
-      { door: [7, 20, 14, 41], glass: [[8, 21, 13, 29]] },
-      { door: [226, 20, 233, 41], glass: [[227, 21, 232, 29]] },
-      { door: [18, 20, 29, 41], glass: [[19, 26, 23, 33], [24, 26, 28, 33]] },
-      { door: [61, 21, 70, 47], glass: [[63, 28, 68, 35]] },
-      { door: [155, 21, 172, 47], glass: [[157, 28, 162, 35], [165, 28, 170, 35]] },
-    ],
-    emblem: [34, 35, 40, 39],
-    number: [104, 35, 122, 38],
-    logo: { box: [33, 35.5, 37, 38], wordmark: true },
+    1: {
+      windows: [
+        { x0: -7.59, x1: -6.97, kind: "flap", name: "toilet window" }, ...MOTOR_ROW, ...row(undefined, [1.92, 3.12]),
+        { x0: 6.29, x1: 6.9, name: "narrow window" }, ...MOTOR_REAR, { x0: 10.88, x1: 11.26, name: "cab window", y0: 2.08 },
+      ],
+      doors: MOTOR_DOORS, louvres: [[-1.55, -1.05, 0.93, 1.5], [-8.55, -8.1, 1.16, 1.54]], emblem: -7.25, plate: 0.18,
+    },
+    [-1]: {
+      windows: [
+        { x0: -11.26, x1: -10.88, name: "cab window", y0: 2.08 }, { x0: -8.68, x1: -7.98, kind: "flap", name: "toilet window" }, { x0: -7.49, x1: -6.27, kind: "flap", name: "luggage window" },
+        ...MOTOR_ROW, ...row(undefined, [1.92, 3.12], [5.66, 6.94]), ...MOTOR_REAR,
+      ],
+      doors: MOTOR_DOORS, louvres: [[-1.55, -1.05, 0.93, 1.5]], emblem: 8.7, plate: 0.18,
+    },
   },
   drivingTrailer: {
-    key: "cd_943", kx: BODY_843 / 19.3, x0: 0.2, x1: 19.5, sideH: 6, frontH: 6, cabs: [1], motor: false,
-    windows: [
-      ...[9, 25, 41, 82, 98, 114, 144, 160].map((u): SideItem => ({ kind: "window", box: [u, 31, u + 13, 42], sash: 37 })),
-      { kind: "window", box: [70, 32, 75, 42], name: "narrow window" },
-      { kind: "window", box: [189, 30, 195, 39], name: "cab window" },
-    ],
-    doors: [
-      { door: [57, 29, 68, 56], glass: [[59, 33, 66, 44]] },
-      { door: [130, 29, 141, 56], glass: [[132, 33, 139, 44]] },
-      { door: [180, 29, 187, 51], glass: [[181, 30, 186, 39]] },
-    ],
-    emblem: [160, 44, 166, 48],
-    number: [94, 44, 112, 47],
-    logo: { box: [11, 45.5, 14, 48], wordmark: true },
+    1: { windows: [...DRIVING, { x0: 10.35, x1: 10.8, name: "cab window", y0: 2.08 }], doors: TRAILER_DOORS, louvres: [[-0.5, 0.05, 1.0, 1.5]], emblem: -9.3 },
+    [-1]: { windows: DRIVING, doors: TRAILER_DOORS, louvres: [[-0.6, -0.05, 1.0, 1.5]], emblem: 9.3 },
   },
   trailer: {
-    key: "cd_043", kx: BODY_843 / 19.4, x0: 0.3, x1: 19.7, sideH: 6, frontH: 6, cabs: [], motor: false,
-    windows: [
-      ...[10, 26, 42, 83, 99, 115, 145, 161, 177].map((u): SideItem => ({ kind: "window", box: [u, 31, u + 13, 42], sash: 37 })),
-      { kind: "window", box: [71, 32, 76, 42], name: "narrow window" },
-    ],
-    doors: [
-      { door: [58, 29, 69, 56], glass: [[60, 33, 67, 44]] },
-      { door: [131, 29, 142, 56], glass: [[133, 33, 140, 44]] },
-    ],
-    emblem: [21, 44, 27, 48],
-    number: [94, 44, 112, 47],
-    logo: { box: [12, 45.5, 15, 48], wordmark: false },
+    1: { windows: [...TRAILER_WINDOWS, ...row("sash", [5.74, 7.12], [7.75, 9.13], [9.76, 11.14])], doors: TRAILER_DOORS, louvres: [[0.0, 0.55, 1.0, 1.5]], emblem: -9.9 },
+    [-1]: { windows: mirror([...TRAILER_WINDOWS, ...row("sash", [5.74, 7.12], [7.75, 9.13], [9.76, 11.14])]), doors: TRAILER_DOORS, louvres: [[-0.55, 0.0, 1.0, 1.5]], emblem: 9.9 },
   },
 };
 
-/** The 843 front (843_x_both, 5 m canvas) - the 943's x_inc is the same 10 rows lower. */
-const CAB_FRONT: EndItem[] = [
-  { kind: "window", box: [2, 17, 9, 29], name: "window", fw: 0.08 },
-  { kind: "window", box: [21, 17, 28, 29], name: "window", fw: 0.08 },
-  { kind: "panel", box: [11, 17, 19, 40], mat: "rubber", name: "door outline", proud: 0.006 },
-  { kind: "panel", box: [12, 18, 18, 36.5], mat: "doorRed", name: "door leaf", proud: 0.009 },
-  { kind: "window", box: [12.5, 18.5, 17.5, 28], name: "door window", fw: 0.05 },
-  { kind: "panel", box: [0, 29, 11, 30], mat: "darkRed", name: "line" },
-  { kind: "panel", box: [19, 29, 30, 30], mat: "darkRed", name: "line" },
-  { kind: "panel", box: [0, 31, 11, 32], mat: "darkRed", name: "line" },
-  { kind: "panel", box: [19, 31, 30, 32], mat: "darkRed", name: "line" },
-  { kind: "lamp", box: [1, 34, 5, 40], name: "lamp" },
-  { kind: "lamp", box: [25, 34, 29, 40], name: "lamp" },
-  { kind: "lamp", box: [13, 37, 17, 39], name: "lamp", mat: "lampRed" },
-];
+const CABS: Record<Cd843Unit, number[]> = { motorCar: [-1, 1], drivingTrailer: [1], trailer: [] };
+/** The cab door [x0, x1, y0, y1] at the +X end, on the -Z side; mirrored at the motor car's other end. */
+const CAB_DOOR: Record<"motor" | "trailer", [number, number, number, number]> = { motor: [10.84, 11.485, 1.19, 3.01], trailer: [10.2, 10.92, 1.19, 3.01] };
 
-/** The gangway end (943 x_dec, 6 m canvas): the end door with its two windows. */
-const GANGWAY_END: EndItem[] = [
-  { kind: "panel", box: [5, 26, 25, 47], mat: "rubber", name: "gangway" },
-  { kind: "window", box: [8, 29, 13, 42], name: "door window", fw: 0.04 },
-  { kind: "window", box: [17, 29, 22, 42], name: "door window", fw: 0.04 },
-];
+/** Model metres as the kit's side boxes in native pixels (0.1 m, on a 5 m canvas). */
+const px = (x0: number, y0: number, x1: number, y1: number): PxBox => [x0 * 10, 50 - y1 * 10, x1 * 10, 50 - y0 * 10];
+const box = (x0: number, y0: number, x1: number, y1: number): Box => ({ x0, y0, x1, y1 });
 
-/** A car's frame: its native canvases, centred between its end walls. */
-const frame843 = (L: Layout): CarFrame => ({ kx: L.kx, ky: 1, kz: 1, centre: (L.x0 + L.x1) / 2, sideH: L.sideH, frontH: L.frontH });
+/** A trailer's band edges stand at its own eave. */
+function bandsOf(unit: Cd843Unit, paint: Paint843): Array<[number, number, string]> {
+  const eave = unit === "motorCar" ? EAVE_843 : 3.16;
+  return paint.bands.map(([a, b, mat], i): [number, number, string] => [a, i === paint.bands.length - 1 ? eave : b, mat]);
+}
 
-/** A car's body: the plan's corners chamfered 0.1 m. */
-function body843(L: Layout, bands = BANDS): Volume {
-  const xs = (b: number) => L.x0 + (b / BODY_843) * (L.x1 - L.x0); // body metres -> source x
-  // the cab ends round the roof back 0.6 m from 3.55 m (the 843 XML's 0.8 m from 3.5 m)
-  const cabTop = (e: number): Pt[] => {
-    const tip = e > 0 ? L.x1 : L.x0;
-    const back = xs(e > 0 ? BODY_843 - 0.6 : 0.6);
-    return e > 0 ? [[back, 3.95], [tip, 3.55]] : [[tip, 3.55], [back, 3.95]];
+/** The body between the cabs' joins (or out to a gangway end), the sides dropped under the passenger doors. */
+function body843(unit: Cd843Unit, paint: Paint843, whole = false): Volume {
+  const cabs = CABS[unit], motor = unit === "motorCar";
+  const end = (e: number) => TIP_843 - (cabs.includes(e) && !whole ? CAB_JOIN_843 : 0);
+  const corner = (e: number): Pt[] => (cabs.includes(e) ? [[e * end(e), HALF_843]] : [[e * end(e), 1.33], [e * (end(e) - 0.12), HALF_843]]);
+  // the motor car's shell ends in the floor of its roof's well
+  const upper: Pt[] = motor ? [[EAVE_843, HALF_843], ...(whole ? [[3.94, 0.9] as Pt] : [[3.55, 1.1616] as Pt])] : TRAILER_HALF.slice(1);
+  const foot = DOOR_FOOT[unit];
+  const half: Pt[] = [[foot, HALF_843], ...upper];
+  const doors = (motor ? MOTOR_DOORS : TRAILER_DOORS).filter((d) => d.kind === "passenger");
+  const slant = motor ? 0.22 : 0.14;
+  const crown = half[half.length - 1]![0];
+  const bands = bandsOf(unit, paint);
+  const strip = unit === "drivingTrailer" && "white" in paint.palette ? "white" : null; // 943 010's pale lowest strip of the roof
+  return {
+    name: "body",
+    section: [...half.map(([y, z]): Pt => [z, y]), ...[...half].reverse().map(([y, z]): Pt => [-z, y])],
+    plan: [...corner(-1), ...corner(1).reverse()],
+    bottom: [[-end(-1), FOOT_843], ...doors.flatMap((d): Pt[] => [[d.x0 - 0.05 - slant, FOOT_843], [d.x0 - 0.05, foot], [d.x1 + 0.05, foot], [d.x1 + 0.05 + slant, FOOT_843]]), [end(1), FOOT_843]],
+    bands: [[whole ? FOOT_843 : foot, bands[0]![1], bands[0]![2]], ...bands.slice(1), ...(strip ? [[3.16, 3.3, strip], [3.3, crown, "roofGrey"]] as Array<[number, number, string]> : [[bands[bands.length - 1]![1], crown, "roofGrey"] as [number, number, string]])],
   };
-  const top: Pt[] = [...(L.cabs.includes(-1) ? cabTop(-1) : [[L.x0, 3.95] as Pt]), ...(L.cabs.includes(1) ? cabTop(1) : [[L.x1, 3.95] as Pt])];
-  const r = 0.1 / L.kx; // the plan's corner chamfer, 0.1 m
-  return { name: "body", section: SECTION, plan: [[L.x0, 1.4], [L.x0 + r, 1.5], [L.x1 - r, 1.5], [L.x1, 1.4]], top, bands };
 }
 
-/** A cab front's items on a canvas `frontH` tall (the 843 front sits 10 rows higher on a 6 m canvas). */
-const cabFront = (frontH: number, items: readonly EndItem[] = CAB_FRONT): EndItem[] => items.map((it): EndItem => ({ ...it, box: [it.box[0], it.box[1] + 10 * (frontH - 5), it.box[2], it.box[3] + 10 * (frontH - 5)] }));
-
-/**
- * The cab front in CD's blue (843 007, 943 010; on the 843 canvas): the windows and the door as
- * before, the door black down to the navy line only (the white below carries the emblem); the
- * lines gone; a red and a white lamp each side between the windows and the navy line; on the
- * motor car (`surround`) the windows and the door in one black surround.
- */
-const cabFrontBlue = (surround: boolean): EndItem[] => [
-  ...(surround ? [{ kind: "panel", box: [1.2, 16.2, 28.8, 29.8], mat: "black", name: "surround", proud: 0.0045 } as EndItem] : []),
-  { kind: "window", box: [2, 17, 9, 29], name: "window", fw: 0.08 },
-  { kind: "window", box: [21, 17, 28, 29], name: "window", fw: 0.08 },
-  { kind: "panel", box: [11, 17, 19, 32.4], mat: "rubber", name: "door outline", proud: 0.006 },
-  { kind: "panel", box: [12, 18, 18, 32], mat: "black", name: "door leaf", proud: 0.009 },
-  { kind: "window", box: [12.5, 18.5, 17.5, 28], name: "door window", fw: 0.05 },
-  { kind: "lamp", box: [0.8, 29.9, 3.2, 32.3], name: "lamp", mat: "lampRed" },
-  { kind: "lamp", box: [3.4, 29.9, 5.8, 32.3], name: "lamp" },
-  { kind: "lamp", box: [24.2, 29.9, 26.6, 32.3], name: "lamp" },
-  { kind: "lamp", box: [26.8, 29.9, 29.2, 32.3], name: "lamp", mat: "lampRed" },
-];
-
-/** A door that stays shut: a cab or luggage door, not reaching the low entrance (native row 47) or narrower than 0.9 m. */
-function shut843(d: { door: PxBox }): boolean {
-  return d.door[3] < 47 || d.door[2] - d.door[0] < 9;
-}
+const paletteOf = (unit: Cd843Unit, paint: Paint843): Record<string, MaterialSpec> => {
+  const roof = paint.roof[unit];
+  return { ...paint.palette, roofGrey: c(roof, 0.7), roofRib: c(shade(roof, 0.8), 0.75) };
+};
+/** A colour darkened to `k` of its value. */
+const shade = (hex: string, k: number): string => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
 
 export function cd843(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD843_PARAMS, params);
   const unit = p.unit as Cd843Unit;
   const livery = p.livery as Cd843Livery;
   const paint = PAINTS[livery];
-  const L = LAYOUTS[unit];
-  const centre = (L.x0 + L.x1) / 2;
-  const car = new Car(paint.palette, frame843(L));
+  const motor = unit === "motorCar", cabs = CABS[unit], blue = livery === "cdBlue";
+  const car = new Car(paletteOf(unit, paint), { kx: 1, ky: 1, kz: 1, centre: 0, sideH: 5, frontH: 5 });
   const m = car.m;
-  const xs = (b: number) => L.x0 + (b / BODY_843) * (L.x1 - L.x0); // body metres -> source x
+  const foot = DOOR_FOOT[unit];
   // the passenger doors open through doorways, so an open one shows the interior (doors.ts)
-  const body: Volume = car.volume(body843(L, paint.bands), car.doorways(L.doors.filter((d) => !shut843(d)).map((d) => d.door), 0.03));
+  const doorBox = (d: Door): PxBox => px(d.x0, d.kind === "passenger" ? foot : 1.01, d.x1, 2.96);
+  const passenger = SIDES[unit][1].doors.filter((d) => d.kind === "passenger");
+  const body = car.volume(body843(unit, paint), car.doorways(passenger.map(doorBox), 0.03));
   m.scope("body", () => {
-    for (const s of [1, -1])
+    for (const s of [1, -1] as const)
       m.scope(s > 0 ? "right side" : "left side", () => {
-        m.scope("windows", () => sideItems(car, body, s, L.windows));
-        m.scope("doors", () =>
-          L.doors.forEach((d, i) =>
-            m.scope(`door ${i + 1}`, () => {
-              // the passenger doors reach down to the low entrance (native row 47 or
-              // more): sliding plug doors, a leaf per window, a single leaf sliding
-              // toward the car's middle (doors.ts); the cab and luggage doors stay shut
-              if (shut843(d)) {
-                car.c.door(body, s, car.side(d.door), paint.door, { seam: 0.03 });
-                d.glass.forEach((g, j) => m.scope(`glass ${j + 1}`, () => car.c.window(body, s, car.side(g), { fw: 0.04 })));
-                return;
-              }
-              const motion: DoorMotion = d.glass.length > 1 ? { kind: "plug", leaves: 2 } : { kind: "plug", leaves: 1, toward: d.door[0] < 120 ? "high" : "low" };
-              car.openingDoor(body, s, d.door, d.glass, paint.door, 0.03, motion, (j) => `glass ${j}`);
-            }),
-          ),
-        );
-        if (paint.logo) cdSideLogo(car, body, s, L.logo.box, paint.ink, { wordmark: L.logo.wordmark, number: cd843Number(unit, livery) });
-        else {
-          m.scope("emblem", () => sideEmblem(car, body, s, L.emblem, paint.ink));
-          m.scope("running number", () => sideNumber(car, body, s, L.number, cd843Number(unit, livery), paint.ink));
+        const plan = SIDES[unit][s];
+        m.scope("windows", () => windows843(car, body, s, plan.windows));
+        m.scope("doors", () => doors843(car, body, s, plan.doors, paint, doorBox));
+        for (const e of cabs) if (s === -e) m.scope(`cab door ${e > 0 ? 1 : 2}`, () => cabDoor(car, body, s, e, motor, blue));
+        m.scope("trim", () => sideTrim(car, body, s, plan, unit, paint));
+        const text = cd843Lettering(unit, livery);
+        if (blue) {
+          const w = motor || unit === "drivingTrailer" ? 2.0 : 0.62;
+          const x = motor ? (s > 0 ? -4.15 : -4.45) : s > 0 ? plan.emblem : plan.emblem - w;
+          cdSideLogo(car, body, s, px(x, 1.16, x + 0.62, 1.5), paint.ink, { wordmark: unit !== "trailer", number: text });
+        } else {
+          m.scope("emblem", () => sideEmblem(car, body, s, px(plan.emblem - 0.32, 1.22, plan.emblem + 0.32, 1.58), paint.ink));
+          m.scope("running number", () => car.c.inscription(body, s, motor ? -3.3 : plan.emblem, [{ text: unit === "trailer" ? `${text} Btn` : text, y: 0.93, h: 0.1 }], 0.006, "lettering"));
         }
       });
   });
+  m.scope("roof", () => (motor ? motorRoof(car) : trailerRoof(m, cabs)));
+  const ends: EndPaint = { bands: bandsOf(unit, paint), apron: "", lip: "", ink: paint.ink, blue };
   for (const e of [1, -1])
     m.scope(e > 0 ? "front end" : "rear end", () => {
-      if (L.cabs.includes(e)) {
-        m.scope("cab", () => endItems(car, body, e, cabFront(L.frontH, paint.front(L.motor))));
-        if (paint.logo) {
-          frontLogo(car, e, e > 0 ? L.x1 : L.x0, cd843Number(unit, livery), paint.ink);
-          blueHood(car, e, L);
-        }
-        m.scope("top lamp", () => topLamp(car, e, e > 0 ? L.x1 : L.x0, paint.lampBox));
-        m.scope("apron", () => apron(car, e, e > 0 ? L.x1 : L.x0, paint.apron));
+      if (cabs.includes(e)) {
+        cab843(m, { e, motor, paint: ends, number: cd843Lettering(unit, livery) });
+        m.scope("apron", () => apron843(m, e, ...paint.apron[unit]!));
       } else {
-        const rows = L.frontH - 6;
-        const items = GANGWAY_END.map((it): EndItem => ({ ...it, box: [it.box[0], it.box[1] + 10 * rows, it.box[2], it.box[3] + 10 * rows] }));
-        m.scope("gangway", () => endItems(car, body, e, items));
+        gangway843(m, e, ends);
+        // the shunter's rail at the body's corner, over the step (043 001, 043 007)
+        m.scope("handrails", () => { for (const s of [1, -1]) car.c.handrail(body, s, e * 11.72, 1.2, 2.25); });
       }
+      m.scope("buffers", () => buffers843(m, e));
+      m.scope("drawgear", () => drawgear843(m, e, cabs.includes(e)));
     });
-  const lobHalf = LOB_843 / 2 / L.kx;
-  m.scope("buffers", () => buffersBoth(car, [centre - lobHalf, centre + lobHalf], [L.x0, L.x1], 1.05));
-  m.scope("running gear", () => {
-    for (const [i, x] of [-8.6, 8.6].entries())
-      m.scope(`bogie ${i + 1}`, () => {
-        car.c.bogie(car.c.centre + x, 2.4, L.motor ? 0.46 : 0.42, 0.8);
-        if (L.motor)
-          m.scope("traction motors", () => {
-            for (const d of [-0.62, 0.62]) block(m, "engine", x + d - 0.26, x + d + 0.26, 0.3, 0.66, -0.5, 0.5);
-          });
-      });
-  });
-  m.scope("underframe", () => {
-    if (L.motor) {
-      underBoxes(car, [
-        { name: "power pack 1", x0: 5.6, x1: 8.4, y0: 0.3, y1: 0.79, hw: 1.15 },
-        { name: "power pack 2", x0: 15.7, x1: 18.5, y0: 0.3, y1: 0.79, hw: 1.15 },
-        { name: "rectifier", x0: 9.2, x1: 11.6, y0: 0.38, y1: 0.79, hw: 1.0 },
-      ]);
-      m.scope("fuel tank", () => tankX(car, 12.4, 14.6, 0.55, 0, 0.24));
-    } else
-      underBoxes(car, [
-        { name: "equipment", x0: xs(9.0), x1: xs(13.0), y0: 0.4, y1: 0.79, hw: 1.0 },
-        { name: "battery", x0: xs(14.0), x1: xs(15.6), y0: 0.45, y1: 0.79, hw: 0.8 },
-      ]);
-  });
-  m.scope("roof equipment", () => {
-    if (L.motor) {
-      for (const [i, x] of [7.0, 17.1].entries()) {
-        m.scope(`exhaust ${i + 1}`, () => exhaust(car, x, 0.45, 3.85, 4.12, 0.08));
-      }
-    }
-    m.scope("air conditioning", () => block(m, "roofGrey", car.X(xs(11.2)), car.X(xs(12.9)), 3.86, 4.08, -0.6, 0.6));
-  });
+  under843(car.c, motor, cabs);
   return m;
 }
 
-/**
- * The roof headlamp box over a cab's windows (read from photo-843-007-cd-blue.jpg,
- * photo-943-010-cd-blue.jpg and photo-843-024-holasovice.jpg): 0.82 m wide and 0.3 m tall at the
- * top of the end, standing 6 cm out and reaching back into the roof's rounding; m along x, y, half width.
- */
-export const LAMP_BOX_843 = { out: 0.06, back: 0.22, y0: 3.33, y1: 3.63, hw: 0.41 };
-
-/** The roof headlamp box on cab end e at source x `tip`: a housing in `mat`, a black face with three lamps. */
-function topLamp(car: Car, e: number, tip: number, mat: string): void {
-  const m = car.m;
-  const B = LAMP_BOX_843;
-  const xf = car.X(tip) + e * B.out;
-  const span = (a: number, b: number): [number, number] => [Math.min(a, b), Math.max(a, b)];
-  block(m, mat, ...span(xf, car.X(tip) - e * B.back), B.y0, B.y1, -B.hw, B.hw);
-  m.scope("face", () => block(m, "black", ...span(xf, xf + e * 0.01), B.y0 + 0.04, B.y1 - 0.04, -B.hw + 0.04, B.hw - 0.04));
-  m.scope("lamps", () => {
-    for (const z of [-0.22, 0, 0.22]) block(m, "lampWhite", ...span(xf + e * 0.01, xf + e * 0.02), B.y0 + 0.09, B.y1 - 0.09, z - 0.06, z + 0.06);
-  });
-}
-
-/** The deep apron under a cab: red (the livery's `mat`) down to 0.38 m over a yellow edge, set 5 cm behind the end wall. */
-function apron(car: Car, e: number, tip: number, mat: string): void {
-  const x1 = car.X(tip) - e * 0.05;
-  const x0 = x1 - e * 0.7;
-  const [a, b] = [x0, x1].sort((p, q) => p - q) as [number, number];
-  block(car.m, mat, a, b, 0.38, 0.81, -1.3, 1.3);
-  block(car.m, "yellow", a + 0.01, b - 0.01, 0.3, 0.38, -1.29, 1.29);
-}
-
-/**
- * CD's blue on a cab front at source x `tip`: the light blue over the end above the eave, the
- * running number in white on the navy line left of the door, the emblem under the door.
- */
-function frontLogo(car: Car, e: number, tip: number, number: string, ink: string): void {
-  const m = car.m;
-  const x = car.X(tip);
-  // the light blue carried up over the roof's end above the eave, inside the end's outline
-  m.scope("front top", () => {
-    const k = 1.4 / 1.5;
-    const ring = clipY(SECTION, 3.2 + 0.0025, 3.55 - 0.0025).map(([z, y]): Vec3 => [x + e * 0.0012, y, (z * k) - Math.sign(z) * 0.0025]);
-    m.slab("skyBlue", ring, [-e * 0.0009, 0, 0]);
-  });
-  endMarks(car, e, x, ink, { number, numberLeft: 1.3, numberY: 1.605, emblemY: 1.24 });
-}
-
-/**
- * CD's blue over the roof's rounding down to a cab end (body843's last 0.6 m): a light blue skin
- * 4 mm over the shell above the eave, on the loft's own stations, so the cab front is light blue up
- * to where the roof levels out, as photographed.
- */
-function blueHood(car: Car, e: number, L: Layout): void {
-  const xs = (b: number) => L.x0 + (b / BODY_843) * (L.x1 - L.x0);
-  const tip = e > 0 ? L.x1 : L.x0;
-  const back = xs(e > 0 ? BODY_843 - 0.6 : 0.6);
-  const r = 0.1 / L.kx;
-  const hi = (x: number) => 3.95 - 0.4 * Math.abs(x - back) / Math.abs(tip - back);
-  const k = (x: number) => (Math.abs(x - tip) >= r - 1e-9 ? 1 : (1.4 + (0.1 * Math.abs(x - tip)) / r) / 1.5);
-  const line = SECTION.filter(([, y]) => y >= 3.2 - 1e-9);
-  const ring = (x: number): Vec3[] => line.map(([z, y]): Vec3 => {
-    const yy = Math.min(y, hi(x));
-    const zz = z * k(x);
-    const l = Math.hypot(zz, yy - 2.4);
-    return [car.X(x), yy + (0.004 * (yy - 2.4)) / l, zz + (0.004 * zz) / l];
-  });
-  const rings = [back, tip - e * r, tip].map(ring);
-  car.m.scope("hood", () => {
-    for (let j = 0; j + 1 < rings.length; j++)
-      for (let i = 0; i + 1 < line.length; i++) {
-        const [a, b, c, d] = [rings[j]![i]!, rings[j + 1]![i]!, rings[j + 1]![i + 1]!, rings[j]![i + 1]!];
-        // the quad is not planar: fold it along the diagonal that bulges out, so the skin covers the
-        // shell whichever way the shell's own quad is split (a fixed diagonal let the shell show
-        // through over half of the +X end)
-        const out = (p: Vec3, q: Vec3) => Math.hypot((p[1] + q[1]) / 2 - 2.4, (p[2] + q[2]) / 2);
-        const tris = out(a, c) >= out(b, d) ? [a, b, c, a, c, d] : [a, b, d, b, c, d];
-        const mid: Vec3 = [0, (a[1] + c[1]) / 2 - 2.4, (a[2] + c[2]) / 2];
-        // facets turns each triangle to face out
-        car.m.facets("skyBlue", tris, mid);
+function windows843(car: Car, v: Volume, s: number, list: readonly Win[]): void {
+  const counts = new Map<string, number>();
+  for (const w of list) {
+    const name = w.name ?? "window";
+    const n = (counts.get(name) ?? 0) + 1;
+    counts.set(name, n);
+    const head = w.y0 ? 2.9 : HEAD;
+    car.m.scope(`${name} ${n}`, () => {
+      car.c.window(v, s, box(w.x0, w.y0 ?? SILL, w.x1, head), { frame: "silver", fw: w.kind ? 0.05 : 0.035, round: 0.1, thin: true });
+      if (w.kind) {
+        const y = w.kind === "sash" ? 2.31 : 2.53, z = s * (HALF_843 + 0.014);
+        car.m.scope("sash", () => quad(car.m, "silver", [w.x0 + 0.04, y, z], [w.x1 - 0.04, y, z], [w.x1 - 0.04, y + 0.06, z], [w.x0 + 0.04, y + 0.06, z], [0, 0, s]));
       }
+    });
+  }
+}
+
+function doors843(car: Car, v: Volume, s: number, list: readonly Door[], paint: Paint843, at: (d: Door) => PxBox): void {
+  list.forEach((d, i) => {
+    const b = car.side(at(d));
+    // tall narrow rounded panes, one a leaf, in black rubber
+    const w = (d.x1 - d.x0) / d.leaves;
+    const pw = d.leaves > 1 ? 0.31 : 0.4;
+    const panes = Array.from({ length: d.leaves }, (_, k): Box => { const x = d.x0 + w * (k + 0.5); return box(x - pw / 2, 1.72, x + pw / 2, 2.78); });
+    const look = { frame: "rubber", fw: 0.03, round: 0.12, thin: true };
+    car.m.scope(`door ${i + 3}`, () => {
+      if (d.kind === "luggage") {
+        car.c.door(v, s, b, paint.luggage, { seam: 0.02 });
+        car.m.scope("split", () => car.c.sidePanel(v, "seam", s, box((d.x0 + d.x1) / 2 - 0.01, b.y0 + 0.03, (d.x0 + d.x1) / 2 + 0.01, b.y1 - 0.03), 0.014, 0.003));
+        panes.forEach((g, j) => car.m.scope(`glass ${j + 1}`, () => flatWindow(car, v, s, { ...g, y0: 1.8 }, 0.03, 0.12)));
+        return;
+      }
+      const motion: DoorMotion = d.leaves > 1 ? { kind: "plug", leaves: 2 } : { kind: "plug", leaves: 1, toward: d.x0 < 0 ? "high" : "low" };
+      const cx = (d.x0 + d.x1) / 2;
+      const mark = d.leaves > 1 ? cx + w / 2 : cx;
+      car.c.door(v, s, b, paint.door, {
+        seam: 0.03, opens: motion,
+        leafWork: (clip) => {
+          panes.forEach((g, j) => { const q = clip(g); if (q) car.m.scope(`glass ${j + 1}`, () => car.c.window(v, s, q, look)); });
+          const q = clip(box(mark - 0.1, 1.3, mark + 0.1, 1.5));
+          if (q && q.x1 - q.x0 > 0.19) car.m.scope("class", () => { car.c.numeral(v, s, "2", mark, 1.36, 0.22, 0.016, "lettering"); car.c.sidePanel(v, "lettering", s, box(mark - 0.06, 1.12, mark + 0.06, 1.26), 0.016, 0.003); });
+        },
+      });
+    });
   });
 }
 
+/** A pane in its rubber laid flat on a shut door's leaf. */
+function flatWindow(car: Car, v: Volume, s: number, b: Box, fw: number, r: number): void {
+  car.m.scope("frame", () => car.c.roundPanel(v, "rubber", s, b, r, 0.014, 0, 2, true));
+  car.m.scope("glass", () => car.c.roundPanel(v, "glass", s, box(b.x0 + fw, b.y0 + fw, b.x1 - fw, b.y1 - fw), r - fw, 0.018, 0, 2, true));
+}
+
+const quad = (m: MeshBuilder, mat: string, a: Vec3, b: Vec3, c3: Vec3, d: Vec3, n: Vec3): void => m.facets(mat, [a, b, c3, a, c3, d], n);
+
+/** The driver's door at cab end e, with its long handrails and the socket's recess below it. */
+function cabDoor(car: Car, v: Volume, s: number, e: number, motor: boolean, blue: boolean): void {
+  const [xa, xb, y0, y1] = CAB_DOOR[motor ? "motor" : "trailer"];
+  const [x0, x1] = [e * xa, e * xb].sort((p, q) => p - q) as [number, number];
+  car.c.door(v, s, box(x0, y0, x1, y1), "bands", { seam: 0.02 });
+  car.m.scope("window", () => flatWindow(car, v, s, box(x0 + 0.12, 2.08, x1 - 0.12, 2.9), 0.025, 0.09));
+  const inner = e * (xa - 0.09);
+  for (const [i, [y, t]] of ([[1.2, 2.25], [1.2, 2.25]] as const).entries()) {
+    if (i === 1 && motor) continue; // the motor car's outer rail stands on the tapered cab side (below)
+    car.m.scope("handrails", () => car.c.handrail(v, s, i ? e * (xb + 0.09) : inner, y, t));
+  }
+  if (motor) car.m.scope("handrails", () => {
+    const [x, z] = [e * 11.63, s * 1.435];
+    car.m.rod("steel", [x, 1.2, z], [x, 2.05, z], 0.016, 6);
+    for (const y of [1.21, 2.03]) car.m.rod("steel", [x, y, z], [x, y, s * 1.38], 0.012, 5);
+  });
+  car.m.scope("recess", () => car.c.sidePanel(v, blue ? "whiteDark" : "doorRed", s, box(Math.min(e * 10.72, e * 11.12), 0.9, Math.max(e * 10.72, e * 11.12), 1.02), 0.005, 0.003));
+}
+
+/** Gutters over the doors, louvres, the red emergency handles, the number plate and the hanging posts. */
+function sideTrim(car: Car, v: Volume, s: number, plan: SidePlan, unit: Cd843Unit, paint: Paint843): void {
+  const m = car.m, motor = unit === "motorCar";
+  const upper = paint.bands[paint.bands.length - 1]![2];
+  m.scope("gutters", () => { for (const d of plan.doors) block(m, upper, d.x0 - 0.22, d.x1 + 0.22, 3.02, 3.05, ...side(s, HALF_843 - 0.01, HALF_843 + 0.035)); });
+  m.scope("louvres", () => {
+    for (const [x0, x1, y0, y1] of plan.louvres) {
+      car.c.sidePanel(v, paint.louvre, s, box(x0, y0, x1, y1), 0.005, 0.003);
+      const n = Math.round((y1 - y0) / 0.075);
+      for (let i = 0; i < n; i++) {
+        const [a, b, z] = [y0 + ((i + 0.35) * (y1 - y0)) / n, y0 + ((i + 0.7) * (y1 - y0)) / n, s * (HALF_843 + 0.009)];
+        quad(m, "seam", [x0 + 0.035, a, z], [x1 - 0.035, a, z], [x1 - 0.035, b, z], [x0 + 0.035, b, z], [0, 0, s]);
+      }
+    }
+  });
+  m.scope("handles", () => { for (const d of plan.doors) if (d.kind === "passenger") car.c.sidePanel(v, "reflector", s, box(d.x0 - 0.32, 1.36, d.x0 - 0.22, 1.52), 0.007, 0.003); });
+  if (plan.plate !== undefined && paint.ink === "letteringDark")
+    m.scope("plate", () => {
+      car.c.sidePanel(v, "reflector", s, box(plan.plate! - 0.42, 1.3, plan.plate! + 0.42, 1.48), 0.008, 0.004);
+      car.c.inscription(v, s, plan.plate!, [{ text: cd843Number(unit), y: 1.345, h: 0.09 }], 0.012, "lettering");
+    });
+  // the side lamp's or aerial's post hanging from the sill beside a bogie
+  const low = paint.bands[0]![2];
+  if (motor) m.scope("posts", () => { for (const x of [8.1, -7.7]) block(m, low, x - 0.07, x + 0.07, 0.45, 1.0, ...side(s, HALF_843 - 0.12, HALF_843 + 0.05)); });
+}
+
+/** A rib along the roof on the slope between two section points, standing 2 cm off it. */
+function rib(m: MeshBuilder, x0: number, x1: number, at: (t: number) => Pt, n: Pt, t: number, w: number): void {
+  for (const s of [-1, 1]) {
+    const [a, b] = [at(t - w / 2), at(t + w / 2)];
+    const h = 0.024;
+    const ring = ([[a[0] - n[0] * 0.01, a[1] - n[1] * 0.01], [a[0] + n[0] * h, a[1] + n[1] * h], [b[0] + n[0] * h, b[1] + n[1] * h], [b[0] - n[0] * 0.01, b[1] - n[1] * 0.01]] as Pt[]).map(([z, y]): [number, number] => [s * z, y]);
+    m.sweep("roofRib", "x", ring, x0, ring, x1);
+  }
+}
+
+/** The motor car's roof: ribbed slopes, a gap, smooth slopes above it round an open well full of machinery. */
+function motorRoof(car: Car): void {
+  const m = car.m;
+  const end = TIP_843 - CAB_JOIN_843;
+  const [ex, ey, tx, ty] = [HALF_843, EAVE_843, 0.9, 3.94];
+  const len = Math.hypot(ex - tx, ty - ey);
+  const n: Pt = [(ty - ey) / len, (ex - tx) / len];
+  const on = (t: number): Pt => [ex + (tx - ex) * t, ey + (ty - ey) * t];
+  m.scope("ribs", () => { for (const t of [0.06, 0.145, 0.23, 0.315, 0.4, 0.485]) rib(m, -9.95, 9.95, on, n, t, 0.035); });
+  m.scope("upper panels", () => {
+    for (const s of [-1, 1]) {
+      const [a, b] = [on(0.56), on(1)];
+      const ring = ([a, b, [b[0] - 0.1, b[1]], [a[0] - 0.1, a[1]]] as Pt[]).map(([z, y]): [number, number] => [s * z, y]);
+      m.sweep("roofGrey", "x", ring, -end + 0.003, ring, end - 0.003);
+      block(m, "underframe", -end, end, 3.54, 3.6, ...side(s, 1.0, 1.09));
+      for (const x of [-7.7, -3.85, 0, 3.85, 7.7]) {
+        const w = ([[a[0] + n[0] * 0.004, a[1] + n[1] * 0.004], [b[0] + n[0] * 0.004, b[1] + n[1] * 0.004]] as Pt[]);
+        m.facets("roofRib", [[x - 0.012, w[0]![1], s * w[0]![0]], [x + 0.012, w[0]![1], s * w[0]![0]], [x + 0.012, w[1]![1], s * w[1]![0]], [x - 0.012, w[0]![1], s * w[0]![0]], [x + 0.012, w[1]![1], s * w[1]![0]], [x - 0.012, w[1]![1], s * w[1]![0]]], [0, n[1], s * n[0]]);
+      }
+    }
+    for (const e of [-1, 1]) { const [x0, x1] = [e * (end + 0.02), e * (end - 0.05)].sort((p, q) => p - q) as [number, number]; block(m, "roofGrey", x0, x1, 3.552, 3.93, -0.87, 0.87); }
+  });
+  // the slatted air intakes in the smooth collar behind each hood
+  m.scope("intakes", () => {
+    for (const s of [-1, 1]) for (const e of [-1, 1]) {
+      const q = (x: number, t: number, off: number): [number, number, number] => { const z = on(t); return [e * x, z[1] + n[1] * off, s * (z[0] + n[0] * off)]; };
+      m.slab("seam", [q(10.15, 0.16, 0.006), q(11.25, 0.16, 0.006), q(11.25, 0.5, 0.006), q(10.15, 0.5, 0.006)], [0, -n[1] * 0.02, -s * n[0] * 0.02]);
+      for (let i = 0; i < 6; i++) { const t = 0.175 + i * 0.054; quad(m, "roofGrey", q(10.19, t, 0.0095), q(11.21, t, 0.0095), q(11.21, t + 0.03, 0.0095), q(10.19, t + 0.03, 0.0095), [0, n[1], s * n[0]]); }
+    }
+  });
+  m.scope("well", () => {
+    block(m, "wellFloor", -end + 0.06, end - 0.06, 3.545, 3.565, -0.98, 0.98);
+    // caged resistor banks, two rectifier boxes with louvres, a duct and small boxes between them
+    for (const x of [-8.6, -6.9, 6.2, 7.9]) cage(m, x);
+    for (const x of [-2.3, 2.9]) {
+      block(m, "wellFloor", x - 0.95, x + 0.95, 3.56, 3.98, -0.62, 0.62);
+      for (const s of [-1, 1]) for (let i = 0; i < 2; i++) block(m, "roofGear", x - 0.8, x + 0.8, 3.66 + i * 0.14, 3.74 + i * 0.14, ...side(s, 0.615, 0.632));
+      block(m, "roofGear", x - 0.7, x + 0.7, 3.975, 3.995, -0.42, 0.42);
+    }
+    block(m, "roofGear", -0.9, 1.4, 3.56, 3.8, -0.3, 0.3);
+    for (const x of [-10.3, -5.3, 9.6, 4.7]) block(m, "roofGear", x - 0.3, x + 0.3, 3.56, 3.82, -0.45, 0.45);
+  });
+  for (const [i, x] of [-3.75, 1.85].entries())
+    m.scope(`exhaust ${i + 1}`, () => {
+      m.emit("smoke", [x, 4.16, 0.45], 0.09);
+      m.prism("roofGear", ngon(10, 0.15, 0, x, 0.45), 3.56, 3.9);
+      m.prism("exhaust", ngon(10, 0.09, 0, x, 0.45), 3.9, 4.16);
+    });
+}
+
+/** A braking resistor's cage: finned elements between end plates under a rail. */
+function cage(m: MeshBuilder, x: number): void {
+  block(m, "seam", x - 0.56, x + 0.56, 3.6, 3.9, -0.5, 0.5);
+  for (let i = 0; i < 5; i++) block(m, "roofGear", x - 0.55 + i * 0.265, x - 0.51 + i * 0.265, 3.58, 3.97, -0.56, 0.56);
+  for (const s of [-1, 1]) block(m, "silver", x - 0.62, x + 0.62, 3.95, 3.985, ...side(s, 0.565, 0.6));
+}
+
+/** The trailers' arched roof: ribs along it, a few vents, and an air intake behind the 943's cab. */
+function trailerRoof(m: MeshBuilder, cabs: readonly number[]): void {
+  const end = (e: number) => (cabs.includes(e) ? 10.0 : 11.6);
+  m.scope("ribs", () => {
+    for (let i = 1; i + 1 < TRAILER_HALF.length; i++) {
+      const [y0, z0] = TRAILER_HALF[i]!, [y1, z1] = TRAILER_HALF[i + 1]!;
+      const len = Math.hypot(z0 - z1, y1 - y0);
+      const n: Pt = [(y1 - y0) / len, (z0 - z1) / len];
+      const on = (t: number): Pt => [z0 + (z1 - z0) * t, y0 + (y1 - y0) * t];
+      for (const t of i === 1 ? [0.88] : len > 0.24 ? [0.3, 0.75] : [0.5]) rib(m, -end(-1), end(1), on, n, t, 0.03 / len);
+    }
+  });
+  m.scope("vents", () => {
+    for (const x of [-8.6, -3.2, 2.6, 7.4]) { block(m, "roofGrey", x - 0.24, x + 0.24, 3.71, 3.82, -0.24, 0.24); block(m, "roofRib", x - 0.29, x + 0.29, 3.82, 3.845, -0.29, 0.29); }
+    m.prism("roofGear", ngon(8, 0.05, 0, -4.3, 0.55), 3.6, 3.95);
+  });
+  for (const e of cabs)
+    m.scope("intakes", () => {
+      const [a, b] = [[1.41, 3.33], [1.22, 3.535]] as [Pt, Pt];
+      const len = Math.hypot(a[0] - b[0], b[1] - a[1]);
+      const n: Pt = [(b[1] - a[1]) / len, (a[0] - b[0]) / len];
+      for (const s of [-1, 1]) {
+        const q = (x: number, t: number, off: number): [number, number, number] => [e * x, a[1] + (b[1] - a[1]) * t + n[1] * off, s * (a[0] + (b[0] - a[0]) * t + n[0] * off)];
+        m.slab("seam", [q(10.25, 0, 0.03), q(11.3, 0, 0.03), q(11.3, 1, 0.03), q(10.25, 1, 0.03)], [0, -n[1] * 0.06, -s * n[0] * 0.06]);
+        for (let i = 0; i < 5; i++) { const t = 0.05 + i * 0.195; quad(m, "roofGrey", q(10.29, t, 0.0335), q(11.26, t, 0.0335), q(11.26, t + 0.11, 0.0335), q(10.29, t + 0.11, 0.0335), [0, n[1], s * n[0]]); }
+      }
+    });
+}
+
 /**
- * A car of the 843 family for distant views (lodUnits.ts): the body's section,
- * bands and the roof sloping to each cab, the cab fronts' windows and door as
- * one windscreen, the side window band, the deep red aprons under the cabs,
- * the bogies, the underframe equipment and the air conditioning; the cabs'
- * roof headlamp boxes are below what the 100 triangles keep.
+ * A car of the 843 family for distant views (lodUnits.ts): its own roof shape, the bands, each cab's
+ * hood in the body's colour with one dark windscreen, the side window band, the aprons, the bogies
+ * and the machinery between them.
  */
 export function cd843Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(CD843_PARAMS, params);
   const unit = p.unit as Cd843Unit;
   const paint = PAINTS[p.livery as Cd843Livery];
-  const L = LAYOUTS[unit];
-  const f = frame843(L);
-  const X = (x: number) => (x - f.centre) * L.kx;
-  const xs = (b: number) => L.x0 + (b / BODY_843) * (L.x1 - L.x0);
-  const body = dmuBody(f, body843(L, paint.bands), { items: L.windows, cabs: L.cabs, cabItems: cabFront(L.frontH, paint.front(L.motor)) });
-  const half = 1.2 + (L.motor ? 0.46 : 0.42) + 0.2;
+  const motor = unit === "motorCar", cabs = CABS[unit];
+  const bands = bandsOf(unit, paint);
+  const half = motor ? MOTOR_HALF : TRAILER_HALF;
+  const crown = half[half.length - 1]![0];
+  const coarse = (t: readonly Pt[]): Pt[] => (motor ? [...t] : t.filter(([y]) => [FOOT_843, 3.16, 3.42, 3.6, crown].includes(y)));
+  const upper = bands[bands.length - 1]![2];
+  const nose = (e: number) => {
+    const s = cabSpec843({ e, motor, paint: { bands, apron: "", lip: "", ink: paint.ink, blue: false }, number: "" });
+    const profile: Pt[] = motor ? [[FOOT_843, 0], [EAVE_843, 0], [3.94, 0.4]] : [[FOOT_843, 0], [3.42, 0.03], [crown, 0.4]];
+    return noseEnd({ ...s, profile, half: coarse(half), cornerDepth: [[FOOT_843, 0.4], [crown, 0.4]], rows: [FOOT_843, crown] }, [...bands.slice(0, -1), [bands[bands.length - 1]![0], crown, upper]], [{ u: [-1.1, 1.1], y: [2.22, 3.18], mat: LOD_GLASS }]);
+  };
+  const v = body843(unit, paint, true);
+  const { bottom: _bottom, ...whole } = v;
+  const flat: Volume = { ...whole, section: [...coarse(half).map(([y, z]): Pt => [z, y]), ...coarse(half).reverse().map(([y, z]): Pt => [-z, y])], plan: [[-TIP_843, HALF_843], [TIP_843, HALF_843]], bands: [...bands, [bands[bands.length - 1]![1], crown, "roofGrey"]] };
+  const glass = SIDES[unit][1].windows.filter((w) => !w.y0).map((w) => ({ x0: w.x0, x1: w.x1, y0: SILL, y1: HEAD }));
+  const body = coachBody([{ v: flat, X: (x) => x }], { y0: FOOT_843, ...(cabs.includes(1) ? { front: nose(1) } : {}), ...(cabs.includes(-1) ? { rear: nose(-1) } : {}), windows: sideGlass(glass, 0.75) });
+  const reach = WHEELBASE_843 / 2 + (motor ? MOTOR_WHEEL : TRAILER_WHEEL) + 0.2;
   return fitUnit({
-    palette: { ...DMU_PALETTE, ...paint.palette },
+    palette: { ...DMU_PALETTE, ...paletteOf(unit, paint) },
     bodies: [body],
     parts: [
-      ...bogieParts([[-8.6, half], [8.6, half]], 0.8),
-      L.motor ? underPart(X(5.6), X(18.5), 0.3, 0.8, 1.15) : underPart(X(xs(9.0)), X(xs(15.6)), 0.4, 0.8, 1.0),
-      ...L.cabs.map((e) => ({ optional: 30, draw: (m: MeshBuilder) => m.scope("apron", () => {
-        const x1 = X(e > 0 ? L.x1 : L.x0) - e * 0.05;
-        const [a, b] = [x1 - e * 0.7, x1].sort((p, q) => p - q) as [number, number];
-        lodSideBox(m, paint.apron, [[a, 0.38], [b, 0.38], [b, 0.8], [a, 0.8]], -1.3, 1.3);
+      ...bogieParts([[-PIVOT_843, reach], [PIVOT_843, reach]], FOOT_843),
+      motor ? underPart(-4.6, 3.3, 0.34, FOOT_843, 1.28) : underPart(-2.7, 3.75, 0.36, FOOT_843, 1.27),
+      ...cabs.map((e) => ({ optional: 30, draw: (m: MeshBuilder) => m.scope("apron", () => {
+        const [a, b] = [e * 11.55, e * 12.1].sort((q, r) => q - r) as [number, number];
+        lodSideBox(m, paint.apron[unit]![0], [[a, 0.2], [b, 0.2], [b, FOOT_843], [a, FOOT_843]], -1.15, 1.15);
       }) })),
-      roofPart("roofGrey", X(xs(11.2)), X(xs(12.9)), 0.6, 0.6, 3.86, 4.08),
     ],
   }, 100);
 }
