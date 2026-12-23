@@ -6,7 +6,7 @@ import { findCoplanarOverlaps } from "../generator/coplanar";
 import { poseGlb, sampleCount } from "../generator/glbPose";
 import { isLeaf, type LeafNode, type TreeNode } from "../generator/sourceTree";
 import { upBigBoy, upBigBoyLod } from "../generator/usSteam";
-import { BIG_BOY_CYLINDER, BIG_BOY_SMOKEBOX } from "../generator/upBigBoy";
+import { BIG_BOY_CYLINDER, BIG_BOY_SMOKEBOX, bigBoyUnit } from "../generator/upBigBoy";
 import { BIG_BOY_PALETTE } from "../generator/upBigBoyParts";
 
 type Model = ReturnType<typeof upBigBoy>;
@@ -37,9 +37,29 @@ describe("the UP Big Boy", () => {
       const b = box(block);
       expect(b.max[1]! - b.min[1]!).toBeGreaterThan(1.35);
       expect(Math.max(b.max[2]!, -b.min[2]!)).toBeGreaterThan(1.6);
-      expect(b.max[0]! - b.min[0]!).toBeGreaterThan(1.5);
+      // about 53 in long, or it would stand in the lead truck's wheels
+      expect(b.max[0]! - b.min[0]!).toBeGreaterThan(1.25);
     }
     for (const mat of ["casting", "cover", "band", "tyre", "wheel"]) expect(luma(mat), mat).toBeLessThan(80);
+  });
+  it("stands every axle where the 1941 elevation has it, the cylinders between the lead truck's wheels", () => {
+    const wheels = bigBoyUnit("locomotive").gear.wheels.map((w) => w.x / 0.0254);
+    // inches from the pilot's toe: lead truck, two driver groups of 18 ft 3 in, trailing truck
+    [82.5, 170.5, 225, 298, 371, 444, 573, 646, 719, 792, 888, 952].forEach((at, i) => expect(wheels[i]!, `axle ${i + 1}`).toBeCloseTo(at, 0));
+    expect(wheels[11]! - wheels[0]!).toBeCloseTo(869.5, 0);
+    const tender = bigBoyUnit("tender").gear.wheels.map((w) => w.x / 0.0254);
+    // 86 in truck, 66 in to the bed, 60 in apart; the published 117 ft 7 in from the engine's first axle to the last
+    [86, 66, 60, 60, 60, 60].forEach((gap, i) => expect(tender[i + 1]! - tender[i]!, `tender gap ${i + 1}`).toBeCloseTo(gap, 0));
+    expect(26 / 0.0254 + tender[6]! - wheels[0]!).toBeCloseTo(1411, 0);
+    for (const unit of ["locomotive", "tender"]) {
+      const w = bigBoyUnit(unit).gear.wheels;
+      for (let i = 0; i + 1 < w.length; i++) expect(w[i + 1]!.x - w[i]!.x, `${unit} wheels ${i + 1} and ${i + 2}`).toBeGreaterThan((w[i]!.d + w[i + 1]!.d) / 2 + 0.05);
+    }
+    // the casting with its front flange: a little ahead of the drawn centre line
+    const cylinder = (end: string) => box(named(`cylinder-right-${end}`).filter((p) => p.material === "casting"));
+    const centre = (end: string) => x((cylinder(end).min[0]! + cylinder(end).max[0]!) / 2) / 0.0254;
+    expect(Math.abs(centre("front") - 126.5)).toBeLessThan(3);
+    expect(Math.abs(centre("rear") - 512)).toBeLessThan(3);
   });
   it("slopes its pilot back from a toe at the rail, the beam, the pump shield and the decks stepping up behind", () => {
     const pilot = named("front-pilot").filter((p) => p.material === "casting");
