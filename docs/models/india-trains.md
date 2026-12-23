@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWg`, `inFairyQueen`, `inDhrB`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-wap5.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWg`, `inFairyQueen`, `inDhrB`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -20,7 +20,7 @@ The catalog had no Indian train before. Every design is filed under India.
 | `proc-vehicle-ir-wdg4g` | IR WDG-4G | own module (`inWdg4g.ts`), twin cab | - | Co-Co, 22.57 m, 3,400 kW, 100 km/h |
 | `proc-vehicle-ir-wam4` | IR WAM-4 | box locomotive kit, its own tables (`inWam4.ts`) | `livery` (`blue`, `maroon`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 10.0 m, 2,700 kW |
 | `proc-vehicle-ir-wap4` | IR WAP-4 | own body (`inWap4.ts`) | `livery` (`rajdhani`, `shatabdi`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 10.5 m, 3,800 kW, 140 km/h |
-| `proc-vehicle-ir-wap7` | IR WAP-7 / WAG-9 | box locomotive kit, its own tables (`inWap7.ts`) | `livery` (`redWhite`, `blue`, `wag9`) | Co-Co, 20.56 m, 3.15 m wide, bogie centres 11.5 m, 4,500 kW |
+| `proc-vehicle-ir-wap7` | IR WAP-7 / WAG-9 | its own body and tables (`inWap7.ts`) | `livery` (`redWhite`, `blue`, `wag9`) | Co-Co, 20.56 m, 3.15 m wide, bogie centres 11.5 m, 4,500 kW |
 | `proc-vehicle-ir-wap5` | IR WAP-5 | own asymmetric body (`generator/inWap5.ts`): aerodynamic cab 1, flat cab 2 | `livery` (`whiteRed`, `gatimaan`) | Bo-Bo, 18.16 m, 3.14 m wide, bogies 10.2 m apart, 4,000 kW, 160 km/h |
 | `proc-vehicle-ir-wag12b` | IR WAG-12B | its own (inWag12b.ts) on the Czech electric kit's pieces, two articulated sections | - | 38.4 m over couplers, eight axles, 9,000 kW |
 | `proc-vehicle-ir-wp` | IR WP | steam | `unit`, `livery` (`black`, `greenYellow`) | 4-6-2, 1.702 m drivers, bullet nose; 13.75 + 9.85 m (`generator/inWp.ts`) |
@@ -110,19 +110,14 @@ The catalog had no Indian train before. Every design is filed under India.
   off-white vee on the face. The side layout comes from a projective fit on a perspective view (no
   side-on photograph is free); the bogie centres and axle gaps are estimates, and the roof's
   many post insulators are reduced to a few. Hindi lettering and the tricolour are not drawn.
-- **WAP-7 / WAG-9.** Drawn on the box locomotive kit from its own profile tables and items
-  (`generator/inWap7.ts`), measured on the photographs of `assets/ir-wap7/` (SOURCES.md): the
-  face leaning 0.4 m back to the windscreens' head under a hipped cab roof, two windscreens behind
-  stone guards with a centre pillar, the twin headlamp and the white-over-red marker lamps on the
-  waist stripe inside the lamp handrail, the headlight pod and horns on the cab roof, the open-bar
-  plough, one large cab side window ahead of the door, the louvre panels and the painted
-  "INDIAN RAILWAYS" of the photographed side (the other side drawn point-symmetric - not checked
-  against a photograph), single-arm pantographs about 4.8 m from the middle with the roof bar, the
-  body colour down to the dark frame. `redWhite` is the white body with the red stripe of the
-  photographs; `blue` and `wag9` keep the earlier dark blue / brown bodies with a cream / yellow
-  stripe and lettering on the same layout (no photograph of them was found; the WAG-9's green
-  scheme is not drawn, and the WAG-9 is otherwise the same body). The front number is a plate,
-  not painted.
+- **WAP-7 / WAG-9.** Drawn from its own tables (`generator/inWap7.ts`), read off cameras fitted to eight photographs
+  (`assets/ir-wap7/SOURCES.md`): the leaning face under a sloping hood, rounded windscreens in bulging bar cages, the
+  raked cab window close to the door, the framed cattle guard under the buffer beam, Co-Co bogies and underframe cases.
+  `redWhite` is Vijayawada's 39342. `wag9` is 31014 with its sister 31054's face: a V, a sheet
+  cattle guard, no louvre pairs and no air conditioner (it keeps its brown paint, though both
+  photographs are green and yellow and no brown WAG-9 was found).
+  `blue` keeps the earlier scheme on the WAP-7's fittings: no photograph of a blue one was found. The sides are drawn
+  point-symmetric. Tests: `test/face-ir-wap7.test.ts`.
 - **WDG-4G.** Drawn by its own module (`generator/inWdg4g.ts`) from photographs (`assets/ir-wdg4g/`):
   two full-width box cabs (2.45 m) with raked, mesh-guarded windscreens and a horn box, the
   narrow hood between them (louvres behind cab 2, the raised engine room and dynamic brake,
