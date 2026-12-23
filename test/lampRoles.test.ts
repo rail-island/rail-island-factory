@@ -3,7 +3,7 @@ import { DESIGNS } from "../generator/generate.ts";
 
 // A redrawn vehicle with a new palette once lost its lamp roles, so the game showed no red light at the tail
 // (docs/models/lamps.md). Every driving vehicle here must offer both.
-const REDRAWN = ["cd-742", "csd-t679-0", "db-212", "obb-1012", "cr-cr200j", "csd-m131"];
+const REDRAWN = ["cd-742", "csd-t679-0", "db-212", "obb-1012", "cr-cr200j", "csd-m131", "ncrtc-namo-bharat"];
 
 describe("lamp roles of redrawn vehicles", () => {
   it.each(REDRAWN)("%s has head and tail lamps the game can light", (name) => {

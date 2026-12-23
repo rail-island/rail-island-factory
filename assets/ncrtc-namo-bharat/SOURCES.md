@@ -8,14 +8,15 @@
 
 Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
 The Commons photographs of the train from NCRTC and PIB (side views, the depot) are under GODL-India,
-not a free licence, and were not used; no free side-on photograph was found.
+not a free licence, and are not stored; no free side-on photograph was found. The three front pictures were
+measured together: one camera each, fitted to 21 common points, the scale from the 3.2 m width.
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-rrts-train.jpg` | RRTS train.jpg | https://commons.wikimedia.org/wiki/File:RRTS_train.jpg | Ravi Dwivedi | CC BY-SA 4.0 | front three-quarter, left side: the windscreen reaching the roof, the red triangle, the crew door, the red line under the windows |
-| `photo-rrts-namo-bharat-arrive-ghaziabad-vtkt.jpg` | RRTS NAMO BHARAT ARRIVE GHAZIABAD ©️VTKT.jpg | https://commons.wikimedia.org/wiki/File:RRTS_NAMO_BHARAT_ARRIVE_GHAZIABAD_%C2%A9%EF%B8%8FVTKT.jpg | V.T.K.Thamaraikani | CC BY 4.0 | front three-quarter, right side: the face's heights (about 210 px/m on a 4x crop, bumper top 1.95 m, lamps 2.2 m), the bumper and its NCRTC lettering, the lamp pockets, the triangle's corners |
-| `photo-sarai-kale-khan-rrts-station.jpg` | Sarai Kale Khan RRTS station.jpg | https://commons.wikimedia.org/wiki/File:Sarai_Kale_Khan_RRTS_station.jpg | Ravi Dwivedi | CC BY-SA 4.0 | front three-quarter: the cab's plan, the crew door, the windows in a dark band |
-| `photo-delhi-meerut-rrts-shatabdi-nagar-namo-bharat-platform.jpg` | Delhi Meerut RRTS Shatabdi Nagar Namo Bharat Platform.jpg | https://commons.wikimedia.org/wiki/File:Delhi_Meerut_RRTS_Shatabdi_Nagar_Namo_Bharat_Platform.jpg | Anshumalii | CC BY-SA 4.0 | the side behind the platform doors: silver body, the red line under the dark window band |
+| `photo-rrts-train.jpg` | RRTS train.jpg | https://commons.wikimedia.org/wiki/File:RRTS_train.jpg | Ravi Dwivedi | CC BY-SA 4.0 | front three-quarter, left side: one of the three measured pictures: the coupler cover's joint and the far outline of the front, the pane, the lamp unit lit red, the red chevron, the crew door, the camera, the flag, the hood |
+| `photo-rrts-namo-bharat-arrive-ghaziabad-vtkt.jpg` | RRTS NAMO BHARAT ARRIVE GHAZIABAD ©️VTKT.jpg | https://commons.wikimedia.org/wiki/File:RRTS_NAMO_BHARAT_ARRIVE_GHAZIABAD_%C2%A9%EF%B8%8FVTKT.jpg | V.T.K.Thamaraikani | CC BY 4.0 | front three-quarter, right side: the second measured picture: every outline of the front (cover, lamps, pane, chevron), the NCRTC lettering, the hem, the first door, the joint to the next car, the roof units |
+| `photo-sarai-kale-khan-rrts-station.jpg` | Sarai Kale Khan RRTS station.jpg | https://commons.wikimedia.org/wiki/File:Sarai_Kale_Khan_RRTS_station.jpg | Ravi Dwivedi | CC BY-SA 4.0 | front three-quarter: the third measured picture: the lamp unit and the joint over it, the hood behind the seam, the gutter, the door and its lamp, the frieze display |
+| `photo-delhi-meerut-rrts-shatabdi-nagar-namo-bharat-platform.jpg` | Delhi Meerut RRTS Shatabdi Nagar Namo Bharat Platform.jpg | https://commons.wikimedia.org/wiki/File:Delhi_Meerut_RRTS_Shatabdi_Nagar_Namo_Bharat_Platform.jpg | Anshumalii | CC BY-SA 4.0 | the side behind the platform doors: the doors' pitch, the windows between them, the red line under the dark window band |
 
 No running number is legible on these photographs; the model shows the illustrative `RRTS 001`.
 
