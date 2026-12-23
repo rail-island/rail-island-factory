@@ -76,8 +76,10 @@ describe("small and shunting diesels from vlakosimdb", () => {
     expect(COMPARED.map((d) => d.id)).toEqual(SMALL_DIESELS.map((d) => d.id));
     for (const d of COMPARED) {
       const rows = compare(d);
-      // the 742 is measured on photographs; only what they agree on is still compared (assets/cd-742/SOURCES.md)
-      expect(rows.length, d.id).toBeGreaterThanOrEqual(d.id === "proc-vehicle-cd-742" ? 6 : 10);
+      // the 742 and the 212 are measured on photographs; only what they agree on is still compared
+      // (assets/cd-742/SOURCES.md, assets/db-212/SOURCES.md)
+      const least: Record<string, number> = { "proc-vehicle-cd-742": 6, "proc-vehicle-db-212": 8 };
+      expect(rows.length, d.id).toBeGreaterThanOrEqual(least[d.id] ?? 10);
       for (const row of rows)
         for (let i = 0; i < 4; i++)
           expect(Math.abs(row.model[i]! - row.source[i]!), `${d.id} ${row.id} component ${i}`).toBeLessThanOrEqual(row.tolerancePixels);
