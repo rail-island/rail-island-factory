@@ -17,9 +17,8 @@
 //                                  plank sides and ends on outside stanchions, iron
 //                                  bands and braces, a lever brake.
 //   veh-animal-rail-mine-tub       a 600 mm gauge pit tub (assets/animal-rail-mine-tub):
-//                                  a steel box body with rounded corners and a rolled
-//                                  rim, end handles, wooden dumb buffers, hook and
-//                                  chain couplings, four small spoked wheels.
+//                                  a steel body with a trough-shaped bottom on a deep
+//                                  plate frame, drawn in animalRailMineTub.ts.
 //   veh-animal-rail-trolley        a platelayers' / estate trolley on standard gauge
 //                                  (assets/animal-rail-trolley), drawn in
 //                                  animalRailTrolley.ts.
@@ -29,17 +28,14 @@
 // at +x and turned about the vertical axis (`turned`).
 
 import { MeshBuilder } from "./meshBuilder.ts";
-import { chamferedRect, grow, ngon, type Ring, type Vec3 } from "./meshCore.ts";
+import { ngon, type Ring, type Vec3 } from "./meshCore.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
 import { block, side } from "./vehicleParts.ts";
 import { TAU } from "./characterKit.ts";
 import { lodBlock, lodSideBox, lodWheel } from "./lodKit.ts";
-import { BULK_LOOKS, LOAD_PALETTE, bulkLoads } from "./loadKit.ts";
-
-/** A mine tub carries what a mine or quarry sends out: coal, iron ore, stone or sand, never grain. */
-const MINE_LOOKS = /* @__PURE__ */ BULK_LOOKS.filter((l) => !l.commodities.includes("grain"));
 import type { CatalogFields, ParamValues, ProceduralDesign } from "./design.ts";
 import { animalVehicleDesign, buildAnimalVehicle, buildAnimalVehicleLod, type AnimalVehicleSpec } from "./animalVehicleKit.ts";
+import { TUB_HITCH, TUB_PALETTE, TUB_WHEEL_D, mineTubBody, mineTubLod } from "./animalRailMineTub.ts";
 import { TROLLEY_HITCH, TROLLEY_PALETTE, TROLLEY_REINS, TROLLEY_WHEEL_D, trolleyBody, trolleyLod } from "./animalRailTrolley.ts";
 
 /** The horse railway's coach: a coach drawn by its team (the Animal chip and pill). */
@@ -70,9 +66,6 @@ const PALETTE = {
   wheelWood: { color: "#6e6a62", roughness: 0.85 },
   plank: { color: "#8a6a45", roughness: 0.85 },
   plankDark: { color: "#6b5034", roughness: 0.85 },
-  tubSteel: { color: "#4d5154", metallic: 0.25, roughness: 0.6 },
-  tubInside: { color: "#2b2a28", roughness: 0.9 },
-  buffer: { color: "#5a4128", roughness: 0.85 },
 };
 
 // ---------------------------------------------------------------------------
@@ -81,17 +74,6 @@ const PALETTE = {
 /** A round rod along a polyline. */
 function rods(m: MeshBuilder, mat: string, pts: readonly Vec3[], r: number, n = 6, ends = true): void {
   for (let i = 0; i + 1 < pts.length; i++) m.rod(mat, pts[i]!, pts[i + 1]!, r, n, ends);
-}
-
-/** The ring (x, z) wound as `ngon` winds it, the way `prism`, `loft` and `cap` take it. */
-function ccw(r: Ring): Ring {
-  let a = 0;
-  for (let i = 0; i < r.length; i++) {
-    const [x0, z0] = r[i]!;
-    const [x1, z1] = r[(i + 1) % r.length]!;
-    a += x0 * z1 - x1 * z0;
-  }
-  return a < 0 ? r : [...r].reverse();
 }
 
 /** Points (x, y) on the arc about (cx, cy) of radius r from a0 to a1 (radians), n segments. */
@@ -451,98 +433,19 @@ export const animalRailBudweisWagon = (p?: ParamValues) => buildAnimalVehicle(BU
 export const animalRailBudweisWagonLod = (p?: ParamValues) => buildAnimalVehicleLod(BUDWEIS_WAGON, p);
 
 // ---------------------------------------------------------------------------
-// 3. the mine tub
-
-const MT_WHEEL: WheelSpec = { gauge: 0.6, r: 0.16, sides: 14, spokes: 6, axleHalf: 0.42, k: 0.55 };
-const MT_AXLE_X = 0.26;
-const MT_BOTTOM = 0.34;
-const MT_TOP = 1.08;
-const MT_FRAME = 0.66;
-/** The body's plan at its bottom and at its rim: rounded corners, the sides flaring out. */
-const MT_LOWER: Ring = ccw(chamferedRect(1.46, 0.8, 0.12));
-const MT_UPPER: Ring = ccw(chamferedRect(1.6, 0.9, 0.14));
-
-function mineTubEnd(m: MeshBuilder): void {
-  // the wooden dumb buffer on its iron plate, the hook and a three-link chain
-  block(m, "buffer", MT_FRAME, MT_FRAME + 0.12, 0.2, 0.36, -0.18, 0.18);
-  block(m, "iron", MT_FRAME - 0.01, MT_FRAME + 0.005, 0.18, 0.37, -0.2, 0.2);
-  block(m, "iron", MT_FRAME + 0.12, MT_FRAME + 0.2, 0.25, 0.29, -0.02, 0.02);
-  m.rod("iron", [MT_FRAME + 0.2, 0.31, 0], [MT_FRAME + 0.2, 0.22, 0], 0.016, 5);
-  // two links hanging from the hook's pin, the first in the x-y plane, the second across it
-  const pin = MT_FRAME + 0.2;
-  const l1 = arcPts(pin, 0.2, 0.035, 0, TAU, 6).map(([x, y]) => [x, y, 0] as Vec3);
-  rods(m, "iron", l1, 0.008, 3, false);
-  const l2 = arcPts(0, 0.14, 0.035, 0, TAU, 6).map(([z, y]) => [pin, y, z] as Vec3);
-  rods(m, "iron", l2, 0.008, 3, false);
-  // the handles on the end, under the rim
-  const xe = 0.8 - 0.005;
-  for (const z of [-0.24, 0.24]) rods(m, "iron", [[xe - 0.01, 0.9, z - 0.07], [xe + 0.05, 0.9, z - 0.07], [xe + 0.05, 0.9, z + 0.07], [xe - 0.01, 0.9, z + 0.07]], 0.014, 5);
-}
-
-function mineTubBody(m: MeshBuilder): void {
-  m.scope("running gear", () => {
-    wheelset(m, "wheelset-1", MT_AXLE_X, MT_WHEEL);
-    wheelset(m, "wheelset-2", -MT_AXLE_X, MT_WHEEL);
-    const y = axleY(MT_WHEEL);
-    m.scope("frame", () => {
-      for (const s of [-1, 1]) {
-        // the channel underframe inside the wheels, its axle boxes and rivets
-        block(m, "iron", -MT_FRAME, MT_FRAME, 0.19, MT_BOTTOM, ...side(s, 0.2, 0.225));
-        block(m, "iron", -MT_FRAME, MT_FRAME, MT_BOTTOM - 0.02, MT_BOTTOM, ...side(s, 0.15, 0.225));
-        for (const x of [-MT_AXLE_X, MT_AXLE_X]) block(m, "iron", x - 0.06, x + 0.06, y - 0.05, y + 0.07, ...side(s, 0.17, 0.25));
-        for (const x of [-0.58, -0.48, 0.48, 0.58]) block(m, "steel", x - 0.012, x + 0.012, 0.25, 0.274, ...side(s, 0.225, 0.233));
-      }
-      for (const x of [-0.5, 0, 0.5]) block(m, "iron", x - 0.04, x + 0.04, MT_BOTTOM - 0.04, MT_BOTTOM, -0.2, 0.2);
-    });
-    m.scope("front end", () => mineTubEnd(m));
-    m.scope("rear end", () => m.turned(0, () => mineTubEnd(m)));
-  });
-  m.scope("body", () => {
-    // the shell outside and in, the floor, the rolled rim
-    m.loft("tubSteel", MT_LOWER, MT_BOTTOM, MT_UPPER, MT_TOP, false);
-    m.cap("tubSteel", MT_LOWER, MT_BOTTOM, false);
-    const inLow = grow(MT_LOWER, -0.02);
-    const inUp = grow(MT_UPPER, -0.02);
-    m.loft("tubInside", [...inLow].reverse(), MT_BOTTOM + 0.04, [...inUp].reverse(), MT_TOP, false);
-    m.cap("tubInside", inLow, MT_BOTTOM + 0.04, true);
-    const rim = grow(MT_UPPER, 0.002);
-    rods(m, "iron", [...rim, rim[0]!].map(([x, z]) => [x, MT_TOP, z] as Vec3), 0.02, 5, false);
-    // the welded seams down the corners and the band round the middle
-    const band = grow(MT_UPPER, -0.025);
-    rods(m, "iron", [...band, band[0]!].map(([x, z]) => [x * 0.97, 0.7, z * 0.965] as Vec3), 0.012, 4, false);
-  });
-  // the loads on its floor (docs/models/loads.md): a mound of coal or iron ore heaped over the rim
-  bulkLoads(m, [0, MT_BOTTOM + 0.04, 0], (mat) => m.scope("heap", () => m.loft(mat, MT_HEAP_FOOT, MT_TOP - 0.03, MT_HEAP_TOP, MT_TOP + 0.18)), MINE_LOOKS);
-}
-
-/** The mine tub's heap: its foot just inside the rim, its flat top. */
-const MT_HEAP_FOOT: Ring = grow(MT_UPPER, -0.035);
-const MT_HEAP_TOP: Ring = MT_HEAP_FOOT.map(([x, z]) => [x * 0.45, z * 0.4]);
-
-function mineTubLod(m: MeshBuilder): void {
-  lodSideBox(m, "tubSteel", [[-0.73, MT_BOTTOM], [0.73, MT_BOTTOM], [0.8, MT_TOP], [-0.8, MT_TOP]], -0.43, 0.43);
-  lodBlock(m, -0.8, 0.8, MT_TOP - 0.001, MT_TOP, -0.43, 0.43, { side: false, top: "tubInside" });
-  lodBlock(m, -MT_FRAME - 0.12, MT_FRAME + 0.12, 0.2, MT_BOTTOM, -0.22, 0.22, { side: "iron", end: "buffer" });
-  for (const x of [-MT_AXLE_X, MT_AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, MT_WHEEL.r, ...side(s, 0.27, 0.35), 6);
-  // the heaps over the rim, hidden load parts (docs/models/loads.md)
-  bulkLoads(m, [0, MT_BOTTOM + 0.04, 0], (mat) => m.scope("heap", () => m.loft(mat, MT_HEAP_FOOT_LOD, MT_TOP, MT_HEAP_TOP_LOD, MT_TOP + 0.18)), MINE_LOOKS);
-}
-
-/** The heap from afar: a four-sided mound. */
-const MT_HEAP_FOOT_LOD: Ring = ccw([[-0.76, -0.4], [0.76, -0.4], [0.76, 0.4], [-0.76, 0.4]]);
-const MT_HEAP_TOP_LOD: Ring = ccw([[-0.34, -0.16], [0.34, -0.16], [0.34, 0.16], [-0.34, 0.16]]);
+// 3. the mine tub (animalRailMineTub.ts)
 
 const MINE_TUB: AnimalVehicleSpec = {
   id: "veh-animal-rail-mine-tub",
   title: "Mine Tub",
   kind: "rail",
   catalog: WAGON_CATALOG,
-  palette: { ...PALETTE, ...LOAD_PALETTE },
+  palette: TUB_PALETTE,
   weight: 0.35,
   maxspeed: 10,
-  hitch: [MT_FRAME + 0.2, 0.27, 0],
+  hitch: TUB_HITCH,
   body: mineTubBody,
-  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: 2 * MT_WHEEL.r }],
+  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: TUB_WHEEL_D }],
   lod: mineTubLod,
   references: "animal-rail-mine-tub",
 };
