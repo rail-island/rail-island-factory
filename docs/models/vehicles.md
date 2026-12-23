@@ -136,38 +136,32 @@ so each native pixel represents 0.10 m. The old 4x images are not measurement
 sources. Photographs still establish mechanical dimensions, including buffer
 spacing, wheel diameter and overall length.
 
-The body runs from 1.03 to 3.70 m, with a yellow band at 1.70 to 2.30 m; its
-lowest 0.17 m (to the apron at 1.20 m) is the dark solebar under every livery's
-paint (`withSolebar`), and a solebar strip continues below the body to 0.88 m,
-as every photograph shows.
-Grey roof aprons start at 3.50 m on the sides; the front stays green to 3.70 m,
-matching the different paint boundaries in the native front and side BMPs.
-The projecting nose is at the band's upper edge: the face recedes 0.20 m toward
-the eave and 0.10 m toward the apron at 1.20 m. Below that apron the chassis
-skirt is upright. Each colour band follows this same double-raked profile.
-Each front glass is 1.20 m wide and approximately 0.70 m high (aspect 1.71),
-from 2.70 to 3.40 m above rail, inside a metal surround and rubber gasket.
-The 80 mm corner chamfers leave room for frames extending to 1.39 m either
-side of the centreline.
+The heights and lengths follow `photo-162-114-regiojet-side.jpg`, a near-orthogonal
+side at 80.8 px a metre, wherever it and the BMPs disagree. The body runs from
+0.85 to 3.70 m, with a yellow band at 1.70 to 2.30 m. The skirt (below 1.20 m) is
+painted with the lowest band, as on every photographed engine; only the RegioJet
+livery gives it a dark grey band of its own. The grey roof starts at the gutter
+(3.48 m) on the sides, while the front stays green to 3.70 m. The projecting nose
+is at the band's upper edge: the face recedes 0.20 m toward the eave and 0.10 m
+toward the skirt. A body-coloured step (1.30 m) runs across the face over the
+buffers. Each front glass is 1.20 by 0.70 m, inside a painted surround and a
+rubber gasket; the 110 mm corner chamfers leave room for frames extending to
+1.35 m either side of the centreline.
 
-The cab sections follow the photographs rather than the native BMPs, which
-draw them 0.5 m short (`photo-162-114-regiojet-side.jpg`, measured at both ends
-on a near-orthogonal side at 80.8 px a metre): each cab is 2.2 m long, its seam
-at 5.52 m where the machine room's ribs end; the side window is 0.42 by 0.70 m,
-0.22 m behind the nose's corner; the door stands 0.9 to 1.6 m behind the nose
-(6.11 to 6.83 m), its glazing 0.52 by 0.70 m at 2.60 to 3.30 m, a ribbed panel
-between it and the window and a smooth one, with the cab's number, behind it.
-Handles, steps and handrails move with the door. The roof over each cab is a
-long ramp, not a brow: from the eave at the windscreen's top it reaches the cant
-0.90 m back and the roof 1.75 m back (`RAMP_CANT`, `RAMP_ROOF`), and the hood
-with the horns sits on it. The intake shutters end at 5.38 m, 0.17 m short of the
-cab seams. The cooler's grille sides lean in from the eave to its top, 0.55 m in,
-just proud of the body's cant, as on the three-quarter photograph.
-Bottom-mounted wipers and front handrails stand proud of the shell.
+Each cab is 2.2 m long, its seam at 5.52 m where the machine room's ribs end. The
+side window's front edge leans with the face, 0.05 m behind it; the door stands
+6.25 to 6.93 m from the middle, with its handle at the edge toward the middle, two
+footholds with yellow edges in and under it and a two-rung ladder below. The +X
+cab is number 1, the other 2, on the smooth panel behind the door. One tall
+handrail stands on each face, at the reader's left. The roof ramps up from the
+windscreen's top to the full height 5.92 m from the middle; a hood with two
+grilles sits on the ramp and the horns behind it. The intake shutters end at
+5.38 m. The cooler box (-1.97 to 1.90 m) leans in from 3.46 to 4.16 m. `roofPanels`
+chooses the roof slope's pressed ribs or the later engines' bolted covers.
 
 Both red and white lower marker lenses are circular, 200 mm across, in equal
 300 mm housings centred at 1.50 m above rail. Their lateral centres are 0.85
-and 1.25 m either side of the centreline. The 1 by 2 pixel lens patches do not
+and 1.21 m either side of the centreline. The 1 by 2 pixel lens patches do not
 justify stretching a circular lens to a narrow rectangle. Housings stay below
 the yellow band, with about 150 mm above the buffer heads. The front number
 plate's red field is 1,000 by 300 mm, inside a 1,040 by 340 mm surround; the
@@ -178,21 +172,18 @@ height rather than copying the pixel stair steps.
 Buffer heads are rounded 700 by 400 mm plates at the standard 1,750 mm spacing,
 with separate housings and plungers; the locomotive stays 16.80 m long. The
 coarse bitmap head outlines are ambiguous, so they do not override the standard
-spacing. Broad, tilted snow ploughs span 0.10 to 0.50 m above rail and 0.40 to
-1.40 m either side of the centreline. Their cutting edges project 170 mm ahead
-of their tops, a rearward lean of approximately 23 degrees from vertical.
-Horizontal corrugations use approximately 145 mm pitch and stop below the
+spacing. Broad, nearly upright yellow track clearers span 0.10 to 0.56 m above rail and
+0.36 to 1.40 m either side of the centreline, hung on brackets, with a shunter's
+step on one of them. Horizontal corrugations use a 133 mm pitch and stop below the
 gutters. Four 700 mm porthole panes sit at 2.85 m on the +Z side. The opposite
 intake frame extends from 2.40 to 3.30 m, matching `z_inc`. The central cooler
-has a skirt overlapping the upper side wall at 3.30 m and reaches 4.25 m, the
-midpoint of the two side textures' half-pixel disagreement in its top edge.
-Its grille sides lean in from the eave (see above).
+reaches 4.20 m (see above).
 
 `assets/cd-163/native/landmarks.json` records 50 independently annotated
-native-pixel boxes and their model scopes; 13 of them (the cab doors and side
-windows, D01-D06 and I01-I06, and the intake band I09) carry a `superseded` note
-naming the photograph that contradicts the BMP by 0.3 m or more, and the test
-checks the other 37. Regression checks project the actual
+native-pixel boxes and their model scopes; 19 of them (the cab doors and side
+windows, D01-D06 and I01-I06, the intake band I09, the cooler box D13 and I13,
+and the buffers seen from the side D14-D15 and I14-I15) carry a `superseded` note
+naming the photograph that contradicts the BMP, and the test checks the other 31. Regression checks project the actual
 GLB vertices onto the same canvases: front `u = 1.5 - Z`, side `u = X + 8.5`,
 vertical `v = 6 - Y`. Both side comparisons follow the bitmap's longitudinal
 axis; the intake side is mirrored relative to a normal outside view. Tests
@@ -225,7 +216,8 @@ Coil springs (`coil`, shared with the CD 150's bogies) are one lofted tube whose
 radius swells and narrows once per turn, capped only on top; insulators are a
 core with a few sheds. Round parts use as few sides as their size allows
 (portholes 16, lamps 12, tanks and axle boxes 8-10): the model was trimmed
-from about 22,400 to about 15,600 triangles this way. The intake shutters keep
+from about 22,400 to about 15,500 triangles this way; ribs and shutter blades are
+`ridge`s, drawn as their visible faces only. The intake shutters keep
 their fine slats at the same pitch (82 over the photographed, shorter band):
 thinning them made the side read worse.
 
@@ -233,7 +225,8 @@ The rear (-X) pantograph is raised to the game's 5.88 m contact wire
 ([animation.md](animation.md)); the front one
 remains folded at 4.64 m. On both locomotives the lower arm hinges toward the
 middle of the roof and the knee points to the nearer cab end, as on the
-photographs; the tests check this in both poses. This is a static operating pose in the rigid model,
+photographs; the tests check this in both poses. The lower arm is one stout tube,
+the upper arm two thin ones. This is a static operating pose in the rigid model,
 not an animation. The raised linkage is solved from the folded arm lengths:
 the knee moves at the intersection of hinge/head distance circles, preserving
 both arm lengths while lifting the contact head 1.24 m. The collector strips
@@ -249,6 +242,9 @@ clearances to the band, plate and buffers, snow-plough height and lean, buffer
 head sizes, upright
 badge proportions, and the different machine-room sides, alongside the overall
 dimensions, axle positions, triangle budget and coplanar-overlap checks.
+
+The CD 163 / 363 also has a max level of about 92,000 triangles on the same body:
+[max-detail.md](max-detail.md).
 
 **The ids are stored in the game's saved maps**: never rename one that has
 shipped. Vehicle ids start with `veh-`.

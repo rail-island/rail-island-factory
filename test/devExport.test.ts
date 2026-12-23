@@ -10,7 +10,8 @@ import * as THREE from "three";
 import type { Object3D } from "three";
 import { proceduralId } from "../generator/modelId.ts";
 import { DESIGNS, catalogFields, designGlb, designReferenceFiles, designSource, designTree } from "../generator/generate";
-import { devCatalog, devJs, devReference, devSurfacesMeta, devTexture, devTree } from "../generator/devExport";
+import { MAX_MODELS, bundleMax } from "../generator/maxModels";
+import { devCatalog, devJs, devMaxJs, devReference, devSurfacesMeta, devTexture, devTree } from "../generator/devExport";
 import { bundleDesign } from "../generator/jsModel";
 import { TREES } from "../generator/trees";
 import { glbStats } from "../generator/glbStats";
@@ -43,9 +44,10 @@ describe("the dev catalog", () => {
     }
   });
 
-  it("advertises Max detail only for the trees, all of them", () => {
+  it("advertises Max detail only for the trees, all of them, and the vehicles with a max model", () => {
     expect(catalog.records.filter((r) => r.maxDetail).map((r) => r.id).sort()).toEqual(
-      TREES.map((d) => d.id).sort());
+      [...TREES.map((d) => d.id), ...MAX_MODELS.keys()].sort());
+    expect(catalog.records.filter((r) => r.maxJsUrl).map((r) => r.id)).toEqual([...MAX_MODELS.keys()]);
   });
 
   it("serves the JS model and the source tree the build writes, and the source images from assets/", async () => {
@@ -53,6 +55,8 @@ describe("the dev catalog", () => {
     expect(await devJs(id)).toBe(await bundleDesign(DESIGNS.get(id)!, designSource(id)));
     expect(devTree(id)).toBe(`${JSON.stringify(designTree(id))}\n`);
     expect(await devJs("no-such-model")).toBeNull();
+    expect(await devMaxJs("proc-vehicle-cd-163")).toBe(await bundleMax("proc-vehicle-cd-163"));
+    expect(await devMaxJs(id)).toBeNull();
     expect(devTree("no-such-model")).toBeNull();
     const withRefs = catalog.records.find((r) => r.references.length > 0)!;
     const first = designReferenceFiles(DESIGNS.get(withRefs.id)!)[0]!;

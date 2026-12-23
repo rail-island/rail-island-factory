@@ -5,6 +5,7 @@
 //   export/thumbs/<id>.png          the thumbnail (renderGlbThumb.ts): a road or rail
 //                                   vehicle's side view, a 512 px square otherwise
 //   export/js/<id>.js               the model as one standalone JS file, build(THREE)
+//   export/js-max/<id>.js           a vehicle's max level of detail (maxModels.ts), which the game does not read
 //                                   returning a THREE.Group (jsModel.ts)
 //   export/tree/<id>.json           the procedural source tree, for the site only
 //                                   (sourceTree.ts)
@@ -41,6 +42,7 @@
 // flickering model off the site and out of the export.
 //
 //   pnpm build:models
+import { generateMaxModels, maxFields } from "./maxModels.ts";
 import { airframeField } from "./airframeKinds.ts";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -968,6 +970,7 @@ export async function buildExport(
   const models = generateModels(dir, designs, cache);
   const keyOf = new Map(models.map((m) => [m.id, m.key] as const));
   const js = await generateJsModels(dir, designs, new Map(models.map((m) => [m.id, m] as const)));
+  await generateMaxModels(dir, designs.map((d) => d.id));
   const refs = generateReferences(dir, designs);
   // the game's meta files list only the catalog's models: a draft stays in the workshop (workshop.ts)
   const chosen = (list: readonly ProceduralDesign[]) => list.filter((d) => designs.includes(d) && !isDraft(d.id));
@@ -1051,7 +1054,7 @@ export async function buildExport(
         jsHash: crypto.createHash("sha256").update(jsText).digest("hex").slice(0, 16),
         thumbBytes: built.thumb ? fs.statSync(built.thumb).size : 0,
       }, refs.get(design.id), catalogOpenttd(design, catalogFields(design)));
-      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...(design.buildMax ? { maxDetail: true } : {}), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
+      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...(design.buildMax ? { maxDetail: true } : {}), ...maxFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
     }),
   };
   // every vehicle, landmark and draught animal carries a rail-token price (docs/models/token-prices.md)

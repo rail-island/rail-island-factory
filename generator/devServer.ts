@@ -17,7 +17,7 @@ const ENTRY = "/generator/devExport.ts";
 
 export function devExport(): Plugin {
   let server: ViteDevServer;
-  /** Bundled JS models by id, until the next change under generator/. */
+  /** Bundled JS models by URL, until the next change under generator/. */
   const js = new Map<string, Promise<string | null>>();
   const load = (): Promise<DevExport> => server.ssrLoadModule(ENTRY) as Promise<DevExport>;
 
@@ -36,13 +36,14 @@ export function devExport(): Plugin {
     const run = async (): Promise<boolean> => {
       let m: RegExpMatchArray | null;
       if (url === "/catalog.json") send("application/json", `${JSON.stringify((await load()).devCatalog())}\n`);
-      else if ((m = url.match(/^\/js\/([^/]+)\.js$/))) {
-        const id = m[1]!;
-        let p = js.get(id);
+      else if ((m = url.match(/^\/(js|js-max)\/([^/]+)\.js$/))) {
+        const id = m[2]!;
+        const max = m[1] === "js-max";
+        let p = js.get(url);
         if (!p) {
-          p = load().then((d) => d.devJs(id));
-          p.catch(() => js.delete(id));
-          js.set(id, p);
+          p = load().then((d) => (max ? d.devMaxJs(id) : d.devJs(id)));
+          p.catch(() => js.delete(url));
+          js.set(url, p);
         }
         send("text/javascript", await p);
       } else if ((m = url.match(/^\/tree\/([^/]+)\.json$/))) send("application/json", (await load()).devTree(m[1]!));
