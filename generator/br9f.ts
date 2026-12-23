@@ -489,11 +489,13 @@ function boiler(t: Steam, look: Look): void {
 function mountings(t: Steam, look: Look): void {
   const m = t.m;
   m.scope("chimney", () => {
-    // the double chimney: a long low casing under a broad flat rim, two blast pipes in it
+    // the double chimney: a black foot, a long low casing (copper on 92220) under a broad flat rim,
+    // two blast pipes in it
     const { x, top } = CHIMNEY;
     const crown = SMOKEBOX.y + SMOKEBOX.r;
     m.emit("smoke", [t.X(x), top, 0], 0.26);
-    turned(t, look.chimney, x, 0, [[0.36, crown - 0.13], [0.265, crown + 0.03], [0.25, crown + 0.1], [0.27, crown + 0.15], [0.335, top - 0.055], [0.31, top]], 16, 0.32);
+    turned(t, "smokebox", x, 0, [[0.36, crown - 0.13], [0.265, crown + 0.03]], 16, 0.32);
+    turned(t, look.chimney, x, 0, [[0.265, crown + 0.03], [0.25, crown + 0.1], [0.27, crown + 0.15], [0.335, top - 0.055], [0.31, top]], 16, 0.32);
     for (const d of [-0.2, 0.2]) t.cylY("coal", x + d, 0, top - 0.02, top + 0.003, 0.17, 12);
   });
   m.scope("dome", () => turned(t, "paint", DOME.x, 0, [[0.4, 3.64], [0.34, 3.785], [0.21, 3.88], [0.09, DOME.top]], 16, 0.12));

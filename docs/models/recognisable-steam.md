@@ -26,7 +26,7 @@ camera fitted to their wheels (references in `assets/br-9f/`; tests in `test/fac
 - **Tender**: curved-under tank with rounded shoulders, coal plates set in from its sides between two arched ends,
   the ladder's two hoops, wedge-shaped spring brackets over roller bearing boxes.
 - **Liveries**: `brBlack` is 92203 Black Prince, unlined, yellow bearing covers; `eveningStar` is 92220 in green lined
-  orange and black, copper chimney and pipes, brass figures. Both carry the 1956 crest.
+  orange and black, a copper chimney cap on a black foot, copper pipes, brass figures. Both carry the 1956 crest.
 
 ## csd-433-0
 
