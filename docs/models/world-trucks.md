@@ -22,7 +22,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-scania-lb141` | Scania LB 141 | cabover, 4x2, semi | body: box, tank | 14.70 x 2.84 x 4.00 | 1976 / 22 GOOD | 2,730 |
 | `veh-volvo-fh16` | Volvo FH16 | cabover, 6x4, semi | body: lowLoader, curtain | 18.76 x 3.21 x 4.12 | 1993 / 45 STEL | 4,920 |
 | `veh-volvo-f88` | Volvo F88 | cabover, 4x2, semi | body: box, tank | 13.60 x 2.84 x 4.00 | 1965 / 18 GOOD | 2,730 |
-| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.40 x 3.13 x 3.50 | 2010 / 18 COAL | 4,098 |
+| `veh-volvo-fmx-tipper` | Volvo FMX Tipper | cabover (own face), 8x4 | - | 9.39 x 3.12 x 3.49 | 2010 / 18 COAL | 9,927 |
 | `veh-mb-actros` | Mercedes-Benz Actros | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.17 x 4.00 | 2018 / 25 GOOD | 2,994 |
 | `veh-mb-arocs` | Mercedes-Benz Arocs Tipper | cabover, 6x4 | - | 7.90 x 3.21 x 3.24 | 2013 / 15 COAL | 2,302 |
 | `veh-mb-unimog` | Mercedes-Benz Unimog U 5023 | cabover, 4x4 | body: flatbed, plough | 5.55 x 3.02 x 3.09 | 2013 / 5 STEL | 1,608 |
