@@ -27,6 +27,7 @@ import { RENFE242F_WORLD, renfe242fLodSpec, renfe242fSpec } from "./es242f.ts";
 import { SNCF241P_WORLD, sncf241pLodSpec, sncf241pSpec } from "./fr241p.ts";
 import { GWR_CASTLE_WORLD, gwrCastleLodSpec, gwrCastleSpec } from "./gwrCastle.ts";
 import { LMS_BLACK_FIVE_WORLD, lmsBlackFiveLodSpec, lmsBlackFiveSpec } from "./lmsBlackFive.ts";
+import { BR9F_WORLD, br9fLodSpec, br9fSpec } from "./br9f.ts";
 import { lnerA3LodSpec, lnerA3Spec } from "./lnerA3.ts";
 import { SNCF141R_WORLD, sncf141rLodSpec, sncf141rSpec } from "./fr141r.ts";
 
@@ -56,8 +57,7 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
     liveries: { appleGreen: { title: "Apple green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60103" } } },
   "proc-vehicle-gwr-castle": GWR_CASTLE_WORLD,
   "proc-vehicle-lms-black-five": LMS_BLACK_FIVE_WORLD,
-  "proc-vehicle-br-9f": { base: { ...UK, title: "BR 9F", lead: 1, coupled: 5, trail: 0, leadD: 1.0, coupledD: 1.52, trailD: 0, boilerR: 0.88, deflectors: "wagner", domes: 1, belpaire: true, palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#a51a1f", smokebox: "#1c1d22" }, tender: { length: 8.4, axles: 3, d: 1.0 }, number: "92203" },
-    liveries: { brBlack: { title: "BR black", palette: { paint: "#1d1e20", wheel: "#1d1e20", frame: "#a51a1f", smokebox: "#1c1d22" }, number: "92203" }, eveningStar: { title: "Evening Star", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "92220 EVENING STAR" } } },
+  "proc-vehicle-br-9f": BR9F_WORLD,
   "proc-vehicle-rocket": { base: { ...UK, title: "Stephenson's Rocket", lead: 0, coupled: 1, trail: 1, leadD: 0, coupledD: 1.435, trailD: 0.76, boilerR: 0.5, deflectors: "none", domes: 0, noValveGear: true, noCab: true, palette: { paint: "#e6b422", wheel: "#e6b422", frame: "#1d1e20", smokebox: "#1c1d22" }, tender: { length: 4.2, axles: 2, d: 0.9 }, number: "ROCKET" } },
   // the WP is drawn from its own spec (inWp.ts); this entry gives the title, the measures and the livery keys
   "proc-vehicle-ir-wp": { base: { ...IR, title: "IR WP", lead: 2, coupled: 3, trail: 1, leadD: 1.092, coupledD: 1.702, trailD: 1.092, boilerR: 0.92, deflectors: "none", domes: 1, palette: { paint: "#1d1e20", wheel: "#a51a1f", frame: "#a51a1f", smokebox: "#1c1d22" }, tender: { length: 9.85, axles: 4, d: 0.95 }, number: "7200" },
@@ -131,8 +131,10 @@ export function lnerA3Lod(v?: ParamValues): MeshBuilder { const p = lnerA3Params
 const lmsBlackFiveUnit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lms-black-five"]!, v).unit!;
 export function lmsBlackFive(v?: ParamValues): MeshBuilder { return buildLoco(lmsBlackFiveSpec(lmsBlackFiveUnit(v))); }
 export function lmsBlackFiveLod(v?: ParamValues): MeshBuilder { return steamLocoLod(lmsBlackFiveLodSpec(lmsBlackFiveUnit(v))); }
-export function br9f(v?: ParamValues): MeshBuilder { return buildLoco(worldSteamSpec("proc-vehicle-br-9f", v)); }
-export function br9fLod(v?: ParamValues): MeshBuilder { return steamLocoLod(worldSteamSpec("proc-vehicle-br-9f", v)); }
+// the 9F is drawn from its own spec (br9f.ts)
+const br9fParams = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-br-9f"]!, v);
+export function br9f(v?: ParamValues): MeshBuilder { const p = br9fParams(v); return buildLoco(br9fSpec(p.unit!, p.livery!)); }
+export function br9fLod(v?: ParamValues): MeshBuilder { const p = br9fParams(v); return steamLocoLod(br9fLodSpec(p.unit!, p.livery!)); }
 // the Rocket has its own parts (rocket.ts); its WORLD_STEAM entry gives the title and the parameters
 export function rocket(v?: ParamValues): MeshBuilder { const p = resolveParams(PARAMS["proc-vehicle-rocket"]!, v); return buildRocket(p.unit!, p.version as RocketVersion); }
 export function rocketLod(v?: ParamValues): MeshBuilder { const p = resolveParams(PARAMS["proc-vehicle-rocket"]!, v); return buildRocketLod(p.unit!, p.version as RocketVersion); }
