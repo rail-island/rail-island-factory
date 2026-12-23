@@ -9,7 +9,7 @@ One parametric model, `veh-csd-m131` ([sources](SOURCES.md)). All files were dow
 - Author: Rainer Haufe
 - Licence: GFDL (migration relicense: CC BY-SA 3.0)
 - Date: 2007
-- Shows: M 131.1238 preserved at the Luzna museum (the model's number): the rounded ends, the red body and grey roof.
+- Shows: M 131.1238 preserved at the Luzna museum (the model's number): the flat end with its round lamps, the red body and grey roof, the yellow lettering.
 
 ## photo-m131-ledecko.jpg
 
@@ -27,4 +27,4 @@ One parametric model, `veh-csd-m131` ([sources](SOURCES.md)). All files were dow
 - Author: Rainerhaufe
 - Licence: CC BY-SA 4.0
 - Date: 1975-07-26
-- Shows: an M 131.1 broadside: the window and door layout, the end windows and doors, the roof equipment, the leaf-sprung axles.
+- Shows: an M 131.1 broadside: the window and door layout, the end windows and doors, a raised roof hood the preserved cars lack, the axles.

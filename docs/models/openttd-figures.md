@@ -73,14 +73,14 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `db-111` | DB 111 | train ELRL | 1974 | 0 PASS | 121 / 71 | 3 | - |
 | `dr-243` | DR 243 / DB 143 / 112 | train ELRL | 1984 | 0 PASS | 137 / 84 | 4 | - |
 | `obb-1012` | OBB 1012 | train ELRL | 1996 | 0 PASS | 152 / 90 | 1 | - |
-| `obb-1040` | OBB 1040 | train ELRL | 1953 | 0 PASS | 119 / 72 | 1 | - |
+| `obb-1040` | OBB 1040 | train ELRL | 1953 | 0 PASS | 97 / 57 | 1 | - |
 | `vectron` | Siemens Vectron | train ELRL | 2011 | 0 PASS | 220 / 138 | 3 | - |
 | `cd-704` | CD 704 / CSD T 234.0 | train RAIL | 1988* | 0 PASS | 38 / 15 | 2 | - |
 | `cd-710` | CD 710 Rosnicka | train RAIL | 1958 | 0 PASS | 40 / 16 | 1 | - |
 | `cd-714` | CD 714 | train RAIL | 1992 | 0 PASS | 64 / 30 | 1 | - |
 | `cd-742` | CD 740 / 742 / 743 | train RAIL | 1977 | 0 PASS | 101 / 60 | 3 | - |
 | `db-212` | DB V 100 / 212 | train RAIL | 1962 | 0 PASS | 64 / 30 | 3 | - |
-| `muv-69` | MUV 69 | train RAIL | 1971* | 6 PASS | 25 / 11 | 1 | - |
+| `muv-69` | MUV 69 | train RAIL | 1971* | 6 PASS | 32 / 13 | 1 | - |
 | `cistern-semi-truck` | Cistern Semi-Truck | road | 2020 | 30 OIL_ | 96 / 48 | 1 | - |
 | `mixer-truck` | Concrete Mixer Truck | road | 1985* | 10 GOOD | 83 / 42 | 1 | - |
 | `reefer-semi-truck` | Reefer Semi-Truck | road | 1995* | 25 GOOD | 94 / 47 | 1 | - |

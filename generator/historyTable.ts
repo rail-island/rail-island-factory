@@ -126,6 +126,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-br-class-378": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its black glass front with the emergency door, angular lamps, windows and doors." },
   ],
+  "proc-vehicle-br-class-390": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the short, steep, domed cab with teardrop lamps, each livery's own paint, and its own skirts, roof, doors and tilting bogies." },
+  ],
   "proc-vehicle-br-class-47": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as D1705, 47 401 and 47 828, with its own front, roof and bogies." },
   ],
@@ -135,11 +138,11 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-br-class-66": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 66001, 66501 and 66701, with its own front, ribbed sides and bogies." },
   ],
-  "proc-vehicle-br-class-86": [
-    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 86 261 and 86228, with its domed cab roofs, one pantograph and spring bogies." },
-  ],
   "proc-vehicle-br-class-800": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its blunt tall nose, slanted lamp units, small cab window and both liveries' sweeps." },
+  ],
+  "proc-vehicle-br-class-86": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 86 261 and 86228, with its domed cab roofs, one pantograph and spring bogies." },
   ],
   "proc-vehicle-br-hst": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the short wedge nose, the photographed paints and the Mark 3 coaches." },
@@ -187,11 +190,18 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cd-680": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its rounded nose, almond lamps, curved skirts and the photographed cars." },
   ],
+  "proc-vehicle-cd-704": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with square louvred hoods, a cab under a wide sheet roof, stepped end plates and full running gear." },
+  ],
+  "proc-vehicle-cd-710": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with tall louvred hoods, a leaning cab window band under a thin visor roof and three open sprung axles." },
+  ],
   "proc-vehicle-cd-714": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its low narrow hoods, wide tall cab, flat red roof and broad white arrow." },
   ],
   "proc-vehicle-cd-742": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its tall chamfered hoods, short cab with three windows, side doors and end boxes." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "The red tail lamps should light in the game again." },
   ],
   "proc-vehicle-cd-771": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its tall narrow end louvres, separate side grilles, rounded cab roof and bogies." },
@@ -228,14 +238,32 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "created", by: "Claude Opus 5.6", prompt: "Add the CP 3400 electric unit of the Porto suburban lines." },
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Rebuild the inbox models with the updated skills: its own moulded face, coupler, cab window, side details, roof units and gangway ends, measured on photographs." },
   ],
+  "proc-vehicle-cp-3500": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its sloping face, its own bogies and each car's own doors, windows and roof." },
+  ],
+  "proc-vehicle-cr-cr200j": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as two real versions, green and white, each with its own nose, lamps, bands, roof and cars." },
+  ],
+  "proc-vehicle-cr-cr300af": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its long rounded nose, slanted lamps, curved bands and each car's own doors and windows." },
+  ],
+  "proc-vehicle-cr-cr450af": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its folded nose with the arrow and lamp panel under one red line, the tapering canopy, and its own skirts, doors, roof and bogies." },
+  ],
   "proc-vehicle-cr-cr450bf": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its bounded windscreen canopy, large headlamps, forward window wedge and deep skirts." },
   ],
   "proc-vehicle-cr-crh380a": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the round bullet nose, oval windscreen, silver field and deep skirts." },
   ],
+  "proc-vehicle-cr-crh380am": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its full rounded nose in place of the flat panels, an oval windscreen and each car's own sides." },
+  ],
   "proc-vehicle-cr-crh380cl": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a blunter nose, a flared skirt, oval door windows and the dome on its roof." },
+  ],
+  "proc-vehicle-cr-crh3a": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its bulbous coupler cover, small windscreen, flared skirt and each car's own doors and windows." },
   ],
   "proc-vehicle-cr-df12": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with open V stripes and Dongfeng script, the cab close behind the front, tall radiator shutters and full bogies." },
@@ -270,14 +298,21 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-csd-636": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the Mallet from photographs of its Hungarian and Yugoslav sisters, with its four cylinders and tender; correct its weight." },
   ],
+  "proc-vehicle-csd-balm": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as a short bogie trailer with its own ends, doors, windows and paint, 18.5 m long." },
+  ],
   "proc-vehicle-csd-dsk": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it from photographs of its own type, with its duckets, end platform, railings and stove chimney." },
+  ],
+  "proc-vehicle-csd-m131": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with flat ends, chrome lamps, a drum headlamp, a clean roof, new windows and full running gear." },
   ],
   "proc-vehicle-csd-m240": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its rounded ends, wrapping windscreens, domed lamps, ivory and red paint and new bogies." },
   ],
   "proc-vehicle-csd-t679-0": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as T 679.019, with its rounded nose, wrap-round cab windows, cream cab, curved point and brown band." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "The red tail lamps should light in the game again." },
   ],
   "proc-vehicle-curitiba-biarticulado": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (black hood and triangular lamps, slanted cab window, five high doors, rounded rear window)." },
@@ -287,6 +322,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-db-212": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its nearly full-width hoods, louvred doors, thin arched cab roof and new bogies." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "The red tail lamps should light in the game again." },
   ],
   "proc-vehicle-db-628": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trains look too generic: rebuild it from photographs with its own front, side and rear shapes (raked one-piece windscreen, lamp band, low skirt, wide doors)." },
@@ -297,11 +333,20 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-db-dosto": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild the double-deck coach and its driving trailer with the real section, window rows, doors and cab." },
   ],
+  "proc-vehicle-db-e10": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the blunt front with rounded panes and three round lamps, slatted ventilators on both sides, and a real roof, foot and bogies." },
+  ],
+  "proc-vehicle-db-ice2": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with the real rounded head on power car and driving trailer, and each car's own window band and doors." },
+  ],
   "proc-vehicle-dnt-184-5": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its upright face and overhanging brow, paired lamps, louvred roof, sprung bogies and the photographed green livery." },
   ],
   "proc-vehicle-doppelmayr-omega": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its barrel shell, one pane an end, two-leaf doors and bent hanger arm." },
+  ],
+  "proc-vehicle-dr-52": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the domed smokebox door, preheater box, bowed smoke deflectors, tall cylinder blocks, pipes and pumps, and the tub tender's bogies." },
   ],
   "proc-vehicle-dr-sbahn-berlin": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with two rounded windscreens, a red gable with its centre lamp, a rounded cream roof end and full bogies." },
@@ -314,6 +359,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-eir-fairy-queen": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its slim copper-topped chimney, copper dome, big round cylinder drums, starred canopy and lettered splasher." },
+  ],
+  "proc-vehicle-emd-f40ph": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the vee nose and two-pane cab front, number boards, wordmark, cab steps, four roof fans, rear platform and Blomberg trucks." },
   ],
   "proc-vehicle-emd-f7": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the bulldog nose, its side grilles, portholes and bogies." },
@@ -332,6 +380,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-gwr-castle": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the tapered Belpaire boiler, copper-capped chimney, splashers and tender of 4079 Pendennis Castle." },
+  ],
+  "proc-vehicle-hadgs-hopper-wagon": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its framed panels, X-braced hatches, single diagonals, curved roof, chutes, brake gear and full lettering." },
   ],
   "proc-vehicle-hong-kong-tram": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (three-window bowed ends, teak sashes, route box, platform gates)." },
@@ -360,6 +411,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-iryo-s109": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its long pointed nose, dark windscreen and red paint." },
+  ],
+  "proc-vehicle-iveco-s-way": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its cab with the deep windscreen, wrapped visor, swept-back lamps and five-bar grille, and new running gear on tractor and trailer." },
   ],
   "proc-vehicle-jr-e259": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its domed cab, arched side windows, five-sided lamps, own layout for each car, and the 2009 and 2023 paints kept apart." },
@@ -393,6 +447,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-liaz-677": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked windscreen under a capped roof, mesh cheeks, tail glazed round its corners)." },
+  ],
+  "proc-vehicle-light-jet": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as a Learjet 45 with a wraparound windscreen, drooping nose, port door, eight windows, striped winglets and low gear." },
   ],
   "proc-vehicle-lms-black-five": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its tapered boiler, Belpaire firebox, steam pipes, side-window cab and turned-in tender." },
@@ -430,6 +487,13 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-mixer-truck": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as the photographed MAN TGS 32.430, with its raked cab, blunt drum, water tank, hopper and chute." },
   ],
+  "proc-vehicle-muv-69": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it after a photographed trolley, with its crane and its own cab, deck and running gear." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "Give it its real weight, power and top speed: 8.5 t, 81 kW and 40 km/h." },
+  ],
+  "proc-vehicle-ncrtc-namo-bharat": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its narrow coupler cover, slanted lamps, open red arrow and photographed doors, windows and roof." },
+  ],
   "proc-vehicle-neoplan-skyliner": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked upper windscreen, diagonal side ribbons)." },
   ],
@@ -445,11 +509,18 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ns-sng": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its white band round a pointed cab window, tall wedge lamps, open coupler bay and white strip over the yellow." },
   ],
+  "proc-vehicle-ns-v250": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the upright windscreen over a long bonnet, lens-shaped cab window, lamp pods over an open coupler bay, and each car's own paint and doors." },
+  ],
   "proc-vehicle-nyc-hudson": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a round boiler and piping, a tall nose fin with its grille, a narrow shroud with ladders and stacked cylinder covers." },
   ],
   "proc-vehicle-obb-1012": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its blunt nose, low windscreen under a dark brow, small lamps, slatted sides and deep skirt." },
+    { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "The red tail lamps should light in the game again." },
+  ],
+  "proc-vehicle-obb-1040": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its creased rounded face, low windscreens, round lamps and open bogies, with its real weight, power and speed." },
   ],
   "proc-vehicle-obb-4024": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its U-shaped mask, triangular side window, tall slotted hood and each car's own layout." },
@@ -462,6 +533,15 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-obb-5047": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with one entrance door behind each cab window, a large brow headlight, raked smaller panes and close tall windows." },
+  ],
+  "proc-vehicle-obb-nightjet": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the flat angular face, the red sweep with its grey wedge, the dark ribbed roof, and each car's own doors, windows and ends." },
+  ],
+  "proc-vehicle-obb-railjet": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its steep face, curved cab window, large buffers and each livery's own paint, windows and coaches." },
+  ],
+  "proc-vehicle-pao-flat-wagon": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its flanged fishbelly sills with openings and lettering, plate buffers, pressed bogies, brown planks and stakes with chains." },
   ],
   "proc-vehicle-passenger-ferry": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as a Lake Constance boat with a low glazed saloon, upper deck and raked windscreen." },
@@ -519,14 +599,17 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-sbb-flirt": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its short domed cab, red band sweeping to the roof, pointed side window and each car's own layout." },
   ],
+  "proc-vehicle-sbb-icn": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with an even red band beside the black mask, a slim triangular cab window and wide red fields at the doors." },
+  ],
+  "proc-vehicle-sbb-kiss": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with an upright windscreen under a grey dome, an open coupler and each car's own two window rows." },
+  ],
   "proc-vehicle-sbb-re420": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 11173 (green) and 11267 (red), with its own front, roof and bogies." },
   ],
   "proc-vehicle-sbb-re620": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 11646 (green) and 11611 (red), with its own front, roof and three bogies." },
-  ],
-  "proc-vehicle-sbb-icn": [
-    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with an even red band beside the black mask, a slim triangular cab window and wide red fields at the doors." },
   ],
   "proc-vehicle-sf-cable-car": [
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Trams look too generic: correct its bowed three-sided ends, arched end windows, saloon window band and hooded clerestory." },
@@ -536,6 +619,24 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-shinkansen-500": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its long round nose, slanted lamp units, side ledge, flared skirt, bogie fairings and slanted first door." },
+  ],
+  "proc-vehicle-shinkansen-e5": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the deep round nose with hollow flanks, the short round canopy, skirts near the rail, and each version's own stripe and emblem." },
+  ],
+  "proc-vehicle-ship-cable-layer": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it after the Cable Innovator: long low house, bridges fore and aft, three stern chutes and cable gear." },
+  ],
+  "proc-vehicle-ship-elbe-paddle": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its tall white paddle boxes over open wheels, large hull windows, saloons behind open side decks and the funnel high above the awning." },
+  ],
+  "proc-vehicle-ship-feeder-container": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it after the Vega Scorpio: a narrow tower, full-width bridge, open stairs, new bow, stern and cranes." },
+  ],
+  "proc-vehicle-ship-harbour-tug": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the eight-sided wheelhouse with leaning windows, the tower mast, bent exhausts, rounded fendered stern and towing gear." },
+  ],
+  "proc-vehicle-ship-product-tanker": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with an upright stem, a tall narrow white house, long open bridge wings and a piped deck." },
   ],
   "proc-vehicle-ship-swiss-paddle": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as the Lake Lucerne steamer with raked funnel, arched paddle boxes, round wheelhouse, red benches, awning and gold bow scrolls." },

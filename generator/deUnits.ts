@@ -3,8 +3,7 @@
 // ICE T (deIceT.ts), the S-Bahn's BR 423 (deBr423.ts), the Desiro Classic BR 642
 // (deBr642.ts) and the RegioShuttle BR 650 (deBr650.ts), the Uerdinger railbus VT 98
 // (deVt98.ts), the Fliegender Hamburger SVT 877 (deSvt877.ts) and the ICE 2 (deIce2.ts:
-// the ICE 1's power car and coach in the ICE 2's paint, its driving trailer on the series
-// kit). This file is their registry. See docs/models/germany-trains.md.
+// cars of its own beside the ICE 1's). This file is their registry. See docs/models/germany-trains.md.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";

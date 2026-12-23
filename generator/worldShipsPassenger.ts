@@ -8,9 +8,12 @@
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";
+import { elbePaddleSpec, shipElbePaddle, shipElbePaddleLod } from "./elbePaddle.ts";
 import { hullGeometry, shipLod, worldShip, type HullForm, type Item, type ShipSpec, type Tier } from "./hullKit.ts";
 import { stadtLuzern, stadtLuzernLod, stadtLuzernSpec } from "./stadtLuzern.ts";
 import { colourParam, detailed, exhausts, fittings, funnel, liferafts, liveryParam, mast, passengerFittings, pick, shipDesigns, type WorldShip } from "./worldShips.ts";
+
+export { shipElbePaddle, shipElbePaddleLod };
 
 /** A rod between two points (u, y, z). */
 const rod = (a: [number, number, number], b: [number, number, number], r: number, mat: string, name?: string): Item => ({ k: "rod", a, b, r, mat, ...(name ? { name } : {}) });
@@ -437,56 +440,6 @@ export function sternwheelerSpec(): ShipSpec {
       { k: "cyl", u: L - 18, z: 0, y: [D - 0.1, D + 9], r: 0.25, mat: "house", name: "stage boom" },
       { k: "cyl", u: L - 30, z: 0, y: [D + 14.6, D + 15.4], r: 0.35, mat: "yellow", name: "bell" },
       ...passengerFittings({ L, B: 21, D, T: 2.6, fender: 0.3 }),
-    ]),
-  };
-}
-
-// The Saxon fleet's side-wheelers (Dresden 1926, Leipzig 1929; Meissen 1885 shares the plan): the
-// paddle wheels well forward (the shaft at 0.67 L, measured off a side photograph), each in a closed
-// casing 10 m long flush with the 12.9 m over the sponsons; the sun deck over the long after saloon
-// runs across the casings, the varnished wheelhouse on it ahead of the tall hinged funnel, a folding
-// mast for the funnel's tackle just forward of the casings, a low forward saloon with its roof deck.
-export function elbePaddleSpec(): ShipSpec {
-  const L = 68.7;
-  const D = 2.3;
-  const S = 4.45; // the sun deck: the after saloon's roof and the deck across the paddle boxes
-  const F = 4.25; // the forward saloon's roof deck
-  const wheel = 46; // the paddle shaft, metres from the stern
-  const box: readonly [number, number] = [41, 51];
-  const posts = [18, 22.5, 27, 31.5, 36, 40];
-  return {
-    kind: "passenger",
-    hull: { fine: true, length: L, beam: 6.9, depth: D, draft: 1, bow: "plumb", stern: "cruiser", section: "round", entry: 0.28, run: 0.22, sheer: [0.35, 0.8], boot: 0.2, stripe: 0.12, screws: 0 },
-    livery: { hull: "#f2f0ea", stripe: "#2f6b4a", bottom: "#8f2a22", boot: "#2f6b4a", deck: "#8a5a33", house: "#f2f0ea", funnel: "#f2f0ea", red: "#c23128", green: "#2f6b4a", wood: "#6b3f22" },
-    items: detailed([
-      { k: "tier", u: [5, box[1] + 1], y: [D - 0.1, S], inset: 0.25, round: [3, 0], top: "deck", windows: [{ y: 0.75, h: 1.05, w: 1.3, pitch: 1.9, to: box[0] - 0.8 }], name: "after saloon" },
-      { k: "tier", u: [box[1] + 1, 62.5], y: [D - 0.1, F], inset: 0.25, round: [0, 2.5], top: "deck", windows: [{ y: 0.7, h: 1, w: 1, pitch: 1.6 }], name: "forward saloon" },
-      { k: "box", u: box, z: [-6.5, 6.5], y: [S - 0.2, S], mat: "deck", name: "paddle bridge" },
-      {
-        k: "paddle", u: wheel, r: 1.6, w: 2.2, z: 4.9, y: 2.1, mat: "red", rays: "green",
-        casing: { u: box, y: [1.7, S - 0.2], out: 6.45, mat: "house", fanAt: [D + 0.1, 1.3], lights: { at: [41.9, 42.9, 43.9, 48.2, 49.2, 50.1], y: S - 0.85, r: 0.17 } },
-        sponson: { u: [36, 56], y: D, t: 0.35, taper: 4, mat: "house", deck: "deck", edge: "green" },
-      },
-      { k: "tier", u: [wheel - 2, wheel + 1.6], y: [S, S + 1.95], hw: 1.25, mat: "wood", top: "white", front: { y: 0.75, h: 0.8, w: 0.55, n: 3 }, windows: [{ y: 0.75, h: 0.8, w: 0.6, pitch: 0.9 }], name: "wheelhouse" },
-      funnel([wheel - 4.3, wheel - 2.9], 0.7, [S, 10.6], [["funnel", 0.6], ["green", 0.63], ["funnel", 0.66], ["green", 0.69], ["funnel", 0.84], ["black", 1]]),
-      // the folding mast that lowers the funnel for the bridges, its stay to the funnel's head
-      { k: "mast", u: box[1] + 0.6, y: [S, 10.6], r: 0.09, mat: "spar", name: "funnel mast" },
-      { k: "rod", a: [box[1] + 0.6, 10.3, 0], b: [wheel - 3.6, 9.6, 0], r: 0.03, mat: "rope", name: "funnel stay" },
-      { k: "canopy", u: [14, wheel - 2.6], hw: 3.25, y: S + 2, h: 0.35, mat: "white", posts: "white", name: "sun deck awning" },
-      ...[1, -1].flatMap((sd): Item[] => posts.map((u): Item => ({ k: "cyl", u, z: sd * 3.13, y: [S, S + 2.02], r: 0.05, n: 6, mat: "white", name: "awning post" }))),
-      // the sun deck's benches in rows across, and those on the forward saloon's roof
-      ...Array.from({ length: 12 }, (_, k) => 15.5 + k * 2.2).flatMap((u): Item[] => [1, -1].map((sd): Item => ({ k: "box", u: [u - 0.25, u + 0.25], z: sd > 0 ? [0.5, 2.7] : [-2.7, -0.5], y: [S, S + 0.45], mat: "wood", name: "bench" }))),
-      ...[54, 56.4].flatMap((u): Item[] => [1, -1].map((sd): Item => ({ k: "box", u: [u - 0.25, u + 0.25], z: sd > 0 ? [0.4, 2.2] : [-2.2, -0.4], y: [F, F + 0.45], mat: "wood", name: "bench" }))),
-      { k: "rail", u: [8.2, box[0] - 0.2], y: S, hw: 3.15, h: 0.9, name: "sun deck rail" },
-      { k: "rail", u: [box[0] + 0.2, box[1] - 0.2], y: S, hw: 6.4, h: 0.9, name: "paddle bridge rail" },
-      { k: "rail", u: [box[1] + 1.4, 58.5], y: F, hw: 2.7, h: 0.9, name: "forward saloon roof rail" },
-      { k: "edgeRail", u: [62.6, L - 0.4], h: 0.9, name: "foredeck rail" },
-      { k: "edgeRail", u: [0.4, 4.9], h: 0.9, name: "after deck rail" },
-      { k: "portholes", u: [6, 38], y: 1.55, pitch: 1.9, r: 0.22, name: "hull lights aft" },
-      { k: "portholes", u: [57.5, 64], y: 1.6, pitch: 1.9, r: 0.2, name: "hull lights forward" },
-      ...[0.8, L - 0.6].map((u): Item => ({ k: "cyl", u, z: 0, y: [D, D + 3.6], r: 0.05, mat: "spar", name: "flagstaff" })),
-      ...[1, -1].flatMap((sd): Item[] => [14, 30].map((u): Item => ({ k: "cyl", u, z: sd * 3.25, y: [D + 0.6, D + 1.15], r: 0.26, n: 8, mat: "red", name: "lifebuoy" }))),
-      ...passengerFittings({ L, B: 6.9, D, T: 1, fender: 0 }),
     ]),
   };
 }
@@ -992,8 +945,6 @@ export function shipSwissPaddle(): MeshBuilder { return stadtLuzern(); }
 export function shipSwissPaddleLod(): MeshBuilder { return stadtLuzernLod(); }
 export function shipSternwheeler(): MeshBuilder { return worldShip(sternwheelerSpec()); }
 export function shipSternwheelerLod(): MeshBuilder { return shipLod(sternwheelerSpec()); }
-export function shipElbePaddle(): MeshBuilder { return worldShip(elbePaddleSpec()); }
-export function shipElbePaddleLod(): MeshBuilder { return shipLod(elbePaddleSpec()); }
 export function shipBateauMouche(): MeshBuilder { return worldShip(bateauMoucheSpec()); }
 export function shipBateauMoucheLod(): MeshBuilder { return shipLod(bateauMoucheSpec()); }
 export function shipNileCruiser(): MeshBuilder { return worldShip(nileCruiserSpec()); }

@@ -15,16 +15,16 @@ CRH3A-5253 is the unit of `photo-china-railways-crh3a-5253-20180427.jpg` and
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-china-railways-crh3a-5253-20180427.jpg` | China Railways CRH3A-5253 20180427.jpg | https://commons.wikimedia.org/wiki/File:China_Railways_CRH3A-5253_20180427.jpg | Changzhensky | CC BY-SA 4.0 | near side-on at Guilin: the nose's profile and the snout, the lamps, the windscreen's side, the gold eye and its window, the blue line's flag, the band's front end with the CRH emblem, the door; the running number |
-| `photo-crh3a-5238-cdd-20180219120605.jpg` | CRH3A-5238@CDD (20180219120605).jpg | https://commons.wikimedia.org/wiki/File:CRH3A-5238@CDD_(20180219120605).jpg | N509FZ | CC BY-SA 4.0 | front three-quarter at Chengdu East: the face - the snout and its hatch seam, the slanting lamps with their red and white lights, the grille slots and the hatch under the windscreen, the windscreen's outline, the roof light slot, the nose's side hatches; the heights on the face |
-| `photo-201906-crh3a-5244-at-zhenjiang-station.jpg` | 201906 CRH3A-5244 at Zhenjiang Station.jpg | https://commons.wikimedia.org/wiki/File:201906_CRH3A-5244_at_Zhenjiang_Station.jpg | MNXANL | CC BY-SA 4.0 | three-quarter from a camera at body height: the face's heights (skirt, snout, lamps, windscreen), the eye's shape, the band's leaning front end, the door crossed by the band and the line |
-| `photo-crh3a-5253-at-chengjiayao-20250108120103.jpg` | CRH3A-5253 at Chengjiayao (20250108120103).jpg | https://commons.wikimedia.org/wiki/File:CRH3A-5253_at_Chengjiayao_(20250108120103).jpg | N509FZ | CC BY-SA 4.0 | the whole train from the side: the navy band, the windows of the intermediate cars, the door positions, the colours; the nose's side (eye, flag, hatches) |
+| `photo-china-railways-crh3a-5253-20180427.jpg` | China Railways CRH3A-5253 20180427.jpg | https://commons.wikimedia.org/wiki/File:China_Railways_CRH3A-5253_20180427.jpg | Changzhensky | CC BY-SA 4.0 | right side at Guilin, a camera fitted to it: the nose's shape and paint, the coupler cover over the skirt's lip, the skirts' grilles, the end car with a narrow pane ahead of six windows; the running number |
+| `photo-crh3a-5238-cdd-20180219120605.jpg` | CRH3A-5238@CDD (20180219120605).jpg | https://commons.wikimedia.org/wiki/File:CRH3A-5238@CDD_(20180219120605).jpg | N509FZ | CC BY-SA 4.0 | left front three-quarter at Chengdu East, a camera fitted to it: the face (the cover's seam, the lamps, the grille and the hatch under the windscreen, the wiper, the roof lamps' window), the left side's louvres, the roof's fairings |
+| `photo-201906-crh3a-5244-at-zhenjiang-station.jpg` | 201906 CRH3A-5244 at Zhenjiang Station.jpg | https://commons.wikimedia.org/wiki/File:201906_CRH3A-5244_at_Zhenjiang_Station.jpg | MNXANL | CC BY-SA 4.0 | left side three-quarter, a camera fitted to it: the end car with six windows, an intermediate car's windows and bays, the roof's fairings and the pantograph car's housing |
+| `photo-crh3a-5253-at-chengjiayao-20250108120103.jpg` | CRH3A-5253 at Chengjiayao (20250108120103).jpg | https://commons.wikimedia.org/wiki/File:CRH3A-5253_at_Chengjiayao_(20250108120103).jpg | N509FZ | CC BY-SA 4.0 | right side of the whole train, a camera fitted to it: the end car with six windows, the intermediate cars' doors, windows and grilles, the pantograph car, the bogie bays, the colours |
 
 ## Published figures
 
 - zh.wikipedia, the article "CRH3A" (Hexie CRH3A EMU): CRRC Changchun (sets 5230 - 5257) and CRRC Tangshan (3081 - 3111),
   type approval 2016, in service from 6 December 2017; 8 cars (one first class, six second class, one second
   class and buffet car), 4M4T; 250 km/h; 5,120 kW at the wheels; bogie centres and car-end spacing as the
-  China standard EMU (Fuxing), so the CR300BF's 17.5 m bogie centres and car lengths are used.
-- Not found: the cars' published lengths and weights - taken from the China standard 250 km/h shell
-  (27.35 m end car, 25.7 m intermediate car) and estimated at 52 t and 50 t.
+  China standard EMU (Fuxing).
+- Not found: the cars' published lengths and weights - the lengths measured on
+  the photographs (27.75 m end car, 25.65 m intermediate car, 17.8 m bogie centres), the weights estimated at 52 t and 50 t.

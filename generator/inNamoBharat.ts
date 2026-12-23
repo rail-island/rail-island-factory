@@ -1,93 +1,71 @@
-// The NCRTC Namo Bharat (Delhi - Meerut RRTS) on the series kit (shinkansen.ts), its
-// aerodynamic cab drawn as a cab face (seriesCab.ts). Alstom (ex-Bombardier, Savli) built,
-// standard gauge, cars about 22 m long and 3.2 m wide, 180 km/h design speed. Read from the
+// The NCRTC Namo Bharat (Delhi - Meerut RRTS; Alstom, ex-Bombardier, Savli) on the series kit's cars
+// (shinkansen.ts): the cab of inNamoBharatNose.ts, the sides, roof, underfloor and bogies of
+// inNamoBharatCar.ts. Standard gauge, 22 m cars 3.2 m wide, 180 km/h design speed. Measured on the
 // photographs in assets/ncrtc-namo-bharat/ (SOURCES.md). See docs/models/india-trains.md.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues } from "./design.ts";
-import type { Pt } from "./sliceLoft.ts";
 import { buildSeries, buildSeriesLod, seriesParams, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
+import { BODY, drawNamoBharatNose, FRONT, JOIN as SEAM } from "./inNamoBharatNose.ts";
+import { BAND_TOP, BOGIE, carFittings, DOOR_Y, drawBogie, END_DOORS, END_WINDOWS, LINE, MID_DOORS, MID_WINDOWS, PANTOGRAPH_D, pantographGear } from "./inNamoBharatCar.ts";
 
-/** Where the cab face meets the body, behind the tip; the crew door just behind it; the first passenger window. */
-const JOIN = 4.3;
-const CAB_DOOR: readonly [number, number] = [4.45, 5.2];
-const FIRST_WINDOW = 5.75;
+const { W, Y, S, C, lean, B, A } = BODY;
+/** The cab's length, tip to seam. */
+const JOIN = SEAM - FRONT;
 
 /**
- * The livery (photo-rrts-train.jpg, photo-rrts-namo-bharat-arrive-ghaziabad-vtkt.jpg,
- * photo-sarai-kale-khan-rrts-station.jpg): a light silver-grey body, the windows in a dark band, a
- * thin red line under it, and on each cab side a red triangle pointing forward and down from the crew
- * door (its foot on the red line) to a point behind the lamps.
+ * The cab stands where the kit puts a cab face: the face itself is left open (a flat plane at the
+ * join, all of it a hole) and draws the cab as its fitting. The distant model keeps a face of its own.
  */
-const RED_TOP = 3.05;
-const RED_FRONT: Pt[] = [[1.3, 2.6], [RED_TOP, 4.37]];
-const RED_BACK: Pt[] = [[1.3, 2.6], [1.6, 4.37], [RED_TOP, 4.37]];
+const FACE: SeriesCabFace = {
+  dJoin: JOIN, dSide: JOIN, first: JOIN + 1.3, reach: 0, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[B, JOIN], [C, JOIN]], corner: [[B, 0.5], [C, 0.5]], rows: [B, C],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 0.8, y: [2.0, 3.75] },
+  fittings: (m, n) => drawNamoBharatNose(m, (d) => n.s.e * (n.s.xTip - d + FRONT)),
+  lodBands: [[0, 9, "cab"]],
+  lod: { profile: [[B, 0.05], [1.2, 0], [1.8, 0.35], [C, 2.75]], corner: [[B, 0.9], [1.8, 0.8], [C, 0.5]], cornerDepth: [[B, 1.6], [1.8, 1.8], [C, 0.3]], rows: [B, 1.2, 1.8, C] },
+};
+
 const NAMO_LIVERY: ShinkansenLivery = {
   title: "Namo Bharat", number: "RRTS 001",
   palette: {
-    silver: c("#c9cdd0", 0.35), red: c("#c8262d"), band: c("#2b2f33", 0.3), roofG: c("#a3a8ac", 0.5), skirtG: c("#55595d", 0.7), cabMask: c("#15171a", 0.25),
-    screen: c("#1b2026", 0.08), logo: c("#2d4d8f"), amber: c("#f2a03a", 0.4), lampBox: c("#15171a", 0.3),
+    cab: c("#c2c0bb", 0.3), frame: c("#cfceca", 0.28), steel: c("#a19c94", 0.38), steelSeam: c("#8b867f", 0.5), red: c("#cb2a26", 0.4), band: c("#25282c", 0.25), roofG: c("#8f8f8d", 0.55), roofRib: c("#7d7d7b", 0.6), gutter: c("#97948e", 0.4),
+    screenBlack: c("#14171b", 0.2), screenLine: c("#6b7278", 0.4), screenGlass: { color: "#2b353c", metallic: 0.35, roughness: 0.08, glass: true }, glass: { color: "#323b42", metallic: 0.35, roughness: 0.1, glass: true }, paneRim: c("#16191c", 0.35),
+    seam: c("#83827f", 0.5), coverSeam: c("#4c4b49", 0.5), sensor: c("#565d62", 0.4), amber: c("#f2962c", 0.35), sideDisplay: c("#1b1d20", 0.3), plate: c("#c4c1ba", 0.4),
+    lampHead: { color: "#f6f8fa", roughness: 0.15, lamp: { role: "head" } }, lampTail: { color: "#6e2523", roughness: 0.2, lamp: { role: "tail" } }, lampLens: { color: "#50565a", metallic: 0.3, roughness: 0.08, glass: true }, lampRim: c("#22262a", 0.35),
+    logoBlue: c("#2b62a8"), logoOrange: c("#e07b35"), flagOrange: c("#ee8433"), flagWhite: c("#f3f3f0"), flagGreen: c("#23854a"),
+    recess: c("#34373a", 0.6), crewLeaf: c("#7f8182", 0.45), handrail: c("#c9cccd", 0.35), cameraArm: c("#a4a5a4", 0.4), wiperArm: c("#101214", 0.5), slot: c("#1d2023", 0.6),
+    roofUnit: c("#2a2c2f", 0.65), roofLouvre: c("#4a4d50", 0.6), roofRail: c("#a7a8a6", 0.45), insulator: c("#7c4234", 0.5),
+    under: c("#23262a", 0.85), caseDark: c("#33373b", 0.75), caseGrey: c("#595d61", 0.7), caseLid: c("#686d71", 0.65),
+    bogieFrame: c("#4a4f55", 0.7), axleBox: c("#5f656b", 0.6), rubberSpring: c("#17181a", 0.9), damper: c("#8a7a45", 0.5), brakeDisc: c("#77716a", 0.6), tread: c("#4c4a46", 0.5), wheelHub: c("#6b6a67", 0.6), steelDark: c("#3b3e42", 0.6), bellows: c("#2f3236", 0.8),
   },
-  bands: [[0, 1.6, "silver"], [1.6, 1.68, "red"], [1.68, 2.78, "band"], [2.78, 9, "silver"]],
-  roof: "roofG", skirt: "skirtG",
-  endSweeps: [
-    // the cab's sides silver back to the first window, the crew door in it
-    { mat: "silver", front: [[1.68, -9], [2.85, -9]], back: [[1.68, FIRST_WINDOW - 0.15], [2.85, FIRST_WINDOW - 0.15]] },
-    // the red triangle: its forward edge raked down to the bumper, its back edge the crew door's front
-    { mat: "red", front: RED_FRONT, back: RED_BACK, top: RED_TOP },
-  ],
-};
-
-/**
- * The cab (the three front three-quarter photographs): a rounded bumper standing out at the bottom,
- * narrower than the body, its top lip at about 1.95 m; above it the face rakes back about 35 degrees
- * to the roof, nearly all of it the black windscreen - a trapezoid from the lamps at 2.15 m, its
- * lower corners holding the round headlights in black pockets, narrowing to the crown, the amber
- * destination display under its head. Deep elliptic corners round the nose in plan.
- */
-const NAMO_FACE: SeriesCabFace = {
-  dJoin: JOIN, dSide: 3.4, first: FIRST_WINDOW + 0.2, roofFrom: 9, reach: 0.25, cols: [8, 6, 1, 2], tolerance: 0.015,
-  profile: [[0.72, 0.62], [0.82, 0.3], [0.95, 0.12], [1.1, 0.03], [1.3, 0], [1.6, 0], [1.75, 0.04], [1.87, 0.13], [1.95, 0.3], [2.02, 0.5], [2.15, 0.66], [2.4, 0.98], [2.8, 1.5], [3.2, 2.08], [3.5, 2.6], [3.72, 3.08], [3.86, 3.5], [3.95, 3.9], [4.0, JOIN]],
-  corner: [[0.72, 0.85], [1.9, 0.85], [2.05, 0.9], [3.2, 0.95], [3.8, 0.7], [4.0, 0.1]],
-  cornerRatio: [[0.72, 1.6], [1.9, 1.6], [2.05, 1.8], [3.2, 1.8], [3.8, 1.4], [4.0, 1.0]],
-  rows: [0.72, 0.82, 0.95, 1.1, 1.3, 1.42, 1.5, 1.6, 1.75, 1.87, 1.95, 2.02, 2.15, 2.4, 2.8, 3.2, 3.5, 3.72, 3.86, 3.95, 4.0],
-  bands: () => [[0, 0.82, "skirtG"], [0.82, 2.1, "silver"], [2.1, 9, "screen"]],
-  // the distant nose silver round its glass (lodGlass)
-  lodBands: [[0, 0.82, "skirtG"], [0.82, 9, "silver"]],
-  paint: [
-    // silver all over below the windscreen, round the corners and back along the cab sides
-    { mat: "silver", front: [[0.82, -9], [4.0, -9]], back: [[0.82, 99], [4.0, 99]] },
-    // the red triangle on the cab's sides (the livery's sweep, drawn again over the face's silver)
-    { mat: "red", front: RED_FRONT, back: RED_BACK, top: RED_TOP },
-  ],
-  fields: [
-    // the windscreen's black surround and its glass, wrapping round the corners and narrowing to the crown
-    { mat: "cabMask", pts: [[-1.2, 2.06], [1.2, 2.06], [1.34, 2.3], [0.95, 3.55], [0.68, 4.02], [-0.68, 4.02], [-0.95, 3.55], [-1.34, 2.3]] },
-    { mat: "screen", pts: [[-0.8, 2.3], [0.8, 2.3], [1.08, 2.5], [0.84, 3.5], [0.6, 3.92], [-0.6, 3.92], [-0.84, 3.5], [-1.08, 2.5]] },
-    // the lamp pockets at the windscreen's lower corners, slanted up the corners
-    { mat: "lampBox", pts: [[-1.42, 2.04], [-0.84, 2.04], [-0.84, 2.26], [-1.1, 2.46], [-1.44, 2.34]] },
-    { mat: "lampBox", pts: [[0.84, 2.04], [1.42, 2.04], [1.44, 2.34], [1.1, 2.46], [0.84, 2.26]] },
-  ],
-  decals: [
-    // the destination display under the windscreen's head
-    { mat: "amber", pts: [[-0.48, 3.36], [0.48, 3.36], [0.48, 3.47], [-0.48, 3.47]] },
-  ],
-  panes: [],
-  lodGlass: { hw: 0.95, y: [2.15, 3.95] },
-  lamps: [[-1.04, 2.2, 0.11, "lampHead"], [1.04, 2.2, 0.11, "lampHead"], [-1.3, 2.2, 0.05, "lampRed"], [1.3, 2.2, 0.05, "lampRed"]],
-  texts: [{ text: "NCRTC", lat: 0.1, y: 1.42, h: 0.13, mat: "logo" }],
-  wipers: [[[0.12, 2.32], [0.66, 2.95]]],
+  // brushed steel, the dark window band over a thin red line on the red chevron's lower arm
+  bands: [[0, LINE[0], "steel"], [LINE[0], LINE[1], "red"], [LINE[1], BAND_TOP, "band"], [BAND_TOP, 9, "steel"]],
+  roof: "roofG", skirt: "steel",
+  lodSideFields: { end: [{ d: [0, JOIN], bands: [[0, 1.6, "cab"], [1.6, 1.98, "red"], [1.98, 9, "cab"]] }] },
 };
 
 export const NAMO_BHARAT: ShinkansenSeries = {
-  endLength: 22.5, midLength: 22.0, W: 1.6, Y: 1.3, S: 3.3, C: 4.0, lean: 0.96, B: 0.72, A: 0.92,
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: NAMO_FACE,
-  windows: [[1.74, 2.72]], windowW: 1.55, pitch: 1.85, door: [1.1, 3.0, 1.74, 2.72], doorW: 1.4, doorCount: 3, doorGlassW: 0.5,
-  // the crew door behind the cab face, its window
-  sidePanels: { end: [{ d: CAB_DOOR, y: [1.12, 3.0], kind: "seam" }, { d: [CAB_DOOR[0] + 0.15, CAB_DOOR[1] - 0.15], y: [2.05, 2.75], kind: "window" }] },
-  bogieCentres: 15.0, wheelR: 0.43, wheelbase: 2.5, cars: [3, 6],
+  endLength: 22.5 - FRONT, midLength: 22.0, W, Y, S, C, lean, B, A, arc: BODY.arc, tiltSection: { wa: BODY.wa, wl: BODY.wl, roofPower: BODY.roofPower },
+  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: FACE,
+  // wide panes flush in the dark band; double plug doors, a round-cornered window in each leaf
+  windows: [[2.1, 2.98]], windowW: 1.97, pitch: 2.2, windowFrameMat: "paneRim", windowCornerR: 0.08,
+  door: [DOOR_Y[0], DOOR_Y[1], 2.06, 2.92], doorW: 1.42, doorCount: 3, doorGlassW: 0.48, doorGlassPair: 0.69, doorGlassR: 0.09,
+  layout: {
+    end: { doors: END_DOORS.map(([a, b]): [number, number, 1 | -1] => [a, b, 1]), windows: END_WINDOWS },
+    middle: { doors: MID_DOORS.map(([a, b]): [number, number, 1 | -1] => [a, b, 1]), windows: MID_WINDOWS },
+  },
+  // the leading bogie just behind the cab, under the first door
+  endBogies: [5.3 - SEAM, 19.0 - SEAM], midBogies: [3.55, 17.95], bogieCentres: 14.4, wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, drawBogie, wholeSkirt: true,
+  roofRibs: { pitch: 0.17, zMax: 1.2, mat: "roofRib" },
+  fittings: (m, _b, X, car) => carFittings(m, X, car),
+  pantographAt: PANTOGRAPH_D, pantographFittings: pantographGear,
+  numberAt: [5.2, 1.5, 0.09],
+  cars: [3, 6],
   liveries: { namoBharat: NAMO_LIVERY },
   weight: { end: 45, middle: 42 }, power: 900, maxspeed: 180,
 };

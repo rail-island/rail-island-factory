@@ -7,9 +7,13 @@
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";
+import { PRODUCT_PARAMS, productTankerSpec, shipProductTanker, shipProductTankerLod } from "./productTanker.ts";
 import { shipLod, worldShip, type Item, type ShipSpec } from "./hullKit.ts";
 import { aftHouse, bayGaps, deckhouse, exhausts, fittings, funnel, liveryParam, mast, oceanHull, pick, shipDesigns, type WorldShip } from "./worldShips.ts";
+import { feederSpec, shipFeeder, shipFeederLod } from "./feederShip.ts";
 import { BULK_LOOKS, CONTAINER_COMMODITIES, TRAILER_COMMODITIES } from "./loadKit.ts";
+
+export { shipFeeder, shipFeederLod };
 
 /** A rod between two points (u, y, z). */
 const rod = (a: [number, number, number], b: [number, number, number], r: number, mat: string, name?: string): Item => ({ k: "rod", a, b, r, mat, ...(name ? { name } : {}) });
@@ -138,114 +142,6 @@ export function panamaxSpec(p?: ParamValues): ShipSpec {
   };
 }
 
-/**
- * A geared feeder of the Zhejiang 950 type (Vega Scorpio, 2010: 139.1 x 22.6 m,
- * 966-997 TEU, two 45 t cranes on the port side; assets/ship-feeder-container).
- * Seven 40 ft bays from the house to the forecastle: two aft of the after crane
- * (the one at the house in green cell guides), three between the cranes, two
- * forward; the cranes' jibs stowed forward on tall rests, green coamings and
- * lashing bridges standing on the deck, the house on a raised poop aft.
- */
-export function feederSpec(): ShipSpec {
-  const L = 139.1;
-  const B = 22.6;
-  const D = 11.8;
-  const P = 2.6; // the poop and the forecastle, over the main deck
-  const fc = 11.8;
-  const co = 1.6; // the hatch coaming
-  const T = D + co + 0.9; // the cover tops: the boxes' base
-  const bay = 12.3;
-  const hw = 9.9; // the stacks' half-width: 8 rows of boxes
-  // three groups of 40 ft bays, aft to forward, 0.6 m lashing gaps in a group, 3.3 m between groups where a crane stands
-  const groups: Array<{ u: readonly [number, number]; bays: number; tiers: number; seed: number }> = [];
-  let u = 31;
-  for (const [n, tiers, seed] of [[2, 4, 31], [3, 4, 37], [2, 3, 43]] as const) {
-    groups.push({ u: [u, u + n * bay + (n - 1) * 0.6], bays: n, tiers, seed });
-    u += n * bay + (n - 1) * 0.6 + 3.3;
-  }
-  const [gA, gB, gC] = groups as [typeof groups[0], typeof groups[0], typeof groups[0]];
-  const craneAt = [gB.u[0] - 1.65, gC.u[0] - 1.65];
-  const restAt = bayGaps(gB.u, gB.bays)[1]!; // the after crane's jib rest, between the 2nd and 3rd middle bays
-  const zc = -(B / 2 - 2); // the cranes' columns at the port side
-  /** A lashing bridge in a bay gap: posts from the deck between the covers, two walkways and a top rail across. */
-  const lashing = (uc: number, k: number): Item[] => [
-    ...[-hw, -hw / 2, 0, hw / 2, hw].map((z, j): Item => ({ k: "box", u: [uc - 0.12, uc + 0.12], z: [z - 0.15, z + 0.15], y: [D - 0.05, T + 3.7], mat: "lash", name: `lashing bridge ${k + 1} post ${j + 1}` })),
-    ...[T + 0.05, T + 2.65].map((y, j): Item => ({ k: "box", u: [uc - 0.18, uc + 0.18], z: [-hw - 0.2, hw + 0.2], y: [y, y + 0.15], mat: "lash", name: `lashing bridge ${k + 1} walkway ${j + 1}` })),
-    { k: "box", u: [uc - 0.07, uc + 0.07], z: [-hw - 0.1, hw + 0.1], y: [T + 3.6, T + 3.75], mat: "lash", name: `lashing bridge ${k + 1} rail` },
-  ];
-  /** The open cell guides at the house's front: corner posts at each row, from the deck, a head rail across them. */
-  const guides = (b: readonly [number, number]): Item[] => [b[0] - 0.2].flatMap((ue, e): Item[] => [
-    ...Array.from({ length: 9 }, (_, j): Item => {
-      const z = -hw + (j * 2 * hw) / 8;
-      return { k: "box", u: [ue - 0.15, ue + 0.15], z: [z - 0.15, z + 0.15], y: [D - 0.05, T + 5.5], mat: "lash", name: `cell guide ${e + 1} post ${j + 1}` };
-    }),
-    { k: "box", u: [ue - 0.2, ue + 0.2], z: [-hw - 0.2, hw + 0.2], y: [T + 5.5, T + 5.9], mat: "lash", name: `cell guide ${e + 1} head` },
-  ]);
-  /**
-   * A 45 t deck crane: the green pedestal on the deck, the yellow column with its
-   * slewing collar and cab, the box jib from the collar stowed forward (rising) on
-   * its rest - a post from the deck under the tip - and the luffing wires.
-   */
-  const crane = (uc: number, k: number, tip: readonly [number, number, number], restBase: number): Item[] => {
-    const heel: [number, number, number] = [uc + 1.3, D + 13.4, zc];
-    const top = D + 23;
-    return [
-      { k: "box", u: [uc - 1.5, uc + 1.5], z: [zc - 1.5, zc + 1.5], y: [D - 0.05, D + 2.6], mat: "lash", name: `crane ${k + 1} pedestal` },
-      { k: "box", u: [uc - 1.35, uc + 1.35], z: [zc - 1.35, zc + 1.35], y: [D + 2.6, D + 11.2], mat: "crane", top: false, name: `crane ${k + 1} trunk` },
-      { k: "box", u: [uc - 1.6, uc + 1.6], z: [zc - 1.6, zc + 1.6], y: [D + 11.2, D + 12.4], mat: "crane", name: `crane ${k + 1} slewing collar` },
-      { k: "box", u: [uc - 1.2, uc + 1.2], z: [zc - 1.2, zc + 1.2], y: [D + 12.4, top], mat: "crane", name: `crane ${k + 1} column` },
-      { k: "box", u: [uc - 1, uc + 0.6], z: [zc + 1.2, zc + 2.8], y: [D + 12.4, D + 14.6], mat: "crane", name: `crane ${k + 1} cab` },
-      { k: "box", u: [uc - 0.5, uc + 0.3], z: [zc + 2.81, zc + 2.84], y: [D + 13.3, D + 14.3], mat: "glass", name: `crane ${k + 1} cab window` },
-      rod(heel, [tip[0], tip[1], tip[2]], 0.55, "crane", `crane ${k + 1} jib`),
-      rod([uc + 0.6, top - 0.4, zc], [tip[0] - 0.3, tip[1] + 0.4, tip[2]], 0.06, "rope", `crane ${k + 1} luffing wire`),
-      rod([uc + 0.6, top - 0.4, zc + 0.5], [tip[0] - 0.3, tip[1] + 0.4, tip[2] + 0.4], 0.06, "rope", `crane ${k + 1} luffing wire 2`),
-      // the hook block, hung on the jib before its head
-      rod([tip[0] - 2.2, tip[1] - 0.6, tip[2]], [tip[0] - 2.2, tip[1] - 2.6, tip[2]], 0.05, "rope", `crane ${k + 1} hoist wire`),
-      { k: "box", u: [tip[0] - 2.55, tip[0] - 1.85], z: [tip[2] - 0.35, tip[2] + 0.35], y: [tip[1] - 3.4, tip[1] - 2.6], mat: "crane", name: `crane ${k + 1} hook block` },
-      // the jib rest under the jib's head: its post from the deck, the cradle the jib lies in and its cheeks
-      { k: "box", u: [tip[0] - 0.8, tip[0] - 0.4], z: [tip[2] - 0.45, tip[2] + 0.45], y: [restBase - 0.05, tip[1] - 0.55], mat: "crane", name: `crane ${k + 1} jib rest` },
-      { k: "box", u: [tip[0] - 1.1, tip[0] - 0.1], z: [tip[2] - 0.75, tip[2] + 0.75], y: [tip[1] - 0.6, tip[1] - 0.42], mat: "crane", name: `crane ${k + 1} jib rest cradle` },
-      ...[-1, 1].map((s): Item => ({ k: "box", u: [tip[0] - 1.1, tip[0] - 0.1], z: s < 0 ? [tip[2] - 0.75, tip[2] - 0.58] : [tip[2] + 0.58, tip[2] + 0.75], y: [tip[1] - 0.42, tip[1] + 0.3], mat: "crane", name: `crane ${k + 1} jib rest cheek ${s < 0 ? 1 : 2}` })),
-    ];
-  };
-  return {
-    kind: "cargo",
-    hull: oceanHull({ length: L, beam: B, depth: D, draft: 8.8, entry: 0.26, run: 0.22, boot: 1, forecastle: [fc, P], poop: [30, P], fine: true }),
-    livery: {
-      hull: "#363a3e", bottom: "#8c3626", boot: "#b0533a", deck: "#55615a", house: "#f2f0ea", funnel: "#1d2024",
-      crane: "#e8c35a", lash: "#2f7552", hatch: "#3d6a50", yellow: "#e2b02c",
-      c0: "#8a3a33", c3: "#d8c27a", c6: "#c98479", c7: "#6e2b2e",
-    },
-    items: [
-      ...groups.map((g): Item => ({ k: "hatches", u: g.u, n: g.bays, hw: hw - 0.4, y: D, h: 0.9, gap: 0.6, coaming: co, coamingMat: "lash", ribs: 2 })),
-      cargo(T, groups.map((g): Item => ({ k: "containers", u: g.u, bays: g.bays, hw, y: T, tiers: g.tiers, seed: g.seed, rows: 2.5 }))),
-      ...[...bayGaps(gA.u, gA.bays), ...bayGaps(gB.u, gB.bays), ...bayGaps(gC.u, gC.bays)].flatMap(lashing),
-      ...guides(gA.u),
-      // the after crane's jib on its rest in the gap between the middle bays, the forward one's on the forecastle, inboard
-      ...crane(craneAt[0]!, 0, [restAt + 0.6, D + 16.6, zc], D),
-      ...crane(craneAt[1]!, 1, [L - fc + 2.4, D + 15.2, -2.6], D + P),
-      // the house: sparse windows on its sides as on the ship, the kit's rescue boat replaced by ones in cradles on the poop deck
-      ...aftHouse({ u: [8, 30], D: D + P, decks: 7, hw: 7.8, h: 2.85, step: 0.15, wings: 11.1, funnel: { u: [15.5, 20], hw: 1.3, h: 4.5, bands: [["yellow", 0.47], ["red", 0.68], ["black", 1]], rake: 0.2 }, mastH: 7, detail: true, freefall: 6 })
-        .filter((it) => it.name !== "rescue boat")
-        .map((it): Item => (it.k === "tier" && it.name !== "wheelhouse" && it.windows?.length ? { ...it, windows: it.windows.map((w) => ({ ...w, pitch: 3.6 })) } : it)),
-      { k: "boats", at: [21.5], z: 9.1, y: D + P + 1.5, len: 6, r: 0.9, name: "rescue boat" },
-      ...[1, -1].flatMap((s): Item[] => [
-        ...[19.8, 23.2].map((uc, j): Item => ({ k: "box", u: [uc - 0.3, uc + 0.3], z: s > 0 ? [8.4, 9.8] : [-9.8, -8.4], y: [D + P - 0.05, D + P + 0.8], mat: "steel", name: `rescue boat cradle ${s > 0 ? "S" : "P"}${j + 1}` })),
-        { k: "cyl", u: 25.4, z: s * 8.2, y: [D + P - 0.05, D + P + 4.6], r: 0.2, mat: "white", name: `rescue boat davit ${s > 0 ? "S" : "P"}` },
-        rod([25.4, D + P + 4.4, s * 8.2], [21.5, D + P + 4.6, s * 9.1], 0.14, "white", `rescue boat davit arm ${s > 0 ? "S" : "P"}`),
-        rod([21.5, D + P + 4.5, s * 9.1], [21.5, D + P + 2.3, s * 9.1], 0.04, "rope", `rescue boat fall ${s > 0 ? "S" : "P"}`),
-      ]),
-      mast(27.5, D + P - 0.2 + 7 * 2.85, D + P + 24.5, 0.18),
-      // the foremast on the forecastle
-      { k: "mast", u: L - 6.5, y: [D + P - 0.05, D + P + 13], r: 0.28, yards: [[D + P + 9, 1.6]], mat: "crane", name: "foremast" },
-      // the provision crane at the house's after end, starboard, its jib across the after face
-      { k: "cyl", u: 6.6, z: 3.5, y: [D + P - 0.05, D + P + 12.5], r: 0.45, mat: "crane", name: "provision crane column" },
-      rod([6.6, D + P + 11.6, 3.5], [6.6, D + P + 11.9, -4.5], 0.25, "crane", "provision crane jib"),
-      ...fittings({ L, B, D, fc: [fc, P], aft: [3], draft: 8.8, bulwark: 2 }),
-    ],
-  };
-}
-
 export function idealXSpec(): ShipSpec {
   const L = 159.6;
   const D = 12.2;
@@ -364,130 +260,6 @@ export function aframaxSpec(p?: ParamValues): ShipSpec {
       ...tankDeck(36, 230, D, 20),
       mast(L - 8, D + 2.5, D + 14, 0.3),
       ...fittings({ L, B: 42, D, fc: [14, 2.5], aft: [], draft: 14.8 }),
-    ],
-  };
-}
-
-export const PRODUCT_PARAMS: readonly ParamSpec[] = [/* @__PURE__ */ tankerLivery("red", "navy", "green")];
-/**
- * An MR product tanker of about 50,000 dwt (the Hyundai Mipo type; assets/ship-product-tanker):
- * the house aft from 0.07 to 0.235 of the length, four full decks with the funnel casing on
- * their after part, two more decks forward under a narrower wheelhouse with wings to the
- * ship's sides; the freefall lifeboat on its ramp over the stern; the cargo lines in one
- * bundle on their supports under the catwalk, which runs on posts from the house to the
- * forecastle; the manifold amidships with a hose crane each side, its jib on a rest; tank
- * hatches and P/V risers in rows; a tripod mast on the forecastle.
- */
-export function productTankerSpec(p?: ParamValues): ShipSpec {
-  const L = 183;
-  const D = 19;
-  const B = 32.2;
-  const h = 3;
-  const y0 = D - 0.2;
-  const yd = (k: number): number => y0 + k * h;
-  const hw = 12.5;
-  const livery = pick(PRODUCT_PARAMS, p, "livery");
-  // the deck and its piping by livery: red decks and lines on the red ship, green on the navy one (the Kwinana photos)
-  const deckPaint: Record<string, Record<string, string>> = {
-    red: { hull: "#b52b22", deck: "#6e2c24", pipe: "#b8372b" },
-    navy: { hull: "#222b36", deck: "#3f6b4c", pipe: "#5b9468" },
-    green: { deck: "#5f6f62", pipe: "#dedcd4" },
-  };
-  const side = { y: h * 0.36, h: 1, w: 1, pitch: 5 };
-  const accommodation = (k: number, u: readonly [number, number], name: string, front = 6): Item => ({
-    k: "tier", u, y: [yd(k), yd(k + 1)], hw, lip: 0.35, windows: [side], front: { y: side.y, h: side.h, w: side.w, n: front }, name,
-  });
-  // a hose crane on its pedestal, its jib lowered aft onto a rest post (the kit crane's geometry)
-  const hoseCrane = (u: number, z: number): Item[] => {
-    const ch = 6;
-    const jib = 15;
-    const lift = -0.2;
-    const dir = Math.PI;
-    const ped = Math.max(0.6, jib * 0.06);
-    const yb = D + 0.8;
-    const ty = yb + ch + ped * 0.8 + Math.sin(lift) * jib;
-    const tu = u + Math.cos(dir) * (ped + Math.cos(lift) * jib);
-    return [
-      { k: "box", u: [u - 1.4, u + 1.4], z: [z - 1.4, z + 1.4], y: [D - 0.05, yb], mat: "steel", name: "hose crane pedestal" },
-      { k: "crane", u, z, y: yb, h: ch, jib, dir, lift, mat: "white", name: "hose crane" },
-      { k: "cyl", u: tu, z, y: [D - 0.05, ty - 0.3], r: 0.22, n: 6, mat: "white", name: "jib rest" },
-    ];
-  };
-  const tanks = spacedAt(56, 160, 6);
-  const supports = spacedAt(48, 168, 14);
-  const lines = [-0.5, -1.3, -2.1, -2.9, -3.7, -4.5];
-  const py = D + 0.9;
-  const cw = -2.5;
-  const mid = 92;
-  const ff = { u: 8.6, len: 7.5, tilt: 0.6, y: yd(3) };
-  const ffr = ff.len * 0.17;
-  const lowU = ff.u - Math.cos(ff.tilt) * ff.len * 0.55;
-  const lowY = ff.y + ffr - Math.sin(ff.tilt) * ff.len * 0.55 - Math.cos(ff.tilt) * ffr;
-  return {
-    kind: "cargo",
-    hull: oceanHull({ length: L, beam: B, depth: D, draft: 12, entry: 0.2, run: 0.2, boot: 1, forecastle: [12, 2.4], fine: true }),
-    livery: { ...TANKER_LIVERIES[livery]!, ...deckPaint[livery] },
-    items: [
-      // the house: four decks over its whole length, the funnel casing on their after part
-      { k: "tier", u: [12, 43], y: [yd(0), yd(1)], hw, lip: 0.35, windows: [{ y: 0.9, h: 1.1, w: 1, pitch: 4.5 }], front: { y: 0.9, h: 1.1, w: 1, n: 5 }, name: "upper deck house" },
-      accommodation(1, [12, 43], "accommodation deck A"),
-      accommodation(2, [12, 43], "accommodation deck B"),
-      accommodation(3, [12, 43], "accommodation deck C"),
-      // the two decks forward of the funnel, the bridge deck as wide as the house, the wheelhouse narrower
-      accommodation(4, [24, 43], "accommodation deck D"),
-      { k: "tier", u: [26, 43], y: [yd(5), yd(6)], hw: 8, lip: 0.6, windows: [{ y: 0.95, h: 1.3, w: 1.3, pitch: 1.8 }], front: { y: 0.95, h: 1.3, w: 1.4, n: 9 }, wings: { hw: 16.1, h: h + 0.05, len: 3.4 }, name: "wheelhouse" },
-      funnel([15.5, 23.5], 3.4, [yd(4) - 0.2, D + 23], [["funnel", 0.8], ["black", 1]], 0.6),
-      ...exhausts([15.5, 23.5], 3.4, D + 23, 0.6),
-      mast(33, yd(6), D + 28, 0.25),
-      // the freefall lifeboat on its ramp over the stern: the platform off the house's after wall, the ramp's legs to the deck
-      { k: "freefall", ...ff },
-      { k: "box", u: [9.8, 12.3], z: [-2.2, 2.2], y: [ff.y - 0.35, ff.y + 0.05], mat: "steel", name: "lifeboat platform" },
-      ...[1, -1].map((sd): Item => rod([12, ff.y - 3, sd * 2], [10, ff.y - 0.3, sd * 2], 0.12, "steel", "platform strut")),
-      ...[1, -1].map((sd): Item => rod([lowU + 0.3, D - 0.05, sd * ffr * 0.7], [lowU + 0.3, lowY + 0.1, sd * ffr * 0.7], 0.14, "steel", "ramp leg")),
-      // the rescue boat in its cradle beside the house, under its davit
-      { k: "boats", at: [30], z: 14.3, y: D + 1.45, len: 6, r: 0.9, name: "rescue boat" },
-      ...[1, -1].flatMap((sd): Item[] => [
-        ...[28.2, 31.8].map((u): Item => ({ k: "box", u: [u - 0.2, u + 0.2], z: sd > 0 ? [13.4, 15.2] : [-15.2, -13.4], y: [D - 0.05, D + 0.7], mat: "steel", name: "boat cradle" })),
-        { k: "cyl", u: 33.6, z: sd * 12.75, y: [D - 0.05, D + 4.4], r: 0.2, n: 6, mat: "white", name: "davit post" },
-        rod([33.6, D + 4.2, sd * 12.75], [30, D + 4.2, sd * 14.3], 0.15, "white", "davit arm"),
-        rod([30, D + 4.2, sd * 14.3], [30, D + 2.3, sd * 14.3], 0.04, "rope", "davit fall"),
-      ]),
-      // foam monitors on their towers at the house front
-      ...[1, -1].flatMap((sd): Item[] => [
-        { k: "cyl", u: 45, z: sd * 8, y: [D - 0.05, D + 3.2], r: 0.35, n: 8, mat: "steel", name: "foam monitor tower" },
-        { k: "box", u: [44.2, 45.8], z: [sd * 8 - 0.8, sd * 8 + 0.8], y: [D + 3.2, D + 3.45], mat: "steel", name: "foam monitor platform" },
-        rod([45, D + 3.6, sd * 8], [46.4, D + 4.2, sd * 8], 0.16, "red", "foam monitor"),
-      ]),
-      // the cargo lines in one bundle on their supports, the fire main beside them, the catwalk over them on posts
-      { k: "pipes", u: [46, 170], z: lines, y: py, r: 0.25, mat: "pipe", name: "cargo lines" },
-      ...supports.map((u): Item => ({ k: "box", u: [u - 0.2, u + 0.2], z: [-4.9, -0.1], y: [D - 0.05, py], mat: "steel", top: false, name: "pipe support" })),
-      { k: "pipes", u: [46, 170], z: [1.4], y: D + 0.6, r: 0.18, mat: "red", name: "fire main" },
-      ...supports.map((u): Item => ({ k: "box", u: [u - 0.12, u + 0.12], z: [1.3, 1.5], y: [D - 0.05, D + 0.6], mat: "steel", top: false, name: "fire main support" })),
-      // (its walkway 8 cm over the first deck's roof where it enters the house, a landing down onto the forecastle)
-      { k: "catwalk", u: [43, 171.5], y: yd(1) + 0.08, z: cw, w: 1.4, pitch: 8 },
-      { k: "box", u: [171, 172.6], z: [cw - 0.7, cw + 0.7], y: [D + 1.8, yd(1) - 0.1], mat: "steel", name: "catwalk landing" },
-      // the safe ways along both sides
-      ...[1, -1].map((sd): Item => ({ k: "box", u: [46, 170], z: sd > 0 ? [13.2, 13.6] : [-13.6, -13.2], y: [D - 0.02, D + 0.03], mat: "yellow", name: "safe way line" })),
-      // the manifold amidships: its platforms at the sides, the crossovers on their supports, the valves and drip trays
-      ...[1, -1].map((sd): Item => ({ k: "box", u: [mid - 4, mid + 4], z: sd > 0 ? [10.5, 15.4] : [-15.4, -10.5], y: [D - 0.05, D + 0.4], mat: "steel", name: "manifold platform" })),
-      ...[-2.4, -0.8, 0.8, 2.4].flatMap((du, i): Item[] => [
-        rod([mid + du, D + 1.2, -15], [mid + du, D + 1.2, 15], 0.24, "pipe", `manifold crossover ${i + 1}`),
-        ...[-13, -8, 8, 13].map((z): Item => ({ k: "box", u: [mid + du - 0.15, mid + du + 0.15], z: [z - 0.15, z + 0.15], y: [Math.abs(z) > 9 ? D + 0.35 : D - 0.05, D + 1.0], mat: "steel", top: false, name: "crossover support" })),
-        ...[1, -1].map((sd): Item => ({ k: "cyl", u: mid + du, z: sd * 14, y: [D + 1.2, D + 2.1], r: 0.18, n: 6, mat: "steel", name: "manifold valve" })),
-      ]),
-      ...[1, -1].map((sd): Item => ({ k: "box", u: [mid - 3.4, mid + 3.4], z: sd > 0 ? [14.6, 15.4] : [-15.4, -14.6], y: [D + 0.35, D + 0.8], mat: "steel", name: "drip tray" })),
-      ...hoseCrane(mid + 9, 7.5),
-      ...hoseCrane(mid + 9, -7.5),
-      // tank hatches and the P/V risers over each pair of tanks, the deepwell pumps' heads by the bundle
-      { k: "domes", u: [tanks[0]!, tanks[5]!], n: 6, r: 0.7, y: D, h: 1, z: 6, mat: "steel", name: "tank hatches" },
-      { k: "domes", u: [tanks[0]!, tanks[5]!], n: 6, r: 0.7, y: D, h: 1, z: -8, mat: "steel", name: "tank hatches" },
-      { k: "vents", at: tanks.flatMap((u) => [[u + 4, 11], [u + 4, -11]] as const), h: 4, r: 0.22, mat: "steel", name: "P/V risers" },
-      { k: "domes", u: [tanks[0]! - 3, tanks[5]! - 3], n: 6, r: 0.45, y: D, h: 1.4, z: 3.2, mat: "white", name: "cargo pump heads" },
-      { k: "domes", u: [tanks[0]! - 3, tanks[5]! - 3], n: 6, r: 0.45, y: D, h: 1.4, z: -6, mat: "white", name: "cargo pump heads" },
-      // the forecastle's tripod mast
-      mast(L - 7, D + 2.4, D + 15, 0.3),
-      ...[1, -1].map((sd): Item => rod([L - 10, D + 2.35, sd * 1.4], [L - 7, D + 10, 0], 0.16, "mast", "mast leg")),
-      ...fittings({ L, B, D, fc: [12, 2.4], aft: [2.5], draft: 12 }),
     ],
   };
 }
@@ -1144,8 +916,6 @@ export function shipMscGulsun(): MeshBuilder { return worldShip(gulsunSpec()); }
 export function shipMscGulsunLod(): MeshBuilder { return shipLod(gulsunSpec()); }
 export function shipPanamax(p?: ParamValues): MeshBuilder { return worldShip(panamaxSpec(p)); }
 export function shipPanamaxLod(p?: ParamValues): MeshBuilder { return shipLod(panamaxSpec(p)); }
-export function shipFeeder(): MeshBuilder { return worldShip(feederSpec()); }
-export function shipFeederLod(): MeshBuilder { return shipLod(feederSpec()); }
 export function shipIdealX(): MeshBuilder { return worldShip(idealXSpec()); }
 export function shipIdealXLod(): MeshBuilder { return shipLod(idealXSpec()); }
 export function shipVlcc(p?: ParamValues): MeshBuilder { return worldShip(vlccSpec(p)); }
@@ -1154,8 +924,7 @@ export function shipSeawiseGiant(): MeshBuilder { return worldShip(seawiseGiantS
 export function shipSeawiseGiantLod(): MeshBuilder { return shipLod(seawiseGiantSpec()); }
 export function shipAframax(p?: ParamValues): MeshBuilder { return worldShip(aframaxSpec(p)); }
 export function shipAframaxLod(p?: ParamValues): MeshBuilder { return shipLod(aframaxSpec(p)); }
-export function shipProductTanker(p?: ParamValues): MeshBuilder { return worldShip(productTankerSpec(p)); }
-export function shipProductTankerLod(p?: ParamValues): MeshBuilder { return shipLod(productTankerSpec(p)); }
+export { shipProductTanker, shipProductTankerLod };
 export function shipLngMoss(): MeshBuilder { return worldShip(lngMossSpec()); }
 export function shipLngMossLod(): MeshBuilder { return shipLod(lngMossSpec()); }
 export function shipQmax(): MeshBuilder { return worldShip(qmaxSpec()); }

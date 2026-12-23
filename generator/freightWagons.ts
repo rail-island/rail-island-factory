@@ -16,20 +16,22 @@
 // (x - centre, y, z) with the centre midway between the buffer heads.
 // See docs/models/freight-wagons.md.
 
-import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
-import type { Vec3 } from "./meshCore.ts";
+import { type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties, ParamSpec, ParamValues, ProceduralDesign } from "./design.ts";
 import { resolveParams } from "./design.ts";
 import { WAGON_CATALOG } from "./wagons.ts";
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
-import { drawGearLod, freightWagonLod, platesPart, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
+import { freightWagonLod, platesPart, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
 import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, type Pt } from "./freightWagonParts.ts";
 import { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod, FACCS_PARAMS, FALLS_PARAMS } from "./hopperWagons.ts";
-import { LOAD_PALETTE, cementLoadPart, itemLoadPart, loadLodPart, lumberLoadPart } from "./loadKit.ts";
+import { paoFlatWagon, paoFlatWagonLod } from "./paoWagon.ts";
 import { sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
+import { hadgsHopperWagon, hadgsHopperWagonLod } from "./hadgsWagon.ts";
 
 export { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod } from "./hopperWagons.ts";
+export { paoFlatWagon, paoFlatWagonLod } from "./paoWagon.ts";
 export { SQNS_PINS, sqnsContainerWagon, sqnsContainerWagonLod } from "./sqnsWagon.ts";
+export { hadgsHopperWagon, hadgsHopperWagonLod } from "./hadgsWagon.ts";
 
 export const HABIS_PARAMS: readonly ParamSpec[] = [
   { name: "livery", title: "Livery", default: "tw1", values: [{ value: "tw1", title: "Grey" }, { value: "tw2", title: "Brown" }] },
@@ -48,137 +50,6 @@ const FREIGHT_PALETTE: Record<string, MaterialSpec> = {
   ink: { color: "#141414", roughness: 0.6 },
   tyre: { color: "#2a2a2c", roughness: 0.9 },
 };
-
-// --- the Pao flat wagon -------------------------------------------------------------
-
-const PAO_PALETTE: Record<string, MaterialSpec> = {
-  ...FREIGHT_PALETTE,
-  frame: { color: "#252c35", roughness: 0.75 },
-  frameLight: { color: "#303f4f", roughness: 0.7 },
-  deck: { color: "#505750", roughness: 0.9 },
-  plankGap: { color: "#2f2f2f", roughness: 0.9 },
-  bolster: { color: "#709880", roughness: 0.85 },
-  reel: { color: "#7f3f00", roughness: 0.8 },
-  cable: { color: "#26292a", roughness: 0.8 },
-  ...LOAD_PALETTE,
-};
-
-/** The Pao's steel tubes: their radius, and each tube's centre (z, y) in fill order, the bottom row first. */
-const PAO_TUBE_R = 0.35;
-const PAO_TUBES: Array<[number, number]> = (() => {
-  const r = PAO_TUBE_R, rise = 2 * r * Math.sqrt(3) / 2;
-  const out: Array<[number, number]> = [];
-  [4, 3, 2].forEach((count, row) => { for (let k = 0; k < count; k++) out.push([(k - (count - 1) / 2) * 2 * r, 1.4 + r + row * rise]); });
-  return out;
-})();
-/** The timber bolsters under the tubes: source x0..x1. */
-const PAO_BOLSTERS: Pt[] = [[3.8, 4.8], [10.5, 11.5]];
-/** The cable reels' source x. */
-const PAO_REELS = [2.3, 5.75, 9.55, 13.0];
-
-/** The Pao flat wagon with a load (vlakosimdb n_pao-full#1, n_pao-full#2). */
-export function paoFlatWagon(): MeshBuilder {
-  const c = new Wagon(PAO_PALETTE, 7.65);
-  const m = c.m;
-  m.scope("frame", () => {
-    m.scope("deck", () => {
-      c.box("deck", 0.5, 14.8, 1.1, 1.2, -1.45, 1.45);
-      // the gaps between the deck's transverse planks (native y_dec: every 0.4 m from column 8)
-      for (let k = 0; k < 35; k++) c.box("plankGap", 0.8 + k * 0.4, 0.9 + k * 0.4, 1.2, 1.203, -1.43, 1.43);
-    });
-    for (const s of [1, -1])
-      m.scope(sideName(s), () => {
-        m.scope("solebar", () => c.sideBox("frame", s, 0.5, 14.8, 0.7, 1.1, 1.36, 1.5));
-        m.scope("deck edge", () => c.sideBox("frameLight", s, 0.5, 14.8, 1.1, 1.2, 1.45, 1.5));
-        // the fishbelly 3.8..11.5 m down to 0.5 m (XML alongz base)
-        m.scope("fishbelly", () => c.sideSweep("frame", [[3.8, 0.7], [4.9, 0.5], [10.4, 0.5], [11.5, 0.7]], ...(s > 0 ? [1.36, 1.46] : [-1.46, -1.36]) as [number, number]));
-        // the stake pockets along the solebar
-        m.scope("stake pockets", () => {
-          for (let k = 0; k < 6; k++) c.sideBox("frameLight", s, 1.9 + k * 2.3, 2.05 + k * 2.3, 0.85, 1.1, 1.5, 1.54);
-        });
-        m.scope("running number", () => c.letters(s, 1.506, 7.7, numberLines(FREIGHT_NUMBERS.pao.number, "\u010cD", 0.74, 0.07)));
-      });
-    m.scope("centre sill", () => c.box("frame", 0.6, 14.7, 0.65, 1.1, -0.25, 0.25));
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.45, 0.5, 0.8, 1.19, 1.45, "frame") : c.drawGear(1, 15.3, 14.85, 14.8, 0.8, 1.19, 1.45, "frame")));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.6, 1.9));
-    m.scope("bogie 2", () => c.freightBogie(12.7, 1.9));
-  });
-  // the loads on the deck at 1.2 m (docs/models/loads.md), each stepped: a tube, a log, a reel, a bundle or a row of pallets a step
-  const floor: Vec3 = [c.X(7.65), 1.2, 0];
-  // steel: nine tubes 0.7 m across on two timber bolsters, four below, three and two above, 1.0..14.3 m
-  itemLoadPart(m, ["steel"], floor, PAO_TUBES.length, (item) =>
-    m.scope("steel tubes", () =>
-      PAO_TUBES.forEach(([z, y], k) =>
-        item(k, () => {
-          // the bolsters go down with the first tube
-          if (k === 0) m.scope("bolsters", () => PAO_BOLSTERS.forEach(([x0, x1], i) => m.scope(`bolster ${i + 1}`, () => c.sideSweep("bolster", [[x0, 1.205], [x1, 1.205], [x1, 1.4], [x0, 1.4]], -1.3, 1.3))));
-          m.scope("tube", () => c.tube(k % 3 ? "loadSteel" : "loadSteelDark", "loadDark", 1.0 + (k % 2) * 0.04, 14.3 - ((k + 1) % 2) * 0.04, z, y, PAO_TUBE_R, 0.03, 16));
-        }),
-      ),
-    ),
-  );
-  // wood: four stakes in the pockets each side, then a pile of 18 logs in four layers, 1.1..14.2 m
-  itemLoadPart(m, ["wood"], floor, 18, (item) =>
-    m.scope("logs", () => {
-      let n = 0;
-      [6, 5, 4, 3].forEach((count, layer) =>
-        m.scope(`layer ${layer + 1}`, () => {
-          for (let k = 0; k < count; k++) {
-            const z = (k - (count - 1) / 2) * 0.42;
-            const y = 1.2 + 0.21 + layer * 0.364;
-            const j = n % 5;
-            item(n++, () => {
-              if (n === 1) m.scope("stakes", () => { for (const s of [1, -1]) for (const x of [1.95, 4.25, 11.15, 13.45]) c.sideBox("frameLight", s, x, x + 0.1, 1.205, 2.9, 1.36, 1.44); });
-              c.logX(j % 2 ? "loadBark" : "loadBarkDark", 1.1 + j * 0.04, 14.2 - ((j * 3) % 5) * 0.04, z, y, 0.21, 8, "loadLogEnd");
-            });
-          }
-        }),
-      );
-    }),
-  );
-  // goods: four cable reels standing across the wagon, 2 m across
-  itemLoadPart(m, ["goods"], floor, PAO_REELS.length, (item) =>
-    m.scope("cable reels", () =>
-      PAO_REELS.forEach((x, k) =>
-        item(k, () => m.scope("reel", () => {
-          const flange = ngon(8, 1.0 / Math.cos(Math.PI / 8), Math.PI / 8, c.X(x), 2.205);
-          for (const [z0, z1] of [[-1.0, -0.9], [0.9, 1.0]]) m.sweep("reel", "z", flange, z0!, flange, z1!);
-          const core = ngon(8, 0.8 / Math.cos(Math.PI / 8), Math.PI / 8, c.X(x), 2.205);
-          m.sweep("cable", "z", core, -0.9, core, 0.9, false);
-        })),
-      ),
-    ),
-  );
-  // sawn lumber: three bundles along, two across, two high, on bearers
-  lumberLoadPart(m, floor, c.X(0.9), c.X(14.4), -1.3, 1.3, 1.2, { rows: 3, across: 2, high: 2, h: 0.8 });
-  // cement: ten pallets of bags along, two across, seven tiers high
-  cementLoadPart(m, floor, c.X(0.7), c.X(14.6), -1.3, 1.3, 1.2, { rows: 10, across: 2, tiers: 7 });
-  return m;
-}
-
-/** The Pao from afar (lodSteam.ts): the deck over its solebars, fishbelly, bogies, beams and the loads: the tube bundle on its bolsters, the lumber, the cement. */
-export function paoFlatWagonLod(): MeshBuilder {
-  const C = 7.65;
-  const shells = [wagonBox(C, 0.5, 14.8, [[0.7, 1.5], [1.2, 1.5]], [[0.7, 1.1, "frame"], [1.1, 1.2, "frameLight"]], { roof: "deck" })];
-  const parts = [
-    platesPart(C, "frame", [[3.8, 0.7], [4.9, 0.5], [10.4, 0.5], [11.5, 0.7]], 1.41),
-    wagonBogies(C, [[2.6, 1.9], [12.7, 1.9]], 0.7),
-    drawGearLod(C, [[0.45, 0.5], [14.8, 14.85]], 0.8, 1.19, 1.45, "frame"),
-  ];
-  // the loads, each one mass, hidden load parts scaled in y (docs/models/loads.md): the tube stack on its bolsters, the log pile, the reels
-  const top = PAO_TUBES[PAO_TUBES.length - 1]![1] + PAO_TUBE_R;
-  const tubes = roofBoxPart(C, "loadSteel", 1.0, 14.3, 4 * PAO_TUBE_R, 2 * PAO_TUBE_R, 1.4, top);
-  const bolsters = PAO_BOLSTERS.map(([x0, x1]) => roofBoxPart(C, "bolster", x0, x1, 1.3, 1.3, 1.205, 1.4));
-  parts.push(loadLodPart(["steel"], 1.2, { draw: (m) => { tubes.draw(m); for (const b of bolsters) b.draw(m); } }));
-  parts.push(loadLodPart(["wood"], 1.2, roofBoxPart(C, "loadBark", 1.1, 14.2, 1.26, 0.42, 1.2, 1.2 + 0.42 + 3 * 0.364)));
-  parts.push(loadLodPart(["goods"], 1.2, roofBoxPart(C, "reel", PAO_REELS[0]! - 1, PAO_REELS[PAO_REELS.length - 1]! + 1, 1.0, 1.0, 1.205, 3.2)));
-  parts.push(loadLodPart(["lumber"], 1.2, roofBoxPart(C, "loadLumber", 0.9, 14.4, 1.3, 1.3, 1.2, 3.0)));
-  parts.push(loadLodPart(["cement"], 1.2, roofBoxPart(C, "loadCement", 0.7, 14.6, 1.3, 1.3, 1.2, 2.18)));
-  return freightWagonLod({ palette: { ...WAGON_PALETTE, ...PAO_PALETTE }, shells, parts });
-}
 
 // --- the Habis sliding-wall wagon -----------------------------------------------------
 
@@ -282,135 +153,6 @@ export function habisSlidingWallWagonLod(params?: ParamValues): MeshBuilder {
       roofBoxPart(C, "frame", 0.6, 22.6, 0.4, 0.4, 4.08, 4.3, 30),
       platesPart(C, "frame", [[5.2, 0.8], [6.1, 0.3], [17.0, 0.3], [18.0, 0.8]], 1.35),
       wagonBogies(C, [[2.85, 1.8], [20.45, 1.8]], 0.8),
-    ],
-  });
-}
-
-// --- the Hadgs covered hopper ----------------------------------------------------------
-
-const HADGS_PALETTE: Record<string, MaterialSpec> = {
-  ...FREIGHT_PALETTE,
-  body: { color: "#733929", roughness: 0.7 },
-  rib: { color: "#8c4231", roughness: 0.7 },
-  ribShade: { color: "#4a2118", roughness: 0.75 },
-  roof: { color: "#b5735a", roughness: 0.65 },
-  frame: { color: "#3a2a24", roughness: 0.8 },
-  handle: { color: "#e1e100", roughness: 0.5 },
-  wheelRed: { color: "#c42a20", roughness: 0.5 },
-};
-
-/** The Hadgs body (XML `base`, its notch under the sills left to the sills): section (z, y). */
-const HADGS_SECTION: Pt[] = [[-1.45, 1.0], [1.45, 1.0], [1.45, 3.7], [1.27, 3.9], [0.7, 4.2], [0.2, 4.3], [-0.2, 4.3], [-0.7, 4.2], [-1.27, 3.9], [-1.45, 3.7]];
-/** The side posts outside the doors (native z_both columns 3, 16, 66..103, 151, 164: a light and a dark column each), source x. */
-const HADGS_RIBS = [0.32, 1.6, 6.6, 7.2, 7.8, 8.5, 9.1, 9.7, 10.3, 15.1, 16.38];
-/** The two sliding doors (XML `door`, x0..x1). */
-const HADGS_DOORS: Pt[] = [[3.0, 6.0], [10.8, 13.8]];
-
-/** The Hadgs covered grain hopper with sliding doors (vlakosimdb n_hadgs). */
-export function hadgsHopperWagon(): MeshBuilder {
-  const c = new Wagon(HADGS_PALETTE, 8.4);
-  const m = c.m;
-  m.scope("body", () => {
-    // the body colour up to the roof's shoulder at 3.9 m, the roof colour above it (native rows 1..3)
-    const elevation: Pt[] = [[0.3, 1.0], [16.5, 1.0], [16.5, 4.3], [0.3, 4.3]];
-    m.scope("shell", () => clipSolid(c, "body", { section: HADGS_SECTION.filter(([, y]) => y <= 3.9), elevation }, (n) => n[1] < 0.999));
-    // the roof colour stops 0.2 m short of the -x end and 0.1 m of the +x end, as the BMP paints it
-    const roof = HADGS_SECTION.filter(([, y]) => y >= 3.9);
-    const piece = (x0: number, x1: number): Pt[] => [[x0, 3.9], [x1, 3.9], [x1, 4.3], [x0, 4.3]];
-    m.scope("roof", () => clipSolid(c, "roof", { section: roof, elevation: piece(0.5, 16.4) }, (n) => n[1] > -0.999 && Math.abs(n[0]) < 0.999));
-    m.scope("roof ends", () => {
-      clipSolid(c, "body", { section: roof, elevation: piece(0.3, 0.5) }, (n) => n[1] > -0.999 && n[0] < 0.999);
-      clipSolid(c, "body", { section: roof, elevation: piece(16.4, 16.5) }, (n) => n[1] > -0.999 && n[0] > -0.999);
-    });
-    m.scope("roof hatches", () => {
-      for (const x of [2.2, 5.6, 9.0, 12.4]) c.box("rib", x, x + 1.8, 4.27, 4.33, -0.35, 0.35);
-    });
-    for (const s of [1, -1])
-      m.scope(sideName(s), () => {
-        // the posts between the door rails stop at the rails
-        m.scope("ribs", () => HADGS_RIBS.forEach((x, i) => m.scope(`rib ${i + 1}`, () => (x >= 3.0 && x < 13.8 ? c.sideBox("rib", s, x, x + 0.1, 1.1, 3.6, 1.44, 1.48) : c.sideBox("rib", s, x, x + 0.1, 1.0, 3.7, 1.44, 1.48)))));
-        m.scope("sills", () => {
-          c.sideBox("body", s, 0.3, 16.5, 0.8, 1.0, 1.4, 1.5);
-          for (const [x0, x1] of [[3.0, 5.0], [11.8, 13.8]] as Pt[]) c.sideBox("body", s, x0, x1, 0.7, 0.8, 1.4, 1.5);
-        });
-        m.scope("door rails", () => {
-          c.sideBox("ribShade", s, 3.0, 13.8, 1.0, 1.1, 1.45, 1.54);
-          c.sideBox("ribShade", s, 3.0, 13.8, 3.6, 3.7, 1.45, 1.54);
-        });
-        HADGS_DOORS.forEach(([x0, x1], i) =>
-          m.scope(`door ${i + 1}`, () => {
-            m.scope("leaf", () => c.sideBox("body", s, x0, x1, 1.1, 3.6, 1.47, 1.52));
-            // the leaf's five stiffeners every 0.7 m (native columns 31..59, 109..137) and its top rail
-            m.scope("frame", () => {
-              for (let k = 0; k < 5; k++) m.scope(`stiffener ${k + 1}`, () => c.sideBox("rib", s, x0 + 0.08 + k * 0.7, x0 + 0.16 + k * 0.7, 1.1, 3.6, 1.52, 1.53));
-              c.sideBox("rib", s, x0, x1, 3.5, 3.6, 1.52, 1.53);
-            });
-            // the inverted-V braces of each leaf half (native columns 30..45 and 95..110)
-            m.scope("braces", () => {
-              const z = s * 1.526;
-              for (const [a, b] of [[x0 + 0.16, x0 + 1.48], [x0 + 1.56, x0 + 2.88]] as Pt[]) {
-                const mid = (a + b) / 2;
-                const bar = (xa: number, ya: number, xb: number, yb: number): Vec3[] => {
-                  const [dx, dy] = [xb - xa, yb - ya];
-                  const l = Math.hypot(dx, dy);
-                  const [nx, ny] = [(-dy / l) * 0.04, (dx / l) * 0.04];
-                  const q: Vec3[] = [[c.X(xa + nx), ya + ny, z], [c.X(xa - nx), ya - ny, z], [c.X(xb - nx), yb - ny, z], [c.X(xb + nx), yb + ny, z]];
-                  return [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!];
-                };
-                m.facets("ribShade", [...bar(a + 0.05, 1.2, mid, 3.4), ...bar(mid, 3.4, b - 0.05, 1.2)], [0, 0, s]);
-              }
-            });
-            m.scope("handle", () => c.sideBox("handle", s, x1 - 0.35, x1 - 0.25, 2.0, 2.3, 1.53, 1.545));
-          }),
-        );
-        m.scope("running number", () => c.letters(s, 1.481, s > 0 ? 1.0 : 15.8, numberLines(FREIGHT_NUMBERS.hadgs.number, "ČD", 2.0, 0.08)));
-      });
-    // the end walls' X braces (native x_both)
-    for (const e of [-1, 1])
-      m.scope(`${endName(e)} braces`, () => {
-        const x = e < 0 ? 0.3 - 0.02 : 16.5 + 0.02;
-        const bar = (za: number, ya: number, zb: number, yb: number): Vec3[] => {
-          const [dz, dy] = [zb - za, yb - ya];
-          const l = Math.hypot(dz, dy);
-          const [nz, ny] = [(-dy / l) * 0.05, (dz / l) * 0.05];
-          const q: Vec3[] = [[c.X(x), ya + ny, za + nz], [c.X(x), ya - ny, za - nz], [c.X(x), yb - ny, zb - nz], [c.X(x), yb + ny, zb + nz]];
-          return [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!];
-        };
-        m.facets("ribShade", [...bar(-1.3, 3.5, 0, 1.2), ...bar(0, 1.2, 1.3, 3.5)], [e, 0, 0]);
-        for (const z of [-0.85, 0.85]) c.box("rib", e < 0 ? 0.24 : 16.505, e < 0 ? 0.295 : 16.56, 1.0, 3.7, z - 0.05, z + 0.05);
-      });
-  });
-  m.scope("underframe", () => {
-    m.scope("frame", () => c.box("frame", 0.35, 16.45, 0.65, 1.0, -1.35, 1.35));
-    m.scope("brake gear", () => {
-      c.box("frame", 8.0, 8.8, 0.5, 0.65, -0.9, 0.9);
-      c.box("frame", 10.5, 11.2, 0.5, 0.65, -0.9, 0.9);
-      // the red handbrake wheel at the -x end of the +z side (native columns 63..67)
-      const wheel = ngon(12, 0.18, 0, c.X(6.6), 0.78);
-      m.sweep("wheelRed", "z", wheel, 1.505, wheel, 1.54);
-    });
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => (e < 0 ? c.drawGear(-1, 0, 0.2, 0.3, 0.8, 1.1, 1.45, "frame") : c.drawGear(1, 16.8, 16.6, 16.5, 0.8, 1.1, 1.45, "frame")));
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.freightBogie(2.9, 1.8));
-    m.scope("bogie 2", () => c.freightBogie(13.8, 1.8));
-  });
-  return m;
-}
-
-/** The Hadgs from afar (lodSteam.ts): the body on its underframe, the roof colour above the shoulder, bogies and beams. */
-export function hadgsHopperWagonLod(): MeshBuilder {
-  const C = 8.4;
-  const hw: Array<readonly [number, number]> = [[0.65, 1.45], [3.7, 1.45], [3.9, 1.27], [4.2, 0.7], [4.3, 0.2]];
-  return freightWagonLod({
-    palette: { ...WAGON_PALETTE, ...HADGS_PALETTE },
-    shells: [wagonBox(C, 0.3, 16.5, hw, [[0.65, 0.8, "frame"], [0.8, 3.9, "body"], [3.9, 4.3, "roof"]], { roof: "roof" })],
-    parts: [
-      // the door rails, darker, framing the two sliding doors
-      platesPart(C, "ribShade", [[3.0, 3.6], [13.8, 3.6], [13.8, 3.7], [3.0, 3.7]], 1.5, 30),
-      wagonBogies(C, [[2.9, 1.8], [13.8, 1.8]], 0.65),
-      drawGearLod(C, [[0.2, 0.3], [16.5, 16.6]], 0.8, 1.1, 1.45, "frame"),
     ],
   });
 }

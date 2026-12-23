@@ -124,7 +124,7 @@ const skinOf = (X: (d: number) => number, half: readonly Pt[]): SideSkin => ({ X
 const OUT = (s: number): Vec3 => [0, 0.1, s];
 
 /** A gangway diaphragm: a rubber ring of the body's own outline from wall x `a` to `b`. */
-function diaphragm(m: MeshBuilder, a: number, b: number): void {
+export function diaphragm(m: MeshBuilder, a: number, b: number): void {
   const half: Pt[] = [[1.12, 0.34], [1.4, 0.6], [1.455, 0.95], [1.455, 1.8], [1.41, 2.6], [1.36, 3.05], [1.26, 3.32], [1.08, 3.52], [0.8, 3.66]];
   const ring = [...half, ...half.map(([z, y]): Pt => [-z, y]).reverse()];
   const inner = ring.map(([z, y]): Pt => [z * 0.8, 2.0 + (y - 2.0) * 0.86]);
@@ -139,11 +139,11 @@ function diaphragm(m: MeshBuilder, a: number, b: number): void {
   });
 }
 
-/** The big slanted "ICE" (photo-db-ice1-401-585-dresden-hauptbahnhof-11-25.jpg): d from its reader's left, 2.4 m by 1.15 m. */
-function iceLetters(m: MeshBuilder, k: SideSkin, s: number): void {
-  const [h, y0, t, w0, wC, wE, gap, slant] = [1.15, 2.05, 0.22, 0.23, 0.98, 0.9, 0.14, 0.2];
-  const total = w0 + wC + wE + 2 * gap, mid = 10.62;
-  const put = (poly: Pt[]) => sidePaint(m, k, s, "lettering", poly.map(([u, v]): Pt => [mid - s * (u - total / 2 + slant * (v - h / 2)), y0 + v]), 0.006);
+/** The big slanted "ICE" (photo-db-ice1-401-585-dresden-hauptbahnhof-11-25.jpg): d from its reader's left, 2.4 m by 1.15 m times `size`, its middle at `mid`. */
+export function iceLetters(m: MeshBuilder, k: SideSkin, s: number, mid = 10.62, foot = 2.05, size = 1): void {
+  const [h, t, w0, wC, wE, gap, slant] = [1.15, 0.22, 0.23, 0.98, 0.9, 0.14, 0.2];
+  const total = w0 + wC + wE + 2 * gap;
+  const put = (poly: Pt[]) => sidePaint(m, k, s, "lettering", poly.map(([u, v]): Pt => [mid - s * size * (u - total / 2 + slant * (v - h / 2)), foot + size * v]), 0.006);
   const box = (u0: number, u1: number, v0: number, v1: number) => put([[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
   box(0, w0, 0, h);
   const o = w0 + gap, w = wC;
@@ -156,7 +156,7 @@ function iceLetters(m: MeshBuilder, k: SideSkin, s: number): void {
 }
 
 /** A machine-room grille: two dark panels of upright slats between d0 and d1. */
-function grilles(m: MeshBuilder, k: SideSkin, s: number, d0: number, d1: number, y0: number, y1: number): void {
+export function grilles(m: MeshBuilder, k: SideSkin, s: number, d0: number, d1: number, y0: number, y1: number): void {
   const mid = (d0 + d1) / 2, n = 12;
   for (const [a, b] of [[d0, mid - 0.015], [mid + 0.015, d1]] as const) {
     sidePaint(m, k, s, "rubberRim", boxPoly(a, b, y0, y1), 0.006);
@@ -166,14 +166,14 @@ function grilles(m: MeshBuilder, k: SideSkin, s: number, d0: number, d1: number,
 }
 
 /** The logo in the stripe on side s: a white gap and the DB mark. */
-function sideLogo(m: MeshBuilder, k: SideSkin, s: number, d: number, gap: number): void {
+export function sideLogo(m: MeshBuilder, k: SideSkin, s: number, d: number, gap: number): void {
   const [y0, y1] = ICE1_STRIPE;
   sidePaint(m, k, s, "white", boxPoly(d - gap / 2, d + gap / 2, y0 - 0.004, y1), 0.006);
   dbLogo(m, (a, y, p) => [k.X(a), y, s * (k.hw(y) + p)], d, y0, 0.44, y1 - y0, -s, [0, 0, s]);
 }
 
-/** The power car's roof: the grey deck, its seams and hatches, the well at the rear with the pantograph. */
-function powerRoof(m: MeshBuilder, X: (d: number) => number): void {
+/** The power car's roof: the grey deck, its seams and hatches, the well at the rear (to d `wellEnd`) with the pantograph. */
+export function powerRoof(m: MeshBuilder, X: (d: number) => number, wellEnd = WELL[1]): void {
   m.scope("deck", () => {
     const top = PLAIN.filter(([z]) => z < 1.1), arc: Pt[] = [...top, ...top.slice(0, -1).map(([z, y]): Pt => [-z, y]).reverse()];
     const strip = (mat: string, d0: number, d1: number, up: number) => {
@@ -197,7 +197,7 @@ function powerRoof(m: MeshBuilder, X: (d: number) => number): void {
     m.rod("pantograph", [X(4.55), 3.78, 0], [X(4.55), 3.95, 0], 0.035, 6);
   });
   m.scope("platform", () => {
-    block(m, "well", X(WELL[1] - 0.03), X(WELL[0] + 0.03), 3.55, 3.585, -1.1, 1.1);
+    block(m, "well", X(wellEnd - 0.03), X(WELL[0] + 0.03), 3.55, 3.585, -1.1, 1.1);
     // the dark lip where the forward roof stands over the well
     block(m, "rubber", X(WELL[0] + 0.05), X(WELL[0] + 0.02), 3.585, 3.7, -0.86, 0.86);
     m.scope("air outlet", () => {
@@ -267,12 +267,12 @@ export function drawIce1Power(m: MeshBuilder, inTrain = false): void {
 }
 
 /** The dark floor over each bogie and the bulkheads closing the bellies' ends. */
-function floors(m: MeshBuilder, X: (d: number) => number, gaps: ReadonlyArray<readonly [number, number]>): void {
+export function floors(m: MeshBuilder, X: (d: number) => number, gaps: ReadonlyArray<readonly [number, number]>): void {
   m.scope("floor", () => gaps.forEach(([a, b]) => block(m, "underframe", X(b - 0.08), X(a + 0.08), SILL - 0.025, SILL - 0.005, -1.42, 1.42)));
 }
 
 /** A car's end: the grey door in the wall at x (outward e), tail lamps on a power car, and the diaphragm out to `out`. */
-function endWall(m: MeshBuilder, x: number, e: number, out: number | null, tail: boolean): void {
+export function endWall(m: MeshBuilder, x: number, e: number, out: number | null, tail: boolean): void {
   const at = (z: number, y: number, p: number): Vec3 => [x + e * p, y, z];
   const quad = (mat: string, z: number, y0: number, y1: number, p: number) => m.facets(mat, [at(-z, y0, p), at(z, y0, p), at(z, y1, p), at(-z, y0, p), at(z, y1, p), at(-z, y1, p)], [e, 0, 0]);
   m.scope("end door", () => {

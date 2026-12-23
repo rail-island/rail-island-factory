@@ -15,7 +15,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | `proc-vehicle-db-ice3` | ICE 3 | series, own cab face (`deIce3.ts`) | `unit`, `cars` 2 - 8, `livery` (`dbIce`, `nsInternational`) | end 25.675 m, middle 24.775 m, 3.89 m high; 330 km/h |
 | `proc-vehicle-db-ice4` | ICE 4 | series, cab face (`deIce4.ts`) | `unit`, `cars`, `livery` (`dbIce`, `greenStripe`) | 29.106 / 28.75 m; 250 km/h |
 | `proc-vehicle-db-ice-t` | ICE T | series, cab face, tilting section (`deIceT.ts`) | `unit`, `cars`, `livery` (`dbIce`, `obb`) | 27.45 / 25.9 m, bogie centres 19.0 m; the end cars' pantographs; 230 km/h |
-| `proc-vehicle-db-ice2` | ICE 2 | ICE 1 builder (`ice2` option) + series cab face (`deIce2.ts`) | `unit` (`powerCar`, `coach`, `drivingTrailer`, `train`), `cars` (`2` .. `8`, `4`, with `train`) | power car and coaches in the ICE 2's paint, a 26.40 m driving trailer with the 402's face, the full push-pull train; 280 km/h |
+| `proc-vehicle-db-ice2` | ICE 2 | own cars and head (`deIce2.ts`, `deIce2Car.ts`, `deIce2Nose.ts`) | `unit` (`powerCar`, `coach`, `drivingTrailer`, `train`), `cars` (`2` .. `8`, `4`, with `train`) | 402 power car and 26.40 m 808 driving trailer with one shared head, coach, the full push-pull train; 280 km/h |
 | `proc-vehicle-db-423` | DB 423 | series, cab face, Jacobs (`deBr423.ts`) | `unit`, `cars` 2 - 4, `livery` (`sBahn`) | Bo'(Bo')(2')(Bo')Bo', end cars 18.24 m to the joint, middle cars 15.46 m, 67.4 m; one pantograph; 140 km/h |
 | `proc-vehicle-db-642` | DB 642 Desiro | series, diesel, own cab, Jacobs (`deBr642.ts`) | `unit` (`endCar`, `train`), `cars` 2, `livery` (`dbRegio`, `erzgebirgsbahn`) | B'2'B', two cars, 41.7 m, 2 x 275 kW; 120 km/h |
 | `proc-vehicle-db-650` | RegioShuttle RS1 | series, diesel, single, cab face (`deBr650.ts`) | `livery` (`dbRegio`, `odeg`) | 25.5 m over buffers, 2.9 m wide; 120 km/h |
@@ -103,25 +103,13 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   Jacobs bogie, the rear car with its own layout (`rearEnd`); the stack on the dome
   (`exhaustInFittings`). DRG violet and ivory with gold lines and "DEUTSCHE REICHSBAHN".
 
-- **ICE 2** (`deIce2.ts`). The power car and the coach are drawn by the older builders in
-  `ice1.ts` (`ice2`; the ICE 1 itself is redrawn in `ice1Cars.ts`): the traffic-red stripe without the pink line, raised under the coaches' windows
-  (1.62 - 1.86 m) and on the power car swept down to the nose's crossing, the 402's split
-  coupler flap with the guide horn, the DB logo in the stripe. The driving trailer (808) is
-  a series end car with a cab face from the photographs: the two-pane windscreen
-  (2.56 - 3.34 m), upper lamp, paired head and tail lamps with the slatted grille, the
-  bulging split flap with the stripe across it sweeping up the flanks, the raked cab side
-  window, the grey ICE, one door and nine 1.5 m panes; 26.40 m from the published 205.36 m
-  half train. The full train (`unit: train`, `cars` 2 .. 8, default 4) is
-  `dbIce2Train(n)`: the power car leading, `n - 2` coaches and the driving trailer turned
-  at the rear; two cars (power car and driving trailer) are the shortest push-pull set
-  that runs, eight the published half train (205.36 m). One articulated vehicle on the
-  ICE 1's train builder (`iceArticulated`, foreign-units.md): each car its lone drawing
-  moved into place - the driving trailer through the series kit's `drawSeriesEndCar`,
-  byte for byte the lone car, its inner end's diaphragm and coupler kept under the
-  bellows - a section a car on its own bogies, hinged on the coupling planes. The train's
-  palette is the driving trailer's with the ICE 1 cars' over it where both name a
-  material. Game figures: a variant per length, the cars' weights added up and the power
-  car's 4,800 kW; the distant model 100 triangles a car, 500 at most.
+- **ICE 2** (`deIce2.ts`). `deIce2Nose.ts` holds the head the 402 and the 808 share, a surface solved with the
+  cameras of six photographs; they differ in the sill line behind the split flap. `deIce2Car.ts` draws the cars:
+  closed crew door, grilles and roof well on the 402, one unbroken window band and doors with an oval light on the
+  others, its own bogies; roof, grilles and lettering come from `ice1Cars.ts`. The train (`cars` 2 .. 8, default 4) is
+  `dbIce2Train(n)`: the power car, `n - 2` coaches and the driving trailer turned at the rear; eight are the
+  published half train (205.36 m). It is articulated by the ICE 1's `iceArticulated` (foreign-units.md). Game figures:
+  a variant per length, the cars' weights added up and 4,800 kW; the distant model 100 triangles a car, 500 at most.
 
 ### Locomotives
 
@@ -171,10 +159,12 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 - **DRG 01** (`deSteam01.ts`, `deSteam01Tender.ts`). 01 118 with its original boiler, measured on the
   DEWAG side drawing (axles, boiler on 3.1 m) and its photographs: the domed door, Wagner plates bent
   in at the top, red wheels and rods, and the T 32 tender's cut corners, hatches and ladders.
-- **DR 52** (`deSteam52.ts`). The DR's rebuilt 52.80 as 52 8154 runs today: the 50E boiler
-  with the curved deflectors standing off the smokebox, the preheater box ahead of the
-  chimney, plate frames with red top edges, the plain cab with oval front windows, and the
-  round-bottomed T 30 tub tender with pressed truck side frames.
+- **DR 52** (`deSteam52.ts`, `test/face-dr-52.test.ts`). The DR's rebuilt 52.80 as 52 8154, never the wartime
+  52: the preheater's flat-topped box ahead of the chimney, the bowed deflectors half a metre off the smokebox, the
+  domed door with clamps, handwheel and headlight, the apron, cylinder, valve and steam chest in one tall black
+  block (`cylinderDressing`) under slanted steam pipe casings, two square sand boxes round the steam dome, air
+  reservoir and pump to the right, feed pump and pipes to the left, red rods (`eccentricMat`), and the
+  round-bottomed T 30 tub tender on cast trucks. The tail lamps are guessed.
 - **Prussian P 8** (`deSteamP8.ts`). The pointed "Windschneide" cab, the long smokebox and
   tall chimney, the domes and sand box, the feed-water heater drums on the running board,
   and the T 21.5 tender with flared coal rails. KPEV green after 2455 Posen and 38 3199; DR
@@ -200,10 +190,8 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   2.7 m, the RS1's 2.2 m instead of 1.8 m); the ICE 4 runs on its trailer bogies everywhere.
   Lettering uses the stroke font (capitals, thin). A 4-car ICE 4 raises both middle cars'
   pantographs.
-- **ICE 2.** The power car keeps the flat-sloped nose and the coach the layout the ICE 1 had
-  before its redraw (the builders in `ice1.ts`, which only the ICE 2 uses now). The driving trailer's nose length and rake are estimated from oblique
-  photographs: no free side-on photograph of an 808 was found. The door window is the
-  pre-redesign narrow slot.
+- **ICE 2.** Every coach is the second-class type; the restaurant car (807) and first class are not drawn. The roof of
+  the 402 behind the cab is the ICE 1's, and the 808's number is too small to read on the photographs.
 - **Locomotives.** The DB emblems are frames without letters on the 218 and V 200; the V 200's
   nose number lacks its V (the plate font draws digits only). The E 94's hoods are part of
   the body (the real ones ride on the bogie frames). The E 18's quill-drive spring cups are
@@ -219,4 +207,4 @@ gauge's width, to the triangle budget and to its published length; the catalog
 sweep (`test/catalogSweep.ts`) runs every per-design check on the defaults and a
 sampled combination. `test/iceTrains.test.ts` holds the ICE 2's full train: its formations,
 sections, joints and supports, length, budgets, distant model, game figures and the driving
-trailer drawn byte for byte as the lone car. `test/deE18.test.ts` holds the E 18's turning units on a curve.
+trailer turned; `test/face-db-ice2.test.ts` holds its head, stripe and window band. `test/deE18.test.ts` holds the E 18's turning units on a curve.

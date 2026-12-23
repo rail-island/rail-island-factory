@@ -109,7 +109,7 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
   car drawn by its lone builder centred on x = 0 and moved to its place, a section
   hinged on the coupling plane ahead of it at 1.0 m, its own two bogies, a bellows
   over the gangway between the walls (the ICE 1's of nearly the bodies' outline,
-  `ICE1_BELLOWS`; the cars' own gangway frames left out, their couplers kept); a four-car train is 93.92 m. Game figures: a variant per length,
+  `ICE_BELLOWS`; the cars' own gangway frames left out, their couplers kept); a four-car train is 93.92 m. Game figures: a variant per length,
   the cars' weights added up and the power cars' power. The distant model keeps the
   sections and bellows, 100 triangles a car, 500 at most (`lodTriangles: 500`), the
   coaches' bogies given up first.
@@ -178,8 +178,8 @@ frosted first window. Vertical scale to vlakosimdb 1.07 (`MDMOT_K_Y`), pivots 8.
 ## ICE 1
 
 The cars are drawn from photographs (`assets/ice-1/SOURCES.md`); what identifies them and the measurements are in
-[recognisable-trains.md](recognisable-trains.md), "ice-1". Nothing of vlakosimdb's shape is left in them; the ICE 2's
-power car and coach still use the older builders in `ice1.ts` ([germany-trains.md](germany-trains.md)).
+[recognisable-trains.md](recognisable-trains.md), "ice-1". Nothing of vlakosimdb's shape is left in them.
+The ICE 2 ([germany-trains.md](germany-trains.md)) shares their roof, grilles and lettering.
 
 `ice1Face.ts` holds the nose. At every height its plan is one superelliptic curve from the centre line (`ICE1_CENTRE`)
 to where the flank reaches the full width (`FULL`): `noseDepth(lat, y)` is that surface and `flankHalf(d, y)` the same one

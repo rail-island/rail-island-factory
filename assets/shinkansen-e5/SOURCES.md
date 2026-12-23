@@ -1,7 +1,7 @@
 # Shinkansen E5 / H5 source references
 
 **Covers** - provenance of the Shinkansen E5 / H5 model (`proc-vehicle-shinkansen-e5`): photographs, measurements and published dimensions.
-**Code** - `generator/shinkansen.ts` (`E5`, `E5_FACE`, `e5Canopy`)
+**Code** - `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`
 **See also** - [the reference](../../docs/models/shinkansen.md)
 
 ## Photographs
@@ -17,6 +17,21 @@ photograph is the nearest (about 37 degrees off the side, mild perspective).
 | `photo-e514-1.jpg` | E514-1.jpg | https://commons.wikimedia.org/wiki/File:E514-1.jpg | Rsa | CC BY-SA 3.0 | end car E514-1 (the modelled unit), rear three-quarter of its nose: the green edge on the nose's side, the white cheek, the stripe dying out on the nose, the crew and passenger doors behind it |
 | `photo-h514-1-omiya-20160327.jpg` | H514-1 omiya 20160327.jpg | https://commons.wikimedia.org/wiki/File:H514-1_omiya_20160327.jpg | Rsa | CC BY-SA 3.0 | H5 end car H514-1: the H5's purple stripe, the canopy's side glass, the doors behind the nose |
 | `photo-e5-s11-sendai-20090725.jpg` | E5 S11 Sendai 20090725.JPG | https://commons.wikimedia.org/wiki/File:E5_S11_Sendai_20090725.JPG | DAJF | CC BY-SA 3.0 | the pre-series set S11 nearly side-on (shape as the production sets): the nose's profile, the canopy's and windscreen's place along the nose, the green edge's and the stripe's heights along it, the doors' places |
+
+## Measurements through fitted cameras (the model's shape)
+
+A camera was fitted to each of the six photographs on known points of the car, and the nose drawn over
+them until its outlines met the photographs'. d is metres behind the tip, then height, half width.
+
+- Hatch: the seam 0.985 m either side of the middle at 1.17 - 1.29 m up, the green over the white at 1.25 m.
+- White fender: its crisp front point about 2.3 m back, a concave flank ahead of it; full width from about 5 m.
+- Windscreen: foot 5.25 m back on the centre line, side panes to 7.95 m, a painted pillar between;
+  top edge 7.2 m back, 3.01 m up; the headlights 6.75 m back.
+- Stripe 1.93 - 2.09 m up, running out about 4.1 m back.
+- Doors: crew 12.03 - 12.73 m, passengers 13.24 - 14.02 m; six windows, pitch 1.34 m; middle car 20, pitch 1.04 m.
+- Front bogie 5.5 m back behind an uncut skirt whose foot is 0.22 m above the rail.
+
+These replace the canopy, door and stripe figures of the older one-dimensional fit below.
 
 ## Measurements (photo-e5-s11-sendai-20090725.jpg)
 

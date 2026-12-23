@@ -85,7 +85,7 @@ function paletteOf(l: Db212Livery): Record<string, MaterialSpec> {
     slot: c("#17181a", 0.9), deck: c("#4a4b49", 0.85), underframe: c("#26272a", 0.8), beamPlate: c("#303236", 0.7), bolt: c("#8d8f8c", 0.5), tank: c("#2f3033", 0.75),
     stepEdge: c("#a9a89d", 0.6), sillInk: c("#c9c9c0"), bogie: c("#292a2c", 0.85), bogieLight: c("#3b3c3d", 0.8), spring: c("#343537", 0.8), wheel: c("#2f2f30", 0.8), steel: c("#4c4d4f", 0.65),
     buffer: c("#2a2c2f", 0.7), bufferWear: c("#4c4d4e", 0.6), hose: c("#1a1b1c", 0.8), cock: c("#b8282a"), plough: c("#232426", 0.8), exhaust: c("#2a2b2d", 0.8),
-    lampRim: c("#e4e2da"), lampRimGrey: c("#8c9094", 0.4), lampRed: c("#a81c20", 0.35),
+    lampRim: c("#e4e2da"), lampRimGrey: c("#8c9094", 0.4), lampRed: { ...c("#a81c20", 0.35), lamp: { role: "tail" } },
   };
 }
 

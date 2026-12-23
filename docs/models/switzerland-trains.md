@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbKiss.ts`, `generator/sbbKissNose.ts`, `generator/sbbKissCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -16,7 +16,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | `proc-vehicle-sbb-giruno` | SBB Giruno | series | `unit`, `cars` 2 - 8 | 250 km/h |
 | `proc-vehicle-sbb-fv-dosto` | SBB FV-Dosto | series, double-deck | `unit`, `cars` 2 - 8 | 200 km/h |
 | `proc-vehicle-sbb-flirt` | SBB FLIRT | series, own cab, sides and Jacobs bogies (`sbbFlirt.ts`) | `unit`, `cars` 2 - 4 | RABe 523 021; 21.03 m end cars, 16.1 m middle cars; 160 km/h |
-| `proc-vehicle-sbb-kiss` | SBB KISS | series, Stadler KISS | `unit`, `cars` 2 - 6 | double-deck; 160 km/h |
+| `proc-vehicle-sbb-kiss` | SBB KISS | series, own cab, sides and bogies (`sbbKiss.ts`) | `unit`, `cars` 2 - 6 | RABe 511 044; double-deck, 25.0 m a car; 160 km/h |
 | `proc-vehicle-rhb-allegra` | RhB Allegra | series, metre gauge | `unit` (three cars) | 2.65 m wide; 120 km/h |
 | `proc-vehicle-sbb-re460` | SBB Re 460 | box locomotive, its own profile (below) | - | Bo-Bo, 18.5 m, 6,100 kW, 230 km/h; 460 014-4 |
 | `proc-vehicle-sbb-re420` | SBB Re 4/4 II | its own module, from photographs ([recognisable-locos.md](recognisable-locos.md)) | `livery` (`green`, `red`) | Bo-Bo, 15.41 m, 4,700 kW, 140 km/h |
@@ -139,18 +139,13 @@ on the Commons photograph of FO 105 and a side view of the LGB model
   class's yellow line (`rearEnd`). The motor bogie stands 4.5 m behind the front, 750 mm wheels on the Jacobs bogies
   (`drawJacobsBogie`); a lone car keeps half of each (`drawLoneAxle`). Guessed: the roof seen from above, the middle cars'
   vents. Tests: `test/face-sbb-flirt.test.ts`, `test/loneJacobsCars.test.ts`.
-- **KISS (RABe 511).** Its own layout (`layout` with per-row `rows`) from the photographs, the
-  RABe 512 profile corrected for perspective: on every car the double deck lies between the two
-  doors (end car 9.0 - 10.6 and 18.95 - 20.55 m behind the tip), five lower windows between them
-  (six on a middle car), the upper row from over the first door to over the second, and one narrow
-  mid-floor window over each bogie section; the end car's locker, the SBB emblem and a dark roof
-  fairing behind the cab. The red runs up each door to the upper window (`overDoors`, a navy class
-  panel in it); the inter-deck stripe starts behind the locker. One single-arm pantograph on each
-  end car's rear (both drawn raised); the bogies under the cab section and the cars' mid-floor ends.
-  The face (head on from 511 120): a windscreen narrower at its foot, white wedges over the black
-  lamp pods, the grilles in the navy apron. The locker is on both sides (the real one only on the
-  left); the windscreen's rake (about 37 degrees) is estimated from three-quarter views, no true
-  profile of a 511 being at hand.
+- **KISS (RABe 511).** Its own modules (`sbbKiss.ts`, `sbbKissNose.ts`, `sbbKissCar.ts`), measured through cameras
+  fitted to four photographs of 511s: 25.0 m a car (150.0 m as six, 100.0 m as four). The nose stands steep under a slate
+  dome, red round the windscreen, a low arched side window with a separate upright pane, an open coupler bay between
+  ribbed crash absorbers and a dark plough. The doors stand 7.3 and 17.1 m behind the coupling plane on an end car, two
+  window rows between them; the louvred locker is on the left side only. From four cars up the second is first class (a
+  yellow line) and the third has a blank lower panel. A pantograph on each end car in the lowered roof. Guessed: the
+  roof from above, the middle cars' right sides, the "1" of the first class. Test: `test/face-sbb-kiss.test.ts`.
 - **IC 2000.** Its own layout on the coach kit (`ic2000Layout`, docs/models/world-coaches.md),
   measured on the four photographs in `assets/sbb-ic2000/`: the body's bottom (0.45 m between
   the bogies) steps up to 1.15 m over the 5.4 m end sections; the doors stand in the lower

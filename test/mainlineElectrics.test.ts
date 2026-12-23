@@ -40,7 +40,8 @@ const SPECS: Record<string, { lob: number; axles: (p: ParamValues) => number[]; 
   "proc-vehicle-dr-243": { lob: 16.64, axles: (p) => axlesAt(p.livery === "db112" ? 4.2 : 4.25, 1.65), r: 0.625, diamond: false },
   // pivots measured on photographs (assets/obb-1012/SOURCES.md); no published figure
   "proc-vehicle-obb-1012": { lob: 19.3, axles: () => axlesAt(5.15, 1.4), r: 0.575, diamond: false },
-  "proc-vehicle-obb-1040": { lob: 12.92, axles: () => axlesAt(3.8, 1.2), r: 0.65, diamond: true },
+  // axles measured on photographs (assets/obb-1040/SOURCES.md); no published figure
+  "proc-vehicle-obb-1040": { lob: 12.92, axles: () => axlesAt(2.975, 1.55), r: 0.65, diamond: true },
 };
 
 describe("mainline electric locomotives from vlakosimdb", () => {

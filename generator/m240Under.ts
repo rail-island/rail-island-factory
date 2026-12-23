@@ -27,7 +27,7 @@ const ROWS = [0.41, 0.5, 0.6, 0.66, 0.71, 0.745, RED0];
 const T = 0.035;
 
 /** A panel of the skirt on side s between two edges x(y), over the heights ys: skin, lining and rim. */
-function panel(m: MeshBuilder, s: number, xa: (y: number) => number, xb: (y: number) => number, ys: readonly number[]): void {
+export function panel(m: MeshBuilder, s: number, xa: (y: number) => number, xb: (y: number) => number, ys: readonly number[]): void {
   const p = (x: number, y: number, t = 0): P3 => [x, y, s * (zAt(y) - t)];
   const quad = (mat: string, a: P3, b: P3, c: P3, d: P3, n: P3) => m.facets(mat, [a, b, c, a, c, d], n);
   for (let i = 0; i + 1 < ys.length; i++) {
@@ -54,7 +54,7 @@ export function onSkirt(m: MeshBuilder, mat: string, s: number, x0: number, x1: 
 }
 
 /** A mesh grille in its frame on the skirt. */
-function grille(m: MeshBuilder, s: number, x0: number, x1: number, y0: number, y1: number): void {
+export function grille(m: MeshBuilder, s: number, x0: number, x1: number, y0: number, y1: number): void {
   onSkirt(m, "creamSeam", s, x0 - 0.018, x1 + 0.018, y0 - 0.018, y1 + 0.018, 0.005);
   onSkirt(m, "grille", s, x0, x1, y0, y1, 0.009);
   const n = Math.max(2, Math.round((y1 - y0) / 0.045));
@@ -125,12 +125,12 @@ function machinery(m: MeshBuilder): void {
   m.scope("silencer", () => { const r = ngon(12, 0.13, 0, -0.7, 0.35); m.sweep("tank", "x", r, 1.9, r, 3.6); });
 }
 
-/** A bogie at x: H frame, horn guides tied under each axle box, coil springs, the swung bolster in the middle. */
-function bogie(c: Coach, x: number, driven: boolean): void {
+/** A bogie at x on wheels of radius r (the Balm trailer's, csdBalm.ts, are smaller): H frame, horn guides tied under each axle box, coil springs, the swung bolster in the middle. */
+export function bogie(c: Coach, x: number, driven: boolean, r = WHEEL_R): void {
   const m = c.m;
-  const ay = WHEEL_R * Math.cos(Math.PI / 24);
+  const ay = r * Math.cos(Math.PI / 24);
   const wb = WHEELBASE / 2;
-  for (const d of [-wb, wb]) m.scope("wheelset", () => c.wheelset(x + d, WHEEL_R));
+  for (const d of [-wb, wb]) m.scope("wheelset", () => c.wheelset(x + d, r));
   m.scope("frame", () => {
     for (const s of [-1, 1]) {
       const Z = (a: number, b: number) => side(s, a, b);
@@ -152,7 +152,7 @@ function bogie(c: Coach, x: number, driven: boolean): void {
         const [a, b] = Z(1.08, 1.15);
         m.sweep("axleBox", "z", cap, a, cap, b);
         // brake shoes against the treads
-        for (const k of [-1, 1]) block(m, "bogieFrame", X + k * 0.505 - 0.05, X + k * 0.505 + 0.05, 0.28, 0.62, ...Z(0.66, 0.79));
+        for (const k of [-1, 1]) block(m, "bogieFrame", X + k * (r + 0.055) - 0.05, X + k * (r + 0.055) + 0.05, 0.28, 0.62, ...Z(0.66, 0.79));
       }
       // the bolster's spring plank on its links, the coil springs between, the gusset under it
       for (const d of [-0.44, 0.44]) {

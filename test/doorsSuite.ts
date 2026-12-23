@@ -158,6 +158,8 @@ function leafBoxes(m: Internals): Map<number, { min: number[]; max: number[] }> 
         }
       leaves.set(g.part[t]!, box);
     }
+  // lettering that rides on a leaf as a part of its own (the Nightjet's "seat car") is no leaf
+  for (const [part, box] of leaves) if (box.max[1]! - box.min[1]! < 0.5) leaves.delete(part);
   return leaves;
 }
 

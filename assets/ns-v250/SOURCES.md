@@ -1,7 +1,7 @@
 # Fyra V250 source references
 
 **Covers** - provenance of the Fyra V250 model (`proc-vehicle-ns-v250`): photographs and the published figures.
-**Code** - `generator/nlV250.ts`
+**Code** - `generator/nlV250.ts`, `generator/nlV250Nose.ts`, `generator/nlV250Car.ts`
 **See also** - [the reference](../../docs/models/netherlands-trains.md)
 
 ## Photographs
@@ -16,7 +16,7 @@ magenta and pink fields. The test-running photos carry AnsaldoBreda lettering th
 | `photo-ti-etr-700-002-desenzano-20240406.jpg` | TI ETR 700 002 Desenzano 20240406.jpg | https://commons.wikimedia.org/wiki/File:TI_ETR_700_002_Desenzano_20240406.jpg | Moliva | CC BY-SA 4.0 | sister (rebuilt nose): body section, the leading bogie under the cab's side window |
 | `photo-fyra-v250-4806.jpg` | Fyra V250 4806.jpg | https://commons.wikimedia.org/wiki/File:Fyra_V250_4806.jpg | Arnold de Vries | CC BY 2.0 | 4806, three-quarter of the whole train: car joints, one door a car at its leading end, bogies near the car ends, the window band's panes, the livery fields of every car, the pantograph at car 2's leading end |
 | `photo-v250-rotterdam-centraal.jpg` | V250 Rotterdam Centraal.jpg | https://commons.wikimedia.org/wiki/File:V250_Rotterdam_Centraal.jpg | Maurits90 | CC0 | in service: front three-quarter, the red sweep over the end car, the magenta corner at its inner end, the second car's fields, window and door heights, the roof grille behind the cab |
-| `photo-fyra-v250-den-haag.jpg` | Fyra-V250-Den Haag.jpg | https://commons.wikimedia.org/wiki/File:Fyra-V250-Den_Haag.jpg | Smiley.toerist | CC BY-SA 3.0 | 4806-001 side-on (about 197 px/m): the nose's profile, the cab's eye and side window, the nose cone's joint, the red sweep's edge, the cab door 5.3 m behind the tip |
+| `photo-fyra-v250-den-haag.jpg` | Fyra-V250-Den Haag.jpg | https://commons.wikimedia.org/wiki/File:Fyra-V250-Den_Haag.jpg | Smiley.toerist | CC BY-SA 3.0 | 4806-001 nearly side-on (camera turned about 30 degrees): the nose's profile, the cab's side window, the nose cone's joint, the red's edge, the number, the cab door 7.8 m behind the coupling plane |
 | `photo-ansaldo-breda-v250.jpg` | Ansaldo Breda V250.JPG | https://commons.wikimedia.org/wiki/File:Ansaldo_Breda_V250.JPG | Wiki05 | Public domain | front three-quarter: the coupler opening, the lamps in their scoops, the windscreen and roof lamp |
 | `photo-brussel-zuid-fyra-v.jpg` | Brussel Zuid Fyra V.JPG | https://commons.wikimedia.org/wiki/File:Brussel_Zuid_Fyra_V.JPG | Smiley.toerist | CC BY-SA 3.0 | in service: the first three cars' fields, the face's tail lamps |
 | `photo-v250-in-hs-op-spoor-1.jpg` | V250 in HS op spoor 1.jpg | https://commons.wikimedia.org/wiki/File:V250_in_HS_op_spoor_1.jpg | Smiley.toerist | CC BY-SA 4.0 | the nose's shape from the side: bonnet, windscreen, wiper, hatch and joint |

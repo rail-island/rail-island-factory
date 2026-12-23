@@ -936,7 +936,7 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
   }
   for (const a of t.axles) axleSet(k, a, u.ox - a.at, g, false);
   const guardY = axleY(r) + r + 0.05;
-  if (guardY + 0.06 < b.floor && b.kind !== "lowLoader" && !pole) for (const a of t.axles) mudguards(k, u.ox - a.at, g, !!a.dual, guardY);
+  if (guardY + 0.06 < b.floor && b.kind !== "lowLoader" && !pole && t.mudguards !== false) for (const a of t.axles) mudguards(k, u.ox - a.at, g, !!a.dual, guardY);
   if (t.kind === "semi" && b.kind !== "lowLoader" && t.sideGuards !== false) sideGuards(k, u.ox - (t.axles[0]?.at ?? 0) + 0.7, u.ox - (t.legs ?? t.pin + 2.3) - 0.3, 1.22, wheelZones(t.axles, u.ox, g));
   if (t.hitch !== undefined) k.blk("chassis", x0 - 0.2, x0 + 0.1, t.hitch - 0.12, t.hitch + 0.12, -0.18, 0.18);
   if (!pole && !t.ownTail) rearEnd(k, x0, 1.25, Math.max(0.45, Math.min(0.6, (t.frame ?? frameTop) - 0.45)));

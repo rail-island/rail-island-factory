@@ -1,7 +1,7 @@
 # The later Shinkansen series
 
 **Covers** - the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
-**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
+**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
 **See also** - [shinkansen-0.md](shinkansen-0.md), [us-transit.md](us-transit.md), [us-carbodies.md](us-carbodies.md), [loading-gauge.md](loading-gauge.md)
 
 ## The designs
@@ -9,7 +9,7 @@
 | id | title | `livery` (default first) | end car / middle car | nose |
 |---|---|---|---|---|
 | `proc-vehicle-shinkansen-n700s` | Shinkansen N700S | `jrCentral`, `jrKyushu` | 27.35 / 25.0 m | 10.7 m "dual supreme wing", a cab face (below) |
-| `proc-vehicle-shinkansen-e5` | Shinkansen E5 / H5 | `hayabusa` (E5), `h5` | 26.5 / 25.0 m | 15 m, the canopy cab |
+| `proc-vehicle-shinkansen-e5` | Shinkansen E5 / H5 | `hayabusa` (E5), `h5` | 26.5 / 25.0 m | 15 m, a chart of its own (below) |
 | `proc-vehicle-shinkansen-500` | Shinkansen 500 series | `original` (Nozomi), `kodama` | 27.0 / 25.0 m | 15 m needle on its own skin, the canopy, round body, pantograph fairings |
 | `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a cab face (below) |
 | `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m cab face ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
@@ -170,7 +170,7 @@ combinations hashed before and after):
 - the cab face's `wheelCut` (`{ d, y }`, `generator/seriesCab.ts`) - the skirt's cut over a leading bogie
   that stands partly under the face, carried into it: behind d (behind the tip) and below y (the skirt's
   top) the face's corners and cab sides are left open (`cabNose.ts` `NOSE_HOLE`, no bottom cap), the
-  kit closing the arch with a dark roof and front wall (the VIRM, the ICE 2's driving trailer, the
+  kit closing the arch with a dark roof and front wall (the VIRM, the
   CRH6A; default none). Every family design's bogies are checked to stand in their gaps
   (`test/bogieGap.ts`, `test/worldTrainsSuite.ts`, `test/bogieGaps.test.ts`).
 - `noseCab` - an upright cab on the nose's flat front face: its panes and lamps drawn there
@@ -242,7 +242,7 @@ combinations hashed before and after):
   `drawBogie` - a bogie of the series' own in place of the kit's, `drawJacobsBogie` - the same for the Jacobs bogies under the joints (the TGV M, the Talent 4024), `wholeSkirt` - the skirt uncut over the bogies (the Vande Bharat);
   `bolster` - the height the body rests on the bogies' springs at (default `B`), for a skirt reaching below the
   bogie frames (the Iryo S-109, the CRH380A);
-  `tiltSection` - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
+  `tiltSection` (its `foldLower` lets doors and panels follow the side in below the belly: the CR200J, the Class 800) - a tilting train's section: the skirt top's and the bottom's half widths over `W` (default 0.97 and
   0.9) and the roof arc's superellipse power, the body tucked in under the belly (with a `lean` over 1 the side
   widening up to the shoulder) and drawn in over a flatter roof (the ICE T's); `doorGlassR` - the door leaf's
   single window rounded (half its `doorGlassW`: the ICE T's porthole);
@@ -317,41 +317,14 @@ cameras fitted to eight photographs (assets/shinkansen-500/SOURCES.md). The W se
 and the wing pantograph, the V sets a deeper blue and a single arm in the same fairing. The cars letter their
 own numbers, all photographed: 521-1, 522-1, 525-3 and 521-7002, 522-7005, 526-7004, 525-7004.
 
-## The E5's nose and canopy
+## The E5's nose
 
-The E5 (`E5_FACE`, `e5Canopy` in `shinkansen.ts`) is drawn from six photographs and measured on
-the near side-on one (`assets/shinkansen-e5/SOURCES.md`): its nose is a cab face (`cabFace`) 15 m
-long, not the lofted nose tables, and the canopy cab its own bubble in the series' `fittings`.
-
-- **Nose** - the tip at the coupler (1.05 - 1.15 m) under the coupler hatch, its seam an ellipse
-  1.96 m wide across the front centred 1.25 m up, the white lower jaw below its middle down to the
-  skirt (0.5 m, the series' skirt bottom): about two thirds of the tip's height, as in the head-on
-  photograph U15. The top rises 1.72 m at 1 m, 2.03 m at 3.2 m, 2.27 m at 6 m, then low under the
-  canopy (2.6 m at 9.9 m) and up to the roof (3.62 m at 13.8 m). In plan the white jaw is a broad,
-  blunt spatula reaching full width 2.2 - 3.1 m back, and the green hood over it narrower, its
-  corners (`cornerDepth`) reaching full width 5 - 8 m back, so the jaw shows round its cheeks.
-- **Canopy** - a green bubble 1.7 - 1.9 m wide, its front a quarter ellipsoid rising out of the
-  nose 6 m back (round in plan over its first metre, 3.06 m high 7.4 m back), its crown 3.14 m at
-  8.4 m and 3.25 m at 10.1 m, sinking under the roof by 13 m; rounded flanks, sunk into the nose.
-  Its windscreen is one very dark navy, glossy glass (`e5Glass`, #141c28) on the canopy's front,
-  seen head-on a wide trapezoid: a level top edge (2.94 m on the centre line, falling 0.1 m a metre
-  to the rear so that it reads level from slightly above) under the green crown, a level foot
-  (2.5 m), the sides the canopy's flanks narrowing to the top. It wraps round the front corners
-  into the side windows (a thin pillar 7.6 m back), their foot rising to meet the top 9.7 m back.
-  A thin black seal (`rubber`) rings it; the four headlights stand in a row inside it under its top
-  edge. Every edge is a height line laid on fixed section angles, with a section wherever an edge
-  crosses the crown or the side window closes, so the boundaries run smooth, without stepped facets.
-- **Paint** - the nose's `paint` fields: white round the lower nose, the tokiwa green from the
-  roof down over the whole nose to the hatch's middle (1.27 m), its edge level back to 4.5 m and
-  then climbing over the white cheek to the stripe's top at the join; the stripe (pink, the H5's
-  purple: the livery material `stripe`) 2.08 - 2.22 m on the body, dying out on the green's edge
-  9 m back.
-- **Sides** - the windows standing on the stripe (2.25 - 2.72 m, 0.66 m wide, 1.04 m pitch); a
-  crew door's seam and window 15.3 - 16.25 m and the passenger door 16.4 - 17.4 m behind the tip;
-  the doors' narrow windows high in the leaf. The leading bogie under the nose, 5.25 m behind the
-  tip (17.5 m bogie centres).
-- **Distant model** - the face's profile and plan with its two bands, the canopy's windscreen a dark glass block (`lodRoof`, 6.0 - 9.4 m back, up to the glass's top edge).
-
+The E5 and H5 have their own modules (`shinkansenE5.ts`, `shinkansenE5Nose.ts`, `shinkansenE5Car.ts`), measured through
+cameras fitted to six photographs (`assets/shinkansen-e5/SOURCES.md`). The nose is a chart (`noseChart.ts`), 11.9 m of a
+skin joined to the body: a round tip with the closed hatch, concave flanks, the white fenders and a short round
+canopy whose one dark glass holds the four headlights and the set's number; the lip stands over a recessed plough. The
+liveries differ in stripe, emblem (falcon, northern wing) and number. The skirts run uncut over the bogies. The end cars
+are E514 in front and E523 behind; two tall screens stand by the pantograph.
 
 ## The 100 series
 
@@ -498,7 +471,7 @@ from 8 m back); every intermediate car is the E455 type; the roof's raised cover
 byte for byte as `buildSeries` draws it, centred between its coupling planes facing +X, for
 the caller to move and turn into its place; `seriesEndCarPalette` gives its materials,
 `seriesEndCarLod` its distant model in a section and `SERIES_GAP` its inner wall's inset.
-The ICE 2's train uses them for its driving trailer (deIce2.ts, germany-trains.md).
+No design uses them at present (the ICE 2's driving trailer did until it got its own builder).
 
 `drawSeriesCar`, `seriesCarPalette`, `seriesCarLod` and `drawSeriesJointBogie` do the same for any
 car of a series - an end or intermediate car, leading or rear, with its trucks and inner walls as the
@@ -515,10 +488,8 @@ leaves out:
   the crew door's place); the windscreen is paint, flush with the canopy (the real frame is a shallow
   recess); the JR Kyushu canopy's thin gold edging, its emblems and lettering and the pantograph's two roof
   fins are not drawn; the windows have square ends.
-- **E5** - the sculpted white cheek is painted, not shaped; the hatch seam kinks where the white jaw meets
+- **E5** - the tail lamps' place beside the headlights is a guess (no photograph shows them lit); the hatch's
   the green hood; the pantographs lack their noise shields; the doors' green edge lines are not drawn.
-- **500** - 3.29 m wide against the real 3.38 m; every W intermediate car is numbered 525-3; the seat rows of a
-  525 (18 windows) stand on every intermediate car; the tail lamps' place in the lamp units is a guess.
 - **700 / 923** - the beak is no wider than the body, and the hump's waist is one straight flare at each
   height; the distant model ignores `planInset` and carries the side bands on to the nose's tip; the 923's
   measurement dome and observation windows are not drawn; the middle cars' pantograph has no fairing.
