@@ -77,6 +77,8 @@ export interface SteamWheel {
    * has four facets per spoke. Off (plain spokes) by default.
    */
   box?: boolean;
+  /** Facets round the tyre (two a spoke by default). */
+  sides?: number;
 }
 
 /** One engine: a cylinder per side driving a group of coupled wheels. */
@@ -118,6 +120,14 @@ export interface SteamEngine {
    * where a long piston rod sets the slide bars further back (the DRG 01's 0.68).
    */
   gap?: number;
+  /**
+   * The return crank where it is not the kit's (0.45 of the crank, a quarter turn ahead of
+   * it): its pin's radius about the axle, its lead over the crank pin (radians), and the
+   * crank's half widths at the crank pin and at its own (the BBO 214's large one).
+   */
+  returnCrank?: { r: number; lead: number; half?: [number, number] };
+  /** How far the union link's pin hangs below the crosshead's (0.3 m by default); under 0.1 it sits on the crosshead itself, without a drop arm. */
+  unionDrop?: number;
   /** A suffix telling the engines of an articulated locomotive apart ("front", "rear"). */
   name?: string;
 }
@@ -236,7 +246,7 @@ const polar = (r: number, a: number): P2 => [r * Math.cos(a), r * Math.sin(a)];
  * A tyre's facets: twice the spokes, so a turn by one spoke pitch maps the
  * whole wheel onto itself (see turnsPerCycle); 24 or 18 for a disc wheel.
  */
-export const tyreSides = (w: SteamWheel): number => (w.spokes > 0 ? (w.box ? 4 : 2) * w.spokes : w.d >= 1.2 ? 24 : 18);
+export const tyreSides = (w: SteamWheel): number => w.sides ?? (w.spokes > 0 ? (w.box ? 4 : 2) * w.spokes : w.d >= 1.2 ? 24 : 18);
 /** The axle height of a wheel standing on a flat facet. */
 export const axleHeight = (w: SteamWheel): number => (w.d / 2) * Math.cos(Math.PI / tyreSides(w));
 
@@ -282,7 +292,8 @@ class EngineSide {
   readonly unionLink: number = 0;
   /** The combination lever's model x with the valve at mid stroke. */
   readonly leverX: number = 0;
-  readonly armDrop = 0.3;
+  readonly armDrop: number = 0.3;
+  readonly eccentricLead: number = Math.PI / 2;
   private last: { psi: number; xs: number; lam: number } | null = null;
   /** An inclined cylinder: the unit axis from the driving axle out to the cylinder, its ends' distances along it. */
   readonly incline: { u: P2; near: number; far: number } | null = null;
@@ -290,6 +301,8 @@ class EngineSide {
   constructor(readonly e: SteamEngine, readonly sign: number, readonly phaseOffset: number, axle: P2, cylX0: number, cylX1: number, trunnionX?: number, valveX?: number) {
     this.axle = axle;
     this.gap = e.gap ?? 0.3;
+    if (e.unionDrop !== undefined) this.armDrop = e.unionDrop;
+    if (e.returnCrank) this.eccentricLead = e.returnCrank.lead;
     const mid = (cylX0 + cylX1) / 2;
     this.d = Math.sign(mid - axle[0]);
     const near = this.d > 0 ? Math.min(cylX0, cylX1) : Math.max(cylX0, cylX1);
@@ -310,7 +323,7 @@ class EngineSide {
     this.crossheadMid = near - this.d * (this.gap + e.crank);
     this.mainRod = Math.hypot(this.crossheadMid - axle[0], e.cylinder.y - axle[1]);
     this.pistonRod = Math.min(this.gap + 2 * e.crank + 0.08, this.gap + Math.abs(far - near) - 0.05);
-    this.eccentricR = 0.45 * e.crank;
+    this.eccentricR = e.returnCrank ? e.returnCrank.r : 0.45 * e.crank;
     if (e.valveGear) {
       this.valveY = e.valve?.y ?? e.cylinder.y + e.cylinder.r + 0.17;
       if (e.trunnion?.foot !== undefined) this.footR = e.trunnion.foot;
@@ -352,7 +365,7 @@ class EngineSide {
     const dy = e.cylinder.y - crank[1];
     const crosshead: P2 = [crank[0] + this.d * Math.sqrt(this.mainRod ** 2 - dy * dy), e.cylinder.y];
     if (!e.valveGear) return { crank, crosshead };
-    const returnCrank = add(this.axle, polar(this.eccentricR, phi + this.d * Math.PI / 2));
+    const returnCrank = add(this.axle, polar(this.eccentricR, phi + this.d * this.eccentricLead));
     // the link foot: on the circle about the trunnion, an eccentric rod's length from the return crank
     const T = this.trunnion;
     const foot = circleIntersect(T, this.footR, returnCrank, this.eccentricRod, [T[0], T[1] - this.footR]);
@@ -755,7 +768,7 @@ export class RunningGear {
         if (engine.valveGear) {
           // the drop arm for the union link
           const [ux, uy] = rest.unionPin!;
-          block(m, "steel", ux - 0.04, ux + 0.04, uy - 0.03, cy - 0.085, ...side(s, Z.union0 - 0.04, Z.union0 - 0.002));
+          if (es.armDrop >= 0.1) block(m, "steel", ux - 0.04, ux + 0.04, uy - 0.03, cy - 0.085, ...side(s, Z.union0 - 0.04, Z.union0 - 0.002));
           pin(m, "steel", s, [ux, uy], 0.035, Z.union0 - 0.04, Z.union1 + 0.006);
         }
       }, false);
@@ -957,8 +970,8 @@ export class RunningGear {
     });
     if (main?.e.valveGear) {
       m.scope("return crank", () => {
-        const E = add([X, ay], polar(main.eccentricR, phi + main.d * Math.PI / 2));
-        bar(m, "steel", s, crank, E, 0.06, 0.04, Z.returnCrank0, Z.returnCrank1, true, outer);
+        const E = add([X, ay], polar(main.eccentricR, phi + main.d * main.eccentricLead));
+        bar(m, "steel", s, crank, E, main.e.returnCrank?.half?.[0] ?? 0.06, main.e.returnCrank?.half?.[1] ?? 0.04, Z.returnCrank0, Z.returnCrank1, true, outer);
         pin(m, "steel", s, E, 0.03, Z.returnCrank1 - 0.005, Z.eccentric1 + 0.006);
       });
     }

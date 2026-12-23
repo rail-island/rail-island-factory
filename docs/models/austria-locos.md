@@ -1,7 +1,7 @@
 # Austria's locomotives
 
 **Covers** - the nine Austrian electric, diesel and steam locomotives: what each is built on, its liveries, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `generator/atObb1116.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
+**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `generator/atObb1116.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-units.md](austria-units.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 ## OBB 1116 Taurus (`proc-vehicle-obb-1116`)
@@ -305,35 +305,34 @@
 
 ## BBO 214 (`proc-vehicle-bbo-214`)
 
-- **Built on** the steam kit (`generator/atBbo214.ts`; steamLoco.ts `buildLoco`, the distant model
-  `steamLocoLod`), its own spec module like the DRG 01 (deSteam01.ts), registered in atLocos.ts.
+- **Built on** the steam kit (steamLoco.ts `buildLoco`, the distant model `steamLocoLod`):
+  `atBbo214.ts` the spec, `atBbo214Engine.ts` the engine, `atBbo214Tender.ts` the tender,
+  `atBbo214Parts.ts` the paints, rivets, lamps and draw gear; the turned bodies and plates are the
+  DRG 01's (`deSteam01Parts.ts`). The large return crank and the union link without a drop arm are
+  options of the gear kit (`returnCrank`, `unionDrop`), as are the drivers' 30 tyre facets (`sides`).
 - **Parameters**: `unit` `locomotive` (default), `tender` (the steam kit's `UNIT_PARAM`); one
   paint, the preserved 12.10 as restored (no photograph shows another).
 - **Figures** (de.wikipedia "BBÖ 214"): 1'D2' h2, 22.58 m over the buffers with the tender (the
-  model: engine 16.13 m, tender 6.45 m), 3.15 m wide (the model 3.09 m, the test gauge's 3.1 m), 4.65 m high (the model 4.60 m), drivers
+  model: engine 16.13 m, tender 6.45 m), 3.15 m wide (the model 3.09 m, the test gauge's 3.1 m), 4.65 m high (the model 4.69 m), drivers
   1,940 mm, carrying wheels 1,034 mm, cylinders 650 x 720 mm, 123.5 t (1936 batch) plus the 60 t
   tender, 2,162 kW indicated, 120 km/h (game: 123.5 t, 2,162 kW, 120 km/h; tender 60 t).
-- **Measured** on the 2007 side photograph of 12.10 at 18.6 px/m (22.58 m over 418 px; the drivers'
-  19.5 px diameter agrees): the leading axle 1.41 m behind the buffer heads, the drivers at 4.41,
-  6.56, 8.71, 10.86 m (2.15 m apart), the trailing truck's axles at 12.55 and 14.6 m (the first
-  moved 0.1 m back from the photo's 12.45 to clear the last driver), the cab from 13.44 to 15.7 m;
-  the running board 2.3 m up, the deflectors from 1.5 to 3.95 m and up to 4.15 m (their front 0.2 m behind the smokebox front, as the 1980 and 2002 photographs show), the smokebox from 1.3 m with the door dished 0.18 m further forward; the tender's
-  four axles 1.45 m apart, its tall front part (to 4.0 m) 3.4 m long over the low rear tank (3.1 m).
-- **Shape facts**: the short wide chimney close behind the smokebox door, dished to a flat centre with two hinge straps and the handle (number 12.10
-  painted on it), the long flat-topped casing over the domes (1.24 m wide, 6.5 m long, to 4.5 m),
-  the round-topped firebox over the trailing truck; the large flat deflectors standing clear of the smokebox (open space between plate and drum) at the running
-  board's edge with the step plates under their front, the running board falling steeply to the
-  black buffer beam, the two lamps on the beam with their bright hand loops; the feed-water
-  heater drum and the box behind the deflector on the +z side (the side the 1980 photograph shows),
-  the two air pumps on the other; the cab with its small front and larger rear side window. The
-  outside cylinders behind the leading axle, the 4.25 m main rods driving the third coupled axle;
-  rods red, wheels black with bright tyres. The tender's outside plate frames with axle boxes and
-  springs, the lid on the tall part, the rear handrail.
+- **Measured** with cameras fitted together to the 1980, 2002 and 2007 photographs (most points
+  within 4 px; the 2020 one fitted for the tender): axles at 1.57, 4.52, 6.61, 8.71, 10.80, 12.39
+  and 14.53 m from the front heads; deflectors 1.55 to 4.13 m, 2.98 m across, bent in from 3.50 m to
+  their top at 3.83 m; smokebox from 2.42 m, 2.1 m across, centre 3.46 m; running board 2.33 m; casing
+  5.95 to 13.5 m, top 4.64 m; cab 13.5 to 15.15 m, its roof on to 15.9 m. The tender's axles 1.39 m
+  apart, its tank 5.8 m long, 2.45 m high in front and 2.85 m behind, the bunker 3.52 m long to 3.85 m.
+- **Shape facts**: the deflectors reach 0.87 m ahead of the smokebox; between them the front apron,
+  two wings sloping from the beam to the running board with two step openings each, hooded lamps
+  under bright hoops; the wide door with ten clamps and its hinges on the left, 12.10 painted on it;
+  the casing over the domes coming to a point in front; the cab carrying on the boiler's round. On
+  the right the long drum, the box behind the deflector and the bright steam pipes; on the left the
+  ladder, feed pump, lubricators and air pump. Broad red rods, a wide slotted link, the combination
+  lever hung under the board. The tender's rolled lower edges, rivet lines, sloping tank top and
+  ladders, axle boxes under triangular springs.
 - **References**: `assets/bbo-214/` - 12.10 side-on (Strasshof 2007), front three-quarter (2002),
-  left three-quarter (1980), restored tender rear (2020), the CFR 142.050 works photo (shared
+  right three-quarter (1980), restored tender rear (2020), the CFR 142.050 works photo (shared
   running gear only).
-- **Deviations**: no works drawing was found, so the wheelbase is measured on a 500 px photograph
-  (about +-0.15 m); the cylinders are horizontal and the Lentz valve gear is drawn as the kit's
-  Walschaerts motion; pipes, sand boxes, brake rigging, ladders and the tender's hatch detail are
-  omitted; the boiler-top casing has chamfered plan ends where the real one has a sloping front.
-- **Budget**: engine 13,830 triangles, tender 3,684; distant model 98 and 44.
+- **Deviations**: no works drawing was found; the coal, the backhead and the parts between the
+  frames are guessed; in 1980 the right link's foot stood further forward than the kit's motion puts it.
+- **Budget**: engine 15,644 triangles, tender 7,738; distant model 100 and 62.
