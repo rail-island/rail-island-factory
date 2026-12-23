@@ -1,33 +1,32 @@
 // The Shinkansen 0 series, the Japanese National Railways' first high-speed
-// train (1964-2008): one design `veh-shinkansen-0` whose `unit` picks the car -
-// the end car with its bullet nose (type 21, the default: a motor car like every
-// 0 series car, the train's "locomotive"), the intermediate motor car (type 25),
-// its pantograph partner (type 26), the Green car (type 15) and the buffet car
-// (type 35) - or the whole train, articulated: `cars` (2 .. 16) cars, an end car
-// at each end (the rear one turned), each car a section on its own two bogies.
-// `livery` is the JNR ivory and blue, JR West's 2002 "fresh green" Kodama
-// renewal, or the Doctor Yellow test train.
+// train (1964-2008): one design whose `unit` picks the car - the end car with
+// its bullet nose (type 21, the default: a motor car like every 0 series car),
+// the intermediate motor car (type 25), its pantograph partner (type 26), the
+// Green car and the buffet car (type 35) - or the whole train, articulated:
+// `cars` cars, an end car at each end (the rear one turned), each car a section
+// on its own two bogies. `livery` is the JNR ivory and blue on the 1964 build
+// with its large windows, JR West's 2002 "fresh green" on the later build with a
+// small window a seat row, or the Doctor Yellow test train 922-26.
 //
-// Modelled from photographs of the preserved cars 21-1, 22-1 and 35-1
-// (assets/shinkansen-0/) and the published figures: 25.15 m end car and 25.0 m
-// intermediate car over the couplers, roof 3.975 m, bogie centres 17.5 m,
-// DT200 bogies of 2.5 m wheelbase on 910 mm wheels. The body is narrowed from
-// 3.383 m to the repository's 3.08 m envelope. The bodies are lofted through
-// vertical slices (sliceLoft.ts) whose apron, belly, shoulder, crown and paint
-// edges vary along the car, so the nose's dome and the blue apron under it stay
-// exact. See docs/models/shinkansen-0.md.
+// Published figures: 25.15 m end car and 25.0 m intermediate car over the
+// couplers, roof 3.975 m, bogie centres 17.5 m, DT200 bogies of 2.5 m wheelbase
+// on 910 mm wheels. The body is narrowed from 3.383 m to the repository's
+// envelope. The nose with its cab and plough is shinkansen0Nose.ts, everything
+// behind it shinkansen0Car.ts (measurements in their heads); the straight body
+// is lofted by sliceBody.ts. See docs/models/shinkansen-0.md.
 
 import { ngon, type MaterialSpec, type MeshBuilder } from "./meshBuilder.ts";
 import { Coach } from "./csdCoachParts.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import { block, side } from "./vehicleParts.ts";
 import { centreCoupler, EMU_CATALOG, enumParam } from "./emuParts.ts";
-import { unitBogie } from "./unitParts.ts";
 import { LOD_GLASS, type LodBand, type LodPart, type LodSections } from "./lodKit.ts";
 import { bogieParts, fitUnit, sideGlass, turnBody, type UnitBody } from "./lodUnits.ts";
 import { articulate, knee as linkKnee } from "./tramKit.ts";
-import { lerp, type Pt } from "./sliceLoft.ts";
-import { crownPane, drawShell, sideDecal, sideLettering, sidePanel, sliceCabin, surfaceDisc, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
+import type { Pt } from "./sliceLoft.ts";
+import { drawShell, sideLettering, sidePanel, sliceCabin, type SliceBody, type SliceDoorway } from "./sliceBody.ts";
+import { arcPoint, BODY, CREW, CREW_Y, crewDoor, drawNose, JOIN, noseLettering, nosePaint, SKIRT } from "./shinkansen0Nose.ts";
+import { carBody, carEnd, carLayout, clover, DOOR_Y, drawBogie, hatch, PANE_Y, PANTOGRAPH_D, pantographShield, roofCowl, sideMarks, sideWindow, skirts, type Build, type CarLayout } from "./shinkansen0Car.ts";
 import { liftable } from "./liftable.ts";
 import { openable, plugMove } from "./doors.ts";
 import { RAIL_COLLECTOR_TOP } from "./collector.ts";
@@ -72,14 +71,14 @@ export const SHINKANSEN0_BOGIE_CENTRES = 17.5;
 export const SHINKANSEN0_WHEELBASE = 2.5;
 const WHEEL_R = 0.455;
 /** The crown above the rail. */
-export const SHINKANSEN0_HEIGHT = 3.975;
-/** Half the body width: 3.06 m, inside the repository envelope with the windows proud of it (the real car is 3.383 m). */
-const W = 1.53;
+export const SHINKANSEN0_HEIGHT = BODY.C;
 const COUPLER_Y = 1.0;
-/** The window band's sills and heads. */
-const WIN: [number, number] = [1.97, 2.55];
-/** The running numbers on the sides, as on the preserved cars. */
-export const SHINKANSEN0_NUMBERS: Record<Shinkansen0Car, string> = { endCar: "21-1", motorCar: "25-1", pantographCar: "26-1", greenCar: "15-1", buffetCar: "35-1" };
+/** The running numbers on the sides, only as photographed on a car of that kind and livery. */
+export const SHINKANSEN0_NUMBERS: Record<Shinkansen0Livery, Partial<Record<Shinkansen0Car, string>>> = {
+  jnr: { endCar: "21-1", greenCar: "16-1", buffetCar: "35-1" },
+  freshGreen: { endCar: "22-7951" },
+  doctorYellow: { endCar: "922-26" },
+};
 
 const isEnd = (car: Shinkansen0Car) => car === "endCar";
 export const shinkansen0Length = (car: Shinkansen0Car): number => (isEnd(car) ? SHINKANSEN0_LENGTH.endCar : SHINKANSEN0_LENGTH.middle);
@@ -95,331 +94,153 @@ export function shinkansen0Bogies(car: Shinkansen0Car): [number, number] {
 
 interface Livery {
   palette: Record<string, MaterialSpec>;
+  /** The build this livery was photographed on (shinkansen0Car.ts). */
+  build: Build;
   /** The side's stripes between the belly and the shoulder, bottom up: [y0, y1, mat]; the rest is `body`. */
   stripes: Array<[number, number, string]>;
-  /** On the end car the stripes start this far behind the nose tip, rounded (the window band behind the cab) or tapering forward to a point. */
-  from: number;
-  front: "round" | "taper";
+  /** The front end of each stripe on the nose: its lower and upper edge as [d, y], from its foremost point back. */
+  fronts: Array<{ lo: Pt[]; hi: Pt[] }>;
+  /** The paint along the roof's edge, under the cowl. */
+  roofEdge: string;
+  /** The panes' frames in the cab, and their width. */
+  cab: { frame: string; rim: number };
 }
 
 const c = (color: string, roughness = 0.4, metallic?: number): MaterialSpec => ({ color, roughness, ...(metallic !== undefined ? { metallic } : {}) });
 
+const BLUE = "#1d4a94";
 const LIVERIES: Record<Shinkansen0Livery, Livery> = {
-  // Ivory No. 1 and Blue No. 20: the window band, the apron and the skirts' line
+  // Ivory No. 1 and Blue No. 20: the window band, the skirts and the plough, a line along the roof's edge
   jnr: {
-    palette: { body: c("#eeece2"), cap: c("#f6f5ee", 0.2), apron: c("#1d4596"), band: c("#1d4596"), skirt: c("#1d4596"), roof: c("#e2e0d6", 0.6) },
-    stripes: [[WIN[0] - 0.1, WIN[1] + 0.14, "band"]],
-    from: 7.3,
-    front: "round",
+    palette: { body: c("#ebe8dc"), cap: c("#f1efe6", 0.25), band: c(BLUE), plough: c(BLUE), skirt: c(BLUE), roof: c("#bab7ae", 0.6), shield: c("#b5b3ac", 0.5), bolt: c("#163a78"), fin: c("#3563ad") },
+    build: "large",
+    stripes: [[2.0, 2.99, "band"]],
+    fronts: [{ lo: [[3.285, 2.29], [3.32, 2.16], [3.38, 2.07], [3.48, 2.02], [3.62, 2.0]], hi: [[3.285, 2.29], [3.32, 2.4], [3.42, 2.52], [3.6, 2.66], [3.85, 2.79], [4.15, 2.905], [4.45, 2.97], [4.7, 2.99]] }],
+    roofEdge: "band",
+    cab: { frame: "frame", rim: 0.012 },
   },
-  // JR West's 2002 renewal of the last Kodama sets: grey, a dark grey window band, a fresh green line under it
+  // JR West's 2002 renewal of the last Kodama sets: silver grey, a dark grey window band, a fresh green line under it
   freshGreen: {
-    palette: { body: c("#d9dcdd"), cap: c("#e4e6e7", 0.2), apron: c("#5b6167"), band: c("#545a60"), line: c("#7dbb2e"), skirt: c("#5b6167"), roof: c("#c9cccd", 0.6) },
-    stripes: [[WIN[0] - 0.24, WIN[0] - 0.12, "line"], [WIN[0] - 0.1, WIN[1] + 0.14, "band"]],
-    from: 7.3,
-    front: "round",
+    palette: { body: c("#c6cacb"), cap: c("#ccd0d1", 0.25), band: c("#474c51"), line: c("#86bd2b"), plough: c("#5d6266", 0.4, 0.3), skirt: c("#4d5257"), roof: c("#b4b7b7", 0.6), shield: c("#b4b7b7", 0.5), bolt: c("#393d41"), fin: c("#8f9599", 0.35, 0.3) },
+    build: "small",
+    stripes: [[1.87, 2.17, "line"], [2.17, 2.99, "band"]],
+    fronts: [
+      { lo: [[3.3, 2.1], [3.34, 1.99], [3.42, 1.92], [3.56, 1.87]], hi: [[3.3, 2.17], [3.56, 2.17]] },
+      { lo: [[3.3, 2.17], [3.56, 2.17]], hi: [[3.3, 2.2], [3.32, 2.32], [3.4, 2.5], [3.55, 2.68], [3.75, 2.82], [4.0, 2.92], [4.3, 2.98], [4.5, 2.99]] },
+    ],
+    roofEdge: "body",
+    cab: { frame: "band", rim: 0.03 },
   },
-  // the 922 series test train built on the 0 series: yellow, the blue stripe under the windows tapering into the nose
+  // the 922 series test train built on the 0 series: yellow, the blue stripe under the windows drooping toward the lamp
   doctorYellow: {
-    palette: { body: c("#f0cf12"), cap: c("#ece2b4", 0.2), apron: c("#1d4596"), band: c("#1d4596"), skirt: c("#1d4596"), roof: c("#dcc02a", 0.6) },
-    stripes: [[1.45, 1.93, "band"]],
-    from: 4.6,
-    front: "taper",
+    palette: { body: c("#efbf1f"), cap: c("#f0c325", 0.25), band: c("#29457f"), plough: c("#29457f"), skirt: c("#29457f"), roof: c("#b9bab4", 0.6), shield: c("#b9bab4", 0.5), bolt: c("#1a3468"), fin: c("#47639b") },
+    build: "test",
+    stripes: [[1.69, 2.01, "band"]],
+    fronts: [{ lo: [[1.98, 1.785], [2.0, 1.73], [2.06, 1.69]], hi: [[1.98, 1.785], [2.0, 1.825], [2.12, 1.86], [2.5, 1.93], [2.9, 1.985], [3.35, 2.01]] }],
+    roofEdge: "band",
+    cab: { frame: "frame", rim: 0.012 },
   },
 };
 
 const PALETTE: Record<string, MaterialSpec> = {
   glass: { ...c("#27323d", 0.12, 0.2), glass: true },
   cabGlass: { ...c("#1d252e", 0.1, 0.25), glass: true },
-  frame: c("#9ea3a8", 0.35, 0.4),
+  frame: c("#a9adb0", 0.35, 0.4),
   rubber: c("#1c1c1e", 0.9),
   bellows: c("#2a2b2d", 0.9),
-  chrome: c("#7f858b", 0.3, 0.6),
-  lampGlass: { ...c("#d9cf9e", 0.15), lamp: { role: "head" } },
-  lampRed: { ...c("#c8202c", 0.3), lamp: { role: "tail" } },
+  chrome: c("#b4b8bb", 0.25, 0.6),
+  lampBowl: c("#96634a", 0.2, 0.4),
+  lampRim: c("#6a4a3c", 0.3, 0.4),
+  lampGlass: { ...c("#c9a386", 0.15), lamp: { role: "head" } },
+  lampRed: { ...c("#74382b", 0.25), lamp: { role: "tail" } },
   under: c("#2a2c2f", 0.85),
   equipment: c("#3b3d40", 0.8),
   motor: c("#2e3033", 0.8),
   coupler: c("#2a2b2d", 0.6, 0.3),
-  vent: c("#b9bcbc", 0.6),
+  slot: c("#232527", 0.85),
+  seam: c("#77766f", 0.7),
+  doorSeam: c("#666b6f", 0.6),
+  steel: c("#5d5955", 0.6, 0.3),
+  wheel: c("#474340", 0.7, 0.2),
+  rail: c("#c9cbcc", 0.3, 0.5),
+  gangwayDoor: c("#8d9092", 0.5, 0.2),
   lettering: c("#2a2c30", 0.5),
+  lettering2: c("#f2f3ef", 0.5),
+  jrBlue: c("#1f63b5", 0.5),
   green: c("#2f9a45", 0.45),
-  pantograph: c("#5a5d63", 0.6, 0.2),
+  pantograph: c("#4a4c50", 0.6, 0.2),
   carbon: c("#2b2b2b", 0.8),
-  insulator: c("#c8c8c0", 0.4),
+  insulator: c("#6d4a3c", 0.4),
+  insulatorDark: c("#4a3a33", 0.4),
+  bogieFrame: c("#3a3c3f", 0.8),
+  axleBox: c("#4b4d50", 0.7),
+  spring: c("#5a5d60", 0.6, 0.2),
+  airSpring: c("#6d7073", 0.7),
 };
 
-// --- the body: vertical slices ------------------------------------------------------------------
+// --- the cars --------------------------------------------------------------------------------------
 
-/** A car's body (sliceBody.ts) and where its side stripes start (the end car's band ends behind the cab). */
-interface Profile extends SliceBody {
-  stripesFrom: number;
-}
-
-/** Segments of the roof's quarter arc. */
-const ARC = 9;
-/** The side leans in from the belly to the shoulder (tumblehome). */
-const LEAN = 0.965;
-/** The belly and the shoulder of the car body. */
-const BELLY = 1.45;
-const SHOULDER = 3.08;
-
-/** Paint edges of a slice: the stripes clamped to the side between the belly and the shoulder. */
-function stripeEdges(L: Livery, p: Pick<SliceBody, "Y" | "S">, d: number): number[] {
-  const [Y, S] = [p.Y(d), p.S(d)];
-  return L.stripes.flatMap(([a, b]) => [a, b]).map((y) => Math.min(S, Math.max(Y, y)));
-}
-
-/** The paint of edge k of a slice at d (k 0 the bottom, 1 the skirt or apron, 2 the lower body, then the stripes). */
-function edgeMat(L: Livery, p: Profile, d: number, k: number, nose: boolean): string {
-  if (k === 0) return nose && d < 0.6 ? "apron" : "under";
-  if (k === 1) return nose && d < 2.1 ? "apron" : "skirt";
-  const cap = nose && d < NOSE_CAP;
-  if (k === 2) return cap ? "cap" : "body";
+/** The paint of edge k of the straight car's slice (sliceBody.ts halfSlice): the belly's edge, the side with its stripes, the roof's arc. */
+function edgeMat(L: Livery, k: number): string {
+  if (k < 2) return "under";
+  if (k === 2) return "body";
   // the stripes' edges: 3 .. 3 + 2n; a stripe lies between edge 3 + 2i and 4 + 2i
-  const j = k - 3;
-  if (j < 2 * L.stripes.length + 1) {
-    if (j % 2 === 1 && d >= p.stripesFrom) return L.stripes[(j - 1) / 2]![2];
-    return cap ? "cap" : "body";
-  }
-  return cap ? "cap" : "roof";
+  const j = k - 3, n = 2 * L.stripes.length;
+  if (j <= n) return j % 2 === 1 ? L.stripes[(j - 1) / 2]![2] : "body";
+  const arc = j - n - 1;
+  return arc === 0 ? "body" : arc === 1 ? L.roofEdge : "roof";
 }
 
-/** Bands of a slice for its end caps, bottom to crown. */
-function sliceBands(L: Livery, p: Profile, d: number): Array<[number, number, string]> {
-  const e = stripeEdges(L, p, d);
-  const out: Array<[number, number, string]> = [[p.B(d), p.A(d), "skirt"], [p.A(d), e[0] ?? p.S(d), "body"]];
-  L.stripes.forEach(([, , mat], i) => {
-    out.push([e[2 * i]!, e[2 * i + 1]!, d >= p.stripesFrom ? mat : "body"]);
-    out.push([e[2 * i + 1]!, e[2 * i + 2] ?? p.S(d), "body"]);
-  });
-  out.push([p.S(d), p.C(d), "roof"]);
-  return out.filter(([a, b]) => b - a > 1e-6);
-}
-
-/** The car's lofted shell, open over its doors' leaf boxes (2 mm beyond, under the frame); an end car's nose tip needs no cap. */
-function shell(m: MeshBuilder, L: Livery, p: Profile, X: (d: number) => number, nose: boolean, leaves: readonly SliceDoorway[]): void {
-  const cut = leaves.map((o) => ({ ...o, d0: o.d0 - 0.002, d1: o.d1 + 0.002, y0: o.y0 - 0.002, y1: o.y1 + 0.002 }));
-  drawShell(m, p, X, (d, k) => edgeMat(L, p, d, k, nose), (d) => sliceBands(L, p, d), cut);
-}
-
-/** A door's outline box (y) and its leaf's, 2 cm inside it. */
-const DOOR_Y: [number, number] = [1.36, 3.0];
+/** A door's leaf inside its frame. */
 const LEAF_INSET = 0.02;
 
-// --- the profiles -----------------------------------------------------------------------------
-
-/** The nose's plan reaches the full width this far back from the tip. */
-const NOSE_LEN = 4.7;
-/** The light-nose cap: the dome ahead of this is its translucent cover. */
-const NOSE_CAP = 0.55;
-const ellipse = (d: number, len: number) => Math.sqrt(Math.max(0, 1 - (1 - Math.min(d, len) / len) ** 2));
-/** The cap's centre: the dome's tip. */
-const TIP_Y = 1.62;
-
-/** The nose's crown: the dome, the bonnet rising to the windscreen's foot, the windscreen and the cab roof. */
-const NOSE_C: Pt[] = [[0, TIP_Y + 0.08], [0.1, 1.96], [0.25, 2.14], [0.55, 2.32], [1.0, 2.44], [2.0, 2.6], [3.2, 2.75], [4.3, 2.9], [4.75, 3.16], [5.2, 3.44], [5.6, 3.66], [6.2, 3.84], [7.0, 3.94], [7.8, SHINKANSEN0_HEIGHT]];
-/** The shoulder: low at the dome, the bonnet's sides, rising behind the windscreen to the car's. */
-const NOSE_S: Pt[] = [[0, TIP_Y + 0.03], [0.1, 1.76], [0.3, 1.9], [1.0, 2.1], [2.5, 2.36], [4.3, 2.6], [5.6, 2.95], [6.3, SHOULDER]];
-/** The belly: the dome's middle at the tip, the car's further back. */
-const NOSE_Y: Pt[] = [[0, TIP_Y], [0.1, 1.6], [0.4, 1.56], [1.2, 1.48], [2.5, BELLY]];
-/** The apron's bottom: the plough under the dome, cut up over the leading bogie. */
-const END_B: Pt[] = [[0, TIP_Y - 0.03], [0.1, 1.0], [0.3, 0.42], [0.6, 0.26], [1.95, 0.26], [2.05, 1.0]];
-/** The apron's top: under the dome, then the skirts' line. */
-const NOSE_A: Pt[] = [[0, TIP_Y - 0.02], [0.1, 1.12], [0.3, 1.06], [1.2, 1.02], [2.5, 1.0]];
-
-/** The skirts of a car's flat part: open over each bogie (d0 .. d1), 0.55 m deep elsewhere. */
-function skirt(bogies: number[], from: number, to: number): Pt[] {
-  const reach = SHINKANSEN0_WHEELBASE / 2 + WHEEL_R + 0.22;
-  const out: Pt[] = [];
-  for (const b of bogies) {
-    if (b - reach > from) out.push([b - reach - 0.12, 0.55], [b - reach, 1.0]);
-    out.push([b + reach, 1.0], [b + reach + 0.12, 0.55]);
-  }
-  const all: Pt[] = [[from, 0.55], ...out.filter(([d]) => d >= from - 1e-9 && d <= to + 1e-9), [to, 0.55]];
-  return all.sort((a, b) => a[0] - b[0]);
-}
-
-function endProfile(Lv: Livery): Profile {
-  const L = bodyLength("endCar");
-  const [b1, b2] = shinkansen0Bogies("endCar");
-  const reach = SHINKANSEN0_WHEELBASE / 2 + WHEEL_R + 0.22;
-  const B: Pt[] = [...END_B, [b1 + reach, 1.0], [b1 + reach + 0.12, 0.55], ...skirt([b2], b1 + reach + 0.2, L).slice(1)];
-  const w = (d: number) => Math.max(0.03, W * ellipse(d, NOSE_LEN));
-  // the apron flares from the plough's point to the skirts' line
-  const wl = (d: number) => Math.min(w(d) * 0.98, Math.max(0.03, 1.38 * ellipse(d, 2.6)));
-  const wa = (d: number) => Math.min(w(d), Math.max(0.03, 1.45 * ellipse(d + 0.08, 3.0)));
-  const keys = [0, 0.03, 0.1, 0.18, 0.3, 0.42, NOSE_CAP, 0.75, 1.0, 1.3, 1.6, 2.0, 2.5, 3.0, 3.5, 4.0, 4.3, 4.5, 4.75, 5.0, 5.2, 5.4, 5.6, 5.9, 6.2, 6.6, 7.0, 7.4, 7.8, Lv.from];
-  return {
-    length: L,
-    B: (d) => lerp(B, d),
-    wl: (d) => (d < 2.1 ? wl(d) : Math.min(0.88 * W, 0.92 * w(d))),
-    A: (d) => lerp(NOSE_A, d),
-    wa: (d) => (d < 2.1 ? wa(d) : 0.95 * w(d)),
-    Y: (d) => lerp(NOSE_Y, d),
-    w,
-    S: (d) => lerp(NOSE_S, d),
-    C: (d) => lerp(NOSE_C, d),
-    edges: (d) => stripeEdges(Lv, { Y: (dd) => lerp(NOSE_Y, dd), S: (dd) => lerp(NOSE_S, dd) }, d),
-    lean: LEAN,
-    arc: ARC,
-    stripesFrom: Lv.from,
-    stations: [...new Set([...keys, ...B.map(([d]) => d), L])].filter((d) => d <= L).sort((a, b) => a - b),
-  };
-}
-
-function middleProfile(Lv: Livery, car: Shinkansen0Car): Profile {
-  const L = bodyLength(car);
-  const B = skirt(shinkansen0Bogies(car), 0, L);
-  return {
-    length: L,
-    B: (d) => lerp(B, d),
-    wl: () => 0.88 * W,
-    A: () => 1.0,
-    wa: () => 0.95 * W,
-    Y: () => BELLY,
-    w: () => W,
-    S: () => SHOULDER,
-    C: () => SHINKANSEN0_HEIGHT,
-    edges: (d) => stripeEdges(Lv, { Y: () => BELLY, S: () => SHOULDER }, d),
-    lean: LEAN,
-    arc: ARC,
-    stripesFrom: 0,
-    stations: [...new Set(B.map(([d]) => d))].sort((a, b) => a - b),
-  };
-}
-
-// --- the cars -------------------------------------------------------------------------------
-
-/** A car's side layout: windows and doors as (d0, d1), sides when not both. */
-interface Opening {
-  d: [number, number];
-  sides?: number[];
-}
-interface Layout {
-  windows: Opening[];
-  doors: Opening[];
-  /** The Green car's clover emblems and the buffet's lettering beside a door (d). */
-  clover?: number[];
-}
-
-const pitch = (n: number, centre: number, step: number, width: number, sides?: number[]): Opening[] =>
-  Array.from({ length: n }, (_, i): Opening => {
-    const x = centre + (i - (n - 1) / 2) * step;
-    return { d: [x - width / 2, x + width / 2], ...(sides ? { sides } : {}) };
-  });
-
-/** The cars' sides: a door at each end of an intermediate car, the large windows of the first cars between them. */
-function layout(car: Shinkansen0Car): Layout {
-  const L = bodyLength(car);
-  const doors: Opening[] = [{ d: [0.55, 1.25] }, { d: [L - 1.25, L - 0.55] }];
-  switch (car) {
-    case "endCar":
-      return { windows: pitch(9, 15.95, 1.62, 1.28), doors: [{ d: [7.55, 8.25] }, { d: [L - 1.25, L - 0.55] }] };
-    case "motorCar":
-    case "pantographCar":
-      return { windows: pitch(13, L / 2, 1.62, 1.28), doors };
-    case "greenCar":
-      // the Green car's smaller windows, one per row of its wider-spaced seats
-      return { windows: pitch(17, L / 2, 1.16, 0.78), doors, clover: [1.75, L - 1.75] };
-    case "buffetCar":
-      // the buffet's counter windows on one side, the corridor's small ones on the other; the seating saloon's large windows
-      return {
-        windows: [...pitch(6, 15.9, 1.62, 1.28), ...pitch(4, 6.2, 1.62, 1.28, [1]), ...pitch(4, 6.2, 1.62, 0.6, [-1])],
-        doors,
-      };
-  }
-}
-
-const onSide = (o: Opening, s: number) => !o.sides || o.sides.includes(s);
-
-/** The window: its frame and glass laid on the side. */
-function sideWindow(m: MeshBuilder, p: Profile, X: (d: number) => number, s: number, d0: number, d1: number): void {
-  m.scope("frame", () => sidePanel(m, p, X, s, "frame", d0, d1, WIN[0], WIN[1], 0.008, 0.03));
-  m.scope("glass", () => sidePanel(m, p, X, s, "glass", d0 + 0.05, d1 - 0.05, WIN[0] + 0.05, WIN[1] - 0.05, 0.014, 0.004));
-}
-
-/**
- * A plug door: its seam, the leaf in the body's paint, its narrow window. The leaf
- * and its window open as one plug leaf (doors.ts), sliding toward the car's middle.
- */
-function sideDoor(m: MeshBuilder, L: Livery, p: Profile, X: (d: number) => number, s: number, d0: number, d1: number): void {
+/** A plug door in the frame [d0, d1] x [y0, y1]: the leaf in the side's paint and its window, opening as one (doors.ts) toward the car's middle. */
+function sideDoor(m: MeshBuilder, L: Livery, p: SliceBody, X: (d: number) => number, s: number, [d0, d1]: Pt, [y0, y1]: Pt, pane: { y: Pt; inset: number }): void {
   const slide = (d0 + d1) / 2 < p.length / 2 ? 1 : -1;
-  const [y0, y1] = DOOR_Y;
   const k = LEAF_INSET;
-  // the frame round the doorway cut through the shell
   m.scope("outline", () => {
-    sidePanel(m, p, X, s, "rubber", d0, d0 + k, y0, y1, 0.004, 0.03);
-    sidePanel(m, p, X, s, "rubber", d1 - k, d1, y0, y1, 0.004, 0.03);
-    sidePanel(m, p, X, s, "rubber", d0 + k, d1 - k, y0, y0 + k, 0.004, 0.03);
-    sidePanel(m, p, X, s, "rubber", d0 + k, d1 - k, y1 - k, y1, 0.004, 0.03);
+    sidePanel(m, p, X, s, "doorSeam", d0, d0 + k, y0, y1, 0.006, 0.03);
+    sidePanel(m, p, X, s, "doorSeam", d1 - k, d1, y0, y1, 0.006, 0.03);
+    sidePanel(m, p, X, s, "doorSeam", d0 + k, d1 - k, y0, y0 + k, 0.006, 0.03);
+    sidePanel(m, p, X, s, "doorSeam", d0 + k, d1 - k, y1 - k, y1, 0.006, 0.03);
   });
   const dx = X(d0 + slide * (d1 - d0)) - X(d0);
+  const bands: Array<[number, number, string]> = [];
+  let from = y0 + k;
+  for (const [a, b, mat] of L.stripes) { bands.push([from, a, "body"], [a, b, mat]); from = b; }
+  bands.push([from, y1 - k, "body"]);
   openable(m, (mm, o) =>
     mm.moved(plugMove(o, s, dx), () => {
       mm.scope("leaf", () => {
-        for (const [a, b, mat] of sliceBands(L, p, (d0 + d1) / 2)) {
-          const [lo, hi] = [Math.max(a, y0 + 0.02), Math.min(b, y1 - 0.02)];
-          if (hi - lo > 1e-6 && mat !== "roof" && mat !== "skirt") sidePanel(mm, p, X, s, mat, d0 + 0.02, d1 - 0.02, lo, hi, 0.008, 0.003);
-        }
+        for (const [lo, hi, mat] of bands) if (hi - lo > 1e-6) sidePanel(mm, p, X, s, mat, d0 + k, d1 - k, lo, hi, 0.004, 0.003);
       });
-      mm.scope("glass", () => sidePanel(mm, p, X, s, "glass", d0 + 0.17, d1 - 0.17, 2.05, 2.62, 0.012, 0.004));
+      mm.scope("glass", () => {
+        sidePanel(mm, p, X, s, "rubber", d0 + pane.inset - 0.025, d1 - pane.inset + 0.025, pane.y[0] - 0.025, pane.y[1] + 0.025, 0.008, 0.003);
+        sidePanel(mm, p, X, s, "glass", d0 + pane.inset, d1 - pane.inset, pane.y[0], pane.y[1], 0.012, 0.003);
+      });
     }),
   );
-  m.scope("step", () => sidePanel(m, p, X, s, "under", d0, d1, 1.26, 1.34, 0.006, 0.2));
+  m.scope("step", () => sidePanel(m, p, X, s, "frame", d0, d1, y0 - 0.035, y0 - 0.004, 0.012, 0.03));
 }
 
-/** The Green car's four-leaf clover emblem on the side at d. */
-function clover(m: MeshBuilder, p: Profile, X: (d: number) => number, s: number, d: number, y: number): void {
-  const tris: Pt[] = [];
-  const leaf = (cx: number, cy: number, r: number) => {
-    for (let i = 0; i < 10; i++) {
-      const [a, b] = [(2 * Math.PI * i) / 10, (2 * Math.PI * (i + 1)) / 10];
-      tris.push([cx, cy], [cx + r * Math.cos(a), cy + r * Math.sin(a)], [cx + r * Math.cos(b), cy + r * Math.sin(b)]);
-    }
-  };
-  for (const [u, v] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) leaf(d + u * 0.075, y + v * 0.075, 0.08);
-  sideDecal(m, p, X, s, "green", tris, 0.005);
+/** The end car's nose in its livery. */
+function paintedNose(m: MeshBuilder, L: Livery, X: (d: number) => number, opens: boolean, livery: Shinkansen0Livery): void {
+  drawNose(m, X, { frame: L.cab.frame, rim: L.cab.rim, stripe: L.roofEdge, doorway: opens });
+  m.scope("stripes", () => L.stripes.forEach(([, , mat], i) => nosePaint(m, X, mat, L.fronts[i]!.lo, L.fronts[i]!.hi, JOIN, 0.005, opens ? CREW : undefined)));
+  m.scope("crew door", () => crewDoor(m, X, !opens));
+  m.scope("running number", () => {
+    noseLettering(m, X, SHINKANSEN0_NUMBERS[livery].endCar!, 4.02, 1.32, 0.1, "lettering");
+    if (livery === "freshGreen") noseLettering(m, X, "JR", 4.02, 1.32, 0.13, "jrBlue", -0.42);
+  });
 }
 
-/** The front end of the end car's stripes: a half disc ahead of each, or a point 1.6 m ahead at its top edge (in strips, to follow the nose). */
-function stripeEnds(m: MeshBuilder, L: Livery, p: Profile, X: (d: number) => number, s: number): void {
-  const d0 = p.stripesFrom;
-  for (const [y0, y1, mat] of L.stripes) {
-    const tris: Pt[] = [];
-    const n = 10;
-    if (L.front === "round") {
-      const r = (y1 - y0) / 2;
-      const yc = (y0 + y1) / 2;
-      for (let i = 0; i < n; i++) {
-        const [a, b] = [Math.PI / 2 + (Math.PI * i) / n, Math.PI / 2 + (Math.PI * (i + 1)) / n];
-        tris.push([d0, yc], [d0 + r * Math.cos(a), yc + r * Math.sin(a)], [d0 + r * Math.cos(b), yc + r * Math.sin(b)]);
-      }
-    } else {
-      const len = 1.6;
-      // the bottom edge curves up to the point at the top edge
-      const bottom = (t: number) => y1 - 0.06 - (y1 - 0.06 - y0) * Math.sqrt(t);
-      for (let i = 0; i < n; i++) {
-        const [ta, tb] = [i / n, (i + 1) / n];
-        const [da, db] = [d0 - len * (1 - ta), d0 - len * (1 - tb)];
-        const top = (t: number) => y1 - 0.06 * (1 - t);
-        tris.push([da, bottom(ta)], [db, bottom(tb)], [db, top(tb)], [da, bottom(ta)], [db, top(tb)], [da, top(ta)]);
-      }
-    }
-    sideDecal(m, p, X, s, mat, tris, 0.005);
-  }
-}
-
-/** The fittings at an inner end at d `wall` (e: +1 the +X end): the end wall's door, a gangway frame (a lone car) and the coupler. */
+/** The fittings at an inner end at d `wall` (e: +1 the +X end): the end wall, a gangway frame (a lone car) and the coupler. */
 function innerEnd(m: MeshBuilder, X: (d: number) => number, e: number, wall: number, gangway: boolean): void {
   const face = e > 0 ? -SHINKANSEN0_GAP : wall + SHINKANSEN0_GAP;
-  m.scope("end door", () => {
-    const [a, b] = [X(wall), X(wall) + e * 0.012].sort((q, r) => q - r) as [number, number];
-    block(m, "rubber", a, b, 1.3, 3.15, -0.4, 0.4);
-  });
+  carEnd(m, X, e, wall);
   if (gangway)
     m.scope("gangway", () => {
-      const [a, b] = [X(wall) - e * 0.02, X(face) - e * 0.01].sort((q, r) => q - r) as [number, number];
+      const [a, b] = [X(wall) + e * 0.072, X(face) - e * 0.01].sort((q, r) => q - r) as [number, number];
       for (const z of [-1, 1]) block(m, "rubber", a, b, 1.2, 3.4, ...side(z, 0.55, 0.78));
       block(m, "rubber", a, b, 3.2, 3.4, -0.55, 0.55);
       block(m, "rubber", a, b, 1.2, 1.32, -0.55, 0.55);
@@ -440,10 +261,11 @@ function diamondPantograph(m: MeshBuilder, x: number, roof: number, top: number)
 function diamondPantographAt(m: MeshBuilder, x: number, roof: number, top: number, lift: number): void {
   const y = roof + 0.32;
   m.scope("insulators", () => {
-    for (const dx of [-0.55, 0.55])
+    // tall ribbed posts, one at each corner of the base
+    for (const dx of [-0.6, 0.6])
       for (const z of [-0.5, 0.5]) {
-        m.prism("insulator", ngon(8, 0.06, 0, x + dx, z), roof - 0.01, y - 0.04);
-        m.prism("insulator", ngon(8, 0.085, 0, x + dx, z), roof + 0.12, roof + 0.16);
+        m.prism("insulator", ngon(8, 0.055, 0, x + dx, z), roof - 0.06, y - 0.04);
+        for (let i = 0; i < 4; i++) m.prism("insulator", ngon(8, 0.105, 0, x + dx, z), roof + 0.02 + i * 0.062, roof + 0.045 + i * 0.062);
       }
   });
   m.scope("base", () => {
@@ -478,80 +300,58 @@ function diamondPantographAt(m: MeshBuilder, x: number, roof: number, top: numbe
   });
 }
 
-/** The pantograph car's collector stands 1.15 m behind its +X body end... a pantograph car pairs with the car ahead. */
-const PANTOGRAPH_D = 5.2;
 /** The raised collector's height: the game's contact wire, not the Shinkansen's own 5.0 m one. */
 export const SHINKANSEN0_WIRE = RAIL_COLLECTOR_TOP;
 
-function drawCar(coach: Coach, L: Livery, car: Shinkansen0Car, X: (d: number) => number, gangway: boolean, pantograph = car === "pantographCar"): void {
-  const m = coach.m;
-  const end = isEnd(car);
-  const p = end ? endProfile(L) : middleProfile(L, car);
-  const lay = layout(car);
-  // the doors' leaf boxes, the doorways into the car's cabin (doors.ts)
-  const leaves: SliceDoorway[] = [1, -1].flatMap((s) =>
-    lay.doors.filter((o) => onSide(o, s)).map(({ d: [a, b] }) => ({ s, d0: a + LEAF_INSET, d1: b - LEAF_INSET, y0: DOOR_Y[0] + LEAF_INSET, y1: DOOR_Y[1] - LEAF_INSET })),
-  );
+function drawCar(coach: Coach, livery: Shinkansen0Livery, car: Shinkansen0Car, X: (d: number) => number, gangway: boolean, pantograph = car === "pantographCar"): void {
+  const m = coach.m, L = LIVERIES[livery];
+  const end = isEnd(car), length = bodyLength(car), from = end ? JOIN : 0;
+  const lay: CarLayout = carLayout(car, L.build);
+  const edges = L.stripes.flatMap(([a, b]) => [a, b]);
+  const p = carBody(length, edges);
+  // the test train's end car has the crew door alone: it opens there, elsewhere it is drawn shut
+  const crewOpens = end && lay.doors.length === 0;
+  const doors: Array<{ d: Pt; y: Pt }> = crewOpens ? [{ d: [CREW[0] - LEAF_INSET, CREW[1] + LEAF_INSET], y: [CREW_Y[0] - LEAF_INSET, CREW_Y[1] + LEAF_INSET] }] : lay.doors.map((d) => ({ d, y: DOOR_Y }));
+  const pane: { y: Pt; inset: number } = crewOpens ? { y: [2.2, 2.88], inset: 0.13 } : L.build === "large" ? { y: [2.42, 2.98], inset: 0.2 } : { y: [2.22, 2.95], inset: 0.24 };
+  // the leaves' boxes, the doorways into the cabin (doors.ts)
+  const leaves: SliceDoorway[] = [1, -1].flatMap((s) => doors.map(({ d, y }) => ({ s, d0: d[0] + LEAF_INSET, d1: d[1] - LEAF_INSET, y0: y[0] + LEAF_INSET, y1: y[1] - LEAF_INSET })));
   m.scope("body", () => {
-    m.scope("shell", () => shell(m, L, p, X, end, leaves));
+    m.scope("shell", () => {
+      // open 2 mm beyond each leaf, under its frame
+      const cut = crewOpens ? [] : leaves.map((o) => ({ s: o.s, d0: o.d0 - 0.002 - from, d1: o.d1 + 0.002 - from, y0: o.y0 - 0.002, y1: o.y1 + 0.002 }));
+      const [e0, edge] = [arcPoint(1)[1], arcPoint(2)[1]];
+      drawShell(m, carBody(length - from, edges), (d) => X(d + from), (_, k) => edgeMat(L, k), () => [[BODY.A - 0.02, e0, "body"], [e0, edge, L.roofEdge], [edge, BODY.C, "roof"]], cut);
+    });
     for (const s of [1, -1])
       m.scope(s > 0 ? "right side" : "left side", () => {
-        m.scope("doors", () => lay.doors.filter((o) => onSide(o, s)).forEach(({ d: [a, b] }, i) => m.scope(`door ${i + 1}`, () => sideDoor(m, L, p, X, s, a, b))));
-        m.scope("windows", () => lay.windows.filter((o) => onSide(o, s)).forEach(({ d: [a, b] }, i) => m.scope(`window ${i + 1}`, () => sideWindow(m, p, X, s, a, b))));
-        if (end) m.scope("stripe ends", () => stripeEnds(m, L, p, X, s));
-        m.scope("running number", () => sideLettering(m, p, X, s, SHINKANSEN0_NUMBERS[car], end ? 8.9 : p.length - 1.75, 1.42, 0.1, "lettering"));
-        if (lay.clover) m.scope("green emblems", () => lay.clover!.forEach((d) => clover(m, p, X, s, d, 2.85)));
+        m.scope("doors", () => doors.forEach(({ d, y }, i) => m.scope(`door ${i + 1}`, () => sideDoor(m, L, p, X, s, d, y, pane))));
+        m.scope("windows", () => lay.windows.forEach((w, i) => m.scope(`window ${i + 1}`, () => sideWindow(m, p, X, s, w, PANE_Y[L.build], L.build === "large" ? "frame" : "doorSeam"))));
+        if (lay.hatches) m.scope("service hatch", () => lay.hatches!.forEach((d) => hatch(m, p, X, s, d)));
+        m.scope("marks", () => sideMarks(m, p, X, s, lay));
+        // the low panel in the side of the end car, its joint alone
+        if (end && L.build === "large") m.scope("panel", () => hatch(m, p, X, s, [11.76, 12.73], 1.12, 1.97));
+        const number = SHINKANSEN0_NUMBERS[livery][car];
+        if (number && !end) m.scope("running number", () => sideLettering(m, p, X, s, number, 1.62, 1.42, 0.1, "lettering"));
+        if (livery === "doctorYellow" && end) m.scope("car plate", () => { sidePanel(m, p, X, s, "band", 5.28, 5.5, 2.92, 3.13, 0.006, 0.004); sideLettering(m, p, X, s, "7", 5.39, 2.95, 0.15, "lettering2", 0.01, 0.022); });
+        if (lay.clover) m.scope("green emblems", () => lay.clover!.forEach((d) => clover(m, p, X, s, d)));
       });
     // its windows seen from inside, their glass
-    const panes = [1, -1].flatMap((s) => lay.windows.filter((o) => onSide(o, s)).map(({ d: [a, b] }) => ({ s, d0: a + 0.05, d1: b - 0.05, y0: WIN[0] + 0.05, y1: WIN[1] - 0.05 })));
-    sliceCabin(m, p, X, end ? NOSE_LEN : 0, p.length, leaves, panes);
+    const panes = [1, -1].flatMap((s) => lay.windows.map(([a, b]): SliceDoorway => ({ s, d0: a, d1: b, y0: PANE_Y[L.build][0], y1: PANE_Y[L.build][1] })));
+    sliceCabin(m, p, X, crewOpens ? 4.36 : from, length, leaves, panes);
   });
-  if (end) m.scope("nose", () => drawNose(m, p, X));
+  if (end) m.scope("nose", () => paintedNose(m, L, X, crewOpens, livery));
   else m.scope("front end", () => innerEnd(m, X, 1, 0, gangway));
-  m.scope("rear end", () => innerEnd(m, X, -1, p.length, gangway));
+  m.scope("rear end", () => innerEnd(m, X, -1, length, gangway));
   m.scope("roof equipment", () => {
-    // the row of ventilators along the crown
-    const vents = end ? [10.5, 13.5, 16.5, 19.5, 22.5] : [3.0, 6.5, 10.0, 13.5, 17.0, 20.5];
-    m.scope("ventilators", () => vents.forEach((d, i) => m.scope(`ventilator ${i + 1}`, () => {
-      const x = X(d);
-      block(m, "vent", x - 0.3, x + 0.3, SHINKANSEN0_HEIGHT - 0.04, SHINKANSEN0_HEIGHT + 0.1, -0.22, 0.22);
-    })));
-    if (pantograph)
-      m.scope("pantographs", () => m.scope("pantograph", () => diamondPantograph(m, X(PANTOGRAPH_D), SHINKANSEN0_HEIGHT - 0.05, SHINKANSEN0_WIRE)));
-  });
-  m.scope("running gear", () => {
-    shinkansen0Bogies(car).forEach((d, i) => m.scope(`bogie ${i + 1}`, () => unitBogie(coach, X(d), { wb: SHINKANSEN0_WHEELBASE, r: WHEEL_R, motor: true, top: 1.0, frame: 1.0 })));
-    m.scope("underframe", () => {
-      const [b1, b2] = shinkansen0Bogies(car);
-      for (const [a, b] of [[b1 + 2.2, b1 + 6.4], [b1 + 7.0, b2 - 7.0], [b2 - 6.4, b2 - 2.2]] as const) block(m, "equipment", ...([X(b), X(a)] as [number, number]), 0.6, 1.0, -1.15, 1.15);
-    });
-  });
-}
-
-/** The end car's nose: the headlights in their round housings, the windscreen and the cab's side windows on the lofted surface, the plough's ridge. */
-function drawNose(m: MeshBuilder, p: Profile, X: (d: number) => number): void {
-  m.scope("headlights", () => {
-    for (const s of [1, -1])
-      m.scope(s > 0 ? "right lamp" : "left lamp", () => {
-        surfaceDisc(m, p, X, 1.7, 1.78, s, "chrome", 0.29, 0.004, 0.05);
-        surfaceDisc(m, p, X, 1.7, 1.78, s, "lampGlass", 0.24, 0.016, 0.005);
-        surfaceDisc(m, p, X, 1.7, 1.66, s, "lampRed", 0.06, 0.022, 0.004, 10);
-      });
-  });
-  m.scope("windscreen", () => {
-    // the two front panes either side of the centre pillar, then the corner and side windows behind the next pillar
-    for (const sd of [1, -1]) {
-      crownPane(m, p, X, sd, "rubber", [4.36, 5.6], [0, 1.07], 0.006);
-      crownPane(m, p, X, sd, "cabGlass", [4.44, 5.52], [0.07, 1.0], 0.012);
+    roofCowl(m, X, end, length);
+    if (pantograph) {
+      pantographShield(m, X);
+      m.scope("pantographs", () => m.scope("pantograph", () => diamondPantograph(m, X(PANTOGRAPH_D), SHINKANSEN0_HEIGHT - 0.03, SHINKANSEN0_WIRE)));
     }
   });
-  m.scope("side windows", () => {
-    for (const sd of [1, -1]) {
-      crownPane(m, p, X, sd, "rubber", [5.1, 6.65], [1.11, 1.47], 0.006);
-      crownPane(m, p, X, sd, "cabGlass", [5.18, 6.57], [1.17, 1.43], 0.012);
-    }
-  });
-  m.scope("plough ridge", () => block(m, "apron", X(1.9), X(0.6), 0.2, 0.3, -0.05, 0.05));
+  const bogies = shinkansen0Bogies(car);
+  m.scope("skirts", () => skirts(m, X, end ? 4.35 : 0, length, bogies));
+  m.scope("running gear", () => bogies.forEach((d, i) => m.scope(`bogie ${i + 1}`, () => m.bogie(() => drawBogie(m, X(d))))));
 }
 
 // --- the train ------------------------------------------------------------------------------
@@ -592,9 +392,9 @@ export function shinkansen0Train(n: number): Shinkansen0Slot[] {
 const BELLOWS: Array<[number, number]> = [[-0.78, 1.2], [0.78, 1.2], [0.78, 3.3], [0.66, 3.42], [-0.66, 3.42], [-0.78, 3.3]];
 const MAX_BEND_DEG = 10;
 
-function train(n: number, L: Livery): MeshBuilder {
+function train(n: number, livery: Shinkansen0Livery): MeshBuilder {
   const cars = shinkansen0Train(n);
-  const coach = new Coach({ ...PALETTE, ...L.palette }, 0);
+  const coach = new Coach({ ...PALETTE, ...LIVERIES[livery].palette }, 0);
   const m = coach.m;
   const sections = cars.map((slot, k) => {
     const cx = (slot.lo + slot.hi) / 2;
@@ -605,7 +405,7 @@ function train(n: number, L: Livery): MeshBuilder {
     return {
       x0: slot.lo + SHINKANSEN0_GAP,
       x1: slot.hi - (k === 0 ? 0 : SHINKANSEN0_GAP),
-      draw: () => m.scope(`car ${k + 1}`, () => (slot.turned ? m.turned(cx, () => drawCar(coach, L, slot.car, X, false)) : drawCar(coach, L, slot.car, X, false, slot.pantograph))),
+      draw: () => m.scope(`car ${k + 1}`, () => (slot.turned ? m.turned(cx, () => drawCar(coach, livery, slot.car, X, false)) : drawCar(coach, livery, slot.car, X, false, slot.pantograph))),
     };
   });
   articulate({ m }, sections, COUPLER_Y, { profile: BELLOWS, folds: 4, depth: 0.03 }, MAX_BEND_DEG, cars.slice(0, -1).map((slot) => slot.lo));
@@ -614,13 +414,13 @@ function train(n: number, L: Livery): MeshBuilder {
 
 export function shinkansen0(params?: ParamValues): MeshBuilder {
   const p = resolveParams(SHINKANSEN0_PARAMS, params);
-  const L = LIVERIES[p.livery as Shinkansen0Livery];
+  const livery = p.livery as Shinkansen0Livery;
   const unit = p.unit as Shinkansen0Unit;
-  if (unit === "train") return train(Number(p.cars), L);
-  const coach = new Coach({ ...PALETTE, ...L.palette }, 0);
+  if (unit === "train") return train(Number(p.cars), livery);
+  const coach = new Coach({ ...PALETTE, ...LIVERIES[livery].palette }, 0);
   const len = shinkansen0Length(unit);
   const front = isEnd(unit) ? 0 : SHINKANSEN0_GAP;
-  drawCar(coach, L, unit, (d) => len / 2 - front - d, true);
+  drawCar(coach, livery, unit, (d) => len / 2 - front - d, true);
   return coach.m;
 }
 
@@ -632,28 +432,40 @@ export const SHINKANSEN0_LOD = 500;
 function carLod(L: Livery, car: Shinkansen0Car, X: (d: number) => number, cx: number, turned: boolean, section: number | undefined, inside: { front: boolean; rear: boolean }): { body: UnitBody; parts: LodPart[] } {
   const end = isEnd(car);
   const T = (x: number) => (turned ? 2 * cx - x : x);
-  const p = end ? endProfile(L) : middleProfile(L, car);
-  const band = L.stripes.find(([, , mat]) => mat === "band")!;
-  const side: LodBand[] = [[0.55, 1.0, "skirt"], [1.0, band[0], "body"], [band[0], band[1], "band"], [band[1], SHOULDER, "body"], [SHOULDER, SHINKANSEN0_HEIGHT, "roof"]];
-  const hw: Array<readonly [number, number]> = [[0.55, 0.88 * W], [1.0, 0.95 * W], [BELLY, W], [SHOULDER, W * LEAN], [3.6, 1.1], [SHINKANSEN0_HEIGHT, 0.35]];
-  const flat = (d: number, hidden: boolean) => ({ tip: [[0.55, X(d)]] as Array<readonly [number, number]>, ...(hidden ? { hidden: true } : {}) });
-  const glass = layout(car).windows.filter((o) => onSide(o, 1)).map((o) => o.d);
-  const boxes = glass.map(([a, b]) => ({ x0: X(b), x1: X(a), y0: WIN[0], y1: WIN[1] }));
+  const length = bodyLength(car), W = BODY.W;
+  const y0 = SKIRT.y, roofY = arcPoint(2)[1];
+  const paint = (stripes: ReadonlyArray<readonly [number, number, string]>): LodBand[] => {
+    const out: LodBand[] = [[y0, BODY.A, "skirt"]];
+    let from: number = BODY.A;
+    for (const [a, b, mat] of stripes) { if (a > from + 1e-6) out.push([from, a, "body"]); out.push([a, b, mat]); from = b; }
+    out.push([from, roofY, "body"], [roofY, BODY.C, "roof"]);
+    return out;
+  };
+  // the line at the roof's edge is too thin to see from afar
+  const side = paint(L.stripes.filter(([a]) => a < 3.2));
+  const hw: Array<readonly [number, number]> = [[y0, SKIRT.w], [BODY.A, W * BODY.wa], [roofY, W * BODY.lean], [BODY.C, 0.62]];
+  const flat = (d: number, hidden: boolean) => ({ tip: [[y0, X(d)]] as Array<readonly [number, number]>, ...(hidden ? { hidden: true } : {}) });
+  const [w0, w1] = PANE_Y[L.build];
+  const boxes = carLayout(car, L.build).windows.map(([a, b]) => ({ x0: X(b), x1: X(a), y0: w0, y1: w1 }));
+  const front = L.fronts[L.fronts.length - 1]!.lo[0]![0] + 0.3;
+  // the nose turns at heights where the sides' paint changes: the bullet up to the band's foot, the bonnet, the windscreen
+  const [BAND0, BAND1] = L.build === "test" ? [2.05, 3.0] : [2.17, 2.99];
   let body: UnitBody = {
-    y0: 0.55,
+    y0,
     hw,
     side,
     roof: "roof",
     front: end
       ? {
-          tip: [[0.55, X(0.6)], [1.05, X(0.12)], [TIP_Y, X(0)], [2.16, X(NOSE_CAP)], [2.48, X(2.0)], [2.8, X(4.3)], [3.66, X(5.6)], [SHINKANSEN0_HEIGHT, X(7.8)]],
-          setback: [[0.55, 2.4], [TIP_Y, 3.6], [2.8, 3.0], [SHINKANSEN0_HEIGHT, 1.2]],
-          paint: [[0.55, 1.05, "apron"], [1.05, SHINKANSEN0_HEIGHT, "body"]],
-          windows: [{ u: [-1.0, 1.0], y: [2.9, 3.58], mat: LOD_GLASS }],
+          // the plough's middle, the bullet, the bonnet, the windscreen and the cab's roof
+          tip: [[y0, X(0.1)], [BODY.A, X(0.1)], [BAND0, X(0.08)], [BAND1, X(2.0)], [roofY, X(2.72)], [BODY.C, X(4.2)]],
+          setback: [[y0, 1.7], [BODY.A, 1.9], [BAND0, 2.1], [BAND1, 1.2], [roofY, 0.8], [BODY.C, 0.8]],
+          paint: [[y0, BODY.A, "plough"], [BODY.A, BODY.C, "body"]],
+          windows: [{ u: [-1.05, 1.05], y: [3.13, 3.55], mat: LOD_GLASS }],
         }
       : flat(0, inside.front),
-    rear: flat(p.length, inside.rear),
-    ...(end ? { cabs: [{ x0: Math.min(X(L.from), X(0)), x1: Math.max(X(L.from), X(0)), side: [[0.55, 1.0, "skirt"], [1.0, SHOULDER, "body"], [SHOULDER, SHINKANSEN0_HEIGHT, "roof"]] as LodBand[] }] } : {}),
+    rear: flat(length, inside.rear),
+    ...(end ? { cabs: [{ x0: Math.min(X(front), X(0)), x1: Math.max(X(front), X(0)), side: paint([]) }] } : {}),
     windows: sideGlass(boxes, 0.6),
     ...(section !== undefined ? { section } : {}),
   };
@@ -669,7 +481,7 @@ function carLod(L: Livery, car: Shinkansen0Car, X: (d: number) => number, cx: nu
  * The 0 series for distant views (lodUnits.ts): the body's section with the
  * apron or skirt, the body colour and the window band; the end car's nose as the
  * centre line rising from the plough over the dome and the bonnet into the
- * windscreen; the window band and the bogies (no pantograph). The train keeps the full model's sections, 100 triangles a car, 300 at
+ * windscreen; the window band and the bogies (no pantograph). The train keeps the full model's sections, 100 triangles a car, 500 at
  * most.
  */
 export function shinkansen0Lod(params?: ParamValues): MeshBuilder {
