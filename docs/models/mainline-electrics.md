@@ -1,7 +1,7 @@
 # Mainline electric locomotives from vlakosimdb
 
 **Covers** - `veh-cd-180` (CD 180 / 181 / 182), `veh-dnt-184-5` (DNT 184.5), `veh-db-111` (DB 111), `proc-vehicle-db-e10` (DB E 10 / 110, built from photographs), `veh-dr-243` (DR 243 / DB 143 / 112), `veh-obb-1012` and `veh-obb-1040`: what each design covers, the data-driven box-cab builder they share, the native comparison, deviations, what was left out and the tests. The DB 180 is a livery of `veh-cd-263` ([loco-liveries.md](loco-liveries.md)).
-**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/dnt184.ts`, `generator/dnt184Body.ts`, `generator/dnt184Under.ts`, `generator/db111.ts`, `generator/db111Body.ts`, `generator/db111Under.ts`, `generator/dbE10.ts`, `generator/dbE10Body.ts`, `generator/dbE10Under.ts`, `generator/dr243.ts`, `generator/obb1012.ts`, `generator/obb1012Body.ts`, `generator/obb1012Under.ts`, `generator/obb1040.ts`, `generator/obb1040Body.ts`, `generator/obb1040Under.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `test/face-obb-1012.test.ts`, `test/face-obb-1040.test.ts`, `test/face-db111.test.ts`, `test/face-db-e10.test.ts`, `test/face-dnt184.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/db-e10/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
+**Code** - `generator/mainlineElectrics.ts` (`MAINLINE_ELECTRICS`), `generator/boxLocoKit.ts`, `generator/cd181.ts`, `generator/dnt184.ts`, `generator/dnt184Body.ts`, `generator/dnt184Under.ts`, `generator/db111.ts`, `generator/db111Body.ts`, `generator/db111Under.ts`, `generator/dbE10.ts`, `generator/dbE10Body.ts`, `generator/dbE10Under.ts`, `generator/dr243.ts`, `generator/dr243Body.ts`, `generator/dr243Under.ts`, `generator/obb1012.ts`, `generator/obb1012Body.ts`, `generator/obb1012Under.ts`, `generator/obb1040.ts`, `generator/obb1040Body.ts`, `generator/obb1040Under.ts`, `generator/mainlineComparison.ts`, `generator/mainlineReport.ts`, `test/mainlineElectrics.test.ts`, `test/face-obb-1012.test.ts`, `test/face-obb-1040.test.ts`, `test/face-db111.test.ts`, `test/face-db-e10.test.ts`, `test/face-dnt184.test.ts`, `assets/cd-181/`, `assets/dnt-184/`, `assets/db-111/`, `assets/db-e10/`, `assets/dr-243/`, `assets/obb-1012/`, `assets/obb-1040/`
 **See also** - [vehicles.md](vehicles.md), [parameters.md](parameters.md), [cz-electrics.md](cz-electrics.md) (the kit this builds on), [loco-liveries.md](loco-liveries.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md)
 
 ## The designs
@@ -25,10 +25,10 @@ build functions for the JS models). A `livery` value names its vlakosimdb model;
 | `proc-vehicle-db-e10` | `stahlblau` (default) | - (photographs) | 110 145-0 | steel blue (RAL 5011) over black, the light waist strip, single lamps, horizontal louvres |
 | | `orientrot` | - | 110 228-4 | orient red (1987), the pointed white bib under the windscreens, ending between the lamps |
 | | `verkehrsrot` | - | 110 166-6 | traffic red (1997), grey below 1.46 m and round the ventilators, the white field and badge between the lamps |
-| `veh-dr-243` | `dr243` (default) | `dr_243` | 243 864-6 | DR red with the white line |
+| `veh-dr-243` | `dr243` (default) | `dr_243` | 243 864-6 | DR red with the white band |
 | | `db143` | `db_143` | 143 617-9 | S-Bahn orange, white and yellow |
 | | `db143vr` | `db_143vr` | 143 837-3 | verkehrsrot, grey frame, the white band across the ends |
-| | `db112` | `db_112` | 112 139-1 | red, the white chevron under the windscreens; 8.4 m pivots |
+| | `db112` | `db_112` | 112 171-4 | orient red, the white bib under the windscreens, one lamp a side; 8.4 m pivots |
 | `veh-obb-1012` | - | `obb 1012` | 1012 001-2 | white, the red machine room and cab sweeps |
 | `veh-obb-1040` | - | `obb_1040` | 1040 013-3 | blood orange with the cream line |
 
@@ -43,7 +43,7 @@ whose bogie pivots stand 8.4 m apart instead of 8.5 m.
 | `veh-dnt-184-5` | 20.346 m | 19.3 m | 2 x 5.5 m (Bo'Bo'Bo') | 3.2 m | 1.25 m | single-arm | 15,800 |
 | `veh-db-111` | 16.75 m | 15.5 m | 7.9 m | 3.4 m | 1.25 m | single-arm | 15,900 to 16,000 |
 | `proc-vehicle-db-e10` | 16.49 m | 15.2 m | 7.9 m | 3.4 m | 1.25 m | diamond (DBS 54) | 15,400 to 15,900 |
-| `veh-dr-243` | 16.64 m | 15.4 m | 8.5 / 8.4 m | 3.3 m | 1.25 m | single-arm | 12,900 to 13,100 |
+| `veh-dr-243` | 16.64 m | 15.4 m | 8.5 / 8.4 m | 3.3 m | 1.25 m | single-arm | 14,700 to 15,700 |
 | `veh-obb-1012` | 19.30 m | 18.4 m | 10.3 m | 2.8 m | 1.15 m | single-arm | 15,500 |
 | `veh-obb-1040` | 12.92 m | 11.5 m | 5.95 m | 3.1 m | 1.30 m | diamond | 15,900 |
 
@@ -72,7 +72,7 @@ the native mapping.
   grilles and the number plate, laid with `surfacePanel` so they follow the
   raked and curved ends - an item is cut at the end plan's corners at every
   height it spans, and paint is cut into slabs at the profile's kinks so a
-  slanted edge (the 112's chevron, the 1012's sweeps) stays on the skin;
+  slanted edge (a chevron, a sweep) stays on the skin;
 - **running gear** - the kit's two-axle `bogie`, or `bogie3` (three wheelsets on
   a long dipping plate frame) for the Co'Co' 180; the kit's `buffers`, or a centre coupler at
   `centreCoupler`'s height in their place (the metre-gauge MGB HGe 4/4 II,
@@ -107,8 +107,12 @@ the native mapping.
   standing out of the roof's edge, the sides' foot sweeping down to the buffers; both
   sides alike, six ventilators round one window. Each livery has its own lamps,
   ventilators and gutters. The later creased front ("Bugelfalte") is not drawn.
-- **DR 243 / DB 143 / 112**: the LEW body with rounded corners, the ribbed
-  machine room, three grilles along each roof edge, cab doors and windows.
+- **DR 243 / DB 143 / 112**: built from photographs, not by `buildBoxLoco` (`dr243Body.ts`,
+  `dr243Under.ts`): a flat face with a crease under the third headlamp, both panes in one
+  frame, big round lamps with the white outside and the red inside, the paint going on below
+  them round an open foot with the buffer beam and two separate ploughs; thirteen ribs, louvres
+  in the slanting roof edge, coil-sprung bogies. The native drawing has the lamps the other way
+  round and the front black below them; its landmarks name the photograph that contradicts each.
 - **OBB 1012**: built from photographs, not by `buildBoxLoco` (`obb1012Body.ts`,
   `obb1012Under.ts`): a blunt nose with rounded corners, a low windscreen under a
   deep dark brow, the emblem and number on the nose, small lamp clusters in the red
@@ -131,7 +135,7 @@ on the native BMPs (`assets/<folder>/native/landmarks.json`; the front at the
 +X end and the +Z side). `pnpm exec tsx generator/mainlineReport.ts` writes each
 folder's `COMPARISON.md`; the first run recorded `native/baseline.json`. Mean
 absolute errors at this revision: CD 181 0.34, DNT 184.5 2.62 (from photographs), DB 111 2.22 (also from photographs),
-DR 243 0.63, OBB 1012 4.95 (drawn from photographs, see above), OBB 1040 2.09 (also from photographs) percentage points; every box is
+DR 243 2.80 (also from photographs), OBB 1012 4.95 (drawn from photographs, see above), OBB 1040 2.09 (also from photographs) percentage points; every box is
 within its stated tolerance. A band seen on the end includes the side bands of
 the corners where the corners carry the side's paint.
 
