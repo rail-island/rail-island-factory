@@ -12,10 +12,18 @@
         21
       ],
       "nodes": [
-        "front-cab/face/windscreen/left-pane"
+        "body/front-cab/nose/fittings/windscreen/left-pane/seal",
+        "body/front-cab/nose/fittings/windscreen/left-pane/glass"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Rubber frame (rows 13 and 20, columns 1 and 14) and glass."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge.",
+      "photoBox": [
+        2.95,
+        13.4,
+        14.35,
+        21.1
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge."
     },
     {
       "id": "B01",
@@ -27,10 +35,18 @@
         21
       ],
       "nodes": [
-        "rear-cab/face/windscreen/left-pane"
+        "body/rear-cab/nose/fittings/windscreen/left-pane/seal",
+        "body/rear-cab/nose/fittings/windscreen/left-pane/glass"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Rubber frame (rows 13 and 20, columns 1 and 14) and glass."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge.",
+      "photoBox": [
+        2.95,
+        13.4,
+        14.35,
+        21.1
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge."
     },
     {
       "id": "F02",
@@ -42,10 +58,18 @@
         21
       ],
       "nodes": [
-        "front-cab/face/windscreen/right-pane"
+        "body/front-cab/nose/fittings/windscreen/right-pane/seal",
+        "body/front-cab/nose/fittings/windscreen/right-pane/glass"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge.",
+      "photoBox": [
+        15.65,
+        13.4,
+        27.05,
+        21.1
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge."
     },
     {
       "id": "B02",
@@ -57,10 +81,18 @@
         21
       ],
       "nodes": [
-        "rear-cab/face/windscreen/right-pane"
+        "body/rear-cab/nose/fittings/windscreen/right-pane/seal",
+        "body/rear-cab/nose/fittings/windscreen/right-pane/glass"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge.",
+      "photoBox": [
+        15.65,
+        13.4,
+        27.05,
+        21.1
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the panes end 0.27 m short of the cab's edge, the red pillar between; the BMP draws them to the edge."
     },
     {
       "id": "F03",
@@ -72,7 +104,7 @@
         12
       ],
       "nodes": [
-        "front-cab/face/headlight/housing"
+        "body/front-cab/headlight/rim"
       ],
       "tolerancePixels": 1.5,
       "uncertainty": "Native pixel edge estimate; +/- one pixel. The headlight on the roof's slope."
@@ -87,7 +119,7 @@
         12
       ],
       "nodes": [
-        "rear-cab/face/headlight/housing"
+        "body/rear-cab/headlight/rim"
       ],
       "tolerancePixels": 1.5,
       "uncertainty": "Native pixel edge estimate; +/- one pixel. The headlight on the roof's slope."
@@ -102,10 +134,17 @@
         23
       ],
       "nodes": [
-        "body/shell/front/band-4"
+        "body/front-cab/nose/fittings/belt"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 2.7 .. 2.9 m (the bright strip)."
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the bright belt lies at 2.63 .. 2.79 m, a pixel under the BMP's.",
+      "photoBox": [
+        0.0,
+        22.1,
+        30.0,
+        23.7
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the bright belt lies at 2.63 .. 2.79 m, a pixel under the BMP's."
     },
     {
       "id": "B04",
@@ -117,10 +156,17 @@
         23
       ],
       "nodes": [
-        "body/shell/rear/band-4"
+        "body/rear-cab/nose/fittings/belt"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 2.7 .. 2.9 m (the bright strip)."
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the bright belt lies at 2.63 .. 2.79 m, a pixel under the BMP's.",
+      "photoBox": [
+        0.0,
+        22.1,
+        30.0,
+        23.7
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the bright belt lies at 2.63 .. 2.79 m, a pixel under the BMP's."
     },
     {
       "id": "F05",
@@ -132,10 +178,17 @@
         32
       ],
       "nodes": [
-        "body/shell/front/band-2"
+        "body/front-cab/nose/fittings/ledge"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.8 .. 2.4 m (yellow)."
+      "uncertainty": "Photographs of 781 529: no yellow band on the face, the ledge over the lamps is its one yellow part.",
+      "photoBox": [
+        0.3,
+        32.78,
+        29.7,
+        33.33
+      ],
+      "photoNote": "Photographs of 781 529: no yellow band on the face, the ledge over the lamps is its one yellow part."
     },
     {
       "id": "B05",
@@ -147,10 +200,17 @@
         32
       ],
       "nodes": [
-        "body/shell/rear/band-2"
+        "body/rear-cab/nose/fittings/ledge"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.8 .. 2.4 m (yellow)."
+      "uncertainty": "Photographs of 781 529: no yellow band on the face, the ledge over the lamps is its one yellow part.",
+      "photoBox": [
+        0.3,
+        32.78,
+        29.7,
+        33.33
+      ],
+      "photoNote": "Photographs of 781 529: no yellow band on the face, the ledge over the lamps is its one yellow part."
     },
     {
       "id": "F06",
@@ -162,7 +222,7 @@
         36
       ],
       "nodes": [
-        "front-cab/face/lamps/head-lamp"
+        "body/front-cab/nose/fittings/lamps/head-lamp"
       ],
       "tolerancePixels": 1.5,
       "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp."
@@ -177,7 +237,7 @@
         36
       ],
       "nodes": [
-        "rear-cab/face/lamps/head-lamp"
+        "body/rear-cab/nose/fittings/lamps/head-lamp"
       ],
       "tolerancePixels": 1.5,
       "uncertainty": "Native pixel edge estimate; +/- one pixel. White lamp."
@@ -192,7 +252,7 @@
         36
       ],
       "nodes": [
-        "front-cab/face/lamps/head-lamp-2"
+        "body/front-cab/nose/fittings/lamps/head-lamp-2"
       ],
       "tolerancePixels": 1.5,
       "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -207,7 +267,7 @@
         36
       ],
       "nodes": [
-        "rear-cab/face/lamps/head-lamp-2"
+        "body/rear-cab/nose/fittings/lamps/head-lamp-2"
       ],
       "tolerancePixels": 1.5,
       "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -222,7 +282,7 @@
         37
       ],
       "nodes": [
-        "front-cab/face/number-plate"
+        "body/front-cab/nose/fittings/number-plate"
       ],
       "tolerancePixels": 1.3,
       "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -237,7 +297,7 @@
         37
       ],
       "nodes": [
-        "rear-cab/face/number-plate"
+        "body/rear-cab/nose/fittings/number-plate"
       ],
       "tolerancePixels": 1.3,
       "uncertainty": "Native pixel edge estimate; +/- one pixel."
@@ -252,10 +312,10 @@
         42
       ],
       "nodes": [
-        "front-cab/lower-end/right-buffer/head"
+        "front-end-gear/right-buffer/head"
       ],
       "tolerancePixels": 3.5,
-      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing and 1.03 m height (deliberate mechanical constraint)."
+      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing (deliberate mechanical constraint), the head 0.45 by 0.35 m from photographs."
     },
     {
       "id": "B09",
@@ -267,10 +327,10 @@
         42
       ],
       "nodes": [
-        "rear-cab/lower-end/right-buffer/head"
+        "rear-end-gear/right-buffer/head"
       ],
       "tolerancePixels": 3.5,
-      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing and 1.03 m height (deliberate mechanical constraint)."
+      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing (deliberate mechanical constraint), the head 0.45 by 0.35 m from photographs."
     },
     {
       "id": "F10",
@@ -282,10 +342,10 @@
         42
       ],
       "nodes": [
-        "front-cab/lower-end/left-buffer/head"
+        "front-end-gear/left-buffer/head"
       ],
       "tolerancePixels": 3.5,
-      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing and 1.03 m height (deliberate mechanical constraint)."
+      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing (deliberate mechanical constraint), the head 0.45 by 0.35 m from photographs."
     },
     {
       "id": "B10",
@@ -297,10 +357,10 @@
         42
       ],
       "nodes": [
-        "rear-cab/lower-end/left-buffer/head"
+        "rear-end-gear/left-buffer/head"
       ],
       "tolerancePixels": 3.5,
-      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing and 1.03 m height (deliberate mechanical constraint)."
+      "uncertainty": "Native buffer frames; the model keeps the standard 1.75 m buffer spacing (deliberate mechanical constraint), the head 0.45 by 0.35 m from photographs."
     },
     {
       "id": "F11",
@@ -312,10 +372,17 @@
         46
       ],
       "nodes": [
-        "front-cab/lower-end/plough"
+        "front-end-gear/plough"
       ],
-      "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The plough, 0.4 .. 0.8 m in the BMP; the model's reaches 0.85 m under the beam."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the skirt runs from the body's foot and the plough under it down to 0.17 m; the BMP draws 0.4 .. 0.8 m.",
+      "photoBox": [
+        0.25,
+        34.8,
+        29.75,
+        48.3
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the skirt runs from the body's foot and the plough under it down to 0.17 m; the BMP draws 0.4 .. 0.8 m."
     },
     {
       "id": "B11",
@@ -327,10 +394,17 @@
         46
       ],
       "nodes": [
-        "rear-cab/lower-end/plough"
+        "rear-end-gear/plough"
       ],
-      "tolerancePixels": 1.5,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The plough, 0.4 .. 0.8 m in the BMP; the model's reaches 0.85 m under the beam."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the skirt runs from the body's foot and the plough under it down to 0.17 m; the BMP draws 0.4 .. 0.8 m.",
+      "photoBox": [
+        0.25,
+        34.8,
+        29.75,
+        48.3
+      ],
+      "photoNote": "Photographs (photo-lokomotiva-t679-1.jpg and photo-csd-t-679-1600.jpg): the skirt runs from the body's foot and the plough under it down to 0.17 m; the BMP draws 0.4 .. 0.8 m."
     },
     {
       "id": "R01",
@@ -342,10 +416,17 @@
         21
       ],
       "nodes": [
-        "sides/right-side/left-cab/cab-window"
+        "body/sides/right-side/rear-end/cab-window"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The cab's sliding window, two panes."
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): the cab window 0.15 m further from the end than drawn.",
+      "photoBox": [
+        12.55,
+        15.6,
+        21.55,
+        21.4
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): the cab window 0.15 m further from the end than drawn."
     },
     {
       "id": "R02",
@@ -357,7 +438,7 @@
         21
       ],
       "nodes": [
-        "sides/right-side/left-cab/door/window"
+        "body/sides/right-side/rear-end/door/window"
       ],
       "tolerancePixels": 1.3,
       "uncertainty": "Native pixel edge estimate; +/- one pixel. The door's window."
@@ -372,10 +453,17 @@
         20
       ],
       "nodes": [
-        "sides/right-side/windows/window-1"
+        "body/sides/right-side/windows/window-1"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window; glass columns c+1..c+6 of the 8 px drawing."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m.",
+      "photoBox": [
+        31.9,
+        15.75,
+        40.6,
+        21.85
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m."
     },
     {
       "id": "R04",
@@ -387,10 +475,17 @@
         20
       ],
       "nodes": [
-        "sides/right-side/windows/window-2"
+        "body/sides/right-side/windows/window-2"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window; glass columns c+1..c+6 of the 8 px drawing."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m.",
+      "photoBox": [
+        47.5,
+        15.75,
+        56.2,
+        21.85
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m."
     },
     {
       "id": "R05",
@@ -402,10 +497,17 @@
         20
       ],
       "nodes": [
-        "sides/right-side/windows/window-3"
+        "body/sides/right-side/windows/window-3"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window; glass columns c+1..c+6 of the 8 px drawing."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m.",
+      "photoBox": [
+        58.2,
+        15.75,
+        66.9,
+        21.85
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m."
     },
     {
       "id": "R06",
@@ -417,10 +519,17 @@
         20
       ],
       "nodes": [
-        "sides/right-side/windows/window-4"
+        "body/sides/right-side/windows/window-4"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window; glass columns c+1..c+6 of the 8 px drawing."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m.",
+      "photoBox": [
+        68.7,
+        15.75,
+        77.4,
+        21.85
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m."
     },
     {
       "id": "R07",
@@ -432,10 +541,17 @@
         20
       ],
       "nodes": [
-        "sides/right-side/windows/window-5"
+        "body/sides/right-side/windows/window-5"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window; glass columns c+1..c+6 of the 8 px drawing."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m.",
+      "photoBox": [
+        78.95,
+        15.75,
+        87.6,
+        21.85
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m."
     },
     {
       "id": "R08",
@@ -447,10 +563,17 @@
         20
       ],
       "nodes": [
-        "sides/right-side/windows/window-6"
+        "body/sides/right-side/windows/window-6"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window; glass columns c+1..c+6 of the 8 px drawing."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m.",
+      "photoBox": [
+        89.4,
+        15.75,
+        98.1,
+        21.85
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m."
     },
     {
       "id": "R09",
@@ -462,10 +585,17 @@
         20
       ],
       "nodes": [
-        "sides/right-side/windows/window-7"
+        "body/sides/right-side/windows/window-7"
       ],
-      "tolerancePixels": 1.3,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. Machine-room window; glass columns c+1..c+6 of the 8 px drawing."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m.",
+      "photoBox": [
+        100.05,
+        15.75,
+        108.7,
+        21.85
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): panes 0.79 by 0.53 m with their pressed frame; the BMP draws 0.6 by 0.4 m."
     },
     {
       "id": "R10",
@@ -477,10 +607,17 @@
         26
       ],
       "nodes": [
-        "sides/right-side/radiator"
+        "body/sides/right-side/shutter"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The radiator louvres, two panels."
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): the shutter reaches down to 2.11 m, three panels.",
+      "photoBox": [
+        120.9,
+        15.4,
+        145.1,
+        28.9
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): the shutter reaches down to 2.11 m, three panels."
     },
     {
       "id": "R11",
@@ -492,13 +629,18 @@
         32
       ],
       "nodes": [
-        "body/shell/side-right/band-2",
-        "body/shell/cab-right/band-2",
-        "body/shell/front/band-2",
-        "body/shell/rear/band-2"
+        "body/sides/right-side/line",
+        "body/sides/right-side/shutter/line"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Livery band 1.8 .. 2.4 m (yellow) along the body."
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): a line 7 cm wide between the doors in place of the BMP's 0.6 m yellow band.",
+      "photoBox": [
+        30.7,
+        22.85,
+        145.1,
+        23.55
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): a line 7 cm wide between the doors in place of the BMP's 0.6 m yellow band."
     },
     {
       "id": "R12",
@@ -510,10 +652,17 @@
         7
       ],
       "nodes": [
-        "body/roof/engine-hatch"
+        "body/roof/engine-cover/dome"
       ],
-      "tolerancePixels": 1.5,
-      "uncertainty": "XML alongz 6.1 .. 9.6 m to 4.5 m; the BMP's roof edge rows 4..5."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-csd-t-679-1600.jpg): the cover over the engine from -2.9 to 1.2 m, ahead of the exhaust.",
+      "photoBox": [
+        58.6,
+        4.4,
+        100.0,
+        7.0
+      ],
+      "photoNote": "Photographs (photo-csd-t-679-1600.jpg): the cover over the engine from -2.9 to 1.2 m, ahead of the exhaust."
     },
     {
       "id": "R13",
@@ -527,8 +676,15 @@
       "nodes": [
         "underframe/fuel-tank"
       ],
-      "tolerancePixels": 3.2,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel. The BMP draws the tank from the frame (1.3 m); the model's tank hangs under the frame, 0.42 .. 1.0 m."
+      "tolerancePixels": 1.01,
+      "uncertainty": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): the tank and battery box 3.0 m long, 0.24 .. 1.2 m high.",
+      "photoBox": [
+        71.5,
+        38.0,
+        101.5,
+        47.6
+      ],
+      "photoNote": "Photographs (photo-781-529-cab-side.jpg and photo-781-529-radiator-side.jpg): the tank and battery box 3.0 m long, 0.24 .. 1.2 m high."
     }
   ]
 }
