@@ -17,10 +17,13 @@ const design = (species: Species) => TREES.find((d) => d.id === treeModelOf(spec
 const ref = baseline as Record<string, { tris: number }>;
 const KIT = SPECIES.filter((s) => s !== "oak");
 
+// Redrawn with leaves over every clump: the 2,000 triangles of a new tree at full detail.
+const REDRAWN = ["birch", "aspen", "hazel", "orchard", "scotspine", "willow"];
+
 describe.each(KIT)("the kit's %s", (species) => {
   // The shipped full and coarse allowances stay; low may grow 5%, within the family's 300.
   const budgets = {
-    high: ref[`${species}:high`]!.tris, low: Math.min(300, Math.floor(ref[`${species}:low`]!.tris * 1.05)),
+    high: REDRAWN.includes(species) ? 2000 : ref[`${species}:high`]!.tris, low: Math.min(300, Math.floor(ref[`${species}:low`]!.tris * 1.05)),
     coarse: ref[`${species}:coarse`]!.tris, max: 10000,
   };
   const values = (seed: string) => ({ ...treeModelOf(species).params, seed });
@@ -86,11 +89,12 @@ describe.each(KIT)("the kit's %s", (species) => {
         });
         expect(cores.length).toBeGreaterThan(0);
         const reach = level === "max" ? 1.15 : 1;
-        for (const leaf of foliage.filter((g) => g.count !== 60)) {
+        // (an apple, 8 faces, is checked below)
+        for (const leaf of foliage.filter((g) => g.count !== 60 && g.count !== 24)) {
           const base = [leaf.x(0), leaf.y(0), leaf.z(0)];
           const rooted = cores.some(({ c, r }) => Math.hypot(base[0]! - c[0]!, base[1]! - c[1]!, base[2]! - c[2]!) <= r * reach);
-          // Willow curtains hang by design: straight under a clump, never beside the crown.
-          const hanging = species === "willow" && cores.some(({ c, r }) => base[1]! < c[1]! && Math.hypot(base[0]! - c[0]!, base[2]! - c[2]!) <= r * 1.9);
+          // Willow curtains and a birch's twig tips hang by design: straight under a clump, never beside the crown.
+          const hanging = (species === "willow" || species === "birch") && cores.some(({ c, r }) => base[1]! < c[1]! && Math.hypot(base[0]! - c[0]!, base[2]! - c[2]!) <= r * 1.9);
           expect(rooted || hanging, `${level} seed ${seed}`).toBe(true);
         }
       }
@@ -125,4 +129,75 @@ describe.each(KIT)("the kit's %s", (species) => {
       expect(meshes.reduce((n, m) => n + m.geometry.getAttribute("position").count / 3, 0)).toBe(want);
     }
   }, 60_000);
+});
+
+describe("the redrawn species' own marks", () => {
+  const leafy = ["birch", "aspen", "hazel", "orchard", "scotspine", "willow"] as const;
+  // The bare dark cores these crowns once showed: at least twelve tufts of four leaves
+  // cover every clump at full detail.
+  it.each(leafy)("covers every clump of the %s with leaves", (species) => {
+    const { foliage } = treeParts(species, "high", treeOptions(species, { seed: "1" }));
+    const cores = foliage.filter((g) => g.count === 60).length, leaves = foliage.filter((g) => g.count === 6).length;
+    expect(leaves / cores).toBeGreaterThanOrEqual(12 * 4);
+  });
+
+  it("marks the birch's and aspen's bark at full and Max detail, just off the trunk", () => {
+    for (const species of ["birch", "aspen"] as const)
+      for (const seed of SEEDS)
+        for (const level of ["high", "max"] as const) {
+          const { trunk } = treeParts(species, level, treeOptions(species, { seed }));
+          const stem = trunk[0]!, dashes = trunk[trunk.length - 1]!;
+          expect(dashes.count / 6).toBeGreaterThanOrEqual(12);
+          expect(Math.max(...dashes.col!)).toBeLessThan(0.1);
+          const box = stem.box()!;
+          for (let i = 0; i < dashes.count; i++) {
+            expect(dashes.y(i)).toBeGreaterThan(0);
+            for (const [v, k] of [[dashes.x(i), 0], [dashes.z(i), 2]] as const) {
+              expect(v).toBeGreaterThan(box.min[k]! - 0.05);
+              expect(v).toBeLessThan(box.max[k]! + 0.05);
+            }
+          }
+        }
+  });
+
+  // The five palms once differed only by a turn and a little jitter.
+  it("grows five palms of different habits, each with coconuts in sight", () => {
+    const palms = SEEDS.map((seed) => treeParts("palm", "high", treeOptions("palm", { seed })).trunk);
+    const tips = palms.map(([stem]) => {
+      const top = stem!.box()!.max[1];
+      const ring = Array.from({ length: stem!.count }, (_, i) => [stem!.x(i), stem!.y(i), stem!.z(i)]).filter((p) => p[1]! > top - 0.3);
+      return { height: top, lean: Math.hypot(...[0, 2].map((k) => ring.reduce((n, p) => n + p[k]!, 0) / ring.length)) };
+    });
+    const heights = tips.map((t) => t.height), leans = tips.map((t) => t.lean);
+    expect(Math.max(...heights) / Math.min(...heights)).toBeGreaterThan(1.5);
+    expect(Math.max(...leans)).toBeGreaterThan(2);
+    expect(Math.min(...leans)).toBeLessThan(0.6);
+    for (const trunk of palms) {
+      const nuts = trunk.slice(2);
+      expect(nuts.length).toBeGreaterThanOrEqual(3);
+      // golden, not bark: far more red than blue
+      for (const n of nuts) expect(n.box()!.max[1] - n.box()!.min[1]).toBeGreaterThan(0.4);
+      for (const n of nuts) expect(n.col![0]! / n.col![2]!).toBeGreaterThan(1.5);
+    }
+  });
+
+  it("dresses the orchard tree in apples, blossom or leaves without changing its shape", () => {
+    const parts = (crown: string, seed = "1") => treeParts("orchard", "high", treeOptions("orchard", { crown, seed }));
+    const apples = (p: ReturnType<typeof parts>) => p.foliage.filter((g) => g.count === 24);
+    expect(treeOptions("orchard")).toEqual(treeOptions("orchard", { crown: "fruit" }));
+    for (const seed of SEEDS) {
+      const fruit = parts("fruit", seed), cores = fruit.foliage.filter((g) => g.count === 60).map((g) => g.box()!);
+      expect(apples(fruit)).toHaveLength(cores.length * 4);
+      // every apple sits among the leaves of a clump: none floats
+      for (const a of apples(fruit)) {
+        const b = a.box()!, c = [0, 1, 2].map((k) => (b.min[k]! + b.max[k]!) / 2);
+        expect(cores.some((q) => Math.hypot(...[0, 1, 2].map((k) => c[k]! - (q.min[k]! + q.max[k]!) / 2)) < (q.max[0] - q.min[0]) * 0.8)).toBe(true);
+      }
+    }
+    const blossom = parts("blossom"), leaves = parts("leaves");
+    expect(apples(blossom)).toHaveLength(0);
+    expect(blossom.foliage.map((g) => g.pos)).toEqual(leaves.foliage.map((g) => g.pos));
+    expect(blossom.foliage.map((g) => g.col)).not.toEqual(leaves.foliage.map((g) => g.col));
+    expect(() => treeOptions("orchard", { crown: "pears" })).toThrow();
+  });
 });
