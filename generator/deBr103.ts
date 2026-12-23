@@ -1,388 +1,171 @@
-// The DB class 103 express electric locomotive (proc-vehicle-db-103) on the box
-// locomotive kit (boxLocoKit.ts) with its own profile, measured on the reference
-// photographs (assets/db-103/SOURCES.md; docs/models/germany-trains.md):
+// The DB class 103 express electric locomotive (proc-vehicle-db-103): the
+// production batch with the longer cabs, 103 216 - 245, 20.2 m over the buffers,
+// drawn from photographs with fitted cameras (assets/db-103/SOURCES.md;
+// docs/models/germany-trains.md). The body is in deBr103Body.ts, what it stands
+// on in deBr103Under.ts; this file holds the liveries, the roof's equipment and
+// the distant model. Each livery is one photographed locomotive:
 //
-// - the low, rounded nose: upright below the waist, leaning back over the
-//   bonnet to the two-piece windscreen raked about 40 degrees, the cab roof a
-//   dome; in plan a slightly bowed face whose corners round 0.5 - 0.9 m back
-//   into the sides, so the windscreen's ends wrap into the corners;
-// - the section: the lower body upright down to a skirt at 0.86 m that hides
-//   the bogie frames, the upper walls leaning in above the waist;
-// - the side: the cab window and the cab door behind the cab joint, then the
-//   machine room's five bays of two windows each, the body joints;
-// - the lower headlights in teardrop housings standing out of the face, the top
-//   headlight, the number plate between the lower lamps; the buffers coming out
-//   of the red front (no buffer beam);
-// - the grey roof hood over the machine room with its louvres, the single-arm
-//   pantographs on tall insulators near the cabs, the Co'Co' bogies;
-// - three liveries: TEE (beige over purple red, the red stripe round the nose,
-//   the cream line over the grey skirt), orient red (the light grey bib) and
-//   traffic red (the white front band, the grey skirt).
-//
-// Only the production locomotives with the longer cab (103 216 - 245, 20.2 m
-// over the buffers) are drawn; the numbers are those of photographed ones.
+// - tee: 103 237-4 as delivered, beige over purple red, the stripe round the
+//   nose, the dark grey skirt with buffer fairings and the curved apron;
+// - orientRed: 103 228-3, all red with the light panel under the windscreen;
+// - trafficRed: 103 233-3, the grey skirt and the white band across the nose.
 
-import { ngon, type MeshBuilder, type MaterialSpec, type Ring } from "./meshBuilder.ts";
-import type { Vec3 } from "./meshCore.ts";
+import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
-import { boxLocoLod, buildBoxLoco, shellOf, type EndItem, type LocoSpec, type SideItem } from "./boxLocoKit.ts";
-import { c, kinks, lerpTable, onEnd, onSide, roundRect, setbackAt, surfacePanel, type ShellSpec } from "./czElectricKit.ts";
-import type { Band } from "./cd163.ts";
+import { KIT_PALETTE, c, singleArm, surfaceDecal, type Place } from "./czElectricKit.ts";
 import { enumParam } from "./emuParts.ts";
-import { letters, wordWidth } from "./letters.ts";
+import { block, side } from "./vehicleParts.ts";
+import { locoLod } from "./lodLocos.ts";
+import { BODY_PALETTE, BAYS, CROWN, FOOT, LINE, LOUVRE_ROWS, PROFILE, SCREEN, SECTION, TIP, WAIST, br103Body, type Br103Look } from "./deBr103Body.ts";
+import { HALF_BASE, PIVOT, UNDER_PALETTE, br103Under } from "./deBr103Under.ts";
 
-type Table = ReadonlyArray<readonly [number, number]>;
-
-/** Half the length over the buffers (20.2 m, 103 216 - 245). */
-const HALF = 10.1;
-/** The nose's foremost point (at the lower headlights), |x|. */
-const N = 9.48;
-/** The skirt's bottom: the shell's lowest edge on the sides and the ends. */
-const Y0 = 0.86;
-/** The cab roof's crown. */
-const CROWN = 3.81;
-/** The waist: the top of the red lower body on the sides. */
-const WAIST = 1.76;
-/** The red stripe round the nose (TEE). */
-const STRIPE: readonly [number, number] = [1.81, 1.94];
-/** The windscreen's sill and head. */
-const SCREEN: readonly [number, number] = [2.87, 3.42];
-/** The lower headlights: |z|, y. */
-const LAMP = { z: 0.88, y: 1.59 } as const;
-/** The cab's rear joint on the side, |x|. */
-const CAB_JOINT = 6.4;
-
-/** The nose's centre line [y, |x|], bottom first. */
-const TIP: Table = [
-  // the face nearly upright (about 6 degrees) from the skirt to the sill, the windscreen about 30 degrees,
-  // the roof's full height 1.4 m behind the sill (the user's true side view of 103 113-7)
-  [Y0, N - 0.06], [1.25, N], [1.6, N], [1.94, N - 0.05], [2.6, N - 0.15],
-  [SCREEN[0], N - 0.2], [SCREEN[1], N - 0.52], [3.6, N - 0.78], [3.72, N - 1.1], [CROWN, N - 1.6],
-];
-/** The half width [y, hw]: the skirt, the widest at the waist, the upper walls leaning in, the roof's curve. */
-const HW: Table = [[Y0, 1.51], [1.2, 1.522], [WAIST, 1.53], [2.0, 1.525], [3.42, 1.42], [3.6, 1.3], [3.72, 1.1], [3.78, 0.85], [CROWN, 0.6]];
-/** The nose corner's width across (m of z) and its depth back into the side (m of x), by height. */
-const CORNER_Z: Table = [[Y0, 0.5], [1.94, 0.55], [SCREEN[0], 0.55], [SCREEN[1], 0.6], [CROWN, 0.5]];
-const CORNER_X: Table = [[Y0, 0.45], [1.6, 0.5], [1.94, 0.62], [SCREEN[0], 0.95], [SCREEN[1], 0.7], [3.72, 0.7], [CROWN, 0.6]];
-/** How far the face's middle bows ahead of the corners' start. */
-const BOW = 0.05;
-const ANGLES = [15, 30, 45, 60, 75, 90].map((a) => (a * Math.PI) / 180);
-
-/** The end's plan at height y and half width w: a bowed middle, then an elliptic corner. */
-function endPlan(y: number, w: number): ReadonlyArray<readonly [number, number]> {
-  const rz = Math.min(lerpTable(CORNER_Z, y), w * 0.9);
-  const cx = lerpTable(CORNER_X, y);
-  const flat = w - rz;
-  return [[0, 0], [flat * 0.5, BOW * 0.25], [flat, BOW], ...ANGLES.map((a) => [flat + rz * Math.sin(a), BOW + (cx - BOW) * (1 - Math.cos(a))] as const)];
-}
-
-/** Where the flat side wall ends at height y (the nose corner begins). */
-const wallEnd = (y: number) => lerpTable(TIP, y) - lerpTable(CORNER_X, y);
-/** The side wall's end over a height span, less a margin. */
-const wallEndOver = (y0: number, y1: number, margin = 0.005) => Math.min(...[0, 0.25, 0.5, 0.75, 1].map((t) => wallEnd(y0 + t * (y1 - y0)))) - margin;
-
-// --- liveries ----------------------------------------------------------------------
-
-interface Logo {
-  /** The frame, the field inside it and the letters. */
-  frame: string;
-  field: string;
-  text: string;
-}
-
-interface Br103Livery {
+interface Livery {
   title: string;
   palette: Record<string, MaterialSpec>;
-  side: readonly Band[];
-  end: readonly Band[];
-  /** The cab roofs' colour (the crown). */
-  roof: string;
-  number: string;
-  sidePaint: readonly SideItem[];
-  endPaint: readonly EndItem[];
-  /** The DB emblem on the front (centre, height) and on the sides. */
-  frontLogo: Logo & { y: number };
-  sideLogo: Logo;
+  look: Br103Look;
 }
 
-const GREY_SKIRT = c("#4b4f52", 0.6);
-const HOOD = c("#5d6164", 0.75);
-/** The 103's pantographs, insulator frames and roof line in red (TEE and orient red). */
-const RED_PANTOGRAPH: MaterialSpec = { color: "#a3261f", metallic: 0.15, roughness: 0.6 };
+const FRONT = { y: 2.215, w: 0.554, h: 0.39 }, SIDE = { y: 1.495, w: 0.42, h: 0.43 };
+/** The pantographs, their base frames and the roof line: red oxide until the traffic red years. */
+const RED_ARM: MaterialSpec = { color: "#7d2f29", metallic: 0.1, roughness: 0.65 };
+const DARK_ARM: MaterialSpec = { color: "#3b3a3b", metallic: 0.1, roughness: 0.65 };
 
-/** The red stripe round the nose continued along the cab's side to its joint (TEE). */
-const cabStripe: SideItem = { kind: "paint", name: "cab stripe", x: [CAB_JOINT, wallEndOver(STRIPE[0], STRIPE[1])], y: STRIPE, mat: "red", mirror: true };
-
-const LIVERIES: Record<string, Br103Livery> = {
+export const BR103_LIVERIES: Record<string, Livery> = {
   tee: {
     title: "TEE",
-    palette: { red: c("#7c1c2a"), beige: c("#dccb9d"), grey: GREY_SKIRT, plate: c("#7c1c2a"), roof: HOOD, pantograph: RED_PANTOGRAPH },
-    // the purple red lower body down to the skirt's edge, the cream line in it 0.27 m up, beige above (103 113-7)
-    side: [[Y0, 1.13, "red"], [1.13, 1.17, "beige"], [1.17, WAIST, "red"], [WAIST, 4.0, "beige"]],
-    // the front red up to the waist, the beige line, the red stripe, beige above
-    end: [[Y0, WAIST, "red"], [WAIST, STRIPE[0], "beige"], [STRIPE[0], STRIPE[1], "red"], [STRIPE[1], 4.0, "beige"]],
-    roof: "beige",
-    number: "103 245-7",
-    sidePaint: [cabStripe],
-    endPaint: [],
-    frontLogo: { frame: "red", field: "beige", text: "red", y: 2.18 },
-    sideLogo: { frame: "beige", field: "red", text: "beige" },
+    palette: { beige: c("#dfd1a6", 0.45), red: c("#7f1d2b", 0.45), skirt: c("#3f4449", 0.6), logo: c("#16181c", 0.5), silver: c("#dfe2e3", 0.4), plate: c("#7f1d2b"), plateRim: c("#5c1520"), arm: RED_ARM },
+    look: {
+      number: "103 237-4", skirt: "skirt", line: "beige", lower: "red", upper: "beige", front: "stripe", aprons: true,
+      frontEmblem: { rim: "logo", ring: "silver", field: "logo", text: "silver", ...FRONT },
+      sideEmblem: { rim: "red", ring: "beige", field: "red", text: "beige", ...SIDE, outline: true },
+    },
   },
   orientRed: {
     title: "Orient red",
-    palette: { red: c("#c3352b"), bib: c("#d9dbd7"), white: c("#efefea"), plate: c("#c3352b"), roof: HOOD, pantograph: RED_PANTOGRAPH },
-    side: [[Y0, 4.0, "red"]],
-    end: [[Y0, 4.0, "red"]],
-    roof: "red",
-    number: "103 228-3",
-    sidePaint: [],
-    // the light grey bib under the windscreen, its lower edge dipping to a shallow point
-    endPaint: [{ kind: "paint", name: "bib", z: [-1.2, 1.2], y: [1.9, 2.84], mat: "bib", poly: [[-1.2, 2.14], [-0.6, 1.99], [0, 1.9], [0.6, 1.99], [1.2, 2.14], [1.2, 2.84], [-1.2, 2.84]] }],
-    frontLogo: { frame: "red", field: "bib", text: "red", y: 2.33 },
-    sideLogo: { frame: "white", field: "red", text: "white" },
+    palette: {
+      red: c("#c4281f", 0.45), panel: c("#dcdeda", 0.5), plate: c("#c4281f"), plateRim: c("#8f1c17"), arm: RED_ARM,
+      slat: c("#4a4d50", 0.7), mesh: c("#26282a", 0.8), louvreFrame: c("#3b3d40", 0.7), recess: c("#9a1f18", 0.7), seamRed: c("#8a1b15", 0.7),
+    },
+    look: {
+      number: "103 228-3", skirt: "red", line: "red", lower: "red", upper: "red", front: "panel", aprons: false,
+      frontEmblem: { rim: "red", ring: "panel", field: "panel", text: "red", y: 2.225, w: 0.42, h: 0.305, thin: true },
+      sideEmblem: { rim: "white", ring: "red", field: "red", text: "white", ...SIDE, w: 0.44, h: 0.31, thin: true },
+    },
   },
   trafficRed: {
     title: "Traffic red",
-    palette: { red: c("#e2001a"), white: c("#f1f1ef"), grey: c("#55595c", 0.6), plate: c("#e2001a"), roof: HOOD },
-    side: [[Y0, 1.15, "grey"], [1.15, 4.0, "red"]],
-    end: [[Y0, 4.0, "red"]],
-    roof: "red",
-    number: "103 233-3",
-    sidePaint: [],
-    // the white band across the front, the emblem on it
-    endPaint: [{ kind: "paint", name: "front band", z: [-1.22, 1.22], y: [1.98, 2.3], mat: "white" }],
-    frontLogo: { frame: "red", field: "white", text: "red", y: 2.14 },
-    sideLogo: { frame: "white", field: "red", text: "white" },
+    palette: {
+      red: c("#c5201c", 0.45), skirt: c("#5d6164", 0.6), plate: c("#c5201c"), plateRim: c("#97110f"), arm: DARK_ARM,
+      slat: c("#85827c", 0.6), mesh: c("#66635f", 0.8), louvreFrame: c("#4d4b48", 0.7), recess: c("#a31512", 0.7), seamRed: c("#8f1210", 0.7),
+    },
+    look: {
+      number: "103 233-3", skirt: "skirt", line: "red", lower: "red", upper: "red", front: "band", aprons: false,
+      frontEmblem: { rim: "red", ring: "white", field: "white", text: "red", y: 2.145, w: 0.46, h: 0.335, thin: true },
+      sideEmblem: { rim: "red", ring: "white", field: "white", text: "red", ...SIDE, w: 0.46, h: 0.33, thin: true },
+    },
   },
 };
 
-export const BR103_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(LIVERIES).map(([k, v]) => [k, v.title])))];
-const liveryOf = (v?: ParamValues): Br103Livery => LIVERIES[resolveParams(BR103_PARAMS, v).livery!]!;
+export const BR103_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(BR103_LIVERIES).map(([k, v]) => [k, v.title])))];
+const liveryOf = (v?: ParamValues): Livery => BR103_LIVERIES[resolveParams(BR103_PARAMS, v).livery!]!;
 
-// --- the body ----------------------------------------------------------------------
+const paletteOf = (l: Livery): Record<string, MaterialSpec> => ({
+  ...KIT_PALETTE, ...BODY_PALETTE, ...UNDER_PALETTE,
+  hood: c("#4d555d", 0.7), hoodPanel: c("#5f686f", 0.65), hoodEdge: c("#33383d", 0.8), insulator: c("#33211f", 0.45), cap: c("#7d2f29", 0.6), copper: c("#5c3530", 0.6), louvreFrame: { color: "#c3c6c7", metallic: 0.25, roughness: 0.45 },
+  ...l.palette,
+});
 
-/** The machine room's five window bays: their centres and half width; the two rows. */
-const BAYS = { centres: [-3.76, -1.88, 0, 1.88, 3.76], half: 0.87, rows: [[2.02, 2.56], [2.6, 3.19]] as const };
-/** The body joints between the machine room's panels and behind the cabs. */
-const JOINTS = [-CAB_JOINT, -2.82, 2.82, CAB_JOINT];
+// ---------------------------------------------------------------------------
+// The roof
 
-/** The DB emblem's outer size: width, height. */
-const FRONT_LOGO = [0.56, 0.36] as const;
-const SIDE_LOGO = [0.36, 0.23] as const;
+/** The grey hood over the machine room: its foot and top along x (the front slope is the longer), half widths, heights. */
+export const HOOD = { foot: [-2.75, 3.85], top: [-2.35, 2.72], w: [1.02, 0.74], y: [3.79, 4.2] } as const;
 
-/** The emblem's frame and field as rounded outlines (u across, v up) about (cu, cy). */
-function logoRings(cu: number, cy: number, [w, h]: readonly [number, number]): [Ring, Ring] {
-  const t = h * 0.12;
-  return [
-    roundRect(cu - w / 2, cu + w / 2, cy - h / 2, cy + h / 2, h * 0.18),
-    roundRect(cu - w / 2 + t, cu + w / 2 - t, cy - h / 2 + t, cy + h / 2 - t, h * 0.12),
-  ];
-}
-
-function sideLogo(cx: number, cy: number, l: Logo): SideItem[] {
-  const [frame, field] = logoRings(cx, cy, SIDE_LOGO);
-  const x = [cx - SIDE_LOGO[0] / 2, cx + SIDE_LOGO[0] / 2] as const, y = [cy - SIDE_LOGO[1] / 2, cy + SIDE_LOGO[1] / 2] as const;
-  return [
-    { kind: "paint", name: "emblem frame", x, y, poly: frame, mat: l.frame, layer: 2 },
-    { kind: "paint", name: "emblem field", x, y, poly: field, mat: l.field, layer: 3 },
-  ];
-}
-
-function frontLogo(cy: number, l: Logo): EndItem[] {
-  const [frame, field] = logoRings(0, cy, FRONT_LOGO);
-  const z = [-FRONT_LOGO[0] / 2, FRONT_LOGO[0] / 2] as const, y = [cy - FRONT_LOGO[1] / 2, cy + FRONT_LOGO[1] / 2] as const;
-  return [
-    { kind: "paint", name: "emblem frame", z, y, poly: frame, mat: l.frame, layer: 2 },
-    { kind: "paint", name: "emblem field", z, y, poly: field, mat: l.field, layer: 3 },
-  ];
-}
-
-function spec(l: Br103Livery): LocoSpec {
-  const windows: SideItem[] = [];
-  BAYS.centres.forEach((cx, i) =>
-    // the louvred panes: light grey with two silver louvre bars each (the kit's grille), square cornered
-    BAYS.rows.forEach(([y0, y1], j) => windows.push({ kind: "grille", name: `machine room window ${i + 1}${j ? " upper" : " lower"}`, x: [cx - BAYS.half, cx + BAYS.half], y: [y0, y1], mat: "rim", slats: "h", pitch: (y1 - y0) / 3 })));
-  const joints: SideItem[] = JOINTS.map((x, i) => ({ kind: "paint", name: `body joint ${i + 1}`, x: [x - 0.012, x + 0.012], y: [Math.abs(x) > 5 ? 1.2 : WAIST + 0.02, 3.5], mat: "groove", layer: 1 }));
-  return {
-    palette: {
-      groove: c("#3a3536", 0.7), rim: c("#a7acae", 0.4), louvre: c("#8e9395", 0.55), hoodLouvre: c("#2e3134", 0.8),
-      // the running gear dark, as on the photographs
-      bogie: c("#262729", 0.8), steel: c("#4a4d51", 0.5), spring: c("#323436", 0.7), wheel: c("#36383b", 0.6),
-      ...l.palette,
-    },
-    y0: Y0,
-    tip: TIP,
-    hw: HW,
-    endPlan,
-    corner: "end",
-    side: l.side,
-    end: l.end,
-    roof: l.roof,
-    buffers: HALF,
-    beam: N - 0.12,
-    bufferY: 1.03,
-    // hidden in the body: the skirt hangs below the underframe's sides
-    frame: { y0: 0.88, y1: 0.95, half: 8.9, hw: 1.2, mat: "underframe" },
-    bogies: [-5.7, 5.7].map((xc) => ({ xc, axles: [-2.25, 0, 2.25], wheelR: 0.625, frameTop: 0.875 })),
-    pantograph: { kind: "singleArm", x: 5.7, roofY: CROWN, baseY: CROWN + 0.27 },
-    hvLine: { x: 4.45, y: 4.03, z: 0 },
-    sideItems: [
-      { kind: "door", name: "cab door", x: [5.3, 6.0], y: [1.2, 3.35], rails: true, mirror: true },
-      ...windows,
-      ...joints,
-      ...l.sidePaint,
-      ...sideLogo(0, 1.54, l.sideLogo),
-      { kind: "plate", name: "number", x: [-0.42, 0.42], y: [1.24, 1.36] },
-    ],
-    endItems: [
-      ...l.endPaint,
-      { kind: "paint", name: "windscreen pillar", z: [-0.03, 0.03], y: SCREEN, mat: "rim", layer: 1 },
-      { kind: "window", name: "windscreen left", z: [0.012, 0.99], y: SCREEN, mat: "rim", wiper: true },
-      { kind: "window", name: "windscreen right", z: [-0.99, -0.012], y: SCREEN, mat: "rim", wiper: true },
-      { kind: "lamp", name: "top headlight", z: [-0.1, 0.1], y: [2.56, 2.76], r: 0.085 },
-      ...frontLogo(l.frontLogo.y, l.frontLogo),
-      { kind: "plate", name: "number", z: [-0.36, 0.36], y: [1.5, 1.68] },
-    ],
-    roofItems: [{ name: "roof hood", x: [-4.95, 4.95], w: [1.22, 0.8], y: [3.6, 3.95], mat: "roof" }],
-    underItems: [[-2.55, 2.55, 0.42, 0.86, 1.2], [-1.6, 1.6, 0.3, 0.42, 0.9]],
-    number: l.number,
-  };
-}
-
-// --- what the kit does not draw --------------------------------------------------------
-
-/** A quad facing `out`. */
-function facing(m: MeshBuilder, mat: string, q: readonly [Vec3, Vec3, Vec3, Vec3], out: Vec3): void {
-  const [a, b, cc] = q;
-  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [cc[0] - a[0], cc[1] - a[1], cc[2] - a[2]];
-  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-  if (n[0] * out[0] + n[1] * out[1] + n[2] * out[2] >= 0) m.quad(mat, q[0], q[1], q[2], q[3]);
-  else m.quad(mat, q[3], q[2], q[1], q[0]);
-}
-
-/** The cab side window: its rear edge upright, its front edge following the nose corner, the corners cut. */
-const CAB_WINDOW = { x: 6.8, y: [2.84, 3.46] as const, margin: 0.1, cut: 0.06, round: 0.16 };
-
-function cabWindowRing(inset: number, e: number): Ring {
-  const [y0, y1] = [CAB_WINDOW.y[0] + inset, CAB_WINDOW.y[1] - inset];
-  const x0 = CAB_WINDOW.x + inset;
-  const [fb, ft] = [wallEnd(CAB_WINDOW.y[0]) - CAB_WINDOW.margin - inset, wallEnd(CAB_WINDOW.y[1]) - CAB_WINDOW.margin - inset];
-  const k = CAB_WINDOW.cut;
-  // the top front corner rounded about a centre R in from the front edge and the head
-  const R = CAB_WINDOW.round;
-  const fr = fb + ((ft - fb) * (y1 - R - y0)) / (y1 - y0);
-  const arc = [0, 30, 60, 90].map((a) => [fr - R + R * Math.cos((a * Math.PI) / 180), y1 - R + R * Math.sin((a * Math.PI) / 180)] as [number, number]);
-  const ring: Ring = [[x0 + k, y0], [fb - k, y0], [fb, y0 + k], ...arc, [x0 + k, y1], [x0, y1 - k], [x0, y0 + k]];
-  return e > 0 ? ring : ring.map(([u, v]) => [-u, v] as [number, number]).reverse();
-}
-
-function cabWindows(m: MeshBuilder, sp: ShellSpec): void {
-  const vB = kinks(TIP, HW);
-  m.scope("cab windows", () => {
-    for (const sd of [-1, 1])
-      for (const e of [-1, 1])
-        m.scope(`${sd > 0 ? "right" : "left"} ${e > 0 ? "front" : "rear"}`, () => {
-          const at = onSide(sp, sd);
-          const n: Vec3 = [0, 0, sd];
-          m.scope("frame", () => surfacePanel(m, "rim", at, n, cabWindowRing(0, e), -0.01, 0.014, [], vB));
-          m.scope("glass", () => surfacePanel(m, "glass", at, n, cabWindowRing(0.04, e), -0.005, 0.022, [], vB));
-        });
-  });
-}
-
-/** "DB" in the emblems' fields, front and rear, on both sides. */
-function emblemLetters(m: MeshBuilder, sp: ShellSpec, l: Br103Livery): void {
-  const word = (h: number) => ({ h, w: wordWidth("DB", h, { weight: 0.2 }) });
-  m.scope("emblem letters", () => {
-    const f = word(FRONT_LOGO[1] * 0.56);
-    for (const e of [-1, 1]) {
-      const at = onEnd(sp, e);
-      // seen from ahead +z is on the reader's left: read toward -z at the front
-      const tris = letters("DB", e > 0 ? f.w / 2 : -f.w / 2, l.frontLogo.y - f.h / 2, f.h, e > 0, { weight: 0.2 });
-      m.scope(e > 0 ? "front" : "rear", () => m.facets(l.frontLogo.text, tris.map(([u, v]) => at(u, v, 0.0115)), [e, 0, 0]));
-    }
-    const s = word(SIDE_LOGO[1] * 0.56);
-    for (const sd of [-1, 1]) {
-      const at = onSide(sp, sd);
-      // on the right side (+z) the reader's right is +x
-      const tris = letters("DB", sd > 0 ? -s.w / 2 : s.w / 2, 1.54 - s.h / 2, s.h, sd < 0, { weight: 0.2 });
-      m.scope(sd > 0 ? "right" : "left", () => m.facets(l.sideLogo.text, tris.map(([u, v]) => at(u, v, 0.0115)), [0, 0, sd]));
-    }
-  });
-}
-
-/**
- * The lower headlights' housings: a short drum standing out of the face with the
- * lamp in a bright rim, and a tapering tail lying along the face out into the
- * corner (the 103's teardrop lamp housings).
- */
-function lampHousings(m: MeshBuilder, sp: ShellSpec): void {
-  const faceX = (z: number, y: number) => sp.tip(y) - setbackAt(sp, y, z);
-  const { z: lz, y: ly } = LAMP;
-  m.scope("lamp housings", () => {
-    for (const e of [-1, 1])
-      for (const s of [-1, 1])
-        m.scope(`${e > 0 ? "front" : "rear"} ${s > 0 ? "right" : "left"}`, () => {
-          const z = s * lz;
-          const f = faceX(lz, ly);
-          const along = (a: number, b: number): [number, number] => (e > 0 ? [a, b] : [-b, -a]);
-          const drum = ngon(12, 0.15, 0, z, ly);
-          const [d0, d1] = along(f - 0.08, f + 0.1);
-          m.sweep("red", "x", drum, d0, drum, d1);
-          const rim = ngon(12, 0.13, 0, z, ly);
-          const [r0, r1] = along(f + 0.09, f + 0.108);
-          m.scope("rim", () => m.sweep("rim", "x", rim, r0, rim, r1));
-          const lens = ngon(12, 0.105, 0, z, ly);
-          const [l0, l1] = along(f + 0.1, f + 0.116);
-          m.scope("lens", () => m.sweep("lampHead", "x", lens, l0, lens, l1));
-          // the tail: rings in (x, y) swept outward along z, following the face
-          const ring = (zz: number, r: number, ahead: number): Ring => ngon(8, r, 0, e * (faceX(zz, ly) + ahead), ly);
-          const zs = [lz, 1.1, 1.33];
-          m.scope("tail", () => {
-            m.sweep("red", "z", ring(zs[0]!, 0.13, -0.035), s * zs[0]!, ring(zs[1]!, 0.085, -0.03), s * zs[1]!, false);
-            m.sweep("red", "z", ring(zs[1]!, 0.085, -0.03), s * zs[1]!, ring(zs[2]!, 0.025, -0.01), s * zs[2]!);
-          });
-        });
-  });
-}
-
-/** The louvres along both slopes of the grey roof hood. */
-function hoodLouvres(m: MeshBuilder): void {
-  const [w0, w1] = [1.22, 0.8], [y0, y1] = [3.6, 3.95];
-  const len = Math.hypot(w0 - w1, y1 - y0);
-  const n = [(y1 - y0) / len, (w0 - w1) / len] as const; // outward (z, y) on the +z slope
-  const pt = (x: number, y: number, s: number, d: number): Vec3 => {
-    const w = w0 + ((y - y0) * (w1 - w0)) / (y1 - y0);
-    return [x, y + d * n[1], s * (w + d * n[0])];
-  };
-  m.scope("hood louvres", () => {
-    for (const s of [-1, 1])
-      for (let i = 0; i < 6; i++) {
-        const x0 = -4.65 + i * 1.57, x1 = x0 + 1.37;
-        m.scope(`${s > 0 ? "right" : "left"} ${i + 1}`, () => {
-          const [ya, yb] = [3.77, 3.91];
-          facing(m, "hoodLouvre", [pt(x0, ya, s, 0.006), pt(x1, ya, s, 0.006), pt(x1, yb, s, 0.006), pt(x0, yb, s, 0.006)], [0, n[1], s * n[0]]);
-        });
+function hood(m: MeshBuilder): void {
+  const [y0, y1] = HOOD.y, [w0, w1] = HOOD.w;
+  const ring = (x: readonly [number, number], w: number): Ring => [[x[1], w], [x[1], -w], [x[0], -w], [x[0], w]];
+  m.scope("walls", () => m.loft("hood", ring(HOOD.foot, w0), y0, ring(HOOD.top, w1), y1));
+  const lean = (w0 - w1) / (y1 - y0), q = 1 / Math.hypot(1, lean);
+  for (const s of [-1, 1])
+    m.scope(s > 0 ? "right panels" : "left panels", () => {
+      const at: Place = (x, y, d) => [x, y + d * lean * q, s * (w0 - lean * (y - y0) + d * q)];
+      for (let i = 0; i < 5; i++) {
+        // rounded, leaning forward with the hood's end
+        const x0 = -2.27 + i * 0.99, x1 = x0 + 0.9, k = 0.12, ya = 3.875, yb = 4.155;
+        const p = (g: number): Ring => ([[x0 + g, ya + g + 0.05], [x0 + g + 0.05, ya + g], [x1 - g - 0.14, ya + g], [x1 - g - k + 0.05, ya + g + 0.06], [x1 - g, yb - g - 0.06], [x1 - g - 0.05, yb - g], [x0 + g + 0.16, yb - g], [x0 + g + 0.08, yb - g - 0.05]] as Ring);
+        surfaceDecal(m, "hoodEdge", at, [0, lean, s], [p(0)], 0.006);
+        surfaceDecal(m, "hoodPanel", at, [0, lean, s], [p(0.022)], 0.011);
       }
+    });
+}
+
+/** A ribbed insulator with a red cap, from the roof to y1. */
+function post(m: MeshBuilder, x: number, z: number, y0: number, y1: number, r = 0.1): void {
+  const h = y1 - y0 - 0.05;
+  m.prism("insulator", ngon(4, r * 0.55, 0, x, z), y0, y1 - 0.05, false);
+  for (const f of [0.35, 0.8]) m.loft("insulator", ngon(6, r * 0.6, 0, x, z), y0 + h * f - 0.04, ngon(6, r, 0, x, z), y0 + h * f + 0.02);
+  m.prism("cap", ngon(5, r * 0.65, 0, x, z), y1 - 0.05, y1);
+}
+
+function roofEquipment(m: MeshBuilder): void {
+  const base = CROWN + 0.26, P = 6.3;
+  m.scope("hood", () => hood(m));
+  m.scope("pantographs", () => {
+    for (const e of [-1, 1]) {
+      // the knee toward the cab, the head over the inner end of the base
+      m.scope(e > 0 ? "front pantograph" : "rear pantograph", () => singleArm(m, { xc: e * P, roofY: CROWN, baseY: base, h: -e, raised: e < 0, lower: 1.72, upper: 2.05, armMat: "arm", ownInsulators: true }));
+      m.scope("insulators", () => { for (const [x, w] of [[P - 0.55, 0.45], [P + 0.55, 0.74]] as Array<[number, number]>) for (const z of [-w, w]) post(m, e * x, z, CROWN - 0.06, base + 0.002); });
+      m.scope("base frame", () => { block(m, "arm", e * (P + 0.55) - 0.045, e * (P + 0.55) + 0.045, base + 0.001, base + 0.054, -0.8, 0.8); for (const s of [-1, 1]) block(m, "arm", Math.min(e * (P - 0.95), e * (P + 0.5)), Math.max(e * (P - 0.95), e * (P + 0.5)), base + 0.055, base + 0.12, ...side(s, 0.425, 0.475)); });
+    }
+  });
+  m.scope("roof line", () => {
+    const z = 0.45, y = 4.36;
+    for (const x of [-1.9, -0.2, 1.6]) post(m, x, z, HOOD.y[1] - 0.005, y - 0.015, 0.075);
+    m.rod("copper", [-2.6, y, z], [3.0, y, z], 0.018, 5);
+    for (const e of [-1, 1]) {
+      const a = e > 0 ? 3.0 : -2.6;
+      m.rod("copper", [a, y, z], [e * 4.1, 4.19, z], 0.018, 5);
+      m.rod("copper", [e * 4.1, 4.19, z], [e * (P - 0.95), base + 0.09, z], 0.018, 5);
+      for (const [x, k] of [[4.1, z], [4.6, z], [4.3, -0.5]] as Array<[number, number]>) post(m, e * x, k, CROWN - 0.05, 4.18, 0.11);
+      m.rod("arm", [e * 4.3, 4.2, -0.5], [e * 4.6, 4.2, z], 0.03, 5);
+    }
+    // the main switch and the voltage transformer beside the hood's ends
+    block(m, "hoodEdge", 4.0, 4.7, CROWN - 0.05, 4.02, -0.25, 0.25);
+    block(m, "hoodEdge", -3.9, -3.1, CROWN - 0.05, 4.05, -0.6, 0.1);
+  });
+  m.scope("lifting eyes", () => {
+    for (const e of [-1, 1]) for (const s of [-1, 1]) for (const x of [2.9, 5.5]) {
+      const X = e * x, p: Array<[number, number]> = [[-0.05, 3.72], [-0.05, 3.86], [0.05, 3.86], [0.05, 3.72]];
+      for (let i = 1; i < 4; i++) m.rod("steel", [X + p[i - 1]![0], p[i - 1]![1], s * 1.14], [X + p[i]![0], p[i]![1], s * 1.14], 0.013, 3, false);
+    }
   });
 }
 
 /** The DB 103 in a livery. */
 export function db103(v?: ParamValues): MeshBuilder {
-  const l = liveryOf(v);
-  const s = spec(l);
-  const m = buildBoxLoco(s);
-  const sp = shellOf(s);
-  m.scope("body", () => {
-    lampHousings(m, sp);
-    cabWindows(m, sp);
-    emblemLetters(m, sp, l);
-  });
-  m.scope("roof equipment", () => hoodLouvres(m));
+  const l = liveryOf(v), m = new MeshBuilder(paletteOf(l));
+  m.scope("body", () => br103Body(m, l.look));
+  m.scope("running gear", () => br103Under(m, l.look.aprons, l.look.skirt));
+  m.scope("roof equipment", () => roofEquipment(m));
   return m;
 }
 
-/** The distant model: the kit's box locomotive from the same profile and paint. */
+/** The distant model (docs/models/lod.md): the egg's profile and plan, the bands, the louvres, the hood. */
 export function db103Lod(v?: ParamValues): MeshBuilder {
-  return boxLocoLod(spec(liveryOf(v)));
+  const l = liveryOf(v), k = l.look, body = [[FOOT, LINE[1], k.skirt], [LINE[1], WAIST, k.lower], [WAIST, CROWN, k.upper]] as const;
+  const at = (y: number): number => TIP - (PROFILE.find((p) => p[0] >= y)?.[1] ?? 0);
+  return locoLod({
+    palette: paletteOf(l),
+    shells: [{
+      y0: FOOT, hw: [[FOOT, 1.508], [WAIST, 1.522], [3.455, 1.41], [CROWN, SECTION[SECTION.length - 3]![1] - 0.3]],
+      tip: [[FOOT, at(FOOT)], [WAIST, TIP], [2.86, TIP - 0.26], [CROWN, TIP - 1.2]],
+      setback: [[FOOT, 0.5], [WAIST, 0.75], [CROWN, 0.6]],
+      side: body, end: k.front === "band" ? [body[0], body[1], [WAIST, 1.99, "red"], [1.99, 2.3, "white"], [2.3, CROWN, "red"]] : body,
+      roof: k.upper,
+      endWindows: [{ u: [-SCREEN.foot, SCREEN.foot], y: SCREEN.y, mat: "lodGlass" }],
+      sideWindows: [{ u: [BAYS[0]![0], BAYS[4]![1]], y: [LOUVRE_ROWS[0]![0], LOUVRE_ROWS[1]![1]], mat: "slat" }],
+    }],
+    boxes: [{ name: "hood", mat: "hood", x: [HOOD.foot[0], HOOD.foot[1]], y: [CROWN, HOOD.y[1]], w: [HOOD.w[0], HOOD.w[1]], optional: 5 }],
+    gear: [-1, 1].map((e) => ({ xc: e * PIVOT, half: HALF_BASE + 0.62, top: FOOT })),
+  });
 }

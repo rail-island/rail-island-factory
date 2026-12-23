@@ -1,7 +1,7 @@
 # CD 749 / 750 / 753 / 754 source references
 
 **Covers** - provenance of the T 478 family's native files and photographs, dimensions, coordinate conversion and reconstruction choices.
-**Code** - `generator/cd750.ts`, `generator/cd749.ts`, `generator/dieselParts.ts`, `generator/dieselComparison.ts`, `native/landmarks.json`.
+**Code** - `generator/cd750.ts`, `generator/cd750Body.ts`, `generator/cd750Under.ts`, `generator/cd750Loco.ts`, `generator/cdCargo7537.ts`, `generator/cd749.ts`, `generator/dieselParts.ts`, `generator/dieselComparison.ts`, `native/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [photographs](PHOTOS.md), [the models' reference](../../docs/models/diesel-locos.md).
 
 ## Original evidence
@@ -19,7 +19,7 @@ All native files come from `janproch/vlakosimdb` revision
 | `veh-cd-749` `cd749` (default) | `cd_749` | Vojtech Vohlidka | `native/liveries/cd_749/` (BMPs, `vehicle.xml`, its own `index.xml`: the Bardotka body) |
 | `veh-cd-749` `cd749No264`, `cd749No121` | - | - | no native model: the bands are read from the photographs (`photo-749-264-*.jpg`, `photo-749-121-*.jpg`) on the `cd_749` body |
 | `cd754Blue` | - | - | no native model: CD's current blue read from the photograph `photo-754-045-cd-blue.jpg` (PHOTOS.md) on the `cd_750` body |
-| `cdCargo7537` | - | - | no native model: the CZ LOKO rebuild for CD Cargo, measured on five photographs (section "CD Cargo 753.7" below) on the `cd_750` body (`generator/t478Brejlovec.ts`), drawn by `generator/cdCargo7537.ts` |
+| `cdCargo7537` | - | - | no native model: the CZ LOKO rebuild for CD Cargo, measured on five photographs (section "CD Cargo 753.7" below) on the `cd_750` body, drawn by `generator/cdCargo7537.ts` |
 
 The original Windows-1250 spellings are kept in the XML files. The `cd_750`,
 `cd_750_308`, `cd_754` and `cd_754_013` models share one geometry (the `m753`
@@ -38,8 +38,7 @@ measurement or shipped; the model uses solid-colour materials only.
 - T 478.1 / CD 751 "Bardotka" or "Zamracena", rebuilt as the CD 749 from 1992,
   has its own cab: the nose leaning out under the windscreen and the brow over
   it (the `cd_749` XML's `front`, `cab` and `light` clips; photographs). It is
-  therefore its own design, `veh-cd-749` (`generator/cd749.ts`), drawn by the
-  same `buildT478` as `veh-cd-750`.
+  therefore its own design, `veh-cd-749` (`generator/cd749.ts`), drawn by `buildT478`.
 
 ## Dimensions
 
@@ -59,7 +58,7 @@ Factory X = source x - centre, centre 7.65 (Brejlovec, body 0 .. 15.3) or 8.25
 a pixel; a row r spans 5 - (r + 1) / 10 to 5 - r / 10 m. `x_both` serves both
 ends, `z_both` both sides.
 
-- Brejlovec (`alongz`, `alongx`, `alongy`): the frame 1.1 .. 1.6 m with 0.4 by
+- Brejlovec (`alongz`, `alongx`, `alongy`; the native drawing's, since corrected on the photographs): the frame 1.1 .. 1.6 m with 0.4 by
   0.2 m chamfered corners; the lower body leaning out from 0.2 m behind the end
   at 1.6 m to 0.1 m at 2.6 m; the cab face at the end from 2.6 to 3.6 m with a
   0.1 m V in plan; the roof rolling back to 0.3 m at 3.8 m, 1.1 m at 4.1 m and
@@ -82,11 +81,11 @@ diagonals between) follows `z_both` columns 0 .. 36 and 116 .. 159.
 
 | livery | number | source |
 |---|---|---|
-| `cd750` | 750 330-3 | illustrative, a unit of the class; the native plate does not resolve digits |
-| `cd750No308` | 750 308-9 | the vlakosimdb model's name |
+| `cd750` | 750 330-3 | photographed in this livery (`photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg`) |
+| `cd750No308` | 750 308-9 | the vlakosimdb model's name; a photograph (railpictures.net 217363, looked at only) shows it |
 | `cd753` | 753 286-4 | photographed in this livery (`photo-753-286-front.jpg`) |
 | `cd754` | 754 046-1 | photographed in this livery (`photo-754-046-three-quarter.jpg`) |
-| `cd754No013` | 754 013-1 | the vlakosimdb model's name |
+| `cd754No013` | 754 013-1 | photographed in this livery (`photo-lokomotiva-754-013-1-v-bucovicich.jpg`) |
 | `cd754Blue` | 754 045-3 | photographed in this livery (`photo-754-045-cd-blue.jpg`) |
 | `cdCargo7537` | 753 762-4 | legible on its front plate (`photo-dieselova-lokomotiva-753-762-4-liberec.jpg`); UIC 92 54 2 753 762-4 on the frame |
 | `cd749` (`veh-cd-749`) | 749 107-9 | in the grey and red (CT24, 2018, "Pul stoleti na kolejich ... Bardotka cislo 121"); the native plate does not resolve digits |
@@ -109,6 +108,7 @@ and cream", 749 264 is "cream and green with black details", 749 107 the
 
 - The standard 1.75 m buffer spacing and 1.03 m height (the BMPs draw the buffer
   frames 2.1 m apart).
+- The Brejlovec follows its photographs where the native drawing is coarser (native/landmarks.json).
 - The XML draws the pivots 9.2 m apart; the model uses the published 9.0 m.
 - The right cab's side windows are drawn 2 px off the left cab's mirror image;
   the model mirrors the left cab.
@@ -138,4 +138,22 @@ altered only in the roof. CD Cargo's thirty units were delivered 2008 - 2010.
 
 The running number 753 762-4 is legible on photo-dieselova-lokomotiva-753-762-4-liberec.jpg
 (its UIC number 92 54 2 753 762-4 on the frame). The body geometry is the CD 750's
-(generator/t478Brejlovec.ts).
+(generator/cd750Body.ts, generator/cd750Under.ts).
+
+## Photographs of the redraw
+
+Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails. The body (`generator/cd750Body.ts`)
+and running gear (`generator/cd750Under.ts`) are measured on them; they win over the native drawing.
+750 308-9 itself was only looked at (railpictures.net photo 217363, copyright Stanislav Zapletal, not stored here).
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-dieselova-lokomotiva-750-330-3-liberec.jpg` | Dieselová lokomotiva 750.330-3 - Liberec.JPG | https://commons.wikimedia.org/wiki/File:Dieselov%C3%A1_lokomotiva_750.330-3_-_Liberec.JPG | Miroslav Tomeš | CC BY 3.0 | the main measurement of the redraw (camera fit, rms 2 px): cab, windscreen frame, top lamp and horns, wall, portholes, hood, bogies, ladder; the number 750 330-3 |
+| `photo-16-05-97-plzen-hl-n-750-330-33326198386.jpg` | 16.05.97 Plzeň hl.n. 750.330 (33326198386).jpg | https://commons.wikimedia.org/wiki/File:16.05.97_Plze%C5%88_hl.n._750.330_(33326198386).jpg | Phil Richards from London, UK | CC BY-SA 2.0 | the default livery: 750 330-3 in green, grey and yellow, striped plough, light buffer edges |
+| `photo-lokomotiva-754-013-1-v-bucovicich.jpg` | Lokomotiva 754 013-1 v Bučovicích.jpg | https://commons.wikimedia.org/wiki/File:Lokomotiva_754_013-1_v_Bu%C4%8Dovic%C3%ADch.jpg | TOP Ten 2022 | CC BY-SA 4.0 | livery `cd754No013` and its number; the 754's twin exhaust and fan domes |
+| `photo-mezimesti-750-333-3-6-2006.jpg` | Meziměstí 750 333-3 6 2006.jpg | https://commons.wikimedia.org/wiki/File:Mezim%C4%9Bst%C3%AD_750_333-3_6_2006.jpg | Tomáš Ságner | CC BY-SA 3.0 | the class 750's side: ribs, portholes, radiator louvres, the yellow sweep |
+| `photo-lokomotiva-754.jpg` | Lokomotiva 754.jpg | https://commons.wikimedia.org/wiki/File:Lokomotiva_754.jpg | Petr Hubík | CC BY 2.5 | 754 007-3: the class 754's face and roof edge |
+| `photo-lokomotiva-750-400.jpg` | Lokomotiva 750 400.jpg | https://commons.wikimedia.org/wiki/File:Lokomotiva_750_400.jpg | Vít Javůrek | Public domain | the class 750's side and roof: single square exhaust, resistor rack |
+| `photo-cd-class-754-detail-side-view.jpg` | ČD Class 754 - detail - side view.jpg | https://commons.wikimedia.org/wiki/File:%C4%8CD_Class_754_-_detail_-_side_view.jpg | High Contrast | CC BY 3.0 de | 754 060-2 square on: the fuel tank, the reservoirs lying across, the ribs and the service door |
+| `photo-753-360-cd-kuks-mn.jpg` | 753 360 CD Kuks Mn.jpg | https://commons.wikimedia.org/wiki/File:753_360_CD_Kuks_Mn.jpg | Petr Štefek | CC BY 3.0 | 753 360-7: the class 753's face, lamp and horns, louvres and hood |
+| `photo-750-bezdez-1998.jpg` | 750 bezdez 1998.jpg | https://commons.wikimedia.org/wiki/File:750_bezdez_1998.jpg | PetrS. | CC BY-SA 3.0 | a class 750 in red and yellow: hood louvres, portholes, radiator louvres, the flat fans, the frame's deep end |

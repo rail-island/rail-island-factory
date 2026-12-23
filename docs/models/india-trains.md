@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWag12b`, `inWp`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -15,12 +15,12 @@ The catalog had no Indian train before. Every design is filed under India.
 | `proc-vehicle-ir-mumbai-emu` | Mumbai suburban EMU | series, cab face (`generator/inMumbaiEmu.ts`) | `unit`, `cars` 2 - 6, `livery` (`std`, `alt`) | 20.75 m cars, four wide doorways a side; 100 km/h |
 | `proc-vehicle-ir-memu` | IR MEMU | series, cab face (`generator/inMemu.ts`) | `unit`, `cars` 2 - 8, `livery` (`std`, `alt`) | 21.3 m cars, buffers; pantograph on the motor coaches; 110 km/h |
 | `proc-vehicle-dmrc-rs1` | Delhi Metro RS1 | series, cab face | `unit`, `cars` 2 - 8 | broad gauge; 21.84 / 21.34 m cars, 3.2 m wide, four double doors a side; 80 km/h |
-| `proc-vehicle-ir-wdm2` | IR WDM-2 | own builder (`inWdm2.ts`) on the hood kit's sweeps | `livery` (`maroon`, `blue`) | Co-Co, 17.12 m, 1,940 kW, 120 km/h |
+| `proc-vehicle-ir-wdm2` | IR WDM-2 | own module (`inWdm2.ts`) | `livery` (`maroon`, `blue`) | Co-Co, 17.12 m, 1,940 kW, 120 km/h |
 | `proc-vehicle-ir-wdp4d` | IR WDP-4D | own module (`inWdp4d.ts`), twin cab | - | Co-Co, 21.24 m over buffers, 3,300 kW, 135 km/h |
 | `proc-vehicle-ir-wdg4g` | IR WDG-4G | own module (`inWdg4g.ts`), twin cab | - | Co-Co, 22.57 m, 3,400 kW, 100 km/h |
 | `proc-vehicle-ir-wam4` | IR WAM-4 | box locomotive kit, its own tables (`inWam4.ts`) | `livery` (`blue`, `maroon`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 10.0 m, 2,700 kW |
-| `proc-vehicle-ir-wap4` | IR WAP-4 | box locomotive kit, its own tables (`inWap4.ts`) | `livery` (`rajdhani`, `shatabdi`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 11.0 m, 3,800 kW, 140 km/h |
-| `proc-vehicle-ir-wap7` | IR WAP-7 / WAG-9 | box locomotive kit, its own tables (`inWap7.ts`) | `livery` (`redWhite`, `blue`, `wag9`) | Co-Co, 20.56 m, 3.15 m wide, bogie centres 11.5 m, 4,500 kW |
+| `proc-vehicle-ir-wap4` | IR WAP-4 | own body (`inWap4.ts`) | `livery` (`rajdhani`, `shatabdi`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 10.5 m, 3,800 kW, 140 km/h |
+| `proc-vehicle-ir-wap7` | IR WAP-7 / WAG-9 | its own body and tables (`inWap7.ts`) | `livery` (`redWhite`, `blue`, `wag9`) | Co-Co, 20.56 m, 3.15 m wide, bogie centres 11.5 m, 4,500 kW |
 | `proc-vehicle-ir-wap5` | IR WAP-5 | own asymmetric body (`generator/inWap5.ts`): aerodynamic cab 1, flat cab 2 | `livery` (`whiteRed`, `gatimaan`) | Bo-Bo, 18.16 m, 3.14 m wide, bogies 10.2 m apart, 4,000 kW, 160 km/h |
 | `proc-vehicle-ir-wag12b` | IR WAG-12B | its own (inWag12b.ts) on the Czech electric kit's pieces, two articulated sections | - | 38.4 m over couplers, eight axles, 9,000 kW |
 | `proc-vehicle-ir-wp` | IR WP | steam | `unit`, `livery` (`black`, `greenYellow`) | 4-6-2, 1.702 m drivers, bullet nose; 13.75 + 9.85 m (`generator/inWp.ts`) |
@@ -84,30 +84,18 @@ The catalog had no Indian train before. Every design is filed under India.
 
 - **Broad gauge.** The 1,676 mm stock keeps its bodies (up to 3.25 m wide; the EMUs'
   3.66 m narrowed) on the 3.3 m gauge and the game's standard-gauge wheelsets.
-- **WDM-2.** Drawn on its own from photographs (`generator/inWdm2.ts`, `assets/ir-wdm2/`):
-  17.12 m over the buffers, the high short hood (1.9 m wide, 1.4 m long) narrower than the
-  full-width cab with a door each side of it, the long hood with the dynamic brake vents, the
-  exhaust and the radiator grilles, side buffers, screw couplings and bar cattle guards, and
-  the ALCO asymmetric trimount trucks (axles 1.88 m and 2.15 m apart, 12.834 m between the
-  outer ones). No exactly side-on photograph was found, so the lengths come from a
-  projective fit on a three-quarter view; the sand boxes and the number's lozenge outline
-  are not drawn. The `blue` scheme follows a WDM-3A of the same body.
-- **WAP-4.** Drawn on the box locomotive kit from its own profile tables and items
-  (`generator/inWap4.ts`), measured on the photographs of `assets/ir-wap4/` (SOURCES.md): the face
-  upright to the lamps and leaning 0.3 m back to the windscreens' head, its corners rounded 0.3 m
-  back, the cab roof rounding back to 0.75 m; two windscreens behind stone guards, the twin
-  headlight pod and horns on the face's top, white-over-red marker lamps in dark housings, the
-  shed emblem between the yellow lightning bolts, the flag, the hoses, the beam lip and the mesh
-  plough; eleven bays of small rounded windows over louvres a side, the cab door near each end (a
-  small window ahead of it at one end, the other side point-symmetric - not checked against a
-  photograph), the grey roof cants over the machine room with the cabs' sides rising to the cab
-  roof, two single-arm pantographs 4.2 m from the middle with the roof line on post insulators.
-  `rajdhani` is the red body with the yellow waist stripe (Arakkonam 22829); `shatabdi` is
-  Arakkonam's dark blue with the pale yellow upper part (22726, photographed only at the face: the
-  sides follow the face's boundary at 2.95 m). The bogies are hidden in the side photograph:
-  centres 11.0 m and axles 1.9 m apart are estimates. The room windows are glass laid on the skin
-  and the side and front numbers painted; "WAP-4", the shed letters and "INDIAN RAILWAYS" are not
-  drawn; the distant model leaves out the roof hatches to keep the stripe.
+- **WDM-2.** Its own module (`generator/inWdm2.ts`, Devanagari strokes in `inWdm2Text.ts`), read through the cameras of
+  seven photographs solved together (`assets/ir-wdm2/SOURCES.md`): the deck at 1.73 m, hoods 1.74 m wide with rounded
+  corners under one trapezoid crown, the body-coloured louvred grille, the door left of the short hood and the sand box right
+  of it, hooped handrails at the corners and none along the side, trimount trucks with swan-neck bars. `maroon` is 16090 of
+  Mughalsarai (the winged crest, the lozenge of its shed mate 16537), `blue` 17182 of Vijayawada; the blue short hood's face
+  is not photographed and repeats the V of the long hood's.
+- **WAP-4.** Its own module (`generator/inWap4.ts`), read through cameras fitted to three photographs
+  (`assets/ir-wap4/SOURCES.md`): the flat face leaning back from the ledge at 1.69 m, guarded windscreens under the arched
+  lip, the recess and side cheeks below, higher cabs than the machine room, eleven louvres and six windows a side (an early
+  body has eleven). `rajdhani` is 22829; `shatabdi` is 22726, whose machine room is not photographed: dark blue and
+  cream with the fluorescent red stripe after a written description. The left sides are the right ones turned about.
+  Test: `test/face-ir-wap4.test.ts`.
 - **WAM-4.** Drawn on the box locomotive kit from its own profile tables and items
   (`generator/inWam4.ts`, `assets/ir-wam4/`): the upright flat face with rounded corners and a
   rounded head into the silver cab roof, two windscreens behind vertical guard bars, the
@@ -120,19 +108,14 @@ The catalog had no Indian train before. Every design is filed under India.
   off-white vee on the face. The side layout comes from a projective fit on a perspective view (no
   side-on photograph is free); the bogie centres and axle gaps are estimates, and the roof's
   many post insulators are reduced to a few. Hindi lettering and the tricolour are not drawn.
-- **WAP-7 / WAG-9.** Drawn on the box locomotive kit from its own profile tables and items
-  (`generator/inWap7.ts`), measured on the photographs of `assets/ir-wap7/` (SOURCES.md): the
-  face leaning 0.4 m back to the windscreens' head under a hipped cab roof, two windscreens behind
-  stone guards with a centre pillar, the twin headlamp and the white-over-red marker lamps on the
-  waist stripe inside the lamp handrail, the headlight pod and horns on the cab roof, the open-bar
-  plough, one large cab side window ahead of the door, the louvre panels and the painted
-  "INDIAN RAILWAYS" of the photographed side (the other side drawn point-symmetric - not checked
-  against a photograph), single-arm pantographs about 4.8 m from the middle with the roof bar, the
-  body colour down to the dark frame. `redWhite` is the white body with the red stripe of the
-  photographs; `blue` and `wag9` keep the earlier dark blue / brown bodies with a cream / yellow
-  stripe and lettering on the same layout (no photograph of them was found; the WAG-9's green
-  scheme is not drawn, and the WAG-9 is otherwise the same body). The front number is a plate,
-  not painted.
+- **WAP-7 / WAG-9.** Drawn from its own tables (`generator/inWap7.ts`), read off cameras fitted to eight photographs
+  (`assets/ir-wap7/SOURCES.md`): the leaning face under a sloping hood, rounded windscreens in bulging bar cages, the
+  raked cab window close to the door, the framed cattle guard under the buffer beam, Co-Co bogies and underframe cases.
+  `redWhite` is Vijayawada's 39342. `wag9` is 31014 with its sister 31054's face: a V, a sheet
+  cattle guard, no louvre pairs and no air conditioner (it keeps its brown paint, though both
+  photographs are green and yellow and no brown WAG-9 was found).
+  `blue` keeps the earlier scheme on the WAP-7's fittings: no photograph of a blue one was found. The sides are drawn
+  point-symmetric. Tests: `test/face-ir-wap7.test.ts`.
 - **WDG-4G.** Drawn by its own module (`generator/inWdg4g.ts`) from photographs (`assets/ir-wdg4g/`):
   two full-width box cabs (2.45 m) with raked, mesh-guarded windscreens and a horn box, the
   narrow hood between them (louvres behind cab 2, the raised engine room and dynamic brake,
@@ -152,10 +135,18 @@ The catalog had no Indian train before. Every design is filed under India.
   headstocks, 21.244 m over the buffers, 3.127 m over the walkways. Paint: the yellow-band scheme (blue hood
   with yellow and white bands, white cabs, the band narrowing to a point on the face, the blue foot band);
   the face's upright corners rounded (0.16 m), a wiper on each screen; the flags, the roof air conditioner and the GSM-R aerial are not drawn, and the buffer heads are the shared 0.4 m ones (IR's are about 0.45 m).
-- **WAP-5.** Drawn as the later CLW units run (30164): the aerodynamic cab 1 at +x (the lower nose bulging 0.25 m ahead of the headstock and rounded in plan, windscreens raked about 50 degrees behind wire guards, a raked cab side window) and the flat cab 2 at -x, both over an open-bar cowcatcher; the ABB and early CLW units with two flat cabs are not drawn. One machine-room window a side, diagonally opposite; side positions follow the 2.434 m cab length, not a side-on photograph (none is free). The Gatimaan scheme (30086) has no free photograph: the white-red stripes in blue with a yellow line. Lettering (WAP5, Bharatiya Rail, the shed) and the centre buffer coupler are left out; the distant model merges the two stripes. References: `assets/ir-wap5/SOURCES.md`.
+- **WAP-5** (`generator/inWap5.ts`, `inWap5Text.ts`, `assets/ir-wap5/`). Ghaziabad's 30164, measured with cameras fitted
+  to its photograph and to 30022's: the aerodynamic cab 1 at +x (sharp-cornered white chin, swept nose, screens raked 55 degrees,
+  three-cornered cab window, sheet cattle guard) and the flat cab 2 at -x (rounded screens in heavy frames, narrow cab window, jumper
+  sockets, grille guard; drawn after 30022, 30026, 30080 and 30099, 30164's own was never photographed close). Each side reads, from
+  outside, narrow louvre, "Bharatiya Rail" in Devanagari strokes, wide louvre (point-symmetric). Engines with two flat cabs are not drawn.
+  The Gatimaan scheme (30086) has no free photograph: blue stripes and skirt with a yellow line. Test: `test/face-ir-wap5.test.ts`.
 - **WAG-12B** (`generator/inWag12b.ts`, assets/ir-wag12b/). Drawn from photographs of 60051, 60185, 60222 and 60227: two single-cab Bo-Bo sections back to back, each a section of an articulated vehicle (`articulate`, tramKit.ts) hinged at the coupling plane, the 1.0 m gap between the flat light-blue inner ends covered by the narrow black duct the photographs show, the roof jumper over it; 38.4 m over couplers, 3.2 m wide, bogie pivots 10.2 m per section, wheels 1,250 mm, a single-arm pantograph per section 4.5 m from the joint (the rear section's raised). The cab: the face raked 0.42 m to the windscreens' head, its corners chamfered, the black mask with its vee-shaped lower edge, two guarded windscreens, the light-blue nose block with the twin headlamps, the lamp pods, buffers and centre coupler, the light-blue plough raked back under the buffer beam, the air-conditioning unit with headlamp and horn on the cab roof. Every photographed unit is blue (mid-blue body, light-blue face and chevrons), so the single livery keeps its key `greyRed` but is painted blue and titled "IR blue". The Hindi lettering is drawn as a Devanagari-like headline with stems, not real glyphs; the machine-room roof is one hatch box.
 - **WP.** Drawn from its own spec (`generator/inWp.ts`) on the steam kit: the bullet nose with its star and headlamp, the running board's S sweep and the cab are measured from three-quarter photographs (no side-on photo on Commons). The front S is a 0.45 m fender plate under a tread each side, open over the frames, with a bar pilot; 7161 carries its AKBAR board. The tender is a plain high box.
-- **WG.** Drawn from its own spec (`generator/inWg.ts`) on the steam kit, measured on the NBL works side photograph of 8301 (51.6 px/m) against the published 23.85 m: the long plain smokebox with its flat door and white ring, the headlamp on a bracket at its top front, the stovepipe chimney, a 1.85 m dome casing, three pop valves, the high running board (2.2 m) sloping down to a full-width front deck over the apron and red beam, a grid cowcatcher, the short cab (12.62 - 14.72 m) with side sheets chamfered down below the board, one window and a louvred shutter, the bogie tender with its crew cowl sloping back, the coal pusher and the lower stepped back. Painted as 10491 in black with white bands and tyres and yellow-lined cab and tender panels (8082's maroon panels are not drawn). The carrying wheels are 0.98 m as measured, not the German article's 1,092 mm; the cylinders, pipes and bogie castings are simplified.
+- **WG.** Drawn from its own spec (`generator/inWg.ts`) on the steam kit as 10491 (Bareilly, 1993), its lengths measured on the NBL works side view of 8301 (51.6 px/m) and checked by rendering the model through the solved cameras of 10491's two photographs.
+  The front: a flat silver plate with its rim of bolts, the 0.93 m door with the lotus, N R / M B and the white hinge, the headlamp on its shelf, the stepped front plates with the name board (Ashtabhuji, in Devanagari strokes), the red beam, the grid pilot.
+  The sides: a boiler of 1.05 m radius reaching down behind the board, whose maroon edge runs from the beam to the cab; cylinder and piston valve in one tall maroon casing, the steam pipe up to the smokebox, the motion bracket, Walschaerts gear and rods in worn white; the cab's oblique fronts.
+  The tender: maroon under the dust, riveted seams, the cowl, the pusher, equalized bogies. Not lined or banded: that is 8082. Guessed (no free photograph): 10491's cab plate and tender rear. The carrying wheels are 0.98 m as measured, not the German article's 1,092 mm.
 - **Fairy Queen.** Drawn with its own parts on the steam kit (`generator/inFairyQueen.ts`), as the Rocket is, in the museum's running livery. No side-on photograph is free, so one camera fit through seven photographs gives the sizes (buffers 1.956 m apart and the 6 ft driver as scales): the green sheet that sweeps in an S from the 1.14 m smokebox over the two 0.49 m cylinder drums with their bolted brass covers, the chimney lip at 3.48 m under two copper ornaments (3.9 m), dome, canopy, the outside plate frames with their two arches, the apron over the rods, the inclined cylinders. The rear end carries the brake compressor, receiver and generator set of the runs since 1997.
   The same fit makes the engine about 9.2 m over its buffers; the model keeps its shipped 7.7 m, so the stations along it are drawn 15% closer together (wheels, drums, dome and chimney keep their size). The inside Stephenson gear is not drawn. The four-wheeled tender is the small water tender of the 2 t the article gives; none is photographed, so it repeats the engine's frames, lining and plates.
 - **DHR B class** (788 "Tusker"; `inDhrB.ts` with `inDhrBParts.ts` measures, `inDhrBFront.ts`, `inDhrBCab.ts`,

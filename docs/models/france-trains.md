@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts`, `frMi09.ts`, `frRegio2n.ts` (with `frRegio2nNose.ts`, `frRegio2nCar.ts`), `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts`, `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts`, `frMi09.ts`, `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -170,11 +170,13 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   drums and the pump. The outside low-pressure cylinder and its chest share a green casing (the high-pressure
   pair is inside); reversing gear, lubricators and pumps stand on the low board, right and left as photographed.
   Tender: raised coal hopper, tank step at 6.9 m, cast bogie frames. Measurements are in the modules.
-- **141 R** (`fr141r.ts`). 141 R 1199 as preserved (Baldwin 1947, oil-fired), green with red lining;
-  photographs of 1199, 568, 840, 1108 and 1244: 14.64 m engine, 24.13 m with the 30 R tender, Boxpok
-  drivers. The boiler on 2.97 m with the conical course, sand and steam domes, the Kylchap chimney
-  and Worthington heater; large deflectors folding in at 3.2 m; the long deck with the air pump; the
-  red beam "141 R 1199"; the American cab; the tender's bunker dropping in a round shoulder.
+- **141 R** (`fr141r.ts`). 141 R 1199 as preserved (Baldwin 1947, oil-fired), green with red lining,
+  on nine cameras fitted together over the photographs: coupled axles 1.78 m apart, 24.13 m over all.
+  Domed smokebox door in a bolted ring; short deflectors at 1.47 m, on a leg narrowing to the deck with a
+  ladder behind it, folding in over the smokebox from 3.33 m; green cylinder casings; pierced Boxpok
+  drivers (the gear's `ovals`); cast trailing truck; right side with the long reservoir and injector, left
+  with the feed pump and four pipes under the board. The oil bunker drops in a round shoulder; no
+  photograph shows the tender's rear, which is drawn after the class. Body `fr141rBody.ts`, gear `fr141rGear.ts`.
 
 ### Coaches
 

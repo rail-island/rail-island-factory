@@ -106,6 +106,15 @@ export interface SteamWheel {
    * has four facets per spoke. Off (plain spokes) by default.
    */
   box?: boolean;
+  /**
+   * With `box`: a cast disc pierced by `spokes` oval openings instead of the waisted
+   * spokes (the SNCF 141 R's Boxpok wheels): the openings' ends as shares of the
+   * tread's radius, their width as a share of the pitch at mid height. A dark
+   * ground ("coal") lies behind the openings, and the tyre has two facets per opening. None by default.
+   */
+  ovals?: { r0: number; r1: number; width: number };
+  /** Facets round the tyre (two a spoke by default). */
+  sides?: number;
 }
 
 /** One engine: a cylinder per side driving a group of coupled wheels. */
@@ -154,6 +163,14 @@ export interface SteamEngine {
    * (0.17; negative below it).
    */
   linkage?: { armDrop: number; leverTop: number; die: number };
+  /**
+   * The return crank where it is not the kit's (0.45 of the crank, a quarter turn ahead of
+   * it): its pin's radius about the axle, its lead over the crank pin (radians), and the
+   * crank's half widths at the crank pin and at its own (the BBO 214's large one).
+   */
+  returnCrank?: { r: number; lead: number; half?: [number, number] };
+  /** How far the union link's pin hangs below the crosshead's (0.3 m by default); under 0.1 it sits on the crosshead itself, without a drop arm. */
+  unionDrop?: number;
   /** A suffix telling the engines of an articulated locomotive apart ("front", "rear"). */
   name?: string;
 }
@@ -293,7 +310,7 @@ const polar = (r: number, a: number): P2 => [r * Math.cos(a), r * Math.sin(a)];
  * A tyre's facets: twice the spokes, so a turn by one spoke pitch maps the
  * whole wheel onto itself (see turnsPerCycle); 24 or 18 for a disc wheel.
  */
-export const tyreSides = (w: SteamWheel): number => (w.spokes > 0 ? (w.box ? 4 : 2) * w.spokes : w.d >= 1.2 ? 24 : 18);
+export const tyreSides = (w: SteamWheel): number => w.sides ?? (w.spokes > 0 ? (w.box && !w.ovals ? 4 : 2) * w.spokes : w.d >= 1.2 ? 24 : 18);
 /** The axle height of a wheel standing on a flat facet. */
 export const axleHeight = (w: SteamWheel): number => (w.d / 2) * Math.cos(Math.PI / tyreSides(w));
 
@@ -340,6 +357,7 @@ class EngineSide {
   /** The combination lever's model x with the valve at mid stroke. */
   readonly leverX: number = 0;
   readonly armDrop: number = 0.3;
+  readonly eccentricLead: number = Math.PI / 2;
   private last: { psi: number; xs: number; lam: number } | null = null;
   /** An inclined cylinder: the unit axis from the driving axle out to the cylinder, its ends' distances along it. */
   readonly incline: { u: P2; near: number; far: number } | null = null;
@@ -347,6 +365,8 @@ class EngineSide {
   constructor(readonly e: SteamEngine, readonly sign: number, readonly phaseOffset: number, axle: P2, cylX0: number, cylX1: number, trunnionX?: number, valveX?: number) {
     this.axle = axle;
     this.gap = e.gap ?? 0.3;
+    if (e.unionDrop !== undefined) this.armDrop = e.unionDrop;
+    if (e.returnCrank) this.eccentricLead = e.returnCrank.lead;
     const mid = (cylX0 + cylX1) / 2;
     this.d = Math.sign(mid - axle[0]);
     const near = this.d > 0 ? Math.min(cylX0, cylX1) : Math.max(cylX0, cylX1);
@@ -367,7 +387,7 @@ class EngineSide {
     this.crossheadMid = near - this.d * (this.gap + e.crank);
     this.mainRod = Math.hypot(this.crossheadMid - axle[0], e.cylinder.y - axle[1]);
     this.pistonRod = Math.min(this.gap + 2 * e.crank + 0.08, this.gap + Math.abs(far - near) - 0.05);
-    this.eccentricR = 0.45 * e.crank;
+    this.eccentricR = e.returnCrank ? e.returnCrank.r : 0.45 * e.crank;
     if (e.linkage) {
       this.dieR = e.linkage.die;
       this.leverTopA = e.linkage.leverTop;
@@ -414,7 +434,7 @@ class EngineSide {
     const dy = e.cylinder.y - crank[1];
     const crosshead: P2 = [crank[0] + this.d * Math.sqrt(this.mainRod ** 2 - dy * dy), e.cylinder.y];
     if (!e.valveGear) return { crank, crosshead };
-    const returnCrank = add(this.axle, polar(this.eccentricR, phi + this.d * Math.PI / 2));
+    const returnCrank = add(this.axle, polar(this.eccentricR, phi + this.d * this.eccentricLead));
     // the link foot: on the circle about the trunnion, an eccentric rod's length from the return crank
     const T = this.trunnion;
     const foot = circleIntersect(T, this.footR, returnCrank, this.eccentricRod, [T[0], T[1] - this.footR]);
@@ -826,7 +846,7 @@ export class RunningGear {
         if (engine.valveGear) {
           // the drop arm for the union link
           const [ux, uy] = rest.unionPin!;
-          block(m, "steel", ux - 0.04, ux + 0.04, uy - 0.03, cy - 0.085, ...side(s, this.Z.union0 - 0.04, this.Z.union0 - 0.002));
+          if (es.armDrop >= 0.1) block(m, "steel", ux - 0.04, ux + 0.04, uy - 0.03, cy - 0.085, ...side(s, this.Z.union0 - 0.04, this.Z.union0 - 0.002));
           pin(m, "steel", s, [ux, uy], 0.035, this.Z.union0 - 0.04, this.Z.union1 + 0.006);
         }
       }, false);
@@ -906,7 +926,40 @@ export class RunningGear {
       m.facets(cap, face, [0, 0, s]);
     });
     const zo = s * this.Z.spoke1;
-    if (w.spokes > 0 && w.box) {
+    if (w.spokes > 0 && w.box && w.ovals) {
+      const o = w.ovals;
+      m.scope("pierced disc", () => {
+        const half = Math.PI / w.spokes;
+        const rim = [hubR - 0.02, (R * (o.r0 + o.r1)) / 2, ri + 0.015];
+        const [rm, h, b] = [rim[1]!, (R * (o.r1 - o.r0)) / 2, rim[1]! * Math.sin(half) * o.width];
+        // a sector's eight corners and middles, and the opening's eight points toward them
+        const way: P2[] = [[-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1]];
+        const face: Vec3[] = [];
+        for (let k = 0; k < w.spokes; k++) {
+          const a = ((k + 0.5) / w.spokes) * Math.PI * 2;
+          const [c, d] = [Math.cos(a), Math.sin(a)];
+          const outerAt = way.map(([u, v]): P2 => add([X, ay], polar(rim[u + 1]!, a + v * half)));
+          const hole = way.map(([u, v]): P2 => {
+            const l = Math.hypot(u, v);
+            const [r, q] = [rm + (h * u) / l, (b * v) / l];
+            return [X + r * c - q * d, ay + r * d + q * c];
+          });
+          for (let i = 0; i < 8; i++) {
+            const j = (i + 1) % 8;
+            const [p, q, u, v] = [outerAt[i]!, outerAt[j]!, hole[j]!, hole[i]!];
+            face.push([p[0], p[1], zo], [q[0], q[1], zo], [u[0], u[1], zo], [p[0], p[1], zo], [u[0], u[1], zo], [v[0], v[1], zo]);
+          }
+        }
+        m.facets(mat, face, [0, 0, s]);
+        // the dark behind the openings, and the wheel's flat back
+        for (const [z, dir, dark, r] of [[Z.spoke0, 1, "coal", ri + 0.01], [Z.tyre0, -1, mat, R]] as const) {
+          const back = ngon(n, r, -Math.PI / 2 + Math.PI / n, X, ay);
+          const pts: Vec3[] = [];
+          for (let k = 1; k + 1 < n; k++) for (const p of [back[0]!, back[k]!, back[k + 1]!]) pts.push([p[0], p[1], s * z]);
+          m.facets(dark, pts, [0, 0, s * dir]);
+        }
+      });
+    } else if (w.spokes > 0 && w.box) {
       m.scope("spokes", () => {
         // each spoke a pair of trapezoids meeting at mid radius: broad at the hub and
         // the rim, waisted between, so the openings are ovals across the middle
@@ -1043,8 +1096,8 @@ export class RunningGear {
     });
     if (main?.e.valveGear) {
       m.scope("return crank", () => {
-        const E = add([X, ay], polar(main.eccentricR, phi + main.d * Math.PI / 2));
-        bar(m, "steel", s, crank, E, 0.06, 0.04, this.Z.returnCrank0, this.Z.returnCrank1, true, outer || this.spec.noBuriedFaces === true);
+        const E = add([X, ay], polar(main.eccentricR, phi + main.d * main.eccentricLead));
+        bar(m, "steel", s, crank, E, main.e.returnCrank?.half?.[0] ?? 0.06, main.e.returnCrank?.half?.[1] ?? 0.04, this.Z.returnCrank0, this.Z.returnCrank1, true, outer || this.spec.noBuriedFaces === true);
         pin(m, "steel", s, E, 0.03, this.Z.returnCrank1 - 0.005, this.Z.eccentric1 + 0.006);
       });
     }

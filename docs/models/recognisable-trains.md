@@ -568,6 +568,32 @@ unnumbered set, 6068L, a viaduct side view, the Expo mock-up for the nose alone)
 [uk-trains.md](uk-trains.md#the-eurostar-e300). A short, tall nose: the bulging coupler hatch over a recess and a flaring
 plough, tall slanted lamps well above it with a punched grille between them, a small windscreen inside a dark oval cap.
 
+## sbb-re460
+
+`generator/re460Body.ts`, `generator/re460.ts`; photographs of 460 014-4, 023, 025, 036, 010 and others in
+`assets/sbb-re460/`. Metres from the middle (x) and over the rail (y).
+
+- **Front**: a rounded bumper (tip x 8.88, y 1.45) under a face leaning back 32 degrees; one trapezoid windscreen in a black
+  rim (y 2.32 - 3.30, 2.3 m wide at the foot, 2.2 at the head), a red strip over it; flat lamp units set wide with the
+  red lamp outside, the white number between them; the mesh step over the hook, 0.6 by 0.36 m rectangular buffers.
+- **Black band**: y 2.49 - 3.18, from the windscreen round the corner over the side windows and the door to x 6.45.
+- **Side**: 13 ribs (y 1.40 - 3.09) with the white hexagon emblem over all of them (x 1.6 - 5.0) close behind the cab,
+  SBB CFF FFS across the lowest three; two long handrails and three black step openings at each door.
+- **Roof**: the grey hipped cap with a trapezoid top light and grilles, a leaning joint behind it, 19 dark louvres, a
+  ridged cover split along its middle for the pantographs, whose knees point to the middle.
+- **Differs**: the cover's inside and the bogies' hidden parts are simplified; the small signs are plain marks.
+
+## bmo-double-deck-coach
+
+`generator/bmoCoach.ts`, `generator/bmoGear.ts`; photographs of 134, 141, 109, 146 in `assets/bmo-double-deck/`. Metres from the coupling plane.
+
+- **Shape**: one curve from the eave (3.2) to a narrow top; the end's removable cover over a gangway of two rubber tubes under a
+  roller, one red lamp a side at 1.9, square buffers; roof panels with latched feet over both ends, no ventilators.
+- **Side**: foot 1.05 over the bogies, a slope down to the doors, six windows a deck, the upper ones on the eave under a rain strip.
+  To the reader: grille, flap and one window at the left; label box, flap, window and the frosted toilet window at the right.
+- **Bogie** (Goerlitz VI K): a drooping pressed beam, two coils at each axle box, a swing plank with two springs and dampers.
+- **Differs**: the original livery's yellow trim is the vlakosimdb raster's; no usable photograph of it was found.
+
 ## DJJ1 Blue Arrow (`cr-blue-arrow`)
 
 Held by `test/face-cr-blue-arrow.test.ts`; listed in [china-units-3.md](china-units-3.md#the-djj1-blue-arrows-body).

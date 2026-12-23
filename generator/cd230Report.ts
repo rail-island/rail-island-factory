@@ -130,7 +130,7 @@ const lines = [
   "",
   ...summary,
   "",
-  "One pixel is 3.333 pp horizontally at the front, 0.588 pp horizontally at the sides, and 1.667 pp vertically. Deliberate departures: the standard 1.75 m buffer spacing (native frames 2.0 m apart), the plough as the XML clip draws it (the ploughx BMP fills the canvas width), the breaker after the XML roof clip, and the pantographs: the source stretches its folded diamond to 4.4 m while the model keeps one arm length in both poses, so rows T02 and T03 are recorded but not tight landmarks. The running gear follows the published dimensions (7.80 m pivots, 2.80 m wheelbase, 1.25 m wheels) rather than the painted bogies and is not annotated.",
+  "One pixel is 3.333 pp horizontally at the front, 0.588 pp horizontally at the sides, and 1.667 pp vertically. Deliberate departures: the standard 1.75 m buffer spacing (native frames 2.0 m apart), the nose's turn, the panes, the evenly spaced side windows, the handrails, the plough and the switchgear as the photographs show them (each such row states its wider tolerance and the reason), and the pantographs: the source stretches its folded diamond to 4.4 m while the model keeps one arm length in both poses, so rows T02 and T03 are recorded but not tight landmarks. The running gear follows the published dimensions (7.80 m pivots, 2.80 m wheelbase, 1.25 m wheels) rather than the painted bogies and is not annotated.",
   "",
   "Annotated views (generated locally, not committed):",
   "",

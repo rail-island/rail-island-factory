@@ -10,7 +10,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type GameProperties, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { BodyKind, CabSpec, Livery, TrailerSpec, TruckSpec } from "./truckKit.ts";
 import { buildTruck, buildTruckLod } from "./truckBodies.ts";
-import { dailyShell } from "./ivecoDaily.ts";
+import { dailyShell, dailyWheel, rollDaily } from "./ivecoDaily.ts";
 import { mackGraniteCab } from "./mackGranite.ts";
 import { mackGraniteBin, mackGraniteUnderframe, mackGraniteWheel, rollGranite } from "./mackGraniteBody.ts";
 import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
@@ -18,16 +18,19 @@ import { kenworthC500Cab } from "./kenworthC500.ts";
 import { kenworthC500Pole, kenworthC500Rear, kenworthC500Wheel, rollC500 } from "./kenworthC500Log.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
 import { transitMk1Shell } from "./fordTransitMk1.ts";
+import { rollTypeH, typeHWheel } from "./typeHVan.ts";
 import { fh16LowLoader, fh16Tractor, fh16Trailer, fh16Wheel, rollFh16 } from "./volvoFh16.ts";
 import { volvoFh16Cab } from "./volvoFh16Cab.ts";
-import { w900Cab, w900DryVan, w900Tank } from "./kenworthW900.ts";
+import { w900DryVan, w900Tank } from "./kenworthW900.ts";
+import { rollW900, w900Cab, w900Tractor, w900Wheel } from "./kenworthW900Cab.ts";
 import {
   behindCab, body, drawbar, drive, euCab, steerDrive, euSemi, frame, group, narrowCab, oldBonnet, oldCab, rigid, squareBonnet, steer, tag, tractor, usCabover, usHood, usSemi,
   type SemiOpts,
 } from "./worldTruckPresets.ts";
 import { volvoFmxCab } from "./worldTruckVolvoFmx.ts";
 import { rollFmx, volvoFmxBin, volvoFmxUnderframe, volvoFmxWheel } from "./volvoFmxTipper.ts";
-import { ws4900Cab, ws4900CabSpec, ws4900Trailer } from "./westernStar4900.ts";
+import { rollWs4900, WS4900, ws4900Cab, ws4900CabSpec, ws4900Tractor, ws4900Trailer } from "./westernStar4900.ts";
+import { tenHoleWheel } from "./usTruckParts.ts";
 import { rollSWay, sWayCurtain, sWayTank, sWayTractor } from "./ivecoSWay.ts";
 import { ivecoSWayCab } from "./ivecoSWayCab.ts";
 
@@ -277,9 +280,9 @@ export function ivecoDailySpec(p?: ParamValues): TruckSpec {
   };
   const ch = frame(van ? 5.99 : 6.25, 0.355, [steer(0.99), drive(van ? 4.51 : 4.44, false)], { frame: 0.75, tanks: "none" });
   return rigid(cab, ch, van ? body("none", 0, 0, 0, 0) : behindCab("dropside", cab, ch, 2.25, { floor: 0.92, hw: 1.0, gap: 0.08 }),
-    { cab: "#f1f2f0", cab2: "#26272b", bumper: "#26272b", grille: "#141518", body: "#c4c7ca" });
+    { cab: "#f1f2f0", cab2: "#26272b", bumper: "#26272b", grille: "#141518", body: "#c4c7ca" }, { ownWheel: dailyWheel });
 }
-export function ivecoDaily(p?: ParamValues): MeshBuilder { return buildTruck(ivecoDailySpec(p)); }
+export function ivecoDaily(p?: ParamValues): MeshBuilder { return rollDaily(buildTruck(ivecoDailySpec(p)), 0.355); }
 export function ivecoDailyLod(p?: ParamValues): MeshBuilder { return lodOf(ivecoDailySpec(p)); }
 
 export const FIAT_682_PARAMS = bodyParam(DROPSIDE, TANK);
@@ -321,14 +324,19 @@ export function berlietT100(): MeshBuilder { return buildTruck(berlietT100Spec()
 export function berlietT100Lod(): MeshBuilder { return lodOf(berlietT100Spec()); }
 
 export const CITROEN_H_PARAMS = colourParam(["grey", "Grey"], ["red", "Red"], ["blue", "Blue"]);
-const CITROEN_H_COLOURS: Record<string, string> = { grey: "#9a9e9f", red: "#a4282b", blue: "#2c4c7a" };
+/** The body, the meshes in it, the bumpers: the factory's grey-beige painted right through, the others over black bumpers (assets/citroen-h-van/). */
+const CITROEN_H_COLOURS: Record<string, { cab: string; cab2: string; bumper: string }> = {
+  grey: { cab: "#bbb2a7", cab2: "#69645c", bumper: "#aba398" },
+  red: { cab: "#a4282b", cab2: "#4d1719", bumper: "#26272a" },
+  blue: { cab: "#2c4c7a", cab2: "#182a44", bumper: "#26272a" },
+};
 export function citroenHVanSpec(p?: ParamValues): TruckSpec {
   const c = CITROEN_H_COLOURS[pick(CITROEN_H_PARAMS, p)]!;
-  // the corrugated shell of its own (typeHVan.ts); front-wheel drive, the low floor between 16-inch wheels
-  return rigid({ kind: "van", typeHShell: true, length: 4.18, width: 1.99, floor: 0.32, top: 2.22, screen: [1.36, 1.88], rake: 0.14, corner: 0.06, bonnet: { length: 0.4, y: 1.34 }, grille: "bars", lamps: "round", mirrors: "small" },
-    frame(4.26, 0.35, [steerDrive(1.1), { at: 3.63 }], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }), body("none", 0, 0, 0, 0), { cab: c, rim: "#c9ccce" });
+  // its own body and wheels (typeHVan.ts); front-wheel drive, the low floor between 16-inch wheels
+  return rigid({ kind: "van", typeHShell: true, length: 4.18, width: 1.99, floor: 0.32, top: 2.22, screen: [1.46, 1.83], rake: 0.14, corner: 0.06, bonnet: { length: 0.6, y: 1.38 }, grille: "bars", lamps: "round", mirrors: "small" },
+    frame(4.26, 0.35, [steerDrive(1.145), { at: 3.675 }], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }), body("none", 0, 0, 0, 0), { ...c, rim: "#ebe5d5" }, { ownWheel: typeHWheel });
 }
-export function citroenHVan(p?: ParamValues): MeshBuilder { return buildTruck(citroenHVanSpec(p)); }
+export function citroenHVan(p?: ParamValues): MeshBuilder { return rollTypeH(buildTruck(citroenHVanSpec(p)), 0.35); }
 export function citroenHVanLod(p?: ParamValues): MeshBuilder { return lodOf(citroenHVanSpec(p)); }
 
 export const PEGASO_COMET_PARAMS = bodyParam(DROPSIDE, BOX);
@@ -664,10 +672,10 @@ export function kenworthW900Spec(p?: ParamValues): TruckSpec {
   const trailer: TrailerSpec = kind === "tank"
     ? { ...usSemi("tank", { length: 12.8 }), sideGuards: false, body: body("tank", 0.3, 12.65, 1.3, 3.2, { hw: 1.22, round: false, bespokeBody: w900Tank }) }
     : { ...usSemi("box"), sideGuards: false, body: body("box", 0, 16.15, 1.36, 4.1, { hw: 1.29, bespokeBody: w900DryVan }) };
-  return tractor(cab, trailer, { cab: "#151719", cab2: "#c2a14a", body: "#e4e6e9", body2: "#b9bec5", rim: "#e2e5e9" },
-    { axles: "6x4", front: 0.85, wheel: 0.52, frameY: 1.05, tanks: "round" });
+  return tractor(cab, trailer, { cab: "#151719", cab2: "#c2a14a", body: "#e4e6e9", body2: "#b9bec5", rim: "#e2e5e9", glass: "#4a6066", grille: "#5f6369" },
+    { axles: "6x4", front: 0.85, wheel: 0.52, frameY: 1.05, tanks: "none", chassis: { noRearBlades: true }, extra: { ownWheel: w900Wheel, ownFittings: { truck: w900Tractor } } });
 }
-export function kenworthW900(p?: ParamValues): MeshBuilder { return buildTruck(kenworthW900Spec(p)); }
+export function kenworthW900(p?: ParamValues): MeshBuilder { return rollW900(buildTruck(kenworthW900Spec(p)), 0.52); }
 export function kenworthW900Lod(p?: ParamValues): MeshBuilder { return lodOf(kenworthW900Spec(p)); }
 
 export const T680_PARAMS = bodyParam(DRY_VAN, FLATBED);
@@ -780,12 +788,14 @@ export function internationalAccoLod(p?: ParamValues): MeshBuilder { return lodO
 
 export const WS4900_PARAMS = bodyParam(DRY_VAN, FLATBED);
 export function westernStar4900Spec(p?: ParamValues): TruckSpec {
-  // its own cab and trailer detail from the photographs (westernStar4900.ts)
-  return tractor(ws4900CabSpec(), usTrailer(pick(WS4900_PARAMS, p)),
-    { cab: "#22427a", cab2: "#c9ccd0", body: "#e2e4e7", rim: "#d8dbe0" },
-    { axles: "6x4", front: 1.05, wheel: 0.52, frameY: 1.05, tanks: "round", chassis: { track: 1.24 }, extra: { photoDraw: { cab: ws4900Cab, trailer: ws4900Trailer } } });
+  // the maroon 4900EX no. 102 of the photographs (westernStar4900.ts): cab, fittings, wheels and trailer detail its own
+  const kind = pick(WS4900_PARAMS, p);
+  // the flatbed's loads are its own (ws4900Trailer)
+  return tractor(ws4900CabSpec(), usTrailer(kind, kind === "flatbed" ? { load: "none" } : {}),
+    { cab: "#7c1229", cab2: "#131214", body: "#e2e4e7", rim: "#d8dbe0", art: "#dd2418", art2: "#d9b36a" },
+    { axles: "6x4", front: WS4900.axle, wheel: 0.52, frameY: 1.05, tanks: "none", chassis: { track: WS4900.track, noRearBlades: true }, extra: { photoDraw: { cab: ws4900Cab, trailer: ws4900Trailer }, ownWheel: tenHoleWheel, ownFittings: { truck: ws4900Tractor } } });
 }
-export function westernStar4900(p?: ParamValues): MeshBuilder { return buildTruck(westernStar4900Spec(p)); }
+export function westernStar4900(p?: ParamValues): MeshBuilder { return rollWs4900(buildTruck(westernStar4900Spec(p)), 0.52); }
 export function westernStar4900Lod(p?: ParamValues): MeshBuilder { return lodOf(westernStar4900Spec(p)); }
 
 export const VNL_PARAMS = bodyParam(DRY_VAN, REEFER);

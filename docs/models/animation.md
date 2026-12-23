@@ -166,7 +166,8 @@ revolution of the reference wheel (the main driver; a tender's first axle) in
   tyre has twice the spokes in facets, so the loop closes on an identical pose.
   A wheel with `box` (the JNR C62's Boxpok drivers) draws its spokes broad and
   waisted at mid radius, the openings between them ovals, on a tyre of four facets
-  per spoke; `couplingMat` on the gear paints the coupling rods (C62 2's red ones) and `mainMat` the main rods (D51 51's, red too).
+  per spoke; with `ovals` (the SNCF 141 R) it is a cast disc pierced by `spokes` oval openings over a dark ground,
+  its tyre of two facets per opening; `couplingMat` on the gear paints the coupling rods (C62 2's red ones) and `mainMat` the main rods (the DR 52.80's, red too).
   `leanWheels` on the gear (the Big Boy's sixteen drivers) draws a disc wheel's centre as its two faces only,
   its rim hidden inside the tyre, and hubs and crank pin bosses with 8 sides; off by default. `discOpenings`
   (the Big Boy's 6) draws that many dark lozenges round the hub on each coupled disc wheel's face, a Boxpok
@@ -231,6 +232,7 @@ steam locomotives (whose `running` clip turns their wheels with the rods):
 | `proc-vehicle-cd-150` | each wheelset: the axle and both spoked wheels | `wheelset-1` .. `wheelset-4`, children of `bogie0` and `bogie1` |
 | `proc-vehicle-tatra-815-tipper`, `proc-vehicle-praga-rv` | each wheel's rim, hub and eight nuts | `wheel-front-left-spin`, `wheel-front-right-spin`, `wheel-rear-<1, 2>-<left, right>` |
 | `proc-vehicle-mercedes-atego-1224` | the same, one rear axle | `wheel-front-<left, right>-spin`, `wheel-rear-1-<left, right>` |
+| `proc-vehicle-iveco-daily` | each wheel's rim with its ring of holes and the hub cap | the same |
 | the confirmed buses ([buses.md](buses.md)) | each outer wheel's rim, hub and ten nuts (an inner twin is a plain tyre) | `wheel-front-<left, right>-spin`, `wheel-rear-<1, 2>-<left, right>` (the axles behind the steered one, front first; on an articulated bus in its section's node) |
 | `proc-vehicle-animal-tram-double-deck` and the other animal-drawn vehicles | each wheelset or carriage wheel: spoked | `wheelset-1`, `wheelset-2` (the double-deck car's single truck, no bogie); each design's own wheel nodes |
 | every ship with a `paddle` item (`proc-vehicle-ship-swiss-paddle`, `proc-vehicle-ship-elbe-paddle`, the sternwheeler draft) | each paddle wheel: its two rims, ten floats and shaft; the paddle boxes stay in the hull | `paddle-wheel-0`, `paddle-wheel-1` (a side-wheeler's starboard then port wheel; a stern wheel is `paddle-wheel-0` alone), top-level nodes |

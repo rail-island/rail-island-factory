@@ -64,7 +64,7 @@ describe("CD 230 laminatka transfer", () => {
   it("keeps the body and fixed roof equipment inside the 3.1 m by 4.7 m envelope", () => {
     for (const livery of Object.keys(CD230_LIVERIES)) {
       const { nodes } = triangles({ livery });
-      const fixed = nodes.filter((n) => !n.id.startsWith("roof-equipment/pantographs/rear-pantograph/arms") && !n.id.startsWith("roof-equipment/pantographs/rear-pantograph/head"));
+      const fixed = nodes.filter((n) => !n.id.startsWith("roof-equipment/pantographs/rear-pantograph/arms") && !n.id.startsWith("roof-equipment/pantographs/rear-pantograph/knees") && !n.id.startsWith("roof-equipment/pantographs/rear-pantograph/head"));
       expect(Math.max(...fixed.map((n) => n.max![1])), livery).toBeLessThanOrEqual(4.7);
       expect(Math.max(...nodes.map((n) => Math.max(Math.abs(n.min![2]), Math.abs(n.max![2])))), livery).toBeLessThanOrEqual(1.55);
       expect(Math.max(...nodes.map((n) => n.max![1])), livery).toBeLessThanOrEqual(6.5);
@@ -138,13 +138,13 @@ describe("CD 230 laminatka transfer", () => {
     expect(CD230_LIVERIES.cd242.number).toBe("242 214-5");
   });
 
-  it("builds every livery within the rail budget, with the 240 family's roof box only on the 240s, 340 and 242", () => {
+  it("builds every livery within the rail budget, with the 240 family's roof box only on the 240s and the 340", () => {
     expect(CD230_PARAMS[0]!.values.map((v) => v.value)).toEqual(["cd230", "cd240", "cd240No047", "cd340", "cd242", "cd242Blue"]);
     for (const livery of Object.keys(CD230_LIVERIES)) {
       const { mesh, nodes } = triangles({ livery });
       expect(mesh.triangleCount(), livery).toBeLessThanOrEqual(16000);
       const box = nodes.some((n) => n.id.startsWith("roof-equipment/roof-box"));
-      expect(box, livery).toBe(livery !== "cd230");
+      expect(box, livery).toBe(["cd240", "cd240No047", "cd340"].includes(livery));
     }
   });
 });

@@ -1,7 +1,7 @@
 # CSD coaches
 
 **Covers** - the nine CSD passenger coaches and vans transferred from vlakosimdb, as seven CSD designs (CSD A and B are one parametric model) plus the CSD livery of the Bmo double-deck coach: their sources and photographs, the shared coach builder, running numbers, the per-coach choices and deviations, the native-raster comparison and its tests.
-**Code** - `generator/csdCoaches.ts`, `generator/csdBalm.ts`, `generator/csdBalmEnd.ts`, `generator/csdBam.ts`, `generator/csdBamEnd.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
+**Code** - `generator/csdCoaches.ts`, `generator/csdBalm.ts`, `generator/csdBalmEnd.ts`, `generator/csdGreenCoach.ts`, `generator/csdBam.ts`, `generator/csdBamEnd.ts`, `generator/csdDsk.ts`, `generator/csdCoachParts.ts`, `generator/coachTransfers.ts`, `generator/strokeFont.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`, `test/csdCoaches.test.ts`, `assets/csd-*/`
 **See also** - [vehicles.md](vehicles.md), [bmo-double-deck.md](bmo-double-deck.md), [cd-green-white.md](cd-green-white.md), [parameters.md](parameters.md), [skyscrapers.md](skyscrapers.md) ("Flicker"), [the vlakosimdb-transfer skill](../../.agents/skills/vlakosimdb-transfer/SKILL.md), [the railroad-vehicle skill](../../.agents/skills/railroad-vehicle/SKILL.md)
 
 ## The designs
@@ -22,13 +22,13 @@ vlakosimdb vehicles (each with its design, parameters, native folder and centre)
 
 | id | title | what it is | over buffers | running gear | triangles |
 |---|---|---|---|---|---|
-| `veh-csd-classic-green-coach` | CSD Classic Green Coach | Y-type corridor coach, green with a yellow cant line and grey roof: two toilets, drop-light sash bars, end doors and UIC gangways; `variant=classA` nine 1st class compartments (vlakosimdb CSD A), `classB` ten 2nd class (CSD B) | 24.50 m | bogies 17.10 m apart, 2.50 m wheelbase | about 5,900 (classA) |
+| `veh-csd-classic-green-coach` | CSD Classic Green Coach | Y-type corridor coach (body of [czsk-coaches.md](czsk-coaches.md)'s CD Y coach, own module `csdGreenCoach.ts`, `test/face-csd-classic-green-coach.test.ts`): green to the crown of its round ends, black sole bar, silver roof, rounded alloy window frames with drop lights, small yellow numerals beside the toilets, Goerlitz V bogies; `variant=classA` nine 1st class compartments under a yellow line from toilet to toilet (vlakosimdb CSD A), `classB` ten 2nd class without it (CSD B) | 24.50 m | bogies 17.10 m apart, 2.50 m wheelbase | about 15,600 |
 | `veh-csd-balm` | CSD Balm | the M 240.0 railcar's trailer, drawn from photographs in a module of its own: the railcar's rounded, domed ends with one curved pane round each corner, cream skirts with open step wells | 18.50 m | bogies 12.70 m apart, 2.30 m wheelbase | about 15,600 |
 | `veh-csd-bam` | CSD Bam | 22 m trailer coach, red with a cream window band, rounded ends, a grey apron and a domed grey roof, twelve large windows between the end doors | 22.20 m | bogies 14.80 m apart, 2.80 m wheelbase | about 15,800 |
 | `veh-csd-bdmtee` | CSD Bdmtee | 26.4 m green commuter coach with two pairs of double doors set in from the ends and seven roof ventilators | 26.40 m | bogies 19.00 m apart, 2.50 m wheelbase | about 6,200 |
 | `veh-csd-be31` | CSD Be31 | two-axle coach with narrower enclosed end vestibules (side and end doors), seven windows and a toilet | 15.50 m | two axles 9.40 m apart, leaf springs | about 3,900 |
 | `veh-csd-bi20` | CSD Bi20 | short two-axle compartment coach: a door to each of six compartments, brass window frames, open end platforms with railings and side steps | 12.60 m | two axles 7.90 m apart, a queen-post truss | about 3,700 |
-| `veh-bmo-double-deck-coach` (`livery=csd`) | Bmo Double-Deck Coach | blue and beige double-deck coach (see [bmo-double-deck.md](bmo-double-deck.md)): a lower deck dropped to 0.2 m between the bogies, six upper and six lower windows, double doors with canopies, single-level ends, yellow emblem wings | 26.80 m | bogies 19.80 m apart, 2.50 m wheelbase | about 6,400 |
+| `veh-bmo-double-deck-coach` (`livery=csd`) | Bmo Double-Deck Coach | blue and grey double-deck coach (see [bmo-double-deck.md](bmo-double-deck.md)): a body dropped between the bogies, six upper and six lower windows, double doors with canopies, single-level ends, yellow emblem wings | 26.80 m | bogies 19.80 m apart, 2.50 m wheelbase | about 14,700 |
 | `veh-csd-dsk` | CSD Dsk | two-axle planked guard's van (class Ds-k, 1948-1951): posts and two braces a side in the body's green, a sliding door under a hood, glazed lookout duckets, a stove chimney and a railed platform at the +X end; own module `csdDsk.ts`, `test/face-csd-dsk.test.ts` | 10.50 m | two axles 6.20 m apart | about 7,800 |
 
 The source tree names every element: `body/<right|left>-side/window-<n>/frame`,
@@ -81,8 +81,8 @@ designs, the Bmo and the CD green and white coach).
 
 - **Volumes.** A `Volume` is an XML section, scaled across by the plan's half
   width at each station and clamped by the elevation's top and bottom: the
-  Y-coaches' ends taper 3.0 to 2.8 m and drop their roof 0.2 m, the Bmo's floor drops from
-  0.9 m to 0.2 m between the bogies. Each paint band of the section is one open
+  Y-coaches' ends taper 3.0 to 2.8 m and drop their roof 0.2 m, the Bmo's foot drops from
+  1.05 m to 0.67 m between the bogies. Each paint band of the section is one open
   sweep per station segment, closed only by end-cap slabs (`trimCaps` leaves out
   the caps of bands a sloped nose clips away at its tip; the German coaches' cabs,
   [german-coaches.md](german-coaches.md)). An optional `upper` plan narrows the
@@ -122,7 +122,7 @@ sides, centred where its native BMP has the inscription, in yellow
 | Coach | Number | Source |
 |---|---|---|
 | classA | 51 54 19-41 068-0 | Commons description of a photographed A coach |
-| classB | 51 54 20-41 866-4 | photograph; the blurred serial digit is the reading the check digit confirms |
+| classB | 51 54 20-41 322-8 | photograph of a preserved Ba in this green, the class code under the number |
 | Balm | 70 54 28-05 676-0 | four photographs of the car in the original livery |
 | Bam | Bam 5159 | photograph (older national numbering) |
 | Bdmtee | 50 54 22-44 268-9 | photograph (a later Bdmtee275 rebuild of the type) |
@@ -190,18 +190,18 @@ photographic accuracy. Mean absolute error over (left, top, width, height):
 
 | Coach | Boxes | Baseline (pp) | Final (pp) |
 |---|---:|---:|---:|
-| A (classic, classA) | 46 | 0.240 | 0.240 |
-| B (classic, classB) | 48 | 0.230 | 0.230 |
+| A (classic, classA) | 46 | 0.240 | 1.064 |
+| B (classic, classB) | 48 | 0.230 | 1.069 |
 | Balm | 44 | 0.442 | 2.340 (follows its photographs) |
 | Bam | 48 | 0.419 | 2.584 (follows its photographs) |
 | Bdmtee | 56 | 0.197 | 0.197 |
 | Be31 | 36 | 0.524 | 0.524 |
 | Bi20 | 32 | 0.215 | 0.215 |
-| Bmo | 60 | 0.212 | 0.212 |
+| Bmo | 60 | 0.212 | 1.999 (follows its photographs) |
 | Dsk | 21 | 0.467 | 1.030 |
 
 The largest residuals are the buffer heads (the 1.75 m spacing) and the 1-pixel
-lamps; the Dsk stands further from its raster on purpose, where its photographs differ.
+lamps; the Dsk, the Bmo and the green A and B stand further from their rasters on purpose, where the photographs differ.
 Each coach's `COMPARISON.md` (the classic coach's `COMPARISON-class-a.md` and
 `COMPARISON-class-b.md`) lists every box with its signed deltas and the model
 revision. Regenerate them, with annotated orthographic views and a shaded

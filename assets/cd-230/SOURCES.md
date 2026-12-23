@@ -1,7 +1,7 @@
 # CD 230 / 240 / 340 source references
 
 **Covers** - provenance of the laminatka's native files and photographs, coordinate conversion and reconstruction choices.
-**Code** - `generator/cd230.ts`, `generator/cd230Comparison.ts`, `native/landmarks.json`.
+**Code** - `generator/cd230.ts`, `generator/cd230Body.ts`, `generator/cd242Body.ts`, `generator/cd230Comparison.ts`, `native/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [the model's reference](../../docs/models/cd-230.md).
 
 ## Original evidence
@@ -22,8 +22,7 @@ Vojtech Vohladka (the original spelling is kept in the Windows-1250 files):
 - `native/liveries/cd_242`: the CD 242 (S 499.02, Skoda 73E, the 240's
   steel-bodied sister; model by Vojtech Vohlidka): textures, metadata and its
   `index.xml`. Its XML is a plain box (one clip per axis) with two `pantdbl`
-  inlines, so it gives the paint only; the `cd242` livery keeps the laminatka
-  outline and the 240 family's roof box. Its side BMP is 157 x 57 pixels on the
+  inlines, so it gives the paint only; the body is measured on photographs. Its side BMP is 157 x 57 pixels on the
   17 x 6 m canvas (0.108 x 0.105 m a pixel): cream above 2.2 m, red below with a
   light line at 1.4 to 1.5 m; the front (`x_both`, 0.1 m a pixel) adds the
   yellow band from 1.3 to 1.6 m. Number 242 214-5, photographed in this livery
@@ -47,6 +46,14 @@ All from Wikimedia Commons, downscaled to 1280 px by Commons' thumbnailer.
 | `photo-242-214-side.jpg` | [242 214 Cheb.jpg](https://commons.wikimedia.org/wiki/File:242_214_Cheb.jpg) | Steffen Mokosch, 2001 | GFDL (relicensed CC BY-SA 3.0) | the 242's cream and red livery with the yellow nose band, the number 242 214-5 |
 | `photo-242-282-side.jpg` | [15.02.92 Ceske Budejovice 242.282 (11355707036).jpg](https://commons.wikimedia.org/wiki/File:15.02.92_%C4%8Cesk%C3%A9_Bud%C4%9Bjovice_242.282_%2811355707036%29.jpg) | Phil Richards, 1992 | CC BY-SA 2.0 | the 242's steel body in profile, roof equipment (in the earlier orange and yellow) |
 | `photo-242-236-cd-blue.jpg` | [Řikonín, lokomotiva 242 236-8.jpg](https://commons.wikimedia.org/wiki/File:%C5%98ikon%C3%ADn,_lokomotiva_242_236-8.jpg) | Michal Gregor, 2022 | CC BY-SA 4.0 | the `cd242Blue` livery (CD's current Najbrt blue): the bands of the machine room, the light grey cab sections and noses, the light blue windscreen surround, the emblems; the number 242 236-8 (1600 px, JPEG quality 85) |
+| `photo-18-04-96-veseli-nad-luznici-240-048-32973851025.jpg` | [18.04.96 Veselí nad Lužnicí 240.048 (32973851025).jpg](https://commons.wikimedia.org/wiki/File:18.04.96_Vesel%C3%AD_nad_Lu%C5%BEnic%C3%AD_240.048_%2832973851025%29.jpg) | Phil Richards from London, UK | CC BY-SA 2.0 | the cd240 livery's paint and its number 240 048-9 |
+| `photo-cd-242-205-3-karlovy-vary.jpg` | [CD 242 205-3 Karlovy Vary.jpg](https://commons.wikimedia.org/wiki/File:CD_242_205-3_Karlovy_Vary.jpg) | Olaf Just. Original uploader was Ollivius at de.wikipedia | CC BY-SA 3.0 de | the 242's body, face, roof and side, camera fitted |
+| `photo-20180719-ceske-drahy-242-234.jpg` | [20180719 České dráhy 242 234.jpg](https://commons.wikimedia.org/wiki/File:20180719_%C4%8Cesk%C3%A9_dr%C3%A1hy_242_234.jpg) | Alex Noble | CC0 | the 242's face and lamps, checked |
+| `photo-bogie-class-242.jpg` | [Bogie class 242.jpg](https://commons.wikimedia.org/wiki/File:Bogie_class_242.jpg) | PetrS. | CC BY-SA 3.0 | the bogie, square on (274 px/m) |
+| `photo-cz-class-242-238-4-obr-01.jpg` | [CZ Class 242 238 - 4 obr.01.jpg](https://commons.wikimedia.org/wiki/File:CZ_Class_242_238_-_4_obr.01.jpg) | Pohled 111 | CC BY-SA 4.0 | the 242's body and face, camera fitted |
+| `photo-cz-class-242-238-4-obr-04.jpg` | [CZ Class 242 238 - 4 obr.04.jpg](https://commons.wikimedia.org/wiki/File:CZ_Class_242_238_-_4_obr.04.jpg) | Pohled 111 | CC BY-SA 4.0 | the 242's front, camera fitted |
+| `photo-elektricka-lokomotiva-242-236-8-brno.jpg` | [Elektrická lokomotiva 242.236-8 - Brno.JPG](https://commons.wikimedia.org/wiki/File:Elektrick%C3%A1_lokomotiva_242.236-8_-_Brno.JPG) | Miroslav Tomeš | CC BY 3.0 | the blue 242 236 from the side: cab doors, emblem between the lamps, split plough |
+| `photo-240-045-5-trainpix-176274.jpg` | [240 045-5, Чехия, Пльзеньский край, перегон Пнёваны - Плешнице (Trainpix 176274).jpg](https://commons.wikimedia.org/wiki/File:240_045-5,_%D0%A7%D0%B5%D1%85%D0%B8%D1%8F,_%D0%9F%D0%BB%D1%8C%D0%B7%D0%B5%D0%BD%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9,_%D0%BF%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D0%BD_%D0%9F%D0%BD%D1%91%D0%B2%D0%B0%D0%BD%D1%8B_-_%D0%9F%D0%BB%D0%B5%D1%88%D0%BD%D0%B8%D1%86%D0%B5_%28Trainpix_176274%29.jpg) | Йиржи | CC BY-SA 4.0 | the 240's sides and nose, checked |
 
 Dimensions: 16.44 m over the buffers (cs.wikipedia, Lokomotiva 230 and 240);
 15.20 m body, 3.02 m wide, 7.80 m between the pivots, 2.80 m bogie wheelbase
@@ -77,27 +84,25 @@ noses and `z_both` both sides.
 
 ## Reconstruction choices
 
+- Shapes follow the photographs where they differ from the native drawing.
+  Pinhole cameras were fitted to 230 029, 340 062 and 230 025 together (2 to 3
+  px rms) and to 242 238 (two views) and 242 205 (1 to 3.4 px); every position in
+  `cd230Body.ts` and `cd242Body.ts` was read through them. The laminatka's nose
+  turns into its side over 0.85 m, not the XML plan's 0.4 m, its panes run 1.5 m
+  round the corner, and six equal windows stand 1.44 m apart.
 - Face details sit on the curved skin through (s, y) patches, s an arc length
-  around the nose; the shell and the patches both join equal fractions of the
-  curve from height to height, and the patches split where the profile kinks,
-  so nothing of the skin shows through the wrap-round glass.
-- The headlight housing follows the photographs (0.44 m across, top at
-  4.04 m): the native BMP draws it as a 0.4 m dark square. The 230 carries twin
-  lenses (230 025), the 240s and the 340 one large lens.
-- The hood above the windscreen is painted in the upper body colour, as every
-  photograph shows; the native front BMP paints it roof grey.
-- The standard 1.75 m buffer spacing is kept (native frames 2.0 m apart); the
-  buffer heads are rectangular with rounded corners, as photographed.
-- Running gear follows the published dimensions rather than the painted
-  bogies. Pantographs are the native `pant2` diamond with 1.3 m arms: the
-  rear raised to 5.87 m, the front folded to 4.55 m.
-- The small dark mark under the 240-family pillar on the native front BMP and
-  the 230's door transom strip are not modelled.
+  around the nose, cut where the shell's own samples stand.
+- The 230 carries twin lenses (230 025), the 240s and the 340 one large lens.
+- The standard 1.75 m buffer spacing is kept (native frames 2.0 m apart).
+- Pantographs are diamonds with 1.3 m arms: the rear raised to 5.88 m, the
+  front folded to 4.55 m. The roof's switchgear is drawn from 230 029 and 340 062;
+  the 240 047's and the 242s' groups are assumed alike.
+- Not modelled: the CD Cargo emblem of 230 025 and 340 062, and small stencils.
 
 ## Running numbers
 
 - `cd230`: 230 025-9, photographed in this livery.
-- `cd240`: 240 048-9, illustrative; the native plate does not resolve digits.
+- `cd240`: 240 048-9, photographed in this livery (`photo-18-04-96-veseli-nad-luznici-240-048-32973851025.jpg`).
 - `cd240No047`: 240 047-1, the vlakosimdb model's name.
 - `cd340`: 340 062-9, photographed in this livery.
 - `cd242Blue`: 242 236-8, photographed in this livery (`photo-242-236-cd-blue.jpg`).

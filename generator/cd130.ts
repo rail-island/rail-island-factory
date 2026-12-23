@@ -1,26 +1,29 @@
-// The Skoda 57E / 79E box-cab 3 kV DC locomotives CSD E 469.3 / CD 123 and
-// E 479.0 / CD 130 as one design with a `livery` parameter: the 123 rides on
-// bogies with a 3.33 m wheelbase and carries diamond pantographs, the 130 on
-// 3.20 m bogies with single-arm ones; body, cabs and roof are shared.
-// Reconstructed from the native JT7 XML and BMPs of three vlakosimdb models
-// (assets/cd-130/native) and photographs (assets/cd-130/*.jpg).
-//
-// Native coordinates: the side BMPs are 0.1 m a pixel, column px -> x =
-// (79.5 - px) / 10 (the source's x flipped, so its raised "zadni" pantograph is
-// at -X, the repository's rear), row r -> y = 6.0 - r / 10 (cd_130, cd_123) or
-// 5.0 - r / 10 (cd_123-019-2). 17.21 m over the buffers, a 15.97 m body, 2.94 m
-// wide, 8.17 m between the pivots, 1.25 m wheels (assets/cd-130/SOURCES.md).
+// The Skoda 57E3 / 79E box-cab 3 kV DC locomotives CSD E 469.3 / CD 123 and
+// E 479.0 / CD 130 as one design with a `livery` parameter. They share the body
+// and its bowed cabs; a 123 has three windows and a hatch a side, planks over
+// the resistors on its roof, diamond pantographs, a winged plough and bogies
+// with a 3.33 m wheelbase, a 130 four windows, the sloped grilles over the
+// machine room, single-arm pantographs, a low apron and 3.20 m bogies.
+// The shape is measured on photographs (assets/cd-130/PHOTOS.md): the body in
+// cd130Body.ts, what it stands on in cd130Under.ts; this file holds the
+// liveries, the pantographs and the distant model. The liveries come from three
+// vlakosimdb models (assets/cd-130/native); where a photograph contradicts
+// their 0.1 m drawings, the photograph wins (assets/cd-130/SOURCES.md).
+// 17.21 m over the buffers, a 15.97 m body, 2.94 m wide, 8.17 m between the
+// pivots, 1.25 m wheels.
 
-import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
-import type { Vec3 } from "./meshCore.ts";
+import { MeshBuilder, ngon, type MaterialSpec } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
-import { block, side } from "./vehicleParts.ts";
 import { runningNumber, tubeX, type Band } from "./cd163.ts";
-import {
-  KIT_PALETTE, bogie, buffers, c, diamond, insulator, kinks, lerpTable, numberOn, onEnd, onSide, rect, roundRect, shell, singleArm,
-  surfaceDecal, surfacePanel, type ShellSpec,
-} from "./czElectricKit.ts";
+import { KIT_PALETTE, c, diamond, lerpTable, singleArm, type ShellSpec } from "./czElectricKit.ts";
 import { czShellLod, locoLod, screen, sideWindows } from "./lodLocos.ts";
+import {
+  BODY, CD130_PALETTE, CROWN, DOOR_WINDOW, FOOT, GUTTER, HALF, PROFILE, WINDOWS_123, WINDOWS_130, cd130Body, cd130End, cd130Roof,
+  type Band130, type Cd130Paint,
+} from "./cd130Body.ts";
+import { BUFFERS, PIVOT, WHEEL, cd130Bogies, cd130Under, type Cd130Under } from "./cd130Under.ts";
+
+export { BODY, BUFFERS };
 
 export interface Cd130Livery {
   title: string;
@@ -29,57 +32,56 @@ export interface Cd130Livery {
   number: string;
   numberSource: string;
   palette: Record<string, MaterialSpec>;
-  /** Bands from the frame's top (1.2 m) up, on the sides and on the ends. */
-  side: readonly Band[];
-  end: readonly Band[];
-  /** The frame from 0.85 to 1.2 m. */
-  frame: string;
-  plough: string;
-  /** The 123's diamond pantographs or the 130's single-arm ones. */
-  pantograph: "diamond" | "singleArm";
+  paint: Omit<Cd130Paint, "number" | "is130">;
+  under: Omit<Cd130Under, "is130" | "halfBase">;
+  /** A class 130 (single-arm pantographs) or a 123 (diamonds). */
+  is130: boolean;
   /** Half the bogie wheelbase: 1.665 m on the 123, 1.60 m on the 130. */
   halfBase: number;
 }
 
-const ROOF: Band = [3.5, 4.5, "roof"];
+const bands = (...b: Band130[]): readonly Band130[] => b;
 export const CD130_LIVERIES = {
   cd130: {
     title: "CD 130",
     source: "cd_130",
     number: runningNumber("130", "036"),
-    numberSource: "130 036-7, photographed in this livery (photo-130-036-front.jpg)",
-    palette: { green: c("#1d4a33"), cream: c("#ece8cf"), yellow: c("#e8ab1c") },
-    side: [[1.2, 2.3, "green"], [2.3, 3.5, "cream"], ROOF],
-    end: [[1.2, 1.5, "yellow"], [1.5, 2.3, "green"], [2.3, 3.5, "cream"], ROOF],
-    frame: "green",
-    plough: "green",
-    pantograph: "singleArm",
+    numberSource: "130 036-7, photographed in this livery (photo-130-036-front-three-quarter.jpg)",
+    palette: { green: c("#21523f"), cream: c("#ebe2c8"), yellow: c("#e6b226"), screenFrame: c("#efeee8"), railWhite: c("#ecebe4"), railRed: c("#a5302c") },
+    paint: {
+      bands: bands([FOOT, 2.29, "green"], [2.29, GUTTER, "cream"]), noseBand: [1.39, 1.69, "yellow"],
+      frame: "screenFrame", strip: "screenFrame", pod: "green", rail: "railWhite", railEnd: "railRed", sockets: ["green", "green"], emblem: false, plateY: 1.75,
+    },
+    under: { beam: "green", bufferEdge: true, plough: "green", stripes: "strip", stripe: "yellow", post: "railWhite", postEnd: "railRed" },
+    is130: true,
     halfBase: 1.6,
   },
   cd123: {
     title: "CD 123",
     source: "cd_123",
     number: runningNumber("123", "008"),
-    numberSource: "illustrative, a unit of the class (photographed as 123 008 in Praha-Smichov); the native plate does not resolve digits",
-    palette: { green: c("#11512d"), pale: c("#bcd6bc"), yellow: c("#d4c624"), frameGrey: c("#7c7a7c", 0.7) },
-    side: [[1.2, 1.4, "frameGrey"], [1.4, 1.5, "yellow"], [1.5, 2.3, "green"], [2.3, 2.5, "yellow"], [2.5, 3.5, "pale"], ROOF],
-    end: [[1.2, 1.4, "frameGrey"], [1.4, 1.5, "yellow"], [1.5, 2.3, "green"], [2.3, 2.5, "yellow"], [2.5, 3.5, "pale"], ROOF],
-    frame: "frameGrey",
-    plough: "frameGrey",
-    pantograph: "diamond",
+    numberSource: "123 008-5, photographed in Praha-Smichov in 1992 (photo-123008smichov1992a.jpg)",
+    palette: { green: c("#11512d"), pale: c("#bcd6bc"), yellow: c("#d4c624"), frameGrey: c("#7c7a7c", 0.7), screenFrame: c("#d3d8d2"), rail: c("#8d948f") },
+    paint: {
+      bands: bands([FOOT, 1.4, "frameGrey"], [1.4, 1.5, "yellow"], [1.5, 2.3, "green"], [2.3, 2.45, "yellow"], [2.45, GUTTER, "pale"]),
+      frame: "screenFrame", strip: "screenFrame", pod: "green", rail: "rail", railEnd: "rail", sockets: ["green", "green"], emblem: false, plateY: 1.9,
+    },
+    under: { beam: "frameGrey", bufferEdge: true, plough: "frameGrey", stripes: "none", stripe: "yellow", post: "rail", postEnd: "rail" },
+    is130: false,
     halfBase: 1.665,
   },
   cd123No019: {
     title: "CD 123 019",
     source: "cd_123-019-2",
     number: runningNumber("123", "019"),
-    numberSource: "the vlakosimdb model's name",
-    palette: { green: c("#0a5520"), light: c("#14a650"), salmon: c("#f0a8a4"), mist: c("#ccd9d2") },
-    side: [[1.2, 1.3, "green"], [1.3, 1.4, "mist"], [1.4, 2.3, "green"], [2.3, 2.4, "salmon"], [2.4, 3.6, "light"], [3.6, 4.5, "roof"]],
-    end: [[1.2, 1.3, "green"], [1.3, 1.4, "mist"], [1.4, 2.3, "green"], [2.3, 2.4, "salmon"], [2.4, 3.6, "light"], [3.6, 4.5, "roof"]],
-    frame: "green",
-    plough: "hazard",
-    pantograph: "diamond",
+    numberSource: "the vlakosimdb model's name; the paint as photographed on 123 026-7 (photo-123-decin.jpg)",
+    palette: { green: c("#20766a"), light: c("#a9c4a6"), salmon: c("#b9403a"), mist: c("#e6e9e2"), screenFrame: c("#e8eae6"), rail: c("#9aa5a0"), hazard: c("#d9b13a") },
+    paint: {
+      bands: bands([FOOT, 2.1, "green"], [2.1, 2.118, "salmon"], [2.118, 2.2, "mist"], [2.2, 2.218, "salmon"], [2.218, GUTTER, "light"]),
+      frame: "screenFrame", strip: "screenFrame", pod: "green", rail: "rail", railEnd: "rail", sockets: ["socketRed", "socketBlue"], emblem: true, plateY: 1.9,
+    },
+    under: { beam: "green", bufferEdge: false, plough: "green", stripes: "bars", stripe: "hazard", post: "green", postEnd: "green" },
+    is130: false,
     halfBase: 1.665,
   },
 } as const satisfies Record<string, Cd130Livery>;
@@ -92,237 +94,101 @@ export const CD130_PARAMS: readonly ParamSpec[] = [{
 }];
 export const CD130_NUMBER = CD130_LIVERIES.cd130.number;
 
-// ---------------------------------------------------------------------------
-// The body's profiles (XML alongx / alongy / alongz of cd_130 and cd_123-019-2)
-
-export const BODY = 15.97 / 2; // the end walls
-export const BUFFERS = 17.21 / 2; // the buffer heads' faces
-const Y_FRAME = 0.85;
-const Y_SHELL = 1.2;
-const CROWN = 4.1;
-// the end's centre line: vertical to 2.5 m, the windscreen raked back 0.15 m, the roof rolling over
-const TIP: ReadonlyArray<readonly [number, number]> = [[1.2, BODY], [2.5, BODY], [3.5, BODY - 0.15], [3.7, BODY - 0.23], [3.85, BODY - 0.36], [3.98, BODY - 0.62], [4.1, BODY - 1.05]];
-// half the width: 2.94 m up to the cant, the roof's curve to a 1.0 m flat crown
-const HW: ReadonlyArray<readonly [number, number]> = [[1.2, 1.47], [3.5, 1.47], [3.7, 1.38], [3.85, 1.22], [3.98, 0.95], [4.1, 0.5]];
-const tipX = (y: number) => lerpTable(TIP, y);
-const hw = (y: number) => lerpTable(HW, y);
-/** The end's plan: nearly flat over the middle, the corners rounded 0.45 m back (XML alongy). */
-const endPlan = (y: number) => {
-  const w = hw(y);
-  return [[0, 0], [w * 0.55, 0.02], [w * 0.8, 0.08], [w * 0.92, 0.18], [w * 0.98, 0.3], [w, 0.45]] as const;
-};
-const BREAKS = kinks(TIP, HW);
-
-function shellSpec(l: Cd130Livery): ShellSpec {
-  return { heights: [Y_SHELL, ...BREAKS.filter((y) => y > Y_SHELL)], tip: tipX, hw, endPlan, side: l.side, end: l.end, corner: "end", roof: "roof" };
+/** A livery's materials: the kit's, the family's, its own, and for each of its paints the darker shade its seams are drawn in. */
+function paletteOf(l: Cd130Livery): Record<string, MaterialSpec> {
+  const shade = (hex: string) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.6).toString(16).padStart(2, "0")).join("");
+  const seams: Record<string, MaterialSpec> = {};
+  for (const [k, m] of Object.entries(l.palette)) seams[`${k}Seam`] = { ...m, color: shade(m.color) };
+  return { ...KIT_PALETTE, ...CD130_PALETTE, ...seams, ...l.palette };
 }
 
-// ---------------------------------------------------------------------------
-// The ends (native x_both: column u -> z = 1.5 - u / 10 seen from ahead)
-
-function cabEnd(m: MeshBuilder, sp: ShellSpec, e: number, l: Cd130Livery): void {
-  const at = onEnd(sp, e);
-  const n: Vec3 = [e, 0, 0];
-  const uB = sp.endPlan(3).map(([z]) => z).flatMap((z) => [z, -z]);
-  m.scope("windscreen", () => {
-    for (const s of [-1, 1])
-      m.scope(s > 0 ? "right pane" : "left pane", () => {
-        const [a, b] = side(s, 0.24, 1.42);
-        m.scope("rubber", () => surfacePanel(m, "rubber", at, n, roundRect(a, b, 2.62, 3.42, 0.08), -0.02, 0.016, uB, BREAKS));
-        m.scope("glass", () => surfacePanel(m, "glass", at, n, roundRect(a + 0.04, b - 0.04, 2.67, 3.37, 0.06), -0.01, 0.024, uB, BREAKS));
-        // a wiper parked along the pane's lower edge
-        m.scope("wiper", () => surfacePanel(m, "rubber", at, n, rect(s > 0 ? a + 0.15 : b - 0.75, 2.72, s > 0 ? a + 0.75 : b - 0.15, 2.745), 0.02, 0.035, uB, BREAKS));
-      });
-  });
-  // the round headlight housing on the roof's leading edge (native rows 20-24, photographs)
-  m.scope("headlight", () => {
-    const Y = 3.78, R = 0.25; // photographs: a round housing 0.5 m across
-    const x0 = tipX(3.95) - 0.3, x1 = tipX(Y) + 0.06;
-    const q = ngon(14, R, 0, 0, Y);
-    m.scope("housing", () => m.sweep("roof", "x", q, e * x0, q, e * x1));
-    const lens = ngon(14, R * 0.72, 0, 0, Y);
-    m.scope("lens", () => m.sweep("lampHead", "x", lens, e * (x1 - 0.01), lens, e * (x1 + 0.015)));
-  });
-  m.scope("lamps", () => {
-    for (const [i, [z, mat, r]] of ([[0.9, "lampHead", 0.075], [0.6, "lampHead", 0.075], [0.25, "lampRed", 0.05], [-0.25, "lampRed", 0.05], [-0.6, "lampHead", 0.075], [-0.9, "lampHead", 0.075]] as const).entries()) m.scope(`lamp ${i + 1}`, () => {
-      const rim = ngon(10, r + 0.025, 0, z, 2.1), lens = ngon(10, r, 0, z, 2.1);
-      m.sweep("steel", "x", rim, e * (BODY - 0.01), rim, e * (BODY + 0.05));
-      m.sweep(mat, "x", lens, e * (BODY + 0.05), lens, e * (BODY + 0.065));
-    });
-  });
-  m.scope("number plate", () => {
-    surfacePanel(m, "plate", at, n, rect(-0.45, 2.22, 0.45, 2.4), -0.01, 0.02, uB, BREAKS);
-    // seen from ahead, +z is on the left: the number reads toward -z at the front
-    numberOn(m, at, n, l.number, 0, 2.31, 0.11, 0.024, e > 0);
-  });
-  m.scope("handrails", () => {
-    for (const z of [-1.25, 1.25]) {
-      const y0 = 1.35, y1 = 2.25;
-      m.prism("steel", ngon(6, 0.018, 0, e * (BODY + 0.08), z), y0, y1);
-      for (const y of [y0, y1 - 0.02]) block(m, "steel", ...([e * BODY, e * (BODY + 0.1)].sort((a, b) => a - b) as [number, number]), y, y + 0.02, z - 0.015, z + 0.015);
-    }
-  });
-  m.scope("lower end", () => {
-    buffers(m, e, BODY, BUFFERS);
-    // the plough under the buffer beam, its blades raked back to the sides
-    m.scope("plough", () => {
-      const a = e * (BODY + 0.12);
-      const ring = (x0: number, w: number, back: number): Ring => (e > 0 ? [[x0, -w], [x0 - back, -w - 0.05], [x0 - back, w + 0.05], [x0, w]] : [[x0 + back, -w - 0.05], [x0, -w], [x0, w], [x0 + back, w + 0.05]]);
-      m.loft(l.plough, ring(a, 1.1, 0.25), 0.3, ring(e > 0 ? a + 0.02 : a - 0.02, 1.35, 0.3), Y_FRAME, false);
-      m.cap(l.plough, ring(a, 1.1, 0.25), 0.3, false);
-    });
-  });
+/** An insulator under the high voltage line: a post with one shed. */
+function insulator(m: MeshBuilder, x: number, z: number, y0: number, y1: number): void {
+  m.loft("insulator", ngon(6, 0.045, 0, x, z), y0, ngon(6, 0.045, 0, x, z), y1, false);
+  m.prism("insulator", ngon(6, 0.08, 0, x, z), y0 + (y1 - y0) * 0.45, y0 + (y1 - y0) * 0.6);
 }
 
-// ---------------------------------------------------------------------------
-// The sides (native z_both)
-
-const px = (p: number) => (79.5 - p) / 10;
-// the machine room's four windows: outer frame [x0, x1, y0, y1]
-const WINDOWS: ReadonlyArray<readonly [number, number, number, number]> = [
-  [px(48), px(38), 2.5, 3.3], [px(73), px(63), 2.5, 3.0], [px(97), px(87), 2.5, 3.0], [px(122), px(112), 2.5, 3.3],
-];
-const DOOR = [px(18.5), px(10.5)] as const; // 6.10 to 6.90 m
-const DOOR_WINDOW = [px(18), px(12), 2.6, 3.4] as const;
-
-function sides(m: MeshBuilder, sp: ShellSpec, l: Cd130Livery): void {
-  for (const s of [-1, 1])
-    m.scope(s > 0 ? "right side" : "left side", () => {
-      const at = onSide(sp, s);
-      const n: Vec3 = [0, 0, s];
-      m.scope("windows", () => {
-        for (const [i, [x0, x1, y0, y1]] of WINDOWS.entries())
-          m.scope(`window ${i + 1}`, () => {
-            surfacePanel(m, "rim", at, n, roundRect(x0, x1, y0, y1, 0.05), -0.01, 0.014, [], BREAKS);
-            m.scope("glass", () => surfacePanel(m, "glass", at, n, roundRect(x0 + 0.05, x1 - 0.05, y0 + 0.05, y1 - 0.05, 0.04), -0.005, 0.022, [], BREAKS));
-          });
-      });
-      m.scope("number plate", () => {
-        surfacePanel(m, "plate", at, n, rect(-0.55, 1.6, 0.35, 1.9), -0.01, 0.02, [], BREAKS);
-        numberOn(m, at, n, l.number, -0.1, 1.75, 0.13, 0.024, s < 0);
-      });
-      for (const e of [-1, 1])
-        m.scope(e > 0 ? "front cab" : "rear cab", () => {
-          const [d0, d1] = [e * DOOR[0], e * DOOR[1]].sort((a, b) => a - b) as [number, number];
-          m.scope("door", () => {
-            surfaceDecal(m, "rubber", at, n, [rect(d0, 1.25, d1, 1.27), rect(d0, 3.43, d1, 3.45), rect(d0, 1.27, d0 + 0.02, 3.43), rect(d1 - 0.02, 1.27, d1, 3.43)], 0.004);
-            const [w0, w1] = [e * DOOR_WINDOW[0], e * DOOR_WINDOW[1]].sort((a, b) => a - b) as [number, number];
-            m.scope("window", () => {
-              surfacePanel(m, "rim", at, n, roundRect(w0, w1, DOOR_WINDOW[2], DOOR_WINDOW[3], 0.04), -0.01, 0.014, [], BREAKS);
-              m.scope("glass", () => surfacePanel(m, "glass", at, n, roundRect(w0 + 0.04, w1 - 0.04, DOOR_WINDOW[2] + 0.04, DOOR_WINDOW[3] - 0.04, 0.03), -0.005, 0.022, [], BREAKS));
-            });
-          });
-          m.scope("handrails", () => {
-            for (const x of [e * (DOOR[0] - 0.06), e * (DOOR[1] + 0.06)]) {
-              const z = s * (1.47 + 0.05);
-              m.prism("steel", ngon(6, 0.018, 0, x, z), 1.35, 3.2);
-              for (const y of [1.35, 3.18]) block(m, "steel", x - 0.015, x + 0.015, y, y + 0.02, ...side(s, 1.46, 1.54));
-            }
-          });
-          m.scope("steps", () => {
-            const [x0, x1] = [e * 6.2, e * 6.8].sort((a, b) => a - b) as [number, number];
-            for (const y of [0.35, 0.65]) block(m, "steel", x0, x1, y, y + 0.04, ...side(s, 1.3, 1.46));
-            for (const x of [x0, x1 - 0.04]) block(m, "steel", x, x + 0.04, 0.35, Y_FRAME + 0.02, ...side(s, 1.4, 1.46));
-          });
-        });
-    });
-}
-
-// ---------------------------------------------------------------------------
-// Roof (native y_dec, XML roof clip) and running gear
-
-const HUMP = 2.4; // the raised middle of the roof, native columns 55..103
-const PANTO_X = 4.75;
-function roofEquipment(m: MeshBuilder, l: Cd130Livery): void {
-  m.scope("roof hump", () => {
-    // sloped louvred sides up to a flat top at 4.4 m (XML roof clip, photographs)
-    const ring = (w: number): Ring => [[HUMP, w], [HUMP, -w], [-HUMP, -w], [-HUMP, w]];
-    m.loft("roof", ring(1.25), 3.85, ring(0.85), 4.4);
-    for (const s of [-1, 1])
-      m.scope(s > 0 ? "right louvres" : "left louvres", () => {
-        // slats on the slope: the slope runs from (1.25, 3.85) to (0.85, 4.4)
-        const at = (x: number, t: number, d: number): Vec3 => {
-          const z = 1.25 - 0.4 * t, y = 3.85 + 0.55 * t;
-          const k = Math.hypot(0.4, 0.55);
-          return [x, y + (d * 0.4) / k, s * (z + (d * 0.55) / k)];
-        };
-        const slats: Ring[] = [];
-        for (const [a, b] of [[-2.1, -0.15], [0.15, 2.1]] as const)
-          for (let x = a; x < b - 0.05; x += 0.15) slats.push(rect(x, 0.35, x + 0.07, 0.85));
-        surfacePanel(m, "louvre", at, [0, 0.55, s * 0.4], rect(-2.15, 0.3, -0.1, 0.9), -0.005, 0.006);
-        surfacePanel(m, "louvre", at, [0, 0.55, s * 0.4], rect(0.1, 0.3, 2.15, 0.9), -0.005, 0.006);
-        surfaceDecal(m, "slat", at, [0, 0.55, s * 0.4], slats, 0.012);
-      });
-  });
+function pantographs(m: MeshBuilder, l: Cd130Livery): void {
+  // over their decks: the 130's at 4.3 m from the middle, the 123's at 4.1 m
+  const px = l.is130 ? 4.3 : 4.1, deck = 4.12;
   m.scope("pantographs", () => {
     for (const e of [-1, 1])
       m.scope(e > 0 ? "front pantograph" : "rear pantograph", () => {
-        if (l.pantograph === "diamond") diamond(m, { xc: e * PANTO_X, roofY: CROWN, baseY: 4.36, raised: e < 0 });
-        else singleArm(m, { xc: e * PANTO_X, roofY: CROWN, baseY: 4.22, h: -e, raised: e < 0 });
+        if (l.is130) singleArm(m, { xc: e * px, roofY: deck, baseY: 4.3, h: -e, raised: e < 0 });
+        else diamond(m, { xc: e * px, roofY: deck, baseY: 4.4, raised: e < 0 });
       });
   });
   m.scope("high voltage line", () => {
-    for (const e of [-1, 1]) {
-      insulator(m, e * 3.0, 0.45, CROWN - 0.01, 4.32);
-      tubeX(m, "copper", 0.018, e * 3.0, 4.34, 0.45, e * (PANTO_X - 0.6), 4.34, 0.45, 6);
-      tubeX(m, "copper", 0.018, e * 2.5, 4.42, 0.45, e * 3.0, 4.34, 0.45, 6);
+    if (l.is130) {
+      for (const e of [-1, 1]) {
+        insulator(m, e * 2.75, 0.45, deck - 0.01, 4.34);
+        tubeX(m, "copper", 0.018, e * 2.75, 4.36, 0.45, e * (px - 0.6), 4.34, 0.45, 6);
+      }
+      for (const x of [-2.0, 2.0]) insulator(m, x, 0.45, 4.29, 4.5);
+      tubeX(m, "copper", 0.018, -2.0, 4.5, 0.45, 2.0, 4.5, 0.45, 6);
+      for (const e of [-1, 1]) tubeX(m, "copper", 0.018, e * 2.0, 4.5, 0.45, e * 2.75, 4.36, 0.45, 6);
+    } else {
+      const xs = [-3.0, -1.65, 0, 1.65, 3.0];
+      for (const x of xs) insulator(m, x, 0.62, Math.abs(x) > 2.7 ? deck - 0.01 : 4.23, 4.42);
+      tubeX(m, "copper", 0.02, -3.45, 4.42, 0.62, 3.45, 4.42, 0.62, 6);
+      // the lightning arresters by the pantographs
+      for (const e of [-1, 1]) m.scope("arrester", () => { m.prism("insulator", ngon(8, 0.09, 0, e * 2.92, -0.45), deck - 0.01, 4.3); m.prism("white", ngon(8, 0.12, 0, e * 2.92, -0.45), 4.3, 4.46); });
     }
   });
 }
 
-function underframe(m: MeshBuilder, l: Cd130Livery): void {
-  m.scope("frame", () => {
-    const r: Ring = [[BODY, -1.3], [BODY - 0.2, -1.47], [-BODY + 0.2, -1.47], [-BODY, -1.3], [-BODY, 1.3], [-BODY + 0.2, 1.47], [BODY - 0.2, 1.47], [BODY, 1.3]];
-    m.prism(l.frame, r, Y_FRAME, Y_SHELL, false);
-    m.cap("underframe", r, Y_FRAME, false);
-  });
-  m.scope("equipment", () => {
-    // the air reservoirs and the battery box between the bogies (XML rel, sand clips)
-    for (const z of [-0.65, 0.65]) {
-      const q = ngon(12, 0.2, 0, z, 0.6);
-      m.sweep("steel", "x", q, -1.6, q, 0.2);
-    }
-    block(m, "underframe", 0.4, 1.6, 0.4, Y_FRAME, -1.1, 1.1);
-  });
-}
-
-/** The Skoda 57E / 79E in one of its liveries (CD 130, 123, 123 019); the default is 130 036-7. */
+/** The Skoda 57E3 / 79E in one of its liveries (CD 130, 123, 123 019); the default is 130 036-7. */
 export function cd130(params?: ParamValues): MeshBuilder {
   const { livery: key } = resolveParams(CD130_PARAMS, params);
   const l: Cd130Livery = CD130_LIVERIES[key as keyof typeof CD130_LIVERIES];
-  const m = new MeshBuilder({ ...KIT_PALETTE, ...l.palette });
-  const sp = shellSpec(l);
-  m.scope("body", () => {
-    m.scope("shell", () => shell(m, sp));
-    underframe(m, l);
-  });
-  m.scope("sides", () => sides(m, sp, l));
-  for (const e of [-1, 1]) m.scope(e > 0 ? "front cab" : "rear cab", () => cabEnd(m, sp, e, l));
-  m.scope("bogies", () => {
-    for (const e of [-1, 1]) m.scope(e > 0 ? "front bogie" : "rear bogie", () => bogie(m, { xc: e * 4.085, halfBase: l.halfBase, wheelR: 0.625, frameTop: 0.86 }));
-  });
-  m.scope("roof equipment", () => roofEquipment(m, l));
+  const m = new MeshBuilder(paletteOf(l));
+  const p: Cd130Paint = { ...l.paint, number: l.number, is130: l.is130 };
+  const u: Cd130Under = { ...l.under, is130: l.is130, halfBase: l.halfBase };
+  m.scope("body", () => cd130Body(m, p));
+  for (const e of [-1, 1] as const) m.scope(e > 0 ? "front cab" : "rear cab", () => cd130End(m, e, p));
+  m.scope("underframe", () => cd130Under(m, u));
+  m.scope("bogies", () => cd130Bogies(m, u));
+  m.scope("roof equipment", () => { cd130Roof(m, l.is130); pantographs(m, l); });
   return m;
+}
+
+/** The body as the distant model draws it: the same profile and section, the end's corners in one bend. */
+function farShell(l: Cd130Livery): ShellSpec {
+  const own = l.paint.bands.map((b): Band => [b[0], b[1], b[2]]);
+  const roof: Band = [GUTTER, CROWN, "roof"];
+  const nb = l.paint.noseBand;
+  const end: Band[] = nb ? [[own[0]![0], nb[0], own[0]![2]], [nb[0], nb[1], nb[2]], [nb[1], own[0]![1], own[0]![2]], ...own.slice(1)] : own;
+  // the thin lines are left out from afar, the white stripe widened over its red edges
+  const thick = (b: readonly Band[]): Band[] => {
+    const kept = b.filter(([y0, y1]) => y1 - y0 > 0.05);
+    return kept.map(([y0, y1, mat], k): Band => [k ? kept[k - 1]![1] : y0, y1, mat]);
+  };
+  const hw = (y: number) => lerpTable(HALF, y);
+  return {
+    heights: [FOOT, GUTTER, 3.77, CROWN], tip: (y) => BODY - lerpTable(PROFILE, y), hw,
+    endPlan: (y) => { const w = hw(y); return [[0, 0], [w * 0.62, 0.08], [w, 0.75]]; },
+    side: [...thick(own), roof], end: [...thick(end), roof], corner: "end", roof: "roof",
+  };
 }
 
 /** The same locomotive for distant views (docs/models/lod.md, lodLocos.ts). */
 export function cd130Lod(params?: ParamValues, budget = 100): MeshBuilder {
   const { livery: key } = resolveParams(CD130_PARAMS, params);
   const l: Cd130Livery = CD130_LIVERIES[key as keyof typeof CD130_LIVERIES];
-  const shell = czShellLod(shellSpec(l), {
-    endWindows: screen(0.24, 1.42, 2.62, 3.42),
+  const rows = l.is130 ? WINDOWS_130 : WINDOWS_123;
+  const shell = czShellLod(farShell(l), {
+    endWindows: screen(0.15, 1.13, 2.66, 3.29),
     sideWindows: [
-      ...sideWindows(WINDOWS.map(([x0, x1, y0, y1]) => ({ u: [x0, x1] as const, y: [y0, y1] as const }))),
+      ...sideWindows(rows.map(([x0, x1, y0, y1]) => ({ u: [x0, x1] as const, y: [y0, y1] as const }))),
       ...sideWindows([{ u: [DOOR_WINDOW[0], DOOR_WINDOW[1]], y: [DOOR_WINDOW[2], DOOR_WINDOW[3]] }], 0, true),
     ],
   });
   return locoLod({
-    palette: { ...KIT_PALETTE, ...l.palette },
+    palette: paletteOf(l),
     shells: [shell],
-    boxes: [
-      { name: "frame", mat: l.frame, x: [-BODY, BODY], y: [Y_FRAME, Y_SHELL], w: 1.47, top: false, optional: 40 },
-      { name: "roof hump", mat: "roof", x: [-HUMP, HUMP], y: [3.85, 4.4], w: [1.25, 0.85] },
-    ],
-    gear: [-1, 1].map((e) => ({ xc: e * 4.085, half: l.halfBase + 0.625 + 0.2, top: Y_FRAME })),
+    boxes: l.is130
+      ? [{ name: "roof hump", mat: "roof", x: [-2.35, 2.35], y: [3.6, 4.3], w: [1.4, 1.02] }]
+      : [{ name: "roof deck", mat: "deck", x: [-5.5, 5.5], y: [3.92, 4.2], w: [0.95, 0.9] }],
+    gear: [-1, 1].map((e) => ({ xc: e * PIVOT, half: l.halfBase + WHEEL + 0.1, top: FOOT })),
   }, budget);
 }
