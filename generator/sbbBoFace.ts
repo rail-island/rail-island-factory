@@ -269,8 +269,8 @@ export function sbbCabDoor(m: MeshBuilder, s: number, tip: number): void {
   m.scope("handle", () => surfacePanel(m, "chrome", at, n, rect(a + 0.05, 1.8, a + 0.18, 1.825), -0.005, 0.03));
   m.scope("handrails", () => {
     for (const u of [a - 0.075, b + 0.063]) {
-      m.rod("rail", at(u, 1.08, 0.05), at(u, 2.82, 0.05), 0.017, 6);
-      for (const y of [1.1, 2.8]) m.rod("rail", at(u, y, -0.01), at(u, y, 0.05), 0.013, 4, false);
+      m.rod("rail", at(u, 1.08, 0.045), at(u, 2.82, 0.045), 0.017, 6);
+      for (const y of [1.1, 2.8]) m.rod("rail", at(u, y, -0.01), at(u, y, 0.045), 0.013, 4, false);
     }
   });
   m.scope("steps", () => {
