@@ -80,7 +80,8 @@ limits are for rail). Do the work yourself, without subagents.
 2. The C++ export: `pnpm exec tsx tools/cpp-transpile/main.ts --ids=<id> --out=<scratch folder that exists> --compare` reports every
    build identical (docs/guide/cpp-transpiler.md). Usual causes of a refusal: destructuring assignment to fields, `===` on
    tuples, `.reverse()` on tuples, assigning `array.length`, generic arrow functions, `String.normalize`.
-3. Every test that can see the model: `grep -rlE "<name>|<module>|<comparison module>" test/`, also the full-only ones.
+3. Every test that can see the model: `grep -rlE "<name>|<module>|<comparison module>" test/`, also the full-only ones;
+   and `test/models.test.ts -t "<id>"`, which names nobody and refuses a body that is not exactly centred across.
 4. No overlapping faces, also with each load shown (`loadCommodities`, `findCoplanarOverlaps` in `generator/glbTriangles.ts`).
 5. Final sheets: for each main photograph photo left, model right, same angle and eye level; and one before/after image.
    Ask as a stranger: why is this not it? Fix that first.

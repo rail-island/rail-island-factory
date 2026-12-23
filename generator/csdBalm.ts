@@ -187,8 +187,8 @@ function sideOf(k: Coach, body: Volume, s: number): void {
     }));
     for (const d of DOORS) block(m, "creamDark", d.x[0] - 0.13, d.x[1] + 0.13, 3.075, 3.105, ...side(s, 1.45, 1.547));
     const rail = (x: number) => {
-      m.rod("rail", [x, 1.23, s * 1.534], [x, 2.4, s * 1.534], 0.0155, 5);
-      for (const [y, dy] of [[1.2, 0.03], [2.43, -0.03]] as const) m.rod("rail", [x, y, s * 1.49], [x, y + dy, s * 1.534], 0.0155, 5);
+      m.rod("rail", [x, 1.23, s * 1.531], [x, 2.4, s * 1.531], 0.0155, 5);
+      for (const [y, dy] of [[1.2, 0.03], [2.43, -0.03]] as const) m.rod("rail", [x, y, s * 1.49], [x, y + dy, s * 1.531], 0.0155, 5);
     };
     for (const d of DOORS) for (const x of [d.x[0] - 0.025, d.x[1] + 0.03]) rail(x);
     // the handle and the lock, on the edge the leaf opens at: the car's middle
