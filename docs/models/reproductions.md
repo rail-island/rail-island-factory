@@ -51,7 +51,7 @@ rest of the catalog.
 | `veh-passenger-ferry` | `ships/passenger-ferry` | `passenger-ferry/` | `ships.ts` |
 | `veh-cablecar-cabin` | `cablecar/cablecar-cabin` | `cablecar-cabin/` | `cableCabins.ts` |
 | `veh-gondola-cabin` | `cablecar/gondola-cabin` | `gondola-cabin/` | `cableCabins.ts` |
-| `veh-cistern-semi-truck` | `trucks/cistern-semi-truck` | `cistern-semi-truck/` | `trucks.ts` |
+| `veh-cistern-semi-truck` | `trucks/cistern-semi-truck` | `cistern-semi-truck/` | `manTgsTanker.ts` |
 | `veh-mixer-truck` | `trucks/mixer-truck` | `mixer-truck/` | `manTgsMixer.ts` |
 | `veh-reefer-semi-truck` | `trucks/reefer-semi-truck` | `reefer-semi-truck/` | `trucks.ts` |
 
