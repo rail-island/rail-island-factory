@@ -1,18 +1,17 @@
 # LEO Express class 480
 
 **Covers** - the LEO Express class 480 (Stadler FLIRT, five cars, 2012): what it is built on, its parameters, the figures and the photo measurements that matched it, its references and what still differs.
-**Code** - `generator/leoExpress480.ts` (`LEO_EXPRESS_480_DESIGN`), registered in `generator/czModern.ts`; `generator/shinkansen.ts` (`middleCarAt`); `generator/strokeFont.ts` (the lower-case `x`); `assets/leo-express-480/`
+**Code** - `generator/leoExpress480.ts` (`LEO_EXPRESS_480_DESIGN`), `generator/leoExpressNose.ts`, `generator/leoExpressCar.ts`, `generator/leoExpressSkin.ts`, registered in `generator/czModern.ts`; `generator/shinkansen.ts` (`middleCarAt`, `rearEnd`); `assets/leo-express-480/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [netherlands-trains.md](netherlands-trains.md) (the NS FLIRT 3), [switzerland-trains.md](switzerland-trains.md) (the SBB FLIRT), [czech-emus.md](czech-emus.md)
 
 ## LEO Express 480 (`proc-vehicle-leo-express-480`)
 
-- **Built on** the series kit (shinkansen.ts) with its own cab face (seriesCab.ts), not on the
-  shared `flirt()` base (the SBB FLIRT's regional front) nor on the NS FLIRT 3's face: the LEO units
-  are the FLIRT's InterCity version with the long-distance crash front (the one the Norwegian Type 74
-  carries). The two liveries share one body; the series is built per livery because the end car's
-  lettering differs (`leoSeries`).
+- **Built on** the series kit (shinkansen.ts) with its own cab, sides and roof: `leoExpressNose.ts`
+  (the long-distance crash front), `leoExpressCar.ts` (windows, paint, names, fairings, underframe),
+  `leoExpressSkin.ts` (surfaces, paint laid on them, the lettering); only the bogies are the SBB FLIRT's
+  (`sbbFlirtCar.ts`). The two liveries share one body (`leoSeries`).
 - **Parameters**: `unit` `endCar` (the motor end car, default), `middleCar` (the second car, with its
-  door and pantograph), `train`; `cars` 3 .. 5 (default 4) with `train`; `livery` `gold` (Black and
+  door), `train`; `cars` 3 .. 5 (default 4) with `train`; `livery` `gold` (Black and
   gold, 2012, default) and `orange` (Black and orange, the current brand). The middle car without doors
   appears only in the five-car train (`middleCarAt`); a lone middle car is the second car.
 - **Figures** (de.wikipedia "Stadler FLIRT", cs.wikipedia "LEO Express", Railway Gazette 2012): five
@@ -20,63 +19,41 @@
   seats (6 Premium, 19 Business, 212 Economy), four single-leaf doors a side, the third car without
   doors. No length or weight is published: the model is 107.6 m over the couplers (end cars 24.7 m
   from the coupler to the joint, intermediate cars 19.4 m), measured below; 2.88 m wide (the FLIRT
-  160's), 4.02 m over the roof, the Jacobs bogies' wheelbase 2.70 m (marked on the bogie frame);
+  160's), 4.09 m over the fairings, the Jacobs bogies' wheelbase 2.70 m (marked on the bogie frame);
   weights 52 / 33 t (an estimate, 170 t the unit).
-- **The train** (`middleCarAt`, `pantographSlots`): end car, second car (five windows, the door, two
-  windows: the door toward the middle car), the middle car (eight windows, no door), the fourth car
-  (the second turned end for end), the end car turned. Jacobs bogies under the four joints, the motor
-  bogie under each cab 4.12 m behind the tip. Four cars leave out the middle car, three the fourth.
-- **Pantographs**: single arms on the second and fourth cars, 2.5 m ahead of each car's rear joint
-  (both cars face the same way), the rear one raised: read from two photographs led by opposite ends
-  (`photo-480-001-cerhenice1.jpg`: raised at the joint of the third and fourth cars;
-  `photo-480-003-...-vyhybna.jpg`: raised just ahead of the fourth car's rear joint).
-- **The face**, measured on `photo-480-001-cerhenice3.jpg` (side on, 176 px/m by the 2.70 m
-  wheelbase, with a grid of heights and distances laid over it) and `photo-480-001-cerhenice2.jpg`
-  (head on, about 165 px/m at the lamps), checked against a close head-on press photograph the user
-  sent (259 px/m over the bumper; a hint, not stored): a rounded capsule - the bumper upright, then
-  the windscreen and frame raking back ever more steeply (0.12 m behind the tip at 2.4 m, 0.48 m at
-  3.0 m, 0.97 m at 3.4 m, 1.72 m at 3.8 m) into the roof 2.2 m behind the tip, the plan corners
-  widening upward (0.3 m at the bumper, 0.45 m at the windscreen's foot, 0.7 m at its head, 0.95 m
-  under the roof), so the face narrows toward the top. The black bumper 0.65 - 1.45 m with the
-  coupler recess and two light grey pads (0.32 x 0.29 m at 1.03 - 1.32 m, 0.9 m from the centre); a
-  thin yellow (orange) plough strip low under it (0.2 - 0.36 m). The lamp band a closed white lens
-  1.62 - 2.11 m, 2.46 m wide, its outline 5 - 6.5 cm thick, its ends pointed at the top edge, the
-  headlight and a small red lamp in each end and "LEO" between them. From 2.11 m up the frame (gold or
-  orange) over the whole face, round its corners onto the cab sides and over the cab roof, the
-  windscreen's black surround set into it - a trapezoid 1.28 m wide at its foot (2.18 m) and 2.08 m
-  at 3.4 m, narrowing to 1.48 m at its top (3.8 m) - with the dark glass nearly filling it (2.22 -
-  3.36 m, 1.22 m wide at its foot, 1.94 m at its head) and the destination display's dark grey box
-  above the glass (3.45 - 3.77 m, 1.44 m wide) with its amber line of text; the roof lamp's black
-  housing in the frame over it. Mirrors on arms at the windscreen's corners.
-- **The cab side**: the quarter light behind the frame's pillar (0.25 - 0.77 m behind the tip, its
-  front edge raked), the cab side window (1.0 - 1.48 m, 2.02 - 2.98 m), the service hatch with its
-  grille (3.09 - 4.16 m, 1.48 - 2.56 m).
-- **The layout** (d behind the tip on the end car; the projective fits on `photo-480-001-cerhenice1.jpg`
-  and the Ostrava-Svinov photograph, the joints from `photo-480-001-sokolec.jpg`): two Business windows
-  4.7 - 6.2 and 6.6 - 8.15 m (sill 1.98 m), the door 9.35 - 10.55 m (1.2 m single leaf, a narrow window),
-  four Economy windows 1.85 m wide at a 2.3 m pitch from 11.0 m (1.84 - 2.88 m), the blank wall over the
-  Jacobs bogie. Window heads 0.16 m under the white line, as on the photographs.
-- **Car lengths**: a projective fit u = (aX + b)/(cX + 1) on the broadside `photo-480-001-sokolec.jpg`
-  over the two noses, the four joints, and the end cars' doors and lettering mirrored (rms 3.4 px):
-  end car 24.36 m tip to joint, intermediate cars 19.48 / 19.34 m, for a 107 m unit.
-- **Liveries**: `gold` - black, the gold frame and cap, the gold sweep with a white line under it rising
-  from 0.9 m behind the tip at 1.52 m to the cantrail band at 6.4 m (gold 3.10 - 3.35 m over the white
-  line 3.04 - 3.10 m along every car), the doors' gold foot (0.62 - 0.95 m), "LEO" 0.62 m tall with
-  "EXPRESS" after it (read from the cab on the left side, toward it on the right), number 480 001-7;
-  `orange` - black, the orange frame, cap, plough and doors, "leo" over "express" with the three dots
-  and the bar ahead of them, number 480 003-3.
-- **Budget**: end car 15,769 triangles (gold) / 13,887 (orange), middle car 6,244; the five-car train
-  48,402; distant model about 100 a car, 492 the five-car train (500 at most). The quarter light is a
-  sweep on the cab side only (not across the face), which saves about 650 triangles of the face's grid.
+- **The train** (`middleCarAt`, `rearEnd`): the Economy end car (a high window, a tall one, the door,
+  four windows), the second car (four windows, a blank wall, the door, two windows), the middle car
+  (eight windows, no door), the fourth car (the second turned), the Premium and Business end car (two
+  high windows, the door, five windows), read from `photo-480-005-cz-le-vrbice.jpg` and
+  `photo-vlak-leo-express-v-aktualnim-brandu-2.jpg`. Jacobs bogies under the four joints, the motor
+  bogie 4.46 m behind the bumper. Four cars leave out the middle car, three the fourth.
+- **Pantographs**: single arms over the two end cars' inner ends, the leading one raised; what stands
+  over the joints beside the middle car are covers, not pantographs.
+- **The face**, measured with cameras fitted to `photo-480-001-cerhenice1/2/3.jpg`, the Praha and the
+  Ostrava photographs and checked by laying the model over them: the glass 1.0 m wide at its foot
+  (2.20 m) and 1.76 m at its head (3.24 m) in its black surround, the frame in the livery's colour 0.2 m wide
+  beside its foot and 0.35 m at its upper corners, running into the cap over the cab; the destination
+  box standing out over the glass between two cheeks; the closed white lens with a headlight, a red
+  lamp and the operator's name; the crease at 1.3 m, buffers, coupler pocket and plough under it. The
+  tables of the curves stand in `leoExpressNose.ts`.
+- **Roof**: fairings flush with the sides from 3.54 to 4.09 m hide the equipment in the well between
+  them; behind the cab a smooth cover with two dark panes let into the fairing, on every car a grey
+  air-conditioning case with a pale louvred panel and a field of slots beside it.
+- **Car lengths**: a projective fit on `photo-480-001-sokolec.jpg` gave 24.36 m tip to joint and
+  19.4 m a car, but its scale rested on an assumed length. The cameras above, scaled by the 2.70 m
+  wheelbase, give about 19.6 - 20 m and 16.4 m, a unit of about 90 m. The model keeps 107.6 m; its
+  windows behind the end door are spread over the longer rest.
+- **Liveries**: `gold` - black, the frame, cap and sweep gold with a white line under it, the doors'
+  gold foot, slanted "LEO" 0.57 m tall with a thin "EXPRESS" close behind, number 480 001-7; `orange` -
+  black, the frame, cap and doors orange, "leo" over "express" with three dots and a bar toward the
+  cab on the left side and toward the door on the right, where "express" runs on over the cab, number
+  480 003-3.
+- **Budget**: end car 15,666 triangles (gold) / 14,904 (orange), middle car 6,186; the distant model at
+  most 100 a car, 500 the five-car train.
 
 ### What still differs
 
-- The car lengths and the pantographs' places are measured, not published; the roof equipment is
-  drawn as plain housings from oblique photographs.
-- The display's box is painted on the face, not a hood standing out of it; the coupler is drawn bare,
-  not in its grey cover; the lamp band's name is "LEO" only.
-- The cab door in the cab side and the toilets' frosted windows are not drawn; both sides share one
-  layout; the middle car's route map decal (orange livery) is left out.
+- The length (above); the top of the roof equipment is guessed from oblique photographs.
+- The coupler is drawn bare, not in its grey cover; the small "powered by renfe" of some orange units,
+  the route map and the window stickers are left out; the frosted windows are not told apart.
 - The end car's distant model shows the gold band along the car but not the sweep.
-- Text: the title goes to `text/verbatim.json` and the two livery titles need their translations (the
-  translate-text skill).

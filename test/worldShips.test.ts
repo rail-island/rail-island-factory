@@ -183,8 +183,9 @@ describe("the world ships", () => {
       expect(spec.items.some((it) => ["anchors", "bulwark", "mooring", "fender", "strakes", "marks"].includes(it.k)), `${s.id} fittings`).toBe(true);
       expect(built(s, combos(s)[0]).triangleCount(), s.id).toBeGreaterThan(shipBudget(spec) * (spec.small ? 0.35 : shipLength(spec) > 150 ? 0.15 : 0.25));
     }
-    // the third batch (the list's 51st to 75th): the last service craft and the ferries, fast craft and river boats
-    const third = ["drillship", "fireboat", "rnli-shannon", "pilot-boat", "staten-island", "star-ferry", "bc-spirit", "wsf-jumbo", "sydney-first-fleet", "manly-freshwater", "bosphorus-vapur", "vaporetto", "amsterdam-ijveer", "stena-hss", "incat", "channel-ropax", "tallink-megastar", "jp-overnight-ferry", "srn4", "raketa", "jetfoil", "swiss-paddle", "sternwheeler", "elbe-paddle", "bateau-mouche"];
+    // the third batch (the list's 51st to 75th): the last service craft and the ferries, fast craft and river boats; the Swiss
+    // paddle steamer draws her rails and houses in her own module (test/face-ship-swiss-paddle.test.ts)
+    const third = ["drillship", "fireboat", "rnli-shannon", "pilot-boat", "staten-island", "star-ferry", "bc-spirit", "wsf-jumbo", "sydney-first-fleet", "manly-freshwater", "bosphorus-vapur", "vaporetto", "amsterdam-ijveer", "stena-hss", "incat", "channel-ropax", "tallink-megastar", "jp-overnight-ferry", "srn4", "raketa", "jetfoil", "sternwheeler", "elbe-paddle", "bateau-mouche"];
     for (const name of third) {
       const s = ALL.find((x) => x.id === `veh-ship-${name}`)!;
       const spec = s.spec();

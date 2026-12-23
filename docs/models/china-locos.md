@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd2.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -38,35 +38,22 @@ short hood. The kit's helpers (`usHoodKit.ts`) draw it; no kit or other design c
 
 ## The HXD1's body
 
-`generator/cnHxd1.ts`, measured from the photographs in `assets/cr-hxd1/` (SOURCES.md; units
-0016, 0026, 0151, 0290 in the original livery, 1454 and 1912 for the cab's shape and the right
-side) and the published figures.
+`generator/cnHxd1.ts` (shell, face, sides, roof) and `generator/cnHxd1Gear.ts` (lower front, bogies, underframe),
+measured through cameras fitted to HXD1 0151, 0026 and 0004 (`assets/cr-hxd1/SOURCES.md`); heights in metres over the rail.
 
-- **Two sections.** Two identical single-cab Bo'Bo' sections of 17.611 m over the couplers
-  (35.222 m), coupled back to back: one articulated vehicle of two sections hinged at the coupler
-  plane between them, a grey gangway bellows over the 0.61 m between their flat inner ends, a
-  knuckle coupler at each cab (the automatic coupler, no buffers). Each section stands on its own
-  two bogies, 9.0 m apart, 2.8 m wheelbase, 1.25 m wheels.
-- **Cab.** The EuroSprinter (ES64F4) cab: the face upright to the waist (2.78 m) with rounded
-  corners, the two-pane windscreen raked back 0.46 m to 3.66 m, chamfers beside it narrowing the
-  face toward the roof, the roof cap sloping back to the 4.15 m roof over the rectangular top
-  headlight. The silver lamp band (1.54 - 2.22 m) holds two housings (head lamp outboard, tail
-  lamp inboard), the red "Hexie" characters and the number; the CR emblem above it; dark grey
-  round the windscreens and on the roof cap, the corners blue; a grey skirt with yellow and black
-  stripes below.
-- **Sides.** A small cab side window and the cab door behind it, handrails beside the door and on
-  the cab corner; otherwise plain machine-room walls, the louvres (two pairs a side) on the roof's
-  sloped shoulders (3.38 - 3.92 m). The body is drawn 2.96 m wide so the handrails stay in the
-  3.1 m gauge.
-- **Livery.** Dark blue, a dark grey band along the bottom (1.0 - 1.38 m); on each side a silver
-  trapezoid narrower at the top (its ends leaning in 1.05 m), from 5.3 m behind the cab's coupler
-  to 1.25 m before the inner end (at the foot), holding the red characters and the running number HXD1 0016 - read
-  from the cab rearward on the left side, toward the cab on the right.
-- **Roof.** A cooler box with two fan grilles behind the middle, a single-arm pantograph 1.5 m
-  from each section's inner end (the rear section's raised, as in most photographs), its
-  roof line and the main breaker.
-- **Distant model.** Both sections with their noses, the silver trapezoid as a band, the bogies,
-  frame, transformer, cooler boxes and pantographs, 196 triangles of 200.
+- **Batch.** The first one, as HXD1 0151 ran in 2018. The later batches (1454, 1912) have an oval top lamp, round lamps, a
+  light roof and plain blue sides; nothing of theirs is drawn.
+- **Two sections** of 17.611 m, back to back, hinged at the coupler plane, a pale gangway cover over the 0.31 m between
+  them. Bogies 9.0 m apart, 2.8 m wheelbase, 1.25 m wheels.
+- **Cab.** Folded sheet: a flat face 2.2 m wide, upright to the waist (2.28), raked back 0.9 m from there to the roof edge
+  (4.06); beside it one facet a side that closes to a point at the roof. Silver lamp band 1.52 - 2.14, windscreens 2.66 - 3.52.
+- **Lower front.** Below 1.52 the face is open: an apron plate 0.35 m behind it, foot steps, the coupler pocket, four brake
+  hoses with coloured cocks, the plough with chevrons (0.11 - 0.33), corner steps and slanted side plates.
+- **Sides.** Upright to the shoulder (3.57), then leaning in to the roof edge. The silver trapezoid is as high as the wall, 10.5 m
+  long at its foot and 8.55 m at the top. Louvres on the shoulder differ: two pairs on the left; three, one, two and two on the right.
+- **Roof.** The pantograph 4.2 m behind the section's middle, its knee toward the cab, the rear section's raised; the louvred box
+  beside it on the front section only, as photographed; guard rail, horns, aerials, the high voltage line to the inner end.
+- **Distant model.** 200 triangles for both sections.
 
 ## The HXD2's body
 

@@ -10,7 +10,7 @@ import { STEAM_CATALOG, UNIT_PARAM } from "./steamLocos.ts";
 import { enumParam } from "./emuParts.ts";
 import { ROCKET_VERSIONS, buildRocket, buildRocketLod, type RocketVersion } from "./rocket.ts";
 import { steamEngineSpec, steamTenderSpec, type WorldSteam } from "./steamWorld.ts";
-import { DRG01_WORLD, drg01Spec } from "./deSteam01.ts";
+import { DRG01_WORLD, drg01LodSpec, drg01Spec } from "./deSteam01.ts";
 import { DR52_WORLD, dr52LodSpec, dr52Spec } from "./deSteam52.ts";
 import { P8_WORLD, p8LodSpec, p8Spec } from "./deSteamP8.ts";
 import { NS3700_WORLD, ns3700LodSpec, ns3700Spec } from "./nl3700.ts";
@@ -90,7 +90,7 @@ export function worldSteamSpec(id: string, v?: ParamValues) {
 // the DRG 01 is drawn from its own spec (deSteam01.ts)
 const drg01Unit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-drg-01"]!, v).unit!;
 export function drg01(v?: ParamValues): MeshBuilder { return buildLoco(drg01Spec(drg01Unit(v))); }
-export function drg01Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(drg01Spec(drg01Unit(v))); }
+export function drg01Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(drg01LodSpec(drg01Unit(v))); }
 // the DR 52 is drawn from its own spec (deSteam52.ts)
 const dr52Unit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-dr-52"]!, v).unit!;
 export function dr52(v?: ParamValues): MeshBuilder { return buildLoco(dr52Spec(dr52Unit(v))); }

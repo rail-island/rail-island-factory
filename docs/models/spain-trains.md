@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts`, `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts`, `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s130.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts`, `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts`, `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -113,14 +113,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   `bufferGap`), no beam; a dark rubber shroud at each joint (`jointShroudProfile`). 160 km/h.
   The car ends at the joints are square; the tail car stands at both ends in place of the
   baggage van.
-- **S-120** (`esS120.ts`). CAF and Alstom's dual-gauge 120/121 with its own cab face: the rounded
-  white pillow bumper (corner radius 1.0 m) with a coupler hatch and the renfe logo, the black face
-  behind with two headlight housings low at the corners and the big windscreen raked about 47
-  degrees under a grey cap with a lamp strip. The black window band from the raked cab-side
-  triangle; one 1.0 m plug door a side on every car; black fairings over every joint; a single arm
-  over each end car's inner end. Cars 27.35 and 26.13 m, 2.92 m wide, the leading bogie 6 m behind
-  the tip. Alvia (white, two purple stripes ending at the bumper) and Media Distancia (orange over
-  purple across the bumper). No "Alvia" on the bumper.
+- **S-120** (`esS120.ts`, `esS120Nose.ts`, `esS120Car.ts`). CAF and Alstom's dual-gauge 120/121, its nose
+  one skin measured with cameras fitted to eight photographs: the bulging coupler cover 2.29 m wide in a
+  thin dark outline, its lid with "renfe"; the headlight panel and the raked screen; the grey hood down
+  both sides of it; the dark skirt sweeping up behind the cover. White crew door with a small window in
+  the band. The grey roof rises over the door and drops into the pantograph's well (its own cover on a low
+  kit body); the distant model takes a taller body instead (`FAR`). Alvia (stripes end at the cover, set
+  61) and Media Distancia (orange over purple across it, set 20) differ in the nose: one series each.
 - **Civia** (`esCivia.ts`). Two to five cars (A1, A5, A3, A4, A2): end cars 22.4 m, intermediates
   17.75 m on Jacobs bogies, a trailer bogie under each cab. The face raked about 45 degrees: a dark
   shield round a big windscreen holding the cap with "076 M", the headlight, markers and display;
@@ -220,12 +219,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   stepped boiler with six brass bands; red rods driving the third coupled axle; the closed cab. The
   bogie tender's tall tank with its rounded foot and shoulder. The distant model keeps the
   deflectors and the running board's slope.
-- **242F** (`es242f.ts`). The preserved 242F 2009 at Madrid Delicias, a 2'D2' with a two-bogie tender,
-  by a projective fit over six axles (70.5 px/m) and head-on (281 px/m): engine 17.48 m, 1.9 m
-  drivers. The black lengthened smokebox with its grey front ring and dished door, the brass
-  headlamp with the "2009" box behind; big deflectors, green outside and black inside; the red beam
-  "RENFE 242F 2009"; the red S-edged running board; red hubs and rods. The green tender's top slopes
-  down over its last 2 m. 15,536 triangles. Plain deck, flat deflectors, no monograms.
+- **242F** (`es242f.ts`, `es242fParts.ts`). The preserved 242F 2009, a 2'D2' with a two-bogie oil tender,
+  measured with cameras fitted together to the photographs: engine 17.48 m, 1.9 m drivers 2.08 m
+  apart. The red footplate edge drops steeply, then slopes to the beam over cut-out plates; the flat
+  steam chest casing over the cylinder; the domed graphite door; deflectors that lean in at the top;
+  an inside-framed bogie; dark tyres, red hubs and rods. The tender steps down to a low rear part.
+  15,800 triangles. Buffers at the game's spacing (the real ones stand wider); no beam between
+  engine and tender; the published wheelbases do not fit the photographs and are not used.
 
 ## Deviations
 

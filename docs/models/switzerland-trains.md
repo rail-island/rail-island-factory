@@ -1,7 +1,7 @@
 # Switzerland's trains
 
 **Covers** - the twenty Swiss designs of the eight-country plan: the RAe TEE II, the Roter Pfeil, the ICN, the Giruno, the FV-Dosto, SBB's FLIRT and KISS and the Rhaetian Railway's Allegra; the Re 460, Re 4/4 II, Re 6/6, Ae 6/6, Ce 6/8 II Krokodil and Ae 8/14 Landi; on the metre gauge the RhB Ge 4/4 III and Ge 6/6 I Krokodil and the MGB HGe 4/4 II; the EW IV, IC 2000 and Glacier Express coaches. Their kits, figures, deviations and tests.
-**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
+**Code** - `generator/chUnits.ts` (`CH_UNITS`, `chLivery`), `generator/roterPfeil.ts`, `generator/rhbAllegra.ts`, `generator/rhbAllegraNose.ts`, `generator/rhbAllegraCar.ts`, `generator/sbbFlirt.ts`, `generator/sbbFlirtNose.ts`, `generator/sbbFlirtCar.ts`, `generator/sbbIcn.ts`, `generator/sbbIcnNose.ts`, `generator/sbbIcnCar.ts`, `generator/chLocos.ts` (`CH_LOCOS`), `generator/chCe68.ts`, `generator/chGe66.ts`, `generator/mgbHge442.ts`, `generator/sbbRe420.ts`, `generator/sbbRe620.ts`, `generator/sbbAe66.ts`, `generator/sbbBoFace.ts`, `generator/sbbAe814.ts`, `generator/seriesHelpers.ts` (`flirt`, `kiss`), `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/giruno.test.ts`, `test/glacierExpress.test.ts`, `assets/sbb-*/`, `assets/rhb-*/`, `assets/mgb-hge442/`, `assets/glacier-express/`
 **See also** - [shinkansen.md](shinkansen.md), [world-locos.md](world-locos.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md) (the FLIRT's Dutch sister)
 
 The catalog had no Swiss train before. Every design is filed under Switzerland.
@@ -12,7 +12,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 |---|---|---|---|---|
 | `proc-vehicle-sbb-rae-tee` | SBB RAe TEE II | series, cab face, power car | `unit` (`endCar`, `middleCar`, `powerCar`), `cars` 3 - 6, `livery` (`tee`, `gottardo`) | 26.0 m driving cars, 24.43 m others; 2,310 kW; 160 km/h |
 | `proc-vehicle-sbb-roter-pfeil` | SBB Roter Pfeil | series, single, pantograph on the car | - | 22.4 m; 125 km/h |
-| `proc-vehicle-sbb-icn` | SBB ICN | series | `unit` (seven cars) | tilting; 200 km/h |
+| `proc-vehicle-sbb-icn` | SBB ICN | series, own nose and sides (`sbbIcn.ts`) | `unit`, `cars` 2 - 7 | RABDe 500 001; tilting; 200 km/h |
 | `proc-vehicle-sbb-giruno` | SBB Giruno | series | `unit`, `cars` 2 - 8 | 250 km/h |
 | `proc-vehicle-sbb-fv-dosto` | SBB FV-Dosto | series, double-deck | `unit`, `cars` 2 - 8 | 200 km/h |
 | `proc-vehicle-sbb-flirt` | SBB FLIRT | series, own cab, sides and Jacobs bogies (`sbbFlirt.ts`) | `unit`, `cars` 2 - 4 | RABe 523 021; 21.03 m end cars, 16.1 m middle cars; 160 km/h |
@@ -184,23 +184,13 @@ on the Commons photograph of FO 105 and a side view of the LGB model
   door, a window down to the line, a blank panel on one side and smaller wheels. The cars' lengths
   (17.75 + 14.0 + 17.75 m) are kept, so what stands behind the first door is respaced. Both DC
   pantographs are raised, the AC one lies folded. Unit 3507 "Benedetg Fontana" in the plain red.
-- **ICN.** A cab face (`ICN_FACE`, four photographs in `assets/sbb-icn/`) in place of the lofted
-  nose, tapering strongly in plan: its corners are elliptical (the cab face's `cornerDepth`, a kit
-  option: 0.7 - 0.9 m across, up to 2.5 m deep), so the white cab sides curve in to a face much
-  narrower than the body. A narrow, rounded black chin protruding under the face (`icnFittings`,
-  drawn under the face's 0.95 m bottom so the leading bogie, 4.6 m behind the tip under the cab's
-  side window, clears it); the white bumper wrapping the corners, the red lip and red lamp face with
-  two upright lamp housings and the emblem, the black windscreen field (a rounded U over the
-  lamps) raked about 40 degrees, the roof at full height 3.6 m behind the tip,
-  running on as the roof cap, the red frame round it running on as the red lines along the roof's
-  edges (face fields; sweeps over the cab roof, the kit's sweep `top` carrying paint above the
-  shoulder on the face's sides). Its own livery (`ICN_SBB`, key `sbb`): white over a dark band below
-  1.12 m, a thin red line at the roof's edge, the red flag beside every door (the livery's
-  `doorFlags`). The narrow, strongly tucked-in tilting body (lean 0.85), tall single-leaf doors with
-  a narrow window high in the leaf, a dark window band of wide windows. The lamp housings are
-  rounded rectangles (slanted wedges on the real face), the cab side's vent grille and the
-  pictograms are not drawn; the running number on the photographs is not legible, 500 001 is
-  illustrative.
+- **ICN.** Its own modules on the series kit: the nose (`sbbIcnNose.ts`), a skin with the paint cut into
+  it, measured with cameras fitted to eight photographs - the face narrower than the body, its corners
+  sweeping back over 2 m, an even red band beside the black mask, a slim triangular cab side window -
+  and the cars (`sbbIcnCar.ts`): red fields and class strips at the doors, the white roof slope, deep
+  skirts, bogies. Set 500 001 "Jean Piaget". `icnCarAt` orders the train as photographed: second class,
+  a first-class car under the front pantograph, first class, the restaurant car under the rear one, second
+  class. The roofs' covers and what lies under the cars are guessed from views from afar.
 - **EW IV.** Measured on photographs of the B 50 85 21-95 149-3 and the A 50 85 10-95 031-6 (2021) and orthographic
   side views of models (assets/sbb-ew4-coach): 26.4 m over the buffers, the bogies 18.6 m apart (both painted on the
   car); the swing-plug doors 1.4-2.35 m in from each end with an end window (a louvred vent at its foot) and the class

@@ -25,7 +25,7 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-cr450af` | Fuxing CR450AF | series, its own cab face (`generator/cnCr450af.ts`), enclosed bogies, Shinkansen gauge | `unit`, `cars` 2 - 8 | prototype CR450AF-0201; 28.725 / 25.65 m cars, 8 cars 211.35 m, 3.85 m high; 12,000 kW, 400 km/h |
 | `proc-vehicle-cr-cr450bf` | Fuxing CR450BF | series, a nose, skirts and bogies of its own (`generator/cnCr450bf.ts`, `cnCr450bfNose.ts`, `cnCr450bfCar.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | prototype CR450BF-0501; 28.75 / 25.65 m cars, 8 cars 211.4 m, 3.85 m high; 400 km/h |
 | `proc-vehicle-cr-crh380b` | CRH380B | series, the CRH3C's body and face with its own slanted lamp lenses (`cnCrh380b.ts`) | `unit`, `cars` 2 - 8 | end 25.675 m, middle 24.775 m, 3.1 m wide (real 3.265 m); 9,200 kW, 350 km/h |
-| `proc-vehicle-cr-crh380cl` | CRH380CL | series, the CRH3C's body (`cnCrh3c.ts`) and its own long, low cab face (`generator/cnCrh380cl.ts`), UIC gauge | `unit`, `cars` 2 - 8 (real 16) | end 27.525 m (8.85 m face), middle 24.775 m, 3.1 m wide (real 3.265 m), 3.89 m high; 350 km/h |
+| `proc-vehicle-cr-crh380cl` | CRH380CL | series, a nose, skirts, doors and roof of its own (`generator/cnCrh380cl.ts`, `cnCrh380clNose.ts`, `cnCrh380clCar.ts`) on the CRH3C's lengths, UIC gauge | `unit`, `cars` 2 - 8 (real 16) | end 27.525 m (9.85 m nose), middle 24.775 m, 3.1 m wide (real 3.265 m), 3.89 m high; 350 km/h |
 | `proc-vehicle-cr-crh380d` | CRH380D | series, its own cab face (`cnCrh380d.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Zefiro 380's 10.5 m duck-bill nose; 27.85 / 26.6 m cars, 215.3 m for eight; 10,080 kW, 350 km/h |
 | `proc-vehicle-cr-crh1a` | CRH1A | series, its own cab face (`cnCrh1a.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Regina-derived blunt nose; 26.95 / 26.6 m, 4.04 m high; 5,300 kW, 200 km/h |
 | `proc-vehicle-cr-crh1e` | CRH1E | series, the CRH1A's body section with its own long cab face (`generator/cnCrh1e.ts`), Shinkansen gauge | `unit` (`endCar`, `middleCar` soft sleeper, `train`), `cars` 2 - 8 (real 16) | 28.25 m and 26.6 m cars, 428.9 m for sixteen; 11,000 kW (16 cars), 250 km/h |
@@ -58,7 +58,7 @@ Railway's trains. Every design here is filed under China.
 - **Width.** The high-speed trains' 3.36 - 3.38 m bodies are narrowed to the Shinkansen
   gauge's 3.3 m, as the Shinkansen are.
 - **Couplers.** Every Chinese locomotive, coach and wagon carries a knuckle (automatic) coupler, no buffers.
-- **HXD1.** Drawn in its original blue and silver livery under the plan's `red` livery key (the class never ran in red); the model has one livery and no parameter.
+- **HXD1.** Drawn as HXD1 0151 of the first batch in the original blue and silver livery under the plan's `red` livery key (the class never ran in red); the model has one livery and no parameter.
 - **Livery keys.** Where the photographs show another livery than the plan guessed, the key stays and the paint follows the photographs: the HXN5's `orange` is CR green, the SS8's `redWhite` and the DF11's `redWhite` are blue and cream, the HXD3D's `redGrey` is red with maroon cabs, the DF4's `orangeWhite` (retitled "Orange") has no white, the CR400AF's `smart` (retitled "Smart Fuxing") is silver with a ribbon.
 - **Sixteen-car sets.** The series kit caps a train at 8 cars, so the 16-car CRH2E, CRH1E and CRH380CL are
   offered with 2 - 8 cars; their power is stated per car, so a shorter train has its share.
