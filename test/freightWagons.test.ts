@@ -30,7 +30,9 @@ const MECHANICS: Record<string, { length: number; axles: number[] }> = {
   "proc-vehicle-pao-flat-wagon": { length: 15.3, axles: [-6.0, -4.1, 4.1, 6.0] },
   "proc-vehicle-habis-sliding-wall-wagon": { length: 23.2, axles: [-9.65, -7.85, 7.95, 9.75] },
   "proc-vehicle-hadgs-hopper-wagon": { length: 16.8, axles: [-6.4, -4.6, 4.5, 6.3] },
-  "proc-vehicle-faccs-hopper-wagon": { length: 12.8, axles: [-5.15, -3.15, 3.15, 5.15] },
+  // not the XML's 12.8 m and 2.0 m wheelbase: 12.54 m and 7.50 m between the pivots are painted on the
+  // photographed wagon, which runs on Y25 bogies of 1.80 m (assets/wagon-faccs/SOURCES.md)
+  "proc-vehicle-faccs-hopper-wagon": { length: 12.54, axles: [-4.65, -2.85, 2.85, 4.65] },
   "proc-vehicle-falls-hopper-wagon": { length: 13.5, axles: [-5.3, -3.3, 2.8, 4.8] },
   "proc-vehicle-wap-hopper-wagon": { length: 13.5, axles: [-4.2, -2.2, 2.9, 4.9] },
 };
@@ -90,13 +92,14 @@ describe("container, flat, sliding-wall and hopper wagons transferred from vlako
       expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
       expect(s.min[2]).toBeCloseTo(-s.max[2], 5);
       expect(s.max[1]).toBeLessThanOrEqual(4.7);
-      expect(mesh.budgetTriangleCount()).toBeLessThanOrEqual(8000);
+      // the Faccs is drawn from photographs (faccsHopper.ts), up to a rail vehicle's own cap
+      expect(mesh.budgetTriangleCount()).toBeLessThanOrEqual(id === "proc-vehicle-faccs-hopper-wagon" ? 16_000 : 8000);
       expect(findCoplanarOverlaps(glb)).toEqual([]);
       for (const l of mesh.loads() ?? []) expect(findCoplanarOverlaps(glb, undefined, { loads: l.commodities[0]! }), l.part).toEqual([]);
     },
   );
 
-  it.each(Object.entries(MECHANICS))("%s keeps the XML length over buffers, its axle positions and 920 mm wheels on the rail", (id, want) => {
+  it.each(Object.entries(MECHANICS))("%s keeps its length over buffers, its axle positions and 920 mm wheels on the rail", (id, want) => {
     for (const params of sample(paramCombinations(design(id).params))) {
       const mesh = design(id).build(params);
       const s = glbStats(mesh.toGlb(id, "vehicle"));
@@ -145,7 +148,7 @@ describe("container, flat, sliding-wall and hopper wagons transferred from vlako
   it("varies a livery's paint only: each livery builds the same faces in other colours", () => {
     for (const id of ["proc-vehicle-habis-sliding-wall-wagon", "proc-vehicle-faccs-hopper-wagon"]) {
       const [a, b] = paramCombinations(design(id).params).map((p) => design(id).build(p).sourceTree(id, id));
-      const shape = (t: typeof a) => leaves(t!.root).filter((n) => !n.id.includes("viamont")).map((n) => [n.id, n.min, n.max]);
+      const shape = (t: typeof a) => leaves(t!.root).filter((n) => !/viamont|cd-(left|right)-side-lettering/.test(n.id)).map((n) => [n.id, n.min, n.max]);
       expect(shape(b)).toEqual(shape(a));
       expect(b!.colors).not.toEqual(a!.colors);
     }
