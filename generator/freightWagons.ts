@@ -22,7 +22,7 @@ import type { GameProperties, ParamSpec, ParamValues, ProceduralDesign } from ".
 import { resolveParams } from "./design.ts";
 import { WAGON_CATALOG } from "./wagons.ts";
 import { WAGON_PALETTE, Wagon } from "./wagonParts.ts";
-import { drawGearLod, freightWagonLod, platesPart, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
+import { freightWagonLod, platesPart, roofBoxPart, wagonBogies, wagonBox } from "./lodSteam.ts";
 import { FREIGHT_NUMBERS, boldText, clipSolid, numberLines, type Pt } from "./freightWagonParts.ts";
 import { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod, FACCS_PARAMS, FALLS_PARAMS } from "./hopperWagons.ts";
 import { paoFlatWagon, paoFlatWagonLod } from "./paoWagon.ts";
