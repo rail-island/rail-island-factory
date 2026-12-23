@@ -581,6 +581,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Tabor, vlaky.jpg", url: "https://commons.wikimedia.org/wiki/File:T%C3%A1bor,_vlaky.jpg" },
     { title: "Wikimedia Commons: 20250809 847 026 Znojmo.jpg", url: "https://commons.wikimedia.org/wiki/File:20250809_847_026_Znojmo.jpg" },
     { title: "Wikimedia Commons: CD class 847 on approach.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8CD_class_847_on_approach.jpg" },
+    { title: "Wikimedia Commons: Krizanov (81671).jpg", url: "https://commons.wikimedia.org/wiki/File:K%C5%99i%C5%BEanov_(81671).jpg" },
+    { title: "Wikimedia Commons: RegioFox Coupler (detail).jpg", url: "https://commons.wikimedia.org/wiki/File:RegioFox_Coupler_(detail).jpg" },
+    { title: "Wikimedia Commons: Mlade Buky, vlak 02.jpg", url: "https://commons.wikimedia.org/wiki/File:Mlad%C3%A9_Buky,_vlak_02.jpg" },
+    { title: "Wikimedia Commons: Jakobsuv podvozek.jpg", url: "https://commons.wikimedia.org/wiki/File:Jakobsuv_podvozek.jpg" },
   ],
   // the world fleet: its articles and its photographs' Commons pages (docs/models/world-fleet.md)
   ...FLEET_LINKS,

@@ -369,6 +369,8 @@ export interface ShinkansenSeries {
   drawBogie?: (m: MeshBuilder, xc: number) => void;
   /** The series' own drawing of a door in place of the kit's, true where it drew one (usTransit.ts CarDef.drawDoor). */
   drawDoor?: CarDef["drawDoor"];
+  /** With `jacobsInset`: how far the skirt is open from the joint over its Jacobs bogie (default as over the other bogies): a longer bogie of its own (the CD 847's). */
+  jacobsReach?: number;
   /** The series' own Jacobs bogie at xc, drawn in place of the kit's under the joints (`jacobs`, `jacobsInset` or `jacobsTrailers`): the TGV M's, the Talent 4024's. */
   drawJacobsBogie?: (m: MeshBuilder, xc: number) => void;
   /** The skirt runs uncut over the bogies (default open over each): a hem above their frames, the Vande Bharat's. */
@@ -462,6 +464,8 @@ export interface SeriesLayout {
   windows: ReadonlyArray<readonly [number, number]>;
   /** Each window row's own spans (by the series' `windows` index), in place of `windows` for that row. */
   rows?: ReadonlyArray<ReadonlyArray<readonly [number, number]> | undefined>;
+  /** With `rows`: the side each row is on alone (+1 the +Z side, -1 the other; 0 or absent both): a toilet's windows on one side (the CD 847's). */
+  rowSides?: readonly number[];
 }
 
 /** A car's layout turned end for end over its body of length L (the doors sliding the other way). */
@@ -623,7 +627,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     },
     bands: (end && l.endBands) || l.bands, roof: l.roof, skirt: l.skirt, under: "under",
     ...(end && s.cabPanel ? { field: { d: s.cabPanel.d, y: s.cabPanel.y, mat: "cabPanel" } } : {}),
-    windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
+    windows: power ? [{ y: power.windows, spans, frame: "rubber" }] : s.windows.map((y, r) => ({ y, spans: own?.rows?.[r] ? own.rows[r]!.map(([a, e]): [number, number] => [a, e]) : end && s.endSides && r > 0 ? [] : r > 0 && s.upperOverDoors ? row(end ? doors[0]![0] : 0.6, s.single ? L - doors[0]![0] : L - 0.6) : spans, frame: s.windowFrameMat ?? "rubber", ...(own?.rowSides?.[r] ? { onSide: own.rowSides[r]! } : {}), ...(s.windowCornerR ? { cornerR: s.windowCornerR } : s.windowCornerRadius ? { cornerR: s.windowCornerRadius } : {}) })),
     ...(s.fluting ? { fluting: s.fluting } : {}),
     doors: { spans: doors, y: end && s.endCrewDoor ? [s.endCrewDoor[0], s.endCrewDoor[1]] : [s.door[0], s.door[1]], glass: [s.door[2], s.door[3]], ...(end && s.endCrewDoor ? { blind: true } : {}), ...(s.doorGlassW ? { glassW: s.doorGlassW } : {}), ...(s.doorGlassPair ? { glassPair: s.doorGlassPair } : {}), ...(s.doorGlassR ? { glassCornerR: s.doorGlassR } : {}), ...(l.leafEdgeStripe ? { leafEdgeStripe: l.leafEdgeStripe } : {}), ...((end && l.endCarLeafShapes) || l.leafShapes ? { leafShapes: (end && l.endCarLeafShapes) || l.leafShapes } : {}), ...(own && !(end && s.endSides) ? { slides: own.doors.map((o) => o[2]) } : {}) },
     ...(s.roofWells && !power ? { strips: wellStrips(s, end, L, l.roof) } : {}),
@@ -802,7 +806,8 @@ function jacobsCuts(s: ShinkansenSeries, end: boolean, L: number, tr: readonly n
     return tr.map((d, i) => (i === 1 ? [Math.min(d - reach, L - lone), d + reach] as const : !end ? [d - reach, Math.max(d + reach, lone)] as const : [d - reach, d + reach] as const));
   }
   if (s.jacobsInset === undefined || !joint) return tr.map((d) => [d - reach, d + reach] as const);
-  return [end ? [tr[0]! - reach, tr[0]! + reach] : [-0.01, reach - GAP], [L + GAP - reach, L + 0.01]];
+  const over = s.jacobsReach ?? reach;
+  return [end ? [tr[0]! - reach, tr[0]! + reach] : [-0.01, over - GAP], [L + GAP - over, L + 0.01]];
 }
 
 /** The paint a cab face takes from a livery. */
