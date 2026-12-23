@@ -20,7 +20,7 @@ with the compiler API and writes C++ that builds the same meshes, bit for bit. I
 approach ([cs-transpiler.md](cs-transpiler.md)) aimed at C++ and at performance.
 
 It takes in every design of the catalog - buildings, structures, vehicles, props, animals, trees and
-the previews, about 1,170 designs from some 500 modules, every level each has. The trees came first;
+the previews, about 1,200 designs from some 690 modules, every level each has. The trees came first;
 the rest widened the supported subset of TypeScript as far as they reach.
 
 ```bash
@@ -86,9 +86,11 @@ every unsupported construct with its file, line and column in one `TranspileErro
 
 Every object lives in a **per-build bump arena** (`rif::BuildScope`, thread-local): a build allocates
 by moving a pointer and frees everything at once when it returns, so no destructor runs and nothing is
-reference-counted. Module constants are built once, in a permanent arena (`initModules()`); the module
-variables builds write are per thread and reset by every build (below). Builds on different threads do
-not share state.
+reference-counted. The arena's memory stays with the thread for its next build, as one block of the
+size the last one took (up to 64 MiB, `rif::kKeepBuildBytes`; more goes back to the system), so a build
+neither asks the system for memory nor faults its pages in again. Module constants are built once, in a
+permanent arena (`initModules()`); the module variables builds write are per thread and, but for caches
+of plain numbers, reset by every build (below). Builds on different threads do not share state.
 
 Each expression is emitted at the type it is stored as, then coerced to the checker's narrowed type at
 the use, then to the target's type. Evaluation order follows JavaScript: an argument whose evaluation
@@ -122,9 +124,12 @@ A tuple value is never undefined. The factory compiles without `noUncheckedIndex
   converted: a new object with the target's fields (null stays null). A build converts an object to
   the same struct once: a second conversion hands back the first copy (`rif::tlConvMemo`, cleared at
   every build), so one object given twice (`{ front: hood, rear: hood }`, `frCiwl.ts`) is still one
-  object and `n === s.rear` tells the ends apart as in JavaScript. An interface that `extends`
+  object and `n === s.rear` tells the ends apart as in JavaScript. An object a call has just made (a
+  function whose every return is an object literal) is held by nothing else, so its copy skips the memo
+  (`conv_..._fresh`). An interface that `extends`
   another is its own struct too. So a downcast (`c as Variant`, where `c` came in as the base
-  `FillCandidate`) finds only the base's fields, and a write through the converted copy does not reach
+  `FillCandidate`) finds only the base's fields - refused where the target has a field the value's
+  type does not name (`refuseDowncast`) - and a write through the converted copy does not reach
   the original. The generator avoids both: it looks the full object up by a key
   (`previews/blockKit.ts`), or keeps one array of the objects it means (`hullKit.ts` `lodGroups`).
   `this` cast to a structural type (`this as { m: MeshBuilder }`, to write a readonly field) would
@@ -183,7 +188,13 @@ A tuple value is never undefined. The factory compiles without `noUncheckedIndex
   (`rif::gen::resetBuildState`, called by `rif::models::build`). JavaScript keeps such state from one
   build to the next; here the previous build's objects are freed with its arena and another thread may
   be building, so a cache starts empty and a `WeakMap` never meets a dead key's address. A design's
-  model must not depend on what an earlier build left behind - in TypeScript neither. A container
+  model must not depend on what an earlier build left behind - in TypeScript neither.
+  One kind is kept from build to build on its thread, as in JavaScript: a `const X = new Map()` from
+  numbers to numbers, booleans, tuples of numbers or one more such map (`DEPTH`, a nose's depths by row,
+  `cnCrh380am.ts`). It holds nothing of a build's arena and lives in one of its own
+  (`rif::keptArena`, `rif::keptOr`), which grows with the different points asked for and is freed with the
+  thread. A nested map has to be made in the call that stores it (`X.set(y, (row = new Map()))`), and `X`
+  used only through `get`, `set` and `has`; otherwise the cache is reset like the rest. A container
   made at load time and reached only through a closure (`const planters = new Map()` inside the
   function that makes each woods type) is not a module variable, so it is not reset: the runtime
   freezes every container module initialization made, and a build that writes one (`set`, `delete`,
@@ -247,14 +258,37 @@ one language must throw in the other. It compares the
 `Float32` bits of positions, normals and colours per material, with the materials in order by name. The run
 fails on any difference. `CPP_ROUNDS` (default 5; 0 skips timing) sets the timed rounds.
 
-The whole catalog: 1,171 designs from 514 modules, 4,902 builds at three combinations each
-(`CPP_COMBOS=3`), all identical. One timed round over the defaults (2,368 builds, 9.4 million
-triangles) takes 31 s in C++ against 95 s for TypeScript under Node, about three times as fast.
+The whole catalog: 1,205 designs from 688 modules, 5,088 builds at three combinations each
+(`CPP_COMBOS=3`), all identical (2026-12-23; about 11 minutes on four cores, half of it compiling).
+
+Timing over a sample of 125 designs from every category at their defaults and every level (256 builds,
+897,000 triangles, one thread): 1.8 s in C++; under Node, with the lean builder the game bundles, 8.7 s
+for the first build of each and 3.8 s once warm. `--compare`'s own timing uses the recording builder and a
+warm process.
 
 At phase one: 13 tree designs, 580 builds, all identical. The transpiled code builds them about four
 times as fast as TypeScript under Node (5.6 s against 21.7 s over three rounds on the cloud container;
 a single tree builds in about 1 ms). About a third of the C++ time is `pow` in the per-vertex sRGB
 conversion, kept for exactness.
+
+### What costs time
+
+Measured over a sample of 125 designs from every category at their defaults (256 builds, one thread),
+2026-12-23:
+
+- **A conversion in a hot loop.** The memo above costs more than the copy. The cab nose's scan converts a
+  query for every point (300,000 in one TGV M), each new, so without the memo (`makesObject`); an object
+  kept in a variable first goes through it: state the type the callee takes.
+- **A short array where a tuple would do.** An array lives in the arena, a tuple on the stack. A const
+  local of up to four numbers that is only read by literal index (`const u = [x, y, z]`, `MeshCore.tri`)
+  is made a tuple (`stackArray`); one passed on or written needs its type stated (`const u: Vec3 = ...`).
+- **A cache reset by every build** where JavaScript keeps it: keep to the form above.
+- **Compiler settings do not matter**: `-O3 -march=x86-64-v3`, link-time and profile-guided optimisation
+  and Clang were all within the measurement's noise of `g++ -O2`.
+
+Compare like with like: a warm Node process keeps its caches (`buildCaches.ts` too) and its compiled
+code, so repeated builds of one design flatter it, and the first build of each design is about three
+times slower.
 
 ## Tests
 

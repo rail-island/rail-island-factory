@@ -53,6 +53,15 @@ const REGRESSIONS = [
   // lost its colours, and a tuple parameter with a null default was never null
   "proc-vehicle-cd-771",
   "proc-vehicle-hydrofoil-ferry",
+  // crashed: a list of candidates downcast to the fuller type lost each one's design
+  "proc-preview-block-towerblock",
+  "proc-preview-block-landmark",
+  // did not transpile or compile: an array's length written, `x!` of a type parameter, a spread call last
+  "proc-preview-bus-stop-shelter",
+  "proc-building-oldtown-gothic",
+  "proc-vehicle-western-star-4900",
+  // its depth cache is kept from build to build
+  "proc-vehicle-cr-crh380am",
 ];
 
 it.skipIf(!hasCompiler)("builds the designs that once differed in C++ exactly as in TypeScript", async () => {

@@ -115,7 +115,7 @@ export class CppTranspiler {
   private shapes: Shape[] = [];
   private shapeOfType = new Map<ts.Type, number>();
   private shapeNames = new Map<number, string>();
-  private conversions = new Map<string, { from: number; to: number; name: string }>();
+  private conversions = new Map<string, { from: number; to: number; name: string; fresh?: boolean }>();
   private convCtx = "";
 
   private shapeWhere(sh: Shape): string {
@@ -561,6 +561,9 @@ export class CppTranspiler {
       const anyArr = (x: ts.Type) => this.checker.isArrayType(x) && !!(this.checker.getTypeArguments(x as ts.TypeReference)[0]!.flags & ts.TypeFlags.Any);
       const rest = t.types.filter((x) => !anyArr(x));
       if (rest.length === 1 && rest.length < t.types.length) return this.cpp(rest[0]!, node);
+      // `x!` of a type parameter is `T & {}` (NonNullable<T>): the {} adds nothing, and as a struct it would lose T
+      const param = rest.filter((x) => !(x.flags & ts.TypeFlags.Object && this.checker.getPropertiesOfType(x).length === 0 && !x.getCallSignatures().length));
+      if (param.length === 1 && param[0]!.flags & ts.TypeFlags.TypeParameter) return this.cpp(param[0]!, node);
       return this.shapeCpp(t, node);
     }
     if (t.flags & ts.TypeFlags.Object) {
@@ -686,7 +689,7 @@ export class CppTranspiler {
     const params = sig.getParameters().map((p) => {
       const d = p.valueDeclaration;
       const pt = this.checker.getTypeOfSymbol(p);
-      const c = this.cpp(pt, node);
+      const c = this.guardedCpp(d) ?? this.cpp(pt, node);
       const opt = d && ts.isParameter(d) && (d.questionToken || d.initializer);
       return opt ? this.nullable(c === UNDEF ? "double" : c) : c;
     });
@@ -1020,7 +1023,8 @@ export class CppTranspiler {
     return false;
   }
 
-  private conversion(from: number, to: number): string {
+  /** The function converting one struct to another; `fresh` for an object nothing else holds, copied without the memo. */
+  private conversion(from: number, to: number, fresh = false): string {
     const key = `${from}>${to}`;
     let c = this.conversions.get(key);
     if (!c) {
@@ -1035,7 +1039,8 @@ export class CppTranspiler {
         this.convCtx = "";
       }
     }
-    return c.name;
+    if (fresh) c.fresh = true;
+    return fresh ? `${c.name}_fresh` : c.name;
   }
 
   private emitConversions(): string {
@@ -1060,6 +1065,10 @@ export class CppTranspiler {
         protos.push(`inline @S${to.id}@* ${c.name}(@S${from.id}@* s);`);
         // the copy made of the same object before, this build: identity holds as in JavaScript
         out.push(`inline @S${to.id}@* ${c.name}(@S${from.id}@* s) {\n  if (!s) return nullptr;\n  static const char tag = 0;\n  void*& slot = rif::tlConvMemo[rif::ConvKey{s, &tag}];\n  if (slot) return static_cast<@S${to.id}@*>(slot);\n  auto* o = rif::make<@S${to.id}@>();\n  slot = o;\n${lines.join("\n")}\n  return o;\n}`);
+        if (c.fresh) {
+          protos.push(`inline @S${to.id}@* ${c.name}_fresh(@S${from.id}@* s);`);
+          out.push(`inline @S${to.id}@* ${c.name}_fresh(@S${from.id}@* s) {\n  if (!s) return nullptr;\n  auto* o = rif::make<@S${to.id}@>();\n${lines.join("\n")}\n  return o;\n}`);
+        }
         this.stats.conversions++;
       }
     }
@@ -1225,6 +1234,51 @@ export class CppTranspiler {
       ts.forEachChild(n, (c) => visit(c, fn));
     };
     for (const n of [...this.reachedTop, ...this.reachedMembers, ...this.reachedClasses]) visit(n, false);
+    return out;
+  }
+
+  /** The `new Map()`s made as a value of a kept cache (see `keptCaches`): they live as long as it does. */
+  private readonly keptNews = new Set<ts.Node>();
+
+  /**
+   * Of the module variables a build writes, the caches kept from build to build on their thread, as
+   * JavaScript keeps them: a const `new Map()` from numbers to numbers, booleans, tuples of numbers or
+   * one more such map (`DEPTH.set(y, (row = new Map()))`, a surface's depths by row). Such a map holds
+   * no reference into a build's arena, and it lives in the thread's own (`rif::keptArena`). A nested
+   * map must be made where it is stored, so that it is made there; anything else is reset.
+   */
+  private keptCaches(state: Set<ts.Symbol>): Set<ts.Symbol> {
+    const VALUE = String.raw`(?:double|bool|rif::Tup<double, \d+>)`;
+    const flat = new RegExp(`^rif::Map<double, ${VALUE}>\\*$`), nested = new RegExp(`^rif::Map<double, rif::Map<double, ${VALUE}>\\*>\\*$`);
+    const emptyMap = (x: ts.Expression | undefined): x is ts.NewExpression => !!x && ts.isNewExpression(x) && ts.isIdentifier(x.expression) && x.expression.text === "Map" && !x.arguments?.length;
+    const out = new Set<ts.Symbol>(), rows = new Set<ts.Symbol>();
+    for (const sym of state) {
+      const d = sym.valueDeclaration as ts.VariableDeclaration;
+      if (!(ts.getCombinedNodeFlags(d) & ts.NodeFlags.Const) || !emptyMap(d.initializer)) continue;
+      const c = this.normalize(this.storageOfSymbol(sym, d.name));
+      if (flat.test(c)) out.add(sym);
+      else if (nested.test(c)) { out.add(sym); rows.add(sym); }
+    }
+    const news = new Map<ts.Symbol, ts.Node[]>();
+    const visit = (n: ts.Node): void => {
+      if (ts.isIdentifier(n)) {
+        const sym = this.checker.getSymbolAtLocation(n);
+        const access = n.parent;
+        if (sym && rows.has(sym) && access !== sym.valueDeclaration && !ts.isImportSpecifier(access)) {
+          const call = ts.isPropertyAccessExpression(access) && access.expression === n && ts.isCallExpression(access.parent) && access.parent.expression === access ? access.parent : null;
+          const method = call ? (access as ts.PropertyAccessExpression).name.text : "";
+          if (method === "set") {
+            let v = this.skipParens(call!.arguments[1]!);
+            if (ts.isBinaryExpression(v) && v.operatorToken.kind === ts.SyntaxKind.EqualsToken) v = this.skipParens(v.right);
+            if (emptyMap(v)) news.set(sym, [...(news.get(sym) ?? []), v]);
+            else out.delete(sym);
+          } else if (method !== "get" && method !== "has") out.delete(sym);
+        }
+      }
+      ts.forEachChild(n, visit);
+    };
+    for (const n of [...this.reachedTop, ...this.reachedMembers, ...this.reachedClasses]) visit(n);
+    for (const [sym, nodes] of news) if (out.has(sym)) for (const n of nodes) this.keptNews.add(n);
     return out;
   }
 
@@ -1455,6 +1509,7 @@ export class CppTranspiler {
     this.checkTupleWrites();
 
     const buildState = this.buildStateSymbols();
+    const kept = this.keptCaches(buildState);
     const classes = this.classOrder();
     const classDefs: string[] = [];
     // a class extending the seam's MeshBuilder (skyscrapers.ts TowerMesh) follows rif/mesh_builder.h
@@ -1537,7 +1592,8 @@ export class CppTranspiler {
             const state = buildState.has(sym);
             modVars.push(`${state ? "thread_local " : ""}${c} ${name}`);
             if (d.initializer) modInit.push(`  ${name} = ${this.exprTo(d.initializer, c)};`);
-            if (state) modReset.push(`  ${name} = ${d.initializer ? this.exprTo(d.initializer, c) : `${c}{}`};`);
+            if (state && kept.has(sym)) modReset.push(`  ${name} = rif::keptOr(${name});`);
+            else if (state) modReset.push(`  ${name} = ${d.initializer ? this.exprTo(d.initializer, c) : `${c}{}`};`);
             entryNames.set(`${path.relative(this.genDir, file)}:${d.name.text}`, `${ns}::${name}`);
           }
         }
@@ -1735,6 +1791,10 @@ ${c.join("\n\n")}
   // Declarations
 
   private storageOfSymbol(sym: ts.Symbol, node: ts.Node): string {
+    const onStack = this.stackArray(sym);
+    if (onStack) return onStack;
+    const guarded = this.guardedCpp(sym.valueDeclaration);
+    if (guarded) return guarded;
     const t = this.checker.getTypeOfSymbolAtLocation(sym, node);
     const d = sym.valueDeclaration;
     // `const memo = a ?? new Map()`: the checker says Map<any, any>; the left operand knows
@@ -1754,6 +1814,62 @@ ${c.join("\n\n")}
     let c = this.cpp(d ?this.checker.getTypeOfSymbol(sym) : t, node);
     if (c === UNDEF) c = "rif::Opt<double>";
     return c;
+  }
+
+  /**
+   * The parameter a type guard tests, typed `unknown` (`(n: unknown): n is number => typeof n === "number"
+   * && ...`): the guard's type, nullable. C++ knows what each call hands it, and one of another type
+   * is refused as a conversion. Null for any other parameter.
+   */
+  private guardedCpp(d: ts.Declaration | undefined): string | null {
+    if (!d || !ts.isParameter(d) || !ts.isIdentifier(d.name) || !(this.checker.getTypeAtLocation(d).flags & ts.TypeFlags.Unknown)) return null;
+    const guard = d.parent.type;
+    if (!guard || !ts.isTypePredicateNode(guard) || !guard.type || !ts.isIdentifier(guard.parameterName) || guard.parameterName.text !== d.name.text) return null;
+    return this.nullable(this.cpp(this.checker.getTypeFromTypeNode(guard.type), d));
+  }
+
+  private readonly stackArrays = new Map<ts.Symbol, string | null>();
+
+  /**
+   * A local array of a few numbers that is only read, one element at a time by a literal index
+   * (`const u = [b[0] - a[0], ...]; u[1] * v[2]`, MeshCore.tri): a tuple on the stack, not an array in the
+   * arena. Anything else - a write, a use whole, a computed index, an annotation - keeps it an array.
+   */
+  private stackArray(sym: ts.Symbol): string | null {
+    const known = this.stackArrays.get(sym);
+    if (known !== undefined) return known;
+    this.stackArrays.set(sym, null);
+    const d = sym.valueDeclaration;
+    if (!d || !ts.isVariableDeclaration(d) || d.type || !d.initializer || !ts.isIdentifier(d.name) || !(ts.getCombinedNodeFlags(d) & ts.NodeFlags.Const)) return null;
+    const lit = this.skipParens(d.initializer);
+    const scope = ts.findAncestor(d, ts.isFunctionLike);
+    if (!scope || !ts.isArrayLiteralExpression(lit) || lit.elements.length < 1 || lit.elements.length > 4) return null;
+    const number = (x: ts.Expression) => !ts.isSpreadElement(x) && !ts.isOmittedExpression(x) && !!(this.checker.getTypeAtLocation(x).flags & ts.TypeFlags.NumberLike);
+    if (!lit.elements.every(number)) return null;
+    let ok = true;
+    const visit = (n: ts.Node): void => {
+      if (ts.isIdentifier(n) && n !== d.name && n.text === sym.name && (this.checker.getSymbolAtLocation(n) === sym || (ts.isShorthandPropertyAssignment(n.parent) && this.checker.getShorthandAssignmentValueSymbol(n.parent) === sym))) {
+        const at = n.parent;
+        const index = ts.isElementAccessExpression(at) && at.expression === n && ts.isNumericLiteral(at.argumentExpression) ? Number(at.argumentExpression.text) : NaN;
+        if (!(Number.isInteger(index) && index < lit.elements.length) || this.isWritten(at as ts.Expression)) ok = false;
+      }
+      if (ok) ts.forEachChild(n, visit);
+    };
+    visit(scope);
+    const c = ok ? `rif::Tup<double, ${lit.elements.length}>` : null;
+    this.stackArrays.set(sym, c);
+    return c;
+  }
+
+  /** Whether `e` is the target of an assignment, an increment or a destructuring assignment. */
+  private isWritten(e: ts.Expression): boolean {
+    let n: ts.Node = e;
+    while (ts.isParenthesizedExpression(n.parent) || ts.isNonNullExpression(n.parent)) n = n.parent;
+    const p = n.parent;
+    if (ts.isBinaryExpression(p) && p.left === n) return p.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && p.operatorToken.kind <= ts.SyntaxKind.LastAssignment;
+    if (ts.isPrefixUnaryExpression(p) || ts.isPostfixUnaryExpression(p)) return p.operator === ts.SyntaxKind.PlusPlusToken || p.operator === ts.SyntaxKind.MinusMinusToken;
+    // `[u[0], w] = ...`, `for (u[0] of ...)`: refused whether or not the pattern is a target
+    return ts.isArrayLiteralExpression(p) && (this.isWritten(p) || ts.isForOfStatement(p.parent)) || (ts.isForOfStatement(p) || ts.isForInStatement(p)) && p.initializer === n || ts.isPropertyAssignment(p) && ts.isObjectLiteralExpression(p.parent) && this.isWritten(p.parent) || ts.isDeleteExpression(p);
   }
 
   /** The value tuple `[a, b] = ...` binds, from its bindings' own types (plain identifiers only). */
@@ -1836,7 +1952,7 @@ ${c.join("\n\n")}
       }
       const pt = this.checker.getTypeAtLocation(p);
       const optional = !!(p.questionToken || p.initializer);
-      let c = this.cpp(pt, p);
+      let c = this.guardedCpp(p) ?? this.cpp(pt, p);
       if (c === UNDEF) c = "rif::Opt<double>";
       const pc = optional ? this.nullable(this.nonNull(c)) : c;
       const dflt = optional ? " = {}" : "";
@@ -2412,6 +2528,22 @@ ${c.join("\n\n")}
   // ---------------------------------------------------------------------------
   // Expressions
 
+  /**
+   * Refuses `x as T` (or `xs as T[]`) where T has a field x's type does not name: the object holds it in
+   * JavaScript, but C++ has x as its own struct, and T's field would be null. A literal is made as T.
+   */
+  private refuseDowncast(e: ts.AsExpression): void {
+    const inner = this.skipParens(e.expression);
+    if (ts.isObjectLiteralExpression(inner) || ts.isArrayLiteralExpression(inner)) return;
+    let from = this.checker.getNonNullableType(this.checker.getTypeAtLocation(inner)), to = this.checker.getNonNullableType(this.checker.getTypeFromTypeNode(e.type));
+    while (this.checker.isArrayType(from) && this.checker.isArrayType(to)) [from, to] = [this.typeArgs(from)[0]!, this.typeArgs(to)[0]!];
+    if (from === to || from.isUnion() || !this.isPlainObject(from) || !this.isPlainObject(to)) return;
+    const a = this.quietCpp(from, e), b = this.quietCpp(to, e);
+    if (a === null || b === null || this.shapeId(a) === null || this.shapeId(b) === null || this.sameCpp(a, b)) return;
+    const missing = this.checker.getPropertiesOfType(to).filter((q) => !(q.flags & ts.SymbolFlags.Optional) && !this.checker.getPropertyOfType(from, q.name)).map((q) => q.name);
+    if (missing.length) this.fail(e, `a downcast to ${this.checker.typeToString(to)}: C++ holds the value as ${this.checker.typeToString(from)}, without ${missing.join(", ")} (look the full object up by a key)`);
+  }
+
   private skipParens(e: ts.Expression): ts.Expression {
     while (ts.isParenthesizedExpression(e) || ts.isSatisfiesExpression(e) || (ts.isAsExpression(e) && ts.isTypeReferenceNode(e.type) && e.type.typeName.getText() === "const")) e = e.expression;
     return e;
@@ -2435,7 +2567,9 @@ ${c.join("\n\n")}
 
   exprTo(e: ts.Expression, to: string): string {
     const lit = this.skipParens(e);
-    if (ts.isArrayLiteralExpression(lit) && (/^rif::Arr<.+>\*$/.test(this.nonNull(to)) || this.htup(this.nonNull(to)))) {
+    const tuple = ts.isArrayLiteralExpression(lit) ? this.tup(to) : null;
+    const asTuple = !!tuple && (lit as ts.ArrayLiteralExpression).elements.length === tuple.n && !(lit as ts.ArrayLiteralExpression).elements.some((x) => ts.isSpreadElement(x) || ts.isOmittedExpression(x));
+    if (ts.isArrayLiteralExpression(lit) && (asTuple || /^rif::Arr<.+>\*$/.test(this.nonNull(to)) || this.htup(this.nonNull(to)))) {
       const x = this.arrayLiteral(lit, this.nonNull(to));
       return this.coerce(x.code, x.cpp, to, e);
     }
@@ -2454,7 +2588,7 @@ ${c.join("\n\n")}
     }
     if (ts.isObjectLiteralExpression(lit) && (this.shapeId(this.nonNull(to)) !== null || /^rif::(Rec<.+>|Map<double, .+>)\*$/.test(this.nonNull(to)))) return this.objectLiteral(lit, this.nonNull(to)).code;
     if (ts.isNewExpression(lit) && !lit.typeArguments && !lit.arguments?.length && ts.isIdentifier(lit.expression) && ["Map", "Set", "WeakMap", "WeakSet"].includes(lit.expression.text) && /^rif::(Map|Set)<.+>\*$/.test(this.nonNull(to))) {
-      return `${this.nonNull(to).replace(/\*$/, "")}::make()`;
+      return `${this.nonNull(to).replace(/\*$/, "")}::${this.keptNews.has(lit) ? "makeKept" : "make"}()`;
     }
     if (ts.isNewExpression(lit) && !lit.typeArguments && lit.arguments?.length === 1 && ts.isIdentifier(lit.expression) && lit.expression.text === "Array" && /^rif::Arr<.+>\*$/.test(this.nonNull(to))) {
       return `[&]() { auto* _a = ${this.nonNull(to).replace(/\*$/, "")}::make(); _a->setLength(${this.exprTo(lit.arguments[0]!, "double")}); return _a; }()`;
@@ -2488,7 +2622,38 @@ ${c.join("\n\n")}
       const fnPart = tu.find((p) => p.startsWith("rif::Fn<")) ?? tu[1];
       return `${to}(${fnPart.startsWith("rif::Fn<") ? this.lambdaAs({ ...x, code }, fnPart) : `${fnPart}(${code})`})`;
     }
+    // a new object goes straight to another shape: nothing else holds it, so its copy needs no memo
+    const fs = this.shapeId(from), ts1 = this.shapeId(to);
+    if (fs !== null && ts1 !== null && fs !== ts1 && this.makesObject(e)) return `${this.conversion(fs, ts1, true)}(${code})`;
     return this.coerce(code, from, to, e);
+  }
+
+  /**
+   * Whether `e` calls a function of the generator whose every return is an object literal
+   * (CabNose.atSlice): the object is new at each call, and only the caller has it.
+   */
+  private makesObject(e: ts.Expression): boolean {
+    const call = this.skipParens(e);
+    if (!ts.isCallExpression(call)) return false;
+    let d: ts.Node | undefined = this.checker.getResolvedSignature(call)?.getDeclaration();
+    if (!d || !this.inGenerator(d)) return false;
+    // a method a subclass may override is not known by its own returns
+    if (ts.isMethodDeclaration(d) && !d.modifiers?.some((m) => m.kind === ts.SyntaxKind.PrivateKeyword)) return false;
+    if (!ts.isMethodDeclaration(d) && !ts.isFunctionDeclaration(d)) return false;
+    if (!d.body || d.asteriskToken) return false;
+    let returns = 0, ok = true;
+    const visit = (n: ts.Node): void => {
+      if (ts.isFunctionLike(n)) return;
+      if (ts.isReturnStatement(n)) {
+        returns++;
+        let x = n.expression && this.skipParens(n.expression);
+        while (x && ts.isAsExpression(x)) x = this.skipParens(x.expression);
+        if (!x || !ts.isObjectLiteralExpression(x)) ok = false;
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(d.body);
+    return ok && returns > 0;
   }
 
   cond(e: ts.Expression): string {
@@ -2558,6 +2723,7 @@ ${c.join("\n\n")}
           return { code: this.exprTo(mid.expression, to), cpp: to };
         }
         const to = this.narrowedCpp(e);
+        this.refuseDowncast(e as ts.AsExpression);
         const x = this.expr(inner);
         if (to === UNDEF) return x;
         // `this as { m: T }` converts the instance to a struct: a copy, so a write through
@@ -3064,6 +3230,11 @@ ${c.join("\n\n")}
       const o = this.expr(target.expression);
       const rec = this.nonNull(o.cpp).match(/^rif::Rec<(.+)>\*$/);
       if (rec) return { code: `${o.code}->set(rif::Str(${JSON.stringify(target.name.text)}), ${this.exprTo(value, rec[1]!)})`, cpp: rec[1]! };
+      // `a.length = n`: the array cut to n elements, or grown with undefined
+      if (target.name.text === "length" && /^rif::Arr<.+>\*$/.test(this.nonNull(o.cpp))) {
+        const copied = this.writeIntoCopy(target.expression, this.nonNull(o.cpp), "a length write", target);
+        return copied ?? { code: `rif::setLen(${o.code}, ${this.exprTo(value, "double")})`, cpp: "double" };
+      }
     }
     const lv = this.lvalue(target);
     if (lv.code.startsWith("@setter:")) return { code: `${lv.code.slice(8)}(${this.exprTo(value, lv.cpp)})`, cpp: "void" };
@@ -3284,6 +3455,10 @@ ${c.join("\n\n")}
     const instParams = sig?.getParameters() ?? [];
     let pi = 0;
     const pre: string[] = [];
+    // a spread with effects beside another argument with effects: every argument goes through a
+    // temporary, in order (`k.blk("marker", X(0.66), X(0.58), 1.45, 1.51, ...zs(1.0, 1.1))`)
+    const hasRest = decl.parameters.some((p) => p.dotDotDotToken);
+    const inOrder = !hasRest && args.some((a) => !ts.isSpreadElement(a) && this.effectful(a)) && args.some((a) => ts.isSpreadElement(a) && this.effectful(a.expression));
     for (const a of args) {
       if (decl.parameters[pi]?.dotDotDotToken) break;
       if (ts.isSpreadElement(a)) {
@@ -3315,7 +3490,13 @@ ${c.join("\n\n")}
         continue;
       }
       if (p.dotDotDotToken) break;
-      out.push(this.exprTo(a, this.paramCpp(p, instParams[pi])));
+      const pc = this.paramCpp(p, instParams[pi]);
+      const code = this.exprTo(a, pc);
+      if (inOrder) {
+        const tv = this.tmp("a");
+        pre.push(`${pc} ${tv} = ${code};`);
+        out.push(tv);
+      } else out.push(code);
       pi++;
     }
     // a rest parameter: the remaining arguments as one array
@@ -3330,7 +3511,7 @@ ${c.join("\n\n")}
       else out.push(this.listOf(rest, el));
     }
     // a spread tuple is taken into a temporary first; `ordered` puts it in front of the call
-    if (pre.length && args.some((a) => !ts.isSpreadElement(a) && this.effectful(a)) && args.some((a) => ts.isSpreadElement(a) && this.effectful(a.expression))) this.fail(e, "a spread with effects beside other arguments with effects");
+    if (hasRest && pre.length && args.some((a) => !ts.isSpreadElement(a) && this.effectful(a)) && args.some((a) => ts.isSpreadElement(a) && this.effectful(a.expression))) this.fail(e, "a spread with effects beside other arguments with effects");
     this.pendingPre = pre;
     return out;
   }
@@ -3339,6 +3520,8 @@ ${c.join("\n\n")}
   private pendingPre: string[] = [];
 
   private paramCpp(p: ts.ParameterDeclaration, inst?: ts.Symbol): string {
+    const guarded = this.guardedCpp(p);
+    if (guarded) return guarded;
     const t = inst ? this.checker.getTypeOfSymbol(inst) : this.checker.getTypeAtLocation(p);
     let c = this.cpp(t, p);
     if (c === UNDEF) c = "rif::Opt<double>";
@@ -3689,23 +3872,31 @@ ${c.join("\n\n")}
     return this.exprTo(x, "rif::Arr<double>*");
   }
 
+  /**
+   * Refuses a write into a local that holds an array converted from another element type
+   * (`const parts = inside.parts`, typed apart from MeshCore's): C++ made it a copy.
+   */
+  private writeIntoCopy(receiver: ts.Expression, objCpp: string, what: string, at: ts.Node): Out | null {
+    const recv = this.skipParens(receiver);
+    const d = ts.isIdentifier(recv) ? this.checker.getSymbolAtLocation(recv)?.valueDeclaration : undefined;
+    let init = d && ts.isVariableDeclaration(d) ? d.initializer : undefined;
+    while (init && (ts.isParenthesizedExpression(init) || ts.isNonNullExpression(init))) init = init.expression;
+    // only a read of an existing array is converted; a literal or a call makes a new one
+    const read = init && (ts.isIdentifier(init) || ts.isPropertyAccessExpression(init) || ts.isElementAccessExpression(init));
+    if (d && ts.isVariableDeclaration(d) && init && read && ts.isIdentifier(d.name)) {
+      const from = this.nonNull(this.cpp(this.checker.getTypeAtLocation(init), init));
+      if (/^rif::Arr<.+>\*$/.test(from) && !this.sameCpp(from, objCpp))
+        return this.fail(at, `${what} into ${d.name.text}, an array converted from ${init.getText().slice(0, 40)}: C++ made it a copy, and the write would not reach the original (type them alike)`);
+    }
+    return null;
+  }
+
   private arrayCall(obj: string, objCpp: string, name: string, e: ts.CallExpression): Out {
     const el = objCpp.match(/^rif::Arr<(.+)>\*$/)![1]!;
     const args = e.arguments;
-    // a write into a local that holds an array converted from another element type
-    // (`const parts = inside.parts`, typed apart from MeshCore's): C++ made it a copy
     if (ARRAY_MUTATORS.has(name) && ts.isPropertyAccessExpression(e.expression)) {
-      const recv = this.skipParens(e.expression.expression);
-      const d = ts.isIdentifier(recv) ? this.checker.getSymbolAtLocation(recv)?.valueDeclaration : undefined;
-      let init = d && ts.isVariableDeclaration(d) ? d.initializer : undefined;
-      while (init && (ts.isParenthesizedExpression(init) || ts.isNonNullExpression(init))) init = init.expression;
-      // only a read of an existing array is converted; a literal or a call makes a new one
-      const read = init && (ts.isIdentifier(init) || ts.isPropertyAccessExpression(init) || ts.isElementAccessExpression(init));
-      if (d && ts.isVariableDeclaration(d) && init && read && ts.isIdentifier(d.name)) {
-        const from = this.nonNull(this.cpp(this.checker.getTypeAtLocation(init), init));
-        if (/^rif::Arr<.+>\*$/.test(from) && !this.sameCpp(from, objCpp))
-          return this.fail(e, `${name}() into ${d.name.text}, an array converted from ${init.getText().slice(0, 40)}: C++ made it a copy, and the write would not reach the original (type them alike)`);
-      }
+      const copied = this.writeIntoCopy(e.expression.expression, objCpp, `${name}()`, e);
+      if (copied) return copied;
     }
     const cb = (i: number, params: string[], ret?: string): string => {
       const a = args[i]!;
@@ -3984,7 +4175,7 @@ ${c.join("\n\n")}
       switch (callee.text) {
         case "Map":
         case "WeakMap": {
-          if (!args.length) return { code: `${t.replace(/\*$/, "")}::make()`, cpp: t };
+          if (!args.length) return { code: `${t.replace(/\*$/, "")}::${this.keptNews.has(e) ? "makeKept" : "make"}()`, cpp: t };
           const m = t.match(/^rif::Map<(.+)>\*$/);
           if (!m) return this.fail(e, `new Map as ${t}`);
           const [k, v] = this.splitTop(m[1]!);
@@ -4663,6 +4854,15 @@ ${c.join("\n\n")}
       }
       const x = this.expr(right);
       const t = this.tmp("da");
+      // `[o.min, o.max] = window(...)` of a function returning a tuple: element by element of its copy
+      const tu = this.tup(x.cpp);
+      if (tu && targets.length <= tu.n) {
+        const writes = targets.map((tg, i) => {
+          const lv = this.lvalue(tg as ts.Expression);
+          return `${lv.code} = ${this.coerce(`${t}.d[${i}]`, tu.el, lv.cpp, tg)};`;
+        });
+        return `{ auto ${t} = ${x.code}; ${writes.join(" ")} }`;
+      }
       const el = x.cpp.match(/^rif::Arr<(.+)>\*$/)?.[1];
       if (!el) return this.fail(e, "destructuring assignment").code;
       const writes = targets.map((tg, i) => {
