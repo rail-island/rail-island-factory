@@ -25,7 +25,8 @@ import {
 import { volvoFmxCab } from "./worldTruckVolvoFmx.ts";
 import { rollFmx, volvoFmxBin, volvoFmxUnderframe, volvoFmxWheel } from "./volvoFmxTipper.ts";
 import { ws4900Cab, ws4900CabSpec, ws4900Trailer } from "./westernStar4900.ts";
-import { sWayCurtain, sWayFace, sWayTank } from "./ivecoSWay.ts";
+import { rollSWay, sWayCurtain, sWayTank, sWayTractor } from "./ivecoSWay.ts";
+import { ivecoSWayCab } from "./ivecoSWayCab.ts";
 
 /** The low detail's budget of a spec: 100 triangles a section, at most 300 (lod.ts lodBudget). */
 const lodOf = (s: TruckSpec): MeshBuilder => buildTruckLod(s, Math.min(300, 100 * (1 + (s.trailers?.length ?? 0))));
@@ -240,17 +241,18 @@ export function dafCfRefuseLod(p?: ParamValues): MeshBuilder { return lodOf(dafC
 
 export const IVECO_S_WAY_PARAMS = bodyParam(CURTAIN, TANK);
 export function ivecoSWaySpec(p?: ParamValues): TruckSpec {
-  // the AS high-roof cab: its face, visor, deflectors and skirts drawn by ivecoSWay.ts; a 3.80 m wheelbase
-  const cab = euCab("high", { top: 3.95, screen: [2.0, 2.72], lamps: "slim", grille: "bars", quarterWindow: false, caboverFace: sWayFace });
+  // the high-roof AS cab of the blue tractor at Vilanova de Arousa (ivecoSWayCab.ts); a 3.80 m wheelbase
+  const cab = euCab("high", { top: 3.98, screen: [2.22, 2.95], grille: "none", lamps: "slim", mirrors: "camera" });
   const tank = pick(IVECO_S_WAY_PARAMS, p) === "tank";
   const semi = tank ? euSemi("tank", { length: 12.4, floor: 1.27, top: 3.2 }) : euSemi("curtain");
+  const own = { ownTail: true, sideGuards: false, mudguards: false };
   const trailer: TrailerSpec = tank
-    ? { ...semi, body: { ...semi.body, from: 0.25, to: 12.15, hw: 1.235 }, trailerOwnBody: sWayTank }
-    : { ...semi, trailerOwnBody: sWayCurtain };
-  return tractor(cab, trailer, { cab: "#1a4fa0", cab2: "#2b2d31", body: "#eef0f2", canvas: "#1a4fa0", grille: "#18191c", art: "#f0821e" },
-    { fifth: 4.55, chassis: { axles: [steer(1.45), drive(5.25)], length: 6.2 } });
+    ? { ...semi, ...own, body: { ...semi.body, from: 0.25, to: 12.15, hw: 1.235 }, trailerOwnBody: sWayTank }
+    : { ...semi, ...own, trailerOwnBody: sWayCurtain };
+  return tractor(cab, trailer, { cab: "#1a4fa0", cab2: "#2b2d31", body: "#eef0f2", canvas: "#1a4fa0", grille: "#121315", bumper: "#5d6066", art: "#f0821e", art2: "#2450a8" },
+    { fifth: 4.55, tanks: "none", chassis: { axles: [steer(1.45), drive(5.25)], length: 6.2, noRearBlades: true }, extra: { ownCab: ivecoSWayCab, ownWheel: fh16Wheel, ownFittings: { truck: sWayTractor } } });
 }
-export function ivecoSWay(p?: ParamValues): MeshBuilder { return buildTruck(ivecoSWaySpec(p)); }
+export function ivecoSWay(p?: ParamValues): MeshBuilder { return rollSWay(buildTruck(ivecoSWaySpec(p)), 0.53); }
 export function ivecoSWayLod(p?: ParamValues): MeshBuilder { return lodOf(ivecoSWaySpec(p)); }
 
 export const TURBOSTAR_PARAMS = bodyParam(BOX, CURTAIN);

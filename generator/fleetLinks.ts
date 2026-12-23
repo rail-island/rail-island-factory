@@ -924,6 +924,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Gefahrguttransport Düsenkraftstoff 30 1863, 1.jpeg", url: "https://commons.wikimedia.org/wiki/File:Gefahrguttransport_D%C3%BCsenkraftstoff_30_1863,_1.jpeg" },
     { title: "Wikimedia Commons: Camion citerne à Pforzheim.jpg", url: "https://commons.wikimedia.org/wiki/File:Camion_citerne_%C3%A0_Pforzheim.jpg" },
     { title: "Wikimedia Commons: Stokota ППЦ для светлых нефтепродуктов.JPG", url: "https://commons.wikimedia.org/wiki/File:Stokota_%D0%9F%D0%9F%D0%A6_%D0%B4%D0%BB%D1%8F_%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D1%8B%D1%85_%D0%BD%D0%B5%D1%84%D1%82%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.JPG" },
+    { title: "Wikimedia Commons: Camión cisterna de YPF en la Ruta Nacional 12 en Capioví (Argentina).jpg", url: "https://commons.wikimedia.org/wiki/File:Cami%C3%B3n_cisterna_de_YPF_en_la_Ruta_Nacional_12_en_Capiov%C3%AD_(Argentina).jpg" },
+    { title: "Wikimedia Commons: Palletways-Megacamion-ejemplo.jpg", url: "https://commons.wikimedia.org/wiki/File:Palletways-Megacamion-ejemplo.jpg" },
+    { title: "Wikimedia Commons: IVECO S-WAY SEITE.jpg", url: "https://commons.wikimedia.org/wiki/File:IVECO_S-WAY_SEITE.jpg" },
+    { title: "Wikimedia Commons: Denain - Iveco S-Way d'Amazon (03).JPG", url: "https://commons.wikimedia.org/wiki/File:Denain_-_Iveco_S-Way_d%27Amazon_(03).JPG" },
   ],
   "proc-vehicle-iveco-turbostar": [
     { title: "Wikimedia Commons: Iveco TurboStar 190-38 1994 (9630433709).jpg", url: "https://commons.wikimedia.org/wiki/File:Iveco_TurboStar_190-38_1994_(9630433709).jpg" },

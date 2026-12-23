@@ -1,184 +1,223 @@
-// The Iveco S-Way (2019-) on the world truck kit (docs/models/world-trucks.md):
-// its own cab face, cab details and semi-trailers, drawn through the kit's
-// design hooks (`CabSpec.caboverFace`, `TrailerSpec.trailerOwnBody`). The face:
-// the wide inverted-trapezoid grille with its five silver chevron bars reaching
-// down to the bumper, the slim LED head lamps wrapping round the lower corners,
-// the black band under the windscreen and the black sun visor standing out over
-// it; the high AS roof; the side wind deflectors behind the cab; the chassis
-// skirts between the wheels; the door window's dip toward the mirror. The
-// trailers: a European curtainsider (aluminium front wall, curtains with their
-// tensioning straps and buckles, rails, rear doors with locking bars) and a
-// European multi-compartment aluminium fuel tanker (a flattened elliptical
-// section raised over the fifth wheel, bulkhead bands, walkway, manholes and
-// folding rails, the loading cabinets and hose tubes underneath, the rear valve
-// box and ladder). Measured on the photographs in assets/iveco-s-way/.
+// The Iveco S-Way (2019-) under its cab (ivecoSWayCab.ts): the 4x2 tractor, its wheels and its two
+// semi-trailers on the world truck kit (docs/models/world-trucks-detail.md, veh-iveco-s-way), drawn
+// through the kit's hooks (`ownFittings`, `ownWheel`, `TrailerSpec.trailerOwnBody`, `ownTail`).
+//
+// The tractor: side deflectors, the side fairings to the drive wheels (Vilanova de Arousa), a round
+// guard over each drive wheel (Denain). The trailers: a European curtainsider in the blue of the
+// S-Way curtainsider photographed for Palletways, and a European multi-compartment aluminium fuel
+// tanker (Stokota, Pforzheim, and the S-Way's own at Capiovi: a flattened elliptical section raised
+// over the fifth wheel, bulkhead bands, walkway, manholes and folding rails, the loading cabinets and
+// hose tubes, valve box and ladder). Both stand on the same running gear: two deep frame beams, an
+// axle hanger, brake drums and air bags and a round guard at every wheel, and a tail of its own.
+// Measured on the photographs in assets/iveco-s-way/. Metres, +X forward, `u` back from a unit's front.
 
-import { ngon, type Ring } from "./meshBuilder.ts";
+import { ngon, type MeshBuilder, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import {
-  at, frontPanel, ord, shell, sidePanelOn, span, type BodySpec, type CaboverFace, type Kit, type Level, type TrailerBodyPlace,
-} from "./truckKit.ts";
+import { rollWheels } from "./rolling.ts";
+import { axleY, ord, tyreWidth, type BodySpec, type Kit, type OwnFittingsAt, type TrailerBodyPlace } from "./truckKit.ts";
+import type { Pt } from "./truckSkin.ts";
+import { archPlate } from "./volvoFh16Cab.ts";
+
+/** A box on side `s`, |z| from a to b. */
+function sideBox(k: Kit, mat: string, s: number, x0: number, x1: number, y0: number, y1: number, a: number, b: number): void {
+  const z = ord(s * a, s * b);
+  k.blk(mat, x0, x1, y0, y1, z[0], z[1]);
+}
+/** A flat marking on side `s`, one-sided. */
+function mark(k: Kit, mat: string, s: number, z: number, x0: number, x1: number, y0: number, y1: number, proud = 0.005): void {
+  const at = (x: number, y: number): Vec3 => [x, y, s * (z + proud)];
+  k.m.facets(mat, [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y0), at(x1, y1), at(x0, y1)], [0, 0, s]);
+}
+/** A round guard over a wheel at x: its radius, its lowest ends' angle, flattened at height `lid` over the axle. */
+function wheelGuard(k: Kit, mat: string, s: number, x: number, ay: number, r: number, lid: number, zi: number, zo: number, degs: readonly number[]): void {
+  const arc = (rad: number, top: number): Pt[] => degs.map((d): Pt => [x + rad * Math.cos((d * Math.PI) / 180), ay + Math.min(top, rad * Math.sin((d * Math.PI) / 180))]);
+  archPlate(k, mat, arc(r + 0.045, lid), arc(r, lid - 0.04), s, zi, zo);
+}
 
 // ---------------------------------------------------------------------------
-// the face (heights above the road, half widths; Edeka photo at 107 px/m)
+// the tractor
 
-/** The lower face's bottom (the black lip), the lip's top. */
-const LIP: [number, number] = [0.3, 0.4];
-/** The grille: an inverted trapezoid from its bottom to its top, half widths there. */
-const GRILLE = { y0: 0.44, y1: 1.66, w0: 0.6, w1: 0.88 };
-/** The grille's half width at height y. */
-const grilleW = (y: number): number => GRILLE.w0 + ((GRILLE.w1 - GRILLE.w0) * (y - GRILLE.y0)) / (GRILLE.y1 - GRILLE.y0);
-/** The head lamps: the inner end's bottom and the rise to the outer end, their height. */
-const LAMP = { zi: 0.7, zo: 1.15, yi: 0.66, rise: 0.12, h: 0.14 };
-/** The lower face's corner radius in plan. */
-const LOWER_R = 0.26;
-
-/** The lower face's levels: the black lip, then the bumper and lamp band up into the cab shell. */
-function lowerLevels(f: CaboverFace): Level[] {
-  const { xF, hw, bottom } = f;
-  const xr = Math.max(xF - 0.62, f.place.wheelX + f.R + 0.03);
-  return [
-    { y: LIP[0], xf: xF - 0.05, xr, hw: hw - 0.12, rf: LOWER_R + 0.06, rr: 0.03 },
-    { y: LIP[1], xf: xF - 0.005, xr, hw: hw - 0.03, rf: LOWER_R, rr: 0.03 },
-    { y: bottom - 0.05, xf: xF - 0.005, xr, hw: hw - 0.03, rf: LOWER_R, rr: 0.03 },
-    { y: bottom + 0.01, xf: xF - 0.01, xr, hw: hw - 0.035, rf: LOWER_R, rr: 0.03 },
-  ];
-}
-
-/**
- * The lower face's plan on the right side as a polyline from the centre line to
- * the side: the flat front, then the corner's facets (as truckKit's planRing
- * draws them, three facets a quarter circle).
- */
-function lowerPlan(l: Level): Array<[number, number]> {
-  const cx = l.xf - l.rf;
-  const cz = l.hw - l.rf;
-  const pts: Array<[number, number]> = [[l.xf, 0], [l.xf, cz]];
-  for (let i = 1; i <= 3; i++) {
-    const a = (i * Math.PI) / 6;
-    pts.push([cx + l.rf * Math.cos(a), cz + l.rf * Math.sin(a)]);
-  }
-  return pts;
-}
-
-/**
- * A strip on the lower face between z = za and zb (right side, za < zb) and the
- * heights yLo(z)..yHi(z), split along the plan's facets: one slab a facet, each
- * `proud` out of its facet along the facet's normal, on side s.
- */
-function faceStrip(k: Kit, mat: string, l: Level, s: number, za: number, zb: number, yLo: (z: number) => number, yHi: (z: number) => number, proud: number, depth = 0.03, joint = 0): void {
-  const plan = lowerPlan(l);
-  for (let i = 0; i + 1 < plan.length; i++) {
-    const [xa, z0] = plan[i]!;
-    const [xb, z1] = plan[i + 1]!;
-    // `joint` leaves a gap either side of a facet's edge (a lamp's segments, clear of its housing's walls)
-    const a = Math.max(za, z0 + (z0 > za ? joint : 0));
-    const b = Math.min(zb, z1 - (z1 < zb ? joint : 0));
-    if (b - a < 0.005) continue;
-    // the facet's outward normal in plan (x, z) and the points on it
-    const len = Math.hypot(xb - xa, z1 - z0);
-    const nx = (z1 - z0) / len;
-    const nz = -(xb - xa) / len;
-    const xAt = (z: number): number => xa + ((xb - xa) * (z - z0)) / (z1 - z0);
-    const p = (z: number, y: number): Vec3 => [xAt(z) + nx * proud, y, s * (z + nz * proud)];
-    k.slab(mat, [p(a, yLo(a)), p(b, yLo(b)), p(b, yHi(b)), p(a, yHi(a))], [-nx * depth, 0, -s * nz * depth]);
-  }
-}
-
-/** The S-Way's face and cab details (CabSpec.caboverFace). */
-export function sWayFace(k: Kit, f: CaboverFace): void {
-  const { L, xF, x0, hw, zc } = f;
-  const s0 = L[1]!.y;
-  const s1 = L[2]!.y;
-  // the lower face: the black lip and the bumper band the lamps sit in, a shell of its own
-  const LL = lowerLevels(f);
-  const owner = k.lastShell;
-  shell(k, LL, ["trim", "cab"], zc);
-  k.lastShell = owner;
-  // the plate on the lip
-  const lipX = (y: number): number => LL[0]!.xf + ((LL[1]!.xf - LL[0]!.xf) * (y - LIP[0])) / (LIP[1] - LIP[0]);
-  k.slab("plate", [[lipX(0.31) + 0.012, 0.31, -0.26], [lipX(0.31) + 0.012, 0.31, 0.26], [lipX(0.395) + 0.012, 0.395, 0.26], [lipX(0.395) + 0.012, 0.395, -0.26]], [-0.03, 0, 0]);
-  // the grille: the black trapezoid from the bumper up to the badge
-  const gx = xF + 0.014;
-  const { y0, y1 } = GRILLE;
-  k.slab("grille", [[gx, y0, -grilleW(y0)], [gx, y0, grilleW(y0)], [gx, y1, grilleW(y1)], [gx, y1, -grilleW(y1)]], [-0.05, 0, 0]);
-  k.keep("grille", xF - 0.02, xF + 0.03, y0, y1, -0.8, 0.8, 18);
-  // its five chevron bars: flat in the middle, rising to the trapezoid's sides
-  const bx = xF + 0.034;
-  for (let i = 0; i < 5; i++) {
-    const yc = 1.45 - i * 0.235;
-    const w = grilleW(yc) - 0.05;
-    const zs = [-w, -0.42 * w, 0, 0.42 * w, w];
-    const rise = [0.13, 0.015, 0, 0.015, 0.13];
-    for (let j = 0; j + 1 < zs.length; j++) {
-      const za = zs[j]!;
-      const zb = zs[j + 1]!;
-      k.slab("alloy", [[bx, yc - 0.06 + rise[j]!, za], [bx, yc - 0.06 + rise[j + 1]!, zb], [bx, yc + 0.06 + rise[j + 1]!, zb], [bx, yc + 0.06 + rise[j]!, za]], [-0.03, 0, 0]);
+/** The tractor behind and under the cab. */
+export function sWayTractor(k: Kit, f: OwnFittingsAt): void {
+  const c = k.spec.chassis;
+  const X = (u: number): number => f.ox - u;
+  const r = f.r;
+  const w = c.tyre ?? tyreWidth(r);
+  const ay = axleY(r);
+  const [a1, a2] = [c.axles[0]!.at, c.axles[1]!.at];
+  k.m.scope("side deflectors", () => {
+    for (const s of [-1, 1]) {
+      // upright to the roof's joint, then leaning in with its shoulder; a rubber edge behind
+      const sheet = (mat: string, y0: number, z0: number, y1: number, z1: number, u0: number, u1: number, v0: number, v1: number): void =>
+        k.slab(mat, [[X(u0), y0, s * z0], [X(u1), y0, s * z0], [X(v1), y1, s * z1], [X(v0), y1, s * z1]], [0, 0, -s * 0.035]);
+      sheet("cab", 1.14, 1.236, 3.2, 1.206, 2.225, 2.69, 2.225, 2.64);
+      sheet("cab", 3.2, 1.206, 3.62, 1.1, 2.225, 2.64, 2.225, 2.6);
+      sheet("cab", 3.62, 1.1, 3.88, 0.9, 2.225, 2.6, 2.225, 2.5);
+      sheet("seam", 1.14, 1.231, 3.2, 1.201, 2.685, 2.755, 2.635, 2.7);
+      sheet("seam", 3.2, 1.201, 3.62, 1.095, 2.635, 2.7, 2.595, 2.65);
+      // the joint carried on across it from the cab's roof
+      k.m.facets("seam", [[2.23, 3.17], [2.64, 3.17], [2.64, 3.185], [2.23, 3.17], [2.64, 3.185], [2.23, 3.185]].map((q): Vec3 => [X(q[0]!), q[1]!, s * 1.212]), [0, 0, s]);
+      k.keep("cab", X(2.68), X(2.25), 1.14, 3.7, Math.min(s * 1.08, s * 1.22), Math.max(s * 1.08, s * 1.22), 24);
     }
-  }
-  // the head lamps: slim, rising outward from beside the grille round the lower corners
-  const band = LL[1]!;
-  const yLo = (z: number): number => LAMP.yi + (LAMP.rise * (z - LAMP.zi)) / (LAMP.zo - LAMP.zi);
-  for (const s of [-1, 1]) {
-    faceStrip(k, "trim", band, s, LAMP.zi - 0.03, LAMP.zo + 0.03, (z) => yLo(z) - 0.03, (z) => yLo(z) + LAMP.h + 0.03, 0.01);
-    faceStrip(k, "lampHead", band, s, LAMP.zi, LAMP.zo - 0.12, yLo, (z) => yLo(z) + LAMP.h, 0.022, 0.03, 0.003);
-    faceStrip(k, "lampAmber", band, s, LAMP.zo - 0.11, LAMP.zo, (z) => yLo(z) + 0.02, (z) => yLo(z) + LAMP.h - 0.02, 0.022, 0.03, 0.003);
-  }
-  // the black band under the windscreen and the frame up its sides
-  const half = hw - 0.2 - 0.04;
-  frontPanel(k, "trim", L, span(half + 0.05, s0 - 0.08, s0 + 0.025, zc), 0.006);
-  for (const s of [-1, 1]) {
-    const zi = zc + s * (half + 0.003);
-    const zo = zc + s * (half + 0.05);
-    frontPanel(k, "trim", L, [[Math.min(zi, zo), s0 + 0.025], [Math.max(zi, zo), s0 + 0.025], [Math.max(zi, zo), s1 - 0.02], [Math.min(zi, zo), s1 - 0.02]], 0.006);
-  }
-  // the sun visor: a black wedge standing out over the windscreen, its top leaning forward
-  const ys = s1 - 0.02;
-  const yt = s1 + 0.26;
-  const fs = at(L, ys, (l) => l.xf);
-  const ft = at(L, yt, (l) => l.xf);
-  const visor: Ring = [[fs - 0.08, ys], [fs + 0.03, ys], [fs + 0.1, yt], [ft - 0.08, yt]];
-  k.m.sweep("trim", "z", visor, zc - hw + 0.06, visor, zc + hw - 0.06);
-  k.keep("trim", fs - 0.08, fs + 0.1, ys, yt, zc - hw + 0.06, zc + hw - 0.06, 16);
-  // the door window's dip toward the mirror, below the kit's side window
-  const pillar = (y: number): number => at(L, y, (l) => l.xf) - (l0(L).rf) - 0.06;
-  const wy0 = s0 + 0.02;
-  for (const s of [-1, 1]) {
-    sidePanelOn(k, "glass", L, s, [[pillar(wy0) - 0.62, wy0 - 0.004], [pillar(wy0), wy0 - 0.004], [pillar(1.84), 1.84], [pillar(wy0) - 0.16, 1.84]], zc);
-  }
-  // the side wind deflectors behind the cab, from the chassis up to the roof
-  const top = L[L.length - 1]!.y;
-  for (const s of [-1, 1]) {
-    const z = zc + s * (hw + 0.005);
-    k.slab("cab", [[x0 + 0.03, f.bottom, z], [x0 - 0.3, f.bottom, z], [x0 - 0.3, top - 0.22, z], [x0 + 0.03, top - 0.1, z]], [0, 0, -s * 0.07]);
-    k.keep("cab", x0 - 0.3, x0 + 0.02, f.bottom, top - 0.15, ...ord(s * (hw - 0.065), s * (hw + 0.005)), 14);
-  }
-  // the step fairing under the door and the deflectors, in the cab's colour, over the kit's steps
-  // (truckKit caboverCab: from behind the front wheel's sweep back to 0.7 m or 0.3 m behind the cab)
-  const sx1 = f.place.wheelX - f.R - 0.02;
-  const sx0 = Math.max(x0 - 0.3, sx1 - 0.7);
-  for (const s of [-1, 1]) {
-    k.sidePanel("cab", s, hw - 0.04, sx0, sx1, 0.45, f.bottom - 0.01, 0.035, 0.035);
-    for (const y of [0.52, 0.84]) k.sidePanel("trim", s, hw - 0.04, sx0 + 0.12, sx1 - 0.06, y, y + 0.1, 0.045, 0.02);
-  }
-  k.keep("cab", sx0, sx1, 0.45, f.bottom - 0.01, -hw + 0.005, hw - 0.005, 13);
-  // the chassis skirts between the cab's steps and the drive wheels, over the fuel tanks
-  const zones = f.place.zones ?? [];
-  if (zones.length > 1) {
-    const rearZone = zones[zones.length - 1]!;
-    const xa = rearZone[1] + 0.06;
-    const xEnd = sx0 - 0.03;
-    if (xEnd - xa > 0.5) {
-      for (const s of [-1, 1]) {
-        k.sidePanel("cab", s, 1.15, xa, xEnd, 0.42, 1.06, 0.035, 0.035);
-        k.sidePanel("trim", s, 1.15, xa + 0.02, xEnd - 0.02, 0.43, 0.5, 0.047, 0.02);
+    // the roof's rear deflector between them, rising to the trailer's height
+    k.slab("cab", [[X(1.98), 3.955, -0.55], [X(1.98), 3.955, 0.55], [X(2.42), 3.99, 0.72], [X(2.42), 3.99, -0.72]], [0, -0.04, 0]);
+    for (const s of [-1, 1]) k.slab("cab", [[X(1.98), 3.95, s * 0.54], [X(2.21), 3.8, s * 0.94], [X(2.42), 3.86, s * 0.94], [X(2.42), 3.985, s * 0.71]], [0, -0.04, 0]);
+  });
+  k.m.scope("behind the cab", () => {
+    // the exhaust box, the air lines hanging to the trailer, the catwalk
+    k.blk("steel", X(2.5), X(2.32), 1.05, 2.0, 0.42, 0.98);
+    k.blk("chassis", X(2.44), X(2.32), 1.05, 2.6, -0.9, 0.3);
+    for (const z of [-0.24, 0, 0.24]) {
+      // (down the wall and back under the trailer's floor: its front corners swing past here)
+      k.rod(z < 0 ? "reflector" : "seam", [X(2.46), 1.9, z], [X(2.47), 1.09, z], 0.018, 4);
+      k.rod(z < 0 ? "reflector" : "seam", [X(2.47), 1.1, z], [X(3.35), 1.09, z * 0.6], 0.018, 4);
+    }
+    k.blk("alloy", X(3.62), X(2.35), 1.0, 1.045, -0.62, 0.62);
+  });
+  const t0 = 2.16;
+  const t1 = a2 - r - 0.16;
+  k.m.scope("side fairings", () => {
+    // each side's tanks behind a painted fairing over a dark foot, a step cut in behind the cab
+    const ring = (s: number, zi: number, y0: number, y1: number, zo: number, e: number): Ring => ([[zi, y0], [zo - e, y0], [zo, y0 + e], [zo, y1 - e], [zo - e, y1], [zi, y1]] as Pt[]).map((q): [number, number] => [s * q[0], q[1]]);
+    const mid = t0 + 0.62;
+    for (const s of [-1, 1]) {
+      const [panel, foot, inner] = [ring(s, 0.62, 0.47, 1.1, 1.225, 0.07), ring(s, 0.645, 0.3, 0.48, 1.2, 0.05), ring(s, 0.67, 0.32, 1.02, 1.08, 0.03)];
+      k.m.sweep("cab", "x", panel, X(t1), panel, X(mid));
+      k.m.sweep("trim", "x", foot, X(t1 - 0.02), foot, X(t0 + 0.02));
+      k.m.sweep("seam", "x", inner, X(mid + 0.01), inner, X(t0 + 0.03));
+      // the treads of the step behind the cab in their frame
+      for (const y of [0.62, 0.9]) sideBox(k, "steel", s, X(mid - 0.03), X(t0 + 0.05), y, y + 0.03, 1.0, 1.2);
+      sideBox(k, "trim", s, X(t0 + 0.07), X(t0 + 0.02), 0.47, 1.09, 1.0, 1.215);
+      for (const u of [mid + 0.62, mid + 1.22]) if (u < t1 - 0.1) mark(k, "seam", s, 1.225, X(u + 0.007), X(u - 0.007), 0.55, 1.03);
+      mark(k, "seam", s, 1.225, X(t1 - 0.02), X(mid + 0.02), 0.8, 0.812, 0.004);
+      for (const u of [mid + 0.12, t1 - 0.12]) mark(k, "marker", s, 1.225, X(u + 0.05), X(u - 0.05), 0.6, 0.66, 0.012);
+      k.keep("cab", X(t1), X(t0), 0.34, 1.1, Math.min(s * 0.7, s * 1.22), Math.max(s * 0.7, s * 1.22), 14);
+    }
+  });
+  const under = c.frame - 0.28;
+  k.m.scope("running gear", () => {
+    k.blk("chassis", X(a1) - 0.08, X(a1) + 0.08, ay - 0.13, ay + 0.05, -0.72, 0.72);
+    k.pair("chassis", X(a1) - 0.62, X(a1) + 0.62, under - 0.06, under + 0.01, 0.28, 0.37);
+    // the drive axle's beams with their air bags, the shaft to it, the frame's cross members
+    k.pair("chassis", X(a2) - 0.55, X(a2) + 0.55, ay + 0.02, ay + 0.12, 0.3, 0.42);
+    for (const s of [-1, 1]) for (const d of [-0.42, 0.42]) k.cylY("rubber", X(a2) + d, s * 0.38, ay + 0.1, under + 0.02, 0.11, 8);
+    k.rod("steel", [X(a1 + 1.1), 0.78, 0], [X(a2), ay + 0.05, 0], 0.055, 8);
+    for (const u of [2.5, 3.7, 6.0]) k.blk("chassis", X(u + 0.05), X(u - 0.05), under + 0.03, c.frame - 0.03, -0.36, 0.36);
+    // the tail: the cross member with its lamps
+    k.blk("chassis", X(c.length + 0.02), X(c.length - 0.08), under - 0.12, c.frame - 0.02, -0.8, 0.8);
+    for (const s of [-1, 1]) {
+      const lamp = (mat: string, a: number, b: number): void => {
+        const z = ord(s * a, s * b);
+        k.endPanel(mat, -1, X(c.length + 0.02), z[0], z[1], under - 0.06, under + 0.08, 0.012);
+      };
+      lamp("lampTail", 0.42, 0.6);
+      lamp("lampAmber", 0.62, 0.74);
+    }
+    k.endPanel("plate", -1, X(c.length + 0.02), -0.26, 0.26, under - 0.09, under + 0.02, 0.012);
+  });
+  k.m.scope("drive mudguards", () => {
+    const [zi, zo] = [f.zo - 2 * w - 0.06, f.zo + 0.025];
+    for (const s of [-1, 1]) {
+      wheelGuard(k, "trim", s, X(a2), ay, r + 0.055, c.fifth!.y - 0.035 - ay, zi, zo, [4, 28, 52, 76, 104, 128, 152, 176]);
+      sideBox(k, "trim", s, X(a2 + r + 0.115), X(a2 + r + 0.085), 0.2, 0.62, zi, zo);
+      mark(k, "marker", s, zo, X(a2 - r - 0.02), X(a2 - r - 0.08), 0.58, 0.66, 0.006);
+    }
+  });
+}
+
+const ROLLING: readonly string[] = ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"];
+/** Adds the rolling clip to a built tractor whose wheels fh16Wheel (volvoFh16.ts) drew. */
+export function rollSWay(m: MeshBuilder, r: number): MeshBuilder {
+  rollWheels(m, [...ROLLING], 2 * r);
+  return m;
+}
+
+// ---------------------------------------------------------------------------
+// the trailers' common running gear
+
+/** Under either trailer: frame beams, cross members, axle hangers, brakes, guards, landing legs' bracing, side guards and the tail. */
+function trailerGear(k: Kit, p: TrailerBodyPlace, floor: number, guardTo: number): void {
+  const ay = axleY(p.wheel);
+  const zi = 1.25 - p.tyre;
+  const front = Math.max(...p.axles);
+  const legs = p.ox - 3.9;
+  k.m.scope("trailer frame", () => {
+    // two beams, shallow over the tractor and deep behind the legs
+    const web: Pt[] = [[p.rear + 0.12, p.frame + 0.02], [p.ox - 3.3, p.frame + 0.02], [p.ox - 3.75, 0.86], [p.rear + 0.5, 0.86], [p.rear + 0.12, 0.98]];
+    const ring = web.map((q): [number, number] => [q[0], q[1]]);
+    for (const s of [-1, 1]) {
+      const z = ord(s * 0.44, s * 0.52);
+      k.m.sweep("chassis", "z", ring, z[0], ring, z[1]);
+    }
+    for (let i = 0; i < 7; i++) {
+      // the outriggers that carry the floor's edge
+      const x = p.ox - 4.4 - i * 1.4;
+      if (x < p.rear + 0.4) break;
+      for (const s of [-1, 1]) k.slab("chassis", [[x, floor - 0.02, s * 0.5], [x, floor - 0.02, s * 1.18], [x, floor - 0.09, s * 1.18], [x, p.frame - 0.16, s * 0.5]], [-0.05, 0, 0]);
+    }
+    k.blk("chassis", legs - 0.05, legs + 0.05, 0.72, 0.8, -0.86, 0.86);
+    for (const s of [-1, 1]) k.rod("chassis", [legs, 0.45, s * 0.9], [legs - 0.75, 0.95, s * 0.5], 0.025, 4);
+  });
+  k.m.scope("trailer axles", () => {
+    for (const x of p.axles) for (const s of [-1, 1]) {
+      // the hanger, the trailing arm, the air bag, the brake drum
+      sideBox(k, "chassis", s, x + 0.42, x + 0.58, 0.5, 0.9, 0.42, 0.56);
+      k.slab("chassis", [[x + 0.55, 0.56, s * 0.55], [x - 0.44, 0.46, s * 0.55], [x - 0.44, 0.54, s * 0.55], [x + 0.55, 0.67, s * 0.55]], [0, 0, -s * 0.09]);
+      k.cylY("rubber", x - 0.36, s * 0.5, 0.52, 0.88, 0.13, 6);
+      const z = ord(s * (zi - 0.12), s * (zi + 0.01));
+      k.cylZ("hub", x, ay, z[0], z[1], 0.24, 8);
+      wheelGuard(k, "trim", s, x, ay, p.wheel + 0.045, p.frame - 0.03 - ay, zi - 0.03, 1.262, [24, 58, 90, 122, 156]);
+      // the rim's lip, the dark dish and the hub's drum over the kit's plain disc
+      const o = (d: number): number => s * (1.25 + d);
+      const lip = (r0: number, r1: number, d0: number, d1: number, mat: string): void => {
+        const n = 10;
+        for (let j = 0; j < n; j++) {
+          const [a, b] = [(j * 2 * Math.PI) / n, ((j + 1) * 2 * Math.PI) / n];
+          const at = (q: number, d: number, g: number): Vec3 => [x + q * p.wheel * Math.cos(g), ay + q * p.wheel * Math.sin(g), o(d)];
+          k.m.facets(mat, [at(r0, d0, a), at(r0, d0, b), at(r1, d1, b), at(r0, d0, a), at(r1, d1, b), at(r1, d1, a)], [0, 0, s]);
+        }
+      };
+      lip(0.63, 0.6, 0.004, 0.035, "alloy");
+      lip(0.6, 0.5, 0.035, 0.018, "steel");
+      const drum = ngon(10, p.wheel * 0.29, Math.PI / 10, x, ay);
+      const zd = ord(o(0.008), o(0.075));
+      k.m.sweep("hub", "z", drum, zd[0], drum, zd[1]);
+    }
+  });
+  k.m.scope("side guards", () => {
+    const [g0, g1] = [front + p.wheel + 0.2, guardTo];
+    if (g1 - g0 > 0.8) for (const s of [-1, 1]) {
+      for (const y of [0.45, 0.72]) sideBox(k, "alloy", s, g0, g1, y, y + 0.1, 1.17, 1.21);
+      const n = Math.max(2, Math.round((g1 - g0) / 1.4) + 1);
+      for (let i = 0; i < n; i++) {
+        const x = g0 + 0.15 + ((g1 - g0 - 0.3) * i) / (n - 1);
+        sideBox(k, "chassis", s, x - 0.035, x + 0.035, 0.44, floor - 0.02, 1.1, 1.172);
       }
-      k.keep("cab", xa, xEnd, 0.42, 1.06, -1.185, 1.185, 12);
     }
-  }
+  });
+  k.m.scope("trailer tail", () => {
+    const x = p.rear;
+    // the lamp beam under the floor, the underrun bar on its hangers, flaps, buffers, plate
+    k.mass("chassis", x + 0.02, x + 0.14, 0.86, 1.1, -1.22, 1.22, 30);
+    k.blk("alloy", x + 0.16, x + 0.28, 0.42, 0.54, -1.2, 1.2);
+    for (const s of [-1, 1]) {
+      sideBox(k, "chassis", s, x + 0.1, x + 0.2, 0.44, 0.95, 0.5, 0.6);
+      sideBox(k, "rubber", s, x + 0.3, x + 0.33, 0.22, 0.84, 0.78, 1.22);
+      sideBox(k, "seam", s, x - 0.07, x + 0.04, 0.98, 1.16, 0.4, 0.56);
+      const lens = (mat: string, a: number, b: number): void => {
+        const z = ord(s * a, s * b);
+        k.endPanel(mat, -1, x + 0.02, z[0], z[1], 0.9, 1.05, 0.014);
+      };
+      lens("trim", 0.62, 1.2);
+      const z = (a: number, b: number): [number, number] => ord(s * a, s * b);
+      k.endPanel("lampTail", -1, x + 0.02, ...z(0.8, 1.02), 0.92, 1.03, 0.026, 0.02);
+      k.endPanel("lampAmber", -1, x + 0.02, ...z(1.04, 1.18), 0.92, 1.03, 0.026, 0.02);
+      k.endPanel("plate", -1, x + 0.02, ...z(0.66, 0.78), 0.92, 1.03, 0.026, 0.02);
+      k.endPanel("reflector", -1, x + 0.16, ...z(0.75, 1.15), 0.45, 0.51, 0.008, 0.02);
+    }
+    k.endPanel("plate", -1, x + 0.02, -0.26, 0.26, 0.91, 1.02, 0.014);
+  });
 }
-
-const l0 = (L: readonly Level[]): Level => L[0]!;
 
 // ---------------------------------------------------------------------------
 // the curtainsider
@@ -206,8 +245,8 @@ export function sWayCurtain(k: Kit, b: BodySpec, p: TrailerBodyPlace): void {
     const n = Math.round((x1 - x0 - 0.3) / 0.6);
     for (let i = 0; i <= n; i++) {
       const x = x0 + 0.15 + ((x1 - x0 - 0.3) * i) / n;
-      k.sidePanel("trim", s, hw, x - 0.02, x + 0.02, floor + 0.17, top - 0.13, 0.022, 0.02);
-      k.sidePanel("steel", s, hw, x - 0.03, x + 0.03, floor + 0.05, floor + 0.2, 0.035, 0.03);
+      mark(k, "trim", s, hw, x - 0.022, x + 0.022, floor + 0.17, floor + 0.6, 0.016);
+      mark(k, "steel", s, hw, x - 0.032, x + 0.032, floor + 0.05, floor + 0.2, 0.026);
     }
     // the side marker lamps along the bottom rail
     for (let i = 1; i <= 4; i++) {
@@ -215,6 +254,16 @@ export function sWayCurtain(k: Kit, b: BodySpec, p: TrailerBodyPlace): void {
       k.sidePanel("marker", s, hw, x - 0.04, x + 0.04, floor + 0.06, floor + 0.12, 0.03, 0.02);
     }
   }
+  trailerGear(k, p, floor, p.ox - 6.1);
+  k.m.scope("pallet box", () => {
+    // the pallet box between the legs and the guards, the spare wheel's cradle behind it
+    k.mass("bumper", p.ox - 6.0, p.ox - 4.2, 0.5, 1.0, -1.18, 1.18, 12);
+    for (const s of [-1, 1]) {
+      mark(k, "seam", s, 1.18, p.ox - 5.106, p.ox - 5.094, 0.52, 0.98);
+      for (const x of [p.ox - 5.6, p.ox - 4.6]) mark(k, "trim", s, 1.18, x - 0.08, x + 0.08, 0.72, 0.78, 0.008);
+    }
+    for (const s of [-1, 1]) for (const x of [p.ox - 5.7, p.ox - 4.5]) sideBox(k, "chassis", s, x - 0.04, x + 0.04, 0.98, floor - 0.02, 0.9, 1.0);
+  });
   // the front wall: its corner posts and the clearance lamps at its top
   for (const s of [-1, 1]) {
     k.endPanel("body2", 1, x1, ...ord(s * (hw - 0.09), s * (hw - 0.005)), floor + 0.005, top - 0.005, 0.012);
@@ -226,9 +275,11 @@ export function sWayCurtain(k: Kit, b: BodySpec, p: TrailerBodyPlace): void {
   k.endPanel("body2", -1, x0, -hw + 0.1, hw - 0.1, top - 0.16, top - 0.005, 0.012);
   k.endPanel("body2", -1, x0, -hw + 0.1, hw - 0.1, floor + 0.005, floor + 0.14, 0.012);
   k.endPanel("seam", -1, x0, -0.012, 0.012, floor + 0.14, top - 0.16, 0.012, 0.02);
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) sideBox(k, "steel", s, x0 - 0.03, x0 + 0.01, floor + 0.3 + i * 0.68, floor + 0.36 + i * 0.68, hw - 0.2, hw - 0.02);
   for (const z of [-0.78, -0.3, 0.3, 0.78]) {
     k.blk("steel", x0 - 0.045, x0 - 0.015, floor + 0.08, top - 0.1, z - 0.02, z + 0.02);
-    k.blk("trim", x0 - 0.06, x0 - 0.02, floor + 1.15, floor + 1.3, z - 0.03, z + 0.03);
+    // the bar's handle, folded across the door
+    k.blk("trim", x0 - 0.065, x0 - 0.03, floor + 0.95, floor + 1.0, Math.min(z, z - Math.sign(z) * 0.24), Math.max(z, z - Math.sign(z) * 0.24));
   }
 }
 
@@ -284,7 +335,7 @@ export function sWayTank(k: Kit, b: BodySpec, p: TrailerBodyPlace): void {
     m.sweep("body2", "x", r, x - 0.04, r, x + 0.04);
   }
   // the saddle under the raised front, down to the underframe
-  k.blk("chassis", xRaise + 0.1, x1 - 0.15, p.frame - 0.02, RAISED.bottom + 0.06, -0.55, 0.55);
+  k.blk("chassis", xRaise + 0.1, x1 - 0.15, p.frame + 0.005, RAISED.bottom + 0.06, -0.55, 0.55);
   // the walkway along the top, the manhole domes, the folded rails on their posts
   k.blk("steel", x0 + 0.45, x1 - 0.45, top - 0.02, top + 0.05, -0.3, 0.3);
   for (let i = 0; i < 5; i++) {
@@ -294,10 +345,10 @@ export function sWayTank(k: Kit, b: BodySpec, p: TrailerBodyPlace): void {
   }
   const posts = 6;
   for (const z of [-0.6, 0.6]) {
-    k.rod("alloy", [x0 + 0.55, top + 0.3, z], [x1 - 0.55, top + 0.3, z], 0.025, 6);
+    k.rod("alloy", [x0 + 0.55, top + 0.3, z], [x1 - 0.55, top + 0.3, z], 0.027, 4);
     for (let i = 0; i < posts; i++) {
       const x = x0 + 0.6 + ((x1 - x0 - 1.2) * i) / (posts - 1);
-      k.rod("alloy", [x, top - 0.05, z], [x, top + 0.3, z], 0.022, 6);
+      k.m.rod("alloy", [x, top - 0.05, z], [x, top + 0.3, z], 0.024, 4, false);
     }
   }
   k.keep("steel", x0 + 0.45, x1 - 0.45, top - 0.02, top + 0.3, -0.62, 0.62, 10);
@@ -319,15 +370,15 @@ export function sWayTank(k: Kit, b: BodySpec, p: TrailerBodyPlace): void {
     }
   }
   k.keep("body2", cab0, cabEnd, 0.55, 0.98, -1.15, 1.15, 14);
+  trailerGear(k, p, floor + 0.02, cab0 - 0.1);
   // the rear: the valve box over the underrun, the ADR plate on it, the ladder up the rear head
   const rx = p.rear;
   k.blk("chassis", rx + 0.06, x0 + 0.2, 0.84, tankUnder(hw, floor, top, 0.9) - 0.02, -0.9, 0.9);
-  k.endPanel("art", -1, rx + 0.06, -0.2, 0.2, 0.9, 1.18, 0.012);
-  for (const z of [-0.75, -0.45, 0.45, 0.75]) k.cylX("steel", rx + 0.02, rx + 0.07, 0.94, z, 0.05, 8);
+  k.endPanel("art", -1, rx + 0.06, 0.32, 0.72, 1.12, 1.33, 0.012);
   const lx = x0 - 0.06;
-  for (const z of [-0.2, 0.2]) k.rod("steel", [lx, 1.32, z], [lx, top + 0.32, z], 0.02, 6);
+  for (const z of [-0.2, 0.2]) k.rod("steel", [lx, 1.32, z], [lx, top + 0.32, z], 0.022, 4);
   for (let i = 0; i < 8; i++) {
     const y = 1.45 + ((top + 0.2 - 1.45) * i) / 7;
-    k.rod("steel", [lx, y, -0.2], [lx, y, 0.2], 0.016, 4);
+    k.m.rod("steel", [lx, y, -0.2], [lx, y, 0.2], 0.018, 3, false);
   }
 }

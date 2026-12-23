@@ -21,6 +21,10 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-gefahrguttransport-dusenkraftstoff-30-1863-1.jpg` | Gefahrguttransport Düsenkraftstoff 30 1863, 1.jpeg | https://commons.wikimedia.org/wiki/File:Gefahrguttransport_D%C3%BCsenkraftstoff_30_1863,_1.jpeg | Renardo la vulpo | CC BY-SA 4.0 | a European fuel tank (on a rigid MAN) from behind: the flattened elliptical section, the rear valve box between the lamps, the orange ADR plate |
 | `photo-camion-citerne-a-pforzheim.jpg` | Camion citerne à Pforzheim.jpg | https://commons.wikimedia.org/wiki/File:Camion_citerne_%C3%A0_Pforzheim.jpg | Paralacre | CC0 | a European aluminium fuel tank (on a rigid Scania): the section, the lockers and hose tubes under the tank |
 | `photo-stokota.jpg` | Stokota ППЦ для светлых нефтепродуктов.JPG | https://commons.wikimedia.org/wiki/File:Stokota_%D0%9F%D0%9F%D0%A6_%D0%B4%D0%BB%D1%8F_%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D1%8B%D1%85_%D0%BD%D0%B5%D1%84%D1%82%D0%B5%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.JPG | STOKOTA | CC BY-SA 4.0 | Stokota fuel tank semi-trailers from the side and rear, scaled on the 1.0 m wheels: tank 1.2-3.15 m, raised over the fifth wheel, three axles at the rear, the walkway rails, the rear ladder, the cabinet ahead of the axles |
+| `photo-camion-cisterna-de-ypf-en-la-ruta-nacional-12-en-capiovi-arg.jpg` | Camión cisterna de YPF en la Ruta Nacional 12 en Capioví (Argentina).jpg | https://commons.wikimedia.org/wiki/File:Cami%C3%B3n_cisterna_de_YPF_en_la_Ruta_Nacional_12_en_Capiov%C3%AD_(Argentina).jpg | Horacio Cambeiro | CC BY-SA 3.0 | an S-Way with a fuel tank semi-trailer from the side: how the tank, its cabinets and running gear stand behind this cab |
+| `photo-palletways-megacamion-ejemplo.jpg` | Palletways-Megacamion-ejemplo.jpg | https://commons.wikimedia.org/wiki/File:Palletways-Megacamion-ejemplo.jpg | Manuel PW | CC BY-SA 4.0 | a white high-roof S-Way with a blue curtainsider: the curtain's colour, its silver rail with straps at the foot only |
+| `photo-iveco-s-way-seite.jpg` | IVECO S-WAY SEITE.jpg | https://commons.wikimedia.org/wiki/File:IVECO_S-WAY_SEITE.jpg | WDHOSS | CC0 | a 4x2 AS tractor, three-quarter side: steps, side deflector, drive wheel guard |
+| `photo-denain-iveco-s-way-d-amazon-03.jpg` | Denain - Iveco S-Way d'Amazon (03).JPG | https://commons.wikimedia.org/wiki/File:Denain_-_Iveco_S-Way_d%27Amazon_(03).JPG | Jérémy-Günther-Heinz Jähnick | CC BY-SA 3.0 | the main measuring photo: a 4x2 AS tractor square from the side (door, windows, roof line, visor, arch, steps, fairing) |
 
 ## Published figures
 
@@ -30,7 +34,7 @@ the photographs or taken from a sister model, and the dimensions are those of th
 - In service from: 2019
 - Length over the combination at the defaults: 16.55 m (approx.; the EU limit is 16.50 m); cab width 2.49 m; height 4.00 m (approx.)
 - Axle layout: 4x2, 1 steered axle; wheelbase 3.80 m (the 4x2 tractor's longer wheelbase; 3.65 m the shorter); tyre diameter about 1.06 m (approx.)
-- AS high-roof cab: about 2.30 m long; windscreen 2.00-2.72 m, visor to 2.98 m, roof 3.95 m above the road (read off the Edeka photo)
+- AS high-roof cab: about 2.21 m long; windscreen 2.23-2.95 m under the visor, visor to 3.2 m (3.36 m at its ends), roof 3.97 m above the road (approx., read off the Edeka and Denain photos)
 - Trailers: semi 13.6 m curtainsider (king pin 1.6 m); fuel tank semi-trailer 12.4 m, tank about 2.47 m wide, 1.27-3.20 m above the road, 1.52 m under its raised front (approx., read off the Stokota photo), five compartments
 - Engine power: 390 kW; top speed 90 km/h; gross weight 40 t (approx.)
 - Payload: 25 t (approx.)

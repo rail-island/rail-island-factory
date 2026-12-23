@@ -33,7 +33,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-daf-xf` | DAF XF | cabover, 4x2, semi | body: container, curtain | 15.50 x 3.21 x 3.99 | 2017 / 25 GOOD | 3,306 |
 | `veh-daf-2600` | DAF 2600 | cabover, 4x2, semi | body: box, tank | 13.19 x 2.84 x 4.00 | 1962 / 15 GOOD | 2,730 |
 | `veh-daf-cf-refuse` | DAF CF Refuse Truck | cabover, 6x2 | livery: white, green | 9.10 x 3.21 x 3.52 | 2001 / 10 GOOD | 1,946 |
-| `veh-iveco-s-way` | Iveco S-Way | cabover (own face), 4x2, semi | body: curtain, tank | 16.59 x 3.21 x 4.00 | 2019 / 25 GOOD | 4,766 |
+| `veh-iveco-s-way` | Iveco S-Way | cabover (own face), 4x2, semi | body: curtain, tank | 16.65 x 3.00 x 4.00 | 2019 / 25 GOOD | 9,488 |
 | `veh-iveco-turbostar` | Iveco TurboStar | cabover, 6x2, semi | body: box, curtain | 16.50 x 3.12 x 4.00 | 1984 / 24 GOOD | 3,126 |
 | `veh-iveco-daily` | Iveco Daily | van (own shell), 4x2 | body: van, dropside | 6.13 x 2.48 x 2.68 | 1978 / 1 GOOD | 3,938 |
 | `veh-fiat-682` | Fiat 682 | bonnet/round, 4x2 | body: dropside, tank | 9.00 x 2.84 x 2.64 | 1952 / 9 GOOD | 1,874 |
@@ -302,6 +302,7 @@ builds as before. Each hook is one design's, with that design's meaning:
   rear, the underframe's top, the tyres and the axles' x), and the body kind stays what the
   parameters and OpenTTD read (the Iveco S-Way). `TrailerSpec.ownTail`: that body draws its lamps,
   plate and underrun bar too, and the kit no rear end (the Volvo FH16's low loader).
+  `TrailerSpec.mudguards: false`: that body draws its own guards over the axles (the S-Way's round ones).
 
 Masses drawn with `Kit.mass`/`keep` in a hook join the low detail like the kit's own.
 

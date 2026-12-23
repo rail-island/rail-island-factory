@@ -1,7 +1,7 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
@@ -45,31 +45,12 @@ black; makers' lettering is left out.
   cab; five bulk heaps. The wheels roll (`ownWheel` on the spec). 9,927 triangles with the largest heap,
   98 far. Guessed: blue is photographed on an 8x4 with one steered front axle, this bin on a red one.
 
-- **`veh-iveco-s-way`** (`generator/ivecoSWay.ts`, `assets/iveco-s-way/`). The AS high-roof
-  cab (2.30 m, roof 3.95 m) on a 3.80 m wheelbase, the fifth wheel 4.55 m back of the nose, so
-  the curtainsider combination is 16.55 m (16.59 m over the grille and the rear door bars). Its
-  face, measured on the Edeka head-on photo (107 px/m on the 2.49 m cab): the black inverted
-  trapezoid grille from 0.44 m (1.20 m wide) up to 1.66 m (1.76 m wide) with five silver chevron
-  bars rising to its sides (the Madrid, prototype and cropped head-on photos), the slim LED head
-  lamps rising outward from beside the fourth bar round the lower corners with the indicators at
-  their outer ends, the body-coloured bumper band and the black lip with the plate, the black
-  band under the windscreen (2.00-2.72 m) and up its sides, and the black visor wedge over it
-  (to 2.98 m) leaning out ahead of the roof cap (the IMG 2022 and Nufam three-quarters). The
-  sides: the door window dipping toward the mirror, no rear quarter window, the cab-coloured
-  step fairing with its two step recesses over the kit's steps, the side deflectors from the
-  fairing up to the roof standing 0.30 m back of the cab (Nufam, Vilanova), and cab-coloured
-  skirts with a black foot between the fairing and the drive wheels. Bodies: `curtain` a
-  European curtainsider 13.6 m (white roof and front wall with its corner posts and clearance
-  lamps, the blue curtains with 23 tensioning straps a side on their buckles, the rails, the
-  marker lamps, the rear portal, two doors and four locking bars); `tank` a European
-  multi-compartment aluminium fuel tank semi-trailer 12.4 m (Stokota, Pforzheim and Polizei
-  photos: a flattened elliptical section 2.47 m wide from 1.27 to 3.20 m, raised to 1.52 m over
-  the fifth wheel for its first 3.0 m and stepping down by 3.5 m, the front 0.25 m back of the
-  trailer's front, five compartments with four bulkhead bands and a manhole dome each, the
-  walkway and the folded rails on six posts, the loading cabinets ahead of the axles and two
-  hose tubes a side over them, the rear valve box with the orange ADR plate and the outlets,
-  the ladder up the rear head); 15.36 m over everything. Triangles: 4,766 with the curtain,
-  4,940 with the tank (LOD 176 and 186; before the pass 3,018 and 3,302, LOD 166 and 176).
+- **Iveco S-Way** (`veh-iveco-s-way`; `ivecoSWayCab.ts` the cab on `truckSkin.ts`, `ivecoSWay.ts` the 4x2 tractor and
+  trailers; `test/face-iveco-s-way.test.ts`): the high-roof AS cab photographed at Vilanova de Arousa - deep windscreen, black
+  visor wrapped round the corners into the roof, five silver-edged bars on black mesh, dark lamps swept back from the grille,
+  camera arms instead of mirrors, blind quarter panels. `curtain` is a 13.6 m curtainsider, blue as on the Palletways photo;
+  `tank` a 12.4 m five-compartment fuel tanker. The tractor's wheels roll. 9,488 triangles with the curtain, 9,934 with the
+  tank (196 far with either). Guessed: the trailers' frames and brakes, and the tank behind this blue tractor.
 
 - **Volvo FH16** (`veh-volvo-fh16`; `volvoFh16Cab.ts` the cab on `truckSkin.ts`, `volvoFh16.ts` the 6x4 tractor, wheels and
   trailers; `test/face-volvo-fh16.test.ts`): the 2013 to 2020 face under the Globetrotter XL roof (3.98 m) - silver honeycomb
