@@ -2369,6 +2369,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-titlis-rotair": [
     { title: "Wikipedia: Titlis", url: "https://en.wikipedia.org/wiki/Titlis" },
     { title: "Wikimedia Commons: Titlis Rotair.jpg", url: "https://commons.wikimedia.org/wiki/File:Titlis_Rotair.jpg" },
+    { title: "Flickr: Mount Titlis cable car", url: "https://www.flickr.com/photos/shearings/14348013481/" },
+    { title: "Flickr: Up in the snowy Alps", url: "https://www.flickr.com/photos/gags9999/14067388104/" },
+    { title: "Flickr: Mt Titlis, Switzerland", url: "https://www.flickr.com/photos/viator-things-to-do/1360926282/" },
+    { title: "Flickr: Station Stand, Titlis", url: "https://www.flickr.com/photos/sonsespics/51490727820/" },
   ],
   "proc-vehicle-toei-9000": [
     { title: "Wikipedia: Toei 9000 series", url: "https://en.wikipedia.org/wiki/Toei_9000_series" },
