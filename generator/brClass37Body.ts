@@ -175,8 +175,8 @@ function doorway(m: MeshBuilder, s: number, e: number): void {
   m.scope("handrails", () => {
     for (const x of [DOOR.x[0] - 0.045, DOOR.x[1] + 0.06]) {
       const at = wall(s), p = (y: number, d: number): Vec3 => at(e * x, y, d);
-      m.rod("railWhite", p(1.72, 0.05), p(2.72, 0.05), 0.014, 5);
-      for (const y of [1.74, 2.7]) m.rod("railWhite", p(y, -0.01), p(y, 0.05), 0.012, 4, false);
+      m.rod("railWhite", p(1.72, 0.04), p(2.72, 0.04), 0.014, 6);
+      for (const y of [1.74, 2.7]) m.rod("railWhite", p(y, -0.01), p(y, 0.04), 0.012, 4, false);
     }
   });
 }

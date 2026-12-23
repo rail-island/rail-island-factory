@@ -112,6 +112,14 @@ describe("Class 37 cab and sides", () => {
     expect(hi(wheels, 1)).toBeCloseTo(1.14, 1);
   });
 
+  it("reaches equally far on both sides, inside the loading gauge", () => {
+    for (const m of [green, blue, grey]) {
+      const zs = [...(m as unknown as { groups: Map<string, unknown> }).groups.keys()].flatMap((k) => points(m, k));
+      expect(hi(zs, 2)).toBeCloseTo(-lo(zs, 2), 5);
+      expect(hi(zs, 2) - lo(zs, 2)).toBeLessThanOrEqual(2.82);
+    }
+  });
+
   it("keeps the budget in every livery", () => {
     for (const m of [green, blue, grey]) expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(16000);
   });
