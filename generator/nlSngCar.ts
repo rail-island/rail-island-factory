@@ -89,7 +89,7 @@ function cabDoor(m: MeshBuilder, b: SliceBody, Xb: At, s: number): void {
     // two long pale rails in dark slots either side, two handle wells, the step's well in the white
     for (const d of [2.4, 3.165]) {
       panel("black", d - 0.045, d + 0.045, 1.11, 2.72, 0.009, 0.02);
-      m.rod("handrail", [Xb(d - JOIN), 1.15, s * (b.w(0) + 0.022)], [Xb(d - JOIN), 2.66, s * (b.w(0) * b.lean + 0.03)], 0.022, 6);
+      m.rod("handrail", [Xb(d - JOIN), 1.15, s * (b.w(0) + 0.004)], [Xb(d - JOIN), 2.66, s * (b.w(0) * b.lean + 0.012)], 0.022, 6);
     }
     for (const y of [1.45, 1.98]) { panel("black", 2.57, 2.72, y, y + 0.17, 0.009, 0.02); panel("handrail", 2.57, 2.72, y + 0.12, y + 0.145, 0.016, 0.01); }
     panel("black", 2.57, 3.01, 0.94, 1.135, 0.009, 0.02);
@@ -97,7 +97,7 @@ function cabDoor(m: MeshBuilder, b: SliceBody, Xb: At, s: number): void {
     for (const [d0, d1, y0, y1] of [[2.56, 2.575, 1.28, 2.29], [2.985, 3.0, 1.28, 2.29], [2.575, 2.985, 1.28, 1.295]] as const) panel("seamBlue", d0, d1, y0, y1, 0.007, 0.01);
   });
   // the yellow step over the bogie's rear axle (2340, 2302)
-  m.scope("bogie step", () => panel("yellow", 5.5, 6.35, 0.8, 0.9, 0.06, 0.08));
+  m.scope("bogie step", () => panel("yellow", 5.5, 6.35, 0.8, 0.9, 0.022, 0.05));
   m.scope("cab joint", () => panel("rubber", JOIN + 0.002, JOIN + 0.016, 0.85, 3.32, 0.017, 0.02));
 }
 
