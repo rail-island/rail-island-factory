@@ -17,50 +17,50 @@ type At = (d: number) => number;
 // layout
 
 /** The car's end at the joint; the middle of a lone car over its couplers, 10.425 m behind the coupler's face. */
-const END = 20.6, HALF_CAR = 10.425;
+export const END = 20.6, HALF_CAR = 10.425;
 export const DOOR: Pt = [10.69, 12.13];
 export const DOOR_Y: Pt = [0.56, 3.16];
 /** The leaves' windows: sill, head, width. */
 export const LEAF_GLASS = [1.44, 3.02, 0.41] as const;
 /** The band over the high floor from the cab's joint to the toilet, the low floor's. */
-const HIGH_END = 10.27;
-const LOW_SPAN: Pt = [12.58, 20.07];
+export const HIGH_END = 10.27;
+export const LOW_SPAN: Pt = [12.58, 20.07];
 export const LOW_BAND: Pt = [1.37, 3.1];
 /** The windows: glass heights by row; the last high one differs by side (a wide one right, two narrow ones left). */
 export const HIGH_GLASS: Pt = [2.09, 3.07];
 export const LOW_GLASS: Pt = [1.42, 3.06];
 export const HIGH_WINDOWS: Pt[] = [[4.21, 5.5], [5.81, 7.2], [7.5, 8.8]];
 export const LOW_WINDOWS: Pt[] = [[12.68, 13.69], [14.05, 15.32], [15.63, 16.95], [17.26, 18.61], [18.93, 19.96]];
-const RIGHT_END: Pt[] = [[9.13, 10.2]], LEFT_END: Pt[] = [[9.13, 9.65], [9.95, 10.14]];
+export const RIGHT_END: Pt[] = [[9.13, 10.2]], LEFT_END: Pt[] = [[9.13, 9.65], [9.95, 10.14]];
 
 // ---------------------------------------------------------------------------
 // paint on the upright sides
 
-function flat(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud: number): void {
+export function flat(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud: number): void {
   const z = s * (BODY.W + proud), pts: Vec3[] = [];
   for (let i = 1; i + 1 < poly.length; i++) for (const k of [0, i, i + 1]) pts.push([X(poly[k]![0]), poly[k]![1], z]);
   m.facets(mat, pts, [0, 0, s]);
 }
-const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
-function rounded(d0: number, d1: number, y0: number, y1: number, r: number): Pt[] {
+export const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
+export function rounded(d0: number, d1: number, y0: number, y1: number, r: number): Pt[] {
   const out: Pt[] = [], c: ReadonlyArray<readonly [number, number, number]> = [[d1 - r, y0 + r, -90], [d1 - r, y1 - r, 0], [d0 + r, y1 - r, 90], [d0 + r, y0 + r, 180]];
   for (const k of c) for (let i = 0; i <= 3; i++) { const a = ((k[2] + 30 * i) * Math.PI) / 180; out.push([k[0] + r * Math.cos(a), k[1] + r * Math.sin(a)]); }
   return out;
 }
 /** Triangles read from the left, [u, v] from (d, y) on side s of a car whose front lies at e. */
-function read(m: MeshBuilder, X: At, e: number, s: number, mat: string, tris: readonly Pt[], d: number, y: number, proud = 0.005): void {
+export function read(m: MeshBuilder, X: At, e: number, s: number, mat: string, tris: readonly Pt[], d: number, y: number, proud = 0.005): void {
   m.facets(mat, tris.map((t): Vec3 => [X(d - s * e * t[0]), y + t[1], s * (BODY.W + proud)]), [0, 0, s]);
 }
-const letters = (text: string, h: number, w: number, gap: number, stroke: number): Pt[] => strokeText(text, -strokeWidth(text, w, gap) / 2, 0, h, w, gap, false, stroke).map((t): Pt => [t[0], t[1]]);
-const fan = (poly: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < poly.length; i++) out.push(poly[0]!, poly[i]!, poly[i + 1]!); return out; };
+export const letters = (text: string, h: number, w: number, gap: number, stroke: number): Pt[] => strokeText(text, -strokeWidth(text, w, gap) / 2, 0, h, w, gap, false, stroke).map((t): Pt => [t[0], t[1]]);
+export const fan = (poly: readonly Pt[]): Pt[] => { const out: Pt[] = []; for (let i = 1; i + 1 < poly.length; i++) out.push(poly[0]!, poly[i]!, poly[i + 1]!); return out; };
 
 /** A pane in its rubber, with the bar of its opening upper part. */
-function pane(m: MeshBuilder, X: At, s: number, w: Pt, y: Pt, r: number): void {
+export function pane(m: MeshBuilder, X: At, s: number, w: Pt, y: Pt, r: number): void {
   flat(m, X, s, "frameBlack", rounded(w[0] - 0.035, w[1] + 0.035, y[0] - 0.03, y[1] + 0.03, r + 0.03), 0.009);
   flat(m, X, s, "glass", rounded(w[0], w[1], y[0], y[1], r), 0.0125);
 }
 /** The hopper over a window: its frame lying on the glass. */
-function hopper(m: MeshBuilder, X: At, s: number, w: Pt, y0: number, y1: number): void {
+export function hopper(m: MeshBuilder, X: At, s: number, w: Pt, y0: number, y1: number): void {
   const p = 0.0165, a = w[0] + 0.04, b = w[1] - 0.04, t = 0.05;
   flat(m, X, s, "frameBlack", rect(a, b, y0 - 0.02, y0 + t), p); flat(m, X, s, "frameBlack", rect(a, b, y1 - t, y1), p);
   flat(m, X, s, "frameBlack", rect(a, a + t, y0 + t, y1 - t), p); flat(m, X, s, "frameBlack", rect(b - t, b, y0 + t, y1 - t), p);
@@ -134,7 +134,7 @@ function sign(m: MeshBuilder, X: At, e: number, s: number, d: number, y0: number
 // the roof
 
 /** The body's section over the side's top. */
-const SECTION: Pt[] = [[BODY.S, BODY.W], BODY.crease, BODY.edge, ...BODY.deck];
+export const SECTION: Pt[] = [[BODY.S, BODY.W], BODY.crease, BODY.edge, ...BODY.deck];
 
 function roof(m: MeshBuilder, X: At, cityjet: boolean): void {
   const e = Math.sign(X(0) - X(1));
@@ -207,7 +207,7 @@ function roof(m: MeshBuilder, X: At, cityjet: boolean): void {
 // ---------------------------------------------------------------------------
 // under the floor
 
-function sheet(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], z0: number, z1: number): void {
+export function sheet(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], z0: number, z1: number): void {
   const ring = poly.map((p): [number, number] => [X(p[0]), p[1]]);
   let sum = 0;
   for (let i = 0; i < ring.length; i++) { const a = ring[i]!, b = ring[(i + 1) % ring.length]!; sum += a[0] * b[1] - b[0] * a[1]; }
