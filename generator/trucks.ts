@@ -1,6 +1,6 @@
 // The procedural European trucks: a MAN cistern semi-truck in copper with a
-// polished steel tank trailer, an eight-wheel MAN concrete mixer and a white
-// cab-over tractor with a reefer box semi-trailer. See docs/models/trucks.md.
+// polished steel tank trailer and a white cab-over tractor with a reefer box
+// semi-trailer; the concrete mixer is in manTgsMixer.ts. See docs/models/trucks.md.
 //
 // Each design reproduces the hand-authored GLB of the same name in the webapp's
 // model database (rail-island-webapp db/trucks/glb/), procedurally: the same
@@ -11,8 +11,8 @@
 //
 // The two semi-trucks are articulated: a "truck" part and a "trailer" part,
 // divided at the king pin on the fifth wheel's top, which the trailer's node
-// turns about (MeshBuilder.part). The mixer is rigid, one "body" part. Every
-// steered wheel is a part of its own inside the tractor's or the body's node,
+// turns about (MeshBuilder.part). Every
+// steered wheel is a part of its own inside the tractor's node,
 // named in the rig the game turns them by (rig.ts, docs/models/vehicle-rig.md).
 //
 // The cabs are cab-overs drawn as a stack of lofts over a rounded plan ring
@@ -25,6 +25,8 @@ import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.t
 import type { Vec3 } from "./meshCore.ts";
 import type { CatalogFields, ProceduralDesign } from "./design.ts";
 import { arc, block, plate, side, steeredWheels } from "./vehicleParts.ts";
+import { mixerTruck, mixerTruckLod } from "./manTgsMixer.ts";
+export { mixerTruck, mixerTruckLod } from "./manTgsMixer.ts";
 import { blockPart, levelCab, lodTube, sectionBody, truckLod } from "./lodRoad.ts";
 import type { LodSections } from "./lodKit.ts";
 
@@ -49,10 +51,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   marker: { color: "#ffa01f", roughness: 0.3 },
   plateOrange: { color: "#df791f", roughness: 0.5 },
   plateWhite: { color: "#e9ebee", roughness: 0.4 },
-  stripeYellow: { color: "#f1c020", roughness: 0.4 },
-  stripeGreen: { color: "#24984b", roughness: 0.4 },
   blue: { color: "#3269a6", roughness: 0.45 },
-  orange: { color: "#df6424", roughness: 0.5 },
 };
 
 // --- shared helpers ------------------------------------------------------------------
@@ -120,50 +119,6 @@ function frontSlab(m: MeshBuilder, mat: string, levels: Level[], outline: Array<
 /** A panel on a flat side (s = +1 left, -1 right) of half-width hw: the outline (x, y), `proud` outside it. */
 function sideSlab(m: MeshBuilder, mat: string, s: number, hw: number, outline: Array<[number, number]>, proud = 0.006, depth = 0.03): void {
   m.slab(mat, outline.map(([x, y]): Vec3 => [x, y, s * (hw + proud)]), [0, 0, -s * depth]);
-}
-
-/**
- * A skin over the shell's front corners between two levels of one band: the
- * rounded corner `lift` outside the shell, carried round onto the flat front
- * to |z| = zIn and back along the flat side to x = xBack. One-sided panels
- * facing out -- the mixer's grey corner covers.
- */
-function cornerSkin(m: MeshBuilder, mat: string, x0: number, lo: Level, hi: Level, zIn: number, xBack: number, lift = 0.008): void {
-  const n = CORNER_SEGMENTS + 1;
-  const a = planRing(x0, lo);
-  const b = planRing(x0, hi);
-  for (const s of [-1, 1]) {
-    // the corner's points from the flat front to the flat side, and its centre
-    const idx = s < 0 ? Array.from({ length: n }, (_, i) => i) : Array.from({ length: n }, (_, i) => a.length - 1 - i);
-    const out = (l: Level, p: [number, number]): [number, number] => {
-      const cx = l.xf - l.rf;
-      const cz = s * (l.hw - l.rf);
-      const d = Math.hypot(p[0] - cx, p[1] - cz) || 1;
-      return [p[0] + ((p[0] - cx) / d) * lift, p[1] + ((p[1] - cz) / d) * lift];
-    };
-    const ptsLo = idx.map((i) => out(lo, a[i]!));
-    const ptsHi = idx.map((i) => out(hi, b[i]!));
-    // carried onto the front and the side
-    ptsLo.unshift([lo.xf + lift, s * zIn]);
-    ptsHi.unshift([hi.xf + lift, s * zIn]);
-    ptsLo.push([xBack, s * (lo.hw + lift)]);
-    ptsHi.push([xBack, s * (hi.hw + lift)]);
-    for (let i = 0; i + 1 < ptsLo.length; i++) {
-      const p0: Vec3 = [ptsLo[i]![0], lo.y, ptsLo[i]![1]];
-      const p1: Vec3 = [ptsLo[i + 1]![0], lo.y, ptsLo[i + 1]![1]];
-      const p2: Vec3 = [ptsHi[i + 1]![0], hi.y, ptsHi[i + 1]![1]];
-      const p3: Vec3 = [ptsHi[i]![0], hi.y, ptsHi[i]![1]];
-      // outward: away from the cab's centre line, in plan
-      const mx = (p0[0] + p1[0]) / 2 - (x0 + lo.xf) / 2;
-      const mz = (p0[2] + p1[2]) / 2;
-      const ex = p1[0] - p0[0];
-      const ez = p1[2] - p0[2];
-      let nx = ez;
-      let nz = -ex;
-      if (nx * mx + nz * mz < 0) [nx, nz] = [-nx, -nz];
-      m.facets(mat, [p0, p1, p2, p0, p2, p3], [nx, 0, nz]);
-    }
-  }
 }
 
 /** A rectangle (z, y) centred on z = 0, for frontSlab. */
@@ -515,310 +470,6 @@ export function cisternSemiTruckLod(): MeshBuilder {
     wheels: { mat: "chassis", r: C_WHEEL_R, axles: [{ x: C_FRONT_AXLE, z: 1.23 }, { x: C_DRIVE_AXLE, z: 1.27 }, ...C_TRAILER_AXLES.map((x) => ({ x, z: 1.24, section: 1 }))] },
     sections: semiSections(C_PIVOT),
   }, 200);
-}
-
-// --- the concrete mixer -------------------------------------------------------------
-//
-// An 8x4 MAN TGS mixer: a white cab-over cab with a grey lower band, grey
-// bumper and step wells, two steered front axles under grey arches and a
-// tandem drive at the rear; on a white subframe the mixer drum -- a double
-// cone tilted up toward the rear, a yellow and green stripe round its belly,
-// a roller track -- between the front pedestal with the water tank and the
-// rear pedestal carrying the hopper, the chute, the orange-banded chute
-// extensions and the ladder. 10.2 m long, rigid.
-
-const MX_WHEEL_R = 0.535;
-const MX_FRONT_AXLES = [3.87, 2.02];
-const MX_REAR_AXLES = [-1.53, -2.93];
-const MX_CAB_X0 = 2.56;
-const MX_CAB: Level[] = [
-  { y: 1.24, xf: 4.93, hw: 1.19, rf: 0.2 },
-  { y: 1.5, xf: 4.95, hw: 1.2, rf: 0.2 },
-  { y: 2.4, xf: 4.99, hw: 1.21, rf: 0.2 },
-  { y: 2.46, xf: 4.99, hw: 1.21, rf: 0.14 },
-  { y: 3.44, xf: 4.86, hw: 1.21, rf: 0.14 },
-  { y: 3.62, xf: 4.74, hw: 1.17, rf: 0.16 },
-  { y: 3.71, xf: 4.58, hw: 1.08, rf: 0.14 },
-];
-/** The drum's axis, rising toward the rear: its centre height at x. */
-function drumY(x: number): number {
-  return 2.55 + (1.66 - x) * 0.119;
-}
-/** The drum's profile: (x, radius) from the front bearing to the rear opening. */
-const DRUM: Array<[number, number]> = [
-  [1.7, 0.08], [1.64, 0.24], [1.55, 0.3], [1.45, 0.55], [0.9, 0.96], [0.2, 1.18], [-0.5, 1.24],
-  [-1.4, 1.18], [-2.3, 1.0], [-3.0, 0.78], [-3.45, 0.58], [-3.6, 0.52],
-];
-
-function drumRadius(x: number): number {
-  for (let i = 0; i + 1 < DRUM.length; i++) {
-    const [xa, ra] = DRUM[i]!;
-    const [xb, rb] = DRUM[i + 1]!;
-    if (x <= xa && x >= xb) return ra + ((rb - ra) * (xa - x)) / (xa - xb);
-  }
-  return 0;
-}
-
-/** A band round the drum from x0 to x1 (x0 > x1), `lift` off its surface. */
-function drumBand(m: MeshBuilder, mat: string, x0: number, x1: number, lift: number): void {
-  const sec = (x: number): Ring => ngon(32, drumRadius(x) + lift, 0, 0, drumY(x));
-  m.sweep(mat, "x", sec(x0), x0, sec(x1), x1);
-}
-
-function mixerChassis(m: MeshBuilder): void {
-  m.scope("frame", () => {
-    for (const s of [-1, 1]) block(m, "chassis", -4.33, 4.67, 0.85, 1.15, ...side(s, 0.4, 0.5));
-    for (const x of [-3.88, -2.18, 0.02, 1.22, 3.02]) block(m, "chassis", x - 0.06, x + 0.06, 0.9, 1.1, -0.4, 0.4);
-    block(m, "white", -4.33, 1.87, 1.16, 1.29, -0.55, 0.55); // the subframe
-  });
-  m.scope("running gear", () => {
-    // both front axles steer: their wheels are parts of their own (mixerTruck)
-    MX_FRONT_AXLES.forEach((x, i) => m.scope(`front axle ${i + 1}`, () => axle(m, x, MX_WHEEL_R, 0.95, false)));
-    MX_REAR_AXLES.forEach((x, i) => m.scope(`drive axle ${i + 1}`, () => {
-      axle(m, x, MX_WHEEL_R, 0.95, true);
-      for (const s of [-1, 1]) {
-        m.scope(s > 0 ? "left duals" : "right duals", () => {
-          wheel(m, x, MX_WHEEL_R, ...side(s, 0.71, 1.0), null);
-          wheel(m, x, MX_WHEEL_R, ...side(s, 1.02, 1.31), s);
-        });
-      }
-    }));
-  });
-  m.scope("fenders", () => {
-    for (const s of [-1, 1]) {
-      for (const x of MX_FRONT_AXLES) archFender(m, "greyPlastic", x, MX_WHEEL_R, 0.6, 0.66, 0, 180, ...side(s, 0.85, 1.27));
-      block(m, "greyPlastic", 2.7, 3.19, 0.67, 1.17, ...side(s, 1.2, 1.26)); // the skirt between the front arches
-      for (const x of MX_REAR_AXLES) archFender(m, "greyPlastic", x, MX_WHEEL_R, 0.6, 0.64, 20, 160, ...side(s, 0.67, 1.34));
-      block(m, "greyPlastic", -2.62, -1.84, 1.12, 1.15, ...side(s, 0.67, 1.34)); // the bridge between the rear arches
-    }
-  });
-  m.scope("side equipment", () => {
-    for (const s of [-1, 1]) {
-      const tank = ngon(12, 0.3, Math.PI / 12, s * 0.88, 0.95);
-      m.sweep("chassis", "x", tank, -0.86, tank, 0.19);
-      const strap = ngon(12, 0.315, Math.PI / 12, s * 0.88, 0.95);
-      for (const x of [-0.6, -0.08]) m.sweep("alloy", "x", strap, x - 0.025, strap, x + 0.025);
-      block(m, "alloy", 0.49, 1.04, 0.64, 1.26, ...side(s, 0.67, 1.23)); // the toolbox
-      block(m, "alloy", -1.28, 0.72, 0.58, 0.66, ...side(s, 1.18, 1.22)); // the side guard
-      block(m, "chassis", 1.33, 1.36, 0.25, 0.75, ...side(s, 0.8, 1.24)); // mudflaps
-      block(m, "chassis", -3.63, -3.6, 0.25, 0.75, ...side(s, 0.8, 1.3));
-    }
-  });
-  m.scope("rear", () => {
-    block(m, "chassis", -4.34, -4.22, 0.64, 0.8, -1.15, 1.15);
-    for (const s of [-1, 1]) block(m, "lampRed", -4.38, -4.33, 0.66, 0.78, ...side(s, 0.8, 1.1));
-  });
-}
-
-function mixerCab(m: MeshBuilder): void {
-  m.scope("cab", () => {
-    cabShell(m, MX_CAB_X0, MX_CAB, ["greyPlastic", "white"]);
-    m.scope("corner covers", () => {
-      const [lo, up] = [MX_CAB[1]!, MX_CAB[2]!];
-      const t = (2.2 - lo.y) / (up.y - lo.y);
-      const hi: Level = { y: 2.2, xf: lo.xf + (up.xf - lo.xf) * t, hw: lo.hw + (up.hw - lo.hw) * t, rf: lo.rf + (up.rf - lo.rf) * t };
-      cornerSkin(m, "greyPlastic", MX_CAB_X0, lo, hi, 0.84, 4.45);
-    });
-    m.scope("windscreen", () => frontSlab(m, "glass", MX_CAB, span(1.04, 2.5, 3.4), 0.01));
-    m.scope("visor", () => frontSlab(m, "trim", MX_CAB, span(1.05, 3.45, 3.6), 0.012));
-    m.scope("side windows", () => {
-      for (const s of [-1, 1]) {
-        const xb = frontAt(MX_CAB, 2.55) - 0.2;
-        const xt = frontAt(MX_CAB, 3.4) - 0.2;
-        sideSlab(m, "glass", s, 1.21, [[3.27, 2.55], [xb, 2.55], [xt, 3.4], [3.27, 3.4]]);
-        sideSlab(m, "glass", s, 1.21, [[2.82, 2.63], [3.12, 2.63], [3.12, 3.38], [2.82, 3.38]]);
-        sideSlab(m, "trim", s, 1.21, [[3.37, 2.17], [3.57, 2.17], [3.57, 2.23], [3.37, 2.23]], 0.015);
-      }
-    });
-    m.scope("stripes", () => {
-      for (const s of [-1, 1]) {
-        sideSlab(m, "stripeGreen", s, 1.21, [[2.62, 2.0], [3.3, 2.0], [3.3, 2.05], [2.62, 2.05]]);
-        sideSlab(m, "stripeYellow", s, 1.21, [[2.62, 1.95], [3.3, 1.95], [3.3, 2.0], [2.62, 2.0]]);
-        sideSlab(m, "lampRed", s, 1.21, [[2.88, 1.92], [3.04, 1.92], [3.04, 2.08], [2.88, 2.08]], 0.01); // the badge
-        sideSlab(m, "stripeGreen", s, 1.21, [[4.4, 2.3], [4.72, 2.3], [4.72, 2.34], [4.4, 2.34]]);
-        sideSlab(m, "stripeYellow", s, 1.21, [[4.4, 2.26], [4.72, 2.26], [4.72, 2.3], [4.4, 2.3]]);
-      }
-    });
-    m.scope("grille", () => {
-      frontSlab(m, "glass", MX_CAB, span(0.75, 1.6, 2.36), 0.01, 0.04);
-      for (const y of [1.66, 1.86, 2.06]) frontSlab(m, "alloy", MX_CAB, span(0.74, y, y + 0.06), 0.025);
-      frontSlab(m, "white", MX_CAB, span(0.74, 2.26, 2.32), 0.025);
-    });
-    m.scope("beacon", () => {
-      m.prism("chassis", ngon(10, 0.08, 0, 3.02, 0), 3.7, 3.75);
-      m.prism("marker", ngon(10, 0.07, 0, 3.02, 0), 3.75, 3.94);
-    });
-    m.scope("mirrors", () => {
-      for (const s of [-1, 1]) {
-        mirror(m, s, 4.54, 3.38, 1.2, { y0: 2.59, y1: 3.31, z0: 1.44, z1: 1.7 });
-        block(m, "trim", 4.6, 4.68, 2.3, 2.5, ...side(s, 1.34, 1.56));
-        block(m, "trim", 4.73, 4.81, 3.32, 3.58, ...side(s, 1.19, 1.43));
-      }
-    });
-  });
-  m.scope("front", () => {
-    m.scope("bumper", () => {
-      const lvl = (y: number): Level => ({ y, xf: 5.05, hw: 1.25, rf: 0.12 });
-      m.loft("greyPlastic", planRing(4.7, lvl(0.68)), 0.68, planRing(4.7, lvl(1.29)), 1.29);
-      m.cap("greyPlastic", planRing(4.7, lvl(0.68)), 0.68, false);
-      block(m, "chassis", 4.69, 5.06, 0.63, 0.68, -1.235, 1.235); // the lip
-      block(m, "glass", 5.04, 5.065, 0.91, 1.13, -0.55, 0.55); // the lower grille
-      for (const y of [0.96, 1.06]) block(m, "alloy", 5.06, 5.075, y, y + 0.02, -0.54, 0.54);
-      for (const s of [-1, 1]) {
-        block(m, "alloy", 5.03, 5.065, 1.0, 1.24, ...side(s, 0.71, 1.13));
-        block(m, "lampClear", 5.06, 5.08, 1.03, 1.21, ...side(s, 0.75, 1.09));
-        block(m, "lampAmber", 5.04, 5.07, 0.8, 0.88, ...side(s, 0.9, 1.06));
-      }
-    });
-    m.scope("step wells", () => {
-      for (const s of [-1, 1]) {
-        block(m, "greyPlastic", 4.42, 4.79, 0.51, 1.3, ...side(s, 1.0, 1.24));
-        for (const y of [0.59, 0.95]) block(m, "alloy", 4.44, 4.77, y, y + 0.06, ...side(s, 1.03, 1.28));
-      }
-    });
-  });
-  m.scope("behind the cab", () => {
-    m.prism("alloy", ngon(10, 0.06, 0, 2.47, 0.85), 1.3, 3.7); // the exhaust stack
-    block(m, "white", 2.32, 2.54, 2.1, 3.3, -1.07, -0.83); // the air intake
-  });
-}
-
-function mixerBody(m: MeshBuilder): void {
-  m.scope("drum", () => {
-    m.scope("shell", () => {
-      for (let i = 0; i + 1 < DRUM.length; i++) {
-        const [xa, ra] = DRUM[i]!;
-        const [xb, rb] = DRUM[i + 1]!;
-        m.sweep("white", "x", ngon(32, ra, 0, 0, drumY(xa)), xa, ngon(32, rb, 0, 0, drumY(xb)), xb, false);
-      }
-      const [xr, rr] = DRUM[DRUM.length - 1]!;
-      m.sweep("white", "x", ngon(32, rr, 0, 0, drumY(xr)), xr, ngon(32, rr * 0.92, 0, 0, drumY(xr - 0.07)), xr - 0.07, false);
-      m.sweep("chassis", "x", ngon(32, rr * 0.92, 0, 0, drumY(xr - 0.07)), xr - 0.07, ngon(32, rr * 0.5, 0, 0, drumY(xr + 0.2)), xr + 0.2); // the opening
-      const [xf, rf] = DRUM[0]!;
-      m.sweep("white", "x", ngon(32, rf, 0, 0, drumY(xf)), xf, ngon(32, 0.001, 0, 0, drumY(xf)), xf + 0.004, false);
-    });
-    m.scope("stripe", () => {
-      drumBand(m, "stripeYellow", -0.62, -0.8, 0.012);
-      drumBand(m, "stripeGreen", -0.8, -0.98, 0.012);
-    });
-    m.scope("roller track", () => drumBand(m, "alloy", -2.38, -2.66, 0.035));
-    m.scope("hatch", () => {
-      const x = 0.4;
-      const top = drumY(x) + drumRadius(x);
-      m.prism("white", ngon(12, 0.28, 0, x, 0), top - 0.1, top + 0.05);
-    });
-    m.scope("emblems", () => {
-      for (const s of [-1, 1]) {
-        const x = -1.25;
-        const disc = ngon(16, 0.32, 0, x, drumY(x));
-        const [z0, z1] = side(s, 1.0, drumRadius(x) + 0.02);
-        m.sweep("stripeYellow", "z", disc, z0, disc, z1);
-        block(m, "chassis", x - 0.08, x + 0.08, drumY(x) - 0.28, drumY(x) + 0.28, ...side(s, 1.03, drumRadius(x) + 0.03));
-      }
-    });
-  });
-  m.scope("front pedestal", () => {
-    for (const s of [-1, 1]) block(m, "white", 1.83, 2.01, 1.29, 2.45, ...side(s, 0.33, 0.77));
-    block(m, "white", 1.77, 2.07, 2.25, 2.55, -0.35, 0.35);
-    block(m, "chassis", 1.66, 1.98, 2.32, 2.78, -0.25, 0.25); // the gearbox
-    block(m, "chassis", 1.99, 2.49, 1.5, 2.0, 0.05, 0.85); // the pump
-  });
-  m.scope("water tank", () => {
-    const r = (k: number): Ring => ngon(16, 0.34 * k, 0, 2.2, 0);
-    m.cap("white", r(0.6), 2.46, false);
-    m.loft("white", r(0.6), 2.46, r(1), 2.6, false);
-    m.loft("white", r(1), 2.6, r(1), 3.42, false);
-    m.loft("white", r(1), 3.42, r(0.55), 3.67);
-    m.prism("white", ngon(8, 0.12, 0, 2.2, 0), 2.25, 2.48);
-  });
-  m.scope("rear pedestal", () => {
-    for (const s of [-1, 1]) {
-      block(m, "white", -3.94, -3.72, 1.29, 3.34, ...side(s, 0.3, 0.94));
-      block(m, "white", -3.81, -3.16, 1.29, 1.94, ...side(s, 0.66, 0.78));
-      const roller = ngon(10, 0.13, 0, s * 0.58, 2.62);
-      m.sweep("chassis", "x", roller, -3.84, roller, -3.7);
-    }
-    block(m, "white", -3.95, -3.71, 3.13, 3.37, -0.75, 0.75);
-  });
-  m.scope("hopper", () => {
-    const r = (k: number): Ring => ngon(16, k, 0, -4.46, 0);
-    m.cap("white", r(0.26), 3.3, false);
-    m.loft("white", r(0.26), 3.3, r(0.6), 4.31, false);
-    m.cap("chassis", r(0.575), 4.24);
-    for (const s of [-1, 1]) block(m, "white", -4.6, -3.66, 3.2, 3.26, ...side(s, 0.52, 0.58));
-  });
-  m.scope("chute", () => {
-    block(m, "white", -4.6, -4.1, 2.5, 3.32, -0.3, 0.1);
-    const trough: Ring = [[-4.77, 2.54], [-4.7, 2.32], [-4.36, 2.32], [-4.29, 2.54]];
-    m.sweep("alloy", "z", trough, -0.7, trough, 0.7);
-    for (const [x, y] of [[-4.48, 1.78], [-4.18, 1.62]] as const) {
-      const tube = ngon(12, 0.17, 0, x, y);
-      m.sweep("chassis", "z", tube, -0.57, tube, 0.57);
-      const band = ngon(12, 0.19, 0, x, y);
-      for (const z of [-0.4, 0, 0.4]) m.sweep("orange", "z", band, z - 0.03, band, z + 0.03);
-    }
-    for (const s of [-1, 1]) block(m, "orange", -4.58, -3.98, 1.39, 1.51, ...side(s, 0.56, 0.68));
-  });
-  m.scope("ladder", () => {
-    for (const z of [0.45, 0.79]) block(m, "alloy", -4.37, -4.32, 0.8, 4.1, z - 0.03, z + 0.03);
-    for (let i = 0; i < 8; i++) {
-      const y = 0.95 + i * 0.4;
-      block(m, "alloy", -4.36, -4.33, y - 0.02, y + 0.02, 0.48, 0.76);
-    }
-    block(m, "alloy", -4.53, -4.03, 3.93, 3.97, 0.32, 0.92); // the platform
-    for (const s of [-1, 1]) {
-      block(m, "alloy", -4.05, -4.01, 3.65, 4.53, ...side(s, 0.93, 0.97));
-      block(m, "alloy", -4.48, -4.44, 3.65, 4.53, ...side(s, 0.93, 0.97));
-      block(m, "alloy", -4.5, -3.88, 4.53, 4.57, ...side(s, 0.93, 0.97));
-    }
-  });
-  m.scope("water pipe", () => {
-    const pipe = ngon(8, 0.04, 0, 0.72, 1.55);
-    m.sweep("white", "x", pipe, -3.7, pipe, 1.83);
-  });
-}
-
-const MX_FRONT_TYRE: [number, number] = [0.9, 1.22];
-
-export function mixerTruck(): MeshBuilder {
-  const m = new MeshBuilder(PALETTE);
-  m.part("body", [0, 0, 0], () => {
-    m.scope("chassis", () => mixerChassis(m));
-    mixerCab(m);
-    m.scope("mixer", () => mixerBody(m));
-  });
-  // an 8x4: both front axles steer, about the middle of the rear tandem
-  const pivot = (MX_REAR_AXLES[0]! + MX_REAR_AXLES[1]!) / 2;
-  const axles = MX_FRONT_AXLES.map((x, i) => ({ nodes: steered(m, "body", x, MX_WHEEL_R, MX_FRONT_TYRE, i ? "-2" : ""), wheelbase: x - pivot }));
-  m.rig = { steer: { axles, maxAngleDeg: 40, track: MX_FRONT_TYRE[0] + MX_FRONT_TYRE[1] } };
-  return m;
-}
-
-/**
- * The mixer from afar (lodRoad.ts truckLod): the white cab on its grey lower
- * band down to the bumper, the windscreen, visor and grille, the dark chassis
- * with its side equipment, the drum as a hexagonal double cone tilted up to
- * the rear, the hopper, four axles' wheels.
- */
-export function mixerTruckLod(): MeshBuilder {
-  const ring = (x: number): [number, number, number] => [x, drumRadius(x), drumY(x)];
-  return truckLod({
-    palette: PALETTE,
-    cab: {
-      body: levelCab(MX_CAB_X0, MX_CAB, { y: 0.68, top: 1.5, xf: 5.05 }, { side: [[0.68, 1.5, "greyPlastic"], [1.5, 3.71, "white"]], roof: "white" }),
-      windscreen: { half: 1.04, y: [2.5, 3.4] },
-      sideWindows: [{ x: [2.82, frontAt(MX_CAB, 3.0) - 0.2], y: [2.55, 3.4] }],
-      front: [{ half: 0.75, y: [1.6, 2.36], mat: "trim", optional: 16 }, { half: 1.05, y: [3.45, 3.6], mat: "trim", optional: 15 }],
-    },
-    parts: [
-      blockPart("chassis", "chassis", [-4.33, 2.62], [0.58, 1.29], [-1.15, 1.15], { top: false, ends: false }),
-      { draw: (m) => m.scope("drum", () => lodTube(m, "white", [ring(1.45), ring(-0.5), ring(-3.6)], 6, ["none", "flat"])) },
-      // the rear pedestal with the hopper on it, its open top left out
-      blockPart("hopper", "white", [-4.75, -3.72], [1.29, 4.31], [-0.55, 0.55], { optional: 22, top: false }),
-      blockPart("water tank", "white", [1.95, 2.45], [2.46, 3.6], [-0.3, 0.3], { optional: 17 }),
-    ],
-    wheels: { mat: "chassis", r: MX_WHEEL_R, axles: [...MX_FRONT_AXLES, ...MX_REAR_AXLES].map((x) => ({ x, z: 1.33 })) },
-  }, 100);
 }
 
 // --- the reefer semi-truck ----------------------------------------------------------

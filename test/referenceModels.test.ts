@@ -37,7 +37,9 @@ const REFERENCE: Record<string, { min: number[]; max: number[]; triangles: numbe
   "proc-vehicle-cablecar-cabin": { min: [-1.27,0,-2.56], max: [1.27,6.93,2.56], triangles: 4132 },
   "proc-vehicle-gondola-cabin": { min: [-1.04,-0.1,-1.05], max: [1.04,4.79,1.1], triangles: 3392 },
   "proc-vehicle-cistern-semi-truck": { min: [-7.9,0,-1.55], max: [7.83,4.04,1.55], triangles: 10280 },
-  "proc-vehicle-mixer-truck": { min: [-5.07,-0.01,-1.7], max: [5.08,4.57,1.7], triangles: 26510 },
+  // redrawn from photographs of a MAN TGS 32.430 8x4: the GLB was 10.15 x 4.57 x 3.40 m with 26,510 triangles; the real cab is
+  // 3.2 m high, the hopper 3.9 m and the mirrors 2.96 m across, measured by its 1795 + 2505 + 1400 mm axle spacing
+  "proc-vehicle-mixer-truck": { min: [-4.69,0,-1.48], max: [4.79,3.93,1.48], triangles: 9992 },
   "proc-vehicle-reefer-semi-truck": { min: [-8.47,0,-1.5], max: [8.47,4.07,1.5], triangles: 5648 },
 };
 
