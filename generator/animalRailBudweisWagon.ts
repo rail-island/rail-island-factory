@@ -48,8 +48,8 @@ export const WAGON_WHEEL_D = 2 * R;
 const AXLE_X = 0.541;
 /** How far the body is set out for the game's gauge. */
 const OUT = 0.12;
-/** The wheel: its flange's inner face, the tread's, the outer one. */
-const WHEEL_Z = [0.665, 0.6875, 0.768] as const;
+/** The wheel: its flange's inner face, the tread's, the outer one, past the outer edge of the game's rail head. */
+const WHEEL_Z = [0.665, 0.6875, 0.7925] as const;
 
 const SILL_X = 1.834;
 const SILL_Z = 0.841 + OUT;

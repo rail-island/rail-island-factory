@@ -58,8 +58,9 @@ function wheel(m: MeshBuilder, x: number, s: number): void {
   const rot = Math.PI / n;
   const ri = 0.188;
   // the flange inside the rail head, a groove, the worn tread on it and the tyre's outer face
-  // (the flange no deeper than the tread: nothing below the rail head)
-  const rings: Array<[string, number, number, number]> = [["wheel", R, 0.664, 0.69], ["wheel", R - 0.014, 0.69, 0.7], ["tread", R, 0.7, 0.776], ["wheel", R - 0.008, 0.776, 0.79]];
+  // (the flange no deeper than the tread: nothing below the rail head;
+  // the tread reaches past the head's outer edge)
+  const rings: Array<[string, number, number, number]> = [["wheel", R, 0.664, 0.69], ["wheel", R - 0.014, 0.69, 0.7], ["tread", R, 0.7, 0.7925], ["wheel", R - 0.008, 0.7925, 0.8]];
   for (const [mat, ro, a, b] of rings) m.tube(mat, "z", x, R, ro, ri, ...side(s, a, b), n, rot);
   // the centre: a ring in the tyre, a ring round the boss, eight webs widening both ways between the holes
   const [w0, w1] = side(s, 0.722, 0.748);
@@ -92,7 +93,7 @@ const sweepTo = (r: Ring, [z0, z1]: [number, number]): [number, Ring, number] =>
 function wheelset(m: MeshBuilder, name: string, x: number): void {
   m.spin(name, [x, R, 0], () => m.scope("wheelset", () => {
     const axle = ngon(8, 0.03, 0, x, R);
-    m.sweep("steel", "z", axle, -0.795, axle, 0.795);
+    m.sweep("steel", "z", axle, -0.805, axle, 0.805);
     for (const s of [-1, 1]) m.scope(s > 0 ? "right wheel" : "left wheel", () => wheel(m, x, s));
   }));
 }
@@ -238,5 +239,5 @@ export function trolleyLod(m: MeshBuilder): void {
   lodBlock(m, -HALF + 0.05, HALF - 0.05, BAR[2], UNDER, -BAR[1], BAR[1], { side: "frame" });
   for (const s of [-1, 1]) lodBlock(m, ...side(s, 0.05, 0.43), SEAT - 0.04, SEAT, -BENCH_HW, BENCH_HW, { side: "seatWood" });
   lodBlock(m, -0.022, 0.022, TOP, 1.51, -BENCH_HW, BENCH_HW, { side: "seatWood" });
-  for (const x of [-AXLE_X, AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, R, ...side(s, 0.67, 0.79), 8);
+  for (const x of [-AXLE_X, AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, R, ...side(s, 0.67, 0.8), 8);
 }
