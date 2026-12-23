@@ -1619,8 +1619,16 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-ship-cable-layer": [
     { title: "Wikipedia: Cable layer", url: "https://en.wikipedia.org/wiki/Cable_layer" },
     { title: "Wikimedia Commons: 2024-11-26 03 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-11-26_03_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
-    { title: "Wikimedia Commons: Cable Ship - Global Sentinel - Tyco Telecom.jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Ship_-_Global_Sentinel_-_Tyco_Telecom.jpg" },
     { title: "Wikimedia Commons: Port Side of CS Cable Innovator.jpg", url: "https://commons.wikimedia.org/wiki/File:Port_Side_of_CS_Cable_Innovator.jpg" },
+    { title: "Wikimedia Commons: Cable Innovator, 5 June 2016 (1).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator,_5_June_2016_(1).jpg" },
+    { title: "Wikimedia Commons: 2024-12-18 04 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-12-18_04_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
+    { title: "Wikimedia Commons: 2024-10-22 01 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-10-22_01_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
+    { title: "Wikimedia Commons: 2024-10-22 02 CABLE INNOVATOR - IMO 9101132 \u2013 Victoria, BC CAN.jpg", url: "https://commons.wikimedia.org/wiki/File:2024-10-22_02_CABLE_INNOVATOR_-_IMO_9101132_%E2%80%93_Victoria,_BC_CAN.jpg" },
+    { title: "Wikimedia Commons: Cable Innovator, 5 June 2016 (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator,_5_June_2016_(2).jpg" },
+    { title: "Wikimedia Commons: Cable Innovator, 5 June 2016 (3).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator,_5_June_2016_(3).jpg" },
+    { title: "Wikimedia Commons: Cable Innovator (23 July 2015).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator_(23_July_2015).jpg" },
+    { title: "Wikimedia Commons: Cable Innovator (C-Power).jpg", url: "https://commons.wikimedia.org/wiki/File:Cable_Innovator_(C-Power).jpg" },
+    { title: "Wikimedia Commons: Cable-laying ship Cable Innovator, whilst docked at the Royal Naval Dockyard in Bermuda.jpg", url: "https://commons.wikimedia.org/wiki/File:Cable-laying_ship_Cable_Innovator,_whilst_docked_at_the_Royal_Naval_Dockyard_in_Bermuda.jpg" },
   ],
   "proc-vehicle-ship-capesize": [
     { title: "Wikipedia: Capesize", url: "https://en.wikipedia.org/wiki/Capesize" },
