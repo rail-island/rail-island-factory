@@ -4,23 +4,6 @@
  "convention": "Pixel edges [left, top, right, bottom] on the native BMP; origin top left, x right, y down.",
  "annotations": [
   {
-   "id": "S01",
-   "view": "z_both",
-   "side": "right",
-   "element": "cab side window",
-   "box": [
-    5,
-    29,
-    9,
-    34
-   ],
-   "nodes": [
-    "body/right-side/cab-window/frame"
-   ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Small window beside the cab door; +/- one pixel."
-  },
-  {
    "id": "S02",
    "view": "z_both",
    "side": "right",
@@ -35,7 +18,7 @@
     "body/right-side/cab-door/outline"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Traced from the door's handrails; +/- one pixel."
+   "uncertainty": "Traced from the door's handrails; +/- one pixel. The model follows the photographs: the photographs put the door 0.2 to 0.3 m further back and lower."
   },
   {
    "id": "S03",
@@ -52,7 +35,7 @@
     "body/right-side/louvres/louvre-1/panel"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the two louvres stand on the machine room doors, right side x 3.08 .. 4.21."
   },
   {
    "id": "S04",
@@ -69,7 +52,7 @@
     "body/right-side/windows/window-1/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the tall window stands at x 5.67 .. 6.35."
   },
   {
    "id": "S05",
@@ -86,7 +69,7 @@
     "body/right-side/doors/door-1/outline"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: the photographs of both sides put this door 0.85 m further back, x 7.25 .. 8.75."
   },
   {
    "id": "S06",
@@ -103,7 +86,7 @@
     "body/right-side/windows/window-2/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: five equal windows from x 8.99, 1.528 m apart."
   },
   {
    "id": "S07",
@@ -205,7 +188,7 @@
     "body/right-side/louvres/louvre-2/panel"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: half as high in the photographs."
   },
   {
    "id": "S13",
@@ -253,10 +236,10 @@
     35
    ],
    "nodes": [
-    "cab/windscreen/slab-1"
+    "cab/windscreen/frame"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: 1.94 m wide in three photographs, the drawing 2.4 m."
   },
   {
    "id": "F02",
@@ -270,10 +253,10 @@
     34
    ],
    "nodes": [
-    "cab/windscreen/slab-3"
+    "cab/mask/window-1"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: see F01."
   },
   {
    "id": "F03",
@@ -287,10 +270,10 @@
     34
    ],
    "nodes": [
-    "cab/windscreen/slab-2"
+    "cab/mask/window-2"
    ],
    "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "uncertainty": "Native pixel edge estimate; +/- one pixel. The model follows the photographs: see F01."
   },
   {
    "id": "F04",
@@ -307,7 +290,7 @@
     "cab/top-lamp"
    ],
    "tolerancePixels": 1.51,
-   "uncertainty": "A 4 x 2 pixel lamp."
+   "uncertainty": "A 4 x 2 pixel lamp. The model follows the photographs: 0.52 x 0.23 m in the photographs."
   },
   {
    "id": "F05",
@@ -321,7 +304,7 @@
     42
    ],
    "nodes": [
-    "cab/lamps/right/sweep-1"
+    "cab/lamps/right/upper"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "A 2 x 2 pixel lamp."
@@ -338,7 +321,7 @@
     45
    ],
    "nodes": [
-    "cab/lamps/right/sweep-2"
+    "cab/lamps/right/lower"
    ],
    "tolerancePixels": 1.51,
    "uncertainty": "A 2 x 2 pixel lamp."
@@ -355,8 +338,7 @@
     46
    ],
    "nodes": [
-    "body/cab/yellow-band",
-    "body/lower-front/yellow-band"
+    "cab/mask/yellow-field"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Native pixel edge estimate; +/- one pixel."
