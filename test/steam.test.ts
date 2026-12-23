@@ -88,7 +88,7 @@ describe("the steam designs", () => {
 
   it("show their running numbers on the cab sides", () => {
     const numbers = STEAM_DESIGNS.map((d) => steamSpec(d.id).number?.text);
-    expect(numbers).toEqual(["433.049", "456.008", "475.179", "477.013", "498.106", "556.0510", "636.001", "386.001", "M 112.001"]);
+    expect(numbers).toEqual(["433.049", "456.008", "475.179", "477.013", "498.106", "556.0506", "636.001", "386.001", "M 112.001"]);
     for (const d of STEAM_DESIGNS) {
       const plates = walk(d.build().sourceTree(d.id, d.title).root).filter((n) => isLeaf(n) && n.id.startsWith("body/numbers/") && n.material === "plateText");
       expect(plates.length, d.id).toBeGreaterThanOrEqual(2);

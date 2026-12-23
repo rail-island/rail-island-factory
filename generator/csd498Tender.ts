@@ -42,7 +42,14 @@ export interface CsdTenderOptions {
   palette?: Record<string, MaterialSpec>;
   /** Its own number plate ("935.2532") on the sides; none where no photograph shows one. */
   number?: string;
+  /** Source x of that plate's middle, 0.95 by default. */
+  numberX?: number;
+  /** Draws its own rear, from the tank's rear wall to the buffers, in place of the 498.1's (csd556.ts). */
+  rear?: (t: Steam) => void;
 }
+
+/** Where the tank's rear wall and the rear beam's face stand, the tank's top. */
+export const TENDER_REAR = { wall: TANK.x1, beam: BEAM, top: TANK.top };
 
 function tank(t: Steam, o: CsdTenderOptions): void {
   const m = t.m;
@@ -58,7 +65,7 @@ function tank(t: Steam, o: CsdTenderOptions): void {
       const at: Place = ([x, y]) => [t.X(x), y, s * (half(y) + 0.006)];
       const [a, b] = [0.22, 7.9];
       line(t, "lining", at, [0, 0, s], [[a, 1.02], [b, 1.02], [b, 1.2], [b, 1.7], [b, 2.5], [b, 2.98], [a, 2.98], [a, 2.5], [a, 1.7], [a, 1.2]], 0.022, { closed: true });
-      if (o.number) csdNumberPlate(t, { side: s, x: 0.95, z: 1.48 }, 2.2, o.number, { w: 0.6, h: 0.17 });
+      if (o.number) csdNumberPlate(t, { side: s, x: o.numberX ?? 0.95, z: 1.48 }, 2.2, o.number, { w: 0.6, h: 0.17 });
       // the footboard along the tank's foot
       t.sideBox("grey", s, 0.1, 8.02, TANK.foot - 0.05, TANK.foot, 1.0, 1.34);
     }
@@ -83,7 +90,7 @@ function tank(t: Steam, o: CsdTenderOptions): void {
   });
 }
 
-function ends(t: Steam): void {
+function ends(t: Steam, o: CsdTenderOptions): void {
   const m = t.m;
   m.scope("front end", () => {
     // the coal door plate and the gangway sheet that meets the cab's bellows
@@ -94,6 +101,7 @@ function ends(t: Steam): void {
       steps(t, s, 0.42);
     }
   });
+  if (o.rear) return o.rear(t);
   m.scope("rear", () => {
     const X = TANK.x1;
     const face: Place = ([z, y]) => [t.X(X) - 0.004, y, z];
@@ -130,7 +138,7 @@ function ends(t: Steam): void {
 }
 
 /** Two steps on their hangers at source x, beside the frame. */
-function steps(t: Steam, s: number, x: number): void {
+export function steps(t: Steam, s: number, x: number): void {
   for (const y of [0.42, 0.78]) t.sideBox("grey", s, x - 0.16, x + 0.16, y, y + 0.03, 1.06, 1.4);
   for (const e of [-1, 1]) t.m.slab("black", [[t.X(x + e * 0.13), 1.0, s * 1.02], [t.X(x + e * 0.13), 1.0, s * 1.12], [t.X(x + e * 0.13), 0.41, s * 1.2], [t.X(x + e * 0.13), 0.41, s * 1.1]], [-0.02, 0, 0]);
 }
@@ -176,7 +184,7 @@ export function csdTender(paint: string, o: CsdTenderOptions): LocoSpec {
     gear: { wheels: AXLES.map((x) => ({ x, d: D, spokes: 0 })), engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel", leanWheels: true, outerFacesOnly: true },
     extras: (t) => {
       tank(t, o);
-      ends(t);
+      ends(t, o);
       t.box("frame", 0.2, 7.95, 0.72, TANK.foot + 0.02, -0.6, 0.6);
     },
   };

@@ -131,8 +131,8 @@ export interface RunningGearSpec {
   /** The main rods' material (D51 51's are painted red like its coupling rods); the bright "rod" steel by default. */
   mainMat?: string;
   /**
-   * More parts riding on an inclined cylinder's crosshead (the Rocket's feed pump
-   * ram), drawn into its moving part at rest on side s: `at(k, off, dz)` is the
+   * More parts riding on the crosshead (the Rocket's feed pump ram on its inclined
+   * one, the CSD 556.0's tall crosshead under its two high guide bars), drawn into its moving part at rest on side s: `at(k, off, dz)` is the
    * model point k metres along the axis outward from the crosshead, `off` across
    * it in the x-y plane (positive upward) and `dz` outward from the rods' plane.
    */
@@ -161,6 +161,10 @@ export interface RunningGearSpec {
   outerFacesOnly?: boolean;
   /** The `cylinderDressing` draws the cylinders and valve chests itself; the kit draws only the slide bars and brackets. Off by default. */
   ownCylinders?: boolean;
+  /** The `cylinderDressing` draws the slide bars and their bracket too (the CSD 556.0's two bars over the piston rod). Off by default. */
+  ownSlideBars?: boolean;
+  /** Half the angle the main driver's counterweight fills, radians, where it is larger than the others' 0.95. */
+  mainWeightSpan?: number;
   /** The cylinder covers' material; the bright "steel" by default. */
   cylinderCoverMat?: string;
   /**
@@ -527,10 +531,10 @@ export class RunningGear {
         const xa = es.d > 0 ? near : near;
         const xb = near - es.d * (es.gap + 2 * engine.crank + 0.22);
         const [b0, b1] = [Math.min(xa, xb), Math.max(xa, xb)];
-        for (const dy of [0.115, -0.115]) block(m, "rod", b0, b1, y + dy - 0.025, y + dy + 0.025, ...side(s, Z.crosshead0 + 0.03, z + 0.06));
+        for (const dy of this.spec.ownSlideBars ? [] : [0.115, -0.115]) block(m, "rod", b0, b1, y + dy - 0.025, y + dy + 0.025, ...side(s, Z.crosshead0 + 0.03, z + 0.06));
         // the motion bracket closing the bars' far end
         const xm = xb - es.d * 0.04;
-        block(m, "black", Math.min(xm, xb), Math.max(xm, xb), y - 0.2, y + 0.6, ...side(s, 0.62, z + 0.07));
+        if (!this.spec.ownSlideBars) block(m, "black", Math.min(xm, xb), Math.max(xm, xb), y - 0.2, y + 0.6, ...side(s, 0.62, z + 0.07));
         if (engine.valveGear) {
           const [tx, ty] = es.trunnion;
           // the link's trunnion bracket hangs from the motion bracket
@@ -718,6 +722,7 @@ export class RunningGear {
         const rod = ngon(8, 0.045, 0, s * z, cy);
         const x2 = cx + es.d * es.pistonRod;
         m.sweep("rod", "x", rod, Math.min(cx, x2), rod, Math.max(cx, x2));
+        spec.crossheadParts?.(m, s, (k, off = 0, dz = 0) => [cx + es.d * k, cy + off, s * (z + dz)]);
         if (engine.valveGear) {
           // the drop arm for the union link
           const [ux, uy] = rest.unionPin!;
@@ -889,7 +894,7 @@ export class RunningGear {
     const crank = add([X, ay], polar(rc, phi));
     m.scope("counterweight", () => {
       const a = phi + Math.PI;
-      const span = 0.95;
+      const span = (main && this.spec.mainWeightSpan) || 0.95;
       const pts: P2[] = [];
       for (let k = 0; k <= 6; k++) pts.push(add([X, ay], polar(ri - 0.005, a - span + (2 * span * k) / 6)));
       if (outer) {
