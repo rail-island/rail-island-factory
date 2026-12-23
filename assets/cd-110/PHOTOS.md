@@ -1,8 +1,8 @@
 # CD 110 / 111 / 210 - reference photos
 
-One parametric model, `livery` cd110 (vlakosimdb `cd_110 046-0`), cd111 (`cd_111`), cd210 (`cd_210`).
+One parametric model; each `livery` is one photographed locomotive: cd110 is 110 038-7, cd111 is 111 011-3, cd210 is 210 021-2, cd111Blue is 111 006-3.
 
-All files were downloaded from Wikimedia Commons (960 px thumbnails, saved as JPEG quality 85). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title.
+All files were downloaded from Wikimedia Commons. The first five entries are described here; the seven added with the redraw (110 017, 110 019, 110 038, 111 010, 111 011, 111 033, 111 035) are listed with author, licence and use in [SOURCES.md](SOURCES.md). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title.
 
 ## photo-110-039-three-quarter.jpg
 
@@ -20,7 +20,7 @@ All files were downloaded from Wikimedia Commons (960 px thumbnails, saved as JP
 - Author: PetrS.
 - Licence: CC BY-SA 3.0 / GFDL
 - Date: 2011-07-20
-- Shows: 111 006-3 (later red livery): the cab block, the full-width cabinets and their sloped tops, railings, steps, the pantograph folded on the cab roof.
+- Shows: a detail reference only, 111 006-3 (later red livery): the cab block, the full-width cabinets and their sloped tops, railings, steps, the pantograph folded on the cab roof.
 
 ## photo-111-006-bogie.jpg
 
