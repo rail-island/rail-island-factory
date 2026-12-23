@@ -43,6 +43,11 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-cistern-semi-truck", d: 1.016,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right", "wheel-rear-3-left", "wheel-rear-3-right", "wheel-rear-4-left", "wheel-rear-4-right"],
   },
+  // the reefer semi-truck (manTgaReefer.ts): the same wheels
+  {
+    id: "proc-vehicle-reefer-semi-truck", d: 1,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right", "wheel-rear-3-left", "wheel-rear-3-right", "wheel-rear-4-left", "wheel-rear-4-right"],
+  },
   // the Volvo FH16 (volvoFh16.ts): its tractor's wheels
   {
     id: "proc-vehicle-volvo-fh16", d: 1.1,

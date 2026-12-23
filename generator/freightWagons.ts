@@ -16,10 +16,9 @@
 // (x - centre, y, z) with the centre midway between the buffer heads.
 // See docs/models/freight-wagons.md.
 
-import { type MeshBuilder } from "./meshBuilder.ts";
+import type { MeshBuilder } from "./meshBuilder.ts";
 import type { GameProperties, ParamSpec, ParamValues, ProceduralDesign } from "./design.ts";
 import { WAGON_CATALOG } from "./wagons.ts";
-import { Wagon } from "./wagonParts.ts";
 import { faccsHopperWagon, fallsHopperWagon, wapHopperWagon, faccsHopperWagonLod, fallsHopperWagonLod, wapHopperWagonLod, FACCS_PARAMS, FALLS_PARAMS } from "./hopperWagons.ts";
 import { HABIS_PARAMS, habisSlidingWallWagon, habisSlidingWallWagonLod } from "./habisWagon.ts";
 import { paoFlatWagon, paoFlatWagonLod } from "./paoWagon.ts";
