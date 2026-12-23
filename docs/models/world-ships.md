@@ -70,7 +70,7 @@ stations:
 | `screws`, `rudder` | propellers and the rudder under the stern (ships default to one screw) |
 | `lift` | a hydrofoil's or fin-keel yacht's hull raised on its foils |
 | `fine` | twice the stations along the hull: a smoother entry, run and flare (the detailed ships) |
-| `counter` | an old liner's counter stern: its overhang aft of the sternpost and its underside's height at the post and the tip; the run fines down to the upright post below it and the rudder hangs on the post (Olympic) |
+| `counter` | an old liner's counter stern: its overhang aft of the sternpost and its underside's height at the post and the tip; the run fines down to the upright post below it and the rudder hangs on the post (used by no ship now: Olympic draws her own hull in `rmsOlympic.ts`) |
 
 The section blends from the midship shape to a V towards a pointed end. The paint bands
 are `bottom` (keel to draft), `boot`, `hull`, `stripe`; the deck is drawn in `deck`.
@@ -134,7 +134,7 @@ blocks they carry:
   ventilators, mast houses and well-deck bulwarks; the tugs' fenders and towing gear, the
   fishing gear, the research and offshore ships' deck equipment;
 - **the cruise ships and liners**: balcony glass along the cabin decks, davits, portholes in
-  rows, funnel guys and cowl ventilators (Olympic), radomes; the tall ships' shrouds
+  rows, radomes; the tall ships' shrouds
   (`shrouds()` in `worldShipsSmall.ts`), bulwarks, boats, wheels and anchors;
 - **the passenger ships**: `detailed()` (deck edges, front windows) and `passengerFittings()`
   (rubbing fender, anchors, bollards, draft marks), railings round the open decks, liferafts
