@@ -25,7 +25,7 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 Two pages of "SBB Historic - 112 - C C Einphasen-Wechselstrom-Lokomotive fuer die Rhaetische Bahn.pdf"
 (https://commons.wikimedia.org/wiki/File:SBB_Historic_-_112_-_C_C_Einphasen-Wechselstrom-Lokomotive_f%C3%BCr_die_Rh%C3%A4tische_Bahn.pdf,
 Schweizerische Lokomotiv- und Maschinenfabrik, SLM type sheet 112), as Commons' 1280 px page images.
-The file's licence could not be read (the site refused the requests); its sister sheet 108 is CC BY-SA 4.0.
+Licence: CC BY-SA 3.0, read on the file's page.
 
 | file | use |
 |---|---|
