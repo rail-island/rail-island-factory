@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
 **Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -175,39 +175,10 @@ the cars no photograph shows. Tests: `test/face-cr-crh5g.test.ts`, `test/crh5gNo
 
 ## The CRH6F's body
 
-`generator/cnCrh6f.ts`, measured on the side-on photograph of CRH6F-0475 in `assets/cr-crh6f/` (SOURCES.md;
-40 px/m along the side, 39.4 px/m up) and the three-quarter photographs of 0477, 0418 and 0411, set to the
-published figures: end car 25.7 m and intermediate cars 25.0 m over the couplers (201.4 m for eight),
-3.86 m high, 3.3 m wide (drawn 3.24 m, as the CRH6A), 0.86 m wheels on a 2.5 m wheelbase, 17.9 m bogie centres.
-
-- **Nose** (a cab face, `CRH6F_FACE`, 3.4 m to the join): shorter and blunter than the CRH6A's. One smooth
-  convex curve from the coupler cover's front (the tip, 1.22 m up) through 2.0 m up 0.35 m back, 2.6 m up
-  0.9 m back, 3.5 m up 2.1 m back to the crown 3.4 m behind the tip; the cover is one surface with the
-  nose, its seam (flat top 2.0 m up, sides down to 0.75 m, a split down its middle) only a thin dark line.
-  In plan a round snout low down (an elliptic corner over the whole half width, 2.2 m deep), a broad face
-  with 0.65 m corners over the windscreen.
-- **Face paint**: the dark grey canopy across the face (1.14 m either side of the centre) from the lamp
-  housing over the windscreen and the cab roof; the windscreen 2.53 - 3.6 m up in a thin light frame, one
-  wiper; the dark lamp housing 2.03 - 2.44 m with a grey lens strip, six headlamps and a red tail line; the
-  slanted cab side window 1.33 - 2.59 m back, 2.63 - 3.31 m up; grey under the cover below 0.8 m.
-- **Livery** `jinshan` (the Jinshan Railway's CRH6F-0475): white; the dark band 1.93 - 2.94 m ending in a point
-  2.58 m up 2.69 m behind the tip, framed 0.04 - 0.21 m ahead by a blue chevron and 0.27 - 0.44 m ahead by an
-  orange one, their arms running on to 3.07 m; the blue line 1.79 - 1.85 m under the band, which the lower
-  blue arm becomes; a blue swoosh low on the nose from 1.4 m up 0.4 m back, cresting 1.72 m up 1.5 m back, to
-  a point 5.2 m back; the grey skirt below 0.98 m. Each chevron is two sweeps (its lower and upper arm): a
-  face paint layer may cover only one interval up any column of the face.
-- **Sides**: wide bi-parting plug doors 1.7 m wide (1.15 - 3.27 m, the real sill 1.05 m raised so that the
-  step plate stays in the gauge), a narrow round-cornered window in each leaf; equally spaced for platform
-  screen doors: on the end car at 12.0 and 20.65 m behind the tip (the second over the rear bogie), the
-  narrow cab door 3.42 m back; on the intermediate cars three, centred 4.25, 12.5 and 20.75 m behind the
-  coupling plane. Windows 1.36 m wide, 2.07 m apart: two between the cab door and the first door, three
-  between the doors, a narrow 0.73 m pane at each end of an intermediate car; the end car's rear end blank.
-- **Running gear and roof**: the end car's bogies 3.9 m (under the cab door) and 21.8 m behind the tip; the
-  long low equipment fairing 6.4 - 19.4 m on the end car, 4 - 16 m on the others; single-arm pantographs on
-  the kit's cars (cars 3 and 6 of eight, as the real Tp cars).
-- **Still differs**: the swoosh's thin orange underline is left out (the face's triangle budget); the real
-  cover stands a little proud of the face round its seam, drawn flush (one smooth surface); the empty
-  weights are estimates.
+`generator/cnCrh6f.ts` (paint, layout), `cnCrh6fNose.ts` (nose to 5.95 m back, skirt chart) and `cnCrh6fCar.ts` (skirts, roof, fittings); the measurements stand in the modules.
+Measured with cameras fitted together to the five photographs in `assets/cr-crh6f/` (0475, 0477, 0418 twice, 0411), 3.3 m wide drawn 3.24 m; livery `jinshan` is CRH6F-0475's.
+The nose is a chart cut along its paint, technique and cutter from the CRH380CL ([china-units-2.md](china-units-2.md)); the kit's cab face stays open behind it.
+**Still differs**: the intermediate cars' roofs and skirts are read from two oblique views, the pantograph's own car only from afar; the coach numbers (ZE 0475xx) are left out; the empty weights are estimates.
 
 ## The DJJ1 Blue Arrow's body
 
