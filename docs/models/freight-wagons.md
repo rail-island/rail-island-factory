@@ -1,13 +1,7 @@
 # Freight wagons: container, flat, sliding-wall and hopper
 
 **Covers** - the seven freight wagons transferred from vlakosimdb after the first five (Sqns, Pao, Habis, Hadgs, Faccs, Falls, Wap), their loads as hidden load parts, their `livery` parameters, the JT7 clip solid, the shared parts, the native-raster comparison and the tests.
-<<<<<<< ours
-**Code** - `generator/freightWagons.ts`, `generator/sqnsWagon.ts`, `generator/hadgsWagon.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/fallsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-sqns-container-wagon.test.ts`, `test/face-hadgs-hopper-wagon.test.ts`, `test/face-faccs-hopper-wagon.test.ts`, `test/face-falls-hopper-wagon.test.ts`
-||||||| base
-**Code** - `generator/freightWagons.ts`, `generator/sqnsWagon.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/fallsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-sqns-container-wagon.test.ts`, `test/face-faccs-hopper-wagon.test.ts`, `test/face-falls-hopper-wagon.test.ts`
-=======
-**Code** - `generator/freightWagons.ts`, `generator/sqnsWagon.ts`, `generator/paoWagon.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/fallsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-sqns-container-wagon.test.ts`, `test/face-pao-flat-wagon.test.ts`, `test/face-faccs-hopper-wagon.test.ts`, `test/face-falls-hopper-wagon.test.ts`
->>>>>>> theirs
+**Code** - `generator/freightWagons.ts`, `generator/sqnsWagon.ts`, `generator/paoWagon.ts`, `generator/hadgsWagon.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/fallsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-sqns-container-wagon.test.ts`, `test/face-pao-flat-wagon.test.ts`, `test/face-hadgs-hopper-wagon.test.ts`, `test/face-faccs-hopper-wagon.test.ts`, `test/face-falls-hopper-wagon.test.ts`
 **See also** - [loads.md](loads.md), [wagons.md](wagons.md) (the first five wagons, the `Wagon` builder and the comparison method), [vehicles.md](vehicles.md), [parameters.md](parameters.md), the sources under `assets/wagon-<name>/` (`SOURCES.md`, `PHOTOS.md`, `COMPARISON*.md`)
 
 ## The designs
@@ -82,25 +76,6 @@ correctly); `x_dec` paints the x = 0 end, `x_inc` the other.
 `sqnsWagon.ts` draws the Sqns from photographs of CD Cargo's Sgnss 31 54 4575 254-8: stiffened webs with a
 belly 0.84 m deep, spigots with their hinged housings, tow hooks, open frame with brake gear, Y25 bogies; and the
 Maersk box MRKU 467274 8 with corrugated walls and MAERSK as polygons. The box stays centred: 40 ft on a 60 ft wagon
-<<<<<<< ours
-leaves 3.8 m free at each end. `freightWagons.ts` builds the Pao (planked deck, fishbelly
-frame, stake pockets; its loads: a stack of nine 0.7 m steel tubes, four, three
-and two high, from end to end on two timber bolsters - a full load, no longer the
-native's thin bundle of 21 tubes, so the comparison of `n_pao-full#1` measures the
-frame, buffers and bolsters only (its tube-bundle landmarks R04/L04 were dropped) -
-logs between stakes set in the pockets, cable reels as goods, lumber and cement) and the Habis (two sliding walls per side with posts and rails, the light
-roof, the end frames, the TRANSWAGGON plate, label board and data panel). `hopperWagons.ts`
-||||||| base
-leaves 3.8 m free at each end. `freightWagons.ts` builds the Pao (planked deck, fishbelly
-frame, stake pockets; its loads: a stack of nine 0.7 m steel tubes, four, three
-and two high, from end to end on two timber bolsters - a full load, no longer the
-native's thin bundle of 21 tubes, so the comparison of `n_pao-full#1` measures the
-frame, buffers and bolsters only (its tube-bundle landmarks R04/L04 were dropped) -
-logs between stakes set in the pockets, cable reels as goods, lumber and cement), the Habis (two sliding walls per side with posts and rails, the light
-roof, the end frames, the TRANSWAGGON plate, label board and data panel) and the
-Hadgs (body and curved roof, the two sliding doors with stiffeners and inverted-V
-braces on their rails, posts, X-braced ends, roof hatches). `hopperWagons.ts`
-=======
 leaves 3.8 m free at each end. `paoWagon.ts` draws the Pao from photographs
 of a Pao at Zdice and a Paov at Decin (measurements in its header): planked deck, six stakes a side with chains, flanged fishbelly
 sills with openings, hooks and handwheel, the lettering of 84 54 4606 400-6, plate buffers, screw coupling, hose, steps, pressed bogies of
@@ -108,10 +83,7 @@ sills with openings, hooks and handwheel, the lettering of 84 54 4606 400-6, pla
 tubes are a full load, not the native's thin bundle, so the comparison of `n_pao-full#1` measures the frame, buffers and
 bolsters only (landmarks R04/L04 were dropped).
 `freightWagons.ts` builds the Habis (two sliding walls per side with posts and rails, the light
-roof, the end frames, the TRANSWAGGON plate, label board and data panel) and the
-Hadgs (body and curved roof, the two sliding doors with stiffeners and inverted-V
-braces on their rails, posts, X-braced ends, roof hatches). `hopperWagons.ts`
->>>>>>> theirs
+roof, the end frames, the TRANSWAGGON plate, label board and data panel). `hopperWagons.ts`
 builds the Wap (lower body with side flaps, upper bulge, the platform at the -x end).
 
 The Wap's open top shows an inner tub (`hopperTub`): the body is drawn without its top
