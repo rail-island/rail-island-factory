@@ -22,6 +22,7 @@ import { rooseveltTramSpec } from "./rooseveltTram.ts";
 import { peak2PeakCabinSpec } from "./peak2PeakCabin.ts";
 import { pomaFunitelSpec } from "./pomaFunitel.ts";
 import { sugarloafBondinhoSpec } from "./sugarloafBondinho.ts";
+import { titlisRotairSpec } from "./titlisRotair.ts";
 import { buildNgongPingCabin, buildNgongPingCabinLod } from "./ngongPingCabin.ts";
 
 const paint = (color: string, metallic = 0.25, roughness = 0.35): MaterialSpec => ({ color, metallic, roughness });
@@ -99,18 +100,8 @@ export function peak2PeakSpec(params?: ParamValues): CabinSpec {
   return peak2PeakCabinSpec(resolveParams(GLASS_FLOOR_PARAMS, params).variant === "glassFloor");
 }
 
-/** The Titlis Rotair: a round aerial tram cabin for 80 whose floor turns a full circle on the way up. */
-export function rotairSpec(): CabinSpec {
-  return {
-    hx: 3.1, hz: 3.1, corner: 3.1, sill: 0.45,
-    stations: stations({ decks: [[1.0, 2.7]], roof: 3.05, lean: 0.12, dome: 0.7, body: "body", belly: 0.5, stripes: [[0.3, 0.45, "rubber"], [0.55, 0.8, "stripe"]] }),
-    glass: { y0: 1.0, y1: 2.7 },
-    posts: { xs: [-1.5, 0, 1.5], zs: [-1.5, 0, 1.5], mat: "body" },
-    doors: { x: [[-0.8, 0.8]], y1: 2.5, mat: "frame" },
-    hanger: { kind: "carriage", rope: 7.2, track: 0.55, length: 3.6, sheaves: 8, arm: { w: 1.2, d: 0.5, top: 0.5 }, yoke: { hx: 1.4, hz: 0.6, h: 0.4 } },
-    palette: { body: paint("#eef0f0"), stripe: paint("#c1121c") },
-  };
-}
+/** The Titlis Rotair: a round aerial tram cabin for 80 whose floor turns a full circle on the way up (titlisRotair.ts). */
+export function rotairSpec(): CabinSpec { return titlisRotairSpec(); }
 
 /** The Vanoise Express: the double-deck aerial tram between Les Arcs and La Plagne, 200 passengers a cabin. */
 export function vanoiseSpec(): CabinSpec {

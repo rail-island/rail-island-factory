@@ -1651,6 +1651,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: SLEIPNIR (50504958661).jpg", url: "https://commons.wikimedia.org/wiki/File:SLEIPNIR_(50504958661).jpg" },
     { title: "Wikimedia Commons: Sleipnir in Haugesund, Norway.jpg", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_in_Haugesund,_Norway.jpg" },
     { title: "Wikimedia Commons: Sleipnir2.jpg", url: "https://commons.wikimedia.org/wiki/File:Sleipnir2.jpg" },
+    { title: "Wikimedia Commons: SLEIPNIR (51089782223).jpg", url: "https://commons.wikimedia.org/wiki/File:SLEIPNIR_(51089782223).jpg" },
+    { title: "Wikimedia Commons: Sleipnir (ship, 2019) IMO 9781425 Calandkanaal pic5.JPG", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_(ship,_2019)_IMO_9781425_Calandkanaal_pic5.JPG" },
+    { title: "Wikimedia Commons: Sleipnir (ship, 2019) IMO 9781425 Calandkanaal pic11.JPG", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_(ship,_2019)_IMO_9781425_Calandkanaal_pic11.JPG" },
+    { title: "Wikimedia Commons: SLEIPNIR & KOLGA (49688119148).jpg", url: "https://commons.wikimedia.org/wiki/File:SLEIPNIR_%26_KOLGA_(49688119148).jpg" },
+    { title: "Wikimedia Commons: Sleipnir (ship, 2019) IMO 9781425 Calandkanaal pic13.JPG", url: "https://commons.wikimedia.org/wiki/File:Sleipnir_(ship,_2019)_IMO_9781425_Calandkanaal_pic13.JPG" },
   ],
   "proc-vehicle-ship-cutty-sark": [
     { title: "Wikipedia: Cutty Sark", url: "https://en.wikipedia.org/wiki/Cutty_Sark" },
@@ -2373,6 +2378,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-titlis-rotair": [
     { title: "Wikipedia: Titlis", url: "https://en.wikipedia.org/wiki/Titlis" },
     { title: "Wikimedia Commons: Titlis Rotair.jpg", url: "https://commons.wikimedia.org/wiki/File:Titlis_Rotair.jpg" },
+    { title: "Flickr: Mount Titlis cable car", url: "https://www.flickr.com/photos/shearings/14348013481/" },
+    { title: "Flickr: Up in the snowy Alps", url: "https://www.flickr.com/photos/gags9999/14067388104/" },
+    { title: "Flickr: Mt Titlis, Switzerland", url: "https://www.flickr.com/photos/viator-things-to-do/1360926282/" },
+    { title: "Flickr: Station Stand, Titlis", url: "https://www.flickr.com/photos/sonsespics/51490727820/" },
   ],
   "proc-vehicle-toei-9000": [
     { title: "Wikipedia: Toei 9000 series", url: "https://en.wikipedia.org/wiki/Toei_9000_series" },

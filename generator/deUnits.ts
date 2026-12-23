@@ -12,17 +12,17 @@ import { ICE3 } from "./deIce3.ts";
 import { ICE4 } from "./deIce4.ts";
 import { ICE_T } from "./deIceT.ts";
 import { BR423 } from "./deBr423.ts";
-import { BR642 } from "./deBr642.ts";
+import { BR642, BR642_PARAMS, db642, db642Lod } from "./deBr642.ts";
 import { BR650 } from "./deBr650.ts";
 import { VT98 } from "./deVt98.ts";
 import { SVT877 } from "./deSvt877.ts";
 import { ICE2_DESIGN, dbIce2, dbIce2Lod } from "./deIce2.ts";
 
-export { ICE3, VT98, dbIce2, dbIce2Lod };
+export { ICE3, VT98, db642, db642Lod, dbIce2, dbIce2Lod };
 
 const P = {
   ice3: seriesParams(ICE3), ice4: seriesParams(ICE4), iceT: seriesParams(ICE_T), br423: seriesParams(BR423),
-  br642: seriesParams(BR642), br650: seriesParams(BR650), vt98: seriesParams(VT98), svt877: seriesParams(SVT877),
+  br642: BR642_PARAMS, br650: seriesParams(BR650), vt98: seriesParams(VT98), svt877: seriesParams(SVT877),
 };
 
 export function dbIce3(v?: ParamValues): MeshBuilder { return buildSeries(ICE3, P.ice3, v); }
@@ -33,8 +33,6 @@ export function dbIceT(v?: ParamValues): MeshBuilder { return buildSeries(ICE_T,
 export function dbIceTLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE_T, P.iceT, v); }
 export function db423(v?: ParamValues): MeshBuilder { return buildSeries(BR423, P.br423, v); }
 export function db423Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(BR423, P.br423, v); }
-export function db642(v?: ParamValues): MeshBuilder { return buildSeries(BR642, P.br642, v); }
-export function db642Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(BR642, P.br642, v); }
 export function db650(v?: ParamValues): MeshBuilder { return buildSeries(BR650, P.br650, v); }
 export function db650Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(BR650, P.br650, v); }
 export function dbVt98(v?: ParamValues): MeshBuilder { return buildSeries(VT98, P.vt98, v); }

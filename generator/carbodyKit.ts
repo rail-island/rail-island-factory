@@ -68,6 +68,8 @@ export interface CarbodySpec {
   foldLower?: boolean;
   /** The roof arc's superellipse exponent (SliceBody.arcPower); default a quarter ellipse. */
   roofPower?: number;
+  /** The roof's own points [half width, y] between the shoulder and the crown, in place of the arc (SliceBody.arcProfile). */
+  roofPoints?: readonly Pt[];
 }
 
 /** What a face is: its slice's region (sliceBody.ts edgeRole) or an end cap. */
@@ -156,6 +158,7 @@ export function carbody(s: CarbodySpec): SliceBody {
     edges: (d) => s.edges.map((y) => Math.min(S(d), Math.max(Y(d), y))),
     lean: s.lean, arc: s.arc, stations,
     ...(s.roofPower !== undefined ? { arcPower: s.roofPower } : {}), ...(s.foldLower ? { foldLower: true } : {}),
+    ...(s.roofPoints ? { arcProfile: () => s.roofPoints! } : {}),
   };
 }
 

@@ -117,9 +117,10 @@ const leavesOf = (c: CarDef): SliceDoorway[] =>
 /**
  * A painted convex polygon on one leaf of every double door: `inner` the leaf toward the car's middle, else
  * the one toward its end; points [u, y], u from the leaves' meeting edge outward (the CP 3400's red half lenses).
- * `door` keeps it to that door span (default every one); `proud` lifts it off the leaf (default 0.0105; over 0.012 it lies on the window).
+ * `door` keeps it to that door span (default every one), `side` to that side of the car (+1, -1; default both);
+ * `proud` lifts it off the leaf (default 0.0105; over 0.012 it lies on the leaf's window).
  */
-export interface LeafShape { mat: string; inner: boolean; pts: ReadonlyArray<Pt>; door?: number; proud?: number }
+export interface LeafShape { mat: string; inner: boolean; pts: ReadonlyArray<Pt>; door?: number; side?: number; proud?: number }
 
 function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, i: number): void {
   if (c.drawDoor?.(m, b, X, s, d0, d1, i)) return;
@@ -152,6 +153,7 @@ function door(m: MeshBuilder, c: CarDef, b: SliceBody, X: (d: number) => number,
         }
         for (const q of c.doors.leafShapes ?? []) {
           if (q.door !== undefined && q.door !== i) continue;
+          if (q.side !== undefined && q.side !== s) continue;
           // the leaf slides away from the meeting edge: toward the car's middle on the inner leaf
           const edge = slide > 0 ? d0 : d1;
           if (q.inner !== (edge < b.length / 2 ? slide > 0 : slide < 0)) continue;

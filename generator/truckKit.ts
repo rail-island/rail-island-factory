@@ -42,6 +42,8 @@ export interface Livery {
   /** Decoration: a dekotora's lights, a painted truck's panels. */
   art?: string;
   art2?: string;
+  /** A tinted see-through sun visor (the material `tint`); unset, the palette has none. */
+  tint?: string;
   /** What the body carries: gravel, logs' bark, a car's paint. */
   load?: string;
 }
@@ -383,6 +385,7 @@ export function truckPalette(l: Livery): Record<string, MaterialSpec> {
     seam: { color: "#18191b", roughness: 0.7 },
     plate: { color: "#e9ebee", roughness: 0.4 },
     glass: { color: "#1f262f", metallic: 0.2, roughness: 0.15, glass: true },
+    ...(l.tint !== undefined ? { tint: { color: l.tint, metallic: 0.2, roughness: 0.2, glass: true } } : {}),
     lampHead: { color: "#f2f0e9", roughness: 0.2, lamp: { role: "head" } },
     lampTail: { color: "#b22521", roughness: 0.3, lamp: { role: "tail" } },
     lampAmber: { color: "#ffa01f", roughness: 0.3, lamp: { role: "indicator" } },

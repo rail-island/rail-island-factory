@@ -3,7 +3,7 @@
 **Covers** - the procedural European trucks that replace the webapp's hand-authored truck GLBs: the
 MAN cistern semi-truck, the 8x4 concrete mixer and the white reefer semi-truck - their references,
 dimensions, datums, articulation, budget and deviations.
-**Code** - `generator/trucks.ts`, `generator/manTgsMixer.ts`, `generator/manTgsCab.ts` (the mixer), `generator/manTgsTanker.ts`, `generator/manTgs2020Cab.ts` (the cistern), `generator/photoTrucks.ts`, `generator/vehicleParts.ts` (`steeredWheels`), `generator/rig.ts`, `generator/meshCore.ts` (`loft`, `sweep`, `slab`, `facets`, `part`), `test/referenceModels.test.ts`, `test/face-mixer-truck.test.ts`, `test/face-cistern-semi-truck.test.ts`, `test/models.test.ts`, `.agents/skills/road-vehicle/SKILL.md`
+**Code** - `generator/trucks.ts`, `generator/manTgsMixer.ts`, `generator/manTgsCab.ts` (the mixer), `generator/manTgsTanker.ts`, `generator/manTgs2020Cab.ts` (the cistern), `generator/manTgaReefer.ts`, `generator/manTgaCab.ts` (the reefer), `generator/photoTrucks.ts`, `generator/vehicleParts.ts` (`steeredWheels`), `generator/rig.ts`, `generator/meshCore.ts` (`loft`, `sweep`, `slab`, `facets`, `part`), `test/referenceModels.test.ts`, `test/face-mixer-truck.test.ts`, `test/face-cistern-semi-truck.test.ts`, `test/face-reefer-semi-truck.test.ts`, `test/models.test.ts`, `.agents/skills/road-vehicle/SKILL.md`
 **See also** - [world-trucks.md](world-trucks.md) (the 100 world trucks on the truck kit), [vehicles.md](vehicles.md) (the American truck, articulation, `sweep`), [vehicle-rig.md](vehicle-rig.md) (steered wheels and the trailer hinge), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -12,7 +12,7 @@ dimensions, datums, articulation, budget and deviations.
 |---|---|---|---|---|---|
 | `veh-cistern-semi-truck` | Cistern Semi-Truck | `cistern-semi-truck.glb` / `assets/cistern-semi-truck/` | articulated: a copper MAN TGS 18.480 of the 2020 generation and a polished stainless tank trailer on three axles ("The cistern" below) | 14.85 x 3.66 x 2.86 m | about 10,000 |
 | `veh-mixer-truck` | Concrete Mixer Truck | `mixer-truck.glb` / `assets/mixer-truck/` | rigid: a white MAN TGS 32.430 8x4 of the 2013 to 2020 face ("The mixer" below) | 9.48 x 3.93 x 2.96 m | about 10,000 |
-| `veh-reefer-semi-truck` | Reefer Semi-Truck | `reefer-semi-truck.glb` / `assets/reefer-semi-truck/` | articulated: a white high-roof cab-over tractor (tinted visor band, black slatted grille, black window frames, blue skirts, aluminium fuel tank) and a white refrigerated box trailer (aluminium rails and corner posts, the refrigeration unit on the front wall, a red reflector stripe, side guards, three axles) | 16.94 x 4.07 x 3.00 m | about 6,000 |
+| `veh-reefer-semi-truck` | Reefer Semi-Truck | `reefer-semi-truck.glb` / `assets/reefer-semi-truck/` | articulated: a white, unbranded MAN TGA with the high roof and a white refrigerated box trailer on three axles ("The reefer" below) | 16.70 x 4.01 x 3.00 m | about 10,000 |
 
 The reference GLBs live in the webapp at `db/trucks/glb/`, with their catalog entries (yaw 180,
 articulation node names, speed, weight, power) in `db/trucks/trucks.meta.json`. `TRUCKS` lists the
@@ -21,34 +21,32 @@ designs with `TRUCK_CATALOG` (Road vehicles, group `truck`).
 ## Datums
 
 As every factory vehicle: metres, **+X forward** (the nose at max X, which is what the webapp's
-yaw 180 expects), +Y up, centred on z = 0, the wheels standing on y = 0 - a tyre is a 20-gon with a
-flat side down, its axle at `r * cos(pi / 20)`. Each bounding box matches the reference's to within
-2 cm per axis; the widths include the mirrors. The mixer and the cistern follow their photographs
-instead of their GLBs.
+yaw 180 expects), +Y up, centred on z = 0, the wheels standing on y = 0 - a tyre is a 16-gon with a
+flat side down, its axle at `r * cos(pi / 16)`. The sizes follow the photographs instead of the
+GLBs, within 10% of them per axis; the widths include the mirrors.
 
 | | front axle(s) | rear axle(s) | wheel radius | king pin (trailer pivot) |
 |---|---|---|---|---|
 | cistern | 6.20 | drive 2.60; trailer -1.95, -3.26, -4.57 | 0.508 | (3.10, 1.15, 0) |
 | mixer | 3.23, 1.435 | -1.07, -2.47 | 0.538 | - |
-| reefer | 7.18 | drive 3.58; trailer -4.82, -6.13, -7.44 | 0.50 | (3.73, 1.14, 0) |
+| reefer | 6.78 | drive 3.18; trailer -2.66, -3.97, -5.28 | 0.50 | (3.73, 1.14, 0) |
 
 ## Articulation
 
 The two semi-trucks are drawn as two parts, `truck` and `trailer`, the trailer's node translated to
 the king pin on the fifth wheel's top (the road-vehicle skill's split). The trailer's underside
 (saddle, gooseneck plate) starts 1 cm above the fifth wheel; nothing on the tractor between the fifth
-wheel and the cab reaches above it (the reefer's fuel tank is kept to 1.12 m for that). Swing
+wheel and the cab reaches above it. Swing
 clearance, measured in plan from the pivot:
 
 | | trailer front corners | nearest tractor part above the fifth wheel |
 |---|---|---|
 | cistern | 1.57 m (the valve on the vapour pipes) | 1.88 m (the air lines behind the cab) |
-| reefer | 2.07 m (the refrigeration unit) | 2.52 m (the cab's back) |
+| reefer | 2.02 m (the box) | 2.05 m (the air lines behind the cab) |
 
 What of a trailer hangs below the fifth wheel's top stays outside the circle the tractor's rear
-corners sweep about the king pin (`SWING` 1.95 m for the cistern; `R_SWING` 1.65 m for the reefer, whose mudflaps reach 1.55 m): the landing
-gear of both and the front end of the cistern's side guards. The reefer's frame rails start 1 cm above the fifth wheel, clear of the
-tractor's mudguards and fuel tank below. `test/rig.test.ts` swings every semi's trailer to a third,
+corners sweep about the king pin (`SWING` 1.95 m for the cistern, 1.85 m for the reefer, whose mud flaps reach 1.72 m): the landing
+gear of both and the front end of the cistern's side guards. `test/rig.test.ts` swings every semi's trailer to a third,
 two thirds and all of its 75 degrees either way and finds no trailer triangle cutting a tractor or
 wheel triangle. The webapp's current `articulation` entries name the reference GLBs' own nodes
 (`kingpin`, `axle_0`...); a factory GLB has its part nodes and a `rig` naming them
@@ -64,17 +62,7 @@ a `body` part with its four steered wheels inside, no longer a single node. What
 comments call +Z, the steered nodes are named as on every road vehicle, in the factory's frame:
 `wheel-front-left` at -Z (which the rig lists first), and a positive steering angle turns the
 wheels toward -Z, counter-clockwise from above. Each inner wheel locks at 40 degrees, the tyre
-clearing the engine block, which stands between the front wheels (the cistern's 1.10 m wide, the
-reefer's 1.20 m); the semis' trailers swing 75 degrees either way.
-
-## The cab-over shell
-
-The reefer's cab is `cabShell`: a stack of lofts between `Level`s, each a plan ring
-(`planRing`: rear wall at x0, front at `xf`, half-width `hw`, front corners rounded by `rf` in three
-segments). The levels rake the front back toward the windscreen's top and round the roof edge in,
-and a band may take its own material. Between two levels the front
-and the sides are planes, so the glass, visors, grilles and stripes are slabs laid a centimetre
-proud of them (`frontSlab`, `sideSlab`, `frontAt`). Keep a slab inside one level band, or it leaves the plane.
+clearing the engine block, which stands between the front wheels (1.04 m wide); the semis' trailers swing 75 degrees either way.
 
 ## The mixer
 
@@ -94,14 +82,23 @@ the ringed tank mirroring sky and ground, five dome boxes, vapour pipes, hose tu
 Sizes come from that photograph's solved camera (in the modules' comments). The rear, which it does
 not show, follows two other tankers. `test/face-cistern-semi-truck.test.ts`.
 
+## The reefer
+
+`manTgaReefer.ts` (tractor chassis, trailer, wheels, distant model) and `manTgaCab.ts` draw a white
+MAN TGA 4x2 with the high roof: the visor standing off the screen, the wide slatted grille with its
+dipped top edge, the stepped bumper with two intakes and framed corner lamps, three open steps, the
+air flaps behind the cab and the deflector; the box with a refrigerating unit, pallet box, spare
+wheels and barred doors. Sizes come from three photographs' solved cameras (in the modules'
+comments); the trailer follows others of its kind. `test/face-reefer-semi-truck.test.ts`.
+
 ## Deviations
 
 - **Cistern**: 0.9 m shorter and 0.4 m lower than its GLB, as measured on the photograph; the door
   reads TGS without its 18.480; the placard frames are blank, as on the photograph. The tank is a 24-gon.
 - **Mixer**: smaller than its GLB (4.57 m high, 3.40 m wide), as measured on the photographs.
-- **Reefer**: the tractor's roof is a raised high roof as in the photo, not the reference's separate
-  deflector; the trailer lines between cab and trailer are left out (they would cross the swing
-  radius). The reference's lettered panels are plain white.
+- **Reefer**: no maker's letters, blank number plates; the lines between cab and trailer end behind
+  the cab (they would cross the swing); the mirrors stand 5 cm further in and the deflector ends
+  0.2 m further forward than on the photographs.
 
 ## Checks
 

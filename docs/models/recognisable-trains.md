@@ -24,6 +24,22 @@ construction belongs in the model's own document.
 - **Running gear**: a pair of tall coil springs outside each bogie's middle.
 - **Differs**: simplified roof gear, no small lettering, heights known to about 0.1 m.
 
+## cd-640
+
+`generator/regioPanterNose.ts` and `regioPanterCar.ts` (the 640, 650 and 660 alike), measured on nine photographs in
+`assets/cd-640`, `cd-650`, `cd-660`; the document is [skoda-7ev.md](skoda-7ev.md).
+
+- **Front**: two broad white wings bending smoothly into the sides and rolling over beside the roof at 3.92 m; between
+  them a column of almost one width (1.16 m at its foot, 1.5 m at the hood): blue panel with the CD emblem and number,
+  black-edged windscreen, navy hood with the upper lamp. Two round lamps, one above the other, flush in each wing.
+- **Under the face**: ribbed black blocks either side of the coupler's recess, the grey coupler cover, a yellow plough.
+- **Side**: a slanted cab window whose front edge is the wing's rear edge, the thin line falling from its lower corner;
+  the emblem with "Ceske drahy" in Czech letters, the panther's head with "RegioPanter" / "InterPanter"; high windows
+  over the bogies and low ones between; navy doors carried up to the gutter.
+- **Roof**: the white slope sinking from the wings' crest to the eave; low navy units with a round fan behind the
+  shoulder, reservoirs, the high-voltage deck; one big horn and a small one.
+- **Differs**: no small print; the coupler cover ends 0.4 m short.
+
 ## cd-810
 
 CD 810 (CSD M 152.0), `generator/dmu810.ts` and `cd810Cab.ts`; photographs in `assets/cd-810/PHOTOS.md`.

@@ -130,7 +130,7 @@ combinations hashed before and after):
 - `wheelbase: 0` - a single axle at each truck position (a two-axle railbus, a Talgo car);
 - `traction: "none"` - an unpowered set of coaches (the Talgo III), filed with the coaches.
 - `exhaustAt` - a diesel unit's exhaust stack d behind the body's +X end of every car, over its
-  engine, in place of the car's middle (the Desiro 642's behind the cab's cooler); its smoke is
+  engine, in place of the car's middle (the CD 844's); its smoke is
   emitted where a turned car draws the stack (`MeshCore.toModel`). Unset, the stack and its smoke
   stay as before.
 - `windscreenMask` - a black band (`cabMask`) round a nose's windscreen, under its rubber,
@@ -212,6 +212,8 @@ combinations hashed before and after):
   plain slices): the N700S's canopy, valleys and wing crests, the E6's canopy cab; a livery sweep's `face` paints it on the face's
   front and corners too, not only its cab sides (the N700S's black canopy for JR Kyushu);
   `pantographCover` - a streamlined cover round the pantograph's base, the arm standing on its top;
+  a cab face's `own` draws the whole head in the series' own module instead; the profile, plan and bands then
+  shape only the distant model (the ICM Koploper's `nlIcmFace.ts`);
 - `jacobsInset` - the set rides on Jacobs bogies: in the train one bogie under each joint carries both
   cars (its rig support names both sections) and the cars' skirts are cut open at their inner
   ends; a lone car stands on its own bogie `jacobsInset` inside each inner end (the Giruno; the
@@ -277,7 +279,7 @@ combinations hashed before and after):
   TGV M's white cab door between carmine trailer doors) and `endCarLeafShapes` over `leafShapes` (the ICN's
   bicycle), a leaf shape's `proud` lifting it over the door's window; `endCarBogie` and `endCarRunningGear` - the end
   cars' own wheelbase and wheel radius (a Talgo's power cars on two-axle bogies ahead of coaches on single
-  axles; two names for one idea, the S-102's and S-130's and the S-106's); `jacobsEndTrailerLayout` - with
+  axles; two names for one idea, the S-102's, S-106's and S-130's and the China Star's); `jacobsEndTrailerLayout` - with
   `jacobsTrailers`, the end trailers' own layout beside a power car, mirrored at the rear (the S-100's
   vestibule); `loneJointAxleInset`, `drawLoneAxle` (a lone Jacobs car's axle drawn by the series: the SBB FLIRT, the Regiolis), `jointShroudProfile`, `bufferHeadShape`, `bufferGap` and
   `windowFrameMat` - a lone Talgo car's axle inside its end, the rubber shroud closing a whole joint, flat
