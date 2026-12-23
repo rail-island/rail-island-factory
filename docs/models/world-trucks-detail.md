@@ -1,7 +1,7 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/kenworthC500Log.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
@@ -115,40 +115,12 @@ a facelift van's rear for the doors and lamps, the 35-150 chassis cab for the dr
 
 ## The Kenworth C500's cab
 
-`veh-kenworth-c500-log` draws its own cab (`kenworthC500Cab` on `CabSpec.cabDrawer`, `generator/kenworthC500.ts`),
-modelled on the photographs in `assets/kenworth-c500-log/`: a C500 mixer of the 1970s in a
-maker's photograph (front three-quarter: the hood, grille, fenders, lamps, bumper and air
-cleaner), a C500 dump truck abandoned in British Columbia (the fenders, the air cleaner on the
-cowl, the cab), an oilfield C500 side-on (hood to cab proportions, the stacks behind the cab)
-and an Oregon log truck with its pole trailer (a T800, the trade's equipment: the headache rack,
-bunks and stakes, the load's height). Measured in the side photo at about 27 px/m (1,280 px wide; the cab's
-3.2 m roof and the bumper's 0.55 m bottom): the hood's top level with the windscreen's foot,
-bumper to back of cab 3.75 m. The parts:
-
-- the **square hood**, 1.32 m wide, flat-topped at 2.12 m, from the grille's face 0.28 m behind
-  the bumper's to the cab; below it the radiator's face ahead of the front wheels and a narrow
-  core between them (inside the steered tyres' sweep);
-- the **grille** over the whole face, a dark field with eleven vertical bars and a cross bar,
-  the emblem on the surround, the badge and the hinge seam on the hood's sides;
-- the **square fenders**: flat steel tops at 1.46 m from the aprons to the cab, the aprons
-  down to the bumper ahead of the wheels' sweep with the **twin round lamps** in a dark
-  housing, the indicators and clearance lamps, a deep outer lip over the tyre, the side
-  skirt ahead of the wheel and the splash plate behind it;
-- the **deep box bumper** (0.37 m deep, 0.47 m tall), its tow pin and hooks;
-- the **air cleaners**: drums 0.46 m across standing on the fenders at the cowl, to 2.66 m,
-  with their bands, caps and elbows into the hood;
-- the square upright **day cab** (1.6 m, roof 3.2 m) with its split windscreen, door, back
-  window, handles and grab rails, the two-tread steps, the West Coast mirrors, the roof's
-  clearance lamps;
-- the **twin exhaust stacks** behind the cab to 4.0 m, in their shields and sleeves; the
-  headache rack (posts, top beam, two rails and seven bars, to 3.95 m) stands behind them.
-
-The kit draws the log truck's bunks (a beam, two stakes standing 0.3 m over the load and
-their chain hooks), the swivel bunk's bolster on the truck, the pole and the pole trailer's
-frame, its lamp bar and mud flaps behind the tandem. The logs lie close-packed, each upper row
-in the grooves of the one below (6, 5, 6, 5, 6: 28 logs, two a step) to 3.54 m. Deviations:
-the cab and hood are boxes with small radii, not the real panels' curves; the grille's bars
-and the lamps are painted on; the wheels are discs where many C500 loggers run spoke wheels.
+`veh-kenworth-c500-log` draws its own cab and front end (`kenworthC500.ts`) and, through `TruckSpec.logRig`,
+`TrailerSpec.poleRig` and the wheel hooks, its rear, pole trailer, twelve logs and rolling wheels
+(`kenworthC500Log.ts`); the measurements stand at the head of both modules, the photographs in
+`assets/kenworth-c500-log/SOURCES.md`. The front end and the blue and yellow paint are a C500 mixer's in
+the maker's photograph, the sides a C500 tractor's; no free photograph shows a C500 log truck, so the rack,
+bunks, trailer and load follow log trucks of other makes. Deviation: the panels have small flat chamfers, not the pressed curves.
 
 
 ## The Mack Granite

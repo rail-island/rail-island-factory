@@ -997,6 +997,10 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Oil truck 006 - Arnegard North Dakota - 2013-07-07 (9309110699).jpg", url: "https://commons.wikimedia.org/wiki/File:Oil_truck_006_-_Arnegard_North_Dakota_-_2013-07-07_(9309110699).jpg" },
     { title: "Wikimedia Commons: Abandoned truck shows a hard life 2010 - panoramio.jpg", url: "https://commons.wikimedia.org/wiki/File:Abandoned_truck_shows_a_hard_life_2010_-_panoramio.jpg" },
     { title: "Wikimedia Commons: Logging truck on the new bridge (52113403039).jpg", url: "https://commons.wikimedia.org/wiki/File:Logging_truck_on_the_new_bridge_(52113403039).jpg" },
+    { title: "Wikimedia Commons: Main Street Bridge reconstruction, 2005-2010 138.jpg", url: "https://commons.wikimedia.org/wiki/File:Main_Street_Bridge_reconstruction,_2005-2010_138.jpg" },
+    { title: "Wikimedia Commons: Andrew Scheer in Alberta - 2018 (31455822707).jpg", url: "https://commons.wikimedia.org/wiki/File:Andrew_Scheer_in_Alberta_-_2018_(31455822707).jpg" },
+    { title: "Wikimedia Commons: California Log Truck.jpg", url: "https://commons.wikimedia.org/wiki/File:California_Log_Truck.jpg" },
+    { title: "Wikimedia Commons: Logging truck seen at Sky Londa.jpg", url: "https://commons.wikimedia.org/wiki/File:Logging_truck_seen_at_Sky_Londa.jpg" },
     { title: "Wikimedia Commons: B double logging truck in Australia.jpg", url: "https://commons.wikimedia.org/wiki/File:B_double_logging_truck_in_Australia.jpg" },
   ],
   "proc-vehicle-kenworth-k100": [

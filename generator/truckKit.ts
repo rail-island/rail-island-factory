@@ -292,6 +292,8 @@ export interface TrailerSpec {
   sideGuards?: boolean;
   /** A trailer without the kit's flat mudguard blades over its axles (false): its own body draws round ones (the Iveco S-Way's). */
   mudguards?: boolean;
+  /** A log truck's pole trailer the design draws itself - its logs, bunks, reach, frame and tail; the kit still draws its axles (the Kenworth C500's). */
+  poleRig?: (k: Kit, t: TrailerSpec, at: { ox: number; rear: number; pivot: Vec3 }) => void;
 }
 
 /** Where a trailer's own body (`TrailerSpec.trailerOwnBody`) stands. */
@@ -344,6 +346,10 @@ export interface TruckSpec {
   ownFittings?: { truck?: (k: Kit, at: OwnFittingsAt) => void; trailer?: (k: Kit, at: OwnFittingsAt) => void };
   /** A design's own wheels on the truck's axles, in place of the kit's `tyre` (the Volvo FMX's, volvoFmxTipper.ts). */
   ownWheel?: (k: Kit, x: number, r: number, z0: number, z1: number, at: WheelPlace) => void;
+  /** The same for the trailers' axles, their numbers running on from the truck's fixed ones (the Kenworth C500's pole trailer). */
+  ownTrailerWheel?: (k: Kit, x: number, r: number, z0: number, z1: number, at: WheelPlace) => void;
+  /** A log truck's own bolster and headache rack in place of the kit's, in the truck's part: the frame's rear x, the log bunk's x, the cab as drawn. */
+  logRig?: (k: Kit, at: { ox: number; rear: number; bunk: number; cab: CabResult }) => void;
 }
 
 /** Which wheel `TruckSpec.ownWheel` draws: the nth steered or fixed axle from the front (1 on), its side, the outer tyre or a pair's inner one. */

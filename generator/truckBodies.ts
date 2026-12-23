@@ -99,8 +99,10 @@ function axleSet(k: Kit, a: AxleSpec, x: number, g: Gear, steered: boolean): voi
   if (a.drive) k.m.prism("chassis", ngon(8, 0.2, Math.PI / 8, x, 0), ay - 0.2, ay + 0.2);
   for (const s of [-1, 1]) k.wheels.push({ x, r: g.r, z: s * (g.zo + 0.005), sec: k.sec });
   if (steered) return;
-  const own = k.spec.ownWheel;
-  const nth = k.spec.chassis.axles.filter((b) => !b.steer).indexOf(a) + 1;
+  const fixed = k.spec.chassis.axles.filter((b) => !b.steer);
+  const pulled = (k.spec.trailers ?? []).flatMap((t) => t.axles).indexOf(a);
+  const own = pulled < 0 ? k.spec.ownWheel : k.spec.ownTrailerWheel;
+  const nth = pulled < 0 ? fixed.indexOf(a) + 1 : fixed.length + pulled + 1;
   for (const s of [-1, 1]) tyreSpans(g.zo, g.w, !!a.dual).forEach(([z0, z1], i) => own && nth ? own(k, x, g.r, ...ord(s * z0, s * z1), { steer: false, nth, side: s, outer: i === 0 }) : tyre(k, x, g.r, ...ord(s * z0, s * z1), i === 0 ? s : null, g.style));
 }
 
@@ -889,7 +891,9 @@ function drawTrailer(k: Kit, s: TruckSpec, u: Unit, last: boolean): void {
     k.blk("chassis", x0 + 0.1, x1 - 0.1, frameTop, Math.max(frameTop + 0.06, b.floor - 0.004), -0.5, 0.5);
     k.blk("steel", u.pivot[0] - 0.05, u.pivot[0] + 0.05, u.pivot[1] - 0.07, u.pivot[1] + 0.02, -0.05, 0.05);
   }
-  if (pole) {
+  if (pole && t.poleRig) {
+    t.poleRig(k, t, { ox: u.ox, rear: u.rear, pivot: u.pivot });
+  } else if (pole) {
     // the swivel bunk on the truck, the reach back to the trailer's bunk
     const bunk = t.axles.reduce((a, x) => a + x.at, 0) / t.axles.length;
     logsBody(k, b, p, [u.pivot[0], u.ox - bunk]);
@@ -1012,7 +1016,9 @@ export function assembleTruck(s: TruckSpec): BuiltTruck {
     const p: BodyPlace = { ox, frame: c.frame, cabBack: cab.back, cabTop: cab.top, nose: ox, g };
     if (s.ownBody) s.ownBody(k, s.body, p);
     else deferred = drawBody(k, s.body, p);
-    if (s.trailers?.[0]?.body.kind === "logs" && s.trailers[0].kind === "drawbar") {
+    if (s.logRig) {
+      s.logRig(k, { ox, rear: truck.rear, bunk: ox - s.trailers![0]!.pin, cab });
+    } else if (s.trailers?.[0]?.body.kind === "logs" && s.trailers[0].kind === "drawbar") {
       // the log truck's bolster under the swivel bunk and the headache rack behind the cab
       const t = s.trailers[0];
       const xb = ox - t.pin;
