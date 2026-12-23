@@ -1,8 +1,8 @@
-// The SBB Re 460's own body (generator/chLocos.ts, docs/models/switzerland-trains.md
-// "The Re 460's body"): its running number, the emblem drawn in the side's ribs and
-// the nose's rake.
+// The SBB Re 460's own body (generator/re460.ts, docs/models/switzerland-trains.md
+// "The Re 460's body"): its running number, the emblem on the side's ribs and the nose's rake.
 import { describe, expect, it } from "vitest";
-import { RE460_NUMBER, re460EmblemBars, sbbRe460 } from "../generator/chLocos";
+import { RE460_NUMBER, sbbRe460 } from "../generator/re460";
+import { EMBLEM, re460Emblem, RIBS } from "../generator/re460Body";
 
 function checkDigit(six: string): number {
   let sum = 0;
@@ -17,20 +17,21 @@ describe("SBB Re 460", () => {
     expect(checkDigit(m[1]! + m[2]!)).toBe(Number(m[3]));
   });
 
-  it("draws the emblem as one full bar and pairs closing in, mirrored about its centre", () => {
-    const bars = re460EmblemBars(2, 2.5, 1.35, 0.1, 0.05);
-    expect(bars.length).toBe(17);
-    const [full, ...pairs] = bars;
-    expect(full![2] - full![0]).toBeCloseTo(2.7);
-    for (const [x0, , x1] of pairs) expect(x1 - x0).toBeLessThan(0.4);
-    // every bar has its mirror image across x = 2
-    for (const [x0, y0, x1] of pairs) expect(pairs.some(([a, b, c]) => Math.abs(a - (4 - x1)) < 1e-9 && Math.abs(c - (4 - x0)) < 1e-9 && Math.abs(b - y0) < 1e-9)).toBe(true);
-    // the rows nearer the top and bottom close in toward the centre
-    const outer = (dy: number) => Math.max(...pairs.filter(([, y0]) => Math.abs(y0 + 0.025 - 2.5 - dy) < 1e-6).map(([, , x1]) => x1));
-    expect(outer(0.1)).toBeGreaterThan(outer(0.4));
+  it("draws the emblem as three full bars and rows of three pieces closing in, the same both ways", () => {
+    const all = re460Emblem();
+    expect(all.length).toBe(3 + 10 * 3);
+    const row = (i: number) => all.filter((p) => p.rib === i);
+    const width = (i: number) => Math.max(...row(i).map((p) => p.x[1])) - Math.min(...row(i).map((p) => p.x[0]));
+    const mid = (RIBS.n - 1) / 2;
+    for (let i = 0; i < RIBS.n; i++) {
+      expect(row(i).length).toBe(Math.abs(i - mid) <= 1 ? 1 : 3);
+      expect(width(i)).toBeCloseTo(width(RIBS.n - 1 - i));
+      for (const p of row(i)) expect(row(i).some((q) => Math.abs(q.x[0] + p.x[1] - 2 * EMBLEM.x) < 1e-9)).toBe(true);
+      if (i < mid) expect(width(i)).toBeLessThan(width(i + 1));
+    }
   });
 
-  it("leans its nose back: the roof's front far behind the buffer beam", () => {
+  it("leans its nose back: the roof's front far behind the bumper", () => {
     const pos = sbbRe460().positions();
     let roofFront = 0, beamFront = 0;
     for (let i = 0; i < pos.length; i += 3) {
@@ -41,7 +42,7 @@ describe("SBB Re 460", () => {
     expect(beamFront - roofFront).toBeGreaterThan(1.8);
   });
 
-  it("hangs a black apron under each end, down to the plough's edge", () => {
+  it("hangs a dark apron under each end, down to the plough's edge", () => {
     const pos = sbbRe460().positions();
     for (const e of [-1, 1]) {
       let low = Infinity;

@@ -530,3 +530,18 @@ unnumbered set, 6068L, a viaduct side view, the Expo mock-up for the nose alone)
   pale bellows closing the whole section between the cars.
 - **Differs**: drawn 3.26 m wide (3.38 m real, the gauge); small lettering left out; doors with square corners; the
   skirts' foot and the roof gear's places known to about 0.1 m; the lamps' insides simplified.
+
+## sbb-re460
+
+`generator/re460Body.ts`, `generator/re460.ts`; photographs of 460 014-4, 023, 025, 036, 010 and others in
+`assets/sbb-re460/`. Metres from the middle (x) and over the rail (y).
+
+- **Front**: a rounded bumper (tip x 8.88, y 1.45) under a face leaning back 32 degrees; one trapezoid windscreen in a black
+  rim (y 2.32 - 3.30, 2.3 m wide at the foot, 2.2 at the head), a red strip over it; flat lamp units set wide with the
+  red lamp outside, the white number between them; the mesh step over the hook, 0.6 by 0.36 m rectangular buffers.
+- **Black band**: y 2.49 - 3.18, from the windscreen round the corner over the side windows and the door to x 6.45.
+- **Side**: 13 ribs (y 1.40 - 3.09) with the white hexagon emblem over all of them (x 1.6 - 5.0) close behind the cab,
+  SBB CFF FFS across the lowest three; two long handrails and three black step openings at each door.
+- **Roof**: the grey hipped cap with a trapezoid top light and grilles, a leaning joint behind it, 19 dark louvres, a
+  ridged cover split along its middle for the pantographs, whose knees point to the middle.
+- **Differs**: the cover's inside and the bogies' hidden parts are simplified; the small signs are plain marks.
