@@ -126,6 +126,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-br-9f": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw it from photographs as 92203 and 92220 with their tenders." },
   ],
+  "proc-vehicle-br-class-142": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the black visor over three framed panes, wide lamp housings, no buffers, glazed folding doors, sprung axles and six paints." },
+  ],
   "proc-vehicle-br-class-158": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the deep black gangway, rectangular lamp units, one-piece valance, oval door windows, full underfloor and both paints." },
   ],
