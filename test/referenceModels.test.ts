@@ -44,7 +44,9 @@ const REFERENCE: Record<string, { min: number[]; max: number[]; triangles: numbe
   // redrawn from photographs of a MAN TGS 32.430 8x4: the GLB was 10.15 x 4.57 x 3.40 m with 26,510 triangles; the real cab is
   // 3.2 m high, the hopper 3.9 m and the mirrors 2.96 m across, measured by its 1795 + 2505 + 1400 mm axle spacing
   "proc-vehicle-mixer-truck": { min: [-4.69,0,-1.48], max: [4.79,3.93,1.48], triangles: 9992 },
-  "proc-vehicle-reefer-semi-truck": { min: [-8.47,0,-1.5], max: [8.47,4.07,1.5], triangles: 5648 },
+  // redrawn from photographs of MAN TGA high-roof tractors (3.60 m wheelbase) with a 13.55 m box trailer: the GLB was
+  // 16.94 x 4.07 x 3.00 m with 5,648 triangles
+  "proc-vehicle-reefer-semi-truck": { min: [-8.41,0,-1.5], max: [8.29,4.01,1.5], triangles: 9913 },
 };
 
 /** Every axis of the bounding box within this fraction of the reference's extent. */
