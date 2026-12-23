@@ -147,7 +147,7 @@ leaf, so the window stays whole and its native-landmark comparison holds; a two-
 folding door would cut it in two. Which doors are passenger doors is decided per
 design: the green-and-white coaches' green leaves (their `bands` leaves are luggage
 doors; the Ds luggage van opens none), the ZSR BDmeer's and Bds's luggage doors
-marked, the CD 843 doors that reach down to the low entrance and are 0.9 m wide,
+marked, the CD 843's passenger doors (its cab and luggage doors stay shut),
 the M 240 and M 296 single-window doors (their cab doors and luggage double doors
 stay shut), the MDmot's doors at least 0.8 m wide and not its baggage room's, the
 VT 18.16 power car's third door. The CSD Dsk luggage van and the M 112 steam
