@@ -110,7 +110,7 @@ function bodyOf(c: AcelaCar): SliceBody {
     B: (d) => edgeAt(foot, d + o), wl: (d) => (edgeAt(foot, d + o) > ACELA_A - 1e-6 ? 1.54 : 1.47 + (0.07 * (edgeAt(foot, d + o) - FOOT)) / (ACELA_A - FOOT)),
     A: () => ACELA_A, wa: () => 1.54, Y: () => KINK, w: () => 1.58,
     S: () => (power ? 3.41 : 3.42), C: (d) => (power ? top(d)[3]![1] : 3.97),
-    edges: () => [], lean: power ? 1.48 / 1.58 : 0.9, arc: 7, tucked: true,
+    edges: () => [], lean: power ? 1.48 / 1.58 : 0.9, arc: 7, foldLower: true,
     ...(power ? { arcProfile: top } : { arcPower: 2.2 }),
     stations: power
       ? stationsOf([...foot.map((p) => p[0] - o), WELL[0] - 0.08 - o, WELL[0] - o, WELL[1] - o, WELL[1] + 0.1 - o])
