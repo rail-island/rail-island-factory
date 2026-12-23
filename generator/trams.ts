@@ -325,7 +325,7 @@ function t3Ends(t: Tram, mid: Volume, L: T3Livery, front: T3Shape, rear: T3Shape
   const vario = variant === "variolf";
   const [x0, x1] = [mid.plan[0]![0], mid.plan[mid.plan.length - 1]![0]];
   const wide = Math.max(...mid.section.map(([z]) => z));
-  const at = (pts: Pt[], x: number) => pts.reduce((v, p, i) => { const q = pts[i + 1]; return q && x >= p[0] - 1e-9 && x <= q[0] + 1e-9 ? p[1] + ((x - p[0]) / (q[0] - p[0])) * (q[1] - p[1]) : v; }, pts[0]![1]);
+  const at = (pts: Pt[], x: number) => pts.reduce((v, p, i) => { if (i + 1 >= pts.length) return v; const q = pts[i + 1]!; return x >= p[0] - 1e-9 && x <= q[0] + 1e-9 ? p[1] + ((x - p[0]) / (q[0] - p[0])) * (q[1] - p[1]) : v; }, pts[0]![1]);
   const make = (e: 1 | -1): T3End => {
     const s = e > 0 ? front : rear, x = e > 0 ? x1 : x0;
     const [lo, hi, k] = [at(mid.bottom!, x), mid.top ? at(mid.top, x) : Infinity, at(mid.plan, x) / wide];

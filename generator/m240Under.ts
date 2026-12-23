@@ -45,7 +45,7 @@ function panel(m: MeshBuilder, s: number, xa: (y: number) => number, xb: (y: num
 
 /** A flat patch laid on the skirt, `proud` off it. */
 export function onSkirt(m: MeshBuilder, mat: string, s: number, x0: number, x1: number, y0: number, y1: number, proud = 0.006): void {
-  const ys = [y0, ...ROWS.concat(0.545).sort((a, b) => a - b).filter((y) => y > y0 + 0.004 && y < y1 - 0.004), y1];
+  const ys = [y0, ...[...ROWS, 0.545].sort((a, b) => a - b).filter((y) => y > y0 + 0.004 && y < y1 - 0.004), y1];
   for (let i = 0; i + 1 < ys.length; i++) {
     const [a, b] = [ys[i]!, ys[i + 1]!];
     const q = (x: number, y: number): P3 => [x, y, s * (zAt(y) + proud)];

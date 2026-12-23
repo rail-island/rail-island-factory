@@ -175,7 +175,7 @@ function doorSide(m: MeshBuilder): void {
   const f: Face = "+z";
   m.scope("side panes", () => {
     for (const k of [-1, 1]) {
-      const e = (by: number): [Edge, Edge] => { const o: Edge = (y) => k * sideEdge(by)(y); const i = k * (DOOR + 0.03 + by); return k > 0 ? [i, o] : [o, i]; };
+      const e = (by: number): [Edge, Edge] => { const o = (y: number): number => k * sideEdge(by)(y); const i = k * (DOOR + 0.03 + by); return k > 0 ? [i, o] : [o, i]; };
       field(m, "frame", f, ...e(0), 0.86, DOOR_HEAD, 0.006, true);
       field(m, "glass", f, ...e(0.025), 0.89, DOOR_HEAD - 0.03, 0.012, true);
     }

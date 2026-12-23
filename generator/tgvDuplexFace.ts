@@ -216,7 +216,7 @@ function ribbon(pts: readonly Pt[], w: number, closed = false): Pt[] {
   const side = pts.map((p, i): Pt => {
     const a = pts[closed ? (i + n - 1) % n : Math.max(0, i - 1)]!, b = pts[closed ? (i + 1) % n : Math.min(n - 1, i + 1)]!;
     const dir = (q: Pt, r: Pt): Pt => { const l = Math.hypot(r[0] - q[0], r[1] - q[1]) || 1; return [(r[0] - q[0]) / l, (r[1] - q[1]) / l]; };
-    const [u, v] = [a === p ? dir(p, b) : dir(a, p), b === p ? dir(a, p) : dir(p, b)];
+    const [u, v] = [!closed && i === 0 ? dir(p, b) : dir(a, p), !closed && i === n - 1 ? dir(a, p) : dir(p, b)];
     const t: Pt = [u[0] + v[0], u[1] + v[1]];
     const l = Math.hypot(...t) || 1;
     const k = w / 2 / Math.max(0.5, (t[0] * u[0] + t[1] * u[1]) / l);
@@ -361,7 +361,7 @@ export function noseFittings(p: NosePaint, number: string, numberMat: string, le
           on("frame", fan([[a + 0.25, y0 + 0.02], [b - 0.25, y0 + 0.02], [b - 0.25, y0 + 0.24], [a + 0.25, y0 + 0.24]]), 0.012);
           for (const d of [a - 0.09, b + 0.02]) on("rubber", ribbon([[d, 1.4], [d, 2.62]], 0.035), 0.02, 0.8);
         });
-        letter({ s, text: write, tile: (d, y, w, h) => {
+        letter({ s, text: (t, d, y, h, mat, stroke) => write(t, d, y, h, mat, stroke), tile: (d, y, w, h) => {
           on("logo", fan(tile(w, h)).map(([x, v]): Pt => [d - s * x, y + v]), 0.01);
           write("SNCF", d - s * 0.03 * w, y - 0.17 * h, h * 0.34, "white", h * 0.055);
         } });

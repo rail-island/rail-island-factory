@@ -287,15 +287,18 @@ function sideGear(k: Kit, p: CabPlace, hw: number): void {
   const R = sweepR(p.r, p.w) + 0.02;
   const X = (u: number): number => ox - u;
   for (const s of [-1, 1]) {
-    const z = (a: number, b: number): [number, number] => ord(s * a, s * b);
+    const across = (mat: string, x0: number, x1: number, y0: number, y1: number, a: number, b: number): void => {
+      const [z0, z1] = ord(s * a, s * b);
+      k.blk(mat, x0, x1, y0, y1, z0, z1);
+    };
     k.m.scope(s > 0 ? "right steps" : "left steps", () => {
       k.slab("cab", [[X(0.57), 1.43, s * (hw - 0.002)], [X(0.57), 1.05, s * (hw - 0.002)], [X(0.83), 1.05, s * (hw - 0.002)], [X(0.98), 1.43, s * (hw - 0.002)]], [0, 0, -s * 0.2]);
       k.sidePanel("plate", s, hw - 0.002, X(0.8), X(0.59), 1.09, 1.145, 0.006, 0.02);
-      k.blk("alloy", X(0.86), X(0.57), 0.985, 1.025, ...z(1.0, hw - 0.01));
-      k.blk("seam", X(0.85), X(0.58), 0.46, 1.06, ...z(0.88, 1.1));
-      k.blk("bumper", X(0.87), X(0.575), 0.62, 0.82, ...z(0.9, 1.17));
-      k.blk("bumper", X(0.875), X(0.575), 0.45, 0.59, ...z(0.9, hw - 0.005));
-      k.blk("alloy", X(0.86), X(0.585), 0.585, 0.61, ...z(0.95, hw + 0.004));
+      across("alloy", X(0.86), X(0.57), 0.985, 1.025, 1.0, hw - 0.01);
+      across("seam", X(0.85), X(0.58), 0.46, 1.06, 0.88, 1.1);
+      across("bumper", X(0.87), X(0.575), 0.62, 0.82, 0.9, 1.17);
+      across("bumper", X(0.875), X(0.575), 0.45, 0.59, 0.9, hw - 0.005);
+      across("alloy", X(0.86), X(0.585), 0.585, 0.61, 0.95, hw + 0.004);
     });
     // the flare: the photographs' outline, flat over the wheel, standing 3 cm off the cab
     const outer: Pt[] = [[0.76, 0.08], [0.7, 0.45], [0.55, 0.8], [0.36, 0.93], [-0.3, 0.93], [-0.53, 0.8], [-0.68, 0.45], [-0.705, 0.05]];
@@ -307,7 +310,7 @@ function sideGear(k: Kit, p: CabPlace, hw: number): void {
       const mid = outer.map(([x, y], j): Pt => [x * 0.45 + inner[j]![0] * 0.55, y * 0.45 + inner[j]![1] * 0.55]);
       archBand(k, "bumper", move(outer), move(inner), s, 0.86, hw + 0.022);
       archBand(k, "trim", move(mid), move(inner, 1.012), s, hw + 0.01, hw + 0.045);
-      k.blk("trim", wx - 0.7, wx - 0.668, 0.24, 1.0, ...z(0.87, hw));
+      across("trim", wx - 0.7, wx - 0.668, 0.24, 1.0, 0.87, hw);
     });
   }
 }
@@ -316,12 +319,15 @@ function sideGear(k: Kit, p: CabPlace, hw: number): void {
 function mirrors(k: Kit, ox: number, hw: number): void {
   const x = ox - 0.6;
   for (const s of [-1, 1]) {
-    const z = (a: number, b: number): [number, number] => ord(s * a, s * b);
+    const across = (mat: string, x0: number, x1: number, y0: number, y1: number, a: number, b: number): void => {
+      const [z0, z1] = ord(s * a, s * b);
+      k.blk(mat, x0, x1, y0, y1, z0, z1);
+    };
     const zt = s * (hw + 0.2);
     k.m.scope(s > 0 ? "right mirrors" : "left mirrors", () => {
       const pts: Vec3[] = [[ox - 0.86, 2.93, s * (hw - 0.09)], [x, 2.95, s * (hw + 0.13)], [x + 0.03, 2.87, zt], [x + 0.03, 2.16, zt], [x, 2.08, s * (hw + 0.13)], [ox - 0.78, 2.09, s * (hw - 0.01)]];
       for (let i = 0; i + 1 < pts.length; i++) k.rod("trim", pts[i]!, pts[i + 1]!, 0.018, 4);
-      k.blk("trim", ox - 0.84, ox - 0.73, 2.02, 2.16, ...z(hw - 0.03, hw + 0.05));
+      across("trim", ox - 0.84, ox - 0.73, 2.02, 2.16, hw - 0.03, hw + 0.05);
       for (const [y0, y1, w] of [[2.44, 2.85, 0.125], [2.17, 2.38, 0.105]] as const) {
         // the housing: rounded ahead, its glass behind
         const zc = hw + 0.19;
@@ -330,7 +336,7 @@ function mirrors(k: Kit, ox: number, hw: number): void {
         if (s < 0) ring.reverse();
         k.m.prism("trim", ring, y0, y1);
         k.m.cap("trim", ring, y0, false);
-        k.endPanel("glass", -1, x - 0.05, ...z(zc - w + 0.02, zc + w - 0.02), y0 + 0.025, y1 - 0.025, 0.006, 0.02);
+        k.endPanel("glass", -1, x - 0.05, ...ord(s * (zc - w + 0.02), s * (zc + w - 0.02)), y0 + 0.025, y1 - 0.025, 0.006, 0.02);
       }
     });
   }

@@ -267,7 +267,8 @@ function drawCar(c: Coach, unit: MdmotUnit, covered: readonly number[]): void {
   const m = c.m;
   const tip = L.length / 2;
   const btx = unit === "drivingTrailer";
-  const [body, ...rings] = volumesMdmot(L) as [Volume, ...Volume[]];
+  const volumes = volumesMdmot(L);
+  const body = volumes[0]!, rings = volumes.slice(1);
   // the passenger doors open through doorways, so an open one shows the interior (doors.ts)
   body.openings = [1, -1].flatMap((s) => L.doors.filter((d) => !d.baggage).map((d) => c.doorOpening(s, boxOf(L, d.d, DOOR_Y), DOOR_SEAM)));
   m.scope("body", () => {
@@ -643,7 +644,8 @@ function carLod(unit: MdmotUnit): { body: UnitBody; parts: LodPart[] } {
   const L = LAYOUTS[unit];
   const tip = L.length / 2;
   const motor = unit === "motorCar";
-  const [body, ...rings] = volumesMdmot(L) as [Volume, ...Volume[]];
+  const volumes = volumesMdmot(L);
+  const body = volumes[0]!, rings = volumes.slice(1);
   const crown = L.roof[L.roof.length - 1]![0];
   const place = (v: Volume) => ({ v, X: (b: number) => b - tip });
   const span = (d: Span, y: Span) => ({ x0: tip - d[1], x1: tip - d[0], y0: y[0], y1: y[1] });

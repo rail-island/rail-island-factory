@@ -99,7 +99,7 @@ class Skin {
 }
 
 /** A closed solid through convex rings of equal length: band i in `mats[i]` (or the last), both ends capped. */
-function solid(m: MeshBuilder, mats: string | readonly string[], rings: ReadonlyArray<readonly Vec3[]>, caps: readonly [string | null, string | null] | null = null): void {
+function solid(m: MeshBuilder, mats: string | readonly string[], rings: ReadonlyArray<readonly Vec3[]>, caps?: readonly [string | null, string | null]): void {
   const s = new Skin();
   const mat = (i: number): string => (typeof mats === "string" ? mats : mats[Math.min(i, mats.length - 1)]!);
   for (let i = 0; i + 1 < rings.length; i++) {
@@ -110,7 +110,7 @@ function solid(m: MeshBuilder, mats: string | readonly string[], rings: Readonly
       s.poly(mat(i), [a[k]!, a[j]!, b[j]!, b[k]!], sub(mid([a[k]!, a[j]!, b[j]!, b[k]!]), c));
     }
   }
-  const [c0, c1] = caps ?? [mat(0), mat(rings.length)];
+  const c0 = caps ? caps[0] : mat(0), c1 = caps ? caps[1] : mat(rings.length);
   const last = rings.length - 1;
   if (c0) s.poly(c0, rings[0]!, sub(mid(rings[0]!), mid(rings[1]!)));
   if (c1) s.poly(c1, rings[last]!, sub(mid(rings[last]!), mid(rings[last - 1]!)));

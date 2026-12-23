@@ -957,7 +957,10 @@ function farEngine(l: A4Livery): LodPart[] {
     { draw: (m) => m.scope("streamlined casing", () => {
       for (let k = 0; k + 1 < FAR.length; k++) {
         const [a, b] = [FAR[k]!, FAR[k + 1]!];
-        const P = (f: (typeof FAR)[number], i: 1 | 2 | 3, s = 1): Vec3 => [X(f[0]), f[i][1], s * f[i][0]];
+        const P = (f: (typeof FAR)[number], i: 1 | 2 | 3, s = 1): Vec3 => {
+          const p = i === 1 ? f[1] : i === 2 ? f[2] : f[3];
+          return [X(f[0]), p[1], s * p[0]];
+        };
         const front = k < 3, name = front ? "casing" : "paint", top = k >= 4 ? "roof" : name;
         lodPolygon(m, top, [P(a, 1, -1), P(a, 1), P(b, 1), P(b, 1, -1)], [front ? 1 : 0, 1, 0]);
         both(m, top, [P(a, 1), P(a, 2), P(b, 2), P(b, 1)], [0, 1, 1]);

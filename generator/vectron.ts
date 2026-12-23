@@ -29,7 +29,7 @@ export const BUFFERS = 18.98 / 2;
 // Marks
 
 /** The CD emblem `h` high, its left edge and foot at (u, y). */
-const cdEmblem = (name: string, mat: string, u: number, y: number, h: number): SideMark & { tris: Pt[] } => ({ name, mat, tris: emblem(u, y, h, false) });
+const cdEmblem = (name: string, mat: string, u: number, y: number, h: number): { name: string; mat: string; tris: Pt[] } => ({ name, mat, tris: emblem(u, y, h, false) });
 /** Lettering in the thin upright strokes, its left edge at u, `h` the capitals' height. */
 const words = (name: string, mat: string, text: string, u: number, y: number, h: number, w = 0.5, weight = 0.13, gap = 0.12): SideMark => ({ name, mat, tris: strokeText(text, u, y, h, w * h, gap * h, false, weight * h) });
 /** A wordmark's runs in the broad capitals, centred at u. */
@@ -140,7 +140,7 @@ export const VECTRON_LIVERIES: Readonly<Record<VectronLivery, Livery>> = {
     end: {
       louvre: "yellow",
       marks: [
-        ...wordmark("wordmark", [["|| REGIO", "red"], ["JET", "rjNavy"]], -0.25, 2.14, 0.15, { width: 0.7, weight: 0.2, slant: 0.2, gap: 0.14 }) as Array<SideMark & { tris: Pt[] }>,
+        ...wordmark("wordmark", [["|| REGIO", "red"], ["JET", "rjNavy"]], -0.25, 2.14, 0.15, { width: 0.7, weight: 0.2, slant: 0.2, gap: 0.14 }),
         number("193 205", "faint"),
       ],
     },
@@ -175,7 +175,7 @@ export const VECTRON_LIVERIES: Readonly<Record<VectronLivery, Livery>> = {
     base: "cargoBlue",
     areas: [{ mat: "cargoLight", edge: [[7.86, 2.45], [8.4, 2.45], [8.8, 2.365], [9.05, 2.365]] }],
     cabRoof: "cargoBlue", dome: "cargoBlue", fairing: "fairing",
-    end: { louvre: "white", marks: [...cargoMark(-0.235, 2.0, 0.265) as Array<SideMark & { tris: Pt[] }>, noseText("number", "white", "383 004-9", NUMBER.lat, NUMBER.y, NUMBER.h)] },
+    end: { louvre: "white", marks: [...cargoMark(-0.235, 2.0, 0.265), noseText("number", "white", "383 004-9", NUMBER.lat, NUMBER.y, NUMBER.h)] },
     marks: [
       // beside the cab door: 383 004's side is photographed on the reader's right; the other side is set the same way round its own cab
       ...[...cargoMark(2.05, 1.5, 0.62), words("wordmark", "white", "Cargo", 3.2, 1.6, 0.44, 0.55, 0.17)].map((k): SideMark => ({ ...k, side: 1 })),

@@ -346,14 +346,14 @@ export const IKARUS_PARAMS: readonly ParamSpec[] = [{
   values: [{ value: "yellow", title: "Yellow" }, { value: "bkv", title: "BKV blue" }],
 }];
 
-const ikarusLivery = <T,>(of: { yellow: T; bkv: T }, params?: ParamValues): T => of[resolveParams(IKARUS_PARAMS, params).livery === "bkv" ? "bkv" : "yellow"];
+const ikarusBkv = (params?: ParamValues): boolean => resolveParams(IKARUS_PARAMS, params).livery === "bkv";
 
 export function ikarus260Spec(params?: ParamValues): WorldBusSpec {
   return { ...highFloor({
     length: 11.0, height: 3.0,
     axles: [{ at: 2.4 }, { at: 7.8, drive: true }],
     doors: [[0.38, 1.72], [4.72, 6.06], [9.4, 10.72]],
-    livery: ikarusLivery(LIVERY_260, params),
+    livery: ikarusBkv(params) ? LIVERY_260.bkv : LIVERY_260.yellow,
   }), ...ikarus200(3.0, "260", SIDE_260) };
 }
 
@@ -363,7 +363,7 @@ export function ikarus280Spec(params?: ParamValues): WorldBusSpec {
     axles: [{ at: 2.4 }, { at: 7.8 }, { at: 14.0, drive: true }],
     doors: [[0.38, 1.72], [4.72, 6.06], [10.56, 11.88], [14.88, 16.2]],
     bodies: [[0, 9.42], [10.42, 16.5]],
-    livery: ikarusLivery(LIVERY_280, params),
+    livery: ikarusBkv(params) ? LIVERY_280.bkv : LIVERY_280.yellow,
   }), ...ikarus200(3.06, "280", SIDE_280) };
 }
 

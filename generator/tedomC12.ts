@@ -29,7 +29,7 @@ const lidFoot = (lat: number): number => edgeAt(LID, Math.abs(lat));
 
 function frontFittings(m: MeshBuilder, n: CabNose, cng: boolean): void {
   m.scope("seams", () => {
-    for (const s of [-1, 1]) lineOn(n, "seam", (s > 0 ? LID : [...LID].reverse()).slice(...(s > 0 ? [0, -1] : [1])).map(([a, y]): Pt => [s * a, y]), 0.011, 0.005);
+    for (const s of [-1, 1]) lineOn(n, "seam", (s > 0 ? LID.slice(0, -1) : [...LID].reverse().slice(1)).map(([a, y]): Pt => [s * a, y]), 0.011, 0.005);
     for (const s of [-1, 1]) lineOn(n, "seam", [[s * 0.5, FLOOR + 0.03], [s * 0.57, 0.594]], 0.011, 0.006);
   });
   // the display behind the screen's top

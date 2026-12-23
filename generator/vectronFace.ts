@@ -57,7 +57,7 @@ export interface VectronEnd {
   /** The louvres between the black bars. */
   louvre: string;
   /** Lettering on the hatch: strokes or triangles in [lat, y]. */
-  marks: ReadonlyArray<{ name: string; mat: string; tris: Pt[]; proud?: number }>;
+  marks: ReadonlyArray<{ name: string; mat: string; tris: ReadonlyArray<readonly [number, number]>; proud?: number }>;
 }
 
 /** The hatch's outline at height y. */
@@ -221,7 +221,7 @@ function fittings(m: MeshBuilder, n: CabNose, p: VectronEnd): void {
     // the two camera boxes on the ledge
     for (const lat of [-0.36, 0.36]) n.plate("rubber", lat, 2.5, [[-0.05, -0.07], [0.05, -0.07], [0.05, 0.05], [-0.05, 0.05]], 0.08, 0.09);
   });
-  p.marks.forEach((k) => m.scope(k.name, () => n.decal(k.mat, k.tris, k.proud ?? 0.004)));
+  p.marks.forEach((k) => m.scope(k.name, () => n.decal(k.mat, k.tris.map(([x, y]): Pt => [x, y]), k.proud ?? 0.004)));
 }
 
 /** A number or name in strokes on the hatch, its left edge at `lat`. */

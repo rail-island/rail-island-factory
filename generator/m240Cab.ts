@@ -172,8 +172,8 @@ export function m240Cab(m: MeshBuilder, e: number): void {
       text(n, "M240", -1.47, 1.215, 0.105, 0.5);
       text(n, "0113", -1.47 + width("M240", 0.105, 0.5) + 0.035, 1.215, 0.07);
     });
-    for (const [s, y] of [["V\u016eZ SM\u00cd B\u00ddT ZA\u0158AZEN", 1.555], ["JEN NA KONCI VLAKU", 1.475]] as const) {
-      const t = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    // without their accents: the stroke font has none
+    for (const [t, y] of [["VUZ SMI BYT ZARAZEN", 1.555], ["JEN NA KONCI VLAKU", 1.475]] as const) {
       text(n, t, -width(t, 0.05, 0.36) / 2, y, 0.05, 0.36);
     }
   });

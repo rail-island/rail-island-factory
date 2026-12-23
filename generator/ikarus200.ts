@@ -240,7 +240,8 @@ function sides(c: CityCtx, s: WorldBusSpec, side: Side): void {
     slab("repeaters", "marker", sd, 2.02, 2.1, 1.44, 1.55, 0.028);
     // the driver's side: the strips on the flaps and their joints
     if (sd < 0) {
-      for (const [a, b] of [[0.42, 1.68], [3.12, 5.0], [5.06, 7.08], ...(s.bodies ? [[10.6, 13.3]] : [[8.5, 10.6]])] as const) slab("rubbing strips", "rub", sd, a, b, 0.86, 0.885, 0.014);
+      const flaps: Array<[number, number]> = [[0.42, 1.68], [3.12, 5.0], [5.06, 7.08], s.bodies ? [10.6, 13.3] : [8.5, 10.6]];
+      for (const [a, b] of flaps) slab("rubbing strips", "rub", sd, a, b, 0.86, 0.885, 0.014);
       for (const u of [5.03, ...(s.bodies ? [11.9] : [])]) slab("panel joints", "frame", sd, u - 0.006, u + 0.006, 0.34, 1.115, 0.006);
     } else {
       // the engine's flap between the middle door and the driven axle, its two sets of louvres

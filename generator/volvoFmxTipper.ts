@@ -195,7 +195,10 @@ export function volvoFmxUnderframe(k: Kit, s: TruckSpec, p: OwnBodyPlace): void 
   });
   k.m.scope("arches", () => {
     for (const s1 of [-1, 1]) {
-      const z = (a: number, b: number): [number, number] => ord(s1 * a, s1 * b);
+      const across = (mat: string, x0: number, x1: number, y0: number, y1: number, a: number, b: number): void => {
+        const [z0, z1] = ord(s1 * a, s1 * b);
+        k.blk(mat, x0, x1, y0, y1, z0, z1);
+      };
       // a broad lip on the second steered axle's guard, then a round guard over each drive axle
       const arc = (u: number, rad: number, a0: number, a1: number, n: number): Array<[number, number]> => Array.from({ length: n + 1 }, (_, i) => {
         const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
@@ -204,9 +207,9 @@ export function volvoFmxUnderframe(k: Kit, s: TruckSpec, p: OwnBodyPlace): void 
       archBand(k, "bumper", arc(a2, R + 0.1, 34, 150, 6), arc(a2, R + 0.045, 34, 150, 6), s1, 1.05, 1.274);
       for (const u of [b1, b2]) {
         archBand(k, "bumper", arc(u, r + 0.12, 14, 166, 7), arc(u, r + 0.08, 14, 166, 7), s1, zo - 2 * w - 0.05, zo + 0.04);
-        k.blk("steel", X(u) - 0.03, X(u) + 0.03, ay + r + 0.06, p.frame - 0.01, ...z(0.38, 0.6));
+        across("steel", X(u) - 0.03, X(u) + 0.03, ay + r + 0.06, p.frame - 0.01, 0.38, 0.6);
       }
-      for (const u of [a2 + R + 0.03, b2 + r + 0.1]) k.blk("trim", X(u) - 0.03, X(u), 0.22, 0.75, ...z(zo - (u > 8 ? 2 * w : w), zo + 0.02));
+      for (const u of [a2 + R + 0.03, b2 + r + 0.1]) across("trim", X(u) - 0.03, X(u), 0.22, 0.75, zo - (u > 8 ? 2 * w : w), zo + 0.02);
     }
   });
   k.m.scope("tanks and guards", () => {
@@ -218,7 +221,14 @@ export function volvoFmxUnderframe(k: Kit, s: TruckSpec, p: OwnBodyPlace): void 
       k.m.sweep(mat, "x", ring, X(u1), ring, X(u0));
     };
     for (const s1 of [-1, 1]) {
-      const z = (a: number, b: number): [number, number] => ord(s1 * a, s1 * b);
+      const across = (mat: string, x0: number, x1: number, y0: number, y1: number, a: number, b: number): void => {
+        const [z0, z1] = ord(s1 * a, s1 * b);
+        k.blk(mat, x0, x1, y0, y1, z0, z1);
+      };
+      const keepAcross = (mat: string, x0: number, x1: number, y0: number, y1: number, a: number, b: number, rank: number): void => {
+        const [z0, z1] = ord(s1 * a, s1 * b);
+        k.keep(mat, x0, x1, y0, y1, z0, z1, rank);
+      };
       // the box between the steered axles: its cover with raised pads, the maker's name, a side marker
       const [u0, u1] = [a1 + R + 0.12, a2 - R - 0.06];
       tank("steel", s1, u0, u1, 0.5, 1.2, 1.17, 0.05);
@@ -237,12 +247,12 @@ export function volvoFmxUnderframe(k: Kit, s: TruckSpec, p: OwnBodyPlace): void 
       if (s1 > 0) for (const y of [0.62, 0.92]) k.cylX("steel", X(t1), X(cut + 0.06), y, 0.92, 0.13, 8);
       else tank("steel", s1, cut + 0.06, t1, 0.52, 1.1, 1.12, 0.03);
       // the side guard: two rails on posts
-      for (const y of [0.48, 0.84]) k.blk("alloy", X(t1 + 0.02), X(t0 - 0.06), y, y + 0.09, ...z(1.165, 1.195));
-      for (const u of [t0 + 0.1, t1 - 0.12]) k.blk("steel", X(u + 0.03), X(u - 0.03), 0.46, p.frame - 0.06, ...z(1.14, 1.168));
-      for (const u of [t0 + 0.02, t1 - 0.06]) k.blk("marker", X(u + 0.04), X(u - 0.04), 0.97, 1.02, ...z(1.13, 1.18));
-      for (const u of [t0 + 0.1, t1 - 0.12]) k.blk("chassis", X(u + 0.03), X(u - 0.03), p.frame - 0.16, p.frame - 0.06, ...z(0.35, 1.15));
-      k.keep("alloy", X(t1), X(t0), 0.48, 1.1, ...z(0.56, 1.17), 14);
-      k.keep("steel", X(u1), X(u0), 0.5, 1.2, ...z(0.56, 1.17), 12);
+      for (const y of [0.48, 0.84]) across("alloy", X(t1 + 0.02), X(t0 - 0.06), y, y + 0.09, 1.165, 1.195);
+      for (const u of [t0 + 0.1, t1 - 0.12]) across("steel", X(u + 0.03), X(u - 0.03), 0.46, p.frame - 0.06, 1.14, 1.168);
+      for (const u of [t0 + 0.02, t1 - 0.06]) across("marker", X(u + 0.04), X(u - 0.04), 0.97, 1.02, 1.13, 1.18);
+      for (const u of [t0 + 0.1, t1 - 0.12]) across("chassis", X(u + 0.03), X(u - 0.03), p.frame - 0.16, p.frame - 0.06, 0.35, 1.15);
+      keepAcross("alloy", X(t1), X(t0), 0.48, 1.1, 0.56, 1.17, 14);
+      keepAcross("steel", X(u1), X(u0), 0.5, 1.2, 0.56, 1.17, 12);
     }
   });
 }

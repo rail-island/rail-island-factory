@@ -84,7 +84,7 @@ const ROOF_240: Volume = {
 const [SILL, HEAD, BAR] = [1.935, 2.895, 2.44];
 const SALOON = [-2.92, -1.39, 0.155, 1.695, 4.29, 5.805].map((x): [number, number] => [x, x + 1.125]);
 /** The passenger doors: the leaf's box, its light, the side its hinges are on. */
-const DOORS = [{ x: [-4.04, -3.3], light: [-3.96, -3.42], from: "low" }, { x: [3.13, 3.87], light: [3.21, 3.75], from: "high" }] as const;
+const DOORS: ReadonlyArray<{ x: readonly [number, number]; light: readonly [number, number]; from: "low" | "high" }> = [{ x: [-4.04, -3.3], light: [-3.96, -3.42], from: "low" }, { x: [3.13, 3.87], light: [3.21, 3.75], from: "high" }];
 const DOOR_Y: [number, number] = [1.17, 2.98];
 const LIGHT_Y: [number, number] = [1.955, 2.885];
 const SEAM = 0.022;

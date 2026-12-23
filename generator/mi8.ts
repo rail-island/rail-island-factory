@@ -21,7 +21,7 @@ import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.t
 import type { Vec3 } from "./meshCore.ts";
 import { airframePalette } from "./airframeKit.ts";
 import { annulus, axleY, body, circle, fan, fanTris, lerp, plate, rod, unit, wing, type P2, type Sec, type Station } from "./airframeShapes.ts";
-import { airLod, lodAxleWheel, lodBar } from "./lodAir.ts";
+import { airLod, lodAxleWheel, lodBar, type AirWingStation } from "./lodAir.ts";
 import { LOD_GLASS, lodPolygon } from "./lodKit.ts";
 import { blurDisc, lodBlurDisc, spinClip, type DroopNode } from "./propellers.ts";
 import { ROTOR_PERIOD, type RotorSpec } from "./rotorKit.ts";
@@ -751,7 +751,7 @@ export function mi8(s: RotorSpec): MeshBuilder {
 
 const ccwRect = (cx: number, hx: number, hz: number): Ring => [[cx + hx, -hz], [cx - hx, -hz], [cx - hx, hz], [cx + hx, hz]];
 /** The stabilizer's half span, its chord from the boom to the tip. */
-const STAB = [{ s: 0.1, lead: X(14.95), chord: 0.9, thick: 0.1, mid: 2.5 }, { s: 1.85, lead: X(15.12), chord: 0.62, thick: 0.06, mid: 2.47 }] as const;
+const STAB: readonly AirWingStation[] = [{ s: 0.1, lead: X(14.95), chord: 0.9, thick: 0.1, mid: 2.5 }, { s: 1.85, lead: X(15.12), chord: 0.62, thick: 0.06, mid: 2.47 }];
 
 /** The five-blade head: the barrel under its oil tank, a hinge block, damper and pitch grip a blade, the links up from the turning swashplate. */
 function drawHead(m: MeshBuilder, s: RotorSpec, lv: Paint, droops: DroopNode[], [mx, my]: Vec3): void {

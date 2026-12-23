@@ -362,7 +362,7 @@ function extras(c: CityCtx): void {
   for (const u of SCENI.axles) axleHousing(c, u, 0.6, 0.6, 1.1);
   mirrors(c);
   // the bands from afar
-  c.d.lod.doors.length = 0;
+  c.d.lod.doors.splice(0);
   for (const sd of [-1, 1]) {
     c.d.sidePaint(sd, "blue", [c.tail, c.nose], [S0 - 0.02, S1 + 0.02]);
     c.d.sidePaint(sd, "body", [c.tail, c.x(WHITE)], [S1 + 0.02, SCENI.eave]);

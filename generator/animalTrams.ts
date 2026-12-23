@@ -1196,7 +1196,7 @@ function bobtailBody(m: MeshBuilder): void {
       // the iron rail the reins are laid over
       const rail = offsetPlan(B_DASH, -0.02).map(([px, z]) => [px, 1.6, z] as Vec3);
       rods(m, "iron", rail, 0.014, 5);
-      for (const k of [0, 3, 7, 11, rail.length - 1]) if (rail[k]) m.rod("iron", [rail[k]![0], 1.5, rail[k]![2]], rail[k]!, 0.012, 4);
+      for (const k of [0, 3, 7, 11, rail.length - 1]) if (k < rail.length) m.rod("iron", [rail[k]![0], 1.5, rail[k]![2]], rail[k]!, 0.012, 4);
     });
     brakeStaff(m, B.dash - 0.12, 0.5, floor, 1.8);
   });

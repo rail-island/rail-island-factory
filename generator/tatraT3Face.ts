@@ -156,7 +156,7 @@ export class T3End {
     const us = [1, ...[1, 2, 3, 4, 5, 6].map((i) => 1 + i / 6), 3];
     const so = this.s.soffit;
     if (so) m.scope("visor", () => {
-      const cs = [0, 1, 2, 3, 4].map((i) => i / 4).concat([1, 2, 3, 4, 5, 6].map((i) => 1 + i / 6), 3);
+      const cs = [...[0, 1, 2, 3, 4].map((i) => i / 4), ...[1, 2, 3, 4, 5, 6].map((i) => 1 + i / 6), 3];
       const all = [...cs.slice(1).map((u) => -u).reverse(), ...cs];
       for (let i = 0; i + 1 < all.length; i++) {
         const [a, b, c, d] = [n.at(all[i]!, so[0]).p, n.at(all[i + 1]!, so[0]).p, n.at(all[i + 1]!, so[1]).p, n.at(all[i]!, so[1]).p];
@@ -195,8 +195,8 @@ export class T3End {
     // (every edge inside a grid row costs its whole row)
     const over: Array<[string, number]> = [];
     for (const [mat, y0] of [[p.upper, p.sill ? p.sill[0] : p.beltTop], [p.visor, g1 + 0.075], [p.roof, mid + 0.225]] as const)
-      if (over[over.length - 1]?.[0] !== mat) over.push([mat, y0]);
-    const out: NoseLayer[] = [band(p.belt, s.bumper[0], p.beltTop), ...over.map(([mat, y0], i) => band(mat, y0, over[i + 1]?.[1] ?? 9, i ? `${mat} top` : `${mat} upper`))];
+      if (!over.length || over[over.length - 1]![0] !== mat) over.push([mat, y0]);
+    const out: NoseLayer[] = [band(p.belt, s.bumper[0], p.beltTop), ...over.map(([mat, y0], i) => band(mat, y0, i + 1 < over.length ? over[i + 1]![1] : 9, i ? `${mat} top` : `${mat} upper`))];
     if (p.sideTop > p.beltTop + 1e-6)
       out.push({ mat: p.belt, name: `${p.belt} side`, where: { side: true, y: [p.beltTop, p.sideTop] }, inside: (q) => q.y >= p.beltTop - 0.01 && q.y < p.sideTop && q.d >= 0.7 + 0.8 * (q.y - p.beltTop) });
     if (p.sill) out.push(band(p.sill[1], p.beltTop, p.sill[0], "sill"));

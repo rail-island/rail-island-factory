@@ -84,12 +84,26 @@ function rounded(b: Box, r: number, n = 3): Pt[] {
 const inset = (b: Box, d: number): Box => ({ x0: b.x0 + d, y0: b.y0 + d, x1: b.x1 - d, y1: b.y1 - d });
 
 /** The convex polygon `poly` cut to lo <= axis value <= hi. */
-function clip<T extends number[]>(poly: T[], axis: number, lo: number, hi: number): T[] {
-  const cut = (ring: T[], h: number, sign: number): T[] => ring.flatMap((a, i) => {
+function clip(poly: Pt[], axis: 0 | 1, lo: number, hi: number): Pt[] {
+  const cut = (ring: Pt[], h: number, sign: number): Pt[] => ring.flatMap((a, i): Pt[] => {
     const b = ring[(i + 1) % ring.length]!;
-    const [da, db] = [sign * (a[axis]! - h), sign * (b[axis]! - h)];
+    const [da, db] = [sign * (a[axis] - h), sign * (b[axis] - h)];
     const out = da >= -1e-9 ? [a] : [];
-    if ((da > 1e-9 && db < -1e-9) || (da < -1e-9 && db > 1e-9)) out.push(a.map((v, k) => v + (da / (da - db)) * (b[k]! - v)) as T);
+    const f = da / (da - db);
+    if ((da > 1e-9 && db < -1e-9) || (da < -1e-9 && db > 1e-9)) out.push([a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1])]);
+    return out;
+  });
+  return cut(cut(poly, lo, 1), hi, -1);
+}
+
+/** The convex polygon `poly` in space cut to lo <= y <= hi. */
+function clipLevel(poly: Vec3[], lo: number, hi: number): Vec3[] {
+  const cut = (ring: Vec3[], h: number, sign: number): Vec3[] => ring.flatMap((a, i): Vec3[] => {
+    const b = ring[(i + 1) % ring.length]!;
+    const [da, db] = [sign * (a[1] - h), sign * (b[1] - h)];
+    const out = da >= -1e-9 ? [a] : [];
+    const f = da / (da - db);
+    if ((da > 1e-9 && db < -1e-9) || (da < -1e-9 && db > 1e-9)) out.push([a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]);
     return out;
   });
   return cut(cut(poly, lo, 1), hi, -1);
@@ -252,15 +266,15 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
       for (let j = 0; j + 1 < roofLine.length; j++) {
         const [a, b] = [roofLine[j]!, roofLine[j + 1]!];
         const nn: Pt = [b[1] - a[1], a[0] - b[0]];
-        const at = (x: number, p: Pt, d: number): Vec3 => {
-          const n = roofN[p === a ? j : j + 1]!;
+        const at = (x: number, k: 0 | 1, d: number): Vec3 => {
+          const p = roofLine[j + k]!, n = roofN[j + k]!;
           return [c.X(x), p[1] + n[1] * d, (p[0] * lerp(body.plan, x)) / hw0 + n[0] * d];
         };
-        const P = (x: number, p: Pt): Vec3 => at(x, p, proud);
-        m.facets(mat, [P(xs[i]!, a), P(xs[i + 1]!, a), P(xs[i + 1]!, b), P(xs[i]!, a), P(xs[i + 1]!, b), P(xs[i]!, b)], [0, nn[1], nn[0]]);
+        const P = (x: number, k: 0 | 1): Vec3 => at(x, k, proud);
+        m.facets(mat, [P(xs[i]!, 0), P(xs[i + 1]!, 0), P(xs[i + 1]!, 1), P(xs[i]!, 0), P(xs[i + 1]!, 1), P(xs[i]!, 1)], [0, nn[1], nn[0]]);
         // its two edges down to the skin
-        const Q = (x: number, p: Pt): Vec3 => at(x, p, -0.002);
-        for (const [x, e] of [[x0, -1], [x1, 1]] as const) if (Math.abs(x - xs[e < 0 ? i : i + 1]!) < 1e-9) m.facets(mat, [P(x, a), P(x, b), Q(x, b), P(x, a), Q(x, b), Q(x, a)], [e, 0, 0]);
+        const Q = (x: number, k: 0 | 1): Vec3 => at(x, k, -0.002);
+        for (const [x, e] of [[x0, -1], [x1, 1]] as const) if (Math.abs(x - xs[e < 0 ? i : i + 1]!) < 1e-9) m.facets(mat, [P(x, 0), P(x, 1), Q(x, 1), P(x, 0), Q(x, 1), Q(x, 0)], [e, 0, 0]);
       }
   };
 
@@ -428,11 +442,11 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
               const q = A.r[j]!;
               if (Math.abs(p[0] - q[0]) < 1e-9 && Math.abs(p[1] - q[1]) < 1e-9) return;
               const quad: Vec3[] = [[A.x, p[1], p[0]], [A.x, q[1], q[0]], [B.x, B.r[j]![1], B.r[j]![0]], [B.x, B.r[i]![1], B.r[i]![0]]];
-              const cut = clip(quad, 1, y0, y1);
+              const cut = clipLevel(quad, y0, y1);
               if (cut.length > 2) m.facets(mat, fan(cut), [0.2 * e, (p[1] + q[1]) / 2 - 2.6, (p[0] + q[0]) / 2]);
             });
           }
-          const face = clip(last.r.map(([z, y]): Vec3 => [last.x, y, z]), 1, y0, y1);
+          const face = clipLevel(last.r.map(([z, y]): Vec3 => [last.x, y, z]), y0, y1);
           if (face.length > 2) m.facets(mat, fan(face), [e, 0, 0]);
         }
       });

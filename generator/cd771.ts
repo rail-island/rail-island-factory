@@ -29,12 +29,12 @@ export interface Cd771Livery extends Cd771BodyLook, Cd771UnderLook {
 
 const C = (hex: string, roughness = 0.5) => paint(hex, roughness);
 /** A paint with the darker shade its seams are drawn in and the one a sloped lid gathers. */
-const shades = (name: string, hex: string, seam: string, dim = hex) => ({ [name]: C(hex), [`${name}Seam`]: C(seam), [`${name}Dim`]: C(dim) });
+const shades = (name: string, hex: string, seam: string, dim = hex): Record<string, MaterialSpec> => ({ [name]: C(hex), [`${name}Seam`]: C(seam), [`${name}Dim`]: C(dim) });
 
 const GREEN_CREAM: Band[] = [[DECK, 2.945, "green"], [2.945, 3.545, "cream"], [3.545, EAVE, "green"]];
 const RED_YELLOW: Band[] = [[DECK, 2.1, "red"], [2.1, 2.74, "yellow"], [2.74, EAVE, "red"]];
 
-export const CD771_LIVERIES = {
+export const CD771_LIVERIES: Readonly<Record<"cd771" | "cd771No235" | "cd771No421", Cd771Livery>> = {
   cd771: {
     title: "CD 771",
     source: "cd 771",
@@ -80,7 +80,7 @@ export const CD771_LIVERIES = {
     lampRim: "trim", handle: "redSeam",
     endPlate: "frameGrey", sill: "frameGrey", sillSeam: "frameSeam", wing: "frameGrey", rail: "rail", middleRail: false, gangway: false, bufferRim: "roofGrey", boards: ["boardDark", "boardPale"],
   },
-} as const satisfies Record<string, Cd771Livery>;
+};
 
 /** The fittings every livery shares; a livery overrides what its photograph shows in another shade. */
 const SHARED: Record<string, MaterialSpec> = {
