@@ -417,6 +417,8 @@ export interface SingleArmSpec {
   upper?: number;
   /** The arms' paint (the lower and upper arms, their shaft, knee and push rod; default "pantograph", as the base and head): the Acela's red. */
   armMat?: string;
+  /** The upper arms' own paint (default `armMat`): the OBB 1012's grey ones over a red lower arm. */
+  upperMat?: string;
 }
 /**
  * The single-arm "half pantograph" (cd163.ts's, sized to fit): an A-frame lower
@@ -478,7 +480,7 @@ function singleArmAt(m: MeshBuilder, p: SingleArmSpec, lift: number): void {
     const knee = ngon(8, 0.05, 0, kx, ky + 0.005);
     m.sweep(arm, "z", knee, -0.08, knee, 0.08);
     m.scope("upper arms", () => {
-      for (const s of [-1, 1]) m.rod(arm, [kx, ky + 0.02, s * 0.04], [hx, headY, s * 0.32], 0.026);
+      for (const s of [-1, 1]) m.rod(p.upperMat ?? arm, [kx, ky + 0.02, s * 0.04], [hx, headY, s * 0.32], 0.026);
     });
   });
   collectorHead(m, hx, headY);
