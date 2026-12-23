@@ -40,7 +40,7 @@ const SPECS: Record<string, (p: ParamValues) => { lob: number; axles: number[]; 
   "proc-vehicle-cd-812": () => ({ lob: 14.47, axles: [(3.35 - 7.5) * K812, (11.6 - 7.5) * K812], radii: [0.42] }),
   "proc-vehicle-cd-843": (p) => ({ lob: 25.2, axles: [-9.8, -7.4, 7.4, 9.8], radii: p.unit === "trailer" || p.unit === "drivingTrailer" ? [0.42] : [0.46] }),
   "proc-vehicle-csd-m131": () => ({ lob: 12.1, axles: [(2.3 - 5.85) * K131, (9.0 - 5.85) * K131], radii: [0.45] }),
-  "proc-vehicle-csd-m240": () => ({ lob: 18.5, axles: [-6.183 - 1.0, -6.183 + 1.0, 6.183 - 1.05, 6.183 + 1.05], radii: [0.45] }),
+  "proc-vehicle-csd-m240": () => ({ lob: 18.5, axles: [-7.5, -5.2, 5.2, 7.5], radii: [0.45] }),
   "proc-vehicle-csd-m296": () => ({ lob: 24.79, axles: [-9.8, -7.4, 7.4, 9.8], radii: [0.46, 0.42] }),
 };
 
@@ -266,9 +266,10 @@ describe("Czech diesel railcars from vlakosimdb", () => {
 
   it("matches the annotated native landmarks of each default car", () => {
     // the rows the model departs from on purpose, documented in assets/<folder>/COMPARISON.md
-    const known = new Set(["proc-vehicle-cd-810 S06", "proc-vehicle-cd-810 S07", "proc-vehicle-cd-810 S10", "proc-vehicle-cd-810 F06", "proc-vehicle-cd-810 F07", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", "proc-vehicle-cd-812 S08", "proc-vehicle-cd-812 S11", "proc-vehicle-csd-m240 S04"]);
-    // the 810 follows its photographs where the 0.1 m drawing differs (docs/models/czech-dmus.md)
-    const limits: Record<string, number> = { "proc-vehicle-cd-810": 2.0, "proc-vehicle-cd-812": 0.3, "proc-vehicle-cd-843": 0.2, "proc-vehicle-csd-m131": 0.4, "proc-vehicle-csd-m240": 0.5, "proc-vehicle-csd-m296": 0.5 };
+    const known = new Set(["proc-vehicle-cd-810 S06", "proc-vehicle-cd-810 S07", "proc-vehicle-cd-810 S10", "proc-vehicle-cd-810 F06", "proc-vehicle-cd-810 F07", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", "proc-vehicle-cd-812 S08", "proc-vehicle-cd-812 S11", ...["S03", "S04", "S05", "S08", "S09", "F01", "F02"].map((row) => `proc-vehicle-csd-m240 ${row}`)]);
+    // the 810 and the M 240 follow their photographs where the 0.1 m drawing differs (docs/models/czech-dmus.md);
+    // each row left out says in the landmarks' note what the photographs show instead
+    const limits: Record<string, number> = { "proc-vehicle-cd-810": 2.0, "proc-vehicle-cd-812": 0.3, "proc-vehicle-cd-843": 0.2, "proc-vehicle-csd-m131": 0.4, "proc-vehicle-csd-m240": 2.2, "proc-vehicle-csd-m296": 0.5 };
     expect(DMU_COMPARED.map((d) => d.id)).toEqual(CZ_DMUS.map((d) => d.id));
     for (const d of DMU_COMPARED) {
       const rows = compare(d);
