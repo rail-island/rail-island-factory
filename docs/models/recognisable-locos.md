@@ -60,7 +60,26 @@ the rear one by the catalog's rule (the photographs show either); no small lette
 
 ## sbb-ae66
 
-Not redrawn yet.
+`generator/sbbAe66.ts`, `test/face-sbb-ae66.test.ts`, `assets/sbb-ae66/`. Lettering and window helpers come from
+`generator/sbbBoFace.ts`, the face does not. `green` is the cantonal engine 11411 "Zug", `red` is 11470 (Brugg) of the plain series.
+
+- **Face**: its own, wide and round: a soft vee (0.27 m per metre) with 0.33 m corners under a low domed roof, two windscreens and
+  a **slim curved pane in each corner** (0.22 m wide) under a small brow; lamps in round drums, the third high between the
+  windscreens with a white signal lamp and the number plate below it. A riveted hatch at the viewer's right, a slanting handrail at
+  the left, a belt rail in three lengths, a thin tread at the foot with the shunter's board at the left.
+- **Chrome** (green only): a winged shield, the **band** round the face and along both sides, and **two shorter wings** under it on
+  the face. The red unit has the bare shield with a metal rim, wipers from below instead of above, a white line over a grey-brown sill.
+- **Side**: louvre and window in turn, **four of each, mirrored about the arms** (Zug: a blue bar on silver, the name in an arc
+  above); the red unit's arms are off and only their holes are left. SBB and FFS, the number and the plates in the middle, the door
+  with two tall handrails and steps at the right end.
+- **Running gear**: two **three-axle bogies**, pivots 8.70 m apart, 2 x 2.15 m wheelbase, spoked wheels 1.26 m; round bolted cases on
+  the outer axles, in the middle a long leaf spring in a cast box with three holes. The deep apron folds back below the corners and
+  is cut up in an arc for the first axle.
+- **Roof**: two double-armed lozenge pantographs on ribbed insulators lying across the roof, two arched resistor hoods over open
+  grids, the main switch between them, a copper line on posts, a raised kerb along each edge.
+
+The lower lamps use the pale `lampTail` lens of the Re 6/6. Simplified or guessed: the brake resistors' and switch's small parts, the
+brake gear between the wheels, the far roof side; the apron follows the photographs where the type sketch shows its foot 0.2 m further forward.
 
 ## sbb-ce68
 
