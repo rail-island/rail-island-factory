@@ -342,6 +342,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-csd-m240": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its rounded ends, wrapping windscreens, domed lamps, ivory and red paint and new bogies." },
   ],
+  "proc-vehicle-csd-m296": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild two different ends as on the real cars, the big round roof lamp, paired lower lamps, slatted intakes, roof gear and bogies." },
+  ],
   "proc-vehicle-csd-t679-0": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as T 679.019, with its rounded nose, wrap-round cab windows, cream cab, curved point and brown band." },
     { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "The red tail lamps should light in the game again." },
