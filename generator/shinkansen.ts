@@ -164,8 +164,8 @@ export interface ShinkansenSeries {
   windowFrameMat?: string;
   /** The door leaf's window rounded at this corner radius (with `doorGlassW`; half its width makes a porthole: the ICE T's). */
   doorGlassR?: number;
-  /** A tilting train's section: the skirt top's and the bottom's half widths over W (default 0.97 and 0.9: the side tucked in under the belly) and the roof arc's superellipse power (default 2). */
-  tiltSection?: { wa: number; wl: number; roofPower?: number };
+  /** A tilting train's section: the skirt top's and the bottom's half widths over W (default 0.97 and 0.9: the side tucked in under the belly) and the roof arc's superellipse power (default 2); `tucked`: the doors and panels below the belly follow the side in (SliceBody.tucked). */
+  tiltSection?: { wa: number; wl: number; roofPower?: number; tucked?: true };
   bogieCentres: number;
   wheelR: number;
   wheelbase: number;
@@ -603,6 +603,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     spec: {
       length: L, W: s.W, Y: s.Y, S: s.S, C: s.C, lean: s.lean, arc: s.arc ?? 8, B: s.B, wl: s.W * (s.tiltSection?.wl ?? 0.9), A: s.A, wa: s.W * (s.tiltSection?.wa ?? 0.97),
       ...(s.tiltSection?.roofPower !== undefined ? { roofPower: s.tiltSection.roofPower } : {}),
+      ...(s.tiltSection?.tucked ? { tucked: true as const } : {}),
       ...(end && !s.flatCab && !s.cabFace ? { front: s.nose, ...(s.single ? { rear: s.nose } : {}) } : {}),
       ...(end && s.flatCab && s.cabNose ? { front: s.cabNose, ...(s.single ? { rear: s.cabNose } : {}) } : {}),
       // a crown rising behind a cab face: a nose of the body's full plan whose crown table ends past the join

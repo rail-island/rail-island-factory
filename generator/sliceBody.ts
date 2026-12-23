@@ -45,6 +45,8 @@ export interface SliceBody {
    * larger a flatter roof with tighter corners (the Superliner's).
    */
   arcPower?: number;
+  /** Panels, doors and lettering below the belly follow the side in to the skirt's top (default none: they keep the line of the side above it): the CR200J's drum-shaped cars. */
+  tucked?: true;
   /** Where the slices stand, ascending from 0 to the length. */
   stations: number[];
 }
@@ -52,6 +54,7 @@ export interface SliceBody {
 /** The side's z at height y between the belly and the shoulder of the slice at d. */
 const sideZ = (b: SliceBody, d: number, y: number): number => {
   const [Y, S, w] = [b.Y(d), b.S(d), b.w(d)];
+  if (b.tucked && y < Y) return w - ((w - b.wa(d)) * (Y - y)) / Math.max(1e-6, Y - b.A(d));
   return w * (1 - ((1 - b.lean) * (y - Y)) / Math.max(1e-6, S - Y));
 };
 
@@ -136,7 +139,7 @@ export function drawShell(m: MeshBuilder, b: SliceBody, X: (d: number) => number
 /** The side at height y (belly <= y <= shoulder) of the slice at d on side s: its z and outward normal. */
 export function sideAt(b: SliceBody, d: number, y: number, s: number): { z: number; n: Vec3 } {
   const [Y, S, w] = [b.Y(d), b.S(d), b.w(d)];
-  const lean = (w * (1 - b.lean)) / (S - Y);
+  const lean = b.tucked && y < Y ? (b.wa(d) - w) / Math.max(1e-6, Y - b.A(d)) : (w * (1 - b.lean)) / (S - Y);
   return { z: s * sideZ(b, d, y), n: norm([0, lean, s]) };
 }
 
