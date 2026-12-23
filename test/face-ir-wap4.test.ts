@@ -83,6 +83,13 @@ describe.each(["rajdhani", "shatabdi"])("IR WAP-4 %s", (livery) => {
     }
   });
 
+  it.runIf(livery === "shatabdi")("paints the cab sides and the upper body in the yellow of the face's top", () => {
+    const { json, bin } = parseGlb(glb);
+    const colours = (mat: string) => new Set(collectTriangles(json, bin).filter((t) => t.material === mat).map((t) => String(t.color)));
+    expect(colours("cream").size).toBe(1);
+    expect(colours("cream")).toEqual(colours("accent"));
+  });
+
   it("has no flicker and no holes in its body", () => {
     expect(findCoplanarOverlaps(glb)).toEqual([]);
     const { json, bin } = parseGlb(glb);

@@ -78,9 +78,9 @@ interface Livery {
 const LIVERIES: Record<string, Livery> = {
   // Arakkonam 22829: red, the yellow stripe on the cabs, a fluorescent red one along the machine room
   rajdhani: { title: "Rajdhani red", number: "22829", body: "#cb1a2d", accent: "#f2b418", skirt: "#4b5157", letter: "#f5bd1d", bolt: "#f9c312", rail: "#b3152a", iron: "#a51327", roof: "#a4a8a5" },
-  // Arakkonam 22726: the face dark blue, pale yellow round the windscreens, the cab sides cream; the
-  // machine room is not photographed (described as dark blue and cream with the fluorescent red stripe)
-  shatabdi: { title: "Shatabdi blue", number: "22726", body: "#2f3b7c", accent: "#dccf86", upper: 2.86, cabSide: "#ddd6c6", skirt: "#1b2150", letter: "#f0a92e", bolt: "#ece07c", rail: "#cdbf76", iron: "#232843", roof: "#a4a8a5" },
+  // Arakkonam 22726: the face dark blue, pale yellow round the windscreens and on the cab sides; the
+  // machine room is not photographed (described as dark blue and cream, taken as the same yellow, with the fluorescent red stripe)
+  shatabdi: { title: "Shatabdi blue", number: "22726", body: "#2f3b7c", accent: "#dccf86", upper: 2.86, cabSide: "#dccf86", skirt: "#1b2150", letter: "#f0a92e", bolt: "#ece07c", rail: "#cdbf76", iron: "#232843", roof: "#a4a8a5" },
 };
 
 export const WAP4_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(LIVERIES).map(([k, v]) => [k, v.title])))];
