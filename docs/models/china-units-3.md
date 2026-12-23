@@ -48,7 +48,7 @@ slope, cab shell 4.7 m deep, slanted lamp units, the swirl by "CRH") as one char
 skirts, sleeper band, doors, roof and bogies, `cnCrh1e.ts` the paint and the train: end cars 28.25 m, others 26.6 m
 (428.9 m for sixteen), a folded pantograph on car 2 and a raised one on the last but one. All was measured with
 cameras fitted to the six photographs together (1 - 3 px); they show the right side only, the left mirrors it.
-Triangles: end car 14,711, sleeper 9,072, distant 98 / 90. `test/cnCrh1eNose.test.ts` holds the face.
+Triangles: end car 14,923, sleeper 9,296, distant 98 / 90. `test/cnCrh1eNose.test.ts` holds the face.
 
 ## The CRH2E's body
 

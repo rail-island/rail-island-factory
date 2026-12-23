@@ -5,7 +5,7 @@
 // and the train here. Measured on the six photographs in assets/cr-crh1e/ (SOURCES.md); see
 // docs/models/china-units-3.md, "The CRH1E's body".
 // Published: 428.9 m for sixteen cars (end cars 28.25 m, intermediate cars 26.6 m as the CRH1A's),
-// 3.328 m wide (3.27 m in the gauge), 4.04 m high; 10M6T, 11,000 kW, 250 km/h.
+// 3.328 m wide (drawn 3.256 m in the gauge), 4.04 m high; 10M6T, 11,000 kW, 250 km/h.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";

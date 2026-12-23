@@ -17,8 +17,8 @@ import { HEXIE } from "./cnCrh3c.ts";
 
 type At = (d: number) => number;
 
-/** The cars' section over the skirts' seam: half width (3.328 m drawn 3.27 m inside the gauge), belly, gutter, crown, the seam. */
-export const BODY = { W: 1.635, Y: 1.64, S: 3.43, C: 4.04, lean: 0.972, B: 0.97, A: 0.98, wa: 0.957, wl: 0.956, arc: 8, roofPower: 2.35 } as const;
+/** The cars' section over the skirts' seam: half width (3.328 m drawn 3.256 m, its doors and lettering inside the gauge), belly, gutter, crown, the seam. */
+export const BODY = { W: 1.628, Y: 1.64, S: 3.43, C: 4.04, lean: 0.972, B: 0.97, A: 0.98, wa: 0.957, wl: 0.956, arc: 8, roofPower: 2.35 } as const;
 /** The skirts under it [y, half width]. */
 export const SKIRT: readonly Pt[] = [[0.98, BODY.W * BODY.wa], [0.7, 1.54], [0.42, 1.505]];
 /** The seam between the cab's shell and the coach body, d behind the tip. */
