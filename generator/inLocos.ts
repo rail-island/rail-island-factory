@@ -1,7 +1,7 @@
 // Indian locomotives. The road diesels on the hood unit kit (usHoodKit.ts),
 // each drawn on its own from photographs: the ALCO WDM-2 (inWdm2.ts), the EMD
 // WDP-4D (inWdp4d.ts) and the GE WDG-4G (inWdg4g.ts). The electrics on the box locomotive kit
-// (worldLocoKit.ts): the WAM-4, WAP-4, WAP-7 / WAG-9 and WAP-5; the twin
+// (worldLocoKit.ts): the WAM-4, WAP-7 / WAG-9 and WAP-5; the WAP-4 on its own body (inWap4.ts); the twin
 // WAG-12B drawn on its own (inWag12b.ts). Broad-gauge bodies on the 3.3 m gauge ("us").
 // See docs/models/india-trains.md.
 
