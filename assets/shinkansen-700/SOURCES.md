@@ -20,6 +20,13 @@ Used for: JR Central's 700 and the 923 Doctor Yellow: the duck-bill nose, the wh
 | `photo-jr-central-shinkansen-700-c1.jpg` | JR Central Shinkansen 700 C1.jpg | https://commons.wikimedia.org/wiki/File:JR_Central_Shinkansen_700_C1.jpg | spaceaero2 | CC BY-SA 3.0 | head-on front: face width at each height, the windscreen, the slit headlights, the beak and its lower lip |
 | `photo-700e131-7237013.jpg` | 700系E13編成1号車（723−7013）.jpg | https://commons.wikimedia.org/wiki/File:700%E7%B3%BBE13%E7%B7%A8%E6%88%901%E5%8F%B7%E8%BB%8A%EF%BC%88723%E2%88%927013%EF%BC%89.jpg | Santetsu | CC BY 4.0 | the beak and the cab hump in profile (the same body in a special livery) |
 | `photo-jrc-700-series-c37.jpg` | JRC 700 series C37.jpg | https://commons.wikimedia.org/wiki/File:JRC_700_series_C37.jpg | Mitsuki-2368 | CC BY-SA 3.0 | front three-quarter: the beak and its crease, the face over it, the windscreen and side panes, the slit headlights, the band ends |
+| `photo-700.jpg` | ありがとう700系 先頭側面.jpg | https://commons.wikimedia.org/wiki/File:%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86700%E7%B3%BB_%E5%85%88%E9%A0%AD%E5%81%B4%E9%9D%A2.jpg | Wikimizuki | CC BY-SA 4.0 | the nose side-on: its outline, the side pane, the grey lip, the skirt panels and the step pod |
+| `photo-series-700-723-53-last-run.jpg` | Series 700 723-53 LAST RUN.jpg | https://commons.wikimedia.org/wiki/File:Series_700_723-53_LAST_RUN.jpg | Wikimizuki | CC BY-SA 4.0 | car 1 from ahead: the nose, windscreen and lamps, the crew door and its handrails |
+| `photo-jrw-type923-3001.jpg` | JRW Type923-3001.jpg | https://commons.wikimedia.org/wiki/File:JRW_Type923-3001.jpg | MaedaAkihiko | CC BY-SA 4.0 | the 923's car 1 from the side: windows, doors, bands and skirt |
+| `photo-jrw-type923-3002.jpg` | JRW Type923-3002.jpg | https://commons.wikimedia.org/wiki/File:JRW_Type923-3002.jpg | MaedaAkihiko | CC BY-SA 4.0 | the 923's car 2 from the side: windows, the pantograph and its shields |
+| `photo-923-3002-panta.jpg` | 923-3002 Panta.jpg | https://commons.wikimedia.org/wiki/File:923-3002_Panta.jpg | Santetsu | CC BY 4.0 | the 923's pantograph, insulator cover and shields |
+| `photo-type923-3004-wheel.jpg` | Type923-3004 Wheel.jpg | https://commons.wikimedia.org/wiki/File:Type923-3004_Wheel.jpg | MaedaAkihiko | CC BY-SA 4.0 | the bogie: frame, axle boxes, springs, dampers and the skirt's opening |
+| `photo-jrc-shinkansen-series-700-c55-sets-725-654.jpg` | JRC Shinkansen Series 700 C55 sets 725-654.jpg | https://commons.wikimedia.org/wiki/File:JRC_Shinkansen_Series_700_C55_sets_725-654.jpg | Scfema | CC BY-SA 3.0 | a pantograph car of C55: windows, doors, louvres, covers and shields |
 
 ## Published figures
 
