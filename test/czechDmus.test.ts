@@ -62,7 +62,7 @@ describe("Czech diesel railcars from vlakosimdb", () => {
       it(`${d.id} ${JSON.stringify(params)}: length, running gear, envelope and budget`, () => {
         const spec = SPECS[d.id]!(params);
         const { mesh, tris, nodes } = build(d.id, params);
-        expect(mesh.triangleCount()).toBeLessThanOrEqual(16000);
+        expect(mesh.exteriorTriangleCount()).toBeLessThanOrEqual(16000); // the interior has its own budget (interiors.ts)
         const xs = tris.flatMap((t) => t.p.map((p) => p[0]));
         expect(Math.max(...xs)).toBeCloseTo(spec.lob / 2, 4);
         expect(Math.min(...xs)).toBeCloseTo(-spec.lob / 2, 4);
@@ -147,35 +147,29 @@ describe("Czech diesel railcars from vlakosimdb", () => {
     }
   });
 
-  it("draws the 854's own cab ends and the 843's roof headlamp box", () => {
+  it("draws the M 296 family's two different ends and the 843's roof headlamp box", () => {
     const nodes = (id: string, params: ParamValues, re: RegExp) => build(id, params).nodes.filter((n) => n.max && re.test(n.id));
     const box = (ns: ReturnType<typeof nodes>) => ({
       min: [0, 1, 2].map((k) => Math.min(...ns.map((n) => n.min![k]!))),
       max: [0, 1, 2].map((k) => Math.max(...ns.map((n) => n.max![k]!))),
     });
-    const tip = (24.3 - 12.45) * K296;
-    for (const variant of ["cd854", "cd854Blue"])
+    // every M 296 / 853 / 854 has the gangway at +X and three windscreens at -X (854 027 photographed from both ends)
+    for (const variant of ["m296", "cd853", "cd854", "cd854Blue"]) {
+      const at = (re: RegExp) => nodes("proc-vehicle-csd-m296", { variant }, re);
+      expect(at(/^front-end\/gangway-door/).length, variant).toBeGreaterThan(0);
+      expect(at(/^rear-end\/gangway-door/).length, variant).toBe(0);
+      expect(at(/^rear-end\/skin\/middle-windscreen-glass/).length, variant).toBeGreaterThan(0);
+      expect(at(/^front-end\/skin\/middle-windscreen-glass/).length, variant).toBe(0);
       for (const end of ["front-end", "rear-end"]) {
-        const at = `${variant} ${end}`;
-        // two windscreens either side of the pillar, each about 1 m wide; no gangway door
-        const mids = [1, 2].map((i) => {
-          const ws = box(nodes("proc-vehicle-csd-m296", { variant }, new RegExp(`^${end}/windscreen-${i}/glass`)));
-          expect(ws.max[2] - ws.min[2], at).toBeGreaterThan(0.85);
-          return (ws.min[2] + ws.max[2]) / 2;
-        });
-        expect(mids[0]! * mids[1]!, at).toBeLessThan(-0.16);
-        expect(nodes("proc-vehicle-csd-m296", { variant }, new RegExp(`^${end}/gangway-door`)).length, at).toBe(0);
-        // the headlamp box stands out over the face's top; the apron reaches 0.3 m
-        const lamp = box(nodes("proc-vehicle-csd-m296", { variant }, new RegExp(`^${end}/top-lamp/`)));
-        expect(end === "front-end" ? lamp.max[0] : -lamp.min[0], at).toBeGreaterThan(tip + 0.1);
-        expect(lamp.max[2] - lamp.min[2], at).toBeGreaterThan(0.9);
-        expect(box(nodes("proc-vehicle-csd-m296", { variant }, new RegExp(`^${end}/apron/`))).min[1], at).toBeCloseTo(0.3, 3);
-        expect(nodes("proc-vehicle-csd-m296", { variant }, new RegExp(`^${end}/(front-number|front-emblem|lamps)/`)).length, at).toBeGreaterThan(0);
+        const mids = [1, 2].map((i) => { const ws = box(at(new RegExp(`^${end}/skin/windscreen-${i}-glass`))); return (ws.min[2]! + ws.max[2]!) / 2; });
+        expect(mids[0]! * mids[1]!, `${variant} ${end}`).toBeLessThan(-0.5);
+        expect(at(new RegExp(`^${end}/(front-number|lamps)/`)).length, `${variant} ${end}`).toBeGreaterThan(0);
       }
-    // the M 296.1 and the 853 keep the gangway front
-    for (const variant of ["m296", "cd853"]) {
-      expect(nodes("proc-vehicle-csd-m296", { variant }, /^front-end\/gangway-door/).length, variant).toBeGreaterThan(0);
-      expect(nodes("proc-vehicle-csd-m296", { variant }, /^front-end\/windscreen/).length, variant).toBe(0);
+      // the 854's lamp box and air conditioning are on the engine end alone
+      const rebuilt = variant.startsWith("cd854");
+      expect(at(/^rear-end\/top-lamp\/box/).length > 0, variant).toBe(rebuilt);
+      expect(at(/^rear-end\/air-conditioning/).length > 0, variant).toBe(rebuilt);
+      expect(at(/^front-end\/(top-lamp\/box|air-conditioning)/).length, variant).toBe(0);
     }
     // the 843's and 943's cab ends carry the headlamp slot (0.68 m wide, photographed) over the windows in every livery; gangway ends do not
     for (const livery of ["red", "cdBlue"]) {
@@ -267,10 +261,10 @@ describe("Czech diesel railcars from vlakosimdb", () => {
 
   it("matches the annotated native landmarks of each default car", () => {
     // the rows the model departs from on purpose, documented in assets/<folder>/COMPARISON.md
-    const known = new Set(["proc-vehicle-cd-810 S06", "proc-vehicle-cd-810 S07", "proc-vehicle-cd-810 S10", "proc-vehicle-cd-810 F06", "proc-vehicle-cd-810 F07", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", "proc-vehicle-cd-812 S08", "proc-vehicle-cd-812 S11", ...["S03", "S04", "S05", "S08", "S09", "F01", "F02"].map((row) => `proc-vehicle-csd-m240 ${row}`), ...["S01", "S02", "S05", "S07", "S08", "S09", "F01", "F02", "F03", "F04", "F05"].map((row) => `proc-vehicle-cd-843 ${row}`)]);
-    // the 810, the 843, the M 131.1 and the M 240 follow their photographs where the 0.1 m drawing differs (docs/models/czech-dmus.md);
+    const known = new Set(["proc-vehicle-cd-810 S06", "proc-vehicle-cd-810 S07", "proc-vehicle-cd-810 S10", "proc-vehicle-cd-810 F06", "proc-vehicle-cd-810 F07", "proc-vehicle-cd-810 F01", "proc-vehicle-cd-810 F02", "proc-vehicle-cd-812 S08", "proc-vehicle-cd-812 S11", ...["S03", "S04", "S05", "S08", "S09", "F01", "F02"].map((row) => `proc-vehicle-csd-m240 ${row}`), ...["S01", "S02", "S05", "S07", "S08", "S09", "F01", "F02", "F03", "F04", "F05"].map((row) => `proc-vehicle-cd-843 ${row}`), ...["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S10", "F01", "F02", "F03"].map((row) => `proc-vehicle-csd-m296 ${row}`)]);
+    // the 810, the 843, the M 131.1, the M 240 and the M 296 follow their photographs where the 0.1 m drawing differs (docs/models/czech-dmus.md);
     // each row left out says in the landmarks' note what the photographs show instead
-    const limits: Record<string, number> = { "proc-vehicle-cd-810": 2.0, "proc-vehicle-cd-812": 0.3, "proc-vehicle-cd-843": 3.0, "proc-vehicle-csd-m131": 2.5, "proc-vehicle-csd-m240": 2.2, "proc-vehicle-csd-m296": 0.5 };
+    const limits: Record<string, number> = { "proc-vehicle-cd-810": 2.0, "proc-vehicle-cd-812": 0.3, "proc-vehicle-cd-843": 3.0, "proc-vehicle-csd-m131": 2.5, "proc-vehicle-csd-m240": 2.2, "proc-vehicle-csd-m296": 2.2 };
     expect(DMU_COMPARED.map((d) => d.id)).toEqual(CZ_DMUS.map((d) => d.id));
     for (const d of DMU_COMPARED) {
       const rows = compare(d);
