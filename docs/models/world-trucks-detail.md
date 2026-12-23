@@ -1,7 +1,7 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/truckGranite.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthC500.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/mackGranite.ts`, `generator/mackGraniteBody.ts`, `generator/ivecoDaily.ts`, `generator/fordTransitMk1.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
@@ -153,37 +153,10 @@ and the lamps are painted on; the wheels are discs where many C500 loggers run s
 
 ## The Mack Granite
 
-`veh-mack-granite-dump` is drawn from its photographs rather than from the kit's
-generic shapes (`truckGranite.ts`, switched on by `CabSpec.granite` and `BodySpec.usDumpBin`;
-every other design builds byte-identical). It is a Granite GU 6x4 dump truck with the 2008
-face, measured on the left-side photograph in `assets/mack-granite-dump/` at about 170 px/m
-(tyres 1.07 m, tandem spread 1.33 m), the face and fittings from the head-on and three-quarter
-photographs:
-
-- the **set-forward front axle** 1.05 m behind the bumper; the cowl 2.11 m and the cab's back
-  3.45 m back; the tandem 5.80 and 7.13 m back (5.46 m to its centre);
-- the **square hood** 2.12-2.22 m high, its face narrower than the hood with chamfered cheeks,
-  a crest along its top, the bulldog on the nose, three vents on each side ahead of the cowl;
-- the **tall grille**: a chrome surround with its dipped top on a dark shadow line, the black
-  insert with six chrome bars and the MACK band; the head lamps (two lenses) in dark housings on
-  the fascia's corners, the indicators on the cheeks;
-- the black **fender flares** round the front arches (clear of the tyres' sweep at lock) down to
-  a mud flap; the polished **steel bumper** with the plate and tow eyes;
-- the **day cab**: floor 1.34 m, roof 2.93 m, a raked split windscreen (2.25-2.80 m), the door
-  window and seams, the grab handle, the back window, five roof lamps, air horns, West Coast
-  mirrors on two chrome arms, spot mirrors on stalks on the hood;
-- under the cab the **step box** with chrome treads and a hanging step, behind it the fuel tank
-  and the DPF on the right, the battery box and a round tank on the left; the **exhaust stack**
-  behind the cab's left corner; mud flaps behind the tandem and no blades over it;
-- the **US dump body** (3.71-7.93 m, floor 1.37 m, rim 2.53 m): a smooth bin whose lower edge
-  is rounded in, boxed top rails and a rub rail, the headboard and the **cab protector** reaching
-  0.62 m forward over the roof to 3.27 m, the tailgate between tall posts (2.73 m) with the tail
-  lamps, its apron, the hoist ahead of the bin, the **tarp arms** from pivots on the sides to the
-  tarp roll on the protector. The bulk heaps are the kit's five load parts (`load-coal-truck`, ...),
-  shaped to the bin's section and heaped 8 cm over the rim.
-
-It counts 3,604 triangles with a heap shown (3,972 with all five); the low detail keeps the
-cab, the hood from the bumper's top, the flares as one black band, the bumper, the body and the
-protector within its 100 triangles (no heap: the body's box stands to the rim). The front axle,
-cab and body positions differ from the earlier draft (which put the axle 1.0 m back and the body
-higher and longer); the face is the GU's, not the 2002 CV713's body-coloured grille surround.
+`veh-mack-granite-dump` (`mackGranite.ts` the cab and hood, `mackGraniteBody.ts` the body, underframe and
+wheels; `test/face-mack-granite-dump.test.ts`) is a GU813 6x4 with the 2008-on face: a hood falling forward
+between round shoulders into wide fenders, lamp units wrapped round the fenders' corners in grey flares, the
+waved chrome cap over the grille with its name, the split screen, the stack behind the cab on the right only,
+and a smooth black body with cab shield, tarp arms and boxed tailgate posts. Measurements stand in the
+modules' headers. The wheels roll; five bulk heaps; 9,962 triangles with the largest, 100 far.
+Guessed: the rear (tailgate frame, lamps, plate), which no photograph shows; no lift axle is photographed.

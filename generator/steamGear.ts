@@ -207,6 +207,12 @@ export interface RunningGearSpec {
    * included), its model X from x0 to x1 (x0 < x1), radius r. None by default.
    */
   cylinderDressing?: (m: MeshBuilder, s: number, c: { x0: number; x1: number; y: number; z: number; r: number }) => void;
+  /**
+   * Draws a whole wheel on side s at rest itself, but its counterweight and crank pin (the Big Boy's sixteen
+   * Boxpok drivers): its centre at model X and height ay, the crank angle `phi` of a coupled wheel, null of a
+   * carrying one. A coupled wheel's boss round the crank pin is then its own too. The kit's wheels by default.
+   */
+  ownWheel?: (m: MeshBuilder, s: number, w: SteamWheel, X: number, ay: number, phi: number | null) => void;
   /** The `cylinderDressing` draws the slide bars, the motion and link brackets and the spindle's guide itself. Off by default. */
   ownSlideBars?: boolean;
   /**
@@ -822,12 +828,8 @@ export class RunningGear {
     }
   }
 
-  /**
-   * One wheel on side s at rest: tyre, hub, spokes or disc, and on a coupled
-   * wheel its crank pin (crank angle `phi`) with a counterweight opposite; the
-   * main driver also carries the main rod's pin and the return crank.
-   */
-  private wheel(m: MeshBuilder, s: number, X: number, ay: number, w: SteamWheel, phi: number | null, main: EngineSide | null): void {
+  /** The kit's own wheel: tyre, hub, spokes or disc, and a coupled disc wheel's openings. */
+  private kitWheel(m: MeshBuilder, s: number, X: number, ay: number, w: SteamWheel, phi: number | null): void {
     const R = w.d / 2;
     const n = tyreSides(w);
     const ri = R - Math.max(0.065, R * 0.085);
@@ -948,6 +950,22 @@ export class RunningGear {
         m.facets("coal", pts, [0, 0, s]);
       });
     }
+  }
+
+  /**
+   * One wheel on side s at rest: tyre, hub, spokes or disc, and on a coupled
+   * wheel its crank pin (crank angle `phi`) with a counterweight opposite; the
+   * main driver also carries the main rod's pin and the return crank.
+   */
+  private wheel(m: MeshBuilder, s: number, X: number, ay: number, w: SteamWheel, phi: number | null, main: EngineSide | null): void {
+    const R = w.d / 2;
+    const ri = R - Math.max(0.065, R * 0.085);
+    const mat = phi !== null && this.spec.driverMaterial ? this.spec.driverMaterial : this.spec.wheelMaterial;
+    const outer = this.spec.outerFacesOnly === true;
+    const lean = this.spec.leanWheels === true;
+    if (this.spec.ownWheel) this.spec.ownWheel(m, s, w, X, ay, phi);
+    else this.kitWheel(m, s, X, ay, w, phi);
+    if (phi === null) return;
     const rc = main ? main.e.crank : this.spec.engines.find((e) => e.coupled.some((i) => this.spec.wheels[i] === w))?.crank ?? 0.3;
     const crank = add([X, ay], polar(rc, phi));
     m.scope("counterweight", () => {
@@ -970,7 +988,7 @@ export class RunningGear {
       // the boss on the wheel, and the pin through the rods outside it
       const end = main ? Z.main1 + 0.012 : Z.coupling1 + 0.012;
       if (outer || this.spec.noBuriedFaces) {
-        stud(m, mat, s, crank, 0.13, Z.spoke0, Z.boss1, 8);
+        if (!this.spec.ownWheel) stud(m, mat, s, crank, 0.13, Z.spoke0, Z.boss1, 8);
         stud(m, "steel", s, crank, 0.05, Z.boss1 - 0.01, end, 6);
         return;
       }

@@ -38,4 +38,4 @@ All files were downloaded from Wikimedia Commons (960 px thumbnails, saved as JP
 - Author: Rainerhaufe
 - Licence: CC BY-SA 4.0
 - Date: 4 June 2022, 09:53:41
-- Shows: The preserved prototype E 669.001 / 180 001 at Luzna: its two greens, side louvres and windows.
+- Shows: The preserved prototype E 669.001 / 180 001 at Luzna: its two greens and the side with five windows.

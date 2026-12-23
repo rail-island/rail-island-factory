@@ -48,14 +48,14 @@ describe("Class 158", () => {
   it("has a flat cab front with the gangway door between two windscreens, not a rounded nose", () => {
     const tree = ids({ livery: "northern" });
     expect(tree.filter((id) => /^cab-end\/skin\/pane-\d$/.test(id))).toHaveLength(2);
-    expect(tree.filter((id) => /^cab-end\/skin\/surround-\d$/.test(id))).toHaveLength(2);
-    for (const part of ["frame-left", "frame-right", "frame-top", "leaf"]) expect(tree.includes(`cab-end/gangway-door/${part}`), part).toBe(true);
-    // the face is raked: at the windscreens' height it stands within 0.25 m of the cab front's foot (a nose would be far behind)
+    expect(tree.filter((id) => /^cab-end\/skin\/lamp-panel-\d$/.test(id))).toHaveLength(2);
+    expect(ids({ livery: "regional" }).filter((id) => /^cab-end\/skin\/surround-\d$/.test(id))).toHaveLength(2);
+    for (const part of ["bellows", "front-plate", "passage", "leaf"]) expect(tree.includes(`cab-end/gangway/${part}`), part).toBe(true);
+    // the face is nearly upright, 0.1 m back at the windows' head
     const b = bounds({ livery: "northern" });
-    const front = (y0: number, y1: number) => Math.max(...b.pts.filter((p) => p[1] >= y0 && p[1] <= y1 && Math.abs(p[2]!) > 0.55 && Math.abs(p[2]!) < 1.1).map((p) => p[0]!));
-    const foot = front(1.2, 1.3);
-    expect(foot - front(2.95, 3.2)).toBeGreaterThan(0.1);
-    expect(foot - front(2.95, 3.2)).toBeLessThan(0.3);
+    const front = (y0: number, y1: number) => Math.max(...b.pts.filter((p) => p[1] >= y0 && p[1] <= y1 && Math.abs(p[2]!) > 0.8 && Math.abs(p[2]!) < 1.1).map((p) => p[0]!));
+    expect(front(1.5, 1.65) - front(3.1, 3.3)).toBeGreaterThan(0.03);
+    expect(front(1.5, 1.65) - front(3.1, 3.3)).toBeLessThan(0.15);
     // the Northern blue panel over the cab end of each side
     expect(tree.some((id) => /^body\/right-side\/end-panel$/.test(id))).toBe(true);
     expect(ids({ livery: "regional" }).some((id) => /end-panel/.test(id))).toBe(false);

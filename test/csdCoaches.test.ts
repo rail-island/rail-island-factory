@@ -61,7 +61,7 @@ const SECTIONS: Record<string, { top: number; half: number }> = {
   "csd_a": { top: 4.2, half: 1.5 },
   "csd_b": { top: 4.2, half: 1.5 },
   "csd_balm": { top: 3.7, half: 1.5 },
-  "csd_bam": { top: 3.8, half: 1.5 },
+  "csd_bam": { top: 3.72, half: 1.5 },
   "csd_bdmtee": { top: 4.0, half: 1.5 },
   "csd_be31": { top: 3.8, half: 1.5 },
   "csd_bi20": { top: 3.8, half: 1.5 },

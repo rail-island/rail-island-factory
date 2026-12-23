@@ -42,6 +42,8 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-amtrak-acela": [
     { title: "Wikipedia: Acela Express (trainset)", url: "https://en.wikipedia.org/wiki/Acela_Express_(trainset)" },
+    { title: "Wikimedia Commons: Acelasideview.jpg", url: "https://commons.wikimedia.org/wiki/File:Acelasideview.jpg" },
+    { title: "Wikimedia Commons: Amtrak Acela (side).jpg", url: "https://commons.wikimedia.org/wiki/File:Amtrak_Acela_(side).jpg" },
   ],
   "proc-vehicle-amtrak-superliner": [
     { title: "Wikipedia: Superliner (railcar)", url: "https://en.wikipedia.org/wiki/Superliner_(railcar)" },
