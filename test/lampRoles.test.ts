@@ -8,6 +8,7 @@ const REDRAWN = [
   "ncrtc-namo-bharat", "cr-crh3a", "sbb-kiss", "obb-railjet", "obb-1040", "db-ice2", "cr-cr450af", "iveco-s-way",
   "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet", "renfe-s106",
   "reefer-semi-truck", "cd-180", "br-class-158", "amtrak-acela", "sncf-regio2n", "mack-granite-dump", "up-big-boy",
+  "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

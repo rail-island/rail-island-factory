@@ -1,7 +1,7 @@
 # Bmo Double-Deck Coach source references
 
 **Covers** - provenance, coordinate conversion, the four liveries and reconstruction choices.
-**Code** - `generator/bmoCoach.ts`, `generator/csdCoachParts.ts`, `native/<key>/landmarks.json`.
+**Code** - `generator/bmoCoach.ts`, `generator/bmoGear.ts`, `generator/csdCoachParts.ts`, `native/<key>/landmarks.json`.
 **See also** - [comparison (CSD livery)](COMPARISON-csd.md), [photos](PHOTOS.md), [Bmo double-deck coach](../../docs/models/bmo-double-deck.md), [CSD coaches](../../docs/models/csd-coaches.md).
 
 ## Original evidence
@@ -30,10 +30,22 @@ Source `(x, y, z)` is Factory `(x - centre, y, z)`, metres, with `centre` the mi
 - `cdRedDoors` (Bmo#3): as Bmo#2 with red doors, the livery of the 2014 photographs.
 - The CD liveries carry a white CD emblem on the x = 0 end section (columns 43..50, rows 34..38) and the running number between the decks.
 
-## Shape changes in this transfer
+## Redrawn from the photographs
 
-- The bolted seams of the removable roof panels over the single-level ends: `y_dec` columns 18, 44, 223, 249 and the photographed end roof.
-- The hatch under the end window is its own scope (`hatch`), no longer a third door.
+The coach was redrawn over the raster from photographs of 134, 141 and 109: three cameras fitted together on windows, doors and paint edges (root mean square residual 1.4 px for 134 and 109, 4.3 px for 141, whose far end is weak). Where a photograph and the raster disagree the photograph wins; each such landmark says so in `uncertainty`.
+
+- Body foot 1.05 m over the bogies, an apron at 0.96 by the ends, 0.55 round the doors, 0.67 between them; a black underframe box below it to 0.2 (raster: 0.9 and 0.2).
+- Roof side one curve from the eave at 3.2 m to a narrow top at 4.6 (raster: two facets a side).
+- Upper windows on the eave, 3.21..3.78 m, under one rain strip; round-cornered black rubbers; doors 6.58..8.16 m from the ends.
+- Both sides look alike to the reader: grille and one window at the left, flap, one window and the frosted toilet window at the right (raster: the toilet on the same end on both sides).
+- Ends: rubber-tube gangway under a roller, a cover panel above, one red tail lamp a side, square buffers, steps on a post. Goerlitz VI K bogies from the 1997 photograph.
+- No violet trim and no bright canopies on the blue and grey paint; light blue about (52, 135, 203).
+- Guessed: the original paint's roof is a warm grey (Czech Wikipedia: grey; raster: beige); its yellow line, wings and "CSD" are the raster's alone. The all-blue coach's doors and roof follow Wikipedia and the raster.
+
+| File | Commons title | Page | Author | Licence | Used for |
+|---|---|---|---|---|---|
+| `photo-cercany-vuz-bmto.jpg` | Cercany-vuz Bmto.jpg | https://commons.wikimedia.org/wiki/File:Cercany-vuz_Bmto.jpg | Honza Groh (Jagro) | CC BY-SA 3.0 | side of 50 54 26-18 146-5 in the red-door livery |
+| `photo-prejezd-s-vystraznikem.jpg` | Prejezd s vystraznikem.jpg | https://commons.wikimedia.org/wiki/File:Prejezd_s_vystraznikem.jpg | Original uploader was Petr Sporer at cs.wikipedia | CC BY-SA 3.0 | the white emblem on the lower blue in the older blue and grey paint |
 
 ## Running number
 
@@ -41,7 +53,7 @@ Source `(x, y, z)` is Factory `(x - centre, y, z)`, metres, with `centre` the mi
 
 ## Photo check
 
-The photographs (later liveries) confirm the dropped centre section with six upper and six lower windows, the single-level ends with one window, the double doors at the ends of the low section and the sloped upper wall. The two 2014 photographs show the red-door livery (Bmo#3) and confirm its blue/grey bands, the slope of the lower blue band at the doors and the CD emblem on the end section. No free photograph of the original blue and beige or the all-blue livery was found; they follow the native BMPs. New photographs could not be downloaded for this transfer (the network policy blocks Wikimedia Commons). See [PHOTOS.md](PHOTOS.md) for every photograph's source, author and licence.
+The photographs (later liveries) confirm the dropped centre section with six upper and six lower windows, the single-level ends with one window, the double doors at the ends of the low section and the sloped upper wall. The two 2014 photographs show the red-door livery (Bmo#3) and confirm its blue/grey bands, the slope of the lower blue band at the doors and the CD emblem on the end section. No usable free photograph of the original blue livery was found; the all-blue one shows only its end section, on the 1997 bogie photograph. See [PHOTOS.md](PHOTOS.md) for every photograph's source, author and licence.
 
 ## Measurement record
 
@@ -57,9 +69,7 @@ Each `native/<key>/landmarks.json` holds 60 native pixel-edge boxes with their m
 | `photo-bmto-cd-blue-branik.jpg` | https://commons.wikimedia.org/wiki/File:Praha,_Bran%C3%ADk,_v%C5%AFz_Bmto_(03).jpg | PatrikPaprika | CC BY-SA 4.0 | Bmto 50 54 26-18 109-3 at Praha-Branik (19 April 2014), the side: a navy foot under the dropped centre, white to the navy line at the end windows' sills, light blue over the upper deck to a white line at its windows' tops, the navy roof; navy doors under light blue canopies; the white "2" after each door; the navy emblem and "Ceske drahy" on the end section's white after the grille; the number under the lower deck's windows after the door |
 | `photo-bmto-cd-blue-cernosice.jpg` | https://commons.wikimedia.org/wiki/File:Zast%C3%A1vka_%C4%8Cerno%C5%A1ice,_patrov%C3%BD_vlak.jpg | SJu | CC BY 4.0 | a train of Bmto in the blue behind a 162 at Cernosice (10 October 2023): the scheme is CD's current one on the whole class |
 
-Bands: navy 0.2..0.5 m, white 0.5..2.2 m, navy 2.2..2.34 m, light blue 2.34..4.0 m,
-white 4.0..4.1 m, the navy roof; the end walls light blue; the hatch white. The
-logo group starts 3.8 m from the end at the reader's left on both sides (the
-photograph shows one side; the other is taken as its mirror). The photograph's
-small hatch over a grille near the end is drawn as vlakosimdb's hatch alone (white).
+Bands: navy under 0.6 m (the doors' sill only), white 0.6..2.1 m, navy 2.1..2.24 m,
+light blue 2.24..3.2 m, white 3.2..3.33 m on the eave, the navy roof; the end walls
+dark navy. The logo group starts 2.57 m from the end at the reader's left on both sides.
 The number `50 54 26-18 109-3` is legible on the Branik photograph; its check digit is valid.

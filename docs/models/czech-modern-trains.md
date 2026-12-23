@@ -61,7 +61,7 @@ The planned list was checked against the sources; the designs follow the sources
   changes). The ComfortJet and the Habbillns use the RegioPanter's `d`.
 - `generator/shinkansen.ts` gained `ShinkansenSeries.middleCarAt` (per-slot fields for intermediate
   cars, the LEO 480), `generator/liveryCoach.ts` an optional `bogie` (the Astra coach), and
-  `t478Brejlovec.ts` (moved out of `cd750.ts`) / `deBr650.ts` give their geometry to the 753.7 and the 840 / 841; every other design
+  `cd750Body.ts` / `deBr650.ts` give their geometry to the 753.7 and the 840 / 841; every other design
   is byte-identical.
 - `test/worldTrainsSuite.ts` files the prefixes `cd`, `prague`, `leo`, `regiojet` and `metrans`
   under Czechia and checks each design's length.

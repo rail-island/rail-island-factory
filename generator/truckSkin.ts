@@ -2,8 +2,8 @@
 // a surface given by rows of heights and columns of a lateral parameter, painted by
 // cutting its triangles along the exact edges of convex fields (a windscreen, a lamp, a
 // grille), and raised panels that follow the same surface with closed edges (a grille's
-// shelf, a bumper's hoop). Used by the Volvo FMX (worldTruckVolvoFmx.ts) and the Volvo
-// FH16 (volvoFh16Cab.ts, with the cab fronts at the end); nothing in it is one truck's own.
+// shelf, a bumper's hoop). Used by the Volvo FMX (worldTruckVolvoFmx.ts), the Volvo
+// FH16 (volvoFh16Cab.ts, with the cab fronts at the end) and the Iveco Daily (ivecoDaily.ts); nothing in it is one truck's own.
 //
 // `t` grows from the truck's left (-z) to its right (+z), `y` upwards; the surface looks
 // ahead at t = 0 and outwards along the sides.
@@ -97,9 +97,13 @@ function pieces(s: Skin, base: string, fields: readonly Field[], region?: readon
   return out;
 }
 
+/** A field of this material is left out of a painted skin: an opening (the Iveco Daily's wheel arches). */
+export const HOLE = "hole";
+
 /** Draws a skin in `base`, the later fields over the earlier ones; one-sided, looking outwards. */
 export function paintedSkin(k: Kit, s: Skin, base: string, fields: readonly Field[]): void {
   for (const { mat, pts, lift } of pieces(s, base, fields)) {
+    if (mat === HOLE) continue;
     const v = pts.map(lift);
     for (let i = 1; i + 1 < v.length; i++) k.m.tri(mat, v[0]!, v[i + 1]!, v[i]!);
   }

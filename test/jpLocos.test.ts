@@ -41,7 +41,7 @@ describe("the JNR locomotives and the Blue Train", () => {
     expect(d51.heads[1] - d51.heads[0] + tender.heads[1] - tender.heads[0]).toBeCloseTo(19.73, 5);
   });
 
-  it("gives the D51 one dome casing: the standard's 2.6 m casing behind the chimney, the namekuji's long one from it", () => {
+  it("gives the D51 one dome casing: the standard's 2.5 m casing well behind the chimney, the namekuji's long one from it", () => {
     const span = (variant: string) => {
       const s = jnrSteamSpec("proc-vehicle-jnr-d51", { variant });
       expect(s.volumes).toHaveLength(1);
@@ -49,7 +49,7 @@ describe("the JNR locomotives and the Blue Train", () => {
       return { x0: plan[0]![0], x1: plan[plan.length - 1]![0], chimney: s.chimney!.x };
     };
     const std = span("standard");
-    expect(std.x1 - std.x0).toBeCloseTo(2.65, 1);
+    expect(std.x1 - std.x0).toBeCloseTo(2.48, 1);
     expect(std.x0 - std.chimney).toBeGreaterThan(1.2);
     const nam = span("namekuji");
     expect(nam.x1 - nam.x0).toBeGreaterThan(5);

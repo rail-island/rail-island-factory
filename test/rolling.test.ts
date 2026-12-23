@@ -33,6 +33,8 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-volvo-fmx-tipper", d: 1.1,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-front-2-left-spin", "wheel-front-2-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
   },
+  // the Citroen H van (typeHVan.ts): its rims show their nuts
+  { id: "proc-vehicle-citroen-h-van", d: 0.7, nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"] },
   // the concrete mixer (manTgsMixer.ts): the same axles
   {
     id: "proc-vehicle-mixer-truck", d: 1.076,
@@ -53,9 +55,19 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-mack-granite-dump", d: 1.06,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
   },
+  // the Western Star 4900 (usTruckParts.ts tenHoleWheel): its tractor's wheels
+  {
+    id: "proc-vehicle-western-star-4900", d: 1.04,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
+  },
   // the Volvo FH16 (volvoFh16.ts): its tractor's wheels
   {
     id: "proc-vehicle-volvo-fh16", d: 1.1,
+    nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
+  },
+  // the Kenworth W900 (kenworthW900Cab.ts): its tractor's wheels
+  {
+    id: "proc-vehicle-kenworth-w900", d: 1.04,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right", "wheel-rear-2-left", "wheel-rear-2-right"],
   },
   // the Iveco S-Way (ivecoSWay.ts): its tractor's wheels
@@ -63,6 +75,8 @@ const ROLLING: Array<{ id: string; d: number; nodes: string[] }> = [
     id: "proc-vehicle-iveco-s-way", d: 1.06,
     nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"],
   },
+  // the Iveco Daily (ivecoDaily.ts): steel wheels with a ring of holes
+  { id: "proc-vehicle-iveco-daily", d: 0.71, nodes: ["wheel-front-left-spin", "wheel-front-right-spin", "wheel-rear-1-left", "wheel-rear-1-right"] },
   ...[
     ["proc-vehicle-tatra-815-tipper", 1.14, 2],
     ["proc-vehicle-praga-rv", 1.02, 2],
