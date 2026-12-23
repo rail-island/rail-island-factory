@@ -15,6 +15,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { buildLoco, type LocoSpec } from "./steamLoco.ts";
 import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
+import { csd498LodSpec, csd498Spec } from "./csd498.ts";
 
 /** The catalog fields of the steam locomotives and tenders. */
 export const STEAM_CATALOG: CatalogFields = {
@@ -352,85 +353,8 @@ function csd475TenderSpec(): LocoSpec {
 
 // --- CSD 498.1 "Albatros" ----------------------------------------------------------
 //
-// A 2'D1' express locomotive, 1830 mm drivers, 880 mm bogie and 1150 mm trailing
-// wheels (vlakosimdb csd_498_1, its four-axle tender csd_498_1#t). Measured:
-// boiler x 1.0..14.1 (`base`), raised running board at 2.5 sloping to the front
-// beam, the big front deflectors 1.5..5.0 (`pas`), cylinders 1.8..3.2 (`fore`),
-// cab 14.1..17.8 to 4.3; wheels from the BMP at 1.45, 3.35, 6.0, 7.95, 9.9,
-// 11.85 and 14.8. The vlakosimdb chimney (5.0 m) is lowered to the 4.7 m envelope.
-
-function csd498Spec(): LocoSpec {
-  return {
-    title: "CSD 498.1",
-    palette: {
-      paint: { color: "#1f3a9a", roughness: 0.45 },
-      smokebox: { color: "#1c1d22", roughness: 0.85 },
-      wheel: { color: "#a51a1f", roughness: 0.55 },
-      frame: { color: "#a51a1f", roughness: 0.6 },
-      ...WHITE,
-    },
-    heads: [0.05, 18.1],
-    beams: { y0: 0.72, y1: 1.3, length: [0.55, 0.3] },
-    boiler: { x0: 1.0, x1: 14.1, y: 3.35, r: 0.95, smokebox: 1.9, bands: [5.0, 8.0, 11.0, 13.5] },
-    chimney: { x: 3.5, top: 4.65, r: 0.32 },
-    domes: [{ x: 6.4, top: 4.6, r: 0.45, len: 1.4 }, { x: 9.0, top: 4.55, r: 0.42 }],
-    valves: { x: 13.2, top: 4.55 },
-    handrail: { x0: 3.0, x1: 14.0, y: 3.6 },
-    runningBoard: { profile: [[0.75, 1.05], [1.0, 1.05], [2.6, 2.5], [17.9, 2.5]], half: 1.42, valance: 0.06, valanceMat: "lining" },
-    frame: { x0: 0.75, x1: 17.9, top: 2.4 },
-    cab: {
-      x0: 14.1, x1: 17.8, half: [[1.5, 1.5], [1.5, 3.35], [1.2, 3.95], [0.55, 4.3]], roofY: 4.0,
-      windows: [{ x0: 14.3, x1: 14.95, y0: 2.85, y1: 3.6 }, { x0: 15.15, x1: 16.4, y0: 2.85, y1: 3.6 }],
-      front: [{ z0: 0.75, z1: 1.25, y0: 3.3, y1: 3.8 }, { z0: -1.25, z1: -0.75, y0: 3.3, y1: 3.8 }],
-    },
-    deflectors: { outlines: [[[1.5, 1.6], [2.8, 2.6], [2.8, 3.9], [1.5, 3.5]], [[2.8, 2.6], [5.0, 2.6], [4.9, 3.9], [2.8, 3.9]]], z: 1.45 },
-    bogies: [{ x0: 1.0, x1: 3.8, y: 0.62 }],
-    gear: {
-      wheels: [
-        { x: 1.45, d: 0.88, spokes: 10 },
-        { x: 3.35, d: 0.88, spokes: 10 },
-        { x: 6.0, d: 1.83, spokes: 18 },
-        { x: 7.95, d: 1.83, spokes: 18 },
-        { x: 9.9, d: 1.83, spokes: 18 },
-        { x: 11.85, d: 1.83, spokes: 18 },
-        { x: 14.8, d: 1.15, spokes: 12, outsideBoxes: true },
-      ],
-      engines: [{ coupled: [2, 3, 4, 5], main: 3, cylinder: { x0: 2.0, x1: 3.3, y: 1.3, r: 0.33 }, crank: 0.34, phase: -0.6, valveGear: true }],
-      cylinderZ: 1.12,
-      reference: 2,
-      wheelMaterial: "wheel",
-    },
-    lamps: { front: [[0.62, 1.3, 0.85], [0.62, 1.3, -0.85]], rear: [[17.95, 1.3, 0.7], [17.95, 1.3, -0.7]] },
-    number: { text: "498.106", side: [15.0, 2.15, 1.5], front: [0.93, 2.72] },
-  };
-}
-
-// The 498.1 tender (csd_498_1#t): tank 0..8 to 3.1 with the white line at 3.0,
-// coal bunker 0..5.6 to 4.0, two bogies with wheels at 0.75, 2.45, 5.45, 7.15.
-function csd498TenderSpec(): LocoSpec {
-  const tank: Pt[] = [[1.5, 1.05], [1.5, 3.1]];
-  return {
-    title: "CSD 498.1 tender",
-    palette: csd498Spec().palette,
-    heads: [-0.3, 8.62],
-    beams: { y0: 0.72, y1: 1.3, length: [0.3, 0.62] },
-    frame: { x0: 0.0, x1: 8.0, top: 1.0 },
-    prisms: [
-      { name: "tank", x0: 0.05, x1: 7.95, half: tank },
-      { name: "coal bunker", x0: 0.05, x1: 5.55, half: [[1.5, 3.1], [1.1, 4.0]] },
-    ],
-    coal: { x0: 0.3, x1: 5.3, y: 3.95, half: 0.85, rise: 0.3 },
-    bogies: [{ x0: 0.2, x1: 3.0, y: 0.6 }, { x0: 4.9, x1: 7.7, y: 0.6 }],
-    gear: {
-      wheels: [0.75, 2.45, 5.45, 7.15].map((x) => ({ x, d: 0.95, spokes: 10 })),
-      engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel",
-    },
-    lamps: { front: [], rear: [[8.0, 1.3, 0.7], [8.0, 1.3, -0.7]] },
-    extras: (t) => t.m.scope("white line", () => {
-      for (const s of [-1, 1]) t.sidePanel(mirrored(tank), "lining", s, 0.1, 7.9, 2.97, 3.03, 0.006, 0.01);
-    }),
-  };
-}
+// Redrawn from photographs and a dimensioned drawing in its own module (csd498.ts,
+// csd498Tender.ts).
 
 // --- CSD 556.0 "Stokr" ---------------------------------------------------------------
 //
@@ -775,7 +699,7 @@ export function csd475(params?: ParamValues): MeshBuilder {
   return withTender(csd475Spec, csd475TenderSpec, params);
 }
 export function csd498(params?: ParamValues): MeshBuilder {
-  return withTender(csd498Spec, csd498TenderSpec, params);
+  return withTender(() => csd498Spec("locomotive"), () => csd498Spec("tender"), params);
 }
 export function csd556(params?: ParamValues): MeshBuilder {
   return withTender(csd556Spec, csd556TenderSpec, params);
@@ -805,7 +729,7 @@ export function csd477Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-477-0", params));
 }
 export function csd498Lod(params?: ParamValues): MeshBuilder {
-  return steamLocoLod(steamSpec("proc-vehicle-csd-498-1", params));
+  return steamLocoLod(csd498LodSpec(resolveParams([UNIT_PARAM], params).unit!));
 }
 export function csd556Lod(params?: ParamValues): MeshBuilder {
   return steamLocoLod(steamSpec("proc-vehicle-csd-556-0", params));
@@ -929,7 +853,7 @@ export function steamSpec(id: string, params?: ParamValues): LocoSpec {
     case "proc-vehicle-csd-456-0": return csd456Spec();
     case "proc-vehicle-csd-475-1": return unit([csd475Spec, csd475TenderSpec]);
     case "proc-vehicle-csd-477-0": return csd477Spec();
-    case "proc-vehicle-csd-498-1": return unit([csd498Spec, csd498TenderSpec]);
+    case "proc-vehicle-csd-498-1": return csd498Spec(resolveParams([UNIT_PARAM], params).unit!);
     case "proc-vehicle-csd-556-0": return unit([csd556Spec, csd556TenderSpec]);
     case "proc-vehicle-csd-636": return unit([csd636Spec, csd636TenderSpec]);
     case "proc-vehicle-csd-386": return unit([csd386Spec, csd386TenderSpec]);

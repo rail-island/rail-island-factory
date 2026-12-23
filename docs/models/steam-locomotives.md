@@ -21,7 +21,7 @@ locomotive, as coupled behind it.
 | `veh-csd-456-0` | `csd_456_0` | - | 1'D2' tank, 14.95 m | - | 11,200 |
 | `veh-csd-475-1` | `csd_475_179#l`, `#t` | `unit` | 2'D1', 13.0 m | 4 axles on bogies, 7.4 m | 11,900 / 3,500 |
 | `veh-csd-477-0` | `csd_477_0` | - | 2'D2' tank, 16.9 m | - | 12,200 |
-| `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 18.05 m | 4 axles on bogies, 8.9 m | 12,400 / 3,500 |
+| `veh-csd-498-1` | `csd_498_1`, `csd_498_1#t` | `unit` | 2'D1', 16.56 m | 5 axles on two bogies, 9.0 m | 15,950 / 6,750 |
 | `veh-csd-556-0` | `csd_556_0`, `csd_556_0#t` | `unit` | 1'E, 14.95 m | 5 axles, 8.4 m | 11,400 / 4,500 |
 | `veh-csd-636` | `csd_636`, `tender/csd_636tend` | `unit` | 1'C C Mallet, 15.1 m | 4 axles on bogies, 8.1 m | 14,400 / 3,000 |
 | `veh-csd-386` | `csd_386`, `tender/csd_386tend` | `unit` | streamlined 2'C1', 15.0 m | streamlined, 4 axles, 8.6 m | 9,500 / 3,300 |
@@ -105,9 +105,12 @@ undersides (`Steam.sideFrame`), never seen from above the rails.
 - **475.1**: the vlakosimdb body is 12.8 m (the class 15.25 m) and its texture
   paints coupled wheels about 1.45 m across at 1.55 m centres; 1.75 m wheels
   would overlap, so the model keeps 1.45 m.
-- **498.1, 386**: chimney and casing tops above the 4.7 m envelope (5.0 and
-  4.8 m in vlakosimdb) are lowered to 4.65 and 4.62 m. The 498.1 cab follows the
-  XML clip to 17.8 m where the BMP paints it to 16.9 m.
+- **386**: the casing top above the 4.7 m envelope (4.8 m in vlakosimdb) is
+  lowered to 4.62 m.
+- **498.1**: redrawn from a dimensioned drawing and photographs, which overrule
+  vlakosimdb (an engine 1.5 m too long, a 5.0 m chimney, box-shaped deflectors, a
+  four-axle tender); its landmark tolerances are widened with the reason beside
+  each ([recognisable-steam.md](recognisable-steam.md#csd-498-1)).
 - **456.0, 636**: 1.32 m / 1.3 m coupled wheels and the strokes are read from
   the texture and the XML notches; no class article could be checked.
 - **Articulation**: the 636's leading axle and both its engines are turning units
@@ -139,7 +142,7 @@ chimney feet buried in the boiler, and the deviations above.
 | 456.0 | 8 | 0.484 |
 | 475.179 L / T | 7 / 3 | 0.604 / 0.329 |
 | 477.0 | 8 | 0.228 |
-| 498.1 / T | 7 / 3 | 0.963 / 0.829 |
+| 498.1 / T | 7 / 3 | 2.647 / 3.894 |
 | 556.0 / T | 7 / 3 | 0.255 / 0.255 |
 | 636 / tender | 6 / 3 | 0.427 / 0.436 |
 | 386 / tender | 4 / 2 | 0.984 / 0.000 |

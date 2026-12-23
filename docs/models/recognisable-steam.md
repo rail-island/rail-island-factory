@@ -46,7 +46,30 @@ Not redrawn yet.
 
 ## csd-498-1
 
-Not redrawn yet.
+The "Albatros" 498.106 as the National Technical Museum shows it at Chomutov (`generator/csd498.ts`,
+tender `generator/csd498Tender.ts`, `test/face-csd-498-1.test.ts`), measured on a dimensioned drawing of
+that engine at 46.7 px/m and, across it, on a head-on photograph (`assets/steam-498-1/SOURCES.md`).
+
+- **Front**: a gently domed black door (radius 0.80 m) in a bolted ring (0.96), its white C-shaped hinge
+  strap on the engine's left and a white grab rail on its right; a folded red star 0.47 m across, half a
+  metre below it the red plate with a large 498 and a small 106. The large headlight stands over the ring at
+  4.05 m, two drum lamps on the platform between white hoop rails; a sheet apron sweeps up to the smokebox
+  over a red beam with round buffers.
+- **Deflectors**: broad plates hung high beside the smokebox (x 1.25 - 3.73, 2.86 - 4.10 m), 1.49 m out in the
+  middle and curling in to 0.98 at the crown, the top front corner cut back; daylight under them. Blue with a
+  red line and Skoda's winged arrow in a roundel outside, black inside.
+- **Sides**: ladders from the platform up to the running board, whose silver-white edge (2.56 - 2.68 m) runs
+  straight to the cab; a blue casing over chest and cylinder with a notched red line and the maker's plate; the
+  steam pipe and air reservoir above it. Red spoked drivers of 1.83 m 1.93 m apart with red rods, the second
+  driven. Five doubled red bands, two round domes with the angular sand box and its fan of pipes between them.
+- **Cab**: slanting front walls, a light grey roof reaching forward over the firebox hood, two skylights a
+  side, three panes, a slotted strip above a red-lined panel with the plate.
+- **Tender**: 2 + 3 axles, a tank drawn in below, the high round-shouldered coal body falling in a hollow
+  curve to the rear; there a middle ladder, two white-ringed lamps and a red beam.
+- **Shared parts**: `generator/csdSteamParts.ts` holds the door, star, number plates, lamps, hoop rails,
+  ladders, buffers, reservoirs, domes, sand box, roundel and maker's plate with parameters for the sister classes.
+- **Simplified**: the inside cylinder is not shown; the rear is taken from a 556.0's tender of the same
+  family, as no free photograph shows a 498.1's; the pipework is a selection.
 
 ## csd-556-0
 
