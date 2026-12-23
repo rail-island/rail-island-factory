@@ -1,7 +1,7 @@
 # MAV MDmot source references
 
 **Covers** - provenance, coordinate conversion, the four cars, dimensions and reconstruction choices of `veh-mav-mdmot`.
-**Code** - `generator/mavMdmot.ts`, `generator/unitParts.ts`, `generator/csdCoachParts.ts`, `generator/unitComparison.ts`, `native/mav_mdmot/landmarks.json`.
+**Code** - `generator/mavMdmot.ts`, `generator/mdmotCab.ts`, `generator/mdmotUnder.ts`, `generator/unitParts.ts`, `generator/csdCoachParts.ts`, `generator/unitComparison.ts`, `native/mav_mdmot/landmarks.json`.
 **See also** - [comparison (motor car)](COMPARISON.md), [photos](PHOTOS.md), [foreign multiple units](../../docs/models/foreign-units.md).
 
 ## Original evidence
@@ -26,18 +26,17 @@ Each holds `vehicle.xml` (the unchanged Windows-1250 metadata), `index.xml` (the
 
 ## Coordinates and reconstruction
 
-- Source x runs along each BMP from its left edge. The motor car and the trailers: body metres `b = x0 - x` (x0 15.26 m and 22.2 m, the -X buffer faces), so the BMP's left end is +X; the Btx's cab is at the BMP's right: `b = x + 0.1`. Factory `X = b - length / 2`.
-- Sections (`alongx`): the motor car's (bottom chamfer, vertical walls 0.6 to 3.0 m, the roof's curve) and the trailers' (Ax: chamfer to 0.7 m, walls to 3.2 m, roof 3.6 m), each centred (vlakosimdb draws them 0.1 m off the centre line) and scaled to 2.85 m.
-- Elevations (`alongz`): the cab fronts vertical from the buffer beam to 1.2 m, 0.1 m forward at 1.9 m, back to the windscreens' top at 2.9 m and the roof (the motor car's front at x 0.7 m, its second cab mirrored at 14.3 m; the Btx's at 21.3 m); the motor car's roof 3.5 m with the radiator hump (4.6 to 6.3 m, 3.8 m). vlakosimdb paints the bogies on sides that reach the rail; the model's bodies stop at the sill (0.9 m on the motor car, 1.0 m on the trailers) with bogies built under them.
-- Heights: every source height times 1.07. Scaled from the buffers' 1.75 m spacing on `photo-mdmot-3038-front-mateszalka-1996.jpg`, the motor car's roof stands about 3.7 m high (the XML's 3.5 m), its lamp band 1.3 to 1.9 m (the XML's 1.2 to 1.7 m) and the windscreens' bottom 2.24 m (2.2 m).
-- Paint: side red over a grey sill and the grey roof, the trailers' yellow line under the roof; the cab fronts' beam, cream lamp band, orange line, red and roof from the front BMPs.
-- Windows (drop lights with their sash bars on the trailers; the Bx's and Btx's first window frosted), doors with handrails and steps, grilles, the radiator louvres, class numerals, the cab front's windscreens, lamps, number plate and roof headlight: native pixel boxes.
+- The model is measured from the photographs ([PHOTOS.md](PHOTOS.md)), in metres behind the front buffer faces (`d`); model `X = length / 2 - d`. Each photograph's camera was solved from the known lengths (buffers over the ends and 1.75 m apart, bogie pivots, wheel diameter) and the model rendered through the same camera.
+- vlakosimdb's drawing of the motor car is kept as a check only: `b = x + 15.26` from the BMP's left edge, which is the radiator hump's end and so the model's -X end. In the trains photographed at Nagykereki the hump stands at the coaches' end, so the leading cab is the other one.
+- Heights: every source height times 1.07, scaled from the buffers' 1.75 m spacing on `photo-mdmot-3038-front-mateszalka-1996.jpg`; the photographs give the gutter 3.1 m, the motor car's crown 4.0 m, the windscreens 2.27 to 3.08 m, the lamp panel 1.28 to 1.91 m.
+- The MDa 3017 photographs show the class in its original crimson and cream: they give shape only (roof, hump, louvres, doors, underframe), never paint.
 
 ## Deliberate choices
 
-- The motor car's cab doors: the BMP shows a window and a handrail by each cab; the door is taken as the window next to the cab at both ends (the second cab's handrail is 2 px off the mirror of the first).
-- Buffers, screw couplings and buffer beams at both ends of every car; gangway bellows at the trailers' and the Btx's inner ends.
-- Exhaust stacks, fans and horns on the motor car's roof after the photographs; the BMP shows only the hump and its louvres.
+- Paint and numbers are those of the red livery on MDmot 3038 and Btx 039. The Btx's full number 50 55 27-05 039-5 is derived from Btx 009's (50 55 27-05 009-8) with its check digit. The Ax and Bx carry only "MAV" and their class numeral: no number of theirs was photographed legibly.
+- The motor car's double doors lead to the baggage rooms and stay shut; both windows of a leaf pair are drawn.
+- Guessed, for want of a clear photograph: the trailers' underframe boxes and roof ventilators, parts of the bogies' brake rigging.
+- Buffers, screw couplings and buffer beams at both ends of every car; gangway tubes at the trailers' and the Btx's inner ends.
 
 ## Measurement record
 

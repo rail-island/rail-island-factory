@@ -61,9 +61,9 @@ The archived Eurostar (`train-emu-eurostar-*` in the webapp's
 | design, car | length | triangles |
 |---|---|---|
 | DB 628 motor car (both liveries) | 22.70 m, cab buffers to the short coupling | about 15,000 |
-| MDmot motor car | 15.52 m over buffers | about 7,700 |
-| MDmot Ax, Bx | 22.40 m over buffers | about 5,900 to 6,000 |
-| MDmot Btx | 22.06 m over buffers | about 6,900 |
+| MDmot motor car | 15.52 m over buffers | about 15,800 |
+| MDmot Ax, Bx | 22.40 m over buffers | about 10,800 |
+| MDmot Btx | 22.06 m over buffers | about 13,200 |
 | ICE 1 power car | 20.56 m over couplers | about 15,500 |
 | ICE 1 coach, restaurant | 26.40 m over couplers | about 9,000 and 6,400 |
 | TGV power car (PSE, Atlantique) | 22.15 m over couplers | about 12,200 and 11,900 |
@@ -167,24 +167,13 @@ and fuel tank under a motor car's floor, air tanks and the heater under the trai
 
 ## MAV MDmot
 
-Heights are scaled by 1.07 (`MDMOT_K_Y`): vlakosimdb's roofs (3.5 m on the motor
-car, 3.6 m on the trailers) are low against the photographs, where the motor
-car's roof stands about 3.7 m high and its lamp band at 1.3 to 1.9 m (scaled from
-the buffers' 1.75 m spacing). Buffers, bogies and the underframe keep their
-mechanical heights. Widths are the published 2.85 m; vlakosimdb's sections are
-drawn 0.1 m off the centre line and are centred. The published height of 4.32 m
-is not reached by the body: it counts roof equipment.
-
-The cab fronts (both ends of the motor car, the Btx's +X end) follow the XML:
-vertical to 1.2 m, leaning 0.1 m forward to 1.9 m, back to the windscreens' top
-at 2.9 m and to the roof, the plan's corners rounded. Their paint is the front
-BMP's: the dark buffer beam, the cream lamp band with the headlights, red lights
-and number plate, an orange line, red, the grey roof; the roof headlight's red
-housing stands at the windscreens' top. The motor car's radiator hump (XML 4.6 to
-6.3 m), its louvres and fans, the exhaust stacks and horns are on the roof. The
-coaches' windows are drop lights with a sash bar; doors carry handrails and steps.
-Bogie pivots: 8.05 m on the motor car (published, 2.4 m wheelbase, 920 mm wheels),
-15.5 m on the trailers (2.5 m wheelbase).
+Drawn from photographs (`assets/mav-mdmot/SOURCES.md`), measured in metres behind the buffers (`LAYOUTS`). `mdmotCab.ts` holds
+the cab: a shallow vee front with two tall rounded panes, the inset lamp panel under its raised border, a round head and tail
+lamp in each raised box, the lettered plate ("MDmot 3038", "Btx 039"), the round headlight set into the high dome, the plough.
+Red double doors stand right behind each cab (baggage doors: they stay shut); the radiator hump and its three louvres are at the
+coaches' end. `mdmotUnder.ts` holds bogies, ladders and underframes. The Ax alone has the yellow line; the Bx and the Btx have a
+frosted first window. Vertical scale to vlakosimdb 1.07 (`MDMOT_K_Y`), pivots 8.05 m (motor car, published) and 15.5 m.
+`test/face-mav-mdmot.test.ts` holds these features.
 
 ## ICE 1
 
@@ -256,7 +245,7 @@ wheels). `pnpm exec tsx generator/unitReport.ts` writes
 `COMPARISON.md` in each folder and review views to `export/review/<key>/`;
 `--views <id> <dir> k=v` renders any build. At the current revision, with the
 documented scales undone: the 628 1.72 pp (its section, cab
-end and heights follow the photographs), the MDmot 0.28 pp.
+end and heights follow the photographs), the MDmot 1.73 pp (cab windows, doors and front follow the photographs).
 
 ## Tests
 

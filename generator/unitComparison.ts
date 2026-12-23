@@ -48,10 +48,12 @@ function sideFns(x0: number, length: number, k = 1): Pick<UnitTransfer, "side" |
 
 const db = { ...sideFns(DB628_MAP.x0, DB628_LENGTH) };
 const md = MDMOT_MAPS.motorCar;
+/** The MDmot's BMP runs the other way: its left end is the hump's, at the model's -X (the photographs' trailing end). */
+const mdSide = (x: number) => 10 * (x + mdmotLength("motorCar") / 2 + md.x0);
 
 export const UNIT_TRANSFERS: readonly UnitTransfer[] = [
   { key: "db_628", title: "DB 628 motor car", id: "proc-vehicle-db-628", params: { livery: "mint" }, folder: "db-628", native: "native/db_628", report: "COMPARISON.md", ...db, kX: 1, kY: 1, kZ: 1, files: "`generator/db628.ts`, `generator/db628Face.ts`" },
-  { key: "mav_mdmot", title: "MAV MDmot motor car", id: "proc-vehicle-mav-mdmot", params: { unit: "motorCar" }, folder: "mav-mdmot", native: "native/mav_mdmot", report: "COMPARISON.md", ...sideFns(md.x0, mdmotLength("motorCar")), kX: 1, kY: MDMOT_K_Y, kZ: MDMOT_K_Z, files: "`generator/mavMdmot.ts`" },
+  { key: "mav_mdmot", title: "MAV MDmot motor car", id: "proc-vehicle-mav-mdmot", params: { unit: "motorCar" }, folder: "mav-mdmot", native: "native/mav_mdmot", report: "COMPARISON.md", side: mdSide, sideUnscaled: mdSide, sideRule: `u = 10 * (Factory X + ${(mdmotLength("motorCar") / 2 + md.x0).toFixed(3)}): the BMP's left end, the radiator hump's, at the model's -X`, kX: 1, kY: MDMOT_K_Y, kZ: MDMOT_K_Z, files: "`generator/mavMdmot.ts`" },
 ];
 
 const DESIGNS: readonly ProceduralDesign[] = [...DB628_DESIGNS, ...MDMOT_DESIGNS];
