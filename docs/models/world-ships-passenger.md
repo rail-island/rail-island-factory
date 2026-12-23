@@ -29,7 +29,7 @@ in `assets/ship-<name>/SOURCES.md`.
 | `veh-ship-srn4` | SR.N4 Hovercraft | 56.4 x 23.2 x 14.9 | 0.3 (0.0201) | skirt | 2473 (100) | - |
 | `veh-ship-raketa` | Raketa Hydrofoil | 27.0 x 5.0 x 7.1 | 1.8 (0.2535) | raked / transom, on foils | 2704 (93) | - |
 | `veh-ship-jetfoil` | Boeing Jetfoil | 27.4 x 8.5 x 11.8 | 2.6 (0.2203) | raked / transom, on foils | 3203 (99) | livery: blue, red, green |
-| `veh-ship-swiss-paddle` | Swiss Lake Paddle Steamer | 63.5 x 7.8 x 23.4 | 1.6 (0.0683) | plumb / cruiser, counter | 13662 (100) | - |
+| `veh-ship-swiss-paddle` | Swiss Lake Paddle Steamer | 63.5 x 7.8 x 23.4 | 1.6 (0.0683) | plumb / cruiser, counter | 13932 (100) | - |
 | `veh-ship-sternwheeler` | Mississippi Sternwheeler | 116.0 x 21.0 x 28.4 | 2.6 (0.0915) | raked / sternwheel | 8187 (93) | - |
 | `veh-ship-elbe-paddle` | Elbe Paddle Steamer | 68.7 x 6.9 x 10.6 | 1.0 (0.0943) | plumb / cruiser | 6073 (99) | - |
 | `veh-ship-bateau-mouche` | Bateau-Mouche | 55.0 x 10.0 x 6.6 | 1.3 (0.197) | raked / transom | 4433 (93) | - |
@@ -65,7 +65,7 @@ Notes:
   kit draws the hull, the wheels and the masts, the module all the rest, measured with a camera
   fitted to five photographs. The shaft stands at u 37 m, ahead of amidships, the raked funnel
   behind it at 31.4 m; the main deck runs on guards round the whole hull, so the bulwark is flush
-  with the paddle boxes. The stern flag on its raked staff reaches aft of the hull. The ship's
+  with the paddle boxes. The stern staff stands steeper than the real one, inside the 63.5 m. The ship's
   name is left out (no lettering on ships); its two gold stars are drawn.
 - **Cruise ships** stack glazed decks over the hull-coloured public decks; Icon carries its
   AquaDome forward and the water slides aft. Oasis's open Central Park between two towers is

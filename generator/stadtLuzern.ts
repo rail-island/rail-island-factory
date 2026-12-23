@@ -14,7 +14,7 @@
 //   strake 3.0 amidships, 3.5 aft, 4.0 at the stem; bulwark top 3.9 / 4.45 / 5.7
 //   paddle box 29.9-44.7, roof 5.7; upper deck 3.8-58.0; upper house 19.4-45.3, roof 8.25
 //   wheelhouse 36.1-39.4, roof 10.7; funnel oval 2.25 x 1.3, drum 2.8 x 1.7, top 14.9, raked 8 deg
-//   mainmast 18.7 to 16.0 at 22.5; foremast 46.6 to 43.3 at 23.4; stern staff to 9.9, 2.2 aft of the hull
+//   mainmast 18.7 to 16.0 at 22.5; foremast 46.6 to 43.3 at 23.4; stern staff to 9.9
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
@@ -24,9 +24,9 @@ import { hullGeometry, lerpTable, shipLod, worldShip, type HullForm, type HullGe
 type P2 = readonly [number, number];
 
 const L = 63.5;
-const FORM: HullForm = { fine: true, length: L, beam: 7.8, depth: 3, draft: 1.6, bow: "plumb", stern: "cruiser", section: "round", entry: 0.34, run: 0.24, transom: 0.09, sheer: [0.5, 1.03], boot: 0.25, stripe: 0, screws: 0, counter: [6.5, 1.5, 3.12] };
+const FORM: HullForm = { fine: true, length: L, beam: 7.8, depth: 3, draft: 1.6, bow: "plumb", stern: "cruiser", section: "round", entry: 0.34, run: 0.24, transom: 0.09, sheer: [0.5, 1.03], boot: 0.25, stripe: 0.1, screws: 0, counter: [6.5, 1.5, 3.12] };
 const LIVERY: Record<string, string> = {
-  hull: "#f2f0ea", house: "#f2f0ea", white: "#f4f3ee", bottom: "#5c2a22", boot: "#7a2e24", deck: "#93836f", roof: "#d8d6cf", black: "#1d2024",
+  hull: "#f2f0ea", stripe: "#1d2024", house: "#f2f0ea", white: "#f4f3ee", bottom: "#5c2a22", boot: "#7a2e24", deck: "#93836f", roof: "#d8d6cf", black: "#1d2024",
   red: "#a3202b", bench: "#d1503a", edge: "#8e2f2c", timber: "#5a3a2c", gold: "#c9982c", canvas: "#dbd3be", shade: "#8d8676", spar: "#5a4030",
   flag: "#d5202b", blue: "#2a56a8", green: "#2f6b45", casing: "#a9abaa", port: "#4a4440", rope: "#4a4a48",
 };
@@ -224,7 +224,8 @@ function drawMainDeck(m: MeshBuilder, h: HullGeometry): void {
       band(m, "black", all, (u) => edge(u, 0, 0.1), (u) => edge(u, 0.07, 0.1), up);
       band(m, "black", all, (u) => edge(u, -0.1, -0.1), (u) => edge(u, 0.07, -0.1), down);
       const g = guard(0) + 0.07;
-      m.box("black", 0.02 - L / 2, 0, 0.14, 2 * g, deckY(0, h) - 0.1, deckY(0, h) + 0.1);
+      // below the deck the hull's own stripe carries it across the stern
+      face(m, "black", at(0, deckY(0, h), -g), at(0, deckY(0, h), g), at(0, deckY(0, h) + 0.1, g), at(0, deckY(0, h) + 0.1, -g), [-1, 0, 0]);
     });
     // under the strake a timber moulding, and the plating that flares from the hull out to it: dark timber
     // by the wheels, the hull's white fore and aft of them; open over the wheels
@@ -238,7 +239,7 @@ function drawMainDeck(m: MeshBuilder, h: HullGeometry): void {
       band(m, "house", stations(GUARD, 0, 5.4), (u) => [0, h.keel(u) - 0.03], (u) => [flare(h, u, 0) + 0.01, h.keel(u) - 0.03], down);
       band(m, "house", stations(GUARD, 0, 5.4), (u) => [flare(h, u, 0) + 0.01, h.keel(u) - 0.03], (u) => [flare(h, u, 0) + 0.01, flareY(h, u, 0)], outward);
       const g = flare(h, 0, 0) + 0.01;
-      face(m, "house", at(-0.02, h.keel(0) - 0.03, -g), at(-0.02, h.keel(0) - 0.03, g), at(-0.02, deckY(0, h) - 0.1, g), at(-0.02, deckY(0, h) - 0.1, -g), [-1, 0, 0]);
+      face(m, "house", at(0, h.keel(0) - 0.03, -g), at(0, h.keel(0) - 0.03, g), at(0, h.keel(0), g), at(0, h.keel(0), -g), [-1, 0, 0]);
     });
     m.scope("wheel wells", () => {
       const y0 = 2.88;
@@ -764,7 +765,7 @@ function drawPromenade(m: MeshBuilder): void {
     for (const side of [1, -1]) {
       railing(m, [[27.3, side * 4.45], [29.7, side * 4.45]], upperY, 0.98, 1.2, 0);
       railing(m, [[31, side * 7.4], [30.05, side * 7.38], [30.05, side * 4.7]], (_u) => BOX_TOP, 0.95, 1.2, 0);
-      railing(m, [[42.4, side * 7.32], [43.9, side * 7.05], [44.55, side * 6.1], [45, side * 4.4]], (_u) => BOX_TOP, 0.95, 1.2, 0);
+      railing(m, [[38.6, side * 7.4], [42.4, side * 7.32], [43.9, side * 7.05], [44.55, side * 6.1], [45, side * 4.4]], (_u) => BOX_TOP, 0.95, 1.2, 0);
     }
   });
   // benches along the rails with their backs outboard, and back to back along the middle
@@ -939,18 +940,19 @@ function drawBoatDeck(m: MeshBuilder): void {
   });
 }
 
-/** The Swiss flag on its raked staff over the stern, hanging in folds; the city's colours at the bow and the foremast. */
+/** The Swiss flag on its staff over the stern, hanging in folds. The real staff rakes 2.2 m aft of the hull; here it stands
+ * steeper and further inboard, so the ship keeps her 63.5 m over all; the city's colours at the bow and the foremast. */
 function drawFlags(m: MeshBuilder): void {
   m.scope("stern flag", () => {
-    const foot = at(1.15, 3.6, 0);
-    const head = at(-2.2, 9.95, 0);
+    const foot = at(3.3, 3.4, 0);
+    const head = at(2.2, 9.95, 0);
     m.rod("white", foot, head, 0.055, 6, true);
     // the flag's own square: s along the staff from the head, t out along the fly, which droops
     const cuts = [0, 0.19, 0.39, 0.61, 0.81, 1];
     const size = 3.1;
     const q = (s: number, t: number, off: number): Vec3 => {
-      const u = -2.13 + s * size * 0.467 - t * size * 0.62;
-      const y = 9.8 - s * size * 0.884 - t * size * 0.7;
+      const u = 2.16 + s * size * 0.166 - t * size * 0.62;
+      const y = 9.8 - s * size * 0.986 - t * size * 0.62;
       return at(u, y, Math.sin(t * 5.2 + s * 1.4) * 0.2 * t + off);
     };
     for (let i = 0; i < 5; i++) {

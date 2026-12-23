@@ -68,6 +68,43 @@ describe("the Swiss lake paddle steamer's looks", () => {
     expect(box("bench", [45, 58], [6, 7.6], [-5, 5]).n).toBeGreaterThan(100);
     const flag = box("flag", [-6, 1], [4, 10], [-1, 1]);
     expect(flag.y[1] - flag.y[0]).toBeGreaterThan(3);
-    expect(flag.u[1]).toBeLessThan(0);
+    // the flag hangs clear of the bulwark, the after deck's benches and the awning
+    expect(flag.u[0]).toBeGreaterThan(0);
+    expect(flag.u[1]).toBeLessThan(3.7);
+    expect(flag.y[0]).toBeGreaterThan(4.55);
+  });
+
+  it("keeps her 63.5 m over all, flag and staffs included, in both levels of detail", () => {
+    const low = parseGlb(toGlb("lod", shipSwissPaddleLod()));
+    for (const tris of [TRIS, collectTriangles(low.json, low.bin)]) {
+      const x = tris.flatMap((t) => t.p.map((p) => p[0]));
+      expect(Math.min(...x)).toBeCloseTo(-31.75, 3);
+      expect(Math.max(...x)).toBeCloseTo(31.75, 3);
+    }
+  });
+
+  it("rails every open deck edge and edges the decks in red, on both sides", () => {
+    /** Whether a material spans u at a height, near a half-width on one side. */
+    const spans = (mat: string, u: number, y: Range, z: Range, side: number): boolean => TRIS.some((t) => {
+      if (t.material !== mat) return false;
+      const us = t.p.map((p) => p[0] + 31.75);
+      const c = centre(t);
+      return Math.min(...us) <= u && Math.max(...us) >= u && t.p.every((p) => within(p[1], y)) && within(c[2] * side, z);
+    });
+    // stretches of deck edge: from, to, the deck's height, the half-widths the rail keeps to
+    const decks: ReadonlyArray<readonly [string, number, number, Range, Range]> = [
+      ["after promenade", 6, 19, [5.65, 5.8], [2, 4.6]],
+      ["promenade by the house door", 27.5, 29.5, [5.65, 5.8], [4.3, 4.6]],
+      ["foredeck", 46, 57, [5.75, 6.3], [1, 4.5]],
+      ["paddle box roof", 39, 44.2, [5.78, 5.78], [6.4, 7.6]],
+      ["bridge deck", 41, 44.8, [8.25, 8.25], [1.9, 4]],
+    ];
+    for (const [name, from, to, deck, z] of decks) {
+      for (let u = from; u <= to; u += 0.5) for (const side of [1, -1]) {
+        for (const h of [0.43, 0.7, 0.95]) expect(spans("white", u, [deck[0] + h - 0.06, deck[1] + h + 0.08], z, side), `${name} rail at ${u}, ${h} m up, side ${side}`).toBe(true);
+      }
+    }
+    for (let u = 5; u <= 57; u += 0.5) for (const side of [1, -1]) expect(spans("edge", u, [5.55, 6.3], [0.9, 4.7], side), `deck edge at ${u}, side ${side}`).toBe(true);
+    for (let u = 30.5; u <= 44; u += 0.5) for (const side of [1, -1]) expect(spans("edge", u, [5.6, 5.8], [7, 7.7], side), `paddle box edge at ${u}, side ${side}`).toBe(true);
   });
 });
