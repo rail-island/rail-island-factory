@@ -171,11 +171,12 @@ describe("the Czech electric units", () => {
       expect(s.max[0] - s.min[0]).toBeCloseTo(length, 3);
       const body = bounds(nodes, /^body\/[a-z-]*band/);
       expect(body.max[2] - body.min[2]).toBeCloseTo(2.8, 3);
-      // the tumblehome starts at the window band (1.9 m), where the body is widest: 1.5 * 2.8 / 3
+      // the tumblehome starts at the window band, where the body is widest: 1.5 * 2.8 / 3
       const band = bounds(nodes, /^body\/band-band/);
       expect(band.max[2]).toBeCloseTo((1.5 * 2.8) / 3, 3);
-      const roof = bounds(nodes, /^body\/dark-band/);
-      expect(roof.max[1]).toBeCloseTo(3.6, 3);
+      // the photographs show a teal roof 3.36 m high, not the drawing's dark one at 3.6 m (assets/cd-680/SOURCES.md)
+      const roof = bounds(nodes, /^body\/teal-band/);
+      expect(roof.max[1]).toBeCloseTo(3.36, 3);
       // wheelsets 2.7 m apart on each bogie
       const a = axles(nodes);
       expect(a.length).toBe(4);

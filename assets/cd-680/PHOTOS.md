@@ -32,3 +32,7 @@ All files were downloaded from Wikimedia Commons (rendered by `w/thumb.php`), do
 - Licence: CC BY-SA 4.0
 - Date: 2021-10-17
 - Shows: end car 681 007-1 head-on beside a CD 471 (471 070-3): the nose's front view, the windscreen width, the lamps and the roof equipment behind the cab.
+
+## Photographs of the 2026 redraw
+
+`photo-pardubice-hlavni-nadrazi-jednotka-680-004-01.jpg`, `photo-bohumin-682-005-4-23-9-2017.jpg`, `photo-680-005-cz-cd-ostrava.jpg` and `photo-pendolino-kralupy-nad-vltavou-cz.jpg`: pages, authors, licences and use in [SOURCES.md](SOURCES.md).

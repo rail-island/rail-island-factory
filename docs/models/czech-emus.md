@@ -1,7 +1,7 @@
 # Czech electric units
 
 **Covers** - the parametric `veh-cd-471` (CD 471 CityElefant: three cars and the full train of 2 or 3, three variants, CD's current blue from a photograph) and `veh-cd-680` (CD 680 Pendolino: four cars and the full train of 3 to 7) from vlakosimdb: what each parameter value builds, the shared EMU parts, the scales from the XML to the published dimensions, the measured comparison and the tests.
-**Code** - `generator/emu471.ts`, `generator/emu680.ts`, `generator/emuParts.ts`, `generator/letters.ts` (the blue's wordmark), `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmus.test.ts`, `test/cd471Train.test.ts`, `assets/cd-471/`, `assets/cd-680/`
+**Code** - `generator/emu471.ts`, `generator/emu680.ts`, `generator/cd680Face.ts` and `generator/cd680Body.ts` (the Pendolino's cab end and cars), `generator/emuParts.ts`, `generator/letters.ts` (the blue's wordmark), `generator/emuComparison.ts`, `generator/emuReport.ts`, `generator/csdCoachParts.ts` (the body builder), `test/czechEmus.test.ts`, `test/face-cd680.test.ts`, `test/cd471Train.test.ts`, `assets/cd-471/`, `assets/cd-680/`
 **See also** - [czech-emus-classic.md](czech-emus-classic.md) (the CD 451, 460 and 470), [vehicles.md](vehicles.md), [parameters.md](parameters.md), [csd-coaches.md](csd-coaches.md) (the coach builder and the comparison method), [bmo-double-deck.md](bmo-double-deck.md), [CD 471 sources](../../assets/cd-471/SOURCES.md), [CD 680 sources](../../assets/cd-680/SOURCES.md)
 
 ## The designs
@@ -38,9 +38,9 @@ number ([sources](../../assets/cd-471/SOURCES.md)).
 |---|---|---|
 | CD 471 motor car, driving trailer | 26.05 m | about 7,300 to 8,400 and 6,600 to 7,700 |
 | CD 471 trailer | 25.70 m | about 5,900 to 6,450 |
-| CD 680 end car | 27.70 m | about 8,100 |
-| CD 680 intermediate cars | 25.90 m | about 6,600 to 7,500 |
-| CD 680 full train of 3 / 4 / 8 cars | 81.30 / 107.20 / 210.80 m | about 24,200 / 30,800 / 58,800 |
+| CD 680 end car | 27.70 m | about 15,900 |
+| CD 680 intermediate cars | 25.90 m | about 8,400 to 10,100 |
+| CD 680 full train of 3 / 4 / 7 cars | 81.30 / 107.20 / 184.90 m | about 41,900 / 50,200 / 77,000 |
 
 ## CD 471 CityElefant
 
@@ -107,20 +107,12 @@ OpenTTD presets and the "3 cars" formation stay as they were.
 
 ## CD 680 Pendolino
 
-The body follows the XML section with the tilting train's tumblehome (the wall
-leans in from 1.9 m) and its low roof edge, in the CD livery's bands: teal skirt,
-light grey, the yellow line, the black window band with the glass panels on it,
-a light line, teal and the dark roof edge. The skirts drop to 0.2 m between the
-bogies and beyond the inner one. The end car's nose and the cab section behind
-it are two more volumes with their own bands (the dark cap over the yellow
-line); the windscreen and lamps lie on the nose slope, the plough under it.
-Roof covers, the fairing behind the cab and, on the 681 and the 685, a raised
-single-arm pantograph near the inner end, as a photograph shows it. The bogies
-are tilting bogies: 2.7 m wheelbase, long side frames, a tilting bolster with
-actuators, secondary springs and yaw dampers.
-
-vlakosimdb's cars are 25 m long; the model stretches them along x to the
-published 27.7 m and 25.9 m and narrows them to 2.8 m. Heights are the XML's.
+Redrawn from seven photographs, four of them measured with fitted cameras ([sources](../../assets/cd-680/SOURCES.md)).
+`cd680Face.ts`: one smooth nose with the coupler cover, corner hatches, almond lamp units in the yellow band, the raked
+screen, the tall cab side window before the yellow stripe, the cab door on its teal wedge, the skirt and the roof light.
+`cd680Body.ts`: the tilting section (3.36 m high), the yellow line kinking down over each plug door, each car's windows,
+roof covers and high-voltage gear, skirt panels and Fiat tilting bogies 19.0 m apart. The number is the photographed
+681 004-8. Lengths are the published 27.7 m and 25.9 m, the width 2.8 m. `test/face-cd680.test.ts` pins these features.
 
 ### The full train
 
@@ -170,7 +162,8 @@ vertices, on the physical canvas and with the documented scales undone (the
 471's height and width, the 680's length and width). `pnpm exec tsx
 generator/emuReport.ts` writes `COMPARISON.md` in each folder and review views
 to `export/review/<key>/`. At the current revision: the 471 motor car 1.28 pp
-physical, 0.42 pp with the scales undone; the 681 1.80 and 0.59 pp.
+physical, 0.42 pp with the scales undone; the 681, which follows its photographs instead of the
+drawing, 3.99 and 3.24 pp.
 
 ## Tests
 
