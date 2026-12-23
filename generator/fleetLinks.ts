@@ -385,6 +385,11 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: Citroen H Van 2.jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_H_Van_2.jpg" },
     { title: "Wikimedia Commons: Citroen H Van 1.jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_H_Van_1.jpg" },
     { title: "Wikimedia Commons: 20120701 Citro\u00ebn HY trasera.jpg", url: "https://commons.wikimedia.org/wiki/File:20120701_Citro%C3%ABn_HY_trasera.jpg" },
+    { title: "Wikimedia Commons: Citroen H van Eurotunnel.jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_H_van_Eurotunnel.jpg" },
+    { title: "Wikimedia Commons: Citroen HY 3 von hinten (fcm).jpg", url: "https://commons.wikimedia.org/wiki/File:Citroen_HY_3_von_hinten_(fcm).jpg" },
+    { title: "Wikimedia Commons: 1973 CITROEN H78 HY78, pic3.JPG", url: "https://commons.wikimedia.org/wiki/File:1973_CITROEN_H78_HY78,_pic3.JPG" },
+    { title: "Wikimedia Commons: 1973 CITROEN H78 HY78, pic5.JPG", url: "https://commons.wikimedia.org/wiki/File:1973_CITROEN_H78_HY78,_pic5.JPG" },
+    { title: "Wikimedia Commons: 1973 CITROEN H78 HY78, pic9.JPG", url: "https://commons.wikimedia.org/wiki/File:1973_CITROEN_H78_HY78,_pic9.JPG" },
   ],
   "proc-vehicle-cobus-3000": [
     { title: "Wikipedia: Cobus Industries", url: "https://en.wikipedia.org/wiki/Cobus_Industries" },

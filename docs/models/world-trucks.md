@@ -40,7 +40,7 @@ kilolitres) and the cargo at the defaults; triangles at the defaults.
 | `veh-renault-t` | Renault Trucks T | cabover, 4x2, semi | body: curtain, box | 16.60 x 3.21 x 4.00 | 2013 / 25 GOOD | 3,018 |
 | `veh-renault-magnum` | Renault Magnum | cabover, 4x2, semi | body: curtain, reefer | 16.60 x 3.21 x 4.04 | 1990 / 24 GOOD | 3,030 |
 | `veh-berliet-t100` | Berliet T100 | hood/square, 6x6 | - | 13.40 x 5.04 x 5.10 | 1957 / 50 COAL | 2,396 |
-| `veh-citroen-h-van` | Citroen H Van | van (Type H shell), 4x2 | colour: grey, red, blue | 4.26 x 2.53 x 2.22 | 1947 / 1 GOOD | 4,071 |
+| `veh-citroen-h-van` | Citroen H Van | van (Type H shell), 4x2 | colour: grey, red, blue | 4.28 x 2.10 x 2.23 | 1947 / 1 GOOD | 9,871 |
 | `veh-pegaso-comet` | Pegaso Comet | cabover, 4x2 | body: dropside, box | 7.30 x 2.84 x 2.79 | 1964 / 8 GOOD | 1,698 |
 | `veh-tatra-148` | Tatra 148 | hood/round, 6x6 | body: tipper, dropside | 8.30 x 2.94 x 2.89 | 1969 / 14 COAL | 2,540 |
 | `veh-tatra-815` | Tatra 815 | cabover, 8x8 | body: tipper, crane | 9.60 x 3.22 x 3.24 | 1983 / 20 COAL | 2,794 |
@@ -195,25 +195,12 @@ bonnet, the cab and van box with its windscreen, the grille and both bumpers.
 
 #### The Citroen H Van
 
-The **Citroen H Van**'s shell (`typeHShell`, `typeHVan.ts`) is measured on the side-on photograph
-(247 px/m from the 2.53 m wheelbase) and checked against the front three-quarter, right
-side and rear photographs in `assets/citroen-h-van/`. A loft of levels whose plan has a
-flat face and corners that run from straight (the bonnet's raked cheeks, 0.24-0.40 m deep
-from the 0.72 m wide grille shell to the full 1.99 m) to quarter ellipses (the cab's
-corners, the roof's dome reaching back from the brow over the windscreen to full height at
-the B-pillar). The face: the upright grille shell (u 0.13, 0.44-1.35 m) with its slats,
-centre bar and double chevron, two vents and the plate; the cheeks' horizontal ribs, their
-two top vents and the round head lamps standing forward of them; the wings flaring 3 cm
-out of the side round the front wheels with a stone guard and the indicators; a tube
-bumper on brackets at 0.36 m. The one-piece windscreen (1.36-1.88 m, 0.14 m rake) in its
-rubber, wipers, chrome mirrors on arms. The sides: the rear-hinged cab doors with their
-raked front edge, rounded windows, ribs, handle and hinges; the belt crease at 1.30-1.36 m
-over two rows of horizontal ribs (0.066 m pitch) split by the seam at 0.91 m, the smooth
-upper panel, the gutter; the sliding door on the right, ribbed full height; the lockers'
-seams on the left; the arches' lips. The rear: the tailgate over the two ribbed doors.
-Front-wheel drive (the front axle driven), 0.70 m tyres, the floor-low sill at 0.28 m.
-The kit's van tail lamps and rear bumper are kept (the real lamps are round, on the
-corner pillars).
+The **Citroen H Van** (`typeHShell`, `typeHVan.ts`) is a van of 1964-1969: one-piece windscreen, cab doors hinged
+at the pillar, round rear arches. Seven photographs were solved together for their cameras, to scale by the 2.53 m
+wheelbase. The cab narrows forwards in plan from the pillar to a wedge nose with a truncated tip; every rib is one
+pressing on the body's plane. Heights are the measured ones times `Y_SCALE` (0.959), which keeps the catalog's 2.22 m;
+the real van is 2.30 m. The module draws its own wings, tail, bumpers and wheels (`ownWheel`), and the
+wheels roll (`rollTypeH`). The grey is the factory's; the black bumpers are for the red and the blue.
 
 ### Chassis
 
