@@ -1,7 +1,7 @@
 # Austria's units and coaches
 
 **Covers** - the eleven Austrian units and coaches: what each is built on, its parameters, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts`, `generator/atObb4024.ts`, `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts`, `generator/atObb5022.ts`, `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts`; `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
+**Code** - `generator/atUnits.ts` (`AT_UNITS`), `generator/atRailjet.ts`, `generator/atObb4024.ts` (with `atObb4024Nose.ts`, `atObb4024Car.ts`), `generator/atObb4744.ts`, `generator/atObb4020.ts`, `generator/atObb4010.ts`, `generator/atObb5047.ts`, `generator/atObb5022.ts`, `generator/atWestbahnKiss.ts`, `generator/atHimmelstreppe.ts`, `generator/atCityShuttle.ts`, `generator/atNightjet.ts`; `assets/obb-railjet/`, `assets/obb-4024/`, `assets/obb-4744/`, `assets/obb-4020/`, `assets/obb-4010/`, `assets/obb-5047/`, `assets/obb-5022/`, `assets/westbahn-kiss/`, `assets/noevog-himmelstreppe/`, `assets/obb-cityshuttle-dd/`, `assets/obb-nightjet/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-locos.md](austria-locos.md), [shinkansen.md](shinkansen.md) (the series kit), [switzerland-trains.md](switzerland-trains.md) (the KISS and the Allegra)
 
 ## OBB Railjet (`proc-vehicle-obb-railjet`)
@@ -54,36 +54,17 @@
 
 | | |
 |---|---|
-| Built on | the series kit (`generator/shinkansen.ts`) with its own cab face (`seriesCab.ts`), `generator/atObb4024.ts`; no kit change |
+| Built on | the series kit (`generator/shinkansen.ts`): `generator/atObb4024.ts`, the cab in `atObb4024Nose.ts`, sides, roof, underframe and bogies in `atObb4024Car.ts`; test `test/face-obb-4024.test.ts` |
 | Parameters | `unit` endCar / middleCar / train; `cars` 4 (default) or 3 (the 4023's length); `livery` obb (the delivery paint, default) / cityjet |
-| Figures | 66.87 m over the couplers (end cars 18.685 m coupler to joint, intermediate cars 14.75 m joint to joint, from the 4023's 52.12 m), 2.925 m wide, crown 3.85 m (the cab roof's hump 4.02 m); Bo'2'2'2'Bo', Jacobs bogies at the joints; 116 t, 1,520 kW, 140 km/h; 199 seats + 252 standing |
+| Figures | 66.87 m over the couplers (end cars 18.685 m coupler to joint, intermediate cars 14.75 m joint to joint, from the 4023's 52.12 m), 2.925 m wide, crown 3.85 m (the hood over the cab 4.12 m, the roof boxes 4.28 m); Bo'2'2'2'Bo', Jacobs bogies at the joints; 116 t, 1,520 kW, 140 km/h; 199 seats + 252 standing |
 
-- **Running gear**: the motor bogie 4.05 m behind the face's tip (Ennstal photograph), 760 mm wheels.
-- **Window bands** (Ennstal photograph, 28 px/m up the side at the door): over the low floor 1.36 - 2.64 m,
-  over the end car's high floor from the cab side window to the door 1.96 - 3.25 m. Doors (projective fit
-  over the three joints): the end car's 11.4 - 12.9 m behind the tip; an intermediate car's centred 4.5 and
-  10.25 m behind its front joint. Windows: four ahead of the end car's door, two behind it; one between
-  joint and door, two between the doors on an intermediate car.
-- **Face** (the Ennstal photograph's silhouette, 251 px/m up and 208 px/m along at the tip): foremost at
-  the coupler (0.85 m), leaning back ever more steeply - 0.1 m behind the tip at the mask's foot (1.6 m),
-  0.3 m at 2.35 m, 0.74 m at 3.05 m, 1.3 m at the display's head (3.58 m) - and rounding over into the cab
-  roof's hump (4.02 m) 2.4 m behind the tip, about 2.75 m from the coupling plane; bowed up to 0.16 m, the
-  corners swept back 1.0 - 1.45 m. The black mask wraps round the corners; the black plough.
-- **Cab cap**: part of the roof, not a box - the end car's crown (`endCrown`) rises to a 4.02 m hump over
-  the cab and falls back to 3.85 m 5.3 m behind the tip; the dark grey cap is paint, on the face from the
-  display's head up and over the hump, with the lamp slot over the display and grilles on its flanks.
-- **Roof**: the single-arm pantograph 7.6 m behind the leading end car's tip (the "Triebwagen", Graz and
-  MAV photographs) with the high-voltage module behind it; the rear end car (`rearEnd`, the
-  "Steuerwagen") and every intermediate car an air-conditioning unit (`endPantograph: "lead"`, so the
-  shortest train is three cars).
-- **Delivery paint**: white, the red front back to 6.7 m behind the tip, red joint panels 1.5 m each side
-  of a joint above and below the black window band, white doors, the number and the red OBB letters on the
-  end car. **Cityjet**: white, a red band 0.62 - 1.36 m rising to 1.75 m under the high band, the face's
-  red lower front, white above it and a red line round the mask, black doors.
-- References: `assets/obb-4024/` (six Commons photographs, the Ennstal one the side reference; the MAV 425
-  for the shared body only). 13,698 triangles (end car; Cityjet 15,178), 5,496 (intermediate car).
-- Deviations: the side heights rest on one near side-on photograph's scale (no works drawing found); the
-  regional liveries and adverts are not drawn; a lone end car always raises its pantograph.
+- **Cab**: glass-fibre to a seam 3.62 m behind the tip; one mask (lamp panel, windscreen, display) in a U, a pillar
+  sweeping round it to the roof, the triangular side window under it, the open coupler recess, the hollow plough.
+- **Hood**: stands on the cab roof over the display with its lamp slot; slotted flanks fall back to 6.4 m.
+- **Cars**: four, each with its own boxes, louvres and paint; high windows ahead of the end cars' door, low ones elsewhere; the
+  first car carries the pantograph. Motor bogies under the cabs, own Jacobs bogies (`drawJointBogie`) under the joints.
+- **Liveries**: delivery paint of 4024 103-6 (the red edges lean toward the last car), Cityjet of 4024 039-1. 12,800 / 13,400
+  triangles (end car), 6,200 / 6,400 (intermediate car). Measurements are in the modules, photographs in `assets/obb-4024/`.
 
 ## OBB 4744 Cityjet (`proc-vehicle-obb-4744`)
 
