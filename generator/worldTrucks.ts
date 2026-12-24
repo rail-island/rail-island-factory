@@ -17,7 +17,7 @@ import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
 import { kenworthC500Cab } from "./kenworthC500.ts";
 import { kenworthC500Pole, kenworthC500Rear, kenworthC500Wheel, rollC500 } from "./kenworthC500Log.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
-import { transitMk1Shell } from "./fordTransitMk1.ts";
+import { rollTransit, transitMk1Shell, transitWheel } from "./fordTransitMk1.ts";
 import { rollTypeH, typeHWheel } from "./typeHVan.ts";
 import { fh16LowLoader, fh16Tractor, fh16Trailer, fh16Wheel, rollFh16 } from "./volvoFh16.ts";
 import { volvoFh16Cab } from "./volvoFh16Cab.ts";
@@ -572,15 +572,18 @@ export function scammellContractorLod(): MeshBuilder { return lodOf(scammellCont
 export const TRANSIT_PARAMS = colourParam(["white", "White"], ["red", "Red"], ["blue", "Blue"]);
 const TRANSIT_COLOURS: Record<string, string> = { white: "#ecebe4", red: "#b02a25", blue: "#2b4f86" };
 export function fordTransitMk1Spec(p?: ParamValues): TruckSpec {
-  // the short-wheelbase panel van: 4.43 m over the bumpers, 2.69 m wheelbase, 1.97 m wide, 1.99 m high
-  // (assets/ford-transit-mk1/SOURCES.md); its own shell (fordTransitMk1.ts) in the kit's van slot
+  // the short-wheelbase petrol panel van of 1965: 4.43 m over the bumpers, 2.69 m wheelbase, 1.97 m wide, 1.99 m high,
+  // single rear wheels (assets/ford-transit-mk1/SOURCES.md); its own shell and wheels (fordTransitMk1.ts) in the kit's van slot
+  const colour = pick(TRANSIT_PARAMS, p);
+  const cab = TRANSIT_COLOURS[colour]!;
+  // `body` is the grille and the fluted cheeks: white on the blue van of the photographs, else the body's colour
   return rigid(
-    { kind: "van", length: 4.32, width: 1.97, floor: 0.35, top: 1.99, screen: [1.33, 1.86], rake: 0.44, corner: 0.2, bonnet: { length: 0.67, y: 1.33 }, grille: "bars", lamps: "round", mirrors: "small", transitShell: transitMk1Shell },
-    frame(4.43, 0.315, [steer(0.7), drive(3.39, false)], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }),
-    body("none", 0, 0, 0, 0), { cab: TRANSIT_COLOURS[pick(TRANSIT_PARAMS, p)]!, rim: "#c6c9ce", chassis: "#2a2b2d" },
+    { kind: "van", length: 4.42, width: 1.97, floor: 0.35, top: 1.99, screen: [1.33, 1.85], rake: 0.48, corner: 0.2, bonnet: { length: 0.6, y: 1.26 }, grille: "bars", lamps: "round", mirrors: "small", transitShell: transitMk1Shell },
+    frame(4.43, 0.315, [steer(0.76), drive(3.452, false)], { frame: 0.55, tanks: "none", tyre: 0.19, track: 0.9 }),
+    body("none", 0, 0, 0, 0), { cab, body: colour === "blue" ? "#ecebe4" : cab, rim: "#ece9df", chassis: "#2a2b2d" }, { ownWheel: transitWheel(colour === "white" ? "rim" : "chrome") },
   );
 }
-export function fordTransitMk1(p?: ParamValues): MeshBuilder { return buildTruck(fordTransitMk1Spec(p)); }
+export function fordTransitMk1(p?: ParamValues): MeshBuilder { return rollTransit(buildTruck(fordTransitMk1Spec(p)), 0.315); }
 export function fordTransitMk1Lod(p?: ParamValues): MeshBuilder { return lodOf(fordTransitMk1Spec(p)); }
 
 /** A fire engine's crew cab and its locker body, red with the reflective band. */
