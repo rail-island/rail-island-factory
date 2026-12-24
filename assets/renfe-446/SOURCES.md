@@ -24,6 +24,9 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-446-en-barcena-de-pie-de-concha.jpg` | 446 en Bárcena de Pie de Concha.jpg | https://commons.wikimedia.org/wiki/File:446_en_B%C3%A1rcena_de_Pie_de_Concha.jpg | Javier Polanco | CC BY-SA 3.0 | 122M from the left (on a curve, no lengths taken): the order along the motor car - cab side window, cab door, window sections and three doors; the red cab side and the sweep |
 | `photo-l06-233-bf-san-pol-del-mar-446-225.jpg` | L06 233 Bf San Pol del Mar, 446 225.jpg | https://commons.wikimedia.org/wiki/File:L06_233_Bf_San_Pol_del_Mar,_446_225.jpg | Falk2 | CC BY-SA 4.0 | 446 225 in the Rodalies scheme from above (weak perspective): door positions along the motor car (11.5 px/m) and the trailer (10.6 px/m) by the orange door tops, fairing length, the trailer's roof switch box |
 
+The 2026-12 redraw measured the front, the sides, the bogies and the fairing with cameras fitted together to 180M, 281M,
+030M, 122M (Barcena) and 066M; 155M and 250M gave the fairing's grid and straps. The numbers stand in `generator/es446Nose.ts`.
+
 ## Published figures
 
 es.wikipedia "Serie 446 de Renfe": 75,993 mm over the couplers, 2,940 mm wide, 4,185 mm high, 166.6 t,

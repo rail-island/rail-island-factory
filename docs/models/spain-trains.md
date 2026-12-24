@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts`, `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -125,14 +125,12 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   a narrow crew door and a quarter pane on a dark panel. One flush dark band of glass from door to door.
   The A3 (second car of three, third of four and five; the lone middle car) steps its band down round the
   low-floor door and carries both pantographs. The middle cars' "076 R" follows 206's pattern.
-- **446** (`es446.ts`). The three-car Cercanias unit M-R-M of 1989, 75.99 m, 2.94 m wide, with its
-  own cab face: the flat front slightly raked, the one-pane windscreen in a black surround, the red
-  cap with number, display, twin headlight and markers, the white lower face with the C emblem,
-  lamp boxes over the dark bumper, the Scharfenberg coupler in its recess. Three 1.3 m double
-  doors a side per car. The current scheme: red line under the roof, red over purple low,
-  sweeping to the skirt behind the cab, red cab sides. Motor cars: the louvred resistor fairing;
-  the trailer carries both single arms near its ends. 240 seats. No renfe lettering; the car
-  lengths are estimated within the published total.
+- **446** (`es446.ts`, front `es446Nose.ts`, cars `es446Car.ts`; `test/face-renfe-446.test.ts`). The Cercanias unit
+  M-R-M of 1989 as 180M, 75.99 m; cameras fitted to five photographs. The face leans back 15 degrees in one plane over an
+  upright white wedge and a ribbed bumper; black glass turns the tight corners, a thin red line under it. The cab side has
+  one slanted grey field with the crew's window, no other door; "renfe" in purple on the nose and sides. Three 1.57 m
+  double doors a side; motor cars with the nine-part resistor fairing, the trailer with both pantographs. Heights are
+  0.965 of the fit so the fairing keeps the published 4.185 m; car lengths are estimated within the published total.
 - **440** (`es440.ts`). The unrebuilt 440 of the 1990s with its own cab face: the flat front leaning
   back 0.12 m over the low windscreens, the gangway door between them, the double headlamp and the
   markers on the roof dome, the buffers out of the bodywork. Two 1.6 m double doors a side per car.
