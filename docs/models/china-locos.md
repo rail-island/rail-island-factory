@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-hxd2.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -375,43 +375,14 @@ as on 0050, left as on 0059 and 0004. Bogie centres are 11.1 m apart (measured; 
 
 ## The QJ's body
 
-`generator/cnQj.ts`, its own engine and tender `LocoSpec` on the steam kit, drawn from the dimensioned
-works diagram and the photographs in `assets/cr-qj/` (QJ 2204 in China Railways' service livery).
+QJ 7161 with its six-axle tender, in China Railways' service livery as photographed at Yinchuan. `generator/cnQj.ts`
+holds the specs, `cnQjEngine.ts` the body, `cnQjParts.ts` the paints, motion, trucks, emblem and pilot, `cnQjTender.ts`
+the tender. Shapes come from the works diagram and from cameras fitted to three photographs (`assets/cr-qj/SOURCES.md`).
 
-- **Size.** 16.14 m from the front coupler to the drawbar, 29.18 m with the six-axle tender (13.04 m
-  from the drawbar to its rear coupler); axles 1.615 + 2.87 + 4 x 1.6 + 3.05 + 2.205 m as the diagram
-  dimensions them, wheels 0.92 / 1.5 / 1.12 m, the tender's 1.0 m. 3.24 m wide (the real 3.375 m held
-  to the 3.3 m gauge), 4.79 m to the chimney's lip. The closed cab (14.2 - 16.65 m) overhangs the
-  drawbar by half a metre, over the tender's front deck.
-- **Boiler and top.** The boiler on 3.02 m (top 4.15 m), its long smokebox to the deflectors' rear
-  edge, nine white bands and white handrails. Along its top the casing over the mixing feed-water
-  heater, chimney, sand box and steam dome: 0.94 m wide, its top 4.7 m from 1.7 m to 8.7 m, its rear end
-  rounded down to the boiler; the chimney's lip stands on it. Dark safety valves, whistle, turbo-generator
-  and the steam turret ahead of the cab.
-- **Smoke deflectors.** Plates at 1.48 m from the centre line from 0.65 m back to 4.2 m, their foot
-  rising from 1.55 m at the front to 2.5 m at 2.1 m; from 4.05 m their tops curl in over the smokebox on a
-  0.4 m radius through 130 degrees (top 4.45 m), the curl's front corner rounded in side view. Horizontal
-  pressed ribs every 0.2 m, white handrails inside the front edges, in a slightly lighter, glossier sheet.
-- **Front.** The smokebox door with its ring, the headlamp at its top and the black "QJ 2204" plate;
-  under it the red plate (1.94 x 0.7 m) with "QJ", the railway's emblem and "2204" in white (the real
-  plate's "Qianjin" in Chinese characters drawn as QJ: the stroke font has no Chinese characters); the red buffer beam, the knuckle
-  coupler at 0.88 m and the red slatted pilot.
-- **Running board and cab.** The running board on 2.6 m from the deflectors to the cab with a white edge
-  and three pipes under it; the black air reservoir under it over the drivers. The cab's windows as the
-  diagram draws them (the front window, a narrow pair, the door's window), round roof, red number plate
-  low on the side, ladders under the rear corners.
-- **Running gear.** Red spoked drivers and dark disc carrying wheels, all with white tyres; two
-  cylinders 650 mm across over the leading truck driving the third coupled axle (a 720 mm stroke drawn
-  for the real 800 mm: the kit's largest crank that animates without flicker); black frames, the
-  trailing truck's frame and the ash pan rising to the cab.
-- **Tender.** A tall slab-sided box 3.1 m wide, the coal space's sides 3.95 m high over its front 62 %,
-  sloping down to the water tank's deck at 3.3 m with two fillers; red sole bars, the white emblem on
-  each side, white grab rails and a ladder at the rear, a reversing lamp. Two three-axle bogies, axles
-  1.55 m apart and centres 6.2 m apart (measured: no published figure found).
-- **Distant model.** The kit's, the deflectors as flat plates of their side outline, the casing as a
-  long dome; the tender's red sole bars as a red block.
-- **Not drawn.** The pipes along the boiler, the feed pump, the mechanical stoker's engine, the air
-  horns, the Chinese characters and slogans.
+- **Size.** 16.14 m to the drawbar, 29.18 m with the tender; 3.24 m wide (the real 3.375 m held to the 3.3 m gauge), 4.79 m high.
+- **Front.** The smokebox front stands 0.8 m behind the deflectors' edge with clear gaps beside it; the lamp projects over a small number plate; the pilot is a hollow casting with close slots. The deflectors lean in through 68 degrees only.
+- **Sides.** Steam pipe, tall cylinder casing, reservoirs, frames, firebox and ash pan fill the space down to the wheels. The crank is 0.36 m (the real one 0.4 m flickers in the running clip).
+- **Guessed.** 7161's cab-side lettering and the fittings behind its deflectors; they follow the class's other engines. The distant model draws the deflectors as flat plates and the casing as a long dome.
 
 ## The SY's body
 
