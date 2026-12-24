@@ -31,6 +31,42 @@ export interface HistoryEntry {
 export const HISTORY_PROMPT_MAX = 240;
 
 export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = {
+  "proc-preview-platform-canopy": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Fix the review's defects and bring the rail platforms up to the stations' level: a sloped glazed roof on beams instead of a flat slab, bracket lamps, slatted benches, a clock and machines." },
+  ],
+  "proc-preview-platform-concrete": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Fix the review's defects and bring the rail platforms up to the stations' level: no lamp through a bench, paving joints, bracket lamps, slatted benches, a back railing and machines." },
+  ],
+  "proc-preview-platform-glass-shelters": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Fix the review's defects and bring the rail platforms up to the stations' level: roofs on every shelter, no lamp through a shelter, bracket lamps, slatted benches and machines." },
+  ],
+  "proc-preview-platform-heritage": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Fix the review's defects and bring the rail platforms up to the stations' level: a gabled timber roof with dagger boards and brackets, lanterns hung from its beams, slatted benches and a clock." },
+  ],
+  "proc-preview-station-arch-shed": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Fix the downpipe standing in front of the end pier and give the platforms better clocks, benches and machines." },
+  ],
+  "proc-preview-station-cantilever-wings": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Give the wings tapering arms on their masts, and the platforms better clocks, benches and machines." },
+  ],
+  "proc-preview-station-concourse": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Show the stairs clearly in the glass towers, and give the platforms better clocks, benches and machines." },
+  ],
+  "proc-preview-station-grand-terminus": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Curve the stone gable instead of stepping it, add arches between the pilasters and a proper crown ornament instead of a cross." },
+  ],
+  "proc-preview-station-heritage-canopy": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Give the platforms better clocks, benches and machines." },
+  ],
+  "proc-preview-station-platforms-only": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Replace the oversize boards on one post by boards between two posts, and add a railing along the open back edges." },
+  ],
+  "proc-preview-station-platforms-shared": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Give the platforms better clocks, benches and machines." },
+  ],
+  "proc-preview-station-village-depot": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "Fix the blank windows and the awning brackets short of the wall, and furnish the bare platform past the buildings with a water tower, barrows, flower beds, a fence and lamps." },
+  ],
   "proc-tree-aspen": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trees should look better: rebuild it with crown in a pointed spindle fully covered in leaves, grey-green bark with dark knots." },
   ],

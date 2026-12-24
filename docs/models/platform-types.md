@@ -34,9 +34,15 @@ widens bridges and tunnels and makes the platform a part of a station.
   its paving, the coping, the safety line and tactile strip, a canopy's roof and fascia, the
   heritage valance. The game sweeps them along the track's exact curve and grade. A strip with
   `slope` is a ramp: its top climbs from `y0` at `s0` to `y1` at `s1` (`1`) or falls from `y1`
-  to `y0` (`-1`) while its bottom stays at `y0`, a wedge.
-- **items** - a short box or cylinder centred at one `(s, u, y)`, `ss` along by `sy` up by `su`
-  across, turned to the path's heading at `s`: lamps, benches, bins, columns, signs, shelters.
+  to `y0` (`-1`) while its bottom stays at `y0`, a wedge. A strip with a `rise` is tilted across
+  the platform: its section stands `rise` higher at `u1` than at `u0`, a slope of a roof.
+- **items** - a short part centred at one `(s, u, y)`, `ss` along by `sy` up by `su` across,
+  turned to the path's heading at `s`: lamps, benches, bins, columns, signs, shelters. Its
+  `shape` is a box, a `cylinder`, `sphere` or `dome` (`sides` round, 8), a `gable` (a prism across
+  the platform, its point up) or a `dagger` (a prism along it, its point down); `pitch` tilts it
+  along the platform (positive lifts the +s end), `roll` across it (positive lowers the +u end).
+  Preview and game turn an item into a box of the station set and mesh it with that set's
+  `stationBoxMesh` (`platformItemBox`, `generator/previews/platforms.ts`).
 
 A `detail` flag marks near-only pieces the far level drops.
 
@@ -60,10 +66,14 @@ There is no steepest grade: a platform follows its track at any grade a rail may
 
 | Type | Side / island | What it is |
 |---|---|---|
-| `concrete` | 4 / 6 | bare concrete deck, coping, safety line, tactile strip, lamps, benches, bins, name signs (FREE) |
-| `canopy` | 5 / 8 | the concrete deck with a flat steel canopy over its middle on a row of columns (FREE) |
-| `heritage` | 6 / 10 | brick paving under a timber canopy on cast-iron posts, dagger-board valance, hanging lamps |
-| `glass_shelters` | 5 / 8 | glazed waiting shelters with white roofs along the furniture strip, tall lamps |
+| `concrete` | 4 / 6 | bare concrete deck under lamps on bracket arms, a railing along a side platform's back (FREE) |
+| `canopy` | 5 / 8 | the concrete deck under a steel butterfly roof: two slopes with a glazed band falling to a valley gutter on one row of columns, a beam up under each slope, light strips, a round clock (FREE) |
+| `heritage` | 6 / 10 | brick paving under a gabled timber roof on cast-iron posts: tie beams, king posts and rafters, spandrel brackets, dagger boards along the eaves, lanterns hung from the beams, a round clock; globe lamps on the open deck |
+| `glass_shelters` | 5 / 8 | glazed waiting shelters with white roofs and a bench inside, lamps on bracket arms between them |
+
+Every type has paving joints every 6 studs, name boards between two posts, slatted benches with
+armrests, bins, a ticket machine and, on a longer platform, a timetable case. A platform does not
+know its track's number, so it draws none: the game shows its own tag.
 
 The game's FREE accounts have the first two; the others are collected like station types and
 priced in `generator/tokenPrices.ts`.
@@ -72,6 +82,8 @@ priced in `generator/tokenPrices.ts`.
 
 - **The gauge.** Nothing leaves the platform's own span (`u0..u1`): `furnish` clips every strip
   and drops every item that would hang over a track, so the loading gauge holds on any curve.
+  A part drawn a hair too wide is lost whole (a side platform's shelter roofs once were), so
+  `test/platformSet.test.ts` counts the roofs.
 - **End ramps.** Every type's deck runs down to the track's base over its last `END_RAMP`
   (3.5) studs at each end, a concrete wedge across the whole width (two `slope` strips), as an
   open-ended station platform does (`station.ts`, `RAMP_LENGTH`). The paving, coping, safety
@@ -91,13 +103,17 @@ priced in `generator/tokenPrices.ts`.
   stairwell from each lane: `at` on the lane beside its head, `via` down the flight, `to` in the
   passage, where a passenger vanishes. No platform is left by its end ramps.
 - **One furniture strip.** Benches, lamps, columns and shelters stand along the back of a side
-  platform or down the middle of an island, leaving a clear lane by every edge.
+  platform or down the middle of an island, leaving a clear lane by every edge. Each takes its
+  stretch of the line (`Line`: first the posts and shelters, then the boards, the furniture and the
+  lamps), so nothing stands through another; what finds no free stretch near its place is left out.
+- **Nothing floats, nothing flickers.** Every lamp hangs on something that stands, and no two
+  colours' faces lie in one plane: the game draws the parts exactly as given.
 - **Walkways.** `walkways(type, kind, length, width)` gives the crowds a lane along every edge,
   in the band between the tactile strip and the furniture, a waiting zone beside it from one end
   of the level deck to the other, and on an island the `gaps` where its furniture strip can be
   crossed: at the head of every stairwell and between the furniture. An island narrower than 6
   studs has its lanes past the wells' railings and its zones broken at the wells.
-- **Budget.** `platformTriangles(build)` counts a build (12 a strip or box, 28 a cylinder);
+- **Budget.** `platformTriangles(build)` counts a build (12 a strip or box, a shape by `itemTriangles`);
   `platformBudget(length)` is 1,000 + 30 a stud. The game sweeps a strip once per path piece,
   so its own count grows with the curve's pieces, not here.
 

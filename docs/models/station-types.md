@@ -103,12 +103,12 @@ springing out with them).
 
 | type | layout | what it builds |
 |---|---|---|
-| `platforms_only` | plain deck, 3-stud platforms | ramps, narrow stairwells, posted name boards, benches, a lamp |
+| `platforms_only` | plain deck, 3-stud platforms | ramps, narrow stairwells, posted name boards, benches, a railing along the open back, lamps |
 | `platforms_shared` | pairs, 10-stud islands | a V-roof over every band (below), stairwells |
 | `arch_shed` | pairs | a glass vault per track group (below), stairwells |
 | `cantilever_wings` | pairs | masts on every band, tilted wings with a glazed tip over the pairs (below), stairwells |
 | `concourse` | pairs | low canopies and a glazed footbridge with a stair tower on every band (below) |
-| `village_depot` | tracks side by side, a 10-stud house strip | the country station (below), the barrow crossing, a post-and-rail fence and lamps on the far platform |
+| `village_depot` | tracks side by side, a 10-stud house strip | the country station (below), the barrow crossing, a post-and-rail fence and lamps on the far platform, a yard past the buildings |
 | `heritage_canopy` | pairs | a gabled timber umbrella canopy on cast-iron posts over every band (below), stairwells |
 | `grand_terminus` | pairs, 14-stud islands | stone arcades and glazed vaults, nave and aisles on a wide station (below), stairwells |
 
@@ -125,6 +125,12 @@ benches, each with a bin, stand between the columns on the level deck, clear of 
 
 ### Platform furniture
 
+A bench is three seat slats and two back rails on a steel frame at each end (`pushBench`); a
+clock is round, its dial and hands on one face or both (`pushClock`, `pushTwoFacedClock`). A
+**posted name board** (`pushNameBoard`: the plain deck, the depot's far platform, a shed too short
+for its own) is held between two slim posts past its ends, a rail along its foot, a tenth of the
+station's length long and 3.6 to 6 studs.
+
 The roofed types share their fittings: a departure board lit on both faces, a two-faced clock,
 an island's glass waiting shelter with a bench (centred in the strip, open to the -X track), and
 a bench with a litter bin (`pushDepartureBoard`, `pushTwoFacedClock`, `pushShelter`,
@@ -138,7 +144,9 @@ clear of the end ramps (`test/stationSet.test.ts`).
 Tapering masts 12 studs apart, each on a concrete footing with a stout lower shaft, a collar
 and a slimmer upper shaft, stand on every band's centreline (on the level deck, clear of the
 ramps) and carry a head beam; from it the wings reach out over the pairs, solid then glazed,
-stopping short of the group's centre, on diagonal ties. A light strip runs along every platform
+stopping short of the group's centre. Under each wing every mast carries a tapering arm - a web
+over a foot flange, as deep at the mast as the gauge at the wing's tip allows - and a diagonal
+tie. A light strip runs along every platform
 edge, fixed to the wing's underside. The name boards hang under the wings at both ends, framed
 top and bottom, on two rods each. Two masts carry a departure board and a two-faced clock on
 brackets at eye level. The masts step aside for the stairwells on their line. The outer
@@ -156,14 +164,16 @@ benches with bins between the columns. The glazed footbridge crosses the whole s
 studs, landing in a stair tower on every band, with the name board and a clock either side of it
 on both flanks. The tower stands in the band's strip, 3 studs across and 9.2 along the platform
 (`TOWER_HALF`), its four flights running along it in pairs with a landing at each end, and a
-passenger walks in at either end; the canopies stop 5.2 studs from the bridge's centreline.
+passenger walks in at either end. Every tread has a yellow nosing and every flight a handrail,
+and a red stringer on the tower's outside follows each flight, so the stair reads from across
+the station; the glass is held by slim transoms round it, never a slab across the stair. The canopies stop 5.2 studs from the bridge's centreline.
 
 ### The heritage canopy
 
 A gabled timber umbrella canopy over every band, its eaves stopping at the platform edges, on
 one row of cast-iron posts 10 studs apart: each post has a moulded base, a capital and two
 spandrel brackets, and a lantern hangs from a bracket on a rod; the posts step aside for the
-stairwells on their line. Both eaves carry a fretted valance of dagger boards every 1.5 studs
+stairwells on their line. Both eaves carry a fretted valance of dagger boards every 1.6 studs
 (three-sided prisms, point down); a glazed lantern runs along the ridge. At each gable end a tie
 beam crosses the canopy and the framed name board hangs from it on two rods. A clock and a train
 indicator are fixed to two posts at eye level. Islands get a small timber waiting room on the
@@ -193,8 +203,11 @@ glazing bar at every other joint, and ribs.
   A wider station is a basilica: a nave over the middle group (or the middle two) and a lower
   aisle vault (springing at 7) over every other group, with a stone clerestory wall where an
   aisle meets the nave. Each vault ends in a stone screen with a fanlight, an archivolt and an
-  entablature; the nave's carries the name board, the clock, the roof cross and a crown
-  lantern, an aisle's a finial. Statues stand on every pier line. Below the gauge line each
+  entablature; the nave's carries the name board, the clock, a winged wheel on a plinth and a
+  crown lantern, an aisle's a finial. The screen's stone rises in courses (`GRAND_COURSE`) that end
+  inside the archivolt, which is as deep as the wall: the gable's edge is the arch, with no step
+  and no gap. Along every pier line an iron arch with a ring in each spandrel joins neighbouring
+  pilasters under the cornice. Statues stand on every pier line. Below the gauge line each
   platform end closes with a framed screen: a stone lintel, jambs either side of an open
   passage and mullioned glass round it (a narrow platform keeps a plain stone portal).
 
@@ -209,6 +222,13 @@ house and the wing on brackets from the wall (no posts on the platform), with a 
 and lamps; benches stand against the wall, clear of the door. The barrow crossing (above)
 leaves the house door over every track, so the far platform's passengers walk over the rails
 to it; the far platform's name boards, fence and lamps stand along its back.
+
+Past the buildings, in their own depth so the lanes stay clear, the platform is a **yard**
+(`pushDepotYard`): a fence along the back, a water tower at one end and luggage barrows at the
+other, then lamps, flower beds and benches in turn as far as the platform runs.
+
+A window's pane stands 0.06 proud of its frame (`pushWallOpening`): the preview grows each
+material by up to 0.08, and a pane nearly flush with its frame is buried in it.
 
 The house is drawn in station boxes, not placed as a prop: the game places props only for sets
 whose data names one (`cableCarStation`, `port`, `airport`; [props.md](props.md)), and a
@@ -316,7 +336,7 @@ island band (`pushPassengerKit`):
   studs long, and the numbers of the tracks a band serves (counted from -X) near its middle,
   lettered on both faces of their panels in a 3 x 5 block font.
 - **Furniture and information** - clusters every 20 studs, in turn per band: a ticket machine
-  (lit screen, ledge, hood) with a validator and a bin; an info pillar (round, lit panels, domed
+  (lit screen, keypad, ledge, hood, a plinth, a service door behind and vents in its ends) with a validator and a bin; an info pillar (round, lit panels, domed
   cap) with a bin; a timetable case (lit poster both sides) with a vending machine or a bin.
   Speaker and camera poles every 30 studs; lamps on posts with bracket arms on the open
   platforms of `platforms_only`.
@@ -390,17 +410,18 @@ coach is held to 16,000 triangles, so a 240-stud platform of coaches is about 14
 
 | type | 2 x 60 | 4 x 120 | 8 x 240 |
 |---|---|---|---|
-| `platforms_only` | 3,062 / 13,200 | 6,854 / 30,000 | 11,920 / 92,400 |
-| `platforms_shared` | 5,372 / 13,200 | 15,710 / 30,000 | 44,036 / 92,400 |
-| `arch_shed` | 7,162 / 13,200 | 24,934 / 30,000 | 78,218 / 92,400 |
-| `cantilever_wings` | 5,596 / 13,200 | 17,450 / 30,000 | 53,288 / 92,400 |
-| `concourse` | 5,718 / 13,200 | 17,644 / 30,000 | 51,132 / 92,400 |
-| `village_depot` | 4,496 / 13,200 | 7,618 / 30,000 | 11,060 / 92,400 |
-| `heritage_canopy` | 6,852 / 13,200 | 21,022 / 30,000 | 61,612 / 92,400 |
-| `grand_terminus` | 5,716 / 13,200 | 17,444 / 30,000 | 56,650 / 92,400 |
+| `platforms_only` | 3,986 / 13,200 | 9,946 / 30,000 | 18,788 / 92,400 |
+| `platforms_shared` | 5,692 / 13,200 | 16,382 / 30,000 | 45,696 / 92,400 |
+| `arch_shed` | 7,342 / 13,200 | 25,242 / 30,000 | 78,154 / 92,400 |
+| `cantilever_wings` | 6,476 / 13,200 | 20,178 / 30,000 | 63,084 / 92,400 |
+| `concourse` | 7,462 / 13,200 | 20,160 / 30,000 | 55,620 / 92,400 |
+| `village_depot` | 5,106 / 13,200 | 10,744 / 30,000 | 19,840 / 92,400 |
+| `heritage_canopy` | 7,092 / 13,200 | 21,462 / 30,000 | 62,376 / 92,400 |
+| `grand_terminus` | 8,568 / 13,200 | 22,888 / 30,000 | 75,022 / 92,400 |
 
-The tightest cases are the arch shed at 3 x 120 and 8 x 40 (about 500 and 700 triangles under
-their budgets) and the heritage canopy at 1 x 240 (about 700 under). The stairwells in every
+The tightest cases are the arch shed at 8 x 60, 8 x 40 and 3 x 120 (about 180, 300 and 340
+triangles under their budgets), the grand terminus at 1 x 240 (330) and the heritage canopy at
+1 x 240 (440). The stairwells in every
 platform cost about 400 triangles each, the lift about 140 more; the sheds' wells have no
 canopy under their roofs. A change that redraws a type moves its pins (`pnpm sets:pins`,
 [sets.md](sets.md)).

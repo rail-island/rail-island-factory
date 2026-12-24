@@ -600,10 +600,12 @@ describe("station benches", () => {
         let x = -width / 2;
         const rails = layout.rows.flatMap((r) => { const c = x + r.width / 2; x += r.width; return r.type === "rail" ? [c] : []; });
         const boxes = furnished(type, tracks, length);
-        const seats = boxes.filter((b) => Math.abs(b.sy - 0.22) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 0.8)) < 1e-9);
+        const seats = boxes.filter((b) => Math.abs(b.sy - 0.1) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 0.86)) < 1e-9 && b.sz > 2)
+          // (of the three slats the middle one, whose neighbours lie either side of it)
+          .filter((b, _, all) => [-1, 1].every((e) => all.some((o) => o.cz === b.cz && Math.abs(o.cx - b.cx - e * (b.sx + 0.07)) < 1e-6)));
         expect(seats.length, at).toBeGreaterThan(0);
         for (const s of seats) {
-          const back = boxes.find((b) => Math.abs(b.sy - 0.9) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 1.35)) < 1e-9 && b.cz === s.cz && b.sz === s.sz && Math.abs(b.cx - s.cx) < s.sx / 2);
+          const back = boxes.find((b) => Math.abs(b.sy - 0.26) < 1e-9 && Math.abs(b.cy - (PLATFORM_HEIGHT + 1.24)) < 1e-9 && b.cz === s.cz && b.sz === s.sz && Math.abs(b.cx - s.cx) < 3 * s.sx);
           expect(back, `${at}: the back of the bench at (${s.cx.toFixed(2)}, ${s.cz.toFixed(2)})`).toBeDefined();
           const track = rails.reduce((a, t) => (Math.abs(t - s.cx) < Math.abs(a - s.cx) ? t : a));
           expect(Math.abs(back!.cx - track), `${at}: the bench at (${s.cx.toFixed(2)}, ${s.cz.toFixed(2)}) turns its back to the track`).toBeGreaterThan(Math.abs(s.cx - track));
@@ -611,4 +613,86 @@ describe("station benches", () => {
       }
     });
   }
+});
+
+describe("station details", () => {
+  const near = (a: number, b: number, tol: number): boolean => Math.abs(a - b) <= tol;
+
+  it("arch_shed: stands no downpipe in front of an end pier", () => {
+    // regression: the last valley downpipe stood 1 stud outside the +Z end pier
+    for (let tracks = 3; tracks <= 8; tracks++) for (const length of LENGTHS) {
+      const boxes = furnished("arch_shed", tracks, length);
+      const piers = boxes.filter((b) => b.material === "brick" && b.lod === "support");
+      const pipes = boxes.filter((b) => b.shape === "cylinder" && b.sx === 0.24 && b.sy > 4);
+      expect(pipes.length).toBeGreaterThan(0);
+      for (const pipe of pipes) {
+        const line = piers.filter((p) => near(p.cx, pipe.cx, 0.01));
+        expect(Math.abs(pipe.cz), `${tracks}x${length}`).toBeLessThan(Math.max(...line.map((p) => Math.abs(p.cz))));
+      }
+    }
+  });
+
+  it("village_depot: every awning bracket starts in a wall", () => {
+    // regression: the brackets beside the waiting room stopped 0.2 short of its wall
+    for (const tracks of TRACKS) for (const length of LENGTHS) {
+      const boxes = furnished("village_depot", tracks, length);
+      const walls = boxes.filter((b) => b.lod === "shell" && b.material === "brick" && !b.profile && b.sz > 4).map(bounds);
+      const brackets = boxes.filter((b) => b.shape === "bar" && b.lod === "support");
+      for (const b of brackets) {
+        const [x, y, z] = b.from!;
+        expect(walls.some((w) => x >= w.min[0]! && x <= w.max[0]! && y >= w.min[1]! && y <= w.max[1]! && z >= w.min[2]! && z <= w.max[2]!), `${tracks}x${length}: the bracket at z ${z.toFixed(2)}`).toBe(true);
+      }
+    }
+  });
+
+  it("village_depot: a window's pane stands clear of its frame", () => {
+    // regression: 0.02 proud, a pane was buried in its frame by the preview's growth of
+    // each material (up to 0.08), and every window read as a blank cream panel
+    const boxes = furnished("village_depot", 4, 120);
+    const frames = boxes.filter((b) => near(b.sx, 0.16, 1e-9) && b.material === "wood" && b.color[0] > 200 && b.sy > 1);
+    const panes = boxes.filter((b) => !b.shape && b.material === "steel" && near(b.sx, 0.16, 1e-9) && b.sy > 1);
+    expect(panes.length).toBeGreaterThan(10);
+    for (const pane of panes) {
+      const frame = frames.find((f) => f.cy === pane.cy && f.cz === pane.cz && near(f.cx, pane.cx, 0.3))!;
+      expect(frame).toBeDefined();
+      expect(Math.abs(pane.cx - frame.cx)).toBeGreaterThanOrEqual(0.055);
+    }
+  });
+
+  it("grand_terminus: the gable's stone ends inside its archivolt, no step and no gap below it", () => {
+    // regression: the gable climbed in steps under a smooth arch, dark gaps between them
+    for (const tracks of TRACKS) for (const length of [40, 120]) {
+      const boxes = furnished("grand_terminus", tracks, length);
+      for (const arch of boxes.filter((b) => b.shape === "arc" && b.material === "brick")) {
+        const { rx, ry, thick } = arch.arc!;
+        const at = (x: number, r: number): number => arch.cy + (ry + r) * Math.sqrt(Math.max(0, 1 - ((x - arch.cx) / (rx + r)) ** 2));
+        const wall = boxes.filter((b) => b.lod === "shell" && !b.shape && !b.rotZ && near(b.cz, arch.cz, 0.2) && near(b.cx, arch.cx, rx) && (b.material === "glass" || b.sz === 0.9) && b.cy > arch.cy);
+        for (const b of wall) {
+          const top = b.cy + b.sy / 2;
+          // (a pane and the sill under it share a column: only the uppermost piece reaches the arch)
+          if (wall.some((o) => o !== b && near(o.cx, b.cx, 0.01) && o.cy > b.cy)) continue;
+          for (const x of [b.cx - b.sx / 2, b.cx + b.sx / 2]) {
+            expect(top, `${tracks}x${length} at x ${x.toFixed(2)}: a gap under the arch`).toBeGreaterThanOrEqual(at(x, -thick / 2) - 0.02);
+            if (Math.abs(x - arch.cx) < rx) expect(top, `${tracks}x${length} at x ${x.toFixed(2)}: a step over the arch`).toBeLessThanOrEqual(at(x, thick / 2) + 0.02);
+          }
+        }
+      }
+    }
+  });
+
+  it("concourse: lays no slab across a stair tower", () => {
+    // the tower's transoms run round its glass; they once were solid plates through the flights
+    for (const tracks of TRACKS) {
+      const boxes = furnished("concourse", tracks, 120);
+      for (const tower of boxes.filter((b) => b.material === "glass" && near(b.sz, 9.2, 1e-9) && b.sx > 2)) {
+        const t = bounds(tower);
+        for (const b of boxes) {
+          if (b === tower || b.material !== "steel" || b.shape) continue;
+          const o = bounds(b);
+          if (o.min[1]! < t.min[1]! + 1 || o.max[1]! > t.max[1]! - 1) continue;
+          expect(o.min[0]! < tower.cx && o.max[0]! > tower.cx && o.min[2]! < 0 && o.max[2]! > 0, `${tracks}: a plate at y ${b.cy.toFixed(2)}`).toBe(false);
+        }
+      }
+    }
+  });
 });
