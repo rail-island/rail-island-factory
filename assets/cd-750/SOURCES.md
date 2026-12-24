@@ -1,7 +1,7 @@
-# CD 749 / 750 / 753 / 754 source references
+# CD 750 / 753 / 754 source references
 
 **Covers** - provenance of the T 478 family's native files and photographs, dimensions, coordinate conversion and reconstruction choices.
-**Code** - `generator/cd750.ts`, `generator/cd750Body.ts`, `generator/cd750Under.ts`, `generator/cd750Loco.ts`, `generator/cdCargo7537.ts`, `generator/cd749.ts`, `generator/dieselParts.ts`, `generator/dieselComparison.ts`, `native/landmarks.json`.
+**Code** - `generator/cd750.ts`, `generator/cd750Body.ts`, `generator/cd750Under.ts`, `generator/cd750Loco.ts`, `generator/cdCargo7537.ts`, `generator/dieselParts.ts`, `generator/dieselComparison.ts`, `native/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [photographs](PHOTOS.md), [the models' reference](../../docs/models/diesel-locos.md).
 
 ## Original evidence
@@ -16,8 +16,7 @@ All native files come from `janproch/vlakosimdb` revision
 | `cd753` | `cd_753` | Vojtech Vohlidka | `native/liveries/cd_753/` (BMPs, `vehicle.xml`, its own `index.xml`) |
 | `cd754` | `cd_754` | Vojtech Vohlidka | `native/liveries/cd_754/` |
 | `cd754No013` | `cd_754_013` | Vojtech Vohlidka | `native/liveries/cd_754_013/` |
-| `veh-cd-749` `cd749` (default) | `cd_749` | Vojtech Vohlidka | `native/liveries/cd_749/` (BMPs, `vehicle.xml`, its own `index.xml`: the Bardotka body) |
-| `veh-cd-749` `cd749No264`, `cd749No121` | - | - | no native model: the bands are read from the photographs (`photo-749-264-*.jpg`, `photo-749-121-*.jpg`) on the `cd_749` body |
+| `veh-cd-749` `cd749` (default) | `cd_749` | Vojtech Vohlidka | `native/liveries/cd_749/` (BMPs, `vehicle.xml`, its own `index.xml`: the Bardotka body); the model has since been redrawn on photographs, `assets/cd-749/` |
 | `cd754Blue` | - | - | no native model: CD's current blue read from the photograph `photo-754-045-cd-blue.jpg` (PHOTOS.md) on the `cd_750` body |
 | `cdCargo7537` | - | - | no native model: the CZ LOKO rebuild for CD Cargo, measured on five photographs (section "CD Cargo 753.7" below) on the `cd_750` body, drawn by `generator/cdCargo7537.ts` |
 
@@ -38,7 +37,7 @@ measurement or shipped; the model uses solid-colour materials only.
 - T 478.1 / CD 751 "Bardotka" or "Zamracena", rebuilt as the CD 749 from 1992,
   has its own cab: the nose leaning out under the windscreen and the brow over
   it (the `cd_749` XML's `front`, `cab` and `light` clips; photographs). It is
-  therefore its own design, `veh-cd-749` (`generator/cd749.ts`), drawn by `buildT478`.
+  therefore its own design, `veh-cd-749` (`generator/cd749.ts`, `assets/cd-749/SOURCES.md`).
 
 ## Dimensions
 
@@ -88,21 +87,6 @@ diagonals between) follows `z_both` columns 0 .. 36 and 116 .. 159.
 | `cd754No013` | 754 013-1 | photographed in this livery (`photo-lokomotiva-754-013-1-v-bucovicich.jpg`) |
 | `cd754Blue` | 754 045-3 | photographed in this livery (`photo-754-045-cd-blue.jpg`) |
 | `cdCargo7537` | 753 762-4 | legible on its front plate (`photo-dieselova-lokomotiva-753-762-4-liberec.jpg`); UIC 92 54 2 753 762-4 on the frame |
-| `cd749` (`veh-cd-749`) | 749 107-9 | in the grey and red (CT24, 2018, "Pul stoleti na kolejich ... Bardotka cislo 121"); the native plate does not resolve digits |
-| `cd749No264` (`veh-cd-749`) | 749 264-8 | photographed in this livery (`photo-749-264-side.jpg`, `photo-749-264-three-quarter.jpg`) |
-| `cd749No121` (`veh-cd-749`) | 749 121-0 | photographed in this livery (`photo-749-121-front.jpg`, `photo-749-121-three-quarter.jpg`) |
-
-The two photographed Bardotka liveries (CT24, 2018: 749 121 "combines red, blue
-and cream", 749 264 is "cream and green with black details", 749 107 the
-"typical grey and red"):
-
-- `cd749No264`: the cream nose up to the windscreen, green round the windscreen
-  and on the cab sides above 2.6 m (cream below), on the machine room a green
-  skirt (1.6 .. 1.85 m), the cream band (to 2.6 m) and green to the cant; the
-  maroon roof, brow and headlight housing; the black frame, the red plough.
-- `cd749No121`: on the nose a red, cream (1.72 .. 2.5 m) and red band under the
-  navy windscreen, brow and roof; the sides red from the frame to 2.65 m under
-  the windows, navy above; the navy frame, the red plough.
 
 ## Deviations
 
@@ -112,10 +96,7 @@ and cream", 749 264 is "cream and green with black details", 749 107 the
 - The XML draws the pivots 9.2 m apart; the model uses the published 9.0 m.
 - The right cab's side windows are drawn 2 px off the left cab's mirror image;
   the model mirrors the left cab.
-- Not modelled: the side's printed details (UIC data panels, small hatches)
-  and the 749's rib pattern below the windows (one flat band).
-- 749 264's plough is red with a yellow foot, and 749 121's frame carries red
-  lining; both are drawn in one colour.
+- Not modelled: the side's printed details (UIC data panels, small hatches).
 
 ## CD Cargo 753.7 (`cdCargo7537`)
 

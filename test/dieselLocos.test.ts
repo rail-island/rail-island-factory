@@ -146,7 +146,8 @@ describe("Czech mainline diesel locomotives", () => {
       const mats = (keep: (p: number[]) => boolean) => new Set(tris.filter((t) => keep(centroid(t))).map((t) => t.material));
       return {
         face: mats((p) => p[0]! > 7.4 && p[1]! > 2.0 && p[1]! < 2.4 && Math.abs(p[2]!) > 0.5 && Math.abs(p[2]!) < 1.0),
-        upperSide: mats((p) => Math.abs(p[0]!) < 3 && p[1]! > 3.2 && p[1]! < 3.6 && p[2]! > 1.45),
+        // from 2.9 m: 749 121 is plain sheet up there, one tall panel without ribs
+        upperSide: mats((p) => Math.abs(p[0]!) < 3 && p[1]! > 2.9 && p[1]! < 3.6 && p[2]! > 1.45),
       };
     };
     expect(nose("cd749").face).toContain("grey");

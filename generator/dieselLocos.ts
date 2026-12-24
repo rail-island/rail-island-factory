@@ -44,7 +44,7 @@ const CD_771_GAME: GameProperties = {
 
 export const DIESEL_LOCOS: ProceduralDesign[] = [
   { id: "proc-vehicle-cd-750", game: CD_750_GAME, title: "CD 750 / 753 / 754 Brejlovec", build: cd750, buildLod: cd750Lod, params: CD750_PARAMS, catalog: DIESEL_LOCO_CATALOG, references: "cd-750" },
-  { id: "proc-vehicle-cd-749", game: { weight: 72, power: 1102, maxspeed: 100, accel: null }, title: "CD 749 Bardotka", build: cd749, buildLod: cd749Lod, params: CD749_PARAMS, catalog: DIESEL_LOCO_CATALOG, references: "cd-750" },
+  { id: "proc-vehicle-cd-749", game: { weight: 72, power: 1102, maxspeed: 100, accel: null }, title: "CD 749 Bardotka", build: cd749, buildLod: cd749Lod, params: CD749_PARAMS, catalog: DIESEL_LOCO_CATALOG, references: "cd-749" },
   { id: "proc-vehicle-cd-781", game: { weight: 116, power: 1470, maxspeed: 100, accel: null }, title: "CD 781 Sergej", build: cd781, buildLod: cd781Lod, params: CD781_PARAMS, catalog: DIESEL_LOCO_CATALOG, references: "cd-781" },
   { id: "proc-vehicle-csd-t679-0", game: { weight: 114, power: 1470, maxspeed: 100, accel: null }, title: "CSD T 679.0 Pomeranc", build: csdT6790, buildLod: csdT6790Lod, catalog: DIESEL_LOCO_CATALOG, references: "csd-t679" },
   { id: "proc-vehicle-csd-t499", game: { weight: 76, power: 3000, maxspeed: 140, accel: null }, title: "CSD T 499.0 / CD 759 Kyklop", build: csdT499, buildLod: csdT499Lod, catalog: DIESEL_LOCO_CATALOG, references: "csd-t499" },
