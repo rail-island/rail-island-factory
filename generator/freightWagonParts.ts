@@ -23,7 +23,7 @@ export const FREIGHT_NUMBERS = {
   hadgs: { number: "31 54 2604 769-4", source: "read from Commons photograph hadgs-praha-01.jpg (the file description misprints it as 796-4)" },
   faccs: { number: "31 54 6990 999-0", source: "the Faccs on Commons photograph faccs-suchdol.jpg" },
   falls: { number: "31 54 6687 815-6", source: "the Falls on Commons photographs falls-ostrava-01/02.jpg" },
-  wap: { number: "81 54 6683 095-8", source: "the Falls (ex Wap) on Commons photograph wap-falls-plzen.jpg" },
+  wap: { number: "31 54 6650 213-7", source: "illustrative: the native lettering is not legible; UIC format of a CSD Falls (ex Wap)" },
 } as const;
 
 /** The UIC number in two painted lines (exchange code and country with the keeper, then the number), feet at y. */

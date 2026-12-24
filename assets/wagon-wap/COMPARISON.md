@@ -4,7 +4,7 @@
 **Code** - `generator/freightWagons.ts`, `generator/hopperWagons.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/csdCoachComparison.ts`, `generator/csdCoachReport.ts`.
 **See also** - [source notes](SOURCES.md), [Freight wagons (container, flat, sliding-wall, hopper)](../../docs/models/freight-wagons.md).
 
-Model geometry revision (SHA-256 of comparison GLB): `c00592bff12ba9ac7da5f168b6ab0e5ed11278006f6b8143fde120831be6fc1a`.
+Model geometry revision (SHA-256 of comparison GLB): `b22473d60ba766c4990d2796ed9f6a170415ffabdea23882ef2b14bc1402ff32`.
 
 Regenerate with `pnpm exec tsx generator/csdCoachReport.ts n_wap-full_2`. The baseline is the first authored geometry (`native/n_wap-full_2/baseline.json`); baseline and final use the same annotations. Built with the `coal` load of `proc-vehicle-wap-hopper-wagon`.
 

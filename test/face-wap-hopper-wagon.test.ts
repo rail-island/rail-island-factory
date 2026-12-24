@@ -1,7 +1,7 @@
 // The Wap self-discharging hopper (generator/wapHopper.ts, docs/models/freight-wagons.md): what the
 // photographs show and the first model lacked stays on it - the folded flare with its welds over a hinge
 // rail, two flaps with hinges, locks and a fold, the post between them, the deep bogie frames with their
-// axle boxes, the photographed wagon's paint and number - and every heap lies inside the hopper.
+// axle boxes, the CSD grey-green paint and number - and every heap lies inside the hopper.
 
 import { describe, expect, it } from "vitest";
 import { WAP, wapHeapHeight, wapHopperWagon, wapHopperWagonLod } from "../generator/wapHopper";
@@ -76,8 +76,12 @@ describe("the Wap hopper wagon", () => {
       }
   });
 
-  it("shows the photographed wagon's number on both sides and on its bogies", () => {
-    expect(FREIGHT_NUMBERS.wap.number).toBe("81 54 6683 095-8");
+  it("keeps the CSD grey-green paint and number, without the Falls's marks", () => {
+    expect(FREIGHT_NUMBERS.wap.number).toBe("31 54 6650 213-7");
+    const tree = m.sourceTree("wap", "wap");
+    const color = (mat: string) => tree.colors[tree.materials.indexOf(mat)];
+    expect(["upper", "panel", "post"].map(color)).toEqual(["#b9c0a0", "#a3a68b", "#6f7a6f"]);
+    expect(nodes.some((n) => /emblem|overpainted/.test(n.id))).toBe(false);
     for (const side of ["left-side", "right-side"]) {
       expect(nodes.some((n) => n.id.startsWith(`${side}-number/running-number/`) && n.material === "mark")).toBe(true);
       for (const k of [1, 2]) expect(nodes.some((n) => n.id.startsWith(`running-gear/bogie-${k}/`) && n.id.includes(side) && n.material === "mark")).toBe(true);

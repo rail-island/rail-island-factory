@@ -20,7 +20,7 @@ The vlakosimdb wagons the game has archived are not transferred (below).
 | `veh-hadgs-hopper-wagon` | `n_hadgs` | - | 16.52 m | 15,990 |
 | `veh-faccs-hopper-wagon` | `n_faccs`, `viamont_faccs` | `livery`: `cd` (default), `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 12.54 m | 15,340 / 15,330 |
 | `veh-falls-hopper-wagon` | `n_falls`, `sd_falls`, `viamont_falls` | `livery`: `cd` (default), `sd`, `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 15,750 / 13,520 / 15,710 |
-| `veh-wap-hopper-wagon` | `n_wap-full#2` | loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 11,610 |
+| `veh-wap-hopper-wagon` | `n_wap-full#2` | loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 10,950 |
 
 The Sqns's two vlakosimdb folders (empty, with the Maersk box) and the Pao's
 loaded one are one model each, the load a hidden part; the Wap's former `cargo`
@@ -83,10 +83,10 @@ sills with openings, hooks and handwheel, the lettering of 84 54 4606 400-6, pla
 tubes are a full load, not the native's thin bundle, so the comparison of `n_pao-full#1` measures the frame, buffers and
 bolsters only (landmarks R04/L04 were dropped).
 
-The Wap has its own module, `wapHopper.ts` (measurements in its header), drawn from 81 54 6683 095-8
+The Wap has its own module, `wapHopper.ts` (measurements in its header), its shape drawn from 81 54 6683 095-8
 at Plzen: the Falls type's folded hopper, flaps, hinge rail, locks and 26-2.8 bogies, the platform at
-the -x end, that wagon's brown paint, number and overpainted signs (the vlakosimdb wagon's grey-green
-was on no photograph). It is lighter than the Falls, for trains of it: small print is bars of the
+the -x end. The paint and number stay the vlakosimdb wagon's CSD grey-green ones (`LIVERY`; no photograph
+shows them). It is lighter than the Falls, for trains of it: small print is bars of the
 words' lengths. Its loads (`bulkLoads`, loadKit.ts) are a height field each of coal, iron ore, grain,
 stone and sand, its edge against the leaning sheets under the rim, pivoted on the hopper's floor so a
 heap scaled down sinks into it. Guard: `test/face-wap-hopper-wagon.test.ts`.

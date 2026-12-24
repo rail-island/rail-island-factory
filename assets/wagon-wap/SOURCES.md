@@ -21,15 +21,15 @@ Source `(x, y, z)` is Factory `(x - centre, y, z)` in metres; the BMP painted by
 - Kept from the XML: centre 6.75 m (buffer heads 0 and 13.5 m), the brake platform at the -x end, bogies at 3.55 and 10.65 m with a 2.0 m wheelbase (axles 2.55, 4.55, 9.65, 11.65 m; the wagon is painted 7.20 m between pivots, the XML has 7.10 m).
 - Everything else follows the photographs (measurements in `generator/wapHopper.ts`): the folded hopper 3.93 m high on a hinge rail, two flaps a side with a fold, seam, hinges and locks, the post between them, open end walls, 26-2.8 bogies.
 - Only n_wap-full#2 is transferred: n_wap, n_wap-full#1, n_wap-full#3 and n-wap are archived in the game. The loaded wagon is the design's single look, without a `cargo` parameter.
-- The Wap and the Falls are one prototype, modelled twice by vlakosimdb; the Factory draws this one after another photographed wagon of the type.
+- The Wap and the Falls are one prototype, modelled twice by vlakosimdb; the Factory keeps this one in its CSD grey-green.
 
 ## Running number
 
-`81 54 6683 095-8` CZ-CDC, the wagon of wap-falls-plzen.jpg, with its markings and two overpainted signs.
+`31 54 6650 213-7` CSD: illustrative: the native lettering is not legible; UIC format of a CSD Falls (ex Wap). The photographed wagon is 81 54 6683 095-8.
 
 ## Photographs
 
-Prototype: the CSD Wap self-discharging hopper (later UIC Falls group 11), in the brown paint of the photographs. vlakosimdb paints it grey-green; no free photograph of that paint was found, so it is not used. See [PHOTOS.md](PHOTOS.md) for the first file; the others also stand in `assets/wagon-falls/`:
+Prototype: the CSD Wap self-discharging hopper (later UIC Falls group 11), in the older grey-green paint of the vlakosimdb wagon. The photographs give the shape and the layout of the markings; they show later brown wagons, and no free photograph of the grey-green was found. See [PHOTOS.md](PHOTOS.md) for the first file; the others also stand in `assets/wagon-falls/`:
 
 | file | Commons title | page | author | licence | use |
 |---|---|---|---|---|---|

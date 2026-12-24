@@ -1,6 +1,7 @@
 // The Wap self-discharging hopper (CSD Wap, today CD Cargo's Falls), drawn from the photographs in
 // assets/wagon-wap/ (SOURCES.md): 81 54 6683 095-8 at Plzen, its sister behind it and the same type at
 // Kolin, Hostivice and Ostrava. Registered by freightWagons.ts through hopperWagons.ts.
+// The paint and number are the vlakosimdb wagon's CSD ones, not a photographed wagon's.
 // See docs/models/freight-wagons.md.
 //
 // Every x below is the body's own: 0 at the centre post, which stands 0.25 m ahead of the middle of the
@@ -44,22 +45,32 @@ export const WAP = {
   heap: { x: 5.98, half: 1.18, y: 3.6, rise: 0.56 },
 } as const;
 
+/** The livery: the old CSD grey-green of the vlakosimdb wagon, its lettering and its body paints. */
+const LIVERY = {
+  number: FREIGHT_NUMBERS.wap.number,
+  keeper: "\u010cSD",
+  // The photographed brown instead (81 54 6683 095-8 CZ-CDC): upper #774a4a, panel #724748, fold #5f3a3b, wall #7a4c4b, post #774a4a, rail #7b5152, bracket #946e6d, ladder #5c4344, weld #633f40, seam #452c2d, shade #47302f, platform #474244, mark #eddfc8, smallPrint #b69a94
+  paint: {
+    upper: { color: "#b9c0a0", roughness: 0.65 },
+    panel: { color: "#a3a68b", roughness: 0.65 },
+    fold: { color: "#858c76", roughness: 0.7 },
+    wall: { color: "#a3a68b", roughness: 0.7 },
+    post: { color: "#6f7a6f", roughness: 0.7 },
+    rail: { color: "#6f7a6f", roughness: 0.6 },
+    bracket: { color: "#8b968a", roughness: 0.6 },
+    ladder: { color: "#6f7a6f", roughness: 0.7 },
+    weld: { color: "#98a085", roughness: 0.75 },
+    seam: { color: "#666b5b", roughness: 0.9 },
+    shade: { color: "#3f4640", roughness: 0.8 },
+    platform: { color: "#33363a", roughness: 0.8 },
+    mark: { color: "#ecece4", roughness: 0.5 },
+    smallPrint: { color: "#d2d5c3", roughness: 0.6 },
+  } satisfies Record<string, MaterialSpec>,
+};
+
 const PALETTE: Record<string, MaterialSpec> = {
-  upper: { color: "#774a4a", roughness: 0.65 },
-  shade: { color: "#47302f", roughness: 0.8 },
-  panel: { color: "#724748", roughness: 0.65 },
-  patch: { color: "#7f4146", roughness: 0.65 },
-  fold: { color: "#5f3a3b", roughness: 0.7 },
-  seam: { color: "#452c2d", roughness: 0.9 },
-  weld: { color: "#633f40", roughness: 0.75 },
-  wall: { color: "#7a4c4b", roughness: 0.7 },
-  rail: { color: "#7b5152", roughness: 0.6 },
-  bracket: { color: "#946e6d", roughness: 0.6 },
-  platform: { color: "#474244", roughness: 0.85 },
-  buffer: { color: "#474244", roughness: 0.85 },
-  ladder: { color: "#5c4344", roughness: 0.7 },
-  mark: { color: "#eddfc8", roughness: 0.5 },
-  smallPrint: { color: "#b69a94", roughness: 0.6 },
+  ...LIVERY.paint,
+  buffer: LIVERY.paint.platform,
   inside: { color: "#3a3836", roughness: 0.95 },
   saddle: { color: "#46413d", roughness: 0.95 },
   steelwork: { color: "#3a3634", roughness: 0.8 },
@@ -207,10 +218,10 @@ export function wapHeapHeight(x: number, z: number): number {
 function centrePost(m: MeshBuilder, s: number): void {
   board(m, "shade", s, -0.4, 0.4, 0.88, 2.645, 1.365, 0.03);
   const half: Pt[] = [[0.325, 2.56], [0.325, 1.56], [0.215, 1.38], [0.215, 1.11]];
-  plate(m, "upper", "z", [...half, ...half.map(([x, y]): Pt => [-x, y]).reverse()], s * 1.38, s * 1.425);
+  plate(m, "post", "z", [...half, ...half.map(([x, y]): Pt => [-x, y]).reverse()], s * 1.38, s * 1.425);
   for (const y of [2.05, 1.2]) board(m, "shade", s, -0.1, 0.1, y - 0.01, y + 0.01, 1.45, 0.03);
   for (const x of [-0.17, 0.17]) board(m, "shade", s, x - 0.022, x + 0.022, 2.345, 2.385, 1.44, 0.03);
-  m.slab("upper", [V(-0.3, 0.86, s * 1.42), V(0.3, 0.86, s * 1.42), V(0.33, 1.07, s * 1.42), V(-0.33, 1.07, s * 1.42)], [0, 0, -s * 0.05]);
+  m.slab("post", [V(-0.3, 0.86, s * 1.42), V(0.3, 0.86, s * 1.42), V(0.33, 1.07, s * 1.42), V(-0.33, 1.07, s * 1.42)], [0, 0, -s * 0.05]);
 }
 
 /** A flap's lock at its edge x, toward d: the lever's drum inside its bright bracket. */
@@ -472,21 +483,17 @@ const frame = (a: number, y0: number, b: number, y1: number, t = 0.01): Array<[n
 
 const FZ = WAP.flap.z + 0.006;
 
-/** The markings of 81 54 6683 095-8, as in the side photograph. */
+/** The number of the livery and the data panels, laid out as in the side photograph. */
 function lettering(m: MeshBuilder, s: number): void {
-  const [code, country, type, serial] = FREIGHT_NUMBERS.wap.number.split(" ") as [string, string, string, string];
+  const [code, country, type, serial] = LIVERY.number.split(" ") as [string, string, string, string];
   const mark = (rects: Array<[number, number, number, number]>, z = FZ) => bars(m, "mark", s, z, rects);
   const write = (r: number, y: number, h: number, str: string, w = 0.54) => text(m, "mark", s, FZ, r, y, h, str, w);
-  m.scope("overpainted signs", () => bars(m, "patch", s, WAP.flap.z + 0.003, [[-2.55, 1.56, -1.95, 1.94], [4.57, 1.24, 4.92, 1.4]]));
   m.scope("running number", () => {
     const [r, h] = [-5.5, 0.105];
     write(r, 1.965, h, code, 0.6);
     write(r, 1.81, h, country, 0.6);
-    write(r + 0.24, 1.81, h, "CZ-\u010cDC", 0.6);
-    mark([[r + 0.24, 1.775, r + 0.39, 1.788]]);
+    write(r + 0.24, 1.81, h, LIVERY.keeper, 0.6);
     write(r, 1.65, h, `${type} ${serial}`, 0.6);
-    write(r, 1.495, h, "Falls", 0.6);
-    mark([[r + 0.38, 1.55, r + 0.5, 1.58]]);
   });
   m.scope("load table", () => {
     const [a, b, y] = [-3.83, -3.21, 1.83];
@@ -514,12 +521,6 @@ function lettering(m: MeshBuilder, s: number): void {
     write(-2.46, 1.275, 0.055, "R 75M", 0.46);
     write(-0.71, 1.26, 0.045, "- 7.20 M -", 0.42);
     mark([[-3.61, 0.985, -3.53, 0.997], [-3.58, 0.96, -3.56, 0.985], [3.44, 0.985, 3.52, 0.997], [3.47, 0.96, 3.49, 0.985]].map(([a, y0, b, y1]): [number, number, number, number] => [a!, y0!, b!, y1!]), 1.445);
-  });
-  m.scope("emblem", () => {
-    // the framed "CD Cargo" plate of the former operator, two rows of small print at its right
-    mark([...frame(0.45, 1.9, 0.76, 2.07, 0.012), [0.63, 1.912, 0.64, 2.058]]);
-    bars(m, "smallPrint", s, FZ, [[0.655, 1.93, 0.735, 1.955], [0.655, 1.975, 0.735, 2.0], [0.655, 2.02, 0.735, 2.04]]);
-    write(0.475, 1.925, 0.095, "\u010cD", 0.55);
   });
   m.scope("warning", () => bars(m, "smallPrint", s, FZ, [
     ...words(1.09, 1.52, 0.045, [0.2, 0.32, 0.06, 0.03, 0.27]), ...words(1.09, 1.445, 0.045, [0.21, 0.03, 0.15, 0.44]),
@@ -567,7 +568,7 @@ export function wapHopperWagon(): MeshBuilder {
       drawGear(c, e, e < 0 ? 6.45 : 6.06, WAP.length / 2 - e * OFF);
     });
   for (const s of [1, -1]) m.scope(`${sideName(s)} number`, () => lettering(m, s));
-  m.scope("running gear", () => WAP.pivots.forEach((x, k) => m.scope(`bogie ${k + 1}`, () => bogie(c, x, FREIGHT_NUMBERS.wap.number))));
+  m.scope("running gear", () => WAP.pivots.forEach((x, k) => m.scope(`bogie ${k + 1}`, () => bogie(c, x, LIVERY.number))));
   return m;
 }
 
