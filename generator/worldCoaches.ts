@@ -648,7 +648,7 @@ function glacierCar(c: CarDef, t: CoachType): CarDef {
 function glacierLod(u: UnitBody, X: (d: number) => number): UnitBody {
   const { L } = GX;
   const top = u.side[u.side.length - 1]!;
-  const side = [...u.side.slice(0, -1), [top[0], top[1], "roofGlass"] as const];
+  const side = [...u.side.slice(0, -1), [top[0], top[1], LOD_GLASS] as const];
   const red = [[u.y0, top[1], "red"] as const];
   const ends = [[0, GX.doorEnd[1]], [L - GX.plain[1], L]].map(([d0, d1]) => ({ x0: Math.min(X(d0!), X(d1!)), x1: Math.max(X(d0!), X(d1!)), side: red }));
   return { ...u, side, cabs: ends, front: { ...u.front, paint: red }, rear: { ...u.rear, paint: red } };

@@ -33,7 +33,7 @@ import { TRAM_PALETTE } from "./tramKit.ts";
 import { TRAM_CATALOG } from "./trams.ts";
 import { block, side } from "./vehicleParts.ts";
 import { TAU } from "./characterKit.ts";
-import { lodBlock, lodPolygon, lodRoofBox, lodSideBox } from "./lodKit.ts";
+import { LOD_GLASS, lodBlock, lodPolygon, lodRoofBox, lodSideBox } from "./lodKit.ts";
 import { arcWord, curvedPanel, dashPlan, discTris, hood, liningOn, offsetPlan, onPlan, onSide, rectTris, roofShell, roundRect, strip, wall, word, type RoofStation } from "./horsecarParts.ts";
 import type { CatalogFields, ParamValues, ProceduralDesign } from "./design.ts";
 import { animalVehicleDesign, buildAnimalVehicle, buildAnimalVehicleLod, type AnimalVehicleSpec } from "./animalVehicleKit.ts";
@@ -821,7 +821,7 @@ function closedLod(m: MeshBuilder): void {
   const top = C.eave + 0.13;
   lodBlock(m, -C.sal, C.sal, 0.76, C.waist, -C.hw, C.hw, { side: "claret", top: false });
   for (const e of [-1, 1]) lodBlock(m, e > 0 ? C.sal : -C.half, e > 0 ? C.half : -C.sal, 0.68, 1.53, -C.hw + 0.02, C.hw - 0.02, { side: "claret", top: "timber" });
-  lodBlock(m, -C.sal, C.sal, C.waist, C.head, -C.hw, C.hw, { side: "glass", top: false });
+  lodBlock(m, -C.sal, C.sal, C.waist, C.head, -C.hw, C.hw, { side: LOD_GLASS, top: false });
   lodBlock(m, -C.sal, C.sal, C.head, C.eave, -C.hw, C.hw, { side: "cream", top: false });
   lodRoofBox(m, "olive", -C.half, C.half, C.hw + 0.05, 0.6, C.eave, top);
   lodPolygon(m, "olive", [[-C.half, C.eave, -C.hw], [C.half, C.eave, -C.hw], [C.half, C.eave, C.hw], [-C.half, C.eave, C.hw]], [0, -1, 0]);

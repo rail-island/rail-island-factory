@@ -451,13 +451,14 @@ function carParts(livery: C158Livery, dx: number, turned: boolean, section?: num
     ...bogieParts([-1, 1].map((d) => [T((d * C158_BOGIES) / 2), WHEELBASE / 2 + WHEEL_R, section] as const), BOTTOM),
     underPart(T(5.2 - CENTRE), T(17.0 - CENTRE), 0.3, BOTTOM, 1.1, 60, section),
     { ...sec, optional: 55, draw: (m) => m.scope("valance", () => lodSideBox(m, f.valance, [[v0, VALANCE_FOOT], [v1, VALANCE_FOOT], [v1, BOTTOM], [v0, BOTTOM]], -1.02, 1.02)) },
-    { ...sec, optional: 70, draw: (m) => m.scope("gangway", () => lodSideBox(m, "rubber", [[g0, GANGWAY.y0], [g1, GANGWAY.y0], [g1, GANGWAY.y1], [g0, GANGWAY.y1]], -GANGWAY.hw, GANGWAY.hw)) },
+    { ...sec, optional: 70, draw: (m) => m.scope("gangway", () => lodSideBox(m, "gangway", [[g0, GANGWAY.y0], [g1, GANGWAY.y0], [g1, GANGWAY.y1], [g0, GANGWAY.y1]], -GANGWAY.hw, GANGWAY.hw)) },
   ];
 }
 const VALANCE_FOOT = 0.25;
 
 export function class158Lod(unit: C158Unit, livery: C158Livery): MeshBuilder {
-  const palette = { ...DMU_PALETTE, ...PALETTE, ...PAINTS[livery].palette };
+  const paints: Record<string, MaterialSpec> = { ...DMU_PALETTE, ...PALETTE, ...PAINTS[livery].palette };
+  const palette = { ...paints, gangway: paints.rubber! };
   if (unit === "endCar") return fitUnit({ palette, bodies: [carLod(livery, true)], parts: carParts(livery, 0, false) }, 100);
   const h = C158_CAR / 2;
   const b = carLod(livery, false);

@@ -14,10 +14,11 @@
 //   exhausts z 4.3, their lips at u 17.3, y 15.1; monitors z 2.3, y 15.4; mast u 18.1, top 24.1, a pair of monitors on it at 18.5;
 //   low house u 11.9 - 17, z -3.4 - 3; crane u 13, z 5.1; knuckle crane u 12.4, z -5.4; bow winch u 24.8, bow staple u 27.5.
 
-import { MeshBuilder, type Ring } from "./meshBuilder.ts";
+import { MeshBuilder, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";
 import { lodBar, lodStack } from "./lodAir.ts";
+import { LOD_GLASS, LOD_PALETTE } from "./lodKit.ts";
 import { lerpTable, shipPalette, worldShip, type HullForm, type HullSection, type ShipSpec } from "./hullKit.ts";
 import { liveryParam, pick } from "./worldShips.ts";
 
@@ -1225,9 +1226,12 @@ export function shipHarbourTug(p?: ParamValues): MeshBuilder {
   return m;
 }
 
+/** The distant model's palette: the fenders one dark band, the panes the LOD's glass. */
+const farPalette = (p: Record<string, MaterialSpec>): Record<string, MaterialSpec> => ({ ...LOD_PALETTE, ...p, fender: p.rubber! });
+
 /** The distant model: the red bottom and the hull, the forecastle ringed with fenders, the houses, the leaning wheelhouse, exhausts and mast. */
 export function shipHarbourTugLod(p?: ParamValues): MeshBuilder {
-  const m = new MeshBuilder(shipPalette(harbourTugSpec(p).livery));
+  const m = new MeshBuilder(farPalette(shipPalette(harbourTugSpec(p).livery)));
   const ring = (half: readonly P2[]): Ring => plan(both(half));
   m.scope("hull", () => {
     const side: P2[] = [[0.4, 5.6], [27, 6.3], [31.6, 3.3]];
@@ -1235,13 +1239,13 @@ export function shipHarbourTugLod(p?: ParamValues): MeshBuilder {
   });
   m.scope("forecastle", () => {
     const side: P2[] = [[BREAK, 6.32], [27.4, 6.36], [33.1, 3.6]];
-    lodStack(m, [[MAIN - 0.05, ring(side)], [8.3, ring(side)], [9.9, ring(side)]], ["hull", "rubber"], "deck");
+    lodStack(m, [[MAIN - 0.05, ring(side)], [8.3, ring(side)], [9.9, ring(side)]], ["hull", "fender"], "deck");
   });
   m.scope("house", () => {
     const side: P2[] = [[13, 3.4], [22.4, 3.4]];
     lodStack(m, [[MAIN - 0.03, ring(side)], [BRIDGE, ring(side)]], ["house"], "house");
   });
-  m.scope("wheelhouse", () => lodStack(m, [[BRIDGE - 0.1, ring([[16.95, 1.3], [21.5, 1.3]])], [ROOF - 0.3, ring([[16.4, 1.8], [22, 1.8]])]], ["glass"], "eaves"));
+  m.scope("wheelhouse", () => lodStack(m, [[BRIDGE - 0.1, ring([[16.95, 1.3], [21.5, 1.3]])], [ROOF - 0.3, ring([[16.4, 1.8], [22, 1.8]])]], [LOD_GLASS], "eaves"));
   m.scope("mast and exhausts", () => {
     lodBar(m, "mast", at(18.1, ROOF - 0.4, 0), at(18.1, 24.1, 0), 0.32, 3);
     for (const s of SIDES) lodBar(m, "exhaust", at(18.05, BRIDGE - 0.1, s * 3.9), at(17.6, 15.1, s * 4.1), 0.42, 3);

@@ -31,7 +31,7 @@ export const E300_FACE: SeriesCabFace = {
   panes: [], lodGlass: { hw: 0.56, y: [2.55, 3.35] },
   fittings: (m, n) => drawE300Nose(m, (d) => n.s.e * (n.s.xTip - d), isBlue(m) ? "3211" : "3104"),
   // the distant model's nose: the blunt hatch, the lamps' face, the bonnet, the dark cap
-  lodBands: [[0, 1.54, "faceBase"], [1.54, 1.9, "lampZone"], [1.9, 2.4, "noseYellow"], [2.4, 9, "canopy"]],
+  lodBands: [[0, 1.54, "faceBase"], [1.54, 1.9, "noseBand"], [1.9, 2.4, "noseYellow"], [2.4, 9, "canopy"]],
   lod: {
     profile: [[B, 0.15], [1.05, 0], [1.54, 0.5], [1.9, 1.0], [2.4, 1.82], [3.35, 3.15], [3.7, 4.0], [C, JOIN]],
     corner: [[B, 0.7], [C, 0.9]], cornerDepth: [[B, 1.4], [1.54, 1.6], [2.4, 1.6], [3.35, 1.0], [3.7, 0.6], [C, 0.02]],
@@ -41,7 +41,7 @@ export const E300_FACE: SeriesCabFace = {
 
 interface E300Paint {
   base: string; skirt: string; plough: string; roof: string; roofGrey: string; canopy: string; yellow: string; grille: string; grilleRib: string; noseGrille: string;
-  lampBowl: string; lampZone: string; bracket: string;
+  lampBowl: string; noseBand: string; bracket: string;
   /** The power car's and the trailers' side bands, bottom first. */
   power: Array<[number, number, string]>;
   trailer: Array<[number, number, string]>;
@@ -54,7 +54,7 @@ function e300Livery(title: string, number: string, p: E300Paint, doors?: Array<[
     title, number,
     palette: {
       faceBase: c(p.base, 0.35), skirtE: c(p.skirt, 0.65), skirtSeam: c("#15181d", 0.7), plough: c(p.plough, 0.4), roofE: c(p.roof, 0.5), roofGrey: c(p.roofGrey, 0.6), roofRib: c("#6b7076", 0.65),
-      canopy: c(p.canopy, 0.22), noseYellow: c(p.yellow, 0.35), red: c("#c8453a", 0.45), lampZone: c(p.lampZone, 0.35),
+      canopy: c(p.canopy, 0.22), noseYellow: c(p.yellow, 0.35), red: c("#c8453a", 0.45), noseBand: c(p.noseBand, 0.35),
       cabGlass: pane("#222d34"), cabPane: pane("#10151a"), glass: pane("#1b232b", 0.1),
       lampBowl: c(p.lampBowl, 0.12), lampRing: c("#6d747b", 0.3), lampHead: { color: "#f6f4ea", roughness: 0.12, lamp: { role: "head" } }, lampRed: c("#8c211d", 0.2),
       roofLamp: c("#8a939c", 0.15), lampRim: c("#11151b", 0.4),
@@ -71,7 +71,7 @@ function e300Livery(title: string, number: string, p: E300Paint, doors?: Array<[
 /** The scheme of 1994: a yellow face under the dark navy cap, white sides over a yellow foot and the navy skirt, a fine red line along the cantrail. */
 const ORIGINAL: E300Paint = {
   base: "#eceded", skirt: "#262b38", plough: "#1d2740", roof: "#8592a8", roofGrey: "#8d9196", canopy: "#1f2536", yellow: "#f0ae14", grille: "#565350", grilleRib: "#76726d", noseGrille: "#e3a013",
-  lampBowl: "#2a2d31", lampZone: "#f0ae14", bracket: "#e0a21c",
+  lampBowl: "#2a2d31", noseBand: "#f0ae14", bracket: "#e0a21c",
   power: [[0, LOW_YELLOW[0], "skirtE"], [LOW_YELLOW[0], LOW_YELLOW[1], "lowYellow"], [LOW_YELLOW[1], 3.25, "faceBase"], [3.25, 3.274, "red"], [3.274, 9, "roofE"]],
   trailer: [[0, LOW_YELLOW[0], "skirtE"], [LOW_YELLOW[0], LOW_YELLOW[1], "lowYellow"], [LOW_YELLOW[1], 2.9, "faceBase"], [2.9, 2.922, "red"], [2.922, 9, "roofE"]],
   extra: { lowYellow: "#d9a11f", navy: "#1f2740", wordmark: "#e39a2b" },
@@ -80,7 +80,7 @@ const ORIGINAL: E300Paint = {
 /** The refurbished sets' scheme of the 2011 brand: the grey nose and foot, blue over a yellow line that rises under the trailers' windows, a white stripe along the cantrail. */
 const BLUE: E300Paint = {
   base: "#bcc2c9", skirt: "#8f959c", plough: "#aeb5bd", roof: "#3b4d86", roofGrey: "#66708a", canopy: "#18225c", yellow: "#f3e02a", grille: "#26356f", grilleRib: "#3a4a83", noseGrille: "#c9ced3",
-  lampBowl: "#59616a", lampZone: "#bcc2c9", bracket: "#8b9198",
+  lampBowl: "#59616a", noseBand: "#bcc2c9", bracket: "#8b9198",
   power: [[0, 1.06, "skirtE"], [1.06, LINE_BLUE[0], "faceBase"], [LINE_BLUE[0], LINE_BLUE[1], "noseYellow"], [LINE_BLUE[1], 3.12, "blue"], [3.12, 3.25, "white"], [3.25, 3.274, "red"], [3.274, 9, "roofE"]],
   trailer: [[0, 1.06, "skirtE"], [1.06, 1.3, "faceBase"], [1.3, LINE_TRAILER[0], "white"], [LINE_TRAILER[0], LINE_TRAILER[1], "noseYellow"], [LINE_TRAILER[1], 2.8, "blue"], [2.8, 2.92, "white"], [2.92, 9, "roofE"]],
   extra: { blue: "#1c2a72", white: "#eef0f1" },

@@ -59,7 +59,8 @@ function palette(): Record<string, MaterialSpec> {
     lining: mat("#eeece6", 0.5),
     plate: mat("#b03530", 0.5),
     plateText: metal("#d8b768", 0.4, 0.4),
-    lampBody: metal("#3a3d40", 0.3, 0.55),
+    // the headlamp's case, and the same from afar
+    lampBody: metal("#3a3d40", 0.3, 0.55), lantern: metal("#3a3d40", 0.3, 0.55),
     chrome: metal("#b9bdc0", 0.5, 0.35),
     grille: metal("#6c7074", 0.4, 0.45),
     gaugeTube: metal("#b8c4c2", 0.1, 0.3),
@@ -120,8 +121,8 @@ export function dhrBLod(): MeshBuilder {
     lodShell(m, { ...boxShell(X(R.x1), X(R.x0), [[R.eaves - 0.04, R.half], [R.crown, 0.5]], band(R.eaves - 0.04, R.crown, "roof")), ends: [1, -1] });
   }) });
   lod.parts.push({ draw: (m) => m.scope("headlamp", () => {
-    lodPolygon(m, "lampBody", [[X(0.1), 1.9, -0.21], [X(0.1), 1.9, 0.21], [X(0.1), 2.34, 0.21], [X(0.1), 2.34, -0.21]], [1, 0, 0]);
-    for (const s of [-1, 1]) lodPolygon(m, "lampBody", [[X(0.42), 1.9, s * 0.21], [X(0.1), 1.9, s * 0.21], [X(0.1), 2.34, s * 0.21], [X(0.42), 2.34, s * 0.21]], [0, 0, s]);
+    lodPolygon(m, "lantern", [[X(0.1), 1.9, -0.21], [X(0.1), 1.9, 0.21], [X(0.1), 2.34, 0.21], [X(0.1), 2.34, -0.21]], [1, 0, 0]);
+    for (const s of [-1, 1]) lodPolygon(m, "lantern", [[X(0.42), 1.9, s * 0.21], [X(0.1), 1.9, s * 0.21], [X(0.1), 2.34, s * 0.21], [X(0.42), 2.34, s * 0.21]], [0, 0, s]);
   }) });
   lod.parts.push({ draw: (m) => m.scope("frames", () => {
     for (const s of [-1, 1]) lodPolygon(m, "frame", [[X(5.4), 0.3, s * 0.82], [X(0.2), 0.3, s * 0.82], [X(0.7), 0.95, s * 0.82], [X(5.4), 0.68, s * 0.82]], [0, 0, s]);

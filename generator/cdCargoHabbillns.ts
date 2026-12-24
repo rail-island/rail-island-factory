@@ -387,10 +387,10 @@ export function cdCargoHabbillnsLod(params?: ParamValues): MeshBuilder {
   const side: Array<[number, number, string]> = [[0.86, 1.17, "frame"], [1.17, SPRING, "alu"], [SPRING, CROWN + 0.07, "aluRib"]];
   const p = posts(-WALL_OUT, -WALL_IN);
   const board = (s: number) => ({ u: (s > 0 ? [p[0]!, p[2]!] : [-p[2]!, -p[0]!]) as readonly [number, number], y: [1.36, 3.3] as const, mat: "board", sides: [s], optional: 30 });
-  const logo = (s: number) => ({ u: (s > 0 ? [3.0, 5.1] : [-5.1, -3.0]) as readonly [number, number], y: [1.7, 3.0] as const, mat: "logo", sides: [s], optional: 20 });
+  const logo = (s: number) => ({ u: (s > 0 ? [3.0, 5.1] : [-5.1, -3.0]) as readonly [number, number], y: [1.7, 3.0] as const, mat: "emblem", sides: [s], optional: 20 });
   void livery;
   return freightWagonLod({
-    palette: BASE,
+    palette: { ...BASE, emblem: BASE.logo! },
     shells: [wagonBox(0, -WALL_OUT, WALL_OUT, hw, side, { end: [[0.86, 1.17, "frame"], [1.17, CROWN + 0.07, "endWall"]], roof: "aluRib", sideWindows: [board(1), board(-1), logo(1), logo(-1)] })],
     parts: [
       platesPart(0, "frame", [[-7.4, 0.86], [-6.6, 0.45], [6.6, 0.45], [7.4, 0.86]], 1.41),

@@ -108,6 +108,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-animal-tram-closed": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Doebeln's museum car 1 with its round claret dash and gold 1, three wide windows, crest, lettering and bowed roof." },
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-animal-tram-double-deck": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: redraw it as Victor Harbor's car 4 with its emblem, the stair across the front, yellow rails, eight windows and decency boards." },
@@ -172,12 +173,14 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-bristol-lodekka": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (half cab, bonnet, open rear platform)." },
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-bus-1": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it after its own drawing (dropped driver's window, unequal windows, one diagonal between blue and mint, stepped tail)." },
   ],
   "proc-vehicle-bussing-d2u": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (visor over the windscreen, chrome grille bars, three-leaf rear door)." },
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-cablecar-cabin": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as the Ulriken car, with a short rounded body, red hoops and a cranked hanger arm." },
@@ -490,8 +493,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ge-es44ac": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild BNSF 5824, UP 5304 and CSX 795 with a curved plough, open steps, a deep tank with two reservoirs and solid CSX letters." },
   ],
+  "proc-vehicle-glacier-express": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
+  ],
   "proc-vehicle-gm-scenicruiser": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raised deck with its own windscreen, fluted sides, tandem axles, greyhounds)." },
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-gondola-cabin": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild see-through glass over benches, a low red roof rim with a grey cap, a bent arm with rungs, a perforated floor and a working-looking grip." },
@@ -660,6 +667,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-neoplan-skyliner": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (raked upper windscreen, diagonal side ribbons)." },
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-new-routemaster": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (diagonal glazing, domed tail)." },
@@ -766,6 +774,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-rhb-ge66": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The confirmed models drawn without reference photographs should look like the real ones: redraw the metre gauge Krokodil from photographs as 414, with its bonnets, rods and roof gear." },
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-rocket": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a slim white chimney down to a low black smokebox, no plank in front, wooden wheels, a riveted firebox, and the rebuilt engine as in the museum." },
@@ -821,6 +830,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-shinkansen-e5": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the deep round nose with hollow flanks, the short round canopy, skirts near the rail, and each version's own stripe and emblem." },
   ],
+  "proc-vehicle-ship-bateau-mouche": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
+  ],
   "proc-vehicle-ship-cable-layer": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it after the Cable Innovator: long low house, bridges fore and aft, three stern chutes and cable gear." },
   ],
@@ -835,6 +847,10 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-ship-harbour-tug": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the eight-sided wheelhouse with leaning windows, the tower mast, bent exhausts, rounded fendered stern and towing gear." },
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
+  ],
+  "proc-vehicle-ship-icon": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-ship-olympic": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild her with three clear deck tiers, a white band to the stem, broad black-topped funnels, a counter stern and three propellers." },
@@ -842,12 +858,21 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ship-product-tanker": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with an upright stem, a tall narrow white house, long open bridge wings and a piped deck." },
   ],
+  "proc-vehicle-ship-riva-aquarama": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
+  ],
+  "proc-vehicle-ship-sailing-yacht": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
+  ],
   "proc-vehicle-ship-ss-great-britain": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild her as the museum ship with her lion figurehead, gilded stern gallery, six-bladed screw, black funnel and white banded second mast." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "The funnel smoke lost in the redraw should come back: give it off from the funnel again." },
   ],
   "proc-vehicle-ship-swiss-paddle": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as the Lake Lucerne steamer with raked funnel, arched paddle boxes, round wheelhouse, red benches, awning and gold bow scrolls." },
+  ],
+  "proc-vehicle-ship-thames-barge": [
+    { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the windows should be drawn in the plain dark glass every distant model uses." },
   ],
   "proc-vehicle-siemens-combino": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (raked one-piece screen under a black display box, leaning quarter windows, Basel's green)." },

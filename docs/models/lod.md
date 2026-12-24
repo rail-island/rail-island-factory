@@ -83,7 +83,8 @@ like a pantograph.
   The crown is capped, the bottom is open. Faces of different colours never share
   a plane.
 - **Windows**: windscreens and window bands in one dark material, `lodGlass`
-  (`LOD_GLASS`) - the only glass a vehicle LOD may use (`test/catalogSweep.ts`).
+  (`LOD_GLASS`) - the only glass a vehicle LOD may use, and no lamp, tyre, rubber, logo or number
+  material reaches one either (`test/lodMaterials.test.ts` checks every vehicle).
   `windowBands` joins a split windscreen into one band; a windscreen within
   0.2 m of the corners spans the whole end. Small windows (a cab's side
   windows) are optional parts.

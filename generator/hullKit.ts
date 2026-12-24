@@ -23,7 +23,7 @@
 
 import { MeshBuilder, chamferedRect, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { LOD_PALETTE, lodPolygon } from "./lodKit.ts";
+import { LOD_GLASS, LOD_PALETTE, lodPolygon } from "./lodKit.ts";
 import { LOAD_PALETTE, orientedFace } from "./loadKit.ts";
 import { lodBar, lodStack } from "./lodAir.ts";
 import { rollWheels } from "./rolling.ts";
@@ -2064,9 +2064,11 @@ function orientLod(ring: Array<[number, number]>): Array<[number, number]> {
 /** An item from afar, or none: a box, a bar or a flat face, weighed by its size. */
 function lodItem(c: ShipCtx, it: Item): LodPrim[] {
   const { x } = c;
+  // a glazed block is the one dark LOD glass from afar
+  const far = (mat: string): string => (mat === "glass" ? LOD_GLASS : mat);
   const box = (mat: string, u0: number, u1: number, z0: number, z1: number, y0: number, y1: number): LodPrim => ({
     tris: 10, weight: (u1 - u0) * (z1 - z0) * (y1 - y0),
-    draw: (m) => m.scope("block", () => lodBox(m, mat, x(u0), x(u1), z0, z1, y0, y1)),
+    draw: (m) => m.scope("block", () => lodBox(m, far(mat), x(u0), x(u1), z0, z1, y0, y1)),
   });
   const bar = (mat: string, a: Vec3, b: Vec3, r: number): LodPrim => ({
     tris: 6, weight: Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * r * r * 4,
@@ -2115,7 +2117,7 @@ function lodItem(c: ShipCtx, it: Item): LodPrim[] {
         const sq = (r: number): Array<[number, number]> => [[xc + r, 0], [xc, r], [xc - r, 0], [xc, -r]];
         return {
           tris: 10, weight: it.r * it.r * it.r * 3,
-          draw: (m) => m.scope("tank", () => lodStack(m, [[it.y - it.r * 0.3, sq(it.r * 1.1)], [it.y + (it.cap ?? it.r) * 0.9, sq(it.r * 0.45)]], [it.mat ?? "tank"], it.mat ?? "tank")),
+          draw: (m) => m.scope("tank", () => lodStack(m, [[it.y - it.r * 0.3, sq(it.r * 1.1)], [it.y + (it.cap ?? it.r) * 0.9, sq(it.r * 0.45)]], [far(it.mat ?? "tank")], far(it.mat ?? "tank"))),
         };
       });
     }
