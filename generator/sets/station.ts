@@ -1247,41 +1247,28 @@ export function stationWalkways(type: string, length: number, layout: StationLay
   };
 }
 
-// A free-standing name board on a single post directly beneath it. The post stops
-// at the board's underside, so nothing crosses the readable face -- the fix for the
-// old center post that speared the sign. `facing` picks which way the board looks:
-// "x" = thin in X, reading across the tracks (extends along the platform, Z);
-// "z" = thin in Z, reading along the tracks (extends across the platform, X).
-const NAME_BOARD_HEIGHT = 1.6;
-const NAME_BOARD_THICKNESS = 0.3;
-function pushNameBoard(
-  boxes: StationBox[],
-  opts: { cx: number; cz: number; facing: "x" | "z"; width: number; postTopY?: number },
-): void {
-  const postTopY = opts.postTopY ?? PLATFORM_HEIGHT + 2.6;
-  const boardCy = postTopY + NAME_BOARD_HEIGHT / 2;
-  // post from the deck up to the board's underside
-  boxes.push({
-    cx: opts.cx,
-    cy: (PLATFORM_HEIGHT + postTopY) / 2,
-    cz: opts.cz,
-    sx: 0.35,
-    sy: postTopY - PLATFORM_HEIGHT,
-    sz: 0.35,
-    color: COLUMN_COLOR,
-    material: "column",
-  });
-  boxes.push({
-    cx: opts.cx,
-    cy: boardCy,
-    cz: opts.cz,
-    sx: opts.facing === "x" ? NAME_BOARD_THICKNESS : opts.width,
-    sy: NAME_BOARD_HEIGHT,
-    sz: opts.facing === "x" ? opts.width : NAME_BOARD_THICKNESS,
-    color: SIGN_COLOR,
-    material: "sign",
-    label: true,
-  });
+// A free-standing name board held between two slim posts, a rail along its foot. The
+// posts stand past the board's ends, so nothing crosses the readable face -- the fix for
+// the old center post that speared the sign. The board is thin in X, reading across the
+// tracks, and runs along the platform (Z).
+const NAME_BOARD_HEIGHT = 1.25;
+const NAME_BOARD_THICKNESS = 0.2;
+const NAME_BOARD_POST = 0.2;
+/** How long a posted board is on a station `length` studs long. */
+function nameBoardWidth(length: number): number {
+  return Math.max(3.6, Math.min(6, length * 0.1));
+}
+/** Half of what a posted board takes along the platform, its posts included. */
+function nameBoardHalf(width: number): number {
+  return width / 2 + NAME_BOARD_POST;
+}
+function pushNameBoard(boxes: StationBox[], cx: number, cz: number, width: number): void {
+  const foot = PLATFORM_HEIGHT + 2.0, top = foot + NAME_BOARD_HEIGHT;
+  for (const e of [-1, 1]) {
+    boxes.push({ cx, cy: (PLATFORM_HEIGHT + top + 0.12) / 2, cz: cz + e * (width / 2 + NAME_BOARD_POST / 2), sx: NAME_BOARD_POST, sy: top + 0.12 - PLATFORM_HEIGHT, sz: NAME_BOARD_POST, color: COLUMN_COLOR, material: "column" });
+  }
+  boxes.push({ cx, cy: foot - 0.05, cz, sx: 0.28, sy: 0.1, sz: width, color: STEEL_WHITE, material: "steel" });
+  boxes.push({ cx, cy: (foot + top) / 2, cz, sx: NAME_BOARD_THICKNESS, sy: NAME_BOARD_HEIGHT, sz: width, color: SIGN_COLOR, material: "sign", label: true });
 }
 
 const FURNISH: Record<string, (length: number, layout: StationLayout) => StationBox[]> = {
@@ -1337,27 +1324,36 @@ export function stationExits(type: string, length: number, layout: StationLayout
   return out.sort((a, b) => a.row - b.row || EXIT_KIND_ORDER[a.kind] - EXIT_KIND_ORDER[b.kind] || a.at[2] - b.at[2] || a.at[0] - b.at[0]);
 }
 
+// A bench: three seat slats and two back rails on steel frames.
+const BENCH_SEAT_Y = 0.86;
+const BENCH_SLAT = 0.1;
+const BENCH_BACK_YS = [1.24, 1.56] as const;
 // Seats run along Z and face the nearest rail, with their backs away from it.
 function pushBench(boxes: StationBox[], layout: StationLayout, x: number, z: number, width = 1.3, length = 4.5, color = WOOD_COLOR, material: StationBoxMaterial = "wood", face?: number): void {
   const tracks = railRowOffsets(layout);
   const nearestTrack = tracks.reduce((nearest, track) => Math.abs(track - x) < Math.abs(nearest - x) ? track : nearest, tracks[0] ?? x - 1);
   const facing = face ?? (nearestTrack > x ? 1 : -1);
-  boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.8, cz: z, sx: width, sy: 0.22, sz: length, color, material });
-  boxes.push({ cx: x - facing * (width / 2 - 0.12), cy: PLATFORM_HEIGHT + 1.35, cz: z, sx: 0.2, sy: 0.9, sz: length, color, material });
-  for (const end of [-1, 1]) {
-    boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.35, cz: z + end * (length / 2 - 0.6), sx: width * 0.75, sy: 0.7, sz: 0.25, color, material });
-  }
-  // armrests at both ends and, on a long bench, one in the middle
-  for (const at of length > 3.8 ? [-1, 0, 1] : [-1, 1]) {
+  const slat = width / 3;
+  for (const k of [-1, 0, 1]) boxes.push({ cx: x + k * slat, cy: PLATFORM_HEIGHT + BENCH_SEAT_Y, cz: z, sx: slat - 0.07, sy: BENCH_SLAT, sz: length, color, material });
+  for (const y of BENCH_BACK_YS) boxes.push({ cx: x - facing * (width / 2 - 0.12), cy: PLATFORM_HEIGHT + y, cz: z, sx: 0.08, sy: 0.26, sz: length, color, material });
+  // a steel frame at both ends: a back post, a front leg and the armrest on the two
+  for (const at of [-1, 1]) {
     const az = z + at * (length / 2 - 0.25);
-    boxes.push({ cx: x + facing * 0.05, cy: PLATFORM_HEIGHT + 1.02, cz: az, sx: 0.1, sy: 0.22, sz: 0.1, color: ARMREST_COLOR, material: "steel" });
-    boxes.push({ cx: x + facing * 0.05, cy: PLATFORM_HEIGHT + 1.16, cz: az, sx: width * 0.7, sy: 0.08, sz: 0.16, color: ARMREST_COLOR, material: "steel" });
+    boxes.push({ cx: x - facing * (width / 2 - 0.05), cy: PLATFORM_HEIGHT + 0.86, cz: az, sx: 0.1, sy: 1.72, sz: 0.12, color: ARMREST_COLOR, material: "steel" });
+    boxes.push({ cx: x + facing * (width / 2 - 0.16), cy: PLATFORM_HEIGHT + 0.56, cz: az, sx: 0.1, sy: 1.12, sz: 0.12, color: ARMREST_COLOR, material: "steel" });
+    boxes.push({ cx: x + facing * 0.03, cy: PLATFORM_HEIGHT + 1.16, cz: az, sx: width - 0.12, sy: 0.08, sz: 0.18, color: ARMREST_COLOR, material: "steel" });
   }
 }
 
+/** A round clock `size` across at z, its dial toward `facing` (+-1 in Z). */
 function pushClock(boxes: StationBox[], x: number, y: number, z: number, size: number, facing: number): void {
-  boxes.push({ cx: x, cy: y, cz: z, sx: size, sy: size, sz: 0.4, color: STEEL_DARK, material: "steel" });
-  boxes.push({ cx: x, cy: y, cz: z + facing * 0.23, sx: size * 0.84, sy: size * 0.84, sz: 0.08, color: WOOD_CREAM, material: "steel" });
+  boxes.push({ shape: "cylinder", sides: size > 1.6 ? 20 : 12, cx: x, cy: y, cz: z, sx: size, sy: 0.4, sz: size, rotX: Math.PI / 2, color: STEEL_DARK, material: "steel" });
+  pushDial(boxes, x, y, z, size, facing);
+}
+
+/** A clock's dial and hands on the `facing` side of its case. */
+function pushDial(boxes: StationBox[], x: number, y: number, z: number, size: number, facing: number): void {
+  boxes.push({ shape: "cylinder", sides: size > 1.6 ? 20 : 12, cx: x, cy: y, cz: z + facing * 0.23, sx: size * 0.84, sy: 0.08, sz: size * 0.84, rotX: Math.PI / 2, color: WOOD_CREAM, material: "steel" });
   const faceZ = z + facing * 0.29;
   boxes.push({ cx: x, cy: y + size * 0.13, cz: faceZ, sx: size * 0.065, sy: size * 0.32, sz: 0.04, color: STEEL_DARK, material: "steel" });
   boxes.push({ cx: x + facing * size * 0.12, cy: y, cz: faceZ, sx: size * 0.3, sy: size * 0.065, sz: 0.04, color: STEEL_DARK, material: "steel" });
@@ -1371,10 +1367,8 @@ function pushFallbackNameBoards(boxes: StationBox[], length: number, layout: Sta
   const band = bands[0].maxX - bands[0].minX >= bands[bands.length - 1].maxX - bands[bands.length - 1].minX ? bands[0] : bands[bands.length - 1];
   // sit it toward the edge that does not face a track, clear of a centred pier/post
   const edgeX = band.edgeLeft ? band.maxX - 1 : band.minX + 1;
-  const width = Math.min(8, length * 0.12);
-  for (const sgn of [-1, 1]) {
-    pushNameBoard(boxes, { cx: edgeX, cz: sgn * (length / 2 - inset - 1.5), facing: "x", width });
-  }
+  const width = nameBoardWidth(length);
+  for (const sgn of [-1, 1]) pushNameBoard(boxes, edgeX, sgn * (length / 2 - inset - 0.6 - nameBoardHalf(width)), width);
 }
 
 // --- default deck ---------------------------------------------------------
@@ -1390,10 +1384,11 @@ function buildDefaultDeck(length: number, layout: StationLayout): StationBox[] {
   pushDeck(boxes, length, layout, true, { ramp: true, wells });
   pushUnderpasses(boxes, wells);
   // name signs on posts at both ends of the outermost deck bands, a lamp and benches,
-  // all in the furniture strip along the back. The post stops at the board's
-  // underside (a lollipop) so it never crosses the readable face.
+  // all in the furniture strip along the back, and a railing where nothing but the
+  // open country lies behind.
   const bands = deckBands(layout, false);
-  const signZ = length / 2 - RAMP_LENGTH - 1.2;
+  const boardW = nameBoardWidth(length);
+  const signZ = length / 2 - RAMP_LENGTH - 0.4 - nameBoardHalf(boardW);
   for (const i of [...new Set([0, bands.length - 1])]) {
     const band = bands[i];
     const strip = band && stripOf("platforms_only", band);
@@ -1401,17 +1396,21 @@ function buildDefaultDeck(length: number, layout: StationLayout): StationBox[] {
     const blocks = wellBlocks(wells.get(i));
     if (band.maxX - band.minX >= 2.5) {
       for (const sgn of [-1, 1]) {
-        if (clearOf(sgn * signZ, 0.3, blocks)) pushNameBoard(boxes, { cx: strip.line, cz: sgn * signZ, facing: "x", width: Math.min(8, length * 0.12) });
+        if (clearOf(sgn * signZ, nameBoardHalf(boardW), blocks)) pushNameBoard(boxes, strip.line, sgn * signZ, boardW);
       }
+      if (strip.dir !== 0) pushBackRailing(boxes, strip.dir > 0 ? band.minX + 0.12 : band.maxX - 0.12, length / 2 - RAMP_LENGTH - 0.15);
     }
     if (band.maxX - band.minX < 3.5) continue;
     for (const z of dodge([-length * 0.22, length * 0.22], 1.8, blocks)) pushBench(boxes, layout, strip.line, z, 1.1, 3.6);
-    for (const z of dodge([0], 0.9, blocks).slice(0, 1)) {
-      boxes.push({ cx: strip.line, cy: PLATFORM_HEIGHT + 3, cz: z, sx: 0.22, sy: 6, sz: 0.22, color: COLUMN_COLOR, material: "column" });
-      boxes.push({ cx: strip.line, cy: PLATFORM_HEIGHT + 6, cz: z, sx: 0.9, sy: 0.22, sz: 1.8, color: LIGHT_COLOR, material: "light" });
-    }
   }
   return boxes;
+}
+
+/** A two-rail steel railing on posts along the back edge x of a platform, `half` either way. */
+function pushBackRailing(boxes: StationBox[], x: number, half: number): void {
+  for (const y of [0.62, 1.14]) boxes.push({ cx: x, cy: PLATFORM_HEIGHT + y, cz: 0, sx: 0.07, sy: 0.07, sz: 2 * half, color: STEEL_WHITE, material: "steel" });
+  const n = Math.max(1, Math.round((2 * half) / 5));
+  for (let i = 0; i <= n; i++) boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.61, cz: (half - 0.06) * ((2 * i) / n - 1), sx: 0.1, sy: 1.22, sz: 0.1, color: STEEL_DARK, material: "steel" });
 }
 
 // --- platform furniture ----------------------------------------------------
@@ -1432,7 +1431,7 @@ function pushDepartureBoard(boxes: StationBox[], cx: number, cy: number, z: numb
 /** A clock with a dial on both faces, reading along the platform. */
 function pushTwoFacedClock(boxes: StationBox[], cx: number, cy: number, z: number, size: number): void {
   pushClock(boxes, cx, cy, z, size, 1);
-  boxes.push({ cx, cy, cz: z - 0.23, sx: size * 0.84, sy: size * 0.84, sz: 0.08, color: WOOD_CREAM, material: "steel" });
+  pushDial(boxes, cx, cy, z, size, -1);
 }
 
 /**
@@ -1672,14 +1671,14 @@ function vaultHeightAt(v: Vault, dx: number): number {
  * vault's surface, `thickY` thick and `thickZ` long: the glazing (a single sheet when
  * thin glass), a rib's chord, an archivolt.
  */
-function pushVaultArc(boxes: StationBox[], v: Vault, cz: number, thickZ: number, thickY: number, radialOffset: number, color: [number, number, number], material: StationBoxMaterial, lod?: "shell"): void {
+function pushVaultArc(boxes: StationBox[], v: Vault, cz: number, thickZ: number, thickY: number, radialOffset: number, color: [number, number, number], material: StationBoxMaterial, lod?: "shell", lift = ARC_SPRING_LIFT): void {
   const rx = v.span + radialOffset, ry = v.rise + radialOffset;
   boxes.push({
     shape: "arc",
     sides: v.segments,
     // (springing a hair above the line, so its end faces do not lie in the
     // cornice's or the pier's plane beneath)
-    arc: { rx, ry, a0: Math.PI - ARC_SPRING_LIFT, a1: ARC_SPRING_LIFT, thick: thickY },
+    arc: { rx, ry, a0: Math.PI - lift, a1: lift, thick: thickY },
     cx: v.midX, cy: v.springY, cz,
     sx: 2 * rx, sy: ry, sz: thickZ,
     color,
@@ -1855,8 +1854,8 @@ function buildArchShed(length: number, layout: StationLayout): StationBox[] {
       for (const z of bayPositions(length, 9)) {
         // a rod down from the crown to a domed shade, lit underneath
         boxes.push({ cx: midX, cy: (lampBottom + lampH + crownY) / 2, cz: z, sx: 0.15, sy: crownY - lampBottom - lampH, sz: 0.15, color: STEEL_DARK, material: "steel" });
-        boxes.push({ shape: "dome", sides: 8, cx: midX, cy: lampBottom + lampH / 2, cz: z, sx: 1.8, sy: lampH + 0.2, sz: 1.8, color: STEEL_DARK, material: "steel" });
-        boxes.push({ shape: "cylinder", sides: 8, cx: midX, cy: lampBottom - 0.06, cz: z, sx: 1.5, sy: 0.12, sz: 1.5, color: LIGHT_COLOR, material: "light" });
+        boxes.push({ shape: "dome", sides: 6, cx: midX, cy: lampBottom + lampH / 2, cz: z, sx: 1.8, sy: lampH + 0.2, sz: 1.8, color: STEEL_DARK, material: "steel" });
+        boxes.push({ shape: "cylinder", sides: 6, cx: midX, cy: lampBottom - 0.06, cz: z, sx: 1.5, sy: 0.12, sz: 1.5, color: LIGHT_COLOR, material: "light" });
       }
     }
   }
@@ -1894,8 +1893,10 @@ function buildArchShed(length: number, layout: StationLayout): StationBox[] {
     if (shared) {
       boxes.push({ cx: x, cy: springY + 1.1, cz: 0, sx: 1.1, sy: 0.4, sz: zLen + 0.4, color: STEEL_DARK, material: "steel" });
       for (let i = 0; i < ribs.length; i += 2) {
-        if (wellOnLine(wellList, x, 0.3, ribs[i]! + 1.07, 0.15)) continue;
-        boxes.push({ shape: "cylinder", sides: 6, cx: x, cy: (PLATFORM_HEIGHT + springY + 1.1) / 2, cz: ribs[i]! + 1.07, sx: 0.24, sy: springY + 1.1 - PLATFORM_HEIGHT, sz: 0.24, color: STEEL_DARK, material: "steel" });
+        // on the pier's side toward the station's middle: never out in front of an end pier
+        const pz = ribs[i]! + (ribs[i]! > 0 ? -1.07 : 1.07);
+        if (wellOnLine(wellList, x, 0.3, pz, 0.15)) continue;
+        boxes.push({ shape: "cylinder", sides: 6, cx: x, cy: (PLATFORM_HEIGHT + springY + 1.1) / 2, cz: pz, sx: 0.24, sy: springY + 1.1 - PLATFORM_HEIGHT, sz: 0.24, color: STEEL_DARK, material: "steel" });
       }
     }
   }
@@ -2092,7 +2093,19 @@ function buildCantileverWings(length: number, layout: StationLayout): StationBox
       // the light strip along the platform edge, fixed to the wing's underside
       const lightX = mastX + dir * Math.max(1.0, Math.min(run - 0.5, toBallast - 0.2));
       boxes.push({ cx: lightX, cy: under(lightX) - 0.08, cz: 0, sx: 0.5, sy: 0.14, sz: Math.max(4, zLen - 6), color: LIGHT_COLOR, material: "light" });
+      // a tapering arm under the wing on every mast: a web that thins toward the tip over
+      // a flange along its foot, as deep at the mast as the gauge at the tip allows
+      const armEnd = run - 0.3, tipDepth = 0.3;
+      const rootDepth = Math.min(1.7, tipDepth + Math.max(0, under(mastX + dir * armEnd) - tipDepth - clearY - 0.1) + armEnd * 0.1);
+      const foot = (d: number) => under(mastX + dir * d) - (rootDepth + ((tipDepth - rootDepth) * d) / armEnd);
       for (const z of masts) {
+        for (let i = 0; i < 3; i++) {
+          const a = (armEnd * i) / 3, b = (armEnd * (i + 1)) / 3;
+          const y0 = Math.max(foot(a), foot(b)), y1 = Math.max(under(mastX + dir * a), under(mastX + dir * b)) + 0.1;
+          boxes.push({ cx: mastX + (dir * (a + b)) / 2, cy: (y0 + y1) / 2, cz: z, sx: b - a, sy: y1 - y0, sz: 0.14, color: STEEL_WHITE, material: "steel" });
+        }
+        const p: V3 = [mastX, foot(0) + 0.1, z], q: V3 = [mastX + dir * armEnd, foot(armEnd) + 0.1, z];
+        boxes.push({ shape: "bar", from: p, to: q, cx: (p[0] + q[0]) / 2, cy: (p[1] + q[1]) / 2, cz: z, sx: 0.36, sy: 0.24, sz: armEnd, color: STEEL_DARK, material: "steel" });
         boxes.push({
           cx: mastX + dir * (tieRun / 2),
           cy: headY - 2.1,
@@ -2121,6 +2134,8 @@ const CONCOURSE_CANOPY_HEIGHT = 7.4;
 // of a stud, since the bridge crosses over the tracks and the mast is the only
 // thing a paired station puts up there.
 const CONCOURSE_DECK_HEIGHT = 11.6;
+const STAIR_SOFFIT: [number, number, number] = [120, 124, 130];
+const STAIR_RED: [number, number, number] = [176, 58, 46];
 /** Half a stair tower's length along the platform. */
 const TOWER_HALF = 4.6;
 
@@ -2266,8 +2281,13 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
         boxes.push({ cx: tx + (dx * tw) / 2, cy: towerMid + FLUSH, cz: dz * T, sx: 0.55, sy: towerH + 2 * FLUSH, sz: 0.55, color: STEEL_DARK, material: "steel" });
       }
     }
+    // slim transoms round the glass (never a slab across the stair)
     for (const f of [0.34, 0.67]) {
-      boxes.push({ cx: tx, cy: PLATFORM_HEIGHT + towerH * f, cz: 0, sx: tw + 0.2, sy: 0.35, sz: 2 * T + 0.2, color: STEEL_DARK, material: "steel" });
+      const y = PLATFORM_HEIGHT + towerH * f;
+      for (const s of [-1, 1]) {
+        boxes.push({ cx: tx + (s * tw) / 2, cy: y, cz: 0, sx: 0.22, sy: 0.18, sz: 2 * T - 0.5, color: STEEL_DARK, material: "steel" });
+        boxes.push({ cx: tx, cy: y, cz: s * T, sx: tw - 0.5, sy: 0.18, sz: 0.22, color: STEEL_DARK, material: "steel" });
+      }
     }
     boxes.push({ lod: "shell", cx: tx, cy: PLATFORM_HEIGHT + towerH + 0.35, cz: 0, sx: tw + 0.8, sy: 0.5, sz: 2 * T + 0.8, color: STEEL_WHITE, material: "steel" });
     for (const s of [-1, 1]) recordPortal(boxes, { row: band.row.index, kind: "tower", x: tx, z: s * (T + 0.8), via: [], to: [tx, PLATFORM_HEIGHT, s * (T - 1.2)] });
@@ -2280,9 +2300,18 @@ function buildConcourse(length: number, layout: StationLayout): StationBox[] {
       const fx = tx + dir * (tw / 4);
       const bottom = PLATFORM_HEIGHT + flight * flightRise;
       const slope = Math.atan2(flightRise, run);
-      boxes.push({ cx: fx, cy: bottom + flightRise / 2, cz: 0, sx: flightW, sy: 0.22, sz: Math.hypot(run, flightRise), rotX: -dir * slope, color: CONCRETE_LIGHT, material: "platform" });
+      boxes.push({ cx: fx, cy: bottom + flightRise / 2, cz: 0, sx: flightW - 0.12, sy: 0.22, sz: Math.hypot(run, flightRise), rotX: -dir * slope, color: STAIR_SOFFIT, material: "platform" });
       for (let step = 0; step < 6; step++) {
-        boxes.push({ cx: fx, cy: bottom + flightRise * ((step + 1) / 6), cz: dir * (run * ((step + 0.5) / 6 - 0.5)), sx: flightW, sy: 0.12, sz: run / 6, color: CONCRETE_LIGHT, material: "platform" });
+        const ty = bottom + flightRise * ((step + 1) / 6), tz = dir * (run * ((step + 0.5) / 6 - 0.5));
+        boxes.push({ cx: fx, cy: ty, cz: tz, sx: flightW, sy: 0.12, sz: run / 6, color: CONCRETE_LIGHT, material: "platform" });
+        // a yellow nosing on every tread, so the stair reads through the glass
+        boxes.push({ cx: fx, cy: ty + 0.03, cz: tz - dir * (run / 12 - 0.05), sx: flightW - 0.1, sy: 0.15, sz: 0.14, color: SAFETY_COLOR, material: "safety" });
+      }
+      // a handrail on the flight's outer side, and a red stringer on the tower's outside,
+      // so the stair's climb reads on the glass from across the station
+      for (const [sx0, lift, w, d, color] of [[tx + dir * (tw / 2 + 0.09), 0.1, 0.12, 0.5, STAIR_RED], [fx + dir * (flightW / 2 - 0.06), 1.15, 0.09, 0.09, STEEL_WHITE]] as const) {
+        const a: V3 = [sx0, bottom + lift, (-dir * run) / 2], b: V3 = [sx0, bottom + flightRise * 0.9 + lift, dir * run * 0.4];
+        boxes.push({ shape: "bar", from: a, to: b, cx: sx0, cy: (a[1] + b[1]) / 2, cz: 0, sx: w, sy: d, sz: Math.hypot(run, flightRise), color: [...color], material: "steel" });
       }
       if (flight < 3) boxes.push({ cx: tx, cy: bottom + flightRise, cz: dir * (run / 2 + 0.55), sx: tw - 0.5, sy: 0.22, sz: 1.0, color: CONCRETE_LIGHT, material: "platform" });
     }
@@ -2342,13 +2371,15 @@ function depotPieces(usable: number): DepotPiece[] {
 /**
  * A framed window or door on a long wall at x = `face`, `dir` pointing out of it.
  * The pane is dark steel, not glass: the game draws glass see-through, and a glass
- * pane on the solid frame and wall would show them through it.
+ * pane on the solid frame and wall would show them through it. It stands well proud of
+ * the frame: the preview grows every material by its own few hundredths,
+ * and a pane nearly flush with its frame is buried in it.
  */
 function pushWallOpening(boxes: StationBox[], face: number, dir: number, y0: number, h: number, z: number, w: number, door: boolean): void {
   boxes.push({ cx: face + dir * 0.06, cy: y0 + h / 2, cz: z, sx: 0.16, sy: h + 0.24, sz: w + 0.24, color: WOOD_CREAM, material: "wood" });
-  boxes.push({ cx: face + dir * 0.12, cy: y0 + h / 2, cz: z, sx: 0.08, sy: h - 0.12, sz: w - 0.16, color: door ? WOOD_COLOR : STEEL_DARK, material: door ? "wood" : "steel" });
+  boxes.push({ cx: face + dir * 0.12, cy: y0 + h / 2, cz: z, sx: 0.16, sy: h - 0.12, sz: w - 0.16, color: door ? WOOD_COLOR : STEEL_DARK, material: door ? "wood" : "steel" });
   if (!door) {
-    boxes.push({ cx: face + dir * 0.17, cy: y0 + h / 2, cz: z, sx: 0.05, sy: h - 0.12, sz: 0.1, color: WOOD_CREAM, material: "wood" });
+    boxes.push({ cx: face + dir * 0.2, cy: y0 + h / 2, cz: z, sx: 0.06, sy: h - 0.12, sz: 0.1, color: WOOD_CREAM, material: "wood" });
     boxes.push({ cx: face + dir * 0.2, cy: y0 - 0.1, cz: z, sx: 0.34, sy: 0.14, sz: w + 0.4, color: WOOD_CREAM, material: "wood" });
   }
 }
@@ -2421,6 +2452,92 @@ function pushBarrowCrossing(boxes: StationBox[], layout: StationLayout, cz: numb
     const rz = -side * ang;
     boxes.push({ cx: mx, cy: (CROSSING_Y - 0.1) / 2, cz, sx: CROSSING_RAMP - 2 * DECK_INSET, sy: CROSSING_Y - 0.1, sz: len - 2 * DECK_INSET, color: PLATFORM_COLOR, material: "platform" });
     boxes.push({ cx: mx + (Math.sin(rz) * t) / 2, cy: (PLATFORM_HEIGHT + CROSSING_Y) / 2 - (Math.cos(rz) * t) / 2, cz, sx: Math.hypot(CROSSING_RAMP, drop) - 0.04, sy: t, sz: len - 2 * DECK_INSET, rotZ: rz, color: PLATFORM_COLOR, material: "platform" });
+  }
+}
+
+const FLOWERS: [number, number, number][] = [[196, 58, 62], [232, 186, 60], [214, 120, 160]];
+const LEAF: [number, number, number] = [78, 118, 62];
+const SOIL: [number, number, number] = [92, 70, 52];
+const TANK_WOOD: [number, number, number] = [112, 78, 50];
+
+/** The depot's lamp: a round post, a lantern globe under a domed cap. */
+function pushDepotLamp(boxes: StationBox[], x: number, z: number): void {
+  boxes.push({ shape: "cylinder", sides: 8, cx: x, cy: PLATFORM_HEIGHT + 2.6, cz: z, sx: 0.4, sy: 5.2, sz: 0.4, color: WOOD_COLOR, material: "wood" });
+  boxes.push({ shape: "sphere", sides: 10, cx: x, cy: PLATFORM_HEIGHT + 5.25, cz: z, sx: 0.95, sy: 0.95, sz: 0.95, color: LIGHT_COLOR, material: "light" });
+  boxes.push({ shape: "dome", sides: 8, cx: x, cy: PLATFORM_HEIGHT + 5.82, cz: z, sx: 1.0, sy: 0.3, sz: 1.0, color: STEEL_DARK, material: "steel" });
+}
+
+/** A water tower for the engines: a brick base, a hooped timber tank under a cap, its spout toward the track. */
+function pushWaterTower(boxes: StationBox[], x: number, z: number): void {
+  const y0 = PLATFORM_HEIGHT, neck = y0 + 5.2, top = neck + 2.8;
+  boxes.push({ cx: x, cy: y0 + 0.35, cz: z, sx: 3.1, sy: 0.7, sz: 3.1, color: STONE_LIGHT, material: "brick" });
+  boxes.push({ lod: "shell", cx: x, cy: (y0 + neck) / 2, cz: z, sx: 2.8, sy: neck - y0, sz: 2.8, color: BRICK_COLOR, material: "brick" });
+  boxes.push({ cx: x - 1.45, cy: y0 + 1.1, cz: z, sx: 0.14, sy: 2.2, sz: 1.0, color: WOOD_COLOR, material: "wood" });
+  for (const s of [-1, 1]) boxes.push({ cx: x, cy: y0 + 3.6, cz: z + s * 1.44, sx: 0.9, sy: 1.2, sz: 0.14, color: STEEL_DARK, material: "steel" });
+  boxes.push({ cx: x, cy: neck + 0.1, cz: z, sx: 3.6, sy: 0.24, sz: 3.6, color: WOOD_COLOR, material: "wood" });
+  boxes.push({ lod: "shell", shape: "cylinder", sides: 14, cx: x, cy: (neck + 0.2 + top) / 2, cz: z, sx: 3.9, sy: top - neck - 0.2, sz: 3.9, color: TANK_WOOD, material: "wood" });
+  for (const f of [0.22, 0.52, 0.82]) boxes.push({ shape: "cylinder", sides: 14, cx: x, cy: neck + 0.2 + (top - neck - 0.2) * f, cz: z, sx: 4.02, sy: 0.12, sz: 4.02, color: STEEL_DARK, material: "steel" });
+  boxes.push({ lod: "shell", shape: "dome", sides: 14, cx: x, cy: top + 0.55, cz: z, sx: 4.3, sy: 1.1, sz: 4.3, color: SHED_ROOF, material: "roof" });
+  // the spout: out from the tank's foot and down, over the platform's back half
+  const a: V3 = [x - 1.7, neck + 0.55, z], b: V3 = [x - 3.0, neck - 0.3, z];
+  boxes.push({ shape: "bar", sides: 6, from: a, to: b, cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2, cz: z, sx: 0.36, sy: 0.36, sz: Math.hypot(a[0] - b[0], a[1] - b[1]), color: STEEL_DARK, material: "steel" });
+  boxes.push({ shape: "cylinder", sides: 6, cx: b[0], cy: b[1] - 0.45, cz: z, sx: 0.4, sy: 1.0, sz: 0.4, color: STEEL_DARK, material: "steel" });
+}
+
+/** A stone-edged flower bed, 3.6 studs along the platform. */
+function pushFlowerBed(boxes: StationBox[], x: number, z: number): void {
+  boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.2, cz: z, sx: 1.5, sy: 0.4, sz: 3.6, color: STONE_LIGHT, material: "brick" });
+  boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.24, cz: z, sx: 1.2, sy: 0.4, sz: 3.3, color: SOIL, material: "wood" });
+  for (let i = 0; i < 5; i++) {
+    const fz = z + (i - 2) * 0.62, fx = x + (i % 2 ? 0.24 : -0.24);
+    boxes.push({ shape: "dome", sides: 6, cx: fx, cy: PLATFORM_HEIGHT + 0.62, cz: fz, sx: 0.72, sy: 0.44, sz: 0.72, color: LEAF, material: "wood" });
+    boxes.push({ shape: "sphere", sides: 6, cx: fx, cy: PLATFORM_HEIGHT + 0.88, cz: fz, sx: 0.4, sy: 0.34, sz: 0.4, color: FLOWERS[i % FLOWERS.length]!, material: "wood" });
+  }
+}
+
+/** A luggage barrow with a trunk and suitcases on it, its handle toward -Z. */
+function pushLuggageCart(boxes: StationBox[], x: number, z: number): void {
+  const y = PLATFORM_HEIGHT;
+  boxes.push({ cx: x, cy: y + 0.62, cz: z, sx: 1.3, sy: 0.14, sz: 2.4, color: WOOD_COLOR, material: "wood" });
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    boxes.push({ shape: "cylinder", sides: 10, cx: x + sx * 0.55, cy: y + 0.28, cz: z + sz * 0.75, sx: 0.56, sy: 0.12, sz: 0.56, rotZ: Math.PI / 2, color: STEEL_DARK, material: "steel" });
+  }
+  for (const sz of [-1, 1]) boxes.push({ cx: x, cy: y + 0.42, cz: z + sz * 0.75, sx: 1.0, sy: 0.3, sz: 0.12, color: STEEL_DARK, material: "steel" });
+  for (const sx of [-1, 1]) boxes.push({ cx: x + sx * 0.5, cy: y + 1.1, cz: z - 1.14, sx: 0.08, sy: 0.9, sz: 0.08, color: STEEL_DARK, material: "steel" });
+  boxes.push({ cx: x, cy: y + 1.52, cz: z - 1.14, sx: 1.08, sy: 0.08, sz: 0.1, color: STEEL_DARK, material: "steel" });
+  boxes.push({ cx: x, cy: y + 1.0, cz: z + 0.45, sx: 1.0, sy: 0.64, sz: 1.2, color: [122, 74, 46], material: "wood" });
+  for (const e of [-1, 1]) boxes.push({ cx: x, cy: y + 1.0, cz: z + 0.45 + e * 0.35, sx: 1.05, sy: 0.69, sz: 0.1, color: STEEL_DARK, material: "steel" });
+  boxes.push({ cx: x - 0.1, cy: y + 1.52, cz: z + 0.4, sx: 0.7, sy: 0.34, sz: 0.95, color: [64, 88, 112], material: "wood" });
+  boxes.push({ cx: x + 0.1, cy: y + 0.94, cz: z - 0.55, sx: 0.8, sy: 0.5, sz: 0.4, color: [150, 112, 62], material: "wood" });
+}
+
+/**
+ * The yard on the house's platform past its buildings, from `from` to `to` studs out
+ * toward `sgn` Z: a picket fence along the back, and in the buildings' own depth - so the
+ * crowds' lanes stay clear - a water tower (`tower`) or luggage barrows first, then lamps,
+ * flower beds and benches in turn, as far as the platform runs.
+ */
+function pushDepotYard(boxes: StationBox[], layout: StationLayout, sgn: number, from: number, to: number, x0: number, x1: number, tower: boolean): void {
+  if (to - from < 3) return;
+  const mid = (x0 + x1) / 2, back = x1 + 0.05;
+  const posts = Math.max(1, Math.round((to - from) / 4));
+  for (let i = 0; i <= posts; i++) boxes.push({ cx: back, cy: PLATFORM_HEIGHT + 0.7, cz: sgn * (from + ((to - from) * i) / posts), sx: 0.25, sy: 1.4, sz: 0.25, color: WOOD_CREAM, material: "wood" });
+  for (const y of [0.55, 1.2]) boxes.push({ cx: back, cy: PLATFORM_HEIGHT + y, cz: (sgn * (from + to)) / 2, sx: 0.12, sy: 0.16, sz: to - from, color: WOOD_CREAM, material: "wood" });
+  let at = from + 0.6;
+  const take = (half: number, draw: (z: number) => void): void => {
+    if (at + 2 * half > to - 0.3) return;
+    draw(sgn * (at + half));
+    at += 2 * half + 1.1;
+  };
+  if (tower) take(2.2, (z) => pushWaterTower(boxes, mid, z));
+  else for (const dx of [0.4, 1.4]) take(1.35, (z) => pushLuggageCart(boxes, x0 + dx, z));
+  for (let turn = 0; at < to - 1; turn++) {
+    const before = at;
+    take(0.5, (z) => pushDepotLamp(boxes, x0 + 0.6, z));
+    take(1.85, (z) => pushFlowerBed(boxes, x1 - 1.2, z));
+    take(2.3, (z) => pushBench(boxes, layout, x0 + 0.2, z, 1.1));
+    if (turn % 2 === 1 && tower) take(1.35, (z) => pushLuggageCart(boxes, mid, z));
+    if (at === before) break;
   }
 }
 
@@ -2577,8 +2694,11 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
     for (const z of bayPositions(awnLen + 4, 4.5)) {
       // (none across the name board over the door)
       if (Math.abs(awnCz + z - crossZ) < 3.4) continue;
-      const bx = houseInner - 2.2;
-      boxes.push({ lod: "support", shape: "bar", from: [houseInner - 0.02, PLATFORM_HEIGHT + 2.45, awnCz + z], to: [bx, awnUnder(bx) - 0.08, awnCz + z], cx: (houseInner + bx) / 2, cy: PLATFORM_HEIGHT + 3, cz: awnCz + z, sx: 0.2, sy: 0.2, sz: 2.2, color: WOOD_COLOR, material: "wood" });
+      const wall = covered.find((p) => Math.abs(awnCz + z - p.z) <= p.length / 2 - 0.1);
+      if (!wall) continue;
+      // (the wing's wall stands back from the house's: the bracket reaches it)
+      const bx = houseInner - 2.2, foot = houseInner + (wall.kind === "wing" ? 0.2 : 0) + 0.05;
+      boxes.push({ lod: "support", shape: "bar", from: [foot, PLATFORM_HEIGHT + 2.45, awnCz + z], to: [bx, awnUnder(bx) - 0.08, awnCz + z], cx: (houseInner + bx) / 2, cy: PLATFORM_HEIGHT + 3, cz: awnCz + z, sx: 0.2, sy: 0.2, sz: 2.2, color: WOOD_COLOR, material: "wood" });
     }
     for (const z of bayPositions(awnLen + 4, 9)) {
       // a lamp hung just under the awning
@@ -2596,9 +2716,8 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
   const outerBand = bands[0]!;
   const outerStrip = stripOf("village_depot", outerBand);
   if (outerStrip && outerBand.maxX - outerBand.minX >= 2.5) {
-    for (const sgn of [-1, 1]) {
-      pushNameBoard(boxes, { cx: outerStrip.line, cz: sgn * (length / 2 - RAMP_LENGTH - 1.2), facing: "x", width: Math.min(8, length * 0.12) });
-    }
+    const boardW = nameBoardWidth(length);
+    for (const sgn of [-1, 1]) pushNameBoard(boxes, outerStrip.line, sgn * (length / 2 - RAMP_LENGTH - 0.4 - nameBoardHalf(boardW)), boardW);
   }
   // a post-and-rail fence along the far platform, and its lamps
   const fenceX = -(half - 0.9);
@@ -2612,11 +2731,13 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
     boxes.push({ cx: fenceX, cy: PLATFORM_HEIGHT + y, cz: 0, sx: 0.12, sy: 0.16, sz: fenceHalf * 2, color: WOOD_CREAM, material: "wood" });
   }
   for (const z of bayPositions(length - 2 * RAMP_LENGTH, 22)) {
-    // a round post, a lantern globe under a domed cap
-    boxes.push({ shape: "cylinder", sides: 8, cx: fenceX + 2.2, cy: PLATFORM_HEIGHT + 2.6, cz: z, sx: 0.4, sy: 4.4, sz: 0.4, color: WOOD_COLOR, material: "wood" });
-    boxes.push({ shape: "sphere", sides: 10, cx: fenceX + 2.2, cy: PLATFORM_HEIGHT + 5.25, cz: z, sx: 0.95, sy: 0.95, sz: 0.95, color: LIGHT_COLOR, material: "light" });
-    boxes.push({ shape: "dome", sides: 8, cx: fenceX + 2.2, cy: PLATFORM_HEIGHT + 5.82, cz: z, sx: 1.0, sy: 0.3, sz: 1.0, color: STEEL_DARK, material: "steel" });
+    pushDepotLamp(boxes, fenceX + 2.2, z);
   }
+  // the yard past the buildings, either way along the house's platform
+  const from = Math.min(...pieces.map((p) => p.z - p.length / 2)), to = Math.max(...pieces.map((p) => p.z + p.length / 2));
+  const end = length / 2 - RAMP_LENGTH - 0.5;
+  pushDepotYard(boxes, layout, -1, -from + 1, end, houseInner, houseOuter, true);
+  pushDepotYard(boxes, layout, 1, to + 1, end, houseInner, houseOuter, false);
   return boxes;
 }
 
@@ -2630,7 +2751,7 @@ function buildVillageDepot(length: number, layout: StationLayout): StationBox[] 
 // from their underpass, every platform benches with bins.
 const HERITAGE_EAVE_HEIGHT = 6.4;
 const HERITAGE_PITCH_DEG = 24;
-const HERITAGE_DAGGER_STEP = 1.5;
+const HERITAGE_DAGGER_STEP = 1.6;
 const HERITAGE_BRACKET = 0.5; // the spandrel brackets' slope
 
 /** A small timber waiting room in an island's furniture strip, centred on its post line, windows to the -X track. */
@@ -2649,10 +2770,10 @@ function pushWaitingRoom(boxes: StationBox[], cx: number, z: number): void {
   // two windows to the track, a glazed door at the +Z end
   for (const wz of [-1.4, 1.4]) {
     boxes.push({ cx: x0 - 0.05, cy: PLATFORM_HEIGHT + 1.95, cz: z + wz, sx: 0.12, sy: 1.5, sz: 1.5, color: IRON_GREEN, material: "wood" });
-    boxes.push({ cx: x0 - 0.09, cy: PLATFORM_HEIGHT + 1.95, cz: z + wz, sx: 0.08, sy: 1.25, sz: 1.25, color: STEEL_DARK, material: "steel" });
+    boxes.push({ cx: x0 - 0.13, cy: PLATFORM_HEIGHT + 1.95, cz: z + wz, sx: 0.08, sy: 1.25, sz: 1.25, color: STEEL_DARK, material: "steel" });
   }
   boxes.push({ cx: mx, cy: PLATFORM_HEIGHT + 1.45 + FLUSH, cz: z + len / 2 + 0.05, sx: 1.1, sy: 2.1 - 2 * FLUSH, sz: 0.12, color: IRON_GREEN, material: "wood" });
-  boxes.push({ cx: mx, cy: PLATFORM_HEIGHT + 1.85, cz: z + len / 2 + 0.09, sx: 0.8, sy: 1.0, sz: 0.08, color: STEEL_DARK, material: "steel" });
+  boxes.push({ cx: mx, cy: PLATFORM_HEIGHT + 1.85, cz: z + len / 2 + 0.13, sx: 0.8, sy: 1.0, sz: 0.08, color: STEEL_DARK, material: "steel" });
 }
 
 function buildHeritageCanopy(length: number, layout: StationLayout): StationBox[] {
@@ -2774,6 +2895,7 @@ const GRAND_RISE_RATIO = 0.55; // crown height as a fraction of the half span
 const GRAND_AISLE_RISE_RATIO = 0.75;
 const GRAND_RIB_SPACING = 14;
 const GRAND_LAMP_SPACING = 26;
+const GRAND_COURSE = 0.65; // the rise of a gable's stone courses, less than its archivolt covers
 
 type GrandVault = { v: Vault; nave: boolean };
 
@@ -2807,12 +2929,29 @@ function grandVaults(layout: StationLayout): GrandVault[] {
   return out;
 }
 
+/** The railway's winged wheel on a stepped plinth, `scale` about a stud a unit: the crest of the nave's gables. */
+function pushWingedWheel(boxes: StationBox[], cx: number, y: number, cz: number, scale: number): void {
+  const at = { cz, color: STONE_LIGHT, material: "brick" as const, lod: "shell" as const };
+  boxes.push({ ...at, color: STONE_DARK, cx, cy: y + 0.25 * scale, sx: 3.0 * scale, sy: 0.5 * scale, sz: 1.3 * scale });
+  boxes.push({ ...at, color: STONE_DARK, cx, cy: y + 0.65 * scale, sx: 1.7 * scale, sy: 0.4 * scale, sz: 0.9 * scale });
+  const wy = y + 1.75 * scale, r = 0.86 * scale;
+  boxes.push({ ...at, shape: "arc", sides: 16, arc: { rx: r, ry: r, a0: 2 * Math.PI, a1: 0, thick: 0.26 * scale }, cx, cy: wy, sx: 2 * r, sy: 2 * r, sz: 0.4 * scale });
+  boxes.push({ ...at, shape: "cylinder", sides: 10, cx, cy: wy, sx: 0.5 * scale, sy: 0.5 * scale, sz: 0.5 * scale, rotX: Math.PI / 2 });
+  for (const a of [0, 1, 2]) boxes.push({ ...at, cx, cy: wy, sx: 2 * r, sy: 0.13 * scale, sz: 0.2 * scale, rotZ: Math.PI / 2 + (a * Math.PI) / 3 });
+  // three feathers a side, the longest on top
+  for (const side of [-1, 1]) {
+    for (const [lift, len] of [[0.36, 2.3], [0.14, 1.9], [-0.08, 1.4]] as const) {
+      const d = r + (len * scale) / 2 - 0.1 * scale;
+      boxes.push({ ...at, cx: cx + side * d * Math.cos(lift), cy: wy + d * Math.sin(lift), sx: len * scale, sy: 0.34 * scale, sz: 0.3 * scale, rotZ: side * lift });
+    }
+  }
+}
+
 function buildGrandTerminus(length: number, layout: StationLayout): StationBox[] {
   const boxes: StationBox[] = [];
   const zLen = length - 3;
   const clearY = PLATFORM_HEIGHT + ROOF_HEIGHT;
   const bands = deckBands(layout, false);
-  const overTrack = overTrackIn(layout);
   const vaults = grandVaults(layout);
   const ribs = bayPositions(zLen + 7, GRAND_RIB_SPACING);
   const midRibs = ribs.slice(1).map((z, i) => (z + ribs[i]!) / 2);
@@ -2853,15 +2992,15 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
     if (nave) pushCrownLantern(boxes, v, zLen);
 
     // --- the vault's facades at both ends ---
-    // Built panel by panel across the arc. A panel that crosses a track starts at
-    // the clearance line instead of the deck: the facade is a screen, never a wall
-    // across the rails.
+    // Built panel by panel across the arc, all of it above the entablature: the facade
+    // is a screen over the clearance line, never a wall across the rails.
     const panelW = (span * 2) / v.segments;
-    const panelTops: { dx: number; top: number }[] = [];
-    for (let i = 0; i < v.segments; i++) {
+    // Glass and stone run up INTO the archivolt, which is as deep as the wall and hides
+    // their stepped tops: the gable's edge is the arch itself.
+    const panels = Array.from({ length: v.segments }, (_, i) => {
       const dx = -span + (i + 0.5) * panelW;
-      panelTops.push({ dx, top: Math.min(vaultHeightAt(v, dx - panelW / 2), vaultHeightAt(v, dx + panelW / 2)) - 0.2 });
-    }
+      return { dx, top: Math.max(vaultHeightAt(v, dx - panelW / 2), vaultHeightAt(v, dx + panelW / 2)) + 0.1 };
+    });
     const crownY = vaultHeightAt(v, 0);
     // Scale the upper facade to the space above the loading gauge.
     const avail = Math.max(0.6, crownY - clearY);
@@ -2877,31 +3016,36 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
 
     for (const endSign of [-1, 1]) {
       const zOut = (offset: number) => endSign * (zLen / 2 + offset);
-      for (let i = 0; i < panelTops.length; i++) {
-        const { dx, top } = panelTops[i]!;
+      // One broad fanlight in the middle, framed by solid stone side bays; its panes meet
+      // edge to edge in X, narrow applied mullions frame the glass.
+      const glazed = panels.filter((p) => hasWindow && Math.abs(p.dx) <= giantHalf && p.top - sillY >= 0.8);
+      glazed.forEach(({ dx, top }, i) => {
         const px = midX + dx;
-        const overRail = overTrack(px, panelW / 2);
-        const frontBottom = Math.max(bandTop, overRail ? clearY : PLATFORM_HEIGHT);
-        if (top - frontBottom <= 0.6) continue;
-        // One broad fanlight in the middle, framed by solid stone side bays.
-        let glassLo = top;
-        if (hasWindow && Math.abs(dx) <= giantHalf) glassLo = Math.max(frontBottom, sillY);
-        if (top - glassLo < 0.8) glassLo = top;
-        // Panels meet edge to edge in X; narrow applied mullions frame the glass.
-        stone(px, panelW, frontBottom, glassLo, zOut(0.55), 0.9);
-        if (top - glassLo >= 0.8) {
-          boxes.push({ cx: px, cy: (glassLo + top) / 2, cz: zOut(0.55), lod: "shell", sx: panelW, sy: top - glassLo, sz: 0.12, color: GLASS_COLOR, material: "glass" });
-          boxes.push({ cx: px - panelW / 2 + 0.09, cy: (glassLo + top) / 2, cz: zOut(0.66), sx: 0.18, sy: top - glassLo, sz: 0.18, color: STEEL_DARK, material: "steel" });
+        stone(px, panelW, bandTop, sillY, zOut(0.55), 0.9);
+        boxes.push({ cx: px, cy: (sillY + top) / 2, cz: zOut(0.55), lod: "shell", sx: panelW, sy: top - sillY, sz: 0.12, color: GLASS_COLOR, material: "glass" });
+        for (const side of i === glazed.length - 1 ? [-1, 1] : [-1]) {
+          const h = vaultHeightAt(v, dx + (side * panelW) / 2);
+          boxes.push({ cx: px + side * (panelW / 2 - 0.09), cy: (sillY + h) / 2, cz: zOut(0.66), sx: 0.18, sy: h - sillY, sz: 0.18, color: STEEL_DARK, material: "steel" });
         }
+      });
+      // the stone either side: courses of equal rise, each reaching up into the archivolt
+      const glassHalf = glazed.length ? Math.max(...glazed.map((p) => Math.abs(p.dx))) + panelW / 2 : 0;
+      const stoneTop = vaultHeightAt(v, glassHalf);
+      const courses = Math.ceil((stoneTop - bandTop) / GRAND_COURSE);
+      const outAt = (y: number) => span * Math.sqrt(Math.max(0, 1 - ((y - springY) / rise) ** 2));
+      for (let i = 0; i < courses; i++) {
+        const y0 = bandTop + ((stoneTop - bandTop) * i) / courses, y1 = bandTop + ((stoneTop - bandTop) * (i + 1)) / courses;
+        const outer = outAt(y0), inner = i === courses - 1 ? glassHalf : outAt(y1);
+        for (const side of [-1, 1]) stone(midX + (side * (outer + inner)) / 2, outer - inner, bandTop - 0.1, y1, zOut(0.55), 0.9);
       }
       // stone archivolt along the arch, and the entablature
-      pushVaultArc(boxes, v, zOut(0.85), 0.86, 0.9, 0.5, STONE_LIGHT, "brick", "shell");
+      pushVaultArc(boxes, v, zOut(0.64), 1.32, 0.95, 0.44, STONE_LIGHT, "brick", "shell", 3 * ARC_SPRING_LIFT);
       stone(midX, bandHalf * 2 + 1.6, bandBottom, bandTop, zOut(0.9), 1.1);
       const scale = Math.max(0.6, Math.min(2, span / 16));
-      const crossBase = crownY + 0.35;
+      const crestY = crownY + 0.35;
       if (!nave) {
         // an aisle's crown carries a plain stone finial
-        boxes.push({ lod: "shell", cx: midX, cy: crossBase + 0.9 * scale, cz: zOut(0.85), sx: 0.9 * scale, sy: 1.8 * scale, sz: 0.9 * scale, color: STONE_DARK, material: "brick" });
+        boxes.push({ lod: "shell", cx: midX, cy: crestY + 0.9 * scale, cz: zOut(0.85), sx: 0.9 * scale, sy: 1.8 * scale, sz: 0.9 * scale, color: STONE_DARK, material: "brick" });
         continue;
       }
       const boardH = Math.min(1.5, bandTop - bandBottom - 0.35);
@@ -2910,9 +3054,7 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
       const clock = Math.min(6, Math.max(1.1, avail * 0.28), giantHalf * 0.6, Math.max(0.4, (crownY - sillY - 0.16) * 0.8));
       const clockY = sillY + 0.08 + clock / 2;
       if (clockY + clock / 2 + 0.08 <= vaultHeightAt(v, clock / 2)) pushClock(boxes, midX, clockY, zOut(1.35), clock, endSign);
-      boxes.push({ lod: "shell", cx: midX, cy: crossBase + 0.3 * scale, cz: zOut(0.85), sx: 1.8 * scale, sy: 0.6 * scale, sz: 1.4 * scale, color: STONE_DARK, material: "brick" });
-      boxes.push({ lod: "shell", cx: midX, cy: crossBase + 1.9 * scale, cz: zOut(0.85), sx: 0.5 * scale, sy: 2.6 * scale, sz: 0.5 * scale, color: STONE_LIGHT, material: "brick" });
-      boxes.push({ lod: "shell", cx: midX, cy: crossBase + 2.25 * scale, cz: zOut(0.85), sx: 1.8 * scale, sy: 0.5 * scale, sz: 0.5 * scale, color: STONE_LIGHT, material: "brick" });
+      pushWingedWheel(boxes, midX, crestY, zOut(0.85), scale);
     }
   }
 
@@ -2935,19 +3077,32 @@ function buildGrandTerminus(length: number, layout: StationLayout): StationBox[]
       boxes.push({ lod: "shell", cx: x, cy: s + 0.5, cz: 0, sx: 2.8, sy: 1.0, sz: zLen, color: STONE_LIGHT, material: "brick" });
     }
     if (hi - lo > 1.2) boxes.push({ lod: "shell", cx: x, cy: (lo + 1.0 + hi) / 2 - FLUSH, cz: 0, sx: 1.4, sy: hi - lo - 1.0 - 2 * FLUSH, sz: zLen, color: STONE_DARK, material: "brick" });
+    const standing: number[] = [];
     for (const z of ribs) {
       // (a pilaster that would stand in a stairwell or its way in is left out: the
       // cornice carries the rib over it)
       if (wellOnLine(wellList, x, 1.25, z, 1.25)) continue;
+      standing.push(z);
       boxes.push({ lod: "support", cx: x, cy: (PLATFORM_HEIGHT + hi) / 2, cz: z, sx: 2.2, sy: hi - PLATFORM_HEIGHT, sz: 2.2, color: STONE_LIGHT, material: "brick" });
       // its moulded base and capital
       boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.3, cz: z, sx: 2.5, sy: 0.6, sz: 2.5, color: STONE_DARK, material: "brick" });
       boxes.push({ cx: x, cy: lo - 0.25, cz: z, sx: 2.55, sy: 0.4, sz: 2.55, color: STONE_DARK, material: "brick" });
     }
+    // an iron arch from pilaster to pilaster under the cornice, a ring in each spandrel
+    standing.slice(1).forEach((z1, i) => {
+      const z0 = standing[i]!, rx = (z1 - z0 - 2.2) / 2;
+      if (z1 - z0 > GRAND_RIB_SPACING * 1.4 || rx < 2) return;
+      const ry = Math.min(3, rx * 0.55), r = ry * 0.24, cz = (z0 + z1) / 2, iron = { cx: x, rotY: Math.PI / 2, color: STEEL_DARK, material: "steel" as const };
+      boxes.push({ ...iron, shape: "arc", sides: 8, arc: { rx, ry, a0: Math.PI, a1: 0, thick: 0.34 }, cy: lo - ry - 0.12, cz, sx: 2 * rx, sy: ry, sz: 0.4 });
+      for (const e of [-1, 1]) boxes.push({ ...iron, shape: "arc", sides: 8, arc: { rx: r, ry: r, a0: 2 * Math.PI, a1: 0, thick: 0.16 }, cy: lo - r - 0.14, cz: cz + e * (rx - r - 0.1), sx: 2 * r, sy: 2 * r, sz: 0.24 });
+    });
     for (const endSign of [-1, 1]) {
       const z = endSign * (zLen / 2 + 0.85);
       boxes.push({ cx: x, cy: hi + 1.0 + 0.5 * statueScale, cz: z, sx: 2.4 * statueScale, sy: 1.0 * statueScale, sz: 2.4 * statueScale, color: STONE_DARK, material: "brick" });
-      boxes.push({ cx: x, cy: hi + 1.0 + 2.2 * statueScale, cz: z, sx: 0.9 * statueScale, sy: 2.4 * statueScale, sz: 0.9 * statueScale, color: STONE_LIGHT, material: "brick" });
+      // the figure: a robe, shoulders, a head
+      boxes.push({ shape: "cylinder", sides: 8, cx: x, cy: hi + 1.0 + 1.8 * statueScale, cz: z, sx: 0.95 * statueScale, sy: 1.6 * statueScale, sz: 0.95 * statueScale, color: STONE_LIGHT, material: "brick" });
+      boxes.push({ shape: "sphere", sides: 8, cx: x, cy: hi + 1.0 + 2.6 * statueScale, cz: z, sx: 1.25 * statueScale, sy: 0.9 * statueScale, sz: 0.8 * statueScale, color: STONE_LIGHT, material: "brick" });
+      boxes.push({ shape: "sphere", sides: 8, cx: x, cy: hi + 1.0 + 3.3 * statueScale, cz: z, sx: 0.55 * statueScale, sy: 0.7 * statueScale, sz: 0.55 * statueScale, color: STONE_LIGHT, material: "brick" });
     }
   }
   const pierX = [...lines.values()].map((l) => l.x);
@@ -3145,8 +3300,8 @@ function pushLettering(boxes: StationBox[], text: string, cx: number, cy: number
 
 /** A litter bin: a round body under a lid. */
 function pushBin(boxes: StationBox[], x: number, z: number): void {
-  boxes.push({ shape: "cylinder", sides: 8, cx: x, cy: PLATFORM_HEIGHT + 0.47, cz: z, sx: 0.55, sy: 0.94, sz: 0.55, color: STEEL_DARK, material: "steel" });
-  boxes.push({ shape: "cylinder", sides: 8, cx: x, cy: PLATFORM_HEIGHT + 0.98, cz: z, sx: 0.62, sy: 0.08, sz: 0.62, color: LID_COLOR, material: "steel" });
+  boxes.push({ shape: "cylinder", sides: 6, cx: x, cy: PLATFORM_HEIGHT + 0.47, cz: z, sx: 0.55, sy: 0.94, sz: 0.55, color: STEEL_DARK, material: "steel" });
+  boxes.push({ shape: "cylinder", sides: 6, cx: x, cy: PLATFORM_HEIGHT + 0.98, cz: z, sx: 0.7, sy: 0.08, sz: 0.7, color: LID_COLOR, material: "steel" });
 }
 
 /**
@@ -3157,15 +3312,25 @@ function pushBin(boxes: StationBox[], x: number, z: number): void {
  */
 interface Item { hx: number; hz: number; top: number; base?: number; draw: (boxes: StationBox[], x: number, z: number, f: number) => void }
 
+/** A machine's other sides: a service door on its back and a vent low in each end (`hx`, `hz`: the case's half sizes). */
+function pushMachineBack(boxes: StationBox[], x: number, z: number, f: number, hx: number, hz: number): void {
+  boxes.push({ cx: x - f * (hx + PANEL_OUT - 0.02), cy: PLATFORM_HEIGHT + 1.4, cz: z, sx: 0.04, sy: 1.9, sz: 2 * hz - 0.24, color: LID_COLOR, material: "steel" });
+  for (const e of [-1, 1]) boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.62, cz: z + e * (hz + PANEL_OUT - 0.02), sx: 2 * hx - 0.24, sy: 0.4, sz: 0.04, color: STEEL_DARK, material: "steel" });
+}
+
 const ITEMS: Record<string, Item> = {
   ticket: {
     hx: 0.65, hz: 0.65, top: 2.8,
     draw: (boxes, x, z, f) => {
       boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 1.3, cz: z, sx: 0.75, sy: 2.6, sz: 1.2, color: MACHINE_BLUE, material: "steel" });
       boxes.push({ cx: x + f * (0.375 + PANEL_OUT - 0.02), cy: PLATFORM_HEIGHT + 1.85, cz: z, sx: 0.04, sy: 0.6, sz: 0.8, color: SCREEN_COLOR, material: "light" });
-      boxes.push({ cx: x + f * 0.5, cy: PLATFORM_HEIGHT + 1.3, cz: z, sx: 0.3, sy: 0.1, sz: 0.9, color: STEEL_DARK, material: "steel" });
+      boxes.push({ cx: x + f * 0.5, cy: PLATFORM_HEIGHT + 1.3, cz: z, sx: 0.38, sy: 0.1, sz: 0.9, color: STEEL_DARK, material: "steel" });
       boxes.push({ cx: x + f * (0.375 + PANEL_OUT - 0.02), cy: PLATFORM_HEIGHT + 2.35, cz: z, sx: 0.04, sy: 0.28, sz: 1.0, color: POSTER_COLOR, material: "light" });
       boxes.push({ cx: x + f * 0.12, cy: PLATFORM_HEIGHT + 2.66, cz: z, sx: 1.05, sy: 0.12, sz: 1.32, color: STEEL_DARK, material: "steel" });
+      // a dark plinth, a keypad beside the ledge, the service door behind and vents in the sides
+      boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.12, cz: z, sx: 0.9, sy: 0.24, sz: 1.28, color: STEEL_DARK, material: "steel" });
+      boxes.push({ cx: x + f * (0.375 + PANEL_OUT - 0.02), cy: PLATFORM_HEIGHT + 1.46, cz: z + 0.34, sx: 0.04, sy: 0.12, sz: 0.24, color: LID_COLOR, material: "steel" });
+      pushMachineBack(boxes, x, z, f, 0.375, 0.6);
     },
   },
   validator: {
@@ -3199,6 +3364,11 @@ const ITEMS: Record<string, Item> = {
       boxes.push({ cx: x + f * (0.4 + PANEL_OUT - 0.02), cy: PLATFORM_HEIGHT + 1.6, cz: z - 0.12, sx: 0.04, sy: 1.6, sz: 0.7, color: POSTER_COLOR, material: "light" });
       boxes.push({ cx: x + f * (0.4 + 12.25 * STEP), cy: PLATFORM_HEIGHT + 0.45, cz: z - 0.12, sx: 24.5 * STEP, sy: 0.25, sz: 0.6, color: STEEL_DARK, material: "steel" });
       boxes.push({ cx: x + f * (0.4 + PANEL_OUT - 0.02), cy: PLATFORM_HEIGHT + 1.5, cz: z + 0.38, sx: 0.04, sy: 0.5, sz: 0.2, color: STEEL_DARK, material: "steel" });
+      // two shelves across the lit front, the lit fascia, the plinth, and the back
+      for (const y of [1.35, 1.85]) boxes.push({ cx: x + f * (0.4 + PANEL_OUT + 0.02), cy: PLATFORM_HEIGHT + y, cz: z - 0.12, sx: 0.06, sy: 0.05, sz: 0.66, color: STEEL_DARK, material: "steel" });
+      boxes.push({ cx: x + f * 0.04, cy: PLATFORM_HEIGHT + 2.65, cz: z, sx: 1.02, sy: 0.14, sz: 1.2, color: STEEL_DARK, material: "steel" });
+      boxes.push({ cx: x, cy: PLATFORM_HEIGHT + 0.12, cz: z, sx: 0.95, sy: 0.24, sz: 1.2, color: STEEL_DARK, material: "steel" });
+      pushMachineBack(boxes, x, z, f, 0.4, 0.55);
     },
   },
   bin: {

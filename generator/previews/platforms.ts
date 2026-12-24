@@ -7,6 +7,8 @@
 import { resolveParams, type ParamSpec, type ParamValues } from "../design.ts";
 import type { MeshBuilder } from "../meshBuilder.ts";
 import * as platform from "../sets/platform.ts";
+import type { StationBox } from "../sets/station.ts";
+import { drawStationBox } from "./stations.ts";
 import { Sketch, type V } from "./sketch.ts";
 
 export const PLATFORM_PARAMS: ParamSpec[] = [
@@ -37,8 +39,25 @@ function track(s: Sketch, lateral: number, steps: number): void {
   for (const g of [-0.75, 0.75]) s.sweep(s.mat("rail", RAIL), path(lateral + g, -10, LENGTH + 10, steps), [[-0.1, 0.5], [0.1, 0.5], [0.1, 0.75], [-0.1, 0.75]]);
 }
 
-/** One platform's build drawn with its u axis mapped to a lateral offset `toLateral(u)`. */
+/**
+ * An item as a box of the station vocabulary, standing at (s, y, u): x along the platform,
+ * z across it. The game turns an item into the same box and has the station set mesh it.
+ */
+export function platformItemBox(it: platform.PlatformItem): StationBox {
+  const at = { cx: it.s, cy: it.y, cz: it.u, color: it.color, material: "steel" as const };
+  if (it.shape === "gable") return { ...at, sx: it.su, sy: it.sy, sz: it.ss, rotY: Math.PI / 2, profile: "gable" };
+  if (it.shape === "dagger") return { ...at, sx: it.ss, sy: it.sy, sz: it.su, rotX: Math.PI, profile: "gable" };
+  return { ...at, sx: it.ss, sy: it.sy, sz: it.su, rotX: it.roll ?? 0, rotZ: it.pitch ?? 0, ...(it.shape && it.shape !== "box" ? { shape: it.shape, sides: it.sides } : {}) };
+}
+
+/**
+ * One platform's build drawn with its u axis mapped to a lateral offset `toLateral(u)`; on
+ * a platform to the left of its track the frame is mirrored, and so is a tilt across it.
+ * An item is a box of the station vocabulary, x along the platform and z across it, which
+ * the station set meshes: the game draws an item's shapes and tilts the same way.
+ */
 function draw(s: Sketch, build: platform.PlatformBuild, toLateral: (u: number) => number, lod: boolean): void {
+  const mirror = toLateral(1) < toLateral(0) ? -1 : 1;
   const steps = lod ? LOD_STEPS : STEPS;
   for (const st of build.strips) {
     if (lod && st.detail) continue;
@@ -54,14 +73,16 @@ function draw(s: Sketch, build: platform.PlatformBuild, toLateral: (u: number) =
       s.wall(s.mat(st.material, st.color), pts, -half, half, pts.map(() => st.y0), tops);
       continue;
     }
-    s.sweep(s.mat(st.material, st.color), path(mid, st.s0, st.s1, steps), [[-half, st.y0], [half, st.y0], [half, st.y1], [-half, st.y1]]);
+    // a roof slope stands `rise` higher at u1, which is the -half side of a mirrored deck
+    const left = mirror < 0 ? st.rise ?? 0 : 0, right = mirror < 0 ? 0 : st.rise ?? 0;
+    s.sweep(s.mat(st.material, st.color), path(mid, st.s0, st.s1, steps), [[-half, st.y0 + left], [half, st.y0 + right], [half, st.y1 + right], [-half, st.y1 + left]]);
   }
   for (const it of build.items) {
     if (lod && it.detail) continue;
     const { p, yaw } = curve(it.s, toLateral(it.u));
     const mat = s.mat(it.material, it.color);
-    if (it.shape === "cylinder") s.pole(mat, p[0], p[2], it.y - it.sy / 2, it.y + it.sy / 2, it.ss / 2);
-    else s.box(mat, { cx: p[0], cy: it.y, cz: p[2], sx: it.ss, sy: it.sy, sz: it.su, yaw });
+    const b = platformItemBox(it);
+    drawStationBox(s, { ...b, cx: p[0], cz: p[2], rotX: (b.rotX ?? 0) * mirror, rotY: (b.rotY ?? 0) + yaw }, mat);
   }
 }
 

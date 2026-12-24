@@ -2,7 +2,10 @@
 // ramps every type's deck runs down to the track's base, and nothing standing on them.
 
 import { describe, expect, it } from "vitest";
+import { findCoplanarTriangles } from "../generator/coplanar.ts";
+import { platformItemBox } from "../generator/previews/platforms.ts";
 import * as platform from "../generator/sets/platform.ts";
+import { stationBoxBounds, stationBoxMesh } from "../generator/sets/station.ts";
 
 const CASES = platform.TYPES.flatMap((type) => (["side", "island"] as const).flatMap((kind) => [40, 120].map((length) => ({ type, kind, length }))));
 
@@ -96,4 +99,94 @@ describe("platform stairwells", () => {
       expect(platform.platformTriangles(build)).toBeLessThanOrEqual(platform.platformBudget(length));
     });
   }
+});
+
+describe("platform parts", () => {
+  const D = platform.DECK_HEIGHT;
+  const SIZES = platform.TYPES.flatMap((type) => [
+    ...(["side", "island"] as const).flatMap((kind) => [30, 40, 60, 90, 120, 180, 300].map((length) => ({ type, kind, length, width: platform.platformWidth(type, kind) }))),
+    ...[3, 4, 5.5, 12].map((width) => ({ type, kind: "island" as const, length: 120, width })),
+  ]);
+  type Solid = { min: number[]; max: number[]; it: platform.PlatformItem };
+  const solids = (b: platform.PlatformBuild): Solid[] => b.items.map((it) => { const [min, max] = stationBoxBounds(platformItemBox(it)); return { min, max, it }; });
+  for (const { type, kind, length, width } of SIZES) {
+    const name = `${type} ${kind} ${length} x ${width}`;
+    const build = platform.furnish(type, kind, length, width);
+    const parts = solids(build);
+    const [u0, u1] = kind === "side" ? [0, width] : [-width / 2, width / 2];
+
+    it(`${name}: no part hangs over the track or past the back`, () => {
+      for (const p of parts) {
+        expect(p.min[2]!, JSON.stringify(p.it)).toBeGreaterThanOrEqual(u0 - 1e-6);
+        expect(p.max[2]!, JSON.stringify(p.it)).toBeLessThanOrEqual(u1 + 1e-6);
+      }
+    });
+
+    it(`${name}: no post, lamp or board stands through a bench or a shelter`, () => {
+      // regression: a glass shelter's lamp stood through its bench (and an island's roof),
+      // long platforms' lamps and posts through benches, name board posts through the first one
+      const slats = parts.filter((p) => p.it.material === "bench");
+      const upright = parts.filter((p) => (p.it.material === "column" || p.it.shape === "cylinder") && p.it.sy > 0.8 && !p.it.pitch);
+      for (const a of slats) for (const b of upright) {
+        const apart = [0, 1, 2].some((i) => Math.min(a.max[i]!, b.max[i]!) - Math.max(a.min[i]!, b.min[i]!) <= 1e-6);
+        expect(apart, `${JSON.stringify(a.it)} meets ${JSON.stringify(b.it)}`).toBe(true);
+      }
+      const roofs = parts.filter((p) => p.it.material === "roof");
+      for (const r of roofs) for (const b of upright) {
+        const inside = b.min[0]! > r.min[0]! + 0.5 && b.max[0]! < r.max[0]! - 0.5 && b.max[1]! > r.max[1]! + 0.1;
+        expect(inside, `${JSON.stringify(b.it)} stands through a shelter`).toBe(false);
+      }
+    });
+
+    it(`${name}: every lamp hangs on something`, () => {
+      // regression: the heritage lanterns hung in the air 0.45 under the canopy
+      const touch = (a: Solid, b: Solid): boolean => [0, 1, 2].every((i) => Math.min(a.max[i]!, b.max[i]!) - Math.max(a.min[i]!, b.min[i]!) >= -0.02);
+      const steady = new Set(parts.filter((p) => p.min[1]! <= D + 0.02));
+      const roofs = build.strips.filter((s) => s.y0 > D + 3);
+      const underRoof = (p: Solid): boolean => roofs.some((r) => p.max[0]! > r.s0 && p.min[0]! < r.s1 && p.max[2]! > r.u0 && p.min[2]! < r.u1 && p.max[1]! >= Math.min(r.y0, r.y0 + (r.rise ?? 0)) - 0.05);
+      for (const p of parts) if (underRoof(p)) steady.add(p);
+      for (let grew = true; grew;) {
+        grew = false;
+        for (const p of parts) if (!steady.has(p) && [...steady].some((q) => touch(p, q))) { steady.add(p); grew = true; }
+      }
+      expect(parts.filter((p) => p.it.material === "lamp" && !steady.has(p)).map((p) => p.it)).toEqual([]);
+    });
+
+    it(`${name}: lays no two colours' faces in one plane`, () => {
+      // the game draws a platform's pieces exactly as given: flush faces would flicker
+      type V3 = [number, number, number];
+      const tris: Array<{ p: [V3, V3, V3]; mat: string; name: string }> = [];
+      const add = (pos: readonly number[], mat: string): void => {
+        for (let i = 0; i < pos.length; i += 9) tris.push({ p: [pos.slice(i, i + 3) as V3, pos.slice(i + 3, i + 6) as V3, pos.slice(i + 6, i + 9) as V3], mat, name: mat });
+      };
+      for (const it of build.items) add(stationBoxMesh({ ...platformItemBox(it) }).positions, `${it.material}#${it.color.join(",")}`);
+      for (const s of build.strips) {
+        if (s.slope) continue;
+        const run = s.u1 - s.u0, rise = s.rise ?? 0;
+        // (a tilted strip as the box that lies in its top and bottom planes)
+        const a = Math.atan2(rise, run);
+        add(stationBoxMesh({ cx: (s.s0 + s.s1) / 2, cy: (s.y0 + s.y1 + rise) / 2, cz: (s.u0 + s.u1) / 2, sx: s.s1 - s.s0, sy: (s.y1 - s.y0) * Math.cos(a), sz: Math.hypot(run, rise), rotX: -a, color: s.color, material: "steel" }).positions, `${s.material}#${s.color.join(",")}`);
+      }
+      const fights = findCoplanarTriangles(tris, 0.01).filter((f) => f.normal[1] > -0.99);
+      expect(fights.map((f) => `${f.materials.join(" / ")} at ${f.normal.map((v) => v.toFixed(2))} ${f.offset.toFixed(3)} (${f.area.toFixed(2)})`)).toEqual([]);
+    });
+  }
+
+  it("roofs every glass shelter, on a side platform too", () => {
+    // regression: a side platform's shelter roofs were wider than the platform and dropped
+    for (const { type, kind, length, width } of SIZES.filter((s) => s.type === "glass_shelters")) {
+      const { items } = platform.furnish(type, kind, length, width);
+      const backs = items.filter((it) => it.material === "glass" && !it.detail);
+      expect(items.filter((it) => it.material === "roof"), `${kind} ${length} x ${width}`).toHaveLength(backs.length);
+      if (length >= 40) expect(backs.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("names every platform at least once, and seats its passengers", () => {
+    for (const { type, kind, length, width } of SIZES.filter((s) => s.length >= 40)) {
+      const { items } = platform.furnish(type, kind, length, width);
+      expect(items.some((it) => it.material === "sign" && it.ss > 3), `${type} ${kind} ${length}: a name board`).toBe(true);
+      expect(items.some((it) => it.material === "bench"), `${type} ${kind} ${length}: a bench`).toBe(true);
+    }
+  });
 });
