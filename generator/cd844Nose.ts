@@ -17,6 +17,7 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { ngon } from "./meshBuilder.ts";
+import { facetMisses } from "./facetMiss.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { strokeText } from "./strokeFont.ts";
 import { block, side } from "./vehicleParts.ts";
@@ -344,6 +345,8 @@ export function placer(X: At, tris: readonly Tri[]): Place {
     const front = view === "front", q: Pt = front ? [Math.abs(p[0]), p[1]] : p, sd = front ? (p[0] < 0 ? -1 : 1) : s;
     let best: Vec3 = front ? [0, q[1], q[0]] : [q[0], q[1], BODY.W], n: Vec3 = [0, 0, 1], score = -99;
     for (const t of tris) {
+      const [a, b, c] = t.p, i = front ? 2 : 0;
+      if (facetMisses(q[0], q[1], a[i], a[1], b[i], b[1], c[i], c[1])) continue;
       const A = seen(t.p[0], view), B = seen(t.p[1], view), C = seen(t.p[2], view), all = areaOf([A, B, C]);
       if (Math.abs(all) < 1e-9) continue;
       const k1 = areaOf([A, q, C]) / all, k2 = areaOf([A, B, q]) / all, k0 = 1 - k1 - k2;

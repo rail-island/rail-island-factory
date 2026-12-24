@@ -315,6 +315,7 @@ function roof(m: MeshBuilder, l: F40Livery): void {
   });
   m.scope("exhaust", () => {
     hatch(m, "slatDark", 10.36, 11.02, 0.42, y, y + 0.16, 0.04);
+    m.emit("smoke", [X(10.69), y + 0.175, 0], 0.25);
     block(m, "exhaust", X(10.94), X(10.44), y + 0.161, y + 0.175, -0.3, 0.3);
   });
   m.scope("fans", () => { for (const d of [9.33, 12.04, 13.48, 14.93]) m.scope("fan", () => fan(m, d, 0.66, l.roof === "roofBlack" ? "roofBlack" : "silverSeam")); });

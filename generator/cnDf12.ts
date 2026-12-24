@@ -422,6 +422,7 @@ function longHood(m: MeshBuilder, l: Df12Livery): void {
     // the two exhausts and the hatches with their lifting loops
     for (const x of [-2.4, 1.5]) {
       block(m, "hoodRoof", x - 0.8, x + 0.8, TOP, TOP + 0.05, -0.55, 0.55);
+      m.emit("smoke", [x, TOP + 0.205, 0], 0.16);
       block(m, "exhaust", x - 0.38, x + 0.38, TOP + 0.05, TOP + 0.2, -0.24, 0.24);
       block(m, "shutterBack", x - 0.3, x + 0.3, TOP + 0.2, TOP + 0.205, -0.16, 0.16);
     }

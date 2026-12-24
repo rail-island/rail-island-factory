@@ -15,6 +15,7 @@
 // above [z, d] or from ahead [z, y], cut into the skin's own triangles, so no paint lies on paint.
 
 import { ngon, type MeshBuilder } from "./meshBuilder.ts";
+import { facetMisses } from "./facetMiss.ts";
 import type { Vec3 } from "./meshCore.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { edgeAt } from "./seriesCab.ts";
@@ -345,9 +346,10 @@ export function placer(X: At): (view: "side" | "top", p: Pt, s: number, proud: n
   const tris = halfSkin().filter((q) => !q.under).map((q) => q.t);
   return (view, p, s, proud) => {
     // from above the other half is the mirror of this one
-    const flip = view === "top" && p[0] < 0, q: Pt = flip ? [-p[0], p[1]] : p, side = flip ? -s : s, height: 1 | 2 = view === "top" ? 1 : 2;
+    const flip = view === "top" && p[0] < 0, q: Pt = flip ? [-p[0], p[1]] : p, side = flip ? -s : s, height: 1 | 2 = view === "top" ? 1 : 2, [i, j] = AXES[view];
     let best: Vec3 = [view === "top" ? q[1] : q[0], 0, 0], n: Vec3 = [0, 1, 0], top = -9;
     for (const [a, b, c] of tris) {
+      if (facetMisses(q[0], q[1], a[i], a[j], b[i], b[j], c[i], c[j])) continue;
       const A = seen(a, view), B = seen(b, view), C = seen(c, view), all = areaOf([A, B, C]);
       if (Math.abs(all) < 1e-9) continue;
       const k1 = areaOf([A, q, C]) / all, k2 = areaOf([A, B, q]) / all, k0 = 1 - k1 - k2;

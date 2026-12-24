@@ -13,7 +13,9 @@
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
-import { CabNose, type NoseLayer, type Pt } from "./cabNose.ts";
+import { CabNose, type NoseLayer, type NoseScan, type Pt } from "./cabNose.ts";
+import { buildCache } from "./buildCaches.ts";
+import { NATIVE } from "./nativeTarget.ts";
 import { edgeAt } from "./seriesCab.ts";
 import { patch, skinLine, smooth } from "./ice1Face.ts";
 
@@ -70,13 +72,17 @@ export function flankHalf(d: number, y: number): number {
 }
 /** The same surface as the depth behind the tip plane at (lat, y). */
 export function noseDepth(lat: number, y: number): number {
-  const z = Math.abs(lat);
-  let lo = centre(y), hi: number = ICE2_NOSE.join;
+  const z = Math.abs(lat), c = centre(y);
+  let lo = c, hi: number = ICE2_NOSE.join;
   if (z < 1e-9) return lo;
-  if (z >= ice2Half(y)) return hi;
+  const half = ice2Half(y);
+  if (z >= half) return hi;
+  // flankHalf(mid, y) with what depends on y alone worked out once, not at each of the 32 halvings
+  const amount = AMOUNT(y), turn = Math.max(0.02, Math.min(TURN(y), ICE2_NOSE.join - c)), power = 1 / POWER(y);
   for (let k = 0; k < 32; k++) {
     const mid = (lo + hi) / 2;
-    if (flankHalf(mid, y) < z) lo = mid;
+    const w = mid >= ICE2_NOSE.join ? half : mid <= c ? 0 : half * (1 - amount * (1 - TAPER(mid))) * (1 - (1 - Math.min(1, (mid - c) / turn)) ** 2) ** power;
+    if (w < z) lo = mid;
     else hi = mid;
   }
   return (lo + hi) / 2;
@@ -182,11 +188,20 @@ function sideWindow(m: MeshBuilder, skin: Ice2Skin, s: number): void {
   sheet("cabGlass", mull + 0.012, b[0] - g, g, 0.023);
 }
 
+/** The head's and the apron's scans: the two ends differ in neither, only in where their tip stands (cabNose.ts, NoseScan). */
+const SCANS = buildCache<string, NoseScan>();
+function scanOf(key: string): NoseScan {
+  let scan = SCANS.get(key);
+  if (!scan) SCANS.set(key, (scan = { memo: new Map(), scanCols: new Map() }));
+  return scan;
+}
+
 /** Draws the head of `end` from the tip at model x `tip` back to the join, with everything standing on it. */
 export function drawIce2Nose(m: MeshBuilder, tip: number, end: Ice2End): void {
   const N = ICE2_NOSE;
   // two bodies meeting at the sill: the head back to the join, under it the apron back to the bogie
   const part = (rows: number[], half: Pt[], joinBack: Pt[] | undefined, paint: NoseLayer[]): CabNose => new CabNose(m, {
+    ...(NATIVE ? {} : { shared: scanOf(joinBack ? "apron" : "head") }),
     e: 1, xTip: tip, dJoin: joinBack ? N.apron : N.join, ...(joinBack ? { joinBack } : {}), dSide: 0.5,
     profile: rows.map((y): Pt => [y, centre(y)]), half,
     corner: rows.map((y): Pt => [y, (0.3 + 0.5 * AMOUNT(y)) * edgeAt(half, y)]), cornerDepth: rows.map((y): Pt => [y, (joinBack ? edgeAt(joinBack, y) : N.join) - centre(y)]),

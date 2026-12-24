@@ -103,6 +103,7 @@ function roofGear(m: MeshBuilder): void {
   });
   // the exhaust's mushroom behind cab 1 and the low silencer box running to the hood
   m.scope("exhaust", () => {
+    m.emit("smoke", [-5.06, 4.31, 0], 0.13);
     m.prism("gearDark", ngon(14, 0.13, 0, -5.06, 0), 4.05, 4.22);
     m.loft("gearDark", ngon(14, 0.19, 0, -5.06, 0), 4.22, ngon(14, 0.13, 0, -5.06, 0), 4.31);
     block(m, "roofNavy", -4.78, -3.1, 4.05, 4.215, -0.4, 0.4);

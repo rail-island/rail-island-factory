@@ -27,6 +27,17 @@ describe.each(["redWhite", "blue", "wag9"])("IR WAP-7 / WAG-9 %s", (livery) => {
     expect(m.triangleCount()).toBeLessThanOrEqual(16000);
   });
 
+  // Once drawn at the real 1,676 mm gauge, outside the rails of the game's track.
+  it("runs on the game's standard-gauge wheelset", () => {
+    const tyres = nodes.filter((n) => n.material === "tyre");
+    expect(tyres.length).toBeGreaterThan(0);
+    for (const n of tyres) {
+      const z = [Math.abs(n.min![2]!), Math.abs(n.max![2]!)].sort((a, b) => a - b);
+      expect(z[0]).toBeCloseTo(0.665, 4);
+      expect(z[1]).toBeCloseTo(0.8, 4);
+    }
+  });
+
   it("has a narrow upright cab window close in front of the door", () => {
     for (const side of ["right-side", "left-side"]) {
       const w = box(new RegExp(`^sides/${side}/front-cab/window/`), "glass"), d = box(new RegExp(`^sides/${side}/front-cab/door/window/`), "glass");

@@ -81,9 +81,9 @@ function split(poly: readonly Pt[], a: Pt, b: Pt): [Pt[], Pt[]] {
   return [left, right];
 }
 
+const same = (a: Pt, b: Pt): boolean => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
 /** Two convex pieces with a common edge as one, or null where the whole would not stay convex. */
 function joinPair(p: readonly Pt[], q: readonly Pt[]): Pt[] | null {
-  const same = (a: Pt, b: Pt): boolean => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
   for (let i = 0; i < p.length; i++) for (let j = 0; j < q.length; j++) {
     if (!same(p[i]!, q[(j + 1) % q.length]!) || !same(p[(i + 1) % p.length]!, q[j]!)) continue;
     const ring: Pt[] = [];
@@ -102,11 +102,17 @@ function joinPair(p: readonly Pt[], q: readonly Pt[]): Pt[] | null {
 /** Convex pieces joined while they stay convex: fewer triangles for the same field. */
 function joined(pieces: readonly Pt[][]): Pt[][] {
   const out = pieces.map((p) => [...p]);
+  // each piece's number, and the pairs known not to join: the search starts over after every join
+  const ids = out.map((_, i) => i), apart = new Set<number>(), most = 2 * out.length + 1;
+  let next = out.length;
   for (let again = true; again;) {
     again = false;
     for (let i = 0; i < out.length && !again; i++) for (let j = i + 1; j < out.length && !again; j++) {
+      const pair = ids[i]! * most + ids[j]!;
+      if (apart.has(pair)) continue;
       const r = joinPair(out[i]!, out[j]!);
-      if (r) { out[i] = r; out.splice(j, 1); again = true; }
+      if (r) { out[i] = r; ids[i] = next++; out.splice(j, 1); ids.splice(j, 1); again = true; }
+      else apart.add(pair);
     }
   }
   return out;

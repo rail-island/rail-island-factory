@@ -4,7 +4,7 @@
 `build(THREE)` returns a `THREE.Group`; how it is bundled, what it contains, how it relates to the build's
 in-memory GLB, and the measured sizes.
 **Code** - `generator/jsModel.ts`, `generator/threeBuilder.ts`, `generator/meshCore.ts`, `generator/passengerHints.ts`,
-`generator/generate.ts` (`generateJsModels`), `generator/buildCaches.ts`, `test/jsModel.test.ts`
+`generator/generate.ts` (`generateJsModels`), `generator/buildCaches.ts`, `generator/facetMiss.ts`, `test/jsModel.test.ts`
 **See also** - [loads.md](loads.md), [vehicle-rig.md](vehicle-rig.md), [parameters.md](parameters.md), [export.md](export.md), [skyscrapers.md](skyscrapers.md), [vehicles.md](vehicles.md),
 [../site/catalog-site.md](../site/catalog-site.md)
 
@@ -127,6 +127,18 @@ unchanged. `releaseCaches()` empties every cache the module keeps; later builds 
 to the same bytes. A host that imports design after design in one process - the game's asset build, which can
 never unload a module - calls it when it is done with a design. Held to the end, the 84 bundles with cab faces
 each kept up to 48 skins and scans, about 2 GB in all, and ran the game's CI build out of memory.
+
+## Build time
+
+The game builds these modules while the player waits, so a design keeps its build short. What made designs slow,
+and the way out that keeps every byte:
+
+- **A search per surface point** (a nose's depth found by bisection): work out what depends on the height alone
+  once, before the search (`deIce2Nose.ts` `noseDepth`), and never nest one search in another (`esS102.ts` `latAt`).
+- **Every facet tried for every point** of a decal laid on a nose: skip the facets whose bounding box misses it
+  first (`generator/facetMiss.ts`, `test/facetMiss.test.ts`).
+- **The same head drawn twice**: share its scan (`NoseScan`, `cabNose.ts`).
+- **Pairs tried again after every join**: remember the ones that failed (`atWestbahnKissPaint.ts` `joined`).
 
 ## Sizes
 

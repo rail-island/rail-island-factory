@@ -21,6 +21,7 @@
 // ahead [z, y], cut into the skin's own triangles, so no paint lies on paint.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
+import { facetMisses } from "./facetMiss.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { lerp, type Pt } from "./sliceLoft.ts";
 import { block, side } from "./vehicleParts.ts";
@@ -277,9 +278,10 @@ export function painted(m: MeshBuilder, X: At, tris: readonly Tri[], list: reado
 /** Places on the skin's flat facets: seen from the side at (d, y) on side s, or from ahead at (z, y), `proud` off them. */
 export function placer(X: At, tris: readonly Tri[]): (view: "side" | "front", p: Pt, s: number, proud: number) => Vec3 {
   return (view, p, s, proud) => {
-    const flip = view === "front" && p[0] < 0, q: Pt = flip ? [-p[0], p[1]] : p, on = flip ? -s : s;
+    const flip = view === "front" && p[0] < 0, q: Pt = flip ? [-p[0], p[1]] : p, on = flip ? -s : s, i = view === "side" ? 0 : 2;
     let best: Vec3 = [view === "side" ? q[0] : 0, q[1], view === "side" ? 0 : q[0]], n: Vec3 = [view === "side" ? 0 : -1, 0, view === "side" ? 1 : 0], top = -9;
     for (const [a, b, c] of tris) {
+      if (facetMisses(q[0], q[1], a[i], a[1], b[i], b[1], c[i], c[1])) continue;
       const A = seen(a, view), B = seen(b, view), D = seen(c, view), all = areaOf([A, B, D]);
       if (Math.abs(all) < 1e-9) continue;
       const k1 = areaOf([A, q, D]) / all, k2 = areaOf([A, B, q]) / all, k0 = 1 - k1 - k2;

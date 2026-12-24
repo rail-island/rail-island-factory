@@ -454,6 +454,7 @@ function roof(m: MeshBuilder, look: Look): void {
   });
   m.scope("exhausts", () => {
     for (const [x, k] of [[-4.08, -1], [-3.42, 1]] as P2[]) {
+      m.emit("smoke", look.hoods ? [x + k * 0.06, 4.52, 0] : [x, 4.2, 0], 0.19);
       if (!look.hoods) { m.loft("exhaust", rect(x - 0.2, -0.2, x + 0.2, 0.2).reverse() as Ring, 4.1, rect(x - 0.19, -0.19, x + 0.19, 0.19).reverse() as Ring, 4.2); continue; }
       // a square stack flaring away from its twin, open at the top
       const foot = [x - 0.17, x + 0.17], head = k > 0 ? [x - 0.2, x + 0.32] : [x - 0.32, x + 0.2], w0 = 0.16, w1 = 0.24, y0 = CROWN, y1 = 4.52;

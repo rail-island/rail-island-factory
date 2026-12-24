@@ -702,8 +702,8 @@ function bogie(m: MeshBuilder, e: number): void {
         const axle = ngon(6, 0.09, 0, x, ay);
         m.sweep("steel", "z", axle, -0.85, axle, 0.85, false);
         for (const s of [-1, 1]) {
-          sweepZ(m, "tyre", ngon(K, R, 0, x, ay), side(s, 0.77, 0.905));
-          surfaceDecal(m, "wheel", (u, y, d) => [u, y, s * (0.905 + d)], [0, 0, s], [ngon(10, R * 0.8, 0, x, ay)], 0.004);
+          sweepZ(m, "tyre", ngon(K, R, 0, x, ay), side(s, 0.665, 0.8)); // the game's standard-gauge wheelset, not the real 1,676 mm
+          surfaceDecal(m, "wheel", (u, y, d) => [u, y, s * (0.8 + d)], [0, 0, s], [ngon(10, R * 0.8, 0, x, ay)], 0.004);
           m.scope("axle box", () => {
             // the box with its wing under each spring, and the round cover
             const wing: Ring = [[x - 0.44, 0.44], [x - 0.24, 0.3], [x + 0.24, 0.3], [x + 0.44, 0.44], [x + 0.44, 0.52], [x + 0.2, 0.8], [x - 0.2, 0.8], [x - 0.44, 0.52]];
