@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-hxd2.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-df4.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -248,43 +248,13 @@ the published figures. Drawn as SS4 1072 (sections 1072A and 1072B).
 
 ## The CR DF4 Dongfeng's body
 
-`generator/cnDf4.ts`, its own LocoSpec on the box locomotive kit (unchanged), drawn as the
-common DF4B and measured from the works drawing and the photographs in `assets/cr-df4/`
-(SOURCES.md; units 1787 and 2480 carry the two liveries' numbers).
-
-- **Size.** 21.1 m over the coupler centres, bogie centres 12.0 m, 2 x 1.8 m bogie
-  wheelbase, 1.05 m wheels; the roof's top 4.47 m, the headlight 4.64 m, the radiator's
-  railing 4.86 m. The real body is 3.309 m wide; it is drawn 3.2 m wide so the handrails stay
-  within the US gauge's 3.3 m (`loadingGauge: "us"`, as the HXN5; the UIC gauge's 4.7 m is
-  lower than the DF4's 4.755 m).
-- **Cab ends.** A full-width carbody with a cab at each end. The face leans back 6 cm from
-  the shell's foot (1.15 m) to the windscreens' sill at 2.95 m, the two big windscreens
-  (3.0 - 3.72 m, 1.02 m wide each) 0.24 m more to their head, then the cab roof's brow rises
-  back to the roof 1.0 m behind the foot. In plan the face is flat across the windscreens
-  and its corners round back 0.36 m to the side. On the brow the round headlight housing
-  (0.44 m across) with two horns behind it; a silver twin-lamp box (white outboard, red
-  inboard) either side at 2.27 - 2.47 m; a small grille under the emblem; the number plate
-  on the broad lower band. Below the body the grey apron, the red plough with three rows of
-  slots and the automatic coupler at 0.88 m (drawn as the kit's centre coupler; no buffers).
-- **Livery.** The stripe's "V" on both faces: level with the side stripe (3.03 - 3.15 m) at
-  the corners, falling to its fork at 2.12 m under the CR emblem (a white ring over the
-  rail's section). The broad lower band (1.39 - 1.62 m) wraps round the cab's corners and
-  narrows to the side's lower stripe (1.45 - 1.57 m) 1.45 m behind the face. `green`: dark
-  green, yellow stripes, grey roof, dark running gear (DF4B 1787). `orangeWhite` (kept as
-  the saved key, retitled "Orange": the real livery has no white): orange-red with yellow
-  stripes, light grey roof, apron and running gear (DF4B 2480).
-- **Sides** (from the No. 2, +x, cab; DF4B 9221 by a projective fit; both sides alike, the
-  far side not photographed): the cab's side window (0.55 - 1.2 m behind the face) and door
-  (1.45 - 2.05 m); the cooling room's four louvred panels over four tall louvres (2.4 - 7.4 m;
-  every louvre painted in the body colour, the gaps between its slats a darker shade);
-  two windows over small louvres (8.1 - 10.7 m); the side door (11.05 - 11.6 m); two small
-  low windows (12.2 - 13.7 m); two windows over louvres toward the No. 1 cab (15.05 - 17.2 m);
-  the cab door and window mirrored at the No. 1 end. The running number painted on the cab
-  sides (digits only: the plates' "东风4" characters are not drawn).
-- **Roof.** The radiator frame over the cooling room with its two fan discs and a railing,
-  the two exhaust stacks over the engine and a low box over the No. 1 end.
-- **Distant model.** The kit's box locomotive LOD from the same tables and paint (98
-  triangles); the pilots, lamp boxes and headlights are left out.
+`generator/cnDf4.ts` (machine room, roof, liveries), `cnDf4Cab.ts` (cab) and `cnDf4Gear.ts` (running gear): the
+common **DF4B**, measured in one frame through cameras fitted to five photographs (`assets/cr-df4/`; the tables stand
+in the modules). `green` is DF4B 1787, `orangeWhite` ("Orange") DF4B 2480; they differ in the openings beside the room
+door, the shutters and the resistor housing. The early DF4's grille under the emblem is not drawn. The body is 3.2 m
+wide (really 3.309 m) so its handrails stay in the 3.3 m US gauge. One curved skin (`onCab`) carries the swept V, the
+belt, the quarter window and the lettering round the corner under an overhanging dome. The far side, never
+photographed, is drawn alike. About 15,700 triangles; the distant model, still the box kit's from the same tables, 98.
 
 ## The DF11's body
 
