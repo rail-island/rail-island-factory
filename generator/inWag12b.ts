@@ -1,80 +1,88 @@
 // The WAG-12B (Alstom Prima T8, Madhepura): two single-cab Bo-Bo sections
 // coupled back to back, each a section of an articulated vehicle (articulate,
 // tramKit.ts) hinged at the coupling plane between them, the gap covered by the
-// narrow bellows duct the photographs show. Each section is drawn here from the
-// Czech electric kit's pieces (czElectricKit.ts: surface panels, bogies,
-// pantograph, insulators) on its own loft: the cab end raked back to its roof,
-// its corners chamfered, the inner end flat. The face: the black mask round the
-// two guarded windscreens with its vee-shaped lower edge, the light-blue nose
-// block with the twin headlamps, the black lamp pods at the corners, the black
-// buffer beam with the buffers and the centre coupler, the deep light-blue
-// plough. The sides: the black mask over the cab door and side window, the
-// light-blue chevrons at the inner end, the louvre and the tall black hatch,
-// the lettering. The roof: one single-arm pantograph per section 4.5 m from the
-// joint (the rear one raised), the cab's air-conditioning unit with the
-// headlamp and horn, the roof hatches.
-// Measured on the photographs of assets/ir-wag12b/ (SOURCES.md); figures from
-// the class's published data (38.4 m over couplers, 3.215 m wide, pivots 10.2 m,
+// narrow bellows duct the photographs show. The rear section is the front one
+// turned about the coupling plane, so everything is point-symmetric.
+//
+// What names it: the upright blue face under a windscreen raked half a metre
+// back, one stone guard over both screens, the black mask with its vee-shaped
+// foot, the trapezoid lamp panel with the class on its left and the number on
+// its right, the black lamp pods wrapped round the corners; the upright plough
+// right across the front with its deep vee notch behind buffers and coupler,
+// closed to the frame by drilled side plates; the light-blue bands and chevrons
+// on the long blue sides, "Bharatiya Rail" on one and "INDIAN RAILWAYS" on the
+// other; bogies hung on a deep dished cradle with two round holes.
+//
+// Measured by camera fits (mean error 1.3 px) on the photographs of
+// assets/ir-wag12b/ (SOURCES.md): 60051 three-quarter (the unit drawn), 60185
+// from the side, 60222 head-on (142 px/m), 60227 at the joint; figures from the
+// class's published data (38.4 m over couplers, 3.215 m wide, pivots 10.2 m,
 // bogie wheelbase 2.6 m, wheels 1,250 mm, pantographs 9.0 m apart).
 // See docs/models/india-trains.md.
 
 import { MeshBuilder, ngon, type MaterialSpec, type Ring } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
-import {
-  KIT_PALETTE, bogie, c, insulator, kinks, lerpTable, numberOn, onEnd, onSide, rect, roundRect, singleArm, surfacePanel,
-  type Place, type ShellSpec,
-} from "./czElectricKit.ts";
-import { block } from "./vehicleParts.ts";
-import { tubeX, type Band } from "./cd163.ts";
-import { centreCoupler, enumParam } from "./emuParts.ts";
+import { KIT_PALETTE, c, insulator, kinks, lerpTable, onEnd, onSide, rect, roundRect, singleArm, surfaceDecal, surfacePanel, sweepZ, type Place, type ShellSpec } from "./czElectricKit.ts";
+import { block, side } from "./vehicleParts.ts";
+import type { Band } from "./cd163.ts";
+import { enumParam } from "./emuParts.ts";
 import { articulate } from "./tramKit.ts";
-import { letters, wordWidth } from "./letters.ts";
+import { bharatiyaRail, boldText } from "./inWag12bText.ts";
 import { fitLod, lodBogie, lodRoofBox, lodSideBox, type LodPart, type LodShell } from "./lodKit.ts";
 
 // --- measures (m), section 0: the front section, its cab at +x -------------------------
 
 /** Half the length over the couplers (38.4 m). */
 const HALF = 19.2;
-/** The cab end's buffer beam; the buffers stand 0.6 m proud of it. */
-const N = 18.6;
+/** The face; the buffer heads stand 0.29 m proud of it, the coupler 0.52 m. */
+const N = 18.68;
 /** The inner end: the bodies stand 1.0 m apart. */
 const XI = 0.5;
-/** The coupling plane between the sections and its height. */
+/** Where the machine room's roof and bands stop at the cab. */
+const CAB = 15.78;
+/** The coupling's height at the joint, and that of the buffers. */
 const HINGE_Y = 1.105;
+const BUFFER_Y = 1.07;
 const W = 1.6;
-const Y0 = 1.45;
-const ROOF = 4.02;
-/** The half width by height: upright sides, the roof's rounded shoulders. */
-const HW: ReadonlyArray<readonly [number, number]> = [[Y0, W], [3.72, W], [3.9, W - 0.14], [ROOF, W - 0.45]];
-/** The cab end's centre line [y, x]: the beam upright, the face leaning back above the nose block, the windscreen raked to the roof. */
-const TIP: ReadonlyArray<readonly [number, number]> = [[Y0, N], [1.6, N], [2.33, N - 0.04], [2.62, N - 0.1], [3.65, N - 0.42], [3.85, N - 0.62], [ROOF, N - 1.0]];
-/** The cab end's plan at half width w: nearly flat, the corners chamfered. */
-const endPlan = (_y: number, w: number): ReadonlyArray<readonly [number, number]> => [[0, 0], [w * 0.6, 0.03], [w * 0.9, 0.16], [w, 0.36]];
-/** Bogie centres 10.2 m apart about the body's middle, axles 2.6 m apart, wheels 1,250 mm. */
-const MID = (XI + N) / 2;
+/** The frame's foot, its light ledge, the blue's foot, the light band's top. */
+const Y0 = 1.17, LEDGE = 1.55, BLUE = 1.62, FOOT = 1.81;
+/** The windscreen mask's foot, where the rake starts. */
+const MASK = 2.74;
+/** The dark field's top on the machine room, the black gutter over the light band. */
+const FIELD = 3.45, GUTTER = 3.62;
+/** The mask's head on the face and on the cab side, the brow's upper edge. */
+const HEAD = 3.7, SIDE_HEAD = 3.65, BROW = 3.76;
+/** The machine room's roof and the cab's plateau. */
+const ROOF = 3.93, CROWN = 4.05;
+const HW: ReadonlyArray<readonly [number, number]> = [[Y0, W], [BROW, W], [CROWN, 0.67]];
+/** The face's centre line [y, x]: upright, the windscreen raked 0.46 m, the brow back to the plateau. */
+const TIP: ReadonlyArray<readonly [number, number]> = [[Y0, N], [MASK, N], [HEAD, N - 0.46], [BROW, N - 0.47], [CROWN, N - 0.8]];
+/** The corners' setback behind the face. */
+const SETBACK: ReadonlyArray<readonly [number, number]> = [[Y0, 0.25], [MASK, 0.25], [HEAD, 0.34], [BROW, 0.34], [CROWN, 0.1]];
+/** The face in plan: flat to 1.28 m, then a rounded corner. */
+function endPlan(y: number, w: number): ReadonlyArray<readonly [number, number]> {
+  const s = lerpTable(SETBACK, y);
+  return [[0, 0], [w * 0.8, s * 0.12], [w * 0.9, s * 0.28], [w * 0.97, s * 0.6], [w, s]];
+}
+/** Bogie centres 10.2 m apart, axles 2.6 m apart, wheels 1,250 mm. */
+const MID = 9.55;
 const PIVOT = 5.1, HALF_BASE = 1.3, WHEEL_R = 0.625;
 /** Pantograph shoe centres 9.0 m apart: 4.5 m from the coupling plane. */
 const PANTO_X = 4.5;
-/** The windscreens: sill, head, inner and outer edges. */
-const SCREEN = { y: [2.76, 3.62] as const, z: [0.07, 1.3] as const };
-/** The light-blue line along the side's foot. */
-const FOOT_LINE = 1.53;
-/** The roof's dark grey from the shoulder up. */
-const ROOF_LINE = 3.86;
 
 // --- livery ---------------------------------------------------------------------------------
 
-interface Livery { title: string; number: string; body: string; face: string; light: string }
+interface Livery { title: string; number: string; railway: string; shed: string; body: string; face: string; light: string }
 
 /**
  * The key is stored in saved maps: never rename it. Every photographed unit
- * (60051, 60185, 60222, 60227) wears the blue scheme: a mid-blue body, the
- * light-blue face, plough and chevrons, the dark grey frame and roof. The
- * single livery is not a parameter, so its title is not exported.
+ * wears the blue scheme; this is 60051, photographed at Samalkot: a bright blue
+ * side hardly darker than the face, the lighter bands and chevrons. The single
+ * livery is not a parameter, so its title is not exported.
  */
 const LIVERIES: Record<string, Livery> = {
-  greyRed: { title: "IR blue", number: "60185", body: "#1f63c9", face: "#3b98e3", light: "#4ea6ea" },
+  greyRed: { title: "IR blue", number: "60051", railway: "N.RLY", shed: "SRE", body: "#4097ec", face: "#3ba0f0", light: "#5fbcf8" },
 };
 
 export const WAG12B_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(LIVERIES).map(([k, v]) => [k, v.title])))];
@@ -83,76 +91,82 @@ const livery = (v?: ParamValues): Livery => LIVERIES[resolveParams(WAG12B_PARAMS
 function palette(l: Livery): Record<string, MaterialSpec> {
   return {
     ...KIT_PALETTE,
-    body: c(l.body, 0.45), face: c(l.face, 0.45), light: c(l.light, 0.45),
-    roof: { color: "#45484c", roughness: 0.75 }, frame: c("#33363a", 0.7), mask: c("#17181a", 0.5),
-    ac: c("#c9cccd", 0.5), plate: c("#3a3b3d", 0.6), bellows: c("#1b1c1e", 0.9),
-    saffron: c("#f08a24"), green: c("#138a36"), navy: c("#1d2b7a"), jumper: c("#9c3b22", 0.6),
+    body: c(l.body, 0.45), face: c(l.face, 0.45), light: c(l.light, 0.45), inner: c("#2f86cf", 0.5),
+    roof: { color: "#5b5d5f", roughness: 0.8 }, roofLight: { color: "#8d8d8a", roughness: 0.8 }, gutter: c("#26282a", 0.7),
+    frame: c("#46484a", 0.7), ledge: c("#9c9f9f", 0.6), mask: c("#26272a", 0.5), seam: c("#164a80", 0.6), hatch: c("#303235", 0.8),
+    ac: c("#d6d3c8", 0.6), bellows: c("#1b1c1e", 0.9), guard: c("#74787c", 0.5), rail: c("#aeb3b7", 0.4),
+    saffron: c("#ee7a28"), green: c("#138a36"), navy: c("#1d2b7a"), jumper: c("#a4452f", 0.6), busbar: c("#d0d2cd", 0.5),
+    cradle: c("#75685a", 0.85), gear: c("#2e3032", 0.85), gearLight: c("#55585a", 0.8), cabinet: c("#6d7376", 0.6), ochre: c("#b98f4e", 0.7),
+    coil: c("#4b4a47", 0.7), insulator: c("#8b8175", 0.5), head: c("#404347", 0.6), iron: c("#4d4740", 0.7),
   };
 }
 
-const SIDE: Band[] = [[Y0, FOOT_LINE, "light"], [FOOT_LINE, ROOF_LINE, "body"], [ROOF_LINE, 9, "roof"]];
-const END: Band[] = [[Y0, 1.6, "mask"], [1.6, 9, "face"]];
-const INNER: Band[] = [[Y0, ROOF_LINE, "light"], [ROOF_LINE, 9, "roof"]];
+const CAB_SIDE: Band[] = [[Y0, LEDGE, "frame"], [LEDGE, BLUE, "ledge"], [BLUE, FOOT, "light"], [FOOT, SIDE_HEAD, "body"], [SIDE_HEAD, 9, "light"]];
+const SIDE: Band[] = [[Y0, LEDGE, "frame"], [LEDGE, BLUE, "ledge"], [BLUE, FOOT, "light"], [FOOT, FIELD, "body"], [FIELD, GUTTER, "light"], [GUTTER, BROW, "gutter"], [BROW, 9, "roof"]];
+const END: Band[] = [[Y0, BLUE, "mask"], [BLUE, MASK, "face"], [MASK, HEAD, "mask"], [HEAD, 9, "face"]];
+const INNER: Band[] = [[Y0, BLUE, "frame"], [BLUE, GUTTER, "inner"], [GUTTER, BROW, "gutter"], [BROW, 9, "roof"]];
 
+const VB = kinks(TIP, HW);
 /** The placement spec of the cab end and the sides (its rear end is never drawn from it). */
 const SP: ShellSpec = {
-  heights: kinks(TIP, HW),
+  heights: VB,
   tip: (y) => lerpTable(TIP, y),
   hw: (y) => lerpTable(HW, y),
   endPlan: (y) => endPlan(y, lerpTable(HW, y)),
   side: SIDE, end: END, corner: "end", roof: "roof",
 };
-const VB = kinks(TIP, HW);
 
 // --- the shell ------------------------------------------------------------------------------
 
-type Region = "end" | "side" | "inner";
+type Region = "end" | "cab side" | "side" | "inner";
+const PAINT: Record<Region, readonly Band[]> = { end: END, "cab side": CAB_SIDE, side: SIDE, inner: INNER };
 
-/** The section's ring at height y, counter-clockwise from above: the cab end's centre, its -z corner, the inner end, the +z corner. */
+/** The section's ring at height y, from the face's centre by its -z corner and the inner end to the +z corner; each point's region is that of the edge it starts. */
 function ring(y: number): Array<{ x: number; z: number; region: Region }> {
   const tip = lerpTable(TIP, y), w = lerpTable(HW, y);
   const plan = endPlan(y, w);
   const out: Array<{ x: number; z: number; region: Region }> = [];
   const n = plan.length - 1;
-  for (let i = 0; i <= n; i++) out.push({ x: tip - plan[i]![1], z: -plan[i]![0], region: i === n ? "side" : "end" });
-  out.push({ x: XI, z: -w, region: "inner" }, { x: XI, z: w, region: "side" });
+  for (let i = 0; i <= n; i++) out.push({ x: tip - plan[i]![1], z: -plan[i]![0], region: i === n ? "cab side" : "end" });
+  out.push({ x: CAB, z: -w, region: "side" }, { x: XI, z: -w, region: "inner" }, { x: XI, z: w, region: "side" }, { x: CAB, z: w, region: "cab side" });
   for (let i = n; i >= 1; i--) out.push({ x: tip - plan[i]![1], z: plan[i]![0], region: "end" });
   return out;
 }
 
 const bandAt = (bands: readonly Band[], y: number): string => (bands.find(([a, b]) => y >= a && y < b) ?? bands[bands.length - 1]!)[2];
 
-/** Lofts the section's body between its rings, each face painted by its region's bands, and caps the roof. */
+/** The body up to the brow as one closed skin, each region in its bands; over it the machine room's low roof and the cab's hipped one. */
 function shell(m: MeshBuilder): void {
-  const hs = new Set<number>(VB);
-  for (const bands of [SIDE, END, INNER]) for (const [a, b] of bands) for (const h of [a, b]) if (h > Y0 && h < ROOF) hs.add(h);
+  const hs = new Set<number>(VB.filter((h) => h <= BROW));
+  for (const bands of [SIDE, CAB_SIDE, END, INNER]) for (const [a, b] of bands) for (const h of [a, b]) if (h > Y0 && h < BROW) hs.add(h);
   const heights = [...hs].sort((a, b) => a - b);
   for (let i = 1; i < heights.length; i++) {
     const [ya, yb] = [heights[i - 1]!, heights[i]!];
     const [lo, hi] = [ring(ya), ring(yb)];
-    const ym = (ya + yb) / 2;
     for (let j = 0; j < lo.length; j++) {
       const k = (j + 1) % lo.length;
       const reg = lo[j]!.region;
-      const mat = bandAt(reg === "side" ? SIDE : reg === "end" ? END : INNER, ym);
-      const a: Vec3 = [lo[j]!.x, ya, lo[j]!.z], b: Vec3 = [lo[k]!.x, ya, lo[k]!.z];
-      const cc: Vec3 = [hi[k]!.x, yb, hi[k]!.z], d: Vec3 = [hi[j]!.x, yb, hi[j]!.z];
-      // outward: away from the section's axis
-      const out = (p: Vec3, q: Vec3, r: Vec3) => {
-        const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
-        const nn = [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
-        if (Math.hypot(nn[0]!, nn[1]!, nn[2]!) < 1e-9) return;
-        const cx = (p[0] + q[0] + r[0]) / 3 - MID, cz = (p[2] + q[2] + r[2]) / 3;
-        if (nn[0]! * cx + nn[2]! * cz >= 0) m.tri(mat, p, q, r);
-        else m.tri(mat, p, r, q);
-      };
-      m.scope(reg === "side" ? `side ${a[2] + b[2] > 0 ? "right" : "left"}` : reg === "end" ? "cab end" : "inner end", () => {
-        out(a, b, cc);
-        out(a, cc, d);
-      });
+      const mat = bandAt(PAINT[reg], (ya + yb) / 2);
+      const a: Vec3 = [lo[j]!.x, ya, lo[j]!.z], b: Vec3 = [lo[k]!.x, ya, lo[k]!.z], q: Vec3 = [hi[k]!.x, yb, hi[k]!.z], d: Vec3 = [hi[j]!.x, yb, hi[j]!.z];
+      const n: Vec3 = [-(b[2] - a[2]), 0, b[0] - a[0]];
+      m.scope(`${reg} ${a[2] + b[2] > 0 ? "right" : "left"}`, () => m.facets(mat, [a, b, q, a, q, d], n));
     }
   }
-  m.scope("roof", () => m.cap("roof", ring(ROOF).map((p) => [p.x, p.z] as [number, number]), ROOF));
+  m.cap("underframe", ring(Y0).map((p) => [p.x, p.z] as [number, number]), Y0, false);
+  m.scope("roof", () => {
+    const sec = (w: number): Ring => [[CAB + 0.03, w], [CAB + 0.03, -w], [XI, -w], [XI, w]];
+    m.loft("roof", sec(W), BROW, sec(1.0), ROOF);
+  });
+  m.scope("cab roof", () => {
+    const cabRing = (y: number): Ring => {
+      const tip = lerpTable(TIP, y), w = lerpTable(HW, y), plan = endPlan(y, w);
+      const front = plan.map(([z, s]): [number, number] => [tip - s, z]);
+      const right = front.slice(1);
+      right.reverse();
+      return [...right, ...front.map(([x, z]): [number, number] => [x, -z]), [CAB, -w], [CAB, w]];
+    };
+    m.loft("face", cabRing(BROW), BROW, cabRing(CROWN), CROWN);
+  });
 }
 
 // --- skin helpers ------------------------------------------------------------------------------
@@ -163,106 +177,73 @@ function windowOn(m: MeshBuilder, at: Place, n: Vec3, poly: Ring, inner: Ring, u
   m.scope("glass", () => surfacePanel(m, "glass", at, n, inner, -0.005, 0.02, uB, VB));
 }
 
-/** The cab end's plan corners at every height an item spans: where its panels must break. */
+/** The face's plan corners at every height an item spans: where its panels must break. */
 const uBreaks = (y: readonly [number, number]): number[] =>
-  [...new Set([y[0], (y[0] + y[1]) / 2, y[1], ...VB.filter((h) => h > y[0] && h < y[1])].flatMap((h) => SP.endPlan(h).map(([z]) => z)).flatMap((z) => [z, -z]))].sort((a, b) => a - b);
+  [...new Set([y[0], y[1], ...VB.filter((h) => h > y[0] && h < y[1])].flatMap((h) => SP.endPlan(h).map(([z]) => z)).flatMap((z) => [z, -z]))].sort((a, b) => a - b);
+
+/** White painted text centred on u, its foot at v, `h` high and `width` wide in strokes `t` thick. */
+function text(m: MeshBuilder, at: Place, n: Vec3, s: string, u: number, v: number, h: number, width: number, t: number, flip: boolean): void {
+  surfaceDecal(m, "white", at, n, boldText(s, u, v, h, width, t, flip), 0.006);
+}
 
 // --- the sides --------------------------------------------------------------------------------
 
-/** One side (sd +1 right) of the front section; `english` the lettering "INDIAN RAILWAYS". */
-function sideSkin(m: MeshBuilder, sd: number, l: Livery, english: boolean): void {
+/** One side (sd +1 right) of the front section. The right one names the railway in Hindi, its louvre and hatch at the inner end; the left one in English, its hatch at the cab. */
+function sideSkin(m: MeshBuilder, sd: number, l: Livery): void {
   const at = onSide(SP, sd);
   const n: Vec3 = [0, 0, sd];
-  const top = 3.72, mid = (FOOT_LINE + top) / 2;
-  const paint = (name: string, mat: string, poly: Ring, layer = 0) => m.scope(name, () => surfacePanel(m, mat, at, n, poly, 0.001 + 0.002 * layer, 0.003 + 0.002 * layer, [], VB));
-  // the inner end's light-blue chevron field and the chevron band
-  paint("end chevron", "light", [[XI, FOOT_LINE], [XI + 0.12, FOOT_LINE], [XI + 0.7, mid], [XI + 0.12, top], [XI, top]]);
-  for (const [lo, hi] of [[FOOT_LINE, mid], [mid, top]] as const) {
-    const up = hi === top;
-    const xe = (y: number, x0: number) => x0 + 0.77 * (up ? (top - y) : (y - FOOT_LINE)) / (top - mid);
-    paint(up ? "chevron upper" : "chevron lower", "light", [[xe(lo, XI + 1.55), lo], [xe(lo, XI + 2.25), lo], [xe(hi, XI + 2.25), hi], [xe(hi, XI + 1.55), hi]]);
-  }
-  // the small louvre in the dark arrow, the tall black hatch behind the chevron
-  m.scope("louvre", () => {
-    surfacePanel(m, "louvre", at, n, rect(XI + 0.86, 2.62, XI + 1.42, 3.48), -0.006, 0.006, [], VB);
-    for (let y = 2.7; y < 3.42; y += 0.09) surfacePanel(m, "slat", at, n, rect(XI + 0.9, y, XI + 1.38, y + 0.035), -0.002, 0.012, [], VB);
-  });
+  const tipY = 2.63;
+  const panel = (mat: string, poly: Ring, d0: number, d1: number) => surfacePanel(m, mat, at, n, poly, d0, d1, [], VB);
+  // the inner end's light-blue arrow and the chevron
+  m.scope("arrow", () => panel("light", [[XI, FOOT], [XI + 0.08, FOOT], [1.1, tipY], [XI + 0.08, FIELD], [XI, FIELD]], 0, 0.003));
+  m.scope("chevron", () => surfaceDecal(m, "light", at, n, [[[2.27, FOOT], [3.04, FOOT], [3.77, tipY], [2.95, tipY]], [[2.95, tipY], [3.77, tipY], [3.04, FIELD], [2.27, FIELD]]], 0.003));
+  if (sd > 0)
+    m.scope("louvre", () => {
+      panel("hatch", rect(1.42, 2.56, 2.1, 3.26), -0.006, 0.014);
+      surfaceDecal(m, "slat", at, n, Array.from({ length: 9 }, (_, i) => rect(1.5 + i * 0.06, 2.63, 1.525 + i * 0.06, 3.19)), 0.017);
+    });
+  const [h0, h1] = sd > 0 ? [4.6, 5.78] : [13.34, 14.52];
   m.scope("hatch", () => {
-    surfacePanel(m, "mask", at, n, roundRect(XI + 3.9, XI + 4.95, 1.62, 3.66, 0.03), -0.004, 0.008, [], VB);
-    for (const x of [XI + 3.92, XI + 4.93]) surfacePanel(m, "rubber", at, n, rect(x - 0.012, 1.64, x + 0.012, 3.64), 0.0, 0.011, [], VB);
+    panel("mask", rect(h0, 1.7, h1, 3.43), -0.004, 0.012);
+    panel("hatch", rect(h0 + 0.06, 1.77, h1 - 0.06, 3.36), 0, 0.015);
+    surfaceDecal(m, "mask", at, n, Array.from({ length: 12 }, (_, i) => rect(h0 + 0.09, 1.84 + i * 0.128, h1 - 0.09, 1.88 + i * 0.128)), 0.018);
   });
-  // the cab: the black mask over the door and the side window, the door, its handrails
-  const [d0, d1] = [N - 2.62, N - 1.82], [w0, w1] = [N - 1.62, N - 1.0];
-  // its front edge follows the side wall's end, where the face's chamfer takes it round the corner
-  const wallEnd = (y: number) => lerpTable(TIP, y) - endPlan(y, W)[3]![1] - 0.02;
-  paint("cab mask", "mask", [[N - 2.82, 2.86], [wallEnd(2.86), 2.86], [wallEnd(top), top], [N - 2.82, top]], 1);
+  // the cab: the black mask with its curved rear corner over the door and the side window
+  const wallEnd = (y: number) => lerpTable(TIP, y) - lerpTable(SETBACK, y);
+  m.scope("cab mask", () => panel("mask", [[15.81, SIDE_HEAD], [15.87, 3.4], [15.98, 3.17], [16.13, 2.95], [16.33, 2.8], [16.55, MASK], [wallEnd(MASK), MASK], [wallEnd(SIDE_HEAD), SIDE_HEAD]], 0, 0.003));
+  const [d0, d1] = [16.5, 17.26];
   m.scope("cab door", () => {
-    for (const q of [rect(d0, 1.62, d1, 1.645), rect(d0, 3.635, d1, 3.66), rect(d0, 1.645, d0 + 0.025, 3.635), rect(d1 - 0.025, 1.645, d1, 3.635)])
-      surfacePanel(m, "rubber", at, n, q, 0.0, 0.008, [], VB);
-    windowOn(m, at, n, roundRect(d0 + 0.12, d1 - 0.12, 2.98, 3.52, 0.06), roundRect(d0 + 0.16, d1 - 0.16, 3.02, 3.48, 0.04));
+    surfaceDecal(m, "seam", at, n, [rect(d0, 1.7, d1, 1.722), rect(d0, 1.722, d0 + 0.022, MASK), rect(d1 - 0.022, 1.722, d1, MASK)], 0.007);
+    surfaceDecal(m, "gearLight", at, n, [rect(d0, MASK, d0 + 0.022, 3.482), rect(d1 - 0.022, MASK, d1, 3.482), rect(d0 + 0.022, 3.46, d1 - 0.022, 3.482)], 0.007);
+    windowOn(m, at, n, roundRect(16.6, 17.08, 2.92, 3.43, 0.12), roundRect(16.65, 17.03, 2.97, 3.38, 0.09));
+    for (const y of [1.88, 2.5]) block(m, "rail", 17.04, 17.24, y, y + 0.05, ...side(sd, W - 0.01, W + 0.035));
   });
-  m.scope("cab window", () => windowOn(m, at, n, roundRect(w0, w1, 2.98, 3.52, 0.08), roundRect(w0 + 0.04, w1 - 0.04, 3.02, 3.48, 0.06)));
+  m.scope("cab window", () => windowOn(m, at, n, roundRect(17.32, 17.86, 2.86, 3.46, 0.05), roundRect(17.37, 17.81, 2.91, 3.41, 0.03)));
+  m.scope("mirror", () => block(m, "rubber", 17.89, 18.02, 2.98, 3.32, ...side(sd, W - 0.01, W + 0.044)));
   m.scope("handrails", () => {
-    for (const hx of [d0 - 0.08, d1 + 0.08]) {
-      const z = sd * (W + 0.03);
-      m.prism("steel", ngon(6, 0.016, 0, hx, z), 1.7, 3.4);
-      for (const hy of [1.72, 3.36]) block(m, "steel", hx - 0.014, hx + 0.014, hy, hy + 0.025, ...(sd > 0 ? [W - 0.01, W + 0.04] as const : [-W - 0.04, -W + 0.01] as const));
+    for (const hx of [16.35, 17.17]) {
+      m.prism("rail", ngon(6, 0.018, 0, hx, sd * (W + 0.026)), 1.24, 3.17);
+      for (const y of [1.3, 3.1]) block(m, "rail", hx - 0.014, hx + 0.014, y, y + 0.03, ...side(sd, W - 0.01, W + 0.02));
     }
+    // the upright grab recess behind the corner
+    panel("seam", rect(18.19, 1.68, 18.28, 2.6), 0, 0.006);
+    m.prism("rail", ngon(5, 0.014, 0, 18.235, sd * (W + 0.02)), 1.76, 2.52);
   });
-  m.scope("steps", () => {
-    for (const y of [0.42, 0.78]) block(m, "steel", d0 + 0.08, d1 - 0.08, y, y + 0.04, ...(sd > 0 ? [W - 0.24, W - 0.02] as const : [-W + 0.02, -W + 0.24] as const));
-    for (const hx of [d0 + 0.08, d1 - 0.12]) block(m, "steel", hx, hx + 0.04, 0.42, 1.06, ...(sd > 0 ? [W - 0.1, W - 0.04] as const : [-W + 0.04, -W + 0.1] as const));
+  // the frame's stops, the step cut into it and the lifting marks
+  m.scope("frame fittings", () => {
+    for (const x of [1.05, 4.6, 7.6, 11.3, 14.2, 17.45]) block(m, "gear", x - 0.05, x + 0.05, 1.24, 1.53, ...side(sd, W - 0.01, W + 0.03));
+    surfaceDecal(m, "mask", at, n, [rect(16.56, 1.24, 16.96, 1.46)], 0.004);
+    for (const x of [0.8, 3.95, 15.2, 18.1])
+      surfaceDecal(m, "white", at, n, [rect(x - 0.02, 1.33, x + 0.02, 1.42), [[x - 0.06, 1.42], [x + 0.06, 1.42], [x, 1.51]], rect(x - 0.07, 1.26, x + 0.07, 1.295)], 0.004);
   });
-  // the lettering and the number, white on the blue
-  const x = XI + 9.2;
-  m.scope("lettering", () => {
-    if (english) {
-      const text = "INDIAN RAILWAYS", h = 0.34, style = { weight: 0.17, width: 0.58, gap: 0.14 };
-      const w = wordWidth(text, h, style);
-      const tris = letters(text, sd > 0 ? x - w / 2 : x + w / 2, 3.0, h, sd < 0, style);
-      m.facets("white", tris.map(([u, v]) => at(u, v, 0.0045)), n);
-    } else {
-      // "Bharatiya Rail" in Devanagari: its headline bar and the stems the photos read at a distance
-      const h = 0.4, y = 2.98, [w1, w2] = [devanagariWidth("barbab", h), devanagariWidth("eb", h)];
-      const x0 = x - (w1 + w2 + 0.3) / 2;
-      m.facets("white", [...devanagari(x0, "barbab", y, h), ...devanagari(x0 + w1 + 0.3, "eb", y, h)].map(([u, v]) => at(u, v, 0.0045)), n);
-    }
-    numberOn(m, at, n, l.number, x, 2.5, 0.28, 0.0045, sd < 0);
+  // the railway's name and the number, white on the blue
+  const xt = sd > 0 ? 8.5 : 9.5;
+  m.scope("railway name", () => {
+    if (sd > 0) surfaceDecal(m, "white", at, n, bharatiyaRail(xt, 3.13, 0.47), 0.0045);
+    else text(m, at, n, "INDIAN RAILWAYS", xt, 2.68, 0.45, 4.9, 0.09, true);
   });
+  m.scope("number", () => text(m, at, n, l.number, xt, 1.93, 0.34, 1.3, 0.055, sd < 0));
 }
-
-/**
- * A Devanagari word read from afar, as (u, v) triangles: the headline (shirorekha) over
- * its letters, each drawn by kind - `b` a bowl against its stem (bha, ta, ya, la),
- * `a` the stem alone (the aa and ii signs), `r` the open hook of ra, `e` ra with
- * the e sign over the headline.
- */
-function devanagari(u0: number, kinds: string, v: number, h: number): Array<[number, number]> {
-  const t = h * 0.13, out: Array<[number, number]> = [];
-  const quad = (a: number, b: number, c: number, d: number) => out.push([a, c], [b, c], [b, d], [a, c], [b, d], [a, d]);
-  let u = u0;
-  for (const k of kinds) {
-    const w = k === "a" ? h * 0.3 : h * 0.62;
-    const s = u + w - t;
-    if (k === "a") quad(s, s + t, v, v + h - t);
-    else if (k === "r" || k === "e") {
-      quad(u + h * 0.12, u + h * 0.12 + t, v + h * 0.4, v + h - t);
-      quad(u + h * 0.12, u + h * 0.48, v + h * 0.4, v + h * 0.4 + t);
-      quad(u + h * 0.38, u + h * 0.38 + t, v + h * 0.05, v + h * 0.4);
-      if (k === "e") quad(u + h * 0.3, u + h * 0.3 + t, v + h, v + h * 1.25);
-    } else {
-      quad(s, s + t, v, v + h - t);
-      quad(u + h * 0.04, s, v + h * 0.36, v + h * 0.36 + t);
-      quad(u + h * 0.04, u + h * 0.04 + t, v + h * 0.36 + t, v + h * 0.72);
-    }
-    u += w + h * 0.04;
-  }
-  quad(u0 - h * 0.04, u, v + h - t, v + h);
-  return out;
-}
-
-/** The width devanagari() gives a word. */
-const devanagariWidth = (kinds: string, h: number): number => [...kinds].reduce((a, k) => a + (k === "a" ? h * 0.3 : h * 0.62) + h * 0.04, 0);
 
 // --- the cab end ------------------------------------------------------------------------------
 
@@ -270,78 +251,137 @@ function cabEnd(m: MeshBuilder, l: Livery): void {
   const at = onEnd(SP, 1);
   const n: Vec3 = [1, 0, 0];
   const panel = (mat: string, poly: Ring, d0: number, d1: number, y: readonly [number, number]) => surfacePanel(m, mat, at, n, poly, d0, d1, uBreaks(y), VB);
-  // the black mask round the windscreens, its lower edge a shallow vee down to the nose block
-  m.scope("mask", () => panel("mask", [[-W + 0.005, 2.62], [-0.6, 2.33], [0.6, 2.33], [W - 0.005, 2.62], [W - 0.005, 3.72], [-W + 0.005, 3.72]], 0.001, 0.003, [2.33, 3.72]));
-  // the two windscreens behind their stone guards
+  // the mask's vee-shaped foot
+  m.scope("mask", () => panel("mask", [[-W, MASK], [-0.36, 2.38], [0.36, 2.38], [W, MASK]], 0, 0.004, [2.38, MASK]));
   for (const s of [-1, 1])
     m.scope(s > 0 ? "windscreen left" : "windscreen right", () => {
-      const [z0, z1] = s > 0 ? [SCREEN.z[0], SCREEN.z[1]] : [-SCREEN.z[1], -SCREEN.z[0]];
-      windowOn(m, at, n, roundRect(z0, z1, SCREEN.y[0], SCREEN.y[1], 0.05), roundRect(z0 + 0.04, z1 - 0.04, SCREEN.y[0] + 0.04, SCREEN.y[1] - 0.04, 0.03), uBreaks(SCREEN.y));
-      m.scope("guard", () => {
-        const k = 13;
-        for (let i = 1; i < k; i++) {
-          const z = z0 + ((z1 - z0) * i) / k;
-          panel("rubber", rect(z - 0.008, SCREEN.y[0] + 0.03, z + 0.008, SCREEN.y[1] - 0.03), 0.02, 0.045, SCREEN.y);
-        }
-      });
-      m.scope("wiper", () => panel("rubber", [[z0 + 0.3, SCREEN.y[0] + 0.1], [z0 + 0.33, SCREEN.y[0] + 0.07], [z0 + 0.82, SCREEN.y[0] + 0.48], [z0 + 0.79, SCREEN.y[0] + 0.51]], 0.045, 0.06, SCREEN.y));
+      const [z0, z1] = side(s, 0.12, 1.2);
+      const [a, b] = [Math.min(z0, z1), Math.max(z0, z1)];
+      windowOn(m, at, n, roundRect(a, b, 2.8, 3.6, 0.04, 1), roundRect(a + 0.04, b - 0.04, 2.84, 3.56, 0.03, 1), uBreaks([2.8, 3.6]));
     });
-  // the nose block standing 0.12 m off the face, the twin headlamps on it, the logo above
-  m.scope("nose block", () => {
-    panel("face", rect(-0.34, 1.6, 0.34, 2.33), -0.02, 0.12, [1.6, 2.33]);
+  // one stone guard of upright bars over both screens, standing off the glass on stays
+  m.scope("guard", () => {
+    const [y0, y1, zg] = [2.79, 3.68, 1.3];
+    const G = (z: number, y: number, d = 0.09): Vec3 => [lerpTable(TIP, y) + d, y, z];
+    for (let i = 0; i <= 36; i++) {
+      const z = -zg + (2 * zg * i) / 36;
+      m.rod("guard", G(z, y0), G(z, y1), i === 0 || i === 36 ? 0.016 : 0.009, 3, false);
+    }
+    for (const y of [y0, y1]) m.rod("guard", G(-zg - 0.015, y), G(zg + 0.015, y), 0.018, 4);
+    for (const s of [-1, 1]) for (const y of [2.98, 3.4]) m.rod("rubber", [lerpTable(TIP, y) - 0.05, y, s * (zg + 0.08)], G(s * zg, y), 0.02, 4);
+    for (const y of [2.76, 3.69]) block(m, "rubber", lerpTable(TIP, y) - 0.03, lerpTable(TIP, y) + 0.13, y - 0.05, y + 0.05, -0.07, 0.07);
+  });
+  m.scope("wipers", () => {
+    for (const z of [0.55, -0.58]) {
+      panel("gear", rect(z - 0.15, 2.6, z + 0.15, 2.69), 0, 0.012, [2.6, 2.69]);
+      m.rod("rubber", [N + 0.03, 2.66, z], [lerpTable(TIP, 3.12) + 0.045, 3.12, z - 0.4], 0.022, 4);
+      m.rod("rubber", [lerpTable(TIP, 2.86) + 0.045, 2.86, z - 0.4], [lerpTable(TIP, 3.38) + 0.045, 3.38, z - 0.4], 0.012, 4);
+    }
+  });
+  // the trapezoid lamp panel, seamed in black, its two lamps
+  m.scope("lamp panel", () => {
+    panel("seam", [[-0.3, BLUE], [0.3, BLUE], [0.365, 2.38], [-0.365, 2.38]], 0, 0.006, [BLUE, 2.38]);
+    panel("face", [[-0.285, BLUE + 0.01], [0.285, BLUE + 0.01], [0.313, 1.915], [-0.313, 1.915]], 0, 0.012, [BLUE, 1.92]);
+    panel("face", [[-0.315, 1.935], [0.315, 1.935], [0.35, 2.366], [-0.35, 2.366]], 0, 0.012, [1.93, 2.36]);
     for (const z of [-0.13, 0.13])
       m.scope(z > 0 ? "headlamp left" : "headlamp right", () => {
-        panel("rim", ngon(12, 0.1, 0, z, 2.13), 0.11, 0.135, [2.03, 2.23]);
-        panel("lampHead", ngon(12, 0.075, 0, z, 2.13), 0.12, 0.145, [2.05, 2.21]);
+        panel("rubber", ngon(12, 0.108, 0, z, 2.17), 0.005, 0.03, [2.06, 2.28]);
+        panel("gearLight", ngon(12, 0.088, 0, z, 2.17), 0.01, 0.034, [2.08, 2.26]);
+        panel("lampHead", ngon(12, 0.05, 0, z, 2.17), 0.012, 0.038, [2.12, 2.22]);
       });
-    panel("mask", rect(-0.33, 1.92, 0.33, 1.94), 0.115, 0.125, [1.92, 1.94]);
   });
-  m.scope("logo", () => panel("white", ngon(12, 0.07, 0, 0, 2.48), 0.003, 0.005, [2.41, 2.55]));
-  // the lamp pods at the corners: a headlamp and a marker each
+  // the maker's plain ring over it
+  m.scope("ring", () => {
+    const q = (r: number): Ring => ngon(14, r, 0, 0, 2.56);
+    const [o, i] = [q(0.1), q(0.066)];
+    surfaceDecal(m, "white", at, n, o.map((p, k) => [p, o[(k + 1) % 14]!, i[(k + 1) % 14]!, i[k]!]), 0.007);
+  });
+  // the black lamp pods wrapped round the corners, sloping down toward the middle
   for (const s of [-1, 1])
     m.scope(s > 0 ? "lamp pod left" : "lamp pod right", () => {
-      const [z0, z1] = s > 0 ? [0.9, 1.56] : [-1.56, -0.9];
-      panel("mask", roundRect(z0, z1, 1.6, 2.0, 0.04), -0.01, 0.05, [1.6, 2.0]);
-      const zh = s * 1.33, zm = s * 1.1;
-      panel("rim", ngon(10, 0.075, 0, zh, 1.78), 0.04, 0.06, [1.7, 1.86]);
-      panel("lampHead", ngon(10, 0.055, 0, zh, 1.78), 0.045, 0.065, [1.72, 1.84]);
-      panel("lampRed", ngon(10, 0.04, 0, zm, 1.78), 0.045, 0.065, [1.74, 1.82]);
+      const Z = (q: ReadonlyArray<readonly [number, number]>): Ring => q.map(([z, y]): [number, number] => [s * z, y]);
+      panel("mask", Z([[0.91, BLUE], [W, BLUE], [W, 2.02], [1.04, 1.92], [0.96, 1.87]]), 0, 0.004, [BLUE, 2.02]);
+      panel("gear", Z([[1.0, 1.65], [1.42, 1.65], [1.42, 1.9], [1.07, 1.86], [1.0, 1.82]]), 0.003, 0.02, [1.65, 1.9]);
+      panel("rubber", ngon(10, 0.075, 0, s * 1.29, 1.765), 0.015, 0.034, [1.69, 1.84]);
+      panel("lampHead", ngon(10, 0.05, 0, s * 1.29, 1.765), 0.02, 0.04, [1.71, 1.82]);
+      panel("lampRed", ngon(10, 0.038, 0, s * 1.11, 1.765), 0.015, 0.034, [1.71, 1.82]);
     });
-  // the flag on the viewer's left (+z), the class and the number below the lamps' line
+  // the slanting handrails under the mask, standing off the face
+  m.scope("handrails", () => {
+    for (const s of [-1, 1]) {
+      m.rod("rail", [N + 0.07, 2.62, s * 1.3], [N + 0.07, 2.34, s * 0.44], 0.02, 5);
+      m.rod("rail", [N - 0.03, 2.62, s * 1.28], [N + 0.08, 2.62, s * 1.28], 0.02, 4);
+      m.rod("rail", [N - 0.01, 2.345, s * 0.45], [N + 0.08, 2.345, s * 0.45], 0.02, 4);
+    }
+  });
   m.scope("flag", () => {
-    const [z0, z1] = [0.86, 1.28];
-    panel("saffron", rect(z0, 2.3, z1, 2.4), 0.003, 0.005, [2.3, 2.4]);
-    panel("white", rect(z0, 2.2, z1, 2.3), 0.003, 0.005, [2.2, 2.3]);
-    panel("green", rect(z0, 2.1, z1, 2.2), 0.003, 0.005, [2.1, 2.2]);
-    panel("navy", ngon(8, 0.035, 0, (z0 + z1) / 2, 2.25), 0.005, 0.007, [2.21, 2.29]);
+    const [z0, z1, y0, y1] = [0.81, 1.25, 2.135, 2.435];
+    const h = (y1 - y0) / 3;
+    (["green", "white", "saffron"] as const).forEach((mat, i) => panel(mat, rect(z0, y0 + i * h, z1, y0 + (i + 1) * h), 0, 0.005, [y0, y1]));
+    panel("navy", ngon(8, 0.04, 0, (z0 + z1) / 2, (y0 + y1) / 2), 0.003, 0.007, [y0, y1]);
   });
+  m.scope("railway", () => text(m, at, n, l.railway, 1.07, 1.99, 0.085, 0.3, 0.017, true));
+  m.scope("shed", () => text(m, at, n, l.shed, -1.16, 1.99, 0.085, 0.19, 0.017, true));
   m.scope("class", () => {
-    const h = 0.15, text = "WAG12B", style = { weight: 0.18, width: 0.62, gap: 0.12 };
-    const w = wordWidth(text, h, style), zc = 0.6;
-    const tris = letters(text, zc + w / 2, 1.62, h, true, style);
-    m.facets("white", tris.map(([u, v]) => at(u, v, 0.006)), n);
+    text(m, at, n, "WAG", 0.665, 1.65, 0.135, 0.4, 0.028, true);
+    text(m, at, n, "12B", 0.388, 1.65, 0.075, 0.125, 0.013, true);
   });
-  m.scope("number", () => numberOn(m, at, n, l.number, -0.66, 1.695, 0.15, 0.006, true));
+  m.scope("number", () => text(m, at, n, l.number, -0.615, 1.65, 0.135, 0.49, 0.027, true));
 }
 
-/** The buffer beam's gear: the buffers, the centre coupler between them, the plough under them. */
+/** Under the face: step boards, buffers, the knuckle coupler with its hoses, and the plough. */
 function frontGear(m: MeshBuilder): void {
+  m.scope("step boards", () => {
+    for (const s of [-1, 1]) {
+      block(m, "gear", N - 0.01, N + 0.17, 1.44, 1.48, ...side(s, 0.36, 1.32));
+      // the grab hoop over the board
+      const hoop = (a: Vec3, b: Vec3) => m.rod("gear", a, b, 0.014, 4);
+      hoop([N + 0.12, 1.47, s * 1.02], [N + 0.12, 1.66, s * 1.02]);
+      hoop([N + 0.12, 1.47, s * 1.2], [N + 0.12, 1.66, s * 1.2]);
+      hoop([N + 0.12, 1.66, s * 1.01], [N + 0.12, 1.66, s * 1.21]);
+    }
+  });
+  // the black headstock behind buffers and coupler, down to the plough's notch
+  m.scope("headstock", () => block(m, "gear", N - 0.45, N - 0.06, 0.55, Y0 + 0.01, -1.4, 1.4));
   m.scope("buffers", () => {
-    for (const z of [-0.95, 0.95])
+    for (const z of [-0.978, 0.978])
       m.scope(z > 0 ? "right" : "left", () => {
-        const casing = ngon(12, 0.14, 0, z, HINGE_Y);
-        m.sweep("frame", "x", casing, N - 0.01, casing, HALF - 0.3);
-        const plunger = ngon(12, 0.09, 0, z, HINGE_Y);
-        m.sweep("steel", "x", plunger, HALF - 0.3, plunger, HALF - 0.06);
-        m.scope("head", () => m.sweep("underframe", "x", ngon(16, 0.24, 0, z, HINGE_Y), HALF - 0.06, ngon(16, 0.24, 0, z, HINGE_Y), HALF));
+        const cyl = (mat: string, r: number, k: number, a: number, b: number) => { const q = ngon(k, r, 0, z, BUFFER_Y); m.sweep(mat, "x", q, a, q, b); };
+        cyl("mask", 0.17, 12, N - 0.1, N + 0.13);
+        cyl("steel", 0.11, 10, N + 0.12, N + 0.24);
+        m.scope("head", () => cyl("head", 0.23, 20, N + 0.23, N + 0.29));
       });
   });
-  m.scope("coupler", () => centreCoupler(m, 1, N - 0.01, HALF - 0.02, HINGE_Y - 0.03, "underframe"));
+  m.scope("coupler", () => {
+    block(m, "gear", N - 0.05, N + 0.06, 0.82, 1.3, -0.3, 0.3);
+    block(m, "iron", N + 0.05, N + 0.27, 0.95, 1.19, -0.12, 0.12);
+    block(m, "iron", N + 0.26, HALF - 0.04, 0.89, 1.25, 0.0, 0.24);
+    block(m, "head", N + 0.25, HALF - 0.12, 0.91, 1.23, -0.22, 0.01);
+    block(m, "head", HALF - 0.13, HALF, 0.92, 1.22, -0.22, -0.12);
+    m.rod("iron", [N + 0.2, 1.18, 0.02], [N + 0.2, 1.5, 0.02], 0.02, 5);
+    m.rod("iron", [N + 0.1, 1.38, -0.28], [N + 0.1, 1.38, 0.28], 0.016, 4);
+  });
+  m.scope("hoses", () => {
+    for (const s of [-1, 1]) {
+      const p: Vec3[] = [[N - 0.07, 1.12, s * 0.42], [N + 0.14, 1.02, s * 0.46], [N + 0.17, 0.8, s * 0.42], [N + 0.14, 0.68, s * 0.28], [N + 0.1, 0.64, s * 0.12]];
+      for (let i = 1; i < p.length; i++) m.rod("rubber", p[i - 1]!, p[i]!, 0.03, 5);
+      const q: Vec3[] = [[N - 0.07, 1.1, s * 0.58], [N + 0.12, 0.98, s * 0.6], [N + 0.14, 0.84, s * 0.68], [N + 0.07, 0.82, s * 0.84]];
+      for (let i = 1; i < q.length; i++) m.rod("rubber", q[i - 1]!, q[i]!, 0.022, 4);
+      block(m, "ledge", N + 0.0, N + 0.13, 1.1, 1.14, ...side(s, 0.54, 0.66));
+    }
+  });
+  // the upright plough: ears up to the frame at the corners, the vee notch, the cut lower corners
   m.scope("plough", () => {
-    const sec = (x0: number, x1: number, w: number): Ring => [[x1, -w], [x1, w], [x0, w], [x0, -w]];
-    // under the buffer beam, its face raked back toward the foot, its top behind the buffer heads
-    m.loft("face", sec(N - 0.1, N + 0.15, 1.45), 0.14, sec(N - 0.1, N + 0.42, 1.52), 0.98);
-    m.cap("face", sec(N - 0.1, N + 0.15, 1.45), 0.14, false);
+    const o: Ring = [[-1.52, 0.33], [-1.23, 0.155], [1.23, 0.155], [1.52, 0.33], [1.52, 1.18], [1.34, 1.18], [1.29, 0.93], [0, 0.64], [-1.29, 0.93], [-1.34, 1.18], [-1.52, 1.18]];
+    surfacePanel(m, "face", (u, v, d) => [N + 0.04 + d, v, u], [1, 0, 0], o, -0.03, 0);
+    surfacePanel(m, "gear", (u, v, d) => [N + 0.01 - d, v, u], [-1, 0, 0], o, 0, 0.002);
+    for (const s of [-1, 1])
+      m.scope(s > 0 ? "side plate right" : "side plate left", () => {
+        block(m, "face", N - 0.29, N + 0.015, 0.33, 1.18, ...side(s, 1.49, 1.52));
+        surfaceDecal(m, "mask", (u, v, d) => [u, v, s * (1.52 + d)], [0, 0, s], [roundRect(N - 0.2, N - 0.08, 0.42, 0.56, 0.05, 2), roundRect(N - 0.2, N - 0.08, 0.78, 0.92, 0.05, 2)], 0.004);
+        // the stay back to the frame
+        m.rod("gear", [N - 0.02, 0.4, s * 1.1], [N - 0.85, Y0 + 0.01, s * 1.1], 0.035, 5);
+      });
   });
 }
 
@@ -349,40 +389,147 @@ function frontGear(m: MeshBuilder): void {
 
 function roof(m: MeshBuilder, raised: boolean): void {
   m.scope("roof hatches", () => {
-    const sec = (w: number): Ring => [[N - 2.35, w], [N - 2.35, -w], [XI + 0.25, -w], [XI + 0.25, w]];
-    m.loft("roof", sec(1.08), ROOF - 0.01, sec(1.02), ROOF + 0.05);
+    for (const [a, b] of [[7.6, 10.2], [10.3, 12.9], [13.0, 15.6]] as const) {
+      const sec = (w: number, k: number): Ring => [[b - k, w], [b - k, -w], [a + k, -w], [a + k, w]];
+      m.loft("roofLight", sec(0.96, 0), ROOF - 0.01, sec(0.9, 0.04), ROOF + 0.06);
+      for (const f of [0.33, 0.67]) block(m, "roof", a + (b - a) * f - 0.02, a + (b - a) * f + 0.02, ROOF + 0.05, ROOF + 0.085, -0.88, 0.88);
+    }
   });
   m.scope("air conditioning", () => {
-    const sec = (w: number): Ring => [[N - 1.0, w], [N - 1.0, -w], [N - 2.05, -w], [N - 2.05, w]];
-    m.loft("ac", sec(0.74), ROOF - 0.01, sec(0.7), ROOF + 0.34);
-    surfacePanel(m, "louvre", (u, v, d) => [u, v, 0.72 + d], [0, 0, 1], rect(N - 1.95, ROOF + 0.06, N - 1.45, ROOF + 0.26), -0.004, 0.006);
-    surfacePanel(m, "louvre", (u, v, d) => [u, v, -0.72 - d], [0, 0, -1], rect(N - 1.95, ROOF + 0.06, N - 1.45, ROOF + 0.26), -0.004, 0.006);
+    const [x0, x1, w, top] = [16.03, 17.58, 0.73, 4.25];
+    block(m, "ac", x0, x1, CROWN - 0.01, top, -w, w);
+    block(m, "ac", x0 - 0.02, x1 + 0.02, top - 0.001, top + 0.02, -w - 0.02, w + 0.02);
+    for (const s of [-1, 1]) {
+      const on: Place = (u, v, d) => [u, v, s * (w + d)];
+      surfaceDecal(m, "louvre", on, [0, 0, s], [rect(x0 + 0.1, 4.08, x0 + 0.68, 4.23)], 0.004);
+      surfaceDecal(m, "ac", on, [0, 0, s], [4.11, 4.145, 4.18].map((y) => rect(x0 + 0.1, y, x0 + 0.68, y + 0.014)), 0.007);
+      surfaceDecal(m, "busbar", on, [0, 0, s], [rect(x0 + 0.85, 4.1, x0 + 1.2, 4.22)], 0.004);
+    }
   });
-  m.scope("headlamp", () => {
-    const body = ngon(12, 0.12, 0, -0.18, ROOF + 0.2), lens = ngon(12, 0.09, 0, -0.18, ROOF + 0.2);
-    m.sweep("mask", "x", body, N - 1.2, body, N - 0.93);
-    m.sweep("lampHead", "x", lens, N - 0.93, lens, N - 0.91);
+  // two horns ahead of it, the large one on the left of the pair
+  m.scope("horns", () => {
+    for (const [z, r] of [[-0.1, 0.13], [-0.47, 0.085]] as const) {
+      const y = 4.17;
+      const Q = (k: number): Ring => ngon(12, k, 0, z, y);
+      m.sweep("mask", "x", Q(r * 0.6), 17.6, Q(r * 0.7), 17.78);
+      m.sweep("mask", "x", Q(r * 0.7), 17.78, Q(r), 17.94);
+      surfaceDecal(m, "gearLight", (u, v, d) => [17.94 + d, v, u], [1, 0, 0], [ngon(10, r * 0.55, 0, z, y)], 0.004);
+      block(m, "mask", 17.64, 17.78, CROWN - 0.01, y, z - 0.05, z + 0.05);
+    }
   });
-  m.scope("horn", () => {
-    const stem = ngon(8, 0.04, 0, 0.22, ROOF + 0.2), bell = ngon(8, 0.075, 0, 0.22, ROOF + 0.2);
-    m.sweep("mask", "x", stem, N - 1.25, stem, N - 1.1);
-    m.sweep("mask", "x", stem, N - 1.1, bell, N - 0.95);
-  });
-  m.scope("pantograph", () => singleArm(m, { xc: PANTO_X, roofY: ROOF + 0.05, baseY: ROOF + 0.22, h: -1, raised }));
+  m.scope("pantograph", () => singleArm(m, { xc: PANTO_X, roofY: ROOF, baseY: ROOF + 0.2, h: 1, raised }));
   m.scope("roof gear", () => {
-    // the main circuit breaker and the line to the jumper over the joint
+    // the main circuit breaker and its arrester behind the pantograph
     m.scope("circuit breaker", () => {
-      m.prism("frame", ngon(8, 0.12, Math.PI / 8, PANTO_X + 2.2, -0.3), ROOF + 0.05, ROOF + 0.22);
-      m.prism("insulator", ngon(8, 0.06, 0, PANTO_X + 2.2, -0.3), ROOF + 0.22, ROOF + 0.52);
+      m.prism("gearLight", ngon(8, 0.16, Math.PI / 8, 6.6, -0.4), ROOF - 0.01, ROOF + 0.16);
+      m.prism("insulator", ngon(8, 0.09, 0, 6.6, -0.4), ROOF + 0.16, ROOF + 0.46);
+      m.prism("gearLight", ngon(8, 0.1, 0, 6.6, -0.4), ROOF + 0.46, ROOF + 0.54);
+      block(m, "gearLight", 6.9, 7.4, ROOF - 0.01, ROOF + 0.2, -0.7, 0.1);
     });
-    for (const x of [PANTO_X + 1.6, XI + 0.7]) m.scope("post insulator", () => insulator(m, x, 0.3, ROOF + 0.05, ROOF + 0.42));
-    m.scope("line", () => {
-      tubeX(m, "copper", 0.018, XI + 0.7, ROOF + 0.42, 0.3, PANTO_X + 1.6, ROOF + 0.42, 0.3, 6);
-      tubeX(m, "copper", 0.018, PANTO_X + 0.6, ROOF + 0.42, 0.3, PANTO_X + 1.6, ROOF + 0.42, 0.3, 6);
+    // the white bus bars on their posts, and half the coiled jumper over the joint
+    const y = ROOF + 0.36;
+    for (const [x, z] of [[0.75, 0], [2.3, 0.78], [6.6, 0.78]] as const) m.scope("post insulator", () => insulator(m, x, z, ROOF, y - 0.02));
+    m.scope("bus bar", () => {
+      const p: Vec3[] = [[0.7, y, 0], [1.1, y, 0.2], [1.4, y - 0.12, 0.45], [1.95, y - 0.12, 0.74], [2.3, y, 0.78], [6.6, y, 0.78], [6.6, ROOF + 0.5, -0.4]];
+      for (let i = 1; i < p.length; i++) m.rod("busbar", p[i - 1]!, p[i]!, 0.03, 6);
     });
-    // half the roof jumper's coil hanging toward the coupling plane
-    m.scope("jumper", () => tubeX(m, "jumper", 0.035, 0.06, ROOF + 0.3, 0.3, XI + 0.7, ROOF + 0.4, 0.3, 8));
+    m.scope("jumper", () => {
+      let q: Vec3 = [0.72, y, 0];
+      for (let i = 1; i <= 14; i++) {
+        const a = (i * Math.PI) / 2;
+        const r: Vec3 = [0.72 - i * 0.047, y - 0.09 + 0.08 * Math.cos(a), 0.08 * Math.sin(a)];
+        m.rod("jumper", q, r, 0.016, 4, false);
+        q = r;
+      }
+    });
   });
+}
+
+// --- the running gear -------------------------------------------------------------------------
+
+/** The Bo bogie: the axle boxes between coil springs, the deep dished cradle with its two holes between them, the body's springs on it. */
+function wagBogie(m: MeshBuilder, xc: number): void {
+  m.bogie(() => {
+    const K = 20, R = WHEEL_R, ay = R * Math.cos(Math.PI / K);
+    for (const e of [-1, 1])
+      m.scope("wheelset", () => {
+        const x = xc + e * HALF_BASE;
+        const axle = ngon(6, 0.09, 0, x, ay);
+        m.sweep("steel", "z", axle, -0.9, axle, 0.9, false);
+        for (const s of [-1, 1]) {
+          sweepZ(m, "steel", ngon(K, R, Math.PI / K, x, ay), side(s, 0.665, 0.8));
+          surfaceDecal(m, "wheel", (u, y, d) => [u, y, s * (0.8 + d)], [0, 0, s], [ngon(14, R * 0.84, 0, x, ay)], 0.004);
+          m.scope("axle box", () => {
+            sweepZ(m, "gearLight", [[x - 0.46, 0.4], [x + 0.46, 0.4], [x + 0.46, 0.49], [x + 0.2, 0.62], [x + 0.2, 0.86], [x - 0.2, 0.86], [x - 0.2, 0.62], [x - 0.46, 0.49]], side(s, 0.98, 1.2));
+            sweepZ(m, "iron", ngon(10, 0.15, 0, x, ay), side(s, 1.19, 1.25));
+            // the guide arm to the cradle
+            sweepZ(m, "gear", [[x - e * 0.2, 0.5], [x - e * 0.78, 0.44], [x - e * 0.78, 0.56], [x - e * 0.2, 0.66]].map(([a, b]): [number, number] => [a!, b!]).sort((p, q) => (Math.atan2(p[1] - 0.54, p[0] - (x - e * 0.5)) - Math.atan2(q[1] - 0.54, q[0] - (x - e * 0.5)))), side(s, 1.0, 1.16));
+          });
+          m.scope("primary suspension", () => {
+            for (const d of [-0.33, 0.33]) {
+              for (let k = 0; k < 4; k++) m.prism("coil", ngon(8, 0.105, 0, x + d, s * 1.09), 0.52 + k * 0.105, 0.585 + k * 0.105);
+              m.prism("gear", ngon(6, 0.075, 0, x + d, s * 1.09), 0.48, 0.97, false);
+            }
+            // the upright damper over the box
+            m.rod("gearLight", [x + e * 0.08, 0.72, s * 1.3], [x + e * 0.08, 0.98, s * 1.3], 0.05, 6);
+            m.rod("steel", [x + e * 0.08, 0.96, s * 1.3], [x + e * 0.08, 1.14, s * 1.3], 0.028, 5);
+          });
+          m.scope("brake", () => block(m, "gear", x + e * 0.66, x + e * 0.78, 0.36, 0.98, ...side(s, 0.66, 0.84)));
+        }
+        const motor = ngon(8, 0.32, 0, x - e * 0.52, ay + 0.02);
+        m.sweep("gear", "z", motor, -0.62, motor, 0.62);
+      });
+    m.scope("frame", () => {
+      const X = (q: ReadonlyArray<readonly [number, number]>): Ring => q.map(([u, y]): [number, number] => [xc + u, y]);
+      for (const s of [-1, 1]) {
+        // the beam over the springs
+        block(m, "gear", xc - 1.98, xc + 1.98, 0.95, 1.09, ...side(s, 0.96, 1.2));
+        // the cradle: two arms down from the beam to the dished plate, its rim and holes
+        const z = side(s, 1.18, 1.36);
+        sweepZ(m, "cradle", X([[-0.54, 0.4], [0.54, 0.4], [0.72, 0.6], [0.6, 0.8], [-0.6, 0.8], [-0.72, 0.6]]), z);
+        sweepZ(m, "cradle", X([[-0.72, 0.6], [-0.6, 0.8], [-0.95, 1.1], [-1.18, 1.1]]), z);
+        sweepZ(m, "cradle", X([[0.72, 0.6], [1.18, 1.1], [0.95, 1.1], [0.6, 0.8]]), z);
+        surfaceDecal(m, "mask", (u, v, d) => [xc + u, v, s * (1.36 + d)], [0, 0, s], [-0.3, 0.3].map((u) => ngon(12, 0.14, 0, u, 0.6)), 0.004);
+        m.scope("secondary suspension", () => {
+          for (const d of [-0.3, 0.3]) for (let k = 0; k < 4; k++) m.prism("coil", ngon(10, 0.15, 0, xc + d, s * 1.26), 0.81 + k * 0.09, 0.865 + k * 0.09);
+          for (const d of [-0.3, 0.3]) m.prism("gear", ngon(6, 0.1, 0, xc + d, s * 1.26), 0.79, Y0, false);
+        });
+      }
+      for (const u of [-1.94, 1.94]) block(m, "gear", xc + u - 0.05, xc + u + 0.05, 0.93, 1.07, -1.0, 1.0);
+      block(m, "gear", xc - 0.35, xc + 0.35, 0.5, 1.05, -1.19, 1.19);
+    });
+  });
+}
+
+/** What hangs between and beside the bogies: the transformer, a grey cabinet and two ochre boxes a side, hoses and brackets. */
+function underframe(m: MeshBuilder): void {
+  m.scope("transformer", () => {
+    sweepX(m, "gear", [[-1.12, 0.55], [-0.95, 0.36], [0.95, 0.36], [1.12, 0.55], [1.12, Y0 + 0.01], [-1.12, Y0 + 0.01]], 7.2, 12.1);
+    for (const x of [7.6, 8.9, 10.9, 11.7]) block(m, "gearLight", x - 0.03, x + 0.03, 0.5, 1.16, -1.17, 1.17);
+  });
+  for (const s of [-1, 1])
+    m.scope(s > 0 ? "right cases" : "left cases", () => {
+      const on: Place = (u, v, d) => [u, v, s * (1.4 + d)];
+      const [c0, b0] = s > 0 ? [9.4, 7.75] : [10.3, 8.35];
+      block(m, "cabinet", c0, c0 + 0.88, 0.32, 0.98, ...side(s, 1.1, 1.4));
+      block(m, "cabinet", c0 + 0.26, c0 + 0.62, 0.97, 1.1, ...side(s, 1.12, 1.34));
+      surfaceDecal(m, "white", on, [0, 0, s], [rect(c0 + 0.52, 0.66, c0 + 0.64, 0.8)], 0.004);
+      surfaceDecal(m, "ochre", on, [0, 0, s], [rect(c0 + 0.24, 0.6, c0 + 0.4, 0.76)], 0.004);
+      for (const a of [b0, b0 + 0.54]) block(m, "ochre", a, a + 0.42, 0.64, 0.98, ...side(s, 1.1, 1.38));
+      block(m, "gear", b0 + 0.04, b0 + 0.9, 0.97, Y0 + 0.01, ...side(s, 1.14, 1.32));
+      for (const x of [c0 - 0.16, c0 + 1.02]) block(m, "gearLight", x - 0.05, x + 0.05, 0.84, Y0 + 0.01, ...side(s, 1.12, 1.3));
+      // the thick cables sagging from the frame to the bogies
+      const hose = (p: ReadonlyArray<readonly [number, number]>) => { for (let i = 1; i < p.length; i++) m.rod("gearLight", [p[i - 1]![0], p[i - 1]![1], s * 1.32], [p[i]![0], p[i]![1], s * 1.32], 0.035, 5); };
+      hose([[11.2, 1.18], [11.26, 0.84], [11.6, 0.58], [12.2, 0.42], [12.9, 0.37]]);
+      hose([[7.45, 1.18], [7.4, 0.82], [7.2, 0.56], [6.85, 0.42], [6.4, 0.38]]);
+      hose([[17.5, 1.18], [17.52, 0.75], [17.35, 0.45], [17.05, 0.36], [16.75, 0.38]]);
+      hose([[1.7, 1.18], [1.68, 0.8], [1.85, 0.5], [2.15, 0.38], [2.45, 0.38]]);
+      for (const x of [2.0, 6.75, 12.4, 16.95]) block(m, "gearLight", x - 0.07, x + 0.07, 0.86, Y0 + 0.01, ...side(s, 1.2, 1.44));
+    });
+}
+/** A prism of the (z, y) section `q` along x. */
+function sweepX(m: MeshBuilder, mat: string, q: Ring, x0: number, x1: number): void {
+  m.sweep(mat, "x", q, x0, q, x1);
 }
 
 // --- the section ----------------------------------------------------------------------------
@@ -391,38 +538,35 @@ function roof(m: MeshBuilder, raised: boolean): void {
 function section(m: MeshBuilder, l: Livery, raised: boolean): void {
   m.scope("body", () => {
     m.scope("shell", () => shell(m));
-    m.scope("frame", () => {
-      const [a, b, w, k] = [N, XI, W - 0.03, 0.12];
-      const r: Ring = [[a, -w + k], [a - k, -w], [b, -w], [b, w], [a - k, w], [a, w - k]];
-      m.prism("frame", r, 1.05, Y0, false);
-      m.cap("underframe", r, 1.05, false);
-      // the buffer beam's black face
-      block(m, "mask", N + 0.003, N + 0.015, 1.06, Y0 - 0.01, -W + 0.17, W - 0.17);
-    });
-    m.scope("equipment", () => {
-      block(m, "underframe", MID - 2.35, MID + 2.35, 0.62, 1.05, -1.15, 1.15);
-      block(m, "frame", MID - 2.1, MID - 0.6, 0.5, 0.62, -0.9, 0.9);
-    });
+    m.scope("underframe", () => underframe(m));
     // the drawbar half to the coupling plane
-    m.scope("drawbar", () => block(m, "underframe", 0.03, XI + 0.01, HINGE_Y - 0.09, HINGE_Y + 0.09, -0.12, 0.12));
+    m.scope("drawbar", () => block(m, "underframe", 0.03, XI + 0.4, HINGE_Y - 0.1, HINGE_Y + 0.05, -0.14, 0.14));
+    m.scope("inner end", () => {
+      for (const s of [-1, 1]) {
+        block(m, "cabinet", XI - 0.07, XI + 0.01, 2.85, 3.3, ...side(s, 1.15, 1.5));
+        block(m, "gear", XI - 0.1, XI + 0.01, 2.2, 2.38, ...side(s, 1.2, 1.5));
+        const p: Vec3[] = [[XI - 0.09, 2.25, s * 1.35], [0.36, 1.95, s * 1.35], [0.2, 1.72, s * 1.35], [0.03, 1.66, s * 1.35]];
+        for (let i = 1; i < p.length; i++) m.rod("rubber", p[i - 1]!, p[i]!, 0.04, 6);
+        block(m, "gearLight", XI - 0.08, XI + 0.01, 1.7, 1.95, ...side(s, 1.3, 1.5));
+      }
+    });
   });
   m.scope("sides", () => {
-    m.scope("right side", () => sideSkin(m, 1, l, false));
-    m.scope("left side", () => sideSkin(m, -1, l, true));
+    m.scope("right side", () => sideSkin(m, 1, l));
+    m.scope("left side", () => sideSkin(m, -1, l));
   });
   m.scope("cab", () => {
     cabEnd(m, l);
     m.scope("lower end", () => frontGear(m));
   });
   m.scope("bogies", () => {
-    for (const xc of [MID - PIVOT, MID + PIVOT])
-      m.scope(xc > MID ? "front bogie" : "rear bogie", () => bogie(m, { xc, halfBase: HALF_BASE, wheelR: WHEEL_R, frameTop: WHEEL_R + 0.25 }));
+    for (const xc of [MID - PIVOT, MID + PIVOT]) m.scope(xc > MID ? "front bogie" : "rear bogie", () => wagBogie(m, xc));
   });
   m.scope("roof equipment", () => roof(m, raised));
 }
 
 /** The bellows duct between the inner ends (z, y). */
-const DUCT: Array<[number, number]> = [[-0.22, 1.62], [0.22, 1.62], [0.22, 3.85], [-0.22, 3.85]];
+const DUCT: Array<[number, number]> = [[-0.3, 1.66], [0.3, 1.66], [0.3, 3.58], [-0.3, 3.58]];
 
 export function irWag12b(v?: ParamValues): MeshBuilder {
   const l = livery(v);
@@ -439,21 +583,19 @@ export function irWag12b(v?: ParamValues): MeshBuilder {
 /** The two sections for distant views: each body with its cab end and flat inner end, the bogies and the roof boxes (no pantograph). */
 export function irWag12bLod(v?: ParamValues): MeshBuilder {
   const l = livery(v);
-  const ys = kinks(TIP, HW);
-  const setback = ys.map((y) => [y, endPlan(y, lerpTable(HW, y))[3]![1]] as const);
-  const flat = [[Y0, XI], [ROOF, XI]] as const;
-  // the face's black mask round the windscreens, the sides' over the cab door and window
-  const glass = (e: number) => ({ u: [-W + 0.1, W - 0.1] as const, y: [2.62, 3.7] as const, mat: "mask", ends: [e] });
+  const flat = [[Y0, XI], [CROWN, XI]] as const;
+  // the sides' mask over the cab door and window
   const cabSide = (e: number) => {
-    const [a, b] = [e * (N - 2.82), e * (N - 0.62)].sort((p, q) => p - q) as [number, number];
-    return [{ x0: a, x1: b, side: [[Y0, FOOT_LINE, "light"], [FOOT_LINE, 2.86, "body"], [2.86, 3.72, "mask"], [3.72, ROOF_LINE, "body"], [ROOF_LINE, 9, "roof"]] as Band[] }];
+    const [a, b] = [e * 16.0, e * (N - 0.4)].sort((p, q) => p - q) as [number, number];
+    return [{ x0: a, x1: b, side: [[Y0, BLUE, "frame"], [BLUE, MASK, "body"], [MASK, SIDE_HEAD, "mask"], [SIDE_HEAD, 9, "light"]] as Band[] }];
   };
+  const lodSide: Band[] = [[Y0, BLUE, "frame"], [BLUE, FOOT, "light"], [FOOT, FIELD, "body"], [FIELD, GUTTER, "light"], [GUTTER, 9, "roof"]];
   const shellOf = (e: number, k: number): LodShell => ({
-    y0: Y0, hw: HW, roof: "roof", side: SIDE, end: END, section: k,
+    y0: Y0, hw: HW, roof: "roof", side: lodSide, end: END, section: k,
     ...(e > 0
-      ? { front: { tip: TIP, setback }, rear: { tip: flat.map(([y, x]) => [y, x] as const), paint: INNER } }
-      : { front: { tip: flat.map(([y, x]) => [y, -x] as const), paint: INNER }, rear: { tip: TIP.map(([y, x]) => [y, -x] as const), setback } }),
-    endWindows: [glass(e)], cabs: cabSide(e),
+      ? { front: { tip: TIP, setback: SETBACK }, rear: { tip: flat.map(([y, x]) => [y, x] as const), paint: INNER } }
+      : { front: { tip: flat.map(([y, x]) => [y, -x] as const), paint: INNER }, rear: { tip: TIP.map(([y, x]) => [y, -x] as const), setback: SETBACK } }),
+    cabs: cabSide(e),
   });
   const parts: LodPart[] = [];
   for (const [e, k] of [[1, 0], [-1, 1]] as const) {
@@ -461,9 +603,8 @@ export function irWag12bLod(v?: ParamValues): MeshBuilder {
     const sorted = (a: number, b: number): [number, number] => (a < b ? [a, b] : [b, a]);
     parts.push(
       { section: k, draw: (mm) => mm.scope("running gear", () => { for (const xc of [MID - PIVOT, MID + PIVOT]) lodBogie(mm, X(xc), HALF_BASE + WHEEL_R + 0.2, 1.05); }) },
-      { section: k, optional: 40, draw: (mm) => mm.scope("frame", () => { const [a, b] = sorted(X(XI), X(N)); lodSideBox(mm, "frame", [[a, 1.05], [b, 1.05], [b, Y0], [a, Y0]], -W + 0.03, W - 0.03); }) },
-      { section: k, optional: 20, draw: (mm) => mm.scope("plough", () => { const [a, b] = sorted(X(N - 0.1), X(N + 0.3)); lodSideBox(mm, "face", [[a, 0.14], [b, 0.14], [b, 0.98], [a, 0.98]], -1.45, 1.45); }) },
-      { section: k, optional: 15, draw: (mm) => mm.scope("air conditioning", () => { const [a, b] = sorted(X(N - 2.05), X(N - 1.0)); lodRoofBox(mm, "ac", a, b, 0.74, 0.7, ROOF - 0.01, ROOF + 0.34); }) },
+      { section: k, optional: 40, draw: (mm) => mm.scope("plough", () => { const [a, b] = sorted(X(N - 0.29), X(N + 0.04)); lodSideBox(mm, "face", [[a, 0.16], [b, 0.16], [b, Y0], [a, Y0]], -1.5, 1.5); }) },
+      { section: k, optional: 15, draw: (mm) => mm.scope("air conditioning", () => { const [a, b] = sorted(X(16.03), X(17.58)); lodRoofBox(mm, "ac", a, b, 0.73, 0.73, CROWN - 0.01, 4.31); }) },
     );
   }
   return fitLod({
