@@ -227,6 +227,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cd-130": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a raised lamp moulding, hooded headlamp, light framed windscreens, square buffers and separate 123 and 130 bodies." },
   ],
+  "proc-vehicle-cd-150": [
+    { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the 150 and 151 with the real nose, bogies and roof, each livery painted and numbered after its own photograph." },
+  ],
   "proc-vehicle-cd-163": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Redraw the model from the photographs with the current rules, and add a much more detailed max level of detail above it as a proof of concept." },
   ],
