@@ -14,6 +14,7 @@ import { AIRCRAFT_CATALOG } from "../generator/aircraft";
 import { SKYSCRAPERS } from "../generator/skyscrapers";
 import { materialPositions } from "../generator/meshAudit";
 import { VEHICLES } from "../generator/vehicles";
+import { countryName } from "../generator/factTable";
 import { ALL_VEHICLES, BUILDINGS, DESIGNS, buildExport, generateReferences, vehicleSeat, withLodFacts } from "../generator/generate";
 import { VILLAGE_HOUSES } from "../generator/village";
 import { COUNTRY_NAMES, countryOf } from "../generator/factTable";
@@ -364,7 +365,17 @@ describe("buildExport", () => {
         const listed = meta.buildings.find((b) => b.id === r.id)
           ?? village.buildings.find((b) => b.id === r.id)
           ?? vehicles.vehicles.find((v) => v.id === r.id);
-        expect(r).toMatchObject(listed!);
+        // the record is the meta entry but for what only the game reads -- the LOD facts, the
+        // cab and the counted doors -- and the country, a code there and its name on the site
+        const { lodParams, superlod, entrances, cab, passengerDoors, country, ...shared } = listed!;
+        const vehicle = r.id.startsWith("proc-vehicle-");
+        expect(lodParams).toBeDefined();
+        expect(superlod !== undefined).toBe(!vehicle);
+        expect(entrances === undefined || !vehicle).toBe(true);
+        expect(cab !== undefined).toBe(vehicle);
+        expect(passengerDoors !== undefined).toBe(vehicle);
+        expect(r.country).toBe(country && countryName(country));
+        expect(r).toMatchObject(shared);
         // a skyscraper is tall (the twin towers' podium is the widest); the landmarks and stations need not be
         if (r.id.startsWith("proc-building-sky-")) expect(r.sizeY).toBeGreaterThan(1.5 * Math.max(r.sizeX, r.sizeZ));
         for (const ref of r.references) expect(fs.statSync(path.join(dir, ref.url)).size).toBe(ref.bytes);
