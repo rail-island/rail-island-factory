@@ -872,6 +872,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-sncf-tgv-m": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its deep blunt nose, lamps inside the black mask, arched grey skirt and each car's own doors, windows and roof." },
   ],
+  "proc-vehicle-sncf-z20500": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a flat leaning face with bevelled corners and housed lamps, each door's fruit on its white pear, a slanted leaf and front numbers." },
+  ],
   "proc-vehicle-solaris-urbino-15": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (windscreen dropping to the kerb, silver lamp strip, dark display cap)." },
   ],
