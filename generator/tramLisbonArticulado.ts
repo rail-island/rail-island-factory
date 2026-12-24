@@ -65,7 +65,7 @@ const box = (a: number, b: number, y0: number, y1: number): P2[] => [[a, y0], [b
 /** The one mirror, on the doors' side: a bracket on the cab's corner, a bent arm, the hanging head. */
 function mirror(m: MeshBuilder, n: CabNose): void {
   const X = (d: number): number => n.s.e * (n.s.xTip - d);
-  m.scope("mirror", () => {
+  m.scope("mirrors", () => {
     const pts: Vec3[] = [[X(0.7), 2.56, 1.1], [X(0.56), 2.56, 1.24], [X(0.5), 2.5, 1.33], [X(0.5), 2.36, 1.33]];
     block(m, "body", X(0.76), X(0.64), 2.49, 2.63, 1.08, 1.15);
     for (let i = 1; i < pts.length; i++) m.rod("body", pts[i - 1]!, pts[i]!, 0.018, 6);
