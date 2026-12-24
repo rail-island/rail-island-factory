@@ -528,6 +528,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ir-wg": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as 10491 with a bolted silver smokebox front, stepped name board plates, a thicker boiler, tall maroon cylinder casings and full valve gear." },
   ],
+  "proc-vehicle-ir-wp": [
+    { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a deep rounded nose with its star and sunken headlamp, narrow falling valances, tall cylinders with full Walschaerts gear and a new tender." },
+  ],
   "proc-vehicle-irisbus-citelis": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (one black screen field, leaf-shaped silver lamp housings, slanted tail louvres, round tail lamps)." },
   ],
