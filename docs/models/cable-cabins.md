@@ -1,7 +1,7 @@
 # Cable car cabins
 
 **Covers** - the procedural cable car cabins (the aerial tramway car, the small gondola and the parametric chairlift chair), the reference GLBs and photos they reproduce, their dimensions, the rope, door-sill and seat datums the webapp hangs them by, the ropes the game draws for them, the chair's parameters, the triangle budget and the deviations from the references.
-**Code** - `generator/cableCabins.ts`, `generator/chairliftChair.ts`, `generator/ulriksbanenCabin.ts`, `test/face-ulriksbanen-cabin.test.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
+**Code** - `generator/cableCabins.ts`, `generator/chairliftChair.ts`, `generator/gondolaCabin.ts`, `generator/ulriksbanenCabin.ts`, `test/face-gondola-cabin.test.ts`, `test/face-ulriksbanen-cabin.test.ts`, `test/chairlift.test.ts`, `test/referenceModels.test.ts`, `test/models.test.ts`, `test/jsModel.test.ts`
 **See also** - [world-cabins.md](world-cabins.md) (the ten world cabins on the cabin kit), [vehicles.md](vehicles.md) (the `sweep` primitive, `vehicleParts.ts`), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md)
 
 ## The designs
@@ -9,7 +9,7 @@
 | id | title | reference GLB | photos | size (x * y * z) | triangles |
 |---|---|---|---|---|---|
 | `veh-cablecar-cabin` | Aerial Tramway Car | `db/cablecar/glb/cablecar-cabin.glb` | `assets/cablecar-cabin/` | 2.53 * 6.93 * 5.13 m | about 6,400 |
-| `veh-gondola-cabin` | Small Gondola | `db/cablecar/glb/gondola-cabin.glb` | `assets/gondola-cabin/` | 2.08 * 4.89 * 2.11 m | about 3,100 |
+| `veh-gondola-cabin` | Small Gondola | `db/cablecar/glb/gondola-cabin.glb` | `assets/gondola-cabin/` | 2.09 * 4.89 * 2.08 m | about 7,800 |
 | `veh-chairlift-chair` | Chairlift Chair | none (new design) | `assets/chairlift/` | 2.40-4.40 * 3.80 * 0.90 m (by seats; 1.10 with the bubble) | 4,500-7,400 |
 
 Both stand in for the hand-authored GLBs of the same names in the webapp's model
@@ -32,7 +32,7 @@ the station's boarding platform is built to). The models are drawn so both stay 
 | tramway car | y 0 .. 6.93 | 6.66 (the sheaves' tread) | 0.961 (meta 0.9603) | 0.25 | 0.036 (meta 0.0361) |
 | gondola | y -0.10 .. 4.795 | 4.14 (grip jaws) | 0.866 (meta 0.866) | 0.43 | 0.108 (meta 0.109) |
 
-The constants are `ULRIKSBANEN.rope` and `GON.rope` / `GON.sill`; change a
+The constants are `ULRIKSBANEN.rope` and `GONDOLA.rope` / `GONDOLA.sill`; change a
 datum only together with the meta entry.
 
 **No cabin draws its rope**: the game draws every rope of a line from the cabin's
@@ -61,27 +61,13 @@ Deviations: the real car rides two track ropes with the haul rope between them, 
 
 ## Small gondola
 
-The rope runs along **x** (yaw 0); the door faces +z.
-
-- **Body** - a 36-sided lathe: a red belly dish, the black rubber bumper whose
-  top is the door sill (0.43 m), the red skirt swelling to a proud waist rail at
-  1.0 m, the tinted glazing leaning in to the roof rail at 2.6-2.7 m and a red
-  dome. Six red ribs follow the glass; the two either side of the door run down
-  to the sill. The door has a dark centre joint, dark edges in the skirt and a
-  steel handle.
-- **Roof** - six dark vents and the steel hanger plate.
-- **Hanger** - a steel arm with a dark collar, then the detachable grip: its
-  body under the rope, two steel jaws closing on a short piece of haul rope at
-  y 4.14 (the game's rope), a spring box beside it and a carriage carrying two
-  running wheels on top (to 4.795 m), as in the photo where the grip head rises
-  above the cable.
-
-Deviation from the reference GLB: the reference's hanger put the rope at the
-very top (y 4.74, a fraction of 0.989) and its floor pan at 0.315 (0.085),
-neither of which matches the meta entry (0.866 and 0.109, measured on an
-earlier, taller version). This model follows the meta, so the game's rope runs
-through the grip jaws and the platform meets the door sill. The reference's
-interior benches and skid bars are left out (the glass is opaque).
+Redrawn from the photographs in `assets/gondola-cabin/` (`generator/gondolaCabin.ts` holds the measurements): a round red cabin
+on a bent arm, rope along **x** (yaw 0), door on +z. Eight barrel-shaped faces between posts every 45 degrees, the door leaves'
+panes reaching lower than the others; see-through glass over benches, pole and rails; a sill plate, bumpers round the ends, a
+wide flat perforated floor (0.78 of the waist) with a guide rail; a low red rim round a grey cap on four mounts. The arm leans out
+from the roof to stand 0.42 m on the door's side of the rope, with five rungs; the grip closes on y 4.14 under two running wheels.
+Deviations: the arm is about a tenth shorter than photographed (the game's rope height), no resort lettering is drawn.
+`test/face-gondola-cabin.test.ts` checks the features.
 
 ## Chairlift chair
 
