@@ -461,7 +461,7 @@ export function drawPowerBogie(m: MeshBuilder, xc: number): void {
     const x = xc + dx;
     m.sweep("steel", "z", ngon(8, 0.1, 0, x, ay), -0.95, ngon(8, 0.1, 0, x, ay), 0.95);
     for (const s of [-1, 1]) {
-      extrude(m, "tread", "z", ngon(N, r, Math.PI / N, x, ay), side(s, 0.665, 0.8));
+      extrude(m, "tread", "z", ngon(N, r, 0, x, ay), side(s, 0.665, 0.8));
       extrude(m, "brakeDisc", "z", ngon(12, r * 0.8, 0, x, ay), side(s, 0.8, 0.82));
       extrude(m, "wheel", "z", ngon(8, r * 0.42, 0, x, ay), side(s, 0.82, 0.87));
     }
