@@ -1,15 +1,14 @@
 # IR WP source references
 
 **Covers** - provenance of the IR WP model (`proc-vehicle-ir-wp`): photographs of 7200, 7161 'Akbar', 7043 and other WPs, and the published figures.
-**Code** - `generator/inWp.ts`, `generator/worldSteamLocos.ts`
+**Code** - `generator/inWp.ts`, `generator/inWpParts.ts`, `generator/worldSteamLocos.ts`
 **See also** - [the reference](../../docs/models/india-trains.md)
 
 ## Photographs
 
-Downloaded from Wikimedia Commons (`pnpm refs:fetch`). No orthographic side view of a WP is on
-Commons: the side is read from the three-quarter views with a projective fit over the drivers
-(13 ft coupled wheelbase), the heights from the buffer centres (1.07 m) and the nose's ring
-(about 149 px/m at the front of `photo-682-...`).
+Downloaded from Wikimedia Commons (`pnpm refs:fetch`). The measures come from cameras solved together
+for four of them (682, Akbar from its right, 66-271, Moradabad): the wheels on the rail and the buffer
+heads fix each camera. The cab, bands and tender are checked on the works view of 3024.
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
@@ -21,6 +20,11 @@ Commons: the side is read from the three-quarter views with a projective fit ove
 | `photo-indian-railways-wp-7043-varanasi.jpg` | Indian Railways WP 7043 Varanasi.jpg | https://commons.wikimedia.org/wiki/File:Indian_Railways_WP_7043_Varanasi.jpg | Hans-Peter Bärtschi | CC BY-SA 4.0 | 7043 in service: the black livery with crimson valance, beam and cylinders |
 | `photo-northern-railway-wp.jpg` | Northern Railway WP.tif | https://commons.wikimedia.org/wiki/File:Northern_Railway_WP.tif | Hans-Peter Bärtschi | CC BY-SA 4.0 | in service, front three-quarter: the star on the nose, the chrome rim, the sweep plates |
 | `photo-steam-loco-wp-7397-national-rail-museum-new-delhi.jpg` | Steam Loco WP 7397 National Rail Museum New Delhi.JPG | https://commons.wikimedia.org/wiki/File:Steam_Loco_WP_7397_National_Rail_Museum_New_Delhi.JPG | Gryffindor | CC0 | a museum scale model of 7397: the whole side layout (smooth boiler top, low chimney, cab, high rectangular tender on two bogies) |
+| `photo-66-271-steam-engine-nr-calcutta-india-1966-51192981441.jpg` | 66-271 Steam engine nr Calcutta India 1966 (51192981441).jpg | https://commons.wikimedia.org/wiki/File:66-271_Steam_engine_nr_Calcutta_India_1966_(51192981441).jpg | wilford peloquin | CC BY 2.0 | a WP in service, right three-quarter: the whole side at once (bands, reach rod, valance and its curved fall, cylinder casing, motion, trailing truck, tender bogies), the plain nose's depth; camera solved for the measurements |
+| `photo-moradabad-class-wp.jpg` | Moradabad Class WP.tif | https://commons.wikimedia.org/wiki/File:Moradabad_Class_WP.tif | Hans-Peter Bärtschi | CC BY-SA 4.0 | left three-quarter from low down: nose depth, cylinder and valve covers, guide bars, the curved valance; camera solved |
+| `photo-fablok-35lat-5000lokomotyw-1959.jpg` | Fablok 35lat 5000Lokomotyw 1959.JPG | https://commons.wikimedia.org/wiki/File:Fablok_35lat_5000Lokomotyw_1959.JPG | Unknown author | Public domain | 3024 new from the works (Fablok, 1959), nearly side-on: the skyline casing, band positions, askew front window, cab, the roof carried on over the tender, the tender's stepped rear |
+| `photo-nrm-wp-7200.jpg` | NRM WP 7200.JPG | https://commons.wikimedia.org/wiki/File:NRM_WP_7200.JPG | Bahnfrend | CC BY 3.0 | 7200 front three-quarter: the straight-falling valance and sloped apron of the first WPs |
+| `photo-coal-carrier-for-steam-engines.jpg` | COAL CARRIER FOR STEAM ENGINES.jpg | https://commons.wikimedia.org/wiki/File:COAL_CARRIER_FOR_STEAM_ENGINES.jpg | Dipsbarua | CC BY-SA 4.0 | 7200's tender from the rear: ladder, headlamp on its bracket, corner pipes, marker lamps, beam, cast bogie frames and equalisers, yellow border |
 
 ## Published figures
 
