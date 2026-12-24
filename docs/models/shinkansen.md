@@ -290,7 +290,7 @@ combinations hashed before and after):
   frame on a lone car's inner end, the cars hinged without a joint part (`articulate` with no bellows; the
   DB 472's); `lodMiddleRoofBlocks` - roof blocks on every intermediate car in
   the distant model (the 592's humps); a livery's `endLettering` item's `letterStroke` (bold lettering:
-  Iryo); `roofWells.endCarOnly` - the well on the end car only (the Z 20500's pantograph end);
+  Iryo); `roofWells.endCarOnly` - the well on the end car only (the CP 3500's pantograph end);
   `leafEdgeStripe` - paint down each door leaf's meeting edge (the MI 09's jade); `lodRoof.centreZ` - the
   distant model's roof block off the centre line (the X 3800's turret); `endSection` - the end car's own
   crown and shoulder tables (no design uses it now: the Regio 2N's kinds of car are series of their own); `railcarUnderside` - a
