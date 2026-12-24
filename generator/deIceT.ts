@@ -1,203 +1,90 @@
-// The ICE T (DB class 411/415, the OBB's 4011; Siemens, DWA and Fiat 1999) on the series kit
-// (shinkansen.ts): the narrow tilting body, tucked in under the belly and drawn in over a flatter roof;
-// the short, blunt nose on its round bumper, the big raked windscreen with its tinted head, the slanted
-// lamp clusters and the DB logo between them; the lounge's black glass behind the cab, pointed toward
-// the nose; the red stripe ending in a slant under it and broken by the "ICE" lettering; the black window
-// band on every car, interrupted at the doors with their porthole windows ("Dritteleinstieg": one door a
-// side about a third along each car); the pantograph over the end car's rear bogie. Registered in
-// deUnits.ts. See docs/models/germany-trains.md and assets/db-ice-t/SOURCES.md.
+// The ICE T (DB class 411/415, the OBB's 4011; Siemens, DWA and Fiat 1999): the narrow tilting train on
+// the series kit's cars (shinkansen.ts), with the nose of deIceTNose.ts and the sides, roofs, skirts and
+// bogies of deIceTCar.ts, measured on the photographs in assets/db-ice-t/SOURCES.md. The DB's set is Tz
+// 1126 "Leipzig" (411 026-8), the OBB's Tz 1191 "Salzburg" (4011 091-8), both photographed.
+// Registered in deUnits.ts. See docs/models/germany-trains.md.
 
-import type { MeshBuilder } from "./meshBuilder.ts";
-import type { ShinkansenLivery, ShinkansenSeries } from "./shinkansen.ts";
+import type { MaterialSpec } from "./meshBuilder.ts";
+import type { SeriesLayout, ShinkansenLivery, ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import type { Pt } from "./sliceLoft.ts";
+import { NOSE_HOLE } from "./cabNose.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import { crownPane, sidePanel, type SliceBody } from "./sliceBody.ts";
-import { insulator } from "./czElectricKit.ts";
-import { block } from "./vehicleParts.ts";
+import { BODY, drawIceTNose, JOIN, NOSE_BOGIE, ROOF, STRIPE } from "./deIceTNose.ts";
+import { BOGIE, carFittings, DOOR_Y, END_DOOR, END_LENGTH, END_WINDOWS, iceTBody, iceTBogie, iceTDoor, iceTPantograph, MIDDLE_DOOR, MIDDLE_LENGTH, MIDDLE_WINDOWS, PANE_Y, WELL } from "./deIceTCar.ts";
 
-const ICE_WHITE = "#eceeee";
+/** The kit's cab face left open: it draws the nose as its fitting. The distant model keeps a face of its own. */
+const FACE: SeriesCabFace = {
+  dJoin: JOIN, dSide: JOIN, first: 7.62, reach: 0, roofFrom: 9, cols: [1, 1, 1, 1],
+  profile: [[BODY.B, JOIN], [3.8, JOIN]], corner: [[BODY.B, 0.5], [3.8, 0.5]], rows: [BODY.B, 3.8],
+  bands: () => [[0, 9, NOSE_HOLE]],
+  panes: [], lodGlass: { hw: 0.85, y: [2.06, 3.38] },
+  fittings: (m, n) => drawIceTNose(m, (d) => n.s.e * (n.s.xTip - d), true),
+  lodBands: [[0, 2.06, "body"], [2.06, 3.38, "mask"], [3.38, 9, "body"]],
+  lod: {
+    profile: [[0.42, 0.3], [0.93, 0.03], [2.06, 0.8], [3.38, 2.58], [3.85, 4.6]],
+    corner: [[0.42, 0.8], [2.06, 0.9], [3.38, 0.9], [3.85, 0.6]], cornerDepth: [[0.42, 1.2], [2.06, 1.9], [3.38, 1.5], [3.85, 0.4]],
+    rows: [0.42, 0.93, 2.06, 3.38, 3.85],
+  },
+};
 
-/** Where the cab face meets the body, behind the tip; the crown still rises behind it (`endCrown`). */
-const DJOIN = 4.2;
+const pane = (color: string, roughness = 0.1): MaterialSpec => ({ color, metallic: 0.3, roughness, glass: true });
+const PAINT: Record<string, MaterialSpec> = {
+  body: c("#e9ebeb", 0.35), stripe: c("#e2001a", 0.35), skirtG: c("#d3d3cd", 0.5), ledge: c("#f4f5f4", 0.35), flute: c("#dfe0dd", 0.4), band: c("#1a1d21", 0.2), mask: c("#101215", 0.25),
+  glass: pane("#23292f"), loungeGlass: pane("#252c33"), screenGlass: pane("#3d4a52", 0.08), screenTintGlass: pane("#4a3548", 0.08), roofLampGlass: pane("#8d9ba3", 0.1), lampGlass: pane("#a9b4ba", 0.1), cabGlass: pane("#262d34"),
+  lampPod: c("#e6e8e8", 0.3), lampChrome: c("#c5cbce", 0.2), lampRib: c("#dfe5e7", 0.2), lampHead: { color: "#f7f2df", roughness: 0.15, lamp: { role: "head" } }, lampRed: { color: "#8b3a37", roughness: 0.2, lamp: { role: "tail" } },
+  coverJoint: c("#26282a", 0.7), jointDark: c("#4a4d4f", 0.7), seam: c("#a3a6a5", 0.6), bolt: c("#6c7072", 0.6), slotDark: c("#1c1d1f", 0.8), grille: c("#45494d", 0.6),
+  logoRed: c("#e2001a", 0.45), lettering: c("#4b4f53", 0.6), nameGrey: c("#8a8f94", 0.5), armsGold: c("#b99a3c", 0.5), armsRed: c("#b9403a", 0.5), gangway: c("#5b6064", 0.5), endDark: c("#1d1f21", 0.85), rubber: c("#1b1d1f", 0.85), bellows: c("#1a1c1e", 0.85), wiper: c("#1a1b1d", 0.6),
+  wellFloor: c("#3d3f41", 0.8), insulatorRed: c("#7e2a26", 0.5), steelDark: c("#3c3f42", 0.6), cable: c("#17191b", 0.75), cableGrey: c("#6f7376", 0.6), caseGrey: c("#6c6f70", 0.7), caseDark: c("#2d2e30", 0.8),
+  under: c("#232426", 0.85), pantograph: c("#55312e", 0.6), bogieFrame: c("#2d2c2b", 0.8), bogieLight: c("#3b3937", 0.75), bracket: c("#8f9394", 0.5), damper: c("#5c5a56", 0.6), spring: c("#3d3a36", 0.75), springCore: c("#1b1c1e", 0.85), rail: c("#a9aeb1", 0.4), tread: c("#454341", 0.55), wheelPlate: c("#363432", 0.7),
+};
 
-/** The stripe (Kinding and Hannover photographs: 0.5 - 0.67 m over the door sill, under the window band). */
-const STRIPE: readonly [number, number] = [1.66, 1.83];
-/** The black window band and the windows in it (0.8 - 1.4 m over the door sill). */
-const BAND: readonly [number, number] = [1.9, 2.6];
-const WINDOWS: readonly [number, number] = [1.94, 2.56];
-
-/** The livery: white, the stripe, the black band; the stripe's slanted front under the lounge glass, the "ICE" lettering in a gap of the stripe, the OBB's logo in another. */
-function iceTLivery(title: string, number: string, obb = false): ShinkansenLivery {
-  const bands: ShinkansenLivery["bands"] = [[0, STRIPE[0], "body"], [STRIPE[0], STRIPE[1], "stripe"], [STRIPE[1], 9, "body"]];
-  const gap = (d0: number, d1: number) => ({ mat: "body", front: [[STRIPE[0] - 0.01, d0], [STRIPE[1] + 0.01, d0]] as Pt[], back: [[STRIPE[0] - 0.01, d1], [STRIPE[1] + 0.01, d1]] as Pt[] });
+/** White, the red stripe running unbroken past the cab (the cars' fittings add the mark in it and the city's name). */
+function iceTLivery(title: string, number: string): ShinkansenLivery {
+  const bands: ShinkansenLivery["bands"] = [[0, BODY.B, "skirtG"], [BODY.B, STRIPE[0], "body"], [STRIPE[0], STRIPE[1], "stripe"], [STRIPE[1], 9, "body"]];
   return {
-    title, number,
-    palette: {
-      body: c(ICE_WHITE), stripe: c("#ec0016"), roofG: c("#dfe2e4", 0.55), skirtG: c("#ced2d5", 0.55), cabMask: c("#17191c", 0.3),
-      band: c("#1b1d21", 0.18), iceGrey: c("#8f969d", 0.45), logoRed: c("#ec0016"), lampG: c("#5a6068", 0.3), screen: c("#3e4a55", 0.08),
-      screenTint: c("#40324f", 0.08), grille: c("#45494e", 0.6),
-    },
-    bands, doors: bands, roof: "roofG", skirt: "skirtG",
-    endSweeps: [
-      // the stripe's front end, slanted (its foot further forward), on the face's corners too
-      { mat: "body", face: true, front: [[STRIPE[0] - 0.01, -9], [STRIPE[1] + 0.01, -9]], back: [[STRIPE[0] - 0.01, 2.05], [STRIPE[1] + 0.01, 2.3]] },
-      // the gap for the "ICE" lettering, between the lounge and the door
-      gap(4.15, 5.45),
-      ...(obb ? [gap(13.15, 14.6)] : []),
-      // the lounge's black glass behind the cab: pointed toward the nose at the sill, its head curving down along the cab's rear
-      { mat: "band", front: [[BAND[0], 2.75], [2.05, 2.95], [2.2, 3.2], [2.35, 3.5], [2.48, 3.85], [BAND[1], 4.3]], back: [[BAND[0], 6.7], [BAND[1], 6.7]] },
-      // the frame between the cab's side window and the lounge's
-      { mat: "grille", front: [[BAND[0], 4.3], [BAND[1], 4.3]], back: [[BAND[0], 4.36], [BAND[1], 4.36]] },
-    ],
-    endLettering: [
-      { text: "ICE", d: 4.3 - DJOIN, y: 1.5, h: 0.46, mat: "iceGrey" },
-      ...(obb ? [{ text: "OBB", d: 13.3 - DJOIN, y: 1.625, h: 0.25, mat: "logoRed" }] : []),
-    ],
+    title, number, palette: PAINT,
+    bands, doors: bands, lodSides: [[0, STRIPE[0], "body"], [STRIPE[0], STRIPE[1], "stripe"], [STRIPE[1], 9, "body"]], roof: "body", skirt: "ledge",
   };
 }
 
-const mirror = (pts: readonly Pt[]): Pt[] => pts.map(([l, y]): Pt => [-l, y]).reverse();
-/** A rectangle [lat0, lat1] x [y0, y1]. */
-const box = (l0: number, l1: number, y0: number, y1: number): Pt[] => [[l0, y0], [l1, y0], [l1, y1], [l0, y1]];
-
-/** A lamp cluster (viewer's right): a parallelogram leaning out toward its top, under the windscreen's corner. */
-const CLUSTER: Pt[] = [[0.56, 1.52], [0.9, 1.52], [1.04, 1.95], [0.7, 1.95]];
-/** Its lens, the outer half. */
-const LENS: Pt[] = [[0.76, 1.56], [0.88, 1.56], [1.0, 1.91], [0.88, 1.91]];
-/** Its four slats on the inner side, beside the lens. */
-const SLATS: Pt[][] = [0, 1, 2, 3].map((k) => {
-  const y = 1.58 + k * 0.085;
-  const l = 0.6 + (y - 1.52) * 0.33;
-  return [[l, y], [l + 0.11, y], [l + 0.12, y + 0.035], [l + 0.01, y + 0.035]];
-});
-/** The DB logo, 0.4 by 0.19 m, between the lamp clusters: its red frame and the letters D and B drawn in bars. */
-const LOGO_Y = -0.48;
-const DB_LOGO: Pt[][] = [
-  box(-0.2, 0.2, 2.02, 2.04), box(-0.2, 0.2, 2.19, 2.21), box(-0.2, -0.18, 2.04, 2.19), box(0.18, 0.2, 2.04, 2.19),
-  box(-0.14, -0.12, 2.065, 2.165), box(-0.12, -0.05, 2.065, 2.083), box(-0.12, -0.05, 2.147, 2.165),
-  [[-0.05, 2.065], [-0.032, 2.083], [-0.05, 2.083]], [[-0.05, 2.147], [-0.032, 2.147], [-0.05, 2.165]],
-  box(-0.05, -0.032, 2.083, 2.147),
-  box(0.02, 0.04, 2.065, 2.165), box(0.04, 0.11, 2.065, 2.083), box(0.04, 0.105, 2.106, 2.124), box(0.04, 0.105, 2.147, 2.165),
-  box(0.11, 0.128, 2.083, 2.106), box(0.105, 0.123, 2.124, 2.147),
-].map((pts) => pts.map(([l, y]): Pt => [l, y + LOGO_Y]));
-
-/** The windscreen's outline (head-on), right half from the foot's centre to the head's: a rounded U, wider at its head. */
-function screenHalf(grow: number): Pt[] {
-  const g = grow;
-  return [[0, 2.15 - g], [0.45, 2.17 - g], [0.66 + g * 0.7, 2.24 - g * 0.7], [0.82 + g, 2.4], [1.02 + g, 2.8], [1.16 + g, 3.2], [1.13 + g, 3.37], [0.95 + g * 0.7, 3.48 + g * 0.7], [0.55, 3.53 + g], [0, 3.54 + g]];
-}
-/** A closed outline from a right half (foot's centre to head's centre), counter-clockwise from the foot's centre. */
-const closed = (half: Pt[]): Pt[] => [...half, ...mirror(half).slice(1, -1)];
-/** The part of the windscreen above y (its tinted head). */
-const screenAbove = (y: number): Pt[] => {
-  const h = screenHalf(0).filter(([, py]) => py > y);
-  const below = screenHalf(0).filter(([, py]) => py <= y);
-  const [a, b] = [below[below.length - 1]!, h[0]!];
-  const cut: Pt = [a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0]), y];
-  return closed([[0, y], cut, ...h]);
-};
-
-/**
- * The nose (side-on and head-on photographs, Kinding at about 89 px/m over the rail at the tip): the round
- * bumper from the skirt to 1.45 m, its front 0.95 m up, its top rounding back 0.45 m to the face; the face
- * rising steeply past the lamp clusters (1.5 - 1.88 m) to the windscreen's foot at 2.17 m, 0.95 m behind
- * the tip; the windscreen raked about 35 degrees to its head at 3.5 m, 3.05 m behind the tip; the roof
- * reaching the body's 3.85 m 5.5 m behind the tip. In plan the bumper is round; the face above it rolls
- * into the sides in deep corners, the windscreen wrapping round them.
- */
-const ICE_T_FACE: SeriesCabFace = {
-  dJoin: DJOIN, dSide: 3.6, first: 6.8, roofFrom: 3.6, cols: [6, 4, 1, 1], tolerance: 0.03,
-  profile: [[0.6, 0.34], [0.68, 0.15], [0.8, 0.05], [0.95, 0], [1.15, 0.01], [1.28, 0.05], [1.38, 0.13], [1.45, 0.3], [1.48, 0.45], [1.53, 0.55], [1.7, 0.62], [1.9, 0.7], [2.1, 0.88], [2.3, 1.12], [2.6, 1.52], [2.9, 1.98], [3.2, 2.5], [3.5, 3.05], [3.6, 3.4], [3.66, 3.75], [3.7, DJOIN]],
-  corner: [[0.6, 1.0], [0.95, 1.05], [1.4, 1.0], [1.48, 0.9], [1.55, 0.8], [1.9, 0.85], [2.3, 0.95], [2.9, 1.0], [3.4, 0.9], [3.6, 0.6], [3.7, 0.3]],
-  cornerDepth: [[0.6, 1.25], [0.95, 1.35], [1.4, 1.35], [1.48, 1.3], [1.55, 1.25], [1.9, 1.5], [2.3, 1.9], [2.9, 2.2], [3.4, 1.8], [3.6, 1.0], [3.7, 0.4]],
-  rows: [0.6, 0.68, 0.8, 0.95, 1.05, 1.15, 1.28, 1.38, 1.45, 1.48, 1.53, 1.6, 1.7, 1.8, 1.9, 2.1, 2.3, 2.6, 2.9, 3.2, 3.5, 3.6, 3.66, 3.7],
-  bands: () => [[0, 9, "body"]],
-  // (the distant model's face: the black screen)
-  lodBands: [[0, 2.15, "body"], [2.15, 3.54, "cabMask"]],
-  fields: [
-    // the black rubber round the windscreen, the glass and its tinted head
-    { mat: "cabMask", pts: closed(screenHalf(0.05)) },
-    { mat: "screen", pts: closed(screenHalf(0)) },
-    { mat: "screenTint", pts: screenAbove(3.22) },
-    // the lamp clusters
-    { mat: "lampG", pts: CLUSTER }, { mat: "lampG", pts: mirror(CLUSTER) },
-    { mat: "lampHead", pts: LENS }, { mat: "lampHead", pts: mirror(LENS) },
-    // the joint along the bumper's top
-    { mat: "rubber", pts: [[-1.0, 1.46], [1.0, 1.46], [1.0, 1.48], [-1.0, 1.48]] },
-  ],
-  panes: [],
-  lodGlass: { hw: 1.0, y: [2.17, 3.52] },
-  decals: [
-    // the coupler flap's two halves meeting down the bumper's middle
-    { mat: "rubber", pts: [[-0.008, 0.66], [0.008, 0.66], [0.008, 1.44], [-0.008, 1.44]], fine: 1 },
-    ...[...SLATS, ...SLATS.map(mirror)].map((pts) => ({ mat: "grille", pts, fine: 1 })),
-    ...DB_LOGO.map((pts) => ({ mat: "logoRed", pts, fine: 1 })),
-  ],
-  // the third headlight over the windscreen
-  roofLamp: [0, 3.6, 0.06],
-  // one long wiper, parked upright at the screen's right edge
-  wipers: [[[0.52, 2.28], [0.76, 3.05]]],
-};
-
-/** Windows n of them w wide, `pitch` apart, the first centred at d0 (body d). */
-const windowRow = (d0: number, n: number, pitch: number, w: number): Array<readonly [number, number]> =>
-  Array.from({ length: n }, (_, k) => [d0 + k * pitch - w / 2, d0 + k * pitch + w / 2] as const);
-
-/** The end car's door (body d) behind the lounge, and the intermediate car's a third along it. */
-const END_DOOR: readonly [number, number] = [6.8 - DJOIN, 7.8 - DJOIN];
-const MID_DOOR: readonly [number, number] = [6.15, 7.15];
-const W = 1.6, PITCH = 1.95;
-/** The black band's spans (body d) on the end car and the intermediate car: between the doors and the car's ends. */
-const END_BANDS: Array<readonly [number, number]> = [[END_DOOR[1] + 0.12, 22.6]];
-const MID_BANDS: Array<readonly [number, number]> = [[0.35, MID_DOOR[0] - 0.12], [MID_DOOR[1] + 0.12, 25.05]];
-
-/** The black window band, the roof equipment and the underfloor. */
-function iceTFittings(m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void {
-  m.scope("window band", () => { for (const sd of [1, -1]) for (const [d0, d1] of car.end ? END_BANDS : MID_BANDS) sidePanel(m, b, X, sd, "band", d0, d1, BAND[0], BAND[1], 0.003, 0.003); });
-  const C = 3.85;
-  // the air conditioning's grilles on the roof: the end car's behind the cab, the others' over the inner end
-  m.scope("roof grilles", () => {
-    const [d0, d1] = car.end ? [0.6, 2.2] : [car.length - 3.2, car.length - 1.6];
-    for (const sd of [1, -1]) crownPane(m, b, X, sd, "grille", [d0, d1], [0.1, 0.55], 0.006);
-  });
-  if (car.end) m.scope("roof line", () => {
-    // ahead of the pantograph over the rear bogie: the main breaker on two insulators; the train's roof line on to the inner end
-    const p = car.trucks[1]!;
-    block(m, "roofG", X(p - 1.9), X(p - 3.5), C - 0.05, C + 0.06, -0.4, 0.4);
-    for (const d of [p - 2.2, p - 3.2]) insulator(m, X(d), 0, C + 0.05, C + 0.28);
-    block(m, "pantograph", X(p - 2.1), X(p - 3.3), C + 0.28, C + 0.38, -0.1, 0.1);
-    block(m, "pantograph", X(car.length - 0.1), X(p + 1.2), C + 0.1, C + 0.14, -0.3, -0.26);
-    for (const d of [p + 1.6, car.length - 0.5]) insulator(m, X(d), -0.28, C - 0.04, C + 0.1);
-  });
-  else m.scope("roof line", () => {
-    block(m, "pantograph", X(car.length - 0.1), X(0.1), C + 0.1, C + 0.14, -0.3, -0.26);
-    for (const d of [0.5, car.length / 2, car.length - 0.5]) insulator(m, X(d), -0.28, C - 0.04, C + 0.1);
-  });
-  m.scope("underfloor", () => block(m, "under", X(car.trucks[1]! - 2.0), X(car.trucks[0]! + 2.0), 0.35, 0.62, -1.14 * 0.85, 1.14 * 0.85));
-}
+const END_LAYOUT: SeriesLayout = { doors: [[END_DOOR[0] - JOIN, END_DOOR[1] - JOIN, 1]], windows: END_WINDOWS.map((p): readonly [number, number] => [p[0] - JOIN, p[1] - JOIN]) };
+const MIDDLE_LAYOUT: SeriesLayout = { doors: [[MIDDLE_DOOR[0], MIDDLE_DOOR[1], 1]], windows: MIDDLE_WINDOWS };
+/** From afar the lounge's glass and the side windows are one band. */
+const FAR_LAYOUT: SeriesLayout = { doors: END_LAYOUT.doors, windows: [[4.1 - JOIN, 26.8 - JOIN]] };
 
 export const ICE_T: ShinkansenSeries = {
-  // 27.45 m end cars and 25.9 m intermediate cars, up to 2.85 m wide and 3.91 m high, floor 1.25 m (de.wikipedia
-  // "DB-Baureihe 411", after ETR 1999); widest from the window band up, tucked in below (the inner end's photograph)
-  endLength: 27.45, midLength: 25.9, W: 1.4, Y: 1.5, S: 3.0, C: 3.85, lean: 1.425 / 1.4, B: 0.6, A: 1.0,
-  tiltSection: { wa: 0.896, wl: 0.81, roofPower: 2.4 },
-  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: ICE_T_FACE,
-  // the end car's roof rising from the face's 3.7 m to the body's 3.85 m
-  endCrown: [[0, 3.7], [0.6, 3.78], [1.3, 3.85]],
-  layout: {
-    end: { doors: [[END_DOOR[0], END_DOOR[1], -1]], windows: windowRow(END_DOOR[1] + 0.25 + W / 2, 8, PITCH, W) },
-    middle: { doors: [[MID_DOOR[0], MID_DOOR[1], 1]], windows: [...windowRow(1.4, 2, PITCH, W), ...windowRow(MID_DOOR[1] + 0.25 + W / 2, 9, PITCH, W)] },
-  },
-  windows: [WINDOWS], windowW: W, pitch: PITCH, door: [1.15, 3.12, 1.85, 2.62], doorW: 1.0, doorGlassW: 0.42, doorGlassR: 0.21,
-  // bogie centres 19.0 m, wheelbase 2.7 m (Fiat); the end car's 5.0 and 24.0 m behind the tip
-  bogieCentres: 19.0, wheelR: 0.445, wheelbase: 2.7, endBogies: [5.0 - DJOIN, 24.0 - DJOIN],
-  // the end cars carry the pantographs (with the transformer), over their rear bogies; one raised in the train
-  endPantograph: true, trailingLowered: true, pantographAt: 24.0 - DJOIN,
-  fittings: iceTFittings,
+  // 27.45 m end cars and 25.9 m intermediate cars, up to 2.86 m wide and 3.91 m high (de.wikipedia "DB-Baureihe
+  // 411", after ETR 1999); the roof itself lies at 3.875 m (the inner end's photograph)
+  endLength: 27.45, midLength: 25.9, W: BODY.W, Y: BODY.Y, S: BODY.S, C: ROOF[ROOF.length - 1]![0], lean: BODY.lean, B: BODY.B, A: BODY.A, arc: ROOF.length - 1, bodyStep: 9,
+  tiltSection: { wa: BODY.wa, wl: BODY.wl, foldLower: true, roof: ROOF.slice(1, ROOF.length - 1).map((p): Pt => [p[1], p[0]]) },
+  reshape: iceTBody,
+  nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: FACE,
+  layout: { end: END_LAYOUT, middle: MIDDLE_LAYOUT },
+  windows: [[PANE_Y[0], PANE_Y[1]]], windowW: 1.78, pitch: 2.25, windowFrameMat: "band", door: [DOOR_Y[0], DOOR_Y[1], 1.85, 2.83], doorW: END_DOOR[1] - END_DOOR[0], drawDoor: iceTDoor, noDoorStep: true,
+  // the number low over the leading bogie
+  endNumberAt: [4.95 - JOIN - (END_LENGTH - JOIN) / 2, 1.11, 0.08], endNumberOnly: true,
+  // bogie centres 19.0 m, wheelbase 2.7 m (Fiat): 4.85 m behind the nose, 3.2 m inside a middle car's walls
+  bogieCentres: 19.0, wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, endBogies: [NOSE_BOGIE - JOIN, NOSE_BOGIE + 19 - JOIN], midBogies: [3.2, MIDDLE_LENGTH - 3.2], drawBogie: iceTBogie, bolster: BODY.A,
+  // the end cars carry the pantographs (with the transformer) in the roof's well over their rear bogies; one raised in the train
+  endPantograph: true, trailingLowered: true, pantographAt: NOSE_BOGIE + 19.4 - JOIN, pantographSeat: WELL.floor + 0.02, drawPantograph: iceTPantograph,
+  // the black ring closing the joints over the whole section
+  jointShroudProfile: [[-1.26, 0.72], [1.26, 0.72], [1.36, 1.48], [1.28, 2.72], [1.16, 3.23], [0.98, 3.52], [0.64, 3.72], [0, 3.82], [-0.64, 3.72], [-0.98, 3.52], [-1.16, 3.23], [-1.28, 2.72], [-1.36, 1.48]],
+  fittings: (m, _b, X, car) => carFittings(m, X, car.end, car.length, car.trucks, false),
   liveries: {
-    dbIce: iceTLivery("DB ICE", "411 001"),
-    obb: iceTLivery("OBB ICE T", "4011 090", true),
+    dbIce: iceTLivery("DB ICE", "411 026-8"),
+    obb: iceTLivery("OBB ICE T", "4011 091-8"),
   },
   weight: { end: 52, middle: 48 }, power: 500, maxspeed: 230,
+};
+/** The OBB's set: its own mark in the stripe and its city's name, no logo on the nose. */
+export const ICE_T_OBB: ShinkansenSeries = {
+  ...ICE_T, cabFace: { ...FACE, fittings: (m, n) => drawIceTNose(m, (d) => n.s.e * (n.s.xTip - d), false) },
+  fittings: (m, _b, X, car) => carFittings(m, X, car.end, car.length, car.trucks, true),
+};
+/** The distant model's section: the skirt drawn on down to its foot, no door or well of its own. */
+export const ICE_T_DISTANT: ShinkansenSeries = {
+  ...ICE_T, B: 0.42, A: BODY.B, tiltSection: { wa: BODY.wl, wl: 1.12 / BODY.W, roof: [[1.14, 3.45], [0.7, 3.79]] }, reshape: undefined, drawDoor: undefined, jointShroudProfile: [[-1.2, 0.72], [1.2, 0.72], [1.2, 3.55], [-1.2, 3.55]],
+  layout: { end: FAR_LAYOUT, middle: MIDDLE_LAYOUT },
+  lodRoof: { d: [WELL.d0, WELL.d1], hw: 0.8, y: [3.7, 3.9], mat: "steelDark" },
 };
