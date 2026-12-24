@@ -34,7 +34,7 @@ const P = {
 export function renfeS103(v?: ParamValues): MeshBuilder { return buildSeries(S103, P.s103, v); }
 export function renfeS103Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S103, P.s103, v); }
 export function renfeS102(v?: ParamValues): MeshBuilder { return buildSeries(s102Series(v), P.s102, v); }
-export function renfeS102Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S102, P.s102, v); }
+export function renfeS102Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(s102Series(v), P.s102, v); }
 export function renfeS106(v?: ParamValues): MeshBuilder { return buildSeries(s106Series(v), P.s106, v); }
 export function renfeS106Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(s106Series(v), P.s106, v); }
 export function renfeS130(v?: ParamValues): MeshBuilder { return buildSeries(s130Series(v), P.s130, v); }

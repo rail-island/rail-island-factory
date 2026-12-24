@@ -146,7 +146,7 @@ The game builds these modules while the player waits, so a design keeps its buil
 and the way out that keeps every byte:
 
 - **A search per surface point** (a nose's depth found by bisection): work out what depends on the height alone
-  once, before the search (`deIce2Nose.ts` `noseDepth`), and never nest one search in another (`esS102.ts` `latAt`).
+  once, before the search (`deIce2Nose.ts` `noseDepth`), and never nest one search in another.
 - **Every facet tried for every point** of a decal laid on a nose: skip the facets whose bounding box misses it
   first (`generator/facetMiss.ts`, `test/facetMiss.test.ts`).
 - **The same head drawn twice**: share its scan (`NoseScan`, `cabNose.ts`).
