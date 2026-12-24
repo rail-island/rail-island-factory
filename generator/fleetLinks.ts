@@ -1122,6 +1122,18 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-liebherr-ltm": [
     { title: "Wikimedia Commons: Liebherr LTM 1100-5.1.jpg", url: "https://commons.wikimedia.org/wiki/File:Liebherr_LTM_1100-5.1.jpg" },
   ],
+  "proc-vehicle-lisbon-articulado": [
+    { title: "Wikipedia: Trams in Lisbon", url: "https://en.wikipedia.org/wiki/Trams_in_Lisbon" },
+    { title: "Wikimedia Commons: Trams de Lisbonne, Tram 502.jpg", url: "https://commons.wikimedia.org/wiki/File:Trams_de_Lisbonne,_Tram_502.jpg" },
+    { title: "Wikimedia Commons: CarrrisTram502route15(2016).jpg", url: "https://commons.wikimedia.org/wiki/File:CarrrisTram502route15(2016).jpg" },
+    { title: "Wikimedia Commons: CarrrisTram504(tr\u00e1s)2016.jpg", url: "https://commons.wikimedia.org/wiki/File:CarrrisTram504(tr%C3%A1s)2016.jpg" },
+    { title: "Wikimedia Commons: Lisboa 0323 (18903185854).jpg", url: "https://commons.wikimedia.org/wiki/File:Lisboa_0323_(18903185854).jpg" },
+    { title: "Wikimedia Commons: Carris Tram route 15 Lisbon 12 2016 9832.jpg", url: "https://commons.wikimedia.org/wiki/File:Carris_Tram_route_15_Lisbon_12_2016_9832.jpg" },
+    { title: "Wikimedia Commons: Carris - 501 - Flickr - antoniovera1.jpg", url: "https://commons.wikimedia.org/wiki/File:Carris_-_501_-_Flickr_-_antoniovera1.jpg" },
+    { title: "Wikimedia Commons: Tram Lissabon nei.jpg", url: "https://commons.wikimedia.org/wiki/File:Tram_Lissabon_nei.jpg" },
+    { title: "Wikimedia Commons: CCFL510(2009)15E.jpg", url: "https://commons.wikimedia.org/wiki/File:CCFL510(2009)15E.jpg" },
+    { title: "Wikimedia Commons: Trams de Lisbonne, Tram 509.jpg", url: "https://commons.wikimedia.org/wiki/File:Trams_de_Lisbonne,_Tram_509.jpg" },
+  ],
   "proc-vehicle-lisbon-remodelado": [
     { title: "Wikipedia: Trams in Lisbon", url: "https://en.wikipedia.org/wiki/Trams_in_Lisbon" },
     { title: "Wikimedia Commons: El\u00e9trico de Lisboa (120FAITH 3364) (37354870041).jpg", url: "https://commons.wikimedia.org/wiki/File:El%C3%A9trico_de_Lisboa_(120FAITH_3364)_(37354870041).jpg" },

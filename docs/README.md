@@ -157,7 +157,7 @@
 | [models/recognisable-trains.md](models/recognisable-trains.md) | the same for each redrawn locomotive, unit, coach and wagon |
 | [models/recognisable-locos.md](models/recognisable-locos.md) | the same for the redrawn Swiss and British locomotives |
 | [models/recognisable-steam.md](models/recognisable-steam.md) | the same for the redrawn Czechoslovak steam locomotives and the BR 9F |
-| [models/world-trams.md](models/world-trams.md) | the 100 trams from around the world on the world tram kit: rigid, articulated and multi-articulated low-floor cars, double-deckers, open cars, the steam and cable trams; the kit's sections, front library, running gear, collectors, doors, shapes and extras, LOD, parameters, OpenTTD figures, sounds, deviations |
+| [models/world-trams.md](models/world-trams.md) | the 101 trams from around the world on the world tram kit: rigid, articulated and multi-articulated low-floor cars, double-deckers, open cars, the steam and cable trams; the kit's sections, front library, running gear, collectors, doors, shapes and extras, LOD, parameters, OpenTTD figures, sounds, deviations |
 | [models/trucks.md](models/trucks.md) | the cistern semi-truck, the concrete mixer and the reefer semi-truck |
 | [models/emitters.md](models/emitters.md) | where models smoke, steam and flare, and a fountain's water: `emit`, `pool`, `jet`, the export |
 | [models/js-format.md](models/js-format.md) | the standalone JS model (`export/js/<id>.js`, `build(THREE)`), how it is bundled, the sizes |

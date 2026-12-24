@@ -16,6 +16,7 @@ import { baselCombinoSpec } from "./tramCombinoBasel.ts";
 import { viennaUlfCarSpec } from "./tramUlfVienna.ts";
 import { cobraSpec } from "./tramCobra.ts";
 import { eurotramSpec } from "./tramEurotram.ts";
+import { lisbonArticuladoSpec } from "./tramLisbonArticulado.ts";
 import { portoEurotramSpec } from "./tramPortoEurotram.ts";
 import { forCitySpec } from "./tramSkoda15t.ts";
 import { k2Spec, type K2Livery } from "./tatraK2.ts";
@@ -906,6 +907,7 @@ export function skoda16tSpec(): WorldTramSpec {
 
 export function strasbourgEurotramSpec(): WorldTramSpec { return eurotramSpec(); }
 export { portoEurotramSpec };
+export { lisbonArticuladoSpec };
 
 export const MONTPELLIER_PARAMS: readonly ParamSpec[] = [liveryParam(["line1", "Swallows"], ["line2", "Flowers"])];
 
@@ -1091,6 +1093,8 @@ export function skoda16t(): MeshBuilder { return worldTram(skoda16tSpec()); }
 export function skoda16tLod(): MeshBuilder { return lod(skoda16tSpec()); }
 export function strasbourgEurotram(): MeshBuilder { return worldTram(strasbourgEurotramSpec()); }
 export function strasbourgEurotramLod(): MeshBuilder { return lod(strasbourgEurotramSpec()); }
+export function lisbonArticulado(): MeshBuilder { return worldTram(lisbonArticuladoSpec()); }
+export function lisbonArticuladoLod(): MeshBuilder { return lod(lisbonArticuladoSpec()); }
 export function portoEurotram(): MeshBuilder { return worldTram(portoEurotramSpec()); }
 export function portoEurotramLod(): MeshBuilder { return lod(portoEurotramSpec()); }
 export function montpellierCitadis(p?: ParamValues): MeshBuilder { return worldTram(montpellierCitadisSpec(p)); }
@@ -1174,6 +1178,7 @@ export const EUROPE_TRAM_SPECS: readonly WorldTram[] = [
   T("wroclaw-skoda-16t", "Skoda 16T", skoda16tSpec, skoda16t, skoda16tLod, g(39.0, 540, 70)),
   T("strasbourg-eurotram", "Strasbourg Eurotram", strasbourgEurotramSpec, strasbourgEurotram, strasbourgEurotramLod, g(40.0, 324, 70)),
   T("porto-eurotram", "Porto Eurotram", portoEurotramSpec, portoEurotram, portoEurotramLod, g(40.5, 600, 80)),
+  T("lisbon-articulado", "Lisbon Articulado", lisbonArticuladoSpec, lisbonArticulado, lisbonArticuladoLod, g(30.0, 412, 70)),
   T("montpellier-citadis", "Montpellier Citadis 302", montpellierCitadisSpec, montpellierCitadis, montpellierCitadisLod, g(40.0, 520, 70), { params: MONTPELLIER_PARAMS, finishParams: ["livery"] }),
   T("gmunden-vario", "Gmunden Traunseetram", gmundenVarioSpec, gmundenVario, gmundenVarioLod, g(42.0, 480, 70)),
   T("sarajevo-k2yu", "Tatra K2YU", tatraK2yuSpec, tatraK2yu, tatraK2yuLod, g(22.0, 160, 65)),
