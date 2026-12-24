@@ -85,14 +85,8 @@ rails and the round tool box across its rear wall. Both liveries share the shape
 plates beside the smokebox (38 1772), KPEV green (2455 Posen) has none and carries Posen's brass plate on the
 smokebox. Its distant model draws the cab as a prism from the middle of the pointed front.
 
-The China Railways QJ is not derived either: `generator/cnQj.ts` states QJ 2204 and its six-axle tender from
-the dimensioned works diagram (16,140 mm, measured at 83 px/m on a 3x copy) and photographs (29,181 mm with the
-tender) - the boiler on 3.02 m, the long casing along its top over the feed-water heater, the big deflectors
-whose ribbed plates curl in over the smokebox (sheets swept through stations, their front corner rounded), the
-red front plate with the emblem, the red beam and slatted pilot, the knuckle couplers, the running board on 2.6 m
-with its white edge, white bands and tyres, and the tender's tall box with the coal space's step and two
-three-axle bogies. Its distant model draws the deflectors as flat plates and the casing as a long dome
-([china-trains.md](china-trains.md), "The QJ's body").
+The China Railways QJ is not derived either: `generator/cnQj.ts` (with `cnQjEngine.ts`, `cnQjParts.ts` and
+`cnQjTender.ts`) states QJ 7161 and its six-axle tender; see [china-locos.md](china-locos.md), "The QJ's body".
 
 Each design's published figures and photographs are in its `assets/<name>/SOURCES.md`;
 the layout is the class's in proportion, not to the centimetre.

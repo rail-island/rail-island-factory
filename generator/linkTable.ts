@@ -374,7 +374,7 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-cr-hxd3c": [{ title: "Wikipedia: China Railways HXD3C", url: "https://en.wikipedia.org/wiki/China_Railways_HXD3C" }],
   "proc-vehicle-cr-hxn5": [{ title: "Wikipedia: China Railways HXN5", url: "https://en.wikipedia.org/wiki/China_Railways_HXN5" }],
   "proc-vehicle-cr-js": [{ title: "Wikipedia: China Railways JS", url: "https://en.wikipedia.org/wiki/China_Railways_JS" }, { title: "Wikimedia Commons: JS-5151 (Xi'ang).jpg", url: "https://commons.wikimedia.org/wiki/File:JS-5151_(Xi%27ang).jpg" }],
-  "proc-vehicle-cr-qj": [{ title: "Wikipedia: China Railways QJ", url: "https://en.wikipedia.org/wiki/China_Railways_QJ" }, { title: "Wikimedia Commons: China Railways QJ 6200(2).JPG", url: "https://commons.wikimedia.org/wiki/File:China_Railways_QJ_6200(2).JPG" }],
+  "proc-vehicle-cr-qj": [{ title: "Wikipedia: China Railways QJ", url: "https://en.wikipedia.org/wiki/China_Railways_QJ" }, { title: "Wikimedia Commons: QJ-7161 at Yinchuan Station", url: "https://commons.wikimedia.org/wiki/File:QJ-7161_at_Yinchuan_Station_(SIK_03-057984-Print).jpg" }],
   "proc-vehicle-cd-842": [
     { title: "Wikipedia (cs): Motorovy vuz 842", url: "https://cs.wikipedia.org/wiki/Motorov%C3%BD_v%C5%AFz_842" },
     { title: "loco-info.com: CD 842", url: "https://loco-info.com/view.aspx?id=10532" },
