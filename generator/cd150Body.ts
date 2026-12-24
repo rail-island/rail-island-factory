@@ -490,7 +490,7 @@ export function cd150Side(m: MeshBuilder, s: 1 | -1, p: Cd150Paint): void {
         for (const a of DOOR_RAILS) {
           const x = e * a, z = s * (W + 0.045);
           surfaceDecal(m, "channel", at, n, [rect(x - 0.05, 1.62, x + 0.05, 3.15)], 0.006);
-          m.rod(p.rail, [x, 1.66, z], [x, 3.09, z], 0.021, 5);
+          m.rod(p.rail, [x, 1.66, z], [x, 3.09, z], 0.021, 6); // even: the widest point, alike on both sides
           for (const [y, o] of [[1.66, -0.03], [3.09, 0.03]] as const) m.rod(p.rail, [x, y, z], [x, y + o, s * (W - 0.005)], 0.018, 4);
         }
       });
@@ -536,14 +536,15 @@ export function cd150Hood(m: MeshBuilder, p: Cd150Paint): void {
         const [a, b] = side(k, 0.045, 1.955);
         for (let i = 0; i < 3; i++) m.scope(`panel ${i + 1}`, () => surfaceDecal(m, "louvre", at, n, [rect(a + ((b - a) * i) / 3, 2.735, a + ((b - a) * (i + 1)) / 3, 3.51)], 0.004));
         for (let i = 0; i < 7; i++) {
-          // a blade in the wall's own paint leaning out over a dark gap
+          // a blade in the wall's own paint leaning out over a dark gap, inside the handrails' reach: the shutters
+          // stand on one side only and the body stays centred across
           const y = 2.79 + i * 0.1035, mat = bandAt(p.bands, y + 0.03)[2];
-          const q = (x: number): Vec3[] => [at(x, y + 0.066, 0.006), at(x, y + 0.012, 0.045), at(x, y, 0.008)];
+          const q = (x: number): Vec3[] => [at(x, y + 0.066, 0.006), at(x, y + 0.012, 0.03), at(x, y, 0.006)];
           for (const [u, v, paint] of stretches(p, 1, mat, a + 0.01, b - 0.01, y + 0.03)) { const [c, d] = [q(u), q(v)]; m.facets(paint, [c[0]!, d[0]!, d[1]!, c[0]!, d[1]!, c[1]!], [0, 0.6, 1]); }
           const [l, r] = [q(a + 0.01), q(b - 0.01)];
           m.facets("louvre", [l[1]!, r[1]!, r[2]!, l[1]!, r[2]!, l[2]!], [0, -1, 0.2]);
         }
-        for (const t of [1 / 3, 2 / 3]) { const x = a + (b - a) * t; surfacePanel(m, "slat", at, n, rect(x - 0.012, 2.735, x + 0.012, 3.51), 0.004, 0.05); }
+        for (const t of [1 / 3, 2 / 3]) { const x = a + (b - a) * t; surfacePanel(m, "slat", at, n, rect(x - 0.012, 2.735, x + 0.012, 3.51), 0.004, 0.033); }
       });
   });
   // the lid's joints and lifting eyes
