@@ -7,10 +7,10 @@ const REDRAWN = [
   "cd-742", "csd-t679-0", "db-212", "obb-1012", "obb-1116", "cr-cr200j", "csd-m131", "cd-704", "muv-69", "cd-710",
   "ncrtc-namo-bharat", "cr-crh3a", "sbb-kiss", "obb-railjet", "obb-1040", "db-ice2", "cr-cr450af", "iveco-s-way",
   "cr-crh1e", "emd-f40ph", "br-class-390", "ns-v250", "db-e10", "dr-52", "shinkansen-e5", "obb-nightjet",
-  "renfe-s106", "reefer-semi-truck", "cd-180", "br-class-158", "amtrak-acela", "sncf-regio2n", "mack-granite-dump",
+  "renfe-s106", "reefer-semi-truck", "cd-180", "br-class-158", "amtrak-acela", "sncf-regio2n", "sncf-z20500", "mack-granite-dump",
   "up-big-boy", "cd-169", "american-truck", "cd-110", "mtr-m-train", "db-474", "csd-m296", "kenworth-c500-log",
   "mtr-airport-express", "cd-842", "cr-cr400af", "cr-blue-arrow", "ns-flirt", "br-class-142", "shinkansen-700",
-  "cr-crh2a", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2",
+  "cr-crh2a", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
