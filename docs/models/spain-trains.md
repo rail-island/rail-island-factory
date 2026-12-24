@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts`, `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -12,7 +12,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 |---|---|---|---|---|
 | `proc-vehicle-renfe-s100` | AVE S-100 | series, own cab face, power cars and Jacobs trailers (`esS100.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 22.15 m, trailers 18.7 m; 68 / 32 t, 300 km/h |
 | `proc-vehicle-renfe-s103` | AVE S-103 | series, the ICE 3's cab face (`esS103.ts`) | `unit`, `cars` 2 - 8 | 200.32 m for eight; 425 t, 8,800 kW, 350 km/h |
-| `proc-vehicle-renfe-s102` | AVE S-102 Pato | series, own duck-bill face, Talgo coaches (`esS102.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 20.0 m, coaches 13.14 m; 72 / 15 t, 330 km/h |
+| `proc-vehicle-renfe-s102` | AVE S-102 Pato | series, own nose, Talgo coaches (`esS102.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 20.0 m, coaches 13.14 m; 72 / 15 t, 330 km/h |
 | `proc-vehicle-renfe-s106` | Talgo Avril S-106 | series, own cab face, Talgo cars (`esS106.ts`) | `unit`, `cars` 3 - 8, `livery` (`avlo`, `ave`) | power cars 19.37 m, cars 13.21 m; 68 / 16 t, 330 km/h |
 | `proc-vehicle-renfe-s130` | Alvia S-130 | series, own nose, Talgo coaches (`esS130.ts`) | `unit`, `cars` 3 - 8 | power cars 20.0 m; 72 / 18 t, 250 km/h |
 | `proc-vehicle-talgo-iii` | Talgo III | series, unpowered, tail face, single axles at the joints (`esTalgoIii.ts`) | `unit`, `cars` 3 - 8 | 11.1 m boxes on an 11.6 m pitch; 160 km/h |
@@ -75,16 +75,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   on the blank rear section; intermediates: door at the front end. Pantographs on the second and
   next-to-last cars. 103 019. The canopy glass is near-black; no cafeteria layout; the car lengths
   and bogies are the ICE 3's.
-- **S-102 Pato** (`esS102.ts`). Two 20.0 m power cars and 13.14 m Talgo coaches. The duck-bill
-  cab face on its own depth function (`patoDepth`, the CRH380A's technique): the long flat bill
-  rounded in plan with a 1.02 m lip, rising to the windscreen's foot 3.0 m back; lamp eyes in
-  pointed lenses on the bill's upper corners; the narrower silver canopy with raked windscreen
-  and side windows reaching the 4.0 m roof 7 m back; panel seams. Power cars on Bo'Bo' bogies
-  10.8 m apart (`endCarBogie`); coaches on single axles shared at the joints (`jacobsTrailers`);
-  the coach next to each power car carries a roof fairing at power-car height for 4.4 m. The AVE
-  scheme (grey line over a purple stripe wrapping the lip) and Avlo (magenta, lilac canopy,
-  falling orange, white and blue stripes). The crew door uses the coaches' door heights; Avlo
-  coaches keep the S-102 window layout; the lettering is upright, not italic.
+- **S-102 Pato** (`esS102Nose.ts`, `esS102Car.ts`; paint and formation `esS102.ts`). The nose is one surface over a chart
+  (`noseChart.ts`) fitted to four photographs and a line scan: the broad blunt bill with the deep coupler cover in two halves
+  and two corners, lamps in bays at the bonnet's corners with the name once between them, the hood with its two intakes, the
+  long triangular side window. Power car: a plain crew door between long handrails, 2.6 m bogies with long yaw dampers.
+  Coaches on single axles at the joints, five windows; beside a power car four, an axle of its own under the raised roof end
+  carried on 4.4 m. AVE: a grey line over a purple stripe that dip round the lip; Avlo (S-112 sets): purple with a silver hood,
+  orange, turquoise and white ribbons, orange coach doors, no window band. Numbers 9671 91-02 002-3 and 9671 9-112 058-3.
 - **S-106 Avril** (`esS106Nose.ts`, `esS106Car.ts`; paint and formation `esS106.ts`). Two power cars without passengers (their
   doors do not open) on two-axle bogies, 13.21 m cars with a lower roof on single axles at the joints, five windows. The nose
   is one smooth surface fitted to five photographs: the coupler cover in two halves behind a seam, continuing the slope; a
