@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts`, `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -10,7 +10,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 
 | id | title | built on | parameters (default first) | figures (game) |
 |---|---|---|---|---|
-| `proc-vehicle-renfe-s100` | AVE S-100 | series, own cab face, power cars and Jacobs trailers (`esS100.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 22.15 m, trailers 18.7 m; 68 / 32 t, 300 km/h |
+| `proc-vehicle-renfe-s100` | AVE S-100 | series, own nose, power cars and Jacobs trailers (`esS100.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 22.15 m, trailers 18.7 m; 68 / 32 t, 300 km/h |
 | `proc-vehicle-renfe-s103` | AVE S-103 | series, the ICE 3's cab face (`esS103.ts`) | `unit`, `cars` 2 - 8 | 200.32 m for eight; 425 t, 8,800 kW, 350 km/h |
 | `proc-vehicle-renfe-s102` | AVE S-102 Pato | series, own nose, Talgo coaches (`esS102.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 20.0 m, coaches 13.14 m; 72 / 15 t, 330 km/h |
 | `proc-vehicle-renfe-s106` | Talgo Avril S-106 | series, own cab face, Talgo cars (`esS106.ts`) | `unit`, `cars` 3 - 8, `livery` (`avlo`, `ave`) | power cars 19.37 m, cars 13.21 m; 68 / 16 t, 330 km/h |
@@ -57,16 +57,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
 
 ### Units
 
-- **S-100** (`esS100.ts`). The TGV Atlantique's sister with its own cab face: the big white
-  bumper with a centre seam over the graphite plough, the dark lamp slot wrapping round the
-  corners with a perforated grille between the lamps, the long bonnet with "renfe" and the AVE
-  logo, the slatted visor, the two-pane windscreen in a graphite canopy, the roof lamp. Power
-  cars 22.15 m: raked nose hatch, cab door with an oval window, machine-room door, raised roof
-  6.2 - 18.5 m, louvred; one single arm over the rear bogie; bogies 14 m apart. The 3.42 m low
-  trailers ride on Jacobs bogies; the end trailers have their own bogie by the power car and the
-  vestibule's two doors (`jacobsEndTrailerLayout`), the intermediates a door at the front and
-  seven windows. `avlo` is the S-112's paint on the S-100 (never run). All trailers are 18.7 m
-  (the end trailers are 21.845 m).
+- **S-100** (`esS100.ts`, `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`). The nose is one painted
+  surface measured with cameras fitted to five photographs: the full upright coupler cover, two deep lamp
+  glasses in wells beside the punched panel, the finned visor, the small quarter pane. The power car has a
+  plain crew door, the hood with louvres and the pantographs' sunk well; the end trailers carry the hood on
+  over their first metres, two doors and five windows, the others one door and six. Bogies from the
+  Eurostar e300. `ave` is the refurbished sets' paint, `avlo` the S-112's (never run on an S-100). All
+  trailers are 18.7 m (the real end trailers 21.845 m). Tests: `test/face-renfe-s100.test.ts`.
 - **S-103** (`esS103.ts`). The Velaro E on the ICE 3's cab face (`ICE3_FACE`, `deIce3.ts`) with
   its own paint: the silver lip under the canopy holding the upper lamp and framing the glass,
   the slanted lamp clusters, the grey roof; white with the purple band (1.36 - 1.60 m) and a grey
@@ -227,7 +224,7 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   joint as the real trains do; the car ends at the joints are square, and the end coaches'
   special shapes (the S-130's ramped roof, the S-106's shorter end trailers, the Talgo III's
   baggage van) are not drawn.
-- **S-100.** Drawn on the series kit with its own cab face, not on the TGV builder (`tgv.ts`);
+- **S-100.** Drawn on the series kit with its own nose, not on the TGV builder (`tgv.ts`);
   every trailer is 18.7 m long.
 - **Power.** A power-car train's game power counts its unpowered coaches (above).
 

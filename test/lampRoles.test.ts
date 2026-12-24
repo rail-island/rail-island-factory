@@ -14,6 +14,7 @@ const REDRAWN = [
   "db-ice-t",
   "ns-virm",
   "renfe-s102",
+  "renfe-s100",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
