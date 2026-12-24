@@ -149,7 +149,10 @@ function latAtOf(d: number, y: number): number | undefined {
   const hw = bodyHalf0(y);
   if (sectionDepth(0, y) > d) return undefined;
   let [a, b] = [0, hw];
-  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (sectionDepth(m, y) <= d) a = m; else b = m; }
+  // sectionDepth(m, y) <= d, without its search: the half width grows with d, so it holds where the nose is
+  // already wider than m at the last depth of the search's grid (JOIN / 2^26 apart) not past d
+  const w = d >= JOIN ? Infinity : halfAt((Math.floor((d / JOIN) * 2 ** 26) * JOIN) / 2 ** 26, y);
+  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (w > m) a = m; else b = m; }
   return a;
 }
 

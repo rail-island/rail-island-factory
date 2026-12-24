@@ -87,8 +87,7 @@ arrays, so a tree's JS model needs no three.js geometry classes. `treeMesh` (in
   **sprays** and bark-coloured **knobs** (the palm's crown and coconuts).
 - **A style** (`BroadleafStyle`): material colours, a leaf and a bark palette,
   optional bark dashes and an older, darker foot (`barkDashes`, `barkFoot`), fruit, roots, tufts per clump and leaves per tuft at high and Max,
-  leaf length, width and rise (narrow needles for conifers), the low mass shape
-  (rounded or cone) and the coarse shape (dome, pyramid or bare wood).
+  leaf length, width and rise (narrow needles for conifers) and the coarse shape (dome, pyramid or bare wood).
 
 From those every level is built the same way:
 

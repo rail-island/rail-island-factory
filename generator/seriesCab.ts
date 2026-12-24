@@ -162,9 +162,13 @@ export interface FacePaint {
 /** Value of a [y, d] edge at height y (held past its ends). */
 export function edgeAt(pts: readonly Pt[], y: number): number {
   if (y <= pts[0]![0]) return pts[0]![1];
+  // called millions of times a train: only the span found is unpacked
   for (let i = 1; i < pts.length; i++) {
-    const [ya, da] = pts[i - 1]!, [yb, db] = pts[i]!;
-    if (y <= yb) return yb - ya < 1e-9 ? db : da + ((y - ya) / (yb - ya)) * (db - da);
+    const b = pts[i]!, yb = b[0];
+    if (y <= yb) {
+      const a = pts[i - 1]!, ya = a[0], da = a[1], db = b[1];
+      return yb - ya < 1e-9 ? db : da + ((y - ya) / (yb - ya)) * (db - da);
+    }
   }
   return pts[pts.length - 1]![1];
 }

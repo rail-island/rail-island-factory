@@ -331,12 +331,12 @@ function innerRoof(m: MeshBuilder, ring: Ring): void {
 
 export function nationalStadium(): MeshBuilder {
   const m = new MeshBuilder(PALETTE);
-  plinth(m);
-  groundStorey(m);
-  facade(m);
-  const { rings, ys } = fixedRoof(m);
-  masts(m, rings, ys);
-  innerRoof(m, rings[ROOF_ROWS]!);
+  m.scope("plinth", () => plinth(m));
+  m.scope("ground storey", () => groundStorey(m));
+  m.scope("facade", () => facade(m));
+  const { rings, ys } = m.scope("fixed roof", () => fixedRoof(m));
+  m.scope("masts", () => masts(m, rings, ys));
+  m.scope("inner roof and spire", () => innerRoof(m, rings[ROOF_ROWS]!));
   return m;
 }
 

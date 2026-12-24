@@ -648,7 +648,7 @@ function glacierCar(c: CarDef, t: CoachType): CarDef {
 function glacierLod(u: UnitBody, X: (d: number) => number): UnitBody {
   const { L } = GX;
   const top = u.side[u.side.length - 1]!;
-  const side = [...u.side.slice(0, -1), [top[0], top[1], "roofGlass"] as const];
+  const side = [...u.side.slice(0, -1), [top[0], top[1], "panorama"] as const];
   const red = [[u.y0, top[1], "red"] as const];
   const ends = [[0, GX.doorEnd[1]], [L - GX.plain[1], L]].map(([d0, d1]) => ({ x0: Math.min(X(d0!), X(d1!)), x1: Math.max(X(d0!), X(d1!)), side: red }));
   return { ...u, side, cabs: ends, front: { ...u.front, paint: red }, rear: { ...u.rear, paint: red } };
@@ -698,7 +698,7 @@ export const GLACIER: WorldCoach = {
   liveries: {
     glacier: {
       title: "Glacier Express",
-      palette: { red: c("#d0101e", 0.35), white: c("#f1f2f0", 0.35), letterW: c("#f4f4f2"), roofGlass: { color: "#2e4b78", metallic: 0.25, roughness: 0.1, glass: true } },
+      palette: { red: c("#d0101e", 0.35), white: c("#f1f2f0", 0.35), letterW: c("#f4f4f2"), roofGlass: { color: "#2e4b78", metallic: 0.25, roughness: 0.1, glass: true }, panorama: c("#2e4b78", 0.3) },
       bands: [[0, 1.2, "red"], [1.2, 9, "white"]], roof: "white", skirt: "red",
     },
   },

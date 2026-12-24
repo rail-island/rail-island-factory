@@ -611,7 +611,11 @@ export function ic225(unit: Ic225Unit, cars: number, livery: Ic225Livery): MeshB
 // ---------------------------------------------------------------------------
 // The distant model
 
-const lodPalette = (livery: Ic225Livery) => ({ ...DMU_PALETTE, ...PALETTE, ...PAINTS[livery].palette });
+const lodPalette = (livery: Ic225Livery): Record<string, MaterialSpec> => {
+  const p: Record<string, MaterialSpec> = { ...DMU_PALETTE, ...PALETTE, ...PAINTS[livery].palette };
+  // the black gangway ends, from afar
+  return { ...p, endDark: p.rubber! };
+};
 
 const lodTable = (half: readonly Pt[], y0: number): Pt[] => [[y0, interp(half, y0)], [1.6, 1.365], [2.1, half === HALF ? 1.365 : 1.35], [CANTRAIL, interp(half, CANTRAIL)], [3.62, interp(half, 3.62)], [TOP, 0.25]];
 const lodSides = (p: Paint, y0: number): LodBand[] => [[y0, SCHEME.redY[0], p.body], [SCHEME.redY[0], SCHEME.panelY, "red"], [SCHEME.panelY, CANTRAIL, p.panel], [CANTRAIL, TOP, p.roof]];
@@ -635,11 +639,11 @@ const locoLod = (p: Paint): UnitBody => {
 };
 const dvtLod = (p: Paint): UnitBody => {
   const X = (d: number) => MK4_DVT_LENGTH / 2 - TIP - d;
-  return wedgeLod(p, MK4_DVT_LENGTH, { tip: [[1.125, X(DVT_BODY)]], paint: [[1.125, TOP, "rubber"]] }, undefined);
+  return wedgeLod(p, MK4_DVT_LENGTH, { tip: [[1.125, X(DVT_BODY)]], paint: [[1.125, TOP, "endDark"]] }, undefined);
 };
 const coachLod = (p: Paint): UnitBody => {
   const x = MK4_LENGTH / 2 - WALL;
-  const end = (e: number) => ({ tip: [[MK4_SOLE, e * x]] as Array<[number, number]>, paint: [[MK4_SOLE, TOP, "rubber"]] as LodBand[] });
+  const end = (e: number) => ({ tip: [[MK4_SOLE, e * x]] as Array<[number, number]>, paint: [[MK4_SOLE, TOP, "endDark"]] as LodBand[] });
   return {
     y0: MK4_SOLE, hw: lodTable(MK4_HALF, MK4_SOLE), side: lodSides(p, MK4_SOLE), roof: p.roof, front: end(1), rear: end(-1),
     windows: [{ u: [x - MK4_WINDOWS[MK4_WINDOWS.length - 1]![1], x - MK4_WINDOWS[0]![0]], y: [MK4_WINDOW[0], MK4_WINDOW[1]], mat: LOD_GLASS }],

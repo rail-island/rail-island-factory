@@ -315,6 +315,7 @@ function roof(m: MeshBuilder, l: F40Livery): void {
   });
   m.scope("exhaust", () => {
     hatch(m, "slatDark", 10.36, 11.02, 0.42, y, y + 0.16, 0.04);
+    m.emit("smoke", [X(10.69), y + 0.175, 0], 0.25);
     block(m, "exhaust", X(10.94), X(10.44), y + 0.161, y + 0.175, -0.3, 0.3);
   });
   m.scope("fans", () => { for (const d of [9.33, 12.04, 13.48, 14.93]) m.scope("fan", () => fan(m, d, 0.66, l.roof === "roofBlack" ? "roofBlack" : "silverSeam")); });
@@ -446,9 +447,9 @@ const pick = (params?: ParamValues): F40Livery => F40_LIVERIES[resolveParams(F40
 
 export function emdF40ph(params?: ParamValues): MeshBuilder { return build(pick(params)); }
 
-/** From afar, in under 100 triangles: the raked nose under the upright cab front, the bevelled roof, every stripe, the black cab and its panes. */
+/** From afar, in under 100 triangles: the raked nose under the upright cab front, the bevelled roof, every stripe, the black cab and its panes, plain and in their own light grey: the dark LOD glass would not show on the black. */
 export function emdF40phLod(params?: ParamValues): MeshBuilder {
-  const l = pick(params), m = new Builder({ ...CARBODY_PALETTE, ...PAL });
+  const l = pick(params), m = new Builder({ ...CARBODY_PALETTE, ...PAL, cabPane: { color: PAL.cabGlass!.color, roughness: 0.3 } });
   const face = (mat: string, pts: Vec3[], n: Vec3) => {
     const tris: Vec3[] = [];
     for (let i = 1; i + 1 < pts.length; i++) tris.push(pts[0]!, pts[i]!, pts[i + 1]!);
@@ -468,9 +469,9 @@ export function emdF40phLod(params?: ParamValues): MeshBuilder {
       face("silver", [[nose(top), top, z], [patch, top, z], [patch, black, z], [nose(black), black, z]], [0, 0, s]);
       face("silver", [[patch, top, z], [back, top, z], [back, F40_EAVE, z], [patch, F40_EAVE, z]], [0, 0, s]);
       face("faceBlack", [[nose(black), black, z], [patch, black, z], [patch, F40_EAVE, z], [cab(F40_EAVE), F40_EAVE, z], [cab(foot), foot, z], [nose(crown), crown, z]], [0, 0, s]);
-      face("cabGlass", [[X(2.0), 3.2, z + s * 0.02], [X(3.12), 3.2, z + s * 0.02], [X(3.12), 3.77, z + s * 0.02], [X(2.0), 3.77, z + s * 0.02]], [0, 0, s]);
+      face("cabPane", [[X(2.0), 3.2, z + s * 0.02], [X(3.12), 3.2, z + s * 0.02], [X(3.12), 3.77, z + s * 0.02], [X(2.0), 3.77, z + s * 0.02]], [0, 0, s]);
       face(l.roof, [[cab(F40_EAVE), F40_EAVE, z], [back, F40_EAVE, z], [back, F40_ROOF, s * F40_ROOF_W], [cab(F40_ROOF), F40_ROOF, s * F40_ROOF_W]], [0, 1, s]);
-      face("cabGlass", [[cab(3.42) + 0.03, 3.42, s * 0.08], [cab(3.42) + 0.03, 3.42, s * 1.4], [cab(3.9) + 0.03, 3.9, s * 1.4], [cab(3.9) + 0.03, 3.9, s * 0.08]], [1, 0, 0]);
+      face("cabPane", [[cab(3.42) + 0.03, 3.42, s * 0.08], [cab(3.42) + 0.03, 3.42, s * 1.4], [cab(3.9) + 0.03, 3.9, s * 1.4], [cab(3.9) + 0.03, 3.9, s * 0.08]], [1, 0, 0]);
       // the radiators, over the side and the bevel as one dark band
       face("meshDark", [[X(RADIATOR.d[1]), 4.03, s * (W + 0.01)], [X(RADIATOR.d[0]), 4.03, s * (W + 0.01)], [X(RADIATOR.d[0]), 4.4, s * 1.17], [X(RADIATOR.d[1]), 4.4, s * 1.17]], [0, 1, s]);
     }

@@ -5,7 +5,7 @@
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import type { P3 } from "./treeGeo.ts";
 import {
-  TREE_SEED, add, bearing, bough, broadleafParts, jitterOf, leaning, mix, mul, nearest, random, stationAt, unit,
+  TREE_SEED, add, barkDashes, bearing, bough, broadleafParts, jitterOf, leaning, mix, mul, nearest, random, stationAt, unit,
   type BroadleafOptions, type BroadleafStyle, type Clump, type Layout, type Limb, type Parts, type Station, type Strand,
 } from "./treeKit.ts";
 
@@ -229,14 +229,14 @@ const STYLES: Record<LeafySpecies, BroadleafStyle> = /* @__PURE__ */ (() => ({
   birch: {
     colors: LEAFY_COLORS.birch, top: 8.6,
     leaf: [[0.12, 0.3, 0.06], [0.4, 0.63, 0.17], [0.78, 0.9, 0.34]], bark: [[0.7, 0.69, 0.66], [1, 0.99, 0.96]],
-    barkDashes: { high: 34, max: 70, top: 6.4, length: 0.85, height: 0.17 }, barkFoot: { tint: [0.2, 0.18, 0.16], from: 0, to: 0.75 },
+    barkDashes: { draw: barkDashes, high: 34, max: 70, top: 6.4, length: 0.85, height: 0.17 }, barkFoot: { tint: [0.2, 0.18, 0.16], from: 0, to: 0.75 },
     tufts: { high: 13, highAiry: 13, max: 42, maxAiry: 42 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.6, max: 0.38 }, strandLeaves: { high: 5, max: 9, lowSegments: 0 },
     massSides: (j) => j === 0 ? 6 : 5,
   },
   aspen: {
     colors: LEAFY_COLORS.aspen, top: 9.6,
     leaf: [[0.16, 0.34, 0.06], [0.46, 0.68, 0.18], [0.84, 0.92, 0.36]], bark: [[0.44, 0.49, 0.36], [0.76, 0.81, 0.64]],
-    barkDashes: { high: 12, max: 26, top: 6, length: 0.6, height: 0.2 }, barkFoot: { tint: [0.27, 0.27, 0.22], from: 0.1, to: 1.6 },
+    barkDashes: { draw: barkDashes, high: 12, max: 26, top: 6, length: 0.6, height: 0.2 }, barkFoot: { tint: [0.27, 0.27, 0.22], from: 0.1, to: 1.6 },
     tufts: { high: 13, highAiry: 13, max: 38, maxAiry: 38 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.6, max: 0.4 },
     massSides: 6,
   },

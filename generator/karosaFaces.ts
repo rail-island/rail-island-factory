@@ -228,7 +228,7 @@ export function karosaBumper(m: MeshBuilder, nose: number, v: KarosaEnd): void {
   if (v.value === "b731" || v.value === "b732" || v.value === "b741") for (const s of [-1, 1]) {
     m.scope("fog lamp", () => {
       m.slab("chrome", [[nose + 0.05, 0.235, s * 0.9 - 0.08], [nose + 0.05, 0.235, s * 0.9 + 0.08], [nose + 0.05, 0.345, s * 0.9 + 0.08], [nose + 0.05, 0.345, s * 0.9 - 0.08]], [-0.07, 0, 0]);
-      m.slab("fogGlass", [[nose + 0.056, 0.25, s * 0.9 - 0.065], [nose + 0.056, 0.25, s * 0.9 + 0.065], [nose + 0.056, 0.33, s * 0.9 + 0.065], [nose + 0.056, 0.33, s * 0.9 - 0.065]], [-0.02, 0, 0]);
+      m.slab("fogLens", [[nose + 0.056, 0.25, s * 0.9 - 0.065], [nose + 0.056, 0.25, s * 0.9 + 0.065], [nose + 0.056, 0.33, s * 0.9 + 0.065], [nose + 0.056, 0.33, s * 0.9 - 0.065]], [-0.02, 0, 0]);
     });
   }
 }
@@ -289,7 +289,7 @@ function fit900front(m: MeshBuilder, n: CabNose, v: KarosaEnd): void {
       lump(n, "lampHead", s * 0.845, 0.73, 0.205, 0.125, 0.02);
       lump(n, "lampAmber", s * 1.085, 0.73, 0.2, 0.125, 0.022, 0.09);
       lump(n, "frame", s * 0.88, 0.488, 0.24, 0.085, 0.006);
-      if (early || v.series === "951") lump(n, "fogGlass", s * 0.88, 0.488, 0.15, 0.065, 0.014);
+      if (early || v.series === "951") lump(n, "fogLens", s * 0.88, 0.488, 0.15, 0.065, 0.014);
     }
   });
   if (v.series === "951") m.scope("roof lamps", () => { for (const s of [-1, 1]) lump(n, "marker", s * 0.82, 2.965, 0.13, 0.03, 0.03); });

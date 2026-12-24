@@ -347,6 +347,8 @@ function subtract(ranges: Array<[number, number]>, cut: readonly [number, number
  * 100 triangles a section.
  */
 export function busLod(spec: Omit<BusSpec, "fittings">, notes: BusLodNotes): MeshBuilder {
+  // whichever of its glasses a pane is drawn in, from afar it is the one dark LOD glass
+  const far = (mat: string): string => (spec.palette[mat]?.glass ? LOD_GLASS : mat);
   const hw = sectionHalfWidth(spec.section);
   const y0 = hw[0]![0], top = hw[hw.length - 1]![0];
   // the bumper's chamfer stood upright: the body is a box below 0.4 m off its bottom
@@ -391,22 +393,22 @@ export function busLod(spec: Omit<BusSpec, "fittings">, notes: BusLodNotes): Mes
       });
     }
     for (const g of notes.ends) {
-      if ((g.end > 0 && i === 0) || (g.end < 0 && i === n - 1)) rects.push({ end: g.end, u: g.z, y: g.y, ...(g.mat ? { mat: g.mat } : {}) });
+      if ((g.end > 0 && i === 0) || (g.end < 0 && i === n - 1)) rects.push({ end: g.end, u: g.z, y: g.y, ...(g.mat ? { mat: far(g.mat) } : {}) });
     }
-    for (const p of notes.panels) if (p.x[1] > lo && p.x[0] < hi) rects.push({ side: p.s, u: [Math.max(p.x[0], lo), Math.min(p.x[1], hi)], y: p.y, mat: p.mat });
+    for (const p of notes.panels) if (p.x[1] > lo && p.x[0] < hi) rects.push({ side: p.s, u: [Math.max(p.x[0], lo), Math.min(p.x[1], hi)], y: p.y, mat: far(p.mat) });
     return { body, name: n > 1 ? `body ${i}` : "body", rects, section: i };
   });
 
   const sectionOf = (x: number) => Math.max(0, spec.bodies.findIndex(([lo, hi]) => x >= lo - 0.5 && x <= hi + 0.5));
   const shapes: LodPart[] = notes.shapes.map((sh) => {
     const i = sectionOf(sh.pts.reduce((a, p) => a + p[0], 0) / sh.pts.length);
-    return { section: i, draw: (m: MeshBuilder) => m.scope("side paint", () => bodySideShape(m, bodies[i]!.body, sh.s, sh.mat, sh.pts)) };
+    return { section: i, draw: (m: MeshBuilder) => m.scope("side paint", () => bodySideShape(m, bodies[i]!.body, sh.s, far(sh.mat), sh.pts)) };
   });
   const parts: LodPart[] = notes.roof.map((r) => ({
     section: sectionOf((r.x[0] + r.x[1]) / 2),
     // the short and low boxes give way first
     optional: 10 + (r.x[1] - r.x[0]) * (r.y[1] - top),
-    draw: (m: MeshBuilder) => m.scope("roof equipment", () => lodBlock(m, r.x[0], r.x[1], Math.min(r.y[0], top - 0.01), r.y[1], r.z[0], r.z[1], { side: r.mat })),
+    draw: (m: MeshBuilder) => m.scope("roof equipment", () => lodBlock(m, r.x[0], r.x[1], Math.min(r.y[0], top - 0.01), r.y[1], r.z[0], r.z[1], { side: far(r.mat) })),
   }));
 
   const wz = lerp(hw, y0) + 0.03;

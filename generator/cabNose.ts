@@ -126,9 +126,11 @@ export interface NoseSpec {
 const lerp = (pts: Pt[], y: number): number => {
   if (y <= pts[0]![0]) return pts[0]![1];
   for (let i = 1; i < pts.length; i++) {
-    const [ya, va] = pts[i - 1]!;
-    const [yb, vb] = pts[i]!;
-    if (y <= yb + 1e-12) return yb - ya < 1e-12 ? vb : va + ((y - ya) / (yb - ya)) * (vb - va);
+    const b = pts[i]!, yb = b[0];
+    if (y <= yb + 1e-12) {
+      const a = pts[i - 1]!, ya = a[0], va = a[1], vb = b[1];
+      return yb - ya < 1e-12 ? vb : va + ((y - ya) / (yb - ya)) * (vb - va);
+    }
   }
   return pts[pts.length - 1]![1];
 };

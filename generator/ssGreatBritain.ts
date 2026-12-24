@@ -923,6 +923,7 @@ function drawHouses(m: MeshBuilder): void {
     }
     drum(m, "black", FUNNEL, 0, FUNNEL_TOP - 0.22, FUNNEL_TOP, 1.42, 1.42, 16, false);
     // its open mouth
+    m.emit("smoke", at(FUNNEL, FUNNEL_TOP, 0), 1.24);
     const c = (k: number, r: number, h: number): Vec3 => at(FUNNEL + Math.cos((k / 16) * Math.PI * 2) * r, h, Math.sin((k / 16) * Math.PI * 2) * r);
     for (let k = 0; k < 16; k++) {
       const mid = ((k + 0.5) / 16) * Math.PI * 2;

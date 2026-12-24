@@ -34,7 +34,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { ngon, type MaterialSpec, type Ring, type Vec3 } from "./meshCore.ts";
 import { BUS_CATALOG } from "./buses.ts";
 import { block, side } from "./vehicleParts.ts";
-import { lerp, lodBlock, lodSideBox, lodWheel } from "./lodKit.ts";
+import { LOD_GLASS, lerp, lodBlock, lodSideBox, lodWheel } from "./lodKit.ts";
 import type { CatalogFields, ParamValues, ProceduralDesign } from "./design.ts";
 import { animalVehicleDesign, buildAnimalVehicle, buildAnimalVehicleLod, type AnimalVehicleSpec } from "./animalVehicleKit.ts";
 import {
@@ -231,7 +231,7 @@ const KNIFEBOARD: AnimalVehicleSpec = {
     lodBlock(m, k.rear, k.front, 1.52, k.roof, -k.half, k.half, { side: "body", top: "roof" });
     for (const s of [-1, 1]) {
       laid(m, "advert", flat(k.half), s, [pane(-1.88, 1.08, 1.555, 1.645, 0)], 0.012);
-      laid(m, "glass", flat(k.half), s, [pane(-1.78, 0.8, k.sill, k.head, 0)], 0.012);
+      laid(m, LOD_GLASS, flat(k.half), s, [pane(-1.78, 0.8, k.sill, k.head, 0)], 0.012);
       laid(m, "advert", flat(0.95), s, [pane(-1.5, 0.35, 2.73, 2.85, 0), pane(-1.55, 0.4, 2.42, 2.54, 0)], 0.012);
     }
     lodSideBox(m, "board", [[k.b0, k.roof], [k.b1, k.roof], [k.b1, 2.94], [k.b0, 2.94]], -0.95, 0.95, false);
@@ -509,7 +509,7 @@ const PARIS: AnimalVehicleSpec = {
     lodHull(m, "body", [[k.rear, k.floor], [-0.3, k.floor], [1.3, 1.21], [k.front, 1.36], [k.front, k.waist], [k.rear, k.waist]], k.low - 0.03);
     lodBlock(m, k.rear, k.front, k.waist, k.deck, -k.half, k.half, { side: "body", top: "roof" });
     for (const s of [-1, 1]) {
-      laid(m, "glass", flat(k.half), s, [pane(-1.66, 1.24, k.sill, k.head, 0)], 0.012);
+      laid(m, LOD_GLASS, flat(k.half), s, [pane(-1.66, 1.24, k.sill, k.head, 0)], 0.012);
       laid(m, "advert", flat(k.half), s, [pane(-1.66, 1.24, 2.35, 2.48, 0)], 0.012);
       lodBlock(m, -1.35, 1.4, 2.92, 3.16, ...side(s, 0.965, 0.995), { side: "advert", top: "body" });
       lodBlock(m, k.rear, k.front, 3.36, 3.4, ...side(s, 0.93, 0.96), { side: "iron", top: "iron" });

@@ -29,6 +29,12 @@ const SMOKERS = [
   "proc-vehicle-cruise-ferry",
   "proc-vehicle-ocean-liner",
   "proc-vehicle-passenger-ferry",
+  // redrawn once without their smoke
+  "proc-vehicle-cd-750",
+  "proc-vehicle-cr-df12",
+  "proc-vehicle-db-218",
+  "proc-vehicle-emd-f40ph",
+  "proc-vehicle-ship-ss-great-britain",
 ];
 
 describe("emitters", () => {

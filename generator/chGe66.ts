@@ -27,7 +27,7 @@ import { RAIL_COLLECTOR_TOP } from "./collector.ts";
 import { enumParam } from "./emuParts.ts";
 import { liftable } from "./liftable.ts";
 import { block, side } from "./vehicleParts.ts";
-import { fitParts, lodPolygon, lodPrism, type LodPart } from "./lodKit.ts";
+import { LOD_GLASS, LOD_PALETTE, fitParts, lodPolygon, lodPrism, type LodPart } from "./lodKit.ts";
 import { RUNNING_CLIP } from "./steamGear.ts";
 import { ROLLING_SAMPLES, ROLLING_SPEED } from "./rolling.ts";
 
@@ -753,10 +753,10 @@ export function rhbGe66Lod(v?: ParamValues): MeshBuilder {
     draw: (m) => m.scope("side panes", () => { for (const [x, y] of spans) for (const e of [-1, 1]) lodPolygon(m, mat, [[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]].map(([a, b]): Vec3 => [e * a!, b!, e * (Z + 0.015)]), [0, 0, e]); }),
   });
   panes("mesh", [[[-1.1, 0.8], [1.24, 2.4]]]);
-  panes("glass", [[[-2.6, -2.27], [2.28, 3.0]], [[2.25, 2.57], [2.27, 3.02]]], 3);
+  panes(LOD_GLASS, [[[-2.6, -2.27], [2.28, 3.0]], [[2.25, 2.57], [2.27, 3.02]]], 3);
   panes("frosted", [[[-1.72, -1.42], [2.28, 2.8]], [[1.46, 1.76], [2.28, 2.8]]], 2);
   for (const e of [-1, 1]) {
-    parts.push({ optional: 4, draw: (m) => m.scope("end panes", () => lodPolygon(m, "glass", [[-0.83, 2.66], [0.83, 2.66], [0.83, 3.16], [-0.83, 3.16]].map(([z, y]): Vec3 => [e * (X1 + 0.015), y!, z!]), [e, 0, 0])) });
+    parts.push({ optional: 4, draw: (m) => m.scope("end panes", () => lodPolygon(m, LOD_GLASS, [[-0.83, 2.66], [0.83, 2.66], [0.83, 3.16], [-0.83, 3.16]].map(([z, y]): Vec3 => [e * (X1 + 0.015), y!, z!]), [e, 0, 0])) });
     parts.push({ draw: (m) => m.scope(e > 0 ? "front hood" : "rear hood", () => {
       const w = HOOD_W, t = 0.72, y0 = DECK_Y[1], F = HOOD_FRONT;
       for (const s of [-1, 1]) {
@@ -772,5 +772,5 @@ export function rhbGe66Lod(v?: ParamValues): MeshBuilder {
     }) });
   }
   parts.push({ draw: (m) => m.scope("walkway", () => lodPrism(m, "black", [[6.5, -DECK_W], [6.5, DECK_W], [-6.5, DECK_W], [-6.5, -DECK_W]], 0.9, DECK_Y[1], "deck")) });
-  return fitParts(paletteOf(liveryOf(v)), parts, 100);
+  return fitParts({ ...LOD_PALETTE, ...paletteOf(liveryOf(v)) }, parts, 100);
 }

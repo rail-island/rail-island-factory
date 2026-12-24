@@ -106,6 +106,7 @@ function roofGear(m: MeshBuilder, l: BrejlovecLivery): void {
     for (const z of twin ? [-0.27, 0.27] : [0]) {
       const [a, b] = twin ? [-3.12, -2.81] : [-3.14, -2.79];
       const h = twin ? 0.16 : 0.18;
+      m.emit("smoke", [(a + b) / 2, 4.6, z], h);
       block(m, "exhaust", a, b, 4.05, 4.58, z - h, z + h);
       block(m, "steel", a - 0.015, b + 0.015, 4.56, 4.6, z - h - 0.015, z + h + 0.015);
       m.facets("louvre", quadTris([a + 0.03, 4.602, z - h + 0.03], [b - 0.03, 4.602, z - h + 0.03], [b - 0.03, 4.602, z + h - 0.03], [a + 0.03, 4.602, z + h - 0.03]), [0, 1, 0]);

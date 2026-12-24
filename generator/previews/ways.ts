@@ -111,7 +111,7 @@ export function roadKindParams(kind: string): ParamSpec[] {
 function roadKindSketch(values: ParamValues | undefined, kind: string, lod: boolean): Sketch {
   const k = roadType.KINDS[kind as roadType.RoadKind], v = resolveParams(roadKindParams(kind), values);
   const s = new Sketch();
-  roadOf(s, lengthOf(values), roadType.crossSection({
+  roadOf(s, lengthOf({ length: v.length! }), roadType.crossSection({
     kind: kind as roadType.RoadKind, width: (v.width ?? k.widths[0]) as roadType.RoadWidth,
     ...(k.sidewalks.length > 0 ? { sidewalk: (v.sidewalk ?? roadType.DEFAULT_SIDEWALK) as roadType.RoadSidewalk } : {}), surface: (v.surface ?? k.surfaces[0]) as roadType.RoadSurface,
     tram: k.tram === "either" ? v.tram === "yes" : k.tram,

@@ -4,7 +4,7 @@
 `build(THREE)` returns a `THREE.Group`; how it is bundled, what it contains, how it relates to the build's
 in-memory GLB, and the measured sizes.
 **Code** - `generator/jsModel.ts`, `generator/threeBuilder.ts`, `generator/meshCore.ts`, `generator/passengerHints.ts`,
-`generator/generate.ts` (`generateJsModels`), `generator/buildCaches.ts`, `test/jsModel.test.ts`
+`generator/generate.ts` (`generateJsModels`), `generator/buildCaches.ts`, `generator/facetMiss.ts`, `test/jsModel.test.ts`
 **See also** - [loads.md](loads.md), [vehicle-rig.md](vehicle-rig.md), [parameters.md](parameters.md), [export.md](export.md), [skyscrapers.md](skyscrapers.md), [vehicles.md](vehicles.md),
 [../site/catalog-site.md](../site/catalog-site.md)
 
@@ -117,6 +117,18 @@ no-ops. Output is minified ES2022 with a one-line banner, deterministic, and rew
 
 A design must therefore stay free of Node-only imports and of anything that differs between runs.
 
+### Only the design, not its family
+
+A source module holds a whole family, and beside each design's functions stand constants worked out by calls
+(`const RAJ = wagonOf({...})`). esbuild keeps such a constant even when nothing reads it, and with it every function
+it names, so one wagon's file used to carry every wagon (412 kB, now 66 kB; one steam engine's 875 kB, now 116 kB).
+The plugin `lazyModules` (`generator/lazyModule.ts`, `test/lazyModule.test.ts`) wraps every module-level constant
+whose value takes work in a call marked pure, which esbuild drops when the constant is unused. Two rules follow:
+
+- A module-level constant's initialiser only works out its value. Code that has to run is a statement of its own.
+- A kit draws an optional feature through a function the design hands over, not by a switch on its name: a kit that
+  names every feature puts them all in every file (`treeKit.ts`: `sprays.volume`, `barkDashes.draw`).
+
 ### Build caches
 
 A module-level cache that speeds up building many combinations of one design is made with
@@ -127,6 +139,18 @@ unchanged. `releaseCaches()` empties every cache the module keeps; later builds 
 to the same bytes. A host that imports design after design in one process - the game's asset build, which can
 never unload a module - calls it when it is done with a design. Held to the end, the 84 bundles with cab faces
 each kept up to 48 skins and scans, about 2 GB in all, and ran the game's CI build out of memory.
+
+## Build time
+
+The game builds these modules while the player waits, so a design keeps its build short. What made designs slow,
+and the way out that keeps every byte:
+
+- **A search per surface point** (a nose's depth found by bisection): work out what depends on the height alone
+  once, before the search (`deIce2Nose.ts` `noseDepth`), and never nest one search in another (`esS102.ts` `latAt`).
+- **Every facet tried for every point** of a decal laid on a nose: skip the facets whose bounding box misses it
+  first (`generator/facetMiss.ts`, `test/facetMiss.test.ts`).
+- **The same head drawn twice**: share its scan (`NoseScan`, `cabNose.ts`).
+- **Pairs tried again after every join**: remember the ones that failed (`atWestbahnKissPaint.ts` `joined`).
 
 ## Sizes
 
@@ -141,8 +165,8 @@ when the export still wrote GLB files, for comparison:
 | sky-bullet | 151 kB | 27 kB | 5.3 kB | 2.4 kB |
 | sky-pyramid | 36 kB | 4.1 kB | 5.0 kB | 2.2 kB |
 
-Every JS file is about 5-11.5 kB whatever the model, because it is mostly the shared geometry code (about 4 kB);
-a design adds a kilobyte or two. The saving is largest for the detailed models and smallest, against gzip, for the
+Those are early, simple designs; about 20 kB of every file is now the shared geometry code, and a detailed vehicle
+with its kit comes to 50-130 kB. The saving is largest for the detailed models and smallest, against gzip, for the
 simplest ones. The cost is that the file is code: loading it runs the design (milliseconds) and the consumer
 trusts the factory's build.
 

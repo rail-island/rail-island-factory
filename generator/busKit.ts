@@ -29,10 +29,10 @@ export const BUS_BASE_PALETTE: Record<string, MaterialSpec> = {
   grille: { color: "#1e1f22", roughness: 0.7 },
 };
 
-/** The palette of a bus: the shared materials and the livery's. */
+/** The palette of a bus: the shared materials and the livery's, a colour named `...Glass` being window glass (MaterialSpec.glass). */
 export function busPalette(livery: Record<string, string>): Record<string, MaterialSpec> {
   const out: Record<string, MaterialSpec> = { ...BUS_BASE_PALETTE };
-  for (const [name, color] of Object.entries(livery)) out[name] = { color, roughness: 0.45, metallic: 0.1 };
+  for (const [name, color] of Object.entries(livery)) out[name] = { color, roughness: 0.45, metallic: 0.1, ...(name.endsWith("Glass") ? { glass: true } : {}) };
   return out;
 }
 
