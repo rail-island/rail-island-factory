@@ -46,6 +46,9 @@ describe('legacy references and procedural IDs',()=>{
    const e=table.entries[s.id]!;const yaw=models.get(e.modelId)!.yaw??0;
    const quarter=Math.abs(yaw)%180===90;
    const [tx,,tz]=e.targetSize;const [x,z]=quarter?[tz,tx]:[tx,tz];
+   // A round cabin's plan is nearly square (the small gondola, 3.00 x 3.10 old, 2.09 x 2.08 m new), so the
+   // longer side says nothing: its rope runs along X in both, and it must stay unturned.
+   if(Math.abs(s.sizeX/s.sizeZ-1)<.05&&Math.abs(x/z-1)<.05){expect(quarter,s.id).toBe(false);continue;}
    expect(x>=z,s.id).toBe(s.sizeX>=s.sizeZ);
   }
  });
