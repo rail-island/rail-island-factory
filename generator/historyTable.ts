@@ -391,6 +391,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with open V stripes and Dongfeng script, the cab close behind the front, tall radiator shutters and full bogies." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "The exhaust smoke lost in the redraw should come back: give it off from the exhausts again." },
   ],
+  "proc-vehicle-cr-df4": [
+    { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the DF4 as the photographed DF4B 2480 and 1787, with the bulging cab, the wrapped windows and the curved yellow band." },
+  ],
   "proc-vehicle-cr-hxd1": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as HXD1 0151 with a folded cab, open lower front, chevron plough, large silver side panels and deep bogies." },
   ],

@@ -13,6 +13,7 @@ const REDRAWN = [
   "cr-crh2a", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "ford-transit-mk1", "emd-sd40-2",
   "cd-749",
   "cr-qj",
+  "cr-df4",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
