@@ -464,6 +464,7 @@
     "proc-vehicle-liaz-677": 468,
     "proc-vehicle-liebherr-ltm": 396,
     "proc-vehicle-light-jet": 78,
+    "proc-vehicle-lisbon-articulado": 912,
     "proc-vehicle-lisbon-metro-ml95": 907,
     "proc-vehicle-lisbon-remodelado": 752,
     "proc-vehicle-lm-68": 770,
@@ -6264,6 +6265,10 @@
       },
       "proc-vehicle-liebherr-ltm?": {
         "id": 1348,
+        "size": 4
+      },
+      "proc-vehicle-lisbon-articulado?": {
+        "id": 3599,
         "size": 4
       },
       "proc-vehicle-lisbon-remodelado?": {

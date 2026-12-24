@@ -211,6 +211,7 @@ export const RAIL_CARS: Readonly<Record<string, VehicleCapacityEntry>> = {
   },
   "proc-vehicle-sqns-container-wagon": { tonnes: 69, commodities: ["goods", "steel", "lumber", "cement", "grain"], source: "Sqns 60 ft container wagon: payload about 69 t; containers carry anything boxed or bagged: goods, steel, lumber, cement, and grain in lined boxes" },
   "proc-vehicle-metrans-sggmrss": { tonnes: 105.5, commodities: ["goods", "steel", "lumber", "cement", "grain"], source: "Sggmrss 90' articulated container wagon (Tatravagonka): payload 105.5 t at 22.5 t axle load; containers carry anything boxed or bagged: goods, steel, lumber, cement, and grain in lined boxes" },
+  "proc-vehicle-lisbon-articulado": { seats: 155, source: "de.wikipedia (Carris-Baureihe Articulados): 65 seats and 90 standing at 4 a square metre" },
   "proc-vehicle-porto-eurotram": { seats: 216, source: "pt.wikipedia (Metro do Porto, MP001 to MP072): 80 seats and 136 standing" },
   "proc-vehicle-strasbourg-eurotram": { seats: 210, source: "Eurotram (33 m): about 210 seated and standing" },
   "proc-vehicle-talgo-iii": {

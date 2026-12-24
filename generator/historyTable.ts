@@ -585,6 +585,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-light-jet": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as a Learjet 45 with a wraparound windscreen, drooping nose, port door, eight windows, striped winglets and low gear." },
   ],
+  "proc-vehicle-lisbon-articulado": [
+    { date: "2026-12-24", kind: "created", by: "Claude Opus 5.6", prompt: "Add the tram of Lisbon's route 15E." },
+  ],
   "proc-vehicle-lms-black-five": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its tapered boiler, Belpaire firebox, steam pipes, side-window cab and turned-in tender." },
   ],
