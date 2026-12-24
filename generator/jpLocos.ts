@@ -1,5 +1,5 @@
 // JNR locomotives and the Blue Train: the C62 4-6-4 express and the D51 2-8-2
-// freight steam locomotives (the steam kit, steamLoco.ts), the EF66 Bo-Bo-Bo
+// freight steam locomotives (the steam kit, steamLoco.ts; the C62 is drawn by jnrC62.ts), the EF66 Bo-Bo-Bo
 // electric (the carbody kit), the DD51 centre-cab diesel (its own builder,
 // jnrDd51.ts) and a 24-series Blue Train sleeper coach (the car builder,
 // usTransit.ts). Narrow-gauge (1,067 mm) prototypes at their real body size on
@@ -22,6 +22,7 @@ import { knuckleCoupler } from "./usHoodKit.ts";
 import { d51Lod, d51Spec } from "./jnrD51.ts";
 import type { D51Variant } from "./jnrD51Parts.ts";
 import { d51Tender, d51TenderLod } from "./jnrD51Tender.ts";
+import { c62Engine, c62Far, c62TenderSpec } from "./jnrC62.ts";
 import { DD51_LIVERIES, buildDd51, dd51Lod } from "./jnrDd51.ts";
 import { diamond } from "./czElectricKit.ts";
 import { INTERIOR_PALETTE } from "./interior.ts";
@@ -47,12 +48,13 @@ const COUPLER_Y = 0.88;
 // the 10-22 tender 8.375 m more (21.475 m in all).
 
 /** C62 2's paint: gloss black, the white edging of the running boards and tyres, red coupling rods, a black buffer beam. */
-const C62_STEAM: Record<string, MaterialSpec> = {
+const C62_STEAM:const JNR_STEAM: Record<string, MaterialSpec> = {
   paint: c("#1b1c1e", 0.35), wheel: c("#1b1c1e", 0.55), frame: c("#1b1c1e", 0.65), crimson: c("#8a2a22", 0.5), lining: c("#e8e6df", 0.55),
   beam: c("#1b1c1e", 0.6), smokebox: c("#2a2b2e", 0.5), rim: c("#46474b", 0.45), tyre: c("#cfcdc6", 0.5),
   plate: c("#1b1c1e", 0.45), plateText: { color: "#c9a64e", metallic: 0.5, roughness: 0.35 },
   stainless: { color: "#c9cdd1", metallic: 0.6, roughness: 0.3 }, marker: { color: "#b3221d", roughness: 0.3 },
-  knuckle: c("#3a3b3d", 0.7), handrail: c("#c9ccce", 0.5),
+  knuckle: c("#1d1e20", 0.6), wheel: c("#1d1e20", 0.6), frame: c("#1d1e20", 0.65), lining: c("#e8e6df"),
+  plate: c("#1d1e20", 0.6), plateText: c("#d9d0b0", 0.4), knuckle: c("#3a3b3d", 0.7), handrail: c("#c9ccce", 0.5),
 };
 
 const C62_LENGTH = 13.1;
@@ -243,10 +245,11 @@ function c62Tender(): LocoSpec {
     },
   };
 }
-
+export type D51Variant = "standard" | "namekuji";
 const D51_PARAMS: ParamSpec[] = [UNIT_PARAM, enumParam("variant", "Type", { standard: "Standard", namekuji: "Namekuji" })];
 
-const c62 = (v?: ParamValues) => (resolveParams([UNIT_PARAM], v).unit === "tender" ? c62Tender() : c62Spec());
+const c62Tender = (v?: ParamValues): boolean => resolveParams([UNIT_PARAM], v).unit === "tender";
+const c62 = (v?: ParamValues): LocoSpec => (c62Tender(v) ? c62TenderSpec() : c62Engine());
 const d51 = (v?: ParamValues, far = false): LocoSpec => {
   const p = resolveParams(D51_PARAMS, v);
   const variant = p.variant as D51Variant;
@@ -254,8 +257,7 @@ const d51 = (v?: ParamValues, far = false): LocoSpec => {
   return far ? d51Lod(variant) : d51Spec(variant);
 };
 export function jnrC62(v?: ParamValues): MeshBuilder { return buildLoco(c62(v)); }
-// the distant C62 draws its rounded dome casing as one of the kit's domes (a volume shell would not fit 100 triangles)
-export function jnrC62Lod(v?: ParamValues): MeshBuilder { const s = c62(v); return steamLocoLod(s.volumes ? { ...s, volumes: undefined, domes: [{ x: 5.8, top: 3.95, r: 0.42, len: 3.24 }] } : s); }
+export function jnrC62Lod(v?: ParamValues): MeshBuilder { return c62Far(c62Tender(v)); }
 export function jnrD51(v?: ParamValues): MeshBuilder { return buildLoco(d51(v)); }
 export function jnrD51Lod(v?: ParamValues): MeshBuilder { return steamLocoLod(d51(v, true), 120); }
 export const jnrSteamSpec = (id: string, v?: ParamValues): LocoSpec => (id === "proc-vehicle-jnr-c62" ? c62(v) : d51(v));
