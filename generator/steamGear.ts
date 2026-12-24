@@ -179,6 +179,8 @@ export interface RunningGearSpec {
   noBuriedFaces?: boolean;
   /** The `cylinderDressing` draws the cylinders and valve chests itself; the kit draws only the slide bars and brackets. Off by default. */
   ownCylinders?: boolean;
+  /** Coupled wheels without counterweights (the Rocket's wooden ones). Off by default. */
+  noCounterweights?: boolean;
   /** Half the angle the main driver's counterweight fills, radians, where it is larger than the others' 0.95. */
   mainWeightSpan?: number;
   /** The carrying wheels' tyres' material (the Dreyfuss Hudson's black truck wheels); the bright "tyre" by default. */
@@ -968,7 +970,7 @@ export class RunningGear {
     if (phi === null) return;
     const rc = main ? main.e.crank : this.spec.engines.find((e) => e.coupled.some((i) => this.spec.wheels[i] === w))?.crank ?? 0.3;
     const crank = add([X, ay], polar(rc, phi));
-    m.scope("counterweight", () => {
+    if (!this.spec.noCounterweights) m.scope("counterweight", () => {
       const a = phi + Math.PI;
       const span = (main && this.spec.mainWeightSpan) || 0.95;
       const pts: P2[] = [];
