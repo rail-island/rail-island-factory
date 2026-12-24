@@ -9,7 +9,7 @@
 | id | title | `livery` values (default first) | over couplers | truck centres | triangles |
 |---|---|---|---|---|---|
 | `proc-vehicle-emd-gp9` | EMD GP9 | `unionPacific`, `pennsylvania`, `santaFe` | 17.12 m | 9.45 m (B-B) | about 8,700 - 8,900 |
-| `proc-vehicle-emd-sd40-2` | EMD SD40-2 | `burlingtonNorthern`, `conrail`, `unionPacific` | 20.98 m | 13.26 m (C-C) | about 14,350 - 14,650 |
+| `proc-vehicle-emd-sd40-2` | EMD SD40-2 | `burlingtonNorthern`, `conrail`, `unionPacific` | 20.98 m | 13.26 m (C-C) | about 14,700 - 15,000 |
 | `proc-vehicle-ge-es44ac` | GE ES44AC | `bnsf`, `unionPacific`, `csx` | 22.30 m | 15.34 m (C-C) | about 13,600 - 15,200 |
 | `proc-vehicle-emd-sd70ace` | EMD SD70ACe | `unionPacific`, `norfolkSouthern`, `bnsf` | 22.63 m | 14.58 m (C-C) | about 12,600 |
 
@@ -83,25 +83,13 @@ One builder, `buildUsHood(spec, livery)`, draws every unit from a `UsHoodSpec`
   width), the front and the cab as LOD shells with the livery's bands, the frame,
   fuel tank, pilots and both trucks, 100 triangles.
 
-## The SD40-2's own body (`usSd40.ts`)
+## The SD40-2's own body (`usSd40.ts`, `usSd40Parts.ts`)
 
-The SD40-2 is measured from photographs (the near-orthographic BN 7812 side view at
-52.6 px/m, NS 6155, UP 3741, CR 6469; `assets/emd-sd40-2/SOURCES.md`) and drawn by
-its own module with the kit's helpers (`paintedSweep`, decals, coupler, the
-distant model); `SD40_SPEC` stays in `usDiesels.ts` (the WDM-2 no longer uses it). From the
-rear: a 1.5 m rear platform; the long hood (x -8.35 m, 4.5 m high) with two radiator
-grille panels a side under three 48 in fans, the exhaust, the dynamic brake grille
-in a shallow box high on the side under two fans, 15 engine room doors; the raised
-electrical cabinet behind the cab (x 2.1 - 4.67, 15 ft 1.2 in) with its tall
-inertial filter grille; the EMD standard cab (x 4.67 - 7.08) with angled front
-corners holding the doors and their tall windows, two windscreens with wipers, the
-header with the twin headlight (the horn on it) and the number boards on its angled
-corners, the sliding side window under an awning; the low nose (to x 8.95, 3.45 m)
-with rounded front corners and top edge, sand fillers, marker lights and the bell;
-corner step wells at all four corners, a snowplow at the front; HT-C trucks at
-43 ft 6 in with their deep cast side frames (top chord, bellies with lightening holes, jaws, axle boxes, spring nests) over the toolkit's and dampers on the outer axles; the fuel tank (x -3.4 - 3.5) with the
-air reservoirs over it (its lower edges rounded). Running numbers are the photographed units (BN 7812,
-CR 6469, UP 3741).
+Drawn by its own modules; the measures, read off four photographs solved together on the published length, truck centres and
+wheels, are comments there. The standard cab has a flat front wall with a rounded window at either corner (a door on the left only), a roof
+bevelled to both sides and a brow of two planes with the number boards flush in it; the low nose and the rear end have the same shallow
+ridge. The sides differ: the blower's duct over a raised walkway on the left, steps to the cab's rear door on the right. Intakes and the brake housing flare
+out, five 48 in fans stand 0.25 - 0.3 m clear. Numbers are the photographed units' (BN 7812, CR 6469, UP 3741); letters are the module's own mitred strokes.
 
 ## The ES44AC in detail (`geEs44ac.ts`)
 
@@ -157,7 +145,7 @@ numbers are illustrative numbers in each railroad's series for the class; the ES
 | Union Pacific | GP9, SD40-2, ES44AC, SD70ACe | armour yellow, a red pinstripe under the grey hood top and cab roof, grey frame and trucks, red sill stripe and lettering (the GP9's own: the stripe 1.9 m over the deck with 0.7 m of grey above, as on UP 211; the SD40-2: grey top 0.8 m deep, grey cab front above the stripe, the shield on the nose); on the SD70ACe the pinstripe at the cab's window sill (3.76 m) all along, grey above, the winged shield on the nose |
 | Pennsylvania | GP9 | Brunswick green all over, buff lettering spaced wide, safety-yellow end rails, no sill stripe (PRR 7048, 7000) |
 | Santa Fe | GP9 | blue, yellow hood end faces, a yellow stripe along the hoods and cab, yellow sill, yellow lettering (ATSF 2879) |
-| BN Cascade | SD40-2 | Cascade green, the hood top black 1 m deep over the grilles, black cab roof, frame and pilot, the white BN herald and name on the cab, the number on the long hood |
+| BN Cascade | SD40-2 | Cascade green, the hood top black 1 m deep over the grilles, black cab roof and pilot, green sills, the white slanting BN herald and name on the cab, the number on the long hood |
 | Conrail | SD40-2 | all blue with black trucks and tank, the white wheel-and-rails emblem on the long hood, CONRAIL on the hood and the nose, the number on the cab |
 | BNSF | SD70ACe (the ES44AC's Heritage III above) | orange, a yellow pinstripe under the black hood top, black frame, yellow sill stripe; on the SD70ACe Heritage III: yellow-black-yellow pinstripes at 3.5 m swooping down behind the cab to the walkway and across the nose, BNSF across the nose over a black line |
 | CSX | ES44AC | YN3b: grey-blue, yellow nose and rear faces, slab letters; see the ES44AC above |
