@@ -6,7 +6,7 @@
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import type { P3 } from "./treeGeo.ts";
 import {
-  TREE_SEED, add, bearing, bough, broadleafParts, jitterOf, leaning, mix, mul, random, stationAt, unit,
+  TREE_SEED, add, bearing, bough, broadleafParts, jitterOf, leaning, mix, mul, random, sprayVolume, stationAt, unit,
   type BroadleafOptions, type BroadleafStyle, type Clump, type Layout, type Limb, type Parts, type Spray, type Station,
 } from "./treeKit.ts";
 
@@ -205,25 +205,25 @@ const STYLES: Record<ConiferSpecies, BroadleafStyle> = /* @__PURE__ */ (() => ({
     colors: CONIFER_COLORS.pine, top: 9.6,
     leaf: [[0.06, 0.2, 0.14], [0.2, 0.47, 0.34], [0.56, 0.75, 0.53]], bark: pineBark,
     tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-    massSides: 6, coarse: "cone", sprays: { high: [[5, 4], [5, 3]], max: [[7, 6], [6, 4]], ragged: 0.14, droop: 0.15, scallop: 0.18, under: 0.5, facet: 0.7 },
+    massSides: 6, coarse: "cone", sprays: { volume: sprayVolume, high: [[5, 4], [5, 3]], max: [[7, 6], [6, 4]], ragged: 0.14, droop: 0.15, scallop: 0.18, under: 0.5, facet: 0.7 },
   },
   spruce: {
     colors: CONIFER_COLORS.spruce, top: 10.8,
     leaf: [[0.035, 0.18, 0.12], [0.19, 0.46, 0.16], [0.57, 0.78, 0.24]], bark: [[0.3, 0.17, 0.08], [0.62, 0.4, 0.22]],
     tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 4], [5, 4]], ragged: 0.09, droop: 0.18, scallop: 0.13, under: 0.75, facet: 0.2 }, apexOnStem: true,
+    massSides: 6, coarse: "cone", sprays: { volume: sprayVolume, high: [[4, 3], [4, 3]], max: [[6, 4], [5, 4]], ragged: 0.09, droop: 0.18, scallop: 0.13, under: 0.75, facet: 0.2 }, apexOnStem: true,
   },
   larch: {
     colors: CONIFER_COLORS.larch, top: 10.8,
     leaf: [[0.16, 0.32, 0.1], [0.45, 0.66, 0.24], [0.78, 0.9, 0.46]], bark: [[0.28, 0.2, 0.13], [0.6, 0.46, 0.32]],
     tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 5], [5, 4]], ragged: 0.12, droop: 0.4, scallop: 0.15, under: 0.8, facet: 0.4 }, apexOnStem: true,
+    massSides: 6, coarse: "cone", sprays: { volume: sprayVolume, high: [[4, 3], [4, 3]], max: [[6, 5], [5, 4]], ragged: 0.12, droop: 0.4, scallop: 0.15, under: 0.8, facet: 0.4 }, apexOnStem: true,
   },
   autumnlarch: {
     colors: CONIFER_COLORS.autumnlarch, top: 10.8,
     leaf: [[0.4, 0.22, 0.06], [0.84, 0.6, 0.18], [0.98, 0.86, 0.45]], bark: [[0.28, 0.2, 0.13], [0.6, 0.46, 0.32]],
     tufts: { high: 0, highAiry: 0, max: 0, maxAiry: 0 }, leaves: { high: 0, max: 0 }, leafLength: { high: 0, max: 0 },
-    massSides: 6, coarse: "cone", sprays: { high: [[4, 3], [4, 3]], max: [[6, 5], [5, 4]], ragged: 0.12, droop: 0.4, scallop: 0.15, under: 0.8, facet: 0.4 }, apexOnStem: true,
+    massSides: 6, coarse: "cone", sprays: { volume: sprayVolume, high: [[4, 3], [4, 3]], max: [[6, 5], [5, 4]], ragged: 0.12, droop: 0.4, scallop: 0.15, under: 0.8, facet: 0.4 }, apexOnStem: true,
   },
   scotspine: {
     colors: CONIFER_COLORS.scotspine, top: 9.0, leafWidth: 0.3, leafRise: [0.3, 0.4],

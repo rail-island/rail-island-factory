@@ -59,7 +59,7 @@ export const ANGULAR_PALETTE: Record<string, MaterialSpec> = {
   numberGold: { color: "#e6bf3c", roughness: 0.5 },
   lampClear: { color: "#dfe3e4", roughness: 0.25 },
   reflector: { color: "#b3202a", roughness: 0.4 },
-  signGlass: { color: "#2b4a43", roughness: 0.3 },
+  signGlass: { color: "#2b4a43", roughness: 0.3, glass: true },
   ledYellow: { color: "#cfe04a", roughness: 0.3 },
   coverGrey: { color: "#3d4144", roughness: 0.7 },
   coverLight: { color: "#a9adae", roughness: 0.6 },

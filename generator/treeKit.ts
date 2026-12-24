@@ -105,7 +105,7 @@ export interface BroadleafStyle {
   bark: [dark: P3, light: P3];
   // Thin dark dashes lying on the stem's faces (birch, aspen), up to `top`, each
   // reaching `length` across the faces beside its edge and `height` tall, at high and Max.
-  barkDashes?: { high: number; max: number; top: number; length: number; height: number };
+  barkDashes?: { high: number; max: number; top: number; length: number; height: number; draw: typeof barkDashes };
   // Older bark at the foot of the stem: `tint` up to `from`, blending into the bark by `to`.
   barkFoot?: { tint: P3; from: number; to: number };
   // The height the shading measures from the ground (the tree's nominal top).
@@ -128,8 +128,6 @@ export interface BroadleafStyle {
   // the clump (radians: the base plus up to the range; 0.5 and 0.4). Needles are narrow.
   leafWidth?: number;
   leafRise?: [base: number, range: number];
-  // The low-detail mass: a rounded solid (default) or a cone (conifer tiers).
-  lowMass?: "round" | "cone";
   // The top low-detail cone peaks over the stem's own tip, so a leaning leader stays inside it.
   apexOnStem?: boolean;
   // The coarse crown: a 16-face dome (default), a square pyramid, or bare branches (dead tree).
@@ -149,6 +147,9 @@ export interface BroadleafStyle {
     // Lifts and drops alternate corners of the upper face (a fraction of its depth),
     // breaking a plate's top into small tilted facets.
     facet?: number;
+    // What draws a spray (sprayVolume): handed over by the species that have needles, so
+    // that no other tree's JS model carries it.
+    volume: typeof sprayVolume;
   };
 }
 export interface BroadleafOptions {
@@ -246,7 +247,7 @@ function limb(stations: Station[], sides: number, phase = 0): Geo {
 }
 // Short dark lens-shaped dashes, each wrapped round one edge of the stem and lifted a
 // hair off the bark so nothing is coplanar: two triangles, one on either face.
-function barkDashes(stem: Station[], sides: number, seed: number, count: number, d: { top: number; length: number; height: number }): Geo {
+export function barkDashes(stem: Station[], sides: number, seed: number, count: number, d: { top: number; length: number; height: number }): Geo {
   const rng = random(seed * 613 + 7), pos: number[] = [], g = limb(stem, sides);
   for (let i = 0; i < count; i++) {
     // Even heights with a jitter and a golden-angle walk round the stem: scattered, never stacked.
@@ -285,18 +286,6 @@ function leafVolume(rx: number, ry: number, rz: number, spin: number, sides = 6)
   }
   return fromIndexed(points, indices);
 }
-// A closed cone for a conifer's low-detail tier: an apex over a ring of `sides`
-// corners and a shallow underside, 2 * sides faces.
-function coneVolume(rx: number, hy: number, rz: number, sides: number, spin: number): Geo {
-  const points: P3[] = [[0, hy, 0], [0, -hy, 0]], indices: number[] = [];
-  for (let k = 0; k < sides; k++) {
-    const a = k * Math.PI * 2 / sides + spin;
-    points.push([Math.cos(a) * rx, -hy * 0.72, Math.sin(a) * rz]);
-  }
-  for (let k = 0; k < sides; k++)
-    indices.push(0, 2 + (k + 1) % sides, 2 + k, 1, 2 + k, 2 + (k + 1) % sides);
-  return fromIndexed(points, indices);
-}
 // Four faces from `from` to `to`: the coarse level's trunk and bare branches. A
 // trunk's base triangle lies flat, so a leaning trunk still stands on the ground.
 function tetraBranch(from: P3, to: P3, radius: number, flat = false): Geo {
@@ -325,7 +314,7 @@ function ribbonOf(left: P3[], right: P3[]): Geo {
 // by a per-corner wobble, so a bough reads as a soft needle mass rather than a
 // disc or a star. Each corner also returns how lit it is: the upper side and the
 // outer end (new growth) light, the underside and the inner end dark.
-function sprayVolume(s: Spray, sides: number, stations: number, ragged: number, droop = 0, scallop = 0, under = 0.6, facet = 0): { geo: Geo; light: number[] } {
+export function sprayVolume(s: Spray, sides: number, stations: number, ragged: number, droop = 0, scallop = 0, under = 0.6, facet = 0): { geo: Geo; light: number[] } {
   const along = (u: number) => {
     const x = u * (s.path.length - 1), i = Math.min(s.path.length - 2, Math.floor(x)), t = x - i;
     const a = s.path[i]!, b = s.path[i + 1]!;
@@ -483,7 +472,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
     }
   }
   const dashes = high && style.barkDashes
-    ? barkDashes(plan.stem, stemSides, o.seed, max ? style.barkDashes.max : style.barkDashes.high, style.barkDashes) : undefined;
+    ? style.barkDashes.draw(plan.stem, stemSides, o.seed, max ? style.barkDashes.max : style.barkDashes.high, style.barkDashes) : undefined;
   const foliage: Geo[] = [];
   const airy = o.density < 0.9;
   plan.clumps.forEach((c, p) => {
@@ -595,8 +584,8 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
       if (s.maxOnly && !max)
         continue;
       const [n, m] = (max ? style.sprays!.max : style.sprays!.high)[s.rank]!;
-      const { ragged, droop, scallop, under, facet } = style.sprays!;
-      const { geo, light } = sprayVolume(s, n, m, ragged, droop, scallop, under, facet);
+      const { ragged, droop, scallop, under, facet, volume } = style.sprays!;
+      const { geo, light } = volume(s, n, m, ragged, droop, scallop, under, facet);
       shadeSpray(style, geo, light, s.tone, top);
       foliage.push(geo);
     }
@@ -667,8 +656,7 @@ function rawTree(detail: "max" | "high" | "low", o: BroadleafOptions, plan: Layo
     const lead = plan.clumps[m.members[0]!]!;
     const out = m.members.length > 1 ? 0.6 : Math.hypot(lead.out[0], lead.out[2]) > 0 ? 0.5 : 0.8;
     const n = typeof style.massSides === "number" ? style.massSides : style.massSides(j);
-    const mass = (style.lowMass === "cone" ? coneVolume(m.half[0] * 1.15, m.half[1], m.half[2] * 1.15, n, j * 0.7)
-      : leafVolume(m.half[0] * 1.12, m.half[1] * 1.06, m.half[2] * 1.12, j * 0.7, n)).translate(...m.at);
+    const mass = leafVolume(m.half[0] * 1.12, m.half[1] * 1.06, m.half[2] * 1.12, j * 0.7, n).translate(...m.at);
     shade(style, mass, true, lead.tone, top, [0, 0.3, 0], out);
     foliage.push(mass);
   });

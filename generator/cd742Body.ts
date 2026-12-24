@@ -316,7 +316,7 @@ function roof(m: MeshBuilder, k: Cd742Class): void {
       m.cap("slot", [[2.04, 0.16], [2.32, 0.16], [2.32, -0.16], [2.04, -0.16]], TOP + 0.215);
     });
   else m.scope("exhaust", () => block(m, "exhaust", 0.7, 0.9, TOP - 0.01, TOP + 0.07, -0.14, 0.14));
-  m.emit("smoke", [k.twinLamp ? 0.8 : 2.18, TOP + 0.22, 0], 0.14);
+  m.emit("smoke", k.twinLamp ? [0.8, TOP + 0.08, 0] : [2.18, TOP + 0.22, 0], 0.14);
   m.scope("horns", () => {
     block(m, "rail", 2.96, 3.02, TOP - 0.01, TOP + 0.13, -0.34, 0.34);
     for (const [s, z] of [[1, -0.3], [-1, 0.3]] as const) {

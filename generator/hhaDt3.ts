@@ -72,7 +72,7 @@ export function dt3OldFace(): SeriesCabFace {
     corner: [[B, 0.16], [2.0, 0.22], [3.05, 0.24], [C, 0.05]],
     rows: ROWS_OLD,
     // the black grille along the foot, red above it
-    bands: () => [[0, A, "rubber"], [A, 9, "red"]],
+    bands: () => [[0, A, "blackPanel"], [A, 9, "red"]],
     wrap: true,
     lodGlass: { hw: 1.0, y: PANES_OLD },
     masks: [
@@ -115,7 +115,7 @@ export function dt3eFace(): SeriesCabFace {
     bands: () => [[0, BUMPER, "red"], [BUMPER, 9, "white"]],
     wrap: true,
     lodGlass: { hw: 1.0, y: SCREEN_E },
-    lodPaint: [{ lat: [-1.12, 1.12], y: [WINDOW_E[0], WINDOW_E[1]], mat: "rubber" }],
+    lodPaint: [{ lat: [-1.12, 1.12], y: [WINDOW_E[0], WINDOW_E[1]], mat: "blackPanel" }],
     masks: [
       // the red frame round the face's edges, down to the bumper
       { lat: [-1.3, -1.1], y: [BUMPER, 9], r: 0, mat: "red" },
@@ -185,7 +185,7 @@ function livery(title: string, number: string): ShinkansenLivery {
     palette: {
       steel: { color: "#b9bdc0", metallic: 0.55, roughness: 0.42 }, flute: { color: "#a3a8ac", metallic: 0.6, roughness: 0.4 }, red: c("#e2412a", 0.4), white: c("#f4f4f1", 0.35),
       skirtG: c("#4a4e51", 0.6), roofG: c("#8e9295", 0.6),
-      rubber: c("#141516", 0.6), ink: c("#2c2e30", 0.5), numInk: c("#2a2b2c", 0.5), vent: c("#55595c", 0.6), buffer: c("#2a2b2c", 0.6),
+      rubber: c("#141516", 0.6), blackPanel: c("#141516", 0.6), ink: c("#2c2e30", 0.5), numInk: c("#2a2b2c", 0.5), vent: c("#55595c", 0.6), buffer: c("#2a2b2c", 0.6),
       display: { color: "#16181a", metallic: 0.2, roughness: 0.15, glass: true },
     },
     bands,

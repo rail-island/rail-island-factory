@@ -14,7 +14,7 @@ import { AIRCRAFT_CATALOG } from "../generator/aircraft";
 import { SKYSCRAPERS } from "../generator/skyscrapers";
 import { materialPositions } from "../generator/meshAudit";
 import { VEHICLES } from "../generator/vehicles";
-import { ALL_VEHICLES, BUILDINGS, DESIGNS, buildExport, generateReferences, vehicleSeat } from "../generator/generate";
+import { ALL_VEHICLES, BUILDINGS, DESIGNS, buildExport, generateReferences, vehicleSeat, withLodFacts } from "../generator/generate";
 import { VILLAGE_HOUSES } from "../generator/village";
 import { COUNTRY_NAMES, countryOf } from "../generator/factTable";
 import { HISTORIC_COUNTRY_LABELS, exportedText } from "../generator/text";
@@ -305,13 +305,14 @@ describe("buildExport", () => {
   it("writes the meta.json files and catalog.json that agree with the files beside them", async () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "factory-export-"));
     try {
-      await buildExport(dir, SAMPLE);
+      const { models } = await buildExport(dir, SAMPLE);
       const meta = JSON.parse(fs.readFileSync(path.join(dir, META_FILE), "utf8")) as ExportMeta;
       const catalog = JSON.parse(fs.readFileSync(path.join(dir, CATALOG_FILE), "utf8")) as ModelCatalog;
       const vehicles = JSON.parse(fs.readFileSync(path.join(dir, VEHICLE_META_FILE), "utf8")) as VehicleExportMeta;
       const village = JSON.parse(fs.readFileSync(path.join(dir, VILLAGE_META_FILE), "utf8")) as ExportMeta;
-      expect(meta).toEqual(exportMeta(inSample(BUILDINGS)));
-      expect(village).toEqual(exportMeta(inSample(VILLAGE_HOUSES)));
+      // the entries with the LOD facts the export adds (test/lodParams.test.ts and test/superlod.test.ts check them)
+      expect(meta).toEqual(withLodFacts(exportMeta(inSample(BUILDINGS)), "buildings"));
+      expect(village).toEqual(withLodFacts(exportMeta(inSample(VILLAGE_HOUSES)), "buildings"));
       // a rigged vehicle's entry carries its rig, the one its built model holds
       const rigs = new Map(inSample(ALL_VEHICLES).flatMap((d) => {
         const rig = built(d.id).rig;
@@ -327,7 +328,9 @@ describe("buildExport", () => {
         const st = glbStats(glbOf(d.id));
         return [d.id, st.max.map((v, i) => v - st.min[i]!)] as const;
       }));
-      expect(vehicles).toEqual(exportVehicleMeta(inSample(ALL_VEHICLES), rigs, sides, seats, new Map(), sizes));
+      // the passenger doors, counted on the built model (test/passengerDoors.test.ts checks the count)
+      const doorCounts = new Map(models.flatMap((m) => (m.passengerDoors ? [[m.id, m.passengerDoors] as const] : [])));
+      expect(vehicles).toEqual(withLodFacts(exportVehicleMeta(inSample(ALL_VEHICLES), rigs, sides, seats, new Map(), sizes, doorCounts), "vehicles"));
       for (const v of vehicles.vehicles) expect(v.tokenPrice).toBeGreaterThan(0);
       for (const v of vehicles.vehicles) expect(v.rider).toHaveLength(3);
       expect(vehicles.vehicles.map((v) => v.id).sort()).toEqual(["proc-vehicle-american-truck", "proc-vehicle-cd-150"]);

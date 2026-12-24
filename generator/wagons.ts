@@ -93,8 +93,11 @@ export const EAS_PARAMS: readonly ParamSpec[] = [
   { name: "type", title: "Type", default: "eas", values: [{ value: "eas", title: "Eas" }, { value: "eanos", title: "Eanos" }] },
 ];
 
-/** The Eas's type; a saved map's old `cargo` value (docs/models/loads.md) is ignored, as before `type` existed. */
-const easType = (params?: ParamValues): string | undefined => resolveParams(EAS_PARAMS, params?.type === undefined ? {} : { type: params.type }).type;
+/** The Eas's type; a saved map's old `cargo` value (docs/models/loads.md) is ignored, as before `type` existed, and any other unknown name throws. */
+function easType(params: ParamValues = {}): string | undefined {
+  const { cargo: _, ...known } = params;
+  return resolveParams(EAS_PARAMS, known).type;
+}
 
 /** The Eas high-sided open wagon (vlakosimdb n_eas, n_eas-drevo, n_eas-uhlo), or its `type` Eanos (cdCargoEanos.ts). */
 export function easOpenWagon(params?: ParamValues): MeshBuilder {

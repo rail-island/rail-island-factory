@@ -356,7 +356,7 @@ function karosaDraft(variant: KarosaVariant, long: boolean, faces: boolean): { d
       seam: "#a5a6a4",
       blind: "#f1efe6",
       signText: "#cfe04c",
-      fogGlass: "#dfe4e6",
+      fogLens: "#dfe4e6",
       maskBlack: "#1d1e21",
       roofHatch: "#d9dbdb",
       bumperGrey: "#808285",

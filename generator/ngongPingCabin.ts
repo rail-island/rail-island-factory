@@ -267,8 +267,10 @@ function doors(m: MeshBuilder): void {
     plate(m, "glass", q, 0.335, 0.808, ...span(() => 0.007 + rim, (f) => outer(f) - rim), out - 0.012);
     plate(m, "body", q, 0.335, 0.808, ...span(() => 0.007, () => 0.007 + rim), out);
     plate(m, "bodyEdge", q, 0.335, 0.808, ...span((f) => outer(f) - rim, outer), out);
-    plate(m, "frame", q, 0.717, 0.73, ...span(() => 0.007 + rim, (f) => outer(f) - rim), out - 0.004);
-    plate(m, "bodyEdge", q, low, 0.335, ...span((f) => outer(f) - 0.02, (f) => outer(f) + 0.004), out + 0.006);
+    // its ends run into the leaf's rims, so none lies in the plane of the pane's edge
+    plate(m, "frame", q, 0.717, 0.73, ...span(() => 0.007 + rim - 0.002, (f) => outer(f) - rim + 0.002), out - 0.004);
+    // a little short of the panel it wraps, top and foot, or their edges would share a plane
+    plate(m, "bodyEdge", q, low + 0.001, 0.334, ...span((f) => outer(f) - 0.02, (f) => outer(f) + 0.004), out + 0.006);
     // the seam across the lower panel, where the liveries' bands meet
     plate(m, "gap", q, 0.196, 0.2, i0, (f) => (s > 0 ? outer(f) - 0.03 : -0.007), out + 0.003);
   });

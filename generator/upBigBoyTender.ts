@@ -225,9 +225,9 @@ export function bigBoyTenderSpec(): LocoSpec {
     bogies: [{ x0: 1.4, x1: 4.75, y: 0.62, own: true }, { x0: 5.0, x1: 12.6, y: 0.62, own: true }],
     drawOnTruckFrame: truck,
     gear: {
-      wheels: AXLES.map((x) => ({ x, d: WHEEL, spokes: 0 })), engines: [], cylinderZ: 1.1, reference: 0,
+      wheels: AXLES.map((x) => ({ x, d: WHEEL, spokes: 0, sides: 22 })), engines: [], cylinderZ: 1.1, reference: 0,
       wheelMaterial: "wheel",
-      ownWheel: (m, s, w, X, ay, phi) => wheel(m, s, w.d, X, ay, phi, 22),
+      ownWheel: (m, s, w, X, ay, phi) => wheel(m, s, w.d, X, ay, phi, w.sides),
     },
     extras: (t) => {
       tank(t);

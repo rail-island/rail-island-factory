@@ -87,7 +87,7 @@ export function dt4Face(dt45: boolean): SeriesCabFace {
     bands: () => [[0, STRIPE[0], "skirtG"], [STRIPE[0], STRIPE[1], "red"], [STRIPE[1], 9, "body"]],
     wrap: true,
     lodGlass: { hw: 1.05, y: WINDOW },
-    lodPaint: [{ lat: [-1.18, 1.18], y: [PANEL_TOP, C - 0.2], mat: "rubber" }],
+    lodPaint: [{ lat: [-1.18, 1.18], y: [PANEL_TOP, C - 0.2], mat: "blackPanel" }],
     masks: [
       // the black surround of the windscreen, carried down at the sides round the lamps; between the
       // lamp pods the white panel rises to the driver's desk (photo-clp-20060902)
@@ -162,7 +162,7 @@ function livery(title: string, number: string, grey: string): ShinkansenLivery {
     title, number,
     palette: {
       body: c("#f7f7f4", 0.35), grey: c(grey, 0.4), red: c("#d3202a", 0.4), skirtG: c("#55595c", 0.6), roofG: c("#f7f7f4", 0.45),
-      rubber: c("#141516", 0.6), ink: c("#3a3d40", 0.5), numInk: c("#2a2b2c", 0.5), buffer: c("#d0262c", 0.6),
+      rubber: c("#141516", 0.6), blackPanel: c("#141516", 0.6), ink: c("#3a3d40", 0.5), numInk: c("#2a2b2c", 0.5), buffer: c("#d0262c", 0.6),
       display: { color: "#16181a", metallic: 0.2, roughness: 0.15, glass: true },
     },
     bands,

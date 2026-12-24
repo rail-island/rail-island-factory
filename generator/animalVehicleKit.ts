@@ -20,6 +20,7 @@
 
 import { MeshBuilder } from "./meshBuilder.ts";
 import type { MaterialSpec, Vec3 } from "./meshCore.ts";
+import { LOD_PALETTE } from "./lodKit.ts";
 import { rollWheels, ROLLING_CLIP, ROLLING_SAMPLES, ROLLING_SPEED } from "./rolling.ts";
 import { resolveParams, type CatalogFields, type ParamValues, type ProceduralDesign } from "./design.ts";
 import type { VehicleRig } from "./rig.ts";
@@ -114,7 +115,7 @@ export function buildAnimalVehicle(s: AnimalVehicleSpec, params?: ParamValues): 
 
 export function buildAnimalVehicleLod(s: AnimalVehicleSpec, params?: ParamValues): MeshBuilder {
   resolveParams(teamParams({ trailer: s.kind !== "road", pair: s.pair }), params);
-  const m = new MeshBuilder(paletteOf(s));
+  const m = new MeshBuilder({ ...paletteOf(s), ...LOD_PALETTE });
   const team = teamOf(params, { pair: s.pair });
   if (s.kind === "road") {
     const kp = s.kingpin!;
