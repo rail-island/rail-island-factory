@@ -51,7 +51,7 @@ returns the triangles per material, from `at` or centred on it.
 |---|---|---|---|
 | `veh-cd-163` | `regiojet` (RegioJet 162) | "\|\| REGIO" red, "JET" navy, 0.55 m, from the cab at the reader's left | the same, 0.10 m, right of the middle |
 | `veh-cd-163` | `cdBlue` (CD 162 blue) | "České dráhy" 0.14 m after the emblem | - |
-| `veh-cd-150` | `cdBlue` (CD 150 blue) | "České dráhy" 0.13 m after the emblem | - |
+| `veh-cd-150` | `cdBlue` (CD 150 blue) | "České dráhy" 0.17 m after the emblem | - |
 | `veh-cd-263` | `cd371Blue` (CD 371 blue) | "České dráhy" 0.15 m after the emblem | - |
 | `veh-cd-750` | `cd754Blue` (CD 754 blue) | "České dráhy" in mixed case, capitals 0.17 m, after the emblem | - |
 | `veh-vectron` | `regiojet` | "\|\| REGIO" red, "JET" navy, 0.72 m, behind the cab door at the reader's left | the same, 0.15 m, in the middle of the hatch |

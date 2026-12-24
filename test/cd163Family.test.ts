@@ -78,11 +78,7 @@ const CASES: Case[] = [
     bmp: new URL(`cd-263/native/${l.source}/z_inc.bmp`, assets),
     column: 60, rows: [27, 46], canvas: [170, 60, 6],
   })),
-  ...Object.entries(CD150_LIVERIES).flatMap(([key, l]) => ("source" in l ? [[key, l] as const] : [])).map(([key, l]): Case => ({
-    key, bands: l.bands, ...("cabBands" in l ? { cabBands: l.cabBands } : {}), palette: palette(cd150({ livery: key })),
-    bmp: new URL(key === "cd150" ? "cd-150/native/z_dec.bmp" : `cd-150/native/liveries/${l.source}/z_dec.bmp`, assets),
-    column: 62, rows: [25, 46], canvas: [170, 60, 6],
-  })),
+  // the CD 150 liveries are all read from photographs now, which win over the raster: test/face-cd-150.test.ts
 ];
 
 describe("CD 163 family and CD 150 liveries", () => {

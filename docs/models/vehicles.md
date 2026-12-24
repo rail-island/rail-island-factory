@@ -5,7 +5,7 @@ truck, the trucks reproduced from the game, and the vlakosimdb transfers: buses,
 locomotives, electric and diesel units, high-speed trains, coaches, freight wagons, trams and the metro car), their triangle budget and conventions, articulated vehicles'
 parts, steered front wheels and animated running gear, the `sweep` primitive they are mostly built from, and
 how to add one.
-**Code** - `generator/vehicles.ts`, `generator/cd150.ts`, `generator/cd150Comparison.ts`, `generator/cd150Report.ts`, `test/cd150.test.ts`, `generator/cd163.ts`, `generator/cd163Family.ts`, `generator/cd230.ts`, `generator/cdLogo.ts`, `generator/vehicleParts.ts`, `generator/design.ts`, `generator/meshCore.ts` (`sweep`, `part`), `generator/meshBuilder.ts` (`toGlb`), `src/viewerHighlight.ts`, `test/models.test.ts`, `test/cdLogo.test.ts`, `test/viewerHighlight.test.ts`, `generator/sliceBody.ts` (`drawShell`, `crownPane`), `generator/carbodyKit.ts` (`bandPainter`), `generator/boxLocoKit.ts`, `test/vehicleEnds.test.ts`, `.agents/skills/road-vehicle/SKILL.md`, `.agents/skills/railroad-vehicle/SKILL.md`, `.agents/skills/vlakosimdb-transfer/SKILL.md`
+**Code** - `generator/vehicles.ts`, `generator/cd150.ts`, `generator/cd150Body.ts`, `generator/cd150Under.ts`, `generator/cd150Comparison.ts`, `generator/cd150Report.ts`, `test/cd150.test.ts`, `test/face-cd-150.test.ts`, `generator/cd163.ts`, `generator/cd163Family.ts`, `generator/cd230.ts`, `generator/cdLogo.ts`, `generator/vehicleParts.ts`, `generator/design.ts`, `generator/meshCore.ts` (`sweep`, `part`), `generator/meshBuilder.ts` (`toGlb`), `src/viewerHighlight.ts`, `test/models.test.ts`, `test/cdLogo.test.ts`, `test/viewerHighlight.test.ts`, `generator/sliceBody.ts` (`drawShell`, `crownPane`), `generator/carbodyKit.ts` (`bandPainter`), `generator/boxLocoKit.ts`, `test/vehicleEnds.test.ts`, `.agents/skills/road-vehicle/SKILL.md`, `.agents/skills/railroad-vehicle/SKILL.md`, `.agents/skills/vlakosimdb-transfer/SKILL.md`
 **See also** - [buses.md](buses.md) (the buses), [vehicle-rig.md](vehicle-rig.md) (steered wheels, sections, joints), [trucks.md](trucks.md), [loco-liveries.md](loco-liveries.md) (the locomotives' liveries and the CD 263), [cd-230.md](cd-230.md) (the laminatka), [cz-electrics.md](cz-electrics.md) (CD 110, 130, 140, 169), [csd-coaches.md](csd-coaches.md) (the CSD coaches), [wagons.md](wagons.md) (the freight wagons), [cd-green-white.md](cd-green-white.md), [bmo-double-deck.md](bmo-double-deck.md), [skyscrapers.md](skyscrapers.md) (the mesh builder, "Flicker"), [export.md](export.md), [source-tree.md](source-tree.md), [wagons.md](wagons.md) and [freight-wagons.md](freight-wagons.md) (the freight wagons), [trams.md](trams.md) (the trams and the metro), [mainline-electrics.md](mainline-electrics.md) (CD 180 / 181 / 182, DNT 184.5, DB 111, DR 243 / DB 143 / 112, OBB 1012, 1040), [vectron.md](vectron.md) (the Siemens Vectron), [small-diesels.md](small-diesels.md) (CD 704, 710, 714, 742, DB 212, MUV 69), [czsk-coaches.md](czsk-coaches.md) (the CD Y, ZSR and UIC-Z coaches), [german-coaches.md](german-coaches.md)
 
 ## The designs
@@ -15,7 +15,7 @@ how to add one.
 | `proc-vehicle-tatra-815-tipper`, `proc-vehicle-praga-rv`, `proc-vehicle-mercedes-atego-1224` | Tatra 815 Tipper, Praga RV, Mercedes-Benz Atego 1224 | three photo-based rigid trucks with steered front wheels; see [trucks.md](trucks.md#photo-based-rigid-trucks) |
 | `veh-american-truck` | American Truck | articulated: a red long-nose 6x4 conventional of the Peterbilt 379 type and a 53 ft dry van, measured on photographs (`assets/american-truck/`). Barred grille in a rounded chrome shell, square lamps on the fenders, split screen under a drop visor, vent windows, air cleaners, stacks in heat shields, high-roof sleeper, chrome guards over the tandem; the van's panels, sliding tandem, landing gear and swing doors. Steered front wheels, all outer wheels roll; no badge. 23.0 m, about 9,950 triangles (`generator/americanTruck.ts`, `generator/americanTruckCab.ts`, `test/face-american-truck.test.ts`) |
 | `veh-karosa-short`, `veh-karosa-long`, ... | the buses | the vlakosimdb buses: two parametric Karosa families (rigid and articulated) and the single models; see [buses.md](buses.md) |
-| `veh-cd-150` | CD 150 / 151 / ZSR 350 | parametric (`livery`: cd150, the default, and the CD 151, 151 CEZ and five ZSR 350 liveries, [loco-liveries.md](loco-liveries.md)): rigid cream/green electric locomotive 150 222-8 reconstructed from native vlakosimdb XML/BMPs: tapered sloping cabs, a green skirt lowered between the bogies, opposite grille/window sides, asymmetric cooler and two linked-arm pantographs (rear raised, front folded, knees toward the cab ends), bogies with spoked wheels (each wheelset rolls, the `rolling` clip, [animation.md](animation.md#rolling-wheels)), axle boxes on equalisers with paired primary coils, a side frame dropped between the axles over large secondary coils, traction motors, brake cylinders and sandboxes; 16.80 m over buffers, 5.88 m operating height (the game's contact wire), about 12,600 triangles. [Source notes](../../assets/cd-150/SOURCES.md), [measured comparison](../../assets/cd-150/COMPARISON.md) |
+| `veh-cd-150` | CD 150 / 151 / ZSR 350 | parametric (`livery`: cd150, the default, and the CD 151, 151 CEZ and five ZSR 350 liveries, [loco-liveries.md](loco-liveries.md)): rigid cream/green electric locomotive 150 222-8 measured on photographs: straight ends raked above a crease, a twin headlamp pod, a green skirt lowered between the bogies, opposite grille/window sides, a hood with four grilles on one slope and two single-arm pantographs (rear raised, front folded, knees toward the cab ends), bogies with spoked wheels (each wheelset rolls, the `rolling` clip, [animation.md](animation.md#rolling-wheels)), round axle box covers between dampers, two thick coils a side under a console; 16.80 m over buffers, 5.88 m operating height (the game's contact wire), about 15,100 triangles. [Source notes](../../assets/cd-150/SOURCES.md), [measured comparison](../../assets/cd-150/COMPARISON.md) |
 | `veh-cd-163` | CD 163 / 363 | parametric (`livery`: cd163, the default, and ten 162, 163, 362 and 363 liveries, [loco-liveries.md](loco-liveries.md)): rigid rail vehicle (`cd163.ts`, `cd163Family.ts`): the Czech Railways class 163 Bo'Bo' electric 163 244-7 in the green livery with the yellow band - ribbed sides, four portholes opposite continuous intake shutters, the raised cooler box and cant grilles, raked framed windscreens, an upright period CD monogram and condensed number plates, two single-arm pantographs on shedded insulators (rear raised, front folded, knees toward the cab ends), bogies with coil springs, axle boxes, motors and sandboxes; 16.80 m over the buffers, 5.88 m high with the rear collector raised to the game's contact wire, about 15,600 triangles. Modelled from photographs, the vlakosimdb elevation drawings and the official emblem (`assets/cd-163/`, see `SOURCES.md` there) |
 | `veh-cd-110` | CD 110 / 111 / 210 | parametric (`livery`: cd110, the default, cd111, cd210, cd111Blue, [cz-electrics.md](cz-electrics.md)): the Skoda centre-cab "zehlicka" shunter 110 038-7, drawn from photographs: ribbed frame, narrow hoods lined with louvred doors, full-width cabinets with the ramp beside the cab, the tall cab with recessed doors, one raised half pantograph (the 210 with its AC breaker), railings, small-wheeled bogies; 14.40 m over buffers, about 15,000 to 15,900 triangles. [Source notes](../../assets/cd-110/SOURCES.md), [measured comparison](../../assets/cd-110/COMPARISON.md) |
 | `veh-cd-130` | CD 123 / 130 | parametric (`livery`: cd130, the default, cd123, cd123No019, [cz-electrics.md](cz-electrics.md)): the Skoda 57E / 79E box-cab 130 036-7: bowed ends with framed screens, two pairs of lamps in a raised moulding, the roof headlamp's hood and wide buffers; four windows, the louvred roof hump and single-arm pantographs on the 130, three windows and a hatch, a plank-covered roof, diamond pantographs and longer bogies on the 123 (rear raised, front folded); 17.21 m over buffers, about 15,700 to 15,850 triangles. [Source notes](../../assets/cd-130/SOURCES.md), [measured comparison](../../assets/cd-130/COMPARISON.md) |
@@ -92,26 +92,13 @@ pivots 8.30 m apart, 3.20 m wheelbase). The shared helpers (`block`, `side`,
 `plate`, `arc`) live in `vehicleParts.ts`; `vehicles.ts` re-exports `cd150`, `cd163`, `cd263` and the coaches'
 builders so the JS bundle finds every vehicle's build function in one module.
 
-The CD 150 preserves the source XML's 1 m upper cab setback and different
-2.6/2.7 m nose breaks. Panels split at the changes of slope. Its two sides have
-different machine-room features: large intake banks versus four rectangular
-windows, with a higher cooler on the window side. The green side skirt hangs
-to 0.9 m above rail along the body, broken by the cab-door steps, and drops to
-0.6 m over x=-1.1..1.1 m at the native BMPs' slope (0.3 m per 0.4 m). The
-front mask follows the photographs in `assets/cd-150/` where they resolve more
-than the BMP: the plate and the chrome-rimmed marker lamps sit just below the
-cream/green boundary, the top headlight is a dark twin-lens housing, and the
-green wraps down to the buffer beam; the wheels have spoked centres. Those
-landmarks carry a photo-measured `photoBox` that the comparison uses in place
-of the native estimate. Wheel contact is at y=0,
-bogie centres are 8.40 m apart and the wheelbase is 3.30 m. Its collector arm
-lengths are preserved between folded and raised poses. The dedicated tests
-check these mechanical constraints and 39 native-raster landmarks; generic
-model tests cover the envelope, deterministic output, source tree, GLB/JS
-agreement and coplanar surfaces. Generate the review table and annotated
-orthographic views with `pnpm exec tsx generator/cd150Report.ts` after a model
-build. The initial authored-to-fitted MAE falls from 0.573 to 0.219 percentage
-points on those annotations; this does not measure photographic accuracy.
+The CD 150 (`cd150Body.ts`, `cd150Under.ts`) is measured on photographs with fitted cameras, scaled by the
+locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the figures stand in the two modules. The 39
+native-raster landmarks (`cd150Comparison.ts`) keep the raster's box and carry a `photoBox` where the photographs
+measure otherwise; `pnpm exec tsx generator/cd150Report.ts` writes the comparison. What names the type is pinned in
+`test/face-cd-150.test.ts`: two short filter rows beside the hood's shutters, the hood in the roof's paint with four
+grilles down the window side, the headlamp pod over wide flat screens, the facet beside them. The ZSR 350
+liveries add their third filter row and, but for 350 004, the air conditioners over the cabs.
 
 ### Running numbers
 
@@ -119,8 +106,7 @@ Each locomotive shows one full national running number on its side and front
 plates, in the CSD/CD scheme of 1988: `ABC DEF-G` - class, serial and a check
 digit (from the right, weights 2, 1, 2, ...; digit sums of the products; the
 difference to the next multiple of ten). The CD 150 is `150 222-8`
-(`CD150_NUMBER` in `cd150.ts`; a CD-era 150.2 unit, since the native plate does
-not resolve digits), the CD 163 `163 244-7` (`CD163_GREEN.number` in `cd163.ts`, from its
+(`CD150_NUMBER` in `cd150.ts`, from its photograph), the CD 163 `163 244-7` (`CD163_GREEN.number` in `cd163.ts`, from its
 photograph); every other livery's number comes from `runningNumber(class, serial)`
 in `cd163.ts` ([loco-liveries.md](loco-liveries.md)). `test/cd150.test.ts` and
 `test/cd163Family.test.ts` check the check digits. The

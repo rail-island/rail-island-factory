@@ -24,7 +24,7 @@ DB scheme's check digit is the same as the CSD one).
 | `veh-cd-163` | CD 163 / 363 | `cd163`, `cd162`, `cd162No022`, `cd163No022`, `cd163No021`, `cd362`, `cd362No054`, `cd363`, `cd363No044`, `cd363No037`, `cd363No009`, `regiojet`, `cdBlue` | 15,300 to 16,000 |
 | `veh-cd-263` | CD 263 / 371 / 372 | `cd263`, `cd263No015`, `cd371No002`, `cd371No005`, `cd372`, `db180`, `dbAg180`, `cd263Blue`, `cd371Blue` | 14,800 to 15,500 |
 | `veh-cd-230` | CD 230 / 240 / 340 | `cd230`, `cd240`, `cd240No047`, `cd340`, `cd242`, `cd242Blue` - its own body and livery model, see [cd-230.md](cd-230.md) | 14,800 to 15,700 |
-| `veh-cd-150` | CD 150 / 151 / ZSR 350 | `cd150`, `cd151`, `cd151Cez`, `zsr350`, `zsr350No001` ... `zsr350No004`, `cdBlue` | 12,100 to 13,000 |
+| `veh-cd-150` | CD 150 / 151 / ZSR 350 | `cd150`, `cd151`, `cd151Cez`, `zsr350`, `zsr350No001` ... `zsr350No004`, `cdBlue` | 14,700 to 15,800 |
 
 A value names its vlakosimdb model: `cd363No044` is `cd_363.044`, `zsr350No001`
 is `zsr_350_001`; a value without a serial (`cd362`, `zsr350`) is the class's
@@ -43,9 +43,9 @@ A livery (`Cd163Livery`, `Cd150Livery`) is data, not code:
   (`splitHeights`), so a band edge needs no geometry of its own. The pressed ribs
   take their band's material (the CD 150's cream band names its darker `rib`).
 - **`cabBands`** (optional) - the cab sections' own bands, where a livery paints
-  the cabs differently (the 363 037's silver cab ends, the ZSR 350's yellow cab
-  stripes). `cabPaint` lays them as a one-sided skin 3 mm off the shell over
-  both cab sides (from x = 5.52 m on the 163, 5.85 m on the 150), the corner
+  the cabs differently (the 363 037's silver cab ends, the 350 003's red and
+  silver cabs). `cabPaint` lays them as a one-sided skin 3 mm off the shell over
+  both cab sides (from x = 5.52 m on the 163), the corner
   chamfers and the end, split at the same kinks; on the 163 it stops 10 mm under
   the grey side apron so the two never share a plane. The cab doors and the ribs
   under the cab windows follow the cab bands.
@@ -129,7 +129,7 @@ reference, `source` is absent): the units are the photographed ones.
 |---|---|---|---|---|
 | `veh-cd-163` | `regiojet` (RegioJet 162) | 162 120-0, one of RegioJet's 162 112 - 120 | yellow all over, the dark grey roof and skirt, the shutters painted yellow, no CD emblems; "\|\| REGIO" red and "JET" navy along the lower side and small on the noses | `assets/cd-163/photo-162-120-regiojet.jpg`, `photo-162-114-regiojet-side.jpg`, `photo-162-120-regiojet-front.jpg` |
 | `veh-cd-163` | `cdBlue` (CD 162 blue) | 162 039-2 | CD's current blue (the Najbrt scheme, from 2008): navy to 1.2 m, a white band to 1.92 m, light blue above, the light grey roof, the white emblem raised to 1.98 m and "České dráhy" after it, red plates | `assets/cd-163/photo-162-039-cd-blue.jpg` |
-| `veh-cd-150` | `cdBlue` (CD 150 blue) | 150 226-9 | the same scheme on the 150: navy to 1.87 m, the white line to 2.02 m, light blue to the eave, the blue-grey roof, the emblem and "České dráhy" in white | `assets/cd-150/photo-150-226-side.jpg`, `photo-150-203-side.jpg` |
+| `veh-cd-150` | `cdBlue` (CD 150 blue) | 150 226-9 | the same scheme on the 150: navy to 1.50 m, white to 1.80 m, light blue to the white strip under the gutter (3.40 m), white ends above the crease, the blue-grey roof, painted numbers instead of plates, the emblem and "České dráhy" in white | `assets/cd-150/photo-150-226-side.jpg`, `photo-150-203-side.jpg` |
 | `veh-cd-263` | `cd263Blue` (CD 263 blue) | 263 001-0, the prototype "Mája" | not the 162's drawing: the ribbed machine room mid blue (`#2a6cbf`) from 1.45 m over a silver lower band; behind each cab a navy panel with the door, ahead of it silver-grey cab sides and noses; the light blue windscreen band on the noses from 2.30 m; the light grey roof; red plates, the white emblem on the side, the navy one on the noses | `assets/cd-263/photo-263-001-cd-blue.jpg` |
 | `veh-cd-263` | `cd371Blue` (CD 371 blue) | 371 002-7 | the 263's zones over a dark grey lower band to 1.35 m along the whole locomotive and under the noses; no plates: the number black on the noses and small in white on the lower band; the black emblem on the noses, the white emblem and "České dráhy" on the machine room; the 371's game figures (160 km/h) | `assets/cd-263/photo-371-002-cd-blue.jpg` |
 
@@ -153,10 +153,11 @@ CD's blue is drawn on every catalog class that wears it (Wikimedia Commons'
 
 ## Deviations
 
-- The CD 151 and the ZSR 350 are drawn on the CD 150's body (vlakosimdb draws
-  them that way too); the real 66E and 55E differ in detail.
-- The 151 CEZ advertising artwork (the lightning and the lettering) is not
-  modelled: the livery is the plain blue.
+- The CD 151 and the ZSR 350 are drawn on the CD 150's body; the 350s have their third row of filters
+  and air conditioners, but keep the 150's roof equipment, and carry no operator's mark.
+- Every `veh-cd-150` livery is read from its photograph (`photo` in `CD150_LIVERIES`), not from the BMP
+  kept beside it. The 151 CEZ has its orange teeth (`teeth`: triangles across walls, ribs, shutters and
+  filters); the advertiser's mark and lettering are left out, and its other side and ends are assumed.
 - One-pixel lines are left out where the triangle budget would not allow them
   (the 363 037's navy line at the top of the machine room, its dark grey bottom
   row on the cabs) or where they are too thin to matter.
