@@ -40,6 +40,7 @@ Second batch, `worldBuses2.ts`:
 | `veh-solaris-urbino-12e` | Solaris Urbino 12 Electric | city | 12 x 2.55 x 2.9 | 2.7 / 8.6 | 3 | 2013 / 90 | 2,968 |
 | `veh-karosa-sm11` | Karosa SM 11 | city | 11.04 x 2.5 x 2.9 | 2.35 / 7.65 | 3 | 1964 / 100 | 9,568 |
 | `veh-sor-cn12` | SOR CN 12 | city, low entry; BN 12 | 11.79 x 2.525 x 2.9 (rear 3.12, CNG 3.5); 12.3 m: 12.27 | 2.35 / 8.53 (12.3 m: rear +0.48) | CN 2; BN 3 | 2004 / 90 | about 9,200 |
+| `veh-sor-cn85` | SOR CN 8.5 (draft) | midibus, low entry | 8.4 x 2.525 x 2.9 (rear 3.12, roof box 3.27) | 2.35 / 5.95 | 2 | 2008 / 57 | 9,281-9,941 |
 | `veh-tedom-c12` | TEDOM C 12 | city | 12.03 x 2.55 x 3.0 (CNG 3.35) | 2.61 / 8.63 | 3 | 2007 / 100 | 8,650 |
 | `veh-sor-ns` | SOR NS | city; NS 18 articulated | 12 x 2.55 x 3.05 (CNG 3.42); 18.75 | 2.7 / 8.6; 2.7 / 8.6 / 15.35 | 3; 4 | 2017 / 95; 150 | about 10,000; 13,200 |
 | `veh-irisbus-crossway-le` | Irisbus Crossway LE (draft) | low entry | 11.995 x 2.55 x 3.052 | 2.673 / 8.703 | 2; 3 (LE City) | 2007 / 95 | 9,502 (LE); 9,712 (LE City) |

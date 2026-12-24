@@ -818,6 +818,7 @@
     "proc-vehicle-solaris-urbino-15": 70,
     "proc-vehicle-songthaew": 488,
     "proc-vehicle-sor-cn12": 898,
+    "proc-vehicle-sor-cn85": 912,
     "proc-vehicle-sor-nb12": 465,
     "proc-vehicle-sor-ns": 904,
     "proc-vehicle-sqns-container-wagon": 37,
@@ -6973,6 +6974,18 @@
       },
       "proc-vehicle-sor-cn12?version=bn": {
         "id": 3478,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn85?": {
+        "id": 3599,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn85?livery=arriva": {
+        "id": 3603,
+        "size": 4
+      },
+      "proc-vehicle-sor-cn85?livery=kad": {
+        "id": 3607,
         "size": 4
       },
       "proc-vehicle-sor-nb12?": {

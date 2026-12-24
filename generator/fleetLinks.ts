@@ -2210,6 +2210,18 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Songthaew", url: "https://en.wikipedia.org/wiki/Songthaew" },
     { title: "Wikimedia Commons: Isuzu N-Series songthaew 01.jpg", url: "https://commons.wikimedia.org/wiki/File:Isuzu_N-Series_songthaew_01.jpg" },
   ],
+  "proc-vehicle-sor-cn85": [
+    { title: "Wikipedia (cs): SOR CN 8,5", url: "https://cs.wikipedia.org/wiki/SOR_CN_8,5" },
+    { title: "SOR Libchavy: CN 8,5 / CN 9,5 / CN 10,5 (leaflet)", url: "https://www.sor.cz/wp-content/uploads/2017/09/CN_85-95-105_ANG_LoRes.pdf" },
+    { title: "Wikimedia Commons: SOR CN 8,5 in Kielce.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_8,5_in_Kielce.jpg" },
+    { title: "Wikimedia Commons: SOR CN 8,5 - rear.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_8,5_-_rear.jpg" },
+    { title: "Wikimedia Commons: SOR CN 8.5 \u010d\u00edslo 1244 na lince 293, lev\u00e1 strana.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_8.5_%C4%8D%C3%ADslo_1244_na_lince_293,_lev%C3%A1_strana.jpg" },
+    { title: "Wikimedia Commons: SOR CN 8,5 of Arriva V\u00fdchodn\u00ed \u010cechy a.s. obr.03.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_8,5_of_Arriva_V%C3%BDchodn%C3%AD_%C4%8Cechy_a.s._obr.03.jpg" },
+    { title: "Wikimedia Commons: Ozna\u010den\u00ed autobusu \u010cSAD Jablonec - IDOL.jpg", url: "https://commons.wikimedia.org/wiki/File:Ozna%C4%8Den%C3%AD_autobusu_%C4%8CSAD_Jablonec_-_IDOL.jpg" },
+    { title: "Wikimedia Commons: JilemniceAN SOR CN8,5 + IVECO Crossway a.JPG", url: "https://commons.wikimedia.org/wiki/File:JilemniceAN_SOR_CN8,5_%2B_IVECO_Crossway_a.JPG" },
+    { title: "Wikimedia Commons: \u010cesk\u00fd Dub, Masarykova, autobus.jpg", url: "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Dub,_Masarykova,_autobus.jpg" },
+    { title: "Wikimedia Commons: Fr\u00fddlant - autobusov\u00e9 n\u00e1dra\u017e\u00ed (stav prosinec 2026) (2).jpg", url: "https://commons.wikimedia.org/wiki/File:Fr%C3%BDdlant_-_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD_(stav_prosinec_2026)_(2).jpg" },
+  ],
   "proc-vehicle-sor-cn12": [
     { title: "Wikipedia (cs): SOR CN 12", url: "https://cs.wikipedia.org/wiki/SOR_CN_12" },
     { title: "Wikimedia Commons: SOR CN 12 Arriva St\u0159edn\u00ed \u010cechy.jpg", url: "https://commons.wikimedia.org/wiki/File:SOR_CN_12_Arriva_St%C5%99edn%C3%AD_%C4%8Cechy.jpg" },

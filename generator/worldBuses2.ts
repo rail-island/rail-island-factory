@@ -475,6 +475,31 @@ export function cn12Spec(p?: ParamValues): WorldBusSpec {
 }
 
 /**
+ * The SOR CN 8.5 (assets/sor-cn85/): the CN 12's midibus sister for quiet rural lines, 8.4 m
+ * long on a 3.6 m wheelbase, with the same face, raised rear and tail. IDOL is the Liberec
+ * region's white with red signs, as CSAD Liberec runs it (black bonnet lid); Arriva's red over
+ * grey and KAD's white with blue lettering follow the photographs.
+ */
+export const CN85_PARAMS = liveryParam(["idol", "IDOL Liberec"], ["arriva", "Arriva"], ["kad", "KAD"]);
+
+export function cn85Spec(p?: ParamValues): WorldBusSpec {
+  const v = resolveParams(CN85_PARAMS, p);
+  const white = { body: "#f1f2f0", front: "#f1f2f0", skirt: "#f1f2f0", stripe: "#f1f2f0", line: "#f1f2f0", upper: "#f1f2f0", nose: "#f1f2f0", flap: "#f1f2f0", hood: "#f1f2f0", pod: "#e9ebe9", vent: "#e4e6e4" };
+  const l = pick(CN85_PARAMS, {
+    idol: { ...white, hood: "#1b1d22", sign: "#b8343a", white: "#f6f7f5" },
+    arriva: { body: "#d8301f", front: "#d8301f", skirt: "#8c9196", stripe: "#8c9196", line: "#d8301f", upper: "#d8301f", nose: "#8c9196", flap: "#d8301f", hood: "#d8301f", pod: "#d8301f", vent: "#d8301f", white: "#f6f7f5" },
+    kad: { ...white, sign: "#1f6fc4" },
+  }, p);
+  const { length, axles } = sor.CN85;
+  const base = lowFloor({
+    length, width: 2.525, height: 2.9,
+    axles: [{ at: axles[0] }, { at: axles[1], drive: true }],
+    doors: [], livery: { ...sor.CN_TRIM, ...l },
+  });
+  return sor.sorCn85(base, v.livery as sor.Cn85Livery);
+}
+
+/**
  * The SOR NS (assets/sor-ns/): SOR's low-floor city bus of 2017 on, the NS 12 and the
  * articulated NS 18, with the diesel engine or on CNG (the NSG), its gas tanks under a
  * fairing over the front of the roof. Its face (the photographs): the tall windscreen over
@@ -649,6 +674,8 @@ export function sorNb12(p?: ParamValues): MeshBuilder { return worldBus(nb12Spec
 export function sorNb12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(nb12Spec(p)); }
 export function sorCn12(p?: ParamValues): MeshBuilder { return worldBus(cn12Spec(p)); }
 export function sorCn12Lod(p?: ParamValues): MeshBuilder { return worldBusLod(cn12Spec(p)); }
+export function sorCn85(p?: ParamValues): MeshBuilder { return worldBus(cn85Spec(p)); }
+export function sorCn85Lod(p?: ParamValues): MeshBuilder { return worldBusLod(cn85Spec(p)); }
 export function sorNs(p?: ParamValues): MeshBuilder { return worldBus(nsSpec(p)); }
 export function sorNsLod(p?: ParamValues): MeshBuilder { return worldBusLod(nsSpec(p)); }
 export function irisbusCrosswayLe(p?: ParamValues): MeshBuilder { return worldBus(crosswayLeSpec(p)); }
@@ -691,6 +718,7 @@ export const WORLD_BUS_SPECS_2: readonly WorldBus[] = [
   { id: "veh-tedom-c12", title: "TEDOM C 12", spec: c12Spec, build: tedomC12, buildLod: tedomC12Lod, params: C12_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.6, 210, 80, [{ params: { fuel: "diesel" }, weight: 10.9 }]), references: "tedom-c12" },
   { id: "veh-sor-nb12", title: "SOR NB 12", spec: nb12Spec, build: sorNb12, buildLod: sorNb12Lod, params: NB12_PARAMS, finishParams: ["livery"], game: g(11.0, 213, 80), references: "sor-nb12" },
   { id: "veh-sor-cn12", title: "SOR CN 12", spec: cn12Spec, build: sorCn12, buildLod: sorCn12Lod, params: CN12_PARAMS, finishParams: ["livery"], game: g(9.7, 194, 90, [{ params: { fuel: "cng" }, weight: 10.5, power: 213 }, { params: { version: "bn" }, weight: 8.8 }, { params: { version: "bn", fuel: "cng" }, weight: 9.6, power: 213 }]), references: "sor-cn12" },
+  { id: "veh-sor-cn85", title: "SOR CN 8.5", spec: cn85Spec, build: sorCn85, buildLod: sorCn85Lod, params: CN85_PARAMS, finishParams: ["livery"], game: g(7.8, 137, 100), references: "sor-cn85" },
   { id: "veh-sor-ns", title: "SOR NS", spec: nsSpec, build: sorNs, buildLod: sorNsLod, params: NS_PARAMS, finishParams: ["livery"], lodTriangles: 200, game: g(11.2, 210, 80, [{ params: { fuel: "cng" }, weight: 11.9, power: 213 }, { params: { length: "18" }, weight: 16.9, power: 243 }, { params: { length: "18", fuel: "cng" }, weight: 17.8, power: 265 }]), references: "sor-ns" },
   { id: "veh-irisbus-crossway-le", title: "Irisbus Crossway LE", spec: crosswayLeSpec, build: irisbusCrosswayLe, buildLod: irisbusCrosswayLeLod, params: CROSSWAY_LE_PARAMS, game: g(10.9, 213, 90), references: "irisbus-crossway-le" },
   { id: "veh-ikarus-55", title: "Ikarus 55", spec: ikarus55Spec, build: ikarus55, buildLod: ikarus55Lod, game: g(8.0, 107, 90), references: "ikarus-55" },

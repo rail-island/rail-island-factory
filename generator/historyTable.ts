@@ -853,6 +853,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the power, the weight and the wheelbase to the published figures (194 kW, 9.7 t, 6.18 m)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the length and width, and the BN 12's axles, doors and weights, to the published figures (11.79 x 2.525 m)." },
   ],
+  "proc-vehicle-sor-cn85": [
+    { date: "2026-12-24", kind: "created", by: "Claude Opus 5.6", prompt: "Add the SOR CN 8.5 midibus in the Liberec region's IDOL paint and another livery or two." },
+  ],
   "proc-vehicle-sor-ns": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (V across the nose, coloured hoop round the windscreen, louvred black rear window)." },
     { date: "2026-12-22", kind: "changed", by: "Claude Opus 5.6", prompt: "Correct the NS 12's power to the published figures (210 kW, on CNG 213 kW)." },
