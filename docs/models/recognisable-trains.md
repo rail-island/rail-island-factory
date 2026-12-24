@@ -568,6 +568,12 @@ unnumbered set, 6068L, a viaduct side view, the Expo mock-up for the nose alone)
 [uk-trains.md](uk-trains.md#the-eurostar-e300). A short, tall nose: the bulging coupler hatch over a recess and a flaring
 plough, tall slanted lamps well above it with a punched grille between them, a small windscreen inside a dark oval cap.
 
+## NS VIRM (`ns-virm`)
+
+`nlVirmNose.ts`, `nlVirmCar.ts`, held by `test/face-ns-virm.test.ts`; listed in [netherlands-trains.md](netherlands-trains.md).
+A broad, full front with a wide windscreen in a grey hood whose edge runs from under the round headlight up to the roof, two
+low grey fairings on the hood's rim; sides folding at 2.4 m, door leaves with one narrow rounded window each.
+
 ## sbb-re460
 
 `generator/re460Body.ts`, `generator/re460.ts`; photographs of 460 014-4, 023, 025, 036, 010 and others in
