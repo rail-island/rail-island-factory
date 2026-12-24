@@ -1,6 +1,6 @@
 # Wap hopper wagon - reference photos
 
-Prototype: the CSD Wap self-discharging hopper (later UIC Falls group 11), in its older grey-green paint. Confidence: medium (the vlakosimdb paint is the older CSD one; the photograph shows a later brown Falls of the type).
+Prototype: the CSD Wap self-discharging hopper (later UIC Falls group 11), in brown paint. Confidence: high (the modelled wagon is the one photographed). The photographs added later are in [SOURCES.md](SOURCES.md).
 
 All files were downloaded from Wikimedia Commons (thumbnail of 1280 px, the longer side at most 1600 px), saved as JPEG (quality 85). Titles are given in ASCII transliteration; the page URL is the exact percent-encoded title. All licences require attribution (BY) and, for BY-SA, share-alike.
 
