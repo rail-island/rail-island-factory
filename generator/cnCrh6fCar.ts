@@ -48,7 +48,7 @@ const foldAt = (i: number): Pt => {
   return [(a[0] + b[0]) / k, (a[1] + b[1]) / k];
 };
 /** A convex polygon [d, y] painted on side s, `proud` off it, cut where the side folds. */
-function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
+export function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
   for (let i = 0; i + 1 < SIDE.length; i++) {
     const [y0, z0] = SIDE[i]!, [y1, z1] = SIDE[i + 1]!;
     if (y1 - y0 < 0.004) continue;
@@ -73,10 +73,10 @@ function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[
     if (pts.length) m.facets(mat, pts, [0, ny, s * nz]);
   }
 }
-const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
+export const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
 /** The roof's height z out from the middle. */
 const roofY = (z: number): number => BODY.S + (BODY.C - BODY.S) * Math.max(0, 1 - (Math.abs(z) / (BODY.W * BODY.lean)) ** BODY.roofPower) ** (1 / BODY.roofPower);
-const span = (a: number, b: number): [number, number] => [Math.min(a, b), Math.max(a, b)];
+export const span = (a: number, b: number): [number, number] => [Math.min(a, b), Math.max(a, b)];
 
 // ---------------------------------------------------------------------------
 // skirts
@@ -106,7 +106,7 @@ function skirts(m: MeshBuilder, X: At, from: number, to: number, trucks: readonl
   });
 }
 
-interface Marks { joints: readonly number[]; louvres: readonly Pt[]; boxes: readonly Pt[]; vents: readonly number[]; line: Pt }
+export interface Marks { joints: readonly number[]; louvres: readonly Pt[]; boxes: readonly Pt[]; vents: readonly number[]; line: Pt }
 /** What the skirts carry: the ledge's joint with its bolts, the flaps' joints, louvres of eight slats, dark recesses and lock plates. */
 function skirtMarks(m: MeshBuilder, X: At, s: number, k: Marks): void {
   paint(m, X, s, "seam", rect(k.line[0], k.line[1], 0.79, 0.801), 0.005);
@@ -185,12 +185,12 @@ function hood(m: MeshBuilder, X: At, d0: number, d1: number): void {
 }
 
 /** A ribbed insulator standing on the roof. */
-function post(m: MeshBuilder, x: number, z: number, y: number, h: number): void {
+export function post(m: MeshBuilder, x: number, z: number, y: number, h: number): void {
   m.rod("insulatorRed", [x, y, z], [x, y + h, z], 0.05, 6);
   for (let k = 0; k < 4; k++) m.rod("insulatorRed", [x, y + 0.06 + (k * (h - 0.08)) / 4, z], [x, y + 0.09 + (k * (h - 0.08)) / 4, z], 0.085, 6);
 }
 /** The high-voltage line at a car's end: two insulators, the red bushing sloping down to the black cable that leaves over the roof's edge at the joint. */
-function cableEnd(m: MeshBuilder, X: At, end: number, way: number): void {
+export function cableEnd(m: MeshBuilder, X: At, end: number, way: number): void {
   const at = (d: number): number => X(end - way * d), y = BODY.C - 0.01, e = way * Math.sign(X(0) - X(1));
   m.scope("cable", () => {
     for (const d of [0.62, 1.0]) { block(m, "steel", at(d) - 0.12, at(d) + 0.12, y - 0.01, y + 0.03, -0.2, 0.2); post(m, at(d), 0, y + 0.03, 0.4); }
@@ -231,17 +231,61 @@ const END_MARKS: Marks = {
 };
 const MID_MARKS: Marks = { joints: [1.4, 5.65, 7.2, 9.1, 10.9, 12.7, 14.5, 16.3, 18.0, 19.0, 23.1], line: [0, MID_BODY], louvres: [[7.35, 8.5], [14.7, 15.6], [16.45, 17.35]], boxes: [], vents: [11.4, 12.0] };
 
+/** What differs between the trains of this body, the CRH6F's and the CRH6A's (cnCrh6aCar.ts): [end car, intermediate car]. */
+export interface CarPlan {
+  doors: readonly [readonly Pt[], readonly Pt[]];
+  marks: readonly [Marks, Marks];
+  /** The places d of the hatches in the grey under a door. */
+  hatches: (door: Pt) => readonly number[];
+  /** The hood over the air conditioning. */
+  hoods: readonly [Pt, Pt];
+  /** The small fittings and inscriptions on side s; `run` where d runs with the reading. */
+  small: (m: MeshBuilder, X: At, s: number, end: boolean, run: boolean) => void;
+  /** What stands on the roof behind the hood; `current` by the pantograph. */
+  roofEnd: (m: MeshBuilder, X: At, length: number, end: boolean, current: boolean) => void;
+}
+/** The top speed and the train's length over the grey skirt, their first letters' places d behind the body's front (the font has no slash: a stroke of its own at `slash`). */
+export function speedAndLength(m: MeshBuilder, X: At, s: number, run: boolean, words: ReadonlyArray<readonly [string, number]>, slash: number): void {
+  const lean = run ? 0.015 : -0.015;
+  paint(m, X, s, "lettering", lean > 0 ? [[slash - 0.02, 1.13], [slash - 0.01, 1.13], [slash + 0.01, 1.2], [slash, 1.2]] : [[slash + 0.01, 1.13], [slash + 0.02, 1.13], [slash, 1.2], [slash - 0.01, 1.2]], 0.005);
+  for (const [text, d0] of words) painted(m, X, s, "lettering", text, d0, 1.135, 0.062, 0.031, 0.014, 0.01, run);
+}
+/** An inscription from d0 back, its foot at y, letters w by h. */
+export function painted(m: MeshBuilder, X: At, s: number, mat: string, text: string, d0: number, y: number, h: number, w: number, gap: number, stroke: number, run: boolean): void {
+  const l = text.length * (w + gap) - gap, tris = strokeText(text, 0, 0, h, w, gap, false, stroke);
+  for (let i = 0; i < tris.length; i += 3) paint(m, X, s, mat, [0, 1, 2].map((k): Pt => { const q = tris[i + k]!; return [run ? d0 + q[0] : d0 + l - q[0], y + q[1]]; }), 0.005);
+}
+const CRH6F_PLAN: CarPlan = {
+  doors: [END_DOORS, MID_DOORS], marks: [END_MARKS, MID_MARKS], hatches: ([a, b]) => [a + 0.55, b - 0.62], hoods: [tip(6.28, 19.55), [4.0, 16.9]],
+  small: (m, X, s, end, run) => {
+    if (end) {
+      // the camera's window, the lamp, the destination display and the red mark by the door
+      paint(m, X, s, "louvreDark", rect(7.5 - JOIN, 7.62 - JOIN, 3.07, 3.21), 0.006);
+      paint(m, X, s, "seam", rect(10.41 - JOIN, 10.45 - JOIN, 3.29, 3.33), 0.006);
+      paint(m, X, s, "display", rect(16.61 - JOIN, 17.27 - JOIN, 3.11, 3.24), 0.006);
+      paint(m, X, s, "lampRed", rect(14.21 - JOIN, 14.3 - JOIN, 1.71, 1.79), 0.006);
+      // the train's top speed and length over the grey skirt
+      speedAndLength(m, X, s, run, [["160km", 10.62 - JOIN], ["h", 10.885 - JOIN], ["201.4m", 11.04 - JOIN]], 10.86 - JOIN);
+    } else {
+      paint(m, X, s, "display", rect(1.96, 2.1, 3.12, 3.25), 0.006);
+      paint(m, X, s, "display", rect(11.92, 12.58, 3.41, 3.53), 0.006);
+      paint(m, X, s, "louvreDark", rect(MID_BODY - 2.06, MID_BODY - 2.0, 3.02, 3.28), 0.006);
+    }
+  },
+  roofEnd: (m, X, length, end, current) => { if (current && !end) pantographGear(m, X); else cableEnd(m, X, length, 1); },
+};
+
 /** Everything the bodies carry besides the kit's own; `turned` an intermediate car standing the other way round, `current` the pantograph's car. */
-export function carFittings(m: MeshBuilder, X0: At, car: { end: boolean; length: number }, turned = false, current = false): void {
+export function carFittings(m: MeshBuilder, X0: At, car: { end: boolean; length: number }, turned = false, current = false, plan: CarPlan = CRH6F_PLAN): void {
   const L = car.length, X: At = turned ? (d) => X0(L - d) : X0;
   if (car.end) skirts(m, (d) => X(d - JOIN), 0, L + JOIN, [REAR_BOGIE], true);
   else skirts(m, X, 0, L, [MID_BOGIES[0], MID_BOGIES[1]], false);
-  const doors = car.end ? END_DOORS : MID_DOORS;
+  const doors = plan.doors[car.end ? 0 : 1], hoodAt = plan.hoods[car.end ? 0 : 1];
   for (const s of [1, -1]) m.scope(s > 0 ? "right fittings" : "left fittings", () => {
     m.scope("skirt marks", () => {
-      skirtMarks(m, X, s, car.end ? END_MARKS : MID_MARKS);
+      skirtMarks(m, X, s, plan.marks[car.end ? 0 : 1]);
       // the step's box and the hatches in the grey under each door
-      for (const [a, b] of doors) for (const d of [a + 0.55, b - 0.62]) paint(m, X, s, "louvreDark", rect(d, d + 0.07, 0.9, 1.0), 0.005);
+      for (const door of doors) for (const d of plan.hatches(door)) paint(m, X, s, "louvreDark", rect(d, d + 0.07, 0.9, 1.0), 0.005);
     });
     // the white side goes on over the shoulder up to the grey roof's edge
     m.scope("roof edge", () => paint(m, X, s, "white", rect(0, L, BODY.S - 0.001, ROOF_EDGE), 0.003));
@@ -256,25 +300,7 @@ export function carFittings(m: MeshBuilder, X0: At, car: { end: boolean; length:
     });
     m.scope("small fittings", () => {
       const run = s * Math.sign(X(0) - X(1)) < 0;
-      if (car.end) {
-        // the camera's window, the lamp, the destination display and the red mark by the door
-        paint(m, X, s, "louvreDark", rect(7.5 - JOIN, 7.62 - JOIN, 3.07, 3.21), 0.006);
-        paint(m, X, s, "seam", rect(10.41 - JOIN, 10.45 - JOIN, 3.29, 3.33), 0.006);
-        paint(m, X, s, "display", rect(16.61 - JOIN, 17.27 - JOIN, 3.11, 3.24), 0.006);
-        paint(m, X, s, "lampRed", rect(14.21 - JOIN, 14.3 - JOIN, 1.71, 1.79), 0.006);
-        // the train's top speed and length over the grey skirt
-        // (the font has no slash: a stroke of its own)
-        const slash = 10.86 - JOIN, lean = run ? 0.015 : -0.015;
-        paint(m, X, s, "lettering", lean > 0 ? [[slash - 0.02, 1.13], [slash - 0.01, 1.13], [slash + 0.01, 1.2], [slash, 1.2]] : [[slash + 0.01, 1.13], [slash + 0.02, 1.13], [slash, 1.2], [slash - 0.01, 1.2]], 0.005);
-        for (const [text, d] of [["160km", 10.62], ["h", 10.885], ["201.4m", 11.04]] as const) {
-          const h = 0.062, w = 0.031, gap = 0.014, l = text.length * (w + gap) - gap, d0 = d - JOIN, tris = strokeText(text, 0, 0, h, w, gap, false, 0.01);
-          for (let i = 0; i < tris.length; i += 3) paint(m, X, s, "lettering", [0, 1, 2].map((k): Pt => { const q = tris[i + k]!; return [run ? d0 + q[0] : d0 + l - q[0], 1.135 + q[1]]; }), 0.005);
-        }
-      } else {
-        paint(m, X, s, "display", rect(1.96, 2.1, 3.12, 3.25), 0.006);
-        paint(m, X, s, "display", rect(11.92, 12.58, 3.41, 3.53), 0.006);
-        paint(m, X, s, "louvreDark", rect(MID_BODY - 2.06, MID_BODY - 2.0, 3.02, 3.28), 0.006);
-      }
+      plan.small(m, X, s, car.end, run);
     });
   });
   // dark plates just inside the ends, beside and over the gangway: nothing is seen through between the end wall and the joint
@@ -300,13 +326,11 @@ export function carFittings(m: MeshBuilder, X0: At, car: { end: boolean; length:
           m.facets("cabMask", [q(0, z0), q(0.45, z0), q(0.45, z1), q(0, z0), q(0.45, z1), q(0, z1)], [0, 1, 0]);
         }
       });
-      hood(m, X, 6.28 - JOIN, 19.55 - JOIN);
+      hood(m, X, hoodAt[0], hoodAt[1]);
       aerials(m, X);
-      cableEnd(m, X, L, 1);
     } else {
-      hood(m, X, 4.0, 16.9);
-      if (current) pantographGear(m, X);
-      else cableEnd(m, X, L, 1);
+      hood(m, X, hoodAt[0], hoodAt[1]);
     }
+    plan.roofEnd(m, X, L, car.end, current);
   });
 }
