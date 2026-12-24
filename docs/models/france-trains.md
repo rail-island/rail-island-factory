@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts`, `frMi09.ts`, `frRegio2n.ts` (with `frRegio2nNose.ts`, `frRegio2nCar.ts`), `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts`, `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts`, `frRegio2n.ts` (with `frRegio2nNose.ts`, `frRegio2nCar.ts`), `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts`, `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -63,15 +63,14 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   over four, one carmine door; the real 20.8 m trailer beside a power car is drawn at 17.7 m, its
   windowless equipment section in place of the first windows. `ouigo` follows the Ouigo Duplex sets
   (no TGV M in Ouigo colours is photographed).
-- **Z 20500** (`frZ20500.ts`). The Z 2N of 1988 - 98 on the RER C and D and Transilien: two motor
-  cars of 25.10 m on Bo'Bo' bogies with two or three 26.40 m trailers. The flat MBD face: upright at
-  the lamp band, leaning about 10 degrees over the two-pane windscreen to the destination box, 45
-  degree corner chamfers. Motor car: cab side window, equipment panel with its grille, crew door,
-  doors at 7.1 and 17.8 m, five windows a deck (the lower deck in a well), and the end section
-  with the lowered roof holding the single arm (`roofWells.endCarOnly`). Trailer: a double door
-  over each bogie, ten windows a deck. `ileDeFrance` (grey, navy band and cab panel, red doors) and
-  `transilien` (Paris-Est blue, white band, a red fruit round every door). All fruits are red (one
-  door colour); the short trailers are not drawn.
+- **Z 20500** (`frZ20500.ts`; the face `frZ20500Nose.ts`, the cars `frZ20500Car.ts`). Two 25.10 m
+  Bo'Bo' motor cars with two or three 26.40 m trailers, measured through cameras fitted to eight
+  photographs. The flat face leans in one plane between bevelled corners with upright rails; two
+  panes under the destination box, round lamps in housings, plate and numbers, buffers on steps. The
+  side is upright to 3.54 m, over the double deck only to 2.94 m; the cab's sunken roof deck, the
+  pantograph's well at the inner end. `transilien` (20834 / 167A): slanted leaf, each door's fruit on
+  a white pear (raspberry, green; trailers orange, light blue); `ileDeFrance` (20580 / 40A): red
+  face, navy panel and band, red doors. The short trailers are not drawn.
 - **MI 09** (`frMi09.ts`). R+M+M+M+R, 112.0 m: end cars 24.5 m, motor cars 21.0 m, 2.90 m wide,
   4.32 m high (eleven photographs; Ile Corbiere side-on, 1622 head-on at 140 px/m). Three 2.45 m
   doors a side per car, two big rounded windows per deck between them. STIF: the vif-argent grey
