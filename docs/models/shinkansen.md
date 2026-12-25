@@ -1,7 +1,7 @@
 # The later Shinkansen series
 
 **Covers** - the seven later Shinkansen designs (`proc-vehicle-shinkansen-n700s`, `-e5`, `-500`, `-700`, `-e6`, `-100`, `-e4`): the series specs, their cars and trains, liveries, the gauge, deviations and tests.
-**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-700.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
+**Code** - `generator/seriesCab.ts`, `generator/seriesHelpers.ts`, `generator/shinkansenE4.ts`, `generator/shinkansenE4Nose.ts`, `generator/shinkansenE4Car.ts`, `generator/shinkansenE5.ts`, `generator/shinkansenE5Nose.ts`, `generator/shinkansenE5Car.ts`, `generator/shinkansenE6.ts`, `generator/shinkansenE6Nose.ts`, `generator/shinkansenE6Car.ts`, `generator/shinkansen700.ts`, `generator/shinkansen700Nose.ts`, `generator/shinkansen700Car.ts`, `generator/shinkansen.ts` (`SHINKANSEN_DESIGNS`, `SHINKANSEN_SERIES`, `shinkansenTrain`), `generator/usTransit.ts` (`drawCar`), `generator/carbodyKit.ts`, `test/shinkansen.test.ts`, `test/face-shinkansen-e5.test.ts`, `test/face-shinkansen-e4.test.ts`, `test/face-shinkansen-e6.test.ts`, `test/face-shinkansen-700.test.ts`, `test/loneJacobsCars.test.ts`, `test/bogieGaps.test.ts`, `assets/shinkansen-*/`
 **See also** - [shinkansen-0.md](shinkansen-0.md), [us-transit.md](us-transit.md), [us-carbodies.md](us-carbodies.md), [loading-gauge.md](loading-gauge.md)
 
 ## The designs
@@ -12,7 +12,7 @@
 | `proc-vehicle-shinkansen-e5` | Shinkansen E5 / H5 | `hayabusa` (E5), `h5` | 26.5 / 25.0 m | 15 m, a chart of its own (below) |
 | `proc-vehicle-shinkansen-500` | Shinkansen 500 series | `original` (Nozomi), `kodama` | 27.0 / 25.0 m | 15 m needle on its own skin, the canopy, round body, pantograph fairings |
 | `proc-vehicle-shinkansen-700` | Shinkansen 700 / 923 | `jrCentral`, `doctorYellow` (the 923) | 27.35 / 25.0 m | 9.2 m "duck bill", a chart of its own (below) |
-| `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m cab face ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
+| `proc-vehicle-shinkansen-e6` | Shinkansen E6 | `komachi`, `akita` | 23.075 / 20.5 m | 13 m nose ([The E6](#the-e6)), a mini-shinkansen 2.945 m wide |
 | `proc-vehicle-shinkansen-100` | Shinkansen 100 series | `jnr`, `jrWest` | 26.05 / 25.0 m | the "shark" cab face, 5.9 m to the join |
 | `proc-vehicle-shinkansen-e4` | Shinkansen E4 Max | `max`, `toki` | 25.7 / 25.0 m | 11.5 m own skin: round snout, canopy, double-deck wall, 4.485 m high |
 
@@ -202,14 +202,14 @@ combinations hashed before and after):
   body's half width, the straight run behind them flaring out to the body's side by `dSide`: a
   cab hump narrower than the beak under it (the 700's); unset, the face is as before; a `paint`
   entry's `lat` keeps it within that lateral distance of the centre line: glass on a canopy
-  narrower than the nose round it, its front and side windows drawn by one pair of edges (the E6's);
+  narrower than the nose round it, its front and side windows drawn by one pair of edges;
 
   `lodGlass` gives the distant model's windscreen (half width, heights) where the windscreen is
   `paint`, not a pane (the E6); `lodPaint` adds painted fields to the distant model's face (lateral
   span, heights, paint) after its glass, a livery's corners (the Vande Bharat's band; none by default);
 
 - a cab face's `reshape` - its depth reshaped across the face (`cabNose.ts`; the distant model keeps the
-  plain slices): the N700S's canopy, valleys and wing crests, the E6's canopy cab; a livery sweep's `face` paints it on the face's
+  plain slices): the N700S's canopy, valleys and wing crests; a livery sweep's `face` paints it on the face's
   front and corners too, not only its cab sides (the N700S's black canopy for JR Kyushu);
   `pantographCover` - a streamlined cover round the pantograph's base, the arm standing on its top;
   a cab face's `own` draws the whole head in the series' own module instead; the profile, plan and bands then
@@ -372,37 +372,13 @@ the leading bogie. The 923 has its own windows on each side, wide equipment door
 
 ## The E6
 
-The E6 is drawn with a `cabFace` (in place of the lofted nose tables), measured on
-`assets/shinkansen-e6/`: `photo-e6-z8.jpg` rectified to true scale by a projective fit along the side
-(the tip at d = 0, seven windows 0.89 m apart, the car's end 22.85 m back; heights from the rail and
-the 3.65 m roof), the head-on and three-quarter photographs for widths.
-
-- **Nose** - joined to the body's section 11.95 m behind the tip (the door follows at once, 12.2 -
-  13.05 m). A round snout 0.42 - 1.55 m high, upright from 0.8 to 1.1 m, the coupler cover's seam
-  under it and the red over white split at 1.0 m; behind it the nose rises to the windscreen's foot
-  (about 3.9 m back, 2.1 m) and the canopy (3.0 m high from 6 to 7.5 m back), the roof reaching full height
-  at the join. The canopy cab (`e6Reshape`) stands out of the nose from about 2 m up: its front 1.4 m
-  wide (0.7 m half width to 2.9 m, rounded over its crown), the profile's depth across it, then an
-  upright side wall 0.08 m across (one column of the corner arc, the corner's radius set so the face
-  ends there) running straight back to 6.6 - 7.6 m, the nose beside it falling back to a valley
-  behind the wall; blended in over 1.93 - 2.12 m and out into the roof over 3.0 - 3.1 m.
-- **Paint** - edges in [y, d] (`paint`): the red over the snout and nose, its lower sweep rising from
-  1.03 m (2 m back) to a point 10.9 m back at 2.0 m; the white wedge from a point at the headlights
-  (4.4 m, 1.43 m) up to the roof's edge, the silver arrow line along its top; the grey line under the
-  windows (2.02 - 2.09 m) along the body; the red roof over a silver band (3.1 - 3.2 m). The canopy's glass
-  (`e6Glass`, a dark blue-grey, reflective) is `paint` in side elevation, kept to the canopy by `lat`:
-  its foot level at 2.19 m from the front back to 6.9 m, its rear end rounding up into the crown, so
-  the windscreen wraps from the front into the side windows in one piece, in a thin black frame
-  (`cabMask`, from 2.13 m) round it; two wipers on the front. The headlights' long dark lens (4.5 - 6.5 m, 1.48 - 2.05 m)
-  with two lamps at its front. A low white pilot under the nose (0.2 m high, 1.9 - 5.2 m back) and beige
-  equipment covers from 5.3 m back, down to 0.42 m (`B`).
-- **Sides** - windows 0.55 m wide, 2.16 - 2.66 m, 0.9 m apart: seven on the end car (E621), sixteen on
-  an intermediate car; doors 0.85 m wide with a 0.3 m window high in the leaf, behind the nose and at the
-  end car's rear, at the front of an intermediate car (its toilets at the rear); the LED destination
-  display beside each. Bogies 6.7 m and 20.85 m behind the tip; centred on the intermediate cars.
-- **Liveries** - `komachi` as above; `akita` keeps its white roof and red lines, with the same red nose.
-- About 15,500 triangles the end car, 8,400 an intermediate car.
-
+`generator/shinkansenE6.ts` with `shinkansenE6Nose.ts` (a chart, `noseChart.ts`, to 11.6 m behind the tip)
+and `shinkansenE6Car.ts`, measured with cameras fitted together to five photographs. A round bulb closed by
+the coupler hatch, whose seam lies in one plane 0.64 m back; the narrow canopy (1.6 m), its black field from
+3.7 to 8.1 m; the red tongue, the silver and the white wedge cut into the skin; the roof rising to full
+height 15.6 m back. Skirts cut up over the bogies. The end car E621 has eight windows, E611 at a train's
+other end six, an intermediate car fifteen and one door. `akita` is set Z8 as photographed (seven windows,
+the campaign panel); the cars beside the end cars raise the pantographs and carry the emblem.
 
 ## The N700S
 
@@ -465,9 +441,8 @@ leaves out:
   the green hood; the pantographs lack their noise shields; the doors' green edge lines are not drawn.
 - **700 / 923** - the bill is no wider than the body (3.3 m gauge); the distant model carries the side bands on to
   the nose's tip; the 923's measurement dome is not drawn, and its middle car is car 2 for every car.
-- **E6** - the crown reaches full height at 11.95 m instead of about 13 m (the door's position); the upper
-  arc of the coupler-cover seam is not drawn; the pilot is a flat-sided slab; the pantograph has no noise
-  shields; the `akita` livery has no photographed prototype.
+- **E6** - the undersides behind the lip, the plough's back, the pantograph housing's far side and the doors of
+  E611 are guesses; both pantograph cars face forward; the campaign panel's small lettering is left out.
 - **100** - the cab canopy's side panes sit on the nose's corners (the real canopy is set in from the sides);
   the blue apron along the cars is shallower than the real one; the pantograph shroud, the small toilet
   windows and the Grand Hikari scheme are not drawn (`jrWest` is the Kodama renewal).
