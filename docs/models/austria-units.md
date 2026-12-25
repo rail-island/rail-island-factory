@@ -153,36 +153,38 @@ Deviations: the door pictograms, "First" lettering and small inscriptions are le
 
 ## Himmelstreppe (`proc-vehicle-noevog-himmelstreppe`)
 
-- **Built on** the series kit (`generator/atHimmelstreppe.ts`; shinkansen.ts, seriesCab.ts) with its own
-  cab face, like the RhB Allegra (`chUnits.ts`); no kit change. The NOVOG ET 1 - ET 9 of the
-  Mariazellerbahn (Stadler 2012 - 2013, 760 mm gauge, 6.5 kV 25 Hz).
+- **Built on** the series kit (`generator/atHimmelstreppe.ts`; shinkansen.ts) with its own head
+  (`atHimmelstreppeNose.ts`, the cab face's `own`) and script (`atHimmelstreppeScript.ts`); kit field
+  `ownCabCoupler`: the head draws the coupler. The NOVOG ET 1 - ET 9 of the Mariazellerbahn (Stadler
+  2012 - 2013, 760 mm gauge, 6.5 kV 25 Hz).
 - **Parameters**: `unit` `endCar` (default), `middleCar`, `train` (always three cars); one livery
   (`novog`, ET 5).
 - **Figures** (de.wikipedia "NOVOG ET1-ET9"): 50.74 m over the couplers (end cars 17.07 m, middle car
-  16.6 m, the three bodies alike on the side photograph), 2.65 m wide, crown 3.45 m (3.55 m over the roof
+  16.6 m, the three bodies alike on the side photograph), 2.65 m wide (3.01 m over the mirrors), roof 3.5 m (3.55 m over the roof
   equipment), 770 mm wheels, Bo'2'2'Bo'; 75 t (end car 26 t with 600 kW, middle car 23 t), 1,200 kW,
   80 km/h, 0.9 m/s2; 116 seats (36 / 44 / 36).
-- **Measured** on the whole unit side-on (Himmelstreppe1.JPG, 19.41 px/m over its 49.84 m of body): the
-  end car's cab window 0.64 - 1.62 m behind the tip, the emblem, a narrow and two wide windows in the
-  high-floor section (sill 1.66 m), the double door 8.6 - 10.1 m, a blank stretch and two tall
-  low-floor windows (sill 1.2 m) to the joint; the middle car's three windows, door at 6.0 - 7.5 m and
-  four windows; the grey band 1.08 - 2.75 m, from 1.6 m between the cab and the door. The face head-on
-  (St. Poelten, about 190 px/m): nearly body-wide, corners rounded 0.3 m (0.5 m at the cap), leaning
-  back 0.3 m by 2.6 m and rounding into the roof 1 m behind the tip; the grey shield round the windscreen
-  (1.75 - 3.14 m, +-0.96 m, its upper corners cut along the A-pillars) with the display, the round lamps
-  at +-0.68 m, 1.36 m, the "Die Himmelstreppe" plate; the gold bumper bulging forward, the dark foot,
-  the ribbed crash boxes and the Scharfenberg coupler at 0.42 m.
-- **Roof**: the two single-arm pantographs on the middle car 3.1 m inside its ends, the one at the
-  +X end raised (knee toward the car's middle, as photographed), the other folded; gold housings
-  with dark grilles. The emblem (gold drop with the white crescent and steps) behind the cab window,
-  "Die Himmelstreppe" in white under the high-floor windows (the stroke font's new `p`).
-- **References**: `assets/noevog-himmelstreppe/` (five Commons photographs, SOURCES.md).
+- **Section**: upright sides to a fold at 2.75 m, a flank leaning in to a dark seam (3.24 m, +-0.95 m), the
+  roof fairing over it.
+- **Head** (the cameras of four photographs solved together, about 0.01 m left over): the grey shield leaning
+  back 19 degrees with an octagonal windscreen (foot 1.59 m in the middle, corners at 1.10 m / 2.75 m and
+  0.71 m / 3.19 m), the gold chamfered frame, the crease under the lamps (1.01 m, rising to 1.25 m), the
+  receding chin, two ribbed crash boxes (0.35 - 0.70 m high, 0.34 m ahead of the crease), the plough and the
+  coupler with its electric boxes under a cover plate; mirrors on posts beside the slanted cab window.
+- **Sides** (Himmelstreppe1.JPG at 91.3 px/m, d behind the crease): cab window 0.41 - 1.73 m, the emblem, a
+  narrow and two wide windows (sill 1.67 m), the door 8.63 - 10.25 m, two low windows to the joint and a third
+  on one side only; the middle car's windows 2 high, 2 low, door, 1 low, 2 high. Grey from 1.0 m, from 1.63 m
+  between cab and door.
+- **Script**: "Die Himmelstreppe" in white, 5.6 m wide, outlines traced from the ET 6 photograph (strokes of
+  varying width) and reading the right way on both sides; small in gold on the face's plate and the middle car.
+- **Roof**: two single-arm pantographs on the middle car in dark wells 2.7 m inside its ends, the +X one raised.
+- **References**: `assets/noevog-himmelstreppe/` (seven Commons photographs, SOURCES.md).
 - **Deviations**: the middle car's trailer bogies are drawn under the joints, carrying both cars
   (`jacobsInset` 2.0 m: a lone car stands on its own bogie 2.0 m inside its inner end); on the
   prototype they stand under the middle car and the end cars hang on it, hidden by the skirts either
-  way. The kit's 2.2 m bogies everywhere (trailers 1.9 m) on the game's one track gauge; the script
-  lettering and the station names over the windows are drawn as upright stroke letters / left out.
-- **Triangles**: end car 15,890, middle car 8,870, train 35,618; distant model 92 / 86 / 292.
+  way. The kit's 2.2 m bogies everywhere (trailers 1.9 m) on the game's one track gauge; the station
+  names over the windows and the registered mark are left out; which side of the rear car has the third
+  low window follows the side photograph. Test: `test/face-noevog-himmelstreppe.test.ts`.
+- **Triangles**: end car 11,414, middle car 9,598, train 27,946; distant model 98 / 74 / 286
 
 ## OBB CityShuttle double-deck coach (`proc-vehicle-obb-cityshuttle-dd`)
 

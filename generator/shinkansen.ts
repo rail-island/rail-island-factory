@@ -291,6 +291,8 @@ export interface ShinkansenSeries {
   metro?: boolean;
   /** The coupler at a cab end: the unit's centre coupler (default) or buffers and a screw coupling. */
   endCoupler?: "centre" | "buffers";
+  /** No coupler of the kit's at the cab ends: the face or the fittings draw the unit's own, its head on the coupling plane (the Himmelstreppe's). */
+  ownCabCoupler?: true;
   /** With buffers at the cab ends: false leaves the buffer beam out, the buffers standing out of the cab face's own bodywork (the VT 98's; default drawn). */
   bufferBeam?: boolean;
   /** With buffers at the cab ends: the heads' shape (default round; rect the Talgo III tail's wide flat plates). */
@@ -664,7 +666,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     },
     ...(s.drawBogie ? { drawTruck: s.drawBogie } : {}),
     ...(s.drawDoor ? { drawDoor: s.drawDoor } : {}),
-    coupler: s.endCoupler === "buffers" ? "buffers" : "centre", couplerY: couplerOf(s), ...(s.bufferBeam === false ? { bufferBeam: false } : {}), ...(s.bufferHeadShape ? { bufferHeadShape: s.bufferHeadShape } : {}),
+    coupler: s.endCoupler === "buffers" ? "buffers" : "centre", couplerY: couplerOf(s), ...(s.ownCabCoupler ? { ownCabCoupler: true as const } : {}), ...(s.bufferBeam === false ? { bufferBeam: false } : {}), ...(s.bufferHeadShape ? { bufferHeadShape: s.bufferHeadShape } : {}),
     gap: [end ? frontGap(s, true) : GAP, twoCabs(s) ? frontGap(s, true) : GAP],
     // a Jacobs bogie's skirt cut reaches in from the joint: the cabin stops short of it
     ...(s.jacobs ? { cabin: [end ? first - 1.2 : reach - GAP + 0.05, L - (reach - GAP) - 0.05] as const } : end ? { cabin: [first - 1.2, twoCabs(s) ? L - first + 1.2 : L] as const } : {}),

@@ -18,6 +18,7 @@ const REDRAWN = [
   "cr-crh6a",
   "cr-crh3c",
   "ns-plan-v",
+  "noevog-himmelstreppe",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

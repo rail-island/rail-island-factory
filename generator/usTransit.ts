@@ -79,6 +79,8 @@ export interface CarDef {
   /** The coupler: AAR knuckle, a unit's centre coupler, or buffers and a screw coupling on a buffer beam (European stock). */
   coupler: "knuckle" | "centre" | "buffers";
   couplerY: number;
+  /** No coupler of the kit's at a cab end: the vehicle draws its own there (default the kit's at both ends). */
+  ownCabCoupler?: true;
   /** With buffers: false leaves the buffer beam out, the buffers standing straight out of the end's own bodywork (default drawn). */
   bufferBeam?: boolean;
   /** With buffers: the heads' shape (default round; rect the wide flat plates of the Talgo's tail). */
@@ -306,7 +308,7 @@ export function drawCar(m: MeshBuilder, c: CarDef, X: (d: number) => number, o: 
           }
         });
       } else if (c.diaphragm && !inside && !(e > 0 ? c.spec.front : c.spec.rear)) endDiaphragm(m, e, x, c.diaphragm[0], c.diaphragm[1], c.diaphragmW ?? 0.5);
-      if (!inside)
+      if (!inside && !(c.ownCabCoupler && c.cabEnds.includes(e)))
         m.scope("coupler", () => {
           const face = e * x + c.gap[e > 0 ? 0 : 1];
           if (c.coupler === "knuckle") knuckleCoupler(m, e, e * x - 0.3, face, c.couplerY);
