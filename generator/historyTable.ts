@@ -966,6 +966,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-renfe-277": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the Renfe 277 with the short tall bonnet, round-cornered windscreens, large headlamp and spoked bogies." },
     { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Replace the blue paint, which no photograph shows, with the light green of engine 7702." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Move the wheels in to the standard gauge, so that they stand on the game's rails." },
   ],
   "proc-vehicle-renfe-333": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with its creased narrowing face, clear oblong buffers, a ribbed hood, coil springs and deep tanks." },
