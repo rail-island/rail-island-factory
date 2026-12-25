@@ -34,6 +34,8 @@ export interface Look {
   /** The DB emblem over the nose number; without it the number stands higher. */
   emblem: boolean;
   number: string;
+  /** The material of the pointed field under the windscreens, where it is not the hood's. */
+  vee?: string;
 }
 
 const INK: LetterStyle = { width: 0.62, weight: 0.17, gap: 0.2 };
@@ -119,6 +121,7 @@ function face(m: MeshBuilder, e: number, look: Look): void {
       m.rod(mat, p, [q[0] + (q[0] - p[0]) * g, q[1] + (q[1] - p[1]) * g, q[2] + (q[2] - p[2]) * g], r, n, high);
     }
   };
+  const vee = look.vee ?? "upper";
   /** An upright bow handle standing off the face. */
   const handle = (mat: string, u: number, y0: number, y1: number, off: number, r: number): void => bar(mat, [[u, y0, -0.01], [u, y0 + 0.03, off], [u, y1 - 0.03, off], [u, y1, -0.01]], r);
   m.scope("hood and trim", () => {
@@ -127,7 +130,7 @@ function face(m: MeshBuilder, e: number, look: Look): void {
       for (const k of [1, -1]) {
         const lay = (mat: string, q: readonly P2[], d: number): void => low(mat, [k > 0 ? q : mirrored(q)], d);
         lay("trim", [[u0, y0], [u1, y1], [u1, y1 + g1], [u0, y0 + g0]], 0.004);
-        lay("upper", [[u0, y0 + g0], [u1, y1 + g1], [u1, 3.6], [u0, 3.6]], 0.004);
+        lay(vee, [[u0, y0 + g0], [u1, y1 + g1], [u1, 3.6], [u0, 3.6]], 0.004);
       }
     }
   });

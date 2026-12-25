@@ -76,14 +76,15 @@ const LIVERIES: Record<string, Livery> = {
     },
     look: { grip: 1, ovals: true, emblem: true, number: "V 200 007" },
   },
-  // V 200 002 in 1985: orange red under white trims; the pre-series has no grilled ovals over its lamps and wears no emblem
+  // V 200 002 in 1985: orange red under white trims, the hood's sides and the roof silver white, slate only in the nose's V; the pre-series has no grilled ovals over its lamps and wears no emblem
   orientRed: {
     title: "Orient red",
     palette: {
       body: c("#c8462a"), bodySeam: c("#86290f", 0.7), bodyShade: c("#8c2d17", 0.7), trim: c("#efefea"), trimSeam: c("#a3a49f", 0.6), trimLetter: c("#efefea"),
+      upper: c("#dcdedb", 0.55), roof: c("#d3d6d4", 0.65), vee: c("#4c5963", 0.65),
       skirt: c("#2b3230", 0.7), skirtSeam: c("#181d1c", 0.8), shelf: c("#1c2120", 0.75), guard: c("#2b302f", 0.75),
     },
-    look: { grip: -1, ovals: false, emblem: false, number: "V 200 002" },
+    look: { grip: -1, ovals: false, emblem: false, number: "V 200 002", vee: "vee" },
   },
 };
 

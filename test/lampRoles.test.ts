@@ -14,6 +14,8 @@ const REDRAWN = [
   "cr-crh2a", "cr-crh2e", "kenworth-w900", "citroen-h-van", "ge-es44ac", "cr-hxd2", "dr-243", "ir-wdm2", "cd-781", "jnr-c62", "ford-transit-mk1", "emd-sd40-2", "emd-sd70ace",
   "cr-china-star",
   "ns-1200",
+  "peterbilt-379",
+  "sncf-bb9200",
   "cd-749",
   "ns-1100",
   "drg-svt877",
@@ -39,6 +41,7 @@ const REDRAWN = [
   "ns-plan-v",
   "lu-1938-stock",
   "renfe-277",
+  "renfe-333",
   "mgb-hge442",
   "obb-1142",
   "obb-1144",
@@ -58,6 +61,7 @@ const REDRAWN = [
   "ns-slt",
   "prague-metro-m1",
   "ratp-mi09",
+  "emd-gp9", "sncf-bb22200", "renfe-252", "sncf-cc6500",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

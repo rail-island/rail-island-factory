@@ -546,6 +546,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-db-v200": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the V 200 with two windscreens, grilled ovals over the lamps, a blue-grey skirt and the lettering of V 200 007." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Paint the orient red engine's upper sides and roof silver white, as on its photograph." },
   ],
   "proc-vehicle-dhr-b-class": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild now No. 788, with inclined cylinders and full valve gear, a bulging saddle tank, the open cab and a rounded rear with railings." },
@@ -587,6 +588,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-emd-f7": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with the bulldog nose, its side grilles, portholes and bogies." },
+  ],
+  "proc-vehicle-emd-gp9": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with faceted narrow hoods, swept number boards, cabinets, roof intakes and Blomberg trucks." },
   ],
   "proc-vehicle-emd-sd40-2": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the SD40-2 with the real cab, hood, fans, trucks and railings, and the correct railway emblems." },
@@ -879,6 +883,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-obb-1142": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the 1142 with large rimmed headlamps, the top lamp between wide windscreens and an arched skirt over full bogies." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Paint the blood orange engine's roof cream, as on its photograph." },
   ],
   "proc-vehicle-obb-1144": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with a raked shell, large windscreens, a roof-edge headlamp, corrugated roof flanks and new running gear." },
@@ -917,6 +922,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-peak-2-peak": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its cabin, windows, doors and hanger." },
   ],
+  "proc-vehicle-peterbilt-379": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the truck with a mesh grille in a chrome shell, round fenders, lamp pods, a long bonnet and a raised sleeper." },
+  ],
   "proc-vehicle-pioneer-zephyr": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a round nose with upright panes, mesh grilles and a big headlamp, corrugations along the whole train and a rounder tail with tall wraparound glass." },
   ],
@@ -952,8 +960,15 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-renfe-242f": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its stepped red footplate, domed smokebox door, cased cylinders, inward deflectors, cast trucks and stepped tender." },
   ],
+  "proc-vehicle-renfe-252": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with its forward-leaning face, ribbed lamp boxes, an open buffer beam, coil springs and dampers." },
+  ],
   "proc-vehicle-renfe-277": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the Renfe 277 with the short tall bonnet, round-cornered windscreens, large headlamp and spoked bogies." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Replace the blue paint, which no photograph shows, with the light green of engine 7702." },
+  ],
+  "proc-vehicle-renfe-333": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with its creased narrowing face, clear oblong buffers, a ribbed hood, coil springs and deep tanks." },
   ],
   "proc-vehicle-renfe-354": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 354-001-0 with its swept face, five rounded panes, stepped bumper and level roof spine with twin headlight." },
@@ -1125,6 +1140,15 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-sncf-241p": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its smoke deflectors, pipework, cylinders and tender 34 P 325." },
+  ],
+  "proc-vehicle-sncf-bb22200": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the broken-nose cab with its crease, big windscreens, paired round lamps, a full roof and new running gear." },
+  ],
+  "proc-vehicle-sncf-bb9200": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with its curved ribbon and round disc, thin window posts, the Capitole's corner glass and red skirt." },
+  ],
+  "proc-vehicle-sncf-cc6500": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with its broad broken nose, corner windscreens, close lamp pairs, a deeper sill and new bogies." },
   ],
   "proc-vehicle-sncf-regio2n": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a smooth nose with a dark windscreen surround, almond lamps and open coupler, clean paint blocks and both window decks." },

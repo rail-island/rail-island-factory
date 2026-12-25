@@ -8,8 +8,9 @@
 // - `green`: Renfe's dark green with the yellow line and the red beam, as 277-047-7 wears it at
 //   Gijon (photo-renfe-277-047-en-mfa-gijon.jpg): the emblem on the nose door, the yellow number
 //   under it, the old cast 7747 and "RFE" painted over beside it;
-// - `blue`: the Renfe blue with the same yellow line, 277-015-4. No photograph of a blue 277 was
-//   found: drawn as the scheme Renfe gave its older electrics, see SOURCES.md.
+// - `blue` (the stored value; no 277 was found in blue): the light green of the museum engine 7702
+//   (photo-150-aniversari-martorell.jpg, photo-azaft-renfe-7702-electric-locomotive.jpg): the yellow
+//   line, "RFE" and the old number painted on the face, no emblem and no number of 1971.
 
 import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
@@ -36,12 +37,12 @@ const LIVERIES: Record<string, Es277Livery> = {
     emblem: true,
   },
   blue: {
-    title: "Renfe blue",
-    palette: { body: c("#1d3f80", 0.5), line: c("#f2c31a", 0.5), roofG: c("#4e5459", 0.7), relief: c("#8d9cb8", 0.5) },
-    number: "277-015-4",
-    plate: "7715",
-    rfe: false,
-    emblem: true,
+    title: "Light green",
+    palette: { body: c("#8fac90", 0.55), line: c("#e6be1c", 0.5), roofG: c("#8da78e", 0.7), relief: c("#6f7266", 0.55) },
+    number: "",
+    plate: "7702",
+    rfe: true,
+    emblem: false,
   },
 };
 

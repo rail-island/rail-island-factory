@@ -21,7 +21,7 @@ const ft = (feet: number, inches = 0) => Math.round((feet * 0.3048 + inches * 0.
 // ---------------------------------------------------------------------------
 // Measures (published figures; docs/models/us-diesels.md)
 
-// The GP9 itself is drawn from photographs by usGp9.ts (GP9_BODY); this spec keeps the
+// The GP9 itself is drawn from photographs by usGp9.ts; this spec keeps the
 // first, kit-drawn measures that the WDM-2 (inLocos.ts) is built on.
 const GP9_LENGTH = ft(56, 2); // 17.12 m over the couplers
 export const GP9_SPEC: UsHoodSpec = {
@@ -174,7 +174,7 @@ function norfolkSouthern(number: string): UsLivery {
 
 type Liveries = Record<string, UsLivery>;
 
-/** The GP9's schemes as photographed (usGp9.ts): UP 211, PRR 7048 and 7000, ATSF 2879. */
+/** The GP9's schemes as photographed (usGp9.ts): UP 211, PRR 7006, ATSF 2879. */
 export const GP9_LIVERIES: Record<string, Gp9Livery> = GP9_PAINT;
 export const SD40_LIVERIES: Liveries = {
   burlingtonNorthern: burlingtonNorthern(SD40_SPEC, "7800"),

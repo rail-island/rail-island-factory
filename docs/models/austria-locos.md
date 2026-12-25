@@ -24,7 +24,7 @@
 - **Built on** its own surfaces: `atObb1142Body.ts` (shell, ends, sides), `atObb1142Under.ts` (running gear, roof), `atObb1142.ts` (liveries, distant model), measured through cameras fitted to six photographs; the measurements stand in the modules.
 - **Parameters**: `livery` - `trafficRed` "Traffic red" (1142 694-7, the 1987 scheme), `bloodOrange` "Blood orange" (1142 679-8, the delivery paint).
 - **Figures** (German Wikipedia "OBB 1042"): 16.22 m over the buffers, 83.5 t, 4,000 kW, 150 km/h. From the photographs: 2.85 m wide without its rails, bogies 7.8 m apart, 3.4 m wheelbase, 1.25 m wheels.
-- **Deviations**: the blood orange roof is grey as on 1042.517 (679's is cream); the cab without a door of 1142 621 and the small paired lamps of 578 and 579 are not drawn; the far flank of the roof and the inner side of the bogies are guessed.
+- **Deviations**: the blood orange roof is clean cream (679's has weathered; 1042.517's is grey); the cab without a door of 1142 621 and the small paired lamps of 578 and 579 are not drawn; the far flank of the roof and the inner side of the bogies are guessed.
 - **Triangles**: 15,664 (blood orange 15,910); distant model within 100.
 
 ## OBB 1110 (`proc-vehicle-obb-1110`)

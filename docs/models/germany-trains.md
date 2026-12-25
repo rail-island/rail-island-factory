@@ -148,7 +148,7 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   solved cameras of five photographs. One net of rows makes the nose that swells over the skirt and curves back into the hood, and the
   leaning upper wall; paint and fittings are polygons in the head-on or side-on view. Two windscreens either side of one post, the
   silver V, dark grilled ovals close over the lamp pairs, the lettered emblem over the number, the blue-grey skirt cut out over
-  the bogies with the barrelled tank between. Each livery follows its engine: V 200 007, and V 200 002 without ovals or emblem.
+  the bogies with the barrelled tank between. Each livery follows its engine: V 200 007, and V 200 002 without ovals or emblem, its hood silver white with slate only in the nose's V.
 - **BR 218** (`deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`). Measured through the solved cameras of
   five photographs. One skin over three plan curves carries the family's crease, level across the face and rising along
   the cab to the window band; the band's panes and grilles lie flush in it, its two sides differ, and each cab has a wide

@@ -42,6 +42,8 @@ const COVERED = new Set([
   "proc-vehicle-obb-railjet",
   // the OBB 5047's skirt steps down over the outer wheel to the door behind the cab
   "proc-vehicle-obb-5047",
+  // the Renfe 252's ladder under the cab door hangs over the bogie's outer spring (252 066, 055)
+  "proc-vehicle-renfe-252",
   // the Renfe 354's apron rakes back over its leading wheel
   "proc-vehicle-renfe-354",
   // a pilot ahead of the leading wheels

@@ -13,7 +13,9 @@ import { buildTruck, buildTruckLod } from "./truckBodies.ts";
 import { dailyShell, dailyWheel, rollDaily } from "./ivecoDaily.ts";
 import { mackGraniteCab } from "./mackGranite.ts";
 import { mackGraniteBin, mackGraniteUnderframe, mackGraniteWheel, rollGranite } from "./mackGraniteBody.ts";
-import { peterbilt379Cab, peterbilt379Trailer } from "./peterbilt379.ts";
+import { peterbilt379Trailer } from "./peterbilt379.ts";
+import { P379, peterbilt379Cab } from "./peterbilt379Cab.ts";
+import { peterbilt379Tractor, rollPeterbilt379 } from "./peterbilt379Gear.ts";
 import { kenworthC500Cab } from "./kenworthC500.ts";
 import { kenworthC500Pole, kenworthC500Rear, kenworthC500Wheel, rollC500 } from "./kenworthC500Log.ts";
 import { TRUCK_CATALOG } from "./trucks.ts";
@@ -640,18 +642,20 @@ export function lohrCarTransporterLod(): MeshBuilder { return lodOf(lohrCarTrans
 
 export const PETERBILT_379_PARAMS = bodyParam(DRY_VAN, FLATBED);
 export function peterbilt379Spec(p?: ParamValues): TruckSpec {
-  // the extended hood's 127 in (3.23 m) bumper to back of cab: the cowl 2.03 m back (where the fender ends), a 1.2 m cab, the 63 in sleeper;
-  // the narrow cab, the split windscreen, the set-forward axle 1.28 m back; drawn by peterbilt379.ts
+  // the extended hood's 127 in (3.23 m) bumper to back of cab, the 63 in sleeper behind it, the front axle just behind
+  // the bumper; the whole cab is peterbilt379Cab.ts's, the spec's heights and widths say what it draws
   const cab = usHood("square", {
-    hood: { length: 1.85, top: 2.05, hw: 0.555 }, length: 1.2, width: 2.15, floor: 1.22, top: 2.92, screen: [2.1, 2.58], rake: 0.08, corner: 0.1,
-    sleeperLen: 1.6, sleeperTop: 3.45, cleaners: true, visor: true, split: true, lamps: "rect", cabDrawer: peterbilt379Cab,
+    hood: { length: 1.85, top: 1.95, hw: 0.7 }, length: 1.2, width: 2.34, floor: 1.04, top: 2.785, screen: [1.99, 2.5], rake: 0.14, corner: 0.1,
+    sleeperLen: 1.6, sleeperTop: 3.28, cleaners: true, visor: true, split: true, lamps: "rect", cabDrawer: peterbilt379Cab,
   });
-  const trailer = usTrailer(pick(PETERBILT_379_PARAMS, p));
+  // the flatbed's loads are its own (peterbilt379Trailer)
+  const kind = pick(PETERBILT_379_PARAMS, p);
+  const trailer = usTrailer(kind, kind === "flatbed" ? { load: "none" } : {});
   trailer.trailerExtras = peterbilt379Trailer;
-  return tractor(cab, trailer, { cab: "#7a1420", body: "#e9eaec", rim: "#d8dbe0" },
-    { axles: "6x4", front: 1.28, wheel: 0.52, frameY: 1.05, tanks: "round", chassis: { track: 1.22 } });
+  return tractor(cab, trailer, { cab: "#7a1420", cab2: "#4c0b13", body: "#e9eaec", rim: "#d8dbe0", grille: "#33363a" },
+    { axles: "6x4", front: P379.front, wheel: 0.52, frameY: 1.05, tanks: "none", chassis: { track: 1.22, noRearBlades: true }, extra: { ownWheel: tenHoleWheel, ownFittings: { truck: peterbilt379Tractor } } });
 }
-export function peterbilt379(p?: ParamValues): MeshBuilder { return buildTruck(peterbilt379Spec(p)); }
+export function peterbilt379(p?: ParamValues): MeshBuilder { return rollPeterbilt379(buildTruck(peterbilt379Spec(p)), 0.52); }
 // its many kept masses fill the low detail's 200 triangles: leave room for the flatbed's second load's mass, counted with the first
 export function peterbilt379Lod(p?: ParamValues): MeshBuilder { return buildTruckLod(peterbilt379Spec(p), 188); }
 
