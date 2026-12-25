@@ -899,6 +899,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-peak-2-peak": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild its cabin, windows, doors and hanger." },
   ],
+  "proc-vehicle-peterbilt-379": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the truck with a mesh grille in a chrome shell, round fenders, lamp pods, a long bonnet and a raised sleeper." },
+  ],
   "proc-vehicle-poma-funitel": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with one pane an end, blue corner bumpers, white lower panel and two side legs up to a high beam." },
   ],
