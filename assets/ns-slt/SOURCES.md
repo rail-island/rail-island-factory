@@ -1,13 +1,15 @@
 # NS SLT source references
 
 **Covers** - provenance of the NS SLT model (`proc-vehicle-ns-slt`): the photographs it was matched to and the published figures.
-**Code** - `generator/nlSlt.ts`, `generator/nlUnits.ts`
+**Code** - `generator/nlSlt.ts`, `generator/nlSltFace.ts`, `generator/nlSltCar.ts`, `generator/nlUnits.ts`
 **See also** - [the reference](../../docs/models/netherlands-trains.md)
 
 ## Photographs
 
 Downloaded from Wikimedia Commons (`pnpm refs:fetch`). The model's side number, 2463, is the unit
-in the first photograph.
+in the first photograph. Cameras fitted jointly to 2463, 2401, 2632, the head-on SLT-VI and the
+Baambrugge unit (35 points, residual about 1 px) gave every measurement in the model's modules;
+the roof measures 4.33 m on them, 0.12 m over the published height.
 
 | file | original | URL | author | licence | unit | use |
 |---|---|---|---|---|---|---|
@@ -17,6 +19,7 @@ in the first photograph.
 | `photo-ns-2401-schiedam-centrum.jpg` | NS 2401 Schiedam Centrum.jpg | https://commons.wikimedia.org/wiki/File:NS_2401_Schiedam_Centrum.jpg | User:Willem_90 | Public domain | 2401 (SLT-IV) | front three-quarter: the face's plan, the windscreen's rake, the bumper and the coupler's recess |
 | `photo-amsterdam-amstel-2607.jpg` | Amsterdam Amstel 2607.jpg | https://commons.wikimedia.org/wiki/File:Amsterdam_Amstel_2607.jpg | Mauritsvink | Public domain | 2607 (SLT-VI) | the raised single-arm pantograph on the second car behind its front joint |
 | `photo-slt-iv-baambrugge.jpg` | SLT IV,Baambrugge.jpg | https://commons.wikimedia.org/wiki/File:SLT_IV,Baambrugge.jpg | Bart from Amstelveen, Holland | CC BY 2.0 | an SLT-IV | the four-car formation: one door a side on the end cars, two on the intermediate cars |
+| `photo-2x-slt-at-baarn.jpg` | 2x SLT at Baarn.jpg | https://commons.wikimedia.org/wiki/File:2x_SLT_at_Baarn.jpg | RailNationyt | CC BY-SA 4.0 | two coupled units | close views of the face (the louvred grilles in the bumper, the coupler head, the lamp panel, the wiper) and of the cab side (the door's rails and handles, the blue along the roof's edge, the roof grilles) |
 
 ## Published figures
 

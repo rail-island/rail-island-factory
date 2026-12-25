@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts` (`nlIcngFace.ts`, `nlIcngCar.ts`), `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts` (`nlSltFace.ts`, `nlSltCar.ts`), `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts` (`nlIcngFace.ts`, `nlIcngCar.ts`), `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-slt.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -108,12 +108,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   grille, no gangway door. Three 1.3 m swing-plug doors a side on an end car, two on the
   middle car (three on the SGMm). `sprinter` is the modernised SGMm, drawn as its own series
   (air conditioning, windows in blue bands). The middle car is unpowered (1,280 kW a unit).
-- **SLT** (`nlSlt.ts`). 2463, an SLT-VI head-on, 2401 and 2632 (a projective fit on its five
-  joints). End car 19.09 m, intermediate 15.59 m on Jacobs bogies. The dark bumper round the
-  Scharfenberg recess, the white lamp panel inside the blue U, the windscreen raked about 27
-  degrees under the light grey cap; the blue sweeping over the cab roof; the band starting in
-  a point behind the cab door over the leading bogie. One single-arm pantograph on car 2 (the
-  SLT-VI may carry a second). Jacobs bogies share the end bogies' 2.3 m wheelbase.
+- **SLT** (`nlSlt.ts`, `nlSltFace.ts`, `nlSltCar.ts`). Cameras fitted jointly to 2463, 2401, 2632 and two
+  more units. End car 19.09 m, intermediate 15.59 m on Jacobs bogies. The dark bumper is one bowl round the
+  open coupler bay (`lowerHalf` carries the cab face below the body), a louvred grille on each corner; the
+  white lamp panel inside the blue U, the windscreen under the grey cap, the blue running along the roof's
+  edge to a point 8.4 m behind the tip over a grey roof; the blue band's long point ahead of the cab door.
+  Two single arms in dark wells at the pantograph car's ends (car 2, of six cars car 3), the front one
+  raised; car 4 of six has first class between its doors.
 - **SNG** (`nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`). Measured with cameras fitted jointly to 2302,
   2324, 2340, 2710 and a Lelystad unit: the grey bumper round the open coupler bay, wedge lamps from
   1.6 to 2.08 m wrapped round the corners, the windscreen raked 38 degrees, the yellow front of 2022

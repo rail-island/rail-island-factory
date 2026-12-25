@@ -54,6 +54,8 @@ export interface SeriesCabFace {
   cornerRatio?: Pt[];
   /** The face standing inside the body's half width by height, [y, inset] (cabNose.ts `planInset`): a cab narrower than the body below it. */
   planInset?: Pt[];
+  /** Half widths below the body's bottom, [y, half width] ascending: a bumper bowl reaching lower than the body, its rows starting there (default none). */
+  lowerHalf?: readonly Pt[];
   /** Grid rows, ascending, from the body's bottom to its crown (the profile's and the paint's heights). */
   rows: number[];
   /** The face's paint by height (default the livery's `front`, else its side bands); the roof's colour from `roofFrom` up. */
@@ -313,6 +315,7 @@ function drawCachedSkin(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: numbe
 /** Draws a cab face on end e (+1 the +X end), its tip at model x e * xTip, joined to the body's section `half`. */
 export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: number, half: Pt[], p: FacePaint): void {
   if (f.own) { f.own(m, e, xTip); return; }
+  if (f.lowerHalf) half = [...f.lowerHalf.map(([y, z]): Pt => [y, z]), ...half];
   const n = new CabNose(m, {
     ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
     base: p.face.length ? p.face[0]![2] : p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), ...(f.rowCrossings ? { rowCrossings: true } : {}), capTop: p.roof, capBottom: p.skirt,
