@@ -57,7 +57,7 @@ const fittings = (first: boolean): NonNullable<ShinkansenSeries["fittings"]> => 
 export const SLT_SERIES: ShinkansenSeries = {
   // SLT-IV 69.36 m, SLT-VI 100.54 m over the couplers (nl.wikipedia "Sprinter Lighttrain"): the difference
   // gives the intermediate car 15.59 m joint to joint and the end car 19.09 m from its coupler to the
-  // joint; 2.84 m wide
+  // joint; 2.84 m wide, 4.21 m high
   endLength: 19.09, midLength: 15.59, W: 1.42, Y: LINE.foot, S: SHOULDER, C: CROWN, lean: 1.365 / 1.42, arc: 12, B: BOTTOM, A: LINE.foot - 0.005,
   tiltSection: { wa: 1, wl: 0.985, roofPower: ROOF_POWER }, wholeSkirt: true,
   nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: SLT_FACE,
@@ -81,14 +81,14 @@ export const SLT_SERIES: ShinkansenSeries = {
   couplerY: 0.955, ownCabCoupler: true,
   endNumberOnly: true, endNumberAt: [-7.1, 0.99, 0.09],
   // the pantograph car: two single arms in dark wells at its ends, the front one raised
-  onePantograph: true, pantographCars: (n) => (n >= 4 ? [pantographCar(n)] : undefined), pantographAt: PANTOGRAPH_D - GAP, pantographSeat: 3.87,
+  onePantograph: true, pantographCars: (n) => (n >= 4 ? [pantographCar(n)] : undefined), pantographAt: PANTOGRAPH_D - GAP, pantographSeat: 3.85,
   drawPantograph: (m, x, _roofY, raised) => pantographs(m, x, raised),
   reshape: (b, end) => (end ? b : wells(b)),
   middleCarAt: (n, k) => (k === pantographCar(n) ? undefined : k === firstClassCar(n) ? { reshape: plainRoof, fittings: fittings(true) } : { reshape: plainRoof }),
   lodEndPatches: [{ d: [0.35, 1.9], hw: 1.2, y: [0.25, BOTTOM], mat: "bumper" }],
   fittings: fittings(false),
   // the joints: dark rubber over the whole section between the bodies
-  jointShroudProfile: [[-1.37, 0.84], [1.37, 0.84], [1.38, 2.0], [1.32, SHOULDER], [1.18, 4.08], [0.7, 4.27], [-0.7, 4.27], [-1.18, 4.08], [-1.32, SHOULDER], [-1.38, 2.0]],
+  jointShroudProfile: [[-1.37, 0.84], [1.37, 0.84], [1.38, 2.0], [1.32, SHOULDER], [1.18, 4.01], [0.7, 4.16], [-0.7, 4.16], [-1.18, 4.01], [-1.32, SHOULDER], [-1.38, 2.0]],
   cars: [4, 6],
   liveries: { sprinter: sltSprinter("NS Sprinter") },
   weight: { end: 40, middle: 32 }, power: 380, maxspeed: 160,

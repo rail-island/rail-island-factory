@@ -9,7 +9,7 @@
 Downloaded from Wikimedia Commons (`pnpm refs:fetch`). The model's side number, 2463, is the unit
 in the first photograph. Cameras fitted jointly to 2463, 2401, 2632, the head-on SLT-VI and the
 Baambrugge unit (35 points, residual about 1 px) gave every measurement in the model's modules;
-the roof measures 4.33 m on them, 0.12 m over the published height.
+the roof measures 4.33 m on them; the model keeps the published 4.21 m, drawn in above the roof's edge.
 
 | file | original | URL | author | licence | unit | use |
 |---|---|---|---|---|---|---|

@@ -79,10 +79,18 @@ describe("NS SLT", () => {
     }
   });
 
+  it("keeps the published 4.21 m over the roof, pantographs aside", () => {
+    for (const from of [end, middle]) {
+      const top = Math.max(...from.filter((n) => !/pantograph(?!-wells)/.test(n.id)).map((n) => n.max![1]!));
+      expect(top).toBeLessThanOrEqual(4.211);
+      expect(top).toBeGreaterThan(4.2);
+    }
+  });
+
   it("stands the pantographs in dark wells at the car's ends", () => {
     const floor = box("roof/pantograph-wells", middle, "wellDark");
     expect(floor.max[0]!).toBeLessThan(MIDDLE_LENGTH / 2 - WELL.d[0]);
-    expect(WELL.floor).toBeLessThan(CROWN - 0.4);
+    expect(WELL.floor).toBeLessThan(CROWN - 0.3);
     // only one car of a train has them
     const all = leaves(DESIGNS.get(ID)!.build({ unit: "train", cars: "6" }).sourceTree("x", "x").root).filter((n) => n.id.includes("pantograph-wells") && n.material === "wellDark");
     const wells = middle.filter((n) => n.id.includes("pantograph-wells") && n.material === "wellDark");

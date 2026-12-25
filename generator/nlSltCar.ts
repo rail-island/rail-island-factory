@@ -122,11 +122,11 @@ function roofField(m: MeshBuilder, b: SliceBody, X: At, s: number, mat: string, 
 }
 
 /** The blue arc's rear end by height: it narrows along the roof's edge to a point 8.4 m behind the tip. */
-const ARC_END: Pt[] = [[SHOULDER, 8.4], [3.95, 7.3], [4.1, 6.5], [4.19, 5.3], [4.26, 4.5], [4.28, JOIN]];
+const ARC_END: Pt[] = [[SHOULDER, 8.4], [3.909, 7.3], [4.028, 6.5], [4.099, 5.3], [4.154, 4.5], [4.17, JOIN]];
 const lerp = (t: readonly Pt[], y: number): number => { for (let i = 1; i < t.length; i++) if (y <= t[i]![0]) { const [p, q] = [t[i - 1]!, t[i]!]; return p[1] + ((q[1] - p[1]) * (y - p[0])) / (q[0] - p[0]); } return t[t.length - 1]![1]; };
 
 /** The dark wells at an intermediate car's ends (nlSlt.ts `reshape`): their span from the joint and their floor. */
-export const WELL = { d: [0.5, 2.6] as const, floor: 3.86 };
+export const WELL = { d: [0.5, 2.6] as const, floor: 3.84 };
 /** The shell of the pantograph car: its crown lowered over the wells at both ends. */
 export function wells(b: SliceBody): SliceBody {
   const [a, e] = [WELL.d[0] - GAP, WELL.d[1] - GAP], L = b.length, r = 0.02;
@@ -142,24 +142,24 @@ export function wells(b: SliceBody): SliceBody {
 export function roof(m: MeshBuilder, b: SliceBody, X: At, end: boolean): void {
   const L = b.length;
   m.scope("blue arc", () => {
-    if (end) for (const s of [1, -1]) roofField(m, b, X, s, "blue", () => -0.06, (y) => lerp(ARC_END, y) - JOIN, SHOULDER, 4.28, 0.004, ARC_END.map((p) => p[0]));
+    if (end) for (const s of [1, -1]) roofField(m, b, X, s, "blue", () => -0.06, (y) => lerp(ARC_END, y) - JOIN, SHOULDER, 4.17, 0.004, ARC_END.map((p) => p[0]));
   });
   m.scope("roof grilles", () => {
     if (!end) return;
     for (const s of [1, -1]) {
       // four long slats behind the cap
-      for (let i = 0; i < 4; i++) { const y = 4.15 + i * 0.03; roofField(m, b, X, s, "grille", () => 3.22 - JOIN, () => 3.92 - JOIN, y, y + 0.016, 0.009); }
+      for (let i = 0; i < 4; i++) { const y = 4.067 + i * 0.024; roofField(m, b, X, s, "grille", () => 3.22 - JOIN, () => 3.92 - JOIN, y, y + 0.013, 0.009); }
       // four columns of three slots over the roof's edge, a single row above
       for (let k = 0; k < 4; k++) {
         const d = 4.72 + k * 0.58 - JOIN;
-        for (const y of [3.81, 3.875, 3.94]) roofField(m, b, X, s, "grille", (q) => d + (q - 3.81) * 0.5, (q) => d + 0.42 + (q - 3.81) * 0.5, y, y + 0.036, 0.009);
-        roofField(m, b, X, s, "grille", () => d + 0.18, () => d + 0.56, 4.075, 4.1, 0.009);
+        for (const y of [3.798, 3.849, 3.901]) roofField(m, b, X, s, "grille", (q) => d + (q - 3.798) * 0.63, (q) => d + 0.42 + (q - 3.798) * 0.63, y, y + 0.029, 0.009);
+        roofField(m, b, X, s, "grille", () => d + 0.18, () => d + 0.56, 4.008, 4.028, 0.009);
       }
     }
   });
   m.scope("roof seams", () => {
     // the panels' joints across the roof
-    for (const s of [1, -1]) for (const d of end ? [3.1 - JOIN, 4.02 - JOIN, 9.0 - JOIN, 13.6 - JOIN] : [4.4, L / 2, L - 4.4]) roofField(m, b, X, s, "seamGrey", () => d, () => d + 0.016, SHOULDER, 4.3, 0.012);
+    for (const s of [1, -1]) for (const d of end ? [3.1 - JOIN, 4.02 - JOIN, 9.0 - JOIN, 13.6 - JOIN] : [4.4, L / 2, L - 4.4]) roofField(m, b, X, s, "seamGrey", () => d, () => d + 0.016, SHOULDER, 4.186, 0.012);
   });
   if (!end && b.C((WELL.d[0] + WELL.d[1]) / 2 - GAP) < 4) m.scope("pantograph wells", () => {
     for (const [p, q] of [[WELL.d[0] - GAP, WELL.d[1] - GAP], [L - WELL.d[1] + GAP, L - WELL.d[0] + GAP]] as const) {
@@ -215,7 +215,7 @@ export function underfloor(m: MeshBuilder, X: At, end: boolean): void {
 export const WHEELBASE = 2.3;
 export const WHEEL_R = 0.425;
 const HALF = WHEELBASE / 2;
-const AY = WHEEL_R; // the sixteen-sided wheels stand on a corner
+const AY = WHEEL_R; // the sixteen-sided wheels stand on a flat edge at the rail head
 const TOP = 0.7;
 
 function wheelset(m: MeshBuilder, x: number, discs: boolean): void {
@@ -223,7 +223,7 @@ function wheelset(m: MeshBuilder, x: number, discs: boolean): void {
     const axle = ngon(8, 0.08, 0, x, AY);
     m.sweep("steel", "z", axle, -0.92, axle, 0.92);
     for (const s of [-1, 1]) {
-      extrude(m, "steel", "z", ngon(16, WHEEL_R, 0, x, AY), side(s, 0.665, 0.8));
+      extrude(m, "steel", "z", ngon(16, WHEEL_R / Math.cos(Math.PI / 16), Math.PI / 16, x, AY), side(s, 0.665, 0.8));
       extrude(m, "wheel", "z", ngon(12, WHEEL_R * 0.8, 0, x, AY), side(s, 0.8, 0.818));
       if (discs) extrude(m, "spring", "z", ngon(12, 0.29, 0, x, AY), side(s, 0.3, 0.4));
     }

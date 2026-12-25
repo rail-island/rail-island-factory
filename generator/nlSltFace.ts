@@ -22,9 +22,12 @@ import { block } from "./vehicleParts.ts";
 export const JOIN = 2.1;
 /** The coupling plane ahead of the tip: the coupler's head stands out of its bay. */
 export const REACH = 0.2;
-/** The roof's edge (the gutter, where the blue ends over the white) and the crown. */
+/**
+ * The roof's edge (the gutter, where the blue ends over the white) and the crown: the published 4.21 m.
+ * The cameras put the crown at 4.33 m; every height over the edge is its measured one drawn in by 0.46 / 0.58.
+ */
 export const SHOULDER = 3.75;
-export const CROWN = 4.33;
+export const CROWN = 4.21;
 /** The roof's section: a superellipse of this power from the edge to the crown. */
 export const ROOF_POWER = 3;
 /** The body's bottom, the yellow line and the blue band. */
@@ -34,13 +37,13 @@ export const BAND = { foot: 1.6, top: 3.22 } as const;
 
 /** The centre line, d by height: the bowl, the upright white front, the windscreen raked 38 degrees, the cap rounding into the roof. */
 const PROFILE: Pt[] = [
-  [0.2, 0.24], [0.27, 0.19], [0.4, 0.14], [0.6, 0.07], [0.8, 0.02], [1.1, 0], [1.75, 0], [2.1, 0.055], [2.42, 0.2], [2.9, 0.48], [3.4, 0.8], [3.8, 1.1],
-  [3.96, 1.28], [4.11, 1.47], [4.21, 1.65], [4.28, 1.85], [CROWN, JOIN],
+  [0.2, 0.24], [0.27, 0.19], [0.4, 0.14], [0.6, 0.07], [0.8, 0.02], [1.1, 0], [1.75, 0], [2.1, 0.055], [2.42, 0.2], [2.9, 0.48], [3.4, 0.8], [3.79, 1.1],
+  [3.917, 1.28], [4.036, 1.47], [4.115, 1.65], [4.17, 1.85], [CROWN, JOIN],
 ];
 /** The bowl's half widths below the body. */
 const LOWER: Pt[] = [[0.2, 0.9], [0.27, 1.04], [0.4, 1.22], [0.55, 1.32], [0.68, 1.38]];
 /** Where the flat of the face gives way to its corner. */
-const FLAT: Pt[] = [[0.2, 0.5], [0.5, 0.6], [0.8, 0.73], [1.15, 0.79], [1.5, 0.82], [2.0, 0.8], [2.43, 0.71], [3.2, 0.73], [3.85, 0.8], [4.13, 0.65], [CROWN, 0]];
+const FLAT: Pt[] = [[0.2, 0.5], [0.5, 0.6], [0.8, 0.73], [1.15, 0.79], [1.5, 0.82], [2.0, 0.8], [2.43, 0.71], [3.2, 0.73], [3.829, 0.8], [4.051, 0.65], [CROWN, 0]];
 const ZS = 1.365;
 /** The body's half width, for the corner's radius (the roof's superellipse as nlSlt.ts states it). */
 const HALF: Pt[] = [
@@ -48,11 +51,11 @@ const HALF: Pt[] = [
   ...Array.from({ length: 12 }, (_, i): Pt => { const t = ((i + 1) / 12) * (Math.PI / 2); return i === 11 ? [CROWN, 0] : [SHOULDER + (CROWN - SHOULDER) * Math.sin(t) ** (2 / ROOF_POWER), ZS * Math.cos(t) ** (2 / ROOF_POWER)]; }),
 ];
 /** The corner's depth back along the car: long at the bumper, tighter beside the windscreen. */
-const DEPTH: Pt[] = [[0.2, 0.95], [0.5, 1.14], [0.8, 1.4], [1.15, 1.27], [1.5, 1.16], [2.0, 0.9], [2.43, 0.6], [3.2, 0.55], [3.75, 0.8], [3.96, 0.6], [4.13, 0.3], [CROWN, 0.001]];
-const BULGE: Pt[] = [[0.2, 0.01], [2.0, 0.01], [2.43, 0.015], [3.2, 0.12], [3.85, 0.06], [4.13, 0.02], [CROWN, 0]];
+const DEPTH: Pt[] = [[0.2, 0.95], [0.5, 1.14], [0.8, 1.4], [1.15, 1.27], [1.5, 1.16], [2.0, 0.9], [2.43, 0.6], [3.2, 0.55], [3.75, 0.8], [3.917, 0.6], [4.051, 0.3], [CROWN, 0.001]];
+const BULGE: Pt[] = [[0.2, 0.01], [2.0, 0.01], [2.43, 0.015], [3.2, 0.12], [3.829, 0.06], [4.051, 0.02], [CROWN, 0]];
 /** The bowl's rear edge: under the cab door's front it curves forward to the foot. */
 const REAR: Pt[] = [[0.2, 1.2], [0.27, 1.5], [0.35, 1.78], [0.45, 1.98], [0.6, 2.07], [BOTTOM, JOIN], [CROWN, JOIN]];
-const ROWS: number[] = [0.2, 0.27, 0.38, 0.52, 0.65, 0.8, 0.95, 1.15, 1.35, 1.5, 1.62, 1.8, 1.95, 2.1, 2.25, 2.42, 2.65, 2.9, 3.2, 3.5, SHOULDER, 3.88, 4.01, 4.13, 4.22, 4.28, CROWN];
+const ROWS: number[] = [0.2, 0.27, 0.38, 0.52, 0.65, 0.8, 0.95, 1.15, 1.35, 1.5, 1.62, 1.8, 1.95, 2.1, 2.25, 2.42, 2.65, 2.9, 3.2, 3.5, SHOULDER, 3.853, 3.956, 4.051, 4.123, 4.17, CROWN];
 
 // ---------------------------------------------------------------------------
 // the paint's edges
@@ -65,10 +68,10 @@ const U_BACK: Pt[] = [[2.35, 0.28], [2.65, 0.5], [2.98, 0.76], [3.25, 0.98], [3.
 /** The white panel with the lamps inside the U, half width by height. */
 const PANEL: Pt[] = [[1.855, 0], [1.87, 0.34], [1.92, 0.57], [2.0, 0.685], [2.08, 0.755], [2.21, 0.82], [2.42, 0.86]];
 /** The windscreen's black border, its half width by height, and the clear glass in it. */
-const SCREEN: Pt[] = [[2.42, 0.86], [2.8, 0.905], [3.35, 0.955], [3.875, 1.005]];
-const GLASS: Pt[] = [[2.47, 0.775], [2.8, 0.825], [3.35, 0.885], [3.8, 0.935]];
+const SCREEN: Pt[] = [[2.42, 0.86], [2.8, 0.905], [3.35, 0.955], [3.849, 1.005]];
+const GLASS: Pt[] = [[2.47, 0.775], [2.8, 0.825], [3.35, 0.885], [3.79, 0.935]];
 /** The grey cap over the windscreen, half width by height: the blue runs up beside it onto the roof. */
-const CAP: Pt[] = [[3.875, 1.005], [4.08, 1.02], [4.15, 1.0], [4.215, 0.95], [4.28, 0.87], [CROWN, 0.87]];
+const CAP: Pt[] = [[3.849, 1.005], [4.012, 1.02], [4.067, 1.0], [4.119, 0.95], [4.17, 0.87], [CROWN, 0.87]];
 /** The blue band's point on the cab side, [d, y]. */
 const POINT: Pt[] = [[JOIN + 0.1, BAND.top], [2.1, BAND.top], [1.88, 3.18], [1.65, 3.115], [1.4, 3.0], [1.19, 2.85], [0.98, 2.71], [0.76, 2.49], [0.685, 2.385], [0.67, 2.325], [0.7, 2.26], [0.8, 2.16], [1.1, 1.935], [1.44, 1.73], [1.62, 1.645], [1.8, BAND.foot], [JOIN + 0.1, BAND.foot]];
 /** The open bay round the coupler, [lat, y] of its right half. */
@@ -96,7 +99,7 @@ const LAYERS: NoseLayer[] = [
   { name: "bumper", mat: "bumper", where: { y: [0.2, 1.575] }, inside: (q) => q.y < edgeAt(BUMPER, q.d) },
   { name: "blue arc", mat: "blue", where: { y: [1.75, CROWN] }, inside: (q) => q.y >= 1.75 && (q.y < 2.35 ? Math.abs(q.lat) < edgeAt(U_OUTER, q.y) : q.d < edgeAt(U_BACK, q.y)) },
   ahead("lamp panel", "white", PANEL),
-  { ...ahead("cap", "capGrey", CAP), where: { y: [3.875, CROWN] } },
+  { ...ahead("cap", "capGrey", CAP), where: { y: [3.849, CROWN] } },
   ahead("windscreen border", "black", SCREEN),
   ahead("windscreen", "cabGlass", GLASS),
   { name: "band point", mat: "blue", where: { y: [BAND.foot, BAND.top] }, inside: (q) => Math.abs(q.u) > 1 && within(q.d, q.y, POINT) },
@@ -203,7 +206,7 @@ function fittings(m: MeshBuilder, n: CabNose): void {
       m.scope("headlight", () => disc("lampHead", s * 0.565, 2.1, 0.045, 0.098, 0.01));
       m.scope("tail light", () => disc("lampTail", s * 0.565, 2.1, 0, 0.045, 0.01));
     }
-    m.scope("cap lamp", () => n.lamp(0, 4.02, 0.105, "lampHead", "socket", 14, -0.022));
+    m.scope("cap lamp", () => n.lamp(0, 3.964, 0.105, "lampHead", "socket", 14, -0.022));
   });
   m.scope("seams", () => {
     // the hood over the lamps, down the cab side to the bumper, and the bumper's upper piece
@@ -265,11 +268,11 @@ export const SLT_FACE: SeriesCabFace = {
   panes: [],
   layers: LAYERS,
   lod: {
-    profile: [[BOTTOM, 0.02], [1.1, 0], [1.75, 0], [2.42, 0.2], [3.8, 1.1], [4.11, 1.47], [CROWN, JOIN]], rows: LOD_ROWS, bulge: 0.02,
+    profile: [[BOTTOM, 0.02], [1.1, 0], [1.75, 0], [2.42, 0.2], [3.79, 1.1], [4.036, 1.47], [CROWN, JOIN]], rows: LOD_ROWS, bulge: 0.02,
     corner: [[BOTTOM, 0.65], [1.75, 0.6], [2.42, 0.68], [SHOULDER, 0.55], [CROWN, 0.02]], cornerDepth: [[BOTTOM, 1.4], [1.5, 1.16], [2.42, 0.6], [SHOULDER, 0.7], [CROWN, 0.01]],
   },
-  lodBands: [[0, 1.5, "bumper"], [1.5, 1.78, "white"], [1.78, 3.88, "blue"], [3.88, 9, "capGrey"]],
-  lodGlass: { hw: 0.92, y: [2.42, 3.87] },
+  lodBands: [[0, 1.5, "bumper"], [1.5, 1.78, "white"], [1.78, 3.853, "blue"], [3.853, 9, "capGrey"]],
+  lodGlass: { hw: 0.92, y: [2.42, 3.845] },
   lodPaint: [{ lat: [-0.8, 0.8], y: [1.9, 2.42], mat: "white" }],
   fittings,
 };
