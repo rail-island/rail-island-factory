@@ -928,6 +928,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-renfe-242f": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with its stepped red footplate, domed smokebox door, cased cylinders, inward deflectors, cast trucks and stepped tender." },
   ],
+  "proc-vehicle-renfe-252": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with its forward-leaning face, ribbed lamp boxes, an open buffer beam, coil springs and dampers." },
+  ],
   "proc-vehicle-renfe-277": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the Renfe 277 with the short tall bonnet, round-cornered windscreens, large headlamp and spoked bogies." },
     { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Replace the blue paint, which no photograph shows, with the light green of engine 7702." },
