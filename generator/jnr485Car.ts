@@ -94,7 +94,8 @@ export function drawBogie(m: MeshBuilder, xc: number): void {
     const x = xc + dx, axle = ngon(8, 0.08, 0, x, ay);
     m.sweep("steel", "z", axle, -0.9, axle, 0.9);
     for (const s of [-1, 1]) {
-      extrude(m, "steel", "z", ngon(N, R, Math.PI / N, x, ay), side(s, 0.665, 0.8));
+      // (unturned, the 18-gon stands on a flat edge at the rail head)
+      extrude(m, "steel", "z", ngon(N, R, 0, x, ay), side(s, 0.665, 0.8));
       extrude(m, "wheel", "z", ngon(14, R * 0.83, 0, x, ay), side(s, 0.8, 0.82));
       // the axlebox with its cover, the spring pots on both sides of it
       block(m, "truck", x - 0.13, x + 0.13, ay - 0.13, ay + 0.17, ...side(s, 0.86, 1.1));
