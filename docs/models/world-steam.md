@@ -1,7 +1,7 @@
 # Steam locomotives in a few measures
 
 **Covers** - the parametric steam generator (`steamEngineSpec`, `steamTenderSpec`) and the steam designs of the eight-country plan drawn with it: the layout it derives, its couplers and tenders, its guards, and the designs.
-**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts`, `generator/deSteam01Parts.ts`, `generator/deSteam01Tender.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts`, `generator/deSteamP8Parts.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
+**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts`, `generator/deSteam01Parts.ts`, `generator/deSteam01Tender.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts`, `generator/deSteamP8Parts.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs*.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
 **See also** - [steam-locomotives.md](steam-locomotives.md) (the kit), [jnr-locos.md](jnr-locos.md), [germany-trains.md](germany-trains.md)
 
 The steam kit draws a locomotive from a `LocoSpec`: boiler, chimney, domes, running
@@ -59,7 +59,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 | `proc-vehicle-dhr-b-class` | India | B | 0.66 m | none | none: a saddle tank engine (`generator/inDhrB.ts`) |
 | `proc-vehicle-cr-qj` | China | 1'E1' | 1.5 m | curled, ribbed | six axles |
 | `proc-vehicle-cr-sy` | China | 1'D1' | 1.37 m | none | four axles (narrowed rear) |
-| `proc-vehicle-cr-js` | China | 1'D1' | 1.37 m | none (its own module, `generator/cnJs.ts`; [china-trains.md](china-trains.md)) | four axles, two bogies |
+| `proc-vehicle-cr-js` | China | 1'D1' | 1.37 m | none (its own modules, `generator/cnJs*.ts`; [china-locos.md](china-locos.md)) | four axles, two bogies |
 
 The DRG 01 is not derived: `generator/deSteam01.ts` draws the engine and `deSteam01Tender.ts` its 2'2' T 32 tender
 from the dimensioned DEWAG drawing and photographs of 01 118 with its original boiler: the domed door with its
