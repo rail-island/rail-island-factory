@@ -62,7 +62,7 @@ The nose is 8.2 m long: the oval coupler cover, one slope to the canopy (the tai
 crescent under the glass, the hollow flank, the pointed apron under the cover, the cab's window at 5.1 - 5.9 m,
 the CRH swirl and letters ahead of the door at 8.3 m. The set is CRH2A-2377 (Motan 2019): a flat roof with two
 grey lines, pantographs on cars 3 and 5 of eight, the front one raised. The older drawing in `cnCrh2a.ts`
-(a cab face joining 9.2 m back) stays for the CRH2E and CRH2G, which take their body and layout from it.
+(a cab face joining 9.2 m back) stays for the CRH2G, which takes its body and layout from it; the CRH2E shares this drawing (`Crh2aNoseOwn`).
 
 ## The CRH3C's body
 

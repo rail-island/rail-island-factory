@@ -1,5 +1,5 @@
-// The older drawing of the CRH2A, kept for the CRH2E and CRH2G, which take their body, layout and (the 2E)
-// nose from it; the CRH2A itself is drawn in cnCrh2aTrain.ts.
+// The older drawing of the CRH2A, kept for the CRH2G, which takes its body and layout from it; the CRH2A
+// itself is drawn in cnCrh2aTrain.ts.
 //
 // The CRH2A (CSR Sifang, 2007; Kawasaki's Shinkansen E2-1000 built for China Railway) on the
 // series kit (shinkansen.ts), with its own measured E2 nose as a cab face (seriesCab.ts) in place

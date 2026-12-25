@@ -17,7 +17,7 @@ import { CRH380AM, crh380amLod } from "./cnCrh380am.ts";
 import { CRH6A, crh6a, crh6aLod } from "./cnCrh6a.ts";
 import { CR200J, CR200J_DESIGN, cr200j, cr200jLod } from "./cnCr200j.ts";
 import { CRH380B, crh380bTrain, crh380bTrainLod } from "./cnCrh380b.ts";
-import { CRH2E } from "./cnCrh2e.ts";
+import { CRH2E, crh2eLod } from "./cnCrh2e.ts";
 import { CR450BF, cr450bfLod } from "./cnCr450bf.ts";
 import { CR300BF } from "./cnCr300bf.ts";
 import { CR450AF, cr450afLod } from "./cnCr450af.ts";
@@ -101,7 +101,7 @@ export function crCrh6aLod(v?: ParamValues): MeshBuilder { return crh6aLod(P.c6a
 export function crCrh380b(v?: ParamValues): MeshBuilder { return crh380bTrain(P380B, v); }
 export function crCrh380bLod(v?: ParamValues): MeshBuilder { return crh380bTrainLod(P380B, v); }
 export function crCrh2e(v?: ParamValues): MeshBuilder { return buildSeries(CRH2E, P_C2E, v); }
-export function crCrh2eLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH2E, P_C2E, v); }
+export function crCrh2eLod(v?: ParamValues): MeshBuilder { return crh2eLod(P_C2E, v); }
 export function crCr450bf(v?: ParamValues): MeshBuilder { return buildSeries(CR450BF, P_BF450, v); }
 export function crCr450bfLod(v?: ParamValues): MeshBuilder { return cr450bfLod(P_BF450, v); }
 export function crCr300bf(v?: ParamValues): MeshBuilder { return buildSeries(CR300BF, P_CR300BF, v); }
