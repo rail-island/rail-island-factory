@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts` (with `es252Nose.ts`, `es252Body.ts`, `es252Under.ts`), `es269.ts`, `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `test/face-renfe-252.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -23,7 +23,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 | `proc-vehicle-renfe-592` | Renfe 592 | series, cab face, diesel (`es592.ts`) | `unit`, `cars` 2 - 3, `livery` (`regional`, `mediaDistancia`) | 23.66 / 22.9 m (70.22 m); 47 / 36 t, 120 km/h |
 | `proc-vehicle-iryo-s109` | Iryo Frecciarossa 1000 | series, own nose (`esIryoS109.ts`, `iryoNose.ts`) | `unit`, `cars` 2 - 8 | 27.6 / 24.47 m (202 m for eight); 9,800 kW, 360 km/h |
 | `proc-vehicle-renfe-354` | Renfe 354 Virgen | own lofted body, diesel (`es354.ts`) | - | B'B', 19.92 m, 80 t, 3,070 kW, 200 km/h |
-| `proc-vehicle-renfe-252` | Renfe 252 | box locomotive, own profile (`es252.ts`) | `livery` (`ave`, `mercancias`) | Bo'Bo', 20.38 m, 5,600 kW, 220 km/h |
+| `proc-vehicle-renfe-252` | Renfe 252 | measured from photographs (`es252.ts`) | `livery` (`ave`, `mercancias`) | Bo'Bo', 20.38 m, 5,600 kW, 220 km/h |
 | `proc-vehicle-renfe-269` | Renfe 269 | box locomotive, own profile (`es269.ts`) | `livery` (`taxi`, `estrella`) | B'B', 17.27 m, 3,100 kW, 140 km/h |
 | `proc-vehicle-renfe-277` | Renfe 277 | own shell, double-ended (`es277.ts`) | `livery` (`green`, `blue`) | Co'Co', 20.567 m, 120 t, 2,208 kW, 110 km/h |
 | `proc-vehicle-renfe-319` | Renfe 319 | box locomotive, hood, diesel (`es319.ts`) | `livery` (`estrella`, `mercancias`) | Co'Co', 19.50 m, 116 t, 1,500 kW, 120 km/h |
@@ -158,13 +158,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   bumper stepped out to large oblong buffer plates, blue aprons raked back over the leading wheels, bogies 11.24 m apart
   (wheelbase 3.22 m) with bare wheels. The published 3.45 m is the top of the roof's spine, which runs level from headlight
   to headlight; the cooler hump of 002, 003 and 006 came later and is not drawn. Same turned half round.
-- **252** (`es252.ts`). Siemens and Krauss-Maffei's Eurosprinter on the box kit, measured on 066
-  side-on (75 px/m) and 024 head-on: 20.38 m, 3.0 m wide, bogie centres 10.5 m. The raked face from
-  1.38 m to the windscreen (2.74 - 3.58 m, about 25 degrees), the twin top headlight, upright walls
-  to 3.44 m under a leaning cant with the machine room's panes, the raked cab side window, single
-  arms over the cab ends with the roof line. `ave` (252-003: white, graphite cap, navy line, the
-  bird and the AVE wordmark) and `mercancias` (252-024: ivory, the dark cap sweeping under the cab
-  window, two purple stripes, green roof plates). The door ports and mirrors are not drawn.
+- **252** (`es252.ts`, `es252Nose.ts`, `es252Body.ts`, `es252Under.ts`). Siemens and Krauss-Maffei's Eurosprinter,
+  redrawn through six photographs' cameras solved together: 20.38 m, 3.0 m wide, bogie centres 10.5 m. The face leans
+  forward from 1.40 m to an edge at 2.02 m, then back in one plane past the two-pane windscreen (2.62 - 3.44 m, upper
+  corners cut) to the twin top headlight; lamp boxes with ribbed inserts; an open dark beam between large buffer
+  housings; the side window right ahead of the cab door; domes higher than the machine room's roof; coil springs outside
+  the wheels. `ave` (252-003) and `mercancias` (252-024, lamps and number in one black band, a grey arch from cab to
+  cab, green domes). The side turned half round is the other side; the mirrors are drawn folded.
 - **269** (`es269.ts`). The Mitsubishi and CAF B'B' on the box kit with its own profile: 17.27 m,
   the face upright with 0.3 m corners, two windscreens wrapping round them under a brow rounding
   back into the 3.80 m roof, the top headlight between two horn covers, four round lamps low. From
