@@ -10,24 +10,23 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-ch-fo-hge44-105-1.jpg` | CH FO HGE44-105-1.JPG | https://commons.wikimedia.org/wiki/File:CH_FO_HGE44-105-1.JPG | GoodRJ | CC BY-SA 3.0 | body profile, cab front, ribbed side, FO logo, roof louvres |
-
-## Model photograph (not stored)
-
-A side view of the LGB garden-railway model of FO 101 (a maker's catalogue picture, supplied by the user in chat)
-gave the proportions; its rights lie with the maker, so the picture is not kept here. Measured on it at
-46.5 px/m (14.776 m over the couplers): the bogie pivots 7.26 m apart, the bogie wheelbase 2.96 m
-(Wikipedia: 2,980 mm), the body side 0.99 - 3.10 m above the rail, the cab front leaning back about
-0.35 m from 1.6 m to the roof, the cab side window 5.2 - 6.2 m from the centre (2.15 - 2.9 m high),
-the door 3.8 - 4.5 m, the FO logo 0.1 - 3.4 m on the half away from the door, and seven logo bars
-between the side ribs.
+| `photo-ch-fo-hge44-105-1.jpg` | CH FO HGE44-105-1.JPG | https://commons.wikimedia.org/wiki/File:CH_FO_HGE44-105-1.JPG | GoodRJ | CC BY-SA 3.0 | FO 105, the modelled unit: side, ribs, sign, number, door, grey foot |
+| `photo-sbb-historic-21-59-02-20-b-elektrische-zahnrad-und-adhosions.jpg` | SBB Historic - 21 59 02 20 b - Elektrische Zahnrad- und Adhösionslokomotive HGe4 4 II.tif | https://commons.wikimedia.org/wiki/File:SBB_Historic_-_21_59_02_20_b_-_Elektrische_Zahnrad-_und_Adh%C3%B6sionslokomotive_HGe4_4_II.tif | Schweizerische Lokomotiv- und Maschinenfabrik | CC BY-SA 4.0 | the maker's dimensioned drawing of FO 106: every length, height and position (side, end, plan) |
+| `photo-sbb-historic-21-59-02-20-a-elektrische-zahnrad-und-adhosions.jpg` | SBB Historic - 21 59 02 20 a - Elektrische Zahnrad- und Adhösionslokomotive HGe4 4 II.tif | https://commons.wikimedia.org/wiki/File:SBB_Historic_-_21_59_02_20_a_-_Elektrische_Zahnrad-_und_Adh%C3%B6sionslokomotive_HGe4_4_II.tif | Schweizerische Lokomotiv- und Maschinenfabrik | CC BY-SA 4.0 | SBB 101 962 (other paint) from above: the sunk roof, its fins, boxes and high voltage line |
+| `photo-ch-fo-hge44-105-2.jpg` | CH FO HGE44-105-2.JPG | https://commons.wikimedia.org/wiki/File:CH_FO_HGE44-105-2.JPG | GoodRJ | CC BY-SA 3.0 | FO 105 from the front: lamps, hoses, sockets, coupler, plough, number, wipers |
+| `photo-20000811k189-35a.jpg` | 20000811K189-35A.jpg | https://commons.wikimedia.org/wiki/File:20000811K189-35A.jpg | Markus Giger | CC BY-SA 4.0 | BVZ 4 (other paint): the roof boxes, the raised pantograph, the brackets |
+| `photo-ch-bvz-hge442-1.jpg` | CH BVZ HGE442-1.JPG | https://commons.wikimedia.org/wiki/File:CH_BVZ_HGE442-1.JPG | GoodRJ | CC BY-SA 3.0 | BVZ 1 (other paint) from the side: bogies, tank, battery box, roof meshes, plough from the side |
+| `photo-4-ii-105.jpg` | 4 II 105.jpg | https://commons.wikimedia.org/wiki/File:4_II_105.jpg | Kecko | CC BY 2.0 | 105 in today's MGB paint: the plough's wings, the hook and the bolted buffer plate |
+| `photo-bf-oberalppass-hge-4-4-ii-102.jpg` | Bf Oberalppass, HGe 4-4 II 102.jpg | https://commons.wikimedia.org/wiki/File:Bf_Oberalppass,_HGe_4-4_II_102.jpg | Falk2 | CC BY 3.0 | FO 102 in service with the sign and the raised rear pantograph |
 
 ## Figures
 
 | figure | value | source |
 |---|---|---|
-| length over couplers | 14,776 mm (FO / BVZ / MGB) | de.wikipedia.org "HGe 4/4 II" |
-| bogie wheelbase | 2,980 mm | de.wikipedia.org "HGe 4/4 II" |
+| length over couplers, body | 14,776 mm, 13,876 mm | the maker's drawing |
+| body width, cab roof, highest roof part | 2,683 mm, 3,379 mm, 3,939 mm | the maker's drawing |
+| bogie pivots, wheelbase, wheels | 7,360 mm, 2,980 mm, 943 mm | the maker's drawing |
 | service weight | 64 t | de.wikipedia.org "HGe 4/4 II" |
-| body | ribbed (gesickt) steel side walls without machine-room openings, three aluminium roof elements, asymmetric windscreen | de.wikipedia.org "HGe 4/4 II" |
-| running number | FO 105 (photo-ch-fo-hge44-105-1.jpg) | Commons |
+| running number | FO 105 (both photographs of it) | Commons |
+
+An LGB model picture that gave the earlier version its proportions (pivots 7.26 m apart) is superseded by the drawing.
