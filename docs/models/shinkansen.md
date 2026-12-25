@@ -103,7 +103,7 @@ combinations hashed before and after):
   `onePantograph` - one pantograph only, on the second car; `pantographsBesideEnds` - the two
   pantographs on the second and the next-to-last car, not the third and third from last (the ICE 3's
   transformer cars, `generator/deIce3.ts`); `pantographCars` - the pantograph cars of an n-car
-  train by index from the front where they differ from the rule (the CRH2E's and CRH2G's,
+  train by index from the front where they differ from the rule (the CRH2G's,
   `generator/cnCrh2a.ts`);
   `pantographSlots` - the pantograph cars of an n-car
   train and which are folded, in place of both rules (the CRH380A's cars 4 and 6, only the rear one

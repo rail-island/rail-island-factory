@@ -6,7 +6,8 @@
 //
 // The surface is a chart: d metres behind the tip and u round the section - 0 the crown, 5 the widest
 // height, 6 the joint line over the apron and the skirt. The paint is a list of convex fields in that chart
-// cut into the skin's own triangles, so no paint lies on paint.
+// cut into the skin's own triangles, so no paint lies on paint. The CRH2E's nose is the same shell with its
+// own fittings (`Crh2aNoseOwn`, cnCrh2eNose.ts).
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
@@ -118,7 +119,7 @@ const COLUMNS: readonly number[] = [0, 0.375, 0.75, 1.125, 1.5, 1.875, 2.25, 2.6
 const GRID: readonly Vec3[][] = ROWS.map((d) => COLUMNS.map((u) => nosePoint(u, d)));
 
 /** The place at (u, d) on the skin's flat facets. */
-function flat(u: number, d: number): Vec3 {
+export function flat(u: number, d: number): Vec3 {
   let i = 0, j = 0;
   while (i + 2 < ROWS.length && ROWS[i + 1]! < d) i++;
   while (j + 2 < COLUMNS.length && COLUMNS[j + 1]! < u) j++;
@@ -146,13 +147,13 @@ function frontAt(z: number, y: number): Pt {
   return [across((a + b) / 2), (a + b) / 2];
 }
 /** Points given from the side [d, y]. */
-const flank = (pts: readonly Pt[]): Pt[] => pts.map(([d, y]): Pt => flankAt(d, y));
+export const flank = (pts: readonly Pt[]): Pt[] => pts.map(([d, y]): Pt => flankAt(d, y));
 
 // ---------------------------------------------------------------------------
 // the paint's outlines [u, d]
 
 /** Points between the given ones on a smooth curve through them. */
-function curve(pts: readonly Pt[], n = 3): Pt[] {
+export function curve(pts: readonly Pt[], n = 3): Pt[] {
   const out: Pt[] = [];
   for (let i = 0; i + 1 < pts.length; i++) {
     const [p, a, b, q] = [pts[Math.max(0, i - 1)]!, pts[i]!, pts[i + 1]!, pts[Math.min(pts.length - 1, i + 2)]!];
@@ -171,7 +172,7 @@ function between(a: readonly Pt[], b: readonly Pt[]): Pt[][] {
   return out;
 }
 /** A line's band `w` wide to both sides. */
-function band(pts: readonly Pt[], w: number): Pt[][] {
+export function band(pts: readonly Pt[], w: number): Pt[][] {
   const out: Pt[][] = [];
   for (let i = 0; i + 1 < pts.length; i++) {
     const [a, b] = [pts[i]!, pts[i + 1]!], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, [ux, uy] = [((b[0] - a[0]) / l) * w, ((b[1] - a[1]) / l) * w];
@@ -179,7 +180,7 @@ function band(pts: readonly Pt[], w: number): Pt[][] {
   }
   return out;
 }
-const fan = (p: readonly Pt[]): Pt[][] => p.slice(1, -1).map((q, i): Pt[] => [p[0]!, q, p[i + 2]!]);
+export const fan = (p: readonly Pt[]): Pt[][] => p.slice(1, -1).map((q, i): Pt[] => [p[0]!, q, p[i + 2]!]);
 
 /** The canopy's outline from its tail forward along the blue's wavy foot to the centre line, and back along its head. */
 const BLUE: readonly Pt[] = [[2.42, 4.82], [2.56, 4.64], [2.6, 4.28], [2.42, 3.7], [2.17, 3.22], [1.95, 2.93], [1.66, 2.72], [1.15, 2.5], [0.6, 2.4], [0, 2.38]];
@@ -207,10 +208,28 @@ function shrunk(p: readonly Pt[], k: number): Pt[] {
 
 /** Where the canopy's foot and head are filled from (d). */
 const MID = 3.9;
-interface Field { mat: string; parts: Pt[][] }
+export interface Field { mat: string; parts: Pt[][] }
+
+/** Another train's fittings on the same shell. */
+export interface Crh2aNoseOwn {
+  /** Its paint in place of the cab's side window, over everything else. */
+  fields: Field[];
+  /** The blue's foot under the canopy, from its tail to the centre line. */
+  blue: readonly Pt[];
+  /** The d of the CRH letters' end toward the tip, the number and the d of its two ends (rear, front). */
+  markAt: number;
+  number: string;
+  numberAt: Pt;
+  /** The marks low on the flank and the hatch by the door, as triangles [d, y], in place of the CRH2A's. */
+  marks: ReadonlyArray<{ mat: string; pts: readonly Pt[] }>;
+  /** The marks [paint, d0, d1, y0, y1] on the skirt behind the bogie, in place of the CRH2A's louvre. */
+  skirt: ReadonlyArray<readonly [string, number, number, number, number]>;
+  /** What stands on the flanks (side s). */
+  details?: (m: MeshBuilder, X: At, s: number) => void;
+}
 
 /** The nose's paint, the first field over the later ones. */
-function fieldsOf(): Field[] {
+function fieldsOf(own?: Crh2aNoseOwn): Field[] {
   /** The area between a line ending on the centre line and the centre line. */
   const toCentre = (line: readonly Pt[]): Pt[][] => between(line, line.map((q): Pt => [0, q[1]]));
   /** A disc of radius r (metres) round a place on the strip, z out from the centre. */
@@ -228,6 +247,7 @@ function fieldsOf(): Field[] {
   };
   const pane = curve([...WINDOW, WINDOW[0]!], 1).slice(0, -1);
   return [
+    ...(own?.fields ?? []),
     { mat: "joint", parts: band(curve(SEAM, 3), 0.012) },
     { mat: "lampTail", parts: [...disc(0.94, 4.03, 0.07), ...disc(0.87, 4.01, 0.05)] },
     { mat: "lampHead", parts: [...disc(0.28, 3.95, 0.085), ...disc(0.59, 3.97, 0.085)] },
@@ -237,9 +257,8 @@ function fieldsOf(): Field[] {
     // the glass between its rim and the blue: the tail's lines meet there
     { mat: "screenGlass", parts: canopy(curve(SILL), head.map(([u, d]): Pt => [u * 0.985, d - 0.035])) },
     { mat: "rim", parts: canopy([head[0]!, ...curve(SILL)], head) },
-    { mat: "blue", parts: canopy(curve(BLUE), head) },
-    { mat: "cabGlass", parts: fan(flank(shrunk(pane, 0.028))) },
-    { mat: "rim", parts: fan(flank(pane)) },
+    { mat: "blue", parts: canopy(own ? curve(own.blue, 2) : curve(BLUE), head) },
+    ...(own ? [] : [{ mat: "cabGlass", parts: fan(flank(shrunk(pane, 0.028))) }, { mat: "rim", parts: fan(flank(pane)) }]),
     { mat: "stripe", parts: between(flank(curve(STRIPE_TOP, 4)), flank(curve(STRIPE_FOOT, 4))) },
   ];
 }
@@ -300,8 +319,8 @@ function joined(pieces: readonly Pt[][]): Pt[][] {
 const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (u: Vec3, v: Vec3): Vec3 => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
 
-function skin(m: MeshBuilder, X: At): void {
-  const fields = fieldsOf().map((f) => ({
+function skin(m: MeshBuilder, X: At, own?: Crh2aNoseOwn): void {
+  const fields = fieldsOf(own).map((f) => ({
     mat: f.mat,
     parts: f.parts.map((p) => {
       const poly = areaOf(p) < 0 ? [...p].reverse() : p, [us, ds] = [poly.map((q) => q[0]), poly.map((q) => q[1])];
@@ -388,7 +407,7 @@ const EYE = 0.64, SHELL = 0.04;
 /** The skirt's half width under the joint line. */
 const hem = (d: number, y: number): number => (FOOT_HALF(Math.min(d, JOIN)) * K * edgeAt(HEM_UP, Math.min(BODY.B, y))) / HEM[0]![1];
 
-function underside(m: MeshBuilder, X: At): void {
+function underside(m: MeshBuilder, X: At, own?: Crh2aNoseOwn): void {
   const e = Math.sign(X(0) - X(1));
   const quad = (mat: string, a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3): void => m.facets(mat, [a, b, c, a, c, d], n);
   const at = (d: number, y: number, s: number, t = 0): Vec3 => [X(d), y, s * (hem(d, y) - t)];
@@ -443,6 +462,8 @@ function underside(m: MeshBuilder, X: At): void {
       for (let k = 0; k + 1 < line.length; k++) quad("joint", j(line[k]!, 0.002), j(line[k + 1]!, 0.002), j(line[k + 1]!, 0.012), j(line[k]!, 0.012), [0, 0, s]);
       for (const d of [4.22, 6.4]) mark("seam", d, d + 0.012, 0.65, 0.86);
       for (const d of [4.4, 5.0, 5.6, 6.2, 6.6, 7.1, 7.6, 8.05]) mark("slot", d - 0.014, d + 0.014, 0.81, 0.836);
+      // another train's own marks there
+      if (own) { for (const [mat, a, b, y0, y1] of own.skirt) mark(mat, a, b, y0, y1); continue; }
       // the louvre behind the bogie
       mark("slot", 6.72, 7.86, 0.43, 0.7);
       for (let k = 0; k < 8; k++) { const y = 0.44 + k * 0.032, v = (d: number, h: number): Vec3 => at(d, h, s, -0.011); quad("louvre", v(6.74, y), v(7.84, y), v(7.84, y + 0.017), v(6.74, y + 0.017), [0, 0, s]); }
@@ -462,7 +483,7 @@ function underside(m: MeshBuilder, X: At): void {
 // what stands on the skin
 
 /** A place `proud` off the surface at (u, d) on side s. */
-function off(X: At, [u, d]: Pt, s: number, proud: number): Vec3 {
+export function off(X: At, [u, d]: Pt, s: number, proud: number): Vec3 {
   const h = 0.02, p = flat(u, d), [a, b, c, f] = [nosePoint(Math.max(0, u - h), d), nosePoint(Math.min(6, u + h), d), nosePoint(u, Math.max(0, d - h)), nosePoint(u, Math.min(JOIN, d + h))];
   const n = cross(sub(b, a), sub(f, c)), l = Math.hypot(n[0], n[1], n[2]) || 1;
   // [d, y, z] is the world's frame turned over, so the chart's turn points out as it stands
@@ -504,7 +525,7 @@ function swirl(): Pt[] {
   return out;
 }
 
-function details(m: MeshBuilder, X: At): void {
+function details(m: MeshBuilder, X: At, own?: Crh2aNoseOwn): void {
   const e = Math.sign(X(0) - X(1));
   m.scope("cover split", () => {
     const ds = ROWS.filter((d) => d <= 0.36);
@@ -541,12 +562,13 @@ function details(m: MeshBuilder, X: At): void {
   m.scope("CRH mark", () => {
     for (const s of [1, -1]) {
       // seen from outside the +Z side reads toward the nose
-      const run = s * e > 0, h = 0.35, y0 = 2.19, d0 = 6.99;
-      const put = (mat: string, pts: readonly Pt[]): void => m.facets(mat, flank(pts).map((q) => off(X, q, s, 0.007)), [0, 0, s]);
+      const run = s * e > 0, h = 0.35, y0 = 2.19, d0 = own?.markAt ?? 6.99;
+      const put = (mat: string, pts: readonly Pt[]): void => m.facets(mat, flank(pts).map((q) => off(X, q, s, own ? 0.013 : 0.007)), [0, 0, s]);
       // the swirl leads the letters toward the nose on both sides; the letters read from their own left
       put("lettering", boldCrh().map(([u, v]): Pt => [run ? d0 + (2.92 - u * 1.098) * h : d0 + u * 1.098 * h, y0 + v * h]));
       put("stripe", swirl().map(([u, v]): Pt => [d0 - 0.13 - (u - 3.36) * 0.94 * h, y0 + v * 0.93 * h]));
-      put("lettering", strokeText("CRH2A-2377", run ? 7.21 : 6.35, 1.42, 0.125, 0.062, 0.03, run, 0.017).map((q): Pt => [q[0], q[1]]));
+      put("lettering", strokeText(own?.number ?? "CRH2A-2377", run ? own?.numberAt[0] ?? 7.21 : own?.numberAt[1] ?? 6.35, 1.42, 0.125, 0.062, 0.03, run, 0.017).map((q): Pt => [q[0], q[1]]));
+      if (own) { for (const q of own.marks) put(q.mat, q.pts); continue; }
       // the hatch behind the number, the jacking point's mark
       const [a, b, y1, y2] = [7.57, 7.98, 1.43, 1.66], t = 0.007;
       for (const [p, q, y3, y4] of [[a, b, y1, y1 + t], [a, b, y2 - t, y2], [a, a + t, y1 + t, y2 - t], [b - t, b, y1 + t, y2 - t]] as Array<[number, number, number, number]>) put("seam", [[p, y3], [q, y3], [q, y4], [p, y3], [q, y4], [p, y4]]);
@@ -556,12 +578,13 @@ function details(m: MeshBuilder, X: At): void {
   });
 }
 
-/** The nose from its tip to the seam, X the place of d behind the tip. */
-export function drawCrh2aNose(m: MeshBuilder, X: At): void {
+/** The nose from its tip to the seam, X the place of d behind the tip; `own` another train's fittings on it. */
+export function drawCrh2aNose(m: MeshBuilder, X: At, own?: Crh2aNoseOwn): void {
   m.scope("nose", () => {
-    m.scope("skin", () => skin(m, X));
-    underside(m, X);
-    details(m, X);
+    m.scope("skin", () => skin(m, X, own));
+    underside(m, X, own);
+    details(m, X, own);
+    if (own?.details) m.scope("own details", () => { for (const s of [1, -1]) own.details!(m, X, s); });
   });
 }
 

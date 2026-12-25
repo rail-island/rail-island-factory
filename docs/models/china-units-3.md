@@ -1,7 +1,7 @@
 # China's units: bodies (3)
 
 **Covers** - how ten more of China's multiple units are drawn, measured from their photographs: the CRH1A and CRH1E, the CRH2E sleeper and the CRH2G, the CRH3A, the CRH5G, the CRH6F, the two power-car trains of around 2000, the DJJ1 "Blue Arrow" and the DJJ2 "China Star", and the CRH380AM-0204 test train - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh1eNose.ts`, `generator/cnCrh1eCar.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCrh1a.ts`, `generator/cnCrh1e.ts`, `generator/cnCrh1eNose.ts`, `generator/cnCrh1eCar.ts`, `generator/cnCrh2e.ts`, `generator/cnCrh2eNose.ts`, `generator/cnCrh2eCar.ts`, `test/face-cr-crh2e.test.ts`, `generator/cnCrh2g.ts`, `generator/cnCrh3a.ts`, `generator/cnCrh5g.ts`, `generator/cnCrh5gNose.ts`, `generator/cnCrh5gCar.ts`, `generator/cnCrh6f*.ts`, `generator/cnBlueArrow.ts`, `generator/cnChinaStar.ts`, `generator/cnCrh380am.ts`, `generator/cnCrh380amNose.ts`, `generator/cnCrh380amCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units, among them the CRH2A, CRH5A and CR200J these build on), [china-units-2.md](china-units-2.md) (the CR300, CR450 and CRH380B/CL/D), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CRH1A's body
@@ -52,41 +52,13 @@ Triangles: end car 14,923, sleeper 9,296, distant 98 / 90. `test/cnCrh1eNose.tes
 
 ## The CRH2E's body
 
-`generator/cnCrh2e.ts`, measured on `assets/cr-crh2e/` (SOURCES.md): CRH2E-2132 nearly side-on (a projective
-fit through the tip, the joint 25.7 m back and the second car's windows at 2.0 m), a soft sleeper of
-CRH2E-2134 square to the camera (46 px/m), CRH2E-2122 and 2127 for the other side and the front. The
-first-generation sleeper (CRH2E-2121 to 2140, first batch 2121 - 2126 as CRH2-121E to 126E, 2008) with the
-E2-1000 nose; not the CRH2E "NG" (2461 - 2465) with the CRH2G's nose. Heights over the rail, d behind the tip.
-
-- **Cars.** As the CRH2A: end car 25.7 m, intermediate cars 25.0 m, 3.7 m high, drawn 3.27 m wide (3.38 m
-  real). The real set has 16 cars (Tc M M Tp / T M M T / T M M T / Tp M M Tc: two ZE seat cars at the
-  ends, 13 WR soft sleepers, a dining car); the kit offers 2 - 8 cars (at most eight): the seat car at
-  each end and sleepers between. The dining car (car 8, a ZEC on later sets) is not drawn.
-- **The nose** is the older CRH2A cab face (`cnCrh2a.ts`, the oval cover, canopy and blue foot) with the
-  CRH2B/2E's own fittings: the "phoenix eye" lamp on each flank of the bonnet, a dark almond with a pale
-  lens rising toward the rear from 1.74 m up 1.25 m back to 1.97 m up 2.25 m back; no cab side window -
-  the crew door (8.15 - 8.8 m, 1.3 - 3.12 m, a window high in it) stands on the face's cab side ahead of
-  the passenger door (9.45 - 10.35 m), drawn as thin strips a few millimetres off the face (`crewDoor`:
-  as face paint its edges would cost about 2,500 triangles).
-- **Livery** (CRH2E-2122): white; the blue band 1.80 - 1.96 m under the windows, its top edge falling to a
-  point at its foot 5.2 m behind the tip, under the CRH mark (full height from 7.0 m), the band level
-  across both doors. The CRH mark and the "Hexie Hao" characters are not drawn.
-- **Seat car (end car)**: behind the doors five windows 1.5 m wide at a 1.92 m pitch from 11.35 m and a
-  short one (20.93 - 21.7 m), the rear 4 m blank; a destination display over the first window. Windows
-  2.0 - 2.68 m with rounded corners (0.08 m).
-- **Soft sleeper (intermediate car)**: one door, at its rear end; a display high over the first window
-  behind it; ten compartment windows 1.22 m wide at a 1.99 m pitch, the first 2.52 m from the rear
-  coupling plane, a short window (0.72 m) at the front end. Both sides were measured (compartment and
-  corridor sides): they show the same ten windows at the same pitch within the photographs' accuracy,
-  so both are drawn alike.
-- **Running gear and underside**: the CRH2A's bogies (17.5 m centres, 2.5 m wheelbase); light grey skirt
-  panels between the bogies down to 0.3 m with four dark grilles a side (over the CRH2A's dark box).
-- **Roof**: the CRH2A's row of equipment covers on the end car; single-arm pantographs on the
-  E2-1000's dish on the Tp cars - in eight cars the fourth and fifth (cars 4 and 13 of sixteen), at
-  the kit's spot 1.5 m ahead of the rear bogie (the real car 4's stands nearer its front).
-- **Figures**: 9,600 kW for sixteen cars (8M8T, 300 kW motors) given as 600 kW a car, so the 8-car model
-  train has 4,800 kW; 250 km/h; 46 t end car, 45 t sleeper (estimated, no published car weights found).
-  Seats: 55 in a seat car, 40 berths in a sleeper.
+The first CRH2E (2121 - 2140, 2008; the set CRH2E-2122), not the train of 2015 - 2017 (2461 on) with the CRH2G's nose.
+`generator/cnCrh2e.ts` stands on the redrawn CRH2A (china-units.md): the same shell, skirts to 0.32 m, bogies and stripe.
+Its own (`cnCrh2eNose.ts`, `cnCrh2eCar.ts`; heights over the rail, d behind the tip): the lamp eyes 1.0 - 2.05 m back, a
+crew door at 7.12 - 7.76 m with grab rails instead of the cab window, the CRH mark ahead of it, the passenger door at
+8.53 m, five large windows and a short one (a narrow one more on 2122's right side), the grey equipment cover on the end
+car's roof (6.3 - 22.2 m), sleepers with one door and ten compartment windows, black damper boxes over the joints.
+Pantographs on the fourth car from either end, the leading one raised. 16 cars in reality, at most eight here: 9,600 kW given as 600 kW a car; 46 t and 45 t are estimated.
 
 ## The CRH2G's body
 

@@ -1,8 +1,8 @@
 // The CRH2A (CSR Sifang, 2007 - 2016; Kawasaki's Shinkansen E2-1000 built for China Railway) on the series
 // kit (shinkansen.ts) with a nose of its own (cnCrh2aNose.ts) and its own skirts, windows, doors, roof and
 // bogies (cnCrh2aCar.ts); the paint and the train here. Measured on the photographs in assets/cr-crh2a/
-// (SOURCES.md); see docs/models/china-units.md, "The CRH2A's body". The CRH2E and CRH2G stand on the older
-// drawing in cnCrh2a.ts.
+// (SOURCES.md); see docs/models/china-units.md, "The CRH2A's body". The CRH2E (cnCrh2e.ts) shares
+// this drawing, the CRH2G stands on the older one in cnCrh2a.ts.
 // Published: end car 25.7 m, intermediate cars 25 m, 3.38 m wide (drawn 3.26 m in the gauge), 3.7 m high,
 // bogie centres 17.5 m, 2.5 m wheelbase, 860 mm wheels.
 
@@ -19,23 +19,25 @@ const { W, Y, S, C, lean, B, A } = BODY;
 /** The skirt's foot. */
 const FOOT = HEM[3]![0];
 
+const drawNose = (m: MeshBuilder, X: (d: number) => number): void => drawCrh2aNose(m, X);
+
 /**
  * The nose stands where the kit puts a cab face: the face itself is left open (a flat plane at the
  * join, all of it a hole) and draws the nose as its fitting. The distant model keeps a face of its own.
  */
-const FACE: SeriesCabFace = {
+export const crh2aFace = (draw: typeof drawNose): SeriesCabFace => ({
   dJoin: JOIN, dSide: JOIN, first: JOIN + 1.0, reach: 0, roofFrom: 9, cols: [1, 1, 1, 1],
   profile: [[B, JOIN], [C, JOIN]], corner: [[B, 0.5], [C, 0.5]], rows: [B, C],
   bands: () => [[0, 9, NOSE_HOLE]],
   panes: [], lodGlass: { hw: 0.7, y: [2.66, 3.4] },
-  fittings: (m, n) => drawCrh2aNose(m, (d) => n.s.e * (n.s.xTip - d)),
+  fittings: (m, n) => draw(m, (d) => n.s.e * (n.s.xTip - d)),
   // the distant model's nose: the cover, the slope, the blue under the canopy's glass
   lodBands: [[0, 2.5, "white"], [2.5, 2.66, "stripe"], [2.66, 3.4, "rim"], [3.4, 9, "white"]],
   lod: { profile: [[FOOT, 0.7], [0.75, 0.3], [1.1, 0], [1.6, 0.3], [2.5, 2.4], [2.66, 2.8], [3.4, 4.1], [C, JOIN]], corner: [[FOOT, 0.8], [1.6, 1.0], [2.66, 0.85], [C, 1.1]], cornerDepth: [[FOOT, 3], [1.1, 3.2], [1.6, 3.3], [2.5, 3.2], [2.66, 3], [3.4, 2.2], [C, 0.02]], rows: [FOOT, 0.75, 1.1, 1.6, 2.5, 2.66, 3.4, C] },
-};
+});
 
 /** The CRH livery (CRH2A-2377, Motan 2019): white, the royal blue stripe under the windows running out in a point under the cab's window, the blue crescent under the canopy. */
-const LIVERY: ShinkansenLivery = {
+export const CRH2A_LIVERY: ShinkansenLivery = {
   title: "CRH blue", number: "CRH2A-2377",
   palette: {
     white: c("#e9ebeb", 0.35), blue: c("#1d57bd", 0.3), stripe: c("#1b449c", 0.35), rim: c("#14171b", 0.3),
@@ -53,7 +55,7 @@ const doorsOf = (doors: typeof END_DOORS): Array<[number, number, number]> => do
 
 export const CRH2A_TRAIN: ShinkansenSeries = {
   endLength: 25.7, midLength: 25.0, W, Y, S, C, lean, B, A, arc: BODY.arc, tiltSection: { wa: BODY.wa, wl: BODY.wl },
-  cabFace: FACE, nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0],
+  cabFace: crh2aFace(drawNose), nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0],
   windows: [[WINDOW_Y[0], WINDOW_Y[1]]], windowW: 1.51, pitch: 1.95, windowCornerR: 0.1, door: [DOOR_Y[0], DOOR_Y[1], 2.44, 3.0], doorW: 0.84, doorGlassW: 0.4, doorGlassR: 0.11,
   layout: { end: { doors: doorsOf(END_DOORS), windows: [...END_WINDOWS] }, middle: { doors: doorsOf(MID_DOORS), windows: [...MID_WINDOWS] } },
   bogieCentres: 17.5, endBogies: [NOSE_BOGIE - JOIN, NOSE_BOGIE + 17.5 - JOIN], midBogies: [3.5, MID_BODY - 3.5], wheelR: BOGIE.r, wheelbase: 2 * BOGIE.half, drawBogie, drawDoor, wholeSkirt: true,
@@ -61,16 +63,17 @@ export const CRH2A_TRAIN: ShinkansenSeries = {
   jointShroudProfile: [[1.52, 0.9], [1.57, 1.45], [1.5, 3.0], [1.41, 3.28], [1.13, 3.49], [0.6, 3.61], [0, 3.64], [-0.6, 3.61], [-1.13, 3.49], [-1.41, 3.28], [-1.5, 3.0], [-1.57, 1.45], [-1.52, 0.9]],
   // single-arm pantographs near the rear end of the fourth and sixth cars counted from the other end, the
   // front one raised (CRH2A-2377, Motan), the knee toward the joint
-  pantographSlots: (n) => (n <= 3 ? [{ k: 1 }] : [{ k: 2 }, { k: n === 8 ? 4 : n - 3, lowered: true }]), pantographAt: MID_BODY - 2.3, pantographSeat: C + 0.12, pantographFittings: pantographGear,
+  pantographSlots: (n) => (n <= 3 ? [{ k: 1 }] : [{ k: 2 }, { k: n === 8 ? 4 : n - 3, lowered: true }]), pantographAt: MID_BODY - 2.3, pantographSeat: C + 0.12, pantographFittings: (m, x, top) => pantographGear(m, x, top),
   numberAt: [7.8, 1.42, 0.09],
-  liveries: { crh: LIVERY },
+  liveries: { crh: CRH2A_LIVERY },
   fittings: (m, _b, X, car) => carFittings(m, X, car),
   weight: { end: 46, middle: 44 }, power: 1050, maxspeed: 250,
 };
 
 /** The distant model: its section goes down to the skirts' foot, over the bogies; the bellows a plain outline. */
-const DISTANT: ShinkansenSeries = {
-  ...CRH2A_TRAIN, jointShroudProfile: [[1.45, 0.5], [1.5, 3.0], [0.9, 3.55], [-0.9, 3.55], [-1.5, 3.0], [-1.45, 0.5]],
+export const crh2aDistant = (s: ShinkansenSeries): ShinkansenSeries => ({
+  ...s, jointShroudProfile: [[1.45, 0.5], [1.5, 3.0], [0.9, 3.55], [-0.9, 3.55], [-1.5, 3.0], [-1.45, 0.5]],
   B: FOOT, A: HEM[1]![0], tiltSection: { wa: HEM[1]![1] / W, wl: HEM[3]![1] / W },
-};
+});
+const DISTANT = crh2aDistant(CRH2A_TRAIN);
 export const crh2aLod = (params: readonly ParamSpec[], v?: ParamValues): MeshBuilder => buildSeriesLod(DISTANT, params, v);

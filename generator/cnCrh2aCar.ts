@@ -30,7 +30,7 @@ const foldAt = (i: number): Pt => {
 };
 
 /** A convex polygon [d, y] painted on side s, `proud` off it, cut where the side folds; `inward` seen from inside the skirt. */
-function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004, inward = false): void {
+export function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004, inward = false): void {
   for (let i = 0; i + 1 < SIDE.length; i++) {
     const [[y0, z0], [y1, z1]] = [SIDE[i]!, SIDE[i + 1]!];
     let p: Pt[] = [...poly];
@@ -54,7 +54,7 @@ function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[
     if (pts.length) m.facets(mat, pts, inward ? [0, -ny, -s * nz] : [0, ny, s * nz]);
   }
 }
-const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
+export const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
 const zAt = (y: number): number => edgeAt(SIDE, y);
 // ---------------------------------------------------------------------------
 // layout (body d)
@@ -88,7 +88,7 @@ const BOX: Pt = [-2.02, 2.02];
 // skirts
 
 /** The skirts along a car, their openings over the bogies, the bogies' boxes, the floor between them, the ends. */
-function skirts(m: MeshBuilder, X: At, length: number, bogies: readonly number[], end: boolean): void {
+export function skirts(m: MeshBuilder, X: At, length: number, bogies: readonly number[], end: boolean): void {
   const e = Math.sign(X(0) - X(1)), T = 0.045, z = HEM[3]![1], rows = [HEM[3]!, HEM[2]!, HEM[1]!, HEM[0]!];
   const wall = (d: number, w: number): void => {
     for (let k = 0; k + 1 < rows.length; k++) {
@@ -160,7 +160,7 @@ function skirtMarks(m: MeshBuilder, X: At, s: number, end: boolean, length: numb
 // the sides' fittings
 
 /** A frame with rounded corners, from its outline grown by `o` to its outline grown by `i`. */
-function frame(m: MeshBuilder, X: At, s: number, mat: string, box: readonly [number, number, number, number], r: number, o: number, i: number, proud: number): void {
+export function frame(m: MeshBuilder, X: At, s: number, mat: string, box: readonly [number, number, number, number], r: number, o: number, i: number, proud: number): void {
   const n = 4, [a, b, y0, y1] = box;
   const ring = (g: number): Pt[] => {
     const q = r + g, out: Pt[] = [];
@@ -207,8 +207,8 @@ export function drawDoor(m: MeshBuilder, b: SliceBody, X: At, s: number, d0: num
   return true;
 }
 
-/** "Hexie hao" in a line reading from outside, its middle at d, its foot at y. */
-function hexie(m: MeshBuilder, X: At, s: number, d: number, y: number): void {
+/** "Hexie hao" in a line reading from outside, its middle at d, its foot at y, the railway's emblem c along it. */
+export function hexie(m: MeshBuilder, X: At, s: number, d: number, y: number, c = 1.6): void {
   const run = s * Math.sign(X(0) - X(1)) > 0 ? -1 : 1, h = 0.37, w = 0.47, t = 0.024;
   const put = (q: readonly Pt[]): void => paint(m, X, s, "lettering", q.map((p): Pt => [d + run * p[0], p[1]]), 0.006);
   HEXIE.forEach((glyph, i) => { for (const line of glyph) for (let k = 0; k + 1 < line.length; k++) {
@@ -217,7 +217,7 @@ function hexie(m: MeshBuilder, X: At, s: number, d: number, y: number): void {
     put([[a[0] - ux * 0.6 + uy, a[1] - uy * 0.6 - ux], [b[0] + ux * 0.6 + uy, b[1] + uy * 0.6 - ux], [b[0] + ux * 0.6 - uy, b[1] + uy * 0.6 + ux], [a[0] - ux * 0.6 - uy, a[1] - uy * 0.6 + ux]]);
   } });
   // the railway's round emblem after them: an open ring over the rail's section
-  const n = 14, c = 1.6, at = (r: number, i: number): Pt => { const a = -0.62 + (i / n) * (Math.PI + 1.24); return [c + r * Math.cos(a), y + 0.19 + r * Math.sin(a)]; };
+  const n = 14, at = (r: number, i: number): Pt => { const a = -0.62 + (i / n) * (Math.PI + 1.24); return [c + r * Math.cos(a), y + 0.19 + r * Math.sin(a)]; };
   for (let i = 0; i < n; i++) put([at(0.165, i), at(0.125, i), at(0.125, i + 1), at(0.165, i + 1)]);
   for (const [hw, y0, y1] of [[0.065, 0.17, 0.21], [0.02, 0.05, 0.17], [0.1, 0.01, 0.05]] as Array<[number, number, number]>) put(rect(c - hw, c + hw, y + y0, y + y1));
 }
@@ -275,7 +275,7 @@ function roof(m: MeshBuilder, X: At, end: boolean, length: number, gear: boolean
 }
 
 /** The pantograph's gear on its car (x its middle, its knee toward the joint): the pale equipment base, the red insulators, the cable down to the joint and the white dome ahead of it. */
-export function pantographGear(m: MeshBuilder, x: number, C: number): void {
+export function pantographGear(m: MeshBuilder, x: number, C: number, dome = true): void {
   const post = (px: number, z: number, y0: number, h: number): void => {
     m.rod("insulator", [px, y0, z], [px, y0 + h, z], 0.045, 6);
     const n = Math.max(2, Math.round(h / 0.09));
@@ -291,8 +291,25 @@ export function pantographGear(m: MeshBuilder, x: number, C: number): void {
   m.rod("busbar", [x + 1.4, C + 0.16, 0.72], [x + 3.2, C + 0.16, 0.72], 0.014, 5);
   for (const dx of [1.4, 2.3, 3.2]) m.rod("busbar", [x + dx, C - 0.12, 0.72], [x + dx, C + 0.16, 0.72], 0.014, 5);
   block(m, "bogieFrame", x + 1.75, x + 2.6, C - 0.06, C + 0.2, -0.45, 0.35);
+  if (!dome) return;
   m.loft("white", ngon(12, 0.3, 0, x + 4.6, 0), C - 0.05, ngon(12, 0.2, 0, x + 4.6, 0), C + 0.26, false);
   m.loft("white", ngon(12, 0.2, 0, x + 4.6, 0), C + 0.26, ngon(12, 0.07, 0, x + 4.6, 0), C + 0.36, true);
+}
+
+/** The end walls and what stands in the gaps between the cars; `boxes` the damper boxes at the sides. */
+export function joints(m: MeshBuilder, X: At, car: { end: boolean; length: number }, boxes = true): void {
+  // the joint's lower half under the bellows: a dark gangway floor with a damper box at each side
+  m.scope("joints", () => {
+    for (const [d, w] of (car.end ? [[car.length, 1]] : [[0, -1], [car.length, 1]]) as Pt[]) {
+      const [a, b] = [X(d), X(d + w * 0.245)], [x0, x1] = [Math.min(a, b), Math.max(a, b)];
+      block(m, "under", x0, x1, 0.42, 0.86, -1.1, 1.1);
+      if (boxes) for (const s of [1, -1]) block(m, "slot", x0, x1, 0.7, 0.95, ...side(s, 1.28, 1.52));
+      // the end wall's sliding door with its pane, inside the gangway's frame
+      const [y0, y1] = [X(d + w * 0.002), X(d + w * 0.03)], [z0, z1] = [X(d + w * 0.031), X(d + w * 0.036)];
+      block(m, "doorEdge", Math.min(y0, y1), Math.max(y0, y1), 1.27, 3.2, -0.5, 0.5);
+      block(m, "display", Math.min(z0, z1), Math.max(z0, z1), 2.1, 2.95, -0.3, 0.3);
+    }
+  });
 }
 
 /** Everything a body carries besides the kit's own. */
@@ -301,18 +318,7 @@ export function carFittings(m: MeshBuilder, X: At, car: { end: boolean; length: 
   skirts(m, X, car.length, bogies, car.end);
   for (const s of [1, -1]) m.scope(s > 0 ? "right fittings" : "left fittings", () => sideFittings(m, X, s, car.end, car.length, bogies));
   m.scope("roof", () => roof(m, X, car.end, car.length, !car.end));
-  // the joint's lower half under the bellows: a dark gangway floor with a damper box at each side
-  m.scope("joints", () => {
-    for (const [d, w] of (car.end ? [[car.length, 1]] : [[0, -1], [car.length, 1]]) as Pt[]) {
-      const [a, b] = [X(d), X(d + w * 0.245)], [x0, x1] = [Math.min(a, b), Math.max(a, b)];
-      block(m, "under", x0, x1, 0.42, 0.86, -1.1, 1.1);
-      for (const s of [1, -1]) block(m, "slot", x0, x1, 0.7, 0.95, ...side(s, 1.28, 1.52));
-      // the end wall's sliding door with its pane, inside the gangway's frame
-      const [y0, y1] = [X(d + w * 0.002), X(d + w * 0.03)], [z0, z1] = [X(d + w * 0.031), X(d + w * 0.036)];
-      block(m, "doorEdge", Math.min(y0, y1), Math.max(y0, y1), 1.27, 3.2, -0.5, 0.5);
-      block(m, "display", Math.min(z0, z1), Math.max(z0, z1), 2.1, 2.95, -0.3, 0.3);
-    }
-  });
+  joints(m, X, car);
 }
 
 // ---------------------------------------------------------------------------

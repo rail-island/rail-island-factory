@@ -361,6 +361,8 @@ export interface ShinkansenSeries {
   noDoorStep?: boolean;
   /** The number stands on the end cars alone (the intermediate cars' own numbers, where drawn, are the series' `fittings`). */
   endNumberOnly?: boolean;
+  /** The series' fittings draw its cars' numbers themselves: none by the kit. */
+  ownNumbers?: true;
   /** The end car's own place of the number, in place of `numberAt` (the CRH6F's behind its cab door). */
   endNumberAt?: readonly [number, number, number];
   /**
@@ -671,7 +673,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     gap: [end ? frontGap(s, true) : GAP, twoCabs(s) ? frontGap(s, true) : GAP],
     // a Jacobs bogie's skirt cut reaches in from the joint: the cabin stops short of it
     ...(s.jacobs ? { cabin: [end ? first - 1.2 : reach - GAP + 0.05, L - (reach - GAP) - 0.05] as const } : end ? { cabin: [first - 1.2, twoCabs(s) ? L - first + 1.2 : L] as const } : {}),
-    lettering: [...(s.endNumberOnly && !end ? [] : [end && s.endNumberAt ? { text: number, d: L / 2 + s.endNumberAt[0], y: s.endNumberAt[1], h: s.endNumberAt[2], mat: "lettering" } : s.numberAt ? { text: number, d: L / 2 + s.numberAt[0], y: s.numberAt[1], h: s.numberAt[2], mat: "lettering" } : { text: number, d: L - 3.0, y: s.Y + 0.1, h: 0.1, mat: "lettering" }]), ...(end ? (l.endLettering ?? []) : [])],
+    lettering: [...((s.endNumberOnly && !end) || s.ownNumbers ? [] : [end && s.endNumberAt ? { text: number, d: L / 2 + s.endNumberAt[0], y: s.endNumberAt[1], h: s.endNumberAt[2], mat: "lettering" } : s.numberAt ? { text: number, d: L / 2 + s.numberAt[0], y: s.numberAt[1], h: s.numberAt[2], mat: "lettering" } : { text: number, d: L - 3.0, y: s.Y + 0.1, h: 0.1, mat: "lettering" }]), ...(end ? (l.endLettering ?? []) : [])],
     extras: (m, b, X) => {
       if (end && s.cabFace) {
         const f = s.cabFace, half = bodyHalf(b, 0), fp = facePaint(s, l, number);
