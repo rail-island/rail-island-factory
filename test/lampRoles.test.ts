@@ -31,6 +31,7 @@ const REDRAWN = [
   "cr-crh6a",
   "cr-crh3c",
   "db-ice3",
+  "renfe-s103",
   "ns-plan-v",
   "lu-1938-stock",
   "renfe-277",

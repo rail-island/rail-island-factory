@@ -8,7 +8,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams } from "./shinkansen.ts";
 import { TALGO_III } from "./esTalgoIii.ts";
-import { S103 } from "./esS103.ts";
+import { S103, s103Train, s103TrainLod } from "./esS103.ts";
 import { S102, s102Series } from "./esS102.ts";
 import { renfeS100, renfeS100Lod, S100, S100_PARAMS } from "./esS100.ts";
 import { S106, s106Series } from "./esS106.ts";
@@ -31,8 +31,8 @@ const P = {
   s120: seriesParams(S120), civia: seriesParams(CIVIA), r446: seriesParams(R446), r440: R440_PARAMS, r592: seriesParams(R592), s109: seriesParams(S109),
 };
 
-export function renfeS103(v?: ParamValues): MeshBuilder { return buildSeries(S103, P.s103, v); }
-export function renfeS103Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S103, P.s103, v); }
+export function renfeS103(v?: ParamValues): MeshBuilder { return s103Train(P.s103, v); }
+export function renfeS103Lod(v?: ParamValues): MeshBuilder { return s103TrainLod(P.s103, v); }
 export function renfeS102(v?: ParamValues): MeshBuilder { return buildSeries(s102Series(v), P.s102, v); }
 export function renfeS102Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(s102Series(v), P.s102, v); }
 export function renfeS106(v?: ParamValues): MeshBuilder { return buildSeries(s106Series(v), P.s106, v); }

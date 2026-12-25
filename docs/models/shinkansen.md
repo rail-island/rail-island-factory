@@ -307,7 +307,7 @@ transoms) and a skirt bottom on the centre coupler's draft gear or on the transo
 
 `seriesHelpers.ts` holds the paint, nose and flat-cab helpers, the one-colour `striped`
 livery and the Stadler bodies `flirt()` and `kiss()`. Each Velaro (ICE 3, CRH3C, AVE S-103)
-is drawn by its own module (the S-103 on the ICE 3's old cab face, `deIce3.ts`), and each Talgo by its own
+is drawn by its own module (the S-103 on the ICE 3's shell, `deIce3Nose.ts`), and each Talgo by its own
 module ([spain-trains.md](spain-trains.md)); the shared `velaro()` and `talgo()` bodies are gone.
 
 ## The 500 series

@@ -56,8 +56,8 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 
 ### Units
 
-- **ICE 3** (`deIce3Nose.ts`, `deIce3Car.ts`; paint and formation `deIce3.ts`, whose old `ICE3_FACE` only the
-  AVE S-103 still draws on). One surface over the CRH3C's chart, 2.95 m wide, measured with nine fitted cameras:
+- **ICE 3** (`deIce3Nose.ts`, `deIce3Car.ts`; paint and formation `deIce3.ts`; the AVE S-103 wears its own paint and
+  roof on this shell, `NoseOwner`). One surface over the CRH3C's chart, 2.95 m wide, measured with nine fitted cameras:
   the wide glass oval with a clear lower pane and the dashboard behind it, the collar, the lamps and louvres in one
   slanted unit, the lounge window falling in one curve to its low front point, the lip under the coupler cover.
   Doors with an oval window; louvred skirts; dome and pantograph well on the second and next-to-last car, whose

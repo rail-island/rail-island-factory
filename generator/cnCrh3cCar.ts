@@ -236,8 +236,8 @@ const DOME: ReadonlyArray<readonly [number, number, number]> = [[12.95, 0.12, 0.
 const WELL_FRONT = 18.55, WELL_END = MID_BODY - 0.12, FLOOR_Z = 1.0;
 /** The walls' top edge over the car's end [d, height]: level, with a low notch for reaching in. */
 const WALL: readonly Pt[] = [[WELL_FRONT, 4.13], [19.95, 4.12], [20.3, 3.96], [20.95, 3.96], [21.3, 4.12], [WELL_END - 0.35, 4.12], [WELL_END, 4.03]];
-/** The dome and the well behind it; `kz` its width on a narrower body whose roof is the same arc drawn in. */
-export function well(m: MeshBuilder, X: At, kz = 1): void {
+/** The dome and the well behind it; `kz` its width on a narrower body whose roof is the same arc drawn in, `shell` its paint. */
+export function well(m: MeshBuilder, X: At, kz = 1, shell = "white"): void {
   const foot = roofY(SECTION[7]![0]) - 0.04, on = (d: number, y: number, z: number): Vec3 => [X(d), y, z * kz], e = Math.sign(X(0) - X(1));
   const quad = (mat: string, a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3): void => m.facets(mat, [a, b, c, a, c, d], n);
   m.scope("dome", () => {
@@ -245,10 +245,10 @@ export function well(m: MeshBuilder, X: At, kz = 1): void {
       const [, w, h] = DOME.find((q) => Math.abs(q[0] - d) < 1e-6)!, p = SECTION[u]!, base = roofY(SECTION[7]![0] * w) - 0.04, over = (3.86 + (foot + 0.7 - 3.86) * h - base) / 0.7;
       return [d, base + p[1] * over, p[0] * w * kz];
     };
-    putSkin(m, X, cutSkin({ rows: DOME.map((q) => q[0]), cols: () => [0, 1, 2, 3, 4, 5, 6, 7], at }, "white", []), () => 3.2);
+    putSkin(m, X, cutSkin({ rows: DOME.map((q) => q[0]), cols: () => [0, 1, 2, 3, 4, 5, 6, 7], at }, shell, []), () => 3.2);
     // its rear face slopes into the well, with the camera's dark window
     const top = SECTION.slice(0, 5).map(([z, y]): Pt => [z, foot + y]), back = 19.05, face = (z: number, t: number, y: number, lift: number): Vec3 => on(WELL_FRONT + (back - WELL_FRONT) * t + lift, y, z);
-    for (const s of [1, -1]) for (let i = 0; i + 1 < top.length; i++) { const [a, b] = [top[i]!, top[i + 1]!]; quad("white", on(WELL_FRONT, a[1], s * a[0]), on(WELL_FRONT, b[1], s * b[0]), face(s * b[0], 1, WELL, 0), face(s * a[0], 1, WELL, 0), [-e, 1, 0]); }
+    for (const s of [1, -1]) for (let i = 0; i + 1 < top.length; i++) { const [a, b] = [top[i]!, top[i + 1]!]; quad(shell, on(WELL_FRONT, a[1], s * a[0]), on(WELL_FRONT, b[1], s * b[0]), face(s * b[0], 1, WELL, 0), face(s * a[0], 1, WELL, 0), [-e, 1, 0]); }
     const yAt = (t: number): number => foot + 0.7 + (WELL - foot - 0.7) * t;
     quad("louvreDark", face(-0.2, 0.3, yAt(0.3), 0.03), face(0.2, 0.3, yAt(0.3), 0.03), face(0.2, 0.62, yAt(0.62), 0.03), face(-0.2, 0.62, yAt(0.62), 0.03), [-e, 1, 0]);
   });
@@ -257,7 +257,7 @@ export function well(m: MeshBuilder, X: At, kz = 1): void {
     const f = 19.05;
     quad("wellFloor", on(f, WELL, 1.02), on(WELL_END, WELL, 1.02), on(WELL_END, WELL, -1.02), on(f, WELL, -1.02), [0, 1, 0]);
     const ez = [0, 0.4, 0.75, 1.02];
-    for (const s of [1, -1]) for (let i = 0; i + 1 < ez.length; i++) quad("white", on(WELL_END, WELL, s * ez[i]!), on(WELL_END, WELL, s * ez[i + 1]!), on(WELL_END, roofY(ez[i + 1]!) - 0.02, s * ez[i + 1]!), on(WELL_END, roofY(ez[i]!) - 0.02, s * ez[i]!), [-e, 0, 0]);
+    for (const s of [1, -1]) for (let i = 0; i + 1 < ez.length; i++) quad(shell, on(WELL_END, WELL, s * ez[i]!), on(WELL_END, WELL, s * ez[i + 1]!), on(WELL_END, roofY(ez[i + 1]!) - 0.02, s * ez[i + 1]!), on(WELL_END, roofY(ez[i]!) - 0.02, s * ez[i]!), [-e, 0, 0]);
     // the wall's outside follows the dome's section up to its top edge
     const outer = SECTION.slice(4).map(([z, y]): Pt => [z, foot + y]).reverse();
     const zAt = (y: number): number => { for (let i = 0; i + 1 < outer.length; i++) { const [a, b] = [outer[i]!, outer[i + 1]!]; if (y <= b[1] + 1e-9) return a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]); } return outer[outer.length - 1]![0]; };
@@ -266,16 +266,16 @@ export function well(m: MeshBuilder, X: At, kz = 1): void {
       for (let i = 0; i + 1 < WALL.length; i++) {
         const [a, b] = [WALL[i]!, WALL[i + 1]!], cols = [0, 0.3, 0.6, 1];
         const p = (q: Pt, k: number): Vec3 => { const y = foot + (q[1] - foot) * k; return on(q[0], y, s * zAt(y)); };
-        for (let k = 0; k + 1 < cols.length; k++) quad("white", p(a, cols[k]!), p(b, cols[k]!), p(b, cols[k + 1]!), p(a, cols[k + 1]!), [0, 0.3, s]);
+        for (let k = 0; k + 1 < cols.length; k++) quad(shell, p(a, cols[k]!), p(b, cols[k]!), p(b, cols[k + 1]!), p(a, cols[k + 1]!), [0, 0.3, s]);
         const inner = (q: Pt): Vec3 => on(q[0], q[1], s * (zAt(q[1]) - T)), low = (q: Pt): Vec3 => on(q[0], WELL, s * FLOOR_Z);
-        quad("white", p(a, 1), p(b, 1), inner(b), inner(a), [0, 1, 0]);
+        quad(shell, p(a, 1), p(b, 1), inner(b), inner(a), [0, 1, 0]);
         quad("wallInside", inner(a), inner(b), low(b), low(a), [0, 0, -s]);
       }
       // the wall's end, round its bowed outside, and down to the floor plate's end
       const q = WALL[WALL.length - 1]!, z = zAt(q[1]), z0 = ez[3]!;
       const rim: Vec3[] = [on(WELL_END, roofY(z0) - 0.02, s * z0), ...[0, 0.3, 0.6, 1].map((k): Vec3 => { const y = foot + (q[1] - foot) * k; return on(WELL_END, y, s * zAt(y)); }), on(WELL_END, q[1], s * (z - T)), on(WELL_END, WELL, s * FLOOR_Z)];
       const cap = rim.slice(0, -1).flatMap((a, i): Vec3[] => (i + 2 < rim.length ? [rim[rim.length - 1]!, a, rim[i + 1]!] : []));
-      m.facets("white", cap, [-e, 0, 0]);
+      m.facets(shell, cap, [-e, 0, 0]);
       // the joint between the dome and the walls, the dark line under their foot
       const seam = outer.map(([z0, y]): Pt => [z0, y]);
       for (let k = 0; k + 1 < seam.length; k++) { const [a, b] = [seam[k]!, seam[k + 1]!]; quad("hatchSeam", on(WELL_FRONT - 0.008, a[1], s * (a[0] + 0.004)), on(WELL_FRONT + 0.008, a[1], s * (a[0] + 0.004)), on(WELL_FRONT + 0.008, b[1] + 0.003, s * (b[0] + 0.004)), on(WELL_FRONT - 0.008, b[1] + 0.003, s * (b[0] + 0.004)), [0, 0.3, s]); }

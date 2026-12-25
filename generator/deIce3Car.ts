@@ -66,9 +66,9 @@ const SIDE: readonly Pt[] = [
   ...SKIRT_COLS.map((v): Pt => { const p = skirtAt(v, JOIN); return [v === 0 ? BODY.A - 0.002 : p[1], p[2]]; }).reverse(),
   [BODY.A, BODY.W * BODY.wa], [BODY.Y, BODY.W], [BODY.S, BODY.W * BODY.lean], ...[1, 2, 3, 4, 5, 6, 7].map(arcAt),
 ];
-const paint = (m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void => paintSide(m, X, s, mat, poly, proud, SIDE);
+export const paint = (m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void => paintSide(m, X, s, mat, poly, proud, SIDE);
 /** The roof's height z out from the middle. */
-const roofY = (z: number): number => BODY.S + (BODY.C - BODY.S) * Math.max(0, 1 - (z / (BODY.W * BODY.lean)) ** BODY.roofPower) ** (1 / BODY.roofPower);
+export const roofY = (z: number): number => BODY.S + (BODY.C - BODY.S) * Math.max(0, 1 - (z / (BODY.W * BODY.lean)) ** BODY.roofPower) ** (1 / BODY.roofPower);
 
 /** The skirt's chart place v at height y. */
 const vAt = (y: number): number => { let [a, b] = [0, 2]; for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (flat(c, 0)[1] > y) a = c; else b = c; } return (a + b) / 2; };
@@ -78,7 +78,7 @@ const BELLY_Y = 0.725;
 const CUT: readonly Pt[] = [[2.06, -1.6], [vAt(BELLY_Y), -1.6], [vAt(BELLY_Y), 2.05], [2.06, 2.05]];
 const BAY: Pt = [-1.68, 2.13];
 
-function skirts(m: MeshBuilder, X: At, length: number, trucks: readonly number[]): void {
+export function skirts(m: MeshBuilder, X: At, length: number, trucks: readonly number[]): void {
   m.scope("skirts", () => {
     const bays = trucks.map((c) => {
       const e = c < length / 2 ? 1 : -1, at = CUT.map(([v, d]): Pt => [v, c + e * d]);
@@ -100,7 +100,7 @@ function skirts(m: MeshBuilder, X: At, length: number, trucks: readonly number[]
 }
 
 /** What the skirts carry: the line under the body, the ledge's joints and fasteners, the belly's joints, its black louvres and the slits by the door. */
-function skirtMarks(m: MeshBuilder, X: At, s: number, length: number, k: { joints: readonly number[]; seams: readonly number[]; louvres: readonly Pt[]; slits: readonly number[] }): void {
+export function skirtMarks(m: MeshBuilder, X: At, s: number, length: number, k: { joints: readonly number[]; seams: readonly number[]; louvres: readonly Pt[]; slits: readonly number[] }): void {
   paint(m, X, s, "hatchSeam", rect(0, length, 0.945, 0.957), 0.005);
   for (const d of k.joints) {
     paint(m, X, s, "hatchSeam", rect(d - 0.006, d + 0.006, BELLY_Y, 0.943), 0.005);
@@ -153,7 +153,7 @@ function airUnit(m: MeshBuilder, X: At, d0: number, way = 1): void {
   });
 }
 /** The stubby aerials along the crown. */
-function aerials(m: MeshBuilder, X: At, places: readonly number[]): void {
+export function aerials(m: MeshBuilder, X: At, places: readonly number[]): void {
   m.scope("aerials", () => {
     for (const d of places) {
       m.loft("wiperArm", ngon(6, 0.08, 0, X(d), 0), BODY.C - 0.03, ngon(6, 0.035, 0, X(d), 0), BODY.C + 0.05, false);
@@ -162,7 +162,7 @@ function aerials(m: MeshBuilder, X: At, places: readonly number[]): void {
   });
 }
 /** The gutter over each door, and the leaf's head over the shoulder, on the roof's arc. */
-function gutters(m: MeshBuilder, X: At, s: number, doors: readonly Pt[]): void {
+export function gutters(m: MeshBuilder, X: At, s: number, doors: readonly Pt[]): void {
   m.scope("gutters", () => {
     for (const [a, b] of doors) {
       paint(m, X, s, "hatchSeam", rect(a - 0.25, b + 0.17, 3.555, 3.585), 0.02);
@@ -174,7 +174,7 @@ function gutters(m: MeshBuilder, X: At, s: number, doors: readonly Pt[]): void {
   });
 }
 /** The low bar of the well going on over the next car's front: the CRH3C's walls and dome, shortened. */
-const halfWell = (X: At): At => (d) => X(d > 18.55 ? MID_BODY - d : 5.725 + (18.55 - d) * 0.36);
+export const halfWell = (X: At): At => (d) => X(d > 18.55 ? MID_BODY - d : 5.725 + (18.55 - d) * 0.36);
 
 /** What a car's fittings know of it. */
 export interface Ice3Car { readonly end: boolean; readonly length: number; readonly trucks: readonly number[] }
