@@ -23,7 +23,7 @@ from the registry module (test/designSourceExports.test.ts).
 | `proc-vehicle-cd-814` CD 814 / 914 / 014 Regionova | `cd814.ts` | [cd-814.md](cd-814.md) |
 | `proc-vehicle-cd-844` CD 844 RegioShark (PESA) | `cd844.ts` | [cd-844.md](cd-844.md) |
 | `proc-vehicle-cd-847` CD 847 RegioFox (PESA Link) | `cd847.ts` | [cd-847.md](cd-847.md) |
-| `proc-vehicle-cd-841` CD 840 / 841 Regio-Spider (Stadler RS1) | `cd841.ts` | [cd-841.md](cd-841.md) |
+| `proc-vehicle-cd-841` CD 840 / 841 Regio-Spider (Stadler RS1) | `cd841.ts`, `rs1Nose.ts`, `rs1Car.ts` | [cd-841.md](cd-841.md) |
 | `proc-vehicle-cd-842` CD 842 | `cd842.ts` | [cd-842.md](cd-842.md) |
 | `proc-vehicle-cd-cargo-744` CD Cargo 744.1 EffiShunter | `cdCargo744.ts` | [cd-cargo-744.md](cd-cargo-744.md) |
 | CD Cargo 753.7: the value `cdCargo7537` of `proc-vehicle-cd-750`'s `livery`, not a design of its own | `cdCargo7537.ts` | [diesel-locos.md](diesel-locos.md) |
