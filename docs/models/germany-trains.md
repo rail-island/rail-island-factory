@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts`, `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -165,10 +165,10 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   block (`cylinderDressing`) under slanted steam pipe casings, two square sand boxes round the steam dome, air
   reservoir and pump to the right, feed pump and pipes to the left, red rods (`eccentricMat`), and the
   round-bottomed T 30 tub tender on cast trucks. The tail lamps are guessed.
-- **Prussian P 8** (`deSteamP8.ts`). The pointed "Windschneide" cab, the long smokebox and
-  tall chimney, the domes and sand box, the feed-water heater drums on the running board,
-  and the T 21.5 tender with flared coal rails. KPEV green after 2455 Posen and 38 3199; DR
-  black after 38 1772 with the small Wagner plates.
+- **Prussian P 8** (`deSteamP8.ts`, `deSteamP8Parts.ts`, `test/face-kpev-p8.test.ts`). The domed door in its bolted
+  ring, lanterns on the platform, tall cylinder blocks with the valve chest over them, open plate frames, the
+  "Windschneide" cab, and the box tender with low coal boards set inside, open at the rear. 2455 Posen in KPEV green,
+  38 2267 in DR black ([world-steam.md](world-steam.md)).
 
 ### Coaches
 
@@ -197,8 +197,8 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   the body (the real ones ride on the bogie frames). The E 18's quill-drive spring cups are
   not drawn.
 - **Steam.** Each engine's own spec places boiler, domes and cab from its drawing or photos;
-  pipework, air pumps and smokebox door dogs are simplified. The P 8 has one dome layout for
-  both eras and keeps the Prussian tender in DR black.
+  pipework, air pumps and smokebox door dogs are simplified. The P 8's roof ends
+  0.4 m short of the photographs' overhang, clear of the tender on curves.
 
 ## Tests
 
