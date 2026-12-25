@@ -1,7 +1,7 @@
 # China's units: bodies (2)
 
 **Covers** - how seven more of China's multiple units are drawn, measured from their photographs: the Fuxing CR300AF and CR300BF (250 km/h), the CR450AF and CR450BF prototypes (400 km/h), and the CRH380B, CRH380CL and CRH380D - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b*.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b*.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d*.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units: CR400AF/BF, CRH380A, CRH2A, CRH3C, CRH5A, CR200J, CRH6A), [china-units-3.md](china-units-3.md) (the CRH1, CRH2, CRH3A, CRH5G and CRH6F variants, the DJJ1 and DJJ2), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR300AF's body
@@ -89,36 +89,9 @@ End car 28.75 m, intermediate cars 25.65 m (eight cars 211.4 m), 3.85 m high (es
 
 ## The CRH380D's body
 
-`generator/cnCrh380d.ts`, measured on the photographs in `assets/cr-crh380d/` (SOURCES.md; CRH380D-1501 near
-side-on from above, rectified by a projective fit through its tip, both bogies' axles and its coupling plane,
-heights scaled on the door; the 1514, 1516, 1529 and 1530 three-quarter views; 1527 from above) and the published
-figures: end car 27.85 m and intermediate cars 26.6 m over the couplers (215.3 m for eight), 4.0 m high, the
-3.36 m body drawn 3.22 m wide (door frames inside the Shinkansen gauge); 18.8 m bogie centres, 2.7 m wheelbase,
-920 mm wheels, the end car's leading bogie 5.2 m behind the tip.
-
-- **The nose** (the Zefiro 380's "duck bill", a cab face joining the body 10.5 m back) is one smooth convex
-  surface: the tip is the coupler cover's round front 0.85 m up, its underside tucking back to the skirt; above
-  it the cover rounds over (0.4 m back at 1.35 m) into one long straight slope of about 21 degrees (2.7 m back a
-  metre up: 1.36 m back at 1.7 m, 4.1 m at 2.7 m), the windscreen's head 3.56 m up 6.8 m back, flattening over
-  the canopy to the roof. In plan a broad, round bill (full width 3.9 m back low down), narrowing over the
-  canopy. The coupler cover is no separate part: only its seam (1.9 m wide, to 1.43 m up) and the leaves' joint,
-  thin dark lines flush in the surface. `test/cnCrh380dNose.test.ts` holds the centre line to one convex curve.
-- **The face's paint**: the big wrap-around windscreen from 2.15 m up at the centre, its foot rising back along
-  the sides to the grey canopy cap (to 9.9 m back on the roof); under it the black panel (from 1.69 m) in a grey
-  border (from a shallow vee at 1.55 m), running round the corners into the lamp strips, which rise back to the
-  black almond cab side window (3.3 - 7.6 m back, 2.0 - 2.66 m up, a lighter pane in it) under a white pillar
-  line; the red tail lamp ahead in the strip, the white headlamp at its rising end; one wiper.
-- **Livery** (CRH380D-1501): white; the black window band 1.88 - 2.62 m, on the end car from a pointed front
-  7.3 m behind the tip (its foot leading); the blue stripe 1.62 - 1.73 m, on the end car rising from a point
-  0.86 m up 1.45 m behind the tip, still rising along the body to the side's line 16.5 m back (painted over the
-  door); the navy "CRH" at the end car's rear, bronze grilles low on the skirts.
-- **Windows and doors**: windows 1.4 m wide in the band (1.97 - 2.55 m), about 1.94 m apart. End car: one window
-  ahead of the door (in the band's front) and one behind the join, the door 12.8 - 13.7 m behind the tip, five
-  windows, a blank rear end. Intermediate car: a door at each end (0.6 m in from the body's ends) and eleven
-  windows between. Plug doors 0.9 m wide, 1.24 - 3.2 m, a window in the band.
-- **Roof and pantographs**: single-arm pantographs on the Tp cars next to the end cars (cars 2 and 7 of eight;
-  `pantographSlots`), the front one folded, the rear one raised.
-- **Still differs**: the "和谐号" characters and the CRH bird are left out (no CJK in the stroke font); the
-  skirt is not cut over the leading bogie (it hides the wheels' upper half, as on the CR400BF); the gold outer
-  diaphragms between the cars are the kit's bellows; the dining car (car 4) is not drawn apart; the distant
-  model's nose is the kit's coarse wedge.
+`generator/cnCrh380d.ts` (series, paint, distant model), `cnCrh380dNose.ts` and `cnCrh380dCar.ts` (skirts, lettering, roof), unit CRH380D-1501, measured with cameras fitted to eight photographs in `assets/cr-crh380d/` (SOURCES.md).
+End car 27.85 m, intermediate cars 26.6 m (eight cars 215.3 m), 4.1 m high (estimated), 3.36 m wide drawn 3.22 m; the nose joins the body 11.6 m behind the tip. Tests: `test/face-cr-crh380d.test.ts`, `test/cnCrh380dNose.test.ts` (one convex curve from tip to crown).
+- **Nose**: a full round coupler cover, only a seam in the surface, tip 0.73 m up; above it one convex slope, 1.7 m back at 2.1 m, 5.8 m back at 3.55 m. The windscreen, its hood with the name and a roof light lie in one dark field with a grey border. A white arch parts it from the cab window, whose dark field runs forward to a point over the headlamp and the LED unit (white ahead, red behind: the pale lens has the tail role).
+- **End cars**: the leading one (1501) has its door 11.85 m behind the tip and the name behind it, the rear one (1527) the door at 14.19 m and the name ahead of it. The black band ends 23.77 m back; the CRH mark stands behind it on white.
+- **Intermediate cars**: a door at each end, nine windows; flush black ventilation and two round fans on the roof at each joint; brown bellows. Pantographs on the cars next to the end cars, only the rear one raised.
+- **Still differs**: every intermediate car has the second car's layout, the dining car too; the cars' own numbers and small notices are left out; bogies and pantograph gear follow the family.

@@ -45,7 +45,7 @@ const BAY: SkirtBay = {
 const OVER_BOGIE: readonly number[] = [-2.32, -1.3, 0.2, 1.05];
 
 /** The CRH mark: the swoosh of four blades and a hook, traced on photo-20230329-crh380b-3692 as pairs of its outer and inner edge [d, y]. */
-const SWOOSH: ReadonlyArray<ReadonlyArray<readonly [number, number, number, number]>> = [
+export const SWOOSH: ReadonlyArray<ReadonlyArray<readonly [number, number, number, number]>> = [
   [[22.62, 2.69, 22.62, 2.66], [22.44, 2.7, 22.4, 2.64], [22.3, 2.63, 22.35, 2.57], [22.25, 2.54, 22.35, 2.52], [22.32, 2.43, 22.38, 2.51], [22.47, 2.395, 22.48, 2.48], [22.68, 2.4, 22.7, 2.485]],
   [[22.38, 2.75, 22.42, 2.75], [22.17, 2.59, 22.23, 2.61], [22.09, 2.43, 22.19, 2.47], [22.13, 2.26, 22.23, 2.34], [22.28, 2.115, 22.36, 2.24], [22.44, 2.07, 22.53, 2.19]],
   [[22.28, 2.72, 22.31, 2.73], [22.05, 2.57, 22.15, 2.61], [21.95, 2.38, 22.06, 2.45], [21.94, 2.18, 22.05, 2.26], [22.03, 2.01, 22.11, 2.09], [22.09, 1.945, 22.22, 1.98]],
