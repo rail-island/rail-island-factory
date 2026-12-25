@@ -17,8 +17,8 @@
    "nodes": [
     "body/right-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the narrow window stands 0.14 m nearer the door; the frames reach from 1.88 to 3.06 m."
   },
   {
    "id": "R05",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R06",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R07",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/right-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R08",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/right-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R09",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R10",
@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R11",
@@ -187,8 +187,8 @@
    "nodes": [
     "body/right-side/window-11/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the narrow window stands 0.14 m nearer the door; the frames reach from 1.88 to 3.06 m."
   },
   {
    "id": "R12",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/window-12/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R13",
@@ -221,8 +221,8 @@
    "nodes": [
     "body/right-side/window-13/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R14",
@@ -238,8 +238,8 @@
    "nodes": [
     "body/right-side/window-14/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "R15",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/right-side/door-1/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: a rounded pane 0.57 m wide from 1.92 to 3.02 m, near the joint of the leaves."
   },
   {
    "id": "R18",
@@ -340,8 +340,8 @@
    "nodes": [
     "body/right-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: a rounded pane 0.57 m wide from 1.92 to 3.02 m, near the joint of the leaves."
   },
   {
    "id": "L01",
@@ -357,8 +357,8 @@
    "nodes": [
     "body/left-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L02",
@@ -374,8 +374,8 @@
    "nodes": [
     "body/left-side/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L03",
@@ -391,8 +391,8 @@
    "nodes": [
     "body/left-side/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L04",
@@ -408,8 +408,8 @@
    "nodes": [
     "body/left-side/window-4/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the narrow window stands 0.14 m nearer the door; the frames reach from 1.88 to 3.06 m."
   },
   {
    "id": "L05",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/window-5/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L06",
@@ -442,8 +442,8 @@
    "nodes": [
     "body/left-side/window-6/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L07",
@@ -459,8 +459,8 @@
    "nodes": [
     "body/left-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L08",
@@ -476,8 +476,8 @@
    "nodes": [
     "body/left-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L09",
@@ -493,8 +493,8 @@
    "nodes": [
     "body/left-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L10",
@@ -510,8 +510,8 @@
    "nodes": [
     "body/left-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L11",
@@ -527,8 +527,8 @@
    "nodes": [
     "body/left-side/window-11/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the narrow window stands 0.14 m nearer the door; the frames reach from 1.88 to 3.06 m."
   },
   {
    "id": "L12",
@@ -544,8 +544,8 @@
    "nodes": [
     "body/left-side/window-12/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L13",
@@ -561,8 +561,8 @@
    "nodes": [
     "body/left-side/window-13/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L14",
@@ -578,8 +578,8 @@
    "nodes": [
     "body/left-side/window-14/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L15",
@@ -629,8 +629,8 @@
    "nodes": [
     "body/left-side/door-1/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: a rounded pane 0.57 m wide from 1.92 to 3.02 m, near the joint of the leaves."
   },
   {
    "id": "L18",
@@ -680,8 +680,8 @@
    "nodes": [
     "body/left-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: a rounded pane 0.57 m wide from 1.92 to 3.02 m, near the joint of the leaves."
   },
   {
    "id": "B01",
@@ -697,8 +697,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "B02",
@@ -714,8 +714,8 @@
    "nodes": [
     "rear-end/end-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door between the gangway posts; the raster shows the frame, not the leaf edge."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: one leaf clear of the rollers (photo-cermna in assets/cd-green-white)."
   },
   {
    "id": "B03",
@@ -731,8 +731,8 @@
    "nodes": [
     "rear-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: a single round-cornered light in the one leaf (photo-cermna in assets/cd-green-white)."
   },
   {
    "id": "B04",
@@ -746,10 +746,10 @@
     29
    ],
    "nodes": [
-    "rear-end/end-door/window-2/frame"
+    "rear-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.01,
+   "uncertainty": "The photographs win: a single round-cornered light in the one leaf (photo-cermna in assets/cd-green-white)."
   },
   {
    "id": "B05",
@@ -833,8 +833,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "F02",
@@ -850,8 +850,8 @@
    "nodes": [
     "front-end/end-door/outline"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Door between the gangway posts; the raster shows the frame, not the leaf edge."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: one leaf clear of the rollers (photo-cermna in assets/cd-green-white)."
   },
   {
    "id": "F03",
@@ -867,8 +867,8 @@
    "nodes": [
     "front-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: a single round-cornered light in the one leaf (photo-cermna in assets/cd-green-white)."
   },
   {
    "id": "F04",
@@ -882,10 +882,10 @@
     29
    ],
    "nodes": [
-    "front-end/end-door/window-2/frame"
+    "front-end/end-door/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 5.01,
+   "uncertainty": "The photographs win: a single round-cornered light in the one leaf (photo-cermna in assets/cd-green-white)."
   },
   {
    "id": "F05",
