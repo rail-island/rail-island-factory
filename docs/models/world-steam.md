@@ -1,7 +1,7 @@
 # Steam locomotives in a few measures
 
 **Covers** - the parametric steam generator (`steamEngineSpec`, `steamTenderSpec`) and the steam designs of the eight-country plan drawn with it: the layout it derives, its couplers and tenders, its guards, and the designs.
-**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts`, `generator/deSteam01Parts.ts`, `generator/deSteam01Tender.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
+**Code** - `generator/steamWorld.ts` (`WorldSteam`), `generator/worldSteamLocos.ts` (`WORLD_STEAM`, `WORLD_STEAM_DESIGNS`), `generator/deSteam01.ts`, `generator/deSteam01Parts.ts`, `generator/deSteam01Tender.ts` (the DRG 01), `generator/deSteam52.ts` (the DR 52), `generator/deSteamP8.ts`, `generator/deSteamP8Parts.ts` (the Prussian P 8), `generator/cnQj.ts` (the China Railways QJ), `generator/cnSy.ts` (the CR SY), `generator/cnJs.ts` (the CR JS), `generator/nl3700.ts` (the NS 3700), `generator/gwrCastle.ts` (the GWR Castle), `generator/lmsBlackFive.ts` (the LMS Black Five), `generator/br9f.ts` (the BR 9F), `generator/steamLoco.ts`, `generator/lnerA3.ts` (the LNER A3), `generator/lodSteam.ts`
 **See also** - [steam-locomotives.md](steam-locomotives.md) (the kit), [jnr-locos.md](jnr-locos.md), [germany-trains.md](germany-trains.md)
 
 The steam kit draws a locomotive from a `LocoSpec`: boiler, chimney, domes, running
@@ -41,7 +41,7 @@ wide, so a boiler radius whose saddle would lie on the frame plates' faces (0.69
 |---|---|---|---|---|---|
 | `proc-vehicle-drg-01` | Germany | 2'C1' | 2.0 m | Wagner | four axles |
 | `proc-vehicle-dr-52` | Germany | 1'E | 1.4 m | bowed, off the smokebox | four axles (tub) |
-| `proc-vehicle-kpev-p8` | Germany | 2'C | 1.75 m | none (small Wagner in DR black) | four axles |
+| `proc-vehicle-kpev-p8` | Germany | 2'C | 1.75 m | none (large Wagner in DR black) | four axles |
 | `proc-vehicle-sncf-241p` | France | 2'D1' | 2.02 m | Wagner | four axles |
 | `proc-vehicle-sncf-141r` | France | 1'D1' | 1.65 m | folded in over the smokebox | four axles |
 | `proc-vehicle-ns-3700` | the Netherlands | 2'C | 1.85 m | none | three axles (own spec, `nl3700.ts`) |
@@ -73,17 +73,11 @@ today) and its 2'2' T 30 tub tender, measured in seven photographs whose cameras
 kit draws its running gear, board and cab, the module everything else ([germany-trains.md](germany-trains.md)).
 Its distant model draws the deflectors as flat plates and the tub as a prism of its middle section.
 
-The Prussian P 8 is not derived either: `generator/deSteamP8.ts` states the engine and its Prussian 2'2' T 21.5
-tender from 38 3650's side-on photograph (52.8 px/m) and the published figures (18.585 m over buffers, axles
-2.2 + 1.57 + 2 x 2.29 m, 15.565 m with the tender) - the boiler on 2.8 m with its long smokebox and tall chimney,
-the small feed dome, the round dome, sand box and second dome (round caps drawn by the module, the kit's domes in
-the distant model), the feed-water heater's drums on the running boards, the high running board on 1.9 m sweeping
-down to the buffer beam, the outside cylinders between the bogie's axles driving the middle coupled axle, the cab
-with its pointed "Windschneide" front (two faces meeting 0.32 m ahead of the side sheets, a round-topped window in
-each, the roof following them) drawn by the module, and the tender's tank with its diagonal seam, the flared coal
-rails and the round tool box across its rear wall. Both liveries share the shape; DR black adds the small Wagner
-plates beside the smokebox (38 1772), KPEV green (2455 Posen) has none and carries Posen's brass plate on the
-smokebox. Its distant model draws the cab as a prism from the middle of the pointed front.
+The Prussian P 8 is not derived either: `generator/deSteamP8.ts` states the engine and its 2'2' T 21.5 tender and
+`generator/deSteamP8Parts.ts` draws all but the running gear, measured in eight photographs whose cameras were solved
+together. Each livery is one preserved engine: KPEV green is 2455 Posen (two round domes, drum and pump on the right
+only, oil lanterns, no deflectors), DR black is 38 2267 (one steam dome, drums on both sides, large Wagner plates,
+brass bands, planks round the coal). The distant model takes the kit's own shapes (`p8LodSpec`).
 
 The China Railways QJ is not derived either: `generator/cnQj.ts` (with `cnQjEngine.ts`, `cnQjParts.ts` and
 `cnQjTender.ts`) states QJ 7161 and its six-axle tender; see [china-locos.md](china-locos.md), "The QJ's body".
