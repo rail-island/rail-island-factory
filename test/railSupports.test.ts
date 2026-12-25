@@ -14,7 +14,9 @@ import { TYPE_META as RAIL_TYPES } from "../generator/sets/railType";
 import { checkedBySuites } from "./catalogCache";
 
 /** The rail vehicles it checks: the eight-country plan's families by one design a module (their supports are in test/worldTrainsSuite.ts). */
-const RAIL = ALL_VEHICLES.filter((d) => d.catalog?.category === "Rail vehicles" && checkedBySuites(d.id));
+/** A design the sampling had missed: its wheels stood on a corner under the rail. */
+const REGRESSIONS = new Set(["proc-vehicle-jnr-485"]);
+const RAIL = ALL_VEHICLES.filter((d) => d.catalog?.category === "Rail vehicles" && (checkedBySuites(d.id) || REGRESSIONS.has(d.id)));
 
 /** The animal-drawn vehicles that run on rails: a category of their own, on the same track. */
 const ANIMAL_RAIL = ALL_VEHICLES.filter((d) => /^proc-vehicle-animal-(rail|tram)-/.test(d.id));

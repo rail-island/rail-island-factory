@@ -12,8 +12,10 @@ import { findCoplanarOverlaps } from "../generator/coplanar.ts";
 import { buildLodModel } from "../generator/lodModel.ts";
 import { checkedBySuites, variantsUnderTest } from "./catalogCache";
 
-/** The vehicles the suite checks: the eight-country plan's families by one design a module (test/catalogCache.ts swept). */
-const ALL_VEHICLES = EVERY_VEHICLE.filter((d) => checkedBySuites(d.id));
+/** Regressions the sampling had missed: leaves without an inner face (looking through an open door one saw out of the far side), a pan's end on the cabin's end wall. */
+const REGRESSIONS = new Set(["proc-vehicle-db-ice-t", "proc-vehicle-renfe-592", "proc-vehicle-renfe-446", "proc-vehicle-obb-4744"]);
+/** The vehicles the suite checks: the eight-country plan's families by one design a module (test/catalogCache.ts swept), and the regressions. */
+const ALL_VEHICLES = EVERY_VEHICLE.filter((d) => checkedBySuites(d.id) || REGRESSIONS.has(d.id));
 import { isInteriorName } from "../generator/interiorTable.ts";
 import { WORLD_TRAMS_RIGHT_ONLY, WORLD_TRAMS_WITHOUT_DOORS } from "../generator/worldTrams.ts";
 import { proceduralId } from "../generator/modelId.ts";

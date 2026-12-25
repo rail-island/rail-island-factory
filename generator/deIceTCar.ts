@@ -54,7 +54,7 @@ export function iceTBody(b: SliceBody, end: boolean): SliceBody {
 // paint on the sides
 
 /** A convex polygon [d, y] on side s, `proud` off the side, cut where the side folds. */
-function flat(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud: number): void {
+function flat(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud: number, inward = false): void {
   const pts: Vec3[] = [];
   for (let i = 0; i + 1 < SIDE.length; i++) {
     const y0 = SIDE[i]![0], y1 = SIDE[i + 1]![0];
@@ -71,7 +71,7 @@ function flat(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[]
     if (p.length < 3 || Math.abs(areaOf(p)) < 1e-6) continue;
     for (let j = 1; j + 1 < p.length; j++) for (const q of [p[0]!, p[j]!, p[j + 1]!]) pts.push([X(q[0]), q[1], s * (sideZ(q[1]) + proud)]);
   }
-  if (pts.length) m.facets(mat, pts, [0, 0, s]);
+  if (pts.length) m.facets(mat, pts, [0, 0, inward ? -s : s]);
 }
 const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];
 const oval = (d: number, grow: number): Pt[] => Array.from({ length: 20 }, (_, i): Pt => { const a = (i / 20) * 2 * Math.PI; return [d + (OVAL.w + grow) * Math.cos(a), OVAL.y + (OVAL.h + grow) * Math.sin(a)]; });
@@ -98,6 +98,8 @@ export function iceTDoor(m: MeshBuilder, b: SliceBody, X: At, s: number, d0: num
   openable(m, (mm, o) => mm.moved(plugMove(o, s, dx), () => {
     mm.scope("leaf", () => {
       for (const p of [[y0 + k, STRIPE[0], "body"], [STRIPE[0], STRIPE[1], "stripe"], [STRIPE[1], y1 - k, "body"]] as Array<[number, number, string]>) flat(mm, X, s, p[2], rect(d0 + k, d1 - k, p[0], p[1]), 0.008);
+      // the inner face, seen through the open door across the car
+      flat(mm, X, s, "body", rect(d0 + k, d1 - k, y0 + k, y1 - k), 0.002, true);
       // the handle's recess at the leaf's edge
       flat(mm, X, s, "jointDark", rect(d0 + 0.08, d0 + 0.13, 1.44, 1.66), 0.011);
     });

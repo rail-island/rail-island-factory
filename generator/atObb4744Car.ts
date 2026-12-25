@@ -287,7 +287,7 @@ function underfloor(m: MeshBuilder, X: At, a: number, b: number): void {
     for (const [d, i, k] of [[a, a + 0.12, 1], [b, b - 0.12, -1]] as const) {
       const w: Vec3[] = [[X(d), B, -W], [X(d), B, W], [X(i), y0, z], [X(i), y0, -z]];
       m.facets("under", [w[0]!, w[1]!, w[2]!, w[0]!, w[2]!, w[3]!], [k * e, -0.4, 0]);
-      cube("under", d - k * 0.03, d, B, BODY.A, [-W + 0.02, W - 0.02]);
+      cube("under", d - k * 0.03, d + k * 0.004, B, BODY.A, [-W + 0.02, W - 0.02]);
     }
     cube("caseDark", a + 0.8, a + 3.6, 0.3, y0 + 0.01, [-1.0, 1.0]);
     cube("caseDark", b - 3.4, b - 0.8, 0.32, y0 + 0.01, [-0.95, 0.95]);

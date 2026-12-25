@@ -132,6 +132,8 @@ export function door446(m: MeshBuilder, _b: SliceBody, X: At, s: number, d0: num
   openable(m, (mm, o) => mm.moved(plugMove(o, s, dx), () => {
     mm.scope("leaf", () => {
       for (const [mat, lo, hi] of [["white", y0, BAND[0]], ["strip", BAND[0], BAND[1]], ["white", BAND[1], y1]] as const) paint(mm, SECTION, X, s, mat, rect(a, b, lo, hi), 0.012);
+      // the inner face, seen through the open door across the car
+      paint(mm, SECTION, X, s, "white", rect(a, b, y0, y1), 0.004, true);
       // the leaf's foot and front edges, its thickness showing below the white side's hem
       paint(mm, SECTION, X, s, "gap", rect(Math.min(meet, meet + slide * 0.02), Math.max(meet, meet + slide * 0.02), y0, y1), 0.016);
       paint(mm, SECTION, X, s, "seam", rect(a, b, 1.532, 1.544), 0.016);
@@ -240,7 +242,7 @@ function wheelset(m: MeshBuilder, x: number): void {
     m.sweep("steel", "z", ngon(8, 0.09, 0, x, ay), -1.05, ngon(8, 0.09, 0, x, ay), 1.05);
     for (const s of [-1, 1]) {
       extrude(m, "tread", "z", ngon(N, r, Math.PI / N, x, ay), side(s, 0.7, 0.835));
-      extrude(m, "wheel", "z", ngon(14, r * 0.8, 0, x, ay), side(s, 0.835, 0.85));
+      extrude(m, "wheel", "z", ngon(14, r * 0.79, 0, x, ay), side(s, 0.835, 0.85));
     }
   });
 }

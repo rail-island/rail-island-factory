@@ -44,7 +44,7 @@ const foldAt = (sec: readonly Pt[], i: number): Pt => {
 };
 
 /** A convex polygon [d, y] painted on side s of a section, `proud` off it, cut where the section folds. */
-export function paint(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
+export function paint(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004, inward = false): void {
   for (let i = 0; i + 1 < sec.length; i++) {
     const [y0, z0] = sec[i]!, [y1, z1] = sec[i + 1]!;
     let p: Pt[] = [...poly];
@@ -65,7 +65,7 @@ export function paint(m: MeshBuilder, sec: readonly Pt[], X: At, s: number, mat:
     };
     const pts: Vec3[] = [];
     for (let k = 1; k + 1 < p.length; k++) if (Math.abs((p[k]![0] - p[0]![0]) * (p[k + 1]![1] - p[0]![1]) - (p[k + 1]![0] - p[0]![0]) * (p[k]![1] - p[0]![1])) > 1e-7) pts.push(at(p[0]!), at(p[k]!), at(p[k + 1]!));
-    if (pts.length) m.facets(mat, pts, [0, n[0], s * n[1]]);
+    if (pts.length) m.facets(mat, pts, inward ? [0, -n[0], -s * n[1]] : [0, n[0], s * n[1]]);
   }
 }
 const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => [[d0, y0], [d1, y0], [d1, y1], [d0, y1]];

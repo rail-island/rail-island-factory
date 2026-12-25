@@ -131,6 +131,8 @@ export const door592 = (bands: readonly Band[]) => (m: MeshBuilder, _b: SliceBod
       for (const [lo, hi, mat] of bands) { const p = Math.max(y, lo), q = Math.min(top, hi); if (q > p) paint(mm, SECTION, X, s, mat, rect(a, b, p, q), 0.012); }
       y = DOOR.foot;
       block(mm, bands[0]![2], ...span(X(a), X(b)), y, BODY.A, ...side(s, 1.385, BODY.W + 0.012));
+      // the inner face, seen through the open door across the car
+      paint(mm, SECTION, X, s, "white", rect(a, b, BODY.A, top), 0.004, true);
       // the leaf's own edges ahead and behind
       for (const [d, n] of [[a, -1], [b, 1]] as const) {
         const z0 = BODY.W, z1 = BODY.W * BODY.lean, q = (y: number, z: number, out: number): Vec3 => [X(d), y, s * (z + out)], u = [q(BODY.A, z0, -0.03), q(top, z1, -0.03), q(top, z1, 0.012), q(BODY.A, z0, 0.012)] as const;
