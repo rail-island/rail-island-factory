@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-plan-v.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -164,10 +164,12 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   four portholes, Co'Co' bogies 9.4 m apart. The 1952 turquoise (lining over the headlamps,
   winged emblem, diamond pantographs) and the 1980s yellow. The lining's colour comes from a
   black-and-white photograph; the Berlin blue scheme is not drawn. 3,159 kW, 130 km/h.
-- **1200** (`nl1200.ts`). The "bulldog" noses (1.8 m, flat face, rounded corners, the deep
-  buffer beam), cast Co bogies with equalizers (pivots 9.2 m apart, estimated). The 1951
-  turquoise of the museum's 1201 (a navy line ringing the headlights) and NS yellow and grey
-  on 1220. The "N°" on the beam is left out.
+- **1200** (`nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`). Measured with one camera fit over 1205
+  and 1201: the nose a shallow vee either side of a flat door panel, the raked cab front in the same
+  vee, one wide cab window with a slanted front edge, the sides leaning in over 2.95 m, the skirt
+  between the bogies, cast frames with equalisers, coil pairs and brake cylinders (axles 6.98, 4.42
+  and 2.22 m from the middle, pivots 9.2 m apart, estimated). `blue` is the museum's 1201 of 1951,
+  `yellowGrey` 1220 with the paired lamps. The beam's "N°" is written "NO".
 - **2200** (`nl2200.ts`). After 2208 of 1955, 2225 / 2299 and 2205 / 2207 / 2278: the cab at one
   end, full width, and one long hood 1.8 m wide with walkways and handrails (not a centre cab).
   `brown` with the cream vees and the winged emblem, `yellowGrey` with beacons. The bogie is

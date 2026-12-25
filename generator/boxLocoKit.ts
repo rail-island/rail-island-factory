@@ -116,6 +116,8 @@ export interface LocoSpec {
   bufferHead?: "round" | "rect";
   /** A centre coupler at this height in place of the side buffers and the screw coupling (metre-gauge stock). */
   centreCoupler?: number;
+  /** The design draws its own buffers and coupling (nl1200Nose.ts). */
+  bareEnds?: boolean;
   /** With `centreCoupler`: an AAR-type knuckle coupler (usHoodKit.ts) in place of the plain centre coupler head. */
   knuckle?: boolean;
   /** The underframe under the shell: from y0 to y1, `half` long, `hw` wide. */
@@ -329,7 +331,7 @@ function cabEnd(m: MeshBuilder, s: LocoSpec, sp: ShellSpec, e: number, vB: reado
   m.scope("lower end", () => {
     if (s.centreCoupler !== undefined && s.knuckle) m.scope("coupler", () => knuckleCoupler(m, e, s.beam, s.buffers, s.centreCoupler!));
     else if (s.centreCoupler !== undefined) m.scope("coupler", () => centreCoupler(m, e, e * s.beam, e * s.buffers, s.centreCoupler!, "underframe"));
-    else buffers(m, e, s.beam, s.buffers, s.bufferY ?? 1.03, s.bufferHead ?? "round");
+    else if (!s.bareEnds) buffers(m, e, s.beam, s.buffers, s.bufferY ?? 1.03, s.bufferHead ?? "round");
     if (s.plough) {
       const pl = s.plough;
       m.scope("plough", () => {
