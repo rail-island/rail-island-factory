@@ -111,6 +111,10 @@ for (const [livery, l] of Object.entries(CD150_LIVERIES))
       expect(Math.max(...collectTriangles(json, bin).flatMap((t) => t.p.map((p) => p[1]!)))).toBeCloseTo(4.45, 2);
     });
 
+    it("is centred across, its one-sided shutters inside the handrails' reach", () => {
+      const z = tris.flatMap((t) => t.p.map((v) => v![2]!)), hi = z.reduce((m, v) => Math.max(m, v), -9), lo = z.reduce((m, v) => Math.min(m, v), 9);
+      expect(hi).toBeCloseTo(-lo, 5);
+    });
     it("has no faces lying on one another", () => {
       expect(findCoplanarOverlaps(glb)).toEqual([]);
     });

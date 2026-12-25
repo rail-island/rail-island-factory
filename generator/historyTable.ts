@@ -1049,6 +1049,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-volvo-fmx-tipper": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its L-shaped lamps, stepped grille, hooped bumper and tall ribbed bin." },
   ],
+  "proc-vehicle-wap-hopper-wagon": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the Wap hopper wagon with real bogies, hinged side flaps, a seamed hopper, ladder and platform, in its old paint." },
+  ],
   "proc-vehicle-westbahn-kiss": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its upright domed face, white pillars, sweeping blue bands and each car's own doors and windows." },
   ],

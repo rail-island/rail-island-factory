@@ -17,8 +17,8 @@
    "nodes": [
     "body/upper"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Rows 9..19; at row 15 (3.5 m) the BMP spans columns 10..131."
+   "tolerancePixels": 2.61,
+   "uncertainty": "XML 4.1 m high from 3.0 m, 12.4 m long; the photographs give 2.75..3.93 m and 12.24 m (camera fits, wapHopper.ts)."
   },
   {
    "id": "R02",
@@ -34,8 +34,8 @@
    "nodes": [
     "body/right-side-flaps/flap-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.61,
+   "uncertainty": "Painted 5.2 m long, 1.2..2.6 m up; the photographed upright panel is 5.25 m, 1.21..2.59 m up, the post standing 0.1 m nearer the platform."
   },
   {
    "id": "R03",
@@ -51,8 +51,8 @@
    "nodes": [
     "body/right-side-flaps/flap-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.61,
+   "uncertainty": "Painted 5.2 m long, 1.2..2.6 m up; the photographed upright panel is 5.25 m, 1.21..2.59 m up, the post standing 0.1 m nearer the platform."
   },
   {
    "id": "R04",
@@ -68,8 +68,8 @@
    "nodes": [
     "body/right-side-flaps/post"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Columns 68..73 at row 30."
+   "tolerancePixels": 4.11,
+   "uncertainty": "Painted 0.6 m wide, 0.9..3.0 m up; photographed 0.8 m between the flaps and 2.65 m high, up to the hinge rail."
   },
   {
    "id": "L01",
@@ -85,8 +85,8 @@
    "nodes": [
     "body/upper"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Rows 9..19; at row 15 (3.5 m) the BMP spans columns 10..131."
+   "tolerancePixels": 2.61,
+   "uncertainty": "XML 4.1 m high from 3.0 m, 12.4 m long; the photographs give 2.75..3.93 m and 12.24 m (camera fits, wapHopper.ts)."
   },
   {
    "id": "L02",
@@ -102,8 +102,8 @@
    "nodes": [
     "body/left-side-flaps/flap-1"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.61,
+   "uncertainty": "Painted 5.2 m long, 1.2..2.6 m up; the photographed upright panel is 5.25 m, 1.21..2.59 m up, the post standing 0.1 m nearer the platform."
   },
   {
    "id": "L03",
@@ -119,8 +119,8 @@
    "nodes": [
     "body/left-side-flaps/flap-2"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 1.61,
+   "uncertainty": "Painted 5.2 m long, 1.2..2.6 m up; the photographed upright panel is 5.25 m, 1.21..2.59 m up, the post standing 0.1 m nearer the platform."
   },
   {
    "id": "L04",
@@ -136,8 +136,8 @@
    "nodes": [
     "body/left-side-flaps/post"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Columns 68..73 at row 30."
+   "tolerancePixels": 4.11,
+   "uncertainty": "Painted 0.6 m wide, 0.9..3.0 m up; photographed 0.8 m between the flaps and 2.65 m high, up to the hinge rail."
   }
  ]
 }

@@ -1,7 +1,7 @@
 # Freight wagons: container, flat, sliding-wall and hopper
 
 **Covers** - the seven freight wagons transferred from vlakosimdb after the first five (Sqns, Pao, Habis, Hadgs, Faccs, Falls, Wap), their loads as hidden load parts, their `livery` parameters, the JT7 clip solid, the shared parts, the native-raster comparison and the tests.
-**Code** - `generator/freightWagons.ts`, `generator/sqnsWagon.ts`, `generator/paoWagon.ts`, `generator/habisWagon.ts`, `generator/hadgsWagon.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/fallsHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-sqns-container-wagon.test.ts`, `test/face-pao-flat-wagon.test.ts`, `test/face-habis-sliding-wall-wagon.test.ts`, `test/face-hadgs-hopper-wagon.test.ts`, `test/face-faccs-hopper-wagon.test.ts`, `test/face-falls-hopper-wagon.test.ts`
+**Code** - `generator/freightWagons.ts`, `generator/sqnsWagon.ts`, `generator/paoWagon.ts`, `generator/habisWagon.ts`, `generator/hadgsWagon.ts`, `generator/hopperWagons.ts`, `generator/faccsHopper.ts`, `generator/fallsHopper.ts`, `generator/wapHopper.ts`, `generator/freightWagonParts.ts`, `generator/freightTransfers.ts`, `generator/coachTransfers.ts` (`ALL_TRANSFERS`), `generator/strokeFont.ts`, `test/freightWagons.test.ts`, `test/face-sqns-container-wagon.test.ts`, `test/face-pao-flat-wagon.test.ts`, `test/face-habis-sliding-wall-wagon.test.ts`, `test/face-hadgs-hopper-wagon.test.ts`, `test/face-faccs-hopper-wagon.test.ts`, `test/face-falls-hopper-wagon.test.ts`, `test/face-wap-hopper-wagon.test.ts`
 **See also** - [loads.md](loads.md), [wagons.md](wagons.md) (the first five wagons, the `Wagon` builder and the comparison method), [vehicles.md](vehicles.md), [parameters.md](parameters.md), the sources under `assets/wagon-<name>/` (`SOURCES.md`, `PHOTOS.md`, `COMPARISON*.md`)
 
 ## The designs
@@ -20,7 +20,7 @@ The vlakosimdb wagons the game has archived are not transferred (below).
 | `veh-hadgs-hopper-wagon` | `n_hadgs` | - | 16.52 m | 15,990 |
 | `veh-faccs-hopper-wagon` | `n_faccs`, `viamont_faccs` | `livery`: `cd` (default), `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 12.54 m | 15,340 / 15,330 |
 | `veh-falls-hopper-wagon` | `n_falls`, `sd_falls`, `viamont_falls` | `livery`: `cd` (default), `sd`, `viamont`; loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 15,750 / 13,520 / 15,710 |
-| `veh-wap-hopper-wagon` | `n_wap-full#2` | loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 3,800 |
+| `veh-wap-hopper-wagon` | `n_wap-full#2` | loads: `coal`, `iron-ore`, `grain`, `stone`, `sand` heaps | 13.5 m | 10,950 |
 
 The Sqns's two vlakosimdb folders (empty, with the Maersk box) and the Pao's
 loaded one are one model each, the load a hidden part; the Wap's former `cargo`
@@ -28,8 +28,8 @@ parameter (loaded or empty) is gone the same way, and its game weight is the
 empty wagon's 37 t, the load's tonnes adding in the game. The Hadgs is a covered
 hopper: its grain stays under its roof, so it has no load part. The Habis, Faccs and Falls variants repaint one geometry (the XML
 files of each family are identical but for their colorizes), hence `livery`.
-The Wap is the older CSD name of the Falls type, but vlakosimdb models it as a
-different body, so it stays its own design.
+The Wap is the older CSD name of the Falls type. vlakosimdb models it as a body of its
+own, so it stays its own design, with its own axle positions, number and markings.
 
 All are rigid, one GLB node, `category: "Rail vehicles"`, `group: "wagon"`
 (`WAGON_CATALOG`, wagons.ts), registered by one `FAMILIES` line in
@@ -82,14 +82,14 @@ sills with openings, hooks and handwheel, the lettering of 84 54 4606 400-6, pla
 2.00 m wheelbase; the Paov's boards are left out (test/face-pao-flat-wagon.test.ts). Its loads lie between the stakes; the
 tubes are a full load, not the native's thin bundle, so the comparison of `n_pao-full#1` measures the frame, buffers and
 bolsters only (landmarks R04/L04 were dropped).
-`hopperWagons.ts`
-builds the Wap (lower body with side flaps, upper bulge, the platform at the -x end).
 
-The Wap's open top shows an inner tub (`hopperTub`): the body is drawn without its top
-face, a rim runs from the opening in to the tub, whose walls face in down to its
-floor. The loads (`bulkLoads`, loadKit.ts) are a height field each of coal, iron ore,
-grain, stone and sand spanning the opening, its edges on the rim, pivoted on the tub's floor so a
-heap scaled down sinks into the tub (the Wap's heaped to the XML `load` hull).
+The Wap has its own module, `wapHopper.ts` (measurements in its header), its shape drawn from 81 54 6683 095-8
+at Plzen: the Falls type's folded hopper, flaps, hinge rail, locks and 26-2.8 bogies, the platform at
+the -x end. The paint and number stay the vlakosimdb wagon's CSD grey-green ones (`LIVERY`; no photograph
+shows them). It is lighter than the Falls, for trains of it: small print is bars of the
+words' lengths. Its loads (`bulkLoads`, loadKit.ts) are a height field each of coal, iron ore, grain,
+stone and sand, its edge against the leaning sheets under the rim, pivoted on the hopper's floor so a
+heap scaled down sinks into it. Guard: `test/face-wap-hopper-wagon.test.ts`.
 
 The Habis has its own module, `habisWagon.ts` (measurements in its header): three sliding walls a side
 of eight panels, their joints with locking bars, the folded roof under a ridge cover, walls and roof
@@ -151,11 +151,11 @@ the inline placement onto the wagon canvas (rows above the canvas are negative).
 | Hadgs | 16 | 4.034 |
 | N_Faccs | 8 | 4.984 |
 | N_Falls | 10 | 0.017 |
-| Wap - full#2 | 8 | 0.067 |
+| Wap - full#2 | 8 | 1.653 |
 
 The annotations were measured once the geometry had been laid out from the XML
 and the BMP columns, so each `baseline.json` equals the final measurement. The
-largest residuals are the deliberate ones: the Sqns, Habis, Hadgs, Faccs and Falls redrawn from photographs (their
+largest residuals are the deliberate ones: the Sqns, Habis, Hadgs, Faccs, Falls and Wap redrawn from photographs (their
 baselines are the first geometry), the ISO container (up to 3.5 px),
 the bus's 11.8 m body against the painted 11.9 m and its 1 m wheels against
 1.1 m.
@@ -165,7 +165,7 @@ the bus's 11.8 m body against the painted 11.9 m and its 1 m wheels against
 `test/freightWagons.test.ts` checks the registration (ids, `WAGON_CATALOG`, the
 JS source module, the reference folders, parameter values and defaults), every
 landmark within its pixel tolerance, every parameter combination inside the
-rail envelope, under 8,000 triangles (16,000 for the Sqns, Habis, Hadgs, Faccs and Falls) and free of coplanar faces, length over
+rail envelope, under 8,000 triangles (16,000 for the Sqns, Habis, Hadgs, Faccs, Falls and Wap) and free of coplanar faces, length over
 buffers, axle positions and wheels on the rail for every combination, the loads
 (nothing at rest, the ISO box sits on the pins, the tubes stay under the XML hull;
 each load free of coplanar faces and the largest within the budget), that
