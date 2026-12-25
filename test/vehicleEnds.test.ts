@@ -68,8 +68,8 @@ function holes(tris: readonly Tri[], e: number): string[] {
 
 /** The windscreens' glasses (the 700's crew door windows, out at the car's sides, share its own). */
 const SCREENS = ["cabGlass", "s700Glass"];
-/** What may lie over a windscreen: its glass and rubber, the wiper and the set number on it. */
-const ON_SCREEN = [...SCREENS, "rubber", "wiperArm", "mark"];
+/** What may lie over a windscreen: its glass and rubber, the wiper, the set number and the lit destination (the ICNG's) on it. */
+const ON_SCREEN = [...SCREENS, "rubber", "wiperArm", "mark", "displayLit"];
 
 /** The +X windscreen's glass triangles whose middle the body hides from straight ahead. */
 function coveredGlass(tris: readonly Tri[]): number {
