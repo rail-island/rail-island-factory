@@ -10,7 +10,7 @@ import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenSeries } from "./shinkansen.ts";
 import { ICE3 } from "./deIce3.ts";
 import { ICE4 } from "./deIce4.ts";
-import { ICE_T } from "./deIceT.ts";
+import { ICE_T, ICE_T_DISTANT, ICE_T_OBB } from "./deIceT.ts";
 import { BR423 } from "./deBr423.ts";
 import { BR642, BR642_PARAMS, db642, db642Lod } from "./deBr642.ts";
 import { BR650 } from "./deBr650.ts";
@@ -29,8 +29,8 @@ export function dbIce3(v?: ParamValues): MeshBuilder { return buildSeries(ICE3, 
 export function dbIce3Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE3, P.ice3, v); }
 export function dbIce4(v?: ParamValues): MeshBuilder { return buildSeries(ICE4, P.ice4, v); }
 export function dbIce4Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE4, P.ice4, v); }
-export function dbIceT(v?: ParamValues): MeshBuilder { return buildSeries(ICE_T, P.iceT, v); }
-export function dbIceTLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE_T, P.iceT, v); }
+export function dbIceT(v?: ParamValues): MeshBuilder { return buildSeries(v?.livery === "obb" ? ICE_T_OBB : ICE_T, P.iceT, v); }
+export function dbIceTLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE_T_DISTANT, P.iceT, v); }
 export function db423(v?: ParamValues): MeshBuilder { return buildSeries(BR423, P.br423, v); }
 export function db423Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(BR423, P.br423, v); }
 export function db650(v?: ParamValues): MeshBuilder { return buildSeries(BR650, P.br650, v); }

@@ -1,11 +1,11 @@
 // RegioJet's Astra coach (generator/regiojetAstraCoach.ts, docs/models/regiojet-astra-coach.md):
 // its stencilled figures, its running number's check digit, the measured layout and paint, and
-// a clean, deterministic build within the coach budget.
+// a clean, deterministic build within the coach budget. What it looks like: face-regiojet-astra-coach.
 import { describe, expect, it } from "vitest";
 import { designGlb, DESIGNS } from "../generator/generate";
 import { glbStats } from "../generator/glbStats";
 import { findCoplanarOverlaps } from "../generator/coplanar";
-import { LEFT_LAYOUT, RIGHT_LAYOUT, RJ_ASTRA_BANDS, RJ_ASTRA_BOGIE, RJ_ASTRA_LENGTH, RJ_ASTRA_NUMBER, regiojetAstraSpec } from "../generator/regiojetAstraCoach";
+import { RJ_ASTRA_BANDS, RJ_ASTRA_BOGIE, RJ_ASTRA_BOGIES, RJ_ASTRA_DOOR, RJ_ASTRA_LENGTH, RJ_ASTRA_NUMBER, RJ_ASTRA_WINDOWS } from "../generator/regiojetAstraCoach";
 
 const ID = "proc-vehicle-regiojet-astra-coach";
 
@@ -23,45 +23,35 @@ describe("RegioJet Astra coach", () => {
   });
 
   it("has the stencilled length, bogie centres and game figures", () => {
-    const spec = regiojetAstraSpec();
-    expect(spec.body.length).toBe(26.4);
-    expect(spec.body.bogies[1] - spec.body.bogies[0]).toBeCloseTo(19.0, 6);
-    // the Astra bogie, not the kit's: the stencilled 2.56 m wheelbase on 920 mm wheels
-    expect(spec.bogie).toBeDefined();
+    expect(RJ_ASTRA_LENGTH).toBe(26.4);
+    expect(RJ_ASTRA_BOGIES[1] - RJ_ASTRA_BOGIES[0]).toBeCloseTo(19.0, 6);
     expect(RJ_ASTRA_BOGIE.wb).toBe(2.56);
     expect(2 * RJ_ASTRA_BOGIE.r).toBeCloseTo(0.92, 6);
     const supports = DESIGNS.get(ID)!.build().rig?.supports ?? [];
     expect(supports.map((x) => x.x)).toEqual([3.7 - 13.2, 22.7 - 13.2].map((x) => expect.closeTo(x, 3)));
     expect(DESIGNS.get(ID)!.game).toMatchObject({ weight: 46, power: 0, maxspeed: 200 });
     const s = glbStats(designGlb(ID));
-    expect(s.max[0] - s.min[0]).toBeCloseTo(RJ_ASTRA_LENGTH, 1);
-    expect(s.max[1]).toBeLessThanOrEqual(4.7);
-    expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.1);
+    expect(s.max[0] - s.min[0]).toBeCloseTo(RJ_ASTRA_LENGTH, 2);
+    expect(s.min[1]).toBeCloseTo(0, 3);
+    expect(s.max[1]).toBeLessThanOrEqual(4.3);
+    expect(s.max[2]).toBeCloseTo(-s.min[2]!, 4);
+    expect(s.max[2] - s.min[2]).toBeLessThanOrEqual(3.0);
     expect(s.triangles).toBeLessThanOrEqual(16_000);
   });
 
-  it("lays out nine big windows at the seat-pair pitch on each side, a narrow one at each end", () => {
-    for (const lay of [RIGHT_LAYOUT, LEFT_LAYOUT]) {
-      const bigs = lay.windows.filter(([a, b]) => b - a > 1.2);
-      expect(bigs.length).toBe(9);
-      for (let k = 1; k < bigs.length; k++) expect(bigs[k]![0] - bigs[k - 1]![0]).toBeCloseTo(1.92, 6);
-      expect(lay.windows.filter(([a, b]) => b - a < 1).length).toBe(2);
-      // the windows stay clear of the doors (0.72 - 1.68 m from either end) and of each other
-      const all = [...lay.windows].sort((p, q) => p[0] - q[0]);
-      expect(all[0]![0]).toBeGreaterThan(1.68);
-      expect(all[all.length - 1]![1]).toBeLessThan(RJ_ASTRA_LENGTH - 1.68);
-      for (let k = 1; k < all.length; k++) expect(all[k]![0]).toBeGreaterThan(all[k - 1]![1]);
-    }
+  it("lays out nine big windows at the measured pitch, a narrow one and a blank wall at each end", () => {
+    const bigs = RJ_ASTRA_WINDOWS.filter((w) => w.d1 - w.d0 > 1.2);
+    expect(bigs.length).toBe(9);
+    for (let k = 1; k < bigs.length; k++) expect(bigs[k]!.d0 - bigs[k - 1]!.d0).toBeCloseTo(1.917, 6);
+    expect(RJ_ASTRA_WINDOWS.filter((w) => w.d1 - w.d0 < 1).length).toBe(2);
+    // two metres of blank wall between each door and its nearest window
+    expect(RJ_ASTRA_WINDOWS[0]!.d0 - RJ_ASTRA_DOOR.x1).toBeGreaterThan(1.9);
+    expect(RJ_ASTRA_LENGTH - RJ_ASTRA_DOOR.x1 - RJ_ASTRA_WINDOWS[10]!.d1).toBeGreaterThan(1.9);
+    for (let k = 1; k < RJ_ASTRA_WINDOWS.length; k++) expect(RJ_ASTRA_WINDOWS[k]!.d0).toBeGreaterThan(RJ_ASTRA_WINDOWS[k - 1]!.d1 + 0.2);
   });
 
   it("paints yellow under and over the anthracite window band", () => {
-    const bands = regiojetAstraSpec().bands;
-    const at = (y: number) => bands.find(([a, b]) => y >= a && y < b)![2];
-    expect(at(1.5)).toBe("rjYellow");
-    expect(at(2.5)).toBe("grey");
-    expect(at(3.4)).toBe("rjYellow");
-    expect(at(3.9)).toBe("roof");
-    expect(RJ_ASTRA_BANDS.band).toBeCloseTo(1.99, 6);
+    expect(RJ_ASTRA_BANDS).toEqual({ foot: 0.965, band: 1.995, bandTop: 3.1, eave: 3.6 });
   });
 
   it("builds without z-fighting, the same bytes twice, and a distant model within budget", () => {

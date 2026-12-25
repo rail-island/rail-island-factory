@@ -127,8 +127,8 @@ coach keeps its own builder (its GLBs are unchanged). A `LiveryCoachSpec` names:
   material, the body's bands or bands of their own), class numerals optionally
   on a plate, the emblem box (the CD emblem of `cd163.ts`, a simplified ZSR
   mark, the DB letters on a plate or a simplified OBB mark), the running number and the **painted areas**;
-- optionally `bogie`, a coach's own bogie drawn at each bogie centre (RegioJet's Astra
-  coach, [regiojet-astra-coach.md](regiojet-astra-coach.md)); omitted, the kit's coil-spring
+- optionally `bogie`, a coach's own bogie drawn at each bogie centre (none now: RegioJet's Astra
+  coach has its own builder, [regiojet-astra-coach.md](regiojet-astra-coach.md)); omitted, the kit's coil-spring
   bogie (2.5 m wheelbase, 0.9 m wheels) that every coach here keeps.
 
 The CD Y coach keeps its `LiveryCoachSpec` (its distant model reads it) but draws
