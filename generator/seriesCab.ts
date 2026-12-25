@@ -98,6 +98,8 @@ export interface SeriesCabFace {
    * partly under the face shows in its gap; the series kit closes the arch above and ahead of it.
    */
   wheelCut?: { d: number; y: number };
+  /** The nose's underside left open: a face over its leading wheels whose series draws the floor and the arch itself (the SVT 877). */
+  openBottom?: true;
   /** A lamp on the roof dome over the face (lat, y, r). */
   roofLamp?: readonly [number, number, number];
   /** The coupling plane's reach beyond the tip at the coupler (default 0.07; buffered ends use the buffers' gap). */
@@ -316,7 +318,7 @@ export function drawCabFace(m: MeshBuilder, f: SeriesCabFace, e: number, xTip: n
   const n = new CabNose(m, {
     ...spec(f, e, xTip, half), dJoin: f.dJoin, dSide: f.dSide ?? f.dJoin / 2,
     base: p.face.length ? p.face[0]![2] : p.sides[0]![2], layers: layers(f, p), cols: f.cols ?? [8, 4, 1, 1], ...(f.tolerance ? { tolerance: f.tolerance } : {}), ...(f.rowCrossings ? { rowCrossings: true } : {}), capTop: p.roof, capBottom: p.skirt,
-    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.joinBack ? { joinBack: f.joinBack } : {}), ...(f.wheelCut ? { noBottomCap: true } : {}),
+    ...(f.reshape ? { reshape: f.reshape } : {}), ...(f.joinBack ? { joinBack: f.joinBack } : {}), ...(f.wheelCut || f.openBottom ? { noBottomCap: true } : {}),
   });
   if (NATIVE) m.scope("skin", () => new CabNose(m, { ...n.s, shared: { memo: new Map(), scanCols: new Map() } }).draw());
   else drawCachedSkin(m, f, e, xTip, half, p, n);

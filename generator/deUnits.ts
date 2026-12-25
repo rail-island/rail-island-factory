@@ -15,7 +15,7 @@ import { BR423 } from "./deBr423.ts";
 import { BR642, BR642_PARAMS, db642, db642Lod } from "./deBr642.ts";
 import { BR650 } from "./deBr650.ts";
 import { VT98 } from "./deVt98.ts";
-import { SVT877 } from "./deSvt877.ts";
+import { SVT877, SVT877_DB } from "./deSvt877.ts";
 import { ICE2_DESIGN, dbIce2, dbIce2Lod } from "./deIce2.ts";
 
 export { ICE3, VT98, db642, db642Lod, dbIce2, dbIce2Lod };
@@ -37,8 +37,8 @@ export function db650(v?: ParamValues): MeshBuilder { return buildSeries(BR650, 
 export function db650Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(BR650, P.br650, v); }
 export function dbVt98(v?: ParamValues): MeshBuilder { return buildSeries(VT98, P.vt98, v); }
 export function dbVt98Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(VT98, P.vt98, v); }
-export function drgSvt877(v?: ParamValues): MeshBuilder { return buildSeries(SVT877, P.svt877, v); }
-export function drgSvt877Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(SVT877, P.svt877, v); }
+export function drgSvt877(v?: ParamValues): MeshBuilder { return buildSeries(v?.livery === "dbVt04" ? SVT877_DB : SVT877, P.svt877, v); }
+export function drgSvt877Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(v?.livery === "dbVt04" ? SVT877_DB : SVT877, P.svt877, v); }
 
 export const DE_UNIT_SERIES: Record<string, ShinkansenSeries> = {
   "proc-vehicle-db-ice3": ICE3, "proc-vehicle-db-ice4": ICE4, "proc-vehicle-db-ice-t": ICE_T, "proc-vehicle-db-423": BR423,
