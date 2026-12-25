@@ -166,7 +166,7 @@ combinations hashed before and after):
   `generator/nlDdz.ts`).
 - `cabFaceFrontOnly` - with `single` and a `cabFace`: the face at the front end only, the rear end
   square - a flat end wall with the gangway frame and the centre coupler a coupling gap behind it,
-  the distant model's rear flat too (the NS DE-I, `generator/nlDe1.ts`; default a face at both ends).
+  the distant model's rear flat too (no design uses it now; default a face at both ends).
 - the cab face's `wheelCut` (`{ d, y }`, `generator/seriesCab.ts`) - the skirt's cut over a leading bogie
   that stands partly under the face, carried into it: behind d (behind the tip) and below y (the skirt's
   top) the face's corners and cab sides are left open (`cabNose.ts` `NOSE_HOLE`, no bottom cap), the

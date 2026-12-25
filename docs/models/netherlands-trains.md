@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `test/face-ns-de1.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -13,7 +13,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-mat46` | NS Mat '46 | series, cab face, Jacobs (`nlMat46.ts`) | `unit`, `livery` (`green`, `yellowGrey`) | Bo'2'Bo', two cars, 44.7 m; 89 t, 796 kW, 140 km/h |
 | `proc-vehicle-ns-mat54` | NS Mat '54 Hondekop | series, cab face (`nlMat54.ts`) | `unit`, `cars` 2 - 4, `livery` (`green`, `yellowGrey`) | 25.56 / 24.07 m (51.12 / 99.26 m); 140 km/h |
 | `proc-vehicle-ns-plan-v` | NS Plan V | series, cab face, centre coupler (`nlPlanV.ts`) | `unit`, `livery` (`yellowGrey`, `yellowBlue`) | two cars of 26.05 m; 140 km/h |
-| `proc-vehicle-ns-de1` | NS DE-I Blauwe Engel | series, diesel, single, cab face at the front only (`nlDe1.ts`) | - | 27.05 m; 57 t, 120 km/h |
+| `proc-vehicle-ns-de1` | NS DE-I Blauwe Engel | series, diesel, single, the same cab face at both ends (`nlDe1.ts`) | - | 27.05 m; 57 t, 120 km/h |
 | `proc-vehicle-ns-icm` | NS ICM Koploper | series, own head and sides (`nlIcm.ts`, `nlIcmFace.ts`, `nlIcmCar.ts`) | `unit`, `cars` 2 - 4, `livery` (`yellowBlue`, `yellowGrey`) | 27.05 / 26.5 m (80.6 / 107.1 m); 160 km/h |
 | `proc-vehicle-ns-virm` | NS VIRM | series, own front, sides, doors and bogies, roof wells (`nlVirm.ts`) | `unit`, `cars` 2 - 6, `livery` (`yellowBlue`, `yellowGrey`) | 27.28 / 27.0 m, 4.67 m high; 1,608 / 2,412 kW, 160 km/h |
 | `proc-vehicle-ns-ddz` | NS DDZ | series, double-deck well, cab face, own lead car (`nlDdz.ts`) | `unit`, `cars` 3 - 6, `livery` (`yellowBlue`, `yellowGrey`) | mBk 21.39 m Bo'Bo'Bo', coaches 26.4 m, ABvk 26.9 m; 140 km/h |
@@ -74,13 +74,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   `yellowGrey` museum unit 876 (ABk + BDk, its luggage door behind the cab), `yellowBlue` 454 about
   2009 (ABk + Bk, quarter windows painted over). The pantograph stands on the ABk. Heights and
   bogies (4.2 and 23.3 m behind the tip, 2.75 m wheelbase) are measured, not published.
-- **DE-I** (`nlDe1.ts`). Nine photographs of museum unit 41 (and 21 as built) and the published
-  27.05 m, 2.78 m, 3.45 m and 18.35 m bogie centres. Its own face: deep elliptic corners and a
-  0.09 m bow, the centre pane and raked side panes in a white surround, the winged emblem
-  1.04 m across with its raised hub, the red beak rising to it between the dark ringed
-  headlights, the silver apron's arch with the red Scharfenberg coupler. The rear end is
-  square with the gangway (`cabFaceFrontOnly`), as 41 coupled to DE2 186 shows; its face is
-  not photographed. The side's asymmetric luggage room from a projective fit. 57 t, 73 seats.
+- **DE-I** (`nlDe1.ts`). Museum unit 41, measured with one two-ended body fitted to six photographs
+  at once, three of each end (mean error under 1 px): **the same streamlined cab stands at both
+  ends**. The nose (`nlDe1Face.ts`) is one round sweep from the centre line to the cab door 2.1 m
+  back, three front panes in one white frame, a slanted quarter pane and a side window in their own;
+  the car (`nlDe1Car.ts`) has six windows, the double door, four windows, a narrow door and a second
+  leaf behind the trailing cab door, alike on both sides, and a skirt that bulges out and curves
+  down beside the open bogies. Published: 27.05 m, 2.78 m, 3.45 m, 18.35 m bogie centres, 57 t.
 - **ICM** (`nlIcm.ts`). Cameras fitted to seven photographs give the head (`nlIcmFace.ts`): one
   skin of matched rows for the tapering yellow front, the skirt scooped back to the bogie round
   a wide coupler recess, and the grey hood with the raised cab, falling to the roof 10 m back.
