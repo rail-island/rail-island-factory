@@ -59,7 +59,7 @@ function hull(u: number, d: number): Pt {
   const aL = Math.asin(s ** (1 / n)), a = u <= 3 ? aL * (u - 2) : aL + (Math.PI / 2 - aL) * (u - 3);
   return [yw - (yw - yk) * Math.sin(a) ** n, zk + (w - zk) * Math.max(0, Math.cos(a)) ** n];
 }
-const hullAt = (u: number, d: number): Vec3 => { const p = hull(u, d); return [d, p[0], p[1]]; };
+export const hullAt = (u: number, d: number): Vec3 => { const p = hull(u, d); return [d, p[0], p[1]]; };
 /** The skirt alone, v 0 at the ledge and 2 at its lower edge, as the bays want it. */
 export const skirtAt = (v: number, d: number): Vec3 => hullAt(3 + v / 2, d);
 
@@ -76,7 +76,7 @@ function facetY(u: number, d: number): number {
   return b >= a ? p + b * (q - p) + a * (v - q) : p + a * (w - p) + b * (v - w);
 }
 /** u at height y on the side at d. */
-function uAt(y: number, d: number): number {
+export function uAt(y: number, d: number): number {
   let [a, b] = [0.02, 4];
   for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (facetY(c, d) > y) a = c; else b = c; }
   return (a + b) / 2;
@@ -84,7 +84,7 @@ function uAt(y: number, d: number): number {
 /** The skirt's place v at height y. */
 const bayAt = (y: number, d: number): number => (uAt(y, d) - 3) * 2;
 /** A line given by height, in chart points at every row and thirds between, closer together where the snout is blunt. */
-const level = (y: (d: number) => number, d0: number, d1: number): Pt[] => {
+export const level = (y: (d: number) => number, d0: number, d1: number): Pt[] => {
   const ds = [d0, ...ROWS.flatMap((d, i) => (i + 1 < ROWS.length ? (d < 0.2 ? [0, 1 / 8, 1 / 4, 3 / 8, 1 / 2, 5 / 8, 3 / 4, 7 / 8] : [0, 1 / 3, 2 / 3]).map((k) => d + (ROWS[i + 1]! - d) * k) : [d])).filter((d) => d > d0 + (d0 < 0.05 ? 0.0015 : 0.03) && d < d1 - 0.03), d1];
   return ds.map((d): Pt => [uAt(y(d), d), d]);
 };
@@ -104,9 +104,9 @@ const DASH: readonly Pt[] = [[-0.01, 1.81], [0.09, 1.82], [0.18, 1.82], [0.27, 1
 /** The folded sun shades under the divider, white against the dark cab. */
 const SHADE: readonly Pt[] = [[0.17, 2.4], [0.3, 2.44], [0.33, 2.36], [0.31, 2.31], [0.17, 2.3]];
 /** The white collar's seam under the glass, from beside the glass round to the centre line. */
-const COLLAR: readonly Pt[] = curve([[0.459, 2.39], [0.482, 2.37], [0.496, 2.3], [0.497, 2.1], [0.493, 1.88], [0.485, 1.6], [0.465, 1.36], [0.4, 1.165], [0.3, 1.065], [0.2, 1.005], [0.1, 0.968], [0.056, 0.962]], 2);
+export const COLLAR: readonly Pt[] = curve([[0.459, 2.39], [0.482, 2.37], [0.496, 2.3], [0.497, 2.1], [0.493, 1.88], [0.485, 1.6], [0.465, 1.36], [0.4, 1.165], [0.3, 1.065], [0.2, 1.005], [0.1, 0.968], [0.056, 0.962]], 2);
 /** The grey panel under the wiper's foot with the upper lamp. */
-const PANEL: readonly Pt[] = [[-0.01, 1.276], [0.056, 1.284], [0.056, 0.962], [-0.01, 0.96]];
+export const PANEL: readonly Pt[] = [[-0.01, 1.276], [0.056, 1.284], [0.056, 0.962], [-0.01, 0.96]];
 /** The lounge's window by height [d, y]: its arched top falling in one curve to the low front point, its foot. */
 const LOUNGE_ARC = smooth([[2.093, 2.091], [2.3, 2.185], [2.57, 2.283], [2.9, 2.385], [3.2, 2.465], [3.62, 2.555], [4.02, 2.625], [4.4, 2.69], [4.75, 2.73], [5.24, 2.77], [5.86, 2.797], [6.5, 2.8], [7.6, 2.8]]);
 const LOUNGE_FOOT = smooth([[2.363, 1.727], [2.8, 1.79], [3.19, 1.835], [3.8, 1.885], [4.35, 1.917], [4.6, 1.932], [5.1, 1.943], [5.8, 1.95], [7.6, 1.957]]);
@@ -143,13 +143,13 @@ const iceField = (letter: readonly Pt[], forward: boolean): Field => ({ mat: "gr
 const LENS: readonly Pt[] = [[0.509, 1.012], [0.558, 0.438], [0.262, 0.363], [0.335, 0.882]];
 const LOUVRE: readonly Pt[] = [[0.162, 0.362], [0.268, 0.838]];
 /** A place in the unit: x 0 at the lens's outer edge, 1 at its inner one, 2 at the louvres' inner edge; y 0 at the top, 1 at the foot. */
-const inUnit = (x: number, y: number): Pt => {
+export const inUnit = (x: number, y: number): Pt => {
   const o = between(LENS[0]!, LENS[1]!, y), s = between(LENS[3]!, LENS[2]!, y), i = between(LOUVRE[1]!, LOUVRE[0]!, y);
   return x <= 1 ? between(o, s, x) : between(s, i, x - 1);
 };
-const cell = (x0: number, x1: number, y0: number, y1: number): Pt[] => [inUnit(x0, y0), inUnit(x1, y0), inUnit(x1, y1), inUnit(x0, y1)];
+export const cell = (x0: number, x1: number, y0: number, y1: number): Pt[] => [inUnit(x0, y0), inUnit(x1, y0), inUnit(x1, y1), inUnit(x0, y1)];
 /** A round lamp on the hull: r metres round [u, d], `long` times as much down the slope. */
-const disc = (u: number, d: number, r: number, n = 12, long = 1): Pt[] => {
+export const disc = (u: number, d: number, r: number, n = 12, long = 1): Pt[] => {
   const per = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / 0.04;
   const pu = per(hullAt(u - 0.02, d), hullAt(u + 0.02, d)), pd = per(hullAt(u, d - 0.02), hullAt(u, d + 0.02));
   return Array.from({ length: n }, (_, i): Pt => { const t = (i / n) * 2 * Math.PI; return [u + (Math.cos(t) * r) / pu, d + (Math.sin(t) * r * long) / pd]; });
@@ -160,30 +160,41 @@ const BEAM = 0.725;
 const CUT: readonly Pt[] = [[2.06, 2.36], [2, 2.38], [bayAt(0.46, 2.47), 2.47], [bayAt(0.55, 2.58), 2.58], [bayAt(0.64, 2.69), 2.69], [bayAt(BEAM, 2.79), 2.79], ...[3.2, 3.8, 4.5, 5.3, 6.1, 6.8].map((d): Pt => [bayAt(BEAM, d), d]), [bayAt(BEAM, 7.3), 7.3], [bayAt(0.6, 7.22), 7.22], [bayAt(0.47, 7.1), 7.1], [2, 6.95], [2.06, 6.93]];
 const BAY: Pt = [2.3, 7.36];
 
+/** What every nose of this shell shows, on any owner's paint: the cab's glass, the louvres beside the lens, the lounge's window, the bogie's opening with the belly behind it. */
+export const GLASS: readonly Field[] = [
+  { mat: "sunShade", outline: SHADE },
+  { mat: "dash", outline: DASH },
+  { mat: "screen", outline: PANE },
+  { mat: "cabMask", outline: RIM },
+  { mat: "canopy", outline: OVAL },
+];
+export const louvres = (): Field[] => Array.from({ length: 8 }, (_, i): Field => ({ mat: "louvreDark", outline: cell(1.12, 1.88, 0.06 + i * 0.113, 0.06 + i * 0.113 + 0.085) }));
+export function lounge(): Field[] {
+  const high = level(LOUNGE_ARC, LOUNGE[0]!, LOUNGE[2]!), low = level(LOUNGE_FOOT, LOUNGE[1]!, LOUNGE[2]!).reverse();
+  return [...PANES.map((p): Field => ({ mat: "cabGlass", outline: paneAt(p, high, low) })), { mat: "darkField", outline: [...high, ...low] }];
+}
+export const openings = (): Field[] => [
+  { mat: HOLE, outline: CUT.map(([v, d]): Pt => [3 + v / 2, d]) },
+  // the belly behind the bogie is grey like the cars'
+  { mat: "belly", outline: [[3 + bayAt(BEAM - 0.005, 7.3) / 2, 6.9], [3 + bayAt(BEAM - 0.005, JOIN) / 2, JOIN + 0.01], [4.01, JOIN + 0.01], [4.01, 6.9]] },
+];
 /** The paint in the order it lies on one side: the first field over the ones after it. */
 function fieldsOf(right: boolean): Field[] {
-  const high = level(LOUNGE_ARC, LOUNGE[0]!, LOUNGE[2]!), low = level(LOUNGE_FOOT, LOUNGE[1]!, LOUNGE[2]!).reverse(), lamp = inUnit(0.5, 0.6), back = right ? 0 : LEFT_BACK;
+  const lamp = inUnit(0.5, 0.6), back = right ? 0 : LEFT_BACK;
   return [
-    { mat: "sunShade", outline: SHADE },
-    { mat: "dash", outline: DASH },
-    { mat: "screen", outline: PANE },
-    { mat: "cabMask", outline: RIM },
-    { mat: "canopy", outline: OVAL },
+    ...GLASS,
     { mat: "lampHead", outline: disc(0, 1.065, 0.074, 14, 1.2) },
     { mat: "panel", outline: PANEL },
     { mat: "lampHead", outline: disc(lamp[0], lamp[1], 0.074, 12, 1.3) },
     { mat: "lampRed", outline: cell(0.2, 0.8, 0.785, 0.85) },
     { mat: "lens", outline: cell(0.1, 0.9, 0.05, 0.92) },
     { mat: "lampRim", outline: cell(0, 1, 0, 1) },
-    ...Array.from({ length: 8 }, (_, i): Field => ({ mat: "louvreDark", outline: cell(1.12, 1.88, 0.06 + i * 0.113, 0.06 + i * 0.113 + 0.085) })),
-    ...PANES.map((p): Field => ({ mat: "cabGlass", outline: paneAt(p, high, low) })),
-    { mat: "darkField", outline: [...high, ...low] },
+    ...louvres(),
+    ...lounge(),
     ...ICE.map((l) => iceField(l, right)),
     { mat: "red", outline: [[-0.01, 0.031], ...level(STRIPE_TOP, 0.034, GAP[0] + back), ...level(STRIPE_FOOT, 0.004, GAP[0] + back).reverse(), [-0.01, 0.0009]] },
     { mat: "red", outline: [...level(STRIPE_TOP, GAP[1] + back, JOIN), ...level(STRIPE_FOOT, GAP[1] + back, JOIN).reverse()] },
-    { mat: HOLE, outline: CUT.map(([v, d]): Pt => [3 + v / 2, d]) },
-    // the belly behind the bogie is grey like the cars'
-    { mat: "belly", outline: [[3 + bayAt(BEAM - 0.005, 7.3) / 2, 6.9], [3 + bayAt(BEAM - 0.005, JOIN) / 2, JOIN + 0.01], [4.01, JOIN + 0.01], [4.01, 6.9]] },
+    ...openings(),
   ];
 }
 
@@ -206,7 +217,7 @@ function uAcross(d: number, z: number): number {
   return (a + b) / 2;
 }
 /** The place on the hull's upper half that a viewer straight ahead sees at (z, y). */
-function facing(z: number, y: number): Pt {
+export function facing(z: number, y: number): Pt {
   let [a, b] = [0.05, 1.6];
   for (let i = 0; i < 30; i++) { const d = (a + b) / 2, u = hull(1, d)[1] < z ? 1 : uAcross(d, z); if (u >= 1 || hull(u, d)[0] < y) a = d; else b = d; }
   const d = (a + b) / 2;
@@ -253,12 +264,12 @@ function flankNumber(m: MeshBuilder, X: At, text: string): void {
   });
 }
 
-function lines(m: MeshBuilder, X: At): void {
+function lines(m: MeshBuilder, X: At, collar: boolean): void {
   const on = placed(X, hullAt), e = Math.sign(X(0) - X(1));
   m.scope("seams", () => {
     rule(m, on, "hatchSeam", COVER, 0.014, 0.006);
     rule(m, on, "seam", MODULE, 0.01, 0.006);
-    rule(m, on, "seam", COLLAR, 0.012, 0.012);
+    if (collar) rule(m, on, "seam", COLLAR, 0.012, 0.012);
     rule(m, on, "hatchSeam", LEDGE_LINE, 0.014, 0.006);
     // the panel's edge, the dark divider's lower hairline
     rule(m, on, "hatchSeam", [[0.056, 1.27], [0.056, 1.12], [0.056, 0.962]], 0.012, 0.007);
@@ -320,18 +331,22 @@ function wiper(m: MeshBuilder, X: At): void {
   });
 }
 
-/** The nose from its tip to the join, X the place of d behind the tip; `ns` with the NS mark and a unit number on the flanks in place of the DB mark. */
-export function drawIce3Nose(m: MeshBuilder, X: At, ns: string | null = null): void {
+/** Another railway's nose on this shell (the AVE S-103's, esS103Nose.ts): its paint, the same on both sides, and its marks. */
+export interface NoseOwner { readonly fields: () => Field[]; readonly marks: (m: MeshBuilder, X: At) => void }
+
+/** The nose from its tip to the join, X the place of d behind the tip; `ns` with the NS mark and a unit number on the flanks in place of the DB mark; `own` another owner's paint and marks in place of the ICE 3's. */
+export function drawIce3Nose(m: MeshBuilder, X: At, ns: string | null = null, own?: NoseOwner): void {
   m.scope("nose", () => {
     const e = Math.sign(X(0) - X(1)), chart = { rows: ROWS, cols: () => COLS, at: hullAt };
     // the letters read forward on the train's right side, back on its left: each side is cut on its own
-    m.scope("hull", () => { for (const s of [1, -1]) putSkin(m, X, cutSkin(chart, "white", fieldsOf(s * e > 0)), WAIST, [s]); });
+    m.scope("hull", () => { for (const s of [1, -1]) putSkin(m, X, cutSkin(chart, "white", own ? own.fields() : fieldsOf(s * e > 0)), WAIST, [s]); });
     drawBay(m, X, skirtAt, ROWS, CUT, BAY);
     drawFloor(m, X, skirtAt, [...ROWS.filter((d) => d > 0.9 && d < BAY[0]), BAY[0]]);
     drawFloor(m, X, skirtAt, [BAY[1], JOIN]);
     lip(m, X, LIP, 1, (d) => LOW(d) + 0.03);
-    lines(m, X);
-    mark(m, X, ns !== null);
+    lines(m, X, own === undefined);
+    if (own) own.marks(m, X);
+    else mark(m, X, ns !== null);
     if (ns !== null) flankNumber(m, X, ns);
     wiper(m, X);
     yawDamper(m, X, NOSE_BOGIE);

@@ -1,8 +1,8 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
-**See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts` (with `esS103Nose.ts`, `esS103Car.ts`, `esS103Marks.ts`), `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `es592Nose.ts`, `es592Car.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts` (with `es277Body.ts`, `es277Under.ts`), `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `test/face-renfe-277.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3, whose shell the S-103 shares)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
 
@@ -11,7 +11,7 @@ The catalog had no Spanish train before. Every design is filed under Spain.
 | id | title | built on | parameters (default first) | figures (game) |
 |---|---|---|---|---|
 | `proc-vehicle-renfe-s100` | AVE S-100 | series, own nose, power cars and Jacobs trailers (`esS100.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 22.15 m, trailers 18.7 m; 68 / 32 t, 300 km/h |
-| `proc-vehicle-renfe-s103` | AVE S-103 | series, the ICE 3's cab face (`esS103.ts`) | `unit`, `cars` 2 - 8 | 200.32 m for eight; 425 t, 8,800 kW, 350 km/h |
+| `proc-vehicle-renfe-s103` | AVE S-103 | series, the ICE 3's shell, own nose paint and cars (`esS103.ts`) | `unit`, `cars` 2 - 8 | 200.32 m for eight; 425 t, 8,800 kW, 350 km/h |
 | `proc-vehicle-renfe-s102` | AVE S-102 Pato | series, own nose, Talgo coaches (`esS102.ts`) | `unit`, `cars` 3 - 8, `livery` (`ave`, `avlo`) | power cars 20.0 m, coaches 13.14 m; 72 / 15 t, 330 km/h |
 | `proc-vehicle-renfe-s106` | Talgo Avril S-106 | series, own cab face, Talgo cars (`esS106.ts`) | `unit`, `cars` 3 - 8, `livery` (`avlo`, `ave`) | power cars 19.37 m, cars 13.21 m; 68 / 16 t, 330 km/h |
 | `proc-vehicle-renfe-s130` | Alvia S-130 | series, own nose, Talgo coaches (`esS130.ts`) | `unit`, `cars` 3 - 8 | power cars 20.0 m; 72 / 18 t, 250 km/h |
@@ -64,14 +64,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   over their first metres, two doors and five windows, the others one door and six. Bogies from the
   Eurostar e300. `ave` is the refurbished sets' paint, `avlo` the S-112's (never run on an S-100). All
   trailers are 18.7 m (the real end trailers 21.845 m). Tests: `test/face-renfe-s100.test.ts`.
-- **S-103** (`esS103.ts`). The Velaro E on the ICE 3's cab face (`ICE3_FACE`, `deIce3.ts`) with
-  its own paint: the silver lip under the canopy holding the upper lamp and framing the glass,
-  the slanted lamp clusters, the grey roof; white with the purple band (1.36 - 1.60 m) and a grey
-  line, both diving down the nose across the coupler cover. End car: raked three-pane window,
-  door at 8.45 m with a tall oval window, one band of wide and narrow panes, "renfe" over "AVE"
-  on the blank rear section; intermediates: door at the front end. Pantographs on the second and
-  next-to-last cars. 103 019. The canopy glass is near-black; no cafeteria layout; the car lengths
-  and bogies are the ICE 3's.
+- **S-103** (`esS103Nose.ts`, `esS103Car.ts`, `esS103Marks.ts`; paint and formation `esS103.ts`). Cameras fitted to six
+  photographs lay the ICE 3's shell, glass, lounge window and lamp unit on it within 2 - 3 cm, so it is drawn on
+  `deIce3Nose.ts`, 2.95 m wide. Its own: two round lamps in the long clear lens, the steel-grey collar and roof, the
+  purple band (1.215 - 1.455 m) under the grey line, both down the nose across the coupler cover, the marks; the end
+  car's window field 1.4 m shorter on the right; low air conditioning with a long ramp, the short steep dome.
+  Pantographs on the second and next-to-last cars. 103 019. Deviations: no cafeteria layout; the pane rhythm of the
+  intermediate cars and their right side's louvres are the ICE 3's. Tests: `test/face-renfe-s103.test.ts`.
 - **S-102 Pato** (`esS102Nose.ts`, `esS102Car.ts`; paint and formation `esS102.ts`). The nose is one surface over a chart
   (`noseChart.ts`) fitted to four photographs and a line scan: the broad blunt bill with the deep coupler cover in two halves
   and two corners, lamps in bays at the bonnet's corners with the name once between them, the hood with its two intakes, the

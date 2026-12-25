@@ -1,10 +1,6 @@
 // The ICE 3 (DB class 403, and the multi-system 406) on the series kit's cars (shinkansen.ts): the nose of
 // deIce3Nose.ts, the doors, glazing, skirts, marks and roof of deIce3Car.ts, the paint here. Measured on the
 // photographs in assets/db-ice3/ (SOURCES.md). See docs/models/germany-trains.md.
-//
-// The first part of this file is the ICE 3's earlier cab face, which the AVE S-103 (esS103.ts) still wears.
-//
-// Heights over the rail, d behind the snout's tip (the coupler cover's front, 1.24 m up).
 
 import type { Pt } from "./sliceLoft.ts";
 import type { MeshBuilder } from "./meshBuilder.ts";
@@ -16,70 +12,6 @@ import { c, NO_NOSE } from "./seriesHelpers.ts";
 import { drawBogie } from "./cnCr450bfCar.ts";
 import { BAND, BODY, drawIce3Nose, JOIN as NOSE_JOIN, NARROW, NOSE_BOGIE } from "./deIce3Nose.ts";
 import { carFittings, DOOR, DOOR_OVAL, DOOR_W, END_DOOR, END_WINDOWS, FIELD_Y, type Ice3Owner, MID_BODY, MID_DOORS, MID_WINDOWS, PANE_Y, PANTOGRAPH, SIDE_FIELDS } from "./deIce3Car.ts";
-
-/** Where the face meets the body; the crown still rises behind it (`endCrown`) to the full 3.89 m. */
-const JOIN = 7.0;
-
-/**
- * The snout's centre line: the plough's foot 0.64 m up (just over the leading bogie's bolster) and 0.5 m back, the coupler cover's round
- * front at 1.24 m, the face rising steeply past the lamps (1.7 - 2.1 m) to the canopy's foot at
- * 2.4 m, 0.55 m back, then the glass leaning back at about 25 degrees to 3.55 m, 2.85 m back, the roof falling from the full 3.89 m about 8 m back.
- */
-const PROFILE: Pt[] = [
-  [0.64, 0.44], [0.75, 0.3], [0.9, 0.16], [1.05, 0.06], [1.15, 0.015], [1.24, 0], [1.4, 0.01], [1.6, 0.05], [1.8, 0.12], [2.0, 0.22],
-  [2.2, 0.36], [2.4, 0.55], [2.6, 0.75], [2.8, 1.0], [3.0, 1.32], [3.2, 1.72], [3.4, 2.25], [3.55, 2.85], [3.65, 3.5], [3.72, 4.3], [3.78, 5.2], [3.82, 6.1], [3.84, JOIN],
-];
-
-const ROWS = [...new Set([...PROFILE.map(([y]) => y), 1.3, 1.45, 1.66, 1.84, 2.1, 2.3, 2.5, 2.73, 3.3])].sort((a, b) => a - b);
-
-/** The canopy's glass ([y, d] edges on the nose's sides; the glass is drawn as far as `lat` from the centre line). */
-const GLASS_BACK: Pt[] = [[2.4, 0.95], [2.55, 1.6], [2.75, 2.3], [3.0, 2.85], [3.25, 3.15], [3.45, 3.3], [3.6, 3.45], [3.65, 3.5]];
-
-export const ICE3_FACE: SeriesCabFace = {
-  dJoin: JOIN, reach: 0.07, first: 8.45, roofFrom: 9, cols: [1, 9, 1, 1], tolerance: 0.04, wrap: true,
-  profile: PROFILE,
-  // a round snout: the corner is the whole half width, elliptic, reaching full width 3.6 m behind the
-  // centre line low down and at the join over the canopy
-  corner: [[0.64, 2.0], [3.84, 2.0]],
-  cornerDepth: PROFILE.map(([y, d]): Pt => [y, Math.max(0.05, Math.min(JOIN - d, 2.6 + Math.max(0, y - 2.4) * 6))]),
-  rows: ROWS,
-  // the face is white; its paint (the stripe, the canopy, the lamps) is drawn below
-  bands: (l) => [[0, 9, l.bands[0]![2]]],
-  lodBands: [[0, 1.24, "white"], [1.24, 1.38, "red"], [1.38, 9, "white"]],
-  lod: { profile: PROFILE, corner: [[0.64, 2.0], [3.84, 2.0]], rows: [0.64, 0.9, 1.24, 1.6, 2.0, 2.4, 2.8, 3.2, 3.55, 3.84], cornerDepth: [[0.64, 2.6], [2.4, 2.6], [2.8, 5.0], [3.2, 5.0], [3.55, 3.6], [3.84, 0.05]] },
-  lodGlass: { hw: 1.05, y: [2.4, 3.65] },
-  paint: [
-    // the canopy: a dark rim round the tinted glass, wrapping round onto the sides
-    { mat: "cabMask", front: [[2.36, -9], [3.68, -9]], back: GLASS_BACK.map(([y, d]): Pt => [y, d + 0.06]), top: 3.68, lat: 1.3 },
-    { mat: "cabGlass", front: [[2.4, -9], [3.65, -9]], back: GLASS_BACK, top: 3.65, lat: 1.26 },
-    // the dark plough under the coupler cover
-    { mat: "under", front: [[0.64, -9], [0.86, -9]], back: [[0.64, 1.3], [0.86, 0.9]] },
-  ],
-  fields: [
-    // the lamp clusters on the snout's upper corners, slanting down to the outside
-    // the canopy's lower corners curving up to its sides
-    { mat: "white", pts: [[0.5, 2.3], [1.45, 2.3], [1.45, 2.8], [1.2, 2.7], [0.95, 2.56], [0.7, 2.45]] },
-    { mat: "white", pts: [[-0.7, 2.45], [-0.95, 2.56], [-1.2, 2.7], [-1.45, 2.8], [-1.45, 2.3], [-0.5, 2.3]] },
-    { mat: "frameSilver", pts: [[0.26, 1.7], [0.62, 1.68], [0.86, 2.06], [0.34, 2.1]] },
-    { mat: "frameSilver", pts: [[-0.34, 2.1], [-0.86, 2.06], [-0.62, 1.68], [-0.26, 1.7]] },
-    // the upper lamp's grey housing under the canopy, and the DB mark between the clusters
-    { mat: "frameSilver", pts: [[-0.13, 2.16], [0.13, 2.16], [0.13, 2.36], [-0.13, 2.36]] },
-    { mat: "red", pts: [[-0.15, 1.68], [0.15, 1.68], [0.15, 1.82], [-0.15, 1.82]] },
-  ],
-  panes: [],
-  // the clusters' black louvres, parallel to their outer edges
-  decals: [0.38, 0.5, 0.62].flatMap((l): Array<{ mat: string; pts: Pt[] }> => [
-    { mat: "cabMask", pts: [[l - 0.08, 1.72], [l - 0.04, 1.72], [l + 0.2, 2.06], [l + 0.16, 2.06]] },
-    { mat: "cabMask", pts: [[-l - 0.16, 2.06], [-l - 0.2, 2.06], [-l + 0.04, 1.72], [-l + 0.08, 1.72]] },
-  ]),
-  texts: [{ text: "DB", lat: 0, y: 1.71, h: 0.08, mat: "white" }],
-  lamps: [
-    [0, 2.26, 0.07, "lampHead"],
-    [0.45, 1.82, 0.07, "lampHead"], [0.62, 1.96, 0.05, "lampHead"], [0.7, 2.03, 0.03, "lampRed"],
-    [-0.45, 1.82, 0.07, "lampHead"], [-0.62, 1.96, 0.05, "lampHead"], [-0.7, 2.03, 0.03, "lampRed"],
-  ],
-  wipers: [[[0.15, 2.62], [0.55, 3.25]]],
-};
 
 // ---------------------------------------------------------------------------
 // the train
