@@ -582,7 +582,7 @@ function cab(t: Steam): void {
       pane(0, 0.004, "trim");
       pane(0.03, 0.009, "glass");
       // the handrail under the windows, the riveted waist
-      pipe(t, "pipe", [[12.6, 2.77, s * (z + 0.05)], [14.2, 2.77, s * (z + 0.05)]], 0.017, 5);
+      pipe(t, "pipe", [[12.6, 2.77, s * (z + 0.05)], [14.2, 2.77, s * (z + 0.05)]], 0.017, 6); // even: the widest point, alike on both sides
       t.sideBox("seam", s, xa + 0.02, xb - 0.01, 2.9, 2.925, z - 0.002, z + 0.007);
     }
   });
@@ -742,7 +742,7 @@ function shroud(t: Steam): void {
         sidePlate(t, "paint", s, q.filter((p, i, all) => all.findIndex((o) => o[0] === p[0] && o[1] === p[1]) === i), zs, zs - zi);
       }
       // the door's rail, the yellow brake table
-      pipe(t, "pipe", [[x0 + 0.05, 2.0, s * (zs + 0.04)], [x0 + 0.05, 2.75, s * (zs + 0.04)]], 0.018, 5);
+      pipe(t, "pipe", [[x0 + 0.05, 2.0, s * (zs + 0.04)], [x0 + 0.05, 2.75, s * (zs + 0.04)]], 0.018, 6);
       decal(t, "yellow", s, [[1.08, 2.13], [1.5, 2.13], [1.5, 2.33], [1.08, 2.33]], zs + 0.004);
       decal(t, "black", s, [[1.095, 2.145], [1.485, 2.145], [1.485, 2.315], [1.095, 2.315]], zs + 0.007);
       for (const y of [2.18, 2.22, 2.26, 2.3]) decal(t, "yellow", s, [[1.12, y - 0.007], [1.45, y - 0.007], [1.45, y + 0.007], [1.12, y + 0.007]], zs + 0.01);
@@ -824,7 +824,7 @@ export function tenderBody(t: Steam): void {
       line(x0 + 0.02, x1 - 0.02, low - 0.03, low - 0.008);
       for (const x of [2.55, 3.55, 4.75, 5.55]) line(x - 0.011, x + 0.011, edge + 0.01, top - 0.02);
       for (const x of [6.5, 7.4]) line(x - 0.011, x + 0.011, edge + 0.01, low - 0.04);
-      pipe(t, "pipe", [[x0 + 0.02, 3.05, s * (half + 0.055)], [6.0, 3.05, s * (half + 0.055)]], 0.02, 5);
+      pipe(t, "pipe", [[x0 + 0.02, 3.05, s * (half + 0.055)], [6.0, 3.05, s * (half + 0.055)]], 0.02, 6);
       for (const x of [1.95, 3.9, 5.9]) t.sideBox("pipe", s, x - 0.02, x + 0.02, 3.03, 3.07, half - 0.005, half + 0.055);
       // the oval works plate and the white tag under the number
       decal(t, "brassDull", s, ngon(10, 1, 0).map(([a, b]): Pt => [3.9 + a * 0.08, 2.45 + b * 0.1]), z + 0.002);

@@ -43,6 +43,10 @@ describe("the Renfe 141F's front", () => {
 });
 
 describe("the Renfe 141F's sides", () => {
+  it.each(["locomotive", "tender"])("is centred across: the %s", (unit) => {
+    const z = tris(unit).flatMap((t) => t.p.map((v) => v![2]!));
+    expect(z.reduce((m, v) => Math.max(m, v), -9)).toBeCloseTo(-z.reduce((m, v) => Math.min(m, v), 9), 5);
+  });
   it("wraps cylinder and valve chest in one casing taller than the cylinder alone", () => {
     for (const y of [0.65, CYL.y, 1.15, CYL.valveY]) expect(covers(engine, "cylinder", X(3.4), y, 1.3), `${y}`).toBe(true);
   });
