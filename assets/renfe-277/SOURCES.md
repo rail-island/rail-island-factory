@@ -35,8 +35,8 @@ shows; the photographs above show one nose each.
 `green` is the dark Renfe green with the yellow line of 277 026 and 277 047; its numbers are those of 277-047-7
 (`photo-renfe-277-047-en-mfa-gijon.jpg`): yellow under the nose door, the old cast 7747 and "RFE" painted over, the
 emblem on the door, the line ending at the door's sill. The museum engines (7702, 7766) wear lighter greens.
-No photograph of a 277 in blue was found: `blue` (a kept parameter value) is drawn as the blue-with-yellow-line
-scheme of Renfe's older electrics, its number 277-015-4 (old 7715) is not photographed.
+No photograph of a 277 in blue was found, so `blue` (a kept parameter value, titled "Light green") is the light green
+of the museum engine 7702 (Martorell, AZAFT): "RFE" and 7702 on the face, no emblem, no number of 1971.
 
 ## Measured in 2026-12
 

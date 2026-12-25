@@ -536,6 +536,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-db-v200": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the V 200 with two windscreens, grilled ovals over the lamps, a blue-grey skirt and the lettering of V 200 007." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Paint the orient red engine's upper sides and roof silver white, as on its photograph." },
   ],
   "proc-vehicle-dhr-b-class": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild now No. 788, with inclined cylinders and full valve gear, a bulging saddle tank, the open cab and a rounded rear with railings." },
@@ -857,6 +858,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-obb-1142": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the 1142 with large rimmed headlamps, the top lamp between wide windscreens and an arched skirt over full bogies." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Paint the blood orange engine's roof cream, as on its photograph." },
   ],
   "proc-vehicle-obb-1144": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with a raked shell, large windscreens, a roof-edge headlamp, corrugated roof flanks and new running gear." },
@@ -922,6 +924,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-renfe-277": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the Renfe 277 with the short tall bonnet, round-cornered windscreens, large headlamp and spoked bogies." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Replace the blue paint, which no photograph shows, with the light green of engine 7702." },
   ],
   "proc-vehicle-renfe-354": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild 354-001-0 with its swept face, five rounded panes, stepped bumper and level roof spine with twin headlight." },

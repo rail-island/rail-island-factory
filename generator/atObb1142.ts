@@ -56,7 +56,7 @@ export const OBB1142_LIVERIES: Record<string, Livery1142> = {
     photo: "photo-obb-1142-679-bei-der-lagergasse.jpg",
     number: "1142 679-8",
     palette: {
-      red: c("#d24a26"), ivory: c("#e9dfbd", 0.55), skirt: c("#3a3b3d", 0.7), roof: c("#74777a", 0.75), casing: c("#74777a", 0.75),
+      red: c("#d24a26"), ivory: c("#e9dfbd", 0.55), skirt: c("#3a3b3d", 0.7), roof: c("#d8ceae", 0.75), casing: c("#cbc2a4", 0.75),
     },
     // ivory lines at the lip, under the windows and along the eave, the whole way round
     side: [[FOOT, 1.4, "skirt"], [1.4, LIP + 0.02, "ivory"], [LIP + 0.02, 2.42, "red"], [2.42, 2.49, "ivory"], [2.49, EAVE, "red"], [EAVE, 4.2, "roof"]],

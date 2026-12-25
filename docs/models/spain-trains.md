@@ -176,7 +176,7 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   the bonnet a half ellipse in plan with its face at 9.55 m, 3.47 m high at the screens; no door under the cab's window, one
   door a side into the machine room; the roof 4.21 m over the cabs with the diamonds (3.35 m either side) in a well between
   them; pivots 10.4 m, axles 2.4 m apart, equalising arms and hanging leaf springs. `green` is 277-047-7 (old 7747) at
-  Gijon; `blue` (277-015-4) is unverified.
+  Gijon; `blue` (the stored value, titled "Light green") is the museum engine 7702.
 - **319** (`es319.ts`). The GM-EMD Co'Co' as the rebuilt 319.2 / .3 carbody of 1984 - 92 (the draft
   was a streamlined GM nose), measured on 319.254 side-on and 319.310 head-on: 19.50 m, 4.145 m
   high, drawn 3.0 m wide (3.08 real). The flat face with chamfered corners, the brow sloping back
