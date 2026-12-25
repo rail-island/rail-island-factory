@@ -139,12 +139,13 @@ export function carFittings(plan: CarPlan): (m: MeshBuilder, b: SliceBody, X: At
         for (const y of [1.52, 2.84]) m.rod("rail", P(y, -0.01), P(y, 0.014), 0.011, 4, false);
       }
     });
-    m.scope("lettering", () => {
+    // no photograph shows the number of a red MoHa: those go unlettered
+    if (!kyushu || plan.cls === "KU") m.scope("lettering", () => {
       // the class in katakana and the number low on the side; JR Kyushu's repeated lettering round it
       const h = 0.095, w = 0.068, t = 0.014, digits = plan.number, W = digits.length * (w + 0.012) + 0.2, y = kyushu ? 1.33 : 1.315;
       const first = plan.cls === "KU" ? KU : MO, u0 = -W / 2;
       sides(m, on, "number485", plan.numberD, [...drawn(first, u0, y, 0.085, h * 0.82, t * 0.8), ...drawn(HA, u0 + 0.095, y, 0.085, h * 0.82, t * 0.8), ...strokeText(digits, u0 + 0.2, y, h, w, 0.012, false, t).map((p): Pt => [p[0], p[1]])]);
-      if (!kyushu || plan.cls !== "KU") return;
+      if (!kyushu) return;
       const mark = (d: number, tris: readonly Pt[]): void => sides(m, on, "mark", d, tris);
       mark(7.65, express(0, 1.55, 0.31, 3.42));
       for (const e of [1, -1]) for (let k = 0; k < 3; k++) {

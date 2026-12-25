@@ -86,6 +86,12 @@ describe("the 485's cars", () => {
     expect(Math.max(...high) - Math.min(...high)).toBeLessThan(1.5);
   });
 
+  it("letter no number on the red MoHa, which no photograph shows", () => {
+    const numbered = (livery: string): boolean => exterior({ unit: "middleCar", livery }).some((t) => t.material === "number485");
+    expect(numbered("jnr")).toBe(true);
+    expect(numbered("kyushu")).toBe(false);
+  });
+
   it("marks every pane as glass and names no opaque paint after one", () => {
     for (const unit of ["endCar", "middleCar"]) {
       const model = DESIGNS.get(ID)!.build({ unit }) as unknown as { groups: Map<string, unknown>; palette: Record<string, MaterialSpec> };
