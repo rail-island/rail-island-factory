@@ -652,6 +652,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-kenworth-w900": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it as the black no. 106 with a deep chrome grille frame, a long level bonnet and ten-hole wheels." },
   ],
+  "proc-vehicle-kpev-p8": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the P 8 with the domed smokebox door, lanterns, tall cylinders and open tender, as 2455 Posen and 38 2267." },
+  ],
   "proc-vehicle-kvag-gt4": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Trams look too generic: rebuild it with its own front, side and rear shapes (narrow tapering ends, two lamps one over the other, route number box on the roof)." },
   ],
