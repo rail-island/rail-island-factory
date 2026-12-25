@@ -1,7 +1,7 @@
 # CD Green-White Coach source references
 
 **Covers** - provenance, coordinate conversion, per-variant measurements and reconstruction choices of the nine CD green and white coaches.
-**Code** - `generator/cdGreenWhiteCoach.ts`, `generator/csdCoachParts.ts`, `native/cd_<variant>/landmarks.json`.
+**Code** - `generator/cdGreenWhiteCoach.ts`, `generator/cdGreenWhiteParts.ts`, `generator/cdYCoachBody.ts`, `native/cd_<variant>/landmarks.json`.
 **See also** - [photos](PHOTOS.md), [CD green and white coaches](../../docs/models/cd-green-white.md), [CSD coaches](../../docs/models/csd-coaches.md).
 
 ## Original evidence
@@ -31,10 +31,9 @@ Side canvases are 250 (Y) or 270 (BDmeer, Bdmtee) by 50 pixels. `z_dec` paints t
 
 ## Choices and deviations
 
-- The lookout bay reaches 1.525 m from the centreline instead of the XML's 1.6 m, so it and its glass stay inside the repository's 3.1 m width envelope (as the CSD Dsk's duckets).
+- The lookout bay reaches 1.542 m from the centreline instead of the XML's 1.6 m, so it and its glass stay inside the repository's 3.1 m width envelope (as the CSD Dsk's duckets).
 - Buffers at the standard 1.75 m spacing, round 0.18 m tail lamps where the BMPs paint 2-pixel patches (y 1.5 m; Beel 1.75 m; Bdmtee 2.7 m), as on the CSD coaches.
-- Beel and BDmeer get a second, lower step under their low entrances; Bdmtee keeps the CSD Bdmtee's green aprons and step boards under its centre doors.
-- The white 3 by 5 pixel marks beside the toilets (and Bdmtee's doors) are the class numerals: a white "1" on the A, "2" on the others, drawn in the stroke numerals of the CSD coaches. The A's "1" is narrower than its mark, so its landmark rows carry a 1.5-pixel tolerance. The smaller inscriptions are not modelled.
+- Where a photograph contradicts the BMP it wins, and the landmark row says so in `uncertainty`: windows 1.88 to 3.06 m over the rail, narrow round-ended door lights, the roller gangway, the class numeral in its lined sign, no door at the Ds's right far end.
 
 ## Running numbers
 
@@ -44,15 +43,15 @@ CD emblem plus a UIC number (check digit verified by the tests) on both sides (`
 |---|---|---|
 | a | 51 54 19-41 123-3 | illustrative (A149 series) |
 | ab | 51 54 39-41 045-4 | illustrative (AB349 series) |
-| b | 51 54 20-41 456-4 | illustrative (B249 series) |
+| b | 50 54 20-41 511-7 | legible on photo-cd-vuz-b-kolin.jpg |
 | bee | 51 54 20-41 789-8 | illustrative |
 | beel | 61 54 20-70 015-0 | illustrative |
 | bds | 51 54 82-41 120-1 | illustrative (BDs449 series) |
-| ds | 51 54 92-41 030-0 | illustrative |
+| ds | 50 54 95-40 008-5 | read on photo-cd-vuz-ds.jpg (a soft print; the check digit fits) |
 | bdmeer | 50 54 82-44 017-7 | illustrative |
 | bdmtee | 50 54 22-44 268-9 | legible on photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg, a coach in this livery |
 
-No legible photograph was available for the others (the network policy blocked new downloads); the numbers follow the UIC format of each type and are marked illustrative.
+No legible photograph in this livery was found for the others; the numbers follow the UIC format of each type and are marked illustrative.
 
 ## Photo check
 
@@ -81,3 +80,10 @@ The Bdmtee photographs confirm the green window band between the light upper bod
 | `photo-bdmtee-cd-blue-praha-liben.jpg` | https://commons.wikimedia.org/wiki/File:Praha-Libe%C5%88%2C_sp%C4%9B%C5%A1n%C3%BD_vlak_%C4%8CD_%2801%29.jpg (2016-12-21) | SJu (ŠJů) | CC BY 4.0 | a Bdmtee in the blue beside a green and white coach: the same bands, the navy double doors and roof |
 
 Simplified: the pictogram panels, the class signs' plates and pictograms, "Narodni dopravce", the small inscriptions and the UIC prefixes are left out. The AB, Bee and Bdmtee numbers are illustrative (UIC check digits valid), the A, B and BDs numbers as photographed.
+| `photo-cd-vuz-b-kolin.jpg` | https://commons.wikimedia.org/wiki/File:CD-vuz_B-Kolin.jpg | Honza Groh (Jagro) | CC BY-SA 3.0 | the default B: its number 50 54 20-41 511-7, the emblem, the louvre, the class sign with its seat numbers, five ventilators along the roof, the frames, the green end |
+| `photo-cd-vuz-ds.jpg` | https://commons.wikimedia.org/wiki/File:CD-vuz_Ds.jpg | Honza Groh | CC BY 3.0 | the right side of the Ds: the lookout bay, two luggage doors, four windows, the narrow light at the far end in place of a door, the number read as 50 54 95-40 008-5 (a soft print) |
+| `photo-bdmtee281-22-44-218-4-tyniste-nad-orlici.jpg` | https://commons.wikimedia.org/wiki/File:Bdmtee281_22-44_218-4_T%C3%BDni%C5%A1t%C4%9B_nad_Orlic%C3%AD.jpg | Tomáš Slach | CC BY-SA 4.0 | the Bdmtee: door steps and handles, foot tabs, corner recess, fixed panes, the louvre before the number, two ventilators |
+| `photo-cd-vuz-ab.jpg` | https://commons.wikimedia.org/wiki/File:CD-vuz_AB.jpg | Honza Groh (Jagro) | CC BY-SA 3.0 | the AB: the yellow line over the 1st class half, signs 2 and 1 (71-118, 11-46), frosted toilets, a ventilator at each, the end arch and gangway, yellow step edges |
+| `photo-cermna-nad-orlici-vlak-na-nadrazi-posledni-vuz.jpg` | https://commons.wikimedia.org/wiki/File:%C4%8Cermn%C3%A1_nad_Orlic%C3%AD,_vlak_na_n%C3%A1dra%C5%BE%C3%AD,_posledn%C3%AD_v%C5%AFz.jpg | ŠJů (cs:ŠJů) | CC BY-SA 3.0 | the blue Bdmtee: its end (grey arch, navy wall, one door leaf, lamps at 2.7 m), no emblem on the side, the number after the left door |
+| `photo-cd-class-ab-coach-1.jpg` | https://commons.wikimedia.org/wiki/File:%C4%8CD_Class_AB_coach_1.JPG | PetrS. | CC BY-SA 3.0 | the blue AB 50 54 39-40 276-7 (legible): grey roof without a white line, the emblem between the first windows, the number line at the foot |
+| `photo-bogie-cd-class-ab.jpg` | https://commons.wikimedia.org/wiki/File:Bogie_CD_Class_AB.jpg | PetrS. | CC BY-SA 3.0 | the Goerlitz V bogie under an AB: springs, axle boxes, beam; the emblem's place and the sign's foot |

@@ -374,8 +374,8 @@
    "nodes": [
     "body/left-side/window-7/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L08",
@@ -391,8 +391,8 @@
    "nodes": [
     "body/left-side/window-8/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L09",
@@ -408,8 +408,8 @@
    "nodes": [
     "body/left-side/window-9/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L10",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/window-10/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L11",
@@ -527,8 +527,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "B02",
@@ -663,8 +663,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "F02",

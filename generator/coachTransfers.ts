@@ -86,6 +86,7 @@ const greenWhite = (variant: string, title: string, centre = 12.25): CoachTransf
   native: `native/cd_${variant}`,
   centre,
   report: `COMPARISON-${variant}.md`,
+  doc: { code: ["generator/cdGreenWhiteCoach.ts", "generator/cdGreenWhiteParts.ts", "generator/cdYCoachBody.ts"], title: "CD green and white coaches", path: "docs/models/cd-green-white.md" },
 });
 
 const bmo = (key: string, title: string, livery: string): CoachTransfer => ({
