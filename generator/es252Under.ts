@@ -35,13 +35,14 @@ function bogie(m: MeshBuilder, e: number): void {
   const xc = e * BOGIE.x, R = BOGIE.R, N = 18, ay = R * Math.cos(Math.PI / N);
   const bx = (mat: string, u0: number, u1: number, y0: number, y1: number, z: [number, number]): void => block(m, mat, Math.min(xc + e * u0, xc + e * u1), Math.max(xc + e * u0, xc + e * u1), y0, y1, z[0], z[1]);
   const P = (q: readonly Pt[]): Ring => q.map((p): [number, number] => [xc + e * p[0], p[1]]);
+  // eighteen sides stand on a flat with no turn (N = 2 mod 4)
   m.bogie(() => {
     for (const u of [-BOGIE.half, BOGIE.half])
       m.scope("wheelset", () => {
         const x = xc + e * u, axle = ngon(8, 0.09, 0, x, ay);
         m.sweep("bogie", "z", axle, -0.7, axle, 0.7, false);
         for (const s of [-1, 1]) {
-          sweepZ(m, "tyre", ngon(N, R, Math.PI / N, x, ay), side(s, 0.665, 0.8));
+          sweepZ(m, "tyre", ngon(N, R, 0, x, ay), side(s, 0.665, 0.8));
           sweepZ(m, "wheel", ngon(12, R * 0.86, 0, x, ay), side(s, 0.795, 0.815));
         }
       });

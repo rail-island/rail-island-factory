@@ -27,13 +27,14 @@ describe("Renfe 252", () => {
     }
   });
 
-  it("is 20.38 m long and exactly centred across, inside the loading gauge", () => {
+  it("is 20.38 m long and exactly centred across, inside the loading gauge, its wheels on the rail", () => {
     for (const livery of LIVERIES) {
       const pts = all[livery]!.flatMap((t) => t.p), x = size(pts, 0), z = size(pts, 2);
       expect(x[1] - x[0]).toBeCloseTo(2 * HALF, 3);
       expect(Math.abs(x[0] + x[1])).toBeLessThan(1e-5);
       expect(Math.abs(z[0] + z[1])).toBeLessThan(1e-5);
       expect(z[1]).toBeLessThanOrEqual(1.55);
+      expect(size(pts, 1)[0]).toBeCloseTo(0, 5);
     }
   });
 
