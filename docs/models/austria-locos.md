@@ -1,7 +1,7 @@
 # Austria's locomotives
 
 **Covers** - the nine Austrian electric, diesel and steam locomotives: what each is built on, its liveries, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
+**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1142Body.ts`, `generator/atObb1142Under.ts`, `test/face-obb-1142.test.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-units.md](austria-units.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 ## OBB 1116 Taurus (`proc-vehicle-obb-1116`)
@@ -44,38 +44,11 @@
 
 ## OBB 1142 (`proc-vehicle-obb-1142`)
 
-| | |
-|---|---|
-| Built on | the box locomotive kit (`boxLocoKit.ts`) with its own profile, `generator/atObb1142.ts`; no kit change |
-| Parameters | `livery` trafficRed (the 1987 scheme with the Pflatsch, default) / bloodOrange (the delivery paint) |
-| Figures | 16.22 m over the buffers, 2.98 m wide, eave 3.30 m, cab roofs 3.75 m, the raised machine-room roof 4.0 m; Bo'Bo', bogies 7.7 m apart, 2.95 m wheelbase, 1.25 m wheels; 83.5 t, 4,000 kW, 150 km/h (de.wikipedia "OBB 1042", the 1142 figures) |
-
-- **Side** (projective fit over the eleven machine-room openings of 1142 668 at Graz, pitch 0.914 m,
-  anchored on the buffer faces at +-8.11 m): at each end the cab side window (5.85 - 6.38 m from the
-  middle, with the red mirror box) and the cab door (5.02 - 5.75 m, its window, the handrails either
-  side); between them eleven openings 0.76 m wide, nine vertical-slat grilles (2.64 - 3.16 m) and two
-  windows (2.58 - 3.16 m), the 5th and 7th, one with a bar. Heights from the near-orthographic Passau
-  photograph (324 px/m): light grey band 1.45 - 1.84 m, window heads 0.14 m under the 3.30 m eave.
-- **Front**: nearly upright, 7.40 m from the middle at the band, leaning back to 7.16 m at the eave
-  and rounding into the cab roof; a 5 cm bow in plan and 0.32 m round corners (head-on StB photograph).
-  Two windscreens 1.06 m wide side by side (2.48 - 3.25 m), the top headlight's round housing on the
-  roof edge, the headlights in the band (1.71 m, +-1.08 m), the tail lamps above them in the red
-  (2.19 m), a grab rail under the windscreens, rectangular buffers, the plough.
-- **Roof**: the cab roofs round over from the eave; between them the machine room's raised roof
-  (|x| < 5.45 m) with its side grilles and four fan hatches; the single-arm pantographs at +-3.5 m
-  on it (the rear raised), the busbar and the main breaker between them.
-- **Paint**: traffic red, the light grey band, umbra grey below, grey roof; the grey cab cap round
-  the windscreens down to 2.41 m, swept back onto the side ahead of the cab window; the white Pflatsch
-  on the front and behind one door on each side (diagonally symmetric) with the white running number
-  1142 668-1, red on the front's band. Blood orange: ivory lines at 1.45 and 2.36 m the whole way round,
-  dark grey below, ivory Pflatsch and number 1142 679-8.
-- **References**: `assets/obb-1142/` (eight Commons photographs: 1142 668, 621, 602, 694, 679, 578,
-  579 and the 1042.517; SOURCES.md).
-- **Deviations**: the bogie arches in the skirt are not cut; the width, bogie centres, wheelbase and
-  wheel size are photo estimates (no published drawing found); the side of 1142 621 (one window at the
-  cab, no separate cab window) is a variant not drawn.
-- **Triangles**: 14,524 (blood orange 14,532); the distant model a coarser profile with only the raised
-  roof, within 100.
+- **Built on** its own surfaces: `atObb1142Body.ts` (shell, ends, sides), `atObb1142Under.ts` (running gear, roof), `atObb1142.ts` (liveries, distant model), measured through cameras fitted to six photographs; the measurements stand in the modules.
+- **Parameters**: `livery` - `trafficRed` "Traffic red" (1142 694-7, the 1987 scheme), `bloodOrange` "Blood orange" (1142 679-8, the delivery paint).
+- **Figures** (German Wikipedia "OBB 1042"): 16.22 m over the buffers, 83.5 t, 4,000 kW, 150 km/h. From the photographs: 2.85 m wide without its rails, bogies 7.8 m apart, 3.4 m wheelbase, 1.25 m wheels.
+- **Deviations**: the blood orange roof is grey as on 1042.517 (679's is cream); the cab without a door of 1142 621 and the small paired lamps of 578 and 579 are not drawn; the far flank of the roof and the inner side of the bogies are guessed.
+- **Triangles**: 15,664 (blood orange 15,910); distant model within 100.
 
 ## OBB 1110 (`proc-vehicle-obb-1110`)
 

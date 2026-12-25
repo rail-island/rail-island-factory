@@ -24,6 +24,7 @@ const REDRAWN = [
   "ir-wag12b",
   "db-v200",
   "cr-hxd3c",
+  "obb-1142",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
