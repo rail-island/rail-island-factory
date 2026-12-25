@@ -298,6 +298,8 @@ export interface ShinkansenSeries {
   bufferHeadShape?: "round" | "rect";
   /** With buffers at the cab ends: the buffer heads' (the coupling plane's) distance ahead of the face's tip (default 0.65): the Talgo III's short buffers close to its apron. */
   bufferGap?: number;
+  /** No kit coupler at the cab ends: the cab face's own fittings draw it (the London 1938 stock's); the coupling planes and the joints stay. */
+  ownCabCoupler?: true;
   /** The roof arc's segments (default 8). */
   arc?: number;
   /** The centre coupler's height (default 1.0 m; a tube car's sits under its low floor). */
@@ -384,8 +386,8 @@ export interface ShinkansenSeries {
   powerCar?: SeriesPowerCar;
   /** Fittings of the series' own, drawn in place of the plain underfloor box (`rearEndCar`: a train's rear end car, drawn with the series' `rearEnd` layout). */
   fittings?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[]; rearEndCar?: boolean }) => void;
-  /** The series' own bogie at xc, drawn in place of the kit's under every car (not on Jacobs joints): the Vande Bharat's. */
-  drawBogie?: (m: MeshBuilder, xc: number) => void;
+  /** The series' own bogie at xc, drawn in place of the kit's under every car (not on Jacobs joints): the Vande Bharat's; `cab` under a car with a cab end. */
+  drawBogie?: (m: MeshBuilder, xc: number, at: { cab: boolean }) => void;
   /** The series' own drawing of a door in place of the kit's, true where it drew one (usTransit.ts CarDef.drawDoor). */
   drawDoor?: CarDef["drawDoor"];
   /** With `jacobsInset`: how far the skirt is open from the joint over its Jacobs bogie (default as over the other bogies): a longer bogie of its own (the CD 847's). */
@@ -665,7 +667,7 @@ function carDef(s: ShinkansenSeries, l: ShinkansenLivery, end: boolean, pantogra
     },
     ...(s.drawBogie ? { drawTruck: s.drawBogie } : {}),
     ...(s.drawDoor ? { drawDoor: s.drawDoor } : {}),
-    coupler: s.endCoupler === "buffers" ? "buffers" : "centre", couplerY: couplerOf(s), ...(s.bufferBeam === false ? { bufferBeam: false } : {}), ...(s.bufferHeadShape ? { bufferHeadShape: s.bufferHeadShape } : {}),
+    coupler: s.endCoupler === "buffers" ? "buffers" : "centre", couplerY: couplerOf(s), ...(s.ownCabCoupler ? { noCabCoupler: true as const } : {}), ...(s.bufferBeam === false ? { bufferBeam: false } : {}), ...(s.bufferHeadShape ? { bufferHeadShape: s.bufferHeadShape } : {}),
     gap: [end ? frontGap(s, true) : GAP, twoCabs(s) ? frontGap(s, true) : GAP],
     // a Jacobs bogie's skirt cut reaches in from the joint: the cabin stops short of it
     ...(s.jacobs ? { cabin: [end ? first - 1.2 : reach - GAP + 0.05, L - (reach - GAP) - 0.05] as const } : end ? { cabin: [first - 1.2, twoCabs(s) ? L - first + 1.2 : L] as const } : {}),

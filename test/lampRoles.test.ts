@@ -19,6 +19,7 @@ const REDRAWN = [
   "cr-crh6a",
   "cr-crh3c",
   "ns-plan-v",
+  "lu-1938-stock",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

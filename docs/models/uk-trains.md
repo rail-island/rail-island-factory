@@ -19,7 +19,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 | `proc-vehicle-br-class-158` | Class 158 | its own cars on bogies (`brClass158.ts`) | `unit`, `livery` (`regional`, `northern`) | two cars of 22.57 m, 2.70 m wide; 145 km/h |
 | `proc-vehicle-br-class-142` | Class 142 Pacer | its own two-axle cars (`brClass142.ts`) | `unit`, `livery` (`provincial`, `northern`, `walesTeal`, `provincialBlue`, `metro`, `walesWrap`) | two cars of 15.45 m; 120 km/h |
 | `proc-vehicle-br-class-378` | Class 378 Capitalstar | series, cab face (`brClass378.ts`) | `unit`, `cars` 2 - 5 | Electrostar, 2.80 m wide, end car 20.4 m, middle 20.1 m; 2,400 kW a five-car unit; 121 km/h |
-| `proc-vehicle-lu-1938-stock` | London 1938 Stock | series, metro, flat domed cab | `unit`, `cars` 2 - 7 | tube profile, 2.62 m by 2.88 m; 72 km/h |
+| `proc-vehicle-lu-1938-stock` | London 1938 Stock | series, metro, cab face (`lu1938Face.ts`) | `unit`, `cars` 2 - 7 | tube profile, 2.62 m by 2.88 m; 72 km/h |
 | `proc-vehicle-br-class-55` | Class 55 Deltic | its own cab surfaces (`brClass55.ts`; [recognisable-locos.md](recognisable-locos.md)) | `livery` (`twoToneGreen`, `brBlue`) | Co-Co, 21.18 m, 2,460 kW, 160 km/h |
 | `proc-vehicle-br-class-37` | Class 37 | its own cab surfaces (`brClass37.ts`) | `livery` (`green`, `brBlue`, `railfreight`) | Co-Co, 18.745 m, 1,300 kW, 145 km/h |
 | `proc-vehicle-br-class-47` | Class 47 | its own body and bogies (`brClass47.ts`; [recognisable-locos.md](recognisable-locos.md)) | `livery` (`twoToneGreen`, `brBlue`, `intercity`) | Co-Co, 19.38 m, 1,925 kW, 153 km/h |
@@ -74,7 +74,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
   The feed pump's ram rides on the right crosshead (`crossheadParts`, `cylinder.incline`: animation.md). The
   tender, its barrel across it, is the same for both. Test: `test/rocket.test.ts`.
 - **1938 Stock.** A metro on the series kit: no collector is drawn (the tube's conductor
-  rails are not modelled), nor the shoe gear on the bogies.
+  rails are not modelled); the bogies carry the shoe gear on its grey beam.
 
 ## The Eurostar e300
 
@@ -107,26 +107,13 @@ About 15,600 triangles the original power car, 16,000 the blue one, 7,900 a trai
 
 ## London 1938 Stock
 
-Measured on the photographs in `assets/lu-1938-stock/` (the South Ealing and Amersham
-heritage unit, the London Transport Museum's car 10012). The body is the tube profile:
-2.62 m wide, upright sides to the window and door heads at 2.3 m, then a low dome to the
-2.88 m crown, painted the roof's oxide red over the body's LT red; the side number (10012)
-in gold. The driving motor car (16.0 m over the couplers) and the trailer (15.5 m) stand on
-bogies centred 10 m apart. Each side has double doors parting in the middle either side of
-a bay of four windows, a single door near each end (the driving car's at its rear) and, on
-the driving car, the cab door behind the cab; the leaves open (docs/models/doors.md).
-
-The cab front (`lu1938Parts.ts`) is flat, its corners rounded in plan and its roof domed
-down to it with the fan vent on the dome: the centre door between two windscreens, the set
-number box (747) on it and the car letter beside it, the destination blind and the marker
-and tail lamps on the left seen from ahead, grab handles on stand-offs, the headstock and
-step under it and the coupler under the floor at 0.45 m. All the equipment hangs under the
-floor between the bogies, as the type introduced. What keeps the red from reading flat is
-laid on the shell (`bodyDetail`): a polished frame around every side window, the dark rain
-strip along the side just under the roof's edge, and the roof's transverse panel seams every
-1.3 m in a darker oxide. About 10,500 triangles the driving car.
-`test/lu1938.test.ts` checks the profile, the domed cab, the layout, the body detail and
-the budget.
+Measured on the photographs in `assets/lu-1938-stock/`, with cameras fitted to four of them. The cars
+(`lu1938Parts.ts`): three bays of four windows with hinged top lights, two double doors and a single one near each
+inner end, every doorway cut up into the roof under a rain hood; rounded inner ends with a door and no gangway;
+the black solebar and bogies 2.4 m from the ends with their grey shoe beams. The cab end (`lu1938Face.ts`): a bowed
+face whose red ends in an arch, the outer windows' heads following it, the dome with its fan of slots over the door,
+and the coupler, step beam, cocks and hoses under it. It is the A end of set 747 (10012) as at Amersham.
+Tests: `test/lu1938.test.ts`, `test/face-lu-1938-stock.test.ts`.
 
 ## The locomotives
 

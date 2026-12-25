@@ -1,5 +1,5 @@
 // London's 1938 tube stock (generator/ukUnits.ts TUBE1938, generator/lu1938Parts.ts):
-// the tube profile, the flat domed cab front, the door layout and the bogies.
+// the tube profile, the domed cab end, the door layout and the bogies (the face's own marks: face-lu-1938-stock.test.ts).
 import { describe, expect, it } from "vitest";
 import { lu1938Stock, TUBE1938 } from "../generator/ukUnits";
 import { TUBE_LAYOUT } from "../generator/lu1938Parts";
@@ -23,15 +23,15 @@ describe("London 1938 Stock", () => {
     expect(TUBE1938.C - TUBE1938.S).toBeGreaterThan(0.5);
   });
 
-  it("has a flat cab front whose roof domes down to it", () => {
-    expect(TUBE1938.flatCab).toBeDefined();
-    const dome = TUBE1938.cabNose!.C;
-    expect(dome[0]![1]).toBeLessThan(TUBE1938.C - 0.2);
-    expect(dome[dome.length - 1]![1]).toBeCloseTo(TUBE1938.C, 5);
+  it("joins the cab's dome to the body at the roof's full height, its crown line rising all the way", () => {
+    const face = TUBE1938.cabFace!;
+    expect(face.reshape!(0, TUBE1938.C, 0)).toBeCloseTo(face.dJoin, 5);
+    const rise = [2.5, 2.6, 2.7, 2.8].map((y) => face.reshape!(0, y, 0));
+    rise.forEach((d, i) => expect(d).toBeGreaterThan(i ? rise[i - 1]! : 0));
   });
 
   it("lays out its doors and windows without overlaps, the double doors parting in the middle", () => {
-    for (const [car, len] of [["end", TUBE1938.endLength - 0.07 - 0.25], ["middle", TUBE1938.midLength - 0.5]] as const) {
+    for (const [car, len] of [["end", TUBE1938.endLength - 0.25 - 0.25 - TUBE1938.cabFace!.dJoin], ["middle", TUBE1938.midLength - 0.5]] as const) {
       const l = TUBE_LAYOUT[car];
       const spans = [...l.doors.map(([a, b]) => [a, b] as const), ...l.windows].sort((p, q) => p[0] - q[0]);
       spans.forEach(([a, b], i) => {
@@ -44,20 +44,25 @@ describe("London 1938 Stock", () => {
     }
   });
 
-  it("stands on two bogies centred on each car, within the rail budget", () => {
+  it("stands on two bogies, the motor car's leading one further back from the cab, within the rail budget", () => {
     for (const unit of ["endCar", "middleCar"]) {
       const m = lu1938Stock({ unit });
-      expect(m.triangleCount()).toBeLessThanOrEqual(16000);
+      expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(16000);
     }
-    expect(TUBE1938.centredBogies).toBe(true);
+    const join = TUBE1938.cabFace!.dJoin;
+    const [a, b] = TUBE1938.endBogies!, [c, d] = TUBE1938.midBogies!;
+    expect(a + join).toBeGreaterThan(15.5 - (b + join) + 0.5);
+    expect(c).toBeCloseTo(15 - d, 5);
   });
 
-  it("breaks up the plain red: window frames, the rain strip and the roof's panel seams on every car", () => {
+  it("breaks up the plain red: the rain strip, the hinged top lights, the lettering and the roof's sheets on every car", () => {
     for (const unit of ["endCar", "middleCar"]) {
       const { json, bin } = parseGlb(lu1938Stock({ unit }).toGlb("tube"));
       const mats = new Map<string, number>();
       for (const t of collectTriangles(json, bin)) mats.set(t.material, (mats.get(t.material) ?? 0) + 1);
-      for (const mat of ["winFrame", "gutter", "seam"]) expect(mats.get(mat) ?? 0, `${unit} ${mat}`).toBeGreaterThan(0);
+      for (const mat of ["winFrame", "gutter", "topLight", "lettering", "roofSeam"]) expect(mats.get(mat) ?? 0, `${unit} ${mat}`).toBeGreaterThan(0);
+      // the shoe beams hang on the motor car's bogies, not on the trailer's
+      expect((mats.get("shoeBeam") ?? 0) > 0).toBe(unit === "endCar");
     }
   });
 });
