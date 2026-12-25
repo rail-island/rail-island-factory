@@ -903,6 +903,7 @@
     "proc-vehicle-yakovlev-yak40": 560,
     "proc-vehicle-yakovlev-yak42": 561,
     "proc-vehicle-yutong-e12": 508,
+    "proc-vehicle-yutong-u10": 912,
     "proc-vehicle-za-rea-vaya": 515,
     "proc-vehicle-zeppelin-nt": 620,
     "proc-vehicle-zil-130": 382,
@@ -7461,6 +7462,18 @@
       },
       "proc-vehicle-yutong-e12?colour=green": {
         "id": 2248,
+        "size": 4
+      },
+      "proc-vehicle-yutong-u10?": {
+        "id": 3599,
+        "size": 4
+      },
+      "proc-vehicle-yutong-u10?livery=carris": {
+        "id": 3603,
+        "size": 4
+      },
+      "proc-vehicle-yutong-u10?livery=monbus": {
+        "id": 3607,
         "size": 4
       },
       "proc-vehicle-za-rea-vaya?": {

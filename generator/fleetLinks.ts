@@ -2611,6 +2611,14 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikipedia: Yakovlev Yak-42", url: "https://en.wikipedia.org/wiki/Yakovlev_Yak-42" },
     { title: "Wikimedia Commons: Yak-42D (5453983163).jpg", url: "https://commons.wikimedia.org/wiki/File:Yak-42D_(5453983163).jpg" },
   ],
+  "proc-vehicle-yutong-u10": [
+    { title: "Yutong: U10 (leaflet)", url: "https://en.yutong.com/z/2026NME/images/pdf/U10.pdf" },
+    { title: "Wikimedia Commons: TCB bus 312.jpg", url: "https://commons.wikimedia.org/wiki/File:TCB_bus_312.jpg" },
+    { title: "Wikimedia Commons: Yutong U10 L9101 Albus Salzburg.jpg", url: "https://commons.wikimedia.org/wiki/File:Yutong_U10_L9101_Albus_Salzburg.jpg" },
+    { title: "Wikimedia Commons: Yutong U10 L9109 Albus Salzburg.jpg", url: "https://commons.wikimedia.org/wiki/File:Yutong_U10_L9109_Albus_Salzburg.jpg" },
+    { title: "Wikimedia Commons: 20231217 J2-5204 at Jinxiu 4th Street 02.jpg", url: "https://commons.wikimedia.org/wiki/File:20231217_J2-5204_at_Jinxiu_4th_Street_02.jpg" },
+    { title: "Wikimedia Commons: Busworld Europe 2025, Brussels (20251003-P1052249).jpg", url: "https://commons.wikimedia.org/wiki/File:Busworld_Europe_2025,_Brussels_(20251003-P1052249).jpg" },
+  ],
   "proc-vehicle-yutong-e12": [
     { title: "Wikipedia: Yutong", url: "https://en.wikipedia.org/wiki/Yutong" },
     { title: "Wikimedia Commons: Autobus YUTONG E10 w Mr\u0105gowie.jpg", url: "https://commons.wikimedia.org/wiki/File:Autobus_YUTONG_E10_w_Mr%C4%85gowie.jpg" },
