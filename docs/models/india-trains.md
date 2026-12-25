@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMumbaiEmuFace`, `inMumbaiEmuCar`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-mumbai-emu.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -59,20 +59,13 @@ The catalog had no Indian train before. Every design is filed under India.
   show Blue and Yellow Line units (the same face); which cars carry the pantograph is not
   photographed (the motor cars next to the driving trailers are assumed). The real stock is broad
   gauge (1,676 mm), drawn like the IR stock below.
-- **Mumbai suburban EMU.** Measured from five photographs of the Siemens and Medha rakes
-  (`assets/ir-mumbai-emu/SOURCES.md`): its own spec in `generator/inMumbaiEmu.ts` with a cab face -
-  upright to the headlamps, raked back 0.34 m to the windscreens' head - two equal windscreens, the
-  twin headlamps in black housings, the twin roof lamp, horns, the driver's roof unit, buffers and a
-  cattle guard; four doorways 1.25 m wide at a 4.75 m pitch on every car (the photographs show four,
-  not three), barred windows in pairs between them, the crew door behind the face, ICF bogies 14.6 m
-  apart and a single arm on the car next to the cab car. The doorways stand open in service: their
-  leaves are painted the dark doorway with a grab pole (`std`), because a model's doors rest shut
-  (docs/models/doors.md); the Medha's (`alt`) are its closed magenta leaves. `std` is the Siemens
-  rakes' silver with the lavender band sweeping down to the yellow face, `alt` Western Railway's
-  Medha white and magenta; the Medha's own face (smaller windscreens, lamps at the band's ends,
-  destination windows) is drawn with the Siemens face.
-
-
+- **Mumbai suburban EMU.** Two builds, measured by one camera fit over five photographs (`assets/ir-mumbai-emu/SOURCES.md`):
+  `std` the Siemens / ICF phase I rake 1168C, `alt` Western Railway's ICF / Medha rake, each with its own cab front
+  (`generator/inMumbaiEmuFace.ts`): broad rounded white corners round the yellow panel, oval headlamps near the edges, the slatted
+  guard under the buffer beam; `std` two tall windscreens with a wide pillar, `alt` low ones with a shallow pane over each and a
+  black lamp band. The cars (`generator/inMumbaiEmuCar.ts`): four doorways 1.24 m wide at a 4.525 m pitch, open in service on `std`
+  (the shut leaves are painted as the dark inside with its pole, docs/models/doors.md), closed oval-windowed leaves on `alt`;
+  `alt`'s 8073A is illustrative (no number is legible), as are the roof hatches of `std`. `test/face-ir-mumbai-emu.test.ts`.
 - **MEMU** (`generator/inMemu.ts`, `assets/ir-memu/SOURCES.md`). Its own spec and cab face: the flat
   ICF front rounding into the roof, the twin headlights' housing on the dome, the spot lamp, two
   windscreens behind bar grilles with the destination boxes over them, hood box, flasher, horns, side
