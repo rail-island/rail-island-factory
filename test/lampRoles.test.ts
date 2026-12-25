@@ -37,6 +37,7 @@ const REDRAWN = [
   "cd-841",
   "cr-crh380d",
   "cr-crh5a",
+  "hha-dt3",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
