@@ -328,7 +328,7 @@ The README's two images do not follow model changes by themselves; render them a
 ```bash
 pnpm exec tsx generator/contactSheet.ts docs/images/showcase-buildings.png --no-labels --cols 4 --cell 220 \
   proc-building-prague-castle-st-vitus proc-building-tower-eiffel proc-building-village-alpine-hut \
-  proc-building-sky-twisted proc-building-st-basils-cathedral proc-building-commercial-shop \
+  proc-building-sky-twisted proc-building-st-basils-cathedral proc-building-comm-corner-shop \
   proc-building-industry-wind-turbine proc-vehicle-boeing-747
 pnpm exec tsx generator/contactSheet.ts docs/images/showcase-vehicles.png --no-labels --cols 2 --cell 440 \
   proc-vehicle-cd-150 proc-vehicle-tatra-t3 proc-vehicle-csd-475-1 \
