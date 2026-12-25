@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts`, `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts` (with `frMi09Nose.ts`, `frMi09Car.ts`), `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -13,7 +13,7 @@ repeated. Every design is filed under France (`generator/factTable.ts`).
 |---|---|---|---|---|
 | `proc-vehicle-sncf-tgv-m` | TGV M | series, double-deck, own nose, power cars and Jacobs trailers (`frTgvM.ts`) | `unit`, `cars` 3 - 8, `livery` (`inoui`, `ouigo`) | power cars 18.25 m, trailers 17.7 m; 62 / 32 t, 7,760 kW, 320 km/h |
 | `proc-vehicle-sncf-z20500` | SNCF Z 20500 | series, double-deck, cab face (`frZ20500.ts`) | `unit`, `cars` 2 - 5, `livery` (`transilien`, `ileDeFrance`) | 25.10 / 26.40 m (103.0 m for four); 70 / 44.5 t, 140 km/h |
-| `proc-vehicle-ratp-mi09` | RER MI 09 | series, double-deck, cab face (`frMi09.ts`) | `unit`, `cars` 2 - 5 | 24.5 / 21.0 m (112.0 m for five); 288 t, 3,900 kW, 120 km/h |
+| `proc-vehicle-ratp-mi09` | RER MI 09 | series, double-deck, own nose (`frMi09.ts`) | `unit`, `cars` 2 - 5 | 24.5 / 21.0 m (112.0 m for five); 288 t, 3,900 kW, 120 km/h |
 | `proc-vehicle-sncf-regio2n` | Regio 2N | four kinds of series car on Jacobs bogies (`frRegio2n.ts`) | `unit` (`endCar`, `middleCar`, `singleDeckCar`, `singleDeckEnd`, `train`), `cars` 2 - 8, `livery` (`ter`, `transilien`) | 19.215 / 15.445 / 10.02 / 14.3 m (109.9 m for eight); 160 km/h |
 | `proc-vehicle-sncf-regiolis` | Regiolis | series, cab face, Jacobs (`frRegiolis.ts`) | `unit`, `cars` 2 - 6, `livery` (`ter`, `grandEst`) | 20.1 / 15.8 m (71.8 m for four); 160 km/h |
 | `proc-vehicle-sncf-x3800` | SNCF X 3800 Picasso | series, diesel, single, cab faces, roof turret (`frX3800.ts`) | - | 21.85 m over buffers; 31.5 t, 120 km/h |
@@ -71,14 +71,13 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   pantograph's well at the inner end. `transilien` (20834 / 167A): slanted leaf, each door's fruit on
   a white pear (raspberry, green; trailers orange, light blue); `ileDeFrance` (20580 / 40A): red
   face, navy panel and band, red doors. The short trailers are not drawn.
-- **MI 09** (`frMi09.ts`). R+M+M+M+R, 112.0 m: end cars 24.5 m, motor cars 21.0 m, 2.90 m wide,
-  4.32 m high (eleven photographs; Ile Corbiere side-on, 1622 head-on at 140 px/m). Three 2.45 m
-  doors a side per car, two big rounded windows per deck between them. STIF: the vif-argent grey
-  band across the door leaves and a jade stripe down each leaf's meeting edge (`leafEdgeStripe`)
-  rising to the roof (the draft's turquoise leaves were wrong). The face: the dark grey mask round
-  the big windscreen widening below into a trapezoid with the RATP emblem, white cheeks with oval
-  tail-lamp housings, the bumper grilles and coupler. A single arm over each end car's inner door.
-  474 seats. The distant model has one window band and no jade.
+- **MI 09** (`frMi09.ts`, the cab `frMi09Nose.ts`, sides, roof and underfloor `frMi09Car.ts`;
+  `test/face-ratp-mi09.test.ts`). R+M+M+M+R, 112.0 m, measured with cameras fitted jointly to four
+  photographs. The face is an own mesh: the leaning windscreen in its mask, the crease at 2.36 m, the
+  bonnet bulging under it, the white cheeks drawn to a point at the headlight and cut away diagonally
+  above the open coupler and ribbed buffer blocks. The grey band runs from 1.79 to 3.03 m behind the
+  leaves, their glass (0.88 x 1.15 m) partly over the jade. Lowered roofs at the inner ends hold the louvred
+  cases and the end cars' pantograph. Guessed: the cases under the floor, the end walls. 474 seats.
 - **Regio 2N** (`frRegio2n.ts`, the cab `frRegio2nNose.ts`, sides, roof and underfloor `frRegio2nCar.ts`;
   `test/face-sncf-regio2n.test.ts`). Bombardier's Omneo from four kinds of car (the maker's data sheet),
   alternated by `regio2nTrain` on the Regiolis's Jacobs bogies: even trains led by the double-deck end car

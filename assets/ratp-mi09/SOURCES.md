@@ -1,15 +1,15 @@
 # RER MI 09 source references
 
 **Covers** - provenance of the RER MI 09 model (`proc-vehicle-ratp-mi09`): the photographs and the published figures.
-**Code** - `generator/frMi09.ts`, `generator/frUnits.ts`
+**Code** - `generator/frMi09.ts`, `generator/frMi09Nose.ts`, `generator/frMi09Car.ts`, `generator/frUnits.ts`
 **See also** - [the reference](../../docs/models/france-trains.md)
 
 ## Photographs
 
 Downloaded from Wikimedia Commons at 1280 px wide (`pnpm refs:fetch`). The units photographed: 1626
-(Nanterre), 1610 (Charles-de-Gaulle - Etoile), 1622 (Houilles), 1858 (Fontenay-sous-Bois), 1759 (Noisy-Champs).
-Scales: the Ile Corbiere side view about 10.9 px/m along the end car (5 % perspective over a door pitch);
-1858 about 47 - 50 px/m up the side; 1622 head-on 140 px/m across the 2.9 m face.
+(Nanterre), 1610 (Charles-de-Gaulle - Etoile), 1622 (Houilles), 1640 (Sartrouville), 1858
+(Fontenay-sous-Bois), 1739 and 1759 (Noisy-Champs). Measured with cameras fitted jointly to 1622, 1640,
+1739 and 1858 (doors, windows, roof edge and the face's corners as common points, most within 3 px).
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
@@ -24,6 +24,7 @@ Scales: the Ile Corbiere side view about 10.9 px/m along the end car (5 % perspe
 | `photo-mi-09-a-la-voie-b-de-la-gare-rer-a-de-la-defense-vu-depuis-l.jpg` | MI 09 à la voie B de la gare RER A de La Défense vu depuis la voie A.jpg | https://commons.wikimedia.org/wiki/File:MI_09_%C3%A0_la_voie_B_de_la_gare_RER_A_de_La_D%C3%A9fense_vu_depuis_la_voie_A.jpg | Remontees | CC BY-SA 4.0 | the grey band's edges, the door stripe's width, the lower windows |
 | `photo-pantographe-d-un-mi09.jpg` | Pantographe d'un MI09.jpg | https://commons.wikimedia.org/wiki/File:Pantographe_d%27un_MI09.jpg | Remontees | CC BY-SA 4.0 | pantograph type and its place on the roof |
 | `photo-rer-a-sur-l-ile-corbiere.jpg` | RER A SUR L'ILE CORBIERE.jpg | https://commons.wikimedia.org/wiki/File:RER_A_SUR_L%27ILE_CORBIERE.jpg | Homère plus | CC BY-SA 4.0 | the end car side-on: every door, window and the cab door along the car, the pantograph over the inner door |
+| `photo-avant-d-un-mi-09-a-quai-voie-3-en-gare-de-sartrouville.jpg` | Avant d'un MI 09 à quai voie 3 en gare de Sartrouville.jpg | https://commons.wikimedia.org/wiki/File:Avant_d%27un_MI_09_%C3%A0_quai_voie_3_en_gare_de_Sartrouville.jpg | Remontees | CC BY-SA 4.0 | 1640 from its cab corner, the main reference of the face: crease, bonnet, cheeks, lamps, coupler, buffer blocks, cab door, open leaves |
 
 ## Published figures
 
