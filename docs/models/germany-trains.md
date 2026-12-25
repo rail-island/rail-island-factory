@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ic-coach.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `deIcCoachBody.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `test/face-db-ice3.test.ts`, `test/face-db-ic-coach.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -56,12 +56,13 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
 
 ### Units
 
-- **ICE 3** (`deIce3.ts`). Its own cab face (the CRH3C and the AVE S-103 reuse it, `cnCrh3c.ts`, `esS103.ts`). The round snout with the coupler cover's front 1.24 m up rises steeply
-  past the louvred, slanted lamp clusters and the upper lamp to the tinted canopy
-  (2.4 - 3.65 m) that wraps onto the sides; the face joins the body 7 m back. The red stripe
-  crosses the coupler cover and sweeps up the nose to the body stripe, broken by the grey
-  "ICE". The lounge's raked window band runs behind the cab; each intermediate car has one
-  door a side at its front end. Single-arm pantographs on low fairings on cars 2 and 7.
+- **ICE 3** (`deIce3Nose.ts`, `deIce3Car.ts`; paint and formation `deIce3.ts`, whose old `ICE3_FACE` only the
+  AVE S-103 still draws on). One surface over the CRH3C's chart, 2.95 m wide, measured with nine fitted cameras:
+  the wide glass oval with a clear lower pane and the dashboard behind it, the collar, the lamps and louvres in one
+  slanted unit, the lounge window falling in one curve to its low front point, the lip under the coupler cover.
+  Doors with an oval window; louvred skirts; dome and pantograph well on the second and next-to-last car, whose
+  doors stand at both ends (the other cars have one a side). DB: 403 004-5 "Solingen"; NS: 406 051 "Amsterdam",
+  4651, the NS mark. Deviation: the tail lamp is a bar under the head lamp (one lamp place in the photographs).
 - **ICE 4** (`deIce4.ts`). Measured on DB Fernverkehr's 7-car data sheet drawing. The bumper
   upright from 0.85 to 1.4 m, the face raked to the windscreen's foot, the windscreen about
   27 degrees to 3.45 m; the end car's 3.87 m roof rising to the middle cars' 4.1 m over its

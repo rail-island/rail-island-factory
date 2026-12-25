@@ -8,7 +8,7 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenSeries } from "./shinkansen.ts";
-import { ICE3 } from "./deIce3.ts";
+import { ICE3, ice3Train, ice3TrainLod } from "./deIce3.ts";
 import { ICE4 } from "./deIce4.ts";
 import { ICE_T, ICE_T_DISTANT, ICE_T_OBB } from "./deIceT.ts";
 import { BR423 } from "./deBr423.ts";
@@ -25,8 +25,8 @@ const P = {
   br642: BR642_PARAMS, br650: seriesParams(BR650), vt98: seriesParams(VT98), svt877: seriesParams(SVT877),
 };
 
-export function dbIce3(v?: ParamValues): MeshBuilder { return buildSeries(ICE3, P.ice3, v); }
-export function dbIce3Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE3, P.ice3, v); }
+export function dbIce3(v?: ParamValues): MeshBuilder { return ice3Train(P.ice3, v); }
+export function dbIce3Lod(v?: ParamValues): MeshBuilder { return ice3TrainLod(P.ice3, v); }
 export function dbIce4(v?: ParamValues): MeshBuilder { return buildSeries(ICE4, P.ice4, v); }
 export function dbIce4Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(ICE4, P.ice4, v); }
 export function dbIceT(v?: ParamValues): MeshBuilder { return buildSeries(v?.livery === "obb" ? ICE_T_OBB : ICE_T, P.iceT, v); }
