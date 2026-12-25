@@ -1,7 +1,7 @@
-// The CRH380D's nose (generator/cnCrh380d.ts, docs/models/china-units.md "The CRH380D's body"): the
-// Zefiro 380's long "duck bill", one smooth convex surface from the coupler cover's round front up the
-// windscreen's long slope to the roof, the cover only a seam outline flush in it - no knob, lip or bulb
-// at the tip (the user's feedback on the CR400BF, CRH380A and CRH5A noses, kept here from the start).
+// The CRH380D's nose (generator/cnCrh380dNose.ts, docs/models/china-units-2.md "The CRH380D's body"): one
+// smooth convex surface from the coupler cover's full round front up the windscreen's long slope to a high
+// crown, the cover only a seam outline flush in it - no knob, lip or bulb at the tip (the user's feedback
+// on the CR400BF, CRH380A and CRH5A noses, kept here from the start).
 import { describe, expect, it } from "vitest";
 import { designGlb } from "../generator/generate";
 import { readTriangles } from "../generator/renderGlbThumb";
@@ -33,7 +33,8 @@ function frontAt(tris: ReadonlyArray<readonly [V, V, V]>, h: number, zMax: numbe
 describe("the CRH380D's nose", () => {
   const all = readTriangles(designGlb("proc-vehicle-cr-crh380d", { unit: "endCar" }));
   const tipX = triBounds(all).max[0];
-  const tris = all.map((t) => t.p as readonly [V, V, V]);
+  // (the wiper stands proud of the windscreen)
+  const tris = all.filter((t) => t.material !== "wiperArm").map((t) => t.p as readonly [V, V, V]);
   // the centre line's profile: d behind the tip by height, 0.55 - 3.6 m over the rail
   const H = Array.from({ length: 62 }, (_, i) => 0.55 + i * 0.05);
   const D = H.map((h) => tipX - frontAt(tris, h, 0.12));
@@ -59,11 +60,12 @@ describe("the CRH380D's nose", () => {
     }
   });
 
-  it("rises at the measured slope: 2.1 m up about 2.5 m back, the windscreen's head 3.55 m up 6.8 m back", () => {
+  it("is as full as measured: 2.1 m up about 1.75 m back, the windscreen's head 3.55 m up 5.8 m back", () => {
+    // fitted cameras on eight photographs; the first drawing, 2.5 and 6.8 m back, was too low and pointed
     const d = (h: number) => D[Math.round((h - 0.55) / 0.05)]!;
-    expect(d(2.1)).toBeGreaterThan(2.2);
-    expect(d(2.1)).toBeLessThan(2.8);
-    expect(d(3.55)).toBeGreaterThan(6.3);
-    expect(d(3.55)).toBeLessThan(7.3);
+    expect(d(2.1)).toBeGreaterThan(1.5);
+    expect(d(2.1)).toBeLessThan(2.1);
+    expect(d(3.55)).toBeGreaterThan(5.4);
+    expect(d(3.55)).toBeLessThan(6.3);
   });
 });
