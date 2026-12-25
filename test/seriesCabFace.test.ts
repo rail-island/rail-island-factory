@@ -7,7 +7,7 @@ import { ES_UNITS, TALGO_III } from "../generator/esUnits.ts";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles.ts";
 import type { ProceduralDesign } from "../generator/design.ts";
-import type { ShinkansenSeries } from "../generator/shinkansen.ts";
+import { buildSeries, seriesParams, type ShinkansenSeries } from "../generator/shinkansen.ts";
 
 // the series kit's cab faces (generator/seriesCab.ts, docs/models/shinkansen.md) on the
 // units that had the generic short nose with the windscreens on its crown
@@ -17,8 +17,8 @@ const CASES: Array<{ design: ProceduralDesign; series: ShinkansenSeries; panes: 
   { design: DE_UNITS.find((d) => d.id === "proc-vehicle-db-vt98")!, series: VT98, panes: 4, single: true },
   // the Mat '46: the centre pane; the panes beside it are painted fields (their pillars lean), the corner ones painted round onto the cab sides
   { design: NL_UNITS.find((d) => d.id === "proc-vehicle-ns-mat46")!, series: MAT46, panes: 0, single: false },
-  // the DE-I: the centre pane (the raked side panes and the corner windows are painted fields), its face at the front only
-  { design: NL_UNITS.find((d) => d.id === "proc-vehicle-ns-de1")!, series: DE1, panes: 1, single: false },
+  // the DE-I: the same face at both ends, its panes laid on the skin by the face's own fittings
+  { design: NL_UNITS.find((d) => d.id === "proc-vehicle-ns-de1")!, series: DE1, panes: 0, single: true },
   { design: FR_UNITS.find((d) => d.id === "proc-vehicle-sncf-x3800")!, series: X3800, panes: 4, single: true },
   { design: FR_UNITS.find((d) => d.id === "proc-vehicle-ratp-mi09")!, series: MI09, panes: 1, single: false, rake: 0.75 },
   { design: IN_UNITS.find((d) => d.id === "proc-vehicle-dmrc-rs1")!, series: DELHI_METRO, panes: 4, single: false },
@@ -65,15 +65,17 @@ describe("series cab faces", () => {
     });
   }
 
-  it("draws the DE-I's face at the front only, the rear end square with its gangway and coupler (cabFaceFrontOnly)", () => {
-    const d = NL_UNITS.find((x) => x.id === "proc-vehicle-ns-de1")!;
-    const tree = ids(d);
+  it("draws a single railcar's face at the front only, the rear end square (cabFaceFrontOnly)", () => {
+    // no design uses the option since the DE-I got its second cab: the DE-I without its own fittings stands in
+    const s: ShinkansenSeries = { ...DE1, cabFaceFrontOnly: true, fittings: () => {} };
+    const m = buildSeries(s, seriesParams(s));
+    const tree: string[] = [];
+    const walk = (n: any) => { tree.push(n.id); for (const k of n.children ?? []) walk(k); };
+    walk(m.sourceTree("x", "x").root);
     expect(tree.some((id) => /(^|\/)rear-cab-face(\/|$)/.test(id))).toBe(false);
-    expect(tree.some((id) => /(^|\/)rear-end\/coupler(\/|$)/.test(id))).toBe(true);
-    const { pts } = points(d);
-    // 27.05 m over the couplers, the rear end wall upright: as far back at the waist as under the roof
-    const xs = pts.map((p) => p[0]!);
-    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(26.9);
+    const { json, bin } = parseGlb(m.toGlb("test"));
+    const pts = collectTriangles(json, bin).flatMap((t) => t.p);
+    // the rear end wall upright: as far back at the waist as under the roof
     const back = (y0: number, y1: number) => Math.min(...pts.filter((p) => p[1]! >= y0 && p[1]! <= y1 && Math.abs(p[2]!) > 0.8).map((p) => p[0]!));
     expect(Math.abs(back(1.0, 1.7) - back(2.4, 3.1))).toBeLessThan(0.02);
   });

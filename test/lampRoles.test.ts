@@ -34,6 +34,7 @@ const REDRAWN = [
   "ns-icng",
   "noevog-himmelstreppe",
   "ns-mat46",
+  "ns-de1",
   "cd-841",
   "cr-crh380d",
 ];
