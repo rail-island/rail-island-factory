@@ -193,13 +193,15 @@ export const CRH3C_LOOK: NoseLook = {
 };
 
 /** The lip's lines by t along its plan: [t, d, half width] of its foot; its top edge stands a little behind and inside. */
-const LIP: ReadonlyArray<readonly [number, number, number, number]> = [[0, 0.8, 0, 0.29], [0.25, 0.815, 0.24, 0.288], [0.5, 0.87, 0.47, 0.281], [0.75, 0.99, 0.66, 0.272], [1, 1.2, 0.8, 0.262], [1.3, 1.5, 0.895, 0.25], [1.6, 1.85, 0.945, 0.237], [2, 2.41, 0.975, 0.222]];
-function lip(m: MeshBuilder, X: At): void {
-  const N = LIP.length, H = [0, 0.35, 0.75, 1];
+export type LipLine = ReadonlyArray<readonly [number, number, number, number]>;
+const LIP: LipLine = [[0, 0.8, 0, 0.29], [0.25, 0.815, 0.24, 0.288], [0.5, 0.87, 0.47, 0.281], [0.75, 0.99, 0.66, 0.272], [1, 1.2, 0.8, 0.262], [1.3, 1.5, 0.895, 0.25], [1.6, 1.85, 0.945, 0.237], [2, 2.41, 0.975, 0.222]];
+/** The lip along the line given: `top` its upper edge's height by d, `kz` its narrowing in the gauge. */
+export function lip(m: MeshBuilder, X: At, line: LipLine = LIP, kz = KZ, top: (d: number) => number = () => 0.455): void {
+  const N = line.length, H = [0, 0.35, 0.75, 1];
   // out and forward at the foot, hollow under the hull
   const at = (i: number, k: number): Vec3 => {
-    const [, d, z, y] = LIP[i]!, h = H[k]!, a = LIP[Math.max(0, i - 1)]!, b = LIP[Math.min(N - 1, i + 1)]!, l = Math.hypot(b[1] - a[1], b[2] - a[2]), nx = -(b[2] - a[2]) / l, nz = (b[1] - a[1]) / l, inn = 0.075 * (1 - h) ** 1.6;
-    return [d - nx * inn, 0.455 + (y - 0.455) * h, Math.max(0, z - (i === 0 ? 0 : nz * inn)) * KZ];
+    const [, d, z, y] = line[i]!, h = H[k]!, a = line[Math.max(0, i - 1)]!, b = line[Math.min(N - 1, i + 1)]!, l = Math.hypot(b[1] - a[1], b[2] - a[2]), nx = -(b[2] - a[2]) / l, nz = (b[1] - a[1]) / l, inn = 0.075 * (1 - h) ** 1.6;
+    return [d - nx * inn, top(d) + (y - top(d)) * h, Math.max(0, z - (i === 0 ? 0 : nz * inn)) * kz];
   };
   m.scope("lip", () => {
     const rows = new Map<string, Vec3[]>();

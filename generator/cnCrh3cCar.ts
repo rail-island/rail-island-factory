@@ -58,15 +58,15 @@ const SKIRT: readonly Pt[] = SKIRT_COLS.map((v): Pt => { const p = skirtAt(v, JO
 const SIDE: readonly Pt[] = [...SKIRT, [BODY.A, BODY.W * BODY.wa], [BODY.Y, BODY.W], [BODY.S, BODY.W * BODY.lean], ...[1, 2, 3, 4, 5, 6, 7].map(arcAt)];
 
 /** The outward normal [y, z] of the side's facet i, and at fold i the offset that keeps paint on both its facets joined. */
-const facing = (i: number): Pt => { const [[y0, z0], [y1, z1]] = [SIDE[i]!, SIDE[i + 1]!], l = Math.hypot(y1 - y0, z1 - z0); return [(z0 - z1) / l, (y1 - y0) / l]; };
-const foldAt = (i: number): Pt => {
-  const [a, b] = [facing(Math.max(0, i - 1)), facing(Math.min(SIDE.length - 2, i))], k = 1 + a[0] * b[0] + a[1] * b[1];
+const facing = (side: readonly Pt[], i: number): Pt => { const [[y0, z0], [y1, z1]] = [side[i]!, side[i + 1]!], l = Math.hypot(y1 - y0, z1 - z0); return [(z0 - z1) / l, (y1 - y0) / l]; };
+const foldAt = (side: readonly Pt[], i: number): Pt => {
+  const [a, b] = [facing(side, Math.max(0, i - 1)), facing(side, Math.min(side.length - 2, i))], k = 1 + a[0] * b[0] + a[1] * b[1];
   return [(a[0] + b[0]) / k, (a[1] + b[1]) / k];
 };
-/** A convex polygon [d, y] painted on side s, `proud` off it, cut where the side folds. */
-export function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
-  for (let i = 0; i + 1 < SIDE.length; i++) {
-    const [[y0, z0], [y1, z1]] = [SIDE[i]!, SIDE[i + 1]!];
+/** A convex polygon [d, y] painted on side s, `proud` off it, cut where the side (its section [y, half width]) folds. */
+export function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004, side: readonly Pt[] = SIDE): void {
+  for (let i = 0; i + 1 < side.length; i++) {
+    const [[y0, z0], [y1, z1]] = [side[i]!, side[i + 1]!];
     if (y1 - y0 < 0.004) continue;
     let p: Pt[] = [...poly];
     for (const [lim, up] of [[y0, 1], [y1, -1]] as const) {
@@ -79,7 +79,7 @@ export function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: reado
       p = q;
     }
     if (p.length < 3) continue;
-    const [ny, nz] = facing(i), [n0, n1] = [foldAt(i), foldAt(i + 1)];
+    const [ny, nz] = facing(side, i), [n0, n1] = [foldAt(side, i), foldAt(side, i + 1)];
     const at = ([d, y]: Pt): Vec3 => {
       const k = (y - y0) / (y1 - y0);
       return [X(d), y + (n0[0] + (n1[0] - n0[0]) * k) * proud, s * (z0 + (z1 - z0) * k + (n0[1] + (n1[1] - n0[1]) * k) * proud)];
@@ -236,13 +236,14 @@ const DOME: ReadonlyArray<readonly [number, number, number]> = [[12.95, 0.12, 0.
 const WELL_FRONT = 18.55, WELL_END = MID_BODY - 0.12, FLOOR_Z = 1.0;
 /** The walls' top edge over the car's end [d, height]: level, with a low notch for reaching in. */
 const WALL: readonly Pt[] = [[WELL_FRONT, 4.13], [19.95, 4.12], [20.3, 3.96], [20.95, 3.96], [21.3, 4.12], [WELL_END - 0.35, 4.12], [WELL_END, 4.03]];
-export function well(m: MeshBuilder, X: At): void {
-  const foot = roofY(SECTION[7]![0]) - 0.04, on = (d: number, y: number, z: number): Vec3 => [X(d), y, z], e = Math.sign(X(0) - X(1));
+/** The dome and the well behind it; `kz` its width on a narrower body whose roof is the same arc drawn in. */
+export function well(m: MeshBuilder, X: At, kz = 1): void {
+  const foot = roofY(SECTION[7]![0]) - 0.04, on = (d: number, y: number, z: number): Vec3 => [X(d), y, z * kz], e = Math.sign(X(0) - X(1));
   const quad = (mat: string, a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3): void => m.facets(mat, [a, b, c, a, c, d], n);
   m.scope("dome", () => {
     const at = (u: number, d: number): Vec3 => {
       const [, w, h] = DOME.find((q) => Math.abs(q[0] - d) < 1e-6)!, p = SECTION[u]!, base = roofY(SECTION[7]![0] * w) - 0.04, over = (3.86 + (foot + 0.7 - 3.86) * h - base) / 0.7;
-      return [d, base + p[1] * over, p[0] * w];
+      return [d, base + p[1] * over, p[0] * w * kz];
     };
     putSkin(m, X, cutSkin({ rows: DOME.map((q) => q[0]), cols: () => [0, 1, 2, 3, 4, 5, 6, 7], at }, "white", []), () => 3.2);
     // its rear face slopes into the well, with the camera's dark window
