@@ -72,6 +72,18 @@ export interface YDetails {
   wideDoor?: (c: Coach, body: Volume, s: number, d: DoorSpec, paint: Paint[]) => void;
   /** Draws the side's lettering in place of the number with the type under it (csdGreenCoach.ts). */
   lettering?: (c: Coach, body: Volume, s: number) => void;
+  /** Draws an opening leaf's handles in place of the single door's: the leaf's box, the whole door's box. */
+  leafFittings?: (c: Coach, body: Volume, s: number, leaf: Box, door: Box) => void;
+  /** Draws a door leaf's light over its box, in place of the kit's framed pane. */
+  doorPane?: (c: Coach, body: Volume, s: number, b: Box) => void;
+  /** Steps in each corner of the window frames (3 without it). */
+  corner?: number;
+  /** The foot of the rail over each door, metres (3.225 without it). */
+  dripY?: number;
+  /** The gutter's colour, where the roof's paint does not reach down to it. */
+  gutter?: string;
+  /** The height the roof's seams start at, a corner of the section (the eave without it). */
+  seamFrom?: number;
   /** Draws more on side s after the shared fittings (a lookout bay, a louvre). */
   sideExtras?: (c: Coach, body: Volume, s: number) => void;
 }
@@ -155,11 +167,11 @@ export function decal(c: Coach, v: Volume, mat: string, s: number, poly: Pt[], p
 export const boxPoly = (b: Box): Pt[] => [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]];
 
 /** A window: a rounded alloy frame standing 2 cm round glass sunk to the skin, and the bar of its opening upper light. */
-function sunkWindow(c: Coach, v: Volume, s: number, b: Box, glass: string, bar: boolean, curtain?: { kind: "sides" | "net"; mat: string }, barAt?: number, foot = false): void {
+function sunkWindow(c: Coach, v: Volume, s: number, b: Box, glass: string, bar: boolean, curtain?: { kind: "sides" | "net"; mat: string }, barAt?: number, foot = false, corner = 3): void {
   const m = c.m;
   const fw = 0.055;
-  const outer = rounded(b, 0.13);
-  const inner = rounded(inset(b, fw), 0.085);
+  const outer = rounded(b, 0.13, corner);
+  const inner = rounded(inset(b, fw), 0.085, corner);
   const P = (p: Pt, d: number) => skin(c, v, s, p[0], p[1], d);
   const mid: Pt = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
   m.scope("frame", () => {
@@ -280,11 +292,12 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
     return [(b[1] - a[1]) / len, (a[0] - b[0]) / len];
   });
   /** One-sided paint wrapped over the roof from x0 to x1. */
-  const overRoof = (mat: string, x0: number, x1: number, proud: number) => {
+  const overRoof = (mat: string, x0: number, x1: number, proud: number, from = 0) => {
     const xs = [x0, ...body.plan.map((p) => p[0]).filter((x) => x > x0 + 1e-6 && x < x1 - 1e-6), x1];
     for (let i = 0; i + 1 < xs.length; i++)
       for (let j = 0; j + 1 < roofLine.length; j++) {
         const [a, b] = [roofLine[j]!, roofLine[j + 1]!];
+        if (Math.min(a[1], b[1]) < from - 1e-6) continue;
         const nn: Pt = [b[1] - a[1], a[0] - b[0]];
         const at = (x: number, k: 0 | 1, d: number): Vec3 => {
           const p = roofLine[j + k]!, n = roofN[j + k]!;
@@ -302,7 +315,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
     c.volume(body);
     for (const [x0, x1, mat] of det.roofBands ?? []) m.scope("roof paint", () => overRoof(mat, x0, x1, 0.006));
     m.scope("roof seams", () => {
-      for (const x of [0.2 * L, 0.8 * L]) overRoof("roofSeam", x - 0.02, x + 0.02, 0.009);
+      for (const x of [0.2 * L, 0.8 * L]) overRoof("roofSeam", x - 0.02, x + 0.02, 0.009, det.seamFrom);
     });
     for (const s of sides)
       m.scope(sideName(s), () => {
@@ -329,7 +342,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
           const n = i + 1;
           const cur = det.curtains;
           const curtain = kind === "frosted" || !cur ? undefined : cur.net?.includes(n) ? { kind: "net" as const, mat: cur.mat } : cur.sides?.includes(n) ? { kind: "sides" as const, mat: cur.mat } : undefined;
-          m.scope(`window ${n}`, () => sunkWindow(c, body, s, px(bx, H), kind === "frosted" && !det.halfFrosted ? "frosted" : "glass", !det.fixed?.includes(n), curtain, det.barAt, kind === "frosted" && det.halfFrosted));
+          m.scope(`window ${n}`, () => sunkWindow(c, body, s, px(bx, H), kind === "frosted" && !det.halfFrosted ? "frosted" : "glass", !det.fixed?.includes(n), curtain, det.barAt, kind === "frosted" && det.halfFrosted, det.corner));
         });
         if (sp.seams?.length)
           m.scope("seams", () => {
@@ -355,6 +368,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
               // the hinge line of the folding leaf's narrow half, toward the car's end
               const hx = near > 0 ? bb.x0 + 0.27 : bb.x1 - 0.27;
               if (!det.oneLeaf) c.sidePanel(body, "seam", s, { x0: hx - 0.008, x1: hx + 0.008, y0: bb.y0 + 0.02, y1: bb.y1 - 0.02 }, 0.0135, 0.003);
+              if (det.leafFittings) return det.leafFittings(c, body, s, bb, b);
               const kx = near > 0 ? bb.x1 - 0.1 : bb.x0 + 0.1;
               c.sidePanel(body, "steel", s, { x0: kx - 0.025, x1: kx + 0.025, y0: 1.72, y1: 1.92 }, 0.02, 0.009);
               c.sidePanel(body, "steel", s, { x0: kx - (near > 0 ? 0.13 : 0.02), x1: kx + (near > 0 ? 0.02 : 0.13), y0: 1.84, y1: 1.875 }, 0.05, 0.029);
@@ -364,10 +378,10 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
               leafPaint,
               leafWork: (cut) => d.glass.forEach((g, k) => {
                 const w = cut(px(g, H));
-                if (w) c.m.scope(`window ${k + 1}`, () => c.window(body, s, w, { fw: 0.045, frame: "rubber", round: 0.16 }));
+                if (w) c.m.scope(`window ${k + 1}`, () => (det.doorPane ? det.doorPane(c, body, s, w) : c.window(body, s, w, { fw: 0.045, frame: "rubber", round: 0.16 })));
               }),
             });
-            m.scope("drip rail", () => c.sidePanel(body, det.drip ?? roofMat, s, { x0: b.x0 - 0.04, x1: b.x1 + 0.04, y0: 3.225, y1: 3.25 }, 0.03, 0.045));
+            m.scope("drip rail", () => c.sidePanel(body, det.drip ?? roofMat, s, { x0: b.x0 - 0.04, x1: b.x1 + 0.04, y0: det.dripY ?? 3.225, y1: (det.dripY ?? 3.225) + 0.025 }, 0.03, 0.045));
           }),
         );
         if (sp.signs?.length)
@@ -425,7 +439,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
             bar(0.08, 0.2, 0.42, 0.06);
             bar(0.08, 0, 0.2, 0.028);
           });
-        m.scope("gutter", () => c.sidePanel(body, roofMat, s, { x0: 1.62, x1: L - 1.62, y0: 3.195, y1: 3.215 }, 0.02, 0.018));
+        m.scope("gutter", () => c.sidePanel(body, det.gutter ?? roofMat, s, { x0: 1.62, x1: L - 1.62, y0: 3.195, y1: 3.215 }, 0.02, 0.018));
         if (det.louvres?.length)
           m.scope("roof louvre", () => {
             for (const [x0, x1, on] of det.louvres!) {

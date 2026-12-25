@@ -238,8 +238,8 @@
    "nodes": [
     "body/right-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "R15",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/right-side/class-marks"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Bounds of the white class-numeral marks; the numerals are drawn inside them; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: a numeral 0.25 m high at the head of the lined sign beside the end window."
   },
   {
    "id": "L01",
@@ -527,8 +527,8 @@
    "nodes": [
     "body/left-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L15",
@@ -578,8 +578,8 @@
    "nodes": [
     "body/left-side/class-marks"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Bounds of the white class-numeral marks; the numerals are drawn inside them; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: a numeral 0.25 m high at the head of the lined sign beside the end window."
   },
   {
    "id": "B01",
@@ -595,8 +595,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "B02",
@@ -731,8 +731,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "F02",

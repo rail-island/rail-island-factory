@@ -283,7 +283,7 @@ describe("Czech and Slovak coaches (CD Y, ZSR, UIC-Z)", () => {
     expect(ids("beeBlue")).toEqual(ids("bee"));
     const colour = (variant: string) => d.build({ variant }).sourceTree(d.id, d.title);
     const green = (variant: string) => { const t = colour(variant); return t.colors[t.materials.indexOf("green")]; };
-    expect(green("bee")).toBe("#0d7a1a");
+    expect(green("bee")).toBe("#23843f");
     expect(green("beeBlue")).toBe("#3c44e6");
   });
 });

@@ -72,7 +72,7 @@ function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: n
  * dished cradle; the swing plank with two cans, its hangers and the upright damper before them;
  * the brake blocks and their beams behind.
  */
-function goerlitz(c: Coach, xc: number): void {
+export function goerlitz(c: Coach, xc: number): void {
   const m = c.m;
   const x = c.X(xc);
   const ay = 0.45 * Math.cos(Math.PI / 24);

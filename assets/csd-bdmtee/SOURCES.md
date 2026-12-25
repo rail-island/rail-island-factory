@@ -1,7 +1,7 @@
 # CSD Bdmtee source references
 
 **Covers** - provenance, coordinate conversion and reconstruction choices.
-**Code** - `generator/csdCoaches.ts`, `generator/csdCoachParts.ts`, `native/landmarks.json`.
+**Code** - `generator/csdBdmtee.ts`, `generator/cdYCoachBody.ts`, `generator/cdGreenWhiteParts.ts`, `native/landmarks.json`.
 **See also** - [comparison](COMPARISON.md), [photos](PHOTOS.md), [CSD coaches](../../docs/models/csd-coaches.md).
 
 ## Original evidence
@@ -28,7 +28,7 @@ Source `(x, y, z)` is Factory `(x - centre, y, z)`, metres, with `centre` the mi
 
 ## Photo check
 
-The photographs (all in later liveries) confirm the window grouping and the two double doors set about a quarter of the length in from each end; the green livery of the model follows the native BMP. See [PHOTOS.md](PHOTOS.md) for every photograph's source, author and licence.
+The photographs (all in later liveries) confirm the window grouping and the two double doors set about a quarter of the length in from each end; the green livery of the model follows the native BMP. The geometry follows the photographs where they differ (measurements in `generator/csdBdmtee.ts`): round-cornered window frames 1.88 to 3.06 m, undivided panes 2, 7 and 13, door panes 0.57 m wide near the joint, handle plates, corner recess, tabs, steps, bogie and two torpedo ventilators a side in place of the XML's seven roof boxes. The end (roller gangway, one door leaf, lamps) is read from `assets/cd-green-white/photo-cermna-nad-orlici-vlak-na-nadrazi-posledni-vuz.jpg`, the same type in CD blue. The yellow class and foot signs take their place and form from the photographs, their colour from the CSD lettering. See [PHOTOS.md](PHOTOS.md) for every photograph's source, author and licence.
 
 ## Measurement record
 

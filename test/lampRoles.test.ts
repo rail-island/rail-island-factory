@@ -21,6 +21,10 @@ const REDRAWN = [
   "ns-virm",
   "renfe-s102",
   "renfe-s100",
+  "ir-wam4",
+  "ir-wag12b",
+  "db-v200",
+  "cr-hxd3c",
   "cr-crh6a",
   "cr-crh3c",
   "ns-plan-v",
@@ -38,5 +42,11 @@ describe("lamp roles of redrawn vehicles", () => {
     const roles = Object.values(DESIGNS.get(`proc-vehicle-${name}`)!.build(undefined).lamps()?.materials ?? {}).map((l) => l.role);
     expect(roles).toContain("head");
     expect(roles).toContain("tail");
+  });
+
+  // hauled coaches have tail lamps only
+  it.each(["cd-green-white-coach", "csd-bdmtee"])("%s has tail lamps the game can light", (name) => {
+    const roles = Object.values(DESIGNS.get(`proc-vehicle-${name}`)!.build(undefined).lamps()?.materials ?? {}).map((l) => l.role);
+    expect(roles).toEqual(["tail"]);
   });
 });

@@ -33,13 +33,14 @@ import {
   type LodShell,
   type Table,
 } from "./lodKit.ts";
-import { csdBdmtee, csdBe31, csdBi20 } from "./csdCoaches.ts";
+import { csdBe31, csdBi20 } from "./csdCoaches.ts";
 import { csdBalmLod } from "./csdBalm.ts";
 import { csdBamLod } from "./csdBam.ts";
+import { csdBdmteeFar } from "./csdBdmtee.ts";
 import { csdDskFar } from "./csdDsk.ts";
 import { csdGreenCoachFar } from "./csdGreenCoach.ts";
 import { bmoCoachFar } from "./bmoCoach.ts";
-import { cdGreenWhiteCoach } from "./cdGreenWhiteCoach.ts";
+import { cdGreenWhiteCoachFar } from "./cdGreenWhiteCoach.ts";
 import { loadPart } from "./loadPart.ts";
 
 // --- generic solids ------------------------------------------------------------------------
@@ -431,13 +432,13 @@ export function coachLod(build: () => MeshBuilder, budget = 100): MeshBuilder {
 
 // The coaches' LOD builders, under the names the JS bundles import (vehicles.ts).
 export function csdClassicGreenCoachLod(params?: ParamValues): MeshBuilder { return csdGreenCoachFar(params); }
-export function csdBdmteeLod(): MeshBuilder { return coachLod(() => csdBdmtee()); }
+export function csdBdmteeLod(): MeshBuilder { return csdBdmteeFar(); }
 export { csdBalmLod, csdBamLod };
 export function csdBe31Lod(): MeshBuilder { return coachLod(() => csdBe31()); }
 export function csdBi20Lod(): MeshBuilder { return coachLod(() => csdBi20()); }
 export function csdDskLod(): MeshBuilder { return coachLod(() => csdDskFar()); }
 export function bmoCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => bmoCoachFar(params)); }
-export function cdGreenWhiteCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => cdGreenWhiteCoach(params)); }
+export function cdGreenWhiteCoachLod(params?: ParamValues): MeshBuilder { return cdGreenWhiteCoachFar(params); }
 
 /** Every coach design's LOD builder, by design id. */
 export const COACH_LODS: Readonly<Record<string, (params?: ParamValues) => MeshBuilder>> = {

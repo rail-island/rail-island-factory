@@ -11,7 +11,7 @@ All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px 
 - Author: Harold
 - Licence: CC BY-SA 3.0
 - Date: 2010-04-12
-- Shows: Bdmtee in CD green/white, side view: the double doors set in at about 1/4 and 3/4 of the length, window rhythm.
+- Shows: Bdmtee in CD green/white, side view: the double doors set in at about 1/4 and 3/4 of the length, window rhythm, undivided panes, door panes and handles, corner recess, tabs, bogie.
 
 ## photo-bdmtee-three-quarter-praha-2014.jpg
 
@@ -20,7 +20,7 @@ All files were downloaded from Wikimedia Commons, downscaled to at most 1600 px 
 - Author: PatrikPaprika
 - Licence: CC BY-SA 4.0
 - Date: 2014-09-09 16:24:36
-- Shows: Bdmtee in green/white, three-quarter view of the whole coach: door positions, roof, bogies.
+- Shows: Bdmtee in green/white, three-quarter view of the whole coach: door positions, roof, class and foot signs, bogie with yaw damper and springs.
 
 ## photo-bdmtee-50-54-22-44-268-9-side-brno-2009.jpg
 

@@ -102,8 +102,8 @@
    "nodes": [
     "body/right-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "R07",
@@ -153,8 +153,8 @@
    "nodes": [
     "body/right-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "R10",
@@ -204,8 +204,8 @@
    "nodes": [
     "body/right-side/door-3/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "R13",
@@ -219,10 +219,10 @@
     38
    ],
    "nodes": [
-    "body/right-side/door-4/outline"
+    "body/right-side/window-5/frame"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door leaf edges read from the dark seam columns and the leaf colour; +/- two pixels."
+   "tolerancePixels": 10.51,
+   "uncertainty": "The photographs win: the Ds has no door there, only a narrow light in rubber (photo-cd-vuz-ds)."
   },
   {
    "id": "R14",
@@ -236,7 +236,7 @@
     29
    ],
    "nodes": [
-    "body/right-side/door-4/window-1/frame"
+    "body/right-side/window-5/frame"
    ],
    "tolerancePixels": 1.01,
    "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
@@ -255,8 +255,8 @@
    "nodes": [
     "body/right-side/lookout-bay/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "R16",
@@ -272,8 +272,8 @@
    "nodes": [
     "body/right-side/lookout-bay/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "R17",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/right-side/lookout-bay/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "L01",
@@ -306,8 +306,8 @@
    "nodes": [
     "body/left-side/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: the frames reach from 1.88 to 3.06 m over the rail."
   },
   {
    "id": "L02",
@@ -408,8 +408,8 @@
    "nodes": [
     "body/left-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L08",
@@ -425,8 +425,8 @@
    "nodes": [
     "body/left-side/door-2/outline"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door leaf edges read from the dark seam columns and the leaf colour; +/- two pixels."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: leaf edges measured on the photographs (the luggage doors 1.9 m wide, photo-bds)."
   },
   {
    "id": "L09",
@@ -442,8 +442,8 @@
    "nodes": [
     "body/left-side/door-2/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L10",
@@ -459,8 +459,8 @@
    "nodes": [
     "body/left-side/door-2/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 4.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L11",
@@ -476,8 +476,8 @@
    "nodes": [
     "body/left-side/door-3/outline"
    ],
-   "tolerancePixels": 2.01,
-   "uncertainty": "Door leaf edges read from the dark seam columns and the leaf colour; +/- two pixels."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: leaf edges measured on the photographs (the luggage doors 1.9 m wide, photo-bds)."
   },
   {
    "id": "L12",
@@ -493,8 +493,8 @@
    "nodes": [
     "body/left-side/door-3/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L13",
@@ -510,8 +510,8 @@
    "nodes": [
     "body/left-side/door-3/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 4.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L14",
@@ -561,8 +561,8 @@
    "nodes": [
     "body/left-side/lookout-bay/window-3/frame"
    ],
-   "tolerancePixels": 2.51,
-   "uncertainty": "The native z_inc draws the lookout bay about two pixels toward x = 0 of the XML bay (3.2..4.4 m); the model keeps the XML bay."
+   "tolerancePixels": 4.01,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "B01",
@@ -578,8 +578,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "B02",
@@ -714,8 +714,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "F02",

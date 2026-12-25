@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -114,34 +114,13 @@ are metres behind the section's coupler face.
 
 ## The HXD3C's body
 
-`generator/cnHxd3c.ts`, its own profile tables on the box locomotive kit, matched to the photographs in
-`assets/cr-hxd3c/` (unit HXD3C 0736 of Beijing, in the blue "Hexie" livery every photograph shows; no red
-HXD3C was found).
-
-- **Size.** 20.846 m over the automatic couplers (published), 19.76 m over the silver panels, 4.1 m high.
-  The body is drawn 3.0 m wide, not the real 3.1 m, so the cab doors' handrails stay inside the UIC gauge.
-  Bogie pivots 9.9 m apart (a projective fit of HXD3C 0736's side photograph scaled to the published
-  length; no published figure), each bogie's wheelbase 2.25 + 2.0 m with the longer pair outboard, 1.25 m wheels.
-- **Cab.** The HXD3 family's flat cab (the HXD3B's carbody), not the HXD3D's raked one: the silver panel
-  (1.58 - 2.38 m) standing 0.08 m proud of the upright lower face, the two flat windscreens (2.69 - 3.5 m,
-  each 1.18 m across) raked 0.34 m back above a handrail, the dark grey cab cap rounding back 1.6 m to the
-  roof with the double top headlight in its dark housing. In plan the face is flat over the windscreens and
-  its corners sweep 0.48 m back; the blue sides wrap round them up to the roof. On the panel the red "Hexie"
-  characters, the dark CR emblem between two grilles, the red "HXD3C0736" under it, and at each end a dark
-  lamp housing with the headlight over the red tail lamp. Under it two red marker lamps, the grey lower cab
-  with red hose cocks, the knuckle coupler at 0.88 m and the wide yellow plough with black chevrons.
-- **Sides.** The cab window (7.74 - 8.2 m from the centre, 2.66 - 3.24 m) with a grab rail under it, ahead
-  of the cab door (6.88 - 7.48 m) and its handrails and steps; the small red number under the window; ten
-  dark louvre panels on a 1.32 m pitch along the sloped cantrail (3.66 - 3.96 m).
-- **Paint.** Blue body, grey skirt to 1.58 m, the white trapezoid in the middle of each side (8.1 m long at
-  its foot on the skirt, 6.7 m at its head under the louvres) with the red "Hexie" (0.85 m) and "HXD3C0736"
-  (0.48 m), read left to right from either side; dark grey cab caps, grey roof.
-- **Roof.** Two single-arm pantographs 10 m apart on red-oxide patches, their knees toward the middle and
-  the folded arm lying inboard (the kit's `kneeIn`), the trailing one raised; the roof line between them,
-  the main breaker's base, the roof hatch, two horns behind each top headlight.
-- **Distant model.** The kit's, with the white trapezoids on the sides and the silver panels on the faces:
-  98 triangles. The full model: 14,736 triangles.
-- **Not drawn.** The depot lettering, the panel's grab handles, the skirt's intake grilles, brake hoses.
+`generator/cnHxd3c.ts` (shell, face, sides, roof) and `cnHxd3cGear.ts` (front underside, bogies, boxes): HXD3C 0736 of
+Beijing, measured through cameras fitted to four photographs in `assets/cr-hxd3c/` (2 - 3.5 px). 20.846 m over the couplers,
+3.0 m wide (real 3.1 m, for the handrails), 4.08 m to the roof, bogie centres 10.32 m apart, 2.25 + 2.0 m wheelbase.
+The face is 2.46 m wide, upright to 2.33 m, then raked 0.45 m in one plane with the windscreens to 3.43 m and rounded to
+the roof; each corner is **one flat blue facet** (0.27 m across, 0.37 m deep). Tall lamp units stand at the panel's edges.
+Guessed: the left side's boxes and white trapezoid (the right side turned round), the bogies' inner parts, the plate's text.
+Distant model: the kit's (`hxd3cSpec`) with the white trapezoids.
 
 ## The SS1's body
 

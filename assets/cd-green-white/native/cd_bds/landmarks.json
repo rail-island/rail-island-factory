@@ -170,8 +170,8 @@
    "nodes": [
     "body/right-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "R11",
@@ -255,8 +255,8 @@
    "nodes": [
     "body/right-side/door-3/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "R16",
@@ -272,8 +272,8 @@
    "nodes": [
     "body/right-side/class-marks"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Bounds of the white class-numeral marks; the numerals are drawn inside them; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: a numeral 0.25 m high at the head of the lined sign beside the end window."
   },
   {
    "id": "R17",
@@ -289,8 +289,8 @@
    "nodes": [
     "body/right-side/lookout-bay/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "R18",
@@ -306,8 +306,8 @@
    "nodes": [
     "body/right-side/lookout-bay/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "R19",
@@ -323,8 +323,8 @@
    "nodes": [
     "body/right-side/lookout-bay/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "L01",
@@ -493,8 +493,8 @@
    "nodes": [
     "body/left-side/door-1/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L11",
@@ -578,8 +578,8 @@
    "nodes": [
     "body/left-side/door-3/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.51,
+   "uncertainty": "The photographs win: a tall narrow light with round ends, nearer the handle."
   },
   {
    "id": "L16",
@@ -595,8 +595,8 @@
    "nodes": [
     "body/left-side/class-marks"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Bounds of the white class-numeral marks; the numerals are drawn inside them; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: a numeral 0.25 m high at the head of the lined sign beside the end window."
   },
   {
    "id": "L17",
@@ -612,8 +612,8 @@
    "nodes": [
     "body/left-side/lookout-bay/window-1/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "L18",
@@ -629,8 +629,8 @@
    "nodes": [
     "body/left-side/lookout-bay/window-2/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 1.51,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "L19",
@@ -646,8 +646,8 @@
    "nodes": [
     "body/left-side/lookout-bay/window-3/frame"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Connected component of window-frame pixels on the native BMP; +/- one pixel."
+   "tolerancePixels": 2.01,
+   "uncertainty": "The photographs win: one framed light in the bay's face and a narrow one in each cheek (photo-bds, photo-cd-vuz-ds)."
   },
   {
    "id": "B01",
@@ -663,8 +663,8 @@
    "nodes": [
     "rear-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "B02",
@@ -799,8 +799,8 @@
    "nodes": [
     "front-end/gangway"
    ],
-   "tolerancePixels": 1.01,
-   "uncertainty": "Native pixel edge estimate; +/- one pixel."
+   "tolerancePixels": 3.01,
+   "uncertainty": "The photographs win: two rubber rollers 1.8 m over all with a head roll to 3.39 m, their foot at 1.2 m."
   },
   {
    "id": "F02",

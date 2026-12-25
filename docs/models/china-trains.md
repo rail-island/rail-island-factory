@@ -44,7 +44,7 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-df4` | CR DF4 Dongfeng | its own (`cnDf4.ts`): the DF4B, US gauge | `livery` (`orangeWhite` "Orange", `green`) | Co-Co, 21.1 m, 138 t, 2,430 kW, 100 km/h |
 | `proc-vehicle-cr-df11` | CR DF11 Dongfeng | its own double-ended body (`generator/cnDf11.ts`), blue and cream | - | Co-Co, 21.25 m, 3.0 m wide (real 3.304 m), bogie centres 11.8 m, 138 t, 3,040 kW, 170 km/h |
 | `proc-vehicle-cr-hxd2` | CR HXD2 | its own twin-section body (`generator/cnHxd2.ts`, `cnHxd2Gear.ts`, `cnHxd2Roof.ts`), two articulated sections, the Alstom Prima cab | - | 2 x 19.025 m Bo'Bo', 2.86 m wide, 200 t, 10,000 kW, 120 km/h; blue and silver |
-| `proc-vehicle-cr-hxd3c` | CR HXD3C | box locomotive, its own profile tables (`generator/cnHxd3c.ts`), knees-in pantographs (`kneeIn`) | - | Co-Co, 20.846 m, 3.0 m wide (real 3.1 m), 138 t, 7,200 kW, 120 km/h; blue "Hexie" livery |
+| `proc-vehicle-cr-hxd3c` | CR HXD3C | its own body (`generator/cnHxd3c.ts`, `cnHxd3cGear.ts`), knees-in pantographs | - | Co-Co, 20.846 m, 3.0 m wide (real 3.1 m), 138 t, 7,200 kW, 120 km/h; blue "Hexie" livery |
 | `proc-vehicle-cr-ss4` | CR SS4 Shaoshan | its own twin-section body (`generator/cnSs4.ts`), two articulated sections | - | the SS4G; 2 x 16.416 m Bo-Bo, 184 t, 6,400 kW, 100 km/h; light blue and cream |
 | `proc-vehicle-cr-df8b` | CR DF8B Dongfeng | its own spec on the box locomotive kit (`generator/cnDf8b.ts`), the kit's `knuckle` coupler, US gauge | - | Co-Co, 22.0 m, 3.2 m wide (real 3.304 m), 138 t, 3,100 kW, 100 km/h; blue and cream |
 | `proc-vehicle-cr-qj` | CR QJ | steam, knuckle couplers (`generator/cnQj.ts`) | `unit` | 2-10-2, 1.5 m drivers; six-axle tender |
