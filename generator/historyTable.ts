@@ -588,6 +588,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ir-vande-bharat": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its long nose, black forehead, pointed lamps and each car's own windows and doors." },
   ],
+  "proc-vehicle-ir-wag12b": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the WAG-12B with the bright blue sides, upright plough, full lettering and detailed bogies of engine 60051." },
+  ],
   "proc-vehicle-ir-wam4": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the WAM-4 with the hooded twin headlight, rounded cab, wide louvres and deep bogies, as 21219 and 21206." },
   ],
