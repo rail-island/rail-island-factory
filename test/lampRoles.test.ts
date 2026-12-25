@@ -28,6 +28,7 @@ const REDRAWN = [
   "cr-crh380b",
   "renfe-592",
   "ns-icng",
+  "noevog-himmelstreppe",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

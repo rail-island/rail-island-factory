@@ -15,6 +15,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-himmelstreppe1.jpg` | Himmelstreppe1.JPG | https://commons.wikimedia.org/wiki/File:Himmelstreppe1.JPG | F.Higer | CC BY 3.0 | the whole unit side-on (19.41 px/m): every car's windows, doors, joints, paint heights and both pantographs |
 | `photo-mariazellerbahn-himmelstreppe-st-polten-20150711.jpg` | Mariazellerbahn Himmelstreppe St. Pölten 20150711.JPG | https://commons.wikimedia.org/wiki/File:Mariazellerbahn_Himmelstreppe_St._P%C3%B6lten_20150711.JPG | Uoaei1 | CC BY-SA 4.0 | the face nearly head-on (about 190 px/m): shield, windscreen, lamps, plate, bumper, crash boxes, coupler |
 | `photo-2014-06-04-novog-bahnhof-laubenbachmuhle-02.jpg` | 2014.06.04 - NÖVOG - Bahnhof Laubenbachmühle - 02.jpg | https://commons.wikimedia.org/wiki/File:2014.06.04_-_N%C3%96VOG_-_Bahnhof_Laubenbachm%C3%BChle_-_02.jpg | Grubernst (talk) | CC0 | ET 5 in three-quarter view: the cab side window, emblem, high-floor windows and paint heights, the roof cap |
+| `photo-himmelstreppe-in-wienerbruck-okt-2020.jpg` | Himmelstreppe in Wienerbruck Okt 2020.jpg | https://commons.wikimedia.org/wiki/File:Himmelstreppe_in_Wienerbruck_Okt_2020.jpg | Josef Moser | CC BY-SA 4.0 | 3/4 view of ET 6: script, emblem, face, mirror, crash boxes |
+| `photo-2014-06-04-novog-bahnhof-laubenbachmuhle-03.jpg` | 2014.06.04 - NÖVOG - Bahnhof Laubenbachmühle - 03.jpg | https://commons.wikimedia.org/wiki/File:2014.06.04_-_N%C3%96VOG_-_Bahnhof_Laubenbachm%C3%BChle_-_03.jpg | Grubernst (talk) | CC0 | coupler, crash boxes and plough from the side |
 
 ## Published figures
 
