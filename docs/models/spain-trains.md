@@ -1,7 +1,7 @@
 # Spain's trains
 
 **Covers** - the twenty Spanish designs of the eight-country plan: the AVE S-100 and S-103, the Talgo S-102 "Pato", S-106 Avril and S-130 Alvia and the Talgo III coaches, the S-120, the Civia, the 446, 440 and 592, Iryo's Frecciarossa 1000; the 354 "Virgen", 252, 269, 277, 319 and 333 locomotives; the 141F and 242F steam engines. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts`, `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
+**Code** - `generator/esUnits.ts` (`ES_UNITS`, the units' registry), `generator/esLocos.ts` (`ES_LOCOS`, the locomotives' registry), one module per vehicle: `generator/esS100.ts` (with `esS100Shape.ts`, `esS100Nose.ts`, `esS100Car.ts`), `esS103.ts`, `esS102.ts` (with `esS102Nose.ts`, `esS102Car.ts`), `esS106.ts` (with `esS106Nose.ts`, `esS106Car.ts`), `esS130.ts` (with `esS130Nose.ts`, `esS130Car.ts`, `esRenfeMark.ts`), `esTalgoIii.ts`, `esS120.ts` (with `esS120Nose.ts`, `esS120Car.ts`), `esCivia.ts`, `esCiviaNose.ts`, `esCiviaCar.ts`, `es446.ts` (with `es446Nose.ts`, `es446Car.ts`), `es440.ts`, `es592.ts` (with `es592Nose.ts`, `es592Car.ts`), `esIryoS109.ts` (its nose `iryoNose.ts`), `es354.ts` (with `es354Body.ts`, `es354Gear.ts`), `es252.ts`, `es269.ts`, `es277.ts`, `es319.ts`, `es333.ts`, `es141f.ts`, `es242f.ts`; `generator/worldSteamLocos.ts`, `generator/strokeFont.ts` (the f, l and v of "renfe" and "avlo"), `test/worldTrains.test.ts`, `test/face-renfe-354.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-iryo-s109.test.ts`, `test/face-renfe-s106.test.ts`, `test/face-renfe-s130.test.ts`, `test/face-renfe-s120.test.ts`, `test/face-renfe-civia.test.ts`, `test/face-renfe-446.test.ts`, `test/face-renfe-592.test.ts`, `assets/renfe-*/`, `assets/talgo-iii/`, `assets/iryo-s109/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [france-trains.md](france-trains.md) (the same pass for France), [netherlands-trains.md](netherlands-trains.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [germany-trains.md](germany-trains.md) (the ICE 3's cab face)
 
 The catalog had no Spanish train before. Every design is filed under Spain.
@@ -133,15 +133,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
   (the fittings' `rearEndCar`). `regional` is the Regionales R2 white and orange (the draft's green
   was wrong), `cercanias` white over navy with the red front, roof and cab end. 80.164 m, 260
   seats. The side number 125M stands on every car; the original blue and yellow is not drawn.
-- **592** (`es592.ts`). MAN and Macosa's three-car diesel-hydraulic M-R-M "camello" (motor cars
-  23.66 m, trailer 22.9 m, 2.86 m wide). Its own cab face measured head-on (121 px/m): three
-  windscreens with the gangway door between, the twin top headlight between markers,
-  asymmetric lower lamps, the automatic coupler between grey anticlimbers. The camel humps: two
-  A/C boxes a car (flat top 3.86 m), each ending in a louvred slope over a door, in the distant
-  model too (`lodMiddleRoofBlocks`). Three saloons a car between two single-leaf doors a side;
-  two engines under each motor car, a generator set under the trailer. `regional` (the 1990s
-  Regionales slate band and red stripe, 592 015) and `mediaDistancia` (white with orange and
-  purple lines, dark grey roof and cab cap). One face (the as-built lamps) for both liveries.
+- **592** (`es592.ts`, `es592Nose.ts`, `es592Car.ts`). MAN and Macosa's three-car diesel-hydraulic
+  M-R-M "camello", 2.86 m wide. The livery picks the build (`r592Series`): `regional` the
+  original 592.0 (592 015, 1997) with its creased flat face, gangway door and square lamps;
+  `mediaDistancia` the rebuilt 592.2 (239M, 2018) with one raked black windscreen under a square hood
+  over a bulging white panel and oval lamps. Both: two short boxy humps a car (top 3.91 m) over the
+  doors, steep ends, black grilles in the sides; the exhaust under a flat lid behind the first one on
+  the right; narrow doors reaching below the hem; the right side has a blank panel behind door 1.
 - **Iryo S-109** (`esIryoS109.ts`). The Frecciarossa 1000: 27.6 m end cars and 24.47 m
   intermediates (202 m), bogie centres 17.4 m, the leading bogie 5.4 m behind the tip under the
   nose. The nose is a painted loft of its own (`iryoNose.ts`) that meets the kit's body 9.35 m
