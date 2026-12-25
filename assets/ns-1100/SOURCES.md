@@ -7,7 +7,7 @@
 ## Photographs
 
 Downloaded from Wikimedia Commons at 1280 px wide (`pnpm refs:fetch`). The `blue` livery is matched to the
-turquoise of 1950 (1110 as delivered; the museum's 1125, restored without the nose and lettered 1122); the
+turquoise of 1950 (1110 for the shape only; the museum's 1125, restored without the nose and lettered 1122); the
 `yellowGrey` livery to the 1980s locos with the collision nose (1153, the running number drawn; 1120, 1142, 1147).
 
 | file | original | URL | author | licence | use |
@@ -17,7 +17,7 @@ turquoise of 1950 (1110 as delivered; the museum's 1125, restored without the no
 | `photo-ns-1122-at-150-jaar-spoorwegen-in-nederland-utrecht-2.jpg` | NS 1122 - at 150 jaar spoorwegen in Nederland - Utrecht (2).jpg | https://commons.wikimedia.org/wiki/File:NS_1122_-_at_150_jaar_spoorwegen_in_Nederland_-_Utrecht_(2).jpg | Janderk1968 | CC BY-SA 4.0 | 1125 as "1122" in turquoise (1989): the colours, the front's heights (windscreens 2.72 - 3.44 m, headlights 1.89 m, handrail 2.58 m), the red headstock carrying the buffers below the body |
 | `photo-28-07-85-tilburg-1120-13177069844.jpg` | 28.07.85 Tilburg 1120 (13177069844).jpg | https://commons.wikimedia.org/wiki/File:28.07.85_Tilburg_1120_(13177069844).jpg | Phil Richards from London, UK | CC BY-SA 2.0 | 1120, almost head-on: the collision nose's width and heights (top 2.4 - 2.65 m), its three lamps and number, measured at 123 px/m |
 | `photo-ns-1153-zwolle-13-8-1991.jpg` | NS 1153 Zwolle 13-8-1991.jpg | https://commons.wikimedia.org/wiki/File:NS_1153_Zwolle_13-8-1991.jpg | Frans van Rooden | CC BY-SA 4.0 | 1153 (the drawn number), yellow-grey three-quarter: the nose's side and sloping top, the cab door right behind the corner, the band with the NS logos, the white number |
-| `photo-ns-1110.jpg` | NS 1110.jpg | https://commons.wikimedia.org/wiki/File:NS_1110.jpg | Schaik | CC0 | 1110 as delivered (the `blue` number): the lining, the portholes, the roof louvres, the bogies close together |
+| `photo-ns-1110.jpg` | NS 1110.jpg | https://commons.wikimedia.org/wiki/File:NS_1110.jpg | Schaik | CC0 | 1110 in black and white, a darker paint than the turquoise: the lining, the portholes, the roof louvres, the bogies close together |
 | `photo-ns-1142-utrecht.jpg` | NS 1142 Utrecht.jpg | https://commons.wikimedia.org/wiki/File:NS_1142_Utrecht.jpg | Frans van Rooden | CC BY-SA 4.0 | 1142, nearly side-on: door, band (2.8 - 3.47 m), logos and portholes along the side (order and proportions of the NS mark; the porthole pitch, 1.375 m, is from the joint fit) |
 
 1110, 1120, 1122, 1147 and 1153 were fitted together, one camera each, to within 3 - 7 px: headlamps 0.82 m

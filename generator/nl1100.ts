@@ -4,7 +4,7 @@
 // figures (12.984 m over the buffers, 14.184 m with the collision nose, 2.988 m wide, the roof 3.75 m, the bogie
 // pivots 6.0 m apart, 2.95 m wheelbase, 1,250 mm wheels). Here are its two liveries and the distant model:
 //
-// - `blue`: the turquoise of 1950 with the flat front (1110 as delivered; 1125 restored as 1122 for the colours):
+// - `blue`: the turquoise of 1950 with the flat front (1125 as restored, lettered 1122: the number drawn; 1110 in black and white for the shape):
 //   the darker band between two brass lines that go round the headlamps, the winged NS shield over the number, the
 //   red headstocks hung on the bogies;
 // - `yellowGrey`: the yellow and grey of the 1970s with the collision nose ("botsneus") every surviving engine got in
@@ -39,7 +39,7 @@ const LIVERIES: Record<string, Ns1100Livery> = {
       brass: { color: "#cdb27c", metallic: 0.4, roughness: 0.38 }, red: c("#c0321f", 0.55), seam: c("#5f8c84", 0.7), shade: c("#5d857d", 0.7),
       screenRim: { color: "#c3bdb2", metallic: 0.45, roughness: 0.38 }, bogie: c("#6b6e77", 0.75), sandBox: c("#8b8d97", 0.6), boxCover: c("#82848e", 0.65),
     },
-    paint: { body: "turq", roof: "roofT", screen: "screenRim", port: "screenRim", nose: false, number: "1110", side: [[Y0, EAVE, "turq"], [EAVE, CROWN, "roofT"]] },
+    paint: { body: "turq", roof: "roofT", screen: "screenRim", port: "screenRim", nose: false, number: "1122", side: [[Y0, EAVE, "turq"], [EAVE, CROWN, "roofT"]] },
     beam: "red",
   },
   yellowGrey: {
