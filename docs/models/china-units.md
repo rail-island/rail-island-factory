@@ -73,33 +73,9 @@ louvres beside them), the lounge window as one arc to a point, and a lip under t
 rounded skirts with bogie openings and doors with an oval window; the second and the next-to-last car a dome and a
 sunk well for the pantograph. An intermediate car's window field starts 1.65 m further back on its right side.
 
-### The older drawing
-
-`generator/cnCrh3c.ts` remains for the CRH380B, which stands on its body, face and livery. The Velaro CN shares the ICE 3's snout, so the design reuses its measured cab face
-(`ICE3_FACE`, [germany-trains.md](germany-trains.md)) with the CRH face's own paint (the AVE S-103,
-`esS103.ts`, does the same with Renfe's).
-
-- **Size.** End car 25.675 m and middle car 24.775 m over the couplers (200 m for eight
-  cars), 3.89 m high, bogie centres 17.375 m. The real body is 3.265 m wide, wider than the
-  ICE 3's 2.95 m; the model is drawn 3.1 m wide, the UIC gauge's limit.
-- **Face.** The canopy's tinted glass from 2.47 m with a light grey lip below it
-  (2.17 - 2.49 m) holding the round upper lamp, a dark rim round both; the black "Hexie hao"
-  characters drawn as simplified strokes just under the lip; the two lamp clusters
-  (1.55 - 1.98 m, leaning out at the top) with the head and red lamps on their outer half and
-  six black slats on the inner; the coupler cover's seam over its top and flanks; a light
-  grey plough under it.
-- **Livery.** White; one royal-blue band (sampled `#1048a8`), 7 cm high at 1.865 - 1.935 m,
-  8.5 cm under the windows' foot, along every car. On the end car it falls from the join
-  (7 m behind the tip) to a point 1.48 m behind the tip at 1.35 m, low on the nose's flank
-  behind the coupler cover, and a thin line rises back from the point to 2.42 m behind the
-  tip at 2.26 m, just ahead of the lounge window: a chevron opening backward. The navy "CRH"
-  mark at the end car's rear, the running number under the windows.
-- **Sides.** The end car: the VIP lounge's raked window band behind the cab (its front edge
-  leaning further back than the ICE 3's), one door 8.45 m behind the tip, the saloon's
-  windows to the CRH mark. The middle cars: a door a side at each end (the photographs'
-  second and third cars), the windows between.
-- **Roof.** Two low air-conditioning units on the rear half of the end car; the single-arm
-  pantographs on low fairings on the second and next-to-last cars.
+`generator/cnCrh3c.ts` holds what the CRH trains share: the Velaro CN's lengths and running gear, the CRH paint and the
+"Hexie hao" strokes. The nose and car modules also draw the [CRH380B](china-units-2.md#the-crh380bs-body), which passes its
+own lamps, lounge window and bogie opening (`NoseLook`) and its own places.
 
 ## The CRH5A's body
 

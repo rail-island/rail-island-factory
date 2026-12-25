@@ -1,7 +1,7 @@
 # China's units: bodies (2)
 
 **Covers** - how seven more of China's multiple units are drawn, measured from their photographs: the Fuxing CR300AF and CR300BF (250 km/h), the CR450AF and CR450BF prototypes (400 km/h), and the CRH380B, CRH380CL and CRH380D - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
+**Code** - `generator/cnCr300af*.ts`, `generator/noseChart.ts`, `generator/cnCr300bf.ts`, `generator/cnCr450af*.ts`, `generator/cnCr450bf*.ts`, `generator/cnCrh380b*.ts`, `generator/cnCrh380cl*.ts`, `generator/cnCrh380d.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md) (the first eight units: CR400AF/BF, CRH380A, CRH2A, CRH3C, CRH5A, CR200J, CRH6A), [china-units-3.md](china-units-3.md) (the CRH1, CRH2, CRH3A, CRH5G and CRH6F variants, the DJJ1 and DJJ2), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR300AF's body
@@ -69,30 +69,11 @@ End car 28.75 m, intermediate cars 25.65 m (eight cars 211.4 m), 3.85 m high (es
 
 ## The CRH380B's body
 
-`generator/cnCrh380b.ts`, matched to the photographs in `assets/cr-crh380b/` (unit CRH380B-3632; the
-CRH380BG-5726 and CRH380BL-6401L show the same end car). The CRH380B is the Velaro CN developed for
-380 km/h, and its photographs show the CRH3C's body unchanged: the same snout, canopy and grey lip, the
-coupler hatch drawn only as a seam (one smooth nose surface, no bulge), the same lounge window, doors, roof
-units and pantograph cars. The design therefore spreads the CRH3C's series, cab face and livery
-(`CRH3C`, `CRH3C_FACE`, `CRH_LIVERY`, [the CRH3C's body](china-units.md#the-crh3cs-body)) and draws only what differs.
-
-- **Size.** As the CRH3C: end car 25.675 m, middle car 24.775 m (200 m for eight), 3.89 m high, drawn
-  3.1 m wide (real 3.265 m) to the UIC gauge, bogie centres 17.375 m.
-- **Lamps** (measured head-on on photo-crh380b-3632, about 300 px/m). One slanted lens a side in place of
-  the CRH3C's broad slatted clusters: a parallelogram 1.60 - 1.97 m up, 0.32 m wide, leaning outward by
-  0.2 m over its height (lat 0.36 - 0.69 at its foot, 0.55 - 0.88 at its head), its corners cut, in a thin
-  grey rim; the headlamp in its upper outer part (0.72, 1.87 m), the red lamp in its lower inner part
-  (0.52, 1.70 m). The round upper lamp in the lip as on the CRH3C.
-- **Characters.** "Hexie hao" larger and closer than on the CRH3C's face: 0.2 m cells at lat -0.5, 0 and
-  0.5, from 1.98 m, just over the lenses (he over the left lens, xie on the centre line, hao over the right).
-- **Livery.** The CRH3C's: white, the royal-blue band under the windows and its chevron on the nose's flank,
-  the navy "CRH" at the end car's rear; the number CRH380B-3632.
-- **Roof and running gear.** As the CRH3C: the two air-conditioning units on the end car, single-arm
-  pantographs on the fairings of the second and next-to-last cars (the TP cars 2 and 7 of the 4M4T set).
-- **Figures.** 9,200 kW (1,150 kW a car in the kit's per-car figure), 350 km/h in service; 551 seats in eight
-  cars (end car 36, intermediate 80 in the model).
-- **Still differs**: the side "Hexie hao" characters and the coupler hatch's vertical centre split are left
-  out (as on the CRH3C); the cold-weather BG's snow ploughs are not drawn.
+`generator/cnCrh380b.ts` (series, paint) and `cnCrh380bCar.ts` (its own places), unit CRH380B-3632, measured with cameras fitted to nine photographs in `assets/cr-crh380b/` (SOURCES.md); sizes as the CRH3C. Test: `test/face-cr-crh380b.test.ts`.
+- **Shared with the [CRH3C](china-units.md#the-crh3cs-body)** (the same within about 2 cm): the hull, the glass oval, collar, hatch, chevron and lip of the nose, the body's section, doors, name, pantograph well.
+- **Its own**: a ribbed lens beside a plain panel in each lamp unit, no louvres and no coupler rod; the lounge window 1.25 m longer with five panes; the end car's door 9.5 m behind the tip; bogie openings with a long slant toward the car's end; the CRH mark, louvres and hatches in other places; one air-conditioning unit at the car's end with a grille in each flank.
+- **Intermediate cars**: a window and then the door at one end, the door beside the joint at the other; the cars alternate, so that the second and third have their doors together.
+- **Still differs**: every intermediate car has the second car's windows; the cars' own numbers, small notices and the buffet car are left out; the end car is 25.675 m where the photographs suggest about 0.15 m more behind the rear bogie.
 
 ## The CRH380CL's body
 

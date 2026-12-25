@@ -1,7 +1,7 @@
 // The CRH3C (Siemens Velaro CN, built with CNR Tangshan, 2008) on the series kit's cars (shinkansen.ts):
 // the nose of cnCrh3cNose.ts, the skirts, roof and lettering of cnCrh3cCar.ts, the paint here. Measured on
 // the photographs in assets/cr-crh3c/ (SOURCES.md); see docs/models/china-units.md, "The CRH3C's body".
-// The CRH380B stands on the older drawing in cnCrh3c.ts.
+// The CRH380B (cnCrh380b.ts) is a variation of this train.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamSpec, ParamValues } from "./design.ts";
@@ -33,7 +33,7 @@ const FACE: SeriesCabFace = {
 
 /** The CRH livery on unit CRH3-037C (photo-crh3-in-changsha). */
 const LIVERY: ShinkansenLivery = {
-  title: CRH_LIVERY.title, number: CRH_LIVERY.number!,
+  title: CRH_LIVERY.title, number: CRH_LIVERY.number,
   palette: {
     ...CRH_LIVERY.palette,
     canopy: { color: "#182026", metallic: 0.35, roughness: 0.12, glass: true }, screen: { color: "#5d7680", metallic: 0.25, roughness: 0.1, glass: true },
@@ -87,19 +87,21 @@ export const CRH3C_TRAIN: ShinkansenSeries = {
 };
 
 /** Two end cars back to back have no car with a well: the rear one's pantograph stands on its bare roof, ahead of the air conditioning. */
-const PAIR: ShinkansenSeries = { ...CRH3C_TRAIN, pantographAt: 5.75, pantographSeat: C - 0.01 };
+export const pairOf = (series: ShinkansenSeries): ShinkansenSeries => ({ ...series, pantographAt: 5.75, pantographSeat: C - 0.01 });
+const PAIR: ShinkansenSeries = pairOf(CRH3C_TRAIN);
 export const crh3cTrain = (params: readonly ParamSpec[], v?: ParamValues): MeshBuilder => buildSeries(v?.cars === "2" ? PAIR : CRH3C_TRAIN, params, v);
 
 /** The distant model's dome, on the pantograph car's half away from its end. */
 const DOME_LOD = (turned: boolean): { d: readonly [number, number]; hw: number; y: readonly [number, number]; mat: string } => ({ d: turned ? [MID_BODY - 19, MID_BODY - 13.5] : [13.5, 19], hw: 0.75, y: [3.75, 4.17], mat: "white" });
 /** The distant model: its section goes down to the skirts' edge, over the bogies, and its shoulder stands at the window field's top. */
-const DISTANT: ShinkansenSeries = {
-  ...CRH3C_TRAIN, windows: [[PANE_Y[0], PANE_Y[1]]], jointShroudProfile: [[1.4, 0.45], [1.2, 3.55], [-1.2, 3.55], [-1.4, 0.45]],
+export const distantOf = (series: ShinkansenSeries): ShinkansenSeries => ({
+  ...series, windows: [[PANE_Y[0], PANE_Y[1]]], jointShroudProfile: [[1.4, 0.45], [1.2, 3.55], [-1.2, 3.55], [-1.4, 0.45]],
   // the pantograph cars' domes, where the train's 500 triangles leave room for them
   lodMiddleRoofBlocks: [DOME_LOD(false)],
   middleCarAt: (n, k) => ({ lodMiddleRoofBlocks: n <= 6 && (k === 1 || k === n - 2) ? [DOME_LOD(k > 1)] : [] }),
   S: 2.815, lean: 0.969, B: 0.41, A: 0.8, tiltSection: { wa: 0.99, wl: 0.78, roofPower: 2.4 },
-};
+});
+const DISTANT: ShinkansenSeries = distantOf(CRH3C_TRAIN);
 /** Eight cars keep their blue band and window field within 500 triangles by leaving out the joints' bellows. */
 const DISTANT_LONG: ShinkansenSeries = { ...DISTANT, noGangways: true };
 export const crh3cTrainLod = (params: readonly ParamSpec[], v?: ParamValues): MeshBuilder => buildSeriesLod(v?.cars === "8" ? DISTANT_LONG : DISTANT, params, v);
