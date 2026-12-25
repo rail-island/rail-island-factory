@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts`, `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-virm.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-plan-v.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -69,15 +69,14 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   pantograph behind the cab; the rear Bk's, folded, stands over its inner end
   (`rearEnd.rearPantographD`). Museum green with the cream moustache; NS yellow with the grey
   band. Deviations: one layout for the A and B trailers, one wheelbase for all bogies.
-- **Plan V** (`nlPlanV.ts`). The Mat '64 "Apekop" after 441, 454, 844 and 876: the bulbous
-  lower nose with the dark lamp band wrapping round its corners, the head lamp in its oval
-  housing on the long rounded hood, the steep three-pane windscreen (foot 1.0 m and head
-  1.38 m behind the tip, 3.55 m up) with the D-shaped corner window as tall as the panes, the
-  dark chin with the Scharfenberg head. The V4 - V6 side from projective fits on two side
-  photographs: corner window at 3.3 m, cab door at 4.3 m, 2 windows, door, 5 + a narrow one,
-  door, 3; three slanted stripes. One single-arm pantograph over the leading car's motor bogie.
-  `yellowGrey` is the 1968 house style, `yellowBlue` the late look (light stripes, corner
-  windows painted over). Heights and bogie centres are estimated from photographs.
+- **Plan V** (`nlPlanV.ts`, face `nlPlanVFace.ts`, cars `nlPlanVCar.ts`). The Mat '64 "Apekop",
+  measured with cameras solved together for eight photographs (mean error 2 px): three flat panes
+  and a D-shaped quarter window behind each corner post, the raised lamp band ending just past the
+  outer lamps, the coupler's bay open through the yellow and the apron, stripes 1.45 m wide leaning
+  1.0 m, placed differently on each side. Two units, each in one state (`planVSeries`):
+  `yellowGrey` museum unit 876 (ABk + BDk, its luggage door behind the cab), `yellowBlue` 454 about
+  2009 (ABk + Bk, quarter windows painted over). The pantograph stands on the ABk. Heights and
+  bogies (4.2 and 23.3 m behind the tip, 2.75 m wheelbase) are measured, not published.
 - **DE-I** (`nlDe1.ts`). Nine photographs of museum unit 41 (and 21 as built) and the published
   27.05 m, 2.78 m, 3.45 m and 18.35 m bogie centres. Its own face: deep elliptic corners and a
   0.09 m bow, the centre pane and raked side panes in a white surround, the winged emblem
