@@ -44,6 +44,6 @@ export const CH_LOCOS: ProceduralDesign[] = [
   // no livery parameter; its own module (rhbGe443.ts), from the maker's cut-out sheet and photographs
   { id: "proc-vehicle-rhb-ge443", title: "RhB Ge 4/4 III", build: rhbGe443, buildLod: rhbGe443Lod, game: locoGame(62, 2400, 100), catalog: E, references: "rhb-ge443" },
   { id: "proc-vehicle-rhb-ge66", title: "RhB Ge 6/6 I Krokodil", build: rhbGe66, buildLod: rhbGe66Lod, params: GE66_PARAMS, game: locoGame(66, 794, 55), catalog: E, references: "rhb-ge66" },
-  // its own profile tables (mgbHge442.ts), no livery parameter
+  // its own module (mgbHge442.ts), from the maker's drawing and photographs, no livery parameter
   { id: "proc-vehicle-mgb-hge442", title: "MGB HGe 4/4 II", build: mgbHge442, buildLod: mgbHge442Lod, game: locoGame(64, 1932, 90), catalog: E, references: "mgb-hge442" },
 ];

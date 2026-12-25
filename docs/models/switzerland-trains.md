@@ -26,7 +26,7 @@ The catalog had no Swiss train before. Every design is filed under Switzerland.
 | `proc-vehicle-sbb-ae814` | SBB Ae 8/14 Landi | own module, two hinged halves | - | 34.0 m, 8,160 kW, 110 km/h |
 | `proc-vehicle-rhb-ge443` | RhB Ge 4/4 III | its own module, from photographs (`rhbGe443.ts`, [recognisable-locos.md](recognisable-locos.md)), metre gauge | - | Bo-Bo, 16.0 m, 2,400 kW, 100 km/h |
 | `proc-vehicle-rhb-ge66` | RhB Ge 6/6 I Krokodil | its own module, from photographs (`chGe66.ts`), metre gauge | `livery` (`brown`, `green`) | 13.3 m, 794 kW, 55 km/h |
-| `proc-vehicle-mgb-hge442` | MGB HGe 4/4 II | box locomotive kit, its own profiles (`mgbHge442.ts`), metre gauge | - | Bo-Bo rack, 14.776 m, 64 t, 1,932 kW, 90 km/h |
+| `proc-vehicle-mgb-hge442` | MGB HGe 4/4 II | its own module, from the maker's drawing and photographs (`mgbHge442.ts`), metre gauge | - | Bo-Bo rack, 14.776 m, 64 t, 1,932 kW, 90 km/h |
 | `proc-vehicle-sbb-ew4-coach` | SBB EW IV coach | coach | `unit` (`a`, `b`), `livery` (`redGrey`, `sbb`, `greenGrey`) | 26.4 m; 200 km/h |
 | `proc-vehicle-sbb-ic2000` | SBB IC 2000 coach | coach, double-deck | `unit` (`a`, `b`) | 26.8 m; 200 km/h |
 | `proc-vehicle-glacier-express` | Glacier Express coach | coach, metre gauge | `unit` (`first`, `second`) | 18.4 m, the panorama car: glass over the roof's curve; 90 km/h |
@@ -41,27 +41,12 @@ on each rib). What makes it recognisable is listed in [recognisable-trains.md](r
 
 ## The HGe 4/4 II
 
-Unlike the other Swiss locomotives, which state a few measures for the world
-locomotive kit, the HGe 4/4 II has its own `LocoSpec` (`mgbHge442.ts`), measured
-on the Commons photograph of FO 105 and a side view of the LGB model
-(assets/mgb-hge442/SOURCES.md):
-
-- **Profile.** A grey skirt (0.95 - 1.12 m) a little proud of the red; the cab
-  front upright to 1.6 m, then leaning back 0.34 m to the eave at 3.08 m; the cab
-  roof rounding down to the front, with the top headlight on the slope, to 3.38 m.
-  The machine-room roof (the three aluminium roof elements) stands higher, to
-  3.6 m, between |x| = 4.65 m, its sloped sides carrying four louvre panels a side;
-  the single-arm pantographs stand on it at |x| = 3.75 m.
-- **Sides.** Ribbed walls without machine-room openings; one cab door a side,
-  diagonally opposite the other side's (left side at the front, right side at the
-  rear), the cab windows at both ends. The FO logo's seven bars lie in the flats
-  between the ribs on the half away from the door, F before O as read from the side.
-- **Ends.** The asymmetric windscreen (the driver's pane, on the left, wider) in
-  silver frames, two headlights and two tail lamps low, the number 105 painted
-  under the driver's pane and below the cab side windows; a centre coupler at
-  0.8 m instead of side buffers.
-- **Running gear.** Bogie pivots 7.26 m apart, a 2.98 m bogie wheelbase, 0.94 m
-  wheels, the transformer and tanks between the bogies.
+FO 105 (`mgbHge442.ts`, test `test/face-mgb-hge442.test.ts`) follows the maker's dimensioned drawing and two photographs of 105; the
+other side and end are the same turned by 180 degrees. Front: silver-framed asymmetric screens, black housings with a clear and a red
+lens at 1.35 - 1.60 m, the jumper cable's loop, round socket and hoses between them, a notched buffer plate, the swept plough 0.12 m over the
+rail. Side: ten ribs with the FO sign's bars between them, one door at the reader's left, brackets that take the bogies' traction rods.
+Roof: a sunk middle between two fins with four double meshes each. Guessed: bogie frames behind the wheels, the switchgear's
+exact shapes, which end of the roof the drawing shows.
 
 ## Deviations
 
