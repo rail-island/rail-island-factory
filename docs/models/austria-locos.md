@@ -1,7 +1,7 @@
 # Austria's locomotives
 
 **Covers** - the nine Austrian electric, diesel and steam locomotives: what each is built on, its liveries, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1144Body.ts`, `generator/atObb1144Under.ts`, `test/face-obb-1144.test.ts`, `generator/atObb1142.ts`, `generator/atObb1142Body.ts`, `generator/atObb1142Under.ts`, `test/face-obb-1142.test.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
+**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1144Body.ts`, `generator/atObb1144Under.ts`, `test/face-obb-1144.test.ts`, `generator/atObb1142.ts`, `generator/atObb1142Body.ts`, `generator/atObb1142Under.ts`, `test/face-obb-1142.test.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb1189Hood.ts`, `generator/atObb1189Gear.ts`, `test/face-obb-1189.test.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-units.md](austria-units.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 ## OBB 1116 Taurus (`proc-vehicle-obb-1116`)
@@ -64,51 +64,12 @@
 
 ## OBB 1189 Krokodil (`proc-vehicle-obb-1189`)
 
-- **Built on**: the box locomotive kit (`generator/boxLocoKit.ts`) for the centre body, with the hoods'
-  own shells and its own rod running gear, `generator/atObb1189.ts`; no kit change.
-- **Parameters**: `livery` - `green` (default; 1189.05 in OBB fir green, RAL 6009, 1955-1979, red
-  coupling rods), `brown` (1189.08 in the OBB brown of 1953-55), `bloodOrange` (1189.02 from 1971, a
-  light line under the windows).
-- **Figures** (German Wikipedia "BBÖ 1100", the 1100.1 series): (1'C)(C1'), 20.4 m over buffers,
-  wheelbase 17.7 m, drivers 1,350 mm, carrying wheels 870 mm; `game` 116 t, 1,740 kW (continuous;
-  1,900 kW one-hour), 75 km/h. Built 1926/27 by Floridsdorf with Austrian Brown Boveri equipment.
-- **Running gear**, measured side-on on 1100.102 (60.3 px/m over the published wheelbase): per half
-  the pony at |x| 8.85, the drivers at 6.86, 3.01 and 1.30 m, the jackshaft at 4.6 m and 1.1 m up with
-  the gear cases of its wheel and a motor pinion between the frame and the wheels. Each half's three
-  drivers, jackshaft, inner frame and rods are one turning unit; the pony (an Adams axle) is its own.
-  The coupling rod runs on the drivers' crank pins (0.3 m cranks, the left side 90 degrees ahead); the
-  jackshaft's crank drives it through a vertical link, as photographed.
-- **Lights**: the two headlights on each hood's front top corners and the top light on each cab's
-  roof edge are `lampHead`, a `head` lamp the game switches on (docs/models/lamps.md); the 1189 has
-  no separate red tail lamps.
-- **Running animation**: the steam locomotives' `running` clip (drive `distance` at `ROLLING_SPEED`,
-  one driver turn a cycle, 16 samples): the six drivers (`driver-<front, rear>-<1..3>`, cranks,
-  counterweights and pins with them) and both jackshafts (`jackshaft-<front, rear>`) turn on their
-  axles, the ponies (`pony-<front, rear>`) by 1.35 / 0.87 turns a cycle; each side's coupling rods
-  and vertical link are one part (`rods-<front, rear>-<left, right>`) moving round the 0.3 m crank
-  circle without turning (parallel motion: every pin it hangs on has the same radius and phase). All
-  are children of their half's bogie, the rods' translations relative to its pivot
-  (`test/obb1189.test.ts`).
-- **Shape facts**: the centre body 6.84 m long and 3.0 m wide, eave 3.62 m, roof 3.85 m, the roof
-  running out 0.4 m over each end as a visor; the cab ends' corners chamfered 0.45 m with a narrow
-  window on each chamfer, two front windows 0.62 m wide (2.88-3.55 m) and the headlight between them.
-  Per side: the cab doors at |x| 1.92-2.58 with tall windows and handrails, windows at 0.85-1.45
-  (2.9-3.52 m) over grilles and low vents, the number plate and the OBB lettering in the middle, on the
-  right side the vertical louvre over them (photographed on 1189.09), the white slatted box with its Y
-  stays under the body (|x| < 1.97). The hoods 2.5 m wide and 2.72 m high to |x| 8.75, the top falling
-  0.3 m over the last 1.4 m into the front; three louvres a side (3.68-4.2, 6.15-6.7 tall, 7.4-8.3 low)
-  and the round cover low ahead of the first driver; the black frame band along the hood's foot
-  (1.28-1.72 m), the skirt arching over the first driver and down to 1.1 m; the headlights in housings
-  on the front's top corners, the number plate between them, the dark step box and buffer beam below.
-  Two red diamond pantographs at |x| 2.95, the rear raised, the roof line and the main switch.
-- **References**: `assets/obb-1189/` - 1100.102 (ex 1189.02) side-on and front three-quarter (1998),
-  1189.09 at Ampflwang (2012; 2013 with a hood off, the running gear bare), 1189.02 in blood orange,
-  E 89 002 in 1947.
-- **Deviations**: the brown livery has no photograph (the article's text only); the hood's top-edge
-  details and pipework, the brake rigging, sandboxes and the front hoses are not modelled; the hoods
-  are fixed to the body (on the prototype they ride on the frames), so on curves the running gear
-  turns under them. The jackshaft's exact position differs a little between the two sides' photos.
-- **Budget**: 15,454 triangles (green), 15,512 (brown), 15,462 (blood orange); distant model 100.
+- **Built on** the box locomotive kit for the centre body (`atObb1189.ts`, with the liveries and distant model) and its own hoods (`atObb1189Hood.ts`) and rod running gear (`atObb1189Gear.ts`), measured through cameras fitted together to four photographs; the measurements stand in the modules.
+- **Parameters**: `livery` - `green` (default; 1189.05, OBB fir green), `brown` (1189.08, 1953-55), `bloodOrange` (1189.02 from 1971: a light line, the corner windows plated over).
+- **Figures** (German Wikipedia "BBOE 1100", the 1100.1 series): (1'C)(C1'), 20.4 m over buffers, wheelbase 17.7 m, drivers 1,350 mm, carrying wheels 870 mm; `game` 116 t, 1,740 kW continuous, 75 km/h.
+- **Motion**: the `running` clip by distance ([animation.md](animation.md)); each half's drivers, jackshaft, frame and rods are one turning unit, the leading axle its own; the hoods stay on the body (`test/obb1189.test.ts`).
+- **Lights**: the drum headlights and the cabs' top lights are `head` lamps; the headlights' pale cores light red as `tail`, since the engine had no tail lamps.
+- **Guessed**: the brown paint and its number (text only, no photograph), the dark rods of 1189.02 in blood orange (seen on the same engine as 1100.102), three of the four plated corners of 1189.02, the brake gear and the roof's middle.
 
 ## OBB 2016 Hercules (`proc-vehicle-obb-2016`)
 
