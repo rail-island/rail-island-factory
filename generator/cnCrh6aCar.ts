@@ -50,7 +50,7 @@ function inscriptions(m: MeshBuilder, X: At, s: number, run: boolean): void {
   for (const f of FEATHERS) strokes(m, X, s, "white", f.slice(1).map((p, i): Stroke => [f[i]![0], f[i]![1], p[0], p[1]]), [at(5.1, 6.42, 0.8, 0.5), 2.24], [0.5, 0.38], 0.026, run);
   NAME.forEach((g, i) => strokes(m, X, s, "lettering", g, [at(6.75, 8.3, i * 0.58, 0.4), 3.145], [0.4, 0.235], 0.016, run));
   // the sets run at 200 km/h, 201.4 m long
-  speedAndLength(m, X, s, run, run ? [["200km", 11.3 - JOIN], ["h", 11.565 - JOIN], ["201.4m", 11.72 - JOIN]] : [["200km", 11.765 - JOIN], ["h", 11.689 - JOIN], ["201.4m", 11.309 - JOIN]], (run ? 11.54 : 11.74) - JOIN);
+  speedAndLength(m, X, s, run, [["200km", 11.3 - JOIN], ["h", 11.565 - JOIN], ["201.4m", 11.72 - JOIN]], 11.54 - JOIN);
 }
 
 /** Ahead of the pantograph, on the next car's roof: the breaker's cabinet and the insulators carrying the line over (the Guangshen line's set, 0427). */

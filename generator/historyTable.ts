@@ -380,6 +380,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-cr-crh6f": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with a long sloping nose with an upright egg-shaped cover, a flared skirt, a tall cab door, the blue and orange swoosh, louvred skirts and a long roof fairing." },
+    { date: "2026-12-25", kind: "changed", by: "Claude Opus 5.6", prompt: "Make the small speed and length inscription read in the right order on both sides." },
   ],
   "proc-vehicle-cr-df12": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with open V stripes and Dongfeng script, the cab close behind the front, tall radiator shutters and full bogies." },

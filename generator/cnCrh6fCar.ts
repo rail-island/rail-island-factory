@@ -244,11 +244,13 @@ export interface CarPlan {
   /** What stands on the roof behind the hood; `current` by the pantograph. */
   roofEnd: (m: MeshBuilder, X: At, length: number, end: boolean, current: boolean) => void;
 }
-/** The top speed and the train's length over the grey skirt, their first letters' places d behind the body's front (the font has no slash: a stroke of its own at `slash`). */
+/** The top speed and the train's length over the grey skirt, the words' first letters d behind the body's front on the side that reads backward from it; the other side takes the row mirrored, words and slash (a stroke of its own: the font has none). */
 export function speedAndLength(m: MeshBuilder, X: At, s: number, run: boolean, words: ReadonlyArray<readonly [string, number]>, slash: number): void {
-  const lean = run ? 0.015 : -0.015;
-  paint(m, X, s, "lettering", lean > 0 ? [[slash - 0.02, 1.13], [slash - 0.01, 1.13], [slash + 0.01, 1.2], [slash, 1.2]] : [[slash + 0.01, 1.13], [slash + 0.02, 1.13], [slash, 1.2], [slash - 0.01, 1.2]], 0.005);
-  for (const [text, d0] of words) painted(m, X, s, "lettering", text, d0, 1.135, 0.062, 0.031, 0.014, 0.01, run);
+  const width = (text: string): number => text.length * 0.045 - 0.014;
+  const last = words[words.length - 1]!, both = words[0]![1] + last[1] + width(last[0]);
+  const at = (d: number): number => (run ? d : both - d);
+  paint(m, X, s, "lettering", [[at(slash - 0.02), 1.13], [at(slash - 0.01), 1.13], [at(slash + 0.01), 1.2], [at(slash), 1.2]], 0.005);
+  for (const [text, d0] of words) painted(m, X, s, "lettering", text, run ? d0 : both - d0 - width(text), 1.135, 0.062, 0.031, 0.014, 0.01, run);
 }
 /** An inscription from d0 back, its foot at y, letters w by h. */
 export function painted(m: MeshBuilder, X: At, s: number, mat: string, text: string, d0: number, y: number, h: number, w: number, gap: number, stroke: number, run: boolean): void {
