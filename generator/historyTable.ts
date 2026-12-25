@@ -422,6 +422,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-hxd3c": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the HXD3C with the raked flat windscreen, tall edge lamps, scoop plough and detailed bogies of engine 0736." },
   ],
+  "proc-vehicle-cr-js": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the JS as engine 6500 with its bolted smokebox, spreading pilot, boiler pipes, firebox sides and a new tender." },
+  ],
   "proc-vehicle-cr-qj": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the QJ with the open deflectors, the set-back smokebox, the slotted pilot and full running gear, as QJ 7161." },
   ],
