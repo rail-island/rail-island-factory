@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts` (`nlIcngFace.ts`, `nlIcngCar.ts`), `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-plan-v.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts` (`nlIcngFace.ts`, `nlIcngCar.ts`), `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `nl1300.ts`, `nl1200.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -51,16 +51,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
 
 ### Units
 
-- **Mat '46** (`nlMat46.ts`). Museum unit 273 (head-on, both ends, side-on at the Jacobs
-  bogie) and an NS archive photograph of a yellow unit side-on. Two cars of 22.35 m on three
-  bogies, Bo'2'Bo': a motor bogie 3.9 m behind each tip and a Jacobs bogie under the joint.
-  The Muizenneus is an upright rounded face under the silver dome: the five front panes each
-  in their own rounded silver frame with 0.1 m green pillars, the outer ones leaning; the
-  headlamps in wide silver rings, two small lamps in the red band, the tall silver apron with
-  the Scharfenberg head in front of it. The ABDk leads (luggage double door, toilet window),
-  the Bk trails; rounded silver-framed windows (`windowCornerR`). A diamond pantograph over
-  each cab, the leading one raised. `yellowGrey` was carried only by 279, 281, 295 and 299.
-  Deviations: no drop-light bars, and in yellow the luggage door is grey (one paint for all doors).
+- **Mat '46** (`nlMat46.ts`, face `nlMat46Face.ts`, cars `nlMat46Car.ts`). Measured with cameras solved together
+  for five photographs of museum unit 273; the yellow 279 from an NS archive side view. Two cars of 22.35 m on
+  Bo'2'Bo', the Jacobs bogie under the joint. The nose is one round sweep in plan to the cab door with seven slanted
+  panes, a dome still rising to 3.96 m 3 m behind the tip, the diamond on two streamlined humps, a silver skirt curving in
+  between the bogie arches and a bowl round the Scharfenberg coupler. The ABDk leads, pantograph raised; the Bk trails.
+  Deviations: the photographs' ratio gives a body about 2.6 m wide, the model keeps 2.94 m (heights, lengths and
+  places along the car as measured); all double doors one width; 279's front lamp panels are known side-on only.
 - **Mat '54 Hondekop** (`nlMat54.ts`). Measured on the side-on works photograph of BDk 790 and
   386 head-on: the closed round bonnet upright to 1.75 m, its top rising to the windscreen's
   foot 1.67 m behind the tip, the raked three-pane windscreen to 3.41 m, the dark cap with two
