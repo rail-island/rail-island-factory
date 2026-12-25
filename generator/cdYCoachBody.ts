@@ -74,6 +74,8 @@ export interface YDetails {
   lettering?: (c: Coach, body: Volume, s: number) => void;
   /** Draws an opening leaf's handles in place of the single door's: the leaf's box, the whole door's box. */
   leafFittings?: (c: Coach, body: Volume, s: number, leaf: Box, door: Box) => void;
+  /** Draws a door leaf's light over its box, in place of the kit's framed pane. */
+  doorPane?: (c: Coach, body: Volume, s: number, b: Box) => void;
   /** Steps in each corner of the window frames (3 without it). */
   corner?: number;
   /** The foot of the rail over each door, metres (3.225 without it). */
@@ -376,7 +378,7 @@ export function buildYCoach(spec: LiveryCoachSpec, det: YDetails): MeshBuilder {
               leafPaint,
               leafWork: (cut) => d.glass.forEach((g, k) => {
                 const w = cut(px(g, H));
-                if (w) c.m.scope(`window ${k + 1}`, () => c.window(body, s, w, { fw: 0.045, frame: "rubber", round: 0.16 }));
+                if (w) c.m.scope(`window ${k + 1}`, () => (det.doorPane ? det.doorPane(c, body, s, w) : c.window(body, s, w, { fw: 0.045, frame: "rubber", round: 0.16 })));
               }),
             });
             m.scope("drip rail", () => c.sidePanel(body, det.drip ?? roofMat, s, { x0: b.x0 - 0.04, x1: b.x1 + 0.04, y0: det.dripY ?? 3.225, y1: (det.dripY ?? 3.225) + 0.025 }, 0.03, 0.045));

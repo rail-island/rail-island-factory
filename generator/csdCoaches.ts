@@ -11,12 +11,13 @@ import { block, side } from "./vehicleParts.ts";
 import { Coach, px, type Box, type Pt, type Volume } from "./csdCoachParts.ts";
 import { BALM_NUMBER, csdBalm } from "./csdBalm.ts";
 import { BAM_NUMBER, csdBam } from "./csdBam.ts";
+import { csdBdmtee } from "./csdBdmtee.ts";
 import { csdDsk, DSK_NUMBER } from "./csdDsk.ts";
 import { csdClassicGreenCoach } from "./csdGreenCoach.ts";
 import type { DoorMotion } from "./doors.ts";
 import { type CatalogFields, type ParamSpec } from "./design.ts";
 
-export { csdBalm, csdClassicGreenCoach, csdBam, csdDsk };
+export { csdBalm, csdClassicGreenCoach, csdBam, csdBdmtee, csdDsk };
 
 /** The game-catalog fields of the coaches: rail vehicles in their own pool. */
 export const COACH_CATALOG: CatalogFields = {
@@ -180,97 +181,6 @@ export const CLASSIC_GREEN_PARAMS: readonly ParamSpec[] = [
     ],
   },
 ];
-
-// --- Bdmtee (26.4 m, two pairs of double doors) ---------------------------------
-
-export function csdBdmtee(): MeshBuilder {
-  const H = 5;
-  const c = new Coach(
-    {
-      green: { color: "#21562d", roughness: 0.55 },
-      roof: { color: "#7f7f80", roughness: 0.75 },
-      frame: { color: "#c9c3c9", metallic: 0.2, roughness: 0.45 },
-    },
-    13.2,
-  );
-  const m = c.m;
-  const body: Volume = {
-    name: "body",
-    section: [[1.5, 0.9], [-1.5, 0.9], [-1.5, 3.2], [-1.3, 3.6], [-1, 3.8], [-0.7, 3.9], [0, 4], [0.7, 3.9], [1, 3.8], [1.3, 3.6], [1.5, 3.2]],
-    plan: [[0.2, 1.4], [0.3, 1.5], [26.1, 1.5], [26.2, 1.4]],
-    top: [[0.2, 3.9], [0.3, 4.0], [26.1, 4.0], [26.2, 3.9]],
-    bands: [[0.9, 3.2, "green"], [3.2, 4.1, "roof"]],
-    endPaint: "green",
-  };
-  const entrances = [
-    { box: [63, 18, 83, 44] as PxBox, glass: [[65, 20, 70, 30], [76, 20, 81, 30]] as PxBox[] },
-    { box: [181, 18, 201, 44] as PxBox, glass: [[183, 20, 188, 30], [194, 20, 199, 30]] as PxBox[] },
-  ];
-  // the doorways on both sides, so the swinging leaves show as they open (doors.ts)
-  body.openings = sides.flatMap((s) => entrances.map((d) => c.doorOpening(s, px(d.box, H))));
-  m.scope("body", () => {
-    c.volume(body);
-    onSides(
-      c,
-      windows(c, body, H, [
-        [6, 20, 18, 30], [21, 20, 33, 30], [36, 20, 48, 30], [53, 20, 60, 30],
-        [86, 20, 98, 30], [102, 20, 114, 30], [118, 20, 130, 30], [134, 20, 146, 30], [150, 20, 162, 30], [166, 20, 178, 30],
-        [[203, 20, 210, 30], "frosted"], [216, 20, 228, 30], [231, 20, 243, 30], [246, 20, 258, 30],
-      ], { fw: 0.07, sash: () => 2.5 }),
-      doors(c, body, H, entrances, "green", { fw: 0.04, opens: { kind: "swing", leaves: 2 } }),
-      (s) =>
-        m.scope("handrails", () => {
-          for (const x of [0.4, 26.0]) c.handrail(body, s, x, 1.5, 2.4);
-        }),
-      numberPlate(c, body, 12.8, 1.38, RUNNING_NUMBERS.bdmtee.number),
-    );
-    m.scope("door aprons", () => {
-      for (const [a, b] of [[6.3, 8.3], [18.1, 20.1]]) {
-        block(m, "green", c.X(a + 0.02), c.X(b - 0.02), 0.58, 0.92, -1.49, 1.49);
-        for (const s of sides) block(m, "steel", c.X(a + 0.05), c.X(b - 0.05), 0.42, 0.47, ...side(s, 1.2, 1.46));
-      }
-    });
-  });
-  for (const e of [-1, 1])
-    m.scope(endName(e), () => {
-      const wall = e > 0 ? 26.2 : 0.2;
-      const head = e > 0 ? 26.4 : 0;
-      const fb = (b: PxBox) => (e > 0 ? mirror(fpx(b, H)) : fpx(b, H));
-      m.scope("gangway", () => gangway(c, e, wall, head + -e * 0.01, H));
-      m.scope("end door", () => {
-        c.door(body, e, fb([9, 19, 21, 37]), "green", { end: true });
-        for (const [k, b] of ([[10, 20, 13, 29], [17, 20, 20, 29]] as PxBox[]).entries())
-          m.scope(`window ${k + 1}`, () => c.window(body, e, fb(b), { end: true, fw: 0.04 }));
-      });
-      m.scope("tail lamps", () => {
-        for (const [k, z] of [-1, 1].entries()) m.scope(`lamp ${k + 1}`, () => lamp(c, body, e, z * 1.0, 2.7, 0.09, "lampRed"));
-      });
-      m.scope("headstock", () => headstock(c, e, wall, 0.66, 0.92, 1.4));
-      m.scope("buffers", () => c.buffers(e, head, wall));
-      m.scope("coupling", () => c.coupling(e, head + -e * 0.02, wall));
-      m.scope("steps", () => {
-        const [x0, x1] = e > 0 ? [25.2, 25.9] : [0.3, 1.0];
-        for (const s of sides) block(m, "steel", c.X(x0), c.X(x1), 0.6, 0.64, ...side(s, 1.2, 1.45));
-      });
-    });
-  m.scope("underframe", () => {
-    block(m, "underframe", c.X(1.0), c.X(25.4), 0.72, 0.9, -1.2, 1.2);
-    for (const poly of [
-      [[8.9, 0.4], [11, 0.4], [11, 0.9], [8.9, 0.9]],
-      [[12.5, 0.4], [15.5, 0.4], [15.5, 0.9], [12.2, 0.9], [12.2, 0.7]],
-      [[15.8, 0.4], [16.9, 0.4], [16.9, 0.9], [15.8, 0.9]],
-    ] as Pt[][])
-      c.sideSweep("underframe", poly, -1.15, 1.15);
-  });
-  m.scope("running gear", () => {
-    m.scope("bogie 1", () => c.bogie(3.7, 2.5, 0.45, 0.9));
-    m.scope("bogie 2", () => c.bogie(22.7, 2.5, 0.45, 0.9));
-  });
-  m.scope("roof equipment", () =>
-    roofVents(c, [[0.8, 1.5], [3.9, 4.5], [9.7, 10.3], [12.9, 13.5], [16.1, 16.7], [21.9, 22.5], [25.0, 25.6]], 3.9, 4.1, 0.3, "steel"),
-  );
-  return m;
-}
 
 // --- Be31 (15.5 m two-axle coach with end vestibules) ----------------------------
 

@@ -200,9 +200,9 @@ export function centreEntrances(c: Coach, s: number, L: number, doors: Array<[nu
  * from a bracket toward the middle, with one coil spring beyond the axle and an upright damper
  * before it, a red cap on the box; one tall spring under a wide can on the swing plank, the
  * upright damper beside it, and the long yaw damper out to an arm on the body, toward the car's
- * middle (`toward`: +1 toward +X, -1 toward -X).
+ * middle (`toward`: +1 toward +X, -1 toward -X). `more` draws further parts that ride on its frame.
  */
-export function armBogie(c: Coach, xc: number, toward: number): void {
+export function armBogie(c: Coach, xc: number, toward: number, more?: (x: number) => void): void {
   const m: MeshBuilder = c.m;
   const x = c.X(xc);
   const ay = 0.45 * Math.cos(Math.PI / 24);
@@ -248,6 +248,7 @@ export function armBogie(c: Coach, xc: number, toward: number): void {
       }
       block(m, "bogie", x - 0.24, x + 0.24, 0.42, 0.78, -0.95, 0.95);
       for (const d of [-0.62, 0.62]) block(m, "bogie", x + d - 0.08, x + d + 0.08, 0.5, 0.62, -0.95, 0.95);
+      more?.(x);
     });
   });
 }
