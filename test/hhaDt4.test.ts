@@ -1,6 +1,7 @@
 // Hamburger Hochbahn type DT4 (generator/hhaDt4.ts): its cars, liveries, budget, gauge and paint. See docs/models/hha-dt4.md.
 import { describe, expect, it } from "vitest";
 import { DT4, DT4_DESIGNS, DT4_END_DOORS, DT4_END_LENGTH, DT4_LENGTH, DT4_MID_DOORS, DT4_MID_LENGTH } from "../generator/hhaDt4";
+import { RED_FOOT } from "../generator/hhaDt4Nose";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { glbStats } from "../generator/glbStats";
 import { buildLodModel } from "../generator/lodModel";
@@ -71,13 +72,14 @@ describe("the HHA DT4 unit", () => {
     for (const l of Object.values(DT4.liveries)) expect((l.palette.roofG as { color: string }).color).toBe((l.palette.body as { color: string }).color);
   });
 
-  it("keeps the cab sides' grey sweep under the red stripe, so the stripe runs on unbroken (feedback)", () => {
+  it("keeps the grey under the red roof band, so the band runs on unbroken from the cab over the doors (feedback)", () => {
     for (const livery of ["original", "dt45"]) {
       const root = d.build({ livery }).sourceTree(d.id, d.title).root;
-      const grey = under(root, "sweep-1").filter((n) => isLeaf(n) && n.material === "grey" && n.max);
-      expect(grey.length).toBeGreaterThan(0);
-      // the red stripe's foot is 2.84 m over the rail
-      for (const n of grey) expect(n.max![1]).toBeLessThanOrEqual(2.84 + 0.01);
+      const grey = under(root, "cab-sides").concat(under(root, "leaf")).filter((n) => isLeaf(n) && n.material === "grey" && n.max);
+      expect(grey.length).toBeGreaterThan(4);
+      for (const n of grey) expect(n.max![1]).toBeLessThanOrEqual(RED_FOOT + 0.001);
+      // every leaf carries the band over its head
+      expect(under(root, "leaf").filter((n) => isLeaf(n) && n.material === "red")).toHaveLength(8);
     }
   });
 
