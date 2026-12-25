@@ -6,6 +6,8 @@
 //
 // The hull is a chart of d (metres behind the tip) and u round the section: 0 the crown, 1 the shoulder,
 // 2 the widest height, 3 the ledge over the skirt, 4 the skirt's lower edge. Under it hangs the lip.
+//
+// The CRH380B has the same nose (cnCrh380bCar.ts); what differs on it is a NoseLook.
 
 import type { Vec3 } from "./meshCore.ts";
 import type { Pt } from "./sliceLoft.ts";
@@ -74,14 +76,9 @@ const PANE: readonly Pt[] = [[-0.01, 2.6], [0.1, 2.6], [0.2, 2.58], [0.29, 2.54]
 const PANE_RIM: readonly Pt[] = [[-0.01, 2.68], [0.1, 2.68], [0.2, 2.66], [0.3, 2.62], [0.38, 2.53], [0.425, 2.4], [0.4545, 2.6], [0.452, 2.5], [0.437, 2.2], [0.41, 1.93], [0.36, 1.69], [0.28, 1.48], [0.17, 1.33], [0.08, 1.27], [-0.01, 1.255]];
 /** The grey collar's outer edge under the glass, from its point beside the glass to the centre line. */
 const COLLAR: readonly Pt[] = [[0.452, 2.5], [0.482, 2.44], [0.489, 2.2], [0.487, 1.95], [0.479, 1.66], [0.455, 1.39], [0.4, 1.16], [0.28, 1.02], [0.14, 0.92], [-0.01, 0.88]];
-/** A lamp unit's corners: top outer, foot outer, foot inner, top inner; and the line between its lens and its louvres. */
-const UNIT: readonly Pt[] = [[0.511, 0.945], [0.499, 0.367], [0.095, 0.318], [0.216, 0.73]];
-const SPLIT: readonly Pt[] = [[0.33, 0.775], [0.213, 0.327]];
 /** The lounge's window by height [d, y]: its arc from the front corner to the level behind it, its foot; its front edge is straight. */
 const LOUNGE_ARC = smooth([[2.056, 2.103], [2.21, 2.169], [2.414, 2.257], [2.72, 2.372], [3.03, 2.474], [3.34, 2.553], [3.65, 2.62], [4.06, 2.682], [4.47, 2.731], [4.9, 2.766], [5.32, 2.79], [5.74, 2.805], [6.39, 2.813], [7.7, 2.815]]);
 const LOUNGE_Y = smooth([[2.336, 1.683], [2.6, 1.723], [2.906, 1.769], [3.213, 1.81], [3.522, 1.84], [3.832, 1.865], [4.247, 1.888], [4.666, 1.907], [5.3, 1.926], [5.943, 1.934], [7.7, 1.936]]);
-/** Its panes: the d of their front and rear edges along the top and along the foot. */
-const PANES: ReadonlyArray<readonly [number, number, number, number]> = [[2.11, 2.86, 2.37, 3.08], [3.03, 3.83, 3.26, 3.83], [4.44, 5.84, 4.44, 5.84], [6.45, 7.64, 6.45, 7.64]];
 /** The blue band's edges by height [d, y]: from its point low on the nose's flank to the cars' own level. */
 export const BAND: Pt = [1.755, 1.858];
 const BAND_HIGH = smooth([[1.125, 1.398], [1.69, 1.514], [2.19, 1.595], [2.7, 1.662], [3.21, 1.72], [3.62, 1.761], [4.25, 1.805], [5.3, 1.837], [6.4, 1.853], [JOIN, BAND[1]]]);
@@ -110,11 +107,10 @@ const level = (y: (d: number) => number, d0: number, d1: number): Pt[] => {
   const ds = [d0, ...ROWS.flatMap((d, i) => (i + 1 < ROWS.length ? [0, 1 / 3, 2 / 3].map((k) => d + (ROWS[i + 1]! - d) * k) : [d])).filter((d) => d > d0 + 0.05 && d < d1 - 0.05), d1];
   return ds.map((d): Pt => [uAt(y(d), d), d]);
 };
-const LOUNGE_TOP: readonly Pt[] = level(LOUNGE_ARC, 2.056, 7.7);
-const LOUNGE_FOOT: readonly Pt[] = level(LOUNGE_Y, 2.336, 7.7).reverse();
-const topAt = (d: number): number => edgeAt(LOUNGE_TOP.map((p): Pt => [p[1], p[0]]), d);
-const pane = ([t0, t1, f0, f1]: readonly [number, number, number, number]): Pt[] => {
-  const top = LOUNGE_TOP.map((p) => p[1]).filter((d) => d > t0 + 0.06 && d < t1 - 0.06), foot = LOUNGE_FOOT.map((p) => p[1]).filter((d) => d > f0 + 0.06 && d < f1 - 0.06);
+type Pane = readonly [number, number, number, number];
+const pane = ([t0, t1, f0, f1]: Pane, high: readonly Pt[], low: readonly Pt[]): Pt[] => {
+  const topAt = (d: number): number => edgeAt(high.map((p): Pt => [p[1], p[0]]), d);
+  const top = high.map((p) => p[1]).filter((d) => d > t0 + 0.06 && d < t1 - 0.06), foot = low.map((p) => p[1]).filter((d) => d > f0 + 0.06 && d < f1 - 0.06);
   return [...[t0, ...top, t1].map((d): Pt => [topAt(d) + 0.022, d]), ...[f1, ...foot, f0].map((d): Pt => [uAt(LOUNGE_Y(d) + 0.035, d), d])];
 };
 /** A round lamp on the hull: r metres round [u, d], `long` times as much down the slope. */
@@ -124,39 +120,77 @@ const disc = (u: number, d: number, r: number, n = 12, long = 1): Pt[] => {
   return Array.from({ length: n }, (_, i): Pt => { const t = (i / n) * 2 * Math.PI; return [u + (Math.cos(t) * r) / pu, d + (Math.sin(t) * r * long) / pd]; });
 };
 const between = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-/** A place in the lamp unit: x 0 at the lens's outer edge, 1 at the split, 2 at the louvres' inner edge; y 0 at the top, 1 at the foot. */
-const inUnit = (x: number, y: number): Pt => {
-  const o = between(UNIT[0]!, UNIT[1]!, y), s = between(SPLIT[0]!, SPLIT[1]!, y), i = between(UNIT[3]!, UNIT[2]!, y);
+
+/** What a train's own nose has on this hull. */
+export interface NoseLook {
+  /** A lamp unit's corners [u, d]: top outer, foot outer, foot inner, top inner; and the line between its lens and its inner half. */
+  readonly unit: readonly Pt[];
+  readonly split: readonly Pt[];
+  /** Its lamps' places in the unit (inUnit), and whether the inner half holds louvres; otherwise it is a plain panel and the lens is ribbed. */
+  readonly white: Pt;
+  readonly red: Pt;
+  readonly louvred: boolean;
+  /** The lounge window's rear edge, and its panes: the d of their front and rear edges along the top and along the foot. */
+  readonly lounge: number;
+  readonly panes: readonly Pane[];
+  /** The bogie bay's outline [v, d] and its two ends. */
+  readonly cut: readonly Pt[];
+  readonly bay: Pt;
+  /** The skirt's joints over the bay [d, their foot's height] and behind it, its fasteners [d, y], the two flaps' fronts. */
+  readonly beamJoints: readonly Pt[];
+  readonly skirtJoint: number;
+  readonly fasteners: readonly Pt[];
+  readonly flaps: readonly number[];
+  /** The characters under the collar: their distance across, width, height, and the middle heights of the outer two and of the middle one. */
+  readonly characters: readonly [number, number, number, number, number];
+  /** The coupler's rod in its opening beside the hatch. */
+  readonly rod: boolean;
+}
+/** A place in the lamp unit: x 0 at the lens's outer edge, 1 at the split, 2 at the unit's inner edge; y 0 at the top, 1 at the foot. */
+const inUnit = (k: NoseLook, x: number, y: number): Pt => {
+  const o = between(k.unit[0]!, k.unit[1]!, y), s = between(k.split[0]!, k.split[1]!, y), i = between(k.unit[3]!, k.unit[2]!, y);
   return x <= 1 ? between(o, s, x) : between(s, i, x - 1);
 };
-const cell = (x0: number, x1: number, y0: number, y1: number): Pt[] => [inUnit(x0, y0), inUnit(x1, y0), inUnit(x1, y1), inUnit(x0, y1)];
-const LAMP_WHITE = inUnit(0.47, 0.235), LAMP_RED = inUnit(0.52, 0.66);
-const LOUVRES: readonly Pt[][] = Array.from({ length: 8 }, (_, i) => cell(1.12, 1.84, 0.05 + i * 0.113, 0.05 + i * 0.113 + 0.068));
+const cell = (k: NoseLook, x0: number, x1: number, y0: number, y1: number): Pt[] => [inUnit(k, x0, y0), inUnit(k, x1, y0), inUnit(k, x1, y1), inUnit(k, x0, y1)];
 
-const FIELDS: readonly Field[] = [
-  { mat: "screen", outline: PANE },
-  { mat: "cabMask", outline: PANE_RIM },
-  { mat: "canopy", outline: OVAL },
-  { mat: "lampGrey", outline: disc(0, 1.0, 0.085, 14, 1.2) },
-  { mat: "collar", outline: [...OVAL.slice(8), ...[...COLLAR].reverse()] },
-  { mat: "lampHead", outline: disc(LAMP_WHITE[0], LAMP_WHITE[1], 0.076, 12, 1.25) },
-  { mat: "lampRed", outline: disc(LAMP_RED[0], LAMP_RED[1], 0.084, 12, 1.25) },
-  { mat: "lens", outline: cell(0.075, 0.93, 0.045, 0.955) },
-  { mat: "lampRim", outline: cell(0, 1, 0, 1) },
-  ...LOUVRES.map((outline): Field => ({ mat: "louvreDark", outline })),
-  ...PANES.map((p): Field => ({ mat: "cabGlass", outline: pane(p) })),
-  { mat: "darkField", outline: [...LOUNGE_TOP, ...LOUNGE_FOOT] },
-  { mat: "blue", outline: [...[...STROKE_UP].map(([d, y]): Pt => [uAt(y, d), d]), ...STROKE_DOWN.map(([d, y]): Pt => [uAt(y, d), d]), ...level(BAND_HIGH, 1.125, JOIN), ...level(BAND_LOW, 0.84, JOIN).reverse()] },
-];
+/** The paint in the order it lies: the first field over the ones after it. */
+function fieldsOf(k: NoseLook): Field[] {
+  const high = level(LOUNGE_ARC, 2.056, k.lounge), low = level(LOUNGE_Y, 2.336, k.lounge).reverse(), white = inUnit(k, k.white[0], k.white[1]), red = inUnit(k, k.red[0], k.red[1]);
+  return [
+    { mat: "screen", outline: PANE },
+    { mat: "cabMask", outline: PANE_RIM },
+    { mat: "canopy", outline: OVAL },
+    { mat: "lampGrey", outline: disc(0, 1.0, 0.085, 14, 1.2) },
+    { mat: "collar", outline: [...OVAL.slice(8), ...[...COLLAR].reverse()] },
+    { mat: "lampHead", outline: disc(white[0], white[1], 0.076, 12, 1.25) },
+    { mat: "lampRed", outline: disc(red[0], red[1], 0.084, 12, 1.25) },
+    { mat: "lens", outline: cell(k, 0.075, 0.93, 0.045, 0.955) },
+    { mat: "lampRim", outline: cell(k, 0, 1, 0, 1) },
+    ...(k.louvred ? Array.from({ length: 8 }, (_, i): Field => ({ mat: "louvreDark", outline: cell(k, 1.12, 1.84, 0.05 + i * 0.113, 0.05 + i * 0.113 + 0.068) })) : []),
+    ...k.panes.map((p): Field => ({ mat: "cabGlass", outline: pane(p, high, low) })),
+    { mat: "darkField", outline: [...high, ...low] },
+    { mat: "blue", outline: [...[...STROKE_UP].map(([d, y]): Pt => [uAt(y, d), d]), ...STROKE_DOWN.map(([d, y]): Pt => [uAt(y, d), d]), ...level(BAND_HIGH, 1.125, JOIN), ...level(BAND_LOW, 0.84, JOIN).reverse()] },
+  ];
+}
 
 // ---------------------------------------------------------------------------
 // the bay round the leading bogie, the lip under the coupler hatch
 
 /** The beam over the bogie ends 0.706 m up; the skirt ahead of it slants forward to its edge, the one behind stands nearly upright. */
 const BEAM = 0.706;
-const vAt = (y: number, d: number): number => (uAt(y, d) - 3) * 2;
-const CUT: readonly Pt[] = [[2.06, 2.36], [2, 2.4], [vAt(0.5, 2.55), 2.52], [vAt(0.6, 2.65), 2.63], [vAt(BEAM, 2.77), 2.77], ...[3.2, 3.8, 4.5, 5.3, 6.1, 6.7].map((d): Pt => [vAt(BEAM, d), d]), [vAt(BEAM, 7.13), 7.13], [vAt(0.62, 7.17), 7.18], [vAt(0.5, 7.17), 7.17], [2, 7.12], [2.06, 7.1]];
-const BAY: Pt = [2.3, 7.24];
+/** The skirt's place v at height y. */
+export const bayAt = (y: number, d: number): number => (uAt(y, d) - 3) * 2;
+const CUT: readonly Pt[] = [[2.06, 2.36], [2, 2.4], [bayAt(0.5, 2.55), 2.52], [bayAt(0.6, 2.65), 2.63], [bayAt(BEAM, 2.77), 2.77], ...[3.2, 3.8, 4.5, 5.3, 6.1, 6.7].map((d): Pt => [bayAt(BEAM, d), d]), [bayAt(BEAM, 7.13), 7.13], [bayAt(0.62, 7.17), 7.18], [bayAt(0.5, 7.17), 7.17], [2, 7.12], [2.06, 7.1]];
+
+/** The CRH3C's own: louvres beside its lenses, the lounge window ending ahead of the join. */
+export const CRH3C_LOOK: NoseLook = {
+  unit: [[0.511, 0.945], [0.499, 0.367], [0.095, 0.318], [0.216, 0.73]], split: [[0.33, 0.775], [0.213, 0.327]],
+  white: [0.47, 0.235], red: [0.52, 0.66], louvred: true,
+  lounge: 7.7, panes: [[2.11, 2.86, 2.37, 3.08], [3.03, 3.83, 3.26, 3.83], [4.44, 5.84, 4.44, 5.84], [6.45, 7.64, 6.45, 7.64]],
+  cut: CUT, bay: [2.3, 7.24],
+  beamJoints: [[2.77, BEAM + 0.004], [4.05, BEAM + 0.004], [5.6, BEAM + 0.004]], skirtJoint: 7.27, fasteners: [[0.99, 0.775], [1.36, 0.84], [1.95, 0.84], [2.62, 0.835], [2.95, 0.835], [4.0, 0.83], [4.1, 0.83], [5.55, 0.83], [5.65, 0.83], [6.7, 0.85]], flaps: [1.48, 1.98],
+  characters: [0.44, 0.29, 0.13, 1.835, 1.835], rod: true,
+};
 
 /** The lip's lines by t along its plan: [t, d, half width] of its foot; its top edge stands a little behind and inside. */
 const LIP: ReadonlyArray<readonly [number, number, number, number]> = [[0, 0.8, 0, 0.29], [0.25, 0.815, 0.24, 0.288], [0.5, 0.87, 0.47, 0.281], [0.75, 0.99, 0.66, 0.272], [1, 1.2, 0.8, 0.262], [1.3, 1.5, 0.895, 0.25], [1.6, 1.85, 0.945, 0.237], [2, 2.41, 0.975, 0.222]];
@@ -212,10 +246,10 @@ function facing(z: number, y: number): Pt {
   return [uAcross(d, z), d];
 }
 /** "Hexie hao" under the collar: he over the train's right lamp unit, xie in the middle a little lower, hao over the left one. */
-function characters(m: MeshBuilder, X: At): void {
-  const put = placed(X, hullAt), H = 0.13;
+function characters(m: MeshBuilder, X: At, [pitch, w, H, y0, y1]: NoseLook["characters"]): void {
+  const put = placed(X, hullAt);
   HEXIE.forEach((glyph, i) => {
-    const at = ([x, y]: Pt): Vec3 => { const z = (1 - i) * 0.44 - (x - 0.5) * 0.29; return put(facing(Math.abs(z), 1.835 + (y - 0.5) * H), z < 0 ? -1 : 1, 0.006); };
+    const at = ([x, y]: Pt): Vec3 => { const z = (1 - i) * pitch - (x - 0.5) * w; return put(facing(Math.abs(z), (i === 1 ? y1 : y0) + (y - 0.5) * H), z < 0 ? -1 : 1, 0.006); };
     for (const stroke of glyph) for (let k = 0; k + 1 < stroke.length; k++) {
       const [p, q] = [stroke[k]!, stroke[k + 1]!], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n: Pt = [(-(q[1] - p[1]) / l) * 0.045, ((q[0] - p[0]) / l) * 0.055];
       const c = ([[p[0] - n[0], p[1] - n[1]], [q[0] - n[0], q[1] - n[1]], [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]] as Pt[]).map(at);
@@ -224,7 +258,7 @@ function characters(m: MeshBuilder, X: At): void {
   });
 }
 
-function lines(m: MeshBuilder, X: At): void {
+function lines(m: MeshBuilder, X: At, k: NoseLook): void {
   const on = placed(X, hullAt), e = Math.sign(X(0) - X(1));
   m.scope("seams", () => {
     rule(m, on, "hatchSeam", HATCH, 0.012, 0.01);
@@ -239,8 +273,9 @@ function lines(m: MeshBuilder, X: At): void {
       const off = (p: Vec3, z: number): Vec3 => [X(p[0]) + e * 0.006, p[1] + (i < 5 ? 0.003 : -0.003), z];
       m.facets("hatchSeam", [off(a, 0.005), off(b, 0.005), off(b, -0.005), off(a, 0.005), off(b, -0.005), off(a, -0.005)], [e * Math.abs(b[1] - a[1]), i < 5 ? Math.abs(y) : -Math.abs(y), 0]);
     }
-    // the lamp unit's edge round its louvres
-    rule(m, on, "seam", [inUnit(1, 0), inUnit(2, 0), inUnit(2, 1), inUnit(1, 1)], 0.008, 0.005);
+    // the lamp unit's edge round its louvres or its plain panel, and the ribs of a lens without louvres beside it
+    rule(m, on, k.louvred ? "seam" : "hatchSeam", [inUnit(k, 1, 0), inUnit(k, 2, 0), inUnit(k, 2, 1), inUnit(k, 1, 1)], 0.008, 0.005);
+    if (!k.louvred) for (let i = 0; i < 7; i++) rule(m, on, "lensRib", [inUnit(k, 0.1, 0.12 + i * 0.13), inUnit(k, 0.9, 0.12 + i * 0.13)], 0.007, 0.005);
     // the narrow panel with the upper lamp
     rule(m, on, "hatchSeam", [[0.056, 1.24], [0.052, 1.12], [0.049, 1.0], [0.046, 0.9]], 0.01, 0.006);
     // the collar's joint
@@ -249,12 +284,13 @@ function lines(m: MeshBuilder, X: At): void {
   const quad = (u0: number, u1: number, d0: number, d1: number): Pt[] => [[u0, d0], [u0, d1], [u1, d1], [u1, d0], [u0, d0]];
   // the two flaps ahead of the bogie, the skirt's joints and its fasteners
   m.scope("flaps", () => {
-    for (const d of [1.48, 1.98]) { rule(m, on, "seam", quad(uAt(0.925, d), uAt(0.77, d), d, d + 0.18), 0.009, 0.006); rule(m, on, "hatchSeam", [[uAt(0.918, d + 0.09), d + 0.04], [uAt(0.918, d + 0.09), d + 0.14]], 0.02, 0.009); }
-    for (const [d, y] of [[0.99, 0.775], [1.36, 0.84], [1.95, 0.84], [2.62, 0.835], [2.95, 0.835], [4.0, 0.83], [4.1, 0.83], [5.55, 0.83], [5.65, 0.83], [6.7, 0.85]] as const) rule(m, on, "hatchSeam", [[uAt(y, d), d - 0.017], [uAt(y, d), d + 0.017]], 0.034, 0.006);
-    for (const d of [2.77, 4.05, 5.6]) rule(m, on, "seam", [0.955, 0.88, 0.8, BEAM + 0.004].map((y): Pt => [uAt(y, d), d]), 0.009, 0.006);
-    rule(m, on, "seam", [3.02, 3.25, 3.5, 3.75, 3.98].map((u): Pt => [u, 7.27]), 0.009, 0.006);
+    for (const d of k.flaps) { rule(m, on, "seam", quad(uAt(0.925, d), uAt(0.77, d), d, d + 0.18), 0.009, 0.006); rule(m, on, "hatchSeam", [[uAt(0.918, d + 0.09), d + 0.04], [uAt(0.918, d + 0.09), d + 0.14]], 0.02, 0.009); }
+    for (const [d, y] of k.fasteners) rule(m, on, "hatchSeam", [[uAt(y, d), d - 0.017], [uAt(y, d), d + 0.017]], 0.034, 0.006);
+    for (const [d, y0] of k.beamJoints) rule(m, on, "seam", [0.955, 0.88, 0.8, y0].map((y): Pt => [uAt(y, d), d]), 0.009, 0.006);
+    rule(m, on, "seam", [3.02, 3.25, 3.5, 3.75, 3.98].map((u): Pt => [u, k.skirtJoint]), 0.009, 0.006);
   });
-  m.scope("characters", () => characters(m, X));
+  m.scope("characters", () => characters(m, X, k.characters));
+  if (!k.rod) return;
   // the coupler's rod in its small opening beside the hatch's joint
   m.scope("coupler rod", () => {
     const u = 3.97, d = 0.1;
@@ -277,15 +313,15 @@ function wiper(m: MeshBuilder, X: At): void {
 }
 
 /** The nose from its tip to the join, X the place of d behind the tip. */
-export function drawCrh3cNose(m: MeshBuilder, X: At): void {
+export function drawCrh3cNose(m: MeshBuilder, X: At, k: NoseLook = CRH3C_LOOK): void {
   m.scope("nose", () => {
-    const upper: readonly Field[] = [...FIELDS, { mat: HOLE, outline: CUT.map(([v, d]): Pt => [3 + v / 2, d]) }];
+    const upper: readonly Field[] = [...fieldsOf(k), { mat: HOLE, outline: k.cut.map(([v, d]): Pt => [3 + v / 2, d]) }];
     m.scope("hull", () => putSkin(m, X, cutSkin({ rows: ROWS, cols: () => COLS, at: hullAt }, "white", upper), WAIST));
-    drawBay(m, X, skirtAt, ROWS, CUT, BAY);
-    drawFloor(m, X, skirtAt, [...ROWS.filter((d) => d > 0.7 && d < BAY[0]), BAY[0]]);
-    drawFloor(m, X, skirtAt, [BAY[1], JOIN]);
+    drawBay(m, X, skirtAt, ROWS, k.cut, k.bay);
+    drawFloor(m, X, skirtAt, [...ROWS.filter((d) => d > 0.7 && d < k.bay[0]), k.bay[0]]);
+    drawFloor(m, X, skirtAt, [k.bay[1], JOIN]);
     lip(m, X);
-    lines(m, X);
+    lines(m, X, k);
     wiper(m, X);
   });
 }

@@ -2,7 +2,8 @@
 // louvres, the dark window field, the lettering, the roof's air conditioning and the second car's domed
 // well for the pantograph. Places on the end car are read with the cameras fitted to the photographs of
 // units 3076 and 037C, on the second car along the side of unit 021C and from above in Tianjin
-// (assets/cr-crh3c/SOURCES.md). Body d runs from the coach body's front end, the end car's 7.85 m behind
+// (assets/cr-crh3c/SOURCES.md). The CRH380B's cars (cnCrh380bCar.ts) use its paint, skirts, lettering, well
+// and gear at places of their own. Body d runs from the coach body's front end, the end car's 7.85 m behind
 // its tip, an intermediate car's 0.25 m behind its coupling plane.
 
 import { ngon, type MeshBuilder } from "./meshBuilder.ts";
@@ -28,7 +29,7 @@ export const END_DOOR: Pt = tip(8.02, 9.2);
 export const MID_DOORS: readonly Pt[] = [[0.35, 1.53], [MID_BODY - 1.53, MID_BODY - 0.35]];
 /** The dark window field and its panes. An intermediate car's field starts further back on its right side. */
 export const PANE_Y: Pt = [2.03, 2.72];
-const FIELD_Y: Pt = [1.935, 2.815];
+export const FIELD_Y: Pt = [1.935, 2.815];
 const END_FIELD: Pt = tip(9.84, 21.87), MID_FIELD: Pt = [4.2, 21.85], LEFT_FIELD: Pt = [2.55, 4.2];
 export const END_WINDOWS: readonly Pt[] = [tip(9.97, 11.05), tip(12.35, 13.42), tip(14.18, 15.53), tip(16.25, 17.6), tip(18.3, 19.65), tip(20.35, 21.7)];
 export const MID_WINDOWS: readonly Pt[] = [[5.15, 6.5], [7.15, 8.5], [9.15, 10.5], [11.15, 12.5], [13.15, 14.5], [15.15, 16.5], [17.15, 18.5], [19.15, 20.5]];
@@ -44,7 +45,7 @@ export const PANTOGRAPH = MID_BODY - 4.45;
 /** The floor of the well it stands in. */
 export const WELL = 3.92;
 
-function box([d0, d1]: Pt, [y0, y1]: Pt): Pt[] { return [[d0, y0], [d1, y0], [d1, y1], [d0, y1]]; }
+export function box([d0, d1]: Pt, [y0, y1]: Pt): Pt[] { return [[d0, y0], [d1, y0], [d1, y1], [d0, y1]]; }
 
 // ---------------------------------------------------------------------------
 // paint on the sides
@@ -63,7 +64,7 @@ const foldAt = (i: number): Pt => {
   return [(a[0] + b[0]) / k, (a[1] + b[1]) / k];
 };
 /** A convex polygon [d, y] painted on side s, `proud` off it, cut where the side folds. */
-function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
+export function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[], proud = 0.004): void {
   for (let i = 0; i + 1 < SIDE.length; i++) {
     const [[y0, z0], [y1, z1]] = [SIDE[i]!, SIDE[i + 1]!];
     if (y1 - y0 < 0.004) continue;
@@ -88,27 +89,28 @@ function paint(m: MeshBuilder, X: At, s: number, mat: string, poly: readonly Pt[
     if (pts.length) m.facets(mat, pts, [0, ny, s * nz]);
   }
 }
-const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => box([d0, d1], [y0, y1]);
+export const rect = (d0: number, d1: number, y0: number, y1: number): Pt[] => box([d0, d1], [y0, y1]);
 /** The roof's height z out from the middle. */
-const roofY = (z: number): number => BODY.S + (BODY.C - BODY.S) * Math.max(0, 1 - (z / (BODY.W * BODY.lean)) ** BODY.roofPower) ** (1 / BODY.roofPower);
+export const roofY = (z: number): number => BODY.S + (BODY.C - BODY.S) * Math.max(0, 1 - (z / (BODY.W * BODY.lean)) ** BODY.roofPower) ** (1 / BODY.roofPower);
 
 
 // ---------------------------------------------------------------------------
 // skirts
 
 /** The skirt's chart place v at height y. */
-const vAt = (y: number): number => { let [a, b] = [0, 2]; for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (skirtAt(c, JOIN)[1] > y) a = c; else b = c; } return (a + b) / 2; };
+export const vAt = (y: number): number => { let [a, b] = [0, 2]; for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (skirtAt(c, JOIN)[1] > y) a = c; else b = c; } return (a + b) / 2; };
 /** The opening round a bogie [v, d from its centre]: a long slant toward the car's middle (d > 0), a steep edge toward its end. */
 const CUT: readonly Pt[] = [[2.06, -1.35], [vAt(0.55), -1.36], [vAt(0.706), -1.39], [vAt(0.706), 2.17], [vAt(0.62), 2.29], [vAt(0.53), 2.42], [vAt(0.45), 2.56], [2.06, 2.72]];
 const BAY: Pt = [-1.95, 2.8];
+/** A bogie opening: its outline and ends as above, and whether its long slant stands toward the car's middle or toward its end. */
+export interface SkirtBay { readonly cut: readonly Pt[]; readonly ends: Pt; readonly inward: boolean }
 const flat = (v: number, d: number): Vec3 => { const p = skirtAt(v, JOIN); return [d, p[1], p[2]]; };
 
-function skirts(m: MeshBuilder, X: At, length: number, trucks: readonly number[]): void {
+export function skirts(m: MeshBuilder, X: At, length: number, trucks: readonly number[], bay: SkirtBay = { cut: CUT, ends: BAY, inward: true }): void {
   m.scope("skirts", () => {
     const bays = trucks.map((c) => {
-      // the slant stands toward the car's middle
-      const e = c < length / 2 ? 1 : -1, at = CUT.map(([v, d]): Pt => [v, c + e * d]);
-      return { cut: e > 0 ? at : [...at].reverse(), d: (e > 0 ? [c + BAY[0], c + BAY[1]] : [c - BAY[1], c - BAY[0]]) as Pt };
+      const e = c < length / 2 === bay.inward ? 1 : -1, at = bay.cut.map(([v, d]): Pt => [v, c + e * d]);
+      return { cut: e > 0 ? at : [...at].reverse(), d: (e > 0 ? [c + bay.ends[0], c + bay.ends[1]] : [c - bay.ends[1], c - bay.ends[0]]) as Pt };
     });
     const rows = [0, ...bays.flatMap((b) => b.d), length].sort((a, b) => a - b);
     putSkin(m, X, cutSkin({ rows, cols: () => SKIRT_COLS, at: flat }, "white", bays.map((b): Field => ({ mat: HOLE, outline: b.cut }))), () => 0.62);
@@ -125,7 +127,7 @@ function skirts(m: MeshBuilder, X: At, length: number, trucks: readonly number[]
 }
 
 /** What the skirts carry: the ledge's line, the panels' joints with their fasteners, louvres, slits and the small yellow hatch. */
-function skirtMarks(m: MeshBuilder, X: At, s: number, length: number, k: { joints: readonly number[]; louvres: readonly Pt[]; slits: readonly number[]; hatch?: number }): void {
+export function skirtMarks(m: MeshBuilder, X: At, s: number, length: number, k: { joints: readonly number[]; louvres: readonly Pt[]; slits: readonly number[]; hatch?: number }): void {
   paint(m, X, s, "hatchSeam", rect(0, length, 0.944, 0.956), 0.005);
   for (const d of k.joints) {
     paint(m, X, s, "seam", rect(d - 0.005, d + 0.005, 0.43, 0.942));
@@ -152,9 +154,9 @@ const strokeQuad = (p: Pt, q: Pt, t: number): Pt[] => {
 };
 const EMBLEM: readonly Pt[] = [[0.27, 0.22], [0.06, 0.4], [0.03, 0.66], [0.2, 0.88], [0.5, 0.96], [0.8, 0.88], [0.97, 0.66], [0.94, 0.4], [0.73, 0.22]];
 
-function name(m: MeshBuilder, X: At, s: number, run: boolean): void {
+export function name(m: MeshBuilder, X: At, s: number, run: boolean, from = 13.69): void {
   // the name reads away from the nose on the left side, toward it on the right; the emblem stands nearer the nose on both
-  const d0 = 13.69 - JOIN, d1 = 15.93 - JOIN, y0 = 2.97, h = 0.37, w = 0.58, pitch = 0.83;
+  const d0 = from - JOIN, d1 = from + 2.24 - JOIN, y0 = 2.97, h = 0.37, w = 0.58, pitch = 0.83;
   const glyph = (lines: ReadonlyArray<readonly Pt[]>, at: number, mat: string, wide: number, t: number): void => {
     for (const line of lines) for (let i = 0; i + 1 < line.length; i++) paint(m, X, s, mat, strokeQuad(line[i]!, line[i + 1]!, t).map(([u, v]): Pt => [run ? at + u * wide : at + wide - u * wide, y0 + v * h]), 0.005);
   };
@@ -166,7 +168,7 @@ function name(m: MeshBuilder, X: At, s: number, run: boolean): void {
 
 /** The mark's bold letters as convex pieces, 0.57 m tall. */
 const ringOf = (outer: readonly Pt[], inner: readonly Pt[]): Pt[][] => outer.slice(1).map((p, i): Pt[] => [outer[i]!, p, inner[i + 1]!, inner[i]!]);
-const LETTERS: ReadonlyArray<ReadonlyArray<readonly Pt[]>> = [
+export const LETTERS: ReadonlyArray<ReadonlyArray<readonly Pt[]>> = [
   ringOf([[0.47, 0.4], [0.45, 0.49], [0.35, 0.57], [0.13, 0.57], [0, 0.44], [0, 0.13], [0.13, 0], [0.35, 0], [0.45, 0.08], [0.47, 0.17]], [[0.34, 0.4], [0.335, 0.43], [0.3, 0.46], [0.17, 0.46], [0.125, 0.41], [0.125, 0.16], [0.17, 0.11], [0.3, 0.11], [0.335, 0.14], [0.34, 0.17]]),
   [box([0, 0.125], [0, 0.57]), ...ringOf([[0.125, 0.57], [0.35, 0.57], [0.46, 0.48], [0.46, 0.34], [0.36, 0.25], [0.125, 0.25]], [[0.125, 0.47], [0.3, 0.47], [0.335, 0.44], [0.335, 0.385], [0.3, 0.35], [0.125, 0.35]]), [[0.19, 0.25], [0.33, 0.25], [0.48, 0], [0.335, 0]]],
   [box([0, 0.125], [0, 0.57]), box([0.345, 0.47], [0, 0.57]), box([0.125, 0.345], [0.235, 0.34])],
@@ -191,7 +193,7 @@ function mark(m: MeshBuilder, X: At, s: number, run: boolean): void {
 // ---------------------------------------------------------------------------
 // roof
 
-const span = (a: number, b: number): [number, number] => [Math.min(a, b), Math.max(a, b)];
+export const span = (a: number, b: number): [number, number] => [Math.min(a, b), Math.max(a, b)];
 
 /** An air-conditioning unit from d0 (its round front) to d1: a smooth dome, then the slab with its grille and slots falling to the end. */
 function airUnit(m: MeshBuilder, X: At, d0: number, d1: number): void {
@@ -234,7 +236,7 @@ const DOME: ReadonlyArray<readonly [number, number, number]> = [[12.95, 0.12, 0.
 const WELL_FRONT = 18.55, WELL_END = MID_BODY - 0.12, FLOOR_Z = 1.0;
 /** The walls' top edge over the car's end [d, height]: level, with a low notch for reaching in. */
 const WALL: readonly Pt[] = [[WELL_FRONT, 4.13], [19.95, 4.12], [20.3, 3.96], [20.95, 3.96], [21.3, 4.12], [WELL_END - 0.35, 4.12], [WELL_END, 4.03]];
-function well(m: MeshBuilder, X: At): void {
+export function well(m: MeshBuilder, X: At): void {
   const foot = roofY(SECTION[7]![0]) - 0.04, on = (d: number, y: number, z: number): Vec3 => [X(d), y, z], e = Math.sign(X(0) - X(1));
   const quad = (mat: string, a: Vec3, b: Vec3, c: Vec3, d: Vec3, n: Vec3): void => m.facets(mat, [a, b, c, a, c, d], n);
   m.scope("dome", () => {
@@ -285,7 +287,7 @@ function well(m: MeshBuilder, X: At): void {
   });
 }
 /** Behind the arm in the well: the breaker, the insulators with their red bars, the arrester and the cable over the joint. */
-function pantographGear(m: MeshBuilder, X: At): void {
+export function pantographGear(m: MeshBuilder, X: At): void {
   const E = MID_BODY, T = WELL, post = (d: number, z: number, h: number, mat: string, r = 0.06): void => {
     m.rod(mat, [X(E - d), T - 0.01, z], [X(E - d), T + h, z], r * 0.6, 6);
     for (let k = 0; k < 3; k++) m.rod(mat, [X(E - d), T + 0.05 + (k * (h - 0.07)) / 3, z], [X(E - d), T + 0.085 + (k * (h - 0.07)) / 3, z], r, 8);
@@ -330,7 +332,7 @@ function pantographGear(m: MeshBuilder, X: At): void {
   });
 }
 /** Aerials along the crown, and the pairs of small dark vents over the shoulder at a car's ends. */
-function roofSmalls(m: MeshBuilder, X: At, aerials: readonly number[], vents: readonly number[]): void {
+export function roofSmalls(m: MeshBuilder, X: At, aerials: readonly number[], vents: readonly number[]): void {
   m.scope("aerials", () => {
     for (const d of aerials) {
       m.loft("wiperArm", ngon(6, 0.075, 0, X(d), 0), BODY.C - 0.02, ngon(6, 0.03, 0, X(d), 0), BODY.C + 0.03, false);
@@ -341,6 +343,26 @@ function roofSmalls(m: MeshBuilder, X: At, aerials: readonly number[], vents: re
     for (const s of [1, -1]) for (const d of vents) {
       paint(m, X, s, "seam", rect(d - 0.06, d + 0.78, 3.51, 3.69), 0.006);
       for (const [a, b] of [[0, 0.28], [0.36, 0.72]] as const) paint(m, X, s, "louvreDark", rect(d + a, d + b, 3.53, 3.67), 0.01);
+    }
+  });
+}
+
+/** The gutter over each door, and the leaf's head over the shoulder, on the roof's arc. */
+export function gutters(m: MeshBuilder, X: At, s: number, doors: readonly Pt[]): void {
+  m.scope("gutters", () => {
+    for (const [a, b] of doors) {
+      paint(m, X, s, "seam", rect(a - 0.12, b + 0.12, 3.55, 3.58), 0.02);
+      paint(m, X, s, "white", rect(a + 0.04, b - 0.04, DOOR[1] - 0.034, DOOR[1] + 0.03), 0.014);
+      for (const r of [rect(a, a + 0.04, DOOR[1], DOOR_TOP), rect(b - 0.04, b, DOOR[1], DOOR_TOP), rect(a + 0.04, b - 0.04, DOOR_TOP - 0.045, DOOR_TOP)]) paint(m, X, s, "rubber", r, 0.006);
+    }
+  });
+}
+/** The displays' panes, two lines of orange text on each. */
+export function displays(m: MeshBuilder, X: At, s: number, panes: readonly Pt[]): void {
+  m.scope("displays", () => {
+    for (const [a, b] of panes) {
+      paint(m, X, s, "display", rect(a, b, PANE_Y[0], PANE_Y[1]), 0.008);
+      for (const [q, y, w] of [[0.06, 2.52, 0.14], [0.29, 2.52, 0.13], [0.15, 2.43, 0.2]] as const) paint(m, X, s, "displayText", rect(a + q, a + q + w, y, y + 0.045), 0.012);
     }
   });
 }
@@ -357,21 +379,9 @@ export function carFittings(m: MeshBuilder, X0: At, car: { end: boolean; length:
     m.scope("skirt marks", () => skirtMarks(m, X, s, L, car.end
       ? { joints: [9.3, 11.07, 12.5, 14.1, 15.82, 16.8, 17.85, 19.05].map((d) => d - JOIN), louvres: left ? [] : [tip(14.2, 14.98), tip(15.0, 15.72), tip(15.9, 16.72), tip(18.2, 18.95)], slits: slits(8.05 - JOIN), hatch: 9.95 - JOIN }
       : { joints: [6.6, 7.9, 9.2, 10.5, 11.8, 13.1, 14.6, 16.1, 17.6], louvres: left ? [] : [[11.9, 12.5], [12.55, 13.05], [13.55, 14.25]], slits: slits(15.0) }));
-    m.scope("gutters", () => {
-      for (const [a, b] of car.end ? [END_DOOR] : MID_DOORS) {
-        paint(m, X, s, "seam", rect(a - 0.12, b + 0.12, 3.55, 3.58), 0.02);
-        paint(m, X, s, "white", rect(a + 0.04, b - 0.04, DOOR[1] - 0.034, DOOR[1] + 0.03), 0.014);
-        for (const r of [rect(a, a + 0.04, DOOR[1], DOOR_TOP), rect(b - 0.04, b, DOOR[1], DOOR_TOP), rect(a + 0.04, b - 0.04, DOOR_TOP - 0.045, DOOR_TOP)]) paint(m, X, s, "rubber", r, 0.006);
-      }
-    });
+    gutters(m, X, s, car.end ? [END_DOOR] : MID_DOORS);
     if (!car.end && left) paint(m, X, s, "darkField", box(LEFT_FIELD, FIELD_Y), 0.003);
-    // the displays' panes, two lines of orange text on each
-    m.scope("displays", () => {
-      for (const [a, b] of car.end ? [END_DISPLAY] : MID_DISPLAYS) {
-        paint(m, X, s, "display", rect(a, b, PANE_Y[0], PANE_Y[1]), 0.008);
-        for (const [q, y, w] of [[0.06, 2.52, 0.14], [0.29, 2.52, 0.13], [0.15, 2.43, 0.2]] as const) paint(m, X, s, "displayText", rect(a + q, a + q + w, y, y + 0.045), 0.012);
-      }
-    });
+    displays(m, X, s, car.end ? [END_DISPLAY] : MID_DISPLAYS);
     if (!car.end) return;
     name(m, X, s, left);
     mark(m, X, s, left);
