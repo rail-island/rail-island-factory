@@ -1,7 +1,7 @@
 # India's trains
 
 **Covers** - the twenty Indian designs of the eight-country plan: the Vande Bharat, the Namo Bharat (RRTS), the Mumbai suburban EMU and the MEMU, the Delhi Metro RS1; the WDM-2, WDP-4D and WDG-4G diesels; the WAM-4, WAP-4, WAP-7 / WAG-9, WAP-5 and WAG-12B electrics; the WP, WG, Fairy Queen and Darjeeling B class steam engines; the LHB and ICF coaches; the BOXN / BCNA wagons. Their kits, figures, deviations and tests.
-**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
+**Code** - `generator/inUnits.ts` (`IN_UNITS`), `generator/inLocos.ts` (`IN_LOCOS`), the designs' own modules `generator/in*.ts` (`inVandeBharat`, `inVandeBharatNose`, `inVandeBharatCar`, `inNamoBharat`, `inNamoBharatNose`, `inNamoBharatCar`, `inMumbaiEmu`, `inMemu`, `inDelhiMetro`, `inWdm2`, `inWdm2Text`, `inWdp4d`, `inWdg4g`, `inWam4`, `inWap4`, `inWap7`, `inWap5`, `inWap5Text`, `inWag12b`, `inWp`, `inWpParts`, `inWpNose`, `inWpBody`, `inWpMotion`, `inWpTender`, `inWpLod`, `inWg`, `inFairyQueen`, `inDhrB`, `inDhrBParts`, `inDhrBFront`, `inDhrBCab`, `inDhrBMotion`, `inLhbCoach`, `inIcfCoach`, `inBoxnWagon`, `inBoxnParts`), `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `generator/worldWagons.ts`, `test/worldTrains.test.ts`, `test/face-ir-wap5.test.ts`, `test/face-ir-wap7.test.ts`, `test/face-ir-wdm2.test.ts`, `test/face-ir-wp.test.ts`, `assets/ir-*/`, `assets/eir-fairy-queen/`, `assets/dhr-b-class/`, `assets/ncrtc-namo-bharat/`, `assets/dmrc-rs1/`
 **See also** - [us-diesels.md](us-diesels.md) (the hood kit whose parts the diesels borrow), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md), [loading-gauge.md](loading-gauge.md)
 
 The catalog had no Indian train before. Every design is filed under India.
@@ -167,19 +167,13 @@ The catalog had no Indian train before. Every design is filed under India.
   the roof; two roof AC packages, sealed gangways, folding steps. Still simplified: the bogies are the
   kit's generic two-axle bogie (not the FIAT frame), the Humsafar's wave graphics are straight bands
   and the Tejas's yellow-to-orange fade is three bands.
-- **BOXN / BCNA wagons** (`generator/inBoxnWagon.ts`, re-exported by `worldWagons.ts`; assets/ir-boxn-wagon/).
-  Drawn from photographs and the published figures. The BOXN: 10.713 m over couplers, 9.84 m body, 3.16 m over
-  the stanchions, 3.233 m high, bogie centres 6.524 m; the side in six panels between seven hat-section
-  stanchions (corner posts wrapping the ends), three pressed ribs a panel, two hinged ladder frames a side
-  (panels 3 and 5 from the left, as photographed), the top chord, the end wall's ribs and two stiffeners, a
-  low coal heap. The BCNA: 15.429 m over couplers, 14.5 m body, the circular-arc roof (eaves 3.72 m, 4.27 m
-  high) over a cant rail, two 2.1 m sliding doors a side centred 3.6 m from the middle (fitted projectively on
-  the Malkajgiri photograph), each with its pressed panel, lock bar and a top track running out toward the end,
-  stanchions only between the doors. Both on CASNUB-22 three-piece bogies (1,000 mm wheels, 2.0 m wheelbase)
-  with centre buffer couplers, in IR wagon brown with white stencils (illustrative numbers ER 82153 and SR
-  70154), yellow plates and the white-red striped upper corners of the ends. Not drawn: the hand brake, the
-  Devanagari stencils, the yellow band some BOXN rakes carry; the stanchions and ribs are painted a shade
-  darker so they read in flat light.
+- **BOXN / BCNA wagons** (`generator/inBoxnWagon.ts`, shared parts in `inBoxnParts.ts`; assets/ir-boxn-wagon/SOURCES.md).
+  The BOXN is ER 43031: twelve bays between hat-section stanchions, two flap doors a side filling two bays each
+  under a hinge beam, ribs running on round the ends. The BCNA keeps its 15.43 m; its shapes come from photographs
+  of the shorter BCNHL: a half-elliptical roof springing upright from the side, pressed sliding doors with
+  locks, runners and a hooded track, striped panels on both faces of each corner, WCR 46304's stencils (English
+  figures on the right side, Hindi on the left). Both ride on CASNUB-22 bogies with cast side frames. Guessed:
+  the brake gear, the BOXN's end posts, its small print. Test: `test/face-ir-boxn-wagon.test.ts`.
 - **ICF coach.** Measured on photographs (`assets/ir-icf-coach/SOURCES.md`; SL NR 05281 fitted
   projectively, 0.91 m window pitch, about 200 px/m on the Saurashtra Mail side): 18 round-cornered
   0.66 m by 0.61 m windows a side, the first centred 2.93 m from each end, with horizontal bars (five on
