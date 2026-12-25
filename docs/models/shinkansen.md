@@ -171,7 +171,8 @@ combinations hashed before and after):
   that stands partly under the face, carried into it: behind d (behind the tip) and below y (the skirt's
   top) the face's corners and cab sides are left open (`cabNose.ts` `NOSE_HOLE`, no bottom cap), the
   kit closing the arch with a dark roof and front wall (the VIRM, the
-  CRH6A; default none). Every family design's bogies are checked to stand in their gaps
+  CRH6A; default none). `openBottom` only leaves out the nose's bottom cap, for a series that draws the
+  floor and the arch itself (the SVT 877). Every family design's bogies are checked to stand in their gaps
   (`test/bogieGap.ts`, `test/worldTrainsSuite.ts`, `test/bogieGaps.test.ts`).
 - `noseCab` - an upright cab on the nose's flat front face: its panes and lamps drawn there
   as a flat cab's are, in place of the crown's windscreen and headlights, and a gangway

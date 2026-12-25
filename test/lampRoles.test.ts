@@ -14,6 +14,7 @@ const REDRAWN = [
   "ns-1200",
   "cd-749",
   "ns-1100",
+  "drg-svt877",
   "cr-qj",
   "cr-df4",
   "kpev-p8",
