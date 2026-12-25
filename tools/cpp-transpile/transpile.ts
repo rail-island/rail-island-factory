@@ -236,12 +236,12 @@ export class CppTranspiler {
   }
 
   /**
-   * The branch of `if (NATIVE)` / `if (!NATIVE)` the C++ keeps (generator/nativeTarget.ts):
-   * true the then-branch, false the else-branch, null for any other statement.
+   * The branch of `if (NATIVE)` / `if (!NATIVE)` and of `NATIVE ? a : b` the C++ keeps
+   * (generator/nativeTarget.ts): true the first, false the second, null for any other node.
    */
   nativeIf(n: ts.Node): boolean | null {
-    if (!ts.isIfStatement(n)) return null;
-    let c = n.expression;
+    if (!ts.isIfStatement(n) && !ts.isConditionalExpression(n)) return null;
+    let c = ts.isIfStatement(n) ? n.expression : n.condition;
     let neg = false;
     while (ts.isParenthesizedExpression(c)) c = c.expression;
     if (ts.isPrefixUnaryExpression(c) && c.operator === ts.SyntaxKind.ExclamationToken) {
@@ -254,15 +254,15 @@ export class CppTranspiler {
     return !neg;
   }
 
-  /** ts.forEachChild without the branch of an `if (NATIVE)` the C++ drops. */
+  /** ts.forEachChild without the branch of an `if (NATIVE)` or a `NATIVE ? a : b` the C++ drops. */
   eachLive(n: ts.Node, f: (c: ts.Node) => void): void {
     const keep = this.nativeIf(n);
     if (keep === null) {
       ts.forEachChild(n, f);
       return;
     }
-    const s = n as ts.IfStatement;
-    const live = keep ? s.thenStatement : s.elseStatement;
+    const s = n as ts.IfStatement | ts.ConditionalExpression;
+    const live = ts.isIfStatement(s) ? (keep ? s.thenStatement : s.elseStatement) : keep ? s.whenTrue : s.whenFalse;
     if (live) f(live);
   }
 
@@ -2544,9 +2544,13 @@ ${c.join("\n\n")}
     if (missing.length) this.fail(e, `a downcast to ${this.checker.typeToString(to)}: C++ holds the value as ${this.checker.typeToString(from)}, without ${missing.join(", ")} (look the full object up by a key)`);
   }
 
+  /** `e` without its parentheses, and the live branch where it is a `NATIVE ? a : b`. */
   private skipParens(e: ts.Expression): ts.Expression {
-    while (ts.isParenthesizedExpression(e) || ts.isSatisfiesExpression(e) || (ts.isAsExpression(e) && ts.isTypeReferenceNode(e.type) && e.type.typeName.getText() === "const")) e = e.expression;
-    return e;
+    for (;;) {
+      if (ts.isParenthesizedExpression(e) || ts.isSatisfiesExpression(e) || (ts.isAsExpression(e) && ts.isTypeReferenceNode(e.type) && e.type.typeName.getText() === "const")) e = e.expression;
+      else if (ts.isConditionalExpression(e) && this.nativeIf(e) !== null) e = this.nativeIf(e) ? e.whenTrue : e.whenFalse;
+      else return e;
+    }
   }
 
   /** An expression with its storage narrowed to what the checker knows here (an Opt known set, a Union's member). */
@@ -4591,6 +4595,8 @@ ${c.join("\n\n")}
       if (o.lambda && rt.startsWith("rif::Fn<")) return this.lambdaAs(o, rt);
       return this.exprTo(x, rt);
     };
+    const keep = this.nativeIf(e);
+    if (keep !== null) return { code: wrap(keep ? e.whenTrue : e.whenFalse), cpp: rt };
     return { code: `(${this.cond(e.condition)} ? ${wrap(e.whenTrue)} : ${wrap(e.whenFalse)})`, cpp: rt };
   }
 

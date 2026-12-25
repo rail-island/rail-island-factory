@@ -1,6 +1,7 @@
 // Fixtures for the C++ transpiler's module rules (test/cppTranspile.test.ts): the module state
 // a build writes, a literal that spreads a record, an optional array converted to another shape.
 // Never built; only transpiled.
+import { NATIVE } from "../../../generator/nativeTarget.ts";
 
 interface Spec {
   color: string;
@@ -372,4 +373,23 @@ interface FullLot extends Lot { width: number }
 const lots = (all: readonly Lot[]): Lot[] => all.filter((l) => l.key !== "");
 export function firstWidth(all: FullLot[]): number {
   return (lots(all) as FullLot[])[0]!.width;
+}
+
+/** A JS-only cache behind `NATIVE ? a : b` (deIce2Nose.ts): the C++ takes neither the branch nor what it reaches. */
+interface Drawn { size: number; shared?: Map<string, number> }
+const jsCaches: Array<Map<unknown, unknown>> = [];
+function jsCache<K, V>(): Map<K, V> {
+  const cache = new Map<K, V>();
+  jsCaches.push(cache as Map<unknown, unknown>);
+  return cache;
+}
+const JS_ONLY = jsCache<string, number>();
+const jsOnly = (key: string): Map<string, number> => JS_ONLY.set(key, 1);
+const drawn = (d: Drawn): number => d.size + (d.shared?.size ?? 0);
+export function nativeSpread(size: number): number {
+  return drawn({ ...(NATIVE ? {} : { shared: jsOnly("head") }), size });
+}
+export function nativeValue(size: number): number {
+  const twice = !NATIVE ? jsOnly("tail").size : size * 2;
+  return twice + (NATIVE ? 1 : jsOnly("end").size);
 }
