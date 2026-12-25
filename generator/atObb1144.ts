@@ -1,303 +1,107 @@
-// The OBB 1044/1144 (proc-vehicle-obb-1144), the SGP / ELIN / BBC / Siemens Bo'Bo'
-// 15 kV 16.7 Hz universal locomotive of 1974-1995, on the box locomotive kit
-// (boxLocoKit.ts) with its own profile, measured on the reference photographs
-// (assets/obb-1144/SOURCES.md; docs/models/austria-locos.md):
+// The OBB 1044/1144 (proc-vehicle-obb-1144), the SGP / ELIN / BBC / Siemens Bo'Bo' 15 kV 16.7 Hz universal
+// locomotive of 1974-1995 (the 1144 its push-pull rebuild): its liveries and its distant model. The body is
+// drawn by atObb1144Body.ts, the running gear and the roof by atObb1144Under.ts, both measured on photographs
+// (assets/obb-1144/SOURCES.md; docs/models/austria-locos.md).
 //
-// - the cab front: an arrow in elevation, its foremost line at the windscreens'
-//   sill, the windscreen band leaning back into the round roof edge and the lower
-//   front receding to the buffer beam; in plan a flat face with chamfered corners;
-// - the section: upright walls 2.95 m wide up to the eave, the roof's shoulder
-//   rounding into the flat roof, a run of roof grilles along the shoulder;
-// - the side: the cab side window with its mirror box behind each cab corner, the
-//   machine-room door behind it, four portholes high up, the ribbed panel from door
-//   to door over the light grey band;
-// - the top headlight on the roof edge, the red tail lamps over the lower headlights;
-// - the single-arm pantographs behind the cabs, the roof line between them, the
-//   bogies 8.0 m apart (2.9 m wheelbase, 1.3 m wheels), the rectangular buffers on
-//   the dark grey skirt, the snowplough;
-// - two liveries: traffic red with the grey cab cap and the light grey band and the
-//   new OBB lettering (1144 259 and 052, 2017-2023), and the original blood orange
-//   with the ivory lines and the "Pflatsch" emblem (1044.20 in 1985, 1144.40 retro).
+// Two liveries: traffic red with the grey cab cap, the light grey band and the OBB lettering, with the later
+// corrugated roof grilles (1144 259, 2017), and the delivery paint, blood orange with ivory lines and the
+// "Pflatsch" emblem, with the first, barred grilles and a red lamp under the top headlight (1044.20, 1985).
 
-import type { MeshBuilder, MaterialSpec, Ring } from "./meshBuilder.ts";
+import { MeshBuilder, type MaterialSpec } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues, type ProceduralDesign } from "./design.ts";
-import { boxLocoLod, buildBoxLoco, shellOf, type EndItem, type LocoSpec, type SideItem } from "./boxLocoKit.ts";
-import { c, insulator, lerpTable, numberOn, onEnd, onSide, type ShellSpec } from "./czElectricKit.ts";
-import { ELECTRIC_LOCO_CATALOG, tubeX, type Band } from "./cd163.ts";
-import { block } from "./vehicleParts.ts";
+import { KIT_PALETTE, c } from "./czElectricKit.ts";
+import { ELECTRIC_LOCO_CATALOG } from "./cd163.ts";
 import { enumParam } from "./emuParts.ts";
-import { letters, wordWidth } from "./letters.ts";
+import { fitLod, lodBands, lodBogie, lodRoofBox, windowBands, type LodPart, type LodRect } from "./lodKit.ts";
+import { BELT, CAB_WINDOW, DECK, FOOT, GUTTER, LIP, MACHINE, PORTHOLE, SCREEN, W, grilleOf, obb1144End, obb1144Shell, obb1144Side, obb1144Spec, type Obb1144Paint } from "./atObb1144Body.ts";
+import { HALF_BASE, PIVOT, WHEEL_R, obb1144Roof, obb1144Under } from "./atObb1144Under.ts";
 
-type Table = ReadonlyArray<readonly [number, number]>;
+/** The materials both liveries share. */
+const PALETTE: Record<string, MaterialSpec> = {
+  ...KIT_PALETTE,
+  rim: c("#26282b", 0.6), chrome: { color: "#c3c7ca", metallic: 0.35, roughness: 0.3 }, reflector: c("#c3cacc", 0.3), louvre: c("#1f2022", 0.85), seam: c("#2b2526", 0.8), pocket: c("#141516", 0.9), wiper: c("#a9acad", 0.45), bracket: c("#5d6062", 0.6), yellow: c("#e3b22a", 0.6),
+  bogie: c("#33322f", 0.85), bogieLight: c("#5b5851", 0.8), steel: c("#b4b6b5", 0.45), spring: c("#45443f", 0.75), wheel: c("#393631", 0.75), tyre: c("#54504a", 0.55), axleDisc: c("#8a867c", 0.65), underframe: c("#232425", 0.85),
+  bufferCase: c("#4f4e4b", 0.7), bufferHead: c("#47474a", 0.7), bufferWear: c("#3a3a3c", 0.6), coupling: c("#33332f", 0.8), hose: c("#1d1e20", 0.85), hoseRed: c("#b3252a", 0.6),
+  ladder: c("#5d5b54", 0.75), step: c("#77756c", 0.75), bolt: c("#7a7974", 0.6), drip: c("#2e3032", 0.75), box: c("#4a473f", 0.8), boxLight: c("#67645a", 0.8),
+  deck: c("#4c4e4f", 0.8), whistle: c("#6d6f70", 0.7),
+  pantograph: c("#5f3a37", 0.6), pantoArm: c("#7a3936", 0.55), insulator: c("#33251f", 0.45), bushing: c("#3b2f2b", 0.5), breaker: c("#4d4a47", 0.6),
+  white: c("#f2f2ee", 0.5),
+};
 
-/** Half the length over the buffers (16.1 m). */
-const HALF = 8.05;
-/** The cab front's foremost line, |x|, at the windscreens' sill. */
-const N = 7.62;
-/** The body's bottom: the skirt's lower edge. */
-const Y0 = 0.95;
-/** The eave (the walls' top), the roof's crown. */
-const EAVE = 3.68;
-const CROWN = 4.0;
-/** The body's half width (2.95 m). */
-const W = 1.475;
-/** The windscreens' sill and head. */
-const SCREEN: readonly [number, number] = [2.85, 3.67];
-
-/** The front's centre line [y, |x|], bottom first: the lower front and the windscreens both lean back. */
-const TIP: Table = [
-  [Y0, N - 0.3], [1.45, N - 0.12], [2.0, N - 0.04], [2.8, N], [EAVE, N - 0.22], [3.86, N - 0.36], [CROWN, N - 0.58],
-];
-/** The half width [y, hw]: the skirt tucked in a little, upright walls, the round shoulder. */
-const HW: Table = [[Y0, 1.42], [1.45, W], [EAVE, W], [3.8, 1.41], [3.9, 1.3], [3.97, 1.14], [CROWN, 0.96]];
-/** The corner chamfer: its width across and its depth back into the side. */
-const CHAMFER = 0.28;
-const CHAMFER_DEPTH = 0.3;
-
-/** The front's plan at height y and half width w: a flat face, then the chamfered corner. */
-function endPlan(_y: number, w: number): ReadonlyArray<readonly [number, number]> {
-  const flat = w - CHAMFER;
-  return [[0, 0], [flat * 0.5, 0.008], [flat, 0.03], [flat + CHAMFER * 0.55, CHAMFER_DEPTH * 0.5], [w, CHAMFER_DEPTH]];
-}
-
-/** Where the side wall ends at height y (the chamfer's back edge). */
-const wallEnd = (y: number) => lerpTable(TIP, y) - CHAMFER_DEPTH;
-
-// --- liveries ----------------------------------------------------------------------
-
-interface Livery1144 {
+interface Livery1144 extends Obb1144Paint {
   title: string;
   palette: Record<string, MaterialSpec>;
-  side: readonly Band[];
-  end: readonly Band[];
-  /** The ribs' material in the upper (body colour) and lower (band) part, and where they part. */
-  ribs: readonly [string, string, number];
-  number: string;
-  sideNumber: string;
-  endPaint: readonly EndItem[];
-  sidePaint: readonly SideItem[];
-  /** "OBB" lettering (the traffic red livery) or the Pflatsch emblem. */
-  lettering: boolean;
+  /** The photograph the paint and the running number are read from (assets/obb-1144). */
+  photo: string;
 }
 
-/** The light grey band's foot and head (traffic red). */
-const BAND: readonly [number, number] = [1.45, 2.0];
-/** The cab cap's lower edge on the front (traffic red). */
-const CAP = 2.77;
-
-/** The cab cap's sweep onto the side behind the chamfer (front half; mirrored). */
-const CAP_SWEEP: Ring = [[N - 0.47, CAP], [wallEnd(CAP), CAP], [wallEnd(EAVE + 0.01), EAVE + 0.01], [N - 0.98, EAVE + 0.01]];
-
-/** The Pflatsch: two slanted strokes and the diagonal between them, about (cu, cy), s its scale (front: 1). */
-function pflatsch(cu: number, cy: number, s: number): Ring[] {
-  const p = (pts: Array<[number, number]>): Ring => pts.map(([u, v]) => [cu + u * s, cy + v * s] as [number, number]);
-  return [
-    p([[-0.05, 0.08], [0.3, 0.08], [0.36, 0.22], [0.01, 0.22]]),
-    p([[-0.36, -0.22], [0.01, -0.22], [0.07, -0.08], [-0.3, -0.08]]),
-    p([[-0.06, -0.09], [0.08, -0.09], [0.1, 0.09], [-0.04, 0.09]]),
-  ];
-}
-
-const LIVERIES: Record<string, Livery1144> = {
+export const OBB1144_LIVERIES: Record<string, Livery1144> = {
   trafficRed: {
     title: "Traffic red",
+    photo: "photo-2017-10-12-288-obb-1144-259-9-at-wiener-neustadt-hauptbahnho.jpg",
+    number: "1144 259", sideNumber: "1144 259-9", sideCode: "A-OBB 9181",
     palette: {
-      red: c("#cf1f26"), light: c("#d4d5d1", 0.55), cap: c("#62666a", 0.6), skirt: c("#4a4d51", 0.7), roof: c("#585c60", 0.75),
-      ribLight: { color: "#c3c6c6", metallic: 0.3, roughness: 0.45 }, ribRed: c("#a3121a", 0.5), plate: c("#4a4d51", 0.7),
+      red: c("#cf1f26"), light: c("#d4d5d1", 0.55), cap: c("#62666a", 0.6), skirt: c("#4a4d51", 0.7), roof: c("#62666a", 0.7), edge: c("#6b6e70", 0.7), plough: c("#56544e", 0.8), mirror: c("#e33328", 0.5),
+      ribRed: c("#bb1b23", 0.45), ribLight: { color: "#c3c6c6", metallic: 0.3, roughness: 0.45 }, ring: c("#c4343a", 0.5), casing: c("#8f8c82", 0.7), casingDark: c("#5a5851", 0.8),
     },
-    side: [[Y0, BAND[0], "skirt"], [BAND[0], BAND[1], "light"], [BAND[1], EAVE, "red"], [EAVE, 4.1, "cap"]],
-    end: [[Y0, 1.49, "skirt"], [1.49, 2.04, "light"], [2.04, CAP, "red"], [CAP, 4.1, "cap"]],
-    ribs: ["ribRed", "ribLight", BAND[1]],
-    number: "1144 259",
-    sideNumber: "9181 1144 259-9",
-    endPaint: [],
-    sidePaint: [{ kind: "paint", name: "cab cap", x: [N - 0.98, wallEnd(CAP)], y: [CAP, EAVE + 0.01], poly: CAP_SWEEP, mat: "cap", mirror: true }],
-    lettering: true,
+    side: [[FOOT, LIP, "skirt"], [LIP, 1.848, "light"], [1.848, 3.43, "red"], [3.43, 4.2, "cap"]],
+    end: [[FOOT, LIP, "skirt"], [LIP, 1.848, "light"], [1.848, BELT, "red"], [BELT, 4.2, "cap"]],
+    skirt: "skirt", roof: "roof", gutter: "cap", front: "red", lampBase: "light", lip: "light", ink: "white",
+    ribs: ["ribRed", "ribLight", 1.848], ribTop: 2.484,
+    corrugated: true, lettering: true, capSweep: "cap", redLamp: false,
   },
   bloodOrange: {
     title: "Blood orange",
+    photo: "photo-30-07-85-munchen-hbf-obb-1044-20-12488955244.jpg",
+    number: "1044.20", sideNumber: "1044.20",
     palette: {
-      red: c("#d8481f"), ivory: c("#e9dfbd", 0.55), skirt: c("#2b2b2c", 0.7), roof: c("#6d6f70", 0.75), cap: c("#6d6f70", 0.75),
-      plate: c("#a8361a"), ribRed: c("#b13512", 0.5),
+      red: c("#d8481f"), ivory: c("#e9dfbd", 0.55), skirt: c("#2b2b2c", 0.7), roof: c("#6d6f70", 0.75), edge: c("#3f4041", 0.7), plough: c("#3a3936", 0.8), mirror: c("#e65a30", 0.5), plate: c("#a8361a"),
+      ribRed: c("#cb421b", 0.5), ring: c("#b13512", 0.5), casing: c("#6d6f70", 0.75), casingDark: c("#4a4c4d", 0.8),
     },
-    // the ivory lines at the skirt and under the windscreens, the whole way round
-    side: [[Y0, 1.5, "skirt"], [1.5, 1.56, "ivory"], [1.56, 2.72, "red"], [2.72, 2.8, "ivory"], [2.8, EAVE, "red"], [EAVE, 4.1, "roof"]],
-    end: [[Y0, 1.5, "skirt"], [1.5, 1.56, "ivory"], [1.56, 2.72, "red"], [2.72, 2.8, "ivory"], [2.8, 3.72, "red"], [3.72, 3.76, "ivory"], [3.76, 4.1, "roof"]],
-    ribs: ["ribRed", "ribRed", 1.56],
-    number: "1044.20",
-    sideNumber: "1044.20",
-    endPaint: [
-      ...pflatsch(0, 2.33, 1.3).map((poly, i): EndItem => ({ kind: "paint", name: `emblem ${i + 1}`, z: [Math.min(...poly.map((p) => p[0])), Math.max(...poly.map((p) => p[0]))], y: [Math.min(...poly.map((p) => p[1])), Math.max(...poly.map((p) => p[1]))], poly, mat: "ivory", layer: 1 + (i === 2 ? 1 : 0) })),
-      { kind: "plate", name: "number", z: [-0.3, 0.3], y: [1.62, 1.77] },
-    ],
-    sidePaint: [],
-    lettering: false,
+    // ivory lines at the lip, under the windscreens and under the gutter, the whole way round
+    side: [[FOOT, LIP - 0.012, "skirt"], [LIP - 0.012, 1.452, "ivory"], [1.452, 2.483, "red"], [2.483, 2.597, "ivory"], [2.597, 3.446, "red"], [3.446, 3.496, "ivory"], [3.496, 4.2, "red"]],
+    end: [[FOOT, LIP - 0.012, "skirt"], [LIP - 0.012, 1.452, "ivory"], [1.452, 2.483, "red"], [2.483, 2.597, "ivory"], [2.597, 3.446, "red"], [3.446, 3.496, "ivory"], [3.496, 4.2, "red"]],
+    skirt: "skirt", roof: "roof", gutter: "red", front: "red", lampBase: "red", lip: "ivory", ink: "ivory",
+    ribs: ["ribRed", "ribRed", 1.848], ribTop: 2.46,
+    corrugated: false, lettering: false, redLamp: true, loops: "ivory",
   },
 };
 
-export const OBB1144_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(LIVERIES).map(([k, v]) => [k, v.title])))];
-const liveryOf = (v?: ParamValues): Livery1144 => LIVERIES[resolveParams(OBB1144_PARAMS, v).livery!]!;
-
-// --- the body ----------------------------------------------------------------------
-
-/** The portholes' centres |x| and their height, their diameter. */
-const PORTHOLES = [3.75, 1.3];
-const PORTHOLE_Y = 3.15;
-const PORTHOLE_D = 0.55;
-/** The ribbed panel from door to door. */
-const RIBS_X: readonly [number, number] = [-4.32, 4.32];
-const RIBS_TOP = 2.56;
-const RIB_PITCH = 0.083;
-/** The side emblem's centre: near cab 2 on the right side, near cab 1 on the left (diagonal symmetry). */
-const SIDE_EMBLEM: readonly [number, number] = [6.35, 2.4];
-
-function ribs(l: Livery1144): SideItem[] {
-  const [upper, lower, split] = l.ribs;
-  const out: SideItem[] = [];
-  let i = 0;
-  for (let y = BAND[0] + 0.01; y + 0.065 <= RIBS_TOP; y += RIB_PITCH, i++)
-    out.push({ kind: "panel", name: `rib ${i + 1}`, x: RIBS_X, y: [y, y + 0.062], mat: y + 0.03 < split ? lower : upper });
-  return out;
-}
-
-function spec(l: Livery1144): LocoSpec {
-  const sideEmblem: SideItem[] = l.lettering
-    ? []
-    : [-1, 1].flatMap((sd) => pflatsch(sd * SIDE_EMBLEM[0], SIDE_EMBLEM[1], 0.55).map((poly, i): SideItem => ({
-      kind: "paint", name: `emblem ${i + 1}`, x: [Math.min(...poly.map((p) => p[0])), Math.max(...poly.map((p) => p[0]))],
-      y: [Math.min(...poly.map((p) => p[1])), Math.max(...poly.map((p) => p[1]))], poly, mat: "ivory", layer: 1 + (i === 2 ? 1 : 0), sides: [-sd],
-    })));
-  return {
-    palette: {
-      rim: c("#2c2e31", 0.6), louvre: c("#26282b", 0.85), slat: c("#3b3e42", 0.7), beam: c("#26272a", 0.75),
-      bogie: c("#2a2b2d", 0.8), steel: c("#4a4d51", 0.5), spring: c("#323436", 0.7), wheel: c("#36383b", 0.6),
-      underframe: c("#2a2b2d", 0.8), hatch: c("#4d5155", 0.8),
-      ...l.palette,
-    },
-    y0: Y0,
-    tip: TIP,
-    hw: HW,
-    endPlan,
-    corner: "end",
-    side: l.side,
-    end: l.end,
-    roof: "roof",
-    buffers: HALF,
-    beam: N - 0.38,
-    bufferY: 1.06,
-    bufferHead: "rect",
-    frame: { y0: 0.8, y1: Y0 + 0.02, half: N - 0.45, hw: 1.3, mat: "skirt" },
-    bogies: [-4.0, 4.0].map((xc) => ({ xc, axles: [-1.45, 1.45], wheelR: 0.65, frameTop: 0.95 })),
-    pantograph: { kind: "singleArm", x: 5.3, roofY: CROWN, baseY: CROWN + 0.25 },
-    sideItems: [
-      ...l.sidePaint,
-      { kind: "window", name: "cab window", x: [6.15, 6.65], y: [2.88, 3.5], mat: "rim", r: 0.08, mirror: true },
-      { kind: "door", name: "door", x: [4.45, 5.05], y: [BAND[0], 3.45], rails: true, mirror: true },
-      ...PORTHOLES.map((px, i): SideItem => ({ kind: "window", name: `porthole ${i + 1}`, x: [px - PORTHOLE_D / 2, px + PORTHOLE_D / 2], y: [PORTHOLE_Y - PORTHOLE_D / 2, PORTHOLE_Y + PORTHOLE_D / 2], mat: "rim", r: PORTHOLE_D / 2 - 0.001, mirror: true })),
-      ...ribs(l),
-      // the roof grilles along the shoulder, end to end between the cab roofs
-      { kind: "grille", name: "roof grille", x: [-5.95, 5.95], y: [EAVE + 0.04, 3.95], mat: "slat", slats: "v", pitch: 0.11 },
-      ...sideEmblem,
-    ],
-    endItems: [
-      ...l.endPaint,
-      { kind: "window", name: "windscreen left", z: [0.13, 1.26], y: SCREEN, mat: "rim", wiper: true },
-      { kind: "window", name: "windscreen right", z: [-1.26, -0.13], y: SCREEN, mat: "rim", wiper: true },
-      { kind: "lamp", name: "top headlight", z: [-0.08, 0.08], y: [3.8, 3.96], r: 0.07 },
-      { kind: "lamp", name: "headlight left", z: [0.86, 1.06], y: [1.64, 1.84], r: 0.09 },
-      { kind: "lamp", name: "headlight right", z: [-1.06, -0.86], y: [1.64, 1.84], r: 0.09 },
-      { kind: "lamp", name: "tail lamp left", z: [0.91, 1.01], y: [1.96, 2.06], r: 0.05, mat: "lampRed" },
-      { kind: "lamp", name: "tail lamp right", z: [-1.01, -0.91], y: [1.96, 2.06], r: 0.05, mat: "lampRed" },
-    ],
-    // the machine room's roof hatches between the pantographs
-    roofItems: [{ name: "roof hatches", x: [-4.45, 4.45], w: [1.0, 0.94], y: [CROWN - 0.01, CROWN + 0.05], mat: "hatch" }],
-    underItems: [[-1.7, 1.7, 0.45, 0.8, 1.1], [-1.2, 1.2, 0.35, 0.45, 0.8]],
-    plough: "skirt",
-    number: l.number,
-  };
-}
-
-// --- what the kit does not draw --------------------------------------------------------
-
-/** "OBB" in white on the front's red, the number beside it, and on each side near one cab. */
-function lettering(m: MeshBuilder, sp: ShellSpec, l: Livery1144): void {
-  if (!l.lettering) return;
-  m.scope("lettering", () => {
-    const fh = 0.3, fw = wordWidth("OBB", fh, { weight: 0.22 });
-    const fu = 0.25, fy = 2.2;
-    for (const e of [-1, 1]) {
-      const at = onEnd(sp, e);
-      // seen from ahead +z is on the reader's left: the lettering on the left, read toward -z at the front
-      const tris = letters("OBB", e > 0 ? fu + fw / 2 : -fu - fw / 2, fy, fh, e > 0, { weight: 0.22 });
-      m.scope(e > 0 ? "front" : "rear", () => {
-        m.facets("white", tris.map(([u, v]) => at(u, v, 0.008)), [e, 0, 0]);
-        // the number on the reader's right, over the lettering's line
-        numberOn(m, at, [e, 0, 0], l.number, e > 0 ? -0.55 : 0.55, 2.6, 0.085, 0.008, e > 0);
-      });
-    }
-    const sh = 0.27, sw = wordWidth("OBB", sh, { weight: 0.22 });
-    for (const sd of [-1, 1]) {
-      const at = onSide(sp, sd);
-      const cx = -sd * SIDE_EMBLEM[0];
-      // on the right side (+z) the reader's right is +x
-      const tris = letters("OBB", sd > 0 ? cx - sw / 2 : cx + sw / 2, SIDE_EMBLEM[1] - sh / 2, sh, sd < 0, { weight: 0.22 });
-      m.scope(sd > 0 ? "right" : "left", () => m.facets("white", tris.map(([u, v]) => at(u, v, 0.008)), [0, 0, sd]));
-    }
-  });
-}
-
-/** The vehicle number in small white figures on the skirt. */
-function sideNumbers(m: MeshBuilder, sp: ShellSpec, l: Livery1144): void {
-  m.scope("side numbers", () => {
-    for (const sd of [-1, 1]) m.scope(sd > 0 ? "right" : "left", () => numberOn(m, onSide(sp, sd), [0, 0, sd], l.sideNumber, -2.4 * sd, 1.22, 0.085, 0.006, sd < 0));
-  });
-}
-
-/** The mirror boxes ahead of the cab side windows, in the body colour. */
-function mirrors(m: MeshBuilder): void {
-  m.scope("mirrors", () => {
-    for (const e of [-1, 1])
-      for (const sd of [-1, 1])
-        m.scope(`${e > 0 ? "front" : "rear"} ${sd > 0 ? "right" : "left"}`, () => {
-          const [a, b] = e > 0 ? [6.74, 6.84] : [-6.84, -6.74];
-          const [z0, z1] = sd > 0 ? [W - 0.005, W + 0.065] : [-W - 0.065, -W + 0.005];
-          block(m, "red", a, b, 2.98, 3.44, z0, z1);
-        });
-  });
-}
-
-/** The roof line: a busbar on post insulators from one pantograph to the other, the main breaker. */
-function roofLine(m: MeshBuilder): void {
-  const y = CROWN + 0.38;
-  m.scope("roof line", () => {
-    for (const x of [-3.9, -2.4, 2.4, 3.9]) insulator(m, x, 0, CROWN - 0.01, y - 0.02);
-    tubeX(m, "copper", 0.02, -4.6, y, 0, 4.6, y, 0, 6);
-    m.scope("main breaker", () => {
-      block(m, "steel", -0.4, 0.4, CROWN - 0.01, CROWN + 0.12, -0.34, 0.34);
-      insulator(m, -0.18, 0.2, CROWN + 0.11, y - 0.02);
-      insulator(m, 0.18, -0.2, CROWN + 0.11, y - 0.02);
-    });
-  });
-}
+export const OBB1144_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(OBB1144_LIVERIES).map(([k, v]) => [k, v.title])))];
+const liveryOf = (v?: ParamValues): Livery1144 => OBB1144_LIVERIES[resolveParams(OBB1144_PARAMS, v).livery!]!;
 
 /** The OBB 1144 in a livery. */
 export function obb1144(v?: ParamValues): MeshBuilder {
-  const l = liveryOf(v);
-  const s = spec(l);
-  const m = buildBoxLoco(s);
-  const sp = shellOf(s);
+  const l = liveryOf(v), m = new MeshBuilder({ ...PALETTE, ...l.palette });
   m.scope("body", () => {
-    lettering(m, sp, l);
-    sideNumbers(m, sp, l);
-    mirrors(m);
+    m.scope("shell", () => obb1144Shell(m, l));
+    for (const s of [-1, 1] as const) m.scope(s > 0 ? "right side" : "left side", () => obb1144Side(m, s, l));
   });
-  m.scope("roof equipment", () => roofLine(m));
+  for (const e of [-1, 1] as const) m.scope(e > 0 ? "front cab" : "rear cab", () => obb1144End(m, e, l));
+  m.scope("underframe", () => obb1144Under(m, l.skirt));
+  m.scope("roof equipment", () => obb1144Roof(m, l.corrugated));
   return m;
 }
 
-/** The distant model: the kit's box locomotive from the same profile and paint. */
-export function obb1144Lod(v?: ParamValues): MeshBuilder {
-  return boxLocoLod(spec(liveryOf(v)));
+/** The distant model: the same walls and leaning ends, the raised grilles as one casing between the cab roofs. */
+export function obb1144Lod(v?: ParamValues, budget = 100): MeshBuilder {
+  const l = liveryOf(v), sp = obb1144Spec(l), tip = sp.tip, [foot, ridge] = grilleOf(l.corrugated);
+  const small = (w: LodRect): LodRect => ({ ...w, optional: (w.u[1] - w.u[0]) * (w.y[1] - w.y[0]) });
+  const parts: LodPart[] = [
+    { draw: (m) => m.scope("running gear", () => { for (const x of [-PIVOT, PIVOT]) lodBogie(m, x, HALF_BASE + WHEEL_R + 0.1, FOOT); }) },
+    { draw: (m) => m.scope("roof grilles", () => lodRoofBox(m, "casing", -MACHINE, MACHINE, foot[0], ridge[0], GUTTER, ridge[1])) },
+  ];
+  return fitLod({
+    palette: { ...PALETTE, ...l.palette },
+    shells: [{
+      y0: FOOT, tip: [[FOOT, tip(FOOT)], [BELT, tip(BELT) - 0.08], [GUTTER, tip(GUTTER) - 0.08], [DECK - 0.03, 6.8]],
+      hw: [[FOOT, W], [GUTTER, W], [DECK - 0.03, 1.0]],
+      side: lodBands(l.side, FOOT, DECK), end: lodBands(l.end, FOOT, DECK), roof: l.roof,
+      endWindows: windowBands([-1, 1].map((s) => ({ u: s > 0 ? [SCREEN.inner[0], SCREEN.outer[0]] as const : [-SCREEN.outer[0], -SCREEN.inner[0]] as const, y: SCREEN.y })), 0.4),
+      sideWindows: [small({ u: CAB_WINDOW.x, y: CAB_WINDOW.y, mat: "lodGlass", mirror: true }), ...PORTHOLE.x.map((x) => small({ u: [x - 0.22, x + 0.22], y: [PORTHOLE.y - 0.22, PORTHOLE.y + 0.22], mat: "lodGlass", mirror: true }))],
+    }],
+    parts,
+  }, budget);
 }
 
 /** The design's registry entry (generator/atLocos.ts): 84 t, the 5,280 kW one-hour rating, 140 km/h as a 1144. */

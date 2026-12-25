@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-slt.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `test/face-ns-de1.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `ns2200Body.ts`, `ns2200Under.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-slt.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `test/face-ns-de1.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -27,7 +27,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-1100` | NS 1100 | own body and running gear (`nl1100.ts`) | `livery` (`blue`, `yellowGrey`) | B-B, 12.98 m (14.18 m with the nose), 2,030 kW, 135 km/h |
 | `proc-vehicle-ns-1300` | NS 1300 | box locomotive, own profile (`nl1300.ts`) | `livery` (`blue`, `yellowGrey`) | Co-Co, 18.95 m, 3,159 kW, 130 km/h |
 | `proc-vehicle-ns-1200` | NS 1200 | box locomotive, bulldog noses (`nl1200.ts`) | `livery` (`blue`, `yellowGrey`) | Co'Co', 18.086 m, 2,360 kW, 150 km/h |
-| `proc-vehicle-ns-2200` | NS 2200 | end cab and hood on the Czech kit's shells (`nl2200.ts`), diesel | `livery` (`brown`, `yellowGrey`) | Bo-Bo, 14.01 m, 662 kW, 100 km/h |
+| `proc-vehicle-ns-2200` | NS 2200 | own cab, hood and running gear (`nl2200.ts`), diesel | `livery` (`brown`, `yellowGrey`) | Bo-Bo, 14.01 m, 662 kW, 100 km/h |
 | `proc-vehicle-ns-3700` | NS 3700 | steam, own spec (`nl3700.ts`) | `unit` | 2'C, 1.85 m drivers, three-axle tender, 18.48 m; 990 kW, 110 km/h |
 | `proc-vehicle-ns-icr-coach` | NS ICR coach | coach, own layout (`nlIcrCoach.ts`) | `unit` (`a`, `b`), `livery` (`yellowGrey`, `yellowBlue`) | 26.4 m; 160 km/h |
 
@@ -168,10 +168,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   between the bogies, cast frames with equalisers, coil pairs and brake cylinders (axles 6.98, 4.42
   and 2.22 m from the middle, pivots 9.2 m apart, estimated). `blue` is the museum's 1201 of 1951,
   `yellowGrey` 1220 with the paired lamps. The beam's "N°" is written "NO".
-- **2200** (`nl2200.ts`). After 2208 of 1955, 2225 / 2299 and 2205 / 2207 / 2278: the cab at one
-  end, full width, and one long hood 1.8 m wide with walkways and handrails (not a centre cab).
-  `brown` with the cream vees and the winged emblem, `yellowGrey` with beacons. The bogie is
-  the kit's plate-frame bogie, not the equalizer bogie.
+- **2200** (`nl2200.ts`, `ns2200Body.ts`, `ns2200Under.ts`). Redrawn 2026-12 through cameras solved together
+  for seven photographs (2205, 2207, 2208, 2225, 2278, 2299) and checked on two more: one end cab, its end
+  leaning back over a seam, and the 1.77 m hood whose front stands right over the buffer beam; headlamps in
+  drums, trough bogies with coil pairs, lockers and steps behind the cab, the driver's door on the right
+  only. `brown` (2225): the cream wings read off the photograph. `yellowGrey` (2205): the yellow panel in the
+  dark hood front, NS's mark. 2225's cab end follows 2208 and 2326; the red marker lenses are dark at rest.
+  Pinned by `test/face-ns-2200.test.ts`.
 - **3700** (`nl3700.ts`). After the side-on works photograph of 3767 and 3737 in the museum:
   the bogie and drivers placed from the photo, the outside cylinders between the bogie wheels,
   the tall chimney with its copper cap, the brass dome, the Belpaire firebox, the splashers,

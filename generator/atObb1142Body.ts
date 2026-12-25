@@ -225,7 +225,7 @@ const STROKE: ReadonlyArray<Ring> = [
   [[-0.08, 0.035], [-0.31, 0.32], [-0.4, 0.14], [-0.43, -0.035], [-0.09, -0.06]],
 ];
 /** The emblem `h` high about (u, v); `flip` for a surface seen from its -u side. */
-function pflatsch(u: number, v: number, h: number, flip: boolean): Ring[] {
+export function pflatsch(u: number, v: number, h: number, flip: boolean): Ring[] {
   const out: Ring[] = [];
   for (const q of STROKE) for (const r of [1, -1]) out.push(q.map(([a, b]): [number, number] => [u + (flip ? -1 : 1) * r * a * h, v + r * b * h]));
   return out;
@@ -233,7 +233,7 @@ function pflatsch(u: number, v: number, h: number, flip: boolean): Ring[] {
 
 const DIGITS = { weight: 0.18, gap: 0.13 };
 /** The number, `h` high and `w` wide about (u, v). */
-function number(m: MeshBuilder, mat: string, at: Place, n: Vec3, text: string, u: number, v: number, h: number, w: number, flip: boolean): void {
+export function number(m: MeshBuilder, mat: string, at: Place, n: Vec3, text: string, u: number, v: number, h: number, w: number, flip: boolean): void {
   const w0 = wordWidth(text, h, { ...DIGITS, width: 0.5 }), w1 = wordWidth(text, h, { ...DIGITS, width: 1 });
   const style = { ...DIGITS, width: 0.5 + (0.5 * (w - w0)) / (w1 - w0) };
   m.facets(mat, letters(text, flip ? u + w / 2 : u - w / 2, v - h / 2, h, flip, style).map(([a, b]) => at(a, b, 0.012)), n);
@@ -249,7 +249,7 @@ export const TAIL = { z: 0.865, y: 2.205, r: 0.115 } as const;
 export const TOP = { y: 3.65, r: 0.163, x: 7.45 } as const;
 
 /** A four-sided outline with its corners rounded by r, anticlockwise. */
-function rounded(q: Ring, r: number): Ring {
+export function rounded(q: Ring, r: number): Ring {
   const out: Ring = [];
   for (let i = 0; i < 4; i++) {
     const p = q[i]!, a = q[(i + 3) % 4]!, b = q[(i + 1) % 4]!;

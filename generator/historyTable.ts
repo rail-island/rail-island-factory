@@ -127,6 +127,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-animal-bus-wagonette": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with waisted seat ends stepping up to the rear, a thin fringed canopy, big lamps and an upswept dash." },
   ],
+  "proc-vehicle-animal-rail-budweis-coach": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the Hannibal coach with flared leather hoods, sagging aprons, heavy C-springs and a round belly." },
+  ],
   "proc-vehicle-animal-rail-budweis-wagon": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with low staked sides leaning outward, open ends, close-set wheels and timber beams under the deck." },
     { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "Widen the wheel treads so the whole rail head lies under them." },
@@ -431,6 +434,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-hxd3c": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the HXD3C with the raked flat windscreen, tall edge lamps, scoop plough and detailed bogies of engine 0736." },
   ],
+  "proc-vehicle-cr-js": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the JS as engine 6500 with its bolted smokebox, spreading pilot, boiler pipes, firebox sides and a new tender." },
+  ],
   "proc-vehicle-cr-qj": [
     { date: "2026-12-24", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the QJ with the open deflectors, the set-back smokebox, the slotted pilot and full running gear, as QJ 7161." },
   ],
@@ -641,6 +647,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ikarus-280": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild it with its own front, side and rear shapes (divided windscreen, black lamp panel, four folding doors, black bellows)." },
   ],
+  "proc-vehicle-ir-boxn-wagon": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the BOXN and covered wagons with full doors and hinge beams, a rounded roof, wrapped stripes and cast bogies." },
+  ],
   "proc-vehicle-ir-mumbai-emu": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with broad rounded white corners, single oval lamps far out, two panes round a wide pillar, a deep slatted guard and a second front for the newer train." },
   ],
@@ -819,6 +828,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ns-1200": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the NS 1200 with the vee nose, large lamps, slanted cab window, open NS arrows and cast bogies with coil springs." },
   ],
+  "proc-vehicle-ns-2200": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with drum headlamps, curved cream wings, a framed yellow front, lockers and heavy sprung bogies." },
+  ],
   "proc-vehicle-ns-de1": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with the streamlined cab at both ends, rounded white-framed windows, the winged emblem, a domed roof, a bulging skirt, and open bogies." },
   ],
@@ -864,6 +876,12 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-obb-1142": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the 1142 with large rimmed headlamps, the top lamp between wide windscreens and an arched skirt over full bogies." },
+  ],
+  "proc-vehicle-obb-1144": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with a raked shell, large windscreens, a roof-edge headlamp, corrugated roof flanks and new running gear." },
+  ],
+  "proc-vehicle-obb-1189": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the crocodile with narrower stepped hoods, drum lamps, white hoses and a heavy frame with jackshaft and rods." },
   ],
   "proc-vehicle-obb-4024": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its U-shaped mask, triangular side window, tall slotted hood and each car's own layout." },

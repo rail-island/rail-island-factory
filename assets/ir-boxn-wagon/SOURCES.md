@@ -16,19 +16,28 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-bcna-freight-train-at-malkajgiri-01.jpg` | BCNA freight train at Malkajgiri 01.JPG | https://commons.wikimedia.org/wiki/File:BCNA_freight_train_at_Malkajgiri_01.JPG | Adityamadhav83 | CC BY-SA 3.0 | BCNA side: doors, roof |
 | `photo-bcna-freight-train-at-malkajgiri-03.jpg` | BCNA freight train at Malkajgiri 03.JPG | https://commons.wikimedia.org/wiki/File:BCNA_freight_train_at_Malkajgiri_03.JPG | Adityamadhav83 | CC BY-SA 3.0 | BCNA side/end |
 | `photo-caboose-of-a-boxn-freight-train-at-pithapuram-01.jpg` | Caboose of a BOXN freight train at Pithapuram 01.jpg | https://commons.wikimedia.org/wiki/File:Caboose_of_a_BOXN_freight_train_at_Pithapuram_01.jpg | Adityamadhav83 | CC BY-SA 3.0 | BOXN end corner (brown, top chord) beside the brake van |
-| `photo-31127-wag-9-loco-of-lgd-at-dankuni-with-boxn-freight-rake.jpg` | 31127 WAG-9 loco of (LGD) at Dankuni with BOXN freight rake.jpg | https://commons.wikimedia.org/wiki/File:31127_WAG-9_loco_of_(LGD)_at_Dankuni_with_BOXN_freight_rake.jpg 
-The Rajahmundry photographs show blue BOXNHL wagons (ECR, number not legible): used for the side's structure
-only (panels, ribs, ladder frames, plates); the brown paint follows the BOXN freight action and Pithapuram
-photographs and the BCNA ones. The running numbers drawn (ER 82153 on the BOXN, SR 70154 on the BCNA) are
-illustrative, in the older owner-code-and-serial style the BCNHL photograph shows (WCR 46304).
+| `photo-indian-railways-bcnhl-freight-wagon.jpg` | Indian Railways BCNHL freight wagon.jpg | https://commons.wikimedia.org/wiki/File:Indian_Railways_BCNHL_freight_wagon.jpg | Ravi Raj | CC BY-SA 4.0 | roof and end section, doors, sill, locks; the CASNUB bogie |
+| `photo-caboose-of-a-boxn-freight-train-at-pithapuram-02.jpg` | Caboose of a BOXN freight train at Pithapuram 02.jpg | https://commons.wikimedia.org/wiki/File:Caboose_of_a_BOXN_freight_train_at_Pithapuram_02.jpg | Adityamadhav83 | CC BY-SA 3.0 | the BOXN drawn: ER 43031, its side and number |
+
+The BOXN drawn is ER 43031 of the second Pithapuram photograph: bays, doors, ribs, lettering, number, plate.
+Its hinges are seen better on the Rajahmundry photographs of blue BOXNHL wagons, its end on the first
+Pithapuram photograph (another brown wagon). Its yellow top beam is not drawn: the shipped paint is brown.
+All the covered wagons photographed are BCNHLs, the shorter wagon (10.96 m) of the BCNA's family. Their shapes,
+lettering and the number 46304 (WCR, first Malkajgiri photograph) are drawn on the BCNA's longer body, with
+its own type and load figures.
 
 ## Measurements
 
-- BCNA doors: fitted projectively on `photo-bcna-freight-train-at-malkajgiri-03.jpg` (middle wagon, ends at
-  x 490 and 900 px): two doors a side, each 0.14 of the length (about 2.1 m) wide, centred 0.24 of the length
-  (3.6 m) from the middle, sliding outward on a top track; stanchions only between the doors (rms residual 7 px).
-- BOXN side: on `photo-boxn-freight-train-at-rajahmundry-02.jpg` six panels of nearly equal pitch (1.63 m) after
-  removing the perspective; ribs at about 0.36 and 0.68 of the side's height from the top plus one near the foot.
+- BOXN side, `photo-caboose-of-a-boxn-freight-train-at-pithapuram-02.jpg`: stanchions at x 13.5, 139.5, 253.5,
+  357, 448, 531, 607, 674.5 and 734.5 px and the end at 778 fit twelve equal bays, u = (x - 357) / (123.2 -
+  0.0682 x), within 0.2 of a bay; doors over bays 3 and 4 from the middle; heights taken between the
+  floor (1.0 m) and the top (3.233 m) at each x.
+- BCNHL end, `photo-indian-railways-bcnhl-freight-wagon.jpg`: about 342 px/m on the near corner (crop at 3.04
+  times): side 2.3 m from sill to roof foot, roof points 0.18, 0.31, 0.57 and 0.80 m in stand 0.45, 0.60, 0.76
+  and 0.85 m up: a half ellipse 1.0 m high.
+- BCNHL side, middle wagon of `photo-bcna-freight-train-at-malkajgiri-03.jpg`, projectively: two doors 1.3 m
+  wide, 2.05 to 3.35 m from the middle, five stanchions 0.6 m apart between them, side stripes 0.37 by 0.42 m.
+  On the BCNA's 1.45 times longer body: doors 1.7 m wide centred at 3.9 m, stanchions 0.95 m apart.
 
 ## Published figures
 
