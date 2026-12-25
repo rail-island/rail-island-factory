@@ -23,8 +23,9 @@ the photographs or taken from a sister model, and the dimensions are those of th
 
 - In service from: 1987
 - Bumper to back of cab: 127 in (3.23 m), the extended hood (the standard hood 119 in); rectangular head lamps with the turn signals on them standard from 1987
-- Length over the combination at the defaults: 22.1 m (approx.); cab width 2.15 m (approx.), 2.54 m over the fenders; height 4.10 m over the stacks (approx.)
-- Axle layout: 6x4, 1 steered axle (set forward, 1.28 m behind the bumper, approx.); wheelbase about 5.86 m to the tandem's centre (approx.); tyre diameter about 1.04 m (approx.)
+- Length over the combination at the defaults: 22.1 m (approx.); cab 2.0 m wide at the doors, sleeper 2.34 m, 2.46 m over the fenders (measured); height 4.10 m over the stacks (approx.)
+- Axle layout: 6x4, 1 steered axle (set forward, 0.8 m behind the bumper, measured); wheelbase about 6.34 m to the tandem's centre (approx.); tyre diameter about 1.04 m (approx.)
+- Shell, hood, fenders, lamp pods, door and window, cleaners, sleeper: measured with cameras fitted to the 2003 and 1993 photographs, the figures in `generator/peterbilt379Cab.ts`
 - Trailers: semi 16.1 m
 - Engine power: 410 kW; top speed 110 km/h; gross weight 36 t (approx.)
 - Payload: 20 t (approx.)
