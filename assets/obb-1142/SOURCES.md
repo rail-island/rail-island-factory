@@ -10,7 +10,7 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 
 | file | original | URL | author | licence | use |
 |---|---|---|---|---|---|
-| `photo-obb-1142-668-in-graz-hauptbahnhof.jpg` | ÖBB 1142 668 in Graz Hauptbahnhof.jpg | https://commons.wikimedia.org/wiki/File:%C3%96BB_1142_668_in_Graz_Hauptbahnhof.jpg | Armin Ademovic | CC BY-SA 4.0 | traffic red (1987 scheme) with the Pflatsch, running number 1142 668-1; three-quarter view: side layout measured by a projective fit over the eleven machine-room openings (pitch 0.914 m), the bogie arches, the cab cap and the front fittings |
+| `photo-obb-1142-668-in-graz-hauptbahnhof.jpg` | ÖBB 1142 668 in Graz Hauptbahnhof.jpg | https://commons.wikimedia.org/wiki/File:%C3%96BB_1142_668_in_Graz_Hauptbahnhof.jpg | Armin Ademovic | CC BY-SA 4.0 | traffic red (1987 scheme) with the Pflatsch, running number 1142 668-1; three-quarter view: side layout measured by a projective fit over the eleven machine-room openings (pitch 0.951 m), the bogie arches, the cab cap and the front fittings |
 | `photo-1142-579-im-september-2023-in-wien-westbahnhof.jpg` | 1142 579 im September 2023 in Wien Westbahnhof.jpg | https://commons.wikimedia.org/wiki/File:1142_579_im_September_2023_in_Wien_Westbahnhof.jpg | Bienengasse | CC BY-SA 4.0 | front three-quarter (private dark green paint, not modelled): windscreens, top headlight pod, lamps and the lower front |
 | `photo-obb-1142-621-0-hauptbahnhof-passau.jpg` | ÖBB 1142.621-0, Hauptbahnhof Passau.jpg | https://commons.wikimedia.org/wiki/File:%C3%96BB_1142.621-0,_Hauptbahnhof_Passau.jpg | High Contrast | CC BY 3.0 de | near-orthographic side of the cab 2 end (new OBB lettering, not modelled): heights of the band, windows, eave and roof, the front lean, the cab cap sweep onto the side, the fan hatches and roof grilles |
 | `photo-1142602-selzthal.jpg` | 1142602 selzthal.jpg | https://commons.wikimedia.org/wiki/File:1142602_selzthal.jpg | Herbert Ortner, Vienna, Austria | CC BY 2.5 | front from below (traffic red, Pflatsch): cab cap around the windscreens, lamps, number, buffers and plough |
@@ -22,5 +22,6 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 ## Published figures
 
 de.wikipedia "OBB 1042": 16.22 m over the buffers, 83.5 t (1142), 4,000 kW one-hour rating, 150 km/h,
-Bo'Bo', 15 kV 16.7 Hz, 258 built 1963-1977 by SGP (1042.531 - 707 rebuilt as 1142). The 2.98 m width,
-the 7.7 m bogie centres, 2.95 m wheelbase and 1.25 m wheels are estimates from the photographs.
+Bo'Bo', 15 kV 16.7 Hz, 258 built 1963-1977 by SGP (1042.531 - 707 rebuilt as 1142). The 2.85 m width,
+the 7.8 m bogie centres and the 3.4 m wheelbase are read from the photographs through cameras fitted to
+1142 668, 694, 621, 679, 579 and 578 (opening pitch 0.951 m); the 1.25 m wheels are an estimate.
