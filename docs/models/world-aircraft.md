@@ -39,7 +39,7 @@ defaults (budget 10,000, LOD 200). Parameters list their values, the default fir
 | `veh-airbus-a340` | Airbus A340-600 | airliner nose, low wing, pods x4, conventional tail, tricycle | 75.36 x 63.45 x 17.22 | livery: lufthansa2018, iberia, etihad | 2002 / 380 | 7,264 |
 | `veh-airbus-a350` | Airbus A350-900 | airliner nose, low wing, pods x2, conventional tail, tricycle | 66.8 x 64.75 x 17.05 | livery: qatar, singapore, finnair | 2015 / 325 | 5,322 |
 | `veh-airbus-a220` | Airbus A220-300 | airliner nose, low wing, pods x2, conventional tail, tricycle | 38.71 x 35.1 x 11.5 | livery: swiss, airCanada, delta | 2016 / 140 | 4,252 |
-| `veh-concorde` | Concorde | own drawing (`concorde.ts`): drooping nose, ogee wing, two paired nacelles, no tailplane, tricycle | 61.66 x 25.6 x 12.2 | livery: britishAirways, airFrance | 1976 / 100 | 7,013 |
+| `veh-concorde` | Concorde | own drawing (`concorde.ts`): drooping nose, ogee wing, two paired nacelles, no tailplane, tricycle | 61.66 x 25.6 x 12.2 | livery: britishAirways, airFrance | 1976 / 100 | 7,141 |
 | `veh-caravelle` | Sud Aviation Caravelle | airliner nose, low wing, rear x2, cruciform tail, tricycle | 32.01 x 34.3 x 8.72 | livery: airFrance, sas, sabena | 1959 / 80 | 4,320 |
 | `veh-dh-comet` | de Havilland Comet 4 | airliner nose, low wing, buried x4, conventional tail, tricycle | 33.99 x 35 x 8.99 | livery: boac, bea, aerolineas | 1958 / 81 | 5,068 |
 | `veh-vickers-vc10` | Vickers VC10 | airliner nose, low wing, rear x4, T tail, tricycle | 48.36 x 44.55 x 12.04 | livery: boac, britishAirways, kenya | 1964 / 135 | 5,368 |

@@ -34,6 +34,7 @@ const SIDES = [-1, 1];
 
 const MATS: Record<string, MaterialSpec> = {
   ...PALETTE,
+  door: { color: "#eeedea", roughness: 0.4 },
   under: { color: "#dcdee0", roughness: 0.45 },
   seam: { color: "#b4b8bd", roughness: 0.5 },
   nozzle: { color: "#3a3a3c", metallic: 0.3, roughness: 0.5 },
@@ -127,8 +128,10 @@ function fuselage(m: MeshBuilder, livery: string): void {
   });
   m.scope("doors", () => {
     for (const [d0, d1, y0, y1] of DOORS) {
+      // the leaf: the game boards by the panels named `door` (boardingDoor.ts)
+      onSides(m, "door", [rect(d0, d1, y0, y1)], 0.012, 4);
       onSides(m, "seam", [rect(d0 - 0.05, d0, y0, y1), rect(d1, d1 + 0.05, y0, y1), rect(d0 - 0.05, d1 + 0.05, y1, y1 + 0.05), rect(d0 - 0.05, d1 + 0.05, y0 - 0.05, y0)], 0.02, 4);
-      onSides(m, "glass", [ovalOutline((d0 + d1) / 2, 5.45, 0.07, 0.1, 6)], 0.02, 1);
+      onSides(m, "glass", [ovalOutline((d0 + d1) / 2, 5.45, 0.07, 0.1, 6)], 0.03, 1);
     }
   });
   // the strakes behind the nose, thin plates standing out of the skin
@@ -392,17 +395,17 @@ function fin(m: MeshBuilder, livery: string): void {
 function gear(m: MeshBuilder): void {
   m.scope("nose gear", () => {
     const [d, r] = [18.7, 0.39];
-    const y = axleY(0, r, 14);
+    const y = axleY(0, r, 16);
     rod(m, "metalGrey", at(d, 3.6, 0), at(d, y, 0), 0.11, 8);
     rod(m, "metalGrey", at(d, 1.9, 0), at(d - 1.35, 3.55, 0), 0.07, 6);
     rod(m, "alloy", at(d, y, -0.36), at(d, y, 0.36), 0.06, 6);
-    for (const s of SIDES) wheel(m, "z", s * 0.3 - 0.11, s * 0.3 + 0.11, [x(d), y], r, r * 0.5, "alloy", 14);
+    for (const s of SIDES) wheel(m, "z", s * 0.3 - 0.11, s * 0.3 + 0.11, [x(d), y], r, r * 0.5, "alloy", 16);
     m.slab("darkGrey", [at(d - 0.22, 1.05, -0.36), at(d - 0.22, 1.05, 0.36), at(d - 0.22, 1.4, 0.36), at(d - 0.22, 1.4, -0.36)], [0.04, 0, 0]);
     for (const s of SIDES) m.slab("white", [at(17.5, 3.5, s * 0.5), at(20.3, 3.5, s * 0.5), at(20.1, 2.75, s * 0.62), at(17.7, 2.75, s * 0.62)], [0, 0, s * 0.04]);
   });
   for (const s of SIDES) m.scope(`${s > 0 ? "right" : "left"} main gear`, () => {
     const [d, z, r, pitch] = [36.9, 3.86, 0.6, 1.67];
-    const y = axleY(0, r, 14);
+    const y = axleY(0, r, 16);
     // the leg stands just inboard of the engines
     const zt = 3.3;
     rod(m, "metalGrey", at(d, 3.9, s * zt), at(d, y + 0.1, s * z * 0.97), 0.17, 10);
@@ -412,7 +415,7 @@ function gear(m: MeshBuilder): void {
     for (const e of [-1, 1]) {
       const dd = d + (e * pitch) / 2;
       rod(m, "alloy", at(dd, y, s * z - 0.48), at(dd, y, s * z + 0.48), 0.08, 6);
-      for (const w of SIDES) wheel(m, "z", s * z + w * 0.34 - 0.17, s * z + w * 0.34 + 0.17, [x(dd), y], r, r * 0.48, "alloy", 14);
+      for (const w of SIDES) wheel(m, "z", s * z + w * 0.34 - 0.17, s * z + w * 0.34 + 0.17, [x(dd), y], r, r * 0.48, "alloy", 16);
     }
     m.slab("under", [at(35.6, 3.55, s * 1.75), at(38.3, 3.55, s * 1.75), at(38.1, 2.5, s * 1.62), at(35.8, 2.5, s * 1.62)], [0, 0, s * 0.05]);
   });

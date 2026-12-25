@@ -1,6 +1,7 @@
 // Concorde's recognisable features (generator/concorde.ts, docs/models/world-aircraft.md).
 import { describe, expect, it } from "vitest";
 import { concordeModel, concordeModelLod } from "../generator/concorde";
+import { boardingDoor } from "../generator/boardingDoor";
 import { findCoplanarOverlaps } from "../generator/coplanar";
 import { poseGlb } from "../generator/glbPose";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
@@ -25,6 +26,14 @@ describe("Concorde", () => {
     const far = concordeModelLod(l);
     expect(far.triangleCount()).toBeLessThanOrEqual(200);
     expect(findCoplanarOverlaps(far.toGlb("t"))).toEqual([]);
+  });
+
+  it("stands on its wheels' flats and offers the front door to the game's stairs", () => {
+    expect(Math.min(...ba.tris.flatMap((t) => t.p.map((p) => p[1]!)))).toBeCloseTo(0, 3);
+    const door = boardingDoor(ba.tris, 180);
+    expect(door).not.toBeNull();
+    expect(d(door!)).toBeCloseTo(11.8, 0);
+    expect(door![1]).toBeCloseTo(4.3, 0);
   });
 
   it("sweeps an ogee leading edge: steep at the root, shallower outboard, steep again at the tip", () => {
