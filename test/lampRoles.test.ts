@@ -20,6 +20,7 @@ const REDRAWN = [
   "ns-virm",
   "renfe-s102",
   "renfe-s100",
+  "renfe-277",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
