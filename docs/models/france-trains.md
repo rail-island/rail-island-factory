@@ -1,7 +1,7 @@
 # France's trains
 
 **Covers** - the twenty French designs of the eight-country plan: the TGV M, the Z 20500, the RER MI 09, the Regio 2N and the Regiolis, the X 3800 "Picasso" and X 73500 railcars; Paul Arzens's "nez casse" CC 6500, CC 40100, BB 22200 and CC 72000, the CC 7100 and BB 9200, the BB 27000 Prima and the BB 67400; the 241 P and 141 R steam engines; the Corail, Grand Confort and Wagons-Lits coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts`, `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts`, `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
+**Code** - `generator/frUnits.ts` (`FR_UNITS`, the units' registry), `generator/frLocos.ts` (`FR_LOCOS`, the locomotives' registry, `locoGame`), one module per vehicle: `generator/frTgvM.ts` (with `frTgvMNose.ts`, `frTgvMCar.ts`), `frZ20500.ts` (with `frZ20500Nose.ts`, `frZ20500Car.ts`), `frMi09.ts`, `frRegio2n.ts`, `frRegio2nNose.ts`, `frRegio2nCar.ts`, `frRegiolis.ts` (with `frRegiolisNose.ts`, `frRegiolisCar.ts`), `frX3800.ts`, `frX73500.ts`, `frCc6500.ts`, `frCc40100.ts`, `frBb22200.ts`, `frCc7100.ts`, `frBb9200.ts` (with `frBb9200Body.ts`, `frBb9200Under.ts`), `frBb27000.ts`, `frBb67400.ts`, `frCc72000.ts`, `fr241p.ts` (with `fr241pParts.ts`, `fr241pTender.ts`), `fr141r.ts` (with `fr141rBody.ts`, `fr141rGear.ts`, `fr141rTender.ts`), `frCorail.ts`, `frGrandConfort.ts`, `frCiwl.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/seriesCabFace.test.ts`, `test/shinkansen.test.ts`, `test/face-sncf-241p.test.ts`, `test/face-sncf-141r.test.ts`, `test/face-sncf-tgv-m.test.ts`, `test/face-sncf-regiolis.test.ts`, `test/face-sncf-z20500.test.ts`, `test/face-sncf-bb9200.test.ts`, `test/face-sncf-regio2n.test.ts`, `assets/sncf-*/`, `assets/ratp-mi09/`, `assets/ciwl-car/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [spain-trains.md](spain-trains.md) (the same pass for Spain), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [netherlands-trains.md](netherlands-trains.md), [tgv-duplex.md](tgv-duplex.md)
 
 The catalog already had the TGV (PSE, Atlantique) and the TGV Duplex; neither is
@@ -139,12 +139,13 @@ The Regio 2N adds two `unit` values, `singleDeckCar` and `singleDeckEnd`, with t
   cut by the plate and the headlamps' rings, the SNCF roundel, marker pods, rectangular buffers.
   Sides: cab window, door, four aluminium-rimmed portholes, raised number. `blue` is CC 7107's
   blue-green, `green` CC 7102; the late two-tone is not drawn.
-- **BB 9200** (`frBb9200.ts`). The B-B of 1957 - 64 with its own profile, measured on 9233 and 9291
-  head-on and 9274 side-on: the cab end upright to an aluminium sill at 3.0 m, curved in plan, the
-  window band set back and leaning to a visor at 3.62 m, two windscreens and curved corner windows,
-  the aluminium moustache with the plate curving down to the SNCF disc. `blue` (titled "SNCF green") is the 1957 blue-green
-  "vert" (BB 9274) with diamonds; `capitole` the red with the gris dauphin band and single arms (BB
-  9291, 4,240 kW, 200 km/h).
+- **BB 9200** (`frBb9200.ts`, `frBb9200Body.ts`, `frBb9200Under.ts`; `test/face-sncf-bb9200.test.ts`). The B-B of
+  1957 - 64, one camera fit over five photographs: a face curved in plan, the window band set back under the roof's
+  rim, the aluminium ribbon and the wings curving down to the SNCF disc, headlight fairings swept back to the side.
+  `blue` (titled "SNCF green") is the 1957 blue-green "vert" as BB 9218: sheet metal in the band's corners, a flat
+  green beam, diamonds; `capitole` BB 9291: the gris dauphin band, curved corner glass, the CAPITOLE shield, a grey
+  beam over the red skirt, single arms, 4,240 kW, 200 km/h. The red lamps on the Capitole's beam are added (the real
+  one hangs them on); the roof between the pantographs is simplified.
 - **BB 27000 Prima** (`frBb27000.ts`). Alstom's dual-voltage Bo'Bo' of 2001 - 06, 19.52 m, bogie
   centres 10.06 m: the upright bowed green nose with a small top headlight, perforated grilles, one
   trapezoid windscreen raked back in a grey surround. The sides differ (machine-room doors). `fret`
