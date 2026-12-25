@@ -127,6 +127,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-animal-bus-wagonette": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "Buses look too generic: rebuild its body with waisted seat ends stepping up to the rear, a thin fringed canopy, big lamps and an upswept dash." },
   ],
+  "proc-vehicle-animal-rail-budweis-coach": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the Hannibal coach with flared leather hoods, sagging aprons, heavy C-springs and a round belly." },
+  ],
   "proc-vehicle-animal-rail-budweis-wagon": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with low staked sides leaning outward, open ends, close-set wheels and timber beams under the deck." },
     { date: "2026-12-23", kind: "changed", by: "Claude Opus 5.6", prompt: "Widen the wheel treads so the whole rail head lies under them." },
