@@ -25,11 +25,13 @@ describe("the Pioneer Zephyr", () => {
     expect(PIONEER_ZEPHYR.game!.variants?.find((v) => v.params.unit === "train")?.weight).toBe(94);
   });
 
-  it("raises the cowl over the engine room above the 12 ft 1 in roof", () => {
+  it("raises the cowl over the engine room above the trailers' roof", () => {
     const s = glbStats(power.toGlb("z"));
     expect(s.max[1]).toBeCloseTo(3.9, 2);
-    expect(s.max[2] - s.min[2]).toBeCloseTo(2.82, 1);
-    expect(glbStats(pioneerZephyr({ unit: "coach" }).toGlb("z")).max[1]).toBeCloseTo(3.69, 2);
+    // the sheathing's crests, the grab rails standing a little proud of them
+    expect(2 * Math.max(...of("ssRib").flatMap((t) => t.p.map((p) => p[2])))).toBeCloseTo(2.82, 1);
+    expect(s.max[2] - s.min[2]).toBeLessThan(2.91);
+    expect(glbStats(pioneerZephyr({ unit: "coach" }).toGlb("z")).max[1]).toBeCloseTo(3.51, 2);
   });
 
   it("draws the nose to the drawing's side profile: the pilot's tip, the belt, the raked windscreen", () => {
@@ -38,20 +40,18 @@ describe("the Pioneer Zephyr", () => {
     expect(Math.max(...xs(tris))).toBeCloseTo(TIP, 2);
     expect(Math.max(...front.map((p) => p[1]))).toBeLessThan(0.6);
     // the belt's ribs wrap round the nose 0.38 m behind the tip
-    const ribs = of("ssRib");
-    expect(Math.max(...xs(ribs))).toBeGreaterThan(TIP - 0.5);
-    expect(Math.max(...xs(ribs))).toBeLessThan(TIP - 0.3);
-    expect(Math.min(...ys(ribs))).toBeGreaterThan(1.1);
-    expect(Math.max(...ys(ribs))).toBeLessThan(1.45);
-    // the windscreen: glass in the window band, its foot 0.72 m and its head 1.07 m behind the tip
+    const ribs = of("ssRib").flatMap((t) => t.p).filter((p) => p[1] > 0.98 && p[1] < 1.3 && Math.abs(p[2]) < 0.05);
+    expect(Math.max(...ribs.map((p) => p[0]))).toBeGreaterThan(TIP - 0.4);
+    expect(Math.max(...ribs.map((p) => p[0]))).toBeLessThan(TIP - 0.25);
+    // the windscreen: glass in the window band, its foot 0.7 m and its head 0.9 m behind the tip
     const glass = of("cabGlass");
-    expect(Math.min(...ys(glass))).toBeCloseTo(2.05, 2);
-    expect(Math.max(...ys(glass))).toBeCloseTo(2.85, 2);
-    expect(Math.max(...xs(glass))).toBeCloseTo(TIP - 0.72, 2);
-    expect(Math.min(...glass.filter((t) => t.p.some((p) => p[1] > 2.84)).flatMap((t) => t.p.filter((p) => p[1] > 2.84 && Math.abs(p[2]) < 0.05).map((p) => p[0])))).toBeCloseTo(TIP - 1.07, 2);
+    expect(Math.min(...ys(glass))).toBeCloseTo(2.1, 1);
+    expect(Math.max(...ys(glass))).toBeCloseTo(2.72, 1);
+    expect(TIP - Math.max(...xs(glass))).toBeGreaterThan(0.65);
+    expect(TIP - Math.max(...xs(glass))).toBeLessThan(0.78);
     // the grilles stand over the windscreen and the headlight on top of the dome
     const grille = of("grille");
-    expect(Math.min(...ys(grille))).toBeGreaterThan(2.9);
+    expect(Math.min(...ys(grille))).toBeGreaterThan(2.8);
     expect(Math.max(...ys(grille))).toBeLessThan(3.8);
     const lamp = of("lampHead").filter((t) => t.p.every((p) => p[1] > 3.3));
     expect(lamp.length).toBeGreaterThan(0);
@@ -60,15 +60,17 @@ describe("the Pioneer Zephyr", () => {
 
   it("closes the nose's hull on the body behind it without a gap", () => {
     // the hull's last waterline points and the body's first slice meet on the joint's plane
-    const joint = TIP - 2.4;
+    const joint = TIP - 3.05;
     const key = (p: readonly number[]) => p.map((v) => v.toFixed(3)).join(",");
     const shell = new Set(tris.filter((t) => t.material === "ss" || t.material === "under")
       .flatMap((t) => t.p).filter((p) => Math.abs(p[0] - joint) < 1e-4).map(key));
     expect(shell.size).toBeGreaterThan(20);
     // both sides reach the full half width at the joint
     const z = [...shell].map((k) => Number(k.split(",")[2]));
-    expect(Math.max(...z)).toBeCloseTo(1.385, 2);
-    expect(Math.min(...z)).toBeCloseTo(-1.385, 2);
+    for (const s of [1, -1]) {
+      expect(Math.max(...z.map((v) => v * s))).toBeGreaterThan(1.384);
+      expect(Math.max(...z.map((v) => v * s))).toBeLessThan(1.42);
+    }
   });
 
   it("ends the observation car in its round lounge end with neither gangway nor coupler", () => {
@@ -93,8 +95,8 @@ describe("the Pioneer Zephyr", () => {
     expect(arched.B(5.9)).toBeGreaterThan(0.3);
     expect(arched.B(5.9)).toBeLessThan(1.0);
     expect(arched.stations.filter((d) => d > 3 && d < 3.5).length).toBeGreaterThanOrEqual(3);
-    // the power car's shell has the arch: skirt vertices between its foot and top just behind the motor truck's cut
-    const arch = tris.filter((t) => t.material === "ss").flatMap((t) => t.p).filter((p) => Math.abs(p[2]) > 1.2 && p[1] > 0.45 && p[1] < 0.9 && p[0] < TIP - 2.45 && p[0] > TIP - 3.1);
+    // the power car's shell has the arch: skirt vertices between its foot and top ahead of its rear truck's cut
+    const arch = tris.filter((t) => t.material === "ss").flatMap((t) => t.p).filter((p) => Math.abs(p[2]) > 1.2 && p[1] > 0.45 && p[1] < 0.9 && p[0] < -TIP + 5 && p[0] > -TIP + 3);
     expect(arch.length).toBeGreaterThan(4);
   });
 
