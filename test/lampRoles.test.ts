@@ -47,6 +47,7 @@ const REDRAWN = [
   "hha-dt3",
   "hha-dt4",
   "jnr-485",
+  "ns-slt",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
