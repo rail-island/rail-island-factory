@@ -84,7 +84,7 @@ const PAIR: ShinkansenSeries = { ...CRH6F, pantographAt: 16.0 };
 export const crh6f = (params: readonly ParamSpec[], v?: ParamValues): MeshBuilder => buildSeries(v?.cars === "2" ? PAIR : CRH6F, params, v);
 
 /** The distant model's hood over the air conditioning, on every intermediate car. */
-const HOOD_LOD: ReadonlyArray<{ d: readonly [number, number]; hw: number; y: readonly [number, number]; mat: string }> = [{ d: [4.0, 16.9], hw: 1.05, y: [3.6, 4.08], mat: "fairing" }];
+export const HOOD_LOD: ReadonlyArray<{ d: readonly [number, number]; hw: number; y: readonly [number, number]; mat: string }> = [{ d: [4.0, 16.9], hw: 1.05, y: [3.6, 4.08], mat: "fairing" }];
 /** The distant model: its section goes down to the skirts' edge, over the bogies; its joints without bellows. */
 const DISTANT: ShinkansenSeries = {
   ...CRH6F, B: 0.33, tiltSection: { wa: 0.97, wl: 0.93 }, noGangways: true,
