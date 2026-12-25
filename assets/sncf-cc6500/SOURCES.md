@@ -1,7 +1,7 @@
 # SNCF CC 6500 source references
 
 **Covers** - provenance of the SNCF CC 6500 model (`proc-vehicle-sncf-cc6500`): the photographs, what each was measured for, and the published figures.
-**Code** - `generator/frCc6500.ts`
+**Code** - `generator/frCc6500.ts`, `generator/frCc6500Nose.ts`, `generator/frCc6500Car.ts`
 **See also** - [the reference](../../docs/models/france-trains.md)
 
 ## Photographs
@@ -25,6 +25,14 @@ stainless panels).
 The `beton` livery (only 6512 and 6568 wore it) has no photograph on Commons; it is drawn after the
 BB 22200's beton livery, `assets/sncf-bb22200/photo-bb22394-antibes.jpg` (a sister class, used only for
 the orange band's course and the dark grey cab sides).
+
+## Measuring
+
+Four cameras (6549, 6572, 6530, 6558) were fitted together with the nose's corners as unknowns, over the
+axles (bogie centres 11.99 m, wheelbase 3.216 m), the buffers (10.095 m, 1.055 m up) and the 3.0 m body:
+about 2 px rms, heights uncertain by about 0.05 m and lengths far along a side by about 0.2 m. This replaces
+the single-photograph fits named in the table (the brow at 2.27 m, the panes from 2.8 to 3.44 m, the crown
+at 3.84 m, the door at 7.42 - 8.02 m).
 
 ## Published figures
 
