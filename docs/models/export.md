@@ -323,6 +323,18 @@ the defaults, in a built-in 5x7 pixel font (upper case); `--no-labels` leaves th
 out (the README's showcase images, `docs/images/`, are made so). Above 24 images it warns
 that the sheet is too dense to read; narrow it with `--vary` or split it.
 
+The README's two images do not follow model changes by themselves; render them again with:
+
+```bash
+pnpm exec tsx generator/contactSheet.ts docs/images/showcase-buildings.png --no-labels --cols 4 --cell 220 \
+  proc-building-prague-castle-st-vitus proc-building-tower-eiffel proc-building-village-alpine-hut \
+  proc-building-sky-twisted proc-building-st-basils-cathedral proc-building-commercial-shop \
+  proc-building-industry-wind-turbine proc-vehicle-boeing-747
+pnpm exec tsx generator/contactSheet.ts docs/images/showcase-vehicles.png --no-labels --cols 2 --cell 440 \
+  proc-vehicle-cd-150 proc-vehicle-tatra-t3 proc-vehicle-csd-475-1 \
+  proc-vehicle-karosa-renault-citybus-18m proc-vehicle-jr-kiha40 proc-vehicle-tatra-815-tipper
+```
+
 ## Industry migration manifest
 
 `industry-migration.json` lists the 35 audited Industry source IDs and their
