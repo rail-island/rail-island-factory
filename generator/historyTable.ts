@@ -357,6 +357,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-cr-blue-arrow": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with upright rounded windscreens in a deep grey canopy, a broad navy band, the large Guangshen lettering, long window bands on the coaches, and new roofs, skirts and bogies." },
   ],
+  "proc-vehicle-cr-china-star": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with one windscreen in a wide grey surround, clear almond lamps, a smooth blue bowl over a rounded bill, the real emblem and a black window ribbon." },
+  ],
   "proc-vehicle-cr-cr200j": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it as two real versions, green and white, each with its own nose, lamps, bands, roof and cars." },
   ],
