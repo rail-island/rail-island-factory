@@ -24,85 +24,45 @@ The original source attribution is preserved here and in the retained metadata.
 The new factory model uses procedural surfaces and solid-colour materials;
 there is no runtime reference to a database checkout or external textures.
 
-## Coordinates and profiles
+## Coordinates
 
 Source `(x, y, z)` maps to Factory `(x - 8.5, y, -z)`, in metres. XML colorize
 maps the front 30 x 60 BMP to 3 x 6 m and the side 170 x 60 BMPs to 17 x 6 m:
 0.10 m per native pixel. Both side comparison canvases retain increasing source
 X; this mirrors the left elevation relative to an outside observer.
 
-The source body plan is 3.0 m wide through x=2.7..14.3 and narrows to 2.8 m
-at the cab ends, x=0.5 and 16.5. The upper ends recede to x=1.5 and 15.5 at
-y=3.9, with a roof plateau at y=4.2. The two nose breaks differ: y=2.6 at
-source x=0.5 and y=2.7 at x=16.5. The Factory preserves that asymmetry, both
-slopes and the tapered sides. The lower source apron and upper skin overlap
-near y=1.6; a continuous three-band skin joins them. Fitted panels split at
-slope changes so they do not cut through the body.
+## What the photographs decide
 
-The vent is asymmetric: source positive Z is taller (Factory negative Z).
-Its low skirt is at 3.5 m and the source alongz clip limits its top to 4.6 m.
-The dark openings on that taller side follow its roof slope. The other side
-has a painted cooler apron below the structural roof, matching the BMP rather
-than treating the painted boundary as an additional solid roof box.
+The first model was fitted to the native raster; since December 2026 the shape
+is measured on the photographs below. Cameras were fitted to 150 226 and 150 203
+(sides), 150 222 and 150 209 (fronts) together, sharing one set of dimensions, to
+1.1 to 4.3 px; the scale is the locomotive's own lettering, 8.30 m between the
+pivots and 3.20 m wheelbase (the raster gave 8.40 and 3.30 m). The dimensions
+stand as comments in `generator/cd150Body.ts` and `generator/cd150Under.ts`.
 
-## Mechanical and display choices
-
-- 16.80 m over buffer heads, 1.75 m buffer spacing. The front BMP's buffer
-  silhouettes alone would imply wider spacing; the mechanical spacing wins.
-- Bogie centres are 8.40 m apart, with 3.30 m axle spacing recovered from the
-  source silhouette wheel centres (source X: 2.6, 5.9, 11.0, 14.3 m).
-  The bogies consequently retain the source's 0.05 m rearward offset. The model uses 1.25 m wheels on standard-gauge tread
-  positions, not the original simplemodel's flat painted bogie boxes. Running
-  gear below the body is an interpretation; detailed suspension is not
-  recoverable from these pixels.
-- Source `/pant` instances have different X/Y scales: the folded instance is
-  vertically compressed. The new model uses connected arms of the same length
-  in both poses instead of stretching that source component. Rear (-X) is
-  raised, front (+X) folded. Collector tops are 6.24 and 4.64 m. This is a
-  display operating height, not a sourced contact-wire specification.
-- Front mask, checked against the photographs (scaled by the 1.0 m plate):
-  the number plate (0.23 m tall) sits just below the 1.9 m cream/green
-  boundary, and the four marker lamps are level with it, chrome-rimmed, at
-  z=+/-0.87 and +/-1.13 (inner white, outer red). The native BMP's 3-pixel
-  plate and yellow lamp patches put them 0.35 m lower; landmarks F06 and
-  F08..F11 keep that estimate but carry a superseding `photoBox`. The top
-  headlight is a dark 0.6 m housing with two round lenses (landmark F05 is the
-  lens pair). The green front wraps down to the buffer beam (0.8..1.22 m).
-- Plates show the full running number `150 222-8`: a CD-era 150.2 unit with a
-  valid check digit. The tiny native plate does not resolve digits, so the
-  serial is a choice, not read from the source; 150 222 is a real unit in this
-  livery (`photo-150-222-front-three-quarter.jpg`). The shared CD
-  outline approximates the native period badge.
-- The green side skirt hangs to 0.9 m above rail along the body (source rows
-  41..50 of both side BMPs; in the photographs only the lower wheels show
-  below it), broken by the cab-door steps, and drops to 0.6 m between the
-  bogies (columns 74..95, rows 51..53) with sloped ends at columns 70..73 and
-  96..100.
-- Wheels have cast spoked centres (ten spokes and a hub), after
-  `photo-150-209-bogie.jpg`; the bogie frame, motors and springs behind the
-  skirt stay simplified.
-- One rigid node; no truck/trailer articulation. Fixed equipment remains below
-  4.7 m and the active collector below the separate 6.5 m project limit.
+- 16.80 m over buffers and the symmetrical ends: the native cabs differ by
+  0.1 m, the photographs show no difference.
+- Interpretations: brake cylinders, motors, sand pipes, the roof between the
+  pantographs, and the CEZ engine's other side and ends.
+- The rear (-X) pantograph is raised, the front one folded. The collector's top,
+  5.88 m, is the game's contact wire.
+- The 350s are drawn on the 150's body, with their third row of filters and the
+  air conditioners the photographs show (not on 350 004); their own roof
+  equipment and the operator's mark are left out.
 
 ## Measurement record
 
-`native/landmarks.json` contains 39 fixed front and side annotations, with
-scope selectors, pixel-edge boxes and uncertainty. `native/baseline.json` is
-the first authored geometry's measurement record, before fitting. See
-[COMPARISON.md](COMPARISON.md) for normalized before/after errors, signed
-per-element residuals, generated views and the reproducible model hash.
-
-The source BMPs and XML are the evidence for this transfer. No independent
-photographic calibration was performed; unresolved raster details remain
-interpretations, not claims of photographic accuracy.
+`native/landmarks.json` contains 39 fixed front and side annotations of the native
+raster (`box`). Where the photographs measure otherwise a row also has a `photoBox`
+from the fitted cameras and its note, which the comparison then uses.
+`native/baseline.json` is the first authored geometry's record. See
+[COMPARISON.md](COMPARISON.md) for errors, views and the model hash.
 
 ## Photographs
 
 Downloaded from Wikimedia Commons for the model page's Images tab and visual
 checks; downscaled to at most 1600 px on the long side, otherwise unchanged.
-They decide the front mask details, the full skirt and the spoked wheels
-(see "Mechanical and display choices"); the rest stays calibrated to the
-native BMPs above. Licences require attribution (and share-alike for derivatives of
+They decide the model's shape and paint (see "What the photographs decide"). Licences require attribution (and share-alike for derivatives of
 the photographs themselves); the procedural model is not a derivative copy.
 
 - `photo-150-222-front-three-quarter.jpg` - "I10 333 Bf Zilina, 150 222.jpg" by Falk2, CC BY-SA 3.0,
@@ -117,28 +77,27 @@ the photographs themselves); the procedural model is not a derivative copy.
   https://commons.wikimedia.org/wiki/File%3A150_226-9_Bohumin.jpg - 150 226-9 at Bohumin, 2016 - near-orthogonal side (later blue livery, same body).
 - `photo-150-203-side.jpg` - "150 203 Chomutov.jpg" by Rainerhaufe, CC BY-SA 4.0,
   https://commons.wikimedia.org/wiki/File%3A150_203_Chomutov.jpg - 150 203 at Chomutov, 2018 - side with the lowered skirt and roof equipment (later blue livery).
+- `photo-151-023-green-three-quarter.jpg` - "CD 151 023 Lüfterseite Dampflokfest 2025.jpg" by Rainerhaufe, CC0,
+  https://commons.wikimedia.org/wiki/File:CD_151_023_L%C3%BCfterseite_Dampflokfest_2025.jpg - 151 023-9 preserved in the CD green/cream, 2025 - the grille side, filters, shutters, pod, screens, facet and plough; the `cd151` livery.
+- `photo-151-019-cez-side.jpg` - "CD 151 019-7 Reklamní lokomotiva ČEZ.jpg" by Jiří Suchomel, CC BY-SA 2.0,
+  https://commons.wikimedia.org/wiki/File:CD_151_019-7_Reklamn%C3%AD_lokomotiva_%C4%8CEZ.jpg - 151 019-7 with the CEZ advertising paint - the grille side square on; the `cd151Cez` livery.
+- `photo-350-020-retro-front.jpg` - "350.020-4 „Retro Gorila” 1.8.2022 in Bratislava Hlavná Stanica.jpg" by Sotous zo senca, CC BY-SA 4.0,
+  https://commons.wikimedia.org/wiki/File:350.020-4_%E2%80%9ERetro_Gorila%E2%80%9D_1.8.2022_in_Bratislava_Hlavn%C3%A1_Stanica.jpg - 350 020-4 in the first blue/cream livery put back on, 2022; the `zsr350` livery.
+- `photo-350-001-three-quarter.jpg` - "ZSSK 350.001 - Ex 601 TATRAN - Štrba - Slovakia - Summer 2023.jpg" by Viktor Šesták, CC BY 2.0,
+  https://commons.wikimedia.org/wiki/File:ZSSK_350.001_-_Ex_601_TATRAN_-_%C5%A0trba_-_Slovakia_-_Summer_2023.jpg - 350 001 in two greys, 2023; the `zsr350No001` livery.
+- `photo-350-002-three-quarter.jpg` - "350.002 in Praha-Krč.jpg" by Sächsische IV K, CC0,
+  https://commons.wikimedia.org/wiki/File:350.002_in_Praha-Kr%C4%8D.jpg - 350 002-2 in red and white, window side; the `zsr350No002` livery.
+- `photo-350-003-three-quarter.jpg` - "20240809 ZSSK 350003.jpg" by Alex Noble, CC0,
+  https://commons.wikimedia.org/wiki/File:20240809_ZSSK_350003.jpg - 350 003-0 in red, white and grey, 2024, grille side; the `zsr350No003` livery.
+- `photo-350-004-front.jpg` - "ZSSK 350 004-8.jpg" by Benkó Zsolt, CC BY-SA 3.0,
+  https://commons.wikimedia.org/wiki/File:ZSSK_350_004-8.jpg - 350 004-8 in blue and white; the `zsr350No004` livery.
 
 ## Liveries (`livery` parameter)
 
-The other liveries of this design are read from their vlakosimdb side BMPs,
-kept unchanged under `native/liveries/<model>/` (`x_both.bmp`, `z_dec.bmp`,
-`z_inc.bmp`, from `janproch/vlakosimdb` commit
-`b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f`, `db/train/loco/electric/<model>/model/`).
-See docs/models/loco-liveries.md for the reading and the deviations.
-
-| model | author (vlakosimdb) | running number |
-|---|---|---|
-| `cd_151` | Vojtech Vohlidka | 151 012 - illustrative |
-| `cd_151_cez` | Vojtech Vohlidka | 151 019 - illustrative |
-| `zsr_350` | Jan Prochazka | 350 016 - illustrative |
-| `zsr_350_001` | Vojtech Vohlidka | 350 001 - the model's name |
-| `zsr_350_002` | Vojtech Vohlidka | 350 002 - the model's name |
-| `zsr_350_003` | Vojtech Vohlidka | 350 003 - the model's name |
-| `zsr_350_004` | Vojtech Vohlidka | 350 004 - the model's name |
-
-## CD blue livery
-
-The `cdBlue` livery (150 226-9 in CD's current blue, the Najbrt scheme) is read
-from `photo-150-226-side.jpg` and `photo-150-203-side.jpg` above: navy to 1.87 m,
-the white line to 2.02 m, light blue to the eave, the blue-grey roof, the white
-emblem with the "Ceske drahy" lettering. See docs/models/loco-liveries.md.
+Every livery is read from its photograph above (`photo` in `CD150_LIVERIES`), with
+a number a photograph shows. The vlakosimdb side BMPs they were first read from stay
+unchanged under `native/liveries/<model>/` (`x_both.bmp`, `z_dec.bmp`, `z_inc.bmp`,
+`janproch/vlakosimdb` commit `b170acfe6dbd1e8e6f17dd3bfd19bafa3d2fc94f`,
+`db/train/loco/electric/<model>/model/`): `cd_151`, `cd_151_cez` and `zsr_350_001` to
+`zsr_350_004` by Vojtech Vohlidka, `zsr_350` by Jan Prochazka. Several drew an
+earlier paint of the same engine.

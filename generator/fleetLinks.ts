@@ -630,7 +630,9 @@ export const FLEET_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   ],
   "proc-vehicle-ford-transit-mk1": [
     { title: "Wikimedia Commons: Ford Transit (Mk1) (24670303502).jpg", url: "https://commons.wikimedia.org/wiki/File:Ford_Transit_(Mk1)_(24670303502).jpg" },
-    { title: "Wikimedia Commons: Ford Transit 1973.JPG", url: "https://commons.wikimedia.org/wiki/File:Ford_Transit_1973.JPG" },
+    { title: "Wikimedia Commons: 1965 Ford Transit 1.jpg", url: "https://commons.wikimedia.org/wiki/File:1965_Ford_Transit_1.jpg" },
+    { title: "Wikimedia Commons: 1965 Ford Transit (15199259784).jpg", url: "https://commons.wikimedia.org/wiki/File:1965_Ford_Transit_(15199259784).jpg" },
+    { title: "Wikimedia Commons: 1965 Ford Transit.jpg", url: "https://commons.wikimedia.org/wiki/File:1965_Ford_Transit.jpg" },
     { title: "Wikimedia Commons: 1966 Ford Transit Camper 1.7 Front.jpg", url: "https://commons.wikimedia.org/wiki/File:1966_Ford_Transit_Camper_1.7_Front.jpg" },
     { title: "Wikimedia Commons: 1966 Ford Transit Camper 1.7 Rear.jpg", url: "https://commons.wikimedia.org/wiki/File:1966_Ford_Transit_Camper_1.7_Rear.jpg" },
   ],

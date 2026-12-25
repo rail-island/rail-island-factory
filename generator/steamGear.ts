@@ -238,6 +238,8 @@ export interface RunningGearSpec {
   noCounterweights?: boolean;
   /** Half the angle the main driver's counterweight fills, radians, where it is larger than the others' 0.95. */
   mainWeightSpan?: number;
+  /** The counterweights as crescents in a paint of their own (the Renfe 141F's red ones): `hollow` is how far their inner edge bends in behind the chord. The wheels' paint and a straight chord by default. */
+  counterweight?: { mat: string; hollow: number };
   /** The carrying wheels' tyres' material (the Dreyfuss Hudson's black truck wheels); the bright "tyre" by default. */
   carryingTyreMat?: string;
   /** The `cylinderDressing` draws the crosshead's guides and the bracket at their end itself (the K4s's guide over the crosshead, the CSD 556.0's two bars over the piston rod). Off by default. */
@@ -1074,6 +1076,24 @@ export class RunningGear {
       const span = (main && this.spec.mainWeightSpan) || 0.95;
       const pts: P2[] = [];
       for (let k = 0; k <= 6; k++) pts.push(add([X, ay], polar(ri - 0.005, a - span + (2 * span * k) / 6)));
+      const own = this.spec.counterweight;
+      if (own) {
+        // the crescent's face between the rim and its hollow inner edge, and the walls of both edges
+        const chord = (ri - 0.005) * Math.cos(span);
+        const inner = pts.map((_, k): P2 => add([X, ay], polar((chord + own.hollow * (1 - ((k - 3) / 3) ** 2)) / Math.cos(-span + (2 * span * k) / 6), a - span + (2 * span * k) / 6)));
+        const [z0, z1] = [s * this.Z.weight0, s * this.Z.weight1];
+        const up: Vec3[] = [];
+        for (let k = 0; k < 6; k++) {
+          const [p, q, u, v] = [pts[k]!, pts[k + 1]!, inner[k + 1]!, inner[k]!];
+          if (k > 0) up.push([p[0], p[1], z1], [q[0], q[1], z1], [v[0], v[1], z1]);
+          if (k < 5) up.push([q[0], q[1], z1], [u[0], u[1], z1], [v[0], v[1], z1]);
+          m.facets(own.mat, [[v[0], v[1], z0], [u[0], u[1], z0], [u[0], u[1], z1], [v[0], v[1], z0], [u[0], u[1], z1], [v[0], v[1], z1]], [Math.cos(phi), Math.sin(phi), 0]);
+          m.facets(own.mat, [[p[0], p[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [p[0], p[1], z0], [q[0], q[1], z1], [p[0], p[1], z1]], [p[0] + q[0] - 2 * X, p[1] + q[1] - 2 * ay, 0]);
+        }
+        m.facets(own.mat, up, [0, 0, s]);
+        if (this.spec.wheelBacks) m.facets(own.mat, up.map(([x, y]): Vec3 => [x, y, z0]), [0, 0, -s]);
+        return;
+      }
       if (outer) {
         // its face and the chord toward the hub
         const face: Vec3[] = [];

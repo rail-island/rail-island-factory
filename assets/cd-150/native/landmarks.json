@@ -12,10 +12,17 @@
         32
       ],
       "nodes": [
-        "front-cab/windscreen/right-pane/slab-1"
+        "front-cab/windscreen/right-pane/frame"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        1.9,
+        24.73,
+        14.45,
+        32.84
+      ],
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.09 m off."
     },
     {
       "id": "F02",
@@ -27,10 +34,17 @@
         32
       ],
       "nodes": [
-        "front-cab/windscreen/right-pane/slab-2"
+        "front-cab/windscreen/right-pane/glass"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        1.9,
+        24.73,
+        14.45,
+        32.84
+      ],
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.11 m off."
     },
     {
       "id": "F03",
@@ -42,10 +56,17 @@
         32
       ],
       "nodes": [
-        "front-cab/windscreen/left-pane/slab-1"
+        "front-cab/windscreen/left-pane/frame"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        15.55,
+        24.73,
+        28.1,
+        32.84
+      ],
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.07 m off."
     },
     {
       "id": "F04",
@@ -57,10 +78,17 @@
         32
       ],
       "nodes": [
-        "front-cab/windscreen/left-pane/slab-2"
+        "front-cab/windscreen/left-pane/glass"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        15.55,
+        24.73,
+        28.1,
+        32.84
+      ],
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.15 m off."
     },
     {
       "id": "F05",
@@ -92,12 +120,12 @@
       "tolerancePixels": 1.01,
       "uncertainty": "Native pixel edge estimate; +/- one pixel.",
       "photoBox": [
-        10,
-        41.3,
-        20,
-        43.6
+        10.21,
+        42.53,
+        19.79,
+        44.64
       ],
-      "photoNote": "Photographs photo-150-209-front-depot.jpg and photo-150-222-front-three-quarter.jpg, scaled by the 1.0 m plate width: plate 0.22 m tall with its top 0.03 m below the 1.9 m cream/green boundary; lamp centres 0.15 m below it at z=+/-0.87 and +/-1.13. Supersedes the 3-pixel native estimate in box."
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.09 m off."
     },
     {
       "id": "F07",
@@ -124,17 +152,17 @@
         47
       ],
       "nodes": [
-        "front-cab/lamps/right-marker-1/slab-2"
+        "front-cab/lamps/right-marker-1"
       ],
       "tolerancePixels": 1.01,
       "uncertainty": "Circular lenses retained; native source paints yellow light patches without resolving lens colours.",
       "photoBox": [
-        2.75,
-        41.55,
-        4.65,
-        43.45
+        3.09,
+        42.52,
+        5.39,
+        44.82
       ],
-      "photoNote": "Photographs photo-150-209-front-depot.jpg and photo-150-222-front-three-quarter.jpg, scaled by the 1.0 m plate width: plate 0.22 m tall with its top 0.03 m below the 1.9 m cream/green boundary; lamp centres 0.15 m below it at z=+/-0.87 and +/-1.13. Supersedes the 3-pixel native estimate in box."
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.25 m off."
     },
     {
       "id": "F09",
@@ -146,17 +174,17 @@
         47
       ],
       "nodes": [
-        "front-cab/lamps/right-marker-0/slab-2"
+        "front-cab/lamps/right-marker-0"
       ],
       "tolerancePixels": 1.01,
       "uncertainty": "Circular lenses retained; native source paints yellow light patches without resolving lens colours.",
       "photoBox": [
-        5.35,
-        41.55,
-        7.25,
-        43.45
+        5.68,
+        42.52,
+        7.98,
+        44.82
       ],
-      "photoNote": "Photographs photo-150-209-front-depot.jpg and photo-150-222-front-three-quarter.jpg, scaled by the 1.0 m plate width: plate 0.22 m tall with its top 0.03 m below the 1.9 m cream/green boundary; lamp centres 0.15 m below it at z=+/-0.87 and +/-1.13. Supersedes the 3-pixel native estimate in box."
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.25 m off."
     },
     {
       "id": "F10",
@@ -168,17 +196,17 @@
         47
       ],
       "nodes": [
-        "front-cab/lamps/left-marker-0/slab-2"
+        "front-cab/lamps/left-marker-0"
       ],
       "tolerancePixels": 1.01,
       "uncertainty": "Circular lenses retained; native source paints yellow light patches without resolving lens colours.",
       "photoBox": [
-        22.75,
-        41.55,
-        24.65,
-        43.45
+        22.02,
+        42.52,
+        24.32,
+        44.82
       ],
-      "photoNote": "Photographs photo-150-209-front-depot.jpg and photo-150-222-front-three-quarter.jpg, scaled by the 1.0 m plate width: plate 0.22 m tall with its top 0.03 m below the 1.9 m cream/green boundary; lamp centres 0.15 m below it at z=+/-0.87 and +/-1.13. Supersedes the 3-pixel native estimate in box."
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.25 m off."
     },
     {
       "id": "F11",
@@ -190,17 +218,17 @@
         47
       ],
       "nodes": [
-        "front-cab/lamps/left-marker-1/slab-2"
+        "front-cab/lamps/left-marker-1"
       ],
       "tolerancePixels": 1.01,
       "uncertainty": "Circular lenses retained; native source paints yellow light patches without resolving lens colours.",
       "photoBox": [
-        25.35,
-        41.55,
-        27.25,
-        43.45
+        24.61,
+        42.52,
+        26.91,
+        44.82
       ],
-      "photoNote": "Photographs photo-150-209-front-depot.jpg and photo-150-222-front-three-quarter.jpg, scaled by the 1.0 m plate width: plate 0.22 m tall with its top 0.03 m below the 1.9 m cream/green boundary; lamp centres 0.15 m below it at z=+/-0.87 and +/-1.13. Supersedes the 3-pixel native estimate in box."
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.25 m off."
     },
     {
       "id": "F12",
@@ -212,10 +240,17 @@
         52
       ],
       "nodes": [
-        "front-cab/buffers/sweep-4"
+        "underframe/front-end/buffers/right/head"
       ],
-      "tolerancePixels": 2.01,
-      "uncertainty": "Keep 1.75 m mechanical buffer spacing despite coarse raster."
+      "tolerancePixels": 1.01,
+      "uncertainty": "The raster paints the buffer and its beam as one patch.",
+      "photoBox": [
+        2.17,
+        47.5,
+        9.22,
+        51.3
+      ],
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras); height from 150 203, scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.12 m off."
     },
     {
       "id": "F13",
@@ -227,10 +262,17 @@
         52
       ],
       "nodes": [
-        "front-cab/buffers/sweep-2"
+        "underframe/front-end/buffers/left/head"
       ],
-      "tolerancePixels": 2.01,
-      "uncertainty": "Keep 1.75 m mechanical buffer spacing despite coarse raster."
+      "tolerancePixels": 1.01,
+      "uncertainty": "The raster paints the buffer and its beam as one patch.",
+      "photoBox": [
+        20.78,
+        47.5,
+        27.83,
+        51.3
+      ],
+      "photoNote": "Measured on 150 222 and 150 209 (front photographs, fitted cameras); height from 150 203, scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.12 m off."
     },
     {
       "id": "D01",
@@ -242,10 +284,17 @@
         44
       ],
       "nodes": [
-        "rear-cab/right-side/door/slab-1"
+        "body/right-side/rear-cab/door"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        15.4,
+        25.6,
+        22.7,
+        43.3
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.27 m off."
     },
     {
       "id": "D02",
@@ -257,10 +306,17 @@
         33
       ],
       "nodes": [
-        "rear-cab/right-side/door/glass"
+        "body/right-side/rear-cab/door/glass"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        16.43,
+        26.59,
+        21.51,
+        33.84
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.16 m off."
     },
     {
       "id": "D03",
@@ -272,10 +328,17 @@
         44
       ],
       "nodes": [
-        "front-cab/right-side/door/slab-1"
+        "body/right-side/front-cab/door"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        147.3,
+        25.6,
+        154.6,
+        43.3
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.33 m off."
     },
     {
       "id": "D04",
@@ -287,10 +350,17 @@
         33
       ],
       "nodes": [
-        "front-cab/right-side/door/glass"
+        "body/right-side/front-cab/door/glass"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        148.49,
+        26.59,
+        153.57,
+        33.84
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.25 m off."
     },
     {
       "id": "D05",
@@ -302,10 +372,17 @@
         40
       ],
       "nodes": [
-        "body/right-side/number-plate/slab-1"
+        "body/right-side/number-plate/housing"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        80.6,
+        37.55,
+        89.4,
+        39.8
+      ],
+      "photoNote": "Measured on photo-150-green-side-three-quarter.jpg and photo-151-023-green-three-quarter.jpg, scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.12 m off."
     },
     {
       "id": "D06",
@@ -320,7 +397,14 @@
         "body/right-side/machine-room-grilles/bank-1/housing"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        29.3,
+        25.3,
+        57.9,
+        36.0
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.53 m off."
     },
     {
       "id": "D07",
@@ -335,7 +419,14 @@
         "body/right-side/machine-room-grilles/bank-2/housing"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        112.1,
+        25.3,
+        140.7,
+        36.0
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.53 m off."
     },
     {
       "id": "D08",
@@ -347,10 +438,17 @@
         31
       ],
       "nodes": [
-        "body/cooler/right-grilles/panel-1/housing"
+        "body/cooler/shutters/left/panel-1"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        65.42,
+        24.9,
+        71.79,
+        32.53
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.24 m off."
     },
     {
       "id": "D09",
@@ -362,10 +460,17 @@
         31
       ],
       "nodes": [
-        "body/cooler/right-grilles/panel-2/housing"
+        "body/cooler/shutters/left/panel-2"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        71.79,
+        24.9,
+        78.17,
+        32.53
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.18 m off."
     },
     {
       "id": "D10",
@@ -377,10 +482,17 @@
         31
       ],
       "nodes": [
-        "body/cooler/right-grilles/panel-3/housing"
+        "body/cooler/shutters/left/panel-3"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        78.17,
+        24.9,
+        84.54,
+        32.53
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.12 m off."
     },
     {
       "id": "D11",
@@ -392,10 +504,17 @@
         31
       ],
       "nodes": [
-        "body/cooler/right-grilles/panel-4/housing"
+        "body/cooler/shutters/right/panel-1"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        85.46,
+        24.9,
+        91.83,
+        32.53
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.09 m off."
     },
     {
       "id": "D12",
@@ -407,10 +526,17 @@
         31
       ],
       "nodes": [
-        "body/cooler/right-grilles/panel-5/housing"
+        "body/cooler/shutters/right/panel-2"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        91.83,
+        24.9,
+        98.21,
+        32.53
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.09 m off."
     },
     {
       "id": "D13",
@@ -422,10 +548,17 @@
         31
       ],
       "nodes": [
-        "body/cooler/right-grilles/panel-6/housing"
+        "body/cooler/shutters/right/panel-3"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        98.21,
+        24.9,
+        104.58,
+        32.53
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.09 m off."
     },
     {
       "id": "I01",
@@ -437,10 +570,17 @@
         44
       ],
       "nodes": [
-        "rear-cab/left-side/door/slab-1"
+        "body/left-side/rear-cab/door"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        15.4,
+        25.6,
+        22.7,
+        43.3
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.27 m off."
     },
     {
       "id": "I02",
@@ -452,10 +592,17 @@
         33
       ],
       "nodes": [
-        "rear-cab/left-side/door/glass"
+        "body/left-side/rear-cab/door/glass"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        16.43,
+        26.59,
+        21.51,
+        33.84
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.16 m off."
     },
     {
       "id": "I03",
@@ -467,10 +614,17 @@
         44
       ],
       "nodes": [
-        "front-cab/left-side/door/slab-1"
+        "body/left-side/front-cab/door"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        147.3,
+        25.6,
+        154.6,
+        43.3
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.33 m off."
     },
     {
       "id": "I04",
@@ -482,10 +636,17 @@
         33
       ],
       "nodes": [
-        "front-cab/left-side/door/glass"
+        "body/left-side/front-cab/door/glass"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        148.49,
+        26.59,
+        153.57,
+        33.84
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.25 m off."
     },
     {
       "id": "I05",
@@ -497,10 +658,17 @@
         40
       ],
       "nodes": [
-        "body/left-side/number-plate/slab-1"
+        "body/left-side/number-plate/housing"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        80.6,
+        37.55,
+        89.4,
+        39.8
+      ],
+      "photoNote": "Measured on photo-150-green-side-three-quarter.jpg and photo-151-023-green-three-quarter.jpg, scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.12 m off."
     },
     {
       "id": "I06",
@@ -512,10 +680,17 @@
         33
       ],
       "nodes": [
-        "body/left-side/machine-room-windows/window-1/slab-1"
+        "body/left-side/machine-room-windows/window-1"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        37.65,
+        27.77,
+        46.21,
+        32.62
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.12 m off."
     },
     {
       "id": "I07",
@@ -527,10 +702,17 @@
         33
       ],
       "nodes": [
-        "body/left-side/machine-room-windows/window-2/slab-1"
+        "body/left-side/machine-room-windows/window-2"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        70.61,
+        27.77,
+        79.26,
+        32.62
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.26 m off."
     },
     {
       "id": "I08",
@@ -542,10 +724,17 @@
         33
       ],
       "nodes": [
-        "body/left-side/machine-room-windows/window-3/slab-1"
+        "body/left-side/machine-room-windows/window-3"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        90.36,
+        27.77,
+        98.78,
+        32.62
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.26 m off."
     },
     {
       "id": "I09",
@@ -557,10 +746,17 @@
         33
       ],
       "nodes": [
-        "body/left-side/machine-room-windows/window-4/slab-1"
+        "body/left-side/machine-room-windows/window-4"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native pixel edge estimate; +/- one pixel."
+      "uncertainty": "Native pixel edge estimate; +/- one pixel.",
+      "photoBox": [
+        123.15,
+        27.77,
+        131.46,
+        32.62
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.12 m off."
     },
     {
       "id": "I10",
@@ -572,10 +768,17 @@
         23
       ],
       "nodes": [
-        "body/cooler/left-grilles/panel-1/housing"
+        "body/cooler/grilles/panel-1"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        66.0,
+        15.7,
+        74.3,
+        23.8
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.27 m off."
     },
     {
       "id": "I11",
@@ -587,10 +790,17 @@
         23
       ],
       "nodes": [
-        "body/cooler/left-grilles/panel-2/housing"
+        "body/cooler/grilles/panel-2"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        75.9,
+        15.7,
+        84.2,
+        23.8
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.27 m off."
     },
     {
       "id": "I12",
@@ -602,10 +812,17 @@
         23
       ],
       "nodes": [
-        "body/cooler/left-grilles/panel-3/housing"
+        "body/cooler/grilles/panel-3"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        85.8,
+        15.7,
+        94.1,
+        23.8
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.27 m off."
     },
     {
       "id": "I13",
@@ -617,10 +834,17 @@
         23
       ],
       "nodes": [
-        "body/cooler/left-grilles/panel-4/housing"
+        "body/cooler/grilles/panel-4"
       ],
       "tolerancePixels": 1.01,
-      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded."
+      "uncertainty": "Native gray grille frame edges; one pixel uncertainty; dark recess excluded.",
+      "photoBox": [
+        95.7,
+        15.7,
+        104.0,
+        23.8
+      ],
+      "photoNote": "Measured on 150 226 and 150 203 (side photographs, fitted cameras), scaled by the locomotive's lettered 8.30 m between pivots and 3.20 m wheelbase; the 0.1 m raster in box lies 0.27 m off."
     }
   ]
 }

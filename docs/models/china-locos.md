@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-hxd2.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -248,43 +248,13 @@ the published figures. Drawn as SS4 1072 (sections 1072A and 1072B).
 
 ## The CR DF4 Dongfeng's body
 
-`generator/cnDf4.ts`, its own LocoSpec on the box locomotive kit (unchanged), drawn as the
-common DF4B and measured from the works drawing and the photographs in `assets/cr-df4/`
-(SOURCES.md; units 1787 and 2480 carry the two liveries' numbers).
-
-- **Size.** 21.1 m over the coupler centres, bogie centres 12.0 m, 2 x 1.8 m bogie
-  wheelbase, 1.05 m wheels; the roof's top 4.47 m, the headlight 4.64 m, the radiator's
-  railing 4.86 m. The real body is 3.309 m wide; it is drawn 3.2 m wide so the handrails stay
-  within the US gauge's 3.3 m (`loadingGauge: "us"`, as the HXN5; the UIC gauge's 4.7 m is
-  lower than the DF4's 4.755 m).
-- **Cab ends.** A full-width carbody with a cab at each end. The face leans back 6 cm from
-  the shell's foot (1.15 m) to the windscreens' sill at 2.95 m, the two big windscreens
-  (3.0 - 3.72 m, 1.02 m wide each) 0.24 m more to their head, then the cab roof's brow rises
-  back to the roof 1.0 m behind the foot. In plan the face is flat across the windscreens
-  and its corners round back 0.36 m to the side. On the brow the round headlight housing
-  (0.44 m across) with two horns behind it; a silver twin-lamp box (white outboard, red
-  inboard) either side at 2.27 - 2.47 m; a small grille under the emblem; the number plate
-  on the broad lower band. Below the body the grey apron, the red plough with three rows of
-  slots and the automatic coupler at 0.88 m (drawn as the kit's centre coupler; no buffers).
-- **Livery.** The stripe's "V" on both faces: level with the side stripe (3.03 - 3.15 m) at
-  the corners, falling to its fork at 2.12 m under the CR emblem (a white ring over the
-  rail's section). The broad lower band (1.39 - 1.62 m) wraps round the cab's corners and
-  narrows to the side's lower stripe (1.45 - 1.57 m) 1.45 m behind the face. `green`: dark
-  green, yellow stripes, grey roof, dark running gear (DF4B 1787). `orangeWhite` (kept as
-  the saved key, retitled "Orange": the real livery has no white): orange-red with yellow
-  stripes, light grey roof, apron and running gear (DF4B 2480).
-- **Sides** (from the No. 2, +x, cab; DF4B 9221 by a projective fit; both sides alike, the
-  far side not photographed): the cab's side window (0.55 - 1.2 m behind the face) and door
-  (1.45 - 2.05 m); the cooling room's four louvred panels over four tall louvres (2.4 - 7.4 m;
-  every louvre painted in the body colour, the gaps between its slats a darker shade);
-  two windows over small louvres (8.1 - 10.7 m); the side door (11.05 - 11.6 m); two small
-  low windows (12.2 - 13.7 m); two windows over louvres toward the No. 1 cab (15.05 - 17.2 m);
-  the cab door and window mirrored at the No. 1 end. The running number painted on the cab
-  sides (digits only: the plates' "东风4" characters are not drawn).
-- **Roof.** The radiator frame over the cooling room with its two fan discs and a railing,
-  the two exhaust stacks over the engine and a low box over the No. 1 end.
-- **Distant model.** The kit's box locomotive LOD from the same tables and paint (98
-  triangles); the pilots, lamp boxes and headlights are left out.
+`generator/cnDf4.ts` (machine room, roof, liveries), `cnDf4Cab.ts` (cab) and `cnDf4Gear.ts` (running gear): the
+common **DF4B**, measured in one frame through cameras fitted to five photographs (`assets/cr-df4/`; the tables stand
+in the modules). `green` is DF4B 1787, `orangeWhite` ("Orange") DF4B 2480; they differ in the openings beside the room
+door, the shutters and the resistor housing. The early DF4's grille under the emblem is not drawn. The body is 3.2 m
+wide (really 3.309 m) so its handrails stay in the 3.3 m US gauge. One curved skin (`onCab`) carries the swept V, the
+belt, the quarter window and the lettering round the corner under an overhanging dome. The far side, never
+photographed, is drawn alike. About 15,700 triangles; the distant model, still the box kit's from the same tables, 98.
 
 ## The DF11's body
 
@@ -375,43 +345,14 @@ as on 0050, left as on 0059 and 0004. Bogie centres are 11.1 m apart (measured; 
 
 ## The QJ's body
 
-`generator/cnQj.ts`, its own engine and tender `LocoSpec` on the steam kit, drawn from the dimensioned
-works diagram and the photographs in `assets/cr-qj/` (QJ 2204 in China Railways' service livery).
+QJ 7161 with its six-axle tender, in China Railways' service livery as photographed at Yinchuan. `generator/cnQj.ts`
+holds the specs, `cnQjEngine.ts` the body, `cnQjParts.ts` the paints, motion, trucks, emblem and pilot, `cnQjTender.ts`
+the tender. Shapes come from the works diagram and from cameras fitted to three photographs (`assets/cr-qj/SOURCES.md`).
 
-- **Size.** 16.14 m from the front coupler to the drawbar, 29.18 m with the six-axle tender (13.04 m
-  from the drawbar to its rear coupler); axles 1.615 + 2.87 + 4 x 1.6 + 3.05 + 2.205 m as the diagram
-  dimensions them, wheels 0.92 / 1.5 / 1.12 m, the tender's 1.0 m. 3.24 m wide (the real 3.375 m held
-  to the 3.3 m gauge), 4.79 m to the chimney's lip. The closed cab (14.2 - 16.65 m) overhangs the
-  drawbar by half a metre, over the tender's front deck.
-- **Boiler and top.** The boiler on 3.02 m (top 4.15 m), its long smokebox to the deflectors' rear
-  edge, nine white bands and white handrails. Along its top the casing over the mixing feed-water
-  heater, chimney, sand box and steam dome: 0.94 m wide, its top 4.7 m from 1.7 m to 8.7 m, its rear end
-  rounded down to the boiler; the chimney's lip stands on it. Dark safety valves, whistle, turbo-generator
-  and the steam turret ahead of the cab.
-- **Smoke deflectors.** Plates at 1.48 m from the centre line from 0.65 m back to 4.2 m, their foot
-  rising from 1.55 m at the front to 2.5 m at 2.1 m; from 4.05 m their tops curl in over the smokebox on a
-  0.4 m radius through 130 degrees (top 4.45 m), the curl's front corner rounded in side view. Horizontal
-  pressed ribs every 0.2 m, white handrails inside the front edges, in a slightly lighter, glossier sheet.
-- **Front.** The smokebox door with its ring, the headlamp at its top and the black "QJ 2204" plate;
-  under it the red plate (1.94 x 0.7 m) with "QJ", the railway's emblem and "2204" in white (the real
-  plate's "Qianjin" in Chinese characters drawn as QJ: the stroke font has no Chinese characters); the red buffer beam, the knuckle
-  coupler at 0.88 m and the red slatted pilot.
-- **Running board and cab.** The running board on 2.6 m from the deflectors to the cab with a white edge
-  and three pipes under it; the black air reservoir under it over the drivers. The cab's windows as the
-  diagram draws them (the front window, a narrow pair, the door's window), round roof, red number plate
-  low on the side, ladders under the rear corners.
-- **Running gear.** Red spoked drivers and dark disc carrying wheels, all with white tyres; two
-  cylinders 650 mm across over the leading truck driving the third coupled axle (a 720 mm stroke drawn
-  for the real 800 mm: the kit's largest crank that animates without flicker); black frames, the
-  trailing truck's frame and the ash pan rising to the cab.
-- **Tender.** A tall slab-sided box 3.1 m wide, the coal space's sides 3.95 m high over its front 62 %,
-  sloping down to the water tank's deck at 3.3 m with two fillers; red sole bars, the white emblem on
-  each side, white grab rails and a ladder at the rear, a reversing lamp. Two three-axle bogies, axles
-  1.55 m apart and centres 6.2 m apart (measured: no published figure found).
-- **Distant model.** The kit's, the deflectors as flat plates of their side outline, the casing as a
-  long dome; the tender's red sole bars as a red block.
-- **Not drawn.** The pipes along the boiler, the feed pump, the mechanical stoker's engine, the air
-  horns, the Chinese characters and slogans.
+- **Size.** 16.14 m to the drawbar, 29.18 m with the tender; 3.24 m wide (the real 3.375 m held to the 3.3 m gauge), 4.79 m high.
+- **Front.** The smokebox front stands 0.8 m behind the deflectors' edge with clear gaps beside it; the lamp projects over a small number plate; the pilot is a hollow casting with close slots. The deflectors lean in through 68 degrees only.
+- **Sides.** Steam pipe, tall cylinder casing, reservoirs, frames, firebox and ash pan fill the space down to the wheels. The crank is 0.36 m (the real one 0.4 m flickers in the running clip).
+- **Guessed.** 7161's cab-side lettering and the fittings behind its deflectors; they follow the class's other engines. The distant model draws the deflectors as flat plates and the casing as a long dome.
 
 ## The SY's body
 

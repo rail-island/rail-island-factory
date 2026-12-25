@@ -200,13 +200,13 @@ font's f, l and v. The French designs added more ([france-trains.md](france-trai
 
 ### Steam
 
-- **141F** (`es141f.ts`). 141F 2111 "Galicia" as preserved in Madrid, measured on 2295 (133 px/m),
-  2348 and 2111 (a projective fit along the boiler): 1,560 mm drivers, 10.85 m engine wheelbase,
-  19.57 m with the tender. The high running board whose red edge drops steeply to the front deck
-  and the red beam; tall deflectors; the graphite smokebox with the heater box and big headlamp; the
-  stepped boiler with six brass bands; red rods driving the third coupled axle; the closed cab. The
-  bogie tender's tall tank with its rounded foot and shoulder. The distant model keeps the
-  deflectors and the running board's slope.
+- **141F** (`es141f.ts`, `es141fParts.ts`). The preserved 141F 2413, measured with cameras fitted together
+  to eight photographs: 1,560 mm drivers, 10.85 m engine wheelbase, 19.57 m with the tender. Thin red-edged
+  deflectors clear of the smokebox with a long cut at the front corner; the oval double chimney behind
+  the heater box; a long sand casing and a separate round dome; one casing round cylinder and valve
+  chest; red rods, edges and crescent counterweights (`counterweight` in the running gear's spec). The
+  cab's rear wall stands on the tender, whose bogies have outside frames with round-lidded boxes. The
+  distant model keeps the deflectors and the running board's slope.
 - **242F** (`es242f.ts`, `es242fParts.ts`). The preserved 242F 2009, a 2'D2' with a two-bogie oil tender,
   measured with cameras fitted together to the photographs: engine 17.48 m, 1.9 m drivers 2.08 m
   apart. The red footplate edge drops steeply, then slopes to the beam over cut-out plates; the flat
