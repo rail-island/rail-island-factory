@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { DE_UNITS, VT98 } from "../generator/deUnits.ts";
 import { DE1, MAT46, NL_UNITS } from "../generator/nlUnits.ts";
-import { FR_UNITS, MI09, X3800 } from "../generator/frUnits.ts";
+import { FR_UNITS, X3800 } from "../generator/frUnits.ts";
 import { DELHI_METRO, IN_UNITS } from "../generator/inUnits.ts";
 import { ES_UNITS, TALGO_III } from "../generator/esUnits.ts";
 import { findCoplanarOverlaps } from "../generator/coplanar";
@@ -11,8 +11,7 @@ import type { ShinkansenSeries } from "../generator/shinkansen.ts";
 
 // the series kit's cab faces (generator/seriesCab.ts, docs/models/shinkansen.md) on the
 // units that had the generic short nose with the windscreens on its crown
-// rake: how far the face's top at the panes may stand behind its foot (default 0.5 m, an upright face)
-const CASES: Array<{ design: ProceduralDesign; series: ShinkansenSeries; panes: number; single: boolean; rake?: number }> = [
+const CASES: Array<{ design: ProceduralDesign; series: ShinkansenSeries; panes: number; single: boolean }> = [
   // the VT 98: two big front windows and the two corner windows wrapping round the corners
   { design: DE_UNITS.find((d) => d.id === "proc-vehicle-db-vt98")!, series: VT98, panes: 4, single: true },
   // the Mat '46: the centre pane; the panes beside it are painted fields (their pillars lean), the corner ones painted round onto the cab sides
@@ -20,7 +19,6 @@ const CASES: Array<{ design: ProceduralDesign; series: ShinkansenSeries; panes: 
   // the DE-I: the centre pane (the raked side panes and the corner windows are painted fields), its face at the front only
   { design: NL_UNITS.find((d) => d.id === "proc-vehicle-ns-de1")!, series: DE1, panes: 1, single: false },
   { design: FR_UNITS.find((d) => d.id === "proc-vehicle-sncf-x3800")!, series: X3800, panes: 4, single: true },
-  { design: FR_UNITS.find((d) => d.id === "proc-vehicle-ratp-mi09")!, series: MI09, panes: 1, single: false, rake: 0.75 },
   { design: IN_UNITS.find((d) => d.id === "proc-vehicle-dmrc-rs1")!, series: DELHI_METRO, panes: 4, single: false },
   // the Talgo III's tail car: no windscreen at all
   { design: ES_UNITS.find((d) => d.id === "proc-vehicle-talgo-iii")!, series: TALGO_III, panes: 0, single: false },
@@ -60,7 +58,7 @@ describe("series cab faces", () => {
       // above a buffer beam
       const foot = front(Math.max(s.A + 0.2, 1.35), s.A + 0.8);
       const top = s.cabFace!.panes.length ? Math.max(...s.cabFace!.panes.map((p) => p.y[1])) : 2.6;
-      expect(foot - front(top - 0.3, top)).toBeLessThan(c.rake ?? 0.5);
+      expect(foot - front(top - 0.3, top)).toBeLessThan(0.5);
       expect(maxX - foot).toBeLessThan(0.9);
     });
   }

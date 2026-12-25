@@ -397,8 +397,8 @@ function plate(m: MeshBuilder, mat: string, at: (q: number) => Ring, r: number, 
   m.prism(mat, at(r), y0 + 0.004, y1);
 }
 
-function bogie(m: MeshBuilder, xc: number, joint: boolean): void {
-  const half = WHEELBASE / 2, top = 0.71, rest = BODY.A - 0.012;
+function bogie(m: MeshBuilder, xc: number, joint: boolean, wheelbase = WHEELBASE): void {
+  const half = wheelbase / 2, top = 0.71, rest = BODY.A - 0.012;
   for (const k of [-1, 1]) wheelset(m, xc + k * half, AY);
   m.scope("frame", () => {
     for (const s of [-1, 1]) {
@@ -449,6 +449,8 @@ function bogie(m: MeshBuilder, xc: number, joint: boolean): void {
   });
 }
 export function motorBogie(m: MeshBuilder, xc: number): void { bogie(m, xc, false); }
+/** The motor bogie at another unit's wheelbase (the MI 09's 2.45 m). */
+export function motorBogieOf(m: MeshBuilder, xc: number, wheelbase: number): void { bogie(m, xc, false, wheelbase); }
 export function jacobsBogie(m: MeshBuilder, xc: number): void { bogie(m, xc, true); }
 
 /** A lone car's half of a joint's bogie: one wheelset in a short frame, the car's own air springs over it. */
