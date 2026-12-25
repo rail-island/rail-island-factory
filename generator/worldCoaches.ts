@@ -19,7 +19,7 @@ import { carLod, carLodBody, drawCar, type CarDef } from "./usTransit.ts";
 import { bogieParts, fitUnit, type UnitBody } from "./lodUnits.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
 import { enumParam } from "./emuParts.ts";
-import { DB_IC } from "./deIcCoach.ts";
+import { DB_IC, icCoachModel, icCoachModelLod } from "./deIcCoach.ts";
 import { NS_ICR } from "./nlIcrCoach.ts";
 import { IR_LHB, lhbCoach, lhbCoachLod } from "./inLhbCoach.ts";
 import { IR_ICF, icfCoach, icfCoachLod } from "./inIcfCoach.ts";
@@ -758,8 +758,8 @@ export function cr25Coach(v?: ParamValues): MeshBuilder { return buildCoach(CR_2
 export function cr25CoachLod(v?: ParamValues): MeshBuilder { return buildCoachLod(CR_25, P.cr25, v); }
 export function ciwlCar(v?: ParamValues): MeshBuilder { return ciwlCoach(P.ciwl, v); }
 export function ciwlCarLod(v?: ParamValues): MeshBuilder { return ciwlCoachLod(P.ciwl, v); }
-export function dbIcCoach(v?: ParamValues): MeshBuilder { return buildCoach(DB_IC, P.dbIc, v); }
-export function dbIcCoachLod(v?: ParamValues): MeshBuilder { return buildCoachLod(DB_IC, P.dbIc, v); }
+export function dbIcCoach(v?: ParamValues): MeshBuilder { return icCoachModel(P.dbIc, v); }
+export function dbIcCoachLod(v?: ParamValues): MeshBuilder { return icCoachModelLod(P.dbIc, v); }
 
 export const WORLD_COACHES: ProceduralDesign[] = [
   coachDesign("proc-vehicle-db-ic-coach", "DB Intercity coach", DB_IC, P.dbIc, dbIcCoach, dbIcCoachLod, "db-ic-coach"),
