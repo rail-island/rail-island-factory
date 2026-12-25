@@ -1,7 +1,7 @@
 # Prague Metro M1
 
 **Covers** - the Prague Metro M1 five-car unit (`proc-vehicle-prague-metro-m1`): what it is built on, its parameters, the published figures and the photo measurements behind it, and what still differs from the real train.
-**Code** - `generator/pragueMetroM1.ts` (`PRAGUE_M1`, `M1_FACE`, `PRAGUE_M1_DESIGN`), registered in `generator/czModern.ts` (`CZ_MODERN`); `generator/factTable.ts`, `generator/linkTable.ts`, `generator/capacity/railUnitsB.ts`, `generator/openttdTable.ts`; `test/worldTrainsSuite.ts`; `assets/prague-metro-m1/`
+**Code** - `generator/pragueMetroM1.ts` (`PRAGUE_M1`, `PRAGUE_M1_DESIGN`), `generator/pragueMetroM1Nose.ts` (`M1_FACE`, the cab), `generator/pragueMetroM1Car.ts` (sides, doors, roof, underfloor, bogies), registered in `generator/czModern.ts` (`CZ_MODERN`); `generator/factTable.ts`, `generator/linkTable.ts`, `generator/capacity/railUnitsB.ts`, `generator/openttdTable.ts`; `test/worldTrainsSuite.ts`, `test/face-prague-metro-m1.test.ts`; `assets/prague-metro-m1/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [india-trains.md](india-trains.md) (the Delhi Metro RS1, the closest kit metro), [france-trains.md](france-trains.md) (the MI 09, a raked cab face), [vehicles.md](vehicles.md) (the Soviet 81-71 that ran in Prague before it), [loading-gauge.md](loading-gauge.md)
 
 The M1 is the metro train of Prague's line C: 53 five-car units built 1998 - 2011 by CKD Dopravni systemy
@@ -12,12 +12,13 @@ Bo'Bo' bogies; it collects 750 V DC from a third rail.
 
 ## Built on
 
-The series kit (`shinkansen.ts`) with its own cab face (`seriesCab.ts`), like the Delhi Metro RS1:
-`metro: true` (no pantograph, filed with the metros), an explicit door and window layout for the end and the
-intermediate car, the livery's `endSweeps` for the cab side, and the module's own fittings (roof ventilator
-covers, underfloor boxes, third-rail collector shoes on both sides of every bogie, the end car's coupler and
-its two rear-view mirrors). No kit file is changed. The loading gauge is the default UIC one (the car is
-2.712 m wide, 3.67 m high).
+The series kit (`shinkansen.ts`) with its own cab face (`seriesCab.ts`), whose painted surface runs back to the
+cab module's joint, so the cab door's glazed field, the red pillar and the slots behind the chin are one skin
+with the front. `metro: true` (no pantograph, filed with the metros), explicit doors and windows for the end and
+the intermediate car, and the module's own door leaves (outside the body, wider than the opening, sliding),
+marks, roof covers, underfloor, bogies with their collector shoes, coupler and mirrors. No gangways: a gap
+between the cars with windows in the end walls. No kit file is changed. The loading gauge is the default UIC one
+(the car is 2.712 m wide, 3.67 m high).
 
 ## Parameters
 
@@ -46,48 +47,39 @@ and standing), OpenTTD presets the intermediate car and the five-car formation.
 
 ## Measurements
 
-- **Side, end car** (Strasnice, side-on, about 49 px/m over the 19.52 m car): door centres 3.1, 7.8, 12.5 and
-  17.2 m behind the tip; the depot three-quarter (4174, about 196 px/m over the 1.3 m door) gives the cab door
-  0.82 m and the black panel 0.6 m ahead of the first door, its centre 2.85 m behind the tip. Modelled: the
-  first door 2.9 m behind the tip, the last 2.5 m from the inner coupling plane, the cab door 0.98 - 1.72 m.
-- **Side, intermediate car** (Strasnice, Letnany): doors 2.5 m from each coupling plane, three even pitches
-  (4.74 m) between them; two windows in each bay with a narrow pillar, one window in each end section.
-- **Heights** (Letnany, about 181 px/m over the door; the floor at 1.15 m): the red stripe 1.54 - 1.76 m, the
-  black window band 1.88 - 2.93 m, the windows 1.97 - 2.85 m, the door head 3.07 m, the door leaves' windows
-  1.96 - 2.88 m, the shoulder 3.3 m.
-- **Face** (4176 head-on, about 151 px/m across its 2.71 m; 4195 and Chodov for the rake): the chin upright
-  to 1.45 m, the windscreen from 1.62 m to 3.3 m raked back about 0.55 m and wrapping round the corners, the
-  silver cap over it reaching the roof 0.95 m behind the tip; the lamp units 0.62 m wide at 1.28 - 1.52 m at
-  the corners, the emblem between them, the number on the chin's left.
-- **Bogies**: from the published centres, the front bogie 3.32 m behind the tip, under the first door's rear
-  half as in the depot photograph.
+Five cameras on four photographs (4174 and 4176 at Kacerov, the row of units there, 4195, 4178 on the test
+track) were fitted together with the vehicle's own points: 90 points, 1.3 px mean error, scaled by the 2.712 m
+width. The full list stands at the head of the two modules (d behind the emblem's plane):
+
+- **Side**: door centres 2.71 m and every 4.6 m, the leaves 1.58 m over the pair and 1.09 - 3.27 m high over the
+  1.3 m opening; intermediate car 2.45 m from the body's ends. Red stripe 1.54 - 1.775 m, black band 1.94 - 3.04 m.
+- **Cab**: joint d 1.31; cab door d 0.56 - 1.31, its field's foot rising from 1.70 to 1.88 m; the red pillar
+  ahead of it up to 3.05 m.
+- **Face**: windscreen 1.48 - 3.48 m, 0.8 m of rake; lamps lat 0.73 - 1.30, y 1.16 - 1.43; emblem 0.34 m wide.
+- **Bogies**: from the published centres, the front one d 2.94.
 
 ## Livery
 
-Silver (`b0`), the red stripe, the black window band, dark grey door leaves with the stripe carried across
-them as a red panel and a red seal strip down each leaf's meeting edge. On the end car the cab side is silver
-up to the cab door's rear edge, the red stripe runs on over the cab door to a point at its foot, a red pillar
-stands at each front corner, and a black panel with the car's number fills the side between the cab door and
-the first door. The face is silver with the black windscreen surround, the destination display behind the
-glass's head, the two lamp units in dark surrounds, the red emblem with its white M.
+Silver (`b0`) down to the skirt, the red stripe, the black window band, a darker strip along the roof's middle.
+Dark grey door leaves, black glass over their whole width at the band's height, the stripe with its grille
+carried across them, a red strip beside the dark seal. On the end car the stripe ends in a point on the cab door
+with a black wedge in it; the black panel behind the cab carries the number 4176 and the white winged M, which
+the front repeats in red. An intermediate car carries 4456 in grey beside its last door.
 
 ## Triangles
 
 | build | full | distant model |
 |---|---|---|
-| end car | 15,719 | 94 |
-| intermediate car | 10,968 | 98 |
-| 5-car train | 63,798 | 442 |
+| end car | 15,584 | 100 |
+| intermediate car | 7,500 | 98 |
+| 5-car train | 53,412 | 494 |
 
 ## What still differs
 
-- The Prague metro emblem is a red triangle with a white M, not the exact logo; the side emblem on the black
-  panel is left out (the number is there).
-- The doors' red panels are plain red, without their grille pattern; the door leaves' yellow stickers and the
-  "Dopravni podnik" lettering on the chin are left out.
-- Every car carries the end car's number 4176 (the series kit has one number per livery).
-- The coupler is a simple box; the real one is a large automatic coupler with its head and hoses.
-- The underfloor equipment is generic boxes; the collector shoes are simple blocks.
-- The face's rake and the windscreen's wrap are taken from three-quarter photographs: no works drawing was
-  found.
-- Translations of the title are done by the master after the merge (`text/*.json`).
+- The emblem's feathers are two a side, simplified; the lettering is the kit's stroke font, without diacritics.
+- The coupler has no hoses; the slots behind the chin are plain dark fields without the equipment in them.
+- The underfloor cases follow the photographs only on the side they show; the motors, springs and collector are
+  simplified, and the roof covers' width is estimated.
+- The cab has no visible desk or driver's seat behind the glass.
+- The sides' small notices are reduced to one yellow sticker a leaf.
+- The default four-car train has two intermediate cars; both carry the same number.

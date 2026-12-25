@@ -40,6 +40,7 @@ const REDRAWN = [
   "cr-crh5a",
   "hha-dt3",
   "hha-dt4",
+  "prague-metro-m1",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
