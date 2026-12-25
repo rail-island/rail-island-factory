@@ -1,7 +1,7 @@
 # renfe-252 references
 
 **Covers** - provenance of the `renfe-252` model's references: photographs and published figures.
-**Code** - see the design that names `references: "renfe-252"`
+**Code** - `generator/es252.ts`, `generator/es252Nose.ts`, `generator/es252Body.ts`, `generator/es252Under.ts`
 **See also** - [docs/models/world-fleet.md](../../docs/models/world-fleet.md)
 
 ## Photographs
@@ -23,3 +23,15 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 - Length over buffers 20.38 m, width 3.0 m, 90 t (dual-voltage), 200 km/h in service and 220 km/h approved, 75 built 1991 - 1993 (es.wikipedia, Serie 252 de Renfe).
 - Bogie centres 10.5 m, bogie wheelbase 3.0 m (de.wikipedia, CP-Baureihe 5600, the sister class); wheels 1.25 m (Eurosprinter, as the DB 120).
 - Running numbers shown: 252-003-9 (AVE) and 252-024-5 (Renfe Mercancias), both photographed; check digits verified.
+
+## Measured from the photographs
+
+The cameras of 003, 005, 024, 055, 064 and 066 solved together over 70 shared points (1.3 - 2.4 px rms), tied to the
+buffers' faces, the 3.0 m width and the rail.
+
+- Face: foot 1.40 m up and 9.61 m from the middle, edge 2.02 m / 9.745 m, then back 0.42 m a metre; bowed 0.07 m at 1 m out.
+- Windscreen 2.62 - 3.44 m, 1.115 m to either side, upper corners cut; top headlights 3.50 - 3.81 m; lamp boxes 0.575 - 1.09 m out, 1.57 - 1.84 m up.
+- Walls to 3.31 m, cant to 3.84 m, domes 4.20 m, the machine room's roof about 3.92 m.
+- Door 6.95 - 7.58 m from the middle, side window 7.92 - 8.58 m; transformer tank 2.3 and 2.7 m to either side.
+- Bogie centres came out at 10.3 +- 0.2 m: the published 10.5 m is kept.
+- Not seen in any photograph, so drawn plain or by symmetry: the roof between the pantographs from above, the underside.
