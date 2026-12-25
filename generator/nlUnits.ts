@@ -8,7 +8,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type ShinkansenLivery } from "./shinkansen.ts";
 import { c } from "./seriesHelpers.ts";
-import { MAT46 } from "./nlMat46.ts";
+import { MAT46, mat46Series } from "./nlMat46.ts";
 import { MAT54 } from "./nlMat54.ts";
 import { PLAN_V, planVSeries } from "./nlPlanV.ts";
 import { DE1 } from "./nlDe1.ts";
@@ -44,8 +44,8 @@ const P = {
   ddz: seriesParams(DDZ), sgm: seriesParams(SGM), slt: seriesParams(SLT_SERIES), sng: seriesParams(SNG), icng: seriesParams(ICNG), flirt: seriesParams(NS_FLIRT), v250: seriesParams(V250),
 };
 
-export function nsMat46(v?: ParamValues): MeshBuilder { return buildSeries(MAT46, P.mat46, v); }
-export function nsMat46Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(MAT46, P.mat46, v); }
+export function nsMat46(v?: ParamValues): MeshBuilder { return buildSeries(mat46Series(v), P.mat46, v); }
+export function nsMat46Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(mat46Series(v), P.mat46, v); }
 export function nsMat54(v?: ParamValues): MeshBuilder { return buildSeries(MAT54, P.mat54, v); }
 export function nsMat54Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(MAT54, P.mat54, v); }
 export function nsPlanV(v?: ParamValues): MeshBuilder { return buildSeries(planVSeries(v), P.planV, v); }

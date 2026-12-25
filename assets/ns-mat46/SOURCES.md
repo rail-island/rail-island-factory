@@ -20,6 +20,11 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-hoekse-lijn-afscheid-2017-01.jpg` | Hoekse lijn afscheid 2017 01.jpg | https://commons.wikimedia.org/wiki/File:Hoekse_lijn_afscheid_2017_01.jpg | Smiley.toerist | CC BY-SA 4.0 | unit 273's Bk (C 273) end three-quarter: the nose profile, the cab door and the red bands ending at it, the motor bogie behind the cab door |
 | `photo-jacobsdraaistel-van-treinstel-ns-273.jpg` | Jacobsdraaistel van treinstel NS 273.jpg | https://commons.wikimedia.org/wiki/File:Jacobsdraaistel_van_treinstel_NS_273.jpg | Eriksw | CC BY-SA 4.0 | unit 273 side-on at the joint: the Jacobs bogie (3.1 m wheelbase), heights at 139.5 px/m (sill 2.15, head 3.1, eaves 3.32, crown 3.8 m), the rounded silver-framed windows, the toilet window, the red lines |
 
+Every photograph is in use. The redrawn model takes the nose, the roof, the skirt and the doors' and windows' places
+from cameras solved together for the two head-on and the three three-quarter photographs of unit 273, the bogies from
+the Jacobs photograph, the yellow unit from the NS archive photograph (its paint, emblem, luggage door and lamp panel).
+The crown measured this way is 3.96 m, not the 3.8 m read off the Jacobs photograph's edge.
+
 ## Published figures
 
 nl.wikipedia "Mat '46" (https://nl.wikipedia.org/wiki/Mat_%2746): the two-car unit (ELD2) 44.7 m long, Bo'2'Bo' with a Jacobs bogie under the joint, 89 t, 796 kW (four Heemaf TM 711 of 199 kW), 140 km/h allowed (125 km/h in service), Scharfenberg couplers, ABDk + Bk after 1956, 24 first and 80 second class seats and 21 folding seats; units 279, 281, 295 and 299 painted yellow from about 1970.
