@@ -1,7 +1,7 @@
 # The Netherlands' trains
 
 **Covers** - the twenty Dutch designs of the eight-country plan: the Mat '46 and Mat '54 "Hondekop", the Plan V, the DE-I "Blauwe Engel", the ICM "Koploper", the VIRM and DDZ, the SGM, SLT, SNG and ICNG, NS's FLIRT and the Fyra V250; the 1600 / 1700, 1100, 1300, 1200 and 2200 locomotives; the 3700 steam engine; the ICR coach. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `assets/ns-*/`
+**Code** - `generator/nlUnits.ts` (`NL_UNITS`, `nsLivery`, the units' registry), `generator/nlLocos.ts` (`NL_LOCOS`, the locomotives' registry), one module per vehicle: `generator/nlMat46.ts`, `nlMat54.ts`, `nlPlanV.ts` (`nlPlanVFace.ts`, `nlPlanVCar.ts`), `nlDe1.ts`, `nlIcm.ts`, `nlVirm.ts` (`nlVirmNose.ts`, `nlVirmCar.ts`), `nlDdz.ts`, `nlSgm.ts`, `nlSlt.ts`, `nlSng.ts`, `nlSngFace.ts`, `nlSngCar.ts`, `nlIcng.ts`, `nlIcngFace.ts`, `nlIcngCar.ts`, `nlFlirt.ts` (`nlFlirtNose.ts`, `nlFlirtCar.ts`), `nlV250.ts` (`nlV250Nose.ts`, `nlV250Car.ts`), `nl1700.ts`, `nl1100.ts`, `ns1100Body.ts`, `ns1100Under.ts`, `nl1300.ts`, `nl1200.ts`, `nl1200Nose.ts`, `nl1200Under.ts`, `nl2200.ts`, `nl3700.ts`, `nlIcrCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/loneJacobsCars.test.ts`, `test/seriesCabFace.test.ts`, `test/face-ns-sng.test.ts`, `test/face-ns-icng.test.ts`, `test/face-ns-virm.test.ts`, `test/face-ns-1200.test.ts`, `test/face-ns-plan-v.test.ts`, `test/face-ns-mat46.test.ts`, `assets/ns-*/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [germany-trains.md](germany-trains.md) (the same pass for Germany), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md)
 
 Every design is filed under the Netherlands (`generator/factTable.ts`).
@@ -20,7 +20,7 @@ Every design is filed under the Netherlands (`generator/factTable.ts`).
 | `proc-vehicle-ns-sgm` | NS SGM Sprinter | series, cab face, centre coupler (`nlSgm.ts`) | `unit`, `cars` 2 - 3, `livery` (`yellowGrey`, `sprinter`) | 26.1 / 26.5 m cars; 1,280 kW a unit; 125 km/h |
 | `proc-vehicle-ns-slt` | NS SLT | series, cab face, Jacobs (`nlSlt.ts`) | `unit`, `cars` 2 - 6 | end car 19.09 m, intermediate 15.59 m (69.36 / 100.54 m); 160 km/h |
 | `proc-vehicle-ns-sng` | NS SNG | series, cab face, Jacobs (`nlSng.ts`) | `unit`, `cars` 2 - 4 | end 21.68 m, middle 16.2 m (59.56 / 75.76 m); 160 km/h |
-| `proc-vehicle-ns-icng` | NS ICNG | series, cab face, Jacobs (`nlIcng.ts`) | `unit`, `cars` 2 - 8 | end 24.45 m, intermediate 19.85 m, 4.2 m high; 200 km/h |
+| `proc-vehicle-ns-icng` | NS ICNG | series, cab face, Jacobs (`nlIcng.ts`) | `unit`, `cars` 2 - 8 | end 24.45 m, intermediate 19.85 m, 4.05 m high; 200 km/h |
 | `proc-vehicle-ns-flirt` | NS Flirt | series, own cab and cars, Jacobs (`nlFlirt.ts`) | `unit`, `cars` 2 - 4, `livery` (`sprinter`) | Bo'(2)'(2)'Bo', end 22.85 m, middle 17.5 m (63.2 / 80.7 m); 160 km/h |
 | `proc-vehicle-ns-v250` | Fyra V250 | series, own nose and cars (`nlV250.ts`) | `unit`, `cars` 2 - 8 | 26.95 / 24.5 m (200.9 m for eight); 250 km/h |
 | `proc-vehicle-ns-1700` | NS 1600 / 1700 | box locomotive, own profile (`nl1700.ts`) | `livery` (`yellowGrey`, `railion`) | B'B', 17.64 m, bogies 9.694 m apart, 4,540 kW, 160 km/h |
@@ -51,16 +51,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
 
 ### Units
 
-- **Mat '46** (`nlMat46.ts`). Museum unit 273 (head-on, both ends, side-on at the Jacobs
-  bogie) and an NS archive photograph of a yellow unit side-on. Two cars of 22.35 m on three
-  bogies, Bo'2'Bo': a motor bogie 3.9 m behind each tip and a Jacobs bogie under the joint.
-  The Muizenneus is an upright rounded face under the silver dome: the five front panes each
-  in their own rounded silver frame with 0.1 m green pillars, the outer ones leaning; the
-  headlamps in wide silver rings, two small lamps in the red band, the tall silver apron with
-  the Scharfenberg head in front of it. The ABDk leads (luggage double door, toilet window),
-  the Bk trails; rounded silver-framed windows (`windowCornerR`). A diamond pantograph over
-  each cab, the leading one raised. `yellowGrey` was carried only by 279, 281, 295 and 299.
-  Deviations: no drop-light bars, and in yellow the luggage door is grey (one paint for all doors).
+- **Mat '46** (`nlMat46.ts`, face `nlMat46Face.ts`, cars `nlMat46Car.ts`). Measured with cameras solved together
+  for five photographs of museum unit 273; the yellow 279 from an NS archive side view. Two cars of 22.35 m on
+  Bo'2'Bo', the Jacobs bogie under the joint. The nose is one round sweep in plan to the cab door with seven slanted
+  panes, a dome still rising to 3.96 m 3 m behind the tip, the diamond on two streamlined humps, a silver skirt curving in
+  between the bogie arches and a bowl round the Scharfenberg coupler. The ABDk leads, pantograph raised; the Bk trails.
+  Deviations: the photographs' ratio gives a body about 2.6 m wide, the model keeps 2.94 m (heights, lengths and
+  places along the car as measured); all double doors one width; 279's front lamp panels are known side-on only.
 - **Mat '54 Hondekop** (`nlMat54.ts`). Measured on the side-on works photograph of BDk 790 and
   386 head-on: the closed round bonnet upright to 1.75 m, its top rising to the windscreen's
   foot 1.67 m behind the tip, the raked three-pane windscreen to 3.41 m, the dark cap with two
@@ -124,13 +121,13 @@ other design byte-identical (hash-checked): the series kit's `windowCornerR`,
   behind it. End cars 21.68 m, intermediate cars 16.2 m on Jacobs bogies; the white band over the
   yellow line, both stepping up over every bogie; a pantograph over each end car's inner end.
   Simplified: both ends of the three-car unit carry first class. Guessed: the covers on the roof's top.
-- **ICNG** (`nlIcng.ts`). Measured on 3146 side-on: the lower front upright round the rounded
-  coupler opening, the black teardrop lamp housings on its corners, the windscreen raked about
-  45 degrees in a thin black frame, the yellow cap reaching the crown 2.4 m back. The blue
-  window band (#2340a0) rising and fading to black over the cab door, the NS logo on the nose
-  sides. End cars 24.45 m, intermediate 19.85 m on Jacobs bogies. Deviations: the coupled
-  joint with two bogies is drawn as a Jacobs joint, and every intermediate car takes the
-  two-door layout (eight doors a side over five cars, six on the real unit).
+- **ICNG** (`nlIcng.ts`, the cab `nlIcngFace.ts`, the cars `nlIcngCar.ts`; `test/face-ns-icng.test.ts`).
+  Measured with cameras fitted to 3110, 3114, 3137, 3146 and 3303: black lamp housings wrapped round the
+  corners, the wide coupler bay between them, the black round the windscreen dipping deep into the
+  yellow, the lamp in the cap, the skirt arched over the bogies. End cars 24.45 m, intermediate
+  19.85 m on Jacobs bogies; six doors a side over five cars, nine over eight; the second middle car has
+  two. Deviations: the coupled joint with two bogies is drawn as a Jacobs joint. Guessed: the covers on
+  the roof's top and the Jacobs cars' windows.
 - **NS FLIRT** (`nlFlirt.ts`, the cab `nlFlirtNose.ts`, the cars `nlFlirtCar.ts`; `test/face-ns-flirt.test.ts`).
   Measured with cameras fitted together to five photographs: the low windscreen coming to a point, the yellow
   hanging under it in a bow and climbing the pillars, slanting lamp units in dark grey corners, ribbed crash

@@ -298,7 +298,7 @@ export interface ShinkansenSeries {
   bufferHeadShape?: "round" | "rect";
   /** With buffers at the cab ends: the buffer heads' (the coupling plane's) distance ahead of the face's tip (default 0.65): the Talgo III's short buffers close to its apron. */
   bufferGap?: number;
-  /** No kit coupler at the cab ends: the cab face's own fittings draw it (the London 1938 stock's); the coupling planes and the joints stay. */
+  /** No kit coupler at the cab ends: the cab face's own fittings draw it (the London 1938 stock's, the Himmelstreppe's); the coupling planes and the joints stay. */
   ownCabCoupler?: true;
   /** The roof arc's segments (default 8). */
   arc?: number;

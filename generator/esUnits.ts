@@ -17,7 +17,7 @@ import { S130, s130Series } from "./esS130.ts";
 import { R446, r446Game } from "./es446.ts";
 import { CIVIA } from "./esCivia.ts";
 import { r440Game, R440, R440_PARAMS, renfe440, renfe440Lod } from "./es440.ts";
-import { R592 } from "./es592.ts";
+import { R592, r592Series } from "./es592.ts";
 import { S109 } from "./esIryoS109.ts";
 
 export { renfeS100, renfeS100Lod, S100 };
@@ -45,8 +45,8 @@ export function renfeCivia(v?: ParamValues): MeshBuilder { return buildSeries(CI
 export function renfeCiviaLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CIVIA, P.civia, v); }
 export function renfe446(v?: ParamValues): MeshBuilder { return buildSeries(R446, P.r446, v); }
 export function renfe446Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(R446, P.r446, v); }
-export function renfe592(v?: ParamValues): MeshBuilder { return buildSeries(R592, P.r592, v); }
-export function renfe592Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(R592, P.r592, v); }
+export function renfe592(v?: ParamValues): MeshBuilder { return buildSeries(r592Series(v), P.r592, v); }
+export function renfe592Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(r592Series(v), P.r592, v); }
 export function iryoS109(v?: ParamValues): MeshBuilder { return buildSeries(S109, P.s109, v); }
 export function iryoS109Lod(v?: ParamValues): MeshBuilder { return buildSeriesLod(S109, P.s109, v); }
 
