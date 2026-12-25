@@ -1107,6 +1107,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-sncf-bb22200": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the broken-nose cab with its crease, big windscreens, paired round lamps, a full roof and new running gear." },
   ],
+  "proc-vehicle-sncf-bb9200": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with its curved ribbon and round disc, thin window posts, the Capitole's corner glass and red skirt." },
+  ],
   "proc-vehicle-sncf-regio2n": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild a smooth nose with a dark windscreen surround, almond lamps and open coupler, clean paint blocks and both window decks." },
   ],
