@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs*.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-js.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -365,41 +365,22 @@ the last SY built.
 
 ## The CR JS's body
 
-`generator/cnJs.ts` states the engine and tender `LocoSpec` on the steam kit (like the DR 52,
-[world-steam.md](world-steam.md)), matched to the photographs in `assets/cr-js/` and drawn as
-JS 6500 (Datong 1981-86 batch). Its `WORLD_STEAM` row gives only the title and the table's measures.
+`generator/cnJs*.ts` (engine, tender, parts) draw JS 6500 (Datong 1981-86 batch) on the steam kit
+([world-steam.md](world-steam.md)), measured through cameras fitted to five photographs of `assets/cr-js/`.
+Its `WORLD_STEAM` row gives only the title and the table's measures.
 
-- **Size.** 23.37 m over the couplers with the tender (engine 14.0 m to its drawbar, tender 9.37 m);
-  axles from the front coupler face at 1.55 (pony truck, 0.84 m), 4.25 - 8.669 (four 1.37 m drivers
-  1.473 m apart) and 11.742 m (trailing truck, 1.12 m): 10.192 m engine wheelbase, 20.487 m with the
-  tender, as published. The pony-to-driver spacing and the tender's bogies (1.85 m wheelbase, 4.75 m
-  apart) come from a projective fit over the axles of JS 8010's side-on photograph. 4.71 m high,
-  the cab 3.1 m wide.
-- **Boiler and casing.** The boiler on 3.0 m, 0.98 m radius; no separate chimney or domes: the
-  skyline casing covers them - the Worthington feed-water heater's tall box (0.96 m wide, 4.71 m)
-  from the smokebox front to 4.0 m with its louvres and the red star on its front, sloping down to
-  the lower casing (4.36 m) over the sand dome, which slopes onto the boiler at 7.9 m; the chimney's
-  mouth is a ring in the casing's top. Safety valves behind the casing and before the cab.
-- **No smoke deflectors** - the class had none as built (a few engines were fitted with small ones
-  later); this is what tells it from the QJ besides its four drivers, and its casing, front board,
-  long front steps and bogie tender from the smaller SY.
-- **Front.** The red pilot beam with a knuckle coupler and the red slatted pilot under it, the red
-  board on the deck with the white CR emblem, the headlamp above the smokebox door's centre with
-  its white rim and the red "6500" plate under it, white handrails from the deck up beside the
-  smokebox and along the boiler.
-- **Running board and gear.** On 2.3 m with a white edge, sloping from the deck at 1.1 m up to 2.05 m;
-  cylinders over the pony truck with large round steam chests (the kit's `cylinderDressing`), Boxpok
-  drivers in red with white tyres, the main rods on the third driver; the air and feed pumps beside
-  the smokebox, red-ringed reservoirs over the drivers, red air pipes along the boiler.
-- **Cab.** Three side windows over "JS 6500" in white, the open entrance behind them with white
-  grab rails, two front windows outboard of the firebox, a round roof with a vent.
-- **Tender.** The tank on red sole bars, 3.0 m wide, its front half raised to 4.3 m round the coal and
-  the rear at 4.08 m; the CR emblem on its sides, the rear ladder and headlamp, an open underframe
-  (centre sill, bolsters) over two cast two-axle bogies with black disc wheels and white tyres.
-- **Distant model.** The casing as two prisms (heater box and lower casing), the tank as two prisms
-  and the red sole bars; the engine's LOD uses 96 of its 100 triangles, so the pilot's red is left out.
-- **Not drawn.** The bureau characters on the board and tender sides, the builder's plates' text,
-  the second headlamp of some 8000-series engines, the mechanical stoker, brake rigging.
+- **Size.** 23.37 m over the couplers (engine 14.0 m to its drawbar, tender 9.37 m), 4.71 m high; axles at 1.55,
+  4.35 - 8.769 (1.473 m apart) and 11.742 m: 10.192 m engine wheelbase, 20.487 m with the tender, as published.
+- **Front.** The smokebox front 1.3 m back: bolts round the rim, two hinges at the left, the dished ring and dogged
+  door; the headlamp with its peak, the "6500" plate clear below it; the red board with the emblem and bureau, the
+  beam, and the pilot's bars curving out from two ribbed cheeks.
+- **Above the board.** No deflectors (the class had none as built) and no dome: a skyline casing, an open trough round
+  the chimney, then a long sloping cover; valves, sand, feed and steam pipes, bands and white rails.
+- **Below it.** Stairs, cylinder casings under round valve chests, pierced red disc drivers, reservoirs, and behind the
+  drivers the firebox side, ash pan, injector and pipes down to the trailing truck.
+- **Tender.** Flat sides, 3.7 m high round the coal, curving down to a 3.38 m deck; red sole bars, two sprung bogies.
+- **Distant model.** Trough, casing, firebox and tank as prisms, the red sole bars; the pilot's red is left out.
+- **Guessed.** The right side of 6500 and its pumps follow JS 8401 and 8419; the tender's deck fittings and rear lamp.
 
 ## The 25-series coach's body
 

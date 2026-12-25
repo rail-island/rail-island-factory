@@ -15,6 +15,7 @@ const REDRAWN = [
   "cd-749",
   "ns-1100",
   "cr-qj",
+  "cr-js",
   "cr-df4",
   "kpev-p8",
   "renfe-446",
