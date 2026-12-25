@@ -143,47 +143,10 @@ car (`leadCar`); a train is the power car, `cars` - 2 coaches and the driving tr
 
 ## The DJJ2 China Star's body
 
-`generator/cnChinaStar.ts`, matched to the photographs and the two side drawings in `assets/cr-china-star/`
-(SOURCES.md: power cars 0001A and 0001B, preserved at Shenyang and at the China Railway Museum; the set new
-and in service at Shenyangbei, 2006). The DJJ2 is a power-car train, two Bo-Bo power cars at the ends of nine
-25DT trailers. On the series kit the end car is the power car (`endSides`, `endPantograph: true`, as the Renfe
-S-100's) and the intermediate car a trailer, each on its own two bogies; a train is a power car, `cars` - 2
-trailers and the power car turned. Unit values `endCar` "Power car" (the default), `middleCar` "Coach",
-`train` "Full train", 3 - 8 cars (default 4; the record run had five, the full set eleven). One livery, so no
-`livery` parameter.
-
-- **Size.** Power car 21.7 m over the couplers (published), trailer 26.6 m (25.5 m body); 3.2 m wide (the
-  trailers' 3.3 m drum section narrowed to the Shinkansen gauge); roof 3.95 m, shoulder 3.4 m (the drawing
-  scaled to 21.7 m, 15.2 px/m).
-- **Nose** (the "platypus" head, `CHINA_STAR_FACE`, 5.5 m published). One smooth convex centre line: the
-  bill's rounded tip 0.95 m up over the teal foot (its bottom 0.3 m up, 0.42 m back), the bill rounding over
-  at 1.5 m into the hood rising evenly at about 33 degrees to the windscreen's foot (2.5 m, 2.45 m back), the
-  windscreen to 3.45 m (4.1 m back), the canopy rounding over to the roof at the join. In plan the bill is
-  round (corner radius 1.3 - 1.35 m, swept back 1.8 - 1.9 m), the face hardly bowed (bulge at most 0.06 m),
-  so that its section is one smooth curve; a steeper bow against the round corners made a crease and lobes.
-  No coupler bulb: the bill's movable cover is only a flush thin seam arching over it, split down its middle.
-- **Face paint.** The teal foot under the bill, its top edge rising from the bill's lower seam (0.66 m) back
-  along the flanks to the side band's top (1.4 m) at the join; the blue round the windscreen and over the
-  canopy, dipping in a tongue under the windscreen round the centre lamp, its edge on the flanks rising back
-  to the side's blue band (3.25 m); a grey visor over the windscreen; three dark lamp housings - the two eyes
-  on the hood's flanks (1.8 - 2.03 m) and the centre one in the tongue - and the light grey grille panel
-  under it. The windscreen one wide pane (2.24 m, 2.55 - 3.35 m) with two wipers.
-- **Power car.** The cab side window an upright pane 5.6 - 6.2 m behind the tip, the red number DJJ2 0001B
-  under it, the crew door 7.2 - 8.0 m, "CHINA STAR" with the orange swoosh at 10.6 m (the Chinese
-  characters and the blue C of the logo not drawn); louvre panels along both roof slopes, the
-  disconnector and roof line ahead of the pantograph; one single-arm pantograph (Stemmann DSA380) 17.6 m
-  behind the tip over the rear bogie, raised on both power cars (each feeds itself); Bo-Bo bogies 6.35 m
-  and 17.65 m behind the tip (11.3 m apart) on 1.25 m wheels, 3.0 m wheelbase (`endCarRunningGear`); the
-  skirt open over the leading bogie, whose front wheels stand under the nose (`wheelCut`).
-- **Trailer** (the Sifang RZ2 25DT drawing). A plug door at each end, ten 1.6 m windows 1.9 m apart
-  (1.95 - 2.75 m) and the dark panel of the toilets at the rear; bogies 18 m apart on 0.915 m wheels; the
-  first-class, bar and Changchun aluminium cars are drawn alike.
-- **Livery.** Ivory white; teal (#16848f) to 1.4 m on every car; blue (#6f86cf, between the faded museum
-  lavender and the brighter blue of the set when new) from 3.25 m over the roof.
-- **Game figures.** Power car 78 t (zh Wikipedia; 84 t in another source), 4,800 kW, 270 km/h; trailer 48 t
-  (estimated); a train its cars added up, 9,600 kW. Seats: 80 a trailer (726 in nine).
-- **Not drawn.** The Chinese characters of the logo, the trailers' own numbers (the kit's number would fall
-  on the window row), the bar car's and the first-class cars' differences.
+`generator/cnChinaStar.ts` (paint, formation: the power car as the end car at both ends, a 25DT trailer between), `cnChinaStarNose.ts` (nose to 6.6 m back), `cnChinaStarCar.ts` (sides, roofs, skirts, bogies) and `cnChinaStarMarks.ts` (the emblem); the measurements stand in the modules.
+Measured with cameras fitted together to seven photographs in `assets/cr-china-star/` (power cars 0001A and 0001B); the 3.29 m real width is drawn 3.2 m. The nose is a chart cut along its paint (`noseChart.ts`), the kit's cab face stays open behind it.
+**Marks**: the flat bill with its arched cap seam over a flared teal lip; one windscreen in a broad dark grey surround; the blue ending in one smooth bowl; almond lamp covers; the emblem with its characters; the trailers' black window ribbon and oval door windows.
+**Differs**: the crowns are grey as in service (seen in one photograph from above); every trailer is RZ1 110978; the bogies, partly the roof line and the 48 t trailer are estimates. Seats: 80 a trailer (726 in nine). Test: `test/face-cr-china-star.test.ts`.
 
 ## The CRH380AM
 
