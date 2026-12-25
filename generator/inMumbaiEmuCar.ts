@@ -116,7 +116,7 @@ function at3(b: SliceBody, X: At, s: number, d: number, y: number, k: number): V
 function doorways(m: MeshBuilder, b: SliceBody, X: At, doors: readonly number[], scheme: MumbaiScheme): void {
   for (const s of [1, -1]) for (const d of doors) {
     const [a, e] = [d - DOOR_W / 2, d + DOOR_W / 2];
-    if (scheme === "std") m.rod("pole", at3(b, X, s, d, DOOR[0], 0.035), at3(b, X, s, d, DOOR[1] - 0.02, 0.035), 0.02, 6);
+    if (scheme === "std") m.rod("pole", at3(b, X, s, d, DOOR[0], 0.012), at3(b, X, s, d, DOOR[1] - 0.02, 0.012), 0.016, 6);
     sidePanel(m, b, X, s, scheme === "std" ? "floorG" : "white", a - 0.02, e + 0.02, DOOR[0] - 0.045, DOOR[0], 0.02, 0.05);
     // the pair of upright bars painted beside every doorway: a compartment's mark
     for (const [p, q] of [[a - 0.24, a - 0.13], [e + 0.13, e + 0.24]] as const) {
@@ -187,8 +187,8 @@ function crewDoor(m: MeshBuilder, b: SliceBody, X: At, scheme: MumbaiScheme): vo
     }
     m.scope("handrails", () => {
       for (const d of [a + 0.01, e + 0.01]) {
-        const pts = [at3(b, X, s, d, 1.42, 0), at3(b, X, s, d, 1.46, 0.06), at3(b, X, s, d, 2.54, 0.06), at3(b, X, s, d, 2.58, 0)];
-        for (let i = 0; i + 1 < pts.length; i++) m.rod(scheme === "std" ? "railWhite" : "pole", pts[i]!, pts[i + 1]!, 0.014, 4);
+        const pts = [at3(b, X, s, d, 1.42, 0), at3(b, X, s, d, 1.46, 0.018), at3(b, X, s, d, 2.54, 0.018), at3(b, X, s, d, 2.58, 0)];
+        for (let i = 0; i + 1 < pts.length; i++) m.rod(scheme === "std" ? "railWhite" : "pole", pts[i]!, pts[i + 1]!, 0.01, 4);
       }
     });
     m.scope("ladder", () => {

@@ -89,6 +89,8 @@ describe("Mumbai suburban EMU, the fronts", () => {
       expect(m.exteriorTriangleCount()).toBeLessThanOrEqual(16_000 * cars);
       expect(findCoplanarOverlaps(toGlb(ID, m)), `${livery} ${unit}`).toEqual([]);
     }
+    // nothing on the sides past the loading gauge: the handrails and the doorways' poles once stood 3.37 m wide
+    for (const from of [std, alt]) { const all = box("", from); expect(all.max[2]! - all.min[2]!).toBeLessThanOrEqual(3.3); }
     for (const from of [std, alt]) for (const part of ["body/", "cab-face/skin", "headlamps", "cattle-guard", "front-gear", "running-gear"]) {
       const all = box(part, from);
       expect(all.max[2]! + all.min[2]!, part).toBeCloseTo(0, 3);
