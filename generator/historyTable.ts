@@ -740,6 +740,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-metro-81-71": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with the masks, lamps, emblems, mirrors and numbers of the Prague and Budapest cars kept apart." },
   ],
+  "proc-vehicle-mgb-hge442": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the HGe 4/4 II with rectangular lamps, front cables, a deep grey plough and the large number 105." },
+  ],
   "proc-vehicle-mil-mi8": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its blunt framed nose, deep cabin with clamshell doors, stepped engine housing and five-blade head." },
   ],
