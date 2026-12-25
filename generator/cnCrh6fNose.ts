@@ -9,6 +9,8 @@
 // line). The skirt is a chart of t along its plan - 0 its front's middle, d itself from 1.5 m back -
 // and v down it: 0 the white side's foot, 1 the ledge (the front plate's top edge), 2 its lower edge.
 // The paint is given as places [d, height] on the sides and [d, half width] on the crown.
+// The CRH6A (cnCrh6aNose.ts) has the same nose, checked by laying this one on its photographs: it takes the
+// surface, the canopy, the cab's window and door and the skirt from here and brings its own paint and seam.
 
 import type { Vec3 } from "./meshCore.ts";
 import type { Pt } from "./sliceLoft.ts";
@@ -39,8 +41,8 @@ const CREST: readonly Pt[] = [[0, 2], [0.5, 2.08], [0.75, 1.98], [1, 2.15], [1.3
 const BELLY: readonly Pt[] = [[0, 2], [0.5, 2.05], [0.66, 1.92], [0.92, 1.75], [1.25, 1.75], [1.42, 1.92], [1.55, 2.15], [2, 3], [JOIN, 3]];
 
 /** The hull at (u, d): the height and the real half width. */
-function hull(u: number, d: number): Pt {
-  const w = HALF(d), lean = LEAN(d);
+function hull(u: number, d: number, lean: number): Pt {
+  const w = HALF(d);
   if (u <= 1) {
     const a = (u * Math.PI) / 2, q = 2 / edgeAt(CREST, d), y0 = SHOULDER(d);
     return [y0 + (TOP(d) - y0) * Math.max(0, Math.cos(a)) ** q, w * lean * Math.max(0, Math.sin(a)) ** q];
@@ -52,33 +54,25 @@ function hull(u: number, d: number): Pt {
   const cy = y - (y - LOW(d)) * Math.max(0, Math.sin(a)) ** n, cz = w * Math.max(0, Math.cos(a)) ** n, k = Math.max(0, Math.min(1, (d - 2.6) / 1.4)), b = k * k * (3 - 2 * k);
   return [cy + (y - (y - BODY.A) * (u - 2) - cy) * b, cz + (w - (w - W * BODY.wa) * (u - 2) - cz) * b];
 }
-const hullAt = (u: number, d: number): Vec3 => { const p = hull(Math.min(3, u), d); return [d, p[0], p[1] * KZ]; };
 
-const HULL_ROWS: readonly number[] = [0, 0.012, 0.045, 0.1, 0.18, 0.28, 0.4, 0.55, 0.72, 0.92, 1.1, 1.25, 1.33, 1.42, 1.55, 1.8, 2.1, 2.4, 2.7, 3.05, 3.45, 3.95, 4.6, JOIN];
-const HULL_COLS: readonly number[] = [0, 0.125, 0.25, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.5, 2, 2.25, 2.5, 2.75, 3];
+export const HULL_ROWS: readonly number[] = [0, 0.012, 0.045, 0.1, 0.18, 0.28, 0.4, 0.55, 0.72, 0.92, 1.1, 1.25, 1.33, 1.42, 1.55, 1.8, 2.1, 2.4, 2.7, 3.05, 3.45, 3.95, 4.6, JOIN];
+export const HULL_COLS: readonly number[] = [0, 0.125, 0.25, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.75, 0.875, 1, 1.5, 2, 2.25, 2.5, 2.75, 3];
 
-/** The hull's height (k 0) or half width (k 1) at (u, d) as its flat facets stand between two rows. */
-function facet(k: 0 | 1, u: number, d: number): number {
-  let i = 0, j = 0;
-  while (i + 2 < HULL_ROWS.length && HULL_ROWS[i + 1]! < d) i++;
-  while (j + 2 < HULL_COLS.length && HULL_COLS[j + 1]! < u) j++;
-  const d0 = HULL_ROWS[i]!, d1 = HULL_ROWS[i + 1]!, u0 = HULL_COLS[j]!, u1 = HULL_COLS[j + 1]!, a = (d - d0) / (d1 - d0), b = (u - u0) / (u1 - u0);
-  const p = hull(u0, d0)[k], q = hull(u1, d0)[k], v = hull(u1, d1)[k], w = hull(u0, d1)[k];
-  // the cell's two triangles meet on its diagonal
-  return b >= a ? p + b * (q - p) + a * (v - q) : p + a * (w - p) + b * (v - w);
-}
-/** The chart place of a point on the side at d, given by its height. */
-export function sidePlace(d: number, y: number): Pt {
-  let a = 0, b = 3;
-  for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (facet(0, c, d) > y) a = c; else b = c; }
-  return [(a + b) / 2, d];
-}
-/** The chart place of a point on the crown at d, given by its half width (negative past the centre line). */
-function crownPlace(d: number, z: number): Pt {
-  if (z <= 0) return [z, d];
-  let a = 0, b = 1;
-  for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (facet(1, c, d) < z) a = c; else b = c; }
-  return [(a + b) / 2, d];
+/** The hull as a mesh of rows (d) and columns (u), and where the photographs' places stand on its flat facets. */
+export interface NoseSurface {
+  rows: readonly number[];
+  cols: readonly number[];
+  at: (u: number, d: number) => Vec3;
+  /** The hull's height (k 0) or half width (k 1) at (u, d) as its flat facets stand between two rows. */
+  facet: (k: 0 | 1, u: number, d: number) => number;
+  sidePlace: (d: number, y: number) => Pt;
+  crownPlace: (d: number, z: number) => Pt;
+  laid: (pts: readonly Pt[], closed?: boolean) => Pt[];
+  onSide: (pts: readonly Pt[]) => Pt[];
+  onCrown: (pts: readonly Pt[], step?: number) => Pt[];
+  outlined: (mat: string, pts: readonly Pt[], w: number) => Field[];
+  ribbon: (mat: string, a: readonly Pt[], b: readonly Pt[]) => Field;
+  disc: (d: number, z: number, r: number, n?: number) => Pt[];
 }
 /** An outline's points with more between them, no two further apart than `step`: a straight line follows the facets. */
 function dense(pts: readonly Pt[], step = 0.16, closed = true): Pt[] {
@@ -90,24 +84,71 @@ function dense(pts: readonly Pt[], step = 0.16, closed = true): Pt[] {
   if (!closed) out.push(pts[pts.length - 1]!);
   return out;
 }
-/** A line of side points [d, y] in chart places, with a point more wherever the flat facets would bend it by 5 mm. */
-function laid(pts: readonly Pt[], closed = true): Pt[] {
-  const out: Pt[] = [];
-  const run = (p: Pt, a: Pt, q: Pt, b: Pt, depth: number): void => {
-    let bent = 0;
-    for (const t of [0.25, 0.5, 0.75]) bent = Math.max(bent, Math.abs(facet(0, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) - p[1] - (q[1] - p[1]) * t));
-    if (bent < 0.005 || depth === 0) { out.push(a); return; }
-    const m: Pt = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], c = sidePlace(m[0], m[1]);
-    run(p, a, m, c, depth - 1);
-    run(m, c, q, b, depth - 1);
-  };
-  const n = pts.length, at = pts.map((p) => sidePlace(p[0], p[1]));
-  for (let i = 0; i < (closed ? n : n - 1); i++) run(pts[i]!, at[i]!, pts[(i + 1) % n]!, at[(i + 1) % n]!, 5);
-  if (!closed) out.push(at[n - 1]!);
-  return out;
+/** The hull's surface on its own mesh; `lean` the shoulder's half width over the widest (the CRH6A's cover has none of the CRH6F's small step). */
+export function noseSurface(rows: readonly number[], cols: readonly number[], lean: (d: number) => number): NoseSurface {
+  const at = (u: number, d: number): Vec3 => { const p = hull(Math.min(3, u), d, lean(d)); return [d, p[0], p[1] * KZ]; };
+  /** The hull's height (k 0) or half width (k 1) at (u, d) as its flat facets stand between two rows. */
+  function facet(k: 0 | 1, u: number, d: number): number {
+    let i = 0, j = 0;
+    while (i + 2 < rows.length && rows[i + 1]! < d) i++;
+    while (j + 2 < cols.length && cols[j + 1]! < u) j++;
+    const d0 = rows[i]!, d1 = rows[i + 1]!, u0 = cols[j]!, u1 = cols[j + 1]!, a = (d - d0) / (d1 - d0), b = (u - u0) / (u1 - u0);
+    const p = hull(u0, d0, lean(d0))[k], q = hull(u1, d0, lean(d0))[k], v = hull(u1, d1, lean(d1))[k], w = hull(u0, d1, lean(d1))[k];
+    // the cell's two triangles meet on its diagonal
+    return b >= a ? p + b * (q - p) + a * (v - q) : p + a * (w - p) + b * (v - w);
+  }
+  /** The chart place of a point on the side at d, given by its height. */
+  function sidePlace(d: number, y: number): Pt {
+    let a = 0, b = 3;
+    for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (facet(0, c, d) > y) a = c; else b = c; }
+    return [(a + b) / 2, d];
+  }
+  /** The chart place of a point on the crown at d, given by its half width (negative past the centre line). */
+  function crownPlace(d: number, z: number): Pt {
+    if (z <= 0) return [z, d];
+    let a = 0, b = 1;
+    for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (facet(1, c, d) < z) a = c; else b = c; }
+    return [(a + b) / 2, d];
+  }
+  /** A line of side points [d, y] in chart places, with a point more wherever the flat facets would bend it by 5 mm. */
+  function laid(pts: readonly Pt[], closed = true): Pt[] {
+    const out: Pt[] = [];
+    const run = (p: Pt, a: Pt, q: Pt, b: Pt, depth: number): void => {
+      let bent = 0;
+      for (const t of [0.25, 0.5, 0.75]) bent = Math.max(bent, Math.abs(facet(0, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) - p[1] - (q[1] - p[1]) * t));
+      if (bent < 0.005 || depth === 0) { out.push(a); return; }
+      const m: Pt = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], c = sidePlace(m[0], m[1]);
+      run(p, a, m, c, depth - 1);
+      run(m, c, q, b, depth - 1);
+    };
+    const n = pts.length, at = pts.map((p) => sidePlace(p[0], p[1]));
+    for (let i = 0; i < (closed ? n : n - 1); i++) run(pts[i]!, at[i]!, pts[(i + 1) % n]!, at[(i + 1) % n]!, 5);
+    if (!closed) out.push(at[n - 1]!);
+    return out;
+  }
+  const onSide = (pts: readonly Pt[]): Pt[] => laid(pts);
+  const onCrown = (pts: readonly Pt[], step = 0.2): Pt[] => dense(pts, step).map((p) => crownPlace(p[0], p[1]));
+
+  /** A closed outline drawn as a line w wide, piece by piece, each piece in chart places. */
+  function outlined(mat: string, pts: readonly Pt[], w: number): Field[] {
+    const n = pts.length, at = (i: number, k: number): Pt => {
+      const p = pts[(i + n - 1) % n]!, q = pts[i % n]!, r = pts[(i + 1) % n]!;
+      const a: Pt = [q[0] - p[0], q[1] - p[1]], b: Pt = [r[0] - q[0], r[1] - q[1]], la = Math.hypot(a[0], a[1]), lb = Math.hypot(b[0], b[1]);
+      const x = a[1] / la + b[1] / lb, y = -a[0] / la - b[0] / lb, l = (x * x + y * y) / 2 || 1;
+      return [q[0] + (x / l) * k, q[1] + (y / l) * k];
+    };
+    return pts.map((_, i): Field => ({ mat, outline: onSide([at(i, w / 2), at(i + 1, w / 2), at(i + 1, -w / 2), at(i, -w / 2)]) }));
+  }
+  /** A ribbon between two edges [d, y] running the same way: one field for each stretch. */
+  const ribbon = (mat: string, a: readonly Pt[], b: readonly Pt[]): Field => ({ mat, outline: [...laid(a, false), ...laid([...b].reverse(), false)] });
+
+  /** A round lamp on the crown, r across the nose's slope. */
+  const disc = (d: number, z: number, r: number, n = 8): Pt[] => Array.from({ length: n }, (_, i): Pt => { const a = ((i + 0.5) / n) * 2 * Math.PI; return crownPlace(d + Math.sin(a) * r * 0.7, z + Math.cos(a) * r); });
+  return { rows, cols, at, facet, sidePlace, crownPlace, laid, onSide, onCrown, outlined, ribbon, disc };
 }
-const onSide = (pts: readonly Pt[]): Pt[] => laid(pts);
-const onCrown = (pts: readonly Pt[], step = 0.2): Pt[] => dense(pts, step).map((p) => crownPlace(p[0], p[1]));
+/** The CRH6F's own. */
+const F_SURFACE = noseSurface(HULL_ROWS, HULL_COLS, LEAN);
+const facet = F_SURFACE.facet, sidePlace = F_SURFACE.sidePlace, crownPlace = F_SURFACE.crownPlace, laid = F_SURFACE.laid, onSide = F_SURFACE.onSide, onCrown = F_SURFACE.onCrown, ribbon = F_SURFACE.ribbon, disc = F_SURFACE.disc;
 
 // ---------------------------------------------------------------------------
 // the paint on the hull
@@ -134,19 +175,6 @@ function rounded([d0, d1]: Pt, [y0, y1]: Pt, r: number, n = 2): Pt[] {
     for (let i = 0; i <= n; i++) { const a = ((a0 + (90 * i) / n) * Math.PI) / 180; out.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
   return out;
 }
-/** A closed outline drawn as a line w wide, piece by piece, each piece in chart places. */
-function outlined(mat: string, pts: readonly Pt[], w: number): Field[] {
-  const n = pts.length, at = (i: number, k: number): Pt => {
-    const p = pts[(i + n - 1) % n]!, q = pts[i % n]!, r = pts[(i + 1) % n]!;
-    const a: Pt = [q[0] - p[0], q[1] - p[1]], b: Pt = [r[0] - q[0], r[1] - q[1]], la = Math.hypot(a[0], a[1]), lb = Math.hypot(b[0], b[1]);
-    const x = a[1] / la + b[1] / lb, y = -a[0] / la - b[0] / lb, l = (x * x + y * y) / 2 || 1;
-    return [q[0] + (x / l) * k, q[1] + (y / l) * k];
-  };
-  return pts.map((_, i): Field => ({ mat, outline: onSide([at(i, w / 2), at(i + 1, w / 2), at(i + 1, -w / 2), at(i, -w / 2)]) }));
-}
-/** A ribbon between two edges [d, y] running the same way: one field for each stretch. */
-const ribbon = (mat: string, a: readonly Pt[], b: readonly Pt[]): Field => ({ mat, outline: [...laid(a, false), ...laid([...b].reverse(), false)] });
-
 /** The chevrons before the window band: orange outside, blue inside, a white line between their arms and before the band. */
 const FAR: Pt = [3.77, 2.93];
 const UP_OUT: readonly Pt[] = [FAR, [3.37, 2.885], [3.07, 2.795], [2.78, 2.635], [2.6, 2.51], [2.48, 2.432]];
@@ -172,40 +200,6 @@ const coverSeam = (): Field => {
 /** The grey under the white side ahead of the skirt: from the cover's seam back, its top line rising to the skirt's. */
 const GREY: readonly Pt[] = [...laid([[0.655, 0.69], [0.79, 0.715], [0.9, 0.755], [1.13, 0.83], [1.33, 0.885], [1.6, 0.935], [2, 0.965], [2.6, 0.99], [3.4, 1.01], [3.9, 1.03]], false), [3.05, 3.9], [3.05, 1.235], ...[...COVER_SIDE].reverse().filter((p) => p[0] > 0.66).map((p) => sidePlace(p[0], p[1]))];
 
-/** A round lamp on the crown, r across the nose's slope. */
-const disc = (d: number, z: number, r: number, n = 8): Pt[] => Array.from({ length: n }, (_, i): Pt => { const a = ((i + 0.5) / n) * 2 * Math.PI; return crownPlace(d + Math.sin(a) * r * 0.7, z + Math.cos(a) * r); });
-
-const HULL_FIELDS: readonly Field[] = [
-  // six headlamps in the clear strip, the red tail lamps' line along its top
-  ...[[0.59, 0.09], [0.61, 0.265], [0.675, 0.43]].map((p): Field => ({ mat: "lampHead", outline: disc(p[0]!, p[1]!, 0.052) })),
-  { mat: "lampRed", outline: onCrown([...LENS_TOP.map((p): Pt => [p[0] - 0.012, p[1] - (p[1] > 0.5 ? 0.02 : 0)]), ...[...LENS_TOP].reverse().map((p): Pt => [p[0] - 0.035, p[1] - (p[1] > 0.5 ? 0.02 : 0)])]) },
-  { mat: "lens", outline: onCrown([...LENS_TOP, ...LENS_FOOT]) },
-  { mat: "screen", outline: onCrown(SCREEN) },
-  { mat: "strip", outline: onCrown(SCREEN_RIM) },
-  { mat: "strip", outline: [...onCrown([...LENS_TOP.map((p): Pt => [p[0] + 0.02, p[1]]), ...[...RIM_FOOT].reverse()])] },
-  { mat: "cabMask", outline: [[-0.01, JOIN], sidePlace(JOIN, 3.7), ...dense([...CANOPY].reverse().slice(1), 0.12, false).map((p) => crownPlace(p[0], p[1])), crownPlace(0.79, 0.592), [-0.01, 0.6]] },
-  { mat: "cabGlass", outline: onSide(shrink(CAB_WINDOW, 0.028)) },
-  { mat: "rubber", outline: onSide(CAB_WINDOW) },
-  // the cab door: its window in a light frame, the plate and the lock under it, its outline
-  { mat: "cabGlass", outline: onSide(rounded(DOOR_PANE, DOOR_PANE_Y, 0.08)) },
-  { mat: "frameSilver", outline: onSide(rounded([DOOR_PANE[0] - 0.03, DOOR_PANE[1] + 0.03], [DOOR_PANE_Y[0] - 0.03, DOOR_PANE_Y[1] + 0.03], 0.1)) },
-  { mat: "frameSilver", outline: onSide([[4.05, 2.07], [4.18, 2.07], [4.18, 2.2], [4.05, 2.2]]) },
-  { mat: "steel", outline: onSide([[4.05, 1.8], [4.18, 1.8], [4.18, 1.9], [4.05, 1.9]]) },
-  ...outlined("rubber", rounded(DOOR, DOOR_Y, 0.09), 0.018),
-  // the recesses behind the door's two handrails
-  ...[3.755, 4.665].map((d): Field => ({ mat: "strip", outline: onSide([[d - 0.025, 1.41], [d + 0.025, 1.41], [d + 0.025, 2.6], [d - 0.025, 2.6]]) })),
-  ...outlined("seam", rounded([1.455, 1.63], [1.22, 1.39], 0.025, 1), 0.01),
-  { mat: "seam", outline: onSide(rounded([1.575, 1.605], [1.29, 1.32], 0.01, 1)) },
-  ribbon("blue", SWOOSH_TOP, SWOOSH_MID),
-  ribbon("orange", SWOOSH_MID, SWOOSH_FOOT),
-  ribbon("orange", UP_OUT, UP_MID),
-  ribbon("blue", UP_MID, UP_IN),
-  ribbon("orange", DOWN_OUT, DOWN_MID),
-  { mat: "blue", outline: [...laid(DOWN_IN, false), ...laid([[JOIN, 1.841], [4.35, 1.841], ...[...DOWN_MID].reverse().slice(1)], false)] },
-  { mat: "band", outline: onSide(BAND) },
-  coverSeam(),
-  { mat: "skirtG", outline: GREY },
-];
 /** An outline drawn in by w on every side. */
 function shrink(pts: readonly Pt[], w: number): Pt[] {
   const n = pts.length;
@@ -216,6 +210,54 @@ function shrink(pts: readonly Pt[], w: number): Pt[] {
   });
 }
 
+/** What both trains' noses carry, on a surface: the windscreen in its rim; the canopy from the lens strip to the cab roof; the cab's side window and its door with the handrails' recesses; the small hatch low on the nose. */
+export interface NoseParts { screen: readonly Field[]; canopy: Field; cab: readonly Field[]; hatch: readonly Field[] }
+export function noseParts(f: NoseSurface): NoseParts {
+  return {
+    screen: [
+      { mat: "screen", outline: f.onCrown(SCREEN) },
+      { mat: "strip", outline: f.onCrown(SCREEN_RIM) },
+    ],
+    canopy: { mat: "cabMask", outline: [[-0.01, JOIN], f.sidePlace(JOIN, 3.7), ...dense([...CANOPY].reverse().slice(1), 0.12, false).map((p) => f.crownPlace(p[0], p[1])), f.crownPlace(0.79, 0.592), [-0.01, 0.6]] },
+    cab: [
+      { mat: "cabGlass", outline: f.onSide(shrink(CAB_WINDOW, 0.028)) },
+      { mat: "rubber", outline: f.onSide(CAB_WINDOW) },
+      // the cab door: its window in a light frame, the plate and the lock under it, its outline
+      { mat: "cabGlass", outline: f.onSide(rounded(DOOR_PANE, DOOR_PANE_Y, 0.08)) },
+      { mat: "frameSilver", outline: f.onSide(rounded([DOOR_PANE[0] - 0.03, DOOR_PANE[1] + 0.03], [DOOR_PANE_Y[0] - 0.03, DOOR_PANE_Y[1] + 0.03], 0.1)) },
+      { mat: "frameSilver", outline: f.onSide([[4.05, 2.07], [4.18, 2.07], [4.18, 2.2], [4.05, 2.2]]) },
+      { mat: "steel", outline: f.onSide([[4.05, 1.8], [4.18, 1.8], [4.18, 1.9], [4.05, 1.9]]) },
+      ...f.outlined("rubber", rounded(DOOR, DOOR_Y, 0.09), 0.018),
+      // the recesses behind the door's two handrails
+      ...[3.755, 4.665].map((d): Field => ({ mat: "strip", outline: f.onSide([[d - 0.025, 1.41], [d + 0.025, 1.41], [d + 0.025, 2.6], [d - 0.025, 2.6]]) })),
+    ],
+    hatch: [
+      ...f.outlined("seam", rounded([1.455, 1.63], [1.22, 1.39], 0.025, 1), 0.01),
+      { mat: "seam", outline: f.onSide(rounded([1.575, 1.605], [1.29, 1.32], 0.01, 1)) },
+    ],
+  };
+}
+const PARTS = noseParts(F_SURFACE);
+const HULL_FIELDS: readonly Field[] = [
+  // six headlamps in the clear strip, the red tail lamps' line along its top
+  ...[[0.59, 0.09], [0.61, 0.265], [0.675, 0.43]].map((p): Field => ({ mat: "lampHead", outline: disc(p[0]!, p[1]!, 0.052) })),
+  { mat: "lampRed", outline: onCrown([...LENS_TOP.map((p): Pt => [p[0] - 0.012, p[1] - (p[1] > 0.5 ? 0.02 : 0)]), ...[...LENS_TOP].reverse().map((p): Pt => [p[0] - 0.035, p[1] - (p[1] > 0.5 ? 0.02 : 0)])]) },
+  { mat: "lens", outline: onCrown([...LENS_TOP, ...LENS_FOOT]) },
+  ...PARTS.screen,
+  { mat: "strip", outline: [...onCrown([...LENS_TOP.map((p): Pt => [p[0] + 0.02, p[1]]), ...[...RIM_FOOT].reverse()])] },
+  PARTS.canopy,
+  ...PARTS.cab,
+  ...PARTS.hatch,
+  ribbon("blue", SWOOSH_TOP, SWOOSH_MID),
+  ribbon("orange", SWOOSH_MID, SWOOSH_FOOT),
+  ribbon("orange", UP_OUT, UP_MID),
+  ribbon("blue", UP_MID, UP_IN),
+  ribbon("orange", DOWN_OUT, DOWN_MID),
+  { mat: "blue", outline: [...laid(DOWN_IN, false), ...laid([[JOIN, 1.841], [4.35, 1.841], ...[...DOWN_MID].reverse().slice(1)], false)] },
+  { mat: "band", outline: onSide(BAND) },
+  coverSeam(),
+  { mat: "skirtG", outline: GREY },
+];
 // ---------------------------------------------------------------------------
 // the skirt
 
@@ -255,7 +297,8 @@ export const NOSE_BAY: Pt = [2.4, 6.2];
 // what stands on the surface
 
 /** The cab door's handrails and gutter, the wiper before the driver, the seam between the cover's two halves. */
-function details(m: MeshBuilder, X: At): void {
+function details(m: MeshBuilder, X: At, f: NoseSurface, split: Pt): void {
+  const { facet, sidePlace, crownPlace } = f;
   const e = Math.sign(X(0) - X(1));
   const on = (d: number, y: number, s: number, lift: number): Vec3 => { const u = sidePlace(d, y)[0], z = facet(1, u, d) * KZ; return [X(d), y, s * (z + lift)]; };
   m.scope("handrails", () => {
@@ -270,14 +313,14 @@ function details(m: MeshBuilder, X: At): void {
   });
   // two blades on one foot in the middle, standing up the glass on the driver's far side
   m.scope("wiper", () => {
-    const g = (d: number, z: number, lift: number): Vec3 => { const p = hullAt(crownPlace(d, Math.abs(z))[0], d); return [X(p[0] - lift * 0.6), p[1] + lift * 0.8, -z * e]; };
+    const g = (d: number, z: number, lift: number): Vec3 => { const p = f.at(crownPlace(d, Math.abs(z))[0], d); return [X(p[0] - lift * 0.6), p[1] + lift * 0.8, -z * e]; };
     m.rod("strip", g(0.98, 0.04, 0.03), g(1.24, 0.3, 0.05), 0.016, 5);
     m.rod("strip", g(1.24, 0.3, 0.05), g(1.55, 0.47, 0.045), 0.013, 5);
     m.rod("strip", g(1.12, 0.3, 0.02), g(1.92, 0.58, 0.02), 0.013, 4);
     m.prism("strip", ngon(8, 0.045, 0, g(0.98, 0.04, 0)[0], g(0.98, 0.04, 0)[2]), TOP(0.98) - 0.04, TOP(0.98) + 0.035);
   });
   m.scope("cover split", () => {
-    const line: Vec3[] = [...[...HULL_ROWS].filter((d) => d < 0.42).reverse().map((d): Vec3 => [d, TOP(d), 0]), ...HULL_ROWS.filter((d) => d > 0 && d < 1).map((d): Vec3 => [d, LOW(d), 0])];
+    const line: Vec3[] = [...[...f.rows].filter((d) => d < split[0]).reverse().map((d): Vec3 => [d, TOP(d), 0]), ...f.rows.filter((d) => d > 0 && d < split[1]).map((d): Vec3 => [d, LOW(d), 0])];
     for (let i = 0; i + 1 < line.length; i++) {
       const a = line[i]!, b = line[i + 1]!, t = sub(b, a), l = Math.hypot(t[0], t[1]), n: Vec3 = [t[1] / l, -t[0] / l, 0], f = n[0] > 0 ? -1 : 1;
       const p = (q: Vec3, z: number): Vec3 => [X(q[0] + n[0] * f * 0.005), q[1] + n[1] * f * 0.005, z];
@@ -293,12 +336,12 @@ function details(m: MeshBuilder, X: At): void {
   });
 }
 
-/** The nose from its tip to the join, X the place of d behind the tip; the skirt under it is drawn with the car's (cnCrh6fCar.ts). */
-export function drawCrh6fNose(m: MeshBuilder, X: At): void {
-  const chart: Chart = { rows: HULL_ROWS, cols: () => HULL_COLS, at: hullAt };
+/** The nose from its tip to the join, X the place of d behind the tip, painted with `fields`, the seam between the cover's halves within `split` [top, foot]; the skirt under it is drawn with the car's (cnCrh6fCar.ts). */
+export function drawCrh6fNose(m: MeshBuilder, X: At, f: NoseSurface = F_SURFACE, fields: readonly Field[] = HULL_FIELDS, split: Pt = [0.42, 1]): void {
+  const chart: Chart = { rows: f.rows, cols: () => f.cols, at: f.at };
   m.scope("nose", () => {
-    m.scope("hull", () => putSkin(m, X, cutSkin(chart, "white", HULL_FIELDS), WAIST));
-    details(m, X);
+    m.scope("hull", () => putSkin(m, X, cutSkin(chart, "white", fields), WAIST));
+    details(m, X, f, split);
   });
 }
 

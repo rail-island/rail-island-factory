@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3cTrain.ts`, `generator/cnCrh3cNose.ts`, `generator/cnCrh3cCar.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnCrh6aNose.ts`, `generator/cnCrh6aCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-cr-crh3c.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `test/face-cr-crh6a.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -66,8 +66,16 @@ grey lines, pantographs on cars 3 and 5 of eight, the front one raised. The olde
 
 ## The CRH3C's body
 
-`generator/cnCrh3c.ts`, matched to the photographs in `assets/cr-crh3c/` (unit CRH3-037C).
-The Velaro CN shares the ICE 3's snout, so the design reuses its measured cab face
+`generator/cnCrh3cTrain.ts` puts a nose (`cnCrh3cNose.ts`) and cars (`cnCrh3cCar.ts`) of its own on the series
+kit: a painted hull 7.85 m long, measured with four cameras fitted together (`assets/cr-crh3c/`), with a dark oval of
+glass holding a clear lower pane, a grey collar with the upper lamp, slanted lamp units (lamps under one glass,
+louvres beside them), the lounge window as one arc to a point, and a lip under the egg-shaped hatch. The cars have
+rounded skirts with bogie openings and doors with an oval window; the second and the next-to-last car a dome and a
+sunk well for the pantograph. An intermediate car's window field starts 1.65 m further back on its right side.
+
+### The older drawing
+
+`generator/cnCrh3c.ts` remains for the CRH380B, which stands on its body, face and livery. The Velaro CN shares the ICE 3's snout, so the design reuses its measured cab face
 (`ICE3_FACE`, [germany-trains.md](germany-trains.md)) with the CRH face's own paint (the AVE S-103,
 `esS103.ts`, does the same with Renfe's).
 
@@ -144,30 +152,8 @@ the coach roofs and the bogies' insides are simplified; one running number is wr
 
 ## The CRH6A's body
 
-`generator/cnCrh6a.ts`, measured from the photographs in `assets/cr-crh6a/` (SOURCES.md; the side-on train
-rectified by a projective fit along its car joints) and the published figures: end car 25.7 m and
-intermediate cars 25.0 m over the couplers (201.4 m for eight), 3.86 m high, 3.3 m wide (drawn 3.24 m so
-that the door frames stay inside the Shinkansen gauge), 0.86 m wheels on a 2.5 m wheelbase.
-
-- **Nose** (a cab face, `CRH6A_FACE`, 4.9 m to the join): short and blunt. The big rounded lower nose (the
-  coupler cover) stands foremost, its front 1.15 m up, its top 2.0 m up 0.5 m back, its seam a thin dark line
-  over the top and down the flanks to 0.5 m; above it the lamp strip; the windscreen from 2.6 m leaning back
-  to about 3.6 m up 2.4 m back, the canopy rounding over to the crown 4.5 m behind the tip. In plan one
-  elliptic corner over the whole half width, reaching full width 3 m back low down.
-- **Face paint**: the dark canopy from the lamp strip over the windscreen to the crown, its lower edge a
-  straight line rising from the strip's ends to the crown 4.6 m back; the lighter windscreen pane with one
-  wiper; the lamp strip with six round headlamps and a thin red tail line under them; the slanted cab side
-  window 3.05 - 4.45 m back, 2.5 - 3.22 m up; the grey skirt carried under the nose to the plough.
-- **Livery** `crh` (the Pearl River Delta sets, CRH6A-0407): white; the black window band 1.96 - 2.92 m from
-  just behind the cab door (its front leaning forward over the door) to the rear of every car; the orange line
-  3.0 - 3.07 m over it, which dives down the nose's flank behind the cab window to a point 1.85 m up, 2.6 m
-  behind the tip; the grey skirt below 1.1 m; the white "CRH" on the band behind the cab door.
-- **Sides**: wide single plug doors 1.3 m by 2.05 m (1.25 - 3.3 m), their tall window from the band's foot
-  to near the door's head; the end car's cab door 5.4 m behind the tip, its passenger doors at 13.35 and
-  20.8 m; the intermediate cars' doors 3.55 m in from each body end, over the bogies (the two-door cars, as
-  most CRH6A). Windows 1.35 m wide about 1.85 m apart in the band, a narrow pane behind the CRH mark.
-- **Running gear and roof**: the end car's bogies 6.0 m (under the cab door) and 22.4 m behind the tip, the
-  intermediate cars' 3.5 m in from the ends; a long low equipment fairing on every roof; single-arm
-  pantographs on the kit's cars (the third and the third from last; the real ones on cars 4 and 6).
-- **Still differs**: the 和谐号 characters are left out; the pantographs stand on the kit's cars; the
-  offered train lengths stay 4 and 8 cars (saved maps); the distant model's nose is a plain rounded wedge.
+`generator/cnCrh6a.ts` (series, livery `crh`, CRH6A-0407's), `cnCrh6aNose.ts` (the cover's closed joint, the lens strip, the paint) and `cnCrh6aCar.ts`
+(doors, windows, inscriptions, high-voltage gear), measured with cameras fitted to five photographs in `assets/cr-crh6a/`; the tables stand in the modules.
+The nose's surface, canopy, cab window and door, skirts, bogies, hood and joints are the CRH6F's ([china-units-3.md](china-units-3.md)): the two trains share
+one body, within 2 cm on every photograph. Two plug doors of 1.3 m a side; pantographs at the front of cars 4 and 6 of eight, the first raised.
+**Still differs**: the coach numbers, unreadable, are left out; the roof gear by the pantographs is simplified; the offered lengths stay 4 and 8 cars.

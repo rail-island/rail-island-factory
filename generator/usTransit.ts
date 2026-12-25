@@ -72,13 +72,15 @@ export interface CarDef {
   /** Trucks at d, their spec; the coupler kind and height. */
   trucks: readonly number[];
   truck: BogieSpec;
-  /** A bogie of the car's own at xc, drawn in place of the kit's from `truck` (its wheelsets in scopes named "wheelset"). */
-  drawTruck?: (m: MeshBuilder, xc: number) => void;
+  /** A bogie of the car's own at xc, drawn in place of the kit's from `truck` (its wheelsets in scopes named "wheelset"); `cab`: the car has a cab end. */
+  drawTruck?: (m: MeshBuilder, xc: number, at: { cab: boolean }) => void;
   /** The car's own drawing of the door at `d0` - `d1` on side `s` in place of the kit's: false leaves it to the kit. */
   drawDoor?: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, d0: number, d1: number, i: number) => boolean;
   /** The coupler: AAR knuckle, a unit's centre coupler, or buffers and a screw coupling on a buffer beam (European stock). */
   coupler: "knuckle" | "centre" | "buffers";
   couplerY: number;
+  /** No coupler on the cab ends (`cabEnds`): the car's own drawing carries it. */
+  noCabCoupler?: true;
   /** With buffers: false leaves the buffer beam out, the buffers standing straight out of the end's own bodywork (default drawn). */
   bufferBeam?: boolean;
   /** With buffers: the heads' shape (default round; rect the wide flat plates of the Talgo's tail). */
@@ -306,7 +308,7 @@ export function drawCar(m: MeshBuilder, c: CarDef, X: (d: number) => number, o: 
           }
         });
       } else if (c.diaphragm && !inside && !(e > 0 ? c.spec.front : c.spec.rear)) endDiaphragm(m, e, x, c.diaphragm[0], c.diaphragm[1], c.diaphragmW ?? 0.5);
-      if (!inside)
+      if (!inside && !(c.noCabCoupler && c.cabEnds.includes(e)))
         m.scope("coupler", () => {
           const face = e * x + c.gap[e > 0 ? 0 : 1];
           if (c.coupler === "knuckle") knuckleCoupler(m, e, e * x - 0.3, face, c.couplerY);
@@ -320,7 +322,7 @@ export function drawCar(m: MeshBuilder, c: CarDef, X: (d: number) => number, o: 
         });
     });
   m.scope("running gear", () => {
-    c.trucks.forEach((d, i) => { if (o.trucks?.[i] !== false) m.scope(`truck ${i + 1}`, () => m.bogie(() => (c.drawTruck ? c.drawTruck(m, X(d)) : bogieGeometry(m, X(d), c.truck)))); });
+    c.trucks.forEach((d, i) => { if (o.trucks?.[i] !== false) m.scope(`truck ${i + 1}`, () => m.bogie(() => (c.drawTruck ? c.drawTruck(m, X(d), { cab: c.cabEnds.length > 0 }) : bogieGeometry(m, X(d), c.truck)))); });
   });
   c.extras?.(m, b, X);
   return b;

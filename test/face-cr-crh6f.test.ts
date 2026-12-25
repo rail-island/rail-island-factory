@@ -117,6 +117,28 @@ describe("the CRH6F's cars", () => {
   });
 });
 
+describe("the speed and length over the skirt", () => {
+  // the left side once read "201.4m h 160km": its words kept the right side's places
+  it.each([["cr-crh6f", 10.62], ["cr-crh6a", 11.3]] as const)("read in the same order on both sides of the %s", (name, from) => {
+    const tris = readTriangles(designGlb(`proc-vehicle-${name}`, { unit: "endCar" })).filter((t) => t.material === "lettering");
+    const front = max(readTriangles(designGlb(`proc-vehicle-${name}`, { unit: "endCar" })).filter((t) => !t.interior).flatMap((t) => t.p as unknown as P[]), 0);
+    const gapAt = (side: 1 | -1): number => {
+      const spans = tris.map((t) => t.p.map((p) => [front - p[0], p[1], p[2]] as P)).filter((t) => min(t, 1) > 1.12 && max(t, 1) < 1.22 && t[0]![2] * side > 0 && min(t, 0) > from - 0.1 && max(t, 0) < from + 0.8)
+        .map((t) => (side > 0 ? [min(t, 0), max(t, 0)] : [-max(t, 0), -min(t, 0)])).sort((a, b) => a[0]! - b[0]!);
+      const start = spans[0]![0]!;
+      let end = spans[0]![1]!, widest = 0, place = 0;
+      for (const [a, b] of spans) {
+        if (a! - end > widest) { widest = a! - end; place = end - start; }
+        end = Math.max(end, b!);
+      }
+      return place;
+    };
+    // the widest gap stands before the length, after the speed's narrower half
+    expect(gapAt(1)).toBeGreaterThan(0.2);
+    expect(gapAt(-1)).toBeCloseTo(gapAt(1), 2);
+  });
+});
+
 describe("the CRH6F's distant model", () => {
   it("fits its budget at every train length and keeps the window band and the grey skirt", () => {
     for (let cars = 2; cars <= 8; cars++) {

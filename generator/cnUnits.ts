@@ -7,14 +7,14 @@
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams } from "./shinkansen.ts";
-import { CRH3C } from "./cnCrh3c.ts";
+import { CRH3C_TRAIN, crh3cTrain, crh3cTrainLod } from "./cnCrh3cTrain.ts";
 import { CRH5A } from "./cnCrh5a.ts";
 import { CRH2A_TRAIN, crh2aLod } from "./cnCrh2aTrain.ts";
 import { CR400BF, cr400bf, cr400bfLod } from "./cnCr400bf.ts";
 import { CR400AF, cr400af, cr400afLod } from "./cnCr400af.ts";
 import { CRH380A } from "./cnCrh380a.ts";
 import { CRH380AM, crh380amLod } from "./cnCrh380am.ts";
-import { CRH6A } from "./cnCrh6a.ts";
+import { CRH6A, crh6a, crh6aLod } from "./cnCrh6a.ts";
 import { CR200J, CR200J_DESIGN, cr200j, cr200jLod } from "./cnCr200j.ts";
 import { CRH380B } from "./cnCrh380b.ts";
 import { CRH2E } from "./cnCrh2e.ts";
@@ -35,8 +35,6 @@ import { CRH1E, crh1eLod } from "./cnCrh1e.ts";
 import { BLUE_ARROW_DESIGN, blueArrow, blueArrowLod } from "./cnBlueArrow.ts";
 
 export { CRH380A };
-export { CRH3C };
-
 export { CRH5A };
 
 export { CR200J };
@@ -49,7 +47,7 @@ export { CRH380CL };
 export { CRH380D };
 
 
-const P = { af: seriesParams(CR400AF), bf: seriesParams(CR400BF), a380: seriesParams(CRH380A), c2a: seriesParams(CRH2A_TRAIN), c3c: seriesParams(CRH3C), c5a: seriesParams(CRH5A), j: seriesParams(CR200J), c6a: seriesParams(CRH6A) };
+const P = { af: seriesParams(CR400AF), bf: seriesParams(CR400BF), a380: seriesParams(CRH380A), c2a: seriesParams(CRH2A_TRAIN), c3c: seriesParams(CRH3C_TRAIN), c5a: seriesParams(CRH5A), j: seriesParams(CR200J), c6a: seriesParams(CRH6A) };
 const P380B = seriesParams(CRH380B);
 export { CRH2E };
 
@@ -92,14 +90,14 @@ export function crCrh380a(v?: ParamValues): MeshBuilder { return buildSeries(CRH
 export function crCrh380aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH380A, P.a380, v); }
 export function crCrh2a(v?: ParamValues): MeshBuilder { return buildSeries(CRH2A_TRAIN, P.c2a, v); }
 export function crCrh2aLod(v?: ParamValues): MeshBuilder { return crh2aLod(P.c2a, v); }
-export function crCrh3c(v?: ParamValues): MeshBuilder { return buildSeries(CRH3C, P.c3c, v); }
-export function crCrh3cLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH3C, P.c3c, v); }
+export function crCrh3c(v?: ParamValues): MeshBuilder { return crh3cTrain(P.c3c, v); }
+export function crCrh3cLod(v?: ParamValues): MeshBuilder { return crh3cTrainLod(P.c3c, v); }
 export function crCrh5a(v?: ParamValues): MeshBuilder { return buildSeries(CRH5A, P.c5a, v); }
 export function crCrh5aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH5A, P.c5a, v); }
 export function crCr200j(v?: ParamValues): MeshBuilder { return cr200j(v); }
 export function crCr200jLod(v?: ParamValues): MeshBuilder { return cr200jLod(v); }
-export function crCrh6a(v?: ParamValues): MeshBuilder { return buildSeries(CRH6A, P.c6a, v); }
-export function crCrh6aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH6A, P.c6a, v); }
+export function crCrh6a(v?: ParamValues): MeshBuilder { return crh6a(P.c6a, v); }
+export function crCrh6aLod(v?: ParamValues): MeshBuilder { return crh6aLod(P.c6a, v); }
 export function crCrh380b(v?: ParamValues): MeshBuilder { return buildSeries(CRH380B, P380B, v); }
 export function crCrh380bLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH380B, P380B, v); }
 export function crCrh2e(v?: ParamValues): MeshBuilder { return buildSeries(CRH2E, P_C2E, v); }
@@ -140,7 +138,7 @@ export const CN_UNITS: ProceduralDesign[] = [
   seriesDesign("proc-vehicle-cr-cr400bf", "Fuxing CR400BF", CR400BF, P.bf, crCr400bf, crCr400bfLod, "cr-cr400bf"),
   seriesDesign("proc-vehicle-cr-crh380a", "CRH380A", CRH380A, P.a380, crCrh380a, crCrh380aLod, "cr-crh380a"),
   seriesDesign("proc-vehicle-cr-crh2a", "CRH2A", CRH2A_TRAIN, P.c2a, crCrh2a, crCrh2aLod, "cr-crh2a"),
-  seriesDesign("proc-vehicle-cr-crh3c", "CRH3C", CRH3C, P.c3c, crCrh3c, crCrh3cLod, "cr-crh3c", "uic"),
+  seriesDesign("proc-vehicle-cr-crh3c", "CRH3C", CRH3C_TRAIN, P.c3c, crCrh3c, crCrh3cLod, "cr-crh3c", "uic"),
   seriesDesign("proc-vehicle-cr-crh5a", "CRH5A", CRH5A, P.c5a, crCrh5a, crCrh5aLod, "cr-crh5a"),
   CR200J_DESIGN(crCr200j, crCr200jLod),
   seriesDesign("proc-vehicle-cr-crh6a", "CRH6A", CRH6A, P.c6a, crCrh6a, crCrh6aLod, "cr-crh6a"),

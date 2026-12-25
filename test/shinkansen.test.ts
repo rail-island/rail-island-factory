@@ -123,17 +123,17 @@ describe("the later Shinkansen", () => {
     // regression: the windscreen was a polygon seen head on, smeared along the twisting nose round the canopy
     const tris = readTriangles(SHINKANSEN_DESIGNS.find((d) => d.id === "proc-vehicle-shinkansen-e6")!.build().toGlb("e6"));
     const tip = Math.max(...tris.flatMap((t) => t.p.map((p) => p[0])));
-    for (const mat of ["e6Glass", "cabMask"]) {
+    for (const mat of ["e6Glass", "cabFrame"]) {
       const pts = tris.filter((t) => t.material === mat).flatMap((t) => t.p);
       expect(pts.length, mat).toBeGreaterThan(0);
       const range = (f: (p: readonly number[]) => number) => [Math.min(...pts.map(f)), Math.max(...pts.map(f))];
       const [d0, d1] = range((p) => tip - p[0]!), [y0, y1] = range((p) => p[1]!), [z0, z1] = range((p) => p[2]!);
-      // on the canopy, 1.6 m wide, its foot level above the headlights' lens, from the front back to 7.2 m
-      expect(Math.max(-z0, z1), mat).toBeLessThanOrEqual(0.8);
+      // on the canopy, 1.6 m wide, its foot level above the headlights' lens, from the front back to 8.2 m on the crown
+      expect(Math.max(-z0, z1), mat).toBeLessThanOrEqual(0.82);
       expect(y0, mat).toBeGreaterThanOrEqual(2.1);
-      expect(y1, mat).toBeLessThanOrEqual(3.05);
-      expect(d0, mat).toBeGreaterThan(3.7);
-      expect(d1, mat).toBeLessThan(7.2);
+      expect(y1, mat).toBeLessThanOrEqual(3.18);
+      expect(d0, mat).toBeGreaterThan(3.65);
+      expect(d1, mat).toBeLessThan(8.2);
       expect(d1 - d0, mat).toBeGreaterThan(2.8);
     }
   });

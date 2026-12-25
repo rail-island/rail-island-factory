@@ -1,243 +1,111 @@
-// The DB Intercity coaches on the coach kit (worldCoaches.ts): the Avmz 111 first-class
-// side-corridor compartment coach and the Bpmz 291 second-class open coach, UIC types X/Z,
-// 26.4 m over the buffers, each side laid out from photographs (assets/db-ic-coach/SOURCES.md,
-// docs/models/germany-trains.md).
+// The DB Intercity coach: what each value of `unit` and `livery` is, its paints and its distant model.
+// The drawing and its measurements are in deIcCoachBody.ts, the photographs in assets/db-ic-coach.
 //
-// Measured (1-D projective fits over each photograph's equal window pitch, scaled to the
-// 19.0 m bogie centres and the 25.1 m body):
-// - Avmz compartment side (AKE 56 80 19-94 011-9, TEE): the end door, a frosted toilet window
-//   0.75 m wide, the class numeral, then nine compartment windows 1.4 m wide (published) on a
-//   2.3 m pitch (compartments 2.322 m, published); the toilet window and door again.
-// - Avmz corridor side (HKX Avmz, Harburg): the end door, a clear vestibule window 0.8 m wide
-//   (published: 800 mm), then nine 1.4 m windows on a 2.2 m pitch, every window with its
-//   fold-down top light.
-// - Bpmz (Stralsund and Berlin): a swing-plug door with a wide window, a frosted toilet window
-//   0.8 m, the class numeral over the DB logo, a narrow 0.82 m window, nine 1.42 m windows on a
-//   1.81 m pitch, a narrow window, the toilet window and the door.
-// - Heights (the TEE photograph, 75 px/m): window frames 2.05-2.97 m, the belly's colour edge
-//   1.98 m, a thin beige line 1.23-1.31 m over the dark skirt, the skirt between the bogies down
-//   to 0.5 m, the eaves 3.21 m, the crown 4.05 m; Intercity's red band 1.55-1.77 m (Stralsund).
+// - `avmz`: the first-class side-corridor compartment coach Avmz 111 (UIC-X, nine compartments, folding
+//   doors, smooth roof), and what the Deutsche Bahn made of it, the Avmz 109 (109.5: 61 80 19-91 508-0).
+// - `bpmz`: the second-class open coach Bpmz 291 (UIC-Z, plug doors, ribbed roof) and its refurbished
+//   state, the Bpmz 294 (294.5: 61 80 20-91 516-0).
+// - `tee` and `oceanBlue` show the coaches as built (ends in the sides' colours, drop lights),
+//   `intercity` as refurbished (dark grey ends and roof, white down to the solebar's foot).
+// See docs/models/germany-trains.md.
 
 import type { WorldCoach } from "./worldCoaches.ts";
-import type { CarDef } from "./usTransit.ts";
 import type { MeshBuilder, MaterialSpec } from "./meshBuilder.ts";
+import type { PxBox } from "./csdCoaches.ts";
+import type { Pt } from "./csdCoachParts.ts";
+import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import { paint } from "./dieselParts.ts";
-import { block, side } from "./vehicleParts.ts";
-import { sideLettering, sidePanel, type SliceBody } from "./sliceBody.ts";
-import { lodSideBox, type LodPart } from "./lodKit.ts";
+import { liveryCoachLod } from "./lodTrams.ts";
+import { IC_BOGIES, IC_LAYOUT, IC_RED, IC_ROW, icCoach, type IcPaint, type IcUnit } from "./deIcCoachBody.ts";
 
 const c = (hex: string, r = 0.45): MaterialSpec => paint(hex, r);
 
-/** Body length between the end walls (26.4 m over the buffers, the coupling planes 0.65 m beyond them). */
-const L = 26.4 - 2 * 0.65;
-/** The bogie centres 19.0 m apart, d of the first from the +X end; the skirt runs between the bogies. */
-const BOGIE = L / 2 - 19.0 / 2;
-const REACH = 1.25 + 0.475 + 0.25;
-const SKIRT: readonly [number, number] = [BOGIE + REACH, L - BOGIE - REACH];
-/** The window row's sill and head (frames), and the fold-down top light's bar below the head. */
-const ROW: readonly [number, number] = [2.05, 2.97];
-const VENT = 0.24;
-/** The beige line's bottom over the dark solebar, the solebar's bottom (the body's foot over the bogies) and the skirt's bottom between the bogies. */
-const FOOT = 1.23;
-const SOLE = 1.0;
-const SKIRT_BOTTOM = 0.5;
+type Livery = "tee" | "oceanBlue" | "intercity";
 
-const mirror = ([a, b]: readonly [number, number]): [number, number] => [L - b, L - a];
-const both = (spans: ReadonlyArray<readonly [number, number]>): Array<readonly [number, number]> => [...spans, ...spans.map(mirror)].sort((p, q) => p[0] - q[0]);
-const pitched = (from: number, n: number, pitch: number, w: number): Array<[number, number]> => Array.from({ length: n }, (_, i) => [from + i * pitch, from + i * pitch + w]);
-
-interface Side {
-  /** The main window row; the windows by the doors (frosted: a toilet); which windows carry the fold-down top light. */
-  main: Array<readonly [number, number]>;
-  end: readonly [number, number];
-  frosted: boolean;
-  vents: "all" | "ends";
-  /** The class numeral's d on this side where it differs from the unit's (the corridor side's, between the door and the vestibule window). */
-  classAt?: number;
-}
-
-interface Unit {
-  door: readonly [number, number];
-  /** The door leaf's window: sill and head, width, how far toward the car's middle off the leaf's centre, corner radius. */
-  doorGlass: { y: readonly [number, number]; w: number; inward: number; r: number };
-  /** +Z side and -Z side. */
-  sides: readonly [Side, Side];
-  /** The class numeral's d (both ends). */
-  classAt: number;
-  /** The narrow windows next to the main row (the Bpmz's first and last). */
-  narrow?: readonly [number, number];
-}
-
-// the Avmz: nine 1.4 m windows; compartments on the +Z side, the corridor on the -Z side
-const AVMZ_COMP = (L - (8 * 2.3 + 1.4)) / 2;
-const AVMZ_CORR = (L - (8 * 2.2 + 1.4)) / 2;
-// the Bpmz: nine 1.42 m windows on 1.81 m between narrow 0.82 m ones
-const BPMZ_MAIN = (L - (8 * 1.81 + 1.42)) / 2;
-
-const UNITS: Record<string, Unit> = {
-  avmz: {
-    door: [0.3, 1.15],
-    doorGlass: { y: [2.02, 2.94], w: 0.3, inward: 0.17, r: 0.12 },
-    sides: [
-      { main: pitched(AVMZ_COMP, 9, 2.3, 1.4), end: [1.3, 2.05], frosted: true, vents: "all" },
-      { main: pitched(AVMZ_CORR, 9, 2.2, 1.4), end: [1.6, 2.4], frosted: false, vents: "all", classAt: 1.375 },
-    ],
-    classAt: 2.36,
-  },
-  bpmz: {
-    door: [0.4, 1.38],
-    doorGlass: { y: [2.0, 2.84], w: 0.56, inward: 0.12, r: 0.1 },
-    sides: [
-      { main: pitched(BPMZ_MAIN, 9, 1.81, 1.42), end: [1.6, 2.4], frosted: true, vents: "ends" },
-      { main: pitched(BPMZ_MAIN, 9, 1.81, 1.42), end: [1.6, 2.4], frosted: true, vents: "ends" },
-    ],
-    classAt: 2.86,
-    narrow: [3.4, 4.22],
+const PALETTES: Record<Livery, Record<string, MaterialSpec>> = {
+  // TEE purple red (RAL 3004) and beige, the roof white aluminium, the black-grey solebar
+  tee: { red: c("#74182b"), beige: c("#e0c69a"), beigeLight: c("#eadcb4"), roofG: c("#b9bcc0", 0.55), roofRib: c("#a3a7ac", 0.6), skirt: c("#33393d", 0.7), classMark: c("#26282a"), endDoor: c("#5e1420"), gutter: c("#25282b", 0.7), vent: c("#9fa2a6", 0.6) },
+  // ocean blue (RAL 5020) and ivory (RAL 1014)
+  oceanBlue: { blue: c("#1d3358"), beige: c("#e2d3a6"), beigeLight: c("#ece2c2"), roofG: c("#7c8791", 0.6), roofRib: c("#66717b", 0.65), skirt: c("#1f2b3d", 0.7), classMark: c("#26282a"), endDoor: c("#3f474d"), gutter: c("#55616c", 0.7), vent: c("#6c7680", 0.6) },
+  // light grey (RAL 7035) with the traffic red band (RAL 3020), the ends and the roof dark grey
+  intercity: {
+    white: c("#dcdedb", 0.4), icRed: c("#cc1f1f"), roofG: c("#6a6f74", 0.55), roofRib: c("#5a5f64", 0.6), endGrey: c("#54585c", 0.6), skirt: c("#5f6364", 0.65), lowGrey: c("#666b73", 0.55),
+    silver: c("#c3c6c7", 0.4), mark: c("#3b3e42"), endDoor: c("#6c737a", 0.5), vent: c("#4d5256", 0.6),
   },
 };
 
-/** The Intercity livery's DB logo in the red band's gap at each end, d of its centre. */
-const LOGO_D = 2.92;
-const LOGO_GAP: readonly [number, number] = [LOGO_D - 0.3, LOGO_D + 0.3];
-const IC_BAND: readonly [number, number] = [1.55, 1.77];
+/** The Bpmz's door foot, painted like the solebar where the livery names no grey of its own. */
+const LOW: Record<Livery, string> = { tee: "#33393d", oceanBlue: "#1f2b3d", intercity: "#666b73" };
 
-/** A livery's own furniture: whether it is Intercity (the red band's logo gaps), its lettering's paint. */
-const isIntercity = (c0: CarDef) => c0.bands.some(([, , mt]) => mt === "icRed");
+const PAINTS: Record<Livery, Omit<IcPaint, "number">> = {
+  tee: { bands: [[1.0, 1.19, "skirt"], [1.19, 1.245, "beigeLight"], [1.245, 1.967, "red"], [1.967, 3.1, "beige"], [3.1, 4.2, "roofG"]], modern: false, endDoor: "endDoor", roof: "roofG", skirt: "skirt", frame: "beigeLight", rim: "beige", mark: "beigeLight" },
+  oceanBlue: { bands: [[1.0, 1.19, "skirt"], [1.19, 1.245, "beigeLight"], [1.245, 1.967, "blue"], [1.967, 3.1, "beige"], [3.1, 4.2, "roofG"]], modern: false, endDoor: "endDoor", roof: "roofG", skirt: "skirt", frame: "beigeLight", rim: "rubber", mark: "beigeLight" },
+  intercity: { bands: [[1.0, IC_RED[0], "white"], [IC_RED[0], IC_RED[1], "icRed"], [IC_RED[1], 3.36, "white"], [3.36, 4.2, "roofG"]], modern: true, endDoor: "endDoor", roof: "roofG", skirt: "skirt", frame: "silver", rim: "rubber", mark: "mark" },
+};
 
-function icLayout(c0: CarDef, unit: string): CarDef {
-  const u = UNITS[unit]!;
-  const ic = isIntercity(c0);
-  const doors = both([u.door]);
-  // per side: the main row, the windows by the doors (frosted where they light a toilet), the narrow windows beside the main row
-  const rows: CarDef["windows"][number][] = u.sides.flatMap((sd, i): CarDef["windows"][number][] => {
-    const s = i === 0 ? 1 : -1;
-    const row = (spans: ReadonlyArray<readonly [number, number]>, glass?: string): CarDef["windows"][number] => ({ y: ROW, spans: both(spans), frame: "frameSilver", onSide: s, cornerR: 0.12, ...(glass ? { glass } : {}) });
-    return [row(sd.main), ...(sd.frosted ? [row([sd.end], "frosted"), ...(u.narrow ? [row([u.narrow])] : [])] : [row([sd.end, ...(u.narrow ? [u.narrow] : [])])])];
-  });
-  const number = c0.lettering?.[0];
-  const numberMat = ic ? "lettering" : "letterW";
-  return {
-    ...c0,
-    spec: { ...c0.spec, B: SKIRT_BOTTOM, cuts: [[0, SKIRT[0]], [SKIRT[1], L]], cutRadius: 0.2 },
-    windows: rows,
-    doors: { spans: doors, y: [FOOT + 0.01, 3.05], glass: u.doorGlass.y, glassW: u.doorGlass.w, glassCornerR: u.doorGlass.r, glassInward: u.doorGlass.inward },
-    ...(ic ? { strips: [LOGO_GAP, mirror(LOGO_GAP)].map((d) => ({ d, y: [IC_BAND[0] - 0.01, IC_BAND[1] + 0.01] as const, mat: "white" })) } : {}),
-    diaphragm: null,
-    lettering: number ? [{ ...number, d: ic ? 8.6 : L / 2 + 0.6, y: ic ? 1.36 : 1.5, h: 0.065, mat: numberMat }] : [],
-    extras: (m, b, X) => {
-      c0.extras?.(m, b, X);
-      icExtras(m, b, X, u, ic, unit === "avmz" ? "1" : "2", c0.spec.W);
-    },
-  };
+/** The running numbers: photographed for the TEE and Intercity Avmz and the Intercity Bpmz, else illustrative. */
+export const IC_NUMBERS: Record<IcUnit, Record<Livery, string>> = {
+  avmz: { tee: "56 80 19-94 011-9", oceanBlue: "61 80 19-91 508-0", intercity: "61 80 19-91 508-0" },
+  bpmz: { tee: "61 80 22-91 101-9", oceanBlue: "61 80 22-91 101-9", intercity: "61 80 20-91 516-0" },
+};
+
+/** One coach at full detail. */
+export function dbIcFull(unit: IcUnit, livery: Livery): MeshBuilder {
+  return icCoach(unit, { ...PAINTS[livery], number: IC_NUMBERS[unit][livery] }, { lowGrey: c(LOW[livery], 0.6), ...PALETTES[livery] });
 }
 
-function icExtras(m: MeshBuilder, b: SliceBody, X: (d: number) => number, u: Unit, ic: boolean, cls: string, W: number): void {
-  for (const s of [1, -1]) {
-    const sd = u.sides[s > 0 ? 0 : 1]!;
-    m.scope(s > 0 ? "right side" : "left side", () => {
-      // the fold-down top lights' bars
-      m.scope("top lights", () => {
-        const spans = sd.vents === "all" ? [...both(sd.main), ...both([sd.end])] : both([sd.end, ...(u.narrow ? [u.narrow] : [])]);
-        for (const [a, e] of spans) sidePanel(m, b, X, s, "frameSilver", a + 0.05, e - 0.05, ROW[1] - VENT - 0.018, ROW[1] - VENT + 0.018, 0.016, 0.004);
-      });
-      m.scope("class", () => {
-        const ca = sd.classAt ?? u.classAt;
-        for (const d of [ca, L - ca]) {
-          if (ic) {
-            // the numeral's frame: a thin grey outline
-            for (const [d0, d1, y0, y1] of [[d - 0.13, d + 0.13, 2.3, 2.316], [d - 0.13, d + 0.13, 2.884, 2.9], [d - 0.13, d - 0.114, 2.316, 2.884], [d + 0.114, d + 0.13, 2.316, 2.884]] as const)
-              sidePanel(m, b, X, s, "classFrame", d0, d1, y0, y1, 0.005, 0.002);
-            sideLettering(m, b, X, s, cls, d, 2.56, 0.26, "lettering", 0.007);
-          } else sideLettering(m, b, X, s, cls, d, 2.62, 0.2, "classNum", 0.006);
-        }
-      });
-      m.scope("logo", () => {
-        if (ic) {
-          for (const d of [LOGO_D, L - LOGO_D]) {
-            const [y0, y1] = [IC_BAND[0] - 0.03, IC_BAND[1] + 0.03];
-            sidePanel(m, b, X, s, "white", d - 0.18, d + 0.18, y0, y1, 0.004, 0.002);
-            for (const [d0, d1, ya, yb] of [[d - 0.17, d + 0.17, y0 + 0.01, y0 + 0.035], [d - 0.17, d + 0.17, y1 - 0.035, y1 - 0.01], [d - 0.17, d - 0.145, y0 + 0.035, y1 - 0.035], [d + 0.145, d + 0.17, y0 + 0.035, y1 - 0.035]] as const)
-              sidePanel(m, b, X, s, "icRed", d0, d1, ya, yb, 0.007, 0.002);
-            sideLettering(m, b, X, s, "DB", d, y0 + 0.06, 0.15, "icRed", 0.008);
-          }
-        } else {
-          // the DB emblem on the belly over the running number: a white outlined square
-          const d = L / 2 + 0.6, [y0, y1] = [1.62, 1.84];
-          for (const [d0, d1, ya, yb] of [[d - 0.11, d + 0.11, y0, y0 + 0.018], [d - 0.11, d + 0.11, y1 - 0.018, y1], [d - 0.11, d - 0.092, y0 + 0.018, y1 - 0.018], [d + 0.092, d + 0.11, y0 + 0.018, y1 - 0.018]] as const)
-            sidePanel(m, b, X, s, "letterW", d0, d1, ya, yb, 0.006, 0.002);
-          sideLettering(m, b, X, s, "DB", d, y0 + 0.055, 0.11, "letterW", 0.007);
-        }
-      });
-      // the entrance steps under each door: the well's back, two treads and the hangers
-      m.scope("steps", () => {
-        for (const [d0, d1] of both([u.door])) {
-          const [x0, x1] = [X(d0 + 0.04), X(d1 - 0.04)].sort((p, q) => p - q) as [number, number];
-          block(m, "under", x0 + 0.03, x1 - 0.03, 0.66, SOLE - 0.01, ...side(s, W - 0.36, W - 0.32));
-          for (const y of [0.62, 0.86]) block(m, "stepGrey", x0 + 0.03, x1 - 0.03, y, y + 0.04, ...side(s, W - 0.31, W - 0.06));
-          for (const x of [x0, x1 - 0.03]) block(m, "under", x, x + 0.03, 0.58, SOLE - 0.01, ...side(s, W - 0.33, W - 0.04));
-        }
-      });
-    });
-  }
-}
+/** A box in metres (x along the coach, y up) as the livery coach's native pixels. */
+const CANVAS = 4.2;
+const px = (d0: number, y0: number, d1: number, y1: number): PxBox => [d0 * 10, (CANVAS - y1) * 10, d1 * 10, (CANVAS - y0) * 10];
 
-/** The distant model: the body from its foot up, the skirt between the bogies as a box below it. */
-function icLod(body: Parameters<NonNullable<WorldCoach["lod"]>>[0], c0: CarDef, X: (d: number) => number): ReturnType<NonNullable<WorldCoach["lod"]>> {
-  const foot = 1.0;
-  const lift = (rows: ReadonlyArray<readonly [number, number]>) => rows.filter(([y]) => y > foot + 1e-6);
-  const tip = (t: ReadonlyArray<readonly [number, number]>) => [[foot, t[0]![1]] as const, ...lift(t)];
-  const skirt = ((): LodPart => {
-    const [x0, x1] = [Math.min(X(SKIRT[0]), X(SKIRT[1])), Math.max(X(SKIRT[0]), X(SKIRT[1]))];
-    return { draw: (m) => m.scope("body", () => lodSideBox(m, c0.skirt, [[x0, SKIRT_BOTTOM], [x1, SKIRT_BOTTOM], [x1, foot], [x0, foot]], -c0.spec.wl, c0.spec.wl)) };
-  })();
-  return {
+/** The coach from afar (docs/models/lod.md): the livery coach adapter of lodTrams.ts. */
+export function dbIcFar(unit: IcUnit, livery: Livery): MeshBuilder {
+  const L = 26.4;
+  const p = PAINTS[livery];
+  const y = IC_LAYOUT[unit];
+  const half: Pt[] = [[1.4125, 1.0], [1.4125, 3.1], [1.225, 3.545], [0.82, 3.85], [0.38, 4.01]];
+  const windows = [...y.wide, ...(y.narrow ? [y.narrow, [L - y.narrow[1], L - y.narrow[0]] as Pt] : [])].sort((a, b) => a[0] - b[0]).map((w) => px(w[0], IC_ROW[0], w[1], IC_ROW[1]));
+  const side = { windows, doors: [], numberAt: L * 5 };
+  return liveryCoachLod({
     body: {
-      ...body, y0: foot, hw: [[foot, c0.spec.wa], ...lift(body.hw)],
-      side: body.side.map(([a, e, mt]) => [Math.max(a, foot), e, mt] as const).filter(([a, e]) => e > a + 1e-6),
-      front: { ...body.front, tip: tip(body.front.tip) }, rear: { ...body.rear, tip: tip(body.rear.tip) },
+      length: L,
+      section: [...half, ...[...half].reverse().map(([z, h]): Pt => [-z, h])],
+      plan: [[0.15, 1.16], [0.45, 1.4125], [L - 0.45, 1.4125], [L - 0.15, 1.16]],
+      top: [[0.15, 3.85], [0.45, 4.01], [L - 0.45, 4.01], [L - 0.15, 3.85]],
+      bogies: IC_BOGIES,
+      canvas: CANVAS,
     },
-    bogieTop: foot,
-    parts: [skirt],
-  };
+    palette: PALETTES[livery],
+    bands: p.bands,
+    endPaint: livery === "intercity" ? "endGrey" : livery === "tee" ? "red" : "blue",
+    endDoor: "endDoor",
+    end: { gangway: [7, 7, 23, 30], door: [9, 9, 21, 30], doorWindows: [], lampY: 2.05, lampZ: 0.99 },
+    number: "", numberMat: "skirt", numberY: 1.1,
+    vents: [], ventMat: "roofG", underframe: [],
+    skirt: { x0: y.skirt[0] + 0.1, x1: L - y.skirt[0] - 0.1, mat: "skirt" },
+    steps: "plug", entrances: { rear: true, front: true }, handrails: [],
+    right: side, left: side,
+  });
 }
 
-const EXTRA: Record<string, MaterialSpec> = {
-  frosted: { color: "#c9d3d6", metallic: 0.1, roughness: 0.35 }, stepGrey: c("#6e7174", 0.7), classFrame: c("#8a8e91", 0.5),
+const pick = (params: readonly ParamSpec[], v?: ParamValues): [IcUnit, Livery] => {
+  const p = resolveParams(params, v);
+  return [p.unit as IcUnit, p.livery as Livery];
 };
+export function icCoachModel(params: readonly ParamSpec[], v?: ParamValues): MeshBuilder { const [u, l] = pick(params, v); return dbIcFull(u, l); }
+export function icCoachModelLod(params: readonly ParamSpec[], v?: ParamValues): MeshBuilder { const [u, l] = pick(params, v); return dbIcFar(u, l); }
 
+/** What the coach family's registry reads (parameters, weights, speed): the drawing is this module's own. */
 export const DB_IC: WorldCoach = {
-  length: 26.4, W: 1.41, Y: 1.4, S: 3.21, C: 4.05, B: 1.0, A: SOLE, rows: [ROW], doorIn: 0.3, doorW: 0.85, door: [FOOT + 0.01, 3.05],
+  length: 26.4, W: 1.4125, Y: 1.4, S: 3.1, C: 4.05, B: 1.0, A: 1.0, rows: [IC_ROW], doorIn: 0.32, doorW: 0.99, door: [1.2, 3.02],
   bogieCentres: 19.0, wheelR: 0.475, wheelbase: 2.5, coupler: "buffers", maxspeed: 200,
   types: {
-    avmz: { title: "First class", windows: 9, windowW: 1.4, number: "61 80 19-91 508-0", weight: 47, first: true },
-    bpmz: { title: "Second class", windows: 11, windowW: 1.42, number: "61 80 22-91 101-9", weight: 45 },
+    avmz: { title: "First class", windows: 9, windowW: 1.43, number: IC_NUMBERS.avmz.intercity, weight: 47, first: true },
+    bpmz: { title: "Second class", windows: 11, windowW: 1.455, number: IC_NUMBERS.bpmz.intercity, weight: 45 },
   },
   liveries: {
-    // TEE (as the AKE's preserved Avmz): beige from the belly to the eaves, purple red (RAL 3004) below, a beige line over the black-grey skirt, white-aluminium roof
-    tee: {
-      title: "TEE", palette: { ...EXTRA, red: c("#74202f"), beige: c("#d4c19a"), roofG: c("#b2b5b5", 0.55), skirtG: c("#2f3234", 0.8), classNum: c("#b8582a") },
-      bands: [[0, FOOT, "skirtG"], [FOOT, 1.31, "beige"], [1.31, 1.98, "red"], [1.98, 9, "beige"]], roof: "roofG", skirt: "skirtG",
-    },
-    // ocean blue (RAL 5020) and ivory (RAL 1014), the 1970s Intercity (Jenbach 1979)
-    oceanBlue: {
-      title: "Ocean blue", palette: { ...EXTRA, blue: c("#1f4a63"), beige: c("#e1d2a8"), roofG: c("#7f8792", 0.65), skirtG: c("#1b3d52", 0.7), classNum: c("#2a2c30") },
-      bands: [[0, 1.98, "blue"], [1.98, 9, "beige"]], roof: "roofG", skirt: "skirtG",
-    },
-    // since 2001: light grey (RAL 7035) with the traffic-red band (RAL 3020) under the windows, grey door feet, a grey skirt and roof
-    intercity: {
-      title: "Intercity", palette: { ...EXTRA, white: c("#e4e6e4", 0.35), icRed: c("#d8121c"), lowGrey: c("#8f9395", 0.55), roofG: c("#8c9093", 0.6), skirtG: c("#6c7174", 0.7) },
-      bands: [[0, FOOT, "skirtG"], [FOOT, IC_BAND[0], "white"], [IC_BAND[0], IC_BAND[1], "icRed"], [IC_BAND[1], 9, "white"]], roof: "roofG", skirt: "skirtG",
-      doorBands: [[0, IC_BAND[0], "lowGrey"], [IC_BAND[0], IC_BAND[1], "icRed"], [IC_BAND[1], 9, "white"]],
-    },
+    tee: { title: "TEE", palette: PALETTES.tee, bands: PAINTS.tee.bands, roof: "roofG", skirt: "skirt" },
+    oceanBlue: { title: "Ocean blue", palette: PALETTES.oceanBlue, bands: PAINTS.oceanBlue.bands, roof: "roofG", skirt: "skirt" },
+    intercity: { title: "Intercity", palette: PALETTES.intercity, bands: PAINTS.intercity.bands, roof: "roofG", skirt: "skirt" },
   },
-  details: {
-    wl: 1.36, wa: 1.38,
-    // the roof's rounded ends over the gangways and the end walls' rounded corners
-    roofEnd: [[0, 3.62], [0.08, 3.8], [0.2, 3.9], [0.38, 3.97], [0.6, 4.02], [0.85, 4.05]], endCorner: { len: 0.12, tip: 0.93 },
-    rubberGangway: true,
-    underfloor: { y0: 0.9, half: 1.0 },
-  },
-  layout: (c0, unit) => icLayout(c0, unit),
-  lod: (body, c0, X) => icLod(body, c0, X),
 };
-
