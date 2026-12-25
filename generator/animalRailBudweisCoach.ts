@@ -23,7 +23,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { ngon, type MaterialSpec, type Ring, type Vec3 } from "./meshCore.ts";
 import { block, side } from "./vehicleParts.ts";
 import { TAU } from "./characterKit.ts";
-import { lodBlock, lodPolygon, lodWheel } from "./lodKit.ts";
+import { LOD_GLASS, lodBlock, lodPolygon, lodWheel } from "./lodKit.ts";
 
 export const COACH_PALETTE: Record<string, MaterialSpec> = {
   glass: { color: "#26323c", metallic: 0.2, roughness: 0.15, glass: true },
@@ -582,7 +582,7 @@ export function budweisCoachLod(m: MeshBuilder): void {
     lodPolygon(m, "coachGreen", [[a[0], a[1], -HZ], [b[0], b[1], -HZ], [b[0], b[1], HZ], [a[0], a[1], HZ]], [(a[0] + b[0]) / 2, -0.4, 0]);
   }
   lodBlock(m, -HX, HX, WAIST, ROOF + 0.03, -HZ, HZ, { side: "coachBlack", top: "hoodLeather" });
-  for (const s of [-1, 1]) lodPolygon(m, "glass", [[-0.26, 2.03, s * 0.82], [0.26, 2.03, s * 0.82], [0.26, 2.9, s * 0.82], [-0.26, 2.9, s * 0.82]], [0, 0, s]);
+  for (const s of [-1, 1]) lodPolygon(m, LOD_GLASS, [[-0.26, 2.03, s * 0.82], [0.26, 2.03, s * 0.82], [0.26, 2.9, s * 0.82], [-0.26, 2.9, s * 0.82]], [0, 0, s]);
   lodBlock(m, -0.98, 0.1, ROOF + 0.03, 3.33, -0.55, 0.55, { side: "crate" });
   for (const e of [-1, 1]) {
     // the hood: both sides under the hollow front edge, the top; the apron before it
