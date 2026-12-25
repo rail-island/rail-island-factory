@@ -237,6 +237,12 @@ describe("cpp transpiler: module rules", () => {
     // blockKit.ts `middle`: the tower and landmark blocks' candidates lost their design, and the build crashed
     expect(() => transpileFixtures(["firstWidth"], "modules.ts")).toThrow(/unsupported constructs \(1\):\n.*a downcast to FullLot: C\+\+ holds the value as Lot, without width/);
   });
+  it("keeps only the live branch of `NATIVE ? a : b`, and nothing the other one reaches", () => {
+    // deIce2Nose.ts: the JS-only scan cache came along, whose generic Map cast C++ does not take
+    const src = transpileFixtures(["nativeSpread", "nativeValue"], "modules.ts");
+    expect(src).not.toMatch(/jsOnly|JS_ONLY|jsCache/);
+    expect(src).toContain("double twice = size * 2.0;");
+  });
   it("refuses `this` cast to a structural type, which C++ would copy", () => {
     expect(() => transpileFixtures(["castsThis"], "modules.ts")).toThrow(/unsupported constructs \(1\):\n.*`this` cast to a structural type: C\+\+ copies the object/);
   });

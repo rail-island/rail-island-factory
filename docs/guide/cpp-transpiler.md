@@ -206,9 +206,9 @@ A tuple value is never undefined. The factory compiles without `noUncheckedIndex
 
 A few devices exist for Node alone: a memo cache keyed by object identity, a recorder that replays
 calls, a patch on a prototype. They sit behind `NATIVE` (`generator/nativeTarget.ts`, `false` in
-TypeScript): the transpiler keeps only the live branch of `if (NATIVE)` / `if (!NATIVE)` and treats
-`NATIVE` as `true`, so the C++ follows the plain path. Both branches must give the same model; the
-comparison checks it.
+TypeScript): the transpiler keeps only the live branch of `if (NATIVE)` / `if (!NATIVE)` and of
+`NATIVE ? a : b`, takes nothing only the other branch reaches, and treats `NATIVE` as `true`, so the
+C++ follows the plain path. Both branches must give the same model; the comparison checks it.
 
 ### The seam
 
@@ -297,7 +297,8 @@ times slower.
   (`test/fixtures/cpp/modules.ts`: module state a build writes is per thread and reset per build,
   read-only tables are shared, a record spread stays a record, an absent array converts to null, an
   optional chain stops at its first nullish link, a module's top-level statements run in its init,
-  a bare value used as a statement is discarded through `(void)`,
+  a bare value used as a statement is discarded through `(void)`, only the live branch of a
+  `NATIVE ? a : b` is taken,
   and the refusals: a `this` cast to a structural type, a Set or Map keyed by a union of object
   types, an identity taken from a merged union, a tuple tested for truthiness, a write into a
   converted array, a default for a value that may be null, a strict test of a value that may be null
