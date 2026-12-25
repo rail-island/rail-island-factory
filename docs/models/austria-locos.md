@@ -1,7 +1,7 @@
 # Austria's locomotives
 
 **Covers** - the nine Austrian electric, diesel and steam locomotives: what each is built on, its liveries, the measurements that matched it to its photographs, its references and what still differs.
-**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1142.ts`, `generator/atObb1142Body.ts`, `generator/atObb1142Under.ts`, `test/face-obb-1142.test.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
+**Code** - `generator/atLocos.ts` (`AT_LOCOS`), `test/obb1189.test.ts`, `test/obb1099.test.ts`, `test/face-obb-1116.test.ts`, `generator/atObb1116.ts`, `generator/atObb1116Nose.ts`, `generator/atObb1116Body.ts`, `generator/atObb1144.ts`, `generator/atObb1144Body.ts`, `generator/atObb1144Under.ts`, `test/face-obb-1144.test.ts`, `generator/atObb1142.ts`, `generator/atObb1142Body.ts`, `generator/atObb1142Under.ts`, `test/face-obb-1142.test.ts`, `generator/atObb1110.ts`, `generator/atObb1189.ts`, `generator/atObb2016.ts`, `generator/atObb2043.ts`, `generator/atObb1099.ts`, `generator/atBbo214.ts` (`atBbo214Engine.ts`, `atBbo214Tender.ts`, `atBbo214Parts.ts`), `test/face-bbo-214.test.ts`; `assets/obb-1116/`, `assets/obb-1144/`, `assets/obb-1142/`, `assets/obb-1110/`, `assets/obb-1189/`, `assets/obb-2016/`, `assets/obb-2043/`, `assets/obb-1099/`, `assets/bbo-214/`
 **See also** - [austria-trains.md](austria-trains.md) (the overview), [austria-units.md](austria-units.md), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [mainline-electrics.md](mainline-electrics.md) (the OBB 1012 and 1040)
 
 ## OBB 1116 Taurus (`proc-vehicle-obb-1116`)
@@ -13,34 +13,11 @@
 
 ## OBB 1144 (`proc-vehicle-obb-1144`)
 
-- **Built on**: the box locomotive kit (`generator/boxLocoKit.ts`) with its own profile tables,
-  `generator/atObb1144.ts`; no kit change.
-- **Parameters**: `livery` - `trafficRed` (default; 1144 259, the grey cab cap, the light grey band and
-  the OBB lettering), `bloodOrange` (1044.20 as in 1985: the ivory lines under the windscreens, at the
-  skirt and round the cab roof, the Pflatsch emblem, the number plate).
-- **Figures** (German Wikipedia "ÖBB 1044"): 16.1 m over buffers, 2.95 m wide, bogie centres 8.0 m,
-  wheelbase 2.9 m, wheels 1.3 m; `game` 84 t, 5,280 kW (one-hour rating), 140 km/h (the 1144 after
-  its push-pull rebuild).
-- **Shape facts**: the cab front an arrow in elevation - foremost at the windscreens' sill (2.85 m),
-  the windscreen band leaning back 0.22 m to the eave (3.68 m) and rounding 0.36 m more into the roof
-  (crown 4.0 m), the lower front receding 0.3 m to the skirt (0.95 m); in plan a flat face with 0.28 m
-  chamfered corners 0.3 m deep. Two windscreens 1.13 m wide either side of a 0.26 m pillar.
-  Side, measured on 1144 052 by a 1-D projective fit over the symmetric ends, doors and portholes:
-  the cab side window at |x| 6.15-6.65 (2.88-3.5 m) with its mirror box ahead of it, the door at
-  4.45-5.05, portholes 0.55 m at |x| 1.3 and 3.75 (centre 3.15 m), the ribbed panel from door to door
-  (|x| <= 4.32) from the band's foot to 2.56 m, red ribs above the band and aluminium ones in it; the
-  roof grilles along the shoulder, the roof hatches between the pantographs. Single-arm pantographs
-  at |x| 5.3, the rear raised; the roof line on insulators with the main breaker in the middle.
-- **Paint** (trafficRed): dark grey skirt to 1.45 m, light grey band to 2.0 m (1.49-2.04 on the front,
-  the lamps in it), red to the eave; on the front the grey cap from 2.77 m, sweeping back onto the side
-  to 0.98 m behind the tip at the eave. "OBB" on the front's left, the number on its right; on each side
-  near one cab, diagonally (near cab 2 on the right side, cab 1 on the left), as photographed.
-- **References**: `assets/obb-1144/` - 1144 052 (side), 1144 259 and 268 (traffic red three-quarter),
-  1144 092 (front corner), 1044.20 in 1985 and 1144.40 (blood orange).
-- **Deviations**: the blood orange livery keeps the later body (portholes); the first series' side
-  windows and the cream-band 1144 variant are not modelled. The top headlight lies on the face rather
-  than in its own housing on the roof edge; the pantograph positions are estimated from oblique photos.
-- **Budget**: 14,924 triangles (traffic red), 14,592 (blood orange); distant model 100.
+- **Built on** its own surfaces: `atObb1144Body.ts` (shell, ends, sides, roof grilles), `atObb1144Under.ts` (running gear, roof equipment), `atObb1144.ts` (liveries, distant model), measured through cameras fitted to six photographs; the measurements stand in the modules.
+- **Parameters**: `livery` - `trafficRed` "Traffic red" (default; 1144 259: the later corrugated roof grilles, the OBB lettering), `bloodOrange` "Blood orange" (1044.20 in 1985: the first, lower barred grilles, a red lamp under the top headlight, the Pflatsch emblem and number plate).
+- **Figures** (German Wikipedia "OBB 1044"): 16.1 m over buffers, bogie centres 8.0 m, wheelbase 2.9 m, wheels 1.3 m; `game` 84 t, 5,280 kW (one-hour rating), 140 km/h (the 1144 after its push-pull rebuild).
+- **Deviations**: the mirrors stand out 0.08 m, not the real 0.2 m; the cream-band 1144 092 is not modelled; the roof between the grilles, the inner side of the bogies and the undersides of 1044.20 (dark in its photograph, drawn as the later engines') are guessed.
+- **Triangles**: 15,964 (blood orange 15,132); distant model within 100.
 
 ## OBB 1142 (`proc-vehicle-obb-1142`)
 
