@@ -44,7 +44,7 @@ const REDRAWN = [
   "cd-841",
   "cr-crh380d",
   "cr-crh5a",
-  "hha-dt3",
+  "hha-dt3", "ir-mumbai-emu",
   "hha-dt4",
   "jnr-485",
   "ns-slt",
