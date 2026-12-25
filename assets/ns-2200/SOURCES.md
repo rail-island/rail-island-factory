@@ -1,7 +1,7 @@
 # NS 2200 source references
 
 **Covers** - provenance of the NS 2200 model (`proc-vehicle-ns-2200`): the photographs and the published figures.
-**Code** - `generator/nl2200.ts`, `generator/nlLocos.ts`
+**Code** - `generator/nl2200.ts`, `generator/ns2200Body.ts`, `generator/ns2200Under.ts`, `generator/nlLocos.ts`
 **See also** - [the reference](../../docs/models/netherlands-trains.md)
 
 ## Photographs
@@ -17,7 +17,9 @@ Downloaded from Wikimedia Commons at 1280 px wide (`pnpm refs:fetch`).
 | `photo-wijlre-ex-ns-2205-shd-met-passagierstrein-naar-schin-op-geul.jpg` | Wijlre ex-NS 2205 (SHD) met passagierstrein naar Schin op Geul (27918075660).jpg | https://commons.wikimedia.org/wiki/File:Wijlre_ex-NS_2205_(SHD)_met_passagierstrein_naar_Schin_op_Geul_(27918075660).jpg | Rob Dammers | CC BY 2.0 | 2205, yellow and grey, cab end three-quarter: the yellow cab, the dark grey apron, the numbers on the end and the cab side |
 | `photo-vsm-dieselloc-ns-2207.jpg` | VSM dieselloc NS 2207.jpg | https://commons.wikimedia.org/wiki/File:VSM_dieselloc_NS_2207.jpg | Eriksw | CC BY-SA 4.0 | 2207, yellow and grey, cab end: the hood about 0.5 m lower than the cab, the cab's lamps and beacon |
 | `photo-star-loc-ns-2278.jpg` | STAR loc NS 2278.jpg | https://commons.wikimedia.org/wiki/File:STAR_loc_NS_2278.jpg | Michel roelvink | CC BY 3.0 | 2278, yellow and grey, hood end: the hood narrower than the cab, the walkways, the end platform's railings |
+| `photo-vsm-dieselloc-ns-2299.jpg` | VSM dieselloc NS 2299.jpg | https://commons.wikimedia.org/wiki/File:VSM_dieselloc_NS_2299.jpg | Eriksw | CC BY-SA 4.0 | 2299, red brown, the +z side whole: the bogies with their coil pairs, the locker and steps behind the cab, the cab rear wall window, the upper cream line, the silencer, the curved skirts |
+| `photo-ns-2326-iii.jpg` | NS 2326-III.JPG | https://commons.wikimedia.org/wiki/File:NS_2326-III.JPG | Spoorjan | CC BY-SA 3.0 | 2326, red brown, the cab end and the driver door side: the smooth curved cream wings on the cab, the red apron below the lower seam, the oval number plate, the locker behind the cab |
 
 ## Published figures
 
-- **Figures** - Wikipedia, [NS 2200](https://nl.wikipedia.org/wiki/NS_2200): 14.01 m long, 72 t, 662 kW (887 hp), 106 (later 100) km/h, 950 mm wheels, Bo'Bo', 1955 - 1958 (`generator/nl2200.ts`, `generator/nlLocos.ts`, `generator/openttdTable.ts`, [netherlands-trains.md](../../docs/models/netherlands-trains.md)). Heights and widths not published there are measured on the photographs (cab 2.9 m wide and 3.98 m high, hood 1.8 m wide and 3.6 m high, walkway 1.5 m).
+- **Figures** - Wikipedia, [NS 2200](https://nl.wikipedia.org/wiki/NS_2200): 14.01 m long, 72 t, 662 kW (887 hp), 106 (later 100) km/h, 950 mm wheels, Bo'Bo', 1955 - 1958 (`generator/nl2200.ts`, `generator/nlLocos.ts`, `generator/openttdTable.ts`, [netherlands-trains.md](../../docs/models/netherlands-trains.md)). Heights and widths not published there are measured on the photographs with cameras solved together (cab 2.9 m wide and 3.93 m high, hood 1.77 m wide and 3.64 m high, walkway 1.36 m; the lists are in `generator/ns2200Body.ts` and `ns2200Under.ts`).
