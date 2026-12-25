@@ -1,253 +1,239 @@
-// The China Railway 25-series coach on the coach kit (worldCoaches.ts): the 25T body (1999 -,
-// 160 km/h), as the soft sleeper RW25T and the hard-seat car YZ25T, in the Z-express white and blue
-// and in the green with yellow lines that the 25B introduced and the 25T now wears. Each side laid out
-// from photographs (assets/cr-25t-coach/SOURCES.md, docs/models/china-locos.md).
+// The China Railway 25T coach (2004 -, 160 km/h) on the coach kit (worldCoaches.ts): the soft sleeper
+// RW25T and the hard-seat car YZ25T as China's own works (Changchun, Tangshan, Nanjing Puzhen) built
+// them: a smooth roof, exposed air-conditioning units and a skirt between the bogies. The cars of the
+// Sifang joint venture (BSP: a ribbed roof, the units under a fairing, RW25T 553xxx without a skirt) are
+// not modelled. White and blue as the Z expresses ran, and the green with yellow lines of the 25B that
+// the 25T wears today. What a side holds is measured on photographs of cars of this build
+// (assets/cr-25t-coach/SOURCES.md, docs/models/china-locos.md); the body is drawn in cnCoach25Body.ts.
 //
 // Published: body 25.5 m, 26.6 m over the couplers (painted on the car's end), 3.105 m wide, 4.433 m
-// high over the air-conditioning units, bogies 18 m apart; the RW25T 54.5 t and 36 berths, the YZ25T
-// 118 seats. Measured (1-D projective fits along each photograph's equal window pitch, the ends at
-// the body's 25.5 m; heights on the near-orthographic YZ25T 350662, 43.5 px/m, the rail at the
-// wheels' foot):
-// - RW25T compartment side (553849 green, 553745 white): the door at each end, two narrow windows
-//   beside the air-conditioned end's door, nine compartment windows 1.52 m on a 2.0 m pitch, a narrow
-//   window, a blank panel and the other door.
-// - RW25T corridor side (554056): the door, a narrow window, ten corridor windows 1.27 m on 2.0 m,
-//   a narrow window, the door; the air conditioning over the end whose compartment-side door has the
-//   two narrow windows, a roof grille over the other end.
-// - YZ25T (350662 green, 351219 white): a door at each end, a blank wall beside one, twelve 1.09 m
-//   windows on a 1.62 m pitch, two narrow windows by the other door; the other side turned end for
-//   end (all three photographs show this pattern with the blank end on the left); an
-//   air-conditioning unit over each end.
-// - Heights: the side's foot 0.8 m, the window frames 1.92 - 2.96 m with a top light's bar, the eaves
-//   3.5 m, the roof's crown 4.3 m and the units' tops 4.43 m; the green's yellow lines 1.66 - 1.82 m
-//   and 3.06 - 3.17 m, broken at the doors; the white's blue band 1.86 - 3.02 m, broken by a white gap
-//   behind each end's door group, and a red line along the foot.
+// high, bogies 18 m apart; the RW25T 54.5 t and 36 berths, the YZ25T 118 seats. Measured (d from the
+// +X end; the solved cameras of cnCoach25Body.ts):
+// - RW25T compartment side, +Z (554021 green, 554030 white): the door, a narrow window, two more, nine
+//   compartment windows 1.30 m on a 1.994 m pitch, a narrow window, the door; one unit, over d = 0.
+// - RW25T corridor side, -Z (554056 green, 554553 white): the door, a blank panel, a narrow window, ten
+//   corridor windows 1.30 m on 1.995 m, a narrow window, the door.
+// - YZ25T -Z side (350662 green, 351229 white): a blank wall behind the door, twelve 1.10 m windows on
+//   1.625 m, two narrow windows; +Z side (350424 green, 351219 white): the blank wall at the other end, the twelve
+//   windows, one narrow window; a unit over each end.
+// - Heights: windows 2.06 - 3.115 m, the doors' window 2.107 - 3.064 m, the yellow lines 1.815 - 1.96 m
+//   and 3.165 - 3.27 m from door to door; the white livery's blue panels 1.985 - 3.24 m with a white gap
+//   behind each end's door group, the red line 0.955 - 1.04 m, the skirt below it dark grey.
 
 import type { WorldCoach } from "./worldCoaches.ts";
-import type { CarDef } from "./usTransit.ts";
+import { carLodBody, type CarDef } from "./usTransit.ts";
 import type { MeshBuilder, MaterialSpec } from "./meshBuilder.ts";
 import { paint } from "./dieselParts.ts";
-import { block, side } from "./vehicleParts.ts";
-import { sidePanel, surfacePoint, type SliceBody } from "./sliceBody.ts";
-import { decalX } from "./usHoodKit.ts";
+import { sideLettering, sidePanel, type SliceBody } from "./sliceBody.ts";
+import { lodPolygon, lodSideBox, type LodPart } from "./lodKit.ts";
 import type { Pt } from "./sliceLoft.ts";
-import type { LodPart } from "./lodKit.ts";
+import { ARCH, CROWN, EAVES, HALF, L, SKIRT, WHEEL, WHEELBASE, airUnit, bandPanel, bogie25, endWall, innerBox, patch, rect, reshape25, roofFittings, underframe } from "./cnCoach25Body.ts";
 
 const c = (hex: string, r = 0.45): MaterialSpec => paint(hex, r);
 type Span = readonly [number, number];
 
-/** Body length between the end walls (26.6 m over the couplers, the coupling planes 0.55 m beyond them). */
-const L = 25.5;
+/** The coupling planes beyond the end walls: 26.6 m over them. */
 const GAP = 0.55;
-/** The side's foot (over the bogies), the skirt's bottom between them, the eaves and the crown. */
-const FOOT = 0.8;
-const SKIRT = 0.7;
-const EAVES = 3.5;
-const CROWN = 4.3;
-/** The window frames' sill and head, the top light's bar; the doors' leaves and their window. */
-const ROW: Span = [1.92, 2.96];
-const BAR = 2.62;
+/** The windows' sill and head, the top light's bar over the sill; the doors and their window. */
+const ROW: Span = [2.06, 3.115];
+const BAR = 2.75;
 const DOOR: Span = [0.08, 1.03];
-const DOOR_Y: Span = [0.87, 3.24];
-const DOOR_GLASS: Span = [1.97, 2.93];
-/** The green livery's yellow lines, the white livery's blue band and red line. */
-const LOW_LINE: Span = [1.66, 1.82];
-const HIGH_LINE: Span = [3.06, 3.17];
-const BAND: Span = [1.86, 3.02];
-const RED: Span = [FOOT, 0.86];
-/** The air-conditioning unit over an end: from d0 to d1, its half width, its top. */
-const AC = { d: [0.12, 2.6] as Span, half: 1.22, top: 4.43 };
+const DOOR_Y: Span = [0.72, 3.3];
+const DOOR_GLASS: Span = [2.107, 3.064];
+/** The green livery's yellow lines; the white livery's blue panels and red line. */
+const LOW_LINE: Span = [1.815, 1.96];
+const HIGH_LINE: Span = [3.165, 3.27];
+const BAND: Span = [1.985, 3.24];
+const RED: Span = [ARCH, 1.04];
 
 const pitched = (from: number, n: number, pitch: number, w: number): Span[] => Array.from({ length: n }, (_, i): Span => [from + i * pitch, from + i * pitch + w]);
 const turned = (spans: readonly Span[]): Span[] => spans.map(([a, b]): Span => [L - b, L - a]).sort((p, q) => p[0] - q[0]);
 
 interface Side {
-  /** The windows (frames) and the white livery's gaps in the blue band. */
+  /** The windows (frames), those with a top light's bar, and the white gaps between the blue panels. */
   windows: Span[];
-  gaps: Span[];
+  gaps: readonly [Span, Span];
+  barred: (i: number) => boolean;
+  /** The middle of the destination board under the windows. */
+  board: number;
 }
 
 interface Unit {
-  /** +Z side and -Z side (d from the +X end). */
+  /** +Z side and -Z side. */
   sides: readonly [Side, Side];
-  /** Which ends carry an air-conditioning unit (+1 the +X end, d = 0), and a roof grille's span (over the other end). */
+  /** Which ends carry an air-conditioning unit (+1 the +X end, d = 0). */
   ac: readonly number[];
-  grille?: Span;
+  /** Weld seams across the roof; the box between the bogie and the skirt. */
+  seams: boolean;
+  innerBox: boolean;
+  /** The tanks and cases under the skirt. */
+  tanks: readonly Pt[];
+  /** The kind of car written over the number. */
+  kind: string;
 }
 
-// the RW25T: d = 0 at the air-conditioned end
-const RW_COMPARTMENT: Side = {
-  windows: [[1.42, 1.92], [3.08, 3.55], ...pitched(4.09, 9, 2.0, 1.52), [21.93, 22.38]],
-  gaps: [[2.2, 2.98], [22.46, 23.29]],
-};
-const RW_CORRIDOR: Side = {
-  windows: [[1.63, 2.23], ...pitched(2.7, 10, 2.0, 1.27), [22.3, 22.91]],
-  gaps: [[2.28, 2.64], [22.96, 23.4]],
-};
-// the YZ25T as photographed (its -Z side), and the +Z side turned end for end
-const YZ_SIDE: Side = {
-  windows: [...pitched(2.94, 12, 1.62, 1.09), [22.42, 23.08], [23.52, 24.17]],
-  gaps: [[2.4, 2.84], [21.93, 22.32]],
-};
+const narrow = (w: Span): boolean => w[1] - w[0] < 0.8;
+const laidOut = (windows: Span[], gaps: readonly [Span, Span], board: number, wide: readonly number[], narrowToo = true): Side => ({ windows, gaps, board, barred: (i) => (narrowToo && narrow(windows[i]!)) || wide.includes(i) });
+
+const RW_COMPARTMENT = laidOut([[1.3, 1.95], [2.78, 3.44], [4.1, 4.76], ...pitched(5.65, 9, 1.994, 1.3), [23.57, 24.23]], [[2.08, 2.66], [23.0, 23.44]], 14.5, []);
+const RW_CORRIDOR = laidOut([[2.58, 3.22], ...pitched(3.47, 10, 1.995, 1.3), [23.24, 23.9]], [[3.29, 3.4], [22.86, 23.14]], 10.0, [2, 6, 9], false);
+const YZ_LEFT = laidOut([...pitched(2.93, 12, 1.625, 1.1), [22.46, 23.09], [23.53, 24.17]], [[2.12, 2.66], [23.16, 23.46]], 13.1, [0, 5, 11]);
+const YZ_RIGHT = laidOut([[1.29, 1.95], ...turned(pitched(3.62, 12, 1.624, 1.1))], [[2.03, 2.82], [21.96, 22.44]], 11.55, [1, 6, 12]);
 
 const UNITS: Record<string, Unit> = {
-  softSleeper: { sides: [RW_CORRIDOR, RW_COMPARTMENT], ac: [1], grille: [21.7, 22.4] },
-  hardSeat: { sides: [{ windows: turned(YZ_SIDE.windows), gaps: turned(YZ_SIDE.gaps) }, YZ_SIDE], ac: [1, -1] },
+  softSleeper: { sides: [RW_COMPARTMENT, RW_CORRIDOR], ac: [1], seams: true, innerBox: false, tanks: [[8.4, 9.9], [15.6, 17.3]], kind: "RUANWOCHE" },
+  hardSeat: { sides: [YZ_RIGHT, YZ_LEFT], ac: [1, -1], seams: false, innerBox: true, tanks: [[8.2, 9.9], [15.9, 17.2]], kind: "YINGZUOCHE" },
 };
 
 /** The running numbers painted on the photographed cars, by livery and unit. */
 const NUMBERS: Record<string, Record<string, string>> = {
-  z25t: { softSleeper: "RW25T 553745", hardSeat: "YZ25T 351219" },
-  green25b: { softSleeper: "RW25T 553849", hardSeat: "YZ25T 350662" },
+  z25t: { softSleeper: "RW 554553", hardSeat: "YZ 351219" },
+  green25b: { softSleeper: "RW 554021", hardSeat: "YZ 350662" },
 };
 
-const isWhite = (c0: CarDef) => c0.bands.some(([, , mt]) => mt === "zBlue");
+const isWhite = (c0: CarDef) => c0.bands.some(([, , mt]) => mt === "white");
 
 function cr25Layout(c0: CarDef, unit: string): CarDef {
   const u = UNITS[unit]!;
   const white = isWhite(c0);
   const frame = white ? "zFrame" : "frameW";
-  const windows = u.sides.map((sd, i): CarDef["windows"][number] => ({ y: ROW, spans: sd.windows, frame, onSide: i === 0 ? 1 : -1, cornerR: 0.09, ...(white ? { glass: "zGlass" } : {}) }));
+  const windows = u.sides.map((sd, i): CarDef["windows"][number] => ({ y: ROW, spans: sd.windows, frame, onSide: i === 0 ? 1 : -1, cornerR: 0.11, ...(white ? { glass: "zGlass" } : {}) }));
   const number = NUMBERS[white ? "z25t" : "green25b"]![unit]!;
-  const ink = white ? "letterZ" : "letterY";
   return {
     ...c0,
+    // the side runs down to the skirt's foot: its paint edges too
+    spec: { ...c0.spec, B: SKIRT, A: SKIRT + 0.006, Y: SKIRT + 0.012 },
+    reshape: (b) => reshape25(b, u.ac),
     windows,
-    doors: { spans: [DOOR, [L - DOOR[1], L - DOOR[0]]], y: DOOR_Y, glass: DOOR_GLASS, glassW: 0.45, glassCornerR: 0.12 },
+    doors: { spans: [DOOR, [L - DOOR[1], L - DOOR[0]]], y: DOOR_Y, glass: DOOR_GLASS, glassW: 0.44, glassCornerR: 0.09, noStep: true },
     diaphragm: null,
-    lettering: [2.85, L - 2.85].map((d) => ({ text: number, d, y: 1.3, h: 0.15, mat: ink })),
-    extras: (m, b, X) => {
-      c0.extras?.(m, b, X);
-      cr25Extras(m, b, X, u, white, frame);
-    },
+    drawTruck: (m, xc) => bogie25(m, xc),
+    lettering: [],
+    extras: (m, b, X) => cr25Extras(m, b, X, u, white, frame, number),
   };
 }
 
-/** A strip on the body's surface on side s (the side or the roof's arc), d0..d1 between heights ya and yb, standing `proud` off it. */
-function surfaceStrip(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, mat: string, d0: number, d1: number, ya: number, yb: number, proud: number): void {
-  const dm = (d0 + d1) / 2;
-  const pa = surfacePoint(b, dm, ya, s), pb = surfacePoint(b, dm, yb, s);
-  const nz = ((pa.n[2] + pb.n[2]) / 2) * s, ny = (pa.n[1] + pb.n[1]) / 2;
-  const at = (p: Pt, k: number): Pt => [s * (p[0] + nz * k), p[1] + ny * k];
-  const ring: Pt[] = [at(pa.p, -0.03), at(pb.p, -0.03), at(pb.p, proud), at(pa.p, proud)];
-  m.sweep(mat, "x", ring, X(d0), ring, X(d1));
-}
-
-function cr25Extras(m: MeshBuilder, b: SliceBody, X: (d: number) => number, u: Unit, white: boolean, frame: string): void {
+function cr25Extras(m: MeshBuilder, b: SliceBody, X: (d: number) => number, u: Unit, white: boolean, frame: string, number: string): void {
+  const ink = white ? "letterZ" : "letterY";
   for (const s of [1, -1]) {
     const sd = u.sides[s > 0 ? 0 : 1]!;
+    // where the reader outside sees the left end of the side
+    const from = (u0: number): number => (s > 0 ? L - u0 : u0);
     m.scope(s > 0 ? "right side" : "left side", () => {
-      // every window's top light: a bar across the frame below its head
+      // the top light's bar across the frame of the windows that open
       m.scope("top lights", () => {
-        for (const [a, e] of sd.windows) sidePanel(m, b, X, s, frame, a + 0.04, e - 0.04, BAR - 0.02, BAR + 0.02, 0.016, 0.006);
+        sd.windows.forEach(([a, e], i) => { if (sd.barred(i)) sidePanel(m, b, X, s, frame, a + 0.04, e - 0.04, BAR - 0.022, BAR + 0.022, 0.016, 0.006); });
       });
-      // the white livery's gaps in the blue band, behind each end's door group
-      if (white) m.scope("band gaps", () => {
-        for (const [a, e] of sd.gaps) sidePanel(m, b, X, s, "white", a, e, BAND[0] - 0.01, BAND[1] + 0.01, 0.003, 0.002);
+      if (white) m.scope("blue panels", () => {
+        const [p, q] = sd.gaps;
+        const panel = (d0: number, d1: number, r0: boolean, r1: boolean) => patch(m, b, X, s, "zBlue", bandPanel(d0, d1, BAND[0], BAND[1], 0.09, r0, r1), 0.002);
+        panel(DOOR[1] + 0.002, p[0], false, true);
+        panel(p[1], q[0], true, true);
+        panel(q[1], L - DOOR[1] - 0.002, true, false);
       });
-      // a grab rail beside each door, on its inner side
-      m.scope("grab rails", () => {
-        for (const d of [DOOR[1] + 0.05, L - DOOR[1] - 0.05]) sidePanel(m, b, X, s, "handrail", d - 0.015, d + 0.015, 1.15, 2.45, 0.05, 0.06);
-      });
-      // the roof grille near the eaves over the end without air conditioning
-      if (u.grille) m.scope("roof grille", () => {
-        const [a, e] = u.grille!;
-        surfaceStrip(m, b, X, s, "louvre", a, e, EAVES + 0.08, EAVES + 0.3, 0.008);
-        for (let i = 0; i < 4; i++) {
-          const y = EAVES + 0.12 + i * 0.05;
-          surfaceStrip(m, b, X, s, "louvreSlat", a + 0.04, e - 0.04, y, y + 0.022, 0.016);
+      // the doors' two sunk handles, the car's number board at their top
+      m.scope("door fittings", () => {
+        for (const near of [true, false]) {
+          const at = (d: number): number => (near ? d : L - d);
+          const flat = (mat: string, d0: number, d1: number, y0: number, y1: number, k: number) => patch(m, b, X, s, mat, rect(Math.min(at(d0), at(d1)), Math.max(at(d0), at(d1)), y0, y1), k);
+          for (const y of [1.78, 1.12]) { flat("handleRim", 0.6, 0.66, y, y + 0.19, 0.0105); flat("rubber", 0.614, 0.646, y + 0.02, y + 0.17, 0.0125); }
+          flat("board", 0.12, 0.26, 3.1, 3.26, 0.0105);
+          flat("boardRed", 0.16, 0.22, 3.13, 3.23, 0.0125);
         }
       });
+      // the number at both ends, the kind of car beside it toward the end, the speed over the right bogie
+      m.scope("running number", () => {
+        const [series, digits] = number.split(" ") as [string, string];
+        const dir = -s;
+        const write = (right: boolean) => {
+          const at = (off: number): number => (right ? from(L - 3.6) : from(2.62)) + dir * off;
+          sideLettering(m, b, X, s, series, at(0.13), 1.44, 0.16, ink);
+          sideLettering(m, b, X, s, "25T", at(0.37), 1.44, 0.075, ink);
+          sideLettering(m, b, X, s, digits, at(0.86), 1.44, 0.16, ink);
+          sideLettering(m, b, X, s, u.kind, right ? at(1.42) : at(-0.3), 1.43, 0.05, ink);
+          patch(m, b, X, s, ink, rect(Math.min(at(right ? 1.28 : -0.44), at(right ? 1.56 : -0.16)), Math.max(at(right ? 1.28 : -0.44), at(right ? 1.56 : -0.16)), 1.52, 1.58), 0.004);
+        };
+        write(false);
+        write(true);
+        sideLettering(m, b, X, s, "160KM", from(L - 3.75), white ? 1.09 : 1.0, 0.07, ink);
+      });
+      // the destination board on the low line, the skirt's lids
+      m.scope("destination board", () => {
+        patch(m, b, X, s, "board", rect(sd.board - 0.5, sd.board + 0.5, 1.79, 1.97), 0.005);
+        patch(m, b, X, s, "boardRed", rect(sd.board - 0.06, sd.board + 0.06, 1.83, 1.94), 0.0075);
+        for (const k of [-1, 1]) patch(m, b, X, s, "boardInk", rect(sd.board + k * 0.29 - 0.15, sd.board + k * 0.29 + 0.15, 1.87, 1.93), 0.0075);
+        for (const k of [-1, 1]) patch(m, b, X, s, "boardInk", rect(sd.board + k * 0.29 - 0.13, sd.board + k * 0.29 + 0.13, 1.81, 1.835), 0.0075);
+      });
+      m.scope("skirt lids", () => {
+        const seam = white ? "seamGrey" : "seamGreen";
+        patch(m, b, X, s, seam, rect(7.2, 18.3, 0.925, 0.937), 0.002);
+        for (const d of [7.2, 9.1, 10.9, 12.8, 14.7, 16.5, 18.3]) patch(m, b, X, s, seam, rect(d, d + 0.012, 0.5, 0.92), 0.002);
+        for (const d of [8.1, 10.0, 13.7, 15.6, 17.4]) patch(m, b, X, s, white ? "handrail" : "letterY", rect(d, d + 0.09, 0.86, 0.885), 0.004);
+      });
+      if (u.innerBox && s < 0) innerBox(m, X, 5.62, s);
     });
+    // the gutter along the eaves
+    m.scope("gutter", () => sidePanel(m, b, X, s, "gutter", 0.1, L - 0.1, EAVES - 0.03, EAVES - 0.002, 0.018, 0.02));
   }
-  // the air-conditioning units: a box over the roof's end with chamfered top edges, louvres on its sides and fan grilles on top
-  for (const e of u.ac)
-    m.scope(e > 0 ? "front air conditioning" : "rear air conditioning", () => {
-      const [d0, d1] = e > 0 ? AC.d : [L - AC.d[1], L - AC.d[0]];
-      const { half, top } = AC;
-      const ring: Pt[] = [[-half, EAVES + 0.2], [half, EAVES + 0.2], [half, top - 0.11], [half - 0.14, top], [-(half - 0.14), top], [-half, top - 0.11]];
-      m.sweep("acGrey", "x", ring, X(d0), ring, X(d1));
-      for (const sd of [1, -1]) {
-        for (const [a, c1] of [[d0 + 0.2, (d0 + d1) / 2 - 0.08], [(d0 + d1) / 2 + 0.08, d1 - 0.2]] as const) {
-          const [x0, x1] = [X(a), X(c1)].sort((p, q) => p - q) as [number, number];
-          block(m, "louvre", x0, x1, top - 0.36, top - 0.18, ...side(sd, half - 0.01, half + 0.008));
-          for (let i = 0; i < 3; i++) block(m, "louvreSlat", x0 + 0.02, x1 - 0.02, top - 0.335 + i * 0.055, top - 0.315 + i * 0.055, ...side(sd, half + 0.008, half + 0.016));
-        }
-      }
-      for (const [a, c1] of [[d0 + 0.3, d0 + 1.05], [d1 - 1.05, d1 - 0.3]] as const) {
-        const [x0, x1] = [X(a), X(c1)].sort((p, q) => p - q) as [number, number];
-        block(m, "louvre", x0, x1, top, top + 0.012, -0.75, 0.75);
-      }
-    });
-  // the underframe's equipment boxes and water tank beside the kit's middle block, between the bogies
-  m.scope("underframe boxes", () => {
-    for (const [a, e] of [[5.9, 8.7], [16.8, 19.6]] as const) {
-      const [x0, x1] = [X(a), X(e)].sort((p, q) => p - q) as [number, number];
-      block(m, "under", x0, x1, 0.42, SKIRT, -1.15, 1.15);
-    }
-  });
-  // the gangways: a closed bellows from each end wall to the coupling plane round the end door and its window
-  for (const e of [1, -1])
-    m.scope(e > 0 ? "front gangway" : "rear gangway", () => {
-      const wall = X(e > 0 ? 0 : L);
-      const out = wall + e * (GAP - 0.1);
-      const [a, c1] = [wall, out].sort((p, q) => p - q) as [number, number];
-      const [y0, y1] = [1.05, 3.45];
-      for (const sd of [1, -1]) block(m, "bellows", a, c1, y0, y1, ...side(sd, 0.56, 0.74));
-      block(m, "bellows", a, c1, y1 - 0.18, y1, -0.56, 0.56);
-      block(m, "bellows", a, c1, y0, y0 + 0.08, -0.56, 0.56);
-      decalX(m, "endDoor", wall + e * 0.004, e, -0.55, 0.55, y0 + 0.08, y1 - 0.18);
-      decalX(m, "rubber", wall + e * 0.008, e, -0.25, 0.25, 2.1, 2.9);
-      decalX(m, "glass", wall + e * 0.011, e, -0.21, 0.21, 2.14, 2.86);
-    });
+  for (const e of u.ac) m.scope(e > 0 ? "front air conditioning" : "rear air conditioning", () => airUnit(m, X, e));
+  m.scope("roof", () => roofFittings(m, X, u.ac, u.seams, u.innerBox ? 3.05 : 3.72));
+  m.scope("underframe", () => underframe(m, X, u.tanks));
+  for (const e of [1, -1]) m.scope(e > 0 ? "front gangway" : "rear gangway", () => endWall(m, X, e, GAP - 0.06, ink));
 }
 
-/** The distant model: the shell, its bands and window strip as the kit draws it, and the air-conditioning boxes. */
-function cr25Lod(body: Parameters<NonNullable<WorldCoach["lod"]>>[0], c0: CarDef, X: (d: number) => number, unit: string): ReturnType<NonNullable<WorldCoach["lod"]>> {
-  const u = UNITS[unit] ?? UNITS.softSleeper!;
-  const parts: LodPart[] = u.ac.map((e) => {
-    const [d0, d1] = e > 0 ? AC.d : [L - AC.d[1], L - AC.d[0]];
-    const [x0, x1] = [X(d0), X(d1)].sort((p, q) => p - q) as [number, number];
-    return { draw: (m: MeshBuilder) => m.scope("body", () => block(m, "acGrey", x0, x1, EAVES + 0.15, AC.top, -(AC.half - 0.1), AC.half - 0.1)) };
-  });
-  return { body, bogieTop: c0.spec.B, parts };
+/** The distant model: the shell as the kit draws it on the bogies' arch, the skirt under it, the units with their hoods. */
+function cr25Lod(c0: CarDef, X: (d: number) => number, unit: string): ReturnType<NonNullable<WorldCoach["lod"]>> {
+  const u = UNITS[unit]!;
+  const body = carLodBody({ ...c0, spec: { ...c0.spec, B: ARCH, A: ARCH + 0.01, Y: ARCH + 0.02 } }, X);
+  const parts: LodPart[] = u.ac.map((e) => ({
+    draw: (m: MeshBuilder) => m.scope("body", () => {
+      const at = (d: number) => X(e > 0 ? d : L - d);
+      const sec: Pt[] = [[at(0.05), EAVES + 0.3], [at(2.6), EAVES + 0.5], [at(2.1), 4.52], [at(0.05), 4.52]];
+      lodSideBox(m, "acGrey", sec, -1.1, 1.1);
+    }),
+  }));
+  // the skirt between the bogies: its two sides, set in under the body so that no gap shows between them
+  parts.push({ draw: (m: MeshBuilder) => m.scope("body", () => {
+    for (const s of [1, -1]) lodPolygon(m, c0.skirt, [[X(6.65), SKIRT, s * (HALF - 0.06)], [X(L - 6.65), SKIRT, s * (HALF - 0.06)], [X(L - 6.15), ARCH + 0.12, s * (HALF - 0.06)], [X(6.15), ARCH + 0.12, s * (HALF - 0.06)]], [0, 0, s]);
+  }) });
+  return { body, bogieTop: ARCH, parts };
 }
+
+/** The white cars' greenish panes. */
+const GREEN_GLASS: MaterialSpec = { color: "#5f7a84", metallic: 0.2, roughness: 0.15, glass: true };
 
 const EXTRA: Record<string, MaterialSpec> = {
-  frameW: c("#e9ebe6", 0.4), handrail: c("#b9bcbe", 0.35), acGrey: c("#9ea3a6", 0.55),
+  frameW: c("#e9ebe6", 0.4), handrail: c("#b9bcbe", 0.35), acGrey: c("#aaa8a4", 0.5), acHood: c("#8f9396", 0.55), acFrame: c("#4b4e51", 0.7), acPlate: c("#d2d2cc", 0.5),
+  wheelRim: c("#5c5751", 0.55), wheelDisc: c("#45413d", 0.7), roofPot: c("#55514c", 0.7), steelDark: c("#3d3f42", 0.7), rustBox: c("#6f655b", 0.8), boxGrey: c("#6a6864", 0.7), gangwayDark: c("#1b1c1e", 0.95), board: c("#e8e9e6", 0.5), boardRed: c("#b3262c"), boardInk: c("#2c3a5a"),
 };
 
+const WHITE_BANDS: ReadonlyArray<readonly [number, number, string]> = [[0, RED[0], "skirtG"], [RED[0], RED[1], "red"], [RED[1], 9, "white"]];
+const WHITE_END: ReadonlyArray<readonly [number, number, string]> = [[0, RED[0], "skirtG"], [RED[0], RED[1], "red"], [RED[1], BAND[0], "white"], [BAND[0], BAND[1], "zBlue"], [BAND[1], 9, "white"]];
+
 export const CR_25: WorldCoach = {
-  length: L + 2 * GAP, gap: GAP, W: 1.5525, Y: FOOT + 0.01, S: EAVES, C: CROWN, B: SKIRT, A: FOOT, rows: [ROW], doorIn: DOOR[0], doorW: DOOR[1] - DOOR[0], door: DOOR_Y,
-  bogieCentres: 18.0, wheelR: 0.4575, wheelbase: 2.4, coupler: "knuckle", maxspeed: 160,
+  length: L + 2 * GAP, gap: GAP, W: HALF, Y: ARCH + 0.02, S: EAVES, C: CROWN, B: ARCH, A: ARCH + 0.01, rows: [ROW], doorIn: DOOR[0], doorW: DOOR[1] - DOOR[0], door: DOOR_Y,
+  bogieCentres: 18.0, wheelR: WHEEL, wheelbase: WHEELBASE, coupler: "knuckle", maxspeed: 160,
   types: {
-    softSleeper: { title: "Soft sleeper", windows: 9, windowW: 1.52, number: "RW25T 553849", weight: 54.5 },
-    hardSeat: { title: "Hard seat", windows: 12, windowW: 1.09, number: "YZ25T 350662", weight: 48 },
+    softSleeper: { title: "Soft sleeper", windows: 9, windowW: 1.3, number: "RW25T 554553", weight: 54.5 },
+    hardSeat: { title: "Hard seat", windows: 12, windowW: 1.1, number: "YZ25T 350662", weight: 48 },
   },
   liveries: {
-    // the Z expresses' 25T (BSP, 2004): white, a dark blue band round the windows broken behind each end's doors, a red line along the foot, a light grey roof
+    // the Z expresses' white (2004): blue panels round the windows, a red line over the dark grey skirt, a light grey roof
     z25t: {
       title: "25T white, blue",
-      palette: { ...EXTRA, white: c("#eceeea", 0.4), zBlue: c("#1d3d5e"), red: c("#b8282c"), roofG: c("#b4b8ba", 0.6), skirtG: c("#2c3338", 0.8), zFrame: c("#2a3540", 0.5), zGlass: { color: "#5f7a84", metallic: 0.2, roughness: 0.15, glass: true }, letterZ: c("#25303a") },
-      bands: [[0, RED[0], "skirtG"], [RED[0], RED[1], "red"], [RED[1], BAND[0], "white"], [BAND[0], BAND[1], "zBlue"], [BAND[1], 9, "white"]], roof: "roofG", skirt: "skirtG",
-      doorBands: [[0, BAND[0], "white"], [BAND[0], BAND[1], "zBlue"], [BAND[1], 9, "white"]],
-      ends: { bands: [[0, RED[0], "skirtG"], [RED[0], RED[1], "red"], [RED[1], BAND[0], "white"], [BAND[0], BAND[1], "zBlue"], [BAND[1], 9, "white"]], cap: "white" },
+      palette: { ...EXTRA, white: c("#e6e9eb", 0.4), zBlue: c("#224a82"), red: c("#b22a3a"), roofG: c("#a9a9ab", 0.6), roofSeam: c("#8f8f92", 0.65), gutter: c("#97989b", 0.6), skirtG: c("#444b55", 0.7), seamGrey: c("#343a42", 0.8), acEnd: c("#c4ae84", 0.6), endBox: c("#d9dbdb", 0.5), endDoor: c("#d5d3c8", 0.55), zFrame: c("#1c3d6c", 0.45), zGlass: GREEN_GLASS, glass: GREEN_GLASS, letterZ: c("#25303a"), handleRim: c("#8d9194", 0.5) },
+      bands: WHITE_BANDS, roof: "roofG", skirt: "skirtG", doorBands: WHITE_END, ends: { bands: WHITE_END, cap: "white" },
     },
-    // the green with two yellow lines (the 25B's, now on most 25T cars): the lines broken at the doors, a grey roof
+    // the green with two yellow lines (the 25B's, on the 25T cars today), from door to door; the skirt green too
     green25b: {
       title: "25B green",
-      palette: { ...EXTRA, green: c("#24412f", 0.5), yellow: c("#f0c419"), roofG: c("#a3a8ac", 0.6), letterY: c("#ecc22a") },
+      palette: { ...EXTRA, green: c("#283d34", 0.5), yellow: c("#f0c91f"), roofG: c("#9aa3a8", 0.6), roofSeam: c("#7f888d", 0.65), gutter: c("#b9bfc0", 0.55), seamGreen: c("#172b24", 0.7), acEnd: c("#7f8486", 0.6), endBox: c("#22342c", 0.55), endDoor: c("#8f958f", 0.55), letterY: c("#ecc22a"), handleRim: c("#66736c", 0.5) },
       bands: [[0, LOW_LINE[0], "green"], [LOW_LINE[0], LOW_LINE[1], "yellow"], [LOW_LINE[1], HIGH_LINE[0], "green"], [HIGH_LINE[0], HIGH_LINE[1], "yellow"], [HIGH_LINE[1], 9, "green"]], roof: "roofG", skirt: "green",
       doorBands: [[0, 9, "green"]],
       ends: { bands: [[0, 9, "green"]], cap: "green" },
     },
   },
-  details: {
-    wl: 1.5, wa: 1.55,
-    // the roof rounding down over each end wall, the end walls' corners rounded in plan
-    roofEnd: [[0, 3.78], [0.05, 3.97], [0.12, 4.1], [0.22, 4.2], [0.36, 4.27], [0.55, 4.3]], endCorner: { len: 0.15, tip: 0.93 },
-    underfloor: { y0: 0.32, half: 1.25 },
-  },
+  details: {},
   layout: (c0, unit) => cr25Layout(c0, unit),
-  lod: (body, c0, X) => cr25Lod(body, c0, X, c0.windows.length && c0.windows[0]!.spans.length === YZ_SIDE.windows.length ? "hardSeat" : "softSleeper"),
+  lod: (_body, c0, X) => cr25Lod(c0, X, c0.windows[1]!.spans.length === YZ_LEFT.windows.length ? "hardSeat" : "softSleeper"),
 };

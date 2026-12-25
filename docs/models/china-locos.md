@@ -1,7 +1,7 @@
 # China's locomotives, coach and wagons: bodies
 
 **Covers** - how each of China's locomotives, its coach and its wagons is drawn, measured from photographs and drawings: the HXN5, HXD1, HXD2, HXD3D, HXD3C, SS1, SS8, SS4, DF4, DF11, DF8B and DF12, the QJ, SY and JS steam engines, the 25-series coach and the C70 / P70 wagons.
-**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnHxn5.ts`, `generator/cnHxd1.ts`, `generator/cnHxd1Gear.ts`, `generator/cnHxd2.ts`, `generator/cnHxd2Gear.ts`, `generator/cnHxd2Roof.ts`, `generator/cnHxd3d.ts`, `generator/cnHxd3c.ts`, `generator/cnHxd3cGear.ts`, `generator/cnSs1.ts`, `generator/cnSs8.ts`, `generator/cnSs4.ts`, `generator/cnDf4.ts`, `generator/cnDf4Cab.ts`, `generator/cnDf4Gear.ts`, `generator/cnDf11.ts`, `generator/cnDf8b.ts`, `generator/boxLocoKit.ts`, `generator/cnLocos.ts` (`CN_LOCOS`), `generator/cnQj*.ts`, `generator/cnSy.ts`, `generator/cnJs.ts`, `generator/worldSteamLocos.ts`, `generator/cnCoach25.ts`, `generator/cnCoach25Body.ts`, `generator/worldCoaches.ts`, `generator/cnC70.ts`, `generator/worldWagons.ts`, `test/cnJs.test.ts`, `test/cnSs1.test.ts`, `test/face-cr-25t-coach.test.ts`, `test/face-cr-df4.test.ts`, `test/face-cr-hxd2.test.ts`, `test/face-cr-hxd3c.test.ts`, `test/face-cr-qj.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units.md](china-units.md), [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md) (the multiple units), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [world-coaches.md](world-coaches.md), [world-wagons.md](world-wagons.md)
 
 ## The CR HXN5's body
@@ -403,31 +403,17 @@ JS 6500 (Datong 1981-86 batch). Its `WORLD_STEAM` row gives only the title and t
 
 ## The 25-series coach's body
 
-`generator/cnCoach25.ts` lays out the 25T body on the coach kit (`layout`, `lod`, the kit's optional `gap`),
-matched to the photographs in `assets/cr-25t-coach/` (RW25T 553849, 554056, 553745; YZ25T 350662, 351219).
-The `z25t` livery is the Z expresses' white and blue, `green25b` the 25B's green with yellow lines, which the
-25T cars wear today.
+`generator/cnCoach25.ts` holds the sides' layouts and liveries of the 25T on the coach kit, `generator/cnCoach25Body.ts`
+its shell, roof units, ends and bogies, with the measurements as comments. The build is that of China's own works
+(smooth roof, free-standing units, skirt), not BSP's: `assets/cr-25t-coach/SOURCES.md` names the photographs used.
+`z25t` is the Z expresses' white and blue, `green25b` the 25B's green with yellow lines, which the cars wear today.
 
-- **Size.** Body 25.5 m, 26.6 m over the couplers (painted on the car), 3.105 m wide, the air-conditioning
-  units' top 4.43 m (published 4.433 m), the roof's crown 4.3 m, the eaves 3.5 m, the side's foot 0.8 m; bogies
-  18 m apart, 2.4 m wheelbase, 0.915 m wheels; the roof rounds down over each end wall.
-- **Soft sleeper (RW25T).** A door at each end. The compartment side (-Z): two narrow windows beside the
-  air-conditioned end's door, nine 1.52 m windows on a 2.0 m pitch, a narrow window and a blank panel; the
-  corridor side (+Z): a narrow window, ten 1.27 m windows on 2.0 m, a narrow window. One air-conditioning unit
-  over the +X end, a roof grille near the eaves over the other.
-- **Hard seat (YZ25T).** A door at each end, a blank wall beside one, twelve 1.09 m windows on a 1.62 m pitch,
-  two narrow windows by the other door; the other side the same turned end for end (every photograph shows the
-  blank end on the left; not confirmed). An air-conditioning unit over each end.
-- **Windows.** Frames 1.92 - 2.96 m with rounded corners and a top light's bar 0.34 m under the head; white
-  frames on the green, dark frames and grey-blue glass in the white livery's band. The door's tall rounded
-  window 0.45 m wide.
-- **Green.** Dark green, yellow lines 1.66 - 1.82 m and 3.06 - 3.17 m from door to door, the doors and ends
-  plain green, a grey roof, yellow running numbers.
-- **White and blue.** White, a dark blue band 1.86 - 3.02 m broken by a white gap behind each end's door group
-  (the door leaves blue in the band), a red line at the foot, a light grey roof, dark running numbers.
-- **Ends and gear.** A closed bellows round the end door from the wall toward the coupling plane, the knuckle
-  coupler at 0.88 m, grab rails beside the doors, underframe boxes between the bogies.
-- **Distant model.** The kit's shell with the bands and window strip, the air-conditioning boxes.
+- **Body.** 25.5 m, 26.6 m over the couplers, 3.105 m wide; eaves 3.6 m, the arched roof's crown 4.433 m, lowered
+  under each air-conditioning unit (top 4.56 m); the side ends at 0.955 m over the bogies and 0.45 m between them.
+- **Soft sleeper (RW25T).** The compartment side (+Z) has thirteen windows, the corridor side twelve; one unit, over +X.
+- **Hard seat (YZ25T).** Twelve wide windows a side, one narrow one on +Z and two on -Z; a unit over each end. The
+  white livery's gaps on -Z are a guess: no photograph shows that side.
+- **Distant model.** The kit's shell with the bands and window strip, the skirt and the air-conditioning boxes.
 
 ## The C70 / P70 wagons' bodies
 
