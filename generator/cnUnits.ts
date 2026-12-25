@@ -8,7 +8,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ParamValues, ProceduralDesign } from "./design.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams } from "./shinkansen.ts";
 import { CRH3C_TRAIN, crh3cTrain, crh3cTrainLod } from "./cnCrh3cTrain.ts";
-import { CRH5A } from "./cnCrh5a.ts";
+import { CRH5A, crh5a, crh5aLod } from "./cnCrh5a.ts";
 import { CRH2A_TRAIN, crh2aLod } from "./cnCrh2aTrain.ts";
 import { CR400BF, cr400bf, cr400bfLod } from "./cnCr400bf.ts";
 import { CR400AF, cr400af, cr400afLod } from "./cnCr400af.ts";
@@ -92,8 +92,8 @@ export function crCrh2a(v?: ParamValues): MeshBuilder { return buildSeries(CRH2A
 export function crCrh2aLod(v?: ParamValues): MeshBuilder { return crh2aLod(P.c2a, v); }
 export function crCrh3c(v?: ParamValues): MeshBuilder { return crh3cTrain(P.c3c, v); }
 export function crCrh3cLod(v?: ParamValues): MeshBuilder { return crh3cTrainLod(P.c3c, v); }
-export function crCrh5a(v?: ParamValues): MeshBuilder { return buildSeries(CRH5A, P.c5a, v); }
-export function crCrh5aLod(v?: ParamValues): MeshBuilder { return buildSeriesLod(CRH5A, P.c5a, v); }
+export function crCrh5a(v?: ParamValues): MeshBuilder { return crh5a(P.c5a, v); }
+export function crCrh5aLod(v?: ParamValues): MeshBuilder { return crh5aLod(P.c5a, v); }
 export function crCr200j(v?: ParamValues): MeshBuilder { return cr200j(v); }
 export function crCr200jLod(v?: ParamValues): MeshBuilder { return cr200jLod(v); }
 export function crCrh6a(v?: ParamValues): MeshBuilder { return crh6a(P.c6a, v); }

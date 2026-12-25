@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3cTrain.ts`, `generator/cnCrh3cNose.ts`, `generator/cnCrh3cCar.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnCrh6aNose.ts`, `generator/cnCrh6aCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-cr-crh3c.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `test/face-cr-crh6a.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3cTrain.ts`, `generator/cnCrh3cNose.ts`, `generator/cnCrh3cCar.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCrh5aNose.ts`, `generator/cnCrh5aCar.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnCrh6aNose.ts`, `generator/cnCrh6aCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-cr-crh3c.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr-crh5a.test.ts`, `test/face-cr200j.test.ts`, `test/face-cr-crh6a.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -79,42 +79,13 @@ own lamps, lounge window and bogie opening (`NoseLook`) and its own places.
 
 ## The CRH5A's body
 
-`generator/cnCrh5a.ts`, measured from the photographs in `assets/cr-crh5a/` (SOURCES.md) and the
-published figures: end car 27.6 m and intermediate cars 25.0 m over the couplers, 3.2 m wide (inside
-the Shinkansen gauge as it is), the crown 4.05 m and the roof hoods 4.27 m up.
-
-- **Section.** The Pendolino's wide body: widest 1.55 m up, the sides leaning in to 0.9 of the half width
-  at the 3.2 m shoulder, the white skirt panels (faint light-grey slats between the bogies) tucked in below
-  1.15 m down to 0.4 m; the nose's flanks white to the bottom edge.
-- **Snout** (a cab face, `CRH5A_FACE`, 7.0 m long): one smooth convex profile, no step or ledge. The
-  tip is the coupler cover's round front 1.0 m up; below it the underside tucks back to the spoiler 0.72 m
-  behind the tip at the body's foot; above it the face leans back ever more steeply (0.38 m back at the
-  cover's top 1.45 m up, 1.2 m back 2.0 m up) to the canopy's foot (2.1 m up, 1.3 - 1.4 m back), the glass
-  leaning back at about 25 degrees to the crown 6.4 m back; in plan one elliptic corner over the whole half
-  width, reaching full width 2.6 m back low down and further back over the canopy. The **coupler cover** is
-  the snout's own lower part, as on the photographs: only its seam is drawn, a thin dark line flush with
-  the face (seen head-on an ellipse 1.6 m wide, 0.5 - 1.5 m up, its top at the lamps' inner ends), with
-  the coupler's slot low on it. (It was once a separate half ellipsoid standing 0.48 m forward of the face,
-  a snout under a step; `test/crh5aNose.test.ts` keeps the side profile convex.) The distant model
-  follows the same profile.
-- **Paint on the face**: one dark glass canopy from its foot over the cab roof (its lower edge nearly
-  level across the face, then rising along the sides to the crown 6.5 m back), a black rim round it, the
-  windscreen proper a lighter pane in its front (2.26 - 2.78 m) with two wipers; the
-  "eye" cab side window, a tear 4.0 - 6.3 m back slanting down to the front; two lamp lozenges under the
-  canopy's lower corners, rising to the outside (black housing, clear lens, a head and a tail lamp);
-  the face is white all round, also below the skirts' top.
-- **Livery** `crh`: white, the blue band 1.82 - 1.94 m just under the windows, dipping and thinning to a
-  point 3.0 m behind the tip, 1.66 m up; "CRH" ahead of the first door; number CRH5A-5043 (photographed).
-- **Sides**: single plug doors 0.85 m wide with a narrow window, one at each end of every car (the end
-  car's first 7.35 m behind the tip); windows 1.2 m by 0.76 m (1.98 - 2.74 m), about 1.9 m apart, with a
-  narrow pane by the first door: seven on the end car, eight on an intermediate car, whose rear 4.5 m are
-  blank (toilets) but for a small square window by each door.
-- **Running gear and roof**: bogies 19.0 m apart, 2.7 m wheelbase, 0.89 m wheels, the end car's leading
-  one 5.6 m behind the tip; an air-conditioning hood with side grilles near one end of every car; a
-  single-arm pantograph on the intermediate (Tp) cars, 17 m behind the car's front, raised on the third car
-  and the third from last (the kit's rule, as the Mc M Tp M T Tp M Mc formation).
-- **Still differs**: the eight cars come to 205.1 m (the published car lengths), not the quoted 211.5 m;
-  the 和谐号 lettering is left out; the distant model's snout is a plain rounded wedge.
+`generator/cnCrh5a.ts` (paint, train), `cnCrh5aNose.ts` (the nose to 7.4 m back: two skins with the paint cut
+into them) and `cnCrh5aCar.ts` (roof, skirts, sides), measured with cameras fitted together to six photographs
+(`assets/cr-crh5a/SOURCES.md`); the tables stand in the modules. What the CRH5G shares - lettering, skirts, car
+ends, insulators - is drawn by `cnCrh5gCar.ts`. The windscreen lies up to 0.45 m deep between the canopy's
+pillars; the skirt ends in front of the leading bogie. The roof is two fairings with lids between them, open
+over the resistor and the pantograph; the intermediate cars' roofs stand as on set 5006. A train of two has its
+pantograph on the rear car, which no real set has. The eight cars come to 205.1 m, not the quoted 211.5 m.
 
 ## The CR200J's body
 

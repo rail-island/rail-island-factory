@@ -27,6 +27,7 @@ const REDRAWN = [
   "lu-1938-stock",
   "cr-crh380b",
   "renfe-592",
+  "cr-crh5a",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
