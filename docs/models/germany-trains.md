@@ -1,7 +1,7 @@
 # Germany's trains
 
 **Covers** - the twenty German designs of the eight-country plan: the ICE 3, ICE 4, ICE T and ICE 2, the S-Bahn BR 423, the Desiro 642, the RegioShuttle 650, the Uerdingen railbus VT 98 and the Fliegender Hamburger; the BR 103, 101, 120, E 18, E 94, V 200 and 218 locomotives; the 01, 52 and Prussian P 8 steam engines; the Intercity coaches. Their modules, figures, the detail pass that matched each to its photographs, deviations and tests.
-**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
+**Code** - `generator/deUnits.ts` (`DE_UNITS`, the units' registry), `generator/deLocos.ts` (`DE_LOCOS`, the locomotives' registry), one module per vehicle: `generator/deIce3.ts`, `deIce4.ts`, `deIceT.ts` (with `deIceTNose.ts`, `deIceTCar.ts`), `deBr423.ts`, `deBr642.ts` (with `deBr642Nose.ts`, `deBr642Car.ts`), `deBr650.ts`, `deVt98.ts`, `deSvt877.ts`, `deIce2.ts`, `deBr103.ts`, `deBr103Body.ts`, `deBr103Under.ts`, `deBr101.ts`, `deBr120.ts`, `deE18.ts`, `deE94.ts`, `deE94Gear.ts`, `deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`, `deSteam01.ts`, `deSteam01Parts.ts`, `deSteam01Tender.ts`, `deSteam52.ts`, `deSteamP8.ts`, `deSteamP8Parts.ts`, `deIcCoach.ts`; `generator/worldSteamLocos.ts`, `generator/worldCoaches.ts`, `test/worldTrains.test.ts`, `test/deE18.test.ts`, `test/iceTrains.test.ts`, `assets/db-*/`, `assets/drg-*/`, `assets/dr-52/`, `assets/kpev-p8/`
 **See also** - [shinkansen.md](shinkansen.md) (the series kit), [world-locos.md](world-locos.md), [world-steam.md](world-steam.md), [steam-locomotives.md](steam-locomotives.md), [world-coaches.md](world-coaches.md), [foreign-units.md](foreign-units.md) (the ICE 1), [mainline-electrics.md](mainline-electrics.md)
 
 The catalog already had the DB 111, 212 and 628, the Dosto, the ICE 1, the DR 243,
@@ -26,7 +26,7 @@ design is filed under Germany (`generator/factTable.ts`).
 | `proc-vehicle-db-120` | DB 120 | box locomotive, own profile (`deBr120.ts`) | `livery` (`orientRed`, `trafficRed`) | Bo'Bo', 19.2 m, bogies 10.2 m apart, 5,600 kW, 200 km/h |
 | `proc-vehicle-drg-e18` | DRG E 18 | box locomotive, own profile and running gear (`deE18.ts`) | - | 1'Do1', 16.92 m, 1.6 m drivers, 3,040 kW, 150 km/h |
 | `proc-vehicle-drg-e94` | DRG E 94 | own geometry (`deE94.ts`, `deE94Gear.ts`) | - | Co'Co' crocodile, 18.6 m, 3,300 kW, 90 km/h |
-| `proc-vehicle-db-v200` | DB V 200 | box locomotive, own profile (`deV200.ts`), diesel | `livery` (`dbRed`, `orientRed`) | B'B', 18.53 m, 4.16 m high, bogies 11.5 m apart, 2 x 810 kW, 140 km/h |
+| `proc-vehicle-db-v200` | DB V 200 | own skin and body (`deV200.ts`), diesel | `livery` (`dbRed`, `orientRed`) | B'B', 18.53 m, 4.16 m high, bogies 11.5 m apart, 2 x 810 kW, 140 km/h |
 | `proc-vehicle-db-218` | DB 218 | own skin and body (`deBr218.ts`), diesel | `livery` (`purpleRed`, `orientRed`, `trafficRed`) | B'B', 16.4 m, bogies 8.6 m apart, 1,840 kW, 140 km/h |
 | `proc-vehicle-drg-01` | DRG 01 | steam, own spec (`deSteam01.ts`) | `unit` | 2'C1' h2, 2.0 m drivers, Wagner deflectors, 2'2' T 32 tender, 23.94 m; 1,670 kW, 130 km/h |
 | `proc-vehicle-dr-52` | DR 52 | steam, own spec (`deSteam52.ts`) | `unit` | 1'E, 1.4 m drivers, the 52.80 rebuild with the T 30 tub tender, 22.975 m; 1,192 kW, 80 km/h |
@@ -143,11 +143,11 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   The bogies' deep outside frames hide the wheels but for their feet, behind sandboxes, axle covers and springs;
   hoods and buffer beams stay with the body, only the bogies turn. DB green after E 94 192
   (`test/face-drg-e94.test.ts`).
-- **V 200** (`deV200.ts`). The dark grey skirt down to 0.62 m, the red lower body between the
-  silver trims and the grey upper body above, its sides leaning in; the rounded nose with the
-  upper trim sweeping down to a V at the nose door; the raked windscreen with corner panes;
-  oval headlights; per side the cab door, a louvred window and two large windows, the cab
-  windows and radiator louvres above the waist; roof fans and silencers.
+- **V 200** (`deV200.ts`, `deV200Skin.ts`, `deV200Body.ts`, `deV200Under.ts`, `test/face-db-v200.test.ts`). Measured through the
+  solved cameras of five photographs. One net of rows makes the nose that swells over the skirt and curves back into the hood, and the
+  leaning upper wall; paint and fittings are polygons in the head-on or side-on view. Two windscreens either side of one post, the
+  silver V, dark grilled ovals close over the lamp pairs, the lettered emblem over the number, the blue-grey skirt cut out over
+  the bogies with the barrelled tank between. Each livery follows its engine: V 200 007, and V 200 002 without ovals or emblem.
 - **BR 218** (`deBr218.ts`, `deBr218Skin.ts`, `deBr218Body.ts`, `deBr218Under.ts`). Measured through the solved cameras of
   five photographs. One skin over three plan curves carries the family's crease, level across the face and rising along
   the cab to the window band; the band's panes and grilles lie flush in it, its two sides differ, and each cab has a wide
@@ -192,8 +192,7 @@ window, `bufferBeam`, a window row's `glass` and the doors' `glassInward`
   pantographs.
 - **ICE 2.** Every coach is the second-class type; the restaurant car (807) and first class are not drawn. The roof of
   the 402 behind the cab is the ICE 1's, and the 808's number is too small to read on the photographs.
-- **Locomotives.** The DB emblems are frames without letters on the 218 and V 200; the V 200's
-  nose number lacks its V (the plate font draws digits only). The E 94's hoods are part of
+- **Locomotives.** The V 200's bogie wheelbase and the far side of its running gear are estimated. The E 94's hoods are part of
   the body (the real ones ride on the bogie frames). The E 18's quill-drive spring cups are
   not drawn.
 - **Steam.** Each engine's own spec places boiler, domes and cab from its drawing or photos;

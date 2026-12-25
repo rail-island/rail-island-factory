@@ -22,6 +22,7 @@ const REDRAWN = [
   "renfe-s100",
   "ir-wam4",
   "ir-wag12b",
+  "db-v200",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
