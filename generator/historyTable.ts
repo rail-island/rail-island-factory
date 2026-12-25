@@ -767,6 +767,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its barrel sides, bowed corner posts, glass floor and cranked arm." },
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "The door frames should not flicker where two edges shared a plane." },
   ],
+  "proc-vehicle-ns-1100": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the NS 1100 with the creased bevelled nose, deep ringed headlamps, open NS arrows and sprung bogies." },
+  ],
   "proc-vehicle-ns-flirt": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild the V-shaped lower windscreen edge, slanted lamp units, the bowed yellow front, ribbed absorbers round an open coupler and the NS logo." },
   ],
