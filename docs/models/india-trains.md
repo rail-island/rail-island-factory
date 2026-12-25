@@ -18,7 +18,7 @@ The catalog had no Indian train before. Every design is filed under India.
 | `proc-vehicle-ir-wdm2` | IR WDM-2 | own module (`inWdm2.ts`) | `livery` (`maroon`, `blue`) | Co-Co, 17.12 m, 1,940 kW, 120 km/h |
 | `proc-vehicle-ir-wdp4d` | IR WDP-4D | own module (`inWdp4d.ts`), twin cab | - | Co-Co, 21.24 m over buffers, 3,300 kW, 135 km/h |
 | `proc-vehicle-ir-wdg4g` | IR WDG-4G | own module (`inWdg4g.ts`), twin cab | - | Co-Co, 22.57 m, 3,400 kW, 100 km/h |
-| `proc-vehicle-ir-wam4` | IR WAM-4 | box locomotive kit, its own tables (`inWam4.ts`) | `livery` (`blue`, `maroon`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 10.0 m, 2,700 kW |
+| `proc-vehicle-ir-wam4` | IR WAM-4 | own body (`inWam4.ts`) | `livery` (`blue`, `maroon`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 10.5 m, 2,700 kW |
 | `proc-vehicle-ir-wap4` | IR WAP-4 | own body (`inWap4.ts`) | `livery` (`rajdhani`, `shatabdi`) | Co-Co, 18.79 m, 3.18 m wide, bogie centres 10.5 m, 3,800 kW, 140 km/h |
 | `proc-vehicle-ir-wap7` | IR WAP-7 / WAG-9 | its own body and tables (`inWap7.ts`) | `livery` (`redWhite`, `blue`, `wag9`) | Co-Co, 20.56 m, 3.15 m wide, bogie centres 11.5 m, 4,500 kW |
 | `proc-vehicle-ir-wap5` | IR WAP-5 | own asymmetric body (`generator/inWap5.ts`): aerodynamic cab 1, flat cab 2 | `livery` (`whiteRed`, `gatimaan`) | Bo-Bo, 18.16 m, 3.14 m wide, bogies 10.2 m apart, 4,000 kW, 160 km/h |
@@ -96,18 +96,12 @@ The catalog had no Indian train before. Every design is filed under India.
   body has eleven). `rajdhani` is 22829; `shatabdi` is 22726, whose machine room is not photographed: dark blue and
   cream with the fluorescent red stripe after a written description. The left sides are the right ones turned about.
   Test: `test/face-ir-wap4.test.ts`.
-- **WAM-4.** Drawn on the box locomotive kit from its own profile tables and items
-  (`generator/inWam4.ts`, `assets/ir-wam4/`): the upright flat face with rounded corners and a
-  rounded head into the silver cab roof, two windscreens behind vertical guard bars, the
-  headlight pod (twin lamps under a visor) and two horns on the cab roof, the marker lamp boxes,
-  jumper cables, the lattice cowcatcher; on the sides the narrow cab window, the cab door, a
-  tall louvre, a porthole, a double louvre and a porthole from each end (mirror-symmetric); two
-  single-arm pantographs (the units' Faiveley type, not diamonds) with resistor boxes inboard; the
-  trimount bogies. Liveries: `maroon` the red-maroon and cream scheme with the red lightning bolts
-  and the shed roundel (21219, SR AJJ), `blue` the Bhilai scheme (21206): blue lower body with an
-  off-white vee on the face. The side layout comes from a projective fit on a perspective view (no
-  side-on photograph is free); the bogie centres and axle gaps are estimates, and the roof's
-  many post insulators are reduced to a few. Hindi lettering and the tricolour are not drawn.
+- **WAM-4.** Its own module (`generator/inWam4.ts`; roof, underframe and bogies `inWam4Gear.ts`, Hindi `inWam4Text.ts`), read
+  through cameras fitted together to six photographs (`assets/ir-wam4/SOURCES.md`): the upright face with broad round corners,
+  barred windscreens under a lip, the twin headlight low on the roof's edge under a curved peak, the recessed door behind the cab
+  window, body-coloured louvres (three double, a single one near cab 2), portholes, deep cast bogie frames with springs. `maroon` is
+  21219 of Arakkonam, `blue` 21206 of Bhilai, whose side beyond the cab is not photographed. The body is 0.45 m lower than before
+  (cab roof 3.70 m). Axle positions are the WAP-4's. Test: `test/face-ir-wam4.test.ts`.
 - **WAP-7 / WAG-9.** Drawn from its own tables (`generator/inWap7.ts`), read off cameras fitted to eight photographs
   (`assets/ir-wap7/SOURCES.md`): the leaning face under a sloping hood, rounded windscreens in bulging bar cages, the
   raked cab window close to the door, the framed cattle guard under the buffer beam, Co-Co bogies and underframe cases.
