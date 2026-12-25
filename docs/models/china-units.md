@@ -1,7 +1,7 @@
 # China's units: bodies
 
 **Covers** - how the first eight of China's multiple units are drawn (the sixteen added later are in [china-units-2.md](china-units-2.md) and [china-units-3.md](china-units-3.md)), measured from its photographs: the Fuxing CR400AF and CR400BF, the CRH380A, CRH2A, CRH3C, CRH5A, the CR200J and the CRH6A - noses, cab faces, liveries, window and door layouts, pantographs.
-**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnCrh6aNose.ts`, `generator/cnCrh6aCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `test/face-cr-crh6a.test.ts`, `assets/cr-*/`
+**Code** - `generator/cnCr400af.ts`, `generator/cnCr400afNose.ts`, `generator/cnCr400afCar.ts`, `generator/cnCr400bf.ts`, `generator/cnCr400bfHull.ts`, `generator/cnCr400bfNose.ts`, `generator/cnCr400bfCar.ts`, `generator/cnCrh380a.ts`, `generator/cnCrh380aNose.ts`, `generator/cnCrh2aTrain.ts`, `generator/cnCrh2aNose.ts`, `generator/cnCrh2aCar.ts`, `generator/cnCrh2a.ts`, `generator/cnCrh3cTrain.ts`, `generator/cnCrh3cNose.ts`, `generator/cnCrh3cCar.ts`, `generator/cnCrh3c.ts`, `generator/cnCrh5a.ts`, `generator/cnCr200j.ts`, `generator/cnCr200jNose.ts`, `generator/cnCr200jCar.ts`, `generator/cnCrh6a.ts`, `generator/cnCrh6aNose.ts`, `generator/cnCrh6aCar.ts`, `generator/cnUnits.ts` (`CN_UNITS`), `test/cnCr400bfNose.test.ts`, `test/face-cr-cr400af.test.ts`, `test/face-cr-cr400bf.test.ts`, `test/cnCrh380aNose.test.ts`, `test/face-cr-crh2a.test.ts`, `test/face-cr-crh3c.test.ts`, `test/face-crh380a.test.ts`, `test/crh5aNose.test.ts`, `test/face-cr200j.test.ts`, `test/face-cr-crh6a.test.ts`, `assets/cr-*/`
 **See also** - [china-trains.md](china-trains.md) (the designs, deviations, tests), [china-units-2.md](china-units-2.md) (the CR300AF, CR300BF, CR450AF, CR450BF, CRH380B, CRH380CL and CRH380D), [china-units-3.md](china-units-3.md) (the CRH1A, CRH1E, CRH2E, CRH2G, CRH3A, CRH5G, CRH6F, DJJ1 and DJJ2), [china-locos.md](china-locos.md) (the locomotives, coach and wagons), [shinkansen.md](shinkansen.md) (the series kit and its cab faces)
 
 ## The CR400AF's body
@@ -66,8 +66,16 @@ grey lines, pantographs on cars 3 and 5 of eight, the front one raised. The olde
 
 ## The CRH3C's body
 
-`generator/cnCrh3c.ts`, matched to the photographs in `assets/cr-crh3c/` (unit CRH3-037C).
-The Velaro CN shares the ICE 3's snout, so the design reuses its measured cab face
+`generator/cnCrh3cTrain.ts` puts a nose (`cnCrh3cNose.ts`) and cars (`cnCrh3cCar.ts`) of its own on the series
+kit: a painted hull 7.85 m long, measured with four cameras fitted together (`assets/cr-crh3c/`), with a dark oval of
+glass holding a clear lower pane, a grey collar with the upper lamp, slanted lamp units (lamps under one glass,
+louvres beside them), the lounge window as one arc to a point, and a lip under the egg-shaped hatch. The cars have
+rounded skirts with bogie openings and doors with an oval window; the second and the next-to-last car a dome and a
+sunk well for the pantograph. An intermediate car's window field starts 1.65 m further back on its right side.
+
+### The older drawing
+
+`generator/cnCrh3c.ts` remains for the CRH380B, which stands on its body, face and livery. The Velaro CN shares the ICE 3's snout, so the design reuses its measured cab face
 (`ICE3_FACE`, [germany-trains.md](germany-trains.md)) with the CRH face's own paint (the AVE S-103,
 `esS103.ts`, does the same with Renfe's).
 
