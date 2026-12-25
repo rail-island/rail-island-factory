@@ -1,7 +1,7 @@
 # HHA DT3 (Hamburg U-Bahn)
 
 **Covers** - the Hamburger Hochbahn type DT3 three-car metro unit (1968), a confirmed model on the series kit: the end car, the middle car and the unit, its two versions (the original front and the DT3-E's), the published figures and what still differs.
-**Code** - `generator/hhaDt3.ts`, `test/hhaDt3.test.ts`
+**Code** - `generator/hhaDt3.ts` (series, layout, paints), `generator/hhaDt3Face.ts` (the two fronts), `generator/hhaDt3Car.ts` (sides, roof, underfloor, bogies), `test/hhaDt3.test.ts`, `test/face-hha-dt3.test.ts`
 **See also** - [hha-dt4.md](hha-dt4.md), [shinkansen-0.md](shinkansen-0.md) (the series kit), `assets/hha-dt3/SOURCES.md`
 
 ## The design
@@ -14,21 +14,18 @@
 | `middleCar` | the middle car, 11.02 m |
 | `train` | the unit (`cars` 3, 39.52 m; 2 offered by the kit) |
 
-It is fed from a side conductor rail (`metro: true`): no pantograph. The body is unpainted
-stainless steel, ribbed (`fluting`) from the belly up to under the windows, with two red double
-sliding doors a side on every car, a narrow window in each leaf; the end car has the cab's side door
-behind the face. The roof is plain - no fans or hoods on it - and there are no gangways between the
-cars (`noGangways` on the series kit): every car's inner end is a closed wall with no diaphragm, and
-the unit's rig hinges the cars with no bellows joint between them.
+It is fed from a side conductor rail (`metro: true`): no pantograph. The sides are unpainted stainless
+steel, seventeen raised ribs from the floor to the window sills and smooth above, two red double doors a
+side under pale covers, pale collars at the inner ends, low ventilators no higher than the crown (3.35 m).
+There are no gangways (`noGangways`). The unit stands on four bogies (Bo'Bo'Bo'Bo'), one under each cab
+(2.1 m) and one under each joint (2.55 m, `jacobs`); a lone car keeps its own axle of a joint's bogie.
 
 ## Versions (the `livery` parameter)
 
-Each version has its own cab face (`dt3OldFace`, `dt3eFace`) on the same sides:
-
 | value | what |
 |---|---|
-| `dt3` | the original front: upright and flat with rounded corners, all red over a black grille, three windows - the wide one in the middle under the destination display and a narrow one each side of it - round head lamps and red tail lamps low on the face, the white HHA letters |
-| `dt3e` | the DT3-E (modernised 1994 - 2000): the glass-fibre front like the DT4's, a white face framed in red, the big black windscreen surround notched up by the white panel, the lamps in black housings, the red bumper and the HOCHBAHN lettering |
+| `dt3` | the original front as units 921 - 926 (DT3-LZB) kept it: red, a framed screen between two windows wrapped round the corners, the lit sign (U2 Niendorf-Nord), square lamps on a raised box over a black ribbed bumper |
+| `dt3e` | the DT3-E (1994 - 2000), unit 817: a white panel widening downward between red corners, a black screen notched by the white hood, black lamp housings, a red ribbed bumper, the emblem and HOCHBAHN |
 
 ## Figures
 
@@ -38,12 +35,7 @@ From de/en.wikipedia (`assets/hha-dt3/SOURCES.md`): 39.52 m over the couplers, 2
 
 ## What still differs
 
-- The real unit has four bogies (Bo'Bo'Bo'Bo'); the game couples single cars, so every car keeps
-  its own two bogies (the end car's pivots 8.2 m apart, the middle car's 6.68 m).
-- Motor bogies of 2.1 m and 2.55 m wheelbase share one wheelbase (2.3 m).
-- Window and door positions are measured from two photographs, not a drawing. The original
-  front's windows were re-measured on the Landungsbruecken photo: all three panes from 1.86 m to
-  2.86 m over the rail, the middle one 1.12 m wide and centred, the narrow ones 0.44 m wide each side
-  of it (`DT3_FRONT_PANES`), the destination display (2.94 - 3.13 m) in its own rubber frame over the
-  middle pane, the HHA emblem centred under it. The DT3-LZB's square
-  lamps, the DT3-DAT's one-piece windscreen and the DT3-N (outwardly a DT3-E) are not drawn apart.
+- The unit number of `dt3` is read off an unsharp plate (92x), the ventilators are kept below the crown
+  though the real ones stand a little over it, and the outer face of the bogies is simplified.
+- The first front had round lamps (none photographed for the model); the DT3-DAT's one-piece windscreen and
+  the DT3-N (outwardly a DT3-E) are not drawn apart.

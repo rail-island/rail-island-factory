@@ -1,7 +1,7 @@
 // The CRH5A's nose seen from the side (docs/models/china-units.md, "The CRH5A's body"): one smooth
 // convex curve from the spoiler over the coupler cover to the canopy, as on the photographs in
 // assets/cr-crh5a/. Regression: the coupler cover was drawn as a separate half ellipsoid standing
-// 0.48 m forward of the face, a snout under a step; the cover is now the face's own lower part,
+// 0.48 m forward of the face, a snout under a step; the cover is now the nose's own front,
 // its joint only a painted seam.
 
 import { describe, expect, it } from "vitest";

@@ -17,7 +17,7 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-crh380am` | CRH380AM | series, its own bullet nose, skirts and cars (`generator/cnCrh380am.ts`), Shinkansen gauge | `unit`, `cars` 2 - 6 | 6M0T test train; 500 km/h |
 | `proc-vehicle-cr-crh2a` | CRH2A | series, Shinkansen gauge, its own nose and cars (`generator/cnCrh2aTrain.ts`) | `unit`, `cars` 2 - 8 | 25.7 / 25 m cars, 8.2 m E2 nose; 250 km/h |
 | `proc-vehicle-cr-crh3c` | CRH3C | series, a nose, skirts, doors and roof of its own (`cnCrh3cTrain.ts`, `cnCrh3cNose.ts`, `cnCrh3cCar.ts`) | `unit`, `cars` 2 - 8 | end 25.675 m, middle 24.775 m, 3.1 m wide (real 3.265 m), 3.89 m high; 350 km/h |
-| `proc-vehicle-cr-crh5a` | CRH5A | series, its own cab face (`cnCrh5a.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Pendolino snout; 27.6 / 25.0 m, 3.2 m wide; 250 km/h |
+| `proc-vehicle-cr-crh5a` | CRH5A | series, its own body and nose (`cnCrh5a.ts`, `cnCrh5aNose.ts`, `cnCrh5aCar.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Pendolino snout; 27.6 / 25.0 m, 3.2 m wide; 250 km/h |
 | `proc-vehicle-cr-cr200j` | Fuxing CR200J | series: the power car as the coaches' lead car (`leadCar`), a nose of its own for each livery's version, shared with the driving trailer (`cnCr200j.ts`, `cnCr200jNose.ts`, `cnCr200jCar.ts`) | `unit` (`endCar` power car, `middleCar` coach, `drivingTrailer`, `train`), `cars` 3 - 8, `livery` (`green`, `whiteRed`) | power car 20.0 m, coach 25.5 m, driving trailer 27.955 m; 5,600 kW, 160 km/h |
 | `proc-vehicle-cr-crh6a` | CRH6A | series, its own nose (`cnCrh6aNose.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the short intercity nose; 25.7 / 25.0 m, 3.86 m high; 5,520 kW, 200 km/h |
 | `proc-vehicle-cr-cr300af` | Fuxing CR300AF | series, its own nose and cars (`generator/cnCr300af*.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | a round hatched tip, almond lamps, the red arrow; 27.525 / 25.65 m cars, 8 cars 208.8 m; sky blue; 700 kW a car (estimated), 250 km/h |
@@ -26,7 +26,7 @@ Railway's trains. Every design here is filed under China.
 | `proc-vehicle-cr-cr450bf` | Fuxing CR450BF | series, a nose, skirts and bogies of its own (`generator/cnCr450bf.ts`, `cnCr450bfNose.ts`, `cnCr450bfCar.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | prototype CR450BF-0501; 28.75 / 25.65 m cars, 8 cars 211.4 m, 3.85 m high; 400 km/h |
 | `proc-vehicle-cr-crh380b` | CRH380B | series, the CRH3C's nose and body with its own lamps, places and roof (`cnCrh380b.ts`, `cnCrh380bCar.ts`) | `unit`, `cars` 2 - 8 | end 25.675 m, middle 24.775 m, 3.1 m wide (real 3.265 m); 9,200 kW, 350 km/h |
 | `proc-vehicle-cr-crh380cl` | CRH380CL | series, a nose, skirts, doors and roof of its own (`generator/cnCrh380cl.ts`, `cnCrh380clNose.ts`, `cnCrh380clCar.ts`) on the CRH3C's lengths, UIC gauge | `unit`, `cars` 2 - 8 (real 16) | end 27.525 m (9.85 m nose), middle 24.775 m, 3.1 m wide (real 3.265 m), 3.89 m high; 350 km/h |
-| `proc-vehicle-cr-crh380d` | CRH380D | series, its own cab face (`cnCrh380d.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Zefiro 380's 10.5 m duck-bill nose; 27.85 / 26.6 m cars, 215.3 m for eight; 10,080 kW, 350 km/h |
+| `proc-vehicle-cr-crh380d` | CRH380D | series, its own nose (`cnCrh380d*.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Zefiro 380's full convex nose; 27.85 / 26.6 m cars, 215.3 m for eight; 10,080 kW, 350 km/h |
 | `proc-vehicle-cr-crh1a` | CRH1A | series, its own cab face (`cnCrh1a.ts`), Shinkansen gauge | `unit`, `cars` 2 - 8 | the Regina-derived blunt nose; 26.95 / 26.6 m, 4.04 m high; 5,300 kW, 200 km/h |
 | `proc-vehicle-cr-crh1e` | CRH1E | series, its own short wedge nose, cars and bogies (`generator/cnCrh1e*.ts`), Shinkansen gauge | `unit` (`endCar`, `middleCar` soft sleeper, `train`), `cars` 2 - 8 (real 16) | 28.25 m and 26.6 m cars, 428.9 m for sixteen; 11,000 kW (16 cars), 250 km/h |
 | `proc-vehicle-cr-crh2e` | CRH2E | series, the older E2 cab face (`generator/cnCrh2a.ts`) with its own eye lamps and crew door (`generator/cnCrh2e.ts`), Shinkansen gauge | `unit` (`middleCar` soft sleeper), `cars` 2 - 8 (real 16) | 25.7 / 25 m cars; 9,600 kW (16 cars), 250 km/h |
@@ -73,7 +73,7 @@ Railway's trains. Every design here is filed under China.
 first design, the catalog sweep; `test/cnJs.test.ts` pins the JS's length, wheelbase and bogie tender.
 The nose regression tests hold each unit's centre line to one smooth convex curve, with no knob, step or lip at the
 coupler hatch: `test/cnCr400bfNose.test.ts` (its tip at the hatch), `test/cnCrh380aNose.test.ts`,
-`test/crh5aNose.test.ts`, `test/cnCrh1aNose.test.ts`, `test/cnCrh1eNose.test.ts` (also the CRH1E's lamps, mark and roof),
+`test/crh5aNose.test.ts`, `test/face-cr-crh5a.test.ts`, `test/cnCrh1aNose.test.ts`, `test/cnCrh1eNose.test.ts` (also the CRH1E's lamps, mark and roof),
 `test/cnCr300bfNose.test.ts` (its tip on the snout), `test/cnCr450bfNose.test.ts` (silver at the tip),
 `test/cnCrh2gNose.test.ts`, `test/cnCrh380dNose.test.ts` (its tip at the coupler cover),
 `test/cnCrh3aNose.test.ts` (its tip on the coupler cover, over the skirt's lip), `test/crh5gNose.test.ts` and

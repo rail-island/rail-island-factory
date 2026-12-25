@@ -31,6 +31,7 @@ const REDRAWN = [
   "cr-hxd3c",
   "cr-crh6a",
   "cr-crh3c",
+  "db-ice3",
   "ns-plan-v",
   "lu-1938-stock",
   "renfe-277",
@@ -44,6 +45,11 @@ const REDRAWN = [
   "ns-mat46",
   "cd-841",
   "obb-1189",
+  "cr-crh380d",
+  "cr-crh5a",
+  "hha-dt3",
+  "hha-dt4",
+  "jnr-485",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

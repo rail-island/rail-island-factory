@@ -305,8 +305,8 @@ export function carFittings(m: MeshBuilder, X: At, car: { end: boolean; length: 
 
 export const BOGIE = { half: 1.25, r: 0.46 } as const;
 
-export function drawBogie(m: MeshBuilder, xc: number): void {
-  const N = 18, { half, r } = BOGIE, ay = r * Math.cos(Math.PI / N);
+export function drawBogie(m: MeshBuilder, xc: number, at: { cab?: boolean; half?: number } = {}): void {
+  const N = 18, r = BOGIE.r, half = at.half ?? BOGIE.half, ay = r * Math.cos(Math.PI / N);
   for (const dx of [-half, half]) m.scope("wheelset", () => {
     const x = xc + dx, axle = ngon(8, 0.09, 0, x, ay);
     m.sweep("steel", "z", axle, -0.95, axle, 0.95);

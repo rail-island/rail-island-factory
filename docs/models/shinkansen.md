@@ -305,8 +305,8 @@ refuses a wheelbase under 2.05 m (the bogie's brake cylinders would lie on its
 transoms) and a skirt bottom on the centre coupler's draft gear or on the transoms.
 
 `seriesHelpers.ts` holds the paint, nose and flat-cab helpers, the one-colour `striped`
-livery and the Stadler bodies `flirt()` and `kiss()`. The Velaro (ICE 3, CRH3C, AVE S-103)
-is drawn on the ICE 3's cab face (`deIce3.ts`) by each design's own module, and each Talgo by its own
+livery and the Stadler bodies `flirt()` and `kiss()`. Each Velaro (ICE 3, CRH3C, AVE S-103)
+is drawn by its own module (the S-103 on the ICE 3's old cab face, `deIce3.ts`), and each Talgo by its own
 module ([spain-trains.md](spain-trains.md)); the shared `velaro()` and `talgo()` bodies are gone.
 
 ## The 500 series
