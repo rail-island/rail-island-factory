@@ -31,6 +31,7 @@ const REDRAWN = [
   "noevog-himmelstreppe",
   "ns-mat46",
   "cd-841",
+  "jnr-485",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {
