@@ -1,17 +1,12 @@
 // The animal-drawn rail vehicles (docs/models/animal-drawn-vehicles.md): the cars and
-// wagons drawn here, the team ahead of them the kit's (animalVehicleKit.ts,
+// wagons registered here, each drawn in its own module, the team ahead of them the kit's (animalVehicleKit.ts,
 // draftAnimals.ts). With the team `none` each is the plain trailer coupled behind.
 //
 //   veh-animal-rail-budweis-coach  a passenger coach of the Ceske Budejovice - Linz
 //                                  horse railway (1832) after the preserved "Hannibal"
-//                                  (assets/animal-rail-budweis-coach): the stagecoach
-//                                  body - its tub-shaped green lower half, the black
-//                                  upper half with the door and its window - between
-//                                  two hooded outside seats (the coachman's at the
-//                                  front, the conductor's at the rear), so three places
-//                                  to sit; the scrolled iron end brackets, the luggage
-//                                  railing and trunks on the roof, the outside frame on
-//                                  four spoked wheels, 1106 mm gauge.
+//                                  (assets/animal-rail-budweis-coach): a stagecoach
+//                                  body hung on C-springs between two hooded outside
+//                                  seats, drawn in animalRailBudweisCoach.ts.
 //   veh-animal-rail-budweis-wagon  the same railway's open four-wheel goods wagon for
 //                                  salt and timber (assets/animal-rail-budweis-wagon),
 //                                  drawn in animalRailBudweisWagon.ts.
@@ -23,17 +18,12 @@
 //                                  animalRailTrolley.ts.
 //
 // Axes as every rail vehicle's: metres, +X forward (the team's end), +Y up, +Z to
-// the right, the vehicle centred on x 0, the treads on y 0. Symmetric ends are drawn
-// at +x and turned about the vertical axis (`turned`).
+// the right, the vehicle centred on x 0, the treads on y 0.
 
-import { MeshBuilder } from "./meshBuilder.ts";
-import { ngon, type Ring, type Vec3 } from "./meshCore.ts";
 import { COACH_CATALOG } from "./csdCoaches.ts";
-import { block, side } from "./vehicleParts.ts";
-import { TAU } from "./characterKit.ts";
-import { lodBlock, lodSideBox, lodWheel } from "./lodKit.ts";
 import type { CatalogFields, ParamValues, ProceduralDesign } from "./design.ts";
 import { animalVehicleDesign, buildAnimalVehicle, buildAnimalVehicleLod, type AnimalVehicleSpec } from "./animalVehicleKit.ts";
+import { COACH_HITCH, COACH_PALETTE, COACH_REINS, COACH_WHEEL_D, budweisCoachBody, budweisCoachLod } from "./animalRailBudweisCoach.ts";
 import { WAGON_HITCH, WAGON_PALETTE, WAGON_WHEEL_D, budweisWagonBody, budweisWagonLod } from "./animalRailBudweisWagon.ts";
 import { TUB_HITCH, TUB_PALETTE, TUB_WHEEL_D, mineTubBody, mineTubLod } from "./animalRailMineTub.ts";
 import { TROLLEY_HITCH, TROLLEY_PALETTE, TROLLEY_REINS, TROLLEY_WHEEL_D, trolleyBody, trolleyLod } from "./animalRailTrolley.ts";
@@ -44,304 +34,20 @@ const ANIMAL_COACH_CATALOG: CatalogFields = { ...COACH_CATALOG, traction: "anima
 const WAGON_CATALOG: CatalogFields = { ...ANIMAL_COACH_CATALOG, group: "wagon" };
 
 // ---------------------------------------------------------------------------
-// the palette
-
-const PALETTE = {
-  glass: { color: "#26323c", metallic: 0.2, roughness: 0.15, glass: true },
-  steel: { color: "#8c9198", metallic: 0.3, roughness: 0.45 },
-  wheel: { color: "#2b2c2e", metallic: 0.2, roughness: 0.6 },
-  iron: { color: "#2a2b2d", roughness: 0.7 },
-  spring: { color: "#45484c", metallic: 0.2, roughness: 0.6 },
-  brass: { color: "#d9b13a", metallic: 0.4, roughness: 0.35 },
-  gilt: { color: "#e2c03c", metallic: 0.4, roughness: 0.35 },
-  coachGreen: { color: "#4b5a35", roughness: 0.5 },
-  coachBlack: { color: "#24231f", roughness: 0.5 },
-  beading: { color: "#151513", roughness: 0.5 },
-  hoodLeather: { color: "#1c1b19", roughness: 0.55 },
-  cushion: { color: "#3e4a2c", roughness: 0.85 },
-  frameWood: { color: "#1f1e1c", roughness: 0.75 },
-  trunk: { color: "#6a4527", roughness: 0.7 },
-  trunkDark: { color: "#3c2a1c", roughness: 0.7 },
-  canvas: { color: "#8c8262", roughness: 0.9 },
-};
-
-// ---------------------------------------------------------------------------
-// shared drawing helpers
-
-/** A round rod along a polyline. */
-function rods(m: MeshBuilder, mat: string, pts: readonly Vec3[], r: number, n = 6, ends = true): void {
-  for (let i = 0; i + 1 < pts.length; i++) m.rod(mat, pts[i]!, pts[i + 1]!, r, n, ends);
-}
-
-/** Points (x, y) on the arc about (cx, cy) of radius r from a0 to a1 (radians), n segments. */
-function arcPts(cx: number, cy: number, r: number, a0: number, a1: number, n: number): Array<[number, number]> {
-  return Array.from({ length: n + 1 }, (_, i) => {
-    const a = a0 + ((a1 - a0) * i) / n;
-    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-  });
-}
-
-/** The game's track gauge (m): every rail vehicle's treads stand on it. */
-const GAME_GAUGE = 1.435;
-
-interface WheelSpec {
-  /** The prototype's track gauge (m; the model runs on GAME_GAUGE) and the wheel's tread radius. */
-  gauge: number;
-  r: number;
-  /** Facets round the tyre, spokes, the axle's half length. */
-  sides: number;
-  spokes: number;
-  axleHalf: number;
-  /** The scale of the tyre, hub and spoke sections (1 = a main-line wheel). */
-  k: number;
-}
-
-// the tyre polygon stands on a vertex: its axle a full radius over the rail head
-const axleY = (w: WheelSpec): number => w.r;
-
-/** A spoked wheelset (a rolling part) at x: axle, two tyres with flanges, hubs and spokes. */
-function wheelset(m: MeshBuilder, name: string, x: number, w: WheelSpec): void {
-  const y = axleY(w);
-  // every rail vehicle runs on the game's one gauge, standard: a narrower line's own is in its sources
-  const g = GAME_GAUGE / 2;
-  const axleHalf = Math.max(w.axleHalf, g + 0.1 * w.k + 0.02);
-  m.spin(name, [x, y, 0], () => m.scope("wheelset", () => {
-    const axle = ngon(8, 0.06 * w.k, 0, x, y);
-    m.sweep("steel", "z", axle, -axleHalf, axle, axleHalf);
-    for (const s of [-1, 1]) {
-      const [t0, t1] = side(s, g - 0.03, g + 0.075); // the tread: the rail head under it, whatever the wheel's size
-      m.tube("wheel", "z", x, y, w.r, w.r - 0.055 * w.k, t0, t1, w.sides, Math.PI / w.sides);
-      // the flange inside the rail, drawn no deeper than the tread: nothing below the rail head (y 0)
-      const [f0, f1] = side(s, g - 0.03 - 0.02 * w.k, g - 0.03);
-      m.tube("wheel", "z", x, y, w.r, w.r - 0.05 * w.k, f0, f1, w.sides, Math.PI / w.sides);
-      const hub = ngon(8, 0.09 * w.k, 0, x, y);
-      const [h0, h1] = side(s, g - 0.02 * w.k, g + 0.1 * w.k);
-      m.sweep("wheel", "z", hub, h0, hub, h1);
-      const zc = s * (g + 0.025 * w.k);
-      for (let k = 0; k < w.spokes; k++) {
-        const a = (TAU * (k + 0.5)) / w.spokes;
-        const [c, sn] = [Math.cos(a), Math.sin(a)];
-        m.rod("wheel", [x + 0.08 * w.k * c, y + 0.08 * w.k * sn, zc], [x + (w.r - 0.05 * w.k) * c, y + (w.r - 0.05 * w.k) * sn, zc], 0.022 * w.k, 4, false);
-      }
-    }
-  }));
-}
-
-/** A draw hook at the end of the frame: the bar out of the headstock and the pin. */
-function drawHook(m: MeshBuilder, x0: number, x1: number, y: number, h: number): void {
-  m.scope("draw hook", () => {
-    block(m, "iron", x0, x1, y - h, y + h, -0.03, 0.03);
-    m.rod("iron", [x1, y + 0.05, 0], [x1, y - 0.06, 0], 0.022, 6);
-  });
-}
-
-// ---------------------------------------------------------------------------
-// 1. the Budweis-Linz coach ("Hannibal")
-
-const BW_WHEEL: WheelSpec = { gauge: 1.106, r: 0.43, sides: 22, spokes: 10, axleHalf: 0.72, k: 1 };
-const BW_AXLE_X = 0.74;
-const CO_HALF = 1.24; // the body's half length
-const CO_HW = 0.8; // half width over the lower body
-const CO_WAIST = 1.78;
-const CO_ROOF = 2.92;
-const CO_FRAME = 1.96; // the frame's half length over the headstocks
-
-/** The outside frame: sole bars, headstocks, cross beams, axle guards and boxes, springs, brake. */
-function coachFrame(m: MeshBuilder, half: number, w: WheelSpec, axleX: number, top: number): void {
-  const y = axleY(w);
-  m.scope("frame", () => {
-    for (const s of [-1, 1]) {
-      block(m, "frameWood", -half + 0.05, half - 0.05, top - 0.18, top, ...side(s, 0.64, 0.74));
-      for (const x of [-axleX, axleX]) {
-        // the axle guards and the box between them, the spring over the box
-        for (const d of [-0.13, 0.13]) block(m, "iron", x + d - 0.025, x + d + 0.025, y - 0.12, top - 0.18, ...side(s, 0.66, 0.72));
-        block(m, "iron", x - 0.1, x + 0.1, y - 0.09, y + 0.1, ...side(s, 0.62, 0.77));
-        for (let k = 0; k < 3; k++) {
-          const hl = 0.36 - k * 0.09;
-          block(m, "spring", x - hl, x + hl, top - 0.24 + k * 0.022, top - 0.222 + k * 0.022, ...side(s, 0.665, 0.715));
-        }
-      }
-    }
-    for (const e of [-1, 1]) block(m, "frameWood", ...side(e, half - 0.1, half), top - 0.21, top + 0.01, -0.8, 0.8);
-    for (const x of [-0.9, 0, 0.9]) block(m, "frameWood", x - 0.05, x + 0.05, top, top + 0.06, -0.74, 0.74);
-  });
-  m.scope("brake", () => {
-    // the blocks on the left wheels, worked by a hand lever along the frame
-    const xb = -axleX - w.r - 0.04;
-    for (const s of [-1, 1]) block(m, "frameWood", xb - 0.035, xb + 0.035, y - 0.12, y + 0.12, ...side(s, 0.5, 0.6));
-    m.rod("iron", [xb, y, -0.62], [xb, y, 0.62], 0.02, 5);
-    m.rod("iron", [xb, y, -0.62], [-half + 0.1, top - 0.08, -0.78], 0.02, 5);
-    m.rod("iron", [-half + 0.1, top - 0.08, -0.78], [-half - 0.08, top + 0.35, -0.8], 0.022, 5);
-  });
-}
-
-/** The lower body's side profile (x, y): a tub, straight above, rounded under each end. */
-const LOWER: Array<[number, number]> = [
-  [-CO_HALF, CO_WAIST], ...arcPts(-CO_HALF + 0.56, 1.5, 0.56, Math.PI, 1.5 * Math.PI, 5), ...arcPts(CO_HALF - 0.56, 1.5, 0.56, 1.5 * Math.PI, 2 * Math.PI, 5), [CO_HALF, CO_WAIST],
-];
-
-function coachBody(m: MeshBuilder): void {
-  m.scope("lower body", () => {
-    m.sweep("coachGreen", "z", LOWER, -CO_HW, LOWER, CO_HW);
-    for (const s of [-1, 1]) {
-      const z = s * (CO_HW + 0.008);
-      // the beading round the tub's edge and the door's edges
-      rods(m, "beading", LOWER.slice(0, -1).map(([x, y]) => [x, y, z] as Vec3), 0.014, 4);
-      for (const x of [-0.34, 0.34]) block(m, "beading", x - 0.012, x + 0.012, 0.94, CO_WAIST, ...side(s, CO_HW, CO_HW + 0.012));
-      // the class numeral "II" on the door
-      const zz = side(s, CO_HW, CO_HW + 0.006);
-      for (const x of [-0.05, 0.05]) block(m, "gilt", x - 0.014, x + 0.014, 1.3, 1.52, ...zz);
-      for (const y of [1.29, 1.51]) block(m, "gilt", -0.085, 0.085, y, y + 0.018, ...zz);
-    }
-    block(m, "beading", -CO_HALF - 0.025, CO_HALF + 0.025, CO_WAIST - 0.03, CO_WAIST + 0.035, -CO_HW - 0.025, CO_HW + 0.025);
-  });
-  m.scope("upper body", () => {
-    const hw = CO_HW - 0.03;
-    block(m, "coachBlack", -CO_HALF + 0.02, CO_HALF - 0.02, CO_WAIST + 0.035, CO_ROOF, -hw, hw);
-    for (const s of [-1, 1]) {
-      m.scope(s > 0 ? "right side" : "left side", () => {
-        const z = side(s, hw, hw + 0.012);
-        // the door: its frame, the window with its glazing bars, the handle
-        for (const x of [-0.34, 0.34]) block(m, "beading", x - 0.015, x + 0.015, CO_WAIST, CO_ROOF - 0.08, ...z);
-        block(m, "beading", -0.34, 0.34, CO_ROOF - 0.11, CO_ROOF - 0.08, ...z);
-        block(m, "glass", -0.24, 0.24, 1.98, 2.66, ...side(s, hw + 0.002, hw + 0.006));
-        for (const x of [-0.25, 0, 0.25]) block(m, "beading", x - 0.016, x + 0.016, 1.96, 2.68, ...side(s, hw + 0.003, hw + 0.016));
-        for (const y of [1.96, 2.32, 2.67]) block(m, "beading", -0.25, 0.25, y - 0.016, y + 0.016, ...side(s, hw + 0.003, hw + 0.016));
-        block(m, "brass", 0.25, 0.3, 1.86, 1.89, ...side(s, CO_HW, CO_HW + 0.04));
-        // the panel mouldings either side of the door
-        for (const [a, b] of [[-1.12, -0.44], [0.44, 1.12]] as const) {
-          block(m, "beading", a, b, 1.9, 1.92, ...z);
-          block(m, "beading", a, b, 2.74, 2.76, ...z);
-          block(m, "beading", a, a + 0.02, 1.92, 2.74, ...z);
-          block(m, "beading", b - 0.02, b, 1.92, 2.74, ...z);
-        }
-      });
-    }
-    // the end windows looking onto the outside seats
-    for (const e of [-1, 1]) {
-      const x = side(e, CO_HALF - 0.02, CO_HALF - 0.012);
-      block(m, "glass", ...x, 2.45, 2.78, -0.36, 0.36);
-      block(m, "beading", ...side(e, CO_HALF - 0.02, CO_HALF), 2.42, 2.45, -0.4, 0.4);
-    }
-  });
-  m.scope("roof", () => {
-    const r: Ring = [[-CO_HW - 0.03, CO_ROOF], [CO_HW + 0.03, CO_ROOF], [CO_HW + 0.03, CO_ROOF + 0.05], [0.45, CO_ROOF + 0.1], [0, CO_ROOF + 0.115], [-0.45, CO_ROOF + 0.1], [-CO_HW - 0.03, CO_ROOF + 0.05]];
-    m.sweep("hoodLeather", "x", r, -CO_HALF - 0.04, r, CO_HALF + 0.04);
-    m.scope("railing", () => {
-      const [x, z, y0, y1] = [CO_HALF - 0.1, CO_HW - 0.06, CO_ROOF + 0.06, CO_ROOF + 0.3];
-      const loop: Vec3[] = [[x, y1, z], [-x, y1, z], [-x, y1, -z], [x, y1, -z], [x, y1, z]];
-      rods(m, "iron", loop, 0.014, 5);
-      rods(m, "iron", loop.map(([a, , c]) => [a, y0 + 0.12, c] as Vec3), 0.01, 4);
-      for (const px of [-x, -x / 3, x / 3, x]) for (const s of [-1, 1]) m.rod("iron", [px, y0, s * z], [px, y1, s * z], 0.012, 4, false);
-      for (const s of [-1, 1]) m.rod("iron", [s * x, y0, 0], [s * x, y1, 0], 0.012, 4, false);
-    });
-    m.scope("luggage", () => {
-      const y = CO_ROOF + 0.1;
-      block(m, "trunk", -0.95, -0.25, y, y + 0.32, -0.52, 0.42);
-      for (const x of [-0.8, -0.4]) block(m, "iron", x - 0.02, x + 0.02, y + 0.005, y + 0.33, -0.53, 0.43);
-      block(m, "trunkDark", -0.12, 0.5, y, y + 0.22, -0.3, 0.56);
-      const roll = ngon(8, 0.13, 0, -0.38, y + 0.13);
-      m.sweep("canvas", "x", roll, 0.6, roll, 1.05);
-    });
-  });
-}
-
-/** One outside seat, drawn at the front (+x): the seat box, cushions, the footboard and dash, the hood, the scrolled brackets. */
-function coachEnd(m: MeshBuilder): void {
-  const x0 = CO_HALF;
-  m.scope("seat", () => {
-    block(m, "coachBlack", x0, 1.8, 1.56, 1.84, -0.72, 0.72);
-    block(m, "cushion", x0 + 0.02, 1.78, 1.84, 1.93, -0.7, 0.7);
-    block(m, "cushion", x0, x0 + 0.08, 1.93, 2.44, -0.7, 0.7);
-    // the footboard on its brackets and the leather dash in front of it
-    block(m, "frameWood", 1.8, 2.12, 1.28, 1.32, -0.72, 0.72);
-    for (const s of [-1, 1]) m.rod("iron", [1.86, 1.3, s * 0.62], [1.64, 1.57, s * 0.62], 0.018, 5);
-    m.slab("hoodLeather", [[2.12, 1.32, -0.72], [2.12, 1.32, 0.72], [2.16, 1.72, 0.72], [2.16, 1.72, -0.72]], [-0.025, 0, 0]);
-    // the hand irons either side of the seat
-    for (const s of [-1, 1]) rods(m, "iron", [[x0 + 0.02, 2.12, s * 0.76], [1.72, 2.12, s * 0.76], [1.76, 1.84, s * 0.76]], 0.012, 4);
-  });
-  m.scope("hood", () => {
-    // the calash: a rounded leather hood flaring out to its mouth over the seat, its hoops
-    const xf = 2.12;
-    const prof = (x: number): Array<[number, number]> => {
-      const t = (x - x0) / (xf - x0);
-      const w = CO_HW + 0.02 + 0.2 * t;
-      const yb = 1.95 + 0.25 * t;
-      const yt = 3.0 + 0.2 * t;
-      const r = 0.25 + 0.06 * t;
-      return [[w, yb], ...arcPts(w - r, yt - r, r, 0, Math.PI / 2, 3), ...arcPts(-w + r, yt - r, r, Math.PI / 2, Math.PI, 3), [-w, yb]];
-    };
-    const [p0, p1] = [prof(x0), prof(xf)];
-    for (let i = 0; i + 1 < p0.length; i++) {
-      const [a0, b0, a1, b1] = [p0[i]!, p0[i + 1]!, p1[i]!, p1[i + 1]!];
-      // outward: away from the hood's axis
-      const mz = (a0[0] + b0[0]) / 2;
-      const my = (a0[1] + b0[1]) / 2 - 2.6;
-      const l = Math.hypot(mz, my) || 1;
-      m.slab("hoodLeather", [[x0, a0[1], a0[0]], [x0, b0[1], b0[0]], [xf, b1[1], b1[0]], [xf, a1[1], a1[0]]], [0, (0.022 * my) / l, (0.022 * mz) / l]);
-    }
-    for (const x of [1.62, 1.98]) {
-      const pts = prof(x).map(([z, y]) => [x, y + 0.012 * Math.sign(y - 2.6), z * 1.03] as Vec3);
-      rods(m, "iron", pts, 0.014, 4);
-    }
-    // the side curtains rolled up under the hood's lower edges
-    for (const s of [-1, 1]) m.rod("hoodLeather", [x0 + 0.05, 2.0, s * (p0[0]![0] + 0.04)], [xf - 0.05, 2.2, s * (p1[0]![0] + 0.04)], 0.065, 6);
-  });
-  m.scope("brackets", () => {
-    // the scrolled irons from the frame's end up under the seat box
-    for (const s of [-1, 1]) {
-      const z = s * 0.56;
-      const scroll = arcPts(1.86, 1.2, 0.34, -0.55 * Math.PI, 0.9 * Math.PI, 9).map(([x, y]) => [x, y, z] as Vec3);
-      rods(m, "iron", [[CO_FRAME - 0.12, 0.82, z], ...scroll, [1.55, 1.56, z]], 0.03, 6);
-      const curl = arcPts(1.62, 1.5, 0.08, 0, TAU * 0.8, 5).map(([x, y]) => [x, y, z] as Vec3);
-      rods(m, "iron", curl, 0.022, 5);
-    }
-  });
-  drawHook(m, CO_FRAME, CO_FRAME + 0.16, 0.69, 0.03);
-}
-
-function budweisCoachBody(m: MeshBuilder): void {
-  m.scope("running gear", () => {
-    wheelset(m, "wheelset-1", BW_AXLE_X, BW_WHEEL);
-    wheelset(m, "wheelset-2", -BW_AXLE_X, BW_WHEEL);
-    coachFrame(m, CO_FRAME, BW_WHEEL, BW_AXLE_X, 0.82);
-    m.scope("steps", () => {
-      for (const s of [-1, 1]) {
-        block(m, "frameWood", -0.2, 0.2, 0.5, 0.54, ...side(s, 0.78, 0.98));
-        for (const x of [-0.15, 0.15]) m.rod("iron", [x, 0.52, s * 0.9], [x, 0.7, s * 0.72], 0.016, 4);
-      }
-    });
-  });
-  m.scope("body", () => coachBody(m));
-  m.scope("front seat", () => coachEnd(m));
-  m.scope("rear seat", () => m.turned(0, () => coachEnd(m)));
-}
-
-function budweisCoachLod(m: MeshBuilder): void {
-  lodSideBox(m, "coachGreen", [[-0.8, 0.94], [0.8, 0.94], [CO_HALF, CO_WAIST], [-CO_HALF, CO_WAIST]], -CO_HW, CO_HW);
-  lodBlock(m, -CO_HALF, CO_HALF, CO_WAIST, CO_ROOF + 0.1, -CO_HW + 0.03, CO_HW - 0.03, { side: "coachBlack", top: "hoodLeather" });
-  lodBlock(m, -0.95, 0.5, CO_ROOF + 0.1, CO_ROOF + 0.4, -0.5, 0.5, { side: "trunk" });
-  for (const e of [-1, 1]) {
-    const [x0, x1] = e > 0 ? [CO_HALF, 2.12] : [-2.12, -CO_HALF];
-    lodBlock(m, x0, x1, 1.95, 3.15, -0.95, 0.95, { side: "hoodLeather" });
-    lodBlock(m, x0, x1, 1.3, 1.95, -0.72, 0.72, { side: "coachBlack", top: false });
-  }
-  lodBlock(m, -CO_FRAME, CO_FRAME, 0.6, 0.84, -0.74, 0.74, { side: "frameWood" });
-  for (const x of [-BW_AXLE_X, BW_AXLE_X]) for (const s of [-1, 1]) lodWheel(m, "wheel", x, BW_WHEEL.r, ...side(s, 0.5, 0.62), 8);
-}
+// 1. the Budweis-Linz coach "Hannibal" (animalRailBudweisCoach.ts)
 
 const BUDWEIS_COACH: AnimalVehicleSpec = {
   id: "veh-animal-rail-budweis-coach",
   title: "Budweis-Linz Coach",
   kind: "rail",
   catalog: ANIMAL_COACH_CATALOG,
-  palette: PALETTE,
+  palette: COACH_PALETTE,
   weight: 1.8,
   maxspeed: 15,
-  hitch: [CO_FRAME + 0.16, 0.69, 0],
-  reins: [2.0, 2.15, 0],
+  hitch: COACH_HITCH,
+  reins: COACH_REINS,
   body: budweisCoachBody,
-  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: 2 * BW_WHEEL.r }],
+  rolling: [{ nodes: ["wheelset-1", "wheelset-2"], diameter: COACH_WHEEL_D }],
   lod: budweisCoachLod,
   references: "animal-rail-budweis-coach",
 };

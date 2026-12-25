@@ -6,7 +6,7 @@ hitched on rail and on the road, the trailer, the budget, the distant model, gam
 sounds, OpenTTD, references, deviations and tests. The former horse tram is the double-deck car.
 **Code** - `generator/animalVehicleKit.ts` (`AnimalVehicleSpec`, `buildAnimalVehicle`,
 `buildAnimalVehicleLod`, `animalVehicleDesign`), `generator/animalTrams.ts`,
-`generator/animalRail.ts`, `generator/animalRailBudweisWagon.ts`, `generator/animalRailMineTub.ts`, `generator/animalRailTrolley.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
+`generator/animalRail.ts`, `generator/animalRailBudweisCoach.ts`, `generator/animalRailBudweisWagon.ts`, `generator/animalRailMineTub.ts`, `generator/animalRailTrolley.ts`, `generator/animalBuses.ts`, `generator/concordCoach.ts`,
 `generator/coachKit.ts` (the road coaches' wheels, fore-carriage and curved coachwork), `generator/draftAnimals.ts` (the team),
 `generator/rig.ts` (`VehicleRig.team`), `generator/soundMapping.ts` (`teamSounds`),
 `generator/openttdTable.ts`, `generator/factTable.ts`, `test/animalDrawn.test.ts`
@@ -111,8 +111,10 @@ is the salt wagon rebuilt at Kerschbaum: low sides of eleven stakes leaning outw
 open but for an iron bar, four spoked wheels close together under the middle, cross beams, longitudinal beams and double bolsters
 between them and the deck, a long bent brake lever on the left. Its body is set out 0.12 m a side so that it overhangs the
 standard-gauge wheels as the original does its 1106 mm ones; the draw iron on the end chain is the model's own.
-The Budweis-Linz coach is one closed compartment with a
-hooded seat at each end, as "Hannibal" is. The paired horses' collars touch a little in the
+The Budweis-Linz coach (`animalRailBudweisCoach.ts`, `test/face-animal-rail-budweis-coach.test.ts`) is "Hannibal":
+a body whose belly is one arc, hung on straps from four heavy C-springs that stand on the frame's beams, and at each end
+an outside seat under a leather hood that flares up and out to its lip, with a sagging apron before it. Heights follow a
+side drawing; the body is 5 % and the hoods 15 % shorter than drawn, so that the coach keeps its length over couplings. The paired horses' collars touch a little in the
 pair; any species may pull any vehicle, so some pairings are unhistorical by design.
 
 ## Checking
