@@ -1,7 +1,7 @@
 # Japanese conventional-line electric units
 
 **Covers** - the seven Japanese conventional-line units (`proc-vehicle-jr-e235`, `-jnr-103`, `-odakyu-gse`, `-kintetsu-hinotori`, `-jr-e259`, `-jnr-485`, `-hankyu-9000`): their series specs on the Shinkansen series kit, their cab faces measured from photographs, doors and windows, liveries, the gauge and tests.
-**Code** - `generator/jpEmus.ts` (`JP_EMUS`, `JP_EMU_SERIES`), `generator/jrE259.ts`, `jrE259Nose.ts` and `jrE259Car.ts` (the E259), `generator/jnr485.ts` (the 485), `generator/shinkansen.ts` (`ShinkansenSeries`, `buildSeries`, `seriesDesign`), `generator/usTransit.ts` (`drawCar`), `test/jpEmus.test.ts`, `test/face-jr-e259.test.ts`, `assets/jr-e235/`, `assets/jnr-103/`, `assets/odakyu-gse/`, `assets/kintetsu-hinotori/`, `assets/jr-e259/`, `assets/jnr-485/`, `assets/hankyu-9000/`
+**Code** - `generator/jpEmus.ts` (`JP_EMUS`, `JP_EMU_SERIES`), `generator/jrE259.ts`, `jrE259Nose.ts` and `jrE259Car.ts` (the E259), `generator/jnr485.ts`, `jnr485Nose.ts`, `jnr485Skin.ts`, `jnr485Cab.ts`, `jnr485Marks.ts` and `jnr485Car.ts` (the 485), `generator/shinkansen.ts` (`ShinkansenSeries`, `buildSeries`, `seriesDesign`), `generator/usTransit.ts` (`drawCar`), `test/jpEmus.test.ts`, `test/face-jr-e259.test.ts`, `test/face-jnr-485.test.ts`, `assets/jr-e235/`, `assets/jnr-103/`, `assets/odakyu-gse/`, `assets/kintetsu-hinotori/`, `assets/jr-e259/`, `assets/jnr-485/`, `assets/hankyu-9000/`
 **See also** - [shinkansen.md](shinkansen.md), [jnr-locos.md](jnr-locos.md), [jr-kiha40.md](jr-kiha40.md), [us-transit.md](us-transit.md)
 
 ## The designs
@@ -183,29 +183,12 @@ own layout (`HK_LAYOUT`) and fittings (`hkFittings`) in place of the generic fla
 
 ## The 485 series
 
-`generator/jnr485.ts` (`S485`): the KuHa 481 in its early bonnet form (0 and 100 numbers), measured
-on the photographs in `assets/jnr-485/` (SOURCES.md) against the published heights (floor 1.23 m, the
-cab's top 3.88 m).
-
-- **Body** - bottom 0.91 m, gutter 3.13 m, crown 3.45 m; windows 2.03 - 2.69 m, 1.45 m wide at a 1.8 m
-  pitch (two seat rows each): seven on the end car from 5.64 m behind the tip, nine on the intermediate
-  car; folding doors 0.7 m, behind the cab (4.47 m) and at the rear. Bogie centres 14.15 m, the end car's
-  leading bogie under the cab 3.0 m behind the tip.
-- **Bonnet** - a cab face joined to the body 4.2 m behind the tip: upright from the bumper band to the
-  crease at 2.43 m, then the hood rounding back to the windscreens' foot at 3.13 m (2.65 m behind the
-  tip), its top falling to the sides (`bulge`) so that its shoulder climbs along the side. On it the
-  red lamp boxes (head lamp 1.77 m over the tail lamp, at +-1.1 m) as pods, the eyebrows, the JNR wing
-  emblem, the framed headboard; along the sides the whiskers (the red block with three cream lines, to
-  3.7 m); under it the skirt to 0.44 m and the red coupler cover (`reach` 0.24 m).
-- **Cab** - a second painted surface (cabNose.ts) standing above the gutter, its sides leaning in to
-  2.16 m across the roof: two windscreens 3.13 - 3.6 m raked 0.32 m back, the raked side windows, the
-  grey roof from 3.66 m, a rear wall at 4.35 m and the headlight pod on top (to 4.24 m). The distant
-  model draws it as a box (`lodRoof`).
-- **Roof** - AU13 air conditioners, four on the end car and five on the intermediate car clear of the
-  diamond pantograph; grey.
-- **Liveries** - `jnr`: cream and red (red to 1.17 m, the window band 1.94 - 2.83 m stopping at the door
-  behind the cab, cream skirt), KuHa 481-26. `kyushu`: JR Kyushu's "Red Express" all red with white
-  lines and "RED EXPRESS" on the end car's sides, black headboard, KuHa 481-33.
+`generator/jnr485.ts` (`S485`): the KuHa 481 in the bonnet form of the 0 and 100 numbers, 481-26 in JNR colours
+("Hibari") and 481-33 as JR Kyushu's Red Express. The kit's cab face is left open; `jnr485Nose.ts` draws the hood as
+its own mesh, painted by cutting the fields into it (`jnr485Skin.ts`), with the lamp boxes, emblem, skirt and coupler
+cover, `jnr485Cab.ts` the cab and the lamp pod, `jnr485Marks.ts` the headboard and lettering, `jnr485Car.ts` the roof
+units, bogies and underfloor. The measurements (cameras fitted to four photographs) stand in those files. The lone
+intermediate car is a MoHa 484 with both pantographs, one raised; a train's other motor cars are MoHa 485s.
 
 ## Deviations
 
@@ -228,10 +211,8 @@ Each section above names what its model still leaves out; in short:
 - **E259** - the spare pantograph on car 5 is not drawn; the cab cap's rear end is square; the red roof's
   slanted edge shows the kit's strips; the coupler sits at 1.0 m (0.88 m real); the other end car is a
   mirrored KuRo, not a KuHa E258.
-- **485** - the Kyushu livery shares the JNR face's geometry, so its white lines sit where the JNR whiskers
-  are ("RED EXPRESS" is not drawn on the face); one diamond pantograph per motor pair where the MoHa 484
-  has two; the cab's small rear window and the bonnet's side grilles are left out; the distant model's
-  window band runs on to the cab.
+- **485** - the underfloor boxes and the MoHa 484's roof are simplified, the KuHa's roof has no cooling-unit
+  pipes; the Red Express board's small print is drawn as bars; the distant model's window band runs on to the cab.
 - **Hankyu 9000** - the Mc 9000 carries two pantographs, the kit one per end car; the skirt's facets and
   the underfloor equipment are simplified.
 
