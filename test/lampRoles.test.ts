@@ -29,7 +29,7 @@ const REDRAWN = [
   "renfe-592",
   "ns-icng",
   "noevog-himmelstreppe",
-  "ns-mat46",
+  "ns-mat46", "hha-dt3",
 ];
 
 describe("lamp roles of redrawn vehicles", () => {

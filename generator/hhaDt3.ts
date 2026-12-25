@@ -1,261 +1,124 @@
 // Hamburger Hochbahn type DT3 (Linke-Hofmann-Busch; prototype 1966, series 1968 - 1971): the
 // three-car unit of the Hamburg U-Bahn, fed at 750 V DC from a side conductor rail touched from below,
-// so no pantograph. Drawn on the series kit (shinkansen.ts) with its own cab faces (seriesCab.ts): a
-// narrow lightweight steel body (2.48 m) clad in unpainted stainless sheet - ribbed below the windows,
-// smooth above - with red double doors, and a red cab end.
+// so no pantograph. Drawn on the series kit (shinkansen.ts) with its own fronts (hhaDt3Face.ts) and its
+// own sides, roof and bogies (hhaDt3Car.ts): a narrow body (2.48 m) clad in unpainted stainless sheet,
+// seventeen ribs below the windows and smooth above, red double doors, a red cab end, pale collars at
+// the inner ends.
 //
-// The unit is an end car, a shorter middle car and a second end car, every axle powered
-// (Bo'Bo'Bo'Bo'), with no gangways between the cars (`noGangways`) and nothing on the plain roof. The kit gives every car its own two bogies (a car
-// stands alone in the game). Two double doors a side on every car.
+// An end car, a shorter middle car and a second end car on four motor bogies (Bo'Bo'Bo'Bo'): one under
+// each cab and one under each joint, no gangways between the cars. A lone car keeps its own half of a
+// joint's bogie (`jacobs`).
 //
-// One design `proc-vehicle-hha-dt3`: the end car (the default), the middle car, or the whole unit;
-// two versions as liveries, each with its own face:
-// - `dt3`: the original front - upright and flat with rounded corners, painted red, three windows
-//   (the wide one in the middle under the destination display, a narrow one each side of it), the
-//   lamps low on the face and the black grille along its foot (photo-hamburg-u-bahn-station-
-//   landungsbrucke).
-// - `dt3e`: the DT3-E, modernised 1994 - 2000 with a glass-fibre front like the DT4's - a white face
-//   framed in red, the big black windscreen surround notched up by the white panel, the lamps in the
-//   panel and the red bumper (photo-saarlandstrae-hamburg).
+// Two builds as liveries, each from photographs of that build:
+// - `dt3`: the front the type was built with, as units 921 - 926 (the DT3-LZB) kept it to the end:
+//   a U2 train (photo-u-bahn-hh-dt3-pa140168; its plate reads 92x, taken as 921), its first window on
+//   the left side halved.
+// - `dt3e`: the DT3-E, modernised 1994 - 2000: unit 817 of the U3 (photo-hha-train-817-at-landungsbruecken).
 //
 // Published figures (assets/hha-dt3/SOURCES.md): 39.52 m over the couplers for the unit, end cars
 // 13.81 m and the middle car 10.72 m over their bodies, 2,480 mm wide, 3,350 mm high, floor 1,060 mm,
-// bogie pivots 8.2 m apart (end car) and 6.68 m (middle car), 8 x 80 kW = 640 kW, 80 km/h in service,
+// bogie wheelbases 2.1 m (cab) and 2.55 m (joint), 8 x 80 kW = 640 kW, 80 km/h in service,
 // 46.65 t empty, 92 seats and 364 places. See docs/models/hha-dt3.md.
 
 import type { MeshBuilder } from "./meshBuilder.ts";
 import type { ProceduralDesign, ParamValues } from "./design.ts";
 import type { Pt } from "./sliceLoft.ts";
+import type { SliceBody } from "./sliceBody.ts";
+import type { LeafShape } from "./usTransit.ts";
 import { buildSeries, buildSeriesLod, seriesDesign, seriesParams, type SeriesLayout, type ShinkansenLivery, type ShinkansenSeries } from "./shinkansen.ts";
 import type { SeriesCabFace } from "./seriesCab.ts";
 import { c, NO_NOSE } from "./seriesHelpers.ts";
-import type { SliceBody } from "./sliceBody.ts";
-import { block } from "./vehicleParts.ts";
+import { BELLY, CROWN, dt3eFace, dt3OldFace, FOOT, HALF_W, JOIN, SHOULDER } from "./hhaDt3Face.ts";
+import { cabBogie, DOOR_Y, END_SIDES, END_VENTS, FIRST_WINDOW, HALF_WINDOW, jointBogie, loneAxle, MID_SIDES, MID_VENTS, RIBS, sides, underfloor, ventilators, WHEEL_R, WHEELBASE, WINDOW_Y, type Dt3Sides } from "./hhaDt3Car.ts";
+
+export { dt3eFace, dt3OldFace } from "./hhaDt3Face.ts";
 
 /** Lengths over the couplers: 39.52 m for the unit; the middle car's 10.72 m body plus its coupling gaps. */
 export const DT3_LENGTH = 39.52;
 export const DT3_MID_LENGTH = 11.02;
 export const DT3_END_LENGTH = (DT3_LENGTH - DT3_MID_LENGTH) / 2;
-/** Crown (3,350 mm), shoulder, belly, skirt bottom and top over the rail; half width (2,480 mm). */
-const C = 3.35;
-const S = 3.1;
-const [B, A, Y] = [0.62, 0.84, 0.9];
-export const DT3_W = 1.24;
-/** The coupler's head ahead of the face's tip. */
-const REACH = 0.25;
-/** The coupling gap the kit leaves at a body's inner end. */
-const GAP = 0.15;
-
-/** The passenger windows' sill and head; the ribbed cladding from the belly up to under the sill. */
-export const DT3_WINDOWS: readonly [number, number] = [1.86, 2.78];
-const RIBS: readonly [number, number] = [A + 0.08, 1.76];
-
-// ---- the original front ----
-
-/** Where the face meets the body: the roof's short roll over the flat face has reached the crown. */
-const JOIN_OLD = 0.32;
-/** The face's centre line [y, d behind the tip]: upright, leaning back a little up to the roof's roll. */
-const PROFILE_OLD: Pt[] = [[B, 0.03], [A, 0], [1.6, 0], [2.4, 0.015], [3.0, 0.05], [3.16, 0.1], [3.27, 0.18], [C, JOIN_OLD]];
-/** Measured on the reference photo: the panes from about 1.86 m to 2.86 m over the rail, the destination display above them. */
-const DISPLAY_OLD: readonly [number, number] = [2.94, 3.13];
-const PANES_OLD: readonly [number, number] = [1.86, 2.86];
-const ROWS_OLD = [...new Set([...PROFILE_OLD.map(([y]) => y), 1.0, 1.2, PANES_OLD[0], PANES_OLD[1], DISPLAY_OLD[0], DISPLAY_OLD[1]])].sort((a, b) => a - b);
-/** The three front windows' lateral spans: the wide one centred under the display, a narrow one each side. */
-export const DT3_FRONT_PANES: ReadonlyArray<readonly [number, number]> = [[-1.12, -0.68], [-0.56, 0.56], [0.68, 1.12]];
-const LAMP_OLD = 1.08;
-
-export function dt3OldFace(): SeriesCabFace {
-  return {
-    dJoin: JOIN_OLD, reach: REACH, first: 3.6, roofFrom: C + 1, bulge: 0.01, tolerance: 0.03, cols: [4, 3, 1, 1],
-    profile: PROFILE_OLD,
-    // flat in plan with well rounded upright corners
-    corner: [[B, 0.16], [2.0, 0.22], [3.05, 0.24], [C, 0.05]],
-    rows: ROWS_OLD,
-    // the black grille along the foot, red above it
-    bands: () => [[0, A, "blackPanel"], [A, 9, "red"]],
-    wrap: true,
-    lodGlass: { hw: 1.0, y: PANES_OLD },
-    masks: [
-      // the black rubber frames of the three windows and of the display
-      ...DT3_FRONT_PANES.map(([a, e]) => ({ lat: [a - 0.06, e + 0.06] as [number, number], y: [PANES_OLD[0] - 0.05, PANES_OLD[1] + 0.05] as [number, number], r: 0.1, mat: "rubber" })),
-      { lat: [-0.5, 0.5], y: [DISPLAY_OLD[0] - 0.04, DISPLAY_OLD[1] + 0.03], r: 0.06, mat: "rubber" },
-    ],
-    panes: [
-      // the wide window in the middle and a narrow one each side of it, the display over the wide one
-      ...DT3_FRONT_PANES.map(([a, e]) => ({ lat: [a, e] as [number, number], y: PANES_OLD, r: 0.07 })),
-      { lat: [-0.44, 0.44], y: DISPLAY_OLD, r: 0.03, mat: "display" },
-    ],
-    // the HHA emblem in white under the middle window
-    texts: [{ text: "HHA", lat: 0, y: 1.55, h: 0.15, mat: "white" }],
-    // the round head lamps and the red tail lamps beside them, low on the face
-    lamps: [[-0.8, LAMP_OLD, 0.07, "lampHead"], [0.8, LAMP_OLD, 0.07, "lampHead"], [-0.6, LAMP_OLD, 0.05, "lampRed"], [0.6, LAMP_OLD, 0.05, "lampRed"]],
-    wipers: [[[0.5, 1.92], [0.1, 2.6]]],
-  };
-}
-
-// ---- the DT3-E front ----
-
-const JOIN_E = 0.5;
-const BUMPER = 0.86;
-const WINDOW_E: readonly [number, number] = [1.68, 3.14];
-const SCREEN_E: readonly [number, number] = [2.0, 2.88];
-const DISPLAY_E: readonly [number, number] = [2.94, 3.1];
-const LAMP_E = 1.5;
-/** The face's centre line: upright from the bumper to the panel, the windscreen leaning back into the roof's roll. */
-const PROFILE_E: Pt[] = [[B, 0.03], [BUMPER, 0], [1.0, 0], [1.6, 0.01], [WINDOW_E[0], 0.03], [2.4, 0.1], [2.95, 0.18], [3.15, 0.26], [3.27, 0.36], [C, JOIN_E]];
-const ROWS_E = [...new Set([...PROFILE_E.map(([y]) => y), 1.2, 1.95, SCREEN_E[0], SCREEN_E[1], DISPLAY_E[0], DISPLAY_E[1]])].sort((a, b) => a - b);
-
-export function dt3eFace(): SeriesCabFace {
-  return {
-    dJoin: JOIN_E, reach: REACH, first: 3.6, roofFrom: C + 1, bulge: 0.015, tolerance: 0.03, cols: [4, 3, 1, 1],
-    profile: PROFILE_E,
-    corner: [[B, 0.12], [1.6, 0.14], [2.9, 0.2], [3.25, 0.26], [C, 0.05]],
-    rows: ROWS_E,
-    // the red bumper, the white face
-    bands: () => [[0, BUMPER, "red"], [BUMPER, 9, "white"]],
-    wrap: true,
-    lodGlass: { hw: 1.0, y: SCREEN_E },
-    lodPaint: [{ lat: [-1.12, 1.12], y: [WINDOW_E[0], WINDOW_E[1]], mat: "blackPanel" }],
-    masks: [
-      // the red frame round the face's edges, down to the bumper
-      { lat: [-1.3, -1.1], y: [BUMPER, 9], r: 0, mat: "red" },
-      { lat: [1.1, 1.3], y: [BUMPER, 9], r: 0, mat: "red" },
-      // the black surround of the windscreen and the display, the white panel notched up into it
-      { lat: [-1.1, 1.1], y: WINDOW_E, r: 0.1, mat: "rubber" },
-      { lat: [-0.62, 0.62], y: [WINDOW_E[0] - 0.05, 1.96], r: 0.08, mat: "white" },
-      // the lamps' black housings in the white panel
-      { lat: [-1.04, -0.7], y: [LAMP_E - 0.11, LAMP_E + 0.11], r: 0.04, mat: "rubber" },
-      { lat: [0.7, 1.04], y: [LAMP_E - 0.11, LAMP_E + 0.11], r: 0.04, mat: "rubber" },
-    ],
-    panes: [
-      { lat: [-1.02, 1.02], y: SCREEN_E, r: 0.06 },
-      { lat: [-0.76, 0.6], y: DISPLAY_E, r: 0.02, mat: "display" },
-    ],
-    texts: [{ text: "HOCHBAHN", lat: -0.1, y: 1.24, h: 0.11, mat: "ink" }],
-    // a head lamp and a tail lamp in each housing
-    lamps: [[-0.94, LAMP_E, 0.06, "lampRed"], [0.94, LAMP_E, 0.06, "lampRed"], [-0.8, LAMP_E, 0.06, "lampHead"], [0.8, LAMP_E, 0.06, "lampHead"]],
-    wipers: [[[0.15, 2.04], [0.65, 2.72]]],
-  };
-}
-
-// ---- the sides ----
-
-/** Body spans of a 1.3 m double sliding door centred at d, its two leaves parting. */
-const door = (d: number): Array<readonly [number, number, number]> => [[d - 0.65, d, -1], [d, d + 0.65, 1]];
-/** n windows 1.1 m wide at a 1.3 m pitch, centred in [a, e]. */
-const group = (a: number, e: number, n: number): Array<readonly [number, number]> => {
-  const m = (a + e) / 2, first = m - ((n - 1) * 1.3) / 2;
-  return Array.from({ length: n }, (_, i) => [first + i * 1.3 - 0.55, first + i * 1.3 + 0.55] as const);
-};
-
-/** The end car's body behind the face's join: the same for both fronts (the DT3-E's join lies further back). */
-const endBody = (join: number) => DT3_END_LENGTH - join - REACH - GAP;
-const MID_BODY = DT3_MID_LENGTH - 2 * GAP;
+export const DT3_W = HALF_W;
+export const DT3_WINDOWS = WINDOW_Y;
 /** Door centres: d behind the face's tip on the end car, behind the +X end on the middle car. */
-export const DT3_END_DOORS = [3.6, 9.95];
-export const DT3_MID_DOORS = [3.0, MID_BODY - 3.0];
-/** The cab's side window and door just behind the face (d behind the tip). */
-const CREW: readonly [number, number] = [0.55, 1.2];
+export const DT3_END_DOORS = END_SIDES.doors.map(([a, e]) => (a + e) / 2);
+export const DT3_MID_DOORS = MID_SIDES.doors.map(([a, e]) => (a + e) / 2);
+/** The cab bogie's centre behind the tip: its axles stand at 2.55 m and 4.65 m on the side photograph. */
+const CAB_BOGIE = 3.6;
 
-/** The end car (d behind the face's join): one window ahead of the first door, three between the doors, two behind. */
-function endLayout(join: number): SeriesLayout {
-  const ed = DT3_END_DOORS.map((d) => d - join);
+/** A car's layout for the kit: each door as two leaves parting, the windows of both sides and of one side alone. */
+function layout(s: Dt3Sides, join: number): SeriesLayout {
+  const at = (w: Pt): Pt => [w[0] - join, w[1] - join];
+  const rows: Array<ReadonlyArray<Pt>> = [s.windows.map(at), s.right.map(at), s.left.map(at)];
   return {
-    doors: ed.flatMap(door),
-    windows: [...group(CREW[1] - join + 0.15, ed[0]! - 0.8, 1), ...group(ed[0]! + 0.8, ed[1]! - 0.8, 3), ...group(ed[1]! + 0.8, endBody(join) - 0.15, 2)],
+    doors: s.doors.flatMap(([a, e]): Array<readonly [number, number, number]> => { const m = (a + e) / 2 - join; return [[a - join, m, -1], [m, e - join, 1]]; }),
+    windows: s.windows.map(at), rows, rowSides: [0, 1, -1],
   };
 }
-const md = DT3_MID_DOORS;
-/** The middle car (d behind its +X end): one window at each end, two between the doors. */
-const MIDDLE: SeriesLayout = {
-  doors: md.flatMap(door),
-  windows: [...group(0.15, md[0]! - 0.8, 1), ...group(md[0]! + 0.8, md[1]! - 0.8, 2), ...group(md[1]! + 0.8, MID_BODY - 0.15, 1)],
-};
 
-/** The bogies: the end car's pivots 8.2 m apart, the outer one 2.3 m inside the coupling plane; the middle car's 6.68 m apart. */
-const END_OUT = 2.3;
-const endBogies = (join: number): readonly [number, number] => [END_OUT - REACH - join, END_OUT + 8.2 - REACH - join];
-const MID_BOGIES: readonly [number, number] = [(MID_BODY - 6.68) / 2, (MID_BODY + 6.68) / 2];
+/** The leaves' long handles beside the meeting edge. */
+const handles: LeafShape[] = [true, false].map((inner): LeafShape => ({ mat: "handle", inner, pts: [[0.115, 1.98], [0.145, 1.98], [0.145, 2.24], [0.115, 2.24]], proud: 0.0118 }));
 
-/** Stainless sides, ribbed below the windows, red doors; the face's red and white. */
-function livery(title: string, number: string): ShinkansenLivery {
-  const bands = [[0, A, "skirtG"], [A, 9, "steel"]] as const;
+/** Stainless sides, dark between the ribs; the red, the pale parts and the signs. The kit's number stays empty: hhaDt3Car.ts draws each car's plate. */
+function livery(title: string): ShinkansenLivery {
   return {
-    title, number,
+    title, number: "",
     palette: {
-      steel: { color: "#b9bdc0", metallic: 0.55, roughness: 0.42 }, flute: { color: "#a3a8ac", metallic: 0.6, roughness: 0.4 }, red: c("#e2412a", 0.4), white: c("#f4f4f1", 0.35),
-      skirtG: c("#4a4e51", 0.6), roofG: c("#8e9295", 0.6),
-      rubber: c("#141516", 0.6), blackPanel: c("#141516", 0.6), ink: c("#2c2e30", 0.5), numInk: c("#2a2b2c", 0.5), vent: c("#55595c", 0.6), buffer: c("#2a2b2c", 0.6),
-      display: { color: "#16181a", metallic: 0.2, roughness: 0.15, glass: true },
+      steel: { color: "#747b7f", metallic: 0.4, roughness: 0.42 }, steelDark: { color: "#50565a", metallic: 0.4, roughness: 0.5 },
+      rib: { color: "#bcc3c7", metallic: 0.45, roughness: 0.35 }, ribShade: { color: "#51575b", metallic: 0.4, roughness: 0.5 },
+      sash: { color: "#c3c8cb", metallic: 0.5, roughness: 0.35 }, cover: { color: "#b3b9bc", metallic: 0.4, roughness: 0.4 }, handle: c("#dfe2e3", 0.35),
+      red: c("#db2f20", 0.38), redDark: c("#a52318", 0.45), white: c("#f3f1ea", 0.4), cream: c("#e9e6da", 0.5), roofG: c("#8b8783", 0.7), vent: c("#d3d4cf", 0.6),
+      rubber: c("#17181a", 0.6), blackPanel: c("#101214", 0.3), recess: c("#1b1c1e", 0.8), ink: c("#202327", 0.5), plate: c("#e4e6e4", 0.5), seamGrey: c("#77787a", 0.6),
+      signLit: c("#edece2", 0.35), signDark: c("#333b42", 0.3), signText: c("#dfe5e8", 0.4), signRed: c("#c8261c", 0.4), signOrange: c("#dd9a22", 0.4), signBlue: c("#20409c", 0.35), indicator: c("#c2401f", 0.35),
+      bumperRib: c("#3a3b3e", 0.6), bumperGroove: c("#141516", 0.7), bumperRed: c("#9c231c", 0.45), bumperRedDark: c("#4a1512", 0.6), lampFrame: c("#c9c7bf", 0.5), wiperArm: c("#a9adb0", 0.4),
+      coupler: c("#4b4d50", 0.6), couplerLight: c("#85888b", 0.5), warnYellow: c("#e6c21e", 0.5), under: c("#232427", 0.85), underGrey: c("#4b4c4c", 0.75),
+      bogie: c("#3a3835", 0.8), bogieLight: c("#565350", 0.75), axle: c("#6b6e70", 0.5), tyre: c("#5c5f61", 0.45), wheelDisc: c("#34302d", 0.8), shoeBeam: c("#6b5a45", 0.8),
     },
-    bands,
-    doors: [[0, A, "skirtG"], [A, 9, "red"]],
-    roof: "roofG", skirt: "skirtG",
-    lodSides: [[0, A, "skirtG"], [A, 9, "steel"]],
+    bands: [[0, BELLY, "underGrey"], [BELLY, RIBS.y0 - 0.02, "steelDark"], [RIBS.y0 - 0.02, RIBS.y1 + 0.02, "steelDark"], [RIBS.y1 + 0.02, 9, "steel"]],
+    doors: [[0, 9, "red"]],
+    leafEdgeStripe: { w: 0.085, mat: "sash" }, leafShapes: handles,
+    roof: "roofG", skirt: "underGrey",
+    lodSides: [[0, BELLY, "underGrey"], [BELLY, RIBS.y1, "ribShade"], [RIBS.y1, 9, "steel"]],
   };
 }
 
-const DT3_LIVERY: ShinkansenLivery = livery("DT3", "9603");
-const DT3E_LIVERY: ShinkansenLivery = livery("DT3-E", "873");
-
-/** The cab door, the coupler and the underfloor cases; the roof is plain (no fans or hoods on it). */
-function fittings(join: number) {
-  return (m: MeshBuilder, _b: SliceBody, X: (d: number) => number, car: { end: boolean; length: number; trucks: readonly number[] }): void => {
-    const blk = (mat: string, d0: number, d1: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(X(d0), X(d1)), Math.max(X(d0), X(d1)), y0, y1, z0, z1);
-    if (car.end) {
-      m.scope("crew door", () => {
-        // the cab's hinged door on both sides, its tall window in the upper half
-        const [d0, d1] = [CREW[0] - join, CREW[1] - join];
-        for (const sd of [1, -1]) {
-          const z = sd * (DT3_W + 0.006);
-          const [p0, p1] = (sd > 0 ? [z - 0.004, z + 0.006] : [z - 0.006, z + 0.004]) as [number, number];
-          blk("rubber", d0, d0 + 0.02, 0.95, 2.95, p0, p1);
-          blk("rubber", d1 - 0.02, d1, 0.95, 2.95, p0, p1);
-          blk("rubber", d0, d1, 2.93, 2.95, p0, p1);
-          blk("glass", d0 + 0.08, d1 - 0.08, 1.8, 2.8, p0, p1 + 0.002);
-        }
-      });
-      m.scope("coupler", () => {
-        // the Scharfenberg coupler under the face, its head on the coupling plane REACH ahead of the tip
-        const tip = X(-join), k = Math.sign(tip - X(0));
-        const out = (mat: string, a: number, e: number, y0: number, y1: number, z0: number, z1: number) => block(m, mat, Math.min(tip + k * a, tip + k * e), Math.max(tip + k * a, tip + k * e), y0, y1, z0, z1);
-        out("under", -0.3, REACH - 0.08, 0.66, 0.76, -0.08, 0.08);
-        out("under", REACH - 0.08, REACH, 0.6, 0.82, -0.17, 0.17);
-      });
-    }
-    m.scope("underfloor", () => {
-      // the resistor and control cases between the bogies
-      const [t0, t1] = [Math.min(car.trucks[0]!, car.trucks[1]!), Math.max(car.trucks[0]!, car.trucks[1]!)];
-      blk("under", t0 + 1.8, t1 - 1.8, B - 0.32, B, -0.95, 0.95);
-    });
-  };
-}
-
-function series(face: SeriesCabFace, join: number, liveries: Record<string, ShinkansenLivery>): ShinkansenSeries {
+function series(face: SeriesCabFace, rebuilt: boolean): ShinkansenSeries {
+  const endSides: Dt3Sides = { ...END_SIDES, right: [FIRST_WINDOW], left: [rebuilt ? FIRST_WINDOW : HALF_WINDOW] };
+  const unit = rebuilt ? "817" : "921";
+  const end = layout(endSides, JOIN);
   return {
-    endLength: DT3_END_LENGTH, midLength: DT3_MID_LENGTH, W: DT3_W, Y, S, C, lean: 1.0, B, A,
+    endLength: DT3_END_LENGTH, midLength: DT3_MID_LENGTH, W: DT3_W, Y: BELLY, S: SHOULDER, C: CROWN, lean: 1.0, B: FOOT, A: 0.95,
+    // upright flanks, the roof's edge rolled over tightly into a flat arch
+    tiltSection: { wa: 0.995, wl: 0.98, roof: [[HALF_W - 0.004, 3.0], [1.205, 3.075], [1.14, 3.145], [1.0, 3.205], [0.75, 3.27], [0.4, 3.33]] },
     nose: NO_NOSE, windscreen: [0, 0, 0, 0], lamps: [0, 0], cabFace: face,
-    windows: [DT3_WINDOWS], windowW: 1.1, pitch: 1.3, windowCornerR: 0.1, door: [0.98, 2.95, 1.7, 2.7], doorW: 1.3, doorGlassW: 0.4, doorGlassR: 0.08,
-    layout: { end: endLayout(join), middle: MIDDLE },
-    // the stainless cladding's horizontal ribs below the windows
-    fluting: [{ y0: RIBS[0], y1: RIBS[1], pitch: 0.09, mat: "flute" }],
-    bogieCentres: 8.2, wheelR: 0.41, wheelbase: 2.3, endBogies: endBogies(join), midBogies: MID_BOGIES,
+    windows: [WINDOW_Y, WINDOW_Y, WINDOW_Y], windowW: 1.2, pitch: 1.55, windowCornerR: 0.1, door: [DOOR_Y[0], DOOR_Y[1], 1.95, 2.735], doorW: 1.68, doorGlassW: 0.5, doorGlassR: 0.12, noDoorStep: true,
+    layout: { end, middle: layout(MID_SIDES, 0) },
+    // the same car at the unit's rear, drawn with the last figure of its number
+    rearEnd: { layout: end },
+    bodyStep: 4,
+    // one bogie under each cab, one under each joint; a lone car keeps its own axle of it
+    jacobs: true, bogieCentres: 10.4, wheelR: WHEEL_R, wheelbase: WHEELBASE.joint, endBogies: [CAB_BOGIE - JOIN, 0], wholeSkirt: true,
+    drawBogie: (m, x) => cabBogie(m, x), drawJacobsBogie: jointBogie, drawLoneAxle: loneAxle,
     // fed from the conductor rail: no pantograph
     metro: true,
-    // no gangways between the cars: every car a closed box, its inner end plain
-    noGangways: true,
-    couplerY: 0.75,
-    fittings: fittings(join),
+    // no gangways between the cars: every car a closed box, windows in its inner end walls
+    noGangways: true, endWindows: [[-0.72, -0.28, 2.05, 2.72], [-0.2, 0.2, 2.05, 2.72], [0.28, 0.72, 2.05, 2.72]],
+    couplerY: 0.75, ownCabCoupler: true,
+    fittings: (m: MeshBuilder, b: SliceBody, X: (d: number) => number, car: { end: boolean; rearEndCar?: boolean }): void => {
+      const join = car.end ? JOIN : 0;
+      m.scope("sides", () => sides(m, b, X, { sides: car.end ? endSides : MID_SIDES, join, end: car.end, unit, figure: !car.end ? "2" : car.rearEndCar ? "3" : "1", rebuilt }));
+      m.scope("roof", () => ventilators(m, b, X, car.end ? END_VENTS : MID_VENTS, join));
+      m.scope("underfloor", () => { if (car.end) underfloor(m, X, 5.45 - JOIN, 11.75 - JOIN); else underfloor(m, X, 1.95, b.length - 1.95); });
+    },
     cars: [3],
-    liveries,
+    liveries: LIVERIES,
     // 46.65 t empty for the unit; every axle powered, 640 kW for the unit
     weight: { end: 16.0, middle: 14.65 }, power: 213, maxspeed: 80,
   };
 }
 
-const LIVERIES = { dt3: DT3_LIVERY, dt3e: DT3E_LIVERY };
-export const DT3: ShinkansenSeries = series(dt3OldFace(), JOIN_OLD, LIVERIES);
-const DT3E: ShinkansenSeries = series(dt3eFace(), JOIN_E, LIVERIES);
+const LIVERIES: Record<string, ShinkansenLivery> = { dt3: livery("DT3"), dt3e: livery("DT3-E") };
+export const DT3: ShinkansenSeries = series(dt3OldFace(), false);
+export const DT3E: ShinkansenSeries = series(dt3eFace(), true);
 
 const P = seriesParams(DT3);
 const pick = (v?: ParamValues): ShinkansenSeries => ((v?.livery ?? "dt3") === "dt3e" ? DT3E : DT3);
