@@ -118,6 +118,9 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-emd-sd70ace": [
     { title: "Wikipedia: EMD SD70 series", url: "https://en.wikipedia.org/wiki/EMD_SD70_series" },
     { title: "The Diesel Shop: EMD SD70ACe data", url: "https://www.thedieselshop.us/Data%20EMD%20SD70ACe.HTML" },
+    { title: "Wikimedia Commons: 3 3 Rear DPU on a SB 10,300ft Manifest Olathe, KS 7-30-17 (36258788501).jpg", url: "https://commons.wikimedia.org/wiki/File:3_3_Rear_DPU_on_a_SB_10,300ft_Manifest_Olathe,_KS_7-30-17_(36258788501).jpg" },
+    { title: "Wikimedia Commons: DPU's on a SB Coal Drag Lenexa, KS 2-11-17 (32848159575).jpg", url: "https://commons.wikimedia.org/wiki/File:DPU%27s_on_a_SB_Coal_Drag_Lenexa,_KS_2-11-17_(32848159575).jpg" },
+    { title: "Wikimedia Commons: NS 1069 (Virginian) - April 2019.jpg", url: "https://commons.wikimedia.org/wiki/File:NS_1069_(Virginian)_-_April_2019.jpg" },
   ],
   "proc-vehicle-emd-f40ph": [
     { title: "Wikipedia: EMD F40PH", url: "https://en.wikipedia.org/wiki/EMD_F40PH" },
