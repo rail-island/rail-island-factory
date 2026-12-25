@@ -1,7 +1,7 @@
 # World trucks in detail
 
 **Covers** - the world trucks modelled from photographs beyond the kit (the detailed designs confirmed into the catalog as freight carriers): what each was measured from, its own cab or body module, its sizes, triangles and what still differs from the real truck.
-**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthW900Cab.ts`, `generator/kenworthC500.ts`, `generator/kenworthC500Log.ts`, `generator/peterbilt379.ts`, `generator/westernStar4900.ts`, `generator/mackGranite.ts`, `generator/mackGraniteBody.ts`, `generator/ivecoDaily.ts`, `generator/ivecoDailySkin.ts`, `generator/fordTransitMk1.ts`, `generator/fordTransitMk1Skin.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
+**Code** - `generator/worldTrucks.ts` (the specs), `generator/volvoFh16.ts`, `generator/volvoFh16Cab.ts`, `generator/worldTruckVolvoFmx.ts`, `generator/volvoFmxTipper.ts`, `generator/truckSkin.ts`, `generator/ivecoSWay.ts`, `generator/ivecoSWayCab.ts`, `generator/kenworthW900.ts`, `generator/kenworthW900Cab.ts`, `generator/kenworthC500.ts`, `generator/kenworthC500Log.ts`, `generator/peterbilt379.ts`, `generator/peterbilt379Cab.ts`, `generator/peterbilt379Gear.ts`, `generator/westernStar4900.ts`, `generator/mackGranite.ts`, `generator/mackGraniteBody.ts`, `generator/ivecoDaily.ts`, `generator/ivecoDailySkin.ts`, `generator/fordTransitMk1.ts`, `generator/fordTransitMk1Skin.ts`, `generator/typeHVan.ts`, `assets/<references>/SOURCES.md`
 **See also** - [world-trucks.md](world-trucks.md) (the kit, the hooks a design draws its own parts through, the table of every truck), [loads.md](loads.md), [traffic.md](traffic.md), [../../.agents/skills/detailed-vehicle/SKILL.md](../../.agents/skills/detailed-vehicle/SKILL.md)
 
 
@@ -39,27 +39,13 @@
 
 ## The Peterbilt 379 in detail
 
-`generator/peterbilt379.ts` draws the 379 from four photographs and a flatbed's
-(`assets/peterbilt-379/SOURCES.md`) and the published 127 in (3.23 m) bumper to back of cab
-of the extended hood: the deep chrome bumper 0.42-0.84 m standing 0.28 m ahead of the
-radiator shell; the tall chrome shell (1.14 m wide, 0.74-1.99 m) with its dark mesh, six
-vertical bars and a cross bar, the red oval emblem on its top band (and on the hood's
-sides); the square hood as tall as the shell, rising to 2.05 m at the cowl 2.03 m back of
-the bumper, where the fender ends under the door; the fenders sweeping out of the hood's
-sides over the set-forward axle (1.28 m back), a flat front face under the lamp housings,
-2.54 m over them; the rectangular twin head lamps the 379 made standard, the turn signals
-at the housings' outer ends (the earlier round lamps on brackets are not drawn); the
-narrow cab (2.15 m) with the split flat windscreen 2.1-2.58 m under a chrome drop visor,
-the five clearance lamps, the West Coast mirrors, the air cleaners and the amber lamp
-strip on the cowl; the 63 in sleeper raised to 3.45 m with its rounded front over the cab's
-roof, its window, baggage door and markers; the chrome stacks to 4.10 m between the cab
-and the sleeper, with heat shields; the step box and the round chrome tanks. The hood's
-sides carry no louvres: none of the photographs shows them. Its trailers add a dry van's
-posts and red and white tape, and a flatbed's two tapered main beams under the deck
-(0.5 m deep between the landing gear and the axles); the flatbed's deck is the kit's:
-1.44 m, 2.50 m wide, its whole 16.15 m length. 4,968 triangles with the dry van, 4,584
-with the flatbed and its loads hidden (the cement, its largest load, 3,840 more); its low
-detail keeps 188 triangles so the flatbed's second load mass fits the 200.
+`generator/peterbilt379Cab.ts` (the cab, its measurements in the header), `peterbilt379Gear.ts` (quarter
+fenders, rear frame, ten-hole wheels) and `peterbilt379.ts` (trailers, the flatbed's lighter cement and logs)
+draw the 379 from `assets/peterbilt-379/`: the rounded chrome shell with a fine mesh behind three uprights,
+the long hood reaching the split screen's foot, round fenders with the lamp pods beside the shell, the door
+window with its vent pane and dropped front corner, the raised 63 in sleeper. The front axle stands 0.8 m
+behind the bumper as in the photographs; the coupling point is the earlier one. 8,897 triangles with the
+dry van, 9,985 with the flatbed and its largest load (lumber). The stacks stay 4.10 m high, taller than most photographed.
 
 No list row was replaced; the titles and years are the list's. Two hold an approximation
 the list does not state: `veh-lohr-car-transporter` is a generic Lohr-style car carrier
