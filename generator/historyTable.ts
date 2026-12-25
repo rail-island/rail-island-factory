@@ -840,6 +840,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-obb-1142": [
     { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the 1142 with large rimmed headlamps, the top lamp between wide windscreens and an arched skirt over full bogies." },
   ],
+  "proc-vehicle-obb-1144": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild the locomotive with a raked shell, large windscreens, a roof-edge headlamp, corrugated roof flanks and new running gear." },
+  ],
   "proc-vehicle-obb-4024": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its U-shaped mask, triangular side window, tall slotted hood and each car's own layout." },
   ],
