@@ -36,6 +36,7 @@ const REDRAWN = [
   "ns-plan-v",
   "lu-1938-stock",
   "renfe-277",
+  "renfe-333",
   "mgb-hge442",
   "obb-1142",
   "obb-1144",
