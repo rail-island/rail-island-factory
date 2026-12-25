@@ -281,6 +281,8 @@ function joined(pieces: readonly Vec3[][], n: Vec3): Vec3[][] {
 /** Up to here back a triangle takes the paint seen from ahead, from here back the paint seen from the side. */
 const FRONT_END = 0.62;
 
+/** A field of this paint is left open: a hole through the net. */
+export const OPEN = "";
 /** A net painted with fields cut into its `cut` triangles, the first field over the later ones: one-sided triangles on both halves. `frontEnd`: how far back a triangle takes the paint seen from ahead, from there on the paint seen from the side. */
 export function paintNet(m: MeshBuilder, X: At, tris: readonly Tri[], paint: readonly Field[], frontEnd: number): void {
   const e = Math.sign(X(0) - X(1));
@@ -332,7 +334,7 @@ export function paintNet(m: MeshBuilder, X: At, tris: readonly Tri[], paint: rea
     }
     for (const piece of rest) put(t.mat, piece, t.out);
   }
-  for (const [mat, list] of found) m.scope(mat, () => {
+  for (const [mat, list] of found) if (mat !== OPEN) m.scope(mat, () => {
     for (const s of [1, -1]) for (const t of list) m.facets(mat, t.p.map((p): Vec3 => [X(p[0]), p[1], s * p[2]]), [-e * t.out[0], t.out[1], s * t.out[2]]);
   });
 }
