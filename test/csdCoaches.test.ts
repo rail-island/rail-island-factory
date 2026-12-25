@@ -71,9 +71,6 @@ const SECTIONS: Record<string, { top: number; half: number }> = {
   "cd_bmo_3": { top: 4.6, half: 1.5 },
   "csd_dsk": { top: 3.8, half: 1.5 },
   ...Object.fromEntries(["a", "ab", "b", "bee", "beel", "bds", "ds", "bee001"].map((v) => [`cd_${v}`, { top: 4.2, half: 1.5 }])),
-  // the guard's lookout bay, 1.525 m (the XML's 1.6 m kept inside the 3.1 m envelope)
-  "cd_bds": { top: 4.2, half: 1.525 },
-  "cd_ds": { top: 4.2, half: 1.525 },
   "cd_bdmeer": { top: 4.0, half: 1.5 },
   "cd_bdmtee": { top: 4.0, half: 1.5 },
 };
@@ -250,7 +247,7 @@ describe("CSD coaches transferred from vlakosimdb", () => {
     // two toilets plus nine compartments (A, AB), ten (B, Bee, Beel); Bdmtee's fourteen
     expect([count("a"), count("ab"), count("b"), count("bee"), count("beel"), count("bdmtee")]).toEqual([11, 11, 12, 12, 12, 14]);
     // the guard's lookout bay of BDs and Ds only
-    const bay = (variant: string) => leaves(d.build({ variant }).sourceTree(d.id, d.title).root).some((n) => n.id.startsWith("body/lookout-bay/"));
+    const bay = (variant: string) => leaves(d.build({ variant }).sourceTree(d.id, d.title).root).some((n) => n.id.startsWith("body/right-side/lookout-bay/"));
     expect(["a", "bds", "ds"].map(bay)).toEqual([false, true, true]);
     expect(() => d.build({ variant: "bx" })).toThrow(/no value "bx"/);
   });
@@ -271,15 +268,18 @@ describe("CSD coaches transferred from vlakosimdb", () => {
       expect(mats.has("green") || !mats.has("navy") || !mats.has("lightBlue"), variant).toBe(false);
       // the same windows and doors as the green and white coach
       expect(count({ variant, livery: "cdBlue" }), variant).toBe(count({ variant }));
-      // the passenger doors' leaves navy; the emblem and the "Ceske drahy" wordmark on both sides
+      // the passenger doors' leaves navy; the emblem on both sides (none on the photographed Bdmtee), the "Ceske drahy" wordmark where a photograph shows it
       expect(nodes.some((n) => n.id.startsWith("body/right-side/door-1/leaf/") && n.material === "navy"), variant).toBe(true);
-      for (const side of ["right", "left"]) expect(nodes.some((n) => n.id.startsWith(`body/${side}-side/emblem/wordmark/`)), `${variant} ${side}`).toBe(true);
+      for (const side of ["right", "left"]) {
+        expect(nodes.some((n) => n.id.startsWith(`body/${side}-side/emblem/`)), `${variant} ${side}`).toBe(CD_BLUE[variant]!.mark !== "none");
+        expect(nodes.some((n) => n.id.startsWith(`body/${side}-side/emblem/wordmark/`)), `${variant} ${side}`).toBe(CD_BLUE[variant]!.mark === "wordmark");
+      }
     }
   });
 
   it("reads the blue coaches' wordmark after the emblem, from outside", () => {
     const d = VEHICLES.find((v) => v.id === "proc-vehicle-cd-green-white-coach")!;
-    const nodes = leaves(d.build({ variant: "b", livery: "cdBlue" }).sourceTree(d.id, d.title).root);
+    const nodes = leaves(d.build({ variant: "bds", livery: "cdBlue" }).sourceTree(d.id, d.title).root);
     for (const side of ["right", "left"]) {
       const mid = (prefix: string) => {
         const ns = nodes.filter((n) => n.id.startsWith(prefix) && n.min);

@@ -39,7 +39,7 @@ import { csdBamLod } from "./csdBam.ts";
 import { csdDskFar } from "./csdDsk.ts";
 import { csdGreenCoachFar } from "./csdGreenCoach.ts";
 import { bmoCoachFar } from "./bmoCoach.ts";
-import { cdGreenWhiteCoach } from "./cdGreenWhiteCoach.ts";
+import { cdGreenWhiteCoachFar } from "./cdGreenWhiteCoach.ts";
 import { loadPart } from "./loadPart.ts";
 
 // --- generic solids ------------------------------------------------------------------------
@@ -437,7 +437,7 @@ export function csdBe31Lod(): MeshBuilder { return coachLod(() => csdBe31()); }
 export function csdBi20Lod(): MeshBuilder { return coachLod(() => csdBi20()); }
 export function csdDskLod(): MeshBuilder { return coachLod(() => csdDskFar()); }
 export function bmoCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => bmoCoachFar(params)); }
-export function cdGreenWhiteCoachLod(params?: ParamValues): MeshBuilder { return coachLod(() => cdGreenWhiteCoach(params)); }
+export function cdGreenWhiteCoachLod(params?: ParamValues): MeshBuilder { return cdGreenWhiteCoachFar(params); }
 
 /** Every coach design's LOD builder, by design id. */
 export const COACH_LODS: Readonly<Record<string, (params?: ParamValues) => MeshBuilder>> = {

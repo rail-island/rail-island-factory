@@ -12,7 +12,7 @@ import type { DoorSpec, Paint } from "./liveryCoach.ts";
 import type { PxBox } from "./csdCoaches.ts";
 
 /** A coil spring of `n` turns on its core. */
-function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: number, n: number): void {
+export function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: number, n: number): void {
   const p = (y1 - y0) / n;
   m.prism("bogie", ngon(6, r * 0.6, 0, x, z), y0, y1, false);
   for (let k = 0; k < n; k++) {
@@ -22,7 +22,7 @@ function coil(m: MeshBuilder, x: number, z: number, r: number, y0: number, y1: n
 }
 
 /** An upright damper from y0 to y1: a thick sleeve over a thin rod. */
-function damper(m: MeshBuilder, x: number, z: number, y0: number, y1: number): void {
+export function damper(m: MeshBuilder, x: number, z: number, y0: number, y1: number): void {
   const mid = y0 + (y1 - y0) * 0.55;
   m.prism("damper", ngon(8, 0.055, 0, x, z), mid, y1);
   m.cap("damper", ngon(8, 0.055, 0, x, z), mid, false);
@@ -92,9 +92,9 @@ export function flushPane(c: Coach, v: Volume, s: number, b: Box, r: number, rim
 /**
  * The BDs guard's lookout bay (photo-bds-zssk-praha-2014): a shallow housing with bevelled
  * edges from x0 to x1, a light-framed window in its flat face and a narrow light in each
- * slanting cheek. It stands `out` off the 1.5 m body.
+ * slanting cheek. It stands `out` off the 1.5 m body, a line of `joint` round it.
  */
-export function lookoutBay(c: Coach, s: number, x0: number, x1: number, out: number, mat: string, front: PxBox, cheeks: PxBox[], H: number): void {
+export function lookoutBay(c: Coach, s: number, x0: number, x1: number, out: number, mat: string, front: PxBox, cheeks: PxBox[], H: number, joint = "seam"): void {
   const m = c.m;
   const [y0, y1] = [2.02, 3.16];
   const zb = 1.498;
@@ -107,7 +107,7 @@ export function lookoutBay(c: Coach, s: number, x0: number, x1: number, out: num
   // the joint round it, on the skin
   m.scope("outline", () => {
     const [a, b, t] = [c.X(x0) - 0.02, c.X(x1) + 0.02, 0.02];
-    const strip = (xa: number, xb: number, ya: number, yb: number) => m.facets("seam", fan([[xa, ya, s * 1.503], [xb, ya, s * 1.503], [xb, yb, s * 1.503], [xa, yb, s * 1.503]]), [0, 0, s]);
+    const strip = (xa: number, xb: number, ya: number, yb: number) => m.facets(joint, fan([[xa, ya, s * 1.503], [xb, ya, s * 1.503], [xb, yb, s * 1.503], [xa, yb, s * 1.503]]), [0, 0, s]);
     strip(a, b, y0 - t, y0);
     strip(a, b, y1, y1 + t);
     strip(a, a + t, y0, y1);
