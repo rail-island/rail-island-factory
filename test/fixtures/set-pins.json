@@ -406,5 +406,33 @@
     "glass_shelters.side.120": "af5d7f02d0734e97",
     "glass_shelters.island.40": "294d1e0b12a043cb",
     "glass_shelters.island.120": "e918ec0e7506c2bf"
+  },
+  "metroStation": {
+    "types": "276b6e30d91bd525",
+    "tiled_hall.side": "fdc2ee809a6b26ad",
+    "tiled_hall.island": "ad6406e094b25ef9",
+    "tiled_hall.hall": "b2f2f060ca87f3d4",
+    "tiled_hall.entrance": "2e0335cca6e8d649",
+    "tiled_hall.params": "918d5f177fca5f57",
+    "colour_panels.side": "fe70d7d5fad615b8",
+    "colour_panels.island": "fd479a3e09e87ce8",
+    "colour_panels.hall": "3c1a8269b6dd62ae",
+    "colour_panels.entrance": "f1e3ba4e5582fbee",
+    "colour_panels.params": "6833bf207a2a7a28",
+    "vaulted_hall.side": "e90111e92f295e1f",
+    "vaulted_hall.island": "c0913cd5a368e0b1",
+    "vaulted_hall.hall": "959e44be8900091a",
+    "vaulted_hall.entrance": "cf19dedb3c3a4834",
+    "vaulted_hall.params": "09a78df7d076fa10",
+    "glass_hall.side": "e252059636121e36",
+    "glass_hall.island": "28ba1c21bb6d2ac5",
+    "glass_hall.hall": "dea79cdfc45049cb",
+    "glass_hall.entrance": "ed5b418c1bbacca9",
+    "glass_hall.params": "ff12e519161c36bc",
+    "palace_hall.side": "e0948499a79fa259",
+    "palace_hall.island": "672b03127829464d",
+    "palace_hall.hall": "d4fb9d8a30a36f85",
+    "palace_hall.entrance": "140b06def8209e13",
+    "palace_hall.params": "1078bd67c4ea8ee8"
   }
 }
