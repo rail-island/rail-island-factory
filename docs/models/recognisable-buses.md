@@ -440,3 +440,20 @@ at 120 px/m, sides from Alba Iulia and Bratislava.
 - **Tail**: a tall window narrowing downward between purple and silver stripes, G2 in its head, GLIDER over a
   yellow plate and a red bar, four round lamps a corner.
 - **Differs**: the doors are on the right as the kit has them (Belfast's are on the left); no fleet numbers.
+
+## yutong-u10
+
+`generator/yutongU10.ts`; the 10.57 m low-floor battery bus on the maker's three-door plan (4.4 m wheelbase), in the colours of
+MobiCascais, Carris and Monbus. Photographs of Barreiro's and Salzburg's U10s, `assets/yutong-u10/`.
+
+- **Front**: one black mask from the panel under the windscreen to the roof, its upper corners round, in a hoop of the
+  body's colour; its foot a shallow boat with a bright lip under the spaced YUTONG; an upright pod at each corner, two round
+  lamps in a lit rim that is the indicator too.
+- **Side**: black from the waist to 2.84 m; the coloured roof edge above it comes down in a slant at both ends; the driver's
+  window reaches lower than the others; camera pods in place of mirrors. Carris's yellow line rides over the wheel arches.
+- **Tail**: a black mask with round upper corners, dipping in the middle over the maker's name; tall wedge lamps narrowing
+  upwards at the corners.
+- **Roof**: three covers, five fans in the middle one.
+- **Differs**: Carris and Monbus run the 12 m U12, whose paint is laid on the U10 here. No photograph of MobiCascais's U10
+  was found: its paint follows the network's Scania buses. Monbus's door side is not in the photograph found. The roof's
+  open wells between the covers are drawn shut.

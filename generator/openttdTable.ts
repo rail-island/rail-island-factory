@@ -721,6 +721,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-fuso-aero-queen": pax(55, null, { presets: presets(...each("livery", "nishitetsu")) }), // approx.
   "proc-vehicle-hyundai-elec-city": pax(70, null, { presets: presets(...each("colour", "green")) }), // approx.
   "proc-vehicle-daewoo-bs106": pax(70, null, { presets: presets(...each("colour", "green")) }), // approx.
+  "proc-vehicle-yutong-u10": pax(81, null, { presets: presets(...each("livery", "carris", "monbus")) }), // Yutong
   "proc-vehicle-yutong-e12": pax(80, null, { presets: presets(...each("colour", "green")) }), // approx.
   "proc-vehicle-king-long-coach": pax(53, null, { presets: presets(...each("colour", "red")) }), // approx.
   "proc-vehicle-dennis-trident-hk": pax(130, null, { presets: presets(...each("livery", "citybus")) }), // approx.

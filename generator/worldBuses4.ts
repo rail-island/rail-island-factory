@@ -23,6 +23,9 @@ import { AXLE_FACTOR, axleBeam, busPalette, busWheel, endSlab, onSide, sideSlab,
 import { block, steeredWheels } from "./vehicleParts.ts";
 import { blockPart, sectionBody, truckLod } from "./lodRoad.ts";
 import type { Vec3 } from "./meshCore.ts";
+import { yutongU10, yutongU10Lod, yutongU10Spec, YUTONG_U10_PARAMS } from "./yutongU10.ts";
+
+export { yutongU10, yutongU10Lod };
 
 /** The colours `params`' first parameter picks from `table`. */
 const pick = (params: readonly ParamSpec[], table: Record<string, Record<string, string>>, p?: ParamValues): Record<string, string> =>
@@ -594,6 +597,7 @@ export const WORLD_BUS_SPECS_4: readonly WorldBus[] = [
   { id: "veh-hyundai-elec-city", title: "Hyundai Elec City", spec: elecCitySpec, build: hyundaiElecCity, buildLod: hyundaiElecCityLod, params: ELEC_CITY_PARAMS, finishParams: COLOUR, game: g(12.5, 240, 80), references: "hyundai-elec-city" },
   { id: "veh-daewoo-bs106", title: "Daewoo BS106", spec: bs106Spec, build: daewooBs106, buildLod: daewooBs106Lod, params: BS106_PARAMS, finishParams: COLOUR, game: g(10.5, 180, 80), references: "daewoo-bs106" },
   { id: "veh-yutong-e12", title: "Yutong E12", spec: e12Spec, build: yutongE12, buildLod: yutongE12Lod, params: E12_PARAMS, finishParams: COLOUR, game: g(13.0, 200, 70), references: "yutong-e12" },
+  { id: "veh-yutong-u10", title: "Yutong U10", spec: yutongU10Spec, build: yutongU10, buildLod: yutongU10Lod, params: YUTONG_U10_PARAMS, game: g(13.0, 150, 70), references: "yutong-u10" },
   { id: "veh-king-long-coach", title: "King Long XMQ6127", spec: kingLongSpec, build: kingLongCoach, buildLod: kingLongCoachLod, params: KING_LONG_PARAMS, finishParams: COLOUR, game: g(13.0, 276, 100), references: "king-long-coach" },
   { id: "veh-dennis-trident-hk", title: "Dennis Trident", spec: tridentSpec, build: dennisTridentHk, buildLod: dennisTridentHkLod, params: TRIDENT_PARAMS, finishParams: LIVERY, game: g(14.0, 224, 80), references: "dennis-trident-hk" },
   { id: "veh-singapore-double-deck", title: "MAN A95", spec: a95Spec, build: manA95, buildLod: manA95Lod, game: g(15.0, 243, 80), references: "singapore-double-deck" },

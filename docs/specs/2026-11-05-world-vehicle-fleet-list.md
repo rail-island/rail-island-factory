@@ -321,6 +321,7 @@ and 18M, Mercedes-Benz Citaro, O 345 G, Solaris Urbino 15, Bus 1. Trolleybuses (
 | 80 | `veh-daewoo-bs106` | Daewoo BS106 | KR | 1991 | city bus | livery |
 | 81 | `veh-byd-k9` | BYD K9 | CN | 2010 | low floor, battery | livery |
 | 82 | `veh-yutong-e12` | Yutong E12 | CN | 2016 | low floor, battery | livery |
+| 82b | `veh-yutong-u10` | Yutong U10 | CN | 2023 | low floor, battery; a player's request | livery |
 | 83 | `veh-king-long-coach` | King Long XMQ6127 | CN | 2010 | coach | livery |
 | 84 | `veh-dennis-trident-hk` | Dennis Trident | GB/HK | 1997 | tri-axle double deck | livery |
 | 85 | `veh-singapore-double-deck` | MAN A95 | DE/SG | 2015 | double deck | - |
