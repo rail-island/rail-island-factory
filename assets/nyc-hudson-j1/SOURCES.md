@@ -1,7 +1,7 @@
 # NYC J-1 Hudson source references
 
 **Covers** - provenance of the NYC J-1 Hudson model (`proc-vehicle-nyc-hudson-j1`): photographs, published dimensions, measurements and running numbers.
-**Code** - `generator/nycHudsonJ1.ts` (registered in `generator/usSteam.ts`)
+**Code** - `generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts` (registered in `generator/usSteam.ts`)
 **See also** - [the reference](../../docs/models/us-steam.md)
 
 ## Photographs
@@ -18,6 +18,7 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-20th-century-limited-locomotive-5271.jpg` | 20th Century Limited Locomotive 5271.jpg | https://commons.wikimedia.org/wiki/File:20th_Century_Limited_Locomotive_5271.jpg | Les Meloures at lb.wikipedia | CC BY-SA 3.0 | head-on front: the door and its dogs, number board, marker lamps, beam, slatted pilot |
 | `photo-new-york-central-207153774.jpg` | New York Central (207153774).jpg | https://commons.wikimedia.org/wiki/File:New_York_Central_(207153774).jpg | Don O'Brien from Piketon, Ohio, United States | CC BY 2.0 | 5332 (J-1e) from the right: the postwar engine's right side |
 | `photo-nyc-steam-locomotive.jpg` | NYC Steam Locomotive.jpg | https://commons.wikimedia.org/wiki/File:NYC_Steam_Locomotive.jpg | Don O'Brien | CC BY 2.0 | a postwar Hudson from the right: reservoir and running board |
+| `photo-train-s-usa-new-york-central-system-class-s-1b-niagara-north.jpg` | TRAIN S USA NEW YORK CENTRAL SYSTEM CLASS S-1b NIAGARA 'NORTHERN TYPE' 4-8-4 LOCO No 6008 - BUILT BY ALCO - CIRCA MID 1940's.jpg | https://commons.wikimedia.org/wiki/File:TRAIN_S_USA_NEW_YORK_CENTRAL_SYSTEM_CLASS_S-1b_NIAGARA_%27NORTHERN_TYPE%27_4-8-4_LOCO_No_6008_-_BUILT_BY_ALCO_-_CIRCA_MID_1940%27s.jpg | ausdew | Public domain | Niagara 6008 side-on: the PT tender every length of `nycPtTender.ts` is read from |
 
 ## Published figures
 
@@ -28,6 +29,11 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
   recalled round figures, not read on a source here.
 - **Running numbers** - 5249 and 5296 are the photographed engines; 5344 is Commodore Vanderbilt (Wikipedia: the last J-1e,
   streamlined by Carl Kantola in December 1934).
+
+- **PT tender** - 46 tons of coal, 18,000 US gal, 420,000 lb (190.5 t) loaded: Wikipedia "New York Central Niagara" and
+  "Know Thy Niagaras" as quoted in search results; the Niagara's 97 ft 2.5 in over all axles, the photograph's scale, likewise.
+- **5272 (J-1c)** - a PT-3 tender from October 1946 to October 1949, then a PT-4: caption of
+  https://www.flickr.com/photos/rgvrrm/3207412074 (all rights reserved, not stored; the picture itself could not be opened here).
 
 ## Measurements
 
@@ -41,4 +47,8 @@ the engine wheelbase within 0.01 m. Source x from the coupler face, y from the r
 - **5296** - long dome 5.55 - 8.02; upper board y 3.02 from 6.72 to 12.8 over the reservoir 7.9 - 11.05. The camera
   solved for this photograph leaves up to 9 px at the axles, so these are known to about 0.15 m.
 - **5344** - scaled by eye on one small photograph: heights of the front to about 0.15 m, places along the skirt to about 0.5 m.
+- **PT tender** - on 6008, 36.25 px/m: axles 1.99 / 4.04, then five 1.325 apart from 5.58 to 10.88; tank 0.62 - 12.79; sides
+  upright from 2.35 to 3.42, bunker edge 4.14, cap 4.46 from 9.2 rounding down to the water deck (3.5) at 11.48; lettering
+  0.23 high, centred on 7.16. Known to about 0.05 m along the side.
+- **5272** - no photograph of it was seen: the engine is 5296's with another number; the tender's width and rear are guessed.
 - **Not shown by any photograph** - the Commodore's cab, right side, roof behind the stack and tender: drawn plain, to match.

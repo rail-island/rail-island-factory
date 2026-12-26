@@ -176,6 +176,8 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: 20th Century Limited Locomotive 5271.jpg", url: "https://commons.wikimedia.org/wiki/File:20th_Century_Limited_Locomotive_5271.jpg" },
     { title: "Wikimedia Commons: New York Central (207153774).jpg", url: "https://commons.wikimedia.org/wiki/File:New_York_Central_(207153774).jpg" },
     { title: "Wikimedia Commons: NYC Steam Locomotive.jpg", url: "https://commons.wikimedia.org/wiki/File:NYC_Steam_Locomotive.jpg" },
+    { title: "Wikimedia Commons: TRAIN S USA NEW YORK CENTRAL SYSTEM CLASS S-1b NIAGARA 'NORTHERN TYPE' 4-8-4 LOCO No 6008 - BUILT BY ALCO - CIRCA MID 1940's.jpg", url: "https://commons.wikimedia.org/wiki/File:TRAIN_S_USA_NEW_YORK_CENTRAL_SYSTEM_CLASS_S-1b_NIAGARA_%27NORTHERN_TYPE%27_4-8-4_LOCO_No_6008_-_BUILT_BY_ALCO_-_CIRCA_MID_1940%27s.jpg" },
+    { title: "Rochester & Genesee Valley Railroad Museum: New York Central 5272, Rochester, NY", url: "https://www.flickr.com/photos/rgvrrm/3207412074" },
   ],
   "proc-vehicle-nyc-r160": [
     { title: "Wikipedia: R160 (New York City Subway car)", url: "https://en.wikipedia.org/wiki/R160_(New_York_City_Subway_car)" },

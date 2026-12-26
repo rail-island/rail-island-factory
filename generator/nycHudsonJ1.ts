@@ -1,8 +1,9 @@
 // The New York Central's J-1 Hudson 4-6-4 (1927 - 1931) and its twelve-wheeled tender, on the steam
-// kit (steamLoco.ts), in three states:
+// kit (steamLoco.ts), in four states:
 // - `j1b`: 5249 as delivered in 1927, white tyres and lining;
 // - `j1d`: 5296 as it ran after the war, all black: one long sand dome, the running board stepped up
 //   over the air reservoirs, shields round the pumps on the front deck;
+// - `j1c`: 5272 after October 1946, the same postwar engine with the long fourteen-wheeled PT tender (nycPtTender.ts);
 // - `commodore`: 5344 "Commodore Vanderbilt", the last J-1e, in Carl Kantola's casing of 1934.
 //
 // Lengths are read off the side elevation of 5249 through a projective map fitted to its axles
@@ -19,8 +20,8 @@ import { steamLocoLod } from "./lodSteam.ts";
 import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { knuckleCoupler } from "./usHoodKit.ts";
 
-export type HudsonJ1Version = "j1b" | "j1d" | "commodore";
-export const HUDSON_J1_NUMBERS: Readonly<Record<HudsonJ1Version, string>> = { j1b: "5249", j1d: "5296", commodore: "5344" };
+export type HudsonJ1Version = "j1b" | "j1d" | "j1c" | "commodore";
+export const HUDSON_J1_NUMBERS: Readonly<Record<HudsonJ1Version, string>> = { j1b: "5249", j1d: "5296", j1c: "5272", commodore: "5344" };
 
 /** The axles: 36 in lead wheels 7 ft apart, 79 in drivers 7 ft apart, 36 and 51 in trailing wheels. */
 export const HUDSON_J1_AXLES = { lead: [2.21, 4.37], drivers: [5.95, 8.084, 10.218], trailing: [12.47, 14.5] } as const;
@@ -56,17 +57,23 @@ const BASE: Record<string, MaterialSpec> = {
   lettering: { color: "#dcdcd6", roughness: 0.5 },
   bell: { color: "#a08a55", metallic: 0.45, roughness: 0.4 },
 };
-const PALETTES: Readonly<Record<HudsonJ1Version, Record<string, MaterialSpec>>> = {
+/** The black engine after the war. */
+const POSTWAR: Record<string, MaterialSpec> = { ...BASE, tyre: { color: "#83888c", roughness: 0.5, metallic: 0.3 }, trim: { color: "#5a5f63", roughness: 0.6 } };
+export const HUDSON_J1_PALETTES: Readonly<Record<HudsonJ1Version, Record<string, MaterialSpec>>> = {
   // delivered in white trim, the boiler jacket a glossy dark grey in the light
   j1b: { ...BASE, tyre: { color: "#e2e2dc", roughness: 0.5 }, trim: { color: "#e2e2dc", roughness: 0.5 } },
-  j1d: { ...BASE, tyre: { color: "#83888c", roughness: 0.5, metallic: 0.3 }, trim: { color: "#5a5f63", roughness: 0.6 } },
+  j1d: POSTWAR,
+  j1c: POSTWAR,
   // gunmetal with bright beading
   commodore: { ...BASE, paint: { color: "#50565c", roughness: 0.32, metallic: 0.35 }, roof: { color: "#444a50", roughness: 0.45, metallic: 0.25 }, tyre: { color: "#8b9094", roughness: 0.45, metallic: 0.3 }, trim: { color: "#d3d7da", roughness: 0.35, metallic: 0.3 }, herald: { color: "#17191c", roughness: 0.5 } },
 };
 
+/** The two postwar engines share one body. */
+const postwar = (v: HudsonJ1Version): boolean => v === "j1d" || v === "j1c";
+
 // --- small geometry helpers ------------------------------------------------------------------
 
-const at = (t: Steam, x: number, y: number, z: number): Vec3 => [t.X(x), y, z];
+export const at = (t: Steam, x: number, y: number, z: number): Vec3 => [t.X(x), y, z];
 const mix = (a: number, b: number, k: number): number => a + (b - a) * k;
 /** A piecewise linear table (key, value), held beyond its ends. */
 function table(tab: readonly Pt[], x: number): number {
@@ -82,14 +89,14 @@ function quad(t: Steam, mat: string, a: Vec3, b: Vec3, c: Vec3, d: Vec3, out: Ve
   t.m.facets(mat, [a, b, c, a, c, d], [-out[0], out[1], out[2]]);
 }
 /** A run of rods through source points. */
-function pipeRun(t: Steam, mat: string, pts: readonly Vec3[], r: number, n = 5): void {
+export function pipeRun(t: Steam, mat: string, pts: readonly Vec3[], r: number, n = 5): void {
   for (let i = 0; i + 1 < pts.length; i++) {
     const p = pts[i]!, q = pts[i + 1]!;
     t.m.rod(mat, at(t, p[0], p[1], p[2]), at(t, q[0], q[1], q[2]), r, n, i === 0 || i + 2 === pts.length);
   }
 }
 /** Text on side s of a vertical face at |z| = face, centred at source x, its foot at y. */
-function sideText(t: Steam, s: number, x: number, y: number, text: string, face: number, h: number, w: number, gap: number, stroke: number): void {
+export function sideText(t: Steam, s: number, x: number, y: number, text: string, face: number, h: number, w: number, gap: number, stroke: number): void {
   const width = strokeWidth(text, w, gap);
   const u0 = t.X(x) + (s > 0 ? -width / 2 : width / 2);
   t.m.facets("lettering", strokeText(text, u0, y, h, w, gap, s < 0, stroke).map((q): Vec3 => [q[0], q[1], s * face]), [0, 0, s]);
@@ -260,7 +267,7 @@ function frontDeck(t: Steam, v: HudsonJ1Version): void {
   m.scope("air pumps", () => {
     for (const s of [-1, 1]) {
       for (const x of [1.2, 1.62]) { t.cylY("cylinder", x, s * 0.92, 1.26, 1.62, 0.17, 12); t.cylY("cover", x, s * 0.92, 1.66, 2.02, 0.15, 12); t.cylY("black", x, s * 0.92, 1.62, 1.66, 0.07, 8); }
-      if (v === "j1d") {
+      if (postwar(v)) {
         // the sheet shield ahead of them, its top sloped back
         m.slab("paint", [at(t, 0.96, 1.26, s * 0.62), at(t, 0.96, 1.26, s * 1.12), at(t, 0.96, 1.95, s * 1.12), at(t, 0.96, 2.1, s * 0.98), at(t, 0.96, 2.1, s * 0.72), at(t, 0.96, 1.95, s * 0.62)], [-0.03, 0, 0]);
         m.slab("paint", [at(t, 0.99, 1.26, s * 1.12), at(t, 1.3, 1.26, s * 1.12), at(t, 1.3, 1.99, s * 1.12), at(t, 0.99, 1.95, s * 1.12)], [0, 0, -s * 0.03]);
@@ -282,7 +289,7 @@ function frontDeck(t: Steam, v: HudsonJ1Version): void {
 /** Running boards, reservoirs, the pipes along them, the Baker gear's frame. */
 function sides(t: Steam, v: HudsonJ1Version): void {
   const m = t.m;
-  const stepped = v === "j1d";
+  const stepped = postwar(v);
   m.scope("running board", () => {
     for (const s of [-1, 1]) {
       t.sideBox("black", s, 2.4, stepped ? 7.0 : CAB[0] + 0.03, BOARD - 0.05, BOARD, 0.8, 1.44);
@@ -354,7 +361,7 @@ function cab(t: Steam, v: HudsonJ1Version): void {
       f(15.62, 16.68, 2.7, 2.75); f(15.62, 16.68, 3.38, 3.43);
       for (const x of [15.62, 16.125, 16.63]) f(x, x + 0.05, 2.75, 3.38);
       f(15.67, 16.63, 3.045, 3.075);
-      if (v !== "j1d") t.sideBox("trim", s, CAB[0] + 0.01, CAB[1] - 0.01, 2.02, 2.06, SIDE - 0.01, SIDE + 0.012);
+      if (!postwar(v)) t.sideBox("trim", s, CAB[0] + 0.01, CAB[1] - 0.01, 2.02, 2.06, SIDE - 0.01, SIDE + 0.012);
     }
   });
   m.scope("numbers", () => { for (const s of [-1, 1]) sideText(t, s, 15.9, 2.28, HUDSON_J1_NUMBERS[v], SIDE + 0.005, 0.24, 0.165, 0.06, 0.036); });
@@ -512,7 +519,7 @@ export function hudsonJ1Spec(v: HudsonJ1Version): LocoSpec {
   const A = HUDSON_J1_AXLES;
   return {
     title: "NYC J-1 Hudson",
-    palette: PALETTES[v],
+    palette: HUDSON_J1_PALETTES[v],
     heads: [0, 17.2],
     beams: { front: false, rear: false },
     frame: { x0: 2.0, x1: 16.6, top: 1.7 },
@@ -615,7 +622,7 @@ function tenderTruck(t: Steam, f: { x0: number; x1: number; y: number }): void {
 export function hudsonJ1TenderSpec(v: HudsonJ1Version): LocoSpec {
   return {
     title: "NYC J-1 Hudson tender",
-    palette: PALETTES[v],
+    palette: HUDSON_J1_PALETTES[v],
     heads: [0, 12.2],
     beams: { front: false, rear: false },
     prisms: [{ name: "tank", x0: T0, x1: T1, half: v === "commodore" ? SMOOTH : [[1.42, 1.24], [1.52, 1.3], [1.52, DECK - 0.04], [1.48, DECK]] }],
@@ -645,7 +652,7 @@ export function hudsonJ1Lod(v: HudsonJ1Version, tender: boolean, budget: number)
       ],
     }, budget);
   }
-  const long = v === "j1d";
+  const long = postwar(v);
   return steamLocoLod({
     ...spec,
     boiler: { x0: SB.x0, x1: 14.9, y: AXIS, r: REAR.r, smokebox: SB.x1 - SB.x0 },

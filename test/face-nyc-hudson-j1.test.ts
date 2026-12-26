@@ -2,8 +2,9 @@
 // each held where the photographs in assets/nyc-hudson-j1 show it.
 import { describe, expect, it } from "vitest";
 import { COMMODORE_ARCH, COMMODORE_PROFILE, HUDSON_J1_AXLES } from "../generator/nycHudsonJ1";
+import { PT_AXLES, PT_CROWN, PT_LENGTH } from "../generator/nycPtTender";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
-import { nycHudsonJ1 } from "../generator/usSteam";
+import { nycHudsonJ1, usSteamSpec } from "../generator/usSteam";
 
 const tris = (params: Record<string, string>) => { const { json, bin } = parseGlb(nycHudsonJ1(params).toGlb("j1") as never); return collectTriangles(json, bin); };
 /** The locomotive's X of a distance from its front coupler. */
@@ -28,6 +29,29 @@ describe("the J-1 Hudson", () => {
     const line = (version: string) => tris({ version }).filter((t) => t.material === "trim" && t.p.every((p) => p[0]! > X(0.65))).length;
     expect(line("j1b")).toBeGreaterThan(0);
     expect(line("j1d")).toBe(0);
+  });
+});
+
+describe("the J-1c with the long tender", () => {
+  const tender = tris({ unit: "tender", version: "j1c" });
+  /** The highest point over the stretch from x0 to x1 behind the drawbar face. */
+  const top = (t: typeof tender, length: number, x0: number, x1: number) =>
+    Math.max(...t.flatMap((q) => q.p).filter((p) => p[0]! <= length / 2 - x0 && p[0]! >= length / 2 - x1 && Math.abs(p[2]!) < 0.05).map((p) => p[1]!));
+  const extent = (t: typeof tender) => { const xs = t.flatMap((q) => q.p.map((p) => p[0]!)); return Math.max(...xs) - Math.min(...xs); };
+  it("rolls on a two-axle truck and five close, even axles, seven in all", () => {
+    expect(usSteamSpec("proc-vehicle-nyc-hudson-j1", { unit: "tender", version: "j1c" }).gear.wheels).toHaveLength(7);
+    const gaps = PT_AXLES.slice(1).map((x, i) => x - PT_AXLES[i]!);
+    expect(gaps[0]).toBeGreaterThan(1.9);
+    for (const g of gaps.slice(2)) expect(g).toBeCloseTo(1.325, 3);
+  });
+  it("is longer than the other versions' tender", () => {
+    expect(extent(tender)).toBeCloseTo(PT_LENGTH, 1);
+    for (const version of ["j1b", "j1d", "commodore"]) expect(extent(tender)).toBeGreaterThan(extent(tris({ unit: "tender", version })) + 1);
+  });
+  it("rounds down from the cap behind the coal to a low water deck", () => {
+    for (let i = 1; i < PT_CROWN.length; i++) expect(PT_CROWN[i]![1]).toBeLessThanOrEqual(PT_CROWN[i - 1]![1]);
+    expect(top(tender, PT_LENGTH, 9.3, 10.6)).toBeGreaterThan(4.4);
+    expect(top(tender, PT_LENGTH, 12.6, 12.8)).toBeLessThan(3.6);
   });
 });
 

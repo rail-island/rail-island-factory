@@ -1,7 +1,7 @@
 # North American steam locomotives
 
 **Covers** - the five North American steam designs (`proc-vehicle-up-big-boy`, `proc-vehicle-prr-k4s`, `proc-vehicle-nyc-hudson`, `proc-vehicle-nyc-hudson-j1`, `proc-vehicle-american-440`): their specs on the steam kit, the US pilots and couplers, liveries, deviations and tests.
-**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/upBigBoy.ts`, `generator/upBigBoyTender.ts`, `generator/upBigBoyParts.ts`, `generator/nycHudson.ts`, `generator/nycHudsonJ1.ts`, `generator/usK4s.ts`, `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-nyc-hudson-j1.test.ts`, `test/face-prr-k4s.test.ts`, `test/face-up-big-boy.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/nyc-hudson-j1/`, `assets/american-440/`
+**Code** - `generator/usSteam.ts` (`US_STEAM`, `usSteamSpec`), `generator/upBigBoy.ts`, `generator/upBigBoyTender.ts`, `generator/upBigBoyParts.ts`, `generator/nycHudson.ts`, `generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`, `generator/usK4s.ts`, `generator/steamLoco.ts`, `generator/steamGear.ts`, `test/usSteam.test.ts`, `test/face-nyc-hudson.test.ts`, `test/face-nyc-hudson-j1.test.ts`, `test/face-prr-k4s.test.ts`, `test/face-up-big-boy.test.ts`, `assets/up-big-boy/`, `assets/prr-k4s/`, `assets/nyc-hudson/`, `assets/nyc-hudson-j1/`, `assets/american-440/`
 **See also** - [steam-locomotives.md](steam-locomotives.md), [loading-gauge.md](loading-gauge.md), [us-diesels.md](us-diesels.md), [openttd-figures.md](openttd-figures.md)
 
 ## The designs
@@ -11,7 +11,7 @@
 | `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 6,700 |
 | `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
 | `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
-| `proc-vehicle-nyc-hudson-j1` | NYC J-1 Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `commodore`) | 15,300 / 5,200 |
+| `proc-vehicle-nyc-hudson-j1` | NYC J-1 Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `j1c`, `commodore`) | 15,300 / 5,200 (`j1c` 7,700) |
 | `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
 
 Each is a `LocoSpec` drawn by `buildLoco` (steamLoco.ts) in source x from the front coupler
@@ -49,7 +49,7 @@ box), the bell, the railroad's name on the tender sides.
   truck wheels; the tender's dark band with two aluminium stripes that "NEW YORK CENTRAL" interrupts;
   the dark blue NEW YORK CENTRAL SYSTEM herald on the shroud; number 5453 over a dark line on the cab sides.
 - **J-1 Hudson** - `j1b`: 5249 as delivered in 1927, near black with a graphite smokebox, white tyres, white lines along
-  the running board, under the cab and round the tender; `j1d`: 5296 after the war, without them; `commodore`: 5344 in
+  the running board, under the cab and round the tender; `j1d`: 5296 after the war, without them; `j1c`: 5272, the same with the long tender; `commodore`: 5344 in
   gunmetal with bright beading and the NEW YORK CENTRAL LINES oval. The version also chooses the body.
 - **4-4-0** - both replicas have a dark Russian iron (blue-grey) boiler jacket with brass bands, a
   black smokebox and stack, brass-cased cylinders and steam chests, a brass steam dome and red drivers.
@@ -111,6 +111,8 @@ to its axles (`assets/nyc-hudson-j1/SOURCES.md`, "Measurements"). Features: [rec
 - **`commodore`** - the casing (`commodoreCasing`): a front of half ellipses in plan rounding back into the roof
   (`COMMODORE_PROFILE`), a flared apron, and a skirt cut in an arch over the drivers (`COMMODORE_ARCH`). One photograph
   shows it, from the front left; the cab, the roof behind the stack and the tender are drawn plain and are guesses.
+- **`j1c`** - 5272 with the PT tender the railroad gave it in October 1946 (`nycPtTender.ts`), 1.3 m longer than the others'
+  and 190 t loaded. Drawn from the builder's side photograph of a Niagara with the same tender; the engine is `j1d`'s, renumbered.
 - **Distant model** - the kit's adapter (152 triangles), the casing as volumes (182).
 
 ## The 4-4-0's shape

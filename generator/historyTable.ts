@@ -908,6 +908,7 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   ],
   "proc-vehicle-nyc-hudson-j1": [
     { date: "2026-12-26", kind: "created", by: "Claude Opus 5.6", prompt: "More versions of the New York Central Hudson, with and without streamlining: add the J-1 as delivered, as it ran after the war, and as the streamlined Commodore Vanderbilt." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add the Hudson with the long tender: 5272 with the fourteen-wheeled PT tender it ran with after the war." },
   ],
   "proc-vehicle-obb-1012": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its blunt nose, low windscreen under a dark brow, small lamps, slatted sides and deep skirt." },

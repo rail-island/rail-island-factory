@@ -284,7 +284,7 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 
 ## nyc-hudson-j1
 
-`generator/nycHudsonJ1.ts`; photographs of 5249 (side elevation), 5271 (head-on), 5296, 5350, 5332 and 5211, and one of 5344.
+`generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`; photographs of 5249 (side elevation), 5271 (head-on), 5296, 5350, 5332 and 5211, and one of 5344.
 
 - **Front**: a wide smokebox with a rivet ring, a dished door ringed with dogs, the headlight in its middle over the number
   board, two marker lamps on top; a broad beam over a slatted pilot; handrails bent down from the boiler to the deck.
@@ -294,7 +294,9 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
   over a reservoir, shields on the deck. `commodore` is a smooth upright half-round front with the headlight over the oval
   herald, a dark seam over a flared apron, an open recess behind the front, a skirt with bright edges arched over the drivers.
 - **Tender**: a riveted tank low at the rear, the bunker's sides curled in over the coal, two six-wheel trucks.
-- **Differs**: the piping is thinned out; the front has no coupler on `commodore`, whose cab and tender are guessed.
+- **Long tender** (`j1c`): fourteen wheels, a four-wheel truck and five close axles in one rigid bed; a tall tank tucked in
+  over the wheels; a rounded cap behind the coal that drops to a low water deck; looped ladders at the rear corners.
+- **Differs**: the piping is thinned out; the front has no coupler on `commodore`, whose cab and tender are guessed; `j1c` is 5296's engine renumbered.
 
 ## nyc-hudson
 

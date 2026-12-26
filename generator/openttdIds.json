@@ -3864,6 +3864,11 @@
         "size": 5,
         "page": 2
       },
+      "proc-vehicle-nyc-hudson-j1?formation=J-1c with long tender": {
+        "id": 419,
+        "size": 5,
+        "page": 2
+      },
       "proc-vehicle-nyc-hudson-j1?formation=with tender": {
         "id": 401,
         "size": 5,
@@ -3874,8 +3879,18 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-nyc-hudson-j1?unit=tender&version=j1c": {
+        "id": 415,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-nyc-hudson-j1?version=commodore": {
         "id": 397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-nyc-hudson-j1?version=j1c": {
+        "id": 411,
         "size": 4,
         "page": 2
       },
