@@ -21,12 +21,12 @@ import { anyBlank, blankSides, partyParams, partySlabs, windowed, type Blank } f
 export type { ProceduralDesign } from "./design.ts";
 
 export const PALETTE: Record<string, MaterialSpec> = {
-  glass: { color: "#78a6c8", metallic: 0.2, roughness: 0.25 },
-  glassDark: { color: "#33495e", metallic: 0.25, roughness: 0.2 },
-  glassBlack: { color: "#22272e", metallic: 0.3, roughness: 0.2 },
-  glassTeal: { color: "#62aaa6", metallic: 0.2, roughness: 0.25 },
-  glassGold: { color: "#c9a25a", metallic: 0.3, roughness: 0.3 },
-  glassGreen: { color: "#7fb39a", metallic: 0.2, roughness: 0.25 },
+  glass: { color: "#78a6c8", metallic: 0.2, roughness: 0.25, glass: true },
+  glassDark: { color: "#33495e", metallic: 0.25, roughness: 0.2, glass: true },
+  glassBlack: { color: "#22272e", metallic: 0.3, roughness: 0.2, glass: true },
+  glassTeal: { color: "#62aaa6", metallic: 0.2, roughness: 0.25, glass: true },
+  glassGold: { color: "#c9a25a", metallic: 0.3, roughness: 0.3, glass: true },
+  glassGreen: { color: "#7fb39a", metallic: 0.2, roughness: 0.25, glass: true },
   slab: { color: "#e6e6e1" },
   white: { color: "#f3f1eb" },
   steel: { color: "#9ea7b0", metallic: 0.4, roughness: 0.45 },
@@ -34,7 +34,7 @@ export const PALETTE: Record<string, MaterialSpec> = {
   dark: { color: "#3b3e44" },
   stone: { color: "#dccdae" },
   stoneDark: { color: "#b39f7d" },
-  window: { color: "#4b5b6d", roughness: 0.3 },
+  window: { color: "#4b5b6d", roughness: 0.3, glass: true },
   brick: { color: "#a05d45" },
   roofGreen: { color: "#6e9a4e" },
   crown: { color: "#cfd3d8", metallic: 0.5, roughness: 0.3 },

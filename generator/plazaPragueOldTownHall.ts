@@ -34,7 +34,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   plasterKohout: { color: "#e2c27c", roughness: 0.9 },
   plasterMinute: { color: "#d3c9b3", roughness: 0.9 },
   trim: { color: "#f3eee3", roughness: 0.8 },
-  windowGlass: { color: "#2a2f37", metallic: 0.2, roughness: 0.25 },
+  windowGlass: { color: "#2a2f37", metallic: 0.2, roughness: 0.25, glass: true },
   orlojBlue: { color: "#2d5a8e", roughness: 0.6 },
   gilt: { color: "#c9a24b", metallic: 0.6, roughness: 0.4 },
 };

@@ -18,7 +18,7 @@ const POWER_PARAMS = [choice('type', 'Plant type', ['thermal', 'coal', 'nuclear'
 const PROCESS_PARAMS = [choice('type', 'Process plant', ['chemical', 'refinery'])];
 const MACHINE_PARAMS = [choice('size', 'Machine size', ['compact', 'large'])];
 function model(finish = 'brick'): MeshBuilder {
-  return new MeshBuilder({ wall: { color: finish === 'blue' ? '#607f96' : finish === 'cream' ? '#d3c8ac' : '#a35f48' }, trim: { color: TRIM[finish] ?? TRIM.brick! }, wood: { color: '#9a7650' }, steel: { color: '#405560', metallic: .45 }, light: { color: '#d9ded6' }, roof: { color: '#394951' }, glass: { color: '#78b7bf', metallic: .3 }, concrete: { color: '#a6aaa2' }, yellow: { color: '#edb64c' }, red: { color: '#bd5542' }, dark: { color: '#26343b' } });
+  return new MeshBuilder({ wall: { color: finish === 'blue' ? '#607f96' : finish === 'cream' ? '#d3c8ac' : '#a35f48' }, trim: { color: TRIM[finish] ?? TRIM.brick! }, wood: { color: '#9a7650' }, steel: { color: '#405560', metallic: .45 }, light: { color: '#d9ded6' }, roof: { color: '#394951' }, glass: { color: '#78b7bf', metallic: .3, glass: true }, concrete: { color: '#a6aaa2' }, yellow: { color: '#edb64c' }, red: { color: '#bd5542' }, dark: { color: '#26343b' } });
 }
 function cyl(m: MeshBuilder, mat: string, x: number, z: number, r: number, y: number, h: number, n = 20): void { m.prism(mat, ngon(n, r, 0, x, z), y, y + h); }
 function base(m: MeshBuilder, w: number, d: number): void { m.box('concrete', 0, 0, w, d, 0, .35); }

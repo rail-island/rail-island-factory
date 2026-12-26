@@ -31,7 +31,7 @@ const PALETTE = {
   dark: { color: "#262b2f" },
   lq: { color: "#eeece5", roughness: 0.7 },
   lqTrim: { color: "#b8322b" },
-  window: { color: "#2c3a44", metallic: 0.4 },
+  window: { color: "#2c3a44", metallic: 0.4, glass: true },
   lifeboat: { color: "#f07a1e", roughness: 0.5 },
   lifeboatTop: { color: "#f4f2ea" },
   davit: { color: "#e8eae6", metallic: 0.3 },

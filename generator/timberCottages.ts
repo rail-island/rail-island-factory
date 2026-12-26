@@ -25,7 +25,7 @@ function cottage(tall: boolean, values?: ParamValues): MeshBuilder {
   const pal: Record<string, MaterialSpec> = {
     tile: { color: roofs[p.roof] }, plaster: { color: walls[p.walls] }, timber: { color: timbers[p.timber] },
     stone: { color: "#989a91" }, quoin: { color: "#b9bbae" }, door: { color: "#ad8b55" },
-    glass: { color: "#4e6870", roughness: 0.45 }, iron: { color: "#343a38" },
+    glass: { color: "#4e6870", roughness: 0.45, glass: true }, iron: { color: "#343a38" },
   };
   const m = new MeshBuilder(pal);
   const w = tall ? 7.8 : 7, d = tall ? 8.6 : 6.6;

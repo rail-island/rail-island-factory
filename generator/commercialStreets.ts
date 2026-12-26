@@ -167,7 +167,7 @@ function roof(m: MeshBuilder, s: Style, w: number, d: number, y: number, blank: 
 export function streetPalette(s: Style, p: ParamValues): Record<string, MaterialSpec> {
   const colours: Record<string, string> = { sand: "#d6c8a5", sage: "#748e83", brick: "#975b49", original: historic(s) ? "#c7bba2" : ["modern", "balcony", "annex"].includes(s) ? "#e6e2dd" : "#995e50" };
   return { wall: { color: colours[p.finish!]! }, trim: { color: "#e4dbc6" },
-    frame: { color: "#eee9de" }, glass: { color: "#6089a4", roughness: 0.3 },
+    frame: { color: "#eee9de" }, glass: { color: "#6089a4", roughness: 0.3, glass: true },
     roof: { color: s === "terrace" || s === "gable" ? "#985442" : "#48525d" },
     metal: { color: "#47515a" }, door: { color: "#684a36" },
     awning: { color: p.awning === "ochre" ? "#d6a84e" : "#459b81" }, stone: { color: "#8d8a83" },

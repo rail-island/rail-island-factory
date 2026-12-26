@@ -35,7 +35,7 @@ const PALETTE = {
   rust: { color: '#7c3a22', metallic: 0.3, roughness: 0.8 },
   rail: { color: '#6b6560', metallic: 0.6 },
   ballast: { color: '#7d7870', roughness: 1 },
-  glass: { color: '#78b7bf', metallic: 0.3 },
+  glass: { color: '#78b7bf', metallic: 0.3, glass: true },
   dark: { color: '#26343b' },
   tyre: { color: '#1e2124', roughness: 0.95 },
   yellow: { color: '#edb64c' },

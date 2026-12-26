@@ -47,7 +47,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   tympanum: { color: "#c65a3c", roughness: 0.9 },
   lead: { color: "#a4adb3", metallic: 0.3, roughness: 0.55 },
   leadDark: { color: "#5f676d", metallic: 0.2, roughness: 0.65 },
-  window: { color: "#2e2b2d", roughness: 0.6 },
+  window: { color: "#2e2b2d", roughness: 0.6, glass: true },
   stone: { color: "#e7e1d5", roughness: 0.8 },
   brick: { color: "#a0553d", roughness: 0.9 },
   gilt: { color: "#c9a14a", metallic: 0.6, roughness: 0.35 },

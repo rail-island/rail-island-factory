@@ -40,7 +40,7 @@ export function villageAlpineHut(values?: ParamValues): MeshBuilder {
   const pal: Record<string, MaterialSpec> = {
     plaster: { color: WALLS[p.walls]! }, timber: { color: timber }, boards: { color: boards },
     trim: { color: "#b98450" }, roof: { color: ROOFS[p.roof]! }, snow: { color: "#f4f8fb", roughness: 0.9 },
-    stone: { color: "#56616c" }, block: { color: "#9ba4ac" }, glass: { color: "#f3b04c", roughness: 0.3 },
+    stone: { color: "#56616c" }, block: { color: "#9ba4ac" }, glass: { color: "#f3b04c", roughness: 0.3, glass: true },
     accent: { color: ACCENTS[p.accent]! }, iron: { color: "#272c30", metallic: 0.5 }, log: { color: "#a77a4c" },
     flower: { color: "#d0283e" }, leaf: { color: "#3e7a33" },
   };

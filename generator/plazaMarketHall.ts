@@ -38,7 +38,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   iron: { color: "#2c4a40", metallic: 0.45, roughness: 0.55 },
   brick: { color: "#9a4632", roughness: 0.95 },
   stone: { color: "#d3c7a6", roughness: 0.9 },
-  glass: { color: "#a8c0c6", metallic: 0.35, roughness: 0.15 },
+  glass: { color: "#a8c0c6", metallic: 0.35, roughness: 0.15, glass: true },
   zinc: { color: "#7e888d", metallic: 0.5, roughness: 0.5 },
   gilt: { color: "#c9a44c", metallic: 0.7, roughness: 0.35 },
   enamel: { color: "#f1ecdc", roughness: 0.6 },
@@ -47,7 +47,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   paving: { color: "#a39a89", roughness: 0.95 },
   produce: { color: "#d9862b", roughness: 0.8 },
   // the LOD's glazed walls: a pale band, never named as glass
-  panes: { color: "#9fb4ba", roughness: 0.6 },
+  panes: { color: "#9fb4ba", roughness: 0.6, glass: false },
 };
 
 // --- vector and geometry helpers --------------------------------------------------

@@ -38,7 +38,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   roof: { color: "#7a3a2c", roughness: 0.85 },
   metal: { color: "#3f4a46", metallic: 0.4, roughness: 0.55 },
   door: { color: "#4a3324", roughness: 0.8 },
-  pane: { color: "#2e3438", metallic: 0.3, roughness: 0.4 },
+  pane: { color: "#2e3438", metallic: 0.3, roughness: 0.4, glass: true },
 };
 
 // --- helpers -----------------------------------------------------------------------

@@ -19,7 +19,7 @@ const PALETTE = {
   bayPaint: { color: "#e2b42a" },
   wall: { color: "#ece9e1", roughness: 0.85 },
   plinth: { color: "#8f9189", roughness: 0.9 },
-  glass: { color: "#5d8aa2", metallic: 0.35, roughness: 0.25 },
+  glass: { color: "#5d8aa2", metallic: 0.35, roughness: 0.25, glass: true },
   frame: { color: "#3a4047", metallic: 0.3 },
   accent: { color: "#4e9a93", roughness: 0.7 },
   roof: { color: "#7c8084", roughness: 0.95 },
@@ -34,7 +34,7 @@ const PALETTE = {
   stripe: { color: "#d7262e" },
   beacon: { color: "#2d5fd8" },
   tyre: { color: "#1f2124", roughness: 0.9 },
-  cabGlass: { color: "#26313a", metallic: 0.4 },
+  cabGlass: { color: "#26313a", metallic: 0.4, glass: false },
   trunk: { color: "#6b5138" },
   leaves: { color: "#4f7d3a", roughness: 1 },
   // the touchdown surface (GameProperties.helipad): drawn in nothing else

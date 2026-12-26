@@ -10,7 +10,7 @@ import { PUMP_CLIP, pumpjackLayout, pumpjackTracks } from './pumpjack.ts';
 const MACHINE_PARAMS: ParamSpec[] = [/* @__PURE__ */ { name: 'size', title: 'Machine size', default: 'compact', values: [{ value: 'compact', title: 'Compact' }, { value: 'large', title: 'Large' }] }];
 /** industry.ts's palette, the materials the well uses. */
 function model(): MeshBuilder {
-  return new MeshBuilder({ wood: { color: '#9a7650' }, steel: { color: '#405560', metallic: .45 }, light: { color: '#d9ded6' }, roof: { color: '#394951' }, glass: { color: '#78b7bf', metallic: .3 }, concrete: { color: '#a6aaa2' }, yellow: { color: '#edb64c' }, red: { color: '#bd5542' }, dark: { color: '#26343b' } });
+  return new MeshBuilder({ wood: { color: '#9a7650' }, steel: { color: '#405560', metallic: .45 }, light: { color: '#d9ded6' }, roof: { color: '#394951' }, glass: { color: '#78b7bf', metallic: .3, glass: true }, concrete: { color: '#a6aaa2' }, yellow: { color: '#edb64c' }, red: { color: '#bd5542' }, dark: { color: '#26343b' } });
 }
 function cyl(m: MeshBuilder, mat: string, x: number, z: number, r: number, y: number, h: number, n = 20): void { m.prism(mat, ngon(n, r, 0, x, z), y, y + h); }
 function ladder(m: MeshBuilder, x: number, z: number, y: number, h: number): void {

@@ -118,7 +118,7 @@ export function palette(p: ParamValues): Record<string, MaterialSpec> {
     wall: { color: WALL_COLOURS[p.walls!]! }, accent: { color: ACCENT_COLOURS[p.accent!]! }, roof: { color: ROOF_COLOURS[p.roof!]! },
     plinth: { color: "#7d6c5e" }, joint: { color: "#8e8c87" }, concrete: { color: "#b8b5ad" },
     membrane: { color: "#55585d" }, metal: { color: "#8f959c", metallic: 0.25 },
-    frame: { color: "#f3f2ee" }, glass: { color: "#5d7d9b", metallic: 0.15, roughness: 0.3 },
+    frame: { color: "#f3f2ee" }, glass: { color: "#5d7d9b", metallic: 0.15, roughness: 0.3, glass: true },
     door: { color: "#4a3f37" },
   };
 }

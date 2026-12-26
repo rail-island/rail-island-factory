@@ -293,7 +293,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   plaster: { color: "#f2e2ae" },
   trim: { color: "#f6f3e9" },
   slate: { color: "#3c3f45", roughness: 0.6 },
-  glass: { color: "#2a2c33", roughness: 0.3 },
+  glass: { color: "#2a2c33", roughness: 0.3, glass: true },
   gold: { color: "#d8b25a", metallic: 0.6, roughness: 0.35 },
   // Vrchlabi: red sandstone and brick, paler dressings, dark slate spire
   brick: { color: "#b08466" },
@@ -303,7 +303,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   louver: { color: "#8d3f2b" },
   dial: { color: "#d8d1c1" },
   spireSlate: { color: "#3b424a", roughness: 0.6 },
-  leadGlass: { color: "#2b3740", roughness: 0.3 },
+  leadGlass: { color: "#2b3740", roughness: 0.3, glass: true },
   wood: { color: "#45301f" },
   paving: { color: "#a9a297" },
   // the twin-tower church: cream stucco, white dressings, green copper caps
@@ -311,7 +311,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   stucco: { color: "#eedfb6" },
   dressing: { color: "#faf6ea" },
   greyRoof: { color: "#8b8f8c", roughness: 0.6 },
-  darkGlass: { color: "#3d4b55", roughness: 0.3 },
+  darkGlass: { color: "#3d4b55", roughness: 0.3, glass: true },
   copper: { color: "#69a894", metallic: 0.2, roughness: 0.5 },
   copperBrown: { color: "#9a7350", metallic: 0.2, roughness: 0.55 },
   gilt: { color: "#d9ad3c", metallic: 0.6, roughness: 0.35 },

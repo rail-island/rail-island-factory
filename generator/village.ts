@@ -61,7 +61,7 @@ export function palette(roof: string, wall: string, cladding = "#3f4350"): Recor
     wall: { color: wall },
     cladding: { color: cladding },
     trim: { color: "#4a4d5b" },
-    glass: { color: "#7ea3d9", metallic: 0.1, roughness: 0.3 },
+    glass: { color: "#7ea3d9", metallic: 0.1, roughness: 0.3, glass: true },
     door: { color: "#6a4a36" },
     garageDoor: { color: "#d9dbe0" },
     stone: { color: "#8f909c" },

@@ -54,6 +54,10 @@ scene.add(build(THREE)); // a THREE.Group named after the model id
   window, a tinted visor, frosted toilet glass) - carries `userData.glass = true`, and the game draws it
   with a reflection of the sky. The GLB does not carry the flag. Every vehicle family marks its glass in its
   palette, and `test/glass.test.ts` fails on a vehicle that draws an unmarked material named like glass.
+  A **building's** window glass carries the same flag, by which the game lights its windows at night
+  (it draws no reflection on them). Glass that is no window - a canopy, a parked van's cab, a distant
+  model's glazed wall - says so with `glass: false`; the same test fails on a building that draws a
+  material named like glass, a window or a pane and states neither.
   An LOD's glass (`LOD_GLASS`, [lod.md](lod.md)) stays unmarked, and the game draws the low level
   plain whatever it carries (an LOD that reuses a full palette's entry, like a truck's `visorTint`).
 - **Emitters.** A model that smokes, steams or flares carries `userData.emitters`, the mouths of its

@@ -37,7 +37,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   roof: { color: "#94452f", roughness: 0.85 },
   copper: { color: "#5f9784", metallic: 0.35, roughness: 0.55 },
   wood: { color: "#4a3020", roughness: 0.85 },
-  glass: { color: "#2b3440", metallic: 0.2, roughness: 0.3 },
+  glass: { color: "#2b3440", metallic: 0.2, roughness: 0.3, glass: true },
   bronze: { color: "#8a6a32", metallic: 0.7, roughness: 0.4 },
   gilt: { color: "#d4a53e", metallic: 0.7, roughness: 0.35 },
 };

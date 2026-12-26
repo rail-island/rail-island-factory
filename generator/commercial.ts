@@ -59,8 +59,8 @@ export function palette(p: ParamValues): Record<string, MaterialSpec> {
   return {
     wall: { color: WALL_COLOURS[p.walls!]! }, accent: { color: ACCENT_COLOURS[p.accent!]! },
     trim: { color: "#484b5c" }, roof: { color: "#363a49" },
-    glass: { color: "#7ca6d8", metallic: 0.12, roughness: 0.3 },
-    lightGlass: { color: "#b4cfe7", metallic: 0.1, roughness: 0.35 },
+    glass: { color: "#7ca6d8", metallic: 0.12, roughness: 0.3, glass: true },
+    lightGlass: { color: "#b4cfe7", metallic: 0.1, roughness: 0.35, glass: true },
     metal: { color: "#a6acb9", metallic: 0.25 }, stone: { color: "#a4a3af" },
     planter: { color: "#d7804d" }, foliage: { color: "#4eaa6b" },
     timber: { color: "#9c7652" }, solar: { color: "#314f74", metallic: 0.2 },

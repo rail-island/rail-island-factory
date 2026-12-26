@@ -33,7 +33,7 @@ import { lodLoft } from "./lodPrimitives.ts";
 const PALETTE: Record<string, MaterialSpec> = {
   paving: { color: "#b9b4aa", roughness: 0.9 },
   concrete: { color: "#9c9891", roughness: 0.9 },
-  stadiumGlass: { color: "#2c3640", metallic: 0.3, roughness: 0.2 },
+  stadiumGlass: { color: "#2c3640", metallic: 0.3, roughness: 0.2, glass: true },
   backing: { color: "#55585c", metallic: 0.3, roughness: 0.7 },
   meshRed: { color: "#c8202a", metallic: 0.35, roughness: 0.45 },
   meshSilver: { color: "#c9ccd0", metallic: 0.55, roughness: 0.35 },

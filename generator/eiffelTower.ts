@@ -10,7 +10,7 @@ import { arch, beam, face, TOWER_PALETTE } from './towerParts.ts';
 const PALETTE: Record<string, MaterialSpec> = {
   ...TOWER_PALETTE,
   deck: { color: '#5f4c3d', metallic: .35 },
-  glass: { color: '#3e5560', metallic: .3 },
+  glass: { color: '#3e5560', metallic: .3, glass: true },
 };
 const model = (): MeshBuilder => new MeshBuilder(PALETTE);
 

@@ -28,7 +28,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   patina: { color: "#5c7a63", metallic: 0.35, roughness: 0.6 },
   gilt: { color: "#bd9a55", metallic: 0.6, roughness: 0.4 },
   // Louvre Pyramid
-  glass: { color: "#bcd4de", metallic: 0.2, roughness: 0.15 },
+  glass: { color: "#bcd4de", metallic: 0.2, roughness: 0.15, glass: true },
   steel: { color: "#b9c1c7", metallic: 0.5, roughness: 0.4 },
   steelRib: { color: "#d7dcdf", metallic: 0.5, roughness: 0.4 },
   sill: { color: "#8e9397", metallic: 0.3, roughness: 0.5 },
@@ -37,7 +37,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   aquia: { color: "#f5f2ea", roughness: 0.9 },
   trim: { color: "#fdfbf6", roughness: 0.8 },
   leadRoof: { color: "#9aa0a3", metallic: 0.3, roughness: 0.6 },
-  windowGlass: { color: "#333b45", metallic: 0.2, roughness: 0.2 },
+  windowGlass: { color: "#333b45", metallic: 0.2, roughness: 0.2, glass: true },
 };
 
 // --- vector and geometry helpers --------------------------------------------------

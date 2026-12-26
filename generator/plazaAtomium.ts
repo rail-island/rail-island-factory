@@ -42,7 +42,7 @@ const PALETTE: Record<string, MaterialSpec> = {
   tube: { color: "#bfc4c9", metallic: 0.35, roughness: 0.45 },
   collar: { color: "#8b929a", metallic: 0.6, roughness: 0.35 },
   pylon: { color: "#a7adb3", metallic: 0.3, roughness: 0.55 },
-  glass: { color: "#2b3a48", metallic: 0.5, roughness: 0.15 },
+  glass: { color: "#2b3a48", metallic: 0.5, roughness: 0.15, glass: true },
   concrete: { color: "#d8d6d0", roughness: 0.9 },
 };
 
