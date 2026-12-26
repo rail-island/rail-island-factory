@@ -9,8 +9,8 @@ import { random } from "./treeKit.ts";
 import { Vec } from "./treeVec.ts";
 
 /** The twigs there are; several species may wear one. */
-export type TwigName = "oak" | "leafy" | "willow" | "spruce" | "pine" | "larch" | "frond";
-export const TWIG_NAMES: readonly TwigName[] = ["oak", "leafy", "willow", "spruce", "pine", "larch", "frond"];
+export type TwigName = "oak" | "leafy" | "willow" | "spruce" | "pine" | "pinespray" | "larch" | "frond";
+export const TWIG_NAMES: readonly TwigName[] = ["oak", "leafy", "willow", "spruce", "pine", "pinespray", "larch", "frond"];
 
 /** A picture's triangles: x, y, z and a colour multiplier per corner. */
 export interface TwigPicture { position: number[]; color: number[] }
@@ -118,7 +118,7 @@ function spruceTwig(): TwigPicture {
   return out.build();
 }
 
-/** The pine's tuft: long needles fanning off one shoot. */
+/** The Scots pine's tuft: long needles fanning off one shoot. */
 function pineTwig(): TwigPicture {
   const out = new Picture(), rng = random(21), root = new Vec(0, -1, 0), tip = new Vec(0, 0.35, 0);
   out.rod(root, tip, 0.035, 0.015, [0.9, 0.5, 0.35]);
@@ -129,6 +129,26 @@ function pineTwig(): TwigPicture {
       const swing = side * (1.15 - 0.7 * t + (rng() - 0.5) * 0.35) + (side ? 0 : (rng() - 0.5) * 0.9);
       out.flat(at, rng() * 0.4 + t * 0.2, swing, 0.62 * (0.8 + rng() * 0.35), 0.034, (0.6 + 0.5 * t) * (0.75 + rng() * 0.5), (rng() - 0.5) * 0.14);
     }
+  return out.build();
+}
+
+/** The pine's spray: a branching shoot, every shoot a brush of many short fine needles, palest at its tip. */
+function pineSpray(): TwigPicture {
+  const out = new Picture(), rng = random(57), root = new Vec(0, -1, 0), tip = new Vec(0, 0.74, 0);
+  const brush = (a: Vec, b: Vec, needle: number, bare: number) => {
+    out.rod(a, b, 0.018, 0.007, [0.9, 0.5, 0.35]);
+    const dir = angleOf(a, b), n = Math.round(a.distanceTo(b) * 62);
+    for (let k = Math.round(n * bare); k <= n; k++)
+      for (const side of [-1, 1, 0]) {
+        const t = k / n, swing = side * (1.05 - 0.6 * t + (rng() - 0.5) * 0.4) + (side ? 0 : (rng() - 0.5) * 0.9);
+        out.flat(a.clone().lerp(b, t), rng() * 0.3 + t * 0.2, dir + swing, needle * (0.75 + rng() * 0.4), 0.02, (0.42 + 0.78 * t) * (0.75 + rng() * 0.5), (rng() - 0.5) * 0.14);
+      }
+  };
+  brush(root, tip, 0.2, 0.04);
+  for (let k = 0; k < 9; k++) {
+    const t = 0.08 + k * 0.095, side = k % 2 ? 1 : -1, from = root.clone().lerp(tip, t);
+    brush(from, heading(from, side * (0.95 - 0.35 * t), (0.74 - 0.42 * t) * (0.88 + rng() * 0.22)), 0.18, 0.12);
+  }
   return out.build();
 }
 
@@ -175,6 +195,7 @@ export function twigPicture(name: TwigName): TwigPicture {
       return broadleafTwig({ seed: 27, side: [[0.08, 0.5, 0.8], [0.14, -0.48, 0.85], [0.34, 0.42, 0.85], [0.42, -0.4, 0.85], [0.66, 0.3, 0.7], [0.72, -0.28, 0.7]], leaves: [18, 14], length: [0.36, 0.12], width: 0.24, swing: [0.35, 0.35] });
     case "spruce": return spruceTwig();
     case "pine": return pineTwig();
+    case "pinespray": return pineSpray();
     case "larch": return larchTwig();
     case "frond": return frondTwig();
   }

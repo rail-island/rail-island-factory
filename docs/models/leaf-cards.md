@@ -28,7 +28,7 @@ only low and coarse trees loads none of it. The catalog record of a tree that ha
 | `CARD_SPECIES` | the species that have cards: every one but the dead tree |
 | `treeCards(species, values?)` | one full tree's cards for its design's parameter values, or null |
 | `speciesOf(id, values?)` | the species a tree design draws (the larch design draws two) |
-| `TWIG_NAMES`, `twigPicture(name)` | the seven twigs, as triangles in the XY plane from -1 to 1 |
+| `TWIG_NAMES`, `twigPicture(name)` | the eight twigs, as triangles in the XY plane from -1 to 1 |
 
 `treeCards` returns `twig`, the picture on every card, and `foliage`: `position`, `normal`,
 `uv` and `color` per corner. The positions are those of the design's bare foliage, in its
@@ -47,7 +47,7 @@ its leaves fill. Low is fitted to that part of the crown, not to the empty corne
 |---|---|---|
 | leaf clumps | oak, birch, aspen, willow, hazel, bush, orchard, Scots pine | 18-22 twigs growing out of each clump |
 | boughs | spruce | two folded layers on each, crossed cards at the leader |
-| needle tufts | pine | three crossed fans each |
+| needle tufts | pine | two crossed sprays each, and four smaller crossed tufts back along every bough |
 | feathers | larches | one folded card each |
 | hanging strands | willow, birch | cards side by side down the falling curve |
 | fronds | palm | one card folded down the midrib |
@@ -84,7 +84,7 @@ A tree's page, its thumbnails of variants and its GLB download all build through
 
 Give its style a `cards` row: `drawCards`, its twig, `filled`, and for a crown of clumps
 `perClump` and `shade`. A species needs a new twig in `treeTwigs.ts` only when none of the
-seven suits it. The test asks every species but the dead tree to have cards.
+eight suits it. The test asks every species but the dead tree to have cards.
 
 ## Tests
 

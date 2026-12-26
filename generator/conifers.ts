@@ -113,7 +113,7 @@ function pineLayout(o: BroadleafOptions): Layout {
       const dir = bearing(phase + (b + jit(0.45)) * Math.PI * 2 / n), reach = (2.2 * Math.pow(1 - t, 0.7) + 0.75) * (0.75 + rng() * 0.5);
       const tip = add(base, add(mul(dir, reach), up(reach * (0.25 + rng() * 0.3))));
       const branch = bough(base, tip, 0.12 * (1 - 0.45 * t), 0.04, 0.12 * reach);
-      limbs.push({ stations: branch, sides: [4, 3], phase: b, skipLow: true });
+      limbs.push({ stations: branch, sides: [3, 3], phase: b, skipLow: true });
       const tone = jit(0.06), seed = w * 31 + b, size = 0.62 * (0.85 + rng() * 0.3) * (1 - 0.25 * t);
       // The branch's own tuft: from the outer part of the branch past its tip, turning up.
       const from = mix(branch[1]!.at, tip, 0.35), dirUp = unit(add(dir, up(0.6)));
@@ -202,7 +202,7 @@ const STYLES: Record<ConiferSpecies, BroadleafStyle> = /* @__PURE__ */ (() => ({
     colors: CONIFER_COLORS.pine, top: 9.6,
     leaf: [[0.06, 0.2, 0.14], [0.2, 0.47, 0.34], [0.56, 0.75, 0.53]], bark: pineBark,
     massSides: 6, coarse: "cone",
-    cards: { draw: drawCards, twig: "pine", filled: 0.6 },
+    cards: { draw: drawCards, twig: "pinespray", filled: 0.6 },
   },
   spruce: {
     colors: CONIFER_COLORS.spruce, top: 10.8,
