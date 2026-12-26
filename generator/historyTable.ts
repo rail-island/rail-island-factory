@@ -355,6 +355,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-citroen-h-van": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild it with a wedge nose, ribbed panels, round wings, taller rubber-framed windows and small round tail lamps." },
   ],
+  "proc-vehicle-concorde": [
+    { date: "2026-12-25", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "A player asked for Concorde: rebuild the draft from photographs with the ogee wing, paired box nacelles, the visor over a drooping nose, the filleted fin and the British Airways and Air France liveries." },
+  ],
   "proc-vehicle-cp-2300": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its raked face in a thick red frame, a cab door behind the front and two-leaf doors with tall windows." },
   ],

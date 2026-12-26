@@ -8,6 +8,7 @@ import type { MeshBuilder } from "./meshBuilder.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import { airframe, airframeLod, type AirframeSpec } from "./airframeKit.ts";
 import { colourSchemes, COLOURS, schemes, SCHEMES } from "./airlineSchemes.ts";
+import { concordeModel, concordeModelLod } from "./concorde.ts";
 import { air, aircraftDesigns, brief, chosen, fixed, liveries, type WorldAircraft } from "./worldAircraft.ts";
 
 /** A livery parameter over the named carriers. */
@@ -269,15 +270,7 @@ export const airbusA220Spec = (p?: ParamValues): AirframeSpec => ({ ...brief({
 // Europe: France, Britain, the Netherlands
 
 const CONCORDE = /* @__PURE__ */ L("britishAirways", "airFrance");
-export const concordeSpec = (p?: ParamValues): AirframeSpec => ({ ...brief({
-  L: 61.66, H: 12.2, W: 2.88, D: 3.32, k: 2.45, nose: "pointed", ns: 0.85, tl: 14, ty: 0.55,
-  span: 25.6, root: 37.5, tip: 3.2, sweep: 60, dih: 0, at: 21.0, wy: 2.95, thick: [0.035, 0.03], droop: { angle: 12.5 },
-  plan: [[0, 21.0, 37.5], [1.5, 22.5, 36.0], [3.5, 30.5, 28.0], [6.0, 38.0, 20.5], [9.0, 45.5, 13.0], [11.5, 51.5, 7.0], [12.8, 54.5, 3.2]],
-  eng: [{ kind: "pod", s: [3.6, 5.0], r: 0.62, len: 11, ahead: -7, drop: 0.65, jet: true }],
-  fin: [10.5, 2.0, 50, 49.5],
-  ng: [18.0, 0.4, true], mg: [[36.2, 3.86, 0.6, true, 2]],
-  win: [[12, 47, 0.55, 0.62, 0.08, 0.11]], doors: [11.5, 45],
-}), ...chosen(CONCORDE, p) });
+// drawn by its own module (concorde.ts)
 
 const CARAVELLE = /* @__PURE__ */ L("airFrance", "sas", "sabena");
 export const caravelleSpec = (p?: ParamValues): AirframeSpec => ({ ...brief({
@@ -659,8 +652,8 @@ export function airbusA350(p?: ParamValues): MeshBuilder { return airframe(airbu
 export function airbusA350Lod(p?: ParamValues): MeshBuilder { return airframeLod(airbusA350Spec(p)); }
 export function airbusA220(p?: ParamValues): MeshBuilder { return airframe(airbusA220Spec(p)); }
 export function airbusA220Lod(p?: ParamValues): MeshBuilder { return airframeLod(airbusA220Spec(p)); }
-export function concorde(p?: ParamValues): MeshBuilder { return airframe(concordeSpec(p)); }
-export function concordeLod(p?: ParamValues): MeshBuilder { return airframeLod(concordeSpec(p)); }
+export function concorde(p?: ParamValues): MeshBuilder { return concordeModel(chosen(CONCORDE, p).schemeKey); }
+export function concordeLod(p?: ParamValues): MeshBuilder { return concordeModelLod(chosen(CONCORDE, p).schemeKey); }
 export function caravelle(p?: ParamValues): MeshBuilder { return airframe(caravelleSpec(p)); }
 export function caravelleLod(p?: ParamValues): MeshBuilder { return airframeLod(caravelleSpec(p)); }
 export function dhComet(p?: ParamValues): MeshBuilder { return airframe(dhCometSpec(p)); }
@@ -730,11 +723,11 @@ export function hondajetLod(p?: ParamValues): MeshBuilder { return airframeLod(h
 // the designs, in the list's order (docs/specs/2026-11-05-world-vehicle-fleet-list.md):
 // game properties from the published maximum take-off mass, thrust and cruising speed
 
-type Entry = [id: string, title: string, spec: (p?: ParamValues) => AirframeSpec, build: (p?: ParamValues) => MeshBuilder, lod: (p?: ParamValues) => MeshBuilder, params: ReturnType<typeof L> | ParamSpec[] | null, game: WorldAircraft["game"]];
+type Entry = [id: string, title: string, spec: ((p?: ParamValues) => AirframeSpec) | undefined, build: (p?: ParamValues) => MeshBuilder, lod: (p?: ParamValues) => MeshBuilder, params: ReturnType<typeof L> | ParamSpec[] | null, game: WorldAircraft["game"]];
 
 const entry = ([id, title, spec, build, buildLod, params, game]: Entry): WorldAircraft => {
   const ps = params === null ? undefined : Array.isArray(params) ? params : params.params;
-  return { id, title, spec, build, buildLod, ...(ps ? { params: ps, finishParams: ps.filter((x) => x.name === "livery" || x.name === "colour").map((x) => x.name) } : {}), game, references: id.replace(/^veh-/, "") };
+  return { id, title, ...(spec ? { spec } : {}), build, buildLod, ...(ps ? { params: ps, finishParams: ps.filter((x) => x.name === "livery" || x.name === "colour").map((x) => x.name) } : {}), game, references: id.replace(/^veh-/, "") };
 };
 
 export const WORLD_JET_SPECS: readonly WorldAircraft[] = /* @__PURE__ */ ([
@@ -761,7 +754,7 @@ export const WORLD_JET_SPECS: readonly WorldAircraft[] = /* @__PURE__ */ ([
   ["veh-airbus-a340", "Airbus A340-600", airbusA340Spec, airbusA340, airbusA340Lod, A340, air(380, 10680, 880, "big", 0.3)],
   ["veh-airbus-a350", "Airbus A350-900", airbusA350Spec, airbusA350, airbusA350Lod, A350, air(283, 7500, 903, "big", 0.3)],
   ["veh-airbus-a220", "Airbus A220-300", airbusA220Spec, airbusA220, airbusA220Lod, A220, air(70.9, 2060, 830, "medium", 0.3)],
-  ["veh-concorde", "Concorde", concordeSpec, concorde, concordeLod, CONCORDE, air(185, 6760, 2180, "big", 0.3)],
+  ["veh-concorde", "Concorde", undefined, concorde, concordeLod, CONCORDE, air(185, 6760, 2180, "big", 0.3)],
   ["veh-caravelle", "Sud Aviation Caravelle", caravelleSpec, caravelle, caravelleLod, CARAVELLE, air(52, 1060, 780, "medium", 0.35)],
   ["veh-dh-comet", "de Havilland Comet 4", dhCometSpec, dhComet, dhCometLod, COMET, air(73.5, 1840, 800, "medium", 0.3)],
   ["veh-vickers-vc10", "Vickers VC10", vickersVc10Spec, vickersVc10, vickersVc10Lod, VC10, air(152, 4000, 900, "big", 0.3)],

@@ -109,6 +109,10 @@ function aircraftEntry(a: WorldAircraft): FleetEntry {
       const s = ROTOR_SPECS[a.id]!(p);
       rotorFeatures(s, names).forEach((f) => features.add(f));
       size = Math.max(size, s.length * s.main.r * 2);
+    } else if (a.id === "veh-concorde") {
+      // drawn by its own module (concorde.ts), outside the kit
+      ["own:concorde", "gear:retract", "param:livery"].forEach((f) => features.add(f));
+      size = Math.max(size, 61.66 * 25.6);
     } else {
       airshipFeatures(zeppelinNtSpec(p), names).forEach((f) => features.add(f));
       size = Math.max(size, 75.1 * 19.5);
