@@ -114,7 +114,7 @@ at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its d
 ## ge-v8
 
 `generator/geV8.ts`, nose `generator/geV8Nose.ts`; construction in [ge-v8.md](ge-v8.md); photographs in
-`assets/ge-v8-paulista/`, units 371 (Companhia Paulista) and 6387 (FEPASA).
+`assets/ge-v8-paulista/`, units 371 and 382 (Companhia Paulista), 6387, 6371 and 6383 (FEPASA).
 
 - **Front**: a long rounded nose under a low cab, its crown rising to two windscreen panes that wrap round the cab's
   corners; an upright fairing on the centre line with the door and twin lamps; slanted handrails; a striped beam and a

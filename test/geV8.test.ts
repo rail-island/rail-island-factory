@@ -7,12 +7,13 @@ import { buildLodModel } from "../generator/lodModel";
 import { lodBudget } from "../generator/lod";
 import { RAIL_COLLECTOR_TOP } from "../generator/collector";
 import { parseGlb } from "../generator/glbParse";
+import { collectTriangles } from "../generator/glbTriangles";
 
 const d = GE_V8_DESIGNS[0]!;
-const LIVERIES = ["paulista", "fepasa"];
+const LIVERIES = ["paulista", "fepasa", "olive", "fepasaBlue", "fepasaWhite"];
 
 describe("the GE 2-C+C-2 V8 electric locomotive", () => {
-  it("has the published figures and two liveries, the Companhia Paulista's the default", () => {
+  it("has the published figures and five liveries, the Companhia Paulista's the default", () => {
     expect(d.id).toBe("proc-vehicle-ge-v8");
     expect(d.references).toBe("ge-v8-paulista");
     const livery = d.params!.find((p) => p.name === "livery")!;
@@ -23,7 +24,7 @@ describe("the GE 2-C+C-2 V8 electric locomotive", () => {
     expect(V8_LENGTH).toBeCloseTo(23.101, 6);
   });
 
-  it("draws both liveries at 23.101 m over the couplers, on the rail, within the gauge and the budget, without z-fighting", () => {
+  it("draws every livery at 23.101 m over the couplers, on the rail, within the gauge and the budget, without z-fighting", () => {
     for (const livery of LIVERIES) {
       const glb = d.build({ livery }).toGlb(livery);
       const st = glbStats(glb);
@@ -38,6 +39,19 @@ describe("the GE 2-C+C-2 V8 electric locomotive", () => {
     }
   });
 
+  it("carries one headlight an end as delivered, a pair in the later liveries", () => {
+    // how near the lamp glass comes to the centre line: across it for the single lamp, clear of it for the pair
+    const nearest = (livery: string): number => {
+      const { json, bin } = parseGlb(d.build({ livery }).toGlb(livery));
+      const lamp = json.materials!.find((m: { name?: string }) => m.name === "lampHead")!.pbrMetallicRoughness!.baseColorFactor!;
+      const glass = collectTriangles(json, bin).filter((t) => t.color.every((c, i) => Math.abs(c - lamp[i]!) < 1e-6));
+      expect(glass.length).toBeGreaterThan(0);
+      return Math.min(...glass.flatMap((t) => t.p.map((p) => Math.abs(p[2]))));
+    };
+    expect(nearest("olive")).toBeLessThan(0.01);
+    for (const livery of LIVERIES.filter((l) => l !== "olive")) expect(nearest(livery)).toBeGreaterThan(0.04);
+  });
+
   it("stands on two driving frames and two guiding trucks", () => {
     expect(d.build().rig?.supports?.length).toBe(4);
   });
@@ -48,5 +62,8 @@ describe("the GE 2-C+C-2 V8 electric locomotive", () => {
     expect(names("paulista")).not.toContain("v8Red");
     expect(names("fepasa")).toEqual(expect.arrayContaining(["v8Red", "v8Black"]));
     expect(names("fepasa")).not.toContain("v8Cream");
+    expect(names("olive")).toEqual(expect.arrayContaining(["v8Olive", "v8Stripe"]));
+    expect(names("fepasaBlue")).toEqual(expect.arrayContaining(["v8Blue", "v8Cream"]));
+    expect(names("fepasaWhite")).toEqual(expect.arrayContaining(["v8White", "v8Dark", "v8Orange", "v8Roof"]));
   });
 });

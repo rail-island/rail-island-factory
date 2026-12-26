@@ -2963,6 +2963,21 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-ge-v8?livery=fepasaBlue": {
+        "id": 397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-ge-v8?livery=fepasaWhite": {
+        "id": 401,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-ge-v8?livery=olive": {
+        "id": 393,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-glacier-express?": {
         "id": 7470,
         "size": 6

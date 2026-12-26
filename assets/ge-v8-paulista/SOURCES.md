@@ -21,6 +21,21 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-ge-2-c-c-2-abpf-sp-3.jpg` | GE 2-C+C-2 ABPF-SP 3.jpg | https://commons.wikimedia.org/wiki/File:GE_2-C%2BC-2_ABPF-SP_3.jpg | Pedro Nardi | CC BY 4.0 | 371 in sunlight: the blue |
 | `photo-ge-2-c-c-2-cpef-acf-cars-1941.jpg` | GE 2-C+C-2 CPEF - ACF cars (1941).jpg | https://commons.wikimedia.org/wiki/File:GE_2-C%2BC-2_CPEF_-_ACF_cars_(1941).jpg | Unknown author | Public domain | an early one with its train: the rear pantograph raised |
 
+## Looked at, not stored
+
+Photographs under copyright or without a stated licence, used for paint and proportions only:
+
+| page | what it informs |
+|---|---|
+| https://www.railpictures.net/photo/893215 (Alex Pisciottano, 2025) | 6371 repainted in FEPASA's first scheme: the `fepasaBlue` livery, its blue, the point on the door, the number, the red pantographs |
+| https://www.railpictures.net/photo/791953 (Alex Pisciottano) | 6381 in the last scheme: the `fepasaWhite` nose, the dark band, the large red number, the bands' corners |
+| https://www.railpictures.net/photo/823562 (Alex Pisciottano) | 6383 in the last scheme: the other side and the dark handrails |
+| http://mestreferroviario.blogspot.com/2013/03/as-v8-da-companhia-paulista.html | the five schemes in order; 382 side-on as delivered (`olive`: the stripe, the emblem), 6383 side-on in 1997 (`fepasaWhite`: the bands, the lettering, the grey roof) |
+| http://www.pell.portland.or.us/~efbrazil/v8nova.html, http://www.pell.portland.or.us/~efbrazil/fepasa12.html | descriptions of FEPASA's last and first schemes |
+
+The ABPF's bulletin 68 (2008) says the engines were delivered in olive green with a cream roof (read in a search result
+only); the photographs of 382 show no light roof.
+
 ## Published figures
 
 From the Portuguese and English Wikipedia articles "GE 2-C+C-2": 37 built by General Electric for Brazil,
@@ -29,6 +44,6 @@ Brasil; 3 kV DC, 1,600 mm gauge, 23.101 m long, 3.010 m wide, 4.343 m high, 1,16
 guiding wheels, 165 t (122 t adhesive), 3,817 hp (the infobox says 3,870), 145 km/h; the last withdrawn in 1998.
 
 Running numbers: `paulista` shows 371 (preserved by the ABPF in Sao Paulo), `fepasa` 6387 (preserved at
-Bauru). No drawing was found: the axle spacing is estimated from the photographs and from the PRR GG1, a
-General Electric 2-C+C-2 of the same years. The liveries of 1940 and of the Central do Brasil are known
-here in black and white only and are not drawn.
+Bauru), `olive` 382, `fepasaBlue` 6371 (371 renumbered), `fepasaWhite` 6383. No drawing was found: the axle spacing is estimated from the photographs and from the PRR GG1, a
+General Electric 2-C+C-2 of the same years. The livery of 1940 is known here in black and white only, so its green
+is an estimate; the Central do Brasil's colours are not known and are not drawn.

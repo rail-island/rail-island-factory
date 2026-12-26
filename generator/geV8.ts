@@ -8,7 +8,8 @@
 // Drawn from its photographs (assets/ge-v8-paulista): the cab end is geV8Nose.ts; here the
 // body between the two ends, the running gear on its two articulated frames and the roof. Both
 // ends are alike: one is drawn and turned about for the other. Liveries: `paulista` (the
-// default, 371 at the ABPF museum in Sao Paulo) and `fepasa` (6387 at Bauru).
+// default, 371 at the ABPF museum in Sao Paulo), `fepasa` (6387 at Bauru), `olive` (382 as
+// delivered), `fepasaBlue` (6371) and `fepasaWhite` (6383).
 // See docs/models/ge-v8.md.
 
 import { MeshBuilder, ngon, type MaterialSpec } from "./meshBuilder.ts";
@@ -21,12 +22,13 @@ import type { Pt } from "./sliceLoft.ts";
 import { halfSlice, sideAt, sideDecal, sideLettering, sidePanel, type SliceBody } from "./sliceBody.ts";
 import { CARBODY_PALETTE, carbody, carbodyShell, type CarbodySpec } from "./carbodyKit.ts";
 import { box, line, type F7Section } from "./emdF7Nose.ts";
+import { strokeText, strokeWidth } from "./strokeFont.ts";
 import { diamond, singleArm } from "./czElectricKit.ts";
 import { enumParam } from "./emuParts.ts";
 import { knuckleCoupler } from "./usHoodKit.ts";
 import { LOD_GLASS, type LodBand, type LodPart } from "./lodKit.ts";
 import { bogieParts, fitUnit, roofPart, type UnitBody } from "./lodUnits.ts";
-import { V8_FOOT, V8_JOIN, drawV8Beam, drawV8Nose, onFairing, v8Nose, type V8Bands } from "./geV8Nose.ts";
+import { V8_FOOT, V8_JOIN, drawV8Beam, drawV8Nose, onFairing, v8Nose, type V8Bands, type V8Sweep } from "./geV8Nose.ts";
 
 /** Length over the couplers. */
 export const V8_LENGTH = 23.101;
@@ -75,7 +77,21 @@ interface V8Livery {
   /** The beam's stripes over its base paint, and what shows between the pilot's bars. */
   beam: readonly [stripe: string, base: string, gap: string];
   number: string;
-  style: "cp" | "fepasa";
+  style: "cp" | "fepasa" | "olive" | "fepasaBlue" | "fepasaWhite";
+  /** A stripe round the nose whose height changes with z, and its edges on the side. */
+  sweep?: V8Sweep;
+  /** Paint on the side as convex outlines (d, y): `ends` at both ends, `mid` once. */
+  sidePaint?: ReadonlyArray<{ mat: string; ends?: readonly (readonly Pt[])[]; mid?: readonly (readonly Pt[])[] }>;
+  /** The roof between the cabs, where it is not the body's paint. */
+  roof?: string;
+  /** The handrails and ladders, where they are not the body's paint. */
+  rail?: string;
+  /** The number plates' foot (1.96 by default). */
+  plateY?: number;
+  /** One large headlight, as delivered, for the later pair. */
+  singleLamp?: boolean;
+  /** The number on the nose: small on the door, or large across the door and the nose. */
+  noseNumber?: { mat: string; large: boolean };
   pantograph: "diamond" | "singleArm";
   far: readonly LodBand[];
   farCab: readonly LodBand[];
@@ -102,6 +118,39 @@ export const V8_LIVERIES: Record<string, V8Livery> = {
     far: [[V8_FOOT, 1.7, "v8Black"], [1.7, CROWN, "v8Red"]],
     farCab: [[V8_FOOT, 1.7, "v8Black"], [1.7, 1.84, "v8Stripe"], [1.84, 2.25, "v8Red"], [2.25, 2.39, "v8Stripe"], [2.39, 2.53, "v8Red"], [2.53, 2.67, "v8Stripe"], [2.67, CROWN, "v8Red"]],
   },
+  olive: {
+    title: "Olive green",
+    palette: { v8Olive: paint("#4b5335"), v8Stripe: paint("#d9dbd2"), v8Black: paint("#26272a", 0.7) },
+    body: "v8Olive", bands: [], sill: "v8Olive", slat: "v8Olive",
+    sweep: { mat: "v8Stripe", knots: [[0, 2.5, 2.8], [0.37, 2.54, 2.8], [0.8, 2.6, 2.82], [1.25, 2.68, 2.85], [1.47, 2.75, 2.86], [1.6, 2.76, 2.86]] },
+    sidePaint: [{ mat: "v8Stripe", mid: [box(V8_JOIN, BODY - V8_JOIN, 2.76, 2.86)] }],
+    beam: ["v8Black", "v8Black", "black"], number: "382", style: "olive", pantograph: "diamond", singleLamp: true,
+    far: [[V8_FOOT, 2.72, "v8Olive"], [2.72, 2.88, "v8Stripe"], [2.88, CROWN, "v8Olive"]],
+    farCab: [[V8_FOOT, 2.64, "v8Olive"], [2.64, 2.84, "v8Stripe"], [2.84, CROWN, "v8Olive"]],
+  },
+  fepasaBlue: {
+    title: "FEPASA blue",
+    palette: { v8Blue: paint("#0f6596"), v8Cream: paint("#e6e4d6"), v8Yellow: paint("#e9bd1c"), pantograph: paint("#b8232a", 0.6) },
+    body: "v8Blue", bands: [], sill: "v8Cream", slat: "v8Cream",
+    sweep: { mat: "v8Cream", knots: [[0, 1.98, 2.3], [0.37, 2.26, 2.57], [0.8, 2.36, 2.68], [1.25, 2.45, 2.78], [1.47, 2.52, 2.84], [1.6, 2.52, 2.85]] },
+    sidePaint: [{ mat: "v8Cream", mid: [box(V8_JOIN, BODY - V8_JOIN, 2.52, 2.85), [[3.72, 2.85], [BODY - 3.72, 2.85], [BODY - 4.3, 3.93], [4.3, 3.93]]] }],
+    beam: ["black", "v8Yellow", "black"], number: "6371", style: "fepasaBlue", pantograph: "singleArm", noseNumber: { mat: "white", large: false },
+    far: [[V8_FOOT, 1.66, "v8Cream"], [1.66, 2.52, "v8Blue"], [2.52, 3.93, "v8Cream"], [3.93, CROWN, "v8Blue"]],
+    farCab: [[V8_FOOT, 2.4, "v8Blue"], [2.4, 2.74, "v8Cream"], [2.74, CROWN, "v8Blue"]],
+  },
+  fepasaWhite: {
+    title: "FEPASA white",
+    palette: { v8White: paint("#e4e6e5"), v8Dark: paint("#2a2e38"), v8Orange: paint("#cc4a2b"), v8Roof: paint("#5d6166", 0.7), v8Yellow: paint("#e9bd1c"), pantograph: paint("#a8402f", 0.6) },
+    body: "v8White", bands: [{ y0: 1.7, y1: 1.94, mat: "v8Dark" }], sill: "v8White", slat: "v8White", roof: "v8Roof", rail: "v8Dark", plateY: 1.68,
+    // the dark band turns up behind the cab window, the red one turns down beside it and stops short of the name
+    sidePaint: [
+      { mat: "v8Dark", ends: [box(V8_JOIN, 3.66, 1.7, 1.94), [[3.66, 1.7], [3.86, 1.78], [3.7, 1.98], [3.66, 1.94]], [[3.7, 1.98], [3.86, 1.78], [4.0, 2.32], [3.79, 2.32]]] },
+      { mat: "v8Orange", ends: [[[3.98, 1.78], [4.18, 1.78], [4.32, 2.14], [4.18, 2.32]], [[4.18, 2.32], [4.32, 2.14], [MID - 2.62, 2.14], [MID - 2.62, 2.32]]] },
+    ],
+    beam: ["black", "v8Yellow", "black"], number: "6383", style: "fepasaWhite", pantograph: "singleArm", noseNumber: { mat: "v8Orange", large: true },
+    far: [[V8_FOOT, 2.12, "v8White"], [2.12, 2.34, "v8Orange"], [2.34, CROWN, "v8White"]],
+    farCab: [[V8_FOOT, 1.68, "v8White"], [1.68, 1.96, "v8Dark"], [1.96, CROWN, "v8White"]],
+  },
 };
 export const V8_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(V8_LIVERIES).map(([k, l]) => [k, l.title])))];
 
@@ -125,14 +174,34 @@ const FEPASA_MARK: Pt[][] = [
   ...[-0.13, 0.13].map((v): Pt[] => [[-0.36 + v * 0.25, v - 0.045], [0.32 + v * 0.25, v - 0.045], [0.34 + v * 0.25, v + 0.045], [-0.34 + v * 0.25, v + 0.045]]),
 ];
 
+/** Lettering on the side centred at d, its strokes heavy and leaning by `slant`. */
+function sideText(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, mat: string, text: string, d: number, y: number, h: number, w: number, gap: number, stroke: number, slant: number): void {
+  const t = strokeText(text, -strokeWidth(text, w, gap) / 2, 0, h, w, gap, false, stroke);
+  sideDecal(m, b, X, s, mat, t.map(([u, v]): Pt => [d - s * (u + slant * v), y + v]), 0.018);
+}
+
+/** The Companhia Paulista's interlaced letters as outlines about their centre (u to the reader's right, v up). */
+function cpStrokes(k: number): Pt[][] {
+  const arc = (c: number, r: number, h: number, a0: number, a1: number): Pt[] => Array.from({ length: 9 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / 8; return [k * (c + r * Math.cos(a)), k * (h + 0.095 * Math.sin(a))]; });
+  return [
+    ...line(arc(-0.09, 0.12, 0, 0.9, 2 * Math.PI - 0.9), 0.034 * k),
+    ...line([[0, -0.18 * k], [0, 0.16 * k]], 0.04 * k),
+    ...line(arc(0.06, 0.13, 0.03, 2.0, -2.0), 0.034 * k),
+  ];
+}
+
 function drawSide(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: number, l: V8Livery): void {
   const ends = (d0: number, d1: number): Array<[number, number]> => [[d0, d1], [BODY - d1, BODY - d0]];
   const J = V8_JOIN;
   m.scope("paint", () => {
     for (const w of l.bands) {
       if (w.through) polys(m, b, X, s, w.mat, [box(J, BODY - J, Math.max(w.y0, FLAT.Y), w.y1)], 0.004);
-      // a stripe stops on a slant before the door
-      else { const e = (y: number) => 4.75 + (y - 1.7) * 0.5; for (const f of [(d: number) => d, (d: number) => BODY - d]) polys(m, b, X, s, w.mat, [[[f(J), w.y0], [f(e(w.y0)), w.y0], [f(e(w.y1)), w.y1], [f(J), w.y1]]], 0.004); }
+      // a stripe stops on a slant before the door, unless the livery paints its own side
+      else if (!l.sidePaint) { const e = (y: number) => 4.75 + (y - 1.7) * 0.5; for (const f of [(d: number) => d, (d: number) => BODY - d]) polys(m, b, X, s, w.mat, [[[f(J), w.y0], [f(e(w.y0)), w.y0], [f(e(w.y1)), w.y1], [f(J), w.y1]]], 0.004); }
+    }
+    for (const p of l.sidePaint ?? []) {
+      polys(m, b, X, s, p.mat, p.mid ?? [], 0.004);
+      for (const f of [(d: number) => d, (d: number) => BODY - d]) polys(m, b, X, s, p.mat, (p.ends ?? []).map((q) => q.map(([d, y]): Pt => [f(d), y])), 0.004);
     }
     if (l.field) {
       // the light field over the stripe between the cabs, its lower corners rounded
@@ -153,10 +222,11 @@ function drawSide(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: num
     }
   });
   m.scope("number plates", () => {
+    const y = l.plateY ?? 1.96;
     for (const [d0, d1] of ends(...PLATE)) {
-      sidePanel(m, b, X, s, "steel", d0, d1, 1.96, 2.24, 0.014, 0.012);
-      sidePanel(m, b, X, s, "black", d0 + 0.03, d1 - 0.03, 1.99, 2.21, 0.02, 0.006);
-      sideLettering(m, b, X, s, l.number, (d0 + d1) / 2, 2.03, 0.14, "white", 0.026);
+      sidePanel(m, b, X, s, "steel", d0, d1, y, y + 0.28, 0.014, 0.012);
+      sidePanel(m, b, X, s, "black", d0 + 0.03, d1 - 0.03, y + 0.03, y + 0.25, 0.02, 0.006);
+      sideLettering(m, b, X, s, l.number, (d0 + d1) / 2, y + 0.07, 0.14, "white", 0.026);
     }
   });
   m.scope("louvres", () => {
@@ -169,8 +239,8 @@ function drawSide(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: num
       polys(m, b, X, s, "louvre", line(box(d0, d1, 1.72, 3.86), 0.016, true), 0.018);
       const rail = (d: number, y0: number, y1: number) => {
         const at = (y: number, o: number): Vec3 => [X(d), y, sideAt(b, d, Math.max(V8_FOOT + 0.05, y), s).z + s * o];
-        m.rod(l.body, at(y0, 0.032), at(y1, 0.032), 0.015, 5);
-        for (const y of [Math.max(1.75, y0), y1 - 0.02]) m.rod(l.body, at(y, -0.01), at(y, 0.032), 0.014, 4);
+        m.rod(l.rail ?? l.body, at(y0, 0.032), at(y1, 0.032), 0.015, 5);
+        for (const y of [Math.max(1.75, y0), y1 - 0.02]) m.rod(l.rail ?? l.body, at(y, -0.01), at(y, 0.032), 0.014, 4);
         return at;
       };
       rail(d0 - 0.05, 0.75, 3.84);
@@ -179,7 +249,7 @@ function drawSide(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: num
       const [a, c] = i ? [BODY - LADDER[1], BODY - LADDER[0]] : LADDER;
       const at = rail(a, 1.85, 3.9);
       rail(c, 1.85, 3.9);
-      for (let y = 2.1; y < 3.85; y += 0.32) { const p = at(y, 0.032); m.rod(l.body, [X(a), y, p[2]], [X(c), y, p[2]], 0.013, 4); }
+      for (let y = 2.1; y < 3.85; y += 0.32) { const p = at(y, 0.032); m.rod(l.rail ?? l.body, [X(a), y, p[2]], [X(c), y, p[2]], 0.013, 4); }
       for (const y of [0.76, 1.1]) block(m, "underframe", X(d1 + 0.05), X(d0 - 0.05), y, y + 0.03, ...side(s, 1.34, 1.545));
     }
   });
@@ -190,26 +260,27 @@ function drawSide(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: num
     polys(m, b, X, s, "v8Stripe", FEPASA_MARK.map((p) => p.map(([a, v]): Pt => [u(left, a), 2.27 + v])), 0.018);
     sideLettering(m, b, X, s, "FEPASA", u(left, 1.35), 2.08, 0.36, "v8Stripe", 0.018);
   });
+  if (l.style === "olive") m.scope("monogram", () => polys(m, b, X, s, "v8Stripe", cpStrokes(1.6).map((p) => p.map(([u, v]): Pt => [MID - s * u, 2.24 + v])), 0.018));
+  if (l.style === "fepasaBlue") m.scope("lettering", () => sideText(m, b, X, s, "v8Cream", "fepasa", MID, 2.0, 0.5, 0.31, 0.03, 0.075, 0));
+  if (l.style === "fepasaWhite") m.scope("lettering", () => {
+    sideText(m, b, X, s, "v8Dark", "fepasa", MID, 2.06, 0.74, 0.72, 0.03, 0.17, 0.25);
+    polys(m, b, X, s, "v8Orange", [[[0.5, 1.78], [2.1, 1.78], [2.12, 1.86], [0.52, 1.86]].map(([u, y]): Pt => [MID - s * u!, y!])], 0.018);
+    for (const d of [4.2, BODY - 4.2]) sideText(m, b, X, s, "v8Dark", l.number, d, 3.22, 0.27, 0.24, 0.03, 0.055, 0.25);
+  });
 }
 
 /** The Companhia Paulista's monogram on its white diamond, on the nose's door. */
-function monogram(m: MeshBuilder, X: (d: number) => number): void {
-  const y = 2.6;
+function monogram(m: MeshBuilder, X: (d: number) => number, y: number, ink: string): void {
   onFairing(m, X, "v8Stripe", [[[-0.36, y], [0, y - 0.3], [0.36, y], [0, y + 0.3]]], 0.016);
   // read from ahead: the reader's right is -z
-  const arc = (c: number, r: number, h: number, a0: number, a1: number): Pt[] => Array.from({ length: 9 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / 8; return [-(c + r * Math.cos(a)), y + h + 0.095 * Math.sin(a)]; });
-  onFairing(m, X, "v8Blue", [
-    ...line(arc(-0.09, 0.12, 0, 0.9, 2 * Math.PI - 0.9), 0.034),
-    ...line([[0, y - 0.18], [0, y + 0.16]], 0.04),
-    ...line(arc(0.06, 0.13, 0.03, 2.0, -2.0), 0.034),
-  ], 0.022);
+  onFairing(m, X, ink, cpStrokes(1).map((p) => p.map(([u, v]): Pt => [-u, y + v])), 0.022);
 }
 
 /** A wheelset at x: tyres, wheel centres, axle, and the boxes outside the wheels. */
 function wheelset(m: MeshBuilder, x: number, r: number): void {
   m.scope("wheelset", () => {
     const y = r * Math.cos(Math.PI / 24), axle = ngon(8, 0.09, 0, x, y);
-    m.sweep("steel", "z", axle, -1.0, axle, 1.0);
+    m.sweep("steel", "z", axle, -1.0, axle, 1.0, false); // its ends lie inside the axle boxes
     for (const s of [-1, 1]) {
       extrude(m, "steel", "z", ngon(24, r, Math.PI / 24, x, y), side(s, 0.665, 0.8));
       extrude(m, "wheel", "z", ngon(16, r * 0.86, 0, x, y), side(s, 0.8, 0.82));
@@ -272,15 +343,16 @@ export function geV8(params?: ParamValues): MeshBuilder {
   // the same body addressed by d from the +x nose's tip
   const b: SliceBody = { ...b0, length: BODY, stations: b0.stations.map((d) => d + J) };
   m.scope("body", () => {
-    m.scope("shell", () => carbodyShell(m, b0, XJ, (_d, y, region) => (region === "bottom" ? "underframe" : y < FLAT.Y && l.bands[0]!.y0 <= V8_FOOT ? l.bands[0]!.mat : l.body)));
+    m.scope("shell", () => carbodyShell(m, b0, XJ, (_d, y, region) => (region === "bottom" ? "underframe" : region === "arc" && l.roof ? l.roof : y < FLAT.Y && (l.bands[0]?.y0 ?? 9) <= V8_FOOT ? l.bands[0]!.mat : l.body)));
     for (const s of [1, -1]) m.scope(s > 0 ? "right side" : "left side", () => drawSide(m, b, X, s, l));
   });
   const section: F7Section = {
     sideZ: (y) => Math.abs(sideAt(b0, 1, Math.max(FLAT.Y, Math.min(SHOULDER, y)), 1).z), arc: halfSlice(b0, 1).slice(-(b0.arc + 1)),
   };
   const half = () => {
-    drawV8Nose(m, v8Nose(section, X), { body: l.body, bands: l.bands, shade: "louvre", rail: l.body });
-    if (l.style === "cp") m.scope("monogram", () => monogram(m, X));
+    drawV8Nose(m, v8Nose(section, X), { body: l.body, bands: l.bands, shade: "louvre", rail: l.rail ?? l.body, sweep: l.sweep, singleLamp: l.singleLamp, number: l.noseNumber && { text: l.number, ...l.noseNumber } });
+    if (l.style === "cp") m.scope("monogram", () => monogram(m, X, 2.6, "v8Blue"));
+    if (l.style === "olive") m.scope("monogram", () => monogram(m, X, 2.65, "v8Black"));
     drawV8Beam(m, X, BEAM, ...l.beam);
     m.scope("coupler", () => knuckleCoupler(m, 1, BEAM - 0.1, V8_LENGTH / 2, 1.02));
     runningGear(m);
@@ -293,7 +365,7 @@ export function geV8(params?: ParamValues): MeshBuilder {
       else singleArm(m, { xc: e * PAN_X, roofY: 4.22, baseY: 4.3, h: e, raised: e < 0 });
     });
     // the walkway between the pantographs and the resistors' covers
-    m.scope("covers", () => { for (const x of [-2.6, 0, 2.6]) block(m, l.body, x - 1.0, x + 1.0, CROWN - 0.06, CROWN + 0.07, -0.55, 0.55); });
+    m.scope("covers", () => { for (const x of [-2.6, 0, 2.6]) block(m, l.roof ?? l.body, x - 1.0, x + 1.0, CROWN - 0.06, CROWN + 0.07, -0.55, 0.55); });
     m.scope("horns", () => { for (const e of [1, -1]) horn(m, e, e * (TIP - 3.0), 0.35, CROWN - 0.03); });
   });
   return m;
@@ -313,7 +385,7 @@ export function geV8Lod(params?: ParamValues): MeshBuilder {
   };
   // the cab and roof over the hoods, the windscreens standing out of its ends
   const parts: LodPart[] = [
-    roofPart(l.body, -CAB, CAB, 1.5, 1.15, HOOD - 0.45, CROWN),
+    roofPart(l.roof ?? l.body, -CAB, CAB, 1.5, 1.15, HOOD - 0.45, CROWN),
     roofPart(LOD_GLASS, -CAB - 0.2, CAB + 0.2, 1.32, 1.12, HOOD - 0.02, 4.04),
     ...bogieParts([[V8_DRIVERS[1]!, 2.8], [-V8_DRIVERS[1]!, 2.8], [8.7, 1.5], [-8.7, 1.5]], V8_FOOT),
   ];

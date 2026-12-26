@@ -12,7 +12,7 @@ import { ngon, type MeshBuilder } from "./meshBuilder.ts";
 import type { Vec3 } from "./meshCore.ts";
 import { add, cross, lerp, sub, unit, type Pt } from "./sliceLoft.ts";
 import { block, side } from "./vehicleParts.ts";
-import { box, line, paintNose, type F7Nose, type F7Section } from "./emdF7Nose.ts";
+import { box, frontText, line, paintNose, type F7Nose, type F7Section } from "./emdF7Nose.ts";
 
 /** Where the lofted body takes over, behind the tip. */
 export const V8_JOIN = 2.6;
@@ -130,6 +130,9 @@ export const V8_FAIRING = { half: 0.37, spring: 2.86, top: 3.39, lamps: 3.05, ba
 export const fairingD = (y: number): number => -0.06 + 0.115 * (y - V8_FOOT);
 export interface V8Bands { y0: number; y1: number; mat: string }
 
+/** A stripe round the nose whose edges change with |z|: [z, y0, y1] from the centre line outward, a knot at the fairing's edge. */
+export interface V8Sweep { mat: string; knots: ReadonlyArray<readonly [number, number, number]> }
+
 export interface V8NoseStyle {
   body: string;
   /** Paint round the nose, and across the fairing, by height. */
@@ -137,7 +140,18 @@ export interface V8NoseStyle {
   /** The hairline round the door and the louvres' shade. */
   shade: string;
   rail: string;
+  sweep?: V8Sweep;
+  /** One large headlight for the pair. */
+  singleLamp?: boolean;
+  /** The number on the door, or large across the door and the nose. */
+  number?: { text: string; mat: string; large: boolean };
 }
+
+/** The sweep's quads (z, y) between |z| z0 and z1, both sides of the centre line. */
+const sweepQuads = (w: V8Sweep, z0: number, z1: number): Pt[][] => w.knots.slice(1).flatMap((b, i) => {
+  const a = w.knots[i]!;
+  return a[0] < z0 - 1e-9 || b[0] > z1 + 1e-9 ? [] : [1, -1].map((s): Pt[] => [[s * a[0], a[1]], [s * b[0], b[1]], [s * b[0], b[2]], [s * a[0], a[2]]]);
+});
 
 /** A flat polygon (z, y) on the fairing's raked face, `proud` off it. */
 export function onFairing(m: MeshBuilder, X: (d: number) => number, mat: string, polys: readonly (readonly Pt[])[], proud: number): void {
@@ -155,7 +169,9 @@ export function drawV8Nose(m: MeshBuilder, n: F7Nose, st: V8NoseStyle): void {
     for (let i = 0; i + 1 < foot.length; i++) pts.push([X(V8_JOIN), V8_FOOT, 0], foot[i]!, foot[i + 1]!);
     m.facets("underframe", pts, [0, -1, 0]);
   });
-  m.scope("paint", () => { for (const b of st.bands) paintNose(m, n, b.mat, [box(-1.6, 1.6, b.y0, b.y1)], 0.004); });
+  m.scope("paint", () => { for (const b of st.bands) paintNose(m, n, b.mat, [box(-1.6, 1.6, b.y0, b.y1)], 0.004);
+    if (st.sweep) paintNose(m, n, st.sweep.mat, sweepQuads(st.sweep, F.half, 1.6), 0.004);
+  });
   m.scope("windscreen", () => {
     for (const s of [1, -1]) {
       const at = (p: readonly Pt[]): Pt[] => p.map(([z, y]): Pt => [s * z, y]);
@@ -171,8 +187,10 @@ export function drawV8Nose(m: MeshBuilder, n: F7Nose, st: V8NoseStyle): void {
     const ring: Pt[] = [[-F.half, V8_FOOT], [F.half, V8_FOOT]];
     for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI; ring.push([F.half * Math.cos(a), F.spring + (F.top - F.spring) * Math.sin(a)]); }
     m.slab(st.body, ring.map(([z, y]): Vec3 => [X(fairingD(y)), y, z]), [-F.back, 0.02, 0]);
-    for (const b of st.bands) {
-      onFairing(m, X, b.mat, [box(-F.half, F.half, b.y0, b.y1)], 0.004);
+    if (st.sweep) onFairing(m, X, st.sweep.mat, sweepQuads(st.sweep, 0, F.half), 0.004);
+    const edge = st.sweep?.knots.find((k) => k[0] === F.half);
+    for (const b of [...st.bands, ...(edge ? [{ y0: edge[1], y1: edge[2], mat: st.sweep!.mat }] : [])]) {
+      if (st.bands.includes(b)) onFairing(m, X, b.mat, [box(-F.half, F.half, b.y0, b.y1)], 0.004);
       // the band round the fairing's cheeks to where it meets the nose
       for (const s of [1, -1]) {
         const z = s * (F.half + 0.004);
@@ -188,13 +206,22 @@ export function drawV8Nose(m: MeshBuilder, n: F7Nose, st: V8NoseStyle): void {
       block(m, st.rail, x - 0.01, x + 0.05, 2.18, 2.22, 0.18, 0.24);
     });
     m.scope("headlights", () => {
-      for (const z of [-0.15, 0.15]) {
+      const k = st.singleLamp ? 1.6 : 1;
+      for (const z of st.singleLamp ? [0] : [-0.15, 0.15]) {
         const x = X(fairingD(F.lamps));
-        const c = (r: number) => ngon(16, r, 0, z, F.lamps);
+        const c = (r: number) => ngon(16, r * k, 0, z, F.lamps);
         m.sweep("steel", "x", c(0.135), x - 0.06, c(0.13), x + 0.035);
         m.sweep("lampHead", "x", c(0.105), x + 0.035, c(0.1), x + 0.045);
       }
     });
+  });
+  if (st.number) m.scope("nose number", () => {
+    const { text, mat, large } = st.number!;
+    if (!large) { onFairing(m, X, mat, frontText(text, 0, 2.6, 0.17, 0.1, 0.025, 0.026), 0.016); return; }
+    // the two middle digits on the door, the outer two on the nose beside the fairing
+    const digit = (i: number, z: number): Pt[][] => frontText(text[i]!, z, 2.3, 0.32, 0.23, 0, 0.065).map((t) => t.map(([u, y]): Pt => [u - 0.2 * (y - 2.46), y]));
+    onFairing(m, X, mat, [...digit(1, 0.15), ...digit(2, -0.15)], 0.016);
+    paintNose(m, n, mat, [...digit(0, 0.6), ...digit(3, -0.6)], 0.006);
   });
   m.scope("handrails", () => {
     // from the fairing's cheeks beside the door's head down round the nose to its lower corners
