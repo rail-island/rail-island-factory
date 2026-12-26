@@ -140,7 +140,9 @@ export interface V8NoseStyle {
   /** The hairline round the door and the louvres' shade. */
   shade: string;
   rail: string;
-  sweep?: V8Sweep;
+  sweeps?: readonly V8Sweep[];
+  /** The fairing's own paint, where it is not the body's; the sweeps then start beside it. */
+  fairing?: string;
   /** One large headlight for the pair. */
   singleLamp?: boolean;
   /** The number on the door, or large across the door and the nose. */
@@ -170,7 +172,7 @@ export function drawV8Nose(m: MeshBuilder, n: F7Nose, st: V8NoseStyle): void {
     m.facets("underframe", pts, [0, -1, 0]);
   });
   m.scope("paint", () => { for (const b of st.bands) paintNose(m, n, b.mat, [box(-1.6, 1.6, b.y0, b.y1)], 0.004);
-    if (st.sweep) paintNose(m, n, st.sweep.mat, sweepQuads(st.sweep, F.half, 1.6), 0.004);
+    for (const w of st.sweeps ?? []) paintNose(m, n, w.mat, sweepQuads(w, F.half, 1.6), 0.004);
   });
   m.scope("windscreen", () => {
     for (const s of [1, -1]) {
@@ -186,10 +188,14 @@ export function drawV8Nose(m: MeshBuilder, n: F7Nose, st: V8NoseStyle): void {
   m.scope("fairing", () => {
     const ring: Pt[] = [[-F.half, V8_FOOT], [F.half, V8_FOOT]];
     for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI; ring.push([F.half * Math.cos(a), F.spring + (F.top - F.spring) * Math.sin(a)]); }
-    m.slab(st.body, ring.map(([z, y]): Vec3 => [X(fairingD(y)), y, z]), [-F.back, 0.02, 0]);
-    if (st.sweep) onFairing(m, X, st.sweep.mat, sweepQuads(st.sweep, 0, F.half), 0.004);
-    const edge = st.sweep?.knots.find((k) => k[0] === F.half);
-    for (const b of [...st.bands, ...(edge ? [{ y0: edge[1], y1: edge[2], mat: st.sweep!.mat }] : [])]) {
+    m.slab(st.fairing ?? st.body, ring.map(([z, y]): Vec3 => [X(fairingD(y)), y, z]), [-F.back, 0.02, 0]);
+    const edges: V8Bands[] = [];
+    if (!st.fairing) for (const w of st.sweeps ?? []) {
+      onFairing(m, X, w.mat, sweepQuads(w, 0, F.half), 0.004);
+      const edge = w.knots.find((k) => k[0] === F.half);
+      if (edge) edges.push({ y0: edge[1], y1: edge[2], mat: w.mat });
+    }
+    for (const b of [...st.bands, ...edges]) {
       if (st.bands.includes(b)) onFairing(m, X, b.mat, [box(-F.half, F.half, b.y0, b.y1)], 0.004);
       // the band round the fairing's cheeks to where it meets the nose
       for (const s of [1, -1]) {

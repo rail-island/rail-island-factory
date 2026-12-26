@@ -32,6 +32,10 @@ Photographs under copyright or without a stated licence, used for paint and prop
 | https://www.railpictures.net/photo/823562 (Alex Pisciottano) | 6383 in the last scheme: the other side and the dark handrails |
 | http://mestreferroviario.blogspot.com/2013/03/as-v8-da-companhia-paulista.html | the five schemes in order; 382 side-on as delivered (`olive`: the stripe, the emblem), 6383 side-on in 1997 (`fepasaWhite`: the bands, the lettering, the grey roof) |
 | http://www.pell.portland.or.us/~efbrazil/v8nova.html, http://www.pell.portland.or.us/~efbrazil/fepasa12.html | descriptions of FEPASA's last and first schemes |
+| https://alienadoss.blogspot.com/2011/01/as-escandalosas-da-central-do-brasil.html | 2111 in blue and yellow with a goods train, in colour (`papoAmarelo`: the yellow fairing, its spread and the stripe, the single headlight, the number on the door); 2105 (hand-coloured) and 2114 in red (`rffsa`: the two stripes, the V on the door, the lettering, the grey sill, the striped beam) |
+| http://vfco.vfco.com.br/locomotivas/EFCB-Estrada-de-Ferro-Central-do-Brasil-FFLage/locomotiva-Escandalosa-ou-V8.shtml (Vanderlei A. Zago, 1985) | 2111 in red at Luz: the stripes' heights and the number plate; the railway's diagram of 1949 with the axle spacing, 23.539 m, 4,470 hp and the builders of 2101 - 2115 |
+| https://www.segisemascarini.com.br/news/locomotiva-2-c-c-2-v8-escandalosa-central-do-brasil/ | a scale model of 2107 in blue and yellow: where CENTRAL stands on the side (the model's thin red lines are not on the photograph and not drawn) |
+| http://www.vfco.vfco.com.br/RFFSA/RFFSA-fases-pintura.shtml | the order of the Central's schemes (cherry red, blue with cream, blue with a yellow nose) and the RFFSA's red with yellow stripes |
 
 The ABPF's bulletin 68 (2008) says the engines were delivered in olive green with a cream roof (read in a search result
 only); the photographs of 382 show no light roof.
@@ -44,6 +48,8 @@ Brasil; 3 kV DC, 1,600 mm gauge, 23.101 m long, 3.010 m wide, 4.343 m high, 1,16
 guiding wheels, 165 t (122 t adhesive), 3,817 hp (the infobox says 3,870), 145 km/h; the last withdrawn in 1998.
 
 Running numbers: `paulista` shows 371 (preserved by the ABPF in Sao Paulo), `fepasa` 6387 (preserved at
-Bauru), `olive` 382, `fepasaBlue` 6371 (371 renumbered), `fepasaWhite` 6383. No drawing was found: the axle spacing is estimated from the photographs and from the PRR GG1, a
+Bauru), `olive` 382, `fepasaBlue` 6371 (371 renumbered), `fepasaWhite` 6383, `papoAmarelo` 2111 and
+`rffsa` 2105. No drawing was at hand when the running gear was drawn (the Central's diagram above was found later and
+is not applied): the axle spacing is estimated from the photographs and from the PRR GG1, a
 General Electric 2-C+C-2 of the same years. The livery of 1940 is known here in black and white only, so its green
-is an estimate; the Central do Brasil's colours are not known and are not drawn.
+is an estimate.

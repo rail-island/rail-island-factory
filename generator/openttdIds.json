@@ -2978,6 +2978,16 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-ge-v8?livery=papoAmarelo": {
+        "id": 405,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-ge-v8?livery=rffsa": {
+        "id": 409,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-glacier-express?": {
         "id": 7470,
         "size": 6

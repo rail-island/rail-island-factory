@@ -9,7 +9,8 @@
 // body between the two ends, the running gear on its two articulated frames and the roof. Both
 // ends are alike: one is drawn and turned about for the other. Liveries: `paulista` (the
 // default, 371 at the ABPF museum in Sao Paulo), `fepasa` (6387 at Bauru), `olive` (382 as
-// delivered), `fepasaBlue` (6371) and `fepasaWhite` (6383).
+// delivered), `fepasaBlue` (6371), `fepasaWhite` (6383), `papoAmarelo` (the Central do Brasil's 2111)
+// and `rffsa` (2105).
 // See docs/models/ge-v8.md.
 
 import { MeshBuilder, ngon, type MaterialSpec } from "./meshBuilder.ts";
@@ -77,9 +78,11 @@ interface V8Livery {
   /** The beam's stripes over its base paint, and what shows between the pilot's bars. */
   beam: readonly [stripe: string, base: string, gap: string];
   number: string;
-  style: "cp" | "fepasa" | "olive" | "fepasaBlue" | "fepasaWhite";
-  /** A stripe round the nose whose height changes with z, and its edges on the side. */
-  sweep?: V8Sweep;
+  style: "cp" | "fepasa" | "olive" | "fepasaBlue" | "fepasaWhite" | "central" | "rffsa";
+  /** Stripes round the nose whose height changes with z, and their edges on the side. */
+  sweeps?: readonly V8Sweep[];
+  /** The fairing with the door, where it is not the body's paint. */
+  fairing?: string;
   /** Paint on the side as convex outlines (d, y): `ends` at both ends, `mid` once. */
   sidePaint?: ReadonlyArray<{ mat: string; ends?: readonly (readonly Pt[])[]; mid?: readonly (readonly Pt[])[] }>;
   /** The roof between the cabs, where it is not the body's paint. */
@@ -122,7 +125,7 @@ export const V8_LIVERIES: Record<string, V8Livery> = {
     title: "Olive green",
     palette: { v8Olive: paint("#4b5335"), v8Stripe: paint("#d9dbd2"), v8Black: paint("#26272a", 0.7) },
     body: "v8Olive", bands: [], sill: "v8Olive", slat: "v8Olive",
-    sweep: { mat: "v8Stripe", knots: [[0, 2.5, 2.8], [0.37, 2.54, 2.8], [0.8, 2.6, 2.82], [1.25, 2.68, 2.85], [1.47, 2.75, 2.86], [1.6, 2.76, 2.86]] },
+    sweeps: [{ mat: "v8Stripe", knots: [[0, 2.5, 2.8], [0.37, 2.54, 2.8], [0.8, 2.6, 2.82], [1.25, 2.68, 2.85], [1.47, 2.75, 2.86], [1.6, 2.76, 2.86]] }],
     sidePaint: [{ mat: "v8Stripe", mid: [box(V8_JOIN, BODY - V8_JOIN, 2.76, 2.86)] }],
     beam: ["v8Black", "v8Black", "black"], number: "382", style: "olive", pantograph: "diamond", singleLamp: true,
     far: [[V8_FOOT, 2.72, "v8Olive"], [2.72, 2.88, "v8Stripe"], [2.88, CROWN, "v8Olive"]],
@@ -132,7 +135,7 @@ export const V8_LIVERIES: Record<string, V8Livery> = {
     title: "FEPASA blue",
     palette: { v8Blue: paint("#0f6596"), v8Cream: paint("#e6e4d6"), v8Yellow: paint("#e9bd1c"), pantograph: paint("#b8232a", 0.6) },
     body: "v8Blue", bands: [], sill: "v8Cream", slat: "v8Cream",
-    sweep: { mat: "v8Cream", knots: [[0, 1.98, 2.3], [0.37, 2.26, 2.57], [0.8, 2.36, 2.68], [1.25, 2.45, 2.78], [1.47, 2.52, 2.84], [1.6, 2.52, 2.85]] },
+    sweeps: [{ mat: "v8Cream", knots: [[0, 1.98, 2.3], [0.37, 2.26, 2.57], [0.8, 2.36, 2.68], [1.25, 2.45, 2.78], [1.47, 2.52, 2.84], [1.6, 2.52, 2.85]] }],
     sidePaint: [{ mat: "v8Cream", mid: [box(V8_JOIN, BODY - V8_JOIN, 2.52, 2.85), [[3.72, 2.85], [BODY - 3.72, 2.85], [BODY - 4.3, 3.93], [4.3, 3.93]]] }],
     beam: ["black", "v8Yellow", "black"], number: "6371", style: "fepasaBlue", pantograph: "singleArm", noseNumber: { mat: "white", large: false },
     far: [[V8_FOOT, 1.66, "v8Cream"], [1.66, 2.52, "v8Blue"], [2.52, 3.93, "v8Cream"], [3.93, CROWN, "v8Blue"]],
@@ -150,6 +153,31 @@ export const V8_LIVERIES: Record<string, V8Livery> = {
     beam: ["black", "v8Yellow", "black"], number: "6383", style: "fepasaWhite", pantograph: "singleArm", noseNumber: { mat: "v8Orange", large: true },
     far: [[V8_FOOT, 2.12, "v8White"], [2.12, 2.34, "v8Orange"], [2.34, CROWN, "v8White"]],
     farCab: [[V8_FOOT, 1.68, "v8White"], [1.68, 1.96, "v8Dark"], [1.96, CROWN, "v8White"]],
+  },
+  papoAmarelo: {
+    title: "Papo Amarelo",
+    palette: { v8Blue: paint("#1c4a68"), v8Yellow: paint("#e8b722"), v8Metal: paint("#d3d5cf"), v8Black: paint("#26272a", 0.7) },
+    body: "v8Blue", bands: [], sill: "v8Blue", slat: "v8Blue", fairing: "v8Yellow",
+    // the yellow throat: the whole fairing, spreading over the nose beside it and drawn in to the stripe along the side
+    sweeps: [{ mat: "v8Yellow", knots: [[0.37, V8_FOOT, 3.1], [0.45, 1.8, 3.05], [0.6, 2.2, 2.98], [0.9, 2.52, 2.9], [1.25, 2.66, 2.86], [1.47, 2.7, 2.86], [1.6, 2.7, 2.86]] }],
+    sidePaint: [{ mat: "v8Yellow", mid: [box(V8_JOIN, BODY - V8_JOIN, 2.7, 2.86)] }],
+    beam: ["v8Black", "v8Black", "black"], number: "2111", style: "central", pantograph: "diamond", singleLamp: true, noseNumber: { mat: "v8Black", large: false },
+    far: [[V8_FOOT, 2.68, "v8Blue"], [2.68, 2.88, "v8Yellow"], [2.88, CROWN, "v8Blue"]],
+    farCab: [[V8_FOOT, 2.5, "v8Blue"], [2.5, 2.9, "v8Yellow"], [2.9, CROWN, "v8Blue"]],
+  },
+  rffsa: {
+    title: "RFFSA",
+    palette: { v8Red: paint("#b43a2a"), v8Yellow: paint("#e9b935"), v8Metal: paint("#d3d5cf"), v8Grey: paint("#55585a", 0.7) },
+    body: "v8Red", bands: [], sill: "v8Grey", slat: "v8Red", plateY: 1.88,
+    // two stripes that meet in a V on the door: the upper runs on under the louvres, broken for the name; the lower stops at the number plate
+    sweeps: [
+      { mat: "v8Yellow", knots: [[0, 2.08, 2.28], [0.37, 2.5, 2.7], [0.8, 2.62, 2.82], [1.25, 2.67, 2.87], [1.6, 2.68, 2.88]] },
+      { mat: "v8Yellow", knots: [[0, 1.66, 1.86], [0.37, 2.08, 2.28], [0.8, 2.19, 2.39], [1.25, 2.23, 2.43], [1.6, 2.24, 2.44]] },
+    ],
+    sidePaint: [{ mat: "v8Yellow", ends: [box(V8_JOIN, MID - 0.72, 2.68, 2.88), box(V8_JOIN, 2.7, 2.24, 2.44)] }],
+    beam: ["v8Yellow", "v8Red", "black"], number: "2105", style: "rffsa", pantograph: "diamond", noseNumber: { mat: "v8Yellow", large: false },
+    far: [[V8_FOOT, 1.66, "v8Grey"], [1.66, 2.68, "v8Red"], [2.68, 2.88, "v8Yellow"], [2.88, CROWN, "v8Red"]],
+    farCab: [[V8_FOOT, 2.22, "v8Red"], [2.22, 2.44, "v8Yellow"], [2.44, 2.66, "v8Red"], [2.66, 2.88, "v8Yellow"], [2.88, CROWN, "v8Red"]],
   },
 };
 export const V8_PARAMS: ParamSpec[] = [enumParam("livery", "Livery", Object.fromEntries(Object.entries(V8_LIVERIES).map(([k, l]) => [k, l.title])))];
@@ -261,6 +289,11 @@ function drawSide(m: MeshBuilder, b: SliceBody, X: (d: number) => number, s: num
     sideLettering(m, b, X, s, "FEPASA", u(left, 1.35), 2.08, 0.36, "v8Stripe", 0.018);
   });
   if (l.style === "olive") m.scope("monogram", () => polys(m, b, X, s, "v8Stripe", cpStrokes(1.6).map((p) => p.map(([u, v]): Pt => [MID - s * u, 2.24 + v])), 0.018));
+  if (l.style === "central") m.scope("lettering", () => sideText(m, b, X, s, "v8Metal", "CENTRAL", MID, 2.08, 0.3, 0.3, 0.17, 0.05, 0));
+  if (l.style === "rffsa") m.scope("lettering", () => {
+    sideText(m, b, X, s, "v8Yellow", "R.F.F.S.A.", MID, 2.69, 0.18, 0.1, 0.03, 0.028, 0);
+    sideText(m, b, X, s, "v8Metal", "CENTRAL", MID, 2.18, 0.28, 0.24, 0.1, 0.05, 0);
+  });
   if (l.style === "fepasaBlue") m.scope("lettering", () => sideText(m, b, X, s, "v8Cream", "fepasa", MID, 2.0, 0.5, 0.31, 0.03, 0.075, 0));
   if (l.style === "fepasaWhite") m.scope("lettering", () => {
     sideText(m, b, X, s, "v8Dark", "fepasa", MID, 2.06, 0.74, 0.72, 0.03, 0.17, 0.25);
@@ -350,7 +383,7 @@ export function geV8(params?: ParamValues): MeshBuilder {
     sideZ: (y) => Math.abs(sideAt(b0, 1, Math.max(FLAT.Y, Math.min(SHOULDER, y)), 1).z), arc: halfSlice(b0, 1).slice(-(b0.arc + 1)),
   };
   const half = () => {
-    drawV8Nose(m, v8Nose(section, X), { body: l.body, bands: l.bands, shade: "louvre", rail: l.rail ?? l.body, sweep: l.sweep, singleLamp: l.singleLamp, number: l.noseNumber && { text: l.number, ...l.noseNumber } });
+    drawV8Nose(m, v8Nose(section, X), { body: l.body, bands: l.bands, shade: "louvre", rail: l.rail ?? l.body, sweeps: l.sweeps, fairing: l.fairing, singleLamp: l.singleLamp, number: l.noseNumber && { text: l.number, ...l.noseNumber } });
     if (l.style === "cp") m.scope("monogram", () => monogram(m, X, 2.6, "v8Blue"));
     if (l.style === "olive") m.scope("monogram", () => monogram(m, X, 2.65, "v8Black"));
     drawV8Beam(m, X, BEAM, ...l.beam);
