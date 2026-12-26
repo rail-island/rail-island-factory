@@ -111,6 +111,20 @@ at all. The WRRm's red and white paint is photographed on a 24.5 m sister, its d
 - **Differs or guessed**: bogie dimensions are estimates; 2501's sides are inferred from its face; the original's roof drums
   are not visible on its photograph; pipework, brake gear and roof wiring are simplified; no small lettering.
 
+## ge-v8
+
+`generator/geV8.ts`, nose `generator/geV8Nose.ts`; construction in [ge-v8.md](ge-v8.md); photographs in
+`assets/ge-v8-paulista/`, units 371 and 382 (Companhia Paulista), 6387, 6371 and 6383 (FEPASA).
+
+- **Front**: a long rounded nose under a low cab, its crown rising to two windscreen panes that wrap round the cab's
+  corners; an upright fairing on the centre line with the door and twin lamps; slanted handrails; a striped beam and a
+  pilot of flat bars.
+- **Side**: a cab window behind the nose, a single louvre panel, a door with a roof ladder beside it, six louvre
+  panels in the middle, mirrored toward the other cab.
+- **Running gear**: a four-wheel guiding truck and three drivers in outside frames under each half.
+- **Measured on**: an end exactly side-on at 153 px/m; the side by projective fits of two photographs.
+- **Differs**: axle spacing estimated, simplified brake gear and roof, no buffers (as preserved).
+
 ## cp-3400
 
 `generator/cp3400.ts`, construction in [cp-3400.md](cp-3400.md); photographs in `assets/cp-3400/`, unit 3412.
