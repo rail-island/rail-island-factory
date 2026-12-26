@@ -17,6 +17,8 @@ import { STEAM_CATALOG, UNIT_PARAM } from "./steamLocos.ts";
 import { steamLocoLod, steamLodSpec, octagon, hexagon } from "./lodSteam.ts";
 import { LOD_GLASS, fitLod, lodSideBox, lodPolygon, lodShell } from "./lodKit.ts";
 import { hudsonLod, hudsonSpec, hudsonTenderSpec } from "./nycHudson.ts";
+import { HUDSON_J1_PALETTES, hudsonJ1Lod, hudsonJ1Spec, hudsonJ1TenderSpec, type HudsonJ1Version } from "./nycHudsonJ1.ts";
+import { ptTenderLod, ptTenderSpec } from "./nycPtTender.ts";
 import { block, side } from "./vehicleParts.ts";
 import type { Pt } from "./sliceLoft.ts";
 import { bigBoyLod, bigBoyUnit } from "./upBigBoy.ts";
@@ -563,6 +565,16 @@ const pair = (loco: Spec, tender: Spec) => (params?: ParamValues): LocoSpec => (
 const bigBoy = (params?: ParamValues): LocoSpec => bigBoyUnit(unitOf(params));
 const k4s = pair(k4sSpec, k4sTenderSpec);
 const hudson = pair(hudsonSpec, hudsonTenderSpec);
+const HUDSON_J1_PARAMS: ParamSpec[] = [UNIT_PARAM, {
+  name: "version", title: "Version", default: "j1b",
+  values: [{ value: "j1b", title: "J-1b 5249" }, { value: "j1d", title: "J-1d 5296" }, { value: "j1c", title: "Long tender" }, { value: "commodore", title: "Commodore 5344" }],
+}];
+const hudsonJ1 = (params?: ParamValues): LocoSpec => {
+  const p = resolveParams(HUDSON_J1_PARAMS, params);
+  const v = p.version as HudsonJ1Version;
+  if (p.unit !== "tender") return hudsonJ1Spec(v);
+  return v === "j1c" ? ptTenderSpec(HUDSON_J1_PALETTES.j1c) : hudsonJ1TenderSpec(v);
+};
 const american = (params?: ParamValues): LocoSpec => {
   const p = resolveParams(AMERICAN_PARAMS, params);
   const livery = p.livery as AmericanLivery;
@@ -577,6 +589,12 @@ export function prrK4sLod(params?: ParamValues): MeshBuilder {
 }
 export function nycHudson(params?: ParamValues): MeshBuilder { return buildLoco(hudson(params)); }
 export function nycHudsonLod(params?: ParamValues): MeshBuilder { return hudsonLod(unitOf(params) === "tender", 200); }
+export function nycHudsonJ1(params?: ParamValues): MeshBuilder { return buildLoco(hudsonJ1(params)); }
+export function nycHudsonJ1Lod(params?: ParamValues): MeshBuilder {
+  const p = resolveParams(HUDSON_J1_PARAMS, params);
+  if (p.unit === "tender" && p.version === "j1c") return ptTenderLod(HUDSON_J1_PALETTES.j1c, 200);
+  return hudsonJ1Lod(p.version as HudsonJ1Version, p.unit === "tender", 200);
+}
 export function american440(params?: ParamValues): MeshBuilder { return buildLoco(american(params)); }
 /**
  * The 4-4-0 from afar: the kit's model of its spec (Jupiter's stack its pipe only, the
@@ -631,6 +649,7 @@ export function usSteamSpec(id: string, params?: ParamValues): LocoSpec {
     case "proc-vehicle-up-big-boy": return bigBoy(params);
     case "proc-vehicle-prr-k4s": return k4s(params);
     case "proc-vehicle-nyc-hudson": return hudson(params);
+    case "proc-vehicle-nyc-hudson-j1": return hudsonJ1(params);
     case "proc-vehicle-american-440": return american(params);
     default: throw new Error(`no US steam design ${id}`);
   }
@@ -639,6 +658,12 @@ export function usSteamSpec(id: string, params?: ParamValues): LocoSpec {
 const withTender = (weight: number, power: number, maxspeed: number, tender: number): GameProperties => ({
   weight, power, maxspeed, accel: null, variants: [{ params: { unit: "tender" }, weight: tender, power: 0 }],
 });
+
+/** A J-1: 343,000 lb, 3,900 hp at the cylinders; its loaded 12-wheel tender, the PT tender at 420,000 lb. */
+const HUDSON_J1_GAME: GameProperties = {
+  weight: 156, power: 2910, maxspeed: 145, accel: null,
+  variants: [{ params: { unit: "tender" }, weight: 118, power: 0 }, ...["j1d", "commodore"].map((version) => ({ params: { unit: "tender", version }, weight: 118, power: 0 })), { params: { unit: "tender", version: "j1c" }, weight: 190, power: 0 }],
+};
 
 const AMERICAN_GAME: GameProperties = {
   weight: 40, power: 370, maxspeed: 80, accel: null,
@@ -650,4 +675,5 @@ export const US_STEAM: ProceduralDesign[] = [
   { id: "proc-vehicle-prr-k4s", title: "PRR K4s", build: prrK4s, buildLod: prrK4sLod, params: [UNIT_PARAM], game: withTender(141, 2400, 161, 95), lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "prr-k4s" },
   { id: "proc-vehicle-nyc-hudson", title: "NYC J-3a Hudson", build: nycHudson, buildLod: nycHudsonLod, params: [UNIT_PARAM], game: withTender(163, 3500, 161, 130), lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "nyc-hudson" },
   { id: "proc-vehicle-american-440", title: "Golden Spike 4-4-0", build: american440, buildLod: american440Lod, params: AMERICAN_PARAMS, game: AMERICAN_GAME, lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "american-440" },
+  { id: "proc-vehicle-nyc-hudson-j1", title: "NYC J-1 Hudson", build: nycHudsonJ1, buildLod: nycHudsonJ1Lod, params: HUDSON_J1_PARAMS, game: HUDSON_J1_GAME, lodTriangles: 200, catalog: STEAM_CATALOG, loadingGauge: "us", references: "nyc-hudson-j1" },
 ];

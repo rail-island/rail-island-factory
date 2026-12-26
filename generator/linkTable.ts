@@ -166,6 +166,19 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
   "proc-vehicle-nyc-hudson": [
     { title: "Wikipedia: New York Central Hudson", url: "https://en.wikipedia.org/wiki/New_York_Central_Hudson" },
   ],
+  "proc-vehicle-nyc-hudson-j1": [
+    { title: "Wikipedia: New York Central Hudson", url: "https://en.wikipedia.org/wiki/New_York_Central_Hudson" },
+    { title: "Wikimedia Commons: TRAIN S USA - NEW YORK CENTRAL CLASS J-1d HUDSON 4-6-4 LOCO No 5350 IN 1946 - BUILT 1930.jpg", url: "https://commons.wikimedia.org/wiki/File:TRAIN_S_USA_-_NEW_YORK_CENTRAL_CLASS_J-1d_HUDSON_4-6-4_LOCO_No_5350_IN_1946_-_BUILT_1930.jpg" },
+    { title: "Wikimedia Commons: New York Central Steam Locomotive, 1954 - Chesterton, Indiana.jpg", url: "https://commons.wikimedia.org/wiki/File:New_York_Central_Steam_Locomotive,_1954_-_Chesterton,_Indiana.jpg" },
+    { title: "Wikimedia Commons: 20th Century Limited pulled by Commodore Vanderbilt 1935.JPG", url: "https://commons.wikimedia.org/wiki/File:20th_Century_Limited_pulled_by_Commodore_Vanderbilt_1935.JPG" },
+    { title: "Wikimedia Commons: NYC 5211.jpg", url: "https://commons.wikimedia.org/wiki/File:NYC_5211.jpg" },
+    { title: "Wikimedia Commons: New York Central 4-6-4 Hudson locomotive, 5249 (CJ Allen, Steel Highway, 1928).jpg", url: "https://commons.wikimedia.org/wiki/File:New_York_Central_4-6-4_Hudson_locomotive,_5249_(CJ_Allen,_Steel_Highway,_1928).jpg" },
+    { title: "Wikimedia Commons: 20th Century Limited Locomotive 5271.jpg", url: "https://commons.wikimedia.org/wiki/File:20th_Century_Limited_Locomotive_5271.jpg" },
+    { title: "Wikimedia Commons: New York Central (207153774).jpg", url: "https://commons.wikimedia.org/wiki/File:New_York_Central_(207153774).jpg" },
+    { title: "Wikimedia Commons: NYC Steam Locomotive.jpg", url: "https://commons.wikimedia.org/wiki/File:NYC_Steam_Locomotive.jpg" },
+    { title: "Wikimedia Commons: TRAIN S USA NEW YORK CENTRAL SYSTEM CLASS S-1b NIAGARA 'NORTHERN TYPE' 4-8-4 LOCO No 6008 - BUILT BY ALCO - CIRCA MID 1940's.jpg", url: "https://commons.wikimedia.org/wiki/File:TRAIN_S_USA_NEW_YORK_CENTRAL_SYSTEM_CLASS_S-1b_NIAGARA_%27NORTHERN_TYPE%27_4-8-4_LOCO_No_6008_-_BUILT_BY_ALCO_-_CIRCA_MID_1940%27s.jpg" },
+    { title: "Rochester & Genesee Valley Railroad Museum: New York Central 5272, Rochester, NY", url: "https://www.flickr.com/photos/rgvrrm/3207412074" },
+  ],
   "proc-vehicle-nyc-r160": [
     { title: "Wikipedia: R160 (New York City Subway car)", url: "https://en.wikipedia.org/wiki/R160_(New_York_City_Subway_car)" },
   ],

@@ -282,6 +282,22 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 - **Differs**: the plain tender's rear is partly guessed (no photograph); rivets and access doors are left out; the crest
   is simplified; heights known to about 0.05 m.
 
+## nyc-hudson-j1
+
+`generator/nycHudsonJ1.ts`, `generator/nycPtTender.ts`; photographs of 5249 (side elevation), 5271 (head-on), 5296, 5350, 5332 and 5211, and one of 5344.
+
+- **Front**: a wide smokebox with a rivet ring, a dished door ringed with dogs, the headlight in its middle over the number
+  board, two marker lamps on top; a broad beam over a slatted pilot; handrails bent down from the boiler to the deck.
+- **Side**: a long level boiler of one height, a short stack, a straight board with slanted stairs down to the deck; the
+  upright cylinder block; a wider jacket ahead of a short cab; the four-wheel trailing truck in one long cast frame.
+- **Versions**: `j1b` has two flat mushroom domes and white lining; `j1d` one long sloping sand dome, the board stepped up
+  over a reservoir, shields on the deck. `commodore` is a smooth upright half-round front with the headlight over the oval
+  herald, a dark seam over a flared apron, an open recess behind the front, a skirt with bright edges arched over the drivers.
+- **Tender**: a riveted tank low at the rear, the bunker's sides curled in over the coal, two six-wheel trucks.
+- **Long tender** (`j1c`): fourteen wheels, a four-wheel truck and five close axles in one rigid bed; a tall tank tucked in
+  over the wheels; a rounded cap behind the coal that drops to a low water deck; looped ladders at the rear corners.
+- **Differs**: the piping is thinned out; the front has no coupler on `commodore`, whose cab and tender are guessed; `j1c` is 5296's engine renumbered.
+
 ## nyc-hudson
 
 `generator/nycHudson.ts`; photographs of the ten Dreyfuss engines of 1938, 5453 among them.

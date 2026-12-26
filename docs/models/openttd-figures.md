@@ -135,6 +135,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `sf-cable-car` | San Francisco cable car | road | 1888* | 60 PASS | 48 / 24 | 2 | - |
 | `up-big-boy` | UP Big Boy | train RAIL | 1941 | 0 PASS | 163 / 104 | 2 | with tender |
 | `prr-k4s` | PRR K4s | train RAIL | 1914 | 0 PASS | 112 / 58 | 2 | with tender |
+| `nyc-hudson-j1` | NYC J-1 Hudson | train RAIL | 1927 | 0 PASS | 156 / 118 | 2 | with tender, Commodore Vanderbilt with tender, J-1c with long tender |
 | `nyc-hudson` | NYC J-3a Hudson | train RAIL | 1938 | 0 PASS | 140 / 80 | 2 | with tender |
 | `american-440` | Golden Spike 4-4-0 | train RAIL | 1868 | 0 PASS | 45 / 17 | 4 | with tender, No. 119 with tender |
 | `tatra-t3` | Tatra T3 | road | 1962 | 110 PASS | 92 / 46 | 3 | - |
