@@ -635,7 +635,9 @@ function tiledHall(h: Hall): void {
   h.flatCeiling(st.ceiling);
   h.onWalls(0, 0.06, 6.4, 7.4, st.accent, "band");
   h.onWalls(0, 0.08, 1.7, 2.1, tone(st.accent, 0.7), "band", { detail: true });
-  if (st.v.wall === "posters") h.each(22, 5.5, (s, i) => h.walled((u, k) => poster(h, s, u, k, i + (k > 0 ? 3 : 0))));
+  // none where a name board hangs
+  const names = along(h.site.length, 22, 11);
+  if (st.v.wall === "posters") h.each(22, 5.5, (s, i) => names.every((n) => Math.abs(n - s) > (NAME_SIZE[0] + 3.4) / 2 + 0.2) && h.walled((u, k) => poster(h, s, u, k, i + (k > 0 ? 3 : 0))));
   platformLights(h, st.v.lamps === "round", 0.4);
   nameBoards(h, st.accent, WHITE, NAME_Y, 0);
 }
@@ -730,7 +732,7 @@ function vaultedHall(h: Hall): void {
       });
     }
   }
-  nameBoards(h, st.accent, WHITE, Math.min(NAME_Y, spring - 1.6), 0);
+  nameBoards(h, st.accent, WHITE, Math.min(NAME_Y, spring - 1.6), 0.36);
 }
 
 function glassHall(h: Hall): void {

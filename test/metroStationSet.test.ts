@@ -154,6 +154,22 @@ describe("metro halls", () => {
         for (const b of boards) expect(b.ink).toBeDefined();
       }
     });
+    it(`${type}: hangs nothing of the wall across a name`, () => {
+      // regression: the vault's ribs stood out over the boards and cut the name in two
+      for (const v of variants(type)) for (const rails of ["one", "two"]) {
+        const h = metro.hall(type, metroSite(type, rails, 90), v), half = metroSite(type, rails, 90).halfWidth;
+        const boxes = h.items.map((it) => ({ it, b: stationBoxBounds(boxOf(it)) }));
+        for (const { it: name, b: [a, b] } of boxes.filter(({ it }) => it.label && it.ss > 1)) {
+          const face = Math.min(Math.abs(a[2]!), Math.abs(b[2]!));
+          for (const { it, b: [p, q] } of boxes) {
+            if (it === name || Math.sign(it.u) !== Math.sign(name.u)) continue;
+            const inner = Math.min(Math.abs(p[2]!), Math.abs(q[2]!)), outer = Math.max(Math.abs(p[2]!), Math.abs(q[2]!));
+            const over = p[0]! < b[0]! - 0.01 && q[0]! > a[0]! + 0.01 && p[1]! < b[1]! - 0.01 && q[1]! > a[1]! + 0.01;
+            expect(over && outer > half - 0.6 && inner < face - 0.005, `${JSON.stringify(v)} ${rails}: ${JSON.stringify(it)}`).toBe(false);
+          }
+        }
+      }
+    });
     it(`${type}: lays no two colours' faces in one plane, whatever its parameters`, () => {
       for (const v of variants(type)) for (const rails of ["one", "two"]) {
         // a fixture's back lies against the wall or the ceiling it hangs on
