@@ -80,7 +80,6 @@ describe.each(KIT)("the kit's %s", (species) => {
     const THREE = await import("three");
     const source = await bundleDesign(design(species), "trees.ts");
     const mod = await import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
-    expect(mod.buildMax).toBeUndefined();
     for (const seed of SEEDS) {
       const group = mod.default(THREE, { seed });
       const meshes: import("three").Mesh[] = [];

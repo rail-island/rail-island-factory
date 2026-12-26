@@ -101,8 +101,6 @@ export interface ProceduralDesign {
    * forest draws in the distance. The JS model exports it as `buildCoarse(THREE)`.
    */
   buildCoarse?: (params?: ParamValues) => MeshBuilder;
-  /** Optional close-up geometry, capped at 10,000 triangles; currently every tree. */
-  buildMax?: (params?: ParamValues) => MeshBuilder;
   /**
    * False for a design whose source tree is too big to be useful: a city block's
    * dozens of buildings run to 15-40 MiB of tree, over Cloudflare's 25 MiB

@@ -8,4 +8,4 @@ export const ROOT = path.resolve(HERE, "../..");
 /** Where the transpiler writes: the gitignored export folder. */
 export const OUT_DIR = path.join(ROOT, "export", "cpp");
 /** A design's builders, in the order of rif::models::Level. */
-export const LEVELS = ["build", "buildLod", "buildCoarse", "buildMax"] as const;
+export const LEVELS = ["build", "buildLod", "buildCoarse"] as const;

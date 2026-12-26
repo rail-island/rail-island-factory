@@ -239,8 +239,6 @@ export const EXPORT_DIR = path.join(REPO_ROOT, "export");
 
 /** The most triangles a coarse level (design.ts buildCoarse) may have: a distant tree. */
 export const COARSE_TRIANGLES = 20;
-/** The optional close-up model's hard budget. */
-export const MAX_DETAIL_TRIANGLES = 10_000;
 
 /** Thumbnail size: the 512 px square the game's building thumbnails use. */
 const THUMB_SIZE = 512;
@@ -624,7 +622,7 @@ interface BuiltDesign {
 
 /**
  * Builds `designs` (with their source trees when `withTree` says so) and checks
- * those `check` names: no z-fighting at any level, LOD, coarse and Max detail
+ * those `check` names: no z-fighting at any level, LOD and coarse
  * inside their budgets. Throws before anything is written.
  */
 function buildAll(designs: readonly ProceduralDesign[], check: (design: ProceduralDesign) => boolean, withTree: (design: ProceduralDesign) => boolean): BuiltDesign[] {
@@ -666,12 +664,6 @@ function buildAll(designs: readonly ProceduralDesign[], check: (design: Procedur
       if (!coarse.triangleCount() || coarse.triangleCount() > COARSE_TRIANGLES) throw new Error(`${design.id}: invalid coarse triangle count ${coarse.triangleCount()}`);
       const flat = findCoplanarOverlaps(coarse.toGlb(design.id));
       if (flat.length) found.set(`${design.id} (coarse)`, flat);
-    }
-    if (design.buildMax) {
-      const max = design.buildMax();
-      if (!max.triangleCount() || max.triangleCount() > MAX_DETAIL_TRIANGLES) throw new Error(`${design.id}: invalid Max detail triangle count ${max.triangleCount()}`);
-      const flat = findCoplanarOverlaps(max.toGlb(design.id));
-      if (flat.length) found.set(`${design.id} (max)`, flat);
     }
   }
   if (found.size) throw new ZFightingError(found);
@@ -724,7 +716,7 @@ function keySettings(design: ProceduralDesign, graph: SourceGraph): unknown {
     vehicle: VEHICLE_IDS.has(design.id),
     side: isSideViewCategory(fields.category),
     thumb: [THUMB_VERSION, THUMB_SIZE],
-    caps: [COARSE_TRIANGLES, MAX_DETAIL_TRIANGLES],
+    caps: [COARSE_TRIANGLES],
   };
 }
 
@@ -1066,7 +1058,7 @@ export async function buildExport(
         jsHash: crypto.createHash("sha256").update(jsText).digest("hex").slice(0, 16),
         thumbBytes: built.thumb ? fs.statSync(built.thumb).size : 0,
       }, refs.get(design.id), catalogOpenttd(design, catalogFields(design)));
-      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...(design.buildMax ? { maxDetail: true } : {}), ...maxFields(design.id), ...cardFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
+      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...maxFields(design.id), ...cardFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
     }),
   };
   // every vehicle, landmark and draught animal carries a rail-token price (docs/models/token-prices.md)

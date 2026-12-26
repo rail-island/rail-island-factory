@@ -56,8 +56,7 @@ describe("max models", () => {
       expect(group.userData.lod).toBe("max");
     });
 
-    it(`${id}'s max level is not on the design, nor in its meta entry`, () => {
-      expect(design.buildMax).toBeUndefined();
+    it(`${id}'s max level is not in its meta entry`, () => {
       expect(JSON.stringify(metaEntry(design, catalogFields(design)))).not.toMatch(/js-max|maxDetail/);
       expect(maxFields(id)).toEqual({ maxDetail: true, maxJsUrl: `js-max/${id}.js` });
     });

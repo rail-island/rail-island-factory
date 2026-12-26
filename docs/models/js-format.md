@@ -89,11 +89,8 @@ scene.add(build(THREE)); // a THREE.Group named after the model id
   ([trees.md](trees.md)); the per-species files are the catalog's and the site's.
 - **A full tree's leaves.** Its `foliage` material is bare leaf cards, plain quads until
   `tree-cards.js` puts leaves on them ([leaf-cards.md](leaf-cards.md)).
-- **Max detail.** A design with `buildMax` exports `buildMax(THREE, params)` and
-  `maxTriangleBudget` (10,000). No design sets it today; a vehicle's max level
-  is in a module of its own ([max-detail.md](max-detail.md)). It is optional,
-  does not change the default `build` or its boolean LOD argument, and sets
-  `group.userData.lod` to `"max"`. The site advertises it with `maxDetail: true`.
+- **Max detail.** A design's module has no level above full. A vehicle's max level is in a
+  module of its own ([max-detail.md](max-detail.md)).
 - **Build caches.** A design whose code keeps caches between builds (a cab face's skins and scans,
   [shinkansen.md](shinkansen.md)) also exports `releaseCaches()`, which empties them; see "Build caches" below.
 - **The same triangles.** The positions and normals equal the GLB's, not an approximation: it is the same

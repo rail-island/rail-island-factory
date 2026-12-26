@@ -72,7 +72,7 @@ function apiSource(sel: Selected[], entryNames: Map<string, string>): string {
     const n = s.design.params?.length ?? 0;
     lines.push(`  {${cstr(s.design.id)}, ${cstr(s.design.title)}, ${cstr(s.design.catalog?.category ?? "")}, ${n ? `kParams${i}` : "nullptr"}, ${n}, {${s.fns.map((f) => (f ? "true" : "false")).join(", ")}}},`);
   });
-  lines.push("};", "", "using Builder = rif::gen::MeshBuilder* (*)(rif::Rec<rif::Str>*);", "const Builder kBuilders[][4] = {");
+  lines.push("};", "", "using Builder = rif::gen::MeshBuilder* (*)(rif::Rec<rif::Str>*);", "const Builder kBuilders[][3] = {");
   for (const s of sel) {
     const fns = s.fns.map((f, l) => {
       if (!f) return "nullptr";

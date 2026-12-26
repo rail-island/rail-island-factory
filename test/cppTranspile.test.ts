@@ -254,8 +254,8 @@ describe("cpp transpiler: the tree designs", () => {
     expect(TREE_IDS.length).toBe(13);
     expect(out.modules).toContain("treeKit.ts");
     expect(out.modules).not.toContain("meshBuilder.ts");
-    // high, low and coarse; no tree has a max level
-    for (const s of out.selected) expect(s.fns.map((f) => f !== null)).toEqual([true, true, true, false]);
+    // high, low and coarse
+    for (const s of out.selected) expect(s.fns.map((f) => f !== null)).toEqual([true, true, true]);
   });
 });
 

@@ -19,7 +19,7 @@ describe("design source modules", () => {
         mod = (await import(path.join(__dirname, "../generator", source))) as Record<string, unknown>;
         modules.set(source, mod);
       }
-      for (const fn of [design.build, design.buildLod, design.buildCoarse, design.buildMax]) {
+      for (const fn of [design.build, design.buildLod, design.buildCoarse]) {
         if (fn && typeof mod[fn.name] !== "function") missing.push(`${design.id}: ${fn.name} from ${source}`);
       }
     }

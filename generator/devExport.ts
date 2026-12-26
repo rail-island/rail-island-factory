@@ -41,7 +41,7 @@ export function devCatalog(): ModelCatalog {
       const references = designReferenceFiles(design).map(({ name, file }) => ({ name, url: `${REFS_DIR}/${design.id}/${name}`, bytes: fs.statSync(file).size }));
       const building = BUILDINGS.includes(design) || VILLAGE_DESIGNS.includes(design);
       const record = catalogRecord(listedEntry(metaEntry(design, fields, null, side), design, building), zero, references, catalogOpenttd(design, fields));
-      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true as const } : {}), ...(design.buildMax ? { maxDetail: true as const } : {}), ...maxFields(design.id), ...cardFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true as const } : {}), pending: true as const };
+      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true as const } : {}), ...maxFields(design.id), ...cardFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true as const } : {}), pending: true as const };
     }),
   };
 }

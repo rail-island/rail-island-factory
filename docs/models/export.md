@@ -71,9 +71,7 @@ The JSON documents are rewritten every run and
 carry no timestamp, so they are deterministic too.
 
 **Max detail.** The catalog carries `maxDetail: true` for the vehicles whose max level has a
-file of its own, `js-max/<id>.js` ([max-detail.md](max-detail.md)). A design may instead
-supply `buildMax`, exported from its own JS module and checked against a 10,000-triangle cap
-and the flicker guard; none does today. Default thumbnails, source trees,
+file of its own, `js-max/<id>.js` ([max-detail.md](max-detail.md)). Default thumbnails, source trees,
 metadata triangle counts and exports continue to describe full detail.
 
 **Guarded.** Before anything is written, every design is checked for z-fighting

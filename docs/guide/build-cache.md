@@ -18,7 +18,7 @@ cold (`export/` is gitignored). The slow parts were not the geometry itself:
 
 | Part | Cold, all designs |
 |---|---|
-| building every design, the z-fighting and LOD / coarse / Max checks | ~2 min |
+| building every design, the z-fighting and LOD / coarse checks | ~2 min |
 | the vehicles' rider seats (a 10 cm height map of every triangle, riderSeat.ts) | ~2.5 min |
 | the JS bundles, mostly building the models again for what a bundle needs to know | ~2.7 min |
 | the confirmed models' thumbnails (the software rasterizer) | ~2 min |
@@ -59,7 +59,7 @@ committed: they are rewritten from a build or kept in the export (below).
   so changing it rebuilds no other design;
 - the settings the build reads beside it: its catalog fields, whether it is a
   vehicle and takes the side view, `THUMB_VERSION` and the thumbnail size, the
-  coarse and Max detail caps, the esbuild version and `CACHE_VERSION`.
+  coarse cap, the esbuild version and `CACHE_VERSION`.
 
 `generate.ts` is not part of any key, and neither is a table the site or the game's
 meta files change for other reasons (`catalogModels.json`, `linkTable.ts`,

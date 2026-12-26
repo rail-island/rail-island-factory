@@ -49,7 +49,7 @@ struct ModelOut {
 namespace models {
 
 /** A design's levels of detail, as the factory names its builders. */
-enum class Level : uint8_t { High = 0, Low = 1, Coarse = 2, Max = 3 };
+enum class Level : uint8_t { High = 0, Low = 1, Coarse = 2 };
 
 struct ParamValue {
   const char* value;
@@ -73,7 +73,7 @@ struct Design {
   const Param* params;
   uint32_t paramCount;
   /** Whether the design has a builder at each level (High and Low always do). */
-  bool hasLevel[4];
+  bool hasLevel[3];
 };
 
 using Params = std::vector<std::pair<std::string, std::string>>;
