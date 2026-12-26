@@ -299,6 +299,12 @@ and the 4.04 m height) and of 6220 in 1937, one of them from above.
   swept forward below the bands; the tank's rear plate cut down between them, a ladder, a red buffer beam.
 - **Differs**: rivets, the tender's rear steps and the bands' thin black edging are left out; the engine's length behind the
   drivers is known to about 0.1 m; 6220 is drawn on 6229's casing.
+- **Without the casing** (`generator/lmsDuchess.ts`; photographs of 6233, two of them in green, and of 6229 in 2006): a smokebox
+  wider than the barrel, its broad ring round a shallow door; smoke deflectors rounded back at the top; a low oblong double
+  chimney; the top feed's pipes over the barrel and a flat long dome; a barrel rising to a square-shouldered firebox. The
+  board drops in a curve to the front platform, a curved apron with bright edges between them; large oval buffers. The
+  cab's lower front corner is swept into the board. The tender's side falls in a hollow curve to a low rear, two vent pipes over it.
+- **Differs, without the casing**: rivets and the inside cylinders are left out; lengths are known to about 0.15 m.
 
 ## nyc-hudson
 

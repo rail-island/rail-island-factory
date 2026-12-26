@@ -7,7 +7,9 @@
 //
 // `crimson` is 6229 as re-streamlined, crimson lake with gold bands; `blue` is
 // 6220 as built, Caledonian blue with silver bands: the same bands on the same
-// casing, fanning out from a point over the front coupling.
+// casing, fanning out from a point over the front coupling. `black` is 6245 as
+// built in the war, without the bands. The engines without the casing are
+// lmsDuchess.ts.
 //
 // Every length is in metres along the locomotive from its front buffer heads
 // (the tender: from its own front buffer heads), y up from the rail top.
@@ -32,12 +34,16 @@ export interface CoronationLivery {
   /** The crown over 6220's nameplate. */
   crown: boolean;
   wheel: string;
+  /** Without the four bands (the war's plain black); the figures and letters keep `band`. */
+  plain?: boolean;
 }
 
-/** The two liveries (WORLD_STEAM keys). */
+/** The streamlined liveries (WORLD_STEAM keys). */
 export const CORONATION_LIVERIES: Record<string, CoronationLivery> = {
   crimson: { paint: "#6d141c", band: { color: "#c58a2c", metallic: 0.2, roughness: 0.4 }, seam: "#4c0d13", number: "6229", name: "DUCHESS OF HAMILTON", crown: false, wheel: "#1b1b1d" },
   blue: { paint: "#1f4a80", band: { color: "#c9ced2", metallic: 0.2, roughness: 0.4 }, seam: "#15345c", number: "6220", name: "CORONATION", crown: true, wheel: "#1f4a80" },
+  // 6245 as built in 1943: plain black, yellow figures
+  black: { paint: "#232427", band: { color: "#d8ac3a", metallic: 0.1, roughness: 0.45 }, seam: "#121315", number: "6245", name: "CITY OF LONDON", crown: false, wheel: "#1b1b1d", plain: true },
 };
 
 function palette(l: CoronationLivery): Record<string, MaterialSpec> {
@@ -63,10 +69,12 @@ function palette(l: CoronationLivery): Record<string, MaterialSpec> {
 
 /** Bogie (3 ft wheels, 7 ft 6 in apart), the drivers (6 ft 9 in, 7 ft 3 in apart), the trailing axle (3 ft 9 in): 37 ft in all. */
 export const CORONATION_AXLES = { lead: [1.68, 3.966], coupled: [5.642, 7.852, 10.062], trail: 12.958 } as const;
-const LEAD_D = 0.914, DRIVER_D = 2.057, TRAIL_D = 1.143;
+export const CORONATION_WHEELS = { lead: 0.914, driver: 2.057, trail: 1.143, tender: 1.295 } as const;
+const { lead: LEAD_D, driver: DRIVER_D, trail: TRAIL_D } = CORONATION_WHEELS;
 /** Over the buffers with the tender: 73 ft 9 3/4 in. */
 export const CORONATION_LENGTH = 22.5;
-const END = 15;
+export const CORONATION_END = 15;
+const END = CORONATION_END;
 /** Where the casing starts to spread into the cab, the cab's front corner, its rear edge. */
 const WEDGE = 12.3, CAB0 = 13.3, CAB1 = 14.9;
 const CAB_HALF = 1.345;
@@ -154,7 +162,7 @@ function quad(m: MeshBuilder, material: string, q: readonly Vec3[]): void {
 
 const NOSE_COLS = [0, 0.035, 0.08, 0.14, 0.22, 0.32, 0.43, 0.55, 0.67, 0.78, 0.88, 0.95, 1] as const;
 
-function nose(t: Steam): void {
+function nose(t: Steam, l: CoronationLivery): void {
   const m = t.m;
   m.scope("streamlined nose", () => {
     for (let i = 0; i + 1 < NOSE_ROWS.length; i++) for (let k = 0; k + 1 < NOSE_COLS.length; k++) {
@@ -166,7 +174,7 @@ function nose(t: Steam): void {
       for (const tri of [[a, b, c], [a, c, d]]) {
         if (same(tri[0]!.p, tri[1]!.p) || same(tri[1]!.p, tri[2]!.p) || same(tri[2]!.p, tri[0]!.p)) continue;
         let rest: V[][] = [tri];
-        for (const f of CORONATION_FAN) {
+        for (const f of l.plain ? [] : CORONATION_FAN) {
           const next: V[][] = [];
           for (const piece of rest) {
             const under = cut(piece, (q) => at(f.top, q.u) - q.v);
@@ -184,7 +192,7 @@ function nose(t: Steam): void {
   });
 }
 
-function casing(t: Steam): void {
+function casing(t: Steam, l: CoronationLivery): void {
   const m = t.m;
   m.scope("streamlined casing", () => {
     // from the nose's edge straight back, then spreading into the cab
@@ -192,7 +200,7 @@ function casing(t: Steam): void {
     const first = (i: number): Vec3 => [t.X(at(NOSE_END, SECTION[i]![1])), SECTION[i]![1], SECTION[i]![0]];
     for (let i = 0; i + 1 < SECTION.length; i++) {
       const P = (k: number, ii: number): Vec3 => { const r = upperRing(xs[k]!)[ii]!; return [t.X(xs[k]!), r[1], r[0]]; };
-      const name = banded(i) ? "band" : "paint";
+      const name = banded(i) && !l.plain ? "band" : "paint";
       quad(m, name, [first(i), P(0, i), P(0, i + 1), first(i + 1)]);
       quad(m, name, [P(0, i), P(1, i), P(1, i + 1), P(0, i + 1)]);
       quad(m, name, [P(1, i), P(2, i), P(2, i + 1), P(1, i + 1)]);
@@ -278,7 +286,7 @@ function chimney(t: Steam): void {
   });
 }
 
-function noseFittings(t: Steam): void {
+function noseFittings(t: Steam, l: CoronationLivery): void {
   const m = t.m;
   m.scope("nose seam", () => {
     // the two doors over the smokebox meet on the centre line
@@ -359,6 +367,7 @@ function noseFittings(t: Steam): void {
       const lens = ngon(10, 0.066, 0, z, 1.375);
       m.sweep("lampHead", "x", lens, t.X(0.17), lens, t.X(0.15));
       // the gold wing on the outer side
+      if (l.plain) continue;
       const o = s * 0.959;
       const w = (x: number, y: number): Vec3 => [t.X(x), y, o];
       m.slab("band", [w(0.24, 1.44), w(0.24, 1.485), w(0.56, 1.485), w(0.53, 1.45)], [0, 0, -s * 0.008]);
@@ -421,7 +430,7 @@ function cab(t: Steam, l: CoronationLivery): void {
     for (const s of [-1, 1]) {
       // the front light under the slanting roof
       const front = (d: number, off: number): Vec3[] => ([[13.34 + d, 2.88 + d], [13.7 - d, 2.88 + d], [13.7 - d, 3.25 - d], [13.55, 3.28 - d], [13.34 + d, 3.2 - d]] as Pt[]).map(([x, y]): Vec3 => [t.X(x), y, s * (H + off)]);
-      m.slab("band", front(-0.018, 0.006), [0, 0, -s * 0.015]);
+      m.slab(l.plain ? "trim" : "band", front(-0.018, 0.006), [0, 0, -s * 0.015]);
       m.slab("glass", front(0, 0.011), [0, 0, -s * 0.015]);
       // the driver's opening with its sliding lights
       t.sideBox("dark", s, 13.88, 14.72, 2.56, 3.27, H - 0.012, H + 0.004);
@@ -492,10 +501,10 @@ function engine(l: CoronationLivery): LocoSpec {
       cylinderZ: 1.0, reference: 3, wheelMaterial: "wheel", leanWheels: true, cylinderMat: "black", cylinderCoverMat: "black",
     },
     extras: (t) => {
-      nose(t);
-      casing(t);
+      nose(t, l);
+      casing(t, l);
       chimney(t);
-      noseFittings(t);
+      noseFittings(t, l);
       flankFittings(t, l);
       cab(t, l);
     },
@@ -509,15 +518,16 @@ const T_END = CORONATION_LENGTH - END;
 export const CORONATION_TENDER_AXLES = [16.285, 18.571, 20.857].map((x) => x - END);
 const T_D = 1.295;
 /** The tank from its front to its rear plate; the side sheets run on over the buffers toward the coach. */
-const T0 = 0.1, T_BACK = 6.75, T_BEAM = 6.98, SHEET = 7.2;
-const T_HALF = 1.315, T_FOOT = 0.98;
+export const CORONATION_TANK = { x0: 0.1, back: 6.75, beam: 6.98, half: 1.315, end: T_END } as const;
+const { x0: T0, back: T_BACK, beam: T_BEAM } = CORONATION_TANK, SHEET = 7.2;
+const T_HALF = CORONATION_TANK.half, T_FOOT = 0.98;
 /** The side's section from the foot up: upright, then the flat turned-in top. */
 const T_SIDE: readonly Pt[] = [[T_HALF, T_FOOT], [T_HALF, 1.29], [T_HALF, 2.08], [T_HALF, 2.23], [T_HALF, 2.39], [T_HALF, 2.42], [T_HALF, 2.57], [T_HALF, 2.6], [T_HALF, 2.74], [T_HALF, 2.86], [T_HALF, 3.15], [1.285, 3.24], [0.92, 3.64]];
 const T_BANDS = [2, 4, 6, 8];
 /** The rear edge of the side sheets, swept forward below the bands to the beam. */
 const T_REAR: Tab = [[T_FOOT, 7.0], [1.29, 7.0], [1.5, 7.02], [1.72, 7.1], [1.95, 7.18], [2.08, SHEET], [3.64, SHEET]];
 
-function tenderBody(t: Steam): void {
+function tenderSides(t: Steam, l: CoronationLivery): void {
   const m = t.m;
   m.scope("tender sides", () => {
     // more rows where the rear edge curves
@@ -531,7 +541,7 @@ function tenderBody(t: Steam): void {
       const [a, b] = [rows[i]!.p, rows[i + 1]!.p];
       const P = (x: number, [z, y]: Pt): Vec3 => [t.X(x), y, z];
       const [ra, rb] = [at(T_REAR, a[1]), at(T_REAR, b[1])];
-      quad(m, rows[i]!.band ? "band" : "paint", [P(T0, b), P(rb, b), P(ra, a), P(T0, a)]);
+      quad(m, rows[i]!.band && !l.plain ? "band" : "paint", [P(T0, b), P(rb, b), P(ra, a), P(T0, a)]);
       const [c, d] = [inner(a), inner(b)];
       quad(m, "paint", [P(T0, d), P(T0, c), P(ra, c), P(rb, d)]);
       // the edges at both ends
@@ -552,11 +562,16 @@ function tenderBody(t: Steam): void {
       for (const y of [1.38, 2.76]) m.rod("trim", [t.X(0.26), y, s * (T_HALF - 0.01)], [t.X(0.26), y, s * (T_HALF + 0.06)], 0.013, 5);
     }
   });
+}
+
+/** The tank between the sheets, its filler and the coal; `sheets`: the rear plate reaches up behind them (the streamlined tender's). */
+export function coronationTank(t: Steam, sheets: boolean): void {
+  const m = t.m;
   m.scope("tank", () => {
     const z = T_HALF - 0.032;
     // the rear plate is cut down between the sheets; the coal space's bulkhead stands ahead of it
     t.box("paint", T_BACK - 0.03, T_BACK, 1.2, 2.67, -z, z);
-    for (const s of [-1, 1]) t.section("paint", T_BACK - 0.03, T_BACK, ([[0.86, 2.67], [z, 2.67], [z, 3.14], [1.24, 3.23], [0.89, 3.6]] as Pt[]).map(([w, y]): Pt => [s * w, y]));
+    if (sheets) for (const s of [-1, 1]) t.section("paint", T_BACK - 0.03, T_BACK, ([[0.86, 2.67], [z, 2.67], [z, 3.14], [1.24, 3.23], [0.89, 3.6]] as Pt[]).map(([w, y]): Pt => [s * w, y]));
     t.box("black", 5.3, T_BACK - 0.03, 2.4, 2.62, -z, z);
     const arch = (top: number): Pt[] => [[-z, 2.4], [z, 2.4], [z, 3.13], [1.2, 3.23], [0.86, 3.56], [0.5, top - 0.06], [0, top], [-0.5, top - 0.06], [-0.86, 3.56], [-1.2, 3.23], [-z, 3.13]];
     t.section("black", 5.3, 5.34, arch(3.8));
@@ -578,6 +593,10 @@ function tenderBody(t: Steam): void {
     const P = (i: number, j: number): Vec3 => [t.X(x0 + ((x1 - x0) * i) / n), h(i, j), w(j)];
     for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) m.facets("coal", (i + j) % 2 ? [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j), P(i + 1, j + 1), P(i, j + 1)] : [P(i, j), P(i + 1, j), P(i, j + 1), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], [0, 1, 0]);
   });
+}
+
+function tenderLettering(t: Steam): void {
+  const m = t.m;
   m.scope("tender lettering", () => {
     for (const s of [-1, 1]) "LMS".split("").forEach((c, i) => {
       // spaced along the side in the two fine bands, which stop beside each letter
@@ -588,7 +607,7 @@ function tenderBody(t: Steam): void {
   });
 }
 
-function tenderRear(t: Steam): void {
+export function tenderRear(t: Steam): void {
   const m = t.m;
   m.scope("rear draw gear", () => {
     const f = T_BEAM;
@@ -615,7 +634,7 @@ function tenderRear(t: Steam): void {
   });
 }
 
-function tenderFrames(t: Steam): void {
+export function tenderFrames(t: Steam): void {
   const m = t.m;
   m.scope("tender frames", () => {
     t.box("dark", 0.32, T_BEAM - 0.15, 0.7, 1.085, -0.57, 0.57);
@@ -643,7 +662,9 @@ function tender(l: CoronationLivery): LocoSpec {
     frame: { x0: 0.2, x1: T_BEAM - 0.1, top: 1.1 },
     gear: { wheels: CORONATION_TENDER_AXLES.map((x) => ({ x, d: T_D, spokes: 12, outsideBoxes: true })), engines: [], cylinderZ: 1.0, reference: 0, wheelMaterial: "wheel" },
     extras: (t) => {
-      tenderBody(t);
+      tenderSides(t, l);
+      coronationTank(t, true);
+      tenderLettering(t);
       tenderRear(t);
       tenderFrames(t);
     },
@@ -665,7 +686,8 @@ const FAR: ReadonlyArray<{ x: readonly [number, number, number, number]; r: read
   { x: [2.3, 1.6, 1.3, 1.3], r: [[0.5, 3.8], [1.09, 2.4], [1.39, 2.15], [1.39, 0.82]] },
 ];
 
-function farEngine(): LodPart[] {
+function farEngine(plain: boolean): LodPart[] {
+  const stripe = plain ? "paint" : "band";
   const X = (x: number) => END / 2 - x;
   const both = (m: MeshBuilder, material: string, pts: readonly Vec3[], n: Vec3) => { for (const s of [-1, 1]) lodPolygon(m, material, pts.map((p): Vec3 => [p[0], p[1], s * p[2]]), [n[0], n[1], s * n[2]]); };
   const [f, b] = [FAR[0]!, FAR[1]!];
@@ -686,9 +708,9 @@ function farEngine(): LodPart[] {
       both(m, "paint", [[X(WEDGE), TOP, 0.4], [X(WEDGE), 3.3, 0.94], [X(CAB0), 3.31, CAB_HALF], [x1, 3.31, CAB_HALF]], [0, 1, 0.5]);
       both(m, "paint", [[X(WEDGE), TOP, 0.4], [x1, 3.31, CAB_HALF], [x1, TOP, 0.4]], [0, 1, 0.5]);
       both(m, "paint", [P(b, 0), P(b, 1), [X(WEDGE), 2.4, 1.09], [X(WEDGE), 3.3, 0.94]], [0, 0.1, 1]);
-      both(m, "band", [P(b, 1), P(b, 2), [X(WEDGE), 2.15, 1.39], [X(WEDGE), 2.4, 1.09]], [0, 0.6, 1]);
+      both(m, stripe, [P(b, 1), P(b, 2), [X(WEDGE), 2.15, 1.39], [X(WEDGE), 2.4, 1.09]], [0, 0.6, 1]);
       both(m, "paint", [[X(WEDGE), 3.3, 0.94], [X(WEDGE), 2.4, 1.09], [X(CAB0), 2.4, CAB_HALF], [X(CAB0), 3.31, CAB_HALF]], [0.4, 0, 1]);
-      both(m, "band", [[X(WEDGE), 2.4, 1.09], [X(WEDGE), 2.15, 1.39], [X(CAB0), 2.15, CAB_HALF], [X(CAB0), 2.4, CAB_HALF]], [0.2, 0.3, 1]);
+      both(m, stripe, [[X(WEDGE), 2.4, 1.09], [X(WEDGE), 2.15, 1.39], [X(CAB0), 2.15, CAB_HALF], [X(CAB0), 2.4, CAB_HALF]], [0.2, 0.3, 1]);
       both(m, "paint", flat([[CAB0, 3.31], [back, 3.31], [back, 2.15], [CAB0, 2.15]], CAB_HALF), [0, 0, 1]);
       lodPolygon(m, "dark", [[x1, 1, -CAB_HALF], [x1, 1, CAB_HALF], [x1, 3.31, CAB_HALF], [x1, TOP, 0.4], [x1, TOP, -0.4], [x1, 3.31, -CAB_HALF]], [-1, 0, 0]);
     }) },
@@ -704,7 +726,8 @@ function farEngine(): LodPart[] {
   ];
 }
 
-function farTender(): LodPart[] {
+function farTender(plain: boolean): LodPart[] {
+  const stripe = plain ? "paint" : "band";
   const X = (x: number) => T_END / 2 - x;
   const [f, r] = [X(T0), X(SHEET)];
   const run = (m: MeshBuilder, name: string, a: Pt, b: Pt, n: Vec3) => { for (const s of [-1, 1]) lodPolygon(m, name, [[f, a[1], s * a[0]], [f, b[1], s * b[0]], [r, b[1], s * b[0]], [r, a[1], s * a[0]]], [n[0], n[1], s * n[2]]); };
@@ -712,9 +735,9 @@ function farTender(): LodPart[] {
   return [
     { draw: (m) => m.scope("tender body", () => {
       run(m, "paint", [T_HALF, T_FOOT], [T_HALF, 2.08], [0, 0, 1]);
-      run(m, "band", [T_HALF, 2.08], [T_HALF, 2.23], [0, 0, 1]);
+      run(m, stripe, [T_HALF, 2.08], [T_HALF, 2.23], [0, 0, 1]);
       run(m, "paint", [T_HALF, 2.23], [T_HALF, 2.74], [0, 0, 1]);
-      run(m, "band", [T_HALF, 2.74], [T_HALF, 2.86], [0, 0, 1]);
+      run(m, stripe, [T_HALF, 2.74], [T_HALF, 2.86], [0, 0, 1]);
       run(m, "paint", [T_HALF, 2.86], [T_HALF, 3.18], [0, 0, 1]);
       run(m, "paint", [T_HALF, 3.18], [0.92, 3.64], [0, 1, 1]);
       lodPolygon(m, "coal", [[f, 3.64, -0.92], [f, 3.64, 0.92], [r, 3.64, 0.92], [r, 3.64, -0.92]], [0, 1, 0]);
@@ -728,5 +751,5 @@ function farTender(): LodPart[] {
 
 /** The distant model: the domed nose, the shoulder in the bands' colour, the skirt over the drivers, the wheels. */
 export function coronationLod(unit: string, key: string): MeshBuilder {
-  return fitParts({ ...STEAM_PALETTE, ...palette(livery(key)), ...LOD_PALETTE }, unit === "tender" ? farTender() : farEngine(), 100);
+  return fitParts({ ...STEAM_PALETTE, ...palette(livery(key)), ...LOD_PALETTE }, unit === "tender" ? farTender(!!livery(key).plain) : farEngine(!!livery(key).plain), 100);
 }

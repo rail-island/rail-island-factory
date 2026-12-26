@@ -1,7 +1,7 @@
 # lms-coronation references
 
 **Covers** - provenance of the `lms-coronation` model's references: photographs and published figures.
-**Code** - `generator/lmsCoronation.ts`, `generator/worldSteamLocos.ts`
+**Code** - `generator/lmsCoronation.ts`, `generator/lmsDuchess.ts`, `generator/worldSteamLocos.ts`
 **See also** - [the reference](../../docs/models/uk-trains.md)
 
 ## Photographs
@@ -22,6 +22,12 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-duchess-of-hamilton-at-nrm-york-dsc07834.jpg` | Duchess of Hamilton at NRM York - DSC07834.jpg | https://commons.wikimedia.org/wiki/File:Duchess_of_Hamilton_at_NRM_York_-_DSC07834.jpg | Rept0n1x | CC BY-SA 3.0 | the nose, measured |
 | `photo-hugh-llewelyn-6229-6684188027.jpg` | Hugh llewelyn 6229 (6684188027).jpg | https://commons.wikimedia.org/wiki/File:Hugh_llewelyn_6229_(6684188027).jpg | Hugh Llewelyn | CC BY-SA 2.0 | a buffer fairing and a lamp close up |
 | `photo-duchess-of-hamilton-7-5438882385.jpg` | Duchess of Hamilton 7 (5438882385).jpg | https://commons.wikimedia.org/wiki/File:Duchess_of_Hamilton_7_(5438882385).jpg | Tony Hisgett from Birmingham, UK | CC BY 2.0 | the front close up: the bands' fan, the brackets, the hook's recess |
+| `photo-6233-duchess-of-sutherland-at-monk-fryston.jpg` | 6233 Duchess of Sutherland at Monk Fryston.jpg | https://commons.wikimedia.org/wiki/File:6233_Duchess_of_Sutherland_at_Monk_Fryston.jpg | Foto43 | CC BY 2.0 | without the casing: the front, the apron, the deflectors |
+| `photo-lms-8p-46233-green-appleby-14-06-12r-edited-2.jpg` | LMS 8P 46233 Green Appleby 14.06.12R edited-2.jpg | https://commons.wikimedia.org/wiki/File:LMS_8P_46233_Green_Appleby_14.06.12R_edited-2.jpg | RuthAS | CC BY 3.0 | without the casing: the green livery, the tender's rear and crest |
+| `photo-duchess-of-hamilton-2006-05-06.jpg` | Duchess of Hamilton - 2006-05-06.jpg | https://commons.wikimedia.org/wiki/File:Duchess_of_Hamilton_-_2006-05-06.jpg | Voice of Clam | Public domain | 6229 without the casing: the deflector, the chimney, the lining |
+| `photo-6233-duchess-of-sutherland-butterley.jpg` | 6233 Duchess of Sutherland Butterley.jpg | https://commons.wikimedia.org/wiki/File:6233_Duchess_of_Sutherland_Butterley.jpg | Phil Sangwell | CC BY 2.0 | without the casing: the side, measured |
+| `photo-6233-duchess-of-sutherland-midland-railway-centre-5.jpg` | 6233 Duchess of Sutherland Midland Railway Centre (5).jpg | https://commons.wikimedia.org/wiki/File:6233_Duchess_of_Sutherland_Midland_Railway_Centre_(5).jpg | Tony Hisgett from Birmingham, UK | CC BY 2.0 | the smokebox door close up |
+| `photo-stanier-pacific-no-46233-duchess-of-sutherland-9848620716.jpg` | Stanier Pacific No 46233 Duchess of Sutherland (9848620716).jpg | https://commons.wikimedia.org/wiki/File:Stanier_Pacific_No_46233_Duchess_of_Sutherland_(9848620716).jpg | Peter Broster | CC BY 2.0 | without the casing, from above: the chimney, top feed and dome |
 
 ## Published figures
 
@@ -30,3 +36,6 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
   62 ft 11 in), four cylinders 16 1/2 x 28 in, 108.1 and 56.35 long tons, 2,511 hp at the drawbar (6234, 1939).
 - **From general knowledge**: the split of the wheelbase ahead of and behind the drivers (7 ft 6 in, 5 ft 6 in; 9 ft 6 in) and the
   tender's 4 ft 3 in wheels; the photographs' cameras fit them to a few pixels.
+- **Numbers and liveries** - the same article: 6245 built streamlined in plain black in 1943; 46242 among the first two in British
+  Railways' blue in May 1949, and rebuilt with the platform joined to the board like the engines built without the casing. No free
+  colour photograph of the blue or of the black streamliner was found; both paints are estimates.

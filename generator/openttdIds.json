@@ -3459,13 +3459,38 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-lms-coronation?formation=6233 with tender": {
+        "id": 417,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-lms-coronation?formation=with tender": {
         "id": 397,
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-lms-coronation?livery=black": {
+        "id": 401,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-lms-coronation?livery=blue": {
         "id": 393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=brBlue": {
+        "id": 409,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=brGreen": {
+        "id": 413,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=duchess": {
+        "id": 405,
         "size": 4,
         "page": 2
       },
