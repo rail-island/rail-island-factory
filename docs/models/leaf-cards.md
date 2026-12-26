@@ -47,7 +47,7 @@ its leaves fill. Low is fitted to that part of the crown, not to the empty corne
 |---|---|---|
 | leaf clumps | oak, birch, aspen, willow, hazel, bush, orchard, Scots pine | 18-22 twigs growing out of each clump |
 | boughs | spruce | two folded layers on each, crossed cards at the leader |
-| needle tufts | pine | two crossed sprays each, and four smaller crossed tufts back along every bough |
+| needle tufts | pine | two crossed sprays each, and smaller crossed tufts back along every bough: seven on the two lowest whorls, four above |
 | feathers | larches | one folded card each |
 | hanging strands | willow, birch | cards side by side down the falling curve |
 | fronds | palm | one card folded down the midrib |

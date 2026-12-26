@@ -103,7 +103,10 @@ function spruceLayout(o: BroadleafOptions): Layout {
 // and side-twig tips.
 function pineLayout(o: BroadleafOptions): Layout {
   const rng = random(o.seed), jit = jitterOf(rng), H = 9.2;
-  const stem = stemOf(rng, H, 0.42, 0.3);
+  // Slim above a flared foot, and a little crooked; the crook has a stream of its own, so it moves no bearing.
+  const crook = random(o.seed * 641), sway = (k: number) => (crook() - 0.5) * 2 * k;
+  const stem = stemOf(rng, H, 0.3, 0.3).map((s, i): Station => ({
+    at: i > 1 && i < 5 ? add(s.at, [sway(0.13), 0, sway(0.13)]) : s.at, r: s.r * [1.35, 1.02, 0.97, 1, 1, 1][i]! }));
   const limbs: Limb[] = [], twigs: Station[][] = [], sprays: Spray[] = [];
   const counts = [4, 4, 4, 3, 3, 3], tiers = [0, 1, 2, 2, 3, 3];
   counts.forEach((n, w) => {
@@ -112,7 +115,7 @@ function pineLayout(o: BroadleafOptions): Layout {
     for (let b = 0; b < n; b++) {
       const dir = bearing(phase + (b + jit(0.45)) * Math.PI * 2 / n), reach = (2.2 * Math.pow(1 - t, 0.7) + 0.75) * (0.75 + rng() * 0.5);
       const tip = add(base, add(mul(dir, reach), up(reach * (0.25 + rng() * 0.3))));
-      const branch = bough(base, tip, 0.12 * (1 - 0.45 * t), 0.04, 0.12 * reach);
+      const branch = bough(base, tip, 0.1 * (1 - 0.45 * t), 0.035, 0.12 * reach);
       limbs.push({ stations: branch, sides: [3, 3], phase: b, skipLow: true });
       const tone = jit(0.06), seed = w * 31 + b, size = 0.62 * (0.85 + rng() * 0.3) * (1 - 0.25 * t);
       // The branch's own tuft: from the outer part of the branch past its tip, turning up.
@@ -122,9 +125,11 @@ function pineLayout(o: BroadleafOptions): Layout {
       for (let k = 0; k < 2; k++) {
         const start = mix(branch[1]!.at, tip, [0.15, 0.45][k]!), d = turn(dir, (k % 2 ? 1 : -1) * (0.7 + twigRng() * 0.5));
         const len = reach * (0.42 - 0.08 * k) * (0.85 + twigRng() * 0.3), end = add(start, add(mul(d, len), up(len * 0.45)));
-        twigs.push(bough(start, end, 0.045, 0.02, 0.05 * len));
+        // The two top whorls' short twigs are hidden in their needles, which start at the bough instead.
+        const wooded = w < 4;
+        if (wooded) twigs.push(bough(start, end, 0.045, 0.02, 0.05 * len));
         const tuft = size * 0.72, out = unit(add(d, up(0.7)));
-        sprays.push(spray([mix(start, end, 0.45), end, add(end, mul(out, tuft * 0.9))], tuft, 0.5, tone + (twigRng() - 0.5) * 0.06, tiers[w]!));
+        sprays.push(spray([mix(start, end, wooded ? 0.45 : 0.12), end, add(end, mul(out, tuft * 0.9))], tuft, 0.5, tone + (twigRng() - 0.5) * 0.06, tiers[w]!));
       }
     }
   });
@@ -195,12 +200,12 @@ function scotspineLayout(o: BroadleafOptions): Layout {
   return { stem, stemSides: [6, 4], limbs, twigs, clumps, groups };
 }
 
-const pineBark: [P3, P3] = [[0.25, 0.15, 0.08], [0.56, 0.37, 0.21]];
+const pineBark: [P3, P3] = [[0.27, 0.16, 0.09], [0.62, 0.39, 0.22]];
 // Marked pure, so another design's standalone JS can drop this table.
 const STYLES: Record<ConiferSpecies, BroadleafStyle> = /* @__PURE__ */ (() => ({
   pine: {
     colors: CONIFER_COLORS.pine, top: 9.6,
-    leaf: [[0.06, 0.2, 0.14], [0.2, 0.47, 0.34], [0.56, 0.75, 0.53]], bark: pineBark,
+    leaf: [[0.06, 0.2, 0.14], [0.2, 0.47, 0.34], [0.56, 0.75, 0.53]], bark: pineBark, barkFoot: { tint: [0.36, 0.29, 0.23], from: 0.6, to: 4.2 },
     massSides: 6, coarse: "cone",
     cards: { draw: drawCards, twig: "pinespray", filled: 0.6 },
   },

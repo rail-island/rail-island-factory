@@ -158,7 +158,10 @@ function crossedCards(out: CardFoliage, pts: Vec[], half: number, planes: number
 
 const widthOf = (s: Spray): number => Math.max(...s.path.map((q) => q.w));
 
-/** The pine's tufts: two crossed sprays of needles each, and four smaller tufts back along every bough. */
+/** The pine's two lowest whorls, whose boughs reach farthest from the trunk. */
+const LOW_BOUGHS = 8;
+
+/** The pine's tufts: two crossed sprays of needles each, and smaller tufts back along every bough: four, on the long lowest ones seven. */
 function tuftCards(out: CardFoliage, seed: number, sprays: readonly Spray[], boughs: readonly P3[][], top: number): void {
   sprays.forEach((s, i) => {
     const rng = random(seed * 4001 + i * 71 + 5), a = vec(s.path[0]!.at), b = vec(s.path[s.path.length - 1]!.at), along = b.clone().sub(a);
@@ -168,8 +171,8 @@ function tuftCards(out: CardFoliage, seed: number, sprays: readonly Spray[], bou
   boughs.forEach((path, i) => {
     const rng = random(seed * 4789 + i * 83 + 11), a = vec(path[0]!), b = vec(path[1]!), c = vec(path[2]!);
     const flat = new Vec(c.x - a.x, 0, c.z - a.z), reach = flat.length(), dir = flat.normalize();
-    // To either side in turn, turning up, shorter towards the trunk: the bare foot of the bough stays visible.
-    [0.36, 0.5, 0.66, 0.84].forEach((t, k) => {
+    // To either side in turn, turning up, shorter towards the trunk.
+    (i < LOW_BOUGHS ? [0.16, 0.26, 0.37, 0.48, 0.6, 0.73, 0.87] : [0.3, 0.48, 0.66, 0.84]).forEach((t, k) => {
       const from = t < 0.5 ? a.clone().lerp(b, t * 2) : b.clone().lerp(c, t * 2 - 1), side = (k + i) % 2 ? 1 : -1;
       const length = Math.min(0.95 + 0.3 * t, reach * 0.62) * (0.85 + rng() * 0.3);
       const d = dir.clone().applyAxisAngle(up(1), side * (0.95 - 0.35 * t + rng() * 0.4)).add(up(0.25 + rng() * 0.45)).normalize();
