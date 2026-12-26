@@ -1,9 +1,10 @@
 // Reference-led oak: connected tapered boughs, closed foliage cores and folded
 // double-sided leaf shapes, drawn by the shared tree kit (treeKit.ts).
 // No textures, transparency, random global state or Node APIs.
+import { drawCards } from "./cardFoliage.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import type { P3 } from "./treeGeo.ts";
-import { add, broadleafParts, mix, mul, random, sub, type BroadleafStyle, type Clump, type Layout, type Parts, type Station } from "./treeKit.ts";
+import { add, broadleafParts, mix, mul, random, sub, type BroadleafStyle, type Clump, type Layout, type Parts, type Station, type TreeDetail } from "./treeKit.ts";
 export const OAK_COLORS = { trunk: "#ac804a", foliage: "#c4d953" };
 export const OAK_PARAMS: ParamSpec[] = [
   { name: "seed", title: "Tree seed", default: "1",
@@ -116,10 +117,10 @@ function layout(o: OakOptions): Layout {
   const groups = [[0], ...[0, 1, 2].map((k) => clumps.map((_, i) => i).filter((i) => i > 0 && owner[i] === k)),
     ...owner.flatMap((k, i) => k < 0 ? [[i]] : [])].filter((m) => m.length);
   return {
-    stem, stemSides: [8, 14, 4], twigs, clumps, groups,
+    stem, stemSides: [8, 4], twigs, clumps, groups,
     limbs: limbs.map((stations, i) => {
       const mass = groups.findIndex((m) => i < 3 && m.some((c) => c > 0 && owner[c] === i));
-      return { stations, sides: i < 3 ? [6, 10, 3] : [5, 8, 3], phase: i * 0.4, ...(mass >= 0 ? { mass } : {}) };
+      return { stations, sides: i < 3 ? [6, 3] : [5, 3], phase: i * 0.4, ...(mass >= 0 ? { mass } : {}) };
     }),
   };
 }
@@ -128,16 +129,14 @@ const OAK_STYLE: BroadleafStyle = {
   leaf: [[0.08, 0.23, 0.05], [0.29, 0.55, 0.1], [0.7, 0.86, 0.25]],
   bark: [[0.3, 0.17, 0.08], [0.72, 0.47, 0.25]],
   top: 9.4,
-  roots: { high: 5, max: 6, size: 1 },
-  tufts: { high: 12, highAiry: 9, max: 30, maxAiry: 23 },
-  leaves: { high: 4, max: 5 },
-  leafLength: { high: 0.64, max: 0.44 },
+  roots: { count: 5, size: 1 },
   massSides: 6,
+  cards: { draw: drawCards, twig: "oak", perClump: 20, filled: 0.8 },
   coarseCrown: { scale: [3.5, 2.7, 3.5], y: 5.6 },
 };
 /** The layout and style the oak is drawn from, for its leaf cards (treeCards.ts). */
 export const oakPlan = (o: OakOptions) => ({ plan: layout(o), style: OAK_STYLE });
-export function oakParts(detail: "max" | "high" | "low" | "coarse", options: Partial<OakOptions> = {}): Parts {
+export function oakParts(detail: TreeDetail, options: Partial<OakOptions> = {}): Parts {
   const o = { ...DEFAULT_OAK, ...options };
   if (!Number.isFinite(o.seed) || ![o.width, o.height, o.spread, o.density].every((v) => Number.isFinite(v) && v > 0))
     throw new Error("Invalid oak options");

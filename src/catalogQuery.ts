@@ -962,13 +962,12 @@ export function posePreview<T>(
 
 /** Which model and parameter values a preview was built for, as one comparable string. */
 /** Which level a preview builds: the full model, its low LOD (true), a tree's coarse level or leaf cards, or optional Max detail. */
-export type PreviewLod = boolean | "coarse" | "max" | "cards";
+export type PreviewLod = boolean | "coarse" | "max";
 /** The level selector's choices. */
-export type DetailChoice = "full" | "low" | "coarse" | "max" | "cards";
+export type DetailChoice = "full" | "low" | "coarse" | "max";
 
 /** Resolve a retained selector choice when moving to another model. */
-export function previewLod(record: Pick<CatalogRecord, "coarse" | "maxDetail" | "leafCards">, detail: DetailChoice): PreviewLod {
-  if (detail === "cards") return record.leafCards ? "cards" : false;
+export function previewLod(record: Pick<CatalogRecord, "coarse" | "maxDetail">, detail: DetailChoice): PreviewLod {
   if (detail === "max") return record.maxDetail ? "max" : false;
   if (detail === "coarse") return record.coarse ? "coarse" : true;
   return detail === "low";

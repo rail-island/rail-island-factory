@@ -287,9 +287,6 @@ export function ModelDetail(props: {
             <Show when={props.record.maxDetail}>
               <option value="max">Max detail</option>
             </Show>
-            <Show when={props.record.leafCards}>
-              <option value="cards">Leaf cards (experiment)</option>
-            </Show>
             <option value="full">Full detail</option>
             <option value="low">Low (LOD)</option>
             <Show when={props.record.coarse}>
@@ -298,7 +295,7 @@ export function ModelDetail(props: {
           </select>
         </label>
         <p class="factory-muted" aria-live="polite">
-          Preview: {triangles() ?? "..."} triangles{lod() === "cards" ? " (leaf cards)" : lod() === "max" ? " (max detail)" : lod() === "coarse" ? " (coarse)" : lod() ? " (LOD)" : " (full detail)"}
+          Preview: {triangles() ?? "..."} triangles{lod() === "max" ? " (max detail)" : lod() === "coarse" ? " (coarse)" : lod() ? " (LOD)" : " (full detail)"}
         </p>
         {/* the model's own parameters, then the fixtures its site preview is drawn at */}
         <For each={[{ legend: "Parameters", preview: false }, { legend: "Preview parameters", preview: true }]}>

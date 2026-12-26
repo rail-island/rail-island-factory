@@ -216,7 +216,8 @@ import { doublyListedIds, isDraft, unknownCatalogIds, unknownDraftIds } from "./
 import { linkTableProblems } from "./linkTable.ts";
 import { historyTableProblems } from "./historyTable.ts";
 import { JS_DIR, bundleDesign, bundleFlags, gzipSize, writeIfChanged, type BundleFlags } from "./jsModel.ts";
-import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
+import { leafyGlb } from "./leafyPicture.ts";
+import { BOARDING_DOOR_SOURCE, LEAFY_PICTURE_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
 import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
 import {
   CATALOG_FILE, META_FILE, REFERENCE_EXTENSIONS, REFS_DIR, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, withTokenPrice,
@@ -467,6 +468,11 @@ export function designGlb(id: string, params?: ParamValues): Uint8Array {
   return toGlb(id, design.build(params));
 }
 
+/** The GLB to draw a picture of a design from: its own, but a tree's with the leaves on its bare cards (leafyPicture.ts). */
+export function pictureGlb(id: string, params?: ParamValues): Uint8Array {
+  return leafyGlb(id, params) ?? designGlb(id, params);
+}
+
 /**
  * Checks a design's OpenTTD block (design.ts checkOpenttdProperties): required on
  * every vehicle a GRF can hold; and each formation fits OpenTTD's part cap, its
@@ -712,6 +718,8 @@ function keySettings(design: ProceduralDesign, graph: SourceGraph): unknown {
     // a vehicle's facts carry its passenger doors, so its key reads that measurement too
     // and the variants it measures them on: the ones its capacity entry lists
     ...(VEHICLE_IDS.has(design.id) ? { passengerDoors: graph.hash([PASSENGER_DOORS_SOURCE]), passengerDoorVariants: (VEHICLE_CAPACITY[proceduralId(design.id)]?.variants ?? []).map((v) => v.params) } : {}),
+    // a tree's thumbnail shows leaves its design's module does not draw
+    ...(fields.group === "tree" ? { leaves: graph.hash([LEAFY_PICTURE_SOURCE]) } : {}),
     fields,
     vehicle: VEHICLE_IDS.has(design.id),
     side: isSideViewCategory(fields.category),
@@ -797,7 +805,7 @@ export function generateModels(
     if (withThumb.has(design.id)) {
       thumb = path.join(thumbDir, `${design.id}.png`);
       if (changed || needsThumb(design)) {
-        const png = sideView ? renderGlbSideThumb(b!.bytes).png : renderGlbThumb(b!.bytes, THUMB_SIZE);
+        const png = sideView ? renderGlbSideThumb(b!.bytes).png : renderGlbThumb(leafyGlb(design.id) ?? b!.bytes, THUMB_SIZE);
         fs.writeFileSync(cache.thumb(design.id), PNG.sync.write(png));
       }
       copyIfChanged(cache.thumb(design.id), thumb);

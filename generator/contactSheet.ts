@@ -344,7 +344,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error(USAGE);
     process.exit(1);
   }
-  const { DESIGNS, designGlb, designUsesSideView } = await import("./generate.ts");
+  const { DESIGNS, pictureGlb, designUsesSideView } = await import("./generate.ts");
   const sources = expandSources(sourceArgs, DESIGNS, variants);
   if (sources.length > MANY) {
     console.warn(`${sources.length} images: too many to read in one chat image; narrow it with --vary or split the sheet`);
@@ -356,7 +356,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const side = isSide(s);
     if (!labels) s = { ...s, label: "" };
     if (s.file?.toLowerCase().endsWith(".png")) return { label: s.label, png: PNG.sync.read(fs.readFileSync(s.file)), side };
-    const glb: GlbSource = s.file ?? designGlb(s.id!, s.params);
+    const glb: GlbSource = s.file ?? pictureGlb(s.id!, s.params);
     return { label: s.label, png: side ? renderGlbSideThumb(glb).png : renderGlbThumb(glb, cell), side };
   });
   const png = composeSheet(tiles, { ...opts, cell });

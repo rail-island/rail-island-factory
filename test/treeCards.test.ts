@@ -1,23 +1,25 @@
 // The trees' leaf cards (generator/treeCards.ts, treeTwigs.ts, docs/models/leaf-cards.md): the
-// cards of every species with leaves, the twigs on them, the standalone module, and the
-// site's preview of both.
+// cards of every species with leaves, the twigs on them, the standalone module, the
+// thumbnail's leaves and the site's preview.
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { Group, Mesh, MeshStandardMaterial, type Object3D } from "three";
 import { CARD_SPECIES, treeCards } from "../generator/treeCards";
 import { bundleTreeCards, cardFields } from "../generator/treeCardsExport";
+import { collectTriangles, parseGlb, triBounds } from "../generator/glbTriangles";
+import { leafyGlb } from "../generator/leafyPicture";
 import { TWIG_NAMES, twigPicture } from "../generator/treeTwigs";
 import { bundleDesign } from "../generator/jsModel";
 import { SPECIES, TREES, treeModelOf, treeOptions, treeParts } from "../generator/trees";
-import { previewLod } from "../src/catalogQuery";
 import { leafCardTree, rasterTwig, type TreeCardsModule } from "../src/leafCardTree";
 import { buildPreview, type JsModule } from "../src/modelModule";
 
 const SEEDS = ["1", "2", "3", "4", "5"];
 const valuesOf = (species: (typeof SPECIES)[number], seed: string) => ({ ...treeModelOf(species).params, seed });
 const topOf = (pos: readonly number[]) => pos.reduce((m, v, i) => (i % 3 === 1 ? Math.max(m, v) : m), -Infinity);
+/** The height of the low tree, whose foliage is one closed mass. */
 const heightOf = (species: (typeof SPECIES)[number], values: Record<string, string>) => {
-  const parts = treeParts(species, "high", treeOptions(species, values));
+  const parts = treeParts(species, "low", treeOptions(species, values));
   return Math.max(...[...parts.trunk, ...parts.foliage].map((g) => topOf(g.pos)));
 };
 
@@ -28,16 +30,17 @@ describe("the leaf cards", () => {
     expect(TREES.filter((d) => !cardFields(d.id).leafCards).map((d) => d.id)).toEqual(["proc-tree-deadtree"]);
   });
 
-  it.each(CARD_SPECIES)("%s: as tall as the solid tree in fewer triangles, off the ground, in five shapes", (species) => {
+  it.each(CARD_SPECIES)("%s: as tall as the low tree, off the ground, in five shapes, and the full tree's own foliage", (species) => {
     const shapes = new Set<string>();
     for (const seed of SEEDS) {
       const values = valuesOf(species, seed), cards = treeCards(species, values)!, { position, normal, uv, color } = cards.foliage;
-      const solid = treeParts(species, "high", treeOptions(species, values)), corners = position.length / 3;
+      const full = treeParts(species, "high", treeOptions(species, values)), corners = position.length / 3;
+      // the design draws these very cards, bare
+      expect(full.foliage.map((g) => g.pos)).toEqual([position]);
       expect([normal.length, color.length, uv.length]).toEqual([corners * 3, corners * 3, corners * 2]);
-      expect([...position, ...normal, ...color, ...cards.solids.position, ...cards.solids.color].every(Number.isFinite)).toBe(true);
+      expect([...position, ...normal, ...color].every(Number.isFinite)).toBe(true);
       expect(uv.every((v) => v >= 0 && v <= 1)).toBe(true);
       for (let i = 0; i < normal.length; i += 3) expect(Math.hypot(normal[i]!, normal[i + 1]!, normal[i + 2]!)).toBeCloseTo(1, 5);
-      expect((corners + cards.solids.position.length / 3) / 3).toBeLessThan(solid.foliage.reduce((n, g) => n + g.count / 3, 0));
       const ratio = topOf(position) / heightOf(species, values);
       expect(ratio).toBeGreaterThan(0.85);
       expect(ratio).toBeLessThan(1.15);
@@ -52,20 +55,21 @@ describe("the leaf cards", () => {
     const corners = (values: Record<string, string>) => treeCards("oak", values)!.foliage.position;
     expect(topOf(corners({ height: "tall" }))).toBeCloseTo(topOf(corners({})) * 1.15, 5);
     expect(corners({ foliage: "airy" }).length).toBeLessThan(corners({}).length);
-    // the crown changes the orchard tree's leaves and fruit, never its shape
-    const [fruit, blossom, leaves] = ["fruit", "blossom", "leaves"].map((crown) => treeCards("orchard", { crown })!);
-    expect(fruit!.solids.position.length).toBeGreaterThan(0);
-    expect(blossom!.solids.position.length + leaves!.solids.position.length).toBe(0);
+    // the crown changes the orchard tree's leaves, never its shape
+    const [blossom, leaves] = ["blossom", "leaves"].map((crown) => treeCards("orchard", { crown })!);
     expect(blossom!.foliage.position).toEqual(leaves!.foliage.position);
     expect(blossom!.foliage.color).not.toEqual(leaves!.foliage.color);
   });
 
   it("winds the apples outward, for the trunk's single-sided material", () => {
-    const { position: p, normal: n } = treeCards("orchard", { seed: "2" })!.solids;
-    for (let i = 0; i < p.length; i += 9) {
-      const [a, b] = [3, 6].map((k) => [0, 1, 2].map((j) => p[i + k + j]! - p[i + j]!)) as [number[], number[]];
-      const face = [a[1]! * b[2]! - a[2]! * b[1]!, a[2]! * b[0]! - a[0]! * b[2]!, a[0]! * b[1]! - a[1]! * b[0]!];
-      expect(face.reduce((s, v, j) => s + v * (n[i + j]! + n[i + 3 + j]! + n[i + 6 + j]!), 0)).toBeGreaterThan(0);
+    const apples = treeParts("orchard", "high", treeOptions("orchard", { seed: "2" })).trunk.at(-1)!.pos;
+    for (let i = 0; i < apples.length; i += 72) {
+      const p = apples.slice(i, i + 72), mid = [0, 1, 2].map((k) => p.reduce((n, v, j) => n + (j % 3 === k ? v / 24 : 0), 0));
+      for (let t = 0; t < 72; t += 9) {
+        const [a, b] = [3, 6].map((k) => [0, 1, 2].map((j) => p[t + k + j]! - p[t + j]!)) as [number[], number[]];
+        const face = [a[1]! * b[2]! - a[2]! * b[1]!, a[2]! * b[0]! - a[0]! * b[2]!, a[0]! * b[1]! - a[1]! * b[0]!];
+        expect(face.reduce((s, v, j) => s + v * (p[t + j]! - mid[j]!), 0)).toBeGreaterThan(0);
+      }
     }
   });
 
@@ -106,13 +110,13 @@ describe("export/tree-cards.js and its preview", () => {
   };
   const meshes = (o: Object3D) => { const out: Mesh[] = []; o.traverse((m) => { if (m instanceof Mesh) out.push(m); }); return out; };
 
-  it("swaps the foliage for textured cards over the design's own trunk", async () => {
-    const solid = await full("proc-tree-orchard"), trunk = meshes(solid).find((m) => (m.material as MeshStandardMaterial).name === "trunk")!;
-    const tree = leafCardTree(solid, module, "proc-tree-orchard", {}), all = meshes(tree);
-    expect(all).toHaveLength(3); // the trunk, the cards, the apples
+  it("dresses the bare cards with leaves over the design's own trunk", async () => {
+    const bare = await full("proc-tree-orchard"), trunk = meshes(bare).find((m) => (m.material as MeshStandardMaterial).name === "trunk")!;
+    const tree = leafCardTree(bare, module, "proc-tree-orchard", {}), all = meshes(tree);
+    expect(all).toHaveLength(2); // the wood with its apples, the cards
     expect(all[0]).toBe(trunk);
+    expect(tree.userData.lod).toBe(false);
     expect((all[1]!.material as MeshStandardMaterial).map).not.toBeNull();
-    expect(all[2]!.material).toBe(trunk.material);
     const dead = await full("proc-tree-deadtree");
     expect(leafCardTree(dead, module, "proc-tree-deadtree", {})).toBe(dead);
     expect(dead).toBeInstanceOf(Group);
@@ -131,9 +135,26 @@ describe("export/tree-cards.js and its preview", () => {
     expect(empty.size).toBe(1);
     expect([...empty][0]).not.toBe("0,0,0");
   });
+});
 
-  it("is offered only where the record has it", () => {
-    expect(previewLod({ leafCards: true }, "cards")).toBe("cards");
-    expect(previewLod({}, "cards")).toBe(false);
+describe("a tree's thumbnail", () => {
+  it("draws the twig's leaves on every card, inside the card", () => {
+    const { json, bin } = parseGlb(leafyGlb("proc-tree-oak", { seed: "2" })!), tris = collectTriangles(json, bin);
+    const leaves = tris.filter((t) => t.material === "foliage"), { position } = treeCards("oak", { seed: "2" })!.foliage;
+    expect(leaves.length).toBeGreaterThan((position.length / 18) * 50);
+    const box = (p: number[], k: number) => [Math.min(...p.filter((_, i) => i % 3 === k)), Math.max(...p.filter((_, i) => i % 3 === k))];
+    const points = triBounds(leaves);
+    for (let k = 0; k < 3; k++) {
+      const [lo, hi] = box(position, k);
+      expect(points.min[k]).toBeGreaterThan(lo! - 0.1);
+      expect(points.max[k]).toBeLessThan(hi! + 0.1);
+    }
+    expect(tris.length - leaves.length).toBe(treeParts("oak", "high", treeOptions("oak", { seed: "2" })).trunk.reduce((n, g) => n + g.count / 3, 0));
+  });
+
+  it("is a tree's alone, and only one with leaves", () => {
+    expect(leafyGlb("proc-tree-deadtree")).toBeNull();
+    expect(leafyGlb("proc-woods-mixed")).toBeNull();
+    expect(leafyGlb("proc-tree-larch", { season: "autumn" })).not.toEqual(leafyGlb("proc-tree-larch"));
   });
 });

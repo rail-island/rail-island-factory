@@ -178,6 +178,9 @@ export const BOARDING_DOOR_SOURCE = path.join(GENERATOR_DIR, "boardingDoor.ts");
 /** The measure of a vehicle's passenger doors: part of every vehicle's cache key. */
 export const PASSENGER_DOORS_SOURCE = path.join(GENERATOR_DIR, "passengerDoors.ts");
 
+/** What draws the leaves on a tree's thumbnail: part of every tree's cache key only. */
+export const LEAFY_PICTURE_SOURCE = path.join(GENERATOR_DIR, "leafyPicture.ts");
+
 /** The folder of the per-design facts files. */
 const FACTS_DIR = "facts";
 /** The single facts file the cache once was: read once to carry its facts over, then removed. */

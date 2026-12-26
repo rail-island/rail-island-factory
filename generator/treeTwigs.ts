@@ -15,7 +15,7 @@ export const TWIG_NAMES: readonly TwigName[] = ["oak", "leafy", "willow", "spruc
 /** A picture's triangles: x, y, z and a colour multiplier per corner. */
 export interface TwigPicture { position: number[]; color: number[] }
 
-/** A pointed leaf along +Z with a raised midrib: the shape of the factory's Max leaf. */
+/** A pointed leaf along +Z with a raised midrib: two flat halves meeting on it. */
 function blade(length: number, width: number): Vec[] {
   const base = new Vec(), tip = new Vec(0, 0, length), rib = new Vec(0, length * 0.07, length * 0.5);
   const left = new Vec(-width / 2, -length * 0.08, length * 0.4), right = new Vec(width / 2, -length * 0.08, length * 0.4);

@@ -583,13 +583,13 @@ See [../models/lod.md](../models/lod.md) for budgets, geometry and verification.
 ## Optional Max detail
 
 The model's level selector offers **Max detail** only when its catalog record
-carries `maxDetail` (every tree, and the vehicles whose record names a `maxJsUrl`,
+carries `maxDetail` (the vehicles whose record names a `maxJsUrl`,
 [max-detail.md](../models/max-detail.md)). The preview calls the JS module's `buildMax`
 with the current parameter values and displays its actual triangle count.
 Stepping to a model without that capability falls back to full detail. Source-tree
 highlighting stays disabled outside full detail, since its triangle ranges belong
 to the default build. Export-list selections retain the normal full-detail
-behaviour; the downloaded JS module includes its optional Max detail builder.
+behaviour.
 
 Retired parameter values are resolved before enum validation, keeping earlier
 URLs usable. Oak's old seed values `7` and `19` resolve to the numbered variants
