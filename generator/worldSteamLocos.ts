@@ -17,6 +17,7 @@ import { NS3700_WORLD, ns3700LodSpec, ns3700Spec } from "./nl3700.ts";
 import { RENFE141F_WORLD, renfe141fLodSpec, renfe141fSpec } from "./es141f.ts";
 import { wpLod, wpSpec } from "./inWp.ts";
 import { a4Lod, a4Spec } from "./lnerA4.ts";
+import { coronationLod, coronationSpec } from "./lmsCoronation.ts";
 import { wgLod, wgSpec } from "./inWg.ts";
 import { dhrBLod, dhrBSpec } from "./inDhrB.ts";
 import { buildFairyQueen, buildFairyQueenLod } from "./inFairyQueen.ts";
@@ -57,6 +58,9 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
     liveries: { appleGreen: { title: "Apple green", palette: { paint: "#3a7a3a", wheel: "#3a7a3a", frame: "#7a2e22", smokebox: "#1c1d22" }, number: "4472" }, brGreen: { title: "BR green", palette: { paint: "#1f4d2e", wheel: "#1f4d2e", frame: "#1d1e20", smokebox: "#1c1d22" }, number: "60103" } } },
   "proc-vehicle-gwr-castle": GWR_CASTLE_WORLD,
   "proc-vehicle-lms-black-five": LMS_BLACK_FIVE_WORLD,
+  // the Coronation is drawn from its own spec (lmsCoronation.ts); this entry gives the title, the measures and the livery keys
+  "proc-vehicle-lms-coronation": { base: { ...UK, title: "LMS Coronation", lead: 2, coupled: 3, trail: 1, leadD: 0.914, coupledD: 2.057, trailD: 1.143, boilerR: 0.9, deflectors: "none", domes: 1, palette: { paint: "#6d141c", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#1c1d22" }, number: "6229", tender: { length: 7.5, axles: 3, d: 1.295 } },
+    liveries: { crimson: { title: "Crimson, gold", palette: { paint: "#6d141c", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#1c1d22" }, number: "6229" }, blue: { title: "Blue, silver", palette: { paint: "#1f4a80", wheel: "#1f4a80", frame: "#1b1b1d", smokebox: "#1c1d22" }, number: "6220" } } },
   "proc-vehicle-br-9f": BR9F_WORLD,
   "proc-vehicle-rocket": { base: { ...UK, title: "Stephenson's Rocket", lead: 0, coupled: 1, trail: 1, leadD: 0, coupledD: 1.435, trailD: 0.76, boilerR: 0.5, deflectors: "none", domes: 0, noValveGear: true, noCab: true, palette: { paint: "#e6b422", wheel: "#e6b422", frame: "#1d1e20", smokebox: "#1c1d22" }, tender: { length: 4.2, axles: 2, d: 0.9 }, number: "ROCKET" } },
   // the WP is drawn from its own spec (inWp.ts); this entry gives the title, the measures and the livery keys
@@ -131,6 +135,10 @@ export function lnerA3Lod(v?: ParamValues): MeshBuilder { const p = lnerA3Params
 const lmsBlackFiveUnit = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lms-black-five"]!, v).unit!;
 export function lmsBlackFive(v?: ParamValues): MeshBuilder { return buildLoco(lmsBlackFiveSpec(lmsBlackFiveUnit(v))); }
 export function lmsBlackFiveLod(v?: ParamValues): MeshBuilder { return steamLocoLod(lmsBlackFiveLodSpec(lmsBlackFiveUnit(v))); }
+// the Coronation is drawn from its own spec (lmsCoronation.ts)
+const lmsCoronationParams = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-lms-coronation"]!, v);
+export function lmsCoronation(v?: ParamValues): MeshBuilder { const p = lmsCoronationParams(v); return buildLoco(coronationSpec(p.unit!, p.livery!)); }
+export function lmsCoronationLod(v?: ParamValues): MeshBuilder { const p = lmsCoronationParams(v); return coronationLod(p.unit!, p.livery!); }
 // the 9F is drawn from its own spec (br9f.ts)
 const br9fParams = (v?: ParamValues) => resolveParams(PARAMS["proc-vehicle-br-9f"]!, v);
 export function br9f(v?: ParamValues): MeshBuilder { const p = br9fParams(v); return buildLoco(br9fSpec(p.unit!, p.livery!)); }
@@ -189,6 +197,7 @@ export const WORLD_STEAM_DESIGNS: ProceduralDesign[] = [
   design("proc-vehicle-lner-a3", lnerA3, lnerA3Lod, steamGame(98, 1300, 160, 58), "lner-a3", "uk"),
   design("proc-vehicle-gwr-castle", gwrCastle, gwrCastleLod, steamGame(81, 1100, 145, 47), "gwr-castle", "uk"),
   design("proc-vehicle-lms-black-five", lmsBlackFive, lmsBlackFiveLod, steamGame(73, 1000, 130, 54), "lms-black-five", "uk"),
+  design("proc-vehicle-lms-coronation", lmsCoronation, lmsCoronationLod, steamGame(110, 1870, 160, 57), "lms-coronation", "uk"),
   design("proc-vehicle-br-9f", br9f, br9fLod, steamGame(88, 1500, 145, 53), "br-9f", "uk"),
   design("proc-vehicle-rocket", rocket, rocketLod, steamGame(4.5, 15, 47, 3), "rocket", "uk"),
   design("proc-vehicle-ir-wp", irWp, irWpLod, steamGame(102, 1440, 110, 75), "ir-wp", "us"),

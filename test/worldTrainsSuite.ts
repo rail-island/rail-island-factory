@@ -38,6 +38,8 @@ const COVERED = new Set([
   "proc-vehicle-cd-comfortjet",
   // the A4's valance hangs over its coupled wheels as far as the cab, whose steps stand over the trailing truck
   "proc-vehicle-lner-a4",
+  // the Coronation's casing hangs over its bogie and its tender's frames over the axles
+  "proc-vehicle-lms-coronation",
   // the Railjet's half-round plate with the yaw damper hangs over each bogie, off its middle toward the car's
   "proc-vehicle-obb-railjet",
   // the OBB 5047's skirt steps down over the outer wheel to the door behind the cab

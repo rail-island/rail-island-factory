@@ -86,8 +86,8 @@ const WEDGE = 11.3;
 const CAB_HALF = 1.365;
 
 /** A piecewise linear table (x, value), held beyond its ends. */
-type Tab = readonly (readonly [number, number])[];
-const at = (t: Tab, x: number): number => {
+export type Tab = readonly (readonly [number, number])[];
+export const at = (t: Tab, x: number): number => {
   if (x <= t[0]![0]) return t[0]![1];
   for (let i = 1; i < t.length; i++) {
     const [xa, ya] = t[i - 1]!, [xb, yb] = t[i]!;
@@ -192,10 +192,10 @@ const frontX = (y: number): number => (y >= 1.27 ? inverse(A4_TOP.slice(0, 19), 
 // --- painting a skin along any line ----------------------------------------------------------
 
 /** A skin's vertex: its place (z of the right side), and its flat coordinates (x, girth) for the paint's lines. */
-interface V { p: Vec3; u: number; v: number }
+export interface V { p: Vec3; u: number; v: number }
 
 /** The side of a closed line a point lies on: the distance to it, positive inside. */
-function inside(poly: readonly Pt[], u: number, v: number): number {
+export function inside(poly: readonly Pt[], u: number, v: number): number {
   let d = Infinity, odd = false;
   for (let i = 0; i < poly.length; i++) {
     const [ax, ay] = poly[i]!, [bx, by] = poly[(i + 1) % poly.length]!;
@@ -208,7 +208,7 @@ function inside(poly: readonly Pt[], u: number, v: number): number {
 }
 
 /** Cuts a convex polygon of vertices where `f` changes sign; both halves keep its winding. */
-function cut(poly: V[], f: (q: V) => number): { yes: V[]; no: V[] } {
+export function cut(poly: V[], f: (q: V) => number): { yes: V[]; no: V[] } {
   const yes: V[] = [], no: V[] = [];
   const val = poly.map((q) => { const d = f(q); return Math.abs(d) < 0.002 ? 0 : d; });
   poly.forEach((a, i) => {
@@ -239,7 +239,7 @@ function quarter(tri: V[]): V[][] {
 }
 
 /** Draws a convex polygon as a fan, on side s mirrored. */
-function fan(m: MeshBuilder, material: string, pts: readonly Vec3[], s: number): void {
+export function fan(m: MeshBuilder, material: string, pts: readonly Vec3[], s: number): void {
   const at3 = (p: Vec3): Vec3 => [p[0], p[1], s * p[2]];
   for (let i = 1; i + 1 < pts.length; i++) {
     const [a, b, c] = [at3(pts[0]!), at3(pts[i]!), at3(pts[i + 1]!)];
@@ -252,7 +252,7 @@ function fan(m: MeshBuilder, material: string, pts: readonly Vec3[], s: number):
  * The wall between half sections, both sides: `rings[k]` at station `xs[k]`, listed from the
  * crown outward and down, so it faces out; `flip` turns it inward (a lining).
  */
-function wall(t: Steam, material: string | ((i: number, k: number) => string), xs: readonly number[], rings: readonly Pt[][], flip = false): void {
+export function wall(t: Steam, material: string | ((i: number, k: number) => string), xs: readonly number[], rings: readonly Pt[][], flip = false): void {
   for (let k = 0; k + 1 < xs.length; k++) for (let i = 0; i + 1 < rings[k]!.length; i++) {
     const P = (kk: number, ii: number): Vec3 => [t.X(xs[kk]!), rings[kk]![ii]![1], rings[kk]![ii]![0]];
     const name = typeof material === "string" ? material : material(i, k);
@@ -390,7 +390,7 @@ function valance(t: Steam, l: A4Livery): void {
 // --- fittings --------------------------------------------------------------------------------
 
 /** Lettering on side s: `text` centred at source x, its foot at y, on the plane or skin whose half width is `z(x, y)`. */
-function sideText(t: Steam, material: string, s: number, text: string, x: number, y: number, h: number, z: (x: number, y: number) => number, o: { w?: number; gap?: number; stroke?: number } = {}): void {
+export function sideText(t: Steam, material: string, s: number, text: string, x: number, y: number, h: number, z: (x: number, y: number) => number, o: { w?: number; gap?: number; stroke?: number } = {}): void {
   const w = o.w ?? h * 0.6, gap = o.gap ?? h * 0.24;
   const width = strokeWidth(text, w, gap);
   const u0 = t.X(x) + (s > 0 ? -width / 2 : width / 2);
@@ -405,7 +405,7 @@ function frontText(t: Steam, material: string, text: string, z: number, y: numbe
 }
 
 /** A flat strip on both sides following the skin: from (xa, y) to (xb, y) points, `w` wide. */
-function sideStrip(t: Steam, material: string, s: number, pts: readonly Pt[], w: number, z: (x: number, y: number) => number, closed = false): void {
+export function sideStrip(t: Steam, material: string, s: number, pts: readonly Pt[], w: number, z: (x: number, y: number) => number, closed = false): void {
   const n = pts.length;
   for (let i = 0; i < (closed ? n : n - 1); i++) {
     const [a, b] = [pts[i]!, pts[(i + 1) % n]!];

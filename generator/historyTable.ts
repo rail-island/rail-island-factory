@@ -760,6 +760,9 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-lms-black-five": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest models should look like their photographs: rebuild it with its tapered boiler, Belpaire firebox, steam pipes, side-window cab and turned-in tender." },
   ],
+  "proc-vehicle-lms-coronation": [
+    { date: "2026-12-26", kind: "created", by: "Claude Opus 5.6", prompt: "Add the LMS Coronation class, Stanier's streamlined express locomotive." },
+  ],
   "proc-vehicle-lner-a3": [
     { date: "2026-12-22", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trains should look like their photographs: rebuild it with its own boiler, cab, running gear and tender." },
   ],
