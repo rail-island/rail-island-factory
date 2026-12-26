@@ -28,6 +28,7 @@ the same JS models and trees on demand ([../site/catalog-site.md](../site/catalo
 | `export/props.meta.json` | the same per prop the game's structures place, under `props`, each with `prop: { far, bounds }` ([props.md](props.md)) |
 | `export/characters.meta.json` | the same per character the game's walk mode moves (the avatar), under `characters`, each with `character: { height, bounds, clips, facing, seat }` ([characters.md](characters.md)) |
 | `export/woods.js` | every woods type and every tree species in one standalone module, what the game plants its forests with ([woods.md](woods.md)) |
+| `export/tree-cards.js` | every tree species' leaf cards and the twigs on them, in one standalone module ([leaf-cards.md](leaf-cards.md)) |
 | `export/woods.meta.json` | every woods type and every tree species, for the game to import ([woods.md](woods.md)) |
 | `export/sets/<set>.meta.json`, `export/sets/<set>.js`, `<set>.d.ts`, `pins.json` | every set's ids, order, default and aliases, a landed set's definitions in one standalone module with its declarations, and the landed sets' pins ([sets.md](sets.md)) |
 | `export/text/<code>.json` | every exported text in each of the game's 14 languages ([text.md](text.md)) |

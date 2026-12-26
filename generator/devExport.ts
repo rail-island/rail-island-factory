@@ -7,6 +7,7 @@
 //                        every thumbnail in the browser (src/devMeasure.ts)
 //   /js/<id>.js          the design's JS model, bundled when first asked for
 //   /js-max/<id>.js      a vehicle's max model, bundled when first asked for
+//   /tree-cards.js       the trees' leaf cards, bundled when first asked for
 //   /tree/<id>.json      the design's source tree, built when asked for
 //   /refs/<id>/<name>    the design's source images, straight from assets/
 //   /surfaces.meta.json  the named surfaces, as the build writes them
@@ -20,6 +21,7 @@ import { catalogRecord, isSideViewCategory, listedEntry, metaEntry, REFS_DIR, ty
 import { BUILDINGS, DESIGNS, VILLAGE_DESIGNS, catalogFields, designReferenceFiles, designSource, designTree } from "./generate.ts";
 import { bundleDesign } from "./jsModel.ts";
 import { bundleMax, maxFields } from "./maxModels.ts";
+import { bundleTreeCards, cardFields } from "./treeCardsExport.ts";
 import { catalogOpenttd } from "./openttd.ts";
 import fs from "node:fs";
 import path from "node:path";
@@ -39,7 +41,7 @@ export function devCatalog(): ModelCatalog {
       const references = designReferenceFiles(design).map(({ name, file }) => ({ name, url: `${REFS_DIR}/${design.id}/${name}`, bytes: fs.statSync(file).size }));
       const building = BUILDINGS.includes(design) || VILLAGE_DESIGNS.includes(design);
       const record = catalogRecord(listedEntry(metaEntry(design, fields, null, side), design, building), zero, references, catalogOpenttd(design, fields));
-      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true as const } : {}), ...(design.buildMax ? { maxDetail: true as const } : {}), ...maxFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true as const } : {}), pending: true as const };
+      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true as const } : {}), ...(design.buildMax ? { maxDetail: true as const } : {}), ...maxFields(design.id), ...cardFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true as const } : {}), pending: true as const };
     }),
   };
 }
@@ -52,6 +54,9 @@ export async function devJs(id: string): Promise<string | null> {
 
 /** The vehicle's max model (export/js-max/<id>.js), or null for a design without one. */
 export const devMaxJs = (id: string): Promise<string | null> => bundleMax(id);
+
+/** The trees' leaf cards (export/tree-cards.js). */
+export const devTreeCards = (): Promise<string> => bundleTreeCards();
 
 /** The design's source tree file (export/tree/<id>.json), or null for an unknown id or one without a tree. */
 export function devTree(id: string): string | null {

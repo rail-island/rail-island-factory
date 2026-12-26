@@ -135,6 +135,8 @@ const OAK_STYLE: BroadleafStyle = {
   massSides: 6,
   coarseCrown: { scale: [3.5, 2.7, 3.5], y: 5.6 },
 };
+/** The layout and style the oak is drawn from, for its leaf cards (treeCards.ts). */
+export const oakPlan = (o: OakOptions) => ({ plan: layout(o), style: OAK_STYLE });
 export function oakParts(detail: "max" | "high" | "low" | "coarse", options: Partial<OakOptions> = {}): Parts {
   const o = { ...DEFAULT_OAK, ...options };
   if (!Number.isFinite(o.seed) || ![o.width, o.height, o.spread, o.density].every((v) => Number.isFinite(v) && v > 0))

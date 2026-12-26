@@ -230,6 +230,13 @@ site's model page offers *Coarse (distant forest)* and *Max detail* beside full 
 low ([../site/catalog-site.md](../site/catalog-site.md)): they build the JS model's
 `buildCoarse` and `buildMax`.
 
+## Leaf cards
+
+Beside the four solid levels, every species but the dead tree can have its foliage drawn
+as textured cards over the `high` trunk: an experiment, exported apart from the designs in
+`tree-cards.js` ([leaf-cards.md](leaf-cards.md)). A change of a species' layout or palette
+changes its cards with it, so look at them too.
+
 ## Budgets and tests
 
 For new or reworked trees, follow the [tree authoring skill](../../.agents/skills/tree/SKILL.md):

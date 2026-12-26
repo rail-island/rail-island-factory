@@ -67,7 +67,7 @@ Keep Max separate from the default tree used by forests.
   boughs, visible forks, and foliage shapes appropriate to that species. Where
   the crown forms clumps, leave some daylight between them and attach them to
   branches. Shade exposed foliage lighter and inner foliage darker with vertex
-  colours. Keep foliage untextured and opaque; thin leaves or fronds can be
+  colours. Keep the solid levels' foliage untextured and opaque; thin leaves or fronds can be
   double-sided without duplicating backfaces.
 - Low detail preserves the seed's main branch layout, crown masses and colours.
   Coarse uses closed, outward-wound convex solids, never billboards or alpha
@@ -79,6 +79,10 @@ Keep Max separate from the default tree used by forests.
   conventions when maintaining older species.
 - Max detail refines visible species features within the selected tree's
   envelope. Extra hidden triangles alone do not improve the model.
+- Textured foliage lives only in the leaf cards (`generator/treeCards.ts`,
+  `docs/models/leaf-cards.md`), an experiment beside the solid levels. They follow the
+  species' layout by themselves; a new species also needs a row in `LOOKS`, and a changed
+  one a look at its cards.
 - Register species builders and parameters in `generator/trees.ts`. Named
   builders must be exported for standalone bundling. Keep the game module's `buildTree`
   (`woods.js`, `generator/woodsExport.ts`) default call compatible when changing its

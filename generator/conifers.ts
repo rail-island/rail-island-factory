@@ -237,6 +237,8 @@ const LAYOUTS: Record<ConiferSpecies, (o: BroadleafOptions) => Layout> = {
 };
 
 export const isConifer = (species: string): species is ConiferSpecies => (CONIFER_SPECIES as readonly string[]).includes(species);
+/** The layout and style a species is drawn from, for its leaf cards (treeCards.ts). */
+export const coniferPlan = (species: ConiferSpecies, o: BroadleafOptions) => ({ plan: LAYOUTS[species](o), style: STYLES[species] });
 export function coniferParts(species: ConiferSpecies, detail: "max" | "high" | "low" | "coarse", options: Partial<BroadleafOptions> = {}): Parts {
   const o = { ...DEFAULT_CONIFER, ...options };
   if (!Number.isFinite(o.seed) || ![o.width, o.height, o.spread, o.density].every((v) => Number.isFinite(v) && v > 0))

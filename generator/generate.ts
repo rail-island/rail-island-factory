@@ -16,6 +16,7 @@
 //   export/village.meta.json        the village houses' catalog entries, likewise
 //   export/vehicles.meta.json       the vehicles' catalog entries, likewise
 //   export/woods.js                 every woods type and tree species in one module (woodsExport.ts)
+//   export/tree-cards.js            every tree species' leaf cards in one module (treeCardsExport.ts)
 //   export/woods.meta.json          the woods types and the tree species, for the game
 //   export/sets/<set>.meta.json     every set's ids, order, default, aliases (sets/setsExport.ts)
 //   export/sets/<set>.js            a landed set's definitions in one module, for the game
@@ -43,6 +44,7 @@
 //
 //   pnpm build:models
 import { generateMaxModels, maxFields } from "./maxModels.ts";
+import { cardFields, generateTreeCards } from "./treeCardsExport.ts";
 import { airframeField } from "./airframeKinds.ts";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -988,6 +990,8 @@ export async function buildExport(
   fs.writeFileSync(path.join(dir, CHARACTERS_META_FILE), `${JSON.stringify(exportCharacterMeta(chosen(CHARACTER_DESIGNS), bounds), null, 2)}\n`);
   // the woods types and the tree species they draw from (woodsExport.ts); only a whole export has them
   if (designs.length === DESIGNS.size) await generateWoods(dir);
+  // the trees' leaf cards (treeCardsExport.ts), beside the models rather than in them
+  if (designs.length === DESIGNS.size) await generateTreeCards(dir);
   // the road and rail vehicles' link-preview cards (cards.ts): a three-quarter view for the site's pages
   if (designs.length === DESIGNS.size) {
     const wanted = models.filter((m) => m.side && !isDraft(m.id)).map((m) => ({ id: m.id, key: m.key }));
@@ -1054,7 +1058,7 @@ export async function buildExport(
         jsHash: crypto.createHash("sha256").update(jsText).digest("hex").slice(0, 16),
         thumbBytes: built.thumb ? fs.statSync(built.thumb).size : 0,
       }, refs.get(design.id), catalogOpenttd(design, catalogFields(design)));
-      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...(design.buildMax ? { maxDetail: true } : {}), ...maxFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
+      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...(design.buildMax ? { maxDetail: true } : {}), ...maxFields(design.id), ...cardFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
     }),
   };
   // every vehicle, landmark and draught animal carries a rail-token price (docs/models/token-prices.md)
