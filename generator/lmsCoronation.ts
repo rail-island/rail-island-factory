@@ -217,8 +217,8 @@ function casing(t: Steam): void {
     const bead = xs.filter((x) => x >= gone - 1e-9);
     for (let i = 0; i + 1 < bead.length; i++) {
       const [a, b] = [bead[i]!, bead[i + 1]!];
-      const e = (x: number): Vec3 => [t.X(x), at(CORONATION_SKIRT, x) + 0.005, sideHalf(x) + 0.004];
-      for (const s of [-1, 1]) m.rod("trim", [e(a)[0], e(a)[1], s * e(a)[2]], [e(b)[0], e(b)[1], s * e(b)[2]], 0.017, 5, i === 0 || i + 2 === bead.length);
+      const e = (x: number): Vec3 => [t.X(x), at(CORONATION_SKIRT, x) + 0.005, sideHalf(x) + 0.001];
+      for (const s of [-1, 1]) m.rod("trim", [e(a)[0], e(a)[1], s * e(a)[2]], [e(b)[0], e(b)[1], s * e(b)[2]], 0.017, 6, i === 0 || i + 2 === bead.length);
     }
     // the raised panel over the cylinder
     for (const s of [-1, 1]) t.sideBox("paint", s, 2.45, 4.0, 1.28, 1.76, 1.385, 1.402);
@@ -545,8 +545,8 @@ function tenderBody(t: Steam): void {
     for (const s of [-1, 1]) {
       const q = ([[T0, a], [SHEET, a], [SHEET, b], [T0, b]] as Array<[number, Pt]>).map(([x, p]): Vec3 => [t.X(x), p[1], s * p[0]]);
       m.facets("paint", [q[0]!, q[1]!, q[2]!, q[0]!, q[2]!, q[3]!], [0, 1, -s * 0.2]);
-      m.rod("trim", [t.X(T0 + 0.01), 1.29, s * (T_HALF + 0.004)], [t.X(6.99), 1.29, s * (T_HALF + 0.004)], 0.014, 5);
-      m.rod("trim", [t.X(T0 + 0.01), T_FOOT, s * (T_HALF + 0.002)], [t.X(6.99), T_FOOT, s * (T_HALF + 0.002)], 0.016, 5);
+      m.rod("trim", [t.X(T0 + 0.01), 1.29, s * (T_HALF + 0.004)], [t.X(6.99), 1.29, s * (T_HALF + 0.004)], 0.014, 6);
+      m.rod("trim", [t.X(T0 + 0.01), T_FOOT, s * (T_HALF + 0.002)], [t.X(6.99), T_FOOT, s * (T_HALF + 0.002)], 0.016, 6);
       // the long rail beside the cab's entrance
       m.rod("trim", [t.X(0.26), 1.36, s * (T_HALF + 0.06)], [t.X(0.26), 2.78, s * (T_HALF + 0.06)], 0.018, 6);
       for (const y of [1.38, 2.76]) m.rod("trim", [t.X(0.26), y, s * (T_HALF - 0.01)], [t.X(0.26), y, s * (T_HALF + 0.06)], 0.013, 5);
