@@ -196,6 +196,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: CB&Q Pioneer Zephyr observation car 20180808.jpg", url: "https://commons.wikimedia.org/wiki/File:CB%26Q_Pioneer_Zephyr_observation_car_20180808.jpg" },
   ],
   "proc-vehicle-prague-metro-m1": [{ title: "Wikipedia (cs): Souprava metra M1", url: "https://cs.wikipedia.org/wiki/Souprava_metra_M1" }, { title: "Wikimedia Commons: Siemens M1 in Prague", url: "https://commons.wikimedia.org/wiki/Category:Siemens_M1_in_Prague" }],
+  "proc-vehicle-ge-v8": [
+    { title: "Wikipedia (pt): GE 2-C+C-2", url: "https://pt.wikipedia.org/wiki/GE_2-C%2BC-2" },
+    { title: "Wikipedia: GE 2-C+C-2", url: "https://en.wikipedia.org/wiki/GE_2-C%2BC-2" },
+    { title: "Wikimedia Commons: GE 2-C+C-2 locomotives", url: "https://commons.wikimedia.org/wiki/Category:GE_2-C%2BC-2_locomotives" },
+  ],
   "proc-vehicle-prr-gg1": [
     { title: "Wikipedia: Pennsylvania Railroad class GG1", url: "https://en.wikipedia.org/wiki/Pennsylvania_Railroad_class_GG1" },
   ],

@@ -1,0 +1,54 @@
+# GE 2-C+C-2 V8
+
+**Covers** - the GE 2-C+C-2 "V8" 3 kV electric locomotive of Brazil (`proc-vehicle-ge-v8`): references, published figures, the nose, the body and the running gear, the two liveries, the game properties, what still differs, and the tests.
+**Code** - `generator/geV8.ts`, `generator/geV8Nose.ts` (the cab end and the buffer beam), `generator/emdF7Nose.ts` (painting on a depth-map nose), `generator/carbodyKit.ts`, `test/geV8.test.ts`, `assets/ge-v8-paulista/`
+**See also** - [recognisable-trains.md](recognisable-trains.md) (its features and measurements), [us-carbodies.md](us-carbodies.md) (the F7, whose nose technique it uses, and the GG1, its contemporary), [vehicles.md](vehicles.md), [lod.md](lod.md), [the source notes](../../assets/ge-v8-paulista/SOURCES.md)
+
+## The design
+
+General Electric built 37 of these locomotives for Brazil on the pattern of the New Haven's EP-4: 22 for the
+Companhia Paulista de Estradas de Ferro (from 1940, nicknamed V8) and 15 for the Central do Brasil. The Paulista
+engines passed to FEPASA and the last ran in 1998. The model is a requested model and starts in the Inbox (on
+neither `catalogModels.json` nor `draftModels.json`).
+
+## Published figures
+
+23.101 m long, 3.010 m wide, 4.343 m high, 1,168 mm drivers, 914 mm guiding wheels, 165 t, 3,817 hp, 145 km/h,
+1,600 mm gauge (drawn, like every rail vehicle, on the game's standard track). Game properties:
+`{ weight: 165, power: 2846, maxspeed: 145 }` for both liveries.
+
+## How it is drawn
+
+- **Two alike ends.** The nose, beam, coupler and half of the running gear are drawn at +x and turned about for the
+  other end (`MeshCore.turned`); the side's fittings are mirrored about the middle.
+- **The nose** (`geV8Nose.ts`) is a depth map seen from the front, `v8Depth(z, y)`: the bulb and the cab behind it
+  blended into each other and closed onto the body's section 2.6 m behind the tip. Paint is given as outlines in
+  (z, y) and cut along the drawn facets by the F7's `paintNose`, so a stripe runs round the nose at one height.
+- **The fairing** on the centre line is a raked arch pushed back into the crown; the door, its louvres, the lamps and
+  the emblem lie on its face (`onFairing`), and the stripes run across it and round its cheeks.
+- **The body** between the noses is a flat carbody of `carbodyKit.ts`; the stripes, the light field, the louvres and
+  the doors are laid on its wall.
+- **Running gear**: on each half the three drivers' frame and the guiding truck are two bogie nodes.
+- **Roof**: two pantographs, the rear one raised to the game's contact wire.
+
+## Liveries
+
+The `livery` parameter:
+
+- `paulista` ("Paulista", the Companhia Paulista's, the default): 371 as preserved - blue, a white stripe, the light field and
+  sill between the cabs, the CP emblem in a white diamond on the door; diamond pantographs.
+- `fepasa` ("FEPASA"): 6387 as preserved - red, four light stripes round each nose ending on a slant, the black
+  foot, the FEPASA mark and name; single-arm pantographs.
+
+## What still differs
+
+The axle spacing is estimated (no drawing was found); the brake gear, sand pipes and roof wiring are simplified; the
+Paulista monogram is reduced to its strokes; 371 carries single-arm pantographs today, the model the original
+diamonds. The tail lamps stand where the engine of 1940 had its marker lamps. FEPASA's later white livery, the
+liveries of 1940 and those of the Central do Brasil are not drawn.
+
+## Tests
+
+`test/geV8.test.ts`: the figures and liveries, both liveries at 23.101 m within the 3.1 m gauge and the
+16,000-triangle cap, the pantograph at the contact wire, the wheels on the rail, no coplanar faces, the distant
+model's budget, both ends alike, four bogies, and each livery's own paint.
