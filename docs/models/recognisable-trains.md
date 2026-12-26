@@ -299,6 +299,9 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 - **Differs**: the piping is thinned out; the front has no coupler on `commodore`, whose cab and tender are guessed; `j1c` is 5296's engine renumbered.
 - **5344 unstreamlined** (`j1e`): disc drivers with a ring of round holes, a plain straight stack, the running board stepped up
   only behind the middle of the boiler, the long tender. `commodore` carries its name on the skirt over the drivers.
+- **J-3a** (`j3a`, `j3late`): two low wide domes with rounded shoulders, cast drivers with a ring of oval openings, the
+  lead truck longer. `j3a` has a second small stack ahead of the first, an unbroken bright board, white tyres and a tall
+  smooth tender on six-wheel trucks; `j3late` the feedwater heater's box ahead of the stack, the raised board, the long tender.
 
 ## nyc-hudson
 

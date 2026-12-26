@@ -182,6 +182,11 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "New York Central System Historical Society: 4-6-4 #5344 at Buffalo, NY, 1953", url: "https://nycshs.omeka.net/items/show/159206" },
     { title: "New York Central System Historical Society: 4-6-4 #5344 streamlined as Commodore Vanderbilt, 1934", url: "https://nycshs.omeka.net/items/show/118740" },
     { title: "Richard Leonard's New York Central Collection: 5344, the second streamlining", url: "https://railarchive.net/nyccollection/nyc5344_js.htm" },
+    { title: "Richard Leonard's New York Central Collection: J-3a 5405, builder's photograph", url: "https://railarchive.net/nyccollection/nyc5405.htm" },
+    { title: "Richard Leonard's New York Central Collection: J-3a 5424 with its first tender", url: "https://railarchive.net/nyccollection/nyc5424_wk.htm" },
+    { title: "Richard Leonard's New York Central Collection: J-3a 5439 in 1954", url: "https://railarchive.net/nyccollection/nyc5439.htm" },
+    { title: "New York Central System Historical Society: 4-6-4 #5405, builder's photograph, 1937", url: "https://nycshs.omeka.net/items/show/204635" },
+    { title: "New York Central System Historical Society: 4-6-4 #5444", url: "https://nycshs.omeka.net/items/show/160173" },
   ],
   "proc-vehicle-nyc-r160": [
     { title: "Wikipedia: R160 (New York City Subway car)", url: "https://en.wikipedia.org/wiki/R160_(New_York_City_Subway_car)" },

@@ -11,7 +11,7 @@
 | `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 6,700 |
 | `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
 | `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
-| `proc-vehicle-nyc-hudson-j1` | NYC J-1 Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `j1c`, `j1e`, `commodore`) | 15,300 / 5,200 (`j1c`, `j1e` 7,700) |
+| `proc-vehicle-nyc-hudson-j1` | NYC J-1 / J-3a Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `j1c`, `j1e`, `commodore`, `j3a`, `j3late`) | 15,300 / 5,200 (`j1c`, `j1e`, `j3late` 7,700; `j3a` 6,000) |
 | `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
 
 Each is a `LocoSpec` drawn by `buildLoco` (steamLoco.ts) in source x from the front coupler
@@ -50,7 +50,7 @@ box), the bell, the railroad's name on the tender sides.
   the dark blue NEW YORK CENTRAL SYSTEM herald on the shroud; number 5453 over a dark line on the cab sides.
 - **J-1 Hudson** - `j1b`: 5249 as delivered in 1927, near black with a graphite smokebox, white tyres, white lines along
   the running board, under the cab and round the tender; `j1d`: 5296 after the war, without them; `j1c`: 5272, the same with the long tender; `j1e`: 5344 without its casing; `commodore`: 5344 in
-  gunmetal with bright beading and the NEW YORK CENTRAL LINES oval. The version also chooses the body.
+  gunmetal with bright beading and the NEW YORK CENTRAL LINES oval. `j3a`: 5405 as delivered, black with white tyres and a bright board edge; `j3late`: 5444, all black. The version also chooses the body.
 - **4-4-0** - both replicas have a dark Russian iron (blue-grey) boiler jacket with brass bands, a
   black smokebox and stack, brass-cased cylinders and steam chests, a brass steam dome and red drivers.
   `jupiter`: blue cab, sand dome (with 60), headlamp box, bracket, cowcatcher and tender, with red
@@ -115,6 +115,10 @@ to its axles (`assets/nyc-hudson-j1/SOURCES.md`, "Measurements"). Features: [rec
   and 190 t loaded. Drawn from the builder's side photograph of a Niagara with the same tender; the engine is `j1d`'s, renumbered.
 - **`j1e`** - 5344 between 1945, when its second casing came off, and 1953, also with the PT tender. `j1d`'s body with Scullin
   disc drivers (`discOpenings`), a straight stack and the raised board and reservoir further back (`HUDSON_J1_STEP`).
+- **`j3a` and `j3late`** - the plain J-3a on the same boiler, front and cab, with its own axles (`HUDSON_J3_AXLES`),
+  drums for domes and pierced cast drivers (`BOXPOK`). `j3a` is 5405 as delivered in 1937, with its own twelve-wheeled
+  tender (`j3TenderSpec`, nycPtTender.ts); `j3late` is 5444 after the war, with the PT tender. 163 t and 3,500 kW, as the
+  streamlined J-3a, which stays a design of its own.
 - **Distant model** - the kit's adapter (152 triangles), the casing as volumes (182).
 
 ## The 4-4-0's shape

@@ -1,6 +1,7 @@
 // The New York Central's long "PT" tender of 1943 - 1946: a four-wheel truck and five axles in one rigid cast
 // bed, fourteen wheels, 46 tons of coal and 18,000 gallons. Built for the Niagaras and the J-3a, it was given to
 // some J-1 Hudsons after the war, 5272 among them. The engine is nycHudsonJ1.ts.
+// The J-3a's own tender of 1937 has the same tank, upright to its foot, on two six-wheel trucks (`j3TenderSpec`).
 //
 // Source x in metres from the drawbar face behind the engine. Every length is read from the builder's side
 // photograph of Niagara 6008 (36.25 px/m by its 97 ft 2.5 in over all axles; assets/nyc-hudson-j1/SOURCES.md,
@@ -15,7 +16,7 @@ import { mirrored, type Pt, type Steam } from "./steamParts.ts";
 import { steamLocoLod } from "./lodSteam.ts";
 import { boss, face, ribbon } from "./upBigBoyParts.ts";
 import { knuckleCoupler } from "./usHoodKit.ts";
-import { at, pipeRun, sideText } from "./nycHudsonJ1.ts";
+import { at, pipeRun, sideText, sixWheelTruck } from "./nycHudsonJ1.ts";
 
 export const PT_LENGTH = 13.5;
 /** The truck's two axles, then the bed's five, 52 in apart. */
@@ -29,15 +30,18 @@ const SIDE = 1.52, DECK = 3.5, EDGE = 4.14, TOP = 4.46;
 /** The tank's half section below the shoulder, drawn in over the wheels. */
 const LOWER: Pt[] = [[1.18, 1.3], [1.33, 1.5], [1.45, 1.85], [SIDE, 2.35], [SIDE, 3.42]];
 const SHOULDER: Pt[] = [[1.48, 3.7], [1.34, 3.95], [1.14, EDGE]];
+/** The J-3a tender's, upright down to the sill. */
+const UPRIGHT: Pt[] = [[1.42, 1.305], [SIDE, 1.36], [SIDE, 1.85], [SIDE, 2.35], [SIDE, 3.42]];
 /** The open bunker: flat over its edges. */
-const BUNKER: Pt[] = [...LOWER, ...SHOULDER, [0.8, EDGE], [0.4, EDGE], [0, EDGE]];
+const bunker = (lower: readonly Pt[]): Pt[] => [...lower, ...SHOULDER, [0.8, EDGE], [0.4, EDGE], [0, EDGE]];
 /** The closed part behind it, its crown at `top`. */
-const closed = (top: number): Pt[] => [...LOWER, ...([...SHOULDER, [0.8, 4.33], [0.4, 4.43], [0, TOP]] as Pt[]).map((p): Pt => [p[0], 3.42 + ((p[1] - 3.42) * (top - 3.42)) / (TOP - 3.42)])];
+const closedOn = (lower: readonly Pt[]) => (top: number): Pt[] => [...lower, ...([...SHOULDER, [0.8, 4.33], [0.4, 4.43], [0, TOP]] as Pt[]).map((p): Pt => [p[0], 3.42 + ((p[1] - 3.42) * (top - 3.42)) / (TOP - 3.42)])];
 /** The crown behind the coal: level, then rounding down to the water deck. */
 export const PT_CROWN: readonly Pt[] = [[CAP, TOP], [10.35, 4.44], [10.75, 4.36], [11.05, 4.2], [11.27, 3.98], [11.42, 3.72], [11.48, DECK], [B, DECK]];
 
-function tank(t: Steam): void {
+function tank(t: Steam, lower: readonly Pt[]): void {
   const m = t.m;
+  const BUNKER = bunker(lower), closed = closedOn(lower);
   m.scope("tank", () => {
     const front = BUNKER.map((p): Pt => [p[0], Math.min(p[1], 3.6)]);
     m.sweep("paint", "x", mirrored(BUNKER), t.X(CORNER), mirrored(front), t.X(A), false);
@@ -46,7 +50,7 @@ function tank(t: Steam): void {
       const [a, b] = [PT_CROWN[i]!, PT_CROWN[i + 1]!];
       m.sweep("paint", "x", mirrored(closed(b[1])), t.X(b[0]), mirrored(closed(a[1])), t.X(a[0]), false);
     }
-    face(m, "paint", mirrored([...LOWER, [1.48, 3.6], [0, 3.6]]).map((p): Vec3 => [t.X(A), p[1], p[0]]), [1, 0, 0]);
+    face(m, "paint", mirrored([...lower, [1.48, 3.6], [0, 3.6]]).map((p): Vec3 => [t.X(A), p[1], p[0]]), [1, 0, 0]);
     face(m, "black", mirrored(closed(TOP)).map((p): Vec3 => [t.X(CAP), p[1], p[0]]), [1, 0, 0]);
     face(m, "paint", mirrored(closed(DECK)).map((p): Vec3 => [t.X(B), p[1], p[0]]), [-1, 0, 0]);
   });
@@ -77,7 +81,7 @@ function tank(t: Steam): void {
   });
 }
 
-function ends(t: Steam): void {
+function ends(t: Steam, tucked: boolean): void {
   const m = t.m;
   m.scope("tender front", () => {
     t.box("recess", A - 0.012, A - 0.002, 1.55, 3.4, -0.95, 0.95);
@@ -105,7 +109,8 @@ function ends(t: Steam): void {
   });
   m.scope("sill", () => {
     t.box("frame", 0.6, B - 0.2, 1.06, 1.32, -1.1, 1.1);
-    for (const s of [-1, 1]) {
+    // seen only under the drawn-in tank
+    if (tucked) for (const s of [-1, 1]) {
       // the ledge under the tank and the pipe along it, the two light lines of the photograph
       t.sideBox("black", s, A + 0.05, B - 0.3, 1.2, 1.26, 1.05, 1.42);
       t.sideBox("cover", s, A + 0.05, B - 0.3, 1.262, 1.285, 1.36, 1.43);
@@ -163,14 +168,34 @@ export function ptTenderSpec(palette: Record<string, MaterialSpec>): LocoSpec {
     drawOnTruckFrame: truck,
     gear: { wheels: PT_AXLES.map((x) => ({ x, d: WHEEL, spokes: 0 })), engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel" },
     lamps: { front: [], rear: [[B + 0.02, 3.2, 0]] },
-    extras: (t) => { tank(t); ends(t); },
+    extras: (t) => { tank(t, LOWER); ends(t, true); },
+  };
+}
+
+/** The J-3a's own tender: its axles as on the streamlined one's (assets/nyc-hudson/SOURCES.md). */
+export const J3_TENDER_AXLES = [1.94, 3.64, 5.34, 8.29, 9.99, 11.69] as const;
+export function j3TenderSpec(engine: Record<string, MaterialSpec>): LocoSpec {
+  // the plates' seams are painted over, not lined like the engine
+  const palette = { ...engine, trim: { color: "#5a5f63", roughness: 0.6 } };
+  const [a, , c, d, , f] = J3_TENDER_AXLES;
+  return {
+    ...ptTenderSpec(palette),
+    title: "NYC J-3a tender",
+    bogies: [{ x0: a - 0.45, x1: c + 0.45, y: 0.6, own: true }, { x0: d - 0.45, x1: f + 0.45, y: 0.6, own: true }],
+    drawOnTruckFrame: sixWheelTruck(J3_TENDER_AXLES),
+    gear: { wheels: J3_TENDER_AXLES.map((x) => ({ x, d: 0.914, spokes: 0 })), engines: [], cylinderZ: 1.1, reference: 0, wheelMaterial: "wheel" },
+    extras: (t) => {
+      tank(t, UPRIGHT);
+      ends(t, false);
+      t.m.scope("underframe", () => { for (const s of [-1, 1]) t.cylX("cylinder", 5.95, 7.7, s * 0.85, 0.74, 0.2, 12); });
+    },
   };
 }
 
 /** The distant model: the bunker with its coal, the rounded cap, the lower water deck, the wheels. */
-export function ptTenderLod(palette: Record<string, MaterialSpec>, budget: number): MeshBuilder {
+export function ptTenderLod(spec: LocoSpec, budget: number): MeshBuilder {
   return steamLocoLod({
-    ...ptTenderSpec(palette),
+    ...spec,
     prisms: [
       { name: "bunker", x0: A, x1: CAP, half: [[1.2, 1.05], [SIDE, 2.2], [SIDE, 3.5], [1.14, EDGE]] },
       { name: "cap", x0: CAP, x1: 11.2, half: [[1.2, 1.05], [SIDE, 2.2], [SIDE, 3.5], [0.8, 4.4]] },

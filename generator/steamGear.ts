@@ -956,7 +956,8 @@ export class RunningGear {
         }
         m.facets(mat, face, [0, 0, s]);
         // the dark behind the openings, and the wheel's flat back
-        for (const [z, dir, dark, r] of [[Z.spoke0, 1, "coal", ri + 0.01], [Z.tyre0, -1, mat, R]] as const) {
+        // (a tyre with its own back keeps the disc's inside it, a step deeper)
+        for (const [z, dir, dark, r] of [[Z.spoke0, 1, "coal", ri + 0.01], [outer ? Z.tyre0 : Z.tyre0 + 0.012, -1, mat, outer ? R : ri + 0.015]] as const) {
           const back = ngon(n, r, -Math.PI / 2 + Math.PI / n, X, ay);
           const pts: Vec3[] = [];
           for (let k = 1; k + 1 < n; k++) for (const p of [back[0]!, back[k]!, back[k + 1]!]) pts.push([p[0], p[1], s * z]);

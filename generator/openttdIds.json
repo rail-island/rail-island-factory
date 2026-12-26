@@ -3874,6 +3874,16 @@
         "size": 5,
         "page": 2
       },
+      "proc-vehicle-nyc-hudson-j1?formation=J-3a with long tender": {
+        "id": 450,
+        "size": 5,
+        "page": 2
+      },
+      "proc-vehicle-nyc-hudson-j1?formation=J-3a with tender": {
+        "id": 445,
+        "size": 5,
+        "page": 2
+      },
       "proc-vehicle-nyc-hudson-j1?formation=with tender": {
         "id": 401,
         "size": 5,
@@ -3886,6 +3896,11 @@
       },
       "proc-vehicle-nyc-hudson-j1?unit=tender&version=j1c": {
         "id": 415,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-nyc-hudson-j1?unit=tender&version=j3a": {
+        "id": 441,
         "size": 4,
         "page": 2
       },
@@ -3906,6 +3921,16 @@
       },
       "proc-vehicle-nyc-hudson-j1?version=j1e": {
         "id": 424,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-nyc-hudson-j1?version=j3a": {
+        "id": 433,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-nyc-hudson-j1?version=j3late": {
+        "id": 437,
         "size": 4,
         "page": 2
       },

@@ -55,6 +55,14 @@ the engine wheelbase within 0.01 m. Source x from the coupler face, y from the r
   steps up at 8.2 and the reservoir lies 8.5 - 11.75, both to about 0.3 m; the stack a straight drum 0.67 across. The number of
   holes in the discs (8) is estimated; the rest of the body is 5296's.
 - **Commodore's name** - on 195191, side-on, 17.2 px/m: 5.1 m long, centred 6.9 m from the front, 0.17 m high.
+- **J-3a** - 5405's side elevation (750 px wide, looked at only), a projective map fitted to its axles with 7 ft between the
+  drivers and 40 ft 4 in over the engine: axles 2.21 / 4.57, 6.28 / 8.41 / 10.55, 12.64 / 14.5. On the centre line, drawn in
+  by about 6 % for its distance: small stack 2.55, stack 3.05, sand dome 5.16 - 7.04, steam dome 8.1 - 9.35, turret 10.3;
+  reservoir 8.4 - 11.2, board 2.69 (drawn at the J-1's 2.65). Known to about 0.1 m along, 0.05 m up.
+- **5444** - by eye on one three-quarter view: the raised board from 8.3, the reservoir 8.6 - 11.4 and the heater's pump, to
+  about 0.3 m. The heater's box is drawn from 5439. The number of openings in the drivers (12) is an estimate.
+- **J-3a's first tender** - the axles of the streamlined J-3a's (`assets/nyc-hudson/SOURCES.md`); the tank is the PT tender's
+  upright to its foot, after 5424's three-quarter view; its rear is guessed.
 - **Guessed** - the Commodore's cab, roof behind the stack and tender were drawn plain before the archive's pictures below were
   found, and are not remeasured on them; they show no number on its cab side, which the model keeps.
 
@@ -66,6 +74,12 @@ Copyright New York Central System Historical Society, looked at for shapes only,
 - **159206** - 5344 at Buffalo, 18 June 1953: disc drivers with round holes, stack, dome, stepped board, reservoir, the PT tender.
 - **164952** - 5344 unstreamlined from the right, undated. **188353** - as built, 5 May 1934, on spoked drivers.
 - **195191**, **118740** - the Commodore side-on and from the rear: its name on the skirt.
+
+- **204635**, **160173**, **205753** - J-3a 5405 as new from the front left, 5444 and 5405 after the war.
+
+Likewise only looked at, Richard Leonard's collection, https://railarchive.net/nyccollection/<page>.htm: **nyc5405** (builder's side
+elevation), **nyc5424_wk** (5424 with its first tender), **nyc5439** (1954: heater, raised board, PT tender). Its captions give the
+J-3a's 360,000 lb, 22.5 x 29 in cylinders and the later changes.
 
 History of 5344 (disc drivers from 1935, second casing 1939, casing off 1945, retired 1953): https://railarchive.net/nyccollection/nyc5344.htm
 and nyc5344_js.htm there.

@@ -1,9 +1,10 @@
 // What makes the J-1 Hudson and its streamlined 5344 recognisable (docs/models/recognisable-trains.md, "nyc-hudson-j1"),
 // each held where the photographs in assets/nyc-hudson-j1 show it.
 import { describe, expect, it } from "vitest";
-import { COMMODORE_ARCH, COMMODORE_PROFILE, HUDSON_J1_AXLES, HUDSON_J1_STEP } from "../generator/nycHudsonJ1";
+import { COMMODORE_ARCH, COMMODORE_PROFILE, HUDSON_J1_AXLES, HUDSON_J1_STEP, HUDSON_J3_AXLES } from "../generator/nycHudsonJ1";
 import { PT_AXLES, PT_CROWN, PT_LENGTH } from "../generator/nycPtTender";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
+import { findCoplanarOverlaps } from "../generator/coplanar";
 import { nycHudsonJ1, usSteamSpec } from "../generator/usSteam";
 
 const tris = (params: Record<string, string>) => { const { json, bin } = parseGlb(nycHudsonJ1(params).toGlb("j1") as never); return collectTriangles(json, bin); };
@@ -69,6 +70,42 @@ describe("5344 without its streamlining", () => {
   });
   it("pulls the fourteen-wheeled tender", () => {
     expect(usSteamSpec("proc-vehicle-nyc-hudson-j1", { unit: "tender", version: "j1e" }).gear.wheels).toHaveLength(7);
+  });
+});
+
+describe("the J-3a without streamlining", () => {
+  const spec = (version: string, unit = "locomotive") => usSteamSpec("proc-vehicle-nyc-hudson-j1", { version, unit });
+  it("stands on the J-1's wheelbase with a longer lead truck", () => {
+    const { lead, drivers, trailing } = HUDSON_J3_AXLES;
+    expect(drivers[2] - drivers[0]).toBeCloseTo(14 * 0.3048, 2);
+    expect(trailing[1] - lead[0]).toBeCloseTo(12.29, 2);
+    expect(lead[1] - lead[0]).toBeGreaterThan(HUDSON_J1_AXLES.lead[1] - HUDSON_J1_AXLES.lead[0] + 0.15);
+  });
+  it("runs on cast drivers with oval openings", () => {
+    for (const v of ["j3a", "j3late"]) expect(spec(v).gear.wheels.filter((w) => w.d > 2 && w.box && w.ovals)).toHaveLength(3);
+  });
+  it("has two domes with a gap between them", () => {
+    for (const version of ["j3a", "j3late"]) {
+      const t = tris({ version });
+      expect(covered(t, 5.7, 6.5, 4.45)).toBe(true);
+      expect(covered(t, 8.55, 8.9, 4.45)).toBe(true);
+      expect(covered(t, 7.2, 8.0, 4.35)).toBe(false);
+    }
+  });
+  it("has the second small stack and the straight board as delivered only", () => {
+    const small = (version: string) => tris({ version }).some((q) => q.p.every((p) => p[1]! > 4.4 && p[0]! < X(2.35) && p[0]! > X(2.62)));
+    expect(small("j3a")).toBe(true);
+    expect(small("j3late")).toBe(false);
+    const raised = (version: string) => tris({ version }).some((q) => q.material === "trim" && q.p.every((p) => p[1]! > 2.9 && p[1]! < 3.1));
+    expect(raised("j3a")).toBe(false);
+    expect(raised("j3late")).toBe(true);
+  });
+  it("pulls its own twelve-wheeled tender, later the fourteen-wheeled one", () => {
+    expect(spec("j3a", "tender").gear.wheels).toHaveLength(6);
+    expect(spec("j3late", "tender").gear.wheels).toHaveLength(7);
+  });
+  it("lays no wheel back on its tyre's", () => {
+    expect(findCoplanarOverlaps(nycHudsonJ1({ version: "j3a" }).toGlb("j1") as never)).toEqual([]);
   });
 });
 
