@@ -1126,6 +1126,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-lner-a3": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "brGreen" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-gwr-castle": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-lms-black-five": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-lms-coronation": loco(RAIL, { presets: presets({ unit: "tender" }, ...each("livery", "blue", "black", "duchess", "brBlue", "brGreen", "brMaroon", "lmsBlack", "blueGrey", "grey")), formations: [formation("with tender", {}, { unit: "tender" }), formation("6233 with tender", { livery: "duchess" }, { livery: "duchess", unit: "tender" })] }),
   "proc-vehicle-br-9f": loco(RAIL, { presets: presets({ unit: "tender" }, { livery: "eveningStar" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-rocket": loco(RAIL, { presets: presets({ unit: "tender" }, { version: "rebuilt" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-br-mk1-coach": pax(64, RAIL, { variants: [at({ unit: "bsk" }, { capacity: 24 })], presets: presets({ unit: "bsk" }, ...each("livery", "maroon", "southernGreen")) }),

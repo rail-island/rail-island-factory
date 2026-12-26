@@ -468,6 +468,7 @@
     "proc-vehicle-lisbon-remodelado": 752,
     "proc-vehicle-lm-68": 770,
     "proc-vehicle-lms-black-five": 264,
+    "proc-vehicle-lms-coronation": 912,
     "proc-vehicle-lner-a3": 262,
     "proc-vehicle-lner-a4": 261,
     "proc-vehicle-lockheed-constellation": 596,
@@ -3452,6 +3453,71 @@
       "proc-vehicle-lms-black-five?unit=tender": {
         "id": 8570,
         "size": 4
+      },
+      "proc-vehicle-lms-coronation?": {
+        "id": 385,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?formation=6233 with tender": {
+        "id": 417,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?formation=with tender": {
+        "id": 397,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=black": {
+        "id": 401,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=blue": {
+        "id": 393,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=blueGrey": {
+        "id": 429,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=brBlue": {
+        "id": 409,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=brGreen": {
+        "id": 413,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=brMaroon": {
+        "id": 421,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=duchess": {
+        "id": 405,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=grey": {
+        "id": 433,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=lmsBlack": {
+        "id": 425,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?unit=tender": {
+        "id": 389,
+        "size": 4,
+        "page": 2
       },
       "proc-vehicle-lner-a3?": {
         "id": 8534,
