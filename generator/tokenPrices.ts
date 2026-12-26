@@ -124,6 +124,7 @@ export const STRUCTURE_TOKEN_PRICES: Readonly<Record<string, Readonly<Record<str
   },
   dam: { concrete: 200, "concrete-lock": 300, weir: 100, "weir-lock": 200, stone: 400 },
   platform: { concrete: 100, canopy: 150, glass_shelters: 250, heritage: 300 },
+  metroStation: { tiled_hall: 100, colour_panels: 200, vaulted_hall: 250, glass_hall: 300, palace_hall: 400 },
   cityWall: { garden_wall: 100, palisade: 150, brick_town: 300, stone_medieval: 400 },
 };
 

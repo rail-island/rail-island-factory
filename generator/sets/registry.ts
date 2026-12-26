@@ -13,11 +13,11 @@
 // No node: imports: the site may import types from here.
 
 /** The collection kinds of the game (its Rewards.ts StructureKind). */
-export type StructureKind = "station" | "bridge" | "busStop" | "roadStation" | "cableCarStation" | "airport" | "port" | "dam" | "platform" | "cityWall";
+export type StructureKind = "station" | "bridge" | "busStop" | "roadStation" | "cableCarStation" | "airport" | "port" | "dam" | "platform" | "metroStation" | "cityWall";
 
 export type SetName =
   | "blockType" | "busStop" | "cableCarStation" | "port" | "airport" | "decoration" | "tunnelPortal"
-  | "railType" | "roadType" | "dam" | "station" | "roadStation" | "bridge" | "catenaryStyle" | "platform" | "cityWall"
+  | "railType" | "roadType" | "dam" | "station" | "roadStation" | "bridge" | "catenaryStyle" | "platform" | "metroStation" | "cityWall"
   | "cityStyle";
 
 /** One type of a set: the id saved maps store, its English name and description. */
@@ -418,6 +418,26 @@ export const SETS: readonly SetDef[] = [
         description: "A brick-paved platform under a timber canopy on cast-iron posts, with a dagger-board valance and hanging lamps." },
       { id: "glass_shelters", label: "Glass shelter platform",
         description: "A modern platform with glazed waiting shelters and tall lamps along its middle." },
+    ],
+  },
+  {
+    set: "metroStation",
+    collectible: "metroStation",
+    phase: 8,
+    landed: true,
+    defaultId: "tiled_hall",
+    retired: {},
+    types: [
+      { id: "tiled_hall", label: "Tiled Metro Station",
+        description: "A plain hall in white tiles with a coloured band, light strips and a stair with an iron arch on the street." },
+      { id: "colour_panels", label: "Coloured Panel Metro Station",
+        description: "Enamel panels in the line's colour, square columns and a coloured frame over the street entrance." },
+      { id: "vaulted_hall", label: "Vaulted Metro Station",
+        description: "One concrete vault over tracks and platforms, lit from behind its ledges, with an arched entrance." },
+      { id: "glass_hall", label: "Glass Metro Station",
+        description: "Back-lit glass walls in steel frames, rings of light and a glass pavilion on the street." },
+      { id: "palace_hall", label: "Palace Metro Station",
+        description: "Marble, gilded cornices, chandeliers and columns, with a stone portico on the street." },
     ],
   },
   {

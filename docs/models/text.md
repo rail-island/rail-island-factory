@@ -21,6 +21,7 @@ Every string the game shows from the factory, with its English where it is autho
 | `set.<set>.option.<id>`, `.desc` | a choice a type is composed of (a road's kind, width, surface, tram) |
 | `set.bridge.<type>.param.<name>`, `.<value>` | a bridge type's parameters (`TYPE_PARAMS` in `generator/sets/bridge.ts`) |
 | `set.cityWall.<type>.param.<name>`, `.<value>` | a city wall type's parameters (`TYPE_PARAMS` in `generator/sets/cityWall.ts`, [city-walls.md](city-walls.md)) |
+| `set.metroStation.<type>.param.<name>`, `.<value>` | a metro station type's parameters (`TYPE_PARAMS` in `generator/sets/metroStation.ts`, [metro-stations.md](metro-stations.md)) |
 | `woods.<name>`, `woods.<name>.param...` | a woods type's label and parameters |
 | `woods.variant.<key>` | a woods variant that keeps its old type name (`NAMED_WOODS_VARIANTS`) |
 | `species.<key>` | `SPECIES_LABELS` |

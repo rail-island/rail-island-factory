@@ -24,6 +24,7 @@ import { LINE_PREVIEW_ID } from "../cableCarLineIds.ts";
 import { MAST_PARAMS, PYLON_PARAMS, catenaryPreview, catenaryPreviewLod, pylonPreview, pylonPreviewLod } from "./props.ts";
 import { texturePreview, texturePreviewLod } from "./textures.ts";
 import { PLATFORM_PARAMS, platformPreview, platformPreviewLod } from "./platforms.ts";
+import { metroStationParams, metroStationPreview, metroStationPreviewLod } from "./metroStations.ts";
 import { BLOCK_PARAMS } from "./blockKit.ts";
 import { blockPreviewVillage, blockPreviewVillageLod } from "./blocksVillage.ts";
 import { blockPreviewCommercial, blockPreviewCommercialLod } from "./blocksCommercial.ts";
@@ -91,6 +92,8 @@ export const PREVIEW_FAMILIES: readonly PreviewFamily[] = [
   },
   // a platform's distant level keeps its deck and roofs swept along the curve, and both tracks
   { source: "previews/platforms.ts", designs: designs({ category: "Structures", group: "platform", prefix: "platform", build: platformPreview, buildLod: platformPreviewLod, params: PLATFORM_PARAMS, lodTriangles: 3000 }, typesOf("platform")) },
+  // a metro station cut open; its distant level keeps the shell, the decks and the columns
+  { source: "previews/metroStations.ts", designs: designs({ category: "Structures", group: "metroStation", prefix: "metro-station", build: metroStationPreview, buildLod: metroStationPreviewLod, params: metroStationParams, lodTriangles: 3000 }, typesOf("metroStation")) },
   {
     source: "previews/structures.ts",
     designs: [

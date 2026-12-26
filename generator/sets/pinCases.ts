@@ -21,6 +21,7 @@ import * as roadStation from "./roadStation.ts";
 import * as bridge from "./bridge.ts";
 import * as catenaryStyle from "./catenaryStyle.ts";
 import * as platform from "./platform.ts";
+import * as metroStation from "./metroStation.ts";
 import * as cityWall from "./cityWall.ts";
 import { pinHash } from "./pinHash.ts";
 
@@ -84,6 +85,7 @@ const WALL_RUN: cityWall.WallStation[] = Array.from({ length: 31 }, (_, i) => {
   const g = 6 + 1.8 * Math.sin(d / 9) + 0.04 * d;
   return { x: 10 + 30 * Math.sin(h), z: -5 + d * Math.cos(h * 0.5), ground: g, low: g - 0.35 };
 });
+const METRO_SITE: metroStation.MetroHallSite = { length: 60, halfWidth: 13, ceiling: 11.7, tracks: [-9, 9], platforms: [[-5, 5]] };
 const WALL_SITE: cityWall.WallSite = { x: 14, z: -6, ground: 7, low: 6.2, yaw: 0.9 };
 
 export type PinCase = { name: string; build: () => unknown };
@@ -225,6 +227,25 @@ export function setPinCases(): Record<string, PinCase[]> {
           return { build: platform.furnish(type, kind, length, width), walkways: platform.walkways(type, kind, length, width), exits: platform.exits(type, kind, length, width) };
         },
       })))),
+    ],
+    metroStation: [
+      { name: "types", build: () => [metroStation.TYPE_META, metroStation.TYPE_PARAMS] },
+      ...metroStation.TYPES.flatMap((type) => [
+        ...(["side", "island"] as const).map((kind) => ({
+          name: `${type}.${kind}`,
+          build: () => {
+            const width = metroStation.platformWidth(type, kind);
+            return [40, 120].map((length) => ({ build: metroStation.furnish(type, kind, length, width), walkways: metroStation.walkways(type, kind, length, width), exits: metroStation.exits(type, kind, length, width) }));
+          },
+        })),
+        { name: `${type}.hall`, build: () => metroStation.hall(type, METRO_SITE) },
+        { name: `${type}.entrance`, build: () => [metroStation.ENTRANCE.slim, metroStation.ENTRANCE.full].map((w) => metroStation.entrance(type, w)) },
+        // every other value of every parameter
+        { name: `${type}.params`, build: () => metroStation.TYPE_PARAMS[type]!.flatMap((p) => p.values.map((v) => {
+          const params = { [p.name]: v.value };
+          return [metroStation.furnish(type, "island", 40, 10, params), metroStation.hall(type, METRO_SITE, params), metroStation.entrance(type, metroStation.ENTRANCE.full, params)];
+        })) },
+      ]),
     ],
   };
 }

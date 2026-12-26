@@ -33,6 +33,7 @@ import { BLOCK_PARAM_TEXT, BLOCK_ZONE_TEXT, SETS } from "./sets/registry.ts";
 import { WOODS } from "./woods.ts";
 import * as bridgeSet from "./sets/bridge.ts";
 import * as cityWallSet from "./sets/cityWall.ts";
+import * as metroStationSet from "./sets/metroStation.ts";
 import { SPECIES } from "./trees.ts";
 import { COMMODITIES, type Commodity } from "./traffic.ts";
 import { writeIfChanged } from "./jsModel.ts";
@@ -158,6 +159,8 @@ export function exportedText(): Map<string, string> {
     if (s.set === "bridge") for (const t of s.types) paramText(out, `set.bridge.${t.id}`, bridgeSet.TYPE_PARAMS[t.id]);
     // a city wall type's parameters (sets/cityWall.ts TYPE_PARAMS)
     if (s.set === "cityWall") for (const t of s.types) paramText(out, `set.cityWall.${t.id}`, cityWallSet.TYPE_PARAMS[t.id]);
+    // a metro station type's parameters (sets/metroStation.ts TYPE_PARAMS)
+    if (s.set === "metroStation") for (const t of s.types) paramText(out, `set.metroStation.${t.id}`, metroStationSet.TYPE_PARAMS[t.id]);
     for (const g of s.groups ?? []) {
       out.set(`set.${s.set}.group.${g.id}`, g.label);
       if (g.description) out.set(`set.${s.set}.group.${g.id}.desc`, g.description);

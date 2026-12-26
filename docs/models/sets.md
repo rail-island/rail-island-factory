@@ -7,7 +7,7 @@ the per-set meta files and modules the export writes, and the tests that pin the
 **Code** - `generator/sets/registry.ts`, `generator/sets/setsExport.ts`, `generator/sets/<set>.ts`,
 `generator/sets/pinCases.ts`, `generator/sets/writePins.ts`,
 `test/sets.test.ts`, `test/setPins.test.ts`, `test/bridgeSet.test.ts`, `test/cityWall.test.ts`
-**See also** - [airfield.md](airfield.md), [bridges.md](bridges.md), [city-walls.md](city-walls.md), [cable-car-stations.md](cable-car-stations.md), [station-types.md](station-types.md), [platform-types.md](platform-types.md), [previews.md](previews.md), [props.md](props.md), [text.md](text.md), [export.md](export.md), [woods.md](woods.md), the game's
+**See also** - [airfield.md](airfield.md), [bridges.md](bridges.md), [city-walls.md](city-walls.md), [cable-car-stations.md](cable-car-stations.md), [station-types.md](station-types.md), [platform-types.md](platform-types.md), [metro-stations.md](metro-stations.md), [previews.md](previews.md), [props.md](props.md), [text.md](text.md), [export.md](export.md), [woods.md](woods.md), the game's
 `docs/tooling/factory-import.md` and `docs/architecture/sets.md`, the spec
 `../specs/2026-10-23-factory-structures-and-textures.md`
 
@@ -43,6 +43,7 @@ kept verbatim on save).
 | `bridge` | yes | 6 |
 | `catenaryStyle` | no | 7 |
 | `platform` | yes | 8 |
+| `metroStation` | yes | 8 |
 | `cityWall` | yes | 8 |
 
 ## Landed sets
@@ -73,6 +74,7 @@ A set's module holds what its types ARE, and the game keeps what fits them to a 
 | `bridge` | `TYPE_META`: the span policy (`maxSpan`, or none); `TYPE_PARAMS` (what a player picks per type) and `RETIRED_TYPES` / `storedBridge` (a merged type's old id and its parameters); `COLORS` (every box carries its `color`); the kit (path sampling and its deck frame, box, span, strut, wall and ribbon shapes, the deck section, piers, abutments) and one function per type, run per structural span over the path the game hands in (`pathFromPoints`, carrying the game's deck support height and overhead clearance), the cable types once over the whole path with shared towers (`cableTowerDistances`); `buildBridge(type, path, heightAt)`, the boundary pier style, `overheadMembers` and `overheadMemberEndpoints`, and the distant level `lowDetailBoxes`. Every box built from the terrain up is tagged `ground`. The types, kit and budgets: [bridges.md](bridges.md) | path planning, grade profiles, lanes, the deck geometry, the ground pier footprints, catenary fixings, merging the far level into chunks |
 | `catenaryStyle` | `TYPE_META`: the support a style draws (mast or pole); `mast(style, input)`: the railway ladder mast with its footing or deck pedestal and its trackside arms or portal beam; `pole(style, input)`: the tram pole with its bracket arm and drops. Both take the heights the game plans with and return parts in one cross-section (box, bar, pole) | the planners (spacing, sides, wire runs, bridge and station fixings), the wires, the hangers |
 | `platform` | `TYPE_META`: each type's widths (side platform, island), the edge's distance from the track centre, the rail distance of a two-rail platform, and the deck height; `furnish(type, kind, length, width)`: the deck, coping and furniture in a path frame (s along, u across, y up) as strips swept along the track and items stood at one point ([platform-types.md](platform-types.md)); `walkways`: the crowds' lanes and waiting zones | finding the track the platform follows, bending the strips along it, building the second rail, widening bridges and tunnels, the platform's station |
+| `metroStation` | `TYPE_META` (the platform set's fields) and `TYPE_PARAMS`; `furnish`, `walkways` and `exits` as the platform set's, with the parameters; `hall(type, site, params)`: the hall round the tracks and platforms of a tunnel; `entrance(type, width, params)`: the stairs on the street ([metro-stations.md](metro-stations.md)) |
 | `cityWall` | `TYPE_META`: each type's height, thickness, whether it stands towers and their half-size, how far a gate reaches past its opening, the widest opening it gates, the steepest grade and the bend that stands a corner tower; `TYPE_PARAMS` (stone, brick, timber or finish, tower shape, tower spacing, end towers); `towerRules(type, params)`, the spacing and end and junction towers the game places by; `buildCurtain` (a trimmed stretch over the game's ground stations), `buildTower` (by role) and `buildGate` (an opening's width and clearance), each with its far level, in boxes, spans, walls and prisms; `wallTriangles`. The types and budgets: [city-walls.md](city-walls.md) | storage and topology, the runs and where they stop, tower placement, gates where a way crosses, trimming the stretches, sampling the ground, blocking the footprint |
 
 **Decoration drawings.** In the near tile (`detail: "high"`) the noise wall (`wall`) is a
