@@ -123,7 +123,7 @@ foliage material (`ribbons: true`) without duplicated backfaces; low masses are 
 | bush | mound of 7 clumps on short stems from a low stool | 406 | 64 | 20 |
 | hazel | a sheaf of ten slender stems from the ground: 4 main ones to the high clumps, 3 thinner to the low ones, 3 young shoots | 566 | 144 | 20 |
 | orchard | short trunk forking into 4 spreading limbs under 9 round clumps; ripe apples, spring blossom or leaves only | 884 | 124-148 | 20 |
-| pine | irregular open crown on a bare trunk: 6 whorls of rising branches with bluish needle tufts at the tips | 1,208 | 68 | 10 |
+| pine | irregular open crown on a slim, slightly crooked trunk, flared and grey-brown at the foot: 6 whorls of rising branches with many small bluish tufts of short fine needles | 1,290 | 68 | 10 |
 | spruce | 10 staggered tiers of three rising wooden boughs each, carrying overlapping pointed, drooping foliage fingers; exposed trunk, a small leader with a skirt | 992 | 80 | 10 |
 | larch | airy cone: 27 thin boughs up a golden angle, dipping and lifting at the tip, each a soft drooping feather with two side feathers (summer green, autumn gold) | 1,046 | 68 | 10 |
 | scotspine | tall crooked trunk, grey-brown at the foot and orange above, dead stubs, four boughs with rounded needle clumps: an open domed crown | 674 | 168 | 20 |
@@ -143,8 +143,9 @@ Notes per family:
   staggered in height and rotated between tiers, each carrying drooping layers of needles
   that leave gaps between the tiers; its warm, tapered trunk and rising branches stay visible.
   Spruce regression tests check supporting wood up the crown, ground clearance and crown
-  taper across all five seeds. The pine's thick visible branches rise and end in tufts, with
-  two tufted side twigs; the larch's thin boughs climb the stem one by one (no whorls), each
+  taper across all five seeds. The pine's visible branches rise and end in tufts, with
+  two tufted side twigs and, at full detail, smaller tufts back along each,
+  most on the two lowest whorls (the top two whorls' twigs are needles only); the larch's thin boughs climb the stem one by one (no whorls), each
   carrying a needle feather along it and two side feathers. Side shoots come from a random
   stream of their own. The two larch seasons share the shape and differ only in palette; the
   Scots pine keeps needle clumps, a little flattened, on four boughs.

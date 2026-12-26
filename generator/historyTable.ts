@@ -111,6 +111,8 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-tree-pine": [
     { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Draw its foliage also as textured leaf cards, an experimental level beside the solid ones." },
     { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Make the leaf cards its full detail; remove the solid leaves and the Max level." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Improve the pine: more and smaller needles." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Refine the trunk and the branches: a slimmer trunk, lower branches less bare." },
   ],
   "proc-tree-scotspine": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weakest trees should look better: rebuild it with rounder needle clumps and a slimmer trunk, grey-brown at the foot and orange above." },

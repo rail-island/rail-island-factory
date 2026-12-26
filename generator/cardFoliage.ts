@@ -158,12 +158,26 @@ function crossedCards(out: CardFoliage, pts: Vec[], half: number, planes: number
 
 const widthOf = (s: Spray): number => Math.max(...s.path.map((q) => q.w));
 
-/** The pine's tufts: three crossed fans of needles each. */
-function tuftCards(out: CardFoliage, seed: number, sprays: readonly Spray[], top: number): void {
+/** The pine's two lowest whorls, whose boughs reach farthest from the trunk. */
+const LOW_BOUGHS = 8;
+
+/** The pine's tufts: two crossed sprays of needles each, and smaller tufts back along every bough: four, on the long lowest ones seven. */
+function tuftCards(out: CardFoliage, seed: number, sprays: readonly Spray[], boughs: readonly P3[][], top: number): void {
   sprays.forEach((s, i) => {
     const rng = random(seed * 4001 + i * 71 + 5), a = vec(s.path[0]!.at), b = vec(s.path[s.path.length - 1]!.at), along = b.clone().sub(a);
     const pts = [a.addScaledVector(along, -0.12), b.addScaledVector(along, 0.16)];
-    crossedCards(out, pts, Math.max(widthOf(s) * 1.15, along.length() * 0.42), 3, rng() * 3, coneNormal, needleLight(top, s.tone + (rng() - 0.5) * 0.1 - 0.04));
+    crossedCards(out, pts, Math.max(widthOf(s) * 1.1, along.length() * 0.48), 2, rng() * 3, coneNormal, needleLight(top, s.tone + (rng() - 0.5) * 0.14 - 0.02));
+  });
+  boughs.forEach((path, i) => {
+    const rng = random(seed * 4789 + i * 83 + 11), a = vec(path[0]!), b = vec(path[1]!), c = vec(path[2]!);
+    const flat = new Vec(c.x - a.x, 0, c.z - a.z), reach = flat.length(), dir = flat.normalize();
+    // To either side in turn, turning up, shorter towards the trunk.
+    (i < LOW_BOUGHS ? [0.16, 0.26, 0.37, 0.48, 0.6, 0.73, 0.87] : [0.3, 0.48, 0.66, 0.84]).forEach((t, k) => {
+      const from = t < 0.5 ? a.clone().lerp(b, t * 2) : b.clone().lerp(c, t * 2 - 1), side = (k + i) % 2 ? 1 : -1;
+      const length = Math.min(0.95 + 0.3 * t, reach * 0.62) * (0.85 + rng() * 0.3);
+      const d = dir.clone().applyAxisAngle(up(1), side * (0.95 - 0.35 * t + rng() * 0.4)).add(up(0.25 + rng() * 0.45)).normalize();
+      crossedCards(out, [from.addScaledVector(d, -0.08), from.clone().addScaledVector(d, length)], length * 0.52, 2, rng() * 3, coneNormal, needleLight(top, (rng() - 0.5) * 0.16 - 0.08 + 0.06 * t));
+    });
   });
 }
 
@@ -274,7 +288,7 @@ export function drawCards(o: BroadleafOptions, plan: Layout, style: BroadleafSty
   if (plan.clumps.length) clumpCards(out, o.seed, plan.clumps, top, Math.round(look.perClump! * Math.min(1, o.density)), look.shade ?? 1);
   // the spruce's cards follow its boughs, the other conifers' their sprays
   if (look.twig === "spruce") boughCards(out, o.seed, plan.limbs.map((l) => l.stations.map((s) => s.at)), plan.stem[5]!.at, top);
-  if (look.twig === "pine") tuftCards(out, o.seed, plan.sprays ?? [], top);
+  if (look.twig === "pinespray") tuftCards(out, o.seed, plan.sprays ?? [], plan.limbs.map((l) => l.stations.map((s) => s.at)), top);
   if (look.twig === "larch") featherCards(out, plan.sprays ?? [], top);
   if (plan.strands) strandCards(out, o.seed, plan.strands, top, look.twig === "willow" ? 2 : 1, look.twig === "willow" ? 0.12 : 0.2);
   if (plan.fronds) frondCards(out, plan.fronds, top);
