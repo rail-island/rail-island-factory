@@ -296,6 +296,7 @@ field but the vehicle's own, which the export reads ([../site/openttd-export.md]
 | `lner-a3` | LNER A3 | train RAIL | 1923 | 0 PASS | 85 / 36 | 3 | with tender |
 | `gwr-castle` | GWR Castle | train RAIL | 1923 | 0 PASS | 77 / 32 | 2 | with tender |
 | `lms-black-five` | LMS Black Five | train RAIL | 1934 | 0 PASS | 71 / 30 | 2 | with tender |
+| `lms-coronation` | LMS Coronation | train RAIL | 1937 | 0 PASS | 99 / 47 | 3 | with tender |
 | `br-9f` | BR 9F | train RAIL | 1954 | 0 PASS | 87 / 40 | 3 | with tender |
 | `rocket` | Stephenson's Rocket | train RAIL | 1829 | 0 PASS | 30 / 10 | 2 | with tender |
 | `br-mk1-coach` | BR Mk1 coach | train RAIL | 1951 | 64 PASS | 46 / 13 | 4 | - |

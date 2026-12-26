@@ -990,9 +990,7 @@
   "proc-vehicle-csd-classic-green-coach": [
     "variant"
   ],
-  "proc-vehicle-csd-m131": [
-    "unit"
-  ],
+  "proc-vehicle-csd-m131": [],
   "proc-vehicle-csd-m296": [
     "variant"
   ],
@@ -1560,6 +1558,10 @@
   ],
   "proc-vehicle-lms-black-five": [
     "unit"
+  ],
+  "proc-vehicle-lms-coronation": [
+    "unit",
+    "livery"
   ],
   "proc-vehicle-lner-a3": [
     "unit",
