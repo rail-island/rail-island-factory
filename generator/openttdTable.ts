@@ -238,6 +238,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-emd-f40ph": loco(RAIL, { presets: presets({ livery: "phaseII" }) }),
   "proc-vehicle-ge-p42dc": loco(RAIL, { presets: presets(...each("livery", "phaseIII", "via")) }),
   "proc-vehicle-siemens-alc42": loco(RAIL, { presets: presets({ livery: "midwest" }) }),
+  "proc-vehicle-ge-v8": loco(ELRL, { presets: presets(...each("livery", "fepasa", "olive", "fepasaBlue", "fepasaWhite", "papoAmarelo", "rffsa")) }),
   "proc-vehicle-prr-gg1": loco(ELRL, { presets: presets(...each("livery", "tuscan", "pennCentral")) }),
   "proc-vehicle-up-big-boy": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-prr-k4s": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),

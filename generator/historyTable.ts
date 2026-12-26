@@ -646,6 +646,11 @@ export const MODEL_HISTORY: Readonly<Record<string, readonly HistoryEntry[]>> = 
   "proc-vehicle-ge-es44ac": [
     { date: "2026-12-23", kind: "rebuilt", by: "Claude Opus 5.6", prompt: "The weaker models should look like their photographs: rebuild BNSF 5824, UP 5304 and CSX 795 with a curved plough, open steps, a deep tank with two reservoirs and solid CSX letters." },
   ],
+  "proc-vehicle-ge-v8": [
+    { date: "2026-12-26", kind: "created", by: "Claude Opus 5.6", prompt: "Add the GE 2-C+C-2 V8 electric locomotive of Brazil." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add more liveries to the GE 2-C+C-2 V8." },
+    { date: "2026-12-26", kind: "changed", by: "Claude Opus 5.6", prompt: "Add the red RFFSA livery and the Central do Brasil's blue and yellow Papo Amarelo to the GE 2-C+C-2 V8." },
+  ],
   "proc-vehicle-glacier-express": [
     { date: "2026-12-24", kind: "changed", by: "Claude Opus 5.6", prompt: "From afar the panorama roof should be plain blue, without the sky's reflection." },
   ],
