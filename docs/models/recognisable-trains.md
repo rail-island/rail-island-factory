@@ -282,6 +282,24 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 - **Differs**: the plain tender's rear is partly guessed (no photograph); rivets and access doors are left out; the crest
   is simplified; heights known to about 0.05 m.
 
+## lms-coronation
+
+`generator/lmsCoronation.ts`; photographs of 6229 at York (the cameras of four solved together from the axles, the buffers
+and the 4.04 m height) and of 6220 in 1937, one of them from above.
+
+- **Front**: a bulbous nose upright to 2 m, then rounding back to the crown at 2.5 m behind the buffers, a handle on the
+  seam between its two doors; the wide lower body and the narrower boiler casing meet in a shoulder at 2.1 - 2.4 m that
+  fades out toward the centre line.
+- **Paint**: four bands, broad, fine, fine, broad, fan out from a point at 1.55 m on the centre line and run level along
+  the engine and its tender (2.74 - 2.86, 2.57 - 2.6, 2.39 - 2.42 and 2.08 - 2.23 m); the fine ones stop at the number and at L M S.
+- **Below**: large oval buffer heads (0.6 m wide) out of tapered fairings, a winged lamp on each, a dark recess for the hook.
+- **Side**: one deep skirt cut open over the drivers only (4.1 - 12 m), edged with polished beading; long handrails high on
+  the casing; the nameplate in the upper band; the casing spreads into the cab with a slanting roof over a small peaked window.
+- **Tender**: the turned-in tops line up with the cab's roof; the side sheets run on 0.45 m past the tank, their rear edge
+  swept forward below the bands; the tank's rear plate cut down between them, a ladder, a red buffer beam.
+- **Differs**: rivets, the tender's rear steps and the bands' thin black edging are left out; the engine's length behind the
+  drivers is known to about 0.1 m; 6220 is drawn on 6229's casing.
+
 ## nyc-hudson
 
 `generator/nycHudson.ts`; photographs of the ten Dreyfuss engines of 1938, 5453 among them.
