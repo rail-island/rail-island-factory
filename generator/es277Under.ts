@@ -15,6 +15,8 @@ import { block, side } from "./vehicleParts.ts";
 /** Half the length over the buffers (20.567 m). */
 export const HALF = 10.2835;
 export const PIVOT = 5.2, AXLE = 2.4, WHEEL_R = 0.61;
+/** The wheels across, inner and outer face: the game lays one standard-gauge track, not the prototype's 1,668 mm. */
+const WHEEL_IN = 0.665, WHEEL_OUT = 0.805;
 export const PANTO_X = 3.35;
 
 /** One end's beam with everything on it, the +x end. */
@@ -89,11 +91,11 @@ function bogie(m: MeshBuilder, xc: number, first: number): string[] {
       names.push(name);
       m.spin(name, [x, ay, 0], () => {
         const axle = ngon(8, 0.09, 0, x, ay);
-        m.sweep("wheel", "z", axle, -0.82, axle, 0.82, false);
+        m.sweep("wheel", "z", axle, -0.7, axle, 0.7, false);
         for (const s of [-1, 1]) {
-          const tyre = ngon(N, WHEEL_R, Math.PI / N, x, ay), [a, b] = side(s, 0.8, 0.94);
+          const tyre = ngon(N, WHEEL_R, Math.PI / N, x, ay), [a, b] = side(s, WHEEL_IN, WHEEL_OUT);
           m.sweep("tyre", "z", tyre, a, tyre, b);
-          const at = (u: number, v: number, d: number): Vec3 => [u, v, s * (0.94 + d)], n: Vec3 = [0, 0, s];
+          const at = (u: number, v: number, d: number): Vec3 => [u, v, s * (WHEEL_OUT + d)], n: Vec3 = [0, 0, s];
           surfaceDecal(m, "wheel", at, n, [ngon(16, 0.52, 0, x, ay)], 0.005);
           const q: Ring[] = [];
           for (let k = 0; k < 10; k++) {

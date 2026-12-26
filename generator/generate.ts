@@ -16,6 +16,7 @@
 //   export/village.meta.json        the village houses' catalog entries, likewise
 //   export/vehicles.meta.json       the vehicles' catalog entries, likewise
 //   export/woods.js                 every woods type and tree species in one module (woodsExport.ts)
+//   export/tree-cards.js            every tree species' leaf cards in one module (treeCardsExport.ts)
 //   export/woods.meta.json          the woods types and the tree species, for the game
 //   export/sets/<set>.meta.json     every set's ids, order, default, aliases (sets/setsExport.ts)
 //   export/sets/<set>.js            a landed set's definitions in one module, for the game
@@ -43,6 +44,7 @@
 //
 //   pnpm build:models
 import { generateMaxModels, maxFields } from "./maxModels.ts";
+import { cardFields, generateTreeCards } from "./treeCardsExport.ts";
 import { airframeField } from "./airframeKinds.ts";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -215,7 +217,8 @@ import { doublyListedIds, isDraft, unknownCatalogIds, unknownDraftIds } from "./
 import { linkTableProblems } from "./linkTable.ts";
 import { historyTableProblems } from "./historyTable.ts";
 import { JS_DIR, bundleDesign, bundleFlags, gzipSize, writeIfChanged, type BundleFlags } from "./jsModel.ts";
-import { BOARDING_DOOR_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
+import { leafyGlb } from "./leafyPicture.ts";
+import { BOARDING_DOOR_SOURCE, LEAFY_PICTURE_SOURCE, PASSENGER_DOORS_SOURCE, BUILD_CACHE_DIR, BuildCache, SourceGraph, designKey, readExportKeys, writeExportKeys } from "./buildCache.ts";
 import { findCoplanarOverlaps, type CoplanarOverlap } from "./coplanar.ts";
 import {
   CATALOG_FILE, META_FILE, REFERENCE_EXTENSIONS, REFS_DIR, VEHICLE_META_FILE, VILLAGE_META_FILE, catalogRecord, exportMeta, withTokenPrice,
@@ -467,6 +470,11 @@ export function designGlb(id: string, params?: ParamValues): Uint8Array {
   return toGlb(id, design.build(params));
 }
 
+/** The GLB to draw a picture of a design from: its own, but a tree's with the leaves on its bare cards (leafyPicture.ts). */
+export function pictureGlb(id: string, params?: ParamValues): Uint8Array {
+  return leafyGlb(id, params) ?? designGlb(id, params);
+}
+
 /**
  * Checks a design's OpenTTD block (design.ts checkOpenttdProperties): required on
  * every vehicle a GRF can hold; and each formation fits OpenTTD's part cap, its
@@ -712,6 +720,8 @@ function keySettings(design: ProceduralDesign, graph: SourceGraph): unknown {
     // a vehicle's facts carry its passenger doors, so its key reads that measurement too
     // and the variants it measures them on: the ones its capacity entry lists
     ...(VEHICLE_IDS.has(design.id) ? { passengerDoors: graph.hash([PASSENGER_DOORS_SOURCE]), passengerDoorVariants: (VEHICLE_CAPACITY[proceduralId(design.id)]?.variants ?? []).map((v) => v.params) } : {}),
+    // a tree's thumbnail shows leaves its design's module does not draw
+    ...(fields.group === "tree" ? { leaves: graph.hash([LEAFY_PICTURE_SOURCE]) } : {}),
     fields,
     vehicle: VEHICLE_IDS.has(design.id),
     side: isSideViewCategory(fields.category),
@@ -797,7 +807,7 @@ export function generateModels(
     if (withThumb.has(design.id)) {
       thumb = path.join(thumbDir, `${design.id}.png`);
       if (changed || needsThumb(design)) {
-        const png = sideView ? renderGlbSideThumb(b!.bytes).png : renderGlbThumb(b!.bytes, THUMB_SIZE);
+        const png = sideView ? renderGlbSideThumb(b!.bytes).png : renderGlbThumb(leafyGlb(design.id) ?? b!.bytes, THUMB_SIZE);
         fs.writeFileSync(cache.thumb(design.id), PNG.sync.write(png));
       }
       copyIfChanged(cache.thumb(design.id), thumb);
@@ -990,6 +1000,8 @@ export async function buildExport(
   fs.writeFileSync(path.join(dir, CHARACTERS_META_FILE), `${JSON.stringify(exportCharacterMeta(chosen(CHARACTER_DESIGNS), bounds), null, 2)}\n`);
   // the woods types and the tree species they draw from (woodsExport.ts); only a whole export has them
   if (designs.length === DESIGNS.size) await generateWoods(dir);
+  // the trees' leaf cards (treeCardsExport.ts), beside the models rather than in them
+  if (designs.length === DESIGNS.size) await generateTreeCards(dir);
   // the road and rail vehicles' link-preview cards (cards.ts): a three-quarter view for the site's pages
   if (designs.length === DESIGNS.size) {
     const wanted = models.filter((m) => m.side && !isDraft(m.id)).map((m) => ({ id: m.id, key: m.key }));
@@ -1056,7 +1068,7 @@ export async function buildExport(
         jsHash: crypto.createHash("sha256").update(jsText).digest("hex").slice(0, 16),
         thumbBytes: built.thumb ? fs.statSync(built.thumb).size : 0,
       }, refs.get(design.id), catalogOpenttd(design, catalogFields(design)));
-      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...(design.buildMax ? { maxDetail: true } : {}), ...maxFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
+      return { ...record, ...airframeField(design.id), ...(design.buildCoarse ? { coarse: true } : {}), ...(design.buildMax ? { maxDetail: true } : {}), ...maxFields(design.id), ...cardFields(design.id), ...(design.sourceTree === false ? { noSourceTree: true } : {}) };
     }),
   };
   // every vehicle, landmark and draught animal carries a rail-token price (docs/models/token-prices.md)

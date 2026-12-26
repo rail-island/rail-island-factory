@@ -2,7 +2,7 @@
 
 **Covers** - the vehicles' close-up level above full detail: where it lives, its budget, its kit, the CD 163, how to add one
 **Code** - `generator/maxModels.ts`, `generator/maxKit.ts`, `generator/cd163Max.ts`, `src/modelModule.ts` (`previewUrl`)
-**See also** - [lod.md](lod.md) (the other levels), [js-format.md](js-format.md), [vehicles.md](vehicles.md) (the CD 163), [trees.md](trees.md) (the trees' own max level)
+**See also** - [lod.md](lod.md) (the other levels), [js-format.md](js-format.md), [vehicles.md](vehicles.md) (the CD 163)
 
 A proof of concept, on one vehicle: the CD 163 / 363. It is an addition. The full
 model (up to 16,000 triangles for a locomotive) and the low level of 100 triangles

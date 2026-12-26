@@ -45,13 +45,13 @@ describe("the tree species", () => {
   });
 
   // The game's budgets before the move (test/fixtures/tree-baseline.json, measured off
-  // its own builder): low may grow 5%, high and coarse not at all, except the redrawn
-  // species' explicit 2,000-triangle allowance (docs/models/trees.md, "Budgets and tests").
+  // its own builder): low may grow 5%, coarse not at all.
+  // The full tree has the leaf cards' own budget (docs/models/trees.md, "Budgets and tests").
   it.each([...SPECIES])("keeps %s within the game's tree budgets", (species) => {
     const ref = baseline as Record<string, { tris: number }>;
     expect(built(species, "coarse").triangleCount()).toBeLessThanOrEqual(ref[`${species}:coarse`]!.tris);
     expect(built(species, "low").triangleCount()).toBeLessThanOrEqual(Math.floor(ref[`${species}:low`]!.tris * 1.05));
-    expect(built(species, "high").triangleCount()).toBeLessThanOrEqual(["oak", "birch", "aspen", "hazel", "orchard", "scotspine", "willow"].includes(species) ? 2000 : ref[`${species}:high`]!.tris);
+    expect(built(species, "high").triangleCount()).toBeLessThanOrEqual(1300);
   });
 
   it.each([...SPECIES])("bakes light and shade into %s at every level", (species) => {
@@ -84,9 +84,8 @@ describe("tree levels", () => {
     const high = built(species, "high").triangleCount();
     expect(coarse).toBeLessThanOrEqual(20);
     expect(low).toBeLessThanOrEqual(300);
-    expect(high).toBeLessThanOrEqual(3000);
     expect(low / coarse).toBeGreaterThan(3);
-    expect(high).toBeGreaterThan(low * 3);
+    expect(high).toBeGreaterThan(low * 1.5);
   });
 
   it.each([...SPECIES])("grounds %s at y = 0 at every level", (species) => {
@@ -103,10 +102,12 @@ describe("tree levels", () => {
     const w = (b: { min: number[]; max: number[] }) => Math.max(b.max[0]! - b.min[0]!, b.max[2]! - b.min[2]!);
     for (const detail of LEVELS) {
       const b = bounds(built(species, detail));
-      expect(h(b) / h(low), `${species} ${detail} height`).toBeGreaterThan(0.9);
-      expect(h(b) / h(low), `${species} ${detail} height`).toBeLessThan(1.1);
-      expect(w(b) / w(low), `${species} ${detail} width`).toBeGreaterThan(0.89);
-      expect(w(b) / w(low), `${species} ${detail} width`).toBeLessThan(1.11);
+      // a full tree's cards reach past the leaves on them, by their empty corners
+      const most = detail === "high" ? 1.2 : 1.001;
+      expect(h(b) / h(low), `${species} ${detail} height`).toBeGreaterThan(0.95);
+      expect(h(b) / h(low), `${species} ${detail} height`).toBeLessThan(most);
+      expect(w(b) / w(low), `${species} ${detail} width`).toBeGreaterThan(0.95);
+      expect(w(b) / w(low), `${species} ${detail} width`).toBeLessThan(most);
     }
   });
 
@@ -143,13 +144,11 @@ describe("tree levels", () => {
     }
   });
 
-  it("shades single-layer leaves and needles, palm fronds and willow curtains on both faces", () => {
+  it("shades leaf cards, palm fronds and willow curtains on both faces", () => {
     for (const species of SPECIES) {
       for (const detail of LEVELS) {
-        // the conifers' needle sprays and the dead tree's wood are closed volumes
-        const closed = ["deadtree", "pine", "spruce", "larch", "autumnlarch"].includes(species);
-        const ribbons = (detail !== "coarse" && (species === "palm" || species === "willow"))
-          || (!closed && detail === "high");
+        // the dead tree's wood is closed
+        const ribbons = (detail === "low" && (species === "palm" || species === "willow")) || (species !== "deadtree" && detail === "high");
         expect(treeParts(species, detail).ribbons ?? false, `${species} ${detail}`).toBe(ribbons);
       }
     }
@@ -180,14 +179,7 @@ describe("the game module's trees", () => {
       }
     }
     expect(() => mod.buildTree(THREE, "baobab", "high")).toThrow();
-    for (const species of SPECIES) {
-      let maxTriangles = 0;
-      mod.buildTree(THREE, species, "max").traverse((o: { isMesh?: boolean; geometry?: { getAttribute(n: string): { count: number } } }) => {
-        if (o.isMesh) maxTriangles += o.geometry!.getAttribute("position").count / 3;
-      });
-      const { id, params } = treeModelOf(species);
-      expect(maxTriangles, species).toBe(TREES.find((d) => d.id === id)!.buildMax!(params).triangleCount());
-    }
+    expect(() => mod.buildTree(THREE, "oak", "max")).toThrow();
     // the design's values pick a tree's seed, the same as the catalog design
     const positions = (values?: Record<string, string>) => {
       const out: number[] = [];

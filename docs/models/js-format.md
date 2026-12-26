@@ -87,8 +87,10 @@ scene.add(build(THREE)); // a THREE.Group named after the model id
 - **The coarse level.** A tree's module also exports `buildCoarse(THREE)`, its third and coarsest level
   ([lod.md](lod.md)). The game takes its trees from `woods.js` instead, every species and woods type in one module
   ([trees.md](trees.md)); the per-species files are the catalog's and the site's.
+- **A full tree's leaves.** Its `foliage` material is bare leaf cards, plain quads until
+  `tree-cards.js` puts leaves on them ([leaf-cards.md](leaf-cards.md)).
 - **Max detail.** A design with `buildMax` exports `buildMax(THREE, params)` and
-  `maxTriangleBudget` (10,000). Currently every tree supplies it; a vehicle's
+  `maxTriangleBudget` (10,000). No design sets it today; a vehicle's max level
   is in a module of its own ([max-detail.md](max-detail.md)). It is optional,
   does not change the default `build` or its boolean LOD argument, and sets
   `group.userData.lod` to `"max"`. The site advertises it with `maxDetail: true`.

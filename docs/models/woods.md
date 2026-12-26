@@ -141,8 +141,7 @@ a woods name**: never rename or remove a shipped one. Titles are display text.
   `WOODS` (each type's name, label, swatch, floor and params), `woodsType(name)`
   returning `variant(values)` and the defaults' `distribute` and `sample`,
   `MAX_TREES_PER_CELL`, `MASK_RADIUS`, `TREE_SEEDS`, `SPECIES`, and
-  `buildTree(THREE, species, detail, values?)` (detail `high`, `low`, `coarse` or
-  `max`; `values` picks the species design's parameters -- a slot's tree is
+  `buildTree(THREE, species, detail, values?)` (detail `high`, `low` or `coarse`; `values` picks the species design's parameters -- a slot's tree is
   `{ seed: String(slot.seed) }`; [trees.md](trees.md)). There are
   no separate tree or per-type modules; a build removes the `woods/` folder and
   `trees.js` earlier exports wrote;

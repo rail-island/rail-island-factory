@@ -6,6 +6,7 @@
 
 import { AnimationClip, BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial, QuaternionKeyframeTrack, VectorKeyframeTrack, type Object3D } from "three";
 import type { CatalogRecord, PreviewLod } from "./catalogQuery";
+import { leafCardTree, type TreeCardsModule } from "./leafCardTree";
 
 type JsBuild = (three: object, params?: Record<string, string>, lod?: boolean) => Object3D;
 /** A model's JS module: build(), and for a rigged model pose() (generator/rig.ts). */
@@ -13,7 +14,7 @@ export interface JsModule {
   default: JsBuild;
   /** A tree's third, coarsest level (docs/models/trees.md). */
   buildCoarse?: (three: object, params?: Record<string, string>) => Object3D;
-  /** Optional close-up detail level: in a tree's module, or alone in a vehicle's js-max module. */
+  /** Optional close-up detail level: a vehicle's, alone in its js-max module. */
   buildMax?: (three: object, params?: Record<string, string>) => Object3D;
   pose?: (root: Object3D, pose: { steer: number; bend: number[] }) => void;
 }
@@ -61,7 +62,9 @@ export async function jsModuleWithSource(url: string): Promise<{ mod: JsModule; 
  */
 export async function loadModel(record: CatalogRecord, params: Record<string, string>, lod: PreviewLod = false): Promise<{ object: Object3D; clips: AnimationClip[] }> {
   const mod = await jsModule(`/${previewUrl(record, lod)}`);
-  const object = buildPreview(mod, params, lod);
+  let object = buildPreview(mod, params, lod);
+  // a full tree's module holds its leaf cards bare: draw the leaves on them
+  if (record.leafCards && lod === false) object = leafCardTree(object, (await jsModule("/tree-cards.js")) as unknown as TreeCardsModule, record.id, params);
   return { object, clips: object.animations };
 }
 

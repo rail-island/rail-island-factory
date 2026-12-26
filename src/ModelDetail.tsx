@@ -32,6 +32,7 @@ import { CommentsPanel } from "./CommentsPanel";
 import { For, Match, Show, Suspense, Switch, createEffect, createMemo, createResource, createSignal, lazy, on, onCleanup } from "solid-js";
 import { Link } from "./Link";
 import {
+  type DetailChoice,
   previewLod,
   COLUMNS, effectiveParams, formatBytes, isDefaultParams, nonDefaultParams, offeredValues, pageKey, poseControls, poseOf,
   type DetailTab, type Stage, type PoseValues, type PreviewLod, type Row,
@@ -96,7 +97,7 @@ export function ModelDetail(props: {
 }) {
   // Keep the chosen level while stepping between models. Unsupported Max detail
   // falls back to full; unsupported coarse detail falls back to low.
-  const [detail, setDetail] = createSignal<"full" | "low" | "coarse" | "max">("full");
+  const [detail, setDetail] = createSignal<DetailChoice>("full");
   const lod = createMemo<PreviewLod>(() => previewLod(props.record, detail()));
   const [triangles, setTriangles] = createSignal<number>();
   const values = createMemo(() => effectiveParams(props.record, props.params));
@@ -282,7 +283,7 @@ export function ModelDetail(props: {
         </Show>
         <label class="factory-param">
           <span>Level of detail</span>
-          <select aria-label="Level of detail" value={lod() === "max" ? "max" : lod() === "coarse" ? "coarse" : lod() ? "low" : "full"} onChange={(e) => setDetail(e.currentTarget.value as "full" | "low" | "coarse" | "max")}>
+          <select aria-label="Level of detail" value={typeof lod() === "string" ? (lod() as DetailChoice) : lod() ? "low" : "full"} onChange={(e) => setDetail(e.currentTarget.value as DetailChoice)}>
             <Show when={props.record.maxDetail}>
               <option value="max">Max detail</option>
             </Show>

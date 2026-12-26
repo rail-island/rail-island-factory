@@ -204,7 +204,8 @@ listing ([chains.md](chains.md)). On the Chains tab the toolbar holds the switch
   list them.
 - **Trees and Woods.** The tree species (category `Trees`) have a first-row chip
   of their own; a tree's page also offers a *Coarse (distant forest)* level of
-  detail ([../models/lod.md](../models/lod.md)). The **Woods** chip (category
+  detail ([../models/lod.md](../models/lod.md)) and, for a tree with leaves, *Leaf cards
+  (experiment)* ([../models/leaf-cards.md](../models/leaf-cards.md)). The **Woods** chip (category
   `Woods`) lists the woods types as grove models, `proc-woods-<name>`: a model page
   shows a type's grove in 3D with the usual parameter selector (density and the
   type's own parameter), and the thumbnail view shows every parameter combination
@@ -582,13 +583,13 @@ See [../models/lod.md](../models/lod.md) for budgets, geometry and verification.
 ## Optional Max detail
 
 The model's level selector offers **Max detail** only when its catalog record
-carries `maxDetail` (every tree, and the vehicles whose record names a `maxJsUrl`,
+carries `maxDetail` (the vehicles whose record names a `maxJsUrl`,
 [max-detail.md](../models/max-detail.md)). The preview calls the JS module's `buildMax`
 with the current parameter values and displays its actual triangle count.
 Stepping to a model without that capability falls back to full detail. Source-tree
 highlighting stays disabled outside full detail, since its triangle ranges belong
 to the default build. Export-list selections retain the normal full-detail
-behaviour; the downloaded JS module includes its optional Max detail builder.
+behaviour.
 
 Retired parameter values are resolved before enum validation, keeping earlier
 URLs usable. Oak's old seed values `7` and `19` resolve to the numbered variants

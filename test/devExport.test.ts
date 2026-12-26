@@ -13,7 +13,6 @@ import { DESIGNS, catalogFields, designGlb, designReferenceFiles, designSource, 
 import { MAX_MODELS, bundleMax } from "../generator/maxModels";
 import { devCatalog, devJs, devMaxJs, devReference, devSurfacesMeta, devTexture, devTree } from "../generator/devExport";
 import { bundleDesign } from "../generator/jsModel";
-import { TREES } from "../generator/trees";
 import { glbStats } from "../generator/glbStats";
 import { glbSideFrame } from "../generator/renderGlbThumb";
 import { isSideViewCategory, metaEntry } from "../generator/catalog";
@@ -44,9 +43,8 @@ describe("the dev catalog", () => {
     }
   });
 
-  it("advertises Max detail only for the trees, all of them, and the vehicles with a max model", () => {
-    expect(catalog.records.filter((r) => r.maxDetail).map((r) => r.id).sort()).toEqual(
-      [...TREES.map((d) => d.id), ...MAX_MODELS.keys()].sort());
+  it("advertises Max detail only for the vehicles with a max model", () => {
+    expect(catalog.records.filter((r) => r.maxDetail).map((r) => r.id)).toEqual([...MAX_MODELS.keys()]);
     expect(catalog.records.filter((r) => r.maxJsUrl).map((r) => r.id)).toEqual([...MAX_MODELS.keys()]);
   });
 

@@ -1,6 +1,6 @@
 ---
 name: tree
-description: Create or improve procedural tree models in Rail Island Factory, with five numbered seeds, full/low/coarse triangle budgets, optional Max detail, consistent LOD silhouettes, and headless visual verification. Use for any tree species or tree variant.
+description: Create or improve procedural tree models in Rail Island Factory, with five numbered seeds, full/low/coarse triangle budgets, leaf-card foliage at full detail, consistent LOD silhouettes, and headless visual verification. Use for any tree species or tree variant.
 ---
 
 # Trees
@@ -18,25 +18,18 @@ with `MeshBuilder.triangleCount()` and the in-memory GLB, not primitive estimate
 
 | Level | Budget | Builder and standalone API |
 | --- | ---: | --- |
-| Full (`high`) | 2,000 for new trees | `build` / default `build(THREE, values)` |
+| Full (`high`): wood and leaf cards | 1,300 | `build` / default `build(THREE, values)` |
 | Low (`low`) | 300 family ceiling; preserve tighter species limits | `buildLod` / default `build(THREE, values, true)` |
 | Coarse (`coarse`) | 20 maximum; preserve tighter species limits | `buildCoarse` / `buildCoarse(THREE, values)` |
-| Max detail (`max`, optional) | 10,000 | `buildMax` / `buildMax(THREE, values)` |
 
-Existing species retain their full and coarse budgets from
+Existing species retain their coarse budgets from
 `test/fixtures/tree-baseline.json`; their low limit is
 `floor(baseline[species + ":low"].tris * 1.05)`, subject to the family ceiling.
-Do not raise a shipped species' allowance just to fit a redesign. Species with
-an explicitly documented redesign budget use that budget.
-The 2,000 full-detail target for new trees does not retroactively change the
-legacy models. User-specified budgets take precedence; update the corresponding
+Do not raise a shipped species' allowance just to fit a redesign.
+User-specified budgets take precedence; update the corresponding
 tests and reference documentation if an allowance changes.
 
-Every tree needs dedicated low and coarse builders. Max detail is optional.
-When requested for a species without it, add a real `buildMax` and extend the
-shared module dispatch and tests; do not advertise unsupported levels.
-`maxDetail: true` in the catalog is derived from `buildMax`.
-Keep Max separate from the default tree used by forests.
+Every tree needs dedicated low and coarse builders. There is no level above full.
 
 ## Five seeds
 
@@ -64,21 +57,21 @@ Keep Max separate from the default tree used by forests.
   Retain the `trunk` and `foliage` material contract and merged material groups
   for instanced forests. Avoid a separate draw call for every leaf or branch.
 - Spend full-detail triangles on the species silhouette: tapered connected
-  boughs, visible forks, and foliage shapes appropriate to that species. Where
+  boughs, visible forks, and foliage where that species has it. Where
   the crown forms clumps, leave some daylight between them and attach them to
-  branches. Shade exposed foliage lighter and inner foliage darker with vertex
-  colours. Keep foliage untextured and opaque; thin leaves or fronds can be
-  double-sided without duplicating backfaces.
+  branches. Shade exposed foliage lighter and inner foliage darker with vertex colours.
+- The full tree's leaves are leaf cards (`generator/cardFoliage.ts`,
+  `docs/models/leaf-cards.md`), hung on the layout by themselves: a species names its twig
+  and card count in its style's `cards`. Draw a new twig (`treeTwigs.ts`) only when none
+  suits. Look at the cards of every species a layout or palette change touches.
 - Low detail preserves the seed's main branch layout, crown masses and colours.
   Coarse uses closed, outward-wound convex solids, never billboards or alpha
-  cards. Existing tests also require coarse to be at least three times cheaper
-  than low, and high at least three times more detailed than low.
+  cards. Low and coarse foliage is untextured and opaque. Existing tests
+  also require coarse to be at least three times cheaper than low.
 - LOD switching must not shift or resize a tree. Derive each level from the same
-  layout and foot; for new builders, fit simplified and Max geometry to the
-  selected full tree's exact axis extents. Preserve legacy fitting
-  conventions when maintaining older species.
-- Max detail refines visible species features within the selected tree's
-  envelope. Extra hidden triangles alone do not improve the model.
+  layout and foot; the kit fits low to the part of the full tree that leaves fill
+  (`cards.filled`) and coarse to low. Preserve legacy fitting conventions when
+  maintaining older species.
 - Register species builders and parameters in `generator/trees.ts`. Named
   builders must be exported for standalone bundling. Keep the game module's `buildTree`
   (`woods.js`, `generator/woodsExport.ts`) default call compatible when changing its
@@ -106,15 +99,16 @@ Render headlessly, with GLB bytes kept in memory. For full-detail seed previews:
 pnpm exec tsx generator/contactSheet.ts /tmp/tree-seeds.png --vary seed --view 3q --cols 5 proc-tree-REPLACE_ME
 ```
 
-Replace the id for the species being edited. For low, coarse and Max comparison
+Replace the id for the species being edited. For low and coarse comparison
 rows, use the respective builder's `toGlb()` bytes with `renderGlbThumb` and
 `composeSheet` in a scratch script; the contact-sheet CLI has no LOD selector.
-Inspect the generated thumbnail after `pnpm build:models`. Do not use a browser
+`generator/renderGlbThumb.ts` draws a tree's cards as bare rectangles; the contact sheet and
+the build's thumbnails draw their leaves. Inspect the generated thumbnail after `pnpm build:models`. Do not use a browser
 for these checks or save GLB files to disk.
 
 Send images in chat, not just filesystem paths: all five labelled seeds in
 three-quarter view, a before/after pair for a redesign, and a comparison of the
-changed LODs. Add a close-up when Max detail changes. Report actual triangle
+changed LODs. Report actual triangle
 counts and one useful next visual refinement. Keep scratch renders outside the
 repository; do not publish to the game unless requested.
 

@@ -2,11 +2,12 @@
 // orchard tree -- drawn as chunked crowns by the tree kit (treeKit.ts):
 // each species is a seeded layout of wood and leaf clumps plus a style. Five
 // numbered seeds per species; docs/models/trees.md. No Node APIs.
+import { drawCards } from "./cardFoliage.ts";
 import { resolveParams, type ParamSpec, type ParamValues } from "./design.ts";
 import type { P3 } from "./treeGeo.ts";
 import {
   TREE_SEED, add, barkDashes, bearing, bough, broadleafParts, jitterOf, leaning, mix, mul, nearest, random, stationAt, unit,
-  type BroadleafOptions, type BroadleafStyle, type Clump, type Layout, type Limb, type Parts, type Station, type Strand,
+  type BroadleafOptions, type BroadleafStyle, type Clump, type Layout, type Limb, type Parts, type Station, type Strand, type TreeDetail,
 } from "./treeKit.ts";
 
 export const LEAFY_SPECIES = ["birch", "aspen", "willow", "bush", "hazel", "orchard"] as const;
@@ -71,9 +72,9 @@ function birchLayout(o: BroadleafOptions): Layout {
     const dir = bearing(phase + k * 2.4 + jit(0.35)), dist = (0.35 + 0.95 * wide) * (0.88 + rng() * 0.24);
     const at = add(add(axis, mul(dir, dist)), [0, 0.15, 0]);
     clumps.push({ at, r: (0.78 + 0.33 * wide) * (0.9 + rng() * 0.2), out: dir, tone: jit(0.05), scale: [1, 0.95, 1] });
-    limbs.push({ stations: bough(stationAt(stem, y - 0.9), add(at, [0, -0.15, 0]), 0.075, 0.03, 0.2), sides: [4, 6, 3], phase: k, skipLow: true });
+    limbs.push({ stations: bough(stationAt(stem, y - 0.9), add(at, [0, -0.15, 0]), 0.075, 0.03, 0.2), sides: [4, 3], phase: k, skipLow: true });
   }
-  return { stem, stemSides: [6, 10, 4], limbs, twigs: [], clumps, groups: [[1, 2, 3, 4], [0, 5, 6, 7, 8]],
+  return { stem, stemSides: [6, 4], limbs, twigs: [], clumps, groups: [[1, 2, 3, 4], [0, 5, 6, 7, 8]],
     strands: hangingTips(clumps.slice(1, 7), 2, 1.25, random(o.seed * 31 + 3)) };
 }
 // Aspen: a long bare grey-green trunk under a narrow spindle of small clumps, widest
@@ -91,9 +92,9 @@ function aspenLayout(o: BroadleafOptions): Layout {
     const dir = bearing(phase + k * 2.4 + jit(0.3)), dist = 0.86 * wide * (0.85 + rng() * 0.3);
     const at = add(add(axis, mul(dir, dist)), [0, 0.1, 0]);
     clumps.push({ at, r: (0.42 + 0.5 * wide) * (0.92 + rng() * 0.16), out: dir, tone: jit(0.05) });
-    limbs.push({ stations: [{ at: stationAt(stem, y - 0.6), r: 0.065 }, { at: add(at, [0, -0.1, 0]), r: 0.03 }], sides: [4, 6, 3], phase: k, skipLow: true });
+    limbs.push({ stations: [{ at: stationAt(stem, y - 0.6), r: 0.065 }, { at: add(at, [0, -0.1, 0]), r: 0.03 }], sides: [4, 3], phase: k, skipLow: true });
   }
-  return { stem, stemSides: [6, 10, 4], limbs, twigs: [], clumps,
+  return { stem, stemSides: [6, 4], limbs, twigs: [], clumps,
     groups: [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10, 0]] };
 }
 // Willow: a stout leaning trunk forks into four arching limbs under a broad dome
@@ -124,7 +125,7 @@ function willowLayout(o: BroadleafOptions): Layout {
     const start = add(fork, [0, -0.3, 0]), end = mix(start, target, 0.7);
     const stations = bough(start, end, 0.3, 0.12, 0.35, 4);
     const mass = groups.findIndex((m) => m.some((i) => owner[i] === k));
-    limbs.push({ stations, sides: [6, 9, 3], phase: k * 0.4, ...(mass >= 0 ? { mass } : {}) });
+    limbs.push({ stations, sides: [6, 3], phase: k * 0.4, ...(mass >= 0 ? { mass } : {}) });
     for (const c of mine)
       twigs.push(bough(mix(stations[2]!.at, end, 0.6), add(c.at, [0, -c.r * 0.2, 0]), 0.1, 0.03, 0.25));
   });
@@ -137,7 +138,7 @@ function willowLayout(o: BroadleafOptions): Layout {
       strands.push({ at, out: dir, length: Math.min(at[1] - 0.9, 3.1 + rng() * 0.9), reach: 0.45 + rng() * 0.3, tone: jit(0.05) });
     }
   });
-  return { stem, stemSides: [8, 12, 4], limbs, twigs, clumps, groups, strands };
+  return { stem, stemSides: [8, 4], limbs, twigs, clumps, groups, strands };
 }
 // Bush: a mound of clumps on short stems from one low stool; no trunk shows.
 function bushLayout(o: BroadleafOptions): Layout {
@@ -153,8 +154,8 @@ function bushLayout(o: BroadleafOptions): Layout {
   }
   clumps.push({ at: [jit(0.3), 1.95 + jit(0.1), jit(0.3)], r: 0.78, out: [0, 0, 0], tone: 0.05 });
   clumps.slice(1).forEach((c, k) =>
-    limbs.push({ stations: [{ at: [0, 0.3, 0], r: 0.07 }, { at: add(c.at, [0, -0.2, 0]), r: 0.03 }], sides: [4, 6, 3], phase: k, skipLow: true }));
-  return { stem, stemSides: [5, 8, 4], limbs, twigs: [], clumps, groups: [[0, 1, 2, 3, 4, 5], [6]] };
+    limbs.push({ stations: [{ at: [0, 0.3, 0], r: 0.07 }, { at: add(c.at, [0, -0.2, 0]), r: 0.03 }], sides: [4, 3], phase: k, skipLow: true }));
+  return { stem, stemSides: [5, 4], limbs, twigs: [], clumps, groups: [[0, 1, 2, 3, 4, 5], [6]] };
 }
 // Hazel: a sheaf of slender stems straight from the ground, arching out into a broad
 // crown; the four main ones end in high clumps, the thinner ones between in lower ones.
@@ -169,7 +170,7 @@ function hazelLayout(o: BroadleafOptions): Layout {
     const start = add(mul(dir, 0.12), [0, 0.07, 0]);
     const mid = add(mix(start, tip, 0.5), add(mul(dir, -0.12), [jit(0.15), 0.1, jit(0.15)]));
     clumps.push({ at: add(tip, [0, 0.15, 0]), r: 0.86 * (0.9 + rng() * 0.2), out: dir, tone: jit(0.05) });
-    limbs.push({ stations: [{ at: start, r: 0.085 }, { at: mid, r: 0.065 }, { at: tip, r: 0.035 }], sides: [5, 7, 3], phase: k, mass: k });
+    limbs.push({ stations: [{ at: start, r: 0.085 }, { at: mid, r: 0.065 }, { at: tip, r: 0.035 }], sides: [5, 3], phase: k, mass: k });
     // The next clump sits between this stem and the next, lower and further out, on a
     // thinner stem of its own; the last is the crown's top, on a twig.
     const side = bearing(phase + (k + 0.5 + jit(0.15)) * Math.PI / 2);
@@ -180,14 +181,14 @@ function hazelLayout(o: BroadleafOptions): Layout {
     else {
       const foot = add(mul(side, 0.15), [0, 0.06, 0]), end = add(extra, [0, -0.12, 0]);
       limbs.push({ stations: [{ at: foot, r: 0.06 }, { at: add(mix(foot, end, 0.5), add(mul(side, -0.2), [jit(0.08), 0.12, jit(0.08)])), r: 0.048 }, { at: end, r: 0.025 }],
-        sides: [4, 6, 3], phase: k + 0.5, skipLow: true });
+        sides: [4, 3], phase: k + 0.5, skipLow: true });
       // Young shoots beside the stems, ending inside the crown.
       const shoot = bearing(phase + (k + 0.25) * Math.PI / 2), into = clumps[clumps.length - 2]!.at;
       limbs.push({ stations: [{ at: add(mul(shoot, 0.18), [0, 0.05, 0]), r: 0.04 }, { at: add(mix(mul(shoot, 0.18), into, 0.5), mul(shoot, 0.12)), r: 0.034 }, { at: add(into, [0, -0.25, 0]), r: 0.02 }],
-        sides: [3, 5, 3], phase: k, skipLow: true });
+        sides: [3, 3], phase: k, skipLow: true });
     }
   }
-  return { stem, stemSides: [6, 9, 4], limbs, twigs, clumps, groups: [[0, 1], [2, 3], [4, 5], [6, 7]] };
+  return { stem, stemSides: [6, 4], limbs, twigs, clumps, groups: [[0, 1], [2, 3], [4, 5], [6, 7]] };
 }
 // Orchard tree: a short trunk forks into four spreading limbs under a low, round
 // crown of clumps.
@@ -215,13 +216,13 @@ function orchardLayout(o: BroadleafOptions): Layout {
     const end = add(fork, add(mul(bearing(b), 0.95), [0, 1.05 + jit(0.15), 0]));
     const stations = bough(add(fork, [0, -0.2, 0]), end, 0.19, 0.08, 0.12);
     const mass = groups.findIndex((m) => m.some((i) => owner[i] === k));
-    limbs.push({ stations, sides: [5, 8, 3], phase: k * 0.4, ...(mass >= 0 ? { mass } : {}) });
+    limbs.push({ stations, sides: [5, 3], phase: k * 0.4, ...(mass >= 0 ? { mass } : {}) });
     clumps.forEach((c, i) => {
       if (owner[i] === k)
         twigs.push(bough(mix(stations[1]!.at, end, 0.7), add(c.at, [0, -c.r * 0.2, 0]), 0.07, 0.03, 0.2));
     });
   });
-  return { stem, stemSides: [7, 12, 4], limbs, twigs, clumps, groups };
+  return { stem, stemSides: [7, 4], limbs, twigs, clumps, groups };
 }
 
 // Marked pure, so another design's standalone JS can drop this table.
@@ -229,58 +230,60 @@ const STYLES: Record<LeafySpecies, BroadleafStyle> = /* @__PURE__ */ (() => ({
   birch: {
     colors: LEAFY_COLORS.birch, top: 8.6,
     leaf: [[0.12, 0.3, 0.06], [0.4, 0.63, 0.17], [0.78, 0.9, 0.34]], bark: [[0.7, 0.69, 0.66], [1, 0.99, 0.96]],
-    barkDashes: { draw: barkDashes, high: 34, max: 70, top: 6.4, length: 0.85, height: 0.17 }, barkFoot: { tint: [0.2, 0.18, 0.16], from: 0, to: 0.75 },
-    tufts: { high: 13, highAiry: 13, max: 42, maxAiry: 42 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.6, max: 0.38 }, strandLeaves: { high: 5, max: 9, lowSegments: 0 },
+    barkDashes: { draw: barkDashes, count: 34, top: 6.4, length: 0.85, height: 0.17 }, barkFoot: { tint: [0.2, 0.18, 0.16], from: 0, to: 0.75 },
     massSides: (j) => j === 0 ? 6 : 5,
+    cards: { draw: drawCards, twig: "leafy", perClump: 18, shade: 0.55, filled: 0.8 },
   },
   aspen: {
     colors: LEAFY_COLORS.aspen, top: 9.6,
     leaf: [[0.16, 0.34, 0.06], [0.46, 0.68, 0.18], [0.84, 0.92, 0.36]], bark: [[0.44, 0.49, 0.36], [0.76, 0.81, 0.64]],
-    barkDashes: { draw: barkDashes, high: 12, max: 26, top: 6, length: 0.6, height: 0.2 }, barkFoot: { tint: [0.27, 0.27, 0.22], from: 0.1, to: 1.6 },
-    tufts: { high: 13, highAiry: 13, max: 38, maxAiry: 38 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.6, max: 0.4 },
+    barkDashes: { draw: barkDashes, count: 12, top: 6, length: 0.6, height: 0.2 }, barkFoot: { tint: [0.27, 0.27, 0.22], from: 0.1, to: 1.6 },
     massSides: 6,
+    cards: { draw: drawCards, twig: "leafy", perClump: 18, shade: 0.55, filled: 0.8 },
   },
   willow: {
     colors: LEAFY_COLORS.willow, top: 7.4,
     leaf: [[0.14, 0.3, 0.07], [0.42, 0.62, 0.2], [0.8, 0.9, 0.42]], bark: [[0.26, 0.19, 0.11], [0.6, 0.47, 0.3]],
-    roots: { high: 5, max: 6, size: 0.9 },
-    tufts: { high: 13, highAiry: 13, max: 38, maxAiry: 38 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.62, max: 0.42 },
-    massSides: 6, strandLeaves: { high: 10, max: 17, lowSegments: 3, width: 0.3 },
+    roots: { count: 5, size: 0.9 },
+    massSides: 6, strandSegments: 3,
+    cards: { draw: drawCards, twig: "willow", perClump: 20, shade: 0.6, filled: 0.8 },
   },
   bush: {
     colors: LEAFY_COLORS.bush, top: 2.8,
     leaf: [[0.07, 0.2, 0.05], [0.26, 0.48, 0.12], [0.62, 0.8, 0.26]], bark: [[0.22, 0.15, 0.08], [0.5, 0.36, 0.2]],
-    tufts: { high: 14, highAiry: 14, max: 65, maxAiry: 65 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.55, max: 0.34 },
     massSides: (j) => j === 0 ? 6 : 5,
+    cards: { draw: drawCards, twig: "leafy", perClump: 22, shade: 0.55, filled: 0.8 },
   },
   hazel: {
     colors: LEAFY_COLORS.hazel, top: 3.9,
     leaf: [[0.09, 0.25, 0.06], [0.33, 0.57, 0.14], [0.7, 0.86, 0.3]], bark: [[0.28, 0.2, 0.13], [0.62, 0.48, 0.33]],
-    tufts: { high: 15, highAiry: 15, max: 55, maxAiry: 55 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.62, max: 0.38 },
     massSides: (j) => j === 3 ? 5 : 6,
+    cards: { draw: drawCards, twig: "leafy", perClump: 20, shade: 0.55, filled: 0.9 },
   },
   orchard: {
     colors: LEAFY_COLORS.orchard, top: 4.4,
     leaf: [[0.08, 0.24, 0.05], [0.31, 0.56, 0.12], [0.7, 0.86, 0.28]], bark: [[0.27, 0.16, 0.08], [0.6, 0.4, 0.22]],
-    roots: { high: 4, max: 4, size: 0.45 },
-    tufts: { high: 14, highAiry: 14, max: 44, maxAiry: 46 }, leaves: { high: 4, max: 5 }, leafLength: { high: 0.64, max: 0.4 },
+    roots: { count: 4, size: 0.45 },
     massSides: 6,
+    cards: { draw: drawCards, twig: "leafy", perClump: 20, shade: 0.55, filled: 0.9 },
   },
 }))();
 // The orchard tree's crowns: pink-white blossom over a little fresh green, or red apples.
 const BLOSSOM: Partial<BroadleafStyle> = { leaf: [[0.42, 0.5, 0.25], [0.98, 0.78, 0.84], [1, 0.97, 0.97]] };
-const APPLES: Partial<BroadleafStyle> = { fruit: { color: [0.86, 0.13, 0.09], high: 4, max: 6, r: 0.13 } };
+const APPLES: Partial<BroadleafStyle> = { fruit: { color: [0.86, 0.13, 0.09], count: 4, r: 0.13 } };
 const LAYOUTS: Record<LeafySpecies, (o: BroadleafOptions) => Layout> = {
   birch: birchLayout, aspen: aspenLayout, willow: willowLayout, bush: bushLayout, hazel: hazelLayout, orchard: orchardLayout,
 };
 
 export const isLeafy = (species: string): species is LeafySpecies => (LEAFY_SPECIES as readonly string[]).includes(species);
-export function leafyParts(species: LeafySpecies, detail: "max" | "high" | "low" | "coarse", options: Partial<LeafyOptions> = {}): Parts {
+// The orchard tree's crown changes its leaves and fruit, never its shape.
+const styleOf = (species: LeafySpecies, o: LeafyOptions): BroadleafStyle =>
+  species !== "orchard" || o.crown === "leaves" ? STYLES[species] : { ...STYLES.orchard, ...(o.crown === "blossom" ? BLOSSOM : APPLES) };
+/** The layout and style a species is drawn from, for its leaf cards (treeCards.ts). */
+export const leafyPlan = (species: LeafySpecies, o: LeafyOptions) => ({ plan: LAYOUTS[species](o), style: styleOf(species, o) });
+export function leafyParts(species: LeafySpecies, detail: TreeDetail, options: Partial<LeafyOptions> = {}): Parts {
   const o = { ...DEFAULT_LEAFY, ...options };
   if (!Number.isFinite(o.seed) || ![o.width, o.height, o.spread, o.density].every((v) => Number.isFinite(v) && v > 0))
     throw new Error(`Invalid ${species} options`);
-  const style = STYLES[species];
-  if (species !== "orchard" || o.crown === "leaves")
-    return broadleafParts(detail, o, LAYOUTS[species], style);
-  return broadleafParts(detail, o, LAYOUTS.orchard, { ...style, ...(o.crown === "blossom" ? BLOSSOM : APPLES) });
+  return broadleafParts(detail, o, LAYOUTS[species], styleOf(species, o));
 }

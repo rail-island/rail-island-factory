@@ -57,6 +57,16 @@ for (const livery of ["green", "blue"])
       expect(box(/^sides\/right-side\/front-cab-window\/slider/, "glass").min[1]!).toBeGreaterThan(2.9);
     });
 
+    it("runs on standard-gauge wheels: both rail heads lie under its treads", () => {
+      // The game's rail heads span 0.718 to 0.798 m off the centreline; the tyres once stood on the Iberian gauge, 0.80 out.
+      for (const s of [-1, 1]) {
+        const z = tris.flatMap((t) => t.p).filter((q) => q[1]! < 0.005 && q[2]! * s > 0).map((q) => Math.abs(q[2]!));
+        expect(z.length).toBeGreaterThan(0);
+        expect(Math.min(...z)).toBeLessThanOrEqual(0.717);
+        expect(Math.max(...z)).toBeGreaterThanOrEqual(0.8);
+      }
+    });
+
     it("stands in the middle of the track and paints no face over another", () => {
       const z = tris.flatMap((t) => t.p.map((q) => q[2]!)), x = tris.flatMap((t) => t.p.map((q) => q[0]!));
       expect(Math.max(...z) + Math.min(...z)).toBeCloseTo(0, 5);
