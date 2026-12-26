@@ -1777,6 +1777,10 @@
   "proc-vehicle-nyc-hudson": [
     "unit"
   ],
+  "proc-vehicle-nyc-hudson-j1": [
+    "unit",
+    "version"
+  ],
   "proc-vehicle-nyc-r160": [
     "unit"
   ],

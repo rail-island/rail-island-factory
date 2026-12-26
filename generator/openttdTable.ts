@@ -241,6 +241,7 @@ export const OPENTTD_TABLE: Readonly<Record<string, OpenttdProperties>> = {
   "proc-vehicle-prr-gg1": loco(ELRL, { presets: presets(...each("livery", "tuscan", "pennCentral")) }),
   "proc-vehicle-up-big-boy": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-prr-k4s": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
+  "proc-vehicle-nyc-hudson-j1": loco(RAIL, { presets: presets({ unit: "tender" }, ...each("version", "j1d", "commodore")), formations: [formation("with tender", {}, { unit: "tender" }), formation("Commodore Vanderbilt with tender", { version: "commodore" }, { version: "commodore", unit: "tender" })] }),
   "proc-vehicle-nyc-hudson": loco(RAIL, { presets: presets({ unit: "tender" }), formations: [formation("with tender", {}, { unit: "tender" })] }),
   "proc-vehicle-american-440": loco(RAIL, {
     presets: presets({ unit: "tender" }, { livery: "no119" }, { unit: "tender", livery: "no119" }),
