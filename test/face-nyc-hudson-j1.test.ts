@@ -1,7 +1,7 @@
 // What makes the J-1 Hudson and its streamlined 5344 recognisable (docs/models/recognisable-trains.md, "nyc-hudson-j1"),
 // each held where the photographs in assets/nyc-hudson-j1 show it.
 import { describe, expect, it } from "vitest";
-import { COMMODORE_ARCH, COMMODORE_PROFILE, HUDSON_J1_AXLES } from "../generator/nycHudsonJ1";
+import { COMMODORE_ARCH, COMMODORE_PROFILE, HUDSON_J1_AXLES, HUDSON_J1_STEP } from "../generator/nycHudsonJ1";
 import { PT_AXLES, PT_CROWN, PT_LENGTH } from "../generator/nycPtTender";
 import { collectTriangles, parseGlb } from "../generator/glbTriangles";
 import { nycHudsonJ1, usSteamSpec } from "../generator/usSteam";
@@ -52,6 +52,23 @@ describe("the J-1c with the long tender", () => {
     for (let i = 1; i < PT_CROWN.length; i++) expect(PT_CROWN[i]![1]).toBeLessThanOrEqual(PT_CROWN[i - 1]![1]);
     expect(top(tender, PT_LENGTH, 9.3, 10.6)).toBeGreaterThan(4.4);
     expect(top(tender, PT_LENGTH, 12.6, 12.8)).toBeLessThan(3.6);
+  });
+});
+
+describe("5344 without its streamlining", () => {
+  const spec = usSteamSpec("proc-vehicle-nyc-hudson-j1", { version: "j1e" });
+  it("runs on disc drivers where the other versions have spokes", () => {
+    const drivers = (version: string) => usSteamSpec("proc-vehicle-nyc-hudson-j1", { version }).gear.wheels.filter((w) => w.d > 2).map((w) => w.spokes);
+    expect(drivers("j1e")).toEqual([0, 0, 0]);
+    expect(spec.gear.discOpenings).toBeGreaterThan(0);
+    for (const version of ["j1b", "j1d", "j1c", "commodore"]) expect(Math.min(...drivers(version))).toBeGreaterThan(0);
+  });
+  it("steps its running board up further back than 5296, ahead of the reservoir", () => {
+    expect(HUDSON_J1_STEP.j1e.board).toBeGreaterThan(HUDSON_J1_STEP.j1d.board + 1);
+    expect(HUDSON_J1_STEP.j1e.board).toBeLessThan(HUDSON_J1_STEP.j1e.reservoir[0]);
+  });
+  it("pulls the fourteen-wheeled tender", () => {
+    expect(usSteamSpec("proc-vehicle-nyc-hudson-j1", { unit: "tender", version: "j1e" }).gear.wheels).toHaveLength(7);
   });
 });
 

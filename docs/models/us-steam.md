@@ -11,7 +11,7 @@
 | `proc-vehicle-up-big-boy` | UP Big Boy | 4-8-8-4, two engines | 68 in | `unit` | 15,900 / 6,700 |
 | `proc-vehicle-prr-k4s` | PRR K4s | 4-6-2, Belpaire firebox | 80 in | `unit` | 15,900 / 4,300 |
 | `proc-vehicle-nyc-hudson` | NYC J-3a Hudson | 4-6-4, Dreyfuss streamlining | 79 in | `unit` | 14,900 / 5,200 |
-| `proc-vehicle-nyc-hudson-j1` | NYC J-1 Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `j1c`, `commodore`) | 15,300 / 5,200 (`j1c` 7,700) |
+| `proc-vehicle-nyc-hudson-j1` | NYC J-1 Hudson | 4-6-4 | 79 in | `unit`, `version` (`j1b`, `j1d`, `j1c`, `j1e`, `commodore`) | 15,300 / 5,200 (`j1c`, `j1e` 7,700) |
 | `proc-vehicle-american-440` | Golden Spike 4-4-0 | 4-4-0 American | 60 in | `unit`, `livery` (`jupiter`, `no119`) | 9,400 / 4,000 |
 
 Each is a `LocoSpec` drawn by `buildLoco` (steamLoco.ts) in source x from the front coupler
@@ -49,7 +49,7 @@ box), the bell, the railroad's name on the tender sides.
   truck wheels; the tender's dark band with two aluminium stripes that "NEW YORK CENTRAL" interrupts;
   the dark blue NEW YORK CENTRAL SYSTEM herald on the shroud; number 5453 over a dark line on the cab sides.
 - **J-1 Hudson** - `j1b`: 5249 as delivered in 1927, near black with a graphite smokebox, white tyres, white lines along
-  the running board, under the cab and round the tender; `j1d`: 5296 after the war, without them; `j1c`: 5272, the same with the long tender; `commodore`: 5344 in
+  the running board, under the cab and round the tender; `j1d`: 5296 after the war, without them; `j1c`: 5272, the same with the long tender; `j1e`: 5344 without its casing; `commodore`: 5344 in
   gunmetal with bright beading and the NEW YORK CENTRAL LINES oval. The version also chooses the body.
 - **4-4-0** - both replicas have a dark Russian iron (blue-grey) boiler jacket with brass bands, a
   black smokebox and stack, brass-cased cylinders and steam chests, a brass steam dome and red drivers.
@@ -113,6 +113,8 @@ to its axles (`assets/nyc-hudson-j1/SOURCES.md`, "Measurements"). Features: [rec
   shows it, from the front left; the cab, the roof behind the stack and the tender are drawn plain and are guesses.
 - **`j1c`** - 5272 with the PT tender the railroad gave it in October 1946 (`nycPtTender.ts`), 1.3 m longer than the others'
   and 190 t loaded. Drawn from the builder's side photograph of a Niagara with the same tender; the engine is `j1d`'s, renumbered.
+- **`j1e`** - 5344 between 1945, when its second casing came off, and 1953, also with the PT tender. `j1d`'s body with Scullin
+  disc drivers (`discOpenings`), a straight stack and the raised board and reservoir further back (`HUDSON_J1_STEP`).
 - **Distant model** - the kit's adapter (152 triangles), the casing as volumes (182).
 
 ## The 4-4-0's shape

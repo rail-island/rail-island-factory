@@ -297,6 +297,8 @@ not drawn; the raised collector is the rear outer one, where the photographs rai
 - **Long tender** (`j1c`): fourteen wheels, a four-wheel truck and five close axles in one rigid bed; a tall tank tucked in
   over the wheels; a rounded cap behind the coal that drops to a low water deck; looped ladders at the rear corners.
 - **Differs**: the piping is thinned out; the front has no coupler on `commodore`, whose cab and tender are guessed; `j1c` is 5296's engine renumbered.
+- **5344 unstreamlined** (`j1e`): disc drivers with a ring of round holes, a plain straight stack, the running board stepped up
+  only behind the middle of the boiler, the long tender. `commodore` carries its name on the skirt over the drivers.
 
 ## nyc-hudson
 

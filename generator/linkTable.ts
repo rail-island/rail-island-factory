@@ -178,6 +178,10 @@ export const MODEL_LINKS: Readonly<Record<string, readonly ModelLink[]>> = {
     { title: "Wikimedia Commons: NYC Steam Locomotive.jpg", url: "https://commons.wikimedia.org/wiki/File:NYC_Steam_Locomotive.jpg" },
     { title: "Wikimedia Commons: TRAIN S USA NEW YORK CENTRAL SYSTEM CLASS S-1b NIAGARA 'NORTHERN TYPE' 4-8-4 LOCO No 6008 - BUILT BY ALCO - CIRCA MID 1940's.jpg", url: "https://commons.wikimedia.org/wiki/File:TRAIN_S_USA_NEW_YORK_CENTRAL_SYSTEM_CLASS_S-1b_NIAGARA_%27NORTHERN_TYPE%27_4-8-4_LOCO_No_6008_-_BUILT_BY_ALCO_-_CIRCA_MID_1940%27s.jpg" },
     { title: "Rochester & Genesee Valley Railroad Museum: New York Central 5272, Rochester, NY", url: "https://www.flickr.com/photos/rgvrrm/3207412074" },
+    { title: "New York Central System Historical Society: 4-6-4 #5344 at Garrison, NY, after shroud removal, 1950", url: "https://nycshs.omeka.net/items/show/179211" },
+    { title: "New York Central System Historical Society: 4-6-4 #5344 at Buffalo, NY, 1953", url: "https://nycshs.omeka.net/items/show/159206" },
+    { title: "New York Central System Historical Society: 4-6-4 #5344 streamlined as Commodore Vanderbilt, 1934", url: "https://nycshs.omeka.net/items/show/118740" },
+    { title: "Richard Leonard's New York Central Collection: 5344, the second streamlining", url: "https://railarchive.net/nyccollection/nyc5344_js.htm" },
   ],
   "proc-vehicle-nyc-r160": [
     { title: "Wikipedia: R160 (New York City Subway car)", url: "https://en.wikipedia.org/wiki/R160_(New_York_City_Subway_car)" },

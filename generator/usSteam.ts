@@ -17,7 +17,7 @@ import { STEAM_CATALOG, UNIT_PARAM } from "./steamLocos.ts";
 import { steamLocoLod, steamLodSpec, octagon, hexagon } from "./lodSteam.ts";
 import { LOD_GLASS, fitLod, lodSideBox, lodPolygon, lodShell } from "./lodKit.ts";
 import { hudsonLod, hudsonSpec, hudsonTenderSpec } from "./nycHudson.ts";
-import { HUDSON_J1_PALETTES, hudsonJ1Lod, hudsonJ1Spec, hudsonJ1TenderSpec, type HudsonJ1Version } from "./nycHudsonJ1.ts";
+import { HUDSON_J1_PALETTES, hasPtTender, hudsonJ1Lod, hudsonJ1Spec, hudsonJ1TenderSpec, type HudsonJ1Version } from "./nycHudsonJ1.ts";
 import { ptTenderLod, ptTenderSpec } from "./nycPtTender.ts";
 import { block, side } from "./vehicleParts.ts";
 import type { Pt } from "./sliceLoft.ts";
@@ -567,13 +567,13 @@ const k4s = pair(k4sSpec, k4sTenderSpec);
 const hudson = pair(hudsonSpec, hudsonTenderSpec);
 const HUDSON_J1_PARAMS: ParamSpec[] = [UNIT_PARAM, {
   name: "version", title: "Version", default: "j1b",
-  values: [{ value: "j1b", title: "J-1b 5249" }, { value: "j1d", title: "J-1d 5296" }, { value: "j1c", title: "Long tender" }, { value: "commodore", title: "Commodore 5344" }],
+  values: [{ value: "j1b", title: "J-1b 5249" }, { value: "j1d", title: "J-1d 5296" }, { value: "j1c", title: "Long tender" }, { value: "commodore", title: "Commodore 5344" }, { value: "j1e", title: "J-1e 5344" }],
 }];
 const hudsonJ1 = (params?: ParamValues): LocoSpec => {
   const p = resolveParams(HUDSON_J1_PARAMS, params);
   const v = p.version as HudsonJ1Version;
   if (p.unit !== "tender") return hudsonJ1Spec(v);
-  return v === "j1c" ? ptTenderSpec(HUDSON_J1_PALETTES.j1c) : hudsonJ1TenderSpec(v);
+  return hasPtTender(v) ? ptTenderSpec(HUDSON_J1_PALETTES[v]) : hudsonJ1TenderSpec(v);
 };
 const american = (params?: ParamValues): LocoSpec => {
   const p = resolveParams(AMERICAN_PARAMS, params);
@@ -592,8 +592,9 @@ export function nycHudsonLod(params?: ParamValues): MeshBuilder { return hudsonL
 export function nycHudsonJ1(params?: ParamValues): MeshBuilder { return buildLoco(hudsonJ1(params)); }
 export function nycHudsonJ1Lod(params?: ParamValues): MeshBuilder {
   const p = resolveParams(HUDSON_J1_PARAMS, params);
-  if (p.unit === "tender" && p.version === "j1c") return ptTenderLod(HUDSON_J1_PALETTES.j1c, 200);
-  return hudsonJ1Lod(p.version as HudsonJ1Version, p.unit === "tender", 200);
+  const v = p.version as HudsonJ1Version;
+  if (p.unit === "tender" && hasPtTender(v)) return ptTenderLod(HUDSON_J1_PALETTES[v], 200);
+  return hudsonJ1Lod(v, p.unit === "tender", 200);
 }
 export function american440(params?: ParamValues): MeshBuilder { return buildLoco(american(params)); }
 /**
@@ -662,7 +663,7 @@ const withTender = (weight: number, power: number, maxspeed: number, tender: num
 /** A J-1: 343,000 lb, 3,900 hp at the cylinders; its loaded 12-wheel tender, the PT tender at 420,000 lb. */
 const HUDSON_J1_GAME: GameProperties = {
   weight: 156, power: 2910, maxspeed: 145, accel: null,
-  variants: [{ params: { unit: "tender" }, weight: 118, power: 0 }, ...["j1d", "commodore"].map((version) => ({ params: { unit: "tender", version }, weight: 118, power: 0 })), { params: { unit: "tender", version: "j1c" }, weight: 190, power: 0 }],
+  variants: [{ params: { unit: "tender" }, weight: 118, power: 0 }, ...["j1d", "commodore"].map((version) => ({ params: { unit: "tender", version }, weight: 118, power: 0 })), ...["j1c", "j1e"].map((version) => ({ params: { unit: "tender", version }, weight: 190, power: 0 }))],
 };
 
 const AMERICAN_GAME: GameProperties = {

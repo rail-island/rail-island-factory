@@ -51,4 +51,21 @@ the engine wheelbase within 0.01 m. Source x from the coupler face, y from the r
   upright from 2.35 to 3.42, bunker edge 4.14, cap 4.46 from 9.2 rounding down to the water deck (3.5) at 11.48; lettering
   0.23 high, centred on 7.16. Known to about 0.05 m along the side.
 - **5272** - no photograph of it was seen: the engine is 5296's with another number; the tender's width and rear are guessed.
-- **Not shown by any photograph** - the Commodore's cab, right side, roof behind the stack and tender: drawn plain, to match.
+- **5344 unstreamlined** - proportions by eye on the 1953 and 1950 photographs below, the drivers' spacing as scale: the board
+  steps up at 8.2 and the reservoir lies 8.5 - 11.75, both to about 0.3 m; the stack a straight drum 0.67 across. The number of
+  holes in the discs (8) is estimated; the rest of the body is 5296's.
+- **Commodore's name** - on 195191, side-on, 17.2 px/m: 5.1 m long, centred 6.9 m from the front, 0.17 m high.
+- **Guessed** - the Commodore's cab, roof behind the stack and tender were drawn plain before the archive's pictures below were
+  found, and are not remeasured on them; they show no number on its cab side, which the model keeps.
+
+## Seen, not stored
+
+Copyright New York Central System Historical Society, looked at for shapes only, at https://nycshs.omeka.net/items/show/<number>:
+
+- **179211** - 5344 at Garrison, 7 April 1950, "after shroud removal": the front, the number board, the PT tender.
+- **159206** - 5344 at Buffalo, 18 June 1953: disc drivers with round holes, stack, dome, stepped board, reservoir, the PT tender.
+- **164952** - 5344 unstreamlined from the right, undated. **188353** - as built, 5 May 1934, on spoked drivers.
+- **195191**, **118740** - the Commodore side-on and from the rear: its name on the skirt.
+
+History of 5344 (disc drivers from 1935, second casing 1939, casing off 1945, retired 1953): https://railarchive.net/nyccollection/nyc5344.htm
+and nyc5344_js.htm there.
