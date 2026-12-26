@@ -65,7 +65,11 @@ export const WORLD_STEAM: Record<string, SteamDesign> = {
       black: { title: "Wartime black", palette: { paint: "#232427", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#1c1d22" }, number: "6245" },
       duchess: { title: "Duchess crimson", palette: { paint: "#5d1620", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#2a2b2e" }, number: "6233" },
       brBlue: { title: "Duchess blue", palette: { paint: "#23558f", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#2a2b2e" }, number: "46242" },
-      brGreen: { title: "Duchess green", palette: { paint: "#27492f", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#2a2b2e" }, number: "46233" } } },
+      brGreen: { title: "Duchess green", palette: { paint: "#27492f", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#2a2b2e" }, number: "46233" },
+      brMaroon: { title: "Duchess maroon", palette: { paint: "#6e1f1d", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#2a2b2e" }, number: "46238" },
+      lmsBlack: { title: "Duchess black", palette: { paint: "#1d1e20", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#2a2b2e" }, number: "6230" },
+      blueGrey: { title: "Blue-grey", palette: { paint: "#647b91", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#2a2b2e" }, number: "6234" },
+      grey: { title: "Works grey", palette: { paint: "#7f8386", wheel: "#1b1b1d", frame: "#1b1b1d", smokebox: "#1c1d22" }, number: "6229" } } },
   "proc-vehicle-br-9f": BR9F_WORLD,
   "proc-vehicle-rocket": { base: { ...UK, title: "Stephenson's Rocket", lead: 0, coupled: 1, trail: 1, leadD: 0, coupledD: 1.435, trailD: 0.76, boilerR: 0.5, deflectors: "none", domes: 0, noValveGear: true, noCab: true, palette: { paint: "#e6b422", wheel: "#e6b422", frame: "#1d1e20", smokebox: "#1c1d22" }, tender: { length: 4.2, axles: 2, d: 0.9 }, number: "ROCKET" } },
   // the WP is drawn from its own spec (inWp.ts); this entry gives the title, the measures and the livery keys

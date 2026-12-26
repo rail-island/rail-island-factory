@@ -3479,6 +3479,11 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-lms-coronation?livery=blueGrey": {
+        "id": 429,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-lms-coronation?livery=brBlue": {
         "id": 409,
         "size": 4,
@@ -3489,8 +3494,23 @@
         "size": 4,
         "page": 2
       },
+      "proc-vehicle-lms-coronation?livery=brMaroon": {
+        "id": 421,
+        "size": 4,
+        "page": 2
+      },
       "proc-vehicle-lms-coronation?livery=duchess": {
         "id": 405,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=grey": {
+        "id": 433,
+        "size": 4,
+        "page": 2
+      },
+      "proc-vehicle-lms-coronation?livery=lmsBlack": {
+        "id": 425,
         "size": 4,
         "page": 2
       },

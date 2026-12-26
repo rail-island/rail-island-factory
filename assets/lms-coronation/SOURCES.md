@@ -28,6 +28,10 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
 | `photo-6233-duchess-of-sutherland-butterley.jpg` | 6233 Duchess of Sutherland Butterley.jpg | https://commons.wikimedia.org/wiki/File:6233_Duchess_of_Sutherland_Butterley.jpg | Phil Sangwell | CC BY 2.0 | without the casing: the side, measured |
 | `photo-6233-duchess-of-sutherland-midland-railway-centre-5.jpg` | 6233 Duchess of Sutherland Midland Railway Centre (5).jpg | https://commons.wikimedia.org/wiki/File:6233_Duchess_of_Sutherland_Midland_Railway_Centre_(5).jpg | Tony Hisgett from Birmingham, UK | CC BY 2.0 | the smokebox door close up |
 | `photo-stanier-pacific-no-46233-duchess-of-sutherland-9848620716.jpg` | Stanier Pacific No 46233 Duchess of Sutherland (9848620716).jpg | https://commons.wikimedia.org/wiki/File:Stanier_Pacific_No_46233_Duchess_of_Sutherland_(9848620716).jpg | Peter Broster | CC BY 2.0 | without the casing, from above: the chimney, top feed and dome |
+| `photo-lms-streamlined-grey-livery.jpg` | LMS streamlined grey livery.svg | https://commons.wikimedia.org/wiki/File:LMS_streamlined_grey_livery.svg | Hoots Mon | CC BY-SA 4.0 | the livery's colours and lining, drawn |
+| `photo-lms-lined-black-livery.jpg` | LMS lined black livery.svg | https://commons.wikimedia.org/wiki/File:LMS_lined_black_livery.svg | Hoots Mon | CC BY-SA 4.0 | the livery's colours and lining, drawn |
+| `photo-lms-blue-grey-livery.jpg` | LMS blue-grey livery.svg | https://commons.wikimedia.org/wiki/File:LMS_blue-grey_livery.svg | Hoots Mon | CC BY-SA 4.0 | the livery's colours and lining, drawn |
+| `photo-chester-general-9-railway-station-geograph-2192488.jpg` | Chester general 9 railway station geograph-2192488.jpg | https://commons.wikimedia.org/wiki/File:Chester_general_9_railway_station_geograph-2192488.jpg | Ben Brooksbank | CC BY-SA 2.0 | 46238 in British Railways maroon, 1964 |
 
 ## Published figures
 
@@ -38,4 +42,8 @@ Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, a
   tender's 4 ft 3 in wheels; the photographs' cameras fit them to a few pixels.
 - **Numbers and liveries** - the same article: 6245 built streamlined in plain black in 1943; 46242 among the first two in British
   Railways' blue in May 1949, and rebuilt with the platform joined to the board like the engines built without the casing. No free
-  colour photograph of the blue or of the black streamliner was found; both paints are estimates.
+  colour photograph of the blue or of the black streamliner was found; both paints are estimates. 46238 in maroon with the
+  LMS style of lining from 1961, the cab's stripe in 1964; 6230 in the LMS's lined black from September 1946 (broad maroon centre,
+  fine straw edges); 6234 alone in blue-grey from March 1946, never authenticated in a colour photograph, so its shade is an
+  estimate between the words and the drawing; 6229 in shop grey from September to December 1938. The three drawings are
+  swatches of the article's livery table: colours and lines, not photographs.

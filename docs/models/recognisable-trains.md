@@ -304,6 +304,8 @@ and the 4.04 m height) and of 6220 in 1937, one of them from above.
   chimney; the top feed's pipes over the barrel and a flat long dome; a barrel rising to a square-shouldered firebox. The
   board drops in a curve to the front platform, a curved apron with bright edges between them; large oval buffers. The
   cab's lower front corner is swept into the board. The tender's side falls in a hollow curve to a low rear, two vent pipes over it.
+- **Liveries, without the casing**: the maroon engine wears the crest of 1956 (a ring between two bars of name) and the yellow
+  stripe across the cab; the lined black has a broad maroon line between two straw ones.
 - **Differs, without the casing**: rivets and the inside cylinders are left out; lengths are known to about 0.15 m.
 
 ## nyc-hudson

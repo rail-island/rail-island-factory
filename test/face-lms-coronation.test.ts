@@ -63,6 +63,11 @@ describe("the LMS Coronation without its casing", () => {
     expect(xAt(top - 0.01, top)).toBeGreaterThan(xAt(0, 2.9) + 0.6);
     expect(DUCHESS_BOARD[DUCHESS_BOARD.length - 1]![1] - DUCHESS_BOARD[0]![1]).toBeGreaterThan(0.6);
   });
+  it("paints the cab's stripe on the maroon engine alone, and a second straw line on the lined black", () => {
+    const area = (livery: string, material: string) => tris(lmsCoronation({ livery })).filter((t) => t.material === material).length;
+    for (const l of DUCHESSES) expect(area(l, "stripe") > 0, l).toBe(l === "brMaroon");
+    expect(area("lmsBlack", "line")).toBeGreaterThan(area("duchess", "line"));
+  });
   it("lowers the tender's rear behind the coal", () => {
     const { rear } = DUCHESS_TENDER_SIDE;
     expect(rear[0]![1] - rear[rear.length - 1]![1]).toBeGreaterThan(0.4);

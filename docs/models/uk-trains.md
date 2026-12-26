@@ -29,7 +29,7 @@ The catalog had no British train before; the archived webapp Eurostar is now the
 | `proc-vehicle-lner-a3` | LNER A3 | steam | `unit`, `livery` (`appleGreen`, `brGreen`) | 4-6-2, 2.03 m drivers, engine 13.6 m; 4472 as in the 1920s, 60103 with the double chimney and deflectors of 1961 (`lnerA3.ts`) |
 | `proc-vehicle-gwr-castle` | GWR Castle | steam, own spec (`gwrCastle.ts`) | `unit` | 4-6-0, 2.045 m drivers, Belpaire firebox, 19.86 m; 4079 Pendennis Castle |
 | `proc-vehicle-lms-black-five` | LMS Black Five | steam, own spec (`lmsBlackFive.ts`) | `unit` | 4-6-0, 1.83 m drivers, tapered boiler and Belpaire firebox, 19.40 m; 45407 in BR lined black with the lion and wheel crest |
-| `proc-vehicle-lms-coronation` | LMS Coronation | steam, own spec (`lmsCoronation.ts`) | `unit`, `livery` (`crimson`, `blue`, `black`; without the casing `duchess`, `brBlue`, `brGreen`) | 4-6-2, 2.057 m drivers, 22.50 m; streamlined: 6229 Duchess of Hamilton in crimson and gold, 6220 Coronation in blue and silver, 6245 City of London in wartime black; without the casing (`lmsDuchess.ts`): 6233 Duchess of Sutherland in LMS crimson, 46242 City of Glasgow in British Railways blue, 46233 in green |
+| `proc-vehicle-lms-coronation` | LMS Coronation | steam, own spec (`lmsCoronation.ts`) | `unit`, `livery` (`crimson`, `blue`, `black`; without the casing `duchess`, `brBlue`, `brGreen`, `brMaroon`, `lmsBlack`, `blueGrey`; streamlined `grey`) | 4-6-2, 2.057 m drivers, 22.50 m; streamlined: 6229 Duchess of Hamilton in crimson and gold, 6220 Coronation in blue and silver, 6245 City of London in wartime black, 6229 in the works grey of 1938; without the casing (`lmsDuchess.ts`): 6233 Duchess of Sutherland in LMS crimson, 46242 City of Glasgow in British Railways blue, 46233 in green, 46238 City of Carlisle in maroon with the yellow cab stripe of 1964, 6230 Duchess of Buccleuch in lined black, 6234 Duchess of Abercorn in blue-grey |
 | `proc-vehicle-br-9f` | BR 9F | steam, own spec (`br9f.ts`) | `unit`, `livery` (`brBlack`, `eveningStar`) | 2-10-0, 1.52 m drivers, high boiler, double chimney, 20.17 m; 92203 Black Prince in black, 92220 Evening Star in lined green ([recognisable-steam.md](recognisable-steam.md)) |
 | `proc-vehicle-rocket` | Stephenson's Rocket | steam, no cab, no valve gear | `unit`, `version` (`rainhill`, `rebuilt`) | 0-2-2, 1.435 m drivers; 47 km/h |
 | `proc-vehicle-br-mk1-coach` | BR Mk1 coach | coach | `unit` (`tso`, `bsk`), `livery` (`crimsonCream`, `maroon`, `southernGreen`) | 19.66 m; 145 km/h |
@@ -61,9 +61,10 @@ The catalog had no British train before; the archived webapp Eurostar is now the
   pair drives the middle axle. 6220's blue is not measured: its photographs are black and white. Power is the 2,511 hp
   at the drawbar recorded in 1939 with 6234, an engine without the casing. Its features are in
   [recognisable-trains.md](recognisable-trains.md#lms-coronation), its tests in `test/face-lms-coronation.test.ts`.
-  The livery also chooses the body: `duchess`, `brBlue` and `brGreen` are the engine without the casing
+  The livery also chooses the body: every livery of `DUCHESS_LIVERIES` is the engine without the casing
   (`generator/lmsDuchess.ts`), on the same running gear, tank and tender frames, measured on the side photograph of 6233.
-  Its chimney and dome are held to 3.99 m too. The blue and the wartime black are estimates (no free colour photograph).
+  Its chimney and dome are held to 3.99 m too. The blue, the wartime black, the blue-grey and the works grey are estimates
+  (no free colour photograph); the maroon is read off 46238 at Chester in 1964.
 - **A4.** Its own module (`generator/lnerA4.ts`) on the steam kit's running gear: the casing is one
   skin through half sections (`a4Ring`), painted by cutting its triangles along the livery's line, so the
   black front ends in a smooth lined edge. A livery carries its engine's state: 4468 with the whole valance and

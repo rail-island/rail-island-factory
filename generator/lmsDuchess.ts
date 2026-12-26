@@ -30,8 +30,12 @@ export interface DuchessLivery {
   edge: string;
   number: string;
   name: string;
-  /** The letters of the LMS on the tender, or British Railways' lion over the wheel. */
-  tender: "LMS" | "crest";
+  /** The letters of the LMS on the tender, British Railways' lion over the wheel, or its crest of 1956. */
+  tender: "LMS" | "crest" | "crest1956";
+  /** The lining closes with a second outer line inside the broad one (the LMS's lined black). */
+  double?: boolean;
+  /** The yellow stripe across the cab: barred from under the wires south of Crewe (1964). */
+  stripe?: boolean;
   /** The shed's code on the smokebox door; none on the LMS engine. */
   shed?: string;
 }
@@ -44,6 +48,12 @@ export const DUCHESS_LIVERIES: Record<string, DuchessLivery> = {
   brBlue: { paint: "#23558f", line: "#e4e3dc", edge: "#141518", number: "46242", name: "CITY OF GLASGOW", tender: "crest", shed: "66A" },
   // British Railways' green, lined orange and black: 46233
   brGreen: { paint: "#27492f", line: "#d9822e", edge: "#141513", number: "46233", name: "DUCHESS OF SUTHERLAND", tender: "crest", shed: "5A" },
+  // British Railways' maroon of the London Midland Region, lined yellow and black: 46238 as photographed at Chester in 1964
+  brMaroon: { paint: "#6e1f1d", line: "#d9a83c", edge: "#141315", number: "46238", name: "CITY OF CARLISLE", tender: "crest1956", shed: "12B", stripe: true },
+  // the LMS's black of 1946, a broad maroon line between two fine straw ones: 6230
+  lmsBlack: { paint: "#1d1e20", line: "#d9c27a", edge: "#7d1c22", number: "6230", name: "DUCHESS OF BUCCLEUCH", tender: "LMS", double: true },
+  // the LMS's trial blue-grey of 1946: 6234 alone
+  blueGrey: { paint: "#647b91", line: "#dcc983", edge: "#17181b", number: "6234", name: "DUCHESS OF ABERCORN", tender: "LMS" },
 };
 
 function palette(l: DuchessLivery): Record<string, MaterialSpec> {
@@ -68,6 +78,7 @@ function palette(l: DuchessLivery): Record<string, MaterialSpec> {
     copper: metal("#a9633c", 0.4),
     rubber: mat("#2b2d30", 0.95),
     white: mat("#e9e8e2", 0.5),
+    stripe: mat("#e6b91f", 0.5),
     crestGold: mat("#e8b41e", 0.5),
     crestRed: mat("#a3202b", 0.5),
     lampCase: mat("#e6e5dd", 0.5),
@@ -443,8 +454,12 @@ function cab(t: Steam, l: DuchessLivery): void {
       const p: Pt[] = [[13.36, 3.27], [13.36, 1.82], [13.39, 1.62], [13.48, 1.46], [13.63, 1.36], [13.8, 1.33], [14.84, 1.33], [14.84, 3.27]];
       line(t, "line", s, p, H + 0.004, 0.018);
       line(t, "edge", s, p, H + 0.004, 0.028, { shift: 0.026 });
+      if (l.double) line(t, "line", s, p, H + 0.004, 0.014, { shift: 0.049 });
+      // the stripe runs up toward the front behind the number
+      if (l.stripe) panel(t, "stripe", s, [[14.64, 1.42], [14.78, 1.42], [13.6, 2.44], [13.46, 2.44]], H + 0.003, 0.003);
       const five = l.number.length > 4;
-      sideText(t, "band", s, l.number, 14.1, 1.9, five ? 0.21 : 0.29, five ? 0.13 : 0.19, five ? 0.055 : 0.07, H + 0.006, five ? 0.036 : 0.046);
+      // over the stripe the figures stand higher, in cream
+      sideText(t, l.stripe ? "white" : "band", s, l.number, 14.1, l.stripe ? 2.22 : 1.9, five ? 0.21 : 0.29, five ? 0.13 : 0.19, five ? 0.055 : 0.07, H + 0.006, five ? 0.036 : 0.046);
     }
   });
   m.scope("injectors and steps", () => {
@@ -524,6 +539,26 @@ export const DUCHESS_TENDER_SIDE: { front: readonly Pt[]; rear: readonly Pt[] } 
 /** The turned-in top: half width, height, its front and rear edge. */
 const TURN = [{ z: T.half, y: 3.16, a: 0.72, b: 5.86 }, { z: 1.27, y: 3.25, a: 0.8, b: 5.87 }, { z: 0.93, y: 3.64, a: 1.12, b: 5.92 }];
 
+/** British Railways' crest of 1956: the lion with the wheel rising from a crown, in a ring between two bars of name. */
+function crest1956(t: Steam, s: number, x: number, z: number): void {
+  const Y = 2.1;
+  const put = (mt: string, o: readonly Pt[], k: number) => panel(t, mt, s, o.map(([u, v]): Pt => [x - u, Y + v]), z + k * 0.002, 0.002);
+  const disc = (r: number, u = 0, v = 0, n = 16): Pt[] => ngon(n, r, 0, u, v) as Pt[];
+  put("crestGold", [[-0.46, -0.052], [0.46, -0.052], [0.46, 0.052], [-0.46, 0.052]], 0);
+  put("crestRed", [[-0.445, -0.037], [0.445, -0.037], [0.445, 0.037], [-0.445, 0.037]], 1);
+  // each word reads the way the side is read
+  for (const [word, k] of [["BRITISH", 1], ["RAILWAYS", -1]] as const) sideText(t, "white", s, word, x + s * k * 0.315, Y - 0.024, 0.048, 0.024, 0.009, z + 0.006, 0.0065);
+  put("crestGold", disc(0.2), 2);
+  put("crestRed", disc(0.18), 3);
+  // the crown, the lion's body, head and tail over it, the wheel in its paws
+  put("crestGold", [[-0.1, -0.13], [0.1, -0.13], [0.12, -0.05], [0.06, -0.075], [0, -0.035], [-0.06, -0.075], [-0.12, -0.05]], 4);
+  put("crestGold", [[-0.085, -0.03], [0.05, -0.03], [0.045, 0.06], [-0.05, 0.07]], 4);
+  put("crestGold", [[0, 0.055], [0.07, 0.05], [0.075, 0.115], [0.02, 0.135], [-0.02, 0.1]], 5);
+  put("crestGold", [[-0.13, 0.0], [-0.075, 0.0], [-0.09, 0.09], [-0.12, 0.09]], 4);
+  put("white", disc(0.042, 0.105, 0.015, 10), 5);
+  put("crestRed", disc(0.024, 0.105, 0.015, 8), 6);
+}
+
 function tenderBody(t: Steam, l: DuchessLivery): void {
   const m = t.m;
   const H = T.half, thick = 0.028, end = T.back;
@@ -552,6 +587,7 @@ function tenderBody(t: Steam, l: DuchessLivery): void {
       const p: Pt[] = [[0.2, 1.29], [6.67, 1.29], [6.67, 2.6], [6.4, 2.6], [6.16, 2.645], [5.96, 2.78], [5.83, 2.97], [5.79, 3.12], [0.76, 3.12], [0.66, 2.98], [0.55, 2.81], [0.39, 2.65], [0.2, 2.56]];
       line(t, "line", s, p, H + 0.004, 0.018, { closed: true });
       line(t, "edge", s, p, H + 0.004, 0.028, { closed: true, shift: 0.026 });
+      if (l.double) line(t, "line", s, p, H + 0.004, 0.014, { closed: true, shift: 0.049 });
     }
   });
   m.scope("tender rear plates", () => {
@@ -565,6 +601,8 @@ function tenderBody(t: Steam, l: DuchessLivery): void {
   });
   if (l.tender === "crest") {
     m.scope("crest", () => { for (const s of [-1, 1]) crest(t, s, 3.35, H + 0.004); });
+  } else if (l.tender === "crest1956") {
+    m.scope("crest", () => { for (const s of [-1, 1]) crest1956(t, s, 3.35, H + 0.004); });
   } else {
     m.scope("tender lettering", () => {
       for (const s of [-1, 1]) "LMS".split("").forEach((c, i) => sideText(t, "band", s, c, 3.3 - s * (i - 1) * 1.49, 1.99, 0.36, 0.26, 0.05, H + 0.006, 0.058));

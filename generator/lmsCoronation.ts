@@ -8,7 +8,7 @@
 // `crimson` is 6229 as re-streamlined, crimson lake with gold bands; `blue` is
 // 6220 as built, Caledonian blue with silver bands: the same bands on the same
 // casing, fanning out from a point over the front coupling. `black` is 6245 as
-// built in the war, without the bands. The engines without the casing are
+// built in the war, without the bands; `grey` is 6229 in its undercoat of 1938. The engines without the casing are
 // lmsDuchess.ts.
 //
 // Every length is in metres along the locomotive from its front buffer heads
@@ -44,6 +44,8 @@ export const CORONATION_LIVERIES: Record<string, CoronationLivery> = {
   blue: { paint: "#1f4a80", band: { color: "#c9ced2", metallic: 0.2, roughness: 0.4 }, seam: "#15345c", number: "6220", name: "CORONATION", crown: true, wheel: "#1f4a80" },
   // 6245 as built in 1943: plain black, yellow figures
   black: { paint: "#232427", band: { color: "#d8ac3a", metallic: 0.1, roughness: 0.45 }, seam: "#121315", number: "6245", name: "CITY OF LONDON", crown: false, wheel: "#1b1b1d", plain: true },
+  // 6229 in the works' grey it ran in for some weeks of 1938, the bands in a lighter grey
+  grey: { paint: "#7f8386", band: { color: "#cfd2d3", metallic: 0.1, roughness: 0.45 }, seam: "#5c6063", number: "6229", name: "DUCHESS OF HAMILTON", crown: false, wheel: "#1b1b1d" },
 };
 
 function palette(l: CoronationLivery): Record<string, MaterialSpec> {
