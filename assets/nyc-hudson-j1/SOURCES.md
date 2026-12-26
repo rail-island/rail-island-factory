@@ -1,0 +1,44 @@
+# NYC J-1 Hudson source references
+
+**Covers** - provenance of the NYC J-1 Hudson model (`proc-vehicle-nyc-hudson-j1`): photographs, published dimensions, measurements and running numbers.
+**Code** - `generator/nycHudsonJ1.ts` (registered in `generator/usSteam.ts`)
+**See also** - [the reference](../../docs/models/us-steam.md)
+
+## Photographs
+
+Downloaded from Wikimedia Commons by `pnpm refs:fetch` as standard thumbnails, at most 1280 px on the long side.
+
+| file | original | URL | author | licence | use |
+|---|---|---|---|---|---|
+| `photo-train-s-usa-new-york-central-class-j-1d-hudson-4-6-4-loco-no.jpg` | TRAIN S USA - NEW YORK CENTRAL CLASS J-1d HUDSON 4-6-4 LOCO No 5350 IN 1946 - BUILT 1930.jpg | https://commons.wikimedia.org/wiki/File:TRAIN_S_USA_-_NEW_YORK_CENTRAL_CLASS_J-1d_HUDSON_4-6-4_LOCO_No_5350_IN_1946_-_BUILT_1930.jpg | ausdew | Public domain | 5350 (J-1d) in colour: the graphite smokebox on a near-black engine, the door, the pilot, the deck shields |
+| `photo-new-york-central-steam-locomotive-1954-chesterton-indiana.jpg` | New York Central Steam Locomotive, 1954 - Chesterton, Indiana.jpg | https://commons.wikimedia.org/wiki/File:New_York_Central_Steam_Locomotive,_1954_-_Chesterton,_Indiana.jpg | Steve Shook | CC BY 2.0 | 5296 (J-1d) after the war, the camera solved from its axles: the long sand dome, stepped running board, reservoir, pump shields, cylinder block, lettering |
+| `photo-20th-century-limited-pulled-by-commodore-vanderbilt-1935.jpg` | 20th Century Limited pulled by Commodore Vanderbilt 1935.JPG | https://commons.wikimedia.org/wiki/File:20th_Century_Limited_pulled_by_Commodore_Vanderbilt_1935.JPG | International News Photos | Public domain | 5344: the only photograph of the casing: the front, headlight, herald, apron, skirt and its arch |
+| `photo-nyc-5211.jpg` | NYC 5211.jpg | https://commons.wikimedia.org/wiki/File:NYC_5211.jpg | Altona | CC0 | cab, trailing truck frame, pipes under the firebox |
+| `photo-new-york-central-4-6-4-hudson-locomotive-5249-cj-allen-steel.jpg` | New York Central 4-6-4 Hudson locomotive, 5249 (CJ Allen, Steel Highway, 1928).jpg | https://commons.wikimedia.org/wiki/File:New_York_Central_4-6-4_Hudson_locomotive,_5249_(CJ_Allen,_Steel_Highway,_1928).jpg | Andy Dingley (scanner) | Public domain | the side elevation every length is read from: 5249 (J-1b) as delivered, white lining and tyres, the tender |
+| `photo-20th-century-limited-locomotive-5271.jpg` | 20th Century Limited Locomotive 5271.jpg | https://commons.wikimedia.org/wiki/File:20th_Century_Limited_Locomotive_5271.jpg | Les Meloures at lb.wikipedia | CC BY-SA 3.0 | head-on front: the door and its dogs, number board, marker lamps, beam, slatted pilot |
+| `photo-new-york-central-207153774.jpg` | New York Central (207153774).jpg | https://commons.wikimedia.org/wiki/File:New_York_Central_(207153774).jpg | Don O'Brien from Piketon, Ohio, United States | CC BY 2.0 | 5332 (J-1e) from the right: the postwar engine's right side |
+| `photo-nyc-steam-locomotive.jpg` | NYC Steam Locomotive.jpg | https://commons.wikimedia.org/wiki/File:NYC_Steam_Locomotive.jpg | Don O'Brien | CC BY 2.0 | a postwar Hudson from the right: reservoir and running board |
+
+## Published figures
+
+- **Dimensions** - Wikipedia "New York Central Hudson": 4-6-4, 36 in lead wheels, 79 in drivers, 36 and 51 in trailing
+  wheels, 15 ft 1 in high; its figures are the J-3a's. The 40 ft 4 in engine wheelbase and the 14 ft over the drivers
+  are taken as the J-3a's (`assets/nyc-hudson/SOURCES.md`); the side photograph fits them.
+- **Weight and power** - 156 t and 2,910 kW (3,900 hp at the cylinders) for the engine and 118 t for the tender are
+  recalled round figures, not read on a source here.
+- **Running numbers** - 5249 and 5296 are the photographed engines; 5344 is Commodore Vanderbilt (Wikipedia: the last J-1e,
+  streamlined by Carl Kantola in December 1934).
+
+## Measurements
+
+A projective map along the train was fitted to 5249's axles on the side photograph: it meets the drivers' spacing and
+the engine wheelbase within 0.01 m. Source x from the coupler face, y from the rail, in metres:
+
+- **Axles** - lead 2.21 / 4.37, drivers 5.95 / 8.08 / 10.22, trailing 12.47 / 14.5; the tender's 1.12 / 2.45 / 3.78 / 7.8 / 9.09 / 10.38.
+- **Boiler** - axis 3.08, radius 1.07 at the smokebox (front at 1.63) and 1.12 behind; stack 3.05, top 4.55; sand dome 5.87, steam dome 8.55; the wider jacket 13.42 - 14.9.
+- **Board, cylinders** - running board y 2.65 from 2.4 to the cab; cylinder block 2.88 - 3.85, y 0.6 - 1.98.
+- **Cab, tender** - cab 14.9 - 16.92, y 2.0 - 4.31; tank 0.62 - 11.5, y 1.24 - 3.18, the bunker to 3.94.
+- **5296** - long dome 5.55 - 8.02; upper board y 3.02 from 6.72 to 12.8 over the reservoir 7.9 - 11.05. The camera
+  solved for this photograph leaves up to 9 px at the axles, so these are known to about 0.15 m.
+- **5344** - scaled by eye on one small photograph: heights of the front to about 0.15 m, places along the skirt to about 0.5 m.
+- **Not shown by any photograph** - the Commodore's cab, right side, roof behind the stack and tender: drawn plain, to match.
