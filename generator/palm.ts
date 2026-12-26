@@ -64,6 +64,8 @@ const PALM_STYLE: BroadleafStyle = {
   massSides: 6, fronds: { high: 11, max: 44, lowSegments: 5 },
 };
 
+/** The layout and style the palm is drawn from, for its leaf cards (treeCards.ts). */
+export const palmPlan = (o: BroadleafOptions) => ({ plan: palmLayout(o), style: PALM_STYLE });
 export function palmParts(detail: "max" | "high" | "low" | "coarse", options: Partial<BroadleafOptions> = {}): Parts {
   const o = { ...DEFAULT_PALM, ...options };
   if (!Number.isFinite(o.seed) || ![o.width, o.height, o.spread, o.density].every((v) => Number.isFinite(v) && v > 0))

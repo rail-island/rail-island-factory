@@ -35,18 +35,22 @@ export function devExport(): Plugin {
     };
     const run = async (): Promise<boolean> => {
       let m: RegExpMatchArray | null;
+      const bundled = (make: () => Promise<string | null>): Promise<string | null> => {
+        let p = js.get(url);
+        if (!p) {
+          p = make();
+          p.catch(() => js.delete(url));
+          js.set(url, p);
+        }
+        return p;
+      };
       if (url === "/catalog.json") send("application/json", `${JSON.stringify((await load()).devCatalog())}\n`);
       else if ((m = url.match(/^\/(js|js-max)\/([^/]+)\.js$/))) {
         const id = m[2]!;
         const max = m[1] === "js-max";
-        let p = js.get(url);
-        if (!p) {
-          p = load().then((d) => (max ? d.devMaxJs(id) : d.devJs(id)));
-          p.catch(() => js.delete(url));
-          js.set(url, p);
-        }
-        send("text/javascript", await p);
-      } else if ((m = url.match(/^\/tree\/([^/]+)\.json$/))) send("application/json", (await load()).devTree(m[1]!));
+        send("text/javascript", await bundled(() => load().then((d) => (max ? d.devMaxJs(id) : d.devJs(id)))));
+      } else if (url === "/tree-cards.js") send("text/javascript", await bundled(() => load().then((d) => d.devTreeCards())));
+      else if ((m = url.match(/^\/tree\/([^/]+)\.json$/))) send("application/json", (await load()).devTree(m[1]!));
       else if ((m = url.match(/^\/refs\/([^/]+)\/(.+)$/))) {
         const file = (await load()).devReference(m[1]!, m[2]!);
         send(`image/${path.extname(m[2]!).slice(1).toLowerCase().replace("jpg", "jpeg").replace("svg", "svg+xml")}`, file ? fs.readFileSync(file) : null);

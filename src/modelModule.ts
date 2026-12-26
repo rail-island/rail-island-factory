@@ -6,6 +6,7 @@
 
 import { AnimationClip, BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh, MeshStandardMaterial, QuaternionKeyframeTrack, VectorKeyframeTrack, type Object3D } from "three";
 import type { CatalogRecord, PreviewLod } from "./catalogQuery";
+import { leafCardTree, type TreeCardsModule } from "./leafCardTree";
 
 type JsBuild = (three: object, params?: Record<string, string>, lod?: boolean) => Object3D;
 /** A model's JS module: build(), and for a rigged model pose() (generator/rig.ts). */
@@ -61,6 +62,7 @@ export async function jsModuleWithSource(url: string): Promise<{ mod: JsModule; 
  */
 export async function loadModel(record: CatalogRecord, params: Record<string, string>, lod: PreviewLod = false): Promise<{ object: Object3D; clips: AnimationClip[] }> {
   const mod = await jsModule(`/${previewUrl(record, lod)}`);
+  if (lod === "cards") return { object: leafCardTree(buildPreview(mod, params), (await jsModule("/tree-cards.js")) as unknown as TreeCardsModule, record.id, params), clips: [] };
   const object = buildPreview(mod, params, lod);
   return { object, clips: object.animations };
 }

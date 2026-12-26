@@ -32,6 +32,7 @@ import { CommentsPanel } from "./CommentsPanel";
 import { For, Match, Show, Suspense, Switch, createEffect, createMemo, createResource, createSignal, lazy, on, onCleanup } from "solid-js";
 import { Link } from "./Link";
 import {
+  type DetailChoice,
   previewLod,
   COLUMNS, effectiveParams, formatBytes, isDefaultParams, nonDefaultParams, offeredValues, pageKey, poseControls, poseOf,
   type DetailTab, type Stage, type PoseValues, type PreviewLod, type Row,
@@ -96,7 +97,7 @@ export function ModelDetail(props: {
 }) {
   // Keep the chosen level while stepping between models. Unsupported Max detail
   // falls back to full; unsupported coarse detail falls back to low.
-  const [detail, setDetail] = createSignal<"full" | "low" | "coarse" | "max">("full");
+  const [detail, setDetail] = createSignal<DetailChoice>("full");
   const lod = createMemo<PreviewLod>(() => previewLod(props.record, detail()));
   const [triangles, setTriangles] = createSignal<number>();
   const values = createMemo(() => effectiveParams(props.record, props.params));
@@ -282,9 +283,12 @@ export function ModelDetail(props: {
         </Show>
         <label class="factory-param">
           <span>Level of detail</span>
-          <select aria-label="Level of detail" value={lod() === "max" ? "max" : lod() === "coarse" ? "coarse" : lod() ? "low" : "full"} onChange={(e) => setDetail(e.currentTarget.value as "full" | "low" | "coarse" | "max")}>
+          <select aria-label="Level of detail" value={typeof lod() === "string" ? (lod() as DetailChoice) : lod() ? "low" : "full"} onChange={(e) => setDetail(e.currentTarget.value as DetailChoice)}>
             <Show when={props.record.maxDetail}>
               <option value="max">Max detail</option>
+            </Show>
+            <Show when={props.record.leafCards}>
+              <option value="cards">Leaf cards (experiment)</option>
             </Show>
             <option value="full">Full detail</option>
             <option value="low">Low (LOD)</option>
@@ -294,7 +298,7 @@ export function ModelDetail(props: {
           </select>
         </label>
         <p class="factory-muted" aria-live="polite">
-          Preview: {triangles() ?? "..."} triangles{lod() === "max" ? " (max detail)" : lod() === "coarse" ? " (coarse)" : lod() ? " (LOD)" : " (full detail)"}
+          Preview: {triangles() ?? "..."} triangles{lod() === "cards" ? " (leaf cards)" : lod() === "max" ? " (max detail)" : lod() === "coarse" ? " (coarse)" : lod() ? " (LOD)" : " (full detail)"}
         </p>
         {/* the model's own parameters, then the fixtures its site preview is drawn at */}
         <For each={[{ legend: "Parameters", preview: false }, { legend: "Preview parameters", preview: true }]}>

@@ -346,6 +346,8 @@ export interface CatalogRecord extends Omit<MetaEntry, "country"> {
   maxDetail?: boolean;
   /** The JS module exporting a vehicle's buildMax (js-max/<id>.js, maxModels.ts), which the game does not read. */
   maxJsUrl?: string;
+  /** Set for a tree that can also be drawn with leaf cards (export/tree-cards.js, treeCardsExport.ts). */
+  leafCards?: boolean;
   /** Set when the design ships no source tree (`sourceTree: false`, a city block): the site shows no Source tab. */
   noSourceTree?: boolean;
   /**

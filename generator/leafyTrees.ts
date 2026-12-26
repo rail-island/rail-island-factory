@@ -275,12 +275,14 @@ const LAYOUTS: Record<LeafySpecies, (o: BroadleafOptions) => Layout> = {
 };
 
 export const isLeafy = (species: string): species is LeafySpecies => (LEAFY_SPECIES as readonly string[]).includes(species);
+// The orchard tree's crown changes its leaves and fruit, never its shape.
+const styleOf = (species: LeafySpecies, o: LeafyOptions): BroadleafStyle =>
+  species !== "orchard" || o.crown === "leaves" ? STYLES[species] : { ...STYLES.orchard, ...(o.crown === "blossom" ? BLOSSOM : APPLES) };
+/** The layout and style a species is drawn from, for its leaf cards (treeCards.ts). */
+export const leafyPlan = (species: LeafySpecies, o: LeafyOptions) => ({ plan: LAYOUTS[species](o), style: styleOf(species, o) });
 export function leafyParts(species: LeafySpecies, detail: "max" | "high" | "low" | "coarse", options: Partial<LeafyOptions> = {}): Parts {
   const o = { ...DEFAULT_LEAFY, ...options };
   if (!Number.isFinite(o.seed) || ![o.width, o.height, o.spread, o.density].every((v) => Number.isFinite(v) && v > 0))
     throw new Error(`Invalid ${species} options`);
-  const style = STYLES[species];
-  if (species !== "orchard" || o.crown === "leaves")
-    return broadleafParts(detail, o, LAYOUTS[species], style);
-  return broadleafParts(detail, o, LAYOUTS.orchard, { ...style, ...(o.crown === "blossom" ? BLOSSOM : APPLES) });
+  return broadleafParts(detail, o, LAYOUTS[species], styleOf(species, o));
 }
